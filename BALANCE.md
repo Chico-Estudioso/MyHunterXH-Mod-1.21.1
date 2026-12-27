@@ -907,6 +907,24 @@ Diseño: [`docs/DISENO-LUGARES.md`](docs/DISENO-LUGARES.md). Los números, en `g
 | Bestias corrientes del bosque | A 0,6 veces tu nivel, con el 35 % de la vida y del golpe de una presa enorme |
 | La alfa | Como una presa enorme de tu nivel |
 
+## 33. Las razas
+
+Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md). Los números, en `race`.
+
+**Ninguna toca el daño, la velocidad de golpe, la vida ni la armadura.** Lo comprueba `RaceTests.noRaceHitsHarder`.
+
+| | Lo mejor | Lo peor |
+|---|---|---|
+| Humana | Un linaje | — |
+| Vampiros | +2 % de vida por golpe lejos del sol, una vez por segundo | Al sol, aura ×0,6 y sin vida que vuelva sola |
+| Autómatas | Sin hambre, sin veneno, sin ahogarse | Sin vida que vuelva sola. Hierro 15 %, cobre 8 %, cada 5 s. Pociones ×0,5 |
+| Gente del agua | Nadar +80 %. Mojada, aura ×1,35 durante un minuto | Sitios secos: aura ×0,65 y se seca tres veces antes |
+| Hombres lobo | Correr +8 %. Olfato a 32 bloques | Lo que no es carne, ×0,5. Luna llena: ni Zetsu ni In |
+| Caníbales | Carne el 60 % de las veces: +4, +7 o +10 % de vida | Comida normal ×0,25 y lentitud 5 s |
+
+**Dos linajes sí ayudan a pegar:** Kurta (+1,5 de ataque, y un 35 % más a golpes por debajo de media vida) y Netero (un 25 % más de velocidad de golpe). Estaban de antes. Ahora que el linaje es solo de los humanos, un
+humano de esos dos pega más que cualquier otra raza. Lo compensa que no tiene nada más. Si en juego se nota demasiado, se bajan esos dos, no se suben las razas.
+
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).
 - Afinar vida de Meruem: con su perfil ronda 1160 a nivel 39 (la nota anterior de ~245 no contaba el perfil).

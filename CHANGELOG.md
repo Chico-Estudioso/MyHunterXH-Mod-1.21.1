@@ -15,6 +15,19 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Las bestias, las personas y las Calamidades del Continente, y los cuerpos de la forma híbrida, en cuanto haya Blockbench. La forma híbrida se elegirá al renacer **en vez de** una habilidad nata.
 
+## [0.102.0] — 2026-12-27 — Las razas
+
+**Al crear el personaje eliges qué eres. Ninguna raza pega más fuerte: cambian qué comes, cuándo te conviene pelear y cómo te curas.**
+
+- **Seis razas:** humana, vampiros, autómatas, gente del agua, hombres lobo y caníbales. Cada una tiene cosas que se le dan mejor y otras peor.
+- **Se te nota:** colmillos, piezas de metal, escamas, orejas de lobo… Van encima de tu propia skin, también en tus brazos en primera persona, y se pueden esconder en el vestuario.
+- **Tu carnet:** qué se te da mejor y peor, y cómo estás ahora mismo. Se abre desde la Tarjeta de Cazador o con el Perfil.
+- **El linaje es de los humanos.** Quien ya tenga partida sigue siendo humana y conserva el suyo.
+- **Carne de persona, de monstruo y con Nen:** solo les cae a los caníbales, y solo se la comen ellos.
+- La raza se queda al renacer.
+- Matar a un aldeano de Minecraft hace que se hable mal de ti, como ya pasaba con la gente del mod.
+- El Libro tiene una página sobre las razas.
+
 ## [0.101.0] — 2026-12-26 — Los sitios con guardia
 
 **Cuatro lugares grandes donde alguien manda. Según lo que piense de ti, pasas, pagas o peleas.**
