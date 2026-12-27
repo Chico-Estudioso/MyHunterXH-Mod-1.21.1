@@ -249,6 +249,10 @@ Van en la barra como cualquier otro. Los que hacen daño pegan lo mismo que un H
 
 ### Los seis de nacimiento, en el juego
 
+![Los seis Hatsus de nacimiento, la pestaña del carnet y la barra](img/nacimiento-juego.jpg)
+
+*Fotos del juego. Los tres enemigos están quietos para que se vea.*
+
 - **Se despiertan solos** a nivel 20 con el Nen abierto, y se ponen en la primera ranura libre de la barra. Si está llena, se equipan con **H**.
 - **La tercera pestaña del carnet** enseña el tuyo: qué hace, qué cuesta, cuánto tarda y, mientras duerme, cuánto te falta.
 - **No todos se pagan solo con aura.** La barra enseña con qué se paga cada uno: vida (♥) o comida. El de los vampiros cuesta las dos cosas, así que enseña el aura abajo y los viales que te quedan arriba.
