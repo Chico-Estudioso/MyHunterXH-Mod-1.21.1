@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Recién hecho** | El paso 2 de la fase 6: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | El paso 3 de la fase 6: los seis [Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), que se despiertan a nivel 20. Con ellos sirven las cinco piezas que esperan |
-| **Después** | [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro, y las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2) con la primera bestia de Blockbench |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de La Caldera, R18 a R21 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · acceso a Blockbench · probar T11 y T13–T281 |
+| **Recién hecho** | El paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Espera a que el autor conteste R18 a R21** |
+| **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2) con la primera bestia de Blockbench |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de La Caldera, R18 a R21 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · acceso a Blockbench · probar T11 y T13–T289 |
 
 ## Cómo se lee
 
@@ -482,8 +482,8 @@ Fase 6 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 | RA3 | Lo que se le nota, sobre la propia skin, y esconderlo | 🔀 | #330 |
 | RA4 | El carnet, con lo que solo tiene cada una | 🔀 | #330 |
 | RA5 | La carne de los caníbales | 🔀 | #330 |
-| RA6 | Las seis mesas y las sesenta piezas (cinco esperan a RA7) | 🔀 | #331 |
-| RA7 | Los seis Hatsus de nacimiento | 🎨 | |
+| RA6 | Las seis mesas y las sesenta piezas | 🔀 | #331 |
+| RA7 | Los seis Hatsus de nacimiento, su pestaña en el carnet y las cinco piezas que los mejoran | 🔀 | #331 |
 | RA8 | Las diez aguas, y la sangre y la carne con nota | 🔀 | #331 |
 | RA9 | Las piezas se ven en el cuerpo, y su pantalla | 🔀 | #331 |
 
@@ -794,12 +794,32 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T279 | Cambiar de piezas siendo autómata | #331 | 🔀 | Desde el carnet, lejos de la mesa, y la bodega |
 | T280 | Cómo se ven | #331 | 🔀 | Con tu skin, en primera persona y con la túnica |
 | T281 | Los latidos | #331 | 🔀 | Vampiro, hombre lobo o caníbal con su pieza: un corazón sobre los heridos, también tras una pared |
+| T282 | Despertar el Hatsu de nacimiento | #331 | 🔀 | Llegar a nivel 20, o `/hxh raza hatsu`. ¿Se entiende el aviso y dónde está? |
+| T283 | Rayo vital | #331 | 🔀 | ¿Da miedo aguantarlo? ¿Compensa soltarlo a tiempo? |
+| T284 | Control de sangre | #331 | 🔀 | Los dos toques, de pie y agachado. ¿Se nota la reserva? |
+| T285 | Brazo de cable | #331 | 🔀 | Subir a un tejado y traerse a alguien. ¿Da tirones? |
+| T286 | Marea | #331 | 🔀 | En seco y al salir del agua. ¿Se combina con hielo o rayo? |
+| T287 | Aullido | #331 | 🔀 | En medio de un campamento, y con un amigo o alguien del clan al lado |
+| T288 | Mollogones | #331 | 🔀 | ¿Se ven bien los brazos? ¿Trepar va suave? ¿Ayudan sin pelear por ti? |
+| T289 | Las cinco piezas que los mejoran | #331 | 🔀 | Con una D y con una SS. ¿Se nota? |
 
 ---
 
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-27 — Las razas, paso 3 (#331)
+
+- **Hecho:** RA7. Los seis Hatsus de nacimiento, con sus iconos, gestos, elemento, heridas y pruebas. **Con esto se cierra la fase 6.**
+- **Ya sirven** las cinco piezas que esperaban: Coágulo, Reserva, Cable largo, Agua de mar y Brazos largos.
+- **Decidido:** no cuentan como aprendidos. Si contaran, llegar a nivel 20 daría gratis el logro de saber tres Hatsus y adelantaría una prueba de estrella.
+- **Decidido:** no son de ningún tipo de Nen, así que a nadie le cuestan de más y nadie puede copiarlos.
+- **Decidido:** se duermen durante el reto del tercer acto, como todo lo demás. Está apuntado en [`DECISIONES.md`](DECISIONES.md) por si se quiere cambiar.
+- **Decidido:** los mollogones no pegan a quien no va a por ti, y a un jefe le paran medio golpe, no uno entero.
+- **Decidido:** el golpe de un Hatsu ya no cuenta como golpe de cerca para lo que da cada raza. Antes un vampiro se curaba también con los suyos.
+- **Los números,** en `BALANCE.md` §35.
+- **Sin probar en juego:** T282–T289.
 
 ### 2026-12-27 — Las razas, paso 2 (#331)
 

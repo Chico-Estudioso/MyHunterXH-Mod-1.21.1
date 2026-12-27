@@ -1,6 +1,6 @@
 # Las seis razas: cómo son y cómo se harán
 
-✅ **Confirmado por el autor el 2026-12-27. Los pasos 1 y 2 ya están en el juego**, sin probar todavía. Recoge lo que pidió el 2026-12-26: autómatas que se mejoran por piezas, la tribu caníbal, un carnet y una mesa para cada raza, un Hatsu
+✅ **Confirmado por el autor el 2026-12-27. Los pasos 1, 2 y 3 ya están en el juego**, sin probar todavía. Recoge lo que pidió el 2026-12-26: autómatas que se mejoran por piezas, la tribu caníbal, un carnet y una mesa para cada raza, un Hatsu
 que aprende solo todo el que sea de esa raza, **piezas con su pega para las seis** y un rayo que cuesta vida para los humanos. Sale de la [propuesta de razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md).
 
 - 🟦 **Tuyo**: lo que has pedido.
@@ -122,9 +122,9 @@ Si todas se mejoran igual, a ellos les queda esto: 🟨 **guardan las piezas que
 - **Trofeos:** solo valen los de un alfa o los de una presa de nivel 20 o más.
 - **Partes y carne:** como hasta ahora, con la nota de la caza o la de quien venciste.
 
-### Las que esperan
+### Las que mejoran tu Hatsu
 
-Cinco mejoran el Hatsu de nacimiento, que llega en el paso 3: **Coágulo, Reserva, Cable largo, Agua de mar y Brazos largos**. Salen en la pantalla con un aviso y no se dejan hacer todavía.
+Cinco tocan el [Hatsu de nacimiento](#los-tres-hatsus): **Coágulo, Cable largo y Agua de mar** lo hacen llegar más lejos y tardar más en volver; **Reserva** guarda más viales; **Brazos largos** hace que duren más y que gasten más comida.
 
 ### Las sesenta
 
@@ -224,7 +224,7 @@ Cinco mejoran el Hatsu de nacimiento, que llega en el paso 3: **Coágulo, Reserv
 
 | | Cómo se consigue | Quién lo tiene |
 |---|---|---|
-| **El de nacimiento** 🟦 | Se despierta solo al llegar a **nivel 20**. 🟨 Te avisa el Teléfono, y no se pierde al renacer | Todos los de esa raza |
+| **El de nacimiento** 🟦 | Se despierta solo al llegar a **nivel 20**. 🟨 Te avisa un mensaje, y no se pierde al renacer | Todos los de esa raza |
 | **El de la aldea** | Te lo enseñan al encontrarla, en el tercer acto | Quien llegue |
 | **La forma** | Venciendo a quien la guarda | Quien gane el torneo |
 
@@ -245,7 +245,18 @@ De los dos primeros, uno es útil y el otro hace daño, como pediste. Todos son 
 | **Mollogones del hambre** (caníbales) | 🟦 Te salen **cuatro tentáculos de la espalda** que te apoyan solos durante doce segundos: pegan a quien se acerque, paran algún golpe y te dejan trepar paredes | Hambre, no aura |
 | **Dentellada** (caníbales) | Un mordisco que cura más cuanto más herido esté el otro | Aura |
 
-Van en la barra como cualquier otro. Los que hacen daño pegan lo mismo que un Hatsu normal de su nivel, y cuanto más hace uno, más tarda en volver. Las cifras se ponen al construirlos, midiéndolas en la CI.
+Van en la barra como cualquier otro. Los que hacen daño pegan lo mismo que un Hatsu normal de su nivel, y cuanto más hace uno, más tarda en volver. Las cifras medidas, en [`BALANCE.md` §35](../BALANCE.md).
+
+### Los seis de nacimiento, en el juego
+
+- **Se despiertan solos** a nivel 20 con el Nen abierto, y se ponen en la primera ranura libre de la barra. Si está llena, se equipan con **H**.
+- **La tercera pestaña del carnet** enseña el tuyo: qué hace, qué cuesta, cuánto tarda y, mientras duerme, cuánto te falta.
+- **No todos se pagan con aura.** La barra enseña con qué se paga cada uno: vida (♥), los viales que te quedan o la comida.
+- **Nadie te lo puede enseñar, copiar ni robar**, y no cuenta para las pruebas que piden aprender Hatsus de un instructor.
+- **Durante el reto del tercer acto se duerme**, como todos los demás: ahí solo vale lo que elegiste al renacer.
+- **Control de sangre:** la reserva empieza con tres viales. Es distinta de los viales de cristal que llevas encima, que son para las piezas.
+- **Brazo de cable:** al llegar a una pared da un último tirón hacia arriba, para subirte a la cornisa.
+- **Mollogones:** solo pegan a quien va a por ti. A una vaca o a un aldeano no los tocan. Si te agachas contra una pared, te quedas agarrado.
 
 ### El Rayo vital
 
@@ -299,7 +310,7 @@ Me gusta mucho, porque cambia de verdad cómo juegas. Cuatro cosas para que no d
 |---|---|---|
 | ✅ **1. Quién eres** | El paso nuevo del creador de personaje con las seis en 3D, lo que se le da mejor y peor a cada una, y el carnet | No |
 | ✅ **2. Tu cuerpo** | Las seis mesas y las sesenta piezas, con su nota y su pega, y de dónde sale cada una | No |
-| **3. El Hatsu de nacimiento** | Los seis, con sus gestos, iconos y pruebas | No |
+| ✅ **3. El Hatsu de nacimiento** | Los seis, con sus gestos, iconos y pruebas | No |
 | **4. La aldea** (fase 7) | El segundo Hatsu y el torneo | Solo adornos |
 | **5. La forma** (fase 7) | Primero cómo se usan. El aspecto, cuando tengas los modelos | Sí |
 
@@ -317,5 +328,5 @@ nacimiento a nivel 20, y no se pierde al renacer · **R15** las piezas, justo de
 - **Elegir raza no cambia nada de pelear:** ni daño, ni velocidad de golpe, ni vida, ni armadura. Lo comprueba `RaceTests.noRaceHitsHarder`.
 - **Matar a un aldeano de Minecraft** ya hace que se hable mal de ti, seas de la raza que seas. Antes solo contaba la gente del mod.
 - **El olor** solo lo ve quien lo huele: es un rastro corto que sale hacia la presa, no la señala.
-- **Por ahora el carnet solo tiene su primera página.** Las piezas y los Hatsus llegan con los pasos 2 y 3.
-- **Para probar:** `/hxh raza <humana|vampiro|automata|agua|lobo|canibal>`.
+- **Al carnet le falta una página:** «Tu gente», que llega con la aldea.
+- **Para probar:** `/hxh raza <humana|vampiro|automata|agua|lobo|canibal>`, `/hxh raza piezas <nota>` y `/hxh raza hatsu`, que despierta el tuyo sin esperar al nivel 20.

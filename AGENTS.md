@@ -158,6 +158,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 57. **Piezas del cuerpo** (`race/piece/`, `docs/DISENO-RAZAS.md`): una pieza es una línea en `Piece` con lo bueno, su pega y de qué se hace (`Need`), su dibujo en `art_templates/race_pieces/generar.py` y sus textos. Lo que cambia es un `Change`: un solo número, que va de lo
     que vale con una D a lo que vale con una SS. Si toca el cuerpo, va en `Pieces.BODY`; si toca algo que pasa, en `PieceEvents`, y siempre se pregunta con `RaceState.worth`. **Ninguna pega más fuerte** (`PieceTests.noPieceHitsHarder`) y ninguna pega deja sin jugar. La nota la da lo que se
     usa: carne y sangre, `Blood.gradeOf`; agua, `Water.grade`. Los modelos de las mesas salen de `art_templates/race_tables/generar.py`. Mirar las fotos `piezas-*` y `raza-*-piezas-*`. Para probar: `/hxh raza piezas <nota>`.
+58. **Hatsus de nacimiento** (`race/birth/`, `docs/DISENO-RAZAS.md`): el de una raza nueva es una clase que hereda de `BirthHatsu` y su línea en `Births.register`, con todo lo que pide cualquier Hatsu y sus textos, `birth.myhunterxh.<id>.price` incluido. No tienen tipo, no se
+    copian y **no cuentan como aprendidos**: quien quiera saber cuántos Hatsus sabe alguien pregunta a `Births.learned`, no a `getLearnedHatsu`. Lo que se paga sin aura va en `canPay`, `mark` y `price`, y nunca quita la última vida (`bleed`). La recarga que cambia según cómo se use, en
+    `restTicks`. Mirar las líneas `HATSU` de la CI y las fotos `nacimiento-*`. Para probar: `/hxh raza hatsu`.
 
 ## Estado del proyecto (traspaso de sesión)
 

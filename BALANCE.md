@@ -952,6 +952,21 @@ Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#las-piezas). Los números
 | El agua cerca del principio | De cada 100 sitios: 35 D, 27 C, 18 B, 12 A, 6 S y 2 SS. Cada 2500 bloques sube una nota, hasta dos; en el Continente, otras dos |
 | La sangre y la carne | La nota del nivel de quien venciste, como en la caza |
 
+## 35. Los Hatsus de nacimiento
+
+Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#los-tres-hatsus). Los números, en `race.birth`. Se despiertan a nivel 20.
+
+| Hatsu | Qué cuesta | Recarga | Qué hace |
+|---|---|---|---|
+| Rayo vital | 2,5 % de la vida por golpe | 5 s, y 2,5 más por cada segundo aguantado | De 1 a 6 golpes por segundo. Cada segundo, un 20 % más fuertes. Alcance 16 |
+| Control de sangre | Un vial (caben 3), o un 8 % de la vida | 12 s | Arranca a 8 bloques y cura un 2 % por herido, hasta tres. Lanza, o látigo a 6 bloques |
+| Brazo de cable | 18 de aura | 5 s | Alcance 16. Casi no hace daño |
+| Marea | 26 de aura, 13 mojada | 10 s | 9 bloques, empuja y moja |
+| Aullido | 28 de aura | 18 s | Quietos 2,5 s a 10 bloques. Los tuyos, Velocidad II 8 s |
+| Mollogones | 5 de los 20 puntos de comida | 30 s | 12 s. Un golpe cada 0,8 s a 4,5 bloques, y paran uno cada 4 s |
+
+**Lo que quita cada uno** se mide en la CI a nivel 40, contra dos enemigos sin defensa: son las líneas `HATSU`. Se apuntan aquí en cuanto haya una pasada en verde.
+
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).
 - Afinar vida de Meruem: con su perfil ronda 1160 a nivel 39 (la nota anterior de ~245 no contaba el perfil).

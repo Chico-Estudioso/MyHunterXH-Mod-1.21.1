@@ -65,6 +65,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **D21** | Las cuatro natas nuevas y lo que deja cada renacer | [Razas y prestigio](DISENO-RAZAS-Y-PRESTIGIO.md) |
 | **D22–D23** | Una estatua ahorra los usos que falten, y un solo preparado a la vez | [Ciencia Quimera](DISENO-CIENCIA-QUIMERA.md) |
 | **D24–D27** | Beyra renació antes que el Primero, el cuarto renacer pide acabar el acto, el Primero se llama **Iven**, y contestar a Beyra solo cambia un título | [Segunda Muralla](DISENO-SEGUNDA-MURALLA.md) |
+| **N1** | El Hatsu de nacimiento se duerme durante el reto del tercer acto, como todos los que no elegiste al renacer | [Las razas](DISENO-RAZAS.md#los-seis-de-nacimiento-en-el-juego) |
 | **I1–I4** | El In es para todos, el Gyo dura 8 s y tarda 10, los enemigos corrientes también esconden, y el doble es de dos tipos | [In y Gyo](DISENO-IN-GYO.md) |
 
 ## 6. Sueltas
@@ -79,6 +80,6 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 ## Cerradas hace poco
 
-- ✅ **R6, R7, R8 y R13 a R17** (2026-12-27): todo lo de las razas, como está en [`DISENO-RAZAS.md`](DISENO-RAZAS.md), con dos cambios: los nombres son **Huésped, mollogones y Rampage**, y las formas de pelea duran 45 segundos en vez de un minuto. Ya se están construyendo.
+- ✅ **R6, R7, R8 y R13 a R17** (2026-12-27): todo lo de las razas, como está en [`DISENO-RAZAS.md`](DISENO-RAZAS.md), con dos cambios: los nombres son **Huésped, mollogones y Rampage**, y las formas de pelea duran 45 segundos en vez de un minuto. Ya están las tres primeras partes en el juego; faltan las aldeas y las formas.
 - ✅ **R1, R2, R3, R5 y R12** (2026-12-26): se reinicia lo que piensa la gente, alguien te ve renacer, el último enemigo es el Sin Nombre, la raza se elige, y el orden de las fases.
 - ✅ **D16 y D17**: ya no hacen falta. La raza se elige al crear el personaje, no al renacer.
