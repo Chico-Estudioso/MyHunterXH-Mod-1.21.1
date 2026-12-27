@@ -600,18 +600,4 @@ public final class PieceTests {
         if (!biomes.getHolderOrThrow(Biomes.SWAMP).is(TagKey.create(Registries.BIOME, MyHunterXH.id("swampy")))) helper.fail("Un pantano no es un pantano");
         helper.succeed();
     }
-
-    /** Solo esperan las que mejoran el Hatsu de nacimiento, y mientras tanto no se dejan hacer. */
-    @GameTest(template = FLOOR)
-    public static void onlyBirthPiecesWait(GameTestHelper helper) {
-        Set<Piece> waits = EnumSet.noneOf(Piece.class);
-        for (Piece piece : Piece.values()) if (piece.waits()) waits.add(piece);
-        if (!waits.equals(EnumSet.of(Piece.COAGULO, Piece.RESERVA_HONDA, Piece.CABLE_LARGO, Piece.AGUA_MAR, Piece.BRAZOS_LARGOS))) helper.fail("Esperan " + waits);
-        ServerPlayer p = player(helper, Race.VAMPIRO, new Vec3(2, 2, 2));
-        helper.setBlock(new BlockPos(3, 2, 2), ModBlocks.RACE_TABLES.get(Race.VAMPIRO).get());
-        p.getInventory().add(Pieces.sample(Piece.COAGULO, Grade.SS));
-        Pieces.make(p, Piece.COAGULO, Grade.SS);
-        if (state(p).worn(Slot.BRAZOS) != null) helper.fail("Se hace una que todavía no sirve para nada");
-        helper.succeed();
-    }
 }

@@ -22,6 +22,7 @@ import com.myhunterxh.hatsu.custom.Teaching;
 import com.myhunterxh.hatsu.element.Element;
 import com.myhunterxh.hatsu.element.Elements;
 import com.myhunterxh.items.ConjuredCopy;
+import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -33,6 +34,9 @@ import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.network.ActivateHatsuPacket;
 import com.myhunterxh.network.ChargedHatsuPacket;
 import com.myhunterxh.network.StartCastPacket;
+import com.myhunterxh.race.Race;
+import com.myhunterxh.race.Races;
+import com.myhunterxh.race.birth.BirthHatsu;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -106,6 +110,7 @@ public final class HatsuTests {
         final Vec3 spot;
         HatsuTechnique tech;
         Mob a, b;
+        int food;
         float lostA, lostB, spent, healed, hurt, fastest, pulled;
         private float lastA, lastB, lastAura, lastHealth;
         /** Los elementos que se han llegado a quedar en alguno de los dos. */
@@ -160,6 +165,8 @@ public final class HatsuTests {
         void reset(HatsuTechnique next) {
             clear();
             tech = next;
+            // Cada Hatsu de nacimiento, con su raza. Los demás, con quien no tiene nada a favor ni en contra.
+            Races.become(p, next instanceof BirthHatsu birth ? birth.race : Race.HUMANA, HunterClan.NONE);
             lostA = lostB = spent = healed = hurt = fastest = pulled = 0;
             worn.clear();
             onFoe.clear();
@@ -172,6 +179,7 @@ public final class HatsuTests {
             p.getInventory().clearContent();
             p.setHealth(p.getMaxHealth());
             p.getFoodData().setFoodLevel(10); // con hambre no se cura solo
+            food = p.getFoodData().getFoodLevel();
             p.setAbsorptionAmount(0);
             cap.setNenType(tech.type());
             cap.learnHatsu(tech.id());
@@ -362,6 +370,17 @@ public final class HatsuTests {
         trial("nen_copy", s -> s.cap.setLastHatsu("nen_ball"), s -> s.hits(20));
         trial("aura_reading", s -> s.foeHas("analyzed", "glowing"));
         trial("nen_insight", s -> s.hits(20) + s.foeHas("bound", "weakness:3"));
+        // De nacimiento
+        trial("rayo_vital", s -> s.hits(200) + s.check(s.hurt >= 5 && s.p.getHealth() >= 2, "cuesta " + s.hurt + " de vida"));
+        TRIALS.put("control_sangre", new Trial(2, s -> {
+            s.health(s.a, 900);
+            s.health(s.b, 400); // a medias: solo se le saca sangre a quien está herido
+            s.b.setHealth(300);
+        }, (s, t) -> {}, s -> s.hits(60) + s.check(s.lostB > 20, "no le saca sangre al herido")));
+        trial("brazo_cable", s -> s.hits(10) + s.check(s.pulled > 0.5, "no tira"));
+        trial("marea", s -> s.hitsBoth(40) + s.check(s.pulled > 0.5, "no empuja"));
+        trial("aullido", s -> s.foeHas("bound") + s.selfHas("speed:2"));
+        trial("mollogones", s -> s.check(s.lostA + s.lostB >= 100, "daña " + (s.lostA + s.lostB)));
     }
 
     /** El paquete, como si llegara de ese jugador. */
@@ -448,7 +467,9 @@ public final class HatsuTests {
             if (tick < WINDOW - 1) return;
 
             String missing = trial.after.apply(s);
-            if (s.spent <= 0) missing += " no gasta aura;";
+            // Los de nacimiento pueden pagarse con vida, con sangre o con comida.
+            boolean paid = s.spent > 0 || tech instanceof BirthHatsu && (s.hurt > 0 || s.p.getFoodData().getFoodLevel() < s.food);
+            if (!paid) missing += " no gasta nada;";
             if (tech.cooldownTicks() > 0) missing += s.sees("recarga");
             // El loadout no miente: el elemento que enseña es el que deja. El veneno no le hace nada a un muerto viviente.
             for (Element e : Elements.of(tech, s.cap)) if (e.stays && e != Element.VENENO && !s.worn.contains(e)) missing += " enseña " + e + " y no lo deja;";
@@ -456,7 +477,8 @@ public final class HatsuTests {
             boolean touches = s.lostA + s.lostB > 0 || !s.onFoe.isEmpty() || !s.onOther.isEmpty();
             if (!touches && s.pulled <= 0.5 && !InHandler.PLAIN.contains(tech.id())) missing += " no toca a nadie y no está en InHandler.PLAIN;";
             // Que se mueva no cuenta aquí: un doble que pasea también empuja al que se cruza.
-            if (touches && InHandler.PLAIN.contains(tech.id())) missing += " toca a alguien y está en InHandler.PLAIN;";
+            // Y lo que golpean los mollogones, tampoco: es a la vista y mucho después de lanzarlo.
+            if (touches && InHandler.PLAIN.contains(tech.id()) && !tech.id().equals("mollogones")) missing += " toca a alguien y está en InHandler.PLAIN;";
             s.saw.remove("recarga");
             // Entre los dos: una salva teledirigida puede irse entera al de al lado, que está igual de cerca.
             float dealt = s.lostA + s.lostB;
