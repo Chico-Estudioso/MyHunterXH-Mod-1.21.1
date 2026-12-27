@@ -30,6 +30,7 @@ Las bestias, las personas y las Calamidades del Continente, y los cuerpos de la 
 - El golpe de un Hatsu ya no cura a un vampiro como si fuera un golpe de cerca.
 - Las cifras con decimales salen con coma en español y con punto en inglés.
 - El Libro tiene una página sobre ellos. Para probarlos: `/hxh raza hatsu`.
+- **Cerrar la partida todavía podía quedarse en «Guardando mundo»** de vez en cuando, después de cargar mucho terreno. Arreglado.
 
 ## [0.103.0] — 2026-12-27 — Las piezas del cuerpo
 

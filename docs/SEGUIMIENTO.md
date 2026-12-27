@@ -432,7 +432,7 @@ Fase 2 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 | LL3 | Intro para pasar de frase, sin saltarse nada | 🔀 | #327 |
 | LL4 | Pestaña Mensajes: lo dicho se puede volver a leer | 🔀 | #327 |
 | LL5 | Timbre, descolgar, colgar y una voz con su tono para cada persona | 🔀 | #327 |
-| LL6 | Que cerrar la partida no se quede en «Guardando mundo» (fallo de Minecraft) | 🔀 | #327 |
+| LL6 | Que cerrar la partida no se quede en «Guardando mundo» (fallo de Minecraft) | 🔀 | #327, #331 |
 
 ### Bloque 33 — Los edificios y los bloques de antes
 
@@ -820,6 +820,8 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Decidido:** se duermen durante el reto del tercer acto, como todo lo demás. Está apuntado en [`DECISIONES.md`](DECISIONES.md) por si se quiere cambiar.
 - **Decidido:** los mollogones no pegan a quien no va a por ti, y a un jefe le paran medio golpe, no uno entero.
 - **Decidido:** el golpe de un Hatsu ya no cuenta como golpe de cerca para lo que da cada raza. Antes un vampiro se curaba también con los suyos.
+- **Encontrado:** el cuelgue al cerrar volvió a salir en la CI, con el `.jar` instalado. El límite de tiempo de #327 no bastaba. Al cerrar, Minecraft solo atiende el terreno a medio generar si le
+  sobra tiempo en esa vuelta, y soltar el terreno sobrante se lo comía entero: los dos se esperaban para siempre. `dimension/Closing` lo atiende siempre, y lo prueba `ServerSmokeTests.closingServesWhoWaits`.
 - **Los números,** en `BALANCE.md` §35.
 - **Sin probar en juego:** T282–T289.
 
