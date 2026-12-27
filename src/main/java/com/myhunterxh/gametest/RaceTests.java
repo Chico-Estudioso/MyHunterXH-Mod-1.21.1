@@ -4,6 +4,7 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.common.registry.ModItems;
+import com.myhunterxh.hunt.Grade;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapability;
@@ -283,7 +284,7 @@ public final class RaceTests {
         Races.become(p, Race.HUMANA, HunterClan.NONE);
         if (beat(p, 10) != 0) helper.fail("A una persona también le cae carne");
 
-        ItemStack piece = Flesh.NEN.piece(EntityType.VILLAGER);
+        ItemStack piece = Flesh.NEN.piece(EntityType.VILLAGER, Grade.B);
         p.getFoodData().setFoodLevel(5);
         if (piece.use(level, p, InteractionHand.MAIN_HAND).getResult().consumesAction()) helper.fail("Una persona se la puede comer");
         Races.become(p, Race.CANIBAL, HunterClan.NONE);
