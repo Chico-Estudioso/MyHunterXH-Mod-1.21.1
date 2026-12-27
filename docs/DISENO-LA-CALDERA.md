@@ -1,9 +1,9 @@
 # La Caldera: una montaña con una fábrica dentro
 
-🎨 **Propuesta. No hay nada construido y no se empieza hasta que el autor confirme la historia.** Pedida el 2026-12-26, para cuando acabe otros lotes.
+✅ **Confirmada entera por el autor el 2026-12-27**, historia incluida. Todavía no hay nada construido: es lo siguiente. Pedida el 2026-12-26.
 
 - 🟦 **Tuyo**: una montaña que se sube, con un valle en medio. Dentro, una aldea industrial con casas y una fábrica grande en el centro. Como mucho tres en todo el mundo.
-- 🟨 **Mío**: el nombre, la historia, qué pasa en cada una y qué da. Se puede cambiar sin romper nada.
+- 🟨 **Mío, y ya confirmado**: el nombre, la historia, qué pasa en cada una y qué da.
 
 ![La Caldera desde arriba y cortada por la mitad](img/caldera-boceto.jpg)
 
@@ -64,11 +64,11 @@ Es la recompensa de verdad, y sirve a las seis razas.
 - Sería lo más grande que genera el mod en el mundo normal. Se levanta trozo a trozo según te acercas, así que no pesa más que cualquier otro terreno.
 - La gente del pueblo solo está cuando hay alguien cerca.
 
-## Lo que falta por confirmar
+## Lo que se confirmó
 
-| | Pregunta | Por defecto |
+| | Qué | Respuesta |
 |---|---|---|
-| **R18** | ¿Vale la historia: hicieron sin saberlo las máquinas del Sangrador, y ahora hacen lo contrario? | Sí |
-| **R19** | ¿Vale que el primer autómata acabara aquí, y que sea una de sus pistas? | Sí |
-| **R20** | ¿Tres distintas: encendida, tomada y apagada? | Sí |
-| **R21** | ¿La Prensa como recompensa, tres de una nota por una de la siguiente? | Sí |
+| **R18** | La historia: hicieron sin saberlo las máquinas del Sangrador, y ahora hacen lo contrario | ✅ Sí |
+| **R19** | El primer autómata acabó aquí, y es una de sus pistas | ✅ Sí |
+| **R20** | Tres distintas: encendida, tomada y apagada | ✅ Sí |
+| **R21** | La Prensa como recompensa, tres de una nota por una de la siguiente | ✅ Sí |

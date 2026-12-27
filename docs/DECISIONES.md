@@ -6,18 +6,7 @@ Con cada una va lo que haré si dices que sí. Para contestar basta con «sí a 
 
 Última actualización: **2026-12-27**
 
-## 1. La Caldera
-
-La montaña con la fábrica dentro. Todo está en **[`DISENO-LA-CALDERA.md`](DISENO-LA-CALDERA.md)**. Va después de las razas: es lo siguiente que necesita respuesta.
-
-| | Pregunta | Por defecto |
-|---|---|---|
-| **R18** | ¿Vale su historia: hicieron sin saberlo las máquinas del Sangrador? | Sí |
-| **R19** | ¿El primer autómata acabó aquí, y es una de sus pistas? | Sí |
-| **R20** | ¿Tres distintas: encendida, tomada y apagada? | Sí |
-| **R21** | ¿La Prensa como recompensa? | Sí |
-
-## 2. La escena del primer renacer
+## 1. La escena del primer renacer
 
 Confirmaste que alguien te ve renacer (R2). Para escribir la escena falta esto. Está en **[`GUION-PRIMER-RENACER.md`](GUION-PRIMER-RENACER.md)**.
 
@@ -29,7 +18,7 @@ Confirmaste que alguien te ve renacer (R2). Para escribir la escena falta esto. 
 | **L5** | ¿Se enseñan las siluetas de lo que viene, sin nombres? | Sí |
 | **L6** | ¿Mauro, seco y con guasa? | Sí |
 
-## 3. Tu origen y el mundo
+## 2. Tu origen y el mundo
 
 Para las fases 7 en adelante. Están en **[`PROPUESTA-RAZAS-Y-MUNDO.md`](PROPUESTA-RAZAS-Y-MUNDO.md)**.
 
@@ -40,7 +29,7 @@ Para las fases 7 en adelante. Están en **[`PROPUESTA-RAZAS-Y-MUNDO.md`](PROPUES
 | **R10** | ¿Pueden vivir personas en el Continente antes de Blockbench? | Sí, solo personas |
 | **R11** | ¿Los asaltos a casa son solo si la registras, sin romper ni robar? | Sí |
 
-## 4. Las bestias que hablan
+## 3. Las bestias que hablan
 
 Sin prisa. Están en **[`GUION-BESTIAS.md`](GUION-BESTIAS.md)**.
 
@@ -52,7 +41,7 @@ Sin prisa. Están en **[`GUION-BESTIAS.md`](GUION-BESTIAS.md)**.
 | **B4** | ¿Tienen que ver con el Primero o con el talismán? | No |
 | **B5** | ¿Se habla con ella desde que se consigue? | Sí |
 
-## 5. Ya está en el juego así
+## 4. Ya está en el juego así
 
 Se construyó con la opción por defecto. **No hace falta contestar**, solo decirlo si quieres cambiar alguna.
 
@@ -68,7 +57,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **N1** | El Hatsu de nacimiento se duerme durante el reto del tercer acto, como todos los que no elegiste al renacer | [Las razas](DISENO-RAZAS.md#los-seis-de-nacimiento-en-el-juego) |
 | **I1–I4** | El In es para todos, el Gyo dura 8 s y tarda 10, los enemigos corrientes también esconden, y el doble es de dos tipos | [In y Gyo](DISENO-IN-GYO.md) |
 
-## 6. Sueltas
+## 5. Sueltas
 
 | Qué | Por qué importa |
 |---|---|
@@ -80,6 +69,8 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 ## Cerradas hace poco
 
+- ✅ **R18 a R21** (2026-12-27): La Caldera entera, como está en [`DISENO-LA-CALDERA.md`](DISENO-LA-CALDERA.md): su historia, el primer autómata, las tres distintas y la Prensa. **Es lo siguiente que se construye.**
+- ✅ **Control de sangre** (2026-12-27): cuesta aura y un poco de sangre, no solo sangre.
 - ✅ **R6, R7, R8 y R13 a R17** (2026-12-27): todo lo de las razas, como está en [`DISENO-RAZAS.md`](DISENO-RAZAS.md), con dos cambios: los nombres son **Huésped, mollogones y Rampage**, y las formas de pelea duran 45 segundos en vez de un minuto. Ya están las tres primeras partes en el juego; faltan las aldeas y las formas.
 - ✅ **R1, R2, R3, R5 y R12** (2026-12-26): se reinicia lo que piensa la gente, alguien te ve renacer, el último enemigo es el Sin Nombre, la raza se elige, y el orden de las fases.
 - ✅ **D16 y D17**: ya no hacen falta. La raza se elige al crear el personaje, no al renacer.

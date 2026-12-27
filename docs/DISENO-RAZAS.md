@@ -234,7 +234,7 @@ De los dos primeros, uno es útil y el otro hace daño, como pediste. Todos son 
 |---|---|---|
 | **Rayo vital** (humana) | 🟦 Un rayo continuo que pega cada vez más fuerte y más seguido. [Abajo, entero](#el-rayo-vital) | 🟦 Tu vida |
 | **Bandada** (humana) | Una nube de cuervos: quien esté cerca te pierde de vista, y tú ves dónde está cada uno | Aura |
-| **Control de sangre** (vampiros) | Dos toques. El primero arranca la sangre de los heridos de alrededor, les duele y te cura un poco. El segundo la lanza: de pie es una **lanza** contra uno; agachado, un **látigo** contra todos los de delante | Un vial de la reserva. Sin viales, tu propia vida |
+| **Control de sangre** (vampiros) | Dos toques. El primero arranca la sangre de los heridos de alrededor, les duele y te cura un poco. El segundo la lanza: de pie es una **lanza** contra uno; agachado, un **látigo** contra todos los de delante | 🟦 Aura y un poco de sangre: un vial de la reserva o, sin viales, un 4 % de tu vida |
 | **Niebla roja** (vampiros) | Dos segundos hecho niebla: nadie te toca y atraviesas a la gente | Aura |
 | **Brazo de cable** (autómatas) | El brazo sale disparado. A un bloque, te lleva; a un enemigo, te lo trae. A un jefe no lo mueve: te lleva a ti | Aura |
 | **Cañón del núcleo** (autómatas) | Se carga y sale un rayo. Después, unos segundos sin las piezas | Aura y calor |
@@ -251,10 +251,10 @@ Van en la barra como cualquier otro. Los que hacen daño pegan lo mismo que un H
 
 - **Se despiertan solos** a nivel 20 con el Nen abierto, y se ponen en la primera ranura libre de la barra. Si está llena, se equipan con **H**.
 - **La tercera pestaña del carnet** enseña el tuyo: qué hace, qué cuesta, cuánto tarda y, mientras duerme, cuánto te falta.
-- **No todos se pagan con aura.** La barra enseña con qué se paga cada uno: vida (♥), los viales que te quedan o la comida.
+- **No todos se pagan solo con aura.** La barra enseña con qué se paga cada uno: vida (♥) o comida. El de los vampiros cuesta las dos cosas, así que enseña el aura abajo y los viales que te quedan arriba.
 - **Nadie te lo puede enseñar, copiar ni robar**, y no cuenta para las pruebas que piden aprender Hatsus de un instructor.
 - **Durante el reto del tercer acto se duerme**, como todos los demás: ahí solo vale lo que elegiste al renacer.
-- **Control de sangre:** la reserva empieza con tres viales. Es distinta de los viales de cristal que llevas encima, que son para las piezas.
+- **Control de sangre:** la sangre va envuelta en tu aura, y se ve. La reserva empieza con tres viales. Es distinta de los viales de cristal que llevas encima, que son para las piezas.
 - **Brazo de cable:** al llegar a una pared da un último tirón hacia arriba, para subirte a la cornisa.
 - **Mollogones:** solo pegan a quien va a por ti. A una vaca o a un aldeano no los tocan. Si te agachas contra una pared, te quedas agarrado.
 

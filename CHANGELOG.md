@@ -20,7 +20,7 @@ Las bestias, las personas y las Calamidades del Continente, y los cuerpos de la 
 **Cada raza nace con un Hatsu que nadie más tiene. Se despierta solo a nivel 20 y no se pierde al renacer.**
 
 - **Rayo vital** (humana): un rayo que cada segundo pega más y más seguido, a cambio de tu vida. Se corta al quedarte en un corazón, y mientras dura no te cura nada.
-- **Control de sangre** (vampiros): el primer toque arranca sangre a los heridos y el segundo la lanza. De pie es una lanza; agachado, un látigo. Gasta viales de una reserva que se llena al vencer.
+- **Control de sangre** (vampiros): el primer toque arranca sangre a los heridos y el segundo la lanza. De pie es una lanza; agachado, un látigo. Cuesta aura y un poco de sangre: un vial de una reserva que se llena al vencer o, sin viales, algo de tu vida.
 - **Brazo de cable** (autómatas): te lleva a donde apuntes o te trae a quien apuntes. A los jefes no los mueve: vas tú.
 - **Marea** (gente del agua): una ola que empuja, moja y apaga el fuego. Recién salida del agua cuesta la mitad.
 - **Aullido** (hombres lobo): deja quietos a los enemigos y hace correr a los tuyos.

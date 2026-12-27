@@ -959,7 +959,7 @@ Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#los-tres-hatsus). Los nú
 | Hatsu | Qué cuesta | Recarga | Qué hace |
 |---|---|---|---|
 | Rayo vital | 2,5 % de la vida por golpe | 5 s, y 2,5 más por cada segundo aguantado | De 1 a 6 golpes por segundo. Cada segundo, un 20 % más fuertes. Alcance 16 |
-| Control de sangre | Un vial (caben 3), o un 8 % de la vida | 12 s | Arranca a 8 bloques y cura un 2 % por herido, hasta tres. Lanza, o látigo a 6 bloques |
+| Control de sangre | 16 de aura y un vial (caben 3), o un 4 % de la vida | 12 s | Arranca a 8 bloques y cura un 2 % por herido, hasta tres. Lanza, o látigo a 6 bloques |
 | Brazo de cable | 18 de aura | 5 s | Alcance 16. Casi no hace daño |
 | Marea | 26 de aura, 13 mojada | 10 s | 9 bloques, empuja y moja |
 | Aullido | 28 de aura | 18 s | Quietos 2,5 s a 10 bloques. Los tuyos, Velocidad II 8 s |
