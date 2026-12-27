@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Recién hecho** | El paso 1 de la fase 6: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | El paso 2 de la fase 6: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega. Luego, el paso 3: los seis [Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus) |
+| **Recién hecho** | El paso 2 de la fase 6: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | El paso 3 de la fase 6: los seis [Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), que se despiertan a nivel 20. Con ellos sirven las cinco piezas que esperan |
 | **Después** | [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro, y las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2) con la primera bestia de Blockbench |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de La Caldera, R18 a R21 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · acceso a Blockbench · probar T11 y T13–T273 |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de La Caldera, R18 a R21 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · acceso a Blockbench · probar T11 y T13–T281 |
 
 ## Cómo se lee
 
@@ -482,8 +482,10 @@ Fase 6 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 | RA3 | Lo que se le nota, sobre la propia skin, y esconderlo | 🔀 | #330 |
 | RA4 | El carnet, con lo que solo tiene cada una | 🔀 | #330 |
 | RA5 | La carne de los caníbales | 🔀 | #330 |
-| RA6 | Las seis mesas y las sesenta piezas | 🎨 | |
+| RA6 | Las seis mesas y las sesenta piezas (cinco esperan a RA7) | 🔀 | #331 |
 | RA7 | Los seis Hatsus de nacimiento | 🎨 | |
+| RA8 | Las diez aguas, y la sangre y la carne con nota | 🔀 | #331 |
+| RA9 | Las piezas se ven en el cuerpo, y su pantalla | 🔀 | #331 |
 
 ### En paralelo
 
@@ -784,12 +786,32 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T271 | Hombres lobo | #330 | 🔀 | Agacharse para oler. ¿Ayuda a cazar? Y una noche de luna llena |
 | T272 | Caníbales | #330 | 🔀 | ¿Se puede vivir solo de lo que vences? ¿Falta carne o sobra? |
 | T273 | El carnet | #330 | 🔀 | Desde la Tarjeta de Cazador, arriba a la derecha |
+| T274 | Hacerse una pieza | #331 | 🔀 | `/hxh raza piezas B` y a la mesa. ¿Se entiende qué da y qué quita antes de hacerla? |
+| T275 | La nota | #331 | 🔀 | La misma pieza con D y con SS. ¿Se nota la diferencia? ¿Con D compensa ponérsela? |
+| T276 | Piezas de humano, autómata y hombre lobo | #331 | 🔀 | Cazando de verdad. ¿Cuesta demasiado juntar partes de buena nota? |
+| T277 | La sangre de los vampiros | #331 | 🔀 | Viales vacíos encima y a pelear. ¿Se entiende que se llenan solos? |
+| T278 | Las diez aguas | #331 | 🔀 | ¿Se encuentran? ¿Avisa el juego de que ahí hay una? |
+| T279 | Cambiar de piezas siendo autómata | #331 | 🔀 | Desde el carnet, lejos de la mesa, y la bodega |
+| T280 | Cómo se ven | #331 | 🔀 | Con tu skin, en primera persona y con la túnica |
+| T281 | Los latidos | #331 | 🔀 | Vampiro, hombre lobo o caníbal con su pieza: un corazón sobre los heridos, también tras una pared |
 
 ---
 
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-27 — Las razas, paso 2 (#331)
+
+- **Hecho:** RA6, RA8 y RA9. Las sesenta piezas del diseño, con sus nombres.
+- **Decidido:** cada pieza pide dos de lo suyo. Los autómatas ponen además cuatro lingotes de hierro, porque son los únicos que no pierden lo que se quitan.
+- **Decidido:** el agua de un sitio tiene siempre la misma nota. Para una mejor hay que ir a otro sitio, no llenar frascos hasta que toque.
+- **Decidido:** con la peor nota se sigue subiendo un bloque de un salto y cualquier comida alimenta algo. Una pega molesta, pero no te deja sin jugar.
+- **Decidido:** nadie se toca una pieza en mitad de una pelea. Hacen falta diez segundos de calma.
+- **Encontrado:** los viales de cristal vacíos no se podían conseguir de ninguna manera. Ahora se fabrican.
+- **Esperan al paso 3** cinco piezas que mejoran el Hatsu de nacimiento: Coágulo, Reserva, Cable largo, Agua de mar y Brazos largos. Salen en la pantalla, pero no se dejan hacer.
+- **Los números,** en `BALANCE.md` §34.
+- **Sin probar en juego:** T274–T281.
 
 ### 2026-12-27 — Las razas, paso 1 (#330)
 

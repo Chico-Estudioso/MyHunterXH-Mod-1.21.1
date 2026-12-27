@@ -925,6 +925,33 @@ Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md). Los números, en `race`
 **Dos linajes sí ayudan a pegar:** Kurta (+1,5 de ataque, y un 35 % más a golpes por debajo de media vida) y Netero (un 25 % más de velocidad de golpe). Estaban de antes. Ahora que el linaje es solo de los humanos, un
 humano de esos dos pega más que cualquier otra raza. Lo compensa que no tiene nada más. Si en juego se nota demasiado, se bajan esos dos, no se suben las razas.
 
+## 34. Las piezas del cuerpo
+
+Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#las-piezas). Los números, en `race.pieces`: cada cosa tiene lo que vale con una D y con una SS, y entre medias sube a pasos iguales.
+
+**Ninguna sube el daño, la velocidad de golpe, la vida ni la armadura.** Dos bajan un poco la velocidad de golpe. Lo comprueba `PieceTests.noPieceHitsHarder`.
+
+| Lo bueno | D | SS | | La pega | D | SS |
+|---|---|---|---|---|---|---|
+| Saltar más | +15 % | +45 % | | Saltar menos | −8 % | −1 % |
+| Nadar más | +15 % | +60 % | | Nadar menos | −35 % | −4 % |
+| Explosiones y caídas | −12 % | −40 % | | Correr menos | −10 % | −1 % |
+| Lo que dura el fuego | −25 % | −80 % | | El fuego duele más | +40 % | +5 % |
+| Lo que dura el veneno | −25 % | −80 % | | Lo bueno de las pociones | −50 % | −5 % |
+| Que te noten desde más cerca | −20 % | −60 % | | Que te noten desde más lejos | +60 % | +6 % |
+| Alcance del En | +10 % | +50 % | | Alcance del En | −40 % | −5 % |
+| Vida que vuelve en su momento, cada 2 s | 0,5 % | 2 % | | El hambre | +60 % | +8 % |
+| Picar más deprisa | +15 % | +60 % | | Golpear más despacio | −12 % | −1 % |
+| Alcance de las manos | +0,5 | +2,5 bloques | | Las herramientas se gastan | +50 % | +5 % |
+
+| | |
+|---|---|
+| Lo que cuesta una | 2 de lo suyo de esa nota o mejor. Un autómata, además, 4 lingotes |
+| Para tocarse una | 10 segundos sin pelear |
+| La vida que vuelve | Solo cuando toca: con menos del 30 % de vida, mojado, quieto, con la barra llena o lejos de una pelea. En un minuto, con la mejor nota, un 60 % |
+| El agua cerca del principio | De cada 100 sitios: 35 D, 27 C, 18 B, 12 A, 6 S y 2 SS. Cada 2500 bloques sube una nota, hasta dos; en el Continente, otras dos |
+| La sangre y la carne | La nota del nivel de quien venciste, como en la caza |
+
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).
 - Afinar vida de Meruem: con su perfil ronda 1160 a nivel 39 (la nota anterior de ~245 no contaba el perfil).

@@ -1,6 +1,6 @@
 # Las seis razas: cómo son y cómo se harán
 
-✅ **Confirmado por el autor el 2026-12-27. El paso 1 ya está en el juego**, sin probar todavía. Recoge lo que pidió el 2026-12-26: autómatas que se mejoran por piezas, la tribu caníbal, un carnet y una mesa para cada raza, un Hatsu
+✅ **Confirmado por el autor el 2026-12-27. Los pasos 1 y 2 ya están en el juego**, sin probar todavía. Recoge lo que pidió el 2026-12-26: autómatas que se mejoran por piezas, la tribu caníbal, un carnet y una mesa para cada raza, un Hatsu
 que aprende solo todo el que sea de esa raza, **piezas con su pega para las seis** y un rayo que cuesta vida para los humanos. Sale de la [propuesta de razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md).
 
 - 🟦 **Tuyo**: lo que has pedido.
@@ -102,10 +102,25 @@ Así **cada raza sale al mundo a buscar una cosa distinta**, y eso las separa m�
 - **Ninguna sube el daño.**
 - **Una de las diez suaviza lo que se te da peor**, sin quitarlo del todo. Es la que va en negrita.
 - Lo que llevas **se te ve en el cuerpo**.
+- **Cada una pide dos de lo suyo**, de esa nota o mejor. Las de los autómatas piden además cuatro lingotes de hierro.
+- **No se tocan en una pelea.** Hacen falta diez segundos de calma.
+- **Con una D, las pegas molestan, pero no te dejan sin jugar:** se sigue subiendo un bloque de un salto y toda comida alimenta algo.
+- Las cifras de cada una, con una D y con una SS, están en `BALANCE.md` §34 y se cambian en `NenConfig`, sección `race.pieces`.
 
 ### Lo que tienen de especial los autómatas
 
 Si todas se mejoran igual, a ellos les queda esto: 🟨 **guardan las piezas que se quitan y las cambian donde quieran**, desde el carnet y fuera de combate. Las demás lo hacen en su mesa, y lo que se quitan se pierde. La pantalla avisa antes.
+
+### De dónde sale lo de cada una
+
+- **Sangre:** lleva viales de cristal vacíos y se llenan al vencer. El vial vacío se fabrica con dos frascos y un fragmento de amatista.
+- **Agua:** agáchate con un frasco delante del agua, o bajo la lluvia. Si llenas uno de pie donde hay una especial, el juego te lo dice. El mismo sitio da siempre la misma nota: para una mejor hay que ir a otro, y lejos del principio salen mejores.
+- **Trofeos:** solo valen los de un alfa o los de una presa de nivel 20 o más.
+- **Partes y carne:** como hasta ahora, con la nota de la caza o la de quien venciste.
+
+### Las que esperan
+
+Cinco mejoran el Hatsu de nacimiento, que llega en el paso 3: **Coágulo, Reserva, Cable largo, Agua de mar y Brazos largos**. Salen en la pantalla con un aviso y no se dejan hacer todavía.
 
 ### Las sesenta
 
@@ -279,7 +294,7 @@ Me gusta mucho, porque cambia de verdad cómo juegas. Cuatro cosas para que no d
 | Paso | Qué | Blockbench |
 |---|---|---|
 | ✅ **1. Quién eres** | El paso nuevo del creador de personaje con las seis en 3D, lo que se le da mejor y peor a cada una, y el carnet | No |
-| **2. Tu cuerpo** | Las seis mesas y las sesenta piezas, con su nota y su pega, y de dónde sale cada una | No |
+| ✅ **2. Tu cuerpo** | Las seis mesas y las sesenta piezas, con su nota y su pega, y de dónde sale cada una | No |
 | **3. El Hatsu de nacimiento** | Los seis, con sus gestos, iconos y pruebas | No |
 | **4. La aldea** (fase 7) | El segundo Hatsu y el torneo | Solo adornos |
 | **5. La forma** (fase 7) | Primero cómo se usan. El aspecto, cuando tengas los modelos | Sí |

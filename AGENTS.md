@@ -155,6 +155,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     Mirar las líneas `LUGAR` de la CI.
 56. **Razas** (`race/`, `docs/DISENO-RAZAS.md`): lo que hace cada una lo dice solo `Races`; quien lo aplica pregunta ahí. Una ventaja o una pega nueva es una entrada en `Trait` con sus dos textos (`race.myhunterxh.trait.<nombre>` y `.desc`). **Ninguna raza pega más
     fuerte** (`RaceTests.noRaceHitsHarder`) ni puede quedarse sin comer o sin curarse. Una criatura nueva de la que un caníbal saque carne se apunta en `Flesh`; nadie de la historia. El aspecto sale de `art_templates/races/generar.py`, y mirar las fotos `raza-*` y `carnet-*`. Para probar: `/hxh raza <cuál>`.
+57. **Piezas del cuerpo** (`race/piece/`, `docs/DISENO-RAZAS.md`): una pieza es una línea en `Piece` con lo bueno, su pega y de qué se hace (`Need`), su dibujo en `art_templates/race_pieces/generar.py` y sus textos. Lo que cambia es un `Change`: un solo número, que va de lo
+    que vale con una D a lo que vale con una SS. Si toca el cuerpo, va en `Pieces.BODY`; si toca algo que pasa, en `PieceEvents`, y siempre se pregunta con `RaceState.worth`. **Ninguna pega más fuerte** (`PieceTests.noPieceHitsHarder`) y ninguna pega deja sin jugar. La nota la da lo que se
+    usa: carne y sangre, `Blood.gradeOf`; agua, `Water.grade`. Los modelos de las mesas salen de `art_templates/race_tables/generar.py`. Mirar las fotos `piezas-*` y `raza-*-piezas-*`. Para probar: `/hxh raza piezas <nota>`.
 
 ## Estado del proyecto (traspaso de sesión)
 
