@@ -965,7 +965,20 @@ Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#los-tres-hatsus). Los nú
 | Aullido | 28 de aura | 18 s | Quietos 2,5 s a 10 bloques. Los tuyos, Velocidad II 8 s |
 | Mollogones | 5 de los 20 puntos de comida | 30 s | 12 s. Un golpe cada 0,8 s a 4,5 bloques, y paran uno cada 4 s |
 
-**Lo que quita cada uno** se mide en la CI a nivel 40, contra dos enemigos sin defensa: son las líneas `HATSU`. Se apuntan aquí en cuanto haya una pasada en verde.
+**Medido en la CI a nivel 40**, contra dos enemigos sin defensa (líneas `HATSU`):
+
+| Hatsu | Quita | Con qué se compara |
+|---|---|---|
+| Rayo vital, cinco segundos seguidos | 600 a uno | Palma del Rayo, el mismo tiempo: 330, por 69 de aura y 3 s de recarga |
+| Control de sangre | 59 al herido y 165 con la lanza | Bola de Nen: 159, por 30 de aura y 5 s |
+| Brazo de cable | 35 | Es para moverse |
+| Marea | 83 a cada uno | Nova de Escarcha: 92 a cada uno, por 27 de aura y 7,5 s |
+| Aullido | Nada | Es para parar |
+| Mollogones | 307 en sus doce segundos | Onda de Nen: 291 a cada uno, por 101 de aura y 4,5 s |
+
+**El rayo es el que más quita, y también el más caro:** en esos cinco segundos se deja un 37,5 % de la vida, no se cura hasta tres segundos después y tarda 17,5 en volver. Contando la espera, sale a 27 por segundo; la Palma del Rayo, a 41. Es para rematar, no para usarlo siempre.
+
+**Los mollogones** pegan mientras se hace otra cosa. Contando la espera, salen a unos 10 por segundo: acompañan, no sustituyen.
 
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).
