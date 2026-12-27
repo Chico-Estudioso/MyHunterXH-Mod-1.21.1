@@ -1,16 +1,19 @@
 package com.myhunterxh.client.race;
 
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.client.ClientNenData;
+import com.myhunterxh.client.render.NenRenderTypes;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.race.piece.Change;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -49,9 +52,8 @@ public final class Heartbeats {
         float partial = mc.getTimer().getGameTimeDeltaPartialTick(false), now = mc.level.getGameTime() + partial;
         Vec3 cam = event.getCamera().getPosition();
         PoseStack pose = event.getPoseStack();
-        MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-        RenderType type = RenderType.textSeeThrough(HEART);
-        VertexConsumer buf = buffers.getBuffer(type);
+        RenderType type = NenRenderTypes.through(HEART);
+        BufferBuilder buf = Tesselator.getInstance().begin(type.mode(), type.format()); // búfer propio: el compartido lo pintan otros más tarde
         for (LivingEntity e : hurt) {
             float left = (float) (e.getHealth() / (e.getMaxHealth() * low));
             float beat = 1 - (now + e.getId() * 7) % Mth.lerp(left, FAST, SLOW) / Mth.lerp(left, FAST, SLOW);
@@ -69,7 +71,8 @@ public final class Heartbeats {
             point(buf, mat, 0.5F, -0.5F, argb, 1, 0);
             pose.popPose();
         }
-        buffers.endBatch(type);
+        MeshData mesh = buf.build();
+        if (mesh != null) type.draw(mesh);
     }
 
     private static void point(VertexConsumer buf, Matrix4f mat, float x, float y, int argb, float u, float v) {

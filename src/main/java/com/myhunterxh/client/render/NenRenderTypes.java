@@ -64,6 +64,32 @@ public final class NenRenderTypes extends RenderType {
                     .setCullState(NO_CULL)
                     .createCompositeState(false));
 
+    /**
+     * Un dibujo que se ve a través de la roca. El de Minecraft para los nombres ({@code textSeeThrough}) no vale fuera de su sitio: da por hecho
+     * que la profundidad ya está apagada, y después de las partículas no lo está.
+     */
+    private static final java.util.function.Function<net.minecraft.resources.ResourceLocation, RenderType> THROUGH =
+            net.minecraft.Util.memoize(texture -> create(
+                    "myhunterxh_through",
+                    DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP,
+                    VertexFormat.Mode.QUADS,
+                    1536,
+                    false,
+                    true,
+                    RenderType.CompositeState.builder()
+                            .setShaderState(RENDERTYPE_TEXT_SEE_THROUGH_SHADER)
+                            .setTextureState(new TextureStateShard(texture, false, false))
+                            .setLayeringState(new LayeringStateShard("myhunterxh_picture_through_rock", RenderSystem::disableDepthTest, RenderSystem::enableDepthTest))
+                            .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                            .setLightmapState(LIGHTMAP)
+                            .setOutputState(ITEM_ENTITY_TARGET)
+                            .setWriteMaskState(COLOR_WRITE)
+                            .setDepthTestState(NO_DEPTH_TEST)
+                            .setCullState(NO_CULL)
+                            .createCompositeState(false)));
+
+    public static RenderType through(net.minecraft.resources.ResourceLocation texture) { return THROUGH.apply(texture); }
+
     public static final RenderType ORE_REVEAL_LINES = create(
             "myhunterxh_ore_reveal_lines",
             DefaultVertexFormat.POSITION_COLOR_NORMAL,

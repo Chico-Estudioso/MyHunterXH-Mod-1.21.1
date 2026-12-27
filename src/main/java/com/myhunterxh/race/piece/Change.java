@@ -119,7 +119,8 @@ public enum Change {
         return Component.translatable("piece.myhunterxh.change." + id(), switch (unit) {
             case PART -> String.valueOf(Math.round(v * 100));
             case MEND -> decimal(v * 100);
-            case TIMES, BLOCKS -> decimal(v);
+            case TIMES -> decimal(v);
+            case BLOCKS -> v < 10 ? decimal(v) : String.valueOf(Math.round(v));
             case SECONDS, COUNT, SPEED -> String.valueOf(Math.round(v));
             case ROWS -> String.valueOf(Math.round(v) * 9);
         });

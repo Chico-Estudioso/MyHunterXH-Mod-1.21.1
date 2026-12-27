@@ -79,6 +79,10 @@ Debajo del cuerpo va **lo que solo tiene tu raza**:
 
 ## Las piezas
 
+![Las pantallas de las seis razas, las seis mesas y dos cuerpos con sus piezas](img/piezas-juego.jpg)
+
+*Fotos del juego.*
+
 🟦 **Las seis razas se mejoran igual: poniéndose algo en el cuerpo, y todo tiene su pega.** Cinco sitios: cabeza, brazos, pecho, piernas y corazón. En cada uno cabe una pieza de dos.
 
 | Raza | Qué se pone | De dónde sale | La mesa |
