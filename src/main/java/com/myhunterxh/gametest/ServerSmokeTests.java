@@ -1,5 +1,6 @@
 package com.myhunterxh.gametest;
 
+import com.myhunterxh.dimension.Closing;
 import com.myhunterxh.dimension.island.IslandSite;
 import com.myhunterxh.dimension.continent.ContinentSite;
 import com.myhunterxh.dimension.island.IslandShape;
@@ -20,7 +21,9 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ChunkMap;
+import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.thread.BlockableEventLoop;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -85,6 +88,44 @@ public final class ServerSmokeTests {
         }
         long ms = (System.nanoTime() - start) / 1_000_000;
         if (ms > 2_000) helper.fail("Soltando terreno se ha quedado " + ms + " ms sin dejar pasar a nadie");
+        helper.succeed();
+    }
+
+    /**
+     * Al cerrar, soltar terreno gasta su turno entero si algo no está listo, y Minecraft solo atiende el terreno a medias si le sobra tiempo. Aquí lo que se
+     * suelta espera a una tarea del terreno: si nadie la atiende, no se cierra nunca ({@link Closing}).
+     */
+    @GameTest(template = FLOOR)
+    public static void closingServesWhoWaits(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ChunkMap map = level.getChunkSource().chunkMap;
+        boolean[] served = new boolean[1];
+        int turns = 0;
+        Closing.rehearsal = true;
+        try {
+            Field field = ChunkMap.class.getDeclaredField("unloadQueue"), main = ServerChunkCache.class.getDeclaredField("mainThreadProcessor");
+            field.setAccessible(true);
+            main.setAccessible(true);
+            @SuppressWarnings("unchecked") Queue<Runnable> queue = (Queue<Runnable>) field.get(map);
+            queue.add(new Runnable() {
+                @Override
+                public void run() {
+                    if (!served[0]) queue.add(this);
+                }
+            });
+            @SuppressWarnings("unchecked") BlockableEventLoop<Runnable> loop = (BlockableEventLoop<Runnable>) main.get(level.getChunkSource());
+            loop.tell(() -> served[0] = true);
+            Method unloads = ChunkMap.class.getDeclaredMethod("processUnloads", BooleanSupplier.class);
+            unloads.setAccessible(true);
+            for (; turns < 20 && !served[0]; turns++) unloads.invoke(map, (BooleanSupplier) () -> true);
+        } catch (ReflectiveOperationException e) {
+            helper.fail("No se puede probar el cierre: " + e);
+            return;
+        } finally {
+            served[0] |= turns >= 20; // que no se quede dando vueltas en las demás pruebas
+            Closing.rehearsal = false;
+        }
+        if (turns >= 20) helper.fail("En veinte vueltas nadie ha atendido lo que estaba esperando");
         helper.succeed();
     }
 

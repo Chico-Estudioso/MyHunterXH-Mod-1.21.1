@@ -2,9 +2,14 @@ package com.myhunterxh.race;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.expedition.ExpeditionEvents;
+import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.items.BloodVialItem;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.RaceLookPacket;
+import com.myhunterxh.prestige.Pouch;
+import com.myhunterxh.race.piece.Change;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -50,10 +55,13 @@ public final class RaceEvents {
     @SubscribeEvent
     public static void onStruck(final LivingDamageEvent.Post event) {
         if (event.getNewDamage() <= 0 || event.getEntity().level().isClientSide()) return;
-        if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getSource().getDirectEntity() != p || p == event.getEntity()) return;
+        if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getSource().getDirectEntity() != p || p == event.getEntity()
+                || HatsuTechnique.isCasting()) return;
         RaceState state = NenCapabilityProvider.get(p).race();
         if (!state.is(Race.VAMPIRO) || p.getHealth() >= p.getMaxHealth() || Races.isInSun(p)) return;
-        if (state.sip(p.level().getGameTime(), NenConfig.COMMON.raceSipTicks.get())) p.heal((float) (p.getMaxHealth() * NenConfig.COMMON.raceSip.get()));
+        if (!state.sip(p.level().getGameTime(), NenConfig.COMMON.raceSipTicks.get())) return;
+        double thirst = 1 - state.worth(Change.SED_MENOS) + (Races.isDaylight(p.level()) ? 0 : state.worth(Change.SED));
+        p.heal((float) (p.getMaxHealth() * NenConfig.COMMON.raceSip.get() * thirst));
     }
 
     // ── El cuerpo ─────────────────────────────────────────────────────────────
@@ -110,18 +118,30 @@ public final class RaceEvents {
         if (event.getEntity() instanceof ServerPlayer p && p.getSleepTimer() >= NIGHT && p.getHealth() < p.getMaxHealth() && Races.of(p) == Race.AUTOMATA) repair(p, 1);
     }
 
-    // ── La carne ──────────────────────────────────────────────────────────────
+    // ── La carne y la sangre ──────────────────────────────────────────────────
 
-    /** Solo cae si quien vence es un caníbal: a los demás no les serviría de nada. */
+    /** Carne, si quien vence es un caníbal; sangre, si es un vampiro y lleva un vial vacío. A los demás no les serviría de nada. */
     @SubscribeEvent
     public static void onDrops(final LivingDropsEvent event) {
         LivingEntity dead = event.getEntity();
-        if (!(event.getSource().getEntity() instanceof ServerPlayer p) || Races.of(p) != Race.CANIBAL || !dead.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) return;
-        Flesh flesh = Flesh.of(dead);
-        if (flesh == null || dead.getRandom().nextDouble() >= NenConfig.COMMON.raceFleshChance.get()) return;
-        ItemEntity piece = new ItemEntity(dead.level(), dead.getX(), dead.getY() + 0.3, dead.getZ(), flesh.piece(dead.getType()));
-        piece.setDefaultPickUpDelay();
-        event.getDrops().add(piece);
+        if (!(event.getSource().getEntity() instanceof ServerPlayer p) || !dead.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) return;
+        RaceState state = NenCapabilityProvider.get(p).race();
+        ItemStack left = switch (state.race()) {
+            case CANIBAL -> {
+                Flesh flesh = Flesh.of(dead);
+                if (flesh == null || dead.getRandom().nextDouble() >= NenConfig.COMMON.raceFleshChance.get()) yield ItemStack.EMPTY;
+                ItemStack piece = flesh.piece(dead.getType(), Blood.gradeOf(dead));
+                if (dead.getRandom().nextDouble() < state.worth(Change.MANDIBULA)) piece.grow(1);
+                yield piece;
+            }
+            case VAMPIRO -> Blood.canDraw(dead) && Pouch.spend(p, s -> s.is(ModItems.CRYSTAL_VIAL.get()), 1) == 0
+                    ? BloodVialItem.create(dead.getType(), 1, Blood.gradeOf(dead)) : ItemStack.EMPTY;
+            default -> ItemStack.EMPTY;
+        };
+        if (left.isEmpty()) return;
+        ItemEntity drop = new ItemEntity(dead.level(), dead.getX(), dead.getY() + 0.3, dead.getZ(), left);
+        drop.setDefaultPickUpDelay();
+        event.getDrops().add(drop);
     }
 
     // ── Contarlo ──────────────────────────────────────────────────────────────

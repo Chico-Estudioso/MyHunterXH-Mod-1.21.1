@@ -25,6 +25,7 @@ import com.myhunterxh.network.GpsTargetPacket;
 import com.myhunterxh.network.RebornPacket;
 import com.myhunterxh.network.RivalSheetsPacket;
 import com.myhunterxh.phone.Bestiary;
+import com.myhunterxh.race.birth.Births;
 import com.myhunterxh.story.StoryDialogue;
 import com.myhunterxh.story.StoryEncounters;
 import net.minecraft.core.BlockPos;
@@ -204,7 +205,7 @@ public final class PalaceStory {
     public static void fall(ServerPlayer p, String ownHatsu) {
         INenCapability cap = NenCapabilityProvider.get(p);
         int[] hexagon = HunterAttributes.values(cap);
-        int level = cap.getHunterLevel(), hatsus = cap.getLearnedHatsu().size(), jenny = cap.getJenny();
+        int level = cap.getHunterLevel(), hatsus = Births.learned(cap), jenny = cap.getJenny();
         Rebirth.run(p, ownHatsu);
         String kept = cap.innate().dormantHatsu().isEmpty() ? ""
                 : cap.getCustomHatsu(cap.innate().dormantHatsu()).name();

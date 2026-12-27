@@ -83,6 +83,12 @@ public enum CastFocus {
         mau(MIND, "specialist_campo");
         put(THROW, "bungee_gum", "blood_lance", "rose_bomb", "judgment_chain", "needle_curse", "hypnotic_needle",
                 "pin_needle");
+        // Los de nacimiento
+        put(PALM, "rayo_vital", "brazo_cable");
+        put(STRINGS, "control_sangre");
+        put(RAISE, "marea");
+        put(BODY, "aullido");
+        put(GUARD, "mollogones");
     }
 
     /** Nombre de sus animaciones en {@code player_animations/}: {@code <id>.charge}, {@code .release} y {@code .channel}. */

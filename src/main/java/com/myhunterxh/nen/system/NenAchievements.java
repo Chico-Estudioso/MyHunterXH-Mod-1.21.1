@@ -35,7 +35,7 @@ public enum NenAchievements {
     MEDIT_2000("medit_2000", "Iluminado", "Acumula 2000 de XP meditando",
             2000, 350, INenCapability::getMeditationXpTotal),
     HATSU_3("hatsu_3", "Repertorio Hatsu", "Aprende 3 técnicas Hatsu",
-            3, 150, c -> c.getLearnedHatsu().size()),
+            3, 150, com.myhunterxh.race.birth.Births::learned),
     CONTRATOS_10("contratos_10", "Cazador de Contratos", "Completa 10 misiones del tablón",
             10, 200, INenCapability::getMissionsCompleted);
 

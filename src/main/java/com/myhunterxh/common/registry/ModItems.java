@@ -226,6 +226,15 @@ public final class ModItems {
     /** Vial de sangre de un mob, obtenido con la app de Shu "Sangre mortal" (azada). */
     public static final DeferredHolder<Item, com.myhunterxh.items.BloodVialItem> BLOOD_VIAL =
             ITEMS.registerItem("blood_vial", com.myhunterxh.items.BloodVialItem::new, new Item.Properties().stacksTo(16));
+    /** Agua de diez sitios distintos. Solo la recoge y solo la usa la gente del agua. */
+    public static final java.util.Map<com.myhunterxh.race.piece.Water, DeferredHolder<Item, com.myhunterxh.race.piece.WaterItem>> WATERS =
+            new java.util.EnumMap<>(com.myhunterxh.race.piece.Water.class);
+    static {
+        for (com.myhunterxh.race.piece.Water w : com.myhunterxh.race.piece.Water.values()) {
+            WATERS.put(w, ITEMS.registerItem("water_" + w.id, props -> new com.myhunterxh.race.piece.WaterItem(w, props), new Item.Properties().stacksTo(16)));
+        }
+    }
+
     /** Carne de quien se vence. Solo la saca y solo la come un caníbal. */
     public static final DeferredHolder<Item, com.myhunterxh.race.FleshItem> FLESH_MONSTER = flesh("flesh_monster", com.myhunterxh.race.Flesh.MONSTER);
     public static final DeferredHolder<Item, com.myhunterxh.race.FleshItem> FLESH_PERSON = flesh("flesh_person", com.myhunterxh.race.Flesh.PERSON);
@@ -677,6 +686,7 @@ public final class ModItems {
                         output.accept(FLESH_MONSTER.get());
                         output.accept(FLESH_PERSON.get());
                         output.accept(FLESH_NEN.get());
+                        WATERS.values().forEach(w -> output.accept(w.get()));
                         output.accept(ORE_SEED.get());
                         output.accept(SEED_ESSENCE.get());
                         output.accept(PLANTING_SEED.get());
@@ -760,6 +770,7 @@ public final class ModItems {
                         output.accept(ModBlocks.NEN_FORGE.get());
                         output.accept(ModBlocks.JENNY_VAULT.get());
                         output.accept(ModBlocks.ALCHEMY_TABLE_ITEM.get());
+                        ModBlocks.RACE_TABLES.values().forEach(t -> output.accept(t.get()));
                         output.accept(ModBlocks.AURA_LANTERN.get());
                         output.accept(ModBlocks.REINFORCED_MISSION_BOARD.get());
                         output.accept(ModBlocks.MEDITATION_STONE.get());

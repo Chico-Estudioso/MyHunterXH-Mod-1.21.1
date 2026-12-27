@@ -290,6 +290,7 @@ public final class MaestroHatsu {
 
         // ── SPECIALIST (Ging) ──
         HatsuRegistry.register(new HatsuTechnique("nen_copy", NenType.SPECIALIST, MentorRank.MAESTRO, 30F, 600, 150F) {
+            @Override public boolean isCopyable() { return false; }
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 // Repite tu última técnica a media carga, cueste lo que cueste la original y aunque esté recargándose.
                 String last = cap.getLastHatsu();

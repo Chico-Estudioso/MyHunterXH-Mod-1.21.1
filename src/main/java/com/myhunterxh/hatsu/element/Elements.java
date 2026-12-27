@@ -54,7 +54,8 @@ public final class Elements {
             Map.entry("nen_wave", Element.VIENTO), Map.entry("nen_roar", Element.VIENTO), Map.entry("aura_burst", Element.VIENTO),
             Map.entry("spore_cloud", Element.VENENO), Map.entry("aura_radiation", Element.VENENO),
             Map.entry("jajanken_rock", Element.GOLPE), Map.entry("big_bang_impact", Element.GOLPE), Map.entry("nen_punch_ranged", Element.GOLPE),
-            Map.entry("skin_fortification", Element.GOLPE), Map.entry("aura_ward", Element.GOLPE), Map.entry("dowsing_chain", Element.GOLPE));
+            Map.entry("skin_fortification", Element.GOLPE), Map.entry("aura_ward", Element.GOLPE), Map.entry("dowsing_chain", Element.GOLPE),
+            Map.entry("marea", Element.AGUA), Map.entry("brazo_cable", Element.GOLPE));
 
     /** Las que llevan el elemento de quien las lanza. */
     private static final Set<String> OWN = Set.of("ripper_cyclotron", "double_orb", "rhythm_echo");

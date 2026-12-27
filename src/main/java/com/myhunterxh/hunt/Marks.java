@@ -8,6 +8,7 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.nen.system.HunterAttributes;
+import com.myhunterxh.race.piece.Change;
 import com.myhunterxh.network.PreyMarkPacket;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -178,7 +179,7 @@ public final class Marks {
 
     /** La marca. Si ya tiene tantas como puede, se le va la más vieja. */
     public static void mark(ServerPlayer p, LivingEntity prey) {
-        int ticks = NenConfig.COMMON.huntMarkSeconds.get() * 20;
+        int ticks = (int) (NenConfig.COMMON.huntMarkSeconds.get() * 20 * (1 + NenCapabilityProvider.get(p).race().worth(Change.HUELLAS)));
         List<LivingEntity> mine = of(p);
         while (mine.size() >= NenConfig.COMMON.huntMarkMax.get()) {
             LivingEntity old = mine.removeFirst();

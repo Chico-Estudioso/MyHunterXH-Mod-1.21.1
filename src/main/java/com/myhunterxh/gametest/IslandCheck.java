@@ -39,6 +39,7 @@ import com.myhunterxh.nen.technique.RenHandler;
 import com.myhunterxh.nen.technique.TenHandler;
 import com.myhunterxh.prestige.Mineral;
 import com.myhunterxh.prestige.MineralVeins;
+import com.myhunterxh.race.birth.Births;
 import com.myhunterxh.story.StoryEncounters;
 import com.myhunterxh.story.palace.PalaceStory;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
@@ -582,7 +583,7 @@ public final class IslandCheck {
             MyHunterXH.LOGGER.info("ISLA: renacido a nivel {}, antes {}", cap.getHunterLevel(), cap.innate().formerLevel());
             expect(cap.getHunterLevel() == 1 && cap.innate().formerLevel() == 60, "El renacer no devuelve al nivel 1");
             expect(cap.getJenny() == 500, "No queda la mitad del Jenny: " + cap.getJenny());
-            expect(cap.getLearnedHatsu().equals(Set.of(HatsuLookup.slotId(0))), "Hatsus después de renacer: " + cap.getLearnedHatsu());
+            expect(cap.hasLearnedHatsu(HatsuLookup.slotId(0)) && Births.learned(cap) == 1 && cap.hasLearnedHatsu("rayo_vital"), "Hatsus después de renacer: " + cap.getLearnedHatsu());
             expect(cap.getDefeatedBosses().isEmpty(), "Los jefes siguen vencidos");
             expect(cap.getBestiaryDiscovered().contains("el_primero"), "El Primero no queda en el Bestiario");
             expect(cap.innate().mustChoose() && player.isAlive(), "No queda pendiente elegir la habilidad nata");

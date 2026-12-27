@@ -1,6 +1,7 @@
 package com.myhunterxh.items;
 
 import com.myhunterxh.common.registry.ModItems;
+import com.myhunterxh.hunt.Grade;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -27,20 +28,25 @@ public class BloodVialItem extends Item {
         super(properties);
     }
 
-    /** Crea {@code count} viales de sangre de la entidad dada. */
-    public static ItemStack create(EntityType<?> type, int count) {
+    /** Crea {@code count} viales de sangre de la entidad dada, con la nota que valga la suya. */
+    public static ItemStack create(EntityType<?> type, int count, Grade grade) {
         ItemStack stack = new ItemStack(ModItems.BLOOD_VIAL.get(), count);
         CompoundTag tag = new CompoundTag();
         tag.putString(TAG_MOB, BuiltInRegistries.ENTITY_TYPE.getKey(type).toString());
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        HuntGrade.set(stack, grade);
         return stack;
+    }
+
+    /** De quién es, por su nombre de registro, o "". */
+    public static String mob(ItemStack stack) {
+        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        return data == null ? "" : data.copyTag().getString(TAG_MOB);
     }
 
     /** Nombre del mob del vial, o {@code null} si está vacío/desconocido. */
     public static Component mobName(ItemStack stack) {
-        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        if (data == null) return null;
-        String id = data.copyTag().getString(TAG_MOB);
+        String id = mob(stack);
         if (id.isEmpty()) return null;
         ResourceLocation rl = ResourceLocation.tryParse(id);
         if (rl == null) return null;
@@ -57,5 +63,6 @@ public class BloodVialItem extends Item {
         } else {
             tooltip.add(Component.translatable("item.myhunterxh.blood_vial.empty"));
         }
+        HuntGrade.line(stack, tooltip);
     }
 }

@@ -7,6 +7,7 @@ import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.race.birth.Births;
 import com.myhunterxh.story.Speech;
 import com.myhunterxh.story.StoryGuide;
 import com.myhunterxh.story.underworld.UnderworldChapter;
@@ -35,7 +36,7 @@ public final class GonStory {
             chat(sp, cap);
             return;
         }
-        if (cap.getLearnedHatsu().isEmpty()) {
+        if (Births.learned(cap) == 0) {
             if (cap.getStoryStage() < 1) {
                 say(sp, "xp_1");
                 say(sp, "xp_2");

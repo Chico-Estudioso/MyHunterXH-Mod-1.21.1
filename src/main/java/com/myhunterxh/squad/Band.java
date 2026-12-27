@@ -12,6 +12,7 @@ import com.myhunterxh.nen.system.FoeGrowth;
 import com.myhunterxh.nen.system.MobMinds;
 import com.myhunterxh.nen.system.RivalSheets;
 import com.myhunterxh.nen.technique.ZetsuHandler;
+import com.myhunterxh.race.piece.Pieces;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -230,7 +231,7 @@ public abstract class Band {
         INenCapability cap = NenCapabilityProvider.getOrNull(p);
         boolean alarm = this.alarm.contains(s.zone);
         boolean zetsu = cap != null && ZetsuHandler.isSuppressed(cap);
-        double sight = (zetsu ? c.squadSightZetsu.get() : c.squadSight.get()) * (alarm ? 2.0 : p.isCrouching() ? 0.6 : 1.0) * (p.isInvisible() ? 0.3 : 1.0);
+        double sight = (zetsu ? c.squadSightZetsu.get() : c.squadSight.get()) * (alarm ? 2.0 : p.isCrouching() ? 0.6 : 1.0) * (p.isInvisible() ? 0.3 : 1.0) * Pieces.presence(p);
         double far = e.distanceTo(p);
         if (far > sight) return false;
         if (alarm && !zetsu) return true;

@@ -818,7 +818,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         tag.put("nameless", nameless.save());
         tag.put("fusion", fusion.save());
         tag.put("robe", robe.save());
-        tag.put("race", race.save());
+        tag.put("race", race.save(provider));
         tag.put("stars", stars.save());
         tag.put("coliseum", coliseum.save());
         tag.put("talk", talk.save());
@@ -1018,7 +1018,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         nameless.load(tag.getCompound("nameless"));
         fusion.load(tag.getCompound("fusion"));
         robe.load(tag.getCompound("robe"));
-        race.load(tag.getCompound("race"));
+        race.load(tag.getCompound("race"), provider);
         stars.load(tag.getCompound("stars"));
         coliseum.load(tag.getCompound("coliseum"));
         talk.load(tag.getCompound("talk"));

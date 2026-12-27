@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "myhunterxh:block/table_canibal"
+    },
+    "facing=east": {
+      "model": "myhunterxh:block/table_canibal",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "myhunterxh:block/table_canibal",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "myhunterxh:block/table_canibal",
+      "y": 270
+    }
+  }
+}

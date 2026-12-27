@@ -3,6 +3,7 @@ package com.myhunterxh.hunt;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.StarTrials;
+import com.myhunterxh.race.piece.Change;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -35,7 +36,8 @@ public final class Trails {
             Prey prey = e == p || !e.isAlive() ? null : PreyBook.of(e);
             return prey != null && isMissing(p, prey);
         }).stream().sorted(Comparator.comparingDouble(p::distanceToSqr)).limit(MOST).toList();
-        for (LivingEntity e : near) e.addEffect(new MobEffectInstance(MobEffects.GLOWING, SHOWN_TICKS, 0, false, false));
+        int shown = (int) (SHOWN_TICKS * (1 + NenCapabilityProvider.get(p).race().worth(Change.HUELLAS)));
+        for (LivingEntity e : near) e.addEffect(new MobEffectInstance(MobEffects.GLOWING, shown, 0, false, false));
         p.playNotifySound(near.isEmpty() ? SoundEvents.FOX_AMBIENT : SoundEvents.FOX_SNIFF, SoundSource.PLAYERS, 1.0F, 0.9F);
         p.displayClientMessage(near.isEmpty() ? Component.translatable("trick.myhunterxh.rastro.none")
                 : Component.translatable("trick.myhunterxh.rastro.found", near.size(), near.get(0).getType().getDescription(), (int) p.distanceTo(near.get(0))), true);

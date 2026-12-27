@@ -86,18 +86,13 @@ public record ActivateHatsuPacket(String techniqueId) implements CustomPacketPay
                     if (hidden) com.myhunterxh.nen.in.InHandler.spent(player, cap, tech);
                     // 2º toque (o técnica de un solo tiempo): se libera la espera y entra en cooldown.
                     if (payload.techniqueId.equals(cap.getPrimedHatsu())) com.myhunterxh.hatsu.TwoStep.disarm(player, cap);
-                    if (tech.cooldownTicks() > 0) {
-                        int cd = Math.max(1, Math.round(tech.cooldownTicks()
-                                * com.myhunterxh.hatsu.HatsuMastery.cooldownMult(mastery)
-                                * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.cooldownMult(cap, payload.techniqueId)));
-                        cap.setHatsuCooldown(payload.techniqueId, cd);
-                    }
+                    HatsuTechnique.applyCooldown(cap, tech);
                 }
                 com.myhunterxh.hatsu.HatsuMastery.used(player, cap, tech);
                 if (!primed) com.myhunterxh.nen.system.HunterAttributes.onHatsuCast(player, cap, cost);
                 com.myhunterxh.nen.innate.Innate.afterCast(player, cap, innate);
                 com.myhunterxh.nen.system.NenXp.grantFromHatsu(cap);
-                if (!"nen_copy".equals(payload.techniqueId)) cap.setLastHatsu(payload.techniqueId);
+                HatsuTechnique.remember(cap, tech);
                 if (tech instanceof com.myhunterxh.hatsu.custom.CustomHatsuTechnique cht2) {
                     com.myhunterxh.hatsu.custom.CustomHatsuCast.onCast(player, cap, cht2);
                 }

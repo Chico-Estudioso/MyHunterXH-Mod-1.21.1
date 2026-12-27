@@ -6,9 +6,11 @@
     "ArenaBlocksMixin",
     "ClosingMixin",
     "FullStomachMixin",
+    "HungerMixin",
     "InstantHealMixin",
     "MealMixin",
     "RegenerationMixin",
+    "StuckMixin",
     "UnseenHitMixin",
     "UnseenParticlesMixin"
   ],

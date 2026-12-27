@@ -54,16 +54,25 @@ public abstract class HatsuTechnique {
         return baseNenCost * playerType.costMultiplier(type);
     }
 
+    /** Coste antes de maestría y atributos, contando cómo está quien la lanza. */
+    public float costNow(INenCapability cap) { return costFor(cap.getNenType()); }
+
+    /** False si no es de ningún tipo de Nen: entonces el hexágono no cuenta, ni para lo que cuesta ni para lo que pega. */
+    public boolean hasType() { return true; }
+
+    /** ¿La puede repetir, robar o devorar otro? */
+    public boolean isCopyable() { return true; }
+
     /** Lo que gasta ahora mismo: {@link #usualCost}, o nada si está dominada del todo y le toca salir gratis. */
     public final float realCost(INenCapability cap) { return HatsuMastery.isFree(cap, id()) ? 0.0F : usualCost(cap); }
 
     /** Coste de verdad: con la maestria, las mejoras del arbol y el atributo Control. */
     public final float usualCost(INenCapability cap) {
-        return costFor(cap.getNenType())
+        return costNow(cap)
                 * HatsuMastery.costMult(HatsuMastery.level(cap, id()))
                 * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.auraMult(cap, id())
                 * com.myhunterxh.nen.system.HunterAttributes.hatsuCostMult(cap)
-                * com.myhunterxh.quimera.Preps.costMult(cap, type);
+                * (hasType() ? com.myhunterxh.quimera.Preps.costMult(cap, type) : 1.0F);
     }
 
     /**
@@ -139,14 +148,23 @@ public abstract class HatsuTechnique {
         return v;
     }
 
-    /** Aplica el cooldown de una técnica a la capability (con multiplicadores de maestría y mejoras). */
+    /** Lo que tarda en volver según cómo se haya usado, antes de maestría y mejoras. */
+    public int restTicks(INenCapability cap) { return cooldownTicks(); }
+
+    /** Pone la recarga de una técnica, con maestría y mejoras. Se lance como se lance, pasa por aquí. */
     public static void applyCooldown(INenCapability cap, HatsuTechnique tech) {
-        if (tech.cooldownTicks() <= 0) return;
+        int rest = tech.restTicks(cap);
+        if (rest <= 0) return;
         int mastery = HatsuMastery.level(cap, tech.id());
-        int cd = Math.max(1, Math.round(tech.cooldownTicks()
+        int cd = Math.max(1, Math.round(rest
                 * HatsuMastery.cooldownMult(mastery)
                 * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.cooldownMult(cap, tech.id())));
         cap.setHatsuCooldown(tech.id(), cd);
+    }
+
+    /** Es la última que ha lanzado: la que repetiría Copia de Nen. */
+    public static void remember(INenCapability cap, HatsuTechnique tech) {
+        if (tech.isCopyable()) cap.setLastHatsu(tech.id());
     }
 
     /** La técnica no sale: se dice por qué, no gasta aura y no se recarga. */

@@ -20,6 +20,8 @@ import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.prestige.Mineral;
+import com.myhunterxh.race.Race;
+import com.myhunterxh.race.birth.BirthHatsu;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphics;
@@ -90,6 +92,8 @@ public class NenGuideScreen extends PickScreen {
         chapter("phone", () -> new ItemStack(ModItems.HUNTER_PHONE.get()));
         chapter("living", () -> new ItemStack(Items.SPYGLASS));
         chapter("race", () -> cap == null ? new ItemStack(Items.BONE) : cap.race().race().emblem());
+        chapter("pieces", () -> new ItemStack(ModBlocks.RACE_TABLES.get(cap == null ? Race.HUMANA : cap.race().race()).get()));
+        chapter("birth", () -> new ItemStack(Items.HEART_OF_THE_SEA));
         chapter("friends", () -> new ItemStack(Items.PLAYER_HEAD));
         chapter("island", () -> new ItemStack(Items.FILLED_MAP));
         chapter("bosses", () -> new ItemStack(Items.NETHERITE_SWORD));
@@ -246,7 +250,9 @@ public class NenGuideScreen extends PickScreen {
     private Component text(Chapter c) {
         if (c.tech() != null) {
             String key = "hatsu.myhunterxh." + c.id();
-            MutableComponent out = tr("tech", name(c.tech().type()), Component.translatable(c.tech().rank().getTranslationKey()),
+            MutableComponent out = c.tech() instanceof BirthHatsu birth && ClientNenData.localPlayer() != null
+                    ? tr("tech.birth", birth.race.label(), birth.price(ClientNenData.localPlayer()), birth.cooldownTicks() / 20).copy().withStyle(ChatFormatting.GRAY)
+                    : tr("tech", name(c.tech().type()), Component.translatable(c.tech().rank().getTranslationKey()),
                     Math.round(c.tech().baseNenCost()), c.tech().cooldownTicks() / 20).copy().withStyle(ChatFormatting.GRAY);
             Element element = Elements.of(c.id(), ClientNenData.localPlayer());
             if (element != null) out.append("\n").append(tr("tech.element", element.title().copy().withColor(element.color)).copy().withStyle(ChatFormatting.GRAY));

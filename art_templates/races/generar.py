@@ -298,9 +298,28 @@ def flesh(name, colors, aura=None):
     im.save(OUT + 'item/' + name + '.png')
 
 
+def mollogon():
+    """Un brazo enrollado: cuatro columnas a lo ancho, una por cara, y de la espalda (arriba) a la garra (abajo)."""
+    ink, deep, red, bone, dice = (18, 12, 18), (84, 10, 38), (206, 28, 70), (240, 228, 206), random.Random(9)
+    skin, glow = Image.new('RGBA', (16, 64), ink + (255,)), Image.new('RGBA', (16, 64), (0, 0, 0, 0))
+    for y in range(64):
+        for x in range(16):
+            face, i = x // 4, x % 4
+            k = 0.5 + 0.5 * (y % 7) / 6                        # anillos, más claros por abajo
+            rgb = tuple(int(a + (b - a) * k * (0.35 if i in (0, 3) else 0.9)) for a, b in zip(ink, deep))
+            if y % 7 == 0: rgb = ink
+            if y >= 57: rgb = tuple(int(c * (0.72 if i in (0, 3) else 1) * (0.8 + 0.2 * (y - 57) / 6)) for c in bone)
+            elif face % 2 == 0 and i == (1 if (y // 3 + face) % 2 else 2) and y % 7 and dice.random() < 0.92:
+                rgb = red
+                glow.putpixel((x, y), red + (255,))
+            rough = dice.randint(-5, 5)
+            skin.putpixel((x, y), tuple(max(0, min(255, c + rough)) for c in rgb) + (255,))
+    skin.save(OUT + 'entity/race/mollogon.png'); glow.save(OUT + 'entity/race/mollogon_glow.png')
+
+
 if __name__ == '__main__':
     os.makedirs(OUT + 'entity/race', exist_ok=True)
-    vampiro(); automata(); agua(); lobo(); canibal()
+    vampiro(); automata(); agua(); lobo(); canibal(); mollogon()
     B = dict(w=(196, 188, 170), b=(240, 234, 218))
     flesh('flesh_monster', dict(B, o=(42, 48, 34), l=(156, 172, 108), m=(112, 130, 78), d=(78, 92, 56), f=(178, 190, 140)))
     flesh('flesh_person', dict(B, o=(74, 16, 22), l=(226, 102, 92), m=(190, 58, 58), d=(136, 34, 42), f=(244, 184, 170)))

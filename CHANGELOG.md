@@ -15,6 +15,41 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Las bestias, las personas y las Calamidades del Continente, y los cuerpos de la forma híbrida, en cuanto haya Blockbench. La forma híbrida se elegirá al renacer **en vez de** una habilidad nata.
 
+## [0.104.0] — 2026-12-27 — Los Hatsus de nacimiento
+
+**Cada raza nace con un Hatsu que nadie más tiene. Se despierta solo a nivel 20 y no se pierde al renacer.**
+
+- **Rayo vital** (humana): un rayo que cada segundo pega más y más seguido, a cambio de tu vida. Se corta al quedarte en un corazón, y mientras dura no te cura nada.
+- **Control de sangre** (vampiros): el primer toque arranca sangre a los heridos y el segundo la lanza. De pie es una lanza; agachado, un látigo. Cuesta aura y un poco de sangre: un vial de una reserva que se llena al vencer o, sin viales, algo de tu vida.
+- **Brazo de cable** (autómatas): te lleva a donde apuntes o te trae a quien apuntes. A los jefes no los mueve: vas tú.
+- **Marea** (gente del agua): una ola que empuja, moja y apaga el fuego. Recién salida del agua cuesta la mitad.
+- **Aullido** (hombres lobo): deja quietos a los enemigos y hace correr a los tuyos.
+- **Mollogones del hambre** (caníbales): cuatro brazos te salen de la espalda. Pelean solos, paran golpes y te suben por las paredes. Se pagan con comida.
+- **La tercera pestaña del carnet** cuenta el tuyo, y la barra enseña con qué se paga: aura, vida, viales o comida.
+- **Las cinco piezas que esperaban** ya se pueden hacer: Coágulo, Reserva, Cable largo, Agua de mar y Brazos largos.
+- El golpe de un Hatsu ya no cura a un vampiro como si fuera un golpe de cerca.
+- Las cifras con decimales salen con coma en español y con punto en inglés.
+- El Libro tiene una página sobre ellos. Para probarlos: `/hxh raza hatsu`.
+- **Cerrar la partida todavía podía quedarse en «Guardando mundo»** de vez en cuando, después de cargar mucho terreno. Arreglado.
+
+## [0.103.0] — 2026-12-27 — Las piezas del cuerpo
+
+**Tu cuerpo se mejora en cinco sitios: cabeza, brazos, pecho, piernas y corazón. Cada raza sale al mundo a buscar una cosa distinta.**
+
+- **Sesenta piezas,** diez por raza. En cada sitio cabe una de dos. Todas traen algo bueno y su pega, y ninguna pega más fuerte.
+- **La nota manda.** La pieza lleva la de lo que uses, de D a SS. Con una mejor, lo bueno crece y la pega se queda en casi nada.
+- **Con qué se hacen:** humana, partes de tus presas; autómatas, partes y hierro; hombres lobo, trofeos de un alfa o de una presa de nivel 20 o más; caníbales, carne; vampiros, sangre; gente del agua, agua de diez sitios.
+- **Seis mesas,** una por raza: mesa de injertos, altar de sangre, banco de montaje, pila de mareas, tótem y tajo. Se fabrican en la mesa de trabajo.
+- **Una pantalla nueva** en el carnet y en la mesa. Al pasar por encima de una pieza la ves puesta en tu cuerpo antes de hacerla.
+- **Se te ven,** también en los brazos en primera persona. Se esconden en el vestuario, como lo demás de tu raza.
+- **Los autómatas guardan lo que se quitan** y lo cambian donde quieran, fuera de una pelea. Las demás razas lo pierden. La pantalla lo avisa.
+- **Diez aguas:** cada una nace en un sitio. La gente del agua se agacha y llena un frasco. El mismo sitio da siempre la misma nota, y lejos del principio salen mejores.
+- **La sangre y la carne llevan nota:** la de lo fuerte que era a quien venciste. Un vampiro llena los viales vacíos que lleve encima.
+- **Viales de cristal vacíos:** no había manera de conseguirlos. Ahora se fabrican con dos frascos y un fragmento de amatista.
+- Cinco piezas mejoran el Hatsu de nacimiento, que llega en el apartado siguiente.
+- Cinco frases del carnet salían cortadas. Ya caben.
+- El Libro tiene una página sobre las piezas. Para probarlas: `/hxh raza piezas <nota>`.
+
 ## [0.102.0] — 2026-12-27 — Las razas
 
 **Al crear el personaje eliges qué eres. Ninguna raza pega más fuerte: cambian qué comes, cuándo te conviene pelear y cómo te curas.**

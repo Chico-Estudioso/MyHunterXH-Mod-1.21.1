@@ -6,6 +6,7 @@ import com.myhunterxh.boss.BossMode;
 import com.myhunterxh.boss.Bosses;
 import com.myhunterxh.boss.fight.BossBrain;
 import com.myhunterxh.client.GroundWait;
+import com.myhunterxh.client.NenCombatBar;
 import com.myhunterxh.client.clash.ClientClash;
 import com.myhunterxh.client.hud.TitleFit;
 import com.myhunterxh.client.happening.ClientHappening;
@@ -16,8 +17,10 @@ import com.myhunterxh.client.render.HeraldText;
 import com.myhunterxh.client.render.Trails;
 import com.myhunterxh.client.render.Pixels;
 import com.myhunterxh.client.render.PlotPlacer;
+import com.myhunterxh.client.screen.BirthScreen;
 import com.myhunterxh.client.screen.ClanNameScreen;
 import com.myhunterxh.client.screen.ClanScreen;
+import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.dimension.Landing;
 import net.minecraft.Util;
 import net.minecraft.nbt.CompoundTag;
@@ -34,6 +37,7 @@ import com.myhunterxh.gametest.ClosingWatch;
 import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.happening.Talk;
+import com.myhunterxh.network.ActivateHatsuPacket;
 import com.myhunterxh.network.PhoneActionPacket;
 import com.myhunterxh.hatsu.CastAnim;
 import com.myhunterxh.hunt.Trick;
@@ -83,6 +87,10 @@ import com.myhunterxh.expedition.WallCall;
 import com.myhunterxh.network.ExpeditionSyncPacket;
 import com.myhunterxh.network.OpenContinentMapPacket;
 import com.myhunterxh.network.PartyPacket;
+import com.myhunterxh.network.StartCastPacket;
+import com.myhunterxh.network.StopCastPacket;
+import com.myhunterxh.race.birth.BirthHatsu;
+import com.myhunterxh.race.birth.Births;
 import com.myhunterxh.squad.Camps;
 import com.myhunterxh.squad.Faction;
 import com.myhunterxh.squad.Place;
@@ -109,6 +117,7 @@ import com.myhunterxh.network.HarvestResultPacket;
 import com.myhunterxh.network.HuntSyncPacket;
 import com.myhunterxh.network.OpenGroundPacket;
 import com.myhunterxh.network.OpenHarvestPacket;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.world.entity.LivingEntity;
 import com.myhunterxh.client.screen.AchievementsScreen;
 import com.myhunterxh.client.screen.AlchemyTableScreen;
@@ -133,6 +142,7 @@ import com.myhunterxh.client.screen.MissionBoardScreen;
 import com.myhunterxh.client.screen.NenGuideScreen;
 import com.myhunterxh.client.screen.NenRevealScreen;
 import com.myhunterxh.client.screen.OfferingScreen;
+import com.myhunterxh.client.screen.PieceScreen;
 import com.myhunterxh.client.screen.RaceScreen;
 import com.myhunterxh.client.screen.RoleSelectScreen;
 import com.myhunterxh.client.screen.ShopScreen;
@@ -219,6 +229,10 @@ import com.myhunterxh.race.Flesh;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.race.RaceState;
 import com.myhunterxh.race.Races;
+import com.myhunterxh.race.piece.Piece;
+import com.myhunterxh.race.piece.Pieces;
+import com.myhunterxh.race.piece.Slot;
+import com.myhunterxh.race.piece.Worn;
 import com.myhunterxh.shu.ShuApp;
 import com.myhunterxh.shu.ShuCategory;
 import net.minecraft.client.CameraType;
@@ -245,6 +259,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.world.level.block.entity.BannerPatterns;
@@ -451,7 +466,7 @@ public final class ClientCheck {
                 NenProgression.recalculate(cap);
                 cap.setCurrentAura(cap.getMaxAura());
                 List<String> known = new ArrayList<>();
-                HatsuRegistry.all().forEach(t -> known.add(t.id()));
+                HatsuRegistry.all().forEach(t -> { if (!(t instanceof BirthHatsu)) known.add(t.id()); }); // el de la raza se despierta solo
                 known.forEach(cap::learnHatsu);
                 cap.setEquippedHatsus(known.subList(0, 8));
                 cap.markBossDefeated("illumi"); // abre el Creador
@@ -780,7 +795,7 @@ public final class ClientCheck {
         screen(mc, "libro-recarga", () -> new CardBookScreen(0, "mirror"));
         screen(mc, "libro-jefe", () -> new CardBookScreen(1, "boss_hisoka"));
         screen(mc, "libro-falta", () -> new CardBookScreen(3, "beast_guardian"));
-        for (String page : List.of("you", "types", "techniques", "keys", "elements", "living", "race", "clan", "bosses", "hunt", "minerals", "nen_ball")) {
+        for (String page : List.of("you", "types", "techniques", "keys", "elements", "living", "race", "pieces", "birth", "clan", "bosses", "hunt", "minerals", "nen_ball")) {
             screen(mc, "guia-" + page, () -> new NenGuideScreen(NenType.ENHANCER).page(page));
         }
         screen(mc, "guia-buscar", () -> new NenGuideScreen(NenType.ENHANCER).find("talism"));
@@ -815,6 +830,8 @@ public final class ClientCheck {
         mirror(mc);
         robe(mc);
         races(mc);
+        pieces(mc);
+        births(mc);
         // Los siete jefes en su arena, cada uno con un ataque a punto de caer.
         String[][] shots = {{"illumi", "needle_fan"}, {"illumi", "shadow_needle"}, {"hisoka", "feint"}, {"razor", "serve"},
                 {"pouf", "decoys"}, {"uvogin", "big_bang"}, {"uvogin", "bull_charge"}, {"neferpitou", "doctor_blythe"},
@@ -2295,6 +2312,168 @@ public final class ClientCheck {
         }));
         then(1, () -> inside(mc));
         then(12, () -> { if (!NenCapabilityProvider.get(mc.player).race().is(Race.HUMANA)) error("El cliente no se entera de que ha vuelto a ser humano"); });
+    }
+
+    /** Las piezas del cuerpo: las seis mesas, la pantalla de cada raza con cosas para hacerse alguna, cómo se ven puestas y los latidos. */
+    private static void pieces(Minecraft mc) {
+        ListTag[] had = new ListTag[1];
+        then(1, () -> server(p -> {
+            had[0] = p.getInventory().save(new ListTag());
+            p.setGameMode(GameType.SURVIVAL); // en creativo todo se puede hacer con la mejor nota
+            clearStage(p);
+            for (Race r : Race.values()) p.level().setBlockAndUpdate(p.blockPosition().offset(r.ordinal() * 2 - 5, 0, 6), ModBlocks.RACE_TABLES.get(r).get().defaultBlockState());
+        }));
+        then(20, () -> look(mc, new Vec3(0, 2.4, 0.6), new Vec3(0, 0.5, 6)));
+        then(20, () -> photo(mc, "raza-mesas"));
+        for (Race r : Race.values()) {
+            then(1, () -> { inside(mc); server(p -> {
+                p.getInventory().clearContent();
+                Races.become(p, r, HunterClan.NONE);
+                RaceState state = NenCapabilityProvider.get(p).race();
+                int n = 0;
+                for (Piece piece : Piece.of(r)) {
+                    // De cada dos se pone la primera. Con lo que lleva encima puede hacerse mejor la de la cabeza y la de las piernas.
+                    if (state.worn(piece.slot) == null) state.wear(new Worn(piece, Grade.values()[1 + n++ % 4]));
+                    else if (r == Race.AUTOMATA) state.keep(new Worn(piece, Grade.B));
+                    if (piece.slot == Slot.CABEZA || piece.slot == Slot.PIERNAS) p.getInventory().add(Pieces.sample(piece, Grade.S));
+                }
+                p.getInventory().add(new ItemStack(Items.IRON_INGOT, 12));
+                Races.refresh(p);
+            }); });
+            then(20, () -> {
+                int on = NenCapabilityProvider.get(mc.player).race().worn().size();
+                if (on != 5) error("El cliente cree que " + r.id + " lleva " + on + " piezas y son 5");
+            });
+            screen(mc, "piezas-" + r.id, () -> new PieceScreen(null, r != Race.AUTOMATA).at(r == Race.AUTOMATA ? Slot.PECHO : r.ordinal() % 2 == 0 ? Slot.CABEZA : Slot.PIERNAS));
+            then(1, () -> outside(mc, 0.9, 1.4, 1.9));
+            then(6, () -> photo(mc, "raza-" + r.id + "-piezas-delante"));
+            then(1, () -> outside(mc, -0.9, 1.4, -1.9));
+            then(3, () -> photo(mc, "raza-" + r.id + "-piezas-detras"));
+            then(1, () -> { inside(mc); mc.player.getInventory().selected = 8; });
+            then(12, () -> photo(mc, "raza-" + r.id + "-piezas-yo"));
+        }
+        // Dos aldeanos detrás de una pared, uno herido: solo del herido se nota el corazón.
+        then(1, () -> server(p -> {
+            clearStage(p);
+            Races.become(p, Race.VAMPIRO, HunterClan.NONE);
+            NenCapabilityProvider.get(p).race().wear(new Worn(Piece.LATIDO_AJENO, Grade.SS));
+            Races.refresh(p);
+            for (BlockPos at : BlockPos.betweenClosed(p.blockPosition().offset(-3, 0, 5), p.blockPosition().offset(3, 2, 5))) p.level().setBlockAndUpdate(at, Blocks.STONE_BRICKS.defaultBlockState());
+            for (int side = -1; side <= 1; side += 2) {
+                var v = EntityType.VILLAGER.create(p.serverLevel());
+                v.moveTo(p.getX() + side * 1.5, p.getY(), p.getZ() + 7, 180, 0);
+                v.setNoAi(true);
+                if (side < 0) v.setHealth(4);
+                p.serverLevel().addFreshEntity(v);
+            }
+        }));
+        then(20, () -> look(mc, new Vec3(0, 1.9, 0.6), new Vec3(0, 1.1, 6)));
+        then(12, () -> photo(mc, "raza-latido"));
+        then(1, () -> server(p -> {
+            clearStage(p);
+            for (var v : p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, p.getBoundingBox().inflate(16))) v.discard();
+            Races.become(p, Race.HUMANA, HunterClan.NONE);
+            p.getInventory().load(had[0]);
+            p.setGameMode(GameType.CREATIVE);
+        }));
+        then(1, () -> { inside(mc); mc.player.getInventory().selected = 0; });
+        then(12, () -> { if (!NenCapabilityProvider.get(mc.player).race().worn().isEmpty()) error("Al volver a ser humano se queda las piezas de otra raza"); });
+    }
+
+    /** Los seis Hatsus de nacimiento: su pestaña, dormido y despierto, la barra con lo que cuesta cada uno, y los seis en marcha. */
+    private static void births(Minecraft mc) {
+        List<String> had = new ArrayList<>();
+        then(1, () -> server(p -> {
+            clearStage(p);
+            p.setGameMode(GameType.SURVIVAL);
+            INenCapability cap = NenCapabilityProvider.get(p);
+            had.addAll(cap.getEquippedHatsus());
+            cap.setHunterXP(NenProgression.xpForLevel(12));
+            NenProgression.recalculate(cap);
+            Races.become(p, Race.LOBO, HunterClan.NONE);
+            NenCapabilityProvider.sync(p);
+        }));
+        then(20, () -> { if (NenCapabilityProvider.get(mc.player).race().isAwake()) error("Un Hatsu de nacimiento se despierta a nivel 12"); });
+        screen(mc, "nacimiento-dormido", () -> new BirthScreen(null));
+        for (Race r : Race.values()) {
+            String id = Births.of(r).id();
+            then(1, () -> { inside(mc); server(p -> {
+                INenCapability cap = NenCapabilityProvider.get(p);
+                cap.setHunterXP(NenProgression.xpForLevel(60));
+                NenProgression.recalculate(cap);
+                cap.setCurrentAura(cap.getMaxAura());
+                p.removeAllEffects();
+                p.setHealth(p.getMaxHealth());
+                p.getFoodData().setFoodLevel(20);
+                Races.become(p, r, HunterClan.NONE);
+                cap.setEquippedHatsus(List.of("", "nen_ball", "", "", "", "", "", ""));
+                NenCapabilityProvider.sync(p);
+                // Gente de las familias y no monstruos: el mundo de las fotos está en pacífico.
+                for (int side = -1; side <= 1; side++) npc(p, ModWorldNpcs.MATON.get(), side * 1.8, 4 - Math.abs(side) * 0.7, 180, AbstractNenNpc.Posture.NONE);
+                p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(8)).forEach(foe -> {
+                    foe.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
+                    foe.setHealth(500); // heridos, para el Control de sangre
+                });
+            }); });
+            then(45, () -> {
+                INenCapability cap = NenCapabilityProvider.get(mc.player);
+                if (!cap.race().isAwake() || !cap.hasLearnedHatsu(id) || !cap.getEquippedHatsus().contains(id)) error("El cliente no se entera de que se ha despertado " + id);
+                if (mc.level.getEntitiesOfClass(WorldNpcEntity.class, mc.player.getBoundingBox().inflate(8)).size() < 3) error("No hay a quién lanzarle " + id);
+                mc.getToasts().clear();
+                ClientSpeech.clear(); // el aviso de que se ha despertado taparía la foto
+                mc.player.setYRot(0);
+                mc.player.setXRot(6);
+                NenCombatBar.setActive(true);
+            });
+            then(6, () -> photo(mc, "nacimiento-" + id + "-barra"));
+            boolean held = Births.of(r).castMode() == HatsuCastMode.CHANNELED;
+            then(1, () -> PacketDistributor.sendToServer(held ? new StartCastPacket(id) : new ActivateHatsuPacket(id)));
+            then(held ? 50 : r == Race.CANIBAL ? 24 : 5, () -> photo(mc, "nacimiento-" + id + "-yo"));
+            if (r == Race.VAMPIRO) {
+                then(6, () -> PacketDistributor.sendToServer(new ActivateHatsuPacket(id)));
+                then(3, () -> photo(mc, "nacimiento-" + id + "-lanza"));
+            }
+            if (r == Race.CANIBAL) {
+                then(1, () -> outside(mc, 1.7, 1.9, 3.0));
+                for (int i = 0; i < 3; i++) {
+                    int n = i;
+                    then(6, () -> photo(mc, "nacimiento-" + id + "-delante-" + n));
+                }
+                then(1, () -> outside(mc, -1.9, 2.0, -2.6));
+                for (int i = 0; i < 3; i++) {
+                    int n = i;
+                    then(6, () -> photo(mc, "nacimiento-" + id + "-detras-" + n));
+                }
+                then(1, () -> { if (NenCapabilityProvider.get(mc.player).race().limbsLeft(mc.level.getGameTime()) <= 0) error("El cliente no ve los mollogones"); });
+            }
+            if (held) then(1, () -> PacketDistributor.sendToServer(new StopCastPacket()));
+            then(20, () -> {
+                NenCombatBar.setActive(false);
+                inside(mc);
+                server(p -> p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(24)).forEach(net.minecraft.world.entity.Entity::discard));
+            });
+            screen(mc, "nacimiento-" + id, () -> new BirthScreen(null));
+            if (r == Race.VAMPIRO) {
+                then(1, () -> server(p -> NenCapabilityProvider.get(p).race().setBlood(0)));
+                then(5, () -> {});
+                screen(mc, "nacimiento-" + id + "-sin-viales", () -> new BirthScreen(null));
+            }
+        }
+        screen(mc, "guia-nacimiento", () -> new NenGuideScreen(NenType.ENHANCER).page("mollogones"));
+        screen(mc, "equipar-nacimiento", HatsuLoadoutScreen::new);
+        then(1, () -> server(p -> {
+            Races.become(p, Race.HUMANA, HunterClan.NONE);
+            NenCapabilityProvider.get(p).setEquippedHatsus(had);
+            NenCapabilityProvider.sync(p);
+            p.setHealth(p.getMaxHealth());
+            p.setGameMode(GameType.CREATIVE);
+        }));
+        then(12, () -> { if (NenCapabilityProvider.get(mc.player).hasLearnedHatsu("mollogones")) error("Al cambiar de raza se queda el Hatsu de la otra"); });
+    }
+
+    /** Deja libre el sitio de delante. */
+    private static void clearStage(ServerPlayer p) {
+        for (BlockPos at : BlockPos.betweenClosed(p.blockPosition().offset(-6, 0, 3), p.blockPosition().offset(6, 4, 9))) p.level().removeBlock(at, false);
     }
 
     /** Un estandarte hecho en el telar. */

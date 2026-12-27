@@ -6,6 +6,8 @@ import com.myhunterxh.hunt.Marks;
 import com.myhunterxh.hunt.Prey;
 import com.myhunterxh.hunt.PreyBook;
 import com.myhunterxh.hunt.Trails;
+import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.race.piece.Change;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -38,7 +40,7 @@ public final class Scent {
 
     /** Las presas que huele: primero las que le faltan, y de esas, las más cercanas. */
     public static List<LivingEntity> around(ServerPlayer p) {
-        double reach = NenConfig.COMMON.raceSmell.get();
+        double reach = NenConfig.COMMON.raceSmell.get() * (1 + NenCapabilityProvider.get(p).race().worth(Change.OLFATO));
         return p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(reach, reach / 2, reach),
                         e -> e != p && e.isAlive() && PreyBook.of(e) != null).stream()
                 .sorted(Comparator.comparing((LivingEntity e) -> !Trails.isMissing(p, PreyBook.of(e))).thenComparingDouble(p::distanceToSqr))

@@ -3,6 +3,7 @@ package com.myhunterxh.client.race;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.myhunterxh.race.Race;
+import com.myhunterxh.race.piece.Slot;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -28,15 +29,23 @@ final class RaceModel {
     /** Lo que sobresale de cada hueso, o null. */
     private final ModelPart[] extra = new ModelPart[Bone.values().length];
 
-    RaceModel(Race race) {
+    /** Las piezas van por encima de la raza, para que no se peleen por el mismo sitio. */
+    private static final float OVER_RACE = 0.04F;
+
+    RaceModel(Race race) { this(race, 0); }
+
+    /** Solo las seis cajas, sin nada que sobresalga: donde se pintan las piezas. */
+    static RaceModel forPieces() { return new RaceModel(Race.HUMANA, OVER_RACE); }
+
+    private RaceModel(Race race, float lift) {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
-        box(root, Bone.HEAD, 0, 0, -4, -8, -4, 8, 8, 8, OVER_HAT);
-        box(root, Bone.BODY, 16, 16, -4, 0, -2, 8, 12, 4, OVER_CLOTHES);
-        box(root, Bone.RIGHT_ARM, 40, 16, -3, -2, -2, 4, 12, 4, OVER_CLOTHES);
-        box(root, Bone.LEFT_ARM, 32, 48, -1, -2, -2, 4, 12, 4, OVER_CLOTHES);
-        box(root, Bone.RIGHT_LEG, 0, 16, -2, 0, -2, 4, 12, 4, OVER_CLOTHES);
-        box(root, Bone.LEFT_LEG, 16, 48, -2, 0, -2, 4, 12, 4, OVER_CLOTHES);
+        box(root, Bone.HEAD, 0, 0, -4, -8, -4, 8, 8, 8, OVER_HAT + lift);
+        box(root, Bone.BODY, 16, 16, -4, 0, -2, 8, 12, 4, OVER_CLOTHES + lift);
+        box(root, Bone.RIGHT_ARM, 40, 16, -3, -2, -2, 4, 12, 4, OVER_CLOTHES + lift);
+        box(root, Bone.LEFT_ARM, 32, 48, -1, -2, -2, 4, 12, 4, OVER_CLOTHES + lift);
+        box(root, Bone.RIGHT_LEG, 0, 16, -2, 0, -2, 4, 12, 4, OVER_CLOTHES + lift);
+        box(root, Bone.LEFT_LEG, 16, 48, -2, 0, -2, 4, 12, 4, OVER_CLOTHES + lift);
         extras(root, race);
         ModelPart baked = LayerDefinition.create(mesh, 64, 64).bakeRoot();
         for (Bone b : Bone.values()) {
@@ -89,6 +98,23 @@ final class RaceModel {
         follow(Bone.LEFT_ARM, body.leftArm, slim, false, pose, out, light, overlay);
         follow(Bone.RIGHT_LEG, body.rightLeg, slim, false, pose, out, light, overlay);
         follow(Bone.LEFT_LEG, body.leftLeg, slim, false, pose, out, light, overlay);
+    }
+
+    /** Solo la parte del cuerpo de ese sitio. */
+    void render(Slot slot, PlayerModel<?> body, boolean slim, boolean dressed, PoseStack pose, VertexConsumer out, int light, int overlay) {
+        if (dressed && slot != Slot.CABEZA) return;
+        switch (slot) {
+            case CABEZA -> follow(Bone.HEAD, body.head, slim, false, pose, out, light, overlay);
+            case PECHO, CORAZON -> follow(Bone.BODY, body.body, slim, false, pose, out, light, overlay);
+            case BRAZOS -> {
+                follow(Bone.RIGHT_ARM, body.rightArm, slim, false, pose, out, light, overlay);
+                follow(Bone.LEFT_ARM, body.leftArm, slim, false, pose, out, light, overlay);
+            }
+            case PIERNAS -> {
+                follow(Bone.RIGHT_LEG, body.rightLeg, slim, false, pose, out, light, overlay);
+                follow(Bone.LEFT_LEG, body.leftLeg, slim, false, pose, out, light, overlay);
+            }
+        }
     }
 
     /** Un brazo en primera persona, sin lo que sobresale: taparía media pantalla. */

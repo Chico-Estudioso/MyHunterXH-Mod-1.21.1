@@ -3,6 +3,8 @@ package com.myhunterxh.client.race;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.race.Race;
+import com.myhunterxh.race.piece.Slot;
+import com.myhunterxh.race.piece.Worn;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -39,29 +41,42 @@ public final class RaceLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
 
     private static RaceModel model(Race race) { return MODELS.computeIfAbsent(race, RaceModel::new); }
 
+    private static RaceModel pieces;
+
+    private static RaceModel pieces() { return pieces == null ? pieces = RaceModel.forPieces() : pieces; }
+
     private static boolean isSlim(AbstractClientPlayer p) { return p.getSkin().model() == PlayerSkin.Model.SLIM; }
 
     @Override
     public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer p, float walk, float walkSpeed, float partial, float age,
                        float headYaw, float headPitch) {
+        if (p.isInvisible() || p.isSpectator()) return;
         Race race = RaceLooks.seen(p);
-        if (race == null || p.isInvisible() || p.isSpectator()) return;
-        RaceLooks.Skin skin = RaceLooks.skin(race);
         boolean slim = isSlim(p), dressed = RaceLooks.isDressed(p);
+        if (race != null) skin(race, slim, dressed, p, pose, buffers, light);
+        for (Worn w : RaceLooks.pieces(p)) {
+            pieces().render(w.piece().slot, getParentModel(), slim, dressed, pose, buffers.getBuffer(RenderType.entityTranslucent(RaceLooks.look(w.piece()))), light,
+                    LivingEntityRenderer.getOverlayCoords(p, 0.0F));
+        }
+    }
+
+    private void skin(Race race, boolean slim, boolean dressed, AbstractClientPlayer p, PoseStack pose, MultiBufferSource buffers, int light) {
+        RaceLooks.Skin skin = RaceLooks.skin(race);
         model(race).render(getParentModel(), slim, dressed, pose, buffers.getBuffer(RenderType.entityTranslucent(skin.body())), light,
                 LivingEntityRenderer.getOverlayCoords(p, 0.0F));
         model(race).render(getParentModel(), slim, dressed, pose, buffers.getBuffer(RenderType.eyes(skin.glow())), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
     }
 
     @SubscribeEvent
-    public static void onLeave(final ClientPlayerNetworkEvent.LoggingOut event) { RaceLooks.tryOn(null); }
+    public static void onLeave(final ClientPlayerNetworkEvent.LoggingOut event) { RaceLooks.tryOn((Race) null); RaceLooks.tryOn((Worn) null); }
 
     /** En primera persona, sobre el brazo. Con la túnica puesta lo tapa la manga. */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onRenderArm(final RenderArmEvent event) {
         AbstractClientPlayer p = event.getPlayer();
         Race race = RaceLooks.seen(p);
-        if (race == null || RaceLooks.isDressed(p)) return;
+        Worn arms = RaceLooks.pieces(p).stream().filter(w -> w.piece().slot == Slot.BRAZOS).findFirst().orElse(null);
+        if (race == null && arms == null || RaceLooks.isDressed(p)) return;
         PlayerRenderer renderer = (PlayerRenderer) Minecraft.getInstance().getEntityRenderDispatcher().<AbstractClientPlayer>getRenderer(p);
         boolean right = event.getArm() == HumanoidArm.RIGHT;
         ModelPart arm = right ? renderer.getModel().rightArm : renderer.getModel().leftArm;
@@ -80,8 +95,12 @@ public final class RaceLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
             sleeve.visible = true;
             sleeve.render(pose, buffers.getBuffer(RenderType.entityTranslucent(own)), light, OverlayTexture.NO_OVERLAY);
         }
-        RaceLooks.Skin skin = RaceLooks.skin(race);
         boolean slim = isSlim(p);
+        if (arms != null) {
+            pieces().renderArm(event.getArm(), arm, slim, pose, buffers.getBuffer(RenderType.entityTranslucent(RaceLooks.look(arms.piece()))), light, OverlayTexture.NO_OVERLAY);
+        }
+        if (race == null) return;
+        RaceLooks.Skin skin = RaceLooks.skin(race);
         model(race).renderArm(event.getArm(), arm, slim, pose, buffers.getBuffer(RenderType.entityTranslucent(skin.body())), light, OverlayTexture.NO_OVERLAY);
         model(race).renderArm(event.getArm(), arm, slim, pose, buffers.getBuffer(RenderType.eyes(skin.glow())), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
     }

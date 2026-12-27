@@ -925,6 +925,61 @@ Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md). Los números, en `race`
 **Dos linajes sí ayudan a pegar:** Kurta (+1,5 de ataque, y un 35 % más a golpes por debajo de media vida) y Netero (un 25 % más de velocidad de golpe). Estaban de antes. Ahora que el linaje es solo de los humanos, un
 humano de esos dos pega más que cualquier otra raza. Lo compensa que no tiene nada más. Si en juego se nota demasiado, se bajan esos dos, no se suben las razas.
 
+## 34. Las piezas del cuerpo
+
+Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#las-piezas). Los números, en `race.pieces`: cada cosa tiene lo que vale con una D y con una SS, y entre medias sube a pasos iguales.
+
+**Ninguna sube el daño, la velocidad de golpe, la vida ni la armadura.** Dos bajan un poco la velocidad de golpe. Lo comprueba `PieceTests.noPieceHitsHarder`.
+
+| Lo bueno | D | SS | | La pega | D | SS |
+|---|---|---|---|---|---|---|
+| Saltar más | +15 % | +45 % | | Saltar menos | −8 % | −1 % |
+| Nadar más | +15 % | +60 % | | Nadar menos | −35 % | −4 % |
+| Explosiones y caídas | −12 % | −40 % | | Correr menos | −10 % | −1 % |
+| Lo que dura el fuego | −25 % | −80 % | | El fuego duele más | +40 % | +5 % |
+| Lo que dura el veneno | −25 % | −80 % | | Lo bueno de las pociones | −50 % | −5 % |
+| Que te noten desde más cerca | −20 % | −60 % | | Que te noten desde más lejos | +60 % | +6 % |
+| Alcance del En | +10 % | +50 % | | Alcance del En | −40 % | −5 % |
+| Vida que vuelve en su momento, cada 2 s | 0,5 % | 2 % | | El hambre | +60 % | +8 % |
+| Picar más deprisa | +15 % | +60 % | | Golpear más despacio | −12 % | −1 % |
+| Alcance de las manos | +0,5 | +2,5 bloques | | Las herramientas se gastan | +50 % | +5 % |
+
+| | |
+|---|---|
+| Lo que cuesta una | 2 de lo suyo de esa nota o mejor. Un autómata, además, 4 lingotes |
+| Para tocarse una | 10 segundos sin pelear |
+| La vida que vuelve | Solo cuando toca: con menos del 30 % de vida, mojado, quieto, con la barra llena o lejos de una pelea. En un minuto, con la mejor nota, un 60 % |
+| El agua cerca del principio | De cada 100 sitios: 35 D, 27 C, 18 B, 12 A, 6 S y 2 SS. Cada 2500 bloques sube una nota, hasta dos; en el Continente, otras dos |
+| La sangre y la carne | La nota del nivel de quien venciste, como en la caza |
+
+## 35. Los Hatsus de nacimiento
+
+Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#los-tres-hatsus). Los números, en `race.birth`. Se despiertan a nivel 20.
+
+| Hatsu | Qué cuesta | Recarga | Qué hace |
+|---|---|---|---|
+| Rayo vital | 2,5 % de la vida por golpe | 5 s, y 2,5 más por cada segundo aguantado | De 1 a 6 golpes por segundo. Cada segundo, un 20 % más fuertes. Alcance 16 |
+| Control de sangre | 16 de aura y un vial (caben 3), o un 4 % de la vida | 12 s | Arranca a 8 bloques y cura un 2 % por herido, hasta tres. Lanza, o látigo a 6 bloques |
+| Brazo de cable | 18 de aura | 5 s | Alcance 16. Casi no hace daño |
+| Marea | 26 de aura, 13 mojada | 10 s | 9 bloques, empuja y moja |
+| Aullido | 28 de aura | 18 s | Quietos 2,5 s a 10 bloques. Los tuyos, Velocidad II 8 s |
+| Mollogones | 5 de los 20 puntos de comida | 30 s | 12 s. Un golpe cada 0,8 s a 4,5 bloques, y paran uno cada 4 s |
+
+**Medido en la CI a nivel 40**, contra dos enemigos sin defensa (líneas `HATSU`):
+
+| Hatsu | Quita | Con qué se compara |
+|---|---|---|
+| Rayo vital, cinco segundos seguidos | 600 a uno | Palma del Rayo, el mismo tiempo: 330, por 69 de aura y 3 s de recarga |
+| Control de sangre | 59 al herido y 165 con la lanza | Bola de Nen: 159, por 30 de aura y 5 s |
+| Brazo de cable | 35 | Es para moverse |
+| Marea | 83 a cada uno | Nova de Escarcha: 92 a cada uno, por 27 de aura y 7,5 s |
+| Aullido | Nada | Es para parar |
+| Mollogones | 307 en sus doce segundos | Onda de Nen: 291 a cada uno, por 101 de aura y 4,5 s |
+
+**El rayo es el que más quita, y también el más caro:** en esos cinco segundos se deja un 37,5 % de la vida, no se cura hasta tres segundos después y tarda 17,5 en volver. Contando la espera, sale a 27 por segundo; la Palma del Rayo, a 41. Es para rematar, no para usarlo siempre.
+
+**Los mollogones** pegan mientras se hace otra cosa. Contando la espera, salen a unos 10 por segundo: acompañan, no sustituyen.
+
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).
 - Afinar vida de Meruem: con su perfil ronda 1160 a nivel 39 (la nota anterior de ~245 no contaba el perfil).

@@ -140,6 +140,7 @@ public final class NenClientModEvents {
             net.minecraft.client.renderer.entity.player.PlayerRenderer renderer = event.getSkin(skin);
             if (renderer == null) continue;
             renderer.addLayer(new com.myhunterxh.client.race.RaceLayer(renderer));
+            renderer.addLayer(new com.myhunterxh.client.race.LimbLayer(renderer));
             renderer.addLayer(new com.myhunterxh.client.robe.RobeLayer(renderer));
             renderer.addLayer(new com.myhunterxh.client.pose.CastEnergyLayer(renderer));
         }
