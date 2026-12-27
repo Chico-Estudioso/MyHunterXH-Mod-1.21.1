@@ -3,8 +3,10 @@ package com.myhunterxh.race;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.common.registry.ModWorldNpcs;
+import com.myhunterxh.hunt.Grade;
 import com.myhunterxh.hunt.Prey;
 import com.myhunterxh.hunt.PreyBook;
+import com.myhunterxh.items.HuntGrade;
 import com.myhunterxh.nameless.Echoes;
 import com.myhunterxh.story.StoryEncounters;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -61,19 +63,27 @@ public enum Flesh {
         return foreign && who instanceof Monster ? MONSTER : null;
     }
 
-    private Supplier<? extends Item> item() {
-        return switch (this) {
+    public Item item() {
+        Supplier<? extends Item> own = switch (this) {
             case MONSTER -> ModItems.FLESH_MONSTER;
             case PERSON -> ModItems.FLESH_PERSON;
             case NEN -> ModItems.FLESH_NEN;
         };
+        return own.get();
     }
 
-    /** Un trozo, que recuerda de quién era. */
-    public ItemStack piece(EntityType<?> from) {
-        ItemStack stack = new ItemStack(item().get());
+    /** Un trozo, que recuerda de quién era y lo que valía. */
+    public ItemStack piece(EntityType<?> from, Grade grade) {
+        ItemStack stack = new ItemStack(item());
         FleshItem.setFrom(stack, BuiltInRegistries.ENTITY_TYPE.getKey(from).toString());
+        HuntGrade.set(stack, grade);
         return stack;
+    }
+
+    /** Alguien que lleve Nen. */
+    public static EntityType<?> someone() {
+        for (Map.Entry<String, Flesh> e : all().entrySet()) if (e.getValue() == NEN) return BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(e.getKey()));
+        throw new IllegalStateException("Nadie lleva Nen");
     }
 
     /** Parte de la vida que devuelve comérsela. */

@@ -40,10 +40,11 @@ public final class Origins {
 
     /** Lo que se hace en una mesa de trabajo, un horno o un cortapiedras. */
     public static final Set<String> CRAFTED = Set.of("alchemy_table", "aura_core", "aura_lantern", "aura_vial", "boss_card", "boss_card_hisoka", "boss_card_illumi",
-            "boss_card_meruem", "boss_card_neferpitou", "boss_card_pouf", "boss_card_razor", "boss_card_uvogin", "chain_jail_link", "clan_banner", "exam_arena_tile",
+            "boss_card_meruem", "boss_card_neferpitou", "boss_card_pouf", "boss_card_razor", "boss_card_uvogin", "chain_jail_link", "clan_banner", "crystal_vial", "exam_arena_tile",
             "hunter_association_lamp", "hunter_computer", "hunter_profile", "hunter_robe", "hunting_knife", "jenny_vault", "mafia_floor", "meditation_stone",
             "mission_board", "nen_bandages", "nen_book", "nen_crystal_block", "nen_dice", "nen_essence", "nen_forge", "nen_gem", "nen_imbued_token", "nen_knife",
-            "refined_nen_crystal", "refined_nen_crystal_block", "reinforced_mission_board", "silva_card", "silver_cup_leaf", "star_fragment", "talisman_conjurer",
+            "refined_nen_crystal", "refined_nen_crystal_block", "reinforced_mission_board", "silva_card", "silver_cup_leaf", "star_fragment", "table_agua", "table_automata",
+            "table_canibal", "table_humana", "table_lobo", "table_vampiro", "talisman_conjurer",
             "talisman_emitter", "talisman_enhancer", "talisman_manipulator", "talisman_specialist", "talisman_transmuter", "training_dummy");
 
     /** Quién vende y cómo se llama. */
@@ -74,6 +75,8 @@ public final class Origins {
         if (id.startsWith("trophy_") || id.equals("nameless_compass")) return cap.nameless().hasCompass();
         if (id.startsWith("calamity_breath_") || id.equals("continent_map") || id.equals("knotted_cord") || isContinent(id)) return Districts.isActThree(cap);
         if (id.startsWith("flesh_")) return cap.race().is(Race.CANIBAL);
+        if (id.startsWith("water_")) return cap.race().is(Race.AGUA);
+        if (id.startsWith("table_")) return id.equals("table_" + cap.race().race().id);
         if (id.equals("breath_seed") || id.equals("ojo_de_aura") || id.startsWith("relic_")) return cap.innate().isReborn();
         return true;
     }

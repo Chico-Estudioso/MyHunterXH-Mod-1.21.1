@@ -1,5 +1,6 @@
 package com.myhunterxh.common.config;
 
+import com.myhunterxh.race.piece.Change;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 
@@ -686,6 +687,10 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue raceSip, raceSunAura, raceRepairIron, raceRepairCopper, racePotions, raceSwim, raceWetAura, raceDryAura, raceStride,
             raceSmell, raceWolfMeal, raceCannibalMeal, raceFleshChance, raceFleshMonster, raceFleshPerson, raceFleshNen;
     public final ModConfigSpec.IntValue raceSipTicks, raceRepairTicks, raceWetSeconds, raceSickSeconds;
+    /** Lo que vale con una D y con una SS cada cosa que cambia una pieza del cuerpo. */
+    public final ModConfigSpec.DoubleValue[] racePieceWorst, racePieceBest;
+    public final ModConfigSpec.IntValue racePieceCost, racePieceIron, racePieceCalm, racePieceMoonRest, raceWaterFar;
+    public final ModConfigSpec.DoubleValue racePieceLow, racePieceHurt;
     public final ModConfigSpec.DoubleValue clanHealthBonus;
     public final ModConfigSpec.DoubleValue clanSpeedBonus;
     public final ModConfigSpec.DoubleValue clanAttackBonus;
@@ -1042,6 +1047,21 @@ public final class NenConfig {
         raceFleshMonster = b.comment("Canibales: parte de la vida que devuelve la carne de monstruo").defineInRange("cannibal_heal_monster", 0.04, 0.0, 1.0);
         raceFleshPerson = b.comment("Canibales: parte de la vida que devuelve la carne de persona").defineInRange("cannibal_heal_person", 0.07, 0.0, 1.0);
         raceFleshNen = b.comment("Canibales: parte de la vida que devuelve la carne de quien lleva Nen").defineInRange("cannibal_heal_nen", 0.10, 0.0, 1.0);
+        b.comment("Las piezas del cuerpo. Cada cosa que cambian tiene dos numeros: lo que vale con una D y lo que vale con una SS").push("pieces");
+        racePieceCost = b.comment("Cuantas partes, viales, aguas o trozos hacen falta para una pieza").defineInRange("cost", 2, 1, 64);
+        racePieceIron = b.comment("Lingotes de hierro que pide ademas un componente de automata").defineInRange("iron", 4, 0, 64);
+        racePieceCalm = b.comment("Segundos sin pelear para poder tocarse una pieza, y para que la vida vuelva con Sangre espesa").defineInRange("calm_seconds", 10, 0, 600);
+        racePieceLow = b.comment("Por debajo de esta parte de la vida cuenta como poca (Corazon de alfa)").defineInRange("low_life", 0.3, 0.0, 1.0);
+        racePieceHurt = b.comment("Por debajo de esta parte de la vida, a alguien se le oye el corazon a traves de una pared (Latido, Orejas y Olfato)").defineInRange("hurt_life", 0.5, 0.0, 1.0);
+        racePieceMoonRest = b.comment("Segundos que espera un hombre lobo para volver a esconderse de la luna llena").defineInRange("moon_rest_seconds", 60, 0, 3600);
+        raceWaterFar = b.comment("Cada cuantos bloques desde el principio del mundo mejora una nota el agua. Como mucho, dos").defineInRange("water_far", 2500, 1, 1000000);
+        racePieceWorst = new ModConfigSpec.DoubleValue[Change.values().length];
+        racePieceBest = new ModConfigSpec.DoubleValue[Change.values().length];
+        for (Change c : Change.values()) {
+            racePieceWorst[c.ordinal()] = b.defineInRange(c.id() + "_d", c.worst, 0.0, 1000.0);
+            racePieceBest[c.ordinal()] = b.defineInRange(c.id() + "_ss", c.best, 0.0, 1000.0);
+        }
+        b.pop();
         b.pop();
 
         b.comment("Choque: dos Hatsus cargados que se cruzan se traban y se decide a ritmo").push("clash");

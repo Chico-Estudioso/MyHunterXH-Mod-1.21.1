@@ -1,5 +1,6 @@
 package com.myhunterxh.race;
 
+import com.myhunterxh.items.HuntGrade;
 import com.myhunterxh.items.Lore;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import net.minecraft.ChatFormatting;
@@ -32,6 +33,8 @@ public final class FleshItem extends Item {
         this.kind = kind;
     }
 
+    public Flesh kind() { return kind; }
+
     static void setFrom(ItemStack stack, String who) { CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putString(FROM, who)); }
 
     /** De quién era, por su nombre de registro, o "". */
@@ -62,6 +65,7 @@ public final class FleshItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         String from = from(stack);
         if (!from.isEmpty()) tooltip.add(Component.translatable("race.myhunterxh.flesh.from", Flesh.nameOf(from)).withStyle(ChatFormatting.DARK_RED));
+        HuntGrade.line(stack, tooltip);
         Lore.add(tooltip, Component.translatable(getDescriptionId() + ".desc"));
     }
 }

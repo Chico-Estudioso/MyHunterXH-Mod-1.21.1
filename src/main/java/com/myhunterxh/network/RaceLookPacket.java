@@ -31,7 +31,7 @@ public record RaceLookPacket(int entityId, CompoundTag look, boolean open) imple
     public static RaceLookPacket seen(Player p) { return new RaceLookPacket(p.getId(), NenCapabilityProvider.get(p).race().look(), false); }
 
     /** Todo lo suyo. */
-    public static RaceLookPacket own(Player p, boolean open) { return new RaceLookPacket(p.getId(), NenCapabilityProvider.get(p).race().save(), open); }
+    public static RaceLookPacket own(Player p, boolean open) { return new RaceLookPacket(p.getId(), NenCapabilityProvider.get(p).race().own(), open); }
 
     public static void handleClient(RaceLookPacket payload, IPayloadContext context) {
         context.enqueueWork(() -> RaceLooks.receive(payload));

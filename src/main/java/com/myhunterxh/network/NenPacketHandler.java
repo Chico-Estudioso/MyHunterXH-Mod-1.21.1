@@ -33,6 +33,7 @@ public final class NenPacketHandler {
         registrar.playToClient(AuraLookPacket.TYPE, AuraLookPacket.CODEC, AuraLookPacket::handleClient);
         registrar.playToClient(RobeLookPacket.TYPE, RobeLookPacket.CODEC, RobeLookPacket::handleClient);
         registrar.playToClient(RaceLookPacket.TYPE, RaceLookPacket.CODEC, RaceLookPacket::handleClient);
+        registrar.playToClient(OpenRaceTablePacket.TYPE, OpenRaceTablePacket.CODEC, OpenRaceTablePacket::handleClient);
         registrar.playToServer(SaveRobePacket.TYPE, SaveRobePacket.CODEC, SaveRobePacket::handleServer);
         registrar.playToServer(NamelessActionPacket.TYPE, NamelessActionPacket.CODEC, NamelessActionPacket::handleServer);
         registrar.playToClient(PressurePacket.TYPE, PressurePacket.CODEC, PressurePacket::handleClient);
@@ -41,6 +42,7 @@ public final class NenPacketHandler {
         registrar.playToClient(OpenColiseumPacket.TYPE, OpenColiseumPacket.CODEC, OpenColiseumPacket::handleClient);
         registrar.playToClient(OpenOfferingPacket.TYPE, OpenOfferingPacket.CODEC, OpenOfferingPacket::handleClient);
         registrar.playToClient(TrackerPacket.TYPE, TrackerPacket.CODEC, TrackerPacket::handleClient);
+        registrar.playToServer(PieceActionPacket.TYPE, PieceActionPacket.CODEC, PieceActionPacket::handleServer);
         registrar.playToServer(PrestigeActionPacket.TYPE, PrestigeActionPacket.CODEC, PrestigeActionPacket::handleServer);
         registrar.playToServer(HuntActionPacket.TYPE, HuntActionPacket.CODEC, HuntActionPacket::handleServer);
         registrar.playToClient(ReactionPacket.TYPE, ReactionPacket.CODEC, ReactionPacket::handleClient);

@@ -100,6 +100,24 @@ public final class ModBlocks {
     public static final DeferredItem<BlockItem> ALCHEMY_TABLE_ITEM =
             ModItems.ITEMS.registerSimpleBlockItem("alchemy_table", ALCHEMY_TABLE);
 
+    /** La mesa de cada raza. */
+    public static final java.util.Map<com.myhunterxh.race.Race, DeferredBlock<com.myhunterxh.block.RaceTableBlock>> RACE_TABLES =
+            new java.util.EnumMap<>(com.myhunterxh.race.Race.class);
+
+    static {
+        for (com.myhunterxh.race.Race race : com.myhunterxh.race.Race.values()) {
+            BlockBehaviour.Properties props = switch (race) {
+                case HUMANA, LOBO, CANIBAL -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).ignitedByLava();
+                case AUTOMATA -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5F, 6.0F).sound(SoundType.METAL).lightLevel(s -> 7);
+                case VAMPIRO, AGUA -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.5F, 6.0F).sound(SoundType.STONE).lightLevel(s -> 7);
+            };
+            String id = "table_" + race.id;
+            DeferredBlock<com.myhunterxh.block.RaceTableBlock> table = BLOCKS.registerBlock(id, p -> new com.myhunterxh.block.RaceTableBlock(race, p), props.noOcclusion());
+            RACE_TABLES.put(race, table);
+            ModItems.ITEMS.registerSimpleBlockItem(id, table);
+        }
+    }
+
     public static final DeferredBlock<Block> AURA_LANTERN = simple("aura_lantern",
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(1.5F)
                     .sound(SoundType.LANTERN).lightLevel(s -> 14));

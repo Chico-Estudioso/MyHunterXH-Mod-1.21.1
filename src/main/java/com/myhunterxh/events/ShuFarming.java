@@ -97,7 +97,7 @@ public final class ShuFarming {
         if (dead instanceof Player) return; // nada de sangre de jugadores
 
         ServerLevel level = player.serverLevel();
-        ItemStack vials = BloodVialItem.create(dead.getType(), 2);
+        ItemStack vials = BloodVialItem.create(dead.getType(), 2, com.myhunterxh.race.Blood.gradeOf(dead));
         level.addFreshEntity(new ItemEntity(level, dead.getX(), dead.getY() + 0.3, dead.getZ(), vials));
         com.myhunterxh.shu.ShuMastery.record(player, com.myhunterxh.shu.ShuCategory.HOE);
     }

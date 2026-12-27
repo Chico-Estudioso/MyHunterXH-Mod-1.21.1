@@ -37,7 +37,7 @@ public final class HuntGrade {
         CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putByte(TEMPER, (byte) temper));
     }
 
-    static void line(ItemStack stack, List<Component> tooltip) {
+    public static void line(ItemStack stack, List<Component> tooltip) {
         Grade grade = of(stack);
         if (grade != null) {
             tooltip.add(Component.translatable("hunt.myhunterxh.grade", Component.literal(grade.name()).withColor(grade.color))
