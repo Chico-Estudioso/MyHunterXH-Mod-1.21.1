@@ -2,16 +2,16 @@
 
 **La página para saber en qué punto está todo.** Se actualiza en **cada PR**, sin excepción.
 
-Última actualización: **2026-12-26**
+Última actualización: **2026-12-27**
 
 ## Ahora mismo
 
 | | |
 |---|---|
-| **Recién hecho** | Fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | La [fase 6](PROPUESTA-RAZAS-Y-MUNDO.md#en-qué-orden): el creador de personaje y las seis razas, con su carnet y su mesa. [Diseño listo](DISENO-RAZAS.md), en tres PR. **No se construye nada hasta que el autor lo confirme** |
+| **Recién hecho** | El paso 1 de la fase 6: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | El paso 2 de la fase 6: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega. Luego, el paso 3: los seis [Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus) |
 | **Después** | [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro, y las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2) con la primera bestia de Blockbench |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Para empezar la fase 6 hacen falta R6, R7, R8 y R13 a R17 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · acceso a Blockbench · probar T11 y T13–T265 |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de La Caldera, R18 a R21 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · acceso a Blockbench · probar T11 y T13–T273 |
 
 ## Cómo se lee
 
@@ -471,6 +471,20 @@ Fase 5 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 | LU5 | El bosque de bestias | 🔀 | #329 |
 | LU6 | GPS, orden, pruebas y fotos | 🔀 | #329 |
 
+### Bloque 36 — Las razas
+
+Fase 6 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DISENO-RAZAS.md`](DISENO-RAZAS.md).
+
+| Código | Qué | Estado | PR |
+|---|---|---|---|
+| RA1 | Elegir raza al crear el personaje, y que sea para siempre | 🔀 | #330 |
+| RA2 | Lo que se le da mejor y peor a cada una | 🔀 | #330 |
+| RA3 | Lo que se le nota, sobre la propia skin, y esconderlo | 🔀 | #330 |
+| RA4 | El carnet, con lo que solo tiene cada una | 🔀 | #330 |
+| RA5 | La carne de los caníbales | 🔀 | #330 |
+| RA6 | Las seis mesas y las sesenta piezas | 🎨 | |
+| RA7 | Los seis Hatsus de nacimiento | 🎨 | |
+
 ### En paralelo
 
 | Código | Qué | Estado |
@@ -762,12 +776,32 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T263 | La fortaleza y el cuartel | #329 | 🔀 | ¿Son difíciles o imposibles? ¿Va fluido con tanta gente? |
 | T264 | Con buena reputación | #329 | 🔀 | 50 con la mafia o la Asociación: te curan, te dan algo y te ayudan |
 | T265 | El bosque de bestias | #329 | 🔀 | `/hxh lugar bosque`. ¿Impone? ¿Se tumba a la alfa? |
+| T266 | Elegir raza | #330 | 🔀 | Mundo nuevo. ¿Se entiende qué cambia cada una antes de elegir? |
+| T267 | Cómo se ven | #330 | 🔀 | `/hxh raza <cuál>` con tu skin: de lejos, en primera persona y con la túnica. ¿Algo atraviesa la ropa? |
+| T268 | Vampiros | #330 | 🔀 | Un día entero. ¿El sol molesta lo justo? ¿Se nota la cura de noche? |
+| T269 | Autómatas | #330 | 🔀 | ¿Da tiempo a repararse? ¿Se echa de menos el hierro o sobra? |
+| T270 | Gente del agua | #330 | 🔀 | Nadar, salir mojado y cruzar un desierto |
+| T271 | Hombres lobo | #330 | 🔀 | Agacharse para oler. ¿Ayuda a cazar? Y una noche de luna llena |
+| T272 | Caníbales | #330 | 🔀 | ¿Se puede vivir solo de lo que vences? ¿Falta carne o sobra? |
+| T273 | El carnet | #330 | 🔀 | Desde la Tarjeta de Cazador, arriba a la derecha |
 
 ---
 
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-27 — Las razas, paso 1 (#330)
+
+- **Confirmado por el autor:** todo lo de las razas (R6, R7, R8 y R13 a R17). Con dos cambios suyos: los nombres son Huésped, mollogones y Rampage, y las formas de pelea duran algo menos (45 segundos).
+- **Hecho:** RA1 a RA5.
+- **Decidido:** el sol cuenta solo si te da. Un vampiro que no pudiera salir de día se quedaría sin medio juego.
+- **Decidido:** dormir la noche entera repara del todo a un autómata. Así nadie se queda a medias por no tener hierro.
+- **Decidido:** la manzana dorada y los preparados valen igual para todas. Son un remedio, no una comida.
+- **Decidido:** la raza se pinta encima de tu skin y por debajo de la túnica, y se puede esconder en el vestuario.
+- **Cambiado de paso:** matar a un aldeano de Minecraft hace que se hable mal de ti, como ya pasaba con la gente del mod.
+- **Mirado:** dos linajes ayudan a pegar (Kurta y Netero) y solo los tienen los humanos. Ya estaba así y se queda. Los números, en `BALANCE.md` §33.
+- **Sin probar en juego:** T266–T273.
 
 ### 2026-12-26 — El diseño de las razas
 

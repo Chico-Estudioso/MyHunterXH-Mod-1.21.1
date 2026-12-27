@@ -11,6 +11,7 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.nen.system.NenCombat;
 import com.myhunterxh.network.WatchersPacket;
+import com.myhunterxh.race.Races;
 import com.myhunterxh.story.Tutorial;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -53,7 +54,7 @@ public final class InHandler {
             watchers(p, false);
             return true;
         }
-        if (!SkillTree.IN.isUnlocked(cap) || NenCombat.isLockedOut(cap) || cap.getHatsuCooldown(REST) > 0) return false;
+        if (!SkillTree.IN.isUnlocked(cap) || NenCombat.isLockedOut(cap) || cap.getHatsuCooldown(REST) > 0 || Races.cannotHide(p, cap)) return false;
         cap.setHatsuCooldown(WINDOW, NenConfig.COMMON.inWindowTicks.get());
         // Solo lo oye quien lo hace: de eso se trata.
         p.playNotifySound(ModSounds.IN_READY.get(), net.minecraft.sounds.SoundSource.PLAYERS, 0.7F, 1.0F);

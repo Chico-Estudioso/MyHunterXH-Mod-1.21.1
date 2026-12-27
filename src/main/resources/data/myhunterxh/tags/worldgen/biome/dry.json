@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:desert",
+    "#minecraft:is_badlands",
+    "#minecraft:is_savanna",
+    "#minecraft:is_nether",
+    {
+      "id": "#c:is_desert",
+      "required": false
+    },
+    "myhunterxh:dunas_hueso",
+    "myhunterxh:fraguas",
+    "myhunterxh:porpora_altiplano"
+  ]
+}

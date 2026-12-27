@@ -19,6 +19,7 @@ import com.myhunterxh.network.SaveRobePacket;
 import com.myhunterxh.network.SetLoadoutPacket;
 import com.myhunterxh.network.StartChargePacket;
 import com.myhunterxh.network.SubmitCharacterPacket;
+import com.myhunterxh.race.Race;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.DisconnectedScreen;
@@ -97,7 +98,7 @@ final class ConnectedCheck {
         until("no se le pregunta quién es", 600, () -> mc.screen instanceof CharacterCreationScreen, () -> {
             ClientCheck.photo(mc, "red-" + ClientCheck.PART + "-personaje");
             mc.setScreen(null);
-            send(new SubmitCharacterPacket(List.of(0, 1, 2), HunterClan.values()[1].name()));
+            send(new SubmitCharacterPacket(List.of(0, 1, 2), ClientCheck.PART.equals(GUEST) ? Race.AUTOMATA.id : Race.HUMANA.id, HunterClan.values()[1].name()));
         });
         until("no le llega su personaje", 200, () -> cap(mc).isCharacterCreated(), () -> mc.setScreen(null));
         if (ClientCheck.PART.equals(GUEST)) {

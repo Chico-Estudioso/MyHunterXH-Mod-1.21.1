@@ -89,6 +89,7 @@ public class NenGuideScreen extends PickScreen {
         chapter("money", () -> new ItemStack(Items.GOLD_INGOT));
         chapter("phone", () -> new ItemStack(ModItems.HUNTER_PHONE.get()));
         chapter("living", () -> new ItemStack(Items.SPYGLASS));
+        chapter("race", () -> cap == null ? new ItemStack(Items.BONE) : cap.race().race().emblem());
         chapter("friends", () -> new ItemStack(Items.PLAYER_HEAD));
         chapter("island", () -> new ItemStack(Items.FILLED_MAP));
         chapter("bosses", () -> new ItemStack(Items.NETHERITE_SWORD));

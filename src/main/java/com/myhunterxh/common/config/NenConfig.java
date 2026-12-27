@@ -682,6 +682,10 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue beastUpkeepPerSecond;
 
     // --- Clanes (bonus de atributo de inicio) ---
+    // --- Razas ---
+    public final ModConfigSpec.DoubleValue raceSip, raceSunAura, raceRepairIron, raceRepairCopper, racePotions, raceSwim, raceWetAura, raceDryAura, raceStride,
+            raceSmell, raceWolfMeal, raceCannibalMeal, raceFleshChance, raceFleshMonster, raceFleshPerson, raceFleshNen;
+    public final ModConfigSpec.IntValue raceSipTicks, raceRepairTicks, raceWetSeconds, raceSickSeconds;
     public final ModConfigSpec.DoubleValue clanHealthBonus;
     public final ModConfigSpec.DoubleValue clanSpeedBonus;
     public final ModConfigSpec.DoubleValue clanAttackBonus;
@@ -1015,6 +1019,29 @@ public final class NenConfig {
         talkGood = b.comment("Rebaja en las tiendas si se habla bien de ti (0.1 = 10%)").defineInRange("good_discount", 0.10, 0.0, 1.0);
         talkBad = b.comment("Lo que suben los precios si se habla mal").defineInRange("bad_surcharge", 0.25, 0.0, 10.0);
         fleeRadius = b.comment("Bloques a los que la gente que no pelea huye de los golpes (0 = nunca)").defineInRange("flee_radius", 12.0, 0.0, 64.0);
+        b.pop();
+
+        b.comment("Razas: lo que se le da mejor y peor a cada una. Ninguna pega mas fuerte que otra").push("race");
+        raceSip = b.comment("Vampiros: parte de la vida que devuelve un golpe lejos del sol (0.02 = 2%)").defineInRange("vampire_sip", 0.02, 0.0, 1.0);
+        raceSipTicks = b.comment("Vampiros: ticks entre un golpe que cura y otro").defineInRange("vampire_sip_ticks", 20, 0, 1200);
+        raceSunAura = b.comment("Vampiros: aura que recuperan al sol (0.6 = un 40% menos)").defineInRange("vampire_sun_aura", 0.6, 0.0, 10.0);
+        raceRepairIron = b.comment("Automatas: parte de la vida que repara un lingote de hierro").defineInRange("automaton_iron", 0.15, 0.0, 1.0);
+        raceRepairCopper = b.comment("Automatas: parte de la vida que repara un lingote de cobre").defineInRange("automaton_copper", 0.08, 0.0, 1.0);
+        raceRepairTicks = b.comment("Automatas: ticks entre una reparacion y otra").defineInRange("automaton_repair_ticks", 100, 0, 12000);
+        racePotions = b.comment("Automatas: parte de lo que les curan las pociones").defineInRange("automaton_potions", 0.5, 0.0, 10.0);
+        raceSwim = b.comment("Gente del agua: lo que nadan de mas (0.8 = un 80% mas)").defineInRange("water_swim", 0.8, 0.0, 10.0);
+        raceWetSeconds = b.comment("Gente del agua: segundos que dura el cuerpo mojado. En un sitio seco, la tercera parte").defineInRange("water_wet_seconds", 60, 1, 3600);
+        raceWetAura = b.comment("Gente del agua: aura que recuperan con el cuerpo mojado (1.35 = un 35% mas)").defineInRange("water_wet_aura", 1.35, 0.0, 10.0);
+        raceDryAura = b.comment("Gente del agua: aura que recuperan en un sitio seco con el cuerpo seco").defineInRange("water_dry_aura", 0.65, 0.0, 10.0);
+        raceStride = b.comment("Hombres lobo: lo que corren de mas (0.08 = un 8% mas)").defineInRange("wolf_stride", 0.08, 0.0, 10.0);
+        raceSmell = b.comment("Hombres lobo: bloques a los que huelen una presa").defineInRange("wolf_smell", 32.0, 0.0, 128.0);
+        raceWolfMeal = b.comment("Hombres lobo: parte de lo que les alimenta lo que no es carne").defineInRange("wolf_other_food", 0.5, 0.0, 10.0);
+        raceCannibalMeal = b.comment("Canibales: parte de lo que les alimenta la comida normal").defineInRange("cannibal_other_food", 0.25, 0.0, 10.0);
+        raceSickSeconds = b.comment("Canibales: segundos que les sienta mal la comida normal").defineInRange("cannibal_sick_seconds", 5, 0, 600);
+        raceFleshChance = b.comment("Canibales: probabilidad de que caiga carne al vencer a una persona o a un monstruo").defineInRange("cannibal_flesh_chance", 0.6, 0.0, 1.0);
+        raceFleshMonster = b.comment("Canibales: parte de la vida que devuelve la carne de monstruo").defineInRange("cannibal_heal_monster", 0.04, 0.0, 1.0);
+        raceFleshPerson = b.comment("Canibales: parte de la vida que devuelve la carne de persona").defineInRange("cannibal_heal_person", 0.07, 0.0, 1.0);
+        raceFleshNen = b.comment("Canibales: parte de la vida que devuelve la carne de quien lleva Nen").defineInRange("cannibal_heal_nen", 0.10, 0.0, 1.0);
         b.pop();
 
         b.comment("Choque: dos Hatsus cargados que se cruzan se traban y se decide a ritmo").push("clash");

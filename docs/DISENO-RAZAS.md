@@ -1,10 +1,14 @@
 # Las seis razas: cómo son y cómo se harán
 
-🎨 **Diseño. No hay nada construido, y no se empieza hasta que el autor lo confirme.** Recoge lo que pidió el 2026-12-26: autómatas que se mejoran por piezas, la tribu caníbal, un carnet y una mesa para cada raza, un Hatsu
+✅ **Confirmado por el autor el 2026-12-27. El paso 1 ya está en el juego**, sin probar todavía. Recoge lo que pidió el 2026-12-26: autómatas que se mejoran por piezas, la tribu caníbal, un carnet y una mesa para cada raza, un Hatsu
 que aprende solo todo el que sea de esa raza, **piezas con su pega para las seis** y un rayo que cuesta vida para los humanos. Sale de la [propuesta de razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md).
 
 - 🟦 **Tuyo**: lo que has pedido.
-- 🟨 **Mío**: lo que he inventado para completarlo. Se puede cambiar sin romper nada.
+- 🟨 **Mío**: lo que se inventó para completarlo, y el autor dio por bueno. Se puede cambiar sin romper nada.
+
+![Las razas en el juego](img/razas-juego.jpg)
+
+*Fotos del juego: el creador de personaje, los carnets y lo que se le nota a cada una.*
 
 ![Las seis razas y sus formas](img/razas-formas.png)
 
@@ -19,7 +23,7 @@ que aprende solo todo el que sea de esa raza, **piezas con su pega para las seis
 | **Autómatas** | Ni hambre, ni veneno, ni se ahogan. **Guardan sus piezas y las cambian donde quieran** | La vida no vuelve sola: hay que repararse. Las pociones curan la mitad | **Brazo de cable** | **Cañón del núcleo** | 🟦 Armazón, un robot más grande |
 | **Gente del agua** | Respiran y nadan de verdad. Bajo la lluvia, el aura vuelve antes | En sitios secos, el aura vuelve despacio | **Marea** | **Burbuja** | Orca |
 | **Hombres lobo** | Corren más y huelen a sus presas | Lo que no sea carne alimenta la mitad. Con luna llena no esconden su aura | **Aullido** | **Desgarro** | Lobo enorme |
-| **Caníbales** 🟦 | La carne de personas y de monstruos llena y cura un poco | La comida normal casi no alimenta y sienta mal | 🟦 **Zarcillos del hambre** | **Dentellada** | 🟦 Gran Hambre |
+| **Caníbales** 🟦 | La carne de personas y de monstruos llena y cura un poco | La comida normal casi no alimenta y sienta mal | 🟦 **Mollogones del hambre** | **Dentellada** | 🟦 Rampage |
 
 La hormiga quimera sigue [aparte](PROPUESTA-RAZAS-Y-MUNDO.md#la-hormiga-quimera): es legendaria y va la última.
 
@@ -29,6 +33,23 @@ La hormiga quimera sigue [aparte](PROPUESTA-RAZAS-Y-MUNDO.md#la-hormiga-quimera)
 2. **Tu skin no se toca.** La raza se pinta encima, como la túnica, y se puede esconder.
 3. **Se elige al crear el personaje** y es para todo ese mundo. Quien ya tenga partida empieza como humana y conserva su linaje.
 4. **Todo lo de la raza se queda al renacer.** Es tu cuerpo, no tu aura.
+
+**Las cifras del paso 1**, que se cambian en `NenConfig`, sección `race`:
+
+| Raza | Lo mejor | Lo peor |
+|---|---|---|
+| **Vampiros** | Lejos del sol, cada golpe devuelve un 2 % de la vida, como mucho una vez por segundo | Al sol, el aura vuelve un 40 % más despacio y la vida no vuelve sola |
+| **Autómatas** | Ni hambre, ni veneno, ni se ahogan | Se reparan con hierro (15 % de la vida) o cobre (8 %), cada 5 segundos, o durmiendo la noche entera. Las pociones curan la mitad |
+| **Gente del agua** | Nadan un 80 % más. Con el cuerpo mojado, el aura vuelve un 35 % antes. Tarda un minuto en secarse | En sitios secos y sin mojarse, el aura vuelve un 35 % más despacio, y se secan tres veces antes |
+| **Hombres lobo** | Corren un 8 % más. Agachados, huelen presas a 32 bloques | Lo que no sea carne o pescado alimenta la mitad. Una noche de cada ocho no hay ni Zetsu ni In |
+| **Caníbales** | Seis de cada diez personas y monstruos que vencen les dejan carne. Llena y cura entre un 4 y un 10 % | La comida normal alimenta la cuarta parte y los deja lentos cinco segundos |
+
+**El sol** solo cuenta si te da: una sombra, un techo o la lluvia bastan. **La manzana dorada y los preparados** les valen igual a todos, porque son un remedio y no una comida.
+
+### El linaje, para que quede claro
+
+Es lo que ya elegías en el creador de personaje: Zoldyck, Freecss, Kurta… No es nada nuevo. Lo que cambia es que **solo lo eligen los humanos**: es su ventaja, como la sed de los vampiros. A las otras cinco razas ese paso se les salta.
+Quien ya tenga partida sigue siendo humana y conserva el suyo.
 
 ## El carnet
 
@@ -171,7 +192,7 @@ Si todas se mejoran igual, a ellos les queda esto: 🟨 **guardan las piezas que
 |---|---|---|---|
 | Cabeza | Ojo rojo | Ves a oscuras | Tu En llega menos |
 | | Olfato | Hueles a los heridos a través de una pared | Tu aura se nota desde más lejos |
-| Brazos | Brazos largos | Los zarcillos duran más | Gastan más hambre |
+| Brazos | Brazos largos | Los mollogones duran más | Gastan más hambre |
 | | Mandíbula | Sacas más carne de cada uno | Golpeas más despacio |
 | Pecho | Costra | Con la barra llena, la vida vuelve antes | Corres menos |
 | | Callo | Explosiones y caídas duelen menos | Nadas más despacio |
@@ -202,7 +223,7 @@ De los dos primeros, uno es útil y el otro hace daño, como pediste. Todos son 
 | **Burbuja** (agua) | Una cúpula que para proyectiles y da aire a los tuyos | Aura |
 | **Aullido** (lobo) | Quien esté cerca se queda clavado un momento, y los tuyos corren más | Aura |
 | **Desgarro** (lobo) | Tres zarpazos seguidos que dejan sangrando | Aura |
-| **Zarcillos del hambre** (caníbales) | 🟦 Te salen **cuatro tentáculos de la espalda** que te apoyan solos durante doce segundos: pegan a quien se acerque, paran algún golpe y te dejan trepar paredes | Hambre, no aura |
+| **Mollogones del hambre** (caníbales) | 🟦 Te salen **cuatro tentáculos de la espalda** que te apoyan solos durante doce segundos: pegan a quien se acerque, paran algún golpe y te dejan trepar paredes | Hambre, no aura |
 | **Dentellada** (caníbales) | Un mordisco que cura más cuanto más herido esté el otro | Aura |
 
 Van en la barra como cualquier otro. Los que hacen daño pegan lo mismo que un Hatsu normal de su nivel, y cuanto más hace uno, más tarda en volver. Las cifras se ponen al construirlos, midiéndolas en la CI.
@@ -228,18 +249,18 @@ Casi todo está ya en el mod: hay Hatsus que se mantienen pulsados, y el Pacto d
 
 La llamo **forma** para no confundirla con la forma híbrida de la **J**, que es la fusión con tu bestia de Nen.
 
-Pediste que solo se usara fuera de combate, y para un cuervo o un lobo está bien. Pero un robot o una Gran Hambre que no puedan pelear se quedan en nada. 🟨 Haría **dos clases**:
+Pediste que solo se usara fuera de combate, y para un cuervo o un lobo está bien. Pero un robot o un Rampage que no puedan pelear se quedan en nada. 🟨 Haría **dos clases**:
 
 | | De viaje | De pelea |
 |---|---|---|
-| **Cuáles** | Cuervo, murciélago, orca y lobo | **Armazón** y **Gran Hambre** |
+| **Cuáles** | Cuervo, murciélago, orca y lobo | **Armazón** y **Rampage** |
 | **Para qué** | Llegar lejos y deprisa. No pegan | Aguantar y moverse en una pelea. **Pegan lo mismo que tú** |
 | **Transformarse** | 5 segundos | 5 segundos, antes de empezar a pelear |
-| **Dura** | 3 minutos | 1 minuto |
+| **Dura** | 3 minutos | 🟦 45 segundos |
 | **Espera** | 1 minuto | 3 minutos |
 
 - **Armazón:** un robot de casi tres bloques. Nadie lo empuja, llega más lejos con los brazos y salta con propulsores.
-- **Gran Hambre:** seis zarcillos y media cara cubierta de hueso. Trepa, agarra y lanza. Cada enemigo que vence le da unos segundos más.
+- **Rampage:** seis mollogones y media cara cubierta de hueso. Trepa, agarra y lanza. Cada enemigo que vence le da unos segundos más.
 - **Ninguna vale contra jefes, en el Coliseo ni en las guaridas**, que es donde se rompería todo.
 
 ## La tribu caníbal
@@ -251,13 +272,13 @@ Me gusta mucho, porque cambia de verdad cómo juegas. Cuatro cosas para que no d
 3. **A nadie de la historia ni a tu clan se le come.** Es la regla de la R1: quien muriera no podría volver.
 4. **Sin sangre a la vista.** Al vencer a alguien cae un trozo de carne, como con cualquier animal.
 
-**Los nombres.** Está inspirada en Tokyo Ghoul, pero *kagune* y *kakuja* son de esa obra. Para un mod público pondría los nuestros: **zarcillos** y **Gran Hambre**.
+**Los nombres.** Está inspirada en Tokyo Ghoul, pero *kagune* y *kakuja* son de esa obra. Los nuestros son los que elegiste: 🟦 **mollogones** y **Rampage**.
 
 ## Cómo se construye
 
 | Paso | Qué | Blockbench |
 |---|---|---|
-| **1. Quién eres** | El paso nuevo del creador de personaje con las seis en 3D, lo que se le da mejor y peor a cada una, y el carnet | No |
+| ✅ **1. Quién eres** | El paso nuevo del creador de personaje con las seis en 3D, lo que se le da mejor y peor a cada una, y el carnet | No |
 | **2. Tu cuerpo** | Las seis mesas y las sesenta piezas, con su nota y su pega, y de dónde sale cada una | No |
 | **3. El Hatsu de nacimiento** | Los seis, con sus gestos, iconos y pruebas | No |
 | **4. La aldea** (fase 7) | El segundo Hatsu y el torneo | Solo adornos |
@@ -267,17 +288,15 @@ Me gusta mucho, porque cambia de verdad cómo juegas. Cuatro cosas para que no d
 - **Es una plantilla.** Una raza nueva es una ficha con sus números, su mesa, sus diez piezas y sus textos. No hay que tocar nada más.
 - **Todas las reglas viven en un solo sitio** (`race/`), y la CI comprueba que ninguna raza pegue más que otra, que toda pieza tenga su pega, que todo se pueda conseguir y que ninguna raza pueda quedarse sin comer.
 
-## Lo que falta por confirmar
+## Lo que se confirmó
 
-Con un «sí a todo» empiezo por el paso 1.
+**R6** el linaje es la ventaja de los humanos · **R7** la tabla de las seis · **R8** los nombres nuestros (Huésped, mollogones y Rampage) · **R13** cuatro formas de viaje y dos de pelea, y las de pelea duran algo menos · **R14** el Hatsu de
+nacimiento a nivel 20, y no se pierde al renacer · **R15** las piezas, justo después del carnet · **R16** solo los autómatas guardan lo que se quitan · **R17** el Rayo vital.
 
-| | Pregunta | Por defecto |
-|---|---|---|
-| **R6** | ¿El linaje pasa a ser la ventaja de los humanos? | Sí. Quien ya tenga uno lo conserva |
-| **R7** | ¿Te vale la tabla de las seis? | Sí |
-| **R8** | ¿Nombres nuestros: Huésped, zarcillos y Gran Hambre? | Sí |
-| **R13** | ¿Cuatro formas de viaje y dos de pelea? | Sí |
-| **R14** | ¿El Hatsu de nacimiento se despierta a nivel 20 y no se pierde al renacer? | Sí |
-| **R15** | ¿Adelanto las piezas para que salgan con el carnet? | Sí |
-| **R16** | ¿Solo los autómatas guardan lo que se quitan y lo cambian donde quieran? | Sí. Es lo que les queda de especial |
-| **R17** | ¿El Rayo vital como está descrito? | Sí |
+## Lo que no se ve en las fotos
+
+- **Elegir raza no cambia nada de pelear:** ni daño, ni velocidad de golpe, ni vida, ni armadura. Lo comprueba `RaceTests.noRaceHitsHarder`.
+- **Matar a un aldeano de Minecraft** ya hace que se hable mal de ti, seas de la raza que seas. Antes solo contaba la gente del mod.
+- **El olor** solo lo ve quien lo huele: es un rastro corto que sale hacia la presa, no la señala.
+- **Por ahora el carnet solo tiene su primera página.** Las piezas y los Hatsus llegan con los pasos 2 y 3.
+- **Para probar:** `/hxh raza <humana|vampiro|automata|agua|lobo|canibal>`.

@@ -6,7 +6,9 @@ import java.util.Locale;
 public enum RobeExtra {
     HELMET, CHEST, LEGS, BOOTS,
     /** La capa de la cuenta y los élitros. */
-    CAPE;
+    CAPE,
+    /** Lo que se le nota de su raza. */
+    RACE;
 
     public String key() { return "screen.myhunterxh.robe.extra." + name().toLowerCase(Locale.ROOT); }
 }

@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.npc.AbstractVillager;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -64,7 +65,8 @@ public final class HappeningEvents {
         if (event.isCanceled() || !(event.getSource().getEntity() instanceof ServerPlayer p)) return;
         LivingEntity dead = event.getEntity();
         if (dead instanceof MentorEntity boss && boss.isBoss() && !Echoes.isEcho(boss)) Happenings.say(p, Talk.Word.GOOD);
-        if (dead instanceof WorldNpcEntity npc && npc.isCivilian() && !StoryEncounters.belongsToStory(npc)) Happenings.say(p, Talk.Word.BAD);
+        // Vale igual para la gente del mod y para los aldeanos de siempre.
+        if ((dead instanceof AbstractVillager || dead instanceof WorldNpcEntity npc && npc.isCivilian()) && !StoryEncounters.belongsToStory(dead)) Happenings.say(p, Talk.Word.BAD);
     }
 
     /** Alguien de un suceso que vuelve del disco: el suyo ya pasó. */

@@ -117,6 +117,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     private final com.myhunterxh.nameless.NamelessState nameless = new com.myhunterxh.nameless.NamelessState();
     private final com.myhunterxh.fusion.FusionState fusion = new com.myhunterxh.fusion.FusionState();
     private final com.myhunterxh.robe.RobeState robe = new com.myhunterxh.robe.RobeState();
+    private final com.myhunterxh.race.RaceState race = new com.myhunterxh.race.RaceState();
     private final com.myhunterxh.nen.StarState stars = new com.myhunterxh.nen.StarState();
     private final com.myhunterxh.coliseum.ColiseumPass coliseum = new com.myhunterxh.coliseum.ColiseumPass();
     private final com.myhunterxh.happening.Talk talk = new com.myhunterxh.happening.Talk();
@@ -481,6 +482,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     @Override public com.myhunterxh.prestige.PrestigeState prestige() { return prestige; }
     @Override public com.myhunterxh.expedition.ExpeditionState expedition() { return expedition; }
     @Override public com.myhunterxh.robe.RobeState robe() { return robe; }
+    @Override public com.myhunterxh.race.RaceState race() { return race; }
     @Override public com.myhunterxh.nen.StarState stars() { return stars; }
     @Override public com.myhunterxh.coliseum.ColiseumPass coliseum() { return coliseum; }
     @Override public com.myhunterxh.happening.Talk talk() { return talk; }
@@ -634,6 +636,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         this.nameless.copyFrom(other.nameless());
         this.fusion.copyFrom(other.fusion());
         this.robe.copyFrom(other.robe());
+        this.race.copyFrom(other.race());
         this.stars.copyFrom(other.stars());
         this.coliseum.copyFrom(other.coliseum());
         this.talk.copyFrom(other.talk());
@@ -815,6 +818,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         tag.put("nameless", nameless.save());
         tag.put("fusion", fusion.save());
         tag.put("robe", robe.save());
+        tag.put("race", race.save());
         tag.put("stars", stars.save());
         tag.put("coliseum", coliseum.save());
         tag.put("talk", talk.save());
@@ -1014,6 +1018,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         nameless.load(tag.getCompound("nameless"));
         fusion.load(tag.getCompound("fusion"));
         robe.load(tag.getCompound("robe"));
+        race.load(tag.getCompound("race"));
         stars.load(tag.getCompound("stars"));
         coliseum.load(tag.getCompound("coliseum"));
         talk.load(tag.getCompound("talk"));

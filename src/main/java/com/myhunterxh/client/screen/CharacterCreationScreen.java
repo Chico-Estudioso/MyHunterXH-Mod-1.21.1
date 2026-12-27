@@ -1,11 +1,14 @@
 package com.myhunterxh.client.screen;
 
+import com.myhunterxh.client.race.RaceLooks;
 import com.myhunterxh.client.ui.GuiActor;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.exam.PersonalityTest;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.network.StoryChoicePacket;
 import com.myhunterxh.network.SubmitCharacterPacket;
+import com.myhunterxh.race.Race;
+import com.myhunterxh.race.Trait;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -17,8 +20,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Creación de personaje en cuatro pasos: test de personalidad (solo orientativo, no decide tu Nen), clan, resumen y si quieres
- * seguir la historia. Tu personaje está delante todo el rato.
+ * Creación de personaje: test de personalidad (solo orientativo, no decide tu Nen), raza, linaje si es humana, resumen y si quieres
+ * seguir la historia. Tu personaje está delante todo el rato, con lo que se le nota de la raza que se mira.
  */
 public class CharacterCreationScreen extends NenScreen {
 
@@ -27,13 +30,16 @@ public class CharacterCreationScreen extends NenScreen {
     private static final int STAGE_W = 126;
     private static final HunterClan[] CLANS = HunterClan.selectable();
 
-    private enum Phase { TEST, CLAN, SUMMARY, STORY }
+    private static final Race[] RACES = Race.values();
+
+    private enum Phase { TEST, RACE, CLAN, SUMMARY, STORY }
 
     private Phase phase = Phase.TEST;
     private final int[] answers = new int[PersonalityTest.size()];
     private final GuiActor gon = new GuiActor();
     private final GuiActor netero = new GuiActor();
     private int question;
+    private int race;
     private int clan;
 
     public CharacterCreationScreen() {
@@ -41,11 +47,28 @@ public class CharacterCreationScreen extends NenScreen {
         java.util.Arrays.fill(answers, -1);
     }
 
-    /** La abre en otro paso (0 test, 1 clan, 2 resumen, 3 camino) con ese clan ya mirado. */
-    public CharacterCreationScreen step(int index, int pick) {
+    /** Para las fotos: la abre en otro paso (0 test, 1 raza, 2 linaje, 3 resumen, 4 camino) con esa raza y ese linaje ya mirados. */
+    public CharacterCreationScreen step(int index, Race who, int lineage) {
         phase = Phase.values()[index];
-        clan = pick;
+        race = who.ordinal();
+        clan = lineage;
         return this;
+    }
+
+    private Race race() { return RACES[race]; }
+
+    /** Solo las personas eligen linaje: a las demás, ese paso se les salta. */
+    private boolean hasLineage() { return race() == Race.HUMANA; }
+
+    /** Los pasos de quien ha elegido esta raza. */
+    private List<Phase> path() {
+        return hasLineage() || phase.ordinal() <= Phase.RACE.ordinal() ? List.of(Phase.values()) : List.of(Phase.TEST, Phase.RACE, Phase.SUMMARY, Phase.STORY);
+    }
+
+    @Override
+    public void removed() {
+        RaceLooks.tryOn(null);
+        super.removed();
     }
 
     private static Component tr(String key, Object... args) {
@@ -97,18 +120,21 @@ public class CharacterCreationScreen extends NenScreen {
         int l = left(), t = top();
         NenUI.cardPanel(g, l, t, W, H);
         g.drawCenteredString(this.font, this.title, l + W / 2, t + 6, GOLD);
-        // Los cuatro pasos, con el que toca encendido.
-        int each = (W - 16) / Phase.values().length;
-        for (Phase p : Phase.values()) {
-            int x = l + 8 + p.ordinal() * each;
+        RaceLooks.tryOn(phase == Phase.TEST ? Race.HUMANA : race());
+        // Los pasos, con el que toca encendido.
+        List<Phase> path = path();
+        int each = (W - 16) / path.size();
+        for (Phase p : path) {
+            int x = l + 8 + path.indexOf(p) * each;
             boolean on = p == phase, done = p.ordinal() < phase.ordinal();
             g.fill(x, t + HEAD, x + each - 3, t + HEAD + 14, on ? TAB_ON : CELL);
             g.fill(x, t + HEAD + 13, x + each - 3, t + HEAD + 14, on || done ? GOLD : 0xFF3A3448);
-            g.drawCenteredString(this.font, tr("step." + p.name().toLowerCase(java.util.Locale.ROOT)), x + (each - 3) / 2, t + HEAD + 3,
+            g.drawCenteredString(this.font, tr("step", path.indexOf(p) + 1, tr("step." + p.name().toLowerCase(java.util.Locale.ROOT))), x + (each - 3) / 2, t + HEAD + 3,
                     on ? GOLD : done ? TEXT : DIM);
         }
         switch (phase) {
             case TEST -> test(g, mouseX, mouseY);
+            case RACE -> races(g, mouseX, mouseY);
             case CLAN -> clans(g, mouseX, mouseY);
             case SUMMARY -> summary(g, mouseX, mouseY);
             case STORY -> story(g, mouseX, mouseY);
@@ -143,6 +169,36 @@ public class CharacterCreationScreen extends NenScreen {
         }
     }
 
+    private static final int RACE_COLS = 3, RACE_H = 22;
+
+    private int raceW() { return (textW() - (RACE_COLS - 1) * 3) / RACE_COLS; }
+    private int raceX(int i) { return textX() + i % RACE_COLS * (raceW() + 3); }
+    private int raceY(int i) { return bodyY() + i / RACE_COLS * (RACE_H + 3); }
+
+    private void races(GuiGraphics g, int mouseX, int mouseY) {
+        Race r = race();
+        you(g, 0xFF000000 | r.color, mouseX, mouseY);
+        for (int i = 0; i < RACES.length; i++) {
+            int x = raceX(i), y = raceY(i), w = raceW();
+            boolean on = i == race, hover = hit(mouseX, mouseY, x, y, w, RACE_H);
+            cell(g, x, y, w, RACE_H, on, hover, NenUI.withAlpha(RACES[i].color, on ? 0xFF : 0x70));
+            item(g, RACES[i].emblem(), x + 5, y + 3, 16);
+            NenUI.fitText(g, this.font, RACES[i].label(), x + 24, y + 7, w - 27, on ? 0xFF000000 | RACES[i].color : hover ? GOLD : TEXT);
+        }
+        int x = textX(), w = textW(), y = raceY(RACES.length - 1) + RACE_H + 6;
+        y = lines(g, r.about(), x, y, w, 2, DIM) + 4;
+        traits(g, r, x, y, w);
+    }
+
+    /** Lo que se le da mejor y peor, una detrás de otra. */
+    private int traits(GuiGraphics g, Race r, int x, int y, int w) {
+        for (Trait t : r.traits()) {
+            g.drawString(this.font, t.good ? "+" : "-", x, y, t.good ? GOOD : BAD, false);
+            y = lines(g, Component.empty().append(t.label().copy().withColor(t.good ? GOOD : BAD)).append(" · ").append(t.text()), x + 9, y, w - 9, 2, TEXT) + 3;
+        }
+        return y;
+    }
+
     private static final int CLAN_COLS = 5;
     private static final int CLAN_W = 54;
     private static final int CLAN_H = 48;
@@ -172,13 +228,22 @@ public class CharacterCreationScreen extends NenScreen {
 
     private void summary(GuiGraphics g, int mouseX, int mouseY) {
         HunterClan c = CLANS[clan];
-        you(g, color(c), mouseX, mouseY);
+        you(g, hasLineage() ? color(c) : 0xFF000000 | race().color, mouseX, mouseY);
         int x = textX(), y = bodyY(), w = textW();
         g.pose().pushPose();
         g.pose().translate(x, y + 2, 0);
         g.pose().scale(2, 2, 1);
         g.drawString(this.font, this.minecraft.getUser().getName(), 0, 0, TEXT, false);
         g.pose().popPose();
+        if (!hasLineage()) {
+            Race r = race();
+            stage(g, x, y + 28, 40, 40, 0xFF000000 | r.color);
+            showcase(g, r.emblem(), x + 20, y + 48, 26, r.color);
+            g.drawString(this.font, r.label(), x + 48, y + 31, 0xFF000000 | r.color, false);
+            lines(g, r.about(), x + 48, y + 44, w - 48, 3, TEXT);
+            traits(g, r, x, y + 78, w);
+            return;
+        }
         stage(g, x, y + 28, 52, 52, color(c));
         showcase(g, emblem(c), x + 26, y + 54, 32, color(c));
         g.drawString(this.font, Component.translatable(c.getTranslationKey()), x + 60, y + 31, color(c), false);
@@ -215,19 +280,25 @@ public class CharacterCreationScreen extends NenScreen {
             case TEST -> {
                 if (question > 0) out.add(new Act(tr("back"), l + W - 78, bodyY() - 1, 70, 14, true, () -> question--));
             }
-            case CLAN -> {
+            case RACE -> {
                 int w = textW(), third = (w - 8) / 3;
                 out.add(new Act(tr("back"), x, y, third, 18, true, () -> phase = Phase.TEST));
+                out.add(new Act(tr("random"), x + third + 4, y, third, 18, true, () -> race = new java.util.Random().nextInt(RACES.length)));
+                out.add(new Act(tr("choose_race"), x + 2 * (third + 4), y, third, 18, true, () -> phase = hasLineage() ? Phase.CLAN : Phase.SUMMARY));
+            }
+            case CLAN -> {
+                int w = textW(), third = (w - 8) / 3;
+                out.add(new Act(tr("back"), x, y, third, 18, true, () -> phase = Phase.RACE));
                 out.add(new Act(tr("random"), x + third + 4, y, third, 18, true, () -> clan = new java.util.Random().nextInt(CLANS.length)));
                 out.add(new Act(tr("choose"), x + 2 * (third + 4), y, third, 18, true, () -> phase = Phase.SUMMARY));
             }
             case SUMMARY -> {
                 int half = (textW() - 4) / 2;
-                out.add(new Act(tr("change_clan"), x, y, half, 18, true, () -> phase = Phase.CLAN));
+                out.add(new Act(tr(hasLineage() ? "change_clan" : "change_race"), x, y, half, 18, true, () -> phase = hasLineage() ? Phase.CLAN : Phase.RACE));
                 out.add(new Act(Component.translatable("character.myhunterxh.confirm"), x + half + 4, y, half, 18, true, () -> {
                     List<Integer> list = new ArrayList<>(answers.length);
                     for (int a : answers) list.add(a);
-                    PacketDistributor.sendToServer(new SubmitCharacterPacket(list, CLANS[clan].getSerialName()));
+                    PacketDistributor.sendToServer(new SubmitCharacterPacket(list, race().id, hasLineage() ? CLANS[clan].getSerialName() : HunterClan.NONE.getSerialName()));
                     phase = Phase.STORY;
                 }));
             }
@@ -248,7 +319,7 @@ public class CharacterCreationScreen extends NenScreen {
         click();
         answers[question] = i;
         if (question < PersonalityTest.size() - 1) question++;
-        else phase = Phase.CLAN;
+        else phase = Phase.RACE;
     }
 
     @Override
@@ -258,6 +329,13 @@ public class CharacterCreationScreen extends NenScreen {
             for (int i = 0; i < PersonalityTest.questions().get(question).answers().size(); i++) {
                 if (!hit(mx, my, textX(), answerY(i), textW(), ROW - 3)) continue;
                 reply(i);
+                return true;
+            }
+        } else if (phase == Phase.RACE) {
+            for (int i = 0; i < RACES.length; i++) {
+                if (!hit(mx, my, raceX(i), raceY(i), raceW(), RACE_H)) continue;
+                click();
+                race = i;
                 return true;
             }
         } else if (phase == Phase.CLAN) {

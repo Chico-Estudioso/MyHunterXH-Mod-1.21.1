@@ -3,6 +3,7 @@ package com.myhunterxh.items;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.OpenCharacterCreationPacket;
+import com.myhunterxh.race.Races;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -19,7 +20,7 @@ import java.util.List;
 /**
  * Perfil de Cazador: al usarlo abre la interfaz de creación de personaje (test de
  * personalidad → clan → resumen) si aún no se ha completado. Sirve para rehacer/abrir la
- * creación manualmente además del auto-abrir al entrar a un mundo nuevo.
+ * creación manualmente además del auto-abrir al entrar a un mundo nuevo. Después, enseña el carnet de su raza.
  */
 public class HunterProfileItem extends Item {
 
@@ -32,7 +33,7 @@ public class HunterProfileItem extends Item {
         if (!level.isClientSide() && player instanceof ServerPlayer sp) {
             INenCapability cap = NenCapabilityProvider.get(sp);
             if (cap.isCharacterCreated()) {
-                sp.displayClientMessage(Component.translatable("character.myhunterxh.already"), true);
+                Races.showCard(sp);
             } else {
                 PacketDistributor.sendToPlayer(sp, new OpenCharacterCreationPacket());
             }

@@ -442,6 +442,9 @@ public interface INenCapability {
     /** Su túnica, sus pegatinas y lo que ha decidido no enseñar. */
     com.myhunterxh.robe.RobeState robe();
 
+    /** De qué raza es, y lo que le pasa por serlo. */
+    com.myhunterxh.race.RaceState race();
+
     /** Lo que lleva hecho para sus pruebas de estrella en esta vida. */
     com.myhunterxh.nen.StarState stars();
 

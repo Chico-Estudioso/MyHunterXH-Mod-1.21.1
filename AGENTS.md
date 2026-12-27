@@ -153,6 +153,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 55. **Sitios con guardia** (`squad/Grounds`, `docs/DISENO-LUGARES.md`): uno nuevo es una entrada en `Place`, su `Site` con `isManned()` y su JSON en la etiqueta `grounds`. **El edificio no pone a su gente:** el plano dice con `npc("papel", …)` dónde va cada
     uno, y quién sale lo dice `Faction.pick` al acercarse alguien. Lo que piensan de ti (`Stance`) sale de `Garrison` y nada más; la reputación, de `Faction`. Lo que valga para un campamento y para un sitio va en `Band` o en `Stash`. El puente mide el río en `SiteStructure`. Para probar: `/hxh lugar <cuál> [quién]`.
     Mirar las líneas `LUGAR` de la CI.
+56. **Razas** (`race/`, `docs/DISENO-RAZAS.md`): lo que hace cada una lo dice solo `Races`; quien lo aplica pregunta ahí. Una ventaja o una pega nueva es una entrada en `Trait` con sus dos textos (`race.myhunterxh.trait.<nombre>` y `.desc`). **Ninguna raza pega más
+    fuerte** (`RaceTests.noRaceHitsHarder`) ni puede quedarse sin comer o sin curarse. Una criatura nueva de la que un caníbal saque carne se apunta en `Flesh`; nadie de la historia. El aspecto sale de `art_templates/races/generar.py`, y mirar las fotos `raza-*` y `carnet-*`. Para probar: `/hxh raza <cuál>`.
 
 ## Estado del proyecto (traspaso de sesión)
 

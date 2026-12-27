@@ -45,7 +45,7 @@ public class RobeScreen extends NenScreen {
     private static final int SIDE_X = 334, SIDE_W = 114;
     private static final int INK_W = 14, INK_H = 11;
     private static final int GRID = 22, GRID_COLS = 5;
-    private static final int ROW_H = 21;
+    private static final int ROW_H = 19;
 
     public enum Tab { PAINT, MOTIF, STICKERS, WARDROBE }
 
@@ -105,6 +105,12 @@ public class RobeScreen extends NenScreen {
         if (d != null) draft = d;
         turn = turned;
         owned = worn = clan = true;
+        return this;
+    }
+
+    /** Abierta por el vestuario, que es donde se decide qué se ve y qué no. */
+    public RobeScreen wardrobe() {
+        tab = Tab.WARDROBE;
         return this;
     }
 
@@ -358,6 +364,7 @@ public class RobeScreen extends NenScreen {
                 case LEGS -> me.getItemBySlot(EquipmentSlot.LEGS);
                 case BOOTS -> me.getItemBySlot(EquipmentSlot.FEET);
                 case CAPE -> new ItemStack(Items.ELYTRA);
+                case RACE -> cap.race().race().emblem();
             };
             boolean seen = !hidden.contains(e);
             row(g, 1 + e.ordinal(), stack, Component.translatable(e.key()), tr(seen ? "seen" : "hidden"), seen, true, x, w, mouseX, mouseY);
@@ -372,9 +379,9 @@ public class RobeScreen extends NenScreen {
         int y = rowY(i);
         boolean hover = live && hit(mouseX, mouseY, x, y, w, ROW_H - 2);
         cell(g, x, y, w, ROW_H - 2, false, hover, on ? GOOD : OFF);
-        if (!icon.isEmpty()) item(g, icon, x + 6, y + 1, 16);
-        g.drawString(this.font, name, x + 28, y + 6, hover ? GOLD : TEXT, false);
-        g.drawString(this.font, state, x + w - 8 - this.font.width(state), y + 6, on ? GOOD : DIM, false);
+        if (!icon.isEmpty()) item(g, icon, x + 6, y, 16);
+        g.drawString(this.font, name, x + 28, y + 5, hover ? GOLD : TEXT, false);
+        g.drawString(this.font, state, x + w - 8 - this.font.width(state), y + 5, on ? GOOD : DIM, false);
     }
 
     // ── Botones ───────────────────────────────────────────────────────────────

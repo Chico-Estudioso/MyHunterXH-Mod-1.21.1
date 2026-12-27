@@ -4,26 +4,11 @@
 
 Con cada una va lo que haré si dices que sí. Para contestar basta con «sí a todo el grupo 1», o con los números que cambiarías.
 
-Última actualización: **2026-12-26**
+Última actualización: **2026-12-27**
 
-## 1. Para empezar las razas
+## 1. La Caldera
 
-Sin esto no se construye la fase 6, que es lo siguiente. Todo está en **[`DISENO-RAZAS.md`](DISENO-RAZAS.md)**.
-
-| | Pregunta | Por defecto |
-|---|---|---|
-| **R6** | ¿El linaje pasa a ser la ventaja de los humanos? | Sí. Quien ya tenga uno lo conserva |
-| **R7** | ¿Vale la tabla de las seis razas, con las sesenta piezas y sus pegas? | Sí |
-| **R8** | ¿Nombres nuestros: Huésped, zarcillos y Gran Hambre? | Huésped , Mollogones y Rampage|
-| **R13** | ¿Cuatro formas de viaje y dos de pelea? | Sí, y las de pelea nerfear el tiempo de uso un ñoco |
-| **R14** | ¿El Hatsu de nacimiento se despierta a nivel 20 y no se pierde al renacer? | Sí |
-| **R15** | ¿Se adelantan las piezas para que salgan con el carnet? | Sí |
-| **R16** | ¿Solo los autómatas guardan lo que se quitan y lo cambian donde quieran? | Sí |
-| **R17** | ¿El Rayo vital como está descrito? | Sí |
-
-## 2. La Caldera
-
-La montaña con la fábrica dentro. Todo está en **[`DISENO-LA-CALDERA.md`](DISENO-LA-CALDERA.md)**. Va después de las razas, así que no corre prisa.
+La montaña con la fábrica dentro. Todo está en **[`DISENO-LA-CALDERA.md`](DISENO-LA-CALDERA.md)**. Va después de las razas: es lo siguiente que necesita respuesta.
 
 | | Pregunta | Por defecto |
 |---|---|---|
@@ -32,7 +17,7 @@ La montaña con la fábrica dentro. Todo está en **[`DISENO-LA-CALDERA.md`](DIS
 | **R20** | ¿Tres distintas: encendida, tomada y apagada? | Sí |
 | **R21** | ¿La Prensa como recompensa? | Sí |
 
-## 3. La escena del primer renacer
+## 2. La escena del primer renacer
 
 Confirmaste que alguien te ve renacer (R2). Para escribir la escena falta esto. Está en **[`GUION-PRIMER-RENACER.md`](GUION-PRIMER-RENACER.md)**.
 
@@ -44,7 +29,7 @@ Confirmaste que alguien te ve renacer (R2). Para escribir la escena falta esto. 
 | **L5** | ¿Se enseñan las siluetas de lo que viene, sin nombres? | Sí |
 | **L6** | ¿Mauro, seco y con guasa? | Sí |
 
-## 4. Tu origen y el mundo
+## 3. Tu origen y el mundo
 
 Para las fases 7 en adelante. Están en **[`PROPUESTA-RAZAS-Y-MUNDO.md`](PROPUESTA-RAZAS-Y-MUNDO.md)**.
 
@@ -55,7 +40,7 @@ Para las fases 7 en adelante. Están en **[`PROPUESTA-RAZAS-Y-MUNDO.md`](PROPUES
 | **R10** | ¿Pueden vivir personas en el Continente antes de Blockbench? | Sí, solo personas |
 | **R11** | ¿Los asaltos a casa son solo si la registras, sin romper ni robar? | Sí |
 
-## 5. Las bestias que hablan
+## 4. Las bestias que hablan
 
 Sin prisa. Están en **[`GUION-BESTIAS.md`](GUION-BESTIAS.md)**.
 
@@ -67,7 +52,7 @@ Sin prisa. Están en **[`GUION-BESTIAS.md`](GUION-BESTIAS.md)**.
 | **B4** | ¿Tienen que ver con el Primero o con el talismán? | No |
 | **B5** | ¿Se habla con ella desde que se consigue? | Sí |
 
-## 6. Ya está en el juego así
+## 5. Ya está en el juego así
 
 Se construyó con la opción por defecto. **No hace falta contestar**, solo decirlo si quieres cambiar alguna.
 
@@ -82,7 +67,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **D24–D27** | Beyra renació antes que el Primero, el cuarto renacer pide acabar el acto, el Primero se llama **Iven**, y contestar a Beyra solo cambia un título | [Segunda Muralla](DISENO-SEGUNDA-MURALLA.md) |
 | **I1–I4** | El In es para todos, el Gyo dura 8 s y tarda 10, los enemigos corrientes también esconden, y el doble es de dos tipos | [In y Gyo](DISENO-IN-GYO.md) |
 
-## 7. Sueltas
+## 6. Sueltas
 
 | Qué | Por qué importa |
 |---|---|
@@ -94,5 +79,6 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 ## Cerradas hace poco
 
+- ✅ **R6, R7, R8 y R13 a R17** (2026-12-27): todo lo de las razas, como está en [`DISENO-RAZAS.md`](DISENO-RAZAS.md), con dos cambios: los nombres son **Huésped, mollogones y Rampage**, y las formas de pelea duran 45 segundos en vez de un minuto. Ya se están construyendo.
 - ✅ **R1, R2, R3, R5 y R12** (2026-12-26): se reinicia lo que piensa la gente, alguien te ve renacer, el último enemigo es el Sin Nombre, la raza se elige, y el orden de las fases.
 - ✅ **D16 y D17**: ya no hacen falta. La raza se elige al crear el personaje, no al renacer.

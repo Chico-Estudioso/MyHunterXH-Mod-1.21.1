@@ -192,6 +192,13 @@ public final class NenCommand {
                 .then(Commands.literal("tunica")
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> robe(ctx.getSource())))
+                // /hxh raza <cuál>  → pasas a ser de esa raza y se abre su carnet
+                .then(Commands.literal("raza")
+                        .requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("cual", StringArgumentType.word())
+                                .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                        java.util.Arrays.stream(com.myhunterxh.race.Race.values()).map(r -> r.id), b))
+                                .executes(ctx -> race(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
                 // /hxh fusion <pareja> [armonía]  → te da esa pareja para probarla con la tecla de la habilidad nata; fuera → la quita
                 .then(Commands.literal("fusion")
                         .requires(s -> s.hasPermission(2))
@@ -527,6 +534,20 @@ public final class NenCommand {
         }
         for (com.myhunterxh.robe.Sticker s : com.myhunterxh.robe.Sticker.values()) NenCapabilityProvider.get(player).robe().earn(s);
         com.myhunterxh.robe.Robes.give(player);
+        return 1;
+    }
+
+    private static int race(CommandSourceStack source, String which) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            source.sendFailure(Component.translatable("cmd.myhunterxh.players_only"));
+            return 0;
+        }
+        com.myhunterxh.race.Race race = com.myhunterxh.race.Race.byId(which);
+        com.myhunterxh.race.Races.become(player, race, NenCapabilityProvider.get(player).getHunterClan());
+        NenCapabilityProvider.sync(player);
+        source.sendSuccess(() -> Component.translatable("cmd.myhunterxh.race", race.label()), true);
+        com.myhunterxh.race.Races.showCard(player);
         return 1;
     }
 

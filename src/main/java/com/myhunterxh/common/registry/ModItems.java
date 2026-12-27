@@ -226,6 +226,15 @@ public final class ModItems {
     /** Vial de sangre de un mob, obtenido con la app de Shu "Sangre mortal" (azada). */
     public static final DeferredHolder<Item, com.myhunterxh.items.BloodVialItem> BLOOD_VIAL =
             ITEMS.registerItem("blood_vial", com.myhunterxh.items.BloodVialItem::new, new Item.Properties().stacksTo(16));
+    /** Carne de quien se vence. Solo la saca y solo la come un caníbal. */
+    public static final DeferredHolder<Item, com.myhunterxh.race.FleshItem> FLESH_MONSTER = flesh("flesh_monster", com.myhunterxh.race.Flesh.MONSTER);
+    public static final DeferredHolder<Item, com.myhunterxh.race.FleshItem> FLESH_PERSON = flesh("flesh_person", com.myhunterxh.race.Flesh.PERSON);
+    public static final DeferredHolder<Item, com.myhunterxh.race.FleshItem> FLESH_NEN = flesh("flesh_nen", com.myhunterxh.race.Flesh.NEN);
+
+    private static DeferredHolder<Item, com.myhunterxh.race.FleshItem> flesh(String id, com.myhunterxh.race.Flesh kind) {
+        return ITEMS.registerItem(id, p -> new com.myhunterxh.race.FleshItem(kind, p), new Item.Properties());
+    }
+
     // --- Cadena OreRuti (cultivo de menas, app de Shu de la azada) ---
     public static final DeferredHolder<Item, com.myhunterxh.items.OreProductItem> ORE_SEED =
             ITEMS.registerItem("ore_seed", com.myhunterxh.items.OreProductItem::new, new Item.Properties());
@@ -665,6 +674,9 @@ public final class ModItems {
                         output.accept(AURA_VIAL.get());
                         output.accept(CRYSTAL_VIAL.get());
                         output.accept(BLOOD_VIAL.get());
+                        output.accept(FLESH_MONSTER.get());
+                        output.accept(FLESH_PERSON.get());
+                        output.accept(FLESH_NEN.get());
                         output.accept(ORE_SEED.get());
                         output.accept(SEED_ESSENCE.get());
                         output.accept(PLANTING_SEED.get());

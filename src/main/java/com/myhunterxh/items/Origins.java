@@ -11,6 +11,7 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.prestige.Mineral;
 import com.myhunterxh.quimera.AlchemyRecipe;
 import com.myhunterxh.quimera.AlchemyRecipes;
+import com.myhunterxh.race.Race;
 import com.myhunterxh.shop.ShopCatalog;
 import com.myhunterxh.shop.ShopEntry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -72,6 +73,7 @@ public final class Origins {
         for (Mineral m : Mineral.values()) if (item == m.item() || item == m.ore().asItem()) return m.isKnownWith(cap.innate().rebirths());
         if (id.startsWith("trophy_") || id.equals("nameless_compass")) return cap.nameless().hasCompass();
         if (id.startsWith("calamity_breath_") || id.equals("continent_map") || id.equals("knotted_cord") || isContinent(id)) return Districts.isActThree(cap);
+        if (id.startsWith("flesh_")) return cap.race().is(Race.CANIBAL);
         if (id.equals("breath_seed") || id.equals("ojo_de_aura") || id.startsWith("relic_")) return cap.innate().isReborn();
         return true;
     }
