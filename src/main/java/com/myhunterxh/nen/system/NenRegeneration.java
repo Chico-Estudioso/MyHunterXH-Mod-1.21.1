@@ -60,7 +60,7 @@ public final class NenRegeneration {
         if (perSecond > 0.0F) {
             // Ayuno de Nen (contraparte de un Hatsu propio) y Ojo de Aura con los nodos cerrados: no vuelve nada.
             if (com.myhunterxh.hatsu.custom.CustomHatsuCast.isNenFast(cap) || AuraEye.isClosed(cap)) return 0.0F;
-            perSecond *= com.myhunterxh.items.AuraAppleItem.regenBoost(cap);
+            perSecond *= com.myhunterxh.items.AuraAppleItem.regenBoost(cap) * com.myhunterxh.race.Races.auraFactor(entity, cap);
         }
         return perSecond / TICKS_PER_SECOND;
     }

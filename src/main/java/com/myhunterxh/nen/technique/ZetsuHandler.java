@@ -36,6 +36,7 @@ public final class ZetsuHandler {
         if (!SkillTree.ZETSU.isUnlocked(cap)) return false;
         if (NenCombat.isLockedOut(cap)) return false;
         if (cap.innate().has(com.myhunterxh.nen.innate.InnateOath.SIN_ZETSU)) return false;
+        if (com.myhunterxh.race.Races.cannotHide(entity, cap)) return false;
 
         // El aura queda suprimida: tecnica Zetsu, aura base apagada, percepcion En/Gyo off.
         Stances.off(entity, cap);

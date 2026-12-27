@@ -5,6 +5,10 @@
   "mixins": [
     "ArenaBlocksMixin",
     "ClosingMixin",
+    "FullStomachMixin",
+    "InstantHealMixin",
+    "MealMixin",
+    "RegenerationMixin",
     "UnseenHitMixin",
     "UnseenParticlesMixin"
   ],

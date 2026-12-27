@@ -101,6 +101,10 @@ public class HunterCardScreen extends NenScreen {
 
     private String back() { return "« " + Component.translatable("gui.back").getString(); }
 
+    /** Arriba a la derecha, el paso al carnet de su raza. */
+    private static String raceLabel(INenCapability cap) { return cap.race().race().label().getString() + " »"; }
+    private int raceX(INenCapability cap) { return left() + W - 4 - backChipWidth(raceLabel(cap)); }
+
     private static boolean in(double mx, double my, int x, int y, int w, int h) {
         return mx >= x && mx < x + w && my >= y && my < y + h;
     }
@@ -115,6 +119,10 @@ public class HunterCardScreen extends NenScreen {
             return true;
         }
         INenCapability cap = ClientNenData.localPlayer();
+        if (cap != null && inBackChip(mx, my, raceX(cap), t + 3, raceLabel(cap))) {
+            this.minecraft.setScreen(new RaceScreen(this));
+            return true;
+        }
         if (cap == null || !cap.isNenUnlocked()) return super.mouseClicked(mx, my, button);
         for (int i = 0; i < TABS.length; i++) {
             if (in(mx, my, tabX(l, i), t + 22, 83, 15)) {
@@ -251,6 +259,7 @@ public class HunterCardScreen extends NenScreen {
         drawBackChip(g, l + 4, t + 3, mouseX, mouseY, back());
 
         INenCapability cap = ClientNenData.localPlayer();
+        if (cap != null) drawBackChip(g, raceX(cap), t + 3, mouseX, mouseY, raceLabel(cap));
         if (cap == null || !cap.isNenUnlocked()) {
             center(g, tr("no_licence"), l + W / 2, t + H / 2, BAD);
             return;

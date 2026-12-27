@@ -1,0 +1,58 @@
+package com.myhunterxh.race;
+
+import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.hatsu.Dust;
+import com.myhunterxh.hunt.Marks;
+import com.myhunterxh.hunt.Prey;
+import com.myhunterxh.hunt.PreyBook;
+import com.myhunterxh.hunt.Trails;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.Comparator;
+import java.util.List;
+
+/**
+ * El olfato de los hombres lobo: agachado y quieto, un hilo de olor sale de sus pies hacia cada presa cercana. Dice por dónde, no dónde: para verla
+ * a través de una pared hace falta el rastro que enseña Mauro. Solo lo ve quien huele.
+ */
+public final class Scent {
+
+    private static final int EVERY = 10, MOST = 4;
+    /** De dónde a dónde llega cada hilo, en bloques desde quien huele. */
+    private static final double FROM = 1.2, TO = 5.0, STEP = 0.55;
+    /** Rojo si la ha marcado, claro si le falta por cazar, apagado si ya la conoce. */
+    private static final int MARKED = 0xFF6A4A, MISSING = 0xF2D9A0, KNOWN = 0x8A7A66;
+
+    private Scent() {}
+
+    static void tick(ServerPlayer p) {
+        if (!p.isCrouching() || p.tickCount % EVERY != 0) return;
+        for (LivingEntity e : around(p)) {
+            Prey prey = PreyBook.of(e);
+            trail(p, e, Dust.of(Marks.isMine(p, e) ? MARKED : Trails.isMissing(p, prey) ? MISSING : KNOWN, 0.7F));
+        }
+    }
+
+    /** Las presas que huele: primero las que le faltan, y de esas, las más cercanas. */
+    public static List<LivingEntity> around(ServerPlayer p) {
+        double reach = NenConfig.COMMON.raceSmell.get();
+        return p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(reach, reach / 2, reach),
+                        e -> e != p && e.isAlive() && PreyBook.of(e) != null).stream()
+                .sorted(Comparator.comparing((LivingEntity e) -> !Trails.isMissing(p, PreyBook.of(e))).thenComparingDouble(p::distanceToSqr))
+                .limit(MOST).toList();
+    }
+
+    private static void trail(ServerPlayer p, LivingEntity to, ParticleOptions dust) {
+        Vec3 from = p.position().add(0, 0.25, 0), way = to.position().subtract(p.position());
+        double far = way.length();
+        if (far < FROM) return;
+        way = way.scale(1 / far);
+        for (double d = FROM; d <= Math.min(TO, far); d += STEP) {
+            Vec3 at = from.add(way.scale(d));
+            p.serverLevel().sendParticles(p, dust, false, at.x, at.y, at.z, 1, 0.05, 0.05, 0.05, 0);
+        }
+    }
+}

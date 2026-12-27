@@ -133,6 +133,7 @@ import com.myhunterxh.client.screen.MissionBoardScreen;
 import com.myhunterxh.client.screen.NenGuideScreen;
 import com.myhunterxh.client.screen.NenRevealScreen;
 import com.myhunterxh.client.screen.OfferingScreen;
+import com.myhunterxh.client.screen.RaceScreen;
 import com.myhunterxh.client.screen.RoleSelectScreen;
 import com.myhunterxh.client.screen.ShopScreen;
 import com.myhunterxh.client.screen.ShuSelectScreen;
@@ -165,6 +166,7 @@ import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.mentor.lesson.Lesson;
 import com.myhunterxh.mentor.lesson.Lessons;
 import com.myhunterxh.nen.NenTechnique;
+import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -213,6 +215,10 @@ import com.myhunterxh.prestige.PrestigeState;
 import com.myhunterxh.prestige.PrestigeTool;
 import com.myhunterxh.quimera.Prep;
 import com.myhunterxh.quimera.Preps;
+import com.myhunterxh.race.Flesh;
+import com.myhunterxh.race.Race;
+import com.myhunterxh.race.RaceState;
+import com.myhunterxh.race.Races;
 import com.myhunterxh.shu.ShuApp;
 import com.myhunterxh.shu.ShuCategory;
 import net.minecraft.client.CameraType;
@@ -741,9 +747,28 @@ public final class ClientCheck {
         screen(mc, "telefono-encargo-activo", () -> phone().tab(3));
         screen(mc, "roles", RoleSelectScreen::new);
         screen(mc, "personaje", CharacterCreationScreen::new);
-        screen(mc, "personaje-clan", () -> new CharacterCreationScreen().step(1, 1));
-        screen(mc, "personaje-resumen", () -> new CharacterCreationScreen().step(2, 1));
-        screen(mc, "personaje-camino", () -> new CharacterCreationScreen().step(3, 1));
+        for (Race r : Race.values()) screen(mc, "personaje-raza-" + r.id, () -> new CharacterCreationScreen().step(1, r, 0));
+        screen(mc, "personaje-clan", () -> new CharacterCreationScreen().step(2, Race.HUMANA, 1));
+        screen(mc, "personaje-resumen", () -> new CharacterCreationScreen().step(3, Race.HUMANA, 1));
+        screen(mc, "personaje-resumen-raza", () -> new CharacterCreationScreen().step(3, Race.LOBO, 0));
+        screen(mc, "personaje-camino", () -> new CharacterCreationScreen().step(4, Race.HUMANA, 1));
+        for (Race r : Race.values()) {
+            then(1, () -> server(p -> {
+                Races.become(p, r, HunterClan.values()[1]);
+                RaceState state = NenCapabilityProvider.get(p).race();
+                if (r == Race.AGUA) state.setWet(64);
+                if (r == Race.CANIBAL) Flesh.all().keySet().stream().limit(9).forEach(state::taste);
+                p.setHealth(p.getMaxHealth() * (r == Race.AUTOMATA ? 0.6F : 1.0F));
+                Races.showCard(p);
+            }));
+            then(20, () -> {
+                if (!(mc.screen instanceof RaceScreen)) error("El carnet de " + r.id + " no se abre");
+                mc.getToasts().clear();
+            });
+            then(1, () -> photo(mc, "gui-carnet-" + r.id));
+            then(1, () -> mc.setScreen(null));
+        }
+        then(1, () -> server(p -> { Races.become(p, Race.HUMANA, HunterClan.NONE); p.setHealth(p.getMaxHealth()); }));
         screen(mc, "libro", () -> new CardBookScreen(0, "mirror"));
         then(1, () -> server(p -> {
             INenCapability cap = NenCapabilityProvider.get(p);
@@ -755,7 +780,7 @@ public final class ClientCheck {
         screen(mc, "libro-recarga", () -> new CardBookScreen(0, "mirror"));
         screen(mc, "libro-jefe", () -> new CardBookScreen(1, "boss_hisoka"));
         screen(mc, "libro-falta", () -> new CardBookScreen(3, "beast_guardian"));
-        for (String page : List.of("you", "types", "techniques", "keys", "elements", "living", "clan", "bosses", "hunt", "minerals", "nen_ball")) {
+        for (String page : List.of("you", "types", "techniques", "keys", "elements", "living", "race", "clan", "bosses", "hunt", "minerals", "nen_ball")) {
             screen(mc, "guia-" + page, () -> new NenGuideScreen(NenType.ENHANCER).page(page));
         }
         screen(mc, "guia-buscar", () -> new NenGuideScreen(NenType.ENHANCER).find("talism"));
@@ -789,6 +814,7 @@ public final class ClientCheck {
         prestige(mc);
         mirror(mc);
         robe(mc);
+        races(mc);
         // Los siete jefes en su arena, cada uno con un ataque a punto de caer.
         String[][] shots = {{"illumi", "needle_fan"}, {"illumi", "shadow_needle"}, {"hisoka", "feint"}, {"razor", "serve"},
                 {"pouf", "decoys"}, {"uvogin", "big_bang"}, {"uvogin", "bull_charge"}, {"neferpitou", "doctor_blythe"},
@@ -2244,6 +2270,31 @@ public final class ClientCheck {
         then(25, () -> {
             if (NenCapabilityProvider.get(mc.player).robe().isWorn()) error("El cliente no se entera de que se ha quitado la túnica");
         });
+    }
+
+    /** Las cinco razas que se notan, de frente, de espaldas y en el propio brazo; y sin rastro cuando se esconden. */
+    private static void races(Minecraft mc) {
+        for (Race r : Race.values()) {
+            if (r == Race.HUMANA) continue;
+            then(1, () -> { server(p -> Races.become(p, r, HunterClan.NONE)); outside(mc, 0.9, 1.4, 1.9); });
+            then(16, () -> photo(mc, "raza-" + r.id + "-delante"));
+            then(1, () -> outside(mc, -0.9, 1.4, -1.9));
+            then(3, () -> photo(mc, "raza-" + r.id + "-detras"));
+            then(1, () -> { inside(mc); mc.player.getInventory().selected = 8; });
+            then(12, () -> photo(mc, "raza-" + r.id + "-yo"));
+        }
+        then(1, () -> server(p -> {
+            Races.become(p, Race.LOBO, HunterClan.NONE);
+            NenCapabilityProvider.get(p).robe().hide(EnumSet.of(RobeExtra.RACE));
+        }));
+        then(25, () -> outside(mc, 0.9, 1.4, 1.9));
+        then(3, () -> photo(mc, "raza-escondida"));
+        then(1, () -> server(p -> {
+            NenCapabilityProvider.get(p).robe().hide(Set.of());
+            Races.become(p, Race.HUMANA, HunterClan.NONE);
+        }));
+        then(1, () -> inside(mc));
+        then(12, () -> { if (!NenCapabilityProvider.get(mc.player).race().is(Race.HUMANA)) error("El cliente no se entera de que ha vuelto a ser humano"); });
     }
 
     /** Un estandarte hecho en el telar. */

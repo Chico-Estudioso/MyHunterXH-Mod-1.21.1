@@ -73,7 +73,7 @@ public final class RobeLooks {
     }
 
     /** La túnica que lleva puesta, o null. */
-    static RobeDesign worn(Player p) {
+    public static RobeDesign worn(Player p) {
         if (fitting && p == Minecraft.getInstance().player) return trying;
         RobeState robe = NenCapabilityProvider.get(p).robe();
         return robe.isWorn() ? robe.design() : null;

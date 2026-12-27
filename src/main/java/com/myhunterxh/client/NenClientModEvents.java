@@ -70,6 +70,9 @@ public final class NenClientModEvents {
         // Preparado o venda de la Ciencia Quimera, y lo que le queda.
         event.registerAbove(MyHunterXH.id("innate"),
                 MyHunterXH.id("prep"), new com.myhunterxh.client.hud.PrepOverlay());
+        // La raza: el sol, lo mojado que está o la luna, cuando cambian algo.
+        event.registerAbove(MyHunterXH.id("prep"),
+                MyHunterXH.id("race"), new com.myhunterxh.client.race.RaceOverlay());
         // Ojo rastreador: la presa más cercana y cómo va la que se caza.
         event.registerAbove(MyHunterXH.id("innate"),
                 MyHunterXH.id("tracker"), new com.myhunterxh.client.hud.TrackerOverlay());
@@ -136,6 +139,7 @@ public final class NenClientModEvents {
         for (net.minecraft.client.resources.PlayerSkin.Model skin : event.getSkins()) {
             net.minecraft.client.renderer.entity.player.PlayerRenderer renderer = event.getSkin(skin);
             if (renderer == null) continue;
+            renderer.addLayer(new com.myhunterxh.client.race.RaceLayer(renderer));
             renderer.addLayer(new com.myhunterxh.client.robe.RobeLayer(renderer));
             renderer.addLayer(new com.myhunterxh.client.pose.CastEnergyLayer(renderer));
         }

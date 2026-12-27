@@ -5,7 +5,8 @@ import com.myhunterxh.exam.PersonalityTest;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
-import com.myhunterxh.nen.system.ClanAttributes;
+import com.myhunterxh.race.Race;
+import com.myhunterxh.race.Races;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
@@ -18,10 +19,10 @@ import java.util.List;
 
 /**
  * Cliente -> servidor: resultado de la creación de personaje. Lleva las respuestas del test
- * de personalidad (un índice por pregunta) y el clan elegido. El servidor guarda la
- * inclinación calculada (orientativa, NO asigna Nen) y aplica el bonus del clan.
+ * de personalidad (un índice por pregunta), la raza y, si es humana, el linaje. El servidor guarda la
+ * inclinación calculada (orientativa, NO asigna Nen) y aplica lo que dé cada cosa.
  */
-public record SubmitCharacterPacket(List<Integer> answers, String clan) implements CustomPacketPayload {
+public record SubmitCharacterPacket(List<Integer> answers, String race, String clan) implements CustomPacketPayload {
 
     public static final Type<SubmitCharacterPacket> TYPE =
             new Type<>(MyHunterXH.id("submit_character"));
@@ -32,6 +33,7 @@ public record SubmitCharacterPacket(List<Integer> answers, String clan) implemen
     private static void encode(RegistryFriendlyByteBuf buf, SubmitCharacterPacket p) {
         buf.writeVarInt(p.answers.size());
         for (int a : p.answers) buf.writeVarInt(a);
+        buf.writeUtf(p.race);
         buf.writeUtf(p.clan);
     }
 
@@ -39,7 +41,7 @@ public record SubmitCharacterPacket(List<Integer> answers, String clan) implemen
         int n = buf.readVarInt();
         List<Integer> answers = new ArrayList<>(n);
         for (int i = 0; i < n; i++) answers.add(buf.readVarInt());
-        return new SubmitCharacterPacket(answers, buf.readUtf(48));
+        return new SubmitCharacterPacket(answers, buf.readUtf(48), buf.readUtf(48));
     }
 
     public static void handleServer(SubmitCharacterPacket payload, IPayloadContext context) {
@@ -52,14 +54,13 @@ public record SubmitCharacterPacket(List<Integer> answers, String clan) implemen
             for (int i = 0; i < idx.length; i++) idx[i] = payload.answers.get(i);
             cap.setPersonalityLeaning(PersonalityTest.leaning(idx));
 
-            HunterClan clan = HunterClan.byName(payload.clan);
-            cap.setHunterClan(clan);
-            ClanAttributes.apply(player, clan);
+            Races.become(player, Race.byId(payload.race), HunterClan.byName(payload.clan));
 
             cap.setCharacterCreated(true);
             NenCapabilityProvider.sync(player);
-            player.displayClientMessage(Component.translatable("character.myhunterxh.created",
-                    Component.translatable(clan.getTranslationKey())), false);
+            boolean human = cap.race().is(Race.HUMANA);
+            player.displayClientMessage(human ? Component.translatable("character.myhunterxh.created", Component.translatable(cap.getHunterClan().getTranslationKey()))
+                    : Component.translatable("character.myhunterxh.created.race", cap.race().race().label()), false);
         });
     }
 
