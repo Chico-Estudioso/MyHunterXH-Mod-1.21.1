@@ -2,6 +2,7 @@ package com.myhunterxh.caldera;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.dimension.Landing;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.OpenShopPacket;
@@ -18,6 +19,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
@@ -41,6 +43,8 @@ public final class Towns {
     /** En los datos del jugador que no se pierden al morir ni al renacer: ya le han hablado de La Caldera. */
     private static final String TOLD = "myhunterxh_caldera";
     private static final int GOLD = 0xF0B040;
+    /** En el plano, la plaza de delante de la fábrica, junto a la vía. */
+    private static final BlockPos SQUARE = new BlockPos(3, 1, 24);
 
     private static final Map<Calderas.Kind, Town> TOWNS = new EnumMap<>(Calderas.Kind.class);
     /** Por dónde va cada cual en lo que le cuentan. */
@@ -68,8 +72,15 @@ public final class Towns {
         }
     }
 
+    /** ¿Es el valle de una con gente, o su túnel? Ahí no salen monstruos ni matones. */
+    public static boolean isHomely(BlockPos pos) {
+        for (Town town : TOWNS.values()) if (town.spot.isInside(pos)) return true;
+        return false;
+    }
+
+    /** Desde donde ya pueden salir monstruos dentro: antes de que se vea a nadie. */
     private static boolean isNear(ServerLevel level, Calderas.Spot spot) {
-        for (ServerPlayer p : level.players()) if (spot.from(p.getX(), p.getZ()) <= CalderaShape.REACH) return true;
+        for (ServerPlayer p : level.players()) if (spot.from(p.getX(), p.getZ()) <= CalderaShape.REACH + 128) return true;
         return false;
     }
 
@@ -78,6 +89,15 @@ public final class Towns {
         TOWNS.values().forEach(Town::close);
         TOWNS.clear();
         HEARD.clear();
+    }
+
+    /** Pone a uno donde se diga, igual que en su pueblo. */
+    public static WorldNpcEntity place(ServerLevel level, Folk folk, BlockPos at, float yaw) { return Town.place(level, folk, at, yaw); }
+
+    /** Los que hay ahora mismo en ese pueblo y los que tendría que haber. */
+    public static int[] headcount(Calderas.Kind kind) {
+        Town town = TOWNS.get(kind);
+        return town == null ? new int[2] : town.headcount();
     }
 
     // ── Lo que dicen ──────────────────────────────────────────────────────────
@@ -101,7 +121,7 @@ public final class Towns {
     }
 
     /** Lo que tiene que contarle, por orden. Lo primero, lo que solo le dice a quien es como es o ha hecho lo que ha hecho. */
-    static List<String> lines(ServerPlayer p, Folk folk) {
+    public static List<String> lines(ServerPlayer p, Folk folk) {
         List<String> out = new ArrayList<>();
         INenCapability cap = NenCapabilityProvider.get(p);
         // El sello de la fábrica es una de las pistas de un autómata sobre su origen.
@@ -117,13 +137,16 @@ public final class Towns {
 
     public static boolean isTold(ServerPlayer p) { return kept(p).getBoolean(TOLD); }
 
-    /** Desde ahora el GPS del Teléfono sabe buscarla. */
-    public static void tell(ServerPlayer p) {
-        if (isTold(p)) return;
+    /** Se entera de que existe, y se le dice. */
+    public static void tell(ServerPlayer p) { if (learn(p)) p.sendSystemMessage(tr("told")); }
+
+    /** Desde ahora el GPS del Teléfono sabe buscarla. True si no lo sabía. */
+    public static boolean learn(ServerPlayer p) {
+        if (isTold(p)) return false;
         CompoundTag kept = kept(p);
         kept.putBoolean(TOLD, true);
         p.getPersistentData().put(ServerPlayer.PERSISTED_NBT_TAG, kept);
-        p.sendSystemMessage(tr("told"));
+        return true;
     }
 
     /** Un periodista la ha visto desde lejos. True si acaba de contárselo. */
@@ -132,6 +155,16 @@ public final class Towns {
         Component name = who.getType().getDescription();
         Speech.remark(p, new Speaker(name.getString(), GOLD, "periodista", Speaker.Kind.PERSON, false), Component.literal("§6[").append(name).append("] §f").append(tr("rumor")));
         tell(p);
+        return true;
+    }
+
+    /** Te lleva al pueblo de esa, delante de la fábrica y ya con gente. False si no está en pie: ese terreno ya estaba hecho. */
+    public static boolean visit(ServerPlayer p, Calderas.Kind kind) {
+        ServerLevel level = p.server.overworld();
+        if (kind == null || kind.site() == null) return false;
+        Calderas.Spot spot = Calderas.spot(level, kind);
+        if (Calderas.standing(level, spot) == null) return false;
+        Landing.to(p, level, Vec3.atBottomCenterOf(spot.at(SQUARE.getX(), SQUARE.getY(), SQUARE.getZ())), 180.0F + 90.0F * spot.turn().ordinal(), -8);
         return true;
     }
 

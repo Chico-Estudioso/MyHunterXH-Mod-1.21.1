@@ -2,6 +2,7 @@ package com.myhunterxh.phone;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.coliseum.ColiseumTravel;
+import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.mentor.Teacher;
@@ -14,6 +15,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.Level;
 import net.minecraft.tags.StructureTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -85,7 +87,8 @@ public final class PhoneLogic {
             target = bed != null ? bed : level.getSharedSpawnPos();
         } else {
             TagKey<Structure> tag = PLACES.get(key);
-            if (tag == null) return;
+            boolean caldera = key.equals("caldera") && Towns.isTold(sp);
+            if (tag == null && !caldera) return;
             if (!Visits.hasSignal(level)) {
                 sp.sendSystemMessage(gps("no_signal"));
                 return;
@@ -96,9 +99,11 @@ public final class PhoneLogic {
                 return;
             }
             NEXT_SEARCH.put(sp.getUUID(), now + NenConfig.COMMON.gpsWaitSeconds.get() * 1000L);
-            target = level.findNearestMapStructure(tag, sp.blockPosition(), NenConfig.COMMON.gpsSearchRadiusChunks.get(), false);
+            // Una Caldera está más lejos de lo que alcanza una búsqueda, pero ya se sabe dónde.
+            target = caldera ? level.dimension() == Level.OVERWORLD ? Towns.nearest(level, sp.blockPosition()) : null
+                    : level.findNearestMapStructure(tag, sp.blockPosition(), NenConfig.COMMON.gpsSearchRadiusChunks.get(), false);
             if (target == null) {
-                sp.sendSystemMessage(gps("none", Component.translatable(name)));
+                sp.sendSystemMessage(gps(caldera ? "none.caldera" : "none", Component.translatable(name)));
                 return;
             }
         }

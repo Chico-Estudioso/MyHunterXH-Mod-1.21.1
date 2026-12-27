@@ -5,6 +5,7 @@ import com.myhunterxh.boss.BossArena;
 import com.myhunterxh.boss.BossMode;
 import com.myhunterxh.boss.Bosses;
 import com.myhunterxh.boss.fight.BossBrain;
+import com.myhunterxh.caldera.Press;
 import com.myhunterxh.client.GroundWait;
 import com.myhunterxh.client.NenCombatBar;
 import com.myhunterxh.client.clash.ClientClash;
@@ -38,6 +39,7 @@ import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.happening.Talk;
 import com.myhunterxh.network.ActivateHatsuPacket;
+import com.myhunterxh.network.OpenPressPacket;
 import com.myhunterxh.network.PhoneActionPacket;
 import com.myhunterxh.hatsu.CastAnim;
 import com.myhunterxh.hunt.Trick;
@@ -87,6 +89,7 @@ import com.myhunterxh.expedition.WallCall;
 import com.myhunterxh.network.ExpeditionSyncPacket;
 import com.myhunterxh.network.OpenContinentMapPacket;
 import com.myhunterxh.network.PartyPacket;
+import com.myhunterxh.network.PressActionPacket;
 import com.myhunterxh.network.StartCastPacket;
 import com.myhunterxh.network.StopCastPacket;
 import com.myhunterxh.race.birth.BirthHatsu;
@@ -143,6 +146,7 @@ import com.myhunterxh.client.screen.NenGuideScreen;
 import com.myhunterxh.client.screen.NenRevealScreen;
 import com.myhunterxh.client.screen.OfferingScreen;
 import com.myhunterxh.client.screen.PieceScreen;
+import com.myhunterxh.client.screen.PressScreen;
 import com.myhunterxh.client.screen.RaceScreen;
 import com.myhunterxh.client.screen.RoleSelectScreen;
 import com.myhunterxh.client.screen.ShopScreen;
@@ -831,6 +835,7 @@ public final class ClientCheck {
         robe(mc);
         races(mc);
         pieces(mc);
+        caldera(mc);
         births(mc);
         // Los siete jefes en su arena, cada uno con un ataque a punto de caer.
         String[][] shots = {{"illumi", "needle_fan"}, {"illumi", "shadow_needle"}, {"hisoka", "feint"}, {"razor", "serve"},
@@ -1549,7 +1554,7 @@ public final class ClientCheck {
 
     private static HunterPhoneScreen phone() {
         return new HunterPhoneScreen("gon,netero", "", "gon,killua,hisoka",
-                "FF6FCF6FEl Examen del Cazador\nLlama a Killua Zoldyck para que venga. Pasa su prueba y te enseñará tu primer Hatsu.");
+                "FF6FCF6FEl Examen del Cazador\nLlama a Killua Zoldyck para que venga. Pasa su prueba y te enseñará tu primer Hatsu.", true);
     }
 
     /** Los instructores: sin prueba, con ella, enseñando, cerrados, y en la agenda conocidos y por conocer. */
@@ -2378,6 +2383,40 @@ public final class ClientCheck {
         }));
         then(1, () -> { inside(mc); mc.player.getInventory().selected = 0; });
         then(12, () -> { if (!NenCapabilityProvider.get(mc.player).race().worn().isEmpty()) error("Al volver a ser humano se queda las piezas de otra raza"); });
+    }
+
+    /** La gente de La Caldera de cerca, y la Prensa: sin nada, con qué prensar, a media prensada y sin más veces por hoy. */
+    private static void caldera(Minecraft mc) {
+        ListTag[] had = new ListTag[1];
+        then(1, () -> server(p -> {
+            had[0] = p.getInventory().save(new ListTag());
+            p.setGameMode(GameType.SURVIVAL);
+            p.getInventory().clearContent();
+            clearStage(p);
+            p.level().setBlockAndUpdate(p.blockPosition().offset(0, 0, 3), ModBlocks.CALDERA_PRESS.get().defaultBlockState());
+            List<EntityType<WorldNpcEntity>> folk = List.of(ModWorldNpcs.CALDERA_OBRERO.get(), ModWorldNpcs.CALDERA_VECINA.get(), ModWorldNpcs.CALDERA_REMENDADA.get(), ModWorldNpcs.CALDERA_AUTOMATA.get());
+            for (int i = 0; i < folk.size(); i++) npc(p, folk.get(i), i * 1.4 - 2.1, 4.6, 180, AbstractNenNpc.Posture.NONE);
+        }));
+        then(20, () -> look(mc, new Vec3(0, 2.1, 0.2), new Vec3(0, 0.95, 4)));
+        then(12, () -> photo(mc, "caldera-gente"));
+        screen(mc, "prensa-vacia", () -> new PressScreen(new OpenPressPacket(5, 2, false)));
+        then(1, () -> { inside(mc); server(Press::stock); });
+        then(12, () -> server(Press::open));
+        then(14, () -> { if (!(mc.screen instanceof PressScreen)) error("La Prensa no se abre"); });
+        then(1, () -> photo(mc, "gui-prensa"));
+        then(1, () -> PacketDistributor.sendToServer(new PressActionPacket(Press.piles(mc.player).getFirst().id())));
+        then(9, () -> photo(mc, "gui-prensa-golpe"));
+        then(20, () -> server(p -> { p.getInventory().add(HuntPartItem.create(PartKind.FANG, "minecraft:wolf", Grade.A, 64)); while (Press.press(p, Press.piles(p).getFirst().id()) || Press.coal(p)) { } Press.open(p); }));
+        then(16, () -> photo(mc, "gui-prensa-cansada"));
+        then(1, () -> mc.setScreen(null));
+        screen(mc, "tienda-caldera", () -> new ShopScreen("caldera"));
+        then(1, () -> server(p -> {
+            clearStage(p);
+            for (var e : p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(16))) e.discard();
+            p.getInventory().load(had[0]);
+            p.setGameMode(GameType.CREATIVE);
+        }));
+        then(1, () -> { inside(mc); mc.player.getInventory().selected = 0; });
     }
 
     /** Los seis Hatsus de nacimiento: su pestaña, dormido y despierto, la barra con lo que cuesta cada uno, y los seis en marcha. */

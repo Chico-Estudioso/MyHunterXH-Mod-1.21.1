@@ -356,7 +356,7 @@ public final class HappeningTests {
         Happenings.say(p, Talk.Word.GOOD);
         long now = p.level().getGameTime();
         List<String> wrong = new ArrayList<>();
-        for (String vendor : List.of("comerciante", "caravana", "tematico", "mercado_negro", "naipe")) {
+        for (String vendor : List.of("comerciante", "caravana", "tematico", "mercado_negro", "naipe", "caldera", "caldera_viveres")) {
             for (ShopEntry buy : ShopCatalog.forVendor(vendor)) {
                 double each = (double) ShopCatalog.price(vendor, buy, cap(p), now) / buy.stack().getCount();
                 for (String to : List.of("comerciante", "naipe")) {

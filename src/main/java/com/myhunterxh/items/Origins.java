@@ -54,8 +54,8 @@ public final class Origins {
         VENDORS.put("tematico", "entity.myhunterxh.mercader_tematico");
         VENDORS.put("mercado_negro", "entity.myhunterxh.mercado_negro");
         VENDORS.put("naipe", "origin.myhunterxh.naipe");
-        VENDORS.put("caldera", "caldera.myhunterxh.trader");
-        VENDORS.put("caldera_viveres", "caldera.myhunterxh.grocer");
+        VENDORS.put("caldera", "origin.myhunterxh.caldera");
+        VENDORS.put("caldera_viveres", "origin.myhunterxh.caldera_viveres");
     }
 
     private Origins() {}

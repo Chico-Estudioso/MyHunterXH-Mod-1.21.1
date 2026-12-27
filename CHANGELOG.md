@@ -15,6 +15,19 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Las bestias, las personas y las Calamidades del Continente, y los cuerpos de la forma híbrida, en cuanto haya Blockbench. La forma híbrida se elegirá al renacer **en vez de** una habilidad nata.
 
+## [0.105.0] — 2026-12-27 — La Caldera
+
+**Una montaña que se sube y, dentro, un pueblo con una fábrica encendida. Hay una en cada mundo, a unos 1700 bloques del centro.**
+
+- **Desde fuera solo se ve el humo.** Se entra por el sendero de la cumbre, por la cueva del río o por el túnel del tren, que tiene la reja echada y se abre desde dentro.
+- **Dentro vive gente:** obreros, vecinas, quien lleva la taberna, el taller donde hacen brazos nuevos y el primer autómata. Hablan de lo que ven, y uno de ellos sabe qué pasó en el taller de las mafias.
+- **La Prensa:** tres piezas iguales de la misma nota se convierten en una de la nota siguiente, hasta la S. Sirve con partes de caza, sangre y carne. Cinco veces al día, y dos más si le echas carbón.
+- **Dos tiendas nuevas:** el mercado, con lo que hace falta para construir máquinas, y la comida.
+- **El GPS del Teléfono la encuentra** cuando alguien te habla de ella: una periodista, su gente o las máquinas del taller.
+- **Los autómatas llevan el sello de la fábrica en el pecho.** Allí se lo dicen.
+- **Solo sale en terreno sin explorar.** En una partida ya empezada puede que ese sitio esté hecho: entonces el GPS lo dice.
+- Dentro del pueblo no aparecen enemigos. Para probarla: `/hxh caldera [prensa]`.
+
 ## [0.104.0] — 2026-12-27 — Los Hatsus de nacimiento
 
 **Cada raza nace con un Hatsu que nadie más tiene. Se despierta solo a nivel 20 y no se pierde al renacer.**

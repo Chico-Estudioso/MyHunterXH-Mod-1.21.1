@@ -771,6 +771,7 @@ public final class ModItems {
                         output.accept(ModBlocks.JENNY_VAULT.get());
                         output.accept(ModBlocks.ALCHEMY_TABLE_ITEM.get());
                         ModBlocks.RACE_TABLES.values().forEach(t -> output.accept(t.get()));
+                        output.accept(ModBlocks.CALDERA_PRESS.get());
                         output.accept(ModBlocks.AURA_LANTERN.get());
                         output.accept(ModBlocks.REINFORCED_MISSION_BOARD.get());
                         output.accept(ModBlocks.MEDITATION_STONE.get());

@@ -2,6 +2,7 @@ package com.myhunterxh.client.dev;
 
 import com.mojang.datafixers.util.Pair;
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.dimension.Landing;
 import com.myhunterxh.dimension.Porpora;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -9,6 +10,7 @@ import com.myhunterxh.squad.Garrison;
 import com.myhunterxh.squad.Ground;
 import com.myhunterxh.squad.Grounds;
 import com.myhunterxh.squad.Layout;
+import com.myhunterxh.worldgen.Calderas;
 import com.myhunterxh.worldgen.SitePiece;
 import com.myhunterxh.worldgen.site.BridgePlan;
 import com.myhunterxh.worldgen.site.Site;
@@ -33,6 +35,9 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Los edificios del mundo en un mundo normal, con sus montes y sus árboles: busca cada {@link Site}, va hasta él y le hace una foto por fuera
@@ -60,7 +65,63 @@ final class SiteCheck {
                 p.setGameMode(GameType.SPECTATOR);
             });
         });
-        for (Site site : Site.values()) if (!site.isPart()) visit(mc, site);
+        for (Site site : Site.values()) if (!site.isPart() && !site.isTown()) visit(mc, site);
+        town(mc);
+    }
+
+    // ── La Caldera ────────────────────────────────────────────────────────────
+
+    /** Desde fuera, desde la cumbre, en la plaza y delante de la Prensa. */
+    private static final Map<String, Vec3[]> TOWN = new LinkedHashMap<>();
+    static {
+        TOWN.put("", new Vec3[] {new Vec3(-70, 112, -128), new Vec3(0, 35, 0)});
+        TOWN.put("-valle", new Vec3[] {new Vec3(30, 55, 40), new Vec3(-4, 4, -4)});
+        TOWN.put("-plaza", new Vec3[] {new Vec3(-14, 6, 34), new Vec3(1, 9, 14)});
+        TOWN.put("-prensa", new Vec3[] {new Vec3(-6, 6, 8), new Vec3(0.5, 4, -2)});
+    }
+
+    private static void town(Minecraft mc) {
+        ClientCheck.then(1, () -> {
+            found = null;
+            lost = false;
+            ClientCheck.see(mc, 12);
+            ClientCheck.server(SiteCheck::goToTown);
+        });
+        ClientCheck.when(() -> lost || found != null && here(mc) && ClientCheck.isGroundLoaded(mc), ClientCheck.SITE_WAIT, () -> {
+            if (lost) return;
+            if (found == null || !here(mc) || !ClientCheck.isGroundLoaded(mc)) ClientCheck.error("No llega el terreno de La Caldera");
+            ClientCheck.standIn(mc);
+        });
+        TOWN.forEach((name, view) -> {
+            ClientCheck.then(1, () -> { if (found != null) aim(mc, view[0], view[1]); });
+            ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> { if (found != null) ClientCheck.photo(mc, "edificio-caldera" + name); });
+        });
+        ClientCheck.then(1, () -> {
+            ClientCheck.see(mc, 7);
+            ClientCheck.server(p -> {
+                int[] folk = Towns.headcount(Calderas.Kind.LIT);
+                MyHunterXH.LOGGER.info("CALDERA: viven {} de {}", folk[0], folk[1]);
+                if (folk[0] < folk[1] || folk[1] == 0) ClientCheck.error("En La Caldera falta gente: " + folk[0] + " de " + folk[1]);
+                if (!Towns.isTold(p)) ClientCheck.error("Estar en La Caldera no la apunta en el GPS");
+                p.setGameMode(GameType.SPECTATOR);
+            });
+        });
+    }
+
+    private static void goToTown(ServerPlayer p) {
+        long start = Util.getMillis();
+        Calderas.Spot spot = Calderas.spot(p.server.overworld(), Calderas.Kind.LIT);
+        long took = Util.getMillis() - start;
+        StructureStart built = Calderas.standing(p.server.overworld(), spot);
+        p.setGameMode(GameType.CREATIVE); // a quien mira de espectador no le sale nadie
+        if (built == null || !Towns.visit(p, Calderas.Kind.LIT)) {
+            ClientCheck.error("La Caldera no está donde dice que está, en " + spot.center().toShortString());
+            lost = true;
+            return;
+        }
+        MyHunterXH.LOGGER.info("EDIFICIO caldera: en {}, a {} bloques, {} ms en encontrarlo", spot.center().toShortString(), (int) spot.from(0, 0), took);
+        found = built.getPieces().stream().filter(SitePiece.class::isInstance).map(SitePiece.class::cast).findFirst().orElse(null);
+        lost = found == null;
     }
 
     private static void visit(Minecraft mc, Site site) {

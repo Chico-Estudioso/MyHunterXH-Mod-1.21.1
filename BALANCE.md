@@ -980,6 +980,26 @@ Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#los-tres-hatsus). Los nú
 
 **Los mollogones** pegan mientras se hace otra cosa. Contando la espera, salen a unos 10 por segundo: acompañan, no sustituyen.
 
+## 36. La Prensa de La Caldera
+
+| | |
+|---|---|
+| Lo que pide | 3 iguales de la misma nota. Da una de la siguiente, hasta la S |
+| Veces al día | 5, y hasta 2 más con 16 de carbón cada una |
+| De qué presa sale | De la más floja de las tres |
+| Los viales de la sangre | Devuelve los 2 que sobran |
+
+**Prensar para vender no compensa.** Lo que paga Mauro por las tres y por la que sale:
+
+| | D a C | C a B | B a A | A a S |
+|---|---|---|---|---|
+| Vendiendo las tres | 24 | 75 | 210 | 600 |
+| Vendiendo la prensada | 25 | 70 | 200 | 500 |
+
+Solo tiene una gracia: Mauro compra 20 piezas al día, y así caben mejores. Prensar cinco veces de A a S deja 1.500 Jenny más ese día, a cambio de diez piezas A.
+
+**Cuánto ahorra.** De tres D a una S hacen falta 81 piezas y 40 prensadas: ocho días sin gastar en otra cosa. Vale para aprovechar lo que sobra, no para dejar de cazar. La SS nunca sale de aquí.
+
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).
 - Afinar vida de Meruem: con su perfil ronda 1160 a nivel 39 (la nota anterior de ~245 no contaba el perfil).

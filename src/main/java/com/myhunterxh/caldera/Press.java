@@ -4,6 +4,9 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.hunt.Grade;
+import com.myhunterxh.hunt.PartKind;
+import com.myhunterxh.hunt.Prey;
+import com.myhunterxh.hunt.PreyBook;
 import com.myhunterxh.items.BloodVialItem;
 import com.myhunterxh.items.HuntGrade;
 import com.myhunterxh.items.HuntPartItem;
@@ -44,7 +47,7 @@ public final class Press {
     /** Lo mejor que sale de aquí. */
     private static final Grade BEST = Grade.S;
 
-    /** Lo que se puede prensar junto. {@code sample}: una de ellas. */
+    /** Lo que se puede prensar junto. {@code sample}: la de la presa más floja, que es de quien será la que salga. */
     public record Pile(String id, ItemStack sample, Grade grade, int count) {
         public Grade next() { return Grade.values()[grade.ordinal() + 1]; }
 
@@ -74,12 +77,19 @@ public final class Press {
 
     private static boolean isStrong(ItemStack stack) { return stack.getItem() instanceof HuntPartItem && Need.Part.isStrong(stack); }
 
+    /** Lo fuerte que era la presa. Con lo que no es de una, da igual. */
+    private static int levelOf(ItemStack stack) {
+        Prey prey = PreyBook.byId(HuntPartItem.preyOf(stack));
+        return prey == null ? 0 : prey.level();
+    }
+
     /** A qué montón va eso, o "" si no se prensa. Las de presa fuerte van aparte: hay piezas que solo se hacen con ellas. */
     public static String pileOf(ItemStack stack) {
         Grade grade = HuntGrade.of(stack);
         if (grade == null || grade.atLeast(BEST)) return "";
         Flesh blood = Blood.of(stack);
-        if (blood == null && !(stack.getItem() instanceof HuntPartItem) && !(stack.getItem() instanceof FleshItem)) return "";
+        // Una insignia no es una pieza: se entrega a quien la quiera.
+        if (blood == null && !(stack.getItem() instanceof HuntPartItem part && part.kind() != PartKind.BADGE) && !(stack.getItem() instanceof FleshItem)) return "";
         String kind = blood != null ? blood.name() : isStrong(stack) ? "strong" : "";
         return BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath() + ":" + kind + ":" + grade.name();
     }
@@ -89,7 +99,7 @@ public final class Press {
         Map<String, Pile> all = new LinkedHashMap<>();
         for (ItemStack s : Pouch.all(p)) {
             String id = pileOf(s);
-            if (!id.isEmpty()) all.merge(id, new Pile(id, s.copyWithCount(1), HuntGrade.of(s), s.getCount()), (a, b) -> new Pile(id, a.sample, a.grade, a.count + b.count));
+            if (!id.isEmpty()) all.merge(id, new Pile(id, s.copyWithCount(1), HuntGrade.of(s), s.getCount()), (a, b) -> new Pile(id, levelOf(b.sample) < levelOf(a.sample) ? b.sample : a.sample, a.grade, a.count + b.count));
         }
         List<Pile> out = new ArrayList<>(all.values());
         out.sort(Comparator.comparing((Pile a) -> !a.isEnough()).thenComparing(a -> -a.grade.ordinal()).thenComparing(Pile::id));
@@ -142,6 +152,17 @@ public final class Press {
         p.level().playSound(null, at, SoundEvents.BLAZE_SHOOT, SoundSource.BLOCKS, 0.5F, 0.6F);
         p.serverLevel().sendParticles(ParticleTypes.FLAME, at.getX() + 0.5, at.getY() + 0.8, at.getZ() + 0.5, 16, 0.3, 0.2, 0.3, 0.02);
         return true;
+    }
+
+    /** Para probarla: de todo un poco, y como si hoy no la hubiera tocado. */
+    public static void stock(ServerPlayer p) {
+        PressLog.of(p.server).forget(p);
+        Pouch.give(p, HuntPartItem.create(PartKind.FANG, "minecraft:wolf", Grade.B, 7));
+        Pouch.give(p, HuntPartItem.create(PartKind.HIDE, "minecraft:wolf", Grade.C, 3));
+        Pouch.give(p, HuntPartItem.create(PartKind.HIDE, "minecraft:ravager", Grade.A, 3));
+        Pouch.give(p, new Need.Blood(Flesh.PERSON).sample(Grade.B).copyWithCount(4));
+        Pouch.give(p, new Need.Meat(Flesh.NEN).sample(Grade.D).copyWithCount(2));
+        Pouch.give(p, new ItemStack(net.minecraft.world.item.Items.COAL, 40));
     }
 
     public static int coalOf(Player p) { return Pouch.count(p, s -> s.is(ItemTags.COALS)); }

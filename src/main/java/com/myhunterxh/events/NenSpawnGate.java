@@ -2,6 +2,7 @@ package com.myhunterxh.events;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.boss.fight.ArenaGuard;
+import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.company.Clans;
@@ -10,7 +11,6 @@ import com.myhunterxh.island.IslandFoes;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.story.underworld.UnderworldEnding;
-import com.myhunterxh.worldgen.Calderas;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -57,7 +57,7 @@ public final class NenSpawnGate {
         }
         // Ni en el pueblo de una Caldera, que es sitio seguro.
         if (event.getEntity().getType().getCategory() == MobCategory.MONSTER && event.getEntity().level() instanceof ServerLevel home
-                && home.dimension() == Level.OVERWORLD && Calderas.isHomely(home, BlockPos.containing(event.getX(), event.getY(), event.getZ()))) {
+                && home.dimension() == Level.OVERWORLD && Towns.isHomely(BlockPos.containing(event.getX(), event.getY(), event.getZ()))) {
             event.setSpawnCancelled(true);
             return;
         }

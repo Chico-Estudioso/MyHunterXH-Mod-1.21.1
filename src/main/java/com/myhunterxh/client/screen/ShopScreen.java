@@ -29,7 +29,7 @@ import java.util.stream.Stream;
 /** Comprar y vender a un comerciante: el género en estantes y, a la derecha, el objeto en grande con lo que hace y su precio. */
 public class ShopScreen extends PickScreen {
 
-    private static final Set<String> NAMED = Set.of("tematico", "mercado_negro", "naipe", "caravana");
+    private static final Set<String> NAMED = Set.of("tematico", "mercado_negro", "naipe", "caravana", "caldera", "caldera_viveres");
 
     private final String vendor;
     private boolean selling;
@@ -180,7 +180,7 @@ public class ShopScreen extends PickScreen {
     /** Lo del mod que se compra o se vende sin que nada diga para qué sirve. La CI no lo deja pasar. */
     public static List<String> unexplained() {
         List<String> out = new ArrayList<>();
-        for (String vendor : List.of("comerciante", "ambulante", "tematico", "mercado_negro", "naipe")) {
+        for (String vendor : List.of("comerciante", "ambulante", "tematico", "mercado_negro", "naipe", "caldera", "caldera_viveres")) {
             for (ShopEntry e : Stream.concat(ShopCatalog.forVendor(vendor).stream(), ShopCatalog.sellListFor(vendor).stream()).toList()) {
                 ResourceLocation id = BuiltInRegistries.ITEM.getKey(e.stack().getItem());
                 if (id.getNamespace().equals(MyHunterXH.MOD_ID) && isMute(tips(e.stack())) && about(e.stack()).getString().isBlank()) out.add(vendor + ": " + id.getPath());

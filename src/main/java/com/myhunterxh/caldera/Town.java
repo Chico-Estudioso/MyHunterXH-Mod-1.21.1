@@ -12,6 +12,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
 
+import java.util.Arrays;
 import java.util.List;
 
 /** El pueblo de una Caldera mientras hay alguien cerca. Su gente aparece al llegar y se va cuando se van todos: no se guarda con el mundo. */
@@ -31,7 +32,7 @@ final class Town {
         this.here = new WorldNpcEntity[plan.size()];
     }
 
-    boolean isOpen() { return open; }
+    int[] headcount() { return new int[] {(int) Arrays.stream(here).filter(e -> e != null && !e.isRemoved()).count(), here.length}; }
 
     void tick(ServerLevel level) {
         double near = Double.MAX_VALUE;
@@ -53,7 +54,7 @@ final class Town {
         }
     }
 
-    private static WorldNpcEntity place(ServerLevel level, Folk folk, BlockPos at, float yaw) {
+    static WorldNpcEntity place(ServerLevel level, Folk folk, BlockPos at, float yaw) {
         WorldNpcEntity e = folk == null ? null : folk.type().create(level);
         if (e == null) return null;
         e.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yaw, 0);

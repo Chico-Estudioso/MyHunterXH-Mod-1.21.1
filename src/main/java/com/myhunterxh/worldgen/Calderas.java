@@ -87,6 +87,12 @@ public final class Calderas {
 
         public BlockPos at(int x, int y, int z) { return new BlockPos(x, y, z).rotate(turn).offset(center); }
 
+        /** ¿Es el valle o su túnel, contando los sótanos? */
+        public boolean isInside(BlockPos pos) {
+            double far = from(pos.getX(), pos.getZ());
+            return far <= CalderaShape.REACH && pos.getY() >= center.getY() - CalderaShape.DEEP && (far <= CalderaShape.VALLEY + 2 || isInTunnel(pos));
+        }
+
         private boolean isInTunnel(BlockPos pos) {
             Rotation back = switch (turn) {
                 case CLOCKWISE_90 -> Rotation.COUNTERCLOCKWISE_90;
@@ -194,17 +200,6 @@ public final class Calderas {
         FutureTask<List<Spot>> task = WORLDS.get(region.getLevel().getChunkSource().randomState());
         if (task == null || task.state() != Future.State.SUCCESS) return false;
         for (Spot s : task.resultNow()) if (s.kind.site() != null && s.from(pos.getX(), pos.getZ()) <= reach && pos.getY() > s.center.getY() - CalderaShape.DEEP / 2) return true;
-        return false;
-    }
-
-    /** ¿Es el valle de una con gente? Ahí no salen monstruos ni matones, tampoco en los sótanos ni en el túnel. */
-    public static boolean isHomely(ServerLevel level, BlockPos pos) {
-        if (!isNear(pos, CalderaShape.REACH)) return false;
-        for (Kind kind : Kind.values()) {
-            Spot s = kind.site() == null ? null : known(level, kind);
-            if (s == null || s.from(pos.getX(), pos.getZ()) > CalderaShape.REACH || pos.getY() < s.center.getY() - CalderaShape.DEEP) continue;
-if (s.from(pos.getX(), pos.getZ()) <= CalderaShape.VALLEY + 2 || s.isInTunnel(pos)) return standing(level, s) != null;
-        }
         return false;
     }
 

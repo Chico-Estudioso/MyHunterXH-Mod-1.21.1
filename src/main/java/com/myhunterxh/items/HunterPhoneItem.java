@@ -45,7 +45,7 @@ public class HunterPhoneItem extends Item {
             PacketDistributor.sendToPlayer(sp, new SpeechLogPacket(cap.speech().save()));
             PacketDistributor.sendToPlayer(sp, new OpenHunterPhonePacket(
                     PhoneContacts.unlockedCsv(cap), contacts, bestiary,
-                    com.myhunterxh.story.StoryGuide.encode(cap)));
+                    com.myhunterxh.story.StoryGuide.encode(cap), com.myhunterxh.caldera.Towns.isTold(sp)));
         }
         return InteractionResultHolder.success(player.getItemInHand(hand));
     }

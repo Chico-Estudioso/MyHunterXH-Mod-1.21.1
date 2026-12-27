@@ -22,11 +22,11 @@ public final class PressLog extends SavedData {
 
     private final Map<UUID, Today> all = new HashMap<>();
 
-    static PressLog of(MinecraftServer server) {
+    public static PressLog of(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(PressLog::new, PressLog::load), FILE);
     }
 
-    static PressLog load(CompoundTag tag, HolderLookup.Provider registries) {
+    public static PressLog load(CompoundTag tag, HolderLookup.Provider registries) {
         PressLog log = new PressLog();
         for (String id : tag.getAllKeys()) {
             CompoundTag t = tag.getCompound(id);
@@ -54,13 +54,13 @@ public final class PressLog extends SavedData {
     }
 
     /** Las veces que le quedan hoy. */
-    int left(Player p) {
+    public int left(Player p) {
         Today t = today(p);
         return Math.max(0, NenConfig.COMMON.pressDaily.get() + t.stoked - t.used);
     }
 
     /** Las veces que todavía se le puede echar carbón hoy. */
-    int extra(Player p) { return Math.max(0, NenConfig.COMMON.pressExtra.get() - today(p).stoked); }
+    public int extra(Player p) { return Math.max(0, NenConfig.COMMON.pressExtra.get() - today(p).stoked); }
 
     void use(Player p) { put(p, 1, 0); }
 

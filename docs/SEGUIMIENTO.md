@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Recién hecho** | El paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
+| **Recién hecho** | [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada, que se libera, y la apagada, que se vuelve a encender |
 | **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2) con la primera bestia de Blockbench |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · acceso a Blockbench · probar T11 y T13–T289 |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · acceso a Blockbench · probar T11 y T13–T296 |
 
 ## Cómo se lee
 
@@ -486,6 +486,11 @@ Fase 6 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 | RA7 | Los seis Hatsus de nacimiento, su pestaña en el carnet y las cinco piezas que los mejoran | 🔀 | #331 |
 | RA8 | Las diez aguas, y la sangre y la carne con nota | 🔀 | #331 |
 | RA9 | Las piezas se ven en el cuerpo, y su pantalla | 🔀 | #331 |
+| CA1 | La Caldera: la montaña, el sendero, la cueva, el túnel y el valle | 🔀 | #332 |
+| CA2 | El pueblo, la fábrica encendida, su gente y sus dos tiendas | 🔀 | #332 |
+| CA3 | La Prensa | 🔀 | #332 |
+| CA4 | La tomada: liberarla, el cofre y el plano de la Prensa para el clan | ⬜ | |
+| CA5 | La apagada: agua, carbón y vapor, minerales y el cuaderno. La máquina que la vigila espera modelo | ⬜ | |
 
 ### En paralelo
 
@@ -802,12 +807,33 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T287 | Aullido | #331 | 🔀 | En medio de un campamento, y con un amigo o alguien del clan al lado |
 | T288 | Mollogones | #331 | 🔀 | ¿Se ven bien los brazos? ¿Trepar va suave? ¿Ayudan sin pelear por ti? |
 | T289 | Las cinco piezas que los mejoran | #331 | 🔀 | Con una D y con una SS. ¿Se nota? |
+| T290 | Encontrar La Caldera | #332 | 🔀 | Partida nueva, y que te hable de ella una periodista. ¿Se entiende a dónde va el GPS? |
+| T291 | Subir la montaña | #332 | 🔀 | Por el sendero, a pie. ¿Se sigue bien? ¿Impresiona lo que se ve desde arriba? |
+| T292 | La cueva y el túnel | #332 | 🔀 | Entrar por el río y abrir la reja desde dentro |
+| T293 | El pueblo | #332 | 🔀 | ¿Está vivo? ¿Da tirones con todo a la vista? |
+| T294 | Hablar con su gente | #332 | 🔀 | También siendo autómata, y después de romper las máquinas del taller |
+| T295 | La Prensa | #332 | 🔀 | `/hxh caldera prensa` y a prensar. ¿Compensa? ¿Cinco al día son pocas? |
+| T296 | Las dos tiendas | #332 | 🔀 | ¿Hay algo que eches en falta en un pueblo así? |
 
 ---
 
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-27 — La Caldera, paso 1 (#332)
+
+- **Hecho:** CA1, CA2 y CA3. La montaña, el pueblo con la fábrica encendida, su gente, dos tiendas, la Prensa y su sitio en el GPS.
+- **Decidido:** las tres están a 1700, 2150 y 2600 bloques del centro del mundo, a un tercio de vuelta una de otra. Ahora solo se genera la primera; las otras dos ya tienen su sitio guardado, para que nadie construya encima.
+- **Decidido:** la reja del túnel se abre con una palanca desde dentro. Forzarla desde fuera llega con la tomada.
+- **Decidido:** lo de «se encarga» es el carbón: dos prensadas más al día a cambio de 16 de carbón cada una.
+- **Decidido:** los componentes de los autómatas son partes de caza, así que se prensan como las demás. El agua y las insignias, no.
+- **Decidido:** de tres piezas de presas distintas sale una de la más floja. Y un trofeo solo se prensa con trofeos.
+- **Decidido:** a su gente no se le puede hacer daño ni invitar al clan. Solo está cuando hay alguien cerca.
+- **Decidido:** nadie allí lleva nombre propio, solo su oficio. Lo que cuentan no pasa de los cuatro hechos que confirmó el autor.
+- **Para tener en cuenta:** solo sale en terreno sin explorar. En una partida ya empezada puede no estar, y el GPS lo dice.
+- **Los números,** en `BALANCE.md` §36.
+- **Sin probar en juego:** T290–T296.
 
 ### 2026-12-27 — Las razas, paso 3 (#331)
 

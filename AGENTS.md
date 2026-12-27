@@ -161,6 +161,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 58. **Hatsus de nacimiento** (`race/birth/`, `docs/DISENO-RAZAS.md`): el de una raza nueva es una clase que hereda de `BirthHatsu` y su línea en `Births.register`, con todo lo que pide cualquier Hatsu y sus textos, `birth.myhunterxh.<id>.price` incluido. No tienen tipo, no se
     copian y **no cuentan como aprendidos**: quien quiera saber cuántos Hatsus sabe alguien pregunta a `Births.learned`, no a `getLearnedHatsu`. Lo que se paga sin aura va en `canPay`, `mark` y `price`, y nunca quita la última vida (`bleed`). La recarga que cambia según cómo se use, en
     `restTicks`. Mirar las líneas `HATSU` de la CI y las fotos `nacimiento-*`. Para probar: `/hxh raza hatsu`.
+59. **La Caldera** (`caldera/`, `docs/DISENO-LA-CALDERA.md`): dónde cae cada una lo dice solo `worldgen/Calderas`, que sale de la semilla y no guarda nada. La montaña es `CalderaShape` y el pueblo, `CalderaPlans`, los dos sin clases de Minecraft; `CalderaTests` la sube a pie. Quien
+    vive allí es una línea en `Folk` y un `npc("papel", …)` en el plano, con lo que dice en `caldera.myhunterxh.<papel>.<n>`: nadie de allí muere ni se guarda con el mundo. **Lo que cuentan no se sale de los cuatro hechos confirmados** del documento, y no llevan nombre propio. La Prensa es
+    `Press`; lo gastado hoy, `PressLog`. **Prensar para vender no puede compensar** (`CalderaTests.nobodyLivesOffThePress`). El terreno ya explorado no tiene Caldera: quien la busque lo pregunta a `Calderas.standing`. Para probar: `/hxh caldera [prensa]`. Mirar la línea `CALDERA` y las fotos `edificio-caldera*` y `prensa*` de la CI.
 
 ## Estado del proyecto (traspaso de sesión)
 

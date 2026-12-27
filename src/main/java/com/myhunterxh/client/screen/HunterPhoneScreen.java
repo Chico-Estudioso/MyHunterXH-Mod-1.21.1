@@ -75,21 +75,27 @@ public class HunterPhoneScreen extends PickScreen {
     private static final List<Place> PLACES = List.of(Place.of("village", Items.BELL), Place.of("home", Items.RED_BED),
             Place.of("post", Items.LECTERN), Place.of("mafia", Items.GOLD_INGOT), Place.of("special", Items.ENDER_EYE), Place.of("grounds", Items.SHIELD));
 
+    /** Solo cuando alguien te ha hablado de ella. */
+    private static final Place CALDERA = Place.of("caldera", Items.BLAST_FURNACE);
+
     /** Lo que pasa cerca va lo primero, mientras dure. */
-    private static List<Place> places() {
+    private List<Place> places() {
         HappeningKind now = ClientHappening.kind();
-        if (now == null) return PLACES;
+        if (now == null && !caldera) return PLACES;
         List<Place> all = new ArrayList<>(PLACES);
+        if (caldera) all.add(CALDERA);
+        if (now == null) return all;
         all.addFirst(new Place("happening", now.icon(), now.title(), now.desc(), now.color, true));
         return all;
     }
 
-    private static Place place(int i) {
+    private Place place(int i) {
         List<Place> all = places();
         return all.get(Math.min(i, all.size() - 1)); // puede acabarse con la pantalla abierta
     }
 
     private final List<Person> people = new ArrayList<>();
+    private final boolean caldera;
     /** Los jugadores de tu agenda. */
     private final List<String> agenda = new ArrayList<>();
     private final Set<String> known = new HashSet<>();
@@ -99,8 +105,9 @@ public class HunterPhoneScreen extends PickScreen {
     private final ColiseumPanel coliseum = new ColiseumPanel(this);
     private Tab tab = Tab.CONTACTS;
 
-    public HunterPhoneScreen(String unlockedCsv, String playerCsv, String bestiaryCsv, String story) {
+    public HunterPhoneScreen(String unlockedCsv, String playerCsv, String bestiaryCsv, String story, boolean caldera) {
         super(Component.translatable("item.myhunterxh.hunter_phone"));
+        this.caldera = caldera;
         this.story = StoryGuide.decode(story);
         List<String> unlocked = split(unlockedCsv);
         INenCapability cap = ClientNenData.localPlayer();
