@@ -189,6 +189,8 @@ public final class NenConfig {
     public final ModConfigSpec.BooleanValue clashPlayers;
     // Un mundo que se mueve
     public final ModConfigSpec.BooleanValue squadOn, groundOn;
+    // --- La Caldera ---
+    public final ModConfigSpec.IntValue calderaSee, pressEach, pressDaily, pressCoal, pressExtra;
     public final ModConfigSpec.IntValue groundSee, groundLeash, groundFriend, groundFoe, groundGrace, groundAnger, groundFame;
     public final ModConfigSpec.DoubleValue groundToll, groundGift, groundBeastLevel, groundBeastPart;
     public final ModConfigSpec.IntValue squadCell, squadDays, squadSee, squadSlope, squadSight, squadSightZetsu, squadLeash, squadShout, squadClose, squadRanged, squadStay, auraGroupSee, auraGroupLeast;
@@ -1007,6 +1009,14 @@ public final class NenConfig {
         groundGift = b.comment("Lo que te dan si eres de los suyos, en partes del botin de un destacamento").defineInRange("gift", 0.5, 0.0, 100.0);
         groundBeastLevel = b.comment("Bosque de bestias: nivel de las corrientes, en partes del tuyo").defineInRange("beast_level", 0.6, 0.0, 10.0);
         groundBeastPart = b.comment("Bosque de bestias: vida y golpe de las corrientes, en partes de los de una presa enorme").defineInRange("beast_part", 0.35, 0.01, 10.0);
+        b.pop();
+
+        b.comment("La Caldera: el pueblo de la montana y su Prensa").push("caldera");
+        calderaSee = b.comment("Bloques desde el centro a los que hay que acercarse para que aparezca su gente").defineInRange("appear_blocks", 110, 60, 200);
+        pressEach = b.comment("La Prensa: cuantas piezas iguales pide para dar una mejor").defineInRange("press_pieces", 3, 2, 64);
+        pressDaily = b.comment("La Prensa: veces al dia por persona").defineInRange("press_daily", 5, 0, 1000);
+        pressCoal = b.comment("La Prensa: carbon que cuesta cada vez de mas").defineInRange("press_coal", 16, 1, 64);
+        pressExtra = b.comment("La Prensa: cuantas veces de mas se le pueden sacar al dia echandole carbon").defineInRange("press_extra", 2, 0, 1000);
         b.pop();
 
         b.comment("Un mundo que se mueve: sucesos cerca de ti, lo que se dice de ti y la gente que huye de las peleas").push("happenings");

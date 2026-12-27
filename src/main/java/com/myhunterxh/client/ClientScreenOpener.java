@@ -183,6 +183,12 @@ public final class ClientScreenOpener {
     /** Quien guarda un sitio grande. */
     public static void openGround(com.myhunterxh.network.OpenGroundPacket said) { Minecraft.getInstance().setScreen(new com.myhunterxh.client.screen.GroundScreen(said)); }
 
+    /** La Prensa de La Caldera: si ya la tiene delante, la pone al día. */
+    public static void openPress(com.myhunterxh.network.OpenPressPacket said) {
+        if (Minecraft.getInstance().screen instanceof com.myhunterxh.client.screen.PressScreen open) open.update(said);
+        else if (!said.worked()) Minecraft.getInstance().setScreen(new com.myhunterxh.client.screen.PressScreen(said));
+    }
+
     /** La mesa de su raza. */
     public static void openRaceTable() {
         Minecraft.getInstance().setScreen(new com.myhunterxh.client.screen.PieceScreen(null, true));

@@ -11,6 +11,7 @@
     "MealMixin",
     "RegenerationMixin",
     "StuckMixin",
+    "TidyValleyMixin",
     "UnseenHitMixin",
     "UnseenParticlesMixin"
   ],

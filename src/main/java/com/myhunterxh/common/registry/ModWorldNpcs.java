@@ -88,6 +88,16 @@ public final class ModWorldNpcs {
     public static final Supplier<EntityType<WorldNpcEntity>> ESTUDIANTE_MEDICINA =
             register("estudiante_medicina", MobCategory.CREATURE, false, false, 20.0, 1.0, 0.4);
 
+    // La gente de La Caldera (docs/DISENO-LA-CALDERA.md): solo salen en su pueblo. Qué hace cada uno lo dice caldera/Folk.
+    public static final Supplier<EntityType<WorldNpcEntity>> CALDERA_OBRERO =
+            register("caldera_obrero", MobCategory.CREATURE, false, false, 20.0, 1.0, 0.4);
+    public static final Supplier<EntityType<WorldNpcEntity>> CALDERA_VECINA =
+            register("caldera_vecina", MobCategory.CREATURE, false, false, 20.0, 1.0, 0.4);
+    public static final Supplier<EntityType<WorldNpcEntity>> CALDERA_REMENDADA =
+            register("caldera_remendada", MobCategory.CREATURE, false, false, 20.0, 1.0, 0.4);
+    public static final Supplier<EntityType<WorldNpcEntity>> CALDERA_AUTOMATA =
+            register("caldera_automata", MobCategory.CREATURE, false, false, 20.0, 1.0, 0.4);
+
     // Mafiosos (hostiles, sin Nen)
     public static final Supplier<EntityType<WorldNpcEntity>> MATON =
             register("maton_callejero", MobCategory.MONSTER, true, false, 24.0, 3.0, 0.27);

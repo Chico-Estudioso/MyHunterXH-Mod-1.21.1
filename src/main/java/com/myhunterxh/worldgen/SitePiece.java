@@ -147,8 +147,8 @@ public class SitePiece extends StructurePiece implements PieceBeardifierModifier
             level.setBlock(here, IslandSitePiece.state("chest[facing=" + c.facing() + "]").rotate(turn), Block.UPDATE_CLIENTS);
             if (level.getBlockEntity(here) instanceof ChestBlockEntity chest) fill(chest, c.loot(), random);
         }
-        // Donde hay guarnición, el plano solo dice dónde va cada uno: quién es se decide al acercarse alguien.
-        if (!site.isManned()) for (SiteDrawing.Person p : plan.people) {
+        // Donde hay guarnición o un pueblo, el plano solo dice dónde va cada uno: quién es se decide al acercarse alguien.
+        if (!site.isManned() && !site.isTown()) for (SiteDrawing.Person p : plan.people) {
             BlockPos here = at(p.x(), p.y(), p.z());
             if (!box.isInside(here)) continue;
             String[] any = p.who().split("\\|");

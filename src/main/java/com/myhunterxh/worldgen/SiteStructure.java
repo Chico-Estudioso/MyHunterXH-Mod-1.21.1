@@ -48,7 +48,7 @@ public class SiteStructure extends Structure {
 
     private static DataResult<Site> read(String id) {
         Site site = Site.byId(id);
-        return site != null && !site.isPart() ? DataResult.success(site) : DataResult.error(() -> "No hay ningún edificio que se llame " + id);
+        return site != null && !site.isPart() && !site.isTown() ? DataResult.success(site) : DataResult.error(() -> "No hay ningún edificio que se llame " + id);
     }
 
     @Override
@@ -178,7 +178,7 @@ public class SiteStructure extends Structure {
     }
 
     private boolean allowed(GenerationContext context, int x, int y, int z) {
-        if (site.id.startsWith("porpora") && !IslandShape.isWild(x, z)) return false;
+        if (site.id.startsWith("porpora") ? !IslandShape.isWild(x, z) : Calderas.isTaken(context, x, z)) return false;
         return context.validBiome().test(context.biomeSource().getNoiseBiome(
                 QuartPos.fromBlock(x), QuartPos.fromBlock(y), QuartPos.fromBlock(z), context.randomState().sampler()));
     }
