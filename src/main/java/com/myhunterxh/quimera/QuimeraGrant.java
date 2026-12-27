@@ -2,6 +2,7 @@ package com.myhunterxh.quimera;
 
 import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.race.birth.Births;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -23,7 +24,7 @@ public final class QuimeraGrant {
     public static boolean check(ServerPlayer player, INenCapability cap) {
         if (!cap.isNenUnlocked() || cap.isHatsuTreeUnlocked()) return false;
         // Compatibilidad: quien ya progresó (aprendió Hatsus o abrió paraguas) se desbloquea igual.
-        boolean grandfathered = !cap.getLearnedHatsu().isEmpty() || !cap.getUnlockedUmbrellas().isEmpty();
+        boolean grandfathered = Births.learned(cap) > 0 || !cap.getUnlockedUmbrellas().isEmpty();
         if (!grandfathered && cap.getHunterLevel() < HATSU_TREE_MIN_LEVEL) return false;
 
         cap.setHatsuTreeUnlocked(true);

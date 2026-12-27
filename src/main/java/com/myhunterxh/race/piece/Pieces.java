@@ -127,7 +127,7 @@ public final class Pieces {
     /** Se hace una y se la pone. Devuelve por qué no, o null. */
     public static @Nullable Component make(ServerPlayer p, @Nullable Piece piece, Grade grade) {
         RaceState state = NenCapabilityProvider.get(p).race();
-        if (piece == null || !state.is(piece.race) || piece.waits() || !canMake(p, piece, grade)) return null; // la pantalla no deja pedirlo
+        if (piece == null || !state.is(piece.race) || !canMake(p, piece, grade)) return null; // la pantalla no deja pedirlo
         if (!isNearTable(p, piece.race)) return tr("no.table", ModBlocks.RACE_TABLES.get(piece.race).get().getName());
         Component no = refusal(p, state, piece.slot, piece);
         if (no != null) return no;

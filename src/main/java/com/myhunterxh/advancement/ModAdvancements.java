@@ -31,7 +31,7 @@ public final class ModAdvancements {
         if (cap.isExamCompleted() || cap.isNenUnlocked()) grant(player, "exam");
         if (cap.isNenUnlocked() && cap.getNenType() != NenType.UNKNOWN) grant(player, "reveal_type");
 
-        int hatsu = cap.getLearnedHatsu().size();
+        int hatsu = com.myhunterxh.race.birth.Births.learned(cap);
         if (hatsu >= 1) grant(player, "first_hatsu");
         if (hatsu >= 3) grant(player, "hatsu_repertoire");
 

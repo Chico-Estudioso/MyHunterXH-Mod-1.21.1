@@ -27,7 +27,7 @@ public final class Blood {
     }
 
     /** ¿Se le puede sacar? A nadie de la historia, ni a un jugador, ni a un eco. */
-    static boolean canDraw(LivingEntity who) { return !(who instanceof Player) && !StoryEncounters.belongsToStory(who) && !Echoes.isEcho(who); }
+    public static boolean canDraw(LivingEntity who) { return !(who instanceof Player) && !StoryEncounters.belongsToStory(who) && !Echoes.isEcho(who); }
 
     /** La nota de lo que se saca de ese. */
     public static Grade gradeOf(LivingEntity who) {

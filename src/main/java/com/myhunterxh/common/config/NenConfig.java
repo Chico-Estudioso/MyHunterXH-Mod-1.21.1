@@ -691,6 +691,12 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue[] racePieceWorst, racePieceBest;
     public final ModConfigSpec.IntValue racePieceCost, racePieceIron, racePieceCalm, racePieceMoonRest, raceWaterFar;
     public final ModConfigSpec.DoubleValue racePieceLow, racePieceHurt;
+    // --- Hatsus de nacimiento ---
+    public final ModConfigSpec.IntValue birthLevel, birthVials, birthRayRest, birthRayTop, birthRayDry, birthBloodRest, birthCableRest, birthTideRest, birthHowlRest, birthHowlBind,
+            birthHowlSpeed, birthLimbsRest, birthLimbsSeconds, birthLimbsFood, birthLimbsEvery, birthLimbsParry;
+    public final ModConfigSpec.DoubleValue birthLastLife, birthRayLife, birthRayDamage, birthRayMore, birthRayRange, birthRayRestMore, birthBloodLife, birthBloodPull, birthBloodRange,
+            birthBloodSip, birthLanceDamage, birthWhipDamage, birthWhipRange, birthCableAura, birthCableDamage, birthCableRange, birthCableSpeed, birthTideAura, birthTideWet,
+            birthTideDamage, birthTideRange, birthTidePush, birthHowlAura, birthHowlRange, birthLimbsDamage, birthLimbsRange;
     public final ModConfigSpec.DoubleValue clanHealthBonus;
     public final ModConfigSpec.DoubleValue clanSpeedBonus;
     public final ModConfigSpec.DoubleValue clanAttackBonus;
@@ -1061,6 +1067,50 @@ public final class NenConfig {
             racePieceWorst[c.ordinal()] = b.defineInRange(c.id() + "_d", c.worst, 0.0, 1000.0);
             racePieceBest[c.ordinal()] = b.defineInRange(c.id() + "_ss", c.best, 0.0, 1000.0);
         }
+        b.pop();
+        b.comment("El Hatsu con el que nace cada raza. Se despierta solo, y renacer no lo quita").push("birth");
+        birthLevel = b.comment("Nivel de Cazador al que se despierta").defineInRange("level", 20, 1, 1000);
+        birthLastLife = b.comment("Vida que nunca se puede pagar: los que se pagan con vida se cortan aqui (2 = un corazon)").defineInRange("last_life", 2.0, 0.0, 1000.0);
+        birthRayLife = b.comment("Rayo vital: parte de la vida que cuesta cada golpe").defineInRange("ray_life", 0.025, 0.0, 1.0);
+        birthRayDamage = b.comment("Rayo vital: dano de cada golpe al empezar").defineInRange("ray_damage", 2.2, 0.0, 1000.0);
+        birthRayMore = b.comment("Rayo vital: lo que pega de mas cada golpe por cada segundo que lleva tocando a alguien (0.2 = un 20% mas)").defineInRange("ray_more", 0.2, 0.0, 10.0);
+        birthRayTop = b.comment("Rayo vital: golpes por segundo como mucho. Empieza en uno y suma otro cada segundo").defineInRange("ray_top", 6, 1, 20);
+        birthRayRange = b.comment("Rayo vital: bloques a los que llega").defineInRange("ray_range", 16.0, 0.0, 64.0);
+        birthRayRest = b.comment("Rayo vital: segundos de recarga").defineInRange("ray_rest_seconds", 5, 0, 3600);
+        birthRayRestMore = b.comment("Rayo vital: segundos de recarga de mas por cada segundo que haya tocado a alguien").defineInRange("ray_rest_more", 2.5, 0.0, 60.0);
+        birthRayDry = b.comment("Rayo vital: segundos que siguen sin poder curarse al soltarlo").defineInRange("ray_dry_seconds", 3, 0, 600);
+        birthVials = b.comment("Control de sangre: viales que caben en la reserva").defineInRange("blood_vials", 3, 0, 64);
+        birthBloodLife = b.comment("Control de sangre: parte de la vida que cuesta con la reserva vacia").defineInRange("blood_life", 0.08, 0.0, 1.0);
+        birthBloodRange = b.comment("Control de sangre: bloques a los que saca la sangre de los heridos").defineInRange("blood_range", 8.0, 0.0, 64.0);
+        birthBloodPull = b.comment("Control de sangre: dano a cada herido al sacarsela").defineInRange("blood_pull", 5.0, 0.0, 1000.0);
+        birthBloodSip = b.comment("Control de sangre: parte de la vida que cura cada herido. Cuentan tres como mucho").defineInRange("blood_sip", 0.02, 0.0, 1.0);
+        birthLanceDamage = b.comment("Control de sangre: dano de la lanza").defineInRange("lance_damage", 14.0, 0.0, 1000.0);
+        birthWhipDamage = b.comment("Control de sangre: dano del latigo a cada uno").defineInRange("whip_damage", 8.0, 0.0, 1000.0);
+        birthWhipRange = b.comment("Control de sangre: bloques a los que llega el latigo").defineInRange("whip_range", 6.0, 0.0, 64.0);
+        birthBloodRest = b.comment("Control de sangre: segundos de recarga").defineInRange("blood_rest_seconds", 12, 0, 3600);
+        birthCableAura = b.comment("Brazo de cable: aura que cuesta").defineInRange("cable_aura", 18.0, 0.0, 10000.0);
+        birthCableDamage = b.comment("Brazo de cable: dano a quien engancha").defineInRange("cable_damage", 3.0, 0.0, 1000.0);
+        birthCableRange = b.comment("Brazo de cable: bloques a los que llega").defineInRange("cable_range", 16.0, 0.0, 64.0);
+        birthCableSpeed = b.comment("Brazo de cable: bloques por tick a los que tira").defineInRange("cable_speed", 1.2, 0.0, 4.0);
+        birthCableRest = b.comment("Brazo de cable: segundos de recarga").defineInRange("cable_rest_seconds", 5, 0, 3600);
+        birthTideAura = b.comment("Marea: aura que cuesta").defineInRange("tide_aura", 26.0, 0.0, 10000.0);
+        birthTideWet = b.comment("Marea: parte del aura que cuesta recien salido del agua o bajo la lluvia").defineInRange("tide_wet", 0.5, 0.0, 1.0);
+        birthTideDamage = b.comment("Marea: dano a cada uno").defineInRange("tide_damage", 7.0, 0.0, 1000.0);
+        birthTideRange = b.comment("Marea: bloques que avanza la ola").defineInRange("tide_range", 9.0, 0.0, 64.0);
+        birthTidePush = b.comment("Marea: fuerza con la que empuja").defineInRange("tide_push", 1.4, 0.0, 10.0);
+        birthTideRest = b.comment("Marea: segundos de recarga").defineInRange("tide_rest_seconds", 10, 0, 3600);
+        birthHowlAura = b.comment("Aullido: aura que cuesta").defineInRange("howl_aura", 28.0, 0.0, 10000.0);
+        birthHowlRange = b.comment("Aullido: bloques a los que clava a los enemigos. A los suyos les llega vez y media mas lejos").defineInRange("howl_range", 10.0, 0.0, 64.0);
+        birthHowlBind = b.comment("Aullido: ticks que se quedan clavados. A un jefe, la parte que diga hatsu.boss_control").defineInRange("howl_bind_ticks", 50, 0, 1200);
+        birthHowlSpeed = b.comment("Aullido: segundos que corren mas el y los suyos").defineInRange("howl_speed_seconds", 8, 0, 600);
+        birthHowlRest = b.comment("Aullido: segundos de recarga").defineInRange("howl_rest_seconds", 18, 0, 3600);
+        birthLimbsSeconds = b.comment("Mollogones: segundos que estan fuera").defineInRange("limbs_seconds", 12, 1, 600);
+        birthLimbsFood = b.comment("Mollogones: puntos de comida que cuestan (2 = un muslo)").defineInRange("limbs_food", 5, 0, 20);
+        birthLimbsDamage = b.comment("Mollogones: dano de cada golpe").defineInRange("limbs_damage", 2.0, 0.0, 1000.0);
+        birthLimbsRange = b.comment("Mollogones: bloques a los que llegan").defineInRange("limbs_range", 4.5, 0.0, 64.0);
+        birthLimbsEvery = b.comment("Mollogones: ticks entre un golpe y otro").defineInRange("limbs_every", 16, 1, 1200);
+        birthLimbsParry = b.comment("Mollogones: ticks entre un golpe que paran y otro").defineInRange("limbs_parry_ticks", 80, 1, 12000);
+        birthLimbsRest = b.comment("Mollogones: segundos de recarga, desde que salen").defineInRange("limbs_rest_seconds", 30, 0, 3600);
         b.pop();
         b.pop();
 

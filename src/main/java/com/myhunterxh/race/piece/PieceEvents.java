@@ -1,6 +1,7 @@
 package com.myhunterxh.race.piece;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hunt.Grade;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.race.Race;
@@ -137,7 +138,7 @@ public final class PieceEvents {
 
     @SubscribeEvent
     public static void onStrike(final LivingDamageEvent.Post event) {
-        if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getSource().getDirectEntity() != p) return;
+        if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getSource().getDirectEntity() != p || HatsuTechnique.isCasting()) return;
         double more = worth(p, Change.HAMBRE_PEGAR);
         if (more > 0) p.causeFoodExhaustion((float) (SWING * more));
     }

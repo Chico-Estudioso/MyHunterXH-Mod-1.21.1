@@ -15,5 +15,6 @@ public final class Hatsus {
         com.myhunterxh.hatsu.techniques.AvanzadoHatsu.register();
         com.myhunterxh.hatsu.techniques.MaestroHatsu.register();
         com.myhunterxh.hatsu.techniques.ExtraHatsu.register();
+        com.myhunterxh.race.birth.Births.register();
     }
 }

@@ -9,6 +9,7 @@ import com.myhunterxh.nen.in.InHandler;
 import com.myhunterxh.nen.system.ClanAttributes;
 import com.myhunterxh.nen.technique.ZetsuHandler;
 import com.myhunterxh.network.RaceLookPacket;
+import com.myhunterxh.race.birth.Births;
 import com.myhunterxh.race.piece.Change;
 import com.myhunterxh.race.piece.Pieces;
 import net.minecraft.core.BlockPos;
@@ -62,6 +63,7 @@ public final class Races {
     /** Pasa a ser de esa raza. Solo las personas tienen linaje: cualquier otra se queda sin él. */
     public static void become(ServerPlayer p, Race race, HunterClan clan) {
         INenCapability cap = NenCapabilityProvider.get(p);
+        if (!cap.race().is(race)) Births.forget(p, cap);
         cap.race().setRace(race);
         cap.setHunterClan(race == Race.HUMANA ? clan : HunterClan.NONE);
         ClanAttributes.apply(p, cap.getHunterClan());
@@ -75,6 +77,9 @@ public final class Races {
         see(p, cap);
         share(p, false);
     }
+
+    /** Lo mismo, sin tocarle el cuerpo: ha cambiado algo que se le ve. */
+    public static void share(ServerPlayer p) { share(p, false); }
 
     /** Se lo cuenta a su dueño, con todo lo suyo, y a quien lo ve. */
     static void share(ServerPlayer p, boolean open) {
@@ -201,6 +206,7 @@ public final class Races {
         }
         if (p.tickCount % 20 != 0) return;
         state.stand(p.position());
+        Births.tick(p, cap);
         attributes(p, state);
         if (race == Race.AGUA) soak(p, state);
         if (race == Race.LOBO && isFullMoon(p.level())) unveil(p, cap);

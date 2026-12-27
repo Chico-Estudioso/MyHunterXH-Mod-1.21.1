@@ -30,7 +30,8 @@ public final class Wounds {
             Map.entry("pin_needle", Wound.POINT), Map.entry("needle_curse", Wound.POINT), Map.entry("hypnotic_needle", Wound.POINT),
             Map.entry("blood_lance", Wound.POINT), Map.entry("nen_chain", Wound.POINT), Map.entry("judgment_chain", Wound.POINT),
             Map.entry("flame_field", Wound.FIRE), Map.entry("rose_bomb", Wound.FIRE), Map.entry("chain_lightning", Wound.FIRE),
-            Map.entry("lightning_palm", Wound.FIRE), Map.entry("electric_dash", Wound.FIRE));
+            Map.entry("lightning_palm", Wound.FIRE), Map.entry("electric_dash", Wound.FIRE),
+            Map.entry("control_sangre", Wound.POINT), Map.entry("brazo_cable", Wound.BLUNT), Map.entry("marea", Wound.BLUNT), Map.entry("mollogones", Wound.BLADE));
 
     private Wounds() {}
 

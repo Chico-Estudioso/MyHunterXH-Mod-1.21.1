@@ -97,7 +97,7 @@ public final class Innate {
     public static float costMult(LivingEntity who, INenCapability cap, HatsuTechnique tech) {
         if (works(who, cap, InnateAbility.ELEMENTO)) return (float) Math.max(0.0, 1.0 - value(cap, 0) / 100.0);
         // Con los ojos encendidos, ningún tipo es ajeno: se descuenta lo que el hexágono hubiera subido.
-        if (works(who, cap, InnateAbility.OJOS) && ScarletEyes.isLit(cap)) {
+        if (tech.hasType() && works(who, cap, InnateAbility.OJOS) && ScarletEyes.isLit(cap)) {
             return 1.0F / (cap.getNenType().costMultiplier(tech.type()) * Preps.costMult(cap, tech.type()));
         }
         return 1.0F;
@@ -105,7 +105,7 @@ public final class Innate {
 
     /** Multiplicador fijo del daño de esa técnica: lo que afilan los ojos encendidos a las de otro tipo. */
     public static float damageMult(LivingEntity who, INenCapability cap, HatsuTechnique tech) {
-        return works(who, cap, InnateAbility.OJOS) && ScarletEyes.isLit(cap) && tech.type() != cap.getNenType()
+        return works(who, cap, InnateAbility.OJOS) && ScarletEyes.isLit(cap) && tech.hasType() && tech.type() != cap.getNenType()
                 ? 1.0F + (float) value(cap, 1) / 100.0F : 1.0F;
     }
 
@@ -255,7 +255,7 @@ public final class Innate {
 
     /** Las que se mantienen no caben en un solo uso, y copiar una copia no tiene sentido. */
     private static boolean canDevour(HatsuTechnique tech) {
-        return tech.castMode() != HatsuCastMode.CHANNELED && !"nen_copy".equals(tech.id());
+        return tech.castMode() != HatsuCastMode.CHANNELED && tech.isCopyable();
     }
 
     private static boolean castDevoured(ServerPlayer p, INenCapability cap) {

@@ -114,9 +114,6 @@ public enum Piece {
     private static Need spring(Water water) { return new Need.Spring(water); }
     private static Need meat(Flesh kind) { return new Need.Meat(kind); }
 
-    /** Mejora algo que su raza todavía no tiene. */
-    public boolean waits() { return !good.isReady(); }
-
     public Component label() { return Component.translatable("piece.myhunterxh." + id); }
 
     /** Las diez de una raza, de la cabeza al corazón. */

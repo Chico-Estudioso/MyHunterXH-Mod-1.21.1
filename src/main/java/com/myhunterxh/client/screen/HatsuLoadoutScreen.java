@@ -13,6 +13,7 @@ import com.myhunterxh.hatsu.element.Elements;
 import com.myhunterxh.hatsu.custom.HatsuLookup;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.network.SetLoadoutPacket;
+import com.myhunterxh.race.birth.BirthHatsu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -200,7 +201,9 @@ public class HatsuLoadoutScreen extends PickScreen {
         int at = x + 62 + this.font.width(mode);
         for (Element e : Elements.of(t, cap)) at = g.drawString(this.font, Component.literal("● ").append(e.title()), at, y + 24, 0xFF000000 | e.color, false) + 5;
         if (cap != null) {
-            Component cost = Component.translatable("screen.myhunterxh.hatsu_loadout.cost", Math.round(t.usualCost(cap)), t.cooldownTicks() / 20);
+            int rest = Math.round(t.restTicks(cap) / 20.0F);
+            Component cost = t instanceof BirthHatsu birth ? Component.translatable("screen.myhunterxh.hatsu_loadout.cost_birth", birth.price(cap), rest)
+                    : Component.translatable("screen.myhunterxh.hatsu_loadout.cost", Math.round(t.usualCost(cap)), rest);
             NenUI.fitText(g, this.font, cost, x + 56, y + 36, w - 56, GOLD);
         }
         boolean asleep = cap != null && Vow.sleeps(cap, t);

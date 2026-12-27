@@ -41,6 +41,12 @@ public final class RaceState {
     /** Lo que un autómata se ha quitado y guarda: de cada pieza, la mejor que ha tenido. */
     private final Map<Piece, Worn> spare = new EnumMap<>(Piece.class);
     private final SimpleContainer hold = new SimpleContainer(HOLD);
+    /** Ya se le ha despertado el Hatsu de nacimiento. */
+    private boolean awake;
+    /** Viales llenos en la reserva de un vampiro. */
+    private int blood;
+    /** Hasta cuándo tiene los mollogones fuera. */
+    private long limbs;
     private boolean dirty;
 
     // Lo de ahora mismo. No se guarda.
@@ -51,6 +57,12 @@ public final class RaceState {
     /** Con la pieza de la luna: segundos que lleva escondido, y cuándo podrá volver a hacerlo. */
     private int moonlit;
     private long moonAt = Long.MIN_VALUE / 2;
+    /** Ticks que lleva tocando a alguien con el Rayo vital, y hasta cuándo no lo cura nada. */
+    private int heat;
+    private long drained;
+    /** El mollogón que sale ahora, y cuándo podrán volver a parar un golpe. */
+    private int limb;
+    private long parryAt;
 
     public Race race() { return race; }
     public boolean is(Race which) { return race == which; }
@@ -62,6 +74,9 @@ public final class RaceState {
         wet = 0;
         worn.clear();
         spare.clear();
+        awake = false;
+        blood = 0;
+        rest();
         dirty = true;
     }
 
@@ -130,6 +145,55 @@ public final class RaceState {
     /** La bodega del torso. Lo de dentro no se pierde al morir. */
     public SimpleContainer hold() { return hold; }
 
+    // ── El Hatsu de nacimiento ────────────────────────────────────────────────
+
+    public boolean isAwake() { return awake; }
+
+    /** Se le despierta. Un vampiro empieza con la reserva llena. */
+    public void wake(int vials) {
+        awake = dirty = true;
+        blood = race == Race.VAMPIRO ? vials : 0;
+    }
+
+    public int blood() { return blood; }
+
+    public void setBlood(int vials) {
+        blood = Math.max(0, vials);
+        dirty = true;
+    }
+
+    public int heat() { return heat; }
+    public void setHeat(int ticks) { heat = ticks; }
+
+    /** Hasta ese momento no lo cura nada. */
+    public void dontHeal(long until) { drained = until; }
+
+    public boolean isDrained(long now) { return now < drained; }
+
+    public void growLimbs(long until) {
+        limbs = until;
+        dirty = true;
+    }
+
+    /** Ticks que le quedan fuera, o cero. */
+    public long limbsLeft(long now) { return Math.max(0, limbs - now); }
+
+    public int nextLimb(int of) { return limb = (limb + 1) % of; }
+
+    /** ¿Pueden volver a parar? Si pueden, se apunta. */
+    public boolean parry(long now, int every) {
+        if (now < parryAt) return false;
+        parryAt = now + every;
+        return true;
+    }
+
+    /** Lo que estuviera en marcha se acaba: ha muerto o ha cambiado de cuerpo. */
+    public void rest() {
+        limbs = drained = parryAt = 0;
+        heat = 0;
+        dirty = true;
+    }
+
     // ── Lo de ahora mismo ─────────────────────────────────────────────────────
 
     /** Una vez por segundo: ¿se ha movido desde la última? */
@@ -169,6 +233,7 @@ public final class RaceState {
         CompoundTag tag = new CompoundTag();
         tag.putString("race", race.id);
         tag.put("worn", list(worn));
+        if (limbs > 0) tag.putLong("limbs", limbs);
         return tag;
     }
 
@@ -180,6 +245,8 @@ public final class RaceState {
         for (String s : tasted) list.add(StringTag.valueOf(s));
         tag.put("tasted", list);
         tag.put("spare", list(spare));
+        tag.putBoolean("awake", awake);
+        tag.putInt("blood", blood);
         return tag;
     }
 
@@ -205,6 +272,9 @@ public final class RaceState {
         for (Worn w : read(tag, "worn")) worn.put(w.piece().slot, w);
         spare.clear();
         for (Worn w : read(tag, "spare")) spare.put(w.piece(), w);
+        limbs = tag.getLong("limbs");
+        awake = tag.getBoolean("awake");
+        blood = tag.getInt("blood");
     }
 
     public void load(CompoundTag tag, HolderLookup.Provider registries) {

@@ -4,6 +4,7 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.expedition.ExpeditionEvents;
+import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.items.BloodVialItem;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.RaceLookPacket;
@@ -54,7 +55,8 @@ public final class RaceEvents {
     @SubscribeEvent
     public static void onStruck(final LivingDamageEvent.Post event) {
         if (event.getNewDamage() <= 0 || event.getEntity().level().isClientSide()) return;
-        if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getSource().getDirectEntity() != p || p == event.getEntity()) return;
+        if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getSource().getDirectEntity() != p || p == event.getEntity()
+                || HatsuTechnique.isCasting()) return;
         RaceState state = NenCapabilityProvider.get(p).race();
         if (!state.is(Race.VAMPIRO) || p.getHealth() >= p.getMaxHealth() || Races.isInSun(p)) return;
         if (!state.sip(p.level().getGameTime(), NenConfig.COMMON.raceSipTicks.get())) return;

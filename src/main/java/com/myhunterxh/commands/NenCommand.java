@@ -192,9 +192,10 @@ public final class NenCommand {
                 .then(Commands.literal("tunica")
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> robe(ctx.getSource())))
-                // /hxh raza <cuál>  → pasas a ser de esa raza y se abre su carnet; piezas <nota> → su mesa y con qué hacerse las diez
+                // /hxh raza <cuál>  → pasas a ser de esa raza y se abre su carnet; piezas <nota> → su mesa y con qué hacerse las diez; hatsu → despierta ya el suyo
                 .then(Commands.literal("raza")
                         .requires(s -> s.hasPermission(2))
+                        .then(Commands.literal("hatsu").executes(ctx -> birth(ctx.getSource())))
                         .then(Commands.literal("piezas")
                                 .then(Commands.argument("nota", StringArgumentType.word())
                                         .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
@@ -556,6 +557,23 @@ public final class NenCommand {
         return 1;
     }
 
+    /** Lo despierta sin esperar al nivel y le llena la reserva. */
+    private static int birth(CommandSourceStack source) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            source.sendFailure(Component.translatable("cmd.myhunterxh.players_only"));
+            return 0;
+        }
+        INenCapability cap = NenCapabilityProvider.get(player);
+        cap.race().wake(com.myhunterxh.race.birth.Births.vials(cap.race()));
+        com.myhunterxh.race.birth.Births.tick(player, cap);
+        cap.setHatsuCooldown(com.myhunterxh.race.birth.Births.of(cap.race().race()).id(), 0);
+        com.myhunterxh.race.Races.refresh(player);
+        NenCapabilityProvider.sync(player);
+        source.sendSuccess(() -> Component.translatable(com.myhunterxh.race.birth.Births.of(cap.race().race()).nameKey()), true);
+        return 1;
+    }
+
     /** Su mesa y lo justo para hacerse todas las de su raza con esa nota. */
     private static int pieces(CommandSourceStack source, String which) {
         ServerPlayer player = source.getPlayer();
@@ -569,7 +587,6 @@ public final class NenCommand {
         com.myhunterxh.prestige.Pouch.give(player, new ItemStack(com.myhunterxh.common.registry.ModBlocks.RACE_TABLES.get(race).get()));
         int iron = 0;
         for (com.myhunterxh.race.piece.Piece piece : com.myhunterxh.race.piece.Piece.of(race)) {
-            if (piece.waits()) continue;
             com.myhunterxh.prestige.Pouch.give(player, com.myhunterxh.race.piece.Pieces.sample(piece, grade));
             iron += com.myhunterxh.race.piece.Pieces.iron(piece);
         }
@@ -883,6 +900,7 @@ public final class NenCommand {
         INenCapability cap = NenCapabilityProvider.get(player);
         int n = 0;
         for (HatsuTechnique t : HatsuRegistry.all()) {
+            if (t instanceof com.myhunterxh.race.birth.BirthHatsu) continue; // ese solo lo da la raza
             if (!cap.hasLearnedHatsu(t.id())) n++;
             cap.learnHatsu(t.id());
         }

@@ -18,6 +18,7 @@ import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.phone.GonStory;
 import com.myhunterxh.prestige.Offering;
 import com.myhunterxh.prestige.PrestigeState;
+import com.myhunterxh.race.birth.Births;
 import com.myhunterxh.story.underworld.UnderworldChapter;
 import com.myhunterxh.story.underworld.UnderworldEnding;
 import net.minecraft.network.chat.Component;
@@ -83,7 +84,7 @@ public final class StoryGuide {
                             + cap.getHunterXP() + "/" + needed + " XP.")
                     : first("netero", "Llama a Netero: tiene un trabajo de verdad para ti.");
         }
-        if (cap.getLearnedHatsu().isEmpty()) {
+        if (Births.learned(cap) == 0) {
             Teacher t = Bonds.known(cap, MentorRank.PRINCIPIANTE).findFirst().orElse(null);
             return t == null ? first("hatsu", "Llama a Gon desde el Teléfono: conoce a alguien de tu tipo que puede enseñarte tu primer Hatsu.")
                     : first("maestro", "Llama a " + t.display().getString() + " para que venga. Pasa su prueba y te enseñará tu primer Hatsu.");

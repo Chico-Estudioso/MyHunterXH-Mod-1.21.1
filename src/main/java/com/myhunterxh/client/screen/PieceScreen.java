@@ -106,7 +106,7 @@ public class PieceScreen extends NenScreen {
         frame(g, l, t, W, H, bench ? ModBlocks.RACE_TABLES.get(race).get().getName() : race.card(), back(), mouseX, mouseY);
         g.fill(l, t + HEAD - 5, l + W, t + HEAD - 4, color);
         if (bench) g.drawCenteredString(this.font, tr("bench"), l + W / 2, t + HEAD + 6, DIM);
-        else tabs(g, List.of(RaceScreen.tab(), tab(race)), 1, l + 8, t + HEAD + 2, W - 16, mouseX, mouseY);
+        else tabs(g, RaceScreen.tabs(race), 1, l + 8, t + HEAD + 2, W - 16, mouseX, mouseY);
 
         List<Piece> two = pieces(s);
         Piece over = null;
@@ -164,10 +164,6 @@ public class PieceScreen extends NenScreen {
         cost(g, me, piece, grade, x + 28, y + 15, CARD_W - 34);
         int ty = change(g, "+", piece.good.text(grade), GOOD, x + 7, y + 27);
         change(g, "–", piece.bad.text(grade), BAD, x + 7, ty);
-        if (piece.waits()) {
-            g.drawString(this.font, tr("waits"), x + 7, y + CARD_H - 13, DIM, false);
-            return;
-        }
         for (Grade each : Grade.values()) {
             int lx = letterX(x, each), ly = y + CARD_H - 17;
             boolean chosen = each == grade, hover = hit(mouseX, mouseY, lx, ly, LETTER - 2, 13);
@@ -214,7 +210,6 @@ public class PieceScreen extends NenScreen {
         List<Piece> two = pieces(s);
         for (int i = 0; i < two.size(); i++) {
             Piece piece = two.get(i);
-            if (piece.waits()) continue;
             int x = left() + CARD_X + CARD_W - BUTTON - 5, y = cardY(i) + CARD_H - 18;
             Grade grade = grade(s, piece), on = wornGrade(s, piece);
             Worn spare = s.spare(piece);
@@ -245,9 +240,10 @@ public class PieceScreen extends NenScreen {
             onClose();
             return true;
         }
-        if (!bench && tabAt(2, l + 8, t + HEAD + 2, W - 16, mx, my) == 0) {
+        int at = bench ? -1 : tabAt(3, l + 8, t + HEAD + 2, W - 16, mx, my);
+        if (at >= 0 && at != 1) {
             click();
-            this.minecraft.setScreen(new RaceScreen(parent));
+            this.minecraft.setScreen(RaceScreen.tab(at, parent));
             return true;
         }
         for (Slot each : Slot.values()) {
@@ -261,7 +257,7 @@ public class PieceScreen extends NenScreen {
         List<Piece> two = s == null ? List.of() : pieces(s);
         for (int i = 0; i < two.size(); i++) {
             for (Grade each : Grade.values()) {
-                if (two.get(i).waits() || !hit(mx, my, letterX(l + CARD_X, each), cardY(i) + CARD_H - 17, LETTER - 2, 13)) continue;
+                if (!hit(mx, my, letterX(l + CARD_X, each), cardY(i) + CARD_H - 17, LETTER - 2, 13)) continue;
                 click();
                 looking.put(two.get(i), each);
                 return true;

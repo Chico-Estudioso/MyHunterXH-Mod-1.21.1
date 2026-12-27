@@ -130,18 +130,13 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
             } else {
                 if (hidden) com.myhunterxh.nen.in.InHandler.spent(player, cap, tech);
                 if (techniqueId.equals(cap.getPrimedHatsu())) com.myhunterxh.hatsu.TwoStep.disarm(player, cap);
-                if (tech.cooldownTicks() > 0) {
-                    int cd = Math.max(1, Math.round(tech.cooldownTicks()
-                            * com.myhunterxh.hatsu.HatsuMastery.cooldownMult(mastery)
-                            * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.cooldownMult(cap, techniqueId)));
-                    cap.setHatsuCooldown(techniqueId, cd);
-                }
+                HatsuTechnique.applyCooldown(cap, tech);
             }
             com.myhunterxh.hatsu.HatsuMastery.used(player, cap, tech);
             if (!primed) com.myhunterxh.nen.system.HunterAttributes.onHatsuCast(player, cap, cost);
             com.myhunterxh.nen.innate.Innate.afterCast(player, cap, innate);
             com.myhunterxh.nen.system.NenXp.grantFromHatsu(cap);
-            if (!"nen_copy".equals(techniqueId)) cap.setLastHatsu(techniqueId);
+            HatsuTechnique.remember(cap, tech);
             if (tech instanceof com.myhunterxh.hatsu.custom.CustomHatsuTechnique cht2) {
                 com.myhunterxh.hatsu.custom.CustomHatsuCast.onCast(player, cap, cht2);
             }

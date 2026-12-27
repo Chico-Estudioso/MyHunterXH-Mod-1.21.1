@@ -1,5 +1,6 @@
 package com.myhunterxh.race.piece;
 
+import com.myhunterxh.common.Decimals;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.hunt.Grade;
 import net.minecraft.network.chat.Component;
@@ -102,9 +103,6 @@ public enum Change {
         this.best = best;
     }
 
-    /** Falso para lo que mejora el Hatsu de nacimiento, que aún no ha llegado. */
-    public boolean isReady() { return this != NATAL_LEJOS && this != NATAL_DURA && this != RESERVA; }
-
     public String id() { return name().toLowerCase(Locale.ROOT); }
 
     /** Lo que vale con esa nota. Entre la D y la SS sube a pasos iguales. */
@@ -118,16 +116,11 @@ public enum Change {
         double v = at(grade);
         return Component.translatable("piece.myhunterxh.change." + id(), switch (unit) {
             case PART -> String.valueOf(Math.round(v * 100));
-            case MEND -> decimal(v * 100);
-            case TIMES -> decimal(v);
-            case BLOCKS -> v < 10 ? decimal(v) : String.valueOf(Math.round(v));
+            case MEND -> Decimals.of(v * 100);
+            case TIMES -> Decimals.of(v);
+            case BLOCKS -> Decimals.of(v < 10 ? v : Math.round(v));
             case SECONDS, COUNT, SPEED -> String.valueOf(Math.round(v));
             case ROWS -> String.valueOf(Math.round(v) * 9);
         });
-    }
-
-    private static String decimal(double v) {
-        String s = String.format(Locale.ROOT, "%.1f", v);
-        return s.endsWith(".0") ? s.substring(0, s.length() - 2) : s;
     }
 }

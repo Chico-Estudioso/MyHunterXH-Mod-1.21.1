@@ -36,8 +36,16 @@ public class RaceScreen extends NenScreen {
 
     private static Component tr(String key, Object... args) { return Component.translatable("screen.myhunterxh.race." + key, args); }
 
-    /** Cómo se llama su pestaña. */
-    static Component tab() { return tr("tab"); }
+    /** Las tres pestañas del carnet: el cuerpo, lo que lleva puesto y sus Hatsus. */
+    static List<Component> tabs(Race race) { return List.of(tr("tab"), PieceScreen.tab(race), BirthScreen.tab()); }
+
+    static Screen tab(int i, Screen parent) {
+        return switch (i) {
+            case 1 -> new PieceScreen(parent, false);
+            case 2 -> new BirthScreen(parent);
+            default -> new RaceScreen(parent);
+        };
+    }
 
     private int left() { return (this.width - W) / 2; }
     private int top() { return (this.height - H) / 2; }
@@ -53,7 +61,7 @@ public class RaceScreen extends NenScreen {
         int l = left(), t = top(), y = t + TOP, color = 0xFF000000 | race.color;
         frame(g, l, t, W, H, race.card(), back(), mouseX, mouseY);
         g.fill(l, t + HEAD - 5, l + W, t + HEAD - 4, color);
-        tabs(g, List.of(tab(), PieceScreen.tab(race)), 0, l + 8, t + HEAD + 2, W - 16, mouseX, mouseY);
+        tabs(g, tabs(race), 0, l + 8, t + HEAD + 2, W - 16, mouseX, mouseY);
 
         stage(g, l + 8, y, BODY_W, BODY_H, color);
         NenUI.glow(g, l + 8 + BODY_W / 2, y + BODY_H / 2, 40, race.color, 60, 6);
@@ -153,10 +161,10 @@ public class RaceScreen extends NenScreen {
             onClose();
             return true;
         }
-        INenCapability cap = ClientNenData.localPlayer();
-        if (cap != null && tabAt(2, left() + 8, top() + HEAD + 2, W - 16, mx, my) == 1) {
+        int at = tabAt(3, left() + 8, top() + HEAD + 2, W - 16, mx, my);
+        if (at > 0) {
             click();
-            this.minecraft.setScreen(new PieceScreen(parent, false));
+            this.minecraft.setScreen(tab(at, parent));
             return true;
         }
         return press(mx, my) || super.mouseClicked(mx, my, button);

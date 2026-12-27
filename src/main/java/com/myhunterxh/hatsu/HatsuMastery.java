@@ -26,6 +26,8 @@ public final class HatsuMastery {
     public static final int FAR = 3;
     /** Con esta marca delante, el tiempo que falta para que vuelva a salir gratis va con las recargas. */
     private static final String FREE = "memory_";
+    /** Ticks que salen gratis al mantener algo dominado del todo. */
+    private static final int FREE_HELD = 60;
 
     private HatsuMastery() {}
 
@@ -48,6 +50,9 @@ public final class HatsuMastery {
     /** Lo que multiplica el aura que gasta ahora mismo: nada, si le toca salir gratis. */
     public static float costMult(INenCapability cap, String id) { return isFree(cap, id) ? 0.0F : costMult(level(cap, id)); }
 
+    /** Lo mismo para lo que se mantiene: si le toca salir gratis, solo lo es el principio. */
+    public static float heldMult(INenCapability cap, String id, int elapsed) { return elapsed < FREE_HELD ? costMult(cap, id) : costMult(level(cap, id)); }
+
     /** Dominada del todo, y ha pasado el tiempo desde la última vez que salió gratis. */
     public static boolean isFree(INenCapability cap, String id) {
         return level(cap, id) >= MAX_LEVEL && NenConfig.COMMON.masteryFree.get() > 0 && cap.getHatsuCooldown(FREE + id) <= 0;
@@ -59,7 +64,7 @@ public final class HatsuMastery {
     }
 
     /** Cuánto más lejos llega lo que está lanzando {@code p}. Fuera de un lanzamiento, 1. */
-    static double reach(ServerPlayer p) {
+    public static double reach(ServerPlayer p) {
         String id = HatsuTechnique.casting();
         if (id.isEmpty()) return 1;
         return level(NenCapabilityProvider.get(p), id) >= FAR ? 1 + NenConfig.COMMON.masteryReach.get() : 1;
