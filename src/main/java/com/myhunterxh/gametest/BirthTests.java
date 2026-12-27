@@ -155,8 +155,9 @@ public final class BirthTests {
         if (Births.learned(cap) != 0) helper.fail("Cuenta como si lo hubiera aprendido de alguien");
 
         var registries = helper.getLevel().registryAccess();
-        NenCapability reborn = new NenCapability();
-        reborn.deserializeNBT(registries, Rebirth.reborn(cap.serializeNBT(registries), "", 0.5, registries));
+        NenCapability before = new NenCapability(), reborn = new NenCapability();
+        before.copyFrom(cap);
+        reborn.deserializeNBT(registries, Rebirth.reborn(before.serializeNBT(registries), "", 0.5, registries));
         if (!reborn.race().isAwake()) helper.fail("Al renacer se le duerme");
         cap.copyFrom(reborn);
         Births.tick(p, cap);
