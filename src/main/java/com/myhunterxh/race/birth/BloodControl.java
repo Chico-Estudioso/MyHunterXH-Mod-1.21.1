@@ -11,6 +11,7 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.race.RaceState;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -20,8 +21,8 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Control de sangre, el de los vampiros. En dos toques: el primero se la arranca a los heridos de alrededor, que les duele y a él lo cura un poco;
- * el segundo la lanza, de pie como una lanza contra uno y agachado como un látigo contra todos los de delante. Gasta un vial de la reserva y, si
- * no queda ninguno, su propia vida.
+ * el segundo la lanza, de pie como una lanza contra uno y agachado como un látigo contra todos los de delante. Cuesta aura y un poco de
+ * sangre: un vial de la reserva y, si no queda ninguno, algo de su propia vida.
  */
 final class BloodControl extends BirthHatsu {
 
@@ -36,7 +37,15 @@ final class BloodControl extends BirthHatsu {
     int rest() { return cfg().birthBloodRest.get(); }
 
     @Override
-    Object[] priceArgs(INenCapability cap) { return new Object[] {Decimals.of(cfg().birthBloodLife.get() * 100)}; }
+    public float baseNenCost() { return cfg().birthBloodAura.get().floatValue(); }
+
+    /** Lo que costaría ahora: con la reserva vacía, la sangre la pone él. */
+    @Override
+    public Component price(INenCapability cap) {
+        return cap.race().isAwake() && cap.race().blood() <= 0
+                ? Component.translatable("birth.myhunterxh.control_sangre.price.dry", Math.round(usualCost(cap)), Decimals.of(cfg().birthBloodLife.get() * 100))
+                : super.price(cap);
+    }
 
     @Override
     public String mark(INenCapability cap) { return cap.race().blood() > 0 ? String.valueOf(cap.race().blood()) : "♥"; }
@@ -72,7 +81,7 @@ final class BloodControl extends BirthHatsu {
         if (p.isShiftKeyDown()) {
             double far = cfg().birthWhipRange.get() * farther(cap);
             for (LivingEntity t : NenBeam.inCone(p, far, WHIP_HALF)) t.hurt(p.damageSources().playerAttack(p), scaled(cfg().birthWhipDamage.get().floatValue()));
-            sweep(p, far);
+            sweep(p, cap, far);
             p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0F, 0.6F);
             return true;
         }
@@ -80,32 +89,34 @@ final class BloodControl extends BirthHatsu {
         lance.setColorRgb(BLOOD);
         lance.setShape("lance");
         lance.setTypeless(true); // la sangre no confunde a nadie: eso es de los Manipuladores
-        lance.setTrailAccent(blood());
+        lance.setTrailAccent(aura(cap)); // la sangre va envuelta en su aura
         p.level().playSound(null, p.blockPosition(), SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 1.0F, 0.7F);
         return true;
     }
 
     /** Lo que se ve del látigo: un arco de lado a lado. */
-    private static void sweep(ServerPlayer p, double far) {
+    private static void sweep(ServerPlayer p, INenCapability cap, double far) {
         Vec3 from = p.getEyePosition().add(0, -0.4, 0), look = p.getLookAngle();
         double facing = Math.atan2(look.z, look.x), flat = Math.max(0.2, look.horizontalDistance());
         for (int i = 0; i <= 26; i++) {
             double turn = facing + Math.toRadians(WHIP_HALF) * (i / 13.0 - 1);
             for (int k = 0; k < 3; k++) {
                 double r = far * (0.55 + 0.2 * k);
-                p.serverLevel().sendParticles(blood(), from.x + Math.cos(turn) * r * flat, from.y + look.y * r, from.z + Math.sin(turn) * r * flat, 1, 0.05, 0.05, 0.05, 0);
+                p.serverLevel().sendParticles(k == 2 ? aura(cap) : blood(), from.x + Math.cos(turn) * r * flat, from.y + look.y * r, from.z + Math.sin(turn) * r * flat, 1, 0.05, 0.05, 0.05, 0);
             }
         }
     }
 
     private static ParticleOptions blood() { return Dust.of(BLOOD, 1.3F); }
 
-    /** Entre un toque y otro, la sangre da vueltas a su alrededor. */
+    private static ParticleOptions aura(INenCapability cap) { return Dust.of(cap.auraColor(), 1.0F); }
+
+    /** Entre un toque y otro, la sangre y el aura dan vueltas a su alrededor. */
     @Override
     public void onArmedTick(ServerPlayer p, INenCapability cap, LivingEntity target) {
         for (int i = 0; i < 3; i++) {
             double a = p.tickCount * 0.35 + i * Math.PI * 2 / 3;
-            p.serverLevel().sendParticles(blood(), p.getX() + Math.cos(a) * 0.9, p.getY() + 1.1 + Math.sin(a * 2) * 0.2, p.getZ() + Math.sin(a) * 0.9, 1, 0, 0, 0, 0);
+            p.serverLevel().sendParticles(i == 0 ? aura(cap) : blood(), p.getX() + Math.cos(a) * 0.9, p.getY() + 1.1 + Math.sin(a * 2) * 0.2, p.getZ() + Math.sin(a) * 0.9, 1, 0, 0, 0, 0);
         }
     }
 }

@@ -174,7 +174,7 @@ public final class BirthTests {
 
     // ── Lo que cuestan ────────────────────────────────────────────────────────
 
-    /** Un vial por uso, uno de vuelta por cada vencido y, sin viales, vida; pero nunca la última. */
+    /** Aura y un vial por uso, uno de vuelta por cada vencido y, sin viales, algo de vida; pero nunca la última. */
     @GameTest(template = FLOOR)
     public static void bloodIsSpentAndComesBack(GameTestHelper helper) {
         ServerPlayer p = player(helper, Race.VAMPIRO, LEVEL, sky(1));
@@ -183,7 +183,9 @@ public final class BirthTests {
         Births.tick(p, cap);
         int all = NenConfig.COMMON.birthVials.get();
         if (s.blood() != all) helper.fail("Se despierta con " + s.blood() + " viales y no " + all);
+        float aura = cap.getCurrentAura(), price = own(p).usualCost(cap);
         use(p);
+        if (price <= 0 || Math.abs(aura - cap.getCurrentAura() - price) > 0.01) helper.fail("Gasta " + (aura - cap.getCurrentAura()) + " de aura y no " + price);
         if (s.blood() != all - 1 || !own(p).id().equals(cap.getPrimedHatsu())) helper.fail("El primer toque deja " + s.blood() + " viales");
         HatsuTests.press(p, own(p), false);
         if (s.blood() != all - 1 || cap.getHatsuCooldown(own(p).id()) <= 0) helper.fail("El segundo toque no lanza, o vuelve a cobrar");
@@ -193,13 +195,18 @@ public final class BirthTests {
             if (s.blood() != all) helper.fail("Con " + (i + 1) + " vencidos tiene " + s.blood() + " viales de " + all);
         }
         s.setBlood(0);
+        cap.setCurrentAura(cap.getMaxAura());
         float life = p.getHealth();
+        aura = cap.getCurrentAura();
         use(p);
         float paid = life - p.getHealth();
+        if (cap.getCurrentAura() >= aura) helper.fail("Sin viales no gasta aura");
         if (Math.abs(paid - p.getMaxHealth() * NenConfig.COMMON.birthBloodLife.get()) > 0.01) helper.fail("Sin viales cuesta " + paid + " de vida");
         HatsuTests.press(p, own(p), false);
         p.setHealth(2);
+        aura = cap.getCurrentAura();
         use(p);
+        if (cap.getCurrentAura() != aura) helper.fail("Cobra el aura aunque no salga");
         if (p.getHealth() != 2 || !cap.getPrimedHatsu().isEmpty()) helper.fail("Se puede pagar con la última vida");
         leave(p);
         helper.succeed();

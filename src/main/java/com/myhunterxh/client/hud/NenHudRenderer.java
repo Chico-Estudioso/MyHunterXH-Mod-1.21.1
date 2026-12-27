@@ -140,10 +140,12 @@ public final class NenHudRenderer implements LayeredDraw.Layer {
             // número de ranura y coste, con sombra para leerse encima del dibujo
             g.drawString(font, String.valueOf(i + 1), x + 2, y0 + 1, NenUI.GOLD, true);
             boolean free = com.myhunterxh.hatsu.HatsuMastery.isFree(cap, id);
-            String costText = armed || free ? "0" : birth != null && !birth.mark(cap).isEmpty() ? birth.mark(cap)
-                    : String.valueOf((int) (readsCost ? cost : tech.costFor(type)));
+            String mark = birth == null || armed || free ? "" : birth.mark(cap);
+            boolean both = !mark.isEmpty() && tech.costFor(type) > 0; // aura y algo más: cada cosa en su esquina
+            String costText = armed || free ? "0" : mark.isEmpty() || both ? String.valueOf((int) (readsCost ? cost : tech.costFor(type))) : mark;
             g.drawString(font, costText, x + cw - font.width(costText) - 1,
-                    y0 + chh - 9, armed || paid ? (cheap || free ? 0xFF8CFF9C : 0xFF9CD2FF) : 0xFFFF6060, true);
+                    y0 + chh - 9, armed || (both ? aura >= cost : paid) ? (cheap || free ? 0xFF8CFF9C : 0xFF9CD2FF) : 0xFFFF6060, true);
+            if (both) g.drawString(font, mark, x + cw - font.width(mark) - 1, y0 + 1, birth.canPay(Minecraft.getInstance().player, cap) ? 0xFFFF9C9C : 0xFFFF6060, true);
 
             // dos toques: preparada, marco que late y tiempo restante bajando
             if (armed) {

@@ -694,7 +694,7 @@ public final class NenConfig {
     // --- Hatsus de nacimiento ---
     public final ModConfigSpec.IntValue birthLevel, birthVials, birthRayRest, birthRayTop, birthRayDry, birthBloodRest, birthCableRest, birthTideRest, birthHowlRest, birthHowlBind,
             birthHowlSpeed, birthLimbsRest, birthLimbsSeconds, birthLimbsFood, birthLimbsEvery, birthLimbsParry;
-    public final ModConfigSpec.DoubleValue birthLastLife, birthRayLife, birthRayDamage, birthRayMore, birthRayRange, birthRayRestMore, birthBloodLife, birthBloodPull, birthBloodRange,
+    public final ModConfigSpec.DoubleValue birthLastLife, birthRayLife, birthRayDamage, birthRayMore, birthRayRange, birthRayRestMore, birthBloodAura, birthBloodLife, birthBloodPull, birthBloodRange,
             birthBloodSip, birthLanceDamage, birthWhipDamage, birthWhipRange, birthCableAura, birthCableDamage, birthCableRange, birthCableSpeed, birthTideAura, birthTideWet,
             birthTideDamage, birthTideRange, birthTidePush, birthHowlAura, birthHowlRange, birthLimbsDamage, birthLimbsRange;
     public final ModConfigSpec.DoubleValue clanHealthBonus;
@@ -1080,7 +1080,8 @@ public final class NenConfig {
         birthRayRestMore = b.comment("Rayo vital: segundos de recarga de mas por cada segundo que haya tocado a alguien").defineInRange("ray_rest_more", 2.5, 0.0, 60.0);
         birthRayDry = b.comment("Rayo vital: segundos que siguen sin poder curarse al soltarlo").defineInRange("ray_dry_seconds", 3, 0, 600);
         birthVials = b.comment("Control de sangre: viales que caben en la reserva").defineInRange("blood_vials", 3, 0, 64);
-        birthBloodLife = b.comment("Control de sangre: parte de la vida que cuesta con la reserva vacia").defineInRange("blood_life", 0.08, 0.0, 1.0);
+        birthBloodAura = b.comment("Control de sangre: aura que gasta, aparte de la sangre").defineInRange("blood_aura", 16.0, 0.0, 10000.0);
+        birthBloodLife = b.comment("Control de sangre: parte de la vida que cuesta con la reserva vacia, aparte del aura").defineInRange("blood_life", 0.04, 0.0, 1.0);
         birthBloodRange = b.comment("Control de sangre: bloques a los que saca la sangre de los heridos").defineInRange("blood_range", 8.0, 0.0, 64.0);
         birthBloodPull = b.comment("Control de sangre: dano a cada herido al sacarsela").defineInRange("blood_pull", 5.0, 0.0, 1000.0);
         birthBloodSip = b.comment("Control de sangre: parte de la vida que cura cada herido. Cuentan tres como mucho").defineInRange("blood_sip", 0.02, 0.0, 1.0);

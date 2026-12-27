@@ -30,11 +30,11 @@ public abstract class BirthHatsu extends HatsuTechnique {
     static NenConfig cfg() { return NenConfig.COMMON; }
 
     /** Lo que se paga por usarlo, dicho con palabras. */
-    public final Component price(INenCapability cap) { return Component.translatable("birth.myhunterxh." + id() + ".price", priceArgs(cap)); }
+    public Component price(INenCapability cap) { return Component.translatable("birth.myhunterxh." + id() + ".price", priceArgs(cap)); }
 
     Object[] priceArgs(INenCapability cap) { return new Object[] {Math.round(usualCost(cap))}; }
 
-    /** Lo que se escribe en su ranura en vez del aura, o vacío si gasta aura. */
+    /** Lo que se escribe en su ranura si se paga con algo más que aura: en vez de ella, o en la otra esquina si cuesta las dos cosas. */
     public String mark(INenCapability cap) { return ""; }
 
     /** ¿Tiene ahora con qué pagarlo, aparte del aura? Vale igual en el cliente. */
