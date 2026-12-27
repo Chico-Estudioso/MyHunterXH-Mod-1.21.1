@@ -58,7 +58,7 @@ public final class Calderas {
         LIT("caldera", 1700), TAKEN("caldera_taken", 2150), DARK("caldera_dark", 2600);
 
         public final String id;
-        private final int far;
+        public final int far;
 
         Kind(String id, int far) {
             this.id = id;

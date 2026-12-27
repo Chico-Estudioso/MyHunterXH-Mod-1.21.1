@@ -140,7 +140,7 @@ final class WorkshopEncounter extends UnderworldEncounter {
                 Voices.corredor("Y ya sabemos dónde venden el Ojo de Aura. Ponte algo elegante y llámame."))));
         // Quién hizo las máquinas se averigua allí.
         if (Towns.learn(p)) {
-            end.add(Voices.corredor("Otra cosa. Las cuatro máquinas llevan el mismo sello: una rueda dentada con una llama. Es de La Caldera, un pueblo que está dentro de una montaña."));
+            end.add(Voices.corredor("Otra cosa. Las cuatro máquinas llevan el mismo sello: una rueda dentada con una mano dentro. Es de La Caldera, un pueblo que está dentro de una montaña."));
             end.add(Voices.scene("El GPS de tu Teléfono ya sabe buscar La Caldera."));
         }
         UnderworldStory.complete(p, UnderworldChapter.TALLER, end);
