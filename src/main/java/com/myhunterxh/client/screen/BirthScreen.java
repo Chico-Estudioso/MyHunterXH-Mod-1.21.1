@@ -25,7 +25,7 @@ public class BirthScreen extends NenScreen {
     private static final int W = 420, H = 250;
     private static final int BODY_W = 150, BODY_H = 142;
     private static final int LIST_X = 8 + BODY_W + 10, LIST_W = W - LIST_X - 8;
-    private static final int TOP = HEAD + 22, CARD_H = 134, LATER_H = 25;
+    private static final int TOP = HEAD + 22, CARD_H = 134, LATER_H = 25, EQUIP_W = 54;
 
     private final Screen parent;
 
@@ -68,7 +68,7 @@ public class BirthScreen extends NenScreen {
         stage(g, x + 8, y + 7, 36, 36, color);
         HatsuIcons.draw(g, own, x + 10, y + 9, 32);
         if (!s.isAwake()) g.fill(x + 10, y + 9, x + 42, y + 41, 0xA0100D17);
-        g.drawString(this.font, Component.translatable(own.nameKey()), x + 51, y + 7, s.isAwake() ? GOLD : TEXT, false);
+        NenUI.fitText(g, this.font, Component.translatable(own.nameKey()), x + 51, y + 7, LIST_W - 51 - EQUIP_W - 10, s.isAwake() ? GOLD : TEXT);
         NenUI.fitText(g, this.font, own.price(cap), x + 51, y + 19, LIST_W - 58, color);
         NenUI.fitText(g, this.font, tr("rest", Component.translatable("screen.myhunterxh.hatsu_loadout.mode." + own.castMode().name().toLowerCase(Locale.ROOT)),
                 Math.round(own.restTicks(cap) / 20.0F)), x + 51, y + 31, LIST_W - 58, DIM);
@@ -109,11 +109,8 @@ public class BirthScreen extends NenScreen {
         g.drawString(this.font, tr("vials"), x, y, DIM, false);
         String have = s.blood() + "/" + all;
         g.drawString(this.font, have, x + w - this.font.width(have), y, s.blood() > 0 ? GOOD : BAD, false);
-        ItemStack vial = new ItemStack(ModItems.BLOOD_VIAL.get());
-        for (int i = 0; i < all && i * 15 < w - 14; i++) {
-            item(g, vial, x + i * 15, y + 9, 14);
-            if (i >= s.blood()) g.fill(x + i * 15, y + 9, x + i * 15 + 14, y + 23, 0xC0141019);
-        }
+        ItemStack full = new ItemStack(ModItems.BLOOD_VIAL.get()), empty = new ItemStack(ModItems.CRYSTAL_VIAL.get());
+        for (int i = 0; i < all && i * 15 < w - 14; i++) item(g, i < s.blood() ? full : empty, x + i * 15, y + 9, 14);
         lines(g, tr("vials.text"), x, y + 25, w, 1, DIM);
     }
 
@@ -121,7 +118,7 @@ public class BirthScreen extends NenScreen {
     protected List<Act> acts() {
         INenCapability cap = ClientNenData.localPlayer();
         if (cap == null || !cap.race().isAwake()) return List.of();
-        return List.of(new Act(tr("bar"), left() + LIST_X + LIST_W - 86, top() + TOP + CARD_H - 19, 80, 14, true, () -> this.minecraft.setScreen(new HatsuLoadoutScreen())));
+        return List.of(new Act(tr("bar"), left() + LIST_X + LIST_W - EQUIP_W - 5, top() + TOP + 4, EQUIP_W, 13, true, () -> this.minecraft.setScreen(new HatsuLoadoutScreen())));
     }
 
     @Override

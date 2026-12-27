@@ -2389,6 +2389,7 @@ public final class ClientCheck {
             INenCapability cap = NenCapabilityProvider.get(p);
             had.addAll(cap.getEquippedHatsus());
             cap.setHunterXP(NenProgression.xpForLevel(12));
+            NenProgression.recalculate(cap);
             Races.become(p, Race.LOBO, HunterClan.NONE);
             NenCapabilityProvider.sync(p);
         }));
@@ -2407,20 +2408,19 @@ public final class ClientCheck {
                 Races.become(p, r, HunterClan.NONE);
                 cap.setEquippedHatsus(List.of("", "nen_ball", "", "", "", "", "", ""));
                 NenCapabilityProvider.sync(p);
-                for (int side = -1; side <= 1; side++) {
-                    var foe = EntityType.HUSK.create(p.serverLevel());
-                    foe.moveTo(p.getX() + side * 1.8, p.getY(), p.getZ() + 4 - Math.abs(side) * 0.7, 180, 0);
-                    foe.setNoAi(true);
-                    foe.setPersistenceRequired();
+                // Gente de las familias y no monstruos: el mundo de las fotos está en pacífico.
+                for (int side = -1; side <= 1; side++) npc(p, ModWorldNpcs.MATON.get(), side * 1.8, 4 - Math.abs(side) * 0.7, 180, AbstractNenNpc.Posture.NONE);
+                p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(8)).forEach(foe -> {
                     foe.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
                     foe.setHealth(500); // heridos, para el Control de sangre
-                    p.serverLevel().addFreshEntity(foe);
-                }
+                });
             }); });
             then(45, () -> {
                 INenCapability cap = NenCapabilityProvider.get(mc.player);
                 if (!cap.race().isAwake() || !cap.hasLearnedHatsu(id) || !cap.getEquippedHatsus().contains(id)) error("El cliente no se entera de que se ha despertado " + id);
+                if (mc.level.getEntitiesOfClass(WorldNpcEntity.class, mc.player.getBoundingBox().inflate(8)).size() < 3) error("No hay a quién lanzarle " + id);
                 mc.getToasts().clear();
+                ClientSpeech.clear(); // el aviso de que se ha despertado taparía la foto
                 mc.player.setYRot(0);
                 mc.player.setXRot(6);
                 NenCombatBar.setActive(true);
@@ -2450,9 +2450,14 @@ public final class ClientCheck {
             then(20, () -> {
                 NenCombatBar.setActive(false);
                 inside(mc);
-                server(p -> p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Husk.class, p.getBoundingBox().inflate(24)).forEach(net.minecraft.world.entity.Entity::discard));
+                server(p -> p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(24)).forEach(net.minecraft.world.entity.Entity::discard));
             });
             screen(mc, "nacimiento-" + id, () -> new BirthScreen(null));
+            if (r == Race.VAMPIRO) {
+                then(1, () -> server(p -> NenCapabilityProvider.get(p).race().setBlood(0)));
+                then(5, () -> {});
+                screen(mc, "nacimiento-" + id + "-sin-viales", () -> new BirthScreen(null));
+            }
         }
         screen(mc, "guia-nacimiento", () -> new NenGuideScreen(NenType.ENHANCER).page("mollogones"));
         screen(mc, "equipar-nacimiento", HatsuLoadoutScreen::new);
