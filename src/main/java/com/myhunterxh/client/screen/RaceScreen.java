@@ -19,10 +19,10 @@ import java.util.List;
 /** El carnet de tu raza: tu cuerpo, lo que se te da mejor y peor, y cómo estás ahora mismo de lo que solo tienes tú. */
 public class RaceScreen extends NenScreen {
 
-    private static final int W = 420, H = 232;
+    private static final int W = 420, H = 250;
     private static final int BODY_W = 150, BODY_H = 142;
     private static final int LIST_X = 8 + BODY_W + 10, LIST_W = W - LIST_X - 8;
-    private static final int ROW_H = 38;
+    private static final int ROW_H = 38, TOP = HEAD + 22;
 
     /** De dónde se viene, o null si se ha abierto con el Perfil. */
     private final Screen parent;
@@ -36,6 +36,9 @@ public class RaceScreen extends NenScreen {
 
     private static Component tr(String key, Object... args) { return Component.translatable("screen.myhunterxh.race." + key, args); }
 
+    /** Cómo se llama su pestaña. */
+    static Component tab() { return tr("tab"); }
+
     private int left() { return (this.width - W) / 2; }
     private int top() { return (this.height - H) / 2; }
     private String back() { return parent == null ? closeLabel() : "« " + Component.translatable("gui.back").getString(); }
@@ -47,9 +50,10 @@ public class RaceScreen extends NenScreen {
         LocalPlayer me = this.minecraft.player;
         if (cap == null || me == null) return;
         Race race = cap.race().race();
-        int l = left(), t = top(), y = t + HEAD + 4, color = 0xFF000000 | race.color;
+        int l = left(), t = top(), y = t + TOP, color = 0xFF000000 | race.color;
         frame(g, l, t, W, H, race.card(), back(), mouseX, mouseY);
         g.fill(l, t + HEAD - 5, l + W, t + HEAD - 4, color);
+        tabs(g, List.of(tab(), PieceScreen.tab(race)), 0, l + 8, t + HEAD + 2, W - 16, mouseX, mouseY);
 
         stage(g, l + 8, y, BODY_W, BODY_H, color);
         NenUI.glow(g, l + 8 + BODY_W / 2, y + BODY_H / 2, 40, race.color, 60, 6);
@@ -137,7 +141,7 @@ public class RaceScreen extends NenScreen {
     @Override
     protected List<Act> acts() {
         INenCapability cap = ClientNenData.localPlayer();
-        if (cap == null || cap.race().is(Race.HUMANA)) return List.of(); // no hay nada que esconder
+        if (cap == null || cap.race().is(Race.HUMANA) && cap.race().worn().isEmpty()) return List.of(); // no hay nada que esconder
         int w = 110;
         return List.of(new Act(tr("wardrobe"), left() + W - w - 8, top() + H - 24, w, 16, true,
                 () -> this.minecraft.setScreen(new RobeScreen().wardrobe())));
@@ -147,6 +151,12 @@ public class RaceScreen extends NenScreen {
     public boolean mouseClicked(double mx, double my, int button) {
         if (inBackChip(mx, my, left() + 6, top() + 3, back())) {
             onClose();
+            return true;
+        }
+        INenCapability cap = ClientNenData.localPlayer();
+        if (cap != null && tabAt(2, left() + 8, top() + HEAD + 2, W - 16, mx, my) == 1) {
+            click();
+            this.minecraft.setScreen(new PieceScreen(parent, false));
             return true;
         }
         return press(mx, my) || super.mouseClicked(mx, my, button);

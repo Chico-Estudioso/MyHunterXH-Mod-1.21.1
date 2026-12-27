@@ -20,6 +20,7 @@ import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.prestige.Mineral;
+import com.myhunterxh.race.Race;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphics;
@@ -90,6 +91,7 @@ public class NenGuideScreen extends PickScreen {
         chapter("phone", () -> new ItemStack(ModItems.HUNTER_PHONE.get()));
         chapter("living", () -> new ItemStack(Items.SPYGLASS));
         chapter("race", () -> cap == null ? new ItemStack(Items.BONE) : cap.race().race().emblem());
+        chapter("pieces", () -> new ItemStack(ModBlocks.RACE_TABLES.get(cap == null ? Race.HUMANA : cap.race().race()).get()));
         chapter("friends", () -> new ItemStack(Items.PLAYER_HEAD));
         chapter("island", () -> new ItemStack(Items.FILLED_MAP));
         chapter("bosses", () -> new ItemStack(Items.NETHERITE_SWORD));

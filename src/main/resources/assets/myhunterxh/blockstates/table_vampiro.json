@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "myhunterxh:block/table_vampiro"
+    },
+    "facing=east": {
+      "model": "myhunterxh:block/table_vampiro",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "myhunterxh:block/table_vampiro",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "myhunterxh:block/table_vampiro",
+      "y": 270
+    }
+  }
+}

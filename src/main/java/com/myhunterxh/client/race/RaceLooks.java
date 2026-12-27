@@ -6,12 +6,18 @@ import com.myhunterxh.client.screen.RaceScreen;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.RaceLookPacket;
 import com.myhunterxh.race.Race;
+import com.myhunterxh.race.RaceState;
+import com.myhunterxh.race.piece.Piece;
+import com.myhunterxh.race.piece.Slot;
+import com.myhunterxh.race.piece.Worn;
 import com.myhunterxh.robe.RobeExtra;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 
+import java.util.Collection;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 
 /** Qué raza se le ve a cada jugador. Sobre su propia skin, que no se toca, y solo si no ha pedido esconderla. */
@@ -28,8 +34,13 @@ public final class RaceLooks {
         }
     }
 
+    private static final Map<Piece, ResourceLocation> LOOKS = new EnumMap<>(Piece.class);
+
     /** La que se está mirando en el creador de personaje o en el carnet, o null. Solo cambia cómo se ve a uno mismo. */
     private static Race trying;
+
+    /** La pieza que se está mirando en la mesa, o null. Se ve puesta sin estarlo. */
+    private static Worn fitting;
 
     private RaceLooks() {}
 
@@ -42,6 +53,25 @@ public final class RaceLooks {
 
     /** Con la pantalla abierta, el propio jugador se ve de esa raza. Con null, como es. */
     public static void tryOn(Race race) { trying = race; }
+
+    public static void tryOn(Worn piece) { fitting = piece; }
+
+    /** Lo que lleva en el cuerpo y se le ve. */
+    static Collection<Worn> pieces(Player p) {
+        RaceState state = NenCapabilityProvider.get(p).race();
+        boolean mine = p == Minecraft.getInstance().player;
+        boolean hidden = NenCapabilityProvider.get(p).robe().hides(RobeExtra.RACE);
+        if (mine && trying != null || !mine && hidden) return List.of();
+        if (mine && fitting != null && fitting.piece().race == state.race()) {
+            Map<Slot, Worn> with = new EnumMap<>(Slot.class);
+            with.putAll(state.worn());
+            with.put(fitting.piece().slot, fitting);
+            return with.values();
+        }
+        return hidden ? List.of() : state.worn().values();
+    }
+
+    static ResourceLocation look(Piece piece) { return LOOKS.computeIfAbsent(piece, w -> MyHunterXH.id("textures/entity/race/piece/" + w.id + ".png")); }
 
     /** La que se le ve, o null si no se le nota nada. */
     static Race seen(Player p) {

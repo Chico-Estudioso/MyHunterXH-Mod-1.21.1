@@ -67,7 +67,7 @@ public class CharacterCreationScreen extends NenScreen {
 
     @Override
     public void removed() {
-        RaceLooks.tryOn(null);
+        RaceLooks.tryOn((Race) null);
         super.removed();
     }
 
