@@ -12,6 +12,7 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.innate.Rebirth;
+import com.myhunterxh.nen.system.NenAttributes;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.race.RaceState;
@@ -68,7 +69,9 @@ public final class BirthTests {
         cap.setNenType(NenType.ENHANCER);
         cap.setNenActivated(true);
         level(cap, level);
+        NenAttributes.update(p, cap); // la vida que da el Nen, antes de medir nada
         Races.become(p, race, HunterClan.NONE);
+        p.setHealth(p.getMaxHealth());
         return p;
     }
 
@@ -250,8 +253,9 @@ public final class BirthTests {
         for (int i = 0; i < 2; i++) {
             cap.race().setWet(i * RaceState.SOAKED);
             cap.setCurrentAura(cap.getMaxAura());
+            float had = cap.getCurrentAura(); // lanzar entrena, y con eso sube el aura máxima
             use(p);
-            paid[i] = cap.getMaxAura() - cap.getCurrentAura();
+            paid[i] = had - cap.getCurrentAura();
         }
         if (paid[0] <= 0 || Math.abs(paid[1] / paid[0] - NenConfig.COMMON.birthTideWet.get()) > 0.02) helper.fail("En seco cuesta " + paid[0] + " y mojado " + paid[1]);
         leave(p);

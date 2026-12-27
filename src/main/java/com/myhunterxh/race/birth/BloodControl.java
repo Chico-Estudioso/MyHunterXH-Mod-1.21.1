@@ -79,6 +79,7 @@ final class BloodControl extends BirthHatsu {
         NenProjectile lance = NenProjectile.shoot(p, type(), scaled(cfg().birthLanceDamage.get().floatValue()), (float) (2.0 * farther(cap)), false);
         lance.setColorRgb(BLOOD);
         lance.setShape("lance");
+        lance.setTypeless(true); // la sangre no confunde a nadie: eso es de los Manipuladores
         lance.setTrailAccent(blood());
         p.level().playSound(null, p.blockPosition(), SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 1.0F, 0.7F);
         return true;

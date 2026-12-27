@@ -92,6 +92,7 @@ public class NenProjectile extends Projectile implements GeoEntity {
     private double splashRadius = 0.0;
     private boolean volley = false; // parte de una ráfaga: cada bola cuenta aunque lleguen a la vez
     private boolean harmless = false; // ni daña ni deja huella
+    private boolean typeless = false; // no es de ningún tipo de Nen: hace su daño y nada más
     private boolean fromBoss = false; // no deja huella en la arena ni toca a quien lo lanza
     private Consumer<LivingEntity> onStrike; // qué hace al dar, en vez de su daño
     private Consumer<LivingEntity> onReturn; // qué pasa cuando alguien lo devuelve
@@ -279,6 +280,7 @@ public class NenProjectile extends Projectile implements GeoEntity {
     }
     /** Es una de varias que salen a la vez: Minecraft ignoraría las que llegan juntas. */
     public NenProjectile setVolley(boolean value) { this.volley = value; return this; }
+    public NenProjectile setTypeless(boolean value) { this.typeless = value; return this; }
     /** A quien le dé uno de los dos, el otro lo atraviesa sin tocarlo. */
     public NenProjectile sharing(NenProjectile other) { this.hitEntities = other.hitEntities; return this; }
     public NenProjectile setPowerSphere(boolean value) { this.powerSphere = value; return this; }
@@ -535,7 +537,7 @@ public class NenProjectile extends Projectile implements GeoEntity {
 
     private void impact(Vec3 pos) {
         if (level() instanceof ServerLevel sl) {
-            if (fromBoss) {
+            if (fromBoss || typeless) {
                 sl.sendParticles(new com.myhunterxh.particle.SparkParticleOptions(getColor(), 0.4F),
                         getX(), getY(), getZ(), 8, 0.2, 0.2, 0.2, 0.12);
                 return;
@@ -579,6 +581,7 @@ public class NenProjectile extends Projectile implements GeoEntity {
         tag.putFloat("SplashDamage", splashDamage);
         tag.putDouble("SplashRadius", splashRadius);
         tag.putBoolean("Volley", volley);
+        tag.putBoolean("Typeless", typeless);
         tag.putBoolean("PowerSphere", powerSphere);
         tag.putBoolean("Harmless", harmless || fromBoss); // un proyectil de un combate a medias no vuelve a hacer daño
     }
@@ -607,6 +610,7 @@ public class NenProjectile extends Projectile implements GeoEntity {
         splashDamage = tag.getFloat("SplashDamage");
         splashRadius = tag.getDouble("SplashRadius");
         volley = tag.getBoolean("Volley");
+        typeless = tag.getBoolean("Typeless");
         powerSphere = tag.getBoolean("PowerSphere");
         harmless = tag.getBoolean("Harmless");
     }

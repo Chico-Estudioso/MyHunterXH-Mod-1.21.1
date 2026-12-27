@@ -376,7 +376,8 @@ public final class HatsuTests {
             s.health(s.a, 900);
             s.health(s.b, 400); // a medias: solo se le saca sangre a quien está herido
             s.b.setHealth(300);
-        }, (s, t) -> {}, s -> s.hits(60) + s.check(s.lostB > 20, "no le saca sangre al herido")));
+        }, (s, t) -> {}, s -> s.hits(60) + s.check(s.lostB > 20, "no le saca sangre al herido")
+                + s.check(!s.onFoe.containsKey("nausea"), "la lanza confunde, y no es de ningún tipo")));
         trial("brazo_cable", s -> s.hits(10) + s.check(s.pulled > 0.5, "no tira"));
         trial("marea", s -> s.hitsBoth(40) + s.check(s.pulled > 0.5, "no empuja"));
         trial("aullido", s -> s.foeHas("bound") + s.selfHas("speed:2"));
