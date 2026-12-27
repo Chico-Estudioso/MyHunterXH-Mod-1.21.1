@@ -793,7 +793,7 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 
 ### 2026-12-27 — Las razas, paso 1 (#330)
 
-- **Confirmado por el autor:** todo lo de las razas (R6, R7, R8 y R13 a R17).
+- **Confirmado por el autor:** todo lo de las razas (R6, R7, R8 y R13 a R17). Con dos cambios suyos: los nombres son Huésped, mollogones y Rampage, y las formas de pelea duran algo menos (45 segundos).
 - **Hecho:** RA1 a RA5.
 - **Decidido:** el sol cuenta solo si te da. Un vampiro que no pudiera salir de día se quedaría sin medio juego.
 - **Decidido:** dormir la noche entera repara del todo a un autómata. Así nadie se queda a medias por no tener hierro.

@@ -23,7 +23,7 @@ que aprende solo todo el que sea de esa raza, **piezas con su pega para las seis
 | **Autómatas** | Ni hambre, ni veneno, ni se ahogan. **Guardan sus piezas y las cambian donde quieran** | La vida no vuelve sola: hay que repararse. Las pociones curan la mitad | **Brazo de cable** | **Cañón del núcleo** | 🟦 Armazón, un robot más grande |
 | **Gente del agua** | Respiran y nadan de verdad. Bajo la lluvia, el aura vuelve antes | En sitios secos, el aura vuelve despacio | **Marea** | **Burbuja** | Orca |
 | **Hombres lobo** | Corren más y huelen a sus presas | Lo que no sea carne alimenta la mitad. Con luna llena no esconden su aura | **Aullido** | **Desgarro** | Lobo enorme |
-| **Caníbales** 🟦 | La carne de personas y de monstruos llena y cura un poco | La comida normal casi no alimenta y sienta mal | 🟦 **Zarcillos del hambre** | **Dentellada** | 🟦 Gran Hambre |
+| **Caníbales** 🟦 | La carne de personas y de monstruos llena y cura un poco | La comida normal casi no alimenta y sienta mal | 🟦 **Mollogones del hambre** | **Dentellada** | 🟦 Rampage |
 
 La hormiga quimera sigue [aparte](PROPUESTA-RAZAS-Y-MUNDO.md#la-hormiga-quimera): es legendaria y va la última.
 
@@ -192,7 +192,7 @@ Si todas se mejoran igual, a ellos les queda esto: 🟨 **guardan las piezas que
 |---|---|---|---|
 | Cabeza | Ojo rojo | Ves a oscuras | Tu En llega menos |
 | | Olfato | Hueles a los heridos a través de una pared | Tu aura se nota desde más lejos |
-| Brazos | Brazos largos | Los zarcillos duran más | Gastan más hambre |
+| Brazos | Brazos largos | Los mollogones duran más | Gastan más hambre |
 | | Mandíbula | Sacas más carne de cada uno | Golpeas más despacio |
 | Pecho | Costra | Con la barra llena, la vida vuelve antes | Corres menos |
 | | Callo | Explosiones y caídas duelen menos | Nadas más despacio |
@@ -223,7 +223,7 @@ De los dos primeros, uno es útil y el otro hace daño, como pediste. Todos son 
 | **Burbuja** (agua) | Una cúpula que para proyectiles y da aire a los tuyos | Aura |
 | **Aullido** (lobo) | Quien esté cerca se queda clavado un momento, y los tuyos corren más | Aura |
 | **Desgarro** (lobo) | Tres zarpazos seguidos que dejan sangrando | Aura |
-| **Zarcillos del hambre** (caníbales) | 🟦 Te salen **cuatro tentáculos de la espalda** que te apoyan solos durante doce segundos: pegan a quien se acerque, paran algún golpe y te dejan trepar paredes | Hambre, no aura |
+| **Mollogones del hambre** (caníbales) | 🟦 Te salen **cuatro tentáculos de la espalda** que te apoyan solos durante doce segundos: pegan a quien se acerque, paran algún golpe y te dejan trepar paredes | Hambre, no aura |
 | **Dentellada** (caníbales) | Un mordisco que cura más cuanto más herido esté el otro | Aura |
 
 Van en la barra como cualquier otro. Los que hacen daño pegan lo mismo que un Hatsu normal de su nivel, y cuanto más hace uno, más tarda en volver. Las cifras se ponen al construirlos, midiéndolas en la CI.
@@ -249,18 +249,18 @@ Casi todo está ya en el mod: hay Hatsus que se mantienen pulsados, y el Pacto d
 
 La llamo **forma** para no confundirla con la forma híbrida de la **J**, que es la fusión con tu bestia de Nen.
 
-Pediste que solo se usara fuera de combate, y para un cuervo o un lobo está bien. Pero un robot o una Gran Hambre que no puedan pelear se quedan en nada. 🟨 Haría **dos clases**:
+Pediste que solo se usara fuera de combate, y para un cuervo o un lobo está bien. Pero un robot o un Rampage que no puedan pelear se quedan en nada. 🟨 Haría **dos clases**:
 
 | | De viaje | De pelea |
 |---|---|---|
-| **Cuáles** | Cuervo, murciélago, orca y lobo | **Armazón** y **Gran Hambre** |
+| **Cuáles** | Cuervo, murciélago, orca y lobo | **Armazón** y **Rampage** |
 | **Para qué** | Llegar lejos y deprisa. No pegan | Aguantar y moverse en una pelea. **Pegan lo mismo que tú** |
 | **Transformarse** | 5 segundos | 5 segundos, antes de empezar a pelear |
-| **Dura** | 3 minutos | 1 minuto |
+| **Dura** | 3 minutos | 🟦 45 segundos |
 | **Espera** | 1 minuto | 3 minutos |
 
 - **Armazón:** un robot de casi tres bloques. Nadie lo empuja, llega más lejos con los brazos y salta con propulsores.
-- **Gran Hambre:** seis zarcillos y media cara cubierta de hueso. Trepa, agarra y lanza. Cada enemigo que vence le da unos segundos más.
+- **Rampage:** seis mollogones y media cara cubierta de hueso. Trepa, agarra y lanza. Cada enemigo que vence le da unos segundos más.
 - **Ninguna vale contra jefes, en el Coliseo ni en las guaridas**, que es donde se rompería todo.
 
 ## La tribu caníbal
@@ -272,7 +272,7 @@ Me gusta mucho, porque cambia de verdad cómo juegas. Cuatro cosas para que no d
 3. **A nadie de la historia ni a tu clan se le come.** Es la regla de la R1: quien muriera no podría volver.
 4. **Sin sangre a la vista.** Al vencer a alguien cae un trozo de carne, como con cualquier animal.
 
-**Los nombres.** Está inspirada en Tokyo Ghoul, pero *kagune* y *kakuja* son de esa obra. Para un mod público pondría los nuestros: **zarcillos** y **Gran Hambre**.
+**Los nombres.** Está inspirada en Tokyo Ghoul, pero *kagune* y *kakuja* son de esa obra. Los nuestros son los que elegiste: 🟦 **mollogones** y **Rampage**.
 
 ## Cómo se construye
 
@@ -290,7 +290,7 @@ Me gusta mucho, porque cambia de verdad cómo juegas. Cuatro cosas para que no d
 
 ## Lo que se confirmó
 
-**R6** el linaje es la ventaja de los humanos · **R7** la tabla de las seis · **R8** los nombres nuestros (Huésped, zarcillos y Gran Hambre) · **R13** cuatro formas de viaje y dos de pelea · **R14** el Hatsu de
+**R6** el linaje es la ventaja de los humanos · **R7** la tabla de las seis · **R8** los nombres nuestros (Huésped, mollogones y Rampage) · **R13** cuatro formas de viaje y dos de pelea, y las de pelea duran algo menos · **R14** el Hatsu de
 nacimiento a nivel 20, y no se pierde al renacer · **R15** las piezas, justo después del carnet · **R16** solo los autómatas guardan lo que se quitan · **R17** el Rayo vital.
 
 ## Lo que no se ve en las fotos

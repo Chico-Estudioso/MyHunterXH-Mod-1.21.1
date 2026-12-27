@@ -256,7 +256,7 @@ Con un «sí a todo» vale. Si no, dime solo los números que cambiarías.
 | ✅ **R5** | ¿La raza se elige, es para todo el mundo y no se cambia al renacer? | **Confirmado** que se elige. Lo demás, como estaba |
 | ✅ **R6** | ¿El linaje pasa a ser la ventaja de los humanos? | **Confirmado.** Quien ya tenga uno lo conserva |
 | ✅ **R7** | ¿Te vale la tabla de las seis razas? Está en [`DISENO-RAZAS.md`](DISENO-RAZAS.md), con las R13 a R17 | **Confirmado**, con las R13 a R17 |
-| ✅ **R8** | ¿**Huésped** en vez de *Jinchūriki*? | **Confirmado** |
+| ✅ **R8** | ¿**Huésped** en vez de *Jinchūriki*? | **Confirmado**, junto con **mollogones** y **Rampage** |
 | **R9** | ¿Cada persona consigue su forma, aunque haya varias de la misma raza? | Sí, con ajuste para servidores |
 | **R10** | ¿Pueden vivir personas en el Continente antes de Blockbench? | Sí, solo personas |
 | **R11** | ¿Los asaltos a casa son solo si la registras, sin romper ni robar? | Sí |
