@@ -43,6 +43,19 @@ def techniques():
     return out
 
 
+# Cuanto más cara y fuerte, más espectacular (regla del autor). Qué pide cada nivel está en la receta.
+SHOW = ["", "sencillo", "fuerte", "grande", "enorme"]
+
+
+def show(code):
+    """De 1 a 4, por lo que cuesta; una de Maestro sube uno. Las de nacimiento no cuestan aura: van con las grandes."""
+    m = re.search(r'MentorRank\.(\w+), ([\d.]+)F?, (\d+)', code)
+    if not m:
+        return 3
+    cost = float(m[2])
+    return min(4, 1 + (cost >= 20) + (cost >= 30) + (cost > 40) + (m[1] == "MAESTRO"))
+
+
 def ficha(who):
     all_ = techniques()
     if who not in all_:
@@ -57,6 +70,7 @@ def ficha(who):
     print(f"{t('')} ({who}) · lote {mine.get('lote', '?')} · plantilla {mine.get('plantilla', '?')}: {DATA['plantillas'].get(mine.get('plantilla'), {}).get('clase', '?')}")
     print(f"Hace:      {t('.desc')}\nSe usa:    {t('.howto')}")
     print(f"Tipo:      {kind} · {how}" + (f" · {numbers[1]} de aura · recarga {int(numbers[2]) / 20:g} s" if numbers else ""))
+    print(f"Espectáculo: {show(code)} de 4, {SHOW[show(code)]}. Tiene que ganar a los de menos (docs/blockbench/RECETA-HATSUS.md)")
     print(f"Gesto:     {focus[1].lower() if focus else 'el de su tipo'}\nElemento:  {ELEMENTS.get(element[1]) if element else 'el de quien lo lanza' if re.search(r'OWN = [^;]*' + who, own) else 'ninguno'}")
     print(f"Se ve:     {mine.get('silueta', '—')}\nSe mueve:  {mine.get('movimiento', '—')}\n\n{where}\n{code}")
 
@@ -76,13 +90,13 @@ def check():
 
 
 def tabla():
-    out = []
+    out, codes = [], {k: v[2] for k, v in techniques().items()}
     for lot in sorted({v["lote"] for v in DATA["hatsus"].values()}):
-        out.append(f"### Lote {lot}\n\n| Hatsu | Parte de | Lo que lo distingue en negro | Cómo se mueve |\n|---|---|---|---|")
+        out.append(f"### Lote {lot}\n\n| Hatsu | Parte de | Nivel | Lo que lo distingue en negro | Cómo se mueve |\n|---|---|---|---|---|")
         for k, v in DATA["hatsus"].items():
             if v["lote"] == lot:
                 state = {"dibujado": " · *dibujado*", "aprobado": " · *aprobado*", "juego": " · **en el juego**"}.get(v.get("estado"), "")
-                out.append(f"| {TEXTS['hatsu.myhunterxh.' + k]} (`{k}`){state} | `{v['plantilla']}` | {v['silueta']} | {v['movimiento']} |")
+                out.append(f"| {TEXTS['hatsu.myhunterxh.' + k]} (`{k}`){state} | `{v['plantilla']}` | {show(codes[k])} | {v['silueta']} | {v['movimiento']} |")
         out.append("")
     text, a, b = read(RECIPE), "<!-- tablas: las escribe ficha.py -->\n", "<!-- fin de las tablas -->"
     RECIPE.write_text(text[:text.index(a) + len(a)] + "\n" + "\n".join(out) + "\n" + text[text.index(b):], encoding="utf-8")

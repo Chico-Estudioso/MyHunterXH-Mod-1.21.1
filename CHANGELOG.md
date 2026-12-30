@@ -13,8 +13,27 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 ## [Próximo] — En preparación
 
-Un aspecto propio para cada Hatsu, por lotes: del primero ya está la Roca. Después, las otras ocho bestias, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
+Un aspecto propio para cada Hatsu, por lotes: ya está el primero, con once. Después de los demás, las otras ocho bestias, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe la primera bestia.
+
+## [0.109.0] — 2026-12-31 — Diez Hatsus más con aspecto propio
+
+**Acaba el primer lote. Cuanto más cara y fuerte es una técnica, más espectacular se ve.**
+
+- **Big Bang Impact**: al cargarlo crece sobre el puño una estrella de corteza rota con tres anillos, y el suelo se levanta a tu alrededor. Al soltarlo, un punto negro se lo traga todo, y entonces revienta: una columna hasta el cielo, el suelo
+  rajado y una nube de la que llueven losas.
+- **Dragón Dive**: un dragón de quince bloques sale de entre las manos, levanta el suelo al pasar, muerde, revienta y sube dando vueltas hasta el cielo.
+- **Jajanken: Tijeras**: dos hojas largas salen de los dedos, se cruzan y dejan el corte dibujado en el aire.
+- **Estallido de Aura**: el aura se encoge a una canica y se abre en una cúpula de cinco bloques.
+- **Palma del Rayo**: ramas de rayo que cambian sin parar y engordan cada vez que pegan.
+- **Cadena del Juicio**: tuerce ella sola, se clava en el pecho y se le queda puesta a quien la recibe lo que dure.
+- **Cadena de Nen**: una raja de luz por el suelo, y tres cadenas que suben, se cierran y tiran hacia abajo.
+- **Varita del Choque**: la bola da la vuelta y cae como una maza. Con el segundo toque pega desde abajo.
+- **Bungee Gum y Tirón de Bungee**: chicle que se estira y se afina, y que tira de ti o de quien lo lleva pegado.
+- **Cada uno suena a lo suyo**, con sonidos de Minecraft, y los más fuertes hacen temblar un poco la cámara.
+- Cambian de gesto el Estallido de Aura, el Big Bang Impact, la Cadena de Nen y la Varita del Choque, para que el cuerpo haga lo mismo que se ve.
+- Escondidos con In, no los ve quien no puede verlos. Con `visuals_3d` apagado, las chispas de antes.
+- No cambian el daño, el coste, la recarga ni el alcance. El empujón y el cráter del Big Bang Impact llegan con la explosión, 0,4 segundos después del golpe.
 
 ## [0.108.0] — 2026-12-30 — La Roca del Jajanken
 
