@@ -63,7 +63,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 |---|---|
 | **Una Bola de Nen cargada tumba de un golpe a otra persona de tu nivel** | ¿Lo dejo así o hago que entre personas pegue menos? |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
-| **Blockbench** | Acceso o modelos: bestias, Calamidades, Corazón Carmesí, el Primero y las formas |
+| **El Pegaso** | Verlo y decir si vale. Con él se fija el nivel de los demás modelos: hasta entonces no se empieza otro |
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
 

@@ -102,6 +102,11 @@ public abstract class AbstractNenNpc extends PathfinderMob implements GeoEntity 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "move", 4, this::moveController));
+        addActions(controllers);
+    }
+
+    /** Los gestos y los golpes, que se piden desde el servidor. */
+    protected final void addActions(AnimatableManager.ControllerRegistrar controllers) {
         AnimationController<AbstractNenNpc> action = new AnimationController<>(this, "action", 2, state -> PlayState.STOP)
                 .triggerableAnim("greet", GREET)
                 .triggerableAnim("talk_right", RawAnimation.begin().thenPlay("talk_right"))

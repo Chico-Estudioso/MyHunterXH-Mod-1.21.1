@@ -1,0 +1,219 @@
+// Se ejecuta dentro de Blockbench (con risky_eval), dándole su require y la carpeta del repositorio:
+//     new Function('require', 'REPO', require('fs').readFileSync(REPO + 'art_templates/modelos/blockbench.js', 'utf8'))(require, REPO)
+// Después, para cada modelo ya preparado con hacer.py:   Taller.load('pegaso'); Taller.save('pegaso')   y, en otra llamada,   Taller.sheet('pegaso')
+// En otra llamada porque la textura tarda un momento en cargarse y, si no, sale todo vacío. Ver docs/blockbench/RECETA.md.
+(() => {
+    const fs = require('fs'), T = {}, OUT = REPO + 'build/modelos/';
+
+    // Al cerrar una pestaña, Blockbench salta a otra: cada orden dice con cuál trabaja.
+    T.open = id => {
+        const p = ModelProject.all.find(x => x.name === id);
+        if (!p) throw Error('No está abierto: ' + id);
+        if (Project !== p) p.select();
+        return p;
+    };
+    T.load = id => T.build(OUT + id + '.json', OUT + id + '.png');
+
+    // ── Construir ────────────────────────────────────────────────────────────
+    T.build = (file, png, glow) => {
+        const spec = JSON.parse(fs.readFileSync(file, 'utf8'));
+        const old = ModelProject.all.find(p => p.name === spec.id);
+        if (old) { old.saved = true; old.close(true); }
+        newProject(Formats.geckolib_model);
+        Project.name = spec.id;
+        Project.model_identifier = spec.id;
+        Project.geckolib_model_type = 'Entity';
+        Project.box_uv = false;
+        Project.texture_width = spec.tex[0];
+        Project.texture_height = spec.tex[1];
+        const groups = {};
+        for (const b of spec.bones) {
+            const g = new Group({ name: b.name, origin: b.pivot, rotation: b.rot }).init();
+            if (b.parent) g.addTo(groups[b.parent]);
+            groups[b.name] = g;
+        }
+        const textures = [T.texture(png, spec.id + '.png')];
+        for (const c of spec.cubes) {
+            const box = c.kind === 'box', bone = spec.bones.find(b => b.name === c.bone);
+            const cube = new Cube({
+                name: c.name, from: c.from, to: c.from.map((v, i) => v + c.size[i]), rotation: c.rot, origin: c.origin || bone.pivot,
+                inflate: c.inflate, box_uv: box, uv_offset: box ? c.uv : [0, 0], autouv: 0,
+            }).init();
+            cube.addTo(groups[c.bone]);
+            if (!box) for (const f in c.faces) cube.faces[f].extend({ uv: c.faces[f] });
+            for (const f in cube.faces) cube.faces[f].texture = textures[0].uuid;
+            cube.box_uv = box;
+        }
+        for (const l of spec.locators) new Locator({ name: l.name, position: l.at }).init().addTo(groups[l.bone]);
+        for (const name in spec.animations) T.animate(name, spec.animations[name], groups);
+        Canvas.updateAll();
+        return { bones: Group.all.length, cubes: Cube.all.length, animations: Animation.all.length };
+    };
+
+    T.texture = (path, name) => {
+        const t = new Texture({ name }).fromDataURL('data:image/png;base64,' + fs.readFileSync(path).toString('base64')).add(false);
+        t.name = name;
+        return t;
+    };
+
+    T.animate = (name, a, groups) => {
+        const anim = new Animation({ name, loop: a.loop === true ? 'loop' : a.loop || 'once', length: a.length, snapping: 100 }).add(false);
+        for (const bone in a.bones) {
+            if (!groups[bone]) throw Error('No hay hueso ' + bone + ' en ' + name);
+            const animator = anim.getBoneAnimator(groups[bone]);
+            for (const channel in a.bones[bone]) for (const [t, v, curve] of a.bones[bone][channel]) {
+                const smooth = curve === 'smooth';
+                const kf = animator.addKeyframe({ channel, time: t, interpolation: smooth ? 'catmullrom' : 'linear', data_points: [{ x: String(v[0]), y: String(v[1]), z: String(v[2]) }] });
+                if (channel === 'scale') kf.uniform = false;
+                if (curve && !smooth && curve !== 'linear') kf.easing = curve;
+            }
+        }
+        return anim;
+    };
+
+    // ── Guardar y exportar ───────────────────────────────────────────────────
+    // Deja el modelo abierto en sus cuatro sitios del repositorio: .bbmodel, geo, animaciones y texturas.
+    T.save = id => {
+        T.open(id);
+        // Una plantilla no va al juego: su .bbmodel, a plantillas/, y lo demás a build/, para que comprobar.js lo mire.
+        const base = fs.existsSync(REPO + 'art_templates/modelos/plantillas/' + id + '.js');
+        const assets = base ? OUT + 'plantillas/' : REPO + 'src/main/resources/assets/myhunterxh/', bb = REPO + 'art/blockbench/' + (base ? 'plantillas/' : '') + id + '.bbmodel';
+        T.undummy();
+        T.pose();
+        for (const d of [bb.replace(/[^/]*$/, ''), ...['geo', 'animations', 'textures'].map(k => assets + k + '/entity')]) fs.mkdirSync(d, { recursive: true });
+        const geo = T.geo(), animations = T.animations();
+        fs.writeFileSync(bb, Codecs.project.compile({ compressed: false }));
+        fs.writeFileSync(assets + 'geo/entity/' + id + '.geo.json', geo);
+        fs.writeFileSync(assets + 'animations/entity/' + id + '.animation.json', animations);
+        for (const end of ['.png', '_glowmask.png']) if (fs.existsSync(OUT + id + end)) fs.copyFileSync(OUT + id + end, assets + 'textures/entity/' + id + end);
+        Project.save_path = bb;
+        Project.saved = true;
+        return { geo: geo.length, animations: animations.length };
+    };
+    T.geo = () => { const g = Codecs.bedrock.compile({ raw: false }); return typeof g === 'string' ? g : autoStringify(g); };
+    // Las animaciones, un hueso por línea: con el formato de siempre ocupan el triple. El plugin pide los nombres.
+    T.animations = () => {
+        const file = JSON.parse(autoStringify(Animator.buildFile(null, Animation.all.map(a => a.name))));
+        const list = Object.entries(file.animations).map(([name, a]) => {
+            const { bones, ...rest } = a, head = JSON.stringify(rest).slice(1, -1);
+            return `\t\t${JSON.stringify(name)}: {${head ? head + ', ' : ''}"bones": {\n${Object.entries(bones || {}).map(([b, v]) => `\t\t\t${JSON.stringify(b)}: ${JSON.stringify(v)}`).join(',\n')}\n\t\t}}`;
+        });
+        return `{\n\t"format_version": ${JSON.stringify(file.format_version)},\n\t"animations": {\n${list.join(',\n')}\n\t},\n\t"geckolib_format_version": ${JSON.stringify(file.geckolib_format_version || 2)}\n}\n`;
+    };
+
+    // ── Vistas ───────────────────────────────────────────────────────────────
+    T.view = window.Taller ? window.Taller.view : null;
+    T.camera = (w, h) => {
+        if (!T.view) T.view = new Preview({ id: 'taller', offscreen: true });
+        T.view.resize(w, h);
+        return T.view;
+    };
+    // Mira a «at» desde un ángulo: turn 0 es de frente, 90 su lado derecho, 180 por detrás. size: bloques que caben de alto.
+    T.look = (turn, tilt, at, size, w, h) => {
+        const v = T.camera(w, h), a = turn * Math.PI / 180, b = tilt * Math.PI / 180, far = 200;
+        v.setProjectionMode(true);
+        const cam = v.camOrtho;
+        cam.position.set(at[0] + Math.sin(a) * Math.cos(b) * far, at[1] + Math.sin(b) * far, at[2] - Math.cos(a) * Math.cos(b) * far);
+        cam.up.set(0, 1, 0);
+        const half = size * 8;
+        cam.left = -half * w / h; cam.right = half * w / h; cam.top = half; cam.bottom = -half; cam.zoom = 1;
+        cam.near = 1; cam.far = 1000;
+        cam.lookAt(at[0], at[1], at[2]);
+        cam.updateProjectionMatrix();
+        cam.updateMatrixWorld();
+        return v;
+    };
+    T.shot = (path, turn, tilt, at, size, w, h) => {
+        const v = T.look(turn, tilt, at, size, w, h), hidden = [];
+        for (const o of [Canvas.gizmos, [scene.getObjectByName ? scene.getObjectByName('grid_group') : null, three_grid]].flat()) {
+            if (o && o.visible) { o.visible = false; hidden.push(o); }
+        }
+        const outline = Canvas.outlines ? Canvas.outlines.visible : null;
+        if (Canvas.outlines) Canvas.outlines.visible = false;
+        v.renderer.setClearColor(0x000000, 0);
+        v.renderer.render(scene, v.camOrtho);
+        fs.writeFileSync(path, v.canvas.toDataURL('image/png').split(',')[1], 'base64');
+        hidden.forEach(o => { o.visible = true; });
+        if (outline !== null) Canvas.outlines.visible = outline;
+    };
+    T.pose = (name, t) => {
+        if (!name) { Modes.options.edit.select(); return; }
+        if (!Modes.animate) Modes.options.animate.select();
+        Animation.all.find(a => a.name === name).select();
+        Timeline.setTime(t);
+        Animator.preview();
+    };
+
+    // Una tira de fotogramas repartidos por la animación. Deja un PNG por fotograma: <base>_00.png, _01…
+    T.strip = (base, name, times, turn, tilt, at, size, w, h) => {
+        times.forEach((t, i) => { T.pose(name, t); T.shot(base + '_' + String(i).padStart(2, '0') + '.png', turn, tilt, at, size, w, h); });
+        return times.length;
+    };
+
+    // Todas las fotos de la lámina, según laminas.json. Las junta lamina.py.
+    T.sheet = id => {
+        T.open(id);
+        const all = JSON.parse(fs.readFileSync(REPO + 'art_templates/modelos/laminas.json', 'utf8')), c = { ...all[''], ...all[id] }, dir = OUT + id + '_lamina/';
+        fs.mkdirSync(dir, { recursive: true });
+        fs.readdirSync(dir).forEach(f => fs.unlinkSync(dir + f)); // rmSync borra más tarde, aquí dentro: se llevaría las nuevas
+        const fused = id.endsWith('_fusion'), views = [[0, 6], [90, 6], [180, 8], [35, 16]];
+        if (fused) T.wear(); else T.dummy(...c.jugador);
+        T.pose(c.pose, 0);
+        views.forEach(([turn, tilt], i) => T.shot(dir + 'vista_' + i + '.png', turn, tilt, c.centro, c.alto, 480, 440));
+        if (!fused) T.undummy();
+        for (const [k, a] of c.animaciones.entries()) {
+            const length = Animation.all.find(x => x.name === a.id).length, n = 8, loop = Animation.all.find(x => x.name === a.id).loop === 'loop';
+            const times = a.tiempos || Array.from({ length: n }, (_, i) => length * i / (loop ? n : n - 1));
+            T.strip(dir + 'anim_' + String(k).padStart(2, '0'), a.id, times, a.giro === undefined ? c.giro : a.giro, a.picado === undefined ? 8 : a.picado, a.centro || c.centro, a.alto || c.alto_animacion, 240, 220);
+        }
+        T.undummy();
+        T.pose();
+        return fs.readdirSync(dir).length;
+    };
+
+    // ── Un jugador de pega. No es parte del modelo: se quita antes de guardar ─
+    // [color, tamaño, centro, hueso, pivote]
+    const BODY = [
+        [0xC99A78, [8, 8, 8], [0, 28, 0], 'head', [0, 24, 0]], [0x4A3222, [8.6, 3, 8.6], [0, 31, 0.2], 'head', [0, 24, 0]],
+        [0x3E8FA8, [8, 12, 4], [0, 18, 0], 'body', [0, 12, 0]],
+        [0xC99A78, [4, 12, 4], [6, 18, 0], 'right_arm', [5, 22, 0]], [0xC99A78, [4, 12, 4], [-6, 18, 0], 'left_arm', [-5, 22, 0]],
+        [0x3B4274, [4, 12, 4], [2, 6, 0], 'right_leg', [2, 12, 0]], [0x3B4274, [4, 12, 4], [-2, 6, 0], 'left_leg', [-2, 12, 0]],
+    ];
+    const solid = (color, size) => { const o = new THREE.Mesh(new THREE.BoxGeometry(...size), new THREE.MeshLambertMaterial({ color })); o.name = 'taller_dummy'; return o; };
+    const light = () => {
+        const g = new THREE.Object3D(), sun = new THREE.DirectionalLight(0xffffff, 0.2);
+        sun.position.set(-60, 120, -90);
+        g.add(new THREE.AmbientLight(0xffffff, 0.2), sun);
+        g.name = 'taller_dummy';
+        scene.add(g);
+    };
+    // Al lado, para ver el tamaño.
+    T.dummy = (x, z, scale = 0.9375) => {
+        T.undummy();
+        light();
+        const g = new THREE.Object3D();
+        g.name = 'taller_dummy';
+        for (const [color, size, at] of BODY) { const o = solid(color, size); o.position.set(...at); g.add(o); }
+        g.scale.setScalar(scale);
+        g.position.set(x, 0, z);
+        scene.add(g);
+    };
+    // Dentro de las piezas de fusión, moviéndose con ellas.
+    T.wear = () => {
+        T.undummy();
+        light();
+        for (const [color, size, at, bone, pivot] of BODY) {
+            const o = solid(color, size);
+            o.position.set(at[0] - pivot[0], at[1] - pivot[1], at[2] - pivot[2]);
+            Group.all.find(g => g.name === bone).mesh.add(o);
+        }
+    };
+    T.undummy = () => {
+        const old = [];
+        scene.traverse(o => { if (o.name === 'taller_dummy') old.push(o); });
+        old.forEach(o => o.parent && o.parent.remove(o));
+    };
+
+    window.Taller = T;
+    return Object.keys(T);
+})();

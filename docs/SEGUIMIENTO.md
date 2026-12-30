@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Recién hecho** | [El aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334, sin juntar: espera el visto bueno del autor). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
-| **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2) con la primera bestia de Blockbench |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · acceso a Blockbench · probar T11, T13–T289 y T304–T310 |
+| **Recién hecho** | [El aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **el aspecto de los Hatsus por lotes**, y después las otras bestias. En el resto del mod, [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
+| **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289 y T300–T303 |
 
 ## Cómo se lee
 
@@ -174,8 +174,8 @@ Diseño y mapa: [`DISENO-CONTINENTE-OSCURO.md`](DISENO-CONTINENTE-OSCURO.md).
 
 | Código | Qué | Estado |
 |---|---|---|
-| X1 | Bestias de Nen en los distritos | ⛔ Falta Blockbench |
-| X2 | Las cinco calamidades con cuerpo | ⛔ Falta Blockbench |
+| X1 | Bestias de Nen en los distritos | ⛔ Faltan ocho bestias (E3) |
+| X2 | Las cinco calamidades con cuerpo | ⬜ Después de las bestias |
 | X3 | Detrás de la Segunda Muralla | 🎨 Próxima actualización grande |
 
 ### Bloque 11 — Instructores y teléfono
@@ -281,10 +281,10 @@ Diseño en [`DISENO-SEGUNDA-MURALLA.md`](DISENO-SEGUNDA-MURALLA.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
-| Y1 | Elegir la pareja al renacer, en vez de una habilidad nata ([diseño](DISENO-FORMA-HIBRIDA.md)) | ⛔ Falta una bestia de Blockbench | |
-| Y2 | La bestia suelta, luchando a tu lado con un solo Hatsu tuyo | ⛔ Falta Blockbench | |
+| Y1 | Elegir la pareja al renacer, en vez de una habilidad nata ([diseño](DISENO-FORMA-HIBRIDA.md)) | ⬜ Espera a que el autor apruebe el Pegaso | |
+| Y2 | La bestia suelta, luchando a tu lado con un solo Hatsu tuyo | 🔨 El Pegaso ya tiene cuerpo y pelea con él. Falta que lleve tu Hatsu y que suba la armonía | #333 |
 | Y3 | Fundirse con la J, la armonía que abre cada cosa, la barra y la ficha | 🔀 Falta cómo **sube** la armonía: es luchando con la bestia (Y2) | #317 |
-| Y4 | Los ataques, el poder, el remate y el movimiento de las nueve parejas | 🔀 Sin el cuerpo | #317 |
+| Y4 | Los ataques, el poder, el remate y el movimiento de las nueve parejas | 🔀 Con cuerpo, solo el Pegaso (#333) | #317 |
 
 ### Bloque 20 — Bloque extra, modular
 
@@ -491,12 +491,12 @@ Fase 6 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 
 | Código | Qué | Estado |
 |---|---|---|
-| E1 | Modelos del Corazón Carmesí | ⛔ Falta Blockbench |
-| E2 | Modelo del Primero | ⛔ Falta Blockbench |
-| E3 | 9 bestias de Nen | ⛔ Archivos fuera del repo; 3 con la cabeza suelta |
-| E4 | Modelos de los Guardianes | ⛔ Falta Blockbench |
-| E5 | Modelos de los 7 jefes | ⛔ Falta Blockbench |
-| E6 | Modelos de mentores | ⛔ Falta Blockbench |
+| E1 | Modelos del Corazón Carmesí | ⬜ |
+| E2 | Modelo del Primero | ⬜ Antes, bocetos: lo elige el autor |
+| E3 | 9 bestias de Nen | 🔨 1 de 9: el Pegaso 🔀 #333, sin aprobar. Las demás, después del aura y los Hatsus |
+| E4 | Modelos de los Guardianes | ⬜ |
+| E5 | Modelos de los 7 jefes | ⬜ |
+| E6 | Modelos de mentores | ⬜ |
 | U1 | Estilo común de pantallas (`NenScreen`, `PickScreen`) | 🔀 #302 |
 | U2 | Pantallas de personaje | 🔀 #302 |
 | U3 | Pantallas de técnicas | 🔀 Creador #300; el resto #302 |
@@ -802,6 +802,10 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T287 | Aullido | #331 | 🔀 | En medio de un campamento, y con un amigo o alguien del clan al lado |
 | T288 | Mollogones | #331 | 🔀 | ¿Se ven bien los brazos? ¿Trepar va suave? ¿Ayudan sin pelear por ti? |
 | T289 | Las cinco piezas que los mejoran | #331 | 🔀 | Con una D y con una SS. ¿Se nota? |
+| T300 | El Pegaso suelto | #333 | 🔀 | Invocarlo y salir a pelear. ¿Se reconoce de lejos? ¿Se entiende cuándo va a pegar? |
+| T301 | Fundirse con el Pegaso | #333 | 🔀 | `/hxh fusion pegaso 100` y la J. Con y sin armadura, y con la túnica puesta |
+| T302 | Los puños en primera persona | #333 | 🔀 | ¿Molestan para apuntar? ¿Se nota que son cascos? |
+| T303 | La ráfaga desde tus ojos | #333 | 🔀 | ¿Ves a quién pegas? |
 | T304 | El aura de cada técnica | #334 | 🔀 | X, R, K e Y, en tercera persona. ¿Se distinguen? ¿Se te ve por dentro? |
 | T305 | Encender el Ren | #334 | 🔀 | ¿Tiene fuerza? ¿Se hace pesado de tanto usarlo? |
 | T306 | El aura en primera persona | #334 | 🔀 | En Ren y cargando un Hatsu. **¿Molesta para apuntar?** |
@@ -832,6 +836,18 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Hecho:** la forma del aura en [`DISENO-AURA.md`](DISENO-AURA.md): Ten, Ren, Ken, Ryu, Ko, Zetsu, el estallido al encender el Ren y los seis colores, de día y de noche. La pinta `client/aura/AuraPainter`, que todavía no usa nadie.
 - **Aprobado por el autor:** la forma del Ren.
 - **Quedó pendiente** para la entrada de arriba: su visto bueno a lo demás, el Ryu, el contorno brillante y aligerarla.
+
+### 2026-12-30 — El Pegaso en Blockbench (#333)
+
+- **Hecho:** E3, 1 de 9. El Pegaso suelto y fundido, con sus animaciones, dentro del juego. Además, cuatro plantillas, los scripts que exportan, fotografían y comprueban, y [la receta](blockbench/RECETA.md).
+- **Pedido por el autor:** el juego ya no se abre en su ordenador. Las fotos y pruebas dentro del juego se apuntan en [`CAPTURAS-PENDIENTES.md`](CAPTURAS-PENDIENTES.md) y se hacen en la nube.
+- **Pedido por el autor:** cambio de orden. Primero el aura al cargar Nen, luego los Hatsus por lotes, y después el resto de las bestias.
+- **Decidido:** la bestia y las piezas llevan el color del aura de quien juega, no el de la pareja.
+- **Decidido:** no se ofrece al renacer hasta que el autor la apruebe.
+- **Encontrado:** al dibujar la silueta del paso atrás se cerraba el juego, porque GeckoLib usa siempre su propio búfer. Arreglado en `PuppetRenderer`.
+- **Visto en fotos del juego:** la bestia suelta, su ataque, la transformación y la ráfaga desde fuera.
+- **Sin comprobar en el juego:** los puños y las botas nuevos, y la ráfaga desde tus ojos, que se cambiaron después de las fotos. Tampoco se han pasado las pruebas del servidor.
+- **Sin probar por el autor:** T300–T303.
 
 ### 2026-12-27 — Las razas, paso 3 (#331)
 

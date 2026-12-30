@@ -1,0 +1,11 @@
+{
+  "tipos": {
+    "bestia": { "animaciones": ["idle", "walk", "attack", "cast", "rush_wind", "rush", "fuse"] },
+    "fusion": { "humano": true, "animaciones": ["idle", "walk", "air", "rush", "fuse"] },
+    "personaje": { "humano": true, "como_npc": true, "animaciones": ["idle", "walk", "attack", "cast"] },
+    "jefe": { "humano": true, "como_npc": true, "animaciones": ["idle", "walk", "attack", "cast", "phase2", "death"] },
+    "calamidad": { "animaciones": ["idle", "attack", "cast", "phase2", "death"] },
+    "presa": { "animaciones": ["idle", "walk", "attack", "cast"] }
+  },
+  "modelos": { "pegaso": "bestia", "cuadrupedo_alas": "bestia", "cuadrupedo": "bestia", "cuerpo_tramos": "bestia", "humanoide": "jefe" }
+}
