@@ -1,0 +1,190 @@
+import com.myhunterxh.client.aura.AuraPainter;
+
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.IntStream;
+
+/** Enseña el aura fuera del juego: un muñeco, un suelo y las dos láminas, con el mismo pintor que usa el mod. Ver probar.py. */
+public final class Prueba {
+
+    record Box(double[] at, double[] size, double[] pivot, double rx, double rz, int u, int v, double fat) {}
+    /** Alguien en el suelo: dónde está, hacia dónde mira, su piel y su aura. */
+    record Who(double x, double z, double turn, BufferedImage skin, int rgb, int seed) {}
+    enum Place { DAY, NIGHT, GYM }
+
+    static final double PX = 0.9375 / 16;
+    static final List<Box> BODY = new ArrayList<>();
+
+    static void part(double x, double y, double z, double w, double h, double d, double px, double py, double rx, double rz, int u, int v, int u2, int v2, double fat) {
+        for (int k = 0; k < 2; k++) BODY.add(new Box(new double[] {x, y, z}, new double[] {w, h, d}, new double[] {px, py, 0}, Math.toRadians(rx), Math.toRadians(rz), k == 0 ? u : u2, k == 0 ? v : v2, k * fat));
+    }
+
+    static {
+        // En guardia, como al hacer fuerza: piernas abiertas y brazos separados.
+        part(-4, 24, -4, 8, 8, 8, 0, 24, 8, 0, 0, 0, 32, 0, 0.5);
+        part(-4, 12, -2, 8, 12, 4, 0, 12, 0, 0, 16, 16, 16, 32, 0.25);
+        part(-8, 12, -2, 4, 12, 4, -5, 22, -14, -24, 40, 16, 40, 32, 0.25);
+        part(4, 12, -2, 4, 12, 4, 5, 22, -14, 24, 32, 48, 48, 48, 0.25);
+        part(-4, 0, -2, 4, 12, 4, -2, 12, 0, -14, 0, 16, 0, 32, 0.25);
+        part(0, 0, -2, 4, 12, 4, 2, 12, 0, 14, 16, 48, 0, 48, 0.25);
+    }
+
+    final int w, h;
+    final Place place;
+    final double[] eye, look;
+    final double fov;
+
+    Prueba(int w, int h, Place place, double[] eye, double[] look, double fov) {
+        this.w = w; this.h = h; this.place = place; this.eye = eye; this.look = look; this.fov = fov;
+    }
+
+    BufferedImage draw(List<Who> people, AuraPainter.Shape shape, int beat) {
+        double[] f = norm(sub(look, eye)), r = norm(cross(f, Math.abs(f[1]) > 0.999 ? new double[] {0, 0, -1} : new double[] {0, 1, 0})), up = cross(r, f);
+        List<Card> cards = new ArrayList<>();
+        for (Who p : people) {
+            double[] mid = {p.x, 1.2, p.z}, to = sub(eye, mid);
+            double flat = Math.hypot(to[0], to[2]), pitch = Math.atan2(to[1], flat);
+            AuraPainter painter = new AuraPainter();
+            painter.paint(shape, p.rgb, p.seed, beat, (float) Math.max(0, pitch), (float) Math.atan2(to[0], to[2]));
+            double[] cr = flat < 0.02 ? r : new double[] {to[2] / flat, 0, -to[0] / flat}, away = norm(new double[] {-to[0], -to[1], -to[2]}), cu = cross(cr, away);
+            double dist = Math.sqrt(dot(to, to));
+            cards.add(new Card(p, painter.front, cr, cu, away, Math.max(0.25, (dist - 1.6) / dist)));
+            cards.add(new Card(p, painter.back, cr, cu, away, (dist + 0.35) / dist));
+        }
+        BufferedImage out = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+        double t = Math.tan(Math.toRadians(fov) / 2);
+        IntStream.range(0, h).parallel().forEach(y -> {
+            for (int x = 0; x < w; x++) {
+                double sx = (2 * (x + 0.5) / w - 1) * t * w / h, sy = (1 - 2 * (y + 0.5) / h) * t;
+                out.setRGB(x, y, ray(people, cards, norm(new double[] {f[0] + r[0] * sx + up[0] * sy, f[1] + r[1] * sx + up[1] * sy, f[2] + r[2] * sx + up[2] * sy})));
+            }
+        });
+        return out;
+    }
+
+    /** Una lámina que mira a la cámara, acercada o alejada sin que cambie su tamaño a la vista. */
+    record Card(Who who, int[] pixels, double[] right, double[] up, double[] away, double near) {}
+
+    int ray(List<Who> people, List<Card> cards, double[] d) {
+        double best = 1e9;
+        int rgb = sky(d);
+        if (d[1] < 0) {
+            double t = -eye[1] / d[1];
+            double x = eye[0] + d[0] * t, z = eye[2] + d[2] * t;
+            if (place != Place.GYM || z > -4) { best = t; rgb = floor(x, z, people); }
+        }
+        for (Who p : people) for (Box b : BODY) {
+            double[] hit = box(p, b, d, best);
+            if (hit != null) { best = hit[0]; rgb = (int) hit[1]; }
+        }
+        double[][] over = new double[cards.size()][];
+        for (int i = 0; i < cards.size(); i++) {
+            Card c = cards.get(i);
+            // El plano pasa por los pies y se mueve hacia la cámara.
+            double[] o = sub(new double[] {c.who.x, 0, c.who.z}, eye);
+            for (int k = 0; k < 3; k++) o[k] *= c.near;
+            double t = dot(o, c.away) / dot(d, c.away);
+            if (t <= 0 || t >= best) continue;
+            double[] q = {d[0] * t - o[0], d[1] * t - o[1], d[2] * t - o[2]};
+            int px = (int) Math.floor(dot(q, c.right) / c.near * AuraPainter.DENSITY + AuraPainter.WIDTH / 2.0), py = (int) Math.floor(dot(q, c.up) / c.near * AuraPainter.DENSITY + AuraPainter.FEET);
+            if (px < 0 || py < 0 || px >= AuraPainter.WIDTH || py >= AuraPainter.HEIGHT) continue;
+            over[i] = new double[] {t, c.pixels[py * AuraPainter.WIDTH + px]};
+        }
+        java.util.Arrays.sort(over, (a, b) -> Double.compare(b == null ? -1 : b[0], a == null ? -1 : a[0]));
+        for (double[] o : over) if (o != null) { int c = (int) o[1]; rgb = blend(rgb, c, (c >>> 24) / 255.0); }
+        return rgb;
+    }
+
+    double[] box(Who p, Box b, double[] d, double limit) {
+        double cs = Math.cos(-p.turn), sn = Math.sin(-p.turn), ox = eye[0] - p.x, oz = eye[2] - p.z;
+        double[] o = {(ox * cs + oz * sn) / PX, eye[1] / PX, (-ox * sn + oz * cs) / PX}, v = {d[0] * cs + d[2] * sn, d[1], -d[0] * sn + d[2] * cs};
+        for (int k = 0; k < 3; k++) o[k] -= b.pivot[k];
+        turn(o, b); turn(v, b);
+        for (int k = 0; k < 3; k++) o[k] += b.pivot[k];
+        double in = -1e9, out = 1e9;
+        int axis = 0;
+        for (int k = 0; k < 3; k++) {
+            double lo = (b.at[k] - b.fat - o[k]) / v[k], hi = (b.at[k] + b.size[k] + b.fat - o[k]) / v[k];
+            if (lo > hi) { double s = lo; lo = hi; hi = s; }
+            if (lo > in) { in = lo; axis = k; }
+            out = Math.min(out, hi);
+        }
+        if (in > out || in <= 0 || in * PX >= limit) return null;
+        double[] q = new double[3];
+        for (int k = 0; k < 3; k++) q[k] = Math.max(0, Math.min(0.9999, (o[k] + v[k] * in - b.at[k] + b.fat) / (b.size[k] + 2 * b.fat)));
+        int bw = (int) b.size[0], bh = (int) b.size[1], bd = (int) b.size[2], tu, tv;
+        double light;
+        if (axis == 2) { boolean fr = v[2] < 0; tu = fr ? bd + (int) (q[0] * bw) : 2 * bd + bw + (int) ((1 - q[0]) * bw * 0.9999); tv = bd + (int) ((1 - q[1]) * bh * 0.9999); light = 0.82; }
+        else if (axis == 0) { boolean right = v[0] > 0; tu = right ? (int) (q[2] * bd) : bd + bw + (int) ((1 - q[2]) * bd * 0.9999); tv = bd + (int) ((1 - q[1]) * bh * 0.9999); light = 0.66; }
+        else { boolean top = v[1] < 0; tu = (top ? bd : bd + bw) + (int) (q[0] * bw); tv = (int) (q[2] * bd); light = top ? 1 : 0.5; }
+        int c = p.skin.getRGB(b.u + tu, b.v + tv);
+        if (c >>> 24 < 128) return null;
+        return new double[] {in * PX, blend(0, c, light * (place == Place.NIGHT ? 0.42 : place == Place.GYM ? 0.9 : 1))};
+    }
+
+    static void turn(double[] v, Box b) {
+        double c = Math.cos(-b.rz), s = Math.sin(-b.rz), x = v[0] * c - v[1] * s, y = v[0] * s + v[1] * c;
+        c = Math.cos(-b.rx); s = Math.sin(-b.rx);
+        v[0] = x; v[1] = y * c - v[2] * s; v[2] = y * s + v[2] * c;
+    }
+
+    int sky(double[] d) {
+        double t = Math.max(0, Math.min(1, d[1] * 1.6 + 0.1));
+        return switch (place) {
+            case DAY -> blend(0xBFD8FF, 0x6FA4F5, t);
+            case NIGHT -> blend(0x141A2A, 0x070A14, t);
+            case GYM -> { double z = (-4 - eye[2]) / d[2], x = eye[0] + d[0] * z, y = eye[1] + d[1] * z; yield blend(0x3A372B, 0x24231C, Math.floorMod((int) Math.floor(x * 0.8), 2) * 0.35 + (Math.floorMod((int) Math.floor(y * 16), 24) == 0 ? 0.5 : 0)); }
+        };
+    }
+
+    int floor(double x, double z, List<Who> people) {
+        int px = (int) Math.floor(x * 16), pz = (int) Math.floor(z * 16), c;
+        java.util.Random rnd = new java.util.Random(px * 341873128712L + pz * 132897987541L);
+        rnd.nextInt();
+        double n = rnd.nextDouble();
+        if (place == Place.GYM) c = blend(0xC79A4B, Math.floorMod(px, 8) == 0 ? 0x7A5524 : 0xA87C36, Math.floorMod(px, 8) == 0 ? 0.6 : n * 0.5);
+        else c = blend(0x5E8E3C, 0x86B455, n);
+        double shadow = 1;
+        for (Who p : people) { double r = Math.hypot(x - p.x, z - p.z); if (r < 0.5) shadow = 0.72; }
+        double far = Math.min(1, Math.hypot(x - eye[0], z - eye[2]) / 60);
+        c = blend(0, c, shadow * (place == Place.NIGHT ? 0.22 : 0.92));
+        return place == Place.GYM ? c : blend(c, place == Place.DAY ? 0xBFD8FF : 0x141A2A, far * far);
+    }
+
+    static int blend(int a, int b, double t) {
+        int out = 0;
+        for (int s = 16; s >= 0; s -= 8) out |= (int) Math.max(0, Math.min(255, (a >> s & 255) * (1 - t) + (b >> s & 255) * t)) << s;
+        return out;
+    }
+
+    static double[] sub(double[] a, double[] b) { return new double[] {a[0] - b[0], a[1] - b[1], a[2] - b[2]}; }
+    static double dot(double[] a, double[] b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+    static double[] cross(double[] a, double[] b) { return new double[] {a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]}; }
+    static double[] norm(double[] a) { double l = Math.sqrt(dot(a, a)); return new double[] {a[0] / l, a[1] / l, a[2] / l}; }
+
+    public static void main(String[] args) throws Exception {
+        String skins = args[0], out = args[1];
+        int frames = Integer.parseInt(args[2]), k = args.length > 3 ? Integer.parseInt(args[3]) : 1, first = args.length > 4 ? Integer.parseInt(args[4]) : 0;
+        BufferedImage gon = ImageIO.read(new File(skins, "gon.png")), killua = ImageIO.read(new File(skins, "killua.png"));
+        AuraPainter.Shape ren = AuraPainter.Shape.REN;
+        Prueba gym = new Prueba(634 * k, 360 * k, Place.GYM, new double[] {0, 2.05, 9.2}, new double[] {0, 1.55, 0}, 25);
+        Prueba front = new Prueba(420 * k, 480 * k, Place.DAY, new double[] {0, 2.1, 7.4}, new double[] {0, 1.65, 0}, 36);
+        Prueba side = new Prueba(420 * k, 480 * k, Place.DAY, new double[] {7.4, 2.1, 0}, new double[] {0, 1.65, 0}, 36);
+        Prueba top = new Prueba(420 * k, 480 * k, Place.DAY, new double[] {0, 8.6, 1.9}, new double[] {0, 0.9, 0.0}, 36);
+        long spent = 0;
+        for (int i = 0; i < frames; i++) {
+            int beat = 40 + first + i;
+            List<Who> two = List.of(new Who(-1.62, 0, 0, killua, 0xFFFFFF, 3), new Who(1.62, 0, 0, gon, 0xFFFFFF, 8)), one = List.of(new Who(0, 0, 0, gon, 0xFFD700, 8));
+            ImageIO.write(gym.draw(two, ren, beat), "png", new File(out, "gym_%02d.png".formatted(i)));
+            ImageIO.write(front.draw(one, ren, beat), "png", new File(out, "front_%02d.png".formatted(i)));
+            ImageIO.write(side.draw(one, ren, beat), "png", new File(out, "side_%02d.png".formatted(i)));
+            ImageIO.write(top.draw(one, ren, beat), "png", new File(out, "top_%02d.png".formatted(i)));
+        }
+        AuraPainter p = new AuraPainter();
+        for (int i = 0; i < 400; i++) { if (i == 200) spent = System.nanoTime(); p.paint(ren, 0xFFD700, 1, i, 0.3F, 0); }
+        System.out.printf("pintar una vez: %.2f ms%n", (System.nanoTime() - spent) / 200e6);
+    }
+}
