@@ -245,7 +245,8 @@ Inframundo. Doc: `DISENO-GACHA.md`.
   `client/dev/ConnectedCheck`. Y en todas las pruebas del cliente, cada mensaje se escribe y se vuelve a leer (`network/Wire`): la línea `RED en` dice cuáles no han salido.
 - **Con otros mods**: la CI repite `pantallas` y `guaridas` con los más usados de la 1.21.1 puestos (Sodium, Iris, Lithium…). Cuáles y en qué versión: `.github/mods-populares.txt`.
 - **Renderers GeckoLib**: `NenNpcRenderer` (NPCs), `NenProjectileRenderer` (formas+tinte+escala), `SmokeSoldierRenderer`, `NenBeastRenderer`.
-- **Auras/efectos 3D**: `NenAuraRenderer` (aura de llama), `client/pose/EnergyRenderer` (energía al cargar). Con **config `visuals_3d`** (opt-out purista).
+- **El aura** 🔀: `client/aura/` la pinta en otro hilo y la pone alrededor de jugadores, enemigos y jefes; en primera persona, en los bordes y las manos. Lo que se sabe de cada uno lo cuenta `nen/system/AuraLook`. Doc: `DISENO-AURA.md`. La energía al
+  cargar es `client/pose/EnergyRenderer`. Se quitan o se aligeran en **`visuals_3d`**.
 - **Red**: 67 paquetes. **Config** (`NenConfig`): regen, ren, xp, meditación, ko, combate, impacto, hatsu, talismán, teléfono, clan, beast, nen_items, ore_reveal, **visuals_3d**, etc.
 - **Balance nuevo en partidas viejas**: `BalanceUpdate` compara el archivo de configuración con los valores de fábrica con los que se escribió y
   sube los que nadie haya tocado. Cambiar un número en `NenConfig` basta: no hay que apuntarlo en ningún otro sitio.

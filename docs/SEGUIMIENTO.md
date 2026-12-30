@@ -8,8 +8,8 @@
 
 | | |
 |---|---|
-| **Recién hecho** | [El Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **el aura al cargar Nen**, luego el aspecto de los Hatsus por lotes, y después las otras bestias. En el resto del mod, [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
+| **Recién hecho** | [El aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **el aspecto de los Hatsus por lotes**, y después las otras bestias. En el resto del mod, [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
 | **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
 | **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289 y T300–T303 |
 
@@ -806,12 +806,36 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T301 | Fundirse con el Pegaso | #333 | 🔀 | `/hxh fusion pegaso 100` y la J. Con y sin armadura, y con la túnica puesta |
 | T302 | Los puños en primera persona | #333 | 🔀 | ¿Molestan para apuntar? ¿Se nota que son cascos? |
 | T303 | La ráfaga desde tus ojos | #333 | 🔀 | ¿Ves a quién pegas? |
+| T304 | El aura de cada técnica | #334 | 🔀 | X, R, K e Y, en tercera persona. ¿Se distinguen? ¿Se te ve por dentro? |
+| T305 | Encender el Ren | #334 | 🔀 | ¿Tiene fuerza? ¿Se hace pesado de tanto usarlo? |
+| T306 | El aura en primera persona | #334 | 🔀 | En Ren y cargando un Hatsu. **¿Molesta para apuntar?** |
+| T307 | El Ryu y el Ko | #334 | 🔀 | Pegar, correr y saltar en Ryu. ¿Se ve ir al brazo y a las piernas? |
+| T308 | El aura de enemigos y jefes | #334 | 🔀 | Un cazador, un campamento y un jefe entero. ¿Se nota cuándo se pone serio? Blanca hasta mirarla con Gyo |
+| T309 | Lo que cuesta | #334 | 🔀 | Los fotogramas por segundo solo y con mucha gente, en completa y en ligera. Mejor si es con Sodium |
+| T310 | Con Iris y un paquete de sombras | #334 | 🔀 | ¿Tiene sus tonos o sale toda blanca? |
 
 ---
 
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-30 — El aura nueva, en el juego (#334)
+
+- **Hecho:** el aura de llamas en jugadores, enemigos y jefes: Ten, Ren, Ken, Ryu, Ko, Zetsu, el estallido, la carga de un Hatsu, correr, poca aura y la primera persona. Cómo está hecha: [`DISENO-AURA.md`](DISENO-AURA.md).
+- **Pedido por el autor:** fuera el cono y las partículas de antes. El contorno brillante se queda como opción, y otro ajuste deja elegir entre la completa y una más ligera.
+- **Decidido:** el contorno viene apagado, y en un servidor manda el servidor: deja ver a través de las paredes.
+- **Pedido por el autor:** la de un enemigo sale blanca hasta que lo miras con Gyo. Los tuyos y quien te enseña, siempre de su color.
+- **Decidido:** a un jefe se le ve en Ken, en Ren desde que se pone serio, y se le apaga al aturdirlo. Por dentro no cambia nada.
+- **Lo que cuesta:** pintarla lleva de 0,4 a 1,2 ms, y la pinta otro hilo. Son la mitad o menos que en la primera prueba, con el mismo dibujo.
+- **Sin comprobar:** nada se ha visto dentro del juego. Las fotos las saca la nube y están en [`CAPTURAS-PENDIENTES.md`](CAPTURAS-PENDIENTES.md). Iris con un paquete de sombras tampoco lo prueba la CI.
+- **Sin probar por el autor:** T304–T310.
+
+### 2026-12-30 — El aura nueva, dibujada fuera del juego
+
+- **Hecho:** la forma del aura en [`DISENO-AURA.md`](DISENO-AURA.md): Ten, Ren, Ken, Ryu, Ko, Zetsu, el estallido al encender el Ren y los seis colores, de día y de noche. La pinta `client/aura/AuraPainter`, que todavía no usa nadie.
+- **Aprobado por el autor:** la forma del Ren.
+- **Quedó pendiente** para la entrada de arriba: su visto bueno a lo demás, el Ryu, el contorno brillante y aligerarla.
 
 ### 2026-12-30 — El Pegaso en Blockbench (#333)
 

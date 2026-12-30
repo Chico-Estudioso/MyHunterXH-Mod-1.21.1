@@ -37,6 +37,8 @@ public final class NenClientModEvents {
 
     @SubscribeEvent
     public static void onRegisterGuiLayers(final RegisterGuiLayersEvent event) {
+        // Las llamas de los bordes, por debajo de todo lo demás.
+        event.registerBelowAll(MyHunterXH.id("aura_edges"), com.myhunterxh.client.aura.FirstPersonAura::edges);
         event.registerAbove(VanillaGuiLayers.FOOD_LEVEL,
                 MyHunterXH.id("nen_hud"), new NenHudRenderer());
         // El feedback (toasts y destellos) se dibuja por encima del HUD.

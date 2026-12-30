@@ -27,6 +27,20 @@ habilidad nata, cuando el autor apruebe la primera bestia.
 - Con `visuals_3d` apagado, todo como antes. No cambia ningún número de daño, vida ni recarga.
 - Se prueba con `/hxh fusion pegaso 100` y la J. Todavía no se ofrece al renacer.
 
+## [0.107.0] — 2026-12-30 — El aura de llamas
+
+**El aura alrededor del cuerpo, hecha de nuevo: llamas con puntas, como en el anime. Se van el cono y las partículas de antes.**
+
+- **Cada técnica tiene la suya.** El Ten es pequeño y tranquilo; el Ren, grande y con puntas que cambian sin parar; el Ken, firme; el Ryu corre al brazo que pega o a las piernas; en el Ko está toda en el puño; el Zetsu se recoge y se apaga.
+- **Encender el Ren** revienta: jirones, líneas, una onda por el suelo y piedras del bloque que pisas.
+- **Al cargar un Hatsu** crece y tira hacia donde se junta la energía.
+- **Al correr** se echa hacia atrás, con poca aura encoge y parpadea, y con más nivel es algo mayor.
+- **En primera persona** sale por los bordes de la pantalla y en las manos. El centro queda libre para apuntar.
+- **Se ve en todos:** los demás jugadores, los enemigos con Nen y los jefes. A un jefe se le nota cuándo se pone serio y cuándo está aturdido.
+- **La de un enemigo sale blanca** hasta que lo miras con Gyo. Entonces coge el color de su tipo y ya no lo pierde.
+- **Tres ajustes** en `visuals_3d`: quitarla, dejarla ligera (`aura_detail`) y el contorno brillante de antes (`aura_outline`), que ahora viene apagado.
+- No cambia ningún número de daño, defensa ni coste.
+
 ## [0.104.0] — 2026-12-27 — Los Hatsus de nacimiento
 
 **Cada raza nace con un Hatsu que nadie más tiene. Se despierta solo a nivel 20 y no se pierde al renacer.**

@@ -3,12 +3,14 @@ package com.myhunterxh.client.pose;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.client.aura.AuraRenderer;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.hatsu.CastFocus;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.custom.CustomHatsuTechnique;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.CastPosePacket;
 import com.myhunterxh.network.CastPosePacket.Phase;
 import net.minecraft.client.Minecraft;
@@ -269,9 +271,14 @@ public final class CastPoses {
         return f != null ? f : RestPoses.frame(player, partial);
     }
 
-    /** Ko preparado: el puño lleva la energía encima, sin postura. */
+    /** ¿Lleva el Ko preparado? Lo de los demás solo se sabe si no lo han escondido. */
+    public static boolean isArmed(Player player) {
+        return ARMED.containsKey(player.getId()) || player == Minecraft.getInstance().player && NenCapabilityProvider.get(player).isKoArmed();
+    }
+
+    /** Ko preparado sin el aura dibujada: el puño lleva la energía encima, sin postura. Con ella, ya se ve en el puño. */
     private static Frame koFrame(Player player, float partial) {
-        CastPosePacket p = ARMED.get(player.getId());
+        CastPosePacket p = AuraRenderer.isOn() ? null : ARMED.get(player.getId());
         if (p == null) return null;
         return new Frame(Phase.ARM, CastFocus.FIST, p.nenType(), p.color(), null, null, 0.0F, 0.7F, 0.0F, -1.0F,
                 0.0F, ticks + partial);

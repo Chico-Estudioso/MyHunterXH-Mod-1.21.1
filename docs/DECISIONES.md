@@ -4,7 +4,7 @@
 
 Con cada una va lo que haré si dices que sí. Para contestar basta con «sí a todo el grupo 1», o con los números que cambiarías.
 
-Última actualización: **2026-12-27**
+Última actualización: **2026-12-30**
 
 ## 1. La escena del primer renacer
 
@@ -70,6 +70,8 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 ## Cerradas hace poco
 
 - ✅ **R18 a R21** (2026-12-27): La Caldera entera, como está en [`DISENO-LA-CALDERA.md`](DISENO-LA-CALDERA.md): su historia, el primer autómata, las tres distintas y la Prensa. **Es lo siguiente que se construye.**
+- ✅ **El aura nueva** (2026-12-30): entra como en los dibujos, y el cono y las partículas de antes se borran. El contorno brillante se queda como opción. Un ajuste deja elegir entre la completa, que viene de serie, y una más ligera.
+- ✅ **El aura de un enemigo** (2026-12-30): blanca hasta que lo miras con Gyo.
 - ✅ **Control de sangre** (2026-12-27): cuesta aura y un poco de sangre, no solo sangre.
 - ✅ **R6, R7, R8 y R13 a R17** (2026-12-27): todo lo de las razas, como está en [`DISENO-RAZAS.md`](DISENO-RAZAS.md), con dos cambios: los nombres son **Huésped, mollogones y Rampage**, y las formas de pelea duran 45 segundos en vez de un minuto. Ya están las tres primeras partes en el juego; faltan las aldeas y las formas.
 - ✅ **R1, R2, R3, R5 y R12** (2026-12-26): se reinicia lo que piensa la gente, alguien te ve renacer, el último enemigo es el Sin Nombre, la raza se elige, y el orden de las fases.

@@ -46,6 +46,29 @@ public final class NenRenderTypes extends RenderType {
         return ENERGY.apply(texture);
     }
 
+    /** Láminas del aura: color normal, no solo luz sumada, así que también tiene tonos oscuros. Se ven igual de noche. Se dibujan en el orden en que se piden. */
+    private static final java.util.function.Function<net.minecraft.resources.ResourceLocation, RenderType> AURA = net.minecraft.Util.memoize(texture -> aura(texture, false, false));
+    /** Lo mismo con un paquete de sombras: Iris suma siempre la luz de lo que usa el sombreador de los ojos, y ahí los tonos oscuros no se verían. */
+    private static final java.util.function.Function<net.minecraft.resources.ResourceLocation, RenderType> AURA_PACK = net.minecraft.Util.memoize(texture -> aura(texture, true, false));
+    /** Y para la mano en primera persona, que se dibuja cuando el mundo ya está acabado. */
+    private static final java.util.function.Function<net.minecraft.resources.ResourceLocation, RenderType> AURA_HAND = net.minecraft.Util.memoize(texture -> aura(texture, false, true));
+    private static final java.util.function.Function<net.minecraft.resources.ResourceLocation, RenderType> AURA_HAND_PACK = net.minecraft.Util.memoize(texture -> aura(texture, true, true));
+
+    public static RenderType aura(net.minecraft.resources.ResourceLocation texture) { return (ShaderPacks.inUse() ? AURA_PACK : AURA).apply(texture); }
+    public static RenderType auraHand(net.minecraft.resources.ResourceLocation texture) { return (ShaderPacks.inUse() ? AURA_HAND_PACK : AURA_HAND).apply(texture); }
+
+    private static RenderType aura(net.minecraft.resources.ResourceLocation texture, boolean pack, boolean hand) {
+        RenderType.CompositeState.CompositeStateBuilder state = RenderType.CompositeState.builder()
+                .setShaderState(pack ? RENDERTYPE_ENTITY_TRANSLUCENT_SHADER : RENDERTYPE_EYES_SHADER)
+                .setTextureState(new TextureStateShard(texture, false, false))
+                .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                .setOutputState(hand ? MAIN_TARGET : PARTICLES_TARGET)
+                .setCullState(NO_CULL)
+                .setWriteMaskState(COLOR_WRITE);
+        if (pack) state.setLightmapState(LIGHTMAP).setOverlayState(OVERLAY);
+        return create("myhunterxh_aura" + (hand ? "_hand" : "") + (pack ? "_pack" : ""), DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1536, false, false, state.createCompositeState(false));
+    }
+
     /** Aura que se siente a través de la roca: suma luz y no mira si hay algo delante. */
     public static final RenderType AURA_THROUGH = create(
             "myhunterxh_aura_through",

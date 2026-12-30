@@ -322,13 +322,8 @@ public final class NenClientGameEvents {
             }
         }
 
-        // Particulas de aura (Gyo) de entidades cercanas.
         if (mc.isPaused()) return;
         double radius = 24.0;
-        for (LivingEntity entity : mc.level.getEntitiesOfClass(LivingEntity.class,
-                mc.player.getBoundingBox().inflate(radius))) {
-            AuraParticleHandler.emitFor(entity);
-        }
 
         // En: resaltado de percepcion de las entidades con aura dentro del radio (solo este cliente).
         INenCapability localCap = mc.player.getData(ModCapabilities.NEN);
@@ -345,7 +340,7 @@ public final class NenClientGameEvents {
         if (localCap != null && GyoHandler.isActive(localCap)) {
             for (LivingEntity entity : mc.level.getEntitiesOfClass(LivingEntity.class,
                     mc.player.getBoundingBox().inflate(radius))) {
-                if (entity == mc.player) continue;
+                if (entity == mc.player || com.myhunterxh.client.aura.AuraRenderer.shows(entity)) continue;
                 AuraParticleHandler.emitGyoReveal(entity);
             }
         }
