@@ -8,9 +8,10 @@ Pedido por el autor el 2026-12-30: es lo más urgente del mod. Sustituye al cono
 
 | Parte | Cómo está |
 |---|---|
-| Primera prueba del Ren: de frente, de lado y desde arriba | 🎨 Hecha, a la espera del autor |
-| Ten, Ken, Ryu, Ko, Zetsu, el estallido y la carga de un Hatsu | ⬜ Con el Ren aprobado |
-| Meterla en el juego | ⬜ Con todo aprobado |
+| La forma del Ren | 🎨 Aprobada por el autor (2026-12-30) |
+| Ten, Ken y los seis colores, de día y de noche | 🎨 Hechos, a la espera del autor |
+| Meterla en el juego | ⬜ Con su visto bueno |
+| Ryu, Ko, Zetsu, el estallido al encender y la carga de un Hatsu | ⬜ Con ella ya en el juego, porque dependen de cómo se mueva el cuerpo |
 
 ## Cómo es
 
@@ -20,6 +21,25 @@ Pedido por el autor el 2026-12-30: es lo más urgente del mod. Sustituye al cono
 - **Se mueve a saltos,** doce veces por segundo. Cada punta nace, crece y se suelta por su cuenta, y vuelve a salir en otro sitio y de otro largo: no se repite.
 - **Desde arriba** las puntas se abren como una estrella, para que se lea igual.
 - **Las lenguas largas, los bordes rotos y las líneas de tensión** se guardan para el momento de encender el Ren y para la carga al máximo.
+
+## Cada técnica
+
+![Ten, Ren y Ken, de frente y de lado, de día y de noche](img/aura-tecnicas.jpg)
+
+| Técnica | Qué la distingue |
+|---|---|
+| **Ten** | La misma envoltura en pequeño: sigue los hombros y la cabeza, sin escalones. Ondea despacio y le suben hilos de vapor |
+| **Ren** | La grande: cuatro escalones, puntas que cambian sin parar, trozos que se sueltan y chispas |
+| **Ken** | Más baja que el Ren e igual de ancha. Borde el doble de grueso, por dentro más cargada, y las puntas casi quietas. No suelta nada |
+
+## Los seis colores
+
+![El Ren en los seis colores, de día y de noche](img/aura-colores.jpg)
+
+El tono vivo se corre hacia el cian o el magenta, y el oscuro hacia el azul o el rojo: por eso el azul tiene un borde marino y el morado manchas rosas. Dos no siguen la regla, porque de noche se ensuciaban:
+el rojo va al rosa vivo y el dorado al ámbar. Vale también para los colores que se eligen en el Espejo.
+
+*Dibujos hechos con el código del mod, fuera del juego.*
 
 ## Cómo está hecha
 

@@ -1,7 +1,8 @@
 """Enseña el aura fuera del juego, con el mismo código que la pinta dentro (client/aura/AuraPainter).
 
-    python probar.py                 → build/aura/ren.png y ren.gif
-    python probar.py foto.png        → lo mismo, con esa foto al lado para comparar la silueta
+    python probar.py                       → build/aura/ren, tecnicas y colores, en .png y .webp
+    python probar.py tecnicas              → solo esa escena
+    python probar.py ren foto.png          → con esa foto al lado, para comparar la silueta
 
 La foto de referencia no se guarda en el repositorio: no es nuestra.
 """
@@ -13,41 +14,53 @@ REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "build/aura"
 SKINS = REPO / "src/main/resources/assets/myhunterxh/textures/entity"
 BACK, INK, FRAMES = (20, 22, 26), (235, 238, 242), 36
+TYPES = ("Potenciador", "Transmutador", "Emisor", "Conjurador", "Manipulador", "Especialista")
 
 
-def sheet(folder, i, k, photo):
-    img, font = Image.new("RGB", (1290 * k, 908 * k), BACK), ImageFont.truetype("segoeui.ttf", 15 * k)
+def cells(scene, photo):
+    """Qué va en cada lámina: nombre de la foto, texto, sitio. Y el tamaño de todo."""
+    if scene == "ren":
+        gym = 651 if photo else 328
+        return [("gym", "El Ren del mod, en blanco", gym, 28)] + [(n, t, 5 + i * 428, 419) for i, (n, t) in enumerate((("front", "De frente"), ("side", "De lado"), ("top", "Desde arriba")))], (1290, 908)
+    if scene == "tecnicas":
+        views = ("de frente, de día", "de lado, de día", "de frente, de noche", "de lado, de noche")
+        return [(f"t{i}{j}", f"{name} {view}", 5 + j * 306, 28 + i * 358) for i, name in enumerate(("Ten", "Ren", "Ken")) for j, view in enumerate(views)], (1229, 1079)
+    return [(f"c{i}{j}", name if i == 0 else "", 5 + j * 306, 28 + i * 336) for i in range(2) for j, name in enumerate(TYPES)], (1841, 700)
+
+
+def sheet(scene, folder, i, k, photo):
+    places, (w, h) = cells(scene, photo)
+    img, font = Image.new("RGB", (w * k, h * k), BACK), ImageFont.truetype("segoeui.ttf", 15 * k)
     draw = ImageDraw.Draw(img)
-    gym = 651 if photo else 328
-    if photo:
+    if photo and scene == "ren":
         img.paste(photo.resize((634 * k, 360 * k), Image.LANCZOS), (5 * k, 28 * k))
         draw.text((8 * k, 4 * k), "Referencia", font=font, fill=INK)
-    img.paste(Image.open(folder / f"gym_{i:02d}.png"), (gym * k, 28 * k))
-    draw.text(((gym + 3) * k, 4 * k), "El Ren del mod, en blanco", font=font, fill=INK)
-    for n, (name, text) in enumerate((("front", "De frente"), ("side", "De lado"), ("top", "Desde arriba"))):
-        img.paste(Image.open(folder / f"{name}_{i:02d}.png"), ((5 + n * 428) * k, 419 * k))
-        draw.text(((8 + n * 428) * k, 394 * k), text, font=font, fill=INK)
+    for name, text, x, y in places:
+        img.paste(Image.open(folder / f"{name}_{i:02d}.png"), (x * k, y * k))
+        draw.text(((x + 3) * k, (y - 25) * k), text, font=font, fill=INK)
     return img
 
 
 def main():
-    photo = None
-    if len(sys.argv) > 1:
-        photo = Image.open(sys.argv[1]).convert("RGB")
+    asked = [a for a in sys.argv[1:] if a in ("ren", "tecnicas", "colores")] or ["ren", "tecnicas", "colores"]
+    photo = next((Image.open(a).convert("RGB") for a in sys.argv[1:] if a not in asked), None)
+    if photo:
         photo = photo.crop((0, photo.height - round(photo.width * 360 / 634), photo.width, photo.height))
-    for d in ("clases", "grande", "mov"):
-        (OUT / d).mkdir(parents=True, exist_ok=True)
+    (OUT / "clases").mkdir(parents=True, exist_ok=True)
     subprocess.run(["javac", "-encoding", "UTF-8", "-d", OUT / "clases", REPO / "src/main/java/com/myhunterxh/client/aura/AuraPainter.java", Path(__file__).with_name("Prueba.java")], check=True)
-    run = lambda *a: subprocess.Popen(["java", "-cp", OUT / "clases", "Prueba", SKINS, *map(str, a)])
-    for job in [run(OUT / "mov", FRAMES), run(OUT / "grande", 1, 2, 7)]:
-        if job.wait():
-            sys.exit("MAL: no se ha podido dibujar")
-    sheet(OUT / "grande", 0, 2, photo).save(OUT / "ren.png", optimize=True)
-    moves = [sheet(OUT / "mov", i, 1, photo).resize((968, 681), Image.LANCZOS) for i in range(FRAMES)]
-    palette = moves[0].quantize(200, method=Image.MEDIANCUT)
-    moves = [m.quantize(palette=palette, dither=Image.NONE) for m in moves]
-    moves[0].save(OUT / "ren.gif", save_all=True, append_images=moves[1:], duration=83, loop=0)
-    print("build/aura/ren.png", "build/aura/ren.gif")
+    jobs = []
+    for scene in asked:
+        for kind, *how in (("mov", FRAMES, 1, 0), ("grande", 1, 2, 7)):
+            folder = OUT / scene / kind
+            folder.mkdir(parents=True, exist_ok=True)
+            jobs.append(subprocess.Popen(["java", "-cp", OUT / "clases", "Prueba", SKINS, folder, *map(str, how), scene]))
+    if any([job.wait() for job in jobs]):
+        sys.exit("MAL: no se ha podido dibujar")
+    for scene in asked:
+        sheet(scene, OUT / scene / "grande", 0, 2, photo).save(OUT / f"{scene}.png", optimize=True)
+        moves = [sheet(scene, OUT / scene / "mov", i, 1, photo) for i in range(FRAMES)]
+        moves[0].save(OUT / f"{scene}.webp", save_all=True, append_images=moves[1:], duration=83, loop=0, quality=88, method=3)
+        print(f"build/aura/{scene}.png", f"build/aura/{scene}.webp")
 
 
 main()

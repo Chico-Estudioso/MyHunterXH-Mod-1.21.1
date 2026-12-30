@@ -22,9 +22,24 @@ public final class AuraPainter {
     /** Las puntas de más de cada escalón, además de la de cada lado. Son las que se ven desde arriba. */
     private static final int[] EXTRA = {13, 7, 4, 0};
 
-    /** El alto y el ancho en bloques, lo largas que son las puntas, y la fuerza: de 0, en calma, a 1, recién encendida. */
-    public record Shape(float height, float wide, float spikes, float fury) {
-        public static final Shape REN = new Shape(3.45F, 1.0F, 1.0F, 0.0F);
+    /**
+     * Cómo es cada técnica.
+     *
+     * @param height el alto, en bloques
+     * @param wide   el ancho, contando con que 1 es el del Ren para ese alto
+     * @param spikes lo largas que son las puntas; con 0 no hay escalones y es una capa lisa
+     * @param pace   lo despacio que cambia: 1 es a cada salto
+     * @param shed   cuánto se suelta: trozos de punta y chispas
+     * @param dense  lo cargado que va el velo junto al borde
+     * @param fury   la fuerza: de 0, en calma, a 1, recién encendida
+     */
+    public record Shape(float height, float wide, float spikes, int pace, float shed, float dense, float fury) {
+        public static final Shape TEN = new Shape(2.22F, 0.90F, 0.0F, 3, 0.0F, 0.5F, 0.0F);
+        public static final Shape REN = new Shape(3.45F, 1.0F, 1.0F, 1, 0.35F, 1.0F, 0.0F);
+        public static final Shape KEN = new Shape(2.95F, 1.14F, 0.85F, 9, 0.0F, 1.6F, 0.0F);
+
+        boolean smooth() { return spikes == 0; }
+        boolean firm() { return pace > 4; }
     }
 
     public final int[] front = new int[WIDTH * HEIGHT], back = new int[WIDTH * HEIGHT];
@@ -43,7 +58,8 @@ public final class AuraPainter {
         cos = (float) Math.cos(pitch);
         Arrays.fill(mask, false);
         Arrays.fill(level, (byte) 0);
-        cover(shape, seed, beat);
+        if (shape.smooth()) skin(shape, seed, beat);
+        else cover(shape, seed, Math.floorDiv(beat, shape.pace));
         plug();
         measure(deep, true, 1.0F);
         measure(away, false, 0.38F);
@@ -67,9 +83,31 @@ public final class AuraPainter {
         // Y la de en medio, la más alta.
         int key = seed * 17 + 5, turn = Math.floorDiv(beat, 3);
         float x = (rnd(key, turn) - 0.5F) * 0.05F * wide, up = (0.985F + 0.07F * rnd(key, turn + 50)) * tall, half = PEAK * wide;
-        triangle(at(half, 1.5708F, PEAK_FROM * tall), at(half, -1.5708F, PEAK_FROM * tall), at(Math.abs(x), x > 0 ? 1.5708F : -1.5708F, up));
+        triangle(across(half, PEAK_FROM * tall), across(-half, PEAK_FROM * tall), across(x, up));
         tube(0.7F * tall, (PEAK_FROM + 0.04F) * tall, half * 1.1F);
     }
+
+    /** El perfil de la capa lisa: hombros, cuello y cabeza, de los pies a la punta. */
+    private static final float[][] CALM = {{0, 0.80F}, {0.07F, 0.95F}, {0.28F, 1.0F}, {0.52F, 0.95F}, {0.64F, 0.86F}, {0.73F, 0.66F}, {0.84F, 0.54F}, {0.92F, 0.40F}, {0.97F, 0.22F}, {1.0F, 0.05F}};
+
+    /** Una capa lisa y pegada al cuerpo: es la misma envoltura en pequeño. Apenas ondea, y arriba le asoman tres puntas cortas. */
+    private void skin(Shape s, int seed, int beat) {
+        float r = STEPS[0][0] * s.height * s.wide, flow = beat / (float) s.pace;
+        now = 1;
+        int at = 0;
+        for (float u = 0; u < 1; u += 1 / (s.height * DENSITY)) {
+            while (u > CALM[at + 1][0]) at++;
+            float t = (u - CALM[at][0]) / (CALM[at + 1][0] - CALM[at][0]), wide = CALM[at][1] + (CALM[at + 1][1] - CALM[at][1]) * t;
+            tube(u * s.height, u * s.height + 1.01F / DENSITY, r * wide * (1 + 0.16F * (noise(u * 6 - flow * 0.4F, 3.5F, seed) - 0.5F)));
+        }
+        for (int k = -1; k <= 1; k++) {
+            float x = k * 0.34F + (noise(flow * 0.35F, k + 0.5F, seed + 4) - 0.5F) * 0.12F, low = (k == 0 ? 0.93F : 0.76F) * s.height, up = low + (k == 0 ? 0.30F : 0.40F) * (0.6F + 0.8F * noise(flow * 0.5F, k + 9.5F, seed + 5));
+            triangle(across(k * 0.30F - 0.13F, low), across(k * 0.30F + 0.13F, low), across(x, up));
+        }
+    }
+
+    /** Un punto del plano que mira a la cámara, a un lado u otro del cuerpo. */
+    private float[] across(float x, float height) { return at(Math.abs(x), x > 0 ? 1.5708F : -1.5708F, height); }
 
     /** Una punta: nace, crece, aguanta y se suelta. Al volver a nacer sale en otro sitio y de otro largo. */
     private void blade(Shape s, int seed, int beat, int step, int id, float angle, float tall, float wide, float size) {
@@ -77,7 +115,7 @@ public final class AuraPainter {
         int turn = Math.floorDiv(when, life), age = Math.floorMod(when, life);
         float[] tip = spike(s, key, turn, age / (float) (life - 1), step, angle, tall, wide, size, true);
         // El trozo que se soltó de la anterior: sube, encoge y desaparece.
-        if (age > 2 || rnd(key, turn + 900) > 0.35F + s.fury) return;
+        if (age > 2 || rnd(key, turn + 900) >= s.shed + s.fury) return;
         float[] old = spike(s, key, turn - 1, 1.0F, step, angle, tall, wide, size, false);
         float rise = (0.10F + 0.17F * age) * DENSITY, big = (3 - age) * 0.034F * DENSITY * (1 + s.fury);
         triangle(new float[] {old[0] - big, old[1] + rise}, new float[] {old[0] + big, old[1] + rise - big * 0.6F}, new float[] {old[0] + big * 0.3F, old[1] + rise + big * 3.2F});
@@ -86,7 +124,7 @@ public final class AuraPainter {
     /** Un pico recto: por fuera sube casi a plomo y por dentro baja en diagonal hasta el escalón siguiente. Devuelve dónde acaba. */
     private float[] spike(Shape s, int key, int turn, float age, int step, float angle, float tall, float wide, float size, boolean draw) {
         float[] st = STEPS[step];
-        float now = rnd(key, turn * 7 + 3), other = rnd(key, turn * 7 + 4), grown = age < 0.3F ? 0.7F + 0.3F * age / 0.3F : 1.0F + 0.12F * (age - 0.3F);
+        float now = rnd(key, turn * 7 + 3), other = rnd(key, turn * 7 + 4), grown = s.firm() ? 1.05F : age < 0.3F ? 0.7F + 0.3F * age / 0.3F : 1.0F + 0.12F * (age - 0.3F);
         angle += (rnd(key, turn * 7 + 5) - 0.5F) * (size < 1 ? 0.3F : 0.45F);
         float root = (st[1] + (other - 0.5F) * 0.045F) * tall, reach = (st[2] - st[1]) * (1.10F + 0.75F * now) * grown * s.spikes * size;
         float r = st[0] * wide * (1.0F + (now - 0.5F) * 0.05F), half = 0.24F + 0.10F * other, inner = step + 1 < STEPS.length ? STEPS[step + 1][0] : PEAK * 0.7F;
@@ -161,36 +199,38 @@ public final class AuraPainter {
     // --- El color ---
 
     private void colour(Shape s, int rgb, int seed, int beat) {
-        int dark = tone(rgb, false), vivid = tone(rgb, true), rim = mix(vivid, 0xFFFFFF, 0.60F), glow = mix(rgb, vivid, 0.35F);
+        float flow = beat / (float) Math.min(4, s.pace), soft = 1.2F + 3.4F * s.dense, full = s.smooth() ? 0.46F : Math.min(0.78F, 0.62F + 0.08F * s.dense);
+        int dark = tone(rgb, false), vivid = tone(rgb, true), rim = mix(vivid, 0xFFFFFF, 0.60F), glow = mix(rgb, vivid, 0.35F), warm = mix(rgb, dark, 0.24F);
         for (int y = 0; y < HEIGHT; y++) {
             // En el suelo el borde se apaga un poco: ahí solo posa.
             float ground = Math.min(1, 0.62F + Math.max(0, y - FEET + sin * 0.36F * s.height * s.wide * DENSITY) / (0.5F * DENSITY) * 0.38F);
             for (int x = 0; x < WIDTH; x++) {
                 int i = y * WIDTH + x;
                 front[i] = back[i] = 0;
-                float blot = noise(x * 0.085F, y * 0.06F - beat * 0.32F, seed) * 0.65F + noise(x * 0.2F, y * 0.14F - beat * 0.6F, seed + 9) * 0.35F;
+                float blot = noise(x * 0.085F, y * 0.06F - flow * 0.32F, seed) * 0.65F + noise(x * 0.2F, y * 0.14F - flow * 0.6F, seed + 9) * 0.35F;
                 if (!mask[i]) {
                     // Por fuera, el tono oscuro a jirones, que se estiran hacia arriba.
-                    float rag = 1.0F + (3.6F + 8 * s.fury) * Math.max(0, noise(x * 0.42F, y * 0.012F - beat * 0.55F, seed + 33) - 0.44F);
-                    if (away[i] <= rag && y > FEET - sin * 0.3F * s.height * s.wide * DENSITY) front[i] = argb(dark, 0.58F);
+                    float rag = (s.firm() ? 2.0F : 1.0F) + (s.firm() || s.smooth() ? 0 : 3.6F + 8 * s.fury) * Math.max(0, noise(x * 0.42F, y * 0.012F - flow * 0.55F, seed + 33) - 0.44F);
+                    if (away[i] <= rag) front[i] = argb(dark, (s.smooth() ? 0.32F : 0.58F) * ground);
                     continue;
                 }
-                float d = deep[i], thread = noise(x * 0.45F, y * 0.03F - beat * 0.15F, seed + 21);
-                float veil = steps(0.70F * (float) Math.exp((1 - d) / 4.6F) + 0.03F + (thread > 0.68F ? 0.05F : 0));
-                if (d <= 1) front[i] = argb(rim, 0.94F * ground);
-                else front[i] = argb(d < 4 ? glow : blot > 0.56F ? vivid : rgb, veil * ground);
+                float d = deep[i], thread = noise(x * 0.45F, y * 0.03F - flow * 0.15F, seed + 21);
+                float veil = steps(full * (float) Math.exp((1 - d) / soft) + 0.03F * s.dense + (thread > 0.68F ? 0.05F : 0));
+                if (d <= (s.firm() ? 2 : 1)) front[i] = argb(rim, (s.smooth() ? 0.74F : 0.94F) * ground);
+                else front[i] = argb(d < 4 ? glow : blot > 0.56F ? vivid : warm, veil * ground);
                 // Los escalones de delante se adivinan, sobre todo desde arriba.
                 if (d > 2 && y > 0 && x > 0 && sin > 0.3F && (level[i] != level[i - 1] || level[i] != level[i - WIDTH])) front[i] = argb(glow, 0.12F + 0.38F * sin);
                 // Las manchas van detrás del cuerpo: oscuras hacia fuera, vivas hacia dentro.
                 float heart = Math.min(1, d / 14);
-                if (blot > 0.57F) back[i] = argb(mix(rgb, vivid, heart), 0.30F - 0.08F * heart);
-                else if (blot < 0.41F - 0.06F * heart) back[i] = argb(dark, 0.28F - 0.16F * heart);
-                else back[i] = argb(rgb, 0.07F);
+                if (blot > 0.57F) back[i] = argb(mix(warm, vivid, heart), (0.30F - 0.08F * heart) * Math.min(1.2F, s.dense));
+                else if (blot < 0.41F - 0.06F * heart) back[i] = argb(dark, (0.28F - 0.16F * heart) * Math.min(1.2F, s.dense));
+                else back[i] = argb(warm, 0.07F * s.dense);
                 // Desde arriba, lo de detrás quedaría bajo el suelo: se pinta delante, más suave.
                 if (sin > 0.6F && (back[i] >>> 24) * 0.6F > (front[i] >>> 24)) front[i] = back[i] & 0xFFFFFF | (int) ((back[i] >>> 24) * 0.6F) << 24;
             }
         }
-        sparks(s, seed, beat, mix(rim, 0xFFFFFF, 0.5F));
+        if (s.smooth()) steam(s, seed, beat, rim);
+        else sparks(s, seed, beat, mix(rim, 0xFFFFFF, 0.5F));
     }
 
     /** A saltos, como si estuviera pintado con pocos tonos. */
@@ -198,7 +238,7 @@ public final class AuraPainter {
 
     /** Chispas claras que suben alrededor. */
     private void sparks(Shape s, int seed, int beat, int light) {
-        int many = 16 + (int) (30 * s.fury);
+        int many = (int) (46 * s.shed + 30 * s.fury);
         for (int k = 0; k < many; k++) {
             int key = seed + 7000 + k * 13, life = 10 + (int) (rnd(key, 1) * 10), when = beat + (int) (rnd(key, 2) * life), turn = Math.floorDiv(when, life);
             float age = Math.floorMod(when, life) / (float) life, a = rnd(key, turn + 5) * 6.2832F, r = (0.12F + 0.36F * rnd(key, turn + 6)) * s.height * s.wide;
@@ -206,6 +246,24 @@ public final class AuraPainter {
             int x = (int) p[0], y = (int) p[1];
             if (x < 1 || y < 1 || x >= WIDTH - 1 || y >= HEIGHT - 1 || (beat + k) % 5 == 0) continue;
             (Math.cos(a) > 0 ? front : back)[y * WIDTH + x] = argb(light, age > 0.8F ? 0.5F : 0.95F);
+        }
+    }
+
+    /** Hilos de vapor que suben despacio, se cimbrean y se deshacen. */
+    private void steam(Shape s, int seed, int beat, int rgb) {
+        for (int k = 0; k < 5; k++) {
+            int key = seed + 9000 + k * 17, life = 26 + (int) (rnd(key, 1) * 14), when = beat + (int) (rnd(key, 2) * life), turn = Math.floorDiv(when, life), age = Math.floorMod(when, life);
+            int column = WIDTH / 2 + (int) ((rnd(key, turn + 3) - 0.5F) * 1.7F * STEPS[0][0] * s.height * s.wide * DENSITY), top = HEIGHT - 1;
+            while (top > 0 && !mask[top * WIDTH + column]) top--;
+            // Nace pegado a la envoltura, se estira y se suelta por abajo.
+            int from = Math.max(0, age - 14), to = Math.min(age * 2, 24);
+            for (int n = from; n < to; n++) {
+                int y = top + 1 + n, x = column + Math.round(2.2F * (float) Math.sin(n * 0.30F - beat * 0.18F + k * 2) * Math.min(1, n / 6F));
+                if (x < 1 || x >= WIDTH - 1 || y >= HEIGHT || mask[y * WIDTH + x]) continue;
+                float thin = 0.80F * (1 - n / 30F) * Math.min(1, (life - age) / 8F);
+                front[y * WIDTH + x] = argb(rgb, thin);
+                if (n < 9) front[y * WIDTH + x + 1] = argb(rgb, thin * 0.45F);
+            }
         }
     }
 
@@ -226,7 +284,8 @@ public final class AuraPainter {
     static int tone(int rgb, boolean vivid) {
         float r = (rgb >> 16 & 255) / 255F, g = (rgb >> 8 & 255) / 255F, b = (rgb & 255) / 255F, max = Math.max(r, Math.max(g, b)), d = max - Math.min(r, Math.min(g, b));
         float h = d == 0 ? 0 : max == r ? (g - b) / d : max == g ? (b - r) / d + 2 : (r - g) / d + 4, sat = max == 0 ? 0 : d / max;
-        float near = vivid ? 2 * (float) Math.floor((h + 6.02F) / 2) + 1 - 6 : 2 * Math.round(h / 2);
+        // Dos que no siguen la regla: el rojo va al magenta y el dorado al ámbar, porque con el amarillo se ensucian de noche.
+        float near = !vivid ? 2 * Math.round(h / 2) : h < 0.3F ? -1 : h < 1 && sat > 0 ? 0.66F : 2 * (float) Math.floor((h + 0.02F) / 2) + 1;
         float most = vivid ? 0.55F : 0.42F;
         h += Math.max(-most, Math.min(most, near - h));
         sat = Math.min(1, sat * (vivid ? 0.80F : 1.2F));

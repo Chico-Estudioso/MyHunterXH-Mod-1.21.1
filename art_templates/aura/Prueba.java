@@ -165,26 +165,34 @@ public final class Prueba {
     static double[] cross(double[] a, double[] b) { return new double[] {a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]}; }
     static double[] norm(double[] a) { double l = Math.sqrt(dot(a, a)); return new double[] {a[0] / l, a[1] / l, a[2] / l}; }
 
+    static final int[] TYPES = {0xFFD700, 0x1E90FF, 0xFF2020, 0x32CD32, 0x9B30FF, 0xFF69B4};
+    static final String[] FACES = {"gon", "killua", "leorio", "kurapika", "illumi", "pairo"};
+    static final double[] FRONT = {0, 2.1, 7.4}, SIDE = {7.4, 2.1, 0}, TOP = {0, 8.6, 1.9};
+
+    record Shot(String name, Prueba view, AuraPainter.Shape shape, List<Who> people) {}
+
+    /** Uso: pieles salida fotogramas tamaño primero escena. Escenas: ren, tecnicas, colores. */
     public static void main(String[] args) throws Exception {
-        String skins = args[0], out = args[1];
-        int frames = Integer.parseInt(args[2]), k = args.length > 3 ? Integer.parseInt(args[3]) : 1, first = args.length > 4 ? Integer.parseInt(args[4]) : 0;
-        BufferedImage gon = ImageIO.read(new File(skins, "gon.png")), killua = ImageIO.read(new File(skins, "killua.png"));
+        String skins = args[0], out = args[1], scene = args[5];
+        int frames = Integer.parseInt(args[2]), k = Integer.parseInt(args[3]), first = Integer.parseInt(args[4]);
+        BufferedImage[] skin = new BufferedImage[FACES.length];
+        for (int i = 0; i < skin.length; i++) skin[i] = ImageIO.read(new File(skins, FACES[i] + ".png"));
+        List<Who> gold = List.of(new Who(0, 0, 0, skin[0], TYPES[0], 8));
+        List<Shot> shots = new ArrayList<>();
         AuraPainter.Shape ren = AuraPainter.Shape.REN;
-        Prueba gym = new Prueba(634 * k, 360 * k, Place.GYM, new double[] {0, 2.05, 9.2}, new double[] {0, 1.55, 0}, 25);
-        Prueba front = new Prueba(420 * k, 480 * k, Place.DAY, new double[] {0, 2.1, 7.4}, new double[] {0, 1.65, 0}, 36);
-        Prueba side = new Prueba(420 * k, 480 * k, Place.DAY, new double[] {7.4, 2.1, 0}, new double[] {0, 1.65, 0}, 36);
-        Prueba top = new Prueba(420 * k, 480 * k, Place.DAY, new double[] {0, 8.6, 1.9}, new double[] {0, 0.9, 0.0}, 36);
-        long spent = 0;
-        for (int i = 0; i < frames; i++) {
-            int beat = 40 + first + i;
-            List<Who> two = List.of(new Who(-1.62, 0, 0, killua, 0xFFFFFF, 3), new Who(1.62, 0, 0, gon, 0xFFFFFF, 8)), one = List.of(new Who(0, 0, 0, gon, 0xFFD700, 8));
-            ImageIO.write(gym.draw(two, ren, beat), "png", new File(out, "gym_%02d.png".formatted(i)));
-            ImageIO.write(front.draw(one, ren, beat), "png", new File(out, "front_%02d.png".formatted(i)));
-            ImageIO.write(side.draw(one, ren, beat), "png", new File(out, "side_%02d.png".formatted(i)));
-            ImageIO.write(top.draw(one, ren, beat), "png", new File(out, "top_%02d.png".formatted(i)));
+        if (scene.equals("ren")) {
+            shots.add(new Shot("gym", new Prueba(634 * k, 360 * k, Place.GYM, new double[] {0, 2.05, 9.2}, new double[] {0, 1.55, 0}, 25), ren, List.of(new Who(-1.62, 0, 0, skin[1], 0xFFFFFF, 3), new Who(1.62, 0, 0, skin[0], 0xFFFFFF, 8))));
+            shots.add(new Shot("front", view(420, 480, k, Place.DAY, FRONT), ren, gold));
+            shots.add(new Shot("side", view(420, 480, k, Place.DAY, SIDE), ren, gold));
+            shots.add(new Shot("top", new Prueba(420 * k, 480 * k, Place.DAY, TOP, new double[] {0, 0.9, 0}, 36), ren, gold));
+        } else if (scene.equals("tecnicas")) {
+            AuraPainter.Shape[] all = {AuraPainter.Shape.TEN, ren, AuraPainter.Shape.KEN};
+            for (int i = 0; i < 3; i++) for (int j = 0; j < 4; j++) shots.add(new Shot("t" + i + j, view(300, 330, k, j < 2 ? Place.DAY : Place.NIGHT, j % 2 == 0 ? FRONT : SIDE), all[i], gold));
+        } else {
+            for (int i = 0; i < 2; i++) for (int j = 0; j < 6; j++) shots.add(new Shot("c" + i + j, view(300, 330, k, i == 0 ? Place.DAY : Place.NIGHT, FRONT), ren, List.of(new Who(0, 0, 0, skin[j], TYPES[j], 3 + j * 5))));
         }
-        AuraPainter p = new AuraPainter();
-        for (int i = 0; i < 400; i++) { if (i == 200) spent = System.nanoTime(); p.paint(ren, 0xFFD700, 1, i, 0.3F, 0); }
-        System.out.printf("pintar una vez: %.2f ms%n", (System.nanoTime() - spent) / 200e6);
+        for (int i = 0; i < frames; i++) for (Shot s : shots) ImageIO.write(s.view.draw(s.people, s.shape, 40 + first + i), "png", new File(out, "%s_%02d.png".formatted(s.name, i)));
     }
+
+    static Prueba view(int w, int h, int k, Place place, double[] eye) { return new Prueba(w * k, h * k, place, eye, new double[] {0, 1.65, 0}, 36); }
 }
