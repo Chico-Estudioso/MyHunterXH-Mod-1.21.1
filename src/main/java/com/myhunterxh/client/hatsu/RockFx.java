@@ -25,6 +25,7 @@ public final class RockFx extends HatsuFx {
     static final AuraPainter.Shape AROUND = new AuraPainter.Shape(0, 0, 0.62F, 1, 0, 0, 0, 0), NEAR = new AuraPainter.Shape(0, 0, 0.30F, 1, 0, 0, 0, 0);
 
     @Override public double ends(Cast c) { return 1.9; }
+    @Override public boolean turns() { return true; }
     @Override public double hands() { return 0.74; }
     @Override public double shock(Cast c) { return c.struck == null || c.t < HIT ? 0 : (0.45 + 0.55 * c.charge) * Math.max(0, 1 - (c.t - HIT) / 0.5); }
     @Override public java.util.List<Cue> cues() { return CUES; }

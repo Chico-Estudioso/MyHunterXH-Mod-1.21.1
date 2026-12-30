@@ -8,6 +8,7 @@ import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
 import com.myhunterxh.hatsu.HatsuCastMode;
 import com.myhunterxh.hatsu.HatsuImpact;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.MentorRank;
@@ -28,6 +29,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.List;
 import java.util.Optional;
 
 /** Tecnicas Hatsu de los mentores MAESTRO (fase 4.4). */

@@ -8,11 +8,10 @@ import com.myhunterxh.client.hatsu.Looks;
 import com.myhunterxh.client.hatsu.Space;
 import com.myhunterxh.client.pose.CastPoses;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.entity.NenProjectile;
 import com.myhunterxh.hatsu.HatsuLook;
-import com.myhunterxh.hatsu.NenFlavor;
-import com.myhunterxh.hatsu.NenImpact;
 import com.myhunterxh.network.HatsuHitPacket;
-import com.myhunterxh.particle.AuraParticleOptions;
+import com.myhunterxh.network.PlainLooksPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -23,7 +22,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
@@ -39,13 +37,15 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 /**
  * Los Hatsus con aspecto propio que se están viendo ahora: quién carga, a quién ha dado y por dónde va cada uno. El dibujo es de {@code client/hatsu}; aquí se le da lo que
- * necesita saber. La carga llega con la postura y el golpe, en {@link HatsuHitPacket}: lo que no se le cuenta a alguien, no lo ve.
+ * necesita saber. La carga y lo que se mantiene llegan con la postura; lo demás, en {@link HatsuHitPacket}: lo que no se le cuenta a alguien, no lo ve.
  */
 @EventBusSubscriber(modid = MyHunterXH.MOD_ID, value = Dist.CLIENT)
 public final class HatsuRenderer {
@@ -58,6 +58,10 @@ public final class HatsuRenderer {
     private static final double HEAD_START = 0.05;
     /** Mientras se carga, el sitio donde pasa todo sigue a quien lo lanza si se aparta más que esto. */
     private static final double STRAY = 1.2, STRAY_UP = 0.6;
+    /** Uno que se mantiene avisa a cada golpe: si pasan tantos ticks sin saber nada, es que se ha acabado. */
+    private static final int SILENT = 30;
+    /** Un sonido que llega más tarde que esto, en segundos, ya no suena. */
+    private static final double DEAF = 0.3;
 
     private static final List<Show> SHOWS = new ArrayList<>();
     private static final HatsuStage STAGE = new HatsuStage();
@@ -79,6 +83,9 @@ public final class HatsuRenderer {
         return text;
     }
 
+    /** Lo que se le ha dicho ya al servidor de si tiene lo 3D apagado. */
+    private static boolean plain;
+
     private static final class Show {
         final int who, seed;
         final String technique;
@@ -87,17 +94,29 @@ public final class HatsuRenderer {
         /** En ticks: cuándo empezó, lo que tarda en llenarse, y cuándo lo soltó o lo dejó. */
         double began, full, freed = Double.NaN, dropped = Double.NaN;
         /** La carga al soltarlo o al dejarlo. */
-        float charge;
+        float charge = 1;
         /** Dónde pasa y hacia dónde: el cero y el frente del dibujo. */
         Vec3 origin;
         double yaw;
         double[] aim = {0, 0, 1};
         Vec3 feet;
         BlockState[] ground;
-        HatsuHitPacket hit;
-        /** Quien lo recibe, la última vez que se le vio, lo que mide y dónde se abre el suelo. */
-        Vec3 target, spot;
+        /** En ticks: cuándo se supo que había dado o que se había perdido, el segundo toque o el último golpe, y cuándo se acabó antes de tiempo. */
+        double landed = Double.NaN, again = Double.NaN, over = Double.NaN;
+        /** Va por el aire; se mantiene; y manda todavía en el cuerpo y el aura de quien lo lanza. */
+        boolean flying, channel, busy = true;
+        /** Lo que vuela de verdad, y por dónde iba la última vez. */
+        NenProjectile bolt;
+        Vec3 flown;
+        /** Los ticks que hace que ya no está. */
+        int missing;
+        /** Hasta dónde llega, en bloques, y lo que se le queda a quien lo recibe, en segundos. */
+        double reach, lasts;
+        /** A quién le ha dado, o {@link HatsuHitPacket#WALL} o {@link HatsuHitPacket#NOBODY}; dónde estaba entonces y la última vez que se le vio, lo que mide, y dónde se abre el suelo. */
+        int prey = HatsuHitPacket.NOBODY, crater;
+        Vec3 struck, target, spot;
         double tall = 1.05, wide = 0.3;
+        List<Integer> others = List.of();
         /** Cómo tiene el cuerpo quien lo lanza, sin girarlo ni moverlo, y hacia dónde lo tiene. */
         double[][] body = STANDING;
         double bodyYaw, scale = 1;
@@ -115,6 +134,11 @@ public final class HatsuRenderer {
 
         boolean isFree() { return !Double.isNaN(freed); }
         boolean isDropped() { return !Double.isNaN(dropped); }
+        boolean isOver() { return !Double.isNaN(over); }
+        /** Se ha soltado, y aún no se sabe a quién le da. */
+        boolean isLoose() { return isFree() && !channel && struck == null && Double.isNaN(landed); }
+        /** Se le ha quedado puesto a alguien, y no se ha dado el segundo toque. */
+        boolean isWaiting() { return isFree() && !channel && lasts > 0 && struck != null && Double.isNaN(again) && !isOver(); }
 
         float chargeAt(double time) {
             if (isFree()) return charge;
@@ -123,16 +147,27 @@ public final class HatsuRenderer {
         }
 
         /** Segundos desde que se suelta. Mientras se carga, cualquier número por debajo de cero. */
-        double t(double time) { return !isFree() ? (time - began) / 20 - 1000 : Double.isNaN(still) ? (time - freed) / 20 + HEAD_START : still; }
+        double t(double time) { return !isFree() ? (time - began) / 20 - 1000 : Double.isNaN(still) || !Double.isNaN(again) ? since(freed, time) : still; }
+
+        /** Segundos desde algo que se ha sabido en {@code tick}, o -1 si no ha pasado. */
+        static double since(double tick, double time) { return Double.isNaN(tick) ? -1 : (time - tick) / 20 + HEAD_START; }
     }
 
     // ── Lo que se sabe de cada uno ───────────────────────────────────────────
 
     public static boolean isOn() { return NenConfig.COMMON.enable3dModels.get(); }
 
-    /** El último de {@code who}, o null si no está con ninguno. */
+    /** El último de {@code who} que le tenga ocupado, o null si no está con ninguno. */
     private static Show of(int who) {
-        for (int i = SHOWS.size() - 1; i >= 0; i--) if (SHOWS.get(i).who == who) return SHOWS.get(i);
+        for (int i = SHOWS.size() - 1; i >= 0; i--) if (SHOWS.get(i).who == who && SHOWS.get(i).busy) return SHOWS.get(i);
+        return null;
+    }
+
+    private static Show last(int who, String technique, Predicate<Show> which) {
+        for (int i = SHOWS.size() - 1; i >= 0; i--) {
+            Show s = SHOWS.get(i);
+            if (s.who == who && (technique == null || s.technique.equals(technique)) && which.test(s)) return s;
+        }
         return null;
     }
 
@@ -151,68 +186,146 @@ public final class HatsuRenderer {
         SHOWS.add(s);
     }
 
+    /** Empieza uno que se mantiene. Acaba con {@link #stop}. */
+    public static void channel(Player p, String technique, int color) {
+        HatsuFx fx = Looks.of(technique);
+        if (fx == null || !isOn() || last(p.getId(), technique, s -> s.channel && !s.isOver()) != null) return;
+        SHOWS.removeIf(s -> s.who == p.getId() && !s.isFree());
+        add(p, technique, fx, color).channel = true;
+    }
+
     /** Lo ha soltado. Si le da a alguien, lo dirá {@link #hit}. */
     public static void release(Player p) {
-        Show s = of(p.getId());
-        if (s == null || s.isFree() || s.isDropped()) return;
-        free(s, p, s.chargeAt(CastPoses.time()));
+        Show s = last(p.getId(), null, x -> !x.isFree() && !x.isDropped());
+        if (s != null) free(s, p, s.chargeAt(CastPoses.time()));
     }
 
-    /** Lo deja a medias. */
+    /** Lo deja a medias, o acaba el que mantenía. */
     public static void stop(int who) {
-        Show s = of(who);
-        if (s == null || s.isFree() || s.isDropped()) return;
-        s.charge = s.chargeAt(CastPoses.time());
-        s.dropped = CastPoses.time();
+        double now = CastPoses.time();
+        for (Show s : SHOWS) {
+            if (s.who != who || s.isOver() || s.isDropped()) continue;
+            if (s.channel) s.over = now;
+            else if (!s.isFree()) {
+                s.charge = s.chargeAt(now);
+                s.dropped = now;
+            }
+        }
     }
 
-    /** Le ha dado a alguien. */
+    /** Lo que ha hecho uno que ya se ha soltado. Quien no haya visto la carga, porque estaba escondida o lejos, ve lo demás igual. */
     public static void hit(HatsuHitPacket h) {
         Minecraft mc = Minecraft.getInstance();
         HatsuFx fx = Looks.of(h.technique());
-        if (mc.level == null || fx == null || !(mc.level.getEntity(h.entityId()) instanceof Player p)) return;
-        if (!isOn()) {
-            before(mc, h, p);
-            return;
-        }
+        if (!isOn() || mc.level == null || fx == null || !(mc.level.getEntity(h.entityId()) instanceof Player p)) return;
         double now = CastPoses.time();
-        Show s = of(h.entityId());
-        // Quien no ha visto la carga (porque estaba escondida, o lejos) ve el golpe igual.
-        if (s == null || !s.technique.equals(h.technique()) || s.isFree() && (s.hit != null || now - s.freed > LATE)) {
-            s = new Show(h.entityId(), h.technique(), fx, h.color(), now, 1);
-            SHOWS.add(s);
+        switch (h.when()) {
+            case FREE -> {
+                Show s = last(p.getId(), h.technique(), x -> !x.isFree() || x.isLoose() && !x.flying && now - x.freed <= LATE);
+                if (s == null) s = add(p, h.technique(), fx, h.color());
+                else if (!s.isFree()) free(s, p, h.charge());
+                s.flying = true;
+                s.charge = h.charge();
+                s.reach = h.reach();
+            }
+            case HIT -> {
+                Show s = last(p.getId(), h.technique(), x -> !x.isFree() || x.isLoose() && (x.flying || now - x.freed <= LATE));
+                boolean late = s == null && fx.flies() > 0;
+                if (s == null) s = add(p, h.technique(), fx, h.color());
+                else if (!s.isFree()) free(s, p, h.charge());
+                s.dropped = Double.NaN;
+                s.charge = h.charge();
+                s.reach = h.reach();
+                s.lasts = h.lasts() / 20.0;
+                strike(mc, s, h);
+                if (h.targetId() != HatsuHitPacket.NOBODY && fx.turns()) {
+                    Vec3 way = h.at().subtract(p.position());
+                    if (way.horizontalDistance() > 0.3) s.yaw = Math.atan2(-way.x, way.z);
+                }
+                BlockPos hole = BlockPos.containing(h.ground().add(0, 0.05, 0));
+                double floor = HatsuStage.top(mc.level, hole.getX(), h.ground().y + 1.2, hole.getZ(), 6);
+                s.spot = Double.isNaN(floor) ? null : new Vec3(hole.getX() + 0.5, floor, hole.getZ() + 0.5);
+                s.crater = h.crater();
+                s.ground = ground(mc.level, h.ground());
+                // No se le ha visto salir: ya tenía que venir de camino.
+                if (late) s.freed = now - 20 * (fx.lands(cast(mc, s, 0, false, AuraPainter.Shape.NONE)) - HEAD_START);
+                s.landed = now;
+            }
+            case AGAIN -> {
+                Show s = last(p.getId(), h.technique(), Show::isWaiting);
+                if (s == null) {
+                    s = add(p, h.technique(), fx, h.color());
+                    s.freed = now - 20;
+                    s.landed = now - 20;
+                    s.lasts = 1;
+                }
+                strike(mc, s, h);
+                s.again = now;
+                s.busy = true;
+            }
+            case PULSE -> {
+                Show s = last(p.getId(), h.technique(), x -> x.channel && (!x.isOver() || now - x.over < 2 * LATE));
+                if (s != null && s.isOver()) return; // el último llega cuando ya lo ha dejado
+                if (s == null) {
+                    s = add(p, h.technique(), fx, h.color());
+                    s.channel = true;
+                }
+                strike(mc, s, h);
+                s.reach = h.reach();
+                s.again = now;
+                for (int k = 0; k < fx.cues().size(); k++) if (fx.cues().get(k).when() == HatsuFx.When.AGAIN) s.heard &= ~(1L << k); // suena a cada golpe
+            }
+            case OVER -> {
+                Show s = last(p.getId(), h.technique(), x -> x.isLoose() || x.isWaiting());
+                if (s == null) return;
+                if (s.isLoose()) s.landed = now;
+                else s.over = now;
+            }
         }
-        s.hit = h;
-        s.target = h.at();
-        s.dropped = Double.NaN;
-        if (mc.level.getEntity(h.targetId()) instanceof Entity e) {
+    }
+
+    private static Show add(Player p, String technique, HatsuFx fx, int color) {
+        Show s = new Show(p.getId(), technique, fx, color, CastPoses.time(), 1);
+        free(s, p, 1);
+        SHOWS.add(s);
+        return s;
+    }
+
+    /** A quién le ha dado, y dónde estaba. */
+    private static void strike(Minecraft mc, Show s, HatsuHitPacket h) {
+        s.prey = h.targetId();
+        s.others = h.others();
+        s.struck = s.target = s.prey == HatsuHitPacket.NOBODY ? null : h.at();
+        s.tall = s.prey < 0 ? 0 : 1.05;
+        s.wide = s.prey < 0 ? 0 : 0.3;
+        if (mc.level.getEntity(s.prey) instanceof Entity e) {
             s.tall = e.getBbHeight() * 0.54;
             s.wide = e.getBbWidth() / 2;
         }
-        if (!s.isFree()) free(s, p, h.charge());
-        s.charge = h.charge();
-        Vec3 way = h.at().subtract(p.position());
-        if (way.horizontalDistance() > 0.3) s.yaw = Math.atan2(-way.x, way.z);
-        BlockPos under = BlockPos.containing(h.at());
-        double floor = HatsuStage.top(mc.level, under.getX(), h.at().y + 1.2, under.getZ(), 6);
-        s.spot = Double.isNaN(floor) ? null : new Vec3(under.getX() + 0.5, floor, under.getZ() + 0.5);
-        s.ground = ground(mc.level, h.at());
     }
 
     private static void free(Show s, Player p, float charge) {
         s.charge = charge;
         s.freed = CastPoses.time();
-        s.origin = s.feet = p.position();
-        s.yaw = Math.toRadians(p.getYHeadRot());
-        double up = Math.toRadians(-p.getXRot());
-        s.aim = new double[] {0, Math.sin(up), Math.cos(up)};
+        face(s, p, 1);
         if (s.ground == null) s.ground = ground(p.level(), p.position());
+    }
+
+    /** Se pone donde está él, mirando hacia donde mira. */
+    private static void face(Show s, Player p, float partial) {
+        s.origin = s.feet = p.getPosition(partial);
+        s.yaw = Math.toRadians(p.getViewYRot(partial));
+        double up = Math.toRadians(-p.getViewXRot(partial));
+        s.aim = new double[] {0, Math.sin(up), Math.cos(up)};
     }
 
     private static void anchor(Show s, Player p) {
         s.origin = s.feet = p.position();
         s.yaw = Math.toRadians(p.getYHeadRot());
         s.ground = ground(p.level(), s.origin);
+        BlockPos under = p.blockPosition();
+        double floor = HatsuStage.top(p.level(), under.getX(), s.origin.y + 1.2, under.getZ(), 6);
+        s.spot = Double.isNaN(floor) ? null : new Vec3(under.getX() + 0.5, floor, under.getZ() + 0.5);
     }
 
     /** Lo que hay arriba, debajo y al fondo del suelo que se pisa. */
@@ -235,36 +348,79 @@ public final class HatsuRenderer {
 
     /** Lo llama {@link CastPoses}, con su mismo reloj. */
     public static void tick(Minecraft mc) {
-        if (mc.level == null) {
+        if (mc.level == null || mc.player == null) {
             SHOWS.clear();
+            plain = false;
             return;
         }
+        if (plain == isOn()) PacketDistributor.sendToServer(new PlainLooksPacket(plain = !isOn()));
         STAGE.newTick();
         HatsuPrints.tick();
         double now = CastPoses.time();
+        for (Show s : SHOWS) follow(mc, s, now);
         SHOWS.removeIf(s -> {
-            Entity who = mc.level.getEntity(s.who);
-            if (s.isFree()) return s.t(now) > s.fx.ends(cast(mc, s, 0, false, AuraPainter.Shape.NONE));
-            return who == null || !who.isAlive() || s.isDropped() && now - s.dropped > UNDO;
+            if (!s.isFree()) return !(mc.level.getEntity(s.who) instanceof Entity who && who.isAlive()) || s.isDropped() && now - s.dropped > UNDO;
+            Cast c = cast(mc, s, 0, false, AuraPainter.Shape.NONE);
+            s.busy = s.fx.busy(c);
+            return c.t > s.fx.ends(c);
         });
-        for (Show s : SHOWS) {
-            if (!s.isFree() && mc.level.getEntity(s.who) instanceof Player p) {
-                Vec3 gone = p.position().subtract(s.origin);
-                if (gone.horizontalDistance() > STRAY || Math.abs(gone.y) > STRAY_UP) anchor(s, p);
-            }
-            listen(mc, s, now);
+        for (Show s : SHOWS) listen(mc, s, now);
+    }
+
+    /** Lo que cambia mientras se ve: quien lo lanza se mueve, lo que vuela llega o se pierde, y a quien se le ha quedado puesto se le puede ir. */
+    private static void follow(Minecraft mc, Show s, double now) {
+        Entity who = mc.level.getEntity(s.who);
+        boolean gone = who == null || !who.isAlive();
+        if (!s.isFree()) {
+            if (!(who instanceof Player p)) return;
+            Vec3 off = p.position().subtract(s.origin);
+            if (off.horizontalDistance() > STRAY || Math.abs(off.y) > STRAY_UP) anchor(s, p);
+            return;
         }
+        if (s.channel) {
+            if (!s.isOver() && (gone || now - (Double.isNaN(s.again) ? s.freed : s.again) > SILENT)) s.over = now;
+            if (!s.isOver() && !gone) s.ground = ground(mc.level, who.position());
+            return;
+        }
+        if (s.flying && s.isLoose()) {
+            if (s.bolt == null && now - s.freed < 10) {
+                for (Entity e : mc.level.entitiesForRendering()) {
+                    if (e instanceof NenProjectile b && b.isDrawn() && b.getOwner() == who && SHOWS.stream().noneMatch(x -> x.bolt == b)) s.bolt = b;
+                }
+            }
+            // Se ha perdido por el camino sin dar en nada. Al aviso de que ha dado se le deja un momento.
+            if (s.bolt != null && (s.bolt.isRemoved() || !s.bolt.isDrawn()) && ++s.missing > LATE) s.landed = now;
+        }
+        if (!s.isWaiting()) return;
+        Entity prey = s.prey < 0 ? null : mc.level.getEntity(s.prey);
+        if (gone || s.prey >= 0 && (prey == null || !prey.isAlive())) s.over = now;
+        // Se ha ido muy arriba o muy abajo: el suelo que cuenta es el suyo.
+        else if (prey != null && Math.abs(prey.getY() - s.origin.y) > 2 && s.fx.turns()) s.origin = new Vec3(s.origin.x, prey.getY(), s.origin.z);
     }
 
     private static void listen(Minecraft mc, Show s, double now) {
         List<HatsuFx.Cue> cues = s.fx.cues();
+        if (cues.isEmpty() || s.isDropped()) return;
+        double lands = Double.NaN;
         for (int k = 0; k < cues.size(); k++) {
             HatsuFx.Cue cue = cues.get(k);
-            if ((s.heard & 1L << k) != 0 || cue.loose() != s.isFree() || s.isDropped() || cue.landed() && s.hit == null) continue;
-            if (cue.loose() ? s.t(now) < cue.at() : s.chargeAt(now) < cue.at()) continue;
+            if ((s.heard & 1L << k) != 0) continue;
+            double late;
+            switch (cue.when()) {
+                case CHARGE -> late = s.isFree() ? -1 : s.chargeAt(now) < cue.at() ? -1 : 0;
+                case LOOSE -> late = s.isFree() ? s.t(now) - cue.at() : -1;
+                case HIT -> {
+                    if (!s.isFree() || s.struck == null) continue;
+                    if (Double.isNaN(lands)) lands = s.fx.lands(cast(mc, s, 0, false, AuraPainter.Shape.NONE));
+                    late = s.t(now) - lands - cue.at();
+                }
+                default -> late = Double.isNaN(s.again) ? -1 : Show.since(s.again, now) - cue.at();
+            }
+            if (late < 0) continue;
             s.heard |= 1L << k;
+            if (late > DEAF) continue;
             SoundEvent sound = BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.withDefaultNamespace(cue.sound()));
-            Vec3 at = cue.landed() ? s.target : s.feet;
+            Vec3 at = s.target != null && (cue.when() == HatsuFx.When.HIT || cue.when() == HatsuFx.When.AGAIN) ? s.target : s.feet;
             if (sound != null) mc.level.playLocalSound(at.x, at.y + 1, at.z, sound, SoundSource.PLAYERS, cue.volume(), cue.pitch(), false);
         }
     }
@@ -285,26 +441,41 @@ public final class HatsuRenderer {
     @SubscribeEvent
     public static void onDrawn(final RenderPlayerEvent.Post event) {
         Player p = event.getEntity();
-        Show s = SHOWS.isEmpty() ? null : of(p.getId());
-        if (s == null) return;
+        if (SHOWS.isEmpty() || SHOWS.stream().noneMatch(s -> s.who == p.getId())) return;
         PlayerModel<AbstractClientPlayer> m = event.getRenderer().getModel();
         double low = p.isCrouching() ? 2 : 0;
         double[] right = part(m.rightArm, low), left = part(m.leftArm, low);
         // El brazo que lo lanza va siempre el primero, con la mano en el mismo sitio.
         boolean lefty = p.getMainArm() == HumanoidArm.LEFT;
-        s.body = new double[][] {part(m.head, low), part(m.body, low), lefty ? Space.mul(left, Space.move(2, 0, 0)) : right, lefty ? Space.mul(right, Space.move(-2, 0, 0)) : left, part(m.rightLeg, low), part(m.leftLeg, low)};
-        s.bodyYaw = Math.toRadians(Mth.rotLerp(event.getPartialTick(), p.yBodyRotO, p.yBodyRot));
-        s.scale = p.getScale();
+        double[][] body = {part(m.head, low), part(m.body, low), lefty ? Space.mul(left, Space.move(2, 0, 0)) : right, lefty ? Space.mul(right, Space.move(-2, 0, 0)) : left, part(m.rightLeg, low), part(m.leftLeg, low)};
+        double yaw = Math.toRadians(Mth.rotLerp(event.getPartialTick(), p.yBodyRotO, p.yBodyRot));
+        for (Show s : SHOWS) {
+            if (s.who != p.getId()) continue;
+            s.body = body;
+            s.bodyYaw = yaw;
+            s.scale = p.getScale();
+        }
     }
 
     /** Todo lo que sabe el Hatsu de sí mismo ahora. */
     private static Cast cast(Minecraft mc, Show s, float partial, boolean mine, AuraPainter.Shape stance) {
         double time = CastPoses.time() + partial;
         Cast c = new Cast();
+        if (mc.level.getEntity(s.who) instanceof Player p) {
+            if (s.channel && !s.isOver()) face(s, p, partial); // va siempre con él
+            s.feet = p.getPosition(partial);
+            c.side = p.getMainArm() == HumanoidArm.LEFT ? -1 : 1;
+        }
         c.t = s.t(time);
         c.since = (time - s.began) / 20;
         c.charge = s.chargeAt(time);
         c.over = c.charge >= 1 && !s.isDropped() ? (float) Math.max(0, c.since - s.full / 20) : -1;
+        c.landed = Show.since(s.landed, time) < 0 ? -1 : (s.landed - s.freed) / 20 + HEAD_START;
+        c.again = Double.isNaN(s.again) || Double.isNaN(still) || s.channel ? Show.since(s.again, time) : still;
+        // Lo que dura cuenta desde que da, en los que vuelan, y desde que se suelta, en los demás.
+        c.lasts = s.channel ? 1e6 : s.lasts;
+        if (s.isOver()) c.lasts = Math.min(c.lasts, (s.over - (s.fx.flies() > 0 ? s.landed : s.freed)) / 20);
+        c.reach = s.reach;
         c.rgb = s.color & 0xFFFFFF;
         c.seed = s.seed;
         c.beat = (int) Math.floor((mc.level.getGameTime() % 1_000_000_000L + (double) partial) * AuraPainter.BEATS / 20.0);
@@ -313,23 +484,26 @@ public final class HatsuRenderer {
         c.aim = s.aim;
         c.tall = s.tall;
         c.wide = s.wide;
-        if (mc.level.getEntity(s.who) instanceof Player p) {
-            s.feet = p.getPosition(partial);
-            c.side = p.getMainArm() == HumanoidArm.LEFT ? -1 : 1;
-        }
         double cos = Math.cos(s.yaw), sin = Math.sin(s.yaw);
         c.feet = in(s, s.feet, cos, sin);
         double turn = s.bodyYaw - s.yaw, tc = Math.cos(turn), ts = Math.sin(turn);
         double[] placed = Space.mul(new double[] {tc, 0, -ts, c.feet[0], 0, 1, 0, c.feet[1], ts, 0, tc, c.feet[2]}, Space.scale(s.scale));
         c.body = new double[s.body.length][];
         for (int i = 0; i < c.body.length; i++) c.body[i] = Space.mul(placed, s.body[i]);
-        if (s.hit != null) {
-            if (mc.level.getEntity(s.hit.targetId()) instanceof Entity e) s.target = e.getPosition(partial);
-            c.target = in(s, s.target, cos, sin);
-            c.struck = in(s, s.hit.at(), cos, sin);
-            c.spot = s.spot == null ? null : in(s, s.spot, cos, sin);
-            c.crater = s.hit.crater();
-        }
+        if (s.bolt != null && !s.bolt.isRemoved() && s.struck == null) s.flown = s.bolt.getPosition(partial).add(0, s.bolt.getBbHeight() / 2, 0);
+        if (s.flown != null) c.flown = in(s, s.flown, cos, sin);
+        boolean known = s.isFree() && !Double.isNaN(s.landed);
+        if (s.spot != null && (known || !s.isFree())) c.spot = in(s, s.spot, cos, sin);
+        if (known) c.crater = s.crater;
+        if (s.struck == null) return c;
+        if (s.prey >= 0 && mc.level.getEntity(s.prey) instanceof Entity e) s.target = e.getPosition(partial);
+        c.target = in(s, s.target, cos, sin);
+        c.struck = in(s, s.struck, cos, sin);
+        c.wall = s.prey == HatsuHitPacket.WALL;
+        c.others = new double[s.others.size()][];
+        int n = 0;
+        for (int id : s.others) if (mc.level.getEntity(id) instanceof Entity e) c.others[n++] = in(s, e.getPosition(partial).add(0, e.getBbHeight() * 0.54, 0), cos, sin);
+        if (n < c.others.length) c.others = java.util.Arrays.copyOf(c.others, n);
         return c;
     }
 
@@ -370,8 +544,8 @@ public final class HatsuRenderer {
 
     /** ¿Le está ocupando las manos en primera persona? */
     public static boolean hidesHands(Player p) {
-        Show s = isOn() ? of(p.getId()) : null;
-        return s != null && isMine(Minecraft.getInstance(), p.getId()) && (!s.isFree() || s.t(CastPoses.time()) < s.fx.hands());
+        return !SHOWS.isEmpty() && isOn() && isMine(Minecraft.getInstance(), p.getId())
+                && last(p.getId(), null, s -> !s.isFree() || s.t(CastPoses.time()) < s.fx.hands()) != null;
     }
 
     @SubscribeEvent
@@ -391,8 +565,8 @@ public final class HatsuRenderer {
         Vec3 cam = event.getCamera().getPosition();
         for (Show s : SHOWS) {
             boolean mine = isMine(mc, s.who);
-            Vec3 mid = s.hit == null ? s.origin : s.hit.at();
-            if (!mine && (s.origin.distanceToSqr(cam) > HatsuLook.FAR * HatsuLook.FAR || !event.getFrustum().isVisible(new AABB(s.origin, mid).inflate(12)))) continue;
+            AABB room = new AABB(s.origin, s.feet).minmax(new AABB(s.origin, s.target != null ? s.target : s.flown != null ? s.flown : s.origin)).inflate(14).expandTowards(0, 20, 0);
+            if (!mine && (s.origin.distanceToSqr(cam) > HatsuLook.FAR * HatsuLook.FAR || !event.getFrustum().isVisible(room))) continue;
             AbstractClientPlayer who = mc.level.getEntity(s.who) instanceof AbstractClientPlayer p ? p : null;
             if (who != null && !mine && who.isInvisibleTo(mc.player)) continue;
             Cast c = cast(mc, s, partial, mine, AuraPainter.Shape.NONE);
@@ -410,37 +584,17 @@ public final class HatsuRenderer {
     @SubscribeEvent
     public static void onCamera(final ViewportEvent.ComputeCameraAngles event) {
         if (SHOWS.isEmpty() || !isOn()) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) return;
         double time = CastPoses.time() + event.getPartialTick(), most = 0;
         for (Show s : SHOWS) {
-            if (s.hit == null) continue;
-            Cast c = new Cast();
-            c.t = s.t(time);
-            c.charge = s.charge;
-            c.struck = new double[3];
-            most = Math.max(most, s.fx.shock(c) * Mth.clamp(1.15 - event.getCamera().getPosition().distanceTo(s.hit.at()) / 26, 0, 1));
+            double shock = s.isDropped() ? 0 : s.fx.shock(cast(mc, s, (float) event.getPartialTick(), false, AuraPainter.Shape.NONE));
+            if (shock > 0) most = Math.max(most, shock * Mth.clamp(1.15 - event.getCamera().getPosition().distanceTo(s.struck == null ? s.origin : s.struck) / 26, 0, 1));
         }
-        most *= 1.3 * Minecraft.getInstance().options.screenEffectScale().get();
+        most *= 1.3 * mc.options.screenEffectScale().get();
         if (most <= 0) return;
         event.setPitch((float) (event.getPitch() + most * Math.sin(time * 4.1)));
         event.setYaw((float) (event.getYaw() + most * 0.6 * Math.sin(time * 5.3 + 1)));
         event.setRoll((float) (event.getRoll() + most * 0.8 * Math.sin(time * 3.7 + 2)));
-    }
-
-    // ── Lo de antes ──────────────────────────────────────────────────────────
-
-    /** Con lo 3D apagado, las chispas de siempre. */
-    private static void before(Minecraft mc, HatsuHitPacket h, Player p) {
-        RandomSource rnd = mc.level.random;
-        HatsuLook.Sparks out = (what, x, y, z, count, dx, dy, dz, speed) -> {
-            // Como las pone Minecraft cuando se las manda el servidor.
-            for (int i = 0; i < count; i++) {
-                mc.level.addParticle(what, x + rnd.nextGaussian() * dx, y + rnd.nextGaussian() * dy, z + rnd.nextGaussian() * dz, rnd.nextGaussian() * speed, rnd.nextGaussian() * speed, rnd.nextGaussian() * speed);
-            }
-        };
-        if (h.technique().equals("jajanken_rock")) {
-            NenFlavor.handBurst(out, p, new AuraParticleOptions(h.color()), 6 + (int) (h.charge() * 6), h.color());
-            NenImpact.burst(out, h.at(), h.color(), h.power());
-            NenImpact.slam(out, h.at(), h.color(), h.power());
-        }
     }
 }

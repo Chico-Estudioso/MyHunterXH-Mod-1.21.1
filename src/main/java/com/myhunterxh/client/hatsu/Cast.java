@@ -36,6 +36,8 @@ public final class Cast {
     public double[] target, struck;
     /** Cuándo se ha sabido que ha dado, o que se ha perdido por el camino, en los que vuelan: por debajo de cero, aún no. */
     public double landed = -1;
+    /** Por dónde va el proyectil de verdad, en los que vuelan, o dónde se le vio por última vez. Null si no se sabe. */
+    public double[] flown;
     /** Ha dado en un bloque, no en alguien: lo golpeado es ese punto. */
     public boolean wall;
     /** Segundos desde el segundo toque, en los que van en dos, o desde el último golpe, en los que se mantienen: por debajo de cero, aún no. */

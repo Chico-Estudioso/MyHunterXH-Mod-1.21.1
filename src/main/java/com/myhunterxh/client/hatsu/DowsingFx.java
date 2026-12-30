@@ -16,7 +16,14 @@ public final class DowsingFx extends HatsuFx {
     static final double HIT = 0.24, BACK = 0.55, HOME = 0.90, UP = 0.14, FADE = 0.55, STEP = 5.4, SIZE = 0.62;
 
     @Override public double ends(Cast c) { return (c.again >= 0 ? c.t - c.again + 0.75 : Math.max(HOME, c.lasts)) + FADE; }
+    @Override public boolean turns() { return true; }
+    @Override public boolean busy(Cast c) { return c.t < HOME || c.again >= 0 && c.again < 0.9; }
     @Override public double hands() { return 99; }
+    @Override public java.util.List<Cue> cues() { return CUES; }
+
+    private static final java.util.List<Cue> CUES = java.util.List.of(new Cue(When.LOOSE, 0, "block.chain.place", 1.0F, 1.0F), new Cue(When.LOOSE, 0.06, "entity.player.attack.sweep", 0.9F, 0.6F),
+            new Cue(When.HIT, HIT, "item.mace.smash_ground", 1.0F, 0.9F), new Cue(When.HIT, BACK, "block.chain.step", 1.0F, 0.8F), new Cue(When.AGAIN, 0, "entity.player.attack.sweep", 0.9F, 0.8F),
+            new Cue(When.AGAIN, UP, "item.mace.smash_air", 1.2F, 1.0F));
     @Override public double shock(Cast c) { return c.again >= UP ? 0.5 * Math.max(0, 1 - (c.again - UP) / 0.3) : c.struck == null || c.t < HIT ? 0 : 0.6 * Math.max(0, 1 - (c.t - HIT) / 0.35); }
 
     @Override public Look aura(Cast c) { return c.t < 0 || c.t > ends(c) ? new Look(c.feet, c.stance, 0) : new Look(c.feet, c.stance, 0, c.focus(1, 0.14)); }

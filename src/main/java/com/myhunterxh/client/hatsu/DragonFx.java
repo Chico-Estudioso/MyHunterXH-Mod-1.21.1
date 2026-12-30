@@ -18,24 +18,33 @@ public final class DragonFx extends HatsuFx {
     private static final double CLIMB = 17, RISE = 21, GONE = 2.1;
 
     /** Cuándo llega: lo que tarda en volver a cruzar lo que hay hasta allí, o cuando se ha sabido, si ha sido más tarde. */
-    static double hit(Cast c) { return Math.max(c.landed, LEAVE + (c.struck == null ? 92 : length(c.struck)) / SPEED); }
+    static double hit(Cast c) {
+        double takes = (c.struck == null ? 92 : length(c.struck)) / SPEED;
+        return c.landed < 0 ? LEAVE + takes : c.struck == null ? c.landed : Math.max(c.landed, LEAVE + 0.75 * takes);
+    }
 
     @Override public double lands(Cast c) { return hit(c); }
     @Override public double flies() { return 92; }
     @Override public double ends(Cast c) { return c.struck == null && c.landed >= 0 ? c.landed + 0.5 : hit(c) + BREAK + GONE; }
+    @Override public boolean busy(Cast c) { return c.t < 0.6; }
     @Override public double hands() { return 0.6; }
+    @Override public java.util.List<Cue> cues() { return CUES; }
     @Override public double shock(Cast c) { double t = c.t - hit(c) - BREAK; return c.struck == null || t < 0 ? 0 : 1.0 * Math.pow(Math.max(0, 1 - t / 0.9), 1.4); }
+
+    private static final java.util.List<Cue> CUES = java.util.List.of(new Cue(When.LOOSE, 0, "entity.ender_dragon.flap", 1.0F, 0.7F), new Cue(When.LOOSE, LEAVE, "entity.ender_dragon.growl", 0.7F, 1.5F),
+            new Cue(When.HIT, BITE, "entity.evoker_fangs.attack", 1.2F, 0.6F), new Cue(When.HIT, BREAK, "entity.generic.explode", 2.0F, 0.7F), new Cue(When.HIT, BREAK + 0.05, "entity.lightning_bolt.impact", 1.0F, 0.6F),
+            new Cue(When.HIT, BREAK + 0.30, "entity.ender_dragon.growl", 1.2F, 1.2F));
 
     @Override public Look aura(Cast c) { return c.t < 0 || c.t > 0.45 ? new Look(c.feet, c.stance, 0) : new Look(c.feet, c.stance, 0, c.focus(1, 0.34 * (1 - c.t / 0.45) + 0.05)); }
 
     @Override public void draw(Stage s, Cast c) {
         if (c.t < 0 || c.t > ends(c)) return;
         double hit = hit(c), after = c.t - hit, broke = after - BREAK;
-        double[] hand = c.mine ? add(add(s.eye(), s.up(), -0.75), s.ahead(), 1.1) : lerp(c.hand(s, 1), c.hand(s, -1), 0.5), aim = norm(c.aim);
+        double[] hand = c.mine ? add(add(s.eye(), s.up(), -0.75), s.ahead(), 1.1) : lerp(c.hand(s, 1), c.hand(s, -1), 0.5), aim = c.flown == null || length(sub(c.flown, hand)) < 3 ? norm(c.aim) : norm(sub(c.flown, hand));
         double lost = c.struck == null && c.landed >= 0 ? Math.max(0.4, 0.35 + (c.landed - LEAVE) * SPEED) : 92;
         double[] goal = c.struck == null ? add(hand, aim, lost) : add(new double[] {c.struck[0], c.struck[1] + c.tall, c.struck[2]}, norm(sub(new double[] {c.struck[0], c.struck[1] + c.tall, c.struck[2]}, hand)), -0.75);
         Way way = new Way(hand, goal);
-        double head = c.t < LEAVE ? 0.35 * c.t / LEAVE : Math.min(way.whole, 0.35 + (c.t - LEAVE) * SPEED), run = head;
+        double head = c.t < LEAVE ? 0.35 * c.t / LEAVE : Math.min(way.whole, 0.35 + Math.max((c.t - LEAVE) * SPEED, c.struck == null ? 0 : way.whole * span(c.t, LEAVE, hit))), run = head;
         if (c.struck != null && broke > 0) run = way.whole + CLIMB * 1.25 * (1 - Math.pow(1 - Math.min(1, broke * RISE / CLIMB / 2.2), 2.2));
         int tint = AuraPainter.mix(c.rgb, 0xFFFFFF, 0.24F), shine = AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.40F);
         float ghost = (float) (c.struck != null ? 1 - span(broke, 1.25, 1.95) : c.landed >= 0 ? 1 - span(c.t - c.landed, 0, 0.45) : 1);

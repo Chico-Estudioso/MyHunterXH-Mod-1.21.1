@@ -19,17 +19,20 @@ public final class BoltPalmFx extends HatsuFx {
     @Override public double hands() { return 0.2; }
     @Override public java.util.List<Cue> cues() { return CUES; }
 
-    private static final java.util.List<Cue> CUES = java.util.List.of(new Cue(When.LOOSE, 0, "entity.lightning_bolt.impact", 0.5F, 1.9F));
+    private static final java.util.List<Cue> CUES = java.util.List.of(new Cue(When.LOOSE, 0, "entity.lightning_bolt.impact", 0.5F, 1.9F), new Cue(When.AGAIN, 0, "block.amethyst_block.hit", 0.9F, 1.8F), new Cue(When.AGAIN, 0, "entity.firework_rocket.twinkle", 0.35F, 1.9F));
 
     /** Lo que le queda al golpe de ahora, de 1 a 0. */
-    static double beat(Cast c) { return c.t < ARRIVE || c.t > c.lasts ? 0 : Math.exp(-(c.t % EVERY) * 8); }
+    static double beat(Cast c) { return c.t < ARRIVE || c.t > c.lasts ? 0 : Math.exp(-since(c) * 8); }
+
+    /** Desde el último golpe: el de verdad, si se sabe. */
+    static double since(Cast c) { return c.again >= 0 ? c.again : c.t % EVERY; }
 
     @Override public Look aura(Cast c) { return c.t < 0 || c.t > c.lasts ? new Look(c.feet, c.stance, 0) : new Look(c.feet, c.stance, 0, c.focus(1, 0.20 + 0.12 * beat(c))); }
 
     @Override public void draw(Stage s, Cast c) {
         if (c.t < 0 || c.t > ends(c)) return;
         double[] hand = c.hand(s, 1), aim = norm(c.aim);
-        double beat = beat(c), cut = span(c.t, c.lasts, c.lasts + CUT), come = Math.max(0.35, span(c.t, 0, ARRIVE)), since = c.t % EVERY;
+        double beat = beat(c), cut = span(c.t, c.lasts, c.lasts + CUT), come = Math.max(0.35, span(c.t, 0, ARRIVE)), since = since(c);
         double[] goal = c.struck == null ? add(hand, aim, c.reach - 0.8) : add(c.chest(), aim, -0.3), across = norm(cross(new double[] {0, 1, 0}, aim)), up = cross(aim, across);
         if (cut < 1) {
             // El tronco, y a cada lado ramas que se abren hasta el borde de lo que alcanza. Al pegar se cierran todas sobre quien lo recibe.
@@ -52,6 +55,10 @@ public final class BoltPalmFx extends HatsuFx {
             }
         }
         if (c.t < ARRIVE || c.struck == null) return;
+        for (int k = 0; k < c.others.length && cut < 1; k++) { // si pega a varios, una rama a cada uno
+            bolt(s, c, hand, c.others[k], 0.24 + 0.24 * beat, 40 + k, (float) (0.35 * beat));
+            if (since < 0.34 && c.t < c.lasts) flash(s, c, c.others[k], 0.4 + 0.3 * beat, 0.4, 41 + k, since);
+        }
         if (since < 0.34 && c.t < c.lasts) flash(s, c, goal, 0.6 + 0.45 * beat, 0.4, 7 * (int) (c.t / EVERY), since);
         // A quien lo recibe se le pega: chispas que le dan la vuelta y bajan al suelo, donde dejan la marca.
         double left = 1 - cut, scorch = 1 - span(c.t, c.lasts, ends(c));

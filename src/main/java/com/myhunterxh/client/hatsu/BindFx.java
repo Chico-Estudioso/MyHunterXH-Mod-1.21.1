@@ -15,14 +15,24 @@ public final class BindFx extends HatsuFx {
     /** Cuándo llega la raja, cuándo están fuera las argollas y cuándo se cierran los grilletes. */
     static final double RUN = 0.12, POP = 0.20, SHUT = 0.34, FADE = 0.8, STEP = 6.6, SIZE = 0.62;
 
-    @Override public double ends(Cast c) { return SHUT + c.lasts + FADE; }
+    /** Cuándo se suelta: lo que lo tiene clavado cuenta desde que se lanza. */
+    static double lets(Cast c) { return Math.max(SHUT + 0.1, c.lasts); }
+
+    @Override public boolean turns() { return true; }
+    @Override public boolean busy(Cast c) { return c.t < 0.5; }
+    @Override public double ends(Cast c) { return lets(c) + FADE; }
+    @Override public java.util.List<Cue> cues() { return CUES; }
+
+    private static final java.util.List<Cue> CUES = java.util.List.of(new Cue(When.LOOSE, 0, "block.grindstone.use", 0.6F, 1.5F), new Cue(When.HIT, RUN, "block.rooted_dirt.break", 1.0F, 0.7F), new Cue(When.HIT, POP, "block.chain.place", 1.2F, 0.8F),
+            new Cue(When.HIT, SHUT, "block.iron_trapdoor.close", 0.8F, 1.3F), new Cue(When.HIT, SHUT + 0.04, "block.chain.hit", 1.0F, 0.6F));
+
     @Override public double shock(Cast c) { return c.struck == null || c.t < SHUT ? 0 : 0.2 * Math.max(0, 1 - (c.t - SHUT) / 0.2); }
 
     @Override public Look aura(Cast c) { return c.t < 0 || c.t > 0.3 ? new Look(c.feet, c.stance, 0) : new Look(c.feet, c.stance, 0, c.focus(1, 0.28 * (1 - c.t / 0.3) + 0.05)); }
 
     @Override public void draw(Stage s, Cast c) {
         if (c.t < 0 || c.t > ends(c) || c.struck == null) return;
-        double end = SHUT + c.lasts;
+        double end = lets(c);
         double[] at = c.target, hand = c.mine ? new double[] {-0.3 * c.side, c.feet[1], 0.9} : c.hand(s, 1);
         int tint = AuraPainter.mix(0xE6E9E6, c.rgb, 0.30F), shine = AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.35F);
         // La raja de luz: quebrada, pegada al suelo, y se apaga por donde empezó.

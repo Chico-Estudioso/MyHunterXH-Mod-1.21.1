@@ -15,7 +15,12 @@ public final class GumPullFx extends HatsuFx {
     static final double STICK = 0.12, SNAP = 0.10, LET = 0.60, FADE = 0.45;
 
     @Override public double ends(Cast c) { return (c.again >= 0 ? c.t - c.again + LET : Math.max(STICK, c.lasts)) + FADE; }
+    @Override public boolean busy(Cast c) { return c.t < 0.4 || c.again >= 0 && c.again < LET; }
     @Override public double hands() { return 0.35; }
+    @Override public java.util.List<Cue> cues() { return CUES; }
+
+    private static final java.util.List<Cue> CUES = java.util.List.of(new Cue(When.LOOSE, 0, "entity.slime.squish", 0.8F, 1.4F), new Cue(When.HIT, STICK, "entity.slime.attack", 1.0F, 0.9F),
+            new Cue(When.AGAIN, 0, "entity.slime.jump", 1.0F, 0.5F), new Cue(When.AGAIN, SNAP, "entity.slime.squish_small", 1.2F, 0.6F));
 
     @Override public Look aura(Cast c) { return c.t < 0 || c.t > 0.4 && (c.again < 0 || c.again > LET) ? new Look(c.feet, c.stance, 0) : new Look(c.feet, c.stance, 0, c.focus(1, 0.18)); }
 
