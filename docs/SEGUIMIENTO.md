@@ -2,16 +2,16 @@
 
 **La página para saber en qué punto está todo.** Se actualiza en **cada PR**, sin excepción.
 
-Última actualización: **2026-12-27**
+Última actualización: **2026-12-30**
 
 ## Ahora mismo
 
 | | |
 |---|---|
-| **Recién hecho** | [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada, que se libera, y la apagada, que se vuelve a encender |
+| **Recién hecho** | [La túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | En pausa hasta que el autor vea los modelos de Blockbench. Después, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada, que se libera, y la apagada, que se vuelve a encender |
 | **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2) con la primera bestia de Blockbench |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · acceso a Blockbench · probar T11 y T13–T296 |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · acceso a Blockbench · probar T11, T13–T296 y T304–T315 |
 
 ## Cómo se lee
 
@@ -276,6 +276,8 @@ Diseño en [`DISENO-SEGUNDA-MURALLA.md`](DISENO-SEGUNDA-MURALLA.md).
 | V4 | Diecisiete pegatinas, tres por túnica | 🔀 | #314 |
 | V5 | Esconder lo que se lleva puesto | 🔀 | #314 |
 | V6 | Que la lleve también la gente de tu clan | 🔀 | #315 |
+| V7 | No se lleva puesta hasta guardarla para siempre; mientras, es un borrador | 🔀 | #332 |
+| V8 | La falda, el cuello y la capa de Minecraft se mueven con el cuerpo | 🔀 | #332 |
 
 ### Bloque 19 — La forma híbrida
 
@@ -814,12 +816,52 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T294 | Hablar con su gente | #332 | 🔀 | También siendo autómata, y después de romper las máquinas del taller |
 | T295 | La Prensa | #332 | 🔀 | `/hxh caldera prensa` y a prensar. ¿Compensa? ¿Cinco al día son pocas? |
 | T296 | Las dos tiendas | #332 | 🔀 | ¿Hay algo que eches en falta en un pueblo así? |
+| T304 | El aura de cada técnica | #334 | 🔀 | X, R, K e Y, en tercera persona. ¿Se distinguen? ¿Se te ve por dentro? |
+| T305 | Encender el Ren | #334 | 🔀 | ¿Tiene fuerza? ¿Se hace pesado de tanto usarlo? |
+| T306 | El aura en primera persona | #334 | 🔀 | En Ren y cargando un Hatsu. **¿Molesta para apuntar?** |
+| T307 | El Ryu y el Ko | #334 | 🔀 | Pegar, correr y saltar en Ryu. ¿Se ve ir al brazo y a las piernas? |
+| T308 | El aura de enemigos y jefes | #334 | 🔀 | Un cazador, un campamento y un jefe entero. ¿Se nota cuándo se pone serio? Blanca hasta mirarla con Gyo |
+| T309 | Lo que cuesta | #334 | 🔀 | Los fotogramas por segundo solo y con mucha gente, en completa y en ligera. Mejor si es con Sodium |
+| T310 | Con Iris y un paquete de sombras | #334 | 🔀 | ¿Tiene sus tonos o sale toda blanca? |
+| T311 | Pintar la túnica en varias veces | #332 | 🔀 | Pinta, Escape, sal de la partida y vuelve. ¿Sigue por donde iba? ¿Nadie te la ve puesta? |
+| T312 | Guardarla para siempre | #332 | 🔀 | ¿Queda claro que es definitivo antes de pulsar? |
+| T313 | La falda y el cuello | #332 | 🔀 | Andar, correr, saltar, agacharse, montar y mirar a los lados. ¿Se atraviesa algo? ¿Es demasiado o poco vuelo? |
+| T314 | La capa de Minecraft | #332 | 🔀 | Con tu capa, cargando un Hatsu y agachado. ¿Va pegada a la espalda? |
+| T315 | La túnica en la gente de tu clan | #332 | 🔀 | Verlos andar por el pueblo con ella |
 
 ---
 
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-30 — La túnica se guarda cuando tú quieras (#332)
+
+- **Pedido por el autor:** que nunca se lleve puesta hasta guardarla para siempre, que Escape no te deje con un dibujo a medias, y que avise de que es definitivo. V7.
+- **Pedido por el autor:** que la túnica se mueva mejor con el cuerpo, y también la capa de Minecraft. V8. El cuello tenía fallos: se le salía la cabeza al mirar a un lado.
+- **Decidido:** al guardarla quedan fijos el dibujo, los colores, la capucha y el cuello. Las pegatinas se siguen pudiendo coser, porque se ganan después. Y se puede quitar y poner cuando se quiera.
+- **Decidido:** quien ya tenía una de antes puede cambiarla una última vez y guardarla. No se le quita lo que lleva puesto.
+- **Sin decidir:** si fabricar otra túnica deja empezar un dibujo nuevo. Está en [`DECISIONES.md`](DECISIONES.md). Ahora mismo, no.
+- **Cómo se ha hecho:** la falda y el cuello ya no son cajas, son tela que se calcula en cada imagen con las piernas, el torso, la cabeza y el aire. Fuera del juego se ha probado con casi cinco millones de puntos de pierna y ninguno la atraviesa. En la CI hay una versión corta de esa misma prueba.
+- **Comprobado:** renacer no toca el inventario, la armadura, el cofre de ender ni los cofres. La túnica y su borrador también se conservan.
+- **Sin probar en juego:** T311–T315.
+
+### 2026-12-30 — El aura nueva, en el juego (#334)
+
+- **Hecho:** el aura de llamas en jugadores, enemigos y jefes: Ten, Ren, Ken, Ryu, Ko, Zetsu, el estallido, la carga de un Hatsu, correr, poca aura y la primera persona. Cómo está hecha: [`DISENO-AURA.md`](DISENO-AURA.md).
+- **Pedido por el autor:** fuera el cono y las partículas de antes. El contorno brillante se queda como opción, y otro ajuste deja elegir entre la completa y una más ligera.
+- **Decidido:** el contorno viene apagado, y en un servidor manda el servidor: deja ver a través de las paredes.
+- **Pedido por el autor:** la de un enemigo sale blanca hasta que lo miras con Gyo. Los tuyos y quien te enseña, siempre de su color.
+- **Decidido:** a un jefe se le ve en Ken, en Ren desde que se pone serio, y se le apaga al aturdirlo. Por dentro no cambia nada.
+- **Lo que cuesta:** pintarla lleva de 0,4 a 1,2 ms, y la pinta otro hilo. Son la mitad o menos que en la primera prueba, con el mismo dibujo.
+- **Sin comprobar:** nada se ha visto dentro del juego. Las fotos las saca la nube y están en [`CAPTURAS-PENDIENTES.md`](CAPTURAS-PENDIENTES.md). Iris con un paquete de sombras tampoco lo prueba la CI.
+- **Sin probar por el autor:** T304–T310.
+
+### 2026-12-30 — El aura nueva, dibujada fuera del juego
+
+- **Hecho:** la forma del aura en [`DISENO-AURA.md`](DISENO-AURA.md): Ten, Ren, Ken, Ryu, Ko, Zetsu, el estallido al encender el Ren y los seis colores, de día y de noche. La pinta `client/aura/AuraPainter`, que todavía no usa nadie.
+- **Aprobado por el autor:** la forma del Ren.
+- **Quedó pendiente** para la entrada de arriba: su visto bueno a lo demás, el Ryu, el contorno brillante y aligerarla.
 
 ### 2026-12-27 — La Caldera, paso 1 (#332)
 

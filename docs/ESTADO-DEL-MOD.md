@@ -60,7 +60,8 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 - **Comparación** ✅ (sin confirmar en juego): `RivalSheets` saca el hexágono y el veredicto de los números de combate del
   rival. Lo usan la Tarjeta (`HunterCardScreen`) y Gyo (`GyoReadingOverlay`). Doc: `DISENO-ATRIBUTOS-FICHA.md`.
 - **Túnica y Vestuario** ✅ (`robe/`, `client/robe/`; sin confirmar en juego): un traje de cuerpo entero por jugador, que se pinta dentro del juego
-  (`RobeScreen`) y ven los demás. Pegatinas por hazañas (`Sticker`) y esconder la armadura sin quitarla (`RobeExtra`).
+  (`RobeScreen`) y ven los demás **solo desde que se guarda para siempre**: hasta entonces es un borrador (`RobeState`). La falda y el cuello
+  son tela (`RobeCloth`), y `Sway` lleva el aire y la capa de Minecraft. Pegatinas por hazañas (`Sticker`) y esconder la armadura sin quitarla (`RobeExtra`).
   La gente del clan también puede llevarla (`UniformLayer`). Doc: `DISENO-TUNICA.md`.
 - **Otros** ✅: `NenMeditation`, `NenRenTest`, `NenAchievements` (11 logros), `HeavensArena`, `Sparring`, `OutlawBounty`.
 - Sin TODOs abiertos. "Rework" en comentarios = fases ya integradas.
@@ -246,7 +247,8 @@ Inframundo. Doc: `DISENO-GACHA.md`.
   `client/dev/ConnectedCheck`. Y en todas las pruebas del cliente, cada mensaje se escribe y se vuelve a leer (`network/Wire`): la línea `RED en` dice cuáles no han salido.
 - **Con otros mods**: la CI repite `pantallas` y `guaridas` con los más usados de la 1.21.1 puestos (Sodium, Iris, Lithium…). Cuáles y en qué versión: `.github/mods-populares.txt`.
 - **Renderers GeckoLib**: `NenNpcRenderer` (NPCs), `NenProjectileRenderer` (formas+tinte+escala), `SmokeSoldierRenderer`, `NenBeastRenderer`.
-- **Auras/efectos 3D**: `NenAuraRenderer` (aura de llama), `client/pose/EnergyRenderer` (energía al cargar). Con **config `visuals_3d`** (opt-out purista).
+- **El aura** 🔀: `client/aura/` la pinta en otro hilo y la pone alrededor de jugadores, enemigos y jefes; en primera persona, en los bordes y las manos. Lo que se sabe de cada uno lo cuenta `nen/system/AuraLook`. Doc: `DISENO-AURA.md`. La energía al
+  cargar es `client/pose/EnergyRenderer`. Se quitan o se aligeran en **`visuals_3d`**.
 - **Red**: 67 paquetes. **Config** (`NenConfig`): regen, ren, xp, meditación, ko, combate, impacto, hatsu, talismán, teléfono, clan, beast, nen_items, ore_reveal, **visuals_3d**, etc.
 - **Balance nuevo en partidas viejas**: `BalanceUpdate` compara el archivo de configuración con los valores de fábrica con los que se escribió y
   sube los que nadie haya tocado. Cambiar un número en `NenConfig` basta: no hay que apuntarlo en ningún otro sitio.

@@ -98,7 +98,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     largas se añaden con `items/Lore.add`, que las parte en líneas.
 
 36. **Túnica** (`robe/`): una pegatina nueva es una línea **al final** de `Sticker`, doce píxeles más en `textures/gui/robe_stickers.png` y sus textos; un motivo, una entrada en
-    `RobeMotif`. Lo que se pinta llega siempre por `RobeDesign.load` y `RobeState.setDesign`, que quitan lo que no vale. **No da estadísticas.** Algo nuevo que se vea puesto en el
+    `RobeMotif`. Lo que se pinta llega siempre por `RobeDesign.load` y `RobeState.setDraft`, que quitan lo que no vale. **Mientras se pinta es un borrador: ni se gasta la tela ni se lleva puesta hasta `RobeState.seal`**, y después solo cambian las pegatinas (`restick`). La falda y
+    el cuello son tela, no cajas: su forma sale de `RobeCloth`, sin clases de Minecraft, y `RobeTests.clothCoversTheBody` falla si el cuerpo la atraviesa. **No da estadísticas.** Algo nuevo que se vea puesto en el
     jugador se añade a `RobeExtra`, para poder esconderlo. A la gente del clan se la pone `UniformLayer`. Si se toca el dibujo del jugador o el de la gente del clan, mirar las fotos `tunica-*` y `clan-tunica` de la CI. Para probar: `/hxh tunica`.
 
 37. **Cuarto acto**: el orden y lo que falta siguen en `expedition/Districts`; lo que dice Beyra y el cuarto renacer, en `ActFour`. Una manera nueva de aguantar un distrito es un
@@ -164,6 +165,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 59. **La Caldera** (`caldera/`, `docs/DISENO-LA-CALDERA.md`): dónde cae cada una lo dice solo `worldgen/Calderas`, que sale de la semilla y no guarda nada. La montaña es `CalderaShape` y el pueblo, `CalderaPlans`, los dos sin clases de Minecraft; `CalderaTests` la sube a pie. Quien
     vive allí es una línea en `Folk` y un `npc("papel", …)` en el plano, con lo que dice en `caldera.myhunterxh.<papel>.<n>`: nadie de allí muere ni se guarda con el mundo. **Lo que cuentan no se sale de los cuatro hechos confirmados** del documento, y no llevan nombre propio. La Prensa es
     `Press`; lo gastado hoy, `PressLog`. **Prensar para vender no puede compensar** (`CalderaTests.nobodyLivesOffThePress`). El terreno ya explorado no tiene Caldera: quien la busque lo pregunta a `Calderas.standing`. Para probar: `/hxh caldera [prensa]`. Mirar la línea `CALDERA` y las fotos `edificio-caldera*` y `prensa*` de la CI.
+60. **El aura** (`client/aura/`, `docs/DISENO-AURA.md`): el dibujo es solo de `AuraPainter`, sin clases de Minecraft y sin azar fuera de su semilla: se mira fuera del juego con `art_templates/aura/probar.py` y se enseña antes de cambiarlo. Una técnica nueva es una `Shape` y su rama
+    en `AuraBody`. **Nunca se pinta en el hilo que dibuja el juego** (`AuraSheet`) ni se ve a través de una pared. Lo que se sepa de otro llega por `nen/system/AuraLook`, que vale para jugadores y enemigos: lo que tenga que estar escondido no se manda (el tipo de un enemigo, que es su color,
+    solo va a quien lo ha mirado con Gyo: `AuraLook.knows`). Mirar las líneas `AURA` y las fotos `aura-*` de la CI.
 
 ## Estado del proyecto (traspaso de sesión)
 
@@ -242,22 +246,8 @@ con prestigio propio por rol en la capability (NBT+sync), `RoleAttributes` (modi
 de velocidad/armadura + bonus de daño/contrato/regen), `SelectRolePacket`+`RoleSelectScreen`
 (elección única desde la Tarjeta), prestigio del Forajido al matar, regen del Médico y
 visión del Buscador en `PlayerNenEvents`. Config `role`.
-(3/5) **Aura cilíndrica** — `AuraParticleHandler.emitFor` extendido: las partículas de
-Ten/Ren forman un anillo del radio del cuerpo que asciende (columna); densidad/altura suben
-con Ren (`renIntensity`) y bajan con aura baja; Zetsu las elimina.
-**Contorno de aura (rework visual 1/3)** — `nen/system/NenAuraGlow` (servidor, en `PlayerNenEvents`):
-mientras el aura está activa (no Zetsu) aplica el "glowing tag" al jugador y lo mete en un equipo de
-scoreboard coloreado por su tipo de Nen (`nen_aura_<tipo>`, fuego amigo activado) → contorno del color
-del tipo visible para todos. Se limpia al apagar aura/Zetsu/logout (`NenAuraGlow.clear`).
-**Carga de Ki en Ren (rework visual 2/3)** — `nen/system/NenAuraVfx` (servidor, `ServerLevel.sendParticles`,
-visible para todos): mientras el Ren está activo emite carga estilo Dragon Ball (columna de llamas,
-escombros en espiral desde los pies, pulso de choque en el suelo, chispas eléctricas con intensidad
-alta); estallido inicial en `RenHandler.activate` (`NenAuraVfx.burst`). El cliente
-(`AuraParticleHandler`) ya no emite el Ren (solo el shroud de Ten propio/Gyo).
-**Intensidades por técnica (rework visual 3/3)** — `NenAuraVfx.tick` (llamado en `PlayerNenEvents`)
-despacha por técnica: Ren (completa), Ken (columna moderada + pulso de suelo), Ryu (columna ligera
-parpadeante), En (leve aura + anillo de percepción expansivo al radio del En), Ko (mínimo en el cuerpo
-+ concentración densa de aura en la mano). Rework visual de aura completo (1/3 contorno, 2/3 Ki, 3/3 resto).
+(3/5) **Aura** — la columna de partículas, el cono y la carga de Ki de entonces ya no existen: ver el punto 60. De aquella época quedan el anillo del En (`nen/system/NenAuraVfx`)
+y el contorno brillante (`nen/system/NenAuraGlow`), que viene apagado.
 (4/5) **Contratos** — `HunterComputerItem` + `HunterComputerScreen` (4 categorías:
 Cazarrecompensas/Recolección/Exploración/Eliminación masiva) sobre el sistema `Missions`
 (reutiliza el slot de misión; nuevo tipo `exterminio`). `HunterContracts` asigna;

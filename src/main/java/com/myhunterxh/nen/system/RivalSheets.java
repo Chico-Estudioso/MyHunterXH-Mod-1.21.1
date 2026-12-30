@@ -54,7 +54,7 @@ public final class RivalSheets {
     private static final int ALPHA_MOVE = 48;
 
     /** Bloques a los que Gyo lee a un rival, y lo centrado que hay que tenerlo en la mira. */
-    private static final double READ_RANGE = 24.0;
+    static final double READ_RANGE = 24.0;
     private static final double READ_AIM = 0.96;
 
     /**

@@ -50,9 +50,7 @@ public final class RenHandler {
         NenProgression.recalculate(cap);
 
         ModSounds.play(entity, ModSounds.REN, 1.0F, 1.0F);
-        // Estallido inicial de carga de Ki (visible para todos).
         if (entity instanceof net.minecraft.server.level.ServerPlayer player) {
-            com.myhunterxh.nen.system.NenAuraVfx.burst(player, cap);
             com.myhunterxh.hatsu.CastAnim.release(player, com.myhunterxh.hatsu.CastFocus.BODY);
         }
         return true;

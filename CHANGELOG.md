@@ -15,6 +15,33 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Las bestias, las personas y las Calamidades del Continente, y los cuerpos de la forma híbrida, en cuanto haya Blockbench. La forma híbrida se elegirá al renacer **en vez de** una habilidad nata.
 
+## [0.108.0] — 2026-12-30 — La túnica, cuando tú digas
+
+**La túnica ya no se te pone nada más usarla. Píntala con calma, en las veces que quieras, y guárdala para siempre cuando te guste.**
+
+- **Mientras la pintas es un borrador.** Solo la ves tú, en el taller. Si pulsas Escape o sales de la partida, se guarda por donde ibas. La tela sigue en tu inventario.
+- **«Guardar para siempre»** te enseña cómo queda por delante y por detrás, y avisa de que ya no podrás cambiar el dibujo. Hasta que no lo confirmas, no se gasta ni se te pone.
+- **Después** puedes seguir cosiendo pegatinas, y quitártela y ponértela cuando quieras.
+- **Si ya tenías una,** puedes cambiarla una última vez y guardarla.
+- **La falda es de tela.** Se abre con la zancada, se queda atrás al correr, se levanta al caer y cae por delante al montar. Las piernas ya no la atraviesan.
+- **El cuello alto gira con la cabeza.** Antes se te salían las esquinas al mirar a un lado.
+- **La capa de Minecraft** va pegada a la espalda también cuando te inclinas, peleas o cargas un Hatsu.
+- La gente de tu clan se mueve igual con la suya.
+
+## [0.107.0] — 2026-12-30 — El aura de llamas
+
+**El aura alrededor del cuerpo, hecha de nuevo: llamas con puntas, como en el anime. Se van el cono y las partículas de antes.**
+
+- **Cada técnica tiene la suya.** El Ten es pequeño y tranquilo; el Ren, grande y con puntas que cambian sin parar; el Ken, firme; el Ryu corre al brazo que pega o a las piernas; en el Ko está toda en el puño; el Zetsu se recoge y se apaga.
+- **Encender el Ren** revienta: jirones, líneas, una onda por el suelo y piedras del bloque que pisas.
+- **Al cargar un Hatsu** crece y tira hacia donde se junta la energía.
+- **Al correr** se echa hacia atrás, con poca aura encoge y parpadea, y con más nivel es algo mayor.
+- **En primera persona** sale por los bordes de la pantalla y en las manos. El centro queda libre para apuntar.
+- **Se ve en todos:** los demás jugadores, los enemigos con Nen y los jefes. A un jefe se le nota cuándo se pone serio y cuándo está aturdido.
+- **La de un enemigo sale blanca** hasta que lo miras con Gyo. Entonces coge el color de su tipo y ya no lo pierde.
+- **Tres ajustes** en `visuals_3d`: quitarla, dejarla ligera (`aura_detail`) y el contorno brillante de antes (`aura_outline`), que ahora viene apagado.
+- No cambia ningún número de daño, defensa ni coste.
+
 ## [0.105.0] — 2026-12-27 — La Caldera
 
 **Una montaña que se sube y, dentro, un pueblo con una fábrica encendida. Hay una en cada mundo, a unos 1700 bloques del centro.**

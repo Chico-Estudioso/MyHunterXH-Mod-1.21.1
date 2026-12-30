@@ -35,7 +35,9 @@ Están **encendidos de serie**. Para apagarlos, edita el archivo de configuraci�
 ```toml
 [visuals_3d]
     enable_3d_models = true      # interruptor MAESTRO (apágalo para volver 100% vanilla)
-    enable_3d_aura = true        # aura de llama 3D del jugador (Ten/Ken/Ryu/Ren)
+    enable_3d_aura = true        # el aura alrededor del cuerpo, la tuya y la de los demás
+    aura_detail = "COMPLETA"     # LIGERA, si tu ordenador va justo
+    aura_outline = false         # contorno brillante; en un servidor manda lo que diga el servidor
     enable_3d_charge_orb = true  # orbe de aura 3D en la mano al cargar/canalizar
 ```
 

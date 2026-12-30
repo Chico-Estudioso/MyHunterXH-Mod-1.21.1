@@ -31,6 +31,7 @@ public final class NenPacketHandler {
         registrar.playToClient(FusionFxPacket.TYPE, FusionFxPacket.CODEC, FusionFxPacket::handleClient);
         registrar.playToServer(FusionActionPacket.TYPE, FusionActionPacket.CODEC, FusionActionPacket::handleServer);
         registrar.playToClient(AuraLookPacket.TYPE, AuraLookPacket.CODEC, AuraLookPacket::handleClient);
+        registrar.playToClient(AuraTypePacket.TYPE, AuraTypePacket.CODEC, AuraTypePacket::handleClient);
         registrar.playToClient(RobeLookPacket.TYPE, RobeLookPacket.CODEC, RobeLookPacket::handleClient);
         registrar.playToClient(RaceLookPacket.TYPE, RaceLookPacket.CODEC, RaceLookPacket::handleClient);
         registrar.playToClient(LimbStrikePacket.TYPE, LimbStrikePacket.CODEC, LimbStrikePacket::handleClient);
