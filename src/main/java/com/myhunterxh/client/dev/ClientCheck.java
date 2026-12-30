@@ -607,6 +607,7 @@ public final class ClientCheck {
         then(70, () -> { // con el Gyo ya apagado: lo que se ha visto no se olvida
             photo(mc, "aura-enemigos-gyo");
             for (AbstractNenNpc foe : mc.level.getEntitiesOfClass(AbstractNenNpc.class, mc.player.getBoundingBox().inflate(16))) {
+                if (!foe.isNoAi()) continue; // solo los que ha puesto la foto: uno que pase por ahí a su espalda no está mirado
                 if (NenCapabilityProvider.get(foe).getNenType() == NenType.UNKNOWN) error("Mirado con Gyo, sigue blanco: " + foe.getName().getString());
             }
         });
