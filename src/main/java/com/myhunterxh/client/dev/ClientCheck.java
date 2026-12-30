@@ -359,6 +359,7 @@ public final class ClientCheck {
             finish(mc);
             return;
         }
+        if (mc.screen != null) mc.getToasts().clear(); // un aviso de receta taparía la esquina
         if (mc.level == null || mc.player == null) {
             if (ConnectedCheck.isOn()) ConnectedCheck.outside(mc);
             else if (!creating && mc.getOverlay() == null && mc.screen != null && total > 40) {
@@ -1478,14 +1479,19 @@ public final class ClientCheck {
     /** Tiempo que se le da a dibujar todo lo que se ve: aquí no hay tarjeta gráfica. */
     static final int DRAW_WAIT = 20 * 45;
 
-    /** ¿Lleva un segundo sin tener nada pendiente de dibujar? A veces se queda sin trabajo un instante antes de acabar. */
+    /**
+     * ¿Lleva un segundo sin tener nada pendiente de dibujar? A veces se queda sin trabajo un instante antes de acabar. Y mientras el juego no
+     * sabe qué trozos se ven tampoco tiene trabajo: con la máquina ocupada en generar terreno, las fotos salían con el cielo y nada debajo.
+     */
     static BooleanSupplier drawn(Minecraft mc) {
         int[] calm = {0};
         return () -> {
-            calm[0] = mc.levelRenderer.hasRenderedAllSections() ? calm[0] + 1 : 0;
+            calm[0] = mc.levelRenderer.hasRenderedAllSections() && isGroundDrawn(mc) ? calm[0] + 1 : 0;
             return calm[0] >= 20;
         };
     }
+
+    static boolean isGroundDrawn(Minecraft mc) { return mc.levelRenderer.countRenderedSections() > 0; }
 
     /** A cuántos bloques de un sitio se puede aparecer. */
     private static final int AWAY = 130;
@@ -2706,8 +2712,7 @@ public final class ClientCheck {
 
     private static void screen(Minecraft mc, String name, Supplier<Screen> open) {
         then(4, () -> mc.setScreen(open.get()));
-        then(14, () -> { mc.getToasts().clear(); }); // un aviso de receta taparía la esquina
-        then(1, () -> photo(mc, "gui-" + name));
+        then(15, () -> photo(mc, "gui-" + name));
         then(1, () -> mc.setScreen(null));
     }
 

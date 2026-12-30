@@ -94,7 +94,7 @@ final class SiteCheck {
         });
         TOWN.forEach((name, view) -> {
             ClientCheck.then(1, () -> { if (found != null) aim(mc, view[0], view[1]); });
-            ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> { if (found != null) ClientCheck.photo(mc, "edificio-caldera" + name); });
+            ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> { if (found != null) photo(mc, "edificio-caldera" + name); });
         });
         ClientCheck.then(1, () -> {
             ClientCheck.see(mc, 7);
@@ -142,7 +142,7 @@ final class SiteCheck {
         });
         ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> {
             if (found == null) return;
-            ClientCheck.photo(mc, "edificio-" + site.id);
+            photo(mc, "edificio-" + site.id);
             ClientCheck.server(p -> people(p, site));
         });
         if (site == Site.BRIDGE || site == Site.FORTRESS || site == Site.BARRACKS || site == Site.BEAST_FOREST) inside(mc, site);
@@ -153,7 +153,12 @@ final class SiteCheck {
             double x = (h[0] + h[3]) / 2.0, y = h[1] + 1;
             aim(mc, new Vec3(h[0] + 2, y + 4.5, h[2] + 2), new Vec3(x + 2, y + 0.5, (h[2] + h[5]) / 2.0 + 2));
         });
-        ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> { if (found != null) ClientCheck.photo(mc, "edificio-" + site.id + "-sala"); });
+        ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> { if (found != null) photo(mc, "edificio-" + site.id + "-sala"); });
+    }
+
+    private static void photo(Minecraft mc, String name) {
+        if (!ClientCheck.isGroundDrawn(mc)) ClientCheck.error("La foto " + name + " sale sin terreno");
+        ClientCheck.photo(mc, name);
     }
 
     private static boolean here(Minecraft mc) { return mc.player.blockPosition().closerThan(found.at(0, 0, 0), 64); }
@@ -203,7 +208,7 @@ final class SiteCheck {
                 default -> den(mc);
             }
         });
-        ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> { if (found != null) ClientCheck.photo(mc, "edificio-" + site.id + "-dentro"); });
+        ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> { if (found != null) photo(mc, "edificio-" + site.id + "-dentro"); });
         ClientCheck.then(1, () -> ClientCheck.server(p -> {
             if (ground != null) Grounds.drop(p.serverLevel(), ground.layout());
             p.setGameMode(GameType.SPECTATOR);
