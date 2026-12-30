@@ -1,5 +1,6 @@
 package com.myhunterxh.gametest;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.myhunterxh.MyHunterXH;
@@ -37,10 +38,14 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -110,6 +115,47 @@ public final class ComfortTests {
         if (cap.getAbilityUsage(TECH) != before) helper.fail("Al morir se pierde la maestría: " + cap.getAbilityUsage(TECH));
         p.server.getPlayerList().remove(p);
         helper.succeed();
+    }
+
+    /** Cada objeto tiene su propio dibujo: ninguno usa el de otro, y todos miden lo suyo y van recortados, sin fondo detrás. */
+    @GameTest(template = FLOOR)
+    public static void everyItemHasItsOwnIcon(GameTestHelper helper) {
+        String assets = "/assets/" + MyHunterXH.MOD_ID + "/";
+        List<String> wrong = new ArrayList<>();
+        Map<String, String> used = new HashMap<>();
+        for (Item item : BuiltInRegistries.ITEM) {
+            var key = BuiltInRegistries.ITEM.getKey(item);
+            if (!key.getNamespace().equals(MyHunterXH.MOD_ID)) continue;
+            String id = key.getPath(), all = "";
+            try (var in = ComfortTests.class.getResourceAsStream(assets + "models/item/" + id + ".json")) {
+                if (in == null) { wrong.add(id + " no tiene modelo"); continue; }
+                JsonObject textures = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonObject("textures");
+                if (textures == null) continue; // un bloque o un huevo: su dibujo es otro
+                for (Map.Entry<String, JsonElement> layer : textures.entrySet()) {
+                    if (!layer.getKey().startsWith("layer")) continue;
+                    String texture = layer.getValue().getAsString();
+                    all += texture + " ";
+                    if (texture.startsWith(MyHunterXH.MOD_ID + ":item/")) flaw(assets + "textures/" + texture.substring(texture.indexOf(':') + 1) + ".png", id, wrong);
+                }
+            } catch (java.io.IOException e) {
+                wrong.add(id + ": " + e.getMessage());
+            }
+            String other = all.isEmpty() ? null : used.put(all, id);
+            if (other != null) wrong.add(id + " lleva el mismo dibujo que " + other);
+        }
+        if (!wrong.isEmpty()) helper.fail(wrong.size() + " objetos con el dibujo mal: " + String.join("; ", wrong));
+        helper.succeed();
+    }
+
+    /** Un dibujo de objeto es cuadrado, de 32 como mucho, y deja vacías las cuatro esquinas. */
+    private static void flaw(String path, String id, List<String> wrong) throws java.io.IOException {
+        try (var in = ComfortTests.class.getResourceAsStream(path)) {
+            if (in == null) { wrong.add(id + ": falta " + path); return; }
+            BufferedImage image = ImageIO.read(in);
+            int w = image.getWidth(), h = image.getHeight();
+            if (w != h || w > 32) wrong.add(id + " mide " + w + "×" + h);
+            else if ((image.getRGB(0, 0) | image.getRGB(w - 1, 0) | image.getRGB(0, h - 1) | image.getRGB(w - 1, h - 1)) >>> 24 != 0) wrong.add(id + " tiene fondo");
+        }
     }
 
     /** El Libro dice de dónde sale cada objeto, en los dos idiomas, y lo que dice que se fabrica se puede fabricar. */

@@ -15,6 +15,17 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Las bestias, las personas y las Calamidades del Continente, y los cuerpos de la forma híbrida, en cuanto haya Blockbench. La forma híbrida se elegirá al renacer **en vez de** una habilidad nata.
 
+## [0.109.0] — 2026-12-30 — Los iconos de los primeros meses
+
+**Los 48 iconos más antiguos del mod, dibujados de nuevo al nivel de los últimos.**
+
+- **El Teléfono y el Ordenador** ya no comparten dibujo: cada uno tiene el suyo.
+- **El Libro de Nen** pierde el recuadro gris, y **el Jenny**, el borde blanco. Siguen siendo tu libro de la mano roja y tu moneda de la espada y la granada.
+- **Las cartas de jefe** se leen de un vistazo: máscara, agujas, balón, mariposa, puño, gata y corona.
+- **Cada clase de carta tiene su marco:** dorado los jefes, azul las de utilidad, verde las bestias y rosa las cosméticas. En la mano y en el Libro.
+- **Las siete reliquias** estrenan dibujo. Antes usaban el de otros objetos: la de Hisoka era un dado.
+- También la Tarjeta, la Copa, el Perfil, el Libro de Cartas, los cristales de Nen, los talismanes, los viales, la pistola y cuatro efectos.
+
 ## [0.108.0] — 2026-12-30 — La túnica, cuando tú digas
 
 **La túnica ya no se te pone nada más usarla. Píntala con calma, en las veces que quieras, y guárdala para siempre cuando te guste.**

@@ -938,6 +938,7 @@ public final class ClientCheck {
             then(1, () -> mc.setScreen(null));
         }
         then(1, () -> server(p -> { Races.become(p, Race.HUMANA, HunterClan.NONE); p.setHealth(p.getMaxHealth()); }));
+        screen(mc, "objetos", () -> new IconWall(0));
         screen(mc, "libro", () -> new CardBookScreen(0, "mirror"));
         then(1, () -> server(p -> {
             INenCapability cap = NenCapabilityProvider.get(p);

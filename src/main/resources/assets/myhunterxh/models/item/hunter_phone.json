@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "myhunterxh:item/hunter_computer"
+    "layer0": "myhunterxh:item/hunter_phone"
   }
 }

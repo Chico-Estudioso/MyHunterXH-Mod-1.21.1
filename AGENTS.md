@@ -168,6 +168,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 60. **El aura** (`client/aura/`, `docs/DISENO-AURA.md`): el dibujo es solo de `AuraPainter`, sin clases de Minecraft y sin azar fuera de su semilla: se mira fuera del juego con `art_templates/aura/probar.py` y se enseña antes de cambiarlo. Una técnica nueva es una `Shape` y su rama
     en `AuraBody`. **Nunca se pinta en el hilo que dibuja el juego** (`AuraSheet`) ni se ve a través de una pared. Lo que se sepa de otro llega por `nen/system/AuraLook`, que vale para jugadores y enemigos: lo que tenga que estar escondido no se manda (el tipo de un enemigo, que es su color,
     solo va a quien lo ha mirado con Gyo: `AuraLook.knows`). Mirar las líneas `AURA` y las fotos `aura-*` de la CI.
+61. **Iconos de objetos** (`art_templates/items/`): cada objeto lleva su propio dibujo de 32×32, recortado y sin fondo; nunca el de otro. `ComfortTests.everyItemHasItsOwnIcon` lo mira. Uno nuevo sale de `generar.py`, que pone la luz, el borde y el halo iguales
+    en todos, y se enseña junto a los demás antes de darlo por bueno. El marco de una carta sale de su clase: `card_frame_<clase>`, o `boss_card_frame`. Mirar la foto `gui-objetos` de la CI. Los que abren una interfaz tendrán modelo de Blockbench: `docs/blockbench/OBJETOS-EN-LA-MANO.md`.
 
 ## Estado del proyecto (traspaso de sesión)
 

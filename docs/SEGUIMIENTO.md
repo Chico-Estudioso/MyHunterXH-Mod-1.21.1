@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Recién hecho** | [La túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Recién hecho** | Los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
 | **Siguiente** | En pausa hasta que el autor vea los modelos de Blockbench. Después, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada, que se libera, y la apagada, que se vuelve a encender |
 | **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2) con la primera bestia de Blockbench |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · acceso a Blockbench · probar T11, T13–T296 y T304–T315 |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · acceso a Blockbench · probar T11, T13–T296 y T304–T316 |
 
 ## Cómo se lee
 
@@ -504,6 +504,7 @@ Fase 6 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 | E4 | Modelos de los Guardianes | ⛔ Falta Blockbench |
 | E5 | Modelos de los 7 jefes | ⛔ Falta Blockbench |
 | E6 | Modelos de mentores | ⛔ Falta Blockbench |
+| E7 | Los objetos que abren una interfaz, en 3D en la mano: teléfono, tarjeta, copa, ordenador, libros… ([lista](blockbench/OBJETOS-EN-LA-MANO.md)) | ⛔ Falta Blockbench |
 | U1 | Estilo común de pantallas (`NenScreen`, `PickScreen`) | 🔀 #302 |
 | U2 | Pantallas de personaje | 🔀 #302 |
 | U3 | Pantallas de técnicas | 🔀 Creador #300; el resto #302 |
@@ -511,6 +512,7 @@ Fase 6 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 | U5 | Icono para cada técnica (62) y uno por tipo de Nen | 🔀 #294 |
 | U6 | Indicador de aura y técnicas de abajo a la izquierda | 🔀 #309 |
 | U7 | Sonidos propios: aura y posturas, Hatsus por tipo, forma híbrida, examen y Copa | 🔀 #318 |
+| U8 | Los 48 iconos de mayo a julio, dibujados de nuevo, y un marco por clase de carta | 🔀 #332 |
 
 ---
 
@@ -828,12 +830,27 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T313 | La falda y el cuello | #332 | 🔀 | Andar, correr, saltar, agacharse, montar y mirar a los lados. ¿Se atraviesa algo? ¿Es demasiado o poco vuelo? |
 | T314 | La capa de Minecraft | #332 | 🔀 | Con tu capa, cargando un Hatsu y agachado. ¿Va pegada a la espalda? |
 | T315 | La túnica en la gente de tu clan | #332 | 🔀 | Verlos andar por el pueblo con ella |
+| T316 | Los iconos nuevos | #332 | 🔀 | En el inventario, en la mano y en el Libro de Cartas. ¿Alguno no se entiende o no pega con el resto? |
 
 ---
 
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-30 — Los iconos de los primeros meses (#332)
+
+![Iconos antiguos del mod, antes y después de rehacerlos](img/iconos-antes-y-ahora.png)
+
+*Dibujos del mod, ampliados. No es una foto del juego.*
+
+- **Pedido por el autor:** arreglar los iconos antiguos que se ven mal, y dejar como están los de los últimos meses. U8.
+- **Hecho:** 44 objetos y 4 efectos, todos de mayo a julio, con la idea que ya tenía cada uno. El teléfono y las siete reliquias usaban el dibujo de otro objeto y ahora tienen el suyo.
+- **Decidido:** un marco por clase de carta, del color de su clase. Los dibujos de encima, que son de diciembre, no se tocan.
+- **Cómo se ha hecho:** con código, en `art_templates/items/`, para poder retocar uno sin rehacer los demás.
+- **Para que no vuelva a pasar:** la CI falla si dos objetos llevan el mismo dibujo, si uno es demasiado grande o si le queda fondo detrás. Y hay una foto con todos los objetos del mod en casillas de inventario.
+- **Pedido por el autor, para más adelante:** los objetos que abren una interfaz, con modelo 3D en la mano. Se recomienda Blockbench, y la lista está en [`blockbench/OBJETOS-EN-LA-MANO.md`](blockbench/OBJETOS-EN-LA-MANO.md). E7.
+- **Sin probar en juego:** T316.
 
 ### 2026-12-30 — La túnica se guarda cuando tú quieras (#332)
 

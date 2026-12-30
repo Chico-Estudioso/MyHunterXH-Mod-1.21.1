@@ -259,7 +259,8 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 
 - **Ciencia Quimera** — `AlchemyTableBlock` abre panel sin BlockEntity.
 - **Habilidades natas** — 7 de las 8 del guion. Cuerpo de quimera espera a Blockbench.
-- **Iconos** — ninguno en negro y rosa. Los provisionales, en `TEXTURAS-PENDIENTES.md`.
+- **Iconos** — ninguno en negro y rosa ni compartido por dos objetos. Los de los primeros meses se rehicieron en la 0.109.0 con `art_templates/items/`. Los provisionales, en `TEXTURAS-PENDIENTES.md`.
+- **Objetos en 3D** — los que abren una interfaz esperan modelo de Blockbench: `blockbench/OBJETOS-EN-LA-MANO.md`.
 - **Sonidos** — 29 propios: aura, posturas, voz de cada tipo, forma híbrida, examen y Copa (`ModSounds`, `art_templates/sounds/generar.py`). Lo demás usa sonidos de Minecraft: Hatsus sueltos, jefes, Maus y distritos.
 - **Criaturas 3D** — 9 bestias diseñadas fuera del repo (E3); falta animación de patas y variantes por tipo.
 - **Enganche** — `PlayerNenEvents.java:106` desbloqueo de Maus/entrega de mesa por afinar.
