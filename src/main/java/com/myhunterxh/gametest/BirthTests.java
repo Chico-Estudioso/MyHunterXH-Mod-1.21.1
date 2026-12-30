@@ -36,6 +36,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -273,10 +274,25 @@ public final class BirthTests {
 
     /** Deja correr el cable hasta que se cumpla. */
     private static void reel(GameTestHelper helper, ServerPlayer p, String wrong, BooleanSupplier done, Runnable clean) {
+        reel(helper, p, null, wrong, done, clean);
+    }
+
+    /**
+     * Con {@code foe}, espera a que su trozo de terreno esté en marcha y le apunta. Aquí el tiempo corre más deprisa que el terreno al
+     * cargar: sin esperar, a veces se acababa la prueba con el enemigo todavía sin poder moverse.
+     */
+    private static void reel(GameTestHelper helper, ServerPlayer p, @Nullable Mob foe, String wrong, BooleanSupplier done, Runnable clean) {
         NenCapabilityProvider.get(p).learnHatsu(own(p).id());
-        use(p);
-        int[] ticks = {0};
+        if (foe == null) use(p);
+        int[] ticks = {foe == null ? 0 : -1};
         helper.onEachTick(() -> {
+            if (ticks[0] < 0) {
+                helper.getLevel().getChunkSource().move(p); // el terreno se carga alrededor de quien juega, y hay que decir dónde está
+                if (!helper.getLevel().isPositionEntityTicking(foe.blockPosition())) return;
+                look(p, foe.getBoundingBox().getCenter());
+                use(p);
+                ticks[0] = 0;
+            }
             p.doTick();
             boolean there = done.getAsBoolean();
             if (!there && ++ticks[0] < 40) return;
@@ -296,13 +312,12 @@ public final class BirthTests {
         reel(helper, p, "No llega a la pared", () -> p.position().distanceTo(Vec3.atCenterOf(wall)) < 3.5, () -> helper.getLevel().removeBlock(wall, false));
     }
 
-    @GameTest(template = FLOOR)
+    @GameTest(template = FLOOR, timeoutTicks = 600)
     public static void theCableBringsAFoe(GameTestHelper helper) {
         ServerPlayer p = player(helper, Race.AUTOMATA, LEVEL, sky(5));
         Vec3 from = p.position();
         Mob foe = mob(helper, EntityType.HUSK, from.add(0, 0, 12), 1000, false);
-        look(p, foe.getBoundingBox().getCenter());
-        reel(helper, p, "No trae al enemigo", () -> foe.distanceTo(p) < 4 && p.position().distanceTo(from) < 2, foe::discard);
+        reel(helper, p, foe, "No trae al enemigo", () -> foe.distanceTo(p) < 4 && p.position().distanceTo(from) < 2, foe::discard);
     }
 
     @GameTest(template = FLOOR)
