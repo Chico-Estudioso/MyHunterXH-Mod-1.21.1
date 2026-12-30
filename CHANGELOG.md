@@ -18,7 +18,7 @@ habilidad nata, cuando el autor apruebe la primera bestia.
 
 ## [0.109.0] — 2026-12-31 — Diez Hatsus más con aspecto propio
 
-**Acaba el primer lote. Cuanto más cara y fuerte es una técnica, más espectacular se ve.**
+**Acaba el primer lote. Cuanto más alto es el rango de una técnica, más espectacular se ve: Principiante, Avanzado y Maestro.**
 
 - **Big Bang Impact**: al cargarlo crece sobre el puño una estrella de corteza rota con tres anillos, y el suelo se levanta a tu alrededor. Al soltarlo, un punto negro se lo traga todo, y entonces revienta: una columna hasta el cielo, el suelo
   rajado y una nube de la que llueven losas.
@@ -29,7 +29,7 @@ habilidad nata, cuando el autor apruebe la primera bestia.
 - **Cadena del Juicio**: tuerce ella sola, se clava en el pecho y se le queda puesta a quien la recibe lo que dure.
 - **Cadena de Nen**: una raja de luz por el suelo, y tres cadenas que suben, se cierran y tiran hacia abajo.
 - **Varita del Choque**: la bola da la vuelta y cae como una maza. Con el segundo toque pega desde abajo.
-- **Bungee Gum y Tirón de Bungee**: chicle que se estira y se afina, y que tira de ti o de quien lo lleva pegado.
+- **Bungee Gum**: se estampa en una estrella de chicle, el suelo salta y sales disparado con el chicle de los pies soltándose. **Tirón de Bungee**: queda una red colgando entre los dos, que se trenza en un cable y lo trae.
 - **Cada uno suena a lo suyo**, con sonidos de Minecraft, y los más fuertes hacen temblar un poco la cámara.
 - Cambian de gesto el Estallido de Aura, el Big Bang Impact, la Cadena de Nen y la Varita del Choque, para que el cuerpo haga lo mismo que se ve.
 - Escondidos con In, no los ve quien no puede verlos. Con `visuals_3d` apagado, las chispas de antes.

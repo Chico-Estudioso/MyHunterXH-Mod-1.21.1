@@ -166,7 +166,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     solo va a quien lo ha mirado con Gyo: `AuraLook.knows`). Mirar las líneas `AURA` y las fotos `aura-*` de la CI.
 61. **El aspecto de un Hatsu** (`client/hatsu/`, `docs/blockbench/RECETA-HATSUS.md`): uno por técnica, hereda de `HatsuFx`, sin clases de Minecraft y sin guardar nada. Se copia una plantilla de `art_templates/hatsus/plantillas/`, se monta con `Pieces` y se apunta en
     `art_templates/hatsus/hatsus.json`. **Se reutilizan las piezas, nunca la silueta.** Lo que se ve mide lo que hace de verdad: antes de dibujar, `ficha.py <id>`. Se enseña antes de meterlo (`dibujar.py lamina`), y al tocar una pieza común, `dibujar.py iguales`.
-    En el juego lo dibuja `client/render/hatsu/`: la carga llega con la postura y el golpe, con `HatsuLook.blow(p, id)…send()` (los que se mantienen, un `.pulse()` por golpe). Quien esté en `Looks` está en `HatsuLook.READY`, o la CI falla. **Cuanto más cara y fuerte, más espectacular**: el nivel lo dice la ficha. Mirar las líneas `ROCA` y `DIBUJO` y las fotos `hatsu-*`.
+    En el juego lo dibuja `client/render/hatsu/`: la carga llega con la postura y el golpe, con `HatsuLook.blow(p, id)…send()` (los que se mantienen, un `.pulse()` por golpe). Quien esté en `Looks` está en `HatsuLook.READY`, o la CI falla. **El rango manda en lo espectacular**: Maestro, súper espectacular; Avanzado, siempre por encima de Principiante y por debajo de Maestro; y todas con su toque propio. Lo dice la ficha, y qué lleva cada uno, la receta. Mirar las líneas `ROCA` y `DIBUJO` y las fotos `hatsu-*`.
 
 ## Estado del proyecto (traspaso de sesión)
 
