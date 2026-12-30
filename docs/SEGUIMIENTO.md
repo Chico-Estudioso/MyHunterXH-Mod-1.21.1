@@ -843,7 +843,9 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Decidido:** quien ya tenía una de antes puede cambiarla una última vez y guardarla. No se le quita lo que lleva puesto.
 - **Sin decidir:** si fabricar otra túnica deja empezar un dibujo nuevo. Está en [`DECISIONES.md`](DECISIONES.md). Ahora mismo, no.
 - **Cómo se ha hecho:** la falda y el cuello ya no son cajas, son tela que se calcula en cada imagen con las piernas, el torso, la cabeza y el aire. Fuera del juego se ha probado con casi cinco millones de puntos de pierna y ninguno la atraviesa. En la CI hay una versión corta de esa misma prueba.
-- **Comprobado:** renacer no toca el inventario, la armadura, el cofre de ender ni los cofres. La túnica y su borrador también se conservan.
+- **Comprobado:** renacer no toca el inventario, la armadura, el cofre de ender ni los cofres. Solo se va el Ojo de Aura, que vuelve con su dueño. La túnica y su borrador también se conservan.
+- **La CI encontró dos fallos, ya arreglados:** las pruebas del brazo de cable y del rayo empezaban a veces antes de que cargara el terreno del enemigo, y las fotos de La Caldera salían sin terreno.
+- **Pedido por el autor:** no seguir con La Caldera. Se junta lo que hay, y a esperar.
 - **Sin probar en juego:** T311–T315.
 
 ### 2026-12-30 — El aura nueva, en el juego (#334)
