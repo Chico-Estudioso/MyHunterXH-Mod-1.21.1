@@ -1,13 +1,14 @@
 package com.myhunterxh.client.entity;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.client.fusion.BeastBodies;
 import com.myhunterxh.entity.NenBeastEntity;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 
 /**
- * Modelo GeckoLib de la <b>bestia de Nen</b> (cuadrúpedo propio en vez del humanoide). Constructo de aura:
- * la textura es un color liso según el color de aura del dueño ({@link NenBeastEntity#getAuraColor}).
+ * Modelo GeckoLib de la <b>bestia de Nen</b>: el de su pareja si ya está hecho; si no, o con {@code visuals_3d} apagado, el
+ * cuadrúpedo de siempre, con un color liso según el aura del dueño ({@link NenBeastEntity#getAuraColor}).
  */
 public class NenBeastModel extends GeoModel<NenBeastEntity> {
 
@@ -22,11 +23,12 @@ public class NenBeastModel extends GeoModel<NenBeastEntity> {
 
     @Override
     public ResourceLocation getModelResource(NenBeastEntity animatable) {
-        return MODEL;
+        return BeastBodies.has(animatable.getForm()) ? BeastBodies.model(animatable.getForm().id) : MODEL;
     }
 
     @Override
     public ResourceLocation getTextureResource(NenBeastEntity animatable) {
+        if (BeastBodies.has(animatable.getForm())) return BeastBodies.texture(animatable.getForm().id);
         return switch (animatable.getAuraColor() & 0xFFFFFF) {
             case 0x1E90FF -> TRANSMUTER;
             case 0xFF2020 -> EMITTER;
@@ -39,6 +41,6 @@ public class NenBeastModel extends GeoModel<NenBeastEntity> {
 
     @Override
     public ResourceLocation getAnimationResource(NenBeastEntity animatable) {
-        return ANIMATION;
+        return BeastBodies.has(animatable.getForm()) ? BeastBodies.animation(animatable.getForm().id) : ANIMATION;
     }
 }

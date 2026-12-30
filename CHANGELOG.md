@@ -13,7 +13,8 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 ## [Próximo] — En preparación
 
-Las bestias, las personas y las Calamidades del Continente, y los cuerpos de la forma híbrida, en cuanto haya Blockbench. La forma híbrida se elegirá al renacer **en vez de** una habilidad nata.
+El aura de llamas al cargar Nen, y un aspecto propio para cada Hatsu. Después, las otras ocho bestias, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
+habilidad nata, cuando el autor apruebe la primera bestia.
 
 El aspecto de los 68 Hatsus, hecho de nuevo. La Roca del Jajanken ya está dibujada y espera el visto bueno antes de entrar en el juego.
 
@@ -30,6 +31,17 @@ El aspecto de los 68 Hatsus, hecho de nuevo. La Roca del Jajanken ya está dibuj
 - **La de un enemigo sale blanca** hasta que lo miras con Gyo. Entonces coge el color de su tipo y ya no lo pierde.
 - **Tres ajustes** en `visuals_3d`: quitarla, dejarla ligera (`aura_detail`) y el contorno brillante de antes (`aura_outline`), que ahora viene apagado.
 - No cambia ningún número de daño, defensa ni coste.
+
+## [0.106.0] — 2026-12-30 — El Pegaso tiene cuerpo
+
+**La primera de las nueve bestias de Nen, hecha en Blockbench. Falta el visto bueno del autor.**
+
+- **El Pegaso suelto** tiene su modelo: anda, galopa, se levanta de manos antes de pegar y te saluda al salir.
+- **Al fundirte** sale por detrás de ti, coge impulso y se te mete en la espalda. Te brotan las alas, la crin, los cascos en los puños y las botas.
+- **La ráfaga** la da la bestia por delante de ti. Desde tus ojos se aparta a un lado y se transparenta, para que veas a quién das.
+- **Es del color de tu aura**, y los demás jugadores lo ven igual que tú.
+- Con `visuals_3d` apagado, todo como antes. No cambia ningún número de daño, vida ni recarga.
+- Se prueba con `/hxh fusion pegaso 100` y la J. Todavía no se ofrece al renacer.
 
 ## [0.104.0] — 2026-12-27 — Los Hatsus de nacimiento
 

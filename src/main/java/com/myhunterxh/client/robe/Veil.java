@@ -1,6 +1,7 @@
 package com.myhunterxh.client.robe;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.client.fusion.FusedLooks;
 import com.myhunterxh.client.pose.CastPoses;
 import com.myhunterxh.robe.RobeCut;
 import com.myhunterxh.robe.RobeDesign;
@@ -22,7 +23,7 @@ import java.util.Set;
 
 /**
  * Lo que un jugador lleva y no se dibuja: la armadura que ha pedido esconder, la segunda capa de la skin bajo la túnica y lo que tuviera en
- * las manos mientras carga una técnica. Se apunta justo antes de dibujarlo y se borra justo después: fuera de ahí, el jugador es el de siempre.
+ * las manos mientras carga una técnica o pelea fundido. Se apunta justo antes de dibujarlo y se borra justo después: fuera de ahí, el jugador es el de siempre.
  */
 @EventBusSubscriber(modid = MyHunterXH.MOD_ID, value = Dist.CLIENT)
 public final class Veil {
@@ -64,7 +65,7 @@ public final class Veil {
         }
 
         CastPoses.Frame f = CastPoses.frame(p, event.getPartialTick());
-        if (f != null && f.bodyPose() != null) { // la energía va en las manos: lo que llevara no se ve mientras tanto
+        if (f != null && f.bodyPose() != null || FusedLooks.usesFists(p)) { // la energía va en las manos: lo que llevara no se ve mientras tanto
             SLOTS.add(EquipmentSlot.MAINHAND);
             SLOTS.add(EquipmentSlot.OFFHAND);
         }

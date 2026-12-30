@@ -8,6 +8,7 @@ import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.FusionFxPacket;
+import com.myhunterxh.network.FusionLookPacket;
 import com.myhunterxh.particle.GlowParticleOptions;
 import com.myhunterxh.particle.SparkParticleOptions;
 import com.myhunterxh.particle.WaveParticleOptions;
@@ -191,6 +192,9 @@ public final class Fusion {
 
     /** Vuelve a mandar la barra: ha cambiado un número o una casilla abierta. */
     public void refresh() { changed = true; }
+
+    /** Lo que hace la bestia, para quien lo esté viendo. */
+    void show(FusionLookPacket.Act act) { PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, FusionLookPacket.of(p, pair, act)); }
 
     void leap() {
         if (strikes.isLocked() || finishing >= 0 && left < 10 || strikes.bounce()) return;
