@@ -11,6 +11,7 @@
   },
   "modelos": { "pegaso": "bestia", "cuadrupedo_alas": "bestia", "cuadrupedo": "bestia", "cuerpo_tramos": "bestia", "humanoide": "jefe",
     "jajanken_rock": "hatsu", "aguja": "hatsu_piezas", "cadena": "hatsu_piezas", "trozos": "hatsu_piezas",
-    "jajanken_scissors": "hatsu_piezas", "nen_chain": "hatsu_piezas", "judgment_chain": "hatsu_piezas", "dowsing_chain": "hatsu_piezas", "bungee": "hatsu_piezas", "big_bang_impact": "hatsu_piezas", "rhythm_echo": "hatsu_piezas" },
+    "jajanken_scissors": "hatsu_piezas", "nen_chain": "hatsu_piezas", "judgment_chain": "hatsu_piezas", "dowsing_chain": "hatsu_piezas", "bungee": "hatsu_piezas", "big_bang_impact": "hatsu_piezas", "rhythm_echo": "hatsu_piezas",
+    "deme_chan": "hatsu_piezas", "deep_purple": "hatsu_piezas", "nen_barrier": "hatsu_piezas", "nen_shield": "hatsu_piezas", "aura_sense": "hatsu_piezas", "doctor_blythe": "hatsu_piezas", "terpsichora": "hatsu_piezas", "smoky_jail": "hatsu_piezas" },
   "flotan": { "jajanken_rock": ["arm_", "orbit_"] }
 }
