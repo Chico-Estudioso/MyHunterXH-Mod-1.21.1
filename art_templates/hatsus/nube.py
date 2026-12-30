@@ -2,7 +2,7 @@
 
     python nube.py claude/blockbench-aura guaridas aura      la rama, qué trabajo «cliente (…)» y por qué empieza el nombre de las fotos
 
-Hace falta gh con la sesión iniciada. Usa la última vez que terminaron las pruebas de esa rama.
+Hace falta gh con la sesión iniciada. Usa la última vez que terminó ese trabajo en esa rama, aunque los demás sigan.
 """
 import json
 import subprocess
@@ -21,9 +21,9 @@ def gh(*args, **more):
 
 
 def main(branch, job, part=""):
-    runs = json.loads(gh("run", "list", "--branch", branch, "--status", "completed", "--limit", "10", "--json", "databaseId,headSha", capture_output=True).stdout)
+    runs = json.loads(gh("run", "list", "--branch", branch, "--limit", "10", "--json", "databaseId,headSha", capture_output=True).stdout)
     for run in runs:
-        jobs = [j for j in json.loads(gh("run", "view", str(run["databaseId"]), "--json", "jobs", capture_output=True).stdout)["jobs"] if f"cliente ({job}" in j["name"]]
+        jobs = [j for j in json.loads(gh("run", "view", str(run["databaseId"]), "--json", "jobs", capture_output=True).stdout)["jobs"] if f"cliente ({job}" in j["name"] and j["status"] == "completed"]
         if jobs:
             break
     else:
