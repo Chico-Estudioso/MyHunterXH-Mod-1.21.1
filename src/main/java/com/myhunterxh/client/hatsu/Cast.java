@@ -34,7 +34,11 @@ public final class Cast {
     public double[] aim = {0, 0, 1};
     /** Los pies de quien lo recibe, ahora y cuando le dio. Null si no le ha dado a nadie. */
     public double[] target, struck;
-    /** Segundos desde el segundo toque, en los que van en dos: por debajo de cero, aún no. */
+    /** Cuándo se ha sabido que ha dado, o que se ha perdido por el camino, en los que vuelan: por debajo de cero, aún no. */
+    public double landed = -1;
+    /** Ha dado en un bloque, no en alguien: lo golpeado es ese punto. */
+    public boolean wall;
+    /** Segundos desde el segundo toque, en los que van en dos, o desde el último golpe, en los que se mantienen: por debajo de cero, aún no. */
     public double again = -1;
     /** El pecho de los demás a los que ha dado, si da a varios. */
     public double[][] others = {};

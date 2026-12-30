@@ -236,7 +236,7 @@ def tone(cube, face, p, s, t):
 
 
 # Lo que brilla solo cada material de aura, de 0 a 255, según lo cerca que está del filo y lo claro que es.
-GLOW = {"gum": lambda x, k: 60, "scale": lambda x, k: 45 + (k > 190) * 60, "iron": lambda x, k: 25 + (k > 200) * 90, "edge": lambda x, k: int(60 + 190 * x ** 2), "light": lambda x, k: 120}
+GLOW = {"gum": lambda x, k: 60, "scale": lambda x, k: 130 + (k > 175) * 100, "iron": lambda x, k: 25 + (k > 200) * 90, "edge": lambda x, k: int(60 + 190 * x ** 2), "light": lambda x, k: 120}
 
 
 def quantize(v):

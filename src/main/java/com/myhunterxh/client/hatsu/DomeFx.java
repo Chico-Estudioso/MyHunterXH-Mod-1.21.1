@@ -18,8 +18,8 @@ public final class DomeFx extends HatsuFx {
     @Override public double shock(Cast c) { return c.t < BURST ? 0 : 0.5 * Math.max(0, 1 - (c.t - BURST) / 0.4); }
     @Override public java.util.List<Cue> cues() { return CUES; }
 
-    private static final java.util.List<Cue> CUES = java.util.List.of(new Cue(false, 0.05, false, "block.beacon.ambient", 0.8F, 1.6F), new Cue(false, 0.9, false, "block.amethyst_block.chime", 1.0F, 1.8F),
-            new Cue(true, BURST, false, "entity.generic.explode", 0.7F, 1.4F), new Cue(true, CRACK, false, "block.glass.break", 0.7F, 0.7F));
+    private static final java.util.List<Cue> CUES = java.util.List.of(new Cue(When.CHARGE, 0.05, "block.beacon.ambient", 0.8F, 1.6F), new Cue(When.CHARGE, 0.9, "block.amethyst_block.chime", 1.0F, 1.8F),
+            new Cue(When.LOOSE, BURST, "entity.generic.explode", 0.7F, 1.4F), new Cue(When.LOOSE, CRACK, "block.glass.break", 0.7F, 0.7F));
 
     /** El radio de la bola: grande y floja al empezar, una canica al final. */
     static double marble(Cast c) { return c.t < 0 ? Math.min(1, c.since / 0.2) * (0.46 - 0.33 * smooth(c.charge)) * (1 + 0.05 * Math.sin(c.beat * 1.9)) : 0.13 * (1 - 0.6 * span(c.t, 0, BURST)); }

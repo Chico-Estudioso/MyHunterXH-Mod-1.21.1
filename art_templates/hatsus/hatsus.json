@@ -36,8 +36,8 @@
       "estado": "juego"
     },
     "big_bang_impact": {
-      "lote": 1, "plantilla": "golpe", "silueta": "El puño liso y pequeño; lo enorme es el agujero",
-      "movimiento": "Silencio, todo se para, y entonces salta el suelo en diez bloques"
+      "lote": 1, "plantilla": "golpe", "silueta": "Una estrella de corteza rota sobre el puño, con tres anillos girando",
+      "movimiento": "Se aprieta en un punto negro que se lo traga todo y revienta: una columna hasta el cielo, el suelo rajado y una nube"
     },
     "jajanken_scissors": {
       "lote": 1, "plantilla": "golpe", "silueta": "Dos hojas largas que salen de los dedos en uve",
@@ -53,7 +53,7 @@
     "bungee_pull": {"lote": 1, "plantilla": "hilo", "silueta": "Un pegote plano en el otro, con hebras", "movimiento": "Se queda pegado y flojo; al segundo toque se encoge y lo trae"},
     "lightning_palm": {"lote": 1, "plantilla": "rayo", "silueta": "Un rayo en abanico que sale de la palma", "movimiento": "Quebrado, cambia a cada salto y engorda cuando pega"},
     "aura_burst": {"lote": 1, "plantilla": "onda", "silueta": "Media esfera que nace de la palma", "movimiento": "Se encoge a una canica y se abre en cúpula hasta cinco bloques"},
-    "rhythm_echo": {"lote": 1, "plantilla": "proyectil", "silueta": "Cabeza de dragón con la mandíbula abierta y el cuerpo detrás", "movimiento": "Ondula, abre la boca al llegar y muerde"},
+    "rhythm_echo": {"lote": 1, "plantilla": "proyectil", "silueta": "Un dragón entero de quince bloques, con melena de fuego", "movimiento": "Vuela en espiral, muerde, revienta y sube dando la vuelta hasta el cielo"},
     "deme_chan": {"lote": 2, "plantilla": "conjuro", "silueta": "Aspiradora con boca, dientes y lengua", "movimiento": "Respira, tira hacia sí de lo que hay y se le hincha la tripa"},
     "deep_purple": {"lote": 2, "plantilla": "conjuro", "silueta": "Siete soldados sin piernas, de humo", "movimiento": "Se despegan de una sola nube y cada uno va a lo suyo"},
     "smoke_clone": {"lote": 2, "plantilla": "conjuro", "silueta": "Tu propia silueta, con los bordes deshilachados", "movimiento": "El humo se queda con tu forma cuando tú ya no estás"},
@@ -151,10 +151,10 @@
       "momentos": [[-0.9, "El aura se junta en la palma"], [-0.1, "Se encoge a una canica"], [0.14, "Se abre"], [0.4, "La cúpula llega a cinco bloques"], [0.85, "Se cae a trozos"]], "ojo": 0.22
     },
     "big_bang_impact": {
-      "dibujo": "BigBangFx", "modelos": ["big_bang_impact"], "centro": [0, 8, 0], "lejos": 2.0, "gesto": "slam", "carga": 2, "espera": 0.25, "distancia": 6, "alcance": 14, "golpe": 0.45, "otros": [[-7, 3], [5, -6]],
-      "rompe": 0.45, "crater": [8, 4], "hondo": 5, "propio": true, "empuje": [2.5, 1.5], "alza": [6, 3], "temblor": 1.6, "acaba": 2.35,
-      "lado": [[-4.2, 2.0, 3.4], [0, 1.1, 0.2], [-19, 9, 17], [0, 1.6, 0], [50]], "tipo": 0,
-      "momentos": [[-1.2, "El puño se va cerrando"], [0.2, "Golpea el suelo. Silencio"], [0.42, "La línea dice hasta dónde llega"], [0.6, "Revienta"], [1.0, "El cráter y las rocas"]], "ojo": 0.6
+      "dibujo": "BigBangFx", "modelos": ["big_bang_impact"], "centro": [0, 36, 0], "lejos": 7.0, "gesto": "slam", "carga": 2, "espera": 0.25, "distancia": 6, "alcance": 14, "golpe": 0.45, "otros": [[-7, 3], [5, -6]],
+      "rompe": 0.45, "crater": [8, 4], "hondo": 5, "propio": true, "empuje": [2.5, 1.5], "alza": [6, 3], "temblor": 2.2, "acaba": 4.05,
+      "lado": [[-5.6, 2.2, 6.0], [0, 2.3, 0.2], [-25, 8, 23], [0, 6.2, 0], [56]], "tipo": 0,
+      "momentos": [[-0.62, "Una estrella sobre el puño, con tres anillos"], [0.28, "Silencio: un punto negro se lo traga todo"], [0.56, "Revienta"], [0.95, "La columna, los anillos y las rajas de luz"], [1.75, "La nube, y llueven losas"]], "ojo": -0.35
     },
     "lightning_palm": {
       "dibujo": "BoltPalmFx", "gesto": "palm", "mantiene": true, "dura": 2, "distancia": 5.4, "alcance": 7, "golpe": 0.10, "temblor": 0.1, "acaba": 2.5,
@@ -187,9 +187,9 @@
       "momentos": [[0.05, "Un pegote"], [0.8, "Queda pegado y flojo"], [1.72, "Segundo toque: se tensa"], [1.95, "Lo trae"], [2.45, "Se escurre"]], "ojo": 1.95
     },
     "rhythm_echo": {
-      "dibujo": "DragonFx", "modelos": ["rhythm_echo"], "centro": [0, 14, -6], "lejos": 4.4, "gesto": "clasp", "distancia": 9, "alcance": 4, "golpe": 0.49, "rompe": 0.66, "crater": [6, 0], "empuje": [2.2, 0], "alza": [4, 0], "temblor": 0.9, "acaba": 2.2,
-      "lado": [[-8.6, 3.2, 2.2], [0, 1.3, 5.0], [-8.6, 3.2, 2.2], [0, 1.3, 5.0], [50]], "tipo": 1,
-      "momentos": [[0.12, "La cabeza sale de las manos"], [0.3, "El cuerpo ondula detrás"], [0.45, "Abre la boca"], [0.56, "Muerde"], [0.8, "Revienta y se deshace en luz"]], "ojo": 0.3
+      "dibujo": "DragonFx", "modelos": ["rhythm_echo"], "centro": [0, 14, -6], "lejos": 4.4, "gesto": "clasp", "distancia": 11, "alcance": 4, "golpe": 0.58, "rompe": 0.75, "crater": [6, 0], "empuje": [2.2, 0], "alza": [4, 0], "temblor": 1.3, "acaba": 2.85,
+      "lado": [[-13, 4.2, 0.5], [0, 2.2, 6.0], [-15, 5.5, -1.5], [0, 4.6, 8.0], [54]], "tipo": 1,
+      "momentos": [[0.22, "Revienta entre las manos"], [0.5, "Vuela, y el suelo salta"], [0.7, "Muerde"], [0.82, "Revienta"], [1.42, "Y sube rugiendo hasta el cielo"]], "ojo": 0.5
     },
     "hilo": {
       "dibujo": "Hilo", "modelos": ["cadena"], "centro": [0, 8, -6], "lejos": 1.8, "gesto": "throw", "carga": 0.8, "dura": 1.4, "distancia": 5, "alcance": 5, "golpe": 0.28,

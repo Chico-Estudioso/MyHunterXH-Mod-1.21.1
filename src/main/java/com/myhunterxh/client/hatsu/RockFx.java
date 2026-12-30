@@ -31,9 +31,9 @@ public final class RockFx extends HatsuFx {
 
     /** Cada tirón de la carga, el puñetazo, el choque y el suelo que se rompe. */
     private static final java.util.List<Cue> CUES = java.util.List.of(
-            new Cue(false, 0.31, false, "block.deepslate.place", 0.9F, 0.8F), new Cue(false, 0.63, false, "block.deepslate.place", 1.0F, 0.65F), new Cue(false, 0.97, false, "block.deepslate.break", 1.1F, 0.5F),
-            new Cue(true, LEAVE, false, "entity.player.attack.sweep", 0.8F, 0.6F), new Cue(true, HIT, true, "entity.player.attack.crit", 1.0F, 0.5F),
-            new Cue(true, BREAK, true, "entity.generic.explode", 0.9F, 0.8F), new Cue(true, BREAK, false, "block.deepslate.break", 1.2F, 0.7F));
+            new Cue(When.CHARGE, 0.31, "block.deepslate.place", 0.9F, 0.8F), new Cue(When.CHARGE, 0.63, "block.deepslate.place", 1.0F, 0.65F), new Cue(When.CHARGE, 0.97, "block.deepslate.break", 1.1F, 0.5F),
+            new Cue(When.LOOSE, LEAVE, "entity.player.attack.sweep", 0.8F, 0.6F), new Cue(When.HIT, HIT, "entity.player.attack.crit", 1.0F, 0.5F),
+            new Cue(When.HIT, BREAK, "entity.generic.explode", 0.9F, 0.8F), new Cue(When.LOOSE, BREAK, "block.deepslate.break", 1.2F, 0.7F));
 
     @Override public void draw(Stage s, Cast c) {
         float size = size(c.charge, c.over), jolt = c.t < 0 ? jolt(c.charge, c.over) : 0, r = RADIUS * size;

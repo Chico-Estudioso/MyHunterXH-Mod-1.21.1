@@ -17,18 +17,28 @@ public abstract class HatsuFx {
      */
     public record Look(double[] feet, AuraPainter.Shape shape, double bulk, AuraPainter.Focus... focus) {}
 
-    /**
-     * Un sonido de Minecraft.
-     *
-     * @param loose  si suena al soltarlo, a los {@code at} segundos; si no, al llegar a esa carga
-     * @param landed solo si le ha dado a alguien
-     */
-    public record Cue(boolean loose, double at, boolean landed, String sound, float volume, float pitch) {}
+    /** Cuándo suena algo: al llegar a esa carga; desde que se suelta; desde que da, solo si le ha dado a alguien; o desde el segundo toque. */
+    public enum When { CHARGE, LOOSE, HIT, AGAIN }
+
+    /** Un sonido de Minecraft. {@code at}: la carga, de 0 a 1, o los segundos que pasan desde lo que diga {@code when}. */
+    public record Cue(When when, double at, String sound, float volume, float pitch) {}
 
     public abstract void draw(Stage s, Cast c);
 
     /** Cuándo ha terminado del todo, en segundos desde que se suelta. */
     public abstract double ends(Cast c);
+
+    /** Cuándo llega a quien lo recibe, en segundos desde que se suelta. Solo lo dicen los que vuelan: en los demás, los golpes ya cuentan desde ahí. */
+    public double lands(Cast c) { return 0; }
+
+    /** Los bloques que puede alejarse de quien lo lanza sin haber dado, si vuela. */
+    public double flies() { return 0; }
+
+    /** Si el dibujo se gira hacia quien lo recibe, aunque quien lo lanza mirase un poco a otro lado. */
+    public boolean turns() { return false; }
+
+    /** Si quien lo lanza sigue haciendo algo: mientras tanto manda en su cuerpo y en su aura. */
+    public boolean busy(Cast c) { return c.t <= ends(c); }
 
     /** Hasta cuándo ocupa las manos en primera persona, en segundos desde que se suelta: después vuelve a verse lo que se llevaba. */
     public double hands() { return 0.5; }

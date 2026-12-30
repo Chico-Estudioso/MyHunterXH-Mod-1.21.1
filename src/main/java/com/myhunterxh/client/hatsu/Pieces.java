@@ -79,6 +79,48 @@ public final class Pieces {
         }
     }
 
+    /** Una columna de luz que sube {@code high} bloques desde {@code foot}, de cara a quien mira. {@code half}: su medio ancho; {@code much}: lo que le queda, de 1 a 0. */
+    public static void pillar(Stage s, Cast c, double[] foot, double half, double high, int key, float much) {
+        float left = notch(much, 10);
+        if (left <= 0) return;
+        int seed = c.seed + key;
+        double[] side = norm(cross(sub(s.eye(), foot), new double[] {0, 1, 0}));
+        s.sheet(add(foot, new double[] {0, high / 2, 0}, 1), scaled(side, -half), new double[] {0, high / 2, 0}, new Print(List.of("pillar", c.rgb, seed, c.beat, left), FxPainter.PILLAR, FxPainter.PILLAR_HIGH, p -> FxPainter.pillar(p, c.rgb, seed, c.beat, left)), 0xFFFFFF, 1);
+    }
+
+    /** El fuego que rodea a algo que arde, de cara a quien mira y por detrás de ello. {@code r}: lo que mide lo que arde; {@code much}: lo largas que son las lenguas, de 0 a 1. */
+    public static void corona(Stage s, Cast c, double[] mid, double r, float much) {
+        float strong = notch(much, 6);
+        double half = r / FxPainter.CORONA_HEART;
+        s.sprite(add(mid, norm(sub(s.eye(), mid)), -r), half, half, new Print(List.of("corona", c.rgb, c.seed, c.beat, strong), FxPainter.CORONA, FxPainter.CORONA, p -> FxPainter.corona(p, c.rgb, c.seed, c.beat, strong)), 0xFFFFFF, 1);
+    }
+
+    /** Un punto negro que se traga la luz, de cara a quien mira. {@code r}: hasta dónde llega lo negro, en bloques. */
+    public static void hole(Stage s, Cast c, double[] mid, double r, double alpha) {
+        double half = r / FxPainter.HOLE_DARK;
+        s.sprite(mid, half, half, new Print(List.of("hole", c.rgb, c.seed, c.beat), FxPainter.HOLE, FxPainter.HOLE, p -> FxPainter.hole(p, c.rgb, c.seed, c.beat)), 0xFFFFFF, alpha);
+    }
+
+    /** La luz que sale por una raja, de un punto del suelo a otro. {@code high}: lo que sube donde más. */
+    public static void curtain(Stage s, Cast c, double[] from, double[] to, double high, int key, float much) {
+        float left = notch(much, 8);
+        if (left <= 0) return;
+        int seed = c.seed + key;
+        double[] up = {0, high, 0};
+        s.glow(new double[][] {add(from, up, 1), add(to, up, 1), to, from}, new Print(List.of("curtain", c.rgb, seed, c.beat, left), FxPainter.CURTAIN, FxPainter.CURTAIN_HIGH, p -> FxPainter.curtain(p, c.rgb, seed, c.beat, left)), 0xFFFFFF, 1);
+    }
+
+    /** Una losa entera de suelo, arrancada: varios bloques juntos que giran como uno solo. {@code wide}: cuántos bloques de lado. */
+    public static void slab(Stage s, double[] at, double[] turn, int wide, double size) {
+        double[] m = turn(turn[0], turn[1], turn[2]);
+        for (int i = 0; i < wide; i++) for (int j = 0; j < wide; j++) {
+            if (wide > 2 && (i == 0 || i == wide - 1) && (j == 0 || j == wide - 1)) continue; // sin esquinas: no es un cuadrado
+            double x = (i - (wide - 1) / 2.0) * size, z = (j - (wide - 1) / 2.0) * size;
+            s.bit(add(at, way(m, new double[] {x, 0, z}), 1), turn, size, Stage.Bit.TOP);
+            if ((i + j) % 2 == 0 || wide < 3) s.bit(add(at, way(m, new double[] {x, -size * 0.96, z}), 1), turn, size, (i * 3 + j) % 4 == 0 ? Stage.Bit.STONE : Stage.Bit.UNDER);
+        }
+    }
+
     /** Un solo color. */
     public static Print plain(int rgb) { return new Print(List.of("plain", rgb), 1, 1, p -> p[0] = 0xFF000000 | rgb); }
 
@@ -124,10 +166,13 @@ public final class Pieces {
     }
 
     /** Una nube de polvo, que no brilla. {@code age}, en saltos. */
-    public static void puff(Stage s, double[] at, double half, int color, int any, int age) {
+    public static void puff(Stage s, double[] at, double half, int color, int any, int age) { puff(s, at, half, color, any, age, 0); }
+
+    /** Y {@code lit}: lo que lleva encendido por dentro, de 0 a 1, que no se apaga de noche. */
+    public static void puff(Stage s, double[] at, double half, int color, int any, int age, double lit) {
         if (age < 0 || age >= FxPainter.PUFF_LIFE) return;
         int key = Math.floorMod(any * 7, 16);
-        s.sprite(at, half, half, new Print(List.of("puff", color, key, age), FxPainter.PUFF, FxPainter.PUFF, p -> FxPainter.puff(p, color, key, age)), AuraPainter.mix(0, 0xFFFFFF, (float) s.light()), 1);
+        s.sprite(at, half, half, new Print(List.of("puff", color, key, age), FxPainter.PUFF, FxPainter.PUFF, p -> FxPainter.puff(p, color, key, age)), AuraPainter.mix(0, 0xFFFFFF, (float) Math.max(lit, s.light())), 1);
     }
 
     /** Polvo que sale en corro del suelo. {@code ago}: de 0 a 1. */

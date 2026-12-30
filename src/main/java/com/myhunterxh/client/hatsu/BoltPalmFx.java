@@ -19,7 +19,7 @@ public final class BoltPalmFx extends HatsuFx {
     @Override public double hands() { return 0.2; }
     @Override public java.util.List<Cue> cues() { return CUES; }
 
-    private static final java.util.List<Cue> CUES = java.util.List.of(new Cue(true, 0, false, "entity.lightning_bolt.impact", 0.5F, 1.9F));
+    private static final java.util.List<Cue> CUES = java.util.List.of(new Cue(When.LOOSE, 0, "entity.lightning_bolt.impact", 0.5F, 1.9F));
 
     /** Lo que le queda al golpe de ahora, de 1 a 0. */
     static double beat(Cast c) { return c.t < ARRIVE || c.t > c.lasts ? 0 : Math.exp(-(c.t % EVERY) * 8); }

@@ -127,10 +127,10 @@ rel=P(waist=(22,-34,0),r=(-.6,6.4,-13.4),l=(8,8,4),rl=(36,0,3),ll=(-28,0,-3),rpo
 add('throw',clip([(0,N,'linear'),(.34,c1,'easeOutBack')],.34),
             clip([(0,P(waist=(-4,40,0),r=(-7,-4,5),l=(3,3,-10)),'linear'),(.13,rel,'easeInCubic'),(.34,rel,'linear'),(.6,N,'easeInOutSine')],.6))
 
-# puñetazo al suelo: el puño atrás y en alto, cada vez más encogido, y cae con todo el cuerpo. Se queda clavado hasta que revienta
-c0=P(waist=(-6,30,0),r=(-7,-7,2),l=(3,5,-10),rl=(16,0,5),ll=(-18,0,-5),rpos=(0,-.6,0),head=(8,0,0))
-c1=P(waist=(-14,44,0),r=(-8,-8.6,5.4),l=(3.4,4,-10.6),rl=(28,0,6),ll=(-26,0,-6),rpos=(0,-1.8,1),head=(12,0,0))
-c2=P(waist=(-20,54,4),r=(-8.4,-8,7),l=(2.6,2.6,-10.8),rl=(36,0,7),ll=(-32,0,-7),rpos=(0,-2.8,1.6),head=(16,0,0))
+# puñetazo al suelo: el puño en alto, sujetando lo que se forja encima, cada vez con más peso; y cae con todo el cuerpo. Se queda clavado hasta que revienta
+c0=P(waist=(-4,16,0),r=(-6.4,-9.6,-1.4),l=(4.6,6.4,-9.4),rl=(14,0,5),ll=(-16,0,-5),rpos=(0,-.6,0),head=(-14,0,0))
+c1=P(waist=(-8,22,0),r=(-6.2,-10,-.6),l=(5,4.4,-10),rl=(24,0,8),ll=(-22,0,-8),rpos=(0,-1.8,.6),head=(-20,0,0))
+c2=P(waist=(-13,28,2),r=(-6.4,-9.8,.8),l=(5.6,2.4,-10.4),rl=(32,0,10),ll=(-28,0,-10),rpos=(0,-3,1.2),head=(-24,0,0))
 low=P(waist=(60,-22,0),r=(-1.4,20,-9.6),l=(9.4,6,5),rl=(76,0,6),ll=(-64,0,-6),rpos=(0,-6.2,-2),head=(-4,0,0))
 up=P(waist=(30,-8,0),r=(-4,15,-8),l=(8,9,1),rl=(50,0,5),ll=(-44,0,-5),rpos=(0,-3.4,-1),head=(-14,0,0))
 add('slam',clip([(0,N,'linear'),(.3,c0,'easeOutBack'),(1.0,c1,'easeInOutSine'),(2.0,c2,'easeInOutSine')],2.0),

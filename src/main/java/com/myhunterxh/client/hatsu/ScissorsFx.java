@@ -22,8 +22,8 @@ public final class ScissorsFx extends HatsuFx {
     @Override public double shock(Cast c) { return c.struck == null || c.t < HIT ? 0 : 0.35 * Math.max(0, 1 - (c.t - HIT) / 0.25); }
     @Override public java.util.List<Cue> cues() { return CUES; }
 
-    private static final java.util.List<Cue> CUES = java.util.List.of(new Cue(true, 0, false, "item.trident.return", 0.6F, 1.7F), new Cue(true, SHUT, false, "entity.sheep.shear", 1.0F, 0.7F),
-            new Cue(true, SHUT + 0.03, false, "entity.player.attack.sweep", 1.0F, 1.1F), new Cue(true, HIT, true, "entity.player.attack.crit", 0.8F, 1.4F));
+    private static final java.util.List<Cue> CUES = java.util.List.of(new Cue(When.LOOSE, 0, "item.trident.return", 0.6F, 1.7F), new Cue(When.LOOSE, SHUT, "entity.sheep.shear", 1.0F, 0.7F),
+            new Cue(When.LOOSE, SHUT + 0.03, "entity.player.attack.sweep", 1.0F, 1.1F), new Cue(When.HIT, HIT, "entity.player.attack.crit", 0.8F, 1.4F));
 
     @Override public Look aura(Cast c) { return c.t < 0 || c.t > SNAP ? new Look(c.feet, c.stance, 0) : new Look(c.feet, c.stance, 0, c.focus(1, 0.30 * (1 - span(c.t, SHUT, SNAP)) + 0.05)); }
 

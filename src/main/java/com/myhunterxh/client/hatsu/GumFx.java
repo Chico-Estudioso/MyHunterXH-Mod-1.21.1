@@ -19,7 +19,7 @@ public final class GumFx extends HatsuFx {
     @Override public double hands() { return LET; }
     @Override public java.util.List<Cue> cues() { return CUES; }
 
-    private static final java.util.List<Cue> CUES = java.util.List.of(new Cue(true, 0, false, "entity.slime.squish", 0.8F, 1.3F), new Cue(true, STICK, false, "entity.slime.attack", 1.0F, 0.8F), new Cue(true, PULL, false, "entity.slime.jump", 1.0F, 0.6F));
+    private static final java.util.List<Cue> CUES = java.util.List.of(new Cue(When.LOOSE, 0, "entity.slime.squish", 0.8F, 1.3F), new Cue(When.LOOSE, STICK, "entity.slime.attack", 1.0F, 0.8F), new Cue(When.LOOSE, PULL, "entity.slime.jump", 1.0F, 0.6F));
 
     static int tint(Cast c) { return AuraPainter.mix(c.rgb, 0xFFFFFF, 0.34F); }
     static int shine(Cast c) { return AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.45F); }
