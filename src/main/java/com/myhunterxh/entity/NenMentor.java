@@ -390,6 +390,10 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach {
     public boolean isBoss() { return auraGuard >= 0.0F; }
     public float getAuraGuard() { return auraGuard; }
     public void setAuraGuard(float guard) { this.auraGuard = guard; }
+    /** Ya pelea en serio: solo cambia cómo se le ve el aura. */
+    private boolean roused;
+    public boolean isRoused() { return roused; }
+    public void setRoused(boolean on) { this.roused = on; }
     public float toughness() { return toughness; }
 
     /**

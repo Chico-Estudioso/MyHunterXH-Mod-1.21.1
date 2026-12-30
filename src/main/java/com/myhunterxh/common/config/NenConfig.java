@@ -226,7 +226,9 @@ public final class NenConfig {
 
     // --- Efectos 3D (GeckoLib) — opcionales; con false solo se ven las particulas vanilla ---
     public final ModConfigSpec.BooleanValue enable3dModels;    // interruptor maestro
-    public final ModConfigSpec.BooleanValue enable3dAura;      // aura de llama 3D del jugador
+    public final ModConfigSpec.BooleanValue enable3dAura;      // el aura alrededor del cuerpo
+    public final ModConfigSpec.EnumValue<AuraDetail> auraDetail; // completa o ligera
+    public final ModConfigSpec.BooleanValue auraOutline;       // contorno brillante, a través de las paredes
     public final ModConfigSpec.BooleanValue enable3dChargeOrb; // energía que se junta en la mano
     // Cartas del Libro
     private final java.util.Map<String, ModConfigSpec.IntValue> cardSeconds = new java.util.HashMap<>();
@@ -2290,8 +2292,12 @@ public final class NenConfig {
                 .push("visuals_3d");
         enable3dModels = b.comment("Interruptor MAESTRO de los efectos 3D (auras, orbe de carga...).")
                 .define("enable_3d_models", true);
-        enable3dAura = b.comment("Aura de llama 3D del jugador (Ten/Ken/Ryu/Ren).")
+        enable3dAura = b.comment("El aura alrededor del cuerpo, la tuya y la de los demas.")
                 .define("enable_3d_aura", true);
+        auraDetail = b.comment("COMPLETA: entera. LIGERA: cambia la mitad de veces, con una sola capa y sin piedras. Para quien vaya justo de ordenador.")
+                .defineEnum("aura_detail", AuraDetail.COMPLETA);
+        auraOutline = b.comment("Contorno brillante alrededor de quien lleva el aura encendida. Se ve a traves de las paredes; en un servidor manda lo que diga el servidor.")
+                .define("aura_outline", false);
         enable3dChargeOrb = b.comment("Orbe de aura 3D que crece en la mano al cargar/canalizar.")
                 .define("enable_3d_charge_orb", true);
         castAnimations = b.comment("El cuerpo adopta una postura al cargar y lanzar tecnicas (tercera y primera persona).")

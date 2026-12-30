@@ -1,5 +1,6 @@
 package com.myhunterxh.nen.system;
 
+import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -9,9 +10,8 @@ import net.minecraft.world.scores.PlayerTeam;
 import net.minecraft.world.scores.Scoreboard;
 
 /**
- * Contorno de aura (Fase visual 1): mientras el jugador tiene el aura activa (Ten y técnicas
- * superiores, no Zetsu), se le aplica un "glowing" cuyo color es el de su tipo de Nen, visible
- * para todos los jugadores cercanos. El color se consigue metiendo al jugador en un equipo de
+ * El contorno brillante de quien lleva el aura encendida, del color de su tipo. Viene apagado: se enciende con {@code aura_outline}, y en un servidor lo
+ * decide el servidor, porque deja ver a la gente a través de las paredes. El color se consigue metiendo al jugador en un equipo de
  * scoreboard coloreado por tipo (con fuego amigo permitido para no alterar el PvP).
  */
 public final class NenAuraGlow {
@@ -23,21 +23,20 @@ public final class NenAuraGlow {
     /** Llamado en el tick de servidor del jugador. Enciende/apaga el contorno según el aura. */
     public static void tick(ServerPlayer player, INenCapability cap) {
         NenTechnique tech = cap.getActiveTechnique();
-        boolean want = cap.isNenUnlocked() && cap.isNenActivated() && tech != NenTechnique.ZETSU;
+        boolean want = NenConfig.COMMON.auraOutline.get() && cap.isNenUnlocked() && cap.isNenActivated() && tech != NenTechnique.ZETSU;
 
         if (want) {
             ensureTeam(player, cap.getNenType());
             if (!player.hasGlowingTag()) player.setGlowingTag(true);
         } else {
-            if (player.hasGlowingTag()) player.setGlowingTag(false);
-            clearTeam(player);
+            clear(player);
         }
     }
 
     /** Apaga el contorno y saca al jugador del equipo de aura (al desconectar, morir, etc.). */
     public static void clear(ServerPlayer player) {
-        if (player.hasGlowingTag()) player.setGlowingTag(false);
-        clearTeam(player);
+        // Solo si se lo puso esto: el brillo se guarda con la partida, y las de antes lo traen puesto.
+        if (clearTeam(player) && player.hasGlowingTag()) player.setGlowingTag(false);
     }
 
     private static void ensureTeam(ServerPlayer player, NenType type) {
@@ -57,13 +56,14 @@ public final class NenAuraGlow {
         }
     }
 
-    private static void clearTeam(ServerPlayer player) {
-        if (player.getServer() == null) return;
+    /** True si estaba en uno. */
+    private static boolean clearTeam(ServerPlayer player) {
+        if (player.getServer() == null) return false;
         Scoreboard sb = player.getServer().getScoreboard();
         PlayerTeam current = sb.getPlayersTeam(player.getScoreboardName());
-        if (current != null && current.getName().startsWith(TEAM_PREFIX)) {
-            sb.removePlayerFromTeam(player.getScoreboardName(), current);
-        }
+        if (current == null || !current.getName().startsWith(TEAM_PREFIX)) return false;
+        sb.removePlayerFromTeam(player.getScoreboardName(), current);
+        return true;
     }
 
     /** Color de equipo (de la paleta de 16 de Minecraft) más cercano a cada tipo de Nen. */

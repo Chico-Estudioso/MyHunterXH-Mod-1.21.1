@@ -79,10 +79,10 @@ public final class PlayerNenEvents {
             changed = true;
         }
 
-        // Contorno de aura: glowing del color de tu tipo de Nen mientras el aura esté activa.
+        // El contorno brillante, si está puesto en la configuración.
         com.myhunterxh.nen.system.NenAuraGlow.tick(serverPlayer, cap);
 
-        // Efectos visuales de aura por técnica (Ren/Ken/Ryu/En/Ko), visibles para todos.
+        // El anillo del En.
         com.myhunterxh.nen.system.NenAuraVfx.tick(serverPlayer, cap);
 
         // En: aplica Glowing a entidades cercanas cada segundo para que el jugador las vea

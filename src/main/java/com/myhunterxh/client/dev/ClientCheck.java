@@ -12,6 +12,7 @@ import com.myhunterxh.client.hud.TitleFit;
 import com.myhunterxh.client.happening.ClientHappening;
 import com.myhunterxh.client.party.ClientParty;
 import com.myhunterxh.client.pose.CastPoses;
+import com.myhunterxh.client.aura.AuraRenderer;
 import com.myhunterxh.client.render.GroupAuraRenderer;
 import com.myhunterxh.client.render.HeraldText;
 import com.myhunterxh.client.render.Trails;
@@ -30,6 +31,7 @@ import com.myhunterxh.client.screen.StarTrialScreen;
 import com.myhunterxh.coliseum.Coliseum;
 import com.myhunterxh.coliseum.ColiseumTravel;
 import com.myhunterxh.client.speech.ClientSpeech;
+import com.myhunterxh.common.config.AuraDetail;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.config.Pace;
 import com.myhunterxh.company.Building;
@@ -186,6 +188,7 @@ import com.myhunterxh.nen.innate.InnateAbility;
 import com.myhunterxh.nen.innate.InnateBuild;
 import com.myhunterxh.nen.innate.InnateOath;
 import com.myhunterxh.nen.system.NenProgression;
+import com.myhunterxh.nen.technique.KoHandler;
 import com.myhunterxh.nen.technique.RenHandler;
 import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.nen.technique.ZetsuHandler;
@@ -259,6 +262,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
@@ -431,6 +436,7 @@ public final class ClientCheck {
             nameless(mc);
         }
         if (does("guaridas")) {
+            auras(mc);
             fusion(mc);
             elements(mc);
             group(mc);
@@ -509,6 +515,142 @@ public final class ClientCheck {
         creating = false;
         MyHunterXH.LOGGER.info("CIERRE a los {} s de llegar: {} ms", seconds, Util.getMillis() - from);
     }
+
+    // ── El aura ───────────────────────────────────────────────────────────────
+
+    /** En esa postura, con esa parte de su aura y sin nada preparado. */
+    private static void stance(NenTechnique t, float left) {
+        server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            if (cap.isKoArmed()) KoHandler.strike(p, cap);
+            cap.setRenCooldownTicks(0);
+            if (t == NenTechnique.REN) RenHandler.activate(p, cap);
+            else if (t == NenTechnique.ZETSU) ZetsuHandler.activate(p, cap);
+            else Stances.enter(p, cap, t);
+            cap.setCurrentAura(cap.getMaxAura() * left);
+            NenCapabilityProvider.sync(p);
+        });
+    }
+
+    /** El aura de cada técnica desde fuera y desde los ojos, la de los enemigos, y lo que cuesta con veinte a la vez. */
+    private static void auras(Minecraft mc) {
+        Runnable front = () -> outside(mc, 0.7, 1.9, 4.8);
+        NenConfig cfg = NenConfig.COMMON;
+        for (NenTechnique t : List.of(NenTechnique.TEN, NenTechnique.KEN, NenTechnique.RYU, NenTechnique.REN)) {
+            then(4, () -> { front.run(); stance(t, 1); });
+            if (t == NenTechnique.REN) {
+                then(4, () -> photo(mc, "aura-estallido-1"));
+                then(5, () -> photo(mc, "aura-estallido-2"));
+                then(8, () -> photo(mc, "aura-estallido-3"));
+            }
+            then(34, () -> photo(mc, "aura-" + t.getSerialName()));
+        }
+        then(1, () -> { // con un muro delante no se tiene que ver nada: si se ve, delataría a quien se esconde
+            wall(Blocks.STONE_BRICKS.defaultBlockState());
+        });
+        then(20, () -> photo(mc, "aura-muro"));
+        then(1, () -> wall(Blocks.AIR.defaultBlockState()));
+        then(6, () -> cfg.auraDetail.set(AuraDetail.LIGERA));
+        then(12, () -> { photo(mc, "aura-ligera"); cfg.auraDetail.set(AuraDetail.COMPLETA); cfg.auraOutline.set(true); });
+        then(16, () -> { photo(mc, "aura-contorno"); cfg.auraOutline.set(false); });
+        then(4, () -> server(p -> p.serverLevel().setDayTime(18_000)));
+        then(30, () -> photo(mc, "aura-ren-noche"));
+        then(1, () -> server(p -> p.serverLevel().setDayTime(4_000)));
+        // Corriendo: se le empuja a mano, que con otra cámara puesta el juego no hace caso a las teclas.
+        for (int k = 0; k < 14; k++) then(0, () -> { mc.player.setDeltaMovement(-0.3, mc.player.getDeltaMovement().y, 0); outside(mc, 0.3, 1.7, 4.8); });
+        then(0, () -> photo(mc, "aura-corriendo"));
+        then(8, () -> { front.run(); stance(NenTechnique.RYU, 1); });
+        then(20, () -> mc.player.swing(InteractionHand.MAIN_HAND));
+        then(4, () -> photo(mc, "aura-ryu-golpe"));
+        then(8, () -> { stance(NenTechnique.TEN, 1); outside(mc, 1.4, 1.7, 3.2); pose(mc, Phase.CHARGE, CastFocus.PALMS, NenType.ENHANCER, 24); });
+        then(12, () -> photo(mc, "aura-carga-media"));
+        then(16, () -> photo(mc, "aura-carga-llena"));
+        then(26, () -> { photo(mc, "aura-carga-aguantada"); pose(mc, Phase.RELEASE, CastFocus.PALMS, NenType.ENHANCER, 0); });
+        then(30, () -> server(p -> { KoHandler.arm(p, NenCapabilityProvider.get(p), 0); NenCapabilityProvider.sync(p); }));
+        then(16, () -> photo(mc, "aura-ko"));
+        then(1, () -> { front.run(); stance(NenTechnique.KEN, 0.04F); });
+        then(24, () -> photo(mc, "aura-poca"));
+        then(1, () -> stance(NenTechnique.REN, 1));
+        then(40, () -> stance(NenTechnique.ZETSU, 1));
+        then(6, () -> photo(mc, "aura-zetsu-recoge"));
+        // Desde los ojos.
+        for (NenTechnique t : List.of(NenTechnique.TEN, NenTechnique.KEN, NenTechnique.REN)) {
+            then(8, () -> { inside(mc); stance(t, 1); });
+            if (t == NenTechnique.REN) then(8, () -> photo(mc, "aura-ojos-estallido"));
+            then(36, () -> photo(mc, "aura-ojos-" + t.getSerialName()));
+        }
+        then(1, () -> { mc.player.getInventory().selected = 7; server(p -> p.getInventory().setItem(7, new ItemStack(Items.DIAMOND_SWORD))); });
+        then(20, () -> photo(mc, "aura-ojos-espada"));
+        then(1, () -> { mc.player.getInventory().selected = 0; server(p -> { p.getInventory().setItem(7, ItemStack.EMPTY); KoHandler.arm(p, NenCapabilityProvider.get(p), 0); NenCapabilityProvider.sync(p); }); });
+        then(20, () -> photo(mc, "aura-ojos-ko"));
+        // Los demás: dos cazadores, y en medio un jefe que ya pelea en serio.
+        then(1, () -> { stance(NenTechnique.TEN, 1); server(p -> {
+            lit(p, ModWorldNpcs.CAZADOR_ELITE.get(), -3, 6, NenTechnique.TEN);
+            lit(p, ModWorldNpcs.ASESINO_SUELDO.get(), 3, 6, NenTechnique.KEN);
+            NenMentor boss = (NenMentor) lit(p, ModEntities.UVOGIN.get(), 0, 6, NenTechnique.TEN);
+            boss.setAuraGuard(NenConfig.COMMON.bossGuard.get().floatValue());
+            boss.setRoused(true);
+        }); });
+        then(50, () -> {
+            photo(mc, "aura-enemigos");
+            for (NenMentor boss : mc.level.getEntitiesOfClass(NenMentor.class, mc.player.getBoundingBox().inflate(16))) {
+                if (NenCapabilityProvider.get(boss).getActiveTechnique() != NenTechnique.REN) error("El aura del jefe no llega a quien lo mira");
+                if (NenCapabilityProvider.get(boss).getNenType() != NenType.UNKNOWN) error("El aura de un enemigo enseña su tipo sin mirarlo con Gyo");
+            }
+            server(p -> { NenCapabilityProvider.get(p).setGyoActiveTicks(40); NenCapabilityProvider.sync(p); });
+        });
+        then(70, () -> { // con el Gyo ya apagado: lo que se ha visto no se olvida
+            photo(mc, "aura-enemigos-gyo");
+            for (AbstractNenNpc foe : mc.level.getEntitiesOfClass(AbstractNenNpc.class, mc.player.getBoundingBox().inflate(16))) {
+                if (NenCapabilityProvider.get(foe).getNenType() == NenType.UNKNOWN) error("Mirado con Gyo, sigue blanco: " + foe.getName().getString());
+            }
+        });
+        then(1, () -> server(ClientCheck::clear));
+        // Veinte a la vez, y lo mismo sin auras, para comparar.
+        then(10, () -> server(p -> { for (int k = 0; k < 20; k++) lit(p, ModWorldNpcs.CAZADOR_ELITE.get(), (k % 5 - 2) * 2.2, 5 + k / 5 * 2.2, NenTechnique.REN); }));
+        then(60, AuraRenderer::cost);
+        then(100, () -> {
+            photo(mc, "aura-veinte");
+            if (AuraRenderer.count() < 20) error("Se ven " + AuraRenderer.count() + " auras y hay veinte");
+            MyHunterXH.LOGGER.info("AURA {}; {} imágenes por segundo", AuraRenderer.cost(), mc.getFps());
+            cfg.auraDetail.set(AuraDetail.LIGERA);
+        });
+        then(100, () -> {
+            MyHunterXH.LOGGER.info("AURA ligera: {}; {} imágenes por segundo", AuraRenderer.cost(), mc.getFps());
+            cfg.auraDetail.set(AuraDetail.COMPLETA);
+            cfg.enable3dAura.set(false);
+        });
+        then(100, () -> {
+            MyHunterXH.LOGGER.info("AURA apagada: {} imágenes por segundo", mc.getFps());
+            cfg.enable3dAura.set(true);
+            server(ClientCheck::clear);
+        });
+        then(10, () -> { });
+    }
+
+    /** Un muro de {@code block} pegado al jugador, entre él y la cámara. */
+    private static void wall(BlockState block) {
+        server(p -> { for (int x = -4; x <= 4; x++) for (int y = 0; y < 6; y++) p.serverLevel().setBlockAndUpdate(p.blockPosition().offset(x, y, 1), block); });
+    }
+
+    /** Alguien quieto, de cara al jugador, con el aura encendida. */
+    private static Mob lit(ServerPlayer p, EntityType<? extends Mob> type, double dx, double dz, NenTechnique t) {
+        Mob e = type.create(p.serverLevel());
+        e.moveTo(p.getX() + dx, p.getY(), p.getZ() + dz, 180, 0);
+        e.setYHeadRot(180);
+        e.setYBodyRot(180);
+        e.setNoAi(true);
+        p.serverLevel().addFreshEntity(e);
+        INenCapability cap = NenCapabilityProvider.get(e);
+        cap.setNenUnlocked(true);
+        cap.setNenType(e instanceof NenMentor ? NenType.ENHANCER : t == NenTechnique.KEN ? NenType.MANIPULATOR : NenType.EMITTER);
+        cap.setMaxAura(100);
+        cap.setCurrentAura(100);
+        Stances.enter(e, cap, t);
+        return e;
+    }
+
+    private static void clear(ServerPlayer p) { p.serverLevel().getEntitiesOfClass(AbstractNenNpc.class, p.getBoundingBox().inflate(32)).forEach(Entity::discard); }
 
     /** Las posturas, las pantallas, la túnica y los jefes en su arena. */
     private static void screens(Minecraft mc) {
