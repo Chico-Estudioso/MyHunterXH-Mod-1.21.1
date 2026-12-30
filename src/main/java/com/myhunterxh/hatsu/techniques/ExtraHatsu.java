@@ -221,21 +221,24 @@ public final class ExtraHatsu {
                 // Rework — Tijera con más alcance y un tajo en arco: corta a todos los seres en un cono
                 // frontal de 7 bloques (no solo al enfilado).
                 ServerLevel level = p.serverLevel();
-                cast(p, aura(0xFFD700), 5);
                 float dmg = scaled(6.0F * HunterAttributes.meleeMult(cap)); // la cuchilla es de aura: da igual el arma
                 Vec3 look = p.getLookAngle();
-                boolean any = false;
+                List<LivingEntity> hit = new ArrayList<>();
                 for (LivingEntity t : Aim.near(p, 7.0)) {
                     Vec3 to = t.getBoundingBox().getCenter().subtract(p.getEyePosition());
                     if (to.normalize().dot(look) < 0.35 || !p.hasLineOfSight(t)) continue; // solo dentro del arco frontal
                     t.hurt(p.damageSources().playerAttack(p), dmg);
-                    burst(p, t.position(), 0xFFD700, 14);
-                    any = true;
+                    hit.add(t);
                 }
-                // Tajo de barrido dorado delante del jugador.
-                Vec3 c = p.getEyePosition().add(look.scale(2.0));
-                level.sendParticles(net.minecraft.core.particles.ParticleTypes.SWEEP_ATTACK, c.x, c.y, c.z, 3, 1.0, 0.4, 1.0, 0.0);
-                return any || fail(p, "nobody");
+                HatsuLook.blow(p, id()).all(hit).reach(7.0).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(0xFFD700), 5);
+                    for (LivingEntity t : hit) burst(p, t.position(), 0xFFD700, 14);
+                    // Tajo de barrido dorado delante del jugador.
+                    Vec3 c = p.getEyePosition().add(look.scale(2.0));
+                    level.sendParticles(net.minecraft.core.particles.ParticleTypes.SWEEP_ATTACK, c.x, c.y, c.z, 3, 1.0, 0.4, 1.0, 0.0);
+                });
+                return !hit.isEmpty() || fail(p, "nobody");
             }
         });
 
@@ -289,11 +292,12 @@ public final class ExtraHatsu {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 // Cadena conjurada teledirigida: su impacto encadena (lentitud + debilidad) por la
                 // firma de tipo CONJURER de NenImpact.
-                cast(p, aura(type().getColor()), 6);
+                HatsuLook.before(() -> cast(p, aura(type().getColor()), 6));
                 com.myhunterxh.entity.NenProjectile pr =
                         com.myhunterxh.entity.NenProjectile.shoot(p, type(), scaled(7.0F), 1.4F, false);
                 pr.setHoming(true);
                 pr.setTrailAccent(Dust.of(type().getColor(), 1.4F));
+                pr.drawnAs(id());
                 return true;
             }
         });
@@ -369,9 +373,12 @@ public final class ExtraHatsu {
                     glued.hasImpulse = true;
                     glued.hurtMarked = true;
                     glued.fallDistance = 0.0F;
-                    cast(p, aura(GUM_COLOR), 8);
-                    com.myhunterxh.hatsu.NenFlavor.tetherToEntity(p, glued, gum);
-                    burst(p, glued.position(), GUM_COLOR, 28);
+                    HatsuLook.blow(p, id()).on(glued).again().send();
+                    HatsuLook.before(() -> {
+                        cast(p, aura(GUM_COLOR), 8);
+                        com.myhunterxh.hatsu.NenFlavor.tetherToEntity(p, glued, gum);
+                        burst(p, glued.position(), GUM_COLOR, 28);
+                    });
                     p.level().playSound(null, glued.blockPosition(),
                             com.myhunterxh.common.registry.ModSounds.vanilla("entity.slime.jump"),
                             net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 0.7F);
@@ -383,9 +390,12 @@ public final class ExtraHatsu {
                     return false;
                 }
                 t.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 0)); // Veneno I, 4s (daño, no estado)
-                cast(p, aura(GUM_COLOR), 6);
-                com.myhunterxh.hatsu.NenFlavor.tetherToEntity(p, t, gum);
-                burst(p, t.position(), GUM_COLOR, 16);
+                HatsuLook.blow(p, id()).on(t).lasts(com.myhunterxh.hatsu.TwoStep.windowTicks()).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(GUM_COLOR), 6);
+                    com.myhunterxh.hatsu.NenFlavor.tetherToEntity(p, t, gum);
+                    burst(p, t.position(), GUM_COLOR, 16);
+                });
                 p.level().playSound(null, t.blockPosition(),
                         com.myhunterxh.common.registry.ModSounds.vanilla("entity.slime.squish"),
                         net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 1.2F);
@@ -396,8 +406,8 @@ public final class ExtraHatsu {
             /** Mientras está pegado se ve la goma tensa entre tu mano y el enemigo. */
             @Override public void onArmedTick(ServerPlayer p, INenCapability cap, LivingEntity target) {
                 if (target == null || p.tickCount % 4 != 0) return;
-                com.myhunterxh.hatsu.NenFlavor.tether(p.serverLevel(), com.myhunterxh.hatsu.NenFlavor.handPos(p),
-                        target.getBoundingBox().getCenter(), Dust.of(GUM_COLOR, 0.8F), 0.9);
+                HatsuLook.before(() -> com.myhunterxh.hatsu.NenFlavor.tether(p.serverLevel(), com.myhunterxh.hatsu.NenFlavor.handPos(p),
+                        target.getBoundingBox().getCenter(), Dust.of(GUM_COLOR, 0.8F), 0.9));
             }
         });
 

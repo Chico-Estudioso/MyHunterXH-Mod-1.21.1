@@ -62,11 +62,15 @@ public final class HatsuImpact {
 
     /** Onda de choque visual (sin daño): partículas de nube + cratere fisico. */
     public static void shockwave(ServerLevel level, Vec3 center) {
+        wave(level, center);
+        crater(level, BlockPos.containing(center), NenConfig.COMMON.impactCraterRadius.get());
+    }
+
+    /** Lo que se ve y se oye de esa onda, sin romper nada. */
+    public static void wave(ServerLevel level, Vec3 center) {
         level.sendParticles(ParticleTypes.EXPLOSION, center.x, center.y, center.z, 4, 1.2, 0.2, 1.2, 0.0);
         level.sendParticles(ParticleTypes.CLOUD, center.x, center.y + 0.1, center.z, 30, 2.0, 0.1, 2.0, 0.05);
-        level.playSound(null, BlockPos.containing(center), ModSounds.vanilla("entity.generic.explode"),
-                SoundSource.PLAYERS, 1.0F, 1.1F);
-        crater(level, BlockPos.containing(center), NenConfig.COMMON.impactCraterRadius.get());
+        HatsuLook.sound(level, center, ModSounds.vanilla("entity.generic.explode"), 1.0F, 1.1F);
     }
 
     /** Cratere fisico de radio explicito (usado por el casteo cargado para agrandarlo). */
