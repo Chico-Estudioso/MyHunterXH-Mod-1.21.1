@@ -7,5 +7,5 @@
     "calamidad": { "animaciones": ["idle", "attack", "cast", "phase2", "death"] },
     "presa": { "animaciones": ["idle", "walk", "attack", "cast"] }
   },
-  "modelos": { "pegaso": "bestia" }
+  "modelos": { "pegaso": "bestia", "cuadrupedo_alas": "bestia", "cuadrupedo": "bestia", "cuerpo_tramos": "bestia", "humanoide": "jefe" }
 }

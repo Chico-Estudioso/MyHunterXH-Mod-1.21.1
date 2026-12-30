@@ -112,6 +112,6 @@ m.locator('body', 'parte_hide', [0, 23.5, 0]);
 m.locator('front_right_hoof', 'parte_claw', [2.8, 1, -7]);
 
 const used = m.pack([/^(body|chest|hips)$/, /^(neck|neck_top|head|jaw|.*_ear)$/, /^(mane|forelock|tail)/, /_right_(leg|shin|foot|hoof)$/, /_left_(leg|shin|foot|hoof)$/, /^(wing$|right_(wing|quill))/, /^left_(wing|quill)/]);
-require('./pegaso_anim')(m);
+require('./cuatro_patas')(m);
 m.save(process.argv[2]);
 console.log(`${m.id}: ${m.bones.length} huesos, ${m.cubes.length} cubos, textura usada hasta ${used} de ${m.tex[1]}`);

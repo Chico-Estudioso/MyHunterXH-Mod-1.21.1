@@ -75,10 +75,12 @@
     // Deja el modelo abierto en sus cuatro sitios del repositorio: .bbmodel, geo, animaciones y texturas.
     T.save = id => {
         T.open(id);
-        const assets = REPO + 'src/main/resources/assets/myhunterxh/', bb = REPO + 'art/blockbench/' + id + '.bbmodel';
+        // Una plantilla no va al juego: su .bbmodel, a plantillas/, y lo demás a build/, para que comprobar.js lo mire.
+        const base = fs.existsSync(REPO + 'art_templates/modelos/plantillas/' + id + '.js');
+        const assets = base ? OUT + 'plantillas/' : REPO + 'src/main/resources/assets/myhunterxh/', bb = REPO + 'art/blockbench/' + (base ? 'plantillas/' : '') + id + '.bbmodel';
         T.undummy();
         T.pose();
-        fs.mkdirSync(REPO + 'art/blockbench', { recursive: true });
+        for (const d of [bb.replace(/[^/]*$/, ''), ...['geo', 'animations', 'textures'].map(k => assets + k + '/entity')]) fs.mkdirSync(d, { recursive: true });
         const geo = T.geo(), animations = T.animations();
         fs.writeFileSync(bb, Codecs.project.compile({ compressed: false }));
         fs.writeFileSync(assets + 'geo/entity/' + id + '.geo.json', geo);

@@ -1,5 +1,6 @@
 """Prepara modelos y los deja en build/modelos/, listos para Blockbench:   python hacer.py pegaso [pegaso_fusion …]
 
+Las plantillas (plantillas/*.js) se hacen igual, por su nombre: cuadrupedo_alas, cuadrupedo, cuerpo_tramos y humanoide.
 Con «lamina» detrás, lo de después de Blockbench: comprueba lo exportado y junta la lámina.
     python hacer.py pegaso pegaso_fusion lamina
 """
@@ -23,5 +24,6 @@ if "lamina" in sys.argv:
     run(sys.executable, "lamina.py", *names)
 else:
     for n in names:
-        run("node", f"{n}.js", OUT / f"{n}.json")
+        script = f"{n}.js" if (HERE / f"{n}.js").exists() else f"plantillas/{n}.js"
+        run("node", script, OUT / f"{n}.json")
         run(sys.executable, "pintar.py", OUT / f"{n}.json", OUT / f"{n}.png")

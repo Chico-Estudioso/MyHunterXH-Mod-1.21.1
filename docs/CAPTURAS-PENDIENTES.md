@@ -1,0 +1,84 @@
+# Capturas y pruebas pendientes, para la nube
+
+> **Para quién es:** para el chat que trabaja en la nube. Los modelos se hacen en el ordenador del autor, y allí **no se abre el juego**. Todo lo
+> que haya que ver dentro del juego se apunta aquí y se hace en la nube.
+>
+> **Cómo se usa:** se hacen las fotos, se mira cada una con su columna «Está bien si…» y se cambia el estado. Lo que salga mal se escribe en
+> [Lo que ha salido mal](#lo-que-ha-salido-mal), con el nombre de la foto, y lo arregla el chat de Blockbench.
+
+| Estado | Quiere decir |
+|---|---|
+| ⬜ | Sin mirar en el juego |
+| 🔁 | Se vio bien o casi, y después se cambió: hay que volver a mirarla |
+| 👁️ | Vista en una foto del juego y correcta. No es un ✅: jugarlo es cosa del autor |
+
+## Cómo se sacan
+
+1. **Solas.** Al abrir o actualizar un PR, la CI hace el trabajo **`cliente (guaridas)`**, que incluye las bestias. Las fotos van dentro de su
+   registro, en las líneas `CLIENTE_JPG`.
+2. **A mano, en una máquina de la nube**, solo las bestias (algo más de un minuto en un PC; con pantalla virtual, más):
+
+   ```
+   LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientCheck -Pfotos=bestias > registro.txt 2>&1
+   ```
+
+3. **Verlas.** Esto saca cada foto y las junta en hojas de doce:
+
+   ```
+   python art_templates/modelos/fotos.py registro.txt fotos bestia-
+   ```
+
+El registro tiene que acabar en `CLIENTE OK`. Si pone `CLIENTE ERROR`, la línea dice qué ha fallado.
+
+## Pegaso
+
+Rama `claude/blockbench-modelos`. Cómo tiene que verse: [suelto](img/modelo-pegaso.png) y [fundido](img/modelo-pegaso-fusion.png).
+
+### Fotos que ya salen solas
+
+| Foto | Qué se ve | Está bien si… | Estado |
+|---|---|---|---|
+| `bestia-pegaso-aparece`, `-se-abre` | Acaba de salir y lanza su saludo | Primero está envuelto en las alas y luego las abre de golpe | 👁️ |
+| `bestia-pegaso-quieta` | De pie, a tu lado | Las cuatro patas pisan el suelo y nada flota | 👁️ |
+| `bestia-pegaso-corre` | Va a por un enemigo | Va al galope, no al paso | 👁️ |
+| `bestia-pegaso-ataca-1` a `-8` | El golpe entero | Se levanta de manos **antes** de que el enemigo se ponga rojo, y cae encima | 👁️ |
+| `bestia-pegaso-fundirse-…` (seis) | Los dos segundos de fundirse | La bestia sale **por detrás** de ti, se te mete en la espalda, tú te doblas y brotan las piezas | 👁️ |
+| `bestia-pegaso-delante`, `-detras` | Ya fundido | Se te ve la cara. **Los puños parecen cascos con su herradura y las dos piernas se distinguen** | 🔁 |
+| `bestia-pegaso-armadura`, `-tunica` | Fundido con diamante y con túnica | La armadura y la túnica no atraviesan ninguna pieza, sobre todo **en los puños y las botas nuevos** | 🔁 |
+| `bestia-pegaso-aire-1`, `-aire-2` | En el aire | Las alas se abren y baten. La silueta clara es la marca del paso atrás y es normal | 👁️ |
+| `bestia-pegaso-rafaga-…` (seis) | La ráfaga desde fuera | La bestia sale por delante, pega con las dos manos y se deshace | 👁️ |
+| `bestia-pegaso-vuelve` | Al acabar la ráfaga | No queda ninguna bestia suelta | 👁️ |
+| `bestia-pegaso-manos`, `-manos-golpe-1`, `-golpe-2` | Tus dos puños, desde tus ojos | Se ven los dos, no tapan la mira y cada golpe mueve uno. **Se reconocen los cascos nuevos** | 🔁 |
+| `bestia-pegaso-ojos-rafaga-…` (tres) | La ráfaga desde tus ojos | **La mira queda libre y se ve a quién pegas.** La bestia va a un lado, más lejos que antes y medio transparente | 🔁 |
+
+### Fotos que nadie saca todavía
+
+Hay que colocarse a mano, o añadirlas a `beast(…)` en `client/dev/ClientCheck`.
+
+| Qué | Cómo se llega | Está bien si… | Estado |
+|---|---|---|---|
+| Otro color de aura | `/hxh fusion pegaso 100` con cada uno de los seis tipos de Nen | Se distinguen las sombras y las plumas. Los más difíciles son el dorado y el azul | ⬜ |
+| De noche y en una cueva | Lo mismo, a oscuras | Le brillan los ojos y las joyas, y el cuerpo no se queda negro | ⬜ |
+| Agachado, nadando, planeando y montado | Fundido, en cada postura | Las piezas siguen al cuerpo y las alas no lo cruzan | ⬜ |
+| Con un arma en la mano | Fundido, con la barra de combate abierta y cerrada | Con la barra abierta se ven los puños; cerrada, el arma | ⬜ |
+| Con `visuals_3d` apagado | Cambiarlo en la configuración y volver a entrar | Vuelve lo de antes: el cuadrúpedo de siempre y solo partículas | ⬜ |
+| Con Iris y un sombreador puesto | Trabajo `cliente (guaridas, con mods)` y, además, un sombreador | Los ojos brillan y la bestia que sale no desaparece | ⬜ |
+
+### Pruebas que no son una foto
+
+| Prueba | Cómo | Está bien si… | Estado |
+|---|---|---|---|
+| Las pruebas del mod | `./gradlew runGameTestServer` | Pasan todas. Lo nuevo lo tocan `WireTests` (el mensaje `FusionLookPacket`) y `FusionTests` | ⬜ |
+| El servidor arranca | Lo hace la CI | No se queja de clases de cliente | ⬜ |
+| Dos personas | Trabajo `red`, o dos clientes. Uno se funde, hace la ráfaga y se separa; el otro mira. Después, el segundo sale, vuelve a entrar y mira otra vez | El segundo ve las piezas, la bestia y la separación, y al volver a entrar las sigue viendo | ⬜ |
+| Cambiar de dimensión y morir, fundido | Con el comando y un portal | Las piezas siguen ahí al llegar y no se quedan puestas al morir | ⬜ |
+| No patina | Mirar al Pegaso seguir a alguien andando y corriendo | Las pezuñas no resbalan en el suelo | ⬜ |
+
+## Lo que ha salido mal
+
+*(Vacío. Una línea por cosa: nombre de la foto, qué se ve y qué debería verse.)*
+
+## Cada modelo nuevo
+
+El chat de Blockbench añade aquí su apartado, con estas mismas tablas, **antes** de abrir el PR. Una bestia nueva sale sola en la CI en cuanto tiene su línea en
+`entity/BeastForm`: las fotos se llaman igual, con su nombre en vez de `pegaso`.

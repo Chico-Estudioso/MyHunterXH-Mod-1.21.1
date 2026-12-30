@@ -309,8 +309,11 @@ Pedido por el autor el 2026-12-25. Detalle en [`DISENO-RITMO.md`](DISENO-RITMO.m
 
 ## En paralelo: entidades en Blockbench
 
-Hoy todos los NPC comparten **un solo cuerpo** (`nen_npc`) con distinta skin. Solo la bestia cuadrúpeda y el
-soldado de humo tienen modelo propio.
+Desde el 2026-12-30 hay Blockbench. **Cómo se hace un modelo: [`blockbench/RECETA.md`](blockbench/RECETA.md).** Las fotos dentro del juego se hacen en la nube:
+[`CAPTURAS-PENDIENTES.md`](CAPTURAS-PENDIENTES.md).
+
+Todos los NPC comparten todavía **un solo cuerpo** (`nen_npc`) con distinta skin. Modelo propio tienen el Pegaso, la bestia cuadrúpeda y el
+soldado de humo.
 
 | Código | Grupo | Cuántos | Para |
 |---|---|---|---|
@@ -321,9 +324,11 @@ soldado de humo tienen modelo propio.
 | **E5** | Los 7 jefes de Greed Island | 7 | Arco 3 |
 | **E6** | Mentores y aliados | ~15 | Después |
 
-**Sobre las 9 bestias (E3).** Los archivos te los envié en julio y **no están en el repo**. Dos avisos antes de que
-las colorees: en las imágenes, el **dragón, el grifo y el pegaso salen con la cabeza separada del cuello**, y no te
-lo dije; y las animaciones nunca se han visto en movimiento.
+**Sobre las 9 bestias (E3).** Se hacen de nuevo; los archivos de julio ya no valen. Orden, por parecido, decidido por el autor el 2026-12-30:
+**pegaso** (la prueba) · grifo y dragón · cerbero · kukulkán, hidra y kraken · fénix y bloop. **Ninguna empieza hasta que el autor apruebe el Pegaso.**
+
+Después: Calamidades · el Primero (con bocetos, lo elige él) · los siete jefes · las seis alfas · el Corazón Carmesí · los Guardianes · las formas de las razas · la máquina de
+la Caldera · las formas de Hatsu que faltan · instructores y aliados.
 
 ### Qué tiene que traer cada modelo
 
@@ -332,15 +337,15 @@ lo dije; y las animaciones nunca se han visto en movimiento.
 | Archivos | `nombre.geo.json` + `nombre.animation.json` + `nombre.png`, y el `.bbmodel` original |
 | Animaciones mínimas | `idle`, `walk`, `attack` y `cast` (las que ya usa el código) |
 | Jefes, además | `phase2` y `death` |
-| Huesos | `head`, `body`, `arm_left`, `arm_right`, `leg_left`, `leg_right`; las bestias, los suyos |
+| Huesos | Los de `nen_npc`: `root`, `body`, `head`, `right_arm`, `left_arm`, `right_leg`, `left_leg`. Las bestias, los suyos. Lo mira `comprobar.js` |
 | Bestias de Nen | Sin pintar o en gris: el juego las tiñe del color del tipo |
-| Presas | Un *locator* por parte que se pueda sacar: `parte_piel`, `parte_garras`, `parte_nucleo`… |
+| Presas | Un *locator* por parte que se pueda sacar: con el nombre del `PartKind`: `parte_hide`, `parte_claw`, `parte_core`… |
 
-### Qué necesito de tu ordenador
+### Dónde está cada cosa
 
-1. Blockbench con el plugin de **GeckoLib** instalado.
-2. Una carpeta para los `.bbmodel`, por ejemplo `art/blockbench/` dentro del repo.
-3. La app de escritorio de Claude abierta, con esa carpeta compartida. Lo vemos juntos el día que lo conectes.
+- Los `.bbmodel`, en `art/blockbench/`, y las plantillas, en `art/blockbench/plantillas/`.
+- Los scripts, en `art_templates/modelos/`.
+- Una lámina por modelo, en `docs/img/modelo-<id>.png`.
 
 ## En paralelo: pantallas
 

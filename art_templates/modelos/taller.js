@@ -1,5 +1,5 @@
 // Taller de modelos: huesos y cubos descritos en JS, con sus UV repartidas sin solaparse. Lo lee Node para preparar el
-// archivo que pinta pintar.py y que construye Blockbench con blockbench.js. Ver LEEME.md.
+// archivo que pinta pintar.py y que construye Blockbench con blockbench.js. Ver docs/blockbench/RECETA.md.
 //
 // Medidas en píxeles de modelo (16 = un bloque) y en el espacio de Blockbench: delante es -z, arriba es +y y la derecha
 // del personaje es +x. Los giros, en grados.

@@ -1,6 +1,7 @@
 """Junta en una lámina las fotos que saca Taller.sheet: vistas, vistas con el color del aura, siluetas y fotogramas.
 
     python lamina.py pegaso [pegaso_fusion …]        → docs/img/modelo-pegaso.png
+    python lamina.py plantillas                      → docs/img/modelo-plantillas.png, todas en una
 """
 import json
 import sys
@@ -71,7 +72,32 @@ def main(name):
         for i, f in enumerate(sorted(folder.glob(f"anim_{k:02d}_*.png"))[:8]):
             sheet.alpha_composite(Image.open(f).convert("RGBA"), (i * FW, y + 34))
         y += FH + 34
-    out = REPO / "docs/img" / f"modelo-{name.replace('_', '-')}.png"
+    save(sheet, name)
+
+
+def templates():
+    """Las plantillas, en una sola lámina: cada una con su vista de tres cuartos y unos fotogramas."""
+    names = sorted(p.stem for p in (HERE / "plantillas").glob("*.js"))
+    conf = json.loads((HERE / "laminas.json").read_text(encoding="utf8"))
+    sheet = Image.new("RGBA", (W, 64 + len(names) * (2 * FH + 34)), BACK + (255,))
+    draw = ImageDraw.Draw(sheet)
+    draw.text((20, 14), "Plantillas", font=font(28, True), fill=INK)
+    draw.text((W - 20, 24), "Dibujo de Blockbench, no es una foto del juego", font=font(18), fill=SOFT, anchor="ra")
+    for n, name in enumerate(names):
+        y, folder, rows = 64 + n * (2 * FH + 34), REPO / "build/modelos" / f"{name}_lamina", conf[name]["animaciones"]
+        shown = [next(k for k, r in enumerate(rows) if r["id"] == a) for a in ("walk", "death" if name == "humanoide" else "attack")]
+        draw.rectangle((0, y, W, y + 34), fill=BAND)
+        draw.text((20, y + 5), f"{conf[name]['titulo'].split(': ')[1]} ({name}): {' y '.join(rows[k]['id'] for k in shown)}", font=font(18), fill=INK)
+        sheet.alpha_composite(Image.open(folder / "vista_3.png").convert("RGBA"), (0, y + 34))
+        for j, k in enumerate(shown):
+            for i, f in enumerate(sorted(folder.glob(f"anim_{k:02d}_*.png"))[1:7]):
+                sheet.alpha_composite(Image.open(f).convert("RGBA"), (480 + i * FW, y + 34 + j * FH))
+    save(sheet, "plantillas")
+
+
+def save(sheet, name):
+    folder = REPO / ("build/modelos" if (HERE / "plantillas" / f"{name}.js").exists() else "docs/img")
+    out = folder / f"modelo-{name.replace('_', '-')}.png"
     sheet.convert("RGB").quantize(200, Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(out, optimize=True)
     size = out.stat().st_size
     print(f"{out.relative_to(REPO)}: {sheet.width}x{sheet.height}, {size // 1024} KB")
@@ -80,4 +106,4 @@ def main(name):
 
 
 for arg in sys.argv[1:]:
-    main(arg)
+    templates() if arg == "plantillas" else main(arg)

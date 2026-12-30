@@ -7,35 +7,14 @@
 const fs = require('fs'), path = require('path');
 const { at } = require('./patas');
 const ASSETS = process.env.MODELOS || path.join(__dirname, '../../src/main/resources/assets/myhunterxh/'), JAVA = path.join(__dirname, '../../src/main/java/com/myhunterxh/');
-const read = f => JSON.parse(fs.readFileSync(f, 'utf8')), RAD = Math.PI / 180;
+const leer = require('./leer'), read = leer.read, RAD = Math.PI / 180;
 const KINDS = read(path.join(__dirname, 'tipos.json'));
 const HUMAN = ['root', 'body', 'head', 'right_arm', 'left_arm', 'right_leg', 'left_leg'];
 
-// ── Leer: el archivo lleva la x al revés; aquí, como en Blockbench ───────────
+// Las plantillas no van al juego: hacer.py y Blockbench las dejan en build/modelos/plantillas/.
 const load = id => {
-    const bones = new Map(), geo = read(ASSETS + `geo/entity/${id}.geo.json`)['minecraft:geometry'][0];
-    const turn = r => r ? [-r[0], -r[1], r[2]] : [0, 0, 0], flip = p => [-p[0], p[1], p[2]];
-    for (const b of geo.bones) {
-        bones.set(b.name, {
-            name: b.name, parent: b.parent || null, pivot: flip(b.pivot), rot: turn(b.rotation), locators: Object.keys(b.locators || {}),
-            cubes: (b.cubes || []).map((c, i) => {
-                const g = c.inflate || 0, from = [-c.origin[0] - c.size[0], c.origin[1], c.origin[2]];
-                return { name: `${b.name}#${i + 1}`, mid: from.map((v, k) => v + c.size[k] / 2), half: c.size.map(v => v / 2 + g), rot: turn(c.rotation), pivot: flip(c.pivot || [0, 0, 0]) };
-            }),
-        });
-    }
-    const file = ASSETS + `animations/entity/${id}.animation.json`, animations = {};
-    if (fs.existsSync(file)) for (const [name, a] of Object.entries(read(file).animations)) {
-        const tracks = {};
-        for (const [bone, channels] of Object.entries(a.bones || {})) for (const [channel, keys] of Object.entries(channels)) {
-            const value = v => { const o = v && v.post ? v.post : v, w = o && o.vector ? o.vector : o; return Array.isArray(w) ? w.map(Number) : [+w, +w, +w]; };
-            const list = Array.isArray(keys) || typeof keys !== 'object' || keys.vector ? [['0', keys]] : Object.entries(keys);
-            const sign = channel === 'rotation' ? [-1, -1, 1] : channel === 'position' ? [-1, 1, 1] : [1, 1, 1];
-            (tracks[bone] = tracks[bone] || {})[channel] = list.map(([t, v]) => [+t, value(v).map((n, k) => n * sign[k]), v.lerp_mode === 'catmullrom' ? 'smooth' : v.easing || 'linear']).sort((x, y) => x[0] - y[0]);
-        }
-        animations[name] = { length: a.animation_length, loop: a.loop === true, tracks };
-    }
-    return { bones, animations };
+    const base = fs.existsSync(path.join(__dirname, 'plantillas', id + '.js')) ? path.join(__dirname, '../../build/modelos/plantillas/') : ASSETS;
+    return { bones: leer.bones(base + `geo/entity/${id}.geo.json`), animations: leer.animations(base + `animations/entity/${id}.animation.json`) };
 };
 
 // ── Colocar cada cubo en el espacio ──────────────────────────────────────────
@@ -119,6 +98,7 @@ for (const id of process.argv.slice(2)) {
     const kinds = [...fs.readFileSync(JAVA + 'hunt/PartKind.java', 'utf8').matchAll(/^ {4}([A-Z_]+)\(/gm)].map(x => 'parte_' + x[1].toLowerCase());
     for (const b of model.bones.values()) for (const l of b.locators) if (l.startsWith('parte_') && !kinds.includes(l)) say(`el locator ${l} no es de PartKind`);
     // Animaciones
+    if (need && need.como_npc) for (const a in load('nen_npc').animations) if (!model.animations[a] && !need.animaciones.includes(a)) say('falta la animación de nen_npc ' + a);
     for (const a of need ? need.animaciones : []) if (!model.animations[a]) say('falta la animación ' + a);
     for (const [name, a] of Object.entries(model.animations)) {
         for (const b in a.tracks) if (!model.bones.has(b)) say(`${name} mueve ${b}, que no existe`);
