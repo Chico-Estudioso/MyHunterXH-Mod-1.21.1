@@ -34,7 +34,7 @@ public final class GumPullFx extends HatsuFx {
             double[][] path = rope(from, to, sag, 0, 0, 18);
             for (int i = 0; i < path.length; i++) path[i] = add(path[i], side, 0.10 * sway * loose * Math.sin(Math.PI * i / 18.0));
             double wide = (0.055 + 0.022 * ((k * 3) % 4)) * (1 + 1.5 * taut) * (1 - gone);
-            gum(s, MODEL, path, x -> wide * (1 + 0.9 * Math.pow(x, 5) + 0.6 * Math.pow(1 - x, 6)) * (1 - (0.35 + 0.3 * taut) * Math.sin(Math.PI * x)), tint, shine, 0.35 + 0.4 * taut);
+            gum(s, MODEL, path, x -> (c.mine ? 0.45 + 0.55 * Math.min(1, x * 3) : 1) * wide * (1 + 0.9 * Math.pow(x, 5) + 0.6 * Math.pow(1 - x, 6)) * (1 - (0.35 + 0.3 * taut) * Math.sin(Math.PI * x)), tint, shine, 0.35 + 0.4 * taut);
             if (u >= 1 && gone <= 0 && taut < 0.5) { // gotas que resbalan por las hebras hasta lo más bajo
                 double run = (c.t * 0.35 + AuraPainter.rnd(c.seed, key)) % 1, x = 0.12 + 0.76 * run;
                 double[] p = path[(int) (x * 18)];

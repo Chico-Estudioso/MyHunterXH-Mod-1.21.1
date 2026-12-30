@@ -30,7 +30,7 @@ public final class DragonFx extends HatsuFx {
         double[] goal = c.struck == null ? add(hand, aim, 40) : add(new double[] {c.struck[0], c.struck[1] + c.tall, c.struck[2]}, norm(sub(new double[] {c.struck[0], c.struck[1] + c.tall, c.struck[2]}, hand)), -0.55);
         double[] way = norm(sub(goal, hand)), side = norm(cross(way, new double[] {0, 1, 0})), up = cross(side, way);
         double whole = length(sub(goal, hand)), head = c.t < LEAVE ? 0.35 * c.t / LEAVE : Math.min(whole, 0.35 + (c.t - LEAVE) * SPEED), run = c.t < LEAVE ? 0.35 * c.t / LEAVE : 0.35 + (Math.min(c.t, hit + BITE) - LEAVE) * SPEED + Math.max(0, after - BITE - 0.07) * SPEED * 0.8;
-        int tint = AuraPainter.mix(0xE9E4EE, c.rgb, 0.46F), shine = AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.38F);
+        int tint = AuraPainter.mix(0xF6F2FA, c.rgb, 0.40F), shine = AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.42F);
         double grown = smooth(0.25 + head / 1.8);
         // El cuerpo: tramos a pasos iguales por donde ha pasado la cabeza. Lo que ya ha entrado en la explosión no se dibuja.
         double pace = 9.6 * PX * SIZE;
@@ -41,19 +41,19 @@ public final class DragonFx extends HatsuFx {
             double[] at = wavy(hand, way, side, up, along, back, c.t), next = wavy(hand, way, side, up, along + 0.2, back - 0.2, c.t);
             boolean last = (k + 1) * pace >= LONG;
             double roll = 0.35 * Math.sin(back * 0.9 - c.t * 15);
-            s.bone(MODEL, last ? "tail" : "seg", mul(facing(at, sub(next, at), roll), scale(PX * size)), tint, shine, 0.45 + 0.2 * Math.sin(back * 2 - c.t * 20));
+            s.bone(MODEL, last ? "tail" : "seg", mul(facing(at, sub(next, at), roll), scale(PX * size)), tint, shine, 0.75 + 0.25 * Math.sin(back * 2 - c.t * 20));
         }
         if (broke < 0) {
             double[] at = add(wavy(hand, way, side, up, head, 0, c.t), way, after > 0 ? 0.05 * Math.sin(c.t * 170) : 0);
             // La boca se abre los dos últimos bloques y se cierra de golpe.
             double open = c.t < LEAVE ? 0.15 : after < 0 ? 0.22 + 0.10 * Math.sin(c.t * 14) + 0.75 * smooth(1 - (whole - head) / 2.6) : 0.97 * (1 - Math.pow(clamp(after / BITE), 2)) + 0.08, nod = 0.35 * open;
             double[] m = mul(mul(facing(at, way, 0.08 * Math.sin(c.t * 9)), turn(nod * 0.55, 0, 0)), scale(PX * SIZE * 1.12 * grown * (1 + (after > BITE ? 0.10 * (after - BITE) / (BREAK - BITE) : 0))));
-            s.bone(MODEL, "head", m, tint, shine, 0.6 + (after > 0 ? 0.4 : 0));
+            s.bone(MODEL, "head", m, tint, shine, 1);
             float[] p = s.bones(MODEL).get("jaw");
-            s.bone(MODEL, "jaw", mul(m, mul(move(p[0], p[1] - 16, p[2]), turn(-open, 0, 0))), tint, shine, 0.6 + (after > 0 ? 0.4 : 0));
+            s.bone(MODEL, "jaw", mul(m, mul(move(p[0], p[1] - 16, p[2]), turn(-open, 0, 0))), tint, shine, 1);
             if (c.t > LEAVE) trail(s, c, add(hand, way, Math.max(0, head - 4.5)), at, 0.75, 0.55F);
         }
-        flash(s, c, hand, 0.9, 0.2, 9, c.t - LEAVE * 0.5);
+        flash(s, c, hand, c.mine ? 0.34 : 0.9, 0.2, 9, c.t - LEAVE * 0.5);
         if (c.struck == null || after < BITE) return;
         flash(s, c, goal, 1.3, 0.8, 1, after - BITE);
         if (broke < 0) return;

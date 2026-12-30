@@ -39,7 +39,7 @@ public final class GumFx extends HatsuFx {
             double[] end = let < 0 ? tip : lerp(goal, hand, smooth(gone * 1.2));
             double[][] path = rope(hand, end, (let < 0 ? 0.02 + 0.10 * (1 - strain) : 0.8 * gone) + shake, let < 0 ? 0.10 * (1 - u) : 0.35 * gone, c.t, 26);
             double fat = (0.27 + 0.10 * (1 - strain)) * (1 - gone * 0.8);
-            gum(s, MODEL, path, k -> fat * (1 - strain * Math.pow(Math.sin(Math.PI * k), 1.5)) * (1 + 0.10 * Math.sin(k * 23 + c.t * 18)), tint, shine, 0.35 + 0.4 * strain);
+            gum(s, MODEL, path, k -> (c.mine ? 0.35 + 0.65 * Math.min(1, k * 3) : 1) * fat * (1 - strain * Math.pow(Math.sin(Math.PI * k), 1.5)) * (1 + 0.10 * Math.sin(k * 23 + c.t * 18)), tint, shine, 0.35 + 0.4 * strain);
             for (int k = 1; k < 6 && let < 0 && c.t > STICK; k++) { // lo que gotea
                 double[] p = path[k * 4];
                 double drop = (c.t * 1.7 + AuraPainter.rnd(c.seed, k)) % 1;
@@ -48,7 +48,7 @@ public final class GumFx extends HatsuFx {
         }
         double knob = 1 - gone;
         s.held(c.mine);
-        if (knob > 0) s.bone(MODEL, "knob", mul(facing(hand, sub(goal, hand), c.t * 2), scale(PX * (c.mine ? 0.55 : 0.75) * (0.4 + 0.6 * knob) * (1 + 0.12 * Math.sin(c.t * 30) * Math.exp(-c.t * 5)))), tint, shine, 0.45);
+        if (knob > 0) s.bone(MODEL, "knob", mul(facing(hand, sub(goal, hand), c.t * 2), scale(PX * (c.mine ? 0.30 : 0.75) * (0.4 + 0.6 * knob) * (1 + 0.12 * Math.sin(c.t * 30) * Math.exp(-c.t * 5)))), tint, shine, 0.45);
         s.held(false);
         double stuck = c.t - STICK, squash = stuck < 0 ? 0 : snap(stuck / 0.10);
         if (let < 0) s.bone(MODEL, "knob", mul(facing(tip, sub(goal, hand), 0), scale(PX * (0.95 + 0.55 * squash), PX * (0.95 + 0.55 * squash), PX * (stuck < 0 ? 1.4 : 0.55))), tint, shine, 0.45);

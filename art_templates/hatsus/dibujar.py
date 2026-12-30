@@ -4,6 +4,7 @@
     python dibujar.py golpe jajanken_rock [ojos]                                      los fotogramas seguidos alrededor del golpe
     python dibujar.py lamina jajanken_rock                                            la lámina para enseñar
     python dibujar.py video jajanken_rock                                             de lado, por sus ojos, y sin cargar y de noche
+    python dibujar.py lote 1                                                          todos los de un lote en láminas y vídeos, para enseñarlos de una vez
     python dibujar.py plantillas                                                      las siete plantillas en una lámina
     python dibujar.py iguales [guardar]                                               ¿ha cambiado algún Hatsu ya aprobado al tocar una pieza común?
 
@@ -13,7 +14,7 @@ import hashlib
 import json
 import subprocess
 import sys
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -173,6 +174,35 @@ def video(who):
         print(*pool.map(encode, jobs), sep="\n")
 
 
+def lote(number):
+    """Los del lote que tengan «momentos»: cinco de lado y uno por tus ojos. Cinco Hatsus por lámina y por vídeo, todo a la vez."""
+    names = json.loads((REPO / "src/main/resources/assets/myhunterxh/lang/es_es.json").read_text(encoding="utf-8"))
+    who = [k for k, v in DATA["hatsus"].items() if str(v["lote"]) == number and "momentos" in PLAYS.get(k, {})]
+    halves = [who[i:i + 5] for i in range(0, len(who), 5)]
+    compiled()
+    with ThreadPoolExecutor(2) as pool:
+        for made in pool.map(lambda job: half(number, *job, {k: names[f"hatsu.myhunterxh.{k}"] for k in who}), enumerate(halves, 1)):
+            print(*made, sep="\n")
+
+
+def half(number, part, who, names):
+    look = lambda k: type_of(k)[1:]
+    stills = shoot([(k, f"{k}_m", (640, 360), "DAY", look(k)[0], 1, look(k)[1], "lado", [t for t, _ in PLAYS[k]["momentos"]]) for k in who]
+                   + [(k, f"{k}_y", (640, 360), "DAY", look(k)[0], 1, look(k)[1], "ojos", [PLAYS[k]["ojo"]]) for k in who])
+    rows = [(f"{names[k]} · {type_of(k)[0]}", [*zip(p, (foot for _, foot in PLAYS[k]["momentos"])), (y[0], "Por tus ojos")]) for k, p, y in zip(who, stills, stills[len(who):])]
+    sheet("", rows, OUT / f"lote{number}_{part}.jpg", 2040)
+    films = shoot([(k, f"{k}_v", (640, 360), "DAY", look(k)[0], 1, look(k)[1], "lado", span(begins(k) - 0.3, ends(k) + 0.15)) for k in who])
+    font, frames = ImageFont.truetype("segoeuib.ttf", 20), []
+    for k, film in zip(who, films):
+        for f in film:
+            img = Image.open(f).convert("RGB")
+            ImageDraw.Draw(img).text((12, 8), names[k], font=font, fill="white", stroke_width=2, stroke_fill="black")
+            frames.append(img)
+    file = OUT / f"lote{number}_{part}.webp"
+    frames[0].save(file, save_all=True, append_images=frames[1:], duration=round(1000 / FPS), loop=0, quality=78, method=1)
+    return [file]
+
+
 def plantillas():
     rows = [(k, v) for k, v in DATA["plantillas"].items() if "momentos" in v]
     photos = shoot([(k, f"{k}_l", (560, 340), "DAY", type_of(k)[1], 1, type_of(k)[2], "lado", [t for t, _ in v["momentos"]]) for k, v in rows])
@@ -197,6 +227,6 @@ def iguales(*save):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in ("prueba", "golpe", "lamina", "video", "plantillas", "iguales"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("prueba", "golpe", "lamina", "video", "lote", "plantillas", "iguales"):
         raise SystemExit(__doc__)
     globals()[sys.argv[1]](*sys.argv[2:])

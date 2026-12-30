@@ -47,7 +47,7 @@ public final class DomeFx extends HatsuFx {
         double[] mid = lerp(c.t < OPEN && !c.mine ? palm : c.feet, c.feet, smooth(u * 1.6));
         double low = s.floor(c.feet[0], c.feet[2]) - (c.crater > 0 ? 0 : 0) + 0.02;
         dome(s, c, mid, wide, Math.max(low, c.crater > 0 ? c.spot[1] + 0.02 : low), 1 - 0.45 * span(c.t, OPEN, CRACK), gone);
-        if (ago < 0.25) flash(s, c, palm, 1.7, 0.2, 1, ago);
+        if (ago < 0.25) flash(s, c, palm, c.mine ? 0.55 : 1.7, 0.2, 1, ago);
         wave(s, c, new double[] {c.feet[0], c.spot == null ? c.feet[1] : c.spot[1], c.feet[2]}, c.reach, ago);
         // El polvo va pegado al borde de la cúpula: es lo que empuja.
         for (int k = 0; k < 30; k++) {

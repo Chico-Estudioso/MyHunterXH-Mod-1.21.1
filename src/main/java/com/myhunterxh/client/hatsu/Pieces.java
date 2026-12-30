@@ -146,9 +146,11 @@ public final class Pieces {
     /** El suelo salta por los aires: el borde se levanta y vuelve a caer, vuela la tierra y el polvo corre hacia fuera. {@code ago}: segundos desde que se abre; {@code full}: la carga. */
     public static void crater(Stage s, Cast c, double ago, double full) {
         int radius = c.crater, many = radius * 4, seed = c.seed;
-        double x0 = c.spot[0], y0 = c.spot[1], z0 = c.spot[2];
+        double x0 = c.spot[0], y0 = c.spot[1], z0 = c.spot[2], low = Math.min(-1, s.floor(x0, z0) - y0); // hay cráteres de varios bloques de hondo
+        boolean inside = Math.hypot(x0 - c.feet[0], z0 - c.feet[2]) < 1; // se abre debajo de quien lo lanza
         for (int k = 0; k < many; k++) {
             double a = (k + 0.6 * AuraPainter.rnd(seed + k, 60)) / many * 6.2832, d = radius + 0.1, wait = 0.05 + 0.08 * AuraPainter.rnd(seed + k, 61), rise = smooth((ago - wait) / 0.09) * (1 - smooth((ago - 0.95 - wait) / 0.3)), big = 0.75 + 0.5 * AuraPainter.rnd(seed + k, 62);
+            if (Math.hypot(x0 + Math.cos(a) * d - c.feet[0], z0 + Math.sin(a) * d - c.feet[2]) < 1.3) continue; // ni encima de él ni en su cara
             if (rise > 0) s.bit(new double[] {x0 + Math.cos(a) * d, y0 - 0.65 + 0.85 * rise, z0 + Math.sin(a) * d}, new double[] {Math.sin(a) * 0.6, k, -Math.cos(a) * 0.6}, big, k % 3 == 0 ? Stage.Bit.TOP : Stage.Bit.UNDER);
         }
         for (int k = 0; k < 16 + radius * 5; k++) {
@@ -156,7 +158,8 @@ public final class Pieces {
             double a = AuraPainter.rnd(key, 1) * 6.2832, d = radius * 0.75 * Math.sqrt(AuraPainter.rnd(key, 2)), big = 0.10 + 0.26 * AuraPainter.rnd(key, 3) * AuraPainter.rnd(key, 4) + 0.05 * full;
             float v = (float) ((3.5 + 7.5 * AuraPainter.rnd(key, 5)) * (0.75 + 0.25 * full));
             double out = 1.0 + 3.0 * AuraPainter.rnd(key, 6), x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d;
-            float[] f = fall(0, v, -1 + (float) big / 2, (float) ago);
+            if (inside && c.mine && d < 1.8) continue;
+            float[] f = fall(0, v, (float) (low + big / 2), (float) ago);
             double gone = 1 - smooth((ago - 0.9 - 0.4 * AuraPainter.rnd(key, 7)) / 0.2);
             if (gone > 0) s.bit(new double[] {x + Math.cos(a) * out * f[1], y0 + f[0], z + Math.sin(a) * out * f[1]}, new double[] {k + f[1] * 9, k * 2 + f[1] * 7, 0}, big * gone, k % 4 == 0 ? Stage.Bit.TOP : k % 4 == 1 ? Stage.Bit.STONE : Stage.Bit.UNDER);
         }

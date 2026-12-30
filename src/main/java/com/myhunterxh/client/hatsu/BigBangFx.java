@@ -79,7 +79,8 @@ public final class BigBangFx extends HatsuFx {
         }
         // Y salta todo: del centro hacia fuera, hasta donde pega.
         double reach = c.reach;
-        flash(s, c, add(at, new double[] {0, 1.6, 0}, 1), 5.5 + 1.5 * full, 0, 1, ago);
+        if (!c.mine) flash(s, c, add(at, new double[] {0, 1.6, 0}, 1), 5.5 + 1.5 * full, 0, 1, ago);
+        else flash(s, c, add(at, s.ahead(), 7), 4.5, 0, 1, ago); // por sus ojos, delante: encima le taparía la pantalla
         wave(s, c, at, reach, ago);
         dome(s, c, at, reach * 0.62 * (1 - Math.pow(1 - span(ago, 0, 0.30), 2.4)), at[1], 0.9 * (1 - span(ago, 0.22, 0.45)), span(ago, 0.12, 0.45));
         quake(s, c, at, c.crater + 0.6, reach, ago, 26, 8.5 + 2 * full);
@@ -89,15 +90,15 @@ public final class BigBangFx extends HatsuFx {
         // La columna de tierra: rocas grandes que suben mucho y caen por todas partes.
         for (int k = 0; k < 26 + 14 * full; k++) {
             int key = c.seed * 3 + k * 23;
-            double a = AuraPainter.rnd(key, 1) * 6.2832, out = 1.5 + reach * 0.75 * AuraPainter.rnd(key, 2), big = 0.45 + 0.75 * AuraPainter.rnd(key, 3), v = 11 + 9 * AuraPainter.rnd(key, 4), d = 0.8 + 2.5 * AuraPainter.rnd(key, 5);
-            float[] f = fall(0, (float) v, (float) (big / 2) - (out < c.crater ? 1 : 0), (float) ago);
+            double a = AuraPainter.rnd(key, 1) * 6.2832, out = 1.5 + reach * 0.75 * AuraPainter.rnd(key, 2), big = 0.45 + 0.75 * AuraPainter.rnd(key, 3), v = 11 + 9 * AuraPainter.rnd(key, 4), d = (c.mine ? 2.6 : 0.8) + 2.5 * AuraPainter.rnd(key, 5), land = d + out * v * 0.0625 * 0.75;
+            float[] f = fall(0, (float) v, (float) (big / 2 + Math.min(0, s.floor(at[0] + Math.cos(a) * land, at[2] + Math.sin(a) * land) - at[1])), (float) ago);
             double x = at[0] + Math.cos(a) * (d + out * f[1] * 0.75), z = at[2] + Math.sin(a) * (d + out * f[1] * 0.75), left = 1 - span(ago, 1.45 + 0.3 * AuraPainter.rnd(key, 6), 1.9);
             if (left > 0) s.bit(new double[] {x, at[1] + f[0], z}, new double[] {k + f[1] * 4, k * 2 + f[1] * 3, 0}, big * left, k % 4 == 0 ? Stage.Bit.TOP : k % 4 == 1 ? Stage.Bit.STONE : Stage.Bit.UNDER);
         }
         for (int k = 0; k < 18; k++) { // rayas de luz hacia arriba
             double a = (k + AuraPainter.rnd(c.seed + k, 8)) / 18 * 6.2832, b = 0.35 + 0.9 * AuraPainter.rnd(c.seed + k, 9), u = span(ago, 0, 0.35), far = reach * 0.8 * (1 - (1 - u) * (1 - u));
             double[] way = {Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)}, tip = add(at, way, far);
-            if (u < 1) streak(s, tip, add(tip, way, -Math.min(far, 3.2 * (1 - u) + 0.2)), 0.16 * (1 - u) + 0.02, k % 3 == 0 ? c.vivid() : c.pale(), 0.95 * (1 - u * u));
+            if (u < 1 && (!c.mine || far > 4.5)) streak(s, tip, add(tip, way, -Math.min(far, 3.2 * (1 - u) + 0.2)), 0.16 * (1 - u) + 0.02, k % 3 == 0 ? c.vivid() : c.pale(), 0.95 * (1 - u * u));
         }
     }
 }
