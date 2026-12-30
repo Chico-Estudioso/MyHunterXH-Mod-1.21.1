@@ -84,6 +84,8 @@ final class SiteCheck {
         ClientCheck.then(1, () -> {
             found = null;
             lost = false;
+            // Al cambiar la distancia el juego vuelve a repartir el terreno alrededor de la cámara: si sigue en el sitio de antes, aquí no se dibuja nada.
+            mc.setCameraEntity(mc.player);
             ClientCheck.see(mc, 12);
             ClientCheck.server(SiteCheck::goToTown);
         });
