@@ -10,6 +10,7 @@ import com.myhunterxh.client.aura.AuraPainter.Shape;
 import com.myhunterxh.client.pose.CastPoses;
 import com.myhunterxh.client.pose.EnergyRenderer;
 import com.myhunterxh.client.render.NenRenderTypes;
+import com.myhunterxh.client.render.hatsu.HatsuRenderer;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
 import net.minecraft.client.DeltaTracker;
@@ -116,7 +117,7 @@ public final class FirstPersonAura {
         float partial = mc.getTimer().getGameTimeDeltaPartialTick(false);
         AuraBody a = own(mc, partial);
         INenCapability cap = ClientNenData.localPlayer();
-        if (a == null || event.getPlayer() != mc.player) return;
+        if (a == null || event.getPlayer() != mc.player || HatsuRenderer.hidesHands(mc.player)) return;
         boolean right = event.getArm() == HumanoidArm.RIGHT;
         float size = size(mc, a, cap, event.getArm() == mc.player.getMainArm(), partial);
         if (size <= 0) return;

@@ -58,6 +58,8 @@ El mod está en desarrollo activo. El **mapa completo y el estado al día** de t
 - [`docs/DISENO-CIENCIA-QUIMERA.md`](docs/DISENO-CIENCIA-QUIMERA.md) — alquimia + roadmap general.
 - [`docs/DISENO-SHU-APLICACIONES.md`](docs/DISENO-SHU-APLICACIONES.md), [`docs/DISENO-SHU-ORERUTI.md`](docs/DISENO-SHU-ORERUTI.md) — Shu.
 - [`docs/PLAN-3D-GECKOLIB.md`](docs/PLAN-3D-GECKOLIB.md) — modelos y efectos 3D.
+- [`docs/blockbench/RECETA.md`](docs/blockbench/RECETA.md) y [`RECETA-HATSUS.md`](docs/blockbench/RECETA-HATSUS.md) — cómo se hacen los modelos y el aspecto de los Hatsus.
+- [`docs/CAPTURAS-PENDIENTES.md`](docs/CAPTURAS-PENDIENTES.md) — fotos y pruebas dentro del juego, para la nube.
 - [`docs/HATSU_DESIGN.md`](docs/HATSU_DESIGN.md), [`docs/HATSU_MECHANICS.md`](docs/HATSU_MECHANICS.md) — Hatsu.
 
 ## Dependencias

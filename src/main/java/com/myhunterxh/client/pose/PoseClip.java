@@ -124,7 +124,7 @@ public final class PoseClip {
     }
 
     /** Las curvas de GeckoLib. Una desconocida se trata como línea recta. */
-    static float ease(String name, float t) {
+    public static float ease(String name, float t) {
         return switch (name) {
             case "step" -> t >= 1.0F ? 1.0F : 0.0F;
             case "easeInSine" -> 1.0F - (float) Math.cos(t * Math.PI / 2);

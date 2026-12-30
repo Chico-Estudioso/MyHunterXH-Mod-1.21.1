@@ -6,14 +6,18 @@ Bloque 19 del [plan](PLAN-NUEVA-ERA.md), códigos **Y1–Y4**. Pedido por el aut
 |---|---|
 | Los ataques, el poder, el remate y el movimiento de las nueve parejas | 🔀 Hechos (#317). Lo medido, en [`BALANCE.md`](../BALANCE.md) §25 |
 | La barra, la ficha, las siluetas y los efectos de pantalla | 🔀 Hechos (#317) |
-| El cuerpo: la bestia suelta y las piezas de fusión | ⛔ Blockbench |
-| Elegir la pareja al renacer, sus tres ajustes y cómo sube la armonía | ⬜ Con la primera bestia |
+| El cuerpo: la bestia suelta y las piezas de fusión | 🔨 El **Pegaso**, hecho y dentro del juego (#333), a falta del visto bueno del autor. Las otras ocho, después |
+| Elegir la pareja al renacer, sus tres ajustes y cómo sube la armonía | ⬜ Con la primera bestia aprobada |
 
 Para probarlo ya: `/hxh fusion <pareja> [armonía]` y la **J**. Agachándote y pulsando la J se abre su ficha. `/hxh fusion fuera` lo quita.
 
 ![La ficha del Dragón y ataques de tres parejas](img/fusion.jpg)
 
-*Fotos del juego, sacadas por la CI. Las bestias aún no tienen cuerpo: se ve su silueta.*
+*Fotos del juego, sacadas por la CI. Las que aún no tienen cuerpo se ven en silueta.*
+
+![El Pegaso en el juego: suelto, atacando, fundiéndose y en la ráfaga](img/pegaso-juego.jpg)
+
+*Fotos del juego. Los puños y las botas se rehicieron después: cómo son ahora, en [el dibujo de Blockbench](img/modelo-pegaso-fusion.png). La bestia suelta, vista por todos los lados, [aquí](img/modelo-pegaso.png).*
 
 ## La idea
 
@@ -180,6 +184,18 @@ archivo suyo. Se quitan en la configuración con `fusion_screen_effects`, junto 
 
 La CI lo juega: cada ataque suelto, una fusión entera de cada pareja al lado del mismo minuto sin fundirse, y cincuenta y cuatro peleas que tocan los catorce combates de jefe. Son las líneas
 `PAREJA` y `FUSION`.
+
+## Cómo se ve el cuerpo
+
+- **El color es el de tu aura**, no el de la pareja: así tu bestia es tuya. Si algún día se pinta la textura a color, el juego deja de teñirla.
+- **Fundirse:** la bestia sale por detrás de ti, se levanta, coge impulso y se te mete en la espalda. Tú te doblas con el golpe y te brotan las piezas. Dos segundos.
+- **Las piezas** van por fuera de la túnica y de la armadura, y siguen todo lo que hagas. Peleando se te ven los puños de la bestia, y lo que llevaras en la mano se esconde.
+- **La ráfaga:** sale por delante y pega. Desde tus ojos va a un lado, más lejos y medio transparente, para que veas a quién das.
+- **La bestia suelta** que ya tuvieras fuera sigue a tu lado cuando te fundes. Está así a propósito: cambiarlo toca la pelea y lo decide el autor.
+- **Los demás lo ven** igual que tú, también quien llega después (`FusionLookPacket`).
+- **Con `visuals_3d` apagado,** todo como antes.
+
+Cómo se hacen los modelos, en [la receta](blockbench/RECETA.md).
 
 ## Lo que hace falta de Blockbench
 

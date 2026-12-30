@@ -108,8 +108,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 
 38. **Forma híbrida** (`fusion/`): una pareja es una entrada en `Pair` y su clase en `fusion/kit/`; lo que es de todas, en `Strikes`. Se pega con `Fusion.hurt`, en los mismos puntos que los Hatsus, y lo que dura algo se
     lanza con `run`, `repeat` o `after`: así se recoge solo al separarse. Lo que pare, mueva o desarme a alguien pasa por `Fusion.lasting`, que a un jefe le deja un tercio. **Una fusión da más maneras de pelear, no más daño**: mirar
-    las líneas `PAREJA` y `FUSION` de la CI antes de tocar un número. Un ataque nuevo necesita icono en `textures/gui/fusion/` (salen de `art_templates/fusion_icons/generar.py`), textos y su prueba en `FusionTests`. No se ofrece al renacer
-    hasta que la bestia tenga modelo. Para probar: `/hxh fusion <pareja> [armonía]` y la J.
+    las líneas `PAREJA` y `FUSION` de la CI antes de tocar un número. Un ataque nuevo necesita icono en `textures/gui/fusion/` (salen de `art_templates/fusion_icons/generar.py`), textos y su prueba en `FusionTests`. Una bestia tiene cuerpo cuando está en `entity/BeastForm`; cómo se hace,
+    en `docs/blockbench/RECETA.md`, y lo que haya que ver en el juego, en `docs/CAPTURAS-PENDIENTES.md`. No se ofrece al renacer hasta que el autor apruebe la primera. Para probar: `/hxh fusion <pareja> [armonía]` y la J.
 
 39. **Sonidos**: uno nuevo es una línea en `ModSounds`, su función en `art_templates/sounds/generar.py` (que escribe el `.ogg`), su entrada en `sounds.json` y su subtítulo en los dos idiomas; `SoundTests`
     falla si falta algo. En mono y hechos desde cero: nada de audio de otros. Se tocan con `ModSounds.play`; la voz de un tipo al lanzar, con `CastAnim.voice`.
@@ -168,7 +168,10 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 60. **El aura** (`client/aura/`, `docs/DISENO-AURA.md`): el dibujo es solo de `AuraPainter`, sin clases de Minecraft y sin azar fuera de su semilla: se mira fuera del juego con `art_templates/aura/probar.py` y se enseña antes de cambiarlo. Una técnica nueva es una `Shape` y su rama
     en `AuraBody`. **Nunca se pinta en el hilo que dibuja el juego** (`AuraSheet`) ni se ve a través de una pared. Lo que se sepa de otro llega por `nen/system/AuraLook`, que vale para jugadores y enemigos: lo que tenga que estar escondido no se manda (el tipo de un enemigo, que es su color,
     solo va a quien lo ha mirado con Gyo: `AuraLook.knows`). Mirar las líneas `AURA` y las fotos `aura-*` de la CI.
-61. **Iconos de objetos** (`art_templates/items/`): cada objeto lleva su propio dibujo de 32×32, recortado y sin fondo; nunca el de otro. `ComfortTests.everyItemHasItsOwnIcon` lo mira. Uno nuevo sale de `generar.py`, que pone la luz, el borde y el halo iguales
+61. **El aspecto de un Hatsu** (`client/hatsu/`, `docs/blockbench/RECETA-HATSUS.md`): uno por técnica, hereda de `HatsuFx`, sin clases de Minecraft y sin guardar nada. Se copia una plantilla de `art_templates/hatsus/plantillas/`, se monta con `Pieces` y se apunta en
+    `art_templates/hatsus/hatsus.json`. **Se reutilizan las piezas, nunca la silueta.** Lo que se ve mide lo que hace de verdad: antes de dibujar, `ficha.py <id>`. Se enseña antes de meterlo (`dibujar.py lamina`), y al tocar una pieza común, `dibujar.py iguales`.
+    En el juego lo dibuja `client/render/hatsu/`: la carga llega con la postura y el golpe, con `HatsuLook.hit`. Quien esté en `Looks` está en `HatsuLook.READY`, o la CI falla. Mirar las líneas `ROCA` y las fotos `hatsu-*`.
+62. **Iconos de objetos** (`art_templates/items/`): cada objeto lleva su propio dibujo de 32×32, recortado y sin fondo; nunca el de otro. `ComfortTests.everyItemHasItsOwnIcon` lo mira. Uno nuevo sale de `generar.py`, que pone la luz, el borde y el halo iguales
     en todos, y se enseña junto a los demás antes de darlo por bueno. El marco de una carta sale de su clase: `card_frame_<clase>`, o `boss_card_frame`. Mirar la foto `gui-objetos` de la CI. Los que abren una interfaz tendrán modelo de Blockbench: `docs/blockbench/OBJETOS-EN-LA-MANO.md`.
 
 ## Estado del proyecto (traspaso de sesión)

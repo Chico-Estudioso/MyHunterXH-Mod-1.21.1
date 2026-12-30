@@ -64,7 +64,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **Una Bola de Nen cargada tumba de un golpe a otra persona de tu nivel** | ¿Lo dejo así o hago que entre personas pegue menos? |
 | **Otra túnica, otro dibujo** | Guardada para siempre, el dibujo ya no cambia. ¿Fabricar una segunda túnica deja empezar uno nuevo? Yo diría que sí: cuesta lo suyo y nadie se queda con un error para siempre. Ahora mismo, no |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
-| **Blockbench** | Acceso o modelos: bestias, Calamidades, Corazón Carmesí, el Primero, las formas y [los objetos que abren una interfaz](blockbench/OBJETOS-EN-LA-MANO.md) |
+| **El Pegaso** | Verlo y decir si vale. Con él se fija el nivel de los demás modelos: hasta entonces no se empieza otro |
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
 

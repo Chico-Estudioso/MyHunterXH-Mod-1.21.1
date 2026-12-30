@@ -1,0 +1,26 @@
+package com.myhunterxh.entity;
+
+import com.myhunterxh.fusion.Pair;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Map;
+
+/**
+ * Cómo se mueve cada bestia de Nen que ya tiene cuerpo propio. Los pasos salen de su animación en {@code art_templates/modelos}: con ellos la
+ * pezuña no patina, vaya a la velocidad que vaya.
+ *
+ * @param walk bloques que avanza por tick al paso, a velocidad normal de la animación
+ * @param run  y al galope
+ */
+public record BeastForm(double walk, double run) {
+
+    private static final Map<Pair, BeastForm> ALL = Map.of(
+            Pair.PEGASO, new BeastForm(0.0554, 0.316));
+
+    /** La de esa pareja, o null si todavía no tiene modelo. */
+    @Nullable
+    public static BeastForm of(@Nullable Pair pair) { return pair == null ? null : ALL.get(pair); }
+
+    /** A partir de qué velocidad deja de andar y corre. */
+    boolean isRun(double pace, boolean was) { return pace > walk + (run - walk) * (was ? 0.2 : 0.35); }
+}

@@ -4,13 +4,15 @@ Pedido por el autor el 2026-12-30: los objetos que **abren una interfaz** al usa
 talismán que te equipas, no entran.
 
 **Se hacen en Blockbench.** GeckoLib solo los mueve y los pinta dentro del juego; la forma hay que modelarla igual, y a mano, escribiendo cajas en un
-archivo, salen bastante peor. Estado: ⛔ espera modelos (E7 en [`SEGUIMIENTO.md`](../SEGUIMIENTO.md)).
+archivo, salen bastante peor. Estado: ⬜ sin empezar (E7 en [`SEGUIMIENTO.md`](../SEGUIMIENTO.md)).
 
-El dibujo de cada uno, rehecho en la 0.109.0, sirve de referencia para la forma y los colores:
+El dibujo de cada uno, rehecho en la 0.110.0, sirve de referencia para la forma y los colores:
 
 ![Iconos antiguos del mod, antes y después de rehacerlos](../img/iconos-antes-y-ahora.png)
 
 *Dibujos del mod, ampliados. No es una foto del juego.*
+
+Cómo se trabaja y dónde va cada archivo: [`RECETA.md`](RECETA.md).
 
 ## Cuáles son
 
@@ -38,7 +40,7 @@ Las mesas, el tablón, la Prensa y el estandarte también abren pantallas, pero 
 
 | Cosa | Regla |
 |---|---|
-| Archivos | El `.bbmodel` y lo que se exporta de él, con el **id** de la tabla por nombre |
+| Archivos | El `.bbmodel`, en `art/blockbench/`, y lo que se exporta de él, con el **id** de la tabla por nombre |
 | Quieto | En Blockbench, *Java Block/Item*: un `.json` y su `.png`. No necesita GeckoLib |
 | Con movimiento | *GeckoLib Animated Model*, tipo *Item*: `<id>.geo.json`, `<id>.animation.json` y el `.png`. Animación mínima: `idle` |
 | Colocación | Pestaña **Display**: las dos manos en primera y en tercera persona, en el suelo y en un marco |

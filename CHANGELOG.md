@@ -13,9 +13,10 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 ## [Próximo] — En preparación
 
-Las bestias, las personas y las Calamidades del Continente, y los cuerpos de la forma híbrida, en cuanto haya Blockbench. La forma híbrida se elegirá al renacer **en vez de** una habilidad nata.
+Un aspecto propio para cada Hatsu, por lotes: del primero ya está la Roca. Después, las otras ocho bestias, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
+habilidad nata, cuando el autor apruebe la primera bestia.
 
-## [0.109.0] — 2026-12-30 — Los iconos de los primeros meses
+## [0.110.0] — 2026-12-30 — Los iconos de los primeros meses
 
 **Los 48 iconos más antiguos del mod, dibujados de nuevo al nivel de los últimos.**
 
@@ -26,7 +27,7 @@ Las bestias, las personas y las Calamidades del Continente, y los cuerpos de la 
 - **Las siete reliquias** estrenan dibujo. Antes usaban el de otros objetos: la de Hisoka era un dado.
 - También la Tarjeta, la Copa, el Perfil, el Libro de Cartas, los cristales de Nen, los talismanes, los viales, la pistola y cuatro efectos.
 
-## [0.108.0] — 2026-12-30 — La túnica, cuando tú digas
+## [0.109.0] — 2026-12-30 — La túnica, cuando tú digas
 
 **La túnica ya no se te pone nada más usarla. Píntala con calma, en las veces que quieras, y guárdala para siempre cuando te guste.**
 
@@ -39,6 +40,19 @@ Las bestias, las personas y las Calamidades del Continente, y los cuerpos de la 
 - **La capa de Minecraft** va pegada a la espalda también cuando te inclinas, peleas o cargas un Hatsu.
 - La gente de tu clan se mueve igual con la suya.
 - En el taller, la última fila de pegatinas ya no tapa el texto.
+
+## [0.108.0] — 2026-12-30 — La Roca del Jajanken
+
+**El primer Hatsu con aspecto propio. Los otros 67 irán llegando por lotes.**
+
+- **Al cargarla**, toda el aura del cuerpo se va al puño y las losas de piedra llegan de una en una. Crece a tirones: a un tercio, a dos tercios y al llenarse.
+- **Al soltarla** sale disparada, se aplasta contra quien la recibe, se para un instante y revienta con el suelo. Los trozos caen, botan y vuelven a ser aura.
+- **Si no hay nadie delante**, sale, se para y se cae a trozos.
+- **En primera persona** la llevas en tu propio brazo.
+- Suena a piedra, y si estás cerca del golpe tiembla un poco la cámara.
+- Escondida con In, quien no puede verla no la ve.
+- Con `visuals_3d` apagado, las chispas de antes.
+- No cambian el daño, el coste, la recarga ni el alcance. El cráter es el mismo y se abre cuando la Roca revienta, un cuarto de segundo después.
 
 ## [0.107.0] — 2026-12-30 — El aura de llamas
 
@@ -53,6 +67,17 @@ Las bestias, las personas y las Calamidades del Continente, y los cuerpos de la 
 - **La de un enemigo sale blanca** hasta que lo miras con Gyo. Entonces coge el color de su tipo y ya no lo pierde.
 - **Tres ajustes** en `visuals_3d`: quitarla, dejarla ligera (`aura_detail`) y el contorno brillante de antes (`aura_outline`), que ahora viene apagado.
 - No cambia ningún número de daño, defensa ni coste.
+
+## [0.106.0] — 2026-12-30 — El Pegaso tiene cuerpo
+
+**La primera de las nueve bestias de Nen, hecha en Blockbench. Falta el visto bueno del autor.**
+
+- **El Pegaso suelto** tiene su modelo: anda, galopa, se levanta de manos antes de pegar y te saluda al salir.
+- **Al fundirte** sale por detrás de ti, coge impulso y se te mete en la espalda. Te brotan las alas, la crin, los cascos en los puños y las botas.
+- **La ráfaga** la da la bestia por delante de ti. Desde tus ojos se aparta a un lado y se transparenta, para que veas a quién das.
+- **Es del color de tu aura**, y los demás jugadores lo ven igual que tú.
+- Con `visuals_3d` apagado, todo como antes. No cambia ningún número de daño, vida ni recarga.
+- Se prueba con `/hxh fusion pegaso 100` y la J. Todavía no se ofrece al renacer.
 
 ## [0.105.0] — 2026-12-27 — La Caldera
 

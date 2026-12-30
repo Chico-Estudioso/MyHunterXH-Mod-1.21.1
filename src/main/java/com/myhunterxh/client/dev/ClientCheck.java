@@ -9,6 +9,7 @@ import com.myhunterxh.caldera.Press;
 import com.myhunterxh.client.GroundWait;
 import com.myhunterxh.client.NenCombatBar;
 import com.myhunterxh.client.clash.ClientClash;
+import com.myhunterxh.client.fusion.BeastBodies;
 import com.myhunterxh.client.hud.TitleFit;
 import com.myhunterxh.client.happening.ClientHappening;
 import com.myhunterxh.client.party.ClientParty;
@@ -39,6 +40,8 @@ import com.myhunterxh.common.config.AuraDetail;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.config.Pace;
 import com.myhunterxh.company.Building;
+import com.myhunterxh.entity.BeastForm;
+import com.myhunterxh.entity.NenBeastEntity;
 import com.myhunterxh.gametest.ClosingWatch;
 import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.happening.Happenings;
@@ -134,6 +137,7 @@ import com.myhunterxh.client.screen.BankScreen;
 import com.myhunterxh.card.CardDef;
 import com.myhunterxh.card.CardUse;
 import com.myhunterxh.card.Cards;
+import com.myhunterxh.client.render.hatsu.HatsuRenderer;
 import com.myhunterxh.client.screen.CardBookScreen;
 import com.myhunterxh.client.screen.CharacterCreationScreen;
 import com.myhunterxh.client.screen.ExamQuizScreen;
@@ -287,6 +291,7 @@ import net.minecraft.world.level.levelgen.WorldDimensions;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.phys.Vec3;
@@ -304,6 +309,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -319,7 +325,7 @@ import net.minecraft.world.entity.monster.Vindicator;
  * ({@code CLIENTE_JPG}) y «CLIENTE OK» si nada ha fallado. En una partida normal no hace nada.
  *
  * <p>El recorrido va en cinco partes, y la CI las hace a la vez: {@code pantallas}, {@code mundo}, {@code edificios}, {@code guaridas} y
- * {@code cierre}. Con {@code todo} van seguidas. Cada una tiene que valer por sí sola, sin contar con lo que haya hecho otra. Las que se conectan a un servidor
+ * {@code cierre}. Con {@code todo} van seguidas. {@code bestias} es un trozo de {@code guaridas}, para mirar un modelo nuevo sin esperar a lo demás. Cada una tiene que valer por sí sola, sin contar con lo que haya hecho otra. Las que se conectan a un servidor
  * están en {@link ConnectedCheck}.
  */
 @EventBusSubscriber(modid = MyHunterXH.MOD_ID, value = Dist.CLIENT)
@@ -373,6 +379,7 @@ public final class ClientCheck {
         }
         if (!planned) {
             planned = true;
+            mc.options.pauseOnLostFocus = false; // en un ordenador de verdad, quien lo usa se va a otra ventana
             plan(mc);
         }
         if (step >= STEPS.size()) return;
@@ -447,8 +454,10 @@ public final class ClientCheck {
             continent(mc);
             nameless(mc);
         }
+        if (does("guaridas") || does("bestias")) for (Pair pair : Pair.values()) if (BeastForm.of(pair) != null) beast(mc, pair);
         if (does("guaridas")) {
             auras(mc);
+            rock(mc);
             fusion(mc);
             elements(mc);
             group(mc);
@@ -614,6 +623,7 @@ public final class ClientCheck {
         then(70, () -> { // con el Gyo ya apagado: lo que se ha visto no se olvida
             photo(mc, "aura-enemigos-gyo");
             for (AbstractNenNpc foe : mc.level.getEntitiesOfClass(AbstractNenNpc.class, mc.player.getBoundingBox().inflate(16))) {
+                if (!foe.isNoAi()) continue; // solo los que ha puesto la foto: uno que pase por ahí a su espalda no está mirado
                 if (NenCapabilityProvider.get(foe).getNenType() == NenType.UNKNOWN) error("Mirado con Gyo, sigue blanco: " + foe.getName().getString());
             }
         });
@@ -636,6 +646,142 @@ public final class ClientCheck {
             MyHunterXH.LOGGER.info("AURA apagada: {} imágenes por segundo", mc.getFps());
             cfg.enable3dAura.set(true);
             server(ClientCheck::clear);
+        });
+        then(10, () -> { });
+    }
+
+    // ── Hatsus con aspecto propio ─────────────────────────────────────────────
+
+    /** Empieza a cargar {@code id}, por donde lo haría el juego: se le pide al servidor. */
+    private static void load(String id) {
+        server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            cap.setHatsuCooldown(id, 0);
+            cap.setCurrentAura(cap.getMaxAura());
+            cap.setCollapseLockout(0);
+            NenCapabilityProvider.sync(p);
+        });
+        PacketDistributor.sendToServer(new StartChargePacket(id));
+    }
+
+    /** Lo suelta, y lo deja quieto a los {@code at} segundos para la foto. */
+    private static void loose(String id, double at) {
+        HatsuRenderer.still(at);
+        PacketDistributor.sendToServer(new ChargedHatsuPacket(id, 40));
+    }
+
+    /** Mira de {@code eye} a {@code look}, contados desde {@code home}. */
+    private static void watch(Minecraft mc, Vec3 home, double[] eye, double[] look) {
+        outside(mc, 0, 1, 1);
+        Vec3 at = home.add(eye[0], eye[1] - camera.getEyeHeight(), eye[2]), to = home.add(look[0], look[1], look[2]).subtract(home.add(eye[0], eye[1], eye[2]));
+        float yaw = (float) Math.toDegrees(Math.atan2(-to.x, to.z));
+        camera.absMoveTo(at.x, at.y, at.z, yaw, (float) -Math.toDegrees(Math.atan2(to.y, Math.hypot(to.x, to.z))));
+        camera.yHeadRot = camera.yHeadRotO = camera.yBodyRot = camera.yBodyRotO = yaw;
+    }
+
+    private static final int ROCK_ROOM = 13;
+
+    /** La Roca del Jajanken: cargada y lanzada de verdad, con y sin romper el suelo, por sus ojos, de noche, al aire y con lo 3D apagado. */
+    private static void rock(Minecraft mc) {
+        String id = "jajanken_rock";
+        NenConfig cfg = NenConfig.COMMON;
+        Map<BlockPos, BlockState> kept = new HashMap<>();
+        Vec3[] home = new Vec3[1];
+        NenType[] type = new NenType[1];
+        boolean[] breaks = {cfg.impactBlockDamage.get()};
+        Runnable near = () -> watch(mc, home[0], new double[] {-3.4, 1.9, 1.5}, new double[] {0, 1.15, -0.1}), side = () -> watch(mc, home[0], new double[] {-6.6, 3.0, 0.6}, new double[] {0, 0.8, 3.0});
+        Runnable foe = () -> server(p -> {
+            clear(p);
+            Mob e = lit(p, ModWorldNpcs.CAZADOR_RENEGADO.get(), 0, 4.4, NenTechnique.ZETSU);
+            e.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
+            e.setHealth(1000);
+        });
+        // El suelo como estaba, y cada uno en su sitio.
+        Runnable mend = () -> server(p -> {
+            kept.forEach((pos, state) -> { if (p.serverLevel().getBlockState(pos) != state) p.serverLevel().setBlock(pos, state, 2); });
+            p.serverLevel().getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(40)).forEach(Entity::discard);
+            p.connection.teleport(home[0].x, home[0].y, home[0].z, 0, 0);
+        });
+        then(10, () -> {
+            home[0] = mc.player.position();
+            cfg.impactBlockDamage.set(false);
+            HatsuRenderer.cost();
+            server(p -> {
+                BlockPos.betweenClosedStream(p.blockPosition().offset(-ROCK_ROOM, -3, -ROCK_ROOM), p.blockPosition().offset(ROCK_ROOM, 3, ROCK_ROOM + 5)).forEach(b -> kept.put(b.immutable(), p.serverLevel().getBlockState(b)));
+                INenCapability cap = NenCapabilityProvider.get(p);
+                type[0] = cap.getNenType();
+                cap.setNenType(NenType.ENHANCER);
+                NenCapabilityProvider.sync(p);
+            });
+            stance(NenTechnique.REN, 1);
+            near.run();
+            foe.run();
+        });
+        then(30, () -> load(id));
+        then(10, () -> { photo(mc, "hatsu-roca-carga-1"); if (!HatsuRenderer.isShowing(mc.player)) error("La Roca no se dibuja al cargarla"); });
+        then(16, () -> photo(mc, "hatsu-roca-carga-2"));
+        then(28, () -> { photo(mc, "hatsu-roca-llena"); side.run(); });
+        then(3, () -> { photo(mc, "hatsu-roca-llena-lado"); loose(id, 0.11); });
+        then(12, () -> {
+            photo(mc, "hatsu-roca-vuela");
+            if (!HatsuRenderer.isShowing(mc.player)) error("La Roca no se dibuja al soltarla");
+            HatsuRenderer.still(0.2);
+        });
+        then(4, () -> { photo(mc, "hatsu-roca-golpe"); HatsuRenderer.still(Double.NaN); });
+        then(50, () -> {
+            if (HatsuRenderer.count() > 0) error("La Roca no se quita al acabar");
+            MyHunterXH.LOGGER.info("ROCA {}", HatsuRenderer.cost());
+            cfg.impactBlockDamage.set(true);
+            load(id);
+        });
+        then(50, () -> loose(id, 0.33));
+        // El suelo ya se ha abierto: quien lo recibe está puesto a mano, así que se le baja a mano.
+        then(14, () -> server(p -> p.serverLevel().getEntitiesOfClass(AbstractNenNpc.class, p.getBoundingBox().inflate(12)).forEach(e -> e.setPos(e.getX(), e.getY() - 1, e.getZ()))));
+        then(6, () -> { photo(mc, "hatsu-roca-revienta"); HatsuRenderer.still(0.55); });
+        then(4, () -> { photo(mc, "hatsu-roca-trozos"); HatsuRenderer.still(1.05); });
+        then(4, () -> { photo(mc, "hatsu-roca-se-va"); HatsuRenderer.still(Double.NaN); });
+        then(40, () -> {
+            photo(mc, "hatsu-roca-final");
+            if (mc.level.getBlockState(BlockPos.containing(home[0].add(0, -0.5, 4.4))).isSolid()) error("La Roca no ha abierto el suelo");
+            mend.run();
+        });
+        // Por sus ojos.
+        then(10, () -> { inside(mc); foe.run(); mc.player.setYRot(0); mc.player.setXRot(0); });
+        then(10, () -> load(id));
+        then(16, () -> photo(mc, "hatsu-roca-ojos-media"));
+        then(34, () -> { photo(mc, "hatsu-roca-ojos-llena"); loose(id, 0.10); });
+        then(12, () -> { photo(mc, "hatsu-roca-ojos-vuela"); HatsuRenderer.still(0.2); });
+        then(4, () -> { photo(mc, "hatsu-roca-ojos-golpe"); HatsuRenderer.still(0.36); });
+        then(4, () -> { photo(mc, "hatsu-roca-ojos-revienta"); HatsuRenderer.still(Double.NaN); });
+        then(40, () -> { photo(mc, "hatsu-roca-ojos-final"); mend.run(); });
+        // De noche: lo suyo da luz, la piedra no.
+        then(10, () -> { server(p -> p.serverLevel().setDayTime(18_000)); near.run(); foe.run(); load(id); });
+        then(50, () -> { photo(mc, "hatsu-roca-noche"); side.run(); loose(id, 0.33); });
+        then(20, () -> { photo(mc, "hatsu-roca-noche-revienta"); HatsuRenderer.still(Double.NaN); });
+        then(40, () -> { server(p -> p.serverLevel().setDayTime(4_000)); mend.run(); });
+        // Sin nadie delante, y dejada a medias.
+        then(10, () -> { server(ClientCheck::clear); load(id); });
+        then(50, () -> loose(id, 0.24));
+        then(12, () -> { photo(mc, "hatsu-roca-aire"); HatsuRenderer.still(0.6); });
+        then(4, () -> { photo(mc, "hatsu-roca-aire-trozos"); HatsuRenderer.still(Double.NaN); });
+        then(50, () -> { near.run(); load(id); });
+        then(30, () -> PacketDistributor.sendToServer(new StopCastPacket()));
+        then(16, () -> { if (HatsuRenderer.count() > 0) error("La Roca se queda puesta al dejarla a medias"); });
+        // Lo de antes, para quien tenga lo 3D apagado.
+        then(1, () -> { cfg.enable3dModels.set(false); foe.run(); load(id); });
+        then(40, () -> { side.run(); HatsuRenderer.still(Double.NaN); PacketDistributor.sendToServer(new ChargedHatsuPacket(id, 40)); });
+        then(5, () -> photo(mc, "hatsu-roca-sin-3d"));
+        then(40, () -> {
+            cfg.enable3dModels.set(true);
+            cfg.impactBlockDamage.set(breaks[0]);
+            MyHunterXH.LOGGER.info("ROCA {}", HatsuRenderer.cost());
+            mend.run();
+            server(p -> {
+                clear(p);
+                NenCapabilityProvider.get(p).setNenType(type[0]);
+                NenCapabilityProvider.sync(p);
+            });
+            outside(mc, 0.7, 1.9, 4.8);
         });
         then(10, () -> { });
     }
@@ -2222,6 +2368,106 @@ public final class ClientCheck {
         then(20, () -> { });
     }
 
+    /** Cada bestia que ya tiene cuerpo: suelta, metiéndose en ti, las piezas con ropa y sin ella, volando, la ráfaga y tus dos brazos. */
+    private static void beast(Minecraft mc, Pair pair) {
+        String name = "bestia-" + pair.id + "-";
+        then(1, () -> {
+            if (!BeastBodies.has(pair) || !BeastBodies.has(pair.id + "_fusion")) error("No se carga el modelo de " + pair.id);
+            server(p -> {
+                p.server.setDifficulty(Difficulty.NORMAL, true);
+                pair(p, pair, 100);
+                loose(p, 2.4, 0.4, 20).setNoAi(true);
+            });
+            outside(mc, 1.3, 1.9, 4.6);
+        });
+        then(11, () -> photo(mc, name + "aparece"));
+        then(8, () -> photo(mc, name + "se-abre"));
+        then(34, () -> photo(mc, name + "quieta"));
+        then(1, () -> {
+            server(p -> {
+                loose(p).forEach(NenBeastEntity::discard);
+                var foe = EntityType.HUSK.create(p.serverLevel());
+                foe.moveTo(p.getX() + 1.6, p.getY(), p.getZ() + 1.5, 90, 0);
+                foe.setNoAi(true);
+                foe.setPersistenceRequired();
+                foe.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000);
+                foe.setHealth(1000);
+                p.serverLevel().addFreshEntity(foe);
+                loose(p, -7, 1.5, -90).setTarget(foe);
+            });
+            look(mc, new Vec3(-1.5, 1.8, 8.5), new Vec3(-1.5, 1.0, 1.5));
+        });
+        then(14, () -> photo(mc, name + "corre"));
+        for (int i = 1; i <= 8; i++) {
+            int n = i;
+            then(4, () -> photo(mc, name + "ataca-" + n));
+        }
+        then(1, () -> {
+            server(p -> {
+                loose(p).forEach(NenBeastEntity::discard);
+                p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Husk.class, p.getBoundingBox().inflate(40)).forEach(e -> e.discard());
+                p.server.setDifficulty(Difficulty.PEACEFUL, true);
+            });
+            outside(mc, 3.4, 1.9, 1.4);
+        });
+        then(4, () -> PacketDistributor.sendToServer(new InnateUsePacket()));
+        for (int t : new int[] {8, 6, 5, 4, 4, 6}) then(t, () -> photo(mc, name + "fundirse-" + (ClientFusion.fusedFor() + 100)));
+        then(20, () -> { if (!ClientFusion.isFused()) error("No se funde con " + pair.id); });
+        then(1, () -> outside(mc, 0.8, 1.6, 3.0));
+        then(4, () -> photo(mc, name + "delante"));
+        then(1, () -> outside(mc, -1.6, 1.8, -2.8));
+        then(4, () -> photo(mc, name + "detras"));
+        then(1, () -> {
+            server(p -> {
+                p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.DIAMOND_HELMET));
+                p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE));
+                p.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.DIAMOND_LEGGINGS));
+                p.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.DIAMOND_BOOTS));
+            });
+            outside(mc, 1.8, 1.7, 2.6);
+        });
+        then(10, () -> photo(mc, name + "armadura"));
+        then(1, () -> server(p -> {
+            for (EquipmentSlot s : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) p.setItemSlot(s, ItemStack.EMPTY);
+            RobeState robe = NenCapabilityProvider.get(p).robe();
+            dress(robe, painted(RobeCut.HAIR));
+            robe.wear(true);
+        }));
+        then(10, () -> photo(mc, name + "tunica"));
+        then(1, () -> server(p -> {
+            NenCapabilityProvider.get(p).robe().wear(false);
+            p.teleportTo(p.getX(), p.getY() + 14, p.getZ());
+        }));
+        then(9, () -> { outside(mc, 2.2, 1.2, 3.4); photo(mc, name + "aire-1"); });
+        then(5, () -> { outside(mc, 2.2, 1.2, 3.4); photo(mc, name + "aire-2"); });
+        then(40, () -> { outside(mc, 4.2, 1.6, 2.2); PacketDistributor.sendToServer(new FusionActionPacket(Fusions.RUSH, true)); });
+        for (int t : new int[] {5, 5, 5, 3, 6, 14}) then(t, () -> photo(mc, name + "rafaga-" + (ClientFusion.fusedFor() + 1000)));
+        then(8, () -> photo(mc, name + "vuelve"));
+        then(1, () -> inside(mc));
+        then(6, () -> photo(mc, name + "manos"));
+        then(1, () -> PacketDistributor.sendToServer(new FusionActionPacket(Fusions.STRIKE, true)));
+        then(3, () -> photo(mc, name + "manos-golpe-1"));
+        then(8, () -> PacketDistributor.sendToServer(new FusionActionPacket(Fusions.STRIKE, true)));
+        then(3, () -> photo(mc, name + "manos-golpe-2"));
+        then(110, () -> PacketDistributor.sendToServer(new FusionActionPacket(Fusions.RUSH, true)));
+        for (int t : new int[] {7, 8, 6}) then(t, () -> photo(mc, name + "ojos-rafaga-" + (ClientFusion.fusedFor() + 1000)));
+        then(30, () -> server(p -> pair(p, null, 0)));
+        then(10, () -> { if (ClientFusion.isFused()) error("No se separa de " + pair.id); });
+    }
+
+    private static NenBeastEntity loose(ServerPlayer p, double dx, double dz, float yaw) {
+        NenBeastEntity beast = ModEntities.NEN_BEAST.get().create(p.serverLevel());
+        beast.moveTo(p.getX() + dx, p.getY(), p.getZ() + dz, yaw, 0);
+        beast.setYHeadRot(yaw);
+        beast.setYBodyRot(yaw);
+        INenCapability cap = NenCapabilityProvider.get(p);
+        beast.initFromOwner(p, cap.getHunterLevel(), cap.getNenType());
+        p.serverLevel().addFreshEntity(beast);
+        return beast;
+    }
+
+    private static List<NenBeastEntity> loose(ServerPlayer p) { return p.serverLevel().getEntitiesOfClass(NenBeastEntity.class, p.getBoundingBox().inflate(40)); }
+
     /** Las siete combinaciones: uno que lleva el elemento, otro al lado, y lo que se ve al llegarle el segundo. */
     private static void elements(Minecraft mc) {
         for (Reaction r : Reaction.values()) {
@@ -2753,7 +2999,7 @@ public final class ClientCheck {
     }
 
     private static void pose(Minecraft mc, Phase phase, CastFocus focus, NenType type, int ticks) {
-        CastPoses.receive(new CastPosePacket(mc.player.getId(), phase, focus, type, type.getColor(), ticks));
+        CastPoses.receive(new CastPosePacket(mc.player.getId(), phase, focus, type, type.getColor(), ticks, ""));
     }
 
     private static void inside(Minecraft mc) {

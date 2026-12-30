@@ -1,0 +1,157 @@
+# Receta: de una idea a un modelo dentro del juego
+
+Lo aprendido con el Pegaso, para que los demás salgan antes y con la misma calidad. Las posturas del jugador al cargar una técnica van aparte, en [`LEEME.md`](LEEME.md).
+Los Hatsus tienen su propia receta: [`RECETA-HATSUS.md`](RECETA-HATSUS.md).
+
+![Las cuatro plantillas, dibujadas en Blockbench](../img/modelo-plantillas.png)
+
+*Dibujo de Blockbench: las cuatro plantillas, andando y pegando (la última, vencida).*
+
+## Los pasos
+
+Los scripts están en `art_templates/modelos/`. Se llaman desde esa carpeta.
+
+| | Paso | Cómo |
+|---|---|---|
+| 1 | **Carácter en una frase.** Quién es, cómo respira, cómo avisa y con qué pega. Si dos bestias comparten frase, falta trabajo | A mano |
+| 2 | **Copiar la plantilla** que más se parezca y cambiarle las medidas | `plantillas/<cuál>.js` → `<id>.js` |
+| 3 | **La silueta en negro.** Con cubos lisos, sin pintar. Si no se sabe qué es, no se sigue | Pasos 6 y 8, y mirar la fila negra |
+| 4 | **Vestirla**: cambiar lo liso por lo suyo, por delante, por el lado, desde arriba | `<id>.js` |
+| 5 | **Lo suyo al moverse**: se cambian los números del paso y se escribe **su propio** `attack`, `cast` y `rush` | Encima de la base |
+| 6 | **Preparar** la geometría, las UV y la textura | `python hacer.py <id>` |
+| 7 | **Construir y exportar** en Blockbench | `Taller.load('<id>'); Taller.save('<id>')` |
+| 8 | **Fotos**, en otra llamada | `Taller.sheet('<id>')` |
+| 9 | **Comprobar y juntar la lámina** | `python hacer.py <id> lamina` |
+| 10 | **Mirar la lámina** entera, también la mitad de cada animación. Volver al 4 las veces que haga falta | `docs/img/modelo-<id>.png` |
+| 11 | **Las piezas de fusión**, igual, como `<id>_fusion` | Partir de `pegaso_fusion.js` |
+| 12 | **Al juego**: una línea en `entity/BeastForm` con su velocidad al paso y corriendo | Ver [Al juego](#al-juego) |
+| 13 | **Apuntar lo que hay que mirar** en [`CAPTURAS-PENDIENTES.md`](../CAPTURAS-PENDIENTES.md). El juego no se abre en el ordenador del autor: las fotos se hacen en la nube | Copiar las tablas del Pegaso |
+
+Para tener `Taller` en Blockbench hay que ejecutar una vez la línea que hay al principio de `blockbench.js`. Si se cambia ese archivo, se ejecuta otra vez.
+Un modelo nuevo se apunta en `tipos.json` (qué animaciones le tocan) y en `laminas.json` (qué se fotografía).
+
+## Las plantillas
+
+| Plantilla | Para quién | Qué trae |
+|---|---|---|
+| `cuadrupedo_alas` | Grifo y dragón | Esqueleto, alas de plumas y ocho animaciones |
+| `cuadrupedo` | Cerbero, lobo hueco, tigre blanco | Lo mismo sin alas: más bajo, más largo y con zarpas |
+| `cuerpo_tramos` | Kukulkán, hidra, kraken | Cuello en S, cola que se arrastra, tentáculos y siete animaciones. Admite varios cuellos |
+| `humanoide` | Personajes y jefes | Los siete huesos de `nen_npc`, sus veintitrés animaciones y, además, `phase2` y `death` |
+
+El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de cuatro archivos que se usan también sueltos:
+
+| Archivo | Qué hace |
+|---|---|
+| `cuerpo4.js` | Esqueleto de cuatro patas **por medidas**: alto de patas, largo, ancho, grueso, cuello, cabeza, cola y pies (casco, zarpa o garra) |
+| `cuatro_patas.js` | Cómo se mueve: `walk`, `run`, `idle` y los golpes. Se le pasa solo lo que cambia |
+| `tramos.js` y `por_tramos.js` | Una fila de huesos que se dobla, la ola que la recorre, el latigazo, y sus siete animaciones |
+| `humano.js` | El cuerpo de persona. Las animaciones las lee de `nen_npc.animation.json`: si allí se cambia una, aquí también |
+
+**Se reutilizan el esqueleto y la base del movimiento. Nunca la silueta ni el golpe.** El Pegaso sale de `cuatro_patas.js` sin cambiarle nada: si se toca ese archivo, su `.json` tiene que
+seguir saliendo igual.
+
+## Medidas
+
+16 píxeles son un bloque. Delante es −z, arriba +y, y la derecha del personaje, +x. Se hace el lado derecho y `m.mirror()` copia el otro.
+
+| Pegaso | Píxeles | | Regla para las demás |
+|---|---|---|---|
+| Alto del lomo | 24 | 1,5 bloques | Más bajo que la cabeza de quien va a su lado, para que se le vea |
+| Alto de la cabeza (con orejas) | 36 (39) | 2,3 bloques | Lo más alto y claro de la silueta |
+| Hombro / rodilla / pezuña, delante | 18 / 8,6 / 2,8 | | La rodilla, un poco por debajo de la mitad |
+| Cadera / babilla / corvejón / pezuña, detrás | 19,5 / 12,4 / 7,2 / 2,8 | | El corvejón dobla **al revés** que la rodilla: sin él parece una mesa |
+| Tronco | 9 de ancho, 10 de alto, 23 de largo | | En tres trozos (pecho, tronco, grupa) para que el lomo se doble |
+| Cuello | 6 de ancho, inclinado 34° y luego 17° | | En dos trozos. Se modela recto y se inclina el hueso |
+| Ala abierta | 34 por lado | 2,1 bloques | Brazo, antebrazo, mano y cinco plumas sueltas |
+| Cola | 5 tramos | | De fina a gorda y otra vez a fina |
+
+- **Cubos:** el Pegaso tiene 114 y las piezas de fusión, 125. Entre 80 y 150 es buen sitio para una bestia; las Calamidades, algo más.
+- **Lo fino** (plumas, mechones) son láminas de 1 píxel, con `m.plate`: gastan la cuarta parte de textura.
+- **Medidas enteras** en los cubos; para lo que quede entre medias, `inflate`. Todo lo que gire se mete dentro del vecino medio píxel o más.
+
+### Piezas de fusión
+
+- **Todo por fuera de la armadura.** La armadura ocupa 1 píxel y la túnica 0,85: lo que rodea el cuerpo crece **1,15 o más**.
+- **Dejar ver a la persona:** la cara, el pecho y la parte alta del brazo, al aire. Con todo tapado parece un gólem.
+- **Una sola idea por zona:** cabeza, hombros, espalda, puños, piernas y cola.
+- **Los puños** se ven en primera persona, solos y muy de cerca. Tienen que decir de qué bestia son: el Pegaso, un casco con su corona y su herradura.
+- **Entre las piernas**, una línea oscura (`inner`). Sin ella se ven como un solo bloque.
+
+## Texturas
+
+Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe del color del aura. Cada píxel sabe en qué punto del cubo está, así las luces y los mechones pasan de una cara a otra.
+
+- **Pocos tonos:** diecinueve grises fijos (`RAMP`). El cuerpo, a medio gris; lo que destaca (plumas, crin), claro; cascos y sombras, oscuro.
+- **Luz de arriba**, seguida en todo el cuerpo: que no vuelva a empezar en cada cubo.
+- **Trazos cortos**, no ruido. El ruido por todas partes ensucia; una raya de cada diez basta.
+- **Materiales** que ya hay: `fur`, `face`, `muzzle`, `hoof`, `metal`, `gem`, `hair`, `scales`, `feather`. El dragón pedirá uno de escama y otro de membrana.
+- **Los ojos** se dibujan a mano, en `<id>.detalles.json`. En negativo, además, brillan y van a `_glowmask.png`.
+- **Si se pinta a color**, el juego lo nota y deja de teñirla.
+- **Las UV** las reparte `m.pack([...])` por hojas. Si dos caras se pisan, no deja seguir.
+
+## Tiempos
+
+| Animación | Dura | Cómo se reparte |
+|---|---|---|
+| `idle` | 4 s | Dos respiraciones, una mirada a cada lado y las orejas a destiempo |
+| `walk` | 1 s | Cuatro golpes de pezuña. Cada una, el 62 % del tiempo en el suelo |
+| `run` | 0,56 s | El 30 % en el suelo y un momento en el aire |
+| `attack` | 1 s | **0 a 0,34 aviso**, 0,42 golpe, 0,52 se hunde, y vuelve hasta 1 |
+| `cast` | 1,4 s | Hasta 0,48 se encoge, a 0,62 se abre, aguanta hasta 0,95 |
+| `rush_wind` | 0,5 s | Sale por delante y coge impulso. Es el aviso: **no se acorta** |
+| `rush` | 1,5 s | Un golpe cada 0,15 s. A 1,34 recoge y a 1,42 da el último |
+| `fuse` | 2 s | 0,42 en alto, 0,7 agachada, **1,0 dentro de ti**. Desde ahí siguen las piezas |
+| `phase2` | 1,6 s | Hasta 0,52 se encoge, a 0,62 revienta |
+| `death` | 2,4 s | A 1,15 cae de rodillas y se queda. Nadie con nombre muere |
+
+- **El golpe entra deprisa** (`easeInQuad`, menos de una décima) y **la vuelta es lenta** (`easeInOutSine`).
+- **Nada se para a la vez.** La cola, las orejas y las puntas llegan entre 0,02 y 0,1 s después que el cuerpo.
+- **Los bucles** se hacen con `wave`, que casa consigo mismo. A mano, el último fotograma igual que el primero.
+- **Las patas no se giran a mano:** se dice dónde va la pezuña y `patas.js` saca los giros. Avanza `stride / part` píxeles por vuelta; de ahí sale el número de `BeastForm`.
+- **Las serpientes** avanzan `largo del tramo / lag` píxeles por vuelta.
+
+## Al juego
+
+1. `Taller.save` ya ha dejado los archivos en su sitio, con el nombre de la pareja: `pegaso` y `pegaso_fusion`.
+2. En `entity/BeastForm`, su línea: bloques por tick al paso y corriendo. Se calculan así: `stride / part / length / 16 / 20`. Pegaso: 11 / 0,62 / 1 / 320 = 0,0554.
+3. Nada más. El color, el brillo, las piezas, la ráfaga y las fotos de la CI salen solos.
+4. Con `visuals_3d` apagado vuelve lo de antes: no se quita.
+
+## Fallos que ya han pasado
+
+| Qué se veía | Por qué | Arreglo |
+|---|---|---|
+| La crin parecía un peine | Mechones iguales y a la misma distancia | De largo distinto, inclinados hacia atrás y de dos en dos trozos |
+| La cola acababa en un pincho | Cada tramo más fino que el anterior | Gorda en medio, y la punta levantada |
+| Cara de cocodrilo | Morro demasiado largo | El morro, no más largo que el cráneo |
+| No tenía ojos | Un píxel negro no se ve a diez bloques | Ojo de cuatro por cuatro, con brillo y ceja; que nada lo tape |
+| De lado, el ala era un ladrillo | Plumas cerradas del todo en reposo | Abiertas a 0,42 |
+| Sucia y con granos | Ruido en cada píxel | Trazos cortos y pocos tonos |
+| Fundido, un gólem | Piezas gordas y todo tapado | Láminas finas y los brazos al aire |
+| Puños y botas, bloques lisos | Un solo color y sin cortes | Corona, pared oscura con hendidura, herradura y cernejas |
+| La cabeza, suelta del cuello | La crin hacía de puente y no se notaba | `comprobar.js` mira que cada hueso toque a aquel del que cuelga |
+| La pezuña se hundía al lanzar | Pocos fotogramas en un gesto rápido | Uno cada 0,02 s, y `thin()` quita los que sobran |
+| La cola se clavaba en el suelo al levantarse | Cola larga en un cuerpo bajo | `tailUp: -1` |
+| 527 KB de animaciones | Un fotograma por línea y sobraban la mitad | `thin()` y un hueso por línea: 264 KB |
+| Las fotos salían vacías | La textura tarda en cargarse | `Taller.sheet` en otra llamada |
+| Las fotos desaparecían | Dentro de Blockbench, `rmSync` borra **más tarde** y se lleva las nuevas | Borrar archivo a archivo con `unlinkSync` |
+| Se exportaba otro modelo | Al cerrar una pestaña, Blockbench salta a otra | `Taller.open(id)` antes de nada |
+| Al cambiar de paso, un salto | GeckoLib multiplica la velocidad por todo el tiempo que lleva | `PacedController` |
+| El juego se cerraba al dibujar la silueta del paso atrás | El dibujo de GeckoLib usa siempre su propio búfer | `defaultRender` con el que dan |
+| Fotos con el menú de pausa delante | La ventana perdió el foco | `pauseOnLostFocus = false`, y las fotos, en la nube |
+
+## Las que siguen
+
+En este orden, por parecido. La frase es el punto de partida, no algo cerrado.
+
+| | Bestia | Parte de | Lo que la distingue en negro | Cómo se mueve |
+|---|---|---|---|---|
+| 1 | Grifo | `cuadrupedo_alas` | Pico y pecho enormes, delante garras y detrás zarpas | Seco, como un ave: mira a golpes. Salta y agarra |
+| 2 | Dragón | `cuadrupedo_alas` | Alas de membrana, cuernos y cola larga con púas | Pesado y lento. Pega con el cuello y con la cola |
+| 3 | Cerbero | `cuadrupedo` | Tres cabezas a distinta altura, hombros anchos | Cada cabeza va a lo suyo. Muerden una detrás de otra |
+| 4 | Kukulkán | `cuerpo_tramos` | Larguísima, con corona de plumas | Una ola que no para. Se enrosca y sale recta |
+| 5 | Hidra | `cuerpo_tramos` sobre patas | Un abanico de cuellos | Cuellos a destiempo; si uno pega, otro vigila |
+| 6 | Kraken | `cuerpo_tramos`, tentáculos en corro | Cabeza en punta y brazos por todas partes | Los brazos tantean; agarra y aplasta |
+| 7 | Fénix | Alas y cola, sin patas de delante | Cola de cintas más larga que el cuerpo | Flota. Se deja caer y vuelve a subir |
+| 8 | Bloop | Cuerpo propio | Una boca que ocupa medio cuerpo | Lento, hasta que abre la boca |

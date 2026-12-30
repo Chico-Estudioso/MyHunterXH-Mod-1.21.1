@@ -12,9 +12,10 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 /**
  * Servidor -> clientes que ven a {@code entityId}: qué está haciendo con el aura, para animar su cuerpo.
  *
+ * @param technique la técnica, si tiene su propio aspecto ({@code hatsu/HatsuLook}); si no, vacío
  * @param ticks lo que tarda en llegar al máximo (carga y conjuro); en las demás fases no se usa
  */
-public record CastPosePacket(int entityId, Phase phase, CastFocus focus, NenType nenType, int color, int ticks)
+public record CastPosePacket(int entityId, Phase phase, CastFocus focus, NenType nenType, int color, int ticks, String technique)
         implements CustomPacketPayload {
 
     public enum Phase {
@@ -41,12 +42,13 @@ public record CastPosePacket(int entityId, Phase phase, CastFocus focus, NenType
                 buf.writeByte(p.nenType.ordinal());
                 buf.writeInt(p.color);
                 buf.writeVarInt(p.ticks);
+                buf.writeUtf(p.technique);
             },
             buf -> new CastPosePacket(buf.readVarInt(),
                     Phase.values()[Math.floorMod(buf.readByte(), Phase.values().length)],
                     CastFocus.byOrdinal(buf.readByte()),
                     NenType.values()[Math.floorMod(buf.readByte(), NenType.values().length)],
-                    buf.readInt(), buf.readVarInt()));
+                    buf.readInt(), buf.readVarInt(), buf.readUtf()));
 
     public static void handleClient(CastPosePacket payload, IPayloadContext context) {
         context.enqueueWork(() -> CastPoses.receive(payload));

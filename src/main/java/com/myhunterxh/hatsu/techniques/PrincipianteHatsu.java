@@ -6,6 +6,8 @@ import com.myhunterxh.entity.NenProjectile;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
 import com.myhunterxh.hatsu.HatsuCastMode;
+import com.myhunterxh.hatsu.HatsuImpact;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.MentorRank;
@@ -50,15 +52,14 @@ public final class PrincipianteHatsu {
             @Override public boolean executeCharged(ServerPlayer p, INenCapability cap, float pct) {
                 LivingEntity t = Aim.target(p, 5.0 + pct * 2.0);
                 if (t == null) return fail(p, "target");
-                // Aura del Potenciador concentrándose en el puño antes del golpe.
-                com.myhunterxh.hatsu.NenFlavor.handBurst(p,
-                        new com.myhunterxh.particle.AuraParticleOptions(type().getColor()), 6 + (int) (pct * 6));
                 // Es un puñetazo: cuenta tu Fuerza, no el arma que lleves.
                 float dmg = scaledCharged(9.0F * HunterAttributes.meleeMult(cap), pct);
                 t.hurt(p.damageSources().playerAttack(p), dmg);
-                // Firma de impacto del Potenciador (empuje + cráter + chispa), por NenImpact.
-                com.myhunterxh.hatsu.NenImpact.apply(p.serverLevel(), t.position(), type(), p, dmg);
-                com.myhunterxh.hatsu.HatsuImpact.crater(p.serverLevel(), t.blockPosition(), 4 + (int) (pct * 6));
+                // Lo que se ve lo dibuja cada cliente. El suelo se abre cuando la Roca revienta.
+                int crater = 4 + (int) (pct * 6);
+                HatsuLook.hit(p, this, pct, t, dmg, HatsuImpact.opens(p.serverLevel(), t.blockPosition()) ? crater : 0);
+                HatsuLook.craterLater(p.serverLevel(), t.blockPosition(), crater, HatsuLook.ROCK_BREAKS);
+                com.myhunterxh.hatsu.NenImpact.apply(p.serverLevel(), t.position(), type(), p, dmg, true);
                 return true;
             }
         });

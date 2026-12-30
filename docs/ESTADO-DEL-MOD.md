@@ -74,6 +74,8 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 - **Iconos** (`client/ui/HatsuIcons`): `textures/gui/hatsu/<id>.png`, con `type_<tipo>.png` de reserva para los Hatsus creados.
 - **Puntería y control**: `Aim` (a quién se apunta, quién es de los tuyos), `NenControl` (clavar, cortar el Nen) y `nen/system/MobMinds`
   (cegados, confundidos y dominados). `AuraCrystal` es el Cristal; `items/ConjuredCopy`, las copias que se deshacen.
+- **Aspecto propio de cada Hatsu** ✅ (`client/hatsu/` y `client/render/hatsu/`, sin confirmar en juego): de momento, la Roca. El dibujo no sabe nada de Minecraft; `HatsuStage` lo pone en el mundo y `HatsuRenderer` lleva la cuenta de
+  quién carga y a quién ha dado. El servidor avisa con la postura (`CastPosePacket.technique`) y con `HatsuHitPacket`. Los demás siguen con sus partículas hasta que les toque.
 - **`HatsuTests`** lanza las 62 en la CI y falla si alguna no hace lo que dice. Lo medido, en `HATSU_MECHANICS.md`.
 - **Primitivas de efecto**: `NenProjectile` (GeoEntity 3D), `NenBeam`, `NenChain`, `NenZone`, `NenControl`, `NenImpact`, `NenDash`, `HatsuImpact`, `NenFlavor`.
 - **Animaciones de carga** ✅ (sin confirmar en juego): `CastFocus` dice dónde junta la energía cada técnica (y cada Mau, con sus gestos rápidos) y
@@ -224,8 +226,8 @@ Inframundo. Doc: `DISENO-GACHA.md`.
     (`ShuEffects.all`). Se pone en `MirrorScreen`. Los demás lo ven por `AuraLookPacket`; lo dibujan `RestPoses`, `Trails` y `HeraldText`.
   - **Forma híbrida** (`fusion/`): `Pair` lista las nueve parejas y sus casillas; cada `fusion/kit/*` es lo que hace una, y `Strikes`, lo que hacen todas. `Fusions` lleva quién está fundido,
     `Fusion` una en marcha (recargas, a quién apunta, cómo pega) y `FusionState` lo que se guarda. `Shot` es lo que vuela, `Ailment` los cuatro estados, `Clash` el choque de ráfagas,
-    `Stillness` a quién se le ha parado el tiempo y `Hush` dónde no se puede lanzar nada. En el cliente, `client/fusion/` (barra, teclas, siluetas, pantalla) y `FusionScreen`. **Sin cuerpo y sin elegir al
-    renacer** hasta que haya modelos: se prueba con `/hxh fusion`. La CI lo juega (`FusionTests`, `FusionCheck`): líneas `PAREJA` y `FUSION`.
+    `Stillness` a quién se le ha parado el tiempo y `Hush` dónde no se puede lanzar nada. En el cliente, `client/fusion/` (barra, teclas, siluetas, pantalla) y `FusionScreen`. El cuerpo lo pone
+    `entity/BeastForm`: quien esté en esa lista tiene modelo (de momento, el Pegaso). **Sin elegir al renacer** hasta que el autor lo apruebe: se prueba con `/hxh fusion`. La CI lo juega (`FusionTests`, `FusionCheck`): líneas `PAREJA` y `FUSION`.
   - **Ojo de Aura**: `nen/system/AuraEye`. Sus plazos van en las recargas de Hatsu, así que se guardan y sincronizan solos.
 
 ## 10. Cliente / UI / red ✅
@@ -249,6 +251,7 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 - **Renderers GeckoLib**: `NenNpcRenderer` (NPCs), `NenProjectileRenderer` (formas+tinte+escala), `SmokeSoldierRenderer`, `NenBeastRenderer`.
 - **El aura** 🔀: `client/aura/` la pinta en otro hilo y la pone alrededor de jugadores, enemigos y jefes; en primera persona, en los bordes y las manos. Lo que se sabe de cada uno lo cuenta `nen/system/AuraLook`. Doc: `DISENO-AURA.md`. La energía al
   cargar es `client/pose/EnergyRenderer`. Se quitan o se aligeran en **`visuals_3d`**.
+- **El aspecto de los Hatsus** 🔨: `client/hatsu/` tiene las piezas comunes y la Roca del Jajanken. **No lo usa nadie todavía**: falta lo que lo dibuja en el juego. Receta y orden: `docs/blockbench/RECETA-HATSUS.md`.
 - **Red**: 67 paquetes. **Config** (`NenConfig`): regen, ren, xp, meditación, ko, combate, impacto, hatsu, talismán, teléfono, clan, beast, nen_items, ore_reveal, **visuals_3d**, etc.
 - **Balance nuevo en partidas viejas**: `BalanceUpdate` compara el archivo de configuración con los valores de fábrica con los que se escribió y
   sube los que nadie haya tocado. Cambiar un número en `NenConfig` basta: no hay que apuntarlo en ningún otro sitio.
@@ -259,10 +262,10 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 
 - **Ciencia Quimera** — `AlchemyTableBlock` abre panel sin BlockEntity.
 - **Habilidades natas** — 7 de las 8 del guion. Cuerpo de quimera espera a Blockbench.
-- **Iconos** — ninguno en negro y rosa ni compartido por dos objetos. Los de los primeros meses se rehicieron en la 0.109.0 con `art_templates/items/`. Los provisionales, en `TEXTURAS-PENDIENTES.md`.
+- **Iconos** — ninguno en negro y rosa ni compartido por dos objetos. Los de los primeros meses se rehicieron en la 0.110.0 con `art_templates/items/`. Los provisionales, en `TEXTURAS-PENDIENTES.md`.
 - **Objetos en 3D** — los que abren una interfaz esperan modelo de Blockbench: `blockbench/OBJETOS-EN-LA-MANO.md`.
 - **Sonidos** — 29 propios: aura, posturas, voz de cada tipo, forma híbrida, examen y Copa (`ModSounds`, `art_templates/sounds/generar.py`). Lo demás usa sonidos de Minecraft: Hatsus sueltos, jefes, Maus y distritos.
-- **Criaturas 3D** — 9 bestias diseñadas fuera del repo (E3); falta animación de patas y variantes por tipo.
+- **Criaturas 3D** — de las 9 bestias (E3), el Pegaso. Las demás usan el cuadrúpedo de siempre hasta tener su modelo.
 - **Enganche** — `PlayerNenEvents.java:106` desbloqueo de Maus/entrega de mesa por afinar.
 
 ## Docs de seguimiento (índice)
@@ -282,7 +285,8 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 - `DISENO-TUNICA.md` — la túnica que pinta cada jugador y el Vestuario.
 - `DISENO-RITMO.md` — cuánto dura cada tramo, las pruebas de estrella, Mauro y el Coliseo. `GUION-PRIMER-RENACER.md` — borrador de trama, fuera del juego.
 - `COMPARATIVA-NAMHS.md` — nuestro mod frente a uno de los de anime que más crecen: qué tiene cada uno, horas por tramo y once propuestas sin decidir.
-- `DISENO-FORMA-HIBRIDA.md` — fundirse con una bestia de Nen. Los ataques están hechos; el cuerpo espera a Blockbench.
+- `DISENO-FORMA-HIBRIDA.md` — fundirse con una bestia de Nen. Los ataques están hechos; el cuerpo, solo el del Pegaso.
+- `blockbench/RECETA.md` — cómo se hace un modelo, de la idea al juego. `CAPTURAS-PENDIENTES.md` — las fotos y pruebas que se hacen en la nube.
 - `DISENO-SHU-APLICACIONES.md`, `DISENO-SHU-ORERUTI.md` — Shu.
 - `DISENO-AJUSTES.md` — apagar la Mau y el Shu, sus gestos, los corazones y el estandarte del clan.
 - `DISENO-LLAMADAS.md` — la historia contada en 3D y por Teléfono.

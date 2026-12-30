@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Recién hecho** | Los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | En pausa hasta que el autor vea los modelos de Blockbench. Después, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada, que se libera, y la apagada, que se vuelve a encender |
-| **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2) con la primera bestia de Blockbench |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · acceso a Blockbench · probar T11, T13–T296 y T304–T316 |
+| **Recién hecho** | Los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, la Roca del Jajanken, el primer Hatsu con aspecto propio (#335). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **el aspecto de los Hatsus por lotes**, y después las otras bestias. En el resto del mod, en pausa hasta que el autor avise: [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada, que se libera, y la apagada, que se vuelve a encender |
+| **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T296 y T300–T322 |
 
 ## Cómo se lee
 
@@ -174,8 +174,8 @@ Diseño y mapa: [`DISENO-CONTINENTE-OSCURO.md`](DISENO-CONTINENTE-OSCURO.md).
 
 | Código | Qué | Estado |
 |---|---|---|
-| X1 | Bestias de Nen en los distritos | ⛔ Falta Blockbench |
-| X2 | Las cinco calamidades con cuerpo | ⛔ Falta Blockbench |
+| X1 | Bestias de Nen en los distritos | ⛔ Faltan ocho bestias (E3) |
+| X2 | Las cinco calamidades con cuerpo | ⬜ Después de las bestias |
 | X3 | Detrás de la Segunda Muralla | 🎨 Próxima actualización grande |
 
 ### Bloque 11 — Instructores y teléfono
@@ -283,10 +283,10 @@ Diseño en [`DISENO-SEGUNDA-MURALLA.md`](DISENO-SEGUNDA-MURALLA.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
-| Y1 | Elegir la pareja al renacer, en vez de una habilidad nata ([diseño](DISENO-FORMA-HIBRIDA.md)) | ⛔ Falta una bestia de Blockbench | |
-| Y2 | La bestia suelta, luchando a tu lado con un solo Hatsu tuyo | ⛔ Falta Blockbench | |
+| Y1 | Elegir la pareja al renacer, en vez de una habilidad nata ([diseño](DISENO-FORMA-HIBRIDA.md)) | ⬜ Espera a que el autor apruebe el Pegaso | |
+| Y2 | La bestia suelta, luchando a tu lado con un solo Hatsu tuyo | 🔨 El Pegaso ya tiene cuerpo y pelea con él. Falta que lleve tu Hatsu y que suba la armonía | #333 |
 | Y3 | Fundirse con la J, la armonía que abre cada cosa, la barra y la ficha | 🔀 Falta cómo **sube** la armonía: es luchando con la bestia (Y2) | #317 |
-| Y4 | Los ataques, el poder, el remate y el movimiento de las nueve parejas | 🔀 Sin el cuerpo | #317 |
+| Y4 | Los ataques, el poder, el remate y el movimiento de las nueve parejas | 🔀 Con cuerpo, solo el Pegaso (#333) | #317 |
 
 ### Bloque 20 — Bloque extra, modular
 
@@ -494,17 +494,33 @@ Fase 6 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 | CA4 | La tomada: liberarla, el cofre y el plano de la Prensa para el clan | ⬜ | |
 | CA5 | La apagada: agua, carbón y vapor, minerales y el cuaderno. La máquina que la vigila espera modelo | ⬜ | |
 
+### Bloque 37 — El aspecto de los Hatsus
+
+Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, costes ni alcances. Cómo se hacen, y qué distingue a cada uno: [`RECETA-HATSUS.md`](blockbench/RECETA-HATSUS.md). Un PR por lote.
+
+| Código | Qué | Estado |
+|---|---|---|
+| HV0 | Receta, ocho plantillas, piezas comunes, scripts y los 68 ordenados por parecido | 🔀 #335 |
+| HV1 | Lote 1: las tres del Jajanken y sus vecinas, cadenas, chicle, rayo y dragón (11) | 🔨 La Roca, en el juego (🔀 #335). Las otras diez, sin empezar |
+| HV2 | Lote 2: lo que se conjura (11) | ⬜ |
+| HV3 | Lote 3: lo que se lanza (14) | ⬜ |
+| HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | ⬜ |
+| HV5 | Lote 5: agujas, hilos y lo que engaña (15) | ⬜ |
+| HV6 | Lote 6: los seis de nacimiento | ⬜ |
+
+
+
 ### En paralelo
 
 | Código | Qué | Estado |
 |---|---|---|
-| E1 | Modelos del Corazón Carmesí | ⛔ Falta Blockbench |
-| E2 | Modelo del Primero | ⛔ Falta Blockbench |
-| E3 | 9 bestias de Nen | ⛔ Archivos fuera del repo; 3 con la cabeza suelta |
-| E4 | Modelos de los Guardianes | ⛔ Falta Blockbench |
-| E5 | Modelos de los 7 jefes | ⛔ Falta Blockbench |
-| E6 | Modelos de mentores | ⛔ Falta Blockbench |
-| E7 | Los objetos que abren una interfaz, en 3D en la mano: teléfono, tarjeta, copa, ordenador, libros… ([lista](blockbench/OBJETOS-EN-LA-MANO.md)) | ⛔ Falta Blockbench |
+| E1 | Modelos del Corazón Carmesí | ⬜ |
+| E2 | Modelo del Primero | ⬜ Antes, bocetos: lo elige el autor |
+| E3 | 9 bestias de Nen | 🔨 1 de 9: el Pegaso 🔀 #333, sin aprobar. Las demás, después del aura y los Hatsus |
+| E4 | Modelos de los Guardianes | ⬜ |
+| E5 | Modelos de los 7 jefes | ⬜ |
+| E6 | Modelos de mentores | ⬜ |
+| E7 | Los objetos que abren una interfaz, en 3D en la mano: teléfono, tarjeta, copa, ordenador, libros… ([lista](blockbench/OBJETOS-EN-LA-MANO.md)) | ⬜ En Blockbench |
 | U1 | Estilo común de pantallas (`NenScreen`, `PickScreen`) | 🔀 #302 |
 | U2 | Pantallas de personaje | 🔀 #302 |
 | U3 | Pantallas de técnicas | 🔀 Creador #300; el resto #302 |
@@ -818,6 +834,10 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T294 | Hablar con su gente | #332 | 🔀 | También siendo autómata, y después de romper las máquinas del taller |
 | T295 | La Prensa | #332 | 🔀 | `/hxh caldera prensa` y a prensar. ¿Compensa? ¿Cinco al día son pocas? |
 | T296 | Las dos tiendas | #332 | 🔀 | ¿Hay algo que eches en falta en un pueblo así? |
+| T300 | El Pegaso suelto | #333 | 🔀 | Invocarlo y salir a pelear. ¿Se reconoce de lejos? ¿Se entiende cuándo va a pegar? |
+| T301 | Fundirse con el Pegaso | #333 | 🔀 | `/hxh fusion pegaso 100` y la J. Con y sin armadura, y con la túnica puesta |
+| T302 | Los puños en primera persona | #333 | 🔀 | ¿Molestan para apuntar? ¿Se nota que son cascos? |
+| T303 | La ráfaga desde tus ojos | #333 | 🔀 | ¿Ves a quién pegas? |
 | T304 | El aura de cada técnica | #334 | 🔀 | X, R, K e Y, en tercera persona. ¿Se distinguen? ¿Se te ve por dentro? |
 | T305 | Encender el Ren | #334 | 🔀 | ¿Tiene fuerza? ¿Se hace pesado de tanto usarlo? |
 | T306 | El aura en primera persona | #334 | 🔀 | En Ren y cargando un Hatsu. **¿Molesta para apuntar?** |
@@ -825,12 +845,18 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T308 | El aura de enemigos y jefes | #334 | 🔀 | Un cazador, un campamento y un jefe entero. ¿Se nota cuándo se pone serio? Blanca hasta mirarla con Gyo |
 | T309 | Lo que cuesta | #334 | 🔀 | Los fotogramas por segundo solo y con mucha gente, en completa y en ligera. Mejor si es con Sodium |
 | T310 | Con Iris y un paquete de sombras | #334 | 🔀 | ¿Tiene sus tonos o sale toda blanca? |
-| T311 | Pintar la túnica en varias veces | #332 | 🔀 | Pinta, Escape, sal de la partida y vuelve. ¿Sigue por donde iba? ¿Nadie te la ve puesta? |
-| T312 | Guardarla para siempre | #332 | 🔀 | ¿Queda claro que es definitivo antes de pulsar? |
-| T313 | La falda y el cuello | #332 | 🔀 | Andar, correr, saltar, agacharse, montar y mirar a los lados. ¿Se atraviesa algo? ¿Es demasiado o poco vuelo? |
-| T314 | La capa de Minecraft | #332 | 🔀 | Con tu capa, cargando un Hatsu y agachado. ¿Va pegada a la espalda? |
-| T315 | La túnica en la gente de tu clan | #332 | 🔀 | Verlos andar por el pueblo con ella |
-| T316 | Los iconos nuevos | #332 | 🔀 | En el inventario, en la mano y en el Libro de Cartas. ¿Alguno no se entiende o no pega con el resto? |
+| T311 | La Roca, de lejos y de cerca | #335 | 🔀 | Cargarla a un tercio, a medias y llena. ¿Se nota crecer? ¿Tiene peso el golpe? |
+| T312 | La Roca por tus ojos | #335 | 🔀 | **¿Molesta para apuntar?** ¿Vuelve bien lo que llevabas en la mano? |
+| T313 | La Roca sin nadie delante | #335 | 🔀 | ¿Se entiende que has fallado? |
+| T314 | El suelo que se abre | #335 | 🔀 | El cráter llega un cuarto de segundo después del daño. ¿Se siente a la vez que el golpe? |
+| T315 | El temblor y los sonidos de la Roca | #335 | 🔀 | ¿Sobran, o están bien? El temblor se baja en «Efectos de distorsión» de Minecraft |
+| T316 | La Roca de otro jugador, y con In | #335 | 🔀 | Con alguien al lado: ¿la ve? Y escondida con In, ¿deja de verla quien no lleva Gyo? |
+| T317 | Pintar la túnica en varias veces | #332 | 🔀 | Pinta, Escape, sal de la partida y vuelve. ¿Sigue por donde iba? ¿Nadie te la ve puesta? |
+| T318 | Guardarla para siempre | #332 | 🔀 | ¿Queda claro que es definitivo antes de pulsar? |
+| T319 | La falda y el cuello | #332 | 🔀 | Andar, correr, saltar, agacharse, montar y mirar a los lados. ¿Se atraviesa algo? ¿Es demasiado o poco vuelo? |
+| T320 | La capa de Minecraft | #332 | 🔀 | Con tu capa, cargando un Hatsu y agachado. ¿Va pegada a la espalda? |
+| T321 | La túnica en la gente de tu clan | #332 | 🔀 | Verlos andar por el pueblo con ella |
+| T322 | Los iconos nuevos | #332 | 🔀 | En el inventario, en la mano y en el Libro de Cartas. ¿Alguno no se entiende o no pega con el resto? |
 
 ---
 
@@ -850,7 +876,7 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Cómo se ha hecho:** con código, en `art_templates/items/`, para poder retocar uno sin rehacer los demás.
 - **Para que no vuelva a pasar:** la CI falla si dos objetos llevan el mismo dibujo, si uno es demasiado grande o si le queda fondo detrás. Y hay una foto con todos los objetos del mod en casillas de inventario.
 - **Pedido por el autor, para más adelante:** los objetos que abren una interfaz, con modelo 3D en la mano. Se recomienda Blockbench, y la lista está en [`blockbench/OBJETOS-EN-LA-MANO.md`](blockbench/OBJETOS-EN-LA-MANO.md). E7.
-- **Sin probar en juego:** T316.
+- **Sin probar en juego:** T322.
 
 ### 2026-12-30 — La túnica se guarda cuando tú quieras (#332)
 
@@ -864,7 +890,28 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Visto en las fotos y arreglado:** en el taller la falda se abría como una campana, porque la pantalla gira el cuerpo de golpe y la tela lo tomaba por un giro de verdad; y la última fila de pegatinas pisaba el texto. Las fotos de andar no andaban: con la cámara fuera, el juego no escucha las teclas.
 - **La CI encontró dos fallos, ya arreglados:** las pruebas del brazo de cable y del rayo empezaban a veces antes de que cargara el terreno del enemigo, y las fotos de La Caldera salían sin terreno.
 - **Pedido por el autor:** no seguir con La Caldera. Se junta lo que hay, y a esperar.
-- **Sin probar en juego:** T311–T315.
+- **Sin probar en juego:** T317–T321.
+
+### 2026-12-30 — La Roca, dentro del juego (#335)
+
+- **Aprobado por el autor:** la Roca tal como estaba dibujada, y meterla ya.
+- **Hecho:** lo que dibuja un Hatsu dentro del juego, que vale para los otros 67. `HatsuRenderer` sabe quién carga y a quién ha dado, y `HatsuStage` lo dibuja con la luz y el suelo del sitio.
+- **Hecho:** su gesto propio, `rock`; el aura del cuerpo se va al puño; en primera persona la llevas en tu brazo. Mientras dura no salen la bola lisa ni el círculo de antes.
+- **Decidido:** el daño sigue siendo al soltar. El cráter se abre 5 ticks después, cuando se ve reventar.
+- **Añadido sin que nadie lo pidiera:** sonidos de piedra en cada tirón y un temblor corto de la cámara al golpear. Se quitan en una línea si no gustan (T315).
+- **Arreglado:** la prueba de fotos del aura fallaba a veces por enemigos que salían solos a la espalda de la cámara (#333).
+- **Arreglado:** `dibujar.py iguales` decía «todos iguales» sin haber mirado ninguno si no había ninguno en el estado que buscaba.
+- **Sin comprobar:** jugarla. Las fotos las saca la nube: [`CAPTURAS-PENDIENTES.md`](CAPTURAS-PENDIENTES.md).
+- **Sin probar por el autor:** T311–T316.
+
+### 2026-12-30 — La base para rehacer los Hatsus
+
+- **Hecho:** la Roca del Jajanken, con su modelo y su gesto, dibujada fuera del juego. Y lo que hace falta para las otras 67: [receta](blockbench/RECETA-HATSUS.md), ocho plantillas, una caja de piezas comunes y los scripts de lo que se repetía a mano.
+- **Decidido:** cada Hatsu se escribe una sola vez, sin nada de Minecraft (`client/hatsu/`). El ensayo que hace los vídeos y el juego usan el mismo dibujo.
+- **Decidido:** se reutilizan las piezas y los tiempos, nunca la silueta. `ficha.py` avisa si a dos se les apunta la misma, y `dibujar.py iguales`, si al tocar una pieza cambia un Hatsu ya aprobado.
+- **Visto:** las treinta fotos del aura hechas por la nube, con y sin otros mods. Están bien. Al cargar un Hatsu siguen saliendo la bola lisa y el círculo de antes: se van con cada Hatsu nuevo.
+- **Pendiente:** el visto bueno a la Roca. Después, lo que dibuja los Hatsus dentro del juego y el resto del lote 1.
+- **Sin comprobar:** nada de los Hatsus se ha visto dentro del juego.
 
 ### 2026-12-30 — El aura nueva, en el juego (#334)
 
@@ -882,6 +929,18 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Hecho:** la forma del aura en [`DISENO-AURA.md`](DISENO-AURA.md): Ten, Ren, Ken, Ryu, Ko, Zetsu, el estallido al encender el Ren y los seis colores, de día y de noche. La pinta `client/aura/AuraPainter`, que todavía no usa nadie.
 - **Aprobado por el autor:** la forma del Ren.
 - **Quedó pendiente** para la entrada de arriba: su visto bueno a lo demás, el Ryu, el contorno brillante y aligerarla.
+
+### 2026-12-30 — El Pegaso en Blockbench (#333)
+
+- **Hecho:** E3, 1 de 9. El Pegaso suelto y fundido, con sus animaciones, dentro del juego. Además, cuatro plantillas, los scripts que exportan, fotografían y comprueban, y [la receta](blockbench/RECETA.md).
+- **Pedido por el autor:** el juego ya no se abre en su ordenador. Las fotos y pruebas dentro del juego se apuntan en [`CAPTURAS-PENDIENTES.md`](CAPTURAS-PENDIENTES.md) y se hacen en la nube.
+- **Pedido por el autor:** cambio de orden. Primero el aura al cargar Nen, luego los Hatsus por lotes, y después el resto de las bestias.
+- **Decidido:** la bestia y las piezas llevan el color del aura de quien juega, no el de la pareja.
+- **Decidido:** no se ofrece al renacer hasta que el autor la apruebe.
+- **Encontrado:** al dibujar la silueta del paso atrás se cerraba el juego, porque GeckoLib usa siempre su propio búfer. Arreglado en `PuppetRenderer`.
+- **Visto en fotos del juego:** la bestia suelta, su ataque, la transformación y la ráfaga desde fuera.
+- **Sin comprobar en el juego:** los puños y las botas nuevos, y la ráfaga desde tus ojos, que se cambiaron después de las fotos. Tampoco se han pasado las pruebas del servidor.
+- **Sin probar por el autor:** T300–T303.
 
 ### 2026-12-27 — La Caldera, paso 1 (#332)
 

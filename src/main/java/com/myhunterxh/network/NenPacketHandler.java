@@ -29,6 +29,7 @@ public final class NenPacketHandler {
         registrar.playToClient(NamelessSyncPacket.TYPE, NamelessSyncPacket.CODEC, NamelessSyncPacket::handleClient);
         registrar.playToClient(FusionSyncPacket.TYPE, FusionSyncPacket.CODEC, FusionSyncPacket::handleClient);
         registrar.playToClient(FusionFxPacket.TYPE, FusionFxPacket.CODEC, FusionFxPacket::handleClient);
+        registrar.playToClient(FusionLookPacket.TYPE, FusionLookPacket.CODEC, FusionLookPacket::handleClient);
         registrar.playToServer(FusionActionPacket.TYPE, FusionActionPacket.CODEC, FusionActionPacket::handleServer);
         registrar.playToClient(AuraLookPacket.TYPE, AuraLookPacket.CODEC, AuraLookPacket::handleClient);
         registrar.playToClient(AuraTypePacket.TYPE, AuraTypePacket.CODEC, AuraTypePacket::handleClient);
@@ -318,6 +319,7 @@ public final class NenPacketHandler {
                 CastPosePacket.TYPE,
                 CastPosePacket.CODEC,
                 CastPosePacket::handleClient);
+        registrar.playToClient(HatsuHitPacket.TYPE, HatsuHitPacket.CODEC, HatsuHitPacket::handleClient);
 
         // Preguntas de la historia (arco 2).
         registrar.playToClient(

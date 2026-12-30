@@ -10,6 +10,7 @@ import com.myhunterxh.entity.NenProjectile;
 import com.myhunterxh.hatsu.HatsuImpact;
 import com.myhunterxh.hatsu.NenControl;
 import com.myhunterxh.network.FusionFxPacket;
+import com.myhunterxh.network.FusionLookPacket.Act;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -97,6 +98,7 @@ final class Strikes {
         }
         if (rush >= 0 || rushRest > 0 || heavy >= 0 || grabbed != null || f.isHolding() || f.isUntouchable() || f.isFinishing()) return;
         rush = 0;
+        f.show(Act.WIND);
         f.sound("entity.evoker.prepare_attack", 0.6F, 1.7F);
     }
 
@@ -114,6 +116,7 @@ final class Strikes {
 
     private void endRush() {
         rush = -1;
+        f.show(Act.REST);
         rushRest = (int) (NenConfig.COMMON.fusionRushRest.get() * 20 * NenConfig.COMMON.fusionRest.get());
         f.refresh();
     }
@@ -125,6 +128,7 @@ final class Strikes {
             f.sparks(front, 2, 0.5);
             return;
         }
+        if (t == 0) f.show(Act.RUSH);
         if (meet()) return;
         boolean last = t >= most - 1;
         if (t % 2 == 0 || last) {
@@ -164,7 +168,9 @@ final class Strikes {
             if (other == null) return false;
             clash = new Clash(f, other, null);
             other.strikes.clash = clash;
+            other.show(Act.LOCK);
         }
+        f.show(Act.LOCK);
         clash.begin();
         return true;
     }

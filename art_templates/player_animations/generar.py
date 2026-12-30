@@ -171,6 +171,12 @@ hold=(-64,-34,46)
 quick('edge',(0,edge(hold,.02,(4,8,0),head=(8,0,0)),'linear'),(.12,edge(hold,.05,(4,8,0),head=(8,0,0)),'linear'),
       (.38,edge(hold,1.0,(4,-10,0),head=(6,0,0)),'easeInOutSine'),(.46,edge((-58,-12,20),0,(0,-4,0),l=(9.6,2.6,-9)),'easeOutCubic'),
       (.68,edge((-6,0,2.9),0,l=(6.5,11,0)),'easeInOutSine'))
+# ── Los de un Hatsu con el suyo propio: se ensayan en hatsus/gestos.json y, cuando valen, se apuntan aquí ──
+HATSUS=('rock',)
+hechos=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../hatsus/gestos.json'),encoding='utf-8'))['animations']
+for name in HATSUS:
+    for part in ('charge','release','channel'):
+        if f'{name}.{part}' in hechos: A[f'{name}.{part}']=hechos[f'{name}.{part}']
 json.dump({'format_version':'1.8.0','animations':A},open(OUT+'/nen_cast.animation.json','w'),indent=1,ensure_ascii=False)
 
 # ── primera persona: hombro en píxeles respecto a la cámara (mismo convenio) y hacia dónde apunta la mano ──
@@ -249,5 +255,7 @@ hold=(-74,-20,52)
 fquick('edge',(0,fedge(hold,(-6.4,7.4,-12),.02),'linear'),(.12,fedge(hold,(-6.4,7,-12),.05),'linear'),
        (.38,fedge(hold,(-6.8,6.6,-12),1.0),'easeInOutSine'),(.46,fedge((-66,-8,14),(-7,7,-12),0,l=((13,11,0),(10.4,5,-11),0)),'easeOutCubic'),
        (.64,fedge((-50,0,0),(-8,14,-9),0,l=low),'easeInCubic'))
+# La Roca lleva dibujado su propio brazo; con lo 3D apagado, el puño de siempre
+for part in ('charge','release'): F[f'rock.{part}']=F[f'fist.{part}']
 json.dump({'format_version':'1.8.0','animations':F},open(OUT+'/nen_cast_fp.animation.json','w'),indent=1,ensure_ascii=False)
 print(len(A),len(F))
