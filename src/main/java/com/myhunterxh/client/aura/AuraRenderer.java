@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.render.NenRenderTypes;
+import com.myhunterxh.client.render.hatsu.HatsuRenderer;
 import com.myhunterxh.common.config.AuraDetail;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.nen.NenTechnique;
@@ -134,7 +135,7 @@ public final class AuraRenderer {
         AuraBody b = BODIES.computeIfAbsent(e.getId(), AuraBody::new);
         b.seen = ticks;
         int beat = beat(mc, partial, far);
-        if (b.beat != beat) b.step(beat, e, cap, LIMBS.get(e.getId()), left(mc, e, cap), partial);
+        if (b.beat != beat) b.step(beat, e, cap, LIMBS.get(e.getId()), left(mc, e, cap), partial, size(mc, e, cap));
         return b;
     }
 
@@ -153,6 +154,9 @@ public final class AuraRenderer {
         int[] told = TOLD.get(e.getId());
         return e == mc.player ? AuraLook.power(cap.getHunterLevel()) : told == null ? 0 : told[0];
     }
+
+    /** Lo grande que se le dibuja, para alguien de la altura de un jugador. */
+    private static float size(Minecraft mc, LivingEntity e, INenCapability cap) { return (e instanceof Player ? e.getScale() : e.getBbHeight() / 1.95F) * (1 + 0.014F * power(mc, e, cap)); }
 
     // ── En el mundo ───────────────────────────────────────────────────────────
 
@@ -206,10 +210,10 @@ public final class AuraRenderer {
     private static void draw(Minecraft mc, Seen s, Camera camera, float partial) {
         AuraBody a = s.aura;
         LivingEntity e = s.who;
-        float size = (e instanceof Player ? e.getScale() : e.getBbHeight() / 1.95F) * (1 + 0.014F * power(mc, e, s.cap));
+        float size = size(mc, e, s.cap);
         Vec3 cam = camera.getPosition(), feet = s.at.subtract(cam), mid = feet.add(0, 1.2 * size, 0), to = mid.scale(-1);
         double flat = Math.hypot(to.x, to.z), dist = Math.max(0.1, to.length());
-        double turn = Math.toRadians(Mth.rotLerp(partial, e.yBodyRotO, e.yBodyRot)), cos = Math.cos(turn), sin = Math.sin(turn);
+        double turn = a.led ? a.yaw : Math.toRadians(Mth.rotLerp(partial, e.yBodyRotO, e.yBodyRot)), cos = Math.cos(turn), sin = Math.sin(turn);
         Vec3 right = flat < 0.02 ? new Vec3(camera.getLeftVector()).scale(-1) : new Vec3(to.z / flat, 0, -to.x / flat), away = mid.scale(1 / dist), up = right.cross(away);
         int rgb = s.cap.auraColor() & 0xFFFFFF;
 
@@ -218,13 +222,21 @@ public final class AuraRenderer {
         AuraSheet.Drawn now = sheet.now();
         if ((now == null || now.beat() != a.beat) && sheet.isFree()) {
             sheet.body(a.shape, rgb, a.seed, a.beat, (float) Math.max(0, Math.atan2(to.y, flat)), (float) (Math.atan2(to.x, to.z) + turn), a.focus);
-            a.room = room(mc, e, s.at, cam, size);
+            a.room = room(mc, e, s.at, cam, size, NEAR * size + (a.bulk > 0 ? a.bulk + 1.3 : 0));
         }
         if (now == null || now.w() == 0) return;
 
         Vec3 from = feet;
-        double front = Math.min(NEAR * size, a.room), back = FAR;
-        if (now.bare()) {
+        // Si lo que lleva en la mano abulta, la de delante tiene que pasar por delante de ello.
+        double front = Math.min(Math.max(NEAR * size, a.bulk > 0 ? now.ahead() * size + 0.3 + a.bulk : 0), a.room), back = FAR;
+        if (now.bare() && a.led) {
+            Vec3 heart = HatsuRenderer.heart((Player) e, partial);
+            if (heart == null) return;
+            from = heart.subtract(cam);
+            dist = Math.max(0.1, from.length());
+            front = Math.min(0.4 * size + a.bulk, a.room);
+            back = 0.3 * size + a.bulk;
+        } else if (now.bare()) {
             // Todo en el puño: la lámina va pegada a la mano, esté donde esté ahora.
             Limbs limbs = LIMBS.get(e.getId());
             if (limbs == null) return;
@@ -247,13 +259,13 @@ public final class AuraRenderer {
     }
 
     /** Hasta dónde puede acercarse a la cámara la lámina de delante sin pasar al otro lado de una pared: si no, delataría a quien se esconde detrás. */
-    private static double room(Minecraft mc, LivingEntity e, Vec3 at, Vec3 cam, float size) {
-        double most = NEAR * size;
+    private static double room(Minecraft mc, LivingEntity e, Vec3 at, Vec3 cam, float size, double reach) {
+        double most = reach;
         for (double h : new double[] {0.35, 1.3}) {
             Vec3 from = at.add(0, h * size, 0), to = cam.subtract(from);
             double far = to.length();
             if (far < 0.1) return most;
-            BlockHitResult hit = mc.level.clip(new ClipContext(from, from.add(to.scale(Math.min(1, NEAR * size / far))), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, e));
+            BlockHitResult hit = mc.level.clip(new ClipContext(from, from.add(to.scale(Math.min(1, reach / far))), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, e));
             if (hit.getType() != HitResult.Type.MISS) most = Math.min(most, Math.max(0, hit.getLocation().distanceTo(from) - 0.06));
         }
         return most;

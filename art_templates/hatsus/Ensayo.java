@@ -1,0 +1,177 @@
+import com.google.gson.*;
+import com.myhunterxh.client.aura.AuraPainter;
+import com.myhunterxh.client.hatsu.*;
+import com.myhunterxh.client.pose.*;
+
+import javax.imageio.ImageIO;
+import java.io.File;
+import java.nio.file.Files;
+import java.util.*;
+import java.util.stream.IntStream;
+
+import static com.myhunterxh.client.hatsu.Space.*;
+
+/**
+ * Ensaya un Hatsu fuera del juego: pone a quien lo lanza con su gesto, a quien lo recibe con su sacudida, el suelo que se abre y la cámara, y llama al mismo dibujo que usará el juego.
+ * Lo que necesita saber de cada uno está en hatsus.json, en «ensayos». Lo llama dibujar.py.
+ */
+public final class Ensayo {
+
+    /** Lo que se apunta de cada Hatsu en hatsus.json. */
+    static final class Papel {
+        /** La clase que lo dibuja: una de client/hatsu o una plantilla. */
+        String dibujo;
+        /** Los modelos del taller que usa, y cuál se enseña solo: su centro, en píxeles, y desde cuántos bloques. */
+        String[] modelos = {};
+        double[] centro = {0, 16, 0};
+        double lejos = 3.6;
+        /** El gesto, y si al soltar se queda en «channel» lo que dure. */
+        String gesto;
+        boolean mantiene;
+        /** Lo que tarda en llenarse, lo que se espera llena, y lo que dura una vez soltado, en segundos. */
+        double carga, espera, dura;
+        /** A cuántos bloques está quien lo recibe, y hasta dónde llega. */
+        double distancia = 4.6, alcance = 5;
+        /** Cuándo le da. Sin él, no le da. */
+        double golpe = -1;
+        /** Lo que lo echa hacia atrás y lo que lo levanta: sin carga, y lo que suma la carga entera. */
+        double[] empuje = {0, 0}, alza = {0, 0};
+        /** Cuándo se abre el suelo y el radio del cráter: sin carga, y lo que suma la carga entera. */
+        double rompe = -1;
+        double[] crater;
+        /** Lo que tiembla la cámara con el golpe. */
+        double temblor = 0.4;
+        /** La cámara: ojo, a dónde mira y ángulo. «lado» empieza en el primero y se aparta hasta el segundo. */
+        double[][] cerca = {{-5.3, 2.0, 1.4}, {-0.2, 1.15, -0.75}, {42}}, lado = {{-6.0, 1.9, 0.6}, {0, 1.15, -0.45}, {-9.8, 3.0, 0.3}, {0, 1.15, 2.2}, {40}};
+    }
+
+    final Papel papel;
+    final HatsuFx fx;
+    final Escena.Tex skin, foe;
+    final Map<String, Escena.Modelo> models = new HashMap<>();
+    final Map<String, PoseClip> clips = new HashMap<>();
+    final Escena.Place place;
+    final int rgb;
+    final double full;
+
+    Ensayo(File repo, String id, Escena.Place place, int rgb, double full, String who) throws Exception {
+        JsonObject all = JsonParser.parseString(Files.readString(new File(repo, "art_templates/hatsus/hatsus.json").toPath())).getAsJsonObject().getAsJsonObject("ensayos");
+        if (!all.has(id)) throw new IllegalArgumentException(id + " no tiene ensayo en hatsus.json");
+        papel = new Gson().fromJson(all.get(id), Papel.class);
+        Class<?> type;
+        try { type = Class.forName("com.myhunterxh.client.hatsu." + papel.dibujo); }
+        catch (ClassNotFoundException e) { type = Class.forName(papel.dibujo); }
+        fx = (HatsuFx) type.getDeclaredConstructor().newInstance();
+        File assets = new File(repo, "src/main/resources/assets/myhunterxh"), skins = new File(assets, "textures/entity");
+        skin = Escena.Tex.read(new File(skins, who + ".png"));
+        foe = Escena.Tex.read(new File(skins, "cazador_renegado.png"));
+        for (String m : papel.modelos) models.put(m, new Escena.Modelo(new File(repo, "build/modelos"), m));
+        // Los gestos del juego y, encima, los que aún están a prueba.
+        for (File f : new File[] {new File(assets, "player_animations/nen_cast.animation.json"), new File(repo, "art_templates/hatsus/gestos.json")}) clips.putAll(PoseClip.parseAll(JsonParser.parseString(Files.readString(f.toPath())).getAsJsonObject()));
+        this.place = place;
+        this.rgb = rgb;
+        this.full = papel.carga > 0 ? full : 1;
+    }
+
+    double start() { return -(full * papel.carga + (full >= 1 ? papel.espera : 0)); }
+
+    Escena draw(int w, int h, double t, String camera) {
+        Escena s = new Escena(w, h, place);
+        s.skin = skin;
+        s.models = models;
+        boolean mine = camera.equals("ojos");
+        aim(s, t, camera);
+        Cast c = new Cast();
+        c.t = t;
+        c.since = t - start();
+        c.charge = (float) (papel.carga > 0 ? Math.max(0, Math.min(full, c.since / papel.carga)) : 1);
+        c.over = papel.carga > 0 && full >= 1 ? (float) (c.since - papel.carga) : -1;
+        c.lasts = papel.dura;
+        c.reach = papel.alcance;
+        c.rgb = rgb;
+        c.seed = 8;
+        c.beat = (int) Math.floor(t * AuraPainter.BEATS) + 400;
+        c.mine = mine;
+        c.stance = c.since < 0 ? AuraPainter.Shape.REN : t < 0 ? AuraPainter.Shape.REN : AuraPainter.Shape.TEN;
+        c.struck = new double[] {0, 0, papel.distancia};
+        c.spot = new double[] {0.5, 0, Math.floor(papel.distancia) + 0.5};
+        c.crater = papel.crater == null ? 0 : (int) (papel.crater[0] + full * papel.crater[1]);
+        boolean open = c.crater > 0 && t >= papel.rompe;
+        s.ground = (x, z) -> open && Math.hypot(x, z - (int) papel.distancia) <= c.crater + 0.5 ? -1 : 0;
+        s.ground(s.ground, 0, 2, 22);
+
+        // Quien lo lanza
+        c.feet = new double[] {0, fallen(s.ground.high(0, 0), t - papel.rompe), 0};
+        float[][] parts = Escena.stand();
+        PoseClip clip = clips.get(papel.gesto + (t < 0 ? ".charge" : papel.mantiene && t < papel.dura ? ".channel" : ".release"));
+        if (clip != null && c.since >= 0) PoseRig.solve(parts, clip.sample((float) (t < 0 ? c.since : papel.mantiene && t >= papel.dura ? t - papel.dura : t)), papel.mantiene && t < papel.dura ? (float) smooth(t / 0.12) : 1, 1, 0);
+        c.body = Escena.placed(parts, 0, c.feet[1], 0, 0);
+        if (!mine) { s.shadow(s.ground, 0, 0, 0.5); s.person(c.body, skin, 0xFFFFFF); }
+
+        // Quien lo recibe
+        double after = papel.golpe < 0 ? -1 : t - papel.golpe, push = after < 0 ? 0 : (papel.empuje[0] + papel.empuje[1] * full) * (1 - Math.exp(-after * 4.5)), up = papel.alza[0] + papel.alza[1] * full;
+        double fz = papel.distancia + push, fy = after < 0 ? 0 : Math.max(s.floor(0, fz), Pieces.fall(0, (float) up, (float) s.floor(0, fz), (float) after)[0]);
+        float[][] his = Escena.stand();
+        if (after >= 0) PoseRig.solve(his, hurt(), (float) (Math.min(1, after / 0.05) * (1 - smooth((after - 0.9) / 0.5)) * (up > 0 ? 1 : 0.35)), 1, 0);
+        s.shadow(s.ground, 0, fz, 0.5);
+        s.person(Escena.placed(his, 0, fy, fz, Math.PI), foe, after >= 0 && after < 0.4 ? 0xFF9090 : 0xFFFFFF);
+        c.target = new double[] {0, fy, fz};
+
+        HatsuFx.Look look = mine ? null : fx.aura(c);
+        if (look != null) s.aura(look.feet()[0], look.feet()[1], look.feet()[2], 0, look.shape(), rgb, c.seed, c.beat, look.bulk(), look.focus());
+        fx.draw(s, c);
+        return s;
+    }
+
+    private static Pose hurt() {
+        Pose p = new Pose();
+        float[][] v = {{0, 0, 0, 0, 0, 0}, {-34, 0, 0, 0, 0, 0}, {20, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {-50, 10, 18, 0, 0, 0}, {-58, -10, -18, 0, 0, 0}, {-34, 0, 5, 0, 0, 0}, {-18, 0, -5, 0, 0, 0}};
+        for (PoseBone b : PoseBone.values()) { System.arraycopy(v[b.ordinal()], 0, p.of(b), 0, 6); p.weight[b.ordinal()] = 1; }
+        return p;
+    }
+
+    private double fallen(double floor, double t) { return papel.rompe < 0 || t < 0 ? 0 : Math.max(floor, -Pieces.GRAVITY * t * t / 2); }
+
+    private void aim(Escena s, double t, String camera) {
+        double when = Math.max(papel.golpe, papel.rompe);
+        switch (camera) {
+            case "cerca" -> s.camera(papel.cerca[0], papel.cerca[1], papel.cerca[2][0]);
+            case "ojos" -> { // por sus ojos: si se abre el suelo, cae con él
+                double hit = papel.golpe >= 0 && t > papel.golpe ? papel.temblor * Math.max(0, 1 - (t - papel.golpe) / 0.5) : 0, y = 1.62 + fallen(-1, t - papel.rompe), dip = papel.carga > 0 ? 0.05 * smooth((t + 2) / 2) * (t < 0 ? 1 : 0) : 0;
+                s.camera(new double[] {0.06 * hit * Math.sin(t * 95), y - dip + 0.07 * hit * Math.cos(t * 83), 0}, new double[] {0, y - 0.55 + 0.05 * hit * Math.sin(t * 71), 4.6}, 70);
+            }
+            default -> {
+                double k = smooth((t + 0.45) / 0.5), hit = papel.golpe >= 0 && t > papel.golpe ? papel.temblor * Math.max(0, 1 - Math.abs(t - when - 0.18) / 0.35) : 0;
+                double[] jolt = {0, 0.14 * hit * Math.sin(t * 90), 0.10 * hit * Math.cos(t * 77)};
+                s.camera(add(lerp(papel.lado[0], papel.lado[2], k), jolt, 1), add(lerp(papel.lado[1], papel.lado[3], k), jolt, 1), papel.lado[4][0]);
+            }
+        }
+    }
+
+    /** El primer modelo solo, girándolo. */
+    Escena alone(int w, int h, double turn, double tilt) {
+        Escena s = new Escena(w, h, place);
+        double far = papel.lejos;
+        s.camera(new double[] {-far * Math.sin(turn) * Math.cos(tilt), 1 + far * Math.sin(tilt), far * Math.cos(turn) * Math.cos(tilt)}, new double[] {0, 1, 0}, 40);
+        s.models = models;
+        double[] m = mul(move(0, 1, 0), mul(turn(0, Math.PI, 0), mul(scale(PX), move(-papel.centro[0], -papel.centro[1], -papel.centro[2]))));
+        s.bones(papel.modelos[0]).forEach((bone, p) -> s.bone(papel.modelos[0], bone, mul(m, move(p[0], p[1], p[2])), AuraPainter.mix(0xD6D0C8, rgb, 0.14F), AuraPainter.mix(AuraPainter.tone(rgb, true), 0xFFFFFF, 0.25F), 0.8));
+        return s;
+    }
+
+    /** Uso: repositorio salida, y después, de diez en diez, tandas: id nombre ancho alto DAY|NIGHT color carga piel cámara tiempo,tiempo… Con la cámara «sola», los tiempos son grados; de mil en adelante, desde arriba. */
+    public static void main(String[] a) throws Exception {
+        File repo = new File(a[0]), out = new File(a[1]);
+        for (int n = 2; n < a.length; n += 10) {
+            String name = a[n + 1], camera = a[n + 8];
+            Ensayo e = new Ensayo(repo, a[n], Escena.Place.valueOf(a[n + 4]), Integer.parseInt(a[n + 5], 16), Double.parseDouble(a[n + 6]), a[n + 7]);
+            int w = Integer.parseInt(a[n + 2]) * 2, h = Integer.parseInt(a[n + 3]) * 2;
+            double[] times = Arrays.stream(a[n + 9].split(",")).mapToDouble(Double::parseDouble).toArray();
+            IntStream.range(0, times.length).parallel().forEach(i -> {
+                double t = times[i];
+                try { ImageIO.write((camera.equals("sola") ? e.alone(w, h, Math.toRadians(t % 1000), Math.toRadians(t >= 1000 ? 60 : 14)) : e.draw(w, h, t, camera)).done(), "png", new File(out, "%s_%03d.png".formatted(name, i))); }
+                catch (Exception x) { throw new RuntimeException(x); }
+            });
+        }
+    }
+}

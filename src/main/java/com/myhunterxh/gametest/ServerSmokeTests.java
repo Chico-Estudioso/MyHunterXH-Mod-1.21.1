@@ -5,9 +5,12 @@ import com.myhunterxh.dimension.island.IslandSite;
 import com.myhunterxh.dimension.continent.ContinentSite;
 import com.myhunterxh.dimension.island.IslandShape;
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.client.hatsu.HatsuFx;
+import com.myhunterxh.client.hatsu.Looks;
 import com.myhunterxh.common.registry.ModCapabilities;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.mission.MafiaMissions;
@@ -16,6 +19,7 @@ import com.myhunterxh.nen.capability.NenCapability;
 import com.myhunterxh.story.underworld.UnderworldStory;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -161,6 +165,19 @@ public final class ServerSmokeTests {
             if (ServerSmokeTests.class.getResource(path) == null) missing.add(tech.id());
         }
         if (!missing.isEmpty()) helper.fail("Técnicas sin icono: " + missing);
+        helper.succeed();
+    }
+
+    /** Los Hatsus con aspecto propio son los mismos para el servidor, que avisa de ellos, y para quien los dibuja; y los sonidos que piden existen. */
+    @GameTest(template = FLOOR)
+    public static void hatsuLooksMatch(GameTestHelper helper) {
+        if (!HatsuLook.all().equals(Looks.all())) helper.fail("HatsuLook dice " + HatsuLook.all() + " y Looks " + Looks.all());
+        for (String id : Looks.all()) {
+            if (HatsuRegistry.get(id) == null) helper.fail("No hay técnica para el aspecto " + id);
+            for (HatsuFx.Cue cue : Looks.of(id).cues()) {
+                if (!BuiltInRegistries.SOUND_EVENT.containsKey(ResourceLocation.withDefaultNamespace(cue.sound()))) helper.fail(id + " pide un sonido que no existe: " + cue.sound());
+            }
+        }
         helper.succeed();
     }
 

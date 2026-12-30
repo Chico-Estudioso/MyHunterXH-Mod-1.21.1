@@ -1,0 +1,202 @@
+"""Enseña los Hatsus fuera del juego, con el mismo dibujo, los mismos modelos y los mismos gestos que usa el mod. Todo queda en build/hatsus/.
+
+    python dibujar.py prueba jajanken_rock [lado|cerca|ojos|sola] [-1.2 0.1 0.3 …]    una hoja rápida; sin tiempos, doce repartidos
+    python dibujar.py golpe jajanken_rock [ojos]                                      los fotogramas seguidos alrededor del golpe
+    python dibujar.py lamina jajanken_rock                                            la lámina para enseñar
+    python dibujar.py video jajanken_rock                                             de lado, por sus ojos, y sin cargar y de noche
+    python dibujar.py plantillas                                                      las siete plantillas en una lámina
+    python dibujar.py iguales [guardar]                                               ¿ha cambiado algún Hatsu ya aprobado al tocar una pieza común?
+
+Lo de cada uno está en hatsus.json, en «ensayos». El modelo se prepara antes: python ../modelos/hacer.py jajanken_rock
+"""
+import hashlib
+import json
+import subprocess
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+OUT, SRC = REPO / "build/hatsus", REPO / "src/main/java/com/myhunterxh/client"
+BACK, INK, SOFT = (20, 22, 26), (235, 238, 242), (150, 156, 166)
+TYPES = (("Potenciador", "FFD700", "gon"), ("Transmutador", "1E90FF", "killua"), ("Emisor", "FF2020", "leorio"), ("Conjurador", "32CD32", "kurapika"), ("Manipulador", "9B30FF", "illumi"), ("Especialista", "FF69B4", "pairo"))
+FPS = 24
+DATA = json.loads((HERE / "hatsus.json").read_text(encoding="utf-8"))
+PLAYS = DATA["ensayos"]
+
+
+def compiled():
+    """Compila solo si ha cambiado algo."""
+    gson = next(Path.home().glob(".gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.1*/*/gson-2.1*[0-9].jar"))
+    files = [SRC / "aura/AuraPainter.java", *(SRC / "pose" / f"{n}.java" for n in ("PoseClip", "PoseRig", "Pose", "PoseBone")), *(SRC / "hatsu").glob("*.java"), *HERE.glob("*.java"), *(HERE / "plantillas").glob("*.java")]
+    classes, stamp = OUT / "clases", OUT / "clases/hecho"
+    classes.mkdir(parents=True, exist_ok=True)
+    now = hashlib.md5(b"".join(f.read_bytes() for f in files)).hexdigest()
+    if not stamp.exists() or stamp.read_text() != now:
+        subprocess.run(["javac", "-encoding", "UTF-8", "-cp", gson, "-d", classes, *files], check=True)
+        stamp.write_text(now)
+    return f"{classes}{';' if sys.platform == 'win32' else ':'}{gson}"
+
+
+def shoot(sets, folder="fotos"):
+    """Cada tanda: (id, nombre, (ancho, alto), sitio, color, carga, piel, cámara, tiempos). Todas en el mismo arranque de Java. Devuelve las fotos de cada una."""
+    where = OUT / folder
+    where.mkdir(parents=True, exist_ok=True)
+    args = []
+    for who, name, size, place, color, charge, skin, camera, times in sets:
+        for old in where.glob(f"{name}_[0-9][0-9][0-9].png"):
+            old.unlink()
+        args += [who, name, *map(str, size), place, color, str(charge), skin, camera, ",".join(f"{t:.4f}" for t in times)]
+    subprocess.run(["java", "-cp", compiled(), "Ensayo", REPO, where, *args], check=True)
+    return [[where / f"{s[1]}_{i:03d}.png" for i in range(len(s[8]))] for s in sets]
+
+
+def begins(who, charge=1):
+    p = PLAYS[who]
+    return -(charge * p.get("carga", 0) + (p.get("espera", 0) if charge >= 1 else 0))
+
+
+def ends(who):
+    p = PLAYS[who]
+    return p.get("acaba", max(p.get("golpe", 0), p.get("rompe", 0)) + p.get("dura", 0) + 1.2)
+
+
+def type_of(who):
+    return TYPES[PLAYS[who].get("tipo", 0)]
+
+
+def contact(photos, file, columns):
+    first = Image.open(photos[0])
+    w, h = first.size
+    page = Image.new("RGB", (w * columns, h * -(-len(photos) // columns)))
+    for i, f in enumerate(photos):
+        page.paste(Image.open(f), (i % columns * w, i // columns * h))
+    page.save(OUT / file)
+    print(OUT / file)
+
+
+def sheet(title, rows, file, width=1800):
+    """rows: (texto, [(foto, pie)…]). Cada fila se reparte el ancho."""
+    big, small = ImageFont.truetype("segoeuib.ttf", 26), ImageFont.truetype("segoeui.ttf", 17)
+    fitted, y = [], 56 if title else 6
+    for text, cells in rows:
+        w = (width - 6 * (len(cells) + 1)) // len(cells)
+        first = Image.open(cells[0][0])
+        h = round(first.height * w / first.width)
+        fitted.append((text, cells, w, h, y))
+        y += (32 if text else 6) + h + 28
+    img = Image.new("RGB", (width, y + 4), BACK)
+    draw = ImageDraw.Draw(img)
+    draw.text((8, 10), title, font=big, fill=INK)
+    for text, cells, w, h, top in fitted:
+        draw.text((8, top + 2), text, font=small, fill=INK)
+        top += 30 if text else 4
+        for i, (photo, foot) in enumerate(cells):
+            x = 6 + i * (w + 6)
+            img.paste(Image.open(photo).resize((w, h), Image.LANCZOS), (x, top))
+            draw.text((x + 3, top + 2 + h), foot, font=small, fill=SOFT)
+    Path(file).parent.mkdir(parents=True, exist_ok=True)
+    # Una imagen del repositorio va en jpg, para que no pase de un mega.
+    img.save(file, **({"quality": 86, "optimize": True} if str(file).endswith(".jpg") else {"optimize": True}))
+    print(file, f"{Path(file).stat().st_size / 1e6:.2f} MB")
+
+
+def encode(job):
+    photos, file = job
+    frames = [Image.open(f).convert("RGB") for f in photos]
+    frames[0].save(file, save_all=True, append_images=frames[1:], duration=round(1000 / FPS), loop=0, quality=80, method=2)
+    return f"{file} {file.stat().st_size / 1e6:.1f} MB"
+
+
+def span(a, b):
+    return [a + i / FPS for i in range(round((b - a) * FPS))]
+
+
+# ── Órdenes ──────────────────────────────────────────────────────────────────
+
+def prueba(who, *rest):
+    camera = rest[0] if rest and rest[0].isalpha() else "lado"
+    times = [float(t) for t in rest if not t.isalpha()]
+    if not times:
+        a, b = begins(who) - 0.1, ends(who)
+        times = [0, 45, 90, 135, 180, 270, 1000, 1090] if camera == "sola" else [a + (b - a) * i / 11 for i in range(12)]
+    _, color, skin = type_of(who)
+    [photos] = shoot([(who, f"{who}_p", (560, 340), "DAY", color, 1, skin, camera, times)])
+    contact(photos, f"{who}_prueba.png", 4 if len(times) > 6 else 3)
+
+
+def golpe(who, camera="lado"):
+    hit = max(0, PLAYS[who].get("golpe", 0))
+    _, color, skin = type_of(who)
+    [photos] = shoot([(who, f"{who}_g", (560, 340), "DAY", color, 1, skin, camera, [hit + (i - 5) / FPS for i in range(16)])])
+    contact(photos, f"{who}_golpe.png", 4)
+
+
+def lamina(who):
+    p, (_, color, skin) = PLAYS[who], type_of(who)
+    say, full = p["lamina"], ends(who)
+    one = lambda name, size, camera, times, charge=1, look=(color, skin), place="DAY": (who, f"{who}_{name}", size, place, look[0], charge, look[1], camera, times)
+    acts, eyes, grow = say["momentos"], say.get("ojos", []), say.get("carga", [])
+    sets = [one("acto", (720, 405), "lado", [t for t, _ in acts])]
+    rows = [("De principio a fin", 0, acts)]
+    if p.get("modelos"):
+        sets.append(one("solo", (450, 400), "sola", [20, 60, 180, 1000]))
+        rows.insert(0, (say["modelo"], 1, [(0, "de frente"), (0, "de lado"), (0, "por detrás"), (0, "desde arriba")]))
+    if grow:
+        rows.insert(-1, ("La carga se nota", len(sets), grow))
+        sets.append(one("nivel", (450, 400), "cerca", [t for t, _ in grow]))
+    if eyes:
+        rows.append(("Por tus ojos", len(sets), eyes))
+        sets.append(one("ojos", (720, 405), "ojos", [t for t, _ in eyes]))
+    base = len(sets)
+    sets += [one(f"color{i}", (450, 400), say.get("color_camara", "cerca"), [say["color"]], 1, c[1:], "DAY" if i < 3 else "NIGHT") for i, c in enumerate(TYPES)]
+    photos = shoot(sets)
+    page = []
+    for text, k, cells in rows:
+        cells = [(f, foot) for f, (_, foot) in zip(photos[k], cells)]
+        page += [(text if i == 0 else "", cells[i:i + 3]) for i in range(0, len(cells), 3)] if len(cells) > 4 else [(text, cells)]
+    page.append(("Coge el color de quien lo lanza", [(photos[base + i][0], c[0] + ("" if i < 3 else ", de noche")) for i, c in enumerate(TYPES)]))
+    sheet(say["titulo"], page, OUT / f"{who}.png")
+
+
+def video(who):
+    _, color, skin = type_of(who)
+    size, last = (800, 450), ends(who)
+    sets = [(who, f"{who}_v1", size, "DAY", color, 1, skin, "lado", span(begins(who) - 0.35, last)), (who, f"{who}_v2", size, "DAY", color, 1, skin, "ojos", span(begins(who) - 0.35, last)),
+            (who, f"{who}_v3", size, "DAY", color, 0, skin, "lado", span(-0.4, last - 0.2)), (who, f"{who}_v4", size, "NIGHT", TYPES[1][1], 1, TYPES[1][2], "lado", span(begins(who) - 0.25, last))]
+    a, b, c, d = shoot(sets)
+    jobs = [(a, OUT / f"{who}.webp"), (b, OUT / f"{who}_ojos.webp"), (c + d, OUT / f"{who}_noche.webp")]
+    with ProcessPoolExecutor(3) as pool:
+        print(*pool.map(encode, jobs), sep="\n")
+
+
+def plantillas():
+    rows = [(k, v) for k, v in DATA["plantillas"].items() if "momentos" in v]
+    photos = shoot([(k, f"{k}_l", (560, 340), "DAY", type_of(k)[1], 1, type_of(k)[2], "lado", [t for t, _ in v["momentos"]]) for k, v in rows])
+    sheet("", [(f"{k}: {v['para']}", list(zip(p, (foot for _, foot in v["momentos"])))) for (k, v), p in zip(rows, photos)], REPO / "docs/img/hatsu-plantillas.jpg", 1500)
+
+
+def iguales(*save):
+    """Ocho momentos de cada Hatsu aprobado, en una huella. Si una pieza común cambia, dice cuáles se ven distintos."""
+    file = HERE / "aprobados.json"
+    known = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
+    names = [k for k, v in DATA["hatsus"].items() if v.get("estado") in ("dibujado", "aprobado", "juego")]
+    if not names:
+        raise SystemExit("No hay ninguno que comparar: mira los estados de hatsus.json")
+    sets = [(k, f"{k}_i", (320, 200), "DAY", type_of(k)[1], 1, type_of(k)[2], "lado", [begins(k) + (ends(k) - begins(k)) * i / 7 for i in range(8)]) for k in names]
+    now = {k: hashlib.md5(b"".join(Image.open(f).tobytes() for f in p)).hexdigest() for k, p in zip(names, shoot(sets))}
+    if save:
+        file.write_text(json.dumps(now, indent=2) + "\n", encoding="utf-8")
+        return print("Guardados:", *names)
+    changed = [k for k in names if known.get(k) != now[k]]
+    print("Se ven distintos:" if changed else "Todos iguales:", *(changed or names))
+    raise SystemExit(bool(changed))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2 or sys.argv[1] not in ("prueba", "golpe", "lamina", "video", "plantillas", "iguales"):
+        raise SystemExit(__doc__)
+    globals()[sys.argv[1]](*sys.argv[2:])

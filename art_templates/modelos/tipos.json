@@ -5,7 +5,11 @@
     "personaje": { "humano": true, "como_npc": true, "animaciones": ["idle", "walk", "attack", "cast"] },
     "jefe": { "humano": true, "como_npc": true, "animaciones": ["idle", "walk", "attack", "cast", "phase2", "death"] },
     "calamidad": { "animaciones": ["idle", "attack", "cast", "phase2", "death"] },
-    "presa": { "animaciones": ["idle", "walk", "attack", "cast"] }
+    "presa": { "animaciones": ["idle", "walk", "attack", "cast"] },
+    "hatsu": { "carpeta": "hatsu", "animaciones": [] },
+    "hatsu_piezas": { "carpeta": "hatsu", "sueltas": true, "animaciones": [] }
   },
-  "modelos": { "pegaso": "bestia", "cuadrupedo_alas": "bestia", "cuadrupedo": "bestia", "cuerpo_tramos": "bestia", "humanoide": "jefe" }
+  "modelos": { "pegaso": "bestia", "cuadrupedo_alas": "bestia", "cuadrupedo": "bestia", "cuerpo_tramos": "bestia", "humanoide": "jefe",
+    "jajanken_rock": "hatsu", "aguja": "hatsu_piezas", "cadena": "hatsu_piezas", "trozos": "hatsu_piezas" },
+  "flotan": { "jajanken_rock": ["arm_", "orbit_"] }
 }

@@ -35,7 +35,7 @@ public final class PlayerPoser {
         float aim = switch (f.focus()) {
             case GROUND, BODY, SKY, MIND, LEAP, STRINGS, RAISE, GUARD, EDGE -> 0.0F;
             default -> f.phase() == com.myhunterxh.network.CastPosePacket.Phase.CHARGE
-                    && (f.focus() == com.myhunterxh.hatsu.CastFocus.FIST || f.focus() == com.myhunterxh.hatsu.CastFocus.PALMS)
+                    && (f.focus() == com.myhunterxh.hatsu.CastFocus.FIST || f.focus() == com.myhunterxh.hatsu.CastFocus.ROCK || f.focus() == com.myhunterxh.hatsu.CastFocus.PALMS)
                     ? 0.0F : headPitch;
         };
 

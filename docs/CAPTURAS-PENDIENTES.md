@@ -27,8 +27,24 @@
    ```
    python art_templates/modelos/fotos.py registro.txt fotos bestia-
    ```
+   Para bajarlas de la CI ya juntas: `python art_templates/hatsus/nube.py <rama> guaridas [aura]`.
 
 El registro tiene que acabar en `CLIENTE OK`. Si pone `CLIENTE ERROR`, la línea dice qué ha fallado.
+
+## La Roca del Jajanken
+
+Rama `claude/blockbench-hatsus`. Cómo tiene que verse: la lámina de [`RECETA-HATSUS.md`](blockbench/RECETA-HATSUS.md). Las hace `rock(…)` en `client/dev/ClientCheck`, dentro de **`cliente (guaridas)`** y de
+**`cliente (guaridas, con mods)`**. Se bajan con `python art_templates/hatsus/nube.py claude/blockbench-hatsus guaridas hatsu-roca`.
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-roca-carga-1`, `-carga-2`, `-llena`, `-llena-lado` | Crece en el puño, los dedos se distinguen y el aura está en la mano, no en el cuerpo | 👁️ |
+| `hatsu-roca-vuela`, `-golpe` | Va del puño al pecho del otro, y se aplasta contra él. Grietas en el suelo, sin hueco todavía | 🔁 |
+| `hatsu-roca-revienta`, `-trozos`, `-se-va`, `-final` | El cráter y los trozos coinciden. Al final no queda nada en el aire | 👁️ |
+| `hatsu-roca-ojos-*` | La lleva tu brazo, la mira queda libre y nada se mete en el suelo ni en las paredes | 👁️ |
+| `hatsu-roca-noche`, `-noche-revienta` | Brillan el aura y las vetas. La piedra y el polvo, oscuros | 👁️ |
+| `hatsu-roca-aire`, `-aire-trozos` | Sin fogonazo ni grietas | 👁️ |
+| `hatsu-roca-sin-3d` | Las chispas de antes, sin nada nuevo | 👁️ |
 
 ## El aura
 
@@ -40,22 +56,24 @@ Las hace `auras(…)` en `client/dev/ClientCheck`, dentro de **`cliente (guarida
 
 | Foto | Qué se ve | Está bien si… | Estado |
 |---|---|---|---|
-| `aura-ten`, `-ken`, `-ryu`, `-ren` | Cada postura, de frente | Se distinguen sin leer cuál es, y al jugador se le ve entero por dentro | ⬜ |
-| `aura-estallido-1` a `-3` | El Ren al encenderse | Revienta, hay una onda en el suelo y suben piedras del bloque que se pisa | ⬜ |
-| `aura-muro` | En Ren, con un muro delante | **No se ve nada de aura por delante del muro**, solo lo que asome por encima | ⬜ |
-| `aura-ligera` | El Ren con el detalle en Ligera | Se reconoce, con menos color por dentro | ⬜ |
-| `aura-contorno` | El Ren con el contorno brillante puesto | Sale la línea alrededor del cuerpo | ⬜ |
-| `aura-ren-noche` | De noche | Brilla igual que de día, sin bordes negros | ⬜ |
-| `aura-corriendo` | Corriendo hacia un lado | Las puntas se echan hacia atrás | ⬜ |
-| `aura-ryu-golpe` | Un golpe en Ryu | Se hincha **en el brazo que pega**, no al lado | ⬜ |
-| `aura-carga-media`, `-llena`, `-aguantada` | Cargando un Hatsu con las dos palmas | Crece, tira hacia las manos y al llenarse salen jirones y líneas; luego se calma | ⬜ |
-| `aura-ko` | El Ko preparado | El cuerpo sin nada y todo **en el puño** | ⬜ |
-| `aura-poca` | Ken con el 4 % del aura | Más pequeña y apagada | ⬜ |
-| `aura-zetsu-recoge` | De Ren a Zetsu, a mitad | Se mete hacia el cuerpo | ⬜ |
-| `aura-ojos-ten`, `-ken`, `-ren`, `-estallido`, `-ko`, `-espada` | Desde los ojos | Llamas en los bordes y en la mano, y **la mira libre** | ⬜ |
-| `aura-enemigos` | Dos cazadores y un jefe ya en serio | Ten a la derecha de la foto, Ken a la izquierda y el jefe en Ren. **Las tres blancas** | ⬜ |
-| `aura-enemigos-gyo` | Los mismos, después de mirarlos con Gyo | Cada una de su color: roja, morada y dorada | ⬜ |
-| `aura-veinte` | Veinte en Ren | Se ven todas y ninguna sale en blanco o cuadrada | ⬜ |
+| `aura-ten`, `-ken`, `-ryu`, `-ren` | Cada postura, de frente | Se distinguen sin leer cuál es, y al jugador se le ve entero por dentro | 👁️ |
+| `aura-estallido-1` a `-3` | El Ren al encenderse | Revienta, hay una onda en el suelo y suben piedras del bloque que se pisa | 👁️ |
+| `aura-muro` | En Ren, con un muro delante | **No se ve nada de aura por delante del muro**, solo lo que asome por encima | 👁️ |
+| `aura-ligera` | El Ren con el detalle en Ligera | Se reconoce, con menos color por dentro | 👁️ |
+| `aura-contorno` | El Ren con el contorno brillante puesto | Sale la línea alrededor del cuerpo | 👁️ |
+| `aura-ren-noche` | De noche | Brilla igual que de día, sin bordes negros | 👁️ |
+| `aura-corriendo` | Corriendo hacia un lado | Las puntas se echan hacia atrás | 👁️ |
+| `aura-ryu-golpe` | Un golpe en Ryu | Se hincha **en el brazo que pega**, no al lado | 👁️ |
+| `aura-carga-media`, `-llena`, `-aguantada` | Cargando un Hatsu con las dos palmas | Crece, tira hacia las manos y al llenarse salen jirones y líneas; luego se calma | 👁️ |
+| `aura-ko` | El Ko preparado | El cuerpo sin nada y todo **en el puño** | 👁️ |
+| `aura-poca` | Ken con el 4 % del aura | Más pequeña y apagada | 👁️ |
+| `aura-zetsu-recoge` | De Ren a Zetsu, a mitad | Se mete hacia el cuerpo | 👁️ |
+| `aura-ojos-ten`, `-ken`, `-ren`, `-estallido`, `-ko`, `-espada` | Desde los ojos | Llamas en los bordes y en la mano, y **la mira libre** | 👁️ |
+| `aura-enemigos` | Dos cazadores y un jefe ya en serio | Ten a la derecha de la foto, Ken a la izquierda y el jefe en Ren. **Las tres blancas** | 👁️ |
+| `aura-enemigos-gyo` | Los mismos, después de mirarlos con Gyo | Cada una de su color: roja, morada y dorada | 👁️ |
+| `aura-veinte` | Veinte en Ren | Se ven todas y ninguna sale en blanco o cuadrada | 👁️ |
+
+Miradas el 2026-12-30 en el commit `ec9df2ed`, en los dos trabajos. **Dos cosas para más adelante:** en las de carga siguen la bola lisa y el círculo del suelo de antes, que se irán con cada Hatsu nuevo; y en `aura-ojos-ko`, la mesa que se lleva en la mano tapa el puño.
 
 En el registro, las líneas `AURA` dicen lo que cuesta con veinte: entera, ligera y apagada. En la nube dibuja el procesador, así que las imágenes por segundo solo sirven para comparar entre ellas.
 
@@ -82,13 +100,13 @@ Rama `claude/blockbench-modelos`. Cómo tiene que verse: [suelto](img/modelo-peg
 | `bestia-pegaso-corre` | Va a por un enemigo | Va al galope, no al paso | 👁️ |
 | `bestia-pegaso-ataca-1` a `-8` | El golpe entero | Se levanta de manos **antes** de que el enemigo se ponga rojo, y cae encima | 👁️ |
 | `bestia-pegaso-fundirse-…` (seis) | Los dos segundos de fundirse | La bestia sale **por detrás** de ti, se te mete en la espalda, tú te doblas y brotan las piezas | 👁️ |
-| `bestia-pegaso-delante`, `-detras` | Ya fundido | Se te ve la cara. **Los puños parecen cascos con su herradura y las dos piernas se distinguen** | 🔁 |
-| `bestia-pegaso-armadura`, `-tunica` | Fundido con diamante y con túnica | La armadura y la túnica no atraviesan ninguna pieza, sobre todo **en los puños y las botas nuevos** | 🔁 |
+| `bestia-pegaso-delante`, `-detras` | Ya fundido | Se te ve la cara. **Los puños parecen cascos con su herradura y las dos piernas se distinguen** | 👁️ |
+| `bestia-pegaso-armadura`, `-tunica` | Fundido con diamante y con túnica | La armadura y la túnica no atraviesan ninguna pieza, sobre todo **en los puños y las botas nuevos** | 👁️ |
 | `bestia-pegaso-aire-1`, `-aire-2` | En el aire | Las alas se abren y baten. La silueta clara es la marca del paso atrás y es normal | 👁️ |
 | `bestia-pegaso-rafaga-…` (seis) | La ráfaga desde fuera | La bestia sale por delante, pega con las dos manos y se deshace | 👁️ |
 | `bestia-pegaso-vuelve` | Al acabar la ráfaga | No queda ninguna bestia suelta | 👁️ |
-| `bestia-pegaso-manos`, `-manos-golpe-1`, `-golpe-2` | Tus dos puños, desde tus ojos | Se ven los dos, no tapan la mira y cada golpe mueve uno. **Se reconocen los cascos nuevos** | 🔁 |
-| `bestia-pegaso-ojos-rafaga-…` (tres) | La ráfaga desde tus ojos | **La mira queda libre y se ve a quién pegas.** La bestia va a un lado, más lejos que antes y medio transparente | 🔁 |
+| `bestia-pegaso-manos`, `-manos-golpe-1`, `-golpe-2` | Tus dos puños, desde tus ojos | Se ven los dos, no tapan la mira y cada golpe mueve uno. **Se reconocen los cascos nuevos** | 👁️ |
+| `bestia-pegaso-ojos-rafaga-…` (tres) | La ráfaga desde tus ojos | **La mira queda libre y se ve a quién pegas.** La bestia va a un lado, más lejos que antes y medio transparente | 👁️ |
 
 ### Fotos que nadie saca todavía
 

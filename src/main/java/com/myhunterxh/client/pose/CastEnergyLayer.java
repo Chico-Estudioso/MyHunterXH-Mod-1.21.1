@@ -1,6 +1,7 @@
 package com.myhunterxh.client.pose;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.myhunterxh.client.render.hatsu.HatsuRenderer;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.hatsu.CastFocus;
 import net.minecraft.client.Minecraft;
@@ -25,7 +26,7 @@ public final class CastEnergyLayer extends RenderLayer<AbstractClientPlayer, Pla
                        float headYaw, float headPitch) {
         CastPoses.Frame f = CastPoses.frame(player, partial);
         if (f == null || f.energy() <= 0.0F && f.flash() <= 0.0F || player.isInvisible() || !NenConfig.COMMON.enable3dModels.get()
-                || !NenConfig.COMMON.enable3dChargeOrb.get()) return;
+                || !NenConfig.COMMON.enable3dChargeOrb.get() || HatsuRenderer.isShowing(player)) return;
         Quaternionf camera = Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation();
         HumanoidArm main = player.getMainArm();
         float unit = scaleOf(pose);

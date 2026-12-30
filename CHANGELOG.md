@@ -13,8 +13,21 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 ## [Próximo] — En preparación
 
-El aura de llamas al cargar Nen, y un aspecto propio para cada Hatsu. Después, las otras ocho bestias, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
+Un aspecto propio para cada Hatsu, por lotes: del primero ya está la Roca. Después, las otras ocho bestias, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe la primera bestia.
+
+## [0.108.0] — 2026-12-30 — La Roca del Jajanken
+
+**El primer Hatsu con aspecto propio. Los otros 67 irán llegando por lotes.**
+
+- **Al cargarla**, toda el aura del cuerpo se va al puño y las losas de piedra llegan de una en una. Crece a tirones: a un tercio, a dos tercios y al llenarse.
+- **Al soltarla** sale disparada, se aplasta contra quien la recibe, se para un instante y revienta con el suelo. Los trozos caen, botan y vuelven a ser aura.
+- **Si no hay nadie delante**, sale, se para y se cae a trozos.
+- **En primera persona** la llevas en tu propio brazo.
+- Suena a piedra, y si estás cerca del golpe tiembla un poco la cámara.
+- Escondida con In, quien no puede verla no la ve.
+- Con `visuals_3d` apagado, las chispas de antes.
+- No cambian el daño, el coste, la recarga ni el alcance. El cráter es el mismo y se abre cuando la Roca revienta, un cuarto de segundo después.
 
 ## [0.107.0] — 2026-12-30 — El aura de llamas
 

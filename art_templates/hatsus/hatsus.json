@@ -1,0 +1,172 @@
+{
+  "plantillas": {
+    "golpe": {"para": "un puñetazo o un tajo que da de cerca", "clase": "RockFx, la propia Roca"},
+    "hilo": {
+      "para": "algo que va de la mano a quien lo recibe y los deja unidos", "clase": "plantillas/Hilo.java",
+      "momentos": [[-0.25, "se prepara en el puño"], [0.22, "sale culebreando"], [0.34, "llega y se enrolla"], [1.0, "tensa"], [1.98, "se deshace desde la mano"]]
+    },
+    "proyectil": {
+      "para": "algo que sale de la mano, vuela y da", "clase": "plantillas/Proyectil.java",
+      "momentos": [[-0.3, "se forma, de la punta a la cola"], [0.18, "sale estirada"], [0.27, "y con estela"], [0.36, "se clava y tiembla"], [1.62, "se deshace"]]
+    },
+    "rayo": {
+      "para": "algo que se mantiene de la mano a quien lo recibe", "clase": "plantillas/Rayo.java",
+      "momentos": [[0.06, "llega en dos saltos"], [0.16, "da"], [0.42, "entre golpe y golpe, fino"], [0.54, "engorda cada vez que pega"], [2.09, "se corta por la mano"]]
+    },
+    "onda": {
+      "para": "algo que sale del cuerpo hacia todos los lados", "clase": "plantillas/Onda.java",
+      "momentos": [[-0.15, "el aura crece"], [0.04, "se aprieta un instante"], [0.14, "revienta"], [0.36, "se abre"], [0.8, "llega justo a su alcance"]]
+    },
+    "zona": {
+      "para": "un trozo de suelo en el que pasa algo mientras dura", "clase": "plantillas/Zona.java",
+      "momentos": [[-0.15, "la mano al suelo"], [0.14, "corre hasta allí"], [0.34, "se abre de golpe"], [1.4, "no se está quieta"], [2.42, "avisa y se cierra"]]
+    },
+    "conjuro": {
+      "para": "una cosa que aparece, se queda y se va", "clase": "plantillas/Conjuro.java",
+      "momentos": [[-0.15, "el aura entre las manos"], [0.22, "los trozos salen de ahí"], [0.42, "y encajan"], [1.5, "respira y flota"], [2.72, "se suelta y se deshace"]]
+    },
+    "cuerpo": {
+      "para": "algo que se queda en el propio cuerpo", "clase": "plantillas/Cuerpo.java",
+      "momentos": [[-0.15, "el aura crece"], [0.1, "estalla"], [0.32, "los aros suben"], [0.62, "hasta la cabeza"], [1.7, "queda una señal en las manos"]]
+    }
+  },
+  "hatsus": {
+    "jajanken_rock": {
+      "lote": 1, "plantilla": "golpe", "silueta": "Un puño de piedra más grande que quien lo lleva", "movimiento": "Crece a tirones, sale recto y revienta el suelo",
+      "estado": "juego"
+    },
+    "big_bang_impact": {
+      "lote": 1, "plantilla": "golpe", "silueta": "El puño liso y pequeño; lo enorme es el agujero",
+      "movimiento": "Silencio, todo se para, y entonces salta el suelo en diez bloques"
+    },
+    "jajanken_scissors": {
+      "lote": 1, "plantilla": "golpe", "silueta": "Dos hojas largas que salen de los dedos en uve",
+      "movimiento": "Se abren, se cruzan de lado a lado y dejan el corte dibujado en el aire"
+    },
+    "nen_chain": {"lote": 1, "plantilla": "hilo", "silueta": "Tres cadenas finas que salen del suelo", "movimiento": "Suben alrededor de quien pillan y tiran de él hacia abajo"},
+    "judgment_chain": {"lote": 1, "plantilla": "hilo", "silueta": "Una sola cadena con una hoja en la punta", "movimiento": "Busca ella: gira en el aire, se clava en el pecho y da una vuelta"},
+    "dowsing_chain": {
+      "lote": 1, "plantilla": "hilo", "silueta": "Una vara corta con cadena y una bola al final",
+      "movimiento": "La bola da vueltas despacio, señala, y al segundo toque cae como una maza"
+    },
+    "bungee_gum": {"lote": 1, "plantilla": "hilo", "silueta": "Un cordón gordo que se afina en medio", "movimiento": "Se estira hasta casi romperse y tira de ti de golpe"},
+    "bungee_pull": {"lote": 1, "plantilla": "hilo", "silueta": "Un pegote plano en el otro, con hebras", "movimiento": "Se queda pegado y flojo; al segundo toque se encoge y lo trae"},
+    "lightning_palm": {"lote": 1, "plantilla": "rayo", "silueta": "Un rayo en abanico que sale de la palma", "movimiento": "Quebrado, cambia a cada salto y engorda cuando pega"},
+    "aura_burst": {"lote": 1, "plantilla": "onda", "silueta": "Media esfera que nace de la palma", "movimiento": "Se encoge a una canica y se abre en cúpula hasta cinco bloques"},
+    "rhythm_echo": {"lote": 1, "plantilla": "proyectil", "silueta": "Cabeza de dragón con la mandíbula abierta y el cuerpo detrás", "movimiento": "Ondula, abre la boca al llegar y muerde"},
+    "deme_chan": {"lote": 2, "plantilla": "conjuro", "silueta": "Aspiradora con boca, dientes y lengua", "movimiento": "Respira, tira hacia sí de lo que hay y se le hincha la tripa"},
+    "deep_purple": {"lote": 2, "plantilla": "conjuro", "silueta": "Siete soldados sin piernas, de humo", "movimiento": "Se despegan de una sola nube y cada uno va a lo suyo"},
+    "smoke_clone": {"lote": 2, "plantilla": "conjuro", "silueta": "Tu propia silueta, con los bordes deshilachados", "movimiento": "El humo se queda con tu forma cuando tú ya no estás"},
+    "fake_double": {"lote": 2, "plantilla": "conjuro", "silueta": "Tú, igual, con una línea de aura por el borde", "movimiento": "Sale de tu espalda dando un paso y se queda en guardia"},
+    "nen_barrier": {
+      "lote": 2, "plantilla": "conjuro", "silueta": "Un muro de placas que encajan como escamas",
+      "movimiento": "Se levanta del suelo de los lados al centro; se agrieta al acabar"
+    },
+    "nen_shield": {"lote": 2, "plantilla": "conjuro", "silueta": "Un disco curvo delante del brazo", "movimiento": "Se abre desde la mano y se ondula donde le dan"},
+    "aura_sense": {
+      "lote": 2, "plantilla": "conjuro", "silueta": "Un cristal de seis caras con un ojo de luz dentro",
+      "movimiento": "Flota, gira y manda un pulso; al estallar se parte en agujas"
+    },
+    "doctor_blythe": {"lote": 2, "plantilla": "conjuro", "silueta": "Enfermera alta y sin cara, con hilo y aguja", "movimiento": "Se inclina detrás de ti, cose tres puntadas y se va"},
+    "terpsichora": {
+      "lote": 2, "plantilla": "conjuro", "silueta": "Una muñeca de alambres sobre tu espalda, con hilos a tus brazos",
+      "movimiento": "Baila un paso por delante de ti: ella tira y tú vas"
+    },
+    "gravity_well": {"lote": 2, "plantilla": "zona", "silueta": "Un hueco negro con un aro que se cae hacia dentro", "movimiento": "Todo va hacia el centro: aro, polvo y hierba"},
+    "smoky_jail": {"lote": 2, "plantilla": "zona", "silueta": "Una jaula de barrotes de humo", "movimiento": "Los barrotes suben, se doblan y se cierran por arriba"},
+    "nen_ball": {"lote": 3, "plantilla": "proyectil", "silueta": "Una bola con otra dentro", "movimiento": "Pesa: sale despacio y hunde lo que toca"},
+    "nen_punch_ranged": {"lote": 3, "plantilla": "proyectil", "silueta": "Un puño de aura con su muñeca", "movimiento": "Sale girando como un tornillo y atraviesa"},
+    "nen_volley": {"lote": 3, "plantilla": "proyectil", "silueta": "De tres a seis estrellas pequeñas", "movimiento": "Se abren en abanico y cada una tuerce hacia el suyo"},
+    "star_rain": {"lote": 3, "plantilla": "proyectil", "silueta": "Siete estrellas gordas de cinco puntas", "movimiento": "Caen una detrás de otra, la del centro la última"},
+    "rose_bomb": {"lote": 3, "plantilla": "proyectil", "silueta": "Un capullo de rosa cerrado", "movimiento": "Cae en arco girando y al dar se abre pétalo a pétalo"},
+    "blood_lance": {"lote": 3, "plantilla": "proyectil", "silueta": "Una lanza larga de dos puntas, con gotas", "movimiento": "Va recta y al dar vuelve un hilo rojo hasta ti"},
+    "ripper_cyclotron": {"lote": 3, "plantilla": "proyectil", "silueta": "Un disco con dientes", "movimiento": "Se le da cuerda girando el brazo; muerde el suelo por donde pasa"},
+    "double_orb": {"lote": 3, "plantilla": "proyectil", "silueta": "Dos bolas unidas por un hilo", "movimiento": "Salen de cada mano, se cruzan girando y se funden al llegar"},
+    "nen_wave": {"lote": 3, "plantilla": "rayo", "silueta": "Un chorro ancho que se abre", "movimiento": "Empuja sin parar, con ondas que lo recorren hacia fuera"},
+    "nen_absorption": {"lote": 3, "plantilla": "rayo", "silueta": "Hebras que van hacia ti, no hacia él", "movimiento": "El aura del otro se le despega y te entra por la mano"},
+    "medical_nen": {"lote": 3, "plantilla": "rayo", "silueta": "Una cinta lisa y tranquila", "movimiento": "Late despacio y al llegar se reparte como agua"},
+    "aura_radiation": {"lote": 3, "plantilla": "onda", "silueta": "Un sol bajo de rayos cortos", "movimiento": "Late una vez y lo que toca se queda manchado"},
+    "flame_field": {"lote": 3, "plantilla": "zona", "silueta": "Llamas altas dentro de un aro bajo", "movimiento": "Prende desde el centro y las llamas se inclinan todas a la vez"},
+    "devils_gallery": {"lote": 3, "plantilla": "conjuro", "silueta": "Cartas negras en semicírculo", "movimiento": "Giran delante de ti; la que para algo se da la vuelta y lo devuelve"},
+    "aura_ward": {"lote": 4, "plantilla": "golpe", "silueta": "Seis puños seguidos hacia arriba", "movimiento": "Lo levanta y los puños caen de lado, cada vez más deprisa"},
+    "skin_fortification": {"lote": 4, "plantilla": "golpe", "silueta": "Una grieta recta que corre por el suelo", "movimiento": "Un golpe seco, medio segundo de nada, y la línea revienta entera"},
+    "chain_lightning": {"lote": 4, "plantilla": "rayo", "silueta": "Un rayo fino que va saltando", "movimiento": "Toca a uno, se para, y salta al siguiente más flojo"},
+    "electric_dash": {"lote": 4, "plantilla": "rayo", "silueta": "Tu estela hecha rayo, de pie", "movimiento": "Desapareces en chispas y sales por delante"},
+    "blink_step": {"lote": 4, "plantilla": "rayo", "silueta": "Un solo trazo entre dos siluetas tuyas", "movimiento": "La primera se queda un instante y se apaga"},
+    "frost_nova": {"lote": 4, "plantilla": "onda", "silueta": "Corona de púas de hielo", "movimiento": "Las púas crecen hacia fuera a tirones y se quedan"},
+    "nen_roar": {"lote": 4, "plantilla": "onda", "silueta": "Arcos que salen de la boca", "movimiento": "Tres anillos de sonido, uno detrás de otro"},
+    "speed_burst": {"lote": 4, "plantilla": "cuerpo", "silueta": "Rayas atrás, a la altura de los pies", "movimiento": "Dos remolinos en los tobillos mientras dura"},
+    "muscle_reinforce": {"lote": 4, "plantilla": "cuerpo", "silueta": "Brazos y hombros más anchos, de aura", "movimiento": "Se hinchan a golpes de corazón"},
+    "cookie_heal": {"lote": 4, "plantilla": "cuerpo", "silueta": "Una galleta mordida", "movimiento": "Se parte y las migas suben alrededor de ti"},
+    "nen_regen_boost": {"lote": 4, "plantilla": "cuerpo", "silueta": "Todo el aura en un solo puño, apretada", "movimiento": "Se junta dos veces, la segunda más pequeña y más blanca"},
+    "pin_needle": {"lote": 5, "plantilla": "proyectil", "silueta": "Cuatro alfileres con cabeza redonda", "movimiento": "Se clavan en manos y pies, uno por salto"},
+    "needle_curse": {"lote": 5, "plantilla": "proyectil", "silueta": "Una aguja con ojo y un hilo hasta tu dedo", "movimiento": "Se clava en la frente y el hilo da tirones"},
+    "hypnotic_needle": {"lote": 5, "plantilla": "proyectil", "silueta": "Una aguja que lleva una espiral", "movimiento": "Se clava y la espiral gira despacio sobre su cabeza"},
+    "spiritual_message": {"lote": 5, "plantilla": "proyectil", "silueta": "Lo que llevas en la mano, envuelto en aura", "movimiento": "Sale de punta y vuelve a tu mano dando vueltas"},
+    "nen_whisper": {
+      "lote": 5, "plantilla": "proyectil", "silueta": "Nada: solo aire doblado en anillos",
+      "movimiento": "El puño se para y el aire sale; todo se hunde hacia dentro antes de estallar"
+    },
+    "puppeteer_dance": {"lote": 5, "plantilla": "hilo", "silueta": "Hilos finos de los diez dedos a cada uno", "movimiento": "Mueves los dedos y ellos dan un paso a la vez"},
+    "spore_cloud": {"lote": 5, "plantilla": "zona", "silueta": "Una nube con sombreros de seta", "movimiento": "Caes de arriba, la sueltas y se posa despacio"},
+    "scale_powder": {"lote": 5, "plantilla": "onda", "silueta": "Escamas planas que brillan al girar", "movimiento": "Se abren como un abanico y caen meciéndose"},
+    "nen_insight": {"lote": 5, "plantilla": "cuerpo", "silueta": "La víctima cubierta de placas de oro", "movimiento": "El oro sube de los pies a la cabeza y se queda quieto"},
+    "texture_surprise": {"lote": 5, "plantilla": "cuerpo", "silueta": "Un pañuelo que te tapa de arriba abajo", "movimiento": "Pasa por delante de ti y detrás ya no hay nadie"},
+    "nen_vision": {"lote": 5, "plantilla": "cuerpo", "silueta": "Un aro alrededor de los ojos", "movimiento": "Se enciende y manda una línea que barre el suelo"},
+    "nen_copy": {"lote": 5, "plantilla": "cuerpo", "silueta": "Un libro abierto que pasa páginas", "movimiento": "Se para en una, y la página sale volando con tu última técnica"},
+    "aura_reading": {"lote": 5, "plantilla": "cuerpo", "silueta": "Una mira de tres aros sobre el otro", "movimiento": "Los aros giran, encajan y se quedan puestos"},
+    "gallery_fake": {"lote": 5, "plantilla": "conjuro", "silueta": "Un bloque de luz al lado del de verdad", "movimiento": "La mano izquierda toca y la derecha lo saca"},
+    "copy_object": {"lote": 5, "plantilla": "conjuro", "silueta": "Dos veces lo mismo, uno en cada mano", "movimiento": "El segundo se dibuja línea a línea desde la empuñadura"},
+    "rayo_vital": {
+      "lote": 6, "plantilla": "rayo", "silueta": "Un rayo liso con un corazón de luz en tu pecho",
+      "movimiento": "Se calienta: cada segundo más ancho y más blanco, y tú más apagado"
+    },
+    "control_sangre": {"lote": 6, "plantilla": "hilo", "silueta": "Gotas que flotan y se juntan en un látigo", "movimiento": "Salen de ellos, giran en tu mano y vuelven afiladas"},
+    "brazo_cable": {"lote": 6, "plantilla": "hilo", "silueta": "Tu mano suelta con un cable trenzado", "movimiento": "Sale con un golpe seco, agarra, y el cable se recoge girando"},
+    "marea": {"lote": 6, "plantilla": "onda", "silueta": "Una ola con cresta, no un aro", "movimiento": "Se levanta de tus pies, avanza entera y rompe al final"},
+    "aullido": {"lote": 6, "plantilla": "onda", "silueta": "La cabeza de un lobo de aura sobre la tuya", "movimiento": "Echas la cabeza atrás y el aire tiembla en capas"},
+    "mollogones": {"lote": 6, "plantilla": "conjuro", "silueta": "Cuatro brazos flacos con boca en la palma", "movimiento": "Salen de la espalda de dos en dos y no paran de buscar"}
+  },
+  "ensayos": {
+    "jajanken_rock": {
+      "dibujo": "RockFx", "modelos": ["jajanken_rock"], "gesto": "rock", "carga": 2, "espera": 0.35, "distancia": 4.6, "alcance": 5, "golpe": 0.15, "rompe": 0.29,
+      "empuje": [1.0, 2.6], "alza": [3, 1.5], "crater": [4, 6], "temblor": 1, "acaba": 1.9,
+      "lamina": {
+        "titulo": "Jajanken: Piedra",
+        "modelo": "El modelo: un puño de piedra partida, con el aura encendida por dentro",
+        "color": -0.1,
+        "carga": [[-2.0, "recién empezada"], [-1.55, "un tercio"], [-0.9, "dos tercios"], [-0.1, "llena"]],
+        "momentos": [[-1.2, "Carga: el aura del cuerpo se va al puño"], [-0.05, "Llena: tiembla y el suelo cede"], [0.1, "Sale disparada"], [0.17, "Golpea y se para un instante"], [0.42, "Revienta: cráter, onda y polvo"], [1.12, "Los trozos vuelven a ser aura"]],
+        "ojos": [[-0.05, "Cargada"], [0.1, "Al soltarla"], [0.34, "Revienta"]]
+      }
+    },
+    "hilo": {
+      "dibujo": "Hilo", "modelos": ["cadena"], "centro": [0, 8, -6], "lejos": 1.8, "gesto": "throw", "carga": 0.8, "dura": 1.4, "distancia": 5, "alcance": 5, "golpe": 0.28,
+      "temblor": 0.15, "lado": [[-6.4, 2.3, -0.4], [0, 1.1, 1.6], [-6.4, 2.3, -0.4], [0, 1.1, 2.4], [46]], "tipo": 3
+    },
+    "proyectil": {
+      "dibujo": "Proyectil", "modelos": ["aguja"], "centro": [0, 8, 4], "lejos": 2.6, "gesto": "throw", "carga": 0.8, "distancia": 5.6, "alcance": 10, "golpe": 0.32,
+      "empuje": [0.15, 0], "temblor": 0.15, "lado": [[-6.4, 2.3, -0.4], [0, 1.1, 1.6], [-6.4, 2.3, -0.4], [0, 1.1, 2.4], [46]], "tipo": 4
+    },
+    "rayo": {
+      "dibujo": "Rayo", "gesto": "palm", "mantiene": true, "dura": 2, "distancia": 5, "alcance": 7, "golpe": 0.12, "temblor": 0.1,
+      "lado": [[-6.4, 2.3, -0.4], [0, 1.1, 1.6], [-6.4, 2.3, -0.4], [0, 1.1, 2.4], [46]], "tipo": 1
+    },
+    "onda": {
+      "dibujo": "Onda", "gesto": "body", "carga": 1.0, "distancia": 3.6, "alcance": 5, "golpe": 0.25, "empuje": [1.6, 0], "alza": [3, 0], "temblor": 0.5,
+      "lado": [[-7.6, 3.4, -1.2], [0, 0.9, 0.6], [-8.0, 3.9, -1.4], [0, 0.7, 0.9], [46]], "tipo": 0
+    },
+    "zona": {
+      "dibujo": "Zona", "gesto": "ground", "carga": 0.6, "dura": 2.4, "distancia": 4.4, "alcance": 2.6, "golpe": 0.3, "temblor": 0.2,
+      "lado": [[-7, 3.4, -0.6], [0, 0.9, 2], [-7, 3.8, -0.8], [0, 0.8, 2.8], [46]], "tipo": 2
+    },
+    "conjuro": {
+      "dibujo": "Conjuro", "modelos": ["trozos"], "lejos": 3.4, "gesto": "clasp", "carga": 0.6, "dura": 1.8, "distancia": 6.5, "temblor": 0,
+      "lado": [[-5.6, 2.2, -1.6], [-0.5, 1.1, 1.4], [-5.6, 2.2, -1.6], [-0.5, 1.1, 1.4], [46]], "tipo": 3
+    },
+    "cuerpo": {
+      "dibujo": "Cuerpo", "gesto": "body", "carga": 0.7, "dura": 2.2, "distancia": 6.5, "temblor": 0,
+      "lado": [[-4.6, 1.9, 2.6], [0, 1.1, 0], [-4.6, 1.9, 2.6], [0, 1.1, 0], [44]], "tipo": 0
+    }
+  }
+}

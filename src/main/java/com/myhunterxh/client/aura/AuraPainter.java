@@ -220,15 +220,18 @@ public final class AuraPainter {
         disc(b[0], b[1], big);
         // Las puntas salen hacia fuera del cuerpo y se doblan hacia arriba, como una llama.
         float away = (float) Math.atan2(b[1] - FEET - 1.1F * DENSITY * cos, b[0] - WIDTH / 2.0F);
-        int many = s.bare() ? 9 : 8;
+        // Cuando es más grande que un puño lleva más, más finas y más tiradas hacia arriba: si no, parece una estrella.
+        float extra = Math.max(0, f.size - 0.45F);
+        int many = (s.bare() ? 9 : 8) + (int) (extra * 16);
+        float lift = 0.45F + Math.min(0.9F, 1.6F * extra), slim = (s.bare() ? 9 : 8) / (float) many;
         for (int k = 0; k < many; k++) {
             int key = seed * 37 + 5003 + k * 211, life = 4 + (int) (rnd(key, 1) * 3), when = beat + (int) (rnd(key, 2) * life), turn = Math.floorDiv(when, life);
             float age = Math.floorMod(when, life) / (float) (life - 1), way = (k + 0.5F + 0.5F * (rnd(key, turn + 3) - 0.5F)) / many * 6.2832F;
             float side = (float) Math.cos(way), up = (float) Math.sin(way), out = Math.max(0, (float) Math.cos(way - away)) * (s.bare() ? 0.2F : 0.6F);
-            float len = big * s.spikes * (0.35F + 0.45F * rnd(key, turn + 4) + 0.30F * Math.max(0, up) + out) * (0.65F + 0.45F * age), half = s.bare() ? 0.30F : 0.40F;
+            float len = big * s.spikes * (0.35F + 0.45F * rnd(key, turn + 4) + 0.30F * Math.max(0, up) + out) * (0.65F + 0.45F * age), half = (s.bare() ? 0.30F : 0.40F) * slim * (1 + 0.35F * Math.min(1, 3 * extra));
             triangle(new float[] {b[0] + (float) Math.cos(way - half) * big * 0.95F, b[1] + (float) Math.sin(way - half) * big * 0.95F},
                     new float[] {b[0] + (float) Math.cos(way + half) * big * 0.95F, b[1] + (float) Math.sin(way + half) * big * 0.95F},
-                    new float[] {b[0] + side * (big + len), b[1] + up * (big + len) + 0.45F * len});
+                    new float[] {b[0] + side * (big + len), b[1] + up * (big + len) + lift * len});
         }
     }
 
@@ -604,9 +607,9 @@ public final class AuraPainter {
 
     // --- Cuentas ---
 
-    private static int argb(int rgb, float alpha) { return (int) (Math.min(1, alpha) * 255) << 24 | rgb & 0xFFFFFF; }
+    public static int argb(int rgb, float alpha) { return (int) (Math.min(1, alpha) * 255) << 24 | rgb & 0xFFFFFF; }
 
-    static int mix(int a, int b, float t) {
+    public static int mix(int a, int b, float t) {
         int out = 0;
         for (int s = 16; s >= 0; s -= 8) out |= Math.round((a >> s & 255) * (1 - t) + (b >> s & 255) * t) << s;
         return out;
@@ -616,7 +619,7 @@ public final class AuraPainter {
      * El mismo color, más vivo o más oscuro. El vivo se corre hacia el amarillo, el cian o el magenta, que son los que más lucen, y el oscuro hacia el rojo,
      * el verde o el azul: así salen tres tonos distintos de cualquier color.
      */
-    static int tone(int rgb, boolean vivid) {
+    public static int tone(int rgb, boolean vivid) {
         float r = (rgb >> 16 & 255) / 255F, g = (rgb >> 8 & 255) / 255F, b = (rgb & 255) / 255F, max = Math.max(r, Math.max(g, b)), d = max - Math.min(r, Math.min(g, b));
         float h = d == 0 ? 0 : max == r ? (g - b) / d : max == g ? (b - r) / d + 2 : (r - g) / d + 4, sat = max == 0 ? 0 : d / max;
         // Dos que no siguen la regla: el rojo va al magenta y el dorado al ámbar, porque con el amarillo se ensucian de noche.
@@ -633,14 +636,14 @@ public final class AuraPainter {
         return out;
     }
 
-    static float rnd(int a, int b) {
+    public static float rnd(int a, int b) {
         int h = a * 0x9E3779B1 ^ b * 0x85EBCA77;
         h = (h ^ h >>> 15) * 0x2C1B3C6D;
         h = (h ^ h >>> 12) * 0x297A2D39;
         return ((h ^ h >>> 15) & 0xFFFFFF) / (float) 0x1000000;
     }
 
-    private static float noise(float x, float y, int seed) {
+    public static float noise(float x, float y, int seed) {
         int ix = (int) Math.floor(x), iy = (int) Math.floor(y);
         float fx = x - ix, fy = y - iy;
         fx = fx * fx * (3 - 2 * fx);

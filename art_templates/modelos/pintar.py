@@ -8,6 +8,7 @@ una cuadrícula de colores para ver si alguna cara está estirada o del revés.
 import json
 import math
 import sys
+from functools import lru_cache
 
 import numpy as np
 from PIL import Image
@@ -25,6 +26,9 @@ def noise(*key):
     h ^= h >> 13
     h = (h * 1274126177) & 0xFFFFFFFF
     return ((h ^ (h >> 16)) & 0xFFFF) / 65535.0
+
+
+AXIS = {"east": 0, "west": 0, "up": 1, "down": 1, "north": 2, "south": 2}
 
 
 def faces(cube):
@@ -46,6 +50,39 @@ LIGHT = {"up": 0.06, "north": 0.02, "south": -0.02, "east": 0.0, "west": 0.0, "d
 def edge(p, size, axis_out):
     """Lo cerca que está de un canto, en unidades: 0 es el borde."""
     return min((min(p[i], size[i] - p[i]) for i in range(3) if i != axis_out and size[i] > 1), default=9)
+
+
+@lru_cache(None)
+def grain(name, c):
+    return tuple(c[k] + noise(name, "junta", k, *c) for k in range(3))
+
+
+def facets(cube, p, wide):
+    """La roca está partida en facetas: a cuál pertenece este punto, cuál es la de al lado y lo lejos que queda la junta. Sigue de una cara a otra."""
+    name, best = cube["name"], []
+    at = [p[k] / wide for k in range(3)]
+    cell = [math.floor(v) for v in at]
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                c = (cell[0] + dx, cell[1] + dy, cell[2] + dz)
+                best.append((math.dist(at, grain(name, c)), c))
+    best.sort()
+    return best[0][1], best[1][1], (best[1][0] - best[0][0]) * wide
+
+
+def flat(p, face):
+    """El mismo punto sin contar lo hondo que está la cara: una junta casi paralela a ella la mancharía entera."""
+    axis = {"east": 0, "west": 0, "up": 1, "down": 1, "north": 2, "south": 2}[face]
+    return [3.5 + 11 * (face in ("east", "up", "north")) if k == axis else p[k] for k in range(3)]
+
+
+def lit_crack(cube, face, p):
+    """Por algunas juntas asoma la luz de dentro: 1 en el hilo y algo menos a los lados."""
+    if not cube["opt"].get("vein"):
+        return 0.0
+    a, b, gap = facets(cube, flat(p, face), 6.5)
+    return 0.0 if noise(cube["name"], "luz", *sorted((a, b))) < 0.45 else 1.0 if gap < 0.5 else 0.45 if gap < 1.1 else 0.0
 
 
 def tone(cube, face, p, s, t):
@@ -139,6 +176,31 @@ def tone(cube, face, p, s, t):
                 v -= 0.05  # las barbas, en espiga
         if along < 0.3:
             v -= 0.16 * (1 - along / 0.3)  # la sombra de las de encima
+    elif mat == "rock":  # facetas grandes de tonos distintos, juntas oscuras, cantos mordidos con la luz arriba y algún picotazo
+        cell, _, gap = facets(cube, flat(p, face), 6.5)
+        small, _, thin = facets(cube, [v + 40 for v in flat(p, face)], 3.2)
+        v = 0.50 + opt.get("shade", 0.0) + LIGHT[face] * 1.5 + 0.20 * (noise(name, "faceta", *cell) - 0.5) + 0.09 * (noise(name, "chica", *small) - 0.5)
+        near = edge(p, size, axis)
+        if near < 0.5 + 0.5 * noise(name, face, "canto", (ix + iy + iz) // 3):
+            v += 0.17 if axis == 1 and face == "up" or axis != 1 and p[1] > h - 1.1 else -0.12 if axis != 1 and p[1] < 1.1 else 0.07
+        if gap < 0.55:
+            v -= 0.26
+        elif gap < 1.05:
+            v += 0.08
+        elif thin < 0.35 and n > 0.35:
+            v -= 0.09
+        elif n > 0.965:
+            v -= 0.10
+        lit = lit_crack(cube, face, p)
+        if lit:
+            v = 1.0 if lit == 1 else v + 0.12
+    elif mat == "core":  # aura apretada: manchas claras con hilos casi blancos
+        cell, _, gap = facets(cube, p, 5.0)
+        v = 0.40 + 0.20 * noise(name, *cell) + (0.60 if gap < 0.7 else 0.25 if gap < 1.4 else 0)
+    elif mat == "aura":  # una cosa hecha de aura: lisa, clara por los cantos y con alguna veta que la recorre
+        near, along = edge(p, size, axis), max(range(3), key=lambda k: size[k])
+        vein = noise(name, "veta", int(p[along] * 0.7), int((p[(along + 1) % 3] + p[along] * 0.35) * 1.4))
+        v = 0.60 + opt.get("shade", 0.0) + LIGHT[face] * 1.1 + (0.30 if near < 0.5 else 0.12 if near < 1.0 and min(size) > 2 else 0.0) + (0.10 if vein > 0.80 else -0.08 if vein < 0.22 else 0.0)
     else:
         raise SystemExit("Material sin pintar: " + mat)
     if opt.get("inner") and axis == 2 and (w - p[0] if opt.get("mirrored") else p[0]) < 0.5:
@@ -197,7 +259,11 @@ def main():
                     k = quantize(tone(cube, face, p, s, t))
                     art[y, x] = (k, k, k, 255)
                     if cube["opt"].get("glow"):
-                        glow[y, x] = (k, k, k, 255)
+                        glow[y, x] = (k, k, k, max(110, k) if cube["mat"] == "core" else 255)
+                    elif cube["mat"] == "aura":  # brilla por los cantos
+                        glow[y, x] = (k, k, k, 210 if edge(p, cube["size"], AXIS[face]) < 0.5 else 70)
+                    elif cube["mat"] == "rock" and lit_crack(cube, face, p):
+                        glow[y, x] = (k, k, k, 255 if lit_crack(cube, face, p) == 1 else 110)
     if not test:
         features(model, art, glow)
     Image.fromarray(art).save(sys.argv[2])
