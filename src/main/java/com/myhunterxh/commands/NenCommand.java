@@ -555,7 +555,10 @@ public final class NenCommand {
             return 0;
         }
         for (com.myhunterxh.robe.Sticker s : com.myhunterxh.robe.Sticker.values()) NenCapabilityProvider.get(player).robe().earn(s);
-        com.myhunterxh.robe.Robes.give(player);
+        com.myhunterxh.robe.RobeState robe = NenCapabilityProvider.get(player).robe();
+        robe.reopen(); // para volver a probarla, o para quien la guardó sin querer
+        if (!com.myhunterxh.robe.Robes.canPaint(player)) player.getInventory().placeItemBackInInventory(new ItemStack(ModItems.HUNTER_ROBE.get()));
+        com.myhunterxh.robe.Robes.open(player);
         return 1;
     }
 

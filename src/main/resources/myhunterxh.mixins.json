@@ -16,6 +16,7 @@
     "UnseenParticlesMixin"
   ],
   "client": [
+    "CapeMixin",
     "PlayerLooksMixin",
     "PlayerModelMixin",
     "TitleAccess"

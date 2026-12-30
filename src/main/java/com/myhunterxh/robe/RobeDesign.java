@@ -39,6 +39,9 @@ public final class RobeDesign {
     public boolean collar() { return collar; }
     public List<Placed> stickers() { return stickers; }
 
+    /** Lo mismo pintado, con otras pegatinas. */
+    RobeDesign with(List<Placed> others) { return others.equals(stickers) ? this : new RobeDesign(pixels, cut, collar, others); }
+
     /** La misma, solo con las pegatinas que están en {@code owned}, sin repetir y sin pasarse del tope. */
     public RobeDesign only(Collection<Sticker> owned) {
         List<Placed> kept = new ArrayList<>();

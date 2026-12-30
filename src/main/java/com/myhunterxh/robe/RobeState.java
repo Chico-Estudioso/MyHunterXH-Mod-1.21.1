@@ -10,18 +10,25 @@ import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Set;
 
-/** El vestuario de un jugador: su única túnica, las pegatinas ganadas y lo que ha decidido no enseñar. */
+/**
+ * El vestuario de un jugador: su única túnica, las pegatinas ganadas y lo que ha decidido no enseñar. Mientras se pinta solo hay un
+ * <b>borrador</b>, que nadie ve ni se lleva puesto. Se la pone al guardarla para siempre, y desde ahí el dibujo no cambia.
+ */
 public final class RobeState {
 
     /** Nadie lleva nada. No se toca. */
     public static final CompoundTag NO_UNIFORM = new CompoundTag();
 
     private boolean owned, worn;
+    /** ¿Está el dibujo guardado para siempre? Quien la tenía de antes de que esto existiera todavía puede cambiarlo, una última vez. */
+    private boolean sealed;
     /** ¿Se la pone también la gente de su clan? */
     private boolean shared;
     /** Solo lo sabe el cliente, y de su propio jugador: si hay un clan al que vestir. */
     private boolean clan;
     private RobeDesign design = RobeDesign.BLANK;
+    /** Lo que se está pintando y todavía no es la túnica. */
+    private RobeDesign draft = RobeDesign.BLANK;
     private RobeDesign cutFrom;
     private CompoundTag uniform = NO_UNIFORM;
     private final Set<Sticker> earned = EnumSet.noneOf(Sticker.class);
@@ -32,17 +39,31 @@ public final class RobeState {
     /** ¿La lleva puesta ahora? */
     public boolean isWorn() { return owned && worn; }
     public RobeDesign design() { return design; }
+    public boolean isSealed() { return sealed; }
+    /** Lo que sale en el taller: el borrador o, ya guardada, la túnica. */
+    public RobeDesign draft() { return sealed ? design : draft; }
     public boolean isShared() { return shared; }
     public boolean hasClan() { return clan; }
     public Set<Sticker> earned() { return Collections.unmodifiableSet(earned); }
     public boolean hides(RobeExtra extra) { return hidden.contains(extra); }
     public Set<RobeExtra> hidden() { return Collections.unmodifiableSet(hidden); }
 
-    /** La primera vez se queda para siempre en su hueco, y puesta. Falso si ya tenía una. */
-    public boolean give() {
-        if (owned) return false;
-        owned = worn = dirty = true;
+    /** Guarda el borrador. No cambia nada de lo que se ve, ni se manda a nadie más. */
+    public void setDraft(RobeDesign next) { if (!sealed) draft = next.only(earned); }
+
+    /** Para siempre: el borrador pasa a ser la túnica, y se la pone. Falso si ya estaba guardada. */
+    public boolean seal() {
+        if (sealed) return false;
+        design = draft;
+        owned = worn = sealed = dirty = true;
         return true;
+    }
+
+    /** Vuelve a dejar pintarla. Solo lo hace una orden de operador. */
+    public void reopen() {
+        if (!sealed) return;
+        sealed = false;
+        draft = design;
     }
 
     public boolean earn(Sticker sticker) {
@@ -79,11 +100,12 @@ public final class RobeState {
         dirty = true;
     }
 
-    /** Guarda lo pintado, sin las pegatinas que no se haya ganado. */
-    public void setDesign(RobeDesign next) {
-        RobeDesign clean = next.only(earned);
-        if (clean.equals(design)) return;
-        design = clean;
+    /** Con la túnica ya guardada solo cambian las pegatinas, que se siguen ganando después. Las que no se haya ganado se caen. */
+    public void restick(RobeDesign from) {
+        if (!sealed) return;
+        RobeDesign next = design.with(from.stickers()).only(earned);
+        if (next.equals(design)) return;
+        design = next;
         dirty = true;
     }
 
@@ -108,6 +130,8 @@ public final class RobeState {
     public CompoundTag save() {
         CompoundTag tag = look();
         if (owned) tag.put("design", design.save());
+        tag.putBoolean("sealed", sealed);
+        if (!sealed && draft != RobeDesign.BLANK) tag.put("draft", draft.save());
         tag.putBoolean("shared", shared);
         tag.put("earned", names(earned.stream().map(Sticker::id).toList()));
         return tag;
@@ -120,6 +144,8 @@ public final class RobeState {
         clan = tag.getBoolean("clan");
         RobeDesign next = tag.contains("design") ? RobeDesign.load(tag.getCompound("design")) : RobeDesign.BLANK;
         if (!next.equals(design)) design = next; // el mismo objeto si no ha cambiado: el cliente no la vuelve a coser
+        sealed = tag.getBoolean("sealed");
+        draft = tag.contains("draft") ? RobeDesign.load(tag.getCompound("draft")) : design; // la de antes sigue por donde iba
         earned.clear();
         for (Tag t : tag.getList("earned", Tag.TAG_STRING)) {
             Sticker s = Sticker.byId(t.getAsString());
