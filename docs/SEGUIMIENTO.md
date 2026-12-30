@@ -493,15 +493,14 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 
 | Código | Qué | Estado |
 |---|---|---|
-| HV0 | Receta, ocho plantillas, piezas comunes, scripts y los 68 ordenados por parecido | 🔨 Hecho, en la rama `claude/blockbench-hatsus`. Falta lo que los dibuja dentro del juego |
-| HV1 | Lote 1: las tres del Jajanken y sus vecinas, cadenas, chicle, rayo y dragón (11) | 🔨 La Roca, dibujada. **Espera al autor.** Las otras diez, sin empezar |
+| HV0 | Receta, ocho plantillas, piezas comunes, scripts y los 68 ordenados por parecido | 🔀 #335 |
+| HV1 | Lote 1: las tres del Jajanken y sus vecinas, cadenas, chicle, rayo y dragón (11) | 🔨 La Roca, en el juego (🔀 #335). Las otras diez, sin empezar |
 | HV2 | Lote 2: lo que se conjura (11) | ⬜ |
 | HV3 | Lote 3: lo que se lanza (14) | ⬜ |
 | HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | ⬜ |
 | HV5 | Lote 5: agujas, hilos y lo que engaña (15) | ⬜ |
 | HV6 | Lote 6: los seis de nacimiento | ⬜ |
 
-> **A medias (30-dic-2026): la Roca dentro del juego. La rama `claude/blockbench-hatsus` no compila todavía.** Hecho: el modelo y el gesto `rock` en los recursos, `hatsu/HatsuLook`, `HatsuHitPacket`, el cráter 5 ticks después, y en `client/render/hatsu/` los modelos, los dibujos y el escenario (`HatsuStage`). Falta: `HatsuRenderer` (quién carga y a quién ha dado, `hit` y `phase`, `isShowing`, `hidesHands`, `aura`), avisarlo desde `CastPoses`, quitar la bola y el círculo de antes en `CastEnergyLayer` y `FirstPersonCast`, llevar el aura al puño en `AuraBody` y `AuraRenderer`, las chispas de antes con `visuals_3d` apagado, las fotos `hatsu-roca-*` de `ClientCheck`, las pruebas T311+ y el CHANGELOG 0.108.0. Nada de esto se ha visto en el juego.
 
 
 ### En paralelo
@@ -830,12 +829,30 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T308 | El aura de enemigos y jefes | #334 | 🔀 | Un cazador, un campamento y un jefe entero. ¿Se nota cuándo se pone serio? Blanca hasta mirarla con Gyo |
 | T309 | Lo que cuesta | #334 | 🔀 | Los fotogramas por segundo solo y con mucha gente, en completa y en ligera. Mejor si es con Sodium |
 | T310 | Con Iris y un paquete de sombras | #334 | 🔀 | ¿Tiene sus tonos o sale toda blanca? |
+| T311 | La Roca, de lejos y de cerca | #335 | 🔀 | Cargarla a un tercio, a medias y llena. ¿Se nota crecer? ¿Tiene peso el golpe? |
+| T312 | La Roca por tus ojos | #335 | 🔀 | **¿Molesta para apuntar?** ¿Vuelve bien lo que llevabas en la mano? |
+| T313 | La Roca sin nadie delante | #335 | 🔀 | ¿Se entiende que has fallado? |
+| T314 | El suelo que se abre | #335 | 🔀 | El cráter llega un cuarto de segundo después del daño. ¿Se siente a la vez que el golpe? |
+| T315 | El temblor y los sonidos de la Roca | #335 | 🔀 | ¿Sobran, o están bien? El temblor se baja en «Efectos de distorsión» de Minecraft |
+| T316 | La Roca de otro jugador, y con In | #335 | 🔀 | Con alguien al lado: ¿la ve? Y escondida con In, ¿deja de verla quien no lleva Gyo? |
 
 ---
 
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-30 — La Roca, dentro del juego (#335)
+
+- **Aprobado por el autor:** la Roca tal como estaba dibujada, y meterla ya.
+- **Hecho:** lo que dibuja un Hatsu dentro del juego, que vale para los otros 67. `HatsuRenderer` sabe quién carga y a quién ha dado, y `HatsuStage` lo dibuja con la luz y el suelo del sitio.
+- **Hecho:** su gesto propio, `rock`; el aura del cuerpo se va al puño; en primera persona la llevas en tu brazo. Mientras dura no salen la bola lisa ni el círculo de antes.
+- **Decidido:** el daño sigue siendo al soltar. El cráter se abre 5 ticks después, cuando se ve reventar.
+- **Añadido sin que nadie lo pidiera:** sonidos de piedra en cada tirón y un temblor corto de la cámara al golpear. Se quitan en una línea si no gustan (T315).
+- **Arreglado:** la prueba de fotos del aura fallaba a veces por enemigos que salían solos a la espalda de la cámara (#333).
+- **Arreglado:** `dibujar.py iguales` decía «todos iguales» sin haber mirado ninguno si no había ninguno en el estado que buscaba.
+- **Sin comprobar:** jugarla. Las fotos las saca la nube: [`CAPTURAS-PENDIENTES.md`](CAPTURAS-PENDIENTES.md).
+- **Sin probar por el autor:** T311–T316.
 
 ### 2026-12-30 — La base para rehacer los Hatsus
 

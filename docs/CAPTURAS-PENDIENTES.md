@@ -31,6 +31,21 @@
 
 El registro tiene que acabar en `CLIENTE OK`. Si pone `CLIENTE ERROR`, la línea dice qué ha fallado.
 
+## La Roca del Jajanken
+
+Rama `claude/blockbench-hatsus`. Cómo tiene que verse: la lámina de [`RECETA-HATSUS.md`](blockbench/RECETA-HATSUS.md). Las hace `rock(…)` en `client/dev/ClientCheck`, dentro de **`cliente (guaridas)`** y de
+**`cliente (guaridas, con mods)`**. Se bajan con `python art_templates/hatsus/nube.py claude/blockbench-hatsus guaridas hatsu-roca`.
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-roca-carga-1`, `-carga-2`, `-llena`, `-llena-lado` | Crece en el puño, los dedos se distinguen y el aura está en la mano, no en el cuerpo | ⬜ |
+| `hatsu-roca-vuela`, `-golpe` | Va del puño al pecho del otro, y se aplasta contra él. Grietas en el suelo, sin hueco todavía | ⬜ |
+| `hatsu-roca-revienta`, `-trozos`, `-se-va`, `-final` | El cráter y los trozos coinciden. Al final no queda nada en el aire | ⬜ |
+| `hatsu-roca-ojos-*` | La lleva tu brazo, la mira queda libre y nada se mete en el suelo ni en las paredes | ⬜ |
+| `hatsu-roca-noche`, `-noche-revienta` | Brillan el aura y las vetas. La piedra y el polvo, oscuros | ⬜ |
+| `hatsu-roca-aire`, `-aire-trozos` | Sin fogonazo ni grietas | ⬜ |
+| `hatsu-roca-sin-3d` | Las chispas de antes, sin nada nuevo | ⬜ |
+
 ## El aura
 
 Rama `claude/blockbench-aura`. Cómo tiene que verse: [`DISENO-AURA.md`](DISENO-AURA.md).

@@ -4,16 +4,14 @@ Lo aprendido con la Roca del Jajanken, para que los demás salgan antes y con la
 
 ![Las siete plantillas de movimiento, de cargar a desaparecer](../img/hatsu-plantillas.jpg)
 
-*Dibujos hechos fuera del juego, con el mismo código que usará dentro. La octava plantilla, `golpe`, es la propia Roca.*
+*Dibujos hechos fuera del juego, con el mismo código que se usa dentro. La octava plantilla, `golpe`, es la propia Roca.*
 
 ![La Roca del Jajanken, entera](../img/hatsu-roca.jpg)
 
 *La Roca, también fuera del juego: así es la lámina de cada uno.*
 
-**Cada Hatsu se escribe una sola vez.** Su dibujo no sabe nada de Minecraft: pide las cosas a un `Stage`. Uno es el ensayo, que hace las fotos y los vídeos; el otro será el juego. Así lo que se enseña fuera es lo
+**Cada Hatsu se escribe una sola vez.** Su dibujo no sabe nada de Minecraft: pide las cosas a un `Stage`. Uno es el ensayo, que hace las fotos y los vídeos; el otro es el juego (`client/render/hatsu/HatsuStage`). Así lo que se enseña fuera es lo
 que sale dentro.
-
-> **A medias.** El `Stage` del juego aún no está hecho: se hace cuando el autor dé el visto bueno a la Roca. Nada de esto se ve todavía en una partida.
 
 ## Los pasos
 
@@ -146,11 +144,15 @@ Los cuatro momentos, en segundos desde que se suelta. Los de la Roca, que son lo
 
 Cuando el autor diga que sí a uno:
 
-1. En `hatsus.json`, `"estado": "aprobado"`, y `python dibujar.py iguales guardar`. Desde ahí, si una pieza común cambia, avisa.
+1. En `hatsus.json`, `"estado": "juego"`, y `python dibujar.py iguales guardar`. Desde ahí, si una pieza común cambia, avisa.
 2. Otra vez `Taller.save('<id>')`: ahora el modelo ya va a `geo/hatsu/` y `textures/hatsu/`. Antes de aprobarlo se queda en `build/`.
-3. El dibujo de antes se queda como recambio, con `visuals_3d` apagado.
-4. **Lo lanzado con In sigue escondido** (`nen/in/Unseen`): a quien no puede verlo no se le manda.
-5. Su gesto en `CastFocus` si es nuevo, su foto en `ClientCheck` y lo que haya que mirar en [`CAPTURAS-PENDIENTES.md`](../CAPTURAS-PENDIENTES.md). Las fotos de la nube se bajan con `python nube.py <rama> <trabajo> <foto>`.
+3. **Su línea en dos listas:** `Looks` dice quién lo dibuja y `hatsu/HatsuLook.READY`, que el servidor avise. Si no dicen lo mismo, la CI falla (`hatsuLooksMatch`).
+4. **La carga llega sola** con la postura. **El golpe se avisa** desde la técnica con `HatsuLook.hit`. Las chispas de antes se quitan de ahí y pasan a `HatsuRenderer.before`: salen con `visuals_3d` apagado.
+5. **Lo lanzado con In sigue escondido** (`nen/in/Unseen`): esos dos avisos ya lo miran. Uno nuevo tiene que mirarlo también.
+6. **Lo que rompa el suelo**, con `HatsuLook.craterLater`, a la vez que se ve. El daño no espera.
+7. En su clase: `hands()`, hasta cuándo ocupa las manos en primera persona; `cues()`, lo que suena; `shock()`, lo que tiembla la cámara.
+8. **Probarlo sin nadie delante** (`c.struck` es null), donde no se rompen bloques (`c.crater` es 0) y sin suelo debajo (`c.spot` es null).
+9. Su gesto en `CastFocus` si es nuevo, sus fotos en `ClientCheck` (se copia `rock(…)`; `HatsuRenderer.still` para el tiempo en cada momento) y lo que haya que mirar en [`CAPTURAS-PENDIENTES.md`](../CAPTURAS-PENDIENTES.md). Las fotos de la nube se bajan con `python nube.py <rama> <trabajo> <foto>`.
 
 ## Fallos que ya han pasado
 
