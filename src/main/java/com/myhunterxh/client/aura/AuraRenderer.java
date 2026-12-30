@@ -12,6 +12,7 @@ import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.AuraLook;
+import com.myhunterxh.network.AuraTypePacket;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -64,6 +65,8 @@ public final class AuraRenderer {
     private static final Map<Integer, Limbs> LIMBS = new HashMap<>();
     /** Lo que ha contado el servidor de cada uno: lo grande que es y la que le queda. */
     private static final Map<Integer, int[]> TOLD = new HashMap<>();
+    /** De quiénes se sabe ya de qué color la tienen. */
+    private static final Map<Integer, AuraTypePacket> READ = new HashMap<>();
     private static final MultiBufferSource.BufferSource BUFFERS = MultiBufferSource.immediate(new ByteBufferBuilder(16 * 1024));
     private static int ticks;
     /** Lo que tarda el juego en colocarlas en cada imagen, en nanosegundos: lo que de verdad puede quitar fluidez. */
@@ -75,6 +78,9 @@ public final class AuraRenderer {
     public static boolean isOn() { return NenConfig.COMMON.enable3dModels.get() && NenConfig.COMMON.enable3dAura.get(); }
 
     static boolean isLight() { return NenConfig.COMMON.auraDetail.get() == AuraDetail.LIGERA; }
+
+    public static void learnt(AuraTypePacket type) { READ.put(type.entityId(), type); }
+    public static AuraTypePacket read(int entityId) { return READ.get(entityId); }
 
     public static void told(int entityId, int power, int fill) { TOLD.put(entityId, new int[] {power, fill}); }
 
@@ -97,9 +103,11 @@ public final class AuraRenderer {
         ticks++;
         if (mc.level == null) {
             TOLD.clear();
+            READ.clear();
             LIMBS.clear();
         } else if (ticks % 20 == 0) {
             TOLD.keySet().removeIf(id -> mc.level.getEntity(id) == null);
+            READ.keySet().removeIf(id -> mc.level.getEntity(id) == null);
             LIMBS.keySet().removeIf(id -> mc.level.getEntity(id) == null);
         }
         BODIES.values().removeIf(b -> {

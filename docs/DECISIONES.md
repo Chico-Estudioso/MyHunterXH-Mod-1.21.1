@@ -62,7 +62,6 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | Qué | Por qué importa |
 |---|---|
 | **Una Bola de Nen cargada tumba de un golpe a otra persona de tu nivel** | ¿Lo dejo así o hago que entre personas pegue menos? |
-| **El color del aura de un enemigo** ([el aura](DISENO-AURA.md#quién-la-ve)) | Enseña su tipo de Nen sin gastar el Gyo. Por defecto lo dejo, porque pediste verla en enemigos y jefes. Otra opción: que salga blanca hasta mirarlo con Gyo |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
 | **Blockbench** | Acceso o modelos: bestias, Calamidades, Corazón Carmesí, el Primero y las formas |
 | **Próximo ejecutable** | Espera a que lo digas |
@@ -72,6 +71,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 - ✅ **R18 a R21** (2026-12-27): La Caldera entera, como está en [`DISENO-LA-CALDERA.md`](DISENO-LA-CALDERA.md): su historia, el primer autómata, las tres distintas y la Prensa. **Es lo siguiente que se construye.**
 - ✅ **El aura nueva** (2026-12-30): entra como en los dibujos, y el cono y las partículas de antes se borran. El contorno brillante se queda como opción. Un ajuste deja elegir entre la completa, que viene de serie, y una más ligera.
+- ✅ **El aura de un enemigo** (2026-12-30): blanca hasta que lo miras con Gyo.
 - ✅ **Control de sangre** (2026-12-27): cuesta aura y un poco de sangre, no solo sangre.
 - ✅ **R6, R7, R8 y R13 a R17** (2026-12-27): todo lo de las razas, como está en [`DISENO-RAZAS.md`](DISENO-RAZAS.md), con dos cambios: los nombres son **Huésped, mollogones y Rampage**, y las formas de pelea duran 45 segundos en vez de un minuto. Ya están las tres primeras partes en el juego; faltan las aldeas y las formas.
 - ✅ **R1, R2, R3, R5 y R12** (2026-12-26): se reinicia lo que piensa la gente, alguien te ve renacer, el último enemigo es el Sin Nombre, la raza se elige, y el orden de las fases.

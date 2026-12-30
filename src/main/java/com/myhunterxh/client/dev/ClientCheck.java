@@ -595,6 +595,14 @@ public final class ClientCheck {
             photo(mc, "aura-enemigos");
             for (NenMentor boss : mc.level.getEntitiesOfClass(NenMentor.class, mc.player.getBoundingBox().inflate(16))) {
                 if (NenCapabilityProvider.get(boss).getActiveTechnique() != NenTechnique.REN) error("El aura del jefe no llega a quien lo mira");
+                if (NenCapabilityProvider.get(boss).getNenType() != NenType.UNKNOWN) error("El aura de un enemigo enseña su tipo sin mirarlo con Gyo");
+            }
+            server(p -> { NenCapabilityProvider.get(p).setGyoActiveTicks(40); NenCapabilityProvider.sync(p); });
+        });
+        then(70, () -> { // con el Gyo ya apagado: lo que se ha visto no se olvida
+            photo(mc, "aura-enemigos-gyo");
+            for (AbstractNenNpc foe : mc.level.getEntitiesOfClass(AbstractNenNpc.class, mc.player.getBoundingBox().inflate(16))) {
+                if (NenCapabilityProvider.get(foe).getNenType() == NenType.UNKNOWN) error("Mirado con Gyo, sigue blanco: " + foe.getName().getString());
             }
         });
         then(1, () -> server(ClientCheck::clear));
@@ -635,6 +643,7 @@ public final class ClientCheck {
         p.serverLevel().addFreshEntity(e);
         INenCapability cap = NenCapabilityProvider.get(e);
         cap.setNenUnlocked(true);
+        cap.setNenType(e instanceof NenMentor ? NenType.ENHANCER : t == NenTechnique.KEN ? NenType.MANIPULATOR : NenType.EMITTER);
         cap.setMaxAura(100);
         cap.setCurrentAura(100);
         Stances.enter(e, cap, t);

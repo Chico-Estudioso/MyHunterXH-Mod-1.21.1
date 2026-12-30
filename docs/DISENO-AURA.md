@@ -83,7 +83,8 @@ el rojo va al rosa vivo y el dorado al ámbar. Vale también para los colores qu
 - **En Zetsu no se ve nada,** ni a quien es invisible.
 - **Lo que se carga con In no se nota:** a los demás no les llega la carga, así que tampoco crece el aura.
 - **No se ve a través de las paredes.** La lámina de delante se acerca a la cámara, y se para antes de tocar un bloque.
-- El color de un enemigo dice de qué tipo es sin usar el Gyo. Antes no se le veía ningún aura.
+- **La de un enemigo sale blanca hasta que lo miras con Gyo,** porque el color dice de qué tipo es. Basta con tenerlo delante, a 24 bloques o menos y sin una pared en medio. Entonces coge su color y ya no lo pierde.
+  Es cosa de cada uno: lo que tú has mirado no se lo enseña a los demás. Los tuyos, la gente de tu clan y quien te enseña salen siempre de su color.
 
 ## Los ajustes
 
@@ -109,7 +110,7 @@ La onda (`wave`) va tumbada en el suelo y las piedras (`stone`) son cubos suelto
 | `AuraRenderer` | Ponerlas en el mundo, la onda y las piedras |
 | `FirstPersonAura` | Los bordes y las manos |
 | `Limbs` | Dónde tiene cada jugador las manos y los pies, para el Ryu, el Ko y la carga |
-| `nen/system/AuraLook` | Lo que el servidor cuenta de cada uno |
+| `nen/system/AuraLook` | Lo que el servidor cuenta de cada uno, y quién sabe ya de qué color es un enemigo |
 
 ## Lo que cuesta
 

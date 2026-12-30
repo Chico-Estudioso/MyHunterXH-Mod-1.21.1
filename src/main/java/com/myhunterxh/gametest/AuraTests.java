@@ -6,16 +6,23 @@ import com.myhunterxh.client.aura.AuraPainter.Focus;
 import com.myhunterxh.client.aura.AuraPainter.Shape;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEntities;
+import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.nen.NenTechnique;
+import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.AuraLook;
 import com.myhunterxh.nen.system.NenAuraGlow;
 import com.myhunterxh.nen.technique.Stances;
+import com.myhunterxh.network.AuraLookPacket;
+import com.myhunterxh.network.AuraTypePacket;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -51,6 +58,46 @@ public final class AuraTests {
         if (AuraLook.fill(boss, cap) >= AuraLook.PLENTY / 2) helper.fail("Aturdido se le tiene que ir");
         Stances.enter(boss, cap, NenTechnique.ZETSU);
         if (AuraLook.stance(boss, cap) != NenTechnique.ZETSU) helper.fail("En Zetsu no se le ve nada, sea quien sea");
+        helper.succeed();
+    }
+
+    /** El color de un enemigo es su tipo de Nen: solo lo sabe quien lo ha mirado con Gyo. */
+    @GameTest(template = FLOOR)
+    public static void enemiesAreWhiteUntilReadWithGyo(GameTestHelper helper) {
+        ServerPlayer p = MockPlayers.connect(helper.getLevel());
+        INenCapability cap = NenCapabilityProvider.get(p);
+        cap.setNenUnlocked(true);
+        BlockPos here = helper.absolutePos(new BlockPos(1, 2, 1)), there = here.south(3);
+        p.moveTo(here.getX() + 0.5, here.getY(), here.getZ() + 0.5, 0, 0);
+        WorldNpcEntity foe = ModWorldNpcs.CAZADOR_RENEGADO.get().create(helper.getLevel());
+        foe.moveTo(there.getX() + 0.5, there.getY(), there.getZ() + 0.5, 180, 0);
+        foe.setNoAi(true);
+        helper.getLevel().addFreshEntity(foe);
+        INenCapability his = NenCapabilityProvider.get(foe);
+        his.setNenUnlocked(true);
+        his.setNenType(NenType.EMITTER);
+        Stances.enter(foe, his, NenTechnique.TEN);
+        if (!AuraLookPacket.of(foe).nenType().equals(NenType.UNKNOWN.getSerialName())) helper.fail("A todos se les cuenta de qué tipo es un enemigo");
+        if (!AuraTypePacket.of(foe).nenType().equals(NenType.EMITTER.getSerialName())) helper.fail("A quien lo mira no le llega su tipo");
+        if (AuraLook.knows(p, foe)) helper.fail("Sin Gyo no se sabe de qué tipo es");
+        cap.setGyoActiveTicks(100);
+        if (!AuraLook.knows(p, foe)) helper.fail("Con el Gyo puesto y teniéndolo delante, se sabe");
+        p.setYRot(180);
+        p.setYHeadRot(180);
+        if (AuraLook.knows(p, foe)) helper.fail("De espaldas no se le está mirando");
+        p.setYRot(0);
+        p.setYHeadRot(0);
+        for (int y = 0; y < 3; y++) helper.getLevel().setBlockAndUpdate(here.offset(0, y, 1), Blocks.STONE.defaultBlockState());
+        if (AuraLook.knows(p, foe)) helper.fail("Con un muro en medio no se le ve");
+        for (int y = 0; y < 3; y++) helper.getLevel().setBlockAndUpdate(here.offset(0, y, 1), Blocks.AIR.defaultBlockState());
+        cap.setGyoActiveTicks(0);
+        NenMentor mentor = ModEntities.UVOGIN.get().create(helper.getLevel());
+        if (!AuraLook.knows(p, mentor)) helper.fail("Quien enseña no esconde su tipo");
+        mentor.setAuraGuard(NenConfig.COMMON.bossGuard.get().floatValue());
+        if (AuraLook.knows(p, mentor)) helper.fail("Peleando como jefe, sí");
+        if (!AuraLookPacket.of(p).nenType().equals(cap.getNenType().getSerialName())) helper.fail("El color de otro jugador se ve siempre");
+        foe.discard();
+        p.server.getPlayerList().remove(p);
         helper.succeed();
     }
 

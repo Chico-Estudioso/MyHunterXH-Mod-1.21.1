@@ -37,15 +37,26 @@ public final class ClientNenData {
         INenCapability cap = other.getData(ModCapabilities.NEN);
         cap.setNenUnlocked(look.on());
         cap.setNenActivated(look.on());
-        cap.setNenType(com.myhunterxh.nen.NenType.byName(look.nenType()));
+        com.myhunterxh.network.AuraTypePacket read = com.myhunterxh.client.aura.AuraRenderer.read(look.entityId());
+        cap.setNenType(com.myhunterxh.nen.NenType.byName(read == null ? look.nenType() : read.nenType()));
         cap.setActiveTechnique(com.myhunterxh.nen.NenTechnique.byName(look.technique()));
-        cap.nameless().setTint(look.tint());
+        cap.nameless().setTint(read == null ? look.tint() : read.tint());
         cap.nameless().setTitle(look.title());
         cap.prestige().show(Keepsake.Slot.REST, Keepsake.byId(look.rest()));
         cap.prestige().show(Keepsake.Slot.TRAIL, Keepsake.byId(look.trail()));
         cap.setHatsuCooldown(Innate.EYES, look.litEyes() ? Integer.MAX_VALUE : 0);
         com.myhunterxh.client.aura.AuraRenderer.told(look.entityId(), look.power(), look.fill());
         if (other instanceof net.minecraft.world.entity.player.Player player) player.refreshDisplayName();
+    }
+
+    /** El color de verdad del aura de un enemigo: se le ha mirado con Gyo. */
+    public static void applyType(com.myhunterxh.network.AuraTypePacket type) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || !(mc.level.getEntity(type.entityId()) instanceof LivingEntity other) || other == mc.player) return;
+        com.myhunterxh.client.aura.AuraRenderer.learnt(type);
+        INenCapability cap = other.getData(ModCapabilities.NEN);
+        cap.setNenType(com.myhunterxh.nen.NenType.byName(type.nenType()));
+        cap.nameless().setTint(type.tint());
     }
 
     /** El cuaderno de caza del jugador local. */

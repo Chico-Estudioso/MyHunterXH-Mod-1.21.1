@@ -49,7 +49,8 @@ Las hace `auras(…)` en `client/dev/ClientCheck`, dentro de **`cliente (guarida
 | `aura-poca` | Ken con el 4 % del aura | Más pequeña y apagada | ⬜ |
 | `aura-zetsu-recoge` | De Ren a Zetsu, a mitad | Se mete hacia el cuerpo | ⬜ |
 | `aura-ojos-ten`, `-ken`, `-ren`, `-estallido`, `-ko`, `-espada` | Desde los ojos | Llamas en los bordes y en la mano, y **la mira libre** | ⬜ |
-| `aura-enemigos` | Dos cazadores y un jefe ya en serio | Ten a la izquierda, Ken a la derecha y el jefe en Ren | ⬜ |
+| `aura-enemigos` | Dos cazadores y un jefe ya en serio | Ten a la derecha de la foto, Ken a la izquierda y el jefe en Ren. **Las tres blancas** | ⬜ |
+| `aura-enemigos-gyo` | Los mismos, después de mirarlos con Gyo | Cada una de su color: roja, morada y dorada | ⬜ |
 | `aura-veinte` | Veinte en Ren | Se ven todas y ninguna sale en blanco o cuadrada | ⬜ |
 
 En el registro, las líneas `AURA` dicen lo que cuesta con veinte: entera, ligera y apagada. En la nube dibuja el procesador, así que las imágenes por segundo solo sirven para comparar entre ellas.

@@ -3,10 +3,13 @@ package com.myhunterxh.nen.system;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.technique.GyoHandler;
 import com.myhunterxh.network.AuraLookPacket;
+import com.myhunterxh.network.AuraTypePacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,8 +22,10 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 /** Cuenta a los demás cómo se ve cada jugador y cada enemigo con Nen: su aura, su color y su título. Al ponerse a la vista y cada vez que cambia. */
@@ -29,8 +34,14 @@ public final class AuraLook {
 
     private static final int EVERY = 4;
     private static final Map<UUID, AuraLookPacket> LAST = new HashMap<>();
-    /** Los que alguien tiene o ha tenido a la vista, con lo último que se contó de ellos: null, si todavía nada. */
-    private static final Map<Mob, AuraLookPacket> MOBS = new IdentityHashMap<>();
+    /** Los que alguien tiene o ha tenido a la vista. */
+    private static final Map<Mob, Shown> MOBS = new IdentityHashMap<>();
+
+    /** Lo último que se contó de alguien, si es que se ha contado algo, y quién sabe ya de qué color es. */
+    private static final class Shown {
+        AuraLookPacket last;
+        final Set<UUID> known = new HashSet<>();
+    }
 
     /** Con esto o más, el aura se ve entera. */
     public static final int PLENTY = 8;
@@ -47,13 +58,34 @@ public final class AuraLook {
             if (!now.equals(LAST.put(p.getUUID(), now))) PacketDistributor.sendToPlayersTrackingEntity(p, now);
         }
         MOBS.keySet().removeIf(Entity::isRemoved);
-        MOBS.replaceAll((mob, last) -> {
+        MOBS.forEach((mob, shown) -> {
             INenCapability cap = NenCapabilityProvider.getOrNull(mob);
-            if (cap == null || last == null && !cap.isNenActivated()) return last;
+            if (cap == null || shown.last == null && !cap.isNenActivated()) return;
             AuraLookPacket now = AuraLookPacket.of(mob);
-            if (!now.equals(last)) PacketDistributor.sendToPlayersTrackingEntity(mob, now);
-            return now;
+            if (!now.equals(shown.last)) PacketDistributor.sendToPlayersTrackingEntity(mob, now);
+            shown.last = now;
+            for (ServerPlayer p : event.getServer().getPlayerList().getPlayers()) {
+                if (p.level() == mob.level() && !shown.known.contains(p.getUUID()) && knows(p, mob)) {
+                    shown.known.add(p.getUUID());
+                    PacketDistributor.sendToPlayer(p, AuraTypePacket.of(mob));
+                }
+            }
         });
+    }
+
+    /** Lo ancho que mira el Gyo: lo que cae en el medio de la pantalla, no solo bajo la mira. */
+    private static final double WIDE = 0.75;
+
+    /**
+     * ¿Sabe {@code p} de qué color es su aura? De los suyos y de quien enseña, siempre. De los demás, cuando los tiene delante con el Gyo puesto y sin nada en
+     * medio. Lo que se ha visto una vez ya no se olvida.
+     */
+    public static boolean knows(ServerPlayer p, Mob mob) {
+        if (Aim.friend(p, mob) || mob instanceof NenMentor mentor && !mentor.isBoss() && !mentor.isMentorHostile()) return true;
+        INenCapability cap = NenCapabilityProvider.get(p);
+        double range = RivalSheets.READ_RANGE * HunterAttributes.perceptionMult(cap);
+        if (!GyoHandler.isActive(cap) || !mob.isAlive() || mob.distanceToSqr(p) > range * range) return false;
+        return mob.getBoundingBox().getCenter().subtract(p.getEyePosition()).normalize().dot(p.getLookAngle()) > WIDE && p.hasLineOfSight(mob);
     }
 
     /**
@@ -80,8 +112,10 @@ public final class AuraLook {
         if (event.getTarget() instanceof ServerPlayer seen) PacketDistributor.sendToPlayer(by, AuraLookPacket.of(seen));
         else if (event.getTarget() instanceof Mob mob) {
             // Puede que el Nen se le despierte más tarde, así que se apunta igual.
-            AuraLookPacket last = MOBS.putIfAbsent(mob, null);
-            if (last != null) PacketDistributor.sendToPlayer(by, last);
+            Shown shown = MOBS.computeIfAbsent(mob, m -> new Shown());
+            if (shown.last == null) return;
+            PacketDistributor.sendToPlayer(by, shown.last);
+            if (shown.known.contains(by.getUUID())) PacketDistributor.sendToPlayer(by, AuraTypePacket.of(mob));
         }
     }
 

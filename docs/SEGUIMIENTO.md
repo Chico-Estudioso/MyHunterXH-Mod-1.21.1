@@ -806,7 +806,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T305 | Encender el Ren | #334 | 🔀 | ¿Tiene fuerza? ¿Se hace pesado de tanto usarlo? |
 | T306 | El aura en primera persona | #334 | 🔀 | En Ren y cargando un Hatsu. **¿Molesta para apuntar?** |
 | T307 | El Ryu y el Ko | #334 | 🔀 | Pegar, correr y saltar en Ryu. ¿Se ve ir al brazo y a las piernas? |
-| T308 | El aura de enemigos y jefes | #334 | 🔀 | Un cazador, un campamento y un jefe entero. ¿Se nota cuándo se pone serio? |
+| T308 | El aura de enemigos y jefes | #334 | 🔀 | Un cazador, un campamento y un jefe entero. ¿Se nota cuándo se pone serio? Blanca hasta mirarla con Gyo |
 | T309 | Lo que cuesta | #334 | 🔀 | Los fotogramas por segundo solo y con mucha gente, en completa y en ligera. Mejor si es con Sodium |
 | T310 | Con Iris y un paquete de sombras | #334 | 🔀 | ¿Tiene sus tonos o sale toda blanca? |
 
@@ -821,6 +821,7 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Hecho:** el aura de llamas en jugadores, enemigos y jefes: Ten, Ren, Ken, Ryu, Ko, Zetsu, el estallido, la carga de un Hatsu, correr, poca aura y la primera persona. Cómo está hecha: [`DISENO-AURA.md`](DISENO-AURA.md).
 - **Pedido por el autor:** fuera el cono y las partículas de antes. El contorno brillante se queda como opción, y otro ajuste deja elegir entre la completa y una más ligera.
 - **Decidido:** el contorno viene apagado, y en un servidor manda el servidor: deja ver a través de las paredes.
+- **Pedido por el autor:** la de un enemigo sale blanca hasta que lo miras con Gyo. Los tuyos y quien te enseña, siempre de su color.
 - **Decidido:** a un jefe se le ve en Ken, en Ren desde que se pone serio, y se le apaga al aturdirlo. Por dentro no cambia nada.
 - **Lo que cuesta:** pintarla lleva de 0,4 a 1,2 ms, y la pinta otro hilo. Son la mitad o menos que en la primera prueba, con el mismo dibujo.
 - **Sin comprobar:** nada se ha visto dentro del juego. Las fotos las saca la nube y están en [`CAPTURAS-PENDIENTES.md`](CAPTURAS-PENDIENTES.md). Iris con un paquete de sombras tampoco lo prueba la CI.

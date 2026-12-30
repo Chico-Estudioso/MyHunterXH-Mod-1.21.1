@@ -25,6 +25,7 @@ Las bestias, las personas y las Calamidades del Continente, y los cuerpos de la 
 - **Al correr** se echa hacia atrás, con poca aura encoge y parpadea, y con más nivel es algo mayor.
 - **En primera persona** sale por los bordes de la pantalla y en las manos. El centro queda libre para apuntar.
 - **Se ve en todos:** los demás jugadores, los enemigos con Nen y los jefes. A un jefe se le nota cuándo se pone serio y cuándo está aturdido.
+- **La de un enemigo sale blanca** hasta que lo miras con Gyo. Entonces coge el color de su tipo y ya no lo pierde.
 - **Tres ajustes** en `visuals_3d`: quitarla, dejarla ligera (`aura_detail`) y el contorno brillante de antes (`aura_outline`), que ahora viene apagado.
 - No cambia ningún número de daño, defensa ni coste.
 
