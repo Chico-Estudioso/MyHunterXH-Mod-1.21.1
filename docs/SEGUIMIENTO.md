@@ -844,6 +844,7 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Sin decidir:** si fabricar otra túnica deja empezar un dibujo nuevo. Está en [`DECISIONES.md`](DECISIONES.md). Ahora mismo, no.
 - **Cómo se ha hecho:** la falda y el cuello ya no son cajas, son tela que se calcula en cada imagen con las piernas, el torso, la cabeza y el aire. Fuera del juego se ha probado con casi cinco millones de puntos de pierna y ninguno la atraviesa. En la CI hay una versión corta de esa misma prueba.
 - **Comprobado:** renacer no toca el inventario, la armadura, el cofre de ender ni los cofres. Solo se va el Ojo de Aura, que vuelve con su dueño. La túnica y su borrador también se conservan.
+- **Visto en las fotos y arreglado:** en el taller la falda se abría como una campana, porque la pantalla gira el cuerpo de golpe y la tela lo tomaba por un giro de verdad; y la última fila de pegatinas pisaba el texto. Las fotos de andar no andaban: con la cámara fuera, el juego no escucha las teclas.
 - **La CI encontró dos fallos, ya arreglados:** las pruebas del brazo de cable y del rayo empezaban a veces antes de que cargara el terreno del enemigo, y las fotos de La Caldera salían sin terreno.
 - **Pedido por el autor:** no seguir con La Caldera. Se junta lo que hay, y a esperar.
 - **Sin probar en juego:** T311–T315.

@@ -51,7 +51,7 @@ public class RobeScreen extends NenScreen {
     private static final int CUTS_Y = 169;
     /** En la pregunta, el texto y sus dos botones. */
     private static final int ASK_X = 232, ASK_W = 214;
-    private static final int GRID = 22, GRID_COLS = 5;
+    private static final int GRID = 19, GRID_COLS = 6, GRID_ROWS = Math.ceilDiv(Sticker.values().length, GRID_COLS);
     private static final int ROW_H = 19;
     /** Cada cuánto se manda el borrador mientras se pinta, por si el juego se cierra de golpe. En ticks. */
     private static final int KEEP = 200;
@@ -392,9 +392,9 @@ public class RobeScreen extends NenScreen {
             if (on) g.fill(x, y + GRID - 3, x + GRID - 2, y + GRID - 2, GOOD);
             if (s == chosen) outline(g, x, y, GRID - 2, GRID - 2, GOLD);
             else if (hit(mouseX, mouseY, x, y, GRID - 2, GRID - 2)) outline(g, x, y, GRID - 2, GRID - 2, EDGE);
-            sticker(g, s, x + 1, y + 1, 18, mine ? 0xFFFFFFFF : 0xFF26222E);
+            sticker(g, s, x + 1, y + 1, 15, mine ? 0xFFFFFFFF : 0xFF26222E);
         }
-        int y = top() + 44 + 4 * GRID + 4;
+        int y = top() + 44 + GRID_ROWS * GRID + 4;
         boolean mine = cap.robe().earned().contains(chosen);
         NenUI.fitText(g, this.font, Component.translatable(chosen.key()), sideX(), y, SIDE_W, mine ? GOLD : OFF);
         lines(g, Component.translatable(chosen.key() + ".how"), sideX(), y + 12, SIDE_W, 3, mine ? TEXT : DIM);
@@ -472,7 +472,7 @@ public class RobeScreen extends NenScreen {
             boolean on = draft.stickers().stream().anyMatch(p -> p.sticker() == chosen);
             INenCapability cap = ClientNenData.localPlayer();
             boolean mine = cap != null && cap.robe().earned().contains(chosen);
-            out.add(new Act(tr(on ? "unstick" : "stick"), sideX(), t + 44 + 4 * GRID + 62, SIDE_W, 16,
+            out.add(new Act(tr(on ? "unstick" : "stick"), sideX(), t + 44 + GRID_ROWS * GRID + 62, SIDE_W, 16,
                     on || mine && draft.stickers().size() < Sticker.MAX, this::toggleSticker));
         }
         return out;

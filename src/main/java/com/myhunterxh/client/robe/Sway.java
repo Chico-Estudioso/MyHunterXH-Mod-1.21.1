@@ -23,6 +23,8 @@ public final class Sway {
 
     /** Usa el retraso que Minecraft ya lleva para la capa: así las dos se mueven a la vez. */
     static Wind of(AbstractClientPlayer p, float partial) {
+        // En una pantalla el juego dibuja con 1 y gira el cuerpo por su cuenta: no es un giro de verdad, y la falda se abriría como una campana.
+        if (partial == 1.0F) return Wind.NONE;
         if (p.isFallFlying() || p.getSwimAmount(partial) > 0.0F || p.hasPose(Pose.SLEEPING)) return Wind.NONE; // tumbado, cuelga a lo largo
         double x = Mth.lerp(partial, p.xCloakO, p.xCloak) - Mth.lerp(partial, p.xo, p.getX());
         double y = Mth.lerp(partial, p.yCloakO, p.yCloak) - Mth.lerp(partial, p.yo, p.getY());

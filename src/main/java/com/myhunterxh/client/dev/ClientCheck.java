@@ -342,6 +342,8 @@ public final class ClientCheck {
     private static int waited;
     private static int total;
     private static ArmorStand camera;
+    /** Lo que hay que repetir en cada tick mientras dure. */
+    private static Runnable eachTick;
 
     private ClientCheck() {}
 
@@ -359,6 +361,7 @@ public final class ClientCheck {
             finish(mc);
             return;
         }
+        if (eachTick != null && mc.player != null) eachTick.run();
         if (mc.screen != null) mc.getToasts().clear(); // un aviso de receta taparía la esquina
         if (mc.level == null || mc.player == null) {
             if (ConnectedCheck.isOn()) ConnectedCheck.outside(mc);
@@ -2433,8 +2436,8 @@ public final class ClientCheck {
         screen(mc, "tunica-ver", () -> new RobeScreen().at(RobeScreen.Tab.WARDROBE, RobeZone.BODY, painted(RobeCut.FACE), 20));
         screen(mc, "tunica-preguntar", () -> new RobeScreen().at(RobeScreen.Tab.PAINT, RobeZone.BODY, painted(RobeCut.FACE), 0).asking());
         screen(mc, "tunica-guardada", () -> new RobeScreen().at(RobeScreen.Tab.STICKERS, RobeZone.BODY, painted(RobeCut.FACE), 150).sealed());
-        // En el mundo, con la armadura encima y sin ella.
-        then(4, () -> outside(mc, 0.9, 1.3, 2.2));
+        // En el mundo, con la armadura encima y sin ella. Con el aura apagada, que taparía la tela.
+        then(4, () -> { outside(mc, 0.9, 1.3, 2.2); server(p -> { Stances.off(p, NenCapabilityProvider.get(p)); NenCapabilityProvider.sync(p); }); });
         then(6, () -> photo(mc, "tunica-con-armadura"));
         then(1, () -> server(p -> NenCapabilityProvider.get(p).robe().hide(EnumSet.of(RobeExtra.HELMET, RobeExtra.CHEST))));
         then(25, () -> photo(mc, "tunica-delante"));
@@ -2442,16 +2445,16 @@ public final class ClientCheck {
         then(4, () -> photo(mc, "tunica-detras"));
         then(1, () -> { outside(mc, 2.2, 1.2, 0.8); mc.options.keyShift.setDown(true); });
         then(8, () -> photo(mc, "tunica-agachado"));
-        then(1, () -> { mc.options.keyShift.setDown(false); mc.options.keyUp.setDown(true); });
-        then(9, () -> { outside(mc, 2.2, 1.2, 0.8); photo(mc, "tunica-andando"); });
-        then(2, () -> { outside(mc, 2.2, 1.2, 0.8); photo(mc, "tunica-andando-2"); });
-        then(1, () -> mc.options.keyUp.setDown(false));
+        then(1, () -> { mc.options.keyShift.setDown(false); stroll(mc, 2.2, 1.2, 0.8); });
+        then(14, () -> strolling(mc, "tunica-andando"));
+        then(6, () -> strolling(mc, "tunica-andando-2")); // media zancada después: la otra pierna
+        then(1, () -> eachTick = null);
         // El cuello, con la cabeza girada: es donde antes asomaban las esquinas. Y la capa de Minecraft, que va aparte.
         then(12, () -> { outside(mc, 1.0, 1.9, 1.5); mc.player.yBodyRot = mc.player.yBodyRotO = mc.player.getYRot() - 48; });
         then(1, () -> { mc.player.yBodyRot = mc.player.yBodyRotO = mc.player.getYRot() - 48; photo(mc, "tunica-cuello"); });
-        then(1, () -> { cape(mc.player); outside(mc, -1.6, 1.3, -1.9); mc.options.keyUp.setDown(true); });
-        then(9, () -> { outside(mc, -1.6, 1.3, -1.9); photo(mc, "tunica-capa-andando"); });
-        then(1, () -> mc.options.keyUp.setDown(false));
+        then(1, () -> { cape(mc.player); stroll(mc, -1.6, 1.3, -1.9); });
+        then(14, () -> strolling(mc, "tunica-capa-andando"));
+        then(1, () -> eachTick = null);
         for (CastFocus focus : List.of(CastFocus.PALMS, CastFocus.GROUND, CastFocus.SKY)) {
             then(12, () -> { outside(mc, 1.3, 1.3, 2.0); pose(mc, Phase.CHARGE, focus, NenType.TRANSMUTER, 60); });
             then(24, () -> photo(mc, "tunica-carga-" + focus.name().toLowerCase(java.util.Locale.ROOT)));
@@ -2468,6 +2471,7 @@ public final class ClientCheck {
             RobeState robe = NenCapabilityProvider.get(p).robe();
             robe.wear(false);
             robe.hide(Set.of());
+            Stances.rest(p, NenCapabilityProvider.get(p));
             p.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
             p.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
         }));
@@ -2771,6 +2775,20 @@ public final class ClientCheck {
         camera.yBodyRot = camera.yBodyRotO = yaw;
         mc.options.setCameraType(CameraType.FIRST_PERSON);
         mc.setCameraEntity(camera);
+    }
+
+    /** Echa a andar hacia delante con la cámara a su lado. Las teclas no sirven: con la cámara fuera, el juego no las escucha. */
+    private static void stroll(Minecraft mc, double dx, double dy, double dz) {
+        eachTick = () -> {
+            Vec3 ahead = Vec3.directionFromRotation(0, mc.player.getYRot()).scale(0.2);
+            mc.player.setDeltaMovement(ahead.x, mc.player.getDeltaMovement().y, ahead.z);
+            outside(mc, dx, dy, dz);
+        };
+    }
+
+    private static void strolling(Minecraft mc, String name) {
+        if (mc.player.walkAnimation.speed() < 0.3F) error("En " + name + " no se anda");
+        photo(mc, name);
     }
 
     // ── Fotos ─────────────────────────────────────────────────────────────────

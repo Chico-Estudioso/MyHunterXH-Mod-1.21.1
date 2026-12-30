@@ -27,6 +27,7 @@ Las bestias, las personas y las Calamidades del Continente, y los cuerpos de la 
 - **El cuello alto gira con la cabeza.** Antes se te salían las esquinas al mirar a un lado.
 - **La capa de Minecraft** va pegada a la espalda también cuando te inclinas, peleas o cargas un Hatsu.
 - La gente de tu clan se mueve igual con la suya.
+- En el taller, la última fila de pegatinas ya no tapa el texto.
 
 ## [0.107.0] — 2026-12-30 — El aura de llamas
 
