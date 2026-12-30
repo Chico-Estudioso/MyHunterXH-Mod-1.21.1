@@ -34,6 +34,10 @@ public final class Cast {
     public double[] aim = {0, 0, 1};
     /** Los pies de quien lo recibe, ahora y cuando le dio. Null si no le ha dado a nadie. */
     public double[] target, struck;
+    /** Segundos desde el segundo toque, en los que van en dos: por debajo de cero, aún no. */
+    public double again = -1;
+    /** El pecho de los demás a los que ha dado, si da a varios. */
+    public double[][] others = {};
     /** A qué altura tiene el pecho quien lo recibe, y lo que abulta desde el centro. */
     public double tall = 1.05, wide = 0.3;
     /** El centro del bloque donde se abre el suelo, y hasta dónde se abre: 0 si ahí no se rompe. Null si no hay suelo debajo. */

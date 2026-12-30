@@ -70,8 +70,9 @@ public final class Pieces {
 
     /** Un aro de luz tumbado alrededor de algo. {@code high}: su medio alto. */
     public static void hoop(Stage s, Cast c, double[] mid, double r, double high, double alpha) {
-        for (int k = 0; k < 20; k++) {
-            double a = k / 20.0 * 6.2832, b = (k + 1) / 20.0 * 6.2832;
+        int many = r > 3 ? 56 : 20;
+        for (int k = 0; k < many; k++) {
+            double a = k / (double) many * 6.2832, b = (k + 1) / (double) many * 6.2832;
             double[] p = {mid[0] + Math.cos(a) * r, mid[1], mid[2] + Math.sin(a) * r}, q = {mid[0] + Math.cos(b) * r, mid[1], mid[2] + Math.sin(b) * r}, up = {0, high, 0};
             s.glow(new double[][] {add(p, up, 1), add(q, up, 1), add(q, up, 0.3), add(p, up, 0.3)}, plain(c.pale()), 0xFFFFFF, alpha);
             s.glow(new double[][] {add(p, up, 0.3), add(q, up, 0.3), add(q, up, -1), add(p, up, -1)}, plain(c.vivid()), 0xFFFFFF, alpha * 0.7);
@@ -201,6 +202,58 @@ public final class Pieces {
         if (left < 1) flecks(s, c, at, 5, key, left, 1);
     }
 
+    // ── Tajos, cúpulas y suelo que salta ─────────────────────────────────────
+
+    /** Un tajo en arco alrededor de {@code mid}. {@code left} y {@code front}: hacia dónde caen su izquierda y su frente, con el largo del radio. Lo demás, como en el pintor. */
+    public static void slash(Stage s, Cast c, double[] mid, double[] left, double[] front, int key, double half, double come, double much, double fat) {
+        float gone = notch(much, 12), on = notch(come, 12), wide = notch(fat, 32), open = notch(half, 64);
+        if (gone <= 0 || on <= 0) return;
+        int seed = c.seed + key;
+        s.sheet(mid, scaled(left, -1), front, new Print(List.of("slash", c.rgb, seed, open, on, gone, wide), FxPainter.SLASH, FxPainter.SLASH, p -> FxPainter.slash(p, c.rgb, seed, open, on, gone, wide)), 0xFFFFFF, 1);
+    }
+
+    /**
+     * Una bola de aura hueca, a facetas: se ve sobre todo el borde. Lo que caiga por debajo de {@code low} no se dibuja.
+     *
+     * @param strong lo que tapa, de 0 a 1
+     * @param gone   de 0 a 1: las facetas que ya han saltado
+     */
+    public static void dome(Stage s, Cast c, double[] mid, double r, double low, double strong, double gone) {
+        int around = 24, high = 12;
+        for (int j = 0; j < high; j++) for (int i = 0; i < around; i++) {
+            double b0 = Math.PI * (j / (double) high - 0.5), b1 = Math.PI * ((j + 1) / (double) high - 0.5), a0 = i * 6.2832 / around, a1 = (i + 1) * 6.2832 / around, b = (b0 + b1) / 2, a = (a0 + a1) / 2;
+            if (mid[1] + r * Math.sin(b1) < low) continue;
+            float any = AuraPainter.rnd(c.seed + i * 31 + j, 5), flick = AuraPainter.rnd(c.seed + i * 17 + j * 3, c.beat);
+            double away = gone > 0 ? Math.max(0, gone * 1.4 - any * 0.4) : 0;
+            if (away >= 1) continue;
+            double[] n = {Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)}, at = add(mid, n, r), look = norm(sub(s.eye(), at));
+            double rim = Math.pow(1 - Math.abs(dot(n, look)), 2.2), alpha = strong * (0.07 + 0.80 * rim + (flick > 0.9 ? 0.16 : 0)) * (1 - away);
+            if (alpha < 0.02) continue;
+            double out = r * (1 + 0.10 * away), k = 1 - 0.7 * away;
+            double[][] q = new double[4][];
+            double[][] ab = {{a0, b1}, {a1, b1}, {a1, b0}, {a0, b0}};
+            double[] centre = add(mid, n, out);
+            for (int v = 0; v < 4; v++) q[v] = lerp(centre, add(mid, new double[] {Math.cos(ab[v][0]) * Math.cos(ab[v][1]), Math.sin(ab[v][1]), Math.sin(ab[v][0]) * Math.cos(ab[v][1])}, out), k);
+            for (double[] v : q) v[1] = Math.max(low, v[1]);
+            s.glow(q, plain(rim > 0.45 ? c.pale() : c.vivid()), 0xFFFFFF, Math.min(1, alpha));
+        }
+    }
+
+    /** El suelo salta en corros que corren hacia fuera, de {@code from} a {@code to} bloques. {@code ago}: segundos desde que empieza; {@code fast}: bloques por segundo. */
+    public static void quake(Stage s, Cast c, double[] at, double from, double to, double ago, double fast, double high) {
+        for (double r = from; r <= to; r += 1.15) {
+            double when = ago - (r - from) / fast;
+            if (when < 0 || when > 0.62) continue;
+            int many = (int) (r * 4.2);
+            for (int k = 0; k < many; k++) {
+                int key = c.seed + (int) (r * 100) + k * 13;
+                double a = (k + 0.7 * AuraPainter.rnd(key, 1)) / many * 6.2832, d = r + 0.5 * AuraPainter.rnd(key, 2), x = at[0] + Math.cos(a) * d, z = at[2] + Math.sin(a) * d, v = high * (0.55 + 0.7 * AuraPainter.rnd(key, 3)) * (1 - 0.35 * r / to);
+                double y = v * when - GRAVITY * when * when / 2, big = 0.45 + 0.5 * AuraPainter.rnd(key, 4);
+                if (y > -0.4) s.bit(new double[] {x, s.floor(x, z) + y - big * 0.3, z}, new double[] {when * 5 * Math.sin(a), k + when * 2, -when * 5 * Math.cos(a)}, big, k % 3 == 0 ? Stage.Bit.UNDER : Stage.Bit.TOP);
+            }
+        }
+    }
+
     // ── Hilos y cadenas ──────────────────────────────────────────────────────
 
     /** Una cuerda entre dos puntos. {@code sag}: lo que cuelga en medio; {@code whip}: lo que culebrea, en bloques. */
@@ -260,5 +313,25 @@ public final class Pieces {
             if (k > 0) s.bone(model, i == 0 ? "tip" : "link", mul(facing(at, way, i % 2 * Math.PI / 2), scale(PX * size * (0.5 + 0.5 * k))), tint, shine, Math.min(1, glow + 1 - k));
             if (k < 1) flecks(s, c, at, 2, i * 7, (float) k, 1);
         }
+    }
+
+    /**
+     * Una cuerda de chicle por un camino, sin juntas: un taco del modelo, estirado de punto a punto.
+     *
+     * @param wide lo gordo que es en cada punto, en bloques: 0 es la mano y 1, la otra punta
+     */
+    public static void gum(Stage s, String model, double[][] path, java.util.function.DoubleUnaryOperator wide, int tint, int shine, double glow) {
+        for (int i = 0; i + 1 < path.length; i++) {
+            double[] d = sub(path[i + 1], path[i]);
+            double l = length(d), w = wide.applyAsDouble((i + 0.5) / (path.length - 1));
+            if (l < 0.001 || w <= 0.004) continue;
+            s.bone(model, "cord", mul(facing(lerp(path[i], path[i + 1], 0.5), d, 0), scale(w / 6, w / 6, (l + w * 0.35) / 8)), tint, shine, glow);
+        }
+    }
+
+    /** Una curva suave por tres puntos de apoyo: sale de {@code a} hacia {@code b} y llega a {@code d} desde {@code c}. */
+    public static double[] bend(double[] a, double[] b, double[] c, double[] d, double u) {
+        double[] p = lerp(a, b, u), q = lerp(b, c, u), r = lerp(c, d, u);
+        return lerp(lerp(p, q, u), lerp(q, r, u), u);
     }
 }

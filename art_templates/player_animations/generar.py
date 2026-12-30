@@ -127,6 +127,15 @@ rel=P(waist=(22,-34,0),r=(-.6,6.4,-13.4),l=(8,8,4),rl=(36,0,3),ll=(-28,0,-3),rpo
 add('throw',clip([(0,N,'linear'),(.34,c1,'easeOutBack')],.34),
             clip([(0,P(waist=(-4,40,0),r=(-7,-4,5),l=(3,3,-10)),'linear'),(.13,rel,'easeInCubic'),(.34,rel,'linear'),(.6,N,'easeInOutSine')],.6))
 
+# puñetazo al suelo: el puño atrás y en alto, cada vez más encogido, y cae con todo el cuerpo. Se queda clavado hasta que revienta
+c0=P(waist=(-6,30,0),r=(-7,-7,2),l=(3,5,-10),rl=(16,0,5),ll=(-18,0,-5),rpos=(0,-.6,0),head=(8,0,0))
+c1=P(waist=(-14,44,0),r=(-8,-8.6,5.4),l=(3.4,4,-10.6),rl=(28,0,6),ll=(-26,0,-6),rpos=(0,-1.8,1),head=(12,0,0))
+c2=P(waist=(-20,54,4),r=(-8.4,-8,7),l=(2.6,2.6,-10.8),rl=(36,0,7),ll=(-32,0,-7),rpos=(0,-2.8,1.6),head=(16,0,0))
+low=P(waist=(60,-22,0),r=(-1.4,20,-9.6),l=(9.4,6,5),rl=(76,0,6),ll=(-64,0,-6),rpos=(0,-6.2,-2),head=(-4,0,0))
+up=P(waist=(30,-8,0),r=(-4,15,-8),l=(8,9,1),rl=(50,0,5),ll=(-44,0,-5),rpos=(0,-3.4,-1),head=(-14,0,0))
+add('slam',clip([(0,N,'linear'),(.3,c0,'easeOutBack'),(1.0,c1,'easeInOutSine'),(2.0,c2,'easeInOutSine')],2.0),
+           clip([(0,c2,'linear'),(.12,low,'easeInCubic'),(.95,low,'linear'),(1.3,up,'easeInOutSine'),(1.65,N,'easeInOutSine')],1.65))
+
 # ── Gestos rápidos: solo se sueltan. Empiezan en el impulso, que es lo que se ve mientras el cuerpo entra en la postura ──
 def quick(name,*keys): A[name+'.release']=unwrap(clip(keys,keys[-1][0]))
 # impulso: los brazos de atrás hacia arriba, con todo el cuerpo
@@ -255,7 +264,8 @@ hold=(-74,-20,52)
 fquick('edge',(0,fedge(hold,(-6.4,7.4,-12),.02),'linear'),(.12,fedge(hold,(-6.4,7,-12),.05),'linear'),
        (.38,fedge(hold,(-6.8,6.6,-12),1.0),'easeInOutSine'),(.46,fedge((-66,-8,14),(-7,7,-12),0,l=((13,11,0),(10.4,5,-11),0)),'easeOutCubic'),
        (.64,fedge((-50,0,0),(-8,14,-9),0,l=low),'easeInCubic'))
-# La Roca lleva dibujado su propio brazo; con lo 3D apagado, el puño de siempre
-for part in ('charge','release'): F[f'rock.{part}']=F[f'fist.{part}']
+# La Roca y el Big Bang llevan dibujado su propio brazo; con lo 3D apagado, el puño de siempre
+for name in ('rock','slam'):
+    for part in ('charge','release'): F[f'{name}.{part}']=F[f'fist.{part}']
 json.dump({'format_version':'1.8.0','animations':F},open(OUT+'/nen_cast_fp.animation.json','w'),indent=1,ensure_ascii=False)
 print(len(A),len(F))

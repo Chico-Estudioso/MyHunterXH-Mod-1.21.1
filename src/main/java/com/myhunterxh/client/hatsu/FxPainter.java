@@ -168,4 +168,32 @@ public final class FxPainter {
         boolean in = x == 1 ? y > 0 || left > 0.5F : y == 2 || y == 3 && left > 0.4F;
         return !in ? 0 : AuraPainter.argb(x == 1 && y > 1 ? AuraPainter.mix(AuraPainter.tone(rgb, true), 0xFFFFFF, 0.7F) : AuraPainter.tone(rgb, true), 0.35F + 0.65F * left);
     }
+
+    /** El lado del dibujo de un tajo: su centro es quien lo da y el borde, hasta donde llega. */
+    public static final int SLASH = 176;
+
+    /**
+     * Un tajo en el aire, en arco: fino en las puntas, gordo en medio y con el borde de fuera casi blanco. Hacia arriba del dibujo es delante.
+     *
+     * @param half hasta qué ángulo se abre a cada lado, en radianes
+     * @param come lo que lleva andado, de 0 a 1, de derecha a izquierda
+     * @param left lo que le queda, de 1 a 0: se deshace por donde empezó
+     * @param fat  lo gordo que es en medio, de 0 a 1 del radio
+     */
+    public static void slash(int[] out, int rgb, int seed, float half, float come, float left, float fat) {
+        int vivid = AuraPainter.tone(rgb, true), pale = AuraPainter.mix(vivid, 0xFFFFFF, 0.65F);
+        for (int y = 0; y < SLASH; y++) for (int x = 0; x < SLASH; x++) {
+            double dx = (x + 0.5) / SLASH * 2 - 1, dy = 1 - (y + 0.5) / SLASH * 2, r = Math.sqrt(dx * dx + dy * dy), a = Math.atan2(dx, dy), u = (half - a) / (2 * half);
+            out[y * SLASH + x] = 0;
+            if (r > 1 || u < 0 || u > come) continue;
+            int lane = (int) (r * 46);
+            double cut = (1 - left) * (1.25 + 0.5 * AuraPainter.rnd(seed, lane)), wide = fat * Math.pow(Math.sin(Math.PI * Math.min(1, u / Math.max(0.01, come) * 0.94 + 0.03)), 0.65) * (0.5 + 0.5 * left);
+            double in = (0.985 - r) / wide; // 0 en el borde de fuera, 1 en el de dentro
+            if (in < 0 || in > 1 || u < cut) continue;
+            // Por dentro se abre en hebras.
+            if (in > 0.35 && AuraPainter.rnd(seed + 7, lane) < (in - 0.35) * 1.3) continue;
+            int alpha = (int) (255 * (in < 0.16 ? 1 : in < 0.4 ? 0.85 : 0.62 * (1 - in) + 0.12));
+            out[y * SLASH + x] = alpha << 24 | (in < 0.16 ? 0xFFFFFF : in < 0.4 ? pale : vivid);
+        }
+    }
 }
