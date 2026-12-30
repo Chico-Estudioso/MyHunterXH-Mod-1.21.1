@@ -72,23 +72,26 @@
     };
 
     // ── Guardar y exportar ───────────────────────────────────────────────────
-    // Deja el modelo abierto en sus cuatro sitios del repositorio: .bbmodel, geo, animaciones y texturas.
+    // Deja el modelo abierto en sus cuatro sitios del repositorio: .bbmodel, geo, animaciones y texturas. Los de los Hatsus los mueve su dibujo: van a
+    // hatsu/, sin animaciones, y al juego solo cuando en hatsus.json pone que están aprobados.
     T.save = id => {
         T.open(id);
         // Una plantilla no va al juego: su .bbmodel, a plantillas/, y lo demás a build/, para que comprobar.js lo mire.
         const base = fs.existsSync(REPO + 'art_templates/modelos/plantillas/' + id + '.js');
-        const assets = base ? OUT + 'plantillas/' : REPO + 'src/main/resources/assets/myhunterxh/', bb = REPO + 'art/blockbench/' + (base ? 'plantillas/' : '') + id + '.bbmodel';
+        const kinds = JSON.parse(fs.readFileSync(REPO + 'art_templates/modelos/tipos.json', 'utf8')), dir = (kinds.tipos[kinds.modelos[id]] || {}).carpeta || 'entity', hatsu = dir === 'hatsu';
+        const state = hatsu ? (JSON.parse(fs.readFileSync(REPO + 'art_templates/hatsus/hatsus.json', 'utf8')).hatsus[id] || {}).estado : null, wait = base || hatsu && !['aprobado', 'juego'].includes(state);
+        const assets = wait ? OUT + 'plantillas/' : REPO + 'src/main/resources/assets/myhunterxh/', bb = REPO + 'art/blockbench/' + (base ? 'plantillas/' : '') + id + '.bbmodel';
         T.undummy();
         T.pose();
-        for (const d of [bb.replace(/[^/]*$/, ''), ...['geo', 'animations', 'textures'].map(k => assets + k + '/entity')]) fs.mkdirSync(d, { recursive: true });
-        const geo = T.geo(), animations = T.animations();
+        for (const d of [bb.replace(/[^/]*$/, ''), ...(hatsu ? ['geo', 'textures'] : ['geo', 'animations', 'textures']).map(k => assets + k + '/' + dir)]) fs.mkdirSync(d, { recursive: true });
+        const geo = T.geo(), animations = hatsu ? '' : T.animations();
         fs.writeFileSync(bb, Codecs.project.compile({ compressed: false }));
-        fs.writeFileSync(assets + 'geo/entity/' + id + '.geo.json', geo);
-        fs.writeFileSync(assets + 'animations/entity/' + id + '.animation.json', animations);
-        for (const end of ['.png', '_glowmask.png']) if (fs.existsSync(OUT + id + end)) fs.copyFileSync(OUT + id + end, assets + 'textures/entity/' + id + end);
+        fs.writeFileSync(assets + 'geo/' + dir + '/' + id + '.geo.json', geo);
+        if (!hatsu) fs.writeFileSync(assets + 'animations/entity/' + id + '.animation.json', animations);
+        for (const end of ['.png', '_glowmask.png']) if (fs.existsSync(OUT + id + end)) fs.copyFileSync(OUT + id + end, assets + 'textures/' + dir + '/' + id + end);
         Project.save_path = bb;
         Project.saved = true;
-        return { geo: geo.length, animations: animations.length };
+        return { en: assets.replace(REPO, ''), geo: geo.length, animations: animations.length };
     };
     T.geo = () => { const g = Codecs.bedrock.compile({ raw: false }); return typeof g === 'string' ? g : autoStringify(g); };
     // Las animaciones, un hueso por línea: con el formato de siempre ocupan el triple. El plugin pide los nombres.

@@ -5,12 +5,7 @@ const { Model } = require('./taller');
 const m = new Model('jajanken_rock', [256, 128]), Y = 16;
 
 m.bone('root', null, [0, Y, 0]);
-// Una losa: su centro, su giro, y sus piezas con el centro de cada una medido desde el de la losa.
-const slab = (name, at, rot, ...parts) => {
-    const p = [at[0], at[1] + Y, at[2]];
-    m.bone(name, 'root', p, rot);
-    parts.forEach(([mid, size, r, opt = {}], i) => m.box(name, name + (i ? '_' + 'abcdef'[i] : ''), mid.map((v, k) => v + p[k] - size[k] / 2), size, opt.mat || 'rock', { r: r || [0, 0, 0], o: mid.map((v, k) => v + p[k]), opt, i: opt.i || 0 }));
-};
+const slab = require('./losas')(m, [0, Y, 0]);
 
 slab('core', [0, 0, 0], [0, 0, 0], [[0, 0, 0], [21, 14, 17], null, { mat: 'core', glow: 1 }]);
 

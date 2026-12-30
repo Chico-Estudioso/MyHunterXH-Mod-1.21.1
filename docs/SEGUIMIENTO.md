@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| **Recién hecho** | [El aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334, sin juntar: espera el visto bueno del autor). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Recién hecho** | La base para [rehacer el aspecto de los Hatsus](blockbench/RECETA-HATSUS.md): receta, plantillas, piezas y scripts, y la Roca del Jajanken dibujada. **Aún no está en el juego: espera el visto bueno del autor.** Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334, sin juntar: espera el visto bueno del autor). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
 | **Siguiente** | [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
 | **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2) con la primera bestia de Blockbench |
 | **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · acceso a Blockbench · probar T11, T13–T289 y T304–T310 |
@@ -487,6 +487,20 @@ Fase 6 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 | RA8 | Las diez aguas, y la sangre y la carne con nota | 🔀 | #331 |
 | RA9 | Las piezas se ven en el cuerpo, y su pantalla | 🔀 | #331 |
 
+### Bloque 37 — El aspecto de los Hatsus
+
+Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, costes ni alcances. Cómo se hacen, y qué distingue a cada uno: [`RECETA-HATSUS.md`](blockbench/RECETA-HATSUS.md). Un PR por lote.
+
+| Código | Qué | Estado |
+|---|---|---|
+| HV0 | Receta, ocho plantillas, piezas comunes, scripts y los 68 ordenados por parecido | 🔨 Hecho, en la rama `claude/blockbench-hatsus`. Falta lo que los dibuja dentro del juego |
+| HV1 | Lote 1: las tres del Jajanken y sus vecinas, cadenas, chicle, rayo y dragón (11) | 🔨 La Roca, dibujada. **Espera al autor.** Las otras diez, sin empezar |
+| HV2 | Lote 2: lo que se conjura (11) | ⬜ |
+| HV3 | Lote 3: lo que se lanza (14) | ⬜ |
+| HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | ⬜ |
+| HV5 | Lote 5: agujas, hilos y lo que engaña (15) | ⬜ |
+| HV6 | Lote 6: los seis de nacimiento | ⬜ |
+
 ### En paralelo
 
 | Código | Qué | Estado |
@@ -815,6 +829,15 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-30 — La base para rehacer los Hatsus
+
+- **Hecho:** la Roca del Jajanken, con su modelo y su gesto, dibujada fuera del juego. Y lo que hace falta para las otras 67: [receta](blockbench/RECETA-HATSUS.md), ocho plantillas, una caja de piezas comunes y los scripts de lo que se repetía a mano.
+- **Decidido:** cada Hatsu se escribe una sola vez, sin nada de Minecraft (`client/hatsu/`). El ensayo que hace los vídeos y el juego usan el mismo dibujo.
+- **Decidido:** se reutilizan las piezas y los tiempos, nunca la silueta. `ficha.py` avisa si a dos se les apunta la misma, y `dibujar.py iguales`, si al tocar una pieza cambia un Hatsu ya aprobado.
+- **Visto:** las treinta fotos del aura hechas por la nube, con y sin otros mods. Están bien. Al cargar un Hatsu siguen saliendo la bola lisa y el círculo de antes: se van con cada Hatsu nuevo.
+- **Pendiente:** el visto bueno a la Roca. Después, lo que dibuja los Hatsus dentro del juego y el resto del lote 1.
+- **Sin comprobar:** nada de los Hatsus se ha visto dentro del juego.
 
 ### 2026-12-30 — El aura nueva, en el juego (#334)
 

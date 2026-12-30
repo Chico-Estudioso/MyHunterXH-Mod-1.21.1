@@ -28,6 +28,9 @@ def noise(*key):
     return ((h ^ (h >> 16)) & 0xFFFF) / 65535.0
 
 
+AXIS = {"east": 0, "west": 0, "up": 1, "down": 1, "north": 2, "south": 2}
+
+
 def faces(cube):
     """Por cada cara: su rectángulo y una función que pasa de (s, t), de 0 a 1 en el sentido de su UV, a un punto del cubo."""
     w, h, d = cube["size"]
@@ -194,6 +197,10 @@ def tone(cube, face, p, s, t):
     elif mat == "core":  # aura apretada: manchas claras con hilos casi blancos
         cell, _, gap = facets(cube, p, 5.0)
         v = 0.40 + 0.20 * noise(name, *cell) + (0.60 if gap < 0.7 else 0.25 if gap < 1.4 else 0)
+    elif mat == "aura":  # una cosa hecha de aura: lisa, clara por los cantos y con alguna veta que la recorre
+        near, along = edge(p, size, axis), max(range(3), key=lambda k: size[k])
+        vein = noise(name, "veta", int(p[along] * 0.7), int((p[(along + 1) % 3] + p[along] * 0.35) * 1.4))
+        v = 0.60 + opt.get("shade", 0.0) + LIGHT[face] * 1.1 + (0.30 if near < 0.5 else 0.12 if near < 1.0 and min(size) > 2 else 0.0) + (0.10 if vein > 0.80 else -0.08 if vein < 0.22 else 0.0)
     else:
         raise SystemExit("Material sin pintar: " + mat)
     if opt.get("inner") and axis == 2 and (w - p[0] if opt.get("mirrored") else p[0]) < 0.5:
@@ -253,6 +260,8 @@ def main():
                     art[y, x] = (k, k, k, 255)
                     if cube["opt"].get("glow"):
                         glow[y, x] = (k, k, k, max(110, k) if cube["mat"] == "core" else 255)
+                    elif cube["mat"] == "aura":  # brilla por los cantos
+                        glow[y, x] = (k, k, k, 210 if edge(p, cube["size"], AXIS[face]) < 0.5 else 70)
                     elif cube["mat"] == "rock" and lit_crack(cube, face, p):
                         glow[y, x] = (k, k, k, 255 if lit_crack(cube, face, p) == 1 else 110)
     if not test:

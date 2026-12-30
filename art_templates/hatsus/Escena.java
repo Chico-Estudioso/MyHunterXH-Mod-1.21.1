@@ -1,5 +1,6 @@
 import com.google.gson.*;
 import com.myhunterxh.client.aura.AuraPainter;
+import com.myhunterxh.client.hatsu.*;
 import com.myhunterxh.client.pose.*;
 
 import javax.imageio.ImageIO;
@@ -8,11 +9,13 @@ import java.io.*;
 import java.nio.file.*;
 import java.util.*;
 
+import static com.myhunterxh.client.hatsu.Space.*;
+
 /**
- * Dibuja una escena fuera del juego: suelo de bloques, gente con su piel y sus gestos de verdad, modelos del taller y láminas pintadas. Un bloque es 1; arriba, +y; un
- * cuerpo sin girar mira hacia +z y tiene la derecha en -x. Las matrices son de 3×4, por filas. La usan todas las escenas de esta carpeta.
+ * El escenario de fuera del juego: suelo de bloques, gente con su piel y sus gestos de verdad, modelos del taller y láminas pintadas. Un bloque es 1; arriba, +y; un
+ * cuerpo sin girar mira hacia +z y tiene la derecha en -x. Lo llena Ensayo.
  */
-final class Escena {
+final class Escena implements Stage {
 
     enum Place { DAY, NIGHT }
     record Tex(int w, int h, int[] p) {
@@ -21,7 +24,6 @@ final class Escena {
     }
     private record Late(double far, double[][] at, double[][] uv, Tex tex, int tint, double alpha) {}
 
-    static final double PX = 0.9375 / 16;
     final int w, h;
     final Place place;
     final int[] rgb;
@@ -29,6 +31,10 @@ final class Escena {
     double[] eye, right, up, ahead;
     double zoom;
     private final List<Late> late = new ArrayList<>();
+    /** Lo que hay que saber para hacer de escenario de un Hatsu. */
+    Ground ground;
+    Tex skin;
+    Map<String, Modelo> models = Map.of();
 
     Escena(int w, int h, Place place) {
         this.w = w; this.h = h; this.place = place;
@@ -51,6 +57,25 @@ final class Escena {
         return place == Place.DAY ? blend(0xBFD8FF, 0x6FA4F5, t) : blend(0x141A2A, 0x070A14, t);
     }
 
+    // ── El escenario de un Hatsu ─────────────────────────────────────────────
+
+    @Override public double[] eye() { return eye; }
+    @Override public double[] right() { return right; }
+    @Override public double[] up() { return up; }
+    @Override public double[] ahead() { return ahead; }
+    @Override public Map<String, float[]> bones(String model) {
+        Map<String, float[]> out = new LinkedHashMap<>();
+        models.get(model).pivot.forEach((k, v) -> { if (!k.equals("root")) out.put(k, new float[] {(float) v[0], (float) v[1], (float) v[2]}); });
+        return out;
+    }
+    @Override public void bone(String model, String bone, double[] m, int tint, int shine, double glow) { model(models.get(model), bone, m, tint, shine, glow); }
+    @Override public void glow(double[][] at, Print p, int tint, double alpha) { glow(at, FULL, new Tex(p.w(), p.h(), p.pixels()), tint, alpha); }
+    @Override public void decal(Print p, double x, double z, double alpha) { decal(ground, x, z, new Tex(p.w(), p.h(), p.pixels()), alpha); }
+    @Override public void bit(double[] at, double[] turn, double size, Bit what) { cube(at, turn, size, switch (what) { case TOP -> GRASS; case UNDER -> DIRT; case STONE -> STONE; }, 0xFFFFFF); }
+    @Override public void arm(double[] m) { limb(m, 2, skin, 0xFFFFFF); }
+    @Override public double floor(double x, double z) { return ground.high((int) Math.floor(x), (int) Math.floor(z)); }
+    @Override public double light() { return ambient(); }
+
     double ambient() { return place == Place.DAY ? 1 : 0.40; }
 
     // ── Lo que se dibuja ─────────────────────────────────────────────────────
@@ -65,10 +90,6 @@ final class Escena {
         late.add(new Late(far, at, uv, tex, tint, alpha));
     }
 
-    /** Una lámina de luz con su centro y sus dos lados, medidos del centro al borde. */
-    void sheet(double[] mid, double[] r, double[] u, Tex tex, int tint, double alpha) {
-        glow(new double[][] {add(add(mid, r, -1), u, 1), add(add(mid, r, 1), u, 1), add(add(mid, r, 1), u, -1), add(add(mid, r, -1), u, -1)}, FULL, tex, tint, alpha);
-    }
     static final double[][] FULL = {{0, 0}, {1, 0}, {1, 1}, {0, 1}};
 
     BufferedImage done() {
@@ -274,12 +295,6 @@ final class Escena {
         glow(new double[][] {add(add(o, cr, -half), cu, low), add(add(o, cr, half), cu, low), add(add(o, cr, half), cu, high), add(add(o, cr, -half), cu, high)}, FULL, new Tex(AuraPainter.WIDTH, AuraPainter.HEIGHT, pixels.clone()), 0xFFFFFF, 1);
     }
 
-    /** Dónde se junta el aura de una pieza ya colocada: del hombro a un punto suyo, con los pies de quien la lleva en el cero y sin girar. */
-    static AuraPainter.Focus focus(double[] placed, double[] point, double x, double y, double z, double yaw, double size) {
-        double[] back = mul(turn(0, -yaw, 0), move(-x, -y, -z)), a = at(back, at(placed, new double[] {0, 0, 0})), b = at(back, at(placed, point));
-        return new AuraPainter.Focus((float) a[0], (float) a[1], (float) a[2], (float) b[0], (float) b[1], (float) b[2], (float) size);
-    }
-
     // ── Modelos del taller ───────────────────────────────────────────────────
 
     /** Un modelo de build/modelos: sus huesos con su pivote y su giro, y las caras de cada uno. */
@@ -315,7 +330,7 @@ final class Escena {
                     JsonArray r = c.getAsJsonObject("faces").getAsJsonArray(names[i]);
                     double u0 = r.get(0).getAsDouble() / tw, v0 = r.get(1).getAsDouble() / th, u1 = r.get(2).getAsDouble() / tw, v1 = r.get(3).getAsDouble() / th;
                     double[][] p = new double[4][];
-                    for (int k = 0; k < 4; k++) p[k] = Escena.at(m, all[i][k]);
+                    for (int k = 0; k < 4; k++) p[k] = Space.at(m, all[i][k]);
                     faces.get(bone).add(new Cara(p, new double[][] {{u0, v0}, {u1, v0}, {u1, v1}, {u0, v1}}, way(m, normals[i])));
                 }
             }
@@ -347,26 +362,4 @@ final class Escena {
         for (int s = 16; s >= 0; s -= 8) out |= (int) Math.max(0, Math.min(255, (a >> s & 255) * (1 - t) + (b >> s & 255) * t)) << s;
         return out;
     }
-    static double[] sub(double[] a, double[] b) { return new double[] {a[0] - b[0], a[1] - b[1], a[2] - b[2]}; }
-    static double[] add(double[] a, double[] b, double k) { return new double[] {a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k}; }
-    static double[] lerp(double[] a, double[] b, double t) { return add(a, sub(b, a), t); }
-    static double dot(double[] a, double[] b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
-    static double[] cross(double[] a, double[] b) { return new double[] {a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]}; }
-    static double[] norm(double[] a) { double l = Math.sqrt(dot(a, a)); return l == 0 ? a : new double[] {a[0] / l, a[1] / l, a[2] / l}; }
-
-    static double[] move(double x, double y, double z) { return new double[] {1, 0, 0, x, 0, 1, 0, y, 0, 0, 1, z}; }
-    static double[] scale(double k) { return scale(k, k, k); }
-    static double[] scale(double x, double y, double z) { return new double[] {x, 0, 0, 0, 0, y, 0, 0, 0, 0, z, 0}; }
-    /** Primero alrededor de x, luego de y y luego de z. */
-    static double[] turn(double x, double y, double z) {
-        float[] r = PoseRig.matrix((float) x, (float) y, (float) z);
-        return new double[] {r[0], r[1], r[2], 0, r[3], r[4], r[5], 0, r[6], r[7], r[8], 0};
-    }
-    static double[] mul(double[] a, double[] b) {
-        double[] o = new double[12];
-        for (int r = 0; r < 3; r++) for (int c = 0; c < 4; c++) o[r * 4 + c] = a[r * 4] * b[c] + a[r * 4 + 1] * b[4 + c] + a[r * 4 + 2] * b[8 + c] + (c == 3 ? a[r * 4 + 3] : 0);
-        return o;
-    }
-    static double[] at(double[] m, double[] p) { return new double[] {m[0] * p[0] + m[1] * p[1] + m[2] * p[2] + m[3], m[4] * p[0] + m[5] * p[1] + m[6] * p[2] + m[7], m[8] * p[0] + m[9] * p[1] + m[10] * p[2] + m[11]}; }
-    static double[] way(double[] m, double[] p) { return new double[] {m[0] * p[0] + m[1] * p[1] + m[2] * p[2], m[4] * p[0] + m[5] * p[1] + m[6] * p[2], m[8] * p[0] + m[9] * p[1] + m[10] * p[2]}; }
 }

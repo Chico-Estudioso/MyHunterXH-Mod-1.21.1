@@ -164,6 +164,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 60. **El aura** (`client/aura/`, `docs/DISENO-AURA.md`): el dibujo es solo de `AuraPainter`, sin clases de Minecraft y sin azar fuera de su semilla: se mira fuera del juego con `art_templates/aura/probar.py` y se enseña antes de cambiarlo. Una técnica nueva es una `Shape` y su rama
     en `AuraBody`. **Nunca se pinta en el hilo que dibuja el juego** (`AuraSheet`) ni se ve a través de una pared. Lo que se sepa de otro llega por `nen/system/AuraLook`, que vale para jugadores y enemigos: lo que tenga que estar escondido no se manda (el tipo de un enemigo, que es su color,
     solo va a quien lo ha mirado con Gyo: `AuraLook.knows`). Mirar las líneas `AURA` y las fotos `aura-*` de la CI.
+61. **El aspecto de un Hatsu** (`client/hatsu/`, `docs/blockbench/RECETA-HATSUS.md`): uno por técnica, hereda de `HatsuFx`, sin clases de Minecraft y sin guardar nada. Se copia una plantilla de `art_templates/hatsus/plantillas/`, se monta con `Pieces` y se apunta en
+    `art_templates/hatsus/hatsus.json`. **Se reutilizan las piezas, nunca la silueta.** Lo que se ve mide lo que hace de verdad: antes de dibujar, `ficha.py <id>`. Se enseña antes de meterlo (`dibujar.py lamina`), y al tocar una pieza común, `dibujar.py iguales`.
 
 ## Estado del proyecto (traspaso de sesión)
 

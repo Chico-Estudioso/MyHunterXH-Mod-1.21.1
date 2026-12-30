@@ -1,6 +1,7 @@
 # Receta: de una idea a un modelo dentro del juego
 
 Lo aprendido con el Pegaso, para que los demás salgan antes y con la misma calidad. Las posturas del jugador al cargar una técnica van aparte, en [`LEEME.md`](LEEME.md).
+Los Hatsus tienen su propia receta: [`RECETA-HATSUS.md`](RECETA-HATSUS.md).
 
 ![Las cuatro plantillas, dibujadas en Blockbench](../img/modelo-plantillas.png)
 

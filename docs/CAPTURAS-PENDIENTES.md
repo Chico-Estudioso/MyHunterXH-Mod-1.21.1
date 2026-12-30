@@ -22,7 +22,7 @@
    LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientCheck -Pfotos=guaridas > registro.txt 2>&1
    ```
 
-3. **Verlas.** Cada línea `CLIENTE_JPG` lleva el nombre de la foto y la foto entera, en base64.
+3. **Verlas.** Cada línea `CLIENTE_JPG` lleva el nombre de la foto y la foto entera, en base64. Las baja y las junta en hojas `python art_templates/hatsus/nube.py <rama> guaridas [aura]`.
 
 El registro tiene que acabar en `CLIENTE OK`. Si pone `CLIENTE ERROR`, la línea dice qué ha fallado.
 
@@ -36,22 +36,24 @@ Las hace `auras(…)` en `client/dev/ClientCheck`, dentro de **`cliente (guarida
 
 | Foto | Qué se ve | Está bien si… | Estado |
 |---|---|---|---|
-| `aura-ten`, `-ken`, `-ryu`, `-ren` | Cada postura, de frente | Se distinguen sin leer cuál es, y al jugador se le ve entero por dentro | ⬜ |
-| `aura-estallido-1` a `-3` | El Ren al encenderse | Revienta, hay una onda en el suelo y suben piedras del bloque que se pisa | ⬜ |
-| `aura-muro` | En Ren, con un muro delante | **No se ve nada de aura por delante del muro**, solo lo que asome por encima | ⬜ |
-| `aura-ligera` | El Ren con el detalle en Ligera | Se reconoce, con menos color por dentro | ⬜ |
-| `aura-contorno` | El Ren con el contorno brillante puesto | Sale la línea alrededor del cuerpo | ⬜ |
-| `aura-ren-noche` | De noche | Brilla igual que de día, sin bordes negros | ⬜ |
-| `aura-corriendo` | Corriendo hacia un lado | Las puntas se echan hacia atrás | ⬜ |
-| `aura-ryu-golpe` | Un golpe en Ryu | Se hincha **en el brazo que pega**, no al lado | ⬜ |
-| `aura-carga-media`, `-llena`, `-aguantada` | Cargando un Hatsu con las dos palmas | Crece, tira hacia las manos y al llenarse salen jirones y líneas; luego se calma | ⬜ |
-| `aura-ko` | El Ko preparado | El cuerpo sin nada y todo **en el puño** | ⬜ |
-| `aura-poca` | Ken con el 4 % del aura | Más pequeña y apagada | ⬜ |
-| `aura-zetsu-recoge` | De Ren a Zetsu, a mitad | Se mete hacia el cuerpo | ⬜ |
-| `aura-ojos-ten`, `-ken`, `-ren`, `-estallido`, `-ko`, `-espada` | Desde los ojos | Llamas en los bordes y en la mano, y **la mira libre** | ⬜ |
-| `aura-enemigos` | Dos cazadores y un jefe ya en serio | Ten a la derecha de la foto, Ken a la izquierda y el jefe en Ren. **Las tres blancas** | ⬜ |
-| `aura-enemigos-gyo` | Los mismos, después de mirarlos con Gyo | Cada una de su color: roja, morada y dorada | ⬜ |
-| `aura-veinte` | Veinte en Ren | Se ven todas y ninguna sale en blanco o cuadrada | ⬜ |
+| `aura-ten`, `-ken`, `-ryu`, `-ren` | Cada postura, de frente | Se distinguen sin leer cuál es, y al jugador se le ve entero por dentro | 👁️ |
+| `aura-estallido-1` a `-3` | El Ren al encenderse | Revienta, hay una onda en el suelo y suben piedras del bloque que se pisa | 👁️ |
+| `aura-muro` | En Ren, con un muro delante | **No se ve nada de aura por delante del muro**, solo lo que asome por encima | 👁️ |
+| `aura-ligera` | El Ren con el detalle en Ligera | Se reconoce, con menos color por dentro | 👁️ |
+| `aura-contorno` | El Ren con el contorno brillante puesto | Sale la línea alrededor del cuerpo | 👁️ |
+| `aura-ren-noche` | De noche | Brilla igual que de día, sin bordes negros | 👁️ |
+| `aura-corriendo` | Corriendo hacia un lado | Las puntas se echan hacia atrás | 👁️ |
+| `aura-ryu-golpe` | Un golpe en Ryu | Se hincha **en el brazo que pega**, no al lado | 👁️ |
+| `aura-carga-media`, `-llena`, `-aguantada` | Cargando un Hatsu con las dos palmas | Crece, tira hacia las manos y al llenarse salen jirones y líneas; luego se calma | 👁️ |
+| `aura-ko` | El Ko preparado | El cuerpo sin nada y todo **en el puño** | 👁️ |
+| `aura-poca` | Ken con el 4 % del aura | Más pequeña y apagada | 👁️ |
+| `aura-zetsu-recoge` | De Ren a Zetsu, a mitad | Se mete hacia el cuerpo | 👁️ |
+| `aura-ojos-ten`, `-ken`, `-ren`, `-estallido`, `-ko`, `-espada` | Desde los ojos | Llamas en los bordes y en la mano, y **la mira libre** | 👁️ |
+| `aura-enemigos` | Dos cazadores y un jefe ya en serio | Ten a la derecha de la foto, Ken a la izquierda y el jefe en Ren. **Las tres blancas** | 👁️ |
+| `aura-enemigos-gyo` | Los mismos, después de mirarlos con Gyo | Cada una de su color: roja, morada y dorada | 👁️ |
+| `aura-veinte` | Veinte en Ren | Se ven todas y ninguna sale en blanco o cuadrada | 👁️ |
+
+Miradas el 2026-12-30 en el commit `ec9df2ed`, en los dos trabajos. **Dos cosas para más adelante:** en las de carga siguen la bola lisa y el círculo del suelo de antes, que se irán con cada Hatsu nuevo; y en `aura-ojos-ko`, la mesa que se lleva en la mano tapa el puño.
 
 En el registro, las líneas `AURA` dicen lo que cuesta con veinte: entera, ligera y apagada. En la nube dibuja el procesador, así que las imágenes por segundo solo sirven para comparar entre ellas.
 

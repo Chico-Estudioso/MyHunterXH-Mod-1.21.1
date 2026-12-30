@@ -2,6 +2,7 @@
 //  · que ninguna pieza se quede suelta, ni de pie ni en mitad de ninguna animación (las de fusión pueden apoyarse en el cuerpo del jugador);
 //  · que los huesos del cuerpo se llamen y estén como en nen_npc, que cada right_ tenga su left_ y que las animaciones no muevan huesos que no existen;
 //  · que estén todas las animaciones que tocan (tipos.json), que los bucles casen al repetirse y que al andar nada se hunda en el suelo;
+//  · lo que va suelto a propósito (piedras que dan vueltas, piezas que coloca el dibujo) se dice en tipos.json: «flotan» o «sueltas»;
 //  · que los locators de las piezas de caza se llamen como en PartKind.
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -11,10 +12,11 @@ const leer = require('./leer'), read = leer.read, RAD = Math.PI / 180;
 const KINDS = read(path.join(__dirname, 'tipos.json'));
 const HUMAN = ['root', 'body', 'head', 'right_arm', 'left_arm', 'right_leg', 'left_leg'];
 
-// Las plantillas no van al juego: hacer.py y Blockbench las dejan en build/modelos/plantillas/.
+// Las plantillas, y lo que aún no está aprobado, no van al juego: Blockbench las deja en build/modelos/plantillas/.
 const load = id => {
-    const base = fs.existsSync(path.join(__dirname, 'plantillas', id + '.js')) ? path.join(__dirname, '../../build/modelos/plantillas/') : ASSETS;
-    return { bones: leer.bones(base + `geo/entity/${id}.geo.json`), animations: leer.animations(base + `animations/entity/${id}.animation.json`) };
+    const need = KINDS.tipos[KINDS.modelos[id]], dir = need && need.carpeta || 'entity', geo = `geo/${dir}/${id}.geo.json`;
+    const base = fs.existsSync(path.join(__dirname, 'plantillas', id + '.js')) || !fs.existsSync(ASSETS + geo) ? path.join(__dirname, '../../build/modelos/plantillas/') : ASSETS;
+    return { bones: leer.bones(base + geo), animations: leer.animations(base + `animations/${dir}/${id}.animation.json`) };
 };
 
 // ── Colocar cada cubo en el espacio ──────────────────────────────────────────
@@ -109,9 +111,9 @@ for (const id of process.argv.slice(2)) {
     }
     // Piezas sueltas y suelo
     if (kind === 'fusion') dress(model);
-    const still = loose(place(model, {}, 0));
+    const free = need && need.sueltas, still = free ? [] : loose(place(model, {}, 0)).filter(n => !(KINDS.flotan[id] || []).some(f => n.startsWith(f)));
     if (still.length) say('sueltas de pie: ' + still.join(', '));
-    const off = apart(model, place(model, {}, 0));
+    const off = free ? [] : apart(model, place(model, {}, 0)).filter(n => !(KINDS.flotan[id] || []).some(f => n.startsWith(f)));
     if (off.length) say('separados de pie: ' + off.join(', '));
     for (const [name, a] of Object.entries(model.animations)) {
         const found = new Map(), split = new Map(), steps = Math.max(8, Math.ceil(a.length * 12));

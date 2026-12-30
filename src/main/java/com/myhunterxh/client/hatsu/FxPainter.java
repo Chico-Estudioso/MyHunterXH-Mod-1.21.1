@@ -5,8 +5,8 @@ import com.myhunterxh.client.aura.AuraPainter;
 import java.util.Arrays;
 
 /**
- * Las piezas pintadas que comparten los Hatsus: el fogonazo de un golpe, la estela que deja algo de aura al salir disparado, las grietas del suelo y el polvo.
- * Píxeles visibles y a saltos, doce por segundo, con los mismos tonos que el aura. Sin clases de Minecraft: {@code art_templates/hatsus} las enseña fuera del juego.
+ * Las piezas pintadas que comparten los Hatsus: el fogonazo de un golpe, la estela que deja algo de aura al salir disparado, el rayo, las grietas del suelo y el polvo.
+ * Las pone en su sitio {@link Pieces}. Píxeles visibles y a saltos, doce por segundo, con los mismos tonos que el aura. Sin clases de Minecraft: {@code art_templates/hatsus} las enseña fuera del juego.
  */
 public final class FxPainter {
 
@@ -16,6 +16,8 @@ public final class FxPainter {
     public static final int STAR = 72;
     /** Largo y alto de la estela: la mano a la izquierda y la punta a la derecha. */
     public static final int TRAIL = 96, TRAIL_HIGH = 40;
+    /** Largo y alto de un rayo: sale por la izquierda y da a la derecha. */
+    public static final int BOLT = 112, BOLT_HIGH = 40;
     /** Lado de una nube de polvo, y lo que dura. */
     public static final int PUFF = 20, PUFF_LIFE = 9;
 
@@ -47,6 +49,44 @@ public final class FxPainter {
                 if (d < 0 || u < 0.34F * tongue * (1.6F - left) || AuraPainter.noise(y * 0.5F, x * 0.06F + beat * 1.3F, seed + 5) > 0.45F + 0.6F * left) continue;
                 float thread = AuraPainter.noise(y * 0.8F, x * 0.03F + beat, seed + 9);
                 out[y * TRAIL + x] = d < 1 ? AuraPainter.argb(dark, 0.55F * left) : d < 2.2F ? AuraPainter.argb(pale, 0.95F * left) : thread > 0.58F ? AuraPainter.argb(pale, 0.88F * left) : AuraPainter.argb(thread > 0.42F ? vivid : rgb, 0.68F * left);
+            }
+        }
+    }
+
+    /** Un rayo: un tronco quebrado y cuatro o cinco ramas que se quedan a medias. En cada salto, otro. {@code strong}: lo gordo que es, de 0 a 1. */
+    public static void bolt(int[] out, int rgb, int seed, int beat, float strong) {
+        byte[] level = new byte[out.length];
+        int key = seed * 13 + beat * 101, many = 11;
+        float mid = BOLT_HIGH / 2.0F, x = 0, y = mid;
+        for (int i = 1; i <= many; i++) {
+            float u = i / (float) many, loose = (float) Math.sqrt(Math.min(u, 1 - u) * 2), nx = i == many ? BOLT - 1 : (i + 0.6F * (AuraPainter.rnd(key, i) - 0.5F)) / many * BOLT, ny = mid + (AuraPainter.rnd(key, i + 20) - 0.5F) * BOLT_HIGH * 0.62F * loose;
+            limb(level, x, y, nx, ny, 1.0F + 1.3F * strong);
+            if (i > 1 && i < many - 1 && AuraPainter.rnd(key, i + 40) < 0.55F) {
+                float side = AuraPainter.rnd(key, i + 41) < 0.5F ? -1 : 1, bx = nx, by = ny;
+                for (int n = 0; n < 3; n++) {
+                    float tx = bx + 4 + 5 * AuraPainter.rnd(key + i, n), ty = by + side * (2 + 5 * AuraPainter.rnd(key + i, n + 9));
+                    limb(level, bx, by, tx, ty, 0.9F - 0.3F * n);
+                    bx = tx;
+                    by = ty;
+                }
+            }
+            x = nx;
+            y = ny;
+        }
+        int dark = AuraPainter.tone(rgb, false), vivid = AuraPainter.tone(rgb, true);
+        for (int i = 0; i < out.length; i++) out[i] = switch (level[i]) { case 3 -> AuraPainter.argb(AuraPainter.mix(vivid, 0xFFFFFF, 0.85F), 1); case 2 -> AuraPainter.argb(vivid, 0.95F); case 1 -> AuraPainter.argb(dark, 0.55F); default -> 0; };
+    }
+
+    /** Un tramo: blanco por dentro, vivo alrededor y oscuro en el borde. */
+    private static void limb(byte[] level, float x0, float y0, float x1, float y1, float wide) {
+        int n = (int) Math.ceil(Math.hypot(x1 - x0, y1 - y0));
+        for (int k = 0; k <= n; k++) {
+            float cx = x0 + (x1 - x0) * k / n, cy = y0 + (y1 - y0) * k / n;
+            for (int dy = -4; dy <= 4; dy++) for (int dx = -4; dx <= 4; dx++) {
+                int px = (int) cx + dx, py = (int) cy + dy;
+                float d = Math.max(Math.abs(dx), Math.abs(dy)) * 0.6F + 0.4F * (float) Math.hypot(dx, dy);
+                byte l = (byte) (d < wide - 0.9F ? 3 : d < wide + 0.2F ? 2 : d < wide + 1.2F ? 1 : 0);
+                if (px >= 0 && py >= 0 && px < BOLT && py < BOLT_HIGH && l > level[py * BOLT + px]) level[py * BOLT + px] = l;
             }
         }
     }
@@ -83,6 +123,26 @@ public final class FxPainter {
                 float bend = (AuraPainter.rnd(seed, n + 41) < 0.5F ? -1 : 1) * (0.5F + 0.6F * AuraPainter.rnd(seed, n + 42));
                 crack(out, side, light, glow * 0.6F, seed + 31 * n + 7, x, y, way + bend, from, from + (to - from) * (0.35F + 0.4F * AuraPainter.rnd(seed, n + 43)), reach, fork - 1);
             }
+        }
+    }
+
+    /**
+     * El borde de una zona en el suelo: una línea viva y desigual que no se está quieta, con lenguas hacia dentro. Dieciséis píxeles por bloque.
+     *
+     * @param radius hasta dónde llega de verdad, en píxeles
+     * @param left   lo que se ve, de 0 a 1
+     */
+    public static void zone(int[] out, int side, int rgb, int seed, int beat, float radius, float left) {
+        Arrays.fill(out, 0);
+        int dark = AuraPainter.tone(rgb, false), vivid = AuraPainter.tone(rgb, true), pale = AuraPainter.mix(vivid, 0xFFFFFF, 0.6F);
+        for (int y = 0; y < side; y++) for (int x = 0; x < side; x++) {
+            float dx = x + 0.5F - side / 2.0F, dy = y + 0.5F - side / 2.0F, d = (float) Math.hypot(dx, dy) + 0.001F, a = dx / d * 4, b = dy / d * 4, in = radius - d;
+            if (in < -2) continue;
+            float tongue = 3 + 9 * AuraPainter.noise(a * 2 + 20, b * 2 + 20, seed + beat / 2);
+            if (in < 0) out[y * side + x] = AuraPainter.argb(dark, 0.55F * left);
+            else if (in < 1.6F) out[y * side + x] = AuraPainter.argb(pale, 0.95F * left);
+            else if (in < tongue) out[y * side + x] = AuraPainter.argb(in < tongue - 2 ? vivid : rgb, (in < tongue - 2 ? 0.55F : 0.75F) * left);
+            else out[y * side + x] = AuraPainter.argb(rgb, (AuraPainter.noise(x * 0.13F + beat * 0.12F, y * 0.13F, seed + 3) > 0.62F ? 0.34F : 0.16F) * left);
         }
     }
 

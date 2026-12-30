@@ -15,6 +15,8 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Las bestias, las personas y las Calamidades del Continente, y los cuerpos de la forma híbrida, en cuanto haya Blockbench. La forma híbrida se elegirá al renacer **en vez de** una habilidad nata.
 
+El aspecto de los 68 Hatsus, hecho de nuevo. La Roca del Jajanken ya está dibujada y espera el visto bueno antes de entrar en el juego.
+
 ## [0.107.0] — 2026-12-30 — El aura de llamas
 
 **El aura alrededor del cuerpo, hecha de nuevo: llamas con puntas, como en el anime. Se van el cono y las partículas de antes.**
