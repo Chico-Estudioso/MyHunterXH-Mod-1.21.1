@@ -19,7 +19,7 @@ Hoja de ruta viva de todo lo que podemos llevar a **modelos 3D GeckoLib**. Se va
   (textura blanca uniforme + tinte, como los proyectiles). No hay que pintar skins. Una skin de Minecraft
   solo encaja en el humanoide `nen_npc` (por eso los NPC sí usan skins).
 - **Opt-out (config `visuals_3d`)**: interruptor maestro (`enable_3d_models`) + granular
-  (`enable_3d_aura`, `enable_3d_charge_orb`). Con false → **modo purista**: solo partículas vanilla.
+  (`enable_3d_aura`, `enable_3d_charge_orb`). Con false → **modo purista**: solo partículas vanilla, y sin aura alrededor del cuerpo.
 
 ## Cómo se conecta el 3D
 

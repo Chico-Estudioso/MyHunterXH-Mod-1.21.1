@@ -30,10 +30,10 @@ public final class ClientNenData {
         }
     }
 
-    /** Lo que se ve de otro jugador: si lleva el aura encendida, en qué postura, de qué color y con qué título. */
+    /** Lo que se ve de otro jugador o de un enemigo: si lleva el aura encendida, en qué postura, de qué color y con qué título. */
     public static void applyLook(com.myhunterxh.network.AuraLookPacket look) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || !(mc.level.getEntity(look.entityId()) instanceof net.minecraft.world.entity.player.Player other) || other == mc.player) return;
+        if (mc.level == null || !(mc.level.getEntity(look.entityId()) instanceof LivingEntity other) || other == mc.player) return;
         INenCapability cap = other.getData(ModCapabilities.NEN);
         cap.setNenUnlocked(look.on());
         cap.setNenActivated(look.on());
@@ -44,7 +44,8 @@ public final class ClientNenData {
         cap.prestige().show(Keepsake.Slot.REST, Keepsake.byId(look.rest()));
         cap.prestige().show(Keepsake.Slot.TRAIL, Keepsake.byId(look.trail()));
         cap.setHatsuCooldown(Innate.EYES, look.litEyes() ? Integer.MAX_VALUE : 0);
-        other.refreshDisplayName();
+        com.myhunterxh.client.aura.AuraRenderer.told(look.entityId(), look.power(), look.fill());
+        if (other instanceof net.minecraft.world.entity.player.Player player) player.refreshDisplayName();
     }
 
     /** El cuaderno de caza del jugador local. */

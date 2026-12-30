@@ -161,6 +161,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 58. **Hatsus de nacimiento** (`race/birth/`, `docs/DISENO-RAZAS.md`): el de una raza nueva es una clase que hereda de `BirthHatsu` y su línea en `Births.register`, con todo lo que pide cualquier Hatsu y sus textos, `birth.myhunterxh.<id>.price` incluido. No tienen tipo, no se
     copian y **no cuentan como aprendidos**: quien quiera saber cuántos Hatsus sabe alguien pregunta a `Births.learned`, no a `getLearnedHatsu`. Lo que se paga sin aura va en `canPay`, `mark` y `price`, y nunca quita la última vida (`bleed`). La recarga que cambia según cómo se use, en
     `restTicks`. Mirar las líneas `HATSU` de la CI y las fotos `nacimiento-*`. Para probar: `/hxh raza hatsu`.
+60. **El aura** (`client/aura/`, `docs/DISENO-AURA.md`): el dibujo es solo de `AuraPainter`, sin clases de Minecraft y sin azar fuera de su semilla: se mira fuera del juego con `art_templates/aura/probar.py` y se enseña antes de cambiarlo. Una técnica nueva es una `Shape` y su rama
+    en `AuraBody`. **Nunca se pinta en el hilo que dibuja el juego** (`AuraSheet`) ni se ve a través de una pared. Lo que se sepa de otro llega por `nen/system/AuraLook`, que vale para jugadores y enemigos: lo que tenga que estar escondido no se manda. Mirar las líneas `AURA` y las fotos `aura-*` de la CI.
 
 ## Estado del proyecto (traspaso de sesión)
 
@@ -239,22 +241,8 @@ con prestigio propio por rol en la capability (NBT+sync), `RoleAttributes` (modi
 de velocidad/armadura + bonus de daño/contrato/regen), `SelectRolePacket`+`RoleSelectScreen`
 (elección única desde la Tarjeta), prestigio del Forajido al matar, regen del Médico y
 visión del Buscador en `PlayerNenEvents`. Config `role`.
-(3/5) **Aura cilíndrica** — `AuraParticleHandler.emitFor` extendido: las partículas de
-Ten/Ren forman un anillo del radio del cuerpo que asciende (columna); densidad/altura suben
-con Ren (`renIntensity`) y bajan con aura baja; Zetsu las elimina.
-**Contorno de aura (rework visual 1/3)** — `nen/system/NenAuraGlow` (servidor, en `PlayerNenEvents`):
-mientras el aura está activa (no Zetsu) aplica el "glowing tag" al jugador y lo mete en un equipo de
-scoreboard coloreado por su tipo de Nen (`nen_aura_<tipo>`, fuego amigo activado) → contorno del color
-del tipo visible para todos. Se limpia al apagar aura/Zetsu/logout (`NenAuraGlow.clear`).
-**Carga de Ki en Ren (rework visual 2/3)** — `nen/system/NenAuraVfx` (servidor, `ServerLevel.sendParticles`,
-visible para todos): mientras el Ren está activo emite carga estilo Dragon Ball (columna de llamas,
-escombros en espiral desde los pies, pulso de choque en el suelo, chispas eléctricas con intensidad
-alta); estallido inicial en `RenHandler.activate` (`NenAuraVfx.burst`). El cliente
-(`AuraParticleHandler`) ya no emite el Ren (solo el shroud de Ten propio/Gyo).
-**Intensidades por técnica (rework visual 3/3)** — `NenAuraVfx.tick` (llamado en `PlayerNenEvents`)
-despacha por técnica: Ren (completa), Ken (columna moderada + pulso de suelo), Ryu (columna ligera
-parpadeante), En (leve aura + anillo de percepción expansivo al radio del En), Ko (mínimo en el cuerpo
-+ concentración densa de aura en la mano). Rework visual de aura completo (1/3 contorno, 2/3 Ki, 3/3 resto).
+(3/5) **Aura** — la columna de partículas, el cono y la carga de Ki de entonces ya no existen: ver el punto 60. De aquella época quedan el anillo del En (`nen/system/NenAuraVfx`)
+y el contorno brillante (`nen/system/NenAuraGlow`), que viene apagado.
 (4/5) **Contratos** — `HunterComputerItem` + `HunterComputerScreen` (4 categorías:
 Cazarrecompensas/Recolección/Exploración/Eliminación masiva) sobre el sistema `Missions`
 (reutiliza el slot de misión; nuevo tipo `exterminio`). `HunterContracts` asigna;

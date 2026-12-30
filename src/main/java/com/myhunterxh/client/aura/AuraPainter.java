@@ -44,6 +44,11 @@ public final class AuraPainter {
         public static final Shape KO = new Shape(0.0F, 0.0F, 0.7F, 1, 0.0F, 1.2F, 0.0F, 0.0F);
         public static final Shape NONE = new Shape(0.0F, 0.0F, 0.0F, 1, 0.0F, 0.0F, 0.0F, 0.0F);
 
+        /** El aura encendida de quien todavía no domina el Ten: se le va, floja y suelta. */
+        public static final Shape LOOSE = new Shape(2.30F, 0.95F, 0.0F, 2, 0.0F, 0.3F, 0.0F, 0.0F);
+        /** Lo que se ve en las propias manos: como el Ko, pero sin tirar de nada. */
+        public static final Shape HAND = new Shape(0.0F, 0.0F, 0.7F, 1, 0.0F, 0.7F, 0.0F, 0.0F);
+
         /** Lo que tardan, en saltos, el estallido en calmarse y el Zetsu en apagarse. */
         public static final int BURST = 16, GATHER = 9;
 
@@ -61,11 +66,47 @@ public final class AuraPainter {
             return new Shape(from.height + (2.1F - from.height) * hug, from.wide + (0.92F - from.wide) * hug, from.spikes * (1 - hug), 1, 0.0F, from.dense + 0.8F * hug, 0.0F, Math.max(0.01F, in));
         }
 
+        /** De una técnica a otra. Quien viene de no tener nada crece desde abajo. */
+        public static Shape mix(Shape a, Shape b, float t) {
+            if (t <= 0) return a;
+            if (t >= 1 || b.bare()) return b;
+            if (a.bare()) a = new Shape(b.height * 0.55F, b.wide * 0.9F, b.spikes, b.pace, 0.0F, b.dense * 0.5F, 0.0F, 0.0F);
+            return new Shape(between(a.height, b.height, t), between(a.wide, b.wide, t), between(a.spikes, b.spikes, t), t < 0.5F ? a.pace : b.pace, between(a.shed, b.shed, t),
+                    between(a.dense, b.dense, t), between(a.fury, b.fury, t), 0.0F);
+        }
+
+        /**
+         * Cargando un Hatsu: crece con la carga, y al llenarse le sale toda la fuerza y se va calmando.
+         *
+         * @param energy la carga, de 0 a 1
+         * @param full   los saltos que lleva llena, o menos de cero
+         */
+        public Shape charge(float energy, float full) {
+            float wild = full < 0 ? 0.6F * clamp((energy - 0.7F) / 0.3F) : Math.max(0.4F, 1 - full / BURST);
+            Shape big = mix(bare() ? TEN : this, new Shape(REN.height * 1.12F, REN.wide * 1.08F, 1.2F, 1, 0.5F, 1.3F, 0.0F, 0.0F), Math.max(0.05F, energy));
+            return new Shape(big.height, big.wide, big.spikes, big.pace, big.shed, big.dense, wild, 0.0F);
+        }
+
+        /** Con poca aura: se encoge, pierde las puntas y no suelta nada. {@code left} va de 0, sin nada, a 1, con la que haga falta. */
+        public Shape weak(float left) {
+            if (left >= 1 || bare()) return this;
+            return new Shape(Math.max(Math.min(height, 2.0F), height * (0.66F + 0.34F * left)), wide * (0.86F + 0.14F * left), spikes * (0.4F + 0.6F * left), pace, shed * left, dense * (0.45F + 0.55F * left), fury * left, fold);
+        }
+
+        /** Para quien es más ancho que una persona de su alto. */
+        public Shape girth(float times) {
+            return times <= 1 || bare() ? this : new Shape(height, Math.min(wide * times, 1.95F / (STEPS[0][0] * height)), spikes, pace, shed, dense, fury, fold);
+        }
+
+        /** Nadando, volando o dormido: baja y alargada. */
+        public Shape lying() { return bare() ? this : new Shape(1.05F + 0.18F * height, 1.75F, spikes * 0.8F, pace, shed, dense, fury, fold); }
+
         private static float clamp(float v) { return Math.max(0, Math.min(1, v)); }
+        private static float between(float a, float b, float t) { return a + (b - a) * t; }
 
         boolean smooth() { return spikes == 0; }
         boolean firm() { return pace > 4; }
-        boolean bare() { return height == 0; }
+        public boolean bare() { return height == 0; }
     }
 
     /**
@@ -73,7 +114,12 @@ public final class AuraPainter {
      *
      * @param size lo que se hincha allí, en bloques
      */
-    public record Focus(float x0, float y0, float z0, float x1, float y1, float z1, float size) {}
+    public record Focus(float x0, float y0, float z0, float x1, float y1, float z1, float size) {
+        public Focus sized(float size) { return new Focus(x0, y0, z0, x1, y1, z1, size); }
+
+        /** A medio camino de los dos: entre las palmas. */
+        public Focus with(Focus o) { return new Focus((x0 + o.x0) / 2, (y0 + o.y0) / 2, (z0 + o.z0) / 2, (x1 + o.x1) / 2, (y1 + o.y1) / 2, (z1 + o.z1) / 2, size); }
+    }
 
     public final int[] front = new int[WIDTH * HEIGHT], back = new int[WIDTH * HEIGHT];
     private final boolean[] mask = new boolean[WIDTH * HEIGHT], open = new boolean[WIDTH * HEIGHT];
@@ -83,38 +129,61 @@ public final class AuraPainter {
     private final byte[] level = new byte[WIDTH * HEIGHT];
     private byte now;
     private float sin, cos, yaw;
-    /** El punto donde se junta, en píxeles, y hasta dónde llega. */
-    private float hotX, hotY, hot;
+    /** Los puntos donde se junta, en píxeles, y hasta dónde llega cada uno. */
+    private final float[] hotX = new float[2], hotY = new float[2], hot = new float[2];
+    private int hots;
+    /** El recuadro que ocupa: fuera no se mira ni se pinta nada. */
+    private int x0, x1, y0, y1;
+    /** Lo que asoman por fuera los jirones oscuros: a los lados y por abajo, y por arriba. */
+    private static final int RAGS = 8, RAGS_UP = 19;
     /** Lo que queda ese punto por delante del cuerpo, visto desde la cámara: con el cuerpo sin aura, las láminas van ahí. */
     public float ahead;
 
     /** @param pitch desde qué altura se mira, en radianes: 0 a su altura, media vuelta de reloj desde arriba del todo.
      *  @param yaw   desde qué lado del cuerpo: al dar la vuelta a su alrededor, las puntas son otras.
-     *  @param focus dónde se junta, o nada. */
-    public void paint(Shape shape, Focus focus, int rgb, int seed, int beat, float pitch, float yaw) {
-        this.yaw = yaw;
-        sin = (float) Math.sin(pitch);
-        cos = (float) Math.cos(pitch);
-        Arrays.fill(mask, false);
-        Arrays.fill(level, (byte) 0);
-        ahead = hot = 0;
-        if (shape.bare() && focus == null) {
-            Arrays.fill(front, 0);
-            Arrays.fill(back, 0);
-            return;
-        }
+     *  @param focus dónde se junta: en ninguna parte, en una o en dos. */
+    public void paint(Shape shape, int rgb, int seed, int beat, float pitch, float yaw, Focus... focus) {
+        clear(pitch, yaw);
+        if (shape.bare() && focus.length == 0) return;
         if (!shape.bare()) {
             if (shape.smooth()) skin(shape, seed, beat);
             else cover(shape, seed, Math.floorDiv(beat, shape.pace));
             if (shape.fury > 0) tatters(shape, seed, beat);
         }
-        if (focus != null) swell(shape, focus, seed, beat);
+        for (Focus f : focus) swell(shape, f, seed, beat);
+        finish(shape, rgb, seed, beat);
+    }
+
+    private void clear(float pitch, float yaw) {
+        this.yaw = yaw;
+        sin = (float) Math.sin(pitch);
+        cos = (float) Math.cos(pitch);
+        Arrays.fill(front, 0);
+        Arrays.fill(back, 0);
+        Arrays.fill(mask, false);
+        Arrays.fill(level, (byte) 0);
+        ahead = hots = 0;
+        x0 = WIDTH;
+        y0 = HEIGHT;
+        x1 = y1 = 0;
+    }
+
+    private void finish(Shape shape, int rgb, int seed, int beat) {
+        if (x1 <= x0) return;
+        x0 = Math.max(0, x0 - RAGS);
+        y0 = Math.max(0, y0 - RAGS);
+        x1 = Math.min(WIDTH, x1 + RAGS);
+        y1 = Math.min(HEIGHT, y1 + RAGS_UP);
         plug();
         if (shape.fold > 0) fold(shape);
         measure(deep, true, 1.0F);
         measure(away, false, 0.38F);
         colour(shape, rgb, seed, beat);
     }
+
+    /** Dónde ha quedado el primer punto en el que se junta, en píxeles. */
+    public float focusX() { return hotX[0]; }
+    public float focusY() { return hotY[0]; }
 
     // --- La forma ---
 
@@ -141,10 +210,11 @@ public final class AuraPainter {
     private void swell(Shape s, Focus f, int seed, int beat) {
         float[] a = body(f.x0, f.y0, f.z0), b = body(f.x1, f.y1, f.z1);
         float big = f.size * (0.95F + 0.10F * rnd(seed + 71, beat)) * DENSITY;
-        ahead = b[2];
-        hotX = b[0];
-        hotY = b[1];
-        hot = big;
+        seed += hots * 97;
+        if (hots == 0) ahead = b[2];
+        hotX[hots] = b[0];
+        hotY[hots] = b[1];
+        hot[hots++] = big;
         now = 1;
         if (!s.bare()) for (float t = 0; t < 1; t += 0.06F) disc(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, big * (0.55F + 0.45F * t * t));
         disc(b[0], b[1], big);
@@ -171,7 +241,7 @@ public final class AuraPainter {
     private void disc(float cx, float cy, float r) {
         for (int y = Math.max(0, (int) (cy - r)); y <= Math.min(HEIGHT - 1, (int) (cy + r)); y++) {
             for (int x = Math.max(0, (int) (cx - r)); x <= Math.min(WIDTH - 1, (int) (cx + r)); x++) {
-                if ((x + 0.5F - cx) * (x + 0.5F - cx) + (y + 0.5F - cy) * (y + 0.5F - cy) <= r * r) set(y * WIDTH + x);
+                if ((x + 0.5F - cx) * (x + 0.5F - cx) + (y + 0.5F - cy) * (y + 0.5F - cy) <= r * r) set(x, y);
             }
         }
     }
@@ -270,13 +340,18 @@ public final class AuraPainter {
             if (Math.abs(off) >= 1) continue;
             float round = radius * sin * (float) Math.sqrt(1 - off * off);
             int from = Math.round(FEET + (low * cos - round) * DENSITY), up = Math.round(FEET + (high * cos + round) * DENSITY);
-            for (int y = Math.max(0, from); y < Math.min(HEIGHT, up); y++) set(y * WIDTH + x);
+            for (int y = Math.max(0, from); y < Math.min(HEIGHT, up); y++) set(x, y);
         }
     }
 
-    private void set(int i) {
+    private void set(int x, int y) {
+        int i = y * WIDTH + x;
         mask[i] = true;
         level[i] = now;
+        x0 = Math.min(x0, x);
+        x1 = Math.max(x1, x + 1);
+        y0 = Math.min(y0, y);
+        y1 = Math.max(y1, y + 1);
     }
 
     private void triangle(float[] a, float[] b, float[] c) {
@@ -285,7 +360,7 @@ public final class AuraPainter {
         for (int y = y0; y <= y1; y++) {
             for (int x = x0; x <= x1; x++) {
                 float px = x + 0.5F, py = y + 0.5F, u = side(a, b, px, py), v = side(b, c, px, py), w = side(c, a, px, py);
-                if (u >= 0 && v >= 0 && w >= 0 || u <= 0 && v <= 0 && w <= 0) set(y * WIDTH + x);
+                if (u >= 0 && v >= 0 && w >= 0 || u <= 0 && v <= 0 && w <= 0) set(x, y);
             }
         }
     }
@@ -296,16 +371,16 @@ public final class AuraPainter {
     private void plug() {
         int top = 0;
         Arrays.fill(open, false);
-        for (int x = 0; x < WIDTH; x++) top = reach(x, reach((HEIGHT - 1) * WIDTH + x, top));
-        for (int y = 0; y < HEIGHT; y++) top = reach(y * WIDTH, reach(y * WIDTH + WIDTH - 1, top));
+        for (int x = x0; x < x1; x++) top = reach(y0 * WIDTH + x, reach((y1 - 1) * WIDTH + x, top));
+        for (int y = y0; y < y1; y++) top = reach(y * WIDTH + x0, reach(y * WIDTH + x1 - 1, top));
         while (top > 0) {
-            int i = queue[--top], x = i % WIDTH;
-            if (x > 0) top = reach(i - 1, top);
-            if (x < WIDTH - 1) top = reach(i + 1, top);
-            if (i >= WIDTH) top = reach(i - WIDTH, top);
-            if (i < mask.length - WIDTH) top = reach(i + WIDTH, top);
+            int i = queue[--top], x = i % WIDTH, y = i / WIDTH;
+            if (x > x0) top = reach(i - 1, top);
+            if (x < x1 - 1) top = reach(i + 1, top);
+            if (y > y0) top = reach(i - WIDTH, top);
+            if (y < y1 - 1) top = reach(i + WIDTH, top);
         }
-        for (int i = 0; i < mask.length; i++) mask[i] = !open[i];
+        for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++) mask[y * WIDTH + x] = !open[y * WIDTH + x];
     }
 
     private int reach(int i, int top) {
@@ -317,19 +392,19 @@ public final class AuraPainter {
 
     /** @param up lo que cuesta alejarse hacia arriba: si es poco, lo de fuera se estira en esa dirección, como una llama. */
     private void measure(float[] to, boolean inside, float up) {
-        for (int i = 0; i < mask.length; i++) to[i] = mask[i] == inside ? 99 : 0;
-        for (int y = 0; y < HEIGHT; y++) for (int x = 0; x < WIDTH; x++) near(to, x, y, -1, up, inside);
-        for (int y = HEIGHT - 1; y >= 0; y--) for (int x = WIDTH - 1; x >= 0; x--) near(to, x, y, 1, 1.0F, inside);
+        for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++) to[y * WIDTH + x] = mask[y * WIDTH + x] == inside ? 99 : 0;
+        for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++) near(to, x, y, -1, up, inside);
+        for (int y = y1 - 1; y >= y0; y--) for (int x = x1 - 1; x >= x0; x--) near(to, x, y, 1, 1.0F, inside);
     }
 
-    private static void near(float[] to, int x, int y, int d, float up, boolean inside) {
+    private void near(float[] to, int x, int y, int d, float up, boolean inside) {
         int i = y * WIDTH + x;
         if (to[i] == 0) return;
         float best = Math.min(to[i], Math.min(get(to, x + d, y, inside) + 1, get(to, x, y + d, inside) + up));
         to[i] = Math.min(best, Math.min(get(to, x + d, y + d, inside), get(to, x - d, y + d, inside)) + 0.41F + up);
     }
 
-    private static float get(float[] from, int x, int y, boolean inside) { return x < 0 || y < 0 || x >= WIDTH || y >= HEIGHT ? inside ? 0 : 99 : from[y * WIDTH + x]; }
+    private float get(float[] from, int x, int y, boolean inside) { return x < x0 || y < y0 || x >= x1 || y >= y1 ? inside ? 0 : 99 : from[y * WIDTH + x]; }
 
     // --- El color ---
 
@@ -337,21 +412,21 @@ public final class AuraPainter {
         boolean calm = s.smooth() && s.fold == 0;
         float flow = beat / (float) Math.min(4, s.pace), soft = 1.2F + 3.4F * s.dense, full = calm ? 0.46F : Math.min(0.78F, 0.62F + 0.08F * s.dense);
         int dark = tone(rgb, false), vivid = tone(rgb, true), rim = mix(vivid, 0xFFFFFF, 0.60F), glow = mix(mix(rgb, vivid, 0.35F), 0xFFFFFF, 0.30F * s.fury), warm = mix(rgb, dark, 0.24F);
-        for (int y = 0; y < HEIGHT; y++) {
+        for (int y = y0; y < y1; y++) {
             // En el suelo el borde se apaga un poco: ahí solo posa.
             float ground = s.bare() || s.fold > 0 ? 1 : Math.min(1, 0.62F + Math.max(0, y - FEET + sin * 0.36F * s.height * s.wide * DENSITY) / (0.5F * DENSITY) * 0.38F);
-            for (int x = 0; x < WIDTH; x++) {
+            for (int x = x0; x < x1; x++) {
                 int i = y * WIDTH + x;
-                front[i] = back[i] = 0;
+                if (!mask[i] && away[i] > RAGS) continue;
                 // Cerca de donde se junta va más cargada, y el resto del cuerpo se queda con menos.
-                float heat = hot == 0 ? 0 : Math.max(0, Math.min(1, 1.6F - (float) Math.hypot(x - hotX, y - hotY) / (hot * 1.5F))), rest = hot == 0 ? 1 : 0.60F + 0.40F * heat;
-                float blot = noise(x * 0.085F, y * 0.06F - flow * 0.32F, seed) * 0.65F + noise(x * 0.2F, y * 0.14F - flow * 0.6F, seed + 9) * 0.35F;
+                float heat = heat(x, y), rest = hots == 0 ? 1 : 0.60F + 0.40F * heat;
                 if (!mask[i]) {
                     // Por fuera, el tono oscuro a jirones, que se estiran hacia arriba.
                     float rag = (s.firm() ? 2.0F : 1.0F) + (s.firm() || s.smooth() ? 0 : 3.6F + 3 * s.fury + 3 * heat) * Math.max(0, noise(x * 0.42F, y * 0.012F - flow * 0.55F, seed + 33) - 0.44F);
                     if (away[i] <= rag) front[i] = argb(dark, (calm ? 0.32F : 0.58F) * ground * rest);
                     continue;
                 }
+                float blot = noise(x * 0.085F, y * 0.06F - flow * 0.32F, seed) * 0.65F + noise(x * 0.2F, y * 0.14F - flow * 0.6F, seed + 9) * 0.35F;
                 float d = deep[i], thread = noise(x * 0.45F, y * 0.03F - flow * 0.15F, seed + 21);
                 float veil = steps((full * rest + 0.10F * heat) * (float) Math.exp((1 - d) / (soft * (1 + (s.bare() ? 0.1F : 0.8F) * heat))) + 0.03F * s.dense + 0.06F * heat + (thread > 0.68F ? 0.05F : 0));
                 boolean torn = s.fury > 0 && noise(x * 0.5F, y * 0.2F - flow * 1.1F, seed + 60) < 0.42F * s.fury;
@@ -373,10 +448,21 @@ public final class AuraPainter {
         if (s.fold > 0) {
             pull(WIDTH / 2.0F, FEET + 1.2F * cos * DENSITY, 2.0F, 18, seed, beat, light);
             if (s.fold > 0.9F) glint(WIDTH / 2, FEET + (int) (1.2F * cos * DENSITY), 5, light);
-        } else if (s.bare()) pull(hotX, hotY, 1.0F, 9, seed, beat, light);
-        else if (s.smooth()) steam(s, seed, beat, rim);
+        } else if (s.bare()) {
+            if (s.dense > 1) pull(hotX[0], hotY[0], 1.0F, 9, seed, beat, light);
+        } else if (s.smooth()) steam(s, seed, beat, rim);
         else sparks(s, seed, beat, light);
         if (s.fury > 0) lines(s, seed, beat, light);
+    }
+
+    /** Lo cerca que está de donde se junta, de 0 a 1. */
+    private float heat(int x, int y) {
+        float most = 0;
+        for (int k = 0; k < hots; k++) {
+            float dx = x - hotX[k], dy = y - hotY[k];
+            most = Math.max(most, Math.min(1, 1.6F - (float) Math.sqrt(dx * dx + dy * dy) / (hot[k] * 1.5F)));
+        }
+        return most;
     }
 
     /** A saltos, como si estuviera pintado con pocos tonos. */
@@ -427,6 +513,42 @@ public final class AuraPainter {
 
     private void dot(int x, int y, int rgb, float alpha) {
         if (x >= 0 && y >= 0 && x < WIDTH && y < HEIGHT) front[y * WIDTH + x] = argb(rgb, Math.max(alpha, (front[y * WIDTH + x] >>> 24) / 255F));
+    }
+
+    // --- En los propios ojos ---
+
+    /** Lo que se pinta de más por fuera de la pantalla, para que el borde claro no salga en el canto. */
+    public static final int RIM = 10;
+    /** Los escalones del borde de la pantalla, de abajo arriba: lo que se meten, en píxeles, y dónde acaban y llega su punta, en partes del alto. */
+    private static final float[][] EDGE = {{27, 0.17F, 0.29F}, {19, 0.38F, 0.52F}, {12, 0.60F, 0.76F}, {6, 0.83F, 0.98F}};
+
+    /** La propia, vista desde dentro: llamas por el lado izquierdo de la pantalla, con más cuerpo abajo. El centro no se toca. */
+    public void edge(Shape s, int rgb, int seed, int beat) {
+        clear(0, 0);
+        if (s.bare() || s.fold > 0.5F) return;
+        float big = Math.max(0.15F, Math.min(1.35F, (s.height - 1.4F) / 2.05F)), up = (HEIGHT - RIM) * Math.min(1, 0.45F + 0.55F * big), flow = beat / (float) s.pace;
+        int slow = Math.floorDiv(beat, s.pace);
+        now = 1;
+        for (int y = 0; y < HEIGHT; y++) {
+            float u = (y - RIM) / up, wide = 0;
+            if (s.smooth()) wide = u >= 0.9F ? 0 : EDGE[0][0] * 0.8F * (float) Math.pow(1 - Math.max(0, u) / 0.9F, 0.8) * (1 + 0.5F * (noise(u * 5 - flow * 0.4F, 3.5F, seed) - 0.5F));
+            else for (float[] e : EDGE) if (u < e[1]) { wide = e[0]; break; }
+            for (int x = 0; x < RIM + wide * big && wide > 0; x++) set(x, y);
+        }
+        if (!s.smooth()) for (int k = 0; k < EDGE.length + 4; k++) {
+            boolean low = k >= EDGE.length;
+            int key = seed * 53 + 9001 + k * 173, life = 5 + (int) (rnd(key, 1) * 4), when = slow + (int) (rnd(key, 2) * life), turn = Math.floorDiv(when, life);
+            float age = Math.floorMod(when, life) / (float) (life - 1), grown = s.firm() ? 1 : 0.7F + 0.45F * age, long1 = 0.7F + 0.7F * rnd(key, turn + 3);
+            if (low) { // las del suelo, junto a la esquina
+                float x = RIM + EDGE[0][0] * big + (k - EDGE.length + rnd(key, turn + 4)) * 9 * big, h = RIM + (16 - 3 * (k - EDGE.length)) * long1 * grown * big * s.spikes;
+                triangle(new float[] {x - 7, 0}, new float[] {x + 6, 0}, new float[] {x + 2, h});
+            } else {
+                float[] e = EDGE[k];
+                float root = RIM + (e[1] - 0.05F) * up, x = RIM + e[0] * big;
+                triangle(new float[] {0, root - 4}, new float[] {x, root - 6}, new float[] {x + (rnd(key, turn + 4) - 0.35F) * 5, root + (e[2] - e[1] + 0.05F) * up * long1 * grown * s.spikes});
+            }
+        }
+        finish(new Shape(0, 0, s.spikes, s.pace, s.shed, Math.min(1, s.dense), s.fury, 0), rgb, seed, beat);
     }
 
     // --- El suelo ---

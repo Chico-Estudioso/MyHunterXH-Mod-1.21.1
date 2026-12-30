@@ -117,6 +117,7 @@ public final class BossBrain {
         this.kit = kit;
         this.mode = mode;
         this.arena = arena;
+        boss.setRoused(isPressing());
         guard(false);
         say("start");
     }
@@ -314,6 +315,7 @@ public final class BossBrain {
         float[] at = kit.phases();
         if (phase > at.length || boss.getHealth() / boss.getMaxHealth() > at[phase - 1]) return;
         phase++;
+        boss.setRoused(true);
         cancelMove();
         enter(State.SHIFT);
         boss.triggerAnim(Move.Pose.GATHER.hit);

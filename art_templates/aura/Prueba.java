@@ -78,7 +78,7 @@ public final class Prueba {
             double[] mid = {p.x, 1.2, p.z}, to = sub(eye, mid);
             double flat = Math.hypot(to[0], to[2]), pitch = Math.atan2(to[1], flat);
             AuraPainter painter = new AuraPainter();
-            painter.paint(now.shape, now.focus, p.rgb, p.seed, beat, (float) Math.max(0, pitch), (float) Math.atan2(to[0], to[2]));
+            painter.paint(now.shape, p.rgb, p.seed, beat, (float) Math.max(0, pitch), (float) Math.atan2(to[0], to[2]), now.focus == null ? new AuraPainter.Focus[0] : new AuraPainter.Focus[] {now.focus});
             double[] cr = flat < 0.02 ? r : new double[] {to[2] / flat, 0, -to[0] / flat}, away = norm(new double[] {-to[0], -to[1], -to[2]}), cu = cross(cr, away);
             double dist = Math.sqrt(dot(to, to));
             boolean fist = now.shape.height() == 0;
