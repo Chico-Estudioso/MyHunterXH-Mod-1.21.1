@@ -70,6 +70,7 @@ public final class HatsuRenderer {
     private HatsuRenderer() {}
 
     public static void still(double t) { still = t; }
+    public static double still() { return still; }
 
     /** Lo que han costado desde la última vez que se preguntó. */
     public static String cost() {

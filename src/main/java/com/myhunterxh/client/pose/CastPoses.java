@@ -303,7 +303,9 @@ public final class CastPoses {
     }
 
     private static Frame frame(State s, float partial) {
-        return at(s, Math.max(0.0F, ticks + partial - s.start), ticks + partial);
+        double still = HatsuRenderer.still(); // en las fotos de la prueba, el cuerpo se para donde se para el Hatsu
+        float t = s.phase == Phase.RELEASE && !Double.isNaN(still) ? (float) (still * 20) : ticks + partial - s.start;
+        return at(s, Math.max(0.0F, t), ticks + partial);
     }
 
     /** A los {@code t} ticks de empezar la fase en la que está. {@code age} solo mueve los temblores y los brillos. */
