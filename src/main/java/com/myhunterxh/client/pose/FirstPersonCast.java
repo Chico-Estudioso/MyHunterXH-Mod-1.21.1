@@ -3,6 +3,7 @@ package com.myhunterxh.client.pose;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.client.render.hatsu.HatsuRenderer;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.hatsu.CastFocus;
 import com.myhunterxh.network.CastPosePacket.Phase;
@@ -39,7 +40,13 @@ public final class FirstPersonCast {
         Minecraft mc = Minecraft.getInstance();
         AbstractClientPlayer player = mc.player;
         if (player == null || player.isInvisible() || player.isScoping()) return;
-        CastPoses.Frame f = CastPoses.frame(player, event.getPartialTick());
+        // Un Hatsu con aspecto propio pone él el brazo; cuando ya no lo necesita, vuelve lo que se llevaba.
+        if (HatsuRenderer.hidesHands(player)) {
+            holding = true;
+            event.setCanceled(true);
+            return;
+        }
+        CastPoses.Frame f = HatsuRenderer.isShowing(player) ? null : CastPoses.frame(player, event.getPartialTick());
         // El gesto del Shu cortado a medias devuelve el arma al momento: hay un golpe esperando.
         if (f == null || f.handsPose() == null || f.focus() == CastFocus.EDGE && f.phase() == Phase.STOP) {
             if (holding) {

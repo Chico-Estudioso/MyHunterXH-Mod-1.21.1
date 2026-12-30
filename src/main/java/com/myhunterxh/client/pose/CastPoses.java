@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.client.aura.AuraRenderer;
+import com.myhunterxh.client.render.hatsu.HatsuRenderer;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.hatsu.CastFocus;
 import com.myhunterxh.hatsu.HatsuTechnique;
@@ -54,6 +55,9 @@ public final class CastPoses {
     private static long ticks;
 
     private CastPoses() {}
+
+    /** Ticks que lleva contando, sin los que el juego ha estado en pausa. */
+    public static long time() { return ticks; }
 
     private static final class State {
         Phase phase = Phase.STOP;
@@ -127,6 +131,7 @@ public final class CastPoses {
                 && (p.phase() == Phase.CHARGE || p.phase() == Phase.CHANNEL)) return;
         if (p.phase() == Phase.STOP) {
             if (s != null) begin(s, Phase.STOP);
+            HatsuRenderer.stop(p.entityId());
             return;
         }
         if (s == null) STATES.put(p.entityId(), s = new State());
@@ -135,6 +140,12 @@ public final class CastPoses {
         s.type = p.nenType();
         s.color = p.color();
         s.full = Math.max(1.0F, p.ticks());
+        // Suelta la Roca un tick por delante, como ella: el puño y lo que lleva encima salen a la vez.
+        if (s.phase == Phase.RELEASE && s.focus == CastFocus.ROCK) s.start = ticks - 1;
+        if (!p.technique().isEmpty() && mc.level != null && mc.level.getEntity(p.entityId()) instanceof Player caster) {
+            if (p.phase() == Phase.RELEASE) HatsuRenderer.release(caster);
+            else HatsuRenderer.charge(caster, p.technique(), p.color(), s.full);
+        }
     }
 
     /** El propio jugador empieza a cargar: se ve al momento, sin esperar al servidor. */
@@ -146,6 +157,7 @@ public final class CastPoses {
         s.type = cap.getNenType();
         s.color = tech instanceof CustomHatsuTechnique custom ? custom.data().accentColor() : s.type.getColor();
         s.full = Math.max(1.0F, full);
+        HatsuRenderer.charge(player, tech.id(), s.color, s.full);
     }
 
     /** Ha soltado la tecla: el servidor dirá si salió o no. */
@@ -157,6 +169,7 @@ public final class CastPoses {
     public static void stopLocal(Player player) {
         State s = STATES.get(player.getId());
         if (s != null) begin(s, Phase.STOP);
+        HatsuRenderer.stop(player.getId());
     }
 
     private static void begin(State s, Phase phase) {
@@ -177,6 +190,7 @@ public final class CastPoses {
         if (mc.level == null) {
             STATES.clear();
             ARMED.clear();
+            HatsuRenderer.tick(mc);
             return;
         }
         if (mc.isPaused()) return;
@@ -186,7 +200,10 @@ public final class CastPoses {
             Map.Entry<Integer, State> e = it.next();
             State s = e.getValue();
             Entity entity = mc.level.getEntity(e.getKey());
-            if (ticks >= s.expires) begin(s, Phase.STOP);
+            if (ticks >= s.expires) {
+                begin(s, Phase.STOP);
+                HatsuRenderer.stop(e.getKey());
+            }
             // Pasar la mano por el arma nunca frena: si ataca o la usa, el gesto se corta.
             if (s.focus == CastFocus.EDGE && s.phase == Phase.RELEASE && entity instanceof Player p && (p.swinging || p.isUsingItem())) begin(s, Phase.STOP);
             Frame f = frame(s, 0.0F);
@@ -196,6 +213,7 @@ public final class CastPoses {
             }
             if (s.phase == Phase.CHARGE || s.phase == Phase.CHANNEL) gather(mc, entity, s, f);
         }
+        HatsuRenderer.tick(mc);
     }
 
     /** Zumbido que sube, piedrecitas que se levantan y campanada al llegar al máximo. */
@@ -206,7 +224,7 @@ public final class CastPoses {
         }
         s.sound.feed(f.energy, ticks);
         RandomSource rnd = mc.level.random;
-        if (f.energy > 0.35F && entity.onGround() && ticks % 3 == 0) {
+        if (f.energy > 0.35F && entity.onGround() && ticks % 3 == 0 && !HatsuRenderer.isShowing(entity)) {
             BlockState under = mc.level.getBlockState(entity.getOnPos());
             if (!under.isAir()) {
                 int n = 1 + (int) (f.energy * 3);
@@ -328,7 +346,7 @@ public final class CastPoses {
             }
         }
         Pose bodyPose = b.sample(sec), handsPose = h.sample(sec);
-        if (t < BLEND_IN) {
+        if (t < BLEND_IN && !(s.phase == Phase.RELEASE && s.focus == CastFocus.ROCK)) {
             float in = t / BLEND_IN;
             if (s.fromBody != null && s.fromWeight > 0.0F) {
                 bodyPose = s.fromBody.blend(bodyPose, in);

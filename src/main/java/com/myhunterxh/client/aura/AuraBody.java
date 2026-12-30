@@ -2,7 +2,9 @@ package com.myhunterxh.client.aura;
 
 import com.myhunterxh.client.aura.AuraPainter.Focus;
 import com.myhunterxh.client.aura.AuraPainter.Shape;
+import com.myhunterxh.client.hatsu.HatsuFx;
 import com.myhunterxh.client.pose.CastPoses;
+import com.myhunterxh.client.render.hatsu.HatsuRenderer;
 import com.myhunterxh.hatsu.CastFocus;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -45,6 +47,10 @@ final class AuraBody {
     Vec3 litAt;
     BlockState litOn;
 
+    /** La lleva un Hatsu con aspecto propio: hacia dónde mira su dibujo, en radianes, y lo que abulta lo que hay donde se junta, en bloques. */
+    boolean led;
+    double yaw, bulk;
+
     int beat = Integer.MIN_VALUE;
     int seen;
 
@@ -73,8 +79,11 @@ final class AuraBody {
 
     boolean isLit() { return was == NenTechnique.REN && !fist; }
 
-    /** @param left la que le queda, de 0 a 1: con 1 no se nota. */
-    void step(int beat, LivingEntity e, INenCapability cap, Limbs limbs, float left, float partial) {
+    /**
+     * @param left la que le queda, de 0 a 1: con 1 no se nota
+     * @param size lo grande que se dibuja
+     */
+    void step(int beat, LivingEntity e, INenCapability cap, Limbs limbs, float left, float partial, float size) {
         this.beat = beat;
         boolean on = cap.isNenUnlocked() && cap.isNenActivated();
         NenTechnique now = on ? cap.getActiveTechnique() : NenTechnique.ZETSU;
@@ -98,7 +107,10 @@ final class AuraBody {
         calm = fist ? Shape.NONE : shape;
 
         if (fist && limbs != null) focus = new Focus[] {limbs.arm(isRight(e)).sized(0.27F * Math.min(1, (age + 1) / 3.0F))};
-        if (!shape.bare() && now != NenTechnique.ZETSU) {
+        led = !fist && now != NenTechnique.ZETSU && e instanceof Player p && HatsuRenderer.isShowing(p);
+        bulk = 0;
+        if (led) lead((Player) e, partial, size);
+        else if (!shape.bare() && now != NenTechnique.ZETSU) {
             if (now == NenTechnique.RYU) spread(e, limbs);
             if (e instanceof Player p) cast(p, limbs, partial);
         }
@@ -150,6 +162,23 @@ final class AuraBody {
             if (limbs != null) focus = held(f.focus(), limbs, isRight(p), 0.16F + 0.22F * f.energy());
         } else if (f.phase() == Phase.RELEASE && !f.focus().isQuick() && f.flash() > 0 && beat - lit > Shape.BURST) {
             shape = Shape.mix(shape, Shape.burst(4), 0.7F * f.flash());
+        }
+    }
+
+    /** Lo que diga el Hatsu. */
+    private void lead(Player p, float partial, float size) {
+        HatsuFx.Look look = HatsuRenderer.aura(p, shape, partial);
+        yaw = HatsuRenderer.yaw(p);
+        if (look == null) {
+            shape = Shape.NONE;
+            return;
+        }
+        shape = look.shape();
+        bulk = look.bulk();
+        focus = new Focus[look.focus().length];
+        for (int i = 0; i < focus.length; i++) {
+            Focus f = look.focus()[i];
+            focus[i] = new Focus(f.x0() / size, f.y0() / size, f.z0() / size, f.x1() / size, f.y1() / size, f.z1() / size, f.size() / size);
         }
     }
 

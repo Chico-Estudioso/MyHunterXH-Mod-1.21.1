@@ -57,6 +57,8 @@ final class HatsuStage implements Stage {
 
     /** Lo que va pegado a algo macizo o al suelo, antes que lo demás. */
     private final List<Late> skins = new ArrayList<>(), lights = new ArrayList<>();
+    /** Lo macizo que va en la mano: se dibuja todo junto, con su propio ángulo. */
+    private final List<Runnable> inHands = new ArrayList<>();
     private final Map<Long, Double> floors = new HashMap<>();
     private final Minecraft mc = Minecraft.getInstance();
 
@@ -75,6 +77,7 @@ final class HatsuStage implements Stage {
     void clear() {
         skins.clear();
         lights.clear();
+        inHands.clear();
     }
 
     void newTick() { floors.clear(); }
@@ -112,17 +115,27 @@ final class HatsuStage implements Stage {
     /** Lo macizo, ya. */
     void finishSolid(Matrix4f projection) {
         WORLD.endBatch();
-        inHand(projection, HAND::endBatch);
+        if (inHands.isEmpty()) return;
+        inHand(projection, () -> {
+            inHands.forEach(Runnable::run);
+            HAND.endBatch();
+        });
+        inHands.clear();
     }
 
     /** Y la luz, encima de todo. */
     void finishLight(Matrix4f projection) {
+        if (skins.isEmpty() && lights.isEmpty()) return;
         skins.forEach(this::draw);
         lights.sort(Comparator.comparingDouble(Late::far).reversed());
         for (Late l : lights) if (!l.hand) draw(l);
         WORLD.endBatch();
-        for (Late l : lights) if (l.hand) draw(l);
-        inHand(projection, HAND::endBatch);
+        if (lights.stream().anyMatch(Late::hand)) {
+            inHand(projection, () -> {
+                for (Late l : lights) if (l.hand) draw(l);
+                HAND.endBatch();
+            });
+        }
         clear();
     }
 
@@ -176,23 +189,33 @@ final class HatsuStage implements Stage {
     public void bone(String model, String bone, double[] m, int tint, int shine, double glow) {
         HatsuModels.Model of = HatsuModels.of(model);
         if (of == null) return;
-        VertexConsumer vc = (inHand ? HAND : WORLD).getBuffer(RenderType.entityCutoutNoCull(of.skin()));
         int light = lightAt(new double[] {m[3], m[7], m[11]});
         List<HatsuModels.Face> faces = of.faces().get(bone);
-        float[] at = new float[12 * faces.size()], uv = new float[8 * faces.size()];
-        int n = 0;
+        float[] at = new float[12 * faces.size()], uv = new float[8 * faces.size()], normals = new float[3 * faces.size()];
+        int n = 0, k = 0;
         for (HatsuModels.Face f : faces) {
             double[] normal = com.myhunterxh.client.hatsu.Space.norm(com.myhunterxh.client.hatsu.Space.way(m, f.normal()));
-            float nx = (float) (normal[0] * cos - normal[2] * sin), ny = (float) normal[1], nz = (float) (normal[0] * sin + normal[2] * cos);
+            normals[k++] = (float) (normal[0] * cos - normal[2] * sin);
+            normals[k++] = (float) normal[1];
+            normals[k++] = (float) (normal[0] * sin + normal[2] * cos);
             for (int i = 0; i < 4; i++, n++) {
                 put(at, n, com.myhunterxh.client.hatsu.Space.at(m, f.at()[i]));
                 uv[2 * n] = f.uv()[i][0];
                 uv[2 * n + 1] = f.uv()[i][1];
-                vc.addVertex(at[3 * n], at[3 * n + 1], at[3 * n + 2]).setColor(tint >> 16 & 255, tint >> 8 & 255, tint & 255, 255).setUv(uv[2 * n], uv[2 * n + 1])
-                        .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(nx, ny, nz);
             }
         }
+        if (inHand) inHands.add(() -> solid(HAND, of.skin(), at, uv, normals, tint, light));
+        else solid(WORLD, of.skin(), at, uv, normals, tint, light);
         if (glow > 0) (inHand ? lights : skins).add(new Late(1e6, inHand, of.light(), at, uv, shine, (float) glow));
+    }
+
+    private static void solid(MultiBufferSource buffers, ResourceLocation skin, float[] at, float[] uv, float[] normals, int tint, int light) {
+        VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCull(skin));
+        for (int i = 0; i < at.length / 3; i++) {
+            int f = i / 4 * 3;
+            vc.addVertex(at[3 * i], at[3 * i + 1], at[3 * i + 2]).setColor(tint >> 16 & 255, tint >> 8 & 255, tint & 255, 255).setUv(uv[2 * i], uv[2 * i + 1])
+                    .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(normals[f], normals[f + 1], normals[f + 2]);
+        }
     }
 
     private int lightAt(double[] p) {
@@ -222,6 +245,8 @@ final class HatsuStage implements Stage {
         ResourceLocation tex = alpha <= 0 ? null : HatsuPrints.of(print);
         if (tex == null) return;
         Vec3 mid = out(new double[] {x, 0, z});
+        // En la misma rejilla que los píxeles de los bloques.
+        mid = new Vec3(Math.round(mid.x * 16) / 16.0, mid.y, Math.round(mid.z * 16) / 16.0);
         double half = print.w() / 32.0;
         int x0 = Mth.floor(mid.x - half), x1 = Mth.ceil(mid.x + half), z0 = Mth.floor(mid.z - half), z1 = Mth.ceil(mid.z + half), n = 0;
         float[] at = new float[(x1 - x0) * (z1 - z0) * 12], uv = new float[(x1 - x0) * (z1 - z0) * 8];
@@ -261,8 +286,12 @@ final class HatsuStage implements Stage {
         pose.translate(side * 5.0F / 16.0F, -2.0F / 16.0F, 0.0F);
         PlayerRenderer renderer = (PlayerRenderer) mc.getEntityRenderDispatcher().<AbstractClientPlayer>getRenderer(who);
         int light = mc.getEntityRenderDispatcher().getPackedLightCoords(who, 1);
-        if (side > 0) renderer.renderRightHand(pose, HAND, light, who);
-        else renderer.renderLeftHand(pose, HAND, light, who);
+        AbstractClientPlayer his = who;
+        boolean right = side > 0;
+        inHands.add(() -> {
+            if (right) renderer.renderRightHand(pose, HAND, light, his);
+            else renderer.renderLeftHand(pose, HAND, light, his);
+        });
     }
 
     /** {@code m}, puesta en el mundo y desde la cámara. */
