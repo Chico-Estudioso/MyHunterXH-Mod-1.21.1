@@ -1,0 +1,83 @@
+"""Junta en una lámina las fotos que saca Taller.sheet: vistas, vistas con el color del aura, siluetas y fotogramas.
+
+    python lamina.py pegaso [pegaso_fusion …]        → docs/img/modelo-pegaso.png
+"""
+import json
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent.parent
+BACK, BAND, INK, SOFT = (74, 92, 108), (48, 60, 72), (238, 242, 246), (188, 200, 212)
+W, VH, FW, FH = 1920, 440, 240, 220
+
+
+def font(size, bold=False):
+    for name in (["segoeuib.ttf", "DejaVuSans-Bold.ttf"] if bold else ["segoeui.ttf", "DejaVuSans.ttf"]):
+        try:
+            return ImageFont.truetype(name, size)
+        except OSError:
+            pass
+    return ImageFont.load_default(size)
+
+
+def tint(im, color):
+    """Solo se tiñe lo gris, que es la bestia: el jugador de pega se queda como está."""
+    out = im.copy()
+    px = out.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            if a and max(r, g, b) - min(r, g, b) < 8:
+                px[x, y] = tuple(v * c // 255 for v, c in zip((r, g, b), color)) + (a,)
+    return out
+
+
+def shadow(im):
+    out = Image.new("RGBA", im.size, (12, 14, 18, 255))
+    out.putalpha(im.getchannel("A"))
+    return out
+
+
+def main(name):
+    conf = json.loads((HERE / "laminas.json").read_text(encoding="utf8"))
+    conf = {**conf[""], **conf[name]}
+    folder = REPO / "build/modelos" / f"{name}_lamina"
+    color = tuple(int(conf["color"][i:i + 2], 16) for i in (0, 2, 4))
+    views = [Image.open(folder / f"vista_{i}.png").convert("RGBA") for i in range(4)]
+    rows = conf["animaciones"]
+    sheet = Image.new("RGBA", (W, 64 + 2 * (VH + 34) + len(rows) * (FH + 34)), BACK + (255,))
+    draw = ImageDraw.Draw(sheet)
+    draw.text((20, 14), conf["titulo"], font=font(28, True), fill=INK)
+    draw.text((W - 20, 24), "Dibujo de Blockbench, no es una foto del juego", font=font(18), fill=SOFT, anchor="ra")
+    y = 64
+
+    def band(text):
+        draw.rectangle((0, y, W, y + 34), fill=BAND)
+        draw.text((20, y + 5), text, font=font(18), fill=INK)
+
+    band("Delante, lado, detrás y tres cuartos" + (", junto a un jugador" if not name.endswith("_fusion") else ""))
+    for i, v in enumerate(views):
+        sheet.alpha_composite(v, (i * 480, y + 34))
+    y += VH + 34
+    band("Con el color de su aura, como la tiñe el juego, y en silueta")
+    for i, v in enumerate([tint(views[3], color), tint(views[1], color), shadow(views[1]), shadow(views[3])]):
+        sheet.alpha_composite(v, (i * 480, y + 34))
+    y += VH + 34
+    for k, row in enumerate(rows):
+        band(row["texto"])
+        for i, f in enumerate(sorted(folder.glob(f"anim_{k:02d}_*.png"))[:8]):
+            sheet.alpha_composite(Image.open(f).convert("RGBA"), (i * FW, y + 34))
+        y += FH + 34
+    out = REPO / "docs/img" / f"modelo-{name.replace('_', '-')}.png"
+    sheet.convert("RGB").quantize(200, Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(out, optimize=True)
+    size = out.stat().st_size
+    print(f"{out.relative_to(REPO)}: {sheet.width}x{sheet.height}, {size // 1024} KB")
+    if size > 1_000_000:
+        raise SystemExit("Pasa de 1 MB: quitar fotogramas o tonos")
+
+
+for arg in sys.argv[1:]:
+    main(arg)

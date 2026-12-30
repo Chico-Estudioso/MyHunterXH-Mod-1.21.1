@@ -1,0 +1,27 @@
+"""Prepara modelos y los deja en build/modelos/, listos para Blockbench:   python hacer.py pegaso [pegaso_fusion …]
+
+Con «lamina» detrás, lo de después de Blockbench: comprueba lo exportado y junta la lámina.
+    python hacer.py pegaso pegaso_fusion lamina
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE.parent.parent / "build/modelos"
+
+
+def run(*cmd):
+    if subprocess.run([str(c) for c in cmd], cwd=HERE).returncode:
+        raise SystemExit(1)
+
+
+names = [a for a in sys.argv[1:] if a != "lamina"]
+OUT.mkdir(parents=True, exist_ok=True)
+if "lamina" in sys.argv:
+    run("node", "comprobar.js", *names)
+    run(sys.executable, "lamina.py", *names)
+else:
+    for n in names:
+        run("node", f"{n}.js", OUT / f"{n}.json")
+        run(sys.executable, "pintar.py", OUT / f"{n}.json", OUT / f"{n}.png")
