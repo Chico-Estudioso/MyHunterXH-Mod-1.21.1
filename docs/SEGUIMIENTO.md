@@ -2,7 +2,7 @@
 
 **La página para saber en qué punto está todo.** Se actualiza en **cada PR**, sin excepción.
 
-Última actualización: **2026-12-27**
+Última actualización: **2026-12-30**
 
 ## Ahora mismo
 
@@ -808,6 +808,14 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-30 — El aura nueva, dibujada fuera del juego
+
+- **Hecho:** la forma del aura en [`DISENO-AURA.md`](DISENO-AURA.md): Ten, Ren, Ken, Ryu, Ko, Zetsu, el estallido al encender el Ren y los seis colores, de día y de noche. La pinta `client/aura/AuraPainter`, que todavía no usa nadie.
+- **Aprobado por el autor:** la forma del Ren.
+- **Pendiente:** su visto bueno a lo demás. Hasta entonces no se toca el juego: sigue el cono de antes.
+- **Por decidir:** a dónde va el aura en el Ryu y si se quita el contorno brillante. Está en [`DECISIONES.md`](DECISIONES.md).
+- **Falta resolver:** cuesta unos 2 ms pintarla. Para veinte personas hay que aligerarla antes de meterla.
 
 ### 2026-12-27 — Las razas, paso 3 (#331)
 

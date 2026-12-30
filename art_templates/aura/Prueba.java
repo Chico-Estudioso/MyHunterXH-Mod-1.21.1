@@ -13,23 +13,46 @@ public final class Prueba {
     record Box(double[] at, double[] size, double[] pivot, double rx, double rz, int u, int v, double fat) {}
     /** Alguien en el suelo: dónde está, hacia dónde mira, su piel y su aura. */
     record Who(double x, double z, double turn, BufferedImage skin, int rgb, int seed) {}
+    /** Un instante: el aura, dónde se junta, la postura, y los saltos desde que se encendió el Ren (menos de cero, sin onda ni piedras). */
+    record Moment(AuraPainter.Shape shape, AuraPainter.Focus focus, double[] pose, int lit) {}
+    interface Act { Moment at(int i); }
     enum Place { DAY, NIGHT, GYM }
 
     static final double PX = 0.9375 / 16;
-    static final List<Box> BODY = new ArrayList<>();
 
-    static void part(double x, double y, double z, double w, double h, double d, double px, double py, double rx, double rz, int u, int v, int u2, int v2, double fat) {
-        for (int k = 0; k < 2; k++) BODY.add(new Box(new double[] {x, y, z}, new double[] {w, h, d}, new double[] {px, py, 0}, Math.toRadians(rx), Math.toRadians(rz), k == 0 ? u : u2, k == 0 ? v : v2, k * fat));
+    static void part(List<Box> body, double x, double y, double z, double w, double h, double d, double px, double py, double rx, double rz, int u, int v, int u2, int v2, double fat) {
+        for (int k = 0; k < 2; k++) body.add(new Box(new double[] {x, y, z}, new double[] {w, h, d}, new double[] {px, py, 0}, Math.toRadians(rx), Math.toRadians(rz), k == 0 ? u : u2, k == 0 ? v : v2, k * fat));
     }
 
-    static {
-        // En guardia, como al hacer fuerza: piernas abiertas y brazos separados.
-        part(-4, 24, -4, 8, 8, 8, 0, 24, 8, 0, 0, 0, 32, 0, 0.5);
-        part(-4, 12, -2, 8, 12, 4, 0, 12, 0, 0, 16, 16, 16, 32, 0.25);
-        part(-8, 12, -2, 4, 12, 4, -5, 22, -14, -24, 40, 16, 40, 32, 0.25);
-        part(4, 12, -2, 4, 12, 4, 5, 22, -14, 24, 32, 48, 48, 48, 0.25);
-        part(-4, 0, -2, 4, 12, 4, -2, 12, 0, -14, 0, 16, 0, 32, 0.25);
-        part(0, 0, -2, 4, 12, 4, 2, 12, 0, 14, 16, 48, 0, 48, 0.25);
+    // Una postura: cuánto se inclina la cabeza y, de cada miembro, hacia delante (en negativo) y hacia fuera. Brazo derecho, izquierdo, pierna derecha, izquierda.
+    static final double[] GUARD = {8, -14, -24, -14, 24, 0, -14, 0, 14}, REST = {0, 0, -5, 0, 5, 0, -2, 0, 2}, PUNCH = {4, -62, -44, 24, 22, 18, -10, -20, 8},
+            KICK = {4, 20, -34, -34, 38, -46, -58, 6, 8}, HIP = {6, 34, -18, -40, -14, 24, -8, -26, 8}, HIT = {2, -92, 6, 40, 18, 32, -4, -36, 4};
+
+    static List<Box> body(double[] p) {
+        List<Box> all = new ArrayList<>();
+        part(all, -4, 24, -4, 8, 8, 8, 0, 24, p[0], 0, 0, 0, 32, 0, 0.5);
+        part(all, -4, 12, -2, 8, 12, 4, 0, 12, 0, 0, 16, 16, 16, 32, 0.25);
+        part(all, -8, 12, -2, 4, 12, 4, -5, 22, p[1], p[2], 40, 16, 40, 32, 0.25);
+        part(all, 4, 12, -2, 4, 12, 4, 5, 22, p[3], p[4], 32, 48, 48, 48, 0.25);
+        part(all, -4, 0, -2, 4, 12, 4, -2, 12, p[5], p[6], 0, 16, 0, 32, 0.25);
+        part(all, 0, 0, -2, 4, 12, 4, 2, 12, p[7], p[8], 16, 48, 0, 48, 0.25);
+        return all;
+    }
+
+    static double[] mix(double[] a, double[] b, double t) {
+        double[] out = new double[a.length];
+        t = Math.max(0, Math.min(1, t));
+        for (int i = 0; i < out.length; i++) out[i] = a[i] + (b[i] - a[i]) * t;
+        return out;
+    }
+
+    /** El aura en la mano derecha o en el pie derecho de esa postura. */
+    static AuraPainter.Focus arm(double[] pose, double size) { return focus(-5, 22, pose[1], pose[2], -1, -9, size); }
+    static AuraPainter.Focus leg(double[] pose, double size) { return focus(-2, 12, pose[5], pose[6], 0, -9.5, size); }
+
+    static AuraPainter.Focus focus(double px, double py, double rx, double rz, double x, double y, double size) {
+        double a = Math.toRadians(rx), b = Math.toRadians(rz), down = y * Math.cos(a), z = y * Math.sin(a);
+        return new AuraPainter.Focus((float) (px * PX), (float) (py * PX), 0, (float) ((px + x * Math.cos(b) - down * Math.sin(b)) * PX), (float) ((py + x * Math.sin(b) + down * Math.cos(b)) * PX), (float) (z * PX), (float) size);
     }
 
     final int w, h;
@@ -41,18 +64,26 @@ public final class Prueba {
         this.w = w; this.h = h; this.place = place; this.eye = eye; this.look = look; this.fov = fov;
     }
 
-    BufferedImage draw(List<Who> people, AuraPainter.Shape shape, int beat) {
+    private List<Box> doll;
+    private int lit;
+    private final int[] wave = new int[AuraPainter.GROUND * AuraPainter.GROUND];
+
+    BufferedImage draw(List<Who> people, Moment now, int beat) {
+        doll = body(now.pose);
+        lit = now.lit;
+        AuraPainter.wave(wave, people.getFirst().rgb, people.getFirst().seed, lit);
         double[] f = norm(sub(look, eye)), r = norm(cross(f, Math.abs(f[1]) > 0.999 ? new double[] {0, 0, -1} : new double[] {0, 1, 0})), up = cross(r, f);
         List<Card> cards = new ArrayList<>();
         for (Who p : people) {
             double[] mid = {p.x, 1.2, p.z}, to = sub(eye, mid);
             double flat = Math.hypot(to[0], to[2]), pitch = Math.atan2(to[1], flat);
             AuraPainter painter = new AuraPainter();
-            painter.paint(shape, p.rgb, p.seed, beat, (float) Math.max(0, pitch), (float) Math.atan2(to[0], to[2]));
+            painter.paint(now.shape, now.focus, p.rgb, p.seed, beat, (float) Math.max(0, pitch), (float) Math.atan2(to[0], to[2]));
             double[] cr = flat < 0.02 ? r : new double[] {to[2] / flat, 0, -to[0] / flat}, away = norm(new double[] {-to[0], -to[1], -to[2]}), cu = cross(cr, away);
             double dist = Math.sqrt(dot(to, to));
-            cards.add(new Card(p, painter.front, cr, cu, away, Math.max(0.25, (dist - 1.6) / dist)));
-            cards.add(new Card(p, painter.back, cr, cu, away, (dist + 0.35) / dist));
+            boolean fist = now.shape.height() == 0;
+            cards.add(new Card(p, painter.front, cr, cu, away, Math.max(0.25, (dist - (fist ? painter.ahead + 0.4 : 1.6)) / dist)));
+            cards.add(new Card(p, painter.back, cr, cu, away, (dist - (fist ? painter.ahead - 0.3 : -0.35)) / dist));
         }
         BufferedImage out = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
         double t = Math.tan(Math.toRadians(fov) / 2);
@@ -74,11 +105,29 @@ public final class Prueba {
         if (d[1] < 0) {
             double t = -eye[1] / d[1];
             double x = eye[0] + d[0] * t, z = eye[2] + d[2] * t;
-            if (place != Place.GYM || z > -4) { best = t; rgb = floor(x, z, people); }
+            if (place != Place.GYM || z > -4) {
+                best = t;
+                rgb = floor(x, z, people);
+                int gx = (int) Math.floor((x - people.getFirst().x) * 16) + AuraPainter.GROUND / 2, gz = (int) Math.floor((z - people.getFirst().z) * 16) + AuraPainter.GROUND / 2;
+                if (gx >= 0 && gz >= 0 && gx < AuraPainter.GROUND && gz < AuraPainter.GROUND) { int c = wave[gz * AuraPainter.GROUND + gx]; rgb = blend(rgb, c, (c >>> 24) / 255.0); }
+            }
         }
-        for (Who p : people) for (Box b : BODY) {
+        for (Who p : people) for (Box b : doll) {
             double[] hit = box(p, b, d, best);
             if (hit != null) { best = hit[0]; rgb = (int) hit[1]; }
+        }
+        if (lit >= 0) for (int k = 0; k < 14; k++) {
+            float[] s = AuraPainter.stone(people.getFirst().seed, k, lit);
+            if (s == null) continue;
+            double in = 0, out = best;
+            int axis = 1;
+            double[] low = {people.getFirst().x + s[0] - s[3] / 2, s[1], people.getFirst().z + s[2] - s[3] / 2};
+            for (int n = 0; n < 3; n++) {
+                double lo = (low[n] - eye[n]) / d[n], hi = (low[n] + s[3] - eye[n]) / d[n];
+                if (Math.min(lo, hi) > in) { in = Math.min(lo, hi); axis = n; }
+                out = Math.min(out, Math.max(lo, hi));
+            }
+            if (in < out && in > 0) { best = in; rgb = blend(0, k % 3 == 0 ? 0x86603F : 0x8C8C8C, (axis == 1 ? 1 : axis == 2 ? 0.82 : 0.66) * (place == Place.NIGHT ? 0.5 : 1)); }
         }
         double[][] over = new double[cards.size()][];
         for (int i = 0; i < cards.size(); i++) {
@@ -169,9 +218,12 @@ public final class Prueba {
     static final String[] FACES = {"gon", "killua", "leorio", "kurapika", "illumi", "pairo"};
     static final double[] FRONT = {0, 2.1, 7.4}, SIDE = {7.4, 2.1, 0}, TOP = {0, 8.6, 1.9};
 
-    record Shot(String name, Prueba view, AuraPainter.Shape shape, List<Who> people) {}
+    record Shot(String name, Prueba view, Act act, List<Who> people, int late) {
+        Shot(String name, Prueba view, AuraPainter.Shape shape, List<Who> people) { this(name, view, i -> new Moment(shape, null, GUARD, -1), people, 0); }
+    }
 
-    /** Uso: pieles salida fotogramas tamaño primero escena. Escenas: ren, tecnicas, colores. */
+
+    /** Uso: pieles salida fotogramas tamaño primero escena. Escenas: ren, tecnicas, colores, reparto y tiempos. */
     public static void main(String[] args) throws Exception {
         String skins = args[0], out = args[1], scene = args[5];
         int frames = Integer.parseInt(args[2]), k = Integer.parseInt(args[3]), first = Integer.parseInt(args[4]);
@@ -188,10 +240,47 @@ public final class Prueba {
         } else if (scene.equals("tecnicas")) {
             AuraPainter.Shape[] all = {AuraPainter.Shape.TEN, ren, AuraPainter.Shape.KEN};
             for (int i = 0; i < 3; i++) for (int j = 0; j < 4; j++) shots.add(new Shot("t" + i + j, view(300, 330, k, j < 2 ? Place.DAY : Place.NIGHT, j % 2 == 0 ? FRONT : SIDE), all[i], gold));
+        } else if (scene.equals("reparto")) {
+            // En la lámina, el momento en que más se junta.
+            boolean still = frames == 1;
+            double[] right = {-7.4, 2.1, 0};
+            Act[] all = {i -> ryu(still ? 14 : i, false), i -> ryu(still ? 14 : i, true), i -> ko(still ? 5 : i)};
+            for (int i = 0; i < 3; i++) for (int j = 0; j < 4; j++) shots.add(new Shot("r" + i + j, view(300, 330, k, j < 2 ? Place.DAY : Place.NIGHT, j % 2 == 0 ? FRONT : right), all[i], gold, 0));
+        } else if (scene.equals("tiempos")) {
+            int[][] steps = {{0, 1, 2, 4, 8, 17}, {0, 3, 5, 6, 8, 10}};
+            for (int i = 0; i < 4; i++) for (int j = 0; j < (frames == 1 ? 6 : 1); j++) {
+                boolean burst = i < 2;
+                int at = steps[i / 2][j];
+                Act act = frames == 1 ? n -> burst ? burst(at) : zetsu(at) : n -> burst ? burst(n - 7) : zetsu(n - 12);
+                shots.add(new Shot("m" + i + j, new Prueba(300 * k, 360 * k, i % 2 == 0 ? Place.DAY : Place.NIGHT, new double[] {0, 2.5, 9.6}, new double[] {0, 1.95, 0}, 36), act, gold, frames == 1 ? at : 0));
+            }
         } else {
             for (int i = 0; i < 2; i++) for (int j = 0; j < 6; j++) shots.add(new Shot("c" + i + j, view(300, 330, k, i == 0 ? Place.DAY : Place.NIGHT, FRONT), ren, List.of(new Who(0, 0, 0, skin[j], TYPES[j], 3 + j * 5))));
         }
-        for (int i = 0; i < frames; i++) for (Shot s : shots) ImageIO.write(s.view.draw(s.people, s.shape, 40 + first + i), "png", new File(out, "%s_%02d.png".formatted(s.name, i)));
+        for (int i = 0; i < frames; i++) for (Shot s : shots) ImageIO.write(s.view.draw(s.people, s.act.at(i), 40 + first + i + s.late), "png", new File(out, "%s_%02d.png".formatted(s.name, i)));
+    }
+
+    /** Ryu: en guardia va repartida; al pegar corre al brazo, y al dar una patada, a la pierna. */
+    static Moment ryu(int i, boolean kick) {
+        int n = i % 24;
+        double[] hit = kick ? KICK : PUNCH, pose = n < 7 ? GUARD : n < 10 ? mix(GUARD, hit, (n - 6) / 3.0) : n < 18 ? hit : mix(hit, GUARD, (n - 17) / 5.0);
+        double there = n < 4 ? 0.3 : n < 10 ? 0.3 + 0.7 * (n - 3) / 6 : n < 18 ? 1 : 1 - 0.7 * (n - 17) / 6, size = (kick ? 0.44 : 0.40) * there;
+        return new Moment(AuraPainter.Shape.RYU, kick ? leg(pose, size) : arm(pose, size), pose, -1);
+    }
+
+    /** Ko: el puño en la cadera, cargado; pega, y se gasta. */
+    static Moment ko(int i) {
+        double[] pose = i < 24 ? HIP : i < 26 ? mix(HIP, HIT, (i - 23) / 2.0) : HIT;
+        double size = i < 27 ? 0.27 : i < 30 ? 0.27 * (30 - i) / 3 : 0;
+        return new Moment(size > 0 ? AuraPainter.Shape.KO : AuraPainter.Shape.NONE, size > 0 ? arm(pose, size) : null, pose, -1);
+    }
+
+    static Moment burst(int age) {
+        return new Moment(age < 0 ? AuraPainter.Shape.NONE : AuraPainter.Shape.burst(age), null, mix(REST, GUARD, (age + 1) / 2.0), age);
+    }
+
+    static Moment zetsu(int age) {
+        return new Moment(age < 0 ? AuraPainter.Shape.REN : AuraPainter.Shape.gather(AuraPainter.Shape.REN, age), null, mix(GUARD, REST, (age + 1) / 7.0), -1);
     }
 
     static Prueba view(int w, int h, int k, Place place, double[] eye) { return new Prueba(w * k, h * k, place, eye, new double[] {0, 1.65, 0}, 36); }

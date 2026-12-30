@@ -4,7 +4,7 @@
 
 Con cada una va lo que haré si dices que sí. Para contestar basta con «sí a todo el grupo 1», o con los números que cambiarías.
 
-Última actualización: **2026-12-27**
+Última actualización: **2026-12-30**
 
 ## 1. La escena del primer renacer
 
@@ -62,6 +62,9 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | Qué | Por qué importa |
 |---|---|
 | **Una Bola de Nen cargada tumba de un golpe a otra persona de tu nivel** | ¿Lo dejo así o hago que entre personas pegue menos? |
+| **El aura nueva** ([dibujos](DISENO-AURA.md)) | ¿Entra en el juego como está? No se toca nada hasta que lo digas |
+| **El aura en el Ryu** ([propuesta](DISENO-AURA.md#cuando-se-reparte-ryu-y-ko)) | Por defecto: al brazo si pegas y a las piernas si corres o saltas. Solo es lo que se ve |
+| **El contorno brillante del aura** ([por qué](DISENO-AURA.md#lo-que-falta-por-decidir-o-resolver)) | Por defecto lo dejo. Propongo quitarlo: ensucia el borde nuevo y deja ver a la gente a través de las paredes |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
 | **Blockbench** | Acceso o modelos: bestias, Calamidades, Corazón Carmesí, el Primero y las formas |
 | **Próximo ejecutable** | Espera a que lo digas |
