@@ -265,6 +265,7 @@ public final class CastPoses {
         State s = STATES.get(player.getId());
         Frame f = s == null ? null : frame(s, partial);
         if (f == null) f = koFrame(player, partial);
+        if (f == null) f = com.myhunterxh.client.fusion.FusedLooks.pose(player, partial);
         return f != null ? f : RestPoses.frame(player, partial);
     }
 

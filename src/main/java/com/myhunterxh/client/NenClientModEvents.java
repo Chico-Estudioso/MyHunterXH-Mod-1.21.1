@@ -128,6 +128,7 @@ public final class NenClientModEvents {
     public static void onReloadListeners(final net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) com.myhunterxh.client.pose.CastPoses::reload);
         event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) com.myhunterxh.client.pose.RestPoses::reload);
+        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) com.myhunterxh.client.fusion.BeastBodies::reload);
         event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager -> {
             com.myhunterxh.client.robe.RobeLooks.reload();
             com.myhunterxh.client.fusion.FusionScreenFx.reload();
@@ -142,6 +143,7 @@ public final class NenClientModEvents {
             renderer.addLayer(new com.myhunterxh.client.race.RaceLayer(renderer));
             renderer.addLayer(new com.myhunterxh.client.race.LimbLayer(renderer));
             renderer.addLayer(new com.myhunterxh.client.robe.RobeLayer(renderer));
+            renderer.addLayer(new com.myhunterxh.client.fusion.FusionLayer(renderer));
             renderer.addLayer(new com.myhunterxh.client.pose.CastEnergyLayer(renderer));
         }
     }

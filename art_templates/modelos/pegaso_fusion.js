@@ -81,8 +81,12 @@ m.plate('right_pauldron', 'right_pauldron_b', [8.8, 18.4, -2], [1, 6, 4], 'feath
 m.plate('right_pauldron', 'right_pauldron_c', [7.8, 20, -1.5], [1, 6, 3], 'feather', { r: [0, 0, 66], o: [7.8, 25.2, 0], opt: { flow: 'down', tip: 1, shade: 0.06 } });
 m.plate('right_pauldron', 'right_pauldron_top', [4.6, 24.9, -2.5], [4, 1, 5], 'scales', {});
 m.bone('right_gauntlet', 'right_arm', [6, 15, 0]);
-m.box('right_gauntlet', 'right_bracer', [4, 12.8, -2], [4, 3, 4], 'fur', { i: 1.15, opt: { shade: 0.14 } });
-m.box('right_gauntlet', 'right_fist', [4, 11, -2], [4, 1, 4], 'hoof', { i: 1.35 });
+m.box('right_gauntlet', 'right_bracer', [4, 13.4, -2], [4, 3, 4], 'fur', { i: 1.15, opt: { shade: 0.16 } });
+// El puño es un casco: corona clara, pared oscura con su hendidura y la herradura asomando por abajo.
+m.box('right_gauntlet', 'right_coronet', [4, 12.8, -2], [4, 1, 4], 'scales', { i: 1.4 });
+m.box('right_gauntlet', 'right_fist', [4, 10.4, -2], [4, 1, 4], 'hoof', { i: 1.25, opt: { cleft: 1 } });
+m.box('right_gauntlet', 'right_shoe', [3, 8.6, -3], [6, 1, 6], 'metal', { i: 0.35 });
+m.box('right_gauntlet', 'right_knuckle', [5, 13.4, -4.2], [2, 2, 1], 'metal', { r: [0, 0, 45], o: [6, 14.4, -3.7], i: 0.05 });
 m.bone('right_blades', 'right_gauntlet', [7.4, 15, 1.4]);
 [[16, 8, -40], [14.4, 7, -26], [13, 5, -12]].forEach(([y, len, up], i) => {
     m.plate('right_blades', `right_blade_${i + 1}`, [8.6 - i * 0.1, y - 1, 0.6], [1, 2, len], 'feather', { r: [up, 16, 0], o: [9, y, 0.6], i: 0.1, opt: { flow: 'z', tip: 1 } });
@@ -90,8 +94,11 @@ m.bone('right_blades', 'right_gauntlet', [7.4, 15, 1.4]);
 
 // ── Piernas: caña, casco y alitas en el tobillo ──────────────────────────────
 m.bone('right_greave', 'right_leg', [2.3, 6, 0]);
-m.box('right_greave', 'right_shin_fur', [1.1, 3.4, -2], [3, 3, 4], 'fur', { i: 1.15, opt: { shade: 0.1 } });
-m.box('right_greave', 'right_hoof', [1.15, 1.2, -2.6], [3, 1, 5], 'hoof', { i: 1.2 });
+m.box('right_greave', 'right_shin_fur', [1.1, 3.9, -2], [3, 3, 4], 'fur', { i: 1.15, opt: { shade: 0.12, inner: 1 } });
+m.box('right_greave', 'right_hoof', [1.15, 1.2, -2.6], [3, 1, 5], 'hoof', { i: 1.2, opt: { cleft: 1, inner: 1 } });
+// Las cernejas: el pelo que cae sobre el casco, por delante y por fuera. Separan una pierna de la otra.
+m.plate('right_greave', 'right_fetlock_a', [1, 1.6, -4], [3, 3, 1], 'hair', { r: [18, 0, 4], o: [2.6, 4.6, -3.4], i: 0.1, opt: { flow: 'down', tip: 1 } });
+m.plate('right_greave', 'right_fetlock_b', [5, 1.5, -2.6], [1, 3, 4], 'hair', { r: [0, 0, 20], o: [5.2, 4.6, -0.6], i: 0.1, opt: { flow: 'down', tip: 1 } });
 m.plate('right_greave', 'right_ankle_a', [5.2, 3.6, 0], [1, 2, 7], 'feather', { r: [-46, 18, 0], o: [5.6, 4.4, 0], i: 0.05, opt: { flow: 'z', tip: 1 } });
 m.plate('right_greave', 'right_ankle_b', [5.3, 2.6, 0.2], [1, 2, 5], 'feather', { r: [-22, 22, 0], o: [5.6, 3.4, 0.2], opt: { flow: 'z', tip: 1 } });
 

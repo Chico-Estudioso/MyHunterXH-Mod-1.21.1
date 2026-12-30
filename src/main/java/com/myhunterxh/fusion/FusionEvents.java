@@ -129,6 +129,13 @@ public final class FusionEvents {
         if (event.getEntity() instanceof ServerPlayer p) Phoenix.wornOut(p, event.getOriginal());
     }
 
+    // ── Verse ─────────────────────────────────────────────────────────────────
+
+    @SubscribeEvent
+    public static void onSeen(final PlayerEvent.StartTracking event) {
+        if (event.getTarget() instanceof ServerPlayer seen && event.getEntity() instanceof ServerPlayer by) Fusions.seen(seen, by);
+    }
+
     // ── Salir ─────────────────────────────────────────────────────────────────
 
     @SubscribeEvent

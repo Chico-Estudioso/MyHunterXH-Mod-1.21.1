@@ -88,13 +88,17 @@ def tone(cube, face, p, s, t):
         if mat == "muzzle":
             v -= 0.14
     elif mat == "hoof":
-        v += 0.42 + 0.05 * (n - 0.5)
-        if p[1] > h - 0.6:
+        v += (0.27 if opt.get("cleft") else 0.42) + 0.05 * (n - 0.5)
+        if opt.get("cleft"):  # el casco del puño y de la bota: pared oscura que aclara hacia abajo, con la hendidura delante
+            v += 0.12 * (1 - p[1] / h)
+            if face == "north" and abs(p[0] - w / 2) < 0.5:
+                v -= 0.16
+        elif p[1] > h - 0.6:
             v += 0.26  # la corona del casco
         elif iy % 2 == 0:
             v -= 0.05
     elif mat == "metal":
-        v = LIGHT[face] + (0.56 if p[1] > h - 0.5 else 0.40 if p[1] > 0.5 and h > 1 else 0.28)
+        v = LIGHT[face] * 0.4 + (0.60 if p[1] > h - 0.5 else 0.46 if p[1] > 0.5 and h > 1 else 0.36)
     elif mat == "gem":
         c = math.hypot((p[0] - w / 2) / w, (p[1] - h / 2) / h)
         v = 1.0 - 0.45 * c
@@ -137,6 +141,8 @@ def tone(cube, face, p, s, t):
             v -= 0.16 * (1 - along / 0.3)  # la sombra de las de encima
     else:
         raise SystemExit("Material sin pintar: " + mat)
+    if opt.get("inner") and axis == 2 and (w - p[0] if opt.get("mirrored") else p[0]) < 0.5:
+        v -= 0.24  # la línea entre las dos piernas: sin ella parecen una sola pieza
     return v
 
 

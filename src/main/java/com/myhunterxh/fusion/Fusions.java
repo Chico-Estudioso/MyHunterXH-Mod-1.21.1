@@ -9,6 +9,8 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.Sparring;
 import com.myhunterxh.nen.technique.Stances;
+import com.myhunterxh.network.FusionLookPacket;
+import com.myhunterxh.network.FusionLookPacket.Act;
 import com.myhunterxh.network.FusionSyncPacket;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -81,6 +83,7 @@ public final class Fusions {
         f.wave(p.position().add(0, 0.2, 0), 5.0F);
         f.sparks(p.position().add(0, 1, 0), 40, 0.7);
         f.sound(ModSounds.FUSION_ENTER, 1.0F, 1.0F);
+        f.show(Act.FUSE);
         sync(p);
         return f;
     }
@@ -95,6 +98,7 @@ public final class Fusions {
         cap.fusion().setWait(20 * NenConfig.COMMON.fusionWait.get());
         f.sparks(p.position().add(0, 1, 0), 24, 0.6);
         f.sound(ModSounds.FUSION_LEAVE, 0.9F, 1.0F);
+        f.show(Act.LEAVE);
         sync(p);
     }
 
@@ -174,6 +178,12 @@ public final class Fusions {
             if (o.p.getLookAngle().dot(f.p.getLookAngle()) < -0.5) return o;
         }
         return null;
+    }
+
+    /** Alguien empieza a ver a otra persona que ya estaba fundida. */
+    static void seen(ServerPlayer who, ServerPlayer by) {
+        Fusion f = of(who);
+        if (f != null) PacketDistributor.sendToPlayer(by, FusionLookPacket.of(who, f.pair, Act.STAY));
     }
 
     public static void sync(ServerPlayer p) {
