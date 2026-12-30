@@ -25,43 +25,58 @@ public final class RockFx extends HatsuFx {
     static final AuraPainter.Shape AROUND = new AuraPainter.Shape(0, 0, 0.62F, 1, 0, 0, 0, 0), NEAR = new AuraPainter.Shape(0, 0, 0.30F, 1, 0, 0, 0, 0);
 
     @Override public double ends(Cast c) { return 1.9; }
+    @Override public double hands() { return 0.74; }
+    @Override public double shock(Cast c) { return c.struck == null || c.t < HIT ? 0 : (0.45 + 0.55 * c.charge) * Math.max(0, 1 - (c.t - HIT) / 0.5); }
+    @Override public java.util.List<Cue> cues() { return CUES; }
+
+    /** Cada tirón de la carga, el puñetazo, el choque y el suelo que se rompe. */
+    private static final java.util.List<Cue> CUES = java.util.List.of(
+            new Cue(false, 0.31, false, "block.deepslate.place", 0.9F, 0.8F), new Cue(false, 0.63, false, "block.deepslate.place", 1.0F, 0.65F), new Cue(false, 0.97, false, "block.deepslate.break", 1.1F, 0.5F),
+            new Cue(true, LEAVE, false, "entity.player.attack.sweep", 0.8F, 0.6F), new Cue(true, HIT, true, "entity.player.attack.crit", 1.0F, 0.5F),
+            new Cue(true, BREAK, true, "entity.generic.explode", 0.9F, 0.8F), new Cue(true, BREAK, false, "block.deepslate.break", 1.2F, 0.7F));
 
     @Override public void draw(Stage s, Cast c) {
         float size = size(c.charge, c.over), jolt = c.t < 0 ? jolt(c.charge, c.over) : 0, r = RADIUS * size;
         double reach = 9 + 19 * (size - 0.46), full = c.charge;
         double[] arm = c.body[2], held = mul(mul(arm, move(-1, reach, 0)), new double[] {-1, 0, 0, 0, 0, 0, -1, 0, 0, -1, 0, 0}), fist = at(arm, new double[] {-1, reach, 0});
-        double[] goal = {c.target[0], c.struck[1] + 1.05 + Math.min(0, c.target[1] - c.struck[1]), c.target[2] - 0.25 - 0.55 * RADIUS * size};
+        boolean air = c.struck == null; // no hay nadie delante: sale, se para y se cae a trozos
+        double[] goal = air ? new double[] {2.4 * c.aim[0], 1.3 + 2.4 * c.aim[1], 2.4 * c.aim[2]}
+                : new double[] {c.target[0], c.struck[1] + c.tall + Math.min(0, c.target[1] - c.struck[1]), c.target[2] - (c.wide - 0.05) - 0.55 * RADIUS * size};
         if (c.mine) {
             held = inView(s, c, size, jolt);
             fist = new double[] {held[3], held[7], held[11]};
         }
         int tint = AuraPainter.mix(0xD6D0C8, c.rgb, 0.14F), shine = AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.25F + 0.45F * jolt);
+        s.held(c.mine && c.t < LEAVE);
         if (c.since >= 0 && c.t < BREAK) fist = whole(s, c, held, fist, goal, size, jolt, tint, shine);
         else if (c.t >= BREAK && c.t < GONE) broken(s, c, goal, size, tint, shine);
 
         if (c.mine && c.since >= 0 && c.t < LEAVE) around(s, c, fist, (r + 0.30 + 0.10 * jolt) * Math.min(1, c.charge / 0.12F), r);
         if (c.since >= 0 && c.t < 0) {
             Pieces.gather(s, c, fist, (float) (c.mine ? r * SMALL : r), c.mine ? SMALL : 1);
+            s.held(false);
             Pieces.stones(s, c);
             if (c.charge > 0.3) Pieces.cracks(s, c, 0, 0, 4.5, 3, Math.min(1, 0.25F + 0.85F * (c.charge - 0.3F) / 0.7F), c.charge >= 1 ? 0.8F : 0, 0.95);
             if (jolt > 0) Pieces.ring(s, c.feet, 9, 0.7, 0.9, 0.34, 0x9A8C78, (int) (size * 100), 1 - jolt);
         }
         if (c.t >= LEAVE && c.t < BREAK + 0.10) {
-            double[] from = c.mine ? add(add(add(s.eye(), s.right(), 0.2), s.up(), -0.4), s.ahead(), 1.2) : at(arm, new double[] {-1, 9, 0});
+            double[] from = c.mine ? add(add(add(s.eye(), s.right(), 0.2 * c.side), s.up(), -0.4), s.ahead(), 1.2) : at(arm, new double[] {-1, 9, 0});
             Pieces.trail(s, c, from, c.t < BREAK ? fist : goal, r * 1.25, (float) Math.min(1, (BREAK + 0.10 - c.t) / 0.16));
         }
-        if (c.t < HIT) return;
+        if (c.t < HIT || air) return;
 
         // El golpe: el fogonazo del choque y otro al reventar, las grietas, una onda por el suelo y otra de pie, y el cráter.
         double strong = 0.45 + 0.55 * full, broke = c.t - BREAK;
         Pieces.flash(s, c, goal, 1.5 * strong, 1.1, 1, c.t - HIT);
         Pieces.flash(s, c, goal, 2.5 * strong, 1.1, 51, broke);
-        Pieces.cracks(s, c, c.spot[0], c.spot[2], Math.min(20, 2 * c.crater), 0, (float) Math.min(1, (c.t - HIT) / 0.16), (float) Math.max(0, 1 - Math.max(0, broke - 0.1) / 0.6), 1 - smooth((c.t - 0.75) / 0.6));
+        int open = c.crater > 0 ? c.crater : 3;
+        if (c.spot != null) Pieces.cracks(s, c, c.spot[0], c.spot[2], Math.min(20, 2 * open), 0, (float) Math.min(1, (c.t - HIT) / 0.16), (float) Math.max(0, 1 - Math.max(0, broke - 0.1) / 0.6), 1 - smooth((c.t - 0.75) / 0.6));
         if (broke < 0) return;
-        double far = c.crater / 4.0;
-        Pieces.wave(s, c, new double[] {c.struck[0], s.floor(c.spot[0], c.spot[2]) + 0.25, c.struck[2]}, new double[] {4.5 * far, 0, 0}, new double[] {0, 0, 4.5 * far}, broke, 1);
+        double far = open / 4.0;
+        if (c.spot != null) Pieces.wave(s, c, new double[] {c.struck[0], s.floor(c.spot[0], c.spot[2]) + 0.25, c.struck[2]}, new double[] {4.5 * far, 0, 0}, new double[] {0, 0, 4.5 * far}, broke, 1);
         Pieces.wave(s, c, goal, new double[] {3.4 * strong, 0, 0}, new double[] {0, 3.4 * strong, 0}, broke, 0.9);
-        Pieces.crater(s, c, broke, full);
+        if (c.spot != null && c.crater > 0) Pieces.crater(s, c, broke, full);
+        else if (c.spot != null) Pieces.dust(s, c, c.spot, open, 24, 0xA8977F, broke, full);
     }
 
     /** Entera: en el puño, por el aire o aplastada contra quien la recibe. */
@@ -88,7 +103,7 @@ public final class RockFx extends HatsuFx {
             String bone = b.getKey();
             if (bone.equals("core") || when(bone) > Math.max(c.charge, 0.32)) continue;
             float[] p = b.getValue(), v = fling(bone, p, c.seed);
-            float k = 0.75F + 0.25F * size;
+            float k = (0.75F + 0.25F * size) * (c.struck == null ? 0.3F : 1);
             Pieces.shard(s, c, MODEL, bone, new double[] {goal[0] - p[0] * PX * size, goal[1] + (p[1] - 16) * PX * size, goal[2] - p[2] * PX * size}, new float[] {-v[0] * k, v[1] * k, -v[2] * k}, size, (float) (c.t - BREAK), left(bone, c.seed, (float) c.t), tint, shine);
         }
     }
@@ -96,24 +111,24 @@ public final class RockFx extends HatsuFx {
     /** En primera persona: el brazo sale de abajo a la derecha y al soltar va derecho a la mira. La Roca coge su tamaño de verdad por el camino. */
     private double[] inView(Stage s, Cast c, float size, float jolt) {
         double t = c.t, wind = smooth(c.since / 0.35), go = t < 0 ? 0 : 1 - Math.pow(1 - Math.min(1, t / 0.08), 3), back = smooth((t - 0.34) / 0.4), shake = c.over >= 0 && t < 0 ? 0.008 : 0;
-        double[] v = lerp(new double[] {0.60, -1.15 + 0.42 * wind + 0.10 * c.charge - 0.03 * jolt, 1.15 - 0.1 * c.charge}, new double[] {0.22, -0.34, 1.45}, go);
+        double[] v = lerp(new double[] {0.60 * c.side, -1.15 + 0.42 * wind + 0.10 * c.charge - 0.03 * jolt, 1.15 - 0.1 * c.charge}, new double[] {0.22 * c.side, -0.34, 1.45}, go);
         v = add(v, new double[] {shake * Math.sin(t * 190), shake * Math.cos(t * 160) - 1.2 * back, 0}, 1);
         double[] at = add(add(add(s.eye(), s.right(), v[0]), s.up(), v[1]), s.ahead(), v[2]);
-        double[] way = norm(add(add(s.ahead(), s.right(), -0.42 * (1 - go)), s.up(), 0.30 * (1 - go))), x = norm(cross(way, add(s.up(), s.right(), 0.25 * (1 - go)))), own = axes(x, cross(x, way), way, at);
+        double[] way = norm(add(add(s.ahead(), s.right(), -0.42 * c.side * (1 - go)), s.up(), 0.30 * (1 - go))), x = norm(cross(way, add(s.up(), s.right(), 0.25 * c.side * (1 - go)))), own = axes(x, cross(x, way), way, at);
         // El brazo, con la mano dentro de la Roca.
-        if (c.since < 0 || back < 1) s.arm(mul(mul(own, scale(PX * 0.62)), mul(new double[] {-1, 0, 0, 0, 0, 0, -1, 0, 0, -1, 0, 0}, move(1, -9 - 9 * size, 0))));
+        if (c.since < 0 || back < 1) s.arm(mul(mul(own, scale(PX * 0.62)), mul(new double[] {-1, 0, 0, 0, 0, 0, -1, 0, 0, -1, 0, 0}, move(c.side, -9 - 9 * size, 0))));
         return mul(own, scale(PX * SMALL));
     }
 
     /** El aura alrededor de la Roca en la propia mano: el mismo dibujo que por fuera, puesto delante y detrás de ella. */
     private void around(Stage s, Cast c, double[] at, double size, double r) {
-        double k = SMALL / AuraPainter.DENSITY, up = (AuraPainter.HEIGHT / 2.0 - AuraPainter.FEET) * k - 1.6 * SMALL;
+        double k = SMALL / AuraPainter.DENSITY, wide = Pieces.notch(size, 32), up = (AuraPainter.HEIGHT / 2.0 - AuraPainter.FEET) * k - 1.6 * SMALL;
         for (int n = 0; n < 2; n++) {
             boolean back = n == 0;
             s.sheet(add(add(at, s.up(), up), s.ahead(), (back ? 1 : -1) * r * SMALL), scaled(s.right(), AuraPainter.WIDTH / 2.0 * k), scaled(s.up(), -AuraPainter.HEIGHT / 2.0 * k),
-                    new Print(java.util.List.of("around", c.rgb, c.seed, c.beat, size, back), AuraPainter.WIDTH, AuraPainter.HEIGHT, p -> {
+                    new Print(java.util.List.of(back ? "behind" : "around", c.rgb, c.seed, c.beat, wide), AuraPainter.WIDTH, AuraPainter.HEIGHT, p -> {
                         AuraPainter a = new AuraPainter();
-                        a.paint(NEAR, c.rgb, c.seed, c.beat, 0, 0, new AuraPainter.Focus(0, 1.6F, 0, 0, 1.6F, 0, (float) size));
+                        a.paint(NEAR, c.rgb, c.seed, c.beat, 0, 0, new AuraPainter.Focus(0, 1.6F, 0, 0, 1.6F, 0, (float) wide));
                         System.arraycopy(back ? a.back : a.front, 0, p, 0, p.length);
                     }), 0xFFFFFF, 1);
         }

@@ -28,9 +28,15 @@ public final class Cast {
     public double[] feet = {0, 0, 0};
     /** Las seis piezas del cuerpo, como en PoseRig, ya colocadas: la 2 es el brazo derecho y la 3, el izquierdo. */
     public double[][] body;
-    /** Los pies de quien lo recibe, ahora y cuando le dio. */
+    /** El brazo con el que lo lanza: 1 si es el derecho, -1 si es zurdo. El suyo va siempre en la 2 de {@link #body}. */
+    public int side = 1;
+    /** Hacia dónde miraba al soltarlo. */
+    public double[] aim = {0, 0, 1};
+    /** Los pies de quien lo recibe, ahora y cuando le dio. Null si no le ha dado a nadie. */
     public double[] target, struck;
-    /** El centro del bloque donde se abre el suelo, y hasta dónde se abre. */
+    /** A qué altura tiene el pecho quien lo recibe, y lo que abulta desde el centro. */
+    public double tall = 1.05, wide = 0.3;
+    /** El centro del bloque donde se abre el suelo, y hasta dónde se abre: 0 si ahí no se rompe. Null si no hay suelo debajo. */
     public double[] spot;
     public int crater;
 
@@ -39,11 +45,11 @@ public final class Cast {
 
     /** La mano: en primera persona, abajo a la derecha. {@code side}: 1 la derecha, -1 la izquierda. */
     public double[] hand(Stage s, int side) {
-        return mine ? Space.add(Space.add(Space.add(s.eye(), s.right(), 0.42 * side), s.up(), -0.36), s.ahead(), 0.9) : Space.at(body[side > 0 ? 2 : 3], new double[] {-side, 10, 0});
+        return mine ? Space.add(Space.add(Space.add(s.eye(), s.right(), 0.42 * side * this.side), s.up(), -0.36), s.ahead(), 0.9) : Space.at(body[side > 0 ? 2 : 3], new double[] {-side, 10, 0});
     }
 
     /** A media altura de quien lo recibe. */
-    public double[] chest() { return new double[] {target[0], target[1] + 1.05, target[2]}; }
+    public double[] chest() { return new double[] {target[0], target[1] + tall, target[2]}; }
 
     /** Dónde se junta el aura cuando va a una mano. */
     public AuraPainter.Focus focus(int side, double size) { return focus(body[side > 0 ? 2 : 3], new double[] {-side, 10, 0}, size); }
@@ -51,6 +57,6 @@ public final class Cast {
     /** Lo mismo, en un punto cualquiera de una pieza del cuerpo. */
     public AuraPainter.Focus focus(double[] piece, double[] point, double size) {
         double[] a = Space.at(piece, new double[] {0, 0, 0}), b = Space.at(piece, point);
-        return new AuraPainter.Focus((float) a[0], (float) (a[1] - feet[1]), (float) a[2], (float) b[0], (float) (b[1] - feet[1]), (float) b[2], (float) size);
+        return new AuraPainter.Focus((float) (a[0] - feet[0]), (float) (a[1] - feet[1]), (float) (a[2] - feet[2]), (float) (b[0] - feet[0]), (float) (b[1] - feet[1]), (float) (b[2] - feet[2]), (float) size);
     }
 }

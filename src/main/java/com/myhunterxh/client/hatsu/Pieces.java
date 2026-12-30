@@ -16,6 +16,9 @@ public final class Pieces {
 
     public static final float GRAVITY = 22.0F;
 
+    /** A saltos: así lo pintado cambia de golpe, como el aura, y el mismo dibujo vale para muchos. */
+    static float notch(double v, int parts) { return Math.round(v * parts) / (float) parts; }
+
     // ── Luz ──────────────────────────────────────────────────────────────────
 
     /** El fogonazo de un golpe, de cara a quien mira y {@code near} bloques por delante de lo golpeado. {@code ago}: segundos desde el golpe. */
@@ -26,7 +29,8 @@ public final class Pieces {
     }
 
     /** La estela de lo que sale disparado. {@code half}: su medio alto; {@code left}: de 1, recién salida, a 0. */
-    public static void trail(Stage s, Cast c, double[] from, double[] to, double half, float left) {
+    public static void trail(Stage s, Cast c, double[] from, double[] to, double half, float much) {
+        float left = notch(much, 8);
         ribbon(s, from, to, half, new Print(List.of("trail", c.rgb, c.seed, c.beat, left), FxPainter.TRAIL, FxPainter.TRAIL_HIGH, p -> FxPainter.trail(p, c.rgb, c.seed, c.beat, left)), 1);
     }
 
@@ -44,8 +48,9 @@ public final class Pieces {
     }
 
     /** Una lucecita que sube: lo que queda cuando algo de aura se deshace. */
-    public static void fleck(Stage s, Cast c, double[] at, double high, float left) {
-        if (left <= 0) return;
+    public static void fleck(Stage s, Cast c, double[] at, double high, float much) {
+        if (much <= 0) return;
+        float left = Math.max(1, Math.round(much * 8)) / 8.0F;
         s.sprite(at, high * 0.3, high * 0.5, new Print(List.of("fleck", c.rgb, left), 3, 5, p -> { for (int i = 0; i < 15; i++) p[i] = FxPainter.fleck(i % 3, i / 3, c.rgb, left); }), 0xFFFFFF, 1);
     }
 
@@ -102,21 +107,25 @@ public final class Pieces {
     // ── Suelo ────────────────────────────────────────────────────────────────
 
     /** Las grietas del suelo. {@code blocks}: lo que mide el dibujo de lado; {@code reach} y {@code glow}, como en el pintor. */
-    public static void cracks(Stage s, Cast c, double x, double z, double blocks, int key, float reach, float glow, double alpha) {
+    public static void cracks(Stage s, Cast c, double x, double z, double blocks, int key, float far, float lit, double alpha) {
+        float reach = notch(far, 24), glow = notch(lit, 8);
         int side = (int) Math.round(blocks * 16), seed = c.seed + key;
         s.decal(new Print(List.of("cracks", c.rgb, seed, side, reach, glow), side, side, p -> FxPainter.cracks(p, side, c.rgb, seed, reach, glow)), x, z, alpha);
     }
 
     /** El borde de una zona: el dibujo llega justo a {@code radius} bloques, que es donde hace algo. */
-    public static void zone(Stage s, Cast c, double x, double z, double radius, float left) {
+    public static void zone(Stage s, Cast c, double x, double z, double wide, float much) {
+        float left = notch(much, 8);
+        double radius = Math.round(wide * 16) / 16.0;
         if (left <= 0 || radius < 0.2) return;
         int side = 2 * (int) Math.ceil(radius * 16) + 6;
         s.decal(new Print(List.of("zone", c.rgb, c.seed, c.beat, radius, left), side, side, p -> FxPainter.zone(p, side, c.rgb, c.seed, c.beat, (float) (radius * 16), left)), x, z, 1);
     }
 
     /** Una nube de polvo, que no brilla. {@code age}, en saltos. */
-    public static void puff(Stage s, double[] at, double half, int color, int key, int age) {
+    public static void puff(Stage s, double[] at, double half, int color, int any, int age) {
         if (age < 0 || age >= FxPainter.PUFF_LIFE) return;
+        int key = Math.floorMod(any * 7, 16);
         s.sprite(at, half, half, new Print(List.of("puff", color, key, age), FxPainter.PUFF, FxPainter.PUFF, p -> FxPainter.puff(p, color, key, age)), AuraPainter.mix(0, 0xFFFFFF, (float) s.light()), 1);
     }
 

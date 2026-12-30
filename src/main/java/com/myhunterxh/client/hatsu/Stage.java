@@ -31,7 +31,7 @@ public interface Stage {
     /** Una lámina de luz: cuatro esquinas desde arriba a la izquierda. Se mezcla con lo de detrás y no lo tapa. */
     void glow(double[][] at, Print print, int tint, double alpha);
 
-    /** Un dibujo pegado al suelo, a dieciséis píxeles por bloque. */
+    /** Un dibujo pegado al suelo, a dieciséis píxeles por bloque y alineado con los del suelo, se mire hacia donde se mire. */
     void decal(Print print, double x, double z, double alpha);
 
     /** Un trozo del propio suelo, suelto y girado. */
@@ -44,6 +44,9 @@ public interface Stage {
 
     /** La luz que hay, de 0 a 1, para lo que se pinta y no brilla: el polvo. */
     double light();
+
+    /** Lo que venga ahora va en la propia mano, en primera persona: se ve siempre por delante del mundo, como un objeto que se lleva, y no se mete en las paredes. */
+    default void held(boolean inHand) {}
 
     default void sheet(double[] mid, double[] r, double[] u, Print print, int tint, double alpha) {
         glow(new double[][] {Space.add(Space.add(mid, r, -1), u, 1), Space.add(Space.add(mid, r, 1), u, 1), Space.add(Space.add(mid, r, 1), u, -1), Space.add(Space.add(mid, r, -1), u, -1)}, print, tint, alpha);

@@ -2776,7 +2776,7 @@ public final class ClientCheck {
     }
 
     private static void pose(Minecraft mc, Phase phase, CastFocus focus, NenType type, int ticks) {
-        CastPoses.receive(new CastPosePacket(mc.player.getId(), phase, focus, type, type.getColor(), ticks));
+        CastPoses.receive(new CastPosePacket(mc.player.getId(), phase, focus, type, type.getColor(), ticks, ""));
     }
 
     private static void inside(Minecraft mc) {

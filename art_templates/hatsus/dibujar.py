@@ -183,7 +183,9 @@ def iguales(*save):
     """Ocho momentos de cada Hatsu aprobado, en una huella. Si una pieza común cambia, dice cuáles se ven distintos."""
     file = HERE / "aprobados.json"
     known = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
-    names = [k for k, v in DATA["hatsus"].items() if v.get("estado") in ("aprobado", "dibujado")]
+    names = [k for k, v in DATA["hatsus"].items() if v.get("estado") in ("dibujado", "aprobado", "juego")]
+    if not names:
+        raise SystemExit("No hay ninguno que comparar: mira los estados de hatsus.json")
     sets = [(k, f"{k}_i", (320, 200), "DAY", type_of(k)[1], 1, type_of(k)[2], "lado", [begins(k) + (ends(k) - begins(k)) * i / 7 for i in range(8)]) for k in names]
     now = {k: hashlib.md5(b"".join(Image.open(f).tobytes() for f in p)).hexdigest() for k, p in zip(names, shoot(sets))}
     if save:

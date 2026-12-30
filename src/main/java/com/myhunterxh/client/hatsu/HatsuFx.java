@@ -17,10 +17,26 @@ public abstract class HatsuFx {
      */
     public record Look(double[] feet, AuraPainter.Shape shape, double bulk, AuraPainter.Focus... focus) {}
 
+    /**
+     * Un sonido de Minecraft.
+     *
+     * @param loose  si suena al soltarlo, a los {@code at} segundos; si no, al llegar a esa carga
+     * @param landed solo si le ha dado a alguien
+     */
+    public record Cue(boolean loose, double at, boolean landed, String sound, float volume, float pitch) {}
+
     public abstract void draw(Stage s, Cast c);
 
     /** Cuándo ha terminado del todo, en segundos desde que se suelta. */
     public abstract double ends(Cast c);
+
+    /** Hasta cuándo ocupa las manos en primera persona, en segundos desde que se suelta: después vuelve a verse lo que se llevaba. */
+    public double hands() { return 0.5; }
+
+    /** Lo que tiembla la imagen de quien está cerca, de 0 a 1. */
+    public double shock(Cast c) { return 0; }
+
+    public java.util.List<Cue> cues() { return java.util.List.of(); }
 
     /** Si no dice otra cosa, crece con la carga y se junta en la mano. */
     public Look aura(Cast c) {

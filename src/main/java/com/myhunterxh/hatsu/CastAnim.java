@@ -91,25 +91,25 @@ public final class CastAnim {
     /** Suelta energía sin que haya un Hatsu detrás (Mau, Ren). */
     public static void release(ServerPlayer player, CastFocus focus) {
         NenType type = NenCapabilityProvider.get(player).getNenType();
-        send(player, new CastPosePacket(player.getId(), Phase.RELEASE, focus, type, type.getColor(), 0));
+        send(player, new CastPosePacket(player.getId(), Phase.RELEASE, focus, type, type.getColor(), 0, ""));
     }
 
     /** Ko: la energía se queda en el puño hasta {@code armed = false}. */
     public static void arm(ServerPlayer player, boolean armed) {
         NenType type = NenCapabilityProvider.get(player).getNenType();
         send(player, new CastPosePacket(player.getId(), armed ? Phase.ARM : Phase.DISARM, CastFocus.FIST, type,
-                type.getColor(), 0));
+                type.getColor(), 0, ""));
     }
 
     public static void stop(ServerPlayer player) {
-        send(player, new CastPosePacket(player.getId(), Phase.STOP, CastFocus.BODY, NenType.UNKNOWN, 0, 0));
+        send(player, new CastPosePacket(player.getId(), Phase.STOP, CastFocus.BODY, NenType.UNKNOWN, 0, 0, ""));
     }
 
     private static void send(ServerPlayer player, Phase phase, HatsuTechnique tech, int ticks) {
         // El color es el del aura de quien la lanza; un Hatsu propio lleva el que eligió su autor.
         NenType type = NenCapabilityProvider.get(player).getNenType();
         int color = tech instanceof CustomHatsuTechnique custom ? custom.data().accentColor() : type.getColor();
-        send(player, new CastPosePacket(player.getId(), phase, CastFocus.of(tech), type, color, ticks));
+        send(player, new CastPosePacket(player.getId(), phase, CastFocus.of(tech), type, color, ticks, HatsuLook.has(tech.id()) ? tech.id() : ""));
     }
 
     private static void send(ServerPlayer player, CastPosePacket packet) {

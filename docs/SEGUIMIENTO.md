@@ -501,6 +501,9 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | HV5 | Lote 5: agujas, hilos y lo que engaña (15) | ⬜ |
 | HV6 | Lote 6: los seis de nacimiento | ⬜ |
 
+> **A medias (30-dic-2026): la Roca dentro del juego. La rama `claude/blockbench-hatsus` no compila todavía.** Hecho: el modelo y el gesto `rock` en los recursos, `hatsu/HatsuLook`, `HatsuHitPacket`, el cráter 5 ticks después, y en `client/render/hatsu/` los modelos, los dibujos y el escenario (`HatsuStage`). Falta: `HatsuRenderer` (quién carga y a quién ha dado, `hit` y `phase`, `isShowing`, `hidesHands`, `aura`), avisarlo desde `CastPoses`, quitar la bola y el círculo de antes en `CastEnergyLayer` y `FirstPersonCast`, llevar el aura al puño en `AuraBody` y `AuraRenderer`, las chispas de antes con `visuals_3d` apagado, las fotos `hatsu-roca-*` de `ClientCheck`, las pruebas T311+ y el CHANGELOG 0.108.0. Nada de esto se ha visto en el juego.
+
+
 ### En paralelo
 
 | Código | Qué | Estado |

@@ -33,7 +33,7 @@
   "hatsus": {
     "jajanken_rock": {
       "lote": 1, "plantilla": "golpe", "silueta": "Un puño de piedra más grande que quien lo lleva", "movimiento": "Crece a tirones, sale recto y revienta el suelo",
-      "estado": "dibujado"
+      "estado": "juego"
     },
     "big_bang_impact": {
       "lote": 1, "plantilla": "golpe", "silueta": "El puño liso y pequeño; lo enorme es el agujero",

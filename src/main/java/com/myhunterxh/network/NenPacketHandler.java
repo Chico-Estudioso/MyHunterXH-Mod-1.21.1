@@ -317,6 +317,7 @@ public final class NenPacketHandler {
                 CastPosePacket.TYPE,
                 CastPosePacket.CODEC,
                 CastPosePacket::handleClient);
+        registrar.playToClient(HatsuHitPacket.TYPE, HatsuHitPacket.CODEC, HatsuHitPacket::handleClient);
 
         // Preguntas de la historia (arco 2).
         registrar.playToClient(

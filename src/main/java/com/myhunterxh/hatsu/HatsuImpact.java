@@ -31,6 +31,9 @@ public final class HatsuImpact {
         return NenConfig.COMMON.impactBlockDamage.get();
     }
 
+    /** ¿Se rompe el suelo ahí? */
+    public static boolean opens(ServerLevel level, BlockPos center) { return blockDamageEnabled() && !com.myhunterxh.dimension.ArenaProtection.isProtected(level, center); }
+
     /** Punto de impacto: primer bloque solido en la linea de mira (o el punto final). */
     public static Vec3 lookImpact(ServerPlayer p, double range) {
         Vec3 eye = p.getEyePosition();

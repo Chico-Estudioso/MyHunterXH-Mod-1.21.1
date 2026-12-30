@@ -32,6 +32,8 @@ public enum CastFocus {
     GROUND("ground"),
     /** La mano atrás, como una jabalina. */
     THROW("throw"),
+    /** El puño de la Roca: un pie atrás y el brazo cargado con todo el peso, que crece a tirones con ella. */
+    ROCK("rock"),
 
     // Gestos rápidos: no se cargan, solo se sueltan. El número es cuándo sale el golpe, en ticks.
     /** Los brazos de atrás hacia arriba, con todo el cuerpo. */
@@ -54,7 +56,8 @@ public enum CastFocus {
     private static final Map<String, CastFocus> BY_MAU = new HashMap<>();
 
     static {
-        put(FIST, "jajanken_rock", "big_bang_impact", "nen_punch_ranged", "ripper_cyclotron");
+        put(ROCK, "jajanken_rock");
+        put(FIST, "big_bang_impact", "nen_punch_ranged", "ripper_cyclotron");
         put(PALMS, "nen_ball", "nen_wave", "double_orb", "nen_barrier");
         put(PALM, "lightning_palm", "chain_lightning", "texture_surprise", "bungee_pull", "nen_chain", "dowsing_chain",
                 "nen_shield", "scale_powder");
