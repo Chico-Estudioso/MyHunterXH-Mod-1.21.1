@@ -130,8 +130,7 @@ final class CalderaPlans {
         p.box(-4, 0, 55, 4, 8, 56, (x, y, z) -> Math.abs(x) <= 2 && y >= 1 && y <= 5 ? null : BRICK.at(x, y, z));
         p.box(-2, 1, 56, 2, 5, 56, (x, y, z) -> Math.abs(x) == 2 || y >= 4 ? "waxed_cut_copper" : "iron_bars");
         p.door(-1, 1, 56, "iron_door", "south", "left");
-        p.set(-3, 2, 54, "lever[face=wall,facing=north]");
-        p.set(-2, 2, 55, SitePen.AIR);
+        p.set(-2, 2, 55, "lever[face=wall,facing=north]");
         p.set(0, 7, 54, "waxed_copper_bulb[lit=true]");
         for (int x = -4; x <= 4; x += 8) p.set(x, 9, 55, "stone_brick_wall");
         p.box(-3, 9, 55, 3, 9, 56, "stone_brick_slab");
@@ -292,7 +291,6 @@ final class CalderaPlans {
         }
         p.box(-15, 7, -8, 15, 7, -8, "waxed_copper_block");
         for (int x = -8; x <= 8; x += 8) p.hang(x, HALL + 1, -7, 1, "lantern");
-        p.box(-15, 1, -7, -15, 2, -6, "coal_block");
         p.set(15, 1, -7, "water_cauldron[level=3]");
         // Salida al río.
         p.door(0, 1, -14, "spruce_door", "south", "left");
@@ -346,7 +344,7 @@ final class CalderaPlans {
         p.box(-1, 2, -3, 1, 2, -2, "smooth_stone");
         p.set(0, 3, -2, "myhunterxh:caldera_press[facing=south]");
         p.set(-1, 3, -2, "heavy_core");
-        p.box(-1, 2, -1, 1, 2, -1, stair("smooth_stone_stairs", "north"));
+        p.box(-1, 2, -1, 1, 2, -1, stair("stone_stairs", "north"));
         // De los hornos bajan los tubos que la mueven.
         for (int x = -2; x <= 2; x += 4) p.box(x, 11, -7, x, 11, -3, "waxed_copper_block");
         p.box(-2, 8, -7, -2, 11, -7, "waxed_copper_block");
@@ -418,24 +416,23 @@ final class CalderaPlans {
     private static void cellar(SitePen p) {
         p.room(-11, -10, -12, 11, -5, 4, (x, y, z) -> SOOT.at(x, y, z), of("deepslate_tiles", "cracked_deepslate_tiles", "cobbled_deepslate"));
         p.box(-11, -4, -12, 11, -4, 4, "deepslate_bricks");
-        // Se baja por una escalera, detrás del último horno.
-        for (int i = 0; i <= 9; i++) {
-            int z = -13 + i, y = -i;
-            p.clear(-15, y + 1, z, -15, y + 3, z);
-            p.set(-15, y, z, i == 0 ? "polished_deepslate" : stair("deepslate_tile_stairs", "north"));
-            p.box(-16, Math.min(-1, y - 1), z, -16, Math.min(-1, y + 3), z, "deepslate_bricks");
-            p.box(-14, Math.min(-1, y - 1), z, -14, Math.min(-1, y + 3), z, "deepslate_bricks");
-            p.set(-15, y - 1, z, "deepslate_bricks");
+        // Se baja por una escalera, al lado del último horno: hacia el norte, y al fondo, hacia el este.
+        p.box(-16, -11, -14, -12, -1, -5, "deepslate_bricks");
+        for (int i = 0; i <= 7; i++) {
+            p.clear(-15, 1 - i, -6 - i, -15, 3 - i, -6 - i);
+            p.set(-15, -i, -6 - i, i == 0 || i == 7 ? "polished_deepslate" : stair("deepslate_tile_stairs", "south"));
         }
-        p.box(-15, -10, -3, -11, -10, -3, "deepslate_tiles");
-        p.box(-16, -9, -2, -12, -6, -2, "deepslate_bricks");
-        p.box(-16, -9, -4, -12, -6, -4, (x, y, z) -> x == -15 ? null : "deepslate_bricks");
-        p.box(-16, -9, -3, -16, -6, -3, "deepslate_bricks");
-        p.clear(-15, -9, -3, -11, -7, -3);
-        p.box(-15, -6, -3, -12, -6, -3, "deepslate_bricks");
-        p.door(-11, -9, -3, "iron_door", "east", "left");
+        for (int i = 1; i <= 2; i++) {
+            p.clear(-15 + i, -6 - i, -13, -15 + i, -4 - i, -13);
+            p.set(-15 + i, -7 - i, -13, stair("deepslate_tile_stairs", "west"));
+        }
+        p.clear(-12, -9, -13, -12, -7, -10);
+        p.box(-12, -10, -13, -12, -10, -10, "deepslate_tiles");
+        for (int z = -8; z <= -7; z++) p.set(-14, 1, z, "iron_bars");
+        p.set(-15, -3, -13, "soul_lantern[hanging=true]");
+        p.door(-11, -9, -10, "iron_door", "east", "left");
         // Se abre desde fuera, con una palanca que nadie ha escondido muy bien.
-        p.set(-13, -8, -3, "lever[face=wall,facing=south]");
+        p.set(-12, -8, -11, "lever[face=wall,facing=west]");
         for (int x = -7; x <= 7; x += 14) for (int z = -8; z <= 0; z += 8) {
             int mx = x, mz = z;
             p.box(x - 1, -9, z - 1, x + 1, -9, z + 1, "polished_blackstone");

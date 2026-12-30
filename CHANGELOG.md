@@ -26,6 +26,7 @@ Las bestias, las personas y las Calamidades del Continente, y los cuerpos de la 
 - **El GPS del Teléfono la encuentra** cuando alguien te habla de ella: una periodista, su gente o las máquinas del taller.
 - **Los autómatas llevan el sello de la fábrica en el pecho.** Allí se lo dicen.
 - **Solo sale en terreno sin explorar.** En una partida ya empezada puede que ese sitio esté hecho: entonces el GPS lo dice.
+- El vial de cristal dice ya para qué sirve: se llena de tu aura con Ren o, a los vampiros, de sangre al vencer.
 - Dentro del pueblo no aparecen enemigos. Para probarla: `/hxh caldera [prensa]`.
 
 ## [0.104.0] — 2026-12-27 — Los Hatsus de nacimiento

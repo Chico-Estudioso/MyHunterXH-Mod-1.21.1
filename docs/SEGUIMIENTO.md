@@ -833,6 +833,7 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Decidido:** nadie allí lleva nombre propio, solo su oficio. Lo que cuentan no pasa de los cuatro hechos que confirmó el autor.
 - **Para tener en cuenta:** solo sale en terreno sin explorar. En una partida ya empezada puede no estar, y el GPS lo dice.
 - **Los números,** en `BALANCE.md` §36.
+- **La CI encontró cuatro fallos, ya arreglados:** una escalera de un bloque que no existe, la palanca del túnel y la del sótano separadas de su puerta, una bajada al sótano por la que no se cabía y un vial que se vendía sin decir para qué sirve. Ahora hay una prueba que tira de las dos palancas y mira que sus puertas se abran y se cierren.
 - **Sin probar en juego:** T290–T296.
 
 ### 2026-12-27 — Las razas, paso 3 (#331)

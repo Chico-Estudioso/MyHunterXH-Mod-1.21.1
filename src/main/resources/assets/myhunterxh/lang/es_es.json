@@ -1497,6 +1497,7 @@
   "item.myhunterxh.calamity_breath_brion": "Aliento de la Calamidad Brion",
   "item.myhunterxh.calamity_breath_hellbell": "Aliento de la Calamidad Hellbell",
   "item.myhunterxh.crystal_vial": "Vial de Cristal",
+  "item.myhunterxh.crystal_vial.desc": "Vacío. Con Ren, en la mano o en el suelo, se llena de tu aura. A los vampiros se les llena de sangre al vencer.",
   "item.myhunterxh.blood_vial": "Vial de Sangre",
   "item.myhunterxh.blood_vial.of": "§cSangre de %s",
   "item.myhunterxh.blood_vial.empty": "§8Vial de sangre vacío",

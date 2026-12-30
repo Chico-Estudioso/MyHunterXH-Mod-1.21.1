@@ -27,7 +27,9 @@ import com.myhunterxh.race.Races;
 import com.myhunterxh.race.piece.Need;
 import com.myhunterxh.race.piece.Water;
 import com.myhunterxh.worldgen.Calderas;
+import com.myhunterxh.worldgen.SiteDrawing;
 import com.myhunterxh.worldgen.site.CalderaShape;
+import com.myhunterxh.worldgen.site.Site;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -37,7 +39,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -186,6 +192,28 @@ public final class CalderaTests {
         }
     }
 
+    /** Las dos puertas de hierro, la del túnel y la del sótano, se abren y se cierran con la palanca que tienen al lado. */
+    @GameTest(template = FLOOR)
+    public static void theLeversOpenTheirDoors(GameTestHelper helper) {
+        for (int[] at : new int[][] {{-2, 2, 55, -1, 1, 56}, {-12, -8, -11, -11, -9, -10}}) {
+            int x0 = Math.min(at[0], at[3]) - 1, y0 = at[4] - 1, z0 = Math.min(at[2], at[5]) - 1;
+            SiteDrawing.of(Site.CALDERA, 0, 0).each((x, y, z, state) -> {
+                if (x >= x0 && x <= x0 + 3 && y >= y0 && y <= y0 + 3 && z >= z0 && z <= z0 + 3) helper.getLevel().setBlock(helper.absolutePos(new BlockPos(x - x0 + 1, y - y0 + 1, z - z0 + 1)), state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            });
+            BlockPos lever = helper.absolutePos(new BlockPos(at[0] - x0 + 1, at[1] - y0 + 1, at[2] - z0 + 1)), door = new BlockPos(at[3] - x0 + 1, 2, at[5] - z0 + 1);
+            for (boolean open : new boolean[] {true, false}) {
+                BlockState state = helper.getLevel().getBlockState(lever);
+                if (!(state.getBlock() instanceof LeverBlock block)) {
+                    helper.fail("No hay palanca en " + at[0] + "," + at[1] + "," + at[2]);
+                    return;
+                }
+                block.pull(state, helper.getLevel(), lever, null);
+                helper.assertBlockProperty(door, DoorBlock.OPEN, open);
+            }
+        }
+        helper.succeed();
+    }
+
     // ── La Prensa ─────────────────────────────────────────────────────────────
 
     private static int count(ServerPlayer p, PartKind kind, Grade grade) {
@@ -237,7 +265,7 @@ public final class CalderaTests {
     @GameTest(template = FLOOR)
     public static void thePressIsPicky(GameTestHelper helper) {
         List<String> wrong = new ArrayList<>();
-        for (PartKind kind : PartKind.values()) for (Grade grade : Grade.values()) {
+        for (PartKind kind : ModItems.HUNT_PARTS.keySet()) for (Grade grade : Grade.values()) {
             boolean fits = !Press.pileOf(HuntPartItem.create(kind, "minecraft:wolf", grade, 1)).isEmpty();
             if (fits != (kind != PartKind.BADGE && !grade.atLeast(Grade.S))) wrong.add(kind + " " + grade + (fits ? " se prensa" : " no se prensa"));
         }

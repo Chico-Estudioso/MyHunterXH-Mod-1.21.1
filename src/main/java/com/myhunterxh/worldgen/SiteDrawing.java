@@ -24,6 +24,9 @@ public final class SiteDrawing {
 
     public record Chest(int x, int y, int z, String facing, SitePen.Loot loot) {}
 
+    /** Un bloque del plano, sin girar. */
+    public interface Visit { void at(int x, int y, int z, BlockState state); }
+
     /** {@code half} y {@code water} solo cuentan en el puente. */
     private record Key(Site site, int half, int water) {}
 
@@ -58,6 +61,8 @@ public final class SiteDrawing {
             states[i++] = e.getValue();
         }
     }
+
+    public void each(Visit visit) { for (int i = 0; i < states.length; i++) visit.at(at[i * 3], at[i * 3 + 1], at[i * 3 + 2], states[i]); }
 
     public static SiteDrawing of(Site site, int half, int water) {
         Key key = new Key(site, half, water);
