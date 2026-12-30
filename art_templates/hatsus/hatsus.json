@@ -37,23 +37,26 @@
     },
     "big_bang_impact": {
       "lote": 1, "plantilla": "golpe", "silueta": "Una estrella de corteza rota sobre el puño, con tres anillos girando",
-      "movimiento": "Se aprieta en un punto negro que se lo traga todo y revienta: una columna hasta el cielo, el suelo rajado y una nube"
+      "movimiento": "Se aprieta en un punto negro que se lo traga todo y revienta: una columna hasta el cielo, el suelo rajado y una nube",
+      "estado": "juego"
     },
     "jajanken_scissors": {
       "lote": 1, "plantilla": "golpe", "silueta": "Dos hojas largas que salen de los dedos en uve",
-      "movimiento": "Se abren, se cruzan de lado a lado y dejan el corte dibujado en el aire"
+      "movimiento": "Se abren, se cruzan de lado a lado y dejan el corte dibujado en el aire",
+      "estado": "juego"
     },
-    "nen_chain": {"lote": 1, "plantilla": "hilo", "silueta": "Tres cadenas finas que salen del suelo", "movimiento": "Suben alrededor de quien pillan y tiran de él hacia abajo"},
-    "judgment_chain": {"lote": 1, "plantilla": "hilo", "silueta": "Una sola cadena con una hoja en la punta", "movimiento": "Busca ella: gira en el aire, se clava en el pecho y da una vuelta"},
+    "nen_chain": {"lote": 1, "plantilla": "hilo", "silueta": "Tres cadenas finas que salen del suelo", "movimiento": "Suben alrededor de quien pillan y tiran de él hacia abajo", "estado": "juego"},
+    "judgment_chain": {"lote": 1, "plantilla": "hilo", "silueta": "Una sola cadena con una hoja en la punta", "movimiento": "Busca ella: gira en el aire, se clava en el pecho y da una vuelta", "estado": "juego"},
     "dowsing_chain": {
       "lote": 1, "plantilla": "hilo", "silueta": "Una vara corta con cadena y una bola al final",
-      "movimiento": "La bola da vueltas despacio, señala, y al segundo toque cae como una maza"
+      "movimiento": "La bola da vueltas despacio, señala, y al segundo toque cae como una maza",
+      "estado": "juego"
     },
-    "bungee_gum": {"lote": 1, "plantilla": "hilo", "silueta": "Un cordón gordo que se afina en medio", "movimiento": "Se estira hasta casi romperse y tira de ti de golpe"},
-    "bungee_pull": {"lote": 1, "plantilla": "hilo", "silueta": "Un pegote plano en el otro, con hebras", "movimiento": "Se queda pegado y flojo; al segundo toque se encoge y lo trae"},
-    "lightning_palm": {"lote": 1, "plantilla": "rayo", "silueta": "Un rayo en abanico que sale de la palma", "movimiento": "Quebrado, cambia a cada salto y engorda cuando pega"},
-    "aura_burst": {"lote": 1, "plantilla": "onda", "silueta": "Media esfera que nace de la palma", "movimiento": "Se encoge a una canica y se abre en cúpula hasta cinco bloques"},
-    "rhythm_echo": {"lote": 1, "plantilla": "proyectil", "silueta": "Un dragón entero de quince bloques, con melena de fuego", "movimiento": "Vuela en espiral, muerde, revienta y sube dando la vuelta hasta el cielo"},
+    "bungee_gum": {"lote": 1, "modelo": "bungee", "plantilla": "hilo", "silueta": "Un cordón gordo que se afina en medio", "movimiento": "Se estira hasta casi romperse y tira de ti de golpe", "estado": "juego"},
+    "bungee_pull": {"lote": 1, "modelo": "bungee", "plantilla": "hilo", "silueta": "Un pegote plano en el otro, con hebras", "movimiento": "Se queda pegado y flojo; al segundo toque se encoge y lo trae", "estado": "juego"},
+    "lightning_palm": {"lote": 1, "plantilla": "rayo", "silueta": "Un rayo en abanico que sale de la palma", "movimiento": "Quebrado, cambia a cada salto y engorda cuando pega", "estado": "juego"},
+    "aura_burst": {"lote": 1, "plantilla": "onda", "silueta": "Media esfera que nace de la palma", "movimiento": "Se encoge a una canica y se abre en cúpula hasta cinco bloques", "estado": "juego"},
+    "rhythm_echo": {"lote": 1, "plantilla": "proyectil", "silueta": "Un dragón entero de quince bloques, con melena de fuego", "movimiento": "Vuela en espiral, muerde, revienta y sube dando la vuelta hasta el cielo", "estado": "juego"},
     "deme_chan": {"lote": 2, "plantilla": "conjuro", "silueta": "Aspiradora con boca, dientes y lengua", "movimiento": "Respira, tira hacia sí de lo que hay y se le hincha la tripa"},
     "deep_purple": {"lote": 2, "plantilla": "conjuro", "silueta": "Siete soldados sin piernas, de humo", "movimiento": "Se despegan de una sola nube y cada uno va a lo suyo"},
     "smoke_clone": {"lote": 2, "plantilla": "conjuro", "silueta": "Tu propia silueta, con los bordes deshilachados", "movimiento": "El humo se queda con tu forma cuando tú ya no estás"},
