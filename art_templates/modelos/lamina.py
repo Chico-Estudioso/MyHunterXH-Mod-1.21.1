@@ -99,7 +99,8 @@ def templates():
 def save(sheet, name):
     folder = REPO / ("build/modelos" if (HERE / "plantillas" / f"{name}.js").exists() else "docs/img")
     out = folder / f"modelo-{name.replace('_', '-')}.png"
-    sheet.convert("RGB").quantize(200, Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(out, optimize=True)
+    # Con tan pocos colores, uno que salga en poco sitio (las piernas del muñeco) acababa siendo el del fondo: por eso se afinan después de elegirlos.
+    sheet.convert("RGB").quantize(256, Image.Quantize.MAXCOVERAGE, kmeans=4, dither=Image.Dither.NONE).save(out, optimize=True)
     size = out.stat().st_size
     print(f"{out.relative_to(REPO)}: {sheet.width}x{sheet.height}, {size // 1024} KB")
     if size > 1_000_000:
