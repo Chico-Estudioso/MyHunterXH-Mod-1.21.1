@@ -1,6 +1,7 @@
 package com.myhunterxh.gametest;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.caldera.Folk;
 import com.myhunterxh.worldgen.OldPiece;
 import com.myhunterxh.worldgen.SitePiece;
 import com.myhunterxh.worldgen.island.IslandSitePiece;
@@ -64,7 +65,7 @@ public final class SiteTests {
             public void npc(int x, int y, int z, String entity, String name, int yaw) {
                 people.add(new int[] {x, y, z});
                 roles.add(entity);
-                if (!site.isManned()) for (String who : entity.split("\\|")) if (!BuiltInRegistries.ENTITY_TYPE.containsKey(MyHunterXH.id(who))) wrong.add(id + ": no hay nadie que se llame " + who);
+                if (!site.isManned() && !site.isTown()) for (String who : entity.split("\\|")) if (!BuiltInRegistries.ENTITY_TYPE.containsKey(MyHunterXH.id(who))) wrong.add(id + ": no hay nadie que se llame " + who);
             }
 
             @Override
@@ -82,6 +83,7 @@ public final class SiteTests {
         });
         if (people.isEmpty() && !site.buried && site != Site.FALLEN_TREE) wrong.add(id + ": está vacío");
         wrong.addAll(SiteWalk.check(id, Math.max(wide, deep), site.buried, site.hall, plan, people));
+        if (site.isTown()) for (String role : roles) if (Folk.byId(role) == null) wrong.add(id + ": nadie sabe qué hace un " + role);
         if (!site.isManned()) return;
         boolean wood = site == Site.BEAST_FOREST || site.isPart();
         for (String role : roles) if (!(wood ? List.of("alpha", "beast") : List.of("post", "watch", "walk", "fire", "lead")).contains(role)) wrong.add(id + ": nadie sabe qué hace un " + role);

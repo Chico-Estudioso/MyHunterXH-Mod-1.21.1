@@ -222,7 +222,8 @@ public final class ModItems {
             ITEMS.registerItem("aura_vial", com.myhunterxh.items.AuraVialItem::new, new Item.Properties().stacksTo(16));
     /** Vial de cristal vacío: se carga de aura con Ren para volverse un vial de aura de un tipo. */
     public static final DeferredHolder<Item, Item> CRYSTAL_VIAL =
-            ITEMS.registerItem("crystal_vial", Item::new, new Item.Properties().stacksTo(16));
+            ITEMS.registerItem("crystal_vial", p -> new com.myhunterxh.items.DescribedItem(
+                    () -> net.minecraft.network.chat.Component.translatable("item.myhunterxh.crystal_vial.desc"), p), new Item.Properties().stacksTo(16));
     /** Vial de sangre de un mob, obtenido con la app de Shu "Sangre mortal" (azada). */
     public static final DeferredHolder<Item, com.myhunterxh.items.BloodVialItem> BLOOD_VIAL =
             ITEMS.registerItem("blood_vial", com.myhunterxh.items.BloodVialItem::new, new Item.Properties().stacksTo(16));
@@ -771,6 +772,7 @@ public final class ModItems {
                         output.accept(ModBlocks.JENNY_VAULT.get());
                         output.accept(ModBlocks.ALCHEMY_TABLE_ITEM.get());
                         ModBlocks.RACE_TABLES.values().forEach(t -> output.accept(t.get()));
+                        output.accept(ModBlocks.CALDERA_PRESS.get());
                         output.accept(ModBlocks.AURA_LANTERN.get());
                         output.accept(ModBlocks.REINFORCED_MISSION_BOARD.get());
                         output.accept(ModBlocks.MEDITATION_STONE.get());

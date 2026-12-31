@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "myhunterxh:item/nen_dice"
+    "layer0": "myhunterxh:item/relic_hisoka"
   }
 }

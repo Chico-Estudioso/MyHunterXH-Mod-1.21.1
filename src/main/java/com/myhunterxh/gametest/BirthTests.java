@@ -36,6 +36,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -91,6 +92,26 @@ public final class BirthTests {
         mob.setHealth((float) health);
         helper.getLevel().addFreshEntity(mob);
         return mob;
+    }
+
+    /**
+     * ¿Está en marcha el terreno del enemigo? Hasta entonces ni se le puede apuntar ni se mueve. Aquí el tiempo corre más deprisa que el
+     * terreno al cargar, así que las pruebas con alguien lejos lo preguntan antes de empezar.
+     */
+    private static boolean isLive(GameTestHelper helper, ServerPlayer p, Mob foe) {
+        helper.getLevel().getChunkSource().move(p); // se carga alrededor de quien juega, y hay que decir dónde está
+        return helper.getLevel().isPositionEntityTicking(foe.blockPosition());
+    }
+
+    /** En cuanto se le pueda apuntar, lo mira y sigue. */
+    private static void whenLive(GameTestHelper helper, ServerPlayer p, Mob foe, Runnable then) {
+        boolean[] started = {false};
+        helper.onEachTick(() -> {
+            if (started[0] || !isLive(helper, p, foe)) return;
+            started[0] = true;
+            look(p, foe.getBoundingBox().getCenter());
+            then.run();
+        });
     }
 
     private static void look(ServerPlayer p, Vec3 at) { p.lookAt(EntityAnchorArgument.Anchor.EYES, at); }
@@ -213,41 +234,42 @@ public final class BirthTests {
     }
 
     /** Un golpe más cada segundo, cada uno más fuerte, y cada uno por un trozo de vida. Se para en un corazón y mientras tanto nada cura. */
-    @GameTest(template = FLOOR)
+    @GameTest(template = FLOOR, timeoutTicks = 600)
     public static void theRayBurnsItsOwner(GameTestHelper helper) {
         ServerPlayer p = player(helper, Race.HUMANA, LEVEL, sky(2));
         INenCapability cap = NenCapabilityProvider.get(p);
         cap.learnHatsu(own(p).id());
         Mob foe = mob(helper, EntityType.HUSK, p.position().add(0, 0, 6), 1024, true);
-        look(p, foe.getBoundingBox().getCenter());
-        use(p);
-        float each = (float) (p.getMaxHealth() * NenConfig.COMMON.birthRayLife.get()), last = 0;
-        for (int second = 1; second <= 6; second++) {
-            foe.setHealth(foe.getMaxHealth());
-            float life = p.getHealth();
-            for (int i = 0; i < 20; i++) p.doTick();
-            float hit = foe.getMaxHealth() - foe.getHealth(), strikes = (life - p.getHealth()) / each;
-            if (Math.abs(strikes - second) > 0.05) helper.fail("En el segundo " + second + " paga por " + strikes + " golpes");
-            if (hit <= last) helper.fail("En el segundo " + second + " quita " + hit + ", no más que antes (" + last + ")");
-            last = hit;
-        }
-        for (int i = 0; i < 200 && !cap.getCastingHatsu().isEmpty(); i++) {
-            foe.setHealth(foe.getMaxHealth());
-            p.doTick();
-        }
-        float left = p.getHealth();
-        if (!cap.getCastingHatsu().isEmpty() || !p.isAlive() || left > 2 + each) helper.fail("No se corta solo: le queda " + left);
-        p.heal(4);
-        if (p.getHealth() != left) helper.fail("Se cura nada más soltarlo");
-        cap.race().dontHeal(0);
-        p.heal(4);
-        if (p.getHealth() <= left) helper.fail("Ya no se cura nunca");
-        if (cap.getHatsuCooldown(own(p).id()) <= (NenConfig.COMMON.birthRayRest.get() + 6 * NenConfig.COMMON.birthRayRestMore.get()) * 20) {
-            helper.fail("Después de más de seis segundos vuelve en " + cap.getHatsuCooldown(own(p).id()) / 20 + " s");
-        }
-        foe.discard();
-        leave(p);
-        helper.succeed();
+        whenLive(helper, p, foe, () -> {
+            use(p);
+            float each = (float) (p.getMaxHealth() * NenConfig.COMMON.birthRayLife.get()), last = 0;
+            for (int second = 1; second <= 6; second++) {
+                foe.setHealth(foe.getMaxHealth());
+                float life = p.getHealth();
+                for (int i = 0; i < 20; i++) p.doTick();
+                float hit = foe.getMaxHealth() - foe.getHealth(), strikes = (life - p.getHealth()) / each;
+                if (Math.abs(strikes - second) > 0.05) helper.fail("En el segundo " + second + " paga por " + strikes + " golpes");
+                if (hit <= last) helper.fail("En el segundo " + second + " quita " + hit + ", no más que antes (" + last + ")");
+                last = hit;
+            }
+            for (int i = 0; i < 200 && !cap.getCastingHatsu().isEmpty(); i++) {
+                foe.setHealth(foe.getMaxHealth());
+                p.doTick();
+            }
+            float left = p.getHealth();
+            if (!cap.getCastingHatsu().isEmpty() || !p.isAlive() || left > 2 + each) helper.fail("No se corta solo: le queda " + left);
+            p.heal(4);
+            if (p.getHealth() != left) helper.fail("Se cura nada más soltarlo");
+            cap.race().dontHeal(0);
+            p.heal(4);
+            if (p.getHealth() <= left) helper.fail("Ya no se cura nunca");
+            if (cap.getHatsuCooldown(own(p).id()) <= (NenConfig.COMMON.birthRayRest.get() + 6 * NenConfig.COMMON.birthRayRestMore.get()) * 20) {
+                helper.fail("Después de más de seis segundos vuelve en " + cap.getHatsuCooldown(own(p).id()) / 20 + " s");
+            }
+            foe.discard();
+            leave(p);
+            helper.succeed();
+        });
     }
 
     /** Recién salido del agua, la mitad de aura. */
@@ -273,10 +295,21 @@ public final class BirthTests {
 
     /** Deja correr el cable hasta que se cumpla. */
     private static void reel(GameTestHelper helper, ServerPlayer p, String wrong, BooleanSupplier done, Runnable clean) {
+        reel(helper, p, null, wrong, done, clean);
+    }
+
+    /** Con {@code foe}, cuando se le pueda apuntar. */
+    private static void reel(GameTestHelper helper, ServerPlayer p, @Nullable Mob foe, String wrong, BooleanSupplier done, Runnable clean) {
         NenCapabilityProvider.get(p).learnHatsu(own(p).id());
-        use(p);
-        int[] ticks = {0};
+        if (foe == null) use(p);
+        int[] ticks = {foe == null ? 0 : -1};
         helper.onEachTick(() -> {
+            if (ticks[0] < 0) {
+                if (!isLive(helper, p, foe)) return;
+                look(p, foe.getBoundingBox().getCenter());
+                use(p);
+                ticks[0] = 0;
+            }
             p.doTick();
             boolean there = done.getAsBoolean();
             if (!there && ++ticks[0] < 40) return;
@@ -296,23 +329,21 @@ public final class BirthTests {
         reel(helper, p, "No llega a la pared", () -> p.position().distanceTo(Vec3.atCenterOf(wall)) < 3.5, () -> helper.getLevel().removeBlock(wall, false));
     }
 
-    @GameTest(template = FLOOR)
+    @GameTest(template = FLOOR, timeoutTicks = 600)
     public static void theCableBringsAFoe(GameTestHelper helper) {
         ServerPlayer p = player(helper, Race.AUTOMATA, LEVEL, sky(5));
         Vec3 from = p.position();
         Mob foe = mob(helper, EntityType.HUSK, from.add(0, 0, 12), 1000, false);
-        look(p, foe.getBoundingBox().getCenter());
-        reel(helper, p, "No trae al enemigo", () -> foe.distanceTo(p) < 4 && p.position().distanceTo(from) < 2, foe::discard);
+        reel(helper, p, foe, "No trae al enemigo", () -> foe.distanceTo(p) < 4 && p.position().distanceTo(from) < 2, foe::discard);
     }
 
-    @GameTest(template = FLOOR)
+    @GameTest(template = FLOOR, timeoutTicks = 600)
     public static void theCableCannotMoveTheHeavy(GameTestHelper helper) {
         ServerPlayer p = player(helper, Race.AUTOMATA, LEVEL, sky(6));
         Mob foe = mob(helper, EntityType.HUSK, p.position().add(0, 0, 12), 1000, true);
         Objects.requireNonNull(foe.getAttribute(Attributes.KNOCKBACK_RESISTANCE)).setBaseValue(1);
         Vec3 stands = foe.position();
-        look(p, foe.getBoundingBox().getCenter());
-        reel(helper, p, "No va hacia quien pesa demasiado", () -> p.distanceTo(foe) < 4 && foe.position().distanceTo(stands) < 0.5, foe::discard);
+        reel(helper, p, foe, "No va hacia quien pesa demasiado", () -> p.distanceTo(foe) < 4 && foe.position().distanceTo(stands) < 0.5, foe::discard);
     }
 
     // ── Los mollogones ────────────────────────────────────────────────────────
@@ -372,45 +403,46 @@ public final class BirthTests {
     }
 
     /** Las cinco que tocan el Hatsu de nacimiento hacen lo que dicen, lo bueno y su pega. */
-    @GameTest(template = FLOOR)
+    @GameTest(template = FLOOR, timeoutTicks = 600)
     public static void birthPiecesHelp(GameTestHelper helper) {
         ServerPlayer p = player(helper, Race.AUTOMATA, LEVEL, sky(7));
         INenCapability cap = NenCapabilityProvider.get(p);
         RaceState s = cap.race();
         double far = NenConfig.COMMON.birthCableRange.get() * 1.3;
         Mob foe = mob(helper, EntityType.HUSK, p.position().add(0, 0, far), 1000, true);
-        look(p, foe.getBoundingBox().getCenter());
-        cap.learnHatsu(own(p).id());
-        use(p);
-        if (foe.getHealth() < foe.getMaxHealth()) helper.fail("El cable llega a " + far + " bloques sin nada puesto");
-        for (Piece piece : List.of(Piece.CABLE_LARGO, Piece.COAGULO, Piece.AGUA_MAR)) {
-            Races.become(p, piece.race, HunterClan.NONE);
-            int rest = own(p).restTicks(cap);
-            wear(p, piece, Grade.D);
-            int slow = own(p).restTicks(cap);
-            wear(p, piece, Grade.SS);
-            int fine = own(p).restTicks(cap);
-            if (!(rest < fine && fine < slow)) helper.fail(piece + ": tarda " + rest + " sin ella, " + slow + " con una D y " + fine + " con una SS");
-        }
-        Races.become(p, Race.AUTOMATA, HunterClan.NONE);
-        cap.learnHatsu(own(p).id());
-        wear(p, Piece.CABLE_LARGO, Grade.SS);
-        use(p);
-        if (foe.getHealth() >= foe.getMaxHealth()) helper.fail("El cable largo no llega más lejos");
-        foe.discard();
+        whenLive(helper, p, foe, () -> {
+            cap.learnHatsu(own(p).id());
+            use(p);
+            if (foe.getHealth() < foe.getMaxHealth()) helper.fail("El cable llega a " + far + " bloques sin nada puesto");
+            for (Piece piece : List.of(Piece.CABLE_LARGO, Piece.COAGULO, Piece.AGUA_MAR)) {
+                Races.become(p, piece.race, HunterClan.NONE);
+                int rest = own(p).restTicks(cap);
+                wear(p, piece, Grade.D);
+                int slow = own(p).restTicks(cap);
+                wear(p, piece, Grade.SS);
+                int fine = own(p).restTicks(cap);
+                if (!(rest < fine && fine < slow)) helper.fail(piece + ": tarda " + rest + " sin ella, " + slow + " con una D y " + fine + " con una SS");
+            }
+            Races.become(p, Race.AUTOMATA, HunterClan.NONE);
+            cap.learnHatsu(own(p).id());
+            wear(p, Piece.CABLE_LARGO, Grade.SS);
+            use(p);
+            if (foe.getHealth() >= foe.getMaxHealth()) helper.fail("El cable largo no llega más lejos");
+            foe.discard();
 
-        Races.become(p, Race.VAMPIRO, HunterClan.NONE);
-        int vials = Births.vials(s);
-        wear(p, Piece.RESERVA_HONDA, Grade.SS);
-        if (Births.vials(s) != vials + 6) helper.fail("La reserva honda guarda " + (Births.vials(s) - vials) + " viales más");
+            Races.become(p, Race.VAMPIRO, HunterClan.NONE);
+            int vials = Births.vials(s);
+            wear(p, Piece.RESERVA_HONDA, Grade.SS);
+            if (Births.vials(s) != vials + 6) helper.fail("La reserva honda guarda " + (Births.vials(s) - vials) + " viales más");
 
-        Races.become(p, Race.CANIBAL, HunterClan.NONE);
-        int lasts = HungerLimbs.lasts(s), price = NenConfig.COMMON.birthLimbsFood.get();
-        wear(p, Piece.BRAZOS_LARGOS, Grade.D);
-        if (HungerLimbs.lasts(s) <= lasts) helper.fail("Los brazos largos no duran más");
-        p.getFoodData().setFoodLevel(price);
-        if (own(p).canPay(p, cap)) helper.fail("Los brazos largos no gastan más comida");
-        leave(p);
-        helper.succeed();
+            Races.become(p, Race.CANIBAL, HunterClan.NONE);
+            int lasts = HungerLimbs.lasts(s), price = NenConfig.COMMON.birthLimbsFood.get();
+            wear(p, Piece.BRAZOS_LARGOS, Grade.D);
+            if (HungerLimbs.lasts(s) <= lasts) helper.fail("Los brazos largos no duran más");
+            p.getFoodData().setFoodLevel(price);
+            if (own(p).canPay(p, cap)) helper.fail("Los brazos largos no gastan más comida");
+            leave(p);
+            helper.succeed();
+        });
     }
 }

@@ -53,7 +53,10 @@ public class CardBookScreen extends NenScreen {
     private static final String[] TABS = {"general", "bosses", "utilities", "beasts", "cosmetics"};
     private static final CardCategory[] TAB_CATS = {null, CardCategory.BOSS, CardCategory.UTILITY, CardCategory.BEAST, CardCategory.COSMETIC};
 
-    private static final ResourceLocation FRAME = MyHunterXH.id("textures/item/boss_card_frame.png");
+    /** Cada clase de carta tiene el marco de su color, el mismo que en la mano. */
+    private static ResourceLocation frame(CardCategory category) {
+        return MyHunterXH.id("textures/item/" + (category == CardCategory.BOSS ? "boss_card_frame" : "card_frame_" + category.name().toLowerCase(java.util.Locale.ROOT)) + ".png");
+    }
 
     /** Cartas que se tienen: id → cuántas. */
     private Map<String, Integer> owned = Map.of();
@@ -189,7 +192,7 @@ public class CardBookScreen extends NenScreen {
         boolean isBoss = c.category() == CardCategory.BOSS;
         ResourceLocation art = MyHunterXH.id("textures/item/" + (isBoss ? "boss_emblem_" + c.id().substring("boss_".length())
                 : "card_emblem_" + c.id()) + ".png");
-        layer(g, FRAME, x, y, size, have ? 0xFFFFFFFF : 0xFF403C50);
+        layer(g, frame(c.category()), x, y, size, have ? 0xFFFFFFFF : 0xFF403C50);
         layer(g, art, x, y, size, have ? 0xFFFFFFFF : 0xFF0A080E);
     }
 

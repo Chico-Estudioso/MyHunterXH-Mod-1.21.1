@@ -1,5 +1,6 @@
 package com.myhunterxh.story.underworld;
 
+import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.common.registry.ModWorldNpcs;
@@ -132,10 +133,16 @@ final class WorkshopEncounter extends UnderworldEncounter {
 
     @Override
     protected void onWin(ServerPlayer p) {
-        UnderworldStory.complete(p, UnderworldChapter.TALLER, Retold.of(p, "taller_fin", List.of(
+        List<String> end = new ArrayList<>(Retold.of(p, "taller_fin", List.of(
                 Voices.sangrador("Ella vendrá a por el Ojo... En la subasta... No llegaréis a pujar..."),
                 Voices.corredor("Entre los papeles hay una fórmula para la Mesa de Alquimia. Ellos la usaban con personas; "
                         + "tú, con viales."),
                 Voices.corredor("Y ya sabemos dónde venden el Ojo de Aura. Ponte algo elegante y llámame."))));
+        // Quién hizo las máquinas se averigua allí.
+        if (Towns.learn(p)) {
+            end.add(Voices.corredor("Otra cosa. Las cuatro máquinas llevan el mismo sello: una rueda dentada con una mano dentro. Es de La Caldera, un pueblo que está dentro de una montaña."));
+            end.add(Voices.scene("El GPS de tu Teléfono ya sabe buscar La Caldera."));
+        }
+        UnderworldStory.complete(p, UnderworldChapter.TALLER, end);
     }
 }

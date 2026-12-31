@@ -495,7 +495,7 @@ public final class HuntTests {
     /** El objeto de una alfa no se consigue por calderilla, ni con todo el descuento. */
     @GameTest(template = FLOOR)
     public static void trophiesAreNotCheap(GameTestHelper helper) {
-        for (String vendor : List.of("comerciante", "tematico", "mercado_negro", "naipe")) {
+        for (String vendor : List.of("comerciante", "tematico", "mercado_negro", "naipe", "caldera", "caldera_viveres")) {
             for (ShopEntry sold : ShopCatalog.forVendor(vendor)) {
                 boolean trophy = HuntForge.TROPHIES.stream().anyMatch(t -> sold.stack().is(t.get()));
                 if (trophy && sold.finalPrice(1000) < 1000 * sold.stack().getCount()) {

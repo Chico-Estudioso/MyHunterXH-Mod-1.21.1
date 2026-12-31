@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "myhunterxh:item/boss_card_frame",
+    "layer0": "myhunterxh:item/card_frame_utility",
     "layer1": "myhunterxh:item/card_emblem_lesson"
   }
 }

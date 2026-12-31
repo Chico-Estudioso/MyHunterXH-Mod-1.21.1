@@ -2,6 +2,8 @@ package com.myhunterxh.common.registry;
 
 import com.mojang.serialization.MapCodec;
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.worldgen.CalderaPiece;
+import com.myhunterxh.worldgen.CalderaStructure;
 import com.myhunterxh.worldgen.OldPiece;
 import com.myhunterxh.worldgen.SitePiece;
 import com.myhunterxh.worldgen.SiteStructure;
@@ -30,6 +32,10 @@ public final class ModStructures {
     /** Los edificios del mundo: de la Asociación, del hampa, de los instructores, los yacimientos y lo salvaje de Pórpora. */
     public static final Supplier<StructureType<SiteStructure>> SITE = type("site", SiteStructure.CODEC);
     public static final Supplier<StructurePieceType> SITE_PIECE = piece("site", SitePiece::new);
+
+    /** La montaña de La Caldera. Su pueblo es un edificio más. */
+    public static final Supplier<StructureType<CalderaStructure>> CALDERA = type("caldera", CalderaStructure.CODEC);
+    public static final Supplier<StructurePieceType> CALDERA_PIECE = piece("caldera", CalderaPiece::new);
 
     /** Santuario, poblaciones y campos de entrenamiento de la isla. */
     public static final Supplier<StructureType<IslandSiteStructure>> ISLAND_SITE = type("island_site", IslandSiteStructure.CODEC);

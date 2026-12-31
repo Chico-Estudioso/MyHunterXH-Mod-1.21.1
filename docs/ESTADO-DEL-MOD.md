@@ -37,6 +37,7 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 - **Razas** ✅ (`race/`, sin confirmar en juego): seis razas que se eligen al crear el personaje y se quedan al renacer. Las reglas, en `Races`; dónde se notan, en `RaceEvents` y en cuatro mixins pequeños (comida, vida que vuelve sola y pociones); lo de cada jugador, en `RaceState`. El aspecto va en `client/race/` y el carnet es `RaceScreen`. `DISENO-RAZAS.md`.
 - **Piezas del cuerpo** ✅ (`race/piece/`, sin confirmar en juego): sesenta, dos por sitio y por raza. Cada una es una línea de `Piece` con dos `Change` (lo bueno y la pega) y un `Need` (de qué se hace). Ponérselas y lo que cambian, en `Pieces`; dónde se notan, en `PieceEvents` y dos mixins (hambre, telarañas). Se hacen en `RaceTableBlock` y se ven con `PieceScreen` y `RaceLayer`. Las aguas, en `Water`; la nota de la sangre y la carne, en `Blood`.
 - **Hatsus de nacimiento** ✅ (`race/birth/`, sin confirmar en juego): uno por raza, cada uno en su clase, que hereda de `BirthHatsu`. Cuándo se despiertan, quién lo tiene y la reserva de sangre, en `Births`; lo que hacen cuando no se está lanzando nada (trepar, parar golpes, no curarse), en `BirthEvents`. Su aspecto es de `client/hatsu/`, como el de los demás; `client/race/LimbLayer` solo dibuja los brazos con lo 3D apagado. La pestaña del carnet es `BirthScreen`. `DISENO-RAZAS.md`.
+- **La Caldera** ✅ (`caldera/`, sin confirmar en juego): una montaña con un pueblo dentro. `worldgen/Calderas` calcula de la semilla dónde va cada una de las tres y cuida de que nada les pise el sitio; `CalderaShape` es la montaña y `CalderaPlans`, el pueblo; `CalderaPiece` los levanta trozo a trozo, y `mixin/TidyValleyMixin` quita los árboles y la nieve que saldrían encima. `Towns` lleva quién está en el pueblo y lo que dice; `Folk`, los oficios; `Press` y `PressLog`, la Prensa. De momento solo se genera la encendida. `DISENO-LA-CALDERA.md`.
 - **Sitios con guardia** ✅ (`squad/Grounds`, sin confirmar en juego): el puente, la fortaleza, el cuartel y el bosque de bestias. `Grounds` busca los que haya cerca y guarda de quién es cada uno y quién ha pagado; `Garrison` lleva a su gente y lo que piensa de cada cual; `Herd`, a las bestias. Comparte con los campamentos la pelea (`Band`) y el botín (`Stash`). `DISENO-LUGARES.md`.
 - **Campamentos** ✅ (`squad/`, sin confirmar en juego): `Camps` dice en qué cuadros del mundo hay uno y guarda cuáles se han ganado; `Camp` lo monta, lleva a su gente (dar la voz, turnos, rendirse) y lo
   recoge; `Spoils` es el botín. Los planos, en `worldgen/site/CampPlans`. `SquadGoal` es estarse quieto y rodear. El aura de un grupo es `nen/system/GroupAuras` y la pinta `client/render/GroupAuraRenderer`. Doc: `DISENO-ESCUADRONES.md`.
@@ -59,7 +60,8 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 - **Comparación** ✅ (sin confirmar en juego): `RivalSheets` saca el hexágono y el veredicto de los números de combate del
   rival. Lo usan la Tarjeta (`HunterCardScreen`) y Gyo (`GyoReadingOverlay`). Doc: `DISENO-ATRIBUTOS-FICHA.md`.
 - **Túnica y Vestuario** ✅ (`robe/`, `client/robe/`; sin confirmar en juego): un traje de cuerpo entero por jugador, que se pinta dentro del juego
-  (`RobeScreen`) y ven los demás. Pegatinas por hazañas (`Sticker`) y esconder la armadura sin quitarla (`RobeExtra`).
+  (`RobeScreen`) y ven los demás **solo desde que se guarda para siempre**: hasta entonces es un borrador (`RobeState`). La falda y el cuello
+  son tela (`RobeCloth`), y `Sway` lleva el aire y la capa de Minecraft. Pegatinas por hazañas (`Sticker`) y esconder la armadura sin quitarla (`RobeExtra`).
   La gente del clan también puede llevarla (`UniformLayer`). Doc: `DISENO-TUNICA.md`.
 - **Otros** ✅: `NenMeditation`, `NenRenTest`, `NenAchievements` (11 logros), `HeavensArena`, `Sparring`, `OutlawBounty`.
 - Sin TODOs abiertos. "Rework" en comentarios = fases ya integradas.
@@ -240,8 +242,9 @@ Inframundo. Doc: `DISENO-GACHA.md`.
   Regla: `renderBackground` al principio y `super.render` al final; `NenScreen` ya no repinta el fondo ahí. Todo debe caber en
   **480×270**, que es lo que queda en 1080p con la escala automática. Los `Button` normales salen con el estilo del mod.
 - **Comprobación con el juego abierto**: `client/dev/ClientCheck` (`./gradlew runClientCheck`, trabajo `cliente` de la CI) crea un
-  mundo, pone cada postura, abre cada pantalla y deja las fotos en el registro. Una pantalla nueva se añade ahí. Son seis partes que la CI hace a la vez
-  (`-Pfotos=pantallas`, `mundo`, `edificios`, `guaridas`, `hatsus` o `cierre`), y ninguna cuenta con lo que haya hecho otra. `edificios` busca cada edificio en un mundo normal y va a verlo. `cierre` llega al Continente y cierra la partida con el terreno a medias.
+  mundo, pone cada postura, abre cada pantalla y deja las fotos en el registro. Una pantalla nueva se añade ahí. Va en partes que la CI hace a la vez
+  (`-Pfotos=pantallas`, `mundo`, `edificios`, `guaridas`, `hatsus`, `lanzados`, `cuerpo`, `mente` o `cierre`), y ninguna cuenta con lo que haya hecho otra. `edificios` busca cada edificio en un mundo normal y va a verlo. `cierre` llega al Continente y cierra la partida con el terreno a medias.
+- **Qué se prueba y cuándo**: `.github/que-probar.sh` lo decide con lo que cambia cada PR. En borrador, solo compilar y las pruebas del servidor. Doc: `CI.md`.
 - **El `.jar` instalado**: `.github/probar-jar.sh` monta un servidor de NeoForge con solo el mod y GeckoLib, en un mundo normal, y comprueba que arranca, que salen las estructuras y que se cierra. Una estructura nueva se mira sola.
 - **En red**: `.github/probar-conectados.sh` (trabajo `red` de la CI) mete a dos clientes en un servidor con el `.jar`: entran, se ven, se pegan, lanzan, pelean con un jefe, viajan, salen y vuelven. Lo que hacen está en
   `client/dev/ConnectedCheck`. Y en todas las pruebas del cliente, cada mensaje se escribe y se vuelve a leer (`network/Wire`): la línea `RED en` dice cuáles no han salido.
@@ -261,7 +264,7 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 
 - **Ciencia Quimera** — `AlchemyTableBlock` abre panel sin BlockEntity.
 - **Habilidades natas** — 7 de las 8 del guion. Cuerpo de quimera espera a Blockbench.
-- **Iconos** — ninguno en negro y rosa. Los provisionales, en `TEXTURAS-PENDIENTES.md`.
+- **Iconos** — ninguno en negro y rosa ni compartido por dos objetos. Los de los primeros meses se rehicieron en la 0.118.0 con `art_templates/items/`. Los provisionales, en `TEXTURAS-PENDIENTES.md`.
 - **Sonidos** — 29 propios: aura, posturas, voz de cada tipo, forma híbrida, examen y Copa (`ModSounds`, `art_templates/sounds/generar.py`). Lo demás usa sonidos de Minecraft: Hatsus sueltos, jefes, Maus y distritos.
 - **Criaturas 3D** — de las 9 bestias (E3), el Pegaso. Las demás usan el cuadrúpedo de siempre hasta tener su modelo.
 - **Enganche** — `PlayerNenEvents.java:106` desbloqueo de Maus/entrega de mesa por afinar.
@@ -288,6 +291,7 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 - `DISENO-SHU-APLICACIONES.md`, `DISENO-SHU-ORERUTI.md` — Shu.
 - `DISENO-AJUSTES.md` — apagar la Mau y el Shu, sus gestos, los corazones y el estandarte del clan.
 - `DISENO-LLAMADAS.md` — la historia contada en 3D y por Teléfono.
+- `DISENO-LA-CALDERA.md` — la montaña con la fábrica dentro, sus tres versiones y la Prensa.
 - `HATSU_MECHANICS.md` — qué hace, cuánto cuesta y cuánto daña cada Hatsu, medido. `HATSU_DESIGN.md` — cómo deberían verse.
 - `PENDIENTE-TESTEO-HATSUS.md` — lo que falta de su aspecto.
 - `TEXTURAS-PENDIENTES.md`, `ART_CHECKLIST.md` — arte pendiente.

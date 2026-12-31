@@ -10,6 +10,9 @@ import com.myhunterxh.network.SaveRobePacket;
 import com.myhunterxh.story.Tutorial;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -51,13 +54,16 @@ public final class Robes {
         return won;
     }
 
-    /** Usar una túnica sin pintar: pasa a su hueco, y se abre el taller. */
-    public static boolean give(ServerPlayer p) {
-        boolean first = NenCapabilityProvider.get(p).robe().give();
+    /** Usar una túnica sin pintar: se abre el taller por donde se quedó. Ni se gasta ni se la pone. */
+    public static void open(ServerPlayer p) {
         award(p, NenCapabilityProvider.get(p));
-        share(p);
         PacketDistributor.sendToPlayer(p, RobeLookPacket.own(p, true));
-        return first;
+    }
+
+    /** ¿Puede pintar? Con la tela encima o, si tenía una túnica de antes, hasta que la guarde para siempre. */
+    public static boolean canPaint(Player p) {
+        RobeState robe = NenCapabilityProvider.get(p).robe();
+        return !robe.isSealed() && (robe.isOwned() || p.getInventory().countItem(ModItems.HUNTER_ROBE.get()) > 0);
     }
 
     /** Con la primera estrella, Gon le regala una. Una vez, y solo a quien no la tenga ya. */
@@ -67,16 +73,33 @@ public final class Robes {
         if (Tutorial.once(p, "robe", "tutorial.myhunterxh.robe")) p.getInventory().placeItemBackInInventory(new ItemStack(ModItems.HUNTER_ROBE.get()));
     }
 
-    /** Lo que manda el taller. Las pegatinas sin ganar se caen al guardarlo. */
+    /** Lo que manda el taller: un borrador, salvo que haya confirmado que es para siempre. Las pegatinas sin ganar se caen al guardarlo. */
     public static void save(ServerPlayer p, SaveRobePacket sent) {
         RobeState robe = NenCapabilityProvider.get(p).robe();
         robe.hide(sent.hiddenExtras()); // lo de esconder el casco vale también sin túnica
         if (robe.isOwned()) {
             robe.wear(sent.worn());
             robe.share(sent.shared());
-            robe.setDesign(RobeDesign.load(sent.design()));
         }
-        share(p); // aunque no haya cambiado nada: así el taller enseña lo que se ha guardado de verdad
+        RobeDesign painted = RobeDesign.load(sent.design());
+        if (robe.isSealed()) {
+            robe.restick(painted);
+        } else if (canPaint(p)) {
+            robe.setDraft(painted);
+            if (sent.forever()) seal(p, robe);
+        }
+        if (robe.takeDirty()) share(p);
+        else tell(p); // aunque no haya cambiado nada: así el taller enseña lo que se ha guardado de verdad
+    }
+
+    /** Aquí, y solo aquí, se gasta la tela y se la pone. */
+    private static void seal(ServerPlayer p, RobeState robe) {
+        if (!robe.isOwned() && !p.hasInfiniteMaterials()) {
+            p.getInventory().clearOrCountMatchingItems(s -> s.is(ModItems.HUNTER_ROBE.get()), 1, p.inventoryMenu.getCraftSlots());
+        }
+        robe.seal();
+        p.playNotifySound(SoundEvents.UI_LOOM_TAKE_RESULT, SoundSource.PLAYERS, 1.0F, 1.0F);
+        p.displayClientMessage(Component.translatable("robe.myhunterxh.first"), true);
     }
 
     /** A quien la ve y a su dueño. */

@@ -1,0 +1,12 @@
+{
+  "structures": [
+    {
+      "structure": "myhunterxh:caldera",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "myhunterxh:caldera",
+    "kind": "caldera"
+  }
+}

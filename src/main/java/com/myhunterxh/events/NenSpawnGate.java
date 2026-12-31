@@ -2,6 +2,7 @@ package com.myhunterxh.events;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.boss.fight.ArenaGuard;
+import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.company.Clans;
@@ -15,6 +16,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -50,6 +52,12 @@ public final class NenSpawnGate {
 
         // Un combate con un jefe es entre dos: en su arena no aparece nadie más.
         if (ArenaGuard.inRoom(event.getEntity().level(), event.getX(), event.getY(), event.getZ())) {
+            event.setSpawnCancelled(true);
+            return;
+        }
+        // Ni en el pueblo de una Caldera, que es sitio seguro.
+        if (event.getEntity().getType().getCategory() == MobCategory.MONSTER && event.getEntity().level() instanceof ServerLevel home
+                && home.dimension() == Level.OVERWORLD && Towns.isHomely(BlockPos.containing(event.getX(), event.getY(), event.getZ()))) {
             event.setSpawnCancelled(true);
             return;
         }

@@ -17,6 +17,8 @@ import com.myhunterxh.mission.MafiaMissions;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapability;
 import com.myhunterxh.story.underworld.UnderworldStory;
+import com.myhunterxh.worldgen.Calderas;
+import com.myhunterxh.worldgen.site.CalderaShape;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -218,6 +220,11 @@ public final class ServerSmokeTests {
                     if (place(level, id, x, level.getSeaLevel(), 0)) failed.add("bridge, que ha salido sin río");
                     x += 512;
                 }
+                // De cada Caldera hay una, y solo en su sitio.
+                case "caldera", "caldera_taken", "caldera_dark" -> {
+                    BlockPos there = Calderas.spot(level, Calderas.Kind.byId(id.getPath())).center();
+                    if (!place(level, id, there.getX(), there.getY(), there.getZ(), (CalderaShape.REACH >> 4) + 2)) failed.add(id.getPath());
+                }
                 default -> {
                     if (!place(level, id, x, level.getSeaLevel(), 0)) failed.add(id.getPath());
                     x += 512;
@@ -229,9 +236,11 @@ public final class ServerSmokeTests {
     }
 
     /** Coloca una estructura con el terreno ya cargado, como exige /place. */
-    private static boolean place(ServerLevel level, ResourceLocation id, int x, int y, int z) {
-        for (int cx = -6; cx <= 6; cx++) {
-            for (int cz = -6; cz <= 6; cz++) level.getChunk((x >> 4) + cx, (z >> 4) + cz);
+    private static boolean place(ServerLevel level, ResourceLocation id, int x, int y, int z) { return place(level, id, x, y, z, 6); }
+
+    private static boolean place(ServerLevel level, ResourceLocation id, int x, int y, int z, int far) {
+        for (int cx = -far; cx <= far; cx++) {
+            for (int cz = -far; cz <= far; cz++) level.getChunk((x >> 4) + cx, (z >> 4) + cz);
         }
         boolean[] ok = {false};
         CommandSourceStack source = level.getServer().createCommandSourceStack().withLevel(level)

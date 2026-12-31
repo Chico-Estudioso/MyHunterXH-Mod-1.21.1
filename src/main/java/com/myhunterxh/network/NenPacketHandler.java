@@ -46,6 +46,8 @@ public final class NenPacketHandler {
         registrar.playToClient(OpenColiseumPacket.TYPE, OpenColiseumPacket.CODEC, OpenColiseumPacket::handleClient);
         registrar.playToClient(OpenOfferingPacket.TYPE, OpenOfferingPacket.CODEC, OpenOfferingPacket::handleClient);
         registrar.playToClient(TrackerPacket.TYPE, TrackerPacket.CODEC, TrackerPacket::handleClient);
+        registrar.playToClient(OpenPressPacket.TYPE, OpenPressPacket.CODEC, OpenPressPacket::handleClient);
+        registrar.playToServer(PressActionPacket.TYPE, PressActionPacket.CODEC, PressActionPacket::handleServer);
         registrar.playToServer(PieceActionPacket.TYPE, PieceActionPacket.CODEC, PieceActionPacket::handleServer);
         registrar.playToServer(PrestigeActionPacket.TYPE, PrestigeActionPacket.CODEC, PrestigeActionPacket::handleServer);
         registrar.playToServer(HuntActionPacket.TYPE, HuntActionPacket.CODEC, HuntActionPacket::handleServer);

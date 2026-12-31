@@ -2,7 +2,7 @@ package com.myhunterxh.robe;
 
 /**
  * Cose el diseño: pasa de las piezas que se pintan a la imagen de 128×128 que envuelve el modelo ({@code client/robe/RobeModel}). Los
- * sitios de cada caja son los de Minecraft (ancho a ancho: costado, delante, costado, detrás), al doble de resolución.
+ * sitios de cada pieza son los de una caja de Minecraft (ancho a ancho: costado, delante, costado, detrás), al doble de resolución.
  */
 public final class RobePattern {
 
@@ -15,6 +15,25 @@ public final class RobePattern {
     private static final int TORSO_H = 24, SKIRT_H = 22;
 
     private RobePattern() {}
+
+    /** Dónde empieza en la imagen, a lo ancho, cada una de las tiras de {@link RobeCloth}: cuatro píxeles del cuerpo, en su orden. */
+    public static int skirtU(int column) {
+        int x = column * 4;
+        return x < 16 ? SKIRT_R_X + x : x < 40 ? SKIRT_L_X + 8 + x - 16 : SKIRT_R_X + 24 + x - 40;
+    }
+
+    /** Y a lo alto, de dónde a dónde va cada fila de la falda. */
+    public static final float[][] SKIRT_V = new float[RobeCloth.ROWS][];
+
+    static {
+        for (int r = 0; r < RobeCloth.ROWS; r++) {
+            SKIRT_V[r] = new float[] {SKIRT_R_Y + 8 + SKIRT_H * r / (float) RobeCloth.ROWS, SKIRT_R_Y + 8 + SKIRT_H * (r + 1) / (float) RobeCloth.ROWS};
+        }
+    }
+
+    /** El cuello: diez píxeles por columna, dos columnas por lado. Lo que baja hasta los hombros repite su última fila. */
+    public static int collarU(int column) { return COLLAR_X + column * 10; }
+    public static final float[][] COLLAR_V = {{COLLAR_Y + 20, COLLAR_Y + 26}, {COLLAR_Y + 25, COLLAR_Y + 26}};
 
     /** La imagen entera, en 0xAARRGGBB, con las pegatinas puestas. {@code art} da los píxeles de cada pegatina. */
     public static int[] sew(RobeDesign design, java.util.function.Function<Sticker, int[]> art) {
@@ -30,12 +49,6 @@ public final class RobePattern {
         block(out, body, w, 40, TORSO_H, 8, SKIRT_H, SKIRT_R_X + 24, SKIRT_R_Y + 8);
         // Pierna izquierda: (dentro), media delantera, costado izquierdo y media trasera.
         block(out, body, w, 16, TORSO_H, 24, SKIRT_H, SKIRT_L_X + 8, SKIRT_L_Y + 8);
-        for (int y = 0; y < SKIRT_H; y++) {
-            for (int x = 0; x < 8; x++) { // por dentro, la tela del borde en sombra
-                out[(SKIRT_R_Y + 8 + y) * SIZE + SKIRT_R_X + 16 + x] = shade(body[(TORSO_H + y) * w + 15], 0.45F);
-                out[(SKIRT_L_Y + 8 + y) * SIZE + SKIRT_L_X + x] = shade(body[(TORSO_H + y) * w + 16], 0.45F);
-            }
-        }
         lid(out, TORSO_X, TORSO_Y, 16, 8, body[8]);
         block(out, zones[RobeZone.RIGHT_SLEEVE.ordinal()], 32, 0, 0, 32, 22, SLEEVE_R_X, SLEEVE_R_Y + 8);
         block(out, zones[RobeZone.LEFT_SLEEVE.ordinal()], 32, 0, 0, 32, 22, SLEEVE_L_X, SLEEVE_L_Y + 8);

@@ -45,12 +45,20 @@ public final class Speech {
     /** La línea, con el nombre delante. Devuelve lo que hay que esperar antes de decir otra. */
     public static int tell(ServerPlayer p, Component line) { return tell(p, Speaker.of(line.getString()), line); }
 
-    public static int tell(ServerPlayer p, Speaker who, Component line) {
+    public static int tell(ServerPlayer p, Speaker who, Component line) { return tell(p, who, line, true); }
+
+    /** Lo que se dice de pasada, sin que sea parte de la historia: no se guarda en los mensajes del Teléfono. */
+    public static int remark(ServerPlayer p, Speaker who, Component line) { return tell(p, who, line, false); }
+
+    /** ¿Le están hablando ahora mismo? */
+    public static boolean isListening(ServerPlayer p) { return UNTIL.getOrDefault(p.getUUID(), 0) > p.server.getTickCount(); }
+
+    private static int tell(ServerPlayer p, Speaker who, Component line, boolean kept) {
         int now = p.server.getTickCount(), until = UNTIL.getOrDefault(p.getUUID(), 0);
         boolean call = isCall(p, who), ring = call && now > until + PAUSE;
         int wait = readingTicks(Speaker.words(line.getString())) + (ring ? RING : 0);
         UNTIL.put(p.getUUID(), Math.max(now, until) + wait);
-        NenCapabilityProvider.get(p).speech().add(who, line, call, p.registryAccess());
+        if (kept) NenCapabilityProvider.get(p).speech().add(who, line, call, p.registryAccess());
         PacketDistributor.sendToPlayer(p, new SpeechPacket(who.name(), who.color(), who.face(), who.kind().ordinal(), call, ring, line));
         return wait;
     }

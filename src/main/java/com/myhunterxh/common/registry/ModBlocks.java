@@ -123,6 +123,12 @@ public final class ModBlocks {
         }
     }
 
+    /** La Prensa de La Caldera. No se rompe ni se empuja: es de la fábrica. */
+    public static final DeferredBlock<com.myhunterxh.block.CalderaPressBlock> CALDERA_PRESS = BLOCKS.registerBlock("caldera_press", com.myhunterxh.block.CalderaPressBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F).noLootTable().noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                    .sound(SoundType.METAL).lightLevel(s -> 8));
+    public static final DeferredItem<BlockItem> CALDERA_PRESS_ITEM = ModItems.ITEMS.registerSimpleBlockItem("caldera_press", CALDERA_PRESS);
+
     public static final DeferredBlock<Block> AURA_LANTERN = simple("aura_lantern",
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(1.5F)
                     .sound(SoundType.LANTERN).lightLevel(s -> 14));
