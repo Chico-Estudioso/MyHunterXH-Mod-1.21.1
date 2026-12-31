@@ -14,6 +14,8 @@ from functools import lru_cache
 import numpy as np
 from PIL import Image
 
+import mariposa
+
 SCALE = 2  # píxeles por unidad: 32 por bloque
 RAMP = [46, 62, 80, 98, 116, 132, 147, 161, 174, 186, 197, 207, 217, 226, 234, 241, 247, 252, 255]
 
@@ -504,7 +506,7 @@ def colour(model, art, glow, owner):
     for y, x in zip(*np.nonzero(art[..., 3])):
         art[y, x, :3] = dye(paint[owner[y, x]], int(art[y, x, 0]))
         if glow[y, x, 3]:
-            glow[y, x, :3] = dye(paint["glow"], int(glow[y, x, 0]))
+            glow[y, x, :3] = dye(paint[owner[y, x] if owner[y, x].startswith("wing_") else "glow"], int(glow[y, x, 0]))  # las alas dan luz de su color
             art[y, x, :3] = glow[y, x, :3] if glow[y, x, 3] > 200 else art[y, x, :3]
 
 
@@ -560,6 +562,13 @@ def main():
                     p = at(s, t)
                     if test:
                         art[y, x] = [int(p[0] * 40) % 256, int(p[1] * 25) % 256, int(p[2] * 14) % 256, 255] if (int(p[0]) + int(p[1]) + int(p[2])) % 2 else [255, 255, 255, 255]
+                        continue
+                    if cube["mat"] == "butterfly":  # un ala de mariposa: cada píxel dice su color, no solo su tono
+                        seen = mariposa.wing(cube, face, p)
+                        if seen:
+                            k, owner[y, x] = quantize(seen[0]), seen[1]
+                            art[y, x] = (k, k, k, 255)
+                            glow[y, x] = (k, k, k, seen[2]) if seen[2] else 0
                         continue
                     k = quantize(tone(cube, face, p, s, t))
                     art[y, x] = (k, k, k, 255)

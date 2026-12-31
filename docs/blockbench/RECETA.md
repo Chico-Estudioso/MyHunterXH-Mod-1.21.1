@@ -66,8 +66,10 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `donde.js` | Dónde queda un punto de un hueso en un momento dado, y cómo se dobla un brazo de tramos para que la mano llegue a un sitio (`reach`). Lo estrena Kolumflower al cogerte |
 | `humano.js` | El cuerpo de persona. Las animaciones las lee de `nen_npc.animation.json`: si allí se cambia una, aquí también |
 | `persona.js` | Una persona con codos, rodillas y dedos: el esqueleto a partir de sus medidas, la mano, los ojos, las piezas que van de un punto a otro (`limb`), un lado que se repite en el otro (`sides`) y seis tonos a partir de un color (`ramp`) |
-| `jefe.js` | Cómo se mueve: de postura en postura (`go`), aviso y golpe que casan solos (`attack`), pies que no patinan (`step`), la mano en seis formas (`grip`), una cola que sigue al cuerpo y lo que cuelga (`hang`) |
+| `jefe.js` | Cómo se mueve: de postura en postura (`go`), aviso y golpe que casan solos (`attack`), pies que no patinan (`step`), la mano en seis formas (`grip`), una cola que sigue al cuerpo, lo que cuelga (`hang`) y lo que cada uno añada a la postura (`own`) |
 | `cola.js` | Una cola larga por rumbos: reparte unos pocos entre todos los tramos (`spread`), la pasa al otro lado (`other`) y la mueve sin parar (`sway`). La usan Meruem y Neferpitou |
+| `mariposa.js`, `mariposa.py` y `mariposa.json` | Alas de mariposa que se abren y se pliegan como una capa. En la postura se dice solo `wings: [abiertas, atrás, subidas]`. La forma, las venas y los colores están en el `.json`: con otro contorno sale otra mariposa. Las estrena Pouf |
+| `brazo.js` | Qué giros llevan una mano a un sitio: `node brazo.js pouf_body right 1.5,43,-7`. Para no buscar a ojo la mano en el corazón o en la sien |
 | `gestos_jefe.js` | Los gestos que piden todos, a la medida de cada cuerpo: rodilla en tierra, aturdido, vencido, cambio de fase, lanzar, golpe corto, saludar, hablar, sentarse y frenar |
 
 **Se reutilizan el esqueleto y la base del movimiento. Nunca la silueta ni el golpe.** El Pegaso sale de `cuatro_patas.js` sin cambiarle nada: si se toca ese archivo, su `.json` tiene que

@@ -1,6 +1,6 @@
 # Los siete jefes
 
-Aquí está lo que hace cada uno en su combate y lo que le pide a su cuerpo. **[Uvogin](#uvogin), [Meruem](#meruem) y [Neferpitou](#neferpitou) están hechos** y esperan el visto bueno del autor 🟨: no están enganchados al juego. Los otros cuatro, sin empezar ⬜.
+Aquí está lo que hace cada uno en su combate y lo que le pide a su cuerpo. **[Uvogin](#uvogin), [Meruem](#meruem), [Neferpitou](#neferpitou) y [Pouf](#pouf) están hechos** y esperan el visto bueno del autor 🟨: no están enganchados al juego. Los otros tres, sin empezar ⬜.
 
 Los números salen de sus kits, en `boss/fight/`. No se tocan.
 
@@ -98,6 +98,30 @@ Como en la serie: orejas de gato, el pelo blanco lleno de rizos, la chaqueta azu
 - **De `idle` a un aviso saltan 6 píxeles**, en la punta de la cola. No se nota si un gesto se mezcla con el siguiente.
 - El salto encadenado avisa en 11 tics y vuela en 6: es el mismo gesto, más rápido.
 
+## Pouf
+
+![Pouf desde los cuatro lados, en silueta y con sus ataques y gestos. Dibujo de Blockbench, no del juego](../img/modelo-pouf-body.png)
+
+Como en la serie: alto y muy delgado, la camisa blanca con volantes y un lazo negro, el pantalón de cintura alta, la media melena rubia acabada en puntas y las dos antenas. 42 huesos, 226 cubos y 38 animaciones. Mide 2,1 bloques con las antenas; con las alas abiertas, 3,2 de alto y casi 4 de ancho.
+
+**Las alas se pliegan de verdad.** Cerradas son una capa negra; por dentro son de colores. Se abren cuando va en serio, así que **son el aviso** de casi todo lo suyo. **Se mueve como en un teatro:** la mano en el corazón, la barbilla alta y reverencias.
+
+| Ataque | Aviso, en tics | El golpe | Qué se ve |
+|---|---|---|---|
+| `pouf_strike` | 13 | 12 | La mano al hombro contrario y el dorso de vuelta, con la cara apartada, como si le diera asco |
+| `pollen` | 22 | 28 | Se encoge en su capa, sube, las alas se abren enteras y baten; en el tic 2 las echa hacia delante y lo suelta todo |
+| `hidden_pollen` | 14 | 24 | Una reverencia muy educada, mientras las alas se abren a su espalda |
+| `scales` | 14 | 30 | Alas de par en par y tres sacudidas, en los tics 1, 7 y 13, que es cuando sale cada una |
+| `read_stance` | 18 | 22 | Dos dedos en la sien y la cabeza ladeada; luego te señala: ya lo sabe |
+| `decoys` | 14 | 28 | Se envuelve en las alas, da una vuelta entera y las abre |
+
+- **`hit_scales_long`:** las mismas Escamas con seis sacudidas, para la segunda fase, que dispara hasta el tic 31. Hoy nadie lo pide: al engancharlo, va en lugar de `hit_scales` cuando la fase pasa de uno.
+- **`phase2`:** se tapa la cara, llora, y en el tic 12 las alas revientan abiertas.
+- **`attack`:** aparta con el dorso de la izquierda, sin mirar. **`cast`:** sopla algo de la palma. **`greet`:** la reverencia entera. **`sit`:** las piernas cruzadas y la barbilla en la mano.
+- **`stagger`** dura 52 y **`death`**, 48: acaba donde empieza `kneel`, de rodillas y respirando.
+- **De `idle` a un aviso saltan 2 píxeles.** No se nota si un gesto se mezcla con el siguiente.
+- **Las alas no cambian dónde se le da:** eso lo dice la caja de golpes, que es la de siempre.
+
 ## Cómo se hace otro
 
 Desde `art_templates/modelos/`:
@@ -110,6 +134,6 @@ Desde `art_templates/modelos/`:
 
 ## Por dónde seguiría
 
-Pouf, que tiene alas; y al final Razor, Hisoka e Illumi, que son los que más se parecen a una persona.
+Razor, Hisoka e Illumi, los tres que más se parecen a una persona. Razor primero, por el balón.
 
 [Kolumflower y PilarDeath](RENACER.md) **no valen para estos siete**, que ya tienen su aspecto en la serie. Son quienes te hacen renacer.

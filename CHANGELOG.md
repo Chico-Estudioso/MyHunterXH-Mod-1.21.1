@@ -30,6 +30,7 @@ habilidad nata, cuando el autor apruebe las bestias jugando.
 - **Uvogin**, el primero: el doble de ancho que nadie, con su melena, sus pieles y la araña en la espalda. Cada uno de sus seis ataques tiene su propio gesto, y también sabe estar tranquilo, sentarse y hablar.
 - **Meruem:** delgado y de tu altura, con su casco, las mangas moradas y la cola con aguijón. Casi no se mueve hasta que pega. Barre con la cola girando en el aire, y en el Gungi coge una pieza con dos dedos y la planta en el suelo.
 - **Neferpitou:** orejas de gato, pelo blanco lleno de rizos, la chaqueta azul de botones y una cola que va a su aire. Salta desde el suelo, a cuatro patas, después de menear la cadera, y barre con la cola girando. En la última fase se mueve a tirones, como colgado de unos hilos.
+- **Pouf:** camisa de volantes, media melena rubia, antenas y unas alas de mariposa que, plegadas, parecen una capa negra. Se abren enteras cuando va a soltar el polen, desde el aire, y las sacude para lanzarte las escamas. Todo lo hace como en un teatro.
 
 ## [0.126.0] — En preparación — Quienes te hacen renacer (#352)
 

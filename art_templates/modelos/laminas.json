@@ -436,5 +436,32 @@
       {"id": "stagger", "texto": "stagger: hinca la rodilla, sacude la cabeza y se levanta", "tiempos": [0, 0.2, 0.5, 1, 1.6, 2, 2.3, 2.6], "giro": 30},
       {"id": "death", "texto": "death: no muere; se queda respirando, como en kneel", "tiempos": [0, 0.3, 0.6, 0.9, 1.15, 1.3, 1.7, 2.4], "giro": 30}
     ]
+  },
+  "pouf_body": {
+    "titulo": "Pouf", "propio": true, "centro": [0, 40, 2], "alto": 5.2, "alto_animacion": 6.8, "giro": 40, "jugador": [0, 0, 1.875], "al_lado": 62,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: la mano en el corazón y las alas plegadas; suspira, y se entreabren", "tiempos": [0, 0.8, 1.6, 2, 2.3, 2.6, 3.1, 4], "giro": 25},
+      {"id": "walk", "texto": "walk: pasos largos, la espalda recta y una mano por delante", "tiempos": [0, 0.14, 0.28, 0.41, 0.55, 0.69, 0.83, 0.96], "giro": 60},
+      {"id": "wind_pouf_strike", "texto": "wind_pouf_strike (Bofetada): el aviso, 13 tics", "tiempos": [0.0, 0.13, 0.26, 0.39, 0.52, 0.65], "giro": 40},
+      {"id": "hit_pouf_strike", "texto": "hit_pouf_strike: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.24, 0.36, 0.48, 0.59], "giro": 60},
+      {"id": "wind_pollen", "texto": "wind_pollen (Polen): el aviso, 22 tics", "tiempos": [0.0, 0.22, 0.44, 0.66, 0.88, 1.1], "giro": 40},
+      {"id": "hit_pollen", "texto": "hit_pollen: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.56, 0.84, 1.12, 1.37], "giro": 60},
+      {"id": "wind_hidden_pollen", "texto": "wind_hidden_pollen (Polen escondido): el aviso, 14 tics", "tiempos": [0.0, 0.14, 0.28, 0.42, 0.56, 0.7], "giro": 40},
+      {"id": "hit_hidden_pollen", "texto": "hit_hidden_pollen: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.48, 0.72, 0.96, 1.18], "giro": 60},
+      {"id": "wind_scales", "texto": "wind_scales (Escamas): el aviso, 14 tics", "tiempos": [0.0, 0.14, 0.28, 0.42, 0.56, 0.7], "giro": 40},
+      {"id": "hit_scales", "texto": "hit_scales: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.6, 0.9, 1.2, 1.47], "giro": 60},
+      {"id": "wind_read_stance", "texto": "wind_read_stance (Te está leyendo): el aviso, 18 tics", "tiempos": [0.0, 0.18, 0.36, 0.54, 0.72, 0.9], "giro": 40},
+      {"id": "hit_read_stance", "texto": "hit_read_stance: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.44, 0.66, 0.88, 1.08], "giro": 60},
+      {"id": "wind_decoys", "texto": "wind_decoys (Copias): el aviso, 14 tics", "tiempos": [0.0, 0.14, 0.28, 0.42, 0.56, 0.7], "giro": 40},
+      {"id": "hit_decoys", "texto": "hit_decoys: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.56, 0.84, 1.12, 1.37], "giro": 60},
+      {"id": "hit_scales_long", "texto": "hit_scales_long: las Escamas desde la segunda fase, seis sacudidas en vez de tres", "tiempos": [0, 0.06, 0.36, 0.66, 0.96, 1.26, 1.56, 2], "giro": 40},
+      {"id": "phase2", "texto": "phase2: se tapa la cara, llora, y las alas revientan abiertas en el tic 12", "tiempos": [0, 0.34, 0.52, 0.58, 0.64, 0.82, 1.12, 1.4], "giro": 25},
+      {"id": "attack", "texto": "attack: aparta con el dorso de la izquierda, sin mirar", "tiempos": [0, 0.08, 0.12, 0.16, 0.22, 0.3, 0.42, 0.55], "giro": 30},
+      {"id": "cast", "texto": "cast: sopla algo de la palma de la mano", "tiempos": [0, 0.2, 0.3, 0.42, 0.5, 0.65, 0.8, 1], "giro": 30},
+      {"id": "greet", "texto": "greet: la reverencia entera", "tiempos": [0, 0.15, 0.3, 0.5, 0.7, 0.95, 1.2, 1.4], "giro": 40},
+      {"id": "sit", "texto": "sit: las piernas cruzadas y la barbilla en el dorso de la mano", "tiempos": [0, 1.5, 3, 4.4], "giro": 30},
+      {"id": "stagger", "texto": "stagger: hinca la rodilla, sacude la cabeza y se levanta", "tiempos": [0, 0.2, 0.5, 1, 1.6, 2, 2.3, 2.6], "giro": 30},
+      {"id": "death", "texto": "death: no muere; se queda respirando, como en kneel", "tiempos": [0, 0.3, 0.6, 0.9, 1.15, 1.3, 1.7, 2.4], "giro": 30}
+    ]
   }
 }
