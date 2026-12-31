@@ -103,17 +103,17 @@ Rama `claude/blockbench-hatsus-lote4`. Cómo tienen que verse: [la lámina del l
 
 | Foto | Está bien si… | |
 |---|---|---|
-| `hatsu-skin-fortification-*` | El martinete va detrás del codo. La cordillera deja el paso libre por el medio, y al final hay un agujero | ⬜ |
-| `hatsu-nen-roar-*` | La cabeza entera, sin meterse en el suelo. En `-aro`, uno en cada garganta | ⬜ |
-| `hatsu-aura-ward-*` | Los puños llegan a quien está en el aire, y el agujero sale debajo | ⬜ |
-| `hatsu-chain-lightning-*` | Pasa por los cinco. En `-solo-`, le cae dos veces al mismo | ⬜ |
-| `hatsu-frost-nova-*` | Las púas salen del suelo y cada uno tiene su cepo | ⬜ |
-| `hatsu-muscle-reinforce-*` | Los músculos van pegados a los brazos y al pecho, sin girarse | ⬜ |
-| `hatsu-cookie-heal-*`, `hatsu-nen-regen-boost-*` | La galleta, delante de la cara. Los grilletes, en el brazo que pega | ⬜ |
-| `hatsu-electric-dash-*` | Los raíles van desde donde salió hasta donde está | ⬜ |
-| `hatsu-blink-step-*` | La figura se queda donde estaba, no donde aparece | ⬜ |
-| `hatsu-speed-burst-*` | Un remolino en cada tobillo | ⬜ |
-| `hatsu-frost-nova-sin-3d` | Los copos y las chispas de antes | ⬜ |
+| `hatsu-skin-fortification-*` | El martinete va detrás del codo. La cordillera deja el paso libre por el medio, y al final hay un agujero. **Los picos que se hunden ya no salen negros** | ⬜ |
+| `hatsu-nen-roar-*` | La cabeza entera, sin meterse en el suelo. En `-aro`, uno en cada garganta | 👁️ |
+| `hatsu-aura-ward-*` | Los puños llegan a quien está en el aire, y el agujero sale debajo. **Los terrones ya no salen negros** | ⬜ |
+| `hatsu-chain-lightning-*` | Pasa por los cinco. En `-solo-`, le cae dos veces al mismo | 👁️ |
+| `hatsu-frost-nova-*` | Las púas salen del suelo y cada uno tiene su cepo | 👁️ |
+| `hatsu-muscle-reinforce-*` | Los músculos van pegados a los brazos y al pecho, sin girarse | 👁️ |
+| `hatsu-cookie-heal-*`, `hatsu-nen-regen-boost-*` | La galleta, delante de la cara. Los grilletes, en el brazo que pega | 👁️ |
+| `hatsu-electric-dash-*` | Los raíles van desde donde salió hasta donde está | 👁️ |
+| `hatsu-blink-step-*` | La figura se queda donde estaba, no donde aparece | 👁️ |
+| `hatsu-speed-burst-*` | Un remolino en cada tobillo | 👁️ |
+| `hatsu-frost-nova-sin-3d` | Los copos y las chispas de antes | 👁️ |
 
 ## El aura
 

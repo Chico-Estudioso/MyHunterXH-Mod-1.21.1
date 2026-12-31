@@ -30,6 +30,7 @@ habilidad nata, cuando el autor apruebe la primera bestia.
 - Lo que te dura (los músculos, las migas y los remolinos) se te ve puesto hasta que se acaba, más pequeño.
 - Quiebra Montañas y la Tormenta de Golpeos se cargan ahora con el puño, no con todo el cuerpo.
 - No cambian el daño, las recargas, los costes ni a quién dan. El suelo se abre cuando lo rompe lo que se ve: hasta tres cuartos de segundo después, en la Tormenta.
+- **Arreglado:** la Palma Relámpago vuelve a frenar a quien toca su rayo, también al de al lado. Lo había perdido en la 0.109.
 - Con `visuals_3d` apagado se ven como antes.
 
 ### Arreglado

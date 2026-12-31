@@ -246,6 +246,8 @@ public final class HatsuTests {
 
         String foeHas(String... effects) { return has(onFoe, "al enemigo", effects); }
 
+        String otherHas(String... effects) { return has(onOther, "al de al lado", effects); }
+
         String selfHas(String... effects) { return has(onSelf, "a quien la lanza", effects); }
 
         /** «efecto» o «efecto:nivel», que es el mínimo. */
@@ -309,14 +311,14 @@ public final class HatsuTests {
         trial("skin_fortification", s -> s.hits(30));
         trial("nen_roar", s -> s.hitsBoth(24) + s.foeHas("slowness:3", "forced_zetsu"));
         // Transmutador
-        trial("lightning_palm", s -> s.hits(40) + s.foeHas("slowness"));
+        trial("lightning_palm", s -> s.hits(40) + s.foeHas("slowness") + s.otherHas("slowness:3"));
         trial("speed_burst", s -> s.selfHas("speed:4", "strength:2"));
         trial("blink_step", s -> s.check(s.p.position().distanceTo(s.spot) > 3, "no se mueve"));
         trial("electric_dash", s -> s.hits(10) + s.check(s.fastest > 1, "no arranca"));
         trial("bungee_gum", s -> s.foeHas("darkness") + s.check(s.fastest > 1, "no tira"));
         trial("texture_surprise", s -> s.sees("perdido") + s.selfHas("true_invisibility", "invisibility"));
         trial("frost_nova", s -> s.hitsBoth(14) + s.foeHas("slowness:5"));
-        trial("chain_lightning", s -> s.hitsBoth(12));
+        trial("chain_lightning", s -> s.hitsBoth(12) + s.foeHas("slowness:3") + s.otherHas("slowness:3"));
         TRIALS.put("bungee_pull", new Trial(2, s -> {}, (s, t) -> {}, s -> s.sees("recarga") + s.check(s.pulled > 0.5, "el segundo toque no tira")));
         trial("double_orb", s -> s.hitsBoth(40));
         trial("rhythm_echo", s -> s.hitsBoth(45));

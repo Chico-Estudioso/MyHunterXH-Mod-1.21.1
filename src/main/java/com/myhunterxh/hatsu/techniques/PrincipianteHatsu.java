@@ -103,6 +103,7 @@ public final class PrincipianteHatsu {
                     NenFlavor.handBurst(p, ParticleTypes.ELECTRIC_SPARK, 3);
                     NenBeam.spray(p.serverLevel(), p, type().getColor(), 7.0, 16.0, ParticleTypes.ELECTRIC_SPARK);
                 });
+                if (elapsed % 4 == 0) NenProjectile.visualBolt(p, type(), type().getColor(), null).drawnAmong(id()); // no se ve: es quien frena a los de más lejos
                 if (elapsed % 10 != 0) return true;
                 List<LivingEntity> hit = NenBeam.inCone(p, 7.0, 16.0);
                 for (LivingEntity t : hit) {
