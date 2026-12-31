@@ -5115,7 +5115,7 @@
   "mission.myhunterxh.side": "Lado: %s",
   "myhunterxh.configuration.mission_panel_on": "Panel de misiones en pantalla",
   "myhunterxh.configuration.mission_panel_on.tooltip": "El panel con la misión que toca. Sin él sigue saliendo la brújula, si hay un rumbo puesto. También se cambia en la pestaña de Misiones del Teléfono.",
-  "role.myhunterxh.hunter.earns": "Estudia especies en el Cuaderno de caza. Una alfa cuenta por tres.",
+  "role.myhunterxh.hunter.earns": "Estudia especies en el Cuaderno de caza y cierra expedientes. Una alfa cuenta por tres.",
   "role.myhunterxh.outlaw.earns": "Trabajos de las mafias, cofres robados en su cara y rivales con Nen vencidos.",
   "role.myhunterxh.treasure.earns": "Abre los cofres de campamentos y sitios con guardia, y encuentra los escondidos.",
   "role.myhunterxh.bounty.earns": "Encargos de vencer a alguien, y coger vivo a quien se busca.",

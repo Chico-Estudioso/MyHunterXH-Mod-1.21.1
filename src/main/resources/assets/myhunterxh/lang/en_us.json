@@ -5115,7 +5115,7 @@
   "mission.myhunterxh.side": "Side: %s",
   "myhunterxh.configuration.mission_panel_on": "Mission panel on screen",
   "myhunterxh.configuration.mission_panel_on.tooltip": "The panel with your current mission. Without it the compass still shows if you have a heading. You can also change it in the Missions tab of the Phone.",
-  "role.myhunterxh.hunter.earns": "Study species in the Hunting Notebook. An alpha counts as three.",
+  "role.myhunterxh.hunter.earns": "Study species in the Hunting Notebook and close case files. An alpha counts as three.",
   "role.myhunterxh.outlaw.earns": "Mafia jobs, chests stolen under their noses and Nen rivals defeated.",
   "role.myhunterxh.treasure.earns": "Open the chests of camps and guarded places, and find the hidden ones.",
   "role.myhunterxh.bounty.earns": "Contracts to defeat someone, and taking wanted people alive.",
