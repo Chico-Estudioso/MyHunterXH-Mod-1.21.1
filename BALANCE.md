@@ -1040,6 +1040,48 @@ Solo tiene una gracia: Mauro compra 20 piezas al día, y así caben mejores. Pre
 
 El cofre de la tomada es de los de fortaleza, y solo se llena una vez. El de la apagada lleva minerales, también una sola vez en todo el mundo.
 
+## 37. Las profesiones y los carteles (`profession/` y `bounty/`, secciones `profession` y `bounty` en `NenConfig`)
+
+**Ninguna profesión pega más fuerte ni aguanta más.** Lo que da cada grado:
+
+| | I | III | V |
+|---|---|---|---|
+| Cazador: lo que se suma a la nota de cada pieza | 2 % | 6 % | 10 % |
+| Cazarrecompensas: lo que cobra de más por encargo | 5 % | 15 % | 25 % |
+| Forajido: velocidad, y lo que cobra de más a las mafias | 3 % y 5 % | 9 % y 15 % | 15 % y 25 % |
+| Cazador de Tesoros: lo que hay de más en un cofre con guardia | 6 % | 18 % | 30 % |
+| Médico: segundos entre un punto de vida y otro, también para su grupo | 9 | 6,5 | 4 |
+| Buscador: lo que espera de menos el GPS | 15 % | 45 % | 75 % |
+
+Puntos para cada grado: 0, 5, 15, 35 y 70. Un encargo da 1.
+
+**Los carteles.** Tres al día. Lo que paga entregarlo, en encargos de caza, y lo duro que es respecto a un enemigo corriente de tu nivel:
+
+| Peligro | Paga | Puntos | Vida | Golpe |
+|---|---|---|---|---|
+| 1 | 1,5 | 2 | ×1,2 | ×0,9 |
+| 2 | 2 | 3 | ×1,5 | ×1 |
+| 3 | 2,6 | 4 | ×1,9 | ×1,15 |
+| 4 | 3,2 | 5 | ×2,5 | ×1,35 |
+| 5 | 4 | 6 | ×3,2 | ×1,6 |
+
+Si no se le coge vivo pagan un 40 %, y un punto. Por sorpresa empieza con el 75 % de la vida y cinco segundos sin aura.
+
+Medido en la CI, con el equipo que se lleva a cada nivel:
+
+| Nivel | Peligro 1 | Peligro 3 | Peligro 5 |
+|---|---|---|---|
+| 8 | 38 de vida, golpe 3,2 · pan comido | 60 y 4,1 · pan comido | 101 y 5,7 · favorable |
+| 30 | 44 y 4,7 · pan comido | 70 y 6 · pan comido | 117 y 8,3 · favorable |
+| 60 | 50 y 8,8 · favorable | 79 y 11,3 · favorable | 133 y 15,7 · reñido |
+| 100 | 54 y 10,3 · pan comido | 85 y 13,2 · favorable | 143 y 18,4 · reñido |
+
+Al escapar va a unos 3 bloques por segundo, y quien esprinta, a 5,6: siempre se le coge.
+
+**La trama de Cazarrecompensas** (`plot`). Entre un capítulo y el siguiente pasan diez minutos como poco, y hace falta el grado: el último pide 70 puntos. No acertar cuál es la mentira cuesta 150 Jenny. Acabarla paga diez encargos de caza si se escribe el cartel, y cuatro si uno se queda la lista. Un cuarto cartel al día es de peligro 4 o 5: 3,2 o 4 encargos y 5 o 6 puntos. Con la lista, tres de cada ocho delitos son de gente que no ha hecho nada, y soltarla se paga como entregarla, y además te debe una. **No valen lo mismo en dinero:** el cuarto cartel deja más, y hay que ganárselo cada día; la lista deja menos y ahorra trabajo.
+
+**Enemigos enormes** (`giants`). Kolumflower tiene 1200 de vida y 25 más por nivel; PilarDeath, 1400 y 20 más. Cerrados, un golpe tuyo les quita como mucho un 4 % de la vida; abiertos, un 10 %, y un 16 % si se abren del todo. Quieto se cae en 37 y 55 s, con 13 golpes; jugando bien se ganan en 54 y 70 s. La tabla, en [`DISENO-GIGANTES.md`](docs/DISENO-GIGANTES.md#lo-medido).
+
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).
 - Afinar vida de Meruem: con su perfil ronda 1160 a nivel 39 (la nota anterior de ~245 no contaba el perfil).

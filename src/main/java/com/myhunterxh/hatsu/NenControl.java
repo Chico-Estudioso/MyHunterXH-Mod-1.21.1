@@ -2,7 +2,7 @@ package com.myhunterxh.hatsu;
 
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
-import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.entity.Boss;
 import com.myhunterxh.hatsu.Dust;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -22,7 +22,7 @@ public final class NenControl {
     private NenControl() {}
 
     private static boolean isBoss(LivingEntity e) {
-        return e instanceof NenMentor mentor && mentor.isBoss();
+        return Boss.is(e);
     }
 
     /** Lo deja clavado: ni anda ni salta, pero puede seguir pegando a quien tenga al lado. A un jefe, solo un momento. */

@@ -9,7 +9,9 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Construcción de quita y pon (la sala de la introducción, la arena del examen): recuerda lo que había y lo devuelve
@@ -50,6 +52,9 @@ public final class BlockKeeper {
         }
     }
 
+    /** ¿Es uno de los que ha puesto? */
+    public boolean has(BlockPos pos) { return kept.stream().anyMatch(k -> k.pos.equals(pos)); }
+
     /** Lo de ese sitio se queda para siempre como esté. */
     public void forget(BlockPos pos) { kept.removeIf(k -> k.pos.equals(pos)); }
 
@@ -65,9 +70,11 @@ public final class BlockKeeper {
         kept.clear();
     }
 
-    /** Quita solo lo que sigue como se puso: lo que alguien haya picado o construido mientras tanto no se toca. */
+    /** Quita solo lo que sigue siendo lo último que se puso ahí: lo que alguien haya picado o construido mientras tanto no se toca. */
     public void fade() {
-        kept.removeIf(k -> level.getBlockState(k.pos) != k.put);
+        Map<BlockPos, BlockState> last = new HashMap<>();
+        kept.forEach(k -> last.put(k.pos, k.put));
+        kept.removeIf(k -> !level.getBlockState(k.pos).is(last.get(k.pos).getBlock()));
         restore();
     }
 

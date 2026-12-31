@@ -45,6 +45,9 @@ public class MissionBoardScreen extends ContractScreen {
     }
 
     @Override
+    protected boolean hasPosters() { return true; }
+
+    @Override
     protected void send(String action) {
         PacketDistributor.sendToServer(new MissionActionPacket(action));
     }

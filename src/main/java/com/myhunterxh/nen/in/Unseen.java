@@ -5,6 +5,7 @@ import com.myhunterxh.boss.BossArena;
 import com.myhunterxh.boss.fight.BossBrain;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEntities;
+import com.myhunterxh.entity.Boss;
 import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -115,7 +116,7 @@ public final class Unseen {
 
     /** Le ha dado algo que no ha visto: no sabe quién ha sido y se queda un rato buscando. False si lo sabe de sobra. */
     public static boolean fools(LivingEntity hit, LivingEntity by) {
-        if (by != owner || !(hit instanceof Mob mob) || mob instanceof NenMentor mentor && mentor.isBoss() || knows(hit, by) || !surprises(hit)) return false;
+        if (by != owner || !(hit instanceof Mob mob) || Boss.is(mob) || knows(hit, by) || !surprises(hit)) return false;
         long now = hit.level().getGameTime();
         Lost old = LOST.put(hit.getUUID(), new Lost(by.getUUID(), now + NenConfig.COMMON.inLostTicks.get()));
         if (old == null && hit.level() instanceof ServerLevel level) {

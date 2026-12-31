@@ -193,7 +193,7 @@ public abstract class Happening {
     }
 
     /** Un sitio seco y firme cerca de ese. Ni en el agua ni en la copa de un árbol, si se puede. */
-    static BlockPos settle(ServerLevel level, BlockPos want) {
+    public static BlockPos settle(ServerLevel level, BlockPos want) {
         for (BlockPos.MutableBlockPos p : BlockPos.spiralAround(want, 16, Direction.EAST, Direction.SOUTH)) {
             if (!level.isLoaded(p)) continue;
             BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p), floor = top.below();
@@ -201,5 +201,14 @@ public abstract class Happening {
             if (ground.getFluidState().isEmpty() && !ground.is(BlockTags.LOGS) && ground.isFaceSturdy(level, floor, Direction.UP)) return top;
         }
         return level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, want);
+    }
+
+    /** El suelo de ese sitio, por si hay cuesta. */
+    public static Vec3 ground(ServerLevel level, Vec3 want) {
+        BlockPos.MutableBlockPos pos = BlockPos.containing(want).mutable().move(0, 4, 0);
+        for (int i = 0; i < 9; i++, pos.move(Direction.DOWN)) {
+            if (level.getBlockState(pos).getCollisionShape(level, pos).isEmpty() && level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)) return new Vec3(want.x, pos.getY(), want.z);
+        }
+        return want;
     }
 }

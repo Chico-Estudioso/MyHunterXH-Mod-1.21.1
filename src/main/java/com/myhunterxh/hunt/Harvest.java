@@ -8,13 +8,12 @@ import com.myhunterxh.hunt.alpha.AlphaKind;
 import com.myhunterxh.hunt.game.Recording;
 import com.myhunterxh.items.HuntKnifeItem;
 import com.myhunterxh.items.HuntPartItem;
-import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.innate.GearLimit;
 import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.system.NenProgression;
-import com.myhunterxh.nen.system.RoleAttributes;
+import com.myhunterxh.profession.Professions;
 import com.myhunterxh.nen.system.StarTrials;
 import com.myhunterxh.network.HarvestResultPacket;
 import com.myhunterxh.network.HuntSyncPacket;
@@ -78,7 +77,7 @@ public final class Harvest {
         body.setSteady(tool.steady());
         PacketDistributor.sendToPlayer(p, new OpenHarvestPacket(body.getId(), prey.id(), body.preyLevel(), body.wounds(), body.unseen(),
                 body.results(), body.seed(), tool.steady(), tool.stack().copyWithCount(1), body.secondsLeft(), NenConfig.COMMON.huntGames.get(),
-                Trick.spoil(p, NenConfig.COMMON.huntSpoil.get())));
+                Trick.spoil(p, NenConfig.COMMON.huntSpoil.get()), Professions.carving(NenCapabilityProvider.get(p))));
     }
 
     /** La semilla de cada minijuego: la misma en los dos lados. */
@@ -95,7 +94,8 @@ public final class Harvest {
         PartKind kind = prey.parts().get(part);
         int score = NenConfig.COMMON.huntGames.get()
                 ? Recording.replay(kind.game.start(seedOf(body.seed(), part), body.preyLevel(), body.steady()), samples) : NO_GAME;
-        Grade grade = Grade.ceiling(body.preyLevel()).with(note(kind, score, body.wounds(), body.unseen(), Trick.spoil(p, NenConfig.COMMON.huntSpoil.get())));
+        Grade grade = Grade.ceiling(body.preyLevel()).with(note(kind, score, body.wounds(), body.unseen(), Trick.spoil(p, NenConfig.COMMON.huntSpoil.get()))
+                + Professions.carving(NenCapabilityProvider.get(p)));
         if (grade == null && Trick.has(p, Trick.TODO) && body.salvage()) grade = Grade.D;
         body.settle(part, grade);
         if (tool.stack().getItem() instanceof HuntKnifeItem) tool.stack().hurtAndBreak(Marks.wear(p, body.triedParts(), prey.parts().size()), p, tool.slot());
@@ -157,7 +157,7 @@ public final class Harvest {
 
     static void give(ServerPlayer p, ItemStack stack) { com.myhunterxh.prestige.Pouch.give(p, stack); }
 
-    /** Estudio completo: puntos, prestigio y, si es una alfa, su instinto. */
+    /** Estudio completo: puntos de ficha, los de la profesión y, si es una alfa, su instinto. */
     private static void study(ServerPlayer p, INenCapability cap, Prey prey) {
         p.sendSystemMessage(Component.translatable("hunt.myhunterxh.studied", prey.name()).withStyle(ChatFormatting.GOLD));
         Instinct instinct = prey.instinct();
@@ -166,12 +166,7 @@ public final class Harvest {
                     .withStyle(ChatFormatting.LIGHT_PURPLE));
             if (cap.hunt().worn().size() < HuntState.slots(cap.innate().rebirths())) cap.hunt().toggle(instinct, HuntState.slots(cap.innate().rebirths()));
         }
-        int each = NenConfig.COMMON.huntStudiesPerReward.get();
-        // Las corrientes dan premio de tres en tres: solo en la que cierra el grupo.
-        if ((prey.big() || cap.hunt().studied(false) % each == 0) && cap.getHunterRole() != HunterRole.NONE) {
-            cap.addRolePrestige(cap.getHunterRole(), 1);
-            RoleAttributes.apply(p, cap);
-        }
+        Professions.studied(p, prey.kind() == Prey.Kind.ALPHA);
         HunterAttributes.refreshPoints(p, cap);
     }
 

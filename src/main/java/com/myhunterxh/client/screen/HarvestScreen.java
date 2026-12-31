@@ -80,7 +80,7 @@ public class HarvestScreen extends NenScreen {
     private double spoiled(PartKind kind) { return data.spoil() * kind.spoiled(data.wounds(), data.unseen()); }
 
     /** Lo mejor que puede salir de esa parte, con lo estropeada que está. */
-    private Grade best(PartKind kind) { return Grade.ceiling(data.level()).with(1 - spoiled(kind)); }
+    private Grade best(PartKind kind) { return Grade.ceiling(data.level()).with(1 - spoiled(kind) + data.lift()); }
 
     private int left() { return (this.width - W) / 2; }
     private int top() { return (this.height - H) / 2; }
@@ -415,7 +415,7 @@ public class HarvestScreen extends NenScreen {
             int fy = gy + MiniGame.H + 6;
             double part = play.game().timePart();
             bar(g, gx, fy, MiniGame.W, 4, (float) part, part < 0.25 ? BAD : 0xFF5FC8FF);
-            Grade grade = Grade.ceiling(data.level()).with(Harvest.note(part(), play.game().heading(), data.wounds(), data.unseen(), data.spoil()));
+            Grade grade = Grade.ceiling(data.level()).with(Harvest.note(part(), play.game().heading(), data.wounds(), data.unseen(), data.spoil()) + data.lift());
             Component going = Component.translatable("hunt.myhunterxh.going");
             g.drawString(this.font, going, gx, fy + 9, DIM, false);
             if (grade != null) letter(g, grade, gx + this.font.width(going) + 6, fy + 9);

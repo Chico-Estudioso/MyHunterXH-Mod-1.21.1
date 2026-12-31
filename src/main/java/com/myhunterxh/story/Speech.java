@@ -1,6 +1,7 @@
 package com.myhunterxh.story;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.entity.SceneEntity;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.SpeechPacket;
@@ -71,9 +72,10 @@ public final class Speech {
 
     private static boolean isNear(ServerPlayer p, Speaker who) {
         if (who.face().isEmpty()) return false;
-        ResourceLocation id = MyHunterXH.id(who.face());
+        String[] face = who.face().split("#", 2);
+        ResourceLocation id = MyHunterXH.id(face[0]);
         return !p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(NEAR),
-                e -> e.isAlive() && BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).equals(id)).isEmpty();
+                e -> e.isAlive() && BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).equals(id) && (face.length < 2 || e instanceof SceneEntity s && s.actor().equals(who.face()))).isEmpty();
     }
 
     /** Quien escucha ya ha leído la frase: que venga la siguiente. */

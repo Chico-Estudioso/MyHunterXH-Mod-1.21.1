@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Recién hecho** | **[Las ocho Calamidades](blockbench/CALAMIDADES.md) salen en su combate** (#347): Hellbell, Brion, Zobae, Pap y Ai, como en la serie; Tizne, Nana y Numa, nuestras. Antes, [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | En Blockbench, por orden del autor (2026-12-31): [los encargos](blockbench/ENCARGOS.md), y el primero es **Kolumflower**. En el resto del mod: acabar [las profesiones](DISENO-PROFESIONES.md), con la de Cazarrecompensas entera de muestra, y después [el combate](PROPUESTA-COMBATE-Y-MODULOS.md#orden-que-propongo), empezando por quitar los cortes de las animaciones |
-| **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · el combate contra Kolumflower, con su modelo y la K1 a la K3 · las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las que frenan algo son [Kolumflower y PilarDeath](DECISIONES.md#1-kolumflower-y-pilardeath) (K1–K5) y la trama de las profesiones (OF6). Las bestias que hablan, en espera: las lleva él · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar las bestias y decir si se pueden elegir al renacer** · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296 y T300–T433 |
+| **Recién hecho** | [El cartel en blanco](GUION-CARTEL-EN-BLANCO.md), la trama de Cazarrecompensas, entera (#350). Antes, [Kolumflower y PilarDeath](DISENO-GIGANTES.md) ya pelean, aún fuera de la historia (#350). Antes, [Las profesiones, y a quien se busca](DISENO-PROFESIONES.md): cinco grados cada una y los carteles de Cazarrecompensas (#350). Antes, **[Las ocho Calamidades](blockbench/CALAMIDADES.md) salen en su combate** (#347): Hellbell, Brion, Zobae, Pap y Ai, como en la serie; Tizne, Nana y Numa, nuestras. Antes, [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | [La trama del Cazador](PROPUESTA-TRAMAS.md#cazador-la-fase-que-quitaron-), con los expedientes · [el combate](PROPUESTA-COMBATE-Y-MODULOS.md#orden-que-propongo), empezando por quitar los cortes de las animaciones · en Blockbench, por orden del autor, [los encargos](blockbench/ENCARGOS.md), y el primero es **Kolumflower** |
+| **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · Kolumflower y PilarDeath en la historia, con las K1 a K5 · [las otras cuatro tramas](PROPUESTA-TRAMAS.md): Buscador, Forajido, Tesoros y Médico · las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las que frenan algo son [Kolumflower y PilarDeath](DECISIONES.md#1-kolumflower-y-pilardeath) (K1–K5) y [que gane quien mejor usa el Nen](DECISIONES.md#6-que-gane-quien-mejor-usa-el-nen) (ME6–ME10). Las bestias que hablan, en espera: las lleva él · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar las bestias y decir si se pueden elegir al renacer** · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296 y T300–T450 |
 
 ## Cómo se lee
 
@@ -511,7 +511,26 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | HV5 | Lote 5: agujas, hilos y lo que engaña (15) | 🔀 Aprobado por el autor y en `main` (#342) |
 | HV6 | Lote 6: los seis de nacimiento | 🔀 #343, en `main`. Aprobado por el autor el 2026-12-31. Sin jugar |
 
+### Bloque 38 — Las profesiones
 
+Pedido por el autor el 2026-12-31. Diseño: [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md).
+
+| Código | Qué | Estado |
+|---|---|---|
+| OF-1 | Cinco grados para las seis, cada una con lo suyo, y su pantalla | 🔨 |
+| OF-2 | Cazarrecompensas: carteles, rastro, sospechosos y esposas | 🔨 |
+| OF-3 | [La trama de Cazarrecompensas](GUION-CARTEL-EN-BLANCO.md), con los cinco capítulos y los dos finales | 🔨 |
+| OF-4 | Las otras cinco, con su mecánica y su trama | ⬜ [Confirmadas las cinco](PROPUESTA-TRAMAS.md) (2026-12-31). Después de la de Cazarrecompensas, la del Cazador |
+
+### Bloque 39 — Kolumflower y PilarDeath
+
+Pedido por el autor el 2026-12-31. Diseño: [`DISENO-GIGANTES.md`](DISENO-GIGANTES.md).
+
+| Código | Qué | Estado |
+|---|---|---|
+| GI-1 | Los dos modelos, en el juego | 🔨 |
+| GI-2 | Sus combates, con los ataques que ya tenían animados | 🔨 |
+| GI-3 | Su sitio en la historia | ⛔ Espera a las [K1 a K5](DECISIONES.md#1-kolumflower-y-pilardeath) |
 
 ### En paralelo
 
@@ -538,6 +557,8 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | AR3 | Qué equipo llevar al Examen: lo dicen la Solicitud y el Examinador, y la CI juega el Examen con cada equipo | 🔀 #346 |
 | AR4 | La arena del Examen, más suave: se aprueba con hierro, escudo y manzanas doradas. Decidido por el autor | 🔀 #346 |
 | E8 | La Solicitud del Examen, en 3D en la mano, como los otros objetos que abren una pantalla ([receta](blockbench/RECETA-OBJETOS.md)) | ⬜ En la sesión de Blockbench |
+| AR5 | «¿Qué me falta?» en la comparación de la Tarjeta, cerrado hasta que se pida: arma, armadura, puntos o nivel, lo que más ayude. Y los dos gigantes, para compararse con ellos | ⬜ Con la trama del Cazador |
+| MO-1 | Guía para ampliar el mod, plantillas y una orden que dice qué falta ([doc](AMPLIAR-EL-MOD.md)) | 🔨 #350. La ficha única por técnica, ⬜ |
 | CI1 | La CI prueba solo lo que hace falta: nada si son documentos, poco en borrador y sin repetir al mergear ([doc](CI.md)) | 🔀 #332, #349 |
 
 ---
@@ -978,6 +999,23 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T431 | Aguantar a Zobae | Calamidades | 🔀 | `/hxh expedicion blanco_sin_fin guarida`. ¿Se sabe qué postura toca solo con mirarla? **¿Sentada en medio, tapa las marcas?** |
 | T432 | Aguantar a Pap | Calamidades | 🔀 | `/hxh expedicion grieta guarida`. ¿Los bigotes caen con la marca? ¿Se ven venir los brazos? |
 | T433 | Aguantar a Ai | Calamidades | 🔀 | `/hxh expedicion selva_muda guarida`. ¿Se encuentran los huecos del gas igual que antes? ¿Se nota que están a tu alrededor? |
+| T434 | Los grados | #350 | 🔀 | Elige profesión en la Tarjeta y haz algo de lo suyo. ¿Se entiende qué la hace subir? |
+| T435 | Sin daño de más | #350 | 🔀 | Si eras Cazador o Forajido, ¿se nota que ya no pegas más? ¿Compensa lo que dan a cambio? |
+| T436 | Los carteles | #350 | 🔀 | Botón Carteles en el Tablón. ¿Dan ganas de coger uno? ¿Hacen gracia? |
+| T437 | El rastro | #350 | 🔀 | `/hxh buscado` lo pone todo cerca. ¿Se sabe qué hacer en cada parada sin mirar nada más? |
+| T438 | Los cuatro | #350 | 🔀 | Con las tres pistas, ¿se distingue bien a quien es? ¿Y con dos, tienta arriesgarse? |
+| T439 | Por la espalda | #350 | 🔀 | En Zetsu, con las esposas en la mano y por detrás. ¿Se siente bien? |
+| T440 | La huida | #350 | 🔀 | ¿Se le puede alcanzar corriendo? ¿Se hace larga? |
+| T441 | Entregar o dejar ir | #350 | 🔀 | Lee lo que cuenta. ¿Dudas alguna vez? |
+| T442 | Lo duros que son | #350 | 🔀 | `/hxh buscado 5` a tu nivel. ¿Cuesta lo que promete? |
+| T443 | Kolumflower | #350 | 🔀 | `/hxh gigante kolumflower` en un llano, sabiendo Ren. ¿Se entiende que hay que darle de beber? |
+| T444 | PilarDeath | #350 | 🔀 | `/hxh gigante pilardeath`. ¿Se reconoce cada postura antes de que la pida? |
+| T445 | Vesna | #350 | 🔀 | `/hxh trama 1`. ¿Se entiende qué te enseña? ¿Dan ganas de saber más de ella? |
+| T446 | El que nadie coge | #350 | 🔀 | `/hxh trama 2`: Teléfono, Carteles. ¿Llama la atención el que está en blanco? |
+| T447 | La mentira | #350 | 🔀 | `/hxh trama 3`, sin el Gyo. ¿Se puede sacar pensando en los tres casos? |
+| T448 | Seguir el sobre | #350 | 🔀 | `/hxh trama 4`. ¿Tensión o aburrimiento? ¿Se sabe siempre por qué te ha visto? |
+| T449 | La lista | #350 | 🔀 | `/hxh trama 5`. ¿Se ve a quién hay que pegar? ¿Ayuda Vesna sin hacerlo por ti? |
+| T450 | Los dos finales | #350 | 🔀 | ¿Dudas al elegir? ¿Compensan lo mismo? |
 
 ---
 
@@ -989,6 +1027,28 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - `.github/test_ci.py` verifica la selección con ejemplos de las siete filas de [la tabla](CI.md).
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — La guía para ampliar el mod, y lo que cazaron las fotos (#350)
+
+- **Planteado, sin construir:** [que gane quien mejor usa el Nen](PROPUESTA-MAESTRIA.md). Hoy, una persona de nivel 30 no le gana a una de 100 ni una vez de 800, y es por la Resistencia, no por el nivel. Son cuentas, no partidas.
+- **Visto al plantearlo, sin arreglar:** el Ko se puede cargar con el aura apagada, en Zetsu o en Ken, y pega entero. Va en el primer trozo de esa propuesta.
+- **Hecho, MO1 paso 1:** [`AMPLIAR-EL-MOD.md`](AMPLIAR-EL-MOD.md), seis plantillas y `que-falta.py`, que dice qué le falta a un Hatsu, un uso de Shu, un gesto, una carta o un sonido. No escribe nada.
+- **Lo que ha salido al pasarla:** ocho Hatsus no los enseña ningún instructor (**MO3**, en [`DECISIONES.md`](DECISIONES.md#5-sueltas)), tres golpes cuentan como aura al cazar, y 27 de los 33 usos de Shu no tienen prueba. Se arregla con la ficha única.
+- **Arreglado en los carteles, por la CI y las fotos:** si se tardaba en decidir, «Entregar» no hacía nada, porque al irse los otros tres volvía a salir todo. Dos carteles del mismo día podían ser la misma persona. Y el aviso de la lista de Elio tapaba el precio.
+
+### 2026-12-31 — El cartel en blanco (#350)
+
+- **Pedido por el autor:** las seis tramas, con la misma densidad con que estaban propuestas. Esta es la primera.
+- **Hecho:** los cinco capítulos de Cazarrecompensas, del [guion](GUION-CARTEL-EN-BLANCO.md) al juego: el primer cartel con Vesna al lado, la pelea del cruce, las tres mentiras, seguir a quien lleva el sobre, defender la lista y los dos finales.
+- **Lo que vale para las otras cinco:** `plot/Plots`, que dice cuándo llama cada cual y adónde se va; `plot/Scene`, un sitio con su gente; y quien sale, `plot/Cast`. La siguiente, la del Cazador, solo necesita su guion y sus escenas.
+- **Cambiado al escribirlo:** la primera frase de Bruna era también mentira, así que había dos falsas. Ahora solo hay una.
+- **Sin probar en juego:** T445 a T450.
+
+### 2026-12-31 — Los dos gigantes pelean, y las seis tramas (#350)
+
+- **Decidido por el autor:** las seis tramas de las profesiones, con lo que iba por defecto (TR1 a TR5). Y que Kolumflower y PilarDeath se programaran con los ataques que ya tenían animados.
+- **Hecho:** [los dos combates](DISENO-GIGANTES.md), que la CI juega enteros dos veces cada uno. Qué es un jefe lo dice ahora una sola cosa, `entity/Boss`. Los carteles de peligro 4 y 5 son más duros: el de 5 pagaba ×4 y salía «favorable».
+- **Decidido:** al acabar una trama se elige Pegaso, Hidra u otra recompensa que valga lo mismo (TR6). Espera a la colección de bestias (#341). Falta confirmar qué lleva la tercera (TR7).
 
 ### 2026-12-31 — Y las otras cuatro: Numa, Zobae, Pap y Ai (#347)
 
@@ -1062,6 +1122,15 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Decidido por el autor:** la flor carnívora va en Pórpora y es quien te hace renacer la primera vez. La segunda, PilarDeath. El Primero, más adelante. Se aprueba la propuesta de combate, y todo lo demás que esperaba respuesta, menos las bestias que hablan, que quedan en espera.
 - **Hecho:** [cinco encargos para Blockbench](blockbench/ENCARGOS.md), listos para pegar, y [cómo cambiaría el arco 4](GUION-HISTORIA.md#arco-4--el-palacio). Los dos modelos ya existían: la flor, entera; PilarDeath, al 70 %.
 - **No se ha tocado:** el juego sigue contando la versión del Primero hasta que el autor confirme la K1 a la K5.
+
+### 2026-12-31 — Las profesiones, y a quien se busca (#350)
+
+- **Pedido por el autor:** profundizar en las profesiones, que sea divertido, y empezar ya. Con las respuestas por defecto de OF1 a OF5.
+- **Hecho:** cinco grados para las seis, y una entera de muestra, la de Cazarrecompensas: carteles, un rastro con tres pistas, cuatro sospechosos, una huida y unas esposas.
+- **Lo que ya no está:** el Cazador y el Forajido pegaban más por cada punto, sin tope. Ahora ninguna profesión pega más fuerte, y una prueba lo mira.
+- **Encontrado de paso, y arreglado:** los puntos no subían por cumplir encargos, y la armadura del Cazador de Tesoros crecía sin fin.
+- **Sin construir:** la trama. Está [confirmada](DISENO-PROFESIONES.md#la-trama), y es lo siguiente de este bloque.
+- **Sin probar en juego:** T434 a T442.
 
 ### 2026-12-31 — Todas las misiones en un solo sitio (#346)
 

@@ -1,0 +1,276 @@
+# Ampliar el mod: un Hatsu, un uso de Shu, un gesto…
+
+Qué se toca para añadir algo a este mod, en qué orden y quién avisa si te dejas un sitio. Es para quien llega sin conocerlo. Las reglas de [`AGENTS.md`](../AGENTS.md) mandan sobre esto.
+
+| Quiero… | Copio | Punto |
+|---|---|---|
+| Un Hatsu | [`HatsuInstantaneo`](../art_templates/plantillas/HatsuInstantaneo.java), [`HatsuCargado`](../art_templates/plantillas/HatsuCargado.java), [`HatsuProyectil`](../art_templates/plantillas/HatsuProyectil.java) o [`HatsuMantenido`](../art_templates/plantillas/HatsuMantenido.java) | [1](#1-un-hatsu) |
+| Un uso de Shu | [`ShuUso.java`](../art_templates/plantillas/ShuUso.java) | [2](#2-un-uso-de-shu) |
+| Un gesto del jugador | [`Gesto.py`](../art_templates/plantillas/Gesto.py) | [3](#3-un-gesto) |
+| Una carta | Una línea y un método | [4](#4-una-carta) |
+| Un sonido | Una línea y una función | [5](#5-un-sonido) |
+
+## Cómo se trabaja
+
+1. **Mira si ya está hecho**, programado o modelado: [`LO-QUE-YA-HAY.md`](blockbench/LO-QUE-YA-HAY.md).
+2. **Copia la plantilla** y cambia lo que lleve `◆`. Sale de código que ya funciona: la cabecera dice de cuál.
+3. **Pregunta qué falta**, las veces que haga falta. No escribe nada y tarda menos de un segundo:
+
+```
+python3 art_templates/plantillas/que-falta.py hatsu <id>        también shu, gesto, carta y sonido
+python3 art_templates/plantillas/que-falta.py todo              todo el mod, y enseña solo lo que falta
+python3 art_templates/plantillas/que-falta.py nuevo hatsu <id> --tipo EMITTER --rango AVANZADO --como proyectil
+```
+
+La última enseña la plantilla con el nombre puesto y la línea de cada lista, para copiarlas. `--como` puede ser `instantaneo`, `cargado`, `proyectil` o `mantenido`.
+
+4. **Sube el PR en borrador.** Aquí no se puede compilar: lo hace la CI, que además pasa las pruebas ([`CI.md`](CI.md)).
+
+**Lo que diga `✔` está puesto, no probado.** Que funcione lo dice la CI, y que guste, el autor.
+
+**Los archivos de Java** cuelgan de `src/main/java/com/myhunterxh/`, y los de textos y dibujos, de `src/main/resources/assets/myhunterxh/`.
+
+---
+
+## 1. Un Hatsu
+
+### Antes de escribir
+
+Decide cinco cosas y enséñaselas al autor:
+
+| | |
+|---|---|
+| **Qué hace que ningún otro haga** | Los que hay, medidos, en [`HATSU_MECHANICS.md`](HATSU_MECHANICS.md) |
+| **Tipo y rango** | El tipo es el de quien lo enseña. El rango manda en cuánto cuesta, cuánto pega y lo espectacular que se ve |
+| **Quién lo enseña** | [Más abajo](#quién-lo-enseña). Ninguno se queda sin instructor |
+| **Cómo se lanza** | La tabla siguiente |
+| **Cómo se ve** | Una frase para la silueta y otra para el movimiento, como pide [`RECETA-HATSUS.md`](blockbench/RECETA-HATSUS.md) |
+
+### Cuál copiar
+
+| Si… | Copia | Por qué ese |
+|---|---|---|
+| Sale al pulsar | `nen_chain`, plantilla `HatsuInstantaneo` | Apunta, clava, daña y avisa, y nada más |
+| Se carga y se suelta | `jajanken_rock`, `HatsuCargado` | Daño, alcance y cráter crecen con la carga |
+| Vuela | `nen_punch_ranged`, `HatsuProyectil` | El proyectil de casa, sin añadidos |
+| Dura mientras aguantas la tecla | `lightning_palm`, `HatsuMantenido` | Un golpe cada medio segundo, con su aviso |
+| Va en dos toques | `dowsing_chain` | El estado vive en `hatsu/TwoStep`: `markPrimed` en el primero, `isSecondTap` en el segundo |
+| Se conjura y sale solo | `aura_burst` | `castMode()` devuelve `CAST_TIME` y el efecto va en `execute` |
+| Deja una zona | `flame_field` | `NenZone.spawn` ya cobra el daño como de esa técnica |
+| Hace daño más tarde | `smoky_jail` | Lo aplazado va con `MauEffects.add`, y el daño, dentro de `asHatsu` |
+| Cura | `medical_nen` | Busca a los tuyos con `Aim.friend` y se corta cuando no hay a quien curar |
+| Es de una raza | `race/birth/CableArm.java` | [Más abajo](#uno-de-nacimiento) |
+
+### Los sitios, en orden
+
+| # | Qué decides | Dónde | Quién avisa si falta |
+|---|---|---|---|
+| 1 | Qué hace, aura, recarga y aura de aprenderlo | `hatsu/techniques/<Rango>Hatsu.java`, dentro de `register()` | No existe |
+| 2 | Quién lo enseña | `hatsu/umbrella/HatsuUmbrellas.java`, `build()`, **y otra vez** `common/registry/ModEntities.java`, `registerMentor` | **Nadie** |
+| 3 | El gesto al lanzarlo | `hatsu/CastFocus.java`, su `put(…)` | `AttributeTests.everyTechniqueHasAPose` |
+| 4 | Con qué choca, si se carga o se conjura | `hatsu/clash/Clashing.java`: `REACH` o `NEVER` | `ClashTests.everyChargedOneIsDecided` |
+| 5 | De qué elemento es | `hatsu/element/Elements.java`: `TECHNIQUES` u `OWN` | **Nadie** |
+| 6 | Qué herida deja al cazar | `hunt/Wounds.java`, `TECHNIQUES` | **Nadie** |
+| 7 | Si no toca a nadie | `nen/in/InHandler.java`, `PLAIN` | `HatsuTests.everyTechniqueWorks`, tanto si sobra como si falta |
+| 8 | Cómo se comprueba | `gametest/HatsuTests.java`, `TRIALS` | La misma: «no tiene prueba» |
+| 9 | Nombre, qué hace, para qué sirve y cómo se usa | `lang/es_es.json` y `en_us.json`: `hatsu.myhunterxh.<id>`, `.desc`, `.use` y `.howto` | **Nadie** |
+| 10 | El icono, 32×32 | `textures/gui/hatsu/<id>.png`, con su función en `art_templates/hatsu_icons/generar.py` | `ServerSmokeTests.everyTechniqueHasIcon` |
+| 11 | Cómo se ve | `client/hatsu/<Nombre>Fx.java`, su línea en `client/hatsu/Looks.java` y otra en `READY`, de `hatsu/HatsuLook.java` | `ServerSmokeTests.hatsuLooksMatch`, **solo si está en una lista y no en la otra** |
+| 12 | La ficha y el ensayo de su dibujo | `art_templates/hatsus/hatsus.json` | `python3 art_templates/hatsus/ficha.py`, a mano |
+| 13 | Sus fotos | `client/dev/ClientCheck.java`, una línea `look(…)` | **Nadie** |
+| 14 | Los papeles | Su fila en `HATSU_MECHANICS.md`, `CHANGELOG.md` y [`SEGUIMIENTO.md`](SEGUIMIENTO.md) | **Nadie** |
+
+**Sale solo:** equiparlo, la barra, el árbol, su página del Libro, las mejoras de la rama, la voz al lanzarlo (va por el tipo) y que su instructor lo use si pelea contigo.
+
+### Escribirlo
+
+- **Apuntar** es de `hatsu/Aim`: `target`, `point`, `near`, `friend`. Nunca a mano: se colarían tus mascotas o alguien tras una pared.
+- **Clavar, empujar y cortar el Nen**, con `NenControl`. **Cegar, confundir y dominar**, con `MobMinds`: esos efectos de Minecraft no le hacen nada a un enemigo.
+- **El daño pasa siempre por `scaled` o `scaledCharged`.** Si es un puñetazo, además por `HunterAttributes.meleeMult(cap)`, para que cuente la Fuerza y no el arma.
+- **Si no se puede usar, `return fail(p, "motivo")`**: ni gasta ni recarga, y dice por qué. Un motivo nuevo pide su texto, `hatsu.myhunterxh.fail.<motivo>`.
+- **Lo que pase después de lanzarlo** va dentro de `asHatsu(id(), …)`. Si no, ese daño no lleva ni su elemento ni su herida.
+- **Los números.** `AGENTS.md` los pide en `NenConfig`, y así están los de nacimiento. Los otros 62 llevan el aura y la recarga en su línea y el daño en su código, y la plantilla sale de ellos. Lo que se vaya a retocar jugando, mejor en `NenConfig`.
+
+### Quién lo enseña
+
+Son **dos listas con lo mismo**: la del árbol (`HatsuUmbrellas.def`) y la del personaje (`registerMentor`), que es la que usa cuando pelea. Van las dos, o el instructor enseña algo que no sabe hacer. La primera de la lista es la raíz: viene al abrir la rama. Las demás piden saberse la anterior y usarla. Todo lo que se pide sale de `mentor/Learning`.
+
+**Hoy los 18 instructores tienen tres, y no cabe una cuarta.** `UmbrellaTreeScreen.spots` dibuja tres, y en `TrainingScreen` la cuarta empuja la última línea hasta pisar el borde del panel. Así que hay tres caminos, y elige el autor:
+
+| Camino | Qué cuesta |
+|---|---|
+| Cambiar una de las tres que ya enseña | Decidir qué pasa con quien ya sabía la otra |
+| Hacer sitio para cuatro | Rehacer esas dos pantallas y mirar sus fotos |
+| Un instructor nuevo | `mentor/Teacher`, `registerMentor` y su perfil de combate en `ModEntities`, su rama, `story/Speaker`, `phone/Bestiary`, su piel, dónde vive y sus textos. Los suyos los mira `MentorTests.teachersHaveTheirWords` |
+
+Puede enseñar una de un rango por encima del suyo: Illumi enseña la Aguja Hipnótica. Al revés no hay ninguno.
+
+### Lo que se decide y no avisa nadie
+
+| | Cómo se decide |
+|---|---|
+| **Elemento** | Si moja, quema, hiela, envenena, sopla, electrocuta o golpea, se apunta. **Y tiene que dejarlo de verdad.** `HatsuTests` lo comprueba con agua, fuego y hielo; los demás, a ojo. Si no hace daño, llama a `Elements.touch`. Si es el de quien lo lanza, va en `OWN`. Más en [`DISENO-ELEMENTOS.md`](DISENO-ELEMENTOS.md) |
+| **Herida** | `BLADE` corta, `POINT` pincha, `BLUNT` golpea y `FIRE` quema. Sin apuntar cuenta como `AURA`, y al cazar no estropea lo que debería. La Bola de Nen es de aura a propósito |
+| **Choque** | `REACH`, si va de frente contra alguien: algo menos de lo que alcanza a media carga. `NEVER`, si cura, mejora, invoca o deja una zona. Más en [`DISENO-CHOQUE.md`](DISENO-CHOQUE.md) |
+
+### El gesto
+
+Elige uno de `CastFocus` por dónde se junta la energía: el puño (`FIST`), una palma o las dos (`PALM`, `PALMS`), el dedo (`FINGER`), la mano en alto (`SKY`), el suelo (`GROUND`)… **Uno nuevo solo si ninguno vale**: es [otro trabajo](#3-un-gesto). Si se mantiene, el gesto necesita su `.channel`: eso no lo mira ninguna prueba, y `que-falta.py gesto` sí.
+
+### Cómo se ve
+
+Lo cuenta entero [`RECETA-HATSUS.md`](blockbench/RECETA-HATSUS.md), con sus plantillas. Aquí solo lo que toca al código:
+
+- **El golpe se avisa** con `HatsuLook.blow(p, id())…send()`, o con `drawnAs` si es un proyectil. Uno que se mantiene manda un `.pulse()` por golpe: a los 1,5 segundos sin ninguno, su dibujo se apaga.
+- **`HatsuLook.before(…)` es solo para quien tiene lo 3D apagado.** Mientras no tenga su línea en `Looks` y en `READY`, no se ve nada: ni dibujo, ni esas chispas.
+- **Se enseña al autor antes de meterlo.**
+
+### Su prueba
+
+`HatsuTests` lo lanza como lo lanzaría alguien de nivel 40. Hay dos enemigos: uno a cuatro bloques, justo delante, y otro a su lado.
+
+```java
+trial("mi_hatsu", s -> s.hits(14));                                      // daña al de delante
+trial("mi_hatsu", s -> s.hitsBoth(20) + s.foeHas("bound", "slowness:3"));  // a los dos, y le deja efectos
+trial("mi_hatsu", s -> s.p.setHealth(6), s -> s.check(s.healed >= 10, "cura " + s.healed));  // con algo que preparar antes
+TRIALS.put("mi_hatsu", new Trial(2, s -> {}, (s, t) -> {}, s -> s.hits(6)));  // dos toques
+```
+
+Además mira sola que gaste, que recargue, y que cargado haga por lo menos un 20 % más. Deja una línea `HATSU` en el registro, y otra con `+` si se carga: **de ahí salen las cifras de los documentos**.
+
+### Cuánto pega y cuánto recarga
+
+**La regla del autor: cuanto más fuerte, más recarga. Y uno nuevo no sustituye a los que ya hay**: hace algo distinto, no lo mismo con más daño.
+
+Daño de un toque, a un solo enemigo, medido en la CI:
+
+| Rango | La mayoría | Recarga | Lo que más pega |
+|---|---|---|---|
+| Principiante | de 55 a 115 | de 2 a 8 s | Palma del Rayo, 330, pero aguantando cinco segundos de cerca |
+| Avanzado | de 55 a 205 | de 5 a 12 s | Tormenta de Golpeos, 206, y es la que más recarga de las que pegan |
+| Maestro | de 135 a 225 | de 8 a 20 s | Bomba Rosa, 376, con 15 s |
+
+1. Busca en `HATSU_MECHANICS.md` los tres más parecidos, de su rango y de su manera de lanzarse.
+2. Si pega más que ellos, recarga más que ellos. Mira también el daño **por aura**: lo normal va de 3 a 6.
+3. Si además clava, corta el Nen o cura, eso se paga: menos daño o más recarga.
+4. Un apoyo no se puede llevar puesto siempre: recarga más de lo que dura.
+5. Con la línea `HATSU` de la CI delante, se corrige. **Antes de eso, las cifras son un cálculo**, y se dice.
+
+`StarTests.nothingLocksItself` pone un tope: que las pruebas de estrella no pidan más de 25 minutos solo de recarga.
+
+### Uno de nacimiento
+
+Es el que trae una raza. Pide lo mismo, con estos cambios:
+
+| | |
+|---|---|
+| **La técnica** | Su clase en `race/birth/`, que hereda de `BirthHatsu`, y su línea en `Births.register` |
+| **Los números** | En `NenConfig`, con los demás `birth…`. La recarga, en `rest()` |
+| **Quién lo enseña** | Nadie. No va en ninguna de las dos listas |
+| **Textos** | Uno más: `birth.myhunterxh.<id>.price`, lo que se paga. Aquí sí avisa `BirthTests.everyRaceIsBornWithOne` |
+
+### Verlo
+
+`/hxh hatsu learn <id>` lo aprende sin pedir nada. Las fotos de un borrador se piden solas con `gh workflow run build.yml --ref <rama> -f que=lanzados` (o `cuerpo`, `mente`, `hatsus`, según en qué lista de `ClientCheck` lo pongas). Si tarda más de cinco segundos y medio en acabar, va también en `LONG`: si no, la foto falla.
+
+---
+
+## 2. Un uso de Shu
+
+Lo que hace un arma o una herramienta mientras lleva el aura. Se elige uno por tipo, y hay 33.
+
+| # | Qué decides | Dónde | Quién avisa si falta |
+|---|---|---|---|
+| 1 | El nombre y para qué arma | `shu/ShuApp.java`, con los de su tipo | No existe |
+| 2 | Qué hace | La tabla siguiente | **Nadie**: se podría elegir y no haría nada |
+| 3 | Que cuente para el Emblema, a los 200 usos | `ShuMastery.record(player, ShuCategory.X)`, solo cuando ha servido | **Nadie** |
+| 4 | Nombre y qué hace | `shu.myhunterxh.app.<id>` y `.desc`, en los dos idiomas | **Nadie** |
+| 5 | Su prueba | `gametest/AdjustTests.java`. Copia `theWaveEnds` | **Nadie**: hoy 27 de los 33 no tienen ninguna |
+
+| Arma | Dónde va el efecto | Copia |
+|---|---|---|
+| Espada | Una rama en `shu/ShuSword.onHit` | `BLEED`. El Emblema ya lo cuenta `CombatNenEvents` |
+| Mazo | Una rama en `shu/ShuMace.apply` | `SEISMIC_WAVE`, por su freno |
+| Pico, hacha y pala, al romper bloques | Una rama en `events/ShuMining.onBreak` | `VEIN`. El Emblema ya lo cuenta ahí |
+| Pala y azada, con clic derecho | `events/ShuShovel`, `events/ShuFarming` | `AUTO_PATH`: pregunta, hace, suena, cuenta |
+| Arco, tridente y caña | `events/ShuRanged`, `ShuTrident`, `ShuFishing` | El que más se parezca |
+
+- **Con una herramienta se pregunta `ShuEffects.has`, no `active`:** desde el cuarto renacer caben dos usos, y `active` solo ve el primero.
+- **Lo que hiera a otros vuelve a entrar por el mismo sitio.** La onda del mazo se llamaba a sí misma sin fin. Pon un freno como `ringing`, en `ShuMace`.
+- **El Shu da maña, no fuerza.** No sube el daño del golpe. La única excepción, el Golpe Perforante, gasta el Shu entero.
+- **El Sello de Shu es para siempre.** Si tu uso gasta el Shu, haz como el Golpe Perforante: con el Sello, espera en vez de borrarlo.
+- **Un arma que hoy no está** es una entrada en `shu/ShuCategory` (qué objetos son, y si es herramienta), su texto `shu.myhunterxh.category.<clave>` y su icono en `client/screen/ShuSelectScreen.icon`. Sin el icono no compila.
+
+### Su animación
+
+Decidido: **un gesto por tipo de arma**, no uno por uso. **Todavía no está hecho.** Hoy todas comparten el de pasar la palma por el filo (`CastFocus.EDGE`, lo lanza `ShuTouch.coat` al recubrir), y el golpe es el de Minecraft.
+
+Los cinco gestos de golpe están pedidos en [`ENCARGOS.md`](blockbench/ENCARGOS.md), punto 3, con su nombre y su duración. Irán en un archivo nuevo, `player_animations/nen_shu.animation.json`. **Falta también el código que lo lea**: hasta entonces, un uso nuevo va sin gesto propio.
+
+---
+
+## 3. Un gesto
+
+La postura de quien juega al lanzar algo. Hay dos clases: **cargado**, que se aguanta y se suelta, y **rápido**, que solo se suelta y dice en qué tick cae el golpe. **Copia** `palm` para uno cargado y `guard` para uno rápido: usan todo lo que hay y nada raro.
+
+| # | Qué decides | Dónde | Quién avisa si falta |
+|---|---|---|---|
+| 1 | El nombre, y si es rápido, su tick | `hatsu/CastFocus.java`, **el último** | No existe. Que vaya el último, **nadie** |
+| 2 | Cómo se mueve el cuerpo | `art_templates/player_animations/generar.py`: `add` o `quick` | `AttributeTests.everyTechniqueHasAPose` |
+| 3 | Cómo se mueven los brazos en primera persona | El mismo archivo: `fadd` o `fquick` | La misma |
+| 4 | Quién lo usa | `put` o `mau`, en `CastFocus`; o `CastAnim.release` desde donde se lance | **Nadie** |
+| 5 | Si sigue la mirada | `client/pose/PlayerPoser.java`. Por defecto, sí | **Nadie** |
+| 6 | Dónde se junta la energía | `client/pose/CastEnergyLayer.java` y `FirstPersonCast.java`. Por defecto, en la mano principal | **Nadie** |
+| 7 | Dónde se hincha el aura | `client/aura/AuraBody.java`, `held`, y `FirstPersonAura.java`, `size`. Por defecto, igual | **Nadie** |
+
+- **El último de la lista, siempre.** Por la red viaja su número de orden: en medio, movería los de detrás.
+- **Los dos `.json` los escribe el script.** Lo que se retoque en ellos a mano se pierde la próxima vez. Para verlo sin tocar el mod: `python3 art_templates/player_animations/generar.py <carpeta>`.
+- **Si lo usa un Hatsu que se mantiene, necesita `.channel`.** No lo mira ninguna prueba.
+- **El de un solo Hatsu** se ensaya con su dibujo en `art_templates/hatsus/gestos.json`, y al aprobarse se apunta en `HATSUS`, dentro del script. Así se hicieron `rock` y `howl`.
+- **Fotos:** los cargados salen solos en `ClientCheck`. Los rápidos, donde llama a `quick(…)`.
+- Cómo retocarlo en Blockbench y qué no puede hacer el cuerpo: [`LEEME.md`](blockbench/LEEME.md).
+
+---
+
+## 4. Una carta
+
+Es lo que mejor vigilado está. **Copia `magnet`**, el Imán: hace una cosa, y si no hay nada que atraer no se gasta.
+
+| # | Qué decides | Dónde | Quién avisa si falta |
+|---|---|---|---|
+| 1 | Rareza y clase | `card/Cards.java`: `utility`, `beast` o `reg` si es de adorno | No existe |
+| 2 | Qué hace | Un método en `card/CardEffects.java`. Si no serviría de nada, `return cannot(p, "motivo")` | `CardTests.cardsAreComplete`, que tenga uno |
+| 3 | El objeto | `common/registry/ModItems.java`, `registerUtilityCard` | La misma |
+| 4 | El emblema | `textures/item/card_emblem_<id>.png` | La misma |
+| 5 | El modelo | `models/item/card_<id>.json`, con el marco de su clase: `card_frame_utility`, `_beast` o `_cosmetic` | La misma, que esté. **El marco, nadie** |
+| 6 | Nombre y descripción | `item.myhunterxh.card_<id>` y `card.desc.myhunterxh.<id>`, en los dos idiomas | La misma. **El nombre en inglés, nadie** |
+| 7 | Lo que dice al usarla | `card.effect.myhunterxh.<id>`, y `card.myhunterxh.cannot.<motivo>` si es nuevo | **Nadie** |
+| 8 | Si se vende, a cuánto | `shop/ShopCatalog.java`, `card(…)` | **Nadie**. Sin precio, sale solo al azar |
+
+Que haga lo que dice se prueba en `CardTests.cardsDoWhatTheySay`: añade ahí la tuya.
+
+---
+
+## 5. Un sonido
+
+**Copia `nen.ten.activate`.** Lo mira `SoundTests.everySoundIsComplete`, menos una cosa: que el `.ogg` salga del script.
+
+| # | Qué | Dónde |
+|---|---|---|
+| 1 | Su línea | `common/registry/ModSounds.java`, `register("nen.mi_sonido")` |
+| 2 | Cómo suena | Una función en `art_templates/sounds/generar.py` y su línea en `SOUNDS`. El script escribe el `.ogg` |
+| 3 | Su entrada | `sounds.json` |
+| 4 | Su subtítulo | `subtitles.myhunterxh.<id>`, en los dos idiomas |
+
+Se toca con `ModSounds.play`. **Hecho desde cero y en mono**: nada de audio de otros. Un Hatsu no suele necesitar uno: suena con los de Minecraft, que se dicen en `cues()` de su dibujo.
+
+---
+
+## Lo que `que-falta.py` no sabe
+
+- **Lee el código, no lo ejecuta.** Sabe si algo está apuntado, no si funciona.
+- **El elemento y la herida los adivina** por pistas: que use escarcha, que el gesto sea un puñetazo. Lo marca con `?`, y se mira a mano.
+- **No está en la CI.** Hay que acordarse de pasarlo.
+- **Si una lista cambia de sitio o de forma**, hay que enseñárselo. Se nota enseguida: les falta lo mismo a todos.
+
+**Lo siguiente**, ya aprobado, es la ficha única: gesto, choque, elemento, herida y quién lo enseña, juntos donde se registra cada Hatsu. Cuando esté, la mitad de estas tablas sobra. Está en [`PROPUESTA-COMBATE-Y-MODULOS.md`](PROPUESTA-COMBATE-Y-MODULOS.md), punto 3.

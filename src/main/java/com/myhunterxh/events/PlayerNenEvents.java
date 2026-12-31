@@ -97,7 +97,7 @@ public final class PlayerNenEvents {
         }
 
         // Rol de cazador: efectos pasivos por prestigio (Medico regenera, Buscador ve de noche).
-        tickRoleEffects(serverPlayer, cap);
+        com.myhunterxh.profession.Professions.tick(serverPlayer, cap);
 
         // Bonus pasivo de combate por ser usuario de Nen (escala con tier y fracción de aura).
         if (serverPlayer.tickCount % 10 == 0) {
@@ -188,24 +188,6 @@ public final class PlayerNenEvents {
         }
     }
 
-    /** Efectos pasivos del rol activo segun su prestigio. Servidor. */
-    private static void tickRoleEffects(ServerPlayer player, INenCapability cap) {
-        if (cap.getHunterRole() == com.myhunterxh.nen.HunterRole.NONE) return;
-
-        // Medico: regeneracion pasiva (1 punto de vida cada intervalo dependiente del prestigio).
-        int interval = com.myhunterxh.nen.system.RoleAttributes.medicRegenIntervalTicks(cap);
-        if (interval != Integer.MAX_VALUE && player.tickCount % interval == 0
-                && player.getHealth() < player.getMaxHealth()) {
-            player.heal(1.0F);
-        }
-
-        // Buscador: vision nocturna permanente mientras tenga prestigio (refresca el efecto).
-        if (com.myhunterxh.nen.system.RoleAttributes.isSeekerActive(cap)
-                && player.tickCount % 40 == 0) {
-            player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 220, 0, false, false));
-        }
-    }
-
     @SubscribeEvent
     public static void onLogin(final PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
@@ -215,7 +197,7 @@ public final class PlayerNenEvents {
             // Red de seguridad: un Transmutador sin afinidad (saves antiguos, comandos) despierta una.
             com.myhunterxh.nen.system.NenAssignment.ensureAffinity(cap, player.getRandom());
             // Re-aplica los modificadores de atributo del rol y del clan (no persisten entre sesiones).
-            com.myhunterxh.nen.system.RoleAttributes.apply(player, cap);
+            com.myhunterxh.profession.Professions.apply(player, cap);
             com.myhunterxh.nen.system.ClanAttributes.apply(player, cap.getHunterClan());
             com.myhunterxh.nen.system.OutlawBounty.apply(player, cap);
             com.myhunterxh.nen.system.TalismanAttributes.apply(player, cap);
@@ -245,7 +227,7 @@ public final class PlayerNenEvents {
             // copyOnDeath ya preserva los datos; recalculamos derivados y sincronizamos.
             INenCapability cap = NenCapabilityProvider.get(player);
             NenProgression.recalculate(cap);
-            com.myhunterxh.nen.system.RoleAttributes.apply(player, cap);
+            com.myhunterxh.profession.Professions.apply(player, cap);
             com.myhunterxh.nen.system.ClanAttributes.apply(player, cap.getHunterClan());
             com.myhunterxh.nen.system.OutlawBounty.apply(player, cap);
             com.myhunterxh.nen.system.TalismanAttributes.apply(player, cap);

@@ -39,6 +39,9 @@ public class HunterComputerScreen extends ContractScreen {
     }
 
     @Override
+    protected boolean hasPosters() { return true; }
+
+    @Override
     protected void send(String action) {
         PacketDistributor.sendToServer(new HunterComputerActionPacket(action));
     }

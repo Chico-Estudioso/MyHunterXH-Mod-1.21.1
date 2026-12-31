@@ -27,6 +27,7 @@ import com.myhunterxh.network.AttributeActionPacket;
 import com.myhunterxh.network.AppearancePacket;
 import com.myhunterxh.robe.Appearance;
 import com.myhunterxh.phone.Bestiary;
+import com.myhunterxh.profession.Professions;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -186,7 +187,7 @@ public class HunterCardScreen extends NenScreen {
                     ClientScreenOpener.openAchievements();
                     return true;
                 }
-                if (cap.getHunterRole() == HunterRole.NONE && in(mx, my, l + 124, t + 206, 112, 15)) {
+                if (Professions.canChoose(cap) && in(mx, my, l + 124, t + 206, 112, 15)) {
                     ClientScreenOpener.openRoleSelect();
                     return true;
                 }
@@ -536,7 +537,7 @@ public class HunterCardScreen extends NenScreen {
         HunterRole role = cap.getHunterRole();
         if (role != HunterRole.NONE) {
             y = pair(g, tr("role"), Component.translatable(role.getTranslationKey()).getString() + " "
-                    + role.getPrestigeIcon() + " " + cap.getActiveRolePrestige(), x, y, 0xFF000000 | role.getColor());
+                    + Professions.roman(Professions.grade(cap)) + " · " + Professions.progress(cap), x, y, 0xFF000000 | role.getColor());
         }
         y = pair(g, tr("rank"), cap.getHunterRank().getDisplayName(), x, y, TEXT);
         int toNext = NenProgression.xpToNextRank(cap);
@@ -575,7 +576,7 @@ public class HunterCardScreen extends NenScreen {
         if (cap.isDefeatedMeruem()) s(g, tr("meruem"), x, y, BAD);
 
         chip(g, tr("open_achievements"), l + 6, t + 206, 112, mouseX, mouseY);
-        if (role == HunterRole.NONE) chip(g, tr("choose_role"), l + 124, t + 206, 112, mouseX, mouseY);
+        if (Professions.canChoose(cap)) chip(g, tr(role == HunterRole.NONE ? "choose_role" : "change_role"), l + 124, t + 206, 112, mouseX, mouseY);
         if (StarTrials.next(cap) != null) chip(g, Component.translatable("trial.myhunterxh.open").getString(), l + 242, t + 206, 112, mouseX, mouseY);
     }
 

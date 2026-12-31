@@ -177,8 +177,6 @@ public final class CombatNenEvents {
                 // Progresion: a mayor nivel de Cazador, mas dano de Nen (encima de lo anterior).
                 if (attackerCap != null) {
                     amount *= NenProgression.nenDamageScale(attackerCap.getHunterLevel());
-                    // Rol Cazador: prestigio en estrellas anade dano de Nen adicional.
-                    amount *= com.myhunterxh.nen.system.RoleAttributes.nenDamageBonus(attackerCap);
                 }
             }
 
@@ -367,15 +365,7 @@ public final class CombatNenEvents {
         // Clan Hui Guo Rou (fortuna real): Jenny extra al matar.
         com.myhunterxh.nen.system.ClanPassives.onKillJenny(cap);
 
-        // Prestigio de rol por combate: el Forajido (Outlaw) gana calaveras al matar
-        // jugadores u hostiles; recalcula sus modificadores de atributo.
-        if (cap.getHunterRole() == com.myhunterxh.nen.HunterRole.OUTLAW
-                && (event.getEntity() instanceof Player
-                    || event.getEntity() instanceof Enemy)) {
-            cap.addRolePrestige(com.myhunterxh.nen.HunterRole.OUTLAW,
-                    com.myhunterxh.common.config.NenConfig.COMMON.rolePrestigePerKill.get());
-            com.myhunterxh.nen.system.RoleAttributes.apply(killer, cap);
-        }
+        com.myhunterxh.profession.Professions.beat(killer, cap, event.getEntity());
 
         // Forajido: la recompensa por su cabeza sube al matar (jugadores valen mas).
         int bountyGain = com.myhunterxh.nen.system.OutlawBounty.addForKill(cap, event.getEntity());

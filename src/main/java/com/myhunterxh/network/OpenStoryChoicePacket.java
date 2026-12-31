@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Servidor -> cliente: abre una pregunta de la historia, con quien habla en 3D. */
-public record OpenStoryChoicePacket(int ticket, String entity, String speaker, String text,
+public record OpenStoryChoicePacket(int ticket, String entity, Component speaker, Component text,
                                     List<Component> labels, List<Component> details) implements CustomPacketPayload {
 
     public static final Type<OpenStoryChoicePacket> TYPE = new Type<>(MyHunterXH.id("open_story_choice"));
@@ -22,13 +22,18 @@ public record OpenStoryChoicePacket(int ticket, String entity, String speaker, S
             (buf, p) -> {
                 buf.writeVarInt(p.ticket);
                 buf.writeUtf(p.entity);
-                buf.writeUtf(p.speaker);
-                buf.writeUtf(p.text);
+                ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buf, p.speaker);
+                ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buf, p.text);
                 write(buf, p.labels);
                 write(buf, p.details);
             },
-            buf -> new OpenStoryChoicePacket(buf.readVarInt(), buf.readUtf(), buf.readUtf(), buf.readUtf(),
+            buf -> new OpenStoryChoicePacket(buf.readVarInt(), buf.readUtf(), ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf), ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf),
                     read(buf), read(buf)));
+
+    /** Con los textos ya escritos. */
+    public OpenStoryChoicePacket(int ticket, String entity, String speaker, String text, List<Component> labels, List<Component> details) {
+        this(ticket, entity, Component.literal(speaker), Component.literal(text), labels, details);
+    }
 
     private static void write(RegistryFriendlyByteBuf buf, List<Component> list) {
         buf.writeVarInt(list.size());

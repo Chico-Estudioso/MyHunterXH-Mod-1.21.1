@@ -20,13 +20,13 @@ Hoy todo eso lo cuenta el Primero, así que **no se toca ningún texto del juego
 | **K4** | PilarDeath: ¿dónde está, y por qué vas a él? | Lo cuentas tú. Mientras, el segundo renacer sigue como hoy |
 | **K5** | Del tercer renacer en adelante, y las puertas del Continente, que hoy son del Primero, ¿qué hago? | Se quedan como están hasta que decidas dónde sale él |
 
-## 2. Las profesiones
+## 2. La tercera opción al acabar una trama
 
-La de muestra, Cazarrecompensas, está en marcha: **[`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md)**.
+Al completar una se elige **Pegaso, Hidra u otra recompensa que valga lo mismo**, para quien ya las tenga, haya hecho el vínculo exclusivo o no las quiera (2026-12-31). Todo, en **[`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md#el-premio-de-acabar-una-trama-)**.
 
 | | Pregunta | Por defecto |
 |---|---|---|
-| **OF6** | Las tramas: ¿te vale alguna idea de las que hay, o las cuentas tú? | Las cuentas tú |
+| **TR7** | ¿Qué lleva esa tercera? | 5 fichas de Gacha y un Vial de Aura Máxima. Con el vínculo hecho, además, 10 de afecto con tu pareja |
 
 ## 3. Las bestias que hablan ⏸️
 
@@ -52,12 +52,25 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 | Qué | Por qué importa |
 |---|---|
+| **MO3 · Ocho Hatsus que no enseña nadie** | Paso Relámpago, Lanza de Sangre, Nova de Escarcha, Tormenta de Golpeos, Campo de Llamas, Pozo de Gravedad, Cadena de Rayo y Lluvia de Estrellas solo salen como premio de La Vena. Cada instructor enseña tres y en sus pantallas no cabe una más. **Por defecto:** hago sitio para una cuarta y los reparto entre los de su tipo y rango |
 | **«No hay campana a la vista»** | Es lo que se lee al empezar su combate, y encima del altar hay una de treinta bloques. ¿Cambio el texto? Yo diría que sí |
 | **¿Se ve a las Calamidades antes de pelear?** | Hoy no: salen cuando se hunde la tarima. Podrían estar ahí dormidas al llegar. Yo las pondría dormidas |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
 | **Las nueve bestias** | Están en el juego y nadie las ha jugado. Al probarlas, decir si se pueden elegir ya al renacer. Hasta entonces, no |
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
+
+## 6. Que gane quien mejor usa el Nen
+
+Cubrirse gana a pegar, el Ko gana a cubrirse y pegar gana al Ko. Todo, con cuentas, en **[`PROPUESTA-MAESTRIA.md`](PROPUESTA-MAESTRIA.md)**: basta leer los puntos 2, 4 y 7. No se construye nada hasta que contestes.
+
+| | Pregunta | Por defecto |
+|---|---|---|
+| **ME6** | Entre personas, ¿ningún golpe quita más de media vida? | Sí |
+| **ME7** | Con el Ko cargado, ¿el cuerpo se queda sin defensa, como en la serie? | Sí, contra personas y contra los pocos rivales que cambian de postura |
+| **ME8** | ¿La parada sirve también contra enemigos corrientes? | Sí. Contra jefes, Examen, capítulos y expedientes, no |
+| **ME9** | ¿Qué rivales cambian de postura? | Los de su punto 3, y ningún jefe |
+| **ME10** | ¿Bien unas 7 u 8 horas de pelea para dominar una técnica? Es una estimación | Sí, y se ajusta al jugarlo |
 
 ## Cerradas hace poco
 
@@ -67,7 +80,7 @@ El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que queda
 - ✅ **R4, R9, R10 y R11:** las aldeas escondidas, una forma por persona, gente en el Continente y los asaltos solo a la casa que se registra. En [`PROPUESTA-RAZAS-Y-MUNDO.md`](PROPUESTA-RAZAS-Y-MUNDO.md).
 - ✅ **L3 a L6:** la gente recuerda auras y no caras, tu clan te reconoce por el estandarte, las siluetas de lo que viene, y Mauro, seco y con guasa. La **L2**, el cebo, se vuelve a preguntar en la K2, porque ha cambiado de dueño.
 - ✅ **N1:** el Hatsu de nacimiento se duerme durante el reto del tercer acto.
-- ✅ **OF1 a OF5**, y las otras cinco profesiones, de una en una, después de que el autor pruebe la primera.
+- ✅ **OF1 a OF7:** las seis profesiones, de una en una, y la trama de Cazarrecompensas como está en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md#la-trama).
 - ✅ **Otra túnica:** fabricar una segunda deja empezar otro dibujo.
 - ✅ **La Bola de Nen cargada:** entre personas pegará menos. Va con la ME5, que baja también la Resistencia solo entre personas.
 - ✅ **FL1 a FL4:** ya no hacen falta. La flor no va en Greed Island.

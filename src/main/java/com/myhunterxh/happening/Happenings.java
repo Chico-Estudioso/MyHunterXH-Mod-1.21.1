@@ -176,7 +176,7 @@ public final class Happenings {
     }
 
     /** Un sitio a la distancia de siempre, en tierra y lejos de donde alguien vive. No carga ningún trozo del mundo. */
-    private static @Nullable BlockPos spot(ServerLevel level, BlockPos from, RandomSource random) {
+    public static @Nullable BlockPos spot(ServerLevel level, BlockPos from, RandomSource random) {
         double min = NenConfig.COMMON.happenFrom.get(), max = Math.max(min, NenConfig.COMMON.happenTo.get());
         for (int i = 0; i < 24; i++) {
             double a = random.nextDouble() * Math.PI * 2, d = min + random.nextDouble() * (max - min);
@@ -190,9 +190,13 @@ public final class Happenings {
 
     /** ¿Es buen momento? En la superficie, en paz y sin nada a medias. */
     private static boolean isIdle(ServerPlayer p, INenCapability cap) {
-        return p.isAlive() && !p.isSpectator() && of(p) == null && !CustomHatsuCast.isInCombat(cap) && !StoryEncounters.isFighting(p)
-                && !BossArena.isInFight(p.getUUID()) && !ColiseumTravel.isInside(p)
+        return of(p) == null && isCalm(p, cap)
                 && p.serverLevel().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getBlockX(), p.getBlockZ()) - p.getY() < 10;
+    }
+
+    /** En paz: ni peleando ni en mitad de un combate de la historia. */
+    public static boolean isCalm(ServerPlayer p, INenCapability cap) {
+        return p.isAlive() && !p.isSpectator() && !CustomHatsuCast.isInCombat(cap) && !StoryEncounters.isFighting(p) && !BossArena.isInFight(p.getUUID()) && !ColiseumTravel.isInside(p);
     }
 
     static void tick(MinecraftServer server) {
@@ -255,7 +259,7 @@ public final class Happenings {
     // ── Lo que se gana y lo que se dice ───────────────────────────────────────
 
     /** Paga como un encargo de caza por {@code times}. */
-    static void pay(ServerPlayer p, double times, boolean xp) {
+    public static void pay(ServerPlayer p, double times, boolean xp) {
         INenCapability cap = NenCapabilityProvider.get(p);
         Missions.Pay pay = Missions.pay(cap, "caza", "");
         int before = cap.getReputationAssociation(), learnt = xp ? (int) Math.round(pay.xp() * times) : 0, jenny = (int) Math.round(pay.jenny() * times),

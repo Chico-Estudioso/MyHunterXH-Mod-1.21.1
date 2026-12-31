@@ -11,6 +11,10 @@ implementación definido en el mega-prompt del Sistema de Nen.
 | **0.7.0** | 1.21.1 | El mod pasa a la 1.21.1. Desde el apartado 0.88.0 |
 | **0.7.1** | 1.21.1 | El In y el Gyo. Desde el apartado 0.90.0 |
 
+## [Guía] — 2026-12-31 — Ampliar el mod (#350)
+
+- [`AMPLIAR-EL-MOD.md`](docs/AMPLIAR-EL-MOD.md): qué se toca para añadir un Hatsu, un uso de Shu, un gesto, una carta o un sonido, con plantillas para copiar y una orden que dice qué falta.
+
 ## [CI] — 2026-12-31 — Selección de pruebas (#349)
 
 - GitHub Actions comprueba la tabla de pruebas y ejecuta la batería completa para cambios mixtos, de red, de registros y de guardado.
@@ -44,6 +48,31 @@ Las ocho se ven ya mientras aguantas su Aliento. Las cinco que vienen de la seri
 
 - En la forma híbrida de la Hidra, los cuellos ya no dan una vuelta entera de golpe. Tampoco los brazos del Kraken al unirse contigo.
 - `giros.py` mira que ningún modelo tenga giros así.
+
+## [0.125.0] — 2026-12-31 — El cartel en blanco
+
+- **Cazarrecompensas tiene su propia historia,** en cinco capítulos, uno por grado. Al elegir la profesión suena el Teléfono: te espera Vesna Toll, que lleva veinte años encontrando gente.
+- **El primer cartel lo escoge ella,** y no te deja señalar a nadie hasta que sepas las tres cosas.
+- **Un cartel sin nombre, sin cara y sin delito,** que paga más que los otros tres juntos y que nadie quiere volver a coger.
+- **Pillar una mentira:** tres personas que volvieron con las manos vacías. Cada una te cuenta tres cosas y una es falsa. Se saca pensando, o mirando su aura con el Gyo.
+- **Seguir a alguien sin que te vea.** Ni muy cerca ni muy lejos, y quieto cuando se pare. En Zetsu te puedes arrimar más.
+- **Defender una lista** de quien quiere quemarla, con alguien peleando a tu lado.
+- **Dos finales, y ninguno es el bueno.** Cada uno te deja una cosa distinta para siempre.
+- **Tu trama sale en Misiones,** con lo que toca ahora y un botón para la brújula, y en la pantalla de profesiones se lee de qué va.
+
+## [0.124.0] — 2026-12-31 — Las profesiones, y a quien se busca
+
+- **Las seis profesiones tienen cinco grados.** Cada una sube solo con lo suyo: el Cazador estudiando presas, el Médico curando a su grupo, el Buscador llegando a sitios nuevos… Al elegir ya tienes el primero.
+- **La pantalla de profesiones es nueva:** qué hace subir a cada una, qué da y cuánto te falta.
+- **Ninguna pega más fuerte.** El Cazador y el Forajido cambian su daño de más por otras cosas: piezas de caza mejores, y velocidad y mejores tratos con las mafias.
+- **Una por vida.** Al renacer puedes cambiar, y los grados de la otra se quedan guardados.
+- **Carteles de «Se busca»,** en el Tablón de Misiones, en el Ordenador y en Misiones. Tres al día, para cualquiera con Nen; los más peligrosos, para Cazarrecompensas.
+- **Hay que encontrar a esa persona.** Alguien la vio, durmió en algún sitio y ahora está junto a un fuego, con otras tres que se le parecen. Con tres pistas (la ropa, lo que lleva en la mano y el color de su aura) se sabe quién es.
+- **Señala bien y la coges por sorpresa.** Si te equivocas, se levanta entre el humo y te espera. Y sin aura, por la espalda y con las esposas en la mano, no hace falta pelear.
+- **Se la coge viva.** Sale corriendo una vez, se queda sin fuerzas, y ahí le pones las **Esposas de Nen**. Si se te va la mano, pagan menos.
+- **Entregarla o dejarla ir.** Todas tienen algo que contar. Si la dejas marchar no cobras, pero te deberá una.
+- **Kolumflower y PilarDeath ya pelean.** Diez y veinte bloques de alto, clavados en su sitio, y con los ataques que ya tenían animados. Todavía no salen en la historia: se prueban con `/hxh gigante kolumflower` y `/hxh gigante pilardeath`.
+- **A Kolumflower se le gana dejándole beber de más:** cuando se abre, ponte en Ren. **A PilarDeath, copiándole la postura** con la que te mira.
 
 ## [0.123.0] — 2026-12-31 — Todas tus misiones, en un solo sitio
 
