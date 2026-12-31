@@ -185,6 +185,7 @@ Cuando el autor diga que sí a uno:
 3. **Si dos Hatsus llevan el mismo modelo**, cada uno lo dice en `hatsus.json` con `"modelo"` (los dos del chicle usan `bungee`).
 4. **Su línea en dos listas:** `Looks` dice quién lo dibuja y `hatsu/HatsuLook.READY`, que el servidor avise. Si no dicen lo mismo, la CI falla (`hatsuLooksMatch`).
 5. **La carga llega sola** con la postura. **El golpe se avisa** desde la técnica con `HatsuLook.blow(p, id)…send()`: [cómo](#lo-que-avisa-el-servidor). Las chispas de antes se meten en `HatsuLook.before(…)`: solo las ve quien tiene `visuals_3d` apagado.
+   **Un proyectil viejo no es solo dibujo**, aunque su daño sea cero: al tocar frena, quema o moja. No se quita: se lanza con `.drawnAmong(id())`, que no se ve. Al acabar, comparar las líneas `HATSU` de la CI con las de `main`, también «al lado».
 6. **Lo lanzado con In sigue escondido** (`nen/in/Unseen`): esos dos avisos ya lo miran. Uno nuevo tiene que mirarlo también.
 7. **Lo que rompa el suelo**, con `.crater(centro, radio, hondo, ticks)`, a la vez que se ve. El daño no espera.
 8. En su clase, lo que el juego le pregunta: [la tabla](#lo-que-dice-cada-uno).

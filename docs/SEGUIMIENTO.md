@@ -892,6 +892,9 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Decidido:** la Descarga Eléctrica y el Impulso rompen el suelo como antes, pero solo saltan unos terrones: son de Principiante.
 - **Cambiado:** Quiebra Montañas y la Tormenta de Golpeos se cargan con el puño.
 - **Arreglado:** con varios alcanzados, si moría el más cercano se les quitaba el dibujo a todos; y un golpe al aire dibujaba un agujero que no había.
+- **Mirado:** las fotos de la CI, con y sin mods. Se dibujan los once. Los picos y los terrones que se hundían en el suelo salían negros: arreglado, falta volver a mirarlo.
+- **Arreglado, y era un fallo de estos lotes:** la **Palma Relámpago** (desde el lote 1, en `main`) y la **Cadena de Rayo** (solo en este) habían dejado de frenar con Lentitud III a quien tocaba su rayo. Se había quitado el
+  rayo viejo creyendo que era solo dibujo. Vuelve a salir, sin verse, y `HatsuTests` lo mira. Comparadas las 62 técnicas con las de antes del lote 1: no se perdió nada más.
 - **Sin comprobar:** jugarlo, y verlo entre dos personas: T348–T356.
 
 ### 2026-12-31 — El lote 4, dibujado

@@ -195,6 +195,7 @@ public final class ExtraHatsu {
                 boolean alone = Aim.near(p.serverLevel(), t.position(), 5.0, p).size() < 2;
                 // En el orden en que salta: el dibujo va de uno a otro igual.
                 HatsuLook.blow(p, id()).out(com.myhunterxh.hatsu.NenChain.lightning(p.serverLevel(), p, t, type().getColor(), scaled(7.0F), 5, 5.0)).reach(18.0).send();
+                com.myhunterxh.entity.NenProjectile.visualBolt(p, type(), type().getColor(), t).drawnAmong(id()); // no se ve: es quien frena
                 // Si no hay más objetivos que encadenar, el rayo golpea al último una segunda vez.
                 if (alone && t.isAlive()) {
                     t.invulnerableTime = 0;

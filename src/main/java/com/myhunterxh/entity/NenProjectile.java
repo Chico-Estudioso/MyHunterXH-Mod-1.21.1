@@ -158,8 +158,9 @@ public class NenProjectile extends Projectile implements GeoEntity {
     }
 
     /**
-     * Lanza un <b>bolt visual</b> (rayo, modelo 3D, daño 0) hacia {@code target} (o recto si es null). Es
-     * un refuerzo visual de los rayos (lightning_palm / chain_lightning): el daño lo aplica el cono/cadena.
+     * Lanza un rayo que no hace daño hacia {@code target} (o recto si es null). El daño lo pone el cono o la cadena, pero
+     * <b>no es solo dibujo</b>: a quien toca lo frena y le deja su elemento ({@link com.myhunterxh.hatsu.NenImpact}), como cualquier proyectil. Si la
+     * técnica ya tiene su aspecto, se lanza igual, con {@link #drawnAmong}: así no se ve y sigue haciendo lo suyo.
      */
     public static NenProjectile visualBolt(ServerPlayer shooter, NenType type, int color, Entity target) {
         NenProjectile proj = new NenProjectile(ModEntities.NEN_PROJECTILE.get(), shooter.level());
