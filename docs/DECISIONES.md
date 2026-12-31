@@ -52,6 +52,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 | Qué | Por qué importa |
 |---|---|
+| **MO3 · Ocho Hatsus que no enseña nadie** | Paso Relámpago, Lanza de Sangre, Nova de Escarcha, Tormenta de Golpeos, Campo de Llamas, Pozo de Gravedad, Cadena de Rayo y Lluvia de Estrellas solo salen como premio de La Vena. Cada instructor enseña tres y en sus pantallas no cabe una más. **Por defecto:** hago sitio para una cuarta y los reparto entre los de su tipo y rango |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
 | **El Pegaso** | Verlo y decir si vale. Con él se fija el nivel de los demás modelos: hasta entonces no se empieza otro |
 | **Próximo ejecutable** | Espera a que lo digas |

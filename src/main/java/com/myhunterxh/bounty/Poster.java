@@ -5,6 +5,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -42,10 +43,15 @@ public record Poster(long seed, int danger) {
     /** Los de alguien para hoy: uno fácil, uno normal, uno difícil y, a quien se ha ganado el cuarto, uno de los peores. */
     public static List<Poster> today(UUID who, long day, int many) {
         List<Poster> out = new ArrayList<>();
+        Set<Integer> names = new HashSet<>(), crimes = new HashSet<>();
         for (int i = 0; i < many; i++) {
             RandomSource r = RandomSource.create(who.getMostSignificantBits() ^ who.getLeastSignificantBits() * 31 ^ day * 0x9E3779B97F4A7C15L ^ i * 0x5851F42D4C957F2DL);
             r.nextLong();
-            out.add(new Poster(r.nextLong(), switch (i) {
+            long seed = r.nextLong();
+            for (Case it = new Poster(seed, 1).open(); names.contains(it.name()) || crimes.contains(it.crime()); it = new Poster(seed, 1).open()) seed = r.nextLong(); // nadie sale dos veces el mismo día
+            names.add(new Poster(seed, 1).open().name());
+            crimes.add(new Poster(seed, 1).open().crime());
+            out.add(new Poster(seed, switch (i) {
                 case 0 -> 1 + r.nextInt(2);
                 case 1 -> 2 + r.nextInt(2);
                 case 2 -> 3 + r.nextInt(3);

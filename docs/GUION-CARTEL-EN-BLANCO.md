@@ -4,6 +4,10 @@ La trama de **Cazarrecompensas**, escena por escena. El argumento lo confirmó e
 
 **Ya se juega** 🔨. Para probarla: `/hxh trama <capítulo>`, que empieza ese capítulo con todo a unos pasos y sin mirar el grado.
 
+![El cruce viejo, el puesto de Bruna, su mentira, los paraguas de Teo, las estanterías y la elección](img/cartel-en-blanco.jpg)
+
+*Fotos del juego, sacadas por la CI.*
+
 ## Quién sale
 
 | | Quién es | Cómo se le reconoce |

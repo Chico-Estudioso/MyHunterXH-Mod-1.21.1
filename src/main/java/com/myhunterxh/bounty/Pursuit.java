@@ -385,12 +385,11 @@ public final class Pursuit {
     }
 
     private void scatter() {
-        for (WantedEntity who : people) {
-            if (who == wanted || who.isRemoved()) continue;
-            if (scatter % 20 == 0) who.alarm(Vec3.atCenterOf(at));
-            if (scatter == 0) vanish(who);
-        }
-        scatter--;
+        if (scatter % 20 == 0) for (WantedEntity who : people) if (who != wanted && !who.isRemoved()) who.alarm(Vec3.atCenterOf(at));
+        if (scatter-- > 0) return;
+        // Ya no cuentan: si no, al ponerle las esposas parecería que falta gente y volvería a salir todo.
+        people.stream().filter(who -> who != wanted).forEach(this::vanish);
+        people.removeIf(who -> who != wanted);
     }
 
     private void fight(ServerPlayer p) {

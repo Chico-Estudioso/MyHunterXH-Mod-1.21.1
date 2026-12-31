@@ -99,6 +99,7 @@ public final class BountyTests {
             UUID who = new UUID(n * 31L + 7, n * 17L);
             List<Poster> today = Poster.today(who, n, Poster.DAILY), more = Poster.today(who, n, Poster.DAILY + 1);
             check(helper, more.subList(0, Poster.DAILY).equals(today) && more.size() == Poster.DAILY + 1 && more.getLast().danger() >= 4, "El cuarto cartel cambia los otros tres, o no es de los difíciles: " + more);
+            check(helper, more.stream().map(x -> x.open().name()).distinct().count() == more.size() && more.stream().map(x -> x.open().crime()).distinct().count() == more.size(), "El mismo apodo, o el mismo delito, dos veces en un día: " + more);
             check(helper, today.equals(Poster.today(who, n, Poster.DAILY)) && !today.equals(Poster.today(who, n + 1, Poster.DAILY)), "Los carteles no cambian de un día a otro, o cambian solos");
             check(helper, today.size() == Poster.DAILY && today.get(0).danger() <= 2 && today.get(1).danger() >= 2 && today.get(1).danger() <= 3 && today.get(2).danger() >= 3 && today.get(2).danger() <= Poster.TOP, "Peligros: " + today);
         }
@@ -283,16 +284,21 @@ public final class BountyTests {
     @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = 1200)
     public static void quietHandAndMercy(GameTestHelper helper) {
         Hunt h = new Hunt(helper, 3);
+        int[] jenny = new int[1];
+        WantedEntity[] held = new WantedEntity[1];
         helper.startSequence().thenWaitUntil(() -> h.until("witness/wait")).thenExecute(() -> h.talk(h.now().people().getFirst(), 1)).thenWaitUntil(() -> h.until("fire/wait")).thenExecute(() -> {
             Stances.enter(h.p, h.cap(), NenTechnique.ZETSU);
             h.p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.NEN_CUFFS.get()));
             Vec3 back = h.wanted().position().subtract(Vec3.directionFromRotation(0, h.wanted().getYRot()).scale(1.5));
             h.p.setPos(back);
-            int jenny = h.cap().getJenny();
+            jenny[0] = h.cap().getJenny();
             Pursuits.talk(h.p, h.wanted());
             h.until("cuffed/cuffed");
+            held[0] = h.wanted();
+        }).thenExecuteAfter(200, () -> { // se lo piensa: los demás ya se han ido, y la pregunta sigue valiendo
+            check(helper, h.now().people().equals(List.of(held[0])) && !held[0].isRemoved(), "Al irse los demás vuelve a salir todo, y la respuesta se pierde");
             StoryChoices.answer(h.p, StoryChoices.openTicket(h.p), 1);
-            check(helper, !h.state().isOpen() && h.state().favours() == 1 && h.state().caught() == 0 && h.cap().getJenny() == jenny, "Dejarlo ir paga, o no se queda a deber nada");
+            check(helper, !h.state().isOpen() && h.state().favours() == 1 && h.state().caught() == 0 && h.cap().getJenny() == jenny[0], "Dejarlo ir paga, o no se queda a deber nada");
             Bounties.summon(h.p, 1);
             check(helper, h.state().knows(Clue.TRINKET) && h.state().clues() == 1 && h.state().favours() == 0, "Quien debía una no la devuelve");
             h.bye();

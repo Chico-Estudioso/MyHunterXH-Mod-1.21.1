@@ -78,7 +78,7 @@ Añadir un Hatsu toca hoy **diecisiete sitios**, y lo mismo se apunta en siete u
 
 | Paso | Qué es |
 |---|---|
-| **Guía con plantillas** | Un documento con las listas, un Hatsu, un Shu y un gesto de ejemplo para copiar, y una orden que diga qué le falta a uno |
+| **Guía con plantillas** | Un documento con las listas, un Hatsu, un Shu y un gesto de ejemplo para copiar, y una orden que diga qué le falta a uno. **Hecha:** [`AMPLIAR-EL-MOD.md`](AMPLIAR-EL-MOD.md) |
 | **Ficha única** | Todo lo de una técnica, junto en un solo sitio: su gesto, su elemento, con qué choca, qué herida deja y quién la enseña. Las listas salen solas de ahí |
 | **Añadidos en archivos aparte** | Que otra gente haga su propio `.jar`. Es grande y ata: cada cambio del mod podría romperles lo suyo |
 

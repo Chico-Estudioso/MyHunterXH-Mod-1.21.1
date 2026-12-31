@@ -121,8 +121,11 @@ public class WantedScreen extends NenScreen {
         NenUI.image(g, NOBODY, px, py, 48, 48, 0, 0, 32, 32, 32, 32, 0xFFFFFFFF);
         fit(g, poster.name(), x + w / 2, y + 81, w - 12, INK);
         danger(g, poster.danger(), x + w / 2 - 22, y + 91);
-        int ty = lines(g, poster.crime(), x + 8, y + 103, w - 16, 5, INK);
-        if (Bounties.knowsInnocent(cap, poster)) lines(g, Bounties.tr("innocent"), x + 8, ty + 1, w - 16, 2, 0xFF2E6B34);
+        lines(g, poster.crime(), x + 8, y + 103, w - 16, 5, INK);
+        if (Bounties.knowsInnocent(cap, poster)) { // un sello que cruza la foto: debajo del delito no cabe
+            g.fill(x + 5, py + 34, x + w - 5, py + 47, 0xFF2E6B34);
+            fit(g, Bounties.tr("innocent"), x + w / 2, py + 37, w - 16, 0xFFEFFFE8);
+        }
         Missions.Pay pay = Bounties.worth(cap, poster.danger());
         fit(g, Bounties.tr("reward", pay.jenny()), x + w / 2, y + h - 47, w - 12, RED);
         fit(g, Bounties.tr(cap.getHunterRole() == HunterRole.BOUNTY ? "reward.more" : "reward.xp", pay.xp(), Bounties.points(poster.danger())), x + w / 2, y + h - 36, w - 12, FADED);

@@ -556,6 +556,7 @@ Pedido por el autor el 2026-12-31. Diseño: [`DISENO-GIGANTES.md`](DISENO-GIGANT
 | AR3 | Qué equipo llevar al Examen: lo dicen la Solicitud y el Examinador, y la CI juega el Examen con cada equipo | 🔀 #346 |
 | AR4 | La arena del Examen, más suave: se aprueba con hierro, escudo y manzanas doradas. Decidido por el autor | 🔀 #346 |
 | E8 | La Solicitud del Examen, en 3D en la mano, como los otros objetos que abren una pantalla ([receta](blockbench/RECETA-OBJETOS.md)) | ⬜ En la sesión de Blockbench |
+| MO-1 | Guía para ampliar el mod, plantillas y una orden que dice qué falta ([doc](AMPLIAR-EL-MOD.md)) | 🔨 #350. La ficha única por técnica, ⬜ |
 | CI1 | La CI prueba solo lo que hace falta: nada si son documentos, poco en borrador y sin repetir al mergear ([doc](CI.md)) | 🔀 #332, #349 |
 
 ---
@@ -1015,6 +1016,12 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - `.github/test_ci.py` verifica la selección con ejemplos de las siete filas de [la tabla](CI.md).
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — La guía para ampliar el mod, y lo que cazaron las fotos (#350)
+
+- **Hecho, MO1 paso 1:** [`AMPLIAR-EL-MOD.md`](AMPLIAR-EL-MOD.md), seis plantillas y `que-falta.py`, que dice qué le falta a un Hatsu, un uso de Shu, un gesto, una carta o un sonido. No escribe nada.
+- **Lo que ha salido al pasarla:** ocho Hatsus no los enseña ningún instructor (**MO3**, en [`DECISIONES.md`](DECISIONES.md#5-sueltas)), tres golpes cuentan como aura al cazar, y 27 de los 33 usos de Shu no tienen prueba. Se arregla con la ficha única.
+- **Arreglado en los carteles, por la CI y las fotos:** si se tardaba en decidir, «Entregar» no hacía nada, porque al irse los otros tres volvía a salir todo. Dos carteles del mismo día podían ser la misma persona. Y el aviso de la lista de Elio tapaba el precio.
 
 ### 2026-12-31 — El cartel en blanco (#350)
 

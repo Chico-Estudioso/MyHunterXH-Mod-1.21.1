@@ -11,6 +11,10 @@ implementación definido en el mega-prompt del Sistema de Nen.
 | **0.7.0** | 1.21.1 | El mod pasa a la 1.21.1. Desde el apartado 0.88.0 |
 | **0.7.1** | 1.21.1 | El In y el Gyo. Desde el apartado 0.90.0 |
 
+## [Guía] — 2026-12-31 — Ampliar el mod (#350)
+
+- [`AMPLIAR-EL-MOD.md`](docs/AMPLIAR-EL-MOD.md): qué se toca para añadir un Hatsu, un uso de Shu, un gesto, una carta o un sonido, con plantillas para copiar y una orden que dice qué falta.
+
 ## [CI] — 2026-12-31 — Selección de pruebas (#349)
 
 - GitHub Actions comprueba la tabla de pruebas y ejecuta la batería completa para cambios mixtos, de red, de registros y de guardado.

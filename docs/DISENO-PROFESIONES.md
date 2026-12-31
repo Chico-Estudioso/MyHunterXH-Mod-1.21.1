@@ -4,6 +4,10 @@
 
 La trama de Cazarrecompensas, escena por escena: [**El cartel en blanco**](GUION-CARTEL-EN-BLANCO.md).
 
+![El cartel recién cogido, quien lo vio, las tres pistas, señalar, las esposas y qué hacer](img/profesiones.jpg)
+
+*Fotos del juego, sacadas por la CI.*
+
 ## Los grados
 
 Los puntos sin tope de antes pasan a ser **cinco grados**. Con el primero ya se nota la profesión: antes hacía falta un punto.

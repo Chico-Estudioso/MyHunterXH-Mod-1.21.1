@@ -306,6 +306,7 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 - `DISENO-LLAMADAS.md` — la historia contada en 3D y por Teléfono.
 - `DISENO-PROFESIONES.md` — los grados de las seis profesiones, los carteles de «Se busca» y la trama por confirmar.
 - `DISENO-LA-CALDERA.md` — la montaña con la fábrica dentro, sus tres versiones y la Prensa.
+- `AMPLIAR-EL-MOD.md` — cómo añadir un Hatsu, un uso de Shu, un gesto, una carta o un sonido, con plantillas.
 - `HATSU_MECHANICS.md` — qué hace, cuánto cuesta y cuánto daña cada Hatsu, medido. `HATSU_DESIGN.md` — cómo deberían verse.
 - `PENDIENTE-TESTEO-HATSUS.md` — lo que falta de su aspecto.
 - `TEXTURAS-PENDIENTES.md`, `ART_CHECKLIST.md` — arte pendiente.
