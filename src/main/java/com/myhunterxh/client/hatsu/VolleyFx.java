@@ -40,7 +40,7 @@ public final class VolleyFx extends HatsuFx {
     @Override public void draw(Stage s, Cast c) {
         if (c.since < 0 || c.t > ends(c)) return;
         double[] hand = c.hand(s, 1), aim = norm(c.aim), x = sides(aim)[0], y = sides(aim)[1];
-        double near = c.mine ? 0.34 : 1, size = 0.50 + 0.12 * c.charge;
+        double near = c.mine ? 0.34 : 1, size = 0.62 + 0.14 * c.charge;
         int many = many(c), tint = AuraPainter.mix(0xF0E8E4, c.rgb, 0.26F), shine = AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.45F);
         if (c.t < LEAVE) { // le dan vueltas al brazo, por delante de la mano
             for (int k = 0; k < many; k++) {

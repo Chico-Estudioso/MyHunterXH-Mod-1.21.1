@@ -289,6 +289,66 @@
       "dibujo": "BallFx", "modelos": ["nen_ball"], "centro": [0, 16, 0], "lejos": 3.4, "gesto": "palms", "carga": 1.2, "espera": 0.25, "distancia": 9, "alcance": 3, "golpe": 0.3, "rompe": 0.39, "crater": [0, 3], "empuje": [1.5, 1.2], "alza": [2, 2], "temblor": 0.7, "acaba": 1.5,
       "lado": [[-4.2, 2.2, 3.0], [0.2, 1.2, 0.8], [-10.5, 3.2, 3.4], [0, 1.4, 5.2], [46]], "tipo": 2,
       "momentos": [[-0.75, "Los cascos le caen encima"], [-0.1, "Se cierra, con su aro"], [0.2, "Hunde el suelo al pasar"], [0.34, "Se aplasta"], [0.5, "Y revienta"]], "ojo": -0.1
+    },
+    "nen_volley": {
+      "dibujo": "VolleyFx", "modelos": ["nen_volley"], "centro": [0, 16, -2], "lejos": 1.9, "gesto": "finger", "carga": 1.0, "espera": 0.3, "distancia": 9, "alcance": 2, "golpe": 0.42, "empuje": [0.6, 0.4], "temblor": 0.2, "acaba": 1.1,
+      "lado": [[-3.2, 2.1, 2.8], [0.1, 1.3, 0.7], [-10, 3.6, 3.0], [0, 1.5, 5.0], [44]], "tipo": 2,
+      "momentos": [[-0.5, "Salen del dedo de una en una"], [-0.05, "Cargada, seis"], [0.14, "Se abren en abanico"], [0.32, "Tuercen hacia él"], [0.5, "Se clavan una tras otra"]], "ojo": -0.1
+    },
+    "star_rain": {
+      "dibujo": "StarRainFx", "modelos": ["star_rain"], "centro": [0, 16, 0], "lejos": 3.4, "gesto": "sky", "distancia": 9, "alcance": 10, "golpe": 0.42, "empuje": [1.4, 0], "alza": [3.5, 0], "temblor": 0.9, "acaba": 2.45, "otros": [[-2.4, 8.0], [1.8, 10.6]],
+      "lado": [[-13.5, 4.2, 1.5], [0, 4.6, 6.2], [-13.5, 4.2, 1.5], [0, 4.2, 6.4], [62]], "tipo": 2,
+      "momentos": [[0.08, "Se dibuja una constelación"], [0.24, "Caen siete, ardiendo"], [0.44, "Cada una abre su agujero"], [0.72, "Y entre todas, una columna"], [1.4, "La figura se queda en el suelo"]], "ojo": 0.5
+    },
+    "blood_lance": {
+      "dibujo": "LanceFx", "modelos": ["blood_lance"], "centro": [0, 16, -2], "lejos": 4.4, "gesto": "throw", "carga": 1.0, "espera": 0.25, "distancia": 9, "alcance": 2, "golpe": 0.26, "empuje": [0.6, 0.4], "temblor": 0.3, "acaba": 1.75,
+      "lado": [[-4.4, 2.3, 3.0], [0.2, 1.5, 0.9], [-9.5, 2.8, 3.6], [0, 1.3, 4.8], [44]], "tipo": 2,
+      "momentos": [[-0.6, "Se estira de la punta al cabo"], [0.14, "Recta y sin ruido"], [0.3, "Lo atraviesa"], [0.75, "Bebe: las gotas te vuelven"], [1.15, "Y se consume"]], "ojo": -0.1
+    },
+    "rose_bomb": {
+      "dibujo": "RoseFx", "modelos": ["rose_bomb"], "centro": [0, 4, 0], "lejos": 3.6, "gesto": "throw", "carga": 1.4, "espera": 0.3, "distancia": 13, "alcance": 6, "golpe": 0.44, "rompe": 0.79, "crater": [5, 1], "hondo": 2, "empuje": [2.5, 0], "alza": [5, 1], "temblor": 1.6, "acaba": 4.3, "otros": [[-3.0, 11.0], [2.6, 15.4]],
+      "lado": [[-4.4, 2.3, 3.0], [0.2, 1.6, 0.7], [-19, 7.0, -1.5], [0, 4.4, 10.0], [56]], "tipo": 2,
+      "momentos": [[-0.1, "Se cierra pétalo a pétalo"], [0.3, "Cae en arco, dando vueltas"], [0.7, "Se abre: llega hasta donde hace daño"], [0.92, "Y revienta"], [1.9, "El humo hace otra rosa"]], "ojo": 0.72
+    },
+    "ripper_cyclotron": {
+      "dibujo": "DiscFx", "modelos": ["ripper_cyclotron"], "centro": [0, 16, 0], "lejos": 4.4, "gesto": "fist", "carga": 1.2, "espera": 0.3, "distancia": 9, "alcance": 2, "golpe": 0.31, "empuje": [1.4, 0.6], "alza": [3, 1], "temblor": 0.9, "acaba": 1.95,
+      "lado": [[-4.2, 2.6, 3.2], [0.2, 1.3, 0.7], [-13, 5.0, 3.6], [0, 1.4, 7.6], [52]], "tipo": 1,
+      "momentos": [[-0.55, "Los dientes encajan de uno en uno"], [0.22, "Abre una zanja al pasar"], [0.38, "Muerde y se frena"], [0.52, "Lo cruza"], [0.86, "Y sale cada diente por su lado"]], "ojo": -0.1
+    },
+    "double_orb": {
+      "dibujo": "OrbsFx", "modelos": ["double_orb"], "centro": [0, 16, 0], "lejos": 3.2, "gesto": "palms", "carga": 1.2, "espera": 0.3, "distancia": 10, "alcance": 2.5, "golpe": 0.34, "empuje": [1.8, 0.6], "alza": [3.5, 1.5], "temblor": 1.0, "acaba": 1.95, "otros": [[-1.9, 10.6]],
+      "lado": [[-3.8, 2.3, 3.4], [0, 1.3, 0.7], [-13, 4.4, 3.2], [0, 2.0, 6.4], [52]], "tipo": 1,
+      "momentos": [[-0.2, "Uno en cada mano, y un arco"], [0.2, "Se dan vueltas al volar"], [0.4, "Se tocan, y la luz se va"], [0.54, "Revientan en cruz"], [0.8, "Dos anillos que se rompen"]], "ojo": -0.1
+    },
+    "nen_wave": {
+      "dibujo": "WaveFx", "gesto": "palms", "mantiene": true, "dura": 2.0, "pulso": 0.5, "distancia": 5, "alcance": 8, "empuje": [1.6, 0.3], "temblor": 0.15, "acaba": 2.45,
+      "lado": [[-8.5, 2.8, 1.0], [0, 1.4, 3.8], [-8.5, 2.8, 1.0], [0, 1.4, 3.8], [48]], "tipo": 2,
+      "momentos": [[0.08, "Empujan las dos palmas"], [0.35, "Se abre en embudo"], [0.62, "Cada empujón, un aro más gordo"], [1.3, "Nadie se acerca"], [2.2, "Los últimos se van solos"]], "ojo": 0.7
+    },
+    "medical_nen": {
+      "dibujo": "MedicalFx", "gesto": "clasp", "mantiene": true, "dura": 3.0, "pulso": 0.25, "distancia": 4.2, "alcance": 8, "cura": true, "temblor": 0, "acaba": 3.6,
+      "lado": [[-5.2, 2.3, 2.0], [0, 1.0, 2.2], [-5.2, 2.3, 2.0], [0, 1.0, 2.2], [42]], "tipo": 2,
+      "momentos": [[0.16, "Una cinta doble, sin prisa"], [0.5, "Le da una vuelta"], [1.2, "Un latido la recorre"], [2.2, "Se reparte como agua"], [3.25, "Y se posa"]], "ojo": 1.2
+    },
+    "flame_field": {
+      "dibujo": "FlameFx", "gesto": "ground", "carga": 1.0, "espera": 0.2, "dura": 5.0, "pulso": 1.0, "distancia": 8.5, "alcance": 5, "golpe": 0.44, "temblor": 0.4, "acaba": 5.9, "otros": [[-1.8, 10.2]],
+      "lado": [[-3.8, 2.3, 3.4], [0, 1.0, 0.8], [-13, 6.4, -0.5], [0, 1.2, 7.0], [52]], "tipo": 2,
+      "momentos": [[-0.1, "Las dos manos arden"], [0.14, "Una mecha por el suelo"], [0.34, "Se cierra por los dos lados"], [0.62, "Y prende todo"], [2.06, "Un fogonazo cada segundo"]], "ojo": 0.9
+    },
+    "devils_gallery": {
+      "dibujo": "GalleryFx", "modelos": ["devils_gallery"], "centro": [0, 16, 0], "lejos": 2.4, "gesto": "finger", "mantiene": true, "dura": 2.6, "pulso": 0.9, "distancia": 6, "alcance": 5, "temblor": 0.1, "acaba": 3.25,
+      "lado": [[-4.2, 2.4, 4.6], [0, 1.1, 0.6], [-4.2, 2.4, 4.6], [0, 1.1, 0.6], [42]], "tipo": 2,
+      "momentos": [[0.16, "Salen de una en una"], [0.6, "Siete, en semicírculo"], [0.98, "Una para la flecha"], [1.1, "Se da la vuelta y la devuelve"], [2.8, "Se cierran como un abanico"]], "ojo": 1.0
+    },
+    "nen_absorption": {
+      "dibujo": "AbsorbFx", "gesto": "clasp", "dura": 1.5, "distancia": 7, "alcance": 2, "golpe": 0.13, "temblor": 0.5, "acaba": 2.7,
+      "lado": [[-7.4, 3.0, 1.4], [0, 1.3, 3.2], [-7.4, 3.0, 1.4], [0, 1.5, 3.0], [46]], "tipo": 2,
+      "momentos": [[0.09, "Cinco garfios de luz"], [0.5, "Se le despega el aura"], [1.3, "El remolino crece en la palma"], [1.58, "El cable se parte"], [1.76, "Y te revienta encima"]], "ojo": 1.0
+    },
+    "aura_radiation": {
+      "dibujo": "SunFx", "gesto": "body", "carga": 1.6, "espera": 0.3, "distancia": 5.4, "alcance": 9, "golpe": 0.14, "rompe": 0.1, "crater": [7, 0], "hondo": 2, "propio": true, "empuje": [1.2, 0], "alza": [2.0, 0], "temblor": 1.3, "acaba": 3.5, "otros": [[-5.2, -2.0], [5.0, -3.4]],
+      "lado": [[-7.2, 3.0, 5.4], [0, 2.0, 0.2], [-18, 8.6, 6.0], [0, 2.4, 0.4], [56]], "tipo": 2,
+      "momentos": [[-0.1, "Un sol encima de la cabeza"], [0.16, "Se le cae encima"], [0.34, "Late una vez, y lo llena todo"], [1.15, "Se pone"], [2.2, "Lo que toca se queda manchado"]], "ojo": -0.1
     }
   }
 }

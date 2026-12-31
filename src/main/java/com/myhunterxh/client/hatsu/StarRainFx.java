@@ -13,7 +13,7 @@ public final class StarRainFx extends HatsuFx {
 
     static final String MODEL = "star_rain";
     /** Lo que tardan en salir y cuándo acaba todo, desde que llegan. */
-    static final double OPEN = 0.03, GONE = 2.1, SIZE = 0.74;
+    static final double OPEN = 0.03, GONE = 2.1, SIZE = 0.90;
 
     /** Desde dónde caen, en bloques: viene en el alcance, porque un techo las baja. */
     private static double high(Cast c) { return c.reach; }
@@ -48,7 +48,9 @@ public final class StarRainFx extends HatsuFx {
         // El hilo que sube de la mano al cielo.
         double shoot = 1 - span(c.t, 0.10, 0.40);
         if (shoot > 0) {
-            thread(s, c, new double[][] {hand, bend(hand, add(hand, new double[] {0, 5, 0}, 1), add(sky, new double[] {0, -2, 0}, 1), sky, 0.35), bend(hand, add(hand, new double[] {0, 5, 0}, 1), add(sky, new double[] {0, -2, 0}, 1), sky, 0.7), sky}, (c.mine ? 0.02 : 0.05) * shoot, shoot);
+            double[][] path = new double[14][];
+            for (int k = 0; k < path.length; k++) path[k] = bend(hand, add(hand, new double[] {0, 6, 0}, 1), add(sky, new double[] {0, -1, 0}, 1), sky, k / (path.length - 1.0));
+            thread(s, c, path, (c.mine ? 0.02 : 0.05) * shoot, shoot);
             flash(s, c, hand, c.mine ? 0.3 : 0.9, 0.2, 2, c.t);
         }
         // La constelación de arriba: se dibuja, gira despacio y se queda hasta que han caído todas.
@@ -106,7 +108,7 @@ public final class StarRainFx extends HatsuFx {
             double[] m = mul(facing(at, sub(new double[] {s.eye()[0], at[1], s.eye()[2]}, at), 0), mul(turn(0.35 * Math.sin(k + c.t * 9), 0, c.t * 13 + k), scale(PX * big * (0.5 + 0.5 * span(u, 0, 0.2)))));
             s.bones(MODEL).forEach((bone, p) -> s.bone(MODEL, bone, mul(m, mul(seat(p, 16, 1), bone.equals("core") ? scale(1) : turn(0, 0, -number(bone) * 1.25664))), tint, shine, 0.65));
             double tail = Math.min(high(c) * down, 4.6);
-            if (tail > 0.3) { trail(s, c, add(at, new double[] {0, tail, 0}, 1), at, 0.80 * big / SIZE, 1); corona(s, c, at, 0.62 * big / SIZE, 0.7F); }
+            if (tail > 0.3) { trail(s, c, add(at, new double[] {0, tail, 0}, 1), at, 0.80 * big / SIZE, 1); corona(s, c, at, 0.70 * big / SIZE, 0.6F); }
             return;
         }
         if (after > 1.3) return;
