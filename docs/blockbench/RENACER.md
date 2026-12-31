@@ -11,6 +11,8 @@ Los dos cuerpos están hechos y guardados en el mod, **sin enganchar**: falta su
 
 **Los números de esta página ya van al doble**, que es como se verán. Un segundo son 20 tics. En `tipos.json` los dos son `jefe_criatura`, el tipo de los jefes con cuerpo propio (`jefe` es solo para personas).
 
+**Su combate se está haciendo en el #350** (`giant/`), con los modelos de antes. Comprobado el 2026-12-31: estos duran lo mismo que pide `GiantKind` en todos los gestos que usa, y pegan en el mismo tic. Al juntar las dos ramas **se quedan estos archivos** (`geo`, `animations` y `textures`) y no hay que tocar ningún número. Lo que ese combate no usa todavía: `sleep`, `wake`, `shrug`, `catch`, `swallow` y `stagger`.
+
 ## Kolumflower
 
 ![Kolumflower desde los cuatro lados, en silueta y en sus doce animaciones. Dibujo de Blockbench, no del juego](../img/modelo-kolumflower.png)
