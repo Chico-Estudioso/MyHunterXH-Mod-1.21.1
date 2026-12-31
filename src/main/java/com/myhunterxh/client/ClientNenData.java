@@ -153,20 +153,54 @@ public final class ClientNenData {
     // --- GPS del Teléfono de Cazador (Fase 10.4): objetivo activo de la brújula del HUD ---
     @Nullable
     private static net.minecraft.core.BlockPos gpsTarget;
+    @Nullable
+    private static net.minecraft.resources.ResourceLocation gpsWorld;
     private static String gpsLabel = "";
 
-    public static void setGpsTarget(net.minecraft.core.BlockPos pos, String label) {
+    public static void setGpsTarget(net.minecraft.core.BlockPos pos, @Nullable net.minecraft.resources.ResourceLocation world, String label) {
         gpsTarget = pos;
+        gpsWorld = world;
         gpsLabel = label == null ? "" : label;
     }
 
-    public static void clearGpsTarget() {
-        gpsTarget = null;
-        gpsLabel = "";
+    /** El mismo rumbo, que se ha movido un poco. */
+    public static void moveGpsTarget(net.minecraft.core.BlockPos pos, String label) { setGpsTarget(pos, gpsWorld, label); }
+
+    public static void clearGpsTarget() { setGpsTarget(null, null, ""); }
+
+    /** Hacia dónde hay que ir, o null: sin rumbo, o con él en otro mundo, donde esas coordenadas no dicen nada. */
+    @Nullable
+    public static net.minecraft.core.BlockPos gpsTarget() {
+        Minecraft mc = Minecraft.getInstance();
+        return mc.level != null && mc.level.dimension().location().equals(gpsWorld) ? gpsTarget : null;
     }
 
-    @Nullable
-    public static net.minecraft.core.BlockPos gpsTarget() { return gpsTarget; }
+    /** ¿El rumbo es hacia ahí? Se esté en el mundo que se esté. */
+    public static boolean isHeadedTo(@Nullable net.minecraft.core.BlockPos pos) { return gpsTarget != null && gpsTarget.equals(pos); }
 
     public static String gpsLabel() { return gpsLabel; }
+
+    // --- Misiones ---
+    @Nullable
+    private static com.myhunterxh.story.StoryGuide.Step story;
+
+    private static net.minecraft.network.chat.Component clanAdvice = net.minecraft.network.chat.CommonComponents.EMPTY;
+    private static boolean caldera;
+
+    /** Lo que cuenta el servidor para la lista de misiones. Null lo quita. */
+    public static void setStory(@Nullable com.myhunterxh.network.StoryStepPacket news) {
+        story = news == null ? null : com.myhunterxh.story.StoryGuide.decode(news.step());
+        clanAdvice = news == null ? net.minecraft.network.chat.CommonComponents.EMPTY : news.clan();
+        caldera = news != null && news.caldera();
+    }
+
+    /** Lo que aconseja hacer la Sede de tu clan, o nada. */
+    public static net.minecraft.network.chat.Component clanAdvice() { return clanAdvice; }
+
+    /** ¿Te han hablado ya de La Caldera? */
+    public static boolean knowsCaldera() { return caldera; }
+
+    /** Lo que toca, o null si todavía no se sabe. En las primeras misiones no hace falta: las dice {@link com.myhunterxh.story.FirstStep}. */
+    @Nullable
+    public static com.myhunterxh.story.StoryGuide.Step story() { return story; }
 }

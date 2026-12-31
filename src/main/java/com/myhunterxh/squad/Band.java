@@ -311,11 +311,15 @@ public abstract class Band {
     }
 
     /** Sin nadie que los mande, quien va por debajo de media vida suelta las armas. */
-    private void yields() {
-        if (isLed() || soldiers.stream().noneMatch(Soldier::leads)) return;
+    void yields() {
+        if (!isLed() && soldiers.stream().anyMatch(Soldier::leads)) surrender(NenConfig.COMMON.squadYield.get());
+    }
+
+    /** Suelta las armas y se va quien esté por debajo de esa parte de su vida. */
+    final void surrender(double health) {
         boolean any = false;
         for (Soldier s : soldiers) {
-            if (!s.stands() || s.npc.getHealth() > s.npc.getMaxHealth() * NenConfig.COMMON.squadYield.get()) continue;
+            if (!s.stands() || s.npc.getHealth() > s.npc.getMaxHealth() * health) continue;
             WorldNpcEntity e = s.npc;
             s.down = any = true;
             lost(s);

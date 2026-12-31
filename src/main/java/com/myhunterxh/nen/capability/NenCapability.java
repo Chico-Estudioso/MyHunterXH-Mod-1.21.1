@@ -123,6 +123,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     private final com.myhunterxh.happening.Talk talk = new com.myhunterxh.happening.Talk();
     private final com.myhunterxh.story.SpeechLog speech = new com.myhunterxh.story.SpeechLog();
     private int quickOff;
+    private String followed = "";
     /** Lo que le falta al ritmo lento para dar otro punto de experiencia. No se guarda. */
     private double xpRest;
     private final Map<String, Integer> trainingBest = new HashMap<>();
@@ -238,7 +239,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     @Override public void setExamCompleted(boolean completed) { this.examCompleted = completed; }
 
     @Override public int getExamPhase() { return examPhase; }
-    @Override public void setExamPhase(int phase) { this.examPhase = Mth.clamp(phase, 0, 3); }
+    @Override public void setExamPhase(int phase) { this.examPhase = Mth.clamp(phase, 0, com.myhunterxh.exam.ExamPhase.FINAL.getIndex()); }
 
     @Override public int getCollapseLockout() { return collapseLockout; }
     @Override public void setCollapseLockout(int ticks) { this.collapseLockout = Math.max(0, ticks); }
@@ -489,6 +490,8 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     @Override public com.myhunterxh.story.SpeechLog speech() { return speech; }
     @Override public int getQuickOff() { return quickOff; }
     @Override public void setQuickOff(int bits) { quickOff = bits; }
+    @Override public String getFollowed() { return followed; }
+    @Override public void setFollowed(String mission) { followed = mission; }
     @Override public com.myhunterxh.nameless.NamelessState nameless() { return nameless; }
     @Override public com.myhunterxh.fusion.FusionState fusion() { return fusion; }
 
@@ -642,6 +645,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         this.talk.copyFrom(other.talk());
         this.speech.copyFrom(other.speech());
         this.quickOff = other.getQuickOff();
+        this.followed = other.getFollowed();
         for (IslandZone zone : IslandZone.sectors()) {
             this.trainingBest.put(zone.id, other.getTrainingBest(zone.id));
             this.trainingDay.put(zone.id, other.getTrainingDay(zone.id));
@@ -824,6 +828,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         tag.put("talk", talk.save());
         tag.put("speech", speech.save());
         tag.putInt("quickOff", quickOff);
+        tag.putString("followed", followed);
         CompoundTag training = new CompoundTag();
         for (IslandZone zone : IslandZone.sectors()) {
             if (getTrainingBest(zone.id) > 0) training.putInt(zone.id, getTrainingBest(zone.id));
@@ -1024,6 +1029,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         talk.load(tag.getCompound("talk"));
         speech.load(tag.getCompound("speech"));
         quickOff = tag.getInt("quickOff");
+        followed = tag.getString("followed");
         CompoundTag training = tag.getCompound("islandTraining");
         trainingBest.clear();
         trainingDay.clear();

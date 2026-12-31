@@ -6,9 +6,11 @@ import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.mentor.Teacher;
+import com.myhunterxh.mission.MissionLog;
+import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.HeavensArena;
-import com.myhunterxh.network.GpsTargetPacket;
 import com.myhunterxh.party.Parties;
+import com.myhunterxh.story.IntroSequence;
 import com.myhunterxh.story.underworld.UnderworldStory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -19,7 +21,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.tags.StructureTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.levelgen.structure.Structure;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -32,6 +33,7 @@ public final class PhoneLogic {
 
     private static final Map<String, TagKey<Structure>> PLACES = Map.of(
             "village", StructureTags.VILLAGE,
+            "examiner", IntroSequence.EXAM_POST_TAG,
             "post", TagKey.create(Registries.STRUCTURE, MyHunterXH.id("hunter_post")),
             "mafia", TagKey.create(Registries.STRUCTURE, MyHunterXH.id("mafia")),
             "special", TagKey.create(Registries.STRUCTURE, MyHunterXH.id("special")),
@@ -58,6 +60,7 @@ public final class PhoneLogic {
                 if (t != null) Visits.call(sp, t);
             }
             case "gps" -> locate(sp, parts[1]);
+            case "follow" -> follow(sp, parts[1]);
             case "party" -> Parties.handle(sp, parts[1]);
             case "coliseum" -> {
                 if (parts[1].equals("fight")) HeavensArena.requestBout(sp);
@@ -67,15 +70,28 @@ public final class PhoneLogic {
         }
     }
 
+    /** Qué misión se lleva en pantalla. Con cualquier otra cosa, la de la historia. */
+    private static void follow(ServerPlayer sp, String mission) {
+        MissionLog.Kind kind = MissionLog.Kind.byId(mission);
+        NenCapabilityProvider.get(sp).setFollowed(kind != null && kind.canFollow() ? mission : "");
+        NenCapabilityProvider.sync(sp);
+    }
+
     private static Component gps(String key, Object... args) { return Component.translatable("phone.myhunterxh.gps." + key, args); }
 
     private static void locate(ServerPlayer sp, String key) {
-        if (key.equals("happening")) { // ya se sabe dónde está
-            Happenings.guide(sp);
-            return;
+        switch (key) {
+            case "off" -> Compass.forget(sp);
+            case "here" -> Compass.reached(sp);
+            case "happening" -> Happenings.guide(sp); // ya se sabe dónde está
+            default -> search(sp, key);
         }
+    }
+
+    private static void search(ServerPlayer sp, String key) {
         ServerLevel level = sp.serverLevel();
-        String name = "screen.myhunterxh.phone.gps." + key;
+        boolean examiner = key.equals("examiner");
+        String name = examiner ? IntroSequence.EXAMINER : "screen.myhunterxh.phone.gps." + key;
         BlockPos target;
         if (key.equals("home")) {
             // La cama no espera ni cuesta nada: no hay que buscarla.
@@ -100,14 +116,14 @@ public final class PhoneLogic {
             }
             NEXT_SEARCH.put(sp.getUUID(), now + NenConfig.COMMON.gpsWaitSeconds.get() * 1000L);
             // Una Caldera está más lejos de lo que alcanza una búsqueda, pero ya se sabe dónde.
-            target = caldera ? level.dimension() == Level.OVERWORLD ? Towns.nearest(level, sp.blockPosition()) : null
+            target = examiner ? IntroSequence.examPostPos(level, sp.blockPosition()) : caldera ? level.dimension() == Level.OVERWORLD ? Towns.next(sp) : null
                     : level.findNearestMapStructure(tag, sp.blockPosition(), NenConfig.COMMON.gpsSearchRadiusChunks.get(), false);
             if (target == null) {
                 sp.sendSystemMessage(gps(caldera ? "none.caldera" : "none", Component.translatable(name)));
                 return;
             }
         }
-        PacketDistributor.sendToPlayer(sp, new GpsTargetPacket(target, false, name));
+        Compass.point(sp, target, name);
         sp.sendSystemMessage(gps("found", Component.translatable(name), target.getX(), target.getZ()));
     }
 }

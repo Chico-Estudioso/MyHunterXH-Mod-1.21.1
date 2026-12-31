@@ -1,5 +1,7 @@
 # La bestia te habla
 
+⏸️ **En espera, por orden del autor (2026-12-31):** las bestias que hablan las lleva él por otro lado. No se construye nada de aquí ni hace falta contestar las B1 a B5.
+
 🟨 **Borrador. No está en el juego.** Propuesta 8 de la [comparativa](COMPARATIVA-NAMHS.md). Los textos son historia: nada de aquí entra hasta que lo confirme el autor. Al final están las preguntas.
 
 ## La idea

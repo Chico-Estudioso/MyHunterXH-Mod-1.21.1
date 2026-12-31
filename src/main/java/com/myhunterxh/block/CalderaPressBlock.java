@@ -18,7 +18,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** La bandeja de la Prensa de La Caldera: ahí se deja lo que se quiere prensar. No se puede arrancar de la fábrica. */
+/** La bandeja de la Prensa de La Caldera: ahí se deja lo que se quiere prensar. También la hay en los clanes que tienen su plano. */
 public class CalderaPressBlock extends HorizontalDirectionalBlock {
 
     private static final MapCodec<CalderaPressBlock> CODEC = simpleCodec(CalderaPressBlock::new);
@@ -43,7 +43,7 @@ public class CalderaPressBlock extends HorizontalDirectionalBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (player instanceof ServerPlayer p) Press.open(p);
+        if (player instanceof ServerPlayer p) Press.open(p, pos);
         return InteractionResult.sidedSuccess(level.isClientSide());
     }
 }

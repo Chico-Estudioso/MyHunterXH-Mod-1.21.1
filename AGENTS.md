@@ -39,7 +39,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     a `client/dev/ClientCheck`, que la fotografía en la CI (trabajo `cliente`, por partes a la vez). Mirar la foto antes de darla por buena.
     Lo que cambie el estado del dibujo (ver a través de la roca) lleva su propio búfer: Iris y otros pintan el compartido más tarde (`NenOreRevealHandler`).
 17. **Bloques de quita y pon** (salas, arenas): con `story/BlockKeeper`, que devuelve también lo que guardaran los cofres.
-18. **Qué toca ahora**: `story/StoryGuide` es la única fuente. Un arco nuevo añade ahí sus pasos.
+18. **Qué toca ahora**: `story/StoryGuide` es la única fuente. Un arco nuevo añade ahí sus pasos. La brújula se pone solo desde `phone/Compass`: `point` guarda el
+    rumbo y lo devuelve al volver a entrar; `show`, para lo que se mueve o se acaba. Lo que solo sepa la pantalla se pierde al salir de la partida.
 
 19. **Renacer**: un campo nuevo del jugador se pierde al renacer salvo que se apunte en `nen/innate/Rebirth.KEPT`. Las reglas de las
     habilidades natas viven solo en `nen/innate/Innate`; quien lanza una técnica pregunta `boost` antes y avisa con `afterCast`.
@@ -164,7 +165,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     `restTicks`. Mirar las líneas `HATSU` de la CI y las fotos `nacimiento-*` (la pestaña y la barra) y `hatsu-*` (cómo se ven, al final de `cuerpo`). Para probar: `/hxh raza hatsu`.
 59. **La Caldera** (`caldera/`, `docs/DISENO-LA-CALDERA.md`): dónde cae cada una lo dice solo `worldgen/Calderas`, que sale de la semilla y no guarda nada. La montaña es `CalderaShape` y el pueblo, `CalderaPlans`, los dos sin clases de Minecraft; `CalderaTests` la sube a pie. Quien
     vive allí es una línea en `Folk` y un `npc("papel", …)` en el plano, con lo que dice en `caldera.myhunterxh.<papel>.<n>`: nadie de allí muere ni se guarda con el mundo. **Lo que cuentan no se sale de los cuatro hechos confirmados** del documento, y no llevan nombre propio. La Prensa es
-    `Press`; lo gastado hoy, `PressLog`. **Prensar para vender no puede compensar** (`CalderaTests.nobodyLivesOffThePress`). El terreno ya explorado no tiene Caldera: quien la busque lo pregunta a `Calderas.standing`. Para probar: `/hxh caldera [prensa]`. Mirar la línea `CALDERA` y las fotos `edificio-caldera*` y `prensa*` de la CI.
+    `Press`; lo gastado hoy, `PressLog`. **Prensar para vender no puede compensar** (`CalderaTests.nobodyLivesOffThePress`). El terreno ya explorado no tiene Caldera: quien la busque lo pregunta a `Calderas.standing`. Lo que ha pasado en cada una se guarda con el
+    mundo en `Fates`, y arreglarla es cambiar lo que no es como en la encendida (`Repair`): **lo que se añada al plano de una se añade al de las tres**. Quien ocupa la tomada es `squad/Occupation`; encender la apagada, `Relight`. `TownTests` las juega enteras. Para probar: `/hxh caldera [prensa]` y
+    `/hxh caldera tomada|apagada [nueva|arreglada]`. Mirar las líneas `CALDERA` y las fotos `edificio-caldera*` y `prensa*` de la CI.
 60. **El aura** (`client/aura/`, `docs/DISENO-AURA.md`): el dibujo es solo de `AuraPainter`, sin clases de Minecraft y sin azar fuera de su semilla: se mira fuera del juego con `art_templates/aura/probar.py` y se enseña antes de cambiarlo. Una técnica nueva es una `Shape` y su rama
     en `AuraBody`. **Nunca se pinta en el hilo que dibuja el juego** (`AuraSheet`) ni se ve a través de una pared. Lo que se sepa de otro llega por `nen/system/AuraLook`, que vale para jugadores y enemigos: lo que tenga que estar escondido no se manda (el tipo de un enemigo, que es su color,
     solo va a quien lo ha mirado con Gyo: `AuraLook.knows`). Mirar las líneas `AURA` y las fotos `aura-*` de la CI.
@@ -178,6 +181,11 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 64. **Qué se prueba y cuándo** (`docs/CI.md`): el PR se queda **en borrador** mientras se le añade (compila y pasa las pruebas del servidor) y se pasa a listo al acabarlo: ahí se prueba lo que haya cambiado, según `.github/que-probar.sh`.
     **No se mergea lo que solo se haya probado en borrador.** Fotos sueltas de un borrador: `gh workflow run build.yml --ref <rama> -f que=guaridas`. Una carpeta nueva se prueba entera hasta que se apunte en ese archivo, y solo se apunta para probar menos si se sabe qué
     trabajo la vería fallar.
+65. **Misiones y consejos del Examen**: todo lo que alguien tiene por hacer sale de `mission/MissionLog`, sin clases de cliente. **Algo nuevo que se pueda ir haciendo se apunta ahí**: una entrada en `Kind`, con su apartado, y sus textos (`MissionTests.theListIsNeverEmpty` la recorre del primer minuto al quinto renacer). Las
+    primeras son `story/FirstStep`, con sus dos textos (`mission.myhunterxh.first.<id>` y `.text`); la de la historia la dice `StoryGuide`. Lo que solo sabe el servidor llega por `StoryStepPacket`, y la pantalla lo junta en `client/ClientMissions`. Se ven en `client/screen/MissionPanel`, que vale igual para la Solicitud y para el
+    Teléfono, y en `client/hud/MissionOverlay`, que enseña la historia o la que se haya elegido seguir. **Nada va en el centro de arriba:** ahí enseñan otros mods el bloque que miras. Un panel nuevo se apunta en `MissionOverlay` para que se aparte. Qué equipo se recomienda para el Examen lo dice solo `story/ExamKit`, y **no se escribe un consejo sin medirlo**: `ExamCheck` juega
+    el Examen con cada equipo y falla si el consejo no es verdad. Mirar sus líneas `EXAMEN` al tocar el Examen. Mirar las fotos `misiones-*`, `gui-solicitud*` y `gui-examinador*`.
+66. **Antes de programar algo, mirar si ya está modelado; antes de modelarlo, si ya está programado** (`docs/blockbench/LO-QUE-YA-HAY.md`): los ataques salen de las animaciones que haya, y las animaciones, de los ataques que haya, con sus tiempos. Mirar también las ramas `claude/blockbench-…` sin juntar.
 
 ## Estado del proyecto (traspaso de sesión)
 
@@ -374,7 +382,7 @@ bloques dentro). Al acabar señala el `exam_post` (tag de estructura). Capabilit
 `storyStage` en capability. (4a/5) **Teléfono de Cazador** — paquete `phone/`: ítem `hunter_phone`
 bindeado por UUID (dado al aprobar el examen), `HunterPhoneScreen` (6 pestañas estilo Árbol con
 acentos "tech": Contactos, GPS, Contratos, Tarjeta, Jugadores, **Intel/Bestiario**),
-GPS con cooldowns + brújula HUD (`PhoneCompassOverlay`), duelos de contacto que despawnean
+GPS con cooldowns + brújula HUD (hoy, dentro de `MissionOverlay`), duelos de contacto que despawnean
 (`PhoneDuels`), y `GonStory` (llamada de Gon por progreso → avanza `storyStage`). Packets
 `OpenHunterPhonePacket`/`PhoneActionPacket`/`GpsTargetPacket`; config sección `phone`. **Intel/Bestiario**:
 catálogo `phone/Bestiary` (mentores/rivales/amenazas/aliados con tipo de Nen e intel); se descubre al

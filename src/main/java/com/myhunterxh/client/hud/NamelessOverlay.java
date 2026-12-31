@@ -55,19 +55,9 @@ public final class NamelessOverlay implements LayeredDraw.Layer {
         CompoundTag at = data.getCompound("near");
         double dx = at.getInt("x") + 0.5 - mc.player.getX(), dz = at.getInt("z") + 0.5 - mc.player.getZ();
         int far = (int) Math.hypot(dx, dz);
-        arrow(g, x + 14, y + 34, (float) Math.toRadians(Mth.wrapDegrees(Math.toDegrees(Math.atan2(-dx, dz)) - mc.player.getYRot())));
+        MissionOverlay.arrow(g, x + 14, y + 34, (float) Math.toRadians(Mth.wrapDegrees(Math.toDegrees(Math.atan2(-dx, dz)) - mc.player.getYRot())), VIOLET);
         NenUI.fitText(g, mc.font, tr("trial." + at.getString("trial")), x + 25, y + 25, W - 30, 0xFFFFFFFF);
         g.drawString(mc.font, tr("hud.rift", far, at.getInt("depth")), x + 25, y + 36, DIM, false);
-    }
-
-    /** Una flecha que gira: 0 es delante. */
-    private static void arrow(GuiGraphics g, int cx, int cy, float angle) {
-        g.pose().pushPose();
-        g.pose().translate(cx, cy, 0);
-        g.pose().mulPose(com.mojang.math.Axis.ZP.rotation(angle));
-        for (int i = 0; i < 7; i++) g.fill(-1 - i / 2, -6 + i, 1 + i / 2, -5 + i, i < 2 ? 0xFFFFFFFF : VIOLET);
-        g.fill(-1, 1, 1, 6, VIOLET);
-        g.pose().popPose();
     }
 
     private static void row(GuiGraphics g, Minecraft mc, CompoundTag row) {

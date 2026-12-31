@@ -44,11 +44,11 @@ public final class NenClientModEvents {
         // El feedback (toasts y destellos) se dibuja por encima del HUD.
         event.registerAbove(MyHunterXH.id("nen_hud"),
                 MyHunterXH.id("nen_feedback"), new NenFeedbackOverlay());
-        // Brújula del GPS del Teléfono.
+        // Misiones: lo que toca, con la brújula dentro.
         event.registerAbove(MyHunterXH.id("nen_feedback"),
-                MyHunterXH.id("phone_compass"), new com.myhunterxh.client.hud.PhoneCompassOverlay());
+                MyHunterXH.id("missions"), new com.myhunterxh.client.hud.MissionOverlay());
         // Lectura del rival con Gyo.
-        event.registerAbove(MyHunterXH.id("phone_compass"),
+        event.registerAbove(MyHunterXH.id("missions"),
                 MyHunterXH.id("gyo_reading"), new com.myhunterxh.client.hud.GyoReadingOverlay());
         // Nodos abiertos o cerrados por el Ojo de Aura.
         event.registerAbove(MyHunterXH.id("gyo_reading"),

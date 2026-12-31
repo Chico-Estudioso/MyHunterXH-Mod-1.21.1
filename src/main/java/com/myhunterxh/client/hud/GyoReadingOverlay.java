@@ -23,18 +23,24 @@ public final class GyoReadingOverlay implements LayeredDraw.Layer {
     private static final int H = 104;
     private static final int R = 24;
 
+    static boolean isShown(Minecraft mc) {
+        INenCapability cap = ClientNenData.localPlayer();
+        return mc.player != null && !mc.options.hideGui && mc.screen == null && cap != null && cap.getGyoActiveTicks() > 0 && ClientNenData.reading() != null;
+    }
+
+    static int right(GuiGraphics g) { return g.guiWidth() / 2 + 36 + W; }
+    static int top(GuiGraphics g) { return g.guiHeight() / 2 - H / 2; }
+
     @Override
     public void render(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui || mc.screen != null) return;
+        if (!isShown(mc)) return;
         INenCapability cap = ClientNenData.localPlayer();
-        if (cap == null || cap.getGyoActiveTicks() <= 0) return;
         RivalSheet foe = ClientNenData.reading();
-        if (foe == null) return;
 
         Font font = mc.font;
-        int x = g.guiWidth() / 2 + 36;
-        int y = g.guiHeight() / 2 - H / 2;
+        int x = right(g) - W;
+        int y = top(g);
         int foeColor = foe.type() == null ? 0xFFFF4650 : 0xFF000000 | foe.type().getColor();
         g.fill(x, y, x + W, y + H, 0xB00C0A12);
         g.fill(x, y, x + W, y + 1, foeColor);

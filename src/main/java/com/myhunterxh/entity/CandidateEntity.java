@@ -48,7 +48,7 @@ public class CandidateEntity extends AbstractNenNpc {
      * sea progresivamente mas exigente.
      */
     public void applyWaveScaling(int wave) {
-        // Valores en config (exam.arena.*): dificultad media, superable con hierro/diamante.
+        // Valores en config (exam.arena.*): lo que hace falta para aprobar lo mide ExamCheck.
         double health = NenConfig.COMMON.examMobBaseHealth.get()
                 + (wave - 1) * NenConfig.COMMON.examMobHealthPerWave.get();
         double attack = NenConfig.COMMON.examMobBaseAttack.get()

@@ -5,8 +5,8 @@ import com.myhunterxh.mission.Missions;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.NenProgression;
-import com.myhunterxh.network.GpsTargetPacket;
 import com.myhunterxh.network.PartyPacket;
+import com.myhunterxh.phone.Compass;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -272,7 +272,7 @@ public final class Parties extends SavedData {
         for (ServerPlayer o : online(p)) {
             if (!o.getGameProfile().getName().equalsIgnoreCase(name)) continue;
             if (o.level() != p.level()) return tr("elsewhere", o.getName());
-            PacketDistributor.sendToPlayer(p, new GpsTargetPacket(o.blockPosition(), false, o.getGameProfile().getName()));
+            Compass.show(p, o.blockPosition(), o.getGameProfile().getName());
             return null;
         }
         return tr("offline", name);

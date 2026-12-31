@@ -13,9 +13,9 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.network.ExpeditionSyncPacket;
-import com.myhunterxh.network.GpsTargetPacket;
 import com.myhunterxh.network.OpenContinentMapPacket;
 import com.myhunterxh.network.PressurePacket;
+import com.myhunterxh.phone.Compass;
 import com.myhunterxh.story.Speech;
 import com.myhunterxh.story.StoryDialogue;
 import com.myhunterxh.story.StoryEncounters;
@@ -372,8 +372,8 @@ public final class Expedition {
     static void guideTo(ServerPlayer p, ContinentSite site) {
         if (site == null) return;
         boolean lost = site.kind == ContinentSite.Kind.MEMORY && !NenCapabilityProvider.get(p).expedition().hasSeal(site);
-        PacketDistributor.sendToPlayer(p, new GpsTargetPacket(new BlockPos(lost ? site.zoneX() : site.x, site.floor, lost ? site.zoneZ() : site.z), false,
-                lost ? "expedition.myhunterxh.memory.lost" : site.key()));
+        Compass.point(p, Porpora.DIM, new BlockPos(lost ? site.zoneX() : site.x, site.floor, lost ? site.zoneZ() : site.z),
+                lost ? "expedition.myhunterxh.memory.lost" : site.key());
     }
 
     /** Un cartel corto: el siguiente no tarda. */

@@ -14,7 +14,7 @@ Estado de cada pieza: [`SEGUIMIENTO.md`](SEGUIMIENTO.md). Trabajo que implica: [
 | 1 | **1. El Examen** | Te haces Cazador y despiertas el Nen | ★0 → ★1 | 🟦 Se queda como está |
 | 1 | **2. Las mafias y el talismán** | Las mafias buscan un talismán que abre los nodos del cuerpo | ★1 → ★3 | 🟦 Idea fijada · base jugable, falta alargarlo |
 | 1 | **3. Greed Island** | El mundo de las cartas: entrenar, ganar dinero, vencer a los 7 jefes | ★3 → ★5 | 🟦 Jefes y cartas hechos · el mundo es Pórpora, falta ampliarlo |
-| 1 | **4. El Palacio** | Un enemigo con un Nen nunca visto te derrota y te hace empezar de cero | ★5 | 🟦 Idea fijada · por hacer |
+| 1 | **4. El Palacio** | Kolumflower, con un Nen nunca visto, te derrota y te hace empezar de cero | ★5 | 🟦 Hecho con el Primero (#299) · 🟨 cambiarlo por la flor espera la confirmación del guion |
 | 2 | **5. Acto 2 de la Nueva Era** | Vuelves a empezar, con una habilidad nata y enemigos nuevos | Primer renacer | 🟦 Idea fijada · se elabora más adelante |
 | 3 | **6. La semilla** | Las mafias otra vez, pero ahora buscan una semilla | Segundo renacer · ★1 → ★3 | 🟦 Hecho (#308) |
 | 3 | **7. La isla que recuerda** | Greed Island y Pórpora saben quién eres | ★3 → ★5 | 🟦 Hecho (#308) |
@@ -224,11 +224,41 @@ Los jefes siguen siendo 7 y en el mismo orden. Neferpitou y Meruem abren el cami
 
 ## Arco 4 — El Palacio
 
-🟦 Llegas a un palacio donde hay un enemigo con una cantidad de Nen **que no se ha visto nunca**. Es el primer
-enemigo de la nueva era de enemigos. Te hace **volver a empezar de cero**.
+🟦 **Cambiado por el autor el 2026-12-31.** El enemigo del primer renacer, el del Nen que no se ha visto nunca, es **Kolumflower**, una flor carnívora. Vive en **Pórpora**; lo que se había hablado de Greed Island queda olvidado.
 
-🟦 El Palacio está en **Pórpora**, el mismo mundo donde llevas todo el arco 3 entrenando. Lo has visto de lejos desde
-el principio, cerrado, hasta que cae Meruem. 🟨 Al enemigo lo llamo **el Primero** hasta que elijas nombre.
+🟦 **En el segundo renacer hay otro distinto: PilarDeath.** El autor lo tiene a medio preparar.
+
+🟦 **El Primero**, que era quien esperaba aquí, se guarda para más adelante. Dónde sale lo decidirá el autor.
+
+⚠️ **El juego todavía cuenta la versión de antes,** la del Primero, que es la que sigue escrita más abajo. No se toca hasta que el autor confirme las K1 a K5 de [`DECISIONES.md`](DECISIONES.md#1-kolumflower-y-pilardeath).
+
+### Con Kolumflower 🟨
+
+Lo que cambiaría. Casi todo lo que ya se dice en los arcos 2 y 3 encaja sin tocar una palabra, porque **una planta carnívora caza con cebo**: el talismán es suyo.
+
+| # | Escena | Hoy | Con la flor |
+|---|---|---|---|
+| 1 | El latido | El talismán tira de ti | Igual. Quiere volver a su planta |
+| 2 | Los que esperan | Los Guardianes se arrodillan, y no es por ti | Igual |
+| 3 | La puerta | Con el Gyo solo ves blanco | Igual |
+| 4 | El trono | El Primero, sentado, y habla | Nadie sentado. Raíces por las gradas y, encima del trono, una flor cerrada. No habla |
+| 5 | El combate | Tus golpes no le bajan la vida, y luego da tres | Lo mismo: cerrada no le haces nada. Se abre, te da dos veces con tiempo para curarte, y a la tercera te coge |
+| 6 | Cero | Te quita el talismán y con él todo | Se abre sobre ti y te bebe. Tu ficha se encoge hasta ser un punto |
+| 7 | El eco | Netero, y eliges tu habilidad nata | Igual |
+
+Lo que ya está escrito y pasa a tener otro sentido:
+
+| Frase | Quién | Con la flor |
+|---|---|---|
+| «Creíamos que lo habíamos robado. Se dejó llevar.» | Corazón Escarlata | Es lo que hace un cebo |
+| «Lo que llevas ahí tiene dueño. Yo lo sentí nacer. Por eso me escondí en un juego.» | Meruem | La sintió brotar, y huyó |
+| Ese poder no nació aquí: vino de fuera, igual que la semilla | El hilo de la historia, arriba | Los dos salen de una planta del Continente Oscuro |
+
+**Cuidado con Brion,** que también es una planta y sale en el Continente. Su modelo ya es otro, y conviene que se cuente como parienta o que no se mencione.
+
+### Lo que hay hoy en el juego
+
+Pasa en el centro de Pórpora, el mismo mundo donde llevas todo el arco 3 entrenando. Se ve de lejos desde el principio, cerrado, hasta que cae Meruem.
 
 | # | Escena | Qué pasa |
 |---|---|---|
@@ -321,6 +351,8 @@ Cómo se elige: **un núcleo** de esta lista + **ajuste con puntos y contraparte
 Creador de Hatsus. Así no hay dos iguales y ninguna sale gratis.
 
 ### Escena 8 — Volver con algo 🟨
+
+⚠️ El segundo renacer pasará a ser cosa de **PilarDeath** (2026-12-31). Lo de aquí es lo que hay hoy.
 
 *(Hecha en #306. El Primero vuelve a su escalón cuando has vencido otra vez a los jefes. Se repite hasta el quinto renacer.)*
 

@@ -53,6 +53,7 @@ public final class SquadEvents {
 
     private static boolean opens(ServerPlayer p, BlockPos pos) {
         for (Camp c : Camps.all()) c.opens(p, pos);
+        Occupation.all().forEach(o -> o.opens(p, pos));
         for (Ground g : Grounds.all()) if (g.opens(p, pos)) return true;
         return false;
     }

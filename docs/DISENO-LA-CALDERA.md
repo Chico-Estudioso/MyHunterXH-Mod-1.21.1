@@ -1,6 +1,6 @@
 # La Caldera: una montaña con una fábrica dentro
 
-✅ **Confirmada entera por el autor el 2026-12-27**, historia incluida. Pedida el 2026-12-26. **El paso 1 está hecho:** la montaña, el pueblo, la fábrica encendida y la Prensa. Falta jugarlo.
+✅ **Confirmada entera por el autor el 2026-12-27**, historia incluida. Pedida el 2026-12-26. **Las tres están hechas:** la encendida, la tomada y la apagada. Falta jugarlas, y la máquina que vigila la apagada, que espera su modelo de Blockbench.
 
 - 🟦 **Tuyo**: una montaña que se sube, con un valle en medio. Dentro, una aldea industrial con casas y una fábrica grande en el centro. Como mucho tres en todo el mundo.
 - 🟨 **Mío, y ya confirmado**: el nombre, la historia, qué pasa en cada una y qué da.
@@ -12,7 +12,7 @@
 ## Cómo es
 
 - **Desde fuera es una montaña más.** Solo la delata el humo, que asoma por encima de la nieve.
-- **Tres maneras de entrar:** el sendero hasta la cumbre, el túnel del tren, que tiene la reja echada y se abre con una palanca desde dentro, y el río del deshielo, que sale por una cueva. Forzar la reja llega con la tomada.
+- **Tres maneras de entrar:** el sendero hasta la cumbre, el túnel del tren, que tiene la reja echada y se abre con una palanca desde dentro, y el río del deshielo, que sale por una cueva. En la tomada y en la apagada, la reja también se fuerza desde fuera con Ren, Ken o Ko. Hace ruido.
 - **Dentro:** calles en círculo, una veintena de casas de ladrillo, talleres, una taberna, la torre del reloj y la estación. La fábrica se ve desde todas partes: cuatro chimeneas, el tejado en sierra y la sala de hornos.
 - **Debajo de la fábrica** hay un sótano que nadie enseña.
 
@@ -41,6 +41,30 @@ Es el mismo plano, pero cada una está en un momento diferente. Así, encontrar 
 - Están repartidas en triángulo: la encendida a unos 1700 bloques del centro del mundo, la tomada a 2150 y la apagada a 2600. El GPS del Teléfono las busca cuando alguien te habla de ellas: una periodista, su propia gente o lo que se ve al romper las máquinas del taller.
 - **Solo salen en terreno sin explorar**, como cualquier estructura. Si en tu partida ese sitio ya estaba hecho, el GPS lo dice.
 
+### La tomada, por dentro
+
+- **Veinte de una familia,** en cinco zonas: la estación, la plaza, el río, la sala de hornos y el sótano. Pelean como los de los [sitios con guardia](DISENO-LUGARES.md), pero aquí no hay peaje ni aval: solo se van si los echas.
+- **Dos maneras de ganarla.** Zona a zona, o yendo a por quien manda, que está en el sótano: si cae, los demás se rinden. Por el río y en Zetsu se llega hasta abajo sin que nadie te vea.
+- **Las cuatro máquinas del sótano** te quitan aura mientras estés abajo, menos en Zetsu. Al romper una recuperas parte de lo que se había llevado.
+- **La gente sigue allí,** encerrada en casa. Quien lleva las tiendas y la Prensa no puede atenderte hasta que se vayan.
+- **Al liberarla** el pueblo cambia delante de ti: caen las telas negras, vuelven las luces calle a calle y la gente sale de una en una. Se queda así para siempre, para todo el mundo.
+- **El plano de la Prensa** lo da quien la lleva. Uno por persona.
+
+### La apagada, por dentro
+
+- **No hay nadie.** De noche, y dentro de las casas, salen monstruos como en cualquier sitio vacío. De vez en cuando algo se mueve solo en la fábrica.
+- **El cuaderno** está en un atril de la estación, y cuenta por qué orden se enciende. Quien no lo lea también puede hacerlo: lo que falta se nota al tocarlo.
+
+| | Qué se hace | Qué pasa si te lo saltas |
+|---|---|---|
+| **1. El agua** | La palanca de la compuerta, donde el río entra en el pueblo | Los hornos no se encienden en seco |
+| **2. El carbón** | 16 en cada uno de los cuatro hornos | Sin los cuatro no hay presión para las llaves |
+| **3. El vapor** | Las tres llaves, con la de la Prensa la última | El vapor revienta: te quita un cuarto de la vida y se cierran todas |
+
+- **Con cada paso vuelve una parte:** el río, cada horno y, al final, las luces de todo el pueblo y la Prensa.
+- **El cofre del sótano** tiene un cierre de vapor. No se abre ni se rompe hasta que lo haya, y dentro están los minerales.
+- Lo que se arregla se guarda con el mundo: se puede hacer en varios días o entre varios.
+
 ## La Prensa
 
 Es la recompensa de verdad, y sirve a las seis razas.
@@ -52,19 +76,22 @@ Es la recompensa de verdad, y sirve a las seis razas.
 - Tiene un tope: cinco veces al día, y hasta dos más si le echas carbón, 16 cada vez. Los números, en [`BALANCE.md`](../BALANCE.md), §36.
 - Si las tres son de presas distintas, la que sale es de la más floja. Un trofeo solo se prensa con trofeos.
 - La maneja el primer autómata, delante de los hornos.
-- Con el **plano** que da la tomada, tu clan puede construir la suya. 🟨 No daría más fuerza: ahorra viajes.
+- Con el **plano** que da la tomada, tu clan puede construir la suya, desde el nivel 3. No da más fuerza: ahorra viajes. Las veces al día son las mismas, y a partir del segundo nivel gasta menos carbón.
 
 ## Cómo se construye
 
 | Paso | Qué | Blockbench |
 |---|---|---|
 | **1** ✅ | La montaña, el valle, el pueblo y la fábrica, con la encendida entera y la Prensa | No |
-| **2** | La tomada, con la gente de los [sitios con guardia](DISENO-LUGARES.md) | No |
-| **3** | La apagada. Quien la vigila es una máquina, y esa sí espera modelo | Solo la máquina |
+| **2** ✅ | La tomada, con la gente de los [sitios con guardia](DISENO-LUGARES.md), y la Prensa del clan | No |
+| **3** ✅ | La apagada, que se enciende por su orden | No |
+| **4** | La máquina que vigila la apagada | Sí, espera su modelo |
 
 - **Va después de las razas**, porque la Prensa trabaja con sus piezas. Y antes de tu origen, porque es una de sus pistas.
 - Es lo más grande que genera el mod en el mundo normal. Se levanta trozo a trozo según te acercas, así que no pesa más que cualquier otro terreno.
 - La gente del pueblo solo está cuando hay alguien cerca.
+
+**Para verlas:** `/hxh caldera`, `/hxh caldera tomada` y `/hxh caldera apagada`. Con `nueva` detrás, como si nadie la hubiera tocado; con `arreglada`, ya resuelta.
 
 ## Lo que se confirmó
 
