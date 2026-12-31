@@ -8,7 +8,7 @@ La bestia nace de tu aura y conoce tus pensamientos. Solo tú la oyes. Es indepe
 
 ## Cómo se juega
 
-1. **Desde la primera bestia.** Se presenta y abre la [misión de afecto](DISENO-FORMA-HIBRIDA.md#cómo-se-consigue). Se puede hablar desde que se consigue cada bestia.
+1. **Desde la primera bestia.** Se presenta y abre la [misión de afecto](DISENO-FORMA-HIBRIDA.md#cómo-se-consigue). Puedes seguirla desde Misiones del Teléfono y abrir la colección desde su ficha.
 2. **Una petición al día.** Al meditar, unas frases y una pregunta con dos o tres respuestas. Cumplirla aumenta el afecto.
 3. **Si te niegas**, conserva el afecto y recuerda la respuesta. Tras tres negativas cambia de petición.
 4. **Al ganar confianza**, cambia el trato. Al completar la primera etapa explica las mejoras de 80 y 100. Cerca del máximo te ofrece la prueba. A 100 te llama por tu nombre.

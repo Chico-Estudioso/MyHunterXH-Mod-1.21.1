@@ -2,7 +2,7 @@ package com.myhunterxh.story;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
-import com.myhunterxh.network.GpsTargetPacket;
+import com.myhunterxh.phone.Compass;
 import com.myhunterxh.worldgen.SitePiece;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -15,7 +15,6 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -55,15 +54,13 @@ public final class StoryPlaces {
             pos = corner.offset(8, 0, 8); // la búsqueda da la esquina del chunk y se construye en el centro
             known.put(tag, pos);
         }
-        PacketDistributor.sendToPlayer(p, new GpsTargetPacket(pos, false, label));
+        Compass.point(p, pos, label);
         p.sendSystemMessage(Component.literal("§b[GPS] §fRumbo a " + label + " (" + pos.getX() + ", " + pos.getZ()
                 + "). Sigue la brújula."));
         return true;
     }
 
-    public static void stopGuiding(ServerPlayer p) {
-        PacketDistributor.sendToPlayer(p, new GpsTargetPacket(BlockPos.ZERO, true, ""));
-    }
+    public static void stopGuiding(ServerPlayer p) { Compass.forget(p); }
 
     static void forget(ServerPlayer p) {
         FOUND.remove(p.getUUID());

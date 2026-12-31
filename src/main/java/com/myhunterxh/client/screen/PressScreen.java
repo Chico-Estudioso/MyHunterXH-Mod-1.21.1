@@ -24,13 +24,14 @@ public class PressScreen extends PickScreen {
     /** Lo que tarda la plancha en caer y volver a subir, en milésimas. */
     private static final int BLOW = 900, DOWN = 180;
 
-    private int left, extra;
+    private int left, extra, cost;
     private long struck;
 
     public PressScreen(OpenPressPacket said) {
         super(Press.tr("title"));
         left = said.left();
         extra = said.extra();
+        cost = said.cost();
     }
 
     /** Lo que contesta el servidor después de cada cosa. */
@@ -38,6 +39,7 @@ public class PressScreen extends PickScreen {
         if (said.worked() && said.left() < left) struck = Util.getMillis();
         left = said.left();
         extra = said.extra();
+        cost = said.cost();
     }
 
     private static int each() { return NenConfig.COMMON.pressEach.get(); }
@@ -176,7 +178,6 @@ public class PressScreen extends PickScreen {
     @Override
     protected List<Act> acts() {
         List<Act> out = new ArrayList<>();
-        int cost = NenConfig.COMMON.pressCoal.get();
         if (extra > 0) {
             Component label = Press.tr("coal", new ItemStack(Items.COAL).getHoverName(), coal(), cost);
             int w = this.font.width(label) + 14;

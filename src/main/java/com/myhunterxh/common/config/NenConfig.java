@@ -190,7 +190,9 @@ public final class NenConfig {
     // Un mundo que se mueve
     public final ModConfigSpec.BooleanValue squadOn, groundOn;
     // --- La Caldera ---
-    public final ModConfigSpec.IntValue calderaSee, pressEach, pressDaily, pressCoal, pressExtra;
+    public final ModConfigSpec.IntValue calderaSee, pressEach, pressDaily, pressCoal, pressExtra, pressSave;
+    public final ModConfigSpec.DoubleValue calderaDrain, calderaBurst;
+    public final ModConfigSpec.IntValue calderaCoal;
     public final ModConfigSpec.IntValue groundSee, groundLeash, groundFriend, groundFoe, groundGrace, groundAnger, groundFame;
     public final ModConfigSpec.DoubleValue groundToll, groundGift, groundBeastLevel, groundBeastPart;
     public final ModConfigSpec.IntValue squadCell, squadDays, squadSee, squadSlope, squadSight, squadSightZetsu, squadLeash, squadShout, squadClose, squadRanged, squadStay, auraGroupSee, auraGroupLeast;
@@ -266,6 +268,8 @@ public final class NenConfig {
 
     public final ModConfigSpec.BooleanValue singleRowHearts;
     public final ModConfigSpec.BooleanValue storyCalls;
+    public final ModConfigSpec.BooleanValue missionPanelOn;
+    public final ModConfigSpec.EnumValue<MissionSide> missionPanel;
     public final ModConfigSpec.BooleanValue castAnimations;    // postura del cuerpo al cargar y lanzar
 
     // Atributos del Cazador (Ficha)
@@ -465,12 +469,14 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue examQuizMinCorrect;
     public final ModConfigSpec.IntValue examQuizSecondsPerQuestion;
     public final ModConfigSpec.IntValue examRetryMinutes;
+    public final ModConfigSpec.IntValue examKitArmor, examKitFood, examKitIron, examKitGolden, examKitStrongArmor;
     public final ModConfigSpec.IntValue examArenaSurviveSeconds;
     public final ModConfigSpec.IntValue examCraftingSeconds;
     public final ModConfigSpec.IntValue examFinalDuelSeconds;
     // Balance de la Arena de Resistencia (oleadas + stats de los aspirantes por oleada).
     public final ModConfigSpec.IntValue examArenaWaves;
     public final ModConfigSpec.IntValue examArenaBaseMobsPerWave;
+    public final ModConfigSpec.IntValue examWaveRestSeconds;
     public final ModConfigSpec.DoubleValue examMobBaseHealth;
     public final ModConfigSpec.DoubleValue examMobHealthPerWave;
     public final ModConfigSpec.DoubleValue examMobBaseAttack;
@@ -1019,6 +1025,10 @@ public final class NenConfig {
         pressDaily = b.comment("La Prensa: veces al dia por persona").defineInRange("press_daily", 5, 0, 1000);
         pressCoal = b.comment("La Prensa: carbon que cuesta cada vez de mas").defineInRange("press_coal", 16, 1, 64);
         pressExtra = b.comment("La Prensa: cuantas veces de mas se le pueden sacar al dia echandole carbon").defineInRange("press_extra", 2, 0, 1000);
+        pressSave = b.comment("La Prensa de un clan: carbon que se ahorra por cada nivel del edificio a partir del segundo").defineInRange("press_clan_save", 4, 0, 64);
+        calderaDrain = b.comment("La tomada: parte del aura maxima que quita por segundo cada maquina del sotano que siga en marcha").defineInRange("machine_drain", 0.0125, 0.0, 1.0);
+        calderaCoal = b.comment("La apagada: carbon que pide cada uno de los cuatro hornos").defineInRange("furnace_coal", 16, 1, 512);
+        calderaBurst = b.comment("La apagada: parte de la vida maxima que quita el vapor si se abre la llave de la Prensa antes de tiempo").defineInRange("steam_burst", 0.25, 0.0, 0.9);
         b.pop();
 
         b.comment("Un mundo que se mueve: sucesos cerca de ti, lo que se dice de ti y la gente que huye de las peleas").push("happenings");
@@ -1398,20 +1408,26 @@ public final class NenConfig {
         examQuizMinCorrect = b.defineInRange("quiz_min_correct", 7, 1, 50);
         examQuizSecondsPerQuestion = b.defineInRange("quiz_seconds_per_question", 60, 5, 600);
         examRetryMinutes = b.defineInRange("retry_minutes", 10, 0, 1440);
+        examKitArmor = b.comment("Lo que se aconseja llevar al Examen. Quince de armadura es el hierro entero.").defineInRange("kit_armor", 15, 0, 30);
+        examKitFood = b.defineInRange("kit_food", 8, 0, 64);
+        examKitIron = b.comment("Lingotes para un automata, que no come: se repara con ellos.").defineInRange("kit_iron", 16, 0, 64);
+        examKitGolden = b.comment("Manzanas doradas que se aconsejan a quien no llega a kit_strong_armor.").defineInRange("kit_golden_apples", 3, 0, 64);
+        examKitStrongArmor = b.comment("Con esta armadura no hacen falta ni manzanas ni escudo. Veinte es el diamante entero.").defineInRange("kit_strong_armor", 20, 0, 30);
         examArenaSurviveSeconds = b.defineInRange("arena_survive_seconds", 180, 10, 3600);
         examCraftingSeconds = b.defineInRange("crafting_seconds", 300, 10, 3600);
         examFinalDuelSeconds = b.comment("Duracion maxima del duelo final contra Netero (resistir = aprobar)")
                 .defineInRange("final_duel_seconds", 90, 10, 3600);
         b.comment("Arena de Resistencia: nº de oleadas y stats de los aspirantes (escala por oleada).",
-                        "Dificultad media: superable con equipo hierro/diamante y esfuerzo, no imposible.")
+                        "Se aprueba con hierro entero, escudo y manzanas doradas, o con diamante. Lo mide ExamCheck: mirar sus lineas EXAMEN al tocar algo.")
                 .push("arena");
         examArenaWaves = b.defineInRange("waves", 4, 1, 10);
         examArenaBaseMobsPerWave = b.comment("Enemigos por oleada = base + nº de oleada (oleada 1 = base+1).")
-                .defineInRange("base_mobs_per_wave", 2, 0, 20);
+                .defineInRange("base_mobs_per_wave", 1, 0, 20);
+        examWaveRestSeconds = b.comment("Segundos de descanso entre una oleada y la siguiente.").defineInRange("wave_rest_seconds", 10, 1, 60);
         examMobBaseHealth = b.defineInRange("mob_base_health", 14.0, 1.0, 200.0);
         examMobHealthPerWave = b.defineInRange("mob_health_per_wave", 4.0, 0.0, 100.0);
         examMobBaseAttack = b.defineInRange("mob_base_attack", 2.5, 0.0, 100.0);
-        examMobAttackPerWave = b.defineInRange("mob_attack_per_wave", 1.0, 0.0, 50.0);
+        examMobAttackPerWave = b.defineInRange("mob_attack_per_wave", 0.6, 0.0, 50.0);
         b.pop();
         b.pop();
 
@@ -2316,6 +2332,10 @@ public final class NenConfig {
                 .define("single_row_hearts", true);
         storyCalls = b.comment("Quien te habla en la historia sale en 3D a la derecha y, si no esta contigo, te llama. Si no, por el chat.")
                 .define("story_calls", true);
+        missionPanelOn = b.comment("El panel de misiones en pantalla. Sin el sigue saliendo la brujula cuando hay un rumbo puesto. Se cambia tambien en la pestana de Misiones del Telefono.")
+                .define("mission_panel_on", true);
+        missionPanel = b.comment("DERECHA o IZQUIERDA: en que lado va el panel de misiones.")
+                .defineEnum("mission_panel", MissionSide.DERECHA);
         fusionScreen = b.comment("Efectos de pantalla de la fusion: el mundo en gris con el tiempo parado, la imagen que ondula y el aire que se dobla.")
                 .define("fusion_screen_effects", true);
         b.pop();

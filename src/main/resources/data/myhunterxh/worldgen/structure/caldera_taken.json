@@ -1,0 +1,8 @@
+{
+  "type": "myhunterxh:caldera",
+  "kind": "caldera_taken",
+  "biomes": "#minecraft:is_overworld",
+  "step": "strongholds",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

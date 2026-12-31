@@ -125,8 +125,8 @@ public final class ColiseumPlan {
         return h >= 2 && h <= 4 ? Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState() : Blocks.SMOOTH_QUARTZ.defaultBlockState();
     }
 
-    /** ¿Cae dentro de lo construido? */
-    static boolean covers(int x, int y, int z) { return y >= -3 && y <= TOP && x * x + z * z <= (APRON + 0.4) * (APRON + 0.4); }
+    /** ¿Cae dentro de lo construido? Se pregunta por cada bloque que cambia en el mundo, esté donde esté: muy lejos, un cuadrado no cabe en un entero. */
+    public static boolean covers(int x, int y, int z) { return y >= -3 && y <= TOP && (long) x * x + (long) z * z <= (APRON + 0.4) * (APRON + 0.4); }
 
     /** En qué pista está ese punto, o -1. */
     static int ringAt(double x, double y, double z) {

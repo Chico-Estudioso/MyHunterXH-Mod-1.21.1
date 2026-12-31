@@ -36,7 +36,7 @@
 **Espada** (`ShuSword`, en `CombatNenEvents.onIncomingDamage`)
 - **Sangrado leve** — Marchitamiento suave (DoT que ignora armadura) al golpear.
 - **Robo de aura** — drena aura del golpe a tu reserva (25 %) + cura leve (10 %).
-- **Golpe Perforante** — consume **todo** el Shu restante; el golpe ignora ~50 % de la armadura
+- **Golpe Perforante** — consume **todo** el Shu restante (con el Sello no lo gasta, pero tarda en volver lo que dura un Shu corriente); el golpe ignora ~50 % de la armadura
   (aprox. de mitigación, +2 % de daño por punto de armadura).
 - **Estocada Larga** — empuje fuerte al golpear + alcance de interacción +2 (`ShuAttributes`).
 

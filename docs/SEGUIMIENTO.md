@@ -8,11 +8,10 @@
 
 | | |
 |---|---|
-| **Bestias** | [Colección, peticiones y vínculo](GUION-BESTIAS.md) (#341). Sin cambios de modelos ni transformaciones. Pendiente de probar en partida |
-| **Recién hecho** | Los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **las otras bestias**, ahora que los 68 Hatsus tienen su aspecto: las ocho que faltaban, del Grifo al Bloop, están en el juego (#344), a la espera de que el autor diga si se juntan. Después, **las Calamidades**. En el resto del mod, en pausa hasta que el autor avise: [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada, que se libera, y la apagada, que se vuelve a encender |
-| **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · conectar la transformación al vínculo cuando se retome |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T296 y T300–T402 |
+| **Recién hecho** | [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | En Blockbench, por orden del autor (2026-12-31): [los encargos](blockbench/ENCARGOS.md), y el primero es **Kolumflower**. En el resto del mod: acabar [las profesiones](DISENO-PROFESIONES.md), con la de Cazarrecompensas entera de muestra, y después [el combate](PROPUESTA-COMBATE-Y-MODULOS.md#orden-que-propongo), empezando por quitar los cortes de las animaciones |
+| **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · el combate contra Kolumflower, con su modelo y la K1 a la K3 · las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · conectar la transformación al vínculo cuando se retome |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las que frenan algo son [Kolumflower y PilarDeath](DECISIONES.md#1-kolumflower-y-pilardeath) (K1–K5) y la trama de las profesiones (OF6). que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T296 y T300–T424 |
 
 ## Cómo se lee
 
@@ -492,7 +491,7 @@ Fase 6 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 | CA1 | La Caldera: la montaña, el sendero, la cueva, el túnel y el valle | 🔀 | #332 |
 | CA2 | El pueblo, la fábrica encendida, su gente y sus dos tiendas | 🔀 | #332 |
 | CA3 | La Prensa | 🔀 | #332 |
-| CA4 | La tomada: liberarla, el cofre y el plano de la Prensa para el clan | ⬜ | |
+| CA4 | La tomada: liberarla, el cofre y el plano de la Prensa para el clan | 🔀 | #346 |
 | CA5 | La apagada: agua, carbón y vapor, minerales y el cuaderno. La máquina que la vigila espera modelo | ⬜ | |
 
 ### Bloque 37 — El aspecto de los Hatsus
@@ -530,6 +529,11 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | U6 | Indicador de aura y técnicas de abajo a la izquierda | 🔀 #309 |
 | U7 | Sonidos propios: aura y posturas, Hatsus por tipo, forma híbrida, examen y Copa | 🔀 #318 |
 | U8 | Los 48 iconos de mayo a julio, dibujados de nuevo, y un marco por clase de carta | 🔀 #332 |
+| AR1 | La brújula aguanta salir de la partida: el rumbo lo guarda el servidor, y a quien ya lo había perdido se le devuelve | 🔀 #346 |
+| AR2 | Misiones en pantalla: panel con la brújula, Solicitud del Examen y pestaña Misiones del Teléfono | 🔀 #346 |
+| AR3 | Qué equipo llevar al Examen: lo dicen la Solicitud y el Examinador, y la CI juega el Examen con cada equipo | 🔀 #346 |
+| AR4 | La arena del Examen, más suave: se aprueba con hierro, escudo y manzanas doradas. Decidido por el autor | 🔀 #346 |
+| E8 | La Solicitud del Examen, en 3D en la mano, como los otros objetos que abren una pantalla ([receta](blockbench/RECETA-OBJETOS.md)) | ⬜ En la sesión de Blockbench |
 | CI1 | La CI prueba solo lo que hace falta: nada si son documentos, poco en borrador y sin repetir al mergear ([doc](CI.md)) | 🔀 #332 |
 
 ---
@@ -942,6 +946,28 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | TB1 | Colección y espera | #341 | 🔀 | Gastar nueve fichas sin repetir. Despedir y volver a invocar a los 10 s. Cambiar a los 5 min. Viajar y reconectar |
 | TB2 | Afecto | #341 | 🔀 | Meditar, rechazar tres veces, probar la alternativa y escuchar al Bloop al subir el afecto |
 | TB3 | Pareja | #341 | 🔀 | Tras renacer con 90 de afecto, superar la prueba, pensarlo y confirmar. Comprobar la colección y la nata en otra vida |
+| T403 | La brújula al volver a entrar | #346 | 🔀 | En tu partida de ahora, entra: ¿vuelve sola? Después, sal y entra otra vez, y cierra el juego entero. En el Nether no sale, y al volver, sí |
+| T404 | Salir en mitad de Gon y Netero | #346 | 🔀 | Partida nueva, sigue la historia y sal mientras hablan. ¿Al entrar te lleva al Examinador y no queda nada de la sala? |
+| T405 | El panel de misiones | #346 | 🔀 | Partida nueva, sigue la historia. ¿Se entiende qué hacer sin leer nada más? ¿Molesta donde está? Con Jade y con tu minimapa, ¿se pisa algo? |
+| T406 | La Solicitud del Examen | #346 | 🔀 | Clic derecho con ella. ¿Queda claro qué son las cuatro pruebas y qué te falta? Piérdela y fabrícala con papel y una pluma |
+| T407 | Hablar con el Examinador | #346 | 🔀 | Ve sin armadura, y luego con ella. ¿Te dice lo que toca? «Volver luego» no gasta nada |
+| T408 | Los consejos, de verdad | #346 | 🔀 | Haz el Examen con lo que te recomienda: hierro, escudo, comida y tres manzanas doradas. ¿Se aprueba? ¿Se queda corto o te sobra? |
+| T409 | Después del Examen | #346 | 🔀 | La Solicitud se la queda el Examinador, y las misiones siguen en el Teléfono, en Misiones, con el contrato que tengas |
+| T410 | Ir por tu cuenta | #346 | 🔀 | Partida nueva, sin seguir la historia. Solo salen la brújula y los contratos |
+| T411 | La tomada, peleando | #346 | 🔀 | `/hxh caldera tomada nueva`. ¿Se entiende que hay zonas? ¿Veinte son muchos? |
+| T412 | La tomada, a escondidas | #346 | 🔀 | Entra por el río en Zetsu y ve a por quien manda. ¿Se llega sin que te vean? |
+| T413 | El pueblo vuelve a la vida | #346 | 🔀 | Quédate en la plaza al liberarlo. ¿Se ve bien cómo cambia? Y pídele el plano a quien lleva la Prensa |
+| T414 | La apagada, leyendo | #346 | 🔀 | `/hxh caldera apagada nueva`. Busca el cuaderno en la estación. ¿Se sabe qué hacer sin mirar nada más? |
+| T415 | La apagada, sin leer | #346 | 🔀 | Otra vez `nueva`, y a tocarlo todo. ¿Los avisos bastan para acertar con el orden? |
+| T416 | La Prensa del clan | #346 | 🔀 | Usa el plano y levántala desde la Sede. ¿Merece la pena? |
+| T417 | La lista entera | #346 | 🔀 | Teléfono, pestaña Misiones, en tu partida de ahora. ¿Se entiende de un vistazo qué toca? ¿Falta o sobra algo? |
+| T418 | Seguir otra | #346 | 🔀 | Elige la caza o la estrella y dale a «Seguir en pantalla». Sale en el panel, y sigue ahí al volver a entrar |
+| T419 | Apagar el panel | #346 | 🔀 | El interruptor de abajo. Al apagarlo, la brújula sigue saliendo si hay un rumbo puesto. ¿Está donde lo buscarías? |
+| T420 | Los botones de cada misión | #346 | 🔀 | Pulsa el primero de cada una: ¿te deja donde se hace? |
+| T421 | El mazo y el Sello | #346 | 🔀 | Un mazo con Onda sísmica contra varios enemigos juntos. Y una espada con Sello, al entrar en Zetsu: lo conserva |
+| T422 | Los sótanos | #346 | 🔀 | En terreno nuevo, el de la Caldera y el de la Fortaleza: se baja y se anda por ellos, sin piedra en medio |
+| T423 | Muy lejos del Coliseo | #346 | 🔀 | A más de treinta mil bloques, con el Coliseo ya en pie: se pone y se rompe en cualquier sitio |
+| T424 | Nada flota | #346 | 🔀 | En terreno nuevo: los faroles de las casas cuelgan del techo con su cadena, y por la torre del reloj se sube hasta arriba |
 
 ---
 
@@ -949,11 +975,56 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
 
+### 2026-12-31 — Kolumflower, PilarDeath y el combate, decididos
+
+- **Decidido por el autor:** la flor carnívora va en Pórpora y es quien te hace renacer la primera vez. La segunda, PilarDeath. El Primero, más adelante. Se aprueba la propuesta de combate, y todo lo demás que esperaba respuesta, menos las bestias que hablan, que quedan en espera.
+- **Hecho:** [cinco encargos para Blockbench](blockbench/ENCARGOS.md), listos para pegar, y [cómo cambiaría el arco 4](GUION-HISTORIA.md#arco-4--el-palacio). Los dos modelos ya existían: la flor, entera; PilarDeath, al 70 %.
+- **No se ha tocado:** el juego sigue contando la versión del Primero hasta que el autor confirme la K1 a la K5.
+
 ### 2026-12-31 — Bestias de Nen (#341)
 
 - B1–B9 y D30 revisada. Se elige una pareja por afecto, sin ocupar la habilidad nata. Una tirada independiente, 10 s para volver a llamar a la misma y 5 min para otra. Aviso a 60 y prueba a 90 tras un renacer.
-- Y1–Y3. La prueba provisional pide tres tipos distintos de rival. La colección usa las pantallas del mod y la conversación privada de historia. Pruebas automáticas en `BeastTests` y capturas `gui-bestias*`. Pendientes TB1–TB3 en partida.
+- Y1–Y3. La prueba provisional pide tres tipos distintos de rival. La misión se puede seguir desde el Teléfono. La colección usa las pantallas del mod y la conversación privada de historia. Pruebas automáticas en `BeastTests` y capturas `gui-bestias*`. Pendientes TB1–TB3 en partida.
 - Se mantienen los modelos y las transformaciones actuales. El vínculo se guarda por separado.
+
+### 2026-12-31 — Todas las misiones en un solo sitio (#346)
+
+- **Pedido por el autor:** que quien juega no se pierda nunca. Que lo que te van guiando quede escrito en algún sitio claro, y que el panel se pueda apagar ahí mismo.
+- **Hecho:** la pestaña Misiones del Teléfono, con todo el juego en cuatro apartados; elegir cuál se ve en pantalla, y el interruptor del panel.
+- **Una sola fuente,** `mission/MissionLog`, sin nada de pantalla. Una prueba la recorre del primer minuto al quinto renacer: siempre hay una, y solo una, que toca ahora.
+- **Encontrado y arreglado de paso:** la onda del mazo se repetía sin fin y el Sello de Shu se perdía. Los dos con su prueba.
+- **Leído, y contestado con una propuesta:** el bloque de sugerencias del autor. [Animaciones, Shu, módulos y maestrías](PROPUESTA-COMBATE-Y-MODULOS.md), sin construir nada, y sus preguntas en [`DECISIONES.md`](DECISIONES.md).
+- **Apartado por orden del autor:** los Hatsus de *My Hero Academia*. Hay que hacerlos, pero no ahora.
+- **Norma nueva, del autor:** antes de programar o de modelar algo, [mirar lo que ya tiene](blockbench/LO-QUE-YA-HAY.md). Ahí está también lo que hace cada Calamidad en su combate.
+- **Sin probar en juego:** T417 a T424.
+
+### 2026-12-31 — Las otras dos Calderas (#346)
+
+- **Pedido por el autor:** acabar lo que quedara de La Caldera y juntarlo. Quedaban los pasos 2 y 3, a medias desde el parón del 27.
+- **Hecho:** la tomada y la apagada, con su gente, sus avisos y sus cofres; el pueblo que cambia al arreglarlo, y la Prensa del clan.
+- **Sin pasarse de lo confirmado:** los textos nuevos cuentan solo los cuatro hechos del documento. Nadie tiene nombre propio y nadie del pueblo muere.
+- **Las pruebas las juegan enteras,** en el sitio donde caen de verdad, y al final comparan el pueblo con la encendida bloque a bloque.
+- **Encontrado con esa comparación:** los sótanos rellenos, el Coliseo que protegía la otra punta del mundo y cuarenta y tantos faroles y escalas sin nada que los sujetara, en doce edificios. Ahora una prueba mira en todos los planos que lo que cuelga, cuelgue de algo.
+- **Apuntado, sin construir:** la flor carnívora de Greed Island, idea del autor. Está en el [guion](GUION-HISTORIA.md), con sus preguntas en [`DECISIONES.md`](DECISIONES.md).
+- **Sin probar en juego:** T411 a T416.
+
+### 2026-12-31 — Saber qué hacer desde el primer minuto (#346)
+
+- **Pedido por el autor,** al empezar una partida de cero: la típica lista de misiones en pantalla, que no choque con los mods que enseñan el bloque que miras, un objeto del principio que haga de registro y de brújula, y que alguien le diga con qué equipo ir al Examen.
+- **Hecho:** el panel con la brújula dentro, la Solicitud del Examen, la pestaña Misiones del Teléfono y el Examinador, que explica las pruebas y mira tu equipo antes de apuntarte.
+- **Medido antes de aconsejar, y salió mal:** la arena estaba escrita como «pensada para hierro», y con hierro y escudo no aprobaba nadie. El autor eligió suavizarla. Los números, en [`BALANCE.md`](../BALANCE.md) §7.
+- **Encontrado de paso, sin tocar:** las profesiones no suben por cumplir encargos, y la velocidad del Forajido no tiene tope. Van en la propuesta de abajo.
+- **Escrito, sin construir:** [las profesiones, con su propia historia](PROPUESTA-PROFESIONES.md), idea del autor para el próximo bloque.
+- **Sin probar en juego:** T405 a T410.
+
+### 2026-12-31 — La brújula que se perdía (#346)
+
+- **Visto por el autor:** sales de la partida, vuelves a entrar y la brújula hacia el Examinador ya no está. Sin Teléfono todavía, no había manera de recuperarla.
+- **Por qué:** el rumbo solo lo sabía la pantalla. El servidor lo mandaba una vez, al acabar la presentación, y no lo apuntaba en ningún sitio. Les pasaba a todas las brújulas del mod.
+- **Hecho:** `phone/Compass` es ahora quien guarda el rumbo, con el jugador, y se lo devuelve al entrar. Todo lo que ponía la brújula pasa por ahí. A quien ya lo había perdido se le busca otra vez el Puesto.
+- **Encontrado de paso, y arreglado:** salir en mitad de la presentación dejaba sin historia para siempre; en otro mundo la brújula apuntaba a coordenadas del anterior; y el aviso de haber llegado salía sin el nombre.
+- **Comprobado en la CI:** salir y entrar dos veces, llegar, quitarla y salir en mitad de la presentación (`CompassTests`), y con un servidor de verdad (trabajo `red`).
+- **Sin probar en juego:** T403 y T404.
 
 ### 2026-12-31 — El Bloop: ya están las nueve bestias
 

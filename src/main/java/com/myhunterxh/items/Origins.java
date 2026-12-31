@@ -40,7 +40,7 @@ public final class Origins {
 
     /** Lo que se hace en una mesa de trabajo, un horno o un cortapiedras. */
     public static final Set<String> CRAFTED = Set.of("alchemy_table", "aura_core", "aura_lantern", "aura_vial", "boss_card", "boss_card_hisoka", "boss_card_illumi",
-            "boss_card_meruem", "boss_card_neferpitou", "boss_card_pouf", "boss_card_razor", "boss_card_uvogin", "chain_jail_link", "clan_banner", "crystal_vial", "exam_arena_tile",
+            "boss_card_meruem", "boss_card_neferpitou", "boss_card_pouf", "boss_card_razor", "boss_card_uvogin", "chain_jail_link", "clan_banner", "crystal_vial", "exam_arena_tile", "exam_sheet",
             "hunter_association_lamp", "hunter_computer", "hunter_profile", "hunter_robe", "hunting_knife", "jenny_vault", "mafia_floor", "meditation_stone",
             "mission_board", "nen_bandages", "nen_book", "nen_crystal_block", "nen_dice", "nen_essence", "nen_forge", "nen_gem", "nen_imbued_token", "nen_knife",
             "refined_nen_crystal", "refined_nen_crystal_block", "reinforced_mission_board", "silva_card", "silver_cup_leaf", "star_fragment", "table_agua", "table_automata",

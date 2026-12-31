@@ -462,6 +462,10 @@ public interface INenCapability {
     int getQuickOff();
     void setQuickOff(int bits);
 
+    /** La misión que quiere ver en pantalla (un nombre de {@link com.myhunterxh.mission.MissionLog.Kind}), o vacío: la de la historia. */
+    String getFollowed();
+    void setFollowed(String mission);
+
     /** El color con el que se ve su aura: el de su tipo o, si se ha puesto otro, ese. */
     default int auraColor() {
         com.myhunterxh.nameless.Tint tint = com.myhunterxh.nameless.Tint.byId(nameless().tint());

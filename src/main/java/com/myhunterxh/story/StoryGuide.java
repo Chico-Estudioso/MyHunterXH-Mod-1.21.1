@@ -2,29 +2,34 @@ package com.myhunterxh.story;
 
 import com.myhunterxh.boss.BossDef;
 import com.myhunterxh.boss.Bosses;
-import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.caldera.Towns;
+import com.myhunterxh.company.Advice;
+import com.myhunterxh.company.Clan;
+import com.myhunterxh.company.Clans;
 import com.myhunterxh.dimension.continent.Realm;
 import com.myhunterxh.expedition.ActFour;
 import com.myhunterxh.expedition.Districts;
 import com.myhunterxh.expedition.ExpeditionState;
-import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.hunt.Grade;
-import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.nen.HunterRank;
-import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.skills.SkillTree;
+import com.myhunterxh.network.StoryStepPacket;
 import com.myhunterxh.phone.GonStory;
 import com.myhunterxh.prestige.Offering;
 import com.myhunterxh.prestige.PrestigeState;
-import com.myhunterxh.race.birth.Births;
 import com.myhunterxh.story.underworld.UnderworldChapter;
 import com.myhunterxh.story.underworld.UnderworldEnding;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.network.PacketDistributor;
 
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
 
 /**
  * Qué toca hacer ahora, en cualquier punto de la historia. Lo enseña el Teléfono y, cuando cambia, se avisa por chat:
@@ -35,7 +40,9 @@ public final class StoryGuide {
     /** Paso actual. La clave cambia cuando cambia lo que hay que hacer; el texto puede llevar cuentas. */
     public record Step(String key, int color, String title, String text) {}
 
-    private static final int EXAM = 0xFF6FCF6F, UNDERWORLD = 0xFFE0263C, ISLAND = 0xFF44D6A8, PALACE = 0xFFF2EAD0, CONTINENT = 0xFFE0A95C;
+    /** El color de las primeras misiones. */
+    public static final int EXAM = 0xFF6FCF6F;
+    private static final int UNDERWORLD = 0xFFE0263C, ISLAND = 0xFF44D6A8, PALACE = 0xFFF2EAD0, CONTINENT = 0xFFE0A95C;
     private static final String WAITING = "_rango";
     private static final String SEEN = "myhunterxh_story_step";
     /** Lo que va delante de lo que toca hacer. */
@@ -73,31 +80,22 @@ public final class StoryGuide {
     }
 
     private static Step firstArc(INenCapability cap) {
-        if (!cap.isNenUnlocked()) return first("examen", "Busca un Puesto del Examinador y habla con él.");
-        if (cap.getNenType() == NenType.UNKNOWN) {
-            return first("copa", "Usa la Copa con Hoja: el agua te dirá cuál es tu tipo de Nen.");
-        }
-        if (cap.getStoryStage() >= NenConfig.COMMON.phoneNeteroStoryStage.get()) {
-            int needed = HunterRank.STAR_1.getXpThreshold();
-            return cap.getHunterRank().ordinal() < HunterRank.STAR_1.ordinal()
-                    ? first("estrella", "Netero espera a que seas " + HunterRank.STAR_1.getDisplayName() + ": "
-                            + cap.getHunterXP() + "/" + needed + " XP.")
-                    : first("netero", "Llama a Netero: tiene un trabajo de verdad para ti.");
-        }
-        if (Births.learned(cap) == 0) {
-            Teacher t = Bonds.known(cap, MentorRank.PRINCIPIANTE).findFirst().orElse(null);
-            return t == null ? first("hatsu", "Llama a Gon desde el Teléfono: conoce a alguien de tu tipo que puede enseñarte tu primer Hatsu.")
-                    : first("maestro", "Llama a " + t.display().getString() + " para que venga. Pasa su prueba y te enseñará tu primer Hatsu.");
-        }
-        if (cap.getMissionsCompleted() == 0) {
-            return first("mision", "Cumple un encargo del tablón o del Ordenador de Cazador.");
-        }
-        int level = GonStory.neteroReadyLevel();
-        if (cap.getHunterLevel() < level) {
-            return first("nivel", "Llega al nivel " + level + " (tienes " + cap.getHunterLevel()
+        return switch (FirstStep.current(cap)) {
+            case EXAMINADOR, EXAMEN -> first("examen", "Busca un Puesto del Examinador y habla con él.");
+            case COPA -> first("copa", "Usa la Copa con Hoja: el agua te dirá cuál es tu tipo de Nen.");
+            case HATSU -> {
+                Teacher t = FirstStep.teacher(cap);
+                yield t == null ? first("hatsu", "Llama a Gon desde el Teléfono: conoce a alguien de tu tipo que puede enseñarte tu primer Hatsu.")
+                        : first("maestro", "Llama a " + t.display().getString() + " para que venga. Pasa su prueba y te enseñará tu primer Hatsu.");
+            }
+            case ENCARGO -> first("mision", "Cumple un encargo del tablón o del Ordenador de Cazador.");
+            case NIVEL -> first("nivel", "Llega al nivel " + GonStory.neteroReadyLevel() + " (tienes " + cap.getHunterLevel()
                     + "). Las lecciones de tus instructores dan experiencia: dos al día.");
-        }
-        return first("gon", "Llama a Gon: quiere presentarte a alguien.");
+            case GON -> first("gon", "Llama a Gon: quiere presentarte a alguien.");
+            case ESTRELLA -> first("estrella", "Netero espera a que seas " + HunterRank.STAR_1.getDisplayName() + ": "
+                    + cap.getHunterXP() + "/" + HunterRank.STAR_1.getXpThreshold() + " XP.");
+            case NETERO -> first("netero", "Llama a Netero: tiene un trabajo de verdad para ti.");
+        };
     }
 
     private static Step first(String key, String text) {
@@ -229,8 +227,33 @@ public final class StoryGuide {
                 + ": fabrica su carta, guárdala en el Libro de Cartas y úsala desde él.");
     }
 
+    /** Lo último que se le ha mandado a cada pantalla. */
+    private static final Map<UUID, StoryStepPacket> SHOWN = new HashMap<>();
+    private static final StoryStepPacket NOTHING = new StoryStepPacket("", CommonComponents.EMPTY, false, "", 0, -1);
+    /** Cada cuántos segundos se le vuelve a preguntar a la Sede: hay que mirar a toda su gente. */
+    private static final int ASK_CLAN = 5;
+
+    /** Para la lista de misiones: lo que la pantalla no sabe sola, cuando cambia. Las primeras misiones sí las sabe. */
+    private static void show(ServerPlayer p, INenCapability cap) {
+        StoryStepPacket before = SHOWN.getOrDefault(p.getUUID(), NOTHING);
+        Clan clan = Clans.of(p.server).owned(p);
+        Component advice = clan == null ? CommonComponents.EMPTY
+                : before.clan().getString().isEmpty() || p.server.getTickCount() / 20 % ASK_CLAN == 0 ? Advice.next(clan, cap, p.getInventory()).text() : before.clan();
+        var bond = com.myhunterxh.mission.MissionLog.Bond.of(cap);
+        StoryStepPacket now = new StoryStepPacket(FirstStep.isOver(cap) ? encode(cap) : "", advice, Towns.isTold(p),
+                bond.id(), bond.affection(), bond.wins());
+        if (now.equals(before)) return;
+        SHOWN.put(p.getUUID(), now);
+        PacketDistributor.sendToPlayer(p, now);
+    }
+
+    static void forget(ServerPlayer p) { SHOWN.remove(p.getUUID()); }
+
+    static void forgetAll() { SHOWN.clear(); }
+
     /** Una vez por segundo: avisa si toca algo nuevo. Quien eligió ir por su cuenta no recibe avisos del primer arco. */
     public static void check(ServerPlayer p, INenCapability cap) {
+        show(p, cap);
         if (!cap.isNenUnlocked() || StoryDialogue.isPlaying(p) || StoryEncounters.isFighting(p)) return;
         Step now = current(cap);
         var saved = p.getPersistentData().getCompound(ServerPlayer.PERSISTED_NBT_TAG);

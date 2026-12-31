@@ -1,0 +1,301 @@
+package com.myhunterxh.mission;
+
+import com.myhunterxh.beast.BeastBook;
+import com.myhunterxh.fusion.Pair;
+import com.myhunterxh.boss.BossDef;
+import com.myhunterxh.boss.Bosses;
+import com.myhunterxh.card.Cards;
+import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.common.registry.ModBlocks;
+import com.myhunterxh.common.registry.ModItems;
+import com.myhunterxh.company.Clans;
+import com.myhunterxh.dimension.continent.Realm;
+import com.myhunterxh.expedition.Districts;
+import com.myhunterxh.happening.HappeningKind;
+import com.myhunterxh.hatsu.MentorRank;
+import com.myhunterxh.hunt.PreyBook;
+import com.myhunterxh.mentor.Bonds;
+import com.myhunterxh.nen.HunterRank;
+import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.system.HunterAttributes;
+import com.myhunterxh.nen.system.StarTrials;
+import com.myhunterxh.story.FirstStep;
+import com.myhunterxh.story.StoryGuide;
+import com.myhunterxh.story.underworld.UnderworldChapter;
+import com.myhunterxh.story.underworld.UnderworldEnding;
+import net.minecraft.network.chat.CommonComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+import java.util.function.Supplier;
+
+/**
+ * Todo lo que alguien tiene abierto, en un solo sitio: la historia, lo que lleva a medias, lo que puede hacer cuando quiera y lo que ya ha hecho. De aquí
+ * salen la pestaña de Misiones del Teléfono, la Solicitud del Examen y lo que se sigue en pantalla. Un sistema nuevo que dé algo que hacer se apunta aquí:
+ * un {@link Kind}, su línea en {@link #of} y sus textos. Solo mira lo que también sabe el cliente; lo demás llega en {@link Live}.
+ */
+public final class MissionLog {
+
+    /** Los apartados de la lista, por orden. */
+    public enum Group { STORY, OPEN, FREE, DONE }
+
+    /** Qué es cada línea. Su nombre es el que se guarda al seguirla. */
+    public enum Kind {
+        STORY(Group.STORY), STEP(Group.STORY), AHEAD(Group.STORY),
+        JOB(Group.OPEN), NO_JOB(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN), BEASTS(Group.OPEN),
+        POINTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE),
+        PAST(Group.DONE);
+
+        public final Group group;
+
+        Kind(Group group) { this.group = group; }
+
+        public String id() { return name().toLowerCase(Locale.ROOT); }
+
+        /** ¿Se puede dejar fija en pantalla? La de la historia ya sale sola. */
+        public boolean canFollow() { return (group == Group.OPEN || group == Group.FREE) && this != NO_JOB; }
+
+        public static @Nullable Kind byId(String id) { return Arrays.stream(values()).filter(k -> k.id().equals(id)).findFirst().orElse(null); }
+    }
+
+    public enum State { NOW, OPEN, DONE, LATER }
+
+    /** Una misión. {@code step} solo lo tienen las primeras; {@code hidden}, de la que todavía no se cuenta nada. */
+    public record Entry(Kind kind, @Nullable FirstStep step, State state, Component title, Component text, int have, int need, int color, boolean hidden, Supplier<ItemStack> icon) {
+        public Group group() { return state == State.DONE ? Group.DONE : kind.group; }
+        public String amount() { return !hidden && (need > 1 || kind == Kind.JOB) ? have + "/" + need : ""; }
+    }
+
+    /** El encargo que se lleva, contado. */
+    public record Job(Component what, int have, int need, int color) {}
+
+    /** Solo viaja el objetivo que se sigue, nunca la colección entera. */
+    public record Bond(String id, int affection, int wins) {
+        public static final Bond NONE = new Bond("", 0, -1);
+
+        public static Bond of(INenCapability cap) {
+            BeastBook book = cap.beasts();
+            Pair pair = book.testing() == null ? book.selected() : book.testing();
+            if (pair == null || book.pledged() != null) return NONE;
+            return new Bond(pair.id, cap.fusion().harmony(pair), book.testing() == null ? -1 : book.victories());
+        }
+    }
+
+    /** Lo que cambia por momentos y cada lado mira a su manera. {@code job}, {@code story} y {@code happening} pueden faltar; {@code clan} vacío es que no hay consejo. */
+    public record Live(@Nullable StoryGuide.Step story, @Nullable Job job, @Nullable HappeningKind happening, boolean settled, int seconds, Component clan, boolean caldera, long day, Bond bond) {
+        public static final Live NONE = new Live(null, null, null, false, 0, CommonComponents.EMPTY, false, 0, Bond.NONE);
+    }
+
+    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070;
+
+    private MissionLog() {}
+
+    public static Component tr(String key, Object... args) { return Component.translatable("mission.myhunterxh." + key, args); }
+
+    // ── La lista ──────────────────────────────────────────────────────────────
+
+    public static List<Entry> of(INenCapability cap, Live live) {
+        List<Entry> out = new ArrayList<>(), past = new ArrayList<>();
+        boolean over = FirstStep.isOver(cap);
+        if (over) story(cap, live, out, past);
+        else first(cap, out, past);
+        job(cap, live, out);
+        if (over) star(cap, out);
+        if (cap.isNenUnlocked()) {
+            clan(cap, live, out);
+            beast(cap, live.bond, out);
+            free(cap, live, over, out);
+        }
+        out.addAll(past);
+        out.sort(Comparator.comparing(Entry::group)); // conserva el orden dentro de cada apartado
+        return out;
+    }
+
+    private static void beast(INenCapability cap, Bond bond, List<Entry> out) {
+        Pair pair = Pair.byId(bond.id);
+        if (pair == null) return;
+        int goal = bond.affection < BeastBook.INTRO ? BeastBook.INTRO : BeastBook.TRIAL;
+        String key = bond.affection < BeastBook.INTRO ? "first" : bond.affection < BeastBook.TRIAL ? "intro"
+                : cap.innate().isReborn() ? "ready" : "later";
+        Component text = Component.translatable("beasts.myhunterxh." + key, BeastBook.INTRO);
+        int have = Math.min(goal, bond.affection);
+        if (bond.wins >= 0) {
+            goal = BeastBook.GOAL;
+            have = bond.wins;
+            text = Component.translatable("beasts.myhunterxh." + (have >= goal ? "passed" : "challenge"));
+        }
+        out.add(line(Kind.BEASTS, tr("beasts", Component.translatable(pair.key())), text, have, goal,
+                0xFF000000 | pair.color, () -> new ItemStack(ModItems.GACHA_TOKEN.get())));
+    }
+
+    /** La que se ha elegido seguir en pantalla, si todavía está. */
+    public static @Nullable Entry followed(INenCapability cap, Live live) {
+        Kind kind = Kind.byId(cap.getFollowed());
+        if (kind == null || !kind.canFollow()) return null;
+        return of(cap, live).stream().filter(e -> e.kind == kind && e.state != State.DONE).findFirst().orElse(null);
+    }
+
+    private static Entry line(Kind kind, Component title, Component text, int have, int need, int color, Supplier<ItemStack> icon) {
+        return new Entry(kind, null, State.OPEN, title, text, have, need, color, false, icon);
+    }
+
+    private static Entry past(Component title, Component text) {
+        return new Entry(Kind.PAST, null, State.DONE, title, text, 1, 1, GREEN, false, () -> new ItemStack(Items.WRITTEN_BOOK));
+    }
+
+    // ── La historia ───────────────────────────────────────────────────────────
+
+    /** Del Examen a Netero, de una en una. */
+    private static void first(INenCapability cap, List<Entry> out, List<Entry> past) {
+        FirstStep now = FirstStep.current(cap);
+        for (FirstStep s : FirstStep.values()) {
+            State state = s.isDone(cap) ? State.DONE : s == now ? State.NOW : State.LATER;
+            // A quien no ha pasado el Examen no se le cuenta lo de después.
+            boolean hidden = !cap.isNenUnlocked() && s.ordinal() > FirstStep.EXAMEN.ordinal();
+            (state == State.DONE ? past : out).add(new Entry(Kind.STEP, s, state, hidden ? Component.literal("???") : s.title(), hidden ? tr("hidden") : s.text(cap), s.have(cap), s.need(),
+                    state == State.DONE ? GREEN : state == State.NOW ? StoryGuide.EXAM : GREY, hidden, () -> icon(s, hidden)));
+        }
+    }
+
+    private static ItemStack icon(FirstStep step, boolean hidden) {
+        return new ItemStack(hidden ? ModItems.EXAM_SHEET.get() : switch (step) {
+            case COPA -> ModItems.SILVER_CUP_LEAF.get();
+            case ENCARGO -> ModBlocks.MISSION_BOARD.get().asItem();
+            case NIVEL -> ModItems.NEN_BOOK.get();
+            case ESTRELLA -> ModItems.STAR_FRAGMENT.get();
+            default -> ModItems.EXAM_SHEET.get();
+        });
+    }
+
+    /** Las partes de la historia. Los nombres son los que ya usa {@link StoryGuide}. */
+    private enum Arc { EXAMEN, MAFIAS, ISLA, PALACIO, CONTINENTE, MURALLA, DESPUES }
+
+    private static Arc now(INenCapability cap) {
+        if (cap.innate().mustChoose()) return Arc.PALACIO;
+        if (UnderworldEnding.of(cap) == null) return Arc.MAFIAS;
+        int lives = cap.innate().rebirths();
+        if (lives == 0) return Bosses.allDefeated(cap) ? Arc.PALACIO : Arc.ISLA;
+        return lives == Districts.ACT_THREE ? Arc.CONTINENTE : lives == Districts.ACT_FOUR ? Arc.MURALLA : Arc.DESPUES;
+    }
+
+    /** ¿Terminado, en esta vida o en otra? */
+    private static boolean isPast(INenCapability cap, Arc arc, Arc now) {
+        int lives = cap.innate().rebirths();
+        return arc != now && switch (arc) {
+            case EXAMEN -> true;
+            case MAFIAS -> lives > 0 || UnderworldEnding.of(cap) != null;
+            case ISLA -> lives > 0 || Bosses.allDefeated(cap);
+            case PALACIO -> lives > 0;
+            case CONTINENTE -> lives > Districts.ACT_THREE;
+            case MURALLA -> lives > Districts.ACT_FOUR;
+            case DESPUES -> false;
+        };
+    }
+
+    /** Lo que toca ahora, lo que queda de esta parte y, abajo del todo, por lo que ya se ha pasado. */
+    private static void story(INenCapability cap, Live live, List<Entry> out, List<Entry> past) {
+        if (live.story != null) {
+            out.add(new Entry(Kind.STORY, null, State.NOW, Component.literal(live.story.title()), Component.literal(live.story.text()), 0, 1, live.story.color(), false, () -> new ItemStack(Items.WRITABLE_BOOK)));
+        }
+        Arc now = now(cap);
+        List<Component> done = new ArrayList<>();
+        int left = 0;
+        switch (now) {
+            case MAFIAS -> {
+                UnderworldChapter at = UnderworldChapter.of(cap);
+                for (UnderworldChapter c : UnderworldChapter.values()) if (at != null && c.ordinal() < at.ordinal()) done.add(Component.literal(c.title));
+                left = at == null ? 0 : Math.max(0, UnderworldChapter.COUNT - at.number());
+            }
+            case ISLA -> {
+                for (BossDef b : Bosses.ordered()) {
+                    if (cap.hasDefeatedBoss(b.id())) done.add(b.type().get().getDescription());
+                    else left++;
+                }
+                left = Math.max(0, left - 1); // al siguiente ya lo nombra la historia
+            }
+            case CONTINENTE, MURALLA -> {
+                for (Realm r : now == Arc.CONTINENTE ? Realm.inner() : Realm.outer()) {
+                    if (Districts.isFree(cap.expedition(), r)) done.add(Component.translatable(r.key()));
+                    else left++;
+                }
+                left = Math.max(0, left - 1);
+            }
+            default -> { }
+        }
+        String more = left == 0 ? "ahead" : "ahead." + now.name().toLowerCase(Locale.ROOT);
+        if (now != Arc.DESPUES || left > 0) {
+            out.add(new Entry(Kind.AHEAD, null, State.LATER, left == 0 ? tr(more) : tr(more, left), tr("ahead.text"), 0, 1, GREY, true, () -> new ItemStack(Items.FILLED_MAP)));
+        }
+        for (int i = done.size() - 1; i >= 0; i--) past.add(past(done.get(i), tr("past.text"))); // lo último, lo primero
+        Arc[] arcs = Arc.values();
+        for (int i = arcs.length - 1; i >= 0; i--) {
+            if (!isPast(cap, arcs[i], now)) continue;
+            UnderworldEnding end = arcs[i] == Arc.MAFIAS ? UnderworldEnding.of(cap) : null;
+            past.add(past(tr("arc." + arcs[i].name().toLowerCase(Locale.ROOT)), end == null ? tr("past.arc") : Component.literal(end.summary)));
+        }
+    }
+
+    // ── Lo que se lleva a medias ──────────────────────────────────────────────
+
+    private static void job(INenCapability cap, Live live, List<Entry> out) {
+        if (cap.hasMission() && live.job != null) {
+            out.add(line(Kind.JOB, tr("job"), live.job.what, live.job.have, live.job.need, live.job.color, () -> new ItemStack(Items.COMPASS)));
+        } else if (cap.isNenUnlocked() && (FirstStep.isOver(cap) || FirstStep.current(cap) != FirstStep.ENCARGO)) {
+            out.add(new Entry(Kind.NO_JOB, null, State.LATER, tr("no_job"), tr("no_job.text"), 0, 1, GREY, false, () -> new ItemStack(Items.PAPER)));
+        }
+        if (live.happening != null) {
+            HappeningKind h = live.happening;
+            out.add(line(Kind.HAPPENING, h.title(), live.settled ? tr("happening.done") : tr("happening.text", h.desc(), String.format(Locale.ROOT, "%d:%02d", live.seconds / 60, live.seconds % 60)), 0, 1, h.color, h::icon));
+        }
+    }
+
+    /** La próxima estrella: con prueba, lo que pide; sin ella, la experiencia que falta. */
+    private static void star(INenCapability cap, List<Entry> out) {
+        HunterRank trial = StarTrials.next(cap), now = cap.getHunterRank(), top = HunterRank.values()[HunterRank.values().length - 1];
+        HunterRank next = trial != null ? trial : now == top ? null : HunterRank.values()[now.ordinal() + 1];
+        if (next == null) return;
+        int have = Math.min(cap.getHunterXP(), next.getXpThreshold());
+        if (trial == null) out.add(line(Kind.STAR, tr("star", next.getDisplayName()), tr("star.xp"), have, next.getXpThreshold(), GOLD, () -> new ItemStack(ModItems.STAR_FRAGMENT.get())));
+        else {
+            List<StarTrials.Task> tasks = StarTrials.tasks(cap, trial);
+            int met = (int) tasks.stream().filter(t -> t.goal().met()).count();
+            out.add(line(Kind.STAR, tr("star", next.getDisplayName()), tr("star.text"), met, tasks.size(), GOLD, () -> new ItemStack(ModItems.STAR_FRAGMENT.get())));
+        }
+    }
+
+    // ── El clan, y lo de cuando se quiera ─────────────────────────────────────
+
+    private static void clan(INenCapability cap, Live live, List<Entry> out) {
+        Supplier<ItemStack> icon = () -> new ItemStack(ModBlocks.CLAN_BANNER.get());
+        if (cap.stars().clan() > 0) {
+            if (!live.clan.getString().isEmpty()) out.add(line(Kind.CLAN, tr("clan"), live.clan, 0, 1, GREEN, icon));
+        } else if (Clans.canFound(cap) && cap.innate().rebirths() >= NenConfig.COMMON.clanRebirths.get()) {
+            out.add(line(Kind.FOUND, tr("found"), tr("found.text", NenConfig.COMMON.clanCost.get()), 0, 1, GREEN, icon));
+        }
+    }
+
+    /** Nada de esto corre prisa. A quien está con las primeras misiones solo se le enseña lo que ya ha empezado. */
+    private static void free(INenCapability cap, Live live, boolean over, List<Entry> out) {
+        int points = HunterAttributes.pointsFree(cap);
+        if (points > 0) out.add(line(Kind.POINTS, tr("points"), tr("points.text", points), 0, 1, GOLD, () -> new ItemStack(ModItems.HUNTER_CARD.get())));
+        if (Arrays.stream(MentorRank.values()).anyMatch(r -> Bonds.known(cap, r).findAny().isPresent())) {
+            int most = NenConfig.COMMON.lessonsWithXp.get(), given = Math.min(most, cap.bonds().lessonsOn(live.day));
+            out.add(line(Kind.LESSONS, tr("lessons"), tr(given < most ? "lessons.text" : "lessons.done", most - given), given, most, CYAN, () -> new ItemStack(ModItems.HUNTER_PHONE.get())));
+        }
+        int species = cap.hunt().species(), prey = PreyBook.all().size();
+        if (over || species > 0) out.add(line(Kind.HUNT, tr("hunt"), tr(species < prey ? "hunt.text" : "hunt.done"), species, prey, HUNT, () -> new ItemStack(ModItems.HUNTING_KNIFE.get())));
+        int floor = cap.getArenaFloor();
+        boolean been = cap.coliseum().hasVisited();
+        if (over || been) out.add(line(Kind.COLISEUM, floor > 0 ? tr("coliseum.floor", floor) : tr("coliseum"), been ? tr("coliseum.text") : Component.translatable("coliseum.myhunterxh.first_walk"), 0, 1, GOLD, () -> new ItemStack(Items.GOLDEN_SWORD)));
+        int cards = (int) cap.getOwnedCards().entrySet().stream().filter(e -> e.getValue() > 0 && Cards.byId(e.getKey()) != null).count();
+        if (cards > 0 || Bonds.isIslandOpen(cap)) out.add(line(Kind.CARDS, tr("cards"), tr("cards.text"), cards, Cards.all().size(), CARD, () -> new ItemStack(ModItems.CARD_BOOK.get())));
+        if (live.caldera) out.add(line(Kind.CALDERA, Component.translatable("screen.myhunterxh.phone.gps.caldera"), Component.translatable("screen.myhunterxh.phone.gps.caldera.desc"), 0, 1, STEAM, () -> new ItemStack(Items.BLAST_FURNACE)));
+    }
+}

@@ -43,7 +43,7 @@ Puedes coleccionar las nueve bestias, luchar con cualquiera de ellas y ganarte s
 
 ### La armonía
 
-El afecto es la armonía de cada bestia. Evitar dos contadores para la misma relación. La misión se consulta en la colección sin ocupar el encargo del tablón.
+El afecto es la armonía de cada bestia. Evitar dos contadores para la misma relación. La misión se consulta en el Teléfono y en la colección sin ocupar el encargo del tablón.
 
 **Primera versión para probar.** Se gana +1 por victoria compartida (+5 frente a un jefe), +1 por protegerse una vez al día y +3 por la petición. Repetir el mismo tipo de rival con la misma bestia reduce los puntos a la mitad, redondeando hacia abajo, hasta el día siguiente. El afecto nunca baja.
 

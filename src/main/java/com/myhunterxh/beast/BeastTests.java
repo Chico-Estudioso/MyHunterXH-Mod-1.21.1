@@ -6,6 +6,7 @@ import com.myhunterxh.entity.NenBeasts;
 import com.myhunterxh.fusion.Pair;
 import com.myhunterxh.gacha.Gacha;
 import com.myhunterxh.gametest.MockPlayers;
+import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.NenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -50,6 +51,8 @@ public final class BeastTests {
             }
             h.assertTrue(BeastBonds.draw(p) == null && Gacha.tokens(p) == 1, "Cobró una tirada de más");
             book.choose(Pair.BLOOP);
+            var objective = MissionLog.Bond.of(cap);
+            h.assertTrue(objective.id().equals(Pair.BLOOP.id) && objective.wins() < 0, "Falta la misión de afecto");
             NenBeasts.toggle(p);
             var beast = NenBeasts.active(p);
             h.assertTrue(beast != null && beast.getForm() == Pair.BLOOP && !book.choose(Pair.FENIX), "Cambio sin despedir");
@@ -61,6 +64,11 @@ public final class BeastTests {
             foe.invulnerableTime = 0;
             foe.hurt(p.damageSources().mobAttack(beast), 1000);
             h.assertTrue(book.victories() == 1 && cap.fusion().harmony(Pair.BLOOP) == 91, "Victoria conjunta");
+            var live = new MissionLog.Live(null, null, null, false, 0, net.minecraft.network.chat.CommonComponents.EMPTY,
+                    false, 0, MissionLog.Bond.of(cap));
+            cap.setFollowed(MissionLog.Kind.BEASTS.id());
+            var pinned = MissionLog.followed(cap, live);
+            h.assertTrue(pinned != null && pinned.have() == 1 && pinned.need() == BeastBook.GOAL, "No se sigue la prueba");
             NenBeasts.toggle(p);
             NenBeasts.toggle(p);
             h.assertTrue(book.active() == null && !beast.isAlive(), "Se saltó el descanso");

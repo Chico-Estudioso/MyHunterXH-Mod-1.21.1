@@ -177,6 +177,7 @@ public final class ClanActions {
         if (clan.level() < kind.needs(1)) return Clan.tr("build.level", kind.needs(1));
         // Todo empieza por la Sede.
         if (kind != BuildingKind.SEDE && !clan.has(BuildingKind.SEDE)) return Clan.tr("build.seat_first");
+        if (kind == BuildingKind.PRENSA && !clan.hasPress) return Clan.tr("build.press_first");
         return kind == BuildingKind.PABELLON && !clan.hasMauro ? Clan.tr("build.mauro_first") : null;
     }
 
