@@ -1080,7 +1080,7 @@ Al escapar va a unos 3 bloques por segundo, y quien esprinta, a 5,6: siempre se 
 
 **La trama de Cazarrecompensas** (`plot`). Entre un capítulo y el siguiente pasan diez minutos como poco, y hace falta el grado: el último pide 70 puntos. No acertar cuál es la mentira cuesta 150 Jenny. Acabarla paga diez encargos de caza si se escribe el cartel, y cuatro si uno se queda la lista. Un cuarto cartel al día es de peligro 4 o 5: 3,2 o 4 encargos y 5 o 6 puntos. Con la lista, tres de cada ocho delitos son de gente que no ha hecho nada, y soltarla se paga como entregarla, y además te debe una. **No valen lo mismo en dinero:** el cuarto cartel deja más, y hay que ganárselo cada día; la lista deja menos y ahorra trabajo.
 
-**Los expedientes del Cazador** (`dossier`). Quien viene tiene tres veces la vida y 1,3 veces el golpe de alguien de un cartel igual de peligroso. Paga, en encargos de caza, 1,5 y 0,75 más por punto de peligro: 3 el de peligro 2 y 5,25 el de 5; y da de 4 a 7 puntos. Volver a cazar al mismo pide tres días, y entonces es un punto más peligroso, hasta dos.
+**Los expedientes del Cazador** (`dossier`). Quien viene tiene tres veces la vida de alguien de un cartel igual de peligroso, y pega lo mismo. Los Varela, que son tres, la mitad de vida cada uno. Paga, en encargos de caza, 1,5 y 0,75 más por punto de peligro: 3 el de peligro 2 y 5,25 el de 5; y da de 4 a 7 puntos. Volver a cazar al mismo pide tres días, y entonces es un punto más peligroso, hasta dos.
 
 | Quién | Grado | Peligro | Lo que hace su regla |
 |---|---|---|---|

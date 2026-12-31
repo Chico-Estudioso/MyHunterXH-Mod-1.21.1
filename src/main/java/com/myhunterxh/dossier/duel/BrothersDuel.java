@@ -24,7 +24,11 @@ public final class BrothersDuel extends Duel {
 
     @Override
     public void begin(ServerPlayer p, int danger) {
-        for (Cast cast : rogue.who) enter(p, cast, Math.max(1, danger - 1)).setNoAi(false);
+        for (Cast cast : rogue.who) {
+            CastEntity c = enter(p, cast, Math.max(1, danger - 1));
+            c.toughen(NenConfig.COMMON.dossierHealth.get() * NenConfig.COMMON.dossierBrothers.get(), NenConfig.COMMON.dossierDamage.get());
+            c.setNoAi(false);
+        }
     }
 
     @Override

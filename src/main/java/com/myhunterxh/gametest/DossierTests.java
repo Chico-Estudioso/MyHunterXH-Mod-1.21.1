@@ -107,6 +107,7 @@ public final class DossierTests {
         @Override
         void begin() {
             stand(0, 12);
+            level.setDayTime(1_000); // si se hace de noche, quien viene de día no viene
             Bounties.pin(p, at);
             p.setInvulnerable(true);
             check(Dossiers.refusal(cap(), Rogue.ROEN, 0) != null && Dossiers.refusal(cap(), Rogue.PELL, 0) == null, "Los grados no abren los expedientes que tocan");
@@ -124,9 +125,9 @@ public final class DossierTests {
                 was = state().step();
                 since = ticks;
             }
-            check(ticks - since < 3000, "Se queda parado en " + was);
-            if (StoryDialogue.isPlaying(p)) return;
             Stage it = Dossiers.scene(p);
+            check(ticks - since < 3000, "Se queda parado en " + was + (it == null ? ", sin nadie" : " (" + it.phase() + ")") + " a las " + level.getDayTime() % 24_000);
+            if (StoryDialogue.isPlaying(p)) return;
             switch (was) {
                 case FIELD -> {
                     if (it == null) return;
@@ -186,9 +187,9 @@ public final class DossierTests {
                 return;
             }
             check(early, "Llega sin dar tiempo a preparar el sitio");
-            if (!slipped) { // la primera vez se aleja, y se le escapa
+            if (!slipped) { // la primera vez se aleja, y se le escapa. Cuenta lo lejos que esté de él, no del cebo
                 slipped = true;
-                stand(30 - NenConfig.COMMON.dossierLost.get() - 6, 0);
+                stand(30 - NenConfig.COMMON.dossierLost.get() - 20, 0);
                 return;
             }
             a.duel().foes().forEach(f -> f.setHealth(1));
@@ -292,7 +293,7 @@ public final class DossierTests {
         void fight(Ambush it, Duel duel) {
             CastEntity foe = duel.foes().stream().min(Comparator.comparingDouble(f -> f.distanceToSqr(p))).orElseThrow();
             boolean pays = knows && who == Rogue.MERK && ((DebtDuel) duel).debt() == 0; // le deja cobrar la primera, que es la barata
-            boolean stays = !knows && who == Rogue.SEGUNDA; // no cae en que lo que vuelve es su golpe
+            boolean stays = !knows && who == Rogue.SEGUNDA && swings % 4 < 2; // no cae en que lo que vuelve es su golpe: se come la mitad
             if (!pays && !stays && it.field().isDanger(p.position(), REACT)) {
                 step(way(it.field()), 0);
                 return;
@@ -300,7 +301,10 @@ public final class DossierTests {
             if (knows && duel instanceof DoorsDuel doors && !doors.doors().isEmpty()) {
                 cap().setGyoActiveTicks(20);
                 step(doors.doors().stream().min(Comparator.comparingDouble(d -> d.distanceToSqr(p.position()))).orElseThrow(), 0);
-            } else step(foe.position(), 2);
+            } else if (knows && who == Rogue.OSCOS && duel.phase().equals("dark")) { // la lleva a la luz
+                step(mid, 0);
+                return;
+            } else close(it.field(), foe.position(), 2);
             if (!ready() || foe.distanceTo(p) > 3) return;
             p.setSprinting(knows && who == Rogue.ROEN);
             swing(foe);

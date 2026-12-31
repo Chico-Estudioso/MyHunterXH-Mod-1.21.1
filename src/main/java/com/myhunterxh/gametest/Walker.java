@@ -74,11 +74,22 @@ abstract class Walker {
         p.setDeltaMovement(Vec3.ZERO);
     }
 
-    /** El camino más corto para salir de lo que va a caer. */
+    /** Se acerca, pero no se mete en lo que ve que va a caer. */
+    final void close(CueField field, Vec3 to, double stop) {
+        Vec3 was = p.position();
+        step(to, stop);
+        if (field.isDanger(p.position(), REACT)) p.setPos(was);
+    }
+
+    /** El camino más corto para salir de lo que va a caer. Si hay varios, el que menos se aleja del sitio. */
     final Vec3 way(CueField field) {
-        for (double d = 0.5; d < 9; d += 0.5) for (int i = 0; i < 24; i++) {
-            Vec3 to = p.position().add(Math.cos(i * Math.PI / 12) * d, 0, Math.sin(i * Math.PI / 12) * d);
-            if (!field.isDanger(to, 60)) return to;
+        for (double d = 0.5; d < 9; d += 0.5) {
+            Vec3 best = null;
+            for (int i = 0; i < 24; i++) {
+                Vec3 to = p.position().add(Math.cos(i * Math.PI / 12) * d, 0, Math.sin(i * Math.PI / 12) * d);
+                if (!field.isDanger(to, 0) && (best == null || to.distanceToSqr(mid) < best.distanceToSqr(mid))) best = to;
+            }
+            if (best != null) return best;
         }
         return p.position();
     }

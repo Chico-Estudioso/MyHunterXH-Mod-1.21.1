@@ -302,7 +302,7 @@ public final class FaseTests {
                     say(it, Cast.NADIR);
                 }
             } else if (it.field().isDanger(p.position(), REACT)) step(way(it.field()), 0);
-            else if (he.distanceTo(p) > 3.4) step(he.position(), 3);
+            else if (he.distanceTo(p) > 3.4) close(it.field(), he.position(), 3);
         }
 
         /** Andar hacia él con el aura cerrada, sin nada en la mano y sin apartarse. Antes lo hace todo mal. */

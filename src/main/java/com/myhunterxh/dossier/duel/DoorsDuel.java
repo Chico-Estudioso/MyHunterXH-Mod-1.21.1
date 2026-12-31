@@ -16,7 +16,8 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * «Siete Puertas»: aparece donde haya dejado su marca, y siempre a tu espalda. Las marcas se ven con el Gyo y se rompen pisándolas. Sin ninguna, va a pie como todos.
+ * «Siete Puertas»: aparece donde haya dejado su marca, y siempre a tu espalda. Mientras le quede una, los golpes le pillan yéndose. Las marcas se ven con el Gyo y se
+ * rompen pisándolas. Sin ninguna, va a pie y no se cubre.
  */
 public final class DoorsDuel extends Duel {
 
@@ -69,11 +70,11 @@ public final class DoorsDuel extends Duel {
     @Override
     public float takes(ServerPlayer p, CastEntity who, DamageSource source, float amount) {
         if (doors.isEmpty()) return amount * NenConfig.COMMON.dossierOpen.get().floatValue();
-        if (next > HURT_REST) { // le duele, y se va antes
+        if (next > HURT_REST) { // se va antes
             next = HURT_REST / 2;
             hint(p, who, "hint");
         }
-        return amount;
+        return amount * NenConfig.COMMON.dossierLeaving.get().floatValue();
     }
 
     public List<Vec3> doors() { return List.copyOf(doors); }

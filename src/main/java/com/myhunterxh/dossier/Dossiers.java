@@ -280,10 +280,11 @@ public final class Dossiers {
             NOW.put(p.getUUID(), it);
             STEPS.put(p.getUUID(), s.step());
         } else if (it instanceof Ambush a) {
-            if (a.isFighting() && far > NenConfig.COMMON.dossierLost.get()) {
+            // Se cuenta desde quien pelea, no desde el cebo: a golpes se van alejando los dos y eso no es dejarlo escapar
+            if (a.isFighting() && far > NenConfig.COMMON.dossierLost.get() && (far == Double.MAX_VALUE || a.away(p) > NenConfig.COMMON.dossierLost.get())) {
                 drop(p);
                 slipped(p);
-            } else if (far > see + LEAVE || a.isBroken()) drop(p);
+            } else if (far > see + LEAVE && !a.isFighting() || a.isBroken()) drop(p);
             else a.tick(p, s);
         } else if (far > see + LEAVE && !it.isFighting() || far == Double.MAX_VALUE || it.isBroken()) drop(p);
         else ((Lead) it).tick(p, s);

@@ -57,6 +57,9 @@ public final class Ambush extends Stage {
 
     public @Nullable Duel duel() { return duel; }
 
+    /** Lo lejos que está del que tenga más cerca. */
+    double away(ServerPlayer p) { return duel == null ? 0 : duel.foes().stream().mapToDouble(f -> f.distanceTo(p)).min().orElse(0); }
+
     // ── Esperar ───────────────────────────────────────────────────────────────
 
     /** ¿Es su hora? De día, cualquiera con sol; de noche, cuando ya está oscuro. */
