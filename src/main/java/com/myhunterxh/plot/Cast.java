@@ -13,7 +13,7 @@ public enum Cast {
     /** Los de los expedientes del Cazador ({@link com.myhunterxh.dossier.Rogue}), y quien sabe algo de ellos. */
     PELL, OSCOS, HAZE, BRUNO, BLAS, BENITO, ROEN, MERK, TESTIGO, MATON,
     /** «La fase que quitaron», la de Cazador, y los siete de su foto. */
-    ABEL, NADIR, RUTH, KASIMIR, LIA, ODILE, DALIA, OSVALDO, ABEL_JOVEN, BERTA, HUGO, INES,
+    ABEL, NADIR, RUTH, KASIMIR, LIA, ODILE, DALIA, OSVALDO, ABEL_JOVEN, VESNA_JOVEN, HUGO, INES,
     /** El expediente que deja al acabar. */
     SEGUNDA;
 

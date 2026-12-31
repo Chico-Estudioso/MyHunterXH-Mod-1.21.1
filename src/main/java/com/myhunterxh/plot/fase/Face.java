@@ -11,11 +11,11 @@ import java.util.Locale;
 
 /** Las siete caras de la foto del Examen, de izquierda a derecha, y las siete fichas del archivo. Lo miran la pantalla y el servidor. */
 public enum Face {
-    DALIA(Cast.DALIA, 45, true), OSVALDO(Cast.OSVALDO, 112, true), ABEL(Cast.ABEL_JOVEN, 118, true), BERTA(Cast.BERTA, 77, true),
+    DALIA(Cast.DALIA, 45, true), OSVALDO(Cast.OSVALDO, 112, true), ABEL(Cast.ABEL_JOVEN, 118, true), VESNA(Cast.VESNA_JOVEN, 77, true),
     HUGO(Cast.HUGO, 160, false), INES(Cast.INES, 9, true), NADIR(Cast.NADIR, 201, true);
 
     /** Las fichas, en el orden en que las saca Odile: la que no tiene sello, la última. */
-    public static final List<Face> FILES = List.of(OSVALDO, INES, BERTA, HUGO, DALIA, ABEL, NADIR);
+    public static final List<Face> FILES = List.of(OSVALDO, INES, VESNA, HUGO, DALIA, ABEL, NADIR);
 
     public final Cast who;
     public final int number;

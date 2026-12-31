@@ -535,18 +535,16 @@ def osvaldo():
     return s
 
 
-def berta():
-    """El pelo rojo suelto y gafas. Sin sombrero ni bufanda."""
-    s = someone('berta', PALE, RED, (70, 100, 66), True)
-    lens = (40, 34, 32)
-    for x in (1, 2, 5, 6): s.dot(HAT['f'], x, 5, lens); s.dot(HAT['f'], x, 4, (150, 190, 204) if x in (1, 5) else (122, 162, 180))
-    for x in (0, 3, 4, 7): s.dot(HAT['f'], x, 4, lens)
-    for x, y in ((1, 5), (6, 5), (3, 5)): s.dot(HEAD['f'], x, y, (206, 140, 110))                  # pecas
-    for face in 'rlb': s.fill(HAT[face], RED, 0, 5, 8, 8, 1, 4)
+def vesna_joven():
+    """Vesna hace veinte años: la misma ceja partida, la trenza todavía roja y la moneda al cinto. Sin sombrero, sin gafas y sin bufanda."""
+    s = someone('vesna_joven', TAN, RED, (70, 92, 84), True)
+    s.dot(HEAD['f'], 6, 3, TAN[4]); s.dot(HEAD['f'], 6, 6, TAN[0])
     top = ramp('1e4a48 2a6260 387b78 4b9591 66aeaa')
     s.wrap(BODY, top, low=1, high=4); s.wrap(ARM, top, 0, 5, 1, 3)
-    s.fill(BODY['f'], PALE, 3, 0, 5, 1, 2, 4)
-    belt(s, 8, SHOE, BRASS[4]); s.fill(COAT['l'], SHOE, 0, 8, 3, 11, 2, 4)
+    s.fill(BODY['f'], TAN, 3, 0, 5, 1, 2, 4)
+    belt(s, 8, SHOE, BRASS[4]); s.dot(BODY['f'], 6, 8, BRASS[5]); s.dot(BODY['f'], 6, 9, BRASS[3])
+    for y in range(6): s.dot(COAT['f'], 6, y, RED[4 if y % 2 else 2]); s.dot(COAT['f'], 7, y, RED[2 if y % 2 else 4])  # la trenza, por delante
+    for x in (6, 7): s.dot(COAT['f'], x, 6, SNOW[2])
     s.wrap(LEG, ramp('4a3b28 5f4d36 756046'), 0, 8, 0, 2); s.wrap(LEG, SHOE, 8, 12, 1, 3, 'd')
     return s
 
@@ -600,7 +598,7 @@ def segunda():
 
 CAST = [vesna, elio, bruna, teo, aldana, mensajero, tinta, impresor,
         pell, oscos, haze, bruno, blas, benito, roen, merk, testigo, maton,
-        abel, nadir, ruth, kasimir, lia, odile, dalia, osvaldo, abel_joven, berta, hugo, ines, segunda]
+        abel, nadir, ruth, kasimir, lia, odile, dalia, osvaldo, abel_joven, vesna_joven, hugo, ines, segunda]
 
 if __name__ == '__main__':
     os.makedirs(TEXTURES, exist_ok=True)
