@@ -1,6 +1,7 @@
 package com.myhunterxh.common.registry;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.entity.MafiaBossEntity;
 import com.myhunterxh.entity.WantedEntity;
 import com.myhunterxh.entity.WorldNpcEntity;
@@ -201,8 +202,13 @@ public final class ModWorldNpcs {
     public static final Supplier<EntityType<WantedEntity>> BUSCADO = NPCS.register("buscado",
             () -> EntityType.Builder.of(WantedEntity::new, MobCategory.CREATURE).sized(0.6F, 1.95F).clientTrackingRange(10).build(key("buscado")));
 
+    /** Alguien de la trama de una profesión (plot/Cast). Lo pone su escena: suelto no aparece nunca. */
+    public static final Supplier<EntityType<CastEntity>> PERSONAJE = NPCS.register("personaje",
+            () -> EntityType.Builder.of(CastEntity::new, MobCategory.CREATURE).sized(0.6F, 1.95F).clientTrackingRange(10).build(key("personaje")));
+
     static {
         DEFS.put("buscado", new NpcDef(MyHunterXH.id("textures/entity/buscado/gabardina_0.png"), false, true, false, true, NenType.ENHANCER, HunterRank.HUNTER, 28.0, 3.2, 0.3, 3));
+        DEFS.put("personaje", new NpcDef(MyHunterXH.id("textures/entity/personaje/vesna.png"), false, true, false, true, NenType.ENHANCER, HunterRank.HUNTER, 28.0, 3.2, 0.3, 3));
         // El jefe usa WorldNpcEntity.registerGoals/getTextureLocation, asi que necesita def.
         DEFS.put("jefe_mafioso", new NpcDef(
                 MyHunterXH.id("textures/entity/jefe_mafioso.png"), true, false, false, false, null, null,

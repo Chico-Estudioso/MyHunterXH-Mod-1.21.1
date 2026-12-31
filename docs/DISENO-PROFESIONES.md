@@ -92,7 +92,7 @@ Su aura no se le manda a la pantalla de nadie: solo la sabe quien mira con el Gy
 
 ## La trama
 
-🟦 **Confirmada por el autor el 2026-12-31. Aún sin construir.** Un capítulo por grado, con lo que ya se juega arriba. No toca a nadie de la historia principal ni muere nadie.
+🔨 **Confirmada por el autor el 2026-12-31, y ya se juega.** El guion, frase por frase, y cómo está hecha: [`GUION-CARTEL-EN-BLANCO.md`](GUION-CARTEL-EN-BLANCO.md). Un capítulo por grado, con lo que ya se juega arriba. No toca a nadie de la historia principal ni muere nadie.
 
 **Un cartel sin nombre, sin cara y sin delito, que lleva años en el tablón.** Cada año paga más, y quien lo acepta vuelve diciendo que no lo encontró.
 
@@ -104,4 +104,4 @@ Su aura no se le manda a la pantalla de nadie: solo la sabe quien mira con el Gy
 | IV | **Quién paga** | Sigues el dinero. El cartel lo paga la misma persona a la que buscan |
 | V | **La pregunta** | Lo encuentras. Quería a alguien que preguntara antes de pegar, para dejarle lo que guarda: la lista de la gente que fue buscada sin haber hecho nada. Tu maestra fue la primera que lo dejó ir. Lo entregas, o rompes el cartel y sigues tú con la lista |
 
-Personajes nuevos: **quien te enseña** y **quien está en el cartel**. Los nombres, al construirla (TR5).
+**Lo que deja,** según cómo se acabe: un cuarto cartel cada día, o la lista, con la que se ve quién no ha hecho nada y dejarlo ir se paga igual. Ninguna de las dos pega más fuerte.

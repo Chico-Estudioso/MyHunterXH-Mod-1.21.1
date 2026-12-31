@@ -11,6 +11,7 @@ import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.HeavensArena;
 import com.myhunterxh.party.Parties;
+import com.myhunterxh.plot.Plots;
 import com.myhunterxh.story.IntroSequence;
 import com.myhunterxh.story.underworld.UnderworldStory;
 import net.minecraft.core.BlockPos;
@@ -63,6 +64,7 @@ public final class PhoneLogic {
             case "gps" -> locate(sp, parts[1]);
             case "follow" -> follow(sp, parts[1]);
             case "bounty" -> Bounties.handle(sp, parts[1]);
+            case "plot" -> Plots.handle(sp, parts[1]);
             case "party" -> Parties.handle(sp, parts[1]);
             case "coliseum" -> {
                 if (parts[1].equals("fight")) HeavensArena.requestBout(sp);

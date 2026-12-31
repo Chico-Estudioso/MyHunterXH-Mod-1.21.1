@@ -42,7 +42,8 @@ public final class ModEntityRenderers {
         for (Supplier<EntityType<WorldNpcEntity>> npc : ModWorldNpcs.npcTypes()) {
             event.registerEntityRenderer(npc.get(), NenNpcRenderer::new);
         }
-        event.registerEntityRenderer(ModWorldNpcs.BUSCADO.get(), WantedRenderer::new);
+        event.registerEntityRenderer(ModWorldNpcs.BUSCADO.get(), SceneRenderer::new);
+        event.registerEntityRenderer(ModWorldNpcs.PERSONAJE.get(), SceneRenderer::new);
         event.registerEntityRenderer(ModWorldNpcs.JEFE_MAFIOSO.get(), NenNpcRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.CLAN_BANNER_ENTITY.get(), ClanBannerRenderer::new);
     }

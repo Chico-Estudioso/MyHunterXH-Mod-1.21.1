@@ -4,6 +4,7 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.entity.CandidateEntity;
+import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.entity.ExaminerEntity;
 import com.myhunterxh.entity.MafiaBossEntity;
 import com.myhunterxh.entity.MentorEntity;
@@ -43,6 +44,7 @@ public final class ModEntityAttributes {
                             .getKey(npc.get()).getPath())).build());
         }
         event.put(ModWorldNpcs.BUSCADO.get(), WantedEntity.createAttributes().build());
+        event.put(ModWorldNpcs.PERSONAJE.get(), CastEntity.createAttributes().build());
         event.put(ModWorldNpcs.JEFE_MAFIOSO.get(), MafiaBossEntity.createAttributes().build());
     }
 }

@@ -190,9 +190,13 @@ public final class Happenings {
 
     /** ¿Es buen momento? En la superficie, en paz y sin nada a medias. */
     private static boolean isIdle(ServerPlayer p, INenCapability cap) {
-        return p.isAlive() && !p.isSpectator() && of(p) == null && !CustomHatsuCast.isInCombat(cap) && !StoryEncounters.isFighting(p)
-                && !BossArena.isInFight(p.getUUID()) && !ColiseumTravel.isInside(p)
+        return of(p) == null && isCalm(p, cap)
                 && p.serverLevel().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getBlockX(), p.getBlockZ()) - p.getY() < 10;
+    }
+
+    /** En paz: ni peleando ni en mitad de un combate de la historia. */
+    public static boolean isCalm(ServerPlayer p, INenCapability cap) {
+        return p.isAlive() && !p.isSpectator() && !CustomHatsuCast.isInCombat(cap) && !StoryEncounters.isFighting(p) && !BossArena.isInFight(p.getUUID()) && !ColiseumTravel.isInside(p);
     }
 
     static void tick(MinecraftServer server) {

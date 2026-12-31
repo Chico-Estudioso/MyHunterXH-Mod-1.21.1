@@ -22,6 +22,8 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.RivalSheets;
 import com.myhunterxh.nen.technique.Stances;
+import com.myhunterxh.plot.Plot;
+import com.myhunterxh.plot.cartel.CartelEnBlanco;
 import com.myhunterxh.prestige.Pouch;
 import com.myhunterxh.story.StoryChoices;
 import net.minecraft.core.BlockPos;
@@ -43,6 +45,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
+import java.util.stream.LongStream;
 
 /** Los carteles de «Se busca»: que las tres pistas basten siempre, y un caso jugado entero por cada camino. */
 @GameTestHolder(MyHunterXH.MOD_ID)
@@ -94,8 +97,9 @@ public final class BountyTests {
     public static void postersOfTheDay(GameTestHelper helper) {
         for (int n = 0; n < 300; n++) {
             UUID who = new UUID(n * 31L + 7, n * 17L);
-            List<Poster> today = Poster.today(who, n);
-            check(helper, today.equals(Poster.today(who, n)) && !today.equals(Poster.today(who, n + 1)), "Los carteles no cambian de un día a otro, o cambian solos");
+            List<Poster> today = Poster.today(who, n, Poster.DAILY), more = Poster.today(who, n, Poster.DAILY + 1);
+            check(helper, more.subList(0, Poster.DAILY).equals(today) && more.size() == Poster.DAILY + 1 && more.getLast().danger() >= 4, "El cuarto cartel cambia los otros tres, o no es de los difíciles: " + more);
+            check(helper, today.equals(Poster.today(who, n, Poster.DAILY)) && !today.equals(Poster.today(who, n + 1, Poster.DAILY)), "Los carteles no cambian de un día a otro, o cambian solos");
             check(helper, today.size() == Poster.DAILY && today.get(0).danger() <= 2 && today.get(1).danger() >= 2 && today.get(1).danger() <= 3 && today.get(2).danger() >= 3 && today.get(2).danger() <= Poster.TOP, "Peligros: " + today);
         }
         for (Look.Outfit outfit : Look.Outfit.values()) for (int face = 0; face < Look.FACES; face++) {
@@ -291,6 +295,28 @@ public final class BountyTests {
             check(helper, !h.state().isOpen() && h.state().favours() == 1 && h.state().caught() == 0 && h.cap().getJenny() == jenny, "Dejarlo ir paga, o no se queda a deber nada");
             Bounties.summon(h.p, 1);
             check(helper, h.state().knows(Clue.TRINKET) && h.state().clues() == 1 && h.state().favours() == 0, "Quien debía una no la devuelve");
+            h.bye();
+        }).thenSucceed();
+    }
+
+    /** Con la lista de Elio en la mano, dejar ir a quien no ha hecho nada se paga igual que entregarlo. */
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = 1200)
+    public static void theListPays(GameTestHelper helper) {
+        Hunt h = new Hunt(helper, 2);
+        Bounties.handle(h.p, "drop");
+        Poster clean = LongStream.range(1, 200).mapToObj(seed -> new Poster(seed, 2)).filter(Poster::isInnocent).findFirst().orElseThrow();
+        check(helper, !Bounties.knowsInnocent(h.cap(), clean), "Sin la lista ya se sabe quién no ha hecho nada");
+        Plot.CARTEL.state(h.cap()).note(CartelEnBlanco.END, 2);
+        Bounties.begin(h.p, clean, true);
+        helper.startSequence().thenWaitUntil(() -> h.until("witness/wait")).thenExecute(() -> h.talk(h.now().people().getFirst(), 1)).thenWaitUntil(() -> h.until("fire/wait")).thenExecute(() -> {
+            h.talk(h.wanted(), 0);
+            h.p.setInvulnerable(true);
+            for (int i = 0; i < 20 && h.now().state().equals("fire/fight"); i++) h.hit(h.wanted(), 100_000);
+            Pursuits.talk(h.p, h.wanted());
+            h.until("cuffed/cuffed");
+            int jenny = h.cap().getJenny(), pay = Bounties.worth(h.cap(), 2).jenny();
+            StoryChoices.answer(h.p, StoryChoices.openTicket(h.p), 1);
+            check(helper, h.cap().getJenny() - jenny == pay && h.state().favours() == 1 && h.cap().getActiveRolePrestige() == Bounties.points(2), "Con la lista, dejarlo ir paga " + (h.cap().getJenny() - jenny) + " de " + pay);
             h.bye();
         }).thenSucceed();
     }

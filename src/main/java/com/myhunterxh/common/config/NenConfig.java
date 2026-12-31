@@ -685,6 +685,8 @@ public final class NenConfig {
 
     // Carteles de «Se busca» (bounty/): lo que pagan, lo duros que son y cuánto aguantan antes de rendirse
     public final ModConfigSpec.DoubleValue[] bountyPay, bountyHealth, bountyDamage;
+    public final ModConfigSpec.IntValue plotRest, plotMistake, plotLegs, plotBurns;
+    public final ModConfigSpec.DoubleValue plotNear, plotFar, plotInkLeaves, plotPay, plotPayList;
     public final ModConfigSpec.DoubleValue bountyBeaten, bountySurprise, bountyRunsAt, bountyRun, bountyYields, bountyRises, bountyLost;
     public final ModConfigSpec.IntValue bountyDark, bountyRunTicks, bountyCornered;
 
@@ -1582,6 +1584,18 @@ public final class NenConfig {
         bountyCornered = b.comment("Ticks que esta acorralado: es cuando se le ponen las esposas.").defineInRange("cornered_ticks", 140, 20, 6000);
         bountyRises = b.comment("Vida con la que se rehace si nadie se las pone (0-1).").defineInRange("rises", 0.3, 0.05, 1.0);
         bountyLost = b.comment("Bloques a los que se le pierde de vista.").defineInRange("lost_blocks", 48.0, 16.0, 256.0);
+        b.pop();
+
+        b.comment("Las tramas de las profesiones.").push("plot");
+        plotRest = b.comment("Minutos entre un capitulo y el siguiente, como poco.").defineInRange("rest_minutes", 10, 0, 1440);
+        plotMistake = b.comment("El cartel en blanco: Jenny que cuesta no acertar cual es la mentira.").defineInRange("mistake", 150, 0, 100000);
+        plotLegs = b.comment("El cartel en blanco: tramos que anda quien lleva el sobre.").defineInRange("legs", 5, 1, 20);
+        plotNear = b.comment("El cartel en blanco: a cuantos bloques te ve quien lleva el sobre. Con Zetsu, la mitad.").defineInRange("near", 9.0, 2.0, 32.0);
+        plotFar = b.comment("El cartel en blanco: a cuantos bloques se te pierde.").defineInRange("far", 38.0, 16.0, 64.0);
+        plotInkLeaves = b.comment("El cartel en blanco: vida con la que se va Tinta en el cruce (0-1).").defineInRange("ink_leaves", 0.35, 0.05, 1.0);
+        plotBurns = b.comment("El cartel en blanco: ticks que aguanta una estanteria con una antorcha.").defineInRange("burn_ticks", 160, 20, 6000);
+        plotPay = b.comment("El cartel en blanco: lo que paga acabarla escribiendo el cartel, en encargos de caza.").defineInRange("pay", 10.0, 0.0, 1000.0);
+        plotPayList = b.comment("El cartel en blanco: lo que paga acabarla quedandose con la lista, en encargos de caza.").defineInRange("pay_list", 4.0, 0.0, 1000.0);
         b.pop();
 
         b.comment("Forajido (Outlaw): recompensa por su cabeza (bounty volatil que sube al matar y decae)")

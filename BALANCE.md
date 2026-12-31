@@ -1078,6 +1078,8 @@ Medido en la CI, con el equipo que se lleva a cada nivel:
 
 Al escapar va a unos 3 bloques por segundo, y quien esprinta, a 5,6: siempre se le coge.
 
+**La trama de Cazarrecompensas** (`plot`). Entre un capítulo y el siguiente pasan diez minutos como poco, y hace falta el grado: el último pide 70 puntos. No acertar cuál es la mentira cuesta 150 Jenny. Acabarla paga diez encargos de caza si se escribe el cartel, y cuatro si uno se queda la lista. Un cuarto cartel al día es de peligro 4 o 5: 3,2 o 4 encargos y 5 o 6 puntos. Con la lista, tres de cada ocho delitos son de gente que no ha hecho nada, y soltarla se paga como entregarla, y además te debe una. **No valen lo mismo en dinero:** el cuarto cartel deja más, y hay que ganárselo cada día; la lista deja menos y ahorra trabajo.
+
 **Enemigos enormes** (`giants`). Kolumflower tiene 1200 de vida y 25 más por nivel; PilarDeath, 1400 y 20 más. Cerrados, un golpe tuyo les quita como mucho un 4 % de la vida; abiertos, un 10 %, y un 16 % si se abren del todo. Quieto se cae en 37 y 55 s, con 13 golpes; jugando bien se ganan en 54 y 70 s. La tabla, en [`DISENO-GIGANTES.md`](docs/DISENO-GIGANTES.md#lo-medido).
 
 ## Pendientes de balance (ideas)

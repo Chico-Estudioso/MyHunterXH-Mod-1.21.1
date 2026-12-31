@@ -4,7 +4,9 @@ import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.network.FusionLookPacket.Act;
 import com.myhunterxh.network.SelectRolePacket;
+import com.myhunterxh.plot.Plot;
 import com.myhunterxh.prestige.PrestigeTool;
 import com.myhunterxh.profession.Professions;
 import net.minecraft.client.gui.GuiGraphics;
@@ -93,7 +95,9 @@ public class RoleSelectScreen extends PickScreen {
         steps(g, r, grade, x + w, ty);
         ty = part(g, tr("earns"), Component.translatable(r.getTranslationKey() + ".earns"), x, ty + 14, w);
         ty = part(g, tr("at", Professions.roman(Math.max(1, grade))), Professions.perk(r, Math.max(1, grade)), x, ty, w);
-        if (grade < Professions.TOP) part(g, tr("at", Professions.roman(Professions.TOP)), Professions.perk(r, Professions.TOP), x, ty, w);
+        if (grade < Professions.TOP) ty = part(g, tr("at", Professions.roman(Professions.TOP)), Professions.perk(r, Professions.TOP), x, ty, w);
+        Plot plot = Plot.of(r);
+        if (plot != null) part(g, tr("plot"), plot.tr("hook"), x, ty, w);
         if (!acts().isEmpty()) g.drawString(this.font, tr(owned() ? "again" : "final"), x, y + h - 29, sure == r ? BAD : DIM, false);
     }
 

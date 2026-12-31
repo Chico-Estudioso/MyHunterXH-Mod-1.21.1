@@ -202,4 +202,13 @@ public abstract class Happening {
         }
         return level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, want);
     }
+
+    /** El suelo de ese sitio, por si hay cuesta. */
+    public static Vec3 ground(ServerLevel level, Vec3 want) {
+        BlockPos.MutableBlockPos pos = BlockPos.containing(want).mutable().move(0, 4, 0);
+        for (int i = 0; i < 9; i++, pos.move(Direction.DOWN)) {
+            if (level.getBlockState(pos).getCollisionShape(level, pos).isEmpty() && level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)) return new Vec3(want.x, pos.getY(), want.z);
+        }
+        return want;
+    }
 }

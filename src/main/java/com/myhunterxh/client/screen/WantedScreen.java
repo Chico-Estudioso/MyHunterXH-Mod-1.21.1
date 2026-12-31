@@ -10,7 +10,10 @@ import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.mission.Missions;
 import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.network.FusionLookPacket.Act;
 import com.myhunterxh.network.PhoneActionPacket;
+import com.myhunterxh.plot.Plot;
+import com.myhunterxh.plot.cartel.CartelEnBlanco;
 import com.myhunterxh.profession.Professions;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -41,12 +44,16 @@ public class WantedScreen extends NenScreen {
 
     private int left() { return (this.width - W) / 2; }
     private int top() { return (this.height - H) / 2; }
-    private int cardW() { return (W - 16 - GAP * (Poster.DAILY - 1)) / Poster.DAILY; }
+    /** Cuántos papeles hay colgados: los de hoy y, en su trama, el que nadie coge. */
+    private int hung() { return daily() + (hangs() ? 1 : 0); }
+    private int daily() { return ClientNenData.localPlayer() == null ? Poster.DAILY : Bounties.daily(ClientNenData.localPlayer()); }
+    private static boolean hangs() { return ClientNenData.localPlayer() != null && CartelEnBlanco.isHung(ClientNenData.localPlayer()); }
+    private int cardW() { return (W - 16 - GAP * (hung() - 1)) / hung(); }
     private int cardX(int i) { return left() + 8 + i * (cardW() + GAP); }
 
     private long day() { return this.minecraft == null || this.minecraft.level == null ? 0 : Bounties.day(this.minecraft.level); }
 
-    private List<Poster> today() { return this.minecraft == null || this.minecraft.player == null ? List.of() : Poster.today(this.minecraft.player.getUUID(), day()); }
+    private List<Poster> today() { return this.minecraft == null || this.minecraft.player == null ? List.of() : Poster.today(this.minecraft.player.getUUID(), day(), daily()); }
 
     @Override
     public void onClose() { if (this.minecraft != null) this.minecraft.setScreen(in); }
@@ -71,6 +78,7 @@ public class WantedScreen extends NenScreen {
         else {
             List<Poster> today = today();
             for (int i = 0; i < today.size(); i++) card(g, cap, today.get(i), i, cardX(i), t + HEAD + 15, cardW(), H - HEAD - 23);
+            if (hangs()) blank(g, cap, cardX(today.size()), t + HEAD + 15, cardW(), H - HEAD - 23);
         }
         drawActs(g, mouseX, mouseY);
         super.render(g, mouseX, mouseY, partial);
@@ -113,11 +121,23 @@ public class WantedScreen extends NenScreen {
         NenUI.image(g, NOBODY, px, py, 48, 48, 0, 0, 32, 32, 32, 32, 0xFFFFFFFF);
         fit(g, poster.name(), x + w / 2, y + 81, w - 12, INK);
         danger(g, poster.danger(), x + w / 2 - 22, y + 91);
-        lines(g, poster.crime(), x + 8, y + 103, w - 16, 5, INK);
+        int ty = lines(g, poster.crime(), x + 8, y + 103, w - 16, 5, INK);
+        if (Bounties.knowsInnocent(cap, poster)) lines(g, Bounties.tr("innocent"), x + 8, ty + 1, w - 16, 2, 0xFF2E6B34);
         Missions.Pay pay = Bounties.worth(cap, poster.danger());
         fit(g, Bounties.tr("reward", pay.jenny()), x + w / 2, y + h - 47, w - 12, RED);
         fit(g, Bounties.tr(cap.getHunterRole() == HunterRole.BOUNTY ? "reward.more" : "reward.xp", pay.xp(), Bounties.points(poster.danger())), x + w / 2, y + h - 36, w - 12, FADED);
         if (why != null) fit(g, why, x + w / 2, y + h - 17, w - 10, INK);
+    }
+
+    /** El que nadie coge: sin nombre, sin cara y sin delito. */
+    private void blank(GuiGraphics g, INenCapability cap, int x, int y, int w, int h) {
+        paper(g, x, y, w, h, true);
+        int px = x + w / 2 - 24, py = y + 27;
+        g.fill(px - 2, py - 2, px + 50, py + 50, INK);
+        g.fillGradient(px - 1, py - 1, px + 49, py + 49, 0xFFD8C08C, 0xFFA88C5C);
+        fit(g, Plot.CARTEL.tr("2.card.name"), x + w / 2, y + 81, w - 12, FADED);
+        lines(g, Plot.CARTEL.tr("2.card.crime"), x + 8, y + 103, w - 16, 3, FADED);
+        fit(g, Bounties.tr("reward", CartelEnBlanco.pays(cap)), x + w / 2, y + h - 47, w - 12, RED);
     }
 
     // ── El que se lleva ───────────────────────────────────────────────────────
@@ -197,6 +217,7 @@ public class WantedScreen extends NenScreen {
             String take = "take:" + i;
             if (Bounties.refusal(cap, i, today.get(i), day()) == null) out.add(new Act(Bounties.tr("take"), cardX(i) + 8, y + 1, cardW() - 16, 16, true, () -> send(take)));
         }
+        if (hangs()) out.add(new Act(Plot.CARTEL.tr("2.card.take"), cardX(today.size()) + 8, y + 1, cardW() - 16, 16, true, () -> PacketDistributor.sendToServer(new PhoneActionPacket("plot:take"))));
         return out;
     }
 

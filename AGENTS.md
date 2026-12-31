@@ -191,6 +191,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     una sola persona** (`BountyTests.threeCluesAreEnough`), y su aura no se manda a la pantalla. Lo que hay en el mundo lo pone y lo recoge `Pursuit`. Mirar las líneas `BUSCADO` y las fotos `cartel*` de la CI. Para probar: `/hxh buscado [peligro]`.
 69. **Enemigos enormes** (`giant/`, `docs/DISENO-GIGANTES.md`): uno nuevo es una entrada en `GiantKind` con los tiempos de su animación, su clase que hereda de `GiantFight` y sus textos. **Cada golpe es un gesto que su modelo ya tiene** y cae cuando él lo da (`GiantTests.gesturesMatchTheModel`). Qué es un jefe se
     pregunta con `entity/Boss.is`, nunca con `NenMentor`. Los avisos del suelo son de `CueField`. Mirar las líneas `GIGANTE` y las fotos `gigante-*` de la CI. Su sitio en la historia espera a las K1 a K5. Para probar: `/hxh gigante <cuál>`.
+70. **Tramas de las profesiones** (`plot/`, `docs/PROPUESTA-TRAMAS.md`): cuándo llama alguien y dónde pasa cada parte lo dice solo `Plots`; qué pasa, el `Script` de cada una, y lo que hay en el mundo, sus `Scene`. Una parte nueva es un nombre en `beats()` con sus dos textos (`goal.` y `next.`); un personaje, una
+    entrada en `Cast`, su cara de `art_templates/plots/generar.py` y su línea en `Speaker`. **Nunca puede quedarse parada** ni matar a nadie de ella, y su premio no pega más fuerte. El guion se escribe antes, y si una frase cambia en el juego, cambia en el guion. Mirar las líneas `TRAMA` y las fotos `trama-*` de la CI. Para probar: `/hxh trama <capítulo>`.
 
 ## Estado del proyecto (traspaso de sesión)
 

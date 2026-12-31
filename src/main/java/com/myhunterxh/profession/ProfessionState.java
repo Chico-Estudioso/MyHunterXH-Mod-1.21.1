@@ -1,6 +1,10 @@
 package com.myhunterxh.profession;
 
+import java.util.EnumMap;
+import java.util.Map;
 import com.myhunterxh.bounty.BountyState;
+import com.myhunterxh.plot.Plot;
+import com.myhunterxh.plot.PlotState;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.core.BlockPos;
@@ -20,10 +24,14 @@ public final class ProfessionState {
     /** El cartel de «Se busca» que lleva entre manos, sea de la profesión que sea. */
     private final BountyState bounty = new BountyState();
 
+    /** Por dónde va en la trama de cada una. */
+    private final Map<Plot, PlotState> plots = new EnumMap<>(Plot.class);
+
     public int life() { return life; }
     public void setLife(int life) { this.life = Math.max(0, life); }
 
     public BountyState bounty() { return bounty; }
+    public PlotState plot(Plot which) { return plots.computeIfAbsent(which, w -> new PlotState()); }
 
     /** Suma uno, y dice si con ese se completa la cuenta. */
     boolean beat(int each) {
@@ -50,6 +58,9 @@ public final class ProfessionState {
         tag.putDouble("healed", healed);
         tag.putLongArray("found", found.toLongArray());
         tag.put("bounty", bounty.save());
+        CompoundTag told = new CompoundTag();
+        plots.forEach((plot, s) -> told.put(plot.id(), s.save()));
+        tag.put("plots", told);
         return tag;
     }
 
@@ -67,6 +78,9 @@ public final class ProfessionState {
         found.clear();
         for (long at : tag.getLongArray("found")) found.add(at);
         bounty.load(tag.getCompound("bounty"));
+        plots.clear();
+        CompoundTag told = tag.getCompound("plots");
+        for (Plot plot : Plot.values()) if (told.contains(plot.id())) plot(plot).load(told.getCompound(plot.id()));
     }
 
     public void copyFrom(ProfessionState other) { load(other.save()); }

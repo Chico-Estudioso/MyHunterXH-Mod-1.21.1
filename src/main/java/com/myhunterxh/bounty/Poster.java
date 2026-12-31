@@ -6,6 +6,7 @@ import net.minecraft.util.RandomSource;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -19,6 +20,11 @@ public record Poster(long seed, int danger) {
     public static final int TOP = 5;
     /** Los que hay cada día. */
     public static final int DAILY = 3;
+    /** El primero de alguien que empieza: lo escoge Vesna (plot/cartel) y tiene sus propios textos. */
+    public static final Poster LESSON = new Poster(0x5E57A701L, 1);
+    /** De qué se acusa a quien no ha hecho nada, para quien tiene la lista de Elio. */
+    private static final Set<Integer> INNOCENT = Set.of(1, 3, 7);
+
     public static final int NAMES = 12, CRIMES = 8, ALIBIS = 8;
 
     /** Los tipos que puede tener quien se busca: los que se ven con el Gyo. */
@@ -33,16 +39,17 @@ public record Poster(long seed, int danger) {
      */
     public record Case(int name, int crime, Look wanted, List<Look> suspects, int guilty, Look witness) {}
 
-    /** Los tres de alguien para hoy: uno fácil, uno normal y uno difícil. */
-    public static List<Poster> today(UUID who, long day) {
+    /** Los de alguien para hoy: uno fácil, uno normal, uno difícil y, a quien se ha ganado el cuarto, uno de los peores. */
+    public static List<Poster> today(UUID who, long day, int many) {
         List<Poster> out = new ArrayList<>();
-        for (int i = 0; i < DAILY; i++) {
+        for (int i = 0; i < many; i++) {
             RandomSource r = RandomSource.create(who.getMostSignificantBits() ^ who.getLeastSignificantBits() * 31 ^ day * 0x9E3779B97F4A7C15L ^ i * 0x5851F42D4C957F2DL);
             r.nextLong();
             out.add(new Poster(r.nextLong(), switch (i) {
                 case 0 -> 1 + r.nextInt(2);
                 case 1 -> 2 + r.nextInt(2);
-                default -> 3 + r.nextInt(3);
+                case 2 -> 3 + r.nextInt(3);
+                default -> 4 + r.nextInt(2);
             }));
         }
         return out;
@@ -76,6 +83,12 @@ public record Poster(long seed, int danger) {
         return out;
     }
 
-    public Component name() { return Bounties.tr("name." + open().name()); }
-    public Component crime() { return Bounties.tr("crime." + open().crime()); }
+    public boolean isLesson() { return seed == LESSON.seed; }
+    public boolean isInnocent() { return isLesson() || INNOCENT.contains(open().crime()); }
+
+    public Component name() { return Bounties.tr("name." + (isLesson() ? "lesson" : open().name())); }
+    public Component crime() { return Bounties.tr("crime." + text()); }
+    /** Lo que cuenta al cogerlo. */
+    public Component plea() { return Bounties.tr("plea." + text()); }
+    private String text() { return isLesson() ? "lesson" : String.valueOf(open().crime()); }
 }

@@ -1,13 +1,13 @@
 # Las tramas de las seis profesiones
 
-Pedidas por el autor el 2026-12-31 y **confirmadas todas (🟦) ese mismo día**. Ninguna está construida todavía. Al acabar cada una [se elige un premio](#el-premio-de-acabar-una-trama-). Cómo se juega cada profesión y sus grados, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md).
+Pedidas por el autor el 2026-12-31 y **confirmadas todas (🟦) ese mismo día**. La de Cazarrecompensas [ya se juega](GUION-CARTEL-EN-BLANCO.md) 🔨; las otras cinco, todavía no. Al acabar cada una [se elige un premio](#el-premio-de-acabar-una-trama-). Cómo se juega cada profesión y sus grados, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md).
 
 ## De un vistazo
 
 | | La trama | La frase que se lee al elegirla | Lo que haces |
 |---|---|---|---|
 | 🟦 | **Cazador** · La fase que quitaron | Alguien caza Cazadores, y tu número ya ha salido | Descubrir la regla de cada malo, y acabar con él |
-| 🟦 | **Cazarrecompensas** · El cartel en blanco | Un cartel sin nombre que nadie quiere volver a coger | Encontrar a alguien y cogerlo vivo |
+| 🔨 | **Cazarrecompensas** · El cartel en blanco | Un cartel sin nombre que nadie quiere volver a coger | Encontrar a alguien y cogerlo vivo |
 | 🟦 | **Forajido** · El nombre | Te buscan por un golpe que no has dado. Y era buenísimo | Planear un robo y salir corriendo |
 | 🟦 | **Cazador de Tesoros** · Siempre llega antes | Cada tumba que abres ya está vacía, y dentro hay una nota para ti | Leer las trampas antes de pisarlas |
 | 🟦 | **Médico** · La misma cuenta | Alguien cura gratis a pueblos enteros. En otro sitio enferma la misma gente | Saber qué tiene cada cual antes de que sea tarde |

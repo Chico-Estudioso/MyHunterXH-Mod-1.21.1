@@ -6,6 +6,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.entity.AbstractNenNpc.Posture;
+import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.entity.WantedEntity;
 import com.myhunterxh.happening.Happening;
 import com.myhunterxh.hatsu.Dust;
@@ -14,11 +15,15 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.AuraLook;
 import com.myhunterxh.nen.technique.GyoHandler;
+import com.myhunterxh.plot.Cast;
+import com.myhunterxh.plot.Plot;
+import com.myhunterxh.plot.Plots;
+import com.myhunterxh.plot.Scene;
 import com.myhunterxh.prestige.Pouch;
 import com.myhunterxh.story.BlockKeeper;
 import com.myhunterxh.story.StoryChoices;
+import com.myhunterxh.story.StoryDialogue;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.CommonComponents;
@@ -29,7 +34,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -55,7 +59,7 @@ public final class Pursuit {
 
     private static final double SEATS = 2.4, HEARS = 12, NEAR = 8;
     /** Lo que tarda en irse quien ya no pinta nada. */
-    private static final int GOES = 140;
+    private static final int GOES = 140, LISTENS = 700;
     /** Lo que tarda en ponerse en marcha después de las dos pistas de la hoguera. */
     private static final int THINKS = 50;
 
@@ -71,11 +75,13 @@ public final class Pursuit {
     private final RandomSource random;
 
     private @Nullable WantedEntity wanted;
+    /** Vesna, en el primero de todos. */
+    private @Nullable CastEntity teacher;
     private @Nullable ItemEntity left;
     private Phase phase = Phase.WAIT;
     /** Lo que le queda corriendo, acorralado o sin salir de la sorpresa. */
     private int timer, dark;
-    private int going = -1, scatter = -1, thinks = -1;
+    private int going = -1, scatter = -1, thinks = -1, listens = LISTENS;
     private boolean touched, rose, freed;
 
     Pursuit(ServerPlayer p, BountyState s, ServerLevel level) {
@@ -99,7 +105,7 @@ public final class Pursuit {
             case WITNESS -> place(it.witness(), mid, p.position()).setNoAi(true);
             case CAMP -> {
                 blocks.set(at, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, false));
-                Vec3 lies = ground(mid.add(1.3, 0, 0.6));
+                Vec3 lies = Happening.ground(level, mid.add(1.3, 0, 0.6));
                 left = new ItemEntity(level, lies.x, lies.y + 0.1, lies.z, it.wanted().trinket().stack(), 0, 0, 0);
                 left.setNeverPickUp();
                 left.setUnlimitedLifetime();
@@ -109,12 +115,13 @@ public final class Pursuit {
                 blocks.set(at, Blocks.CAMPFIRE.defaultBlockState());
                 for (int i = 0; i < it.suspects().size(); i++) {
                     double a = Math.PI * 2 * (i + 0.5) / it.suspects().size();
-                    WantedEntity who = place(it.suspects().get(i), ground(mid.add(Math.cos(a) * SEATS, 0, Math.sin(a) * SEATS)), mid);
+                    WantedEntity who = place(it.suspects().get(i), Happening.ground(level, mid.add(Math.cos(a) * SEATS, 0, Math.sin(a) * SEATS)), mid);
                     if (i == it.guilty()) (wanted = who).measure(p, poster.danger(), it.wanted().aura(), random);
                     else who.glow(it.suspects().get(i).aura());
                     who.setPosture(Posture.SIT);
                     who.setNoAi(true);
                 }
+                if (poster.isLesson()) teacher = Scene.stage(level, Cast.VESNA, Happening.ground(level, mid.add(4.2, 0, 0)), mid, (q, who) -> { if (isNow(q)) teach(q, Bounties.of(q)); });
             }
             case HUNT, CUFFED -> {
                 wanted = place(it.wanted(), mid, p.position());
@@ -136,27 +143,11 @@ public final class Pursuit {
         who.dress(look);
         who.glow(null);
         who.setPersistenceRequired();
-        face(who, towards);
+        who.face(towards);
         people.add(who);
         looks.add(look);
         level.addFreshEntity(who);
         return who;
-    }
-
-    private static void face(WantedEntity who, Vec3 to) {
-        float yaw = (float) Math.toDegrees(Mth.atan2(to.z - who.getZ(), to.x - who.getX())) - 90;
-        who.setYRot(yaw);
-        who.setYBodyRot(yaw);
-        who.setYHeadRot(yaw);
-    }
-
-    /** El suelo de ese sitio, por si hay cuesta. */
-    private Vec3 ground(Vec3 want) {
-        BlockPos.MutableBlockPos pos = BlockPos.containing(want).mutable().move(0, 4, 0);
-        for (int i = 0; i < 9; i++, pos.move(Direction.DOWN)) {
-            if (level.getBlockState(pos).getCollisionShape(level, pos).isEmpty() && level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)) return new Vec3(want.x, pos.getY(), want.z);
-        }
-        return want;
     }
 
     // ── Preguntar ─────────────────────────────────────────────────────────────
@@ -171,6 +162,7 @@ public final class Pursuit {
     /** Para las pruebas y las fotos. */
     public List<WantedEntity> people() { return List.copyOf(people); }
     public @Nullable WantedEntity wanted() { return wanted; }
+    public @Nullable CastEntity teacher() { return teacher; }
     public BlockPos where() { return at; }
     public String state() { return step.id() + "/" + phase.name().toLowerCase(java.util.Locale.ROOT); }
 
@@ -179,7 +171,7 @@ public final class Pursuit {
     void tick(ServerPlayer p, BountyState s) {
         if (scatter >= 0) scatter();
         switch (step) {
-            case WITNESS -> { if (p.tickCount % 5 == 0 && p.position().closerThan(people.getFirst().position(), NEAR)) face(people.getFirst(), p.position()); }
+            case WITNESS -> { if (p.tickCount % 5 == 0 && p.position().closerThan(people.getFirst().position(), NEAR)) people.getFirst().face(p.position()); }
             case CAMP -> camp(p, s);
             case FIRE, HUNT -> chase(p, s);
             default -> { }
@@ -223,6 +215,7 @@ public final class Pursuit {
         }
         if (phase == Phase.CUFFED) return;
         if (wanted.isDeadOrDying()) {
+            comes(p);
             Bounties.finish(p, Bounties.End.BEATEN);
             return;
         }
@@ -282,6 +275,7 @@ public final class Pursuit {
         if (step == Step.WITNESS) ask(p, s, who);
         else if (isStealthy(p, who)) {
             if (who == wanted) {
+                if (isGuessing(p, s)) return;
                 p.sendSystemMessage(Bounties.tr("asleep", poster.name()));
                 s.run();
                 if (step == Step.FIRE) others();
@@ -339,7 +333,27 @@ public final class Pursuit {
 
     // ── Señalar ───────────────────────────────────────────────────────────────
 
+    /** En el primero, Vesna no deja adivinar. */
+    private boolean isGuessing(ServerPlayer p, BountyState s) {
+        if (teacher == null || s.clues() == Clue.values().length) return false;
+        Plots.say(p, Plot.CARTEL, null, "1.stop");
+        return true;
+    }
+
+    /** Lo que falta por saber lo cuenta ella, de una en una. */
+    private void teach(ServerPlayer p, BountyState s) {
+        if (StoryDialogue.isPlaying(p) || phase != Phase.WAIT) return;
+        Clue clue = Bounties.learn(p, s, Clue.OUTFIT) ? Clue.OUTFIT : Bounties.learn(p, s, Clue.TRINKET) ? Clue.TRINKET : Bounties.learn(p, s, Clue.AURA) ? Clue.AURA : null;
+        Component what = clue == null ? CommonComponents.EMPTY : switch (clue) {
+            case OUTFIT -> it.wanted().outfit().label();
+            case TRINKET -> it.wanted().trinket().label();
+            case AURA -> Bounties.colour(it.wanted().aura());
+        };
+        StoryDialogue.speak(p, List.of(Plot.CARTEL.tr("1.teach." + (clue == null ? "all" : clue.id()), what)), null);
+    }
+
     private void accuse(ServerPlayer p, BountyState s, WantedEntity who) {
+        if (isGuessing(p, s)) return;
         boolean right = who == wanted, surprise = right && !s.isWarned();
         others();
         stand(wanted);
@@ -453,13 +467,22 @@ public final class Pursuit {
     private void decide(ServerPlayer p) {
         INenCapability cap = NenCapabilityProvider.get(p);
         var pay = Bounties.worth(cap, poster.danger());
-        StoryChoices.ask(p, wanted.actor(), poster.name(), Bounties.tr("plea." + it.crime()), List.of(
+        StoryChoices.ask(p, wanted.actor(), poster.name(), poster.plea(), List.of(
                 new StoryChoices.Option("deliver", Bounties.tr("deliver"), Bounties.tr("deliver.what", pay.jenny(), pay.xp())),
-                new StoryChoices.Option("free", Bounties.tr("free"), Bounties.tr("free.what"))), (q, pick) -> {
+                new StoryChoices.Option("free", Bounties.tr("free"), Bounties.knowsInnocent(cap, poster) ? Bounties.tr("free.innocent", pay.jenny()) : Bounties.tr("free.what"))), (q, pick) -> {
             if (!isNow(q) || phase != Phase.CUFFED) return;
             freed = pick.equals("free");
+            comes(q);
             Bounties.finish(q, freed ? Bounties.End.FREED : Bounties.End.DELIVERED);
         }, null);
+    }
+
+    /** En el primero, Vesna viene andando detrás y dice lo suyo allí donde haya acabado. */
+    private void comes(ServerPlayer p) {
+        if (!poster.isLesson() || teacher != null && teacher.position().closerThan(p.position(), 6)) return;
+        if (teacher != null) teacher.discard();
+        double a = Math.toRadians(p.getYRot());
+        teacher = Scene.stage(level, Cast.VESNA, Happening.ground(level, p.position().add(Math.sin(a) * 2.6, 0, -Math.cos(a) * 2.6)), p.position(), (q, who) -> { });
     }
 
     /** Se le ha perdido de vista: hay que buscarlo otra vez. */
@@ -488,16 +511,25 @@ public final class Pursuit {
         // Quien solo pasaba por allí sigue su camino; los demás, cuanto más lejos mejor.
         if (step != Step.WITNESS && walks()) for (WantedEntity who : people) if (going % 20 == 0 && !who.isRemoved()) who.alarm(Vec3.atCenterOf(at));
         if (--going > 0 && walks()) return true;
+        if (teacher != null && --listens > 0) { // ella se queda hasta que ha dicho lo suyo
+            gone();
+            return true;
+        }
         clean();
         return false;
     }
 
     void clean() {
+        gone();
+        if (left != null) left.discard();
+        if (teacher != null) teacher.discard();
+        blocks.fade();
+    }
+
+    private void gone() {
         people.forEach(this::vanish);
         people.clear();
         looks.clear();
-        if (left != null) left.discard();
-        blocks.fade();
     }
 
     private void vanish(WantedEntity who) {

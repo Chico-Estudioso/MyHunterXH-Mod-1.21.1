@@ -179,6 +179,12 @@ public final class NenCommand {
                         .executes(ctx -> wanted(ctx.getSource(), 1))
                         .then(Commands.argument("peligro", IntegerArgumentType.integer(1, com.myhunterxh.bounty.Poster.TOP))
                                 .executes(ctx -> wanted(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "peligro")))))
+                // /hxh trama [capítulo]  → ese capítulo de la trama de tu profesión, sin mirar el grado y con todo a unos pasos
+                .then(Commands.literal("trama")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> plot(ctx.getSource(), 1))
+                        .then(Commands.argument("capitulo", IntegerArgumentType.integer(1, com.myhunterxh.plot.Plot.CHAPTERS))
+                                .executes(ctx -> plot(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "capitulo")))))
                 // /hxh escuadron <tamaño>|fuera  → un campamento ahí delante; fuera → recoge los que haya cerca
                 .then(Commands.literal("escuadron")
                         .requires(s -> s.hasPermission(2))
@@ -411,6 +417,18 @@ public final class NenCommand {
             return 0;
         }
         com.myhunterxh.bounty.Bounties.summon(player, danger);
+        return 1;
+    }
+
+    private static int plot(CommandSourceStack source, int chapter) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            source.sendFailure(Component.translatable("cmd.myhunterxh.players_only"));
+            return 0;
+        }
+        com.myhunterxh.plot.Plots.jump(player, chapter);
+        com.myhunterxh.plot.Plot plot = com.myhunterxh.plot.Plot.of(NenCapabilityProvider.get(player));
+        source.sendSuccess(() -> Component.translatable("cmd.myhunterxh.plot", plot.title(), chapter), false);
         return 1;
     }
 

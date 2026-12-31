@@ -2,6 +2,8 @@
 
 La trama de **Cazarrecompensas**, escena por escena. El argumento lo confirmó el autor el 2026-12-31 (🟦). Los nombres, las frases y los detalles son propuesta mía (TR5): **lo que no guste se cambia aquí y se cambia en el juego.**
 
+**Ya se juega** 🔨. Para probarla: `/hxh trama <capítulo>`, que empieza ese capítulo con todo a unos pasos y sin mirar el grado.
+
 ## Quién sale
 
 | | Quién es | Cómo se le reconoce |
@@ -91,9 +93,9 @@ Lo que elijas, lo recuerda en el último capítulo.
 
 **Bruna Pesquer**, su puesto y su olla.
 
-1. Lo busqué cuatro días y no lo vi ni de lejos.
-2. Desde entonces vendo sopa. Se gana menos y se duerme más.
-3. *Ni lo vi. Y encima, el té que hace es malísimo.* ← **esta**
+1. Tardé cuatro días en volver. Andando.
+2. Con la sopa se gana menos y se duerme más.
+3. *No llegué a verlo. Y su té es malísimo.* ← **esta**
 
 > **Bruna:** …El té. Siempre me pierde el té.
 > **Bruna:** Lo encontré el primer día. Estaba sentado, esperándome. Le puse la mano en el hombro y la mano pasó de largo. Se disculpó él.
@@ -102,7 +104,7 @@ Lo que elijas, lo recuerda en el último capítulo.
 
 1. Llevo doce años con los paraguas.
 2. *Aquel verano me paró la nieve.* ← **esta**
-3. Lo dejé porque tengo un hermano, y me gusta verlo.
+3. Lo dejé por mi hermano. Me gusta verlo.
 
 > **Teo:** Nieve en verano. Lo ensayé mucho y no me di cuenta.
 > **Teo:** Le pregunté qué había hecho. «Nadie lo sabe. Ese es el truco», me dijo. Y me enseñó una lista. Mi hermano estaba en la segunda hoja. Mi hermano no ha hecho nada en su vida. Es casi su único defecto.
@@ -111,7 +113,7 @@ Lo que elijas, lo recuerda en el último capítulo.
 
 1. Leo las direcciones, nunca las cartas.
 2. *No sé quién paga ese cartel.* ← **esta**
-3. Las botas son de la Asociación. Los agujeros, míos.
+3. Estas botas me las dio la Asociación.
 
 > **Aldana:** Una vez al año llega un sobre para pagarlo. Siempre en mano, siempre la misma persona, y siempre se vuelve por donde vino.
 > **Aldana:** Si alguien la siguiera sin que se diese cuenta… yo estaría repartiendo. No habría visto nada.
@@ -177,7 +179,7 @@ Al hablarle, pregunta él:
 | **Elio** | Está bien escrito. Y es verdad. Me gusta más que si fuera mentira | Veinte años sin que me toque nadie. ¿Te importa darme la mano? |
 | **Vesna** | Era lo correcto. Creo. Pregúntamelo dentro de veinte años | *Lanza la moneda. Esta vez mira cómo cae* |
 | La lista | Va a la Asociación. La leerán cuando puedan | Es tuya |
-| **Te llevas** | Lo que pagaba, que es mucho, y **un cuarto cartel cada día** | **La lista:** en los carteles se ve quién no ha hecho nada, y dejarlo ir también da puntos |
+| **Te llevas** | Lo que pagaba, que es mucho, y **un cuarto cartel cada día** | **La lista:** en los carteles se ve quién no ha hecho nada, y dejarlo ir se paga igual: la Asociación prefiere que no se hable de ello |
 
 Ninguna de las dos pega más fuerte.
 
@@ -188,3 +190,22 @@ Ninguna de las dos pega más fuerte.
 Nadie se acuerda de ti. Lo que hayas contado o elegido se queda, pero a medio camino Vesna vuelve a presentarse:
 
 > **Vesna:** Vesna Toll. ¿Nos conocemos? Tienes cara de saber dónde me siento.
+
+---
+
+## Cómo está hecho
+
+| | Dónde |
+|---|---|
+| Cuándo llama cada cual, adónde se va y qué se recoge. **Vale para las seis tramas** | `plot/Plots` |
+| Por dónde va cada cual, guardado con el jugador. Al renacer se queda | `plot/PlotState` |
+| Un sitio con su gente y sus bloques. Aparece al acercarse y se recoge al irse | `plot/Scene` |
+| Quién sale | `plot/Cast` y `entity/CastEntity`. El dibujo, de `art_templates/plots/generar.py` |
+| Los cinco capítulos | `plot/cartel/CartelEnBlanco`, que es solo el guion, y sus cinco escenas |
+| El primer cartel | `bounty/Pursuit`: es uno de los de siempre, con Vesna al lado |
+
+**Nunca se queda parada.** Si se cierra la partida a medias, el capítulo sigue en la misma parte. Quien suelta el primer cartel vuelve al fuego de Vesna. Quien aún no sabe Gyo lee el papel al trasluz. Quien lleva el sobre, si se le cruza un río, tuerce; y el buzón está donde acabe. Si arden las cuatro estanterías, se ponen otra vez.
+
+**A nadie de la trama se le puede matar.** Los golpes a Vesna, a Elio y a los tres que volvieron no hacen nada; Tinta se va entre el humo, y al final se rinde. Los de la Imprenta que pelean son enemigos corrientes, a tu altura.
+
+La CI la juega entera de principio a fin, y otra vez el último capítulo por el otro final (`PlotTests`, líneas `TRAMA`). Las fotos, en la parte `tramas`.

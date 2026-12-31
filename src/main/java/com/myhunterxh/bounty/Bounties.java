@@ -11,6 +11,7 @@ import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.phone.Compass;
+import com.myhunterxh.plot.cartel.CartelEnBlanco;
 import com.myhunterxh.prestige.Pouch;
 import com.myhunterxh.profession.Professions;
 import net.minecraft.core.BlockPos;
@@ -43,7 +44,7 @@ public final class Bounties {
     private static final Map<UUID, BlockPos> PINNED = new HashMap<>();
 
     /** Cómo acaba uno. */
-    enum End { DELIVERED, FREED, BEATEN }
+    public enum End { DELIVERED, FREED, BEATEN }
 
     private Bounties() {}
 
@@ -61,6 +62,12 @@ public final class Bounties {
 
     /** El más peligroso que le dan. */
     public static int most(INenCapability cap) { return Math.min(Poster.TOP, ANYONE + Professions.gradeIn(cap, HunterRole.BOUNTY)); }
+
+    /** Cuántos carteles tiene al día. */
+    public static int daily(INenCapability cap) { return Poster.DAILY + (CartelEnBlanco.hasWritten(cap) ? 1 : 0); }
+
+    /** Tiene la lista de quienes no han hecho nada, y ese sale en ella. */
+    public static boolean knowsInnocent(INenCapability cap, Poster poster) { return CartelEnBlanco.hasList(cap) && poster.isInnocent(); }
 
     /** Por qué no puede coger ese, o null si puede. */
     public static @Nullable Component refusal(INenCapability cap, int index, Poster poster, long day) {
@@ -92,9 +99,9 @@ public final class Bounties {
         BountyState s = of(cap);
         if (action.startsWith("take:") && !s.isOpen()) {
             int index = action.length() == 6 ? action.charAt(5) - '0' : -1;
-            if (index < 0 || index >= Poster.DAILY) return;
+            if (index < 0 || index >= daily(cap)) return;
             long day = day(p.server.overworld());
-            Poster poster = Poster.today(p.getUUID(), day).get(index);
+            Poster poster = Poster.today(p.getUUID(), day, daily(cap)).get(index);
             if (refusal(cap, index, poster, day) != null) return;
             s.take(index, day);
             begin(p, poster, false);
@@ -112,11 +119,12 @@ public final class Bounties {
         begin(p, new Poster(p.getRandom().nextLong(), danger), true);
     }
 
-    static void begin(ServerPlayer p, Poster poster, boolean close) {
+    /** Coge ese cartel y pone la primera parada. {@code close}: todo a unos pasos. */
+    public static void begin(ServerPlayer p, Poster poster, boolean close) {
         BountyState s = of(p);
         s.begin(poster, close);
         INenCapability cap = NenCapabilityProvider.get(p);
-        if (cap.getFollowed().isEmpty()) cap.setFollowed(MissionLog.Kind.BOUNTY.id());
+        if (cap.getFollowed().isEmpty() && !poster.isLesson()) cap.setFollowed(MissionLog.Kind.BOUNTY.id());
         p.sendSystemMessage(tr("began", poster.name(), poster.crime()));
         if (s.favours() > 0) { // a quien se dejó ir le tocaba devolverla
             s.spendFavour();
@@ -131,7 +139,7 @@ public final class Bounties {
     /** Lo siguiente, en otro sitio: lo apunta, lo cuenta y pone la brújula. */
     static void advance(ServerPlayer p, BountyState s, BountyState.Step to) {
         ServerLevel level = p.server.overworld();
-        s.go(to, next(p, s, level));
+        s.go(to, somewhere(p, s.isClose()));
         BlockPos from = p.level() == level ? p.blockPosition() : level.getSharedSpawnPos();
         long far = Math.round(Math.hypot(s.spot().getX() - from.getX(), s.spot().getZ() - from.getZ()));
         p.sendSystemMessage(tr("go." + to.id(), HappeningKind.tr("wind." + Happenings.wind(from, s.spot())), far));
@@ -139,10 +147,12 @@ public final class Bounties {
         NenCapabilityProvider.sync(p);
     }
 
-    private static BlockPos next(ServerPlayer p, BountyState s, ServerLevel level) {
+    /** Un sitio nuevo: a la distancia de siempre, o a unos pasos por delante. */
+    public static BlockPos somewhere(ServerPlayer p, boolean close) {
+        ServerLevel level = p.server.overworld();
         if (PINNED.containsKey(p.getUUID())) return PINNED.get(p.getUUID());
         BlockPos from = p.level() == level ? p.blockPosition() : level.getSharedSpawnPos();
-        if (s.isClose()) return BlockPos.containing(p.position().add(Vec3.directionFromRotation(0, p.getYRot()).scale(CLOSE)));
+        if (close) return BlockPos.containing(p.position().add(Vec3.directionFromRotation(0, p.getYRot()).scale(CLOSE)));
         BlockPos at = Happenings.spot(level, from, p.getRandom());
         return at != null ? at : from.offset(p.getRandom().nextBoolean() ? 90 : -90, 0, p.getRandom().nextBoolean() ? 90 : -90); // en mitad del mar, donde sea
     }
@@ -152,9 +162,9 @@ public final class Bounties {
     private static String label(BountyState s) { return "bounty.myhunterxh.goal." + s.step().id(); }
 
     /** Sin esposas no hay manera, así que nunca faltan. Se dan al llegar a cada parada, y no antes: a quien acaba de caer se le perderían. */
-    static void cuffs(ServerPlayer p) { if (!hasCuffs(p)) Pouch.give(p, new ItemStack(ModItems.NEN_CUFFS.get())); }
+    public static void cuffs(ServerPlayer p) { if (!hasCuffs(p)) Pouch.give(p, new ItemStack(ModItems.NEN_CUFFS.get())); }
 
-    static boolean hasCuffs(ServerPlayer p) { return Pouch.count(p, s -> s.is(ModItems.NEN_CUFFS.get())) > 0; }
+    public static boolean hasCuffs(ServerPlayer p) { return Pouch.count(p, s -> s.is(ModItems.NEN_CUFFS.get())) > 0; }
 
     /** Una pista más. False si ya la tenía. */
     static boolean learn(ServerPlayer p, BountyState s, BountyState.Clue clue) {
@@ -185,8 +195,15 @@ public final class Bounties {
                 Happenings.pay(p, times * NenConfig.COMMON.bountyBeaten.get(), true);
                 Professions.earn(p, HunterRole.BOUNTY, 1);
             }
-            case FREED -> s.owe();
+            case FREED -> {
+                s.owe();
+                if (knowsInnocent(cap, poster)) { // con la lista en la mano, la Asociación prefiere que no se hable de ello
+                    Happenings.pay(p, times, true);
+                    Professions.earn(p, HunterRole.BOUNTY, points(poster.danger()));
+                }
+            }
         }
+        if (poster.isLesson()) CartelEnBlanco.lesson(p, how);
         NenCapabilityProvider.sync(p);
     }
 
@@ -202,5 +219,5 @@ public final class Bounties {
         else PINNED.put(p.getUUID(), at.immutable());
     }
 
-    static boolean isPinned(UUID who) { return PINNED.containsKey(who); }
+    public static boolean isPinned(UUID who) { return PINNED.containsKey(who); }
 }

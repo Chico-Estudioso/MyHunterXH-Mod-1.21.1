@@ -16,6 +16,17 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Ahora, las bestias que faltan, todas en el mismo PR; después, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe la primera bestia.
 
+## [0.125.0] — 2026-12-31 — El cartel en blanco
+
+- **Cazarrecompensas tiene su propia historia,** en cinco capítulos, uno por grado. Al elegir la profesión suena el Teléfono: te espera Vesna Toll, que lleva veinte años encontrando gente.
+- **El primer cartel lo escoge ella,** y no te deja señalar a nadie hasta que sepas las tres cosas.
+- **Un cartel sin nombre, sin cara y sin delito,** que paga más que los otros tres juntos y que nadie quiere volver a coger.
+- **Pillar una mentira:** tres personas que volvieron con las manos vacías. Cada una te cuenta tres cosas y una es falsa. Se saca pensando, o mirando su aura con el Gyo.
+- **Seguir a alguien sin que te vea.** Ni muy cerca ni muy lejos, y quieto cuando se pare. En Zetsu te puedes arrimar más.
+- **Defender una lista** de quien quiere quemarla, con alguien peleando a tu lado.
+- **Dos finales, y ninguno es el bueno.** Cada uno te deja una cosa distinta para siempre.
+- **Tu trama sale en Misiones,** con lo que toca ahora y un botón para la brújula, y en la pantalla de profesiones se lee de qué va.
+
 ## [0.124.0] — 2026-12-31 — Las profesiones, y a quien se busca
 
 - **Las seis profesiones tienen cinco grados.** Cada una sube solo con lo suyo: el Cazador estudiando presas, el Médico curando a su grupo, el Buscador llegando a sitios nuevos… Al elegir ya tienes el primero.

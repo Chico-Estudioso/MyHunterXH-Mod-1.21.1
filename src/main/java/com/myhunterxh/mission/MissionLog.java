@@ -2,7 +2,6 @@ package com.myhunterxh.mission;
 
 import com.myhunterxh.bounty.Bounties;
 import com.myhunterxh.bounty.BountyState;
-import com.myhunterxh.bounty.Poster;
 import com.myhunterxh.boss.BossDef;
 import com.myhunterxh.boss.Bosses;
 import com.myhunterxh.card.Cards;
@@ -21,6 +20,8 @@ import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.system.StarTrials;
+import com.myhunterxh.plot.Plot;
+import com.myhunterxh.plot.PlotState;
 import com.myhunterxh.profession.Professions;
 import com.myhunterxh.story.FirstStep;
 import com.myhunterxh.story.StoryGuide;
@@ -53,7 +54,7 @@ public final class MissionLog {
     /** Qué es cada línea. Su nombre es el que se guarda al seguirla. */
     public enum Kind {
         STORY(Group.STORY), STEP(Group.STORY), AHEAD(Group.STORY),
-        JOB(Group.OPEN), NO_JOB(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN),
+        JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN),
         POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE),
         PAST(Group.DONE);
 
@@ -99,6 +100,7 @@ public final class MissionLog {
         if (over) story(cap, live, out, past);
         else first(cap, out, past);
         job(cap, live, out);
+        plot(cap, out, past);
         bounty(cap, out);
         if (over) star(cap, out);
         if (cap.isNenUnlocked()) {
@@ -231,6 +233,19 @@ public final class MissionLog {
         }
     }
 
+    /** La trama de su profesión: qué toca, o cuándo sigue. */
+    private static void plot(INenCapability cap, List<Entry> out, List<Entry> past) {
+        for (Plot told : Plot.values()) if (told.state(cap).isOver()) past.add(past(told.title(), tr("past.plot")));
+        Plot plot = Plot.of(cap);
+        if (plot == null) return;
+        PlotState s = plot.state(cap);
+        if (s.isOver() || s.chapter() == 0) return;
+        int color = 0xFF000000 | plot.role.getColor();
+        Component title = tr("plot.chapter", plot.title(), Professions.roman(s.chapter()));
+        if (s.isOpen()) out.add(line(Kind.PLOT, title, plot.tr("next." + s.beat()), s.chapter() - 1, Plot.CHAPTERS, color, () -> new ItemStack(Items.WRITABLE_BOOK)));
+        else out.add(new Entry(Kind.PLOT, null, State.LATER, title, Professions.grade(cap) < s.chapter() ? tr("plot.wait", Professions.roman(s.chapter())) : tr("plot.soon"), s.chapter() - 1, Plot.CHAPTERS, GREY, false, () -> new ItemStack(Items.WRITABLE_BOOK)));
+    }
+
     /** El cartel que se lleva, y qué toca. */
     private static void bounty(INenCapability cap, List<Entry> out) {
         BountyState s = Bounties.of(cap);
@@ -274,8 +289,8 @@ public final class MissionLog {
         } else if (over) out.add(line(Kind.PROFESSION, tr("profession"), tr("profession.text"), 0, 1, GOLD, () -> new ItemStack(ModItems.HUNTER_CARD.get())));
         BountyState bounty = Bounties.of(cap);
         if (!bounty.isOpen() && (over || bounty.caught() > 0)) {
-            int taken = (int) IntStream.range(0, Poster.DAILY).filter(i -> bounty.isTaken(i, live.day)).count();
-            out.add(line(Kind.POSTERS, tr("posters"), tr(taken < Poster.DAILY ? "posters.text" : "posters.done"), taken, Poster.DAILY, BOUNTY, () -> new ItemStack(ModItems.NEN_CUFFS.get())));
+            int taken = (int) IntStream.range(0, Bounties.daily(cap)).filter(i -> bounty.isTaken(i, live.day)).count();
+            out.add(line(Kind.POSTERS, tr("posters"), taken < Bounties.daily(cap) ? tr("posters.text", Bounties.daily(cap)) : tr("posters.done"), taken, Bounties.daily(cap), BOUNTY, () -> new ItemStack(ModItems.NEN_CUFFS.get())));
         }
         if (Arrays.stream(MentorRank.values()).anyMatch(r -> Bonds.known(cap, r).findAny().isPresent())) {
             int most = NenConfig.COMMON.lessonsWithXp.get(), given = Math.min(most, cap.bonds().lessonsOn(live.day));

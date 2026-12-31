@@ -495,6 +495,7 @@ public final class ClientCheck {
             trials(mc);
             wall(mc);
         }
+        if (does("tramas")) PlotCheck.plan(mc);
         if (does("edificios")) SiteCheck.plan(mc);
         if (does("cierre")) closing(mc);
         if (STEPS.size() == before) error("No hay ninguna parte que se llame «" + PART + "»");
@@ -533,7 +534,7 @@ public final class ClientCheck {
     }
 
     /** Las partes en que se reparten las fotos. La CI lee esta línea para saber cuáles hay (.github/que-probar.sh). */
-    private static final List<String> PARTS = List.of("pantallas", "mundo", "edificios", "guaridas", "hatsus", "lanzados", "cuerpo", "mente", "bestias", "cierre");
+    private static final List<String> PARTS = List.of("pantallas", "mundo", "edificios", "guaridas", "tramas", "hatsus", "lanzados", "cuerpo", "mente", "bestias", "cierre");
 
     private static boolean does(String part) {
         if (!PARTS.contains(part)) error("«" + part + "» no está en PARTS, y la CI no la haría");

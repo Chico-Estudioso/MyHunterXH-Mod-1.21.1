@@ -3,7 +3,7 @@ package com.myhunterxh.client.entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.myhunterxh.entity.WantedEntity;
+import com.myhunterxh.entity.SceneEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -14,20 +14,20 @@ import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoRenderer;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
-/** Quien sale en un cartel, con lo que lleva siempre en la mano: es una de las tres cosas que lo distinguen. */
-public class WantedRenderer extends NenNpcRenderer<WantedEntity> {
+/** Quien sale en un cartel o en una trama, con lo que lleve en la mano: en un cartel es una de las tres cosas que lo distinguen. */
+public class SceneRenderer<T extends SceneEntity> extends NenNpcRenderer<T> {
 
-    public WantedRenderer(EntityRendererProvider.Context context) {
+    public SceneRenderer(EntityRendererProvider.Context context) {
         super(context);
-        addRenderLayer(new Held(this));
+        addRenderLayer(new Held<>(this));
     }
 
-    private static final class Held extends GeoRenderLayer<WantedEntity> {
+    private static final class Held<T extends SceneEntity> extends GeoRenderLayer<T> {
 
-        Held(GeoRenderer<WantedEntity> renderer) { super(renderer); }
+        Held(GeoRenderer<T> renderer) { super(renderer); }
 
         @Override
-        public void renderForBone(PoseStack pose, WantedEntity who, GeoBone bone, RenderType type, MultiBufferSource buffers, VertexConsumer buffer,
+        public void renderForBone(PoseStack pose, T who, GeoBone bone, RenderType type, MultiBufferSource buffers, VertexConsumer buffer,
                                   float partial, int light, int overlay) {
             ItemStack held = who.getMainHandItem();
             if (held.isEmpty() || who.isInvisible() || !bone.getName().equals("right_arm")) return;
