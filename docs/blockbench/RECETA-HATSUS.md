@@ -378,11 +378,11 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Rayo vital (`rayo_vital`) · *dibujado* | `rayo` | Avanzado | Un corazón en el pecho y un rayo liso, con dos hebras que lo rodean | Cada segundo más ancho y más blanco, y al corazón se le caen trozos |
-| Control de sangre (`control_sangre`) · *dibujado* | `hilo` | Avanzado | Un aro de espinas de sangre que gira a tu alrededor | Sale de los heridos en arcos; luego, barrena que florece por la espalda o látigo que barre |
-| Brazo de cable (`brazo_cable`) · *dibujado* | `hilo` | Avanzado | Tu mano, enorme y de hierro, con un cable trenzado y un carrete | Sale con un golpe seco, agarra, y el carrete se lo trae echando chispas |
-| Marea (`marea`) · *dibujado* | `onda` | Avanzado | Una ola con cresta, no un aro | Se levanta de tus pies, avanza entera y rompe al final |
-| Aullido (`aullido`) · *dibujado* | `onda` | Avanzado | Un lobo de aura sentado detrás de ti, contra la luna | Echa la cabeza atrás, el aire tiembla en capas y la manada los rodea |
-| Mollogones del hambre (`mollogones`) · *dibujado* | `conjuro` | Avanzado | Cuatro brazos flacos con boca en la palma | Salen de la espalda de dos en dos y no paran de buscar |
+| Rayo vital (`rayo_vital`) · **en el juego** | `rayo` | Avanzado | Un corazón en el pecho y un rayo liso, con dos hebras que lo rodean | Cada segundo más ancho y más blanco, y al corazón se le caen trozos |
+| Control de sangre (`control_sangre`) · **en el juego** | `hilo` | Avanzado | Un aro de espinas de sangre que gira a tu alrededor | Sale de los heridos en arcos; luego, barrena que florece por la espalda o látigo que barre |
+| Brazo de cable (`brazo_cable`) · **en el juego** | `hilo` | Avanzado | Tu mano, enorme y de hierro, con un cable trenzado y un carrete | Sale con un golpe seco, agarra, y el carrete se lo trae echando chispas |
+| Marea (`marea`) · **en el juego** | `onda` | Avanzado | Una ola con cresta, no un aro | Se levanta de tus pies, avanza entera y rompe al final |
+| Aullido (`aullido`) · **en el juego** | `onda` | Avanzado | Un lobo de aura sentado detrás de ti, contra la luna | Echa la cabeza atrás, el aire tiembla en capas y la manada los rodea |
+| Mollogones del hambre (`mollogones`) · **en el juego** | `conjuro` | Avanzado | Cuatro brazos flacos con boca en la palma | Salen de la espalda de dos en dos y no paran de buscar |
 
 <!-- fin de las tablas -->

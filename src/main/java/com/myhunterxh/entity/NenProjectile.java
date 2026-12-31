@@ -587,12 +587,16 @@ public class NenProjectile extends Projectile implements GeoEntity {
     /** @param struck a quién le ha dado, o null si ha dado en un bloque */
     private void impact(Vec3 pos, LivingEntity struck) {
         if (level() instanceof ServerLevel sl) {
+            ServerPlayer owner = getOwner() instanceof ServerPlayer sp ? sp : null;
             if (fromBoss || typeless) {
-                sl.sendParticles(new com.myhunterxh.particle.SparkParticleOptions(getColor(), 0.4F),
+                Runnable sparks = () -> sl.sendParticles(new com.myhunterxh.particle.SparkParticleOptions(getColor(), 0.4F),
                         getX(), getY(), getZ(), 8, 0.2, 0.2, 0.2, 0.12);
+                if (isDrawn() && owner != null) {
+                    if (!silent) (struck == null ? HatsuLook.blow(owner, look()).at(pos) : HatsuLook.blow(owner, look()).on(struck)).charge(charge).send();
+                    HatsuLook.before(sparks);
+                } else sparks.run();
                 return;
             }
-            ServerPlayer owner = getOwner() instanceof ServerPlayer sp ? sp : null;
             if (splashRadius > 0.0) {
                 for (LivingEntity e : Aim.near(sl, pos, splashRadius, getOwner())) {
                     if (hitEntities.add(e.getUUID())) strike(e, splashDamage);

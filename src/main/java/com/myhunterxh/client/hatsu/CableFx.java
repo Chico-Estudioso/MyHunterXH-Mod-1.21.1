@@ -16,25 +16,28 @@ public final class CableFx extends HatsuFx {
     /** Cuándo sale la mano, cuándo agarra y lo que tarda en volver a encajar. */
     static final double LEAVE = 0.05, GRAB = 0.17, DOCK = 0.16, FADE = 0.75;
 
+    /** Lo que dura fuera. Aunque acabe enseguida, a la mano le da tiempo a llegar. */
+    private static double lasts(Cast c) { return Math.max(c.lasts, GRAB + 0.10); }
+
     @Override public boolean turns() { return true; }
     @Override public boolean follows() { return true; }
-    @Override public double ends(Cast c) { return c.lasts + DOCK + FADE; }
-    @Override public boolean busy(Cast c) { return c.t < c.lasts + DOCK; }
+    @Override public double ends(Cast c) { return lasts(c) + DOCK + FADE; }
+    @Override public boolean busy(Cast c) { return c.t < lasts(c) + DOCK; }
     @Override public double hands() { return 0.8; }
+    @Override public double holds() { return 0.2; }
     @Override public java.util.List<Cue> cues() { return CUES; }
-    @Override public double shock(Cast c) { return c.t < GRAB ? 0 : Math.max(0.40 * Math.max(0, 1 - (c.t - GRAB) / 0.25), c.t < c.lasts ? 0.08 : 0.35 * Math.max(0, 1 - (c.t - c.lasts) / 0.25)); }
+    @Override public double shock(Cast c) { return c.t < GRAB ? 0 : Math.max(0.40 * Math.max(0, 1 - (c.t - GRAB) / 0.25), c.t < lasts(c) ? 0.08 : 0.35 * Math.max(0, 1 - (c.t - lasts(c)) / 0.25)); }
 
     private static final java.util.List<Cue> CUES = java.util.List.of(new Cue(When.LOOSE, 0, "block.piston.extend", 1.2F, 1.5F), new Cue(When.LOOSE, 0.03, "item.crossbow.shoot", 1.2F, 0.6F), new Cue(When.LOOSE, 0.05, "block.chain.place", 1.2F, 0.7F),
             new Cue(When.LOOSE, GRAB, "block.anvil.land", 0.7F, 1.5F), new Cue(When.LOOSE, GRAB + 0.01, "block.iron_trapdoor.close", 1.3F, 0.7F), new Cue(When.LOOSE, GRAB + 0.08, "block.grindstone.use", 1.0F, 1.5F), new Cue(When.LOOSE, 0.45, "block.chain.step", 1.2F, 1.6F),
             new Cue(When.LOOSE, 0.60, "block.chain.step", 1.2F, 1.8F));
 
-    @Override public Look aura(Cast c) { return c.t < 0 || c.t > c.lasts ? new Look(c.feet, c.stance, 0) : new Look(c.feet, c.stance, 0, c.focus(1, 0.26)); }
+    @Override public Look aura(Cast c) { return c.t < 0 || c.t > lasts(c) ? new Look(c.feet, c.stance, 0) : new Look(c.feet, c.stance, 0, c.focus(1, 0.26)); }
 
     @Override public void draw(Stage s, Cast c) {
         if (c.t < 0 || c.t > ends(c)) return;
         double[] hand = c.hand(s, 1), aim = norm(c.aim), end = c.wall ? c.struck : c.target != null ? c.chest() : add(hand, aim, c.reach);
-        if (c.wall) end = add(end, new double[] {0, 0.5, 0}, 1);
-        double over = c.t - c.lasts, back = smooth(span(over, 0, DOCK)), out = span(c.t, LEAVE, GRAB), held = c.t - GRAB;
+        double over = c.t - lasts(c), back = smooth(span(over, 0, DOCK)), out = span(c.t, LEAVE, GRAB), held = c.t - GRAB;
         double[] way = length(sub(end, hand)) < 0.4 ? aim : norm(sub(end, hand));
         double[][] xy = sides(way);
         int tint = AuraPainter.mix(STEEL, c.rgb, 0.16F), shine = AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.30F);

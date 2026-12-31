@@ -20,6 +20,8 @@ public final class LifeRayFx extends HatsuFx {
     private static final int[] FALLS = {4, 3, 7, 1, 6, 2};
 
     @Override public boolean turns() { return true; }
+    @Override public boolean bites() { return true; }
+    @Override public double warms() { return 1.0 / LEVELS; }
     @Override public double ends(Cast c) { return c.lasts + FADE; }
     @Override public boolean busy(Cast c) { return c.t < c.lasts + 0.5; }
     @Override public double hands() { return 0.4; }
@@ -29,9 +31,10 @@ public final class LifeRayFx extends HatsuFx {
     private static final java.util.List<Cue> CUES = java.util.List.of(new Cue(When.LOOSE, 0, "entity.warden.heartbeat", 1.2F, 0.8F), new Cue(When.LOOSE, 0.05, "block.beacon.activate", 0.8F, 1.5F), new Cue(When.AGAIN, 0, "entity.warden.heartbeat", 0.9F, 1.3F),
             new Cue(When.AGAIN, 0, "block.respawn_anchor.charge", 0.35F, 1.7F));
 
-    /** Desde el último golpe. Si no se sabe, la cuenta de la técnica: en cada segundo, uno más que en el anterior. */
+    /** Desde el último golpe. Si no se sabe, la cuenta de la técnica: en cada segundo, uno más que en el anterior. Sin nadie delante solo late al salir. */
     static double since(Cast c) {
         if (c.again >= 0) return c.again;
+        if (c.struck == null) return c.t;
         double second = Math.floor(Math.max(0, c.t)), many = Math.min(second + 1, LEVELS), u = (c.t - second) * many;
         return (u - Math.floor(u)) / many;
     }

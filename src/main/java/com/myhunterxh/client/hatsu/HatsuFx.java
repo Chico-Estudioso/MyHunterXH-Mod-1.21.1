@@ -46,8 +46,17 @@ public abstract class HatsuFx {
     /** Si el dibujo se gira hacia quien lo recibe, aunque quien lo lanza mirase un poco a otro lado. */
     public boolean turns() { return false; }
 
-    /** De los que se mantienen: si cada golpe solo cuenta cuando le da a alguien. Si no, cuentan todos. */
+    /** De los que se mantienen: si cada golpe solo cuenta cuando le da a alguien. Si no, cuentan todos. En uno que se queda puesto y pelea solo, que puede golpear muchas veces. */
     public boolean bites() { return false; }
+
+    /** De los que se mantienen y se calientan: lo que sube {@link Cast#charge} por segundo mientras le da a alguien, entre un aviso y otro. Empieza en frío. */
+    public double warms() { return 0; }
+
+    /** Si el segundo toque, en esa de sus maneras, lanza algo que vuela: a quién le da se sabe después. */
+    public boolean throwsAgain(int mode) { return false; }
+
+    /** En qué momento se queda parado su gesto mientras dura, en segundos desde que lo suelta: el brazo sigue estirado hasta que acaba. Con 0, sigue. */
+    public double holds() { return 0; }
 
     /** Si va con quien lo lanza aunque ya lo haya soltado: lo que se queda a su lado. */
     public boolean follows() { return false; }

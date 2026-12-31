@@ -3,6 +3,7 @@ package com.myhunterxh.race.birth;
 import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.NenFlavor;
 import com.myhunterxh.nen.NenType;
@@ -62,9 +63,12 @@ public final class HungerLimbs extends BirthHatsu {
         p.getFoodData().setFoodLevel(p.getFoodData().getFoodLevel() - food(cap));
         cap.race().growLimbs(p.level().getGameTime() + lasts(cap.race()));
         Races.share(p);
-        p.serverLevel().sendParticles(flesh(), p.getX(), p.getY(0.7), p.getZ(), 30, 0.4, 0.4, 0.4, 0.02);
-        p.level().playSound(null, p.blockPosition(), SoundEvents.WARDEN_EMERGE, SoundSource.PLAYERS, 0.35F, 1.9F);
-        p.level().playSound(null, p.blockPosition(), SoundEvents.SLIME_ATTACK, SoundSource.PLAYERS, 1.0F, 0.6F);
+        HatsuLook.blow(p, id()).lasts(lasts(cap.race())).send();
+        HatsuLook.before(() -> {
+            p.serverLevel().sendParticles(flesh(), p.getX(), p.getY(0.7), p.getZ(), 30, 0.4, 0.4, 0.4, 0.02);
+            HatsuLook.sound(p.serverLevel(), p.position(), SoundEvents.WARDEN_EMERGE, 0.35F, 1.9F);
+            HatsuLook.sound(p.serverLevel(), p.position(), SoundEvents.SLIME_ATTACK, 1.0F, 0.6F);
+        });
         return true;
     }
 
@@ -94,17 +98,20 @@ public final class HungerLimbs extends BirthHatsu {
             endCast();
         }
         strike(p, s, t);
-        p.level().playSound(null, t.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.6F, 0.7F);
+        HatsuLook.before(() -> HatsuLook.sound(p.serverLevel(), t.position(), SoundEvents.PLAYER_ATTACK_SWEEP, 0.6F, 0.7F));
     }
 
     /** Uno de los cuatro sale hacia ese. En primera persona se ve pasar por el hombro. */
     private static void strike(ServerPlayer p, RaceState s, LivingEntity t) {
         int limb = s.nextLimb(LIMBS);
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new LimbStrikePacket(p.getId(), t.getId(), limb));
+        HatsuLook.blow(p, "mollogones").on(t).again().mode(limb).lasts((int) s.limbsLeft(p.level().getGameTime())).send();
         double turn = Math.toRadians(p.yBodyRot), side = limb % 2 == 0 ? 0.55 : -0.55;
         Vec3 from = new Vec3(p.getX() - Math.cos(turn) * side, p.getY() + (limb < 2 ? 1.7 : 1.0), p.getZ() - Math.sin(turn) * side);
-        NenFlavor.tether(p.serverLevel(), from, t.getBoundingBox().getCenter(), flesh(), 0.4);
-        p.serverLevel().sendParticles(ParticleTypes.CRIT, t.getX(), t.getY(0.6), t.getZ(), 5, 0.2, 0.2, 0.2, 0.1);
+        HatsuLook.before(() -> {
+            NenFlavor.tether(p.serverLevel(), from, t.getBoundingBox().getCenter(), flesh(), 0.4);
+            p.serverLevel().sendParticles(ParticleTypes.CRIT, t.getX(), t.getY(0.6), t.getZ(), 5, 0.2, 0.2, 0.2, 0.1);
+        });
     }
 
     /**

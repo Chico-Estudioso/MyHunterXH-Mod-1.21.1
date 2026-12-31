@@ -30,8 +30,16 @@ public final class BloodFx extends HatsuFx {
             new Cue(When.LOOSE, 0.60, "item.trident.return", 0.9F, 0.7F), new Cue(When.AGAIN, 0, "item.bucket.fill", 0.9F, 0.7F), new Cue(When.AGAIN, 0.06, "item.trident.throw", 1.2F, 0.6F), new Cue(When.AGAIN, 0.10, "entity.player.attack.sweep", 1.2F, 0.6F),
             new Cue(When.AGAIN, 0.28, "entity.player.attack.crit", 1.1F, 0.6F), new Cue(When.AGAIN, 0.34, "block.honey_block.break", 1.2F, 0.6F));
 
-    /** Lo que tarda la lanza en llegar, desde el segundo toque. */
-    private static double fly(Cast c) { return LEAVE + (c.target == null ? 14 : Math.hypot(c.target[0] - c.feet[0], c.target[2] - c.feet[2])) / FAST; }
+    /** La lanza vuela; el látigo, no. */
+    @Override public boolean throwsAgain(int mode) { return mode == 0; }
+
+    /** Lo que tarda la lanza en llegar, desde el segundo toque. Mientras la de verdad va por el aire, no se sabe. */
+    private static double fly(Cast c) {
+        double tap = c.t - c.again;
+        if (c.landed > tap) return c.landed - tap;
+        if (c.flown != null) return 1e6;
+        return LEAVE + (c.target == null ? 14 : Math.hypot(c.target[0] - c.feet[0], c.target[2] - c.feet[2])) / FAST;
+    }
 
     @Override public Look aura(Cast c) {
         if (c.t < 0.5 || c.again >= 0 && c.again < 0.4) return new Look(c.feet, c.stance, 0, c.focus(1, 0.30), c.focus(-1, 0.22));
@@ -44,9 +52,9 @@ public final class BloodFx extends HatsuFx {
     @Override public void draw(Stage s, Cast c) {
         if (c.t < 0 || c.t > ends(c)) return;
         Cast red = c.dyed(BLOOD);
-        // De los heridos. En el segundo toque, «target» puede ser ya otro: la sangre es la de antes.
-        if (c.again < 0 || c.t - c.again > 0) {
-            if (c.struck != null && c.t < 0.95) pull(s, c, red, add(c.struck, new double[] {0, c.tall, 0}, 1), 0);
+        // De los heridos. Si no hay ninguno cerca, el aro sale igual. Con el segundo toque, a quien le da ya es otro.
+        if (c.again < 0) {
+            if (c.struck != null && !c.wall && c.t < 0.95) pull(s, c, red, add(c.struck, new double[] {0, c.tall, 0}, 1), 0);
             for (int k = 0; k < c.others.length && c.t < 0.95; k++) pull(s, c, red, c.others[k], k + 1);
         }
         double shut = c.again < 0 ? 0 : span(c.again, 0, LEAVE);
@@ -135,12 +143,14 @@ public final class BloodFx extends HatsuFx {
 
     private static void lance(Stage s, Cast c, Cast red) {
         double fly = fly(c), t = c.again, after = t - fly;
-        double[] hand = c.hand(s, 1), goal = c.target == null || c.wall ? null : c.chest(), aim = norm(c.aim), way = goal == null ? aim : norm(sub(goal, hand));
-        double[] start = add(hand, way, 0.5), end = goal == null ? add(start, way, 14) : goal;
+        double[] hand = c.hand(s, 1), goal = c.target == null || c.wall ? null : c.chest(), aim = norm(c.aim);
+        // Dónde se para: en alguien, en un bloque, o donde se ha deshecho sin dar en nada.
+        double[] stop = goal != null ? goal : c.wall ? c.struck : c.landed > c.t - c.again ? c.flown : null, way = stop == null || length(sub(stop, hand)) < 0.4 ? aim : norm(sub(stop, hand));
+        double[] start = add(hand, way, 0.5), end = stop == null ? add(start, way, 14) : stop;
         if (t < LEAVE) { drill(s, c, add(hand, way, 0.4 + 0.9 * t / LEAVE), way, 1.2 * t / LEAVE, c.mine ? 0.5 : 0.9, t * 40, 0); return; }
         if (after < 0.10) {
             double u = clamp((t - LEAVE) / (fly - LEAVE));
-            double[] tip = c.flown != null && c.landed < 0 ? c.flown : after < 0 ? lerp(start, end, u) : add(end, way, after * 16);
+            double[] tip = c.flown != null && fly > 1e5 ? c.flown : after < 0 ? lerp(start, end, u) : add(end, way, after * 16);
             drill(s, c, tip, way, 1.9, 1.15, t * 34, after < 0 ? 0 : after / 0.10 * 0.7);
             double run = length(sub(tip, start));
             trail(s, red, add(tip, way, -Math.min(run + 0.5, 5)), tip, 0.34, 1);

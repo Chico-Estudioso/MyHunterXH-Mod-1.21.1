@@ -123,12 +123,12 @@
     "aura_reading": {"lote": 5, "plantilla": "cuerpo", "silueta": "Un ojo enorme en el cielo y tres aros debajo", "movimiento": "Los aros giran, encajan de uno en uno y se le ven los puntos flacos", "estado": "juego"},
     "gallery_fake": {"lote": 5, "plantilla": "conjuro", "silueta": "Un cubo de luz a cuadros, y el bloque partido en tantos como saca", "movimiento": "Encierra al de verdad, se lleva otro igual, se parte y te entra en la mano en fila", "estado": "juego"},
     "copy_object": {"lote": 5, "plantilla": "conjuro", "silueta": "Una plantilla de luz con el objeto dibujado en grande", "movimiento": "Se dibuja punto a punto desde el mango, se encoge y encaja en la otra mano", "estado": "juego"},
-    "rayo_vital": {"lote": 6, "plantilla": "rayo", "silueta": "Un corazón en el pecho y un rayo liso, con dos hebras que lo rodean", "movimiento": "Cada segundo más ancho y más blanco, y al corazón se le caen trozos", "estado": "dibujado"},
-    "control_sangre": {"lote": 6, "plantilla": "hilo", "silueta": "Un aro de espinas de sangre que gira a tu alrededor", "movimiento": "Sale de los heridos en arcos; luego, barrena que florece por la espalda o látigo que barre", "estado": "dibujado"},
-    "brazo_cable": {"lote": 6, "plantilla": "hilo", "silueta": "Tu mano, enorme y de hierro, con un cable trenzado y un carrete", "movimiento": "Sale con un golpe seco, agarra, y el carrete se lo trae echando chispas", "estado": "dibujado"},
-    "marea": {"lote": 6, "plantilla": "onda", "silueta": "Una ola con cresta, no un aro", "movimiento": "Se levanta de tus pies, avanza entera y rompe al final", "estado": "dibujado"},
-    "aullido": {"lote": 6, "plantilla": "onda", "silueta": "Un lobo de aura sentado detrás de ti, contra la luna", "movimiento": "Echa la cabeza atrás, el aire tiembla en capas y la manada los rodea", "estado": "dibujado"},
-    "mollogones": {"lote": 6, "plantilla": "conjuro", "silueta": "Cuatro brazos flacos con boca en la palma", "movimiento": "Salen de la espalda de dos en dos y no paran de buscar", "estado": "dibujado"}
+    "rayo_vital": {"lote": 6, "plantilla": "rayo", "silueta": "Un corazón en el pecho y un rayo liso, con dos hebras que lo rodean", "movimiento": "Cada segundo más ancho y más blanco, y al corazón se le caen trozos", "estado": "juego"},
+    "control_sangre": {"lote": 6, "plantilla": "hilo", "silueta": "Un aro de espinas de sangre que gira a tu alrededor", "movimiento": "Sale de los heridos en arcos; luego, barrena que florece por la espalda o látigo que barre", "estado": "juego"},
+    "brazo_cable": {"lote": 6, "plantilla": "hilo", "silueta": "Tu mano, enorme y de hierro, con un cable trenzado y un carrete", "movimiento": "Sale con un golpe seco, agarra, y el carrete se lo trae echando chispas", "estado": "juego"},
+    "marea": {"lote": 6, "plantilla": "onda", "silueta": "Una ola con cresta, no un aro", "movimiento": "Se levanta de tus pies, avanza entera y rompe al final", "estado": "juego"},
+    "aullido": {"lote": 6, "plantilla": "onda", "silueta": "Un lobo de aura sentado detrás de ti, contra la luna", "movimiento": "Echa la cabeza atrás, el aire tiembla en capas y la manada los rodea", "estado": "juego"},
+    "mollogones": {"lote": 6, "plantilla": "conjuro", "silueta": "Cuatro brazos flacos con boca en la palma", "movimiento": "Salen de la espalda de dos en dos y no paran de buscar", "estado": "juego"}
   },
   "ensayos": {
     "jajanken_rock": {
