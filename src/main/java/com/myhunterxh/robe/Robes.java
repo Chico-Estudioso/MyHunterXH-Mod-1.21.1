@@ -102,6 +102,13 @@ public final class Robes {
         p.displayClientMessage(Component.translatable("robe.myhunterxh.first"), true);
     }
 
+    /** La tarjeta solo cambia el aspecto, sin enviar la pintura ni el uniforme del clan. */
+    public static void choose(ServerPlayer p, Appearance mode) {
+        INenCapability cap = NenCapabilityProvider.get(p);
+        cap.robe().choose(mode, cap.race());
+        if (cap.robe().takeDirty()) share(p);
+    }
+
     /** A quien la ve y a su dueño. */
     private static void share(ServerPlayer p) {
         NenCapabilityProvider.get(p).robe().takeDirty();
