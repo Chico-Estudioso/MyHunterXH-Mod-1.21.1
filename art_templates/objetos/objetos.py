@@ -3,7 +3,7 @@ import math
 
 import numpy as np
 
-from formas import aro, bola, cuerda, disco, held, libro, mango, placa, redondo, rollo
+from formas import aro, bola, cuerda, disco, estrella, held, libro, mango, placa, redondo, rollo
 from taller import Cosa, rgb, rnd, rows
 
 BLACK, PALE, RED = "12131b", "f4f1f7", "d9252f"
@@ -147,9 +147,7 @@ def card_book():
     o = libro("card_book", 9.6, 12.4, 3.8, "violet", corners="gold", frames=20, ticks=2)
     o.box("borde", (0.1, 0, 1.95), (5.6, 7.6, 0.3), "gold", hide="north")
     o.box("carta", (0.1, 0, 2.06), (4.5, 6.5, 0.3), "teal", hide="north")
-    o.box("estrella_a", (0.1, 0.2, 2.2), (0.9, 3.4, 0.3), "gold", glow=9, tone=0.8, hide="north")
-    o.box("estrella_b", (0.1, 0.2, 2.18), (3.2, 0.9, 0.3), "gold", glow=9, tone=0.8, hide="north")
-    o.box("estrella_c", (0.1, 0.2, 2.16), (1.5, 1.5, 0.3), "gold", rot=("z", 45), glow=9, tone=0.8, hide="north")
+    estrella(o, "estrella", (0.1, 0.1, 2.2), 0.44, 0.34, glow=9, tone=0.8, hide="north")
     o.box("correa", (4.7, 0, 0), (0.9, 2.8, 4.3), "gold", hide="west")
     o.box("cierre", (5.2, 0, 0), (0.6, 1.6, 1.6), "teal", glow=12, tone=1.0, hide="west")
     emblem(o, "dorso", (0.2, 0, -1.95), 5.0, 0.3, gem=False)
@@ -168,8 +166,7 @@ def card_book():
 def gacha_token():
     o = disco("gacha_token", 6, 1.6, "gold", frames=24, ticks=2)
     redondo(o, "centro", 4.5, 1.9, "violet", tone=0.6)
-    for n, (x, y, w, h, turn) in enumerate(((0, 1.5, 1.7, 3.6, 0), (0, 0.55, 6.4, 1.5, 0), (-1.25, -1.5, 1.5, 3.6, -22.5), (1.25, -1.5, 1.5, 3.6, 22.5), (0, -0.1, 2.6, 2.2, 0))):
-        o.box(f"estrella_{n}", (x, y, 0), (w, h, 2.7 - 0.06 * n), "gold", rot=("z", turn) if turn else None, glow=7, tone=0.7)
+    estrella(o, "estrella", (0, 0.1, 0), 0.82, 2.7, glow=7, tone=0.7, hide="")
 
     def sparks(px, t):
         px[..., 3] = 0
@@ -185,13 +182,16 @@ def gacha_token():
 
 
 def nameless_compass():
-    o = disco("nameless_compass", 5.4, 1.4, "ink", rim="steel", frames=32, ticks=2)
-    held(o, "leer", first=((-20, -20, 4), (-1.4, 2.8, 0.4), 0.52), third=((62, 0, 0), (0, 2.6, 1.0), 0.55))
-    hinge = (0, 5.3, -0.9)
-    redondo(o, "tapa", 5.2, 0.9, "steel", at=(0, 10.5, -0.9), rot=("x", -45), around=hinge, tone=-0.5)
-    redondo(o, "tapa_dentro", 4.0, 1.1, "ink", at=(0, 10.5, -0.86), rot=("x", -45), around=hinge)
-    o.box("bisagra", (0, 5.5, -0.6), (3.0, 1.0, 1.4), "steel", tone=-0.6)
-    o.box("anilla", (0, -5.9, 0), (1.8, 1.4, 1.0), "steel", tone=0.2)
+    o = held(Cosa("nameless_compass", frames=32, ticks=2), "leer", first=((-20, -20, 4), (-1.4, 4.2, 0.4), 0.52), third=((62, 0, 0), (0, 3.6, 2.2), 0.55), fixed=((0, 180, 0), (0, 0, -1), 0.9))
+    y, hinge = -3.6, (0, 1.7, -0.9)
+    redondo(o, "disco", 5.1, 1.4, "ink", at=(0, y, 0))
+    aro(o, "aro", 5.4, 1.2, 2.2, "steel", at=(0, y, 0))
+    redondo(o, "tapa", 5.2, 0.9, "steel", at=(0, 6.9, -0.9), rot=("x", -45), around=hinge, tone=-0.5)
+    redondo(o, "tapa_dentro", 4.0, 1.1, "ink", at=(0, 6.9, -0.86), rot=("x", -45), around=hinge)
+    o.box("bisagra", (0, 1.9, -0.6), (3.0, 1.0, 1.4), "steel", tone=-0.6)
+    o.box("anilla", (0, y - 5.9, 0), (1.8, 1.4, 1.0), "steel", tone=0.2)
+    o.box("placa", (0, y, -0.8), (6.0, 2.4, 0.3), "steel", hide="south")
+    o.draw("placa", "north", rows("............ .k.kk.k.kkk. rrkrr..k.krr k.k.rrrrkkk. .rrk..k.rrkr rk..k.k.k.rr ............", {"k": "454a5e", "r": "23252f"}, (0, -1)))  # el nombre, rayado
 
     def swirl(px, t):  # la esfera: un remolino, sin una sola letra
         h, w = px.shape[:2]
@@ -213,9 +213,9 @@ def nameless_compass():
             r = k * 0.45
             x, y = int(w / 2 + math.sin(a) * r), int(h / 2 - math.cos(a) * r)
             dot(px, x, y, "ffffff" if k > 12 else "c07bff" if k > 0 else "e2dde7")
-    o.box("esfera", (0, 0, 0.72), (8.5, 8.5, 0.1), "ink", glow=6, hide="north east west up down")
-    o.box("aguja", (0, 0, 1.12), (8.5, 8.5, 0.1), "white", glow=13, hide="north east west up down")
-    o.box("eje", (0, 0, 1.1), (0.9, 0.9, 0.7), "gold", glow=8, tone=0.8, hide="north")
+    o.box("esfera", (0, y, 0.72), (8.5, 8.5, 0.1), "ink", glow=6, hide="north east west up down")
+    o.box("aguja", (0, y, 1.12), (8.5, 8.5, 0.1), "white", glow=13, hide="north east west up down")
+    o.box("eje", (0, y, 1.1), (0.9, 0.9, 0.7), "gold", glow=8, tone=0.8, hide="north")
     return o.live("esfera", "south", swirl).live("aguja", "south", needle)
 
 
@@ -250,24 +250,19 @@ def continent_map():
 
 
 def hunter_robe():
-    o = held(Cosa("hunter_robe"), "palma")
-    o.box("abajo", (0, -2.2, 0), (12, 1.5, 10), "black")
-    o.box("medio", (0.1, -0.85, 0.1), (11.5, 1.4, 9.5), "black", tone=0.3)
-    o.box("arriba", (0, 0.4, 0), (10.8, 1.3, 9.0), "black", tone=0.1)
+    o = held(Cosa("hunter_robe"), "palma", fixed=((-62, 180, 0), (0, 0, -3), 0.95))
+    for n, (x, y, w, d) in enumerate(((0.2, -1.55, 12.8, 10.8), (-0.35, -0.65, 12.0, 10.2), (0.25, 0.25, 11.4, 9.8))):  # tres dobleces, mal cuadrados
+        o.box(f"doblez_{n}", (x, y, 0), (w, 0.85 + 0.02 * n, d), "black", tone=0.3 * n)
+    o.box("bajo", (0.2, -1.8, 0.05), (12.9, 0.4, 10.9), "red", hide="up down north")
+    o.box("tira", (0.2, 0.72, 0.9), (2.0, 0.3, 8.2), "red", hide="down")
+    o.box("tira_frente", (0.2, 0.25, 4.95), (2.0, 0.85, 0.2), "red", hide="north down")
     for n, s in enumerate((-1, 1)):
-        o.box(f"manga_{n}", (s * 3.5, 1.25, -0.4), (3.6, 0.7, 7.4), "black", rot=("y", s * 22.5), tone=0.4)
-        o.box(f"puño_{n}", (s * 2.0, 1.3, 3.1), (3.8, 0.8, 1.1), "red", rot=("y", s * 22.5))
-        o.box(f"cuello_{n}", (s * 1.25, 1.5, -2.9), (1.2, 0.9, 4.2), "red", rot=("y", s * 22.5), tone=0.2)
-    o.box("nuca", (0, 1.5, -4.5), (4.4, 1.3, 0.9), "red", tone=-0.2)
-    o.box("tira", (0, 1.12, 0.6), (1.6, 0.2, 7.0), "red", hide="down")
-    o.box("faja", (0, -0.7, 2.2), (12.5, 4.0, 1.7), "red", tone=-0.2)
-    o.box("nudo", (0, 1.75, 2.2), (2.3, 1.3, 2.1), "red", tone=0.4)
-    for n, s in enumerate((-1, 1)):
-        o.box(f"cabo_{n}", (s * 1.2, 1.5, 4.0), (1.1, 0.4, 3.4), "red", rot=("y", s * 22.5), tone=0.1)
-    o.box("broche", (0, 1.75, 3.3), (1.0, 1.0, 0.4), "gold", rot=("z", 45), hide="north")
-    for part in ("abajo", "medio"):
-        for f in ("south", "east", "west"):
-            o.draw(part, f, lambda px: px.__setitem__((slice(-1, None), slice(None)), rgb("b71f2d")))
+        o.box(f"manga_{n}", (s * 4.0 + 0.2, 0.95, -0.4), (3.2, 0.9, 7.6), "black", rot=("y", s * 22.5), tone=0.8)
+        o.box(f"puño_{n}", (s * 2.6 + 0.2, 0.97, 3.0), (3.6, 1.1, 1.3), "red", rot=("y", s * 22.5), tone=0.2)
+        o.box(f"cuello_{n}", (s * 1.35 + 0.2, 1.4, -3.2), (1.3, 1.0, 3.8), "red", rot=("y", s * 22.5), tone=0.4)
+        o.box(f"hombro_{n}", (s * 4.4 + 0.2, 0.85, -4.2), (3.2, 0.9, 1.7), "black", tone=0.6)
+    o.box("nuca", (0.2, 1.4, -4.8), (5.0, 1.8, 1.1), "red")
+    o.box("nuca_dentro", (0.2, 1.0, -3.6), (2.4, 0.6, 1.6), "ink")
     return o
 
 
@@ -310,7 +305,7 @@ def silver_cup_leaf():
 
 
 def hunter_computer():
-    o = held(Cosa("hunter_computer", frames=24, ticks=3), "palma", first=((8, -22, 0), (-1.9, 3.0, 0.2), 0.46), third=((90, 0, 0), (0, 2.6, 2.2), 0.5))
+    o = held(Cosa("hunter_computer", frames=24, ticks=3), "palma", first=((8, -22, 0), (-1.9, 3.0, 0.2), 0.46), third=((90, 0, 0), (0, 2.6, 2.2), 0.5), fixed=((-12, 180, 0), (0, -1, -6), 0.95))
     hinge = (0, -2.6, -3.6)
     o.box("base", (0, -3.3, 1.2), (14, 1.3, 9.6), "steel", tone=-0.6)
     o.box("fondo_teclas", (0, -2.62, 0), (12.6, 0.2, 5.0), "ink", hide="down")
@@ -360,29 +355,30 @@ def knotted_cord():
 
 
 def ojo_de_aura():
-    o = bola("ojo_de_aura", 4.4, "white", frames=40, ticks=2)
-    held(o, "leer", first=((-10, -22, 4), (-1.4, 4.2, 0.4), 0.60), third=((62, 0, 0), (0, 3.0, 1.4), 0.6))
-    o.box("parpado", (0, 3.95, 0.5), (8.2, 1.5, 7.6), "red", tone=-0.9)
-    o.box("parpado_b", (0, -3.95, 0.5), (7.6, 1.3, 7.2), "red", tone=-0.9)
+    o = bola("ojo_de_aura", 4.8, "white", frames=40, ticks=2)
+    held(o, "leer", first=((-10, -22, 4), (-1.4, 4.4, 0.4), 0.58), third=((96, 180, 0), (0, 3.4, 1.2), 0.6))  # en la mano de otro, te mira a ti
+    for n, s in enumerate((1, -1)):  # los párpados, arqueados sobre la bola
+        o.box(f"parpado_{n}", (0, s * 3.75, 2.2), (5.6, 1.4, 5.0), "red", tone=-0.2 - 0.6 * n)
+        for k, x in enumerate((-1, 1)):
+            o.box(f"parpado_{n}{'ab'[k]}", (x * 3.65, s * 2.55, 2.0), (3.4, 1.4, 4.6), "red", rot=("z", -x * s * 45), tone=-0.5 - 0.5 * n)
     for n, s in enumerate((-1, 1)):
-        o.box(f"rabillo_{n}", (s * 4.7, 0, 0.8), (1.6, 2.6, 5.4), "red", tone=-0.7)
-        o.box(f"pico_{n}", (s * 5.9, 0, 0.8), (1.6, 1.2, 2.8), "red", tone=-0.3)
-    for n, x in enumerate((-3.2, 0, 3.2)):
-        o.box(f"pestaña_{n}", (x, 5.3 - abs(x) * 0.12, 2.8), (0.7, 2.0, 0.7), "red", tone=0.3, rot=("z", (22.5, 0, -22.5)[n]) if x else None)
-    o.box("nervio", (0, -0.2, -5.2), (2.2, 2.2, 2.2), "red", tone=-0.3)
-    o.box("nervio_b", (0, -1.2, -6.6), (1.4, 1.4, 2.4), "red", rot=("x", 22.5))
-    o.box("nervio_c", (0, -2.6, -8.0), (0.9, 0.9, 2.2), "red", rot=("x", 45), tone=0.4)
+        o.box(f"rabillo_{n}", (s * 5.0, 0, 1.8), (1.5, 1.7, 3.6), "red", tone=-0.4)
+    for n, (x, y, turn) in enumerate(((-3.9, 4.6, 45), (-1.6, 5.4, 22.5), (1.6, 5.4, -22.5), (3.9, 4.6, -45))):
+        o.box(f"pestaña_{n}", (x, y, 3.6), (0.7, 2.2, 0.7), "red", tone=0.6, rot=("z", turn))
+    o.box("nervio", (0, -0.2, -5.2), (2.4, 2.4, 2.0), "red", tone=-0.3)
+    o.box("nervio_b", (0, -0.7, -6.6), (1.7, 1.7, 2.6), "red", rot=("x", 22.5))
+    o.box("nervio_c", (0, -1.9, -8.0), (1.1, 1.1, 2.6), "red", rot=("x", 45), tone=0.4)
 
     def look(px, t):  # mira a un lado, al otro, al frente, y parpadea
         h, w = px.shape[:2]
         px[..., 3] = 0
         at = 0 if t < 0.15 else -1 if t < 0.38 else 1 if t < 0.65 else 0
         beat = 0.5 + 0.5 * math.sin(6.2832 * 4 * t)
-        cx, cy = w / 2 + 1.7 * at, h / 2
+        cx, cy = w / 2 + 1.0 * at, h / 2
         for y in range(h):
             for x in range(w):
                 r = math.hypot(x + 0.5 - cx, y + 0.5 - cy)
-                if r < 4.7:
+                if r < 4.9:
                     ring = math.sin(math.atan2(y + 0.5 - cy, x + 0.5 - cx) * 7)
                     px[y, x] = rgb("0b0612" if r < 1.7 + 0.5 * beat else "ff9a4a" if r < 2.7 and ring > 0.3 else "8a3be0" if r < 3.6 else "b51f3a" if r < 4.3 else "4d0c1e")
         dot(px, int(cx - 2), int(cy - 2), "ffffff")
@@ -391,7 +387,7 @@ def ojo_de_aura():
         for y in range(h):
             if shut and (y < h * shut * 0.55 or y >= h - h * shut * 0.5):
                 px[y, :] = rgb("6e1220" if y % 3 else "560c15")
-    o.box("iris", (0, 0, 4.5), (6.5, 6.5, 0.2), "white", glow=12, hide="north east west up down")
+    o.box("iris", (0, 0, 4.86), (5.5, 5.5, 0.2), "white", glow=12, hide="north east west up down")
     return o.live("iris", "south", look)
 
 
@@ -445,12 +441,15 @@ def nen_knife():
         px[..., 3] = 0
         for y in range(h):
             for x in range(w):
-                side, up = abs(x + 0.5 - w / 2) / (w / 2), 1 - y / h
-                lick = 0.62 + 0.26 * math.sin(6.2832 * (2 * t + up * 1.5) + (2.1 if x < w / 2 else 0)) + 0.12 * math.sin(6.2832 * (3 * t + up * 3.7) + x)
-                wide = lick * (1 - 0.75 * up ** 2.2)
+                side, up = abs(x + 0.5 - w / 2) / (w / 2), 1 - (y + 0.5) / h
+                lick = 0.80 + 0.20 * math.sin(6.2832 * (2 * t - up * 1.7) + (2.4 if x < w / 2 else 0))
+                wide = lick * min(1, up * 5 + 0.35) * (1 - up ** 3)
                 if side < wide:
-                    px[y, x] = rgb("effcff" if side > wide - 0.22 else "7fdcf5", 190 if side > wide - 0.22 else 70)
-    o.box("aura", (0, 5.6, 0), (5, 12, 0.1), "nen", glow=15, hide="east west up down")
+                    edge = wide - side < 0.16
+                    px[y, x] = rgb("effcff" if edge else "6fd4f5", 175 if edge else 60)
+    o.box("aura", (0, 5.4, 0), (6.4, 13, 0.1), "nen", glow=15, hide="east west up down")
+    o.box("aura_b", (0, 5.0, 0), (0.1, 11, 4.0), "nen", glow=15, hide="south north up down")
+    o.live("aura_b", "east", flame).live("aura_b", "west", flame)
     o.live("hoja", "south", sweep(3, 1.3, 0.2)).live("hoja", "north", sweep(3, 1.3, 0.2))
     return o.live("aura", "south", flame).live("aura", "north", flame)
 

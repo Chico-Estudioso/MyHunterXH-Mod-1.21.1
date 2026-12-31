@@ -136,10 +136,20 @@ def cuerda(o, name, points, thick, mat="rope"):
 
 
 def bola(name, r, mat, how="leer", **k):
+    """Una esfera a escalones: siete cajas y ya no parece un dado."""
     o = held(Cosa(name, **k), how)
-    a, b = 2 * r, 2 * r * 0.70
-    o.box("bola", (0, 0, 0), (a * 0.88,) * 3, mat)
-    o.box("bola_x", (0, 0, 0), (a, b, b), mat)
-    o.box("bola_y", (0, 0, 0), (b, a, b), mat)
-    o.box("bola_z", (0, 0, 0), (b, b, a), mat)
+    a = 2 * r
+    o.box("bola", (0, 0, 0), (a * 0.74,) * 3, mat)
+    for n, (big, mid) in enumerate(((1.0, 0.48), (0.86, 0.86))):
+        for axis in range(3):
+            size = [a * mid] * 3
+            size[axis] = a * big if n == 0 else a * 0.50
+            o.box(f"bola_{'xyz'[axis]}{n}", (0, 0, 0), tuple(size), mat)
+    return o
+
+
+def estrella(o, name, at, unit, d, mat="gold", **k):
+    """Una estrella de cinco puntas, a escalones. unit: lo que mide cada escalón; en total, nueve de ancho y nueve de alto."""
+    for n, (x, y, w, h) in enumerate(((0, 3.5, 1, 2), (0, 2, 3, 1), (0, 1, 9, 1), (0, 0, 7, 1), (0, -1.5, 5, 2), (-2.3, -3, 2.4, 1), (2.3, -3, 2.4, 1), (-3.0, -4, 1.6, 1), (3.0, -4, 1.6, 1))):
+        o.box(f"{name}_{n}", (at[0] + x * unit, at[1] + y * unit, at[2]), (w * unit, h * unit, d - 0.02 * n), mat, **k)
     return o

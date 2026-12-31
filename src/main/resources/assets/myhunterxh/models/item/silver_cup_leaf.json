@@ -1,6 +1,15 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "myhunterxh:item/silver_cup_leaf"
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "myhunterxh:item/held/silver_cup_leaf"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "myhunterxh:item/silver_cup_leaf"
+      }
+    }
   }
 }

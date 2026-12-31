@@ -16,6 +16,15 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Un aspecto propio para cada Hatsu, por lotes: del primero ya está la Roca. Después, las otras ocho bestias, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe la primera bestia.
 
+## [0.111.0] — 2026-12-31 — Objetos con cuerpo
+
+**Los dieciséis objetos que abren algo o se empuñan son ahora modelos en 3D: en tu mano, en la de los demás, en un marco y en el suelo.**
+
+- **Teléfono, tarjeta, ordenador, perfil, los dos libros, mapa, brújula, copa, cuerda, llave, Ojo de Aura, ficha de gacha, túnica y los dos cuchillos.**
+- **Doce se mueven:** la pantalla del Teléfono sigue un punto en el mapa, el ordenador escribe, la aguja de la Brújula sin Norte duda, el agua de la copa hace ondas y el Ojo de Aura mira a los lados y parpadea.
+- **En el inventario, igual que antes:** su dibujo de siempre.
+- No cambia para qué sirve ninguno.
+
 ## [0.108.0] — 2026-12-30 — La Roca del Jajanken
 
 **El primer Hatsu con aspecto propio. Los otros 67 irán llegando por lotes.**

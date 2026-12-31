@@ -1,0 +1,83 @@
+# Receta de los objetos en la mano
+
+Un objeto con cuerpo es un modelo en 3D cuando lo llevas, lo pones en un marco o lo tiras. **En el inventario sigue su dibujo plano de siempre.** Lo aprendido con los dieciséis primeros, para que el siguiente salga en un rato.
+
+![Los dieciséis: sueltos, en tu mano y en la de otro](../img/objetos-en-la-mano.jpg)
+
+*Dibujos hechos fuera del juego, leyendo los mismos archivos que lee el juego.*
+
+## Los pasos
+
+Todo está en `art_templates/objetos/`, y los comandos se llaman desde ahí.
+
+| | Paso | Cómo |
+|---|---|---|
+| 1 | **Elegir la forma** de la que sale y la manera de cogerlo | Las dos tablas de abajo |
+| 2 | **Escribirlo**: una función con su id en `objetos.py`, y su nombre en `ALL` | De diez a treinta líneas |
+| 3 | **Prepararlo y mirarlo** por delante, por detrás, en tu mano, en la de otro y en un marco | `python hacer.py <id>` y `python hacer.py ver <id>` |
+| 4 | **Pasarlo por Blockbench** | Con `blockbench.js` cargado: `Objetos.load(['<id>'])` y, en otra llamada, `Objetos.save(['<id>'])` |
+| 5 | **Engancharlo en el juego** y comprobar que no le falta nada | `python hacer.py poner` |
+| 6 | **La lámina y el vídeo**, para enseñarlos | `python hacer.py lamina` |
+| 7 | **Las fotos del juego** las hace la nube, sin apuntar nada: busca sola los objetos con cuerpo | Trabajo `cliente (guaridas)`: fotos `objetos-*` y líneas `OBJETO` |
+
+Para retocar uno a mano, se abre su `.bbmodel` de `art/blockbench/objetos/`, se exporta encima de `models/item/held/<id>.json` y se hace el paso 5. Si se vuelve a preparar con el script, lo retocado a mano se pierde.
+
+## De qué forma sale
+
+| Forma | Es | Salen de ella |
+|---|---|---|
+| `placa` | Fina y con cara | Teléfono, tarjeta, perfil |
+| `libro` | Tapas, lomo y hojas metidas | Libro de Nen, libro de cartas |
+| `disco` | Redondo a escalones, con aro | Ficha de gacha. La brújula usa sus dos piezas, `redondo` y `aro` |
+| `rollo` | Papel entre dos palos | Mapa del Continente |
+| `cuerda` | Tramos rectos y nudos | Cuerda de nudos |
+| `bola` | Una esfera a escalones | Ojo de Aura |
+| `mango` | Puño, guarda y pomo | Los dos cuchillos |
+| `Cosa()` | A cajas, sin plantilla | Copa, portátil, llave, túnica |
+
+## Cómo se coge
+
+Las posturas de la pestaña *Display*, ya puestas. La mano izquierda la saca Minecraft al revés de la derecha.
+
+| Agarre | Para |
+|---|---|
+| `leer` | Lo que se mira: la cara va hacia quien lo lleva |
+| `palma` | Lo que va tumbado y se ve por encima |
+| `empuñar` | Lo que apunta hacia delante |
+| `copa` | De pie sobre la mano |
+| `colgar` | Lo que cuelga de los dedos |
+
+Si a uno no le va bien, `held(o, "leer", first=…, third=…, fixed=…)` cambia solo esa postura.
+
+## Lo que hace que quede bien
+
+- **La silueta, primero.** Algo tiene que salirse del rectángulo: la antena, la pinza, las esquinas, la tapa abierta.
+- **También por detrás.** Quien te ve de frente ve el dorso.
+- **Dos píxeles por unidad** y cinco tonos por material. Con más, deja de parecer de Minecraft.
+- **Relieve de verdad** en lo que distingue al objeto. El resto, pintado.
+- **No tapa la mira** en primera persona: cabe en el cuarto de abajo a la derecha.
+- **Algo se mueve**, si tiene sentido: una pantalla, el agua, una aguja que duda. Es una cara con `live()`, y no cuesta nada: es una textura animada de las de siempre.
+- **Lo que brilla, poco.** `glow` va de 0 a 15. Una pantalla, 15; una piedra, entre 5 y 9.
+
+## Lo que no se puede en 1.21.1
+
+| Regla | Qué pasa si no |
+|---|---|
+| Cada caja gira por **un solo eje**, y solo 22,5° o 45° | El objeto no carga |
+| Entre −16 y 32 | No carga |
+| La textura mide 16, 32, 64 o 128 de lado | Se ven peor de lejos todas las texturas del juego |
+| Lo transparente va **al final** | Tapa lo que tiene detrás. Lo ordena el taller |
+| Dos caras no van a la misma altura | Parpadean. Se separan 0,02 |
+| Lo que brilla es `neoforge_data`; `light_emission` es de versiones más nuevas | No brilla. Lo cambia `poner` |
+| Una cara que nadie ve se quita con `hide=` | Gasta textura y tiempo |
+
+## Cómo está enganchado
+
+| Archivo | Qué es |
+|---|---|
+| `models/item/<id>.json` | El objeto. Con `neoforge:separate_transforms`: en el inventario, el dibujo; en todo lo demás, el modelo |
+| `models/item/held/<id>.json` | El modelo que exporta Blockbench |
+| `textures/item/held/<id>.png` | Su textura. La que acaba en `_vivo` es la que se mueve |
+| `art/blockbench/objetos/<id>.bbmodel` | El de Blockbench, con las texturas dentro |
+
+**No hay código que tocar**, y cambiar el dibujo del inventario no estropea el modelo: es una línea de `models/item/<id>.json`.

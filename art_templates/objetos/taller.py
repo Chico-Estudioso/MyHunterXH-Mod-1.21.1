@@ -58,9 +58,9 @@ def paint(mat, w, h, face, name, tone=0.0):
             if w > 3 and h > 3:
                 k += (0.9 if y == 0 else 0) + (0.5 if x == 0 else 0) - (0.9 if y == h - 1 else 0) - (0.5 if x == w - 1 else 0)
             if look == "metal":
-                k += 1.0 * math.exp(-((u - v * 0.5 - 0.30) / 0.10) ** 2) - 0.5 * (v > 0.75) + 0.25 * (n - 0.5)
+                k += 1.0 * math.exp(-((u - v * 0.5 - 0.30) / 0.10) ** 2) - 0.5 * (v > 0.75) + 0.08 * (n - 0.5)
             elif look == "smooth":
-                k += 0.6 * math.exp(-((u + v - 0.55) / 0.12) ** 2) + 0.15 * (n - 0.5)
+                k += 0.6 * math.exp(-((u + v - 0.55) / 0.12) ** 2) + 0.08 * (n - 0.5)
             elif look == "leather":
                 k += 0.9 * (rnd(name, face, x // 2, y // 2) - 0.5) + 0.7 * (n - 0.5)
             elif look == "speckle":
@@ -122,6 +122,7 @@ class Cosa:
     def save(self):
         OUT.mkdir(parents=True, exist_ok=True)
         still, moving = [], []
+        self.boxes.sort(key=lambda b: b["mat"] == "glass" or b["name"].startswith("aura"))  # lo transparente, al final: si no, tapa lo que tiene detrás
         for b in self.boxes:
             w, h, d = b["size"]
             for f in FACES:

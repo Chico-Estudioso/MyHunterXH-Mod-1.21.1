@@ -2,7 +2,7 @@
 
 **La página para saber en qué punto está todo.** Se actualiza en **cada PR**, sin excepción.
 
-Última actualización: **2026-12-30**
+Última actualización: **2026-12-31**
 
 ## Ahora mismo
 
@@ -513,6 +513,7 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | E4 | Modelos de los Guardianes | ⬜ |
 | E5 | Modelos de los 7 jefes | ⬜ |
 | E6 | Modelos de mentores | ⬜ |
+| E7 | Los 16 objetos que abren una interfaz o se empuñan, en 3D en la mano ([receta](blockbench/RECETA-OBJETOS.md)) | 🔀 #337 |
 | U1 | Estilo común de pantallas (`NenScreen`, `PickScreen`) | 🔀 #302 |
 | U2 | Pantallas de personaje | 🔀 #302 |
 | U3 | Pantallas de técnicas | 🔀 Creador #300; el resto #302 |
@@ -835,12 +836,26 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T314 | El suelo que se abre | #335 | 🔀 | El cráter llega un cuarto de segundo después del daño. ¿Se siente a la vez que el golpe? |
 | T315 | El temblor y los sonidos de la Roca | #335 | 🔀 | ¿Sobran, o están bien? El temblor se baja en «Efectos de distorsión» de Minecraft |
 | T316 | La Roca de otro jugador, y con In | #335 | 🔀 | Con alguien al lado: ¿la ve? Y escondida con In, ¿deja de verla quien no lleva Gyo? |
+| T326 | Los dieciséis objetos en la mano | #337 | 🔀 | Cogerlos uno a uno, también en la izquierda. ¿Se reconocen? ¿Alguno estorba para apuntar o para jugar? |
+| T327 | Lo que se mueve | #337 | 🔀 | Teléfono, ordenador, Brújula sin Norte, Copa y Ojo de Aura. ¿Va a buen ritmo o distrae? |
+| T328 | En la mano de otro, en un marco y en el suelo | #337 | 🔀 | ¿Van cogidos por donde toca? |
+| T329 | El inventario | #337 | 🔀 | Tiene que verse exactamente igual que antes |
 
 ---
 
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — Objetos con cuerpo (#337)
+
+- **Pedido por el autor:** dar modelo 3D a los objetos de la lista, con sus plantillas y reglas, para hacerlos del tirón.
+- **Hecho:** los dieciséis, en Blockbench y enganchados en el juego. Además, siete formas de las que sale cualquier otro, cinco maneras de cogerlo, los scripts que lo preparan, lo dibujan y lo comprueban, y [la receta](blockbench/RECETA-OBJETOS.md).
+- **Decidido:** sin código. Los une `neoforge:separate_transforms`: en el inventario, el dibujo; en lo demás, el modelo. Lo que se mueve son texturas animadas.
+- **Decidido:** la brújula del Sin Nombre no lleva el signo de la Asociación detrás, sino una placa con el nombre rayado.
+- **Decidido:** no dependen de `visuals_3d`. Si el autor lo quiere, se añade.
+- **Sin comprobar:** jugarlo. Las fotos las saca la nube: [`CAPTURAS-PENDIENTES.md`](CAPTURAS-PENDIENTES.md#los-objetos-en-la-mano).
+- **Sin probar por el autor:** T326–T329.
 
 ### 2026-12-30 — La Roca, dentro del juego (#335)
 
