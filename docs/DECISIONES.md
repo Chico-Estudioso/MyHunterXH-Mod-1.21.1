@@ -4,42 +4,33 @@
 
 Con cada una va lo que haré si dices que sí. Para contestar basta con «sí a todo el grupo 1», o con los números que cambiarías.
 
-Última actualización: **2026-12-30**
+Última actualización: **2026-12-31**
 
-## 1. La escena del primer renacer
+## 1. Kolumflower y PilarDeath
 
-Confirmaste que alguien te ve renacer (R2). Para escribir la escena falta esto. Está en **[`GUION-PRIMER-RENACER.md`](GUION-PRIMER-RENACER.md)**.
+El autor ha decidido (2026-12-31) que quien te hace renacer la primera vez es **Kolumflower**, la flor carnívora, en Pórpora, y la segunda, **PilarDeath**. El Primero queda para más adelante. Qué cambiaría, escena por escena: **[`GUION-HISTORIA.md`](GUION-HISTORIA.md#arco-4--el-palacio)**.
 
-| | Pregunta | Por defecto |
-|---|---|---|
-| **L2** | ¿El talismán era un cebo del Primero? | Sí |
-| **L3** | ¿«La gente recuerda auras, no caras» como razón de que te olviden? | Sí |
-| **L4** | ¿Tu clan te reconoce por el estandarte? | Sí |
-| **L5** | ¿Se enseñan las siluetas de lo que viene, sin nombres? | Sí |
-| **L6** | ¿Mauro, seco y con guasa? | Sí |
-
-## 2. Tu origen y el mundo
-
-Para las fases 7 en adelante. Están en **[`PROPUESTA-RAZAS-Y-MUNDO.md`](PROPUESTA-RAZAS-Y-MUNDO.md)**.
+Hoy todo eso lo cuenta el Primero, así que **no se toca ningún texto del juego hasta que el autor confirme esto**:
 
 | | Pregunta | Por defecto |
 |---|---|---|
-| **R4** | ¿Las aldeas están escondidas y solo las ve quien es de esa raza? | Sí |
-| **R9** | ¿Cada persona consigue su forma, aunque haya varias de la misma raza? | Sí, con ajuste para servidores |
-| **R10** | ¿Pueden vivir personas en el Continente antes de Blockbench? | Sí, solo personas |
-| **R11** | ¿Los asaltos a casa son solo si la registras, sin romper ni robar? | Sí |
+| **K1** | ¿Está en la sala del trono del Palacio, en el sitio del Primero? | Sí, encima del trono |
+| **K2** | ¿El talismán es su cebo, y es ella quien se bebe todo lo que eras? | Sí |
+| **K3** | Una flor no habla. ¿Quién cuenta lo que contaba el Primero? | Nadie en la sala. Antes, Meruem; después, Netero |
+| **K4** | PilarDeath: ¿dónde está, y por qué vas a él? | Lo cuentas tú. Mientras, el segundo renacer sigue como hoy |
+| **K5** | Del tercer renacer en adelante, y las puertas del Continente, que hoy son del Primero, ¿qué hago? | Se quedan como están hasta que decidas dónde sale él |
 
-## 3. Las bestias que hablan
+## 2. Las profesiones
 
-Sin prisa. Están en **[`GUION-BESTIAS.md`](GUION-BESTIAS.md)**.
+La de muestra, Cazarrecompensas, está en marcha: **[`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md)**.
 
 | | Pregunta | Por defecto |
 |---|---|---|
-| **B1** | ¿Las bestias hablan? | Sí, y solo las oyes tú |
-| **B2** | ¿Son parte de ti, o alguien aparte? | Parte de ti |
-| **B3** | ¿Van bien las nueve voces? | Las de ahí |
-| **B4** | ¿Tienen que ver con el Primero o con el talismán? | No |
-| **B5** | ¿Se habla con ella desde que se consigue? | Sí |
+| **OF6** | Las tramas: ¿te vale alguna idea de las que hay, o las cuentas tú? | Las cuentas tú |
+
+## 3. Las bestias que hablan ⏸️
+
+**En espera, por orden del autor (2026-12-31).** Las lleva por otro lado: no se construye nada, ni hace falta contestar las B1 a B5 de [`GUION-BESTIAS.md`](GUION-BESTIAS.md).
 
 ## 4. Ya está en el juego así
 
@@ -61,9 +52,6 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 | Qué | Por qué importa |
 |---|---|
-| **Una Bola de Nen cargada tumba de un golpe a otra persona de tu nivel** | ¿Lo dejo así o hago que entre personas pegue menos? |
-| **Otra túnica, otro dibujo** | Guardada para siempre, el dibujo ya no cambia. ¿Fabricar una segunda túnica deja empezar uno nuevo? Yo diría que sí: cuesta lo suyo y nadie se queda con un error para siempre. Ahora mismo, no |
-| **Kolumflower y PilarDeath** | Dos cuerpos casi hechos que se han quedado sin sitio: [cómo están](blockbench/MODELOS-GUARDADOS.md). ¿Qué jefes son, dónde viven y por qué? No corre prisa |
 | **«No hay campana a la vista»** | Es lo que se lee al empezar su combate, y encima del altar hay una de treinta bloques. ¿Cambio el texto? Yo diría que sí |
 | **¿Se ve a las Calamidades antes de pelear?** | Hoy no: salen cuando se hunde la tarima. Podrían estar ahí dormidas al llegar. Yo las pondría dormidas |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
@@ -73,8 +61,18 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 ## Cerradas hace poco
 
+El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
+
+- ✅ **AN1–AN3, SH1–SH5, MO1, MO2 y ME1–ME5:** aprobado [`PROPUESTA-COMBATE-Y-MODULOS.md`](PROPUESTA-COMBATE-Y-MODULOS.md), en su orden. Las técnicas de *My Hero Academia* siguen apartadas.
+- ✅ **R4, R9, R10 y R11:** las aldeas escondidas, una forma por persona, gente en el Continente y los asaltos solo a la casa que se registra. En [`PROPUESTA-RAZAS-Y-MUNDO.md`](PROPUESTA-RAZAS-Y-MUNDO.md).
+- ✅ **L3 a L6:** la gente recuerda auras y no caras, tu clan te reconoce por el estandarte, las siluetas de lo que viene, y Mauro, seco y con guasa. La **L2**, el cebo, se vuelve a preguntar en la K2, porque ha cambiado de dueño.
+- ✅ **N1:** el Hatsu de nacimiento se duerme durante el reto del tercer acto.
+- ✅ **OF1 a OF5**, y las otras cinco profesiones, de una en una, después de que el autor pruebe la primera.
+- ✅ **Otra túnica:** fabricar una segunda deja empezar otro dibujo.
+- ✅ **La Bola de Nen cargada:** entre personas pegará menos. Va con la ME5, que baja también la Resistencia solo entre personas.
+- ✅ **FL1 a FL4:** ya no hacen falta. La flor no va en Greed Island.
 - ✅ **Las Calamidades de la serie** (2026-12-31): Brion, Hellbell, Ai, Pap y Zobae se hacen como se ven allí. De la que se vea poco, se inventa el resto sin perder lo que la hace reconocible.
-- ✅ **Los dos cuerpos que sobran** (2026-12-31): se llaman **Kolumflower** y **PilarDeath**, se guardan y se reutilizan. La Hellbell inventada pasa a ser Numa.
+- ✅ **Los dos cuerpos que sobran** (2026-12-31): se llaman **Kolumflower** y **PilarDeath** y ya tienen sitio: son quienes te hacen renacer la primera y la segunda vez. La Hellbell inventada pasa a ser Numa.
 - ✅ **R18 a R21** (2026-12-27): La Caldera entera, como está en [`DISENO-LA-CALDERA.md`](DISENO-LA-CALDERA.md): su historia, el primer autómata, las tres distintas y la Prensa. **Es lo siguiente que se construye.**
 - ✅ **El aura nueva** (2026-12-30): entra como en los dibujos, y el cono y las partículas de antes se borran. El contorno brillante se queda como opción. Un ajuste deja elegir entre la completa, que viene de serie, y una más ligera.
 - ✅ **El aura de un enemigo** (2026-12-30): blanca hasta que lo miras con Gyo.

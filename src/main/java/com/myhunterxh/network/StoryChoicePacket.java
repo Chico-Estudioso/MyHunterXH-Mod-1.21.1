@@ -1,6 +1,7 @@
 package com.myhunterxh.network;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.items.ExamSheetItem;
 import com.myhunterxh.story.IntroSequence;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -25,9 +26,9 @@ public record StoryChoicePacket(boolean follow) implements CustomPacketPayload {
 
     public static void handleServer(StoryChoicePacket payload, IPayloadContext context) {
         context.enqueueWork(() -> {
-            if (context.player() instanceof ServerPlayer sp && payload.follow()) {
-                IntroSequence.begin(sp);
-            }
+            if (!(context.player() instanceof ServerPlayer sp)) return;
+            if (payload.follow()) IntroSequence.begin(sp);
+            else ExamSheetItem.grant(sp); // a quien sigue la historia se la dan al acabar la presentación
         });
     }
 

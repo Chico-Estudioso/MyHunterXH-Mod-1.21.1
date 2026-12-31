@@ -3,6 +3,9 @@
 🟨 **Borrador. No está en el juego.** La trama la ampliará el autor y nada de aquí entra hasta que la confirme. Pedida el 2026-12-25: que al renacer por primera vez se una todo el lore, se entienda por qué
 empezó así, y se vea lo que queda por delante.
 
+⚠️ **Cambia de enemigo** (2026-12-31): quien te hace renacer la primera vez es **Kolumflower**, y no el Primero. El autor ha dado por buenas las L1 a L6, así que el giro sigue en pie: el talismán es un cebo, y ya habías perdido una vez. Lo que hay que reescribir es **quién habla**, porque una flor no
+habla. Se hará con las K1 a K5 de [`DECISIONES.md`](DECISIONES.md#1-kolumflower-y-pilardeath); hasta entonces, donde aquí pone «el Primero» es la versión de antes.
+
 ## El giro, en tres frases
 
 1. El talismán no era un tesoro: era **un cebo**. El Primero lo soltó para ver quién se lo traía.

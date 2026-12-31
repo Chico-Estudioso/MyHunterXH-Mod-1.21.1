@@ -23,13 +23,13 @@ public final class ClientHappening {
     private ClientHappening() {}
 
     public static void receive(HappeningPacket packet) {
-        BlockPos before = kind() == null ? null : now.at(), goal = ClientNenData.gpsTarget();
+        BlockPos before = kind() == null ? null : now.at();
         now = packet;
         ends = time() + packet.seconds() * 20L;
-        if (goal == null || !goal.equals(before)) return;
+        if (!ClientNenData.isHeadedTo(before)) return;
         // La brújula iba hacia él: se corrige si se ha movido un poco, y se quita si ya no hay nada.
         if (kind() == null) ClientNenData.clearGpsTarget();
-        else if (!packet.at().equals(before)) ClientNenData.setGpsTarget(packet.at(), kind().title().getString());
+        else if (!packet.at().equals(before)) ClientNenData.moveGpsTarget(packet.at(), kind().title().getString());
     }
 
     private static long time() {

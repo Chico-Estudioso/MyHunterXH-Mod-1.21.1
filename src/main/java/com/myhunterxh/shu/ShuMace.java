@@ -23,10 +23,23 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class ShuMace {
 
+    /** Hay una onda en marcha. Lo que hiere la onda también es un golpe del mazo: sin esto, cada herido lanzaría otra, sin fin. */
+    private static boolean ringing;
+
     private ShuMace() {}
 
     public static void onHit(ServerPlayer player, LivingEntity target, ItemStack weapon,
                              ShuApp app, float amount) {
+        if (ringing) return;
+        ringing = true;
+        try {
+            apply(player, target, app, amount);
+        } finally {
+            ringing = false;
+        }
+    }
+
+    private static void apply(ServerPlayer player, LivingEntity target, ShuApp app, float amount) {
         ServerLevel level = player.serverLevel();
         Vec3 center = target.position();
         switch (app) {

@@ -21,10 +21,10 @@ import com.myhunterxh.prestige.PrestigeState;
 import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.system.RivalSheets;
-import com.myhunterxh.network.GpsTargetPacket;
 import com.myhunterxh.network.RebornPacket;
 import com.myhunterxh.network.RivalSheetsPacket;
 import com.myhunterxh.phone.Bestiary;
+import com.myhunterxh.phone.Compass;
 import com.myhunterxh.race.birth.Births;
 import com.myhunterxh.story.StoryDialogue;
 import com.myhunterxh.story.StoryEncounters;
@@ -87,7 +87,7 @@ public final class PalaceStory {
 
     private static void guide(ServerPlayer p) {
         IslandSite site = IslandSite.PALACIO;
-        PacketDistributor.sendToPlayer(p, new GpsTargetPacket(new BlockPos(site.x, site.floor, site.z), false, site.key()));
+        Compass.point(p, Porpora.DIM, new BlockPos(site.x, site.floor, site.z), site.key());
         p.playNotifySound(SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 1.5F, 0.7F);
     }
 

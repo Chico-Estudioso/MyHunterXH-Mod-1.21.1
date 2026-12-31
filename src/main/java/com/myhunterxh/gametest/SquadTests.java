@@ -325,14 +325,16 @@ public final class SquadTests {
         ServerPlayer p = HappeningTests.join(helper, 45);
         INenCapability cap = NenCapabilityProvider.get(p);
         for (Spoil spoil : Spoil.values()) {
+            // Un filón paga en gemas; los demás, en Jenny.
+            net.minecraft.world.item.Item pay = spoil == Spoil.LODE ? com.myhunterxh.common.registry.ModItems.NEN_GEM.get() : com.myhunterxh.common.registry.ModItems.JENNY.get();
             double[] coins = new double[2];
             int times = 300;
             for (int hard = 0; hard < 2; hard++) for (int i = 0; i < times; i++) {
                 List<ItemStack> all = Spoils.roll(spoil, Camp.worth(hard == 0 ? Verdict.PAN_COMIDO : Verdict.HUYE), cap, RandomSource.create(i));
                 check(helper, !all.isEmpty() && all.size() <= 8 && all.stream().noneMatch(s -> s.isEmpty() || s.getCount() > s.getMaxStackSize()), spoil + ": " + all);
-                for (ItemStack s : all) if (s.is(com.myhunterxh.common.registry.ModItems.JENNY.get())) coins[hard] += s.getCount() / (double) times;
+                for (ItemStack s : all) if (s.is(pay)) coins[hard] += s.getCount() / (double) times;
             }
-            MyHunterXH.LOGGER.info("ESCUADRON botin {} a nivel 45: {} monedas si es Pan comido, {} si es Huye", spoil, Math.round(coins[0]), Math.round(coins[1]));
+            MyHunterXH.LOGGER.info("ESCUADRON botin {} a nivel 45: {} {} si es Pan comido, {} si es Huye", spoil, Math.round(coins[0]), spoil == Spoil.LODE ? "gemas" : "monedas", Math.round(coins[1]));
             check(helper, spoil == Spoil.VEILED || coins[1] > coins[0] * 2, spoil + " paga casi igual: " + coins[0] + " y " + coins[1]);
         }
         p.server.getPlayerList().remove(p);
