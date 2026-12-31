@@ -276,16 +276,16 @@ Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-dra
 
 | Foto | Está bien si… | Estado |
 |---|---|---|
-| `bestia-dragon-aparece`, `-se-abre`, `-quieta` | Se hincha con el cuello en alto y lo suelta. Después, las cuatro patas pisan, la cola no toca el suelo y las alas caen como un manto | ⬜ |
-| `bestia-dragon-corre` | El cuello por delante y la cola tendida detrás | ⬜ |
-| `bestia-dragon-ataca-1` a `-8` | Recoge el cuello **antes** de que el enemigo se ponga rojo, y las patas no se mueven del sitio | ⬜ |
-| `bestia-dragon-fundirse-…` (seis) | Se alza detrás de ti, te cierra las alas alrededor y las abres de golpe | ⬜ |
-| `bestia-dragon-delante`, `-detras` | Se te ve la cara entre las mandíbulas. El horno brilla entre las placas del pecho | ⬜ |
-| `bestia-dragon-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, el pecho ni las zarpas | ⬜ |
-| `bestia-dragon-aire-1`, `-aire-2` | Las alas se abren y baten | ⬜ |
-| `bestia-dragon-rafaga-…` (seis), `-vuelve` | Muerde a un lado y a otro por delante, y al acabar no queda ninguna bestia suelta | ⬜ |
-| `bestia-dragon-manos`, `-manos-golpe-1`, `-golpe-2` | Las dos zarpas, desde tus ojos, no tapan la mira | ⬜ |
-| `bestia-dragon-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | ⬜ |
+| `bestia-dragon-aparece`, `-se-abre`, `-quieta` | Se hincha con el cuello en alto y lo suelta. Después, las cuatro patas pisan, la cola no toca el suelo y las alas caen como un manto | ⬜ repetir |
+| `bestia-dragon-corre` | El cuello por delante y la cola tendida detrás | 👁️ |
+| `bestia-dragon-ataca-1` a `-8` | Recoge el cuello **antes** de que el enemigo se ponga rojo, y las patas no se mueven del sitio | 👁️ |
+| `bestia-dragon-fundirse-…` (seis) | Se alza detrás de ti, te cierra las alas alrededor y las abres de golpe | 👁️ |
+| `bestia-dragon-delante`, `-detras` | Se te ve la cara entre las mandíbulas. El horno brilla entre las placas del pecho | 👁️ |
+| `bestia-dragon-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, el pecho ni las zarpas | ⬜ repetir |
+| `bestia-dragon-aire-1`, `-aire-2` | Las alas se abren y baten | ⬜ repetir |
+| `bestia-dragon-rafaga-…` (seis), `-vuelve` | Muerde a un lado y a otro por delante, y al acabar no queda ninguna bestia suelta | 👁️ |
+| `bestia-dragon-manos`, `-manos-golpe-1`, `-golpe-2` | Las dos zarpas, desde tus ojos, no tapan la mira | 👁️ |
+| `bestia-dragon-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | 👁️ |
 
 ## Grifo
 
@@ -293,16 +293,16 @@ Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-gri
 
 | Foto | Está bien si… | Estado |
 |---|---|---|
-| `bestia-grifo-aparece`, `-se-abre`, `-quieta` | Se yergue con una garra en alto y la baja. Después, las cuatro patas pisan y la cola no toca el suelo | ⬜ |
-| `bestia-grifo-corre` | Va a saltos de león, con las alas ayudando | ⬜ |
-| `bestia-grifo-ataca-1` a `-8` | Se agacha y salta **antes** de que el enemigo se ponga rojo. Agarra con las dos garras y tapa con las alas | ⬜ |
-| `bestia-grifo-fundirse-…` (seis) | Te cae encima desde arriba, te clava de rodillas y te levantas abriendo las garras | ⬜ |
-| `bestia-grifo-delante`, `-detras` | Se te ve la cara por debajo del pico. Las dos piernas se distinguen | ⬜ |
-| `bestia-grifo-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, las garras ni las zarpas | ⬜ |
-| `bestia-grifo-aire-1`, `-aire-2` | Las alas se abren y baten | ⬜ |
-| `bestia-grifo-rafaga-…` (seis), `-vuelve` | Araña por delante, con las dos garras, y al acabar no queda ninguna bestia suelta | ⬜ |
-| `bestia-grifo-manos`, `-manos-golpe-1`, `-golpe-2` | Las dos garras, desde tus ojos, no tapan la mira | ⬜ |
-| `bestia-grifo-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | ⬜ |
+| `bestia-grifo-aparece`, `-se-abre`, `-quieta` | Se yergue con una garra en alto y la baja. Después, las cuatro patas pisan y la cola no toca el suelo | 👁️ |
+| `bestia-grifo-corre` | Va a saltos de león, con las alas ayudando | 👁️ |
+| `bestia-grifo-ataca-1` a `-8` | Se agacha y salta **antes** de que el enemigo se ponga rojo. Agarra con las dos garras y tapa con las alas | 👁️ |
+| `bestia-grifo-fundirse-…` (seis) | Te cae encima desde arriba, te clava de rodillas y te levantas abriendo las garras | 👁️ |
+| `bestia-grifo-delante`, `-detras` | Se te ve la cara por debajo del pico. Las dos piernas se distinguen | ⬜ repetir |
+| `bestia-grifo-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, las garras ni las zarpas | ⬜ repetir |
+| `bestia-grifo-aire-1`, `-aire-2` | Las alas se abren y baten | ⬜ repetir |
+| `bestia-grifo-rafaga-…` (seis), `-vuelve` | Araña por delante, con las dos garras, y al acabar no queda ninguna bestia suelta | ⬜ repetir |
+| `bestia-grifo-manos`, `-manos-golpe-1`, `-golpe-2` | Las dos garras, desde tus ojos, no tapan la mira | 👁️ |
+| `bestia-grifo-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | 👁️ |
 
 ## Los objetos en la mano
 

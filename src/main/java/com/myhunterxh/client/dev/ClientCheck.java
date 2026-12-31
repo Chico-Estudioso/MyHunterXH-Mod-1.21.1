@@ -2796,7 +2796,7 @@ public final class ClientCheck {
                 pair(p, pair, 100);
                 loose(p, 2.4, 0.4, 20).setNoAi(true);
             });
-            outside(mc, 1.3, 1.9, 4.6);
+            look(mc, new Vec3(1.4, 2.0, 6.4), new Vec3(1.4, 1.5, 0));
         });
         then(11, () -> photo(mc, name + "aparece"));
         then(8, () -> photo(mc, name + "se-abre"));
@@ -2855,10 +2855,13 @@ public final class ClientCheck {
         then(10, () -> photo(mc, name + "tunica"));
         then(1, () -> server(p -> {
             NenCapabilityProvider.get(p).robe().wear(false);
-            p.teleportTo(p.getX(), p.getY() + 14, p.getZ());
+            p.setNoGravity(true); // colgado en el aire: cayendo, la cámara llega siempre tarde
+            p.teleportTo(p.getX(), p.getY() + 8, p.getZ());
         }));
-        then(9, () -> { outside(mc, 2.2, 1.2, 3.4); photo(mc, name + "aire-1"); });
-        then(5, () -> { outside(mc, 2.2, 1.2, 3.4); photo(mc, name + "aire-2"); });
+        then(12, () -> outside(mc, 2.4, 1.6, -3.2));
+        then(4, () -> photo(mc, name + "aire-1"));
+        then(5, () -> photo(mc, name + "aire-2"));
+        then(1, () -> server(p -> p.setNoGravity(false)));
         then(40, () -> { outside(mc, 4.2, 1.6, 2.2); PacketDistributor.sendToServer(new FusionActionPacket(Fusions.RUSH, true)); });
         for (int t : new int[] {5, 5, 5, 3, 6, 14}) then(t, () -> photo(mc, name + "rafaga-" + (ClientFusion.fusedFor() + 1000)));
         then(8, () -> photo(mc, name + "vuelve"));

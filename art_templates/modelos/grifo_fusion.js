@@ -30,7 +30,8 @@ m.plate('right_ear', 'right_ear_b', [3.4, 31.6, 0.2], [2, 5, 1], 'feather', { r:
 
 // ── Cuerpo: coraza de plumas y una gorguera que se levanta por detrás de la cabeza ─
 m.bone('mantle', 'body', [0, 22, 0]);
-m.box('mantle', 'yoke', [-4, 21.4, -2], [8, 2, 4], 'scales', { i: 1.15, opt: { soft: 0.55 } });
+m.box('mantle', 'coat', [-4, 13.8, -2], [8, 8, 4], 'fur', { i: 1.15, opt: { shade: -0.3 } });
+m.box('mantle', 'yoke', [-4, 21.4, -2], [8, 2, 4], 'scales', { i: 1.2, opt: { soft: 0.55 } });
 [[24.2, 2.3, 4, 5], [21, 0, 5, 5], [18, 2, 3, 5]].forEach(([y, x, w, h], i) => { // la pechera, por filas
     const put = (name, cx) => m.plate('mantle', name, [cx - w / 2, y - h, -4.3 + i * 0.2], [w, h, 1], 'feather', { r: [-5 + i, 0, 0], o: [cx, y, -3.8], opt: { flow: 'down', tip: 1, shade: 0.03 - i * 0.05 } });
     if (x) put(`right_bib_${i + 1}`, x); else put(`bib_${i + 1}`, 0);
@@ -68,6 +69,7 @@ m.box('tail_5', 'tail_tuft', [-1, 11.4, z + 3], [2, 2, 3], 'hair', { i: 0.15, op
 m.bone('right_pauldron', 'right_arm', [6, 23, 0]);
 [[8.9, 16.4, 7, 5, 10], [8.8, 18, 6, 5, 34], [7.6, 19.6, 6, 4, 64]].forEach(([x, y, h, w, out], i) =>
     m.plate('right_pauldron', `right_pauldron_${i + 1}`, [x, y, -w / 2], [1, h, w], 'feather', { r: [0, 0, out], o: [x, y + h, 0], opt: { flow: 'down', tip: 1, shade: -0.08 + i * 0.07 } }));
+m.box('right_pauldron', 'right_sleeve', [4, 16, -2], [4, 8, 4], 'fur', { i: 1.15, opt: { shade: -0.3 } });
 m.plate('right_pauldron', 'right_pauldron_top', [4.6, 24.9, -2.5], [4, 1, 5], 'scales', { opt: { soft: 0.55, shade: 0.1 } });
 m.bone('right_gauntlet', 'right_arm', [6, 15, 0]);
 m.box('right_gauntlet', 'right_bracer', [4, 10.8, -2], [4, 5, 4], 'scale', { i: 1.15, opt: { shade: -0.24 } });
@@ -85,6 +87,7 @@ m.box('right_talons', 'right_spur_claw', [5.5, 5.8, 2.1], [1, 3, 1], 'beak', { r
 
 // ── Piernas: calza de pelo y zarpa de león ───────────────────────────────────
 m.bone('right_greave', 'right_leg', [2.3, 6, 0]);
+m.box('right_greave', 'right_thigh', [1.1, 7.4, -2], [3, 4, 4], 'fur', { i: 1.12, opt: { shade: -0.3, inner: 1 } });
 m.box('right_greave', 'right_shin_fur', [1.1, 3.4, -2], [3, 4, 4], 'fur', { i: 1.15, opt: { shade: -0.1, inner: 1 } });
 m.plate('right_greave', 'right_calf_a', [4.9, 2.6, -2], [1, 6, 4], 'fur', { r: [0, 0, 13], o: [5.1, 8.4, 0], i: 0.1, opt: { shade: 0.04 } });
 m.plate('right_greave', 'right_calf_b', [1.4, 2.8, 2.9], [3, 5, 1], 'fur', { r: [-13, 0, 4], o: [2.8, 7.8, 3.2], i: 0.1, opt: { shade: -0.02 } });
