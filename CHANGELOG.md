@@ -16,7 +16,55 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Ahora, las bestias que faltan, todas en el mismo PR; después, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe la primera bestia.
 
-## [0.119.0] — En preparación — Las bestias
+## [0.123.0] — 2026-12-31 — Todas tus misiones, en un solo sitio
+
+- **La pestaña Misiones del Teléfono cuenta ya todo el juego,** no solo el principio. En cuatro apartados: la historia, lo que tienes en marcha, lo que puedes hacer cuando quieras y lo que ya has hecho.
+- **Ahí salen** la próxima estrella con todo lo que pide, tu encargo, los sucesos, lo que aconseja la Sede de tu clan, los puntos sin repartir, las lecciones de hoy, la caza, el Coliseo, las cartas y la Caldera, si te han hablado de ella. Cada una lleva el botón que te deja donde se hace.
+- **Tú eliges cuál se ve en pantalla.** Si no eliges ninguna, la de la historia.
+- **El panel de la pantalla se enciende y se apaga ahí mismo,** y se cambia de lado. También en la Solicitud del Examen.
+- **De lo que viene después solo se dice cuánto queda,** sin nombrarlo: nada se destripa.
+- **Arreglado: la onda sísmica del mazo podía tirar el servidor** si había dos criaturas juntas.
+- **Arreglado: el Sello de Shu se perdía** al entrar en Zetsu o al dar un Golpe Perforante. Ahora es para siempre, como dice, y ese golpe con el Sello tarda en volver.
+
+## [0.122.0] — 2026-12-31 — Las otras dos Calderas
+
+- **La tomada.** Una familia ha ocupado el pueblo y ha vuelto a encender las máquinas del sótano. Son veinte en cinco zonas: se les vence una a una, o se va a por quien manda. Por el río y en Zetsu se llega hasta abajo sin que te vean.
+- **Las máquinas del sótano te quitan aura** mientras estés cerca, menos en Zetsu. Al romperlas te devuelven parte.
+- **Al liberarla, el pueblo vuelve a la vida delante de ti,** calle a calle, y se queda así para siempre.
+- **La apagada.** Vacía y a oscuras. Se vuelve a encender por su orden: el agua, el carbón y el vapor. El cuaderno de la estación lo cuenta, y quien se lo salta se lleva un susto.
+- **Su cofre va con vapor:** hasta que la enciendas no se abre ni se rompe. Dentro, minerales.
+- **La Prensa del clan.** Con el plano que te dan en la tomada, tu clan puede levantar la suya desde el nivel 3. Cuenta con las mismas veces al día, pero gasta menos carbón y ahorra el viaje.
+- La reja del túnel se fuerza desde fuera con Ren, Ken o Ko, donde no vive gente en paz.
+- El GPS lleva primero a la Caldera en la que no has estado.
+- **Arreglado: el sótano de las Calderas y el de la Fortaleza salían rellenos de piedra.** Solo se ve en terreno nuevo: lo que ya estaba construido se queda como estaba.
+- **Arreglado: con el Coliseo en pie, muy lejos de él** (a partir de unos treinta mil bloques) había sitios donde no se podía poner ni romper nada.
+- **Arreglado: faroles que flotaban** en las casas de la Caldera, el Puesto de Cazadores, el Campo de Entrenamiento, el Faro, la mansión Zoldyck, la Fortaleza, el Refugio, el Puente y el campamento de Pórpora. Y dos escalas que no se apoyaban en nada, en la torre del reloj y en la Casa de Subastas.
+- Ya no crece hierba dentro de las casas de la Caldera.
+
+## [0.121.0] — 2026-12-31 — Saber qué hacer desde el primer minuto
+
+- **Panel de misiones en pantalla.** Debajo del minimapa: qué te toca, cuánto llevas y hacia dónde es. La brújula va dentro, así que ya no tapa el centro de arriba, donde otros mods enseñan el bloque que miras.
+- **Se aparta solo** cuando alguien habla, cuando lees a un rival o cuando vas en grupo. En los ajustes se cambia de lado o se quita.
+- **La Solicitud del Examen**, un objeto nuevo que recibes al empezar. Con clic derecho: tus primeras misiones, la brújula hacia el Examinador y qué te espera en el Examen. Si la pierdes, papel y una pluma. Al aprobar se la queda el Examinador.
+- **Las nueve primeras misiones,** del Examinador a tus primeras estrellas, con lo que hay que hacer y por qué. Después siguen en el Teléfono, en la pestaña **Misiones**, que sustituye a la de Contratos y lleva dentro el contrato que tengas.
+- **Cómo de preparado vas.** La Solicitud y el Examinador miran tu armadura, tu arma, tu escudo y tu comida, y te dicen si vas listo, justo o verde, y qué te falta. Con hierro, además, escudo y tres manzanas doradas; con diamante no hacen falta. A un autómata, que no come, le pide hierro para repararse.
+- **La arena del Examen es más suave.** Estaba pensada para hierro y con hierro no se aprobaba. Ahora hay diez segundos de descanso entre oleadas en vez de tres, un rival menos en cada una, y los de la última pegan 4,3 en vez de 5,5. Con cuero se sigue suspendiendo.
+- **El Examinador ya no te mete en el Examen con un clic.** Antes te enseña las cuatro pruebas y tú dices cuándo.
+- **Suspender no quita nada:** no mueres ni pierdes objetos, y ahora el juego lo dice antes de entrar.
+- Quien eligió ir por su cuenta solo ve la brújula y sus contratos.
+
+## [0.120.0] — 2026-12-31 — La brújula no se pierde
+
+**Arreglado: al salir de la partida y volver a entrar, la brújula hacia el Examinador desaparecía y no volvía.**
+
+- **El rumbo se guarda contigo**, y al entrar sigue ahí. Vale para el Examinador, los capítulos, el GPS del Teléfono, la isla, el Continente y el Coliseo.
+- **Si ya la habías perdido, vuelve sola:** quien sigue la historia y no ha pasado el Examen recibe al entrar la dirección del Examinador.
+- **Si sales en mitad de la presentación de Gon y Netero,** la historia ya no se pierde: al volver, la brújula te lleva al Examinador.
+- **En otro mundo no sale.** Antes, en el Nether o en Pórpora seguía apuntando a unas coordenadas que allí no eran nada. Al volver, reaparece.
+- Al llegar dice por fin adónde has llegado: el nombre salía en blanco.
+- Los sucesos, la gente de tu grupo y la carrera de Pórpora no se guardan: dentro de un rato no estarían ahí.
+
+## [0.119.0] — 2026-12-31 — Las bestias
 
 - **El Grifo** ya tiene cuerpo: pico, pechera de plumas, garras delante, zarpas detrás y cola de león. Mira a golpes, salta, agarra y tapa con las alas.
 - Al fundirse contigo te cae encima, te clava de rodillas y te levantas con yelmo, gorguera, garras y cola.

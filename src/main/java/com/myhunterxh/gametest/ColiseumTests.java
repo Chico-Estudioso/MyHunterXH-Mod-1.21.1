@@ -75,6 +75,17 @@ public final class ColiseumTests {
     }
 
     /** Cada victoria seguida quita espera, cuatro la quitan toda, y lo apuntado se guarda. */
+    /** Lo que no se puede tocar es el Coliseo y nada más: ni al lado ni en la otra punta del mundo, donde un cuadrado ya no cabe en un entero. */
+    @GameTest(template = FLOOR)
+    public static void itEndsWhereItEnds(GameTestHelper helper) {
+        if (!ColiseumPlan.covers(0, 0, 0) || !ColiseumPlan.covers(ColiseumPlan.APRON, 0, 0)) helper.fail("No protege ni su propio suelo");
+        for (int far = ColiseumPlan.APRON + 1; far < 30_000_000; far = far * 21 / 20 + 1) for (int side = 0; side < 8; side++) {
+            int x = (side & 1) == 0 ? far : -far, z = (side & 2) == 0 ? 0 : (side & 4) == 0 ? far : far / 3;
+            if (ColiseumPlan.covers(x, 0, z)) helper.fail("A " + far + " bloques del Coliseo no se puede poner nada: en " + x + ", " + z);
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = FLOOR)
     public static void winningShortensTheWait(GameTestHelper helper) {
         if (ColiseumTravel.wait(0) != NenConfig.COMMON.arenaTripSeconds.get()) helper.fail("Sin ganar se esperan " + ColiseumTravel.wait(0) + " s");

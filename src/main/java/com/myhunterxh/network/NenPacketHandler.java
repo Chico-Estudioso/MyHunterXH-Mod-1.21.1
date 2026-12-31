@@ -336,5 +336,8 @@ public final class NenPacketHandler {
                 GpsTargetPacket.TYPE,
                 GpsTargetPacket.CODEC,
                 GpsTargetPacket::handleClient);
+        registrar.playToClient(OpenExamBriefPacket.TYPE, OpenExamBriefPacket.CODEC, OpenExamBriefPacket::handleClient);
+        registrar.playToServer(AcceptExamPacket.TYPE, AcceptExamPacket.CODEC, AcceptExamPacket::handleServer);
+        registrar.playToClient(StoryStepPacket.TYPE, StoryStepPacket.CODEC, StoryStepPacket::handleClient);
     }
 }

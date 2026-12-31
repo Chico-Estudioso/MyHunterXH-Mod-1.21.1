@@ -154,7 +154,7 @@ public class SitePiece extends StructurePiece implements PieceBeardifierModifier
             String[] any = p.who().split("\\|");
             StructureNpcs.resident(level, here, any[random.nextInt(any.length)], npc -> settle(npc, p.name(), p.yaw()));
         }
-        for (BlockPos b : soil) if (!soil.contains(b.below())) foundation(level, b);
+        for (BlockPos b : soil) if (!soil.contains(b.below())) foundation(level, b, soil);
     }
 
     /** Lo mismo que {@link #at}, sin crear nada: se llama una vez por bloque. */
@@ -177,8 +177,8 @@ public class SitePiece extends StructurePiece implements PieceBeardifierModifier
     /** ¿Se apoya en el terreno? Del puente, las orillas y el pie de los pilares: los arcos no, o cerrarían el río. */
     private boolean rests(int y, int z) { return half > 0 ? Math.abs(z) > half || y == -BridgePlan.depth(water) : !site.buried; }
 
-    /** Si debajo del suelo del edificio no hay terreno, sigue bajando con lo mismo. */
-    private static void foundation(WorldGenLevel level, BlockPos pos) {
+    /** Si debajo del suelo del edificio no hay terreno, sigue bajando con lo mismo. Hasta el techo del sótano, si lo hay: más abajo lo dice el plano. */
+    private static void foundation(WorldGenLevel level, BlockPos pos, Set<BlockPos> drawn) {
         BlockState above = level.getBlockState(pos);
         if (above.isAir()) return;
         BlockState fill = above.is(BlockTags.DIRT) || above.is(Blocks.DIRT_PATH) || above.is(Blocks.FARMLAND) ? Blocks.DIRT.defaultBlockState()
@@ -187,7 +187,7 @@ public class SitePiece extends StructurePiece implements PieceBeardifierModifier
         int solid = 0;
         for (int i = 0; i < FOUNDATION && solid < CRUST; i++) {
             at.move(0, -1, 0);
-            if (at.getY() <= level.getMinBuildHeight()) return;
+            if (at.getY() <= level.getMinBuildHeight() || drawn.contains(at)) return;
             BlockState there = level.getBlockState(at);
             if (there.canBeReplaced() || there.is(BlockTags.LEAVES)) {
                 level.setBlock(at, fill, Block.UPDATE_CLIENTS);

@@ -14,7 +14,10 @@ import com.myhunterxh.nen.capability.NenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.HeartRow;
 import com.myhunterxh.nen.system.NenProgression;
+import com.myhunterxh.nen.technique.ZetsuHandler;
 import com.myhunterxh.network.ActivateMauPacket;
+import com.myhunterxh.shu.ShuApp;
+import com.myhunterxh.shu.ShuCategory;
 import com.myhunterxh.shu.ShuTouch;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,6 +27,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -34,7 +39,9 @@ import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** Los ajustes de la fase 1: apagar la Mau y el Shu, los corazones en una fila y de dónde cuelga el estandarte del clan. */
+import java.util.Objects;
+
+/** Los ajustes de la fase 1: apagar la Mau y el Shu, los corazones en una fila y de dónde cuelga el estandarte del clan. Y dos fallos del Shu de las armas. */
 @GameTestHolder(MyHunterXH.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class AdjustTests {
@@ -121,6 +128,63 @@ public final class AdjustTests {
         if (use(p) != null || !NenImbuedItem.isPermanent(sword)) helper.fail("El Shu borra el Sello");
         p.server.getPlayerList().remove(p);
         helper.succeed();
+    }
+
+    /** El Sello de Shu es para siempre: no lo borran ni entrar en Zetsu ni el Golpe Perforante, que gasta el Shu corriente y con el Sello tarda en volver. */
+    @GameTest(template = FLOOR)
+    public static void theSealIsForever(GameTestHelper helper) {
+        ServerPlayer p = hunter(helper);
+        INenCapability cap = NenCapabilityProvider.get(p);
+        cap.setShuApp(ShuCategory.SWORD.key(), ShuApp.PIERCING_STRIKE.id());
+        LivingEntity foe = golem(helper, 1.5);
+        for (boolean sealed : new boolean[]{false, true}) {
+            ItemStack sword = new ItemStack(Items.IRON_SWORD);
+            p.getInventory().setItem(p.getInventory().selected, sword);
+            if (sealed) NenImbuedItem.imbuePermanent(sword, NenType.ENHANCER);
+            else NenImbuedItem.imbue(sword, cap, p.level().getGameTime());
+            foe.invulnerableTime = 0;
+            foe.hurt(p.damageSources().playerAttack(p), 6);
+            if (NenImbuedItem.isImbued(sword, p.level().getGameTime()) != sealed) helper.fail(sealed ? "El Golpe Perforante borra el Sello" : "El Golpe Perforante no gasta el Shu");
+            if (!sealed) continue;
+            if (!p.getCooldowns().isOnCooldown(Items.IRON_SWORD)) helper.fail("Con el Sello, el Golpe Perforante sale gratis en cada golpe");
+            if (!ZetsuHandler.activate(p, cap)) helper.fail("No entra en Zetsu");
+            if (!NenImbuedItem.isPermanent(sword)) helper.fail("Entrar en Zetsu borra el Sello");
+            ZetsuHandler.deactivate(p, cap);
+            cap.setNenActivated(true);
+        }
+        foe.discard();
+        p.server.getPlayerList().remove(p);
+        helper.succeed();
+    }
+
+    /** La onda del mazo hiere una vez a quien está cerca y se acaba ahí: lo que hiere la onda no lanza otra. */
+    @GameTest(template = FLOOR)
+    public static void theWaveEnds(GameTestHelper helper) {
+        ServerPlayer p = hunter(helper);
+        INenCapability cap = NenCapabilityProvider.get(p);
+        cap.setShuApp(ShuCategory.MACE.key(), ShuApp.SEISMIC_WAVE.id());
+        ItemStack mace = new ItemStack(Items.MACE);
+        p.getInventory().setItem(p.getInventory().selected, mace);
+        NenImbuedItem.imbuePermanent(mace, NenType.ENHANCER);
+        LivingEntity hit = golem(helper, 1.5), near = golem(helper, 3.2);
+        int before = cap.getShuMastery(ShuCategory.MACE.key());
+        hit.hurt(p.damageSources().playerAttack(p), 4);
+        if (near.getHealth() >= near.getMaxHealth()) helper.fail("La onda no llega a quien está al lado");
+        if (!hit.isAlive() || !near.isAlive()) helper.fail("La onda ha pegado más de una vez");
+        int uses = cap.getShuMastery(ShuCategory.MACE.key()) - before;
+        if (uses < 1 || uses > 2) helper.fail("Un golpe de mazo cuenta " + uses + " veces");
+        hit.discard();
+        near.discard();
+        p.server.getPlayerList().remove(p);
+        helper.succeed();
+    }
+
+    private static LivingEntity golem(GameTestHelper helper, double x) {
+        var golem = Objects.requireNonNull(EntityType.IRON_GOLEM.create(helper.getLevel()));
+        golem.setPos(helper.absoluteVec(new Vec3(x, 2, 4.5)));
+        golem.setNoAi(true);
+        helper.getLevel().addFreshEntity(golem);
+        return golem;
     }
 
     /** El clic derecho con lo que lleva en la mano, como lo ve el servidor: null si nadie se lo queda. */

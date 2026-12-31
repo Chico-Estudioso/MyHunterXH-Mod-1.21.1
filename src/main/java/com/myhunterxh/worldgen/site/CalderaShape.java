@@ -15,6 +15,8 @@ public final class CalderaShape {
     public static final int VALLEY = 56;
     /** Lo más alto y lo más hondo que puede haber, desde el suelo del pueblo. */
     public static final int HIGH = 96, DEEP = 30;
+    /** Lo que baja el sótano de la fábrica, con su suelo. El pueblo no se pone más cerca del fondo del mundo. */
+    public static final int CELLAR = 12;
 
     /** Hacia dónde está cada cosa, en grados: 0 es el este y 90 el sur. */
     private static final double TRAIL = 116, PASS = 231, CAVE = 338;

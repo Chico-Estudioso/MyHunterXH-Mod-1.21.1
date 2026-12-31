@@ -9,8 +9,8 @@ import com.myhunterxh.island.training.IslandTraining;
 import com.myhunterxh.island.training.Trainings;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
-import com.myhunterxh.network.GpsTargetPacket;
 import com.myhunterxh.network.OpenIslandMapPacket;
+import com.myhunterxh.phone.Compass;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -79,7 +79,7 @@ public final class IslandMap {
 
     private static void guide(ServerPlayer p, IslandSite site) {
         if (site == null) return;
-        PacketDistributor.sendToPlayer(p, new GpsTargetPacket(new BlockPos(site.x, site.floor, site.z), false, site.key()));
+        Compass.point(p, Porpora.DIM, new BlockPos(site.x, site.floor, site.z), site.key());
     }
 
     private static void train(ServerPlayer p, IslandZone zone) {
