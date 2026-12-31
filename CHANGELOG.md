@@ -16,8 +16,31 @@ implementación definido en el mega-prompt del Sistema de Nen.
 - **Personalización** en la Tarjeta del Cazador. Elige entre Injertos, Túnica y Armadura sin perder la protección ni los efectos del equipo. Las opciones bloqueadas indican cómo conseguirlas.
 - **Razas y piezas** con volumen. Las cinco razas no humanas y las sesenta piezas tienen detalles de Blockbench. Puedes ajustar la altura de los ojos de tu skin en el creador y en el carnet.
 
-Los sesenta y ocho Hatsus tienen ya su aspecto. Ahora, las otras ocho bestias; después, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
+Los sesenta y ocho Hatsus tienen ya su aspecto. Ahora, las bestias que faltan, todas en el mismo PR; después, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe la primera bestia.
+
+## [0.119.0] — En preparación — Las bestias
+
+- **El Grifo** ya tiene cuerpo: pico, pechera de plumas, garras delante, zarpas detrás y cola de león. Mira a golpes, salta, agarra y tapa con las alas.
+- Al fundirse contigo te cae encima, te clava de rodillas y te levantas con yelmo, gorguera, garras y cola.
+- **El Dragón** ya tiene cuerpo: alas de membrana, cuernos hacia atrás, cuello en S, un horno en el pecho y una cola larga que acaba en maza. Es pesado: no salta. Recoge el cuello como una cobra y muerde.
+- Al fundirse contigo se alza detrás de ti y te cierra las alas alrededor. Las abres de golpe, con yelmo de cuernos, el horno en el pecho, alas de manto y dos zarpas enormes.
+- **El Cerbero** ya tiene cuerpo: tres cabezas a tres alturas, hombros anchos, lomo erizado y collares de hierro con la cadena rota. Cada cabeza va a lo suyo, y muerden una detrás de otra.
+- Al fundirse contigo te muerde la cabeza y los dos brazos. Te quedas con la de en medio por yelmo y una cabeza en cada puño, y aulláis los tres.
+- **El Kukulkán** ya tiene cuerpo: una serpiente larguísima que no pisa el suelo, enroscada en el aire, con una corona de plumas que abre y cierra. Se aprieta como un muelle y sale recta como una lanza.
+- Al fundirse contigo te rodea entero y aprieta. Al abrir los brazos se te abre un penacho como un sol, con su cuerpo a la cintura y plumas en los antebrazos.
+- **La Hidra** ya tiene cuerpo: baja y ancha, con patas cortas, cola de tritón y cinco cuellos en abanico. Dos le salen del mismo muñón: donde le cortaron uno, crecieron dos. Muerden tres, y siempre queda otra mirando a la espalda.
+- Al fundirse contigo se abre como una flor y te muerden las cinco a la vez. Una se te queda de yelmo y las otras cuatro te van saliendo de la espalda, vivas.
+- **El Kraken** ya tiene cuerpo: cabeza en punta, ojos de rendija y ocho brazos. Con seis pisa y con dos cuenta lo que tiene. Se hincha y se tapa los ojos antes de lanzar, y agarra con las dos manos.
+- Al fundirse contigo salta y te cae encima abierto como un paraguas. Te ata, aprieta dos veces y se abre: su cabeza de capucha, un faldón de cuatro brazos y dos manos grandes a los lados.
+- **El Fénix** ya tiene cuerpo: plumas oscuras que se vuelven fuego en la punta, cresta de tres llamas y tres cintas más largas que él. No pisa. Se deja caer, y de un golpe de alas vuelve a subir. Avisa envolviéndose en ellas como un huevo.
+- Al fundirse contigo se inclina, se apaga hasta quedar en un ascua y te entra por la espalda. Te vas encendiendo de los pies a la cabeza. Tus brazos son sus alas: las plumas se abren al planear y al pegar.
+- **El Bloop** ya tiene cuerpo, y con él las nueve: una mole callada a la que la boca le parte medio cuerpo. Oye en vez de mirar: gira una oreja, luego la otra, y se las tapa. Se arrastra, y para correr se tira de barriga como una foca.
+- Al fundirse contigo se hunde como una ballena y sale de debajo de ti con la boca abierta. Te quedas dentro, mirando desde su garganta, hasta que la abres con los brazos. Al saltar, la capa se abre como una manta raya.
+- Las escamas de las bestias salían medio transparentes y se veía el cielo a través. Ya no.
+- Mientras llevas puesta la cabeza de tu bestia, el casco de debajo no se dibuja. Sigue protegiendo igual.
+- No cambian el daño, las recargas ni a quién dan. Con `visuals_3d` apagado se ven como antes.
+- Todavía no se eligen al renacer: se prueban con `/hxh fusion <cuál> 100` (`grifo`, `dragon`, `cerbero`, `kukulkan`, `hidra`, `kraken`, `fenix` o `bloop`), y la J.
 
 ## [0.118.0] — 2026-12-31 — Los iconos de los primeros meses
 

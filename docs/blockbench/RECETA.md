@@ -39,13 +39,16 @@ Un modelo nuevo se apunta en `tipos.json` (qué animaciones le tocan) y en `lami
 | `cuerpo_tramos` | Kukulkán, hidra, kraken | Cuello en S, cola que se arrastra, tentáculos y siete animaciones. Admite varios cuellos |
 | `humanoide` | Personajes y jefes | Los siete huesos de `nen_npc`, sus veintitrés animaciones y, además, `phase2` y `death` |
 
-El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de cuatro archivos que se usan también sueltos:
+El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos archivos, que se usan también sueltos:
 
 | Archivo | Qué hace |
 |---|---|
 | `cuerpo4.js` | Esqueleto de cuatro patas **por medidas**: alto de patas, largo, ancho, grueso, cuello, cabeza, cola y pies (casco, zarpa o garra) |
 | `cuatro_patas.js` | Cómo se mueve: `walk`, `run`, `idle` y los golpes. Se le pasa solo lo que cambia |
 | `tramos.js` y `por_tramos.js` | Una fila de huesos que se dobla, la ola que la recorre, el latigazo, y sus siete animaciones |
+| `alas.js` y `alas_membrana.js` | El ala derecha, de plumas o de piel. Los huesos se llaman igual, así que se mueven igual y se abren con el mismo `fan` |
+| `alas_fuego.js` | El ala que arde: los huesos de `alas.js` y, además, `right_ember_1` a `_5`, las puntas sueltas de las cinco plumas largas |
+| `tentaculos.js` | Brazos en corro que cuelgan de un cuerpo. Se dice dónde apoya cada uno y salen los giros, así que no patinan (`planted`), o se les da la forma a mano (`fixed`) |
 | `humano.js` | El cuerpo de persona. Las animaciones las lee de `nen_npc.animation.json`: si allí se cambia una, aquí también |
 
 **Se reutilizan el esqueleto y la base del movimiento. Nunca la silueta ni el golpe.** El Pegaso sale de `cuatro_patas.js` sin cambiarle nada: si se toca ese archivo, su `.json` tiene que
@@ -85,8 +88,10 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 - **Pocos tonos:** diecinueve grises fijos (`RAMP`). El cuerpo, a medio gris; lo que destaca (plumas, crin), claro; cascos y sombras, oscuro.
 - **Luz de arriba**, seguida en todo el cuerpo: que no vuelva a empezar en cada cubo.
 - **Trazos cortos**, no ruido. El ruido por todas partes ensucia; una raya de cada diez basta.
-- **Materiales** que ya hay: `fur`, `face`, `muzzle`, `hoof`, `metal`, `gem`, `hair`, `scales`, `feather`. El dragón pedirá uno de escama y otro de membrana.
+- **Materiales** que ya hay: `fur`, `face`, `muzzle`, `hoof`, `metal`, `gem`, `hair`, `scales`, `feather`. Para escamas grandes, `scale`; para membrana, `skin`; para piel mojada, `slick` y `sucker`; para piel de ballena, `whale`, con sus pliegues en `pleat`; por dentro de una boca, `maw`; para anillos de sonido, `sonar` (y `rings`, que los pinta sobre otro material). **`flame`** es una pluma que se vuelve fuego: `heat` dice lo encendida que está en la raíz y en la punta, y con `tip` acaba en llama.
 - **Los ojos** se dibujan a mano, en `<id>.detalles.json`. En negativo, además, brillan y van a `_glowmask.png`.
+- **Lo que flota de verdad** (anillos de sonido, piedras en órbita) se apunta en `flotan`, en `tipos.json`: si no, `comprobar.js` lo da por suelto, quieto o en marcha.
+- **El brillo se pinta encima**, con `client/render/GlowMaskLayer`, y vale brillar a medias. La capa de GeckoLib no: borra de la textura todo lo que brilla.
 - **Si se pinta a color**, el juego lo nota y deja de teñirla.
 - **Las UV** las reparte `m.pack([...])` por hojas. Si dos caras se pisan, no deja seguir.
 
@@ -114,7 +119,7 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 ## Al juego
 
 1. `Taller.save` ya ha dejado los archivos en su sitio, con el nombre de la pareja: `pegaso` y `pegaso_fusion`.
-2. En `entity/BeastForm`, su línea: bloques por tick al paso y corriendo. Se calculan así: `stride / part / length / 16 / 20`. Pegaso: 11 / 0,62 / 1 / 320 = 0,0554.
+2. En `entity/BeastForm`, su línea: bloques por tick al paso y corriendo. Se calculan así: `stride / part / length / 16 / 20`. Pegaso: 11 / 0,62 / 1 / 320 = 0,0554. Lo que la bestia no diga en su `_mueve.js` sale de `cuatro_patas.js`.
 3. Nada más. El color, el brillo, las piezas, la ráfaga y las fotos de la CI salen solos.
 4. Con `visuals_3d` apagado vuelve lo de antes: no se quita.
 
@@ -137,8 +142,30 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 | Las fotos salían vacías | La textura tarda en cargarse | `Taller.sheet` en otra llamada |
 | Las fotos desaparecían | Dentro de Blockbench, `rmSync` borra **más tarde** y se lleva las nuevas | Borrar archivo a archivo con `unlinkSync` |
 | Se exportaba otro modelo | Al cerrar una pestaña, Blockbench salta a otra | `Taller.open(id)` antes de nada |
+| Una pata se hunde justo al saltar | El cuerpo despega entre dos pasos del cálculo de las patas (van de 0,02 en 0,02 s) | Poner el despegue del cuerpo en un múltiplo de 0,02 |
+| Las uñas se clavan al levantar el pie | Son largas, y al inclinarse la zarpa la punta baja | `nail` en `cuatro_patas.js`: lo que sobresalen por delante del tobillo |
+| Un cuerpo largo se dobla donde no toca | Los giros se suman de un tramo al siguiente, y a ojo no hay quien lo siga | `serpiente.js`: se dice el rumbo de cada tramo desde el suelo y salen los giros |
+| Al acabar de dar vueltas, gira al revés | La animación acaba en 720° y la siguiente empieza en 0 | Volver a 0 de golpe dos milésimas después de cerrar la vuelta entera: no se nota |
+| Dos cabezas de más salen gemelas | Se llaman `right_…` y `left_…`, y `mirror()` copia una en la otra | Llamarlas de otra manera (`_a`, `_b`) y sacarlas de una misma tabla de medidas: `NECKS` en `cerbero.js` |
+| Los ojos y los colmillos no destacan | Todo el pelaje es gris claro | Oscurecer el pelo de una vez al final, por material: `COAT` en `cerbero.js` |
+| El pelo erizado se mete en el lomo | El giro va al revés: con `+x`, lo que cuelga hacia atrás baja | `-x` en las hileras de crin |
+| Las alas, al cerrarse delante, eran un tablón visto de canto | Giraban tumbadas | Primero se cuelga la piel (giro en x) y luego se lleva el ala delante (y). La muñeca y la mano se cierran en z |
+| El cuello llega y la cabeza se queda mirando al suelo | En un mordisco, cada junta iba más tarde que la anterior | En el golpe, todas a la vez; el retraso, solo en lo lento |
+| Lo que brilla no se nota | Rodeado de piezas igual de claras | Oscurecer lo de alrededor |
+| Un brazo que pisa se hunde al moverse deprisa el cuerpo | Entre un fotograma y otro el cuerpo ya se ha ido | 28 fotogramas por animación en `stand`, y el pie a 2,1 px del suelo |
+| Se veía el cielo a través de las escamas | La capa de brillo de GeckoLib borra la textura de debajo, y brillaban a medias | `GlowMaskLayer`. En `pintar.py`, lo que brilla en un ser vivo va en `ALIVE` |
+| Un ala, al envolverse, cruzaba el cuerpo | Se doblaba tumbada | Primero el brazo girado sobre sí mismo (x cerca de 86): las plumas cuelgan y el ala se dobla por la z, como una cortina |
+| Visto desde atrás, todo blanco | Las caras de arriba no hacían caso a la sombra | `dark: 1` en `scales` |
+| Un pulpo que parecía una mantis | Cabeza estrecha, brazos rectos y ojos tapados | Cabeza ancha, brazos con curva de lado y los ojos en dos bultos que sobresalen |
+| Varios cuellos se leen como un bulto | Están a la misma altura y del mismo gris que el cuerpo | Cada uno con su altura y su lado, cuerpo oscuro y cabezas claras. Mirar la silueta en negro |
+| La cola se clava en el suelo al levantarse de manos | Sus giros se sumaban a los del cuerpo | Con `serpiente.js` también en la cola: se cuenta desde el suelo |
+| Fundido, el cuerpo parecía un bloque | Cinturón, chaleco y guanteletes a la misma altura y del mismo tono | Oscuro por fuera y claro por dentro, como una ballena, y las piezas a alturas distintas |
+| No se te veía la cara dentro de la boca | Los dientes de delante hacían de reja | En reposo, la boca abierta, y delante solo dos o tres colmillos, a los lados |
+| Dos anillos en los puños parecían ojos de broma | Al fundirse, las manos pasaban por delante de la cara | Las manos, a las orejas, y los anillos aparecen después |
+| En primera persona, la cola te tapaba los ojos | En la ráfaga la bestia sale delante y a tu derecha: lo que lleva detrás te queda encima | La cola, en alto o a un lado. `comprobar.js` lanza rayos desde tus ojos y falla si tapa más de un 15 % del tiempo |
 | Al cambiar de paso, un salto | GeckoLib multiplica la velocidad por todo el tiempo que lleva | `PacedController` |
 | El juego se cerraba al dibujar la silueta del paso atrás | El dibujo de GeckoLib usa siempre su propio búfer | `defaultRender` con el que dan |
+| Una foto mala que ya estaba arreglada | Era de la tanda anterior, en la misma carpeta | `nube.py` vacía la carpeta antes de bajar las nuevas |
 | Fotos con el menú de pausa delante | La ventana perdió el foco | `pauseOnLostFocus = false`, y las fotos, en la nube |
 
 ## Las que siguen
@@ -147,11 +174,11 @@ En este orden, por parecido. La frase es el punto de partida, no algo cerrado.
 
 | | Bestia | Parte de | Lo que la distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| 1 | Grifo | `cuadrupedo_alas` | Pico y pecho enormes, delante garras y detrás zarpas | Seco, como un ave: mira a golpes. Salta y agarra |
-| 2 | Dragón | `cuadrupedo_alas` | Alas de membrana, cuernos y cola larga con púas | Pesado y lento. Pega con el cuello y con la cola |
-| 3 | Cerbero | `cuadrupedo` | Tres cabezas a distinta altura, hombros anchos | Cada cabeza va a lo suyo. Muerden una detrás de otra |
-| 4 | Kukulkán | `cuerpo_tramos` | Larguísima, con corona de plumas | Una ola que no para. Se enrosca y sale recta |
-| 5 | Hidra | `cuerpo_tramos` sobre patas | Un abanico de cuellos | Cuellos a destiempo; si uno pega, otro vigila |
-| 6 | Kraken | `cuerpo_tramos`, tentáculos en corro | Cabeza en punta y brazos por todas partes | Los brazos tantean; agarra y aplasta |
-| 7 | Fénix | Alas y cola, sin patas de delante | Cola de cintas más larga que el cuerpo | Flota. Se deja caer y vuelve a subir |
-| 8 | Bloop | Cuerpo propio | Una boca que ocupa medio cuerpo | Lento, hasta que abre la boca |
+| ✔ | Grifo | `cuadrupedo_alas` | Pico y pecho enormes, delante garras y detrás zarpas | Seco, como un ave: mira a golpes. Salta y agarra |
+| ✔ | Dragón | `cuatro_patas.js` y `alas_membrana.js` | Alas de membrana, cuernos y cola larga con púas | Pesado y lento. Las patas no se mueven del sitio: pega con el cuello y con la cola |
+| ✔ | Cerbero | `cuatro_patas.js` | Tres cabezas a distinta altura, hombros anchos | Cada cabeza va a lo suyo. Muerden una detrás de otra |
+| ✔ | Kukulkán | `serpiente.js` | Larguísima, con corona de plumas | Una ola que no para. Se enrosca y sale recta |
+| ✔ | Hidra | `serpiente.js` sobre `cuatro_patas.js` | Un abanico de cuellos | Cuellos a destiempo; si uno pega, otro vigila |
+| ✔ | Kraken | `tentaculos.js` sobre `serpiente.js` | Cabeza en punta y brazos por todas partes | Los brazos tantean; agarra y aplasta |
+| ✔ | Fénix | `alas_fuego.js` y `serpiente.js` | Cola de cintas más larga que el cuerpo | Flota. Se deja caer y vuelve a subir |
+| ✔ | Bloop | Cuerpo propio | Una boca que ocupa medio cuerpo | Lento, hasta que abre la boca. Oye en vez de mirar |

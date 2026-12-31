@@ -24,7 +24,7 @@ import java.util.EnumSet;
 import java.util.Set;
 
 /**
- * Lo que un jugador lleva y no se dibuja: la armadura que ha pedido esconder, la segunda capa de la skin bajo la túnica y lo que tuviera en
+ * Lo que un jugador lleva y no se dibuja: la armadura que ha pedido esconder, el casco bajo la cabeza de su bestia, la segunda capa de la skin bajo la túnica y lo que tuviera en
  * las manos mientras carga una técnica o pelea fundido. Se apunta justo antes de dibujarlo y se borra justo después: fuera de ahí, el jugador es el de siempre.
  */
 @EventBusSubscriber(modid = MyHunterXH.MOD_ID, value = Dist.CLIENT)
@@ -51,7 +51,7 @@ public final class Veil {
         if (!(event.getEntity() instanceof AbstractClientPlayer p)) return;
 
         boolean cover = RobeLooks.appearance(p) != Appearance.ARMOR;
-        if (cover || RobeLooks.hides(p, RobeExtra.HELMET)) SLOTS.add(EquipmentSlot.HEAD);
+        if (cover || RobeLooks.hides(p, RobeExtra.HELMET) || FusedLooks.wearsHelm(p)) SLOTS.add(EquipmentSlot.HEAD);
         boolean wings = p.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ElytraItem;
         // Planeando, los élitros se ven siempre: si no, quien lo mira no sabe qué está pasando.
         if (wings ? (cover || RobeLooks.hides(p, RobeExtra.CAPE)) && !p.isFallFlying() : cover || RobeLooks.hides(p, RobeExtra.CHEST)) SLOTS.add(EquipmentSlot.CHEST);

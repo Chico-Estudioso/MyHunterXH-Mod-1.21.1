@@ -336,8 +336,8 @@ import net.minecraft.world.entity.monster.Vindicator;
  * técnica en tercera y primera persona, las pantallas del mod y los sitios del Continente. Escribe las fotos en el registro
  * ({@code CLIENTE_JPG}) y «CLIENTE OK» si nada ha fallado. En una partida normal no hace nada.
  *
- * <p>El recorrido va en nueve partes, y la CI las hace a la vez: {@code pantallas}, {@code mundo}, {@code edificios}, {@code guaridas}, {@code hatsus}, {@code lanzados},
- * {@code cuerpo} (con los de nacimiento), {@code mente} y {@code cierre}. Con {@code todo} van seguidas. {@code bestias} es un trozo de {@code guaridas}, para mirar un modelo nuevo sin esperar a lo demás. Cada una tiene que valer por sí sola, sin contar con lo que haya hecho otra. Las que se conectan a un servidor
+ * <p>El recorrido va en diez partes, y la CI las hace a la vez: {@code pantallas}, {@code mundo}, {@code edificios}, {@code guaridas}, {@code hatsus}, {@code lanzados},
+ * {@code cuerpo} (con los de nacimiento), {@code mente}, {@code bestias} y {@code cierre}. Con {@code todo} van seguidas. Cada una tiene que valer por sí sola, sin contar con lo que haya hecho otra. Las que se conectan a un servidor
  * están en {@link ConnectedCheck}.
  */
 @EventBusSubscriber(modid = MyHunterXH.MOD_ID, value = Dist.CLIENT)
@@ -477,7 +477,7 @@ public final class ClientCheck {
         }
         for (String part : new String[] {"lanzados", "cuerpo", "mente"}) if (does(part)) looks(mc, part);
         if (does("cuerpo")) looks(mc, "nacimiento");
-        if (does("guaridas") || does("bestias")) for (Pair pair : Pair.values()) if (BeastForm.of(pair) != null) beast(mc, pair);
+        if (does("bestias")) for (Pair pair : Pair.values()) if (BeastForm.of(pair) != null) beast(mc, pair);
         if (does("guaridas")) {
             auras(mc);
             HeldCheck.plan(mc);
@@ -528,11 +528,10 @@ public final class ClientCheck {
     }
 
     /** Las partes en que se reparten las fotos. La CI lee esta línea para saber cuáles hay (.github/que-probar.sh). */
-    private static final List<String> PARTS = List.of("pantallas", "mundo", "edificios", "guaridas", "hatsus", "lanzados", "cuerpo", "mente", "cierre");
+    private static final List<String> PARTS = List.of("pantallas", "mundo", "edificios", "guaridas", "hatsus", "lanzados", "cuerpo", "mente", "bestias", "cierre");
 
     private static boolean does(String part) {
-        // «bestias» es un trozo de «guaridas», para pedirlo a mano.
-        if (!PARTS.contains(part) && !part.equals("bestias")) error("«" + part + "» no está en PARTS, y la CI no la haría");
+        if (!PARTS.contains(part)) error("«" + part + "» no está en PARTS, y la CI no la haría");
         return ALL || PART.equals(part);
     }
 
@@ -1410,6 +1409,8 @@ public final class ClientCheck {
         then(10, () -> photo(mc, "gui-inventario"));
         then(1, () -> mc.setScreen(null));
         screen(mc, "tarjeta", HunterCardScreen::new);
+        screen(mc, "personalizacion-inicial", () -> new HunterCardScreen().at(4));
+        then(1, () -> new HunterCardScreen().at(0));
         screen(mc, "equipar", HatsuLoadoutScreen::new);
         screen(mc, "creador", HatsuCreatorScreen::new);
         screen(mc, "creador-efectos", () -> creator(HatsuCreatorScreen.Tab.EFFECTS, 53, HatsuCastMode.CHARGE,
@@ -2831,7 +2832,7 @@ public final class ClientCheck {
                 pair(p, pair, 100);
                 loose(p, 2.4, 0.4, 20).setNoAi(true);
             });
-            outside(mc, 1.3, 1.9, 4.6);
+            look(mc, new Vec3(1.4, 2.0, 6.4), new Vec3(1.4, 1.5, 0));
         });
         then(11, () -> photo(mc, name + "aparece"));
         then(8, () -> photo(mc, name + "se-abre"));
@@ -2889,10 +2890,13 @@ public final class ClientCheck {
         then(25, () -> photo(mc, name + "tunica")); // la túnica se manda una vez por segundo
         then(1, () -> server(p -> {
             NenCapabilityProvider.get(p).robe().wear(false);
-            p.teleportTo(p.getX(), p.getY() + 14, p.getZ());
+            p.setNoGravity(true); // colgado en el aire: cayendo, la cámara llega siempre tarde
+            p.teleportTo(p.getX(), p.getY() + 8, p.getZ());
         }));
-        then(9, () -> { outside(mc, 2.2, 1.2, 3.4); photo(mc, name + "aire-1"); });
-        then(5, () -> { outside(mc, 2.2, 1.2, 3.4); photo(mc, name + "aire-2"); });
+        then(12, () -> outside(mc, 2.4, 1.6, -3.2));
+        then(4, () -> photo(mc, name + "aire-1"));
+        then(5, () -> photo(mc, name + "aire-2"));
+        then(1, () -> server(p -> p.setNoGravity(false)));
         then(40, () -> { outside(mc, 4.2, 1.6, 2.2); PacketDistributor.sendToServer(new FusionActionPacket(Fusions.RUSH, true)); });
         for (int t : new int[] {5, 5, 5, 3, 6, 14}) then(t, () -> photo(mc, name + "rafaga-" + (ClientFusion.fusedFor() + 1000)));
         then(8, () -> photo(mc, name + "vuelve"));
@@ -3218,7 +3222,6 @@ public final class ClientCheck {
     /** Las piezas del cuerpo: las seis mesas, la pantalla de cada raza con cosas para hacerse alguna, cómo se ven puestas y los latidos. */
     private static void pieces(Minecraft mc) {
         ListTag[] had = new ListTag[1];
-        screen(mc, "personalizacion-inicial", () -> new HunterCardScreen().at(4));
         then(1, () -> server(p -> {
             had[0] = p.getInventory().save(new ListTag());
             p.setGameMode(GameType.SURVIVAL); // en creativo todo se puede hacer con la mejor nota
@@ -3340,6 +3343,9 @@ public final class ClientCheck {
     /** El mismo personaje con armadura, piezas y túnica disponibles. Cambia solo lo visible. */
     private static void personalization(Minecraft mc) {
         then(1, () -> server(p -> {
+            // Una pantalla anterior puede dejar abierto otro contenedor en el servidor.
+            // El inventario del jugador es el que sincroniza las cuatro ranuras de armadura.
+            if (p.containerMenu != p.inventoryMenu) p.closeContainer();
             RobeState robe = NenCapabilityProvider.get(p).robe();
             dress(robe, painted(RobeCut.FACE));
             robe.hide(Set.of());
@@ -3347,15 +3353,20 @@ public final class ClientCheck {
             p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
             p.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.IRON_LEGGINGS));
             p.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.IRON_BOOTS));
+            p.inventoryMenu.broadcastFullState();
             Robes.choose(p, Appearance.GRAFTS);
         }));
         for (Appearance mode : List.of(Appearance.ARMOR, Appearance.ROBE, Appearance.GRAFTS)) {
             then(12, () -> PacketDistributor.sendToServer(new AppearancePacket(mode)));
             then(15, () -> {
                 var cap = NenCapabilityProvider.get(mc.player);
-                if (RobeLooks.appearance(mc.player) != mode || (RobeLooks.worn(mc.player) != null) != (mode == Appearance.ROBE)
-                        || cap.race().worn().size() != 5 || !mc.player.getItemBySlot(EquipmentSlot.CHEST).is(Items.IRON_CHESTPLATE))
-                    error("Personalización no conserva el equipo al mostrar " + mode);
+                if (RobeLooks.appearance(mc.player) != mode) error("No llega el modo " + mode);
+                if ((RobeLooks.worn(mc.player) != null) != (mode == Appearance.ROBE)) error("Túnica incorrecta en " + mode);
+                if (cap.race().worn().size() != 5) error("Faltan piezas en " + mode);
+                if (!mc.player.getItemBySlot(EquipmentSlot.CHEST).is(Items.IRON_CHESTPLATE)) error("No llega el peto en " + mode);
+                server(p -> {
+                    if (!p.getItemBySlot(EquipmentSlot.CHEST).is(Items.IRON_CHESTPLATE)) error("El servidor perdió el peto en " + mode);
+                });
             });
             String id = "personalizacion-" + mode.name().toLowerCase(java.util.Locale.ROOT);
             screen(mc, id, () -> new HunterCardScreen().at(4));
@@ -3369,6 +3380,7 @@ public final class ClientCheck {
             server(p -> {
                 for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET))
                     p.setItemSlot(slot, ItemStack.EMPTY);
+                p.inventoryMenu.broadcastFullState();
             });
         });
     }
