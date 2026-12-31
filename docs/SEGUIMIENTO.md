@@ -529,6 +529,7 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | U6 | Indicador de aura y técnicas de abajo a la izquierda | 🔀 #309 |
 | U7 | Sonidos propios: aura y posturas, Hatsus por tipo, forma híbrida, examen y Copa | 🔀 #318 |
 | U8 | Los 48 iconos de mayo a julio, dibujados de nuevo, y un marco por clase de carta | 🔀 #332 |
+| CI1 | La CI prueba solo lo que hace falta: nada si son documentos, poco en borrador y sin repetir al mergear ([doc](CI.md)) | 🔀 #332 |
 
 ---
 
@@ -903,6 +904,17 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — Una CI que no repite (#332)
+
+El autor pregunta si la CI se puede aligerar antes de volver a hacer privado el repositorio. Medido en las últimas 100 ejecuciones, cuatro días y medio: **unos 4.500 minutos**.
+Cada PR pasaba la prueba entera con cada commit y otra vez al mergear, y un commit nuevo no paraba lo del anterior.
+
+- **Solo documentos:** no se lanza nada. **En borrador:** compilar y las pruebas del servidor. **Listo:** lo que pida lo que haya cambiado. **Al mergear:** que compile, que arranque y que el juego se abra.
+- Pasado por los últimos 26 PR, 25 tocaban un poco de todo: elegir por archivos ayuda en los pequeños, y el ahorro grande es no repetir. Cálculo: **entre un 50 y un 65 % menos**.
+- La isla sale de `build` a su propio trabajo. Las pruebas son las mismas: no se ha quitado ninguna.
+- Con los tres trabajos nuevos de los Hatsus, una prueba entera ha pasado de 110 a 160 minutos.
+- Aun así, a este ritmo no cabría en lo que GitHub regala a un repositorio privado.
 
 ### 2026-12-31 — El lote 4, en el juego (#340)
 

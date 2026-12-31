@@ -14,7 +14,8 @@
 
 ## Cómo se sacan
 
-1. **Solas.** Al abrir o actualizar un PR, la CI hace el trabajo **`cliente (guaridas)`**, que incluye las bestias y el aura, y **`cliente (hatsus)`**. Las fotos van dentro de su
+1. **Solas.** Cuando un PR está **listo para revisar**, la CI hace el trabajo **`cliente (guaridas)`**, que incluye las bestias y el aura, y los de los Hatsus: **`hatsus`**, **`lanzados`** y **`cuerpo`**. En borrador
+   no se hacen: se piden con `gh workflow run build.yml --ref <rama> -f que=hatsus` ([por qué](CI.md)). Las fotos van dentro de su
    registro, en las líneas `CLIENTE_JPG`.
 2. **A mano, en una máquina de la nube**, solo las bestias. Con `guaridas` en vez de `bestias` salen también las del aura:
 

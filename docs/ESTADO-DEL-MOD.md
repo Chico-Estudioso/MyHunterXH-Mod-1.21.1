@@ -242,8 +242,9 @@ Inframundo. Doc: `DISENO-GACHA.md`.
   Regla: `renderBackground` al principio y `super.render` al final; `NenScreen` ya no repinta el fondo ahí. Todo debe caber en
   **480×270**, que es lo que queda en 1080p con la escala automática. Los `Button` normales salen con el estilo del mod.
 - **Comprobación con el juego abierto**: `client/dev/ClientCheck` (`./gradlew runClientCheck`, trabajo `cliente` de la CI) crea un
-  mundo, pone cada postura, abre cada pantalla y deja las fotos en el registro. Una pantalla nueva se añade ahí. Son seis partes que la CI hace a la vez
-  (`-Pfotos=pantallas`, `mundo`, `edificios`, `guaridas`, `hatsus` o `cierre`), y ninguna cuenta con lo que haya hecho otra. `edificios` busca cada edificio en un mundo normal y va a verlo. `cierre` llega al Continente y cierra la partida con el terreno a medias.
+  mundo, pone cada postura, abre cada pantalla y deja las fotos en el registro. Una pantalla nueva se añade ahí. Va en partes que la CI hace a la vez
+  (`-Pfotos=pantallas`, `mundo`, `edificios`, `guaridas`, `hatsus`, `lanzados`, `cuerpo` o `cierre`), y ninguna cuenta con lo que haya hecho otra. `edificios` busca cada edificio en un mundo normal y va a verlo. `cierre` llega al Continente y cierra la partida con el terreno a medias.
+- **Qué se prueba y cuándo**: `.github/que-probar.sh` lo decide con lo que cambia cada PR. En borrador, solo compilar y las pruebas del servidor. Doc: `CI.md`.
 - **El `.jar` instalado**: `.github/probar-jar.sh` monta un servidor de NeoForge con solo el mod y GeckoLib, en un mundo normal, y comprueba que arranca, que salen las estructuras y que se cierra. Una estructura nueva se mira sola.
 - **En red**: `.github/probar-conectados.sh` (trabajo `red` de la CI) mete a dos clientes en un servidor con el `.jar`: entran, se ven, se pegan, lanzan, pelean con un jefe, viajan, salen y vuelven. Lo que hacen está en
   `client/dev/ConnectedCheck`. Y en todas las pruebas del cliente, cada mensaje se escribe y se vuelve a leer (`network/Wire`): la línea `RED en` dice cuáles no han salido.

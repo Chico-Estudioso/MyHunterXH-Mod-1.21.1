@@ -36,7 +36,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     deja el Ren contando o la velocidad del Zetsu puesta.
 15. **Postura al cargar**: cada `HatsuTechnique` nueva se añade a `hatsu/CastFocus` o la CI falla.
 16. **Pantallas**: `renderBackground` al principio, `super.render` al final, y todo dentro de 480×270. Una pantalla nueva se añade
-    a `client/dev/ClientCheck`, que la fotografía en la CI (trabajo `cliente`, en seis partes a la vez). Mirar la foto antes de darla por buena.
+    a `client/dev/ClientCheck`, que la fotografía en la CI (trabajo `cliente`, por partes a la vez). Mirar la foto antes de darla por buena.
     Lo que cambie el estado del dibujo (ver a través de la roca) lleva su propio búfer: Iris y otros pintan el compartido más tarde (`NenOreRevealHandler`).
 17. **Bloques de quita y pon** (salas, arenas): con `story/BlockKeeper`, que devuelve también lo que guardaran los cofres.
 18. **Qué toca ahora**: `story/StoryGuide` es la única fuente. Un arco nuevo añade ahí sus pasos.
@@ -175,6 +175,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     en todos, y se enseña junto a los demás antes de darlo por bueno. El marco de una carta sale de su clase: `card_frame_<clase>`, o `boss_card_frame`. Mirar la foto `gui-objetos` de la CI. En la mano, los que abren algo llevan su modelo: el punto 63.
 63. **Objetos en la mano** (`docs/blockbench/RECETA-OBJETOS.md`): uno nuevo es una función en `art_templates/objetos/objetos.py`, a partir de una forma de `formas.py`. Se prepara con `hacer.py`, se pasa por Blockbench y se engancha con `hacer.py poner`. **Sin código, y el inventario no
     cambia.** `models/item/held/` no se escribe a mano. Mirar las líneas `OBJETO` y las fotos `objetos-*` de la CI.
+64. **Qué se prueba y cuándo** (`docs/CI.md`): el PR se queda **en borrador** mientras se le añade (compila y pasa las pruebas del servidor) y se pasa a listo al acabarlo: ahí se prueba lo que haya cambiado, según `.github/que-probar.sh`.
+    **No se mergea lo que solo se haya probado en borrador.** Fotos sueltas de un borrador: `gh workflow run build.yml --ref <rama> -f que=guaridas`. Una carpeta nueva se prueba entera hasta que se apunte en ese archivo, y solo se apunta para probar menos si se sabe qué
+    trabajo la vería fallar.
 
 ## Estado del proyecto (traspaso de sesión)
 

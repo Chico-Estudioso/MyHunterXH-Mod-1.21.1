@@ -516,7 +516,14 @@ public final class ClientCheck {
         });
     }
 
-    private static boolean does(String part) { return ALL || PART.equals(part); }
+    /** Las partes en que se reparten las fotos. La CI lee esta línea para saber cuáles hay (.github/que-probar.sh). */
+    private static final List<String> PARTS = List.of("pantallas", "mundo", "edificios", "guaridas", "hatsus", "lanzados", "cuerpo", "cierre");
+
+    private static boolean does(String part) {
+        // «bestias» es un trozo de «guaridas», para pedirlo a mano.
+        if (!PARTS.contains(part) && !part.equals("bestias")) error("«" + part + "» no está en PARTS, y la CI no la haría");
+        return ALL || PART.equals(part);
+    }
 
     /** Segundos entre llegar a un sitio nuevo y cerrar la partida, una vuelta con cada uno: cambia lo que queda a medio generar. */
     private static final int[] LEAVE_AFTER = {1, 3, 6, 10, 14, 18};
@@ -2717,7 +2724,7 @@ public final class ClientCheck {
             dress(robe, painted(RobeCut.HAIR));
             robe.wear(true);
         }));
-        then(10, () -> photo(mc, name + "tunica"));
+        then(25, () -> photo(mc, name + "tunica")); // la túnica se manda una vez por segundo
         then(1, () -> server(p -> {
             NenCapabilityProvider.get(p).robe().wear(false);
             p.teleportTo(p.getX(), p.getY() + 14, p.getZ());
