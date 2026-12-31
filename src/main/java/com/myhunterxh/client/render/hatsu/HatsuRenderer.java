@@ -71,10 +71,18 @@ public final class HatsuRenderer {
     /** Lo que tarda el juego en colocarlos en cada imagen, en nanosegundos, y lo que más ha tardado. */
     private static long spent, frames, worst;
 
+    /** El suelo de quien no necesita saber cuál pisa. */
+    static final BlockState[] STONE = {Blocks.STONE.defaultBlockState(), Blocks.STONE.defaultBlockState(), Blocks.STONE.defaultBlockState()};
+
     private HatsuRenderer() {}
 
     public static void still(double t) { still = t; }
     public static double still() { return still; }
+    /** Los segundos que lleva algo que se ha quedado vivo; en las fotos, los del momento en que está todo parado. */
+    static double age(double seconds) { return Double.isNaN(still) ? seconds : still; }
+
+    static int seed(int entity) { return entity * 7919 % 10_007; }
+    static int beat(Minecraft mc, float partial) { return (int) Math.floor((mc.level.getGameTime() % 1_000_000_000L + (double) partial) * AuraPainter.BEATS / 20.0); }
 
     /** Lo que han costado desde la última vez que se preguntó. */
     public static String cost() {
@@ -103,6 +111,8 @@ public final class HatsuRenderer {
         BlockState[] ground;
         /** En ticks: cuándo se supo que había dado o que se había perdido, el segundo toque o el último golpe, y cuándo se acabó antes de tiempo. */
         double landed = Double.NaN, again = Double.NaN, over = Double.NaN;
+        /** Cuándo se supo algo por última vez de uno que se mantiene. */
+        double news = Double.NaN;
         /** Va por el aire; se mantiene; y manda todavía en el cuerpo y el aura de quien lo lanza. */
         boolean flying, channel, busy = true;
         /** Lo que vuela de verdad, y por dónde iba la última vez. */
@@ -124,7 +134,7 @@ public final class HatsuRenderer {
 
         Show(int who, String technique, HatsuFx fx, int color, double began, double full) {
             this.who = who;
-            this.seed = who * 7919 % 10_007;
+            this.seed = seed(who);
             this.technique = technique;
             this.fx = fx;
             this.color = color;
@@ -260,6 +270,7 @@ public final class HatsuRenderer {
                     s.lasts = 1;
                 }
                 strike(mc, s, h);
+                if (h.reach() > 0) s.reach = h.reach();
                 s.again = now;
                 s.busy = true;
             }
@@ -272,6 +283,8 @@ public final class HatsuRenderer {
                 }
                 strike(mc, s, h);
                 s.reach = h.reach();
+                s.news = now;
+                if (fx.bites() && s.struck == null) return;
                 s.again = now;
                 for (int k = 0; k < fx.cues().size(); k++) if (fx.cues().get(k).when() == HatsuFx.When.AGAIN) s.heard &= ~(1L << k); // suena a cada golpe
             }
@@ -378,7 +391,7 @@ public final class HatsuRenderer {
             return;
         }
         if (s.channel) {
-            if (!s.isOver() && (gone || now - (Double.isNaN(s.again) ? s.freed : s.again) > SILENT)) s.over = now;
+            if (!s.isOver() && (gone || now - (Double.isNaN(s.news) ? s.freed : s.news) > SILENT)) s.over = now;
             if (!s.isOver() && !gone) s.ground = ground(mc.level, who.position());
             return;
         }
@@ -391,9 +404,10 @@ public final class HatsuRenderer {
             // Se ha perdido por el camino sin dar en nada. Al aviso de que ha dado se le deja un momento.
             if (s.bolt != null && (s.bolt.isRemoved() || !s.bolt.isDrawn()) && ++s.missing > LATE) s.landed = now;
         }
+        if (gone && s.lasts > 0 && s.struck == null && !s.isOver()) s.over = now;
         if (!s.isWaiting()) return;
         Entity prey = s.prey < 0 ? null : mc.level.getEntity(s.prey);
-        if (gone || s.prey >= 0 && (prey == null || !prey.isAlive())) s.over = now;
+        if (gone && s.prey != HatsuHitPacket.WALL || s.prey >= 0 && (prey == null || !prey.isAlive())) s.over = now;
         // Se ha ido muy arriba o muy abajo: el suelo que cuenta es el suyo.
         else if (prey != null && Math.abs(prey.getY() - s.origin.y) > 2 && s.fx.turns()) s.origin = new Vec3(s.origin.x, prey.getY(), s.origin.z);
     }
@@ -464,6 +478,7 @@ public final class HatsuRenderer {
         if (mc.level.getEntity(s.who) instanceof Player p) {
             if (s.channel && !s.isOver()) face(s, p, partial); // va siempre con él
             s.feet = p.getPosition(partial);
+            if (s.fx.follows() && s.isFree()) s.origin = s.feet;
             c.side = p.getMainArm() == HumanoidArm.LEFT ? -1 : 1;
         }
         c.t = s.t(time);
@@ -478,7 +493,8 @@ public final class HatsuRenderer {
         c.reach = s.reach;
         c.rgb = s.color & 0xFFFFFF;
         c.seed = s.seed;
-        c.beat = (int) Math.floor((mc.level.getGameTime() % 1_000_000_000L + (double) partial) * AuraPainter.BEATS / 20.0);
+        c.beat = beat(mc, partial);
+        c.alive = true;
         c.mine = mine;
         c.stance = stance;
         c.aim = s.aim;
@@ -558,7 +574,7 @@ public final class HatsuRenderer {
         }
         STAGE.clear();
         Minecraft mc = Minecraft.getInstance();
-        if (SHOWS.isEmpty() || mc.level == null || mc.player == null || !isOn()) return;
+        if (SHOWS.isEmpty() && HatsuBodies.isEmpty() || mc.level == null || mc.player == null || !isOn()) return;
         long from = System.nanoTime();
         HatsuPrints.collect();
         float partial = mc.getTimer().getGameTimeDeltaPartialTick(false);
@@ -566,13 +582,14 @@ public final class HatsuRenderer {
         for (Show s : SHOWS) {
             boolean mine = isMine(mc, s.who);
             AABB room = new AABB(s.origin, s.feet).minmax(new AABB(s.origin, s.target != null ? s.target : s.flown != null ? s.flown : s.origin)).inflate(14).expandTowards(0, 20, 0);
-            if (!mine && (s.origin.distanceToSqr(cam) > HatsuLook.FAR * HatsuLook.FAR || !event.getFrustum().isVisible(room))) continue;
+            if (!mine && (Math.min(s.origin.distanceToSqr(cam), s.feet.distanceToSqr(cam)) > HatsuLook.FAR * HatsuLook.FAR || !event.getFrustum().isVisible(room))) continue;
             AbstractClientPlayer who = mc.level.getEntity(s.who) instanceof AbstractClientPlayer p ? p : null;
-            if (who != null && !mine && who.isInvisibleTo(mc.player)) continue;
+            if (who != null && !mine && who.isInvisibleTo(mc.player) && !s.fx.stays()) continue;
             Cast c = cast(mc, s, partial, mine, AuraPainter.Shape.NONE);
             STAGE.set(event.getCamera(), s.origin, s.yaw, who, c.side, s.ground);
             s.fx.draw(STAGE, c);
         }
+        HatsuBodies.draw(mc, STAGE, event.getCamera());
         STAGE.finishSolid(event.getProjectionMatrix());
         long took = System.nanoTime() - from;
         spent += took;

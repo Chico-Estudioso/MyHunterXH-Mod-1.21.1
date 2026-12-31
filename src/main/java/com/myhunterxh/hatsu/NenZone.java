@@ -75,7 +75,7 @@ public final class NenZone implements MauEffects.Active {
     public boolean tick() {
         age++;
         ticksLeft--;
-        ambient();
+        HatsuLook.sparks(technique, this::ambient);
         if (age % interval == 0) applyEffect();
         return ticksLeft > 0;
     }

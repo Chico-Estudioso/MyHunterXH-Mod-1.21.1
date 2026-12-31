@@ -14,6 +14,7 @@ public final class SmokeCloneFx extends HatsuFx {
     /** Cuándo empieza a crecer, cuándo está arriba del todo y cuándo se ha quedado en tu tamaño. */
     static final double GROW = 0.14, HIGH = 0.52, HOLD = 0.98, SMALL = 1.24, FADE = 0.8, GIANT = 3.1;
 
+    @Override public boolean stays() { return true; }
     @Override public boolean busy(Cast c) { return c.t < 0.3; }
     @Override public double ends(Cast c) { return c.alive ? 1.9 : c.lasts + FADE; }
     @Override public java.util.List<Cue> cues() { return CUES; }
@@ -30,12 +31,12 @@ public final class SmokeCloneFx extends HatsuFx {
 
     @Override public void draw(Stage s, Cast c) {
         if (c.t < 0 || c.t > ends(c)) return;
-        double[] feet = {0, 0, 0};
+        double[] feet = c.alive && c.target != null ? c.target : new double[] {0, 0, 0};
         double size = size(c.t), big = clamp((size - 1) / (GIANT - 1)), rise = span(c.t, 0, HIGH), calm = span(c.t, SMALL, SMALL + 0.7);
         // El humo sube dando vueltas alrededor de donde estaba, en dos brazos.
         for (int arm = 0; arm < 2 && calm < 1; arm++) for (int k = 0; k < 15; k++) {
             double u = k / 14.0, on = span(c.t, 0.02 + 0.22 * u, 0.12 + 0.22 * u), a = arm * Math.PI + u * 7.5 + c.t * 4.2, r = (0.55 + 0.9 * u) * (0.5 + 0.55 * size) * (1 - 0.35 * calm);
-            double[] at = {Math.sin(a) * r, 0.2 + u * 1.9 * size * (0.35 + 0.65 * rise), Math.cos(a) * r};
+            double[] at = add(feet, new double[] {Math.sin(a) * r, 0.2 + u * 1.9 * size * (0.35 + 0.65 * rise), Math.cos(a) * r}, 1);
             if (on > 0 && !(c.mine && r < 1.5)) smoke(s, c, at, (0.20 + 0.16 * size) * on * (1 - 0.3 * u), arm * 20 + k, (1 - 0.35 * u) * (1 - calm));
         }
         // Y por el suelo, hacia fuera.
@@ -43,15 +44,15 @@ public final class SmokeCloneFx extends HatsuFx {
         for (int k = 0; k < 24 && calm < 1; k++) {
             float r = AuraPainter.rnd(c.seed + k, 3);
             double a = k * 2.399, far = (0.5 + 2.6 * Math.sqrt(r)) * flat;
-            double[] at = {Math.sin(a) * far, 0, Math.cos(a) * far};
+            double[] at = {feet[0] + Math.sin(a) * far, 0, feet[2] + Math.cos(a) * far};
             at[1] = s.floor(at[0], at[2]) + 0.22;
             if (!(c.mine && far < 1.4)) smoke(s, c, at, 0.30 + 0.30 * r, 60 + k, (1 - calm) * (0.5 + 0.5 * r) * span(c.t, 0, 0.1));
         }
         if (c.t >= HIGH - 0.12) wave(s, c, feet, 5, c.t - HIGH + 0.12);
         if (c.t >= SMALL - 0.03) wave(s, c, feet, 2.6, c.t - SMALL + 0.03);
-        if (c.t > 0.30 && c.t < 0.75) for (int k = 0; k < 3; k++) { double a = k * 2.094 + 0.6; bolt(s, c, new double[] {Math.sin(a) * 0.6, 0.6, Math.cos(a) * 0.6}, new double[] {Math.sin(a + 0.5) * 1.6, 1.9 * size, Math.cos(a + 0.5) * 1.6}, 0.45, k, 0.35F); }
-        if (c.alive && c.t > SMALL || c.mine && length(sub(s.eye(), new double[] {0, s.eye()[1], 0})) < 1.4) return; // desde dentro no se ve
-        double left = 1 - span(c.t, c.lasts, c.lasts + FADE - 0.2);
+        if (c.t > 0.30 && c.t < 0.75) for (int k = 0; k < 3; k++) { double a = k * 2.094 + 0.6; bolt(s, c, add(feet, new double[] {Math.sin(a) * 0.6, 0.6, Math.cos(a) * 0.6}, 1), add(feet, new double[] {Math.sin(a + 0.5) * 1.6, 1.9 * size, Math.cos(a + 0.5) * 1.6}, 1), 0.45, k, 0.35F); }
+        if (c.alive && c.t > SMALL + 0.12 || c.mine && length(sub(s.eye(), new double[] {feet[0], s.eye()[1], feet[2]})) < 1.4) return; // desde dentro no se ve
+        double left = c.alive ? 1 : 1 - span(c.t, c.lasts, c.lasts + FADE - 0.2);
         clone(s, c, feet, 0, size, big, span(c.t, 0.06, 0.24), left, c.t, 0, 0);
     }
 
@@ -62,7 +63,7 @@ public final class SmokeCloneFx extends HatsuFx {
      * @param born cuánto se ve ya, y {@code left}, lo que le queda
      * @param step lo que lleva andado, y {@code go}, cuánto anda
      */
-    static void clone(Stage s, Cast c, double[] at, double yaw, double size, double big, double born, double left, double time, double step, double go) {
+    public static void clone(Stage s, Cast c, double[] at, double yaw, double size, double big, double born, double left, double time, double step, double go) {
         if (born <= 0 || left <= 0) return;
         float[][] p = Doll.guard(time, step, go), q = Doll.stand();
         // De gigante: los brazos en alto y abiertos, y el cuerpo echado hacia delante.

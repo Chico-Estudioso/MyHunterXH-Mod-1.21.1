@@ -41,11 +41,14 @@ public final class CrystalFx extends HatsuFx {
             s.sprite(p, 0.16, 0.16, DomeFx.core(c), 0xFFFFFF, 1);
             return;
         }
-        if (c.again < 0) crystal(s, c, spot, span(c.t, FLY, SHUT), c.alive ? 1 : 1 - span(c.t, c.lasts, c.lasts + 0.5), c.t, c.target);
-        else burst(s, c, spot, c.again);
+        if (c.again >= 0) burst(s, c, spot, c.again);
+        else if (!c.alive) crystal(s, c, spot, span(c.t, FLY, SHUT), 1 - span(c.t, c.lasts, c.lasts + 0.5), c.t, c.target);
         if (c.t < FLY + 0.5) ring(s, spot, 7, 0.25, 0.7, 0.20, 0xB9A8AE, 2, (c.t - FLY) / 0.5);
         flash(s, c, add(spot, new double[] {0, HIGH, 0}, 1), 0.65, 0.3, 1, c.t - SHUT);
     }
+
+    /** El de verdad, en el cero: {@code c.t} son los segundos que lleva puesto. */
+    public static void stand(Stage s, Cast c, double left, double[] prey) { crystal(s, c, new double[] {0, 0, 0}, span(c.t, FLY, SHUT), left, c.t, prey); }
 
     /** El cristal, entero o cerrándose. El mismo en el ensayo y en el juego. {@code prey}: los pies de quien tiene cerca, o null. */
     static void crystal(Stage s, Cast c, double[] spot, double born, double left, double time, double[] prey) {

@@ -18,6 +18,7 @@ public final class PuppetFx extends HatsuFx {
     /** Cuándo llega ella, cuándo se atan los hilos y lo que tarda en irse. */
     static final double DOWN = 0.62, TIED = 0.55, FADE = 1.0, SIZE = 1.30, HIGH = 7.4, SHOW = 3.4;
 
+    @Override public boolean follows() { return true; }
     @Override public boolean busy(Cast c) { return c.t < 0.7; }
     @Override public double ends(Cast c) { return c.lasts + FADE; }
     @Override public List<Cue> cues() { return CUES; }

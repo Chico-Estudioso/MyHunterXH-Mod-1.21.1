@@ -2,12 +2,14 @@ package com.myhunterxh.entity;
 
 import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.hatsu.Aim;
+import com.myhunterxh.hatsu.HatsuLook;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -34,22 +36,35 @@ import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
+import java.util.Optional;
 import java.util.UUID;
 
 /**
  * <b>Soldado de humo</b>: constructo de Nen que pelea por quien lo invoca y se disipa solo. También hace de señuelo: no pega,
- * pero los enemigos que iban a por su dueño se van a por él. Modelo 3D propio ({@code smoke_soldier}) teñido del color del
- * tipo de Nen del invocador.
+ * pero los enemigos que iban a por su dueño se van a por él. Cómo se ve lo dice {@link Shape} y lo dibuja {@code client/hatsu};
+ * con {@code visuals_3d} apagado, el modelo de antes ({@code smoke_soldier}), teñido del color de quien lo saca.
  */
 public class SmokeSoldierEntity extends PathfinderMob implements GeoEntity {
 
     private static final EntityDataAccessor<Integer> DATA_COLOR =
             SynchedEntityData.defineId(SmokeSoldierEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_SHAPE = SynchedEntityData.defineId(SmokeSoldierEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_LIFE = SynchedEntityData.defineId(SmokeSoldierEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_WAIT = SynchedEntityData.defineId(SmokeSoldierEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Long> DATA_BORN = SynchedEntityData.defineId(SmokeSoldierEntity.class, EntityDataSerializers.LONG);
+    private static final EntityDataAccessor<Optional<UUID>> DATA_OWNER = SynchedEntityData.defineId(SmokeSoldierEntity.class, EntityDataSerializers.OPTIONAL_UUID);
+
+    /** Qué se ve: un soldado, un humo con la forma de quien lo deja, o alguien igual que él. No cambia lo que hace. */
+    public enum Shape { SOLDIER, CLONE, DOUBLE }
+
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private int life = 600; // se disipa a los 30 s
     @Nullable private UUID owner;
     private boolean decoy;
+    private final Presence presence = new Presence();
+    /** Cuándo ha dado el último puñetazo, en sus ticks. Solo donde se dibuja. */
+    private int punched = -100;
 
     public SmokeSoldierEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -70,15 +85,43 @@ public class SmokeSoldierEntity extends PathfinderMob implements GeoEntity {
         if (soldier == null) return null;
         soldier.moveTo(at.x, at.y, at.z, owner.getYRot(), 0.0F);
         soldier.setColor(color);
-        soldier.owner = owner.getUUID();
+        soldier.setOwner(owner.getUUID());
         soldier.decoy = attack <= 0.0;
         soldier.life = life;
+        soldier.entityData.set(DATA_LIFE, life);
+        soldier.entityData.set(DATA_BORN, owner.level().getGameTime());
         soldier.getAttribute(Attributes.MAX_HEALTH).setBaseValue(health);
         soldier.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(attack);
         soldier.setHealth((float) health);
         owner.serverLevel().addFreshEntity(soldier);
-        owner.serverLevel().sendParticles(ParticleTypes.CLOUD, at.x, at.y + 1, at.z, 14, 0.3, 0.6, 0.3, 0.02);
+        HatsuLook.sparks(() -> owner.serverLevel().sendParticles(ParticleTypes.CLOUD, at.x, at.y + 1, at.z, 14, 0.3, 0.6, 0.3, 0.02));
         return soldier;
+    }
+
+    /** Con qué cuerpo se dibuja, y cuántos ticks tarda en verse: mientras, lo enseña el dibujo de quien lo saca. */
+    public void look(Shape shape, int wait) {
+        entityData.set(DATA_SHAPE, shape.ordinal());
+        entityData.set(DATA_WAIT, wait);
+    }
+
+    public Shape shape() { return Shape.values()[Math.floorMod(entityData.get(DATA_SHAPE), Shape.values().length)]; }
+    @Nullable public UUID ownerId() { return entityData.get(DATA_OWNER).orElse(null); }
+    /** Lo que tarda en verse, lo que dura y lo que lleva aquí, en segundos. */
+    public double waits() { return entityData.get(DATA_WAIT) / 20.0; }
+    public double lasts() { return entityData.get(DATA_LIFE) / 20.0; }
+    public double age(float partial) { return presence.age(this, entityData.get(DATA_BORN), partial); }
+    /** Los segundos que hace del último puñetazo. */
+    public double sincePunch(float partial) { return (tickCount + partial - punched) / 20.0; }
+
+    @Override
+    public void swing(InteractionHand hand, boolean updateSelf) {
+        super.swing(hand, updateSelf);
+        punched = tickCount;
+    }
+
+    private void setOwner(UUID id) {
+        owner = id;
+        entityData.set(DATA_OWNER, Optional.of(id));
     }
 
     /** Disipa los que ese jugador tenga cerca: invocar otra vez no los acumula. */
@@ -110,6 +153,11 @@ public class SmokeSoldierEntity extends PathfinderMob implements GeoEntity {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_COLOR, 0x9B30FF);
+        builder.define(DATA_SHAPE, 0);
+        builder.define(DATA_LIFE, 600);
+        builder.define(DATA_WAIT, 0);
+        builder.define(DATA_BORN, 0L);
+        builder.define(DATA_OWNER, Optional.empty());
     }
 
     public void setColor(int color) { this.entityData.set(DATA_COLOR, color); }
@@ -161,6 +209,7 @@ public class SmokeSoldierEntity extends PathfinderMob implements GeoEntity {
         tag.putInt("Color", getColor());
         tag.putInt("Life", life);
         tag.putBoolean("Decoy", decoy);
+        tag.putInt("Shape", shape().ordinal());
         if (owner != null) tag.putUUID("Owner", owner);
     }
 
@@ -168,9 +217,11 @@ public class SmokeSoldierEntity extends PathfinderMob implements GeoEntity {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("Color")) setColor(tag.getInt("Color"));
-        if (tag.contains("Life")) life = tag.getInt("Life");
+        if (tag.contains("Life")) entityData.set(DATA_LIFE, life = tag.getInt("Life"));
+        entityData.set(DATA_BORN, level().getGameTime());
+        look(Shape.values()[Math.floorMod(tag.getInt("Shape"), Shape.values().length)], 0);
         decoy = tag.getBoolean("Decoy");
-        if (tag.hasUUID("Owner")) owner = tag.getUUID("Owner");
+        if (tag.hasUUID("Owner")) setOwner(tag.getUUID("Owner"));
     }
 
     // ── GeckoLib ──────────────────────────────────────────────────────────────

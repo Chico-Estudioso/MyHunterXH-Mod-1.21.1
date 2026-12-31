@@ -6,10 +6,11 @@ import com.myhunterxh.particle.AuraParticleOptions;
 import com.myhunterxh.particle.WaveParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import com.myhunterxh.common.registry.ModEntities;
+import com.myhunterxh.entity.AuraCrystalEntity;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -23,7 +24,7 @@ import java.util.UUID;
 
 /**
  * El Cristal de Pairo: vigila un sitio y revienta. Enseña a los enemigos que haya cerca a través de las paredes y estalla en cuanto
- * uno se le acerca o alguien le pega. Es un cristal del End solo por fuera: su explosión es de Nen, ni rompe bloques ni daña a quien
+ * uno se le acerca o alguien le pega. Aguanta como un cristal del End, pero su explosión es de Nen: ni rompe bloques ni daña a quien
  * lo puso. Cada jugador tiene uno.
  */
 @EventBusSubscriber(modid = MyHunterXH.MOD_ID)
@@ -54,8 +55,9 @@ public final class AuraCrystal implements MauEffects.Active {
     public static void place(ServerPlayer owner, Vec3 at, float damage, int color) {
         AuraCrystal old = LIVE.remove(owner.getUUID());
         if (old != null) old.body.discard();
-        EndCrystal body = new EndCrystal(owner.serverLevel(), at.x, at.y, at.z);
-        body.setShowBottom(false);
+        AuraCrystalEntity body = new AuraCrystalEntity(ModEntities.AURA_CRYSTAL.get(), owner.serverLevel());
+        body.setPos(at);
+        body.begin(color, LIFE);
         body.getPersistentData().putBoolean(TAG, true);
         owner.serverLevel().addFreshEntity(body);
         AuraCrystal crystal = new AuraCrystal(owner, body, damage, color);
@@ -72,7 +74,7 @@ public final class AuraCrystal implements MauEffects.Active {
             return false;
         }
         if (age % 10 != 0) return true;
-        level.sendParticles(new AuraParticleOptions(color), body.getX(), body.getY() + 1.0, body.getZ(), 3, 0.3, 0.4, 0.3, 0.0);
+        HatsuLook.before(() -> level.sendParticles(new AuraParticleOptions(color), body.getX(), body.getY() + 1.0, body.getZ(), 3, 0.3, 0.4, 0.3, 0.0));
         for (LivingEntity e : Aim.near(level, body.position(), SIGHT, owner)) {
             if (!Aim.hostile(e)) continue;
             e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 30, 0, false, false));
@@ -100,10 +102,12 @@ public final class AuraCrystal implements MauEffects.Active {
                 e.hurtMarked = true;
             }
         });
-        level.sendParticles(new WaveParticleOptions(color, (float) BLAST, true), at.x, at.y - 0.6, at.z, 1, 0.0, 0.0, 0.0, 0.0);
-        level.sendParticles(new AuraParticleOptions(color), at.x, at.y, at.z, 60, 1.6, 1.0, 1.6, 0.05);
-        level.playSound(null, at.x, at.y, at.z, com.myhunterxh.common.registry.ModSounds.vanilla("entity.generic.explode"),
-                SoundSource.PLAYERS, 1.0F, 1.5F);
+        HatsuLook.blow(owner, "aura_sense").at(body.position()).reach(BLAST).again().send();
+        HatsuLook.before(() -> {
+            level.sendParticles(new WaveParticleOptions(color, (float) BLAST, true), at.x, at.y - 0.6, at.z, 1, 0.0, 0.0, 0.0, 0.0);
+            level.sendParticles(new AuraParticleOptions(color), at.x, at.y, at.z, 60, 1.6, 1.0, 1.6, 0.05);
+            HatsuLook.sound(level, at, com.myhunterxh.common.registry.ModSounds.vanilla("entity.generic.explode"), 1.0F, 1.5F);
+        });
     }
 
     /** Pegarle lo hace estallar, pero con su explosión y no con la del cristal del End. */

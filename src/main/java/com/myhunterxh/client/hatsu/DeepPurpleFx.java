@@ -14,7 +14,7 @@ public final class DeepPurpleFx extends HatsuFx {
     static final String MODEL = "deep_purple";
     static final int MANY = 7;
     /** Cuándo sube la nube, cuándo salen las columnas y lo que tarda cada soldado en tener cuerpo. */
-    static final double SWELL = 0.12, RISE = 0.42, EACH = 0.06, BODY = 0.42, FADE = 0.8, FAR = 2.5, SIZE = 0.95;
+    public static final double SWELL = 0.12, RISE = 0.42, EACH = 0.06, BODY = 0.42, FADE = 0.8, FAR = 2.5, SIZE = 0.95;
 
     @Override public boolean busy(Cast c) { return c.t < 0.7; }
     @Override public double ends(Cast c) { return c.alive ? 2.6 : c.lasts + FADE; }
@@ -29,7 +29,8 @@ public final class DeepPurpleFx extends HatsuFx {
 
     /** Dónde sale cada uno: a dos bloques y medio, en corro. En el juego, donde estén de verdad. */
     static double[] post(Stage s, Cast c, int i) {
-        if (c.alive && i < c.others.length) return new double[] {c.others[i][0], s.floor(c.others[i][0], c.others[i][2]), c.others[i][2]};
+        double[] his = !c.alive ? null : i == 0 ? c.target : i <= c.others.length ? c.others[i - 1] : null;
+        if (his != null) return new double[] {his[0], s.floor(his[0], his[2]), his[2]};
         double a = i * 6.2832 / MANY + 0.22, x = c.feet[0] + Math.sin(a) * FAR, z = c.feet[2] + Math.cos(a) * FAR;
         return new double[] {x, s.floor(x, z), z};
     }

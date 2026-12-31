@@ -25,9 +25,9 @@ public final class FakeDoubleFx extends HatsuFx {
 
     @Override public void draw(Stage s, Cast c) {
         if (c.t < 0 || c.t > ends(c)) return;
-        // En el juego sale donde estabas; aquí se aparta, para que se vea.
-        double go = smooth(span(c.t, FILL - 0.05, STEP)), far = c.alive ? 0 : ASIDE * go;
-        double[] at = {-far, 0, -0.75 * (c.alive ? 0 : 1) + 0.55 * go};
+        // Sale un paso por detrás; en el ensayo, además, se aparta, para que se vea.
+        double go = smooth(span(c.t, FILL - 0.05, STEP));
+        double[] at = c.alive && c.target != null ? c.target : new double[] {-ASIDE * go, 0, -0.75 + 0.55 * go};
         if (c.t < FILL + 0.3) {
             ring(s, new double[] {at[0], s.floor(at[0], at[2]), at[2]}, 8, 0.3, 0.8, 0.22, 0xB8C2B8, 3, c.t / 0.5);
             cracks(s, c, at[0], at[2], 2.5, 3, (float) span(c.t, 0, 0.2), 1, 1 - span(c.t, 0.4, FILL + 0.3));
@@ -35,7 +35,7 @@ public final class FakeDoubleFx extends HatsuFx {
         double[] hands = c.mine ? null : lerp(c.hand(s, 1), c.hand(s, -1), 0.5);
         if (hands != null && c.t < 0.5) for (int k = 0; k < 4; k++) { // el hilo del que se saca
             double a = k * 1.571 + 0.4;
-            double[] to = {at[0] + 0.3 * Math.sin(a), 0.1 + 1.8 * span(c.t, 0.05 * k, LINES + 0.05 * k), at[2] + 0.3 * Math.cos(a)};
+            double[] to = {at[0] + 0.3 * Math.sin(a), at[1] + 0.1 + 1.8 * span(c.t, 0.05 * k, LINES + 0.05 * k), at[2] + 0.3 * Math.cos(a)};
             thread(s, c, rope(hands, to, 0.10, 0.12, c.t, 10), 0.012, 1 - span(c.t, 0.3, 0.5));
         }
         if (c.mine) { // tú te ves tirar de los hilos, y el aro que te copia sube a tu alrededor
@@ -46,16 +46,16 @@ public final class FakeDoubleFx extends HatsuFx {
             if (up > 0 && up < 1) for (int k = 0; k < 3; k++) hoop(s, c, new double[] {0, 1.95 * up - 0.16 * k, 0}, 1.3, k == 0 ? 0.05 : 0.02, 1 - 0.3 * k);
             if (length(sub(s.eye(), new double[] {at[0], s.eye()[1], at[2]})) < 0.9) return; // desde dentro no se ve
         }
-        double left = 1 - span(c.t, c.lasts, c.lasts + FADE);
-        twin(s, c, at, 0, span(c.t, 0.02, LINES), span(c.t, LINES, FILL), left, c.t, c.t * 9, go > 0 && go < 1 ? 1 : 0);
+        if (!c.alive) twin(s, c, at, 0, 1 - span(c.t, c.lasts, c.lasts + FADE), c.t, c.t * 9, go > 0 && go < 1 ? 1 : 0);
     }
 
     /**
-     * El doble. El mismo en el ensayo y en el juego.
+     * El doble, desde la primera línea. El mismo en el ensayo y en el juego.
      *
-     * @param drawn cuánto llevan dibujadas las líneas, y {@code full}, hasta dónde tiene piel, de 0 a 1
+     * @param left lo que le queda, de 1 a 0; {@code time}, los segundos que lleva; {@code step}, lo que lleva andado, y {@code go}, cuánto anda
      */
-    static void twin(Stage s, Cast c, double[] at, double yaw, double drawn, double full, double left, double time, double step, double go) {
+    public static void twin(Stage s, Cast c, double[] at, double yaw, double left, double time, double step, double go) {
+        double drawn = span(time, 0.02, LINES), full = span(time, LINES, FILL); // cuánto llevan dibujadas las líneas, y hasta dónde tiene piel
         if (drawn <= 0 || left <= 0) return;
         double[][] body = Doll.person(at, yaw, 1, full < 1 ? Doll.stand() : Doll.guard(time, step, go));
         double tall = 1.88, scan = full * tall, own = left < 1 ? left : 1;

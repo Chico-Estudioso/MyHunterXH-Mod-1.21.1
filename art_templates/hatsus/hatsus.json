@@ -57,26 +57,29 @@
     "lightning_palm": {"lote": 1, "plantilla": "rayo", "silueta": "Un rayo en abanico que sale de la palma", "movimiento": "Quebrado, cambia a cada salto y engorda cuando pega", "estado": "juego"},
     "aura_burst": {"lote": 1, "plantilla": "onda", "silueta": "Media esfera que nace de la palma", "movimiento": "Se encoge a una canica y se abre en cúpula hasta cinco bloques", "estado": "juego"},
     "rhythm_echo": {"lote": 1, "plantilla": "proyectil", "silueta": "Un dragón entero de quince bloques, con melena de fuego", "movimiento": "Vuela en espiral, muerde, revienta y sube dando la vuelta hasta el cielo", "estado": "juego"},
-    "deme_chan": {"lote": 2, "plantilla": "conjuro", "silueta": "Aspiradora con boca, dientes y lengua", "movimiento": "Respira, tira hacia sí de lo que hay y se le hincha la tripa"},
-    "deep_purple": {"lote": 2, "plantilla": "conjuro", "silueta": "Siete soldados sin piernas, de humo", "movimiento": "Se despegan de una sola nube y cada uno va a lo suyo"},
-    "smoke_clone": {"lote": 2, "plantilla": "conjuro", "silueta": "Tu propia silueta, con los bordes deshilachados", "movimiento": "El humo se queda con tu forma cuando tú ya no estás"},
-    "fake_double": {"lote": 2, "plantilla": "conjuro", "silueta": "Tú, igual, con una línea de aura por el borde", "movimiento": "Sale de tu espalda dando un paso y se queda en guardia"},
+    "deme_chan": {"lote": 2, "plantilla": "conjuro", "silueta": "Aspiradora con boca, dientes y lengua", "movimiento": "Respira, tira hacia sí de lo que hay y se le hincha la tripa", "estado": "juego"},
+    "deep_purple": {"lote": 2, "plantilla": "conjuro", "silueta": "Siete soldados sin piernas, de humo", "movimiento": "Se despegan de una sola nube y cada uno va a lo suyo", "estado": "juego"},
+    "smoke_clone": {"lote": 2, "plantilla": "conjuro", "silueta": "Tu propia silueta, con los bordes deshilachados", "movimiento": "El humo se queda con tu forma cuando tú ya no estás", "estado": "juego"},
+    "fake_double": {"lote": 2, "plantilla": "conjuro", "silueta": "Tú, igual, con una línea de aura por el borde", "movimiento": "Sale de tu espalda dando un paso y se queda en guardia", "estado": "juego"},
     "nen_barrier": {
       "lote": 2, "plantilla": "conjuro", "silueta": "Un muro de placas que encajan como escamas",
-      "movimiento": "Se levanta del suelo de los lados al centro; se agrieta al acabar"
+      "movimiento": "Se levanta del suelo de los lados al centro; se agrieta al acabar",
+      "estado": "juego"
     },
-    "nen_shield": {"lote": 2, "plantilla": "conjuro", "silueta": "Un disco curvo delante del brazo", "movimiento": "Se abre desde la mano y se ondula donde le dan"},
+    "nen_shield": {"lote": 2, "plantilla": "conjuro", "silueta": "Un disco curvo delante del brazo", "movimiento": "Se abre desde la mano y se ondula donde le dan", "estado": "juego"},
     "aura_sense": {
       "lote": 2, "plantilla": "conjuro", "silueta": "Un cristal de seis caras con un ojo de luz dentro",
-      "movimiento": "Flota, gira y manda un pulso; al estallar se parte en agujas"
+      "movimiento": "Flota, gira y manda un pulso; al estallar se parte en agujas",
+      "estado": "juego"
     },
-    "doctor_blythe": {"lote": 2, "plantilla": "conjuro", "silueta": "Enfermera alta y sin cara, con hilo y aguja", "movimiento": "Se inclina detrás de ti, cose tres puntadas y se va"},
+    "doctor_blythe": {"lote": 2, "plantilla": "conjuro", "silueta": "Enfermera alta y sin cara, con hilo y aguja", "movimiento": "Se inclina detrás de ti, cose tres puntadas y se va", "estado": "juego"},
     "terpsichora": {
       "lote": 2, "plantilla": "conjuro", "silueta": "Una muñeca de alambres sobre tu espalda, con hilos a tus brazos",
-      "movimiento": "Baila un paso por delante de ti: ella tira y tú vas"
+      "movimiento": "Baila un paso por delante de ti: ella tira y tú vas",
+      "estado": "juego"
     },
-    "gravity_well": {"lote": 2, "plantilla": "zona", "silueta": "Un hueco negro con un aro que se cae hacia dentro", "movimiento": "Todo va hacia el centro: aro, polvo y hierba"},
-    "smoky_jail": {"lote": 2, "plantilla": "zona", "silueta": "Una jaula de barrotes de humo", "movimiento": "Los barrotes suben, se doblan y se cierran por arriba"},
+    "gravity_well": {"lote": 2, "plantilla": "zona", "silueta": "Un hueco negro con un aro que se cae hacia dentro", "movimiento": "Todo va hacia el centro: aro, polvo y hierba", "estado": "juego"},
+    "smoky_jail": {"lote": 2, "plantilla": "zona", "silueta": "Una jaula de barrotes de humo", "movimiento": "Los barrotes suben, se doblan y se cierran por arriba", "estado": "juego"},
     "nen_ball": {"lote": 3, "plantilla": "proyectil", "silueta": "Una bola con otra dentro", "movimiento": "Pesa: sale despacio y hunde lo que toca"},
     "nen_punch_ranged": {"lote": 3, "plantilla": "proyectil", "silueta": "Un puño de aura con su muñeca", "movimiento": "Sale girando como un tornillo y atraviesa"},
     "nen_volley": {"lote": 3, "plantilla": "proyectil", "silueta": "De tres a seis estrellas pequeñas", "movimiento": "Se abren en abanico y cada una tuerce hacia el suyo"},

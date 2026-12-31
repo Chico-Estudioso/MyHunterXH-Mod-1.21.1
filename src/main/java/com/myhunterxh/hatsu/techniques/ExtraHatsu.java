@@ -1,5 +1,6 @@
 package com.myhunterxh.hatsu.techniques;
 
+import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
 import com.myhunterxh.dimension.ArenaProtection;
@@ -157,14 +158,15 @@ public final class ExtraHatsu {
         // Pozo de Gravedad (SPECIALIST) — agujero negro que atrae y daña en zona.
         HatsuRegistry.register(new HatsuTechnique("gravity_well", NenType.SPECIALIST, MentorRank.MAESTRO, 45F, 260, 120F) {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
-                com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.PORTAL, 8);
                 Vec3 at = Aim.ground(p, 20.0);
                 com.myhunterxh.hatsu.NenZone.spawn(p.serverLevel(), at, 5.0, 120, 5, type(), p,
                         com.myhunterxh.hatsu.NenZone.Kind.VOID, scaled(1.0F));
-                // Mini-terremoto: destroza un poco la zona + partículas rosas persistentes.
-                com.myhunterxh.hatsu.HatsuImpact.crater(p.serverLevel(), net.minecraft.core.BlockPos.containing(at), 4);
-                p.serverLevel().sendParticles(com.myhunterxh.hatsu.Dust.of(0xFF69B4, 1.4F),
-                        at.x, at.y + 0.5, at.z, 40, 4.0, 1.0, 4.0, 0.0);
+                // Mini-terremoto: destroza un poco la zona, cuando cae la gota (GravityFx.DROP).
+                HatsuLook.blow(p, id()).at(at).reach(5.0).lasts(120).crater(BlockPos.containing(at), 4, 1, 6).send();
+                HatsuLook.before(() -> {
+                    com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.PORTAL, 8);
+                    p.serverLevel().sendParticles(com.myhunterxh.hatsu.Dust.of(0xFF69B4, 1.4F), at.x, at.y + 0.5, at.z, 40, 4.0, 1.0, 4.0, 0.0);
+                });
                 // El pozo ignora la armadura (daño mágico) y precipita a todo lo que esté en el aire.
                 for (LivingEntity t : Aim.near(p.serverLevel(), at, 5.0, p)) {
                     t.hurt(p.damageSources().indirectMagic(p, p), scaled(4.0F));
@@ -326,9 +328,12 @@ public final class ExtraHatsu {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 Vec3 at = Aim.ground(p, 12.0);
                 AuraCrystal.place(p, at, scaled(10.0F), type().getColor());
-                cast(p, aura(type().getColor()), 6);
-                NenFlavor.ring(p.serverLevel(), at.add(0, 1.0, 0), 1.2, aura(type().getColor()), 18);
-                burst(p, at, type().getColor(), 24);
+                HatsuLook.blow(p, id()).at(at).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(type().getColor()), 6);
+                    NenFlavor.ring(p.serverLevel(), at.add(0, 1.0, 0), 1.2, aura(type().getColor()), 18);
+                    burst(p, at, type().getColor(), 24);
+                });
                 return true;
             }
         });
@@ -450,23 +455,28 @@ public final class ExtraHatsu {
             // Para huir: levanta un muro a tu espalda que se deshace solo a los ocho segundos, y mientras tanto aguantas más.
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 ServerLevel level = p.serverLevel();
-                cast(p, aura(0x32CD32), 6);
-                NenFlavor.ring(level, p.position().add(0, 1.0, 0), 1.8, aura(0x32CD32), 22);
                 p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 160, 1)); // Resistencia II
                 p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 160, 0));
-                if (!ArenaProtection.isProtected(level, p.blockPosition())) wall(p, level);
-                burst(p, p.position(), 0x32CD32, 30);
+                HatsuLook.Blow blow = HatsuLook.blow(p, id()).lasts(160);
+                if (!ArenaProtection.isProtected(level, p.blockPosition())) blow.at(wall(p, level));
+                blow.send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(0x32CD32), 6);
+                    NenFlavor.ring(level, p.position().add(0, 1.0, 0), 1.8, aura(0x32CD32), 22);
+                    burst(p, p.position(), 0x32CD32, 30);
+                });
                 return true;
             }
-            private void wall(ServerPlayer p, ServerLevel level) {
+            /** Devuelve el pie del muro, en su centro. */
+            private Vec3 wall(ServerPlayer p, ServerLevel level) {
                 Vec3 back = Vec3.directionFromRotation(0.0F, p.getYRot()).scale(-1.0);
                 Vec3 side = new Vec3(-back.z, 0, back.x);
                 BlockKeeper wall = new BlockKeeper(level);
                 for (int w = -2; w <= 2; w++) for (int h = 0; h < 3; h++) {
                     BlockPos pos = BlockPos.containing(p.position().add(back.scale(2.0)).add(side.scale(w)).add(0, h + 0.1, 0));
-                    // Cristal: deja ver a quien se queda detrás y no suelta nada si lo pican.
+                    // Deja ver a quien se queda detrás y no suelta nada si lo pican.
                     if (level.getBlockState(pos).isAir() && !p.getBoundingBox().intersects(new AABB(pos))) {
-                        wall.set(pos, Blocks.GREEN_STAINED_GLASS.defaultBlockState());
+                        wall.set(pos, ModBlocks.NEN_WALL.get().defaultBlockState());
                     }
                 }
                 MauEffects.add(new MauEffects.Active() {
@@ -478,6 +488,7 @@ public final class ExtraHatsu {
                     }
                     @Override public void close() { wall.restore(); }
                 });
+                return p.position().add(back.scale(2.0));
             }
         });
 
@@ -485,12 +496,21 @@ public final class ExtraHatsu {
         HatsuRegistry.register(new HatsuTechnique("fake_double", NenType.CONJURER, MentorRank.AVANZADO, 25F, 300, 75F) {
             // Un doble que se queda donde estabas: quien iba a por ti se va a por él.
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
-                cast(p, aura(0x32CD32), 5);
-                NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 1.5, ParticleTypes.LARGE_SMOKE, 14);
                 MobMinds.shakeOff(p, 14.0);
                 SmokeSoldierEntity.dismiss(p);
-                SmokeSoldierEntity.summon(p, p.position(), type().getColor(), 12.0 + cap.getHunterLevel() * 0.4, 0.0, 240);
-                burst(p, p.position(), 0x808080, 40);
+                // Un paso por detrás, para que se vea salir; si ahí no cabe, donde estás.
+                Vec3 step = Vec3.directionFromRotation(0.0F, p.getYRot()).scale(-0.8);
+                Vec3 at = p.level().noCollision(p, p.getBoundingBox().move(step)) ? p.position().add(step) : p.position();
+                SmokeSoldierEntity twin = SmokeSoldierEntity.summon(p, at, type().getColor(), 12.0 + cap.getHunterLevel() * 0.4, 0.0, 240);
+                if (twin != null) {
+                    twin.look(SmokeSoldierEntity.Shape.DOUBLE, 0);
+                    HatsuLook.blow(p, id()).on(twin).send();
+                }
+                HatsuLook.before(() -> {
+                    cast(p, aura(0x32CD32), 5);
+                    NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 1.5, ParticleTypes.LARGE_SMOKE, 14);
+                    burst(p, p.position(), 0x808080, 40);
+                });
                 return true;
             }
         });
@@ -614,15 +634,21 @@ public final class ExtraHatsu {
         HatsuRegistry.register(new HatsuTechnique("smoke_clone", NenType.MANIPULATOR, MentorRank.MAESTRO, 35F, 400, 120F) {
             // Desapareces y el humo se queda en tu sitio: los enemigos pelean con él mientras tú te mueves.
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
-                cast(p, ParticleTypes.LARGE_SMOKE, 8);
-                NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 1.8, ParticleTypes.LARGE_SMOKE, 20);
                 p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 200, 0));
                 p.addEffect(new MobEffectInstance(ModEffects.TRUE_INVISIBILITY, 200, 0));
                 p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 1));
                 MobMinds.shakeOff(p, 32.0);
                 SmokeSoldierEntity.dismiss(p);
-                SmokeSoldierEntity.summon(p, p.position(), type().getColor(), 20.0 + cap.getHunterLevel() * 0.6, 0.0, 200);
-                burst(p, p.position(), 0x696969, 70);
+                SmokeSoldierEntity clone = SmokeSoldierEntity.summon(p, p.position(), type().getColor(), 20.0 + cap.getHunterLevel() * 0.6, 0.0, 200);
+                if (clone != null) {
+                    clone.look(SmokeSoldierEntity.Shape.CLONE, 25); // hasta entonces es el gigante: SmokeCloneFx.SMALL
+                    HatsuLook.blow(p, id()).on(clone).send();
+                }
+                HatsuLook.before(() -> {
+                    cast(p, ParticleTypes.LARGE_SMOKE, 8);
+                    NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 1.8, ParticleTypes.LARGE_SMOKE, 20);
+                    burst(p, p.position(), 0x696969, 70);
+                });
                 return true;
             }
         });

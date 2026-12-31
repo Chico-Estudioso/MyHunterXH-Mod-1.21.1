@@ -164,6 +164,8 @@ public final class InHandler {
         if (after.isEmpty()) return;
         NenConfig cfg = NenConfig.COMMON;
         SmokeSoldierEntity twin = SmokeSoldierEntity.summon(p, p.position(), cap.auraColor(), cfg.inDoubleHealth.get(), 0, cfg.inDoubleTicks.get());
-        if (twin != null) after.forEach(mob -> mob.setTarget(twin));
+        if (twin == null) return;
+        twin.look(SmokeSoldierEntity.Shape.CLONE, 0);
+        after.forEach(mob -> mob.setTarget(twin));
     }
 }

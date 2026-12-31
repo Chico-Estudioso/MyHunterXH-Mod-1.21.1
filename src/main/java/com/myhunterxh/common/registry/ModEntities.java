@@ -60,6 +60,11 @@ public final class ModEntities {
                             .clientTrackingRange(10)
                             .build(entityKey("smoke_soldier")));
 
+    /** El Cristal. No se guarda: lo lleva {@code hatsu/AuraCrystal}. */
+    public static final Supplier<EntityType<com.myhunterxh.entity.AuraCrystalEntity>> AURA_CRYSTAL = ENTITIES.register("aura_crystal",
+            () -> EntityType.Builder.<com.myhunterxh.entity.AuraCrystalEntity>of(com.myhunterxh.entity.AuraCrystalEntity::new, MobCategory.MISC).sized(2.0F, 2.0F).fireImmune().noSave().clientTrackingRange(10)
+                    .updateInterval(Integer.MAX_VALUE).build(entityKey("aura_crystal")));
+
     /** Alguien del clan de un jugador. No se guarda: lo pone {@code company.Townsfolk} cuando hay quien lo vea. */
     public static final Supplier<EntityType<com.myhunterxh.entity.ClanMemberEntity>> CLAN_MEMBER =
             ENTITIES.register("clan_member",

@@ -40,6 +40,11 @@ public final class ModBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).strength(2.5F)
                     .sound(SoundType.AMETHYST).lightLevel(s -> 6));
 
+    /** El muro de la Barrera de Nen: no tiene objeto, no suelta nada y se quita solo. */
+    public static final DeferredBlock<com.myhunterxh.block.NenWallBlock> NEN_WALL = BLOCKS.registerBlock("nen_wall", com.myhunterxh.block.NenWallBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.3F).sound(SoundType.GLASS).noOcclusion().noLootTable()
+                    .isValidSpawn((s, l, p, t) -> false).isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false));
+
     /** Bloque de almacenamiento de Cristal de Nen refinado (9x). */
     public static final DeferredBlock<Block> REFINED_NEN_CRYSTAL_BLOCK = simple("refined_nen_crystal_block",
             BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).strength(3.0F, 6.0F)

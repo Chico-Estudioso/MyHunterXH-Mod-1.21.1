@@ -18,6 +18,7 @@ public final class VacuumFx extends HatsuFx {
 
     @Override public boolean busy(Cast c) { return c.t <= c.lasts; }
     @Override public double hands() { return 0.7; }
+    @Override public boolean bites() { return true; }
     @Override public double ends(Cast c) { return c.lasts + FADE; }
     @Override public List<Cue> cues() { return CUES; }
 
