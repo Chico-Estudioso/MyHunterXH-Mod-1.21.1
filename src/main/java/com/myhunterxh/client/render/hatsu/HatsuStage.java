@@ -235,7 +235,11 @@ final class HatsuStage implements Stage {
 
     private int lightAt(double[] p) {
         BlockPos pos = BlockPos.containing(out(p));
-        if (mc.level.getBlockState(pos).isSolidRender(mc.level, pos)) pos = inHand && who != null ? BlockPos.containing(who.getEyePosition()) : pos.above();
+        // Lo que está metido en el suelo no tiene luz: se le da la del primer hueco que haya encima, y si es de la mano, la de los ojos.
+        for (int up = 0; up < 8 && mc.level.getBlockState(pos).isSolidRender(mc.level, pos); up++) {
+            if (inHand && who != null) { pos = BlockPos.containing(who.getEyePosition()); break; }
+            pos = pos.above();
+        }
         return LevelRenderer.getLightColor(mc.level, pos);
     }
 
