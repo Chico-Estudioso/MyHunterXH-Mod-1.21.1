@@ -15,7 +15,10 @@ public final class Looks {
             Map.entry("smoky_jail", new JailFx()),
             Map.entry("nen_ball", new BallFx()), Map.entry("nen_punch_ranged", new PunchFx()), Map.entry("nen_volley", new VolleyFx()), Map.entry("star_rain", new StarRainFx()), Map.entry("rose_bomb", new RoseFx()),
             Map.entry("blood_lance", new LanceFx()), Map.entry("ripper_cyclotron", new DiscFx()), Map.entry("double_orb", new OrbsFx()), Map.entry("nen_wave", new WaveFx()), Map.entry("aura_radiation", new SunFx()),
-            Map.entry("flame_field", new FlameFx()), Map.entry("nen_absorption", new AbsorbFx()), Map.entry("medical_nen", new MedicalFx()), Map.entry("devils_gallery", new GalleryFx()));
+            Map.entry("flame_field", new FlameFx()), Map.entry("nen_absorption", new AbsorbFx()), Map.entry("medical_nen", new MedicalFx()), Map.entry("devils_gallery", new GalleryFx()),
+            Map.entry("skin_fortification", new MountainFx()), Map.entry("nen_roar", new RoarFx()), Map.entry("aura_ward", new BarrageFx()), Map.entry("chain_lightning", new ChainFx()), Map.entry("frost_nova", new FrostFx()),
+            Map.entry("muscle_reinforce", new MuscleFx()), Map.entry("cookie_heal", new CookieFx()), Map.entry("nen_regen_boost", new CuffsFx()), Map.entry("electric_dash", new DashFx()), Map.entry("speed_burst", new SpeedFx()),
+            Map.entry("blink_step", new BlinkFx()));
 
     /** Null si todavía no tiene el suyo. */
     public static HatsuFx of(String technique) { return ALL.get(technique); }

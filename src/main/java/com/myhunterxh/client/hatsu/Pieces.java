@@ -205,6 +205,18 @@ public final class Pieces {
         for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) s.part(print, i / 4.0, j / 4.0, (i + 1) / 4.0, (j + 1) / 4.0, mid, r, u, 1);
     }
 
+    // ── El cuerpo de quien lanza ─────────────────────────────────────────────
+
+    /** De los píxeles de un modelo del taller a los de una pieza del cuerpo, que tiene lo de abajo hacia arriba y la derecha al revés. */
+    public static double[] worn(double[] piece) { return mul(piece, scale(-1, -1, 1)); }
+
+    /** El antebrazo en primera persona, con la muñeca en {@code wrist} y los nudillos hacia {@code way}. Devuelve sus píxeles, como los de {@link Cast#body}, para ponerle cosas encima. */
+    public static double[] forearm(Stage s, Cast c, double[] wrist, double[] way) {
+        double[] m = mul(mul(facing(wrist, way, 0), scale(PX * 0.62)), mul(new double[] {-1, 0, 0, 0, 0, 0, -1, 0, 0, -1, 0, 0}, move(c.side, -10, 0)));
+        s.arm(m);
+        return m;
+    }
+
     // ── Suelo ────────────────────────────────────────────────────────────────
 
     /** Las grietas del suelo. {@code blocks}: lo que mide el dibujo de lado; {@code reach} y {@code glow}, como en el pintor. */
@@ -221,6 +233,14 @@ public final class Pieces {
         if (left <= 0 || radius < 0.2) return;
         int side = 2 * (int) Math.ceil(radius * 16) + 6;
         s.decal(new Print(List.of("zone", c.rgb, c.seed, c.beat, radius, left), side, side, p -> FxPainter.zone(p, side, c.rgb, c.seed, c.beat, (float) (radius * 16), left)), x, z, 1);
+    }
+
+    /** El suelo helado, hasta {@code radius} bloques. {@code far}: hasta dónde ha llegado, y {@code much}, lo que le queda, de 0 a 1. */
+    public static void ice(Stage s, Cast c, double x, double z, double radius, float far, float much) {
+        float reach = notch(far, 12), left = notch(much, 6);
+        if (reach <= 0 || left <= 0) return;
+        int side = 2 * (int) Math.ceil(radius * 16) + 8, seed = c.seed;
+        s.decal(new Print(List.of("ice", c.rgb, seed, side, reach, left), side, side, p -> FxPainter.ice(p, side, c.rgb, seed, reach, left)), x, z, 1);
     }
 
     /** Una nube de polvo, que no brilla. {@code age}, en saltos. */
@@ -249,15 +269,29 @@ public final class Pieces {
     /** El suelo salta por los aires: el borde se levanta y vuelve a caer, vuela la tierra y el polvo corre hacia fuera. {@code ago}: segundos desde que se abre; {@code full}: la carga. */
     public static void crater(Stage s, Cast c, double ago, double full) {
         int radius = c.crater, many = radius * 4, seed = c.seed;
-        double x0 = c.spot[0], y0 = c.spot[1], z0 = c.spot[2], low = Math.min(-1, s.floor(x0, z0) - y0); // hay cráteres de varios bloques de hondo
-        boolean inside = Math.hypot(x0 - c.feet[0], z0 - c.feet[2]) < 1; // se abre debajo de quien lo lanza
+        double x0 = c.spot[0], y0 = c.spot[1], z0 = c.spot[2];
         for (int k = 0; k < many; k++) {
             double a = (k + 0.6 * AuraPainter.rnd(seed + k, 60)) / many * 6.2832, d = radius + 0.1, wait = 0.05 + 0.08 * AuraPainter.rnd(seed + k, 61), rise = smooth((ago - wait) / 0.09) * (1 - smooth((ago - 0.95 - wait) / 0.3)), big = 0.75 + 0.5 * AuraPainter.rnd(seed + k, 62);
             if (Math.hypot(x0 + Math.cos(a) * d - c.feet[0], z0 + Math.sin(a) * d - c.feet[2]) < 1.3) continue; // ni encima de él ni en su cara
             if (rise > 0) s.bit(new double[] {x0 + Math.cos(a) * d, y0 - 0.65 + 0.85 * rise, z0 + Math.sin(a) * d}, new double[] {Math.sin(a) * 0.6, k, -Math.cos(a) * 0.6}, big, k % 3 == 0 ? Stage.Bit.TOP : Stage.Bit.UNDER);
         }
-        for (int k = 0; k < 16 + radius * 5; k++) {
-            int key = seed * 7 + k * 17;
+        clods(s, c, ago, full, 16 + radius * 5);
+        dust(s, c, new double[] {x0, y0 - 1, z0}, radius, 18 + 5 * radius, 0xA8977F, ago, full);
+    }
+
+    /** Un agujero de poca cosa, para los más sencillos: saltan cuatro terrones y algo de polvo, sin levantar el borde. */
+    public static void scuff(Stage s, Cast c, double ago) {
+        clods(s, c, ago, 0, 5 + 3 * c.crater);
+        dust(s, c, new double[] {c.spot[0], c.spot[1] - 1, c.spot[2]}, c.crater, 12, 0xA8977F, ago, 0);
+    }
+
+    /** La tierra que vuela al abrirse el suelo. */
+    private static void clods(Stage s, Cast c, double ago, double full, int many) {
+        int radius = c.crater;
+        double x0 = c.spot[0], y0 = c.spot[1], z0 = c.spot[2], low = Math.min(-1, s.floor(x0, z0) - y0); // hay cráteres de varios bloques de hondo
+        boolean inside = Math.hypot(x0 - c.feet[0], z0 - c.feet[2]) < 1; // se abre debajo de quien lo lanza
+        for (int k = 0; k < many; k++) {
+            int key = c.seed * 7 + k * 17;
             double a = AuraPainter.rnd(key, 1) * 6.2832, d = radius * 0.75 * Math.sqrt(AuraPainter.rnd(key, 2)), big = 0.10 + 0.26 * AuraPainter.rnd(key, 3) * AuraPainter.rnd(key, 4) + 0.05 * full;
             float v = (float) ((3.5 + 7.5 * AuraPainter.rnd(key, 5)) * (0.75 + 0.25 * full));
             double out = 1.0 + 3.0 * AuraPainter.rnd(key, 6), x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d;
@@ -266,7 +300,6 @@ public final class Pieces {
             double gone = 1 - smooth((ago - 0.9 - 0.4 * AuraPainter.rnd(key, 7)) / 0.2);
             if (gone > 0) s.bit(new double[] {x + Math.cos(a) * out * f[1], y0 + f[0], z + Math.sin(a) * out * f[1]}, new double[] {k + f[1] * 9, k * 2 + f[1] * 7, 0}, big * gone, k % 4 == 0 ? Stage.Bit.TOP : k % 4 == 1 ? Stage.Bit.STONE : Stage.Bit.UNDER);
         }
-        dust(s, c, new double[] {x0, y0 - 1, z0}, radius, 18 + 5 * radius, 0xA8977F, ago, full);
     }
 
     /** El polvo que corre por el suelo hacia fuera, hasta {@code radius}. */

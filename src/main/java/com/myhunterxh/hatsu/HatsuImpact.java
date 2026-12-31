@@ -33,6 +33,18 @@ public final class HatsuImpact {
     /** ¿Se rompe el suelo ahí? */
     public static boolean opens(ServerLevel level, BlockPos center) { return blockDamageEnabled() && !com.myhunterxh.dimension.ArenaProtection.isProtected(level, center); }
 
+    /** ¿Hay suelo que se rompa en ese agujero? Un puñetazo al aire no abre nada, aunque llegue hasta ahí. */
+    public static boolean digs(ServerLevel level, BlockPos center, int radius, int depth) {
+        double max = NenConfig.COMMON.impactMaxBlockHardness.get();
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, -depth, -radius), center.offset(radius, depth > 1 ? 1 : 0, radius))) {
+            if (depth > 1 ? Math.pow(pos.getX() - center.getX(), 2) + Math.pow(pos.getZ() - center.getZ(), 2) > radius * radius : center.distSqr(pos) > (radius + 0.5) * (radius + 0.5)) continue;
+            BlockState st = level.getBlockState(pos);
+            float hardness = st.getDestroySpeed(level, pos);
+            if (hardness >= 0 && hardness <= max && !st.getCollisionShape(level, pos).isEmpty()) return true;
+        }
+        return false;
+    }
+
     /** Punto de impacto: primer bloque solido en la linea de mira (o el punto final). */
     public static Vec3 lookImpact(ServerPlayer p, double range) {
         Vec3 eye = p.getEyePosition();

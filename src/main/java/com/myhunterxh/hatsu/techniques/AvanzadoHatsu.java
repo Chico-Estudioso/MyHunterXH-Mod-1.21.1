@@ -109,9 +109,12 @@ public final class AvanzadoHatsu {
                 p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, dur, 1)); // Resistencia II
                 p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, dur, 1));       // Fuerza II
                 p.addEffect(new MobEffectInstance(MobEffects.JUMP, dur, 2));               // salto elevado
-                // Aura del Potenciador reforzando los músculos.
-                cast(p, aura(0xFFD700), 6 + (int) (pct * 6));
-                burst(p, p.position(), 0xFFD700, 25);
+                HatsuLook.blow(p, id()).charge(pct).lasts(dur).send();
+                HatsuLook.before(() -> {
+                    // Aura del Potenciador reforzando los músculos.
+                    cast(p, aura(0xFFD700), 6 + (int) (pct * 6));
+                    burst(p, p.position(), 0xFFD700, 25);
+                });
                 return true;
             }
         });
@@ -121,9 +124,12 @@ public final class AvanzadoHatsu {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 if (cap.isKoArmed()) return fail(p, "ko_ready");
                 KoHandler.arm(p, cap, baseNenCost() * NenConfig.COMMON.koRefund.get().floatValue());
-                cast(p, aura(0xFFD700), 8);
-                NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 1.2, aura(0xFFD700), 20);
-                burst(p, p.position(), 0xFFD700, 24);
+                HatsuLook.blow(p, id()).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(0xFFD700), 8);
+                    NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 1.2, aura(0xFFD700), 20);
+                    burst(p, p.position(), 0xFFD700, 24);
+                });
                 p.displayClientMessage(Component.translatable("hatsu.myhunterxh.nen_regen_boost.ready"), true);
                 return true;
             }

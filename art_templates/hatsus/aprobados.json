@@ -34,5 +34,16 @@
   "medical_nen": "fb259392366768cd71a77e239fa3c7ac",
   "aura_radiation": "b6f837764c7ac0dad9adcf89f014b86d",
   "flame_field": "fe90133174817f57360bbe70bc104943",
-  "devils_gallery": "4832b4cef7c180f128faa61040326505"
+  "devils_gallery": "4832b4cef7c180f128faa61040326505",
+  "aura_ward": "1a6117cd7bd64086b2dde0aada9fa0fc",
+  "skin_fortification": "d3b297b645e57db26853f64f81b9986a",
+  "chain_lightning": "6e0fd43068ebfb220e2f94ccb35ff0ed",
+  "electric_dash": "8cae695097d260a87c2a16309ea32dab",
+  "blink_step": "ac55dc4114725375735da944bb96d58c",
+  "frost_nova": "42e7de068e4c7760eeb136c7c198d6c5",
+  "nen_roar": "320ed34175aaf6dc57a60c79a5732a82",
+  "speed_burst": "f78927011f1cd46a473c4df5d8bcebc9",
+  "muscle_reinforce": "0a8c8804ba3a388220f25f64b501aec0",
+  "cookie_heal": "20976398b3422311c52c62e9699df821",
+  "nen_regen_boost": "5d3d7cdb0489775a8c8f23d47c8e31d5"
 }

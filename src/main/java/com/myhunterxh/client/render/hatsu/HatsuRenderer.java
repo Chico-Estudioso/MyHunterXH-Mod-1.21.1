@@ -202,6 +202,8 @@ public final class HatsuRenderer {
     public static boolean isShowing(Entity who) { return isOn() && of(who.getId()) != null; }
 
     public static int count() { return SHOWS.size(); }
+    /** Para las fotos: que no quede ninguno de antes, que alguno dura veinte segundos. */
+    public static void forget() { SHOWS.clear(); }
 
     /** Empieza a cargarlo. */
     public static void charge(Player p, String technique, int color, float full) {
@@ -265,6 +267,8 @@ public final class HatsuRenderer {
                 s.charge = h.charge();
                 s.reach = h.reach();
                 s.lasts = h.lasts() / 20.0;
+                // Otra vez lo mismo antes de que se le pase: lo nuevo quita lo de antes.
+                if (fx.follows() && s.lasts > 0) for (Show old : SHOWS) if (old != s && old.who == s.who && old.fx == fx && old.isFree() && !old.isOver()) old.over = now;
                 strike(mc, s, h);
                 if (h.targetId() != HatsuHitPacket.NOBODY && fx.turns()) {
                     Vec3 way = h.at().subtract(p.position());
@@ -444,9 +448,21 @@ public final class HatsuRenderer {
             // Se ha perdido por el camino sin dar en nada. Al aviso de que ha dado se le deja un momento.
             else if (lost && ++s.missing > LATE) s.landed = now;
         }
-        if (gone && s.lasts > 0 && s.struck == null && !s.isOver()) s.over = now;
-        if (!s.isWaiting()) return;
+        if (gone && s.lasts > 0 && (s.struck == null || s.fx.owns()) && !s.isOver()) s.over = now;
+        if (!s.isWaiting() || s.fx.owns()) return;
         Entity prey = s.prey < 0 ? null : mc.level.getEntity(s.prey);
+        // Si se le ha quedado a varios y el primero cae, los demás lo siguen llevando.
+        if (s.prey >= 0 && !s.others.isEmpty()) {
+            if (prey != null && !gone) return;
+            for (int k = 0; k < s.others.size() && prey == null; k++) if (mc.level.getEntity(s.others.get(k)) instanceof Entity e) {
+                prey = e;
+                s.prey = e.getId();
+                s.struck = s.target = e.position();
+                s.tall = e.getBbHeight() * 0.54;
+                s.wide = e.getBbWidth() / 2;
+                s.others = List.copyOf(s.others.subList(k + 1, s.others.size()));
+            }
+        }
         if (gone && s.prey != HatsuHitPacket.WALL || s.prey >= 0 && (prey == null || !prey.isAlive())) s.over = now;
         // Se ha ido muy arriba o muy abajo: el suelo que cuenta es el suyo.
         else if (prey != null && Math.abs(prey.getY() - s.origin.y) > 2 && s.fx.turns()) s.origin = new Vec3(s.origin.x, prey.getY(), s.origin.z);

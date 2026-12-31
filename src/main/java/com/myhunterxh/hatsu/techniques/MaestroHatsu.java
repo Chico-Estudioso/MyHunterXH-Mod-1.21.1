@@ -1,5 +1,6 @@
 package com.myhunterxh.hatsu.techniques;
 
+import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModCapabilities;
 import com.myhunterxh.common.registry.ModEffects;
 import com.myhunterxh.entity.NenMentor;
@@ -18,6 +19,7 @@ import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.mau.MauEffects;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -29,6 +31,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -37,6 +40,8 @@ public final class MaestroHatsu {
 
     /** Lo que tarda en saltar el suelo del Big Bang Impact desde el puñetazo, en ticks: lo mismo que en su dibujo. */
     private static final int BIG_BANG = 8;
+    /** Lo mismo, en Quiebra Montañas: el instante de silencio antes de que reviente la raja. */
+    private static final int MOUNTAIN = 4;
 
     private MaestroHatsu() {}
 
@@ -85,25 +90,31 @@ public final class MaestroHatsu {
                 Vec3 eye = p.getEyePosition();
                 Vec3 end = HatsuImpact.lookImpact(p, range);
                 float dmg = scaledCharged(18.0F, pct);
+                List<LivingEntity> hit = new ArrayList<>();
                 for (LivingEntity t : Aim.near(p, range + 2.0)) {
                     // Solo los que caen sobre la línea del puñetazo.
                     Optional<Vec3> clip = t.getBoundingBox().inflate(0.4).clip(eye, end);
                     if (clip.isEmpty()) continue;
                     t.hurt(p.damageSources().playerAttack(p), dmg);
-                    pushAway(p, t, 1.6);
+                    hit.add(t);
                 }
-                com.myhunterxh.hatsu.HatsuImpact.crater(level, net.minecraft.core.BlockPos.containing(end), 4);
-                // Rayo/haz de aura dorada del puño al punto de impacto.
                 Vec3 seg = end.subtract(eye);
-                int n = Math.max(4, (int) seg.length());
-                DustParticleOptions beam = Dust.of(0xFFD700, 1.4F);
-                for (int i = 1; i <= n; i++) {
-                    Vec3 q = eye.add(seg.scale((double) i / n));
-                    level.sendParticles(beam, q.x, q.y, q.z, 1, 0.05, 0.05, 0.05, 0.0);
-                }
-                cast(p, aura(0xFFD700), 8);
-                com.myhunterxh.hatsu.HatsuImpact.shockwave(level, end);
-                burst(p, end, 0xFFD700, 30);
+                // Primero, el silencio; luego revienta la raja y salen despedidos, y el suelo se abre cuando la raja llega al final (MountainFx.BOOM y FAST).
+                HatsuLook.later(MOUNTAIN, () -> { for (LivingEntity t : hit) if (t.isAlive() && t.level() == p.level()) pushAway(p, t, 1.6); });
+                HatsuLook.blow(p, id()).all(hit).charge(pct).reach(range)
+                        .crater(BlockPos.containing(end), Math.max(4, NenConfig.COMMON.impactCraterRadius.get()), 1, MOUNTAIN + (int) Math.round(seg.horizontalDistance() * 20 / 62)).send();
+                HatsuLook.before(() -> {
+                    // Rayo/haz de aura dorada del puño al punto de impacto.
+                    int n = Math.max(4, (int) seg.length());
+                    DustParticleOptions beam = Dust.of(0xFFD700, 1.4F);
+                    for (int i = 1; i <= n; i++) {
+                        Vec3 q = eye.add(seg.scale((double) i / n));
+                        level.sendParticles(beam, q.x, q.y, q.z, 1, 0.05, 0.05, 0.05, 0.0);
+                    }
+                    cast(p, aura(0xFFD700), 8);
+                    com.myhunterxh.hatsu.HatsuImpact.wave(level, end);
+                    burst(p, end, 0xFFD700, 30);
+                });
                 return true;
             }
         });

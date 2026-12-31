@@ -68,8 +68,9 @@ public final class ExtraHatsu {
         HatsuRegistry.register(new HatsuTechnique("blink_step", NenType.TRANSMUTER, MentorRank.PRINCIPIANTE, 12F, 80, 45F) {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 // Parpadeo eléctrico: chispas en la palma al desaparecer.
-                cast(p, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, 6);
-                return NenDash.blink(p, 8.0, type().getColor()) || fail(p, "no_way");
+                HatsuLook.before(() -> cast(p, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, 6));
+                // Se avisa antes de irse: el dibujo se queda donde estaba.
+                return NenDash.blink(p, 8.0, type().getColor(), () -> HatsuLook.blow(p, id()).reach(8.0).send()) || fail(p, "no_way");
             }
         });
 
@@ -97,16 +98,19 @@ public final class ExtraHatsu {
         // Nova de Escarcha (TRANSMUTER) — AoE alrededor: daño + congela y ralentiza a los cercanos.
         HatsuRegistry.register(new HatsuTechnique("frost_nova", NenType.TRANSMUTER, MentorRank.AVANZADO, 28F, 150, 80F) {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
-                com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, 6);
-                for (LivingEntity t : Aim.near(p, 6.0)) {
+                List<LivingEntity> hit = Aim.near(p, 6.0);
+                HatsuLook.blow(p, id()).all(hit).reach(6.0).lasts(120).crater(p.blockPosition(), 2, 1, 1).send();
+                for (LivingEntity t : hit) {
                     t.hurt(p.damageSources().playerAttack(p), scaled(8.0F));
                     t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 4));
                     t.setTicksFrozen(t.getTicksFrozen() + 160);
                 }
-                p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE,
-                        p.getX(), p.getY() + 1.0, p.getZ(), 60, 2.0, 0.6, 2.0, 0.05);
-                burst(p, p.position(), type().getColor(), 40);
-                com.myhunterxh.hatsu.HatsuImpact.crater(p.serverLevel(), p.blockPosition(), 2);
+                HatsuLook.before(() -> {
+                    com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, 6);
+                    p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE,
+                            p.getX(), p.getY() + 1.0, p.getZ(), 60, 2.0, 0.6, 2.0, 0.05);
+                    burst(p, p.position(), type().getColor(), 40);
+                });
                 return true;
             }
         });
@@ -123,7 +127,10 @@ public final class ExtraHatsu {
                 ServerLevel level = p.serverLevel();
                 LivingEntity t = Aim.target(p, 6.0);
                 if (t == null) return fail(p, "target");
-                cast(p, aura(type().getColor()), 8);
+                // El suelo se abre con el último puñetazo (BarrageFx.BREAK), donde estaba al empezar.
+                HatsuLook.blow(p, id()).on(t).charge(pct).reach(6.0)
+                        .crater(t.blockPosition(), Math.max(3, NenConfig.COMMON.impactCraterRadius.get()), 1, 15).send();
+                HatsuLook.before(() -> cast(p, aura(type().getColor()), 8));
                 // Lo lanza hacia arriba.
                 t.push(0.0, 1.1, 0.0);
                 t.hurtMarked = true;
@@ -132,10 +139,9 @@ public final class ExtraHatsu {
                 for (int i = 0; i < punches; i++) {
                     t.invulnerableTime = 0; // permite golpes consecutivos (gatling)
                     t.hurt(p.damageSources().playerAttack(p), perPunch);
-                    burst(p, t.position(), type().getColor(), 12);
+                    HatsuLook.before(() -> burst(p, t.position(), type().getColor(), 12));
                 }
-                com.myhunterxh.hatsu.HatsuImpact.crater(level, t.blockPosition(), 3);
-                com.myhunterxh.hatsu.HatsuImpact.shockwave(level, t.position());
+                HatsuLook.before(() -> com.myhunterxh.hatsu.HatsuImpact.wave(level, t.position()));
                 return true;
             }
         });
@@ -185,10 +191,11 @@ public final class ExtraHatsu {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 LivingEntity t = Aim.target(p, 18.0);
                 if (t == null) return fail(p, "target");
-                com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, 6);
+                HatsuLook.before(() -> com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, 6));
                 boolean alone = Aim.near(p.serverLevel(), t.position(), 5.0, p).size() < 2;
-                com.myhunterxh.hatsu.NenChain.lightning(p.serverLevel(), p, t, type().getColor(), scaled(7.0F), 5, 5.0);
-                com.myhunterxh.entity.NenProjectile.visualBolt(p, type(), type().getColor(), t); // rayo 3D al objetivo
+                // En el orden en que salta: el dibujo va de uno a otro igual.
+                HatsuLook.blow(p, id()).out(com.myhunterxh.hatsu.NenChain.lightning(p.serverLevel(), p, t, type().getColor(), scaled(7.0F), 5, 5.0)).reach(18.0).send();
+                com.myhunterxh.entity.NenProjectile.visualBolt(p, type(), type().getColor(), t).drawnAmong(id()); // no se ve: es quien frena
                 // Si no hay más objetivos que encadenar, el rayo golpea al último una segunda vez.
                 if (alone && t.isAlive()) {
                     t.invulnerableTime = 0;
@@ -255,24 +262,29 @@ public final class ExtraHatsu {
         HatsuRegistry.register(new HatsuTechnique("electric_dash", NenType.TRANSMUTER, MentorRank.PRINCIPIANTE, 18F, 120, 45F) {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 Vec3 look = p.getLookAngle();
-                // Chispas eléctricas en la palma al arrancar el dash.
-                cast(p, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, 8);
                 // Impulso violento hacia adelante
                 p.push(look.x * 3.5, 0.6, look.z * 3.5);
                 p.hurtMarked = true;
                 p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 120, 3));
                 p.addEffect(new MobEffectInstance(MobEffects.JUMP, 120, 2));
                 p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 80, 1));
-                burst(p, p.position(), 0x1E90FF, 60);
                 // Daño de rayo a entidades en la trayectoria
                 Vec3 dest = p.position().add(look.scale(5.0));
+                List<LivingEntity> hit = new ArrayList<>();
                 for (LivingEntity t : Aim.near(p, 7.0)) {
                     if (!t.getBoundingBox().intersects(new AABB(p.position(), dest).inflate(1.5))) continue;
                     t.hurt(p.damageSources().playerAttack(p), scaled(6.0F));
                     t.push(look.x * 1.5, 0.5, look.z * 1.5);
-                    burst(p, t.position(), 0x66BBFF, 20);
+                    hit.add(t);
                 }
-                com.myhunterxh.hatsu.HatsuImpact.shockwave(p.serverLevel(), dest);
+                // El suelo salta cuando llega (DashFx.SLAM).
+                HatsuLook.blow(p, id()).all(hit).reach(5.0).lasts(120).crater(BlockPos.containing(dest), NenConfig.COMMON.impactCraterRadius.get(), 1, 4).send();
+                HatsuLook.before(() -> {
+                    cast(p, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, 8);
+                    burst(p, p.position(), 0x1E90FF, 60);
+                    for (LivingEntity t : hit) burst(p, t.position(), 0x66BBFF, 20);
+                    com.myhunterxh.hatsu.HatsuImpact.wave(p.serverLevel(), dest);
+                });
                 return true;
             }
         });
@@ -359,13 +371,17 @@ public final class ExtraHatsu {
             }
             @Override public boolean executeCharged(ServerPlayer p, INenCapability cap, float pct) {
                 p.heal(6.0F * (1.0F + pct * 1.5F));
-                p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200 + (int) (pct * 200), pct > 0.6F ? 2 : 1));
+                int heals = 200 + (int) (pct * 200);
+                p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, heals, pct > 0.6F ? 2 : 1));
                 p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 300 + (int) (pct * 300), pct > 0.6F ? 2 : 1));
-                // Cookie-chan: aura curativa rosa + corazones sobre el jugador.
-                cast(p, aura(0xFF69B4), 6);
-                p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.HEART,
-                        p.getX(), p.getY() + p.getBbHeight() * 0.7, p.getZ(), 5, 0.4, 0.5, 0.4, 0.0);
-                burst(p, p.position(), 0xFF69B4, 30);
+                // Las tres migas le acompañan mientras se está curando.
+                HatsuLook.blow(p, id()).charge(pct).lasts(heals).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(0xFF69B4), 6);
+                    p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.HEART,
+                            p.getX(), p.getY() + p.getBbHeight() * 0.7, p.getZ(), 5, 0.4, 0.5, 0.4, 0.0);
+                    burst(p, p.position(), 0xFF69B4, 30);
+                });
                 return true;
             }
         });
@@ -556,17 +572,21 @@ public final class ExtraHatsu {
         // Uvogin (ENHANCER) — Rugido de Nen: empuje masivo + daño + lentitud en area amplia.
         HatsuRegistry.register(new HatsuTechnique("nen_roar", NenType.ENHANCER, MentorRank.MAESTRO, 45F, 240, 120F) {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
-                // Rugido: aura dorada estallando en anillo de choque desde el Potenciador.
-                cast(p, aura(0xFFD700), 10);
-                com.myhunterxh.hatsu.NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 3.0, aura(0xFFD700), 28);
-                for (LivingEntity t : Aim.near(p, 8.0)) {
+                // Rugido: el suelo se abre cuando abre la boca (RoarFx.OPEN). El aro de la garganta dura lo que el corte de Nen.
+                List<LivingEntity> hit = Aim.near(p, 8.0);
+                HatsuLook.blow(p, id()).all(hit).reach(8.0).lasts(40).crater(p.blockPosition(), NenConfig.COMMON.impactCraterRadius.get(), 1, 2).send();
+                for (LivingEntity t : hit) {
                     t.hurt(p.damageSources().playerAttack(p), scaled(14.0F));
                     pushAway(p, t, 2.2);
                     t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 2));
                     NenControl.silence(t, 40); // se le corta lo que estuviera haciendo
                 }
-                burst(p, p.position(), 0xFFD700, 80);
-                com.myhunterxh.hatsu.HatsuImpact.shockwave(p.serverLevel(), p.position());
+                HatsuLook.before(() -> {
+                    cast(p, aura(0xFFD700), 10);
+                    com.myhunterxh.hatsu.NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 3.0, aura(0xFFD700), 28);
+                    burst(p, p.position(), 0xFFD700, 80);
+                    com.myhunterxh.hatsu.HatsuImpact.wave(p.serverLevel(), p.position());
+                });
                 return true;
             }
         });

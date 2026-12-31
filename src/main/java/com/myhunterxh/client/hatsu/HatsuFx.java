@@ -52,6 +52,9 @@ public abstract class HatsuFx {
     /** Si va con quien lo lanza aunque ya lo haya soltado: lo que se queda a su lado. */
     public boolean follows() { return false; }
 
+    /** Si lo que dura es de quien lo lanza, aunque de paso le dé a alguien: que ese muera no lo acaba. */
+    public boolean owns() { return false; }
+
     /** Si se sigue viendo aunque quien lo lanza se haya vuelto invisible. */
     public boolean stays() { return false; }
 

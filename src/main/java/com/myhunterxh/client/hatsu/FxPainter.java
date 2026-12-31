@@ -126,6 +126,31 @@ public final class FxPainter {
         }
     }
 
+    /** Una placa de hielo vista desde arriba: caras lisas de varios azules, juntas blancas y un borde de picos. {@code reach}: hasta dónde ha llegado, de 0 a 1; {@code left}: lo que le queda, que se va a trozos. */
+    public static void ice(int[] out, int side, int rgb, int seed, float reach, float left) {
+        Arrays.fill(out, 0);
+        float half = side / 2.0F, edge = (half - 4) * reach;
+        int deep = AuraPainter.mix(AuraPainter.tone(rgb, true), 0xFFFFFF, 0.42F), pale = AuraPainter.mix(deep, 0xFFFFFF, 0.62F);
+        final int cell = 13;
+        for (int y = 0; y < side; y++) for (int x = 0; x < side; x++) {
+            float dx = x + 0.5F - half, dy = y + 0.5F - half, r = (float) Math.hypot(dx, dy);
+            if (r > edge) continue;
+            float best = 1e9F, next = 1e9F;
+            int key = 0;
+            for (int j = y / cell - 1; j <= y / cell + 1; j++) for (int i = x / cell - 1; i <= x / cell + 1; i++) {
+                int k = seed + i * 73 + j * 1259;
+                float px = (i + AuraPainter.rnd(k, 1)) * cell - x, py = (j + AuraPainter.rnd(k, 2)) * cell - y, d = (float) Math.sqrt(px * px + py * py);
+                if (d < best) { next = best; best = d; key = k; } else if (d < next) next = d;
+            }
+            // El borde va por caras enteras: así acaba en picos y no en un círculo.
+            float shade = AuraPainter.rnd(key, 3), out_ = edge * (0.86F + 0.14F * AuraPainter.rnd(key, 4));
+            if (r > out_ || AuraPainter.rnd(key, 5) > left * 1.02F) continue;
+            boolean seam = next - best < 1.3F, shine = (x + y + (int) (shade * 40)) % 23 < 2 && shade > 0.45F;
+            int color = seam ? 0xFFFFFF : AuraPainter.mix(deep, pale, shine ? 1 : ((int) (shade * 4)) / 4.0F);
+            out[y * side + x] = AuraPainter.argb(color, seam ? 0.95F : 0.84F);
+        }
+    }
+
     /**
      * El borde de una zona en el suelo: una línea viva y desigual que no se está quieta, con lenguas hacia dentro. Dieciséis píxeles por bloque.
      *

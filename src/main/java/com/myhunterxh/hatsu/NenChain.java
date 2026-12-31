@@ -10,7 +10,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -24,9 +26,11 @@ public final class NenChain {
 
     private NenChain() {}
 
-    public static int lightning(ServerLevel level, Player owner, LivingEntity first, int color,
+    /** Devuelve a quién le ha dado, en orden. */
+    public static List<LivingEntity> lightning(ServerLevel level, Player owner, LivingEntity first, int color,
                                 float damage, int maxJumps, double jumpRange) {
-        if (first == null) return 0;
+        List<LivingEntity> struck = new ArrayList<>();
+        if (first == null) return struck;
         DamageSource src = owner != null
                 ? owner.damageSources().playerAttack(owner) : level.damageSources().magic();
         Set<UUID> hit = new HashSet<>();
@@ -35,10 +39,12 @@ public final class NenChain {
         int jumps = 0;
         while (current != null && jumps < maxJumps) {
             hit.add(current.getUUID());
+            struck.add(current);
             current.hurt(src, damage * (float) Math.pow(0.85, jumps));
             if (owner instanceof ServerPlayer p) Elements.touch(p, current, Element.RAYO);
             Vec3 mid = current.position().add(0, current.getBbHeight() * 0.5, 0);
-            arc(level, prev, mid, color);
+            Vec3 from = prev;
+            HatsuLook.sparks(() -> arc(level, from, mid, color));
             prev = mid;
 
             LivingEntity next = null;
@@ -52,7 +58,7 @@ public final class NenChain {
             current = next;
             jumps++;
         }
-        return jumps;
+        return struck;
     }
 
     private static void arc(ServerLevel level, Vec3 a, Vec3 b, int color) {

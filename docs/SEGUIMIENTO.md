@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Recién hecho** | [Los catorce Hatsus del tercer lote](blockbench/RECETA-HATSUS.md), lo que se lanza (#339, en borrador). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **el aspecto de los Hatsus por lotes** (toca el 4: el cuerpo, el hielo y el rayo), y después las otras bestias. En el resto del mod, [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
+| **Recién hecho** | [Los once Hatsus del cuarto lote](blockbench/RECETA-HATSUS.md), el cuerpo, el hielo y el rayo (#340, en borrador). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **el aspecto de los Hatsus por lotes** (toca el 5: agujas, hilos y lo que engaña), y después las otras bestias. En el resto del mod, [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
 | **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289, T300–T303 y T311–T347 · **ver las fotos del lote 3 y decir si entra** (#339) |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289, T300–T303 y T311–T356 · **decir si entra el lote 4** (#340) |
 
 ## Cómo se lee
 
@@ -496,8 +496,8 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | HV0 | Receta, ocho plantillas, piezas comunes, scripts y los 68 ordenados por parecido | 🔀 #335 |
 | HV1 | Lote 1: las tres del Jajanken y sus vecinas, cadenas, chicle, rayo y dragón (11) | 🔀 Aprobado por el autor y en `main`: la Roca en #335 y las otras diez en #336 |
 | HV2 | Lote 2: lo que se conjura (11) | 🔀 Aprobado por el autor y en `main` (#338) |
-| HV3 | Lote 3: lo que se lanza (14) | 🔀 #339, en borrador. En el juego; falta el visto bueno del autor para juntarlo |
-| HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | ⬜ |
+| HV3 | Lote 3: lo que se lanza (14) | 🔀 Aprobado por el autor y en `main` (#339) |
+| HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | 🔀 #340, en borrador. En el juego; falta el visto bueno del autor para juntarlo |
 | HV5 | Lote 5: agujas, hilos y lo que engaña (15) | ⬜ |
 | HV6 | Lote 6: los seis de nacimiento | ⬜ |
 
@@ -867,12 +867,44 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T345 | La Galería del Diablo | #339 | 🔀 | Que te disparen. ¿Se entiende que lo ha parado la carta? |
 | T346 | Los catorce por tus ojos, y lo que suenan | #339 | 🔀 | **¿Alguno tapa la mira?** ¿Alguno cansa al repetirlo? |
 | T347 | Lanzados por otra persona | #339 | 🔀 | ¿Se ven ir por el mismo sitio que los ve quien los lanza? |
+| T348 | Quiebra Montañas | #340 | 🔀 | **Lo más importante.** En llano, cuesta arriba, contra una pared y mirando al cielo. ¿Se entiende el silencio antes de que reviente? |
+| T349 | El Rugido | #340 | 🔀 | ¿Cabe la cabeza bajo techo? Por tus ojos, ¿tapan demasiado los colmillos y el polvo? |
+| T350 | La Tormenta de Golpeos | #340 | 🔀 | Contra alguien que se mueve: ¿le siguen los puños por el aire? El daño llega antes que el último puño: ¿se nota raro? |
+| T351 | La Cadena de Rayo | #340 | 🔀 | Con cinco, con dos y con uno solo |
+| T352 | La Nova de Escarcha | #340 | 🔀 | ¿Se quita el cepo a la vez que el frío? ¿Y si uno muere? |
+| T353 | Lo que se queda puesto | #340 | 🔀 | Refuerzo, Galleta e Impulso: con armadura, con túnica, agachado, nadando y a caballo. ¿Cansa verlo veinte segundos? |
+| T354 | La Descarga y el Paso Relámpago | #340 | 🔀 | Contra una pared, en el aire y cayendo. ¿Se queda la figura donde estabas? |
+| T355 | El Entrenamiento de Ko | #340 | 🔀 | Al reventar los grilletes, ¿se ve bien el Ko que queda en el puño? |
+| T356 | Los once por tus ojos, lo que suenan y vistos por otra persona | #340 | 🔀 | **¿Alguno tapa la mira?** ¿Alguno cansa al repetirlo? |
 
 ---
 
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — El lote 4, en el juego (#340)
+
+- **Pedido por el autor:** juntar el lote 3 (#339) y seguir: le gustan los once.
+- **Hecho:** los once avisan desde el servidor y se dibujan en el juego, con sus siete modelos, sus sonidos y sus fotos en la CI, en un trabajo nuevo (`cuerpo`).
+- **Decidido:** el suelo se abre cuando se ve: entre 4 y 8 ticks en Quiebra Montañas, 15 en la Tormenta de Golpeos, 4 en la Descarga y 1 o 2 en la Nova y el Rugido. En Quiebra Montañas también se espera el empujón, 4 ticks. **El daño no espera.**
+- **Decidido:** las migas de la Galleta duran lo que la regeneración, no lo que la absorción, que es más larga.
+- **Decidido:** la Descarga Eléctrica y el Impulso rompen el suelo como antes, pero solo saltan unos terrones: son de Principiante.
+- **Cambiado:** Quiebra Montañas y la Tormenta de Golpeos se cargan con el puño.
+- **Arreglado:** con varios alcanzados, si moría el más cercano se les quitaba el dibujo a todos; y un golpe al aire dibujaba un agujero que no había.
+- **Mirado:** las fotos de la CI, con y sin mods. Se dibujan los once. Los picos y los terrones que se hundían en el suelo salían negros: arreglado, falta volver a mirarlo.
+- **Arreglado, y era un fallo de estos lotes:** la **Palma Relámpago** (desde el lote 1, en `main`) y la **Cadena de Rayo** (solo en este) habían dejado de frenar con Lentitud III a quien tocaba su rayo. Se había quitado el
+  rayo viejo creyendo que era solo dibujo. Vuelve a salir, sin verse, y `HatsuTests` lo mira. Comparadas las 62 técnicas con las de antes del lote 1: no se perdió nada más.
+- **Sin comprobar:** jugarlo, y verlo entre dos personas: T348–T356.
+
+### 2026-12-31 — El lote 4, dibujado
+
+- **Hecho:** los once, dibujados fuera del juego, con siete modelos nuevos (todavía sin guardar desde Blockbench). Enseñados al autor en tres láminas y tres vídeos. **No están en el juego.**
+- **Con la regla del rango:** los dos de Maestro son los más grandes: Quiebra Montañas levanta una cordillera partida en dos, y el Rugido, una cabeza de león más alta que quien ruge. Los tres de Principiante (Descarga Eléctrica, Paso Relámpago e Impulso de Velocidad) son los más sencillos y no llevan modelo.
+- **Decidido:** la Tormenta de Golpeos enseña tantos puños como golpes da, de tres a siete, según la carga. La Cadena de Rayo salta en el orden en que da a cada uno.
+- **Decidido:** la corona de la Nova dura dos segundos y medio, pero el cepo de los pies aguanta lo mismo que el frío. El Refuerzo y el Impulso se quedan puestos, más pequeños, mientras duran: así se sabe cuándo se acaban.
+- **Comprobado del lote 3 (#339):** las 159 fotos del juego, con mods y sin ellos, sin errores; y el daño, igual que en `main`: 257 pruebas en verde. En la Volea cambia a quién le toca cada bala de una vez a otra, como ya pasaba, y el total es el mismo.
+- **Pendiente:** el visto bueno del autor; guardar los modelos desde Blockbench; los avisos desde el servidor; los gestos (Quiebra Montañas y la Tormenta se han dibujado con el puño, y hoy usan el del cuerpo); y las fotos de la CI.
 
 ### 2026-12-31 — El lote 3, en el juego (#339)
 
