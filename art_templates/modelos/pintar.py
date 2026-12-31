@@ -105,6 +105,18 @@ def burning(cube, p):
     return hot, gone, along, mid, half
 
 
+def licks(cube, p):
+    """Una lengua de aura, de pie: tres puntas que se tuercen. Si este punto es de alguna, y lo dentro que está (0 en el borde, 1 en el medio)."""
+    w, h, _ = cube["size"]
+    up, side, turn, best = p[1] / h, (p[0] - w / 2) / (w / 2), noise(cube["name"], "vuelta") * 6, 0.0
+    for middle, tall, wide in ((-0.5, 0.74, 0.5), (0.04, 1.0, 0.62), (0.52, 0.6, 0.46)):
+        reach = wide * (1 - (up / tall) ** 1.4) if up < tall else 0.0
+        off = abs(side - middle * (0.7 + 0.5 * up) - 0.14 * up * math.sin(up * 7 + turn + middle * 3))
+        if off < reach:
+            best = max(best, 1 - off / reach)
+    return best
+
+
 def ragged(cube, face, p):
     """Tela rota o pelo: el bajo («down»), o lo de arriba («up»), acaba en picos. La tela, además, lleva algún agujero; con whole, no."""
     size, axis = cube["size"], {"east": 0, "west": 0, "up": 1, "down": 1, "north": 2, "south": 2}[face]
@@ -224,6 +236,9 @@ def tone(cube, face, p, s, t):
                 v -= 0.05  # las barbas, en espiga
         if along < 0.3:
             v -= 0.16 * (1 - along / 0.3)  # la sombra de las de encima
+    elif mat == "lick":  # lengua de aura: blanca por dentro y abajo, y de color en los bordes y en las puntas
+        up = p[1] / h
+        v = 0.98 - 0.42 * up - 0.30 * (1 - licks(cube, p)) + 0.10 * (noise(name, "hebra", int(p[0] * 1.5), int(p[1] / 5)) - 0.5) + opt.get("shade", 0.0)
     elif mat == "flame":  # pluma que arde: con sus barbas en la raíz y lenguas de luz hacia la punta
         hot, _, along, mid, half = burning(cube, p)
         v = LIGHT[face] * 0.5 + opt.get("shade", 0.0) + 0.52 + 0.10 * along
@@ -399,7 +414,12 @@ def tone(cube, face, p, s, t):
     elif mat == "bisque":  # porcelana: lisa y clara, con un brillo pequeño y alguna grieta fina
         cell, _, gap = facets(cube, flat(p, face), 7.0)
         v = 0.80 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + 0.08 * (p[1] / h - 0.5) + (0.10 if axis != 1 and h > 4 and p[1] > h - 2 and 0.6 < (p[0] if axis == 2 else p[2]) < 2 else 0.0)
-        if min(w, h) > 2 and gap < 0.28 and noise(name, "grieta", *cell) > 0.72:
+        if opt.get("whole"):  # piedra pulida, sin una sola grieta: los cantos cogen la luz y tiene aguas muy suaves
+            u = p[0] if axis != 0 else p[2]
+            v += 0.035 * (noise(name, face, "aguas", int((u + 0.35 * p[1]) / 3), int((p[1] - 0.2 * u) / 9)) - 0.5) - 0.05
+            if axis != 1:
+                v += 0.09 * (p[1] > h - 1) - 0.09 * (p[1] < 1 and h > 3) + 0.05 * (u < 0.6)
+        elif min(w, h) > 2 and gap < 0.28 and noise(name, "grieta", *cell) > 0.72:
             v -= 0.22
     elif mat == "light":  # aura prieta y lisa: sin marcar los cantos
         v = 0.66 + opt.get("shade", 0.0) + LIGHT[face] * 1.1 + 0.10 * (p[1] / h - 0.5) + (0.07 if noise(name, "veta", int(p[0]), int(p[1] + p[2] * 0.5)) > 0.8 else 0.0)
@@ -497,7 +517,9 @@ def features(model, art, glow):
 
 
 def main():
+    global SCALE
     model = json.load(open(sys.argv[1], encoding="utf8"))
+    SCALE = model.get("detail", SCALE)
     test = len(sys.argv) > 3 and sys.argv[3] == "prueba"
     W, H = (v * SCALE for v in model["tex"])
     kinds = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tipos.json"), encoding="utf8"))["modelos"]
@@ -531,6 +553,9 @@ def main():
                         art[y, x] = 0  # los bordes del humo, comidos
                         continue
                     if cube["opt"].get("torn") and ragged(cube, face, p):
+                        art[y, x] = 0
+                        continue
+                    if cube["mat"] == "lick" and not licks(cube, p):
                         art[y, x] = 0
                         continue
                     if cube["mat"] == "flame":

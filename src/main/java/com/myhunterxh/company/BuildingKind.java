@@ -23,7 +23,9 @@ public enum BuildingKind {
     ENFERMERIA(1, 11, 9, new int[] {3, 5, 7}, new int[] {6_000, 12_000, 25_000}, new int[] {48, 96, 160}, new int[] {32, 64, 128}, new int[] {4, 12, 24}, new int[] {1, 1, 2}),
     EMBARCADERO(1, 13, 13, new int[] {6, 7, 9}, new int[] {25_000, 50_000, 90_000}, new int[] {128, 192, 256}, new int[] {64, 128, 256}, new int[] {32, 64, 96}, new int[] {0, 0, 0}),
     /** Donde Mauro enseña y compra. No da puestos de trabajo. */
-    PABELLON(1, 11, 11, new int[] {1, 3, 5}, new int[] {2_500, 8_000, 18_000}, new int[] {32, 64, 128}, new int[] {16, 48, 96}, new int[] {0, 8, 16}, new int[] {0, 0, 0});
+    PABELLON(1, 11, 11, new int[] {1, 3, 5}, new int[] {2_500, 8_000, 18_000}, new int[] {32, 64, 128}, new int[] {16, 48, 96}, new int[] {0, 8, 16}, new int[] {0, 0, 0}),
+    /** Una Prensa como la de La Caldera, para no ir hasta allí. Pide su plano, y tampoco da puestos: la usa cada cual. */
+    PRENSA(1, 9, 9, new int[] {3, 5, 7}, new int[] {12_000, 20_000, 40_000}, new int[] {32, 64, 96}, new int[] {96, 160, 256}, new int[] {24, 48, 96}, new int[] {0, 0, 0});
 
     public static final int LEVELS = 3;
 
@@ -73,6 +75,7 @@ public enum BuildingKind {
             case ENFERMERIA -> Items.GOLDEN_APPLE;
             case EMBARCADERO -> Items.FEATHER;
             case PABELLON -> Items.LEATHER;
+            case PRENSA -> Items.COPPER_BLOCK;
         };
     }
 

@@ -33,6 +33,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
@@ -47,6 +48,14 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class NenClientGameEvents {
 
     private NenClientGameEvents() {}
+
+    /** El rumbo es de esta partida: al volver a entrar lo manda el servidor. */
+    @SubscribeEvent
+    public static void onLeave(final ClientPlayerNetworkEvent.LoggingOut event) {
+        ClientNenData.clearGpsTarget();
+        ClientNenData.setStory(null);
+        com.myhunterxh.client.hud.MissionOverlay.forget();
+    }
 
     /** Estado de teclas de hotbar el tick anterior, para detectar flancos (pulsar/soltar). */
     private static final boolean[] prevSlotDown = new boolean[8];

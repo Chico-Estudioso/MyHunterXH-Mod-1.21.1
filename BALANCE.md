@@ -150,8 +150,32 @@ máxima; se cura entre golpes, así que mide lo que castiga cada jefe, no cuánt
 - **Illumi está vuelto a medir** en 0.85, tras arreglar lo que le entraba escondido en Zetsu.
 - **Razor sale flojo** porque el jugador de prueba devuelve los balones muy bien. A una persona le costará más: es T55.
 
-## 7. Examen de Cazador (`NenConfig` / `HunterExam`) — equilibrado ~tier hierro
-- Netero: 120 vida / 6 daño. Oleadas: 14→26 vida, 2.5→5.5 daño (4 oleadas). Duelo final: sobrevivir 90s.
+## 7. Examen de Cazador (`exam` en `NenConfig`, `HunterExam`, `story/ExamKit`)
+
+| | Antes | Ahora (#346) |
+|---|---|---|
+| Rivales por oleada | 3, 4, 5 y 6 (18) | 2, 3, 4 y 5 (14) |
+| Golpe, de la primera a la última | 2,5 → 5,5 | 2,5 → 4,3 |
+| Descanso entre oleadas | 3 s | 10 s |
+| Vida de cada rival | 14 → 26 | Igual |
+| Netero | 120 de vida, 6 de golpe: aguantar 90 s o quitarle la mitad | Igual |
+
+**Por qué.** Ponía «equilibrado para hierro» y nadie lo había medido. `ExamCheck` juega el Examen entero, sin esquivar. Veces que aprueba:
+
+| Con qué va | Antes | Ahora |
+|---|---|---|
+| Cuero y espada de piedra | 0 de 6 | 0 de 6 |
+| Hierro y escudo | 0 de 6 | 0 de 6 |
+| Hierro, escudo y una manzana dorada | — | 2 de 6 |
+| Hierro, escudo y dos | — | 5 de 6 |
+| **Hierro, escudo y tres** | 0 de 3 | **6 de 6** |
+| Diamante, sin escudo | 1 de 6 | 6 de 6 |
+| Diamante y escudo | 5 de 6 | 6 de 6 |
+| Autómata con hierro, escudo, tres manzanas y ocho lingotes | — | 1 de 6 |
+
+**Qué se aconseja** (`exam.kit_*`): hierro entero, arma de hierro, escudo, ocho de comida y tres manzanas doradas. Un autómata, dieciséis lingotes en vez de comida. Con diamante, solo arma y comida.
+
+`ExamCheck` falla si alguien a quien se le dice «vas bien» suspende más de la mitad, o si aprueba más de la mitad de quien «todavía no». Si se toca algo de la arena, mirar sus líneas `EXAMEN`.
 
 ## 8. Bestia Nen (`NenConfig`)
 - Vida base 16 (+1.2/nivel) · daño base 4 (+0.15/nivel) · invocar 30 aura · mantenimiento 2/s.
@@ -999,6 +1023,20 @@ Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#los-tres-hatsus). Los nú
 Solo tiene una gracia: Mauro compra 20 piezas al día, y así caben mejores. Prensar cinco veces de A a S deja 1.500 Jenny más ese día, a cambio de diez piezas A.
 
 **Cuánto ahorra.** De tres D a una S hacen falta 81 piezas y 40 prensadas: ocho días sin gastar en otra cosa. Vale para aprovechar lo que sobra, no para dejar de cazar. La SS nunca sale de aquí.
+
+**La del clan** cuenta con las mismas cinco veces al día: no suma otras cinco. Lo que ahorra es carbón, 16 en el primer nivel, 12 en el segundo y 8 en el tercero.
+
+### Las otras dos Calderas
+
+| | |
+|---|---|
+| Quien ocupa la tomada | 20, en cinco zonas. Son de los que salen en una fortaleza a tu nivel |
+| Lo que quitan las máquinas | 1,25 % del aura máxima por segundo cada una: 5 % las cuatro. En Zetsu, nada |
+| Lo que devuelve romper una | 20 % del aura máxima |
+| Carbón para la apagada | 64: 16 por horno |
+| Abrir la llave de la Prensa antes de tiempo | Un 25 % de la vida máxima. No mata a quien esté sano |
+
+El cofre de la tomada es de los de fortaleza, y solo se llena una vez. El de la apagada lleva minerales, también una sola vez en todo el mundo.
 
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).

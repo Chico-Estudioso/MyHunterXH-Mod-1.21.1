@@ -8,7 +8,23 @@ que aprende solo todo el que sea de esa raza, **piezas con su pega para las seis
 
 ![Las razas en el juego](img/razas-juego.jpg)
 
-*Fotos del juego: el creador de personaje, los carnets y lo que se le nota a cada una.*
+*Fotos del juego anteriores al cambio de modelos y al selector de ojos.*
+
+## Relieves y altura de los ojos
+
+![Las seis razas de frente y de espaldas y dos combinaciones de injertos humanos](img/razas-blockbench.png)
+
+*Vistas de Blockbench con la misma skin de prueba. Las capturas dentro de Minecraft siguen pendientes.*
+
+La humana conserva su aspecto hasta que se pone un injerto. El primer conjunto de la lámina lleva ojo de rapaz, garras, cuero, corvejones y corazón alfa. El segundo combina hocico, tendones, escamas, almohadillas y glándula. Puedes mezclar las piezas por zona.
+
+El vampiro tiene orejas en punta, colmillos y cuello alto. El autómata conserva media cara humana y lleva placas articuladas y un núcleo iluminado. La gente del agua tiene cresta y aletas con radios. Al lobo se le ven las orejas, el hocico, las garras y la cola por tramos. El caníbal lleva la mandíbula en un lado y los brotes recogidos en la espalda.
+
+En el paso **Raza** del creador y en el carnet, pulsa **Ojos** hasta que las dos marcas doradas señalen la altura de los ojos de tu skin. Se cuenta desde arriba. Puedes elegir las filas 4, 5 y 6. La quinta es la de siempre. Los demás ven el ajuste y se conserva al morir y al renacer. Solo cambia el dibujo.
+
+El [proyecto editable](../art/blockbench/razas.bbmodel) incluye el maniquí y la textura. La [receta de las razas](blockbench/LEEME.md#razas-e-injertos) explica cómo regenerarlo.
+
+## Formas previstas
 
 ![Las seis razas y sus formas](img/razas-formas.png)
 
@@ -77,11 +93,31 @@ Debajo del cuerpo va **lo que solo tiene tu raza**:
 | Hombres lobo | La luna de esta noche y cuánto falta para la llena |
 | Caníbales | El hambre, y a cuántas criaturas distintas has probado |
 
+## Personalización
+
+![Boceto de la pestaña con los injertos activos y la túnica bloqueada](img/boceto-personalizacion.png)
+
+*Boceto de la Tarjeta del Cazador. En el juego se ve tu propio personaje.*
+
+Pulsa **Personalización** y elige una fila. Los demás verán la misma elección. Se conservan el equipo, su protección y lo que hacen las piezas.
+
+| Modo | Qué se ve | Cuándo se puede usar |
+|---|---|---|
+| Injertos | Las piezas puestas de tu raza, incluidas las de los brazos en primera persona | Con una pieza o más en el cuerpo. Las guardadas en la reserva del autómata no cuentan. |
+| Túnica | El diseño guardado y sus pegatinas | Al guardar la túnica para siempre en el taller. La tela y el borrador permiten prepararla. |
+| Armadura | El equipo de Minecraft, con las partes que hayas elegido enseñar en el vestuario | Siempre. Sin armadura se ve tu skin. |
+
+Si no has elegido nada, el primer injerto se enseña al ponértelo. Al quitar el último se vuelve a ver la armadura. Guardar la túnica por primera vez la pone. Puedes ocultar los rasgos propios de la raza en el vestuario. Probar una pieza en la mesa solo cambia la figura de la pantalla.
+
 ## Las piezas
+
+![Las 50 piezas no humanas en dos conjuntos por raza, de frente y de espaldas](img/piezas-blockbench.png)
+
+*Vistas de Blockbench del [proyecto de piezas](../art/blockbench/piezas.bbmodel). Cada conjunto lleva cabeza, brazos, pecho, piernas y corazón. Las dos opciones de cada zona se pueden combinar con las de cualquier otra zona de la misma raza.*
 
 ![Las pantallas de las seis razas, las seis mesas y dos cuerpos con sus piezas](img/piezas-juego.jpg)
 
-*Fotos del juego.*
+*Fotos del juego anteriores a los relieves.*
 
 🟦 **Las seis razas se mejoran igual: poniéndose algo en el cuerpo, y todo tiene su pega.** Cinco sitios: cabeza, brazos, pecho, piernas y corazón. En cada uno cabe una pieza de dos.
 

@@ -11,6 +11,7 @@ import com.myhunterxh.race.piece.Piece;
 import com.myhunterxh.race.piece.Slot;
 import com.myhunterxh.race.piece.Worn;
 import com.myhunterxh.robe.RobeExtra;
+import com.myhunterxh.robe.Appearance;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
@@ -38,9 +39,11 @@ public final class RaceLooks {
 
     /** La que se está mirando en el creador de personaje o en el carnet, o null. Solo cambia cómo se ve a uno mismo. */
     private static Race trying;
+    private static int previewEyes;
 
     /** La pieza que se está mirando en la mesa, o null. Se ve puesta sin estarlo. */
     private static Worn fitting;
+    private static boolean previewPieces;
 
     private RaceLooks() {}
 
@@ -54,21 +57,33 @@ public final class RaceLooks {
     /** Con la pantalla abierta, el propio jugador se ve de esa raza. Con null, como es. */
     public static void tryOn(Race race) { trying = race; }
 
-    public static void tryOn(Worn piece) { fitting = piece; }
+    public static void preview(Race race, int eyes) {
+        trying = race;
+        previewEyes = eyes;
+    }
+
+    public static int eyes(Player p) {
+        if (trying != null && p == Minecraft.getInstance().player) return previewEyes;
+        return NenCapabilityProvider.get(p).race().eyeOffset();
+    }
+
+    public static void tryOn(Worn piece) { fitting = piece; previewPieces = true; }
+    public static void stopFitting() { fitting = null; previewPieces = false; }
+    public static boolean previewing() { return trying != null || previewPieces; }
 
     /** Lo que lleva en el cuerpo y se le ve. */
     static Collection<Worn> pieces(Player p) {
+        if (RobeLooks.appearance(p) != Appearance.GRAFTS) return List.of();
         RaceState state = NenCapabilityProvider.get(p).race();
         boolean mine = p == Minecraft.getInstance().player;
-        boolean hidden = NenCapabilityProvider.get(p).robe().hides(RobeExtra.RACE);
-        if (mine && trying != null || !mine && hidden) return List.of();
+        if (mine && trying != null) return List.of();
         if (mine && fitting != null && fitting.piece().race == state.race()) {
             Map<Slot, Worn> with = new EnumMap<>(Slot.class);
             with.putAll(state.worn());
             with.put(fitting.piece().slot, fitting);
             return with.values();
         }
-        return hidden ? List.of() : state.worn().values();
+        return state.worn().values();
     }
 
     static ResourceLocation look(Piece piece) { return LOOKS.computeIfAbsent(piece, w -> MyHunterXH.id("textures/entity/race/piece/" + w.id + ".png")); }
@@ -78,6 +93,7 @@ public final class RaceLooks {
         if (trying != null && p == Minecraft.getInstance().player) return SKINS.containsKey(trying) ? trying : null;
         Race race = NenCapabilityProvider.get(p).race().race();
         if (!SKINS.containsKey(race)) return null;
+        if (previewPieces && p == Minecraft.getInstance().player) return race;
         return NenCapabilityProvider.get(p).robe().hides(RobeExtra.RACE) ? null : race;
     }
 

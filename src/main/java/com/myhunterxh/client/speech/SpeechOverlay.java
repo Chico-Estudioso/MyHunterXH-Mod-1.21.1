@@ -38,7 +38,7 @@ public final class SpeechOverlay implements LayeredDraw.Layer {
         if (mc.player == null || mc.options.hideGui || line == null || open <= 0) return;
         Speaker who = line.who();
         boolean scene = who.kind() == Speaker.Kind.SCENE, phone = line.said().call();
-        int w = TEXT_W + 14 + (scene ? 0 : FACE_W), h = scene ? 14 + rows(mc.font, line).size() * 10 : H;
+        int w = TEXT_W + 14 + (scene ? 0 : FACE_W), h = tall(mc.font, line);
         float in = 1 - open;
         g.pose().pushPose();
         g.pose().translate(in * in * (w + MARGIN), 0, 0);
@@ -55,6 +55,14 @@ public final class SpeechOverlay implements LayeredDraw.Layer {
             else write(g, mc.font, line, partial, x + 7, y + 20, INK);
         }
         g.pose().popPose();
+    }
+
+    private static int tall(Font font, ClientSpeech.Line line) { return line.who().kind() == Speaker.Kind.SCENE ? 14 + rows(font, line).size() * 10 : H; }
+
+    /** Desde qué altura ocupa la derecha de la pantalla; abajo del todo si nadie habla. */
+    public static int top(Minecraft mc, int height, float partial) {
+        ClientSpeech.Line line = ClientSpeech.now();
+        return line == null || ClientSpeech.open(partial) <= 0 ? height : height - ABOVE - tall(mc.font, line);
     }
 
     private static void box(GuiGraphics g, int x, int y, int w, int h, int color) {

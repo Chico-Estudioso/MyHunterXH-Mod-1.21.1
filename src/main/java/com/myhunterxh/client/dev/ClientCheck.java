@@ -1,5 +1,9 @@
 package com.myhunterxh.client.dev;
 
+import com.myhunterxh.client.hud.MissionOverlay;
+import com.myhunterxh.client.screen.ExamBriefScreen;
+import com.myhunterxh.client.screen.MissionsScreen;
+import com.myhunterxh.common.config.MissionSide;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.client.hatsu.Looks;
 import com.myhunterxh.MyHunterXH;
@@ -50,6 +54,7 @@ import com.myhunterxh.gametest.ClosingWatch;
 import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.happening.Talk;
+import com.myhunterxh.nen.capability.NenCapability;
 import com.myhunterxh.network.ActivateHatsuPacket;
 import com.myhunterxh.network.OpenPressPacket;
 import com.myhunterxh.network.PhoneActionPacket;
@@ -104,6 +109,9 @@ import com.myhunterxh.network.PartyPacket;
 import com.myhunterxh.network.PressActionPacket;
 import com.myhunterxh.network.StartCastPacket;
 import com.myhunterxh.network.StopCastPacket;
+import com.myhunterxh.phone.Compass;
+import com.myhunterxh.phone.PhoneLogic;
+import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.race.birth.BirthHatsu;
 import com.myhunterxh.race.birth.Births;
 import com.myhunterxh.squad.Camps;
@@ -111,6 +119,8 @@ import com.myhunterxh.squad.Faction;
 import com.myhunterxh.squad.Place;
 import com.myhunterxh.squad.SquadKind;
 import com.myhunterxh.squad.Stance;
+import com.myhunterxh.story.FirstStep;
+import com.myhunterxh.story.IntroSequence;
 import com.myhunterxh.story.Speech;
 import com.myhunterxh.story.StoryDialogue;
 import com.myhunterxh.story.StoryEncounters;
@@ -133,6 +143,7 @@ import com.myhunterxh.network.HuntSyncPacket;
 import com.myhunterxh.network.OpenGroundPacket;
 import com.myhunterxh.network.OpenHarvestPacket;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import com.myhunterxh.client.screen.AchievementsScreen;
@@ -227,6 +238,11 @@ import com.myhunterxh.network.ChargedHatsuPacket;
 import com.myhunterxh.network.ClashPacket;
 import com.myhunterxh.network.HeraldPacket;
 import com.myhunterxh.network.InnateUsePacket;
+import com.myhunterxh.network.EyeRowPacket;
+import com.myhunterxh.network.AppearancePacket;
+import com.myhunterxh.robe.Appearance;
+import com.myhunterxh.robe.Robes;
+import com.myhunterxh.client.robe.RobeLooks;
 import com.myhunterxh.network.OpenIslandMapPacket;
 import com.myhunterxh.network.OpenStoryChoicePacket;
 import com.myhunterxh.network.PrestigeActionPacket;
@@ -253,6 +269,8 @@ import com.myhunterxh.race.piece.Slot;
 import com.myhunterxh.race.piece.Worn;
 import com.myhunterxh.shu.ShuApp;
 import com.myhunterxh.shu.ShuCategory;
+import com.myhunterxh.story.underworld.UnderworldChapter;
+import com.myhunterxh.story.underworld.UnderworldStory;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -456,6 +474,11 @@ public final class ClientCheck {
         NenConfig.COMMON.squadOn.set(false); // que ninguno salga en la foto de otra cosa
         int before = STEPS.size();
         if (does("pantallas")) screens(mc);
+        if (PART.equals("razas")) {
+            for (Race r : Race.values()) screen(mc, "personaje-raza-" + r.id, () -> new CharacterCreationScreen().step(1, r, 0));
+            races(mc);
+            pieces(mc);
+        }
         if (does("mundo")) {
             coliseum(mc);
             continent(mc);
@@ -1400,6 +1423,8 @@ public final class ClientCheck {
         then(10, () -> photo(mc, "gui-inventario"));
         then(1, () -> mc.setScreen(null));
         screen(mc, "tarjeta", HunterCardScreen::new);
+        screen(mc, "personalizacion-inicial", () -> new HunterCardScreen().at(4));
+        then(1, () -> new HunterCardScreen().at(0));
         screen(mc, "equipar", HatsuLoadoutScreen::new);
         screen(mc, "creador", HatsuCreatorScreen::new);
         screen(mc, "creador-efectos", () -> creator(HatsuCreatorScreen.Tab.EFFECTS, 53, HatsuCastMode.CHARGE,
@@ -1421,7 +1446,7 @@ public final class ClientCheck {
         screen(mc, "creador-cadena", () -> creator(HatsuCreatorScreen.Tab.EFFECTS, 17, HatsuCastMode.INSTANT,
                 List.of(CustomEffect.CHAIN, CustomEffect.DASH), List.of(Counterpart.NEN_FAST, Counterpart.LOW_HP_ONLY)));
         screen(mc, "logros", AchievementsScreen::new);
-        String[] tabs = {"telefono", "telefono-mensajes", "telefono-gps", "telefono-encargo", "telefono-tarjeta", "telefono-jugadores", "telefono-bestiario", "telefono-coliseo"};
+        String[] tabs = {"telefono", "telefono-mensajes", "telefono-gps", "telefono-misiones", "telefono-tarjeta", "telefono-jugadores", "telefono-bestiario", "telefono-coliseo"};
         for (int i = 0; i < tabs.length; i++) {
             int tab = i;
             screen(mc, tabs[i], () -> phone().tab(tab));
@@ -1502,7 +1527,7 @@ public final class ClientCheck {
         then(1, () -> server(p -> HunterContracts.accept(p, HunterContracts.Category.MASS)));
         then(6, () -> { });
         screen(mc, "contrato-en-curso", MissionBoardScreen::new);
-        screen(mc, "telefono-encargo-activo", () -> phone().tab(3));
+        screen(mc, "telefono-misiones-encargo", () -> phone().tab(3));
         screen(mc, "roles", RoleSelectScreen::new);
         screen(mc, "personaje", CharacterCreationScreen::new);
         for (Race r : Race.values()) screen(mc, "personaje-raza-" + r.id, () -> new CharacterCreationScreen().step(1, r, 0));
@@ -1568,6 +1593,7 @@ public final class ClientCheck {
         screen(mc, "paraguas", UmbrellaTreeScreen::new);
         screen(mc, "paraguas-abierto", () -> new UmbrellaTreeScreen().open("killua"));
         mentors(mc);
+        missions(mc);
         screen(mc, "examen", () -> new ExamQuizScreen(List.of(0, 1), List.of(QuestionBank.get(0), QuestionBank.get(1))));
         hunt(mc);
         prestige(mc);
@@ -3179,6 +3205,16 @@ public final class ClientCheck {
             if (r == Race.HUMANA) continue;
             then(1, () -> { server(p -> Races.become(p, r, HunterClan.NONE)); outside(mc, 0.9, 1.4, 1.9); });
             then(16, () -> photo(mc, "raza-" + r.id + "-delante"));
+            if (r == Race.LOBO || r == Race.VAMPIRO) {
+                for (int dy : new int[]{-1, 1, 0}) {
+                    then(1, () -> PacketDistributor.sendToServer(new EyeRowPacket(dy)));
+                    then(12, () -> {
+                        if (NenCapabilityProvider.get(mc.player).race().eyeOffset() != dy) error("No llega la altura de los ojos");
+                        photo(mc, "raza-" + r.id + "-ojos-" + (5 + dy));
+                    });
+                }
+                screen(mc, "carnet-ojos-" + r.id, RaceScreen::new);
+            }
             then(1, () -> outside(mc, -0.9, 1.4, -1.9));
             then(3, () -> photo(mc, "raza-" + r.id + "-detras"));
             then(1, () -> { inside(mc); mc.player.getInventory().selected = 8; });
@@ -3223,18 +3259,39 @@ public final class ClientCheck {
                 }
                 p.getInventory().add(new ItemStack(Items.IRON_INGOT, 12));
                 Races.refresh(p);
+                Robes.choose(p, Appearance.GRAFTS);
             }); });
             then(20, () -> {
                 int on = NenCapabilityProvider.get(mc.player).race().worn().size();
                 if (on != 5) error("El cliente cree que " + r.id + " lleva " + on + " piezas y son 5");
             });
             screen(mc, "piezas-" + r.id, () -> new PieceScreen(null, r != Race.AUTOMATA).at(r == Race.AUTOMATA ? Slot.PECHO : r.ordinal() % 2 == 0 ? Slot.CABEZA : Slot.PIERNAS));
+            if (r == Race.HUMANA) personalization(mc);
             then(1, () -> outside(mc, 0.9, 1.4, 1.9));
             then(6, () -> photo(mc, "raza-" + r.id + "-piezas-delante"));
             then(1, () -> outside(mc, -0.9, 1.4, -1.9));
             then(3, () -> photo(mc, "raza-" + r.id + "-piezas-detras"));
             then(1, () -> { inside(mc); mc.player.getInventory().selected = 8; });
             then(12, () -> photo(mc, "raza-" + r.id + "-piezas-yo"));
+            List<Piece> options = Piece.of(r);
+            then(1, () -> server(p -> {
+                RaceState state = NenCapabilityProvider.get(p).race();
+                for (int i = 1; i < options.size(); i += 2) state.wear(new Worn(options.get(i), Grade.S));
+                Races.refresh(p);
+            }));
+            then(15, () -> {
+                RaceState state = NenCapabilityProvider.get(mc.player).race();
+                for (int i = 1; i < options.size(); i += 2) {
+                    Piece part = options.get(i);
+                    if (state.worn(part.slot) == null || state.worn(part.slot).piece() != part) error("No llega " + part.id);
+                }
+                outside(mc, -.9, 1.4, 1.9);
+            });
+            then(5, () -> photo(mc, "raza-" + r.id + "-piezas-dos"));
+            then(1, () -> outside(mc, .9, 1.4, -1.9));
+            then(3, () -> photo(mc, "raza-" + r.id + "-piezas-dos-detras"));
+            then(1, () -> inside(mc));
+            then(12, () -> photo(mc, "raza-" + r.id + "-piezas-dos-yo"));
         }
         // Dos aldeanos detrás de una pared, uno herido: solo del herido se nota el corazón.
         then(1, () -> server(p -> {
@@ -3278,7 +3335,7 @@ public final class ClientCheck {
         }));
         then(20, () -> look(mc, new Vec3(0, 2.1, 0.2), new Vec3(0, 0.95, 4)));
         then(12, () -> photo(mc, "caldera-gente"));
-        screen(mc, "prensa-vacia", () -> new PressScreen(new OpenPressPacket(5, 2, false)));
+        screen(mc, "prensa-vacia", () -> new PressScreen(new OpenPressPacket(5, 2, 16, false)));
         then(1, () -> { inside(mc); server(Press::stock); });
         then(12, () -> server(Press::open));
         then(14, () -> { if (!(mc.screen instanceof PressScreen)) error("La Prensa no se abre"); });
@@ -3296,6 +3353,51 @@ public final class ClientCheck {
             p.setGameMode(GameType.CREATIVE);
         }));
         then(1, () -> { inside(mc); mc.player.getInventory().selected = 0; });
+    }
+
+    /** El mismo personaje con armadura, piezas y túnica disponibles. Cambia solo lo visible. */
+    private static void personalization(Minecraft mc) {
+        then(1, () -> server(p -> {
+            // Una pantalla anterior puede dejar abierto otro contenedor en el servidor.
+            // El inventario del jugador es el que sincroniza las cuatro ranuras de armadura.
+            if (p.containerMenu != p.inventoryMenu) p.closeContainer();
+            RobeState robe = NenCapabilityProvider.get(p).robe();
+            dress(robe, painted(RobeCut.FACE));
+            robe.hide(Set.of());
+            p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+            p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
+            p.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.IRON_LEGGINGS));
+            p.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.IRON_BOOTS));
+            p.inventoryMenu.broadcastFullState();
+            Robes.choose(p, Appearance.GRAFTS);
+        }));
+        for (Appearance mode : List.of(Appearance.ARMOR, Appearance.ROBE, Appearance.GRAFTS)) {
+            then(12, () -> PacketDistributor.sendToServer(new AppearancePacket(mode)));
+            then(15, () -> {
+                var cap = NenCapabilityProvider.get(mc.player);
+                if (RobeLooks.appearance(mc.player) != mode) error("No llega el modo " + mode);
+                if ((RobeLooks.worn(mc.player) != null) != (mode == Appearance.ROBE)) error("Túnica incorrecta en " + mode);
+                if (cap.race().worn().size() != 5) error("Faltan piezas en " + mode);
+                if (!mc.player.getItemBySlot(EquipmentSlot.CHEST).is(Items.IRON_CHESTPLATE)) error("No llega el peto en " + mode);
+                server(p -> {
+                    if (!p.getItemBySlot(EquipmentSlot.CHEST).is(Items.IRON_CHESTPLATE)) error("El servidor perdió el peto en " + mode);
+                });
+            });
+            String id = "personalizacion-" + mode.name().toLowerCase(java.util.Locale.ROOT);
+            screen(mc, id, () -> new HunterCardScreen().at(4));
+            then(1, () -> outside(mc, .9, 1.4, 1.9));
+            then(6, () -> photo(mc, id));
+            then(1, () -> { inside(mc); mc.player.getInventory().selected = 8; });
+            then(12, () -> photo(mc, id + "-yo"));
+        }
+        then(1, () -> {
+            new HunterCardScreen().at(0);
+            server(p -> {
+                for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET))
+                    p.setItemSlot(slot, ItemStack.EMPTY);
+                p.inventoryMenu.broadcastFullState();
+            });
+        });
     }
 
     /** Los seis Hatsus de nacimiento: su pestaña, dormido y despierto, la barra con lo que cuesta cada uno, y los seis en marcha. */
@@ -3405,6 +3507,111 @@ public final class ClientCheck {
                 .add(patterns.getOrThrow(BannerPatterns.CREEPER), DyeColor.BLACK)
                 .add(patterns.getOrThrow(BannerPatterns.TRIANGLES_BOTTOM), DyeColor.ORANGE).build());
         return stack;
+    }
+
+    /** Como estaba antes de hacerse pasar por quien acaba de llegar. */
+    private static CompoundTag before;
+
+    /** Quien empieza: el panel con la brújula dentro y con algo a la vista, para ver que no choca con los mods que dicen qué miras. */
+    private static void missions(Minecraft mc) {
+        NenConfig cfg = NenConfig.COMMON;
+        then(1, () -> server(p -> {
+            NenCapability cap = (NenCapability) NenCapabilityProvider.get(p);
+            before = cap.serializeNBT(p.registryAccess());
+            before.put("bolsa", p.getInventory().save(new ListTag()));
+            cap.deserializeNBT(p.registryAccess(), new NenCapability().serializeNBT(p.registryAccess()));
+            cap.setCharacterCreated(true);
+            cap.setStoryStage(1);
+            p.getInventory().clearContent();
+            p.getInventory().add(new ItemStack(ModItems.EXAM_SHEET.get()));
+            p.getInventory().add(new ItemStack(Items.IRON_SWORD));
+            p.getInventory().add(new ItemStack(Items.BREAD, 3));
+            p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
+            NenCapabilityProvider.sync(p);
+            Compass.point(p, p.blockPosition().offset(-180, 0, 240), IntroSequence.EXAMINER);
+        }));
+        then(4, () -> { inside(mc); mc.player.setXRot(60); }); // al suelo: un mod que diga qué miras lo dirá
+        then(20, () -> {
+            photo(mc, "misiones-panel");
+            if (MissionOverlay.bottom() == 0) error("El panel de misiones no sale");
+        });
+        then(1, () -> { ClientSpeech.clear(); server(p -> Speech.tell(p, "§6[Gon] §fEl Examinador está en una torre de guardia. ¡Suerte!")); });
+        then(40, () -> photo(mc, "misiones-panel-hablando"));
+        then(1, () -> { ClientSpeech.clear(); cfg.missionPanel.set(MissionSide.IZQUIERDA); });
+        then(6, () -> photo(mc, "misiones-panel-izquierda"));
+        then(1, () -> { cfg.missionPanel.set(MissionSide.DERECHA); cfg.missionPanelOn.set(false); });
+        then(6, () -> photo(mc, "misiones-solo-brujula"));
+        then(1, () -> cfg.missionPanelOn.set(true));
+        screen(mc, "solicitud", MissionsScreen::new);
+        screen(mc, "solicitud-examen", () -> new MissionsScreen().at(FirstStep.EXAMEN));
+        screen(mc, "solicitud-despues", () -> new MissionsScreen().at(FirstStep.NIVEL));
+        screen(mc, "examinador", ExamBriefScreen::new);
+        then(1, () -> server(p -> {
+            Item[] worn = {Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS};
+            EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+            for (int i = 0; i < worn.length; i++) p.setItemSlot(slots[i], new ItemStack(worn[i]));
+            p.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
+            p.getInventory().add(new ItemStack(Items.BREAD, 20));
+            p.getInventory().add(new ItemStack(Items.GOLDEN_APPLE, NenConfig.COMMON.examKitGolden.get()));
+        }));
+        then(6, () -> { });
+        screen(mc, "examinador-listo", ExamBriefScreen::new);
+        // Ya con Nen y un encargo a medias, y después en los arcos siguientes, donde la línea es más larga.
+        then(1, () -> server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            Compass.forget(p);
+            cap.setExamCompleted(true);
+            cap.setNenUnlocked(true);
+            cap.setNenType(NenType.EMITTER);
+            cap.learnHatsu("nen_ball");
+            cap.setMissionsCompleted(1);
+            NenProgression.recalculate(cap);
+            HunterContracts.accept(p, HunterContracts.Category.MASS);
+            NenCapabilityProvider.sync(p);
+        }));
+        then(12, () -> photo(mc, "misiones-panel-encargo"));
+        screen(mc, "telefono-misiones-primeras", () -> phone().tab(3));
+        then(1, () -> server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            cap.setStoryStage(UnderworldStory.START_STAGE);
+            cap.setStoryChapter(UnderworldChapter.ENCARGO.id());
+            NenCapabilityProvider.sync(p);
+            Compass.point(p, p.blockPosition().offset(300, 0, 40), "screen.myhunterxh.phone.gps.village");
+        }));
+        then(30, ClientSpeech::clear); // lo que toca ya lo ha dicho: sin quien habla se ve el panel entero
+        then(6, () -> photo(mc, "misiones-panel-historia"));
+        // La lista entera, con algo de cada apartado, y una elegida para la pantalla.
+        then(1, () -> server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            Compass.forget(p);
+            cap.stars().setEnrolled(true);
+            cap.setStoryChapter(UnderworldChapter.VENA.id());
+            cap.setHunterXP(HunterRank.STAR_1.getXpThreshold() + 900);
+            NenProgression.recalculate(cap);
+            cap.setAttributePointsEarned(6);
+            cap.setArenaFloor(12);
+            Bonds.meet(p, cap, Teacher.LEORIO);
+            NenCapabilityProvider.sync(p);
+        }));
+        then(30, ClientSpeech::clear);
+        screen(mc, "misiones-todo", () -> phone().tab(3));
+        for (MissionLog.Kind kind : List.of(MissionLog.Kind.STAR, MissionLog.Kind.LESSONS, MissionLog.Kind.HUNT, MissionLog.Kind.FOUND, MissionLog.Kind.PAST)) {
+            screen(mc, "misiones-" + kind.id(), () -> phone().missions(kind));
+        }
+        then(1, () -> { cfg.missionPanelOn.set(false); server(p -> PhoneLogic.handle(p, "follow:star")); });
+        then(6, () -> { });
+        screen(mc, "misiones-apagado", () -> phone().missions(MissionLog.Kind.STAR));
+        then(6, () -> { ClientSpeech.clear(); photo(mc, "misiones-panel-apagado"); });
+        then(1, () -> cfg.missionPanelOn.set(true));
+        then(6, () -> photo(mc, "misiones-panel-seguida"));
+        then(1, () -> server(p -> {
+            Compass.forget(p);
+            p.getInventory().load(before.getList("bolsa", Tag.TAG_COMPOUND));
+            before.remove("bolsa");
+            ((NenCapability) NenCapabilityProvider.get(p)).deserializeNBT(p.registryAccess(), before);
+            NenCapabilityProvider.sync(p);
+        }));
+        then(6, () -> mc.player.setXRot(0));
     }
 
     private static void screen(Minecraft mc, String name, Supplier<Screen> open) {

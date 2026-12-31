@@ -49,6 +49,19 @@ def hunter_card(i):
     i.line([(10.2, 21.4), (21.6, 21.4)], 1.3, BLACK, bevel=0).line([(10.2, 24.2), (20, 24.2)], .9, (58, 92, 128), bevel=0).line([(10.2, 26.6), (17.4, 26.6)], .9, (58, 92, 128), bevel=0)
 
 
+@icon()
+def exam_sheet(i):
+    ink = (150, 112, 66)
+    i.tilt(-9).rect(6.4, 2, 25.6, 30, (246, 226, 176), 1.2, bevel=1).poly([(20.4, 2), (25.6, 7.2), (20.4, 7.2)], (208, 172, 110), bevel=.6)
+    # Una aguja que señala, donde otros papeles llevan la foto; tres casillas, dos ya tachadas, y el sello.
+    i.ell(13, 9.6, 5, (52, 74, 122), bevel=.9).ell(13, 9.6, 3.7, (226, 238, 250), bevel=0)
+    i.poly([(16.2, 6.4), (14.2, 10.8), (11.8, 8.4)], RED, bevel=0).poly([(9.8, 12.8), (14.2, 10.8), (11.8, 8.4)], (96, 112, 150), bevel=0)
+    for k, y in enumerate((17.4, 21.4, 25.4)):
+        i.rect(8.4, y - 1.4, 11.2, y + 1.4, ink, bevel=0).rect(9, y - .8, 10.6, y + .8, (255, 246, 220), bevel=0).line([(13, y), (22.6 if k < 2 else 17.4, y)], 1.1, ink, bevel=0)
+        if k < 2: i.line([(8.6, y - .4), (9.8, y + 1), (12.4, y - 2.6)], 1.2, (44, 168, 74), bevel=0)
+    i.ell(21.6, 25.6, 3.5, RED, bevel=1.3).poly([(21.6, 23.4), (23, 25.6), (21.6, 27.8), (20.2, 25.6)], (255, 196, 180), bevel=0)
+
+
 @icon(halo=(255, 206, 90))
 def hunter_license_gold(i):
     i.tilt(-12).rect(7, 2.6, 25, 29.4, (250, 196, 62), 1.6, bevel=1.2)
@@ -250,6 +263,18 @@ def conjure_blueprint(i):
     i.arc(16, 16, 7, .9, (150, 200, 250), bevel=0)
     i.line([(20.8, 9.6), (12.4, 20)], 2.4, ink, bevel=0).line([(20.4, 10.2), (13.2, 19.2)], .8, paper, bevel=0).line([(10.6, 17), (15.4, 21)], 1.3, ink, bevel=0).line([(12.4, 20), (10.2, 22.8)], 1.5, ink, bevel=0)
     for x in (4.6, 27.4): i.rect(x - 2, 3.6, x + 2, 28.4, (92, 156, 234), 1.8, bevel=1.4)
+
+
+@icon()
+def press_blueprint(i):
+    paper, ink, copper = (232, 208, 158), (88, 58, 44), (226, 122, 70)
+    # Enrollado por los dos lados, con la Prensa dibujada: el marco, el pistón y lo que sale de debajo.
+    i.tilt(8).rect(5, 5, 27, 27, paper, bevel=.8, down=(208, 176, 122))
+    for x in (9.4, 22.6): i.line([(x, 8), (x, 24.6)], 1.7, ink, bevel=0)
+    i.rect(8, 6.8, 24, 9.8, ink, bevel=0).rect(14.4, 9.6, 17.6, 14.2, (142, 104, 78), bevel=0)
+    i.rect(11, 13.8, 21, 17.6, copper, bevel=1).rect(7.8, 22, 24.2, 25.2, ink, bevel=0)
+    i.poly(hexagon(16, 20, 2.3), (255, 186, 62), bevel=.7)
+    for y in (3.9, 28.1): i.rect(3.4, y - 2, 28.6, y + 2, (204, 158, 92), 1.8, bevel=1.4).rect(14.4, y - 2, 17.6, y + 2, (176, 52, 44), bevel=.8)
 
 
 @icon(halo=(196, 160, 255))

@@ -21,8 +21,11 @@ public final class MockPlayers {
     private MockPlayers() {}
 
     /** Como el jugador simulado de Minecraft, pero su conexión acepta los paquetes del mod. */
-    public static ServerPlayer connect(ServerLevel level) {
-        CommonListenerCookie cookie = CommonListenerCookie.createInitial(new GameProfile(UUID.randomUUID(), "prueba"), false);
+    public static ServerPlayer connect(ServerLevel level) { return connect(level, new GameProfile(UUID.randomUUID(), "prueba")); }
+
+    /** Con el perfil de alguien que se ha ido, vuelve con lo que tenía. */
+    static ServerPlayer connect(ServerLevel level, GameProfile who) {
+        CommonListenerCookie cookie = CommonListenerCookie.createInitial(who, false);
         ServerPlayer p = new ServerPlayer(level.getServer(), level, cookie.gameProfile(), cookie.clientInformation());
         Connection connection = new Connection(PacketFlow.SERVERBOUND);
         new EmbeddedChannel(connection);

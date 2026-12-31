@@ -1,5 +1,6 @@
 package com.myhunterxh.client.party;
 
+import com.myhunterxh.client.hud.MissionOverlay;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.network.PartyPacket;
 import net.minecraft.client.DeltaTracker;
@@ -23,7 +24,7 @@ public final class PartyOverlay implements LayeredDraw.Layer {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.options.hideGui || mc.screen != null) return;
         List<PartyPacket.Member> others = ClientParty.others();
-        int y = Math.max(64, (g.guiHeight() - others.size() * ROW) / 2 - 24);
+        int y = MissionOverlay.below(true, Math.max(64, (g.guiHeight() - others.size() * ROW) / 2 - 24));
         for (PartyPacket.Member m : others) {
             one(mc, g, m, LEFT, y);
             y += ROW;

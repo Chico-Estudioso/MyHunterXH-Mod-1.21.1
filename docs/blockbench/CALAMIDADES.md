@@ -149,7 +149,7 @@ El combate entero está en `expedition/BreathEncounter`; las guaridas, en `dimen
 | **Numa**, la que mira | Un lago, y arriba el mismo lago boca abajo, con su altar | Se marca el reflejo: el golpe cae al otro lado del centro | En, y a ratos Zetsu | Nuestra. [Cómo es](#numa-) |
 | **Nana**, la que canta | Una cuna de carne y un móvil enorme con siete juguetes | Juguetes que caen, el latido, y una serie que hay que devolver | Quieto en el latido; repetir la serie | Nuestra. [Cómo es](#nana-) |
 
-Los dos cuerpos que se hicieron antes para Brion y Zobae, y que eran inventados, están en [modelos guardados](MODELOS-GUARDADOS.md): **Kolumflower** y **PilarDeath**.
+Los dos cuerpos que se hicieron antes para Brion y Zobae, y que eran inventados, ya tienen sitio: [son quienes te hacen renacer](RENACER.md): **Kolumflower** y **PilarDeath**.
 
 ## Lo que falta por saber
 

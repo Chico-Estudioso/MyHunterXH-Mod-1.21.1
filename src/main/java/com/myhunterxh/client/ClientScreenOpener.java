@@ -44,6 +44,12 @@ public final class ClientScreenOpener {
         }
     }
 
+    /** Lo que trae el Examen, contado por el Examinador. */
+    public static void openExamBrief() { Minecraft.getInstance().setScreen(new com.myhunterxh.client.screen.ExamBriefScreen()); }
+
+    /** Las misiones de quien empieza, desde la Solicitud del Examen. */
+    public static void openMissions() { Minecraft.getInstance().setScreen(new com.myhunterxh.client.screen.MissionsScreen()); }
+
     /** Abre la pantalla del tablón de misiones. */
     public static void openMissionBoard() {
         openContract(new MissionBoardScreen());
