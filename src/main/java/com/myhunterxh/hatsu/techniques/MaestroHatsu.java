@@ -116,7 +116,7 @@ public final class MaestroHatsu {
             }
             @Override public boolean executeCharged(ServerPlayer p, INenCapability cap, float pct) {
                 // Dos orbes, uno de cada mano, que se juntan donde miras y detonan.
-                cast(p, aura(type().getColor()), 8 + (int) (pct * 8));
+                HatsuLook.before(() -> cast(p, aura(type().getColor()), 8 + (int) (pct * 8)));
                 float dmg = scaledCharged(14.0F, pct);
                 Vec3 side = Vec3.directionFromRotation(0.0F, p.getYRot() + 90.0F).scale(0.9);
                 Vec3 at = Aim.point(p, 30.0);
@@ -130,6 +130,8 @@ public final class MaestroHatsu {
                     pr.setRenderScale(0.9F + pct * 0.6F); // más grande cuanto más se cargó
                     pr.setTrailAccent(Dust.of(type().getColor(), 1.6F + pct));
                     pr.setDeltaMovement(at.subtract(from).normalize().scale(1.4 + pct * 0.6));
+                    if (i == 0) pr.drawnAs(id(), pct, 3); // lo que tardan en reventar: OrbsFx.PRESS
+                    else pr.drawnWith(id(), pct, 3);
                 }
                 return true;
             }
@@ -164,19 +166,23 @@ public final class MaestroHatsu {
             }
             @Override public boolean executeCharged(ServerPlayer p, INenCapability cap, float pct) {
                 // Radiación de aura: pulso rojo que irradia desde la palma hacia fuera.
-                cast(p, aura(0xFF2020), 8 + (int) (pct * 6));
-                com.myhunterxh.hatsu.NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0),
-                        3.0 + pct * 2.0, aura(0xFF2020), 30);
                 int poisonAmp = 1 + (int) (pct * 3);          // Veneno II..V
                 int poisonDur = 100 + (int) (pct * 60);        // 5..8 s
-                for (LivingEntity t : Aim.near(p, 5.0 + pct * 4.0)) {
+                double reach = 5.0 + pct * 4.0;
+                List<LivingEntity> hit = Aim.near(p, reach);
+                // Onda destructiva de radiación: arrasa el terreno en un radio de 7, cuando el sol toca el suelo (SunFx.DROP).
+                HatsuLook.blow(p, id()).all(hit).charge(pct).reach(reach).lasts(poisonDur).crater(p.blockPosition(), 7, 1, 2).send();
+                for (LivingEntity t : hit) {
                     t.hurt(p.damageSources().playerAttack(p), scaledCharged(12.0F, pct));
                     t.addEffect(new MobEffectInstance(MobEffects.POISON, poisonDur, poisonAmp));
                 }
-                burst(p, p.position(), 0xFF2020, 60 + (int) (pct * 60));
-                com.myhunterxh.hatsu.HatsuImpact.shockwave(p.serverLevel(), p.position());
-                // Onda destructiva de radiación: arrasa el terreno en un radio de 7.
-                com.myhunterxh.hatsu.HatsuImpact.crater(p.serverLevel(), p.blockPosition(), 7);
+                HatsuLook.before(() -> {
+                    cast(p, aura(0xFF2020), 8 + (int) (pct * 6));
+                    com.myhunterxh.hatsu.NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0),
+                            3.0 + pct * 2.0, aura(0xFF2020), 30);
+                    burst(p, p.position(), 0xFF2020, 60 + (int) (pct * 60));
+                    com.myhunterxh.hatsu.HatsuImpact.wave(p.serverLevel(), p.position());
+                });
                 return true;
             }
         });
@@ -185,8 +191,12 @@ public final class MaestroHatsu {
                 LivingEntity t = Aim.target(p, 12.0);
                 if (t == null) return fail(p, "target");
                 // Absorción: haz rojo que conecta al objetivo con la mano y le drena el aura.
-                cast(p, aura(0xFF2020), 6);
-                com.myhunterxh.hatsu.NenFlavor.tetherToEntity(p, t, Dust.of(0xFF2020, 1.2F));
+                HatsuLook.blow(p, id()).on(t).lasts(30).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(0xFF2020), 6);
+                    com.myhunterxh.hatsu.NenFlavor.tetherToEntity(p, t, Dust.of(0xFF2020, 1.2F));
+                    burst(p, t.position(), 0xFF2020, 25);
+                });
                 // A quien tiene Nen le quita el 40 % del aura (a un jefe, el 10 %); de quien no tiene se saca poco: su vitalidad.
                 // Nunca más del 40 % de la que cabe en ti.
                 INenCapability tc = t.getData(ModCapabilities.NEN);
@@ -201,7 +211,6 @@ public final class MaestroHatsu {
                 }
                 NenControl.bind(t, 30);
                 t.hurt(p.damageSources().playerAttack(p), scaled(6.0F));
-                burst(p, t.position(), 0xFF2020, 25);
                 return true;
             }
         });

@@ -121,6 +121,21 @@ public final class Pieces {
         }
     }
 
+    /** Una llama que nace en {@code foot}, de cara a quien mira. {@code high}: lo que sube; {@code much}: lo que le queda, de 1 a 0. */
+    public static void flame(Stage s, Cast c, double[] foot, double half, double high, int key, float much) {
+        float left = notch(much, 6);
+        if (left <= 0) return;
+        int one = Math.floorMod(key, 7), beat = c.beat + key % 3;
+        double[] side = norm(cross(sub(s.eye(), foot), new double[] {0, 1, 0}));
+        s.sheet(add(foot, new double[] {0, high / 2, 0}, 1), scaled(side, -half), new double[] {0, high / 2, 0}, new Print(List.of("flame", c.rgb, one, beat, left), FxPainter.FLAME, FxPainter.FLAME_HIGH, p -> FxPainter.flame(p, c.rgb, one, beat, left)), 0xFFFFFF, 1);
+    }
+
+    /** Hacia dónde caen la derecha y lo de arriba de algo que va hacia {@code way}. */
+    public static double[][] sides(double[] way) {
+        double[] x = norm(cross(way, Math.abs(way[1]) > 0.98 ? new double[] {1, 0, 0} : new double[] {0, 1, 0}));
+        return new double[][] {x, cross(x, way)};
+    }
+
     /** Un solo color. */
     public static Print plain(int rgb) { return new Print(List.of("plain", rgb), 1, 1, p -> p[0] = 0xFF000000 | rgb); }
 
@@ -418,6 +433,15 @@ public final class Pieces {
             if (l < 0.001 || w <= 0.004) continue;
             s.bone(model, "cord", mul(facing(lerp(path[i], path[i + 1], 0.5), d, 0), scale(w / 6, w / 6, (l + w * 0.35) / 8)), tint, shine, glow);
         }
+    }
+
+    /** De los píxeles de un hueso a su sitio en el modelo entero. {@code mid}: la altura del centro del modelo; {@code out}: cuánto se separan los huesos del centro, 1 si nada. */
+    public static double[] seat(float[] pivot, double mid, double out) { return move(pivot[0] * out, (pivot[1] - mid) * out, pivot[2] * out); }
+
+    /** El número con el que acaba el nombre de un hueso, o -1. */
+    public static int number(String bone) {
+        int k = bone.lastIndexOf('_');
+        return k < 0 || !Character.isDigit(bone.charAt(k + 1)) ? -1 : Integer.parseInt(bone.substring(k + 1));
     }
 
     /** Una curva suave por tres puntos de apoyo: sale de {@code a} hacia {@code b} y llega a {@code d} desde {@code c}. */

@@ -79,6 +79,24 @@ Rama `claude/blockbench-hatsus-lote2`. Cómo tienen que verse: [la lámina del l
 | `hatsu-deme-chan-*`, `hatsu-nen-shield-*` | En la mano. En `-suelta` ya se están yendo | 👁️ |
 | `hatsu-nen-barrier-sin-3d` | El muro, como el cristal verde de antes | 👁️ |
 
+## Los catorce del lote 3
+
+Rama `claude/blockbench-hatsus-lote3`. Cómo tienen que verse: [la lámina del lote](img/hatsu-lote3.jpg). Van en su propio trabajo, **`cliente (lanzados)`** (y `lanzados, con mods`): de lado, por tus ojos (`-ojos-`) y los más caros, de noche.
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-rose-bomb-*` | El capullo se abre donde cae, y el agujero sale con la explosión, no antes | 👁️ |
+| `hatsu-star-rain-*` | Las estrellas caen de la figura del cielo. En `-queda`, la otra figura flota sobre el agujero | 👁️ |
+| `hatsu-ripper-cyclotron-tres-*`, `hatsu-nen-punch-ranged-tres-*` | Con tres en fila: el dibujo va cruzando a cada uno, sin quedarse en el primero ni ir por otro lado | 👁️ |
+| `hatsu-nen-volley-*` | Cada estrella va por su lado y acaba en el otro | 👁️ |
+| `hatsu-double-orb-*` | Una sola explosión, no dos | 👁️ |
+| `hatsu-nen-ball-*`, `hatsu-blood-lance-*` | Salen de la mano y llegan al otro. La lanza se queda en él aunque se hunda | 👁️ |
+| `hatsu-aura-radiation-*` | El sol sale por encima de la cabeza y no se corta. El agujero, a la vez que toca el suelo | 👁️ |
+| `hatsu-flame-field-*` | Las llamas, dentro del aro y apoyadas en el suelo | 👁️ |
+| `hatsu-nen-wave-*`, `hatsu-nen-absorption-*`, `hatsu-medical-nen-*` | De la mano al otro. El Nen Médico, al lobo | 👁️ |
+| `hatsu-devils-gallery-*` | En `-devuelve`, una carta girada hacia quien disparó la flecha | 👁️ |
+| `hatsu-nen-ball-sin-3d` | La bola y las chispas de antes | 👁️ |
+
 ## El aura
 
 Rama `claude/blockbench-aura`. Cómo tiene que verse: [`DISENO-AURA.md`](DISENO-AURA.md).

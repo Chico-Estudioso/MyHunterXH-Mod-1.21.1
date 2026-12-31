@@ -72,7 +72,7 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 - **Iconos** (`client/ui/HatsuIcons`): `textures/gui/hatsu/<id>.png`, con `type_<tipo>.png` de reserva para los Hatsus creados.
 - **Puntería y control**: `Aim` (a quién se apunta, quién es de los tuyos), `NenControl` (clavar, cortar el Nen) y `nen/system/MobMinds`
   (cegados, confundidos y dominados). `AuraCrystal` es el Cristal; `items/ConjuredCopy`, las copias que se deshacen.
-- **Aspecto propio de cada Hatsu** ✅ (`client/hatsu/` y `client/render/hatsu/`, sin confirmar en juego): de momento, los veintidós de los dos primeros lotes. El dibujo no sabe nada de Minecraft; `HatsuStage` lo pone en el mundo y `HatsuRenderer` lleva la cuenta de
+- **Aspecto propio de cada Hatsu** ✅ (`client/hatsu/` y `client/render/hatsu/`, sin confirmar en juego): de momento, los treinta y seis de los tres primeros lotes. El dibujo no sabe nada de Minecraft; `HatsuStage` lo pone en el mundo y `HatsuRenderer` lleva la cuenta de
   quién carga y a quién ha dado. El servidor avisa con la postura (`CastPosePacket.technique`) y con `HatsuHitPacket`, que sale de `hatsu/HatsuLook.blow`. Quien tiene `visuals_3d` apagado lo dice con `PlainLooksPacket` y recibe las chispas de antes. Lo que un Hatsu deja vivo (soldados, clon, doble y Cristal) lo dibuja su criatura, con `HatsuBodies`. Los demás siguen con sus partículas hasta que les toque.
 - **`HatsuTests`** lanza las 62 en la CI y falla si alguna no hace lo que dice. Lo medido, en `HATSU_MECHANICS.md`.
 - **Primitivas de efecto**: `NenProjectile` (GeoEntity 3D), `NenBeam`, `NenChain`, `NenZone`, `NenControl`, `NenImpact`, `NenDash`, `HatsuImpact`, `NenFlavor`.
@@ -250,7 +250,7 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 - **El aura** 🔀: `client/aura/` la pinta en otro hilo y la pone alrededor de jugadores, enemigos y jefes; en primera persona, en los bordes y las manos. Lo que se sabe de cada uno lo cuenta `nen/system/AuraLook`. Doc: `DISENO-AURA.md`. La energía al
   cargar es `client/pose/EnergyRenderer`. Se quitan o se aligeran en **`visuals_3d`**.
 - **Objetos con cuerpo** 🔀: dieciséis objetos son un modelo 3D en la mano, en un marco y en el suelo, y su dibujo en el inventario. Solo recursos, sin código. Receta: `docs/blockbench/RECETA-OBJETOS.md`.
-- **El aspecto de los Hatsus** 🔨: 22 de 68. `client/hatsu/` tiene las piezas comunes y un dibujo por técnica; `client/render/hatsu/` los pone en el juego. Receta, niveles y orden: `docs/blockbench/RECETA-HATSUS.md`.
+- **El aspecto de los Hatsus** 🔨: 36 de 68. `client/hatsu/` tiene las piezas comunes y un dibujo por técnica; `client/render/hatsu/` los pone en el juego. Receta, niveles y orden: `docs/blockbench/RECETA-HATSUS.md`.
 - **Red**: 67 paquetes. **Config** (`NenConfig`): regen, ren, xp, meditación, ko, combate, impacto, hatsu, talismán, teléfono, clan, beast, nen_items, ore_reveal, **visuals_3d**, etc.
 - **Balance nuevo en partidas viejas**: `BalanceUpdate` compara el archivo de configuración con los valores de fábrica con los que se escribió y
   sube los que nadie haya tocado. Cambiar un número en `NenConfig` basta: no hay que apuntarlo en ningún otro sitio.

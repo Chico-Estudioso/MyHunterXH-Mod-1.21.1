@@ -12,7 +12,10 @@ public final class Looks {
             Map.entry("dowsing_chain", new DowsingFx()), Map.entry("bungee_gum", new GumFx()), Map.entry("bungee_pull", new GumPullFx()),
             Map.entry("deme_chan", new VacuumFx()), Map.entry("deep_purple", new DeepPurpleFx()), Map.entry("smoke_clone", new SmokeCloneFx()), Map.entry("fake_double", new FakeDoubleFx()), Map.entry("nen_barrier", new BarrierFx()),
             Map.entry("nen_shield", new ShieldFx()), Map.entry("aura_sense", new CrystalFx()), Map.entry("gravity_well", new GravityFx()), Map.entry("doctor_blythe", new BlytheFx()), Map.entry("terpsichora", new PuppetFx()),
-            Map.entry("smoky_jail", new JailFx()));
+            Map.entry("smoky_jail", new JailFx()),
+            Map.entry("nen_ball", new BallFx()), Map.entry("nen_punch_ranged", new PunchFx()), Map.entry("nen_volley", new VolleyFx()), Map.entry("star_rain", new StarRainFx()), Map.entry("rose_bomb", new RoseFx()),
+            Map.entry("blood_lance", new LanceFx()), Map.entry("ripper_cyclotron", new DiscFx()), Map.entry("double_orb", new OrbsFx()), Map.entry("nen_wave", new WaveFx()), Map.entry("aura_radiation", new SunFx()),
+            Map.entry("flame_field", new FlameFx()), Map.entry("nen_absorption", new AbsorbFx()), Map.entry("medical_nen", new MedicalFx()), Map.entry("devils_gallery", new GalleryFx()));
 
     /** Null si todavía no tiene el suyo. */
     public static HatsuFx of(String technique) { return ALL.get(technique); }

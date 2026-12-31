@@ -124,7 +124,7 @@ public final class Ensayo {
             double far = Math.hypot(x, z - middle) / (c.crater + 0.5);
             return !open || far > 1 ? 0 : -papel.hondo;
         };
-        s.ground(s.ground, 0, 2, 22);
+        s.ground(s.ground, 0, c.crater > 8 ? (int) middle : 2, c.crater > 8 ? 30 : 22);
 
         // Quien lo lanza
         c.feet = new double[] {0, fallen(s.ground.high(0, 0), t - papel.rompe) + arc(papel.vuela, t)[1], arc(papel.vuela, t)[0]};
@@ -189,7 +189,7 @@ public final class Ensayo {
         switch (camera) {
             case "cerca" -> s.camera(papel.cerca[0], papel.cerca[1], papel.cerca[2][0]);
             case "ojos" -> { // por sus ojos: si se abre el suelo, cae con él
-                double hit = papel.golpe >= 0 && t > papel.golpe ? papel.temblor * Math.max(0, 1 - (t - papel.golpe) / 0.5) : 0, y = 1.62 + fallen(-papel.hondo, t - papel.rompe) + arc(papel.vuela, t)[1], z = arc(papel.vuela, t)[0], dip = papel.carga > 0 ? 0.05 * smooth((t + 2) / 2) * (t < 0 ? 1 : 0) : 0;
+                double hit = papel.golpe >= 0 && t > papel.golpe ? papel.temblor * Math.max(0, 1 - (t - papel.golpe) / 0.5) : 0, y = 1.62 + (papel.propio ? fallen(-papel.hondo, t - papel.rompe) : 0) + arc(papel.vuela, t)[1], z = arc(papel.vuela, t)[0], dip = papel.carga > 0 ? 0.05 * smooth((t + 2) / 2) * (t < 0 ? 1 : 0) : 0;
                 s.camera(new double[] {0.06 * hit * Math.sin(t * 95), y - dip + 0.07 * hit * Math.cos(t * 83), z}, new double[] {0, y - 0.55 + 0.05 * hit * Math.sin(t * 71), z + 4.6}, 70);
             }
             default -> {

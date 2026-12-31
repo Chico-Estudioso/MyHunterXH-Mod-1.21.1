@@ -1,6 +1,6 @@
 {
-  "jajanken_rock": "7639daa24adc2b06e3b4510ed8a346ca",
-  "big_bang_impact": "7328ec2e5a7de17f47c38e34d37bfed3",
+  "jajanken_rock": "c087ce7852f8026e67a3f8b6a6d59512",
+  "big_bang_impact": "ba4bf6c227a2d73e4137e599c9c82d74",
   "jajanken_scissors": "eec90b29111852fac9a64dcc10da1947",
   "nen_chain": "3e6a82bc0948fcf0bc437d0ad588cf14",
   "judgment_chain": "231c1ea58f04f6d39bd95bf8e468c23f",
@@ -20,5 +20,19 @@
   "doctor_blythe": "6002d337b9668a111eb2c3be1410e145",
   "terpsichora": "8c960da24d5c3d71d365853cf11344e3",
   "gravity_well": "00459d9546cb6865ce63444f759f4c1c",
-  "smoky_jail": "1654597a2fc9f6ed1dc73903d4dc7d8c"
+  "smoky_jail": "1654597a2fc9f6ed1dc73903d4dc7d8c",
+  "nen_ball": "67e7ca2c3ed8d1b2cba70e127a89e880",
+  "nen_punch_ranged": "6160b9dc39de1a1a5b47dfbf8191469e",
+  "nen_volley": "25a9a39f32153b0a4ec5ab14a4dafa5d",
+  "star_rain": "ff8f6718c4b697cfcb5820d934b8bfca",
+  "rose_bomb": "b93b4e143c8bbeeadbc1219d432a5b38",
+  "blood_lance": "48cfbd115508c26af614bb16debbc155",
+  "ripper_cyclotron": "3a63c0c6dc9a4fbf8a7fff54f74557dc",
+  "double_orb": "46c03c7ab41f55ec7830ae902e6a1e8f",
+  "nen_wave": "fbda94a23cb24133a21d61cfc17c2b1a",
+  "nen_absorption": "6fc3edbf54b9c312212e49e1e283bb19",
+  "medical_nen": "fb259392366768cd71a77e239fa3c7ac",
+  "aura_radiation": "b6f837764c7ac0dad9adcf89f014b86d",
+  "flame_field": "fe90133174817f57360bbe70bc104943",
+  "devils_gallery": "4832b4cef7c180f128faa61040326505"
 }

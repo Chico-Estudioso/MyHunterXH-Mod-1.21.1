@@ -37,7 +37,8 @@ public final class HatsuLook {
 
     private static final Set<String> READY = Set.of("jajanken_rock", "jajanken_scissors", "aura_burst", "big_bang_impact", "lightning_palm", "rhythm_echo",
             "judgment_chain", "nen_chain", "dowsing_chain", "bungee_gum", "bungee_pull", "deme_chan", "deep_purple", "smoke_clone", "fake_double", "nen_barrier", "nen_shield", "aura_sense",
-            "gravity_well", "doctor_blythe", "terpsichora", "smoky_jail");
+            "gravity_well", "doctor_blythe", "terpsichora", "smoky_jail",
+            "nen_ball", "nen_punch_ranged", "nen_volley", "star_rain", "rose_bomb", "blood_lance", "ripper_cyclotron", "double_orb", "nen_wave", "aura_radiation", "flame_field", "nen_absorption", "medical_nen", "devils_gallery");
     /** A más distancia que esta no se dibuja. */
     public static final double FAR = 96;
 
@@ -110,6 +111,7 @@ public final class HatsuLook {
         private BlockPos hole;
         private List<Integer> others = List.of();
         private float charge = 1, reach;
+        private boolean told;
 
         private Blow(ServerPlayer from, String technique) {
             this.from = from;
@@ -171,13 +173,19 @@ public final class HatsuLook {
             return this;
         }
 
+        /** El suelo lo abre otra cosa (cada estrella de una lluvia, el suyo): aquí solo se cuenta, para que se dibuje. */
+        public Blow opened(BlockPos center, int radius) {
+            told = true;
+            return crater(center, radius, 1, 0);
+        }
+
         public void send() {
             boolean opens = hole != null && crater > 0 && HatsuImpact.opens(from.serverLevel(), hole);
             if (has(technique)) {
                 HatsuLook.send(from, new HatsuHitPacket(from.getId(), technique, NenCapabilityProvider.get(from).getNenType().getColor(), when, charge, target, at, others, reach,
                         hole == null ? at : Vec3.atBottomCenterOf(hole), opens ? crater : 0, lasts));
             }
-            if (!opens) return;
+            if (!opens || told) return;
             later(later, () -> {
                 if (deep > 1) HatsuImpact.bigCrater(from.serverLevel(), hole, crater, deep);
                 else HatsuImpact.crater(from.serverLevel(), hole, crater);

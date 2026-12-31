@@ -34,6 +34,15 @@ public abstract class HatsuFx {
     /** Los bloques que puede alejarse de quien lo lanza sin haber dado, si vuela. */
     public double flies() { return 0; }
 
+    /** Cuántos lanza a la vez, como mucho, si el dibujo sigue a cada uno por su lado ({@link Cast#swarm}). Con uno, 0. */
+    public int swarm() { return 0; }
+
+    /** Si lo que lanza puede atravesar a alguien y seguir: cada uno al que da está en {@link Cast#bites}, y cuándo se deshace, en {@link Cast#gone}. */
+    public boolean pierces() { return false; }
+
+    /** De los que lanzan varios que cuentan como un solo golpe: a cuántos bloques del primero puede dar el segundo sin que se dibuje otra vez. */
+    public double merges() { return 0; }
+
     /** Si el dibujo se gira hacia quien lo recibe, aunque quien lo lanza mirase un poco a otro lado. */
     public boolean turns() { return false; }
 

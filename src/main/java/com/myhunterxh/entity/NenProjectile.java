@@ -4,6 +4,7 @@ import com.myhunterxh.boss.fight.BossBrain;
 import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
+import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.hatsu.HatsuImpact;
 import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuTechnique;
@@ -67,9 +68,9 @@ public class NenProjectile extends Projectile implements GeoEntity {
     private static final EntityDataAccessor<Boolean> DATA_HIDDEN =
             SynchedEntityData.defineId(NenProjectile.class, EntityDataSerializers.BOOLEAN);
 
-    /** Lo dibuja el Hatsu del que sale: ni bola ni estela para quien vea lo 3D. */
-    private static final EntityDataAccessor<Boolean> DATA_DRAWN =
-            SynchedEntityData.defineId(NenProjectile.class, EntityDataSerializers.BOOLEAN);
+    /** El Hatsu que lo dibuja, si tiene su propio aspecto: ni bola ni estela para quien vea lo 3D. Vacío, ninguno. */
+    private static final EntityDataAccessor<String> DATA_LOOK =
+            SynchedEntityData.defineId(NenProjectile.class, EntityDataSerializers.STRING);
 
     // Modelo 3D GeckoLib (orbe de aura): gira y late en bucle.
     private static final RawAnimation SPIN = RawAnimation.begin().thenLoop("spin");
@@ -77,7 +78,7 @@ public class NenProjectile extends Projectile implements GeoEntity {
 
     /** Vida maxima en ticks: si no impacta, se disipa (evita proyectiles eternos). */
     private static final int MAX_LIFE = 80;
-    /** Si lo dibuja un Hatsu, lo que tarda en reventar desde que llega, en ticks. */
+    /** Si lo dibuja un Hatsu, lo que tarda en reventar desde que llega, en ticks, si no dice otra cosa. */
     private static final int BURSTS = 5;
 
     private float damage = 6.0F;
@@ -107,7 +108,9 @@ public class NenProjectile extends Projectile implements GeoEntity {
     private net.minecraft.core.particles.ParticleOptions trailAccent = null; // acento tematico de la estela
     private final String technique = HatsuTechnique.casting(); // de qué Hatsu salió
     private Set<UUID> hitEntities = new HashSet<>();
-    private String look = ""; // el Hatsu que lo dibuja, si tiene su propio aspecto
+    private float charge = 1.0F; // con cuánta carga salió: solo para dibujarlo
+    private int bursts = BURSTS; // cuánto tarda en abrirse el suelo desde que da, en ticks
+    private boolean silent = false; // no avisa de dónde da: cada cliente lo sigue solo
 
     public NenProjectile(EntityType<? extends NenProjectile> type, Level level) {
         super(type, level);
@@ -232,22 +235,39 @@ public class NenProjectile extends Projectile implements GeoEntity {
     public boolean isHiddenAura() { return this.entityData.get(DATA_HIDDEN); }
     public NenProjectile setHiddenAura(boolean value) { this.entityData.set(DATA_HIDDEN, value); return this; }
 
-    public boolean isDrawn() { return this.entityData.get(DATA_DRAWN); }
+    public boolean isDrawn() { return !look().isEmpty(); }
+    /** El Hatsu que lo dibuja, o vacío. */
+    public String look() { return this.entityData.get(DATA_LOOK); }
 
     /** Lo último al crearlo: desde aquí lo dibuja {@code technique}, y se avisa de que ha salido y de dónde da. */
-    public NenProjectile drawnAs(String technique) {
-        if (!HatsuLook.has(technique) || !(getOwner() instanceof ServerPlayer owner)) return this;
-        look = technique;
-        this.entityData.set(DATA_DRAWN, true);
-        HatsuLook.blow(owner, look).reach(splashRadius).flying().send();
+    public NenProjectile drawnAs(String technique) { return drawnAs(technique, 1.0F, BURSTS); }
+
+    /** @param bursts lo que tarda en abrirse el suelo desde que da, en ticks: cuando revienta lo que se ve */
+    public NenProjectile drawnAs(String technique, float charge, int bursts) {
+        if (drawnWith(technique, charge, bursts).isDrawn() && getOwner() instanceof ServerPlayer owner) HatsuLook.blow(owner, technique).charge(charge).reach(splashRadius).flying().send();
         return this;
+    }
+
+    /** Sale con otro, que es quien ha avisado: este solo dice dónde da. */
+    public NenProjectile drawnWith(String technique, float charge, int bursts) {
+        if (!HatsuLook.has(technique) || !(getOwner() instanceof ServerPlayer)) return this;
+        this.charge = charge;
+        this.bursts = bursts;
+        this.entityData.set(DATA_LOOK, technique);
+        return this;
+    }
+
+    /** Uno de muchos: ni siquiera dice dónde da. Cada cliente lo sigue solo, o ya sabe dónde caerá. */
+    public NenProjectile drawnAmong(String technique) {
+        silent = true;
+        return drawnWith(technique, 1.0F, 0);
     }
 
     /** Cambia de dueño y de rumbo: ya no puede dar a su nuevo dueño y sí a los demás. */
     public void redirect(Entity newOwner, Vec3 velocity) {
         if (isDrawn()) { // ya no es de quien lo dibujaba: vuelve a verse como una bola
-            if (getOwner() instanceof ServerPlayer owner) HatsuLook.over(owner, look);
-            this.entityData.set(DATA_DRAWN, false);
+            if (!silent && getOwner() instanceof ServerPlayer owner) HatsuLook.over(owner, look());
+            this.entityData.set(DATA_LOOK, "");
         }
         setOwner(newOwner);
         setHiddenAura(false);
@@ -257,18 +277,19 @@ public class NenProjectile extends Projectile implements GeoEntity {
         this.hasImpulse = true;
     }
 
-    /** Una barrera se lo devuelve a quien lo lanzó. Los balones que hay que devolver a mano y las bolas de un entrenamiento, no. */
-    public void bounce(ServerPlayer by) {
-        if (harmless || isReturnable()) return;
-        if (isHiddenAura() && !Unseen.looks(by)) return; // la barrera no devuelve lo que no se ha visto venir
+    /** Una barrera se lo devuelve a quien lo lanzó. Los balones que hay que devolver a mano y las bolas de un entrenamiento, no. Dice si lo ha parado. */
+    public boolean bounce(ServerPlayer by) {
+        if (harmless || isReturnable()) return false;
+        if (isHiddenAura() && !Unseen.looks(by)) return false; // la barrera no devuelve lo que no se ha visto venir
         if (onStrike != null || !(getOwner() instanceof LivingEntity from)) {
             discard(); // lleva algo más que daño, o no hay a quién devolvérselo
-            return;
+            return true;
         }
         fromBoss = false;
         impactCrater = false;
         craterRadius = 0;
         redirect(by, from.getBoundingBox().getCenter().subtract(position()).normalize().scale(Math.max(0.8, getDeltaMovement().length())));
+        return true;
     }
 
     @Override
@@ -339,7 +360,7 @@ public class NenProjectile extends Projectile implements GeoEntity {
         builder.define(DATA_SCALE, 1.0F);
         builder.define(DATA_RETURNABLE, false);
         builder.define(DATA_HIDDEN, false);
-        builder.define(DATA_DRAWN, false);
+        builder.define(DATA_LOOK, "");
     }
 
     @Override
@@ -579,8 +600,14 @@ public class NenProjectile extends Projectile implements GeoEntity {
             boolean drawn = isDrawn() && owner != null;
             HatsuTechnique.asHatsu(technique, () -> NenImpact.apply(sl, pos, nenType, owner, damage, drawn));
             if (drawn) {
-                HatsuLook.Blow blow = HatsuLook.blow(owner, look).reach(splashRadius).lasts(NenImpact.CHAINED).crater(net.minecraft.core.BlockPos.containing(pos), craterRadius, 1, BURSTS);
-                (struck == null ? blow.at(pos) : blow.on(struck)).send();
+                net.minecraft.core.BlockPos hole = net.minecraft.core.BlockPos.containing(pos);
+                // El Emisor revienta siempre; los demás, si lo dice la técnica.
+                int wide = craterRadius > 0 ? craterRadius : impactCrater || nenType == NenType.EMITTER ? NenConfig.COMMON.impactExplosionRadius.get() : 0;
+                if (silent) HatsuLook.later(bursts, () -> HatsuImpact.crater(sl, hole, wide));
+                else {
+                    HatsuLook.Blow blow = HatsuLook.blow(owner, look()).charge(charge).reach(splashRadius).lasts(NenImpact.CHAINED).crater(hole, wide, 1, bursts);
+                    (struck == null ? blow.at(pos) : blow.on(struck)).send();
+                }
             } else if (craterRadius > 0) HatsuImpact.crater(sl, net.minecraft.core.BlockPos.containing(pos), craterRadius);
             else if (impactCrater) HatsuImpact.blast(sl, pos);
             if (impactWitherTicks > 0 && impactWitherRadius > 0.0) {

@@ -120,6 +120,11 @@ public final class HatsuRenderer {
         Vec3 flown;
         /** Los ticks que hace que ya no está. */
         int missing;
+        /** De los que atraviesan: cuándo se ha deshecho, y a quién más le ha dado, con su momento. */
+        double gone = Double.NaN;
+        final List<Bite> bites = new ArrayList<>();
+        /** De los que lanzan varios, cada uno. */
+        final List<Flight> flights = new ArrayList<>();
         /** Hasta dónde llega, en bloques, y lo que se le queda a quien lo recibe, en segundos. */
         double reach, lasts;
         /** A quién le ha dado, o {@link HatsuHitPacket#WALL} o {@link HatsuHitPacket#NOBODY}; dónde estaba entonces y la última vez que se le vio, lo que mide, y dónde se abre el suelo. */
@@ -161,6 +166,18 @@ public final class HatsuRenderer {
 
         /** Segundos desde algo que se ha sabido en {@code tick}, o -1 si no ha pasado. */
         static double since(double tick, double time) { return Double.isNaN(tick) ? -1 : (time - tick) / 20 + HEAD_START; }
+    }
+
+    private record Bite(Vec3 at, double when) {}
+
+    /** Uno de los varios que lanza un Hatsu: por dónde ha pasado, tick a tick y de ahora hacia atrás, y cuándo ha acabado. */
+    private static final class Flight {
+        static final int TAIL = 8;
+        final NenProjectile bolt;
+        final List<Vec3> been = new ArrayList<>();
+        double down = Double.NaN;
+
+        Flight(NenProjectile bolt) { this.bolt = bolt; }
     }
 
     // ── Lo que se sabe de cada uno ───────────────────────────────────────────
@@ -239,6 +256,7 @@ public final class HatsuRenderer {
                 s.reach = h.reach();
             }
             case HIT -> {
+                if (isMore(p.getId(), h, fx, now)) return;
                 Show s = last(p.getId(), h.technique(), x -> !x.isFree() || x.isLoose() && (x.flying || now - x.freed <= LATE));
                 boolean late = s == null && fx.flies() > 0;
                 if (s == null) s = add(p, h.technique(), fx, h.color());
@@ -295,6 +313,29 @@ public final class HatsuRenderer {
                 else s.over = now;
             }
         }
+    }
+
+    /** El mismo golpe, que sigue: uno que atraviesa y le da a otro, o el segundo de dos que llegan juntos. */
+    private static boolean isMore(int who, HatsuHitPacket h, HatsuFx fx, double now) {
+        if (fx.pierces()) {
+            Show s = last(who, h.technique(), x -> x.flying && x.struck != null && (Double.isNaN(x.gone) || now - x.gone <= LATE));
+            if (s == null) return false;
+            Vec3 at = h.at().add(0, Minecraft.getInstance().level.getEntity(h.targetId()) instanceof Entity e ? e.getBbHeight() * 0.54 : 0, 0);
+            s.bites.add(new Bite(at, now));
+            knock(s, at);
+            return true;
+        }
+        return fx.merges() > 0 && last(who, h.technique(), x -> x.flying && x.struck != null && now - x.landed < 10 && x.struck.distanceTo(h.at()) < fx.merges()) != null;
+    }
+
+    /** Cómo suena al dar, otra vez y en otro sitio. */
+    private static void knock(Show s, Vec3 at) {
+        for (HatsuFx.Cue cue : s.fx.cues()) if (cue.when() == HatsuFx.When.HIT && cue.at() < 0.05) play(cue, at);
+    }
+
+    private static void play(HatsuFx.Cue cue, Vec3 at) {
+        SoundEvent sound = BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.withDefaultNamespace(cue.sound()));
+        if (sound != null) Minecraft.getInstance().level.playLocalSound(at.x, at.y, at.z, sound, SoundSource.PLAYERS, cue.volume(), cue.pitch(), false);
     }
 
     private static Show add(Player p, String technique, HatsuFx fx, int color) {
@@ -395,14 +436,13 @@ public final class HatsuRenderer {
             if (!s.isOver() && !gone) s.ground = ground(mc.level, who.position());
             return;
         }
-        if (s.flying && s.isLoose()) {
-            if (s.bolt == null && now - s.freed < 10) {
-                for (Entity e : mc.level.entitiesForRendering()) {
-                    if (e instanceof NenProjectile b && b.isDrawn() && b.getOwner() == who && SHOWS.stream().noneMatch(x -> x.bolt == b)) s.bolt = b;
-                }
-            }
+        if (s.flying && s.fx.swarm() > 0) swarm(mc, s, who, now);
+        else if (s.flying && (s.isLoose() || s.fx.pierces() && Double.isNaN(s.gone))) {
+            if (s.bolt == null && now - s.freed < 10) for (Entity e : mc.level.entitiesForRendering()) if (isNew(s, e, who)) s.bolt = (NenProjectile) e;
+            boolean lost = s.bolt != null && (s.bolt.isRemoved() || !s.bolt.isDrawn());
+            if (lost && s.struck != null) s.gone = now;
             // Se ha perdido por el camino sin dar en nada. Al aviso de que ha dado se le deja un momento.
-            if (s.bolt != null && (s.bolt.isRemoved() || !s.bolt.isDrawn()) && ++s.missing > LATE) s.landed = now;
+            else if (lost && ++s.missing > LATE) s.landed = now;
         }
         if (gone && s.lasts > 0 && s.struck == null && !s.isOver()) s.over = now;
         if (!s.isWaiting()) return;
@@ -410,6 +450,29 @@ public final class HatsuRenderer {
         if (gone && s.prey != HatsuHitPacket.WALL || s.prey >= 0 && (prey == null || !prey.isAlive())) s.over = now;
         // Se ha ido muy arriba o muy abajo: el suelo que cuenta es el suyo.
         else if (prey != null && Math.abs(prey.getY() - s.origin.y) > 2 && s.fx.turns()) s.origin = new Vec3(s.origin.x, prey.getY(), s.origin.z);
+    }
+
+    /** ¿Es de este, y aún no lo sigue nadie? */
+    private static boolean isNew(Show s, Entity e, Entity who) {
+        return e instanceof NenProjectile b && b.look().equals(s.technique) && b.getOwner() == who && SHOWS.stream().noneMatch(x -> x.bolt == b || x.flights.stream().anyMatch(f -> f.bolt == b));
+    }
+
+    /** De los que lanzan varios, cada uno por su lado: el golpe es donde se deja de ver. */
+    private static void swarm(Minecraft mc, Show s, Entity who, double now) {
+        if (now - s.freed < 10) for (Entity e : mc.level.entitiesForRendering()) if (s.flights.size() < s.fx.swarm() && isNew(s, e, who)) s.flights.add(new Flight((NenProjectile) e));
+        boolean all = !s.flights.isEmpty();
+        for (Flight f : s.flights) {
+            if (!Double.isNaN(f.down)) continue;
+            if (f.bolt.isRemoved() || !f.bolt.isDrawn()) {
+                f.down = now;
+                if (!f.been.isEmpty()) knock(s, f.been.getFirst());
+                continue;
+            }
+            all = false;
+            f.been.addFirst(f.bolt.position().add(0, f.bolt.getBbHeight() / 2, 0));
+            if (f.been.size() > Flight.TAIL) f.been.removeLast();
+        }
+        if (all && Double.isNaN(s.landed)) s.landed = now;
     }
 
     private static void listen(Minecraft mc, Show s, double now) {
@@ -433,9 +496,8 @@ public final class HatsuRenderer {
             if (late < 0) continue;
             s.heard |= 1L << k;
             if (late > DEAF) continue;
-            SoundEvent sound = BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.withDefaultNamespace(cue.sound()));
             Vec3 at = s.target != null && (cue.when() == HatsuFx.When.HIT || cue.when() == HatsuFx.When.AGAIN) ? s.target : s.feet;
-            if (sound != null) mc.level.playLocalSound(at.x, at.y + 1, at.z, sound, SoundSource.PLAYERS, cue.volume(), cue.pitch(), false);
+            play(cue, at.add(0, 1, 0));
         }
     }
 
@@ -506,8 +568,26 @@ public final class HatsuRenderer {
         double[] placed = Space.mul(new double[] {tc, 0, -ts, c.feet[0], 0, 1, 0, c.feet[1], ts, 0, tc, c.feet[2]}, Space.scale(s.scale));
         c.body = new double[s.body.length][];
         for (int i = 0; i < c.body.length; i++) c.body[i] = Space.mul(placed, s.body[i]);
-        if (s.bolt != null && !s.bolt.isRemoved() && s.struck == null) s.flown = s.bolt.getPosition(partial).add(0, s.bolt.getBbHeight() / 2, 0);
-        if (s.flown != null) c.flown = in(s, s.flown, cos, sin);
+        if (s.bolt != null && !s.bolt.isRemoved() && (s.struck == null || s.fx.pierces())) s.flown = s.bolt.getPosition(partial).add(0, s.bolt.getBbHeight() / 2, 0);
+        // Parado para una foto, los que atraviesan van por donde les tocaría: el de verdad ya está lejos.
+        boolean real = Double.isNaN(still);
+        if (s.flown != null && (real || !s.fx.pierces())) c.flown = in(s, s.flown, cos, sin);
+        c.gone = Double.isNaN(s.gone) ? -1 : (s.gone - s.freed) / 20 + HEAD_START;
+        c.bites = new double[real ? s.bites.size() : 0][];
+        for (int i = 0; i < c.bites.length; i++) {
+            double[] at = in(s, s.bites.get(i).at, cos, sin);
+            c.bites[i] = new double[] {at[0], at[1], at[2], (s.bites.get(i).when - s.freed) / 20 + HEAD_START};
+        }
+        List<Flight> seen = s.flights.stream().filter(f -> !f.been.isEmpty()).toList();
+        c.swarm = new double[seen.size()][][];
+        c.down = new double[seen.size()];
+        for (int i = 0; i < c.down.length; i++) {
+            Flight f = seen.get(i);
+            boolean fell = !Double.isNaN(f.down);
+            c.down[i] = fell ? (f.down - s.freed) / 20 + HEAD_START : -1;
+            c.swarm[i] = new double[f.been.size()][];
+            for (int k = 0; k < c.swarm[i].length; k++) c.swarm[i][k] = in(s, k > 0 || fell ? f.been.get(k) : f.bolt.getPosition(partial).add(0, f.bolt.getBbHeight() / 2, 0), cos, sin);
+        }
         boolean known = s.isFree() && !Double.isNaN(s.landed);
         if (s.spot != null && (known || !s.isFree())) c.spot = in(s, s.spot, cos, sin);
         if (known) c.crater = s.crater;
@@ -581,7 +661,7 @@ public final class HatsuRenderer {
         Vec3 cam = event.getCamera().getPosition();
         for (Show s : SHOWS) {
             boolean mine = isMine(mc, s.who);
-            AABB room = new AABB(s.origin, s.feet).minmax(new AABB(s.origin, s.target != null ? s.target : s.flown != null ? s.flown : s.origin)).inflate(14).expandTowards(0, 20, 0);
+            AABB room = new AABB(s.origin, s.feet).minmax(new AABB(s.origin, s.target != null ? s.target : s.origin)).minmax(new AABB(s.origin, s.flown != null ? s.flown : s.origin)).inflate(s.flights.isEmpty() ? 14 : 30).expandTowards(0, 20, 0);
             if (!mine && (Math.min(s.origin.distanceToSqr(cam), s.feet.distanceToSqr(cam)) > HatsuLook.FAR * HatsuLook.FAR || !event.getFrustum().isVisible(room))) continue;
             AbstractClientPlayer who = mc.level.getEntity(s.who) instanceof AbstractClientPlayer p ? p : null;
             if (who != null && !mine && who.isInvisibleTo(mc.player) && !s.fx.stays()) continue;

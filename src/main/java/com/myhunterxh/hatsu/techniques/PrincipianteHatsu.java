@@ -147,13 +147,14 @@ public final class PrincipianteHatsu {
                 // Puno a distancia: PROYECTIL recto de aura; a plena carga traspasa un objetivo.
                 float dmg = scaledCharged(8.0F, pct);
                 // Aura del Emisor saliendo de la palma + estela de "puño de aura" en el proyectil.
-                com.myhunterxh.hatsu.NenFlavor.handBurst(p,
-                        new com.myhunterxh.particle.AuraParticleOptions(type().getColor()), 6);
+                HatsuLook.before(() -> com.myhunterxh.hatsu.NenFlavor.handBurst(p,
+                        new com.myhunterxh.particle.AuraParticleOptions(type().getColor()), 6));
                 com.myhunterxh.entity.NenProjectile pr =
                         com.myhunterxh.entity.NenProjectile.shoot(p, type(), dmg, 1.8F + pct * 0.6F, false);
                 pr.setTrailAccent(com.myhunterxh.hatsu.Dust.of(type().getColor(), 1.5F));
                 pr.setRenderScale(0.85F + pct * 0.7F); // más grande cuanto más se cargó
                 if (pct > 0.5F) pr.setPierce(1);
+                pr.drawnAs(id(), pct, 1);
                 return true;
             }
         });
@@ -169,11 +170,14 @@ public final class PrincipianteHatsu {
                 if (target == null) return elapsed > 0 ? false : fail(p, "healthy");
                 target.heal(1.0F);
                 ServerLevel level = p.serverLevel();
-                NenFlavor.handBurst(p, new AuraParticleOptions(0x55FF99), 3);
-                if (target != p) NenFlavor.tetherToEntity(p, target, Dust.of(0x55FF99, 0.8F));
-                burst(p, target.position(), 0x55FF99, 6);
-                level.sendParticles(ParticleTypes.HEART,
-                        target.getX(), target.getY() + target.getBbHeight() * 0.6, target.getZ(), 1, 0.3, 0.4, 0.3, 0.0);
+                HatsuLook.blow(p, id()).on(target).pulse().reach(8.0).send();
+                HatsuLook.before(() -> {
+                    NenFlavor.handBurst(p, new AuraParticleOptions(0x55FF99), 3);
+                    if (target != p) NenFlavor.tetherToEntity(p, target, Dust.of(0x55FF99, 0.8F));
+                    burst(p, target.position(), 0x55FF99, 6);
+                    level.sendParticles(ParticleTypes.HEART,
+                            target.getX(), target.getY() + target.getBbHeight() * 0.6, target.getZ(), 1, 0.3, 0.4, 0.3, 0.0);
+                });
                 return true;
             }
             /** El más malherido a ocho bloques: tú, otro jugador con el que no te estés pegando o uno de los tuyos. */

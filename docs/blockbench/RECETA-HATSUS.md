@@ -18,6 +18,10 @@ Lo aprendido con la Roca del Jajanken, para que los demás salgan antes y con la
 
 *El segundo lote: lo que se conjura. Fuera del juego.*
 
+![Los catorce del tercer lote](../img/hatsu-lote3.jpg)
+
+*El tercer lote: lo que se lanza. Fuera del juego.*
+
 **Cada Hatsu se escribe una sola vez.** Su dibujo no sabe nada de Minecraft: pide las cosas a un `Stage`. Uno es el ensayo, que hace las fotos y los vídeos; el otro es el juego (`client/render/hatsu/HatsuStage`). Así lo que se enseña fuera es lo
 que sale dentro.
 
@@ -190,10 +194,14 @@ Cuando el autor diga que sí a uno:
 | `.on(quien)` · `.all(todos)` · `.at(sitio)` | A quién le ha dado, o el bloque en el que se ha parado |
 | `.out(los suyos)` | Los que ha sacado él, en el orden en que salen |
 | `.charge(pct)` · `.reach(bloques)` · `.lasts(ticks)` | Cuánto iba cargado, hasta dónde llega y lo que se queda puesto |
-| `.flying()` | Ha salido y va por el aire. El golpe lo manda después su proyectil, con `NenProjectile.drawnAs(id)` |
+| `.flying()` | Ha salido y va por el aire. El golpe lo manda después su proyectil |
+| `NenProjectile.drawnAs(id, carga, ticks)` | Avisa de que sale y de dónde da. Los ticks, lo que tarda en abrirse el suelo desde que da: cuando revienta lo que se ve |
+| `NenProjectile.drawnWith(id, carga, ticks)` | Sale con otro que ya ha avisado (el segundo orbe): solo dice dónde da |
+| `NenProjectile.drawnAmong(id)` | Uno de muchos (las balas, las estrellas): no dice nada. Quien mira sigue cada bala él solo, y el suelo se abre en el momento |
 | `.again()` | El segundo toque |
 | `.pulse()` | **Uno por golpe en los que se mantienen.** Si pasa segundo y medio sin ninguno, el dibujo se acaba solo |
 | `.crater(…)` | El agujero, y cuántos ticks después se abre |
+| `.opened(centro, radio)` | El agujero lo abren otros (las estrellas, al caer): solo dice cuánto, para dibujarlo |
 | `HatsuLook.sparks(…)` | Las chispas de una pieza que usan varios (una zona, una atadura): solo se quitan si el que la usa ya tiene dibujo |
 | `HatsuLook.over(p, id)` | Se acaba antes de tiempo: se pasó el segundo toque, o lo que volaba se perdió |
 
@@ -206,6 +214,9 @@ Cuando el autor diga que sí a uno:
 | `turns()` | Se gira hacia quien lo recibe, aunque mirases un poco a otro lado | No |
 | `busy(c)` | Hasta cuándo manda en el cuerpo y en el aura de quien lo lanza | Hasta que acaba |
 | `bites()` | De los que se mantienen: solo hace su gesto si el golpe le da a alguien | No: en todos |
+| `swarm()` | Cuántos lanza y se siguen de uno en uno. Llegan en `c.swarm` y `c.down` | 0: ninguno |
+| `pierces()` | Atraviesa a la gente: el dibujo sigue al de verdad, y cada mordisco llega en `c.bites` | No |
+| `merges()` | A cuántos bloques un segundo golpe es el mismo que el primero | 0: son dos |
 | `follows()` | Va con quien lo lanza aunque ya lo haya soltado | No: se queda donde lo soltó |
 | `stays()` | Se sigue viendo aunque quien lo lanza se haga invisible | No |
 | `hands()` | Hasta cuándo ocupa las manos en primera persona | 0,5 s |
@@ -247,6 +258,9 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 | De noche, lo hecho de aura parecía de plástico | Solo brillaban los cantos | Más luz en `_glowmask`, y más todavía en lo que tiene que verse de lejos |
 | Lo enorme se veía pequeño en la foto | La cámara estaba para una persona | Su cámara en `ensayos`, a tres veces lo que alcanza |
 | Un muro de cristal verde debajo de las placas | Los bloques que paran el golpe eran de cristal | Un bloque propio que no se dibuja, y el suelo del dibujo no lo cuenta |
+| La lanza, flotando encima de quien la llevaba clavada | Al abrirse el suelo, él bajaba y ella no | Desde el golpe, lo que se queda clavado va con `c.target` |
+| La figura del suelo, invisible | Los trozos de alrededor la tapaban, y el agujero se la llevaba | Flota donde estaba el suelo, y los trozos vuelan bajos |
+| La explosión, más pequeña que su agujero | El ensayo tenía un cráter de mentira | En `ensayos`, el `crater` de verdad: sale de la técnica |
 | Dos dibujos «iguales» no lo eran | Retocar una pieza común cambia los que ya la usan | `dibujar.py iguales` antes de cada commit |
 
 ## Los 68, por parecido
@@ -292,20 +306,20 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Bola de Nen (`nen_ball`) | `proyectil` | Avanzado | Una bola con otra dentro | Pesa: sale despacio y hunde lo que toca |
-| Puño de Nen a distancia (`nen_punch_ranged`) | `proyectil` | Principiante | Un puño de aura con su muñeca | Sale girando como un tornillo y atraviesa |
-| Volea de Nen (`nen_volley`) | `proyectil` | Avanzado | De tres a seis estrellas pequeñas | Se abren en abanico y cada una tuerce hacia el suyo |
-| Lluvia de Estrellas (`star_rain`) | `proyectil` | Maestro | Siete estrellas gordas de cinco puntas | Caen una detrás de otra, la del centro la última |
-| Bomba Rosa (`rose_bomb`) | `proyectil` | Maestro | Un capullo de rosa cerrado | Cae en arco girando y al dar se abre pétalo a pétalo |
-| Lanza de Sangre (`blood_lance`) | `proyectil` | Avanzado | Una lanza larga de dos puntas, con gotas | Va recta y al dar vuelve un hilo rojo hasta ti |
-| Ripper Cyclotron (`ripper_cyclotron`) | `proyectil` | Maestro | Un disco con dientes | Se le da cuerda girando el brazo; muerde el suelo por donde pasa |
-| Doble Orbe (`double_orb`) | `proyectil` | Maestro | Dos bolas unidas por un hilo | Salen de cada mano, se cruzan girando y se funden al llegar |
-| Onda de Nen (`nen_wave`) | `rayo` | Principiante | Un chorro ancho que se abre | Empuja sin parar, con ondas que lo recorren hacia fuera |
-| Absorción de Nen (`nen_absorption`) | `rayo` | Maestro | Hebras que van hacia ti, no hacia él | El aura del otro se le despega y te entra por la mano |
-| Nen Médico (`medical_nen`) | `rayo` | Principiante | Una cinta lisa y tranquila | Late despacio y al llegar se reparte como agua |
-| Radiación de Aura (`aura_radiation`) | `onda` | Maestro | Un sol bajo de rayos cortos | Late una vez y lo que toca se queda manchado |
-| Campo de Llamas (`flame_field`) | `zona` | Avanzado | Llamas altas dentro de un aro bajo | Prende desde el centro y las llamas se inclinan todas a la vez |
-| Galería del Diablo (`devils_gallery`) | `conjuro` | Avanzado | Cartas negras en semicírculo | Giran delante de ti; la que para algo se da la vuelta y lo devuelve |
+| Bola de Nen (`nen_ball`) · **en el juego** | `proyectil` | Avanzado | Una bola de ocho cascos con otra encendida dentro | Pesa: hunde el suelo por donde pasa, se aplasta y revienta |
+| Puño de Nen a distancia (`nen_punch_ranged`) · **en el juego** | `proyectil` | Principiante | Un puño de aura con su muñeca y sus alerones | Sale girando como un tornillo y, cargado, atraviesa |
+| Volea de Nen (`nen_volley`) · **en el juego** | `proyectil` | Avanzado | De tres a seis estrellas pequeñas | Se abren en abanico y cada una tuerce hacia el suyo |
+| Lluvia de Estrellas (`star_rain`) · **en el juego** | `proyectil` | Maestro | Una constelación en el cielo y siete estrellas gordas | Caen ardiendo de su punta; la figura se queda flotando sobre el agujero |
+| Bomba Rosa (`rose_bomb`) · **en el juego** | `proyectil` | Maestro | Una rosa abierta del tamaño de una casa | Se clava, calla un instante, se abre en quince pétalos y revienta |
+| Lanza de Sangre (`blood_lance`) · **en el juego** | `proyectil` | Avanzado | Una lanza larga con espinas en espiral | Va recta, se queda clavada y te devuelve gotas por un hilo |
+| Ripper Cyclotron (`ripper_cyclotron`) · **en el juego** | `proyectil` | Maestro | Un disco de dieciséis dientes | Abre una zanja, muerde, cruza a quien pilla y sigue |
+| Doble Orbe (`double_orb`) · **en el juego** | `proyectil` | Maestro | Dos bolas en su jaula, una en cada mano | Se dan vueltas al volar, se tocan y revientan en cruz |
+| Onda de Nen (`nen_wave`) · **en el juego** | `rayo` | Principiante | Un embudo de aros | Los aros corren hacia fuera; dos veces por segundo, uno más gordo |
+| Absorción de Nen (`nen_absorption`) · **en el juego** | `rayo` | Maestro | Un cable trenzado y un remolino negro en la palma | El aura viaja a bultos hacia ti, y al final te revienta encima |
+| Nen Médico (`medical_nen`) · **en el juego** | `rayo` | Principiante | Una cinta doble y tranquila, verde | Da una vuelta al herido y se reparte como agua, a latidos |
+| Radiación de Aura (`aura_radiation`) · **en el juego** | `onda` | Maestro | Un sol sobre tu cabeza | Se te cae encima, late una vez y se pone en su agujero |
+| Campo de Llamas (`flame_field`) · **en el juego** | `zona` | Avanzado | Llamas altas dentro de un aro | Corre una mecha, el aro se cierra por los dos lados y prende todo |
+| Galería del Diablo (`devils_gallery`) · **en el juego** | `conjuro` | Avanzado | Siete cartas negras en semicírculo | La que para algo se da la vuelta y lo devuelve |
 
 ### Lote 4
 
