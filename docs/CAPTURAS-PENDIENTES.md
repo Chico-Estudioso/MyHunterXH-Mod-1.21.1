@@ -236,6 +236,23 @@ Hay que colocarse a mano, o añadirlas a `beast(…)` en `client/dev/ClientCheck
 | Cambiar de dimensión y morir, fundido | Con el comando y un portal | Las piezas siguen ahí al llegar y no se quedan puestas al morir | ⬜ |
 | No patina | Mirar al Pegaso seguir a alguien andando y corriendo | Las pezuñas no resbalan en el suelo | ⬜ |
 
+## Cerbero
+
+Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-cerbero.png) y [fundido](img/modelo-cerbero-fusion.png). Trabajo **`cliente (bestias)`**.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `bestia-cerbero-aparece`, `-se-abre`, `-quieta` | Aúllan las tres. Después, las cuatro patas pisan, y cada cabeza está a una altura y mira a un sitio | ⬜ |
+| `bestia-cerbero-corre` | Los tres cuellos por delante, y el lomo se dobla | ⬜ |
+| `bestia-cerbero-ataca-1` a `-8` | Las tres se echan atrás **antes** de que el enemigo se ponga rojo, y muerden una detrás de otra | ⬜ |
+| `bestia-cerbero-fundirse-…` (seis) | Salta con las bocas abiertas, te muerde la cabeza y los brazos, y aulláis los tres | ⬜ |
+| `bestia-cerbero-delante`, `-detras` | Se te ve la cara bajo los colmillos. Los puños se leen como dos cabezas | ⬜ |
+| `bestia-cerbero-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, la melena ni los puños | ⬜ |
+| `bestia-cerbero-aire-1`, `-aire-2` | El pelo se eriza y la cadena vuela | ⬜ |
+| `bestia-cerbero-rafaga-…` (seis), `-vuelve` | Una boca detrás de otra, al final las tres, y al acabar no queda ninguna bestia suelta | ⬜ |
+| `bestia-cerbero-manos`, `-manos-golpe-1`, `-golpe-2` | Las dos cabezas, desde tus ojos, no tapan la mira | ⬜ |
+| `bestia-cerbero-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | ⬜ |
+
 ## Dragón
 
 Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-dragon.png) y [fundido](img/modelo-dragon-fusion.png). Trabajo **`cliente (bestias)`**.
