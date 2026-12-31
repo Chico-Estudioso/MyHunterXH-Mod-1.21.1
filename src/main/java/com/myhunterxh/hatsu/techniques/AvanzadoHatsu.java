@@ -3,7 +3,7 @@ package com.myhunterxh.hatsu.techniques;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
 import com.myhunterxh.dimension.ArenaProtection;
-import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.entity.Boss;
 import com.myhunterxh.entity.NenProjectile;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
@@ -71,7 +71,7 @@ public final class AvanzadoHatsu {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 LivingEntity t = Aim.target(p, 10.0);
                 if (t == null) return fail(p, "target");
-                if (t instanceof NenMentor mentor && mentor.isBoss()) return fail(p, "will");
+                if (Boss.is(t)) return fail(p, "will");
                 ServerLevel level = p.serverLevel();
                 String what;
                 int lasts;

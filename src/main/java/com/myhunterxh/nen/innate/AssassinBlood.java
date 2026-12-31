@@ -2,7 +2,7 @@ package com.myhunterxh.nen.innate;
 
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
-import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.entity.Boss;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.MobMinds;
@@ -62,7 +62,7 @@ final class AssassinBlood {
 
     /** ¿Sabe que está ahí? A un jefe no se le pilla despistado: hay que esconderse. */
     private static boolean notices(LivingEntity target, ServerPlayer p) {
-        if (target instanceof NenMentor mentor && mentor.isBoss() || target.getLastHurtByMob() == p) return true;
+        if (Boss.is(target) || target.getLastHurtByMob() == p) return true;
         if (target instanceof Mob mob) return mob.getTarget() == p;
         return target instanceof Player q && q.getLookAngle().dot(p.getEyePosition().subtract(q.getEyePosition()).normalize()) > 0.2 && q.hasLineOfSight(p);
     }

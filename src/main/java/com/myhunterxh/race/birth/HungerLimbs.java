@@ -1,6 +1,6 @@
 package com.myhunterxh.race.birth;
 
-import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.entity.Boss;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
 import com.myhunterxh.hatsu.HatsuLook;
@@ -125,7 +125,7 @@ public final class HungerLimbs extends BirthHatsu {
         if (s.limbsLeft(now) <= 0 || !s.parry(now, cfg().birthLimbsParry.get())) return 1;
         strike(p, s, by);
         p.level().playSound(null, p.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.8F, 0.7F);
-        return by instanceof NenMentor mentor && mentor.isBoss() ? 0.5F : 0;
+        return Boss.is(by) ? 0.5F : 0;
     }
 
     /** Contra una pared, sube; agachado, se queda agarrado. En su cliente es lo que lo mueve; en el servidor, lo que hace que no se caiga. */
