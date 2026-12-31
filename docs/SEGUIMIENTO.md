@@ -9,9 +9,9 @@
 | | |
 |---|---|
 | **Recién hecho** | Los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **las otras bestias**, ahora que los 68 Hatsus tienen su aspecto: tocan el grifo y el dragón, que salen del Pegaso. En el resto del mod, en pausa hasta que el autor avise: [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada, que se libera, y la apagada, que se vuelve a encender |
+| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **las otras bestias**, ahora que los 68 Hatsus tienen su aspecto: las ocho que faltaban, del Grifo al Bloop, están en el juego (#344), a la espera de que el autor diga si se juntan. Después, **las Calamidades**. En el resto del mod, en pausa hasta que el autor avise: [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada, que se libera, y la apagada, que se vuelve a encender |
 | **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T296 y T300–T378 |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · **decir si las otras ocho bestias entran en `main`** (#344) · probar T11, T13–T296 y T300–T402 |
 
 ## Cómo se lee
 
@@ -506,7 +506,7 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | HV3 | Lote 3: lo que se lanza (14) | 🔀 Aprobado por el autor y en `main` (#339) |
 | HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | 🔀 Aprobado por el autor y en `main` (#340) |
 | HV5 | Lote 5: agujas, hilos y lo que engaña (15) | 🔀 Aprobado por el autor y en `main` (#342) |
-| HV6 | Lote 6: los seis de nacimiento | 🔀 #343, en borrador. Aprobado en imagen y en el juego; falta el visto bueno del autor para juntarlo |
+| HV6 | Lote 6: los seis de nacimiento | 🔀 #343, en `main`. Aprobado por el autor el 2026-12-31. Sin jugar |
 
 
 
@@ -516,7 +516,7 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 |---|---|---|
 | E1 | Modelos del Corazón Carmesí | ⬜ |
 | E2 | Modelo del Primero | ⬜ Antes, bocetos: lo elige el autor |
-| E3 | 9 bestias de Nen | 🔨 1 de 9: el Pegaso 🔀 #333, sin aprobar. Las demás, después del aura y los Hatsus |
+| E3 | 9 bestias de Nen | 🔀 Las 9, sin aprobar: el Pegaso (#333) y, en el PR de las bestias (#344), el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra, el Kraken, el Fénix y el Bloop. No se eligen al renacer hasta que lo diga el autor |
 | E4 | Modelos de los Guardianes | ⬜ |
 | E5 | Modelos de los 7 jefes | ⬜ |
 | E6 | Modelos de mentores | ⬜ |
@@ -914,12 +914,117 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T376 | La capa de Minecraft | #332 | 🔀 | Con tu capa, cargando un Hatsu y agachado. ¿Va pegada a la espalda? |
 | T377 | La túnica en la gente de tu clan | #332 | 🔀 | Verlos andar por el pueblo con ella |
 | T378 | Los iconos nuevos | #332 | 🔀 | En el inventario, en la mano y en el Libro de Cartas. ¿Alguno no se entiende o no pega con el resto? |
+| T379 | El Grifo suelto | Bestias | 🔀 | Invocarlo y salir a pelear. ¿Se reconoce de lejos? ¿Se entiende cuándo va a saltar? |
+| T380 | Fundirse con el Grifo | Bestias | 🔀 | `/hxh fusion grifo 100` y la J. Con y sin armadura, y con la túnica puesta |
+| T381 | Las garras en primera persona | Bestias | 🔀 | ¿Molestan para apuntar? ¿Se nota que son garras? |
+| T382 | El Dragón suelto | Bestias | 🔀 | Invocarlo y salir a pelear. ¿Parece pesado? ¿Se entiende cuándo va a morder? |
+| T383 | Fundirse con el Dragón | Bestias | 🔀 | `/hxh fusion dragon 100` y la J. Con y sin armadura, y con la túnica puesta. ¿Se ve el horno del pecho? |
+| T384 | El Dragón en primera persona y en la ráfaga | Bestias | 🔀 | ¿Las zarpas y las alas tapan la mira? ¿Se entiende el coletazo del final? |
+| T385 | El Cerbero suelto | Bestias | 🔀 | Invocarlo y salir a pelear. ¿Se ve que cada cabeza va a lo suyo? ¿Se entiende cuándo van a morder? |
+| T386 | Fundirse con el Cerbero | Bestias | 🔀 | `/hxh fusion cerbero 100` y la J. Con y sin armadura, y con la túnica puesta. ¿Se entiende que tus puños son dos cabezas? |
+| T387 | El Cerbero en primera persona y en la ráfaga | Bestias | 🔀 | ¿Las dos cabezas tapan la mira? ¿Se ve que muerden por turnos y, al final, las tres a la vez? |
+| T388 | El Kukulkán suelto | Bestias | 🔀 | Invocarlo y salir a pelear. ¿Se desliza o parece que lo arrastran? ¿Se entiende cuándo va a salir? |
+| T389 | Fundirse con el Kukulkán | Bestias | 🔀 | `/hxh fusion kukulkan 100` y la J. Con y sin armadura, y con la túnica puesta. ¿Se ve que lo de la cintura es su cuerpo? |
+| T390 | El Kukulkán en primera persona y en la ráfaga | Bestias | 🔀 | ¿Las plumas de los brazos tapan la mira? ¿Marea la caída en picado del final? |
+| T391 | La Hidra suelta | Bestias | 🔀 | Invocarla y salir a pelear. ¿Se ve que cada cuello va a lo suyo? ¿Se entiende cuándo van a morder? ¿Se nota que otra vigila la espalda? |
+| T392 | Fundirse con la Hidra | Bestias | 🔀 | `/hxh fusion hidra 100` y la J. Con y sin armadura, y con la túnica puesta. ¿Parecen vivas las cuatro de la espalda, o estorban? |
+| T393 | La Hidra en primera persona y en la ráfaga | Bestias | 🔀 | ¿Los colmillos de los nudillos tapan la mira? ¿Se ve que muerden por turnos y, al final, las cinco a la vez? |
+| T394 | El Kraken suelto | Bestias | 🔀 | Invocarlo y salir a pelear. ¿Pisa de verdad con los seis brazos? ¿Se entiende cuándo va a agarrar? ¿Se ve que está contando? |
+| T395 | Fundirse con el Kraken | Bestias | 🔀 | `/hxh fusion kraken 100` y la J. Con y sin armadura, y con la túnica puesta. ¿El faldón estorba al andar? ¿Se ve abierto al caer? |
+| T396 | El Kraken en primera persona y en la ráfaga | Bestias | 🔀 | ¿Los brazos vendados tapan la mira? ¿Se ve que da con un brazo cada vez y, al final, con los ocho? |
+| T397 | El Fénix suelto | Bestias | 🔀 | Invocarlo y salir a pelear. ¿Se nota que flota y no resbala? ¿Se entiende que se envuelve antes de lanzar? |
+| T398 | Fundirse con el Fénix | Bestias | 🔀 | `/hxh fusion fenix 100` y la J. Con y sin armadura, y con la túnica puesta. ¿Se lee que los brazos son alas? ¿Las cintas estorban al andar? |
+| T399 | El Fénix en primera persona y en la ráfaga | Bestias | 🔀 | ¿Las plumas del brazo tapan la mira? ¿Se ve un ala, la otra y las garras, y el estallido del final? |
+| T400 | El Bloop suelto | Bestias | 🔀 | Invocarlo y salir a pelear. ¿Se nota que pesa y se arrastra? ¿Se entiende que oye en vez de mirar? ¿Da miedo cuando abre la boca? |
+| T401 | Fundirse con el Bloop | Bestias | 🔀 | `/hxh fusion bloop 100` y la J. Con y sin armadura, y con la túnica puesta. ¿Se lee que miras desde dentro de su boca? ¿Se te ve la cara? |
+| T402 | El Bloop en primera persona y en la ráfaga | Bestias | 🔀 | ¿Los guanteletes tapan la mira? ¿Se ven los mordiscos seguidos y el grito del final? |
 
 ---
 
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — El Bloop: ya están las nueve bestias
+
+- **Hecho:** el Bloop suelto (33 huesos, 120 cubos, ocho animaciones) y sus piezas al fundirse contigo (45 huesos, 149 cubos, cinco animaciones), dentro del juego y en la rama de las bestias (#344). [Suelto](img/modelo-bloop.png) y [fundido](img/modelo-bloop-fusion.png). Con él, las nueve tienen cuerpo.
+- **Qué lo distingue de los demás:** es una mole y casi no hace nada, hasta que abre la boca, que le parte medio cuerpo. No mira, oye: gira las orejas de una en una y se las tapa antes de gritar. Al fundirte no te lo pones: te traga, y miras desde dentro.
+- **Miradas las fotos del juego** del Fénix y las repetidas de la Hidra, el Kukulkán y el Dragón. Las escamas ya salen macizas.
+- **Un fallo encontrado en ellas, y arreglado:** en la ráfaga del Fénix, en primera persona, una cinta de la cola te pasaba por delante de los ojos. Ahora las tres se abren en alto. `comprobar.js` mira desde tus ojos en las nueve, y falla si una bestia te tapa la mira más de un 15 % de la ráfaga.
+- **Comprobado:** `comprobar.js` en el Bloop, suelto y fundido, y la ráfaga de las nueve. El mod compila.
+- **Miradas después las fotos del juego** del Bloop, suelto y fundido, y la ráfaga nueva del Fénix: bien. Durante la ráfaga, tu puño cruza la mira en el instante del golpe, igual en las seis bestias comparadas: si molesta, lo dice quien juegue.
+- **Sin comprobar:** jugarlo, T397–T402. En las fotos no se ve si se mueve bien.
+
+### 2026-12-31 — El Fénix, y las escamas que se transparentaban
+
+- **Hecho:** el Fénix suelto (73 huesos, 189 cubos, ocho animaciones) y sus piezas al fundirse contigo (66 huesos, 155 cubos, cinco animaciones), dentro del juego y en la rama de las bestias (#344). [Suelto](img/modelo-fenix.png) y [fundido](img/modelo-fenix-fusion.png).
+- **Qué lo distingue de los demás:** es el tranquilo. Flota con los ojos casi cerrados y las piernas colgando, y le está volviendo a salir media ala izquierda. No lleva alas a la espalda al fundirse: son tus brazos.
+- **Miradas las fotos del juego** del Cerbero, el Kukulkán, la Hidra y el Kraken, y las repetidas del Grifo y el Dragón. Las posturas, los golpes y la mira están bien.
+- **Un fallo encontrado en ellas, y arreglado:** los cuellos de la Hidra y el morro del Kukulkán salían medio transparentes. La capa de brillo de GeckoLib borra de la textura lo que brilla, y nuestras escamas brillaban a medias. Ahora hay una capa propia, `client/render/GlowMaskLayer`, que pinta la luz encima sin borrar nada, y las escamas de una bestia solo brillan por el canto.
+- **Comprobado:** `comprobar.js` en el Fénix y en las cuatro bestias con escamas, sueltas y fundidas, y el mod compila.
+- **Sin comprobar:** el arreglo y el Fénix, dentro del juego (faltan las fotos de la CI). Jugarlo: T397–T399.
+
+### 2026-12-31 — El Kraken, en Blockbench y en el juego
+
+- **Hecho:** el Kraken suelto (74 huesos, 150 cubos, ocho animaciones) y sus piezas al fundirse contigo (71 huesos, 153 cubos, cinco animaciones), dentro del juego y en la rama de las bestias (#344). [Suelto](img/modelo-kraken.png) y [fundido](img/modelo-kraken-fusion.png).
+- **Qué lo distingue de los demás:** no tiene patas, tiene brazos. Seis pisan y dos son manos. Es el práctico: cuenta sobre la palma lo que tiene, mira de reojo con el párpado a medias y lleva puestos los aros de lo que ha ido quitando.
+  El manto es su pulmón: se hincha para avisar y se vacía de golpe por el sifón. En la ráfaga se pone de pie, abierto en estrella y con el pico al frente, y da con un brazo cada vez.
+- **Para las que vengan:** `tentaculos.js`. Se dice dónde apoya cada brazo y salen los giros, así que no patina. En `pintar.py`, dos pieles nuevas: `slick` (piel mojada con manchas) y `sucker` (ventosas).
+- **Comprobado:** nada suelto, nada se hunde en el suelo y los bucles casan (`comprobar.js`), y el mod compila.
+- **Sin comprobar:** verlo dentro del juego (faltan las fotos de la CI) y jugarlo: T394–T396.
+
+### 2026-12-31 — La Hidra, en Blockbench y en el juego
+
+- **Hecho:** la Hidra suelta (65 huesos, 227 cubos, ocho animaciones) y sus piezas al fundirse contigo (51 huesos, 161 cubos, cinco animaciones), dentro del juego y en la rama de las bestias (#344). [Suelta](img/modelo-hidra.png) y [fundida](img/modelo-hidra-fusion.png).
+- **Qué la distingue de las demás:** es baja, ancha y la más lenta, con cinco cuellos en abanico y cola de tritón. Es la rencorosa: lleva las cicatrices puestas. Dos cuellos salen del mismo muñón, una cabeza es tuerta, a otra le falta un colmillo y la más joven aún no tiene cuernos.
+  Al atacar muerden tres seguidas, una mira a la espalda y la joven bufa. En reposo, de golpe, las cinco miran al mismo sitio.
+- **Comprobado:** nada suelto, nada se hunde en el suelo y los bucles casan (`comprobar.js`), y el mod compila.
+- **Sin comprobar:** verla dentro del juego (faltan las fotos de la CI) y jugarla: T391–T393.
+
+### 2026-12-31 — El lote 6, en `main`, y el Grifo y el Dragón, vistos dentro del juego
+
+- **Hecho:** el sexto lote de Hatsus (#343) está en `main`, con el visto bueno del autor. Los 68 tienen ya su aspecto.
+- **Visto en las fotos de la CI:** el Grifo y el Dragón aparecen, corren, atacan antes de que el enemigo se ponga rojo, se funden, hacen la ráfaga y se separan.
+- **Corregido al verlas:** al Grifo fundido se le veían la ropa en los hombros y un hueco en la cintura. Por la cara abierta del yelmo asomaba el casco: con cualquier bestia, el casco ya no se dibuja mientras la llevas puesta.
+  La cámara de las fotos no encuadraba el vuelo ni las cabezas altas.
+- **Decidido por el autor:** todas las bestias van en un solo PR (#344), y cada nueva se junta en esa rama.
+- **Sin comprobar:** los arreglos, el Cerbero y el Kukulkán dentro del juego (faltan sus fotos), y jugar cualquiera de ellas.
+
+### 2026-12-31 — El Kukulkán, en Blockbench y en el juego
+
+- **Hecho:** el Kukulkán suelto (29 huesos, 109 cubos, ocho animaciones) y sus piezas al fundirse contigo (34 huesos, 114 cubos, cinco animaciones), dentro del juego y en la rama de las bestias (#344). [Suelto](img/modelo-kukulkan.png) y [fundido](img/modelo-kukulkan-fusion.png).
+- **Qué lo distingue de los demás:** no tiene patas ni alas. Es una serpiente de dieciséis tramos que flota enroscada, con una corona de plumas en medio círculo, diadema y discos de oro. Es el bromista: ladea la cabeza y abre la corona como quien va a preguntar algo.
+  Al moverse, la ola recorre el cuerpo a la velocidad a la que avanza, así que cada tramo pasa por donde pasó el anterior. Al atacar se aprieta y sale recto. La ráfaga cose el aire por un lado y por el otro, y acaba cayendo en picado.
+- **Para las que vengan:** `serpiente.js`. Se dice hacia dónde va cada tramo, contado desde el suelo, y los giros salen solos. Sirve para la Hidra y el Kraken.
+- **Comprobado:** nada suelto, nada se hunde en el suelo y los bucles casan (`comprobar.js`), y el mod compila.
+- **Sin comprobar:** verlo dentro del juego (faltan las fotos de la CI) y jugarlo: T388–T390.
+
+### 2026-12-31 — El Cerbero, en Blockbench y en el juego
+
+- **Hecho:** el Cerbero suelto (47 huesos, 139 cubos, ocho animaciones) y sus piezas al fundirse contigo (34 huesos, 114 cubos, cinco animaciones), dentro del juego y en la rama de las bestias (#344). [Suelto](img/modelo-cerbero.png) y [fundido](img/modelo-cerbero-fusion.png).
+- **Qué lo distingue de los demás:** tres cabezas a tres alturas, y cada una con su manera de ser: la de en medio mira y calla, la de orejas tiesas lo olisquea todo y la gacha gruñe y amaga bocados. Es todo hombro, no tiene alas y es el que más corre.
+  Al atacar, las tres se echan atrás y muerden una detrás de otra. En la ráfaga van por turnos, y al final las tres en el mismo sitio, como dice su ficha.
+- **Al fundirse:** te muerde la cabeza y los dos brazos, y cada una tira hacia su lado hasta que aulláis los tres. Yelmo de lobo, dos cabezas por puños que abren la boca, melena y la cadena rota al cuello.
+- **Comprobado:** nada suelto, nada se hunde en el suelo y los bucles casan (`comprobar.js`), y el mod compila.
+- **Sin comprobar:** verlo dentro del juego (faltan las fotos de la CI) y jugarlo: T385–T387.
+
+### 2026-12-31 — El Dragón, en Blockbench y en el juego
+
+- **Hecho:** el Dragón suelto (49 huesos, 171 cubos, ocho animaciones) y sus piezas al fundirse contigo (48 huesos, 163 cubos, cinco animaciones), dentro del juego y en la rama de las bestias (#344). [Suelto](img/modelo-dragon.png) y [fundido](img/modelo-dragon-fusion.png).
+- **Qué lo distingue de los otros dos:** alas de membrana, cuernos, cuello en S de cuatro juntas, un horno que se ve entre las placas del pecho y una cola larga con maza. No salta: las cuatro patas se quedan en el suelo y pega el cuello.
+  En la ráfaga muerde a un lado y a otro, y al final da la vuelta entera y cierra con la cola. Al fundirse te cierra las alas alrededor.
+- **Para las que vengan:** un ala de membrana (`alas_membrana.js`) que se abre como la de plumas, y pies con uñas largas que se apoyan en ellas en vez de clavarlas (`nail`, en `cuatro_patas.js`).
+- **Comprobado:** nada suelto, nada se hunde en el suelo y los bucles casan (`comprobar.js`), y el mod compila. El Pegaso y el Grifo no cambian.
+- **Sin comprobar:** verlo dentro del juego (faltan las fotos de la CI) y jugarlo: T382–T384.
+
+### 2026-12-31 — El Grifo, en Blockbench y en el juego
+
+- **Pedido por el autor:** las bestias, en su propio PR, y cada una nueva se junta en esa rama.
+- **Hecho:** el Grifo suelto (52 huesos, 156 cubos, ocho animaciones) y sus piezas al fundirse contigo (49 huesos, 145 cubos, cinco animaciones). Los dos, dentro del juego. [Suelto](img/modelo-grifo.png) y [fundido](img/modelo-grifo-fusion.png).
+- **Qué lo distingue del Pegaso:** pico, pechera de plumas, delante garras y detrás zarpas, y cola de león. Mira a golpes, como un ave. Al fundirse sube a plomo y te cae encima.
+- **Comprobado:** nada suelto, nada se hunde en el suelo y los bucles casan (`comprobar.js`). El Pegaso no cambia.
+- **En la CI:** las bestias tienen ya su propio trabajo, `cliente (bestias)`, y dejan de alargar el de las guaridas.
+- **Sin comprobar:** jugarlo: T379–T381. No se ofrece al renacer hasta que lo diga el autor.
 
 ### 2026-12-31 — Una CI que no repite (#332)
 

@@ -2,6 +2,7 @@ package com.myhunterxh.client.fusion;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.myhunterxh.client.render.GlowMaskLayer;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -17,7 +18,6 @@ import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoObjectRenderer;
-import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 import software.bernie.geckolib.util.Color;
 
 import java.util.Set;
@@ -37,7 +37,7 @@ final class PuppetRenderer extends GeoObjectRenderer<Puppet> {
 
     private PuppetRenderer() {
         super(new Files());
-        addRenderLayer(new AutoGlowingGeoLayer<>(this));
+        addRenderLayer(new GlowMaskLayer<>(this));
     }
 
     /** Dónde está cada cosa: todo sale del nombre. */
