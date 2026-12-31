@@ -45,6 +45,8 @@ public final class FusedLooks {
 
     /** Lo que dura fundirse, y en qué tick la bestia ya está dentro. */
     private static final int FUSE_TICKS = 40, INSIDE = 21;
+    /** Cuándo está ya cerrado el yelmo. */
+    private static final int HELM_ON = 26;
     /** Lo que tarda en deshacerse al acabar la ráfaga. */
     private static final int FADE = 6;
     /** A cuántos bloques por delante sale: de lejos, justo delante; desde tus ojos, más allá y a un lado, para ver a quién pega. */
@@ -161,6 +163,12 @@ public final class FusedLooks {
     public static boolean usesFists(Player p) {
         Look l = LOOKS.get(p.getId());
         return l != null && BeastBodies.has(l.pieces.id) && (p != Minecraft.getInstance().player || NenCombatBar.isActive());
+    }
+
+    /** ¿Lleva ya puesta la cabeza de la bestia? El yelmo va abierto por la cara, y el casco de debajo asomaría por ahí. */
+    public static boolean wearsHelm(Player p) {
+        Look l = LOOKS.get(p.getId());
+        return l != null && BeastBodies.has(l.pieces.id) && (l.act != Act.FUSE || ticks - l.since >= HELM_ON);
     }
 
     /** Su postura mientras se funden, o null. */

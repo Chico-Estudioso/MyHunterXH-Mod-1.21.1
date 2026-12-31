@@ -3,6 +3,7 @@
 //  · que los huesos del cuerpo se llamen y estén como en nen_npc, que cada right_ tenga su left_ y que las animaciones no muevan huesos que no existen;
 //  · que estén todas las animaciones que tocan (tipos.json), que los bucles casen al repetirse y que al andar nada se hunda en el suelo;
 //  · lo que va suelto a propósito (piedras que dan vueltas, piezas que coloca el dibujo) se dice en tipos.json: «flotan» o «sueltas»;
+//  · que en la ráfaga la bestia no te tape la mira si juegas en primera persona;
 //  · que los locators de las piezas de caza se llamen como en PartKind.
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -78,6 +79,26 @@ const apart = (model, cubes, slack = 0.05) => {
 const PLAYER = { head: [[-4, 24, -4], [8, 8, 8]], body: [[-4, 12, -2], [8, 12, 4]], right_arm: [[4, 12, -2], [4, 12, 4]], left_arm: [[-8, 12, -2], [4, 12, 4]], right_leg: [[0, 0, -2], [4, 12, 4]], left_leg: [[-4, 0, -2], [4, 12, 4]] };
 const dress = model => { for (const b in PLAYER) { const [f, s] = PLAYER[b]; model.bones.get(b).cubes.unshift({ name: b + ' (jugador)', mid: f.map((v, k) => v + s[k] / 2), half: s.map(v => v / 2 + 1), rot: [0, 0, 0], pivot: [0, 0, 0] }); } };
 
+// ── Desde tus ojos: en la ráfaga la bestia sale delante de ti y a tu derecha (AHEAD_EYES y ASIDE_EYES de FusedLooks) ─
+const LOOKS = fs.readFileSync(JAVA + 'client/fusion/FusedLooks.java', 'utf8'), blocks = n => 16 * Number(LOOKS.match(new RegExp(n + ' = ([\\d.]+)'))[1]);
+const EYES = [-blocks('ASIDE_EYES'), 26, blocks('AHEAD_EYES')], AIM = [-0.16, -0.08, 0, 0.08, 0.16];
+const hits = (c, ray) => { // si un rayo que sale de tus ojos da en ese cubo
+    let near = 0.5, far = 1e9;
+    for (let k = 0; k < 3; k++) {
+        const from = dot(EYES.map((v, i) => v - c.mid[i]), c.axes[k]), go = dot(ray, c.axes[k]), h = c.half[k];
+        if (Math.abs(go) < 1e-6) { if (Math.abs(from) > h) return false; continue; }
+        const a = (-h - from) / go, b = (h - from) / go;
+        near = Math.max(near, Math.min(a, b)); far = Math.min(far, Math.max(a, b));
+    }
+    return near <= far;
+};
+// Cuánto del centro de la pantalla queda tapado en ese momento, de 0 a 1, y con qué
+const covered = cubes => {
+    const by = new Map(); let n = 0;
+    for (const x of AIM) for (const y of AIM) { const c = cubes.find(c => hits(c, [x, y, -1])); if (c) { n++; by.set(c.bone, (by.get(c.bone) || 0) + 1); } }
+    return { part: n / AIM.length ** 2, who: [...by].sort((a, b) => b[1] - a[1]).map(e => e[0])[0] };
+};
+
 let bad = 0;
 for (const id of process.argv.slice(2)) {
     const wrong = [], model = load(id), kind = KINDS.modelos[id] || (id.endsWith('_fusion') ? 'fusion' : null), need = KINDS.tipos[kind];
@@ -120,8 +141,8 @@ for (const id of process.argv.slice(2)) {
         let low = 99, lowest = '';
         for (let i = 0; i <= steps; i++) {
             const t = a.length * i / steps, cubes = place(model, a.tracks, t);
-            for (const n of loose(cubes)) if (!found.has(n)) found.set(n, t);
-            for (const n of apart(model, cubes)) if (!split.has(n)) split.set(n, t);
+            for (const n of loose(cubes)) if (!found.has(n) && !(KINDS.flotan[id] || []).some(f => n.startsWith(f))) found.set(n, t);
+            for (const n of apart(model, cubes)) if (!split.has(n) && !(KINDS.flotan[id] || []).some(f => n.startsWith(f))) split.set(n, t);
             for (const c of cubes) {
                 const y = c.mid[1] - [0, 1, 2].reduce((s, k) => s + c.half[k] * Math.abs(c.axes[k][1]), 0);
                 if (y < low) { low = y; lowest = `${c.name} a los ${t.toFixed(2)} s`; }
@@ -130,6 +151,13 @@ for (const id of process.argv.slice(2)) {
         if (found.size) say(`${name}: sueltas ${[...found].map(([n, t]) => `${n} (${t.toFixed(2)} s)`).join(', ')}`);
         if (split.size) say(`${name}: separados ${[...split].map(([n, t]) => `${n} (${t.toFixed(2)} s)`).join(', ')}`);
         if (['idle', 'walk', 'run', 'attack', 'cast'].includes(name) && kind !== 'fusion' && low < -0.9) say(`${name}: se hunde ${(-low).toFixed(1)} px en el suelo ${lowest}`);
+    }
+    if (kind === 'bestia' && model.animations.rush) {
+        const a = model.animations.rush, seen = [];
+        for (let i = 0; i <= 60; i++) { const t = a.length * i / 60; seen.push({ t, ...covered(place(model, a.tracks, t).filter(c => Math.max(...c.half) > 0.02 && !(KINDS.flotan[id] || []).some(f => c.bone.startsWith(f)))) }); }
+        const worst = seen.reduce((x, y) => (y.part > x.part ? y : x)), long = seen.filter(s => s.part > 0.4).length / seen.length;
+        console.log(`     ${id}, mira en la ráfaga: tapada el ${Math.round(long * 100)} % del tiempo; lo peor, ${Math.round(worst.part * 100)} % a los ${worst.t.toFixed(2)} s (${worst.who || '-'})`);
+        if (long > 0.15) say(`rush: en primera persona tapa la mira el ${Math.round(long * 100)} % del tiempo, sobre todo con ${worst.who}`);
     }
     const cubes = [...model.bones.values()].reduce((s, b) => s + b.cubes.length, 0) - (kind === 'fusion' ? 6 : 0);
     console.log(`${wrong.length ? 'MAL ' : 'BIEN'} ${id}: ${model.bones.size} huesos, ${cubes} cubos, ${Object.keys(model.animations).length} animaciones`);
