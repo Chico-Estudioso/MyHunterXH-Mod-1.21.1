@@ -33,13 +33,26 @@ Modelada (62 huesos, 220 cubos) y **sin enganchar al juego**: antes la tiene que
 - **Lo que hace dice lo que viene.** Recoge la cabeza antes de soltarla sobre ti. Para los anillos, se golpea las costillas a un lado y a otro. En el tañido da tres toques, baja la cabeza, abre las bocinas y **no se mueve nada**: es lo mismo que te pide a ti.
 - **A mitad de combate** abre las costillas como una mano. Al acabar guarda la cabeza y cierra la campana.
 
+## Brion, la muestra 🟨
+
+![Brion desde los cuatro lados, en silueta y en sus seis animaciones. Dibujo de Blockbench, no del juego](../img/modelo-brion.png)
+
+Modelada (84 huesos, 280 cubos) y **sin enganchar al juego**. Mide 5 bloques aquí e irá al doble.
+
+- **Su capullo grande ya cuelga del techo**, así que esto no es otro: es lo que sale cuando el suelo se aparta.
+- **Seis raíces hacen de patas y de jaula.** Dentro queda el altar. No hay dos iguales, y no se mueven nunca: no persigue.
+- **La flor va cerrada y se vence hacia delante, hacia ti.** No tiene cara.
+- **Lo que hace dice lo que viene.** Para el golpe de debajo de ti sube los cuatro brazos y los clava a la vez. Para los radios, los estampa hacia fuera.
+- **Cuando pide Ren se abre entera** durante el tiempo que tienes para ponerlo, saca lo que lleva dentro y se le ve pasar el trago por el tallo. Luego se cierra de golpe.
+- **Por mirar en el juego:** que las patas no tapen el altar ni las marcas del centro. Pisa unos tres bloques alrededor.
+
 El combate entero está en `expedition/BreathEncounter`; las guaridas, en `dimension/continent/LairPlan`.
 
 ## Una por una
 
 | Calamidad | Su guarida ya tiene | Qué hace en su combate | Qué pide | De dónde partir 🟨 |
 |---|---|---|---|---|
-| **Brion**, la planta | Muros en anillo, de ladrillo rojo y musgo | Raíces bajo los pies cada 2 s y radios de púas cada 10. No persigue: espera | Ren. Lo débil se lo bebe | Un bulbo del tamaño del foso, cerrado en espiral como su laberinto. Sin cara. Al beber se abre, y cada marca del suelo es una raíz suya |
+| **Brion**, la planta | Muros en anillo, de ladrillo rojo y musgo, y un capullo enorme colgado del techo | Raíces bajo los pies cada 2 s y radios de púas cada 10. No persigue: espera | Ren. Lo débil se lo bebe | **Lo que hay debajo del suelo.** [Modelada](#brion-la-muestra-), a la espera del autor |
 | **Hellbell**, la campana | Una campana de treinta bloques sobre el altar, con su badajo, dentro de seis costillas | Anillos que salen del centro uno tras otro, y el tañido: tres toques seguidos | Zetsu y quieto | **Ella hace de badajo.** [Modelada](#hellbell-la-muestra-), a la espera del autor |
 | **Ai**, el gas | Doce árboles pálidos con cara, un estanque de niebla y esferas de luz | Todo es gas menos dos o tres huecos | Gyo, para ver los huecos | Un velo con muchas manos abiertas: unas dan y otras cobran. Donde iría la cara, el hueco de uno de sus árboles. Coge aire, y al soltarlo desaparece dentro de su propio gas |
 | **Pap**, la bestia | Un nido trenzado con lana, huevos y todo lo que brilla | Tira de ti hacia el centro, que quema, y de vez en cuando abraza | Ken, al abrazar | Tan grande que no se ve entera: el lomo y las patas rodean el círculo, por fuera. Suave. Da más miedo cuanto más mima |
@@ -51,7 +64,7 @@ El combate entero está en `expedition/BreathEncounter`; las guaridas, en `dimen
 ## Orden propuesto 🟨
 
 1. **Hellbell**: un cuerpo solo, que cuelga, y una animación por golpe. Sirve de prueba de cómo se engancha una Calamidad al combate.
-2. **Brion** y **Tizne**: salen del foso y golpean donde está la marca.
+2. **Brion** (hecha) y **Tizne**: salen del foso y golpean donde está la marca.
 3. **Nana** y **Zobae**: su cuerpo dice lo que hay que hacer.
 4. **Pap**, **Ai** y **Numa**: las tres que no caben, no tienen forma o están al revés.
 

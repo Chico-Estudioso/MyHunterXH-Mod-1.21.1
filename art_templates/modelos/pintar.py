@@ -317,6 +317,21 @@ def tone(cube, face, p, s, t):
         v += 0.44 + 0.12 * (run - 0.5) * (1.4 - drop) + (0.09 if noise(name, axis, wide // 3, iy // 4) > 0.8 else -0.09 if noise(name, axis, wide // 2, iy // 6, 'b') < 0.2 else 0.0) + (n - 0.5) * 0.05
         rim = edge(p, size, axis)
         v += 0.36 if rim < 0.5 and noise(name, face, 'canto', (ix + iy + iz) // 4) > 0.66 else -0.05 if rim < 1 else 0.0
+    elif mat in ("bark", "petal"):  # las dos van a lo largo. Corteza: fibras retorcidas, surcos y algún nudo. Pétalo: un nervio en medio, venas que se abren y el borde claro
+        long = max(range(3), key=lambda a: size[a])
+        k = [i for i in range(3) if i not in (axis, long)][0] if long != axis else (0 if axis != 0 else 2)
+        a, b = p[k], p[long]
+        if mat == "bark":
+            twist = int((a + b * 0.22) * SCALE)
+            v += 0.46 + 0.16 * (noise(name, axis, twist) - 0.5) + (0.10 if noise(name, axis, twist, int(b * SCALE) // 6) > 0.84 else 0.0) + (n - 0.5) * 0.04
+            v -= 0.20 if noise(name, axis, 'surco', twist, int(b * SCALE) // 11) < 0.13 else 0.0
+            v += 0.12 if edge(p, size, axis) < 0.5 and noise(name, face, 'canto', int(b * SCALE) // 3) > 0.5 else 0.0
+        else:
+            mid = abs(a - size[k] / 2)
+            vein = (b - mid * 0.8 + noise(name) * 3) % 3.0
+            rim = edge(p, size, axis)
+            v += 0.40 + 0.16 * (b / size[long] if opt.get("up", True) else 1 - b / size[long]) + (0.17 if mid < 0.5 else 0.10 if vein < 0.45 and rim > 0.6 else 0.0) + (n - 0.5) * 0.03
+            v += 0.22 if rim < 0.5 else 0.0
     elif mat == "iron":  # hierro conjurado: claro por arriba, oscuro por debajo y con un reflejo corto
         up = p[1] / h if axis != 1 else (1.0 if face == "up" else 0.0)
         long = max(range(3), key=lambda k: size[k])
