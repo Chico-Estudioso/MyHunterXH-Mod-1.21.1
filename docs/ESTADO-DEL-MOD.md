@@ -126,6 +126,8 @@ Las sedas y las estatuas, en `Essences`. Devolver un Aliento, en `expedition/Off
 
 ## 8. Gacha ✅
 
+**Bestias de Nen** 🔨 · En el Gacha o con Ctrl + la tecla de bestia. `beast/BeastBook` guarda la colección, la invocación, las peticiones y el vínculo. `BeastBonds` valida las acciones de `BeastScreen` y `BeastEvents` reconoce el combate compartido. El afecto se lee de `FusionState`. La elección permanente queda separada de la transformación y de la habilidad nata. [Reglas](DISENO-FORMA-HIBRIDA.md#cómo-se-consigue).
+
 `gacha/`: gastas una Ficha y sale un premio de `GachaPrize`. El gordo es un Mau extra de tu tipo; el resto, Jenny,
 fichas, viales, Manzana de Nen y cartas. Siempre da algo. Las fichas las sueltan los mentores y el arco del
 Inframundo. Doc: `DISENO-GACHA.md`.
@@ -225,7 +227,7 @@ Inframundo. Doc: `DISENO-GACHA.md`.
   - **Forma híbrida** (`fusion/`): `Pair` lista las nueve parejas y sus casillas; cada `fusion/kit/*` es lo que hace una, y `Strikes`, lo que hacen todas. `Fusions` lleva quién está fundido,
     `Fusion` una en marcha (recargas, a quién apunta, cómo pega) y `FusionState` lo que se guarda. `Shot` es lo que vuela, `Ailment` los cuatro estados, `Clash` el choque de ráfagas,
     `Stillness` a quién se le ha parado el tiempo y `Hush` dónde no se puede lanzar nada. En el cliente, `client/fusion/` (barra, teclas, siluetas, pantalla) y `FusionScreen`. El cuerpo lo pone
-    `entity/BeastForm`: quien esté en esa lista tiene modelo (de momento, el Pegaso). **Sin elegir al renacer** hasta que el autor lo apruebe: se prueba con `/hxh fusion`. La CI lo juega (`FusionTests`, `FusionCheck`): líneas `PAREJA` y `FUSION`.
+    `entity/BeastForm`: quien esté en esa lista tiene modelo (de momento, el Pegaso). La transformación sigue en pausa. Se prueba con `/hxh fusion`. La CI lo juega (`FusionTests`, `FusionCheck`): líneas `PAREJA` y `FUSION`.
   - **Ojo de Aura**: `nen/system/AuraEye`. Sus plazos van en las recargas de Hatsu, así que se guardan y sincronizan solos.
 
 ## 10. Cliente / UI / red ✅

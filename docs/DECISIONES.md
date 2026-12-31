@@ -4,7 +4,7 @@
 
 Con cada una va lo que haré si dices que sí. Para contestar basta con «sí a todo el grupo 1», o con los números que cambiarías.
 
-Última actualización: **2026-12-30**
+Última actualización: **2026-12-31**
 
 ## 1. La escena del primer renacer
 
@@ -28,18 +28,6 @@ Para las fases 7 en adelante. Están en **[`PROPUESTA-RAZAS-Y-MUNDO.md`](PROPUES
 | **R9** | ¿Cada persona consigue su forma, aunque haya varias de la misma raza? | Sí, con ajuste para servidores |
 | **R10** | ¿Pueden vivir personas en el Continente antes de Blockbench? | Sí, solo personas |
 | **R11** | ¿Los asaltos a casa son solo si la registras, sin romper ni robar? | Sí |
-
-## 3. Las bestias que hablan
-
-Sin prisa. Están en **[`GUION-BESTIAS.md`](GUION-BESTIAS.md)**.
-
-| | Pregunta | Por defecto |
-|---|---|---|
-| **B1** | ¿Las bestias hablan? | Sí, y solo las oyes tú |
-| **B2** | ¿Son parte de ti, o alguien aparte? | Parte de ti |
-| **B3** | ¿Van bien las nueve voces? | Las de ahí |
-| **B4** | ¿Tienen que ver con el Primero o con el talismán? | No |
-| **B5** | ¿Se habla con ella desde que se consigue? | Sí |
 
 ## 4. Ya está en el juego así
 

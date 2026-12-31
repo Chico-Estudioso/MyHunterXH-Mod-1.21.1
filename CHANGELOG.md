@@ -13,8 +13,9 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 ## [Próximo] — En preparación
 
-Un aspecto propio para cada Hatsu, por lotes: ya están los cuatro primeros, con cuarenta y siete. Después de los demás, las otras ocho bestias, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
-habilidad nata, cuando el autor apruebe la primera bestia.
+- Bestias de Nen. Tirada independiente con la ficha habitual, nueve compañeras sin repetir, colección con Ctrl + O, peticiones al meditar y prueba de vínculo. El afecto y la elección se conservan al renacer. Las transformaciones quedan para otra entrega.
+
+Un aspecto propio para cada Hatsu, por lotes: ya están los cuatro primeros, con cuarenta y siete. Después de los demás, las otras ocho bestias, las personas y las Calamidades del Continente.
 
 ## [0.114.0] — 2026-12-31 — El cuerpo, el hielo y el rayo
 

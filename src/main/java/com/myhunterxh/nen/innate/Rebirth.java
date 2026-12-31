@@ -56,7 +56,7 @@ public final class Rebirth {
             "race", "hunterClan", "personalityLeaning", "characterCreated", "hunterRole", "rolePrestige",
             // Lo que ha visto y conseguido
             "bestiaryDiscovered", "completedAchievements", "renRecordTicks", "sparWins", "meditationXpTotal",
-            "arenaFloor", "missionsCompleted", "ownedCards", "phoneContacts", "islandTraining", "hunt", "prestige", "expedition", "nameless", "robe", "fusion", "coliseum", "speech",
+            "arenaFloor", "missionsCompleted", "ownedCards", "phoneContacts", "islandTraining", "hunt", "prestige", "expedition", "nameless", "robe", "fusion", "beasts", "coliseum", "speech",
             // Cómo le gusta jugar
             "quickOff");
 
@@ -137,6 +137,7 @@ public final class Rebirth {
     /** Hace renacer al jugador. Los objetos no se tocan, salvo el Ojo de Aura: ese vuelve con su dueño. */
     public static void run(ServerPlayer p, String lastUsedHatsu) {
         INenCapability cap = NenCapabilityProvider.get(p);
+        com.myhunterxh.entity.NenBeasts.dismiss(p);
         com.myhunterxh.fusion.Fusions.separate(p);
         Stances.off(p, cap);
         TwoStep.disarm(p, cap);

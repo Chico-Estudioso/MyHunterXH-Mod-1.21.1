@@ -1,5 +1,6 @@
 package com.myhunterxh.entity;
 
+import com.myhunterxh.beast.BeastBook;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -23,6 +24,20 @@ public final class NenBeasts {
 
     private NenBeasts() {}
 
+    /** El UUID identifica a la única bestia propia incluso fuera del radio de la orden de ataque. */
+    public static NenBeastEntity active(ServerPlayer p) {
+        BeastBook book = NenCapabilityProvider.get(p).beasts();
+        if (book.active() != null && p.serverLevel().getEntity(book.active()) instanceof NenBeastEntity b
+                && b.isAlive() && !b.isLent() && b.isOwnedBy(p)) return b;
+        return null;
+    }
+
+    public static void dismiss(ServerPlayer p) {
+        NenBeastEntity b = active(p);
+        NenCapabilityProvider.get(p).beasts().dismissed(p.server.overworld().getGameTime());
+        if (b != null) b.dissipate();
+    }
+
     /** Alterna la bestia del jugador (conjurar/despedir). Solo servidor. */
     public static void toggle(ServerPlayer player) {
         INenCapability cap = NenCapabilityProvider.get(player);
@@ -32,13 +47,16 @@ public final class NenBeasts {
         }
         if (!(player.level() instanceof ServerLevel level)) return;
 
-        List<NenBeastEntity> owned = level.getEntitiesOfClass(NenBeastEntity.class,
-                player.getBoundingBox().inflate(SEARCH_RADIUS), b -> b.isOwnedBy(player) && !b.isLent());
-
-        if (!owned.isEmpty()) {
-            // Toggle off: disipa todas las bestias del jugador.
-            for (NenBeastEntity b : owned) b.dissipate();
+        BeastBook book = cap.beasts();
+        if (book.active() != null) {
+            dismiss(player);
             player.displayClientMessage(Component.translatable("nen_beast.myhunterxh.dismissed"), true);
+            return;
+        }
+
+        int wait = book.waitTicks(book.selected(), player.server.overworld().getGameTime());
+        if (wait > 0) {
+            player.displayClientMessage(Component.translatable("beasts.myhunterxh.wait", (wait + 19) / 20), true);
             return;
         }
 
@@ -48,18 +66,23 @@ public final class NenBeasts {
             return;
         }
 
+        NenBeastEntity beast = ModEntities.NEN_BEAST.get().create(level);
+        if (beast == null) return;
         float cost = NenConfig.COMMON.beastAuraCost.get().floatValue();
         if (!cap.consumeAura(cost, false)) {
             player.displayClientMessage(Component.translatable("nen_beast.myhunterxh.no_aura"), true);
             return;
         }
 
-        NenBeastEntity beast = ModEntities.NEN_BEAST.get().create(level);
-        if (beast == null) return;
         Vec3 pos = player.position().add(player.getLookAngle().scale(1.5)).add(0, 0, 0);
         beast.moveTo(pos.x, player.getY(), pos.z, player.getYRot(), 0);
         beast.initFromOwner(player, cap.getHunterLevel(), cap.getNenType());
-        level.addFreshEntity(beast);
+        if (book.selected() != null) beast.setCustomName(Component.translatable(book.selected().key()));
+        if (!level.addFreshEntity(beast)) {
+            cap.addAura(cost);
+            return;
+        }
+        book.summoned(beast.getUUID());
 
         level.playSound(null, player.blockPosition(),
                 com.myhunterxh.common.registry.ModSounds.vanilla("entity.illusioner.cast_spell"),
@@ -115,14 +138,15 @@ public final class NenBeasts {
      * Lo invoca {@code PlayerNenEvents} una vez por segundo. Solo servidor.
      */
     public static void upkeep(ServerPlayer player, INenCapability cap) {
-        if (!(player.level() instanceof ServerLevel level)) return;
-        List<NenBeastEntity> owned = level.getEntitiesOfClass(NenBeastEntity.class,
-                player.getBoundingBox().inflate(SEARCH_RADIUS), b -> b.isOwnedBy(player) && !b.isLent());
-        if (owned.isEmpty()) return;
+        if (cap.beasts().active() == null) return;
+        if (active(player) == null) {
+            dismiss(player);
+            return;
+        }
 
         float cost = NenConfig.COMMON.beastUpkeepPerSecond.get().floatValue();
         if (cost > 0 && !cap.consumeAura(cost, false)) {
-            for (NenBeastEntity b : owned) b.dissipate();
+            dismiss(player);
             player.displayClientMessage(Component.translatable("nen_beast.myhunterxh.exhausted"), true);
             NenCapabilityProvider.sync(player);
         }

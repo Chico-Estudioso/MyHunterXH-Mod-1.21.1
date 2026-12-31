@@ -8,9 +8,10 @@
 
 | | |
 |---|---|
+| **Bestias** | [Colección, peticiones y vínculo](GUION-BESTIAS.md) (#341). Sin cambios de modelos ni transformaciones. Pendiente de probar en partida |
 | **Recién hecho** | [Los once Hatsus del cuarto lote](blockbench/RECETA-HATSUS.md), el cuerpo, el hielo y el rayo (#340, en borrador). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
 | **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **el aspecto de los Hatsus por lotes** (toca el 5: agujas, hilos y lo que engaña), y después las otras bestias. En el resto del mod, [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
-| **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
+| **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · conectar la transformación al vínculo cuando se retome |
 | **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289, T300–T303 y T311–T356 · **decir si entra el lote 4** (#340) |
 
 ## Cómo se lee
@@ -281,9 +282,9 @@ Diseño en [`DISENO-SEGUNDA-MURALLA.md`](DISENO-SEGUNDA-MURALLA.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
-| Y1 | Elegir la pareja al renacer, en vez de una habilidad nata ([diseño](DISENO-FORMA-HIBRIDA.md)) | ⬜ Espera a que el autor apruebe el Pegaso | |
-| Y2 | La bestia suelta, luchando a tu lado con un solo Hatsu tuyo | 🔨 El Pegaso ya tiene cuerpo y pelea con él. Falta que lleve tu Hatsu y que suba la armonía | #333 |
-| Y3 | Fundirse con la J, la armonía que abre cada cosa, la barra y la ficha | 🔀 Falta cómo **sube** la armonía: es luchando con la bestia (Y2) | #317 |
+| Y1 | [Colección y acceso por misión](DISENO-FORMA-HIBRIDA.md) | 🔀 Nueve bestias sin repetidas. La prueba permite confirmar una pareja permanente sin consumir la nata | #341 |
+| Y2 | Bestia suelta | 🔀 Selección, invocación, esperas, [peticiones y conversación](GUION-BESTIAS.md). El Hatsu del Creador queda aparte | #333, #341 |
+| Y3 | Afecto y armonía | 🔀 Se gana en juego y se conserva al renacer. Conectar la pareja con la transformación sigue en pausa | #317, #341 |
 | Y4 | Los ataques, el poder, el remate y el movimiento de las nueve parejas | 🔀 Con cuerpo, solo el Pegaso (#333) | #317 |
 
 ### Bloque 20 — Bloque extra, modular
@@ -876,12 +877,21 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T354 | La Descarga y el Paso Relámpago | #340 | 🔀 | Contra una pared, en el aire y cayendo. ¿Se queda la figura donde estabas? |
 | T355 | El Entrenamiento de Ko | #340 | 🔀 | Al reventar los grilletes, ¿se ve bien el Ko que queda en el puño? |
 | T356 | Los once por tus ojos, lo que suenan y vistos por otra persona | #340 | 🔀 | **¿Alguno tapa la mira?** ¿Alguno cansa al repetirlo? |
+| TB1 | Colección y espera | #341 | 🔀 | Gastar nueve fichas sin repetir. Despedir y volver a invocar a los 10 s. Cambiar a los 5 min. Viajar y reconectar |
+| TB2 | Afecto | #341 | 🔀 | Meditar, rechazar tres veces, probar la alternativa y escuchar al Bloop al subir el afecto |
+| TB3 | Pareja | #341 | 🔀 | Tras renacer con 90 de afecto, superar la prueba, pensarlo y confirmar. Comprobar la colección y la nata en otra vida |
 
 ---
 
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — Bestias de Nen (#341)
+
+- B1–B9 y D30 revisada. Se elige una pareja por afecto, sin ocupar la habilidad nata. Una tirada independiente, 10 s para volver a llamar a la misma y 5 min para otra. Aviso a 60 y prueba a 90 tras un renacer.
+- Y1–Y3. La prueba provisional pide tres tipos distintos de rival. La colección usa las pantallas del mod y la conversación privada de historia. Pruebas automáticas en `BeastTests` y capturas `gui-bestias*`. Pendientes TB1–TB3 en partida.
+- Se mantienen los modelos y las transformaciones actuales. El vínculo se guarda por separado.
 
 ### 2026-12-31 — El lote 4, en el juego (#340)
 

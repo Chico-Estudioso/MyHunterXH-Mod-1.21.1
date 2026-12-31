@@ -1,23 +1,21 @@
 # La bestia te habla
 
-🟨 **Borrador. No está en el juego.** Propuesta 8 de la [comparativa](COMPARATIVA-NAMHS.md). Los textos son historia: nada de aquí entra hasta que lo confirme el autor. Al final están las preguntas.
+🔨 **B1–B9 aprobadas el 2026-12-31.** Presentación y peticiones en el juego. La transformación queda en pausa.
 
 ## La idea
 
-Tu bestia de Nen sale de tu aura, así que es una parte de ti que no controlas. Cuando meditas con ella puedes entrar a verla **por dentro**: un sitio que es suyo, donde te habla.
-Pide cosas. Puedes decirle que no.
+La bestia nace de tu aura y conoce tus pensamientos. Solo tú la oyes. Es independiente del Primero y del talismán. Habla mediante las líneas privadas de la presentación habitual de historia, con su nombre y sus pausas. En el juego se usa `Speech.tell` o `StoryDialogue.play`.
 
-No hace falta su modelo para tener esto: dentro se la ve como hoy en la [forma híbrida](DISENO-FORMA-HIBRIDA.md), una silueta con su color.
+## Cómo se juega
 
-## Cómo sería
+1. **Desde la primera bestia.** Se presenta y abre la [misión de afecto](DISENO-FORMA-HIBRIDA.md#cómo-se-consigue). Se puede hablar desde que se consigue cada bestia.
+2. **Una petición al día.** Al meditar, unas frases y una pregunta con dos o tres respuestas. Cumplirla aumenta el afecto.
+3. **Si te niegas**, conserva el afecto y recuerda la respuesta. Tras tres negativas cambia de petición.
+4. **Al ganar confianza**, cambia el trato. Al completar la primera etapa explica las mejoras de 80 y 100. Cerca del máximo te ofrece la prueba. A 100 te llama por tu nombre.
 
-1. **Entrar.** En la Piedra de Meditación, con la bestia que lleves. Una vez al día.
-2. **Hablar.** Tres o cuatro frases y una pregunta con dos o tres respuestas. Medio minuto.
-3. **Lo que pide.** Una cosa pequeña para ese día: es «lo que le gusta» del diseño de la forma híbrida, el +3 de armonía.
-4. **Decir que no.** Puedes. No baja la armonía: se calla hasta mañana, y se acuerda. Si le dices que no tres veces, cambia lo que pide.
-5. **Con más armonía, cuenta más.** A 40, 60, 80 y 100 hay una conversación larga. La última la cambia todo un poco: deja de llamarte «humano» o como te llame, y usa tu nombre.
+![Colección de bestias con la petición del Bloop](img/bestias.jpg)
 
-**No da fuerza.** Da armonía, que es lo que ya abre cada cosa de la forma híbrida.
+*Captura del cliente de Minecraft con datos de prueba. Ctrl + O abre la colección con las teclas predeterminadas. La O invoca o despide y Mayús + O da una orden.*
 
 ## Las nueve voces
 
@@ -25,52 +23,23 @@ Cada una quiere algo distinto, y ese algo sale de su poder.
 
 | Bestia | Cómo es | Qué quiere de ti | Lo que pide |
 |---|---|---|---|
-| **Fénix** | Tranquila. Lo ha visto acabar todo, muchas veces | Que dejes de tener miedo a perder | Curar a alguien, o reparar algo roto |
-| **Kukulkán** | Bromista. Contesta con otra pregunta | Que cambies de idea alguna vez | Llegar a un sitio en el que no hayas estado |
-| **Kraken** | Práctica. Cuenta lo que tienes y lo que te falta | Que cojas lo que es tuyo sin pedir perdón | Vencer a alguien con su propia arma |
-| **Bloop** | Casi no habla. Le molesta el ruido | Que escuches | Un minuto entero en Zetsu, con enemigos cerca |
-| **Dragón** | Orgullosa. Le pone precio a todo | Que sepas cuánto vales | Traerle algo caro, y no recuperarlo |
+| **Fénix** | Tranquila. Lo ha visto acabar todo, muchas veces | Que dejes de tener miedo a perder | Reparar equipo en el yunque |
+| **Kukulkán** | Bromista. Contesta con otra pregunta | Que cambies de idea alguna vez | Cambiar de bioma |
+| **Kraken** | Práctica. Cuenta lo que tienes y lo que te falta | Que cojas lo que es tuyo sin pedir perdón | Vencer a alguien empuñando el mismo tipo de arma |
+| **Bloop** | Agresivo. Al principio desprecia a su dueño, luego lo tolera y acaba apreciando su compañía | Que sepas escuchar | Un minuto entero en Zetsu, con enemigos cerca |
+| **Dragón** | Orgullosa. Le pone precio a todo | Que sepas cuánto vales | Entregar un diamante |
 | **Grifo** | Justa y seca | Que cumplas lo que dices | Terminar un encargo sin recibir más de tres golpes |
 | **Cerbero** | Tres voces que se pisan y nunca están de acuerdo | Que decidas tú, porque ellas no pueden | Elegir entre dos cosas. Una de las tres se enfada siempre |
-| **Hidra** | Rencorosa. Lleva la cuenta de cada golpe | Que no olvides quién te hizo daño | Volver a por quien te venció |
-| **Pegaso** | Melancólica. Vive un poco antes que tú | Que no mires tanto atrás | Pasar un día sin usar *Un paso atrás* |
+| **Hidra** | Rencorosa. Lleva la cuenta de cada golpe | Que no olvides quién te hizo daño | Vencer a otro de la especie que te derrotó. Si aún no hay rival, luchar juntos |
+| **Pegaso** | Melancólica. Vive un poco antes que tú | Que no mires tanto atrás | Mantenerlo elegido durante 20 minutos de juego. Petición provisional mientras la transformación está en pausa |
 
-## Una conversación, de ejemplo
+## El Bloop según el afecto
 
-*(El Bloop, la primera vez. Oscuro. Agua sin fondo. Algo enorme respira debajo.)*
+*Líneas del juego.*
 
-> …
->
-> Haces mucho ruido.
->
-> Incluso ahora. Te oigo pensar qué vas a contestar.
-
-**Tú:**
-
-| Respuesta | Lo que dice |
+| Momento | Lo que dice |
 |---|---|
-| «¿Quién eres?» | Lo que queda cuando te callas. |
-| «Pues no me escuches.» | No puedo. Estoy dentro. |
-| *(No decir nada)* | …Bien. Eso ha estado bien. |
-
-> Mañana, un minuto sin aura. Donde te puedan encontrar. Quiero saber si aguantas estar en silencio cuando importa.
-
-*(Y a 100 de armonía.)*
-
-> Antes, cuando te callabas, solo se oía miedo.
->
-> Ya no se oye nada.
->
-> Te enseño un sonido que me tragué hace mucho. Guárdalo. Es para una sola vez.
-
-## Lo que necesito que confirmes
-
-| | Pregunta | Lo que propongo |
-|---|---|---|
-| **B1** | ¿Las bestias hablan? | Sí, solo por dentro. Fuera, nadie más las oye |
-| **B2** | ¿Son parte de ti, o alguien aparte? | Parte de ti. Por eso saben lo que piensas |
-| **B3** | ¿Las nueve voces van bien así? | Dime cuáles cambiarías. Con una frase tuya por bestia me basta |
-| **B4** | ¿Tienen que ver con el Primero o con el talismán? | No, para no atarlas a la trama que estás ampliando. Si quieres atarlas, mejor antes de escribir las conversaciones |
-| **B5** | ¿Se puede hablar con la bestia desde que se consigue, o solo tras renacer? | Desde que se consigue. La armonía no se usa hasta la forma híbrida, pero ya se va ganando |
-
-Con eso contestado escribo las conversaciones, te las paso aquí y, cuando digas que sí, las construyo.
+| Primer encuentro | «¿Tú eres mi dueño? Qué asco. Ni siquiera sabes callarte por dentro.» |
+| Primera petición | «Un minuto en Zetsu, rodeado de enemigos. A ver si por una vez haces algo bien.» |
+| Confianza alta | «Ya aguanto estar contigo sin querer mandarte al fondo. Algo es algo.» |
+| Afecto máximo | «[Nombre], ven. Hoy me apetece que te quedes un rato.» |

@@ -248,8 +248,12 @@ public final class NenClientGameEvents {
             }
         }
 
-        // Bestia de Nen: B conjura/despide; Sneak+B ordena atacar a lo que miras.
+        // Tecla de bestia: sola invoca, con agacharse da una orden y con Control abre la colección.
         while (NenKeyMappings.NEN_BEAST.consumeClick()) {
+            if (net.minecraft.client.gui.screens.Screen.hasControlDown()) {
+                if (mc.screen == null) mc.setScreen(new com.myhunterxh.client.screen.BeastScreen(null));
+                continue;
+            }
             PacketDistributor.sendToServer(new com.myhunterxh.network.NenBeastPacket(
                     mc.player.isShiftKeyDown()
                             ? com.myhunterxh.network.NenBeastPacket.Action.COMMAND_ATTACK
