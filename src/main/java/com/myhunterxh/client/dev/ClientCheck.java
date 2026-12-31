@@ -349,8 +349,8 @@ import net.minecraft.world.entity.monster.Vindicator;
  * técnica en tercera y primera persona, las pantallas del mod y los sitios del Continente. Escribe las fotos en el registro
  * ({@code CLIENTE_JPG}) y «CLIENTE OK» si nada ha fallado. En una partida normal no hace nada.
  *
- * <p>El recorrido va en diez partes, y la CI las hace a la vez: {@code pantallas}, {@code mundo}, {@code edificios}, {@code guaridas}, {@code hatsus}, {@code lanzados},
- * {@code cuerpo} (con los de nacimiento), {@code mente}, {@code bestias} y {@code cierre}. Con {@code todo} van seguidas. Cada una tiene que valer por sí sola, sin contar con lo que haya hecho otra. Las que se conectan a un servidor
+ * <p>El recorrido va en doce partes, y la CI las hace a la vez: {@code pantallas}, {@code mundo}, {@code edificios}, {@code guaridas}, {@code tramas} ({@link PlotCheck}), {@code hatsus}, {@code lanzados},
+ * {@code cuerpo} (con los de nacimiento), {@code mente}, {@code bestias}, {@code calamidades} ({@link LairCheck}) y {@code cierre}. Con {@code todo} van seguidas. Cada una tiene que valer por sí sola, sin contar con lo que haya hecho otra. Las que se conectan a un servidor
  * están en {@link ConnectedCheck}.
  */
 @EventBusSubscriber(modid = MyHunterXH.MOD_ID, value = Dist.CLIENT)
@@ -491,6 +491,7 @@ public final class ClientCheck {
         for (String part : new String[] {"lanzados", "cuerpo", "mente"}) if (does(part)) looks(mc, part);
         if (does("cuerpo")) looks(mc, "nacimiento");
         if (does("bestias")) for (Pair pair : Pair.values()) if (BeastForm.of(pair) != null) beast(mc, pair);
+        if (does("calamidades")) LairCheck.plan(mc);
         if (does("guaridas")) {
             auras(mc);
             HeldCheck.plan(mc);
@@ -544,7 +545,7 @@ public final class ClientCheck {
     }
 
     /** Las partes en que se reparten las fotos. La CI lee esta línea para saber cuáles hay (.github/que-probar.sh). */
-    private static final List<String> PARTS = List.of("pantallas", "mundo", "edificios", "guaridas", "tramas", "hatsus", "lanzados", "cuerpo", "mente", "bestias", "cierre");
+    private static final List<String> PARTS = List.of("pantallas", "mundo", "edificios", "guaridas", "tramas", "hatsus", "lanzados", "cuerpo", "mente", "bestias", "calamidades", "cierre");
 
     private static boolean does(String part) {
         if (!PARTS.contains(part)) error("«" + part + "» no está en PARTS, y la CI no la haría");
@@ -1816,7 +1817,7 @@ public final class ClientCheck {
     }
 
     /** El tercer acto hasta las puertas de un distrito, con todo lo de antes andado y dos de sus tres sellos. */
-    private static void reach(ServerPlayer p, Realm realm) {
+    static void reach(ServerPlayer p, Realm realm) {
         INenCapability cap = NenCapabilityProvider.get(p);
         cap.innate().setRebirths(Districts.isOuter(realm) ? Districts.ACT_FOUR : Districts.ACT_THREE);
         ExpeditionState state = cap.expedition();
@@ -2092,7 +2093,7 @@ public final class ClientCheck {
     }
 
     /** Cuánto se espera a que llegue todo el terreno que se ve. */
-    private static final int GROUND_WAIT = 20 * 40;
+    static final int GROUND_WAIT = 20 * 40;
 
     /** Cuánto se espera, como mucho, al suelo del propio sitio. Una máquina lenta de la CI tarda más que lo de arriba. */
     static final int SITE_WAIT = 20 * 120;
@@ -2117,7 +2118,7 @@ public final class ClientCheck {
     /** A cuántos bloques de un sitio se puede aparecer. */
     private static final int AWAY = 130;
 
-    private static boolean isGroundLoaded(Minecraft mc, ContinentSite site) {
+    static boolean isGroundLoaded(Minecraft mc, ContinentSite site) {
         return site.distance(mc.player.getX(), mc.player.getZ()) <= AWAY && isGroundLoaded(mc);
     }
 

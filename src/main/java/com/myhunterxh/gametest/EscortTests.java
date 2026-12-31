@@ -59,9 +59,8 @@ public final class EscortTests {
     }
 
     private static Member with(ServerPlayer p, Clan clan, NenType type, int power) {
-        Member m = ClanDebug.company(p, clan, type);
-        Arrays.fill(m.attributes, power);
-        return m;
+        Arrays.fill(clan.members.get(0).attributes, power); // antes de salir: los golpes que aguanta se cuentan entonces
+        return ClanDebug.company(p, clan, type);
     }
 
     /** Su figura, puesta en medio de la sala. */

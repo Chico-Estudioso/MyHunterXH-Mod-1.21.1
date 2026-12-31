@@ -118,8 +118,7 @@ Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistr
   ritmo; no usa las metas de Minecraft. Los avisos viajan en `BossCuePacket` y los pinta `client/render/BossCueRenderer`.
   Las arenas salen de `ArenaPlan` y `ArenaGuard` las hace indestructibles (mixin en `Level.setBlock`). Perder no mata y devuelve la
   carta (`BossReturn`). La CI juega los catorce combates con `gametest/BossCheck`; números en `BALANCE.md` §6.
-- **3D/criaturas** 🟡: 9 bestias diseñadas fuera del repo (E3 en el seguimiento); falta animación de patas. Ver
-  `PLAN-3D-GECKOLIB.md`.
+- **3D/criaturas** 🟡: las 9 bestias tienen modelo de Blockbench, sin jugar (E3 en el seguimiento). Las ocho Calamidades salen en su combate, sin jugar: `entity/CalamityEntity`, `blockbench/CALAMIDADES.md`. Dos cuerpos más esperan sitio: `blockbench/MODELOS-GUARDADOS.md`.
 
 ## 6. Ítems y bloques ✅
 
@@ -299,7 +298,7 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 - `DISENO-TUNICA.md` — la túnica que pinta cada jugador y el Vestuario.
 - `DISENO-RITMO.md` — cuánto dura cada tramo, las pruebas de estrella, Mauro y el Coliseo. `GUION-PRIMER-RENACER.md` — borrador de trama, fuera del juego.
 - `COMPARATIVA-NAMHS.md` — nuestro mod frente a uno de los de anime que más crecen: qué tiene cada uno, horas por tramo y once propuestas sin decidir.
-- `DISENO-FORMA-HIBRIDA.md` — fundirse con una bestia de Nen. Los ataques están hechos; el cuerpo, los del Pegaso, el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra, el Kraken y el Fénix.
+- `DISENO-FORMA-HIBRIDA.md` — fundirse con una bestia de Nen. Los ataques están hechos; el cuerpo, los de las nueve.
 - `blockbench/RECETA.md` — cómo se hace un modelo, de la idea al juego. `CAPTURAS-PENDIENTES.md` — las fotos y pruebas que se hacen en la nube.
 - `DISENO-SHU-APLICACIONES.md`, `DISENO-SHU-ORERUTI.md` — Shu.
 - `DISENO-AJUSTES.md` — apagar la Mau y el Shu, sus gestos, los corazones y el estandarte del clan.

@@ -19,7 +19,7 @@ import java.util.List;
 public class RoleSelectScreen extends PickScreen {
 
     private static final HunterRole[] ROLES = HunterRole.selectable();
-    private static final int STAGE = 76;
+    private static final int STAGE = 54;
 
     /** La que ya se ha pulsado una vez, a falta de confirmarlo. */
     private HunterRole sure;
@@ -86,10 +86,10 @@ public class RoleSelectScreen extends PickScreen {
         HunterRole r = ROLES[i];
         int grade = grade(r);
         stage(g, x, y, w, STAGE, r.getColor());
-        NenUI.glow(g, x + w / 2, y + STAGE / 2, 36, r.getColor(), 50, 6);
-        emblem(g, r, x + 34, y + 30, 4);
-        emblem(g, r, x + w - 34, y + 30, 4);
-        NenUI.playerIn(g, x + 60, y + 4, x + w - 60, y + STAGE - 3, 32, mouseX, mouseY);
+        NenUI.glow(g, x + w / 2, y + STAGE / 2, 28, r.getColor(), 50, 6);
+        emblem(g, r, x + 34, y + STAGE / 2, 3);
+        emblem(g, r, x + w - 34, y + STAGE / 2, 3);
+        NenUI.playerIn(g, x + 60, y + 3, x + w - 60, y + STAGE - 2, 23, mouseX, mouseY);
         int ty = y + STAGE + 6;
         g.drawString(this.font, Component.translatable(r.getTranslationKey()), x, ty, color(r), false);
         steps(g, r, grade, x + w, ty);
@@ -111,9 +111,9 @@ public class RoleSelectScreen extends PickScreen {
         }
     }
 
+    /** «Cómo sube: …», todo seguido: con su trama son cuatro, y en renglones aparte no caben encima del botón. */
     private int part(GuiGraphics g, Component title, Component text, int x, int y, int w) {
-        g.drawString(this.font, title, x, y, DIM, false);
-        return lines(g, text, x, y + 10, w, 2, TEXT) + 4;
+        return lines(g, Component.empty().append(title.copy().append(": ").withColor(DIM & 0xFFFFFF)).append(text), x, y, w, 2, TEXT) + 4;
     }
 
     /** Con la Mano del origen se cambia cuando se quiera. */

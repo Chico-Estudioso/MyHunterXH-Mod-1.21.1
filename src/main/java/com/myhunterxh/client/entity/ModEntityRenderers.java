@@ -35,6 +35,7 @@ public final class ModEntityRenderers {
         event.registerEntityRenderer(ModEntities.AURA_CRYSTAL.get(), AuraCrystalRenderer::new);
         event.registerEntityRenderer(ModEntities.CARCASS.get(), CarcassRenderer::new);
         ModEntities.GIANTS.values().forEach(type -> event.registerEntityRenderer(type.get(), GiantRenderer::new));
+        event.registerEntityRenderer(ModEntities.CALAMITY.get(), CalamityRenderer::new);
         ModEntities.ALPHAS.forEach((kind, type) -> event.registerEntityRenderer(type.get(), context -> new AlphaRenderer(context, kind)));
         for (Supplier<EntityType<MentorEntity>> mentor : ModEntities.mentorTypes()) {
             event.registerEntityRenderer(mentor.get(), NenNpcRenderer::new);

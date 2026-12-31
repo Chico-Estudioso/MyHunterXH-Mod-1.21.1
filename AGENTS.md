@@ -6,6 +6,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 
 1. **Empieza por [`docs/SEGUIMIENTO.md`](docs/SEGUIMIENTO.md)**: qué está hecho, qué sigue y qué espera al autor.
    Las decisiones pendientes están todas en [`docs/DECISIONES.md`](docs/DECISIONES.md): una nueva se apunta ahí, y una contestada se quita.
+   **Antes de modelar un jefe o un enemigo nuevo, mira [`docs/blockbench/MODELOS-GUARDADOS.md`](docs/blockbench/MODELOS-GUARDADOS.md)**: hay dos cuerpos casi hechos, **Kolumflower** y **PilarDeath**, esperando que alguien los use. No se borran.
 2. **Cada PR actualiza el seguimiento**: estado del código (F1, A1…), número de PR y entrada en el diario. También
    `CHANGELOG.md`, y `docs/ESTADO-DEL-MOD.md` si cambia un subsistema. Un PR sin seguimiento no está terminado.
 3. **CI verde = compila y el servidor arranca.** No es "funciona". Lo no jugado se marca 🔀 y solo el autor lo pasa a ✅. No se escriben
@@ -77,7 +78,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     método de `Landmark`. Los planos se dibujan con `Brush`, que recorta por chunk: nada de recorrer la figura entera a mano. La altura para asentar algo es
     `ContinentShape.surface`, no `height`. Un bloque nuevo va en `ContinentBlocks`. **Ninguna entidad sin modelo de Blockbench.** Para verlo: `/hxh continente <lugar>`.
 30. **Tercer acto**: el orden de los distritos y qué pide cada uno viven solo en `expedition/Districts`; lo que lleva hecho el jugador, en `ExpeditionState`.
-    Lo que dicen Netero y el Primero, en `ActThree`. Un ataque de guarida es un `mark` o un `ask` en `BreathEncounter`, siempre con aviso, y quitando una parte de la
+    Lo que dicen Netero y el Primero, en `ActThree`. Un ataque de guarida es un `mark` o un `ask` en `BreathEncounter` (y `act(…)`, si la Calamidad tiene cuerpo: [cómo](docs/blockbench/CALAMIDADES.md)), siempre con aviso, y quitando una parte de la
     vida máxima. `ExpeditionCheck` lo juega en la CI: mirar sus líneas `ALIENTO` antes de tocar un número. Todo aviso se tiene que poder esquivar: si quien reacciona a tiempo
     recibe más de dos golpes, la CI falla. Un texto nuevo de las mafias en otra vuelta va en `Retold`.
 

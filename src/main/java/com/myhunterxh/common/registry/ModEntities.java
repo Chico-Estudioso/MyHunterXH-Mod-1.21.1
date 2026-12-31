@@ -65,6 +65,11 @@ public final class ModEntities {
             () -> EntityType.Builder.<com.myhunterxh.entity.AuraCrystalEntity>of(com.myhunterxh.entity.AuraCrystalEntity::new, MobCategory.MISC).sized(2.0F, 2.0F).fireImmune().noSave().clientTrackingRange(10)
                     .updateInterval(Integer.MAX_VALUE).build(entityKey("aura_crystal")));
 
+    /** El cuerpo de una Calamidad. No se guarda ni se toca: lo pone y lo recoge {@code expedition/BreathEncounter}. */
+    public static final Supplier<EntityType<com.myhunterxh.entity.CalamityEntity>> CALAMITY = ENTITIES.register("calamity",
+            () -> EntityType.Builder.<com.myhunterxh.entity.CalamityEntity>of(com.myhunterxh.entity.CalamityEntity::new, MobCategory.MISC).sized(0.1F, 0.1F).fireImmune().noSave().noSummon()
+                    .clientTrackingRange(10).updateInterval(20).build(entityKey("calamity")));
+
     /** Alguien del clan de un jugador. No se guarda: lo pone {@code company.Townsfolk} cuando hay quien lo vea. */
     public static final Supplier<EntityType<com.myhunterxh.entity.ClanMemberEntity>> CLAN_MEMBER =
             ENTITIES.register("clan_member",

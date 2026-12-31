@@ -61,9 +61,11 @@
         for (const bone in a.bones) {
             if (!groups[bone]) throw Error('No hay hueso ' + bone + ' en ' + name);
             const animator = anim.getBoneAnimator(groups[bone]);
-            for (const channel in a.bones[bone]) for (const [t, v, curve] of a.bones[bone][channel]) {
-                const smooth = curve === 'smooth';
-                const kf = animator.addKeyframe({ channel, time: t, interpolation: smooth ? 'catmullrom' : 'linear', data_points: [{ x: String(v[0]), y: String(v[1]), z: String(v[2]) }] });
+            for (const channel in a.bones[bone]) for (const [i, [t, v, curve]] of a.bones[bone][channel].entries()) {
+                const track = a.bones[bone][channel], point = p => ({ x: String(p[0]), y: String(p[1]), z: String(p[2]) });
+                if (i && track[i - 1][0] === t) continue; // dos momentos a la misma hora son uno con dos valores: el de llegada y el de salida
+                const smooth = curve === 'smooth', twin = track[i + 1] && track[i + 1][0] === t;
+                const kf = animator.addKeyframe({ channel, time: t, interpolation: smooth ? 'catmullrom' : 'linear', data_points: twin ? [point(v), point(track[i + 1][1])] : [point(v)] });
                 if (channel === 'scale') kf.uniform = false;
                 if (curve && !smooth && curve !== 'linear') kf.easing = curve;
             }
@@ -76,11 +78,11 @@
     // hatsu/, sin animaciones, y al juego solo cuando en hatsus.json pone que están aprobados.
     T.save = id => {
         T.open(id);
-        // Una plantilla no va al juego: su .bbmodel, a plantillas/, y lo demás a build/, para que comprobar.js lo mire.
+        // Una plantilla no va al juego: su .bbmodel, a plantillas/, y lo demás a build/, para que comprobar.js lo mire. Tampoco un modelo guardado para más adelante.
         const base = fs.existsSync(REPO + 'art_templates/modelos/plantillas/' + id + '.js');
         const kinds = JSON.parse(fs.readFileSync(REPO + 'art_templates/modelos/tipos.json', 'utf8')), dir = (kinds.tipos[kinds.modelos[id]] || {}).carpeta || 'entity', hatsu = dir === 'hatsu';
         // Un modelo puede ser de varios Hatsus: lo dice "modelo" en hatsus.json.
-        const all = hatsu ? Object.entries(JSON.parse(fs.readFileSync(REPO + 'art_templates/hatsus/hatsus.json', 'utf8')).hatsus) : [], wait = base || hatsu && !all.some(([k, v]) => (v.modelo || k) === id && ['aprobado', 'juego'].includes(v.estado));
+        const all = hatsu ? Object.entries(JSON.parse(fs.readFileSync(REPO + 'art_templates/hatsus/hatsus.json', 'utf8')).hatsus) : [], wait = base || kinds.guardados.includes(id) || hatsu && !all.some(([k, v]) => (v.modelo || k) === id && ['aprobado', 'juego'].includes(v.estado));
         const assets = wait ? OUT + 'plantillas/' : REPO + 'src/main/resources/assets/myhunterxh/', bb = REPO + 'art/blockbench/' + (base ? 'plantillas/' : '') + id + '.bbmodel';
         T.undummy();
         T.pose();
@@ -160,7 +162,7 @@
         const all = JSON.parse(fs.readFileSync(REPO + 'art_templates/modelos/laminas.json', 'utf8')), c = { ...all[''], ...all[id] }, dir = OUT + id + '_lamina/';
         fs.mkdirSync(dir, { recursive: true });
         fs.readdirSync(dir).forEach(f => fs.unlinkSync(dir + f)); // rmSync borra más tarde, aquí dentro: se llevaría las nuevas
-        const fused = id.endsWith('_fusion'), views = [[0, 6], [90, 6], [180, 8], [35, 16]];
+        const fused = id.endsWith('_fusion'), views = c.vistas || [[0, 6], [90, 6], [180, 8], [35, 16]];
         if (fused) T.wear(); else T.dummy(...c.jugador);
         T.pose(c.pose, 0);
         views.forEach(([turn, tilt], i) => T.shot(dir + 'vista_' + i + '.png', turn, tilt, c.centro, c.alto, 480, 440));
@@ -168,7 +170,7 @@
         for (const [k, a] of c.animaciones.entries()) {
             const length = Animation.all.find(x => x.name === a.id).length, n = 8, loop = Animation.all.find(x => x.name === a.id).loop === 'loop';
             const times = a.tiempos || Array.from({ length: n }, (_, i) => length * i / (loop ? n : n - 1));
-            T.strip(dir + 'anim_' + String(k).padStart(2, '0'), a.id, times, a.giro === undefined ? c.giro : a.giro, a.picado === undefined ? 8 : a.picado, a.centro || c.centro, a.alto || c.alto_animacion, 240, 220);
+            T.strip(dir + 'anim_' + String(k).padStart(2, '0'), a.id, times, a.giro === undefined ? c.giro : a.giro, a.picado === undefined ? 8 : a.picado, a.centro || c.centro, a.alto || c.alto_animacion, c.ancho || 240, 220); // ancho: para lo que ocupa mucho a los lados, con menos fotogramas
         }
         T.undummy();
         T.pose();

@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Recién hecho** | [El cartel en blanco](GUION-CARTEL-EN-BLANCO.md), la trama de Cazarrecompensas, entera (#350). Antes, [Kolumflower y PilarDeath](DISENO-GIGANTES.md) ya pelean, aún fuera de la historia (#350). Antes, [Las profesiones, y a quien se busca](DISENO-PROFESIONES.md): cinco grados cada una y los carteles de Cazarrecompensas (#350). Antes, [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | [La trama del Cazador](PROPUESTA-TRAMAS.md#cazador-la-fase-que-quitaron-), con los expedientes · [el combate](PROPUESTA-COMBATE-Y-MODULOS.md#orden-que-propongo), empezando por quitar los cortes de las animaciones · en Blockbench, [los encargos](blockbench/ENCARGOS.md) |
+| **Recién hecho** | [El cartel en blanco](GUION-CARTEL-EN-BLANCO.md), la trama de Cazarrecompensas, entera (#350). Antes, [Kolumflower y PilarDeath](DISENO-GIGANTES.md) ya pelean, aún fuera de la historia (#350). Antes, [Las profesiones, y a quien se busca](DISENO-PROFESIONES.md): cinco grados cada una y los carteles de Cazarrecompensas (#350). Antes, **[Las ocho Calamidades](blockbench/CALAMIDADES.md) salen en su combate** (#347): Hellbell, Brion, Zobae, Pap y Ai, como en la serie; Tizne, Nana y Numa, nuestras. Antes, [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | [La trama del Cazador](PROPUESTA-TRAMAS.md#cazador-la-fase-que-quitaron-), con los expedientes · [el combate](PROPUESTA-COMBATE-Y-MODULOS.md#orden-que-propongo), empezando por quitar los cortes de las animaciones · en Blockbench, por orden del autor, [los encargos](blockbench/ENCARGOS.md), y el primero es **Kolumflower** |
 | **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · Kolumflower y PilarDeath en la historia, con las K1 a K5 · [las otras cuatro tramas](PROPUESTA-TRAMAS.md): Buscador, Forajido, Tesoros y Médico · las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las que frenan algo son [Kolumflower y PilarDeath](DECISIONES.md#1-kolumflower-y-pilardeath) (K1–K5) y [que gane quien mejor usa el Nen](DECISIONES.md#6-que-gane-quien-mejor-usa-el-nen) (ME6–ME10). Las bestias que hablan, en espera: las lleva él · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T296 y T300–T441 |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las que frenan algo son [Kolumflower y PilarDeath](DECISIONES.md#1-kolumflower-y-pilardeath) (K1–K5) y [que gane quien mejor usa el Nen](DECISIONES.md#6-que-gane-quien-mejor-usa-el-nen) (ME6–ME10). Las bestias que hablan, en espera: las lleva él · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar las bestias y decir si se pueden elegir al renacer** · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296 y T300–T450 |
 
 ## Cómo se lee
 
@@ -174,8 +174,8 @@ Diseño y mapa: [`DISENO-CONTINENTE-OSCURO.md`](DISENO-CONTINENTE-OSCURO.md).
 
 | Código | Qué | Estado |
 |---|---|---|
-| X1 | Bestias de Nen en los distritos | ⛔ Faltan ocho bestias (E3) |
-| X2 | Las cinco calamidades con cuerpo | ⬜ Después de las bestias |
+| X1 | Bestias de Nen en los distritos | ⬜ Ya están las nueve (E3) |
+| X2 | Las cinco calamidades con cuerpo | 🔀 #347. Hellbell, Brion, Zobae, Pap y Ai, como en la serie, en su combate. Sin jugar |
 | X3 | Detrás de la Segunda Muralla | 🎨 Próxima actualización grande |
 
 ### Bloque 11 — Instructores y teléfono
@@ -538,7 +538,8 @@ Pedido por el autor el 2026-12-31. Diseño: [`DISENO-GIGANTES.md`](DISENO-GIGANT
 |---|---|---|
 | E1 | Modelos del Corazón Carmesí | ⬜ |
 | E2 | Modelo del Primero | ⬜ Antes, bocetos: lo elige el autor |
-| E3 | 9 bestias de Nen | 🔀 Las 9, sin aprobar: el Pegaso (#333) y, en el PR de las bestias (#344), el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra, el Kraken, el Fénix y el Bloop. No se eligen al renacer hasta que lo diga el autor |
+| E3 | 9 bestias de Nen | 🔀 Las 9, en `main`: el Pegaso (#333) y el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra, el Kraken, el Fénix y el Bloop (#344). Sin jugar todavía. No se eligen al renacer hasta que lo diga el autor |
+| E3b | Las ocho [Calamidades](blockbench/CALAMIDADES.md) | 🔀 #347. Las ocho, en su combate. Sin jugar |
 | E4 | Modelos de los Guardianes | ⬜ |
 | E5 | Modelos de los 7 jefes | ⬜ |
 | E6 | Modelos de mentores | ⬜ |
@@ -989,23 +990,32 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T422 | Los sótanos | #346 | 🔀 | En terreno nuevo, el de la Caldera y el de la Fortaleza: se baja y se anda por ellos, sin piedra en medio |
 | T423 | Muy lejos del Coliseo | #346 | 🔀 | A más de treinta mil bloques, con el Coliseo ya en pie: se pone y se rompe en cualquier sitio |
 | T424 | Nada flota | #346 | 🔀 | En terreno nuevo: los faroles de las casas cuelgan del techo con su cadena, y por la torre del reloj se sube hasta arriba |
-| T425 | Los grados | #350 | 🔀 | Elige profesión en la Tarjeta y haz algo de lo suyo. ¿Se entiende qué la hace subir? |
-| T426 | Sin daño de más | #350 | 🔀 | Si eras Cazador o Forajido, ¿se nota que ya no pegas más? ¿Compensa lo que dan a cambio? |
-| T427 | Los carteles | #350 | 🔀 | Botón Carteles en el Tablón. ¿Dan ganas de coger uno? ¿Hacen gracia? |
-| T428 | El rastro | #350 | 🔀 | `/hxh buscado` lo pone todo cerca. ¿Se sabe qué hacer en cada parada sin mirar nada más? |
-| T429 | Los cuatro | #350 | 🔀 | Con las tres pistas, ¿se distingue bien a quien es? ¿Y con dos, tienta arriesgarse? |
-| T430 | Por la espalda | #350 | 🔀 | En Zetsu, con las esposas en la mano y por detrás. ¿Se siente bien? |
-| T431 | La huida | #350 | 🔀 | ¿Se le puede alcanzar corriendo? ¿Se hace larga? |
-| T432 | Entregar o dejar ir | #350 | 🔀 | Lee lo que cuenta. ¿Dudas alguna vez? |
-| T433 | Lo duros que son | #350 | 🔀 | `/hxh buscado 5` a tu nivel. ¿Cuesta lo que promete? |
-| T434 | Kolumflower | #350 | 🔀 | `/hxh gigante kolumflower` en un llano, sabiendo Ren. ¿Se entiende que hay que darle de beber? |
-| T435 | PilarDeath | #350 | 🔀 | `/hxh gigante pilardeath`. ¿Se reconoce cada postura antes de que la pida? |
-| T436 | Vesna | #350 | 🔀 | `/hxh trama 1`. ¿Se entiende qué te enseña? ¿Dan ganas de saber más de ella? |
-| T437 | El que nadie coge | #350 | 🔀 | `/hxh trama 2`: Teléfono, Carteles. ¿Llama la atención el que está en blanco? |
-| T438 | La mentira | #350 | 🔀 | `/hxh trama 3`, sin el Gyo. ¿Se puede sacar pensando en los tres casos? |
-| T439 | Seguir el sobre | #350 | 🔀 | `/hxh trama 4`. ¿Tensión o aburrimiento? ¿Se sabe siempre por qué te ha visto? |
-| T440 | La lista | #350 | 🔀 | `/hxh trama 5`. ¿Se ve a quién hay que pegar? ¿Ayuda Vesna sin hacerlo por ti? |
-| T441 | Los dos finales | #350 | 🔀 | ¿Dudas al elegir? ¿Compensan lo mismo? |
+| T425 | Aguantar a Hellbell | Calamidades | 🔀 | `/hxh expedicion dunas_hueso guarida` y tocar el altar. ¿Se ve que toca la campana con las colas? ¿Se entiende que en el tañido escucha y no hay que moverse? ¿Se la ve bien, colgada tan alta? |
+| T426 | Aguantar a Brion | Calamidades | 🔀 | `/hxh expedicion tierra_roja guarida`. ¿Se ve venir el golpe por la mano? ¿La bola abierta avisa antes que las letras? **¿Las raíces tapan las marcas del centro?** |
+| T427 | Aguantar a Tizne | Calamidades | 🔀 | `/hxh expedicion fraguas guarida`. ¿Los tres martillazos caen con las tres marcas? ¿Se entiende la palma cuando te tizna? |
+| T428 | Aguantar a Nana | Calamidades | 🔀 | `/hxh expedicion tierra_viva guarida`. ¿El dedo en los labios se lee? ¿Se sabe cuándo te toca a ti por la mano en la oreja? |
+| T429 | Una despierta, y cómo se van | Calamidades | 🔀 | Con su Aliento en la mano, en su altar. ¿Se nota que no es la de antes? Al ganar, ¿se ve que se duerme, o ya no la miras? |
+| T430 | Aguantar a Numa | Calamidades | 🔀 | `/hxh expedicion mar_colgante guarida`. ¿Se la ve bien, colgada tan alta? ¿El ojo cerrado y el faro avisan antes que las letras? |
+| T431 | Aguantar a Zobae | Calamidades | 🔀 | `/hxh expedicion blanco_sin_fin guarida`. ¿Se sabe qué postura toca solo con mirarla? **¿Sentada en medio, tapa las marcas?** |
+| T432 | Aguantar a Pap | Calamidades | 🔀 | `/hxh expedicion grieta guarida`. ¿Los bigotes caen con la marca? ¿Se ven venir los brazos? |
+| T433 | Aguantar a Ai | Calamidades | 🔀 | `/hxh expedicion selva_muda guarida`. ¿Se encuentran los huecos del gas igual que antes? ¿Se nota que están a tu alrededor? |
+| T434 | Los grados | #350 | 🔀 | Elige profesión en la Tarjeta y haz algo de lo suyo. ¿Se entiende qué la hace subir? |
+| T435 | Sin daño de más | #350 | 🔀 | Si eras Cazador o Forajido, ¿se nota que ya no pegas más? ¿Compensa lo que dan a cambio? |
+| T436 | Los carteles | #350 | 🔀 | Botón Carteles en el Tablón. ¿Dan ganas de coger uno? ¿Hacen gracia? |
+| T437 | El rastro | #350 | 🔀 | `/hxh buscado` lo pone todo cerca. ¿Se sabe qué hacer en cada parada sin mirar nada más? |
+| T438 | Los cuatro | #350 | 🔀 | Con las tres pistas, ¿se distingue bien a quien es? ¿Y con dos, tienta arriesgarse? |
+| T439 | Por la espalda | #350 | 🔀 | En Zetsu, con las esposas en la mano y por detrás. ¿Se siente bien? |
+| T440 | La huida | #350 | 🔀 | ¿Se le puede alcanzar corriendo? ¿Se hace larga? |
+| T441 | Entregar o dejar ir | #350 | 🔀 | Lee lo que cuenta. ¿Dudas alguna vez? |
+| T442 | Lo duros que son | #350 | 🔀 | `/hxh buscado 5` a tu nivel. ¿Cuesta lo que promete? |
+| T443 | Kolumflower | #350 | 🔀 | `/hxh gigante kolumflower` en un llano, sabiendo Ren. ¿Se entiende que hay que darle de beber? |
+| T444 | PilarDeath | #350 | 🔀 | `/hxh gigante pilardeath`. ¿Se reconoce cada postura antes de que la pida? |
+| T445 | Vesna | #350 | 🔀 | `/hxh trama 1`. ¿Se entiende qué te enseña? ¿Dan ganas de saber más de ella? |
+| T446 | El que nadie coge | #350 | 🔀 | `/hxh trama 2`: Teléfono, Carteles. ¿Llama la atención el que está en blanco? |
+| T447 | La mentira | #350 | 🔀 | `/hxh trama 3`, sin el Gyo. ¿Se puede sacar pensando en los tres casos? |
+| T448 | Seguir el sobre | #350 | 🔀 | `/hxh trama 4`. ¿Tensión o aburrimiento? ¿Se sabe siempre por qué te ha visto? |
+| T449 | La lista | #350 | 🔀 | `/hxh trama 5`. ¿Se ve a quién hay que pegar? ¿Ayuda Vesna sin hacerlo por ti? |
+| T450 | Los dos finales | #350 | 🔀 | ¿Dudas al elegir? ¿Compensan lo mismo? |
 
 ---
 
@@ -1032,13 +1042,80 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Hecho:** los cinco capítulos de Cazarrecompensas, del [guion](GUION-CARTEL-EN-BLANCO.md) al juego: el primer cartel con Vesna al lado, la pelea del cruce, las tres mentiras, seguir a quien lleva el sobre, defender la lista y los dos finales.
 - **Lo que vale para las otras cinco:** `plot/Plots`, que dice cuándo llama cada cual y adónde se va; `plot/Scene`, un sitio con su gente; y quien sale, `plot/Cast`. La siguiente, la del Cazador, solo necesita su guion y sus escenas.
 - **Cambiado al escribirlo:** la primera frase de Bruna era también mentira, así que había dos falsas. Ahora solo hay una.
-- **Sin probar en juego:** T436 a T441.
+- **Sin probar en juego:** T445 a T450.
 
 ### 2026-12-31 — Los dos gigantes pelean, y las seis tramas (#350)
 
 - **Decidido por el autor:** las seis tramas de las profesiones, con lo que iba por defecto (TR1 a TR5). Y que Kolumflower y PilarDeath se programaran con los ataques que ya tenían animados.
 - **Hecho:** [los dos combates](DISENO-GIGANTES.md), que la CI juega enteros dos veces cada uno. Qué es un jefe lo dice ahora una sola cosa, `entity/Boss`. Los carteles de peligro 4 y 5 son más duros: el de 5 pagaba ×4 y salía «favorable».
 - **Decidido:** al acabar una trama se elige Pegaso, Hidra u otra recompensa que valga lo mismo (TR6). Espera a la colección de bestias (#341). Falta confirmar qué lleva la tercera (TR7).
+
+### 2026-12-31 — Y las otras cuatro: Numa, Zobae, Pap y Ai (#347)
+
+- **Hecho 🔀:** las ocho Calamidades tienen modelo y salen en su combate. Zobae (90 huesos, 372 cubos), Pap (171, 510) y Ai (118, 493) son como en la serie; [en su ficha](blockbench/CALAMIDADES.md) se dice qué parte es de cada quién.
+- **Decidido al hacerlo 🟨:** Ai son ocho y van en corro, por fuera del círculo: juntos en medio tapaban los huecos del gas. Numa sale de un charco que se abre en el aire. Zobae hace antes la postura que te pide. A Pap se le ve tirar solo de vez en cuando, aunque tira siempre.
+- **No ha cambiado** ni el daño, ni los tiempos, ni a quién apuntan.
+- **Arreglado de paso:** la prueba del rayo que se paga con sangre fallaba unas veces sí y otras no, según dónde cayera el enemigo.
+- **Arreglado también:** la prueba de quien te acompaña fallaba a veces por la suerte: ahora cuenta los golpes que aguanta, y no cuántos le caen.
+- **Miradas las fotos del juego** de las ocho, desde fuera y desde los ojos de quien aguanta: enteras, sin nada que flote ni que tape las marcas, y cada gesto en su golpe. En Ai se ven los huecos del gas.
+- **Visto de paso, y sin tocar:** el aviso «Qué toca ahora» tapa medio letrero de la técnica que te piden («Póntelo antes de que acabe») mientras está abierto. Ya pasaba antes de los modelos.
+- **Pendiente:** jugarlas (T430–T433).
+- **De paso, el consejo del Examen a un autómata:** se le decía «vas bien» con armadura de hierro y suspendía casi siempre, y por eso fallaban las pruebas del servidor, también en `main`. Ahora se le aconseja diamante. Es el arreglo del #350, copiado aquí igual para no esperar.
+
+### 2026-12-31 — Cuatro Calamidades, en su combate (#347)
+
+- **Decidido por el autor:** valen, y entran ya. Las otras cuatro, después. Y más tarde: **las cinco que son de la serie se hacen como allí**; lo que casi no se ve se inventa sin perder la esencia.
+- **Rehechas como en la serie:** Hellbell (59 huesos, 231 cubos), la serpiente de dos colas que toca la campana de su cuello, y Brion (85 huesos, 323 cubos), el cuerpo de persona con la bola de pelusa. De Brion son nuestras las piernas de raíz.
+- **Lo que ya estaba hecho no se tira:** la Hellbell inventada pasa a ser **Numa**, que es nuestra (73 huesos, 269 cubos, siete animaciones), sin enganchar. El Brion inventado se guarda como **Kolumflower** y el pilar que iba a ser Zobae, como **PilarDeath**.
+  Los nombres son del autor, y su ficha, con lo que falta de cada uno, está en [modelos guardados](blockbench/MODELOS-GUARDADOS.md).
+- **Hecho 🔀:** Hellbell, Brion, Tizne y Nana salen al hundirse la tarima y acompañan todo el combate. Cada golpe suyo cae en el mismo tick que su marca, y lo que piden lo dicen con el cuerpo. Gritan a mitad de camino y se duermen al acabar.
+  Si las despiertas, salen teñidas del color que te llevas.
+- **No ha cambiado** ni el daño, ni los tiempos, ni a quién apuntan. No tienen caja ni vida. Con `visuals_3d` apagado no se dibujan.
+- **Decidido al hacerlo 🟨:** salen cuando empieza, no antes; Brion no mueve los pies y se gira por la cintura; en el tañido y en el latido ninguna se gira. Cuando dos avisos se pisan, lo que te piden se ve siempre.
+- **Cómo funciona:** [en su ficha](blockbench/CALAMIDADES.md#cómo-están-en-el-juego-).
+- **Comprobado en la CI:** compila, pasan las pruebas del servidor y los cuatro combates se juegan enteros. Quien reacciona a tiempo no recibe ningún golpe, y quien se queda quieto pierde. Ninguna petición se queda sin su gesto.
+  Fotos del juego de las cuatro: el golpe cae con su marca y ninguna tapa el suelo marcado. **Hellbell cuelga tan alta que mirando al frente no se la ve**: hay que levantar la vista.
+- **Pendiente:** jugarlas (T425–T429). Y del autor, el texto de «No hay campana a la vista».
+
+### 2026-12-31 — Las bestias, en `main`, y un cuello que daba vueltas (#348)
+
+- **Hecho:** #344 juntado, con todas sus pruebas pasadas. Van las ocho que faltaban, sueltas y fundidas contigo.
+- **Decidido por el autor:** se juntan al pasar todo, y las Calamidades se quedan fuera.
+- **Arreglado 🔀:** en la forma híbrida de la Hidra, algunos cuellos daban una vuelta entera en dos fotogramas: quieto, andando, en el aire y en la ráfaga. En el Kraken les pasaba a los brazos al unirse contigo, cuando ya casi no se ven. Era el mismo giro escrito de dos maneras.
+- **Para que no vuelva:** lo evita `serpiente.js` y lo mira `giros.py`, que repasa todas las animaciones en cinco segundos.
+- **Comprobado:** fuera del juego, 4661 pistas y ningún giro de más. En las otras bestias no ha cambiado ni un número.
+- **Pendiente:** jugarlas (T379–T402). Hasta entonces no se eligen al renacer.
+
+### 2026-12-31 — Nana, la cuarta muestra
+
+- **Hecho:** [Nana modelada](blockbench/CALAMIDADES.md#nana-) (41 huesos, 226 cubos, siete animaciones). Una cuna que se mece, una colcha de retales, dos manos enormes y una boca sin cara. En el latido se lleva un dedo a los labios y se para todo.
+- **Decidido al hacerla 🟨:** no son dos manos sueltas, como ponía la propuesta: están en un cuerpo, y es ella quien va en la cuna.
+- **Arreglado:** al escuchar, una muñeca daba una vuelta de más. También a Tizne. Es el mismo fallo que el de los cuellos de la Hidra, y se arregla igual (#348).
+- **Comprobado:** `comprobar.js`: nada suelto y nada hundido en el suelo. En las cuatro muestras, toda animación menos la de dormirse acaba como empieza.
+- **Pendiente:** el visto bueno del autor y engancharla a su combate. Faltan cuatro: Zobae, Pap, Ai y Numa.
+
+### 2026-12-31 — Tizne, la tercera muestra
+
+- **Hecho:** [Tizne modelada](blockbench/CALAMIDADES.md#tizne-) (50 huesos, 159 cubos, seis animaciones). Un mandil, un yugo y una careta con nadie dentro. En reposo se golpea la palma con el martillo, sin compás. Para los brazos hay pieza nueva, `brazos.js`: se dice dónde está la mano y el codo sale solo.
+- **Decidido al hacerla 🟨:** no baja por las cadenas, como ponía la propuesta, sino que sale del altar. Así no choca con el martillo grande que ya cuelga encima.
+- **Comprobado:** `comprobar.js`: nada suelto y nada hundido en el suelo. Fotograma a fotograma, los cambios bruscos son solo los golpes.
+- **Pendiente:** el visto bueno del autor y engancharla a su combate. Faltan cinco: Nana, Zobae, Pap, Ai y Numa.
+
+### 2026-12-31 — Brion, la segunda muestra (hoy, Kolumflower)
+
+- **Hecho:** [Brion modelada](blockbench/MODELOS-GUARDADOS.md#kolumflower) (84 huesos, 280 cubos, seis animaciones). Seis raíces por patas, con el altar dentro, cuatro brazos que se clavan en el suelo y una flor cerrada que se abre cuando pide Ren.
+- **Decidido al hacerla 🟨:** no es otro capullo, porque del techo de su guarida ya cuelga uno. Es lo que hay debajo del suelo.
+- **Comprobado:** `comprobar.js`: nada suelto y nada hundido en el suelo en sus seis animaciones.
+- **Pendiente:** lo mismo que Hellbell: el visto bueno del autor y engancharla a su combate. Faltan seis.
+
+### 2026-12-31 — Hellbell, la muestra de las Calamidades (hoy, Numa)
+
+- **Hecho:** [la ficha de las ocho](blockbench/CALAMIDADES.md), con lo que hace cada una en su combate y una silueta propuesta, y **Hellbell modelada** (62 huesos, 220 cubos, seis animaciones). En su propio PR, #347, aparte de las bestias.
+- **Decidido al hacerla 🟨:** no es otra campana, porque su guarida ya tiene una de treinta bloques. Es quien la toca: cuelga de ella, y su cabeza es el badajo. Lleva los ojos vendados y te busca de oído.
+- **Nuevo en la receta:** los modelos pueden ir a color, y hay hueso viejo y cobre viejo.
+- **Comprobado:** `comprobar.js` en Hellbell: nada suelto ni separado en sus seis animaciones.
+- **Un error mío:** subir unos documentos a la rama de las bestias canceló sus pruebas a medias, y han vuelto a empezar. Apuntado en [CI.md](CI.md).
+- **Pendiente:** no está en el juego. Faltan el visto bueno del autor, engancharla a su combate y las otras siete.
 
 ### 2026-12-31 — Kolumflower, PilarDeath y el combate, decididos
 
@@ -1053,7 +1130,7 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Lo que ya no está:** el Cazador y el Forajido pegaban más por cada punto, sin tope. Ahora ninguna profesión pega más fuerte, y una prueba lo mira.
 - **Encontrado de paso, y arreglado:** los puntos no subían por cumplir encargos, y la armadura del Cazador de Tesoros crecía sin fin.
 - **Sin construir:** la trama. Está [confirmada](DISENO-PROFESIONES.md#la-trama), y es lo siguiente de este bloque.
-- **Sin probar en juego:** T425 a T433.
+- **Sin probar en juego:** T434 a T442.
 
 ### 2026-12-31 — Todas las misiones en un solo sitio (#346)
 
