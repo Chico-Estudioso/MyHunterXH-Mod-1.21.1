@@ -161,9 +161,9 @@ public class WantedScreen extends NenScreen {
         part(g, wanted, dressed, cx - 4 * k, y, 8, 8, 8, 8, 40, 8, k); // la cabeza
         part(g, wanted, dressed, cx - 4 * k, y + 8 * k, 20, 20, 8, 12, 20, 36, k);
         part(g, wanted, dressed, cx - 8 * k, y + 8 * k, 44, 20, 4, 12, 44, 36, k);
-        part(g, wanted, dressed, cx + 4 * k, y + 8 * k, 36, 52, 4, 12, 52, 52, k);
+        part(g, wanted, dressed, cx + 4 * k, y + 8 * k, 44, 20, 4, 12, 44, 36, k); // los dos brazos son el mismo dibujo, como en su modelo
         part(g, wanted, dressed, cx - 4 * k, y + 20 * k, 4, 20, 4, 12, 4, 36, k);
-        part(g, wanted, dressed, cx, y + 20 * k, 20, 52, 4, 12, 4, 52, k);
+        part(g, wanted, dressed, cx, y + 20 * k, 4, 20, 4, 12, 4, 36, k);
         g.fill(cx - 4 * k + 2, y + 2, cx + 4 * k - 2, y + 8 * k - 1, dressed ? 0xD82A2018 : SHADOW);
         write(g, Component.literal("?"), cx + 1, y + 9, 2, AGED);
         if (s.knows(BountyState.Clue.TRINKET)) item(g, wanted.trinket().stack(), cx - 8 * k - 10, y + 17 * k, 28);
