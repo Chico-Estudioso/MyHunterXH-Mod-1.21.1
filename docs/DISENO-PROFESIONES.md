@@ -2,6 +2,8 @@
 
 🟦 **Pedido por el autor el 2026-12-31**, a partir de la [propuesta](PROPUESTA-PROFESIONES.md). Están hechos los grados de las seis y, de muestra, una entera: la de **Cazarrecompensas**. Se construye con las respuestas por defecto de OF1 a OF5. **Su trama está confirmada** desde ese mismo día: está [al final](#la-trama), y aún no hay nada de ella en el juego. Las de las otras cinco, en [`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md).
 
+La trama de Cazarrecompensas, escena por escena: [**El cartel en blanco**](GUION-CARTEL-EN-BLANCO.md).
+
 ## Los grados
 
 Los puntos sin tope de antes pasan a ser **cinco grados**. Con el primero ya se nota la profesión: antes hacía falta un punto.

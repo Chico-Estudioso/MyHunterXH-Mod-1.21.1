@@ -1,6 +1,6 @@
 # Las tramas de las seis profesiones
 
-Pedidas por el autor el 2026-12-31 y **confirmadas todas (🟦) ese mismo día**. Ninguna está construida todavía. Lo único por decidir es [la bestia al acabar una](#la-bestia-al-acabar-una-trama-). Cómo se juega cada profesión y sus grados, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md).
+Pedidas por el autor el 2026-12-31 y **confirmadas todas (🟦) ese mismo día**. Ninguna está construida todavía. Al acabar cada una [se elige un premio](#el-premio-de-acabar-una-trama-). Cómo se juega cada profesión y sus grados, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md).
 
 ## De un vistazo
 
@@ -180,36 +180,32 @@ Suena el Teléfono. Alguien se ha perdido y te cuenta lo que ve: cómo es el sue
 3. **Buscador** y **Forajido**, que usan el mundo y los sitios con guardia que ya existen.
 4. **Cazador de Tesoros** y **Médico**: las tumbas y las consultas hay que hacerlas desde cero.
 
-## La bestia al acabar una trama 🟨
+## El premio de acabar una trama 🟦
 
-Idea del autor, 2026-12-31: **al completar una trama eliges una bestia de Nen entre dos, Pegaso o Hidra**, y te puedes [fundir con ella](DISENO-FORMA-HIBRIDA.md). Quien ya tenga una no puede elegir otra al renacer.
+Idea del autor, 2026-12-31: **al completar cualquiera de las seis eliges una bestia de Nen entre dos, Pegaso o Hidra**. Y si ya la tienes, o ya has cerrado el vínculo exclusivo con otra, **hay una tercera opción que vale lo mismo**. Nadie termina una trama con las manos vacías.
+
+| Eliges una | Qué te llevas | Cuándo no se puede |
+|---|---|---|
+| **Pegaso** | Entra en tu colección sin gastar ficha ni depender de la suerte, y **ya te conoce: 40 de afecto** | Si ya es tuyo |
+| **Hidra** | Lo mismo | Si ya es tuya |
+| **Lo que se te debe** | **5 fichas de Gacha y un Vial de Aura Máxima.** Con el vínculo exclusivo ya hecho, además, **10 de afecto con tu pareja** | Siempre se puede, también si te falta alguna bestia y no la quieres |
+
+- **Por qué cinco fichas.** Una tirada de bestia cuesta una, y sale al azar entre las que faltan. Dar con una concreta de las nueve cuesta cinco de media.
+- **Con el vínculo exclusivo hecho** se pueden seguir coleccionando bestias, pero no fundirse con ellas. La pantalla lo dice antes de elegir.
+- **No corre prisa.** Si cierras sin elegir, la pregunta se queda en Misiones.
 
 ### ¿Estaría demasiado fuerte?
 
-**No, siempre que no se sume a la habilidad nata.** Fundirse ya está medido en la CI, con toda la armonía:
+**No.** Lo que da es una bestia más en la colección, que ya se consigue con una ficha. Fundirse sigue pidiendo afecto, un renacer y superar su prueba. Y lo medido en la CI con todo el afecto es que no pega más:
 
 | | Un minuto contra un muñeco, frente a la espada y tus dos mejores técnicas | Contra jefes, frente a la espada sola |
 |---|---|---|
 | **Pegaso** | 94 % | ×1,11 |
 | **Hidra** | 99 % | ×1,10 |
 
-No pega más: tus Hatsus duermen mientras dura, y es un minuto cada seis. Lo fuerte es lo que deja hacer. El Pegaso vuelve atrás tres segundos con la vida que tenía, y la Hidra devuelve los golpes que recibe.
+⚠️ **Se construye cuando entre en el mod la colección de bestias (#341)**, que lleva otra sesión: de ahí salen el afecto y el vínculo. Quien acabe antes una trama no pierde nada, se le pregunta entonces.
 
-Lo que sí se descontrolaría es tener **la nata y la bestia a la vez**. Hoy es una o la otra, porque la bestia solo se consigue eligiéndola al renacer (D30). Si te la da una trama, tendrías las dos.
-
-### Cómo quedaría
-
-| | |
-|---|---|
-| **Cuándo** | Al acabar tu primera trama. Eliges una y es para siempre |
-| **Empieza de cero** | La armonía sale a 0 y fundirse pide 40. La trama te da la bestia; lo que sabe hacer se gana peleando con ella |
-| **Al renacer** | La tuya sigue contigo, así que la opción de la bestia no sale. Eliges otra nata, como siempre |
-| **Nunca las dos** | Comparten descanso: si te fundes, la nata espera, y al revés |
-| **En el voto del tercer acto** | Duerme, como todo lo que no elegiste al renacer |
-| **Las tramas siguientes** | Dejan cambiar entre las dos, y cada una guarda su armonía |
-| **Las otras siete** | Siguen siendo solo de quien las elija al renacer |
-
-⚠️ Hace falta antes el visto bueno al **modelo del Pegaso** y construir lo que falta de la forma híbrida: elegirla y cómo sube la armonía.
+⚠️ Allí el vínculo **ya no ocupa el sitio de la habilidad nata**. Cuando se conecte la transformación habrá que mirar las dos juntas: propongo que compartan descanso, para que no se usen a la vez.
 
 ## Lo decidido
 
@@ -222,9 +218,4 @@ El autor dio por buenas **todas las tramas** el 2026-12-31, con lo que iba por d
 | **TR3** | En la del Cazador se puede acabar con el malo sin matarlo, terminando su Examen |
 | **TR4** | La de Tesoros adelanta el renacer sin nombrarlo |
 | **TR5** | Los nombres los propongo yo al construir cada una, y el autor cambia los que quiera |
-
-## Lo que necesito que decidas
-
-| | Pregunta | Por defecto |
-|---|---|---|
-| **TR6** | La bestia al acabar una trama, ¿con las reglas de arriba? | Sí: una sola, desde armonía 0 y nunca a la vez que la nata |
+| **TR6** | Al acabar cada trama eliges Pegaso, Hidra u otra recompensa que valga lo mismo. Lo que lleva esa tercera es propuesta mía |

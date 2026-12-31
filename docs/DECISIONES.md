@@ -20,13 +20,13 @@ Hoy todo eso lo cuenta el Primero, así que **no se toca ningún texto del juego
 | **K4** | PilarDeath: ¿dónde está, y por qué vas a él? | Lo cuentas tú. Mientras, el segundo renacer sigue como hoy |
 | **K5** | Del tercer renacer en adelante, y las puertas del Continente, que hoy son del Primero, ¿qué hago? | Se quedan como están hasta que decidas dónde sale él |
 
-## 2. La bestia al acabar una trama
+## 2. La tercera opción al acabar una trama
 
-Las seis tramas están confirmadas (2026-12-31). Queda la idea del autor de dar a elegir **Pegaso o Hidra** al completar una. Si iría demasiado fuerte, con sus números: **[`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md#la-bestia-al-acabar-una-trama-)**.
+Al completar una se elige **Pegaso, Hidra u otra recompensa que valga lo mismo**, para quien ya las tenga, haya hecho el vínculo exclusivo o no las quiera (2026-12-31). Todo, en **[`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md#el-premio-de-acabar-una-trama-)**.
 
 | | Pregunta | Por defecto |
 |---|---|---|
-| **TR6** | ¿Con esas reglas? | Sí: una sola y para siempre, empieza con armonía 0, y nunca a la vez que la habilidad nata |
+| **TR7** | ¿Qué lleva esa tercera? | 5 fichas de Gacha y un Vial de Aura Máxima. Con el vínculo hecho, además, 10 de afecto con tu pareja |
 
 ## 3. Las bestias que hablan ⏸️
 
