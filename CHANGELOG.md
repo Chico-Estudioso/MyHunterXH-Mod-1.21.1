@@ -30,7 +30,7 @@ habilidad nata, cuando el autor apruebe las bestias jugando.
 - **Uvogin**, el primero: el doble de ancho que nadie, con su melena, sus pieles y la araña en la espalda. Cada uno de sus seis ataques tiene su propio gesto, y también sabe estar tranquilo, sentarse y hablar.
 - **Meruem:** delgado y de tu altura, con su casco, las mangas moradas y la cola con aguijón. Casi no se mueve hasta que pega. Barre con la cola girando en el aire, y en el Gungi coge una pieza con dos dedos y la planta en el suelo.
 
-## [0.126.0] — En preparación — Quienes te hacen renacer
+## [0.126.0] — En preparación — Quienes te hacen renacer (#352)
 
 **Todavía no se ven en el juego**: están los cuerpos y sus gestos, y falta el combate.
 
@@ -91,7 +91,7 @@ Las ocho se ven ya mientras aguantas su Aliento. Las cinco que vienen de la seri
 - **Se aparta solo** cuando alguien habla, cuando lees a un rival o cuando vas en grupo. En los ajustes se cambia de lado o se quita.
 - **La Solicitud del Examen**, un objeto nuevo que recibes al empezar. Con clic derecho: tus primeras misiones, la brújula hacia el Examinador y qué te espera en el Examen. Si la pierdes, papel y una pluma. Al aprobar se la queda el Examinador.
 - **Las nueve primeras misiones,** del Examinador a tus primeras estrellas, con lo que hay que hacer y por qué. Después siguen en el Teléfono, en la pestaña **Misiones**, que sustituye a la de Contratos y lleva dentro el contrato que tengas.
-- **Cómo de preparado vas.** La Solicitud y el Examinador miran tu armadura, tu arma, tu escudo y tu comida, y te dicen si vas listo, justo o verde, y qué te falta. Con hierro, además, escudo y tres manzanas doradas; con diamante no hacen falta. A un autómata, que no come, le pide hierro para repararse.
+- **Cómo de preparado vas.** La Solicitud y el Examinador miran tu armadura, tu arma, tu escudo y tu comida, y te dicen si vas listo, justo o verde, y qué te falta. Con hierro, además, escudo y tres manzanas doradas; con diamante no hacen falta. A un autómata, que no come, le pide hierro para repararse y armadura de diamante: con la de hierro aprueba una de cada dos veces.
 - **La arena del Examen es más suave.** Estaba pensada para hierro y con hierro no se aprobaba. Ahora hay diez segundos de descanso entre oleadas en vez de tres, un rival menos en cada una, y los de la última pegan 4,3 en vez de 5,5. Con cuero se sigue suspendiendo.
 - **El Examinador ya no te mete en el Examen con un clic.** Antes te enseña las cuatro pruebas y tú dices cuándo.
 - **Suspender no quita nada:** no mueres ni pierdes objetos, y ahora el juego lo dice antes de entrar.

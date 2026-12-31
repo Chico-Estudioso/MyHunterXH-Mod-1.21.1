@@ -5036,6 +5036,8 @@
   "myhunterxh.configuration.mission_panel.izquierda": "left",
   "mission.myhunterxh.kit.shield": "Shield",
   "mission.myhunterxh.kit.armor.why": "Make yourself a full set of iron armour first, or better. With less, the arena will drop you.",
+  "mission.myhunterxh.kit.armor.metal": "Diamond armour",
+  "mission.myhunterxh.kit.armor.metal.why": "An automaton heals more slowly. In iron you pass one time in two; in diamond, almost always.",
   "mission.myhunterxh.kit.weapon.why": "With anything worse than iron, each rival takes too long and they pile up on you.",
   "mission.myhunterxh.kit.shield.why": "A shield stops the blows of whoever is in front of you. Put your back to a corner.",
   "mission.myhunterxh.kit.food.why": "Bring more food: it is how you recover between one wave and the next.",
