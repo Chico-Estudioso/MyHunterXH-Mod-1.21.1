@@ -118,24 +118,39 @@ Rama `claude/blockbench-hatsus-lote4`. Cómo tienen que verse: [la lámina del l
 
 ## Los quince del lote 5
 
-Rama `claude/blockbench-hatsus-lote5`. Cómo tienen que verse: [la lámina del lote](img/hatsu-lote5.jpg). Van en su propio trabajo, **`cliente (mente)`** (y `mente, con mods`): de lado, por tus ojos (`-ojos-`), contra un bloque (`-bloque-`) y tres de los de Maestro, de noche.
+Cómo tienen que verse: [la lámina del lote](img/hatsu-lote5.jpg). Van en su propio trabajo, **`cliente (mente)`** (y `mente, con mods`): de lado, por tus ojos (`-ojos-`), contra un bloque (`-bloque-`) y tres de los de Maestro, de noche.
 
 | Foto | Está bien si… | |
 |---|---|---|
 | `hatsu-puppeteer-dance-*` | Las dos manos caben enteras y hay un hilo a cada uno de los cinco | 👁️ |
-| `hatsu-nen-insight-*` | El oro va pegado al cuerpo del otro. En `-bloque-`, al bloque: **la primera vez no se llegó a lanzar**, y se ha arreglado | 🔁 |
+| `hatsu-nen-insight-*` | El oro va pegado al cuerpo del otro. En `-bloque-`, al bloque: **la primera vez no se llegó a lanzar**, y se ha arreglado | 👁️ |
 | `hatsu-nen-copy-*` | El libro detrás, y además sale la técnica copiada (una Bola de Nen) | 👁️ |
 | `hatsu-aura-reading-*` | El ojo, encima del otro. En `-se-queda`, solo el pequeño | 👁️ |
 | `hatsu-hypnotic-needle-*`, `hatsu-needle-curse-*`, `hatsu-pin-needle-*` | Se clavan en él, no al lado. No se ve el dardo viejo | 👁️ |
-| `hatsu-spiritual-message-*` | **La espada de diamante de verdad**, de punta y del derecho. Mientras vuela, la mano está vacía. En `-bloque-`, el pico: igual que la de Midas | 🔁 |
+| `hatsu-spiritual-message-*` | **La espada de diamante de verdad**, de punta y del derecho. Mientras vuela, la mano está vacía. En `-bloque-`, el pico: igual que la de Midas | 👁️ |
 | `hatsu-spore-cloud-*` | En `-paracaidas`, el sombrero va encima de quien salta. Las setas, apoyadas en el suelo | 👁️ |
 | `hatsu-scale-powder-*` | El agujero sale con el aletazo, y sus trozos no son negros | 👁️ |
 | `hatsu-texture-surprise-*` | En `-figura`, el bulto bajo el pañuelo; en `-vacio`, nadie | 👁️ |
-| `hatsu-gallery-fake-*` | **Son ladrillos**, como el bloque de delante, y no hierba ni piedra. De lado no se llegó a lanzar, y se ha arreglado | 🔁 |
-| `hatsu-copy-object-*` | **Los puntos forman la espada de verdad**, y al final hay una en cada mano. **La suya no se veía**, y se ha arreglado | 🔁 |
+| `hatsu-gallery-fake-*` | **Son ladrillos**, como el bloque de delante, y no hierba ni piedra. De lado no se llegó a lanzar, y se ha arreglado | 👁️ |
+| `hatsu-copy-object-*` | **Los puntos forman la espada de verdad**, y al final hay una en cada mano. **La suya no se veía**, y se ha arreglado | 👁️ |
 | `hatsu-nen-whisper-*` | El aire se hunde antes de estallar, y el agujero sale al estallar | 👁️ |
 | `hatsu-nen-vision-*` | El aro, a la altura de los ojos. La línea barre veinte bloques | 👁️ |
 | `hatsu-scale-powder-sin-3d` | El polvo y las chispas de antes | 👁️ |
+
+## Los seis del lote 6
+
+Rama `claude/blockbench-hatsus-lote6`. Cómo tienen que verse: [la lámina del lote](img/hatsu-lote6.jpg). Van al final de **`cliente (cuerpo)`** (y `cuerpo, con mods`), cada uno con el cuerpo de su raza: de lado, por tus ojos (`-ojos-`) y dos de noche.
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-rayo-vital-*` | El rayo sale del corazón y se para en el otro. De `-corazon` a `-blanco`, cada vez más ancho y más blanco. En `-ojos-blanco`, **nada gris delante de la cara**: salía, y se ha arreglado | 🔁 |
+| `hatsu-control-sangre-*` | La sangre sale de los tres heridos. En `-barrena` va por el aire y en `-florece` ya ha dado | 👁️ |
+| `hatsu-control-sangre-latigo-*` | Agachado: un látigo que barre, no una barrena | 👁️ |
+| `hatsu-brazo-cable-*` | La mano agarra al otro y **vuelve con él**, no antes ni después. Sin dos brazos a la vez. La mano volvía antes, y se ha arreglado | 🔁 |
+| `hatsu-marea-*` | La ola nace a sus pies y pasa por los tres | 👁️ |
+| `hatsu-aullido-*` | El lobo, sentado detrás, no encima. Quien aúlla echa la cabeza atrás. Un corro de lobos por cada uno | 👁️ |
+| `hatsu-mollogones-*` | Salen de la espalda. En `-se-estira` y `-muerde`, el brazo llega hasta el otro. **No hay ocho brazos**: los de antes no se ven | 👁️ |
+| `hatsu-mollogones-sin-3d` | Los brazos de antes, y solo esos | 👁️ |
 
 ## El aura
 

@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Recién hecho** | Los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los quince Hatsus del quinto lote](blockbench/RECETA-HATSUS.md), las agujas, la mirada y las copias (#342): los 62 que se aprenden tienen ya su aspecto. Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **el aspecto de los Hatsus por lotes** (toca el 6 y último: los seis de nacimiento), y después las otras bestias. En el resto del mod, en pausa hasta que el autor avise: [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada, que se libera, y la apagada, que se vuelve a encender |
+| **Recién hecho** | Los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **las otras bestias**, ahora que los 68 Hatsus tienen su aspecto: tocan el grifo y el dragón, que salen del Pegaso. En el resto del mod, en pausa hasta que el autor avise: [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada, que se libera, y la apagada, que se vuelve a encender |
 | **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T296 y T300–T371 |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T296 y T300–T378 |
 
 ## Cómo se lee
 
@@ -505,8 +505,8 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | HV2 | Lote 2: lo que se conjura (11) | 🔀 Aprobado por el autor y en `main` (#338) |
 | HV3 | Lote 3: lo que se lanza (14) | 🔀 Aprobado por el autor y en `main` (#339) |
 | HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | 🔀 Aprobado por el autor y en `main` (#340) |
-| HV5 | Lote 5: agujas, hilos y lo que engaña (15) | 🔀 #342, en borrador. En el juego; falta el visto bueno del autor para juntarlo |
-| HV6 | Lote 6: los seis de nacimiento | ⬜ |
+| HV5 | Lote 5: agujas, hilos y lo que engaña (15) | 🔀 Aprobado por el autor y en `main` (#342) |
+| HV6 | Lote 6: los seis de nacimiento | 🔀 #343, en borrador. Aprobado en imagen y en el juego; falta el visto bueno del autor para juntarlo |
 
 
 
@@ -901,12 +901,19 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T363 | La Nube de Esporas | #342 | 🔀 | Tirarla en el aire, ya en el suelo, y no tirarla |
 | T364 | Gallery Fake y Copiar Objeto | #342 | 🔀 | Con troncos, escaleras, cristal, arco y tridente. ¿Se reconoce lo que copias? |
 | T365 | Los quince por tus ojos, lo que suenan y vistos por otra persona | #342 | 🔀 | **¿Alguno tapa la mira?** ¿Alguno cansa al repetirlo? |
-| T366 | Pintar la túnica en varias veces | #332 | 🔀 | Pinta, Escape, sal de la partida y vuelve. ¿Sigue por donde iba? ¿Nadie te la ve puesta? |
-| T367 | Guardarla para siempre | #332 | 🔀 | ¿Queda claro que es definitivo antes de pulsar? |
-| T368 | La falda y el cuello | #332 | 🔀 | Andar, correr, saltar, agacharse, montar y mirar a los lados. ¿Se atraviesa algo? ¿Es demasiado o poco vuelo? |
-| T369 | La capa de Minecraft | #332 | 🔀 | Con tu capa, cargando un Hatsu y agachado. ¿Va pegada a la espalda? |
-| T370 | La túnica en la gente de tu clan | #332 | 🔀 | Verlos andar por el pueblo con ella |
-| T371 | Los iconos nuevos | #332 | 🔀 | En el inventario, en la mano y en el Libro de Cartas. ¿Alguno no se entiende o no pega con el resto? |
+| T366 | El Rayo vital | #343 | 🔀 | Hasta quedarte en un corazón. Cambiando de enemigo sin soltar, y sin darle a nadie |
+| T367 | El Control de sangre | #343 | 🔀 | Con uno, con tres y sin heridos. De pie y agachado. Si no usas la segunda parte, ¿se va el aro? |
+| T368 | El Brazo de cable | #343 | 🔀 | A alguien lejos, cerca y a un jefe. A un bloque, para subirte: **¿va la mano a la vez que tú?** |
+| T369 | La Marea | #343 | 🔀 | Cuesta arriba, contra una pared y bajo el agua |
+| T370 | El Aullido | #343 | 🔀 | Con uno, con diez y sin nadie. En una cueva, ¿se mete la luna en la piedra? |
+| T371 | Los Mollogones | #343 | 🔀 | Andando, trepando y parando un golpe. **Doce segundos por tus ojos, ¿molestan?** |
+| T372 | Los seis: con cada raza y sus piezas, lo que suenan y vistos por otra persona | #343 | 🔀 | ¿Alguno tapa la mira? |
+| T373 | Pintar la túnica en varias veces | #332 | 🔀 | Pinta, Escape, sal de la partida y vuelve. ¿Sigue por donde iba? ¿Nadie te la ve puesta? |
+| T374 | Guardarla para siempre | #332 | 🔀 | ¿Queda claro que es definitivo antes de pulsar? |
+| T375 | La falda y el cuello | #332 | 🔀 | Andar, correr, saltar, agacharse, montar y mirar a los lados. ¿Se atraviesa algo? ¿Es demasiado o poco vuelo? |
+| T376 | La capa de Minecraft | #332 | 🔀 | Con tu capa, cargando un Hatsu y agachado. ¿Va pegada a la espalda? |
+| T377 | La túnica en la gente de tu clan | #332 | 🔀 | Verlos andar por el pueblo con ella |
+| T378 | Los iconos nuevos | #332 | 🔀 | En el inventario, en la mano y en el Libro de Cartas. ¿Alguno no se entiende o no pega con el resto? |
 
 ---
 
@@ -924,6 +931,27 @@ Cada PR pasaba la prueba entera con cada commit y otra vez al mergear, y un comm
 - La isla sale de `build` a su propio trabajo. Las pruebas son las mismas: no se ha quitado ninguna.
 - Con las cuatro partes nuevas de los Hatsus, una prueba entera ha pasado de 110 a unos 180 minutos.
 - Aun así, a este ritmo no cabría en lo que GitHub regala a un repositorio privado.
+
+### 2026-12-31 — El lote 6, en el juego (#343), y el 5 en `main`
+
+- **Pedido por el autor:** juntar el lote 5 si pasaba todo, y meter el 6 en su propio PR. El 5 pasó sus comprobaciones y está en `main` (#342).
+- **Hecho:** los seis modelos, guardados desde Blockbench. Los seis avisan desde el servidor y se dibujan en el juego, con sus sonidos y sus fotos en la CI (al final de `cuerpo`). **Los 68 Hatsus tienen ya aspecto propio.**
+- **Gesto nuevo:** el Aullido, con la cabeza hacia atrás. El segundo toque del Control de sangre se lanza con el brazo.
+- **Decidido:** los cuatro brazos de los Mollogones los pone ahora el Hatsu; los de antes solo salen con `visuals_3d` apagado.
+- **Para los que vengan:** el servidor puede decir de qué manera se usa (`.mode`), a quién le está dando sin que sea un golpe (`.touch`), y un Hatsu puede calentarse solo, lanzar algo en el segundo toque o dejar el gesto quieto mientras dura.
+- **Comprobado:** los 62 de antes se dibujan igual que antes, y los seis, igual que en la lámina que aprobó el autor.
+- **Encontrado en las fotos, y arreglado:** un proyectil nacía a la vista y su Hatsu lo escondía un tic después, así que por tus ojos se veía un bloque delante de la cara. Pasaba con todos los que lanzan algo; ahora se manda en el mismo instante (`NenProjectile.drawnWith`).
+  Y la mano del Brazo de cable volvía tres tics antes de que se viera llegar a quien arrastra: ahora espera (`HatsuFx.late`).
+- **Encontrado en la CI:** una vez, en `pantallas, con mods`, el servidor se quedó parado al montar la arena del choque, esperando un trozo de terreno. El hilo que lo generaba esperaba a su vez una lectura de disco de Minecraft
+  (`IOWorker.isOldChunkAround`) que no llegaba, con todos los demás hilos libres. No pasa por código del mod. Repetida la prueba con el mismo código, pasa. Si vuelve a salir, el registro lleva la línea `A single server tick has taken`.
+- **Sin comprobar:** jugarlo, y verlo entre dos personas: T366–T372.
+
+### 2026-12-31 — El lote 6, dibujado
+
+- **Hecho:** los seis de nacimiento, dibujados fuera del juego y enseñados al autor en lámina y vídeo. **No están en el juego**, y sus modelos aún no han pasado por Blockbench.
+- **Como los de Avanzado:** no tienen rango, así que van en ese escalón. En la lámina llevan su raza en vez del tipo.
+- **Decidido:** la sangre es roja sea cual sea el color del aura de quien la usa.
+- **Hará falta al meterlos:** un gesto nuevo para el Aullido (la cabeza hacia atrás), y que el servidor diga cómo se usa el Control de sangre (aro de espinas o barrena).
 
 ### 2026-12-31 — El lote 5, en el juego (#342), y el 4 en `main`
 
@@ -1045,7 +1073,7 @@ Cada PR pasaba la prueba entera con cada commit y otra vez al mergear, y un comm
 - **Cómo se ha hecho:** con código, en `art_templates/items/`, para poder retocar uno sin rehacer los demás.
 - **Para que no vuelva a pasar:** la CI falla si dos objetos llevan el mismo dibujo, si uno es demasiado grande o si le queda fondo detrás. Y hay una foto con todos los objetos del mod en casillas de inventario.
 - **Pedido por el autor:** los objetos que abren una interfaz, con modelo 3D en la mano. Se hicieron en Blockbench, en #337. E7.
-- **Sin probar en juego:** T371.
+- **Sin probar en juego:** T378.
 
 ### 2026-12-30 — La túnica se guarda cuando tú quieras (#332)
 
@@ -1059,7 +1087,7 @@ Cada PR pasaba la prueba entera con cada commit y otra vez al mergear, y un comm
 - **Visto en las fotos y arreglado:** en el taller la falda se abría como una campana, porque la pantalla gira el cuerpo de golpe y la tela lo tomaba por un giro de verdad; y la última fila de pegatinas pisaba el texto. Las fotos de andar no andaban: con la cámara fuera, el juego no escucha las teclas.
 - **La CI encontró dos fallos, ya arreglados:** las pruebas del brazo de cable y del rayo empezaban a veces antes de que cargara el terreno del enemigo, y las fotos de La Caldera salían sin terreno.
 - **Pedido por el autor:** no seguir con La Caldera. Se junta lo que hay, y a esperar.
-- **Sin probar en juego:** T366–T370.
+- **Sin probar en juego:** T373–T377.
 
 ### 2026-12-30 — La Roca, dentro del juego (#335)
 

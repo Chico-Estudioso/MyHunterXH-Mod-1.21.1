@@ -181,7 +181,7 @@ quick('edge',(0,edge(hold,.02,(4,8,0),head=(8,0,0)),'linear'),(.12,edge(hold,.05
       (.38,edge(hold,1.0,(4,-10,0),head=(6,0,0)),'easeInOutSine'),(.46,edge((-58,-12,20),0,(0,-4,0),l=(9.6,2.6,-9)),'easeOutCubic'),
       (.68,edge((-6,0,2.9),0,l=(6.5,11,0)),'easeInOutSine'))
 # ── Los de un Hatsu con el suyo propio: se ensayan en hatsus/gestos.json y, cuando valen, se apuntan aquí ──
-HATSUS=('rock',)
+HATSUS=('rock','howl')
 hechos=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../hatsus/gestos.json'),encoding='utf-8'))['animations']
 for name in HATSUS:
     for part in ('charge','release','channel'):
@@ -257,6 +257,10 @@ fquick('raise',(0,c,'linear'),(.12,c,'linear'),(.24,u,'easeOutCubic'),(.4,u,'lin
 c=H(r=(S(-11,9,-2),S(3.4,2.6,-10.6),-30),l=(S(11,10,-2),S(-3.4,4,-11.6),30))
 u=H(r=(S(-11,11,0),S(-11,2.6,-11),20),l=(S(11,11,0),S(11,2.6,-11),-20))
 fquick('guard',(0,c,'linear'),(.14,c,'linear'),(.25,u,'easeOutBack'),(.38,u,'linear'),(.6,OFF,'easeInCubic'))
+# aullido: los brazos se recogen y se abren a los lados, y ahí se quedan mientras aúlla
+c=H(r=(S(-11,12,-1),S(-4.6,7.4,-10.6),-20),l=(S(11,12,-1),S(4.6,7.4,-10.6),20))
+u=H(r=(S(-11,12,0),S(-12.4,3.4,-10.4),30),l=(S(11,12,0),S(12.4,3.4,-10.4),-30))
+fquick('howl',(0,c,'linear'),(.18,c,'linear'),(.3,u,'easeOutBack'),(1.3,u,'linear'),(1.55,OFF,'easeInCubic'))
 def fedge(rot,hand,k,l=None):
     sh,q=armed(rot,hand,k,off=(.4,.6,.6)); h=H(l=l or ((12,11,-3),q,0)); h.b['right_arm']=(rot,(sh[0],-sh[1],sh[2])); return h
 low=((9,16,3),(9,24,1),0)

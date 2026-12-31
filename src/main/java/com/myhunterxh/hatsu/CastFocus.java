@@ -48,6 +48,8 @@ public enum CastFocus {
     RAISE("raise", 5),
     /** Los brazos se cruzan delante del pecho y se abren. */
     GUARD("guard", 5),
+    /** Se encoge, y echa el pecho y la cabeza hacia atrás con los brazos abiertos. */
+    HOWL("howl", 5),
     /** Shu: la palma recorre el arma, de la empuñadura a la punta. */
     EDGE("edge", 8);
 
@@ -93,7 +95,7 @@ public enum CastFocus {
         put(PALM, "rayo_vital", "brazo_cable");
         put(STRINGS, "control_sangre");
         put(RAISE, "marea");
-        put(BODY, "aullido");
+        put(HOWL, "aullido");
         put(GUARD, "mollogones");
     }
 
@@ -113,8 +115,8 @@ public enum CastFocus {
     /** No se carga: solo tiene {@code .release}. */
     public boolean isQuick() { return peak > 0; }
 
-    /** El segundo toque, si no se hace como el primero: las esporas se saltan desde el suelo y se tiran con la mano. */
-    public static CastFocus again(HatsuTechnique tech) { return tech.id().equals("spore_cloud") ? THROW : of(tech); }
+    /** El segundo toque, si no se hace como el primero: las esporas se saltan desde el suelo y se tiran con la mano; la sangre se llama con las dos y se lanza con una. */
+    public static CastFocus again(HatsuTechnique tech) { return tech.id().equals("spore_cloud") || tech.id().equals("control_sangre") ? THROW : of(tech); }
 
     private static void put(CastFocus focus, String... techniques) {
         for (String t : techniques) BY_TECHNIQUE.put(t, focus);

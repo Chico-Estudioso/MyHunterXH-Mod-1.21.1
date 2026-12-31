@@ -3,6 +3,7 @@ package com.myhunterxh.race.birth;
 import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.NenFlavor;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -12,7 +13,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.ClipContext;
@@ -50,7 +50,9 @@ final class CableArm extends BirthHatsu {
             t.hurt(p.damageSources().playerAttack(p), scaled(cfg().birthCableDamage.get().floatValue()));
         }
         p.stopRiding();
-        p.level().playSound(null, p.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 1.0F, 0.8F);
+        HatsuLook.Blow look = HatsuLook.blow(p, id()).reach(range).lasts(PATIENCE);
+        (t == null ? look.at(spot) : look.on(t)).send();
+        HatsuLook.before(() -> HatsuLook.sound(p.serverLevel(), p.position(), SoundEvents.CHAIN_PLACE, 1.0F, 0.8F));
         MauEffects.add(new Reel(p, t, spot, t == null || isAnchor(t)));
         return true;
     }
@@ -79,9 +81,15 @@ final class CableArm extends BirthHatsu {
 
         @Override
         public boolean tick() {
+            boolean on = reel();
+            if (!on) HatsuLook.over(p, "brazo_cable");
+            return on;
+        }
+
+        private boolean reel() {
             if (left-- <= 0 || !p.isAlive() || p.hasDisconnected() || p.level() != level || t != null && (!t.isAlive() || t.level() != level)) return false;
             Vec3 end = t != null ? t.getBoundingBox().getCenter() : spot;
-            NenFlavor.tether(level, NenFlavor.handPos(p), end, Dust.of(STEEL, 0.7F), 0.35);
+            HatsuLook.before(() -> NenFlavor.tether(level, NenFlavor.handPos(p), end, Dust.of(STEEL, 0.7F), 0.35));
             LivingEntity moved = goes ? p : t;
             Vec3 way = goes ? end.subtract(p.getBoundingBox().getCenter()) : p.getBoundingBox().getCenter().subtract(end);
             double far = way.length(), stop = NEAR + (t == null ? 0 : t.getBbWidth() / 2);
@@ -89,7 +97,7 @@ final class CableArm extends BirthHatsu {
             if (far <= stop) {
                 // Junto a un bloque, un último tirón hacia arriba: así se sube a la cornisa y no se queda debajo.
                 if (t == null) push(p, new Vec3(way.x / Math.max(0.1, far) * 0.3, 0.5, way.z / Math.max(0.1, far) * 0.3));
-                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, end.x, end.y, end.z, 6, 0.2, 0.2, 0.2, 0.05);
+                HatsuLook.before(() -> level.sendParticles(ParticleTypes.ELECTRIC_SPARK, end.x, end.y, end.z, 6, 0.2, 0.2, 0.2, 0.05));
                 return false;
             }
             push(moved, way.scale(Math.min(cfg().birthCableSpeed.get(), (far - stop) * 0.6 + 0.2) / far));

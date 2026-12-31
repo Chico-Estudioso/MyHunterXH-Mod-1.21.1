@@ -251,14 +251,15 @@ Van en la barra como cualquier otro. Los que hacen daño pegan lo mismo que un H
 
 ![Los seis Hatsus de nacimiento, la pestaña del carnet y la barra](img/nacimiento-juego.jpg)
 
-*Fotos del juego. Los tres enemigos están quietos para que se vea.*
+*Fotos del juego. Los enemigos están quietos para que se vea.*
 
+- **Cada uno tiene su aspecto**, con modelos de Blockbench: [la lámina, de principio a fin](img/hatsu-lote6.jpg) (dibujada fuera del juego).
 - **Se despiertan solos** a nivel 20 con el Nen abierto, y se ponen en la primera ranura libre de la barra. Si está llena, se equipan con **H**.
 - **La tercera pestaña del carnet** enseña el tuyo: qué hace, qué cuesta, cuánto tarda y, mientras duerme, cuánto te falta.
 - **No todos se pagan solo con aura.** La barra enseña con qué se paga cada uno: vida (♥) o comida. El de los vampiros cuesta las dos cosas, así que enseña el aura abajo y los viales que te quedan arriba.
 - **Nadie te lo puede enseñar, copiar ni robar**, y no cuenta para las pruebas que piden aprender Hatsus de un instructor.
 - **Durante el reto del tercer acto se duerme**, como todos los demás: ahí solo vale lo que elegiste al renacer.
-- **Control de sangre:** la sangre va envuelta en tu aura, y se ve. La reserva empieza con tres viales. Es distinta de los viales de cristal que llevas encima, que son para las piezas.
+- **Control de sangre:** la sangre es roja tengas el aura que tengas. La reserva empieza con tres viales. Es distinta de los viales de cristal que llevas encima, que son para las piezas.
 - **Brazo de cable:** al llegar a una pared da un último tirón hacia arriba, para subirte a la cornisa.
 - **Mollogones:** solo pegan a quien va a por ti. A una vaca o a un aldeano no los tocan. Si te agachas contra una pared, te quedas agarrado.
 

@@ -5,6 +5,7 @@ import com.myhunterxh.entity.NenProjectile;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
 import com.myhunterxh.hatsu.HatsuCastMode;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuMastery;
 import com.myhunterxh.hatsu.NenFlavor;
 import com.myhunterxh.nen.NenType;
@@ -13,7 +14,6 @@ import com.myhunterxh.race.Race;
 import com.myhunterxh.race.RaceState;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -25,6 +25,8 @@ import net.minecraft.world.phys.Vec3;
 final class LifeRay extends BirthHatsu {
 
     private static final int RED = 0xFF3B52, WHITE = 0xFFE9D6;
+    /** Cada cuántos ticks se cuenta a quién le está dando. */
+    private static final int SEEN = 4;
 
     LifeRay() { super("rayo_vital", Race.HUMANA, NenType.EMITTER); }
 
@@ -61,8 +63,10 @@ final class LifeRay extends BirthHatsu {
         LivingEntity t = Aim.target(p, cfg().birthRayRange.get());
         if (elapsed % 2 == 0) {
             Vec3 to = t != null ? t.getBoundingBox().getCenter() : Aim.point(p, cfg().birthRayRange.get());
-            NenFlavor.tether(p.serverLevel(), NenFlavor.handPos(p), to, Dust.of(elapsed % 4 == 0 ? RED : WHITE, 1.1F), 0.45);
+            HatsuLook.before(() -> NenFlavor.tether(p.serverLevel(), NenFlavor.handPos(p), to, Dust.of(elapsed % 4 == 0 ? RED : WHITE, 1.1F), 0.45));
         }
+        // Entre golpe y golpe, a quién le está dando: el rayo se para en él.
+        if (elapsed % SEEN == 0) look(p, t, s).touch().send();
         if (t == null) return true;
         int heat = s.heat(), second = Math.min(heat / 20, cfg().birthRayTop.get() - 1);
         s.setHeat(heat + 1);
@@ -73,9 +77,16 @@ final class LifeRay extends BirthHatsu {
         t.invulnerableTime = 0;
         t.hurt(p.damageSources().playerAttack(p), scaled((float) (cfg().birthRayDamage.get() * (1 + cfg().birthRayMore.get() * second))));
         t.setDeltaMovement(still);
-        NenProjectile.visualBolt(p, type(), RED, t);
-        p.level().playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 0.7F, 1.1F + second * 0.12F);
+        NenProjectile.visualBolt(p, type(), RED, t).drawnAmong(id()); // no se ve, pero toca
+        look(p, t, s).pulse().send();
+        HatsuLook.before(() -> HatsuLook.sound(p.serverLevel(), p.position(), SoundEvents.WARDEN_HEARTBEAT, 0.7F, 1.1F + second * 0.12F));
         return true;
+    }
+
+    /** Lo que se ve de él: lo caliente que está y a quién le da. */
+    private HatsuLook.Blow look(ServerPlayer p, LivingEntity t, RaceState s) {
+        HatsuLook.Blow blow = HatsuLook.blow(p, id()).reach(cfg().birthRayRange.get()).charge(Math.min(1, s.heat() / (20F * cfg().birthRayTop.get())));
+        return t == null ? blow : blow.on(t);
     }
 
     /** ¿Toca golpe en este tick, si en este segundo da {@code many} repartidos por igual? */

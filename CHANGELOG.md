@@ -13,10 +13,10 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 ## [Próximo] — En preparación
 
-Un aspecto propio para cada Hatsu, por lotes: ya están los sesenta y dos que se aprenden, y faltan los seis de nacimiento. Después, las otras ocho bestias, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
+Los sesenta y ocho Hatsus tienen ya su aspecto. Ahora, las otras ocho bestias; después, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe la primera bestia.
 
-## [0.117.0] — 2026-12-31 — Los iconos de los primeros meses
+## [0.118.0] — 2026-12-31 — Los iconos de los primeros meses
 
 **Los 48 iconos más antiguos del mod, dibujados de nuevo al nivel de los últimos.**
 
@@ -27,7 +27,7 @@ habilidad nata, cuando el autor apruebe la primera bestia.
 - **Las siete reliquias** estrenan dibujo. Antes usaban el de otros objetos: la de Hisoka era un dado.
 - También la Tarjeta, la Copa, el Perfil, el Libro de Cartas, los cristales de Nen, los talismanes, los viales, la pistola y cuatro efectos.
 
-## [0.116.0] — 2026-12-31 — La túnica, cuando tú digas
+## [0.117.0] — 2026-12-31 — La túnica, cuando tú digas
 
 **La túnica ya no se te pone nada más usarla. Píntala con calma, en las veces que quieras, y guárdala para siempre cuando te guste.**
 
@@ -40,6 +40,21 @@ habilidad nata, cuando el autor apruebe la primera bestia.
 - **La capa de Minecraft** va pegada a la espalda también cuando te inclinas, peleas o cargas un Hatsu.
 - La gente de tu clan se mueve igual con la suya.
 - En el taller, la última fila de pegatinas ya no tapa el texto.
+
+## [0.116.0] — 2026-12-31 — Lo que llevas en la sangre
+
+**El sexto y último lote de Hatsus: los seis de nacimiento. Con ellos, los sesenta y ocho tienen ya aspecto propio.**
+
+- **Rayo vital**: el corazón se te enciende en el pecho y de él sale el rayo. Cada segundo es más ancho y más blanco, y al corazón se le caen trozos.
+- **Control de sangre**: sale de los heridos en arcos y te rodea en un aro de espinas. De pie, una barrena que florece por la espalda; agachado, un látigo que barre.
+- **Brazo de cable**: se te abre la muñeca y sale tu mano, enorme y de hierro. El carrete se lo trae echando chispas.
+- **Marea**: una ola con cresta y peces, que avanza entera y rompe al final.
+- **Aullido**: un lobo de aura se sienta detrás de ti, contra la luna, y la manada rodea a cada uno mientras no puede moverse. Tiene gesto propio: la cabeza hacia atrás.
+- **Mollogones del hambre**: cuatro brazos con una boca en cada palma. El que se estira es el que pega.
+- La segunda parte del Control de sangre se lanza con el brazo.
+- No cambian el daño, las recargas, lo que cuestan ni a quién dan.
+- Con `visuals_3d` apagado se ven como antes.
+- **Arreglado, en todos los Hatsus que lanzan algo:** al salir, durante un instante se veía el proyectil de antes pegado a la cara.
 
 ## [0.115.0] — 2026-12-31 — Las agujas, la mirada y las copias
 

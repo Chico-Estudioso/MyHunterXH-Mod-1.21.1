@@ -4,8 +4,10 @@ import com.myhunterxh.common.Decimals;
 import com.myhunterxh.entity.NenProjectile;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.NenBeam;
 import com.myhunterxh.hatsu.NenFlavor;
+import com.myhunterxh.hatsu.TwoStep;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.race.Race;
@@ -14,10 +16,12 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Control de sangre, el de los vampiros. En dos toques: el primero se la arranca a los heridos de alrededor, que les duele y a él lo cura un poco;
@@ -30,6 +34,8 @@ final class BloodControl extends BirthHatsu {
     /** De cuántos bebe como mucho. */
     private static final int MOUTHFULS = 3;
     private static final double WHIP_HALF = 55;
+    /** Sus dos maneras de soltarla, como las llama el dibujo. */
+    private static final int LANCE = 0, WHIP = 1;
 
     BloodControl() { super("control_sangre", Race.VAMPIRO, NenType.MANIPULATOR); }
 
@@ -63,16 +69,21 @@ final class BloodControl extends BirthHatsu {
             if (s.blood() > 0) s.setBlood(s.blood() - 1);
             else bleed(p, (float) (p.getMaxHealth() * cfg().birthBloodLife.get()) * payment(cap));
         }
-        int bled = 0;
+        List<LivingEntity> bled = new ArrayList<>();
         for (LivingEntity t : Aim.near(p, cfg().birthBloodRange.get() * farther(cap))) {
             if (t.getHealth() >= t.getMaxHealth()) continue;
             t.hurt(p.damageSources().playerAttack(p), scaled(cfg().birthBloodPull.get().floatValue()));
-            NenFlavor.tetherToEntity(p, t, blood());
-            bled++;
+            HatsuLook.before(() -> NenFlavor.tetherToEntity(p, t, blood()));
+            bled.add(t);
         }
-        if (bled > 0) p.heal((float) (p.getMaxHealth() * cfg().birthBloodSip.get() * Math.min(bled, MOUTHFULS)));
-        NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.1, 0), 0.9, blood(), 18);
-        p.level().playSound(null, p.blockPosition(), SoundEvents.HONEY_BLOCK_SLIDE, SoundSource.PLAYERS, 1.0F, 0.6F);
+        if (!bled.isEmpty()) p.heal((float) (p.getMaxHealth() * cfg().birthBloodSip.get() * Math.min(bled.size(), MOUTHFULS)));
+        HatsuLook.before(() -> {
+            NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.1, 0), 0.9, blood(), 18);
+            HatsuLook.sound(p.serverLevel(), p.position(), SoundEvents.HONEY_BLOCK_SLIDE, 1.0F, 0.6F);
+        });
+        // Sin nadie herido cerca, la sangre es la suya: el aro sale igual.
+        HatsuLook.Blow look = HatsuLook.blow(p, id()).lasts(TwoStep.windowTicks());
+        (bled.isEmpty() ? look.at(p.position()) : look.all(bled)).send();
         markPrimed();
         return true;
     }
@@ -80,9 +91,13 @@ final class BloodControl extends BirthHatsu {
     private boolean loose(ServerPlayer p, INenCapability cap) {
         if (p.isShiftKeyDown()) {
             double far = cfg().birthWhipRange.get() * farther(cap);
-            for (LivingEntity t : NenBeam.inCone(p, far, WHIP_HALF)) t.hurt(p.damageSources().playerAttack(p), scaled(cfg().birthWhipDamage.get().floatValue()));
-            sweep(p, cap, far);
-            p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0F, 0.6F);
+            List<LivingEntity> hit = NenBeam.inCone(p, far, WHIP_HALF);
+            for (LivingEntity t : hit) t.hurt(p.damageSources().playerAttack(p), scaled(cfg().birthWhipDamage.get().floatValue()));
+            HatsuLook.blow(p, id()).all(hit).again().mode(WHIP).reach(far).send();
+            HatsuLook.before(() -> {
+                sweep(p, cap, far);
+                HatsuLook.sound(p.serverLevel(), p.position(), SoundEvents.PLAYER_ATTACK_SWEEP, 1.0F, 0.6F);
+            });
             return true;
         }
         NenProjectile lance = NenProjectile.shoot(p, type(), scaled(cfg().birthLanceDamage.get().floatValue()), (float) (2.0 * farther(cap)), false);
@@ -90,7 +105,9 @@ final class BloodControl extends BirthHatsu {
         lance.setShape("lance");
         lance.setTypeless(true); // la sangre no confunde a nadie: eso es de los Manipuladores
         lance.setTrailAccent(aura(cap)); // la sangre va envuelta en su aura
-        p.level().playSound(null, p.blockPosition(), SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 1.0F, 0.7F);
+        lance.drawnWith(id(), 1, 0);
+        HatsuLook.blow(p, id()).again().mode(LANCE).send();
+        HatsuLook.before(() -> HatsuLook.sound(p.serverLevel(), p.position(), SoundEvents.TRIDENT_THROW.value(), 1.0F, 0.7F));
         return true;
     }
 
@@ -114,9 +131,11 @@ final class BloodControl extends BirthHatsu {
     /** Entre un toque y otro, la sangre y el aura dan vueltas a su alrededor. */
     @Override
     public void onArmedTick(ServerPlayer p, INenCapability cap, LivingEntity target) {
-        for (int i = 0; i < 3; i++) {
-            double a = p.tickCount * 0.35 + i * Math.PI * 2 / 3;
-            p.serverLevel().sendParticles(i == 0 ? aura(cap) : blood(), p.getX() + Math.cos(a) * 0.9, p.getY() + 1.1 + Math.sin(a * 2) * 0.2, p.getZ() + Math.sin(a) * 0.9, 1, 0, 0, 0, 0);
-        }
+        HatsuLook.before(() -> {
+            for (int i = 0; i < 3; i++) {
+                double a = p.tickCount * 0.35 + i * Math.PI * 2 / 3;
+                p.serverLevel().sendParticles(i == 0 ? aura(cap) : blood(), p.getX() + Math.cos(a) * 0.9, p.getY() + 1.1 + Math.sin(a * 2) * 0.2, p.getZ() + Math.sin(a) * 0.9, 1, 0, 0, 0, 0);
+            }
+        });
     }
 }

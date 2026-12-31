@@ -95,7 +95,7 @@ public final class FirstPersonAura {
         if (!cap.isNenActivated() || cap.getActiveTechnique() == NenTechnique.ZETSU) return 0;
         CastPoses.Frame f = CastPoses.frame(p, partial);
         if (f != null && f.energy() > 0) {
-            boolean both = switch (f.focus()) { case PALMS, CLASP, BODY, LEAP, STRINGS, RAISE, GUARD -> true; default -> false; };
+            boolean both = switch (f.focus()) { case PALMS, CLASP, BODY, LEAP, STRINGS, RAISE, GUARD, HOWL -> true; default -> false; };
             if (main || both) return 0.15F + 0.14F * f.energy();
         }
         return switch (cap.getActiveTechnique()) {

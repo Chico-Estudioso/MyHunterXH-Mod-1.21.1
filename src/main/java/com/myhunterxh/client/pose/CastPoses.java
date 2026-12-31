@@ -216,6 +216,11 @@ public final class CastPoses {
             }
             // Pasar la mano por el arma nunca frena: si ataca o la usa, el gesto se corta.
             if (s.focus == CastFocus.EDGE && s.phase == Phase.RELEASE && entity instanceof Player p && (p.swinging || p.isUsingItem())) begin(s, Phase.STOP);
+            // Lo que ha lanzado sigue unido a su brazo: el gesto se queda estirado hasta que acaba.
+            if (s.phase == Phase.RELEASE) {
+                double hold = HatsuRenderer.holds(e.getKey());
+                if (hold > 0 && ticks - s.start > hold * 20) s.start++;
+            }
             Frame f = frame(s, 0.0F);
             if (entity == null || !entity.isAlive() || f == null) {
                 it.remove();
