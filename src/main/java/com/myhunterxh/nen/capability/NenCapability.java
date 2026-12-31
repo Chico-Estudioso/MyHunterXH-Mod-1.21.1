@@ -238,7 +238,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     @Override public void setExamCompleted(boolean completed) { this.examCompleted = completed; }
 
     @Override public int getExamPhase() { return examPhase; }
-    @Override public void setExamPhase(int phase) { this.examPhase = Mth.clamp(phase, 0, 3); }
+    @Override public void setExamPhase(int phase) { this.examPhase = Mth.clamp(phase, 0, com.myhunterxh.exam.ExamPhase.FINAL.getIndex()); }
 
     @Override public int getCollapseLockout() { return collapseLockout; }
     @Override public void setCollapseLockout(int ticks) { this.collapseLockout = Math.max(0, ticks); }

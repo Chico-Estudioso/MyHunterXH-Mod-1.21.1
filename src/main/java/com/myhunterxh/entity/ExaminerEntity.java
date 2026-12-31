@@ -14,8 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 /**
- * NPC Examinador de la Asociacion de Cazadores. Inicia el examen al interactuar con el.
- * El flujo del examen se conecta en {@code mobInteract} (punto 2).
+ * NPC Examinador de la Asociacion de Cazadores. Al hablarle, enseña lo que trae el Examen y si vas preparado; desde ahí se empieza.
  */
 public class ExaminerEntity extends AbstractNenNpc {
 
@@ -37,7 +36,7 @@ public class ExaminerEntity extends AbstractNenNpc {
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (!level().isClientSide() && player instanceof ServerPlayer serverPlayer) {
             triggerAnim("greet");
-            HunterExam.get().begin(serverPlayer);
+            HunterExam.get().approach(serverPlayer);
         }
         return InteractionResult.SUCCESS;
     }

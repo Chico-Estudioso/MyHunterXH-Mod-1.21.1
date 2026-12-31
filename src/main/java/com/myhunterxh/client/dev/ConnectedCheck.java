@@ -340,10 +340,12 @@ final class ConnectedCheck {
         until("al volver a entrar no tiene lo que tenía", 400, () -> cap(mc).getHunterLevel() == level && cap(mc).getLearnedHatsu().size() == known && level > 0,
                 () -> MyHunterXH.LOGGER.info("VUELTA: nivel {} y {} Hatsus, igual que al salir", level, known));
         until("al volver a entrar la brújula ya no apunta adonde iba", 200, () -> heading != null && heading.equals(ClientNenData.gpsTarget()),
-                () -> ClientCheck.photo(mc, "red-vuelta-brujula"));
+                () -> { });
         ClientCheck.then(20, () -> {
             if (mc.screen instanceof CharacterCreationScreen) ClientCheck.error("al volver a entrar le pregunta otra vez quién es");
+            mc.setScreen(null); // la habilidad nata que falta por elegir taparía lo que se quiere enseñar
         });
+        ClientCheck.then(5, () -> ClientCheck.photo(mc, "red-vuelta-brujula"));
     }
 
     // ── La compañía ───────────────────────────────────────────────────────────

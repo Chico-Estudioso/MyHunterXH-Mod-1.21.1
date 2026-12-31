@@ -179,4 +179,15 @@ public final class ClientNenData {
     public static boolean isHeadedTo(@Nullable net.minecraft.core.BlockPos pos) { return gpsTarget != null && gpsTarget.equals(pos); }
 
     public static String gpsLabel() { return gpsLabel; }
+
+    // --- Misiones ---
+    @Nullable
+    private static com.myhunterxh.story.StoryGuide.Step story;
+
+    /** Lo que toca en la historia, tal como lo escribe el servidor. Vacío lo quita. */
+    public static void setStory(String step) { story = com.myhunterxh.story.StoryGuide.decode(step); }
+
+    /** Lo que toca, o null si todavía no se sabe. En las primeras misiones no hace falta: las dice {@link com.myhunterxh.story.FirstStep}. */
+    @Nullable
+    public static com.myhunterxh.story.StoryGuide.Step story() { return story; }
 }

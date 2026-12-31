@@ -266,6 +266,7 @@ public final class NenConfig {
 
     public final ModConfigSpec.BooleanValue singleRowHearts;
     public final ModConfigSpec.BooleanValue storyCalls;
+    public final ModConfigSpec.EnumValue<MissionSide> missionPanel;
     public final ModConfigSpec.BooleanValue castAnimations;    // postura del cuerpo al cargar y lanzar
 
     // Atributos del Cazador (Ficha)
@@ -465,6 +466,7 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue examQuizMinCorrect;
     public final ModConfigSpec.IntValue examQuizSecondsPerQuestion;
     public final ModConfigSpec.IntValue examRetryMinutes;
+    public final ModConfigSpec.IntValue examKitArmor, examKitFood;
     public final ModConfigSpec.IntValue examArenaSurviveSeconds;
     public final ModConfigSpec.IntValue examCraftingSeconds;
     public final ModConfigSpec.IntValue examFinalDuelSeconds;
@@ -1398,6 +1400,8 @@ public final class NenConfig {
         examQuizMinCorrect = b.defineInRange("quiz_min_correct", 7, 1, 50);
         examQuizSecondsPerQuestion = b.defineInRange("quiz_seconds_per_question", 60, 5, 600);
         examRetryMinutes = b.defineInRange("retry_minutes", 10, 0, 1440);
+        examKitArmor = b.comment("Lo que se aconseja llevar al Examen. Quince de armadura es el hierro entero.").defineInRange("kit_armor", 15, 0, 30);
+        examKitFood = b.defineInRange("kit_food", 8, 0, 64);
         examArenaSurviveSeconds = b.defineInRange("arena_survive_seconds", 180, 10, 3600);
         examCraftingSeconds = b.defineInRange("crafting_seconds", 300, 10, 3600);
         examFinalDuelSeconds = b.comment("Duracion maxima del duelo final contra Netero (resistir = aprobar)")
@@ -2316,6 +2320,8 @@ public final class NenConfig {
                 .define("single_row_hearts", true);
         storyCalls = b.comment("Quien te habla en la historia sale en 3D a la derecha y, si no esta contigo, te llama. Si no, por el chat.")
                 .define("story_calls", true);
+        missionPanel = b.comment("DERECHA, IZQUIERDA o NADA: donde va el panel de misiones. Con NADA sigue saliendo la brujula cuando hay un rumbo puesto.")
+                .defineEnum("mission_panel", MissionSide.DERECHA);
         fusionScreen = b.comment("Efectos de pantalla de la fusion: el mundo en gris con el tiempo parado, la imagen que ondula y el aire que se dobla.")
                 .define("fusion_screen_effects", true);
         b.pop();

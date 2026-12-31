@@ -51,7 +51,11 @@ public final class NenClientGameEvents {
 
     /** El rumbo es de esta partida: al volver a entrar lo manda el servidor. */
     @SubscribeEvent
-    public static void onLeave(final ClientPlayerNetworkEvent.LoggingOut event) { ClientNenData.clearGpsTarget(); }
+    public static void onLeave(final ClientPlayerNetworkEvent.LoggingOut event) {
+        ClientNenData.clearGpsTarget();
+        ClientNenData.setStory("");
+        com.myhunterxh.client.hud.MissionOverlay.forget();
+    }
 
     /** Estado de teclas de hotbar el tick anterior, para detectar flancos (pulsar/soltar). */
     private static final boolean[] prevSlotDown = new boolean[8];

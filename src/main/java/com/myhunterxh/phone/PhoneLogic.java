@@ -8,6 +8,7 @@ import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.nen.system.HeavensArena;
 import com.myhunterxh.party.Parties;
+import com.myhunterxh.story.IntroSequence;
 import com.myhunterxh.story.underworld.UnderworldStory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -30,6 +31,7 @@ public final class PhoneLogic {
 
     private static final Map<String, TagKey<Structure>> PLACES = Map.of(
             "village", StructureTags.VILLAGE,
+            "examiner", IntroSequence.EXAM_POST_TAG,
             "post", TagKey.create(Registries.STRUCTURE, MyHunterXH.id("hunter_post")),
             "mafia", TagKey.create(Registries.STRUCTURE, MyHunterXH.id("mafia")),
             "special", TagKey.create(Registries.STRUCTURE, MyHunterXH.id("special")),
@@ -78,7 +80,8 @@ public final class PhoneLogic {
 
     private static void search(ServerPlayer sp, String key) {
         ServerLevel level = sp.serverLevel();
-        String name = "screen.myhunterxh.phone.gps." + key;
+        boolean examiner = key.equals("examiner");
+        String name = examiner ? IntroSequence.EXAMINER : "screen.myhunterxh.phone.gps." + key;
         BlockPos target;
         if (key.equals("home")) {
             // La cama no espera ni cuesta nada: no hay que buscarla.
@@ -103,7 +106,7 @@ public final class PhoneLogic {
             }
             NEXT_SEARCH.put(sp.getUUID(), now + NenConfig.COMMON.gpsWaitSeconds.get() * 1000L);
             // Una Caldera está más lejos de lo que alcanza una búsqueda, pero ya se sabe dónde.
-            target = caldera ? level.dimension() == Level.OVERWORLD ? Towns.nearest(level, sp.blockPosition()) : null
+            target = examiner ? IntroSequence.examPostPos(level, sp.blockPosition()) : caldera ? level.dimension() == Level.OVERWORLD ? Towns.nearest(level, sp.blockPosition()) : null
                     : level.findNearestMapStructure(tag, sp.blockPosition(), NenConfig.COMMON.gpsSearchRadiusChunks.get(), false);
             if (target == null) {
                 sp.sendSystemMessage(gps(caldera ? "none.caldera" : "none", Component.translatable(name)));

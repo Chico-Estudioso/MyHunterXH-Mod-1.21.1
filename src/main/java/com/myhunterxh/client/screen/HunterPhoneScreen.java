@@ -15,7 +15,6 @@ import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.mentor.BondState;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Teacher;
-import com.myhunterxh.mission.Missions;
 import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -30,6 +29,7 @@ import com.myhunterxh.phone.PhoneContacts;
 import com.myhunterxh.phone.Visits;
 import com.myhunterxh.story.Speaker;
 import com.myhunterxh.story.SpeechLog;
+import com.myhunterxh.story.FirstStep;
 import com.myhunterxh.story.StoryGuide;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.PlayerFaceRenderer;
@@ -49,7 +49,7 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * Teléfono de Cazador: contactos, lo que te han dicho, GPS, el encargo que llevas, tu tarjeta digital, otros jugadores y el bestiario. Siempre la
+ * Teléfono de Cazador: contactos, lo que te han dicho, GPS, las misiones, tu tarjeta digital, otros jugadores y el bestiario. Siempre la
  * misma forma: lista a la izquierda y, a la derecha, a quién o qué has elegido en 3D.
  */
 public class HunterPhoneScreen extends PickScreen {
@@ -57,7 +57,7 @@ public class HunterPhoneScreen extends PickScreen {
     private static final int CYAN = 0xFF55CCFF;
     private static final int GRID = 0x1255CCFF;
 
-    private enum Tab { CONTACTS, MESSAGES, GPS, CONTRACT, CARD, PLAYERS, INTEL, COLISEUM }
+    private enum Tab { CONTACTS, MESSAGES, GPS, MISSIONS, CARD, PLAYERS, INTEL, COLISEUM }
 
     private static final int LOVE = 0xFFE08CFF;
 
@@ -103,6 +103,7 @@ public class HunterPhoneScreen extends PickScreen {
     private final StoryGuide.Step story;
     private final GuiActor actor = new GuiActor();
     private final ColiseumPanel coliseum = new ColiseumPanel(this);
+    private final MissionPanel missions = new MissionPanel(this, this::openContacts);
     private Tab tab = Tab.CONTACTS;
 
     public HunterPhoneScreen(String unlockedCsv, String playerCsv, String bestiaryCsv, String story, boolean caldera) {
@@ -135,7 +136,15 @@ public class HunterPhoneScreen extends PickScreen {
     public HunterPhoneScreen tab(int index) {
         tab = Tab.values()[index];
         sel = scroll = 0;
+        if (tab == Tab.MISSIONS) select(missions.now());
         return this;
+    }
+
+    /** Los contactos, con quien toca llamar ya elegido si se sabe quién es. */
+    private void openContacts() {
+        INenCapability cap = ClientNenData.localPlayer();
+        tab(Tab.CONTACTS.ordinal());
+        if (cap != null && !FirstStep.isOver(cap) && FirstStep.current(cap) == FirstStep.HATSU && FirstStep.teacher(cap) != null) show(FirstStep.teacher(cap));
     }
 
     /** Deja elegido a un instructor. */
@@ -163,6 +172,7 @@ public class HunterPhoneScreen extends PickScreen {
             case GPS -> places().size();
             case PLAYERS -> players().size();
             case INTEL -> Bestiary.all().size();
+            case MISSIONS -> missions.count();
             default -> 0;
         };
     }
@@ -175,10 +185,10 @@ public class HunterPhoneScreen extends PickScreen {
     protected int footH() { return tab == Tab.CONTACTS && story != null ? 50 : 8; }
 
     @Override
-    protected int listW() { return 150; }
+    protected int listW() { return tab == Tab.MISSIONS ? 180 : 150; }
 
     @Override
-    protected int rowH() { return tab == Tab.INTEL ? 17 : tab == Tab.MESSAGES ? 26 : 23; }
+    protected int rowH() { return tab == Tab.INTEL ? 17 : tab == Tab.MISSIONS ? 20 : tab == Tab.MESSAGES ? 26 : 23; }
 
     @Override
     protected void head(GuiGraphics g, int x, int y, int w, int mouseX, int mouseY) {
@@ -191,7 +201,6 @@ public class HunterPhoneScreen extends PickScreen {
         for (Tab each : Tab.values()) names.add(tr("tab." + each.name().toLowerCase(java.util.Locale.ROOT)));
         tabs(g, names, tab.ordinal(), x, y, w, mouseX, mouseY);
         INenCapability cap = ClientNenData.localPlayer();
-        if (cap != null && tab == Tab.CONTRACT) contract(g, cap, mouseX, mouseY);
         if (cap != null && tab == Tab.CARD) card(g, cap, mouseX, mouseY);
         if (cap != null && tab == Tab.COLISEUM) {
             int ty = coliseum.draw(g, cap, x, y + 20, w, H - HEAD - 28, mouseX, mouseY), wait = ColiseumPanel.wait(cap);
@@ -291,6 +300,7 @@ public class HunterPhoneScreen extends PickScreen {
                 cell(g, x, y, w, h, on, hover, seen ? color(e.cat()) : OFF);
                 NenUI.fitText(g, this.font, Component.literal(seen ? e.display() : "???"), x + 8, ty, w - 14, seen ? on ? GOLD : TEXT : OFF);
             }
+            case MISSIONS -> missions.row(g, i, x, y, w, h, on, hover);
             default -> { }
         }
     }
@@ -374,6 +384,7 @@ public class HunterPhoneScreen extends PickScreen {
                 lines(g, Component.literal(m.words()), tx, ty + 5, x + w - tx, (y + h - ty - 5) / 10, TEXT);
             }
             case GPS -> gps(g, place(i), x, y, w);
+            case MISSIONS -> missions.detail(g, i, x, y, w, h, mouseX, mouseY);
             case PLAYERS -> {
                 String name = players().get(i);
                 PlayerInfo info = info(name);
@@ -495,28 +506,6 @@ public class HunterPhoneScreen extends PickScreen {
         lines(g, !hasSignal() ? tr("gps.no_signal") : p.known() ? tr("gps.nowait") : tr("gps.wait", NenConfig.COMMON.gpsWaitSeconds.get()), x, y + 120, w, 3, hasSignal() ? DIM : BAD);
     }
 
-    /** El encargo que llevas, esté de donde esté. */
-    private void contract(GuiGraphics g, INenCapability cap, int mouseX, int mouseY) {
-        int x = left() + 8, y = top() + HEAD + 20, h = H - HEAD - 28, sw = 150, tx = x + sw + 14, tw = W - 16 - sw - 18;
-        boolean busy = cap.hasMission();
-        int color = busy ? ContractScreen.color(cap.getMissionType()) : OFF;
-        stage(g, x, y, sw, h, color);
-        List<String> foes = busy ? ContractScreen.targets(cap) : List.of();
-        if (foes.isEmpty() || !actor.render(g, foes.getFirst(), x, y + 6, x + sw, y + h - 4, mouseX, mouseY)) {
-            showcase(g, busy ? ContractScreen.icon(cap) : new ItemStack(Items.PAPER), x + sw / 2, y + h / 2, 64, color);
-        }
-        g.drawString(this.font, busy ? ContractScreen.tr("active") : tr("contract.none"), tx, y + 4, busy ? color : TEXT, false);
-        if (!busy) {
-            lines(g, tr("contract.where"), tx, y + 20, tw, 5, DIM);
-            return;
-        }
-        int ty = lines(g, Missions.describeActive(cap), tx, y + 20, tw, 4, TEXT) + 8;
-        int have = ContractScreen.progress(cap), need = ContractScreen.need(cap);
-        g.drawString(this.font, ContractScreen.tr("exploracion".equals(cap.getMissionType()) ? "distance" : "progress", have, need), tx, ty, TEXT, false);
-        bar(g, tx, ty + 12, tw, 6, have / (float) Math.max(1, need), color);
-        lines(g, tr("mafia_caza".equals(cap.getMissionType()) ? "contract.mafia" : "contract.back"), tx, ty + 28, tw, 4, DIM);
-    }
-
     /** Tu tarjeta, para cuando no lleves la de verdad encima. */
     private void card(GuiGraphics g, INenCapability cap, int mouseX, int mouseY) {
         int x = left() + 8, y = top() + HEAD + 20, h = H - HEAD - 28, sw = 150, tx = x + sw + 14, tw = W - 16 - sw - 18;
@@ -580,6 +569,7 @@ public class HunterPhoneScreen extends PickScreen {
                     send("gps:off");
                 }));
             }
+            case MISSIONS -> out.addAll(missions.acts(sel, x, y, w));
             case CARD -> {
                 INenCapability cap = ClientNenData.localPlayer();
                 boolean clan = cap != null && Clans.canFound(cap) && cap.innate().rebirths() >= NenConfig.COMMON.clanRebirths.get();

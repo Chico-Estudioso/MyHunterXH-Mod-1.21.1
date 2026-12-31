@@ -375,7 +375,7 @@ bloques dentro). Al acabar señala el `exam_post` (tag de estructura). Capabilit
 `storyStage` en capability. (4a/5) **Teléfono de Cazador** — paquete `phone/`: ítem `hunter_phone`
 bindeado por UUID (dado al aprobar el examen), `HunterPhoneScreen` (6 pestañas estilo Árbol con
 acentos "tech": Contactos, GPS, Contratos, Tarjeta, Jugadores, **Intel/Bestiario**),
-GPS con cooldowns + brújula HUD (`PhoneCompassOverlay`), duelos de contacto que despawnean
+GPS con cooldowns + brújula HUD (hoy, dentro de `MissionOverlay`), duelos de contacto que despawnean
 (`PhoneDuels`), y `GonStory` (llamada de Gon por progreso → avanza `storyStage`). Packets
 `OpenHunterPhonePacket`/`PhoneActionPacket`/`GpsTargetPacket`; config sección `phone`. **Intel/Bestiario**:
 catálogo `phone/Bestiary` (mentores/rivales/amenazas/aliados con tipo de Nen e intel); se descubre al

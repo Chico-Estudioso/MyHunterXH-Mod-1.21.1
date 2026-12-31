@@ -11,10 +11,13 @@ import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.phone.Compass;
+import com.myhunterxh.entity.ExaminerEntity;
+import com.myhunterxh.items.ExamSheetItem;
 import com.myhunterxh.story.BlockKeeper;
 import com.myhunterxh.story.IntroSequence;
 import com.myhunterxh.story.Speech;
 import com.myhunterxh.story.StoryDialogue;
+import com.myhunterxh.network.OpenExamBriefPacket;
 import com.myhunterxh.network.OpenExamQuizPacket;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -104,8 +107,21 @@ public final class HunterExam {
     // Fase 0 -> 1: inicio del examen y test de conocimiento
     // ---------------------------------------------------------------------
 
-    /** Inicia el examen al interactuar con el Examinador. */
-    public boolean begin(ServerPlayer player) {
+    /** Hasta dónde llega la voz del Examinador. */
+    private static final double REACH = 8;
+
+    /** Le hablan al Examinador: enseña lo que viene y si va preparado. Se empieza cuando lo diga quien se presenta. */
+    public void approach(ServerPlayer player) {
+        if (mayBegin(player)) PacketDistributor.sendToPlayer(player, new OpenExamBriefPacket());
+    }
+
+    /** Lo ha dicho. Tiene que seguir delante del Examinador. */
+    public boolean accept(ServerPlayer player) {
+        return !player.serverLevel().getEntitiesOfClass(ExaminerEntity.class, player.getBoundingBox().inflate(REACH)).isEmpty() && begin(player);
+    }
+
+    /** ¿Puede presentarse ahora? Si no, le dice por qué. */
+    private boolean mayBegin(ServerPlayer player) {
         INenCapability cap = NenCapabilityProvider.get(player);
         if (cap.isNenUnlocked()) {
             player.sendSystemMessage(Component.literal("Ya eres un Cazador con Nen."));
@@ -122,7 +138,12 @@ public final class HunterExam {
             player.sendSystemMessage(Component.literal("Ya estás haciendo el examen."));
             return false;
         }
+        return true;
+    }
 
+    public boolean begin(ServerPlayer player) {
+        if (!mayBegin(player)) return false;
+        INenCapability cap = NenCapabilityProvider.get(player);
         Session session = new Session();
         session.phase = ExamPhase.KNOWLEDGE;
         session.quizIds = pickQuizIds(player);
@@ -136,8 +157,7 @@ public final class HunterExam {
         player.sendSystemMessage(Component.literal("§6§l✦ Registro confirmado ✦"));
         // El test se abre al acabar de hablar: una pantalla delante taparía lo que dice.
         StoryDialogue.play(player, List.of(
-                "§e[Examinador] §fTe apunto al Examen de Cazador. Son cuatro fases: conocimiento, resistencia, ingenio y un duelo final.",
-                "§e[Examinador] §fSi caes o agotas el tiempo, suspendes, pero de aquí sales con vida y con tus cosas."), p -> {
+                "§e[Examinador] §fTe apunto al Examen de Cazador. Empezamos por el test: un minuto para cada pregunta."), p -> {
             if (sessions.get(p.getUUID()) == session) PacketDistributor.sendToPlayer(p, new OpenExamQuizPacket(session.quizIds));
         });
         return true;
@@ -386,6 +406,7 @@ public final class HunterExam {
         NenProgression.recalculate(cap);
         cap.setCurrentAura(cap.getMaxAura());
 
+        ExamSheetItem.collect(player);
         give(player, new ItemStack(ModItems.HUNTER_CARD.get()));
         give(player, new ItemStack(ModItems.SILVER_CUP_LEAF.get()));
         // Teléfono de Cazador, vinculado a este jugador (Fase 10.4).
@@ -480,7 +501,7 @@ public final class HunterExam {
 
     private void setPhase(ServerPlayer player, ExamPhase phase) {
         INenCapability cap = NenCapabilityProvider.get(player);
-        cap.setExamPhase(Math.min(phase.getIndex(), 3));
+        cap.setExamPhase(phase.getIndex());
         NenCapabilityProvider.sync(player);
     }
 

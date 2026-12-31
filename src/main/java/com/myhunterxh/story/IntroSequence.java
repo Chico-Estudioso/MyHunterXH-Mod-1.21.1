@@ -4,6 +4,7 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.exam.HunterExam;
+import com.myhunterxh.items.ExamSheetItem;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.phone.Compass;
@@ -189,10 +190,12 @@ public final class IntroSequence {
         BlockPos target = examPostPos(s.level, s.origin);
         if (target == null) {
             Speech.tell(player, StoryGuide.NEXT + "Gon te ha indicado que busques a un Examinador. Explora para hallar su puesto.");
+            ExamSheetItem.grant(player);
             return;
         }
         Compass.point(player, target, EXAMINER);
         Speech.tell(player, StoryGuide.NEXT + "Gon te ha indicado la dirección. El Examen Hunter te espera al §e" + direction(s.origin, target) + "§f. Sigue la brújula.");
+        ExamSheetItem.grant(player);
     }
 
     /** Deja la sala como estaba y da la presentación por vista. */
@@ -228,7 +231,8 @@ public final class IntroSequence {
         return dz >= 0 ? "Sur" : "Norte";
     }
 
-    private static BlockPos examPostPos(ServerLevel level, BlockPos from) {
+    /** El Puesto del Examinador más cercano, o null si no hay ninguno al alcance. */
+    public static BlockPos examPostPos(ServerLevel level, BlockPos from) {
         BlockPos corner = level.findNearestMapStructure(EXAM_POST_TAG, from, NenConfig.COMMON.gpsSearchRadiusChunks.get(), false);
         return corner == null ? null : corner.offset(8, 0, 8); // la búsqueda da la esquina del chunk y se construye en el centro
     }

@@ -1,6 +1,7 @@
 package com.myhunterxh.story;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.items.ExamSheetItem;
 import com.myhunterxh.phone.Compass;
 import com.myhunterxh.story.underworld.UnderworldStory;
 import net.minecraft.server.level.ServerPlayer;
@@ -80,7 +81,9 @@ public final class StoryEvents {
     /** La brújula sigue apuntando adonde iba. */
     @SubscribeEvent
     public static void onLogin(final PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer p && !Compass.restore(p)) IntroSequence.remind(p);
+        if (!(event.getEntity() instanceof ServerPlayer p)) return;
+        if (!Compass.restore(p)) IntroSequence.remind(p);
+        ExamSheetItem.grant(p); // también a quien empezó antes de que existiera
     }
 
     /** Salta antes de que Minecraft guarde al jugador: lo que se le apunte aquí no se pierde. */
@@ -93,6 +96,7 @@ public final class StoryEvents {
             Speech.forget(p);
             StoryChoices.clear(p);
             StoryPlaces.forget(p);
+            StoryGuide.forget(p);
         }
     }
 
@@ -104,5 +108,6 @@ public final class StoryEvents {
         Speech.forgetAll();
         StoryChoices.clearAll();
         StoryPlaces.forgetAll();
+        StoryGuide.forgetAll();
     }
 }

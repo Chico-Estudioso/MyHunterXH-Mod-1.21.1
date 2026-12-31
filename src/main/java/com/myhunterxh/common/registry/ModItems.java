@@ -207,6 +207,10 @@ public final class ModItems {
                     com.myhunterxh.items.HunterProfileItem::new,
                     new Item.Properties().stacksTo(1));
 
+    /** Solicitud del Examen: las primeras misiones y la brújula, para quien empieza. */
+    public static final DeferredHolder<Item, com.myhunterxh.items.ExamSheetItem> EXAM_SHEET =
+            ITEMS.registerItem("exam_sheet", com.myhunterxh.items.ExamSheetItem::new, new Item.Properties().stacksTo(1));
+
     // --- Lote de items tematicos (coleccionables/decorativos del mundo HxH) ---
     public static final DeferredHolder<Item, Item> STAR_FRAGMENT =
             ITEMS.registerItem("star_fragment", Item::new, new Item.Properties().stacksTo(64));
@@ -675,6 +679,7 @@ public final class ModItems {
                         output.accept(HUNTER_PHONE.get());
                         output.accept(ModBlocks.CLAN_BANNER.get());
                         output.accept(HUNTER_PROFILE.get());
+                        output.accept(EXAM_SHEET.get());
                         // Lote de items tematicos
                         output.accept(STAR_FRAGMENT.get());
                         output.accept(AURA_GEM.get());
