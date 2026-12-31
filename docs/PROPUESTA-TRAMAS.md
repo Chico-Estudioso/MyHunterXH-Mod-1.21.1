@@ -1,19 +1,19 @@
 # Las tramas de las seis profesiones
 
-Pedidas por el autor el 2026-12-31. La de **Cazarrecompensas está confirmada** (🟦). **Las otras cinco son ideas mías (🟨): no se construye nada de ellas hasta que el autor las confirme.** Cómo se juega cada profesión y sus grados, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md).
+Pedidas por el autor el 2026-12-31 y **confirmadas todas (🟦) ese mismo día**. Ninguna está construida todavía. Lo único por decidir es [la bestia al acabar una](#la-bestia-al-acabar-una-trama-). Cómo se juega cada profesión y sus grados, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md).
 
 ## De un vistazo
 
 | | La trama | La frase que se lee al elegirla | Lo que haces |
 |---|---|---|---|
-| 🟨 | **Cazador** · La fase que quitaron | Alguien caza Cazadores, y tu número ya ha salido | Descubrir la regla de cada malo, y acabar con él |
+| 🟦 | **Cazador** · La fase que quitaron | Alguien caza Cazadores, y tu número ya ha salido | Descubrir la regla de cada malo, y acabar con él |
 | 🟦 | **Cazarrecompensas** · El cartel en blanco | Un cartel sin nombre que nadie quiere volver a coger | Encontrar a alguien y cogerlo vivo |
-| 🟨 | **Forajido** · El nombre | Te buscan por un golpe que no has dado. Y era buenísimo | Planear un robo y salir corriendo |
-| 🟨 | **Cazador de Tesoros** · Siempre llega antes | Cada tumba que abres ya está vacía, y dentro hay una nota para ti | Leer las trampas antes de pisarlas |
-| 🟨 | **Médico** · La misma cuenta | Alguien cura gratis a pueblos enteros. En otro sitio enferma la misma gente | Saber qué tiene cada cual antes de que sea tarde |
-| 🟨 | **Buscador** · La voz | Te llama alguien que se ha perdido, desde un sitio que no sale en ningún mapa | Encontrar un lugar solo por cómo lo describen |
+| 🟦 | **Forajido** · El nombre | Te buscan por un golpe que no has dado. Y era buenísimo | Planear un robo y salir corriendo |
+| 🟦 | **Cazador de Tesoros** · Siempre llega antes | Cada tumba que abres ya está vacía, y dentro hay una nota para ti | Leer las trampas antes de pisarlas |
+| 🟦 | **Médico** · La misma cuenta | Alguien cura gratis a pueblos enteros. En otro sitio enferma la misma gente | Saber qué tiene cada cual antes de que sea tarde |
+| 🟦 | **Buscador** · La voz | Te llama alguien que se ha perdido, desde un sitio que no sale en ningún mapa | Encontrar un lugar solo por cómo lo describen |
 
-### Lo que comparten 🟨
+### Lo que comparten 🟦
 
 - **Cinco capítulos, uno por grado.** El último acaba en una elección, y ninguna de las dos es la buena.
 - **Todas giran sobre una regla de Nen**, como en la serie: quien se pone una condición gana un poder, y para vencerlo hay que entenderla.
@@ -23,7 +23,7 @@ Pedidas por el autor el 2026-12-31. La de **Cazarrecompensas está confirmada** 
 
 ---
 
-## Cazador: la fase que quitaron 🟨
+## Cazador: la fase que quitaron 🟦
 
 **Las bestias siguen, y se suman los malos.** Es la profesión de la serie, así que es la que más tiene de las dos cosas.
 
@@ -70,11 +70,11 @@ Reglas para empezar, todas con lo que el mod ya sabe hacer:
 
 ## Cazarrecompensas: el cartel en blanco 🟦
 
-Confirmada el 2026-12-31. Entera, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md#la-trama). Es lo siguiente que se construye de aquí.
+Confirmada el 2026-12-31. Entera, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md#la-trama). Es la primera que se construye.
 
 ---
 
-## Forajido: el nombre 🟨
+## Forajido: el nombre 🟦
 
 ### Cómo se juega: el golpe
 
@@ -101,7 +101,7 @@ No hace falta vencer a nadie. El precio que ponen por ti se ve en tu propio cart
 
 ---
 
-## Cazador de Tesoros: siempre llega antes 🟨
+## Cazador de Tesoros: siempre llega antes 🟦
 
 ### Cómo se juega: la tumba
 
@@ -127,7 +127,7 @@ Los mapas vienen partidos: con dos trozos sabes la zona y con tres, la puerta. D
 
 ---
 
-## Médico: la misma cuenta 🟨
+## Médico: la misma cuenta 🟦
 
 ### Cómo se juega: la consulta
 
@@ -151,7 +151,7 @@ Leorio pasa por aquí: es quien te manda a tu primera consulta.
 
 ---
 
-## Buscador: la voz 🟨
+## Buscador: la voz 🟦
 
 ### Cómo se juega: la llamada
 
@@ -173,19 +173,58 @@ Suena el Teléfono. Alguien se ha perdido y te cuenta lo que ve: cómo es el sue
 
 ---
 
-## En qué orden 🟨
+## En qué orden 🟦
 
-1. **La trama de Cazarrecompensas**, que ya está confirmada y tiene hecho todo lo que se juega.
+1. **La trama de Cazarrecompensas**, que ya tiene hecho todo lo que se juega.
 2. **Cazador**, con sus expedientes. Es la que más pides y la que más aprovecha lo que hay: la caza, los campamentos y los combates.
 3. **Buscador** y **Forajido**, que usan el mundo y los sitios con guardia que ya existen.
 4. **Cazador de Tesoros** y **Médico**: las tumbas y las consultas hay que hacerlas desde cero.
+
+## La bestia al acabar una trama 🟨
+
+Idea del autor, 2026-12-31: **al completar una trama eliges una bestia de Nen entre dos, Pegaso o Hidra**, y te puedes [fundir con ella](DISENO-FORMA-HIBRIDA.md). Quien ya tenga una no puede elegir otra al renacer.
+
+### ¿Estaría demasiado fuerte?
+
+**No, siempre que no se sume a la habilidad nata.** Fundirse ya está medido en la CI, con toda la armonía:
+
+| | Un minuto contra un muñeco, frente a la espada y tus dos mejores técnicas | Contra jefes, frente a la espada sola |
+|---|---|---|
+| **Pegaso** | 94 % | ×1,11 |
+| **Hidra** | 99 % | ×1,10 |
+
+No pega más: tus Hatsus duermen mientras dura, y es un minuto cada seis. Lo fuerte es lo que deja hacer. El Pegaso vuelve atrás tres segundos con la vida que tenía, y la Hidra devuelve los golpes que recibe.
+
+Lo que sí se descontrolaría es tener **la nata y la bestia a la vez**. Hoy es una o la otra, porque la bestia solo se consigue eligiéndola al renacer (D30). Si te la da una trama, tendrías las dos.
+
+### Cómo quedaría
+
+| | |
+|---|---|
+| **Cuándo** | Al acabar tu primera trama. Eliges una y es para siempre |
+| **Empieza de cero** | La armonía sale a 0 y fundirse pide 40. La trama te da la bestia; lo que sabe hacer se gana peleando con ella |
+| **Al renacer** | La tuya sigue contigo, así que la opción de la bestia no sale. Eliges otra nata, como siempre |
+| **Nunca las dos** | Comparten descanso: si te fundes, la nata espera, y al revés |
+| **En el voto del tercer acto** | Duerme, como todo lo que no elegiste al renacer |
+| **Las tramas siguientes** | Dejan cambiar entre las dos, y cada una guarda su armonía |
+| **Las otras siete** | Siguen siendo solo de quien las elija al renacer |
+
+⚠️ Hace falta antes el visto bueno al **modelo del Pegaso** y construir lo que falta de la forma híbrida: elegirla y cómo sube la armonía.
+
+## Lo decidido
+
+El autor dio por buenas **todas las tramas** el 2026-12-31, con lo que iba por defecto:
+
+| | |
+|---|---|
+| **TR1** | Las seis, como están escritas |
+| **TR2** | Los seis maestros son del mismo año, con la foto |
+| **TR3** | En la del Cazador se puede acabar con el malo sin matarlo, terminando su Examen |
+| **TR4** | La de Tesoros adelanta el renacer sin nombrarlo |
+| **TR5** | Los nombres los propongo yo al construir cada una, y el autor cambia los que quiera |
 
 ## Lo que necesito que decidas
 
 | | Pregunta | Por defecto |
 |---|---|---|
-| **TR1** | ¿Te valen las cinco, o cambias alguna? | Las cinco |
-| **TR2** | ¿Los seis maestros son del mismo año, con la foto? | Sí |
-| **TR3** | En la del Cazador, ¿se puede acabar con el malo sin matarlo, terminando su Examen? | Sí, a elegir |
-| **TR4** | ¿La de Tesoros puede adelantar el renacer sin nombrarlo? | Sí |
-| **TR5** | Los nombres de los personajes nuevos | Los propongo yo al construir cada una, y los cambias si quieres |
+| **TR6** | La bestia al acabar una trama, ¿con las reglas de arriba? | Sí: una sola, desde armonía 0 y nunca a la vez que la nata |

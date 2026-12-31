@@ -20,17 +20,13 @@ Hoy todo eso lo cuenta el Primero, así que **no se toca ningún texto del juego
 | **K4** | PilarDeath: ¿dónde está, y por qué vas a él? | Lo cuentas tú. Mientras, el segundo renacer sigue como hoy |
 | **K5** | Del tercer renacer en adelante, y las puertas del Continente, que hoy son del Primero, ¿qué hago? | Se quedan como están hasta que decidas dónde sale él |
 
-## 2. Las tramas de las profesiones
+## 2. La bestia al acabar una trama
 
-La de Cazarrecompensas está confirmada. Las otras cinco, con cómo se juega cada una: **[`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md)**.
+Las seis tramas están confirmadas (2026-12-31). Queda la idea del autor de dar a elegir **Pegaso o Hidra** al completar una. Si iría demasiado fuerte, con sus números: **[`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md#la-bestia-al-acabar-una-trama-)**.
 
 | | Pregunta | Por defecto |
 |---|---|---|
-| **TR1** | ¿Te valen las cinco, o cambias alguna? | Las cinco |
-| **TR2** | ¿Los seis maestros son del mismo año, con la foto? | Sí |
-| **TR3** | En la del Cazador, ¿se puede acabar con el malo sin matarlo, terminando su Examen? | Sí, a elegir |
-| **TR4** | ¿La de Tesoros puede adelantar el renacer sin nombrarlo? | Sí |
-| **TR5** | Los nombres de los personajes nuevos | Los propongo yo al construir cada una, y los cambias si quieres |
+| **TR6** | ¿Con esas reglas? | Sí: una sola y para siempre, empieza con armonía 0, y nunca a la vez que la habilidad nata |
 
 ## 3. Las bestias que hablan ⏸️
 
