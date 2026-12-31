@@ -45,7 +45,7 @@ Las ocho se ven ya mientras aguantas su Aliento. Las cinco que vienen de la seri
 - En la forma híbrida de la Hidra, los cuellos ya no dan una vuelta entera de golpe. Tampoco los brazos del Kraken al unirse contigo.
 - `giros.py` mira que ningún modelo tenga giros así.
 
-Preparado y sin enganchar todavía: las piernas del jugador en el aire (cinco comunes y doce propias de los Hatsus de Maestro) y un golpe por tipo de arma cuando lleva Shu.
+Preparado y sin enganchar todavía: las piernas del jugador en el aire (cinco comunes y doce propias de los Hatsus de Maestro) y un golpe por tipo de arma cuando lleva Shu (#351).
 
 ## [0.123.0] — 2026-12-31 — Todas tus misiones, en un solo sitio
 
