@@ -15,7 +15,8 @@ for orden in "gamerule doMobSpawning false" "gamerule doDaylightCycle false" "ti
 
 # cliente <guion que deja Gradle> <registro>
 cliente() {
-  LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe timeout 1100 xvfb-run -a -s "-screen 0 1280x720x24" bash "$1" > "$2" 2>&1 || true
+  # Cada uno saca sus librerías a su propia carpeta: en la misma, el segundo a veces las pilla a medio escribir y no arranca.
+  LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe JAVA_TOOL_OPTIONS="-Djava.io.tmpdir=$(mktemp -d)" timeout 1100 xvfb-run -a -s "-screen 0 1280x720x24" bash "$1" > "$2" 2>&1 || true
 }
 uno=$(ls "$raiz"/build/moddev/*lient*heck*.sh | grep -vi otra | head -1)
 dos=$(ls "$raiz"/build/moddev/*lient*heck*tra*.sh | head -1)

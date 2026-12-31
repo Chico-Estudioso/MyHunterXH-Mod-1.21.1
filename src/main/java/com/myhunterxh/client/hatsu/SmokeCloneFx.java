@@ -50,7 +50,7 @@ public final class SmokeCloneFx extends HatsuFx {
         }
         if (c.t >= HIGH - 0.12) wave(s, c, feet, 5, c.t - HIGH + 0.12);
         if (c.t >= SMALL - 0.03) wave(s, c, feet, 2.6, c.t - SMALL + 0.03);
-        if (c.t > 0.30 && c.t < 0.75) for (int k = 0; k < 3; k++) { double a = k * 2.094 + 0.6; bolt(s, c, add(feet, new double[] {Math.sin(a) * 0.6, 0.6, Math.cos(a) * 0.6}, 1), add(feet, new double[] {Math.sin(a + 0.5) * 1.6, 1.9 * size, Math.cos(a + 0.5) * 1.6}, 1), 0.45, k, 0.35F); }
+        if (c.t > 0.30 && c.t < 0.75 && !c.mine) for (int k = 0; k < 3; k++) { double a = k * 2.094 + 0.6; bolt(s, c, add(feet, new double[] {Math.sin(a) * 0.6, 0.6, Math.cos(a) * 0.6}, 1), add(feet, new double[] {Math.sin(a + 0.5) * 1.6, 1.9 * size, Math.cos(a + 0.5) * 1.6}, 1), 0.45, k, 0.35F); }
         if (c.alive && c.t > SMALL + 0.12 || c.mine && length(sub(s.eye(), new double[] {feet[0], s.eye()[1], feet[2]})) < 1.4) return; // desde dentro no se ve
         double left = c.alive ? 1 : 1 - span(c.t, c.lasts, c.lasts + FADE - 0.2);
         clone(s, c, feet, 0, size, big, span(c.t, 0.06, 0.24), left, c.t, 0, 0);
