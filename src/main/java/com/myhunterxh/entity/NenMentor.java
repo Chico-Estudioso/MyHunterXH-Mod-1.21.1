@@ -50,7 +50,7 @@ import java.util.List;
  * entrenamiento. Si el jugador le ataca, entra en modo hostil y usa técnicas de Nen
  * para defenderse (golpe melee + ráfaga de aura periódica).
  */
-public abstract class NenMentor extends AbstractNenNpc implements Coach {
+public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
 
     private static final EntityDataAccessor<Boolean> HOSTILE =
             SynchedEntityData.defineId(NenMentor.class, EntityDataSerializers.BOOLEAN);

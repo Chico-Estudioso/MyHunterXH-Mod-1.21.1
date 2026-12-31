@@ -1,5 +1,6 @@
 package com.myhunterxh.story;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -20,7 +21,7 @@ import java.util.function.Consumer;
 public final class StoryDialogue {
 
     /** Una línea que decir, o algo que hacer al llegarle el turno. */
-    private record Step(String line, Consumer<ServerPlayer> action) {}
+    private record Step(Component line, Consumer<ServerPlayer> action) {}
 
     private static final class Queue {
         private final Deque<Step> steps = new ArrayDeque<>();
@@ -37,8 +38,13 @@ public final class StoryDialogue {
 
     /** Dice las líneas en orden (detrás de lo que ya esté sonando) y al acabar ejecuta {@code after}. */
     public static void play(ServerPlayer p, List<String> lines, Consumer<ServerPlayer> after) {
+        speak(p, lines.stream().<Component>map(Component::literal).toList(), after);
+    }
+
+    /** Lo mismo con textos que están en los dos idiomas. */
+    public static void speak(ServerPlayer p, List<Component> lines, Consumer<ServerPlayer> after) {
         Queue q = QUEUES.computeIfAbsent(p.getUUID(), id -> new Queue());
-        for (String line : lines) q.steps.add(new Step(line, null));
+        for (Component line : lines) q.steps.add(new Step(line, null));
         if (after != null) q.steps.add(new Step(null, after));
     }
 

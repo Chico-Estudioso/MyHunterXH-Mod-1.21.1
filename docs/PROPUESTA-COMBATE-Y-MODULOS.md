@@ -78,13 +78,15 @@ Añadir un Hatsu toca hoy **diecisiete sitios**, y lo mismo se apunta en siete u
 
 | Paso | Qué es |
 |---|---|
-| **Guía con plantillas** | Un documento con las listas, un Hatsu, un Shu y un gesto de ejemplo para copiar, y una orden que diga qué le falta a uno |
+| **Guía con plantillas** | Un documento con las listas, un Hatsu, un Shu y un gesto de ejemplo para copiar, y una orden que diga qué le falta a uno. **Hecha:** [`AMPLIAR-EL-MOD.md`](AMPLIAR-EL-MOD.md) |
 | **Ficha única** | Todo lo de una técnica, junto en un solo sitio: su gesto, su elemento, con qué choca, qué herida deja y quién la enseña. Las listas salen solas de ahí |
 | **Añadidos en archivos aparte** | Que otra gente haga su propio `.jar`. Es grande y ata: cada cambio del mod podría romperles lo suyo |
 
 Haría los dos primeros, en ese orden, y dejaría el tercero.
 
 ## 4. Que gane quien mejor lo usa
+
+**Desarrollado, con cuentas y un combate contado, en [`PROPUESTA-MAESTRIA.md`](PROPUESTA-MAESTRIA.md).** Espera cinco respuestas, ME6 a ME10.
 
 **Hoy el nivel pesa poco, y la Resistencia, muchísimo.** Entre dos personas iguales de entrenadas, nivel 30 contra 100 es una ventaja de ×1,9. Pero con la Resistencia al máximo, la de nivel 30 le gana a la de 100 sin entrenar por ×3,6. Eso no es saber usar el Nen: es un número.
 

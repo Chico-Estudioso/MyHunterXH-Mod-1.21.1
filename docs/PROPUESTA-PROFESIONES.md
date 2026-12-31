@@ -1,6 +1,6 @@
 # Las profesiones, con su propia historia
 
-🟨 **Propuesta para el próximo bloque. No hay nada construido y no se empieza hasta que el autor lo confirme.** Pedida el 2026-12-31.
+🟦 **Aprobada por el autor el 2026-12-31.** Lo que se construye está en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md), y las tramas, mejores que las de aquí, en [`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md).
 
 - 🟦 **Tuyo**: lo que has pedido.
 - 🟨 **Mío**: cómo lo haría. Se puede cambiar sin romper nada. **Las tramas son ideas sueltas para que elijas, no guion:** la historia se escribe cuando la confirmes.

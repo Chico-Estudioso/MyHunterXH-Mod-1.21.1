@@ -4,8 +4,8 @@ Lo que el código necesita ahora, en orden y por separado. Cada bloque se le pue
 
 | | Encargo | Para qué | Corre prisa |
 |---|---|---|---|
-| 1 | [Kolumflower, los gestos que le faltan](#1-kolumflower) | Es quien te hace renacer la primera vez | Sí |
-| 2 | [PilarDeath, acabarlo](#2-pilardeath) | Es quien te hace renacer la segunda | Después de la 1 |
+| 1 | [Kolumflower, los gestos que le faltan](#1-kolumflower) | Es quien te hace renacer la primera vez. **Su combate ya está**: esto es para la escena de la historia | No frena nada |
+| 2 | [PilarDeath, acabarlo](#2-pilardeath) | Es quien te hace renacer la segunda. **Su combate ya está**: lo que más se nota es que sus posturas se lean bien | Después de la 1 |
 | 3 | [Esposas de Nen, en la mano](#3-esposas-de-nen) | Los carteles de «Se busca» | Cuando las profesiones estén en `main` |
 
 **No hacen falta todavía:** las bestias que hablan, que las lleva el autor aparte; las formas de cada raza, hasta que esté escrito cómo se usan; y el Primero, que espera a que se decida dónde sale.
@@ -13,6 +13,8 @@ Lo que el código necesita ahora, en orden y por separado. Cada bloque se le pue
 **Hechos, y esperando a que el código los use:** los [golpes con Shu y las piernas en el aire](LEEME.md#las-piernas-en-el-aire-nen_air).
 
 **Lo que hace el código, y no Blockbench:** que un gesto pase a otro sin cortes (AN1), cuándo sale cada uno, el daño y la primera persona de las armas.
+
+⚠️ **1 y 2:** los dos [ya pelean](../DISENO-GIGANTES.md) con las animaciones que tienen. Si se cambia el tiempo de una, hay que cambiarlo también en `giant/GiantKind`: la CI falla si no cuadran.
 
 ## 1. Kolumflower
 
@@ -36,7 +38,7 @@ Aparte, un modelo pequeño: kolumflower_root, la raíz que sale del suelo debajo
 
 En el juego se ve al doble: diez bloques de alto. La sala mide 31 de ancho y 17 de alto antes de la bóveda, así que con los brazos abiertos no puede pasar de 26 de punta a punta, ya al doble.
 
-En tipos.json, "jefe" es solo para personas: crea un tipo para jefes con cuerpo propio y sácala de "guardados". No la enganches al juego ni escribas su combate: eso lo hago yo. Dime en qué tic pega cada gesto y enséñame la lámina antes de darla por buena.
+En tipos.json, "jefe" es solo para personas: crea un tipo para jefes con cuerpo propio y sácala de "guardados". Su combate ya está programado con attack, cast, drink, phase2 y death: no cambies lo que duran ni en qué momento pegan. Dime en qué tic pega cada gesto y enséñame la lámina antes de darla por buena.
 ```
 
 ## 2. PilarDeath
@@ -58,7 +60,7 @@ Animaciones nuevas:
 
 Las cinco ask_ duran lo mismo todas y acaban como empiezan, para poder encadenar dos o tres seguidas. Cada una se tiene que reconocer en la primera mitad y también en silueta.
 
-No inventes el gesto con el que te hace renacer: depende de la historia, que la escribe el autor. Tampoco lo enganches al juego. Enséñame la lámina antes de darlo por bueno.
+No inventes el gesto con el que te hace renacer: depende de la historia, que la escribe el autor. Su combate ya está programado con attack, cast, phase2, death y las cinco ask_: no cambies lo que duran ni en qué momento pegan. Enséñame la lámina antes de darlo por bueno.
 ```
 
 ## 3. Esposas de Nen

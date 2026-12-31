@@ -19,6 +19,7 @@ import com.myhunterxh.nen.system.StarTrials;
 import com.myhunterxh.network.ClanActionPacket;
 import com.myhunterxh.network.PhoneActionPacket;
 import com.myhunterxh.phone.Visits;
+import com.myhunterxh.plot.cartel.CartelEnBlanco;
 import com.myhunterxh.story.FirstStep;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -245,6 +246,8 @@ final class MissionPanel {
         } else if (isExaminer(e)) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, signal, () -> send("gps:examiner")));
         else if (e.kind() == Kind.NO_JOB || e.step() == FirstStep.ENCARGO && now) out.add(new NenScreen.Act(tr("find_board"), x, y, w, 18, signal, () -> send("gps:post")));
         else if (e.kind() == Kind.HAPPENING) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, true, () -> send("gps:happening")));
+        else if (e.kind() == Kind.PLOT && hangs()) out.add(open(mc, "open.posters", x, y, w, new WantedScreen(in)));
+        else if (e.kind() == Kind.PLOT && e.state() == State.OPEN) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, true, () -> send("plot:point")));
         else if (e.kind() == Kind.CALDERA) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, signal, () -> send("gps:caldera")));
         if (doors == null || !out.isEmpty()) return;
         boolean call = now && (e.kind() == Kind.STORY || e.step() == FirstStep.HATSU || e.step() == FirstStep.GON || e.step() == FirstStep.NETERO);
@@ -252,9 +255,14 @@ final class MissionPanel {
         else if (e.kind() == Kind.COLISEUM) out.add(new NenScreen.Act(tr("open.coliseum"), x, y, w, 18, true, doors.coliseum));
         else if (e.kind() == Kind.CLAN) out.add(new NenScreen.Act(Component.translatable("screen.myhunterxh.phone.card.own_clan"), x, y, w, 18, true, () -> PacketDistributor.sendToServer(new ClanActionPacket("open"))));
         else if (e.kind() == Kind.POINTS) out.add(open(mc, "open.card", x, y, w, new HunterCardScreen()));
+        else if (e.kind() == Kind.PROFESSION) out.add(open(mc, "open.profession", x, y, w, new RoleSelectScreen()));
+        else if (e.kind() == Kind.BOUNTY) out.add(open(mc, "open.bounty", x, y, w, new WantedScreen(in)));
+        else if (e.kind() == Kind.POSTERS) out.add(open(mc, "open.posters", x, y, w, new WantedScreen(in)));
         else if (e.kind() == Kind.HUNT) out.add(open(mc, "open.hunt", x, y, w, new HuntBookScreen()));
         else if (e.kind() == Kind.STAR && StarTrials.next(ClientNenData.localPlayer()) != null) out.add(open(mc, "open.star", x, y, w, new StarTrialScreen(in)));
     }
+
+    private static boolean hangs() { return ClientNenData.localPlayer() != null && CartelEnBlanco.isHung(ClientNenData.localPlayer()); }
 
     private static NenScreen.Act open(Minecraft mc, String key, int x, int y, int w, Screen screen) {
         return new NenScreen.Act(tr(key), x, y, w, 18, true, () -> mc.setScreen(screen));

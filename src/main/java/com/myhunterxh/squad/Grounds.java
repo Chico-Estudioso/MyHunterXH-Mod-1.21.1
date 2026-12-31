@@ -5,6 +5,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.dimension.Landing;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.profession.Professions;
 import com.myhunterxh.story.Tutorial;
 import com.myhunterxh.worldgen.SitePiece;
 import com.myhunterxh.worldgen.SiteStructure;
@@ -46,6 +47,8 @@ public final class Grounds extends SavedData {
     private static final String FILE = "myhunterxh_lugares";
     /** Trozos de terreno alrededor de alguien en los que se busca el centro de uno. */
     private static final int REACH = 9;
+    /** A cuántos bloques de un sitio ya se ha llegado. */
+    private static final int ARRIVED = 12;
 
     private static final Map<Long, Ground> NOW = new LinkedHashMap<>();
 
@@ -97,6 +100,9 @@ public final class Grounds extends SavedData {
 
     static void tick(MinecraftServer server) {
         NOW.values().removeIf(g -> !g.tick());
+        if (server.getTickCount() % 20 == 5) for (Ground g : NOW.values()) for (ServerPlayer p : server.overworld().players()) {
+            if (g.layout().farFrom(p) <= ARRIVED && Camps.canFind(p)) Professions.arrived(p, g.layout().center());
+        }
         if (server.getTickCount() % 40 != 11 || !NenConfig.COMMON.groundOn.get()) return;
         ServerLevel level = server.overworld();
         if (level.getDifficulty() == Difficulty.PEACEFUL) return;

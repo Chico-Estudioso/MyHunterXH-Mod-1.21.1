@@ -70,7 +70,7 @@ public final class MafiaMissions {
     public static Missions.Pay pay(INenCapability cap) {
         NenConfig c = NenConfig.COMMON;
         int bonus = Math.max(0, cap.getReputationMafia() / 50);
-        float bounty = com.myhunterxh.nen.system.RoleAttributes.contractBonus(cap);
+        float bounty = com.myhunterxh.profession.Professions.mafia(cap);
         float jenny = UnderworldEnding.of(cap) == UnderworldEnding.FAMILIAS ? c.endingFamilyJenny.get().floatValue() : 1.0F;
         int xp = cap.getHunterRole() != com.myhunterxh.nen.HunterRole.BOUNTY ? 0
                 : Math.round((c.missionXpBase.get() + Missions.tier(cap) * c.missionXpPerTier.get()) * bounty);
@@ -127,6 +127,7 @@ public final class MafiaMissions {
         NenCapabilityProvider.sync(player);
         player.displayClientMessage(Component.translatable("mission.myhunterxh.mafia.completed"), false);
         UnderworldStory.onJobDone(player, cap);
+        com.myhunterxh.profession.Professions.jobDone(player, "mafia_caza");
     }
 
     private static void giveItem(ServerPlayer player, ItemStack stack) {

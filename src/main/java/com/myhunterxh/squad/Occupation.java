@@ -253,7 +253,7 @@ public final class Occupation extends Band {
     void opens(ServerPlayer p, BlockPos pos) {
         if (p.level() != level || !stash.isWaiting(pos)) return;
         boolean guarded = soldiers.stream().anyMatch(s -> s.stands() && s.spot.closerThan(pos, 20));
-        stash.fill(p, Spoil.GREAT, value(p) * (guarded ? NenConfig.COMMON.squadStolen.get() : 1.0));
+        stash.fill(p, Spoil.GREAT, value(p) * (guarded ? NenConfig.COMMON.squadStolen.get() : 1.0), guarded);
         if (guarded) p.displayClientMessage(Garrison.tr("stolen"), true);
         changed();
     }

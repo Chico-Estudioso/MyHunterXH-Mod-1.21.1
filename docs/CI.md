@@ -52,7 +52,7 @@ En el resumen de cada ejecución, la línea «Se prueba por» dice el motivo.
 |---|---|---|
 | `build` | Compila, pasa las pruebas del servidor y decide lo demás | 5 |
 | `isla` | Un servidor dedicado con Pórpora: genera la isla y juega jefes, distritos, Coliseo y parejas | de 9 a 18 |
-| `cliente (pantallas)`, `(mundo)`, `(edificios)`, `(guaridas)`, `(bestias)`, `(calamidades)`, `(cierre)` | Abre el juego de verdad y hace fotos | de 5 a 15 cada uno |
+| `cliente (pantallas)`, `(mundo)`, `(edificios)`, `(guaridas)`, `(tramas)`, `(bestias)`, `(calamidades)`, `(cierre)` | Abre el juego de verdad y hace fotos | de 5 a 15 cada uno |
 | `cliente (hatsus)`, `(lanzados)`, `(cuerpo)`, `(mente)` | Lo mismo, con el aspecto de cada Hatsu | de 6 a 11 cada uno |
 | `cliente (…, con mods)` | Lo mismo, con Sodium, Iris y los demás más usados | de 6 a 15 cada uno |
 | `red` | Dos personas en un servidor con el `.jar`, y el `.jar` solo en un servidor recién instalado | 9 |

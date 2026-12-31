@@ -9,6 +9,7 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.innate.Rebirth;
+import com.myhunterxh.plot.Cast;
 import com.myhunterxh.story.Speaker;
 import com.myhunterxh.story.Speech;
 import com.myhunterxh.story.SpeechLog;
@@ -75,7 +76,7 @@ public final class SpeechTests {
             try (var in = new InputStreamReader(SpeechTests.class.getResourceAsStream("/assets/myhunterxh/lang/" + lang + ".json"), StandardCharsets.UTF_8)) {
                 JsonObject texts = JsonParser.parseReader(in).getAsJsonObject();
                 for (Map.Entry<String, JsonElement> e : texts.entrySet()) {
-                    if (!e.getKey().startsWith("tutorial.") && !e.getKey().startsWith("expedition.")) continue;
+                    if (!e.getKey().startsWith("tutorial.") && !e.getKey().startsWith("expedition.") && !e.getKey().startsWith("plot.")) continue;
                     Matcher m = NAME.matcher(e.getValue().getAsString());
                     if (m.lookingAt()) found.add(m.group(1));
                 }
@@ -86,7 +87,8 @@ public final class SpeechTests {
         if (!missing.isEmpty()) helper.fail("Hablan en la historia y no están en Speaker: " + missing);
         for (String name : found) {
             String face = Speaker.of("§f[" + name + "] §fHola.").face();
-            if (!face.isEmpty() && !BuiltInRegistries.ENTITY_TYPE.containsKey(MyHunterXH.id(face))) helper.fail(name + " lleva la cara de " + face + ", que no existe");
+            if (face.startsWith(Cast.ACTOR) && !Cast.byId(face.substring(Cast.ACTOR.length())).actor().equals(face)) helper.fail(name + " lleva la cara de " + face + ", que no sale en ninguna trama");
+            if (!face.isEmpty() && !BuiltInRegistries.ENTITY_TYPE.containsKey(MyHunterXH.id(face.split("#")[0]))) helper.fail(name + " lleva la cara de " + face + ", que no existe");
         }
         for (Teacher t : Teacher.values()) {
             if (!BuiltInRegistries.ENTITY_TYPE.containsKey(MyHunterXH.id(Speaker.of(t).face()))) helper.fail("No existe la cara de " + t.id);

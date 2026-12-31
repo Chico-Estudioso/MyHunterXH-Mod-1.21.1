@@ -17,9 +17,10 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * @param steady  lo que ayuda el cuchillo
  * @param games   false si los minijuegos están apagados
  * @param spoil   lo que quita de nota una herida mala
+ * @param lift    lo que suma a la nota su profesión
  */
 public record OpenHarvestPacket(int entityId, String prey, int level, float[] wounds, boolean unseen, int[] results, long seed,
-                                double steady, ItemStack tool, int seconds, boolean games, double spoil) implements CustomPacketPayload {
+                                double steady, ItemStack tool, int seconds, boolean games, double spoil, double lift) implements CustomPacketPayload {
 
     public static final Type<OpenHarvestPacket> TYPE = new Type<>(MyHunterXH.id("open_harvest"));
 
@@ -37,6 +38,7 @@ public record OpenHarvestPacket(int entityId, String prey, int level, float[] wo
                 buf.writeVarInt(p.seconds);
                 buf.writeBoolean(p.games);
                 buf.writeDouble(p.spoil);
+                buf.writeDouble(p.lift);
             },
             buf -> {
                 int id = buf.readVarInt();
@@ -45,7 +47,7 @@ public record OpenHarvestPacket(int entityId, String prey, int level, float[] wo
                 float[] wounds = new float[Wound.COUNT];
                 for (int i = 0; i < wounds.length; i++) wounds[i] = buf.readFloat();
                 return new OpenHarvestPacket(id, prey, level, wounds, buf.readBoolean(), buf.readVarIntArray(32), buf.readLong(),
-                        buf.readDouble(), ItemStack.OPTIONAL_STREAM_CODEC.decode(buf), buf.readVarInt(), buf.readBoolean(), buf.readDouble());
+                        buf.readDouble(), ItemStack.OPTIONAL_STREAM_CODEC.decode(buf), buf.readVarInt(), buf.readBoolean(), buf.readDouble(), buf.readDouble());
             });
 
     public static void handleClient(OpenHarvestPacket payload, IPayloadContext context) {

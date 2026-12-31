@@ -159,7 +159,7 @@ public final class Missions {
             xpMult *= c.islandContractMult.get().floatValue();
             jennyMult *= c.islandContractMult.get().floatValue();
         }
-        return new Pay(Math.round(baseXp * xpMult * com.myhunterxh.nen.system.RoleAttributes.contractBonus(cap)),
+        return new Pay(Math.round(baseXp * xpMult * com.myhunterxh.profession.Professions.contracts(cap)),
                 Math.round(jennyMult * (elite ? c.missionEliteJennyBase.get() + t * c.missionEliteJennyPerTier.get()
                         : c.missionJennyBase.get() + t * c.missionJennyPerTier.get())),
                 elite ? c.missionEliteRepBase.get() + t * c.missionEliteRepPerTier.get()
@@ -332,6 +332,7 @@ public final class Missions {
     private static void complete(ServerPlayer player, INenCapability cap) {
         NenConfig c = NenConfig.COMMON;
         int oldRep = cap.getReputationAssociation();
+        String type = cap.getMissionType();
         Pay pay = pay(cap, cap.getMissionType(), cap.getMissionTarget());
         cap.addHunterXP(pay.xp());
         cap.addReputationAssociation(pay.reputation());
@@ -367,6 +368,7 @@ public final class Missions {
         player.level().playSound(null, player.blockPosition(),
                 com.myhunterxh.common.registry.ModSounds.vanilla("entity.player.levelup"), SoundSource.PLAYERS, 0.6F, 1.2F);
         player.displayClientMessage(Component.translatable("mission.myhunterxh.completed"), false);
+        com.myhunterxh.profession.Professions.jobDone(player, type);
     }
 
     private static void giveItem(ServerPlayer player, ItemStack stack) {
