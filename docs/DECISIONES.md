@@ -67,7 +67,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **«No hay campana a la vista»** | Es lo que se lee al empezar su combate, y encima del altar hay una de treinta bloques. ¿Cambio el texto? Yo diría que sí |
 | **¿Se ve a las Calamidades antes de pelear?** | Hoy no. Podrían estar ahí dormidas al llegar, o aparecer cuando se hunde la tarima. Yo las pondría dormidas |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
-| **El Pegaso** | Verlo y decir si vale. Con él se fija el nivel de los demás modelos: hasta entonces no se empieza otro |
+| **Las nueve bestias** | Están en el juego y nadie las ha jugado. Al probarlas, decir si se pueden elegir ya al renacer. Hasta entonces, no |
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
 
