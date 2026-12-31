@@ -21,7 +21,7 @@ import com.myhunterxh.nen.system.NenAttributes;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.system.OutlawBounty;
 import com.myhunterxh.nen.system.RelicAttributes;
-import com.myhunterxh.nen.system.RoleAttributes;
+import com.myhunterxh.profession.Professions;
 import com.myhunterxh.nen.system.TalismanAttributes;
 import com.myhunterxh.nen.technique.Stances;
 import net.minecraft.core.HolderLookup;
@@ -53,7 +53,7 @@ public final class Rebirth {
     private static final Set<String> KEPT = Set.of(
             // Quién es
             "nenType", "elementAffinity", "nenUnlocked", "examCompleted", "examPhase",
-            "race", "hunterClan", "personalityLeaning", "characterCreated", "hunterRole", "rolePrestige",
+            "race", "hunterClan", "personalityLeaning", "characterCreated", "hunterRole", "rolePrestige", "profession",
             // Lo que ha visto y conseguido
             "bestiaryDiscovered", "completedAchievements", "renRecordTicks", "sparWins", "meditationXpTotal",
             "arenaFloor", "missionsCompleted", "ownedCards", "phoneContacts", "islandTraining", "hunt", "prestige", "expedition", "nameless", "robe", "fusion", "coliseum", "speech",
@@ -158,7 +158,7 @@ public final class Rebirth {
         cap.setAttributePointsEarned(HunterAttributes.pointsEarnedNow(cap));
         NenProgression.recalculate(cap);
         cap.setCurrentAura(cap.getMaxAura());
-        RoleAttributes.apply(p, cap);
+        Professions.apply(p, cap);
         ClanAttributes.apply(p, cap.getHunterClan());
         OutlawBounty.apply(p, cap);
         TalismanAttributes.apply(p, cap);

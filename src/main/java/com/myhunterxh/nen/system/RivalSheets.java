@@ -191,8 +191,7 @@ public final class RivalSheets {
         double foeResist = foe.aura ? NenTier.fromLevel(foe.level).tenResistance() * foeDefense : 0.0;
         double myMult = tenOut * HunterAttributes.meleeMult(cap)
                 * (foe.aura ? cfg.combatDamageTen.get() : cfg.combatDamageNoNen.get())
-                * NenProgression.nenDamageScale(cap.getHunterLevel())
-                * RoleAttributes.nenDamageBonus(cap) * (1.0 - foeResist);
+                * NenProgression.nenDamageScale(cap.getHunterLevel()) * (1.0 - foeResist);
         double weapon = me.getAttributeValue(Attributes.ATTACK_DAMAGE);
         double ko = Math.max(weapon, myTier.koMultiplier()
                 * NenImbuedItem.channelingFactor(me.getMainHandItem(), me.level().getGameTime())) * myMult;

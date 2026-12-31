@@ -10,6 +10,7 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.OpenShopPacket;
 import com.myhunterxh.prestige.Pouch;
+import com.myhunterxh.profession.Professions;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.race.Races;
 import com.myhunterxh.squad.Occupation;
@@ -99,6 +100,7 @@ public final class Towns {
             for (ServerPlayer p : level.players()) if (town.spot.from(p.getX(), p.getZ()) <= CalderaShape.VALLEY) {
                 if (!isTold(p)) tell(p);
                 see(p, kind);
+                Professions.arrived(p, town.spot.center());
             }
         }
     }
@@ -165,7 +167,8 @@ public final class Towns {
         if (fate.looted || !box.isEmpty()) return false;
         fate.looted = true;
         Fates.of(p.server).setDirty();
-        Spoils.fill(box, Spoil.LODE, 1.0, NenCapabilityProvider.get(p), p.getRandom());
+        Spoils.fill(box, Spoil.LODE, Professions.loot(NenCapabilityProvider.get(p)), NenCapabilityProvider.get(p), p.getRandom());
+        Professions.looted(p, false);
         return false;
     }
 

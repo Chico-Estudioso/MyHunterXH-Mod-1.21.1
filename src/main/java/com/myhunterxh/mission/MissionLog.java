@@ -14,9 +14,11 @@ import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.hunt.PreyBook;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.nen.HunterRank;
+import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.system.StarTrials;
+import com.myhunterxh.profession.Professions;
 import com.myhunterxh.story.FirstStep;
 import com.myhunterxh.story.StoryGuide;
 import com.myhunterxh.story.underworld.UnderworldChapter;
@@ -48,7 +50,7 @@ public final class MissionLog {
     public enum Kind {
         STORY(Group.STORY), STEP(Group.STORY), AHEAD(Group.STORY),
         JOB(Group.OPEN), NO_JOB(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN),
-        POINTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE),
+        POINTS(Group.FREE), PROFESSION(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE),
         PAST(Group.DONE);
 
         public final Group group;
@@ -253,6 +255,12 @@ public final class MissionLog {
     private static void free(INenCapability cap, Live live, boolean over, List<Entry> out) {
         int points = HunterAttributes.pointsFree(cap);
         if (points > 0) out.add(line(Kind.POINTS, tr("points"), tr("points.text", points), 0, 1, GOLD, () -> new ItemStack(ModItems.HUNTER_CARD.get())));
+        HunterRole job = cap.getHunterRole();
+        if (job != HunterRole.NONE) {
+            int have = cap.getActiveRolePrestige(), grade = Professions.grade(cap), need = grade == Professions.TOP ? have : Professions.pointsFor(grade + 1);
+            out.add(line(Kind.PROFESSION, tr("profession.yours", Component.translatable(job.getTranslationKey()), Professions.roman(grade)), Component.translatable(job.getTranslationKey() + ".earns"),
+                    have, need, 0xFF000000 | job.getColor(), () -> new ItemStack(ModItems.HUNTER_CARD.get())));
+        } else if (over) out.add(line(Kind.PROFESSION, tr("profession"), tr("profession.text"), 0, 1, GOLD, () -> new ItemStack(ModItems.HUNTER_CARD.get())));
         if (Arrays.stream(MentorRank.values()).anyMatch(r -> Bonds.known(cap, r).findAny().isPresent())) {
             int most = NenConfig.COMMON.lessonsWithXp.get(), given = Math.min(most, cap.bonds().lessonsOn(live.day));
             out.add(line(Kind.LESSONS, tr("lessons"), tr(given < most ? "lessons.text" : "lessons.done", most - given), given, most, CYAN, () -> new ItemStack(ModItems.HUNTER_PHONE.get())));

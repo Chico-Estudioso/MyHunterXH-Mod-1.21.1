@@ -303,7 +303,7 @@ public abstract class ContractScreen extends NenScreen {
     }
 
     protected static int bountyBonus(INenCapability cap) {
-        return Math.round((com.myhunterxh.nen.system.RoleAttributes.contractBonus(cap) - 1) * 100);
+        return Math.round((com.myhunterxh.profession.Professions.contracts(cap) - 1) * 100);
     }
 
     protected static Component eliteLock(INenCapability cap) {
