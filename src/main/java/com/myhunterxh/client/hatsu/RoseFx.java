@@ -122,13 +122,14 @@ public final class RoseFx extends HatsuFx {
             return;
         }
         // Revienta.
-        flash(s, c, add(foot, up, 2.2), 7.5, 2.0, 9, boom);
-        flash(s, c, add(foot, up, 1.4), 5.0, 2.0, 10, boom - 0.10);
+        double huge = 1 + 0.55 * span(c.crater, 6, 12); // cuanto más suelo se lleva, más grande
+        flash(s, c, add(foot, up, 2.2), 7.5 * huge, 2.0, 9, boom);
+        flash(s, c, add(foot, up, 1.4), 5.0 * huge, 2.0, 10, boom - 0.10);
         double burst = 1 - Math.pow(1 - span(boom, 0, 0.32), 2.4);
         if (boom < 0.8) dome(s, c, add(foot, up, 0.4), reach * burst, foot[1] + 0.02, 0.95 * (1 - span(boom, 0.30, 0.75)), span(boom, 0.24, 0.75));
-        for (int k = 0; k < 4; k++) wave(s, c, foot, reach * (1 + 0.12 * k), boom - 0.13 * k);
-        wave(s, c, add(foot, up, 3.4), scaled(s.right(), 7.4), scaled(s.up(), 7.4), boom, 0.9);
-        pillar(s, c, foot, 2.4 * (1 - 0.5 * span(boom, 0.3, 1.0)), 26, 5, (float) (1 - span(boom, 0.25, 1.0)));
+        for (int k = 0; k < 4; k++) wave(s, c, foot, Math.max(reach, c.crater + 1.5) * (1 + 0.12 * k), boom - 0.13 * k);
+        wave(s, c, add(foot, up, 3.4), scaled(s.right(), 7.4 * huge), scaled(s.up(), 7.4 * huge), boom, 0.9);
+        pillar(s, c, foot, 2.4 * huge * (1 - 0.5 * span(boom, 0.3, 1.0)), 30, 5, (float) (1 - span(boom, 0.25, 1.0)));
         for (int k = 0; k < 15; k++) { // los quince pétalos salen despedidos
             int ring = k < 3 ? 0 : k < 8 ? 1 : 2;
             double a = k * 2.399, v = 5 + 5 * AuraPainter.rnd(c.seed + k, 1);
@@ -137,7 +138,7 @@ public final class RoseFx extends HatsuFx {
         cracks(s, c, foot[0], foot[2], reach * 2.4, 4, 1, (float) Math.max(0, 1 - boom / 1.6), 1 - span(boom, 2.0, 2.8));
         if (c.crater > 0 && c.spot != null) crater(s, c, boom, 1); else dust(s, c, foot, reach, 40, 0xA8977F, boom, 1);
         quake(s, c, foot, Math.max(2, c.crater), Math.max(2, c.crater) + 4, boom, 16, 6);
-        rise(s, c, foot, boom);
+        rise(s, c, foot, boom, huge);
         // Y llueven pétalos negros, los cinco segundos que quema lo que deja.
         for (int k = 0; k < 46; k++) {
             int key = c.seed + k * 7;
@@ -150,12 +151,12 @@ public final class RoseFx extends HatsuFx {
     }
 
     /** El hongo de humo, que es otra rosa: un tallo y tres vueltas de pétalos que se abren al subir. */
-    private static void rise(Stage s, Cast c, double[] foot, double boom) {
-        double up = 1 - Math.pow(1 - span(boom, 0.02, 1.3), 2.2), high = 2 + 9.5 * up, left = 1 - span(boom, 1.7, 2.9);
+    private static void rise(Stage s, Cast c, double[] foot, double boom, double huge) {
+        double up = 1 - Math.pow(1 - span(boom, 0.02, 1.3), 2.2), high = (2 + 9.5 * up) * huge, left = 1 - span(boom, 1.7, 2.9);
         if (left <= 0) return;
         for (int k = 0; k < 10; k++) {
             double u = k / 10.0;
-            smoke(s, c, add(foot, new double[] {0.5 * Math.sin(k * 1.9 + boom), high * u + 0.4, 0.5 * Math.cos(k * 2.3)}, 1), (1.0 + 0.7 * (1 - u)) * (0.5 + 0.5 * up), 60 + k, left * (1 - 0.5 * span(boom, 1.0, 2.0)));
+            smoke(s, c, add(foot, new double[] {0.5 * Math.sin(k * 1.9 + boom), high * u + 0.4, 0.5 * Math.cos(k * 2.3)}, 1), (1.0 + 0.7 * (1 - u)) * (0.5 + 0.5 * up) * huge, 60 + k, left * (1 - 0.5 * span(boom, 1.0, 2.0)));
         }
         // Cada pétalo, tres bocanadas que suben y se abren hacia fuera: de lado, una copa; desde arriba, una rosa.
         for (int ring = 0; ring < 3; ring++) {
@@ -163,9 +164,9 @@ public final class RoseFx extends HatsuFx {
             for (int k = 0; k < many; k++) {
                 double a = k * 6.2832 / many + ring * 0.5 + 0.30 * boom, open = (0.35 + 0.65 * up) * (1 + 0.10 * Math.sin(boom * 2 + ring));
                 for (int n = 0; n < 3; n++) {
-                    double u = n / 2.0, far = (0.15 + 1.25 * ring + (0.30 + 0.42 * ring) * u * u * 1.6) * open, tall = (1.9 - 0.25 * ring) * u * (0.5 + 0.5 * up);
-                    double[] mid = add(foot, new double[] {Math.cos(a) * far, high - 0.35 * ring + tall, Math.sin(a) * far}, 1);
-                    smoke(s, c, mid, (1.35 - 0.38 * u) * (0.55 + 0.45 * up), 80 + ring * 40 + k * 3 + n, left);
+                    double u = n / 2.0, far = (0.15 + 1.25 * ring + (0.30 + 0.42 * ring) * u * u * 1.6) * open * huge, tall = (1.9 - 0.25 * ring) * u * (0.5 + 0.5 * up) * huge;
+                    double[] mid = add(foot, new double[] {Math.cos(a) * far, high - 0.35 * ring * huge + tall, Math.sin(a) * far}, 1);
+                    smoke(s, c, mid, (1.35 - 0.38 * u) * (0.55 + 0.45 * up) * huge, 80 + ring * 40 + k * 3 + n, left);
                     if (n == 0 && ring < 2) flame(s, c, add(mid, new double[] {0, -0.8, 0}, 1), 0.6, 1.8, k + ring * 3, (float) (left * (1 - span(boom, 0.35, 0.9))));
                 }
             }

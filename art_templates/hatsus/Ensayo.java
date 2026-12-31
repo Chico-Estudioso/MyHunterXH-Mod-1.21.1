@@ -124,7 +124,7 @@ public final class Ensayo {
             double far = Math.hypot(x, z - middle) / (c.crater + 0.5);
             return !open || far > 1 ? 0 : -papel.hondo;
         };
-        s.ground(s.ground, 0, 2, 22);
+        s.ground(s.ground, 0, c.crater > 8 ? (int) middle : 2, c.crater > 8 ? 30 : 22);
 
         // Quien lo lanza
         c.feet = new double[] {0, fallen(s.ground.high(0, 0), t - papel.rompe) + arc(papel.vuela, t)[1], arc(papel.vuela, t)[0]};
