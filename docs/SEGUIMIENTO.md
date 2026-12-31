@@ -488,6 +488,9 @@ Fase 6 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 | RA7 | Los seis Hatsus de nacimiento, su pestaña en el carnet y las cinco piezas que los mejoran | 🔀 | #331 |
 | RA8 | Las diez aguas, y la sangre y la carne con nota | 🔀 | #331 |
 | RA9 | Las piezas se ven en el cuerpo, y su pantalla | 🔀 | #331 |
+| RA10 | [Razas e injertos en Blockbench](DISENO-RAZAS.md#relieves-y-altura-de-los-ojos) y altura de ojos en el creador y en el carnet | 🔀 | #345 |
+| RA11 | [Las otras 50 piezas](DISENO-RAZAS.md#las-piezas) en relieve sobre el personaje | 🔀 | #345 |
+| RA12 | [Personalización](DISENO-RAZAS.md#personalización) en la Tarjeta del Cazador. Un solo modo visible y compartido | 🔀 | #345 |
 | CA1 | La Caldera: la montaña, el sendero, la cueva, el túnel y el valle | 🔀 | #332 |
 | CA2 | El pueblo, la fábrica encendida, su gente y sus dos tiendas | 🔀 | #332 |
 | CA3 | La Prensa | 🔀 | #332 |
@@ -920,6 +923,12 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — Razas, piezas y Personalización (RA10–RA12, #345)
+
+- Los [dos proyectos de Blockbench](blockbench/LEEME.md#razas-e-injertos) y los generadores comparten cuerpo y materiales. La cara se ajusta a tres alturas de ojos.
+- La Tarjeta permite elegir entre las piezas equipadas, la túnica terminada y la armadura. El servidor comprueba la elección y la comparte. Las pruebas del taller y la mesa se quedan en la vista previa.
+- Comprobadas las 192 combinaciones completas y el empaquetado. [Capturas y pruebas en partida](CAPTURAS-PENDIENTES.md#ra10--razas-e-injertos) pendientes de revisión.
 
 ### 2026-12-31 — Una CI que no repite (#332)
 
