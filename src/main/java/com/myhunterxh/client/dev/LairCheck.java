@@ -1,0 +1,161 @@
+package com.myhunterxh.client.dev;
+
+import com.myhunterxh.client.fusion.BeastBodies;
+import com.myhunterxh.dimension.Landing;
+import com.myhunterxh.dimension.continent.ContinentSite;
+import com.myhunterxh.entity.CalamityEntity;
+import com.myhunterxh.entity.CalamityForm;
+import com.myhunterxh.expedition.BreathEncounter;
+import com.myhunterxh.expedition.Districts;
+import com.myhunterxh.expedition.ExpeditionAccess;
+import com.myhunterxh.expedition.ExpeditionEvents;
+import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.story.StoryEncounters;
+import net.minecraft.client.Minecraft;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Las Calamidades que ya tienen cuerpo, en su guarida y en pleno combate: saliendo, en cada golpe, a mitad de camino, durmiéndose y despiertas. Parte {@code calamidades} de
+ * {@link ClientCheck}. Cada golpe se fotografía en el tick en que cae su marca, así que en la foto tiene que estar pegando.
+ */
+final class LairCheck {
+
+    /** Dónde se coloca quien aguanta: al sur del altar, dentro del círculo. */
+    private static final double FROM = 9.5;
+
+    private static volatile BreathEncounter now;
+
+    private LairCheck() {}
+
+    static void plan(Minecraft mc) {
+        for (CalamityForm form : CalamityForm.values()) visit(mc, form);
+    }
+
+    /** Qué tick de su combate se mira, y cómo se llama la foto. Los números son los de {@link BreathEncounter}. */
+    private record Shot(int at, String name) {}
+
+    private static Shot[] shots(CalamityForm form) {
+        return switch (form) {
+            case HELLBELL -> new Shot[] {new Shot(27, "anillos"), new Shot(37, "anillos-2"), new Shot(76, "coge-impulso"), new Shot(85, "golpe"), new Shot(170, "toca"), new Shot(196, "escucha")};
+            case BRION -> new Shot[] {new Shot(24, "coge-impulso"), new Shot(65, "bebe"), new Shot(76, "bebe-2"), new Shot(81, "traga"), new Shot(125, "radios-impulso"), new Shot(135, "radios")};
+            case TIZNE -> new Shot[] {new Shot(29, "coge-impulso"), new Shot(37, "martillazo-1"), new Shot(51, "martillazo-2"), new Shot(65, "martillazo-3"), new Shot(127, "radios"), new Shot(192, "tizna"), new Shot(203, "tizna-2")};
+            case NANA -> new Shot[] {new Shot(14, "coge-impulso"), new Shot(23, "juguetes"), new Shot(60, "silencio"), new Shot(273, "nota"), new Shot(350, "escucha")};
+        };
+    }
+
+    private static void visit(Minecraft mc, CalamityForm form) {
+        ContinentSite lair = ContinentSite.of(form.realm, ContinentSite.Kind.LAIR);
+        String name = "calamidad-" + form.id + "-";
+        ClientCheck.then(5, () -> {
+            if (!BeastBodies.has(form.id)) ClientCheck.error("No se carga el modelo de " + form.id);
+            ClientCheck.server(p -> {
+                ClientCheck.reach(p, form.realm);
+                Districts.seals(form.realm).forEach(NenCapabilityProvider.get(p).expedition()::light);
+                ExpeditionAccess.travel(p, lair);
+            });
+        });
+        ClientCheck.when(() -> ClientCheck.isGroundLoaded(mc, lair), ClientCheck.GROUND_WAIT, () -> ClientCheck.server(p -> {
+            p.setGameMode(GameType.SURVIVAL);
+            p.setInvulnerable(true);
+            stand(p, lair);
+        }));
+        ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> ClientCheck.standIn(mc));
+        begin(mc, lair);
+        ClientCheck.then(1, () -> far(mc, lair));
+        ClientCheck.then(CalamityEntity.RISE / 3, () -> ClientCheck.photo(mc, name + "sale"));
+        started(mc, form);
+        // Primero, cada golpe desde los ojos.
+        Shot[] shots = shots(form);
+        for (int i = 0; i < shots.length; i++) {
+            Shot s = shots[i];
+            int before = i == 0 ? 0 : shots[i - 1].at;
+            ClientCheck.then(Math.max(1, s.at - before - 3), () -> eyes(mc));
+            ClientCheck.then(2, () -> ClientCheck.photo(mc, name + s.name + "-ojos"));
+            ClientCheck.then(1, () -> far(mc, lair));
+        }
+        // Y otra vez entero, desde fuera.
+        again(mc, lair, false);
+        started(mc, form);
+        for (int i = 0; i < shots.length; i++) {
+            Shot s = shots[i];
+            ClientCheck.then(s.at - (i == 0 ? 0 : shots[i - 1].at), () -> ClientCheck.photo(mc, name + s.name + "-fuera"));
+        }
+        // Donde el combate le deja un hueco; el de Nana, cuando se le pasa el turno a quien no contesta.
+        ClientCheck.then(form == CalamityForm.NANA ? 50 : 3, () -> ClientCheck.server(p -> {
+            if (body() == null) ClientCheck.error("No hay cuerpo de " + form.id);
+            else body().roar();
+        }));
+        ClientCheck.then(24, () -> ClientCheck.photo(mc, name + "mitad"));
+        ClientCheck.then(30, () -> ClientCheck.server(p -> { if (body() != null) body().sleep(); }));
+        ClientCheck.then(form.sleep - 4, () -> ClientCheck.photo(mc, name + "duerme"));
+        // Y despierta, con su Aliento en la mano.
+        again(mc, lair, true);
+        started(mc, form);
+        ClientCheck.then(1, () -> eyes(mc));
+        ClientCheck.then(2, () -> ClientCheck.photo(mc, name + "despierta-ojos"));
+        ClientCheck.then(1, () -> far(mc, lair));
+        ClientCheck.then(shots[0].at + 2, () -> ClientCheck.photo(mc, name + "despierta"));
+        ClientCheck.then(1, () -> {
+            ClientCheck.inside(mc);
+            ClientCheck.server(StoryEncounters::forget);
+        });
+        ClientCheck.then(CalamityEntity.FLEE + 8, () -> ClientCheck.server(p -> {
+            if (!p.serverLevel().getEntitiesOfClass(CalamityEntity.class, p.getBoundingBox().inflate(40)).isEmpty()) ClientCheck.error("Se queda " + form.id + " en su guarida");
+        }));
+        ClientCheck.then(50, () -> { });
+    }
+
+    private static CalamityEntity body() { return now == null ? null : now.body(); }
+
+    private static void stand(ServerPlayer p, ContinentSite lair) { Landing.to(p, p.serverLevel(), lair.x + 0.5, lair.floor, lair.z + 0.5 + FROM, 180, -14); }
+
+    /** Se toca el altar. */
+    private static void begin(Minecraft mc, ContinentSite lair) {
+        ClientCheck.then(5, () -> ClientCheck.server(p -> {
+            NenCapabilityProvider.get(p).setGyoActiveTicks(4000);
+            ExpeditionEvents.challenge(p, lair);
+            now = StoryEncounters.current(p) instanceof BreathEncounter b ? b : null;
+        }));
+    }
+
+    /** Se corta y se vuelve a empezar, cuando se le ha pasado la espera de haber perdido. */
+    private static void again(Minecraft mc, ContinentSite lair, boolean awake) {
+        ClientCheck.then(5, () -> ClientCheck.server(p -> {
+            StoryEncounters.forget(p);
+            now = null;
+        }));
+        ClientCheck.then(60, () -> ClientCheck.server(p -> {
+            stand(p, lair);
+            if (!awake) return;
+            NenCapabilityProvider.get(p).expedition().addBreath(lair.realm);
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BreathEncounter.breath(lair.realm)));
+        }));
+        begin(mc, lair);
+        ClientCheck.then(1, () -> far(mc, lair));
+    }
+
+    private static void started(Minecraft mc, CalamityForm form) {
+        ClientCheck.when(() -> now != null && now.hasBegun(), 20 * 60, () -> {
+            if (now == null || !now.hasBegun()) ClientCheck.error("La guarida de " + form.id + " no empieza");
+            else if (now.body() == null || now.body().gestures() == null) ClientCheck.error("En la guarida de " + form.id + " no sale nadie");
+            mc.setScreen(null);
+        }, 1);
+    }
+
+    /** Desde los ojos de quien aguanta. */
+    private static void eyes(Minecraft mc) {
+        ClientCheck.inside(mc);
+        mc.player.setYRot(180);
+        mc.player.setXRot(-14);
+    }
+
+    /** Desde fuera y un poco alto, con ella y quien aguanta en la misma foto. */
+    private static void far(Minecraft mc, ContinentSite lair) {
+        Vec3 me = mc.player.position(), middle = new Vec3(lair.x + 0.5, lair.floor, lair.z + 0.5).subtract(me);
+        ClientCheck.look(mc, middle.add(17, 9, 14), middle.add(0, 7, 2));
+    }
+}
