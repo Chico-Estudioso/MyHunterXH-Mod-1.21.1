@@ -87,8 +87,9 @@ def check():
                 if any(abs(x-y)>.6 for x,y in zip(end,REST if (b,k)==('right_arm','rotation') else (0,0,0))) and b!='left_arm': bad.append(f'{n}: {b} no acaba en reposo: {end}')
     return bad
 def sheet():
+    """dos láminas: en el suelo, y en el aire con las piernas de aire.py debajo"""
     import ensenar
-    rows=[]
+    rows,air=[],[]
     for n,(weapon,text) in SHOWN.items():
         f=f'nen_shu:shu_{n}.release'; L=LONG[n]; ts=[0,.05,.1,.2,round(L*.55,2),round(L*.8,2),L]
         rows.append((f'shu_{n}   ·   {text}',[(f'{f}:{t}',0,f'{t:.2f} s') for t in ts],ensenar.SIDE,'gon',weapon))
@@ -97,8 +98,8 @@ def sheet():
     HIT={'sword':.1,'axe':.12,'trident':.12,'mace':.12,'bow':.08}
     for n,(weapon,_) in SHOWN.items():
         f=f'nen_shu:shu_{n}.release'
-        rows.append((f'shu_{n}   ·   En el aire: el mismo golpe, con las piernas de caer',[(f'{f}:{t}+nen_air:air.fall:{t}',.5,f'{t:.2f} s') for t in (0,.05,HIT[n],.2,round(LONG[n]*.55,2),round(LONG[n]*.8,2),LONG[n])],ensenar.SIDE,'gon',weapon))
-    return 'Un golpe por arma, con Shu',rows
+        air.append((f'shu_{n}   ·   En el aire: el mismo golpe, con las piernas de caer',[(f'{f}:{t}+nen_air:air.fall:{t}',.5,f'{t:.2f} s') for t in (0,.05,HIT[n],.2,round(LONG[n]*.55,2),round(LONG[n]*.8,2),LONG[n])],ensenar.SIDE,'gon',weapon))
+    return [('gestos-shu.jpg','Un golpe por arma, con Shu',rows),('gestos-shu-aire.jpg','Los mismos golpes, en el aire',air)]
 if __name__=='__main__':
     write('nen_shu.animation.json',A)
     bad=check(); print(len(A),'animaciones;',*(bad or ['todo en su sitio']),sep='\n  ' if bad else ' ')

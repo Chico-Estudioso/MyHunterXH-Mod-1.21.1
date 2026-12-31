@@ -16,6 +16,8 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Ahora, las bestias que faltan, todas en el mismo PR; después, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe la primera bestia.
 
+Preparado y sin enganchar todavía: las piernas del jugador en el aire (cinco comunes y doce propias de los Hatsus de Maestro) y un golpe por tipo de arma cuando lleva Shu.
+
 ## [0.123.0] — 2026-12-31 — Todas tus misiones, en un solo sitio
 
 - **La pestaña Misiones del Teléfono cuenta ya todo el juego,** no solo el principio. En cuatro apartados: la historia, lo que tienes en marcha, lo que puedes hacer cuando quieras y lo que ya has hecho.

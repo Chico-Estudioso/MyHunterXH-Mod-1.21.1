@@ -6,11 +6,11 @@ Lo que el código necesita ahora, en orden y por separado. Cada bloque se le pue
 |---|---|---|---|
 | 1 | [Kolumflower, los gestos que le faltan](#1-kolumflower) | Es quien te hace renacer la primera vez | Sí |
 | 2 | [PilarDeath, acabarlo](#2-pilardeath) | Es quien te hace renacer la segunda | Después de la 1 |
-| 3 | [Un golpe por arma, con Shu](#3-un-golpe-por-arma) | MO2, aprobado el 2026-12-31 | Se puede hacer a la vez |
-| 4 | [Piernas de aire y de caída](#4-piernas-de-aire) | AN2 y AN3, aprobados el 2026-12-31 | Se puede hacer a la vez |
-| 5 | [Esposas de Nen, en la mano](#5-esposas-de-nen) | Los carteles de «Se busca» | Cuando las profesiones estén en `main` |
+| 3 | [Esposas de Nen, en la mano](#3-esposas-de-nen) | Los carteles de «Se busca» | Cuando las profesiones estén en `main` |
 
 **No hacen falta todavía:** las bestias que hablan, que las lleva el autor aparte; las formas de cada raza, hasta que esté escrito cómo se usan; y el Primero, que espera a que se decida dónde sale.
+
+**Hechos, y esperando a que el código los use:** los [golpes con Shu y las piernas en el aire](LEEME.md#las-piernas-en-el-aire-nen_air).
 
 **Lo que hace el código, y no Blockbench:** que un gesto pase a otro sin cortes (AN1), cuándo sale cada uno, el daño y la primera persona de las armas.
 
@@ -61,51 +61,7 @@ Las cinco ask_ duran lo mismo todas y acaban como empiezan, para poder encadenar
 No inventes el gesto con el que te hace renacer: depende de la historia, que la escribe el autor. Tampoco lo enganches al juego. Enséñame la lámina antes de darlo por bueno.
 ```
 
-## 3. Un golpe por arma
-
-```text
-Encargo: un gesto de golpe por cada tipo de arma cuando lleva Shu (aura en el arma). Son cinco, para el cuerpo del jugador. Maniquí: docs/blockbench/jugador.geo.json. Explicación: docs/blockbench/LEEME.md.
-
-Archivo nuevo: src/main/resources/assets/myhunterxh/player_animations/nen_shu.animation.json. No toques nen_cast ni nen_cast_fp: esos los escribe un script y se perdería.
-
-| Nombre | Dura | Qué es |
-|---|---|---|
-| shu_sword.release | 0,5 s | Estocada larga: todo el cuerpo detrás de la punta |
-| shu_axe.release | 0,8 s | Tajo de arriba abajo, que se queda abajo un momento |
-| shu_trident.release | 0,7 s | Embestida a dos manos, con el hombro por delante |
-| shu_mace.release | 1,0 s | Mazazo al suelo con todo el peso, y rebota |
-| shu_bow.release | 0,5 s | El retroceso al soltar la flecha: el brazo del arco aguanta y el otro se va atrás |
-
-Lo importante:
-- En Minecraft el golpe entra en el mismo clic. Aquí no hay carga: el arma llega a los 0,1 s como mucho, y lo demás es la salida del golpe.
-- Todos acaben en reposo, sin salto.
-- Los codos no doblan y el arma va pegada a la mano derecha: su ángulo sale del brazo.
-- Las piernas, solo un apoyo corto. Se les quita el movimiento si vas andando o por el aire.
-- Solo tercera persona. La primera la hago yo.
-
-Huesos: root, waist, body, head, right_arm, left_arm, right_leg, left_leg. Solo giros y posiciones con números, sin fórmulas.
-```
-
-## 4. Piernas de aire
-
-```text
-Encargo: las piernas del jugador en el aire. Se ponen debajo de cualquier gesto, así que cada una mueve SOLO root, right_leg y left_leg. Nunca brazos, cabeza ni waist.
-
-Archivo nuevo: src/main/resources/assets/myhunterxh/player_animations/nen_air.animation.json. Maniquí: docs/blockbench/jugador.geo.json.
-
-Comunes, y son las que corren prisa:
-- air.rise: 0,25 s y se queda. Subiendo: una rodilla arriba.
-- air.fall: en bucle, 0,8 s. Cayendo: piernas sueltas, a destiempo.
-- air.fly: en bucle, 1,2 s. Volando: piernas juntas hacia atrás.
-- air.land: 0,3 s. Llegar al suelo desde poco alto: flexiona y se levanta.
-- air.kneel: 0,7 s. Llegar desde alto: rodilla derecha al suelo. root baja lo justo para que la rodilla toque sin hundirse.
-
-Después, unas propias para los doce Hatsus de Maestro cuando se cargan en el aire. Se llaman air.<id>, duran 0,3 s y se quedan. Lo que hace cada uno sale con: python3 art_templates/hatsus/ficha.py <id>. En este orden: big_bang_impact, skin_fortification, double_orb, rhythm_echo, aura_radiation, terpsichora, deep_purple, smoky_jail, nen_absorption, doctor_blythe, nen_copy, aura_reading. Al que le falte se le ponen las comunes, así que pueden ir llegando de pocos en pocos.
-
-Solo números, sin fórmulas. No toques nen_cast ni nen_cast_fp: los escribe un script.
-```
-
-## 5. Esposas de Nen
+## 3. Esposas de Nen
 
 Todavía no: el objeto llega a `main` con las profesiones.
 

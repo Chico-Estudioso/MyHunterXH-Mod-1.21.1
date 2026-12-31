@@ -534,6 +534,8 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | AR3 | Qué equipo llevar al Examen: lo dicen la Solicitud y el Examinador, y la CI juega el Examen con cada equipo | 🔀 #346 |
 | AR4 | La arena del Examen, más suave: se aprueba con hierro, escudo y manzanas doradas. Decidido por el autor | 🔀 #346 |
 | E8 | La Solicitud del Examen, en 3D en la mano, como los otros objetos que abren una pantalla ([receta](blockbench/RECETA-OBJETOS.md)) | ⬜ En la sesión de Blockbench |
+| AN2 · AN3 | Las piernas en el aire: subir, caer, volar y las dos llegadas, más las doce propias de los Hatsus de Maestro ([láminas](blockbench/LEEME.md#las-piernas-en-el-aire-nen_air)) | ⏳ Los gestos, hechos en la rama `claude/blockbench-gestos`, sin PR. Falta que el código los use |
+| MO2 | Un golpe por tipo de arma con Shu, en tercera persona ([lámina](img/gestos-shu.jpg)) | ⏳ Los cinco, hechos en la misma rama. Falta que el código los use, y la primera persona |
 | CI1 | La CI prueba solo lo que hace falta: nada si son documentos, poco en borrador y sin repetir al mergear ([doc](CI.md)) | 🔀 #332 |
 
 ---
@@ -971,6 +973,13 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — Las piernas en el aire y los golpes con Shu
+
+- **Hecho:** los encargos 3 y 4 de Blockbench. [Diecisiete posturas de piernas](blockbench/LEEME.md#las-piernas-en-el-aire-nen_air) y [cinco golpes](blockbench/LEEME.md#los-golpes-con-shu-nen_shu), cada juego en su archivo y con su script. `nen_cast` y `nen_cast_fp` no cambian.
+- **Reutilizable:** lo común de los tres scripts está en `comun.py`, que ya sabe dónde coloca Minecraft cada arma. `ensenar.py` los dibuja sin abrir el juego, con el mismo código que mueve al jugador.
+- **Comprobado por los scripts:** solo mueven los huesos pedidos; duran lo pedido; el arma llega a los 0,1 s como mucho; acaban en reposo; ningún pie ni arma se hunde; y en `air.kneel` la rodilla toca justo el suelo.
+- **Falta:** que el código los use (cuándo sale cada uno, y que se pase de uno a otro sin cortes), la primera persona de las armas y el visto bueno del autor. **Sin probar en juego:** todavía no salen.
 
 ### 2026-12-31 — Kolumflower, PilarDeath y el combate, decididos
 
