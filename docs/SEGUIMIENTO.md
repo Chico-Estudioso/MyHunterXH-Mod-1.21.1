@@ -529,7 +529,7 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | U6 | Indicador de aura y técnicas de abajo a la izquierda | 🔀 #309 |
 | U7 | Sonidos propios: aura y posturas, Hatsus por tipo, forma híbrida, examen y Copa | 🔀 #318 |
 | U8 | Los 48 iconos de mayo a julio, dibujados de nuevo, y un marco por clase de carta | 🔀 #332 |
-| CI1 | La CI prueba solo lo que hace falta: nada si son documentos, poco en borrador y sin repetir al mergear ([doc](CI.md)) | 🔀 #332 |
+| CI1 | La CI prueba solo lo que hace falta: nada si son documentos, poco en borrador y sin repetir al mergear ([doc](CI.md)) | 🔀 #332, #349 |
 
 ---
 
@@ -942,6 +942,11 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ---
 
 ## Diario
+
+### 2026-12-31 — La tabla de pruebas (#349)
+
+- CI1. Se mantienen los recorridos que lee la CI de `ClientCheck`. Una mezcla de pantallas, dibujo y reglas o un cambio en la red, registros o guardado pasa todas las pruebas. Al volver a borrador se cancela la tanda extensa.
+- `.github/test_ci.py` verifica la selección con ejemplos de las siete filas de [la tabla](CI.md).
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
 
