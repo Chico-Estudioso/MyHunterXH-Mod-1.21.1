@@ -858,7 +858,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T336 | Doctor Blythe y Terpsichora | #338 | 🔀 | Son enormes: ¿caben bajo techo, o molestan? Terpsichora, corriendo los doce segundos |
 | T337 | Deme-chan, el Escudo y la Cárcel | #338 | 🔀 | Mantenerlos con y sin nadie delante. La Cárcel, con quien se teletransporta |
 | T338 | Los once por tus ojos, y lo que suenan | #338 | 🔀 | **¿Alguno tapa la mira?** ¿Alguno cansa al repetirlo? |
-| T339 | Lo que vuela | #LOTE3 | 🔀 | **Lo más importante.** Bola, Lanza, Puño, Ciclotrón, Ráfaga y Doble Orbe, contra alguien que se mueve. ¿Da donde se ve que da? |
+| T339 | Lo que vuela | #LOTE3 | 🔀 | **Lo más importante.** Bola, Lanza, Puño, Ciclotrón, Volea y Doble Orbe, contra alguien que se mueve. ¿Da donde se ve que da? |
 | T340 | El Ciclotrón y el Puño, con varios en fila | #LOTE3 | 🔀 | ¿Se ve que cruza a cada uno? ¿Y contra una pared? |
 | T341 | La Bomba Rosa | #LOTE3 | 🔀 | El suelo se abre un tercio de segundo después de dar. ¿Se nota bien, o llega tarde? ¿Tapa demasiado estando cerca? |
 | T342 | La Lluvia de Estrellas | #LOTE3 | 🔀 | En una cueva o bajo techo: ¿dónde sale la figura? |
@@ -878,8 +878,8 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 
 - **Pedido por el autor:** le gustan los catorce, juntar el lote 2 (#338) y seguir.
 - **Hecho:** los catorce avisan desde el servidor y se dibujan en el juego, con sus nueve modelos, sus sonidos y sus fotos en la CI, en un trabajo nuevo (`lanzados`).
-- **Decidido:** lo que vuela se dibuja donde está el proyectil de verdad, no donde tocaría. De la Ráfaga se sigue cada bala; del Ciclotrón y del Puño, cada persona que cruzan; y los dos orbes, si dan juntos, son un solo golpe.
-- **Decidido:** el suelo se abre cuando revienta lo que se ve: 1 tick en Puño y Lanza, 2 en la Bola y la Radiación, 3 en Ciclotrón y Orbes, y 7 en la Bomba Rosa. La Ráfaga y las estrellas, al momento, como antes. **El daño no espera.**
+- **Decidido:** lo que vuela se dibuja donde está el proyectil de verdad, no donde tocaría. De la Volea se sigue cada bala; del Ciclotrón y del Puño, cada persona que cruzan; y los dos orbes, si dan juntos, son un solo golpe.
+- **Decidido:** el suelo se abre cuando revienta lo que se ve: 1 tick en Puño y Lanza, 2 en la Bola y la Radiación, 3 en Ciclotrón y Orbes, y 7 en la Bomba Rosa. La Volea y las estrellas, al momento, como antes. **El daño no espera.**
 - **Arreglado en el dibujo:** la Lanza se quedaba en el aire cuando el suelo se abría debajo de quien la llevaba, y la figura de la Lluvia de Estrellas no se veía. Ahora la figura flota sobre el agujero.
 - **Sin comprobar:** jugarlo, y verlo entre dos personas: T339–T347.
 

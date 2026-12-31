@@ -18,6 +18,10 @@ Lo aprendido con la Roca del Jajanken, para que los demás salgan antes y con la
 
 *El segundo lote: lo que se conjura. Fuera del juego.*
 
+![Los catorce del tercer lote](../img/hatsu-lote3.jpg)
+
+*El tercer lote: lo que se lanza. Fuera del juego.*
+
 **Cada Hatsu se escribe una sola vez.** Su dibujo no sabe nada de Minecraft: pide las cosas a un `Stage`. Uno es el ensayo, que hace las fotos y los vídeos; el otro es el juego (`client/render/hatsu/HatsuStage`). Así lo que se enseña fuera es lo
 que sale dentro.
 
@@ -302,20 +306,20 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Bola de Nen (`nen_ball`) | `proyectil` | Avanzado | Una bola con otra dentro | Pesa: sale despacio y hunde lo que toca |
-| Puño de Nen a distancia (`nen_punch_ranged`) | `proyectil` | Principiante | Un puño de aura con su muñeca | Sale girando como un tornillo y atraviesa |
-| Volea de Nen (`nen_volley`) | `proyectil` | Avanzado | De tres a seis estrellas pequeñas | Se abren en abanico y cada una tuerce hacia el suyo |
-| Lluvia de Estrellas (`star_rain`) | `proyectil` | Maestro | Siete estrellas gordas de cinco puntas | Caen una detrás de otra, la del centro la última |
-| Bomba Rosa (`rose_bomb`) | `proyectil` | Maestro | Un capullo de rosa cerrado | Cae en arco girando y al dar se abre pétalo a pétalo |
-| Lanza de Sangre (`blood_lance`) | `proyectil` | Avanzado | Una lanza larga de dos puntas, con gotas | Va recta y al dar vuelve un hilo rojo hasta ti |
-| Ripper Cyclotron (`ripper_cyclotron`) | `proyectil` | Maestro | Un disco con dientes | Se le da cuerda girando el brazo; muerde el suelo por donde pasa |
-| Doble Orbe (`double_orb`) | `proyectil` | Maestro | Dos bolas unidas por un hilo | Salen de cada mano, se cruzan girando y se funden al llegar |
-| Onda de Nen (`nen_wave`) | `rayo` | Principiante | Un chorro ancho que se abre | Empuja sin parar, con ondas que lo recorren hacia fuera |
-| Absorción de Nen (`nen_absorption`) | `rayo` | Maestro | Hebras que van hacia ti, no hacia él | El aura del otro se le despega y te entra por la mano |
-| Nen Médico (`medical_nen`) | `rayo` | Principiante | Una cinta lisa y tranquila | Late despacio y al llegar se reparte como agua |
-| Radiación de Aura (`aura_radiation`) | `onda` | Maestro | Un sol bajo de rayos cortos | Late una vez y lo que toca se queda manchado |
-| Campo de Llamas (`flame_field`) | `zona` | Avanzado | Llamas altas dentro de un aro bajo | Prende desde el centro y las llamas se inclinan todas a la vez |
-| Galería del Diablo (`devils_gallery`) | `conjuro` | Avanzado | Cartas negras en semicírculo | Giran delante de ti; la que para algo se da la vuelta y lo devuelve |
+| Bola de Nen (`nen_ball`) · **en el juego** | `proyectil` | Avanzado | Una bola de ocho cascos con otra encendida dentro | Pesa: hunde el suelo por donde pasa, se aplasta y revienta |
+| Puño de Nen a distancia (`nen_punch_ranged`) · **en el juego** | `proyectil` | Principiante | Un puño de aura con su muñeca y sus alerones | Sale girando como un tornillo y, cargado, atraviesa |
+| Volea de Nen (`nen_volley`) · **en el juego** | `proyectil` | Avanzado | De tres a seis estrellas pequeñas | Se abren en abanico y cada una tuerce hacia el suyo |
+| Lluvia de Estrellas (`star_rain`) · **en el juego** | `proyectil` | Maestro | Una constelación en el cielo y siete estrellas gordas | Caen ardiendo de su punta; la figura se queda flotando sobre el agujero |
+| Bomba Rosa (`rose_bomb`) · **en el juego** | `proyectil` | Maestro | Una rosa abierta del tamaño de una casa | Se clava, calla un instante, se abre en quince pétalos y revienta |
+| Lanza de Sangre (`blood_lance`) · **en el juego** | `proyectil` | Avanzado | Una lanza larga con espinas en espiral | Va recta, se queda clavada y te devuelve gotas por un hilo |
+| Ripper Cyclotron (`ripper_cyclotron`) · **en el juego** | `proyectil` | Maestro | Un disco de dieciséis dientes | Abre una zanja, muerde, cruza a quien pilla y sigue |
+| Doble Orbe (`double_orb`) · **en el juego** | `proyectil` | Maestro | Dos bolas en su jaula, una en cada mano | Se dan vueltas al volar, se tocan y revientan en cruz |
+| Onda de Nen (`nen_wave`) · **en el juego** | `rayo` | Principiante | Un embudo de aros | Los aros corren hacia fuera; dos veces por segundo, uno más gordo |
+| Absorción de Nen (`nen_absorption`) · **en el juego** | `rayo` | Maestro | Un cable trenzado y un remolino negro en la palma | El aura viaja a bultos hacia ti, y al final te revienta encima |
+| Nen Médico (`medical_nen`) · **en el juego** | `rayo` | Principiante | Una cinta doble y tranquila, verde | Da una vuelta al herido y se reparte como agua, a latidos |
+| Radiación de Aura (`aura_radiation`) · **en el juego** | `onda` | Maestro | Un sol sobre tu cabeza | Se te cae encima, late una vez y se pone en su agujero |
+| Campo de Llamas (`flame_field`) · **en el juego** | `zona` | Avanzado | Llamas altas dentro de un aro | Corre una mecha, el aro se cierra por los dos lados y prende todo |
+| Galería del Diablo (`devils_gallery`) · **en el juego** | `conjuro` | Avanzado | Siete cartas negras en semicírculo | La que para algo se da la vuelta y lo devuelve |
 
 ### Lote 4
 

@@ -6,7 +6,7 @@ import static com.myhunterxh.client.hatsu.Pieces.*;
 import static com.myhunterxh.client.hatsu.Space.*;
 
 /**
- * La Ráfaga de Nen. Cargar: las estrellas salen de la punta del dedo de una en una y le dan vueltas al brazo; cuantas más, más cargada va. Lanzar: se abren en abanico. Vuelan: cada una por su lado,
+ * La Volea de Nen. Cargar: las estrellas salen de la punta del dedo de una en una y le dan vueltas al brazo; cuantas más, más cargada va. Lanzar: se abren en abanico. Vuelan: cada una por su lado,
  * hasta que ven a alguien y tuercen. Golpear: se clavan una detrás de otra, cada una con su chispa de cuatro puntas.
  */
 public final class VolleyFx extends HatsuFx {

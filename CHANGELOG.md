@@ -22,12 +22,12 @@ habilidad nata, cuando el autor apruebe la primera bestia.
 
 - **Bomba Rosa**: un capullo que se clava, calla un instante y se abre en quince pétalos como casas antes de reventar.
 - **Lluvia de Estrellas**: una constelación en el cielo, y siete estrellas que caen de ella.
-- **Ciclotrón**: un disco de dieciséis dientes que abre una zanja, muerde, cruza a quien pilla y sigue.
+- **Ripper Cyclotron**: un disco de dieciséis dientes que abre una zanja, muerde, cruza a quien pilla y sigue.
 - **Doble Orbe**: uno en cada mano, que se buscan por el aire y revientan en cruz.
 - **Radiación de Aura**: un sol sobre tu cabeza, que se te cae encima y lo llena todo.
 - **Absorción de Nen**: cinco garfios y un cable por el que le arrancas el aura.
-- **Bola de Nen**, **Ráfaga de Nen**, **Lanza de Sangre**, **Campo de Llamas** y **Galería del Diablo**: con peso, cada bala por su lado, bebiendo por un hilo, ardiendo cinco segundos y devolviendo lo que le tiran.
-- **Puño a distancia**, **Onda de Nen** y **Nen Médico**, los más sencillos.
+- **Bola de Nen**, **Volea de Nen**, **Lanza de Sangre**, **Campo de Llamas** y **Galería del Diablo**: con peso, cada bala por su lado, bebiendo por un hilo, ardiendo cinco segundos y devolviendo lo que le tiran.
+- **Puño de Nen a distancia**, **Onda de Nen** y **Nen Médico**, los más sencillos.
 - No cambian el daño, las recargas, los costes ni a quién dan. El suelo se abre un poco después del golpe, cuando revienta lo que se ve: un tercio de segundo en la Bomba Rosa, que es la que más tarda.
 - Con `visuals_3d` apagado se ven como antes.
 
