@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Recién hecho** | [Los catorce Hatsus del tercer lote](blockbench/RECETA-HATSUS.md), lo que se lanza (#LOTE3, en borrador). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Recién hecho** | [Los catorce Hatsus del tercer lote](blockbench/RECETA-HATSUS.md), lo que se lanza (#339, en borrador). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
 | **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **el aspecto de los Hatsus por lotes** (toca el 4: el cuerpo, el hielo y el rayo), y después las otras bestias. En el resto del mod, [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
 | **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289, T300–T303 y T311–T347 · **ver las fotos del lote 3 y decir si entra** (#LOTE3) |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289, T300–T303 y T311–T347 · **ver las fotos del lote 3 y decir si entra** (#339) |
 
 ## Cómo se lee
 
@@ -496,7 +496,7 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | HV0 | Receta, ocho plantillas, piezas comunes, scripts y los 68 ordenados por parecido | 🔀 #335 |
 | HV1 | Lote 1: las tres del Jajanken y sus vecinas, cadenas, chicle, rayo y dragón (11) | 🔀 Aprobado por el autor y en `main`: la Roca en #335 y las otras diez en #336 |
 | HV2 | Lote 2: lo que se conjura (11) | 🔀 Aprobado por el autor y en `main` (#338) |
-| HV3 | Lote 3: lo que se lanza (14) | 🔀 #LOTE3, en borrador. En el juego; falta el visto bueno del autor para juntarlo |
+| HV3 | Lote 3: lo que se lanza (14) | 🔀 #339, en borrador. En el juego; falta el visto bueno del autor para juntarlo |
 | HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | ⬜ |
 | HV5 | Lote 5: agujas, hilos y lo que engaña (15) | ⬜ |
 | HV6 | Lote 6: los seis de nacimiento | ⬜ |
@@ -858,15 +858,15 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T336 | Doctor Blythe y Terpsichora | #338 | 🔀 | Son enormes: ¿caben bajo techo, o molestan? Terpsichora, corriendo los doce segundos |
 | T337 | Deme-chan, el Escudo y la Cárcel | #338 | 🔀 | Mantenerlos con y sin nadie delante. La Cárcel, con quien se teletransporta |
 | T338 | Los once por tus ojos, y lo que suenan | #338 | 🔀 | **¿Alguno tapa la mira?** ¿Alguno cansa al repetirlo? |
-| T339 | Lo que vuela | #LOTE3 | 🔀 | **Lo más importante.** Bola, Lanza, Puño, Ciclotrón, Volea y Doble Orbe, contra alguien que se mueve. ¿Da donde se ve que da? |
-| T340 | El Ciclotrón y el Puño, con varios en fila | #LOTE3 | 🔀 | ¿Se ve que cruza a cada uno? ¿Y contra una pared? |
-| T341 | La Bomba Rosa | #LOTE3 | 🔀 | El suelo se abre un tercio de segundo después de dar. ¿Se nota bien, o llega tarde? ¿Tapa demasiado estando cerca? |
-| T342 | La Lluvia de Estrellas | #LOTE3 | 🔀 | En una cueva o bajo techo: ¿dónde sale la figura? |
-| T343 | La Radiación de Aura y el Campo de Llamas | #LOTE3 | 🔀 | Estando dentro: ¿se ve algo? ¿Va bien el juego? |
-| T344 | La Onda, la Absorción y el Nen Médico | #LOTE3 | 🔀 | Mantenerlos con y sin nadie delante, y curándote a ti |
-| T345 | La Galería del Diablo | #LOTE3 | 🔀 | Que te disparen. ¿Se entiende que lo ha parado la carta? |
-| T346 | Los catorce por tus ojos, y lo que suenan | #LOTE3 | 🔀 | **¿Alguno tapa la mira?** ¿Alguno cansa al repetirlo? |
-| T347 | Lanzados por otra persona | #LOTE3 | 🔀 | ¿Se ven ir por el mismo sitio que los ve quien los lanza? |
+| T339 | Lo que vuela | #339 | 🔀 | **Lo más importante.** Bola, Lanza, Puño, Ciclotrón, Volea y Doble Orbe, contra alguien que se mueve. ¿Da donde se ve que da? |
+| T340 | El Ciclotrón y el Puño, con varios en fila | #339 | 🔀 | ¿Se ve que cruza a cada uno? ¿Y contra una pared? |
+| T341 | La Bomba Rosa | #339 | 🔀 | El suelo se abre un tercio de segundo después de dar. ¿Se nota bien, o llega tarde? ¿Tapa demasiado estando cerca? |
+| T342 | La Lluvia de Estrellas | #339 | 🔀 | En una cueva o bajo techo: ¿dónde sale la figura? |
+| T343 | La Radiación de Aura y el Campo de Llamas | #339 | 🔀 | Estando dentro: ¿se ve algo? ¿Va bien el juego? |
+| T344 | La Onda, la Absorción y el Nen Médico | #339 | 🔀 | Mantenerlos con y sin nadie delante, y curándote a ti |
+| T345 | La Galería del Diablo | #339 | 🔀 | Que te disparen. ¿Se entiende que lo ha parado la carta? |
+| T346 | Los catorce por tus ojos, y lo que suenan | #339 | 🔀 | **¿Alguno tapa la mira?** ¿Alguno cansa al repetirlo? |
+| T347 | Lanzados por otra persona | #339 | 🔀 | ¿Se ven ir por el mismo sitio que los ve quien los lanza? |
 
 ---
 
@@ -874,7 +874,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
 
-### 2026-12-31 — El lote 3, en el juego (#LOTE3)
+### 2026-12-31 — El lote 3, en el juego (#339)
 
 - **Pedido por el autor:** le gustan los catorce, juntar el lote 2 (#338) y seguir.
 - **Hecho:** los catorce avisan desde el servidor y se dibujan en el juego, con sus nueve modelos, sus sonidos y sus fotos en la CI, en un trabajo nuevo (`lanzados`).
