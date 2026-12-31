@@ -5186,7 +5186,7 @@
   "bounty.myhunterxh.camp.aura": "§7El aura que queda en las cenizas es §f%s§7.",
   "bounty.myhunterxh.suspect": "Junto al fuego",
   "bounty.myhunterxh.sees": "§7Lo que ves: %s, %s en la mano, y el aura… §f%s§7.",
-  "bounty.myhunterxh.wants": "§8Buscas: %s, %s, aura %s.",
+  "bounty.myhunterxh.wants": "§6Buscas: %s, %s, aura %s.",
   "bounty.myhunterxh.accuse": "Eres tú",
   "bounty.myhunterxh.accuse.what": "Si aciertas, le pillas por sorpresa. Si no, se te escapa entre el humo.",
   "bounty.myhunterxh.accuse.warned": "Le han avisado: aunque aciertes, te estará esperando.",

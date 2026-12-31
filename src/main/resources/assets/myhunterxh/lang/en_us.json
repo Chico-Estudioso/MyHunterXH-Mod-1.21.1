@@ -5186,7 +5186,7 @@
   "bounty.myhunterxh.camp.aura": "§7The aura left in the ashes is §f%s§7.",
   "bounty.myhunterxh.suspect": "By the fire",
   "bounty.myhunterxh.sees": "§7What you see: %s, %s in hand, and the aura… §f%s§7.",
-  "bounty.myhunterxh.wants": "§8You're after: %s, %s, aura %s.",
+  "bounty.myhunterxh.wants": "§6You're after: %s, %s, aura %s.",
   "bounty.myhunterxh.accuse": "It's you",
   "bounty.myhunterxh.accuse.what": "If you're right, you catch them off guard. If not, they slip away in the smoke.",
   "bounty.myhunterxh.accuse.warned": "They've been warned: even if you're right, they'll be ready.",
