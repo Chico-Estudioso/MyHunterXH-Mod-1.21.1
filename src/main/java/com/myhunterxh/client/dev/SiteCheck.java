@@ -78,7 +78,7 @@ final class SiteCheck {
     static {
         TOWN.put("", new Vec3[] {new Vec3(-70, 112, -128), new Vec3(0, 35, 0)});
         TOWN.put("-valle", new Vec3[] {new Vec3(30, 55, 40), new Vec3(-4, 4, -4)});
-        TOWN.put("-plaza", new Vec3[] {new Vec3(-14, 6, 34), new Vec3(1, 9, 14)});
+        TOWN.put("-plaza", new Vec3[] {new Vec3(11.5, 8, 31.5), new Vec3(-3, 6, 14)});
         TOWN.put("-prensa", new Vec3[] {new Vec3(-6, 6, 8), new Vec3(0.5, 4, -2)});
     }
 
