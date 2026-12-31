@@ -126,6 +126,27 @@
       { "id": "rush", "texto": "rush: muerden de dos en dos", "giro": 40, "picado": 10, "alto": 3.8 }
     ]
   },
+  "kraken": {
+    "titulo": "Kraken, la bestia suelta", "color": "8A4FE0", "centro": [0, 18, 0], "alto": 4, "jugador": [-34, -20],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: cuenta con las dos manos lo que tiene, mira de reojo y un brazo tantea el suelo", "giro": 35, "alto": 4.2, "centro": [0, 17, 0] },
+      { "id": "walk", "texto": "walk: los seis de abajo pisan por turnos", "giro": 60, "picado": 16, "alto": 4.4, "centro": [0, 16, 0] },
+      { "id": "run", "texto": "run: tres y tres, con la punta echada hacia atrás", "giro": 70, "picado": 14, "alto": 4.6, "centro": [0, 15, 0] },
+      { "id": "attack", "texto": "attack: abre las dos manos (aviso), agarra, aprieta y tira hacia el pico", "tiempos": [0, 0.16, 0.3, 0.38, 0.42, 0.52, 0.7, 0.86], "giro": 50, "centro": [0, 16, -10], "alto": 4.8 },
+      { "id": "cast", "texto": "cast: se hincha y se tapa los ojos (aviso); se vacía de golpe por el sifón", "tiempos": [0, 0.2, 0.44, 0.56, 0.62, 0.72, 0.96, 1.2], "giro": 40, "centro": [0, 18, 0], "alto": 4.6 },
+      { "id": "rush", "texto": "rush: un brazo cada 0,15 s, y al final los ocho", "tiempos": [0, 0.06, 0.21, 0.36, 0.51, 0.66, 1.32, 1.43], "giro": 50, "centro": [0, 26, -4], "alto": 6.6 },
+      { "id": "fuse", "texto": "fuse: se aplasta contra el suelo, salta y te cae encima abierto como un paraguas", "tiempos": [0, 0.2, 0.36, 0.5, 0.64, 0.8, 0.92, 0.98], "giro": 60, "centro": [0, 26, -16], "alto": 7 }
+    ]
+  },
+  "kraken_fusion": {
+    "titulo": "Kraken, fundido contigo", "color": "8A4FE0", "centro": [0, 19, 2], "alto": 3.8,
+    "animaciones": [
+      { "id": "fuse", "texto": "fuse, el segundo 1 en adelante: te ata, aprieta dos veces y se abre todo a la vez", "tiempos": [0.88, 1.04, 1.16, 1.26, 1.48, 1.56, 1.7, 2.0], "giro": 30, "picado": 10, "alto": 4.4 },
+      { "id": "idle", "texto": "idle: se mira una mano y cuenta; el faldón no se está quieto", "giro": 30, "picado": 12, "alto": 4 },
+      { "id": "air", "texto": "air: el faldón se abre como un paracaídas", "giro": 150, "picado": 14, "alto": 4.6 },
+      { "id": "rush", "texto": "rush: un manotazo con cada una", "giro": 40, "picado": 10, "alto": 4.2 }
+    ]
+  },
   "cuadrupedo_alas": {
     "titulo": "Plantilla: cuatro patas con alas", "centro": [-4, 23, 0], "alto": 4.0, "jugador": [-32, -6],
     "animaciones": [{ "id": "idle", "texto": "idle", "giro": 35 }, { "id": "walk", "texto": "walk" }, { "id": "run", "texto": "run" }, { "id": "attack", "texto": "attack", "tiempos": [0, 0.1, 0.22, 0.33, 0.39, 0.42, 0.56, 0.8], "centro": [0, 26, -4] },

@@ -236,6 +236,23 @@ Hay que colocarse a mano, o añadirlas a `beast(…)` en `client/dev/ClientCheck
 | Cambiar de dimensión y morir, fundido | Con el comando y un portal | Las piezas siguen ahí al llegar y no se quedan puestas al morir | ⬜ |
 | No patina | Mirar al Pegaso seguir a alguien andando y corriendo | Las pezuñas no resbalan en el suelo | ⬜ |
 
+## Kraken
+
+Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-kraken.png) y [fundido](img/modelo-kraken-fusion.png). Trabajo **`cliente (bestias)`**.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `bestia-kraken-aparece`, `-se-abre`, `-quieta` | Se le ven los ojos y la cabeza en punta entera. Los seis brazos de abajo tocan el suelo | ⬜ |
+| `bestia-kraken-corre` | Tres brazos pisan mientras los otros tres pasan, y las dos manos van por delante | ⬜ |
+| `bestia-kraken-ataca-1` a `-8` | Abre las dos manos **antes** de que el enemigo se ponga rojo, y las cierra sobre él | ⬜ |
+| `bestia-kraken-fundirse-…` (seis) | Salta, te cae encima abierto, te ata y se abre todo a la vez | ⬜ |
+| `bestia-kraken-delante`, `-detras` | Se te ve la cara bajo la capucha. El faldón cuelga por los lados y por detrás, no por delante | ⬜ |
+| `bestia-kraken-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan la capucha, el pecho ni los brazos | ⬜ |
+| `bestia-kraken-aire-1`, `-aire-2` | El faldón se abre como un paracaídas | ⬜ |
+| `bestia-kraken-rafaga-…` (seis), `-vuelve` | Se ve la estrella de brazos con el pico en medio, y al acabar no queda ninguna bestia suelta | ⬜ |
+| `bestia-kraken-manos`, `-manos-golpe-1`, `-golpe-2` | Las vueltas del brazo y la punta que cuelga, desde tus ojos, no tapan la mira | ⬜ |
+| `bestia-kraken-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | ⬜ |
+
 ## Hidra
 
 Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelta](img/modelo-hidra.png) y [fundida](img/modelo-hidra-fusion.png). Trabajo **`cliente (bestias)`**.

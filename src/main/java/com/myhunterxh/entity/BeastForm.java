@@ -20,7 +20,8 @@ public record BeastForm(double walk, double run) {
             Pair.DRAGON, new BeastForm(0.0468, 0.265), // pesado: va más despacio que las demás
             Pair.CERBERO, new BeastForm(0.0651, 0.396), // y este, el que más corre
             Pair.KUKULKAN, new BeastForm(0.067, 0.33), // no pisa: es lo que avanza la ola por su cuerpo
-            Pair.HIDRA, new BeastForm(0.0444, 0.244)); // la más lenta: patas cortas
+            Pair.HIDRA, new BeastForm(0.0444, 0.244), // la más lenta: patas cortas
+            Pair.KRAKEN, new BeastForm(0.0504, 0.2486)); // seis brazos: al paso, por turnos; corriendo, de tres en tres
 
     /** La de esa pareja, o null si todavía no tiene modelo. */
     @Nullable

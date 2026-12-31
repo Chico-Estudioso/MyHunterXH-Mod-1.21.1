@@ -61,4 +61,4 @@ const flow = (list, sign, rest, length, at, { turns = 1, base = () => [0, 0, 0],
 // De unos rumbos a otros: k = 0, los primeros; 1, los segundos.
 const mix = (a, b, k) => a.map((v, i) => v.map((x, j) => x + ((b[i][j] || 0) - x) * k));
 
-module.exports = { build, poses, flow, mix, names, angles };
+module.exports = { build, poses, flow, mix, names, angles, matrix, under, euler };

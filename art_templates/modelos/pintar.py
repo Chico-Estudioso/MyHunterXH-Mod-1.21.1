@@ -216,6 +216,19 @@ def tone(cube, face, p, s, t):
         cx, cy = int(p[0] + p[2]) // 3, int(p[1]) // 3
         if noise(name, "burbuja", face, cx, cy) > 0.86 and int((p[0] + p[2]) * SCALE) % 6 in (2, 3) and int(p[1] * SCALE) % 6 in (2, 3):
             v += 0.16
+    elif mat == "slick":  # piel de pulpo: lisa y mojada, con manchas redondas que se juntan arriba y alguna verruga clara
+        cell, _, gap = facets(cube, flat(p, face), opt.get("spot", 2.6))
+        up = p[1] / h if axis != 1 else (1.0 if face == "up" else 0.0)
+        blot = noise(name, "mancha", *cell) < 0.20 + 0.40 * up
+        v = 0.66 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 - 0.10 * (up - 0.5) - (0.13 if blot and gap > 0.45 else 0.0) + (0.17 if n > 0.965 else 0.0)
+        if min(size) > 2 and axis != 1 and p[1] > h - 0.5:
+            v += 0.12
+    elif mat == "sucker":  # la cara de dentro de un brazo: clara, con ventosas en fila
+        side, along = (p[0], p[2]) if axis == 1 else (p[2] if axis == 0 else p[0], p[1])
+        wide = {0: d, 1: w, 2: w}[axis]
+        rows = max(1, int(wide / 1.5))
+        r = math.hypot((side - (wide - rows * 1.5) / 2) % 1.5 - 0.75, along % 1.5 - 0.75)
+        v = 0.80 + opt.get("shade", 0.0) + LIGHT[face] * 0.3 + (-0.42 if r < 0.3 else 0.14 if r < 0.6 else -0.10)
     elif mat == "scale":  # escamas: filas que se pisan, cada una con su canto claro y su sombra; por debajo, más oscuras
         long, side = p[2] if axis != 2 else p[1], p[1] if axis == 0 else p[0]
         long, side = long / opt.get("big", 1), side / opt.get("big", 1)  # big: escamas más grandes, para bichos grandes

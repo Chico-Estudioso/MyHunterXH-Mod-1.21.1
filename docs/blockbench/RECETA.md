@@ -47,6 +47,7 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `cuatro_patas.js` | Cómo se mueve: `walk`, `run`, `idle` y los golpes. Se le pasa solo lo que cambia |
 | `tramos.js` y `por_tramos.js` | Una fila de huesos que se dobla, la ola que la recorre, el latigazo, y sus siete animaciones |
 | `alas.js` y `alas_membrana.js` | El ala derecha, de plumas o de piel. Los huesos se llaman igual, así que se mueven igual y se abren con el mismo `fan` |
+| `tentaculos.js` | Brazos en corro que cuelgan de un cuerpo. Se dice dónde apoya cada uno y salen los giros, así que no patinan (`planted`), o se les da la forma a mano (`fixed`) |
 | `humano.js` | El cuerpo de persona. Las animaciones las lee de `nen_npc.animation.json`: si allí se cambia una, aquí también |
 
 **Se reutilizan el esqueleto y la base del movimiento. Nunca la silueta ni el golpe.** El Pegaso sale de `cuatro_patas.js` sin cambiarle nada: si se toca ese archivo, su `.json` tiene que
@@ -148,6 +149,8 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 | Las alas, al cerrarse delante, eran un tablón visto de canto | Giraban tumbadas | Primero se cuelga la piel (giro en x) y luego se lleva el ala delante (y). La muñeca y la mano se cierran en z |
 | El cuello llega y la cabeza se queda mirando al suelo | En un mordisco, cada junta iba más tarde que la anterior | En el golpe, todas a la vez; el retraso, solo en lo lento |
 | Lo que brilla no se nota | Rodeado de piezas igual de claras | Oscurecer lo de alrededor |
+| Un brazo que pisa se hunde al moverse deprisa el cuerpo | Entre un fotograma y otro el cuerpo ya se ha ido | 28 fotogramas por animación en `stand`, y el pie a 2,1 px del suelo |
+| Un pulpo que parecía una mantis | Cabeza estrecha, brazos rectos y ojos tapados | Cabeza ancha, brazos con curva de lado y los ojos en dos bultos que sobresalen |
 | Varios cuellos se leen como un bulto | Están a la misma altura y del mismo gris que el cuerpo | Cada uno con su altura y su lado, cuerpo oscuro y cabezas claras. Mirar la silueta en negro |
 | La cola se clava en el suelo al levantarse de manos | Sus giros se sumaban a los del cuerpo | Con `serpiente.js` también en la cola: se cuenta desde el suelo |
 | Al cambiar de paso, un salto | GeckoLib multiplica la velocidad por todo el tiempo que lleva | `PacedController` |
@@ -165,6 +168,6 @@ En este orden, por parecido. La frase es el punto de partida, no algo cerrado.
 | ✔ | Cerbero | `cuatro_patas.js` | Tres cabezas a distinta altura, hombros anchos | Cada cabeza va a lo suyo. Muerden una detrás de otra |
 | ✔ | Kukulkán | `serpiente.js` | Larguísima, con corona de plumas | Una ola que no para. Se enrosca y sale recta |
 | ✔ | Hidra | `serpiente.js` sobre `cuatro_patas.js` | Un abanico de cuellos | Cuellos a destiempo; si uno pega, otro vigila |
-| 6 | Kraken | `serpiente.js`, tentáculos en corro | Cabeza en punta y brazos por todas partes | Los brazos tantean; agarra y aplasta |
+| ✔ | Kraken | `tentaculos.js` sobre `serpiente.js` | Cabeza en punta y brazos por todas partes | Los brazos tantean; agarra y aplasta |
 | 7 | Fénix | Alas y cola, sin patas de delante | Cola de cintas más larga que el cuerpo | Flota. Se deja caer y vuelve a subir |
 | 8 | Bloop | Cuerpo propio | Una boca que ocupa medio cuerpo | Lento, hasta que abre la boca |
