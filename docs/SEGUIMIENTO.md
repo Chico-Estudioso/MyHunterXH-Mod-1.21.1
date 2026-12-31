@@ -11,7 +11,7 @@
 | **Recién hecho** | [Los once Hatsus del cuarto lote](blockbench/RECETA-HATSUS.md), el cuerpo, el hielo y el rayo (#340, en borrador). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
 | **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **el aspecto de los Hatsus por lotes** (toca el 5: agujas, hilos y lo que engaña), y después las otras bestias. En el resto del mod, [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
 | **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289, T300–T303 y T311–T356 · **decir si entra el lote 4** (#340) |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289, T300–T303 y T311–T356 · **decir si entra el lote 4** (#340) **y si gusta el lote 5** |
 
 ## Cómo se lee
 
@@ -498,7 +498,7 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | HV2 | Lote 2: lo que se conjura (11) | 🔀 Aprobado por el autor y en `main` (#338) |
 | HV3 | Lote 3: lo que se lanza (14) | 🔀 Aprobado por el autor y en `main` (#339) |
 | HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | 🔀 #340, en borrador. En el juego; falta el visto bueno del autor para juntarlo |
-| HV5 | Lote 5: agujas, hilos y lo que engaña (15) | ⬜ |
+| HV5 | Lote 5: agujas, hilos y lo que engaña (15) | 🔨 Dibujado fuera del juego, en `claude/blockbench-hatsus-lote5`. Falta el visto bueno del autor para meterlo |
 | HV6 | Lote 6: los seis de nacimiento | ⬜ |
 
 
@@ -882,6 +882,15 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — El lote 5, dibujado
+
+- **Hecho:** los quince, dibujados fuera del juego, con once modelos nuevos (todavía sin guardar desde Blockbench). Enseñados al autor en tres láminas y tres vídeos. **No están en el juego.**
+- **Con la regla del rango:** los de Maestro son los más grandes: dos manos que bajan del cielo (Titiritero), un sol de oro a la espalda de la víctima (Midas), un libro más alto que quien lo abre (Copia de Nen) y un ojo en el cielo (Lectura de Aura).
+- **Manda lo que hace, no el identificador:** `nen_insight` es la Mano de Midas y el oro cubre a la víctima; `nen_vision`, Percepción de Minerales, y la mirada barre el suelo; `nen_whisper`, Onda de Vacío, un puño que se para y el aire que sigue.
+- **Piezas nuevas para todos:** la espiral, el charco, el marco y el hilo, que se afina cerca de tus ojos para no taparte.
+- **Comprobado:** los cuarenta y siete de antes se dibujan igual que antes.
+- **Pendiente:** el visto bueno del autor; guardar los modelos desde Blockbench; los avisos desde el servidor; dibujar en el juego el objeto copiado y el bloque copiado, que hoy solo sabe hacerlo el ensayo; y las fotos de la CI.
 
 ### 2026-12-31 — El lote 4, en el juego (#340)
 
