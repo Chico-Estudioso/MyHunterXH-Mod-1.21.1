@@ -218,12 +218,19 @@ def tone(cube, face, p, s, t):
             v += 0.16
     elif mat == "scale":  # escamas: filas que se pisan, cada una con su canto claro y su sombra; por debajo, más oscuras
         long, side = p[2] if axis != 2 else p[1], p[1] if axis == 0 else p[0]
+        long, side = long / opt.get("big", 1), side / opt.get("big", 1)  # big: escamas más grandes, para bichos grandes
         row = int(long / 2)
         u, down = (side + row % 2) % 2 - 1, long % 2
         v = 0.60 + opt.get("shade", 0.0) + LIGHT[face] * 1.3 + 0.10 * (noise(name, row, int((side + row % 2) / 2)) - 0.5)
         v += 0.10 if down < 0.5 and abs(u) < 0.75 else -0.13 if down > 1.5 and abs(u) > 0.25 else 0.0
         if axis == 0:
             v += 0.10 * (p[1] / h - 0.5)
+    elif mat == "skin":  # piel de ala: apagada, con venas que salen del hueso y se abren, y el borde de atrás más claro
+        along, side = p[2] / d, p[0]
+        vein = abs((side + 1.1 * math.sin(p[2] * 0.35 + noise(name) * 6) - p[2] * 0.16) % 3.2 - 1.6)
+        v = 0.50 + opt.get("shade", 0.0) + LIGHT[face] * 0.5 + 0.12 * along + (0.13 if vein < 0.32 else 0.0) - (0.14 * (1 - along / 0.18) if along < 0.18 else 0.0)
+        if d - p[2] < 0.5:
+            v += 0.12
     elif mat == "iron":  # hierro conjurado: claro por arriba, oscuro por debajo y con un reflejo corto
         up = p[1] / h if axis != 1 else (1.0 if face == "up" else 0.0)
         long = max(range(3), key=lambda k: size[k])

@@ -142,10 +142,10 @@ Rama `claude/blockbench-hatsus-lote6`. Cómo tienen que verse: [la lámina del l
 
 | Foto | Está bien si… | |
 |---|---|---|
-| `hatsu-rayo-vital-*` | El rayo sale del corazón y se para en el otro. De `-corazon` a `-blanco`, cada vez más ancho y más blanco. En `-ojos-blanco`, **nada gris delante de la cara**: salía, y se ha arreglado | 🔁 |
+| `hatsu-rayo-vital-*` | El rayo sale del corazón y se para en el otro. De `-corazon` a `-blanco`, cada vez más ancho y más blanco. En `-ojos-blanco`, **nada gris delante de la cara**: salía, y se ha arreglado | 👁️ |
 | `hatsu-control-sangre-*` | La sangre sale de los tres heridos. En `-barrena` va por el aire y en `-florece` ya ha dado | 👁️ |
 | `hatsu-control-sangre-latigo-*` | Agachado: un látigo que barre, no una barrena | 👁️ |
-| `hatsu-brazo-cable-*` | La mano agarra al otro y **vuelve con él**, no antes ni después. Sin dos brazos a la vez. La mano volvía antes, y se ha arreglado | 🔁 |
+| `hatsu-brazo-cable-*` | La mano agarra al otro y **vuelve con él**, no antes ni después. Sin dos brazos a la vez. La mano volvía antes, y se ha arreglado | 👁️ |
 | `hatsu-marea-*` | La ola nace a sus pies y pasa por los tres | 👁️ |
 | `hatsu-aullido-*` | El lobo, sentado detrás, no encima. Quien aúlla echa la cabeza atrás. Un corro de lobos por cada uno | 👁️ |
 | `hatsu-mollogones-*` | Salen de la espalda. En `-se-estira` y `-muerde`, el brazo llega hasta el otro. **No hay ocho brazos**: los de antes no se ven | 👁️ |
@@ -235,6 +235,23 @@ Hay que colocarse a mano, o añadirlas a `beast(…)` en `client/dev/ClientCheck
 | Dos personas | Trabajo `red`, o dos clientes. Uno se funde, hace la ráfaga y se separa; el otro mira. Después, el segundo sale, vuelve a entrar y mira otra vez | El segundo ve las piezas, la bestia y la separación, y al volver a entrar las sigue viendo | ⬜ |
 | Cambiar de dimensión y morir, fundido | Con el comando y un portal | Las piezas siguen ahí al llegar y no se quedan puestas al morir | ⬜ |
 | No patina | Mirar al Pegaso seguir a alguien andando y corriendo | Las pezuñas no resbalan en el suelo | ⬜ |
+
+## Dragón
+
+Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-dragon.png) y [fundido](img/modelo-dragon-fusion.png). Trabajo **`cliente (bestias)`**.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `bestia-dragon-aparece`, `-se-abre`, `-quieta` | Se hincha con el cuello en alto y lo suelta. Después, las cuatro patas pisan, la cola no toca el suelo y las alas caen como un manto | ⬜ |
+| `bestia-dragon-corre` | El cuello por delante y la cola tendida detrás | ⬜ |
+| `bestia-dragon-ataca-1` a `-8` | Recoge el cuello **antes** de que el enemigo se ponga rojo, y las patas no se mueven del sitio | ⬜ |
+| `bestia-dragon-fundirse-…` (seis) | Se alza detrás de ti, te cierra las alas alrededor y las abres de golpe | ⬜ |
+| `bestia-dragon-delante`, `-detras` | Se te ve la cara entre las mandíbulas. El horno brilla entre las placas del pecho | ⬜ |
+| `bestia-dragon-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, el pecho ni las zarpas | ⬜ |
+| `bestia-dragon-aire-1`, `-aire-2` | Las alas se abren y baten | ⬜ |
+| `bestia-dragon-rafaga-…` (seis), `-vuelve` | Muerde a un lado y a otro por delante, y al acabar no queda ninguna bestia suelta | ⬜ |
+| `bestia-dragon-manos`, `-manos-golpe-1`, `-golpe-2` | Las dos zarpas, desde tus ojos, no tapan la mira | ⬜ |
+| `bestia-dragon-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | ⬜ |
 
 ## Grifo
 

@@ -42,6 +42,27 @@
       { "id": "rush", "texto": "rush: alas en alto mientras el Grifo araña por delante", "giro": 30, "picado": 10 }
     ]
   },
+  "dragon": {
+    "titulo": "Dragón, la bestia suelta", "color": "E0402A", "centro": [0, 27, 10], "alto": 5.8, "jugador": [-32, -34],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: respira hondo y pasea la cabeza, despacio", "giro": 35, "alto": 5 },
+      { "id": "walk", "texto": "walk: pesado, sin prisa", "alto": 5.4 },
+      { "id": "run", "texto": "run: el cuello por delante, como un ariete", "alto": 6 },
+      { "id": "attack", "texto": "attack: recoge el cuello como una cobra (aviso), lo suelta entero, muerde y sacude", "tiempos": [0, 0.16, 0.32, 0.38, 0.42, 0.52, 0.64, 0.82], "centro": [0, 24, -4], "alto": 5.4 },
+      { "id": "cast", "texto": "cast: se hincha con el cuello en alto (aviso) y lo suelta todo por la boca", "tiempos": [0, 0.2, 0.4, 0.54, 0.6, 0.66, 0.9, 1.2], "giro": 50, "centro": [0, 28, -4], "alto": 6 },
+      { "id": "rush", "texto": "rush: un mordisco cada 0,15 s, a un lado y a otro; al final da la vuelta entera y cierra con la cola", "tiempos": [0, 0.06, 0.15, 0.21, 0.36, 1.28, 1.36, 1.44], "giro": 65, "centro": [0, 34, 0], "alto": 8 },
+      { "id": "fuse", "texto": "fuse: se alza detrás de ti, abre las alas y las cierra a tu alrededor", "tiempos": [0, 0.12, 0.28, 0.46, 0.58, 0.72, 0.86, 0.95], "giro": 50, "centro": [0, 34, -8], "alto": 7 }
+    ]
+  },
+  "dragon_fusion": {
+    "titulo": "Dragón, fundido contigo", "color": "E0402A", "centro": [0, 21, 2], "alto": 3.6,
+    "animaciones": [
+      { "id": "fuse", "texto": "fuse, el segundo 1 en adelante: dentro de sus alas brotan las piezas, prende el horno y las abres de golpe", "tiempos": [0.9, 1.05, 1.16, 1.28, 1.38, 1.46, 1.68, 2.0], "giro": 25, "picado": 10, "alto": 4.4 },
+      { "id": "idle", "texto": "idle", "giro": 150, "picado": 12 },
+      { "id": "air", "texto": "air: en el aire", "giro": 150, "picado": 14, "alto": 4.4 },
+      { "id": "rush", "texto": "rush: alas abiertas y el horno a la vista mientras el Dragón muerde por delante", "giro": 30, "picado": 10, "alto": 4.4 }
+    ]
+  },
   "cuadrupedo_alas": {
     "titulo": "Plantilla: cuatro patas con alas", "centro": [-4, 23, 0], "alto": 4.0, "jugador": [-32, -6],
     "animaciones": [{ "id": "idle", "texto": "idle", "giro": 35 }, { "id": "walk", "texto": "walk" }, { "id": "run", "texto": "run" }, { "id": "attack", "texto": "attack", "tiempos": [0, 0.1, 0.22, 0.33, 0.39, 0.42, 0.56, 0.8], "centro": [0, 26, -4] },

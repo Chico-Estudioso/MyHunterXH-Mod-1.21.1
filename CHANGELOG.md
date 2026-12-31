@@ -20,8 +20,10 @@ habilidad nata, cuando el autor apruebe la primera bestia.
 
 - **El Grifo** ya tiene cuerpo: pico, pechera de plumas, garras delante, zarpas detrás y cola de león. Mira a golpes, salta, agarra y tapa con las alas.
 - Al fundirse contigo te cae encima, te clava de rodillas y te levantas con yelmo, gorguera, garras y cola.
-- No cambian el daño, las recargas ni a quién da. Con `visuals_3d` apagado se ve como antes.
-- Todavía no se elige al renacer: se prueba con `/hxh fusion grifo 100` y la J.
+- **El Dragón** ya tiene cuerpo: alas de membrana, cuernos hacia atrás, cuello en S, un horno en el pecho y una cola larga que acaba en maza. Es pesado: no salta. Recoge el cuello como una cobra y muerde.
+- Al fundirse contigo se alza detrás de ti y te cierra las alas alrededor. Las abres de golpe, con yelmo de cuernos, el horno en el pecho, alas de manto y dos zarpas enormes.
+- No cambian el daño, las recargas ni a quién dan. Con `visuals_3d` apagado se ven como antes.
+- Todavía no se eligen al renacer: se prueban con `/hxh fusion grifo 100` o `/hxh fusion dragon 100`, y la J.
 
 ## [0.116.0] — 2026-12-31 — Lo que llevas en la sangre
 

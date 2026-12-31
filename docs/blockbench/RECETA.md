@@ -39,13 +39,14 @@ Un modelo nuevo se apunta en `tipos.json` (qué animaciones le tocan) y en `lami
 | `cuerpo_tramos` | Kukulkán, hidra, kraken | Cuello en S, cola que se arrastra, tentáculos y siete animaciones. Admite varios cuellos |
 | `humanoide` | Personajes y jefes | Los siete huesos de `nen_npc`, sus veintitrés animaciones y, además, `phase2` y `death` |
 
-El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de cuatro archivos que se usan también sueltos:
+El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos archivos, que se usan también sueltos:
 
 | Archivo | Qué hace |
 |---|---|
 | `cuerpo4.js` | Esqueleto de cuatro patas **por medidas**: alto de patas, largo, ancho, grueso, cuello, cabeza, cola y pies (casco, zarpa o garra) |
 | `cuatro_patas.js` | Cómo se mueve: `walk`, `run`, `idle` y los golpes. Se le pasa solo lo que cambia |
 | `tramos.js` y `por_tramos.js` | Una fila de huesos que se dobla, la ola que la recorre, el latigazo, y sus siete animaciones |
+| `alas.js` y `alas_membrana.js` | El ala derecha, de plumas o de piel. Los huesos se llaman igual, así que se mueven igual y se abren con el mismo `fan` |
 | `humano.js` | El cuerpo de persona. Las animaciones las lee de `nen_npc.animation.json`: si allí se cambia una, aquí también |
 
 **Se reutilizan el esqueleto y la base del movimiento. Nunca la silueta ni el golpe.** El Pegaso sale de `cuatro_patas.js` sin cambiarle nada: si se toca ese archivo, su `.json` tiene que
@@ -138,6 +139,10 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 | Las fotos desaparecían | Dentro de Blockbench, `rmSync` borra **más tarde** y se lleva las nuevas | Borrar archivo a archivo con `unlinkSync` |
 | Se exportaba otro modelo | Al cerrar una pestaña, Blockbench salta a otra | `Taller.open(id)` antes de nada |
 | Una pata se hunde justo al saltar | El cuerpo despega entre dos pasos del cálculo de las patas (van de 0,02 en 0,02 s) | Poner el despegue del cuerpo en un múltiplo de 0,02 |
+| Las uñas se clavan al levantar el pie | Son largas, y al inclinarse la zarpa la punta baja | `nail` en `cuatro_patas.js`: lo que sobresalen por delante del tobillo |
+| Las alas, al cerrarse delante, eran un tablón visto de canto | Giraban tumbadas | Primero se cuelga la piel (giro en x) y luego se lleva el ala delante (y). La muñeca y la mano se cierran en z |
+| El cuello llega y la cabeza se queda mirando al suelo | En un mordisco, cada junta iba más tarde que la anterior | En el golpe, todas a la vez; el retraso, solo en lo lento |
+| Lo que brilla no se nota | Rodeado de piezas igual de claras | Oscurecer lo de alrededor |
 | Al cambiar de paso, un salto | GeckoLib multiplica la velocidad por todo el tiempo que lleva | `PacedController` |
 | El juego se cerraba al dibujar la silueta del paso atrás | El dibujo de GeckoLib usa siempre su propio búfer | `defaultRender` con el que dan |
 | Fotos con el menú de pausa delante | La ventana perdió el foco | `pauseOnLostFocus = false`, y las fotos, en la nube |
@@ -149,7 +154,7 @@ En este orden, por parecido. La frase es el punto de partida, no algo cerrado.
 | | Bestia | Parte de | Lo que la distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
 | ✔ | Grifo | `cuadrupedo_alas` | Pico y pecho enormes, delante garras y detrás zarpas | Seco, como un ave: mira a golpes. Salta y agarra |
-| 2 | Dragón | `cuadrupedo_alas` | Alas de membrana, cuernos y cola larga con púas | Pesado y lento. Pega con el cuello y con la cola |
+| ✔ | Dragón | `cuatro_patas.js` y `alas_membrana.js` | Alas de membrana, cuernos y cola larga con púas | Pesado y lento. Las patas no se mueven del sitio: pega con el cuello y con la cola |
 | 3 | Cerbero | `cuadrupedo` | Tres cabezas a distinta altura, hombros anchos | Cada cabeza va a lo suyo. Muerden una detrás de otra |
 | 4 | Kukulkán | `cuerpo_tramos` | Larguísima, con corona de plumas | Una ola que no para. Se enrosca y sale recta |
 | 5 | Hidra | `cuerpo_tramos` sobre patas | Un abanico de cuellos | Cuellos a destiempo; si uno pega, otro vigila |
