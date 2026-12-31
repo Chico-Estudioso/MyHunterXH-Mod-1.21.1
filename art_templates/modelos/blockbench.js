@@ -170,6 +170,8 @@
         views.forEach(([turn, tilt], i) => T.shot(dir + 'vista_' + i + '.png', turn, tilt, c.centro, c.alto, 480, 440));
         if (!fused) T.undummy();
         if (c.suelo) T.floor(c.suelo);
+        const poses = c.posturas ? c.posturas.momentos : []; // momentos sueltos en grande, que lamina.py repite en silueta
+        poses.forEach(([name, t], i) => { T.pose(name, t); T.shot(dir + 'postura_' + i + '.png', c.posturas.giro || 0, 6, c.centro, c.alto, Math.floor(1920 / poses.length), 440); });
         for (const [k, a] of c.animaciones.entries()) {
             const length = Animation.all.find(x => x.name === a.id).length, n = 8, loop = Animation.all.find(x => x.name === a.id).loop === 'loop';
             const times = a.tiempos || Array.from({ length: n }, (_, i) => length * i / (loop ? n : n - 1));

@@ -328,18 +328,22 @@
     ]
   },
   "pilardeath": {
-    "titulo": "PilarDeath, guardado y a medias (falta retocar el modelo y el combate)", "propio": true, "centro": [0, 66, -4], "alto": 9.2, "alto_animacion": 10.4, "giro": 30, "jugador": [-46, -20],
+    "titulo": "PilarDeath, quien te hace renacer la segunda vez (sin enganchar: falta su combate)", "propio": true, "centro": [0, 68, -4], "alto": 9.4, "alto_animacion": 10.6, "giro": 20, "jugador": [-46, -34, 0.45], "vistas_texto": "Delante, lado, detrás y tres cuartos, junto a un jugador como se verá en el juego",
+    "posturas": { "texto": "Lo que pide, a mitad de cada gesto: Ten, Ren, Zetsu, Ken y Ryu", "giro": 12, "momentos": [["ask_ten", 1.2], ["ask_ren", 1.25], ["ask_zetsu", 1.2], ["ask_ken", 1.2], ["ask_ryu", 0.9]] },
     "animaciones": [
+      { "id": "sleep", "texto": "sleep: dormido. Es un pilar con unas vendas viejas; solo se mueven los cabos", "tiempos": [0, 0.57, 1.14, 1.71, 2.29, 2.86, 3.43, 4] },
+      { "id": "wake", "texto": "wake: la luz asoma por la raja, se abre, saca los brazos y se despega. Lo último, la cabeza", "tiempos": [0.3, 0.75, 1.1, 1.4, 1.65, 2.1, 2.4, 2.9] },
       { "id": "idle", "texto": "idle: se cose. Mete la aguja, tira hasta que el hilo se tensa y vuelve", "tiempos": [0, 0.55, 1, 1.65, 2.8, 3.35, 4.45, 5.2] },
-      { "id": "attack", "texto": "attack: se estira entera y clava las manos en el suelo (1,2 s)", "tiempos": [0, 0.35, 0.6, 0.92, 1.08, 1.2, 1.5, 2] },
-      { "id": "cast", "texto": "cast: se enrosca y se suelta en redondo (1,5 s): anillos y radios", "tiempos": [0, 0.4, 0.7, 1.05, 1.35, 1.5, 1.8, 2.3] },
-      { "id": "ask_ten", "texto": "ask_ten: muy derecha, las palmas hacia ti y la luz igual por todas partes", "tiempos": [0, 0.3, 0.65, 1.2, 1.8, 2.4, 2.7, 3], "giro": 20 },
-      { "id": "ask_ren", "texto": "ask_ren: se encoge y se abre de golpe; la luz se le sale", "tiempos": [0, 0.3, 0.45, 0.6, 1.2, 1.8, 2.4, 2.8], "giro": 20 },
-      { "id": "ask_zetsu", "texto": "ask_zetsu: se abraza, agacha la cabeza y se apaga entera", "tiempos": [0, 0.3, 0.5, 0.65, 1.4, 2.4, 2.7, 3], "giro": 20 },
-      { "id": "ask_ken", "texto": "ask_ken: los antebrazos delante, como un muro, y la luz en ellos", "tiempos": [0, 0.3, 0.5, 0.65, 1.4, 2.4, 2.7, 3], "giro": 20 },
-      { "id": "ask_ryu", "texto": "ask_ryu: la luz pasa de una mano a la otra", "tiempos": [0, 0.35, 0.65, 1.05, 1.2, 1.5, 1.95, 2.3], "giro": 30 },
-      { "id": "phase2", "texto": "phase2: se le saltan las costuras y se abre el pecho", "tiempos": [0, 0.4, 0.6, 0.75, 0.88, 1.35, 1.85, 2.4], "giro": 20 },
-      { "id": "death", "texto": "death: la última puntada, corta el hilo, cruza los brazos y vuelve a ser un pilar", "tiempos": [0, 0.5, 1.2, 1.45, 2, 2.6, 3.4, 4.4], "giro": 20 }
+      { "id": "attack", "texto": "attack: se estira entero y clava las manos en el suelo (1,2 s, tic 24)", "tiempos": [0, 0.35, 0.6, 0.92, 1.08, 1.2, 1.5, 2] },
+      { "id": "cast", "texto": "cast: se enrosca y se suelta en redondo (1,5 s, tic 30): anillos y radios", "tiempos": [0, 0.4, 0.7, 1.05, 1.35, 1.5, 1.8, 2.3] },
+      { "id": "ask_ten", "texto": "ask_ten: los brazos un poco abiertos, las palmas hacia ti y la luz igual por todas partes", "tiempos": [0, 0.3, 0.65, 1.2, 1.8, 2.4, 2.7, 3] },
+      { "id": "ask_ren", "texto": "ask_ren: se encoge y se abre de golpe hacia arriba; la luz se le sale en lenguas", "tiempos": [0, 0.3, 0.45, 0.65, 1.25, 1.85, 2.4, 2.8] },
+      { "id": "ask_zetsu", "texto": "ask_zetsu: se mete en el pilar y se cierra. Ni una luz", "tiempos": [0, 0.3, 0.5, 0.65, 1.4, 2.4, 2.7, 3] },
+      { "id": "ask_ken", "texto": "ask_ken: los codos abiertos y los antebrazos de pie, como otros dos pilares. La luz, solo en ellos", "tiempos": [0, 0.3, 0.5, 0.65, 1.4, 2.4, 2.7, 3] },
+      { "id": "ask_ryu", "texto": "ask_ryu: una mano arriba y la otra abajo; la luz pasa de una a otra", "tiempos": [0, 0.35, 0.65, 1.05, 1.2, 1.5, 1.95, 2.3] },
+      { "id": "phase2", "texto": "phase2: se le saltan las costuras y se abre el pecho", "tiempos": [0, 0.4, 0.6, 0.75, 0.88, 1.35, 1.85, 2.4] },
+      { "id": "stagger", "texto": "stagger: se le va la luz y se queda colgando de las vendas, con el pecho a la vista (tics 10 a 46)", "tiempos": [0, 0.14, 0.35, 0.55, 0.95, 1.6, 2.5, 2.9] },
+      { "id": "death", "texto": "death: la última puntada, corta el hilo, se recoge dentro y el pilar se cierra", "tiempos": [0, 0.5, 1.2, 1.45, 2.2, 2.8, 3.5, 4.4] }
     ]
   }
 }
