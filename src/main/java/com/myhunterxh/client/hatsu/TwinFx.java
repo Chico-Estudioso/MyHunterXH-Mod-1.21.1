@@ -17,6 +17,7 @@ public final class TwinFx extends HatsuFx {
     @Override public double ends(Cast c) { return GONE; }
     @Override public boolean busy(Cast c) { return c.t < HELD + 0.2; }
     @Override public double hands() { return HELD + 0.3; }
+    @Override public boolean keeps() { return true; }
     @Override public java.util.List<Cue> cues() { return CUES; }
     @Override public double shock(Cast c) { double u = c.t - HELD; return u < 0 ? 0 : 0.35 * Math.max(0, 1 - u / 0.25); }
 

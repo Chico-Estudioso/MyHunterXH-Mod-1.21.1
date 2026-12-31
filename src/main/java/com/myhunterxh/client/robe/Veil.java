@@ -67,7 +67,7 @@ public final class Veil {
 
         CastPoses.Frame f = CastPoses.frame(p, event.getPartialTick());
         if (f != null && f.bodyPose() != null || FusedLooks.usesFists(p)) { // la energía va en las manos: lo que llevara no se ve mientras tanto
-            SLOTS.add(EquipmentSlot.MAINHAND);
+            if (!HatsuRenderer.keeps(p)) SLOTS.add(EquipmentSlot.MAINHAND);
             SLOTS.add(EquipmentSlot.OFFHAND);
         }
         if (HatsuRenderer.lends(p)) SLOTS.add(EquipmentSlot.MAINHAND); // va volando

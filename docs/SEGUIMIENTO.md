@@ -903,7 +903,9 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Decidido:** la Percepción de Minerales solo se dibuja al encenderla.
 - **Cambiado:** la Onda de Vacío se carga con el puño, y el segundo toque de las esporas se tira con la mano.
 - **Arreglado:** los trozos de un agujero recién abierto salían negros un par de imágenes, en todos los lotes.
-- **Sin comprobar:** las fotos de la CI, las líneas `HATSU` contra las de `main`, jugarlo, y verlo entre dos personas: T357–T365.
+- **Visto en las fotos del juego:** se ven como la lámina. Las líneas `HATSU` son las de `main`, salvo dos de otros lotes que cambian solas de una vez a otra (Deep Purple y la Salva).
+- **Arreglado tras las fotos:** en Copiar Objeto no se veía en la mano lo que se copia. En la prueba, de lado no se acertaba al bloque (Midas, el pico y Gallery Fake): con la cámara fuera, el juego no manda hacia dónde se mira. Ahora la prueba avisa también si algo se carga y no llega a salir.
+- **Sin comprobar:** jugarlo, y verlo entre dos personas: T357–T365.
 
 ### 2026-12-31 — El lote 5, dibujado
 

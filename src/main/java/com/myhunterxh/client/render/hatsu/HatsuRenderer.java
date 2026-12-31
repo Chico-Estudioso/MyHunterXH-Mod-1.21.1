@@ -207,6 +207,8 @@ public final class HatsuRenderer {
     public static boolean isShowing(Entity who) { return isOn() && of(who.getId()) != null; }
 
     public static int count() { return SHOWS.size(); }
+    /** Los que ya se han soltado: uno que se queda cargando no cuenta como dibujado. */
+    public static long loosed() { return SHOWS.stream().filter(Show::isFree).count(); }
     /** Para las fotos: que no quede ninguno de antes, que alguno dura veinte segundos. */
     public static void forget() { SHOWS.clear(); }
 
@@ -664,8 +666,13 @@ public final class HatsuRenderer {
     /** ¿Le está ocupando las manos en primera persona? */
     public static boolean hidesHands(Player p) {
         return !SHOWS.isEmpty() && isOn() && isMine(Minecraft.getInstance(), p.getId())
-                && last(p.getId(), null, s -> !s.isFree() || s.t(CastPoses.time()) < s.fx.hands() || lends(s)) != null;
+                && last(p.getId(), null, s -> !s.fx.keeps() && isHanded(s) || lends(s)) != null;
     }
+
+    private static boolean isHanded(Show s) { return !s.isFree() || s.t(CastPoses.time()) < s.fx.hands(); }
+
+    /** ¿Lo que lleva en la mano es parte de lo que está haciendo? Se le sigue viendo; lo de la otra mano, no. */
+    public static boolean keeps(Player p) { return !SHOWS.isEmpty() && isOn() && last(p.getId(), null, s -> s.fx.keeps() && isHanded(s)) != null; }
 
     /** ¿Se ha ido con el Hatsu lo que llevaba en la mano? Mientras no vuelve, no se le ve puesto. */
     public static boolean lends(Player p) { return !SHOWS.isEmpty() && isOn() && last(p.getId(), null, HatsuRenderer::lends) != null; }
