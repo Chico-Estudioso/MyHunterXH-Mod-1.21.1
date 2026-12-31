@@ -253,6 +253,23 @@ def tone(cube, face, p, s, t):
         over = p[(long + 1) % 3] + p[(long + 2) % 3] * 0.6 + 0.7 * math.sin(p[long] / size[long] * math.pi)
         strand = (over * 0.9 + noise(name) * 5) % 1.5
         v = 0.60 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + (-0.17 if strand < 0.42 else 0.13 if 0.85 < strand < 1.25 else 0.0) + 0.08 * math.sin(p[long] / size[long] * math.pi)
+    elif mat == "gold":  # oro: liso, con el canto de arriba muy claro, una banda oscura por en medio y un brillo en diagonal
+        up = p[1] / h if axis != 1 else (1.0 if face == "up" else 0.0)
+        slant = (p[0] + p[2] + p[1] * 0.9 + noise(name) * 11) % 11
+        v = 0.74 + opt.get("shade", 0.0) * 0.8 + LIGHT[face] * 0.8 + 0.12 * up - (0.13 if 0.30 < up < 0.45 and h > 3 else 0.0) + (0.26 if slant < 1.0 else 0.12 if 1.6 < slant < 2.2 else 0.0) + (0.20 if edge(p, size, axis) < 0.5 and up > 0.5 else 0.0)
+    elif mat == "page":  # papel escrito: renglones, una figura en medio y el borde comido; por el canto, las hojas
+        v = 0.86 + opt.get("shade", 0.0) + LIGHT[face] * 0.7 + 0.04 * (n - 0.5)
+        if axis != 2:
+            v -= 0.16 if int((p[2]) * SCALE) % 2 else 0.0
+        else:
+            x, y, near = p[0], h - p[1], edge(p, size, axis)
+            if near < 0.6 and noise(name, "borde", int(x * 2), int(y * 2)) > 0.35:
+                v -= 0.14
+            r = math.hypot(x - w / 2, y - h * 0.40)
+            if near > 2 and (abs(r - 6) < 0.45 or abs(r - 4) < 0.3 or r < 5.6 and min(abs(math.sin(math.atan2(y - h * 0.40, x - w / 2) * 3)), 1) < 0.10):
+                v -= 0.50  # la figura
+            elif near > 2 and (y > h * 0.40 + 8 or y < h * 0.40 - 7) and int(y * SCALE) % 4 == 1 and noise(name, "letra", int(x * 1.4), int(y)) > 0.28:
+                v -= 0.36
     elif mat == "cookie":  # galleta: miga desigual, más tostada por los cantos, y alguna grieta
         cell, _, gap = facets(cube, [v + 7 for v in flat(p, face)], 3.4)
         near = edge(p, size, axis)
@@ -265,7 +282,7 @@ def tone(cube, face, p, s, t):
 
 
 # Lo que brilla solo cada material de aura, de 0 a 255, según lo cerca que está del filo y lo claro que es.
-GLOW = {"ice": lambda x, k: 70 + (k > 200) * 110, "fibre": lambda x, k: 70 + (k > 170) * 90, "gum": lambda x, k: 60, "scale": lambda x, k: 130 + (k > 175) * 100, "iron": lambda x, k: 25 + (k > 200) * 90, "edge": lambda x, k: int(60 + 190 * x ** 2), "light": lambda x, k: 120, "smoke": lambda x, k: 20 + (k > 150) * 45, "cloth": lambda x, k: 26, "bisque": lambda x, k: 40}
+GLOW = {"gold": lambda x, k: 60 + (k > 215) * 100, "page": lambda x, k: 60, "ice": lambda x, k: 70 + (k > 200) * 110, "fibre": lambda x, k: 70 + (k > 170) * 90, "gum": lambda x, k: 60, "scale": lambda x, k: 130 + (k > 175) * 100, "iron": lambda x, k: 25 + (k > 200) * 90, "edge": lambda x, k: int(60 + 190 * x ** 2), "light": lambda x, k: 120, "smoke": lambda x, k: 20 + (k > 150) * 45, "cloth": lambda x, k: 26, "bisque": lambda x, k: 40}
 
 
 def quantize(v):

@@ -3,7 +3,7 @@ package com.myhunterxh.client.hatsu;
 import com.myhunterxh.client.aura.AuraPainter;
 
 /** Todo lo que un Hatsu sabe de sí mismo en un momento. Lo rellena el juego, o el ensayo. */
-public final class Cast {
+public final class Cast implements Cloneable {
 
     /** Segundos desde que se suelta: por debajo de cero, se está cargando. */
     public double t;
@@ -58,6 +58,15 @@ public final class Cast {
     /** El centro del bloque donde se abre el suelo, y hasta dónde se abre: 0 si ahí no se rompe. Null si no hay suelo debajo. */
     public double[] spot;
     public int crater;
+
+    /** El mismo momento, con el aura de otro color: para lo que se vuelve de otra cosa. */
+    public Cast dyed(int color) {
+        try {
+            Cast c = (Cast) clone();
+            c.rgb = color;
+            return c;
+        } catch (CloneNotSupportedException e) { throw new AssertionError(e); }
+    }
 
     public int vivid() { return AuraPainter.tone(rgb, true); }
     public int pale() { return AuraPainter.mix(vivid(), 0xFFFFFF, 0.6F); }

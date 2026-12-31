@@ -59,6 +59,10 @@ public final class Ensayo {
         /** Cuándo deja de verse quien lo lanza, y hacia dónde se va andando: cuándo, y hasta qué x y qué z. */
         double desaparece = 1e9;
         double[] anda;
+        /** Quien lo lanza lleva algo en la mano, y hasta cuándo se le ve en ella. */
+        double lleva = -1e9;
+        /** En vez de alguien, delante hay un bloque. */
+        boolean bloque;
         /** Lo que tiembla la cámara con el golpe. */
         double temblor = 0.4;
         /** La cámara: ojo, a dónde mira y ángulo. «lado» empieza en el primero y se aparta hasta el segundo. */
@@ -140,6 +144,7 @@ public final class Ensayo {
             c.feet = new double[] {papel.anda[1] * gone, 0, papel.anda[2] * gone};
             c.body = Escena.placed(walk, c.feet[0], 0, c.feet[2], gone < 1 ? Math.atan2(papel.anda[1], papel.anda[2]) * (1 - gone) : 0);
         }
+        if (t < papel.lleva) s.item(held(s, c), 0xFFFFFF);
         if (!mine && t < papel.desaparece) { s.shadow(s.ground, c.feet[0], c.feet[2], 0.5); s.person(c.body, skin, 0xFFFFFF); }
 
         // Quien lo recibe
@@ -153,9 +158,11 @@ public final class Ensayo {
         double fz = papel.distancia + push - pull[0], fy = pull[1] + (after < 0 ? 0 : Math.max(s.floor(0, fz), Pieces.fall(0, (float) up, (float) s.floor(0, fz), (float) after)[0]));
         float[][] his = Escena.stand();
         if (after >= 0 && !papel.cura) PoseRig.solve(his, hurt(), (float) (Math.min(1, after / 0.05) * (1 - smooth((after - 0.9) / 0.5)) * (up > 0 ? 1 : 0.35)), 1, 0);
-        s.shadow(s.ground, 0, fz, 0.5);
-        s.person(Escena.placed(his, 0, fy, fz, Math.PI), foe, after >= 0 && after < 0.4 && !papel.cura ? 0xFF9090 : 0xFFFFFF);
-        c.target = new double[] {0, fy, fz};
+        if (papel.bloque) s.cube(new double[] {0.5, 0.5, Math.floor(papel.distancia) + 0.5}, new double[3], 1, Escena.BRICKS, 0xFFFFFF);
+        else s.shadow(s.ground, 0, fz, 0.5);
+        if (papel.bloque) { c.wall = true; c.struck = new double[] {0.5, 0, Math.floor(papel.distancia) + 0.5}; }
+        else s.person(Escena.placed(his, 0, fy, fz, Math.PI), foe, after >= 0 && after < 0.4 && !papel.cura ? 0xFF9090 : 0xFFFFFF);
+        c.target = papel.bloque ? c.struck : new double[] {0, fy, fz};
         for (double[] o : papel.otros) {
             double run = after < 0 ? 0 : push, far = Math.hypot(o[0], o[1]), x = o[0] + o[0] / far * run, z = o[1] + o[1] / far * run, y = after < 0 ? 0 : Math.max(0, Pieces.fall(0, (float) up, 0, (float) after)[0]);
             s.shadow(s.ground, x, z, 0.5);
@@ -166,6 +173,13 @@ public final class Ensayo {
         if (look != null) s.aura(look.feet()[0], look.feet()[1], look.feet()[2], 0, look.shape(), rgb, c.seed, c.beat, look.bulk(), look.focus());
         fx.draw(s, c);
         return s;
+    }
+
+    /** Lo que lleva en la mano derecha, como lo lleva cualquiera: de pie y hacia delante. */
+    private static double[] held(Escena s, Cast c) {
+        double[] hand = c.hand(s, 1), up = c.mine ? s.up() : norm(sub(at(c.body[2], new double[] {-1, 0, 0}), at(c.body[2], new double[] {-1, 10, 0}))), front = c.mine ? s.ahead() : norm(way(c.body[2], new double[] {0, 0, -1}));
+        double[] tip = norm(add(front, up, 0.55));
+        return Pieces.wield(add(hand, tip, c.mine ? 0.25 : 0.42), tip, 0, 0, c.mine ? 0.7 : 0.95);
     }
 
     private static Pose hurt() {

@@ -162,6 +162,44 @@ public final class Pieces {
         s.sheet(at, r, u, new Print(List.of("wave", c.rgb, c.seed, age), AuraPainter.GROUND, AuraPainter.GROUND, p -> AuraPainter.wave(p, c.rgb, c.seed, age)), 0xFFFFFF, alpha);
     }
 
+    /** Una espiral que gira, de cara a quien mira o en el plano que se diga. {@code turn}: vueltas dadas; {@code much}: lo que lleva desenrollado, de 0 a 1. */
+    public static void spiral(Stage s, Cast c, double[] mid, double[] r, double[] u, double turn, double much, double alpha) {
+        float on = notch(much, 16), at = notch(turn - Math.floor(turn), 24);
+        if (on > 0 && alpha > 0) s.sheet(mid, r, u, new Print(List.of("spiral", c.rgb, at, on), FxPainter.SPIRAL, FxPainter.SPIRAL, p -> FxPainter.spiral(p, FxPainter.SPIRAL, c.rgb, at, on)), 0xFFFFFF, alpha);
+    }
+
+    /** La misma, pintada en el suelo. */
+    public static void spiral(Stage s, Cast c, double x, double z, double radius, double turn, double much, double alpha) {
+        float on = notch(much, 16), at = notch(turn - Math.floor(turn), 24);
+        int side = 2 * (int) Math.round(radius * 16);
+        if (on > 0 && alpha > 0) s.decal(new Print(List.of("spiral", c.rgb, at, on, side), side, side, p -> FxPainter.spiral(p, side, c.rgb, at, on)), x, z, alpha);
+    }
+
+    /** Un charco de metal que se extiende, hasta {@code radius} bloques. {@code far}: hasta dónde ha llegado, y {@code much}, lo que le queda, de 0 a 1. */
+    public static void puddle(Stage s, Cast c, double x, double z, double radius, double far, double much) {
+        float reach = notch(far, 16), left = notch(much, 8);
+        if (reach <= 0 || left <= 0) return;
+        int side = 2 * (int) Math.ceil(radius * 16) + 4, seed = c.seed, beat = c.beat / 2;
+        s.decal(new Print(List.of("puddle", c.rgb, seed, side, beat, reach, left), side, side, p -> FxPainter.puddle(p, side, c.rgb, seed, beat, reach, left)), x, z, 1);
+    }
+
+    /** Las doce aristas de un cubo. {@code m}: del cubo, de -1 a 1, a su sitio. */
+    public static void frame(Stage s, Cast c, double[] m, double wide, double alpha) {
+        for (int a = 0; a < 3; a++) for (int k = 0; k < 4; k++) {
+            double[] p = new double[3], q = new double[3];
+            p[a] = -1; q[a] = 1;
+            p[(a + 1) % 3] = q[(a + 1) % 3] = k % 2 * 2 - 1;
+            p[(a + 2) % 3] = q[(a + 2) % 3] = k / 2 * 2 - 1;
+            thread(s, c, new double[][] {at(m, p), at(m, q)}, wide, alpha);
+        }
+    }
+
+    /** Lo que se lleva en la mano, de punta hacia {@code ahead}: los objetos se dibujan en diagonal, con el mango abajo a la izquierda. {@code spin}: lo que gira en su propio plano; {@code size}: lo que mide de lado. */
+    public static double[] wield(double[] at, double[] ahead, double roll, double spin, double size) {
+        double k = Math.sqrt(0.5);
+        return mul(mul(mul(facing(at, ahead, roll), turn(spin, 0, 0)), new double[] {0, 0, 1, 0, -k, k, 0, 0, -k, -k, 0, 0}), scale(size / 16));
+    }
+
     // ── Humo ─────────────────────────────────────────────────────────────────
 
     /** Una bola de humo que se queda, de cara a quien mira. {@code key}: con otro número, otra; {@code much}: lo que le queda, de 1 a 0. */
@@ -282,7 +320,7 @@ public final class Pieces {
     /** Un agujero de poca cosa, para los más sencillos: saltan cuatro terrones y algo de polvo, sin levantar el borde. */
     public static void scuff(Stage s, Cast c, double ago) {
         clods(s, c, ago, 0, 5 + 3 * c.crater);
-        dust(s, c, new double[] {c.spot[0], c.spot[1] - 1, c.spot[2]}, c.crater, 12, 0xA8977F, ago, 0);
+        dust(s, c, new double[] {c.spot[0], c.spot[1] - 1, c.spot[2]}, c.crater, 4 + 4 * c.crater, 0xA8977F, ago, 0);
     }
 
     /** La tierra que vuela al abrirse el suelo. */
