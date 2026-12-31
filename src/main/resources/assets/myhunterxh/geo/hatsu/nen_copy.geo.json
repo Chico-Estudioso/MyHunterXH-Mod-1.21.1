@@ -1,0 +1,71 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.nen_copy",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 5,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "cover",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-24, 0, 0], "size": [24, 32, 2], "uv": [16, 0]},
+						{"origin": [-21, 3.5, 1.9], "size": [18, 25, 1], "uv": [16, 34]}
+					]
+				},
+				{
+					"name": "trim",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-24.5, 28, -1], "size": [5, 5, 4], "uv": [0, 60]},
+						{"origin": [-24.5, -1, -1], "size": [5, 5, 4], "uv": [18, 60]},
+						{"origin": [-5.5, 28, -1], "size": [5, 5, 4], "uv": [36, 60]},
+						{"origin": [-5.5, -1, -1], "size": [5, 5, 4], "uv": [54, 60]},
+						{"origin": [-15.5, 12.5, 2.5], "size": [7, 7, 1], "pivot": [-12, 16, 3], "rotation": [0, 0, 45], "uv": [112, 31]},
+						{"origin": [-14, 14, 3.1], "size": [4, 4, 1], "pivot": [-12, 16, 3.6], "rotation": [0, 0, 45], "uv": [112, 54]},
+						{"origin": [-25, 12, -1], "size": [2, 8, 4], "uv": [116, 0]}
+					]
+				},
+				{
+					"name": "spine",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-2.5, -0.5, 0.5], "size": [5, 33, 3], "uv": [0, 0]},
+						{"origin": [-3, 3.5, 2.4], "size": [6, 3, 2], "uv": [112, 39]},
+						{"origin": [-3, 14.5, 2.4], "size": [6, 3, 2], "uv": [112, 44]},
+						{"origin": [-3, 25.5, 2.4], "size": [6, 3, 2], "uv": [112, 49]}
+					]
+				},
+				{
+					"name": "paper",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-21.5, 2, -3], "size": [21, 28, 3], "uv": [68, 0]}
+					]
+				},
+				{
+					"name": "leaf",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-21, 2, -0.5], "size": [21, 28, 1], "uv": [68, 31]}
+					]
+				}
+			]
+		}
+	]
+}
