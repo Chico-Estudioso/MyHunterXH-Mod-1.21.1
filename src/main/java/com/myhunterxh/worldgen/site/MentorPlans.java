@@ -190,6 +190,7 @@ final class MentorPlans {
         p.set(6, 3, 5, "smoker[facing=north]");
         p.set(7, 3, 5, "barrel");
         p.set(11, 3, 0, "cartography_table");
+        p.box(6, 6, 2, 11, 6, 2, "stripped_spruce_log[axis=x]"); // la viga de la que cuelga
         p.hang(8, 6, 2, 0, "lantern");
         // La pipa.
         p.round.tube(-11, 1.5, -8, 1.4, -11, 1.5, -2, 1.0, of("stripped_dark_oak_log[axis=z]"));
@@ -262,7 +263,8 @@ final class MentorPlans {
             p.box(11, 0, -9, 17, 1, -3, DARK);
             p.clear(12, 2, -8, 16, 17, -4);
             p.clear(11, 2, -4, 13, 4, -3);
-            p.set(14, 9, -6, "soul_lantern");
+            p.box(12, 9, -6, 16, 9, -6, "polished_blackstone");
+            p.hang(14, 9, -6, 0, "soul_lantern");
         });
         p.spire(10, -10, 18, -2, 18, "deepslate_tile_stairs", "deepslate_tiles", "lightning_rod");
         p.spire(-18, -10, -10, -2, 18, "deepslate_tile_stairs", "deepslate_tiles", "lightning_rod");

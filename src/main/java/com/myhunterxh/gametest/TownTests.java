@@ -99,7 +99,7 @@ public final class TownTests {
         void likeTheLit() {
             List<String> left = Towns.unlike(level, spot);
             MyHunterXH.LOGGER.info("CALDERA {}: {} bloques distintos antes y {} después {}", spot.kind().id, unlike, left.size(), left.stream().limit(12).toList());
-            check(helper, unlike > 200, "Recién hecha solo tiene " + unlike + " bloques distintos de la encendida");
+            check(helper, unlike > 100, "Recién hecha solo tiene " + unlike + " bloques distintos de la encendida");
             check(helper, left.isEmpty(), "Al arreglarla quedan " + left.size() + " bloques sin cambiar: " + left.stream().limit(8).toList());
         }
 

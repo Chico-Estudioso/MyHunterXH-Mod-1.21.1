@@ -88,10 +88,20 @@ final class ForestPlans {
 
     /** Un tronco caído, con hongos y musgo, que se puede cruzar por dentro. */
     static void fallen(SitePen p) {
-        p.round.tube(-9, 1.7, -1, 2.6, 8, 1.5, 2, 2.1, 0, BARK);
-        p.round.tube(-10, 1.9, -1.1, 1.7, 9, 1.7, 2.1, 1.35, 0, of(SitePen.AIR));
+        int[][] top = new int[32][32]; // lo alto del tronco en cada columna, para que el musgo caiga encima
+        p.round.tube(-9, 1.7, -1, 2.6, 8, 1.5, 2, 2.1, 0, (x, y, z) -> {
+            top[x + 16][z + 16] = Math.max(top[x + 16][z + 16], y);
+            return BARK.at(x, y, z);
+        });
+        p.round.tube(-10, 1.9, -1.1, 1.7, 9, 1.7, 2.1, 1.35, 0, (x, y, z) -> {
+            if (y >= top[x + 16][z + 16]) top[x + 16][z + 16] = 0; // ahí arriba está abierto
+            return SitePen.AIR;
+        });
         p.round.tube(-9, 0.3, -1, 0.8, 8, 0.3, 2, 0.8, 0, of("dark_oak_wood", "moss_block", "dark_oak_wood"));
-        for (int x = -8; x <= 7; x++) for (int z = -5; z <= 6; z++) if (SitePen.chance(x, 9, z) < 0.35 && Math.abs(z - (x + 9) * 3 / 17.0 + 1) < 1.2) p.set(x, 4, z, "moss_carpet");
+        for (int x = -8; x <= 7; x++) for (int z = -5; z <= 6; z++) {
+            int y = top[x + 16][z + 16];
+            if (y > 0 && SitePen.chance(x, 9, z) < 0.35 && Math.abs(z - (x + 9) * 3 / 17.0 + 1) < 1.2) p.set(x, y + 1, z, "moss_carpet");
+        }
         // El tocón, partido, y sus raíces al aire.
         p.round.disc(-13, -2, 0, 2.6, 0, 1, BARK);
         for (int i = 0; i < 9; i++) p.post(-13 + (int) Math.round(Math.cos(i * 0.7) * 2), -2 + (int) Math.round(Math.sin(i * 0.7) * 2), 2, 2 + (int) (SitePen.chance(i, 2, 2) * 3), "dark_oak_wood");
