@@ -1,6 +1,6 @@
 # Las profesiones: cómo se construyen
 
-🟦 **Pedido por el autor el 2026-12-31**, a partir de la [propuesta](PROPUESTA-PROFESIONES.md). Están hechos los grados de las seis y, de muestra, una entera: la de **Cazarrecompensas**. Se construye con las respuestas por defecto de OF1 a OF5. **La trama (OF6) espera su confirmación:** la mía está [al final](#la-trama-por-confirmar), y no hay nada de ella en el juego.
+🟦 **Pedido por el autor el 2026-12-31**, a partir de la [propuesta](PROPUESTA-PROFESIONES.md). Están hechos los grados de las seis y, de muestra, una entera: la de **Cazarrecompensas**. Se construye con las respuestas por defecto de OF1 a OF5. **Su trama está confirmada** desde ese mismo día: está [al final](#la-trama), y aún no hay nada de ella en el juego. Las de las otras cinco, en [`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md).
 
 ## Los grados
 
@@ -88,9 +88,9 @@ Con las esposas puestas, habla. Y eliges:
 
 Su aura no se le manda a la pantalla de nadie: solo la sabe quien mira con el Gyo. Para probar: `/hxh buscado [peligro]`.
 
-## La trama, por confirmar
+## La trama
 
-🟨 **Idea mía. No hay nada construido, y no se construye hasta que digas que sí.** Un capítulo por grado, con lo que ya se juega arriba. No toca a nadie de la historia principal ni muere nadie.
+🟦 **Confirmada por el autor el 2026-12-31. Aún sin construir.** Un capítulo por grado, con lo que ya se juega arriba. No toca a nadie de la historia principal ni muere nadie.
 
 **Un cartel sin nombre, sin cara y sin delito, que lleva años en el tablón.** Cada año paga más, y quien lo acepta vuelve diciendo que no lo encontró.
 
@@ -102,4 +102,4 @@ Su aura no se le manda a la pantalla de nadie: solo la sabe quien mira con el Gy
 | IV | **Quién paga** | Sigues el dinero. El cartel lo paga la misma persona a la que buscan |
 | V | **La pregunta** | Lo encuentras. Quería a alguien que preguntara antes de pegar, para dejarle lo que guarda: la lista de la gente que fue buscada sin haber hecho nada. Tu maestra fue la primera que lo dejó ir. Lo entregas, o rompes el cartel y sigues tú con la lista |
 
-Personajes nuevos: **quien te enseña** y **quien está en el cartel**. Sin nombre hasta que los pongas tú.
+Personajes nuevos: **quien te enseña** y **quien está en el cartel**. Los nombres, al construirla (TR5).
