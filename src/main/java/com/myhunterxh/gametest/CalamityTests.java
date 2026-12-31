@@ -4,11 +4,14 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.registry.ModEntities;
+import com.myhunterxh.dimension.continent.ContinentSite;
+import com.myhunterxh.dimension.continent.Realm;
 import com.myhunterxh.entity.CalamityEntity;
 import com.myhunterxh.entity.CalamityForm;
 import com.myhunterxh.entity.CalamityForm.Gesture;
 import com.myhunterxh.entity.CalamityForm.Move;
 import com.myhunterxh.entity.Gestures;
+import com.myhunterxh.expedition.Districts;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.Entity;
@@ -31,9 +34,10 @@ public final class CalamityTests {
 
     private CalamityTests() {}
 
-    /** Cada gesto tiene su animación, dura lo que dice y cabe en ella el golpe. */
+    /** Cada gesto tiene su animación, dura lo que dice y cabe en ella el golpe. Y no falta ninguna: en cada guarida duerme una. */
     @GameTest(template = FLOOR)
     public static void everyGestureHasItsClip(GameTestHelper helper) {
+        for (Realm realm : Realm.values()) helper.assertTrue(ContinentSite.of(realm, ContinentSite.Kind.LAIR) == null || CalamityForm.of(realm) != null, "En la guarida de " + realm + " no duerme nadie");
         for (CalamityForm form : CalamityForm.values()) {
             JsonObject clips = read("animations/entity/" + form.id + ".animation.json").getAsJsonObject("animations");
             read("geo/entity/" + form.id + ".geo.json");
@@ -98,6 +102,17 @@ public final class CalamityTests {
         helper.assertTrue(g.now() == Move.ASK, "Hellbell grita mientras escucha");
         g.tick(204);
         helper.assertTrue(g.now() == Move.ROAR, "Hellbell no grita");
+        // Zobae hace la postura que pide; Numa, uno para cada cosa; Pap, siempre el mismo, y Ai no pide.
+        helper.assertTrue(CalamityForm.ZOBAE.ask(Districts.Answer.KEN) == Move.ASK_KEN && CalamityForm.ZOBAE.ask(Districts.Answer.TEN) == Move.ASK_TEN, "Zobae no hace lo que pide");
+        helper.assertTrue(CalamityForm.NUMA.ask(Districts.Answer.EN) == Move.ASK_EN && CalamityForm.NUMA.ask(Districts.Answer.ZETSU) == Move.ASK_ZETSU, "Numa pide las dos cosas igual");
+        helper.assertTrue(CalamityForm.PAP.ask(Districts.Answer.KEN) == Move.ASK && CalamityForm.TIZNE.ask(Districts.Answer.CHANGE) == Move.ASK && !CalamityForm.AI.asks(), "Pide con un gesto que no es");
+        // Pap tira y a la vez pega: manda lo que tira. Pero al abrazo no le gana nadie.
+        g = new Gestures(CalamityForm.PAP);
+        g.act(Move.SWEEP, 26, 30);
+        g.act(Move.BLOW, 26, 44);
+        helper.assertTrue(g.now() == Move.SWEEP, "Pap suelta para pegar");
+        g.act(Move.ASK, 48, 60);
+        helper.assertTrue(g.now() == Move.ASK && g.asked() == 1 && g.unasked() == 0, "Pap no abraza");
         // Nana canta hasta que se le dice que pare, y lo que no tiene no lo hace.
         g = new Gestures(CalamityForm.NANA);
         g.act(Move.LISTEN, 0, 10);

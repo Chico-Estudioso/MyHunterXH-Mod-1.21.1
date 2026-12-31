@@ -59,7 +59,7 @@ def main(name):
         draw.rectangle((0, y, W, y + 34), fill=BAND)
         draw.text((20, y + 5), text, font=font(18), fill=INK)
 
-    band("Delante, lado, detrás y tres cuartos" + (", junto a un jugador" if not name.endswith("_fusion") else ""))
+    band(conf.get("vistas_texto", "Delante, lado, detrás y tres cuartos") + (", junto a un jugador" if not name.endswith("_fusion") else ""))
     for i, v in enumerate(views):
         sheet.alpha_composite(v, (i * 480, y + 34))
     y += VH + 34
@@ -70,8 +70,9 @@ def main(name):
     y += VH + 34
     for k, row in enumerate(rows):
         band(row["texto"])
-        for i, f in enumerate(sorted(folder.glob(f"anim_{k:02d}_*.png"))[:8]):
-            sheet.alpha_composite(Image.open(f).convert("RGBA"), (i * FW, y + 34))
+        wide = conf.get("ancho", FW)
+        for i, f in enumerate(sorted(folder.glob(f"anim_{k:02d}_*.png"))[:W // wide]):
+            sheet.alpha_composite(Image.open(f).convert("RGBA"), (i * wide, y + 34))
         y += FH + 34
     save(sheet, name)
 

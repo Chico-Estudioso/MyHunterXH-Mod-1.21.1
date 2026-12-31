@@ -1,7 +1,8 @@
 // Ai, el gas que concede y cobra. Es una de las cinco Calamidades de la serie. Allí se la ve como varios bultos redondos, negros del todo y de borde borroso, con dos ojos
 // más negros todavía y unas patitas cortas; los hay de varios tamaños y alguno está medio hundido. Eso está tal cual.
 // Lo inventado: que son ocho y se mueven como uno solo, que el pelo es humo y sube como una llama, y que al soltarse desaparecen y solo quedan los ojos.
-// El grande está detrás del altar y los demás, alrededor. En el juego va al doble.
+// Van en corro, por fuera del círculo en el que se aguanta: si estuvieran en medio taparían los huecos del gas, que es justo lo que hay que encontrar. El grande queda enfrente
+// de quien toca el altar. En el juego va a 2,6 veces este tamaño.
 'use strict';
 const { Model } = require('./taller');
 const c = require('./curvas'), s = require('./serpiente');
@@ -25,15 +26,17 @@ const flat = (bone, name, mid, size, paint, o = {}) => m.flat(bone, name, mid.ma
 
 m.bone('root', null, [0, 0, 0]);
 m.bone('body', 'root', [0, 0, 0]);
-// [x, z, radio, cuánto está hundido, hacia dónde mira]
-const BLOBS = [[0, 31, 27, 0.02, 0], [-45, 17, 16, 0.05, 18], [44, 11, 17, 0.02, -18], [-27, -16, 10, 0.04, 24], [23, -23, 9, 0.05, -20], [-55, -14, 8, 0.55, 40], [53, -23, 7, 0.6, -42], [6, 30, 7.5, 0, -6]];
+// [dónde del corro (grados desde detrás del altar), radio, cuánto está hundido]. Todos miran al centro, y dentro de NEAR no hay nada
+const NEAR = 82, BLOBS = [[0, 27, 0.02], [-57, 16, 0.05], [60, 17, 0.02], [-150, 10, 0.04], [157, 9, 0.05], [-104, 8, 0.55], [109, 7, 0.6]].map(([a, R, sunk]) => [Math.sin(a * RAD) * (NEAR + R), Math.cos(a * RAD) * (NEAR + R), R, sunk, a]);
+BLOBS.push([6, BLOBS[0][1] - 1, 7.5, 0, -6]);
 const IN = 3, TOP = 52; // a esta altura va sentado el octavo, encima del grande
 BLOBS.forEach(([X, Z, R, sunk, yaw], k) => {
     const n = `ai_${k + 1}`, y0 = k === 7 ? TOP : 0, C = [X, y0 + R * (0.97 - 2 * sunk * 0.9), Z];
     m.bone(n, 'body', [X, y0, Z], [0, yaw, 0]);
-    m.bone(n + '_body', n, [X, y0, Z]);
+    m.bone(n + '_lean', n, [X, y0, Z]); // aquí se inclina y se gira; el de arriba solo dice dónde está
+    m.bone(n + '_body', n + '_lean', [X, y0, Z]);
     m.bone(n + '_top', n + '_body', [X, C[1] + R * 0.55, Z]);
-    m.bone(n + '_face', n, [X, y0, Z]);
+    m.bone(n + '_face', n + '_lean', [X, y0, Z]);
     const at = (up, a, f = 1) => [C[0] + Math.cos(up * RAD) * Math.cos(a * RAD) * R * 1.03 * f, C[1] + Math.sin(up * RAD) * R * 0.96 * f, C[2] + Math.cos(up * RAD) * Math.sin(a * RAD) * R * f];
     const nose = a => Math.abs(((a + 90 + 540) % 360) - 180); // lo que se aparta de delante
     // Por dentro, tres cajas cruzadas por cada capa: redondo sin esquinas
@@ -71,7 +74,7 @@ BLOBS.forEach(([X, Z, R, sunk, yaw], k) => {
         const b = `${n}_${side}_arm`, p = [X + d * R * 0.86, C[1] - R * (sunk > 0.3 ? -0.05 : 0.12), Z - R * 0.42];
         m.bone(b, n + '_body', p, [-24, 0, d * 58]);
         m.box(b, b, [p[0] - aw / 2, p[1] - al, p[2] - aw / 2], [aw, al, aw], 'hair', { sheet: 'limb', opt: { shade: -0.18, share: 1, flow: 'down', tip: 2 } });
-        if (sunk < 0.3) { const g = `${n}_${side}_leg`, f = [X + d * R * 0.42, y0 + Math.max(2, Math.round(R * 0.2)), Z - R * 0.76], h = Math.max(2, Math.round(R * 0.2)), w = Math.max(2, Math.round(R * 0.3)); m.bone(g, n, f); m.box(g, g, [f[0] - w / 2, y0 + 0.05, f[2] - w * 0.9], [w, h, Math.round(w * 1.4)], 'hair', { sheet: 'limb', opt: { shade: -0.10, share: 1, flow: 'z', tip: 1 } }); }
+        if (sunk < 0.3) { const g = `${n}_${side}_leg`, f = [X + d * R * 0.42, y0 + Math.max(2, Math.round(R * 0.2)), Z - R * 0.76], h = Math.max(2, Math.round(R * 0.2)), w = Math.max(2, Math.round(R * 0.3)); m.bone(g, n + '_lean', f); m.box(g, g, [f[0] - w / 2, y0 + 0.05, f[2] - w * 0.9], [w, h, Math.round(w * 1.4)], 'hair', { sheet: 'limb', opt: { shade: -0.10, share: 1, flow: 'z', tip: 1 } }); }
     }
 });
 const used = m.pack([/^fur$/, /^limb$/, /^light$/]);

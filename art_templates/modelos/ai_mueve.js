@@ -6,7 +6,7 @@ const { slim } = require('./curvas');
 module.exports = (m, { BLOBS, TOP, IN }) => {
     const R3 = v => Math.round(v * 1000) / 1000, E = 'easeInOutSine', G = 'easeInQuad', O = 'easeOutQuad', TAU = Math.PI * 2, NONE = 0.001;
     const ease = { [E]: u => (1 - Math.cos(Math.PI * u)) / 2, [G]: u => u * u, [O]: u => u * (2 - u) };
-    // Un momento: { t, e, x y z (dónde), rx ry rz (hacia dónde), sx sy (ancho y alto), eye, glint (la luz del ojo), mouth, arm (+ sube los brazos), lick (lo que suben las
+    // Un momento: { t, e, x y z (dónde: −z, hacia el centro del corro), rx ry rz (hacia dónde), sx sy (ancho y alto), eye, glint (la luz del ojo), mouth, arm (+ sube los brazos), lick (lo que suben las
     // puntas), gone (1: se ha hecho gas), face (0: tampoco quedan los ojos), mist }. Lo que no se diga sigue como estaba.
     const REST = { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, sx: 1, sy: 1, eye: 1, glint: 0, mouth: 0, arm: 0, lick: 1, gone: 0, face: 1, mist: 1 };
     const at = (l, t) => { let i = l.findIndex(k => k.t >= t - 1e-6); if (i < 0) return l[l.length - 1]; if (!i || Math.abs(l[i].t - t) < 1e-6) return l[i]; const a = l[i - 1], b = l[i], u = (ease[b.e] || (v => v))((t - a.t) / (b.t - a.t)); return Object.fromEntries(Object.keys(REST).map(k => [k, a[k] + (b[k] - a[k]) * u])); };
@@ -15,23 +15,25 @@ module.exports = (m, { BLOBS, TOP, IN }) => {
         BLOBS.forEach((B, i) => {
             const n = `ai_${i + 1}`, R = B[2], l = lists[i], own = [...new Set([0, L, ...l.map(k => k.t)])].sort((a, b) => a - b), times = [];
             own.forEach((t, j) => { if (j) { const a = own[j - 1], q = Math.max(1, Math.round((t - a) / step)); for (let k = 1; k < q; k++) times.push(R3(a + (t - a) * k / q)); } times.push(t); });
+            const RY = B[4] * Math.PI / 180, turned = k => [R3(k.x * Math.cos(RY) + k.z * Math.sin(RY)), R3(k.z * Math.cos(RY) - k.x * Math.sin(RY))]; // adelante y a los lados, según hacia dónde mire cada uno
             const track = g => times.map(t => [t, g(at(l, t), t)]), sway = (t, p) => stir * (Math.sin(TAU * (turns * t / L + i * 0.29 + p)) - Math.sin(TAU * (i * 0.29 + p)));
-            const up = t => i === 7 && !at(l, t).free ? big(t).y + (big(t).sy * (1 - big(t).gone) - 1) * TOP * 0.98 : 0; // el de arriba va donde vaya la coronilla del grande
+            const up = t => i === 7 ? big(t).y + (big(t).sy * (1 - big(t).gone) - 1) * TOP * 0.98 : 0; // el de arriba va donde vaya la coronilla del grande
             const body = k => [Math.max(NONE, k.sx * (1 - k.gone)), Math.max(NONE, k.sy * (1 - k.gone))].map(R3);
             Object.assign(bones, {
-                [n]: { position: track((k, t) => [R3(k.x), R3(k.y + (i === 7 ? up(t) * (k.own ? 0 : 1) : 0)), R3(k.z)]), rotation: track(k => [R3(k.rx), R3(k.ry), R3(k.rz)]) },
+                [n]: { position: track((k, t) => { const [x, z] = turned(k); return [x, R3(k.y + (i === 7 ? up(t) : 0)), z]; }) },
+                [n + '_lean']: { rotation: track(k => [R3(k.rx), R3(k.ry), R3(k.rz)]) },
                 [n + '_body']: { scale: track(k => { const [w, h] = body(k); return [w, h, w]; }) },
                 [n + '_face']: { scale: track(k => [Math.max(NONE, k.sx * k.face), Math.max(NONE, k.sy * k.face), Math.max(NONE, k.sx * k.face)].map(R3)) },
                 [n + '_top']: { scale: track((k, t) => [1, R3(k.lick * (1 + 0.05 * sway(t, 0))), 1]), rotation: track((k, t) => [R3(2.4 * sway(t, 0.2)), R3(5 * sway(t, 0.55)), R3(2.4 * sway(t, 0.45))]) },
                 [n + '_mouth']: { position: track(() => [0, 0, R3(-R * 0.5 - 1.2)]), scale: track(k => [R3(Math.max(NONE, Math.min(1.25, k.mouth * 1.6))), R3(Math.max(NONE, k.mouth)), k.mouth > 0.01 ? 1 : NONE]) },
-                [n + '_mist']: { position: track(k => [R3(k.x), 0, R3(k.z)]), scale: track(k => [R3(Math.max(NONE, 0.4 + 0.6 * k.mist) * (k.mist > 0.01 ? 1 : NONE)), R3(Math.max(NONE, k.mist)), R3(Math.max(NONE, 0.4 + 0.6 * k.mist) * (k.mist > 0.01 ? 1 : NONE))]) },
+                [n + '_mist']: { position: track(k => { const [x, z] = turned(k); return [x, 0, z]; }), scale: track(k => [R3(Math.max(NONE, 0.4 + 0.6 * k.mist) * (k.mist > 0.01 ? 1 : NONE)), R3(Math.max(NONE, k.mist)), R3(Math.max(NONE, 0.4 + 0.6 * k.mist) * (k.mist > 0.01 ? 1 : NONE))]) },
             });
             if (i === 7) delete bones[n + '_mist'];
             for (const [s, d] of [['right', 1], ['left', -1]]) {
                 bones[`${n}_${s}_eye`] = { scale: track(k => [R3(k.eye > 1 ? 1 + (k.eye - 1) * 0.6 : 1), R3(Math.max(NONE, k.eye)), 1]) };
                 bones[`${n}_${s}_eye_glint`] = { position: track(() => [0, 0, -IN - 0.9]), scale: track(k => Array(3).fill(R3(Math.max(NONE, k.glint)))) };
                 bones[`${n}_${s}_arm`] = { rotation: track((k, t) => [0, 0, R3(d * (k.arm + 4 * sway(t, d * 0.1)))]) };
-                if (B[3] < 0.3) bones[`${n}_${s}_leg`] = { scale: track(k => { const v = R3(Math.max(NONE, 1 - k.gone)); return [v, v, v]; }), rotation: track(k => [R3(Math.max(0, Math.min(38, (k.y + (k.own ? 0 : 0)) * 2.4))), 0, 0]) };
+                if (B[3] < 0.3) bones[`${n}_${s}_leg`] = { scale: track(k => { const v = R3(Math.max(NONE, 1 - k.gone)); return [v, v, v]; }), rotation: track(k => [R3(Math.max(0, Math.min(38, k.y * 2.4))), 0, 0]) };
             }
         });
         m.animations[name] = { length: L, loop, bones: slim(bones) };
@@ -65,17 +67,18 @@ module.exports = (m, { BLOBS, TOP, IN }) => {
             { t: 3.7, e: G, sx: w * 1.12, sy: h * 1.1, lick: 1.9, mouth: 1.6, mist: 2.2 }, { t: 3.75, gone: 1, sx: 1, sy: 1 }, { t: 3.98, e: E, y: 1, mist: 1.4, mouth: 0.6 }, { t: 4.06, eye: NONE, glint: NONE, mouth: 0 }, { t: 4.16, eye: 1, lick: 1.6, arm: 0, y: 0 }, { t: 4.2 + d * 0.5, gone: 0.85 }, { t: 4.5, e: O, gone: 0, sx: 1.06, sy: 1.08, lick: 1.2, mist: 1 }, { t: 4.7, e: E, rest: true }];
     }, { step: 0.09, turns: 3 });
 
-    // Segunda fase (30 tics): se le meten todos dentro, y el grande crece hasta no caber. Luego los vuelve a soltar, cada uno a su sitio
+    // Segunda fase (30 tics): se zambullen, cruzan por debajo de tus pies hasta el grande, que va creciendo con cada uno hasta no caber, y vuelven a salir, cada uno en su sitio
     act('phase2', 2.6, false, (i, R) => {
         if (i === 0) return [{ t: 0 }, { t: 0.5, e: E, sy: 0.95, sx: 1.03, mouth: 0.8, eye: 1.1 }, ...[0.62, 0.76, 0.9, 1.04].flatMap((t, q) => [{ t, e: E, sx: 1.03 + q * 0.03, sy: 0.97 + q * 0.03 }, { t: t + 0.07, e: O, sx: 1.09 + q * 0.03, sy: 0.93 + q * 0.03 }]), { t: 1.24, e: E, sx: 1.02, sy: 0.9, mouth: 0, eye: 0.2, arm: -18, lick: 0.6 }, { t: 1.5, e: G, sx: 1.24, sy: 1.34, eye: 1.4, glint: 1.2, mouth: 1.7, arm: 86, lick: 1.6, mist: 2.2 }, { t: 1.75, e: E, sx: 1.18, sy: 1.27, rz: 2 }, { t: 1.95, e: E, sx: 1.2, sy: 1.3, rz: -2 }, { t: 2.2, e: E, sx: 1.05, sy: 1.02, rz: 0, glint: 0.4, mouth: 0.5, arm: 20, lick: 1, mist: 1.2 }, { t: 2.6, e: E, rest: true }];
         if (i === 7) return [{ t: 0 }, { t: 1.24, e: E, sy: 0.86, sx: 1.06 }, { t: 1.5, e: O, y: 5, arm: 80, eye: 1.4, glint: 1 }, { t: 1.95, e: E, y: 0, arm: 70 }, { t: 2.6, e: E, rest: true }];
-        const [X, Z] = BLOBS[i], x = -X * 0.86, z = (26 - Z) * 0.86, t0 = 0.16 + i * 0.07;
-        return [{ t: 0 }, { t: t0, e: E, sy: 0.84, sx: 1.08 }, { t: t0 + 0.24, e: O, x: x * 0.5, z: z * 0.5, y: 12, sy: 1.1, sx: 0.92, arm: 50 }, { t: t0 + 0.46, e: G, x, z, y: 8, sy: 0.7, sx: 0.7, mist: NONE }, { t: t0 + 0.52, gone: 1, face: 0 }, { t: 1.96 + i * 0.015, sy: 0.5, sx: 0.5 }, { t: 2 + i * 0.015, gone: 0, face: 1, y: 14 }, { t: 2.2 + i * 0.01, e: O, x: x * 0.4, z: z * 0.4, y: 24, sy: 1, sx: 0.9 }, { t: 2.42, e: G, x: 0, z: 0, y: 0, sy: 0.82, sx: 1.1, arm: 0, mist: 1.4 }, { t: 2.6, e: E, rest: true }];
+        const [X, Z, , , yaw] = BLOBS[i], a = yaw * Math.PI / 180, gx = -X * 0.8, gz = (BLOBS[0][1] - Z) * 0.8, x = gx * Math.cos(a) - gz * Math.sin(a), z = gx * Math.sin(a) + gz * Math.cos(a), t0 = 0.05 + i * 0.05, deep = -2.4 * R;
+        return [{ t: 0 }, { t: t0 + 0.12, e: E, sy: 0.82, sx: 1.1 }, { t: t0 + 0.3, e: O, y: R * 0.8, sy: 1.12, sx: 0.92, arm: 60 }, { t: t0 + 0.46, e: G, y: deep, mist: 1.8 }, { t: t0 + 0.5, gone: 1, face: 0 }, { t: t0 + 0.92, e: E, x, z, mist: 1.4 }, { t: t0 + 1.02, mist: NONE },
+            { t: 1.9, x: 0, z: 0, sx: 1, sy: 1, arm: 0 }, { t: 1.95 + i * 0.015, gone: 0, face: 1 }, { t: 2.05 + i * 0.015, mist: 1.4 }, { t: 2.3 + i * 0.015, e: O, y: R * 0.3, sy: 1.14, sx: 0.93, arm: 30 }, { t: 2.6, e: E, rest: true }];
     }, { step: 0.07, turns: 2 });
 
     // Se van: se deshacen uno a uno, los de fuera primero. Al de arriba se le acaba el sitio, baja de un salto, mira a los lados, dice adiós y se va también
     act('death', 3.8, 'hold', (i, R) => {
-        if (i === 7) return [{ t: 0 }, { t: 0.8, e: E, ry: 20 }, { t: 1.4, e: E, ry: -20 }, { t: 1.9, e: E, ry: 0, eye: 1.2, own: 0 }, { t: 2.35, y: 0 }, { t: 2.5, e: O, y: 0, z: -8, arm: 70, sy: 1.1, sx: 0.94 }, { t: 2.72, e: G, z: -17, arm: 0, sy: 0.72, sx: 1.16 }, { t: 2.9, e: O, sy: 1.06, sx: 0.97 }, { t: 3, e: E, ry: 26, eye: 1 }, { t: 3.14, ry: 26 }, { t: 3.24, e: E, ry: 0, arm: 84 }, { t: 3.33, e: E, arm: 50 }, { t: 3.42, e: E, arm: 84 }, { t: 3.52, e: E, eye: NONE, sy: 0.84, sx: 1.06, arm: 10 }, { t: 3.64, e: G, sy: 1.3, sx: 1.16, lick: 2.2 }, { t: 3.7, gone: 1, face: 0 }, { t: 3.8 }];
+        if (i === 7) return [{ t: 0 }, { t: 0.8, e: E, ry: 20 }, { t: 1.4, e: E, ry: -20 }, { t: 1.9, e: E, ry: 0, eye: 1.2 }, { t: 2.35, y: 0 }, { t: 2.5, e: O, y: 0, z: -8, arm: 70, sy: 1.1, sx: 0.94 }, { t: 2.72, e: G, z: -17, arm: 0, sy: 0.72, sx: 1.16 }, { t: 2.9, e: O, sy: 1.06, sx: 0.97 }, { t: 3, e: E, ry: 26, eye: 1 }, { t: 3.14, ry: 26 }, { t: 3.24, e: E, ry: 0, arm: 84 }, { t: 3.33, e: E, arm: 50 }, { t: 3.42, e: E, arm: 84 }, { t: 3.52, e: E, eye: NONE, sy: 0.84, sx: 1.06, arm: 10 }, { t: 3.64, e: G, sy: 1.3, sx: 1.16, lick: 2.2 }, { t: 3.7, gone: 1, face: 0 }, { t: 3.8 }];
         const t0 = [1.5, 0.95, 1.15, 0.6, 0.75, 0.1, 0.3][i], q = i === 0 ? 0.85 : 0.6;
         return [{ t: 0 }, { t: t0, e: E, sy: 1.04, sx: 0.99 }, { t: t0 + q * 0.5, e: E, sy: 0.8, sx: 1.06, eye: 0.45, arm: -16, lick: 1.4 }, { t: t0 + q * 0.8, e: E, sy: 0.42, sx: 1.14, eye: NONE, lick: 2.4, mist: 1.5 }, { t: t0 + q, e: G, sy: 0.16, sx: 0.9, lick: 3.4, mist: 1.2 }, { t: t0 + q + 0.05, gone: 1, face: 0 }, { t: Math.min(3.7, t0 + q + 0.5), e: E, mist: NONE }, { t: 3.8 }];
     }, { step: 0.09, turns: 2 });

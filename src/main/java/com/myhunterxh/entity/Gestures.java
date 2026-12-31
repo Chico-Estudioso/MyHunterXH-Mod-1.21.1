@@ -17,7 +17,7 @@ public final class Gestures {
     /** Lo que se espera a que acabe un golpe que ya está cayendo, aunque lo que venga importe más. */
     private static final int WAIT = 8;
     /** Lo más deprisa que coge impulso. Con menos tiempo, mejor que no lo haga. */
-    private static final double HASTE = 2.5;
+    private static final double HASTE = 2.6;
 
     private final CalamityForm form;
     @Nullable private Move now, next;
@@ -85,6 +85,15 @@ public final class Gestures {
 
     public int done(Move move) { return done[move.ordinal()]; }
     public int missed(Move move) { return missed[move.ordinal()]; }
+    /** Lo que ha pedido, con el gesto que sea, y lo que ha pedido sin que se le viera. */
+    public int asked() { return asks(done); }
+    public int unasked() { return asks(missed); }
+
+    private static int asks(int[] all) {
+        int n = 0;
+        for (Move m : Move.values()) if (m.isAsk()) n += all[m.ordinal()];
+        return n;
+    }
 
     /** «BLOW 12 de 14, ASK 3 de 3». */
     @Override

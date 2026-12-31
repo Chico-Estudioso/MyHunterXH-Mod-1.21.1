@@ -162,7 +162,7 @@
         const all = JSON.parse(fs.readFileSync(REPO + 'art_templates/modelos/laminas.json', 'utf8')), c = { ...all[''], ...all[id] }, dir = OUT + id + '_lamina/';
         fs.mkdirSync(dir, { recursive: true });
         fs.readdirSync(dir).forEach(f => fs.unlinkSync(dir + f)); // rmSync borra más tarde, aquí dentro: se llevaría las nuevas
-        const fused = id.endsWith('_fusion'), views = [[0, 6], [90, 6], [180, 8], [35, 16]];
+        const fused = id.endsWith('_fusion'), views = c.vistas || [[0, 6], [90, 6], [180, 8], [35, 16]];
         if (fused) T.wear(); else T.dummy(...c.jugador);
         T.pose(c.pose, 0);
         views.forEach(([turn, tilt], i) => T.shot(dir + 'vista_' + i + '.png', turn, tilt, c.centro, c.alto, 480, 440));
@@ -170,7 +170,7 @@
         for (const [k, a] of c.animaciones.entries()) {
             const length = Animation.all.find(x => x.name === a.id).length, n = 8, loop = Animation.all.find(x => x.name === a.id).loop === 'loop';
             const times = a.tiempos || Array.from({ length: n }, (_, i) => length * i / (loop ? n : n - 1));
-            T.strip(dir + 'anim_' + String(k).padStart(2, '0'), a.id, times, a.giro === undefined ? c.giro : a.giro, a.picado === undefined ? 8 : a.picado, a.centro || c.centro, a.alto || c.alto_animacion, 240, 220);
+            T.strip(dir + 'anim_' + String(k).padStart(2, '0'), a.id, times, a.giro === undefined ? c.giro : a.giro, a.picado === undefined ? 8 : a.picado, a.centro || c.centro, a.alto || c.alto_animacion, c.ancho || 240, 220); // ancho: para lo que ocupa mucho a los lados, con menos fotogramas
         }
         T.undummy();
         T.pose();

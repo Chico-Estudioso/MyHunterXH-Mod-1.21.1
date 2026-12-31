@@ -19,12 +19,14 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 import software.bernie.geckolib.util.Color;
 
 /**
- * Las Calamidades. Salen del foso, o bajan de su campana, y por ahí se van. La que se ha despertado va teñida del color que te llevas si la aguantas, y, si sale del suelo, un poco más grande.
+ * Las Calamidades. Salen del foso, de su campana o del agua de la que cuelgan, y por ahí se van. La que se ha despertado va teñida del color que te llevas si la aguantas, y, si sale del suelo, un poco más grande.
  */
 public class CalamityRenderer extends GeoEntityRenderer<CalamityEntity> {
 
     /** Lo que hay que bajarla para que no asome nada, en bloques, y lo que hay que subirla para meterla en la campana. */
     private static final double DEEP = 18, HIGH = 17;
+    /** A qué altura tiene Numa el agua de la que cuelga, en el taller. */
+    private static final double POOL = 14.5 / 2;
     /** Lo que se tiñe y lo que crece la que está despierta. */
     private static final float TINTED = 0.45F, BIGGER = 1.1F;
     /** Con menos luz que esta no se le ven los gestos. */
@@ -53,9 +55,17 @@ public class CalamityRenderer extends GeoEntityRenderer<CalamityEntity> {
         CalamityForm form = it.form();
         double hidden = it.hidden(partial);
         if (hidden >= 1 || !BeastBodies.has(form.id)) return;
-        float size = CalamityForm.SCALE * (it.isAwake() && !form.fromAbove ? BIGGER : 1);
+        float size = form.size * (it.isAwake() && form.from == CalamityForm.From.PIT ? BIGGER : 1);
         pose.pushPose();
-        pose.translate(0, form.lift + hidden * (form.fromAbove ? HIGH : -DEEP), 0);
+        pose.translate(0, form.lift, 0);
+        switch (form.from) {
+            case PIT -> pose.translate(0, -DEEP * hidden, 0);
+            case BELL -> pose.translate(0, HIGH * hidden, 0);
+            case WATER -> { // el charco se abre y ella se descuelga de él
+                pose.translate(0, POOL * form.size * hidden, 0);
+                size *= (float) (1 - hidden);
+            }
+        }
         pose.scale(size, size, size);
         pose.mulPose(Axis.YP.rotationDegrees(-it.body(partial)));
         super.render(it, yaw, partial, pose, buffers, light);

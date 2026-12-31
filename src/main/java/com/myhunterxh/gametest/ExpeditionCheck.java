@@ -351,8 +351,8 @@ final class ExpeditionCheck {
                     won ? "gana" : "pierde", ticks / 20, hits, percent(low));
             if (shown != null) {
                 MyHunterXH.LOGGER.info("ALIENTO {} gestos: {}", realm.calamity, shown);
-                expect.accept(shown.missed(Move.ASK) == 0, "Expedición: " + realm.calamity + " pide algo sin hacer el gesto: " + shown);
-                expect.accept(!good || shown.done(Move.ASK) > 0 && shown.done(Move.ROAR) == 1 && shown.missed(Move.BLOW) <= shown.done(Move.BLOW), "Expedición: a " + realm.calamity + " no se le ven los gestos: " + shown);
+                expect.accept(shown.unasked() == 0, "Expedición: " + realm.calamity + " pide algo sin hacer el gesto: " + shown);
+                expect.accept(!good || (shown.asked() > 0 || !CalamityForm.of(realm).asks()) && shown.done(Move.ROAR) == 1 && shown.missed(Move.BLOW) <= shown.done(Move.BLOW), "Expedición: a " + realm.calamity + " no se le ven los gestos: " + shown);
             }
             if (good && hits > 0) MyHunterXH.LOGGER.info("ALIENTO {} golpes:{}", realm.calamity, BLOWS);
             expect.accept(good || hits > 0, "Expedición: " + realm.calamity + " no le da a quien se queda quieto");

@@ -89,7 +89,7 @@ public final class BreathEncounter extends StoryEncounter {
     // La estrofa de Nana: por dónde va, y la serie que está enseñando o esperando.
     private int verse;
     private Chant chant;
-    /** Ella, si ya tiene modelo. Aquí se manda todo; ella solo hace el gesto. */
+    /** Ella. Aquí se manda todo; ella solo hace el gesto. */
     @Nullable private CalamityEntity body;
     /** Ya ha gritado a mitad de camino. */
     private boolean roared;
@@ -268,7 +268,10 @@ public final class BreathEncounter extends StoryEncounter {
             case DUNAS -> t % 240 == 206;
             case FRAGUAS -> t % 220 == 65;
             case TIERRA_VIVA -> chant == null && verse % VERSE == 234;
-            default -> true;
+            case MAR_COLGANTE -> t % 260 == 246;
+            case GRIETA -> t % 36 == 34 && (t % 220 < 80 || t % 220 > 170);
+            case SELVA -> t % 300 == 296;
+            default -> t % 100 == 96;
         };
     }
 
@@ -324,11 +327,13 @@ public final class BreathEncounter extends StoryEncounter {
             pockets.clear();
             for (int i = 0; i < (late ? 2 : 3); i++) pockets.add(somewhere(2.7));
             gasAt = ticks() + 74;
+            act(Move.SWEEP, 74);
             seenPockets = false;
             sound(p, "block.fire.extinguish", 1.2F, 0.5F);
             p.displayClientMessage(Component.translatable("expedition.myhunterxh.gas", answer.label(NenCapabilityProvider.get(p))), true);
         }
         if (c >= 205 && t % 30 == 0) {
+            act(Move.BLOW, 26);
             mark(p, under(p, 2.4), 26, 0.5F, ParticleTypes.SPORE_BLOSSOM_AIR);
             if (late) mark(p, somewhere(2.8), 26, 0.5F, ParticleTypes.SPORE_BLOSSOM_AIR);
         }
@@ -343,7 +348,9 @@ public final class BreathEncounter extends StoryEncounter {
         if (t % 100 == 0) PacketDistributor.sendToPlayer(p, new BossCuePacket(maw, 100, 0xFFB85CFF, true));
         if (t % 12 == 0 && maw.contains(p.position())) hurt(p, 0.3F);
         if (t % 3 == 0) level.sendParticles(ParticleTypes.PORTAL, middle.x, middle.y + 1, middle.z, 10, 2.4, 0.8, 2.4, 0.3);
+        if (t % 220 == 30) act(Move.SWEEP, 26); // tira todo el rato; esto es solo que se le vea
         if (t % 36 == 8) {
+            act(Move.BLOW, 26);
             mark(p, under(p, 2.3), 26, 0.5F, ParticleTypes.WITCH);
             if (late) mark(p, somewhere(2.6), 26, 0.5F, ParticleTypes.WITCH);
         }
@@ -363,6 +370,7 @@ public final class BreathEncounter extends StoryEncounter {
             case 0 -> spokes(p, late ? 6 : 4, ParticleTypes.WHITE_ASH);
             case 1 -> rings(p, random.nextBoolean());
             default -> {
+                act(Move.BLOW, 24);
                 mark(p, under(p, 2.6), 24, 0.5F, ParticleTypes.WHITE_ASH);
                 for (int i = 0; i < (late ? 6 : 4); i++) mark(p, somewhere(2.6), 28, 0.5F, ParticleTypes.WHITE_ASH);
             }
@@ -392,11 +400,13 @@ public final class BreathEncounter extends StoryEncounter {
     private void numa(ServerPlayer p, int t, boolean late) {
         int c = t % 260;
         if (c % 52 == 8 && c != 112) { // la que caería a la vez que la mirada no sale
+            act(Move.BLOW, 38);
             reflect(p, under(p, 2.6), 38, 0.5F);
             for (int i = 0; i < (late ? 3 : 1); i++) reflect(p, somewhere(2.6), 42, 0.5F);
         }
         if (c == 30) ask(p, Districts.Answer.EN, 54, false);
         if (c == 120) {
+            act(Move.SWEEP, 50);
             float yaw = (float) Math.toDegrees(Math.atan2(-(p.getX() - middle.x), p.getZ() - middle.z));
             reflect(p, CueArea.cone(middle, yaw, LairPlan.CLEAR + 1, late ? 110 : 90), 50, 0.7F); // más ancha o más rápida, desde el borde no da tiempo a salir
             sound(p, "block.conduit.ambient", 2.0F, 0.6F);
@@ -510,7 +520,7 @@ public final class BreathEncounter extends StoryEncounter {
         return true;
     }
 
-    /** Su cuerpo, o null si esa guarida todavía no tiene. */
+    /** Su cuerpo, o null si aún no ha salido. */
     @Nullable
     public CalamityEntity body() { return body; }
 
@@ -568,7 +578,7 @@ public final class BreathEncounter extends StoryEncounter {
 
     /** Pide una técnica: hay que tenerla puesta cuando se acabe el tiempo. {@code quiet}, además, sin moverse. */
     private void ask(ServerPlayer p, Districts.Answer what, int window, boolean quiet) {
-        act(Move.ASK, window);
+        if (body != null) act(body.form().ask(what), window);
         asked = what;
         askedAt = ticks() + window;
         still = quiet;

@@ -158,7 +158,10 @@ public class CalamityEntity extends Entity implements GeoEntity {
     }
 
     /** Pide quietud, y la da. */
-    private boolean isStill() { return move() == Move.ASK && (form() == CalamityForm.HELLBELL || form() == CalamityForm.NANA) && tickCount - begun < entityData.get(LEAD); }
+    private boolean isStill() {
+        CalamityForm form = form();
+        return (move() == Move.ASK && (form == CalamityForm.HELLBELL || form == CalamityForm.NANA) || move() == Move.ASK_ZETSU && form == CalamityForm.ZOBAE) && tickCount - begun < entityData.get(LEAD);
+    }
 
     private static float yawTo(Vec3 from, Vec3 to) { return (float) Math.toDegrees(Math.atan2(from.x - to.x, to.z - from.z)); }
 
@@ -222,7 +225,7 @@ public class CalamityEntity extends Entity implements GeoEntity {
     @Override public PushReaction getPistonPushReaction() { return PushReaction.IGNORE; }
     @Override protected MovementEmission getMovementEmission() { return MovementEmission.NONE; }
     @Override public boolean shouldRenderAtSqrDistance(double distance) { return distance < 160 * 160; }
-    @Override public AABB getBoundingBoxForCulling() { return AABB.ofSize(position().add(0, 9, 0), 22, 24, 22); }
+    @Override public AABB getBoundingBoxForCulling() { return AABB.ofSize(position().add(0, 9, 0), form().reach() * 2, 26, form().reach() * 2); }
     /** Si dos personas aguantan a la vez en la misma guarida, cada una ve a la suya. */
     @Override public boolean broadcastToPlayer(ServerPlayer p) { return p.getId() == entityData.get(TARGET) || !(StoryEncounters.current(p) instanceof BreathEncounter); }
     /** La luz se la da lo que tiene alrededor del pecho, no el fondo del foso. */

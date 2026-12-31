@@ -232,13 +232,14 @@
     ]
   },
   "ai": {
-    "titulo": "Ai, el gas que concede y cobra (en el juego, al doble de este tamaño)", "propio": true, "centro": [0, 32, 4], "alto": 7.0, "alto_animacion": 9.0, "giro": 24, "jugador": [-78, -36],
+    "titulo": "Ai, el gas que concede y cobra (en el juego, a 2,6 veces este tamaño)", "propio": true, "centro": [0, 26, 12], "alto": 16, "alto_animacion": 10.5, "ancho": 480, "giro": 0, "jugador": [0, 0],
+    "vistas": [[0, 9], [35, 24], [180, 24], [0, 62]], "vistas_texto": "Los ocho en corro: delante, tres cuartos, detrás y desde arriba. En medio va el altar, y ahí se aguanta",
     "animaciones": [
-      { "id": "idle", "texto": "idle, en bucle: cada uno va a lo suyo; uno se hunde y sale por otro lado", "tiempos": [0, 1.2, 3.1, 4.6] },
-      { "id": "attack", "texto": "attack: saltan y se zambullen (aquí no hay suelo que los tape); el grande da en el suelo (1,3 s, los 26 tics de lo que cae bajo tus pies)", "tiempos": [0.4, 1, 1.3, 1.9] },
-      { "id": "cast", "texto": "cast: cogen aire, se hinchan y se sueltan (3,7 s, 74 tics): solo quedan los ojos", "tiempos": [1.1, 3.5, 3.72, 3.95] },
-      { "id": "phase2", "texto": "phase2: se juntan todos en uno (1,5 s) y los vuelve a soltar", "tiempos": [0.8, 1.5, 2.15, 2.35] },
-      { "id": "death", "texto": "death: se van deshaciendo; el último se despide", "tiempos": [1.2, 2.3, 3.2, 3.62] }
+      { "id": "idle", "texto": "idle, en bucle: cada uno va a lo suyo; uno se hunde y sale por otro lado", "picado": 14, "tiempos": [0, 1.2, 3.1, 4.6] },
+      { "id": "attack", "texto": "attack: saltan y se zambullen (aquí no hay suelo que los tape); el grande da en el suelo (1,3 s, los 26 tics de lo que cae bajo tus pies)", "picado": 14, "tiempos": [0.4, 1, 1.3, 1.9] },
+      { "id": "cast", "texto": "cast: cogen aire, se hinchan y se sueltan (3,7 s, 74 tics): solo quedan los ojos", "picado": 14, "tiempos": [1.1, 3.5, 3.72, 3.95] },
+      { "id": "phase2", "texto": "phase2: se zambullen, se le meten todos al grande (1,5 s) y vuelven a salir cada uno en su sitio", "picado": 14, "tiempos": [0.4, 0.85, 1.5, 2.2] },
+      { "id": "death", "texto": "death: se van deshaciendo; el último, el que iba arriba, se despide", "picado": 14, "tiempos": [0.9, 1.9, 2.72, 3.42] }
     ]
   },
   "pap": {
