@@ -30,6 +30,10 @@ Lo aprendido con la Roca del Jajanken, para que los demás salgan antes y con la
 
 *El quinto lote: las agujas, los hilos y lo que engaña. Fuera del juego.*
 
+![Los seis del sexto lote](../img/hatsu-lote6.jpg)
+
+*El sexto lote: los seis de nacimiento. Fuera del juego.*
+
 **Cada Hatsu se escribe una sola vez.** Su dibujo no sabe nada de Minecraft: pide las cosas a un `Stage`. Uno es el ensayo, que hace las fotos y los vídeos; el otro es el juego (`client/render/hatsu/HatsuStage`). Así lo que se enseña fuera es lo
 que sale dentro.
 
@@ -209,6 +213,8 @@ Cuando el autor diga que sí a uno:
 | `NenProjectile.drawnAmong(id)` | Uno de muchos (las balas, las estrellas): no dice nada. Quien mira sigue cada bala él solo, y el suelo se abre en el momento |
 | `.again()` | El segundo toque |
 | `.pulse()` | **Uno por golpe en los que se mantienen.** Si pasa segundo y medio sin ninguno, el dibujo se acaba solo |
+| `.touch()` | En los que se mantienen, a quién le está dando ahora, sin que sea un golpe. Uno cada cuatro ticks, y el rayo se para en él (Rayo vital) |
+| `.mode(n)` | Cuál de sus maneras: barrena o látigo, o cuál de los cuatro brazos. Llega en `c.mode` |
 | `.crater(…)` | El agujero, y cuántos ticks después se abre. Si ahí solo hay aire o hierba, se le dice al dibujo que no hay agujero (`HatsuImpact.digs`) |
 | `.opened(centro, radio)` | El agujero lo abren otros (las estrellas, al caer): solo dice cuánto, para dibujarlo |
 | `HatsuLook.sparks(…)` | Las chispas de una pieza que usan varios (una zona, una atadura): solo se quitan si el que la usa ya tiene dibujo |
@@ -224,6 +230,10 @@ Cuando el autor diga que sí a uno:
 | `owns()` | Lo que dura es de quien lo lanza, aunque de paso le dé a alguien: que ese muera no lo acaba (la Descarga Eléctrica) | No |
 | `busy(c)` | Hasta cuándo manda en el cuerpo y en el aura de quien lo lanza | Hasta que acaba |
 | `bites()` | De los que se mantienen: solo hace su gesto si el golpe le da a alguien | No: en todos |
+| `warms()` | De los que se mantienen: lo que crece la carga por segundo entre un golpe y otro. Empieza en frío (Rayo vital) | 0: siempre igual |
+| `throwsAgain(n)` | Con ese segundo toque sale algo volando, y el golpe lo manda después su proyectil (la barrena) | No |
+| `holds()` | En qué segundo se queda quieto el gesto mientras dura (el brazo estirado del Brazo de cable) | No se para |
+| `late()` | Cuánto espera a apagarse desde que el servidor lo da por acabado. A quien va a rastras se le ve llegar tres tics después (Brazo de cable) | 0 |
 | `swarm()` | Cuántos lanza y se siguen de uno en uno. Llegan en `c.swarm` y `c.down` | 0: ninguno |
 | `pierces()` | Atraviesa a la gente: el dibujo sigue al de verdad, y cada mordisco llega en `c.bites` | No |
 | `merges()` | A cuántos bloques un segundo golpe es el mismo que el primero | 0: son dos |
@@ -241,6 +251,8 @@ Y lo que le llega en `Cast`: `struck` y `others`, a quién ha dado; `landed`, cu
 **Lo que se copia es lo de verdad.** `s.item(dónde, tinte)` dibuja lo que quien lanza lleva en la mano, plano y sin el brillo de lo encantado; `s.icon()` da sus dieciséis por dieciséis puntos; y `Bit.COPY` es el bloque al que se avisó con `.at(…)`.
 
 **El segundo toque puede tener otro gesto:** se dice en `CastFocus.again`. Las esporas se saltan desde el suelo y se tiran con la mano. Si también dura, `.again()` lleva su `.lasts(…)`.
+
+**Lo que pega solo muchas veces** (los Mollogones) manda un `.again()` por golpe, con su `.mode(brazo)` y lo que le queda en `.lasts(…)`. No vuelve a empezar: el dibujo se busca solo el golpe que toca.
 
 ### Lo que se queda vivo
 
@@ -378,11 +390,11 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Rayo vital (`rayo_vital`) | `rayo` | Avanzado | Un rayo liso con un corazón de luz en tu pecho | Se calienta: cada segundo más ancho y más blanco, y tú más apagado |
-| Control de sangre (`control_sangre`) | `hilo` | Avanzado | Gotas que flotan y se juntan en un látigo | Salen de ellos, giran en tu mano y vuelven afiladas |
-| Brazo de cable (`brazo_cable`) | `hilo` | Avanzado | Tu mano suelta con un cable trenzado | Sale con un golpe seco, agarra, y el cable se recoge girando |
-| Marea (`marea`) | `onda` | Avanzado | Una ola con cresta, no un aro | Se levanta de tus pies, avanza entera y rompe al final |
-| Aullido (`aullido`) | `onda` | Avanzado | La cabeza de un lobo de aura sobre la tuya | Echas la cabeza atrás y el aire tiembla en capas |
-| Mollogones del hambre (`mollogones`) | `conjuro` | Avanzado | Cuatro brazos flacos con boca en la palma | Salen de la espalda de dos en dos y no paran de buscar |
+| Rayo vital (`rayo_vital`) · **en el juego** | `rayo` | Avanzado | Un corazón en el pecho y un rayo liso, con dos hebras que lo rodean | Cada segundo más ancho y más blanco, y al corazón se le caen trozos |
+| Control de sangre (`control_sangre`) · **en el juego** | `hilo` | Avanzado | Un aro de espinas de sangre que gira a tu alrededor | Sale de los heridos en arcos; luego, barrena que florece por la espalda o látigo que barre |
+| Brazo de cable (`brazo_cable`) · **en el juego** | `hilo` | Avanzado | Tu mano, enorme y de hierro, con un cable trenzado y un carrete | Sale con un golpe seco, agarra, y el carrete se lo trae echando chispas |
+| Marea (`marea`) · **en el juego** | `onda` | Avanzado | Una ola con cresta, no un aro | Se levanta de tus pies, avanza entera y rompe al final |
+| Aullido (`aullido`) · **en el juego** | `onda` | Avanzado | Un lobo de aura sentado detrás de ti, contra la luna | Echa la cabeza atrás, el aire tiembla en capas y la manada los rodea |
+| Mollogones del hambre (`mollogones`) · **en el juego** | `conjuro` | Avanzado | Cuatro brazos flacos con boca en la palma | Salen de la espalda de dos en dos y no paran de buscar |
 
 <!-- fin de las tablas -->

@@ -17,6 +17,8 @@ public final class Cast implements Cloneable {
     public double lasts;
     /** Hasta dónde llega de verdad, en bloques. */
     public double reach;
+    /** Cuál de sus maneras es, si tiene varias, o cuál de sus brazos ha golpeado: lo que diga la técnica. */
+    public int mode;
     public int rgb, seed;
     /** Los saltos del aura, doce por segundo: lo pintado cambia a la vez que ella. */
     public int beat;

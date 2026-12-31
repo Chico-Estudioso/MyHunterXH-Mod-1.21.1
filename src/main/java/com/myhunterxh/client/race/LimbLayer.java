@@ -3,6 +3,7 @@ package com.myhunterxh.client.race;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.client.render.hatsu.HatsuRenderer;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.LimbStrikePacket;
 import com.myhunterxh.race.RaceState;
@@ -65,7 +66,7 @@ public final class LimbLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
     @Override
     public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer p, float walk, float walkSpeed, float partial, float age,
                        float headYaw, float headPitch) {
-        if (p.isInvisible() || p.isSpectator()) return;
+        if (p.isInvisible() || p.isSpectator() || HatsuRenderer.isOn()) return; // con lo 3D puesto los dibuja client/hatsu/LimbsFx
         RaceState s = NenCapabilityProvider.get(p).race();
         float left = s.limbsLeft(p.level().getGameTime()) - partial;
         if (left <= 0) {

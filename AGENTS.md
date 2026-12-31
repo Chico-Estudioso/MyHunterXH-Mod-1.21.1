@@ -36,7 +36,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     deja el Ren contando o la velocidad del Zetsu puesta.
 15. **Postura al cargar**: cada `HatsuTechnique` nueva se añade a `hatsu/CastFocus` o la CI falla.
 16. **Pantallas**: `renderBackground` al principio, `super.render` al final, y todo dentro de 480×270. Una pantalla nueva se añade
-    a `client/dev/ClientCheck`, que la fotografía en la CI (trabajo `cliente`, en seis partes a la vez). Mirar la foto antes de darla por buena.
+    a `client/dev/ClientCheck`, que la fotografía en la CI (trabajo `cliente`, en nueve partes a la vez). Mirar la foto antes de darla por buena.
     Lo que cambie el estado del dibujo (ver a través de la roca) lleva su propio búfer: Iris y otros pintan el compartido más tarde (`NenOreRevealHandler`).
 17. **Bloques de quita y pon** (salas, arenas): con `story/BlockKeeper`, que devuelve también lo que guardaran los cofres.
 18. **Qué toca ahora**: `story/StoryGuide` es la única fuente. Un arco nuevo añade ahí sus pasos.
@@ -160,7 +160,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     usa: carne y sangre, `Blood.gradeOf`; agua, `Water.grade`. Los modelos de las mesas salen de `art_templates/race_tables/generar.py`. Mirar las fotos `piezas-*` y `raza-*-piezas-*`. Para probar: `/hxh raza piezas <nota>`.
 58. **Hatsus de nacimiento** (`race/birth/`, `docs/DISENO-RAZAS.md`): el de una raza nueva es una clase que hereda de `BirthHatsu` y su línea en `Births.register`, con todo lo que pide cualquier Hatsu y sus textos, `birth.myhunterxh.<id>.price` incluido. No tienen tipo, no se
     copian y **no cuentan como aprendidos**: quien quiera saber cuántos Hatsus sabe alguien pregunta a `Births.learned`, no a `getLearnedHatsu`. Lo que se paga sin aura va en `canPay`, `mark` y `price`, y nunca quita la última vida (`bleed`). La recarga que cambia según cómo se use, en
-    `restTicks`. Mirar las líneas `HATSU` de la CI y las fotos `nacimiento-*`. Para probar: `/hxh raza hatsu`.
+    `restTicks`. Mirar las líneas `HATSU` de la CI y las fotos `nacimiento-*` (la pestaña y la barra) y `hatsu-*` (cómo se ven, al final de `cuerpo`). Para probar: `/hxh raza hatsu`.
 60. **El aura** (`client/aura/`, `docs/DISENO-AURA.md`): el dibujo es solo de `AuraPainter`, sin clases de Minecraft y sin azar fuera de su semilla: se mira fuera del juego con `art_templates/aura/probar.py` y se enseña antes de cambiarlo. Una técnica nueva es una `Shape` y su rama
     en `AuraBody`. **Nunca se pinta en el hilo que dibuja el juego** (`AuraSheet`) ni se ve a través de una pared. Lo que se sepa de otro llega por `nen/system/AuraLook`, que vale para jugadores y enemigos: lo que tenga que estar escondido no se manda (el tipo de un enemigo, que es su color,
     solo va a quien lo ha mirado con Gyo: `AuraLook.knows`). Mirar las líneas `AURA` y las fotos `aura-*` de la CI.

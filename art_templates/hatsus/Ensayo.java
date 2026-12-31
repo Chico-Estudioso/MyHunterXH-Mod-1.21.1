@@ -54,6 +54,10 @@ public final class Ensayo {
         double[][] otros = {};
         /** En los que se mantienen, cada cuánto vuelve a hacer algo. */
         double pulso;
+        /** Los que no se cargan pero suben mientras se mantienen: lo que tardan en llegar a lo más alto. */
+        double sube;
+        /** Cuál de sus maneras se enseña, si tiene varias. */
+        int modo;
         /** Quien lo recibe es de los suyos: ni se duele ni se enciende. */
         boolean cura;
         /** Cuándo deja de verse quien lo lanza, y hacia dónde se va andando: cuándo, y hasta qué x y qué z. */
@@ -109,6 +113,8 @@ public final class Ensayo {
         c.t = t;
         c.since = t - start();
         c.charge = (float) (papel.carga > 0 ? Math.max(0, Math.min(full, c.since / papel.carga)) : 1);
+        if (papel.sube > 0) c.charge = (float) clamp(Math.min(t, papel.dura) / papel.sube);
+        c.mode = papel.pulso > 0 ? (int) (Math.max(0, t) / papel.pulso) % 4 : papel.modo;
         c.over = papel.carga > 0 && full >= 1 ? (float) (c.since - papel.carga) : -1;
         c.lasts = papel.dura;
         c.reach = papel.alcance;

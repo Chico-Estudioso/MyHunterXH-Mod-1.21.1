@@ -2,6 +2,7 @@ package com.myhunterxh.race.birth;
 
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.mau.MauEffects;
@@ -11,7 +12,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
@@ -41,9 +41,20 @@ final class Tide extends BirthHatsu {
     public boolean execute(ServerPlayer p, INenCapability cap) {
         Vec3 look = p.getLookAngle();
         Vec3 way = Math.abs(look.y) > 0.98 ? Vec3.directionFromRotation(0, p.getYRot()) : new Vec3(look.x, 0, look.z).normalize();
-        p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.PLAYERS, 1.0F, 0.8F);
-        MauEffects.add(new Wave(p, way, cfg().birthTideRange.get() * farther(cap), scaled(cfg().birthTideDamage.get().floatValue())));
+        HatsuLook.before(() -> HatsuLook.sound(p.serverLevel(), p.position(), SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 1.0F, 0.8F));
+        double range = cfg().birthTideRange.get() * farther(cap);
+        // Para dibujarla se cuenta ya a quién tiene delante; a quién le da, lo dice la ola al llegar.
+        HatsuLook.blow(p, id()).reach(range).all(Aim.near(p.serverLevel(), p.position(), range + 1, p).stream().filter(t -> isAhead(t, p.position(), way, range) && p.hasLineOfSight(t)).toList()).send();
+        MauEffects.add(new Wave(p, way, range, scaled(cfg().birthTideDamage.get().floatValue())));
         return true;
+    }
+
+    /** ¿Lo pilla una ola que ha llegado hasta {@code at}? */
+    private static boolean isAhead(LivingEntity t, Vec3 from, Vec3 way, double at) {
+        Vec3 to = t.position().subtract(from);
+        double flat = to.horizontalDistance();
+        if (flat > at + t.getBbWidth() / 2 || Math.abs(to.y) > TALL) return false;
+        return flat <= 1.2 || (to.x * way.x + to.z * way.z) / flat >= Math.cos(Math.toRadians(HALF));
     }
 
     /** La ola, que sale de sus pies y no se para hasta que se acaba. A cada cual le da una vez. */
@@ -70,10 +81,7 @@ final class Tide extends BirthHatsu {
             if (p.hasDisconnected() || p.level() != level) return false;
             at += PACE;
             for (LivingEntity t : Aim.near(level, from, at + 1, p)) {
-                Vec3 to = t.position().subtract(from);
-                double flat = to.horizontalDistance();
-                if (flat > at + t.getBbWidth() / 2 || Math.abs(to.y) > TALL || hit.contains(t.getId())) continue;
-                if (flat > 1.2 && (to.x * way.x + to.z * way.z) / flat < Math.cos(Math.toRadians(HALF))) continue;
+                if (hit.contains(t.getId()) || !isAhead(t, from, way, at)) continue;
                 hit.add(t.getId());
                 if (!p.hasLineOfSight(t)) continue; // detrás de una pared no llega
                 t.clearFire();
@@ -81,7 +89,7 @@ final class Tide extends BirthHatsu {
                 t.push(way.x * cfg().birthTidePush.get(), 0.35, way.z * cfg().birthTidePush.get());
                 t.hurtMarked = true;
             }
-            draw();
+            HatsuLook.before(this::draw);
             return at < range;
         }
 

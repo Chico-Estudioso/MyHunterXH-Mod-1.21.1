@@ -253,6 +253,10 @@ def tone(cube, face, p, s, t):
         over = p[(long + 1) % 3] + p[(long + 2) % 3] * 0.6 + 0.7 * math.sin(p[long] / size[long] * math.pi)
         strand = (over * 0.9 + noise(name) * 5) % 1.5
         v = 0.60 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + (-0.17 if strand < 0.42 else 0.13 if 0.85 < strand < 1.25 else 0.0) + 0.08 * math.sin(p[long] / size[long] * math.pi)
+    elif mat == "water":  # agua que sube: vetas claras y curvas que siguen la ola, más oscura cuanto más honda
+        side, up = (p[2] if axis == 0 else p[0]), p[1] if axis != 1 else p[2]
+        flow = (side + 1.4 * math.sin(up * 0.55 + noise(name) * 6)) * 0.62
+        v = 0.50 + opt.get("shade", 0.0) + LIGHT[face] * 0.9 + 0.10 * (p[1] / h - 0.5) + (0.26 if flow % 2 < 0.34 else 0.10 if flow % 2 < 0.62 else -0.07 if 1.2 < flow % 2 < 1.6 else 0.0)
     elif mat == "gold":  # oro: liso, con el canto de arriba muy claro, una banda oscura por en medio y un brillo en diagonal
         up = p[1] / h if axis != 1 else (1.0 if face == "up" else 0.0)
         slant = (p[0] + p[2] + p[1] * 0.9 + noise(name) * 11) % 11
