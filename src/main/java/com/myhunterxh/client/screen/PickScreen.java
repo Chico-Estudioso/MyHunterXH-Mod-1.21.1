@@ -47,6 +47,9 @@ public abstract class PickScreen extends NenScreen {
     protected int rowH() { return 20; }
     protected int cols() { return 1; }
 
+    /** ¿Es el título de un apartado? Se dibuja en su fila, pero no se puede elegir. */
+    protected boolean isHead(int i) { return false; }
+
     /** El gesto que se puede apagar desde aquí, o null. Su interruptor va arriba a la derecha. */
     protected QuickUse quick() { return null; }
 
@@ -70,7 +73,7 @@ public abstract class PickScreen extends NenScreen {
 
     private int at(double mx, double my) {
         for (int i = scroll * cols(); i < Math.min(count(), (scroll + visible()) * cols()); i++) {
-            if (hit(mx, my, cellX(i), cellY(i), cellW(), rowH() - GAP)) return i;
+            if (hit(mx, my, cellX(i), cellY(i), cellW(), rowH() - GAP)) return isHead(i) ? -1 : i;
         }
         return -1;
     }
@@ -80,32 +83,52 @@ public abstract class PickScreen extends NenScreen {
 
     /** Elige una fila y la deja a la vista. */
     protected void select(int i) {
-        sel = Math.max(0, Math.min(count() - 1, i));
-        int line = sel / cols();
-        scroll = Math.max(0, Math.min(maxScroll(), Math.max(line - visible() + 1, Math.min(scroll, line))));
+        sel = settle(i);
+        int line = sel / cols(), first = sel > 0 && isHead(sel - 1) ? line - 1 : line; // con el título de su apartado
+        scroll = Math.max(0, Math.min(maxScroll(), Math.max(line - visible() + 1, Math.min(scroll, first))));
+    }
+
+    /** La fila más cercana que se pueda elegir. */
+    private int settle(int i) {
+        int most = count() - 1, at = Math.max(0, Math.min(most, i));
+        while (at < most && isHead(at)) at++;
+        while (at > 0 && isHead(at)) at--;
+        return at;
     }
 
     // ── El interruptor ────────────────────────────────────────────────────────
 
-    private static final int PILL = 22;
+    static final int PILL = 22;
 
-    private boolean isOff() {
+    /** Lo que se enciende y se apaga arriba a la derecha: casi siempre, un gesto. */
+    protected boolean hasSwitch() { return quick() != null; }
+
+    protected boolean isSwitchOff() {
         INenCapability cap = ClientNenData.localPlayer();
         return cap != null && quick().isOff(cap);
     }
 
-    private Component state() { return Component.translatable("quick.myhunterxh." + (isOff() ? "off" : "on")); }
+    protected Component switchText() { return Component.translatable("quick.myhunterxh." + (isSwitchOff() ? "off" : "on")); }
+    protected Component switchTip() { return Component.translatable("quick.myhunterxh." + quick().id + ".what"); }
+    protected void flipSwitch() { NenClientGameEvents.flip(quick()); }
+
     private int pillX() { return left() + W - 8 - PILL; }
 
     protected boolean overSwitch(double mx, double my) {
-        int text = quick() == null ? 0 : this.font.width(state()) + 5;
-        return quick() != null && hit(mx, my, pillX() - text, top() + 4, PILL + text, 12);
+        int text = hasSwitch() ? this.font.width(switchText()) + 5 : 0;
+        return hasSwitch() && hit(mx, my, pillX() - text, top() + 4, PILL + text, 12);
     }
 
     private void drawSwitch(GuiGraphics g, int mouseX, int mouseY) {
-        boolean off = isOff(), hover = overSwitch(mouseX, mouseY);
-        int x = pillX(), y = top() + 5, color = off ? OFF : GOOD;
-        g.drawString(this.font, state(), x - 5 - this.font.width(state()), y + 1, hover ? TEXT : off ? BAD : GOOD, false);
+        boolean off = isSwitchOff(), hover = overSwitch(mouseX, mouseY);
+        int x = pillX(), y = top() + 5;
+        g.drawString(this.font, switchText(), x - 5 - this.font.width(switchText()), y + 1, hover ? TEXT : off ? BAD : GOOD, false);
+        pill(g, x, y, off, hover);
+    }
+
+    /** El interruptor suelto. */
+    static void pill(GuiGraphics g, int x, int y, boolean off, boolean hover) {
+        int color = off ? OFF : GOOD;
         g.fill(x + 1, y, x + PILL - 1, y + 10, hover ? 0xFF3A3450 : 0xFF24202E);
         g.fill(x, y + 1, x + PILL, y + 9, hover ? 0xFF3A3450 : 0xFF24202E);
         int k = off ? x + 1 : x + PILL - 10;
@@ -118,12 +141,12 @@ public abstract class PickScreen extends NenScreen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
         this.renderBackground(g, mouseX, mouseY, partial);
-        if (sel >= count()) sel = Math.max(0, count() - 1);
+        sel = settle(sel); // la lista puede cambiar con la pantalla abierta
         scroll = Math.max(0, Math.min(scroll, maxScroll()));
         int l = left(), t = top();
         frame(g, l, t, W, H, this.title, backLabel(), mouseX, mouseY);
         head(g, l + 8, t + HEAD, W - 16, mouseX, mouseY);
-        if (quick() != null) drawSwitch(g, mouseX, mouseY);
+        if (hasSwitch()) drawSwitch(g, mouseX, mouseY);
         int over = at(mouseX, mouseY);
         for (int i = scroll * cols(); i < Math.min(count(), (scroll + visible()) * cols()); i++) {
             row(g, i, cellX(i), cellY(i), cellW(), rowH() - GAP, i == sel, i == over);
@@ -138,7 +161,7 @@ public abstract class PickScreen extends NenScreen {
         drawActs(g, mouseX, mouseY);
         super.render(g, mouseX, mouseY, partial);
         late(g, over, mouseX, mouseY);
-        if (overSwitch(mouseX, mouseY)) g.renderTooltip(this.font, this.font.split(Component.translatable("quick.myhunterxh." + quick().id + ".what"), 200), mouseX, mouseY);
+        if (overSwitch(mouseX, mouseY)) g.renderTooltip(this.font, this.font.split(switchTip(), 200), mouseX, mouseY);
     }
 
     /** Lo que va por encima de todo: los letreros que salen con el ratón. */
@@ -152,7 +175,7 @@ public abstract class PickScreen extends NenScreen {
         }
         if (overSwitch(mx, my)) {
             click();
-            NenClientGameEvents.flip(quick());
+            flipSwitch();
             return true;
         }
         if (headClick(mx, my)) return true;
@@ -183,7 +206,9 @@ public abstract class PickScreen extends NenScreen {
             default -> 0;
         };
         if (step != 0 && count() > 0) {
-            if (sel + step >= 0 && sel + step < count()) select(sel + step);
+            int next = sel + step;
+            while (next > 0 && next < count() && isHead(next)) next += step;
+            if (next >= 0 && next < count()) select(isHead(next) ? sel : next);
             return true;
         }
         return super.keyPressed(key, scan, mods);

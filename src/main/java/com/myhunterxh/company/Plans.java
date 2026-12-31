@@ -6,6 +6,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.FarmBlock;
+import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -38,7 +39,7 @@ public final class Plans {
             case EMBARCADERO -> 18;
             case PABELLON -> 14;
             case CASA -> 14;
-            case FRAGUA -> 11;
+            case FRAGUA, PRENSA -> 11;
             case HUERTO -> 7;
             default -> 10;
         };
@@ -58,6 +59,7 @@ public final class Plans {
             case ENFERMERIA -> infirmary(p, level);
             case EMBARCADERO -> pier(p, level);
             case PABELLON -> lodge(p, level);
+            case PRENSA -> press(p, level);
         }
         return p;
     }
@@ -316,6 +318,30 @@ public final class Plans {
         if (level < 3) return;
         p.hall(3, 4, 7, 8, 5, 3).hip(2, 3, 8, 9, 10).set(5, 8, 6, ModBlocks.AURA_LANTERN.get());
         p.set(2, 1, 4, Blocks.SMOKER).set(9, 2, 1, Blocks.BONE_BLOCK).set(9, 1, 1, Blocks.BONE_BLOCK).lamp(9, 3, 1);
+    }
+
+    // ── Prensa ────────────────────────────────────────────────────────────────
+
+    /** Un cobertizo de ladrillo abierto por delante, con el émbolo colgando sobre la bandeja; después, la caldera, su chimenea y las tuberías. */
+    private static void press(Plan p, int level) {
+        p.fill(1, 0, 2, 7, 0, 8, Blocks.POLISHED_DEEPSLATE);
+        for (int x = 1; x <= 7; x++) for (int z = 2; z <= 8; z++) {
+            if (x != 1 && x != 7 && z != 8) continue;
+            boolean post = (x == 1 || x == 7) && (z == 2 || z == 5 || z == 8);
+            p.fill(x, 1, z, x, 4, z, post ? Blocks.STRIPPED_DARK_OAK_LOG : Blocks.BRICKS);
+        }
+        p.fill(1, 5, 2, 7, 5, 8, Blocks.SPRUCE_PLANKS).hip(0, 1, 8, 8, 6);
+        path(p, 3, 0, 5, 1);
+        p.core(4, 1, 6, ModBlocks.CALDERA_PRESS.get());
+        p.set(4, 3, 6, Blocks.PISTON.defaultBlockState().setValue(DirectionalBlock.FACING, Direction.DOWN)).set(4, 4, 6, Blocks.WAXED_COPPER_BLOCK);
+        for (int x = 3; x <= 5; x += 2) p.fill(x, 1, 7, x, 4, 7, Blocks.WAXED_CUT_COPPER);
+        p.set(2, 1, 7, Blocks.BARREL).set(6, 1, 7, Blocks.COAL_BLOCK).hang(2, 4, 4).hang(6, 4, 4);
+        p.station(4, 1, 5, SOUTH).flag(1, 4, 1, NORTH).flag(7, 4, 1, NORTH);
+        if (level < 2) return;
+        p.set(4, 1, 7, Blocks.BLAST_FURNACE).fill(4, 2, 7, 4, 9, 7, Blocks.BRICKS).set(4, 10, 7, Blocks.CAMPFIRE).set(6, 2, 7, Blocks.COAL_BLOCK).set(6, 1, 6, Blocks.WATER_CAULDRON);
+        if (level < 3) return;
+        for (int x = 2; x <= 6; x += 4) p.fill(x, 3, 5, x, 3, 7, Blocks.WAXED_COPPER_BLOCK).set(x, 4, 7, Blocks.WAXED_COPPER_GRATE);
+        for (int x = 0; x <= 8; x += 8) p.fill(x, 1, 1, x, 2, 1, Blocks.BRICK_WALL).lamp(x, 3, 1);
     }
 
     // ── Embarcadero ───────────────────────────────────────────────────────────

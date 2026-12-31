@@ -89,7 +89,8 @@ public record SyncNenDataPacket(
         net.minecraft.nbt.CompoundTag stars,
         net.minecraft.nbt.CompoundTag coliseum,
         net.minecraft.nbt.CompoundTag talk,
-        int quickOff
+        int quickOff,
+        String followed
 ) implements CustomPacketPayload {
 
     public static final Type<SyncNenDataPacket> TYPE =
@@ -168,7 +169,8 @@ public record SyncNenDataPacket(
                 cap.stars().save(),
                 cap.coliseum().save(),
                 cap.talk().save(),
-                cap.getQuickOff());
+                cap.getQuickOff(),
+                cap.getFollowed());
     }
 
     /** Aplica los campos recibidos sobre una capability del lado cliente. */
@@ -252,6 +254,7 @@ public record SyncNenDataPacket(
         cap.coliseum().load(coliseum);
         cap.talk().load(talk);
         cap.setQuickOff(quickOff);
+        cap.setFollowed(followed);
         mentorLoyalty.forEach((id, points) -> cap.addMentorLoyalty(id, points - cap.getMentorLoyalty(id)));
     }
 
@@ -372,6 +375,7 @@ public record SyncNenDataPacket(
         buf.writeNbt(p.coliseum);
         buf.writeNbt(p.talk);
         buf.writeVarInt(p.quickOff);
+        buf.writeUtf(p.followed);
     }
 
     private static SyncNenDataPacket decode(RegistryFriendlyByteBuf buf) {
@@ -444,7 +448,8 @@ public record SyncNenDataPacket(
                 buf.readNbt(),
                 buf.readNbt(),
                 buf.readNbt(),
-                buf.readVarInt());
+                buf.readVarInt(),
+                buf.readUtf());
     }
 
     private static List<Integer> readIntList(RegistryFriendlyByteBuf buf) {

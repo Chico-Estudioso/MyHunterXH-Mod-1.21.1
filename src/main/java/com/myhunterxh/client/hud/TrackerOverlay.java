@@ -26,13 +26,17 @@ public final class TrackerOverlay implements LayeredDraw.Layer {
     private static final int TOP = 62;
     private static final int EYE = 0xFFB95AFF;
 
+    static boolean isShown(Minecraft mc) {
+        INenCapability cap = ClientNenData.localPlayer();
+        return mc.player != null && !mc.options.hideGui && cap != null && ClientNenData.tracked() != null && cap.prestige().uses(PrestigeTool.OJO);
+    }
+
     @Override
     public void render(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
-        INenCapability cap = ClientNenData.localPlayer();
+        if (!isShown(mc)) return;
         TrackerPacket seen = ClientNenData.tracked();
-        if (mc.player == null || mc.options.hideGui || cap == null || seen == null || !cap.prestige().uses(PrestigeTool.OJO)) return;
-        int x = g.guiWidth() - W - 6, y = TOP;
+        int x = g.guiWidth() - W - 6, y = MissionOverlay.below(false, TOP);
         Prey near = PreyBook.byId(seen.near()), foe = PreyBook.byId(seen.foe());
         if (near != null) {
             panel(g, x, y, 26);

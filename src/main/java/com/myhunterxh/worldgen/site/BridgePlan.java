@@ -238,7 +238,7 @@ public final class BridgePlan {
         for (int x = -4; x <= 4; x += 4) for (int e = -4; e <= 4; e += 8) p.box(x, 8, z0 + e, x, 9, z0 + e, "iron_bars");
         p.box(3, 7, z0 - 3, 5, 7, z0 - 3, "barrel[facing=up]");
         p.set(5, 7, z0 + 3, "smithing_table");
-        p.hang(0, high - 1, z0, 0, "lantern");
+        p.hang(0, high, z0, 0, "lantern");
         // Almenas, y una torreta en cada esquina.
         for (int x = -TOWER - 1; x <= TOWER + 1; x++) for (int e = -5; e <= 5; e += 10) edge(x, high, z0 + e, e > 0 ? "north" : "south", x);
         for (int z = z0 - 5; z <= z0 + 5; z++) for (int e = -1; e <= 1; e += 2) edge(e * (TOWER + 1), high, z, e > 0 ? "west" : "east", z - z0);

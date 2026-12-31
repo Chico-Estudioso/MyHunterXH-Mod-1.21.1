@@ -1,0 +1,87 @@
+# Las profesiones: cómo se construyen
+
+🟦 **Pedido por el autor el 2026-12-31**, a partir de la [propuesta](PROPUESTA-PROFESIONES.md). Se construye con las respuestas por defecto de OF1 a OF5. **La trama (OF6) espera su confirmación:** la mía está [al final](#la-trama-por-confirmar), y no hay nada de ella en el juego.
+
+## Los grados
+
+Los puntos sin tope de antes pasan a ser **cinco grados**. Con el primero ya se nota la profesión: antes hacía falta un punto.
+
+| Grado | Puntos |
+|---|---|
+| I | Al elegirla |
+| II | 5 |
+| III | 15 |
+| IV | 35 |
+| V | 70 |
+
+Cada una sube con lo suyo, y solo con lo suyo:
+
+| Profesión | Lo que da puntos | Lo que ganas en cada grado |
+|---|---|---|
+| **Cazador** | Estudiar especies, 1 · una alfa, 3 | Lo que sacas de una presa sale mejor |
+| **Cazarrecompensas** | Un encargo de vencer a alguien, 1 · coger vivo a alguien que se busca, de 2 a 6 | Un 5 % más en lo que pagan los encargos |
+| **Forajido** | Un trabajo de las mafias, 1 · llevarte un cofre con sus dueños delante, 2 · cada diez vencidos con Nen, 1 | Un 3 % más de velocidad, y las mafias te pagan un 5 % más |
+| **Cazador de Tesoros** | Abrir el cofre de un campamento o de un sitio con guardia, 2 | Un 6 % más en esos cofres, y ves brillar los que hay cerca sin abrir |
+| **Médico** | Un encargo de llevar algo, 1 · curar 40 de vida a tu grupo, 1 | Te curas antes, y también a tu grupo si está cerca |
+| **Buscador** | Un encargo de explorar, 1 · llegar por primera vez a un sitio con guardia o a una Caldera, 2 | Ves de noche, y el GPS del Teléfono espera menos |
+
+**Ninguna pega más fuerte.** El Cazador pegaba un 4 % más por punto y el Forajido, hasta 4 de daño con su recompensa. Los dos lo cambian por lo de la tabla. La armadura sin tope del Cazador de Tesoros también se va.
+
+Quien ya tuviera puntos los conserva. Los del Forajido, que subían con cada enemigo, se dividen entre diez.
+
+## Cazarrecompensas: a por alguien
+
+No es vencer a cinco con otro nombre. Es **encontrar a una persona, saber cuál es y cogerla viva**.
+
+### 1. El cartel
+
+En el Tablón y en el Ordenador sale una pestaña más, **Buscados**: tres carteles al día. Cada uno dice el apodo, por qué se le busca, lo peligroso que es, de una a cinco calaveras, y lo que pagan vivo y vencido. No dice qué cara tiene: nadie la sabe.
+
+### 2. El rastro
+
+Tres pistas, y con ellas se le distingue: **cómo va vestido, de qué color es su aura y qué lleva siempre en la mano.**
+
+| Parada | Qué hay | Qué sacas |
+|---|---|---|
+| **Quien lo vio** | Alguien que se lo cruzó | Cómo va vestido. Si le aprietas, además te dice dónde está ahora: te ahorras la segunda parada, pero alguien lo avisa |
+| **Donde durmió** | Una hoguera apagada | Lo que se dejó, a simple vista. Y su aura, solo con el Gyo |
+| **Donde está** | Cuatro personas junto al fuego | Hay que señalar a una |
+
+### 3. Señalar
+
+De los cuatro, **cada uno de los otros tres coincide en dos pistas y falla en una**. Con las tres no hay duda; con dos, es a cara o cruz. Se habla con ellos y se dice «eres tú».
+
+- **Si aciertas**, lo coges por sorpresa: empieza sin aura y con menos vida.
+- **Si fallas**, el de verdad tira una bomba de humo y empieza preparado. No se pierde el encargo.
+- **Sin pelear:** en Zetsu y por la espalda, con las esposas en la mano. Si es él, cae sin enterarse.
+
+### 4. Cogerlo vivo
+
+- Al perder dos tercios de la vida **sale corriendo**. Si se te va, hay que buscarlo otra vez, un poco más allá. Solo lo hace una vez.
+- Con poca vida **queda acorralado** unos segundos. Ahí, las **Esposas de Nen**. Si no llegas, se rehace.
+- **Un golpe de más no lo mata de primeras:** lo deja acorralado. Si sigues, ya es cosa tuya, y pagan menos de la mitad.
+
+### 5. Entregarlo, o no
+
+Con las esposas puestas, habla. Y eliges:
+
+| | Qué ganas |
+|---|---|
+| **Entregarlo** | Lo que pone el cartel, los puntos y la reputación de la Asociación |
+| **Dejarlo ir** | Ni Jenny ni puntos. Pero te debe una: en el próximo encargo ya empiezas con una pista |
+
+## La trama, por confirmar
+
+🟨 **Idea mía. No hay nada construido, y no se construye hasta que digas que sí.** Un capítulo por grado, con lo que ya se juega arriba. No toca a nadie de la historia principal ni muere nadie.
+
+**Un cartel sin nombre, sin cara y sin delito, que lleva años en el tablón.** Cada año paga más, y quien lo acepta vuelve diciendo que no lo encontró.
+
+| | Capítulo | Qué pasa |
+|---|---|---|
+| I | **El primer cartel** | Quien te enseña el oficio te da uno fácil. Te enseña a mirar antes de pegar |
+| II | **El que nadie coge** | Encuentras el cartel en blanco. Quien te enseña te dice que lo dejes estar |
+| III | **Los que volvieron** | Buscas a tres personas que lo aceptaron. Ninguna miente bien: todas lo encontraron, y todas lo dejaron ir |
+| IV | **Quién paga** | Sigues el dinero. El cartel lo paga la misma persona a la que buscan |
+| V | **La pregunta** | Lo encuentras. Quería a alguien que preguntara antes de pegar, para dejarle lo que guarda: la lista de la gente que fue buscada sin haber hecho nada. Tu maestra fue la primera que lo dejó ir. Lo entregas, o rompes el cartel y sigues tú con la lista |
+
+Personajes nuevos: **quien te enseña** y **quien está en el cartel**. Sin nombre hasta que los pongas tú.

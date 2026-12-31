@@ -123,9 +123,9 @@ public final class ModBlocks {
         }
     }
 
-    /** La Prensa de La Caldera. No se rompe ni se empuja: es de la fábrica. */
+    /** La Prensa. La de La Caldera no deja romperla {@code caldera.Towns}: es de la fábrica. La de un clan, sí, y no suelta nada. */
     public static final DeferredBlock<com.myhunterxh.block.CalderaPressBlock> CALDERA_PRESS = BLOCKS.registerBlock("caldera_press", com.myhunterxh.block.CalderaPressBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F).noLootTable().noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(8.0F, 3600000.0F).noLootTable().noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
                     .sound(SoundType.METAL).lightLevel(s -> 8));
     public static final DeferredItem<BlockItem> CALDERA_PRESS_ITEM = ModItems.ITEMS.registerSimpleBlockItem("caldera_press", CALDERA_PRESS);
 
