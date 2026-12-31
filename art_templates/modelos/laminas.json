@@ -231,6 +231,21 @@
       { "id": "death", "texto": "death: no muere, se vuelve a dormir; deja caer los brazos y la bola se le vence sobre el pecho", "tiempos": [0, 0.5, 1, 1.4, 1.8, 2.2, 2.6, 3.2] }
     ]
   },
+  "zobae": {
+    "titulo": "Zobae, la que no deja morir (en el juego, al doble de este tamaño)", "propio": true, "centro": [0, 34, 0], "alto": 5.4, "alto_animacion": 6.4, "giro": 24, "jugador": [-46, -20],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: se muerde el brazo, tira, mastica y vuelve; donde ha mordido se cierra solo", "tiempos": [0, 0.4, 0.55, 1.05, 1.38, 1.6, 2.2, 3.7] },
+      { "id": "attack", "texto": "attack: suelta el brazo, sube los dos y los deja caer entre los pies (24 y 28 tics)", "tiempos": [0, 0.25, 0.75, 0.98, 1.2, 1.36, 1.6, 2] },
+      { "id": "cast", "texto": "cast: se hace un ovillo y se abre de golpe con un grito (30 tics)", "tiempos": [0, 0.7, 1.12, 1.35, 1.5, 1.66, 1.9, 2.3] },
+      { "id": "ask_ten", "texto": "ask_ten: en calma, los brazos en las rodillas y las palmas hacia arriba", "tiempos": [0, 0.3, 0.62, 1.5] },
+      { "id": "ask_ren", "texto": "ask_ren: se encoge y revienta hacia arriba", "tiempos": [0.3, 0.62, 1.2, 1.5] },
+      { "id": "ask_zetsu", "texto": "ask_zetsu: se abraza y se apaga entera", "tiempos": [0, 0.35, 0.8, 1.6] },
+      { "id": "ask_ken", "texto": "ask_ken: los antebrazos cruzados delante", "tiempos": [0, 0.35, 0.62, 1.5] },
+      { "id": "ask_ryu", "texto": "ask_ryu: la luz pasa de un brazo a otro", "tiempos": [0.62, 1.05, 1.35, 2.05] },
+      { "id": "phase2", "texto": "phase2: se muerde de verdad, tira y se le encienden todos (30 tics)", "tiempos": [0, 0.3, 0.5, 0.92, 1.2, 1.5, 1.72, 2.2] },
+      { "id": "death", "texto": "death: suelta el brazo, los mordiscos se cierran uno a uno y se duerme", "tiempos": [0, 0.4, 0.8, 1.5, 2.05, 2.25, 2.6, 3.2] }
+    ]
+  },
   "numa": {
     "titulo": "Numa, la que mira (en el juego, al doble de este tamaño)", "propio": true, "centro": [0, 60, 0], "alto": 9.4, "alto_animacion": 10, "giro": 20, "jugador": [-38, -10],
     "animaciones": [

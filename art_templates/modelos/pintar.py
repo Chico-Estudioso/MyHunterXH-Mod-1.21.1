@@ -105,6 +105,18 @@ def burning(cube, p):
     return hot, gone, along, mid, half
 
 
+def ragged(cube, face, p):
+    """Tela rota: el bajo («down»), o lo de arriba («up»), acaba en picos y con algún agujero."""
+    size, axis = cube["size"], {"east": 0, "west": 0, "up": 1, "down": 1, "north": 2, "south": 2}[face]
+    end = p[1] if cube["opt"]["torn"] == "down" else size[1] - p[1]
+    if axis == 1:
+        return end < 0.5
+    side, name = p[2] if axis == 0 else p[0], cube["name"]
+    tooth = abs((side + 5 * noise(name, face, "corte")) / 2.6 % 1.0 - 0.5) * 2
+    deep = min(4.5, size[1] * 0.4) * (0.25 + 0.75 * noise(name, face, "pico", int(side / 1.3))) * tooth
+    return end < deep or (size[1] > 6 and noise(name, face, "roto", int(p[1] / 1.2), int(side / 1.2)) < 0.03)
+
+
 def ringed(cube, p):
     """Un aro de sonido: si este punto es de alguno. rings: [desde, hasta], del centro (0) al borde (1). Los cantos de la lámina no se pintan."""
     wide = cube["size"].index(1)
@@ -360,6 +372,15 @@ def tone(cube, face, p, s, t):
         turn = p[2] + 0.8 * math.sin((p[0] + p[1] * 0.6) * 0.7 + noise(name) * 6) + 0.5 * math.sin(p[1] * 0.9)
         k = (turn * 0.62) % 1.0
         v = 0.56 + opt.get("shade", 0.0) + LIGHT[face] * 1.3 + (-0.24 if k < 0.2 else 0.12 if 0.45 < k < 0.8 else 0.0) + 0.05 * (n - 0.5)
+    elif mat == "scorch":  # piel ennegrecida: lisa y con volumen, como un músculo, con costras más oscuras de borde desigual y grietas finas que se quedan a medias
+        long = max(range(3), key=lambda a: size[a])
+        k = [i for i in range(3) if i not in (axis, long)][0] if long != axis else (0 if axis != 0 else 2)
+        side = abs(p[k] / size[k] - 0.5) * 2
+        cell, near, gap = facets(cube, flat(p, face), 5.2)
+        crust = noise(name, "costra", *cell) > 0.62
+        v = 0.58 + opt.get("shade", 0.0) * 1.3 + LIGHT[face] * opt.get("sun", 1.5) - 0.20 * side ** 4 + 0.16 * (p[1] / h - 0.5) + 0.05 * (n - 0.5) + (0.05 if noise(name, axis, "hebra", int(p[k] * SCALE), int(p[long] / 5)) > 0.8 else 0.0)
+        v -= 0.15 if crust and gap > 0.8 else 0.0
+        v += 0.11 if crust and 0.8 >= gap > 0.25 else -0.26 if gap < 0.5 and noise(name, "grieta", *sorted((cell, near))) > 0.66 else 0.0
     elif mat == "jet":  # negro y pulido: casi sin luz, menos un brillo cuadrado arriba y su reflejo por abajo
         up = p[1] / h if axis != 1 else 1 - p[2] / d if face == "up" else p[2] / d
         side = p[0] / w if axis != 0 else p[2] / d
@@ -504,6 +525,9 @@ def main():
                     art[y, x] = (k, k, k, 255)
                     if cube["mat"] == "smoke" and edge(p, cube["size"], AXIS[face]) < 0.8 and noise(cube["name"], face, "hueco", x, y) < 0.42:
                         art[y, x] = 0  # los bordes del humo, comidos
+                        continue
+                    if cube["opt"].get("torn") and ragged(cube, face, p):
+                        art[y, x] = 0
                         continue
                     if cube["mat"] == "flame":
                         hot, gone, *_ = burning(cube, p)

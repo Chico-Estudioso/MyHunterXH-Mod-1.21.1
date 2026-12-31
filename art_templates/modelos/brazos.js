@@ -6,7 +6,7 @@
 //     right.aim(mano, [subida, lado, ladeo], cuerpo)     → los tres rumbos de serpiente.js: brazo, antebrazo y lo que lleva en la mano
 //     right.poses(descanso, [[t, mano, rumbo, curva, cuerpo], …])   → las pistas de los tres huesos
 //
-// hint: hacia dónde sale el codo. cuerpo: { r: giro, p: lo que se ha movido } del hueso del que cuelga el hombro. Si la mano no llega, se estira hacia ella.
+// hint: hacia dónde sale el codo (en un momento suelto se puede cambiar con cuerpo.hint). cuerpo: { r: giro, p: lo que se ha movido } del hueso del que cuelga el hombro. Si la mano no llega, se estira hacia ella.
 'use strict';
 const s = require('./serpiente');
 const RAD = Math.PI / 180, STILL = { r: [0, 0, 0], p: [0, 0, 0] };
@@ -19,7 +19,7 @@ const arm = ({ name, at, pivot, len, hint }) => {
     const shoulder = body => { const B = s.matrix(body.r), v = sub(at, pivot); return plus(plus(B.map(r => dot(r, v)), pivot), body.p); };
     const aim = (hand, end, body = STILL) => {
         const from = shoulder(body), d = sub(hand, from), far = Math.min(size(d), (a + b) * 0.995), u = d.map(v => v / size(d));
-        const out = plus(hint, u, -dot(hint, u)), k = Math.max(-1, Math.min(1, (a * a + far * far - b * b) / (2 * a * far))), elbow = plus(u.map(v => v * a * k), out.map(v => v / size(out)), a * Math.sqrt(1 - k * k));
+        const bend = body.hint || hint, out = plus(bend, u, -dot(bend, u)), k = Math.max(-1, Math.min(1, (a * a + far * far - b * b) / (2 * a * far))), elbow = plus(u.map(v => v * a * k), out.map(v => v / size(out)), a * Math.sqrt(1 - k * k));
         return [heading(elbow), heading(sub(u.map(v => v * far), elbow)), end];
     };
     const poses = (rest, list) => {
