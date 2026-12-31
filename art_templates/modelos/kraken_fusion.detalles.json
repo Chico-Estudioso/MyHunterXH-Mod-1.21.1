@@ -1,0 +1,4 @@
+[
+  {"cube": "right_eye", "face": "east", "at": [1, 1], "ink": {"#": 46, "o": -255}, "rows": [".oooooo.", "oooooooo", "oooooooo", "o######o", "o######o", "oooooooo", "oooooooo", ".oooooo."]},
+  {"cube": "left_eye", "face": "west", "at": [1, 1], "ink": {"#": 46, "o": -255}, "rows": [".oooooo.", "oooooooo", "oooooooo", "o######o", "o######o", "oooooooo", "oooooooo", ".oooooo."]}
+]

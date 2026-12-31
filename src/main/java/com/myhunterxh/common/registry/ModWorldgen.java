@@ -2,6 +2,7 @@ package com.myhunterxh.common.registry;
 
 import com.mojang.serialization.MapCodec;
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.worldgen.CalderaPlacement;
 import com.myhunterxh.worldgen.continent.ContinentFeature;
 import com.myhunterxh.worldgen.continent.ContinentPlacement;
 import com.myhunterxh.worldgen.island.AwayFromSitesFilter;
@@ -21,7 +22,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
 
-/** Piezas propias del generador de Pórpora: la isla y el Continente que la rodea. Los JSON de {@code data/myhunterxh/worldgen} las usan. */
+/** Piezas propias del generador: la isla de Pórpora, el Continente que la rodea y dónde van las Calderas. Los JSON de {@code data/myhunterxh/worldgen} las usan. */
 public final class ModWorldgen {
 
     private ModWorldgen() {}
@@ -51,6 +52,8 @@ public final class ModWorldgen {
             PLACEMENTS.register("island_site", () -> () -> IslandSitePlacement.CODEC);
     public static final Supplier<StructurePlacementType<ContinentPlacement>> CONTINENT_PLACEMENT =
             PLACEMENTS.register("continent", () -> () -> ContinentPlacement.CODEC);
+    public static final Supplier<StructurePlacementType<CalderaPlacement>> CALDERA_PLACEMENT =
+            PLACEMENTS.register("caldera", () -> () -> CalderaPlacement.CODEC);
     public static final Supplier<PlacementModifierType<AwayFromSitesFilter>> AWAY_FROM_SITES =
             MODIFIERS.register("away_from_sites", () -> () -> AwayFromSitesFilter.CODEC);
 

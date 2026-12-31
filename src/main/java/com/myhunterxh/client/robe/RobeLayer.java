@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.HumanoidArm;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -35,8 +36,13 @@ public final class RobeLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
                        float headYaw, float headPitch) {
         RobeDesign design = RobeLooks.worn(p);
         if (design == null || p.isInvisible() || p.isSpectator()) return;
-        MODEL.render(getParentModel(), design.cut(), design.collar(), pose, buffers.getBuffer(RenderType.entityCutoutNoCull(RobeLooks.texture(p, design))), light,
-                LivingEntityRenderer.getOverlayCoords(p, 0.0F));
+        PlayerModel<AbstractClientPlayer> body = getParentModel();
+        ResourceLocation cloth = RobeLooks.texture(p, design);
+        int overlay = LivingEntityRenderer.getOverlayCoords(p, 0.0F);
+        MODEL.render(body, design.cut(), pose, buffers.getBuffer(RenderType.entityCutoutNoCull(cloth)), light, overlay);
+        if (!body.rightLeg.visible || !body.leftLeg.visible) return;
+        RobeModel.cloth(RobeModel.joint(body.body), RobeModel.joint(body.head), RobeModel.joint(body.rightLeg), RobeModel.joint(body.leftLeg), Sway.of(p, partial),
+                design.collar(), pose.last(), buffers.getBuffer(RenderType.entityCutout(cloth)), light, overlay);
     }
 
     @SubscribeEvent

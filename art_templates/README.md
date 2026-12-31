@@ -43,6 +43,7 @@ Esta carpeta **NO se empaqueta en el mod** (está fuera de `src/`); es solo mate
 
 ## Lo que se genera con código
 
+- **`items/`** — los objetos de los primeros meses, los marcos de las cartas, las reliquias y cuatro efectos. `python3 art_templates/items/generar.py` los escribe en su sitio; con un nombre de archivo detrás, hace además una lámina con todos. Si retocas uno a mano, quítalo de ahí para que no lo pise.
 - **`fusion_icons/`** — iconos de la forma híbrida.
 - **`sounds/`** — los sonidos del mod. `python3 art_templates/sounds/generar.py` los escribe en su sitio; `--lista` dice cuánto dura y cuánto suena cada uno.
 - **`player_animations/`** — los gestos y posturas del jugador, en primera y en tercera persona. Se abren con Blockbench.

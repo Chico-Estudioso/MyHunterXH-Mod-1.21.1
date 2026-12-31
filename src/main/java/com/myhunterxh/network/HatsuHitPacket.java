@@ -20,8 +20,9 @@ import java.util.List;
  * @param ground   el centro del bloque donde se abre el suelo
  * @param crater   hasta dónde se abre, o 0
  * @param lasts    lo que se le queda a quien lo recibe, en ticks
+ * @param mode     cuál de sus maneras es, si tiene varias, o cuál de sus brazos ha golpeado. En uno que se mantiene, {@link #TOUCH} si solo lo toca
  */
-public record HatsuHitPacket(int entityId, String technique, int color, When when, float charge, int targetId, Vec3 at, List<Integer> others, float reach, Vec3 ground, int crater, int lasts)
+public record HatsuHitPacket(int entityId, String technique, int color, When when, float charge, int targetId, Vec3 at, List<Integer> others, float reach, Vec3 ground, int crater, int lasts, int mode)
         implements CustomPacketPayload {
 
     /** Ha salido y va por el aire, ha dado, es el segundo toque, es uno de los golpes de uno que se mantiene, o se ha acabado antes de tiempo. */
@@ -31,6 +32,8 @@ public record HatsuHitPacket(int entityId, String technique, int color, When whe
     public static final int WALL = -1;
     /** No ha dado a nadie. */
     public static final int NOBODY = -2;
+    /** Le está dando, pero todavía no es uno de sus golpes: solo cuenta a quién. */
+    public static final int TOUCH = -1;
 
     public static final Type<HatsuHitPacket> TYPE = new Type<>(MyHunterXH.id("hatsu_hit"));
 
@@ -48,9 +51,10 @@ public record HatsuHitPacket(int entityId, String technique, int color, When whe
                 buf.writeVec3(p.ground);
                 buf.writeVarInt(p.crater);
                 buf.writeVarInt(p.lasts);
+                buf.writeVarInt(p.mode);
             },
             buf -> new HatsuHitPacket(buf.readVarInt(), buf.readUtf(), buf.readInt(), buf.readEnum(When.class), buf.readFloat(), buf.readVarInt(), buf.readVec3(), buf.readList(b -> b.readVarInt()),
-                    buf.readFloat(), buf.readVec3(), buf.readVarInt(), buf.readVarInt()));
+                    buf.readFloat(), buf.readVec3(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt()));
 
     public static void handleClient(HatsuHitPacket payload, IPayloadContext context) { context.enqueueWork(() -> HatsuRenderer.hit(payload)); }
 

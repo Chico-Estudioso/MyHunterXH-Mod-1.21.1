@@ -8,6 +8,7 @@ import com.mojang.blaze3d.vertex.VertexSorting;
 import com.myhunterxh.client.hatsu.Print;
 import com.myhunterxh.client.hatsu.Stage;
 import com.myhunterxh.client.render.NenRenderTypes;
+import com.myhunterxh.client.render.Pixels;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
@@ -20,11 +21,14 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
@@ -41,6 +45,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.WeakHashMap;
 
 /**
  * El escenario de un Hatsu dentro del juego. Lo macizo se dibuja en cuanto se pide, con la luz del sitio; lo que es luz se guarda y se pinta al final, de lejos a cerca.
@@ -50,6 +55,8 @@ final class HatsuStage implements Stage {
 
     /** Hasta dónde se busca el suelo por debajo, en bloques. */
     private static final int DEEP = 8;
+    /** Lo hondo que se abre el suelo, en bloques. */
+    private static final int HOLE = 3;
     /** La parte de la profundidad que se guarda para lo que va en la mano. */
     private static final double HAND_DEPTH = 0.05;
     /** El ángulo con el que Minecraft dibuja la mano, en tangentes. */
@@ -77,6 +84,9 @@ final class HatsuStage implements Stage {
     private int side;
     private boolean inHand;
     private BlockState[] ground;
+    /** El bloque del que se saca copia, o null, y lo que lleva en la mano. */
+    private BlockState copied;
+    private ItemStack held = ItemStack.EMPTY;
     private double brightness;
 
     // ── Preparar y acabar ────────────────────────────────────────────────────
@@ -98,6 +108,8 @@ final class HatsuStage implements Stage {
         skin = who == null ? null : who.getSkin();
         this.side = side;
         this.ground = ground;
+        copied = null;
+        held = ItemStack.EMPTY;
         cam = camera.getPosition();
         cos = Math.cos(yaw);
         sin = Math.sin(yaw);
@@ -109,6 +121,12 @@ final class HatsuStage implements Stage {
         BlockPos at = BlockPos.containing(origin.add(0, 1, 0));
         float sky = mc.level.getBrightness(LightLayer.SKY, at) / 15.0F * (mc.level.getSkyDarken(1) - 0.2F) / 0.8F, block = mc.level.getBrightness(LightLayer.BLOCK, at) / 15.0F;
         brightness = 0.35 + 0.65 * Mth.clamp(Math.max(sky, block), 0, 1);
+    }
+
+    /** De qué bloque se saca copia y qué lleva en la mano. */
+    void carry(BlockState copied, ItemStack held) {
+        this.copied = copied;
+        this.held = held;
     }
 
     /** Lo que se dibuje con {@link #limb} lleva esta piel. */
@@ -240,7 +258,10 @@ final class HatsuStage implements Stage {
             if (inHand && who != null) { pos = BlockPos.containing(who.getEyePosition()); break; }
             pos = pos.above();
         }
-        return LevelRenderer.getLightColor(mc.level, pos);
+        int light = LevelRenderer.getLightColor(mc.level, pos);
+        // Un bloque que se acaba de romper está a oscuras hasta que le llega la luz, un par de imágenes después: mientras, la de encima.
+        for (int up = 0; up < HOLE && light == 0 && !mc.level.getBlockState(pos = pos.above()).isSolidRender(mc.level, pos); up++) light = LevelRenderer.getLightColor(mc.level, pos);
+        return light;
     }
 
     private static final float[] FULL = {0, 0, 1, 0, 1, 1, 0, 1};
@@ -303,7 +324,7 @@ final class HatsuStage implements Stage {
         PoseStack pose = placed(com.myhunterxh.client.hatsu.Space.mul(com.myhunterxh.client.hatsu.Space.move(at), com.myhunterxh.client.hatsu.Space.turn(turn[0], turn[1], turn[2])));
         pose.scale((float) size, (float) size, (float) size);
         pose.translate(-0.5F, -0.5F, -0.5F);
-        mc.getBlockRenderer().renderSingleBlock(ground[what.ordinal()], pose, WORLD, lightAt(at), OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null);
+        mc.getBlockRenderer().renderSingleBlock(what != Bit.COPY ? ground[what.ordinal()] : copied != null ? copied : ground[0], pose, WORLD, lightAt(at), OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null);
     }
 
     @Override
@@ -320,6 +341,47 @@ final class HatsuStage implements Stage {
         inHands.add(() -> {
             if (right) renderer.renderRightHand(pose, HAND, light, his);
             else renderer.renderLeftHand(pose, HAND, light, his);
+        });
+    }
+
+    /** Con su propio modelo, en plano, como en el inventario: también el tridente y lo que en la mano tiene bulto. */
+    @Override
+    public void item(double[] m, int tint) {
+        if (held.isEmpty()) return;
+        PoseStack pose = placed(m);
+        pose.scale(16, 16, 16);
+        ItemStack stack = held;
+        int light = lightAt(new double[] {m[3], m[7], m[11]});
+        if (inHand) inHands.add(() -> item(HAND, stack, pose, light, tint));
+        else item(WORLD, stack, pose, light, tint);
+    }
+
+    private void item(MultiBufferSource buffers, ItemStack stack, PoseStack pose, int light, int tint) {
+        MultiBufferSource tinted = type -> new Tinted(buffers.getBuffer(type), tint);
+        mc.getItemRenderer().render(stack, ItemDisplayContext.GUI, false, pose, tinted, light, OverlayTexture.NO_OVERLAY, mc.getItemRenderer().getModel(stack, mc.level, who, 0));
+    }
+
+    /** Lo que se escriba aquí sale teñido. */
+    private record Tinted(VertexConsumer to, int tint) implements VertexConsumer {
+        @Override public VertexConsumer addVertex(float x, float y, float z) { to.addVertex(x, y, z); return this; }
+        @Override public VertexConsumer setColor(int r, int g, int b, int a) { to.setColor(r * (tint >> 16 & 255) / 255, g * (tint >> 8 & 255) / 255, b * (tint & 255) / 255, a); return this; }
+        @Override public VertexConsumer setUv(float u, float v) { to.setUv(u, v); return this; }
+        @Override public VertexConsumer setUv1(int u, int v) { to.setUv1(u, v); return this; }
+        @Override public VertexConsumer setUv2(int u, int v) { to.setUv2(u, v); return this; }
+        @Override public VertexConsumer setNormal(float x, float y, float z) { to.setNormal(x, y, z); return this; }
+    }
+
+    /** El dibujo de cada objeto, ya en dieciséis por dieciséis. Al cambiar de paquete de texturas son otros. */
+    private static final Map<SpriteContents, int[]> ICONS = new WeakHashMap<>();
+
+    @Override
+    public int[] icon() {
+        if (held.isEmpty()) return new int[256];
+        SpriteContents of = mc.getItemRenderer().getModel(held, mc.level, who, 0).getParticleIcon(ModelData.EMPTY).contents();
+        return ICONS.computeIfAbsent(of, k -> {
+            int[] icon = new int[256];
+            for (int i = 0; i < 256; i++) icon[i] = Pixels.get(of.getOriginalImage(), i % 16 * of.width() / 16, i / 16 * of.height() / 16);
+            return icon;
         });
     }
 

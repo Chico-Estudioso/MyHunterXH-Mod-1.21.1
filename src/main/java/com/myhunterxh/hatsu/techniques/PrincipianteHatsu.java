@@ -2,6 +2,7 @@ package com.myhunterxh.hatsu.techniques;
 
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
+import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.entity.NenProjectile;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
@@ -21,6 +22,7 @@ import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.system.MobMinds;
 import com.myhunterxh.particle.AuraParticleOptions;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -273,11 +275,13 @@ public final class PrincipianteHatsu {
                 if (t == null) return fail(p, "target");
                 if (!(t instanceof Mob mob) || !Aim.hostile(mob) || !MobMinds.puppet(p, mob, 160, 60.0F)) return fail(p, "will");
                 mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 1));
-                // Aguja del Manipulador: chispa morada en la palma + estela fina que clava al objetivo.
-                NenFlavor.handBurst(p, new AuraParticleOptions(0x9B30FF), 4);
-                NenFlavor.tetherToEntity(p, mob, Dust.of(0x9B30FF, 0.9F));
-                NenProjectile.needleDart(p, mob, 0x9B30FF); // dardo 3D teledirigido
-                burst(p, mob.position(), 0x9B30FF, 20);
+                NenProjectile.needleDart(p, mob, 0x9B30FF).drawnAmong(id()); // no se ve, pero a quien toca lo confunde
+                HatsuLook.blow(p, id()).on(mob).reach(10.0).lasts(160).send();
+                HatsuLook.before(() -> {
+                    NenFlavor.handBurst(p, new AuraParticleOptions(0x9B30FF), 4);
+                    NenFlavor.tetherToEntity(p, mob, Dust.of(0x9B30FF, 0.9F));
+                    burst(p, mob.position(), 0x9B30FF, 20);
+                });
                 return true;
             }
         });
@@ -294,13 +298,14 @@ public final class PrincipianteHatsu {
                     p.addEffect(new MobEffectInstance(
                             com.myhunterxh.common.registry.ModEffects.MINERAL_SENSE, 6000, 0, false, false));
                     p.displayClientMessage(Component.translatable("hatsu.myhunterxh.nen_vision.on"), true);
+                    HatsuLook.blow(p, id()).reach(NenConfig.COMMON.oreRevealRadius.get()).send();
                     // (Interruptor persistente: NO usa el sistema de "en espera" temporizado; su
                     // cooldown normal regula el encendido/apagado. Ver PlayerNenEvents / markPrimed.)
                 }
-                com.myhunterxh.hatsu.NenFlavor.handBurst(p,
-                        new com.myhunterxh.particle.AuraParticleOptions(type().getColor()), 5);
-                com.myhunterxh.hatsu.NenFlavor.ring(p.serverLevel(), p.getEyePosition(), 0.8,
-                        new com.myhunterxh.particle.AuraParticleOptions(type().getColor()), 18);
+                HatsuLook.before(() -> {
+                    NenFlavor.handBurst(p, new AuraParticleOptions(type().getColor()), 5);
+                    NenFlavor.ring(p.serverLevel(), p.getEyePosition(), 0.8, new AuraParticleOptions(type().getColor()), 18);
+                });
                 return true;
             }
         });
@@ -318,15 +323,6 @@ public final class PrincipianteHatsu {
                 ServerLevel level = p.serverLevel();
                 double range = 15.0 + pct * 15.0;
                 Vec3 impact = Aim.point(p, range);
-                // Estela de viento desde el puño hasta el punto de impacto.
-                Vec3 eye = p.getEyePosition();
-                Vec3 step = impact.subtract(eye);
-                int seg = Math.max(4, (int) (step.length()));
-                for (int i = 1; i <= seg; i++) {
-                    Vec3 q = eye.add(step.scale((double) i / seg));
-                    level.sendParticles(net.minecraft.core.particles.ParticleTypes.SWEEP_ATTACK,
-                            q.x, q.y, q.z, 1, 0.1, 0.1, 0.1, 0.0);
-                }
                 // Estallido: daño + congelación + viento a todo ser vivo cercano al impacto.
                 float dmg = scaledCharged(7.0F, pct);
                 for (LivingEntity t : Aim.near(level, impact, 3.0, p)) {
@@ -336,15 +332,20 @@ public final class PrincipianteHatsu {
                     t.push(push.x * 1.2, 0.5, push.z * 1.2);
                     t.hurtMarked = true;
                 }
-                com.myhunterxh.hatsu.HatsuImpact.crater(level, net.minecraft.core.BlockPos.containing(impact), 7);
-                level.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION,
-                        impact.x, impact.y, impact.z, 6, 1.4, 0.6, 1.4, 0.0);
-                level.sendParticles(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE,
-                        impact.x, impact.y, impact.z, 40, 1.6, 0.8, 1.6, 0.05);
-                level.playSound(null, net.minecraft.core.BlockPos.containing(impact),
-                        com.myhunterxh.common.registry.ModSounds.vanilla("entity.generic.explode"),
-                        net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 0.9F);
-                com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.SWEEP_ATTACK, 4);
+                HatsuLook.blow(p, id()).at(impact).charge(pct).reach(range).crater(BlockPos.containing(impact), 7, 1, 8).send(); // lo que tarda en reventar: VoidFx.BLAST
+                HatsuLook.before(() -> {
+                    // Estela de viento desde el puño hasta el punto de impacto.
+                    Vec3 eye = p.getEyePosition(), step = impact.subtract(eye);
+                    int seg = Math.max(4, (int) step.length());
+                    for (int i = 1; i <= seg; i++) {
+                        Vec3 q = eye.add(step.scale((double) i / seg));
+                        level.sendParticles(ParticleTypes.SWEEP_ATTACK, q.x, q.y, q.z, 1, 0.1, 0.1, 0.1, 0.0);
+                    }
+                    level.sendParticles(ParticleTypes.EXPLOSION, impact.x, impact.y, impact.z, 6, 1.4, 0.6, 1.4, 0.0);
+                    level.sendParticles(ParticleTypes.SNOWFLAKE, impact.x, impact.y, impact.z, 40, 1.6, 0.8, 1.6, 0.05);
+                    HatsuLook.sound(level, impact, ModSounds.vanilla("entity.generic.explode"), 1.0F, 0.9F);
+                    NenFlavor.handBurst(p, ParticleTypes.SWEEP_ATTACK, 4);
+                });
                 return true;
             }
         });

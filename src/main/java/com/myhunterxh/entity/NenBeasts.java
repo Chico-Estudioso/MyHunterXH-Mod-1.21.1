@@ -77,7 +77,10 @@ public final class NenBeasts {
         Vec3 pos = player.position().add(player.getLookAngle().scale(1.5)).add(0, 0, 0);
         beast.moveTo(pos.x, player.getY(), pos.z, player.getYRot(), 0);
         beast.initFromOwner(player, cap.getHunterLevel(), cap.getNenType());
-        if (book.selected() != null) beast.setCustomName(Component.translatable(book.selected().key()));
+        if (book.selected() != null) {
+            beast.setForm(book.selected());
+            beast.setCustomName(Component.translatable(book.selected().key()));
+        }
         if (!level.addFreshEntity(beast)) {
             cap.addAura(cost);
             return;

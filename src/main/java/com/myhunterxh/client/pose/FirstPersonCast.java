@@ -46,6 +46,10 @@ public final class FirstPersonCast {
             event.setCanceled(true);
             return;
         }
+        if (event.getHand() == InteractionHand.OFF_HAND && HatsuRenderer.keeps(player)) {
+            event.setCanceled(true);
+            return;
+        }
         CastPoses.Frame f = HatsuRenderer.isShowing(player) ? null : CastPoses.frame(player, event.getPartialTick());
         // El gesto del Shu cortado a medias devuelve el arma al momento: hay un golpe esperando.
         if (f == null || f.handsPose() == null || f.focus() == CastFocus.EDGE && f.phase() == Phase.STOP) {
@@ -75,7 +79,7 @@ public final class FirstPersonCast {
         Quaternionf camera = mc.getEntityRenderDispatcher().cameraOrientation();
         switch (f.focus()) {
             case PALMS, CLASP -> EnergyRenderer.draw(buffers, new Vector3f(main).add(second).mul(0.5F), camera, 0.62F, f);
-            case BODY, LEAP, STRINGS, RAISE, GUARD -> {
+            case BODY, LEAP, STRINGS, RAISE, GUARD, HOWL -> {
                 EnergyRenderer.draw(buffers, main, camera, 0.5F, f);
                 EnergyRenderer.draw(buffers, second, camera, 0.5F, f);
             }

@@ -10,9 +10,10 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 /**
  * Servidor -> cliente: abre el Teléfono de Cazador con los contactos desbloqueados (CSV de ids),
  * los contactos de jugador (CSV de nombres), las
- * fichas de bestiario descubiertas (CSV de ids de entidad) y lo que toca ahora en la historia ({@code StoryGuide}).
+ * fichas de bestiario descubiertas (CSV de ids de entidad), lo que toca ahora en la historia ({@code StoryGuide}) y si ya le han hablado de La
+ * Caldera, para que salga en el GPS.
  */
-public record OpenHunterPhonePacket(String unlockedContacts, String playerContacts, String bestiary, String story)
+public record OpenHunterPhonePacket(String unlockedContacts, String playerContacts, String bestiary, String story, boolean caldera)
         implements CustomPacketPayload {
 
     public static final Type<OpenHunterPhonePacket> TYPE =
@@ -24,14 +25,15 @@ public record OpenHunterPhonePacket(String unlockedContacts, String playerContac
                 buf.writeUtf(p.playerContacts);
                 buf.writeUtf(p.bestiary);
                 buf.writeUtf(p.story);
+                buf.writeBoolean(p.caldera);
             },
             buf -> new OpenHunterPhonePacket(buf.readUtf(), buf.readUtf(),
-                    buf.readUtf(), buf.readUtf()));
+                    buf.readUtf(), buf.readUtf(), buf.readBoolean()));
 
     public static void handleClient(OpenHunterPhonePacket payload, IPayloadContext context) {
         context.enqueueWork(() ->
                 ClientScreenOpener.openPhone(payload.unlockedContacts, payload.playerContacts,
-                        payload.bestiary, payload.story));
+                        payload.bestiary, payload.story, payload.caldera));
     }
 
     @Override

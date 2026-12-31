@@ -1,6 +1,7 @@
 package com.myhunterxh.mixin;
 
 import com.myhunterxh.client.pose.PlayerPoser;
+import com.myhunterxh.client.robe.Sway;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,6 +24,7 @@ public abstract class PlayerModelMixin {
 
     @Inject(method = SETUP, at = @At("TAIL"))
     private void myhunterxh$castPose(LivingEntity who, float walk, float walkSpeed, float age, float headYaw, float headPitch, CallbackInfo ci) {
+        Sway.plain(((PlayerModel<?>) (Object) this).body);
         if (who instanceof AbstractClientPlayer player) PlayerPoser.apply((PlayerModel<?>) (Object) this, player, walkSpeed, age, headPitch);
     }
 }

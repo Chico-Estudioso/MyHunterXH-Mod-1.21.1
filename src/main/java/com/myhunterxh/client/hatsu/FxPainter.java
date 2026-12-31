@@ -262,6 +262,35 @@ public final class FxPainter {
     }
 
     /** Lado de una corona, y dónde empieza, de 0 a 1 de medio dibujo. */
+    public static final int SPIRAL = 72;
+
+    /** La espiral que duerme: dos brazos claros y dos oscuros que se abren desde el centro. {@code turn}: por dónde va la vuelta, de 0 a 1; {@code on}: lo que lleva desenrollado. */
+    public static void spiral(int[] out, int side, int rgb, float turn, float on) {
+        Arrays.fill(out, 0);
+        int vivid = AuraPainter.tone(rgb, true), pale = AuraPainter.mix(vivid, 0xFFFFFF, 0.75F), dark = AuraPainter.mix(AuraPainter.tone(rgb, false), 0, 0.72F);
+        for (int y = 0; y < side; y++) for (int x = 0; x < side; x++) {
+            float dx = (x + 0.5F) / side * 2 - 1, dy = (y + 0.5F) / side * 2 - 1, r = (float) Math.sqrt(dx * dx + dy * dy);
+            if (r > on) continue;
+            float v = (float) ((Math.atan2(dy, dx) / Math.PI + 2.6 * Math.pow(r, 0.75) * 2 - turn * 2) % 1 + 1) % 1, rim = (on - r) * side / 2;
+            boolean light = v < 0.46F;
+            out[y * side + x] = r < 0.07F ? 0xFFFFFFFF : rim < 1.5F ? AuraPainter.argb(vivid, 0.95F) : light ? AuraPainter.argb(v < 0.08F || v > 0.38F ? vivid : pale, 0.95F) : AuraPainter.argb(dark, 0.80F);
+        }
+    }
+
+    /** Un charco de metal: borde redondo a bultos, claro por el canto, y reflejos que se mueven. */
+    public static void puddle(int[] out, int side, int rgb, int seed, int beat, float reach, float left) {
+        Arrays.fill(out, 0);
+        int vivid = AuraPainter.tone(rgb, true), pale = AuraPainter.mix(vivid, 0xFFFFFF, 0.7F), dark = AuraPainter.mix(vivid, 0x3A1C00, 0.45F);
+        float most = side / 2F - 2;
+        for (int y = 0; y < side; y++) for (int x = 0; x < side; x++) {
+            float dx = x + 0.5F - side / 2F, dy = y + 0.5F - side / 2F, r = (float) Math.sqrt(dx * dx + dy * dy), a = (float) Math.atan2(dy, dx);
+            float edge = most * reach * (0.80F + 0.11F * (float) Math.sin(a * 3 + seed) + 0.09F * (float) Math.sin(a * 7 + seed * 2)) - r;
+            if (edge < 0 || AuraPainter.rnd(seed + x * 31, y) > left * 1.15F) continue;
+            float wave = AuraPainter.noise(dx * 0.10F + beat * 0.05F, dy * 0.16F, seed);
+            out[y * side + x] = AuraPainter.argb(edge < 1 ? dark : edge < 2.2F ? pale : wave > 0.66F ? pale : wave < 0.34F ? dark : vivid, 0.96F);
+        }
+    }
+
     public static final int CORONA = 112;
     public static final float CORONA_HEART = 0.46F;
 

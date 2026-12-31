@@ -11,11 +11,13 @@ const { Legs, at, thin } = require('./patas');
 const { both, keys, fan, chain, ripple, ramp } = require('./gestos');
 
 // La pezuña a lo largo de la vuelta. part: qué parte está en el suelo; stride: píxeles que recorre apoyada. Avanza stride / part por vuelta.
-const gait = (length, part, stride, lift, offset, { mid = 0, flick = 30, cannon = 0, roll = 14 } = {}) => t => {
+const gait = (length, part, stride, lift, offset, { mid = 0, flick = 30, cannon = 0, roll = 14, nail = 0 } = {}) => t => {
+    // nail: lo que sobresalen las uñas por delante del tobillo. Al inclinar el pie, sube lo justo para apoyarse en ellas y no clavarlas.
+    const tip = toe => { const a = Math.max(0, -toe) * Math.PI / 180; return nail ? Math.max(0, nail * Math.sin(a) - 2.6 * (1 - Math.cos(a))) : 0; };
     const u = ((t / length + offset) % 1 + 1) % 1;
-    if (u < part) { const f = u / part; return { z: mid + stride * (f - 0.5), y: 0, toe: f > 0.86 ? -(f - 0.86) / 0.14 * roll : 0, cannon: -cannon * f }; }
-    const f = (u - part) / (1 - part), e = f * f * (3 - 2 * f);
-    return { z: mid + stride * (0.5 - e), y: lift * Math.sin(Math.PI * f) ** 0.9, toe: -roll * (1 - f) - flick * Math.sin(Math.PI * Math.min(1, f * 1.25)), cannon: -cannon * (1 - e) - cannon * 1.4 * Math.sin(Math.PI * f) };
+    if (u < part) { const f = u / part, toe = f > 0.86 ? -(f - 0.86) / 0.14 * roll : 0; return { z: mid + stride * (f - 0.5), y: tip(toe), toe, cannon: -cannon * f }; }
+    const f = (u - part) / (1 - part), e = f * f * (3 - 2 * f), toe = -roll * (1 - f) - flick * Math.sin(Math.PI * Math.min(1, f * 1.25));
+    return { z: mid + stride * (0.5 - e), y: Math.max(tip(toe), lift * Math.sin(Math.PI * f) ** 0.9), toe, cannon: -cannon * (1 - e) - cannon * 1.4 * Math.sin(Math.PI * f) };
 };
 
 // De una postura a otra, según lo que mande el suelo en cada momento.
@@ -30,6 +32,7 @@ const USUAL = {
     walk: { length: 1, part: 0.62, stride: 11, lift: [3.6, 2.6], off: { back_right: 0, front_right: 0.75, back_left: 0.5, front_left: 0.25 }, low: 0.8, bob: 0.45, roll: 1.4, sway: 1, nod: 1, tail: 10 },
     run: { length: 0.56, part: 0.3, stride: 17, lift: [7, 5.5], off: { back_right: 0.0, back_left: 0.9, front_right: 0.62, front_left: 0.5 }, low: 0.7, bob: 1.7, pitch: 6, bend: 1, tail: 12, reach: -3 },
     tailUp: 1, // con -1, al levantarse sube la cola en vez de bajarla: para las largas y bajas, que si no se clavan en el suelo
+    nail: 0, // lo que sobresalen las uñas por delante del tobillo; una pezuña no lo necesita
     toe: 14, flick: 30, // lo que inclina la pezuña al despegar y en el aire; una zarpa, que es más larga, menos
     rear: 58, // lo erguida que va en la ráfaga
 };
@@ -79,7 +82,7 @@ module.exports = (m, character = {}) => {
             chest: { rotation: wave(L, [0, 1.6 * sway, 0]) }, hips: { rotation: wave(L, [0, -2.2 * sway, 0], { phase: 0.1 }) },
         };
         const feet = {};
-        for (const p in off) Object.assign(feet, legs.solve(p, L, L / 32, body, gait(L, part, stride, lift[p.startsWith('back') ? 1 : 0], off[p], { cannon: p.startsWith('back') ? 10 : 0, roll: c.toe, flick: c.flick })));
+        for (const p in off) Object.assign(feet, legs.solve(p, L, L / 32, body, gait(L, part, stride, lift[p.startsWith('back') ? 1 : 0], off[p], { cannon: p.startsWith('back') ? 10 : 0, roll: c.toe, flick: c.flick, nail: c.nail })));
         add('walk', L, true, {
             ...body, ...feet,
             neck: { rotation: wave(L, [3.2 * nod, 0, 0], { turns: 2, phase: 0.2, base: [-4, 0, 0] }) },
@@ -104,7 +107,7 @@ module.exports = (m, character = {}) => {
         const feet = {};
         for (const p in off) {
             const b = p.startsWith('back');
-            Object.assign(feet, legs.solve(p, L, L / 32, body, gait(L, part, stride, lift[b ? 1 : 0], off[p], { mid: b ? reach : 0, flick: c.flick + 16, cannon: b ? 30 : 0, roll: c.toe })));
+            Object.assign(feet, legs.solve(p, L, L / 32, body, gait(L, part, stride, lift[b ? 1 : 0], off[p], { mid: b ? reach : 0, flick: c.flick + 16, cannon: b ? 30 : 0, roll: c.toe, nail: c.nail })));
         }
         add('run', L, true, {
             ...body, ...feet,

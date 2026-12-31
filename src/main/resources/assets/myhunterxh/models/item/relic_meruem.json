@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "myhunterxh:item/refined_nen_crystal"
+    "layer0": "myhunterxh:item/relic_meruem"
   }
 }

@@ -48,6 +48,8 @@ public enum CastFocus {
     RAISE("raise", 5),
     /** Los brazos se cruzan delante del pecho y se abren. */
     GUARD("guard", 5),
+    /** Se encoge, y echa el pecho y la cabeza hacia atrás con los brazos abiertos. */
+    HOWL("howl", 5),
     /** Shu: la palma recorre el arma, de la empuñadura a la punta. */
     EDGE("edge", 8);
 
@@ -60,7 +62,7 @@ public enum CastFocus {
     static {
         put(ROCK, "jajanken_rock");
         put(SLAM, "big_bang_impact");
-        put(FIST, "nen_punch_ranged", "ripper_cyclotron", "skin_fortification", "aura_ward");
+        put(FIST, "nen_punch_ranged", "ripper_cyclotron", "skin_fortification", "aura_ward", "nen_whisper");
         put(PALMS, "nen_ball", "nen_wave", "double_orb", "nen_barrier");
         put(PALM, "lightning_palm", "chain_lightning", "texture_surprise", "bungee_pull",
                 "nen_shield", "scale_powder");
@@ -70,7 +72,7 @@ public enum CastFocus {
                 "blink_step", "nen_roar", "aura_radiation", "smoke_clone");
         put(CLASP, "medical_nen", "nen_regen_boost", "cookie_heal", "nen_absorption", "rhythm_echo", "deme_chan",
                 "gallery_fake", "copy_object", "fake_double", "doctor_blythe", "deep_purple");
-        put(MIND, "nen_vision", "nen_whisper", "aura_sense", "nen_insight", "nen_copy", "aura_reading",
+        put(MIND, "nen_vision", "aura_sense", "nen_insight", "nen_copy", "aura_reading",
                 "spiritual_message");
         put(GROUND, "nen_chain", "frost_nova", "flame_field", "spore_cloud", "smoky_jail");
         mau(LEAP, "enhancer", "enhancer_quimera");
@@ -93,7 +95,7 @@ public enum CastFocus {
         put(PALM, "rayo_vital", "brazo_cable");
         put(STRINGS, "control_sangre");
         put(RAISE, "marea");
-        put(BODY, "aullido");
+        put(HOWL, "aullido");
         put(GUARD, "mollogones");
     }
 
@@ -112,6 +114,9 @@ public enum CastFocus {
 
     /** No se carga: solo tiene {@code .release}. */
     public boolean isQuick() { return peak > 0; }
+
+    /** El segundo toque, si no se hace como el primero: las esporas se saltan desde el suelo y se tiran con la mano; la sangre se llama con las dos y se lanza con una. */
+    public static CastFocus again(HatsuTechnique tech) { return tech.id().equals("spore_cloud") || tech.id().equals("control_sangre") ? THROW : of(tech); }
 
     private static void put(CastFocus focus, String... techniques) {
         for (String t : techniques) BY_TECHNIQUE.put(t, focus);

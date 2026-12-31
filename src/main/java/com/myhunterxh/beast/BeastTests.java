@@ -52,7 +52,7 @@ public final class BeastTests {
             book.choose(Pair.BLOOP);
             NenBeasts.toggle(p);
             var beast = NenBeasts.active(p);
-            h.assertTrue(beast != null && !book.choose(Pair.FENIX), "Cambio sin despedir");
+            h.assertTrue(beast != null && beast.getForm() == Pair.BLOOP && !book.choose(Pair.FENIX), "Cambio sin despedir");
             cap.fusion().setHarmony(Pair.BLOOP, 90);
             cap.innate().setRebirths(1);
             BeastBonds.act(p, Kind.START, Pair.BLOOP.id);

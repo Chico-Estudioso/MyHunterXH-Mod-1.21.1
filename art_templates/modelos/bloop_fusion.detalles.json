@@ -1,0 +1,6 @@
+[
+  {"cube": "right_orbit", "face": "east", "at": [1, 1], "ink": {"k": 40, "#": 40, "o": -250}, "rows": ["kkkkkkkk", "kooooooo", "koo##ook", "kooooook", ".kkkkkk."]},
+  {"cube": "left_orbit", "face": "west", "at": [1, 1], "flip": true, "ink": {"k": 40, "#": 40, "o": -250}, "rows": ["kkkkkkkk", "kooooooo", "koo##ook", "kooooook", ".kkkkkk."]},
+  {"cube": "right_orbit", "face": "north", "at": [0, 1], "ink": {"k": 40, "#": 40, "o": -250}, "rows": ["kkkk", "kook", "k##k", "kook", "kkkk"]},
+  {"cube": "left_orbit", "face": "north", "at": [0, 1], "flip": true, "ink": {"k": 40, "#": 40, "o": -250}, "rows": ["kkkk", "kook", "k##k", "kook", "kkkk"]}
+]

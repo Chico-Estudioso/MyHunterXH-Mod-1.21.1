@@ -7,6 +7,7 @@ una cuadrícula de colores para ver si alguna cara está estirada o del revés.
 """
 import json
 import math
+import os
 import sys
 from functools import lru_cache
 
@@ -85,6 +86,34 @@ def lit_crack(cube, face, p):
     return 0.0 if noise(cube["name"], "luz", *sorted((a, b))) < 0.45 else 1.0 if gap < 0.5 else 0.45 if gap < 1.1 else 0.0
 
 
+def burning(cube, p):
+    """Una pluma que se vuelve fuego: lo encendido que está este punto (0 a 1) y si ya no hay pluma. heat: el calor en la raíz y en la punta."""
+    size, opt, wide = cube["size"], cube["opt"], cube["size"].index(1)
+    flow = {"z": 2, "y": 1, "down": 1}[opt.get("flow", "z")]
+    across = 3 - flow - wide
+    along = p[flow] / size[flow]
+    if opt.get("flow") == "down":
+        along = 1 - along
+    mid, half = p[across] - size[across] / 2, size[across] / 2
+    a, b = opt.get("heat", [0, 1])
+    lick = 0.22 * (noise(cube["name"].replace("left", "right"), "lengua", int((mid + 20) * 1.4)) - 0.5)
+    hot = max(0.0, min(1.0, (a + (b - a) * along + lick - 0.45) / 0.45))
+    gone = False
+    if opt.get("tip"):  # la punta, en llama: se afila y va comida a bocados
+        k = max(0.0, (along - 0.42) / 0.58)
+        gone = abs(mid) > half * (1 - k ** 1.7) + 0.7 * (noise(cube["name"], "bocado", int(p[flow] * 1.1), mid > 0) - 0.42) * (k > 0) + 0.02
+    return hot, gone, along, mid, half
+
+
+def ringed(cube, p):
+    """Un aro de sonido: si este punto es de alguno. rings: [desde, hasta], del centro (0) al borde (1). Los cantos de la lámina no se pintan."""
+    wide = cube["size"].index(1)
+    a, b = [k for k in range(3) if k != wide]
+    x, y = (abs(p[k] / cube["size"][k] * 2 - 1) for k in (a, b))
+    r = max(x, y, (x + y) * 0.73)  # de ocho lados: redondo, pero de cubos
+    return any(i <= r <= j for i, j in cube["opt"].get("rings", [[0.74, 0.98]]))
+
+
 def tone(cube, face, p, s, t):
     size, mat, opt = cube["size"], cube["mat"], cube["opt"]
     w, h, d = size
@@ -134,6 +163,12 @@ def tone(cube, face, p, s, t):
             v += 0.26  # la corona del casco
         elif iy % 2 == 0:
             v -= 0.05
+    elif mat == "beak":  # pico y uñas: liso, con el lomo muy claro, vetas a lo largo y la punta oscura
+        v = LIGHT[face] * 0.7 + 0.60 + opt.get("shade", 0.0) + 0.14 * (p[1] / h - 0.5) - (0.05 if int((p[1] * 2 + p[2] * 0.5)) % 4 == 0 else 0.0)
+        if axis != 1 and p[1] > h - 0.5:
+            v += 0.16
+        if opt.get("tip"):
+            v -= 0.10 * (1 - p[1] / h if h > d else 1 - p[2] / d)
     elif mat == "metal":
         v = LIGHT[face] * 0.4 + (0.60 if p[1] > h - 0.5 else 0.46 if p[1] > 0.5 and h > 1 else 0.36)
     elif mat == "gem":
@@ -154,11 +189,12 @@ def tone(cube, face, p, s, t):
     elif mat == "scales":  # un manto de plumas cortas, en filas que se pisan
         row, col = int((h - p[1]) / 2), (p[2] if axis == 0 else p[0])
         u, down = (col + row % 2) % 2 - 1, (h - p[1]) % 2
-        v = LIGHT[face] * 0.5 + 0.84 - 0.12 * (1 - down / 2) + (0.10 if abs(u) < 0.5 else 0.0)
+        k = opt.get("soft", 1.0)  # menos de 1: el dibujo de las plumas, más suave
+        v = LIGHT[face] * 0.5 + 0.84 + (opt.get("shade", 0.0) if "soft" in opt else 0.0) + k * (-0.12 * (1 - down / 2) + (0.10 if abs(u) < 0.5 else 0.0))
         if down > 1.5 and abs(u) > 0.5 or abs(u) > 0.75 and down > 1:
-            v -= 0.24
+            v -= 0.24 * k
         if axis == 1:
-            v = 0.80 + 0.05 * (noise(name, ix, iz // 3) - 0.5)
+            v = 0.80 + 0.05 * (noise(name, ix, iz // 3) - 0.5) + (opt.get("shade", 0.0) if opt.get("dark") else 0.0)  # dark: también por arriba
     elif mat == "feather":
         flow = {"z": 2, "y": 1, "down": 1}[opt.get("flow", "z")]
         wide = 0 if size[0] > 1 and axis != 0 else 1 if flow == 2 else 2
@@ -176,6 +212,16 @@ def tone(cube, face, p, s, t):
                 v -= 0.05  # las barbas, en espiga
         if along < 0.3:
             v -= 0.16 * (1 - along / 0.3)  # la sombra de las de encima
+    elif mat == "flame":  # pluma que arde: con sus barbas en la raíz y lenguas de luz hacia la punta
+        hot, _, along, mid, half = burning(cube, p)
+        v = LIGHT[face] * 0.5 + opt.get("shade", 0.0) + 0.52 + 0.10 * along
+        if half > 0.6 and abs(mid) < 0.5:
+            v += 0.12
+        elif int((along * 14 - abs(mid) * 0.8) * SCALE) % 5 == 0:
+            v -= 0.07
+        if along < 0.25 and not opt.get("run"):
+            v -= 0.16 * (1 - along / 0.25)
+        v = v * (1 - hot) + hot * (0.90 + 0.12 * hot - 0.10 * (abs(mid) > half - 0.5))
     elif mat == "rock":  # facetas grandes de tonos distintos, juntas oscuras, cantos mordidos con la luz arriba y algún picotazo
         cell, _, gap = facets(cube, flat(p, face), 6.5)
         small, _, thin = facets(cube, [v + 40 for v in flat(p, face)], 3.2)
@@ -209,14 +255,54 @@ def tone(cube, face, p, s, t):
         cx, cy = int(p[0] + p[2]) // 3, int(p[1]) // 3
         if noise(name, "burbuja", face, cx, cy) > 0.86 and int((p[0] + p[2]) * SCALE) % 6 in (2, 3) and int(p[1] * SCALE) % 6 in (2, 3):
             v += 0.16
+    elif mat == "slick":  # piel de pulpo: lisa y mojada, con manchas redondas que se juntan arriba y alguna verruga clara
+        cell, _, gap = facets(cube, flat(p, face), opt.get("spot", 2.6))
+        up = p[1] / h if axis != 1 else (1.0 if face == "up" else 0.0)
+        blot = noise(name, "mancha", *cell) < 0.20 + 0.40 * up
+        v = 0.66 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 - 0.10 * (up - 0.5) - (0.13 if blot and gap > 0.45 else 0.0) + (0.17 if n > 0.965 else 0.0)
+        if min(size) > 2 and axis != 1 and p[1] > h - 0.5:
+            v += 0.12
+    elif mat == "sucker":  # la cara de dentro de un brazo: clara, con ventosas en fila
+        side, along = (p[0], p[2]) if axis == 1 else (p[2] if axis == 0 else p[0], p[1])
+        wide = {0: d, 1: w, 2: w}[axis]
+        rows = max(1, int(wide / 1.5))
+        r = math.hypot((side - (wide - rows * 1.5) / 2) % 1.5 - 0.75, along % 1.5 - 0.75)
+        v = 0.80 + opt.get("shade", 0.0) + LIGHT[face] * 0.3 + (-0.42 if r < 0.3 else 0.14 if r < 0.6 else -0.10)
+    elif mat == "whale":  # piel de ballena vieja: lisa y oscura, con nubes, arañazos finos y claros y el lomo que coge la luz
+        cell = facets(cube, flat(p, face), 5.5)[0]
+        side, up = (p[2] if axis != 2 else p[0]), (p[1] if axis != 1 else p[0])
+        slant = up * 0.9 + side * 0.34 + noise(name, face.replace("west", "east")) * 17
+        row, part = int(slant / 2.6), int((side + 40) / 4.5)
+        v = 0.56 + opt.get("shade", 0.0) + max(LIGHT[face], -0.06) * 1.6 + 0.06 * (noise(name, "nube", *cell) - 0.5)
+        if axis != 1:
+            v -= 0.12 * (p[1] / h - 0.5)  # más clara cuanto más abajo
+            v += 0.10 if p[1] > h - 0.5 and min(size) > 2 else 0.0
+        if noise(name, "arañazo", row, part) > 0.88 and slant % 2.6 < 0.5:
+            v += 0.20
+    elif mat == "pleat":  # la garganta de una ballena: pliegues a lo largo, claros, con el surco oscuro
+        across = (p[0] - w / 2 if axis != 0 else p[1]) + 60
+        k = across % 2
+        v = 0.80 + opt.get("shade", 0.0) + LIGHT[face] * 0.5 + (-0.34 if k < 0.5 else 0.08 if k > 1.4 else 0.0)
+    elif mat == "maw":  # la boca por dentro: negra, con costillas que se hunden hacia la garganta
+        deep = (p[2] if axis != 2 else p[1]) + 60
+        v = 0.05 + opt.get("shade", 0.0) + (0.13 if deep % 3 < 0.5 else 0.05 if deep % 3 < 1.0 else 0.0) + (0.06 if edge(p, size, axis) < 0.5 else 0.0)
+    elif mat == "sonar":  # un aro de sonido en una lámina: lo demás es aire
+        v = 0.92 + opt.get("shade", 0.0) + 0.08 * (noise(name, ix // 2, iy // 2) - 0.5)
     elif mat == "scale":  # escamas: filas que se pisan, cada una con su canto claro y su sombra; por debajo, más oscuras
         long, side = p[2] if axis != 2 else p[1], p[1] if axis == 0 else p[0]
+        long, side = long / opt.get("big", 1), side / opt.get("big", 1)  # big: escamas más grandes, para bichos grandes
         row = int(long / 2)
         u, down = (side + row % 2) % 2 - 1, long % 2
         v = 0.60 + opt.get("shade", 0.0) + LIGHT[face] * 1.3 + 0.10 * (noise(name, row, int((side + row % 2) / 2)) - 0.5)
         v += 0.10 if down < 0.5 and abs(u) < 0.75 else -0.13 if down > 1.5 and abs(u) > 0.25 else 0.0
         if axis == 0:
             v += 0.10 * (p[1] / h - 0.5)
+    elif mat == "skin":  # piel de ala: apagada, con venas que salen del hueso y se abren, y el borde de atrás más claro
+        along, side = p[2] / d, p[0]
+        vein = abs((side + 1.1 * math.sin(p[2] * 0.35 + noise(name) * 6) - p[2] * 0.16) % 3.2 - 1.6)
+        v = 0.50 + opt.get("shade", 0.0) + LIGHT[face] * 0.5 + 0.12 * along + (0.13 if vein < 0.32 else 0.0) - (0.14 * (1 - along / 0.18) if along < 0.18 else 0.0)
+        if d - p[2] < 0.5:
+            v += 0.12
     elif mat == "iron":  # hierro conjurado: claro por arriba, oscuro por debajo y con un reflejo corto
         up = p[1] / h if axis != 1 else (1.0 if face == "up" else 0.0)
         long = max(range(3), key=lambda k: size[k])
@@ -253,6 +339,27 @@ def tone(cube, face, p, s, t):
         over = p[(long + 1) % 3] + p[(long + 2) % 3] * 0.6 + 0.7 * math.sin(p[long] / size[long] * math.pi)
         strand = (over * 0.9 + noise(name) * 5) % 1.5
         v = 0.60 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + (-0.17 if strand < 0.42 else 0.13 if 0.85 < strand < 1.25 else 0.0) + 0.08 * math.sin(p[long] / size[long] * math.pi)
+    elif mat == "water":  # agua que sube: vetas claras y curvas que siguen la ola, más oscura cuanto más honda
+        side, up = (p[2] if axis == 0 else p[0]), p[1] if axis != 1 else p[2]
+        flow = (side + 1.4 * math.sin(up * 0.55 + noise(name) * 6)) * 0.62
+        v = 0.50 + opt.get("shade", 0.0) + LIGHT[face] * 0.9 + 0.10 * (p[1] / h - 0.5) + (0.26 if flow % 2 < 0.34 else 0.10 if flow % 2 < 0.62 else -0.07 if 1.2 < flow % 2 < 1.6 else 0.0)
+    elif mat == "gold":  # oro: liso, con el canto de arriba muy claro, una banda oscura por en medio y un brillo en diagonal
+        up = p[1] / h if axis != 1 else (1.0 if face == "up" else 0.0)
+        slant = (p[0] + p[2] + p[1] * 0.9 + noise(name) * 11) % 11
+        v = 0.74 + opt.get("shade", 0.0) * 0.8 + LIGHT[face] * 0.8 + 0.12 * up - (0.13 if 0.30 < up < 0.45 and h > 3 else 0.0) + (0.26 if slant < 1.0 else 0.12 if 1.6 < slant < 2.2 else 0.0) + (0.20 if edge(p, size, axis) < 0.5 and up > 0.5 else 0.0)
+    elif mat == "page":  # papel escrito: renglones, una figura en medio y el borde comido; por el canto, las hojas
+        v = 0.86 + opt.get("shade", 0.0) + LIGHT[face] * 0.7 + 0.04 * (n - 0.5)
+        if axis != 2:
+            v -= 0.16 if int((p[2]) * SCALE) % 2 else 0.0
+        else:
+            x, y, near = p[0], h - p[1], edge(p, size, axis)
+            if near < 0.6 and noise(name, "borde", int(x * 2), int(y * 2)) > 0.35:
+                v -= 0.14
+            r = math.hypot(x - w / 2, y - h * 0.40)
+            if near > 2 and (abs(r - 6) < 0.45 or abs(r - 4) < 0.3 or r < 5.6 and min(abs(math.sin(math.atan2(y - h * 0.40, x - w / 2) * 3)), 1) < 0.10):
+                v -= 0.50  # la figura
+            elif near > 2 and (y > h * 0.40 + 8 or y < h * 0.40 - 7) and int(y * SCALE) % 4 == 1 and noise(name, "letra", int(x * 1.4), int(y)) > 0.28:
+                v -= 0.36
     elif mat == "cookie":  # galleta: miga desigual, más tostada por los cantos, y alguna grieta
         cell, _, gap = facets(cube, [v + 7 for v in flat(p, face)], 3.4)
         near = edge(p, size, axis)
@@ -265,7 +372,10 @@ def tone(cube, face, p, s, t):
 
 
 # Lo que brilla solo cada material de aura, de 0 a 255, según lo cerca que está del filo y lo claro que es.
-GLOW = {"ice": lambda x, k: 70 + (k > 200) * 110, "fibre": lambda x, k: 70 + (k > 170) * 90, "gum": lambda x, k: 60, "scale": lambda x, k: 130 + (k > 175) * 100, "iron": lambda x, k: 25 + (k > 200) * 90, "edge": lambda x, k: int(60 + 190 * x ** 2), "light": lambda x, k: 120, "smoke": lambda x, k: 20 + (k > 150) * 45, "cloth": lambda x, k: 26, "bisque": lambda x, k: 40}
+GLOW = {"gold": lambda x, k: 60 + (k > 215) * 100, "page": lambda x, k: 60, "ice": lambda x, k: 70 + (k > 200) * 110, "fibre": lambda x, k: 70 + (k > 170) * 90, "gum": lambda x, k: 60, "scale": lambda x, k: 130 + (k > 175) * 100, "iron": lambda x, k: 25 + (k > 200) * 90, "edge": lambda x, k: int(60 + 190 * x ** 2), "light": lambda x, k: 120, "smoke": lambda x, k: 20 + (k > 150) * 45, "cloth": lambda x, k: 26, "bisque": lambda x, k: 40}
+
+# En un ser vivo las escamas solo sueltan un poco de luz por el canto: si no, de noche sería una lámpara. Los Hatsus, que son aura, sí lucen.
+ALIVE = {**GLOW, "scale": lambda x, k: (k > 175) * 70}
 
 
 def quantize(v):
@@ -275,7 +385,6 @@ def quantize(v):
 
 def features(model, art, glow):
     """Lo que se dibuja a mano encima: ojos, ollares y boca. Lo da cada modelo en su archivo, en unidades de UV desde la esquina de la cara."""
-    import os
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), model["id"] + ".detalles.json")
     if not os.path.exists(path):
         return
@@ -299,6 +408,8 @@ def main():
     model = json.load(open(sys.argv[1], encoding="utf8"))
     test = len(sys.argv) > 3 and sys.argv[3] == "prueba"
     W, H = (v * SCALE for v in model["tex"])
+    kinds = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tipos.json"), encoding="utf8"))["modelos"]
+    shine = GLOW if kinds.get(model["id"], "hatsu").startswith("hatsu") else ALIVE
     art = np.zeros((H, W, 4), np.uint8)
     glow = np.zeros((H, W, 4), np.uint8)
     taken = np.zeros((H, W), bool)
@@ -321,10 +432,23 @@ def main():
                     if cube["mat"] == "smoke" and edge(p, cube["size"], AXIS[face]) < 0.8 and noise(cube["name"], face, "hueco", x, y) < 0.42:
                         art[y, x] = 0  # los bordes del humo, comidos
                         continue
+                    if cube["mat"] == "flame":
+                        hot, gone, *_ = burning(cube, p)
+                        if gone:
+                            art[y, x] = 0
+                        elif hot > 0.06:
+                            glow[y, x] = (k, k, k, int(40 + 215 * hot))
+                        continue
+                    if cube["mat"] == "sonar":
+                        if AXIS[face] != cube["size"].index(1) or not ringed(cube, p):
+                            art[y, x] = 0
+                        else:
+                            glow[y, x] = (k, k, k, 255)
+                        continue
                     if cube["opt"].get("glow"):
                         glow[y, x] = (k, k, k, max(110, k) if cube["mat"] == "core" else 255)
-                    elif cube["mat"] in GLOW:
-                        glow[y, x] = (k, k, k, GLOW[cube["mat"]](p[0] / cube["size"][0], k))
+                    elif cube["mat"] in shine:
+                        glow[y, x] = (k, k, k, shine[cube["mat"]](p[0] / cube["size"][0], k))
                     elif cube["mat"] == "aura":  # brilla por los cantos
                         glow[y, x] = (k, k, k, 210 if edge(p, cube["size"], AXIS[face]) < 0.5 else 70)
                     elif cube["mat"] == "rock" and lit_crack(cube, face, p):

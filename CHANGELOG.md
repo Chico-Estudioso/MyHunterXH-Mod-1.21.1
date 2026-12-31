@@ -15,7 +15,93 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 - Bestias de Nen. Tirada independiente con la ficha habitual, nueve compañeras sin repetir, colección con Ctrl + O, peticiones al meditar y prueba de vínculo. El afecto y la elección se conservan al renacer. Las transformaciones quedan para otra entrega.
 
-Un aspecto propio para cada Hatsu, por lotes: ya están los cuatro primeros, con cuarenta y siete. Después de los demás, las otras ocho bestias, las personas y las Calamidades del Continente.
+Los sesenta y ocho Hatsus y las nueve bestias ya tienen su aspecto. Quedan las personas y las Calamidades del Continente.
+
+## [0.119.0] — En preparación — Las bestias
+
+- **El Grifo** ya tiene cuerpo: pico, pechera de plumas, garras delante, zarpas detrás y cola de león. Mira a golpes, salta, agarra y tapa con las alas.
+- Al fundirse contigo te cae encima, te clava de rodillas y te levantas con yelmo, gorguera, garras y cola.
+- **El Dragón** ya tiene cuerpo: alas de membrana, cuernos hacia atrás, cuello en S, un horno en el pecho y una cola larga que acaba en maza. Es pesado: no salta. Recoge el cuello como una cobra y muerde.
+- Al fundirse contigo se alza detrás de ti y te cierra las alas alrededor. Las abres de golpe, con yelmo de cuernos, el horno en el pecho, alas de manto y dos zarpas enormes.
+- **El Cerbero** ya tiene cuerpo: tres cabezas a tres alturas, hombros anchos, lomo erizado y collares de hierro con la cadena rota. Cada cabeza va a lo suyo, y muerden una detrás de otra.
+- Al fundirse contigo te muerde la cabeza y los dos brazos. Te quedas con la de en medio por yelmo y una cabeza en cada puño, y aulláis los tres.
+- **El Kukulkán** ya tiene cuerpo: una serpiente larguísima que no pisa el suelo, enroscada en el aire, con una corona de plumas que abre y cierra. Se aprieta como un muelle y sale recta como una lanza.
+- Al fundirse contigo te rodea entero y aprieta. Al abrir los brazos se te abre un penacho como un sol, con su cuerpo a la cintura y plumas en los antebrazos.
+- **La Hidra** ya tiene cuerpo: baja y ancha, con patas cortas, cola de tritón y cinco cuellos en abanico. Dos le salen del mismo muñón: donde le cortaron uno, crecieron dos. Muerden tres, y siempre queda otra mirando a la espalda.
+- Al fundirse contigo se abre como una flor y te muerden las cinco a la vez. Una se te queda de yelmo y las otras cuatro te van saliendo de la espalda, vivas.
+- **El Kraken** ya tiene cuerpo: cabeza en punta, ojos de rendija y ocho brazos. Con seis pisa y con dos cuenta lo que tiene. Se hincha y se tapa los ojos antes de lanzar, y agarra con las dos manos.
+- Al fundirse contigo salta y te cae encima abierto como un paraguas. Te ata, aprieta dos veces y se abre: su cabeza de capucha, un faldón de cuatro brazos y dos manos grandes a los lados.
+- **El Fénix** ya tiene cuerpo: plumas oscuras que se vuelven fuego en la punta, cresta de tres llamas y tres cintas más largas que él. No pisa. Se deja caer, y de un golpe de alas vuelve a subir. Avisa envolviéndose en ellas como un huevo.
+- Al fundirse contigo se inclina, se apaga hasta quedar en un ascua y te entra por la espalda. Te vas encendiendo de los pies a la cabeza. Tus brazos son sus alas: las plumas se abren al planear y al pegar.
+- **El Bloop** ya tiene cuerpo, y con él las nueve: una mole callada a la que la boca le parte medio cuerpo. Oye en vez de mirar: gira una oreja, luego la otra, y se las tapa. Se arrastra, y para correr se tira de barriga como una foca.
+- Al fundirse contigo se hunde como una ballena y sale de debajo de ti con la boca abierta. Te quedas dentro, mirando desde su garganta, hasta que la abres con los brazos. Al saltar, la capa se abre como una manta raya.
+- Las escamas de las bestias salían medio transparentes y se veía el cielo a través. Ya no.
+- Mientras llevas puesta la cabeza de tu bestia, el casco de debajo no se dibuja. Sigue protegiendo igual.
+- No cambian el daño, las recargas ni a quién dan. Con `visuals_3d` apagado se ven como antes.
+- Todavía no se eligen al renacer: se prueban con `/hxh fusion <cuál> 100` (`grifo`, `dragon`, `cerbero`, `kukulkan`, `hidra`, `kraken`, `fenix` o `bloop`), y la J.
+
+## [0.118.0] — 2026-12-31 — Los iconos de los primeros meses
+
+**Los 48 iconos más antiguos del mod, dibujados de nuevo al nivel de los últimos.**
+
+- **El Teléfono y el Ordenador** ya no comparten dibujo: cada uno tiene el suyo.
+- **El Libro de Nen** pierde el recuadro gris, y **el Jenny**, el borde blanco. Siguen siendo tu libro de la mano roja y tu moneda de la espada y la granada.
+- **Las cartas de jefe** se leen de un vistazo: máscara, agujas, balón, mariposa, puño, gata y corona.
+- **Cada clase de carta tiene su marco:** dorado los jefes, azul las de utilidad, verde las bestias y rosa las cosméticas. En la mano y en el Libro.
+- **Las siete reliquias** estrenan dibujo. Antes usaban el de otros objetos: la de Hisoka era un dado.
+- También la Tarjeta, la Copa, el Perfil, el Libro de Cartas, los cristales de Nen, los talismanes, los viales, la pistola y cuatro efectos.
+
+## [0.117.0] — 2026-12-31 — La túnica, cuando tú digas
+
+**La túnica ya no se te pone nada más usarla. Píntala con calma, en las veces que quieras, y guárdala para siempre cuando te guste.**
+
+- **Mientras la pintas es un borrador.** Solo la ves tú, en el taller. Si pulsas Escape o sales de la partida, se guarda por donde ibas. La tela sigue en tu inventario.
+- **«Guardar para siempre»** te enseña cómo queda por delante y por detrás, y avisa de que ya no podrás cambiar el dibujo. Hasta que no lo confirmas, no se gasta ni se te pone.
+- **Después** puedes seguir cosiendo pegatinas, y quitártela y ponértela cuando quieras.
+- **Si ya tenías una,** puedes cambiarla una última vez y guardarla.
+- **La falda es de tela.** Se abre con la zancada, se queda atrás al correr, se levanta al caer y cae por delante al montar. Las piernas ya no la atraviesan.
+- **El cuello alto gira con la cabeza.** Antes se te salían las esquinas al mirar a un lado.
+- **La capa de Minecraft** va pegada a la espalda también cuando te inclinas, peleas o cargas un Hatsu.
+- La gente de tu clan se mueve igual con la suya.
+- En el taller, la última fila de pegatinas ya no tapa el texto.
+
+## [0.116.0] — 2026-12-31 — Lo que llevas en la sangre
+
+**El sexto y último lote de Hatsus: los seis de nacimiento. Con ellos, los sesenta y ocho tienen ya aspecto propio.**
+
+- **Rayo vital**: el corazón se te enciende en el pecho y de él sale el rayo. Cada segundo es más ancho y más blanco, y al corazón se le caen trozos.
+- **Control de sangre**: sale de los heridos en arcos y te rodea en un aro de espinas. De pie, una barrena que florece por la espalda; agachado, un látigo que barre.
+- **Brazo de cable**: se te abre la muñeca y sale tu mano, enorme y de hierro. El carrete se lo trae echando chispas.
+- **Marea**: una ola con cresta y peces, que avanza entera y rompe al final.
+- **Aullido**: un lobo de aura se sienta detrás de ti, contra la luna, y la manada rodea a cada uno mientras no puede moverse. Tiene gesto propio: la cabeza hacia atrás.
+- **Mollogones del hambre**: cuatro brazos con una boca en cada palma. El que se estira es el que pega.
+- La segunda parte del Control de sangre se lanza con el brazo.
+- No cambian el daño, las recargas, lo que cuestan ni a quién dan.
+- Con `visuals_3d` apagado se ven como antes.
+- **Arreglado, en todos los Hatsus que lanzan algo:** al salir, durante un instante se veía el proyectil de antes pegado a la cara.
+
+## [0.115.0] — 2026-12-31 — Las agujas, la mirada y las copias
+
+**El quinto lote de Hatsus: quince más con aspecto propio. Con ellos, los sesenta y dos que se aprenden tienen ya el suyo.**
+
+- **Danza del Titiritero**: dos manos con guante, enormes, bajan del cielo, cogen los hilos y todos dan el tirón a la vez.
+- **Mano de Midas**: el oro le sube de los pies a la cabeza, se calla todo y se le abre un sol a la espalda.
+- **Copia de Nen**: un libro más grande que tú; una hoja se arranca, se te deshace en la mano y sale la técnica que copias, con su propio dibujo.
+- **Lectura de Aura**: un ojo enorme en el cielo y tres aros que encajan de uno en uno.
+- **Aguja Hipnótica**: se clava en la coronilla y abre una espiral más grande que quien la lleva.
+- **Lanzamiento Guiado**: tu arma, la que lleves de verdad, sale de punta, lo atraviesa y vuelve hecha un disco. Mientras vuela no se te ve en la mano. Con un pico, taladra.
+- **Nube de Esporas**: una seta te lanza, otra te hace de paracaídas y el suelo se llena de setas que sueltan veneno cada segundo.
+- **Polvo de Escamas**: alas de mariposa hechas de escamas, y un solo aletazo.
+- **Texture Surprise**: un pañuelo a cuadros se te cae encima, y de pronto no hay nadie debajo.
+- **Gallery Fake** y **Copiar Objeto**: el bloque y el objeto copiados son los de verdad, partidos en tantos como sacas o dibujados punto a punto.
+- **Aguja de Alfileres**, **Aguja Manipuladora**, **Onda de Vacío** y **Percepción de Minerales**, los más sencillos.
+- La Onda de Vacío se carga ahora con el puño, y las esporas se tiran con la mano.
+- No cambian el daño, las recargas, los costes ni a quién dan. El suelo se abre cuando se ve: 8 ticks después en la Onda de Vacío y en el Polvo de Escamas.
+- Con `visuals_3d` apagado se ven como antes.
+
+### Arreglado
+
+- Los trozos de suelo de un agujero recién abierto salían negros un par de imágenes.
 
 ## [0.114.0] — 2026-12-31 — El cuerpo, el hielo y el rayo
 
@@ -138,6 +224,20 @@ Un aspecto propio para cada Hatsu, por lotes: ya están los cuatro primeros, con
 - **Es del color de tu aura**, y los demás jugadores lo ven igual que tú.
 - Con `visuals_3d` apagado, todo como antes. No cambia ningún número de daño, vida ni recarga.
 - Se prueba con `/hxh fusion pegaso 100` y la J. Todavía no se ofrece al renacer.
+
+## [0.105.0] — 2026-12-27 — La Caldera
+
+**Una montaña que se sube y, dentro, un pueblo con una fábrica encendida. Hay una en cada mundo, a unos 1700 bloques del centro.**
+
+- **Desde fuera solo se ve el humo.** Se entra por el sendero de la cumbre, por la cueva del río o por el túnel del tren, que tiene la reja echada y se abre desde dentro.
+- **Dentro vive gente:** obreros, vecinas, quien lleva la taberna, el taller donde hacen brazos nuevos y el primer autómata. Hablan de lo que ven, y uno de ellos sabe qué pasó en el taller de las mafias.
+- **La Prensa:** tres piezas iguales de la misma nota se convierten en una de la nota siguiente, hasta la S. Sirve con partes de caza, sangre y carne. Cinco veces al día, y dos más si le echas carbón.
+- **Dos tiendas nuevas:** el mercado, con lo que hace falta para construir máquinas, y la comida.
+- **El GPS del Teléfono la encuentra** cuando alguien te habla de ella: una periodista, su gente o las máquinas del taller.
+- **Los autómatas llevan el sello de la fábrica en el pecho.** Allí se lo dicen.
+- **Solo sale en terreno sin explorar.** En una partida ya empezada puede que ese sitio esté hecho: entonces el GPS lo dice.
+- El vial de cristal dice ya para qué sirve: se llena de tu aura con Ren o, a los vampiros, de sangre al vencer.
+- Dentro del pueblo no aparecen enemigos. Para probarla: `/hxh caldera [prensa]`.
 
 ## [0.104.0] — 2026-12-27 — Los Hatsus de nacimiento
 

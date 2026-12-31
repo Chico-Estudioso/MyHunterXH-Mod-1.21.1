@@ -1,5 +1,17 @@
 {
   "": { "pose": "idle", "centro": [0, 22, 0], "alto": 3.6, "alto_animacion": 4.4, "giro": 90, "jugador": [-26, -4], "color": "BFE4FF" },
+  "grifo": {
+    "titulo": "Grifo, la bestia suelta", "color": "E8C04A", "centro": [0, 23, 5], "alto": 4.2, "jugador": [-32, -6],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: se queda clavado y mira a golpes, como un ave", "giro": 35, "alto": 3.8 },
+      { "id": "walk", "texto": "walk: al paso, levantando mucho las garras y con la cabeza quieta", "alto": 3.8 },
+      { "id": "run", "texto": "run: a saltos de león, con las alas ayudando", "alto": 3.8 },
+      { "id": "attack", "texto": "attack: se agacha (aviso), salta, agarra con las dos garras y tapa con las alas mientras pica", "tiempos": [0, 0.13, 0.24, 0.32, 0.38, 0.42, 0.6, 0.78], "centro": [0, 29, -4], "alto": 5.4 },
+      { "id": "cast", "texto": "cast: se yergue con una garra en alto (aviso) y la baja como un mazo", "tiempos": [0, 0.16, 0.34, 0.5, 0.57, 0.63, 0.9, 1.2], "giro": 50, "centro": [0, 26, -4], "alto": 4.8 },
+      { "id": "rush", "texto": "rush: araña de arriba abajo, una garra cada 0,15 s; al final, las dos y el pico", "tiempos": [0, 0.06, 0.15, 0.21, 0.36, 0.51, 1.34, 1.43], "giro": 55, "centro": [0, 32, -4], "alto": 5.4 },
+      { "id": "fuse", "texto": "fuse: sube a plomo, mira desde arriba y cae en picado sobre tu espalda", "tiempos": [0, 0.13, 0.26, 0.42, 0.58, 0.74, 0.88, 0.97], "giro": 65, "centro": [0, 36, -8], "alto": 6 }
+    ]
+  },
   "pegaso": {
     "titulo": "Pegaso, la bestia suelta", "color": "BFE4FF", "centro": [-4, 23, 0], "alto": 4.0, "jugador": [-32, -6],
     "animaciones": [
@@ -19,6 +31,162 @@
       { "id": "idle", "texto": "idle", "giro": 150, "picado": 12 },
       { "id": "air", "texto": "air: en el aire", "giro": 150, "picado": 14 },
       { "id": "rush", "texto": "rush: alas atrás mientras el Pegaso pega por delante", "giro": 30, "picado": 10 }
+    ]
+  },
+  "grifo_fusion": {
+    "titulo": "Grifo, fundido contigo", "color": "E8C04A", "centro": [0, 21, 2], "alto": 3.4,
+    "animaciones": [
+      { "id": "fuse", "texto": "fuse, el segundo 1 en adelante: te clava de rodillas, brotan las piezas y te levantas abriendo las garras", "tiempos": [0.9, 1.05, 1.16, 1.26, 1.36, 1.46, 1.68, 2.0], "giro": 25, "picado": 10 },
+      { "id": "idle", "texto": "idle", "giro": 150, "picado": 12 },
+      { "id": "air", "texto": "air: en el aire", "giro": 150, "picado": 14 },
+      { "id": "rush", "texto": "rush: alas en alto mientras el Grifo araña por delante", "giro": 30, "picado": 10 }
+    ]
+  },
+  "dragon": {
+    "titulo": "Dragón, la bestia suelta", "color": "E0402A", "centro": [0, 27, 10], "alto": 5.8, "jugador": [-32, -34],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: respira hondo y pasea la cabeza, despacio", "giro": 35, "alto": 5 },
+      { "id": "walk", "texto": "walk: pesado, sin prisa", "alto": 5.4 },
+      { "id": "run", "texto": "run: el cuello por delante, como un ariete", "alto": 6 },
+      { "id": "attack", "texto": "attack: recoge el cuello como una cobra (aviso), lo suelta entero, muerde y sacude", "tiempos": [0, 0.16, 0.32, 0.38, 0.42, 0.52, 0.64, 0.82], "centro": [0, 24, -4], "alto": 5.4 },
+      { "id": "cast", "texto": "cast: se hincha con el cuello en alto (aviso) y lo suelta todo por la boca", "tiempos": [0, 0.2, 0.4, 0.54, 0.6, 0.66, 0.9, 1.2], "giro": 50, "centro": [0, 28, -4], "alto": 6 },
+      { "id": "rush", "texto": "rush: un mordisco cada 0,15 s, a un lado y a otro; al final da la vuelta entera y cierra con la cola", "tiempos": [0, 0.06, 0.15, 0.21, 0.36, 1.28, 1.36, 1.44], "giro": 65, "centro": [0, 34, 0], "alto": 8 },
+      { "id": "fuse", "texto": "fuse: se alza detrás de ti, abre las alas y las cierra a tu alrededor", "tiempos": [0, 0.12, 0.28, 0.46, 0.58, 0.72, 0.86, 0.95], "giro": 50, "centro": [0, 34, -8], "alto": 7 }
+    ]
+  },
+  "dragon_fusion": {
+    "titulo": "Dragón, fundido contigo", "color": "E0402A", "centro": [0, 21, 2], "alto": 3.6,
+    "animaciones": [
+      { "id": "fuse", "texto": "fuse, el segundo 1 en adelante: dentro de sus alas brotan las piezas, prende el horno y las abres de golpe", "tiempos": [0.9, 1.05, 1.16, 1.28, 1.38, 1.46, 1.68, 2.0], "giro": 25, "picado": 10, "alto": 4.4 },
+      { "id": "idle", "texto": "idle", "giro": 150, "picado": 12 },
+      { "id": "air", "texto": "air: en el aire", "giro": 150, "picado": 14, "alto": 4.4 },
+      { "id": "rush", "texto": "rush: alas abiertas y el horno a la vista mientras el Dragón muerde por delante", "giro": 30, "picado": 10, "alto": 4.4 }
+    ]
+  },
+  "cerbero": {
+    "titulo": "Cerbero, la bestia suelta", "color": "B0305A", "centro": [0, 19, 1], "alto": 4, "jugador": [-26, -20],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: una olisquea, otra le gruñe y amaga un bocado, y la de en medio mira y calla", "giro": 35, "alto": 3.4 },
+      { "id": "walk", "texto": "walk: cada cabeza lleva su compás", "alto": 3.6 },
+      { "id": "run", "texto": "run: los tres cuellos por delante", "alto": 4 },
+      { "id": "attack", "texto": "attack: se agacha y las tres se echan atrás (aviso). Muerden una detrás de otra", "tiempos": [0, 0.16, 0.28, 0.36, 0.45, 0.55, 0.68, 0.84], "giro": 40, "centro": [0, 18, -6], "alto": 3.8 },
+      { "id": "cast", "texto": "cast: hunden la cabeza (aviso) y aúllan las tres", "tiempos": [0, 0.2, 0.42, 0.54, 0.62, 0.74, 0.96, 1.2], "giro": 45, "centro": [0, 20, -4], "alto": 4.4 },
+      { "id": "rush", "texto": "rush: una boca cada 0,15 s, por turnos; al final, las tres en el mismo sitio", "tiempos": [0, 0.06, 0.21, 0.36, 0.51, 0.66, 1.33, 1.44], "giro": 50, "centro": [0, 28, -8], "alto": 4.8 },
+      { "id": "fuse", "texto": "fuse: se agazapa, salta con las tres bocas abiertas y te muerde la cabeza y los dos brazos", "tiempos": [0, 0.2, 0.42, 0.54, 0.64, 0.76, 0.88, 0.96], "giro": 55, "centro": [0, 28, -16], "alto": 5.6 }
+    ]
+  },
+  "cerbero_fusion": {
+    "titulo": "Cerbero, fundido contigo", "color": "B0305A", "centro": [0, 20, 0], "alto": 3.2,
+    "animaciones": [
+      { "id": "fuse", "texto": "fuse, el segundo 1 en adelante: te muerde la cabeza y los brazos, tiran cada uno por su lado y aúllan los tres", "tiempos": [0.9, 1.06, 1.14, 1.24, 1.34, 1.48, 1.7, 2.0], "giro": 25, "picado": 10, "alto": 3.8 },
+      { "id": "idle", "texto": "idle", "giro": 150, "picado": 12 },
+      { "id": "air", "texto": "air: en el aire", "giro": 150, "picado": 14 },
+      { "id": "rush", "texto": "rush: las dos manos muerden por turnos", "giro": 30, "picado": 10 }
+    ]
+  },
+  "kukulkan": {
+    "titulo": "Kukulkán, la bestia suelta", "color": "2BC6A4", "centro": [0, 20, 1], "alto": 4, "jugador": [-26, -20],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: la rosca no para, y ladea la cabeza como quien te va a preguntar algo", "giro": 35, "alto": 3.6 },
+      { "id": "walk", "texto": "walk: se estira y se desliza por el aire", "giro": 60, "centro": [0, 16, 10], "alto": 4.6 },
+      { "id": "run", "texto": "run: una sola ola, de la cabeza a la cola", "giro": 60, "centro": [0, 14, 8], "alto": 5.4 },
+      { "id": "attack", "texto": "attack: se aprieta como un muelle y abre la corona (aviso). Sale recto como una lanza", "tiempos": [0, 0.16, 0.32, 0.38, 0.42, 0.52, 0.68, 0.84], "giro": 60, "centro": [0, 18, 0], "alto": 5.4 },
+      { "id": "cast", "texto": "cast: esconde la cabeza en la rosca (aviso) y sale hacia arriba girando", "tiempos": [0, 0.2, 0.44, 0.56, 0.62, 0.76, 0.96, 1.2], "giro": 45, "centro": [0, 26, 0], "alto": 5 },
+      { "id": "rush", "texto": "rush: sale recto por un lado y por el otro cada 0,15 s; al final sube y cae en picado", "tiempos": [0, 0.06, 0.15, 0.21, 0.3, 0.36, 1.3, 1.43], "giro": 50, "centro": [0, 28, -2], "alto": 6 },
+      { "id": "fuse", "texto": "fuse: se aprieta, sale hacia ti, te da la vuelta entera con el cuerpo y aprieta", "tiempos": [0, 0.2, 0.42, 0.52, 0.64, 0.76, 0.86, 0.95], "giro": 55, "centro": [0, 24, -14], "alto": 6 }
+    ]
+  },
+  "kukulkan_fusion": {
+    "titulo": "Kukulkán, fundido contigo", "color": "2BC6A4", "centro": [0, 22, 1], "alto": 3.6,
+    "animaciones": [
+      { "id": "fuse", "texto": "fuse, el segundo 1 en adelante: aprieta, te retuerces con los brazos pegados y al abrirlos se abre el penacho", "tiempos": [0.9, 1.06, 1.18, 1.3, 1.4, 1.5, 1.74, 2.0], "giro": 25, "picado": 10, "alto": 4.2 },
+      { "id": "idle", "texto": "idle: la cola no para", "giro": 150, "picado": 12, "alto": 3.8 },
+      { "id": "air", "texto": "air: en el aire se tiende y se abren las plumas de los brazos", "giro": 150, "picado": 14, "alto": 3.8 },
+      { "id": "rush", "texto": "rush", "giro": 30, "picado": 10, "alto": 3.8 }
+    ]
+  },
+  "hidra": {
+    "titulo": "Hidra, la bestia suelta", "color": "5FB83A", "centro": [0, 20, 4], "alto": 4.6, "jugador": [-28, -20],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: cada una a lo suyo, y de golpe las cinco miran al mismo sitio", "giro": 35, "alto": 4 },
+      { "id": "walk", "texto": "walk: anda como un lagarto pesado; los cuellos, a destiempo", "alto": 5.2, "centro": [0, 18, 4] },
+      { "id": "run", "texto": "run", "alto": 5.4, "centro": [0, 16, 0] },
+      { "id": "attack", "texto": "attack: se recogen con las aletas abiertas (aviso). Muerden tres seguidas; una mira a la espalda y la joven bufa", "tiempos": [0, 0.16, 0.32, 0.42, 0.5, 0.58, 0.7, 0.86], "giro": 40, "centro": [0, 16, -6], "alto": 4.6 },
+      { "id": "cast", "texto": "cast: hunden la cabeza (aviso) y se abren en abanico, escupiendo", "tiempos": [0, 0.2, 0.44, 0.56, 0.62, 0.76, 0.96, 1.2], "giro": 35, "centro": [0, 20, -4], "alto": 4.6 },
+      { "id": "rush", "texto": "rush: muerde una cada 0,15 s; al final, las cinco a la vez", "tiempos": [0, 0.06, 0.21, 0.36, 0.51, 0.66, 1.33, 1.44], "giro": 50, "centro": [0, 28, -8], "alto": 5.4 },
+      { "id": "fuse", "texto": "fuse: se levanta, se abre como una flor, salta y las cinco se cierran sobre ti", "tiempos": [0, 0.16, 0.32, 0.5, 0.66, 0.78, 0.88, 0.96], "giro": 45, "centro": [0, 24, -14], "alto": 6 }
+    ]
+  },
+  "hidra_fusion": {
+    "titulo": "Hidra, fundida contigo", "color": "5FB83A", "centro": [0, 22, 2], "alto": 3.9,
+    "animaciones": [
+      { "id": "fuse", "texto": "fuse, el segundo 1 en adelante: te muerden, te doblas y las cuatro te van saliendo de la espalda", "tiempos": [0.9, 1.06, 1.2, 1.3, 1.44, 1.56, 1.76, 2.0], "giro": 30, "picado": 10, "alto": 4.2 },
+      { "id": "idle", "texto": "idle: cada una mira a un sitio, y de golpe las cuatro al mismo", "giro": 30, "picado": 12, "alto": 3.8 },
+      { "id": "air", "texto": "air", "giro": 150, "picado": 14, "alto": 4 },
+      { "id": "rush", "texto": "rush: muerden de dos en dos", "giro": 40, "picado": 10, "alto": 3.8 }
+    ]
+  },
+  "bloop": {
+    "titulo": "Bloop, la bestia suelta", "color": "3F86D8", "centro": [0, 13, 4], "alto": 4, "jugador": [-34, -18],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: escucha con una oreja, luego con la otra; algo suena y se las tapa", "giro": 35, "alto": 4, "centro": [0, 13, 4] },
+      { "id": "walk", "texto": "walk: se arrastra con un remo y con el otro", "giro": 60, "picado": 16, "alto": 4, "centro": [0, 13, 4] },
+      { "id": "run", "texto": "run: a barrigazos, como una foca", "giro": 70, "picado": 14, "alto": 4.2, "centro": [0, 14, 4] },
+      { "id": "attack", "texto": "attack: abre la boca entera (aviso), la cierra de golpe y traga", "tiempos": [0, 0.14, 0.24, 0.35, 0.42, 0.5, 0.66, 0.84], "giro": 50, "centro": [0, 15, 0], "alto": 4.6 },
+      { "id": "cast", "texto": "cast: se tapa las orejas y se le hincha la garganta (aviso); suelta todo el ruido que lleva dentro", "tiempos": [0, 0.26, 0.42, 0.55, 0.64, 0.74, 0.86, 1.16], "giro": 40, "centro": [0, 16, -6], "alto": 5.4 },
+      { "id": "rush", "texto": "rush: un bocado cada 0,15 s, y al final el grito", "tiempos": [0, 0.06, 0.15, 0.21, 0.36, 0.51, 1.32, 1.46], "giro": 50, "centro": [0, 20, -2], "alto": 5.6 },
+      { "id": "fuse", "texto": "fuse: te oye, se hunde como una ballena y sale por debajo de ti con la boca abierta", "tiempos": [0, 0.16, 0.3, 0.42, 0.68, 0.8, 0.9, 0.97], "giro": 60, "centro": [0, 14, -16], "alto": 7 }
+    ]
+  },
+  "bloop_fusion": {
+    "titulo": "Bloop, fundido contigo", "color": "3F86D8", "centro": [0, 20, 2], "alto": 3.6,
+    "animaciones": [
+      { "id": "fuse", "texto": "fuse, el segundo 1 en adelante: estás dentro de su boca cerrada, y la abres tú con los dos brazos", "tiempos": [0.94, 1.05, 1.16, 1.38, 1.52, 1.62, 1.74, 2.0], "giro": 30, "picado": 8, "alto": 4.8, "centro": [0, 21, -4] },
+      { "id": "idle", "texto": "idle: una oreja va hacia lo que suena, y luego la otra", "giro": 30, "picado": 10, "alto": 3.9 },
+      { "id": "air", "texto": "air: la capa se abre como una raya", "giro": 150, "picado": 18, "alto": 4.6, "centro": [0, 20, 8] },
+      { "id": "rush", "texto": "rush: muerde con él, y los tambores suenan", "giro": 40, "picado": 10, "alto": 4.2 }
+    ]
+  },
+  "fenix": {
+    "titulo": "Fénix, la bestia suelta", "color": "FF7A2A", "centro": [0, 26, 8], "alto": 5, "jugador": [-46, -14],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: aletea despacio con los ojos casi cerrados; se deja caer y vuelve a subir de un golpe", "tiempos": [0, 0.5, 1, 1.75, 2.3, 2.75, 3.0, 3.4], "giro": 35, "alto": 5.4 },
+      { "id": "walk", "texto": "walk: no pisa, aletea", "giro": 60, "picado": 16, "alto": 5.4, "centro": [0, 26, 14] },
+      { "id": "run", "texto": "run: tumbado, con las cintas detrás", "giro": 70, "picado": 14, "alto": 5.6, "centro": [0, 26, 14] },
+      { "id": "attack", "texto": "attack: alza las alas y abre los ojos (aviso); las cierra por delante de un golpe", "tiempos": [0, 0.12, 0.26, 0.36, 0.42, 0.5, 0.66, 0.84], "giro": 45, "alto": 5.6 },
+      { "id": "cast", "texto": "cast: se envuelve en las alas, como un huevo (aviso); se abre entero", "tiempos": [0, 0.14, 0.3, 0.5, 0.62, 0.72, 0.96, 1.2], "giro": 35, "alto": 5.8 },
+      { "id": "rush", "texto": "rush: un ala, la otra y las garras; al final se encoge en un ascua y revienta abierto", "tiempos": [0, 0.06, 0.21, 0.36, 0.51, 1.1, 1.34, 1.44], "giro": 45, "alto": 6.2 },
+      { "id": "fuse", "texto": "fuse: inclina la cabeza ante ti, se envuelve en las alas y se apaga hasta quedar en un ascua", "tiempos": [0, 0.2, 0.34, 0.5, 0.64, 0.76, 0.88, 0.97], "giro": 60, "centro": [0, 26, -10], "alto": 6 }
+    ]
+  },
+  "fenix_fusion": {
+    "titulo": "Fénix, fundido contigo", "color": "FF7A2A", "centro": [0, 20, 4], "alto": 3.8,
+    "animaciones": [
+      { "id": "fuse", "texto": "fuse, el segundo 1 en adelante: te encoges sobre el ascua y te vas encendiendo de los pies a la cabeza", "tiempos": [0.94, 1.08, 1.22, 1.34, 1.46, 1.58, 1.74, 2.0], "giro": 30, "picado": 10, "alto": 4.6 },
+      { "id": "idle", "texto": "idle: las plumas del brazo suben como un fuego; a mitad las abre, como quien se estira", "giro": 30, "picado": 12, "alto": 4.2 },
+      { "id": "air", "texto": "air: las plumas se abren y las cintas flotan", "giro": 150, "picado": 14, "alto": 4.8 },
+      { "id": "rush", "texto": "rush: un ala y la otra", "giro": 40, "picado": 10, "alto": 4.4 }
+    ]
+  },
+  "kraken": {
+    "titulo": "Kraken, la bestia suelta", "color": "8A4FE0", "centro": [0, 18, 0], "alto": 4, "jugador": [-34, -20],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: cuenta con las dos manos lo que tiene, mira de reojo y un brazo tantea el suelo", "giro": 35, "alto": 4.2, "centro": [0, 17, 0] },
+      { "id": "walk", "texto": "walk: los seis de abajo pisan por turnos", "giro": 60, "picado": 16, "alto": 4.4, "centro": [0, 16, 0] },
+      { "id": "run", "texto": "run: tres y tres, con la punta echada hacia atrás", "giro": 70, "picado": 14, "alto": 4.6, "centro": [0, 15, 0] },
+      { "id": "attack", "texto": "attack: abre las dos manos (aviso), agarra, aprieta y tira hacia el pico", "tiempos": [0, 0.16, 0.3, 0.38, 0.42, 0.52, 0.7, 0.86], "giro": 50, "centro": [0, 16, -10], "alto": 4.8 },
+      { "id": "cast", "texto": "cast: se hincha y se tapa los ojos (aviso); se vacía de golpe por el sifón", "tiempos": [0, 0.2, 0.44, 0.56, 0.62, 0.72, 0.96, 1.2], "giro": 40, "centro": [0, 18, 0], "alto": 4.6 },
+      { "id": "rush", "texto": "rush: un brazo cada 0,15 s, y al final los ocho", "tiempos": [0, 0.06, 0.21, 0.36, 0.51, 0.66, 1.32, 1.43], "giro": 50, "centro": [0, 26, -4], "alto": 6.6 },
+      { "id": "fuse", "texto": "fuse: se aplasta contra el suelo, salta y te cae encima abierto como un paraguas", "tiempos": [0, 0.2, 0.36, 0.5, 0.64, 0.8, 0.92, 0.98], "giro": 60, "centro": [0, 26, -16], "alto": 7 }
+    ]
+  },
+  "kraken_fusion": {
+    "titulo": "Kraken, fundido contigo", "color": "8A4FE0", "centro": [0, 19, 2], "alto": 3.8,
+    "animaciones": [
+      { "id": "fuse", "texto": "fuse, el segundo 1 en adelante: te ata, aprieta dos veces y se abre todo a la vez", "tiempos": [0.88, 1.04, 1.16, 1.26, 1.48, 1.56, 1.7, 2.0], "giro": 30, "picado": 10, "alto": 4.4 },
+      { "id": "idle", "texto": "idle: se mira una mano y cuenta; el faldón no se está quieto", "giro": 30, "picado": 12, "alto": 4 },
+      { "id": "air", "texto": "air: el faldón se abre como un paracaídas", "giro": 150, "picado": 14, "alto": 4.6 },
+      { "id": "rush", "texto": "rush: un manotazo con cada una", "giro": 40, "picado": 10, "alto": 4.2 }
     ]
   },
   "cuadrupedo_alas": {

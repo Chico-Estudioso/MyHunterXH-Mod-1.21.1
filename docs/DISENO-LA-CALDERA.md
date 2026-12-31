@@ -1,6 +1,6 @@
 # La Caldera: una montaña con una fábrica dentro
 
-✅ **Confirmada entera por el autor el 2026-12-27**, historia incluida. Todavía no hay nada construido: es lo siguiente. Pedida el 2026-12-26.
+✅ **Confirmada entera por el autor el 2026-12-27**, historia incluida. Pedida el 2026-12-26. **El paso 1 está hecho:** la montaña, el pueblo, la fábrica encendida y la Prensa. Falta jugarlo.
 
 - 🟦 **Tuyo**: una montaña que se sube, con un valle en medio. Dentro, una aldea industrial con casas y una fábrica grande en el centro. Como mucho tres en todo el mundo.
 - 🟨 **Mío, y ya confirmado**: el nombre, la historia, qué pasa en cada una y qué da.
@@ -12,7 +12,7 @@
 ## Cómo es
 
 - **Desde fuera es una montaña más.** Solo la delata el humo, que asoma por encima de la nieve.
-- **Tres maneras de entrar:** el sendero hasta la cumbre, el túnel del tren, que está cerrado y se abre desde dentro o a la fuerza, y el río del deshielo, que sale por una cueva.
+- **Tres maneras de entrar:** el sendero hasta la cumbre, el túnel del tren, que tiene la reja echada y se abre con una palanca desde dentro, y el río del deshielo, que sale por una cueva. Forzar la reja llega con la tomada.
 - **Dentro:** calles en círculo, una veintena de casas de ladrillo, talleres, una taberna, la torre del reloj y la estación. La fábrica se ve desde todas partes: cuatro chimeneas, el tejado en sierra y la sala de hornos.
 - **Debajo de la fábrica** hay un sótano que nadie enseña.
 
@@ -38,8 +38,8 @@ Es el mismo plano, pero cada una está en un momento diferente. Así, encontrar 
 | **La apagada** | Vacía. Las máquinas siguen andando solas | Se averigua qué pasó y se vuelve a encender por orden: agua, carbón y vapor | Minerales y el cuaderno de quien la cerró |
 
 - La más cercana es siempre la encendida, para que se entienda qué es una Caldera antes de ver las otras.
-- Están repartidas en triángulo, a unos dos mil bloques del centro del mundo. El GPS del Teléfono las busca cuando alguien te habla de ellas.
-- **Solo salen en terreno sin explorar**, como cualquier estructura.
+- Están repartidas en triángulo: la encendida a unos 1700 bloques del centro del mundo, la tomada a 2150 y la apagada a 2600. El GPS del Teléfono las busca cuando alguien te habla de ellas: una periodista, su propia gente o lo que se ve al romper las máquinas del taller.
+- **Solo salen en terreno sin explorar**, como cualquier estructura. Si en tu partida ese sitio ya estaba hecho, el GPS lo dice.
 
 ## La Prensa
 
@@ -49,19 +49,21 @@ Es la recompensa de verdad, y sirve a las seis razas.
 
 - Así, lo que te sobra de cazar vale para algo, y mejorar no depende solo de la suerte.
 - Vale para las partes de caza, la carne, la sangre, los trofeos y los componentes. El agua no se prensa: se mejora yendo a un sitio mejor.
-- Tiene un tope al día.
+- Tiene un tope: cinco veces al día, y hasta dos más si le echas carbón, 16 cada vez. Los números, en [`BALANCE.md`](../BALANCE.md), §36.
+- Si las tres son de presas distintas, la que sale es de la más floja. Un trofeo solo se prensa con trofeos.
+- La maneja el primer autómata, delante de los hornos.
 - Con el **plano** que da la tomada, tu clan puede construir la suya. 🟨 No daría más fuerza: ahorra viajes.
 
 ## Cómo se construye
 
 | Paso | Qué | Blockbench |
 |---|---|---|
-| **1** | La montaña, el valle, el pueblo y la fábrica, con la encendida entera y la Prensa | No |
+| **1** ✅ | La montaña, el valle, el pueblo y la fábrica, con la encendida entera y la Prensa | No |
 | **2** | La tomada, con la gente de los [sitios con guardia](DISENO-LUGARES.md) | No |
 | **3** | La apagada. Quien la vigila es una máquina, y esa sí espera modelo | Solo la máquina |
 
 - **Va después de las razas**, porque la Prensa trabaja con sus piezas. Y antes de tu origen, porque es una de sus pistas.
-- Sería lo más grande que genera el mod en el mundo normal. Se levanta trozo a trozo según te acercas, así que no pesa más que cualquier otro terreno.
+- Es lo más grande que genera el mod en el mundo normal. Se levanta trozo a trozo según te acercas, así que no pesa más que cualquier otro terreno.
 - La gente del pueblo solo está cuando hay alguien cerca.
 
 ## Lo que se confirmó

@@ -15,8 +15,11 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.Set;
 
-/** Cliente -> servidor: al cerrar el taller, la túnica tal como ha quedado, si se lleva puesta, si la lleva también el clan y lo que se esconde. */
-public record SaveRobePacket(CompoundTag design, boolean worn, boolean shared, int hidden) implements CustomPacketPayload {
+/**
+ * Cliente -> servidor: al cerrar el taller, la túnica tal como ha quedado, si se lleva puesta, si la lleva también el clan y lo que se
+ * esconde. {@code forever}: ha confirmado que la guarda para siempre; si no, es un borrador.
+ */
+public record SaveRobePacket(CompoundTag design, boolean worn, boolean shared, int hidden, boolean forever) implements CustomPacketPayload {
 
     public static final Type<SaveRobePacket> TYPE = new Type<>(MyHunterXH.id("save_robe"));
 
@@ -26,16 +29,17 @@ public record SaveRobePacket(CompoundTag design, boolean worn, boolean shared, i
                 buf.writeBoolean(p.worn);
                 buf.writeBoolean(p.shared);
                 buf.writeVarInt(p.hidden);
+                buf.writeBoolean(p.forever);
             },
             buf -> {
                 CompoundTag tag = buf.readNbt();
-                return new SaveRobePacket(tag == null ? new CompoundTag() : tag, buf.readBoolean(), buf.readBoolean(), buf.readVarInt());
+                return new SaveRobePacket(tag == null ? new CompoundTag() : tag, buf.readBoolean(), buf.readBoolean(), buf.readVarInt(), buf.readBoolean());
             });
 
-    public static SaveRobePacket of(RobeDesign design, boolean worn, boolean shared, Collection<RobeExtra> hidden) {
+    public static SaveRobePacket of(RobeDesign design, boolean worn, boolean shared, Collection<RobeExtra> hidden, boolean forever) {
         int bits = 0;
         for (RobeExtra e : hidden) bits |= 1 << e.ordinal();
-        return new SaveRobePacket(design.save(), worn, shared, bits);
+        return new SaveRobePacket(design.save(), worn, shared, bits, forever);
     }
 
     public Set<RobeExtra> hiddenExtras() {

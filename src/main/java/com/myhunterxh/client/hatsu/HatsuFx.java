@@ -46,11 +46,23 @@ public abstract class HatsuFx {
     /** Si el dibujo se gira hacia quien lo recibe, aunque quien lo lanza mirase un poco a otro lado. */
     public boolean turns() { return false; }
 
-    /** De los que se mantienen: si cada golpe solo cuenta cuando le da a alguien. Si no, cuentan todos. */
+    /** De los que se mantienen: si cada golpe solo cuenta cuando le da a alguien. Si no, cuentan todos. En uno que se queda puesto y pelea solo, que puede golpear muchas veces. */
     public boolean bites() { return false; }
+
+    /** De los que se mantienen y se calientan: lo que sube {@link Cast#charge} por segundo mientras le da a alguien, entre un aviso y otro. Empieza en frío. */
+    public double warms() { return 0; }
+
+    /** Si el segundo toque, en esa de sus maneras, lanza algo que vuela: a quién le da se sabe después. */
+    public boolean throwsAgain(int mode) { return false; }
+
+    /** En qué momento se queda parado su gesto mientras dura, en segundos desde que lo suelta: el brazo sigue estirado hasta que acaba. Con 0, sigue. */
+    public double holds() { return 0; }
 
     /** Si va con quien lo lanza aunque ya lo haya soltado: lo que se queda a su lado. */
     public boolean follows() { return false; }
+
+    /** Lo que espera a apagarse desde que el servidor lo da por acabado, en segundos. A quien se lleva a rastras se le ve llegar tres tics después de que haya llegado. */
+    public double late() { return 0; }
 
     /** Si lo que dura es de quien lo lanza, aunque de paso le dé a alguien: que ese muera no lo acaba. */
     public boolean owns() { return false; }
@@ -63,6 +75,12 @@ public abstract class HatsuFx {
 
     /** Hasta cuándo ocupa las manos en primera persona, en segundos desde que se suelta: después vuelve a verse lo que se llevaba. */
     public double hands() { return 0.5; }
+
+    /** Si lo que llevaba en la mano se ha ido con el Hatsu: mientras tanto no se le ve puesto. */
+    public boolean lends(Cast c) { return false; }
+
+    /** ¿Lo que lleva en la mano es parte del Hatsu? Entonces no se le esconde mientras hace el gesto. */
+    public boolean keeps() { return false; }
 
     /** Lo que tiembla la imagen de quien está cerca, de 0 a 1. */
     public double shock(Cast c) { return 0; }

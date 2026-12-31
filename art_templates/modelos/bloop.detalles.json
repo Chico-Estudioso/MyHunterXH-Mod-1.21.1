@@ -1,0 +1,8 @@
+[
+  {"cube": "right_orbit", "face": "east", "at": [4, 4], "ink": {"k": 46, "#": 46, "o": -250}, "rows": ["kkkkkkkkk", "koooooook", "koook##ok", "koooooook", ".kkkkkkk."]},
+  {"cube": "left_orbit", "face": "west", "at": [1, 4], "flip": true, "ink": {"k": 46, "#": 46, "o": -250}, "rows": ["kkkkkkkkk", "koooooook", "koook##ok", "koooooook", ".kkkkkkk."]},
+  {"cube": "right_orbit", "face": "north", "at": [1, 4], "ink": {"k": 46, "#": 46, "o": -250}, "rows": ["kkkkkk", "kooook", "ko##ok", "kooook", "kkkkk."]},
+  {"cube": "left_orbit", "face": "north", "at": [1, 4], "flip": true, "ink": {"k": 46, "#": 46, "o": -250}, "rows": ["kkkkkk", "kooook", "ko##ok", "kooook", "kkkkk."]},
+  {"cube": "right_drum", "face": "east", "at": [0, 0], "ink": {"k": 80, "a": 186}, "rows": ["..kkkkkk..", ".kaaaaaak.", "kaakkkkaak", "kakaaaakak", "kakakkakak", "kakakkakak", "kakaaaakak", "kaakkkkaak", ".kaaaaaak.", "..kkkkkk.."]},
+  {"cube": "left_drum", "face": "west", "at": [0, 0], "ink": {"k": 80, "a": 186}, "rows": ["..kkkkkk..", ".kaaaaaak.", "kaakkkkaak", "kakaaaakak", "kakakkakak", "kakakkakak", "kakaaaakak", "kaakkkkaak", ".kaaaaaak.", "..kkkkkk.."]}
+]

@@ -3,6 +3,7 @@ package com.myhunterxh.client.robe;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.client.fusion.FusedLooks;
 import com.myhunterxh.client.pose.CastPoses;
+import com.myhunterxh.client.render.hatsu.HatsuRenderer;
 import com.myhunterxh.robe.RobeCut;
 import com.myhunterxh.robe.RobeDesign;
 import com.myhunterxh.robe.RobeExtra;
@@ -22,7 +23,7 @@ import java.util.EnumSet;
 import java.util.Set;
 
 /**
- * Lo que un jugador lleva y no se dibuja: la armadura que ha pedido esconder, la segunda capa de la skin bajo la túnica y lo que tuviera en
+ * Lo que un jugador lleva y no se dibuja: la armadura que ha pedido esconder, el casco bajo la cabeza de su bestia, la segunda capa de la skin bajo la túnica y lo que tuviera en
  * las manos mientras carga una técnica o pelea fundido. Se apunta justo antes de dibujarlo y se borra justo después: fuera de ahí, el jugador es el de siempre.
  */
 @EventBusSubscriber(modid = MyHunterXH.MOD_ID, value = Dist.CLIENT)
@@ -48,7 +49,7 @@ public final class Veil {
         PARTS.clear();
         if (!(event.getEntity() instanceof AbstractClientPlayer p)) return;
 
-        if (RobeLooks.hides(p, RobeExtra.HELMET)) SLOTS.add(EquipmentSlot.HEAD);
+        if (RobeLooks.hides(p, RobeExtra.HELMET) || FusedLooks.wearsHelm(p)) SLOTS.add(EquipmentSlot.HEAD);
         boolean wings = p.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ElytraItem;
         // Planeando, los élitros se ven siempre: si no, quien lo mira no sabe qué está pasando.
         if (wings ? RobeLooks.hides(p, RobeExtra.CAPE) && !p.isFallFlying() : RobeLooks.hides(p, RobeExtra.CHEST)) SLOTS.add(EquipmentSlot.CHEST);
@@ -66,9 +67,10 @@ public final class Veil {
 
         CastPoses.Frame f = CastPoses.frame(p, event.getPartialTick());
         if (f != null && f.bodyPose() != null || FusedLooks.usesFists(p)) { // la energía va en las manos: lo que llevara no se ve mientras tanto
-            SLOTS.add(EquipmentSlot.MAINHAND);
+            if (!HatsuRenderer.keeps(p)) SLOTS.add(EquipmentSlot.MAINHAND);
             SLOTS.add(EquipmentSlot.OFFHAND);
         }
+        if (HatsuRenderer.lends(p)) SLOTS.add(EquipmentSlot.MAINHAND); // va volando
         if (!SLOTS.isEmpty() || !PARTS.isEmpty()) drawn = p;
     }
 

@@ -36,7 +36,7 @@ public final class Origins {
 
     /** Lo que nadie puede llevarse: lo ponen y lo quitan los combates y los lugares. */
     private static final Set<String> SCENERY = Set.of("aura_extractor", "aura_rock", "echo_rift", "confin_rock", "confin_brick", "confin_door", "confin_rune",
-            "seal_stone", "calamity_altar", "expedition_beacon", "memory_plate");
+            "seal_stone", "caldera_press", "calamity_altar", "expedition_beacon", "memory_plate");
 
     /** Lo que se hace en una mesa de trabajo, un horno o un cortapiedras. */
     public static final Set<String> CRAFTED = Set.of("alchemy_table", "aura_core", "aura_lantern", "aura_vial", "boss_card", "boss_card_hisoka", "boss_card_illumi",
@@ -54,6 +54,8 @@ public final class Origins {
         VENDORS.put("tematico", "entity.myhunterxh.mercader_tematico");
         VENDORS.put("mercado_negro", "entity.myhunterxh.mercado_negro");
         VENDORS.put("naipe", "origin.myhunterxh.naipe");
+        VENDORS.put("caldera", "origin.myhunterxh.caldera");
+        VENDORS.put("caldera_viveres", "origin.myhunterxh.caldera_viveres");
     }
 
     private Origins() {}

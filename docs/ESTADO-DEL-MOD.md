@@ -36,7 +36,8 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
   al irse. `Talk` es lo que se dice de alguien y a cuánto le venden. `FleeGoal` y `HeedGoal` son cómo reacciona la gente. Cliente: `client/happening/` y el GPS del Teléfono. Doc: `DISENO-MUNDO-VIVO.md`.
 - **Razas** ✅ (`race/`, sin confirmar en juego): seis razas que se eligen al crear el personaje y se quedan al renacer. Las reglas, en `Races`; dónde se notan, en `RaceEvents` y en cuatro mixins pequeños (comida, vida que vuelve sola y pociones); lo de cada jugador, en `RaceState`. El aspecto va en `client/race/` y el carnet es `RaceScreen`. `DISENO-RAZAS.md`.
 - **Piezas del cuerpo** ✅ (`race/piece/`, sin confirmar en juego): sesenta, dos por sitio y por raza. Cada una es una línea de `Piece` con dos `Change` (lo bueno y la pega) y un `Need` (de qué se hace). Ponérselas y lo que cambian, en `Pieces`; dónde se notan, en `PieceEvents` y dos mixins (hambre, telarañas). Se hacen en `RaceTableBlock` y se ven con `PieceScreen` y `RaceLayer`. Las aguas, en `Water`; la nota de la sangre y la carne, en `Blood`.
-- **Hatsus de nacimiento** ✅ (`race/birth/`, sin confirmar en juego): uno por raza, cada uno en su clase, que hereda de `BirthHatsu`. Cuándo se despiertan, quién lo tiene y la reserva de sangre, en `Births`; lo que hacen cuando no se está lanzando nada (trepar, parar golpes, no curarse), en `BirthEvents`. Los brazos los dibuja `client/race/LimbLayer` punto a punto, sin modelo. La pestaña del carnet es `BirthScreen`. `DISENO-RAZAS.md`.
+- **Hatsus de nacimiento** ✅ (`race/birth/`, sin confirmar en juego): uno por raza, cada uno en su clase, que hereda de `BirthHatsu`. Cuándo se despiertan, quién lo tiene y la reserva de sangre, en `Births`; lo que hacen cuando no se está lanzando nada (trepar, parar golpes, no curarse), en `BirthEvents`. Su aspecto es de `client/hatsu/`, como el de los demás; `client/race/LimbLayer` solo dibuja los brazos con lo 3D apagado. La pestaña del carnet es `BirthScreen`. `DISENO-RAZAS.md`.
+- **La Caldera** ✅ (`caldera/`, sin confirmar en juego): una montaña con un pueblo dentro. `worldgen/Calderas` calcula de la semilla dónde va cada una de las tres y cuida de que nada les pise el sitio; `CalderaShape` es la montaña y `CalderaPlans`, el pueblo; `CalderaPiece` los levanta trozo a trozo, y `mixin/TidyValleyMixin` quita los árboles y la nieve que saldrían encima. `Towns` lleva quién está en el pueblo y lo que dice; `Folk`, los oficios; `Press` y `PressLog`, la Prensa. De momento solo se genera la encendida. `DISENO-LA-CALDERA.md`.
 - **Sitios con guardia** ✅ (`squad/Grounds`, sin confirmar en juego): el puente, la fortaleza, el cuartel y el bosque de bestias. `Grounds` busca los que haya cerca y guarda de quién es cada uno y quién ha pagado; `Garrison` lleva a su gente y lo que piensa de cada cual; `Herd`, a las bestias. Comparte con los campamentos la pelea (`Band`) y el botín (`Stash`). `DISENO-LUGARES.md`.
 - **Campamentos** ✅ (`squad/`, sin confirmar en juego): `Camps` dice en qué cuadros del mundo hay uno y guarda cuáles se han ganado; `Camp` lo monta, lleva a su gente (dar la voz, turnos, rendirse) y lo
   recoge; `Spoils` es el botín. Los planos, en `worldgen/site/CampPlans`. `SquadGoal` es estarse quieto y rodear. El aura de un grupo es `nen/system/GroupAuras` y la pinta `client/render/GroupAuraRenderer`. Doc: `DISENO-ESCUADRONES.md`.
@@ -59,7 +60,8 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 - **Comparación** ✅ (sin confirmar en juego): `RivalSheets` saca el hexágono y el veredicto de los números de combate del
   rival. Lo usan la Tarjeta (`HunterCardScreen`) y Gyo (`GyoReadingOverlay`). Doc: `DISENO-ATRIBUTOS-FICHA.md`.
 - **Túnica y Vestuario** ✅ (`robe/`, `client/robe/`; sin confirmar en juego): un traje de cuerpo entero por jugador, que se pinta dentro del juego
-  (`RobeScreen`) y ven los demás. Pegatinas por hazañas (`Sticker`) y esconder la armadura sin quitarla (`RobeExtra`).
+  (`RobeScreen`) y ven los demás **solo desde que se guarda para siempre**: hasta entonces es un borrador (`RobeState`). La falda y el cuello
+  son tela (`RobeCloth`), y `Sway` lleva el aire y la capa de Minecraft. Pegatinas por hazañas (`Sticker`) y esconder la armadura sin quitarla (`RobeExtra`).
   La gente del clan también puede llevarla (`UniformLayer`). Doc: `DISENO-TUNICA.md`.
 - **Otros** ✅: `NenMeditation`, `NenRenTest`, `NenAchievements` (11 logros), `HeavensArena`, `Sparring`, `OutlawBounty`.
 - Sin TODOs abiertos. "Rework" en comentarios = fases ya integradas.
@@ -72,8 +74,8 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 - **Iconos** (`client/ui/HatsuIcons`): `textures/gui/hatsu/<id>.png`, con `type_<tipo>.png` de reserva para los Hatsus creados.
 - **Puntería y control**: `Aim` (a quién se apunta, quién es de los tuyos), `NenControl` (clavar, cortar el Nen) y `nen/system/MobMinds`
   (cegados, confundidos y dominados). `AuraCrystal` es el Cristal; `items/ConjuredCopy`, las copias que se deshacen.
-- **Aspecto propio de cada Hatsu** ✅ (`client/hatsu/` y `client/render/hatsu/`, sin confirmar en juego): de momento, los cuarenta y siete de los cuatro primeros lotes. El dibujo no sabe nada de Minecraft; `HatsuStage` lo pone en el mundo y `HatsuRenderer` lleva la cuenta de
-  quién carga y a quién ha dado. El servidor avisa con la postura (`CastPosePacket.technique`) y con `HatsuHitPacket`, que sale de `hatsu/HatsuLook.blow`. Quien tiene `visuals_3d` apagado lo dice con `PlainLooksPacket` y recibe las chispas de antes. Lo que un Hatsu deja vivo (soldados, clon, doble y Cristal) lo dibuja su criatura, con `HatsuBodies`. Los demás siguen con sus partículas hasta que les toque.
+- **Aspecto propio de cada Hatsu** ✅ (`client/hatsu/` y `client/render/hatsu/`, sin confirmar en juego): los sesenta y ocho, en seis lotes. El dibujo no sabe nada de Minecraft; `HatsuStage` lo pone en el mundo y `HatsuRenderer` lleva la cuenta de
+  quién carga y a quién ha dado. El servidor avisa con la postura (`CastPosePacket.technique`) y con `HatsuHitPacket`, que sale de `hatsu/HatsuLook.blow`. Quien tiene `visuals_3d` apagado lo dice con `PlainLooksPacket` y recibe las chispas de antes. Lo que un Hatsu deja vivo (soldados, clon, doble y Cristal) lo dibuja su criatura, con `HatsuBodies`.
 - **`HatsuTests`** lanza las 62 en la CI y falla si alguna no hace lo que dice. Lo medido, en `HATSU_MECHANICS.md`.
 - **Primitivas de efecto**: `NenProjectile` (GeoEntity 3D), `NenBeam`, `NenChain`, `NenZone`, `NenControl`, `NenImpact`, `NenDash`, `HatsuImpact`, `NenFlavor`.
 - **Animaciones de carga** ✅ (sin confirmar en juego): `CastFocus` dice dónde junta la energía cada técnica (y cada Mau, con sus gestos rápidos) y
@@ -227,7 +229,7 @@ Inframundo. Doc: `DISENO-GACHA.md`.
   - **Forma híbrida** (`fusion/`): `Pair` lista las nueve parejas y sus casillas; cada `fusion/kit/*` es lo que hace una, y `Strikes`, lo que hacen todas. `Fusions` lleva quién está fundido,
     `Fusion` una en marcha (recargas, a quién apunta, cómo pega) y `FusionState` lo que se guarda. `Shot` es lo que vuela, `Ailment` los cuatro estados, `Clash` el choque de ráfagas,
     `Stillness` a quién se le ha parado el tiempo y `Hush` dónde no se puede lanzar nada. En el cliente, `client/fusion/` (barra, teclas, siluetas, pantalla) y `FusionScreen`. El cuerpo lo pone
-    `entity/BeastForm`: quien esté en esa lista tiene modelo (de momento, el Pegaso). La transformación sigue en pausa. Se prueba con `/hxh fusion`. La CI lo juega (`FusionTests`, `FusionCheck`): líneas `PAREJA` y `FUSION`.
+    `entity/BeastForm` reúne las nueve bestias. La transformación sigue en pausa. Se prueba con `/hxh fusion`. La CI lo juega (`FusionTests`, `FusionCheck`).
   - **Ojo de Aura**: `nen/system/AuraEye`. Sus plazos van en las recargas de Hatsu, así que se guardan y sincronizan solos.
 
 ## 10. Cliente / UI / red ✅
@@ -242,8 +244,9 @@ Inframundo. Doc: `DISENO-GACHA.md`.
   Regla: `renderBackground` al principio y `super.render` al final; `NenScreen` ya no repinta el fondo ahí. Todo debe caber en
   **480×270**, que es lo que queda en 1080p con la escala automática. Los `Button` normales salen con el estilo del mod.
 - **Comprobación con el juego abierto**: `client/dev/ClientCheck` (`./gradlew runClientCheck`, trabajo `cliente` de la CI) crea un
-  mundo, pone cada postura, abre cada pantalla y deja las fotos en el registro. Una pantalla nueva se añade ahí. Son seis partes que la CI hace a la vez
-  (`-Pfotos=pantallas`, `mundo`, `edificios`, `guaridas`, `hatsus` o `cierre`), y ninguna cuenta con lo que haya hecho otra. `edificios` busca cada edificio en un mundo normal y va a verlo. `cierre` llega al Continente y cierra la partida con el terreno a medias.
+  mundo, pone cada postura, abre cada pantalla y deja las fotos en el registro. Una pantalla nueva se añade ahí. Va en partes que la CI hace a la vez
+  (`-Pfotos=pantallas`, `mundo`, `edificios`, `guaridas`, `bestias`, `hatsus`, `lanzados`, `cuerpo`, `mente` o `cierre`), y ninguna cuenta con lo que haya hecho otra. `edificios` busca cada edificio en un mundo normal y va a verlo. `cierre` llega al Continente y cierra la partida con el terreno a medias.
+- **Qué se prueba y cuándo**: `.github/que-probar.sh` lo decide con lo que cambia cada PR. En borrador, solo compilar y las pruebas del servidor. Doc: `CI.md`.
 - **El `.jar` instalado**: `.github/probar-jar.sh` monta un servidor de NeoForge con solo el mod y GeckoLib, en un mundo normal, y comprueba que arranca, que salen las estructuras y que se cierra. Una estructura nueva se mira sola.
 - **En red**: `.github/probar-conectados.sh` (trabajo `red` de la CI) mete a dos clientes en un servidor con el `.jar`: entran, se ven, se pegan, lanzan, pelean con un jefe, viajan, salen y vuelven. Lo que hacen está en
   `client/dev/ConnectedCheck`. Y en todas las pruebas del cliente, cada mensaje se escribe y se vuelve a leer (`network/Wire`): la línea `RED en` dice cuáles no han salido.
@@ -263,9 +266,9 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 
 - **Ciencia Quimera** — `AlchemyTableBlock` abre panel sin BlockEntity.
 - **Habilidades natas** — 7 de las 8 del guion. Cuerpo de quimera espera a Blockbench.
-- **Iconos** — ninguno en negro y rosa. Los provisionales, en `TEXTURAS-PENDIENTES.md`.
+- **Iconos** — ninguno en negro y rosa ni compartido por dos objetos. Los de los primeros meses se rehicieron en la 0.118.0 con `art_templates/items/`. Los provisionales, en `TEXTURAS-PENDIENTES.md`.
 - **Sonidos** — 29 propios: aura, posturas, voz de cada tipo, forma híbrida, examen y Copa (`ModSounds`, `art_templates/sounds/generar.py`). Lo demás usa sonidos de Minecraft: Hatsus sueltos, jefes, Maus y distritos.
-- **Criaturas 3D** — de las 9 bestias (E3), el Pegaso. Las demás usan el cuadrúpedo de siempre hasta tener su modelo.
+- **Criaturas 3D** — las 9 bestias (E3), sueltas y fundidas contigo. Las hizo Blockbench y las reparte `entity/BeastForm`. Se eligen desde la colección.
 - **Enganche** — `PlayerNenEvents.java:106` desbloqueo de Maus/entrega de mesa por afinar.
 
 ## Docs de seguimiento (índice)
@@ -285,11 +288,12 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 - `DISENO-TUNICA.md` — la túnica que pinta cada jugador y el Vestuario.
 - `DISENO-RITMO.md` — cuánto dura cada tramo, las pruebas de estrella, Mauro y el Coliseo. `GUION-PRIMER-RENACER.md` — borrador de trama, fuera del juego.
 - `COMPARATIVA-NAMHS.md` — nuestro mod frente a uno de los de anime que más crecen: qué tiene cada uno, horas por tramo y once propuestas sin decidir.
-- `DISENO-FORMA-HIBRIDA.md` — fundirse con una bestia de Nen. Los ataques están hechos; el cuerpo, solo el del Pegaso.
+- `DISENO-FORMA-HIBRIDA.md` — fundirse con una bestia de Nen. Los ataques están hechos; el cuerpo, los del Pegaso, el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra, el Kraken y el Fénix.
 - `blockbench/RECETA.md` — cómo se hace un modelo, de la idea al juego. `CAPTURAS-PENDIENTES.md` — las fotos y pruebas que se hacen en la nube.
 - `DISENO-SHU-APLICACIONES.md`, `DISENO-SHU-ORERUTI.md` — Shu.
 - `DISENO-AJUSTES.md` — apagar la Mau y el Shu, sus gestos, los corazones y el estandarte del clan.
 - `DISENO-LLAMADAS.md` — la historia contada en 3D y por Teléfono.
+- `DISENO-LA-CALDERA.md` — la montaña con la fábrica dentro, sus tres versiones y la Prensa.
 - `HATSU_MECHANICS.md` — qué hace, cuánto cuesta y cuánto daña cada Hatsu, medido. `HATSU_DESIGN.md` — cómo deberían verse.
 - `PENDIENTE-TESTEO-HATSUS.md` — lo que falta de su aspecto.
 - `TEXTURAS-PENDIENTES.md`, `ART_CHECKLIST.md` — arte pendiente.

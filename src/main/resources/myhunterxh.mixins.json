@@ -11,10 +11,12 @@
     "MealMixin",
     "RegenerationMixin",
     "StuckMixin",
+    "TidyValleyMixin",
     "UnseenHitMixin",
     "UnseenParticlesMixin"
   ],
   "client": [
+    "CapeMixin",
     "PlayerLooksMixin",
     "PlayerModelMixin",
     "TitleAccess"

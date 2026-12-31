@@ -14,9 +14,10 @@
 
 ## Cómo se sacan
 
-1. **Solas.** Al abrir o actualizar un PR, la CI hace el trabajo **`cliente (guaridas)`**, que incluye las bestias y el aura, y **`cliente (hatsus)`**. Las fotos van dentro de su
+1. **Solas.** Cuando un PR está **listo para revisar**, la CI hace el trabajo **`cliente (bestias)`**, **`cliente (guaridas)`**, que incluye el aura, y los de los Hatsus: **`hatsus`**, **`lanzados`**, **`cuerpo`** y **`mente`**. En borrador
+   no se hacen: se piden con `gh workflow run build.yml --ref <rama> -f que=bestias` ([por qué](CI.md)). Las fotos van dentro de su
    registro, en las líneas `CLIENTE_JPG`.
-2. **A mano, en una máquina de la nube**, solo las bestias. Con `guaridas` en vez de `bestias` salen también las del aura:
+2. **A mano, en una máquina de la nube**, solo las bestias. Con `guaridas` en vez de `bestias` salen las del aura:
 
    ```
    LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientCheck -Pfotos=bestias > registro.txt 2>&1
@@ -27,7 +28,7 @@
    ```
    python art_templates/modelos/fotos.py registro.txt fotos bestia-
    ```
-   Para bajarlas de la CI ya juntas: `python art_templates/hatsus/nube.py <rama> guaridas [aura]`, o `<rama> hatsus [hatsu-big]`.
+   Para bajarlas de la CI ya juntas: `python art_templates/hatsus/nube.py <rama> bestias [bestia-grifo]`, `<rama> guaridas [aura]` o `<rama> hatsus [hatsu-big]`.
 
 El registro tiene que acabar en `CLIENTE OK`. Si pone `CLIENTE ERROR`, la línea dice qué ha fallado.
 
@@ -103,9 +104,9 @@ Rama `claude/blockbench-hatsus-lote4`. Cómo tienen que verse: [la lámina del l
 
 | Foto | Está bien si… | |
 |---|---|---|
-| `hatsu-skin-fortification-*` | El martinete va detrás del codo. La cordillera deja el paso libre por el medio, y al final hay un agujero. **Los picos que se hunden ya no salen negros** | ⬜ |
+| `hatsu-skin-fortification-*` | El martinete va detrás del codo. La cordillera deja el paso libre por el medio, y al final hay un agujero. **Los picos que se hunden ya no salen negros** | 👁️ |
 | `hatsu-nen-roar-*` | La cabeza entera, sin meterse en el suelo. En `-aro`, uno en cada garganta | 👁️ |
-| `hatsu-aura-ward-*` | Los puños llegan a quien está en el aire, y el agujero sale debajo. **Los terrones ya no salen negros** | ⬜ |
+| `hatsu-aura-ward-*` | Los puños llegan a quien está en el aire, y el agujero sale debajo. **Los terrones no salen negros**. Los bloques de tierra sueltos sí se ven oscuros un instante: son de Minecraft, no del dibujo | 👁️ |
 | `hatsu-chain-lightning-*` | Pasa por los cinco. En `-solo-`, le cae dos veces al mismo | 👁️ |
 | `hatsu-frost-nova-*` | Las púas salen del suelo y cada uno tiene su cepo | 👁️ |
 | `hatsu-muscle-reinforce-*` | Los músculos van pegados a los brazos y al pecho, sin girarse | 👁️ |
@@ -114,6 +115,42 @@ Rama `claude/blockbench-hatsus-lote4`. Cómo tienen que verse: [la lámina del l
 | `hatsu-blink-step-*` | La figura se queda donde estaba, no donde aparece | 👁️ |
 | `hatsu-speed-burst-*` | Un remolino en cada tobillo | 👁️ |
 | `hatsu-frost-nova-sin-3d` | Los copos y las chispas de antes | 👁️ |
+
+## Los quince del lote 5
+
+Cómo tienen que verse: [la lámina del lote](img/hatsu-lote5.jpg). Van en su propio trabajo, **`cliente (mente)`** (y `mente, con mods`): de lado, por tus ojos (`-ojos-`), contra un bloque (`-bloque-`) y tres de los de Maestro, de noche.
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-puppeteer-dance-*` | Las dos manos caben enteras y hay un hilo a cada uno de los cinco | 👁️ |
+| `hatsu-nen-insight-*` | El oro va pegado al cuerpo del otro. En `-bloque-`, al bloque: **la primera vez no se llegó a lanzar**, y se ha arreglado | 👁️ |
+| `hatsu-nen-copy-*` | El libro detrás, y además sale la técnica copiada (una Bola de Nen) | 👁️ |
+| `hatsu-aura-reading-*` | El ojo, encima del otro. En `-se-queda`, solo el pequeño | 👁️ |
+| `hatsu-hypnotic-needle-*`, `hatsu-needle-curse-*`, `hatsu-pin-needle-*` | Se clavan en él, no al lado. No se ve el dardo viejo | 👁️ |
+| `hatsu-spiritual-message-*` | **La espada de diamante de verdad**, de punta y del derecho. Mientras vuela, la mano está vacía. En `-bloque-`, el pico: igual que la de Midas | 👁️ |
+| `hatsu-spore-cloud-*` | En `-paracaidas`, el sombrero va encima de quien salta. Las setas, apoyadas en el suelo | 👁️ |
+| `hatsu-scale-powder-*` | El agujero sale con el aletazo, y sus trozos no son negros | 👁️ |
+| `hatsu-texture-surprise-*` | En `-figura`, el bulto bajo el pañuelo; en `-vacio`, nadie | 👁️ |
+| `hatsu-gallery-fake-*` | **Son ladrillos**, como el bloque de delante, y no hierba ni piedra. De lado no se llegó a lanzar, y se ha arreglado | 👁️ |
+| `hatsu-copy-object-*` | **Los puntos forman la espada de verdad**, y al final hay una en cada mano. **La suya no se veía**, y se ha arreglado | 👁️ |
+| `hatsu-nen-whisper-*` | El aire se hunde antes de estallar, y el agujero sale al estallar | 👁️ |
+| `hatsu-nen-vision-*` | El aro, a la altura de los ojos. La línea barre veinte bloques | 👁️ |
+| `hatsu-scale-powder-sin-3d` | El polvo y las chispas de antes | 👁️ |
+
+## Los seis del lote 6
+
+Rama `claude/blockbench-hatsus-lote6`. Cómo tienen que verse: [la lámina del lote](img/hatsu-lote6.jpg). Van al final de **`cliente (cuerpo)`** (y `cuerpo, con mods`), cada uno con el cuerpo de su raza: de lado, por tus ojos (`-ojos-`) y dos de noche.
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-rayo-vital-*` | El rayo sale del corazón y se para en el otro. De `-corazon` a `-blanco`, cada vez más ancho y más blanco. En `-ojos-blanco`, **nada gris delante de la cara**: salía, y se ha arreglado | 👁️ |
+| `hatsu-control-sangre-*` | La sangre sale de los tres heridos. En `-barrena` va por el aire y en `-florece` ya ha dado | 👁️ |
+| `hatsu-control-sangre-latigo-*` | Agachado: un látigo que barre, no una barrena | 👁️ |
+| `hatsu-brazo-cable-*` | La mano agarra al otro y **vuelve con él**, no antes ni después. Sin dos brazos a la vez. La mano volvía antes, y se ha arreglado | 👁️ |
+| `hatsu-marea-*` | La ola nace a sus pies y pasa por los tres | 👁️ |
+| `hatsu-aullido-*` | El lobo, sentado detrás, no encima. Quien aúlla echa la cabeza atrás. Un corro de lobos por cada uno | 👁️ |
+| `hatsu-mollogones-*` | Salen de la espalda. En `-se-estira` y `-muerde`, el brazo llega hasta el otro. **No hay ocho brazos**: los de antes no se ven | 👁️ |
+| `hatsu-mollogones-sin-3d` | Los brazos de antes, y solo esos | 👁️ |
 
 ## El aura
 
@@ -188,7 +225,7 @@ Hay que colocarse a mano, o añadirlas a `beast(…)` en `client/dev/ClientCheck
 | Agachado, nadando, planeando y montado | Fundido, en cada postura | Las piezas siguen al cuerpo y las alas no lo cruzan | ⬜ |
 | Con un arma en la mano | Fundido, con la barra de combate abierta y cerrada | Con la barra abierta se ven los puños; cerrada, el arma | ⬜ |
 | Con `visuals_3d` apagado | Cambiarlo en la configuración y volver a entrar | Vuelve lo de antes: el cuadrúpedo de siempre y solo partículas | ⬜ |
-| Con Iris y un sombreador puesto | Trabajo `cliente (guaridas, con mods)` y, además, un sombreador | Los ojos brillan y la bestia que sale no desaparece | ⬜ |
+| Con Iris y un sombreador puesto | Trabajo `cliente (bestias, con mods)` y, además, un sombreador | Los ojos brillan y la bestia que sale no desaparece | ⬜ |
 
 ### Pruebas que no son una foto
 
@@ -199,6 +236,142 @@ Hay que colocarse a mano, o añadirlas a `beast(…)` en `client/dev/ClientCheck
 | Dos personas | Trabajo `red`, o dos clientes. Uno se funde, hace la ráfaga y se separa; el otro mira. Después, el segundo sale, vuelve a entrar y mira otra vez | El segundo ve las piezas, la bestia y la separación, y al volver a entrar las sigue viendo | ⬜ |
 | Cambiar de dimensión y morir, fundido | Con el comando y un portal | Las piezas siguen ahí al llegar y no se quedan puestas al morir | ⬜ |
 | No patina | Mirar al Pegaso seguir a alguien andando y corriendo | Las pezuñas no resbalan en el suelo | ⬜ |
+
+## Bloop
+
+Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-bloop.png) y [fundido](img/modelo-bloop-fusion.png). Trabajo **`cliente (bestias)`**.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `bestia-bloop-aparece`, `-se-abre`, `-quieta` | Se ve que la boca le parte medio cuerpo. Los ojos son dos rendijas que brillan, y la cola de ballena va en alto | 👁️ |
+| `bestia-bloop-corre` | Se tira de barriga, sin hundirse en el suelo | 👁️ |
+| `bestia-bloop-ataca-1` a `-8` | Abre la boca entera **antes** de que el enemigo se ponga rojo, y luego la cierra de golpe | 👁️ |
+| `bestia-bloop-fundirse-…` (seis) | Se hunde, sale de debajo de ti con la boca abierta y te quedas dentro hasta que la abres con los brazos | 👁️ |
+| `bestia-bloop-delante`, `-detras` | Se te ve la cara dentro de la boca. Los colmillos no la tapan, y por detrás cae la capa con la cola | 👁️ |
+| `bestia-bloop-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan la capucha, el cuello ni los guanteletes | 👁️ |
+| `bestia-bloop-aire-1`, `-aire-2` | La capa se abre como una manta raya | 👁️ |
+| `bestia-bloop-rafaga-…` (seis), `-vuelve` | Un mordisco detrás de otro y, al final, el grito. Al acabar no queda ninguna bestia suelta | 👁️ |
+| `bestia-bloop-manos`, `-manos-golpe-1`, `-golpe-2` | Los guanteletes, desde tus ojos, no tapan la mira | 👁️ |
+| `bestia-bloop-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | 👁️ |
+
+## Fénix
+
+Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-fenix.png) y [fundido](img/modelo-fenix-fusion.png). Trabajo **`cliente (bestias)`**.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `bestia-fenix-aparece`, `-se-abre`, `-quieta` | Se abre entero al salir. Flota, con las piernas colgando y las tres cintas sin tocar el suelo | 👁️ |
+| `bestia-fenix-corre` | Va tumbado, con las cintas rectas detrás | 👁️ |
+| `bestia-fenix-ataca-1` a `-8` | Alza las alas **antes** de que el enemigo se ponga rojo, y las cierra por delante | 👁️ |
+| `bestia-fenix-fundirse-…` (seis) | Inclina la cabeza, se envuelve, queda en un ascua y te vas encendiendo desde los pies | 👁️ |
+| `bestia-fenix-delante`, `-detras` | Se te ve la cara bajo el pico. Las plumas de los brazos suben por fuera, y a la espalda no hay alas | 👁️ |
+| `bestia-fenix-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan la capucha, el pecho ni los brazos | 👁️ |
+| `bestia-fenix-aire-1`, `-aire-2` | Las plumas de los brazos se abren y las cintas flotan | 👁️ |
+| `bestia-fenix-rafaga-…` (seis), `-vuelve` | Un ala, la otra y las garras; al final se encoge y revienta abierto. Al acabar no queda ninguna bestia suelta | 👁️ |
+| `bestia-fenix-manos`, `-manos-golpe-1`, `-golpe-2` | Las plumas del brazo, desde tus ojos, no tapan la mira | 👁️ |
+| `bestia-fenix-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | 👁️ |
+
+## Kraken
+
+Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-kraken.png) y [fundido](img/modelo-kraken-fusion.png). Trabajo **`cliente (bestias)`**.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `bestia-kraken-aparece`, `-se-abre`, `-quieta` | Se le ven los ojos y la cabeza en punta entera. Los seis brazos de abajo tocan el suelo | 👁️ |
+| `bestia-kraken-corre` | Tres brazos pisan mientras los otros tres pasan, y las dos manos van por delante | 👁️ |
+| `bestia-kraken-ataca-1` a `-8` | Abre las dos manos **antes** de que el enemigo se ponga rojo, y las cierra sobre él | 👁️ |
+| `bestia-kraken-fundirse-…` (seis) | Salta, te cae encima abierto, te ata y se abre todo a la vez | 👁️ |
+| `bestia-kraken-delante`, `-detras` | Se te ve la cara bajo la capucha. El faldón cuelga por los lados y por detrás, no por delante | 👁️ |
+| `bestia-kraken-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan la capucha, el pecho ni los brazos | 👁️ |
+| `bestia-kraken-aire-1`, `-aire-2` | El faldón se abre como un paracaídas | 👁️ |
+| `bestia-kraken-rafaga-…` (seis), `-vuelve` | Se ve la estrella de brazos con el pico en medio, y al acabar no queda ninguna bestia suelta | 👁️ |
+| `bestia-kraken-manos`, `-manos-golpe-1`, `-golpe-2` | Las vueltas del brazo y la punta que cuelga, desde tus ojos, no tapan la mira | 👁️ |
+| `bestia-kraken-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | 👁️ |
+
+## Hidra
+
+Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelta](img/modelo-hidra.png) y [fundida](img/modelo-hidra-fusion.png). Trabajo **`cliente (bestias)`**.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `bestia-hidra-aparece`, `-se-abre`, `-quieta` | Se cuentan las cinco cabezas, cada una a su altura, y caben en la foto | 👁️ |
+| `bestia-hidra-corre` | Los cuellos van tendidos hacia delante y los pies pisan | 👁️ |
+| `bestia-hidra-ataca-1` a `-8` | Se recogen con las aletas abiertas **antes** de que el enemigo se ponga rojo. Muerden tres, y una mira hacia atrás | 👁️ |
+| `bestia-hidra-fundirse-…` (seis) | Se abre como una flor, te muerden las cinco y las cuatro te van saliendo de la espalda | 👁️ |
+| `bestia-hidra-delante`, `-detras` | Se te ve la cara bajo los colmillos. Los cuellos nacen de la espalda y no atraviesan los hombros | 👁️ |
+| `bestia-hidra-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, el pecho ni los brazos | 👁️ |
+| `bestia-hidra-aire-1`, `-aire-2` | Las cuatro se abren en abanico y la cola se tiende | 👁️ |
+| `bestia-hidra-rafaga-…` (seis), `-vuelve` | Muerden por turnos, al final las cinco, y al acabar no queda ninguna bestia suelta | 👁️ |
+| `bestia-hidra-manos`, `-manos-golpe-1`, `-golpe-2` | Los colmillos de los nudillos, desde tus ojos, no tapan la mira | 👁️ |
+| `bestia-hidra-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | 👁️ |
+
+## Kukulkán
+
+Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-kukulkan.png) y [fundido](img/modelo-kukulkan-fusion.png). Trabajo **`cliente (bestias)`**.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `bestia-kukulkan-aparece`, `-se-abre`, `-quieta` | Sale girando y se enrosca en el aire. No toca el suelo ni se mete en él, y la rosca no se atraviesa | 👁️ |
+| `bestia-kukulkan-corre` | Va estirado, haciendo una ola, con la corona pegada | 👁️ |
+| `bestia-kukulkan-ataca-1` a `-8` | Se aprieta y abre la corona **antes** de que el enemigo se ponga rojo, y sale recto | 👁️ |
+| `bestia-kukulkan-fundirse-…` (seis) | Sale hacia ti, te rodea entero, aprieta y se te abre el penacho | 👁️ |
+| `bestia-kukulkan-delante`, `-detras` | Se te ve la cara bajo los colmillos. Lo de la cintura se lee como un cuerpo enrollado | 👁️ |
+| `bestia-kukulkan-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, el pectoral ni los brazaletes | 👁️ |
+| `bestia-kukulkan-aire-1`, `-aire-2` | La cola se tiende y se abren las plumas de los brazos | 👁️ |
+| `bestia-kukulkan-rafaga-…` (seis), `-vuelve` | Sale por un lado y por el otro, al final cae en picado, y al acabar no queda ninguna bestia suelta | 👁️ |
+| `bestia-kukulkan-manos`, `-manos-golpe-1`, `-golpe-2` | Las plumas de los antebrazos, desde tus ojos, no tapan la mira | 👁️ |
+| `bestia-kukulkan-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | 👁️ |
+
+## Cerbero
+
+Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-cerbero.png) y [fundido](img/modelo-cerbero-fusion.png). Trabajo **`cliente (bestias)`**.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `bestia-cerbero-aparece`, `-se-abre`, `-quieta` | Aúllan las tres. Después, las cuatro patas pisan, y cada cabeza está a una altura y mira a un sitio | 👁️ |
+| `bestia-cerbero-corre` | Los tres cuellos por delante, y el lomo se dobla | 👁️ |
+| `bestia-cerbero-ataca-1` a `-8` | Las tres se echan atrás **antes** de que el enemigo se ponga rojo, y muerden una detrás de otra | 👁️ |
+| `bestia-cerbero-fundirse-…` (seis) | Salta con las bocas abiertas, te muerde la cabeza y los brazos, y aulláis los tres | 👁️ |
+| `bestia-cerbero-delante`, `-detras` | Se te ve la cara bajo los colmillos. Los puños se leen como dos cabezas | 👁️ |
+| `bestia-cerbero-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, la melena ni los puños | 👁️ |
+| `bestia-cerbero-aire-1`, `-aire-2` | El pelo se eriza y la cadena vuela | 👁️ |
+| `bestia-cerbero-rafaga-…` (seis), `-vuelve` | Una boca detrás de otra, al final las tres, y al acabar no queda ninguna bestia suelta | 👁️ |
+| `bestia-cerbero-manos`, `-manos-golpe-1`, `-golpe-2` | Las dos cabezas, desde tus ojos, no tapan la mira | 👁️ |
+| `bestia-cerbero-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | 👁️ |
+
+## Dragón
+
+Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-dragon.png) y [fundido](img/modelo-dragon-fusion.png). Trabajo **`cliente (bestias)`**.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `bestia-dragon-aparece`, `-se-abre`, `-quieta` | Se hincha con el cuello en alto y lo suelta. Después, las cuatro patas pisan, la cola no toca el suelo y las alas caen como un manto | 👁️ |
+| `bestia-dragon-corre` | El cuello por delante y la cola tendida detrás | 👁️ |
+| `bestia-dragon-ataca-1` a `-8` | Recoge el cuello **antes** de que el enemigo se ponga rojo, y las patas no se mueven del sitio | 👁️ |
+| `bestia-dragon-fundirse-…` (seis) | Se alza detrás de ti, te cierra las alas alrededor y las abres de golpe | 👁️ |
+| `bestia-dragon-delante`, `-detras` | Se te ve la cara entre las mandíbulas. El horno brilla entre las placas del pecho | 👁️ |
+| `bestia-dragon-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, el pecho ni las zarpas | 👁️ |
+| `bestia-dragon-aire-1`, `-aire-2` | Las alas se abren y baten | 👁️ |
+| `bestia-dragon-rafaga-…` (seis), `-vuelve` | Muerde a un lado y a otro por delante, y al acabar no queda ninguna bestia suelta | 👁️ |
+| `bestia-dragon-manos`, `-manos-golpe-1`, `-golpe-2` | Las dos zarpas, desde tus ojos, no tapan la mira | 👁️ |
+| `bestia-dragon-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | 👁️ |
+
+## Grifo
+
+Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-grifo.png) y [fundido](img/modelo-grifo-fusion.png). Trabajo **`cliente (bestias)`**.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `bestia-grifo-aparece`, `-se-abre`, `-quieta` | Se yergue con una garra en alto y la baja. Después, las cuatro patas pisan y la cola no toca el suelo | 👁️ |
+| `bestia-grifo-corre` | Va a saltos de león, con las alas ayudando | 👁️ |
+| `bestia-grifo-ataca-1` a `-8` | Se agacha y salta **antes** de que el enemigo se ponga rojo. Agarra con las dos garras y tapa con las alas | 👁️ |
+| `bestia-grifo-fundirse-…` (seis) | Te cae encima desde arriba, te clava de rodillas y te levantas abriendo las garras | 👁️ |
+| `bestia-grifo-delante`, `-detras` | Se te ve la cara por debajo del pico. Las dos piernas se distinguen | 👁️ |
+| `bestia-grifo-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, las garras ni las zarpas | 👁️ |
+| `bestia-grifo-aire-1`, `-aire-2` | Las alas se abren y baten | 👁️ |
+| `bestia-grifo-rafaga-…` (seis), `-vuelve` | Araña por delante, con las dos garras, y al acabar no queda ninguna bestia suelta | 👁️ |
+| `bestia-grifo-manos`, `-manos-golpe-1`, `-golpe-2` | Las dos garras, desde tus ojos, no tapan la mira | 👁️ |
+| `bestia-grifo-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | 👁️ |
 
 ## Los objetos en la mano
 
@@ -217,7 +390,12 @@ Las pantallas, el agua y lo demás que se mueve no se nota en una foto: lo mira 
 
 ## Lo que ha salido mal
 
-*(Vacío. Una línea por cosa: nombre de la foto, qué se ve y qué debería verse.)*
+Una línea por cosa: nombre de la foto, qué se ve y qué debería verse.
+
+| Foto | Qué se veía | Cómo va |
+|---|---|---|
+| `bestia-hidra-delante`, `bestia-kukulkan-rafaga-…` y otras con escamas | El cielo a través de los cuellos y del morro | Arreglado con `GlowMaskLayer`, y visto en las fotos: macizos |
+| `bestia-fenix-ojos-rafaga-1393` | Una cinta de la cola por delante de tus ojos | Arreglado, y visto en la tanda siguiente: en la ráfaga las tres se abren en alto y la vista queda libre |
 
 ## Cada cosa nueva
 

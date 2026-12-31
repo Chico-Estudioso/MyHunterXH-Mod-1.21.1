@@ -39,7 +39,9 @@ public final class HatsuLook {
             "judgment_chain", "nen_chain", "dowsing_chain", "bungee_gum", "bungee_pull", "deme_chan", "deep_purple", "smoke_clone", "fake_double", "nen_barrier", "nen_shield", "aura_sense",
             "gravity_well", "doctor_blythe", "terpsichora", "smoky_jail",
             "nen_ball", "nen_punch_ranged", "nen_volley", "star_rain", "rose_bomb", "blood_lance", "ripper_cyclotron", "double_orb", "nen_wave", "aura_radiation", "flame_field", "nen_absorption", "medical_nen", "devils_gallery",
-            "skin_fortification", "nen_roar", "aura_ward", "chain_lightning", "frost_nova", "muscle_reinforce", "cookie_heal", "nen_regen_boost", "electric_dash", "speed_burst", "blink_step");
+            "skin_fortification", "nen_roar", "aura_ward", "chain_lightning", "frost_nova", "muscle_reinforce", "cookie_heal", "nen_regen_boost", "electric_dash", "speed_burst", "blink_step",
+            "pin_needle", "needle_curse", "hypnotic_needle", "puppeteer_dance", "spiritual_message", "spore_cloud", "scale_powder", "texture_surprise", "nen_insight", "nen_vision", "nen_whisper", "nen_copy", "aura_reading", "gallery_fake", "copy_object",
+            "rayo_vital", "control_sangre", "brazo_cable", "marea", "aullido", "mollogones");
     /** A más distancia que esta no se dibuja. */
     public static final double FAR = 96;
 
@@ -107,7 +109,7 @@ public final class HatsuLook {
         private final ServerPlayer from;
         private final String technique;
         private When when = When.HIT;
-        private int target = HatsuHitPacket.NOBODY, crater, deep, later, lasts;
+        private int target = HatsuHitPacket.NOBODY, crater, deep, later, lasts, mode;
         private Vec3 at;
         private BlockPos hole;
         private List<Integer> others = List.of();
@@ -156,6 +158,9 @@ public final class HatsuLook {
         /** Lo que se le queda a quien lo recibe, en ticks. */
         public Blow lasts(int ticks) { lasts = ticks; return this; }
 
+        /** Cuál de sus maneras es, si tiene varias, o cuál de sus brazos golpea. */
+        public Blow mode(int which) { mode = which; return this; }
+
         /** Ha salido, pero aún va por el aire. */
         public Blow flying() { when = When.FREE; return this; }
 
@@ -164,6 +169,9 @@ public final class HatsuLook {
 
         /** Uno de los muchos golpes de uno que se mantiene. */
         public Blow pulse() { when = When.PULSE; return this; }
+
+        /** Uno que se mantiene sigue ahí, pero en este momento no golpea: solo se dice a quién le está dando. */
+        public Blow touch() { mode = HatsuHitPacket.TOUCH; return pulse(); }
 
         /** Abre el suelo {@code later} ticks después, cuando lo que se ve llega a él. {@code deep}: 1, solo lo de arriba. */
         public Blow crater(BlockPos center, int radius, int deep, int later) {
@@ -186,7 +194,7 @@ public final class HatsuLook {
             boolean opens = breaks && (told || HatsuImpact.digs(from.serverLevel(), hole, crater, deep));
             if (has(technique)) {
                 HatsuLook.send(from, new HatsuHitPacket(from.getId(), technique, NenCapabilityProvider.get(from).getNenType().getColor(), when, charge, target, at, others, reach,
-                        hole == null ? at : Vec3.atBottomCenterOf(hole), opens ? crater : 0, lasts));
+                        hole == null ? at : Vec3.atBottomCenterOf(hole), opens ? crater : 0, lasts, mode));
             }
             if (!breaks || told) return;
             later(later, () -> {
@@ -201,7 +209,7 @@ public final class HatsuLook {
 
     /** Se acaba antes de tiempo: se le pasó el segundo toque, o lo que volaba ya no es suyo. */
     public static void over(ServerPlayer p, String technique) {
-        if (has(technique)) send(p, new HatsuHitPacket(p.getId(), technique, 0, When.OVER, 0, HatsuHitPacket.NOBODY, p.position(), List.of(), 0, p.position(), 0, 0));
+        if (has(technique)) send(p, new HatsuHitPacket(p.getId(), technique, 0, When.OVER, 0, HatsuHitPacket.NOBODY, p.position(), List.of(), 0, p.position(), 0, 0, 0));
     }
 
     private static void send(ServerPlayer p, HatsuHitPacket packet) {

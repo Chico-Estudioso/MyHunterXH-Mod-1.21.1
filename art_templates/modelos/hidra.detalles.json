@@ -1,0 +1,21 @@
+[
+  {"cube": "skull", "face": "west", "at": [1, 2], "flip": true, "ink": {"#": 46, "o": -255, "-": 104}, "rows": [".####", "#o#o#", ".####"]},
+  {"cube": "skull", "face": "east", "at": [6, 2], "ink": {"#": 46, "o": -255, "-": 104}, "rows": [".####", "#o#o#", ".####"]},
+  {"cube": "skull", "face": "north", "at": [10, 2], "ink": {"#": 46, "o": -255}, "rows": ["##", "#o", "##"]},
+  {"cube": "skull", "face": "north", "at": [0, 2], "ink": {"#": 46, "o": -255}, "rows": ["##", "o#", "##"]},
+  {"cube": "skull_a", "face": "west", "at": [1, 2], "flip": true, "ink": {"#": 46, "o": -255, "-": 104}, "rows": [".####", "#o#o#", ".####"]},
+  {"cube": "skull_a", "face": "east", "at": [6, 2], "ink": {"#": 46, "o": -255, "-": 104}, "rows": [".####", "#o#o#", ".####"]},
+  {"cube": "skull_a", "face": "north", "at": [8, 2], "ink": {"#": 46, "o": -255}, "rows": ["##", "#o", "##"]},
+  {"cube": "skull_a", "face": "north", "at": [0, 2], "ink": {"#": 46, "o": -255}, "rows": ["##", "o#", "##"]},
+  {"cube": "skull_b", "face": "west", "at": [1, 2], "flip": true, "ink": {"#": 46, "o": -255, "-": 104}, "rows": [".####", "#o#o#", ".####"]},
+  {"cube": "skull_b", "face": "east", "at": [6, 2], "ink": {"#": 46, "o": -255, "-": 104}, "rows": [".####", "#o#o#", ".####"]},
+  {"cube": "skull_b", "face": "north", "at": [8, 2], "ink": {"#": 46, "o": -255}, "rows": ["##", "#o", "##"]},
+  {"cube": "skull_b", "face": "north", "at": [0, 2], "ink": {"#": 46, "o": -255}, "rows": ["##", "o#", "##"]},
+  {"cube": "skull_c", "face": "west", "at": [1, 2], "flip": true, "ink": {"#": 46}, "rows": ["#...#", ".###.", "#...#"]},
+  {"cube": "skull_c", "face": "east", "at": [6, 2], "ink": {"#": 46, "o": -255, "-": 104}, "rows": [".####", "#o#o#", ".####"]},
+  {"cube": "skull_c", "face": "north", "at": [0, 2], "ink": {"#": 46, "o": -255}, "rows": ["##", "o#", "##"]},
+  {"cube": "skull_d", "face": "west", "at": [1, 2], "flip": true, "ink": {"#": 46, "o": -255, "-": 104}, "rows": [".####", "#o#o#", ".####"]},
+  {"cube": "skull_d", "face": "east", "at": [6, 2], "ink": {"#": 46, "o": -255, "-": 104}, "rows": [".####", "#o#o#", ".####"]},
+  {"cube": "skull_d", "face": "north", "at": [8, 2], "ink": {"#": 46, "o": -255}, "rows": ["##", "#o", "##"]},
+  {"cube": "skull_d", "face": "north", "at": [0, 2], "ink": {"#": 46, "o": -255}, "rows": ["##", "o#", "##"]}
+]
