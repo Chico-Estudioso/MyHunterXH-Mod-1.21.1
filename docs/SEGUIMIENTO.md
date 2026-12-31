@@ -1002,7 +1002,7 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Hecho:** cinco grados para las seis, y una entera de muestra, la de Cazarrecompensas: carteles, un rastro con tres pistas, cuatro sospechosos, una huida y unas esposas.
 - **Lo que ya no está:** el Cazador y el Forajido pegaban más por cada punto, sin tope. Ahora ninguna profesión pega más fuerte, y una prueba lo mira.
 - **Encontrado de paso, y arreglado:** los puntos no subían por cumplir encargos, y la armadura del Cazador de Tesoros crecía sin fin.
-- **Sin construir:** la trama. Hay [una propuesta](DISENO-PROFESIONES.md#la-trama-por-confirmar) y espera la confirmación del autor (OF6).
+- **Sin construir:** la trama. Está [confirmada](DISENO-PROFESIONES.md#la-trama), y es lo siguiente de este bloque.
 - **Sin probar en juego:** T425 a T433.
 
 ### 2026-12-31 — Todas las misiones en un solo sitio (#346)
