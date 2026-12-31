@@ -5,6 +5,7 @@ import com.myhunterxh.dimension.island.IslandSite;
 import com.myhunterxh.dimension.continent.ContinentSite;
 import com.myhunterxh.dimension.island.IslandShape;
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.client.hatsu.HatsuFx;
 import com.myhunterxh.client.hatsu.Looks;
 import com.myhunterxh.common.registry.ModCapabilities;
@@ -222,8 +223,12 @@ public final class ServerSmokeTests {
                 }
                 // De cada Caldera hay una, y solo en su sitio.
                 case "caldera", "caldera_taken", "caldera_dark" -> {
-                    BlockPos there = Calderas.spot(level, Calderas.Kind.byId(id.getPath())).center();
+                    Calderas.Spot spot = Calderas.spot(level, Calderas.Kind.byId(id.getPath()));
+                    BlockPos there = spot.center();
                     if (!place(level, id, there.getX(), there.getY(), there.getZ(), (CalderaShape.REACH >> 4) + 2)) failed.add(id.getPath());
+                    // La encendida, tal y como está en su plano, sótano incluido.
+                    List<String> unlike = spot.kind() == Calderas.Kind.LIT ? Towns.unlike(level, spot) : List.of();
+                    if (!unlike.isEmpty()) failed.add("la Caldera como en su plano: " + unlike.size() + " bloques, " + unlike.stream().limit(8).toList());
                 }
                 default -> {
                     if (!place(level, id, x, level.getSeaLevel(), 0)) failed.add(id.getPath());

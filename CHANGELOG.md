@@ -36,6 +36,9 @@ habilidad nata, cuando el autor apruebe la primera bestia.
 - **La Prensa del clan.** Con el plano que te dan en la tomada, tu clan puede levantar la suya desde el nivel 3. Cuenta con las mismas veces al día, pero gasta menos carbón y ahorra el viaje.
 - La reja del túnel se fuerza desde fuera con Ren, Ken o Ko, donde no vive gente en paz.
 - El GPS lleva primero a la Caldera en la que no has estado.
+- **Arreglado: el sótano de las Calderas y el de la Fortaleza salían rellenos de piedra.** Solo se ve en terreno nuevo: lo que ya estaba construido se queda como estaba.
+- **Arreglado: con el Coliseo en pie, muy lejos de él** (a partir de unos treinta mil bloques) había sitios donde no se podía poner ni romper nada.
+- Ya no crece hierba dentro de las casas de la Caldera.
 
 ## [0.121.0] — 2026-12-31 — Saber qué hacer desde el primer minuto
 

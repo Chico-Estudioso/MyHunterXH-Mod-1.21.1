@@ -3,6 +3,9 @@ package com.myhunterxh.worldgen.site;
 import com.myhunterxh.dimension.continent.Brush.Paint;
 import com.myhunterxh.worldgen.site.Kit.Look;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import static com.myhunterxh.worldgen.site.SitePen.eave;
 import static com.myhunterxh.worldgen.site.SitePen.of;
 import static com.myhunterxh.worldgen.site.SitePen.stair;
@@ -42,14 +45,32 @@ public final class CalderaPlans {
     /** La encendida. */
     static void lit(SitePen p) { whole(p, "press"); }
 
-    private static void whole(SitePen p, String keeper) {
-        ground(p);
+    private static void whole(SitePen out, String keeper) {
+        ground(out);
+        // Las matas, al final y donde no se haya puesto nada: si no, crecían dentro de las casas.
+        Set<Integer> built = new HashSet<>();
+        SitePen p = new SitePen(new SitePen.Canvas() {
+            @Override
+            public void set(int x, int y, int z, String block) {
+                if (y == 0 || y == 1) built.add(x * 1000 + z);
+                out.set(x, y, z, block);
+            }
+
+            @Override
+            public void npc(int x, int y, int z, String entity, String name, int yaw) { out.npc(x, y, z, entity, name, yaw); }
+
+            @Override
+            public void chest(int x, int y, int z, String facing, SitePen.Loot loot) { out.chest(x, y, z, facing, loot); }
+        });
         canal(p);
         railway(p);
         factory(p, keeper);
         cellar(p);
         square(p);
         town(p);
+        for (int x = -56; x <= 56; x++) for (int z = -56; z <= 56; z++) {
+            if (isGreen(x, z) && !road(x, z) && !built.contains(x * 1000 + z) && SitePen.chance(x, 2, z) < 0.3) out.set(x, 1, z, SitePen.chance(z, 3, x) < 0.8 ? "short_grass" : "fern");
+        }
     }
 
     // ── La tomada ─────────────────────────────────────────────────────────────
@@ -236,11 +257,14 @@ public final class CalderaPlans {
         for (int x = -56; x <= 56; x++) for (int z = -56; z <= 56; z++) {
             double r = Math.hypot(x, z);
             if (r > 55.6 || wet(x, z)) continue;
-            // Césped solo al pie de la montaña: donde hay tierra, salen árboles.
-            boolean green = r > OUTER[1] && SitePen.chance(x / 3, 5, z / 3) < 0.35 + (r - OUTER[1]) * 0.09;
-            p.set(x, 0, z, road(x, z) ? COBBLE.at(x, 0, z) : r < INNER[0] ? (x + z) % 7 == 0 ? "gravel" : COBBLE.at(x, 1, z) : green ? "grass_block" : YARD.at(x, 0, z));
-            if (green && !road(x, z) && SitePen.chance(x, 2, z) < 0.3) p.set(x, 1, z, SitePen.chance(z, 3, x) < 0.8 ? "short_grass" : "fern");
+            p.set(x, 0, z, road(x, z) ? COBBLE.at(x, 0, z) : r < INNER[0] ? (x + z) % 7 == 0 ? "gravel" : COBBLE.at(x, 1, z) : isGreen(x, z) ? "grass_block" : YARD.at(x, 0, z));
         }
+    }
+
+    /** Césped solo al pie de la montaña: donde hay tierra, salen árboles. */
+    private static boolean isGreen(int x, int z) {
+        double r = Math.hypot(x, z);
+        return r > OUTER[1] && r <= 55.6 && !wet(x, z) && SitePen.chance(x / 3, 5, z / 3) < 0.35 + (r - OUTER[1]) * 0.09;
     }
 
     /** Un canal de piedra con barandilla. Donde lo cruza una calle, un puente llano. */

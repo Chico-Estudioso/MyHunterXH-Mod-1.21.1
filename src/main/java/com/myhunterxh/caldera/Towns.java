@@ -358,7 +358,8 @@ public final class Towns {
         SiteDrawing.of(Site.CALDERA, 0, 0).each((x, y, z, state) -> {
             BlockState now = level.getBlockState(spot.at(x, y, z));
             if (now.is(Blocks.CHEST)) return; // el suyo se queda
-            boolean same = now.is(state.getBlock()) && (!state.hasProperty(BlockStateProperties.LIT) || now.getValue(BlockStateProperties.LIT).equals(state.getValue(BlockStateProperties.LIT)));
+            // Un camino con algo encima se vuelve tierra: es cosa de Minecraft, y no se ve.
+            boolean same = state.is(Blocks.DIRT_PATH) && now.is(Blocks.DIRT) || now.is(state.getBlock()) && (!state.hasProperty(BlockStateProperties.LIT) || now.getValue(BlockStateProperties.LIT).equals(state.getValue(BlockStateProperties.LIT)));
             if (!same) out.add(x + "," + y + "," + z + ": " + BuiltInRegistries.BLOCK.getKey(now.getBlock()).getPath() + " y no " + BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath());
         });
         return out;
