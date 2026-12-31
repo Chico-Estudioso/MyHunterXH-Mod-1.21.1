@@ -98,6 +98,15 @@ final class SiteCheck {
             ClientCheck.then(1, () -> { if (found != null) aim(mc, view[0], view[1]); });
             ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> { if (found != null) photo(mc, "edificio-caldera" + name); });
         });
+        // Desde fuera otra vez, sin que Minecraft se salte los trozos que cree tapados. Un hueco que salga también aquí son bloques que faltan.
+        ClientCheck.then(1, () -> {
+            mc.smartCull = false;
+            if (found != null) aim(mc, TOWN.get("")[0], TOWN.get("")[1]);
+        });
+        ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> {
+            if (found != null) photo(mc, "edificio-caldera-entera");
+            mc.smartCull = true;
+        });
         ClientCheck.then(1, () -> {
             ClientCheck.see(mc, 7);
             ClientCheck.server(p -> {
