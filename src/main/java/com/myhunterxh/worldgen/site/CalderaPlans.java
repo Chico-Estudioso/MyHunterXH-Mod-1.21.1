@@ -290,7 +290,7 @@ public final class CalderaPlans {
         p.box(-WET, 3, SLUICE, WET, 3, SLUICE, "stripped_dark_oak_log[axis=x]");
         p.set(SLUICE_LEVER[0], SLUICE_LEVER[1], SLUICE_LEVER[2], "lever[face=wall,facing=east]");
         // Escalones para bajar a la barca.
-        p.set(30, 1, BEND + WET + 1, SitePen.AIR);
+        p.clear(30, 1, BEND + WET + 1, 30, 2, BEND + WET + 1);
         p.set(30, 0, BEND + WET + 1, stair("stone_brick_stairs", "south"));
     }
 
@@ -676,7 +676,7 @@ public final class CalderaPlans {
     private static void clock(SitePen p) {
         int high = 21;
         p.box(-3, 0, -3, 3, 1, 3, FOOT);
-        p.room(-3, 0, -3, 3, high, 3, (x, y, z) -> Math.abs(x) == 3 && Math.abs(z) == 3 ? "polished_deepslate" : y % 7 == 0 ? "deepslate_tiles" : (x == 0 || z == 0) && y % 7 >= 3 && y % 7 <= 5 && y < 14 ? "glass_pane" : BRICK.at(x, y, z), FOOT);
+        p.room(-3, 0, -3, 3, high, 3, (x, y, z) -> Math.abs(x) == 3 && Math.abs(z) == 3 ? "polished_deepslate" : y % 7 == 0 ? "deepslate_tiles" : (x == 0 || x < 0 && z == 0) && y % 7 >= 3 && y % 7 <= 5 && y < 14 ? "glass_pane" : BRICK.at(x, y, z), FOOT);
         p.door(0, 1, -3, "dark_oak_door", "south", "left");
         p.box(2, 1, 0, 2, high - 1, 0, "ladder[facing=west]");
         for (int y = 7; y <= 14; y += 7) p.box(-2, y, -2, 2, y, 2, (x, h, z) -> x == 2 && z == 0 ? null : "dark_oak_planks");
@@ -785,10 +785,8 @@ public final class CalderaPlans {
         p.door(0, 1, -z, "dark_oak_door", "south", "left");
         p.set(0, 3, -z, s.look.fill());
         p.set(1, 3, -z - 1, "lantern[hanging=true]");
-        p.set(1, 4, -z - 1, eave(s.trim, "south"));
-        p.set(0, 4, -z - 1, eave(s.trim, "south"));
-        p.set(-1, 4, -z - 1, eave(s.trim, "south"));
-        p.set(0, floors * 5, 0, "lantern[hanging=true]");
+        p.box(-1, 4, -z - 1, 1, 4, -z - 1, stair(s.trim, "south"));
+        p.hang(0, eaves + z + 1, 0, z, "lantern");
         if (floors > 1) p.set(0, 4, 0, "lantern[hanging=true]");
         // Por una esquina sube el tubo que llega de la fábrica.
         p.post(x + 1, z, 1, floors * 5 - 1, "waxed_exposed_copper");
@@ -834,7 +832,7 @@ public final class CalderaPlans {
         p.set(-3, 1, 2, "smithing_table");
         p.set(-2, 1, 2, kind == 2 ? "loom[facing=north]" : "grindstone[face=floor,facing=north]");
         p.box(-3, 1, 0, -3, 2, 0, "barrel[facing=east]");
-        p.set(0, 4, 0, "lantern[hanging=true]");
+        p.hang(0, 9, 0, 4, "lantern");
         Kit.chimney(p, 3, 1, 6, 9, "bricks");
         p.npc(1, 1, 1, "smith", 180);
     }
