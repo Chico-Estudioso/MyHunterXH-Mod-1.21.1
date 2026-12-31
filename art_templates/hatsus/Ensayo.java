@@ -52,6 +52,13 @@ public final class Ensayo {
         double[] remate;
         /** Otros que están cerca, en [x, z]. */
         double[][] otros = {};
+        /** En los que se mantienen, cada cuánto vuelve a hacer algo. */
+        double pulso;
+        /** Quien lo recibe es de los suyos: ni se duele ni se enciende. */
+        boolean cura;
+        /** Cuándo deja de verse quien lo lanza, y hacia dónde se va andando: cuándo, y hasta qué x y qué z. */
+        double desaparece = 1e9;
+        double[] anda;
         /** Lo que tiembla la cámara con el golpe. */
         double temblor = 0.4;
         /** La cámara: ojo, a dónde mira y ángulo. «lado» empieza en el primero y se aparta hasta el segundo. */
@@ -107,7 +114,7 @@ public final class Ensayo {
         c.mine = mine;
         c.stance = c.since < 0 ? AuraPainter.Shape.REN : t < 0 ? AuraPainter.Shape.REN : AuraPainter.Shape.TEN;
         c.struck = new double[] {0, 0, papel.distancia};
-        c.again = papel.segundo < 0 || t < papel.segundo ? -1 : t - papel.segundo;
+        c.again = papel.pulso > 0 ? t < 0 || t > papel.dura ? -1 : t % papel.pulso : papel.segundo < 0 || t < papel.segundo ? -1 : t - papel.segundo;
         c.others = Arrays.stream(papel.otros).map(o -> new double[] {o[0], c.tall, o[1]}).toArray(double[][]::new);
         double middle = papel.propio ? 0 : (int) papel.distancia;
         c.spot = new double[] {0.5, 0, Math.floor(middle) + 0.5};
@@ -126,7 +133,14 @@ public final class Ensayo {
         PoseClip clip = second ? clips.get(papel.gesto2 + ".release") : clips.get(papel.gesto + (t < 0 ? ".charge" : papel.mantiene && t < papel.dura ? ".channel" : ".release"));
         if (clip != null && c.since >= 0) PoseRig.solve(parts, clip.sample((float) (second ? c.again : t < 0 ? c.since : papel.mantiene && t >= papel.dura ? t - papel.dura : t)), papel.mantiene && t < papel.dura ? (float) smooth(t / 0.12) : 1, 1, 0);
         c.body = Escena.placed(parts, 0, c.feet[1], c.feet[2], 0);
-        if (!mine) { s.shadow(s.ground, 0, c.feet[2], 0.5); s.person(c.body, skin, 0xFFFFFF); }
+        if (papel.anda != null && t > papel.anda[0]) { // se va andando de donde estaba
+            double gone = smooth((t - papel.anda[0]) / 1.1), step = Math.sin((t - papel.anda[0]) * 9) * 0.7 * (gone < 1 ? 1 : 0);
+            float[][] walk = Escena.stand();
+            for (int k = 0; k < 4; k++) walk[2 + k][3] = (float) (step * (k == 0 || k == 3 ? 1 : -1) * (k < 2 ? 0.7 : 1));
+            c.feet = new double[] {papel.anda[1] * gone, 0, papel.anda[2] * gone};
+            c.body = Escena.placed(walk, c.feet[0], 0, c.feet[2], gone < 1 ? Math.atan2(papel.anda[1], papel.anda[2]) * (1 - gone) : 0);
+        }
+        if (!mine && t < papel.desaparece) { s.shadow(s.ground, c.feet[0], c.feet[2], 0.5); s.person(c.body, skin, 0xFFFFFF); }
 
         // Quien lo recibe
         double after = papel.golpe < 0 ? -1 : t - papel.golpe, push = after < 0 ? 0 : (papel.empuje[0] + papel.empuje[1] * full) * (1 - Math.exp(-after * 4.5)), up = papel.alza[0] + papel.alza[1] * full;
@@ -138,17 +152,17 @@ public final class Ensayo {
         }
         double fz = papel.distancia + push - pull[0], fy = pull[1] + (after < 0 ? 0 : Math.max(s.floor(0, fz), Pieces.fall(0, (float) up, (float) s.floor(0, fz), (float) after)[0]));
         float[][] his = Escena.stand();
-        if (after >= 0) PoseRig.solve(his, hurt(), (float) (Math.min(1, after / 0.05) * (1 - smooth((after - 0.9) / 0.5)) * (up > 0 ? 1 : 0.35)), 1, 0);
+        if (after >= 0 && !papel.cura) PoseRig.solve(his, hurt(), (float) (Math.min(1, after / 0.05) * (1 - smooth((after - 0.9) / 0.5)) * (up > 0 ? 1 : 0.35)), 1, 0);
         s.shadow(s.ground, 0, fz, 0.5);
-        s.person(Escena.placed(his, 0, fy, fz, Math.PI), foe, after >= 0 && after < 0.4 ? 0xFF9090 : 0xFFFFFF);
+        s.person(Escena.placed(his, 0, fy, fz, Math.PI), foe, after >= 0 && after < 0.4 && !papel.cura ? 0xFF9090 : 0xFFFFFF);
         c.target = new double[] {0, fy, fz};
         for (double[] o : papel.otros) {
             double run = after < 0 ? 0 : push, far = Math.hypot(o[0], o[1]), x = o[0] + o[0] / far * run, z = o[1] + o[1] / far * run, y = after < 0 ? 0 : Math.max(0, Pieces.fall(0, (float) up, 0, (float) after)[0]);
             s.shadow(s.ground, x, z, 0.5);
-            s.person(Escena.placed(his, x, y, z, Math.atan2(o[0], o[1]) + Math.PI), foe, after >= 0 && after < 0.4 ? 0xFF9090 : 0xFFFFFF);
+            s.person(Escena.placed(his, x, y, z, Math.atan2(o[0], o[1]) + Math.PI), foe, after >= 0 && after < 0.4 && !papel.cura ? 0xFF9090 : 0xFFFFFF);
         }
 
-        HatsuFx.Look look = mine ? null : fx.aura(c);
+        HatsuFx.Look look = mine || t >= papel.desaparece ? null : fx.aura(c);
         if (look != null) s.aura(look.feet()[0], look.feet()[1], look.feet()[2], 0, look.shape(), rgb, c.seed, c.beat, look.bulk(), look.focus());
         fx.draw(s, c);
         return s;

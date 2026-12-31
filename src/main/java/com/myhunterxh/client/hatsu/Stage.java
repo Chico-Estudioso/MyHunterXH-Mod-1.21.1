@@ -40,6 +40,14 @@ public interface Stage {
     /** El brazo derecho de quien lanza, en primera persona. {@code m} lleva de los píxeles del brazo a su sitio. */
     void arm(double[] m);
 
+    /**
+     * Una pieza del cuerpo de quien lanza, con su propia piel: para lo que se le parece.
+     *
+     * @param piece como en PoseRig: cabeza, cuerpo, brazo derecho, brazo izquierdo, pierna derecha y pierna izquierda
+     * @param m     de los píxeles de la pieza a su sitio
+     */
+    void limb(int piece, double[] m, int tint);
+
     double floor(double x, double z);
 
     /** La luz que hay, de 0 a 1, para lo que se pinta y no brilla: el polvo. */
@@ -51,6 +59,9 @@ public interface Stage {
     default void sheet(double[] mid, double[] r, double[] u, Print print, int tint, double alpha) {
         glow(new double[][] {Space.add(Space.add(mid, r, -1), u, 1), Space.add(Space.add(mid, r, 1), u, 1), Space.add(Space.add(mid, r, 1), u, -1), Space.add(Space.add(mid, r, -1), u, -1)}, print, tint, alpha);
     }
+
+    /** Un trozo de una lámina, de {@code u0, v0} a {@code u1, v1} de su dibujo, en el sitio que le toca dentro de ella. */
+    void part(Print print, double u0, double v0, double u1, double v1, double[] mid, double[] r, double[] u, double alpha);
 
     /** De cara a quien mira. */
     default void sprite(double[] mid, double wide, double high, Print print, int tint, double alpha) { sheet(mid, Space.scaled(right(), wide), Space.scaled(up(), high), print, tint, alpha); }
