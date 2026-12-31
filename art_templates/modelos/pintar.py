@@ -140,6 +140,16 @@ def ringed(cube, p):
     return any(i <= r <= j for i, j in cube["opt"].get("rings", [[0.74, 0.98]]))
 
 
+def zigzag(cube, face, p):
+    """La franja de un pantalón de deporte: opt.band por dentro, un ribete en dientes de sierra de opt.line y, fuera, su propio color."""
+    opt, (w, h, d) = cube["opt"], cube["size"]
+    if AXIS[face] == 1:
+        return opt["paint"]
+    off = abs(p[2] - d / 2) if AXIS[face] == 0 else d / 2
+    reach = d * 0.27 + abs((p[1] / opt.get("tooth", 3.6)) % 1 - 0.5) * 3.4
+    return opt["band"] if off < reach - 1 else opt["line"] if off < reach else opt["paint"]
+
+
 def tone(cube, face, p, s, t):
     size, mat, opt = cube["size"], cube["mat"], cube["opt"]
     w, h, d = size
@@ -374,7 +384,7 @@ def tone(cube, face, p, s, t):
         a, b = p[0] + p[2] * 0.7, p[1]
         curl = math.sin(a * 0.9 + 2.2 * math.sin(b * 0.55 + noise(name) * 6)) * math.cos(b * 0.8 + 1.3 * math.sin(a * 0.5))
         v = 0.44 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + (0.17 if curl > 0.45 else 0.07 if curl > 0.1 else -0.10 if curl < -0.6 else 0.0) + 0.07 * (p[1] / h - 0.5) + 0.05 * (n - 0.5)
-    elif mat == "cloth":  # tela: pliegues que caen, con su sombra, y un pespunte cerca del bajo
+    elif mat in ("cloth", "zigzag"):  # tela: pliegues que caen, con su sombra, y un pespunte cerca del bajo. zigzag, la misma con una franja: ver zigzag()
         fold = p[2] if axis == 0 else p[0]
         k = [0.06, 0.02, -0.04, -0.13, 0.0, 0.05, -0.02][int(fold * 1.3 + noise(name) * 7) % 7]
         v = 0.62 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + (k if axis != 1 else 0.0) + 0.10 * (p[1] / h - 0.5)
@@ -570,6 +580,8 @@ def main():
                             art[y, x] = (k, k, k, 255)
                             glow[y, x] = (k, k, k, seen[2]) if seen[2] else 0
                         continue
+                    if cube["mat"] == "zigzag":
+                        owner[y, x] = zigzag(cube, face, p)
                     k = quantize(tone(cube, face, p, s, t))
                     art[y, x] = (k, k, k, 255)
                     if cube["mat"] == "smoke" and edge(p, cube["size"], AXIS[face]) < 0.8 and noise(cube["name"], face, "hueco", x, y) < 0.42:

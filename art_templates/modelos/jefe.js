@@ -151,9 +151,9 @@ module.exports.hang = (out, times, { length, loop }, { bones, of = ['body', 'che
 module.exports.more = (p, q) => ({ ...p, ...q });
 module.exports.of = (m, o = {}) => module.exports({ hip: m.size.hip.slice(1), knee: m.size.knee.slice(1), ankle: m.size.ankle.slice(1), rise: m.size.ankle[1], ...o });
 
-// Cómo pone una mano, para sumarlo a una postura: open, fist, claw (garra), point (señala), pinch (coge algo con dos dedos), limp (floja). palm: 'front', la palma hacia delante con el brazo levantado
+// Cómo pone una mano, para sumarlo a una postura: open, fist, claw (garra), point (señala), pinch (coge algo con dos dedos), limp (floja). palm: 'front', la palma hacia delante con el brazo levantado; 'up', hacia arriba con el antebrazo por delante (y hacia delante con los brazos abiertos); 'down', al contrario, que es hacia arriba si el brazo va hacia atrás
 const GRIP = { open: [0, 0, 0], fist: [-96, -96, -46], claw: [-34, -34, -30], point: [0, -100, -50], pinch: [-46, -20, -52], limp: [-22, -30, -14] };
 module.exports.grip = (n, how, palm) => {
     const k = n === 'right' ? 1 : -1, [i, f, t] = GRIP[how];
-    return { [n + '_index']: [0, 0, i * k], [n + '_fingers']: [0, 0, f * k], [n + '_thumb']: [0, 0, t * k], ...(palm === 'front' ? { [n + '_hand']: [80, 0, 86 * k] } : palm === 'up' ? { [n + '_hand']: [0, 90 * k, 0] } : {}) };
+    return { [n + '_index']: [0, 0, i * k], [n + '_fingers']: [0, 0, f * k], [n + '_thumb']: [0, 0, t * k], ...(palm === 'front' ? { [n + '_hand']: [80, 0, 86 * k] } : palm === 'up' ? { [n + '_hand']: [0, -90 * k, 0] } : palm === 'down' ? { [n + '_hand']: [0, 90 * k, 0] } : {}) };
 };

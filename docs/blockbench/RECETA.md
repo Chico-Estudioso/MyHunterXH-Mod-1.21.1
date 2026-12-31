@@ -70,6 +70,9 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `cola.js` | Una cola larga por rumbos: reparte unos pocos entre todos los tramos (`spread`), la pasa al otro lado (`other`) y la mueve sin parar (`sway`). La usan Meruem y Neferpitou |
 | `mariposa.js`, `mariposa.py` y `mariposa.json` | Alas de mariposa que se abren y se pliegan como una capa. En la postura se dice solo `wings: [abiertas, atrás, subidas]`. La forma, las venas y los colores están en el `.json`: con otro contorno sale otra mariposa. Las estrena Pouf |
 | `brazo.js` | Qué giros llevan una mano a un sitio: `node brazo.js pouf_body right 1.5,43,-7`. Para no buscar a ojo la mano en el corazón o en la sien |
+| `suelto.js` | Algo que va en la mano, se lanza y vuelve: un balón, una carta. En la postura se dice qué mano lo lleva (`ball_in: [derecha, izquierda, tamaño]`), cuánto se separa de ella, si va suelto y por dónde, si gira en la punta del dedo y lo que rueda. Adónde está la mano en cada momento lo calcula solo. Lo estrena Razor |
+| `zigzag`, en `pintar.py` | Tela con una franja en dientes de sierra y su ribete, para ropa de deporte: `opt: { band, line }` dicen de qué colores |
+| `grip(mano, cómo, 'up')` | La palma hacia arriba con el antebrazo por delante. Hasta el 2027-01-01 salía al revés. Con el brazo hacia atrás, es `'down'` |
 | `gestos_jefe.js` | Los gestos que piden todos, a la medida de cada cuerpo: rodilla en tierra, aturdido, vencido, cambio de fase, lanzar, golpe corto, saludar, hablar, sentarse y frenar |
 
 **Se reutilizan el esqueleto y la base del movimiento. Nunca la silueta ni el golpe.** El Pegaso sale de `cuatro_patas.js` sin cambiarle nada: si se toca ese archivo, su `.json` tiene que

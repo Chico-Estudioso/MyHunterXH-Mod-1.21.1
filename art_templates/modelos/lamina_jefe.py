@@ -31,14 +31,14 @@ def kit(name, notes=False):
     return (found, odd) if notes else {i: v[:2] for i, v in found.items()}
 
 
-def attack_rows(name, title, wind, hit, loop):
+def attack_rows(name, title, wind, hit, loop, note=None):
     warn = [round(wind / 20 * k / 5, 2) for k in range(6)]
     if loop:
         blow, what = [round(hit * k / 8, 2) for k in range(8)], f"se repite {loop if isinstance(loop, str) else 'hasta que choca'}"
     else:  # el golpe pasa enseguida: cuatro momentos seguidos, y después la recuperación
         blow, what = [0, .05, .12, .2] + [round(hit * k, 2) for k in (.4, .6, .8, .98)], "el golpe"
     return [{"id": f"wind_{name}", "texto": f"wind_{name} ({title}): el aviso, {wind} tics", "tiempos": warn, "giro": 40},
-            {"id": f"hit_{name}", "texto": f"hit_{name}: {what}", "tiempos": blow, "giro": 60}]
+            {"id": f"hit_{name}", "texto": f"hit_{name}: {note or what}", "tiempos": blow, "giro": 60}]
 
 
 def main(path):
@@ -46,8 +46,8 @@ def main(path):
     boss, model = json.loads(path.read_text("utf8")), path.stem
     known, rows = kit(model.removesuffix("_body")), list(boss["quieto"])
     for a in boss["ataques"]:
-        wind, title = known.get(a["nombre"]) or (a["aviso"], a["titulo"])  # a mano, solo los que el kit monta de otra manera
-        rows += attack_rows(a["nombre"], title, wind, a["golpe"], a.get("repite", False))
+        wind, title = known.get(a["nombre"]) or (a["aviso"], a["titulo"])  # a mano, solo los que el kit monta de otra manera; nota: qué se ve en el golpe, si hace falta decirlo
+        rows += attack_rows(a["nombre"], title, wind, a["golpe"], a.get("repite", False), a.get("nota"))
     left = [i for i in known if i not in {a["nombre"] for a in boss["ataques"]}]
     if left:
         raise SystemExit(f"{model}: faltan ataques de su kit: {', '.join(left)}")

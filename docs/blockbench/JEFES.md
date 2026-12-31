@@ -122,6 +122,31 @@ Como en la serie: alto y muy delgado, la camisa blanca con volantes y un lazo ne
 - **De `idle` a un aviso saltan 2 píxeles.** No se nota si un gesto se mezcla con el siguiente.
 - **Las alas no cambian dónde se le da:** eso lo dice la caja de golpes, que es la de siempre.
 
+## Razor
+
+![Razor desde los cuatro lados, en silueta y con sus ataques y gestos. Dibujo de Blockbench, no del juego](../img/modelo-razor-body.png)
+
+Como en la serie: espaldas enormes, camiseta blanca ajustada, pantalón corto granate con la franja en zigzag, zapatillas verdes y amarillas, el pelo morado de punta y los ojos cerrados, siempre sonriendo. 27 huesos, 226 cubos y 37 animaciones. Mide 2,2 bloques, y 2,5 con su `Attributes.SCALE` de 1,12.
+
+**Los ojos avisan.** Va con ellos cerrados y solo los abre cuando va a pegar. **El balón está hecho con su aura:** se deshace al salir y se le vuelve a formar en la mano. En reposo lo echa al aire y lo recoge sin mirar.
+
+| Ataque | Aviso, en tics | El golpe | Qué se ve |
+|---|---|---|---|
+| `razor_shove` | 14 | 16 | Un pase de pecho sin soltar el balón |
+| `serve` | 22 | 28 | Lo lanza, coge impulso, salta y le pega en lo más alto. El balón sale en el tic 0 del golpe, como el del juego |
+| `double_serve` | 22 | 44 | Lo mismo, con otro balón en la zurda. En cuanto cae lo lanza, y el segundo golpe es en el tic 18 |
+| `spike` | 18 | 26 | Se arquea en el aire y, al caer, lo estrella contra el suelo |
+| `ball_rain` | 14 | 42 | Uno al cielo con las dos manos y cinco más, en los tics 1, 6, 11, 16, 21 y 26 |
+
+Al engancharlo hay que saber cuatro cosas:
+
+- **El balón que vuela es el del juego.** El de la mano desaparece en el tic 2 del golpe. Hoy el del juego es una bola de aura: si se quiere que sea este, se dibuja con el hueso `ball`.
+- **En el doble saque, un solo gesto lleva los dos golpes.** El kit repite hoy el gesto común en el tic 18: ahí no hay que volver a lanzarlo.
+- **El salto del remate lo pone el kit.** El modelo no sube: solo encoge las piernas y las estira al caer.
+- **`idle_rally` y `hit_return`** son para el peloteo: espera agachado, sin balón, y te lo devuelve con los antebrazos. Hoy nadie los pide. Mientras tanto vale `attack`, una palmada con la zurda.
+
+De sus otros gestos: en `phase2` aprieta el balón hasta que revienta en dos (tic 12); en `greet` lo hace girar en la punta del dedo, y en `cast`, igual, pero en alto; para hablar con la derecha se lo cambia de mano; y en `stagger` se le deshace.
+
 ## Cómo se hace otro
 
 Desde `art_templates/modelos/`:
@@ -134,6 +159,6 @@ Desde `art_templates/modelos/`:
 
 ## Por dónde seguiría
 
-Razor, Hisoka e Illumi, los tres que más se parecen a una persona. Razor primero, por el balón.
+Hisoka e Illumi, los dos que faltan. Hisoka primero: sus cartas y su goma van en la mano, como el balón de Razor, y `suelto.js` ya sabe llevarlas.
 
 [Kolumflower y PilarDeath](RENACER.md) **no valen para estos siete**, que ya tienen su aspecto en la serie. Son quienes te hacen renacer.

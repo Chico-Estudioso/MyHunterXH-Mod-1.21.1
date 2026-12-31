@@ -61,7 +61,7 @@ module.exports = m => {
         [[0.1, RAIN, IN], [0.24, more(RAIN, { wings: [1, -30, -4] }), OUT], [0.46, more(HOVER, { root: [0, 5, 0], wings: [1, 22, 8] }), IO], [0.7, more(HOVER, { root: [0, 2, 0], right: [-24, 2, 3], left: [-20, 3, 0], wings: [0.9, -16, 0] }), IO], [0.92, { root: [0, -5, 0], body: [-12, 0, 0], head: [6, 0, 0], right_arm: [20, 0, 30], left_arm: [20, 0, -30], wings: [0.5, 16, 10] }, IO], [1.4, {}, IO]]);
 
     // Polen escondido: una reverencia. Mientras saluda, las alas se abren a su espalda y dejan caer lo que no quiere que veas
-    const BOW = { root: [0, -4, 2], right: [0, 0, -6], left: [0, 0, 5], body: [-46, 0, 0], head: [-10, 0, 0], right_arm: HEART, right_forearm: [114, 0, 0], left_arm: [-24, 0, -62], left_forearm: [16, 0, 0], ...grip('left', 'open', 'up'), wings: [0.34, 12, 30] };
+    const BOW = { root: [0, -4, 2], right: [0, 0, -6], left: [0, 0, 5], body: [-46, 0, 0], head: [-10, 0, 0], right_arm: HEART, right_forearm: [114, 0, 0], left_arm: [-24, 0, -62], left_forearm: [16, 0, 0], ...grip('left', 'open', 'down'), wings: [0.34, 12, 30] };
     J.attack(m, 'hidden_pollen', 14, [[0.7, BOW, IO], [1, more(BOW, { body: [-49, 0, 0], head: [6, 0, 0] }), IO]], 1.2,
         [[0.12, more(BOW, { body: [-49, 0, 0], head: [16, 0, 0], wings: [0.5, -18, 26] }), OUT], [0.3, more(BOW, { head: [14, 0, 0], wings: [0.44, 14, 30] }), IO], [0.5, more(BOW, { head: [12, 0, 0], wings: [0.44, -8, 28] }), IO], [0.85, { root: [0, -1, 0], body: [4, 6, 0], head: [8, -6, 6], right_arm: HEART, right_forearm: [114, 0, 0], left_arm: [0, 0, -20], wings: [0.1, 0, 8] }, IO], [1.2, {}, IO]]);
 
