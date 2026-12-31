@@ -325,17 +325,17 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Tormenta de Golpeos (`aura_ward`) | `golpe` | Avanzado | Seis puños seguidos hacia arriba | Lo levanta y los puños caen de lado, cada vez más deprisa |
-| Quiebra Montañas (`skin_fortification`) | `golpe` | Maestro | Una grieta recta que corre por el suelo | Un golpe seco, medio segundo de nada, y la línea revienta entera |
-| Cadena de Rayo (`chain_lightning`) | `rayo` | Avanzado | Un rayo fino que va saltando | Toca a uno, se para, y salta al siguiente más flojo |
-| Descarga Eléctrica (`electric_dash`) | `rayo` | Principiante | Tu estela hecha rayo, de pie | Desapareces en chispas y sales por delante |
-| Paso Relámpago (`blink_step`) | `rayo` | Principiante | Un solo trazo entre dos siluetas tuyas | La primera se queda un instante y se apaga |
-| Nova de Escarcha (`frost_nova`) | `onda` | Avanzado | Corona de púas de hielo | Las púas crecen hacia fuera a tirones y se quedan |
-| Rugido de Nen (`nen_roar`) | `onda` | Maestro | Arcos que salen de la boca | Tres anillos de sonido, uno detrás de otro |
-| Impulso de Velocidad (`speed_burst`) | `cuerpo` | Principiante | Rayas atrás, a la altura de los pies | Dos remolinos en los tobillos mientras dura |
-| Refuerzo Muscular (`muscle_reinforce`) | `cuerpo` | Avanzado | Brazos y hombros más anchos, de aura | Se hinchan a golpes de corazón |
-| Curar con Galleta (`cookie_heal`) | `cuerpo` | Avanzado | Una galleta mordida | Se parte y las migas suben alrededor de ti |
-| Entrenamiento de Ko (`nen_regen_boost`) | `cuerpo` | Avanzado | Todo el aura en un solo puño, apretada | Se junta dos veces, la segunda más pequeña y más blanca |
+| Tormenta de Golpeos (`aura_ward`) | `golpe` | Avanzado | Un abanico de puños vendados detrás de los hombros | Uno por golpe: el primero lo levanta, los demás le van detrás cada vez más deprisa y el último, enorme, le cae encima |
+| Quiebra Montañas (`skin_fortification`) | `golpe` | Maestro | Una cordillera partida en dos por una línea de luz | Un martinete en el codo, un golpe seco, un instante de nada, y la línea revienta entera |
+| Cadena de Rayo (`chain_lightning`) | `rayo` | Avanzado | Un rayo que salta de uno a otro y se queda encendido | Salta en arcos, cada vez más fino; al acabar, la red entera se descarga a la vez |
+| Descarga Eléctrica (`electric_dash`) | `rayo` | Principiante | Dos raíles de rayo por donde has pisado, y flechas de luz | El suelo salta, las flechas le siguen y los raíles se apagan de atrás adelante |
+| Paso Relámpago (`blink_step`) | `rayo` | Principiante | Un solo trazo entre dos figuras tuyas | La primera aguanta un instante y se va a rodajas |
+| Nova de Escarcha (`frost_nova`) | `onda` | Avanzado | Una corona de púas de hielo con seis puntas | Un copo se dibuja en el suelo y el hielo revienta por él a tirones; a quien pilla, un cepo en los pies |
+| Rugido de Nen (`nen_roar`) | `onda` | Maestro | Una cabeza de león de aura, más grande que tú | Primero los ojos; abre la boca y suelta tres murallas de aire seguidas |
+| Impulso de Velocidad (`speed_burst`) | `cuerpo` | Principiante | Un remolino en cada tobillo y dos cintas de viento | Se aprietan de golpe y se quedan puestos mientras dura |
+| Refuerzo Muscular (`muscle_reinforce`) | `cuerpo` | Avanzado | Brazos y pecho de músculo hecho de aura | Se hinchan a golpes de corazón y echan vapor |
+| Curar con Galleta (`cookie_heal`) | `cuerpo` | Avanzado | Una galleta del tamaño de una rueda | Dos bocados, se parte, y los trozos te suben alrededor y se te meten dentro |
+| Entrenamiento de Ko (`nen_regen_boost`) | `cuerpo` | Avanzado | Cuatro grilletes de hierro en el brazo | Se cierran del codo a la muñeca, te aprietan el aura en el puño y los revientas |
 
 ### Lote 5
 

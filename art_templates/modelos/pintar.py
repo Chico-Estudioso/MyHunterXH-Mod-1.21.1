@@ -243,6 +243,20 @@ def tone(cube, face, p, s, t):
             v -= 0.22
     elif mat == "light":  # aura prieta y lisa: sin marcar los cantos
         v = 0.66 + opt.get("shade", 0.0) + LIGHT[face] * 1.1 + 0.10 * (p[1] / h - 0.5) + (0.07 if noise(name, "veta", int(p[0]), int(p[1] + p[2] * 0.5)) > 0.8 else 0.0)
+    elif mat == "ice":  # hielo: caras lisas de dos tonos, cantos casi blancos y un brillo en diagonal
+        cell, _, gap = facets(cube, flat(p, face), 8.0)
+        near = edge(p, size, axis)
+        slant = (p[0] + p[2] + p[1] * 0.8 + noise(name) * 9) % 9
+        v = 0.62 + opt.get("shade", 0.0) + LIGHT[face] * 0.9 + 0.12 * (noise(name, face, "cara", *cell) - 0.5) + 0.10 * (p[1] / h - 0.5) + (0.24 if near < 0.5 else 0.0) + (0.16 if slant < 1.0 else 0.10 if 1.7 < slant < 2.2 else 0.0) - (0.10 if gap < 0.3 else 0.0)
+    elif mat == "fibre":  # músculo hecho de aura: hebras a lo largo, con un surco oscuro entre una y otra
+        long = opt.get("along", 1)
+        over = p[(long + 1) % 3] + p[(long + 2) % 3] * 0.6 + 0.7 * math.sin(p[long] / size[long] * math.pi)
+        strand = (over * 0.9 + noise(name) * 5) % 1.5
+        v = 0.60 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + (-0.17 if strand < 0.42 else 0.13 if 0.85 < strand < 1.25 else 0.0) + 0.08 * math.sin(p[long] / size[long] * math.pi)
+    elif mat == "cookie":  # galleta: miga desigual, más tostada por los cantos, y alguna grieta
+        cell, _, gap = facets(cube, [v + 7 for v in flat(p, face)], 3.4)
+        near = edge(p, size, axis)
+        v = 0.70 + opt.get("shade", 0.0) + LIGHT[face] * 1.1 + 0.12 * (n - 0.5) + 0.10 * (noise(name, *cell) - 0.5) - (0.10 if near < 0.6 else 0.0) - (0.20 if gap < 0.28 and noise(name, "raja", *cell) > 0.55 else 0.0)
     else:
         raise SystemExit("Material sin pintar: " + mat)
     if opt.get("inner") and axis == 2 and (w - p[0] if opt.get("mirrored") else p[0]) < 0.5:
@@ -251,7 +265,7 @@ def tone(cube, face, p, s, t):
 
 
 # Lo que brilla solo cada material de aura, de 0 a 255, según lo cerca que está del filo y lo claro que es.
-GLOW = {"gum": lambda x, k: 60, "scale": lambda x, k: 130 + (k > 175) * 100, "iron": lambda x, k: 25 + (k > 200) * 90, "edge": lambda x, k: int(60 + 190 * x ** 2), "light": lambda x, k: 120, "smoke": lambda x, k: 20 + (k > 150) * 45, "cloth": lambda x, k: 26, "bisque": lambda x, k: 40}
+GLOW = {"ice": lambda x, k: 70 + (k > 200) * 110, "fibre": lambda x, k: 70 + (k > 170) * 90, "gum": lambda x, k: 60, "scale": lambda x, k: 130 + (k > 175) * 100, "iron": lambda x, k: 25 + (k > 200) * 90, "edge": lambda x, k: int(60 + 190 * x ** 2), "light": lambda x, k: 120, "smoke": lambda x, k: 20 + (k > 150) * 45, "cloth": lambda x, k: 26, "bisque": lambda x, k: 40}
 
 
 def quantize(v):

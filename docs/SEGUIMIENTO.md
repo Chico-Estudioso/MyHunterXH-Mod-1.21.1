@@ -11,7 +11,7 @@
 | **Recién hecho** | [Los catorce Hatsus del tercer lote](blockbench/RECETA-HATSUS.md), lo que se lanza (#339, en borrador). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
 | **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **el aspecto de los Hatsus por lotes** (toca el 4: el cuerpo, el hielo y el rayo), y después las otras bestias. En el resto del mod, [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
 | **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289, T300–T303 y T311–T347 · **ver las fotos del lote 3 y decir si entra** (#339) |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289, T300–T303 y T311–T347 · **decir si entra el lote 3** (#339) · **decir si valen los once dibujos del lote 4** |
 
 ## Cómo se lee
 
@@ -497,7 +497,7 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | HV1 | Lote 1: las tres del Jajanken y sus vecinas, cadenas, chicle, rayo y dragón (11) | 🔀 Aprobado por el autor y en `main`: la Roca en #335 y las otras diez en #336 |
 | HV2 | Lote 2: lo que se conjura (11) | 🔀 Aprobado por el autor y en `main` (#338) |
 | HV3 | Lote 3: lo que se lanza (14) | 🔀 #339, en borrador. En el juego; falta el visto bueno del autor para juntarlo |
-| HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | ⬜ |
+| HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | 🟡 A medias: dibujados y enseñados al autor. **No están en el juego** |
 | HV5 | Lote 5: agujas, hilos y lo que engaña (15) | ⬜ |
 | HV6 | Lote 6: los seis de nacimiento | ⬜ |
 
@@ -873,6 +873,15 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — El lote 4, dibujado
+
+- **Hecho:** los once, dibujados fuera del juego, con siete modelos nuevos (todavía sin guardar desde Blockbench). Enseñados al autor en tres láminas y tres vídeos. **No están en el juego.**
+- **Con la regla del rango:** los dos de Maestro son los más grandes: Quiebra Montañas levanta una cordillera partida en dos, y el Rugido, una cabeza de león más alta que quien ruge. Los tres de Principiante (Descarga Eléctrica, Paso Relámpago e Impulso de Velocidad) son los más sencillos y no llevan modelo.
+- **Decidido:** la Tormenta de Golpeos enseña tantos puños como golpes da, de tres a siete, según la carga. La Cadena de Rayo salta en el orden en que da a cada uno.
+- **Decidido:** la corona de la Nova dura dos segundos y medio, pero el cepo de los pies aguanta lo mismo que el frío. El Refuerzo y el Impulso se quedan puestos, más pequeños, mientras duran: así se sabe cuándo se acaban.
+- **Comprobado del lote 3 (#339):** las 159 fotos del juego, con mods y sin ellos, sin errores; y el daño, igual que en `main`: 257 pruebas en verde. En la Volea cambia a quién le toca cada bala de una vez a otra, como ya pasaba, y el total es el mismo.
+- **Pendiente:** el visto bueno del autor; guardar los modelos desde Blockbench; los avisos desde el servidor; los gestos (Quiebra Montañas y la Tormenta se han dibujado con el puño, y hoy usan el del cuerpo); y las fotos de la CI.
 
 ### 2026-12-31 — El lote 3, en el juego (#339)
 

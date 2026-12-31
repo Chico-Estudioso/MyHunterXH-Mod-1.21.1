@@ -205,6 +205,18 @@ public final class Pieces {
         for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) s.part(print, i / 4.0, j / 4.0, (i + 1) / 4.0, (j + 1) / 4.0, mid, r, u, 1);
     }
 
+    // ── El cuerpo de quien lanza ─────────────────────────────────────────────
+
+    /** De los píxeles de un modelo del taller a los de una pieza del cuerpo, que tiene lo de abajo hacia arriba y la derecha al revés. */
+    public static double[] worn(double[] piece) { return mul(piece, scale(-1, -1, 1)); }
+
+    /** El antebrazo en primera persona, con la muñeca en {@code wrist} y los nudillos hacia {@code way}. Devuelve sus píxeles, como los de {@link Cast#body}, para ponerle cosas encima. */
+    public static double[] forearm(Stage s, Cast c, double[] wrist, double[] way) {
+        double[] m = mul(mul(facing(wrist, way, 0), scale(PX * 0.62)), mul(new double[] {-1, 0, 0, 0, 0, 0, -1, 0, 0, -1, 0, 0}, move(c.side, -10, 0)));
+        s.arm(m);
+        return m;
+    }
+
     // ── Suelo ────────────────────────────────────────────────────────────────
 
     /** Las grietas del suelo. {@code blocks}: lo que mide el dibujo de lado; {@code reach} y {@code glow}, como en el pintor. */
@@ -221,6 +233,14 @@ public final class Pieces {
         if (left <= 0 || radius < 0.2) return;
         int side = 2 * (int) Math.ceil(radius * 16) + 6;
         s.decal(new Print(List.of("zone", c.rgb, c.seed, c.beat, radius, left), side, side, p -> FxPainter.zone(p, side, c.rgb, c.seed, c.beat, (float) (radius * 16), left)), x, z, 1);
+    }
+
+    /** El suelo helado, hasta {@code radius} bloques. {@code far}: hasta dónde ha llegado, y {@code much}, lo que le queda, de 0 a 1. */
+    public static void ice(Stage s, Cast c, double x, double z, double radius, float far, float much) {
+        float reach = notch(far, 12), left = notch(much, 6);
+        if (reach <= 0 || left <= 0) return;
+        int side = 2 * (int) Math.ceil(radius * 16) + 8, seed = c.seed;
+        s.decal(new Print(List.of("ice", c.rgb, seed, side, reach, left), side, side, p -> FxPainter.ice(p, side, c.rgb, seed, reach, left)), x, z, 1);
     }
 
     /** Una nube de polvo, que no brilla. {@code age}, en saltos. */

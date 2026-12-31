@@ -94,17 +94,17 @@
     "aura_radiation": {"lote": 3, "plantilla": "onda", "silueta": "Un sol sobre tu cabeza", "movimiento": "Se te cae encima, late una vez y se pone en su agujero", "estado": "juego"},
     "flame_field": {"lote": 3, "plantilla": "zona", "silueta": "Llamas altas dentro de un aro", "movimiento": "Corre una mecha, el aro se cierra por los dos lados y prende todo", "estado": "juego"},
     "devils_gallery": {"lote": 3, "plantilla": "conjuro", "silueta": "Siete cartas negras en semicírculo", "movimiento": "La que para algo se da la vuelta y lo devuelve", "estado": "juego"},
-    "aura_ward": {"lote": 4, "plantilla": "golpe", "silueta": "Seis puños seguidos hacia arriba", "movimiento": "Lo levanta y los puños caen de lado, cada vez más deprisa"},
-    "skin_fortification": {"lote": 4, "plantilla": "golpe", "silueta": "Una grieta recta que corre por el suelo", "movimiento": "Un golpe seco, medio segundo de nada, y la línea revienta entera"},
-    "chain_lightning": {"lote": 4, "plantilla": "rayo", "silueta": "Un rayo fino que va saltando", "movimiento": "Toca a uno, se para, y salta al siguiente más flojo"},
-    "electric_dash": {"lote": 4, "plantilla": "rayo", "silueta": "Tu estela hecha rayo, de pie", "movimiento": "Desapareces en chispas y sales por delante"},
-    "blink_step": {"lote": 4, "plantilla": "rayo", "silueta": "Un solo trazo entre dos siluetas tuyas", "movimiento": "La primera se queda un instante y se apaga"},
-    "frost_nova": {"lote": 4, "plantilla": "onda", "silueta": "Corona de púas de hielo", "movimiento": "Las púas crecen hacia fuera a tirones y se quedan"},
-    "nen_roar": {"lote": 4, "plantilla": "onda", "silueta": "Arcos que salen de la boca", "movimiento": "Tres anillos de sonido, uno detrás de otro"},
-    "speed_burst": {"lote": 4, "plantilla": "cuerpo", "silueta": "Rayas atrás, a la altura de los pies", "movimiento": "Dos remolinos en los tobillos mientras dura"},
-    "muscle_reinforce": {"lote": 4, "plantilla": "cuerpo", "silueta": "Brazos y hombros más anchos, de aura", "movimiento": "Se hinchan a golpes de corazón"},
-    "cookie_heal": {"lote": 4, "plantilla": "cuerpo", "silueta": "Una galleta mordida", "movimiento": "Se parte y las migas suben alrededor de ti"},
-    "nen_regen_boost": {"lote": 4, "plantilla": "cuerpo", "silueta": "Todo el aura en un solo puño, apretada", "movimiento": "Se junta dos veces, la segunda más pequeña y más blanca"},
+    "aura_ward": {"lote": 4, "plantilla": "golpe", "silueta": "Un abanico de puños vendados detrás de los hombros", "movimiento": "Uno por golpe: el primero lo levanta, los demás le van detrás cada vez más deprisa y el último, enorme, le cae encima"},
+    "skin_fortification": {"lote": 4, "plantilla": "golpe", "silueta": "Una cordillera partida en dos por una línea de luz", "movimiento": "Un martinete en el codo, un golpe seco, un instante de nada, y la línea revienta entera"},
+    "chain_lightning": {"lote": 4, "plantilla": "rayo", "silueta": "Un rayo que salta de uno a otro y se queda encendido", "movimiento": "Salta en arcos, cada vez más fino; al acabar, la red entera se descarga a la vez"},
+    "electric_dash": {"lote": 4, "plantilla": "rayo", "silueta": "Dos raíles de rayo por donde has pisado, y flechas de luz", "movimiento": "El suelo salta, las flechas le siguen y los raíles se apagan de atrás adelante"},
+    "blink_step": {"lote": 4, "plantilla": "rayo", "silueta": "Un solo trazo entre dos figuras tuyas", "movimiento": "La primera aguanta un instante y se va a rodajas"},
+    "frost_nova": {"lote": 4, "plantilla": "onda", "silueta": "Una corona de púas de hielo con seis puntas", "movimiento": "Un copo se dibuja en el suelo y el hielo revienta por él a tirones; a quien pilla, un cepo en los pies"},
+    "nen_roar": {"lote": 4, "plantilla": "onda", "silueta": "Una cabeza de león de aura, más grande que tú", "movimiento": "Primero los ojos; abre la boca y suelta tres murallas de aire seguidas"},
+    "speed_burst": {"lote": 4, "plantilla": "cuerpo", "silueta": "Un remolino en cada tobillo y dos cintas de viento", "movimiento": "Se aprietan de golpe y se quedan puestos mientras dura"},
+    "muscle_reinforce": {"lote": 4, "plantilla": "cuerpo", "silueta": "Brazos y pecho de músculo hecho de aura", "movimiento": "Se hinchan a golpes de corazón y echan vapor"},
+    "cookie_heal": {"lote": 4, "plantilla": "cuerpo", "silueta": "Una galleta del tamaño de una rueda", "movimiento": "Dos bocados, se parte, y los trozos te suben alrededor y se te meten dentro"},
+    "nen_regen_boost": {"lote": 4, "plantilla": "cuerpo", "silueta": "Cuatro grilletes de hierro en el brazo", "movimiento": "Se cierran del codo a la muñeca, te aprietan el aura en el puño y los revientas"},
     "pin_needle": {"lote": 5, "plantilla": "proyectil", "silueta": "Cuatro alfileres con cabeza redonda", "movimiento": "Se clavan en manos y pies, uno por salto"},
     "needle_curse": {"lote": 5, "plantilla": "proyectil", "silueta": "Una aguja con ojo y un hilo hasta tu dedo", "movimiento": "Se clava en la frente y el hilo da tirones"},
     "hypnotic_needle": {"lote": 5, "plantilla": "proyectil", "silueta": "Una aguja que lleva una espiral", "movimiento": "Se clava y la espiral gira despacio sobre su cabeza"},
@@ -349,6 +349,61 @@
       "dibujo": "SunFx", "gesto": "body", "carga": 1.6, "espera": 0.3, "distancia": 5.4, "alcance": 9, "golpe": 0.14, "rompe": 0.1, "crater": [7, 0], "hondo": 2, "propio": true, "empuje": [1.2, 0], "alza": [2.0, 0], "temblor": 1.3, "acaba": 3.5, "otros": [[-5.2, -2.0], [5.0, -3.4]],
       "lado": [[-7.2, 3.0, 5.4], [0, 2.0, 0.2], [-18, 8.6, 6.0], [0, 2.4, 0.4], [56]], "tipo": 2,
       "momentos": [[-0.1, "Un sol encima de la cabeza"], [0.16, "Se le cae encima"], [0.34, "Late una vez, y lo llena todo"], [1.15, "Se pone"], [2.2, "Lo que toca se queda manchado"]], "ojo": -0.1
+    },
+    "skin_fortification": {
+      "dibujo": "MountainFx", "modelos": ["skin_fortification"], "centro": [0, 16, 0], "lejos": 4.0, "gesto": "fist", "carga": 1.6, "espera": 0.3, "distancia": 11, "alcance": 12, "golpe": 0.05, "rompe": 0.36, "crater": [4, 0], "hondo": 2, "empuje": [2.6, 0], "alza": [6, 1], "temblor": 1.3, "acaba": 3.3, "otros": [[0.2, 5.6]],
+      "lado": [[-4.6, 2.2, 2.0], [0, 1.2, 0.4], [-11.5, 5.4, 0.5], [0, 1.9, 6.6], [58]], "tipo": 0,
+      "momentos": [[-0.1, "Un martinete detrás del codo"], [0.08, "Un hilo de luz, y silencio"], [0.34, "La raja revienta"], [0.62, "Una cordillera partida en dos"], [2.4, "Los picos se hunden"]], "ojo": 0.45
+    },
+    "nen_roar": {
+      "dibujo": "RoarFx", "modelos": ["nen_roar"], "centro": [0, 32, 0], "lejos": 9.0, "gesto": "body", "dura": 2.0, "distancia": 4.6, "alcance": 8, "golpe": 0.25, "rompe": 0.1, "crater": [2, 0], "hondo": 1, "propio": true, "empuje": [2.8, 0], "alza": [3.0, 0], "temblor": 1.2, "acaba": 2.3, "otros": [[-4.6, -2.0], [4.4, 2.4]],
+      "lado": [[-4.4, 2.6, 6.6], [0, 2.7, 0.4], [-6.4, 3.4, 8.6], [0, 2.3, 0.4], [54]], "tipo": 0,
+      "momentos": [[0.06, "Primero, los ojos"], [0.14, "Una fiera más grande que tú"], [0.34, "Tres rugidos: tres murallas"], [0.7, "Arrancan el suelo"], [1.2, "Les corta el Nen: un aro en la garganta"]], "ojo": 0.3
+    },
+    "aura_ward": {
+      "dibujo": "BarrageFx", "modelos": ["aura_ward"], "centro": [0, 16, 0], "lejos": 1.8, "gesto": "fist", "carga": 1.5, "espera": 0.3, "distancia": 4, "alcance": 6, "golpe": 0.05, "rompe": 0.77, "crater": [3, 0], "hondo": 1, "empuje": [0.4, 0], "alza": [12, 0], "temblor": 0.4, "acaba": 2.1,
+      "lado": [[-4.6, 2.0, 4.4], [0, 1.7, 0.2], [-7.6, 2.4, 6.6], [0, 2.6, 2.0], [56]], "tipo": 0,
+      "momentos": [[-0.1, "Un puño por cada golpe"], [0.1, "El primero lo levanta"], [0.4, "Los demás van detrás"], [0.66, "El último cae desde arriba"], [0.88, "Y lo que sobra abre el suelo"]], "ojo": 0.4
+    },
+    "frost_nova": {
+      "dibujo": "FrostFx", "modelos": ["frost_nova"], "centro": [0, 16, 0], "lejos": 3.4, "gesto": "ground", "dura": 6, "distancia": 4, "alcance": 6, "golpe": 0.12, "rompe": 0.05, "crater": [2, 0], "hondo": 1, "propio": true, "empuje": [0, 0], "alza": [0, 0], "temblor": 0.5, "acaba": 3.6, "otros": [[-3.6, -1.6], [3.4, 2.0]],
+      "lado": [[-5.6, 3.6, 6.0], [0, 0.8, 0.4], [-6.8, 4.6, 7.4], [0, 0.6, 0.2], [54]], "tipo": 1,
+      "momentos": [[0.05, "Un copo de seis puntas en el suelo"], [0.16, "El hielo revienta por ellas"], [0.45, "Una corona de púas"], [1.6, "A quien pilla, un cepo en los pies"], [2.8, "La corona se rompe; los cepos, no"]], "ojo": 0.5
+    },
+    "chain_lightning": {
+      "dibujo": "ChainFx", "modelos": [], "centro": [0, 16, 0], "lejos": 3, "gesto": "palm", "distancia": 5.5, "alcance": 18, "golpe": 0.05, "empuje": [0.4, 0], "alza": [0, 0], "temblor": 0.3, "acaba": 1.6, "otros": [[3.6, 7.4], [0.6, 10.6], [-3.4, 9.2], [-4.4, 5.2]],
+      "lado": [[-7.4, 3.4, -0.6], [0, 1.2, 4.2], [-9.6, 4.8, -1.0], [0, 1.0, 5.2], [58]], "tipo": 1,
+      "momentos": [[0.02, "Una bola en la palma"], [0.08, "Al primero"], [0.3, "Salta, y lo de atrás sigue encendido"], [0.7, "Cuando ya no quedan"], [0.8, "la red se descarga entera"]], "ojo": 0.5
+    },
+    "electric_dash": {
+      "dibujo": "DashFx", "modelos": [], "centro": [0, 16, 0], "lejos": 3, "gesto": "body", "dura": 6, "vuela": [0, 0.5, 8, 0.9], "distancia": 4.5, "alcance": 5, "golpe": 0.12, "rompe": 0.22, "crater": [0, 0], "empuje": [2.0, 0], "alza": [4, 0], "temblor": 0.2, "acaba": 1.5,
+      "lado": [[-6.2, 2.0, 2.6], [0, 1.1, 2.4], [-8.6, 2.8, 3.8], [0, 1.0, 3.8], [54]], "tipo": 1,
+      "momentos": [[0.04, "El suelo salta donde estaba"], [0.16, "Flechas de luz que le siguen"], [0.4, "Dos raíles por donde pisó"], [0.75, "Se apagan de atrás adelante"]], "ojo": 0.15
+    },
+    "speed_burst": {
+      "dibujo": "SpeedFx", "modelos": [], "centro": [0, 16, 0], "lejos": 3, "gesto": "body", "carga": 1.2, "espera": 0.2, "dura": 10, "distancia": 40, "alcance": 3, "golpe": -1, "empuje": [0, 0], "alza": [0, 0], "temblor": 0, "acaba": 2.4,
+      "lado": [[-2.6, 1.3, 2.2], [0, 0.75, 0], [-3.0, 1.6, 2.6], [0, 0.75, 0], [54]], "tipo": 1,
+      "momentos": [[-0.6, "El aire se le enrosca en los tobillos"], [0.05, "Se aprieta de golpe"], [0.7, "Y se le queda puesto"], [1.6, "Le van dos cintas detrás"]], "ojo": 0.1
+    },
+    "blink_step": {
+      "dibujo": "BlinkFx", "modelos": [], "centro": [0, 16, 0], "lejos": 3, "gesto": "body", "vuela": [0, 0.01, 7, 0], "distancia": 40, "alcance": 8, "golpe": -1, "empuje": [0, 0], "alza": [0, 0], "temblor": 0, "acaba": 0.9,
+      "lado": [[-6.0, 1.8, 3.0], [0, 1.0, 3.5], [-6.4, 2.0, 3.0], [0, 1.0, 3.5], [66]], "tipo": 1,
+      "momentos": [[0.02, "Un solo trazo"], [0.12, "Atrás se queda su figura"], [0.28, "que se corta a rodajas"], [0.42, "y se va"]], "ojo": 0.05
+    },
+    "muscle_reinforce": {
+      "dibujo": "MuscleFx", "modelos": ["muscle_reinforce"], "centro": [0, 12, 0], "lejos": 2.0, "gesto": "body", "carga": 1.5, "espera": 0.3, "dura": 20, "distancia": 40, "alcance": 3, "golpe": -1, "empuje": [0, 0], "alza": [0, 0], "temblor": 0, "acaba": 3.0,
+      "lado": [[-1.9, 1.6, 2.9], [0, 1.15, 0], [-2.3, 1.9, 3.3], [0, 1.15, 0], [52]], "tipo": 0,
+      "momentos": [[-1.0, "El aura se le vuelve músculo"], [-0.1, "Crece a cada latido"], [0.06, "Se hincha del todo"], [0.7, "Echa vapor"], [2.2, "Mientras dura le quedan los brazos"]], "ojo": -0.1
+    },
+    "cookie_heal": {
+      "dibujo": "CookieFx", "modelos": ["cookie_heal"], "centro": [0, 16, 0], "lejos": 2.2, "gesto": "clasp", "carga": 1.4, "espera": 0.3, "dura": 15, "distancia": 40, "alcance": 3, "golpe": -1, "empuje": [0, 0], "alza": [0, 0], "temblor": 0, "acaba": 3.0,
+      "lado": [[-2.9, 1.8, 2.6], [0, 1.2, 0.3], [-3.2, 2.0, 2.9], [0, 1.2, 0.3], [54]], "tipo": 0,
+      "momentos": [[-0.9, "Una galleta, trozo a trozo"], [0.34, "Dos bocados"], [0.75, "Se parte y le sube alrededor"], [1.25, "La luz se le mete dentro"], [2.6, "Le quedan tres migas"]], "ojo": 0.15
+    },
+    "nen_regen_boost": {
+      "dibujo": "CuffsFx", "modelos": ["nen_regen_boost"], "centro": [0, 16, 0], "lejos": 1.2, "gesto": "clasp", "distancia": 40, "alcance": 3, "golpe": -1, "empuje": [0, 0], "alza": [0, 0], "temblor": 0, "acaba": 1.8,
+      "lado": [[-2.6, 1.7, 2.6], [0, 1.1, 0.2], [-2.8, 1.9, 2.8], [0, 1.1, 0.2], [52]], "tipo": 0,
+      "momentos": [[0.08, "Un grillete"], [0.28, "Otro: el aura se le va al puño"], [0.6, "Los cuatro"], [0.75, "Los revienta"], [0.95, "Queda el Ko, a punto"]], "ojo": 0.45
     }
   }
 }
