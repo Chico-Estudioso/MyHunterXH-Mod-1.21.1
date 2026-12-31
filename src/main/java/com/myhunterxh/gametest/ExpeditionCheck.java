@@ -4,6 +4,7 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.boss.Bosses;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ContinentBlocks;
+import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.dimension.Porpora;
 import com.myhunterxh.dimension.continent.ContinentShape;
@@ -12,6 +13,10 @@ import com.myhunterxh.dimension.continent.LairPlan;
 import com.myhunterxh.dimension.continent.Realm;
 import com.myhunterxh.dimension.island.IslandSite;
 import com.myhunterxh.dimension.island.PalacePlan;
+import com.myhunterxh.entity.CalamityEntity;
+import com.myhunterxh.entity.CalamityForm;
+import com.myhunterxh.entity.CalamityForm.Move;
+import com.myhunterxh.entity.Gestures;
 import com.myhunterxh.expedition.BreathEncounter;
 import com.myhunterxh.expedition.BreathSeed;
 import com.myhunterxh.expedition.Districts;
@@ -276,6 +281,7 @@ final class ExpeditionCheck {
         }));
         steps.add(wait(45));
         steps.add(once(() -> {
+            expect.accept(bodies(site) == 0, "Expedición: " + realm.calamity + " se queda en la guarida después de echarte");
             BossCheck.dress(LEVEL, true);
             stand(site, 0, 9);
             start(realm, site);
@@ -310,6 +316,14 @@ final class ExpeditionCheck {
         }));
     }
 
+    /** Cuerpos de Calamidad que hay en esa guarida. */
+    private static int bodies(ContinentSite site) {
+        return p().serverLevel().getEntities(ModEntities.CALAMITY.get(), e -> e.distanceToSqr(site.x + 0.5, site.floor, site.z + 0.5) < 900).size();
+    }
+
+    /** Lo que ha hecho su cuerpo en esta partida, o null si no tiene. */
+    private static Gestures shown;
+
     /** Se está jugando contra una despierta. */
     private static boolean awake;
 
@@ -317,6 +331,9 @@ final class ExpeditionCheck {
         BossCheck.settle();
         ExpeditionEvents.challenge(p(), site);
         expect.accept(trial() != null, "Expedición: el altar de " + realm.id + " no responde");
+        CalamityEntity body = trial() == null ? null : trial().body();
+        shown = body == null ? null : body.gestures();
+        expect.accept((body != null) == (CalamityForm.of(realm) != null) && bodies(site) == (body == null ? 0 : 1), "Expedición: en la guarida de " + realm.calamity + " hay " + bodies(site) + " cuerpos");
         ticks = hits = 0;
         low = last = p().getMaxHealth();
         BLOWS.setLength(0);
@@ -332,6 +349,11 @@ final class ExpeditionCheck {
             boolean won = awake ? cap().nameless().owns(Offering.tint(realm).id) : state().hasBreath(realm);
             MyHunterXH.LOGGER.info("ALIENTO {} {}: {} en {} s, {} golpes, llega a tener {} % de vida", realm.calamity, awake ? "despierta" : good ? "jugando" : "quieto",
                     won ? "gana" : "pierde", ticks / 20, hits, percent(low));
+            if (shown != null) {
+                MyHunterXH.LOGGER.info("ALIENTO {} gestos: {}", realm.calamity, shown);
+                expect.accept(shown.unasked() == 0, "Expedición: " + realm.calamity + " pide algo sin hacer el gesto: " + shown);
+                expect.accept(!good || (shown.asked() > 0 || !CalamityForm.of(realm).asks()) && shown.done(Move.ROAR) == 1 && shown.missed(Move.BLOW) <= shown.done(Move.BLOW), "Expedición: a " + realm.calamity + " no se le ven los gestos: " + shown);
+            }
             if (good && hits > 0) MyHunterXH.LOGGER.info("ALIENTO {} golpes:{}", realm.calamity, BLOWS);
             expect.accept(good || hits > 0, "Expedición: " + realm.calamity + " no le da a quien se queda quieto");
             expect.accept(!good || hits <= DODGED, "Expedición: " + realm.calamity + (awake ? " despierta" : "") + " da " + hits + " golpes a quien los esquiva todos");

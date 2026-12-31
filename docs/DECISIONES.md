@@ -52,8 +52,10 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 | Qué | Por qué importa |
 |---|---|
+| **«No hay campana a la vista»** | Es lo que se lee al empezar su combate, y encima del altar hay una de treinta bloques. ¿Cambio el texto? Yo diría que sí |
+| **¿Se ve a las Calamidades antes de pelear?** | Hoy no: salen cuando se hunde la tarima. Podrían estar ahí dormidas al llegar. Yo las pondría dormidas |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
-| **El Pegaso** | Verlo y decir si vale. Con él se fija el nivel de los demás modelos: hasta entonces no se empieza otro |
+| **Las nueve bestias** | Están en el juego y nadie las ha jugado. Al probarlas, decir si se pueden elegir ya al renacer. Hasta entonces, no |
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
 
@@ -69,7 +71,8 @@ El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que queda
 - ✅ **Otra túnica:** fabricar una segunda deja empezar otro dibujo.
 - ✅ **La Bola de Nen cargada:** entre personas pegará menos. Va con la ME5, que baja también la Resistencia solo entre personas.
 - ✅ **FL1 a FL4:** ya no hacen falta. La flor no va en Greed Island.
-
+- ✅ **Las Calamidades de la serie** (2026-12-31): Brion, Hellbell, Ai, Pap y Zobae se hacen como se ven allí. De la que se vea poco, se inventa el resto sin perder lo que la hace reconocible.
+- ✅ **Los dos cuerpos que sobran** (2026-12-31): se llaman **Kolumflower** y **PilarDeath** y ya tienen sitio: son quienes te hacen renacer la primera y la segunda vez. La Hellbell inventada pasa a ser Numa.
 - ✅ **R18 a R21** (2026-12-27): La Caldera entera, como está en [`DISENO-LA-CALDERA.md`](DISENO-LA-CALDERA.md): su historia, el primer autómata, las tres distintas y la Prensa. **Es lo siguiente que se construye.**
 - ✅ **El aura nueva** (2026-12-30): entra como en los dibujos, y el cono y las partículas de antes se borran. El contorno brillante se queda como opción. Un ajuste deja elegir entre la completa, que viene de serie, y una más ligera.
 - ✅ **El aura de un enemigo** (2026-12-30): blanca hasta que lo miras con Gyo.

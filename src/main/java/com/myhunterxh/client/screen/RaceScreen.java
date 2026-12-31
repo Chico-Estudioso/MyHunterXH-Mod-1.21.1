@@ -4,6 +4,8 @@ import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.network.EyeRowPacket;
+import net.neoforged.neoforge.network.PacketDistributor;
 import com.myhunterxh.race.Flesh;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.race.RaceState;
@@ -79,6 +81,7 @@ public class RaceScreen extends NenScreen {
             y += ROW_H + 3;
         }
         if (race.traits().size() < 4) lines(g, race.about(), l + LIST_X + 2, y + 4, LIST_W - 4, 3, DIM);
+        EyeRow.draw(g, me, l + LIST_X, t + H - 30, cap.race().eyeOffset());
         drawActs(g, mouseX, mouseY);
         super.render(g, mouseX, mouseY, partial);
     }
@@ -149,9 +152,16 @@ public class RaceScreen extends NenScreen {
     @Override
     protected List<Act> acts() {
         INenCapability cap = ClientNenData.localPlayer();
-        if (cap == null || cap.race().is(Race.HUMANA) && cap.race().worn().isEmpty()) return List.of(); // no hay nada que esconder
+        if (cap == null) return List.of();
+        int eyes = cap.race().eyeOffset();
+        Act row = EyeRow.button(left() + LIST_X, top() + H - 30, eyes, () -> {
+            int next = EyeRow.next(eyes);
+            cap.race().setEyeOffset(next);
+            PacketDistributor.sendToServer(new EyeRowPacket(next));
+        });
+        if (cap.race().is(Race.HUMANA) && cap.race().worn().isEmpty()) return List.of(row);
         int w = 110;
-        return List.of(new Act(tr("wardrobe"), left() + W - w - 8, top() + H - 24, w, 16, true,
+        return List.of(row, new Act(tr("wardrobe"), left() + W - w - 8, top() + H - 27, w, 18, true,
                 () -> this.minecraft.setScreen(new RobeScreen().wardrobe())));
     }
 

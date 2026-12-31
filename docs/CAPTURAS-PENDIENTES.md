@@ -388,6 +388,22 @@ Trabajo `cliente (guaridas)`. Se hacen solas: `python art_templates/hatsus/nube.
 
 Las pantallas, el agua y lo demás que se mueve no se nota en una foto: lo mira el autor (T327).
 
+## Las Calamidades en su combate
+
+Trabajo `cliente (calamidades)`. Se hacen solas: `python art_templates/hatsus/nube.py <rama> calamidades calamidad-hellbell`. En vez de `hellbell`, cualquiera de las otras siete. Cada golpe sale dos veces: `-ojos`, desde quien
+aguanta, y `-fuera`.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `calamidad-*-sale` | Sale del foso, o de la campana, sin nada raro alrededor | 👁️ |
+| `calamidad-*-ojos` | Se ve qué está haciendo, y las marcas del suelo no quedan tapadas | 👁️ |
+| `calamidad-*-fuera` | Está pegando justo cuando cae la marca. El altar se ve | 👁️ |
+| `calamidad-*-mitad` | Se nota que es otra cosa que un golpe | 👁️ |
+| `calamidad-*-duerme` | Recogida, y el suelo de vuelta | 👁️ |
+| `calamidad-ai-*-ojos` | Se ven los huecos del gas: ningún Ai se mete en el círculo | 👁️ |
+| `calamidad-numa-sale` | El charco se abre y ella se descuelga de él. No atraviesa el altar | 👁️ |
+| `calamidad-*-despierta`, `-despierta-ojos` | Va teñida de su color, y se distingue de la normal | 👁️ |
+
 ## Lo que ha salido mal
 
 Una línea por cosa: nombre de la foto, qué se ve y qué debería verse.
@@ -401,3 +417,28 @@ Una línea por cosa: nombre de la foto, qué se ve y qué debería verse.
 
 El chat de Blockbench añade aquí su apartado, con estas mismas tablas, **antes** de abrir el PR. Una bestia nueva sale sola en la CI en cuanto tiene su línea en
 `entity/BeastForm`: las fotos se llaman igual, con su nombre en vez de `pegaso`.
+
+## RA10 · Razas e injertos
+
+Usar `./gradlew runClientCheck -Pfotos=razas` en la nube y revisar las líneas `CLIENTE_JPG`. Las fotos están también en la tanda habitual de pantallas. Comparar con la [lámina de Blockbench](img/razas-blockbench.png).
+
+| Estado | Fotos o prueba | Qué mirar |
+|---|---|---|
+| ⬜ | `gui-personaje-raza-*`, `gui-carnet-*`, `gui-piezas-*` | La cara original, las dos marcas doradas y el botón caben sin tapar al personaje ni al texto. El pelo y la cresta caben en la vista. |
+| ⬜ | `raza-*-delante`, `raza-*-detras`, `raza-*-yo` | Las orejas, placas, aletas, hocico y brotes siguen al cuerpo. Las hombreras y las aletas dejan libre la vista en primera persona. |
+| ⬜ | `raza-*-ojos-4`, `raza-*-ojos-5`, `raza-*-ojos-6` | Se mueven juntos el color y el brillo de los ojos. El hocico deja ver la fila inferior. |
+| ⬜ | `raza-humana-piezas-*`, `raza-escondida` | Se ven los dos juegos de cinco injertos, también las manos propias. Los dos órganos quedan por fuera del forro. Al esconder los rasgos desaparece el relieve de la raza base. |
+| ⬜ | `red-la-otra`, `ConnectedCheck` | El autómata de la otra persona lleva los ojos en la fila 4 y con túnica solo asoma la cabeza. |
+| ⬜ | `RaceTests.raceIsForLife`, `WireTests` | El ajuste sobrevive a muerte y renacer, se lee como 0 en partidas antiguas y llega por red. |
+| ⬜ | Partida con brazos finos, ropa, capucha y armadura | Comprobar las uniones al correr y nadar y el coste con varios jugadores. |
+
+## RA11 y RA12 · Piezas y Personalización
+
+Comparar con la [lámina de Blockbench](img/piezas-blockbench.png) y el [boceto de Personalización](img/boceto-personalizacion.png). La tanda de pantallas incluye estas fotos.
+
+| Estado | Fotos o prueba | Qué mirar |
+|---|---|---|
+| ⬜ | `raza-*-piezas-*` | Ambos conjuntos de cada raza, el dorso y cada brazo propio. Verificar los órganos sobre el pecho y el ajuste del visor. |
+| ⬜ | `gui-personalizacion-*`, `personalizacion-*` y `*-yo` | Bloqueos, equipo de hierro, túnica y piezas con el mismo personaje. Solo aparece el modo elegido. |
+| ⬜ | `tunica-*`, `clan-tunica`, `gui-tunica-ver` | Sin armadura encima de la túnica. El clan conserva su uniforme. |
+| ⬜ | `RobeTests.oneAppearance`, `WireTests`, partida compartida | Probar las opciones bloqueadas y la vuelta a la armadura al quitar la última pieza. Reconectar con las tres opciones y comparar lo que ve un compañero. |

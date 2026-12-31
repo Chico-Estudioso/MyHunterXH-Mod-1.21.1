@@ -33,6 +33,8 @@ public final class RaceState {
     private static final double STILL = 0.1;
 
     private Race race = Race.HUMANA;
+    /** Desplazamiento visual respecto a la quinta fila de la skin. Vale cero en las partidas anteriores. */
+    private int eyeOffset;
     /** Lo mojado que está, de 0 a {@link #SOAKED}. Solo lo lleva la gente del agua. */
     private double wet;
     /** De qué criaturas ha probado la carne, por su nombre de registro. */
@@ -65,6 +67,11 @@ public final class RaceState {
     private long parryAt;
 
     public Race race() { return race; }
+    public int eyeOffset() { return eyeOffset; }
+
+    public void setEyeOffset(int offset) {
+        eyeOffset = Math.clamp(offset, -1, 1);
+    }
     public boolean is(Race which) { return race == which; }
 
     /** Al cambiar de cuerpo no queda nada de lo que llevaba el otro. */
@@ -106,6 +113,7 @@ public final class RaceState {
     // ── Las piezas ────────────────────────────────────────────────────────────
 
     public Map<Slot, Worn> worn() { return Collections.unmodifiableMap(worn); }
+    public boolean hasPieces() { return !worn.isEmpty(); }
 
     public @Nullable Worn worn(Slot slot) { return worn.get(slot); }
 
@@ -232,6 +240,7 @@ public final class RaceState {
     public CompoundTag look() {
         CompoundTag tag = new CompoundTag();
         tag.putString("race", race.id);
+        if (eyeOffset != 0) tag.putInt("eyeOffset", eyeOffset);
         tag.put("worn", list(worn));
         if (limbs > 0) tag.putLong("limbs", limbs);
         return tag;
@@ -265,6 +274,7 @@ public final class RaceState {
     /** Todo menos la bodega, que solo la conoce el servidor. */
     public void load(CompoundTag tag) {
         race = Race.byId(tag.getString("race"));
+        setEyeOffset(tag.getInt("eyeOffset"));
         wet = Math.clamp(tag.getDouble("wet"), 0, SOAKED);
         tasted.clear();
         for (Tag t : tag.getList("tasted", Tag.TAG_STRING)) tasted.add(t.getAsString());

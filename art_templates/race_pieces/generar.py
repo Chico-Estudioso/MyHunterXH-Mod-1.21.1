@@ -9,7 +9,7 @@ Cada pieza es una imagen de 64x64 con el reparto de una skin y solo pinta su par
 import math, os, sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'races'))
-from generar import OUT, HEAD, BODY, ARM_R, ARM_L, LEG_R, LEG_L, SIDES, Skin
+from generar import OUT, HEAD, BODY, ARM_R, ARM_L, LEG_R, LEG_L, SIDES, Skin, eye_rows
 from PIL import Image
 
 ARMS, LEGS = (ARM_R, ARM_L), (LEG_R, LEG_L)
@@ -26,6 +26,7 @@ def piece(name):
     def wrap(draw):
         s = Skin(name)
         draw(s)
+        if s.body.crop((0,0,32,16)).getbbox(): eye_rows(s.body, name)
         DONE[name] = s.body
         return draw
     return wrap

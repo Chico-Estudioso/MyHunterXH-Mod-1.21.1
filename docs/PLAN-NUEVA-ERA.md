@@ -312,7 +312,7 @@ Pedido por el autor el 2026-12-25. Detalle en [`DISENO-RITMO.md`](DISENO-RITMO.m
 Desde el 2026-12-30 hay Blockbench. **Cómo se hace un modelo: [`blockbench/RECETA.md`](blockbench/RECETA.md).** Las fotos dentro del juego se hacen en la nube:
 [`CAPTURAS-PENDIENTES.md`](CAPTURAS-PENDIENTES.md).
 
-Todos los NPC comparten todavía **un solo cuerpo** (`nen_npc`) con distinta skin. Modelo propio tienen el Pegaso, la bestia cuadrúpeda y el
+Todos los NPC comparten todavía **un solo cuerpo** (`nen_npc`) con distinta skin. Modelo propio tienen las nueve bestias de Nen, la bestia cuadrúpeda y el
 soldado de humo.
 
 | Código | Grupo | Cuántos | Para |
@@ -325,9 +325,9 @@ soldado de humo.
 | **E6** | Mentores y aliados | ~15 | Después |
 
 **Sobre las 9 bestias (E3).** Se hacen de nuevo; los archivos de julio ya no valen. Orden, por parecido, decidido por el autor el 2026-12-30:
-**pegaso** (la prueba) · grifo y dragón · cerbero · kukulkán, hidra y kraken · fénix y bloop. Hechas las nueve (#333 y #344), a la espera del visto bueno del autor: hasta entonces no se eligen al renacer.
+**pegaso** (la prueba) · grifo y dragón · cerbero · kukulkán, hidra y kraken · fénix y bloop. Las nueve están en `main` (#333 y #344). No se eligen al renacer hasta que el autor las juegue y lo diga.
 
-Después: Calamidades · el Primero (con bocetos, lo elige él) · los siete jefes · las seis alfas · el Corazón Carmesí · los Guardianes · las formas de las razas · la máquina de
+Después: Calamidades ([lo que hace cada una y de dónde partir](blockbench/CALAMIDADES.md)) · el Primero (con bocetos, lo elige él) · los siete jefes · las seis alfas · el Corazón Carmesí · los Guardianes · las formas de las razas · la máquina de
 la Caldera · las formas de Hatsu que faltan · instructores y aliados.
 
 ### Qué tiene que traer cada modelo

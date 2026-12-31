@@ -11,10 +11,39 @@ implementación definido en el mega-prompt del Sistema de Nen.
 | **0.7.0** | 1.21.1 | El mod pasa a la 1.21.1. Desde el apartado 0.88.0 |
 | **0.7.1** | 1.21.1 | El In y el Gyo. Desde el apartado 0.90.0 |
 
+## [CI] — 2026-12-31 — Selección de pruebas (#349)
+
+- GitHub Actions comprueba la tabla de pruebas y ejecuta la batería completa para cambios mixtos, de red, de registros y de guardado.
+
 ## [Próximo] — En preparación
 
-Los sesenta y ocho Hatsus tienen ya su aspecto. Ahora, las bestias que faltan, todas en el mismo PR; después, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
-habilidad nata, cuando el autor apruebe la primera bestia.
+- **Personalización** en la Tarjeta del Cazador. Elige entre Injertos, Túnica y Armadura sin perder la protección ni los efectos del equipo. Las opciones bloqueadas indican cómo conseguirlas.
+- **Razas y piezas** con volumen. Las cinco razas no humanas y las sesenta piezas tienen detalles de Blockbench. Puedes ajustar la altura de los ojos de tu skin en el creador y en el carnet.
+
+Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
+habilidad nata, cuando el autor apruebe las bestias jugando.
+
+## [0.125.0] — En preparación — Las Calamidades
+
+Las ocho se ven ya mientras aguantas su Aliento. Las cinco que vienen de la serie son como allí; las otras tres, nuestras. Salen cuando se hunde la tarima, te miran, y cada golpe suyo cae a la vez que su marca. **El combate es el mismo**: ni pegan más, ni se les puede dar.
+
+- **Hellbell** es la serpiente de dos colas. Cuelga de la campana de su guarida y toca la del cuello con las agujas de las colas. En el tañido da tres toques y se queda escuchando.
+- **Brion** es un cuerpo de persona con una bola de pelusa por cabeza, plantado sobre raíces. No pega él: baja la mano, tira, y el suelo obedece. La bola solo se abre cuando te pide Ren.
+- **Tizne** es un mandil, una careta y un martillo, y nadie dentro. Tres martillazos, y cuando te tizna levanta la careta y te pone la palma delante.
+- **Nana** es una cuna que se mece, dos manos enormes y una boca sin cara. En el latido se lleva un dedo a los labios; cuando te toca repetir, se pone la mano detrás de la oreja.
+- **Numa** cuelga boca abajo de un charco que se abre en el aire, con un ojo solo. Cuando pide En lo cierra, porque no está donde la ves; cuando pide Zetsu lo pasea como un faro.
+- **Zobae** está sentada en el suelo, con el pelo tapándole la cara, y se muerde el brazo. La postura que te pide la hace ella antes.
+- **Pap** es un montón de pelo con una rendija llena de ojos y los suyos atados con hilos. Pega con los bigotes, tira de ti y, cuando pide Ken, abraza.
+- **Ai** son ocho bultos negros en corro a tu alrededor. Cogen aire, se hinchan y se sueltan: del gas solo asoman los ojos.
+- A mitad de camino gritan, y al acabar se duermen y el suelo se las traga. Si las despiertas con su Aliento, salen teñidas del color que te vas a llevar.
+- Con `visuals_3d` apagado, el combate se queda como estaba.
+- Los modelos pueden llevar color propio. Hasta ahora iban en grises y los teñía el aura.
+- Dos cuerpos hechos por el camino, **Kolumflower** y **PilarDeath**, quedan guardados para ser jefes algún día. No van dentro del juego.
+
+## [0.124.0] — En preparación — Un cuello que daba vueltas
+
+- En la forma híbrida de la Hidra, los cuellos ya no dan una vuelta entera de golpe. Tampoco los brazos del Kraken al unirse contigo.
+- `giros.py` mira que ningún modelo tenga giros así.
 
 Preparado y sin enganchar todavía: las piernas del jugador en el aire (cinco comunes y doce propias de los Hatsus de Maestro) y un golpe por tipo de arma cuando lleva Shu.
 
@@ -49,7 +78,7 @@ Preparado y sin enganchar todavía: las piernas del jugador en el aire (cinco co
 - **Se aparta solo** cuando alguien habla, cuando lees a un rival o cuando vas en grupo. En los ajustes se cambia de lado o se quita.
 - **La Solicitud del Examen**, un objeto nuevo que recibes al empezar. Con clic derecho: tus primeras misiones, la brújula hacia el Examinador y qué te espera en el Examen. Si la pierdes, papel y una pluma. Al aprobar se la queda el Examinador.
 - **Las nueve primeras misiones,** del Examinador a tus primeras estrellas, con lo que hay que hacer y por qué. Después siguen en el Teléfono, en la pestaña **Misiones**, que sustituye a la de Contratos y lleva dentro el contrato que tengas.
-- **Cómo de preparado vas.** La Solicitud y el Examinador miran tu armadura, tu arma, tu escudo y tu comida, y te dicen si vas listo, justo o verde, y qué te falta. Con hierro, además, escudo y tres manzanas doradas; con diamante no hacen falta. A un autómata, que no come, le pide hierro para repararse.
+- **Cómo de preparado vas.** La Solicitud y el Examinador miran tu armadura, tu arma, tu escudo y tu comida, y te dicen si vas listo, justo o verde, y qué te falta. Con hierro, además, escudo y tres manzanas doradas; con diamante no hacen falta. A un autómata, que no come, le pide hierro para repararse y armadura de diamante: con la de hierro aprueba una de cada dos veces.
 - **La arena del Examen es más suave.** Estaba pensada para hierro y con hierro no se aprobaba. Ahora hay diez segundos de descanso entre oleadas en vez de tres, un rival menos en cada una, y los de la última pegan 4,3 en vez de 5,5. Con cuero se sigue suspendiendo.
 - **El Examinador ya no te mete en el Examen con un clic.** Antes te enseña las cuatro pruebas y tú dices cuándo.
 - **Suspender no quita nada:** no mueres ni pierdes objetos, y ahora el juego lo dice antes de entrar.

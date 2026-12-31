@@ -24,6 +24,8 @@ import com.myhunterxh.nen.system.NenAchievements;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.system.StarTrials;
 import com.myhunterxh.network.AttributeActionPacket;
+import com.myhunterxh.network.AppearancePacket;
+import com.myhunterxh.robe.Appearance;
 import com.myhunterxh.phone.Bestiary;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -34,11 +36,12 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
- * Tarjeta de Cazador en cuatro pestañas: <b>Ficha</b> (retrato, identidad y hexágono), <b>Atributos</b> (repartir
+ * Tarjeta de Cazador en cinco pestañas: <b>Ficha</b> (retrato, identidad y hexágono), <b>Atributos</b> (repartir
  * puntos y ver bonificaciones), <b>Hazañas</b> (lo que has hecho) y <b>Comparar</b> (tu hexágono contra el de
- * cualquier rival del Bestiario). Todo es código, sin texturas ni widgets, con las medidas de
+ * cualquier rival del Bestiario) y <b>Personalización</b> (equipo visible). Con las medidas de
  * {@code docs/img/boceto-ficha.png}.
  */
 public class HunterCardScreen extends NenScreen {
@@ -64,7 +67,9 @@ public class HunterCardScreen extends NenScreen {
     private static final int TAB_ATRIBUTOS = 1;
     private static final int TAB_HAZANAS = 2;
     private static final int TAB_COMPARAR = 3;
-    private static final String[] TABS = {"ficha", "atributos", "hazanas", "comparar"};
+    private static final int TAB_APPEARANCE = 4;
+    private static final List<Component> TABS = List.of(label("tab.ficha"), label("tab.atributos"), label("tab.hazanas"), label("tab.comparar"));
+    private static final List<Component> PERSONAL = List.of(label("tab.appearance"));
 
     private static final int ROW_TOP = 42;
     private static final int ROW_H = 17;
@@ -95,6 +100,8 @@ public class HunterCardScreen extends NenScreen {
         return Component.translatable("screen.myhunterxh.card." + key, args).getString();
     }
 
+    private static Component label(String key) { return Component.translatable("screen.myhunterxh.card." + key); }
+
     private static String name(HunterAttribute a) {
         return Component.translatable(a.key()).getString();
     }
@@ -123,13 +130,26 @@ public class HunterCardScreen extends NenScreen {
             this.minecraft.setScreen(new RaceScreen(this));
             return true;
         }
-        if (cap == null || !cap.isNenUnlocked()) return super.mouseClicked(mx, my, button);
-        for (int i = 0; i < TABS.length; i++) {
-            if (in(mx, my, tabX(l, i), t + 22, 83, 15)) {
-                tab = i;
+        if (cap == null) return super.mouseClicked(mx, my, button);
+        int next = tabAt(TABS.size(), l + 6, t + 22, 240, mx, my);
+        if (tabAt(1, l + 246, t + 22, 110, mx, my) == 0) next = TAB_APPEARANCE;
+        if (next >= 0) {
+            tab = next;
+            return true;
+        }
+        if (tab == TAB_APPEARANCE) {
+            if (button != 0) return false;
+            for (Appearance mode : Appearance.values()) {
+                if (!hit(mx, my, l + 122, modeY(t, mode), 232, 48)) continue;
+                if (mode.available(cap.robe(), cap.race()) && mode != cap.robe().appearance(cap.race())) {
+                    click();
+                    PacketDistributor.sendToServer(new AppearancePacket(mode));
+                }
                 return true;
             }
+            return press(mx, my);
         }
+        if (!cap.isNenUnlocked()) return super.mouseClicked(mx, my, button);
         switch (tab) {
             case TAB_FICHA -> {
                 if (in(mx, my, l + 88, t + 80, 45, 13)) {
@@ -204,7 +224,33 @@ public class HunterCardScreen extends NenScreen {
 
     // ── Dibujo ────────────────────────────────────────────────────────────────
 
-    private static int tabX(int l, int i) { return l + 6 + i * 87; }
+    private static int modeY(int t, Appearance mode) { return t + ROW_TOP + mode.ordinal() * 52; }
+
+    @Override
+    protected List<Act> acts() {
+        if (tab != TAB_APPEARANCE) return List.of();
+        return List.of(new Act(label("appearance.workshop"), left() + 6, top() + 201, 110, 18, true,
+                () -> this.minecraft.setScreen(new RobeScreen().wardrobe())));
+    }
+
+    private void renderAppearance(GuiGraphics g, INenCapability cap, int l, int t, int mx, int my) {
+        stage(g, l + 6, t + ROW_TOP, 110, 156, cap.auraColor());
+        NenUI.playerIn(g, l + 7, t + ROW_TOP, l + 115, t + 197, 64, mx, my);
+        Appearance current = cap.robe().appearance(cap.race());
+        for (Appearance mode : Appearance.values()) {
+            int x = l + 122, y = modeY(t, mode);
+            boolean on = current == mode, ready = mode.available(cap.robe(), cap.race());
+            boolean hover = ready && !on && hit(mx, my, x, y, 232, 48);
+            String key = "appearance." + mode.name().toLowerCase(Locale.ROOT);
+            int tone = on ? GOOD : hover ? GOLD : ready ? TEXT : DIM;
+            cell(g, x, y, 232, 48, on, hover, tone);
+            s(g, tr(key), x + 8, y + 7, tone);
+            right(g, tr(on ? "appearance.active" : ready ? "appearance.choose" : "appearance.locked"), x + 224, y + 7, tone);
+            lines(g, label(key + (ready ? ".desc" : ".need")), x + 8, y + 22, 216, 2, ready ? TEXT : DIM);
+        }
+        lines(g, label("appearance.hint"), l + 124, t + 203, 228, 2, TEXT);
+        drawActs(g, mx, my);
+    }
 
     private void s(GuiGraphics g, String text, int x, int y, int color) {
         g.drawString(this.font, text, x, y, color, false);
@@ -260,23 +306,18 @@ public class HunterCardScreen extends NenScreen {
 
         INenCapability cap = ClientNenData.localPlayer();
         if (cap != null) drawBackChip(g, raceX(cap), t + 3, mouseX, mouseY, raceLabel(cap));
-        if (cap == null || !cap.isNenUnlocked()) {
+        tabs(g, TABS, tab, l + 6, t + 22, 240, mouseX, mouseY);
+        tabs(g, PERSONAL, tab == TAB_APPEARANCE ? 0 : -1, l + 246, t + 22, 110, mouseX, mouseY);
+        if (cap == null || !cap.isNenUnlocked() && tab != TAB_APPEARANCE) {
             center(g, tr("no_licence"), l + W / 2, t + H / 2, BAD);
-            return;
-        }
-        for (int i = 0; i < TABS.length; i++) {
-            boolean on = i == tab;
-            boolean hover = in(mouseX, mouseY, tabX(l, i), t + 22, 83, 15);
-            g.fill(tabX(l, i), t + 22, tabX(l, i) + 83, t + 37, on ? CELL_SEL : CELL_BG);
-            g.fill(tabX(l, i), t + 22, tabX(l, i) + 83, t + 23, on || hover ? GOLD : PANEL_BORDER);
-            center(g, tr("tab." + TABS[i]), tabX(l, i) + 41, t + 26, on || hover ? GOLD : TEXT);
-        }
-        switch (tab) {
+        } else switch (tab) {
+            case TAB_APPEARANCE -> renderAppearance(g, cap, l, t, mouseX, mouseY);
             case TAB_FICHA -> renderFicha(g, cap, l, t, mouseX, mouseY);
             case TAB_ATRIBUTOS -> renderAtributos(g, cap, l, t, mouseX, mouseY);
             case TAB_HAZANAS -> renderHazanas(g, cap, l, t, mouseX, mouseY);
             default -> renderComparar(g, cap, l, t, mouseX, mouseY);
         }
+        super.render(g, mouseX, mouseY, partialTick);
     }
 
     private static int typeColor(INenCapability cap) {

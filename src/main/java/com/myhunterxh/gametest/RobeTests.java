@@ -9,6 +9,12 @@ import com.myhunterxh.nen.capability.NenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.innate.Rebirth;
 import com.myhunterxh.network.SaveRobePacket;
+import com.myhunterxh.hunt.Grade;
+import com.myhunterxh.race.Race;
+import com.myhunterxh.race.RaceState;
+import com.myhunterxh.race.piece.Piece;
+import com.myhunterxh.race.piece.Worn;
+import com.myhunterxh.robe.Appearance;
 import com.myhunterxh.robe.RobeCloth;
 import com.myhunterxh.robe.RobeCut;
 import com.myhunterxh.robe.RobeDesign;
@@ -52,6 +58,41 @@ public final class RobeTests {
     private static final int RED_ARGB = 0xFF000000 | RobePalette.color(RED), CLOTH = 0xFF000000 | RobePalette.CLOTH;
 
     private RobeTests() {}
+
+    @GameTest(template = FLOOR)
+    public static void oneAppearance(GameTestHelper helper) {
+        for (Race kind : Race.values()) {
+            RaceState race = new RaceState();
+            race.setRace(kind);
+            RobeState robe = new RobeState();
+            robe.setDraft(RobeDesign.BLANK);
+            if (Appearance.GRAFTS.available(robe, race) || Appearance.ROBE.available(robe, race))
+                helper.fail("Un borrador o un cuerpo vacío desbloquean un modo");
+            robe.choose(Appearance.ARMOR, race);
+            robe.choose(Appearance.ROBE, race);
+            robe.choose(Appearance.GRAFTS, race);
+            Piece piece = Piece.of(kind).getFirst();
+            race.wear(new Worn(piece, Grade.S));
+            if (robe.appearance(race) != Appearance.ARMOR) helper.fail("Se aceptó un modo bloqueado");
+            robe.seal();
+            if (!robe.isWorn()) helper.fail("Guardar la túnica no la enseña");
+            for (Appearance mode : Appearance.values()) {
+                robe.choose(mode, race);
+                for (CompoundTag tag : List.of(robe.save(), robe.look())) {
+                    RobeState after = new RobeState();
+                    after.load(tag);
+                    if (after.appearance(race) != mode || after.isWorn() != (mode == Appearance.ROBE)
+                            || !race.hasPieces() || !after.isOwned()) helper.fail("Al guardar o compartir se pierde " + mode);
+                }
+            }
+            robe.choose(Appearance.GRAFTS, race);
+            robe.wear(false);
+            if (robe.appearance(race) != Appearance.GRAFTS) helper.fail("Cerrar el taller cambia el modo");
+            race.takeOff(piece.slot);
+            if (robe.appearance(race) != Appearance.ARMOR) helper.fail("Sin piezas no vuelve la armadura");
+        }
+        helper.succeed();
+    }
 
     private static RobeDraft blank() { return new RobeDraft(RobeDesign.BLANK); }
 

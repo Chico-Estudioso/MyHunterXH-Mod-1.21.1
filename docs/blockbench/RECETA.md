@@ -2,6 +2,7 @@
 
 Lo aprendido con el Pegaso, para que los demás salgan antes y con la misma calidad. Las posturas del jugador al cargar una técnica van aparte, en [`LEEME.md`](LEEME.md).
 Los Hatsus tienen su propia receta: [`RECETA-HATSUS.md`](RECETA-HATSUS.md).
+**Antes de empezar uno desde cero**, mira [los modelos guardados](MODELOS-GUARDADOS.md): Kolumflower y PilarDeath tienen el cuerpo hecho y les falta sitio.
 
 ![Las cuatro plantillas, dibujadas en Blockbench](../img/modelo-plantillas.png)
 
@@ -49,6 +50,7 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `alas.js` y `alas_membrana.js` | El ala derecha, de plumas o de piel. Los huesos se llaman igual, así que se mueven igual y se abren con el mismo `fan` |
 | `alas_fuego.js` | El ala que arde: los huesos de `alas.js` y, además, `right_ember_1` a `_5`, las puntas sueltas de las cinco plumas largas |
 | `tentaculos.js` | Brazos en corro que cuelgan de un cuerpo. Se dice dónde apoya cada uno y salen los giros, así que no patinan (`planted`), o se les da la forma a mano (`fixed`) |
+| `brazos.js` | Un brazo con codo. Se dice dónde está la mano y hacia dónde apunta lo que lleva, contado desde el suelo, y el codo sale solo aunque el cuerpo se doble. Lo estrena Tizne con su martillo |
 | `humano.js` | El cuerpo de persona. Las animaciones las lee de `nen_npc.animation.json`: si allí se cambia una, aquí también |
 
 **Se reutilizan el esqueleto y la base del movimiento. Nunca la silueta ni el golpe.** El Pegaso sale de `cuatro_patas.js` sin cambiarle nada: si se toca ese archivo, su `.json` tiene que
@@ -91,8 +93,12 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 - **Materiales** que ya hay: `fur`, `face`, `muzzle`, `hoof`, `metal`, `gem`, `hair`, `scales`, `feather`. Para escamas grandes, `scale`; para membrana, `skin`; para piel mojada, `slick` y `sucker`; para piel de ballena, `whale`, con sus pliegues en `pleat`; por dentro de una boca, `maw`; para anillos de sonido, `sonar` (y `rings`, que los pinta sobre otro material). **`flame`** es una pluma que se vuelve fuego: `heat` dice lo encendida que está en la raíz y en la punta, y con `tip` acaba en llama.
 - **Los ojos** se dibujan a mano, en `<id>.detalles.json`. En negativo, además, brillan y van a `_glowmask.png`.
 - **Lo que flota de verdad** (anillos de sonido, piedras en órbita) se apunta en `flotan`, en `tipos.json`: si no, `comprobar.js` lo da por suelto, quieto o en marcha.
+- **Lo que cuelga y no pisa** se apunta en `cuelgan`: puede bajar del suelo sin que `comprobar.js` se queje.
 - **El brillo se pinta encima**, con `client/render/GlowMaskLayer`, y vale brillar a medias. La capa de GeckoLib no: borra de la textura todo lo que brilla.
-- **Si se pinta a color**, el juego lo nota y deja de teñirla.
+- **Si se pinta a color**, el juego lo nota y deja de teñirla. El color se dice en el modelo, con `m.paint`: una lista por material, del tono más oscuro al más claro, y `glow` para lo que brilla. Se pinta igual, en grises, y al final cada píxel coge el color de su material. En `laminas.json`, `"propio": true`.
+- **Más materiales**: `bone`, hueso viejo con vetas y grietas; `copper`, cobre con chorretones y el canto pelado, que es su tono más claro; `bark`, corteza retorcida; `petal`, pétalo u hoja, con su nervio y sus venas. Un cubo puede usar el dibujo de un material y el color de otro: `opt: { paint: 'leaf' }`.
+- **Y para las Calamidades de la serie:** `mosaic`, retazos con venas oscuras; `wrinkle`, piel suelta y arrugada; `jet`, negro lustroso; `burr`, pelusa de planta a trazos cortos; `stalk`, carne lisa de planta, que marca el canto de cada músculo; `scorch`, piel ennegrecida, con costras y grietas.
+- **Cuando hay cientos de piezas parecidas** (pelo, hojas), `opt.share` reparte unos pocos dibujos entre todas y `flat` hace un cubo de un solo color que no gasta textura. `torn` acaba en picos una tira, por abajo (`down`) o por arriba (`up`).
 - **Las UV** las reparte `m.pack([...])` por hojas. Si dos caras se pisan, no deja seguir.
 
 ## Tiempos
@@ -114,6 +120,8 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 - **Nada se para a la vez.** La cola, las orejas y las puntas llegan entre 0,02 y 0,1 s después que el cuerpo.
 - **Los bucles** se hacen con `wave`, que casa consigo mismo. A mano, el último fotograma igual que el primero.
 - **Las patas no se giran a mano:** se dice dónde va la pezuña y `patas.js` saca los giros. Avanza `stride / part` píxeles por vuelta; de ahí sale el número de `BeastForm`.
+- **Un cuerpo que sigue una curva** (una serpiente colgada, una cola que apunta) se hace con `curvas.js`: se dan los puntos por donde pasa y salen los huesos. `limber` no deja que una junta doble más de lo que se le diga.
+- **Una animación calculada momento a momento ocupa mucho.** `curvas.slim` quita los fotogramas que no cambian nada: las de Ai pasaron de 1.043 a 298 KB. Se le pasa al final, a los huesos ya hechos.
 - **Las serpientes** avanzan `largo del tramo / lag` píxeles por vuelta.
 
 ## Al juego
@@ -135,6 +143,7 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 | Sucia y con granos | Ruido en cada píxel | Trazos cortos y pocos tonos |
 | Fundido, un gólem | Piezas gordas y todo tapado | Láminas finas y los brazos al aire |
 | Puños y botas, bloques lisos | Un solo color y sin cortes | Corona, pared oscura con hendidura, herradura y cernejas |
+| Un cuello da una vuelta entera en dos fotogramas | Un mismo giro se puede escribir de dos maneras (355 y −5) y se pasaba de una a otra. En la lámina no se ve | Lo evita `serpiente.js`. Al acabar un modelo, `python giros.py` los repasa todos; una vuelta querida se apunta en `QUERIDAS` |
 | La cabeza, suelta del cuello | La crin hacía de puente y no se notaba | `comprobar.js` mira que cada hueso toque a aquel del que cuelga |
 | La pezuña se hundía al lanzar | Pocos fotogramas en un gesto rápido | Uno cada 0,02 s, y `thin()` quita los que sobran |
 | La cola se clavaba en el suelo al levantarse | Cola larga en un cuerpo bajo | `tailUp: -1` |
@@ -165,6 +174,7 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 | En primera persona, la cola te tapaba los ojos | En la ráfaga la bestia sale delante y a tu derecha: lo que lleva detrás te queda encima | La cola, en alto o a un lado. `comprobar.js` lanza rayos desde tus ojos y falla si tapa más de un 15 % del tiempo |
 | Al cambiar de paso, un salto | GeckoLib multiplica la velocidad por todo el tiempo que lleva | `PacedController` |
 | El juego se cerraba al dibujar la silueta del paso atrás | El dibujo de GeckoLib usa siempre su propio búfer | `defaultRender` con el que dan |
+| Una cara que tenía que dar miedo sonreía | La nariz y los ojos dibujados con pocos píxeles se leen como una carita | Tapar los ojos (una venda) y dejar solo grietas finas: de lejos se lee el color, no el dibujo |
 | Una foto mala que ya estaba arreglada | Era de la tanda anterior, en la misma carpeta | `nube.py` vacía la carpeta antes de bajar las nuevas |
 | Fotos con el menú de pausa delante | La ventana perdió el foco | `pauseOnLostFocus = false`, y las fotos, en la nube |
 

@@ -1,0 +1,4 @@
+[
+  {"cube": "right_eye", "face": "north", "at": [0, 0], "ink": {"k": 60, "#": 46, "o": -120, "y": -190, "w": -245}, "rows": ["kkkkooookkkk", "kkooo##oookk", "kooyy##yyook", "koyyy##yyyok", "ooyyw##wyyoo", "oyyww##wwyyo", "oyyww##wwyyo", "ooyyw##wyyoo", "koyyy##yyyok", "kooyy##yyook", "kkooo##oookk", "kkkkooookkkk"]},
+  {"cube": "left_eye", "face": "north", "at": [0, 0], "ink": {"k": 60, "#": 46, "o": -120, "y": -190, "w": -245}, "rows": ["kkkkooookkkk", "kkooo##oookk", "kooyy##yyook", "koyyy##yyyok", "ooyyw##wyyoo", "oyyww##wwyyo", "oyyww##wwyyo", "ooyyw##wyyoo", "koyyy##yyyok", "kooyy##yyook", "kkooo##oookk", "kkkkooookkkk"]}
+]

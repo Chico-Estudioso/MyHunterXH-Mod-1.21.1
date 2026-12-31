@@ -208,5 +208,125 @@
     "titulo": "Plantilla: personaje y jefe", "centro": [-4, 16, 0], "alto": 3.0, "alto_animacion": 2.8, "jugador": [-26, 0],
     "animaciones": [{ "id": "idle", "texto": "idle", "giro": 35 }, { "id": "walk", "texto": "walk" }, { "id": "attack", "texto": "attack", "giro": 50 }, { "id": "wind_slam", "texto": "wind_slam", "giro": 50 }, { "id": "hit_slam", "texto": "hit_slam", "giro": 50 },
       { "id": "sit", "texto": "sit", "giro": 50 }, { "id": "phase2", "texto": "phase2", "tiempos": [0, 0.2, 0.4, 0.5, 0.56, 0.64, 1.0, 1.5], "giro": 35 }, { "id": "death", "texto": "death", "giro": 50 }]
+  },
+  "hellbell": {
+    "titulo": "Hellbell, la serpiente de dos colas (en el juego, al doble de este tamaño)", "propio": true, "centro": [0, 70, -6], "alto": 9, "alto_animacion": 11, "giro": 24, "jugador": [-64, -26],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: cuelga del travesaño y te busca despacio con la cabeza; las colas se rizan", "tiempos": [0, 0.8, 1.6, 2.4, 3.2, 4, 4.8, 5.6] },
+      { "id": "attack", "texto": "attack: encoge el fuelle y echa la cabeza atrás (aviso, 1,2 s); lo suelta entero hacia ti", "tiempos": [0, 0.4, 0.8, 1.02, 1.12, 1.2, 1.42, 1.8], "giro": 60 },
+      { "id": "cast", "texto": "cast: toca la campana con las agujas, una y otra, y a cada golpe sale un anillo", "tiempos": [0, 0.44, 0.7, 0.86, 1.2, 1.36, 1.7, 2.2], "giro": 10 },
+      { "id": "listen", "texto": "listen: la campana suena tres veces; luego levanta la cabeza y no se mueve nada", "tiempos": [0, 0.26, 0.66, 1.06, 1.3, 2, 2.6, 2.84], "giro": 20 },
+      { "id": "phase2", "texto": "phase2: se encoge y revienta: la boca, el cuello y las dos colas, abiertos", "tiempos": [0, 0.4, 0.6, 0.8, 0.94, 1.4, 1.9, 2.2], "giro": 24 },
+      { "id": "death", "texto": "death: no muere, se vuelve a dormir; arrima la cabeza a su propio cuerpo y cierra los ojos", "tiempos": [0, 0.5, 1, 1.4, 1.8, 2.2, 2.6, 3], "giro": 24 }
+    ]
+  },
+  "brion": {
+    "titulo": "Brion, el arma vegetal (en el juego, al doble de este tamaño)", "propio": true, "centro": [0, 48, 0], "alto": 7, "alto_animacion": 8.4, "giro": 24, "jugador": [-44, -20],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: casi quieto, con los brazos caídos; la bola gira despacio sobre los hombros", "tiempos": [0, 0.8, 1.6, 2.4, 3.2, 4, 4.8, 5.6] },
+      { "id": "attack", "texto": "attack: baja una mano hacia el suelo (aviso, 1,3 s), cierra el puño y tira: la raíz sale debajo de ti", "tiempos": [0, 0.4, 0.8, 1.1, 1.2, 1.3, 1.5, 2] },
+      { "id": "cast", "texto": "cast: se encoge con los brazos cruzados (1,7 s) y se abre de golpe; la bola se eriza y salen los radios", "tiempos": [0, 0.5, 1, 1.6, 1.7, 1.86, 2.2, 2.6] },
+      { "id": "drink", "texto": "drink: te tiende las manos, la bola se abre en gajos y bebe (2,3 s); se cierra de golpe", "tiempos": [0, 0.5, 0.9, 1.3, 1.8, 2.24, 2.36, 2.9] },
+      { "id": "phase2", "texto": "phase2: se dobla y revienta: la bola entreabierta, erizada y temblando", "tiempos": [0, 0.4, 0.7, 0.8, 1, 1.4, 1.8, 2.3] },
+      { "id": "death", "texto": "death: no muere, se vuelve a dormir; deja caer los brazos y la bola se le vence sobre el pecho", "tiempos": [0, 0.5, 1, 1.4, 1.8, 2.2, 2.6, 3.2] }
+    ]
+  },
+  "ai": {
+    "titulo": "Ai, el gas que concede y cobra (en el juego, a 2,6 veces este tamaño)", "propio": true, "centro": [0, 26, 12], "alto": 16, "alto_animacion": 10.5, "ancho": 480, "giro": 0, "jugador": [0, 0],
+    "vistas": [[0, 9], [35, 24], [180, 24], [0, 62]], "vistas_texto": "Los ocho en corro: delante, tres cuartos, detrás y desde arriba. En medio va el altar, y ahí se aguanta",
+    "animaciones": [
+      { "id": "idle", "texto": "idle, en bucle: cada uno va a lo suyo; uno se hunde y sale por otro lado", "picado": 14, "tiempos": [0, 1.2, 3.1, 4.6] },
+      { "id": "attack", "texto": "attack: saltan y se zambullen (aquí no hay suelo que los tape); el grande da en el suelo (1,3 s, los 26 tics de lo que cae bajo tus pies)", "picado": 14, "tiempos": [0.4, 1, 1.3, 1.9] },
+      { "id": "cast", "texto": "cast: cogen aire, se hinchan y se sueltan (3,7 s, 74 tics): solo quedan los ojos", "picado": 14, "tiempos": [1.1, 3.5, 3.72, 3.95] },
+      { "id": "phase2", "texto": "phase2: se zambullen, se le meten todos al grande (1,5 s) y vuelven a salir cada uno en su sitio", "picado": 14, "tiempos": [0.4, 0.85, 1.5, 2.2] },
+      { "id": "death", "texto": "death: se van deshaciendo; el último, el que iba arriba, se despide", "picado": 14, "tiempos": [0.9, 1.9, 2.72, 3.42] }
+    ]
+  },
+  "pap": {
+    "titulo": "Pap, la que cuida a quien se deja (en el juego, al doble de este tamaño)", "propio": true, "centro": [0, 35, 0], "alto": 6.6, "alto_animacion": 8.4, "giro": 24, "jugador": [-70, -34],
+    "animaciones": [
+      { "id": "idle", "texto": "idle, en bucle: tantea con los bigotes, los acaricia y por los hilos baja lo que les quita", "tiempos": [0, 1.5, 3.2, 4.3] },
+      { "id": "attack", "texto": "attack: se encogen y bajan como látigos (1,3 s, los 26 tics de lo que cae bajo tus pies)", "tiempos": [0.4, 1.08, 1.3, 1.6] },
+      { "id": "cast", "texto": "cast: tira de ti hacia ella", "tiempos": [0.55, 1.3, 1.75, 2.4] },
+      { "id": "hug", "texto": "hug: el abrazo que pide Ken. Abre los brazos y los cierra a los 2,4 s (48 tics)", "tiempos": [0.75, 2, 2.4, 2.8] },
+      { "id": "phase2", "texto": "phase2: se abre, y hay más ojos (1,5 s)", "tiempos": [1.1, 1.5, 1.9, 2.4] },
+      { "id": "death", "texto": "death: los suelta y se duerme", "tiempos": [0.7, 1.6, 2.4, 3.6] }
+    ]
+  },
+  "zobae": {
+    "titulo": "Zobae, la que no deja morir (en el juego, al doble de este tamaño)", "propio": true, "centro": [0, 34, 0], "alto": 5.4, "alto_animacion": 6.4, "giro": 24, "jugador": [-46, -20],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: se muerde el brazo, tira, mastica y vuelve; donde ha mordido se cierra solo", "tiempos": [0, 0.4, 0.55, 1.05, 1.38, 1.6, 2.2, 3.7] },
+      { "id": "attack", "texto": "attack: suelta el brazo, sube los dos y los deja caer entre los pies (24 y 28 tics)", "tiempos": [0, 0.25, 0.75, 0.98, 1.2, 1.36, 1.6, 2] },
+      { "id": "cast", "texto": "cast: se hace un ovillo y se abre de golpe con un grito (30 tics)", "tiempos": [0, 0.7, 1.12, 1.35, 1.5, 1.66, 1.9, 2.3] },
+      { "id": "ask_ten", "texto": "ask_ten: en calma, los brazos en las rodillas y las palmas hacia arriba", "tiempos": [0, 0.3, 0.62, 1.5] },
+      { "id": "ask_ren", "texto": "ask_ren: se encoge y revienta hacia arriba", "tiempos": [0.3, 0.62, 1.2, 1.5] },
+      { "id": "ask_zetsu", "texto": "ask_zetsu: se abraza y se apaga entera", "tiempos": [0, 0.35, 0.8, 1.6] },
+      { "id": "ask_ken", "texto": "ask_ken: los antebrazos cruzados delante", "tiempos": [0, 0.35, 0.62, 1.5] },
+      { "id": "ask_ryu", "texto": "ask_ryu: la luz pasa de un brazo a otro", "tiempos": [0.62, 1.05, 1.35, 2.05] },
+      { "id": "phase2", "texto": "phase2: se muerde de verdad, tira y se le encienden todos (30 tics)", "tiempos": [0, 0.3, 0.5, 0.92, 1.2, 1.5, 1.72, 2.2] },
+      { "id": "death", "texto": "death: suelta el brazo, los mordiscos se cierran uno a uno y se duerme", "tiempos": [0, 0.4, 0.8, 1.5, 2.05, 2.25, 2.6, 3.2] }
+    ]
+  },
+  "numa": {
+    "titulo": "Numa, la que mira (en el juego, al doble de este tamaño)", "propio": true, "centro": [0, 60, 0], "alto": 9.4, "alto_animacion": 10, "giro": 20, "jugador": [-38, -10],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: se mece y te mira; a mitad parpadea, y al abrir ya está mirando a otro lado", "tiempos": [0, 0.8, 1.6, 2.6, 2.8, 3.1, 4, 5] },
+      { "id": "attack", "texto": "attack: guarda el ojo y se iza (aviso, 1,4 s); se suelta entera hacia abajo, y arriba salta el agua", "tiempos": [0, 0.5, 1, 1.22, 1.34, 1.4, 1.6, 2], "giro": 50 },
+      { "id": "cast", "texto": "cast: abre las ocho hojas, junta la luz en un punto y barre de lado a lado (2 s)", "tiempos": [0, 0.5, 1, 1.8, 2, 2.3, 2.6, 3] },
+      { "id": "veil", "texto": "veil: cierra el ojo y las hojas: no está donde la ves (2,5 s, mientras pide En)", "tiempos": [0, 0.3, 0.6, 1, 2.4, 2.54, 2.7, 3] },
+      { "id": "search", "texto": "search: baja la cabeza y pasea la luz como un faro (2,5 s, mientras pide Zetsu); acaba parada en ti", "tiempos": [0, 0.5, 1, 1.4, 1.7, 2.2, 2.5, 3] },
+      { "id": "phase2", "texto": "phase2: se encoge y revienta abierta, con el ojo de par en par", "tiempos": [0, 0.4, 0.64, 0.8, 0.9, 1.3, 1.9, 2.3] },
+      { "id": "death", "texto": "death: parpadea cada vez más despacio, guarda el ojo y se cierra", "tiempos": [0, 0.5, 0.9, 1.4, 1.9, 2.4, 3, 3.6] }
+    ]
+  },
+  "kolumflower": {
+    "titulo": "Kolumflower, guardada para un jefe (falta el combate)", "propio": true, "centro": [0, 44, -4], "alto": 6.8, "alto_animacion": 8.8, "giro": 50, "jugador": [-52, -24],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: respira por la flor y tantea; cada brazo va a lo suyo" },
+      { "id": "attack", "texto": "attack: sube los brazos (aviso, 1,3 s) y los clava a la vez; la raíz sale debajo de ti", "tiempos": [0, 0.4, 0.75, 1.08, 1.2, 1.3, 1.75, 2.1] },
+      { "id": "cast", "texto": "cast: se encoge, los alza y los estampa hacia fuera (1,7 s): salen los radios", "tiempos": [0, 0.4, 0.7, 1.1, 1.45, 1.62, 1.75, 2.4] },
+      { "id": "drink", "texto": "drink: se abre entera hacia ti y bebe (2,3 s); si no llevas Ren, te bebe a ti. Se cierra de golpe", "tiempos": [0, 0.4, 0.65, 1, 1.6, 2.2, 2.46, 2.9], "giro": 30 },
+      { "id": "phase2", "texto": "phase2: se encoge y revienta abierta, temblando", "tiempos": [0, 0.4, 0.6, 0.72, 0.9, 1.4, 2.1, 2.4], "giro": 30 },
+      { "id": "death", "texto": "death: se vuelve a dormir; cierra la flor, la vence y deja caer los brazos", "tiempos": [0, 0.5, 0.9, 1.3, 1.7, 2.1, 2.5, 3.2] }
+    ]
+  },
+  "tizne": {
+    "titulo": "Tizne, el martillo (en el juego, al doble de este tamaño)", "propio": true, "centro": [-2, 56, -8], "alto": 7.6, "alto_animacion": 9.4, "giro": 40, "jugador": [-44, -20],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: el martillo no para, y lleva mal el compás. Se golpea la palma", "tiempos": [0, 0.45, 0.7, 1.1, 1.3, 2.4, 2.9, 4.1] },
+      { "id": "attack", "texto": "attack: tres martillazos (1,4, 2,1 y 2,8 s); el tercero, con las dos manos", "tiempos": [0, 0.6, 1.12, 1.4, 1.85, 2.1, 2.6, 2.8] },
+      { "id": "cast", "texto": "cast: coge vuelo, da una vuelta entera y lo planta (1,7 s): salen los radios", "tiempos": [0, 0.6, 1, 1.2, 1.35, 1.54, 1.7, 2.6] },
+      { "id": "brand", "texto": "brand: levanta la careta —no hay nadie— y te pone la palma delante. Cuando la cierra (2,6 s), tu postura ya no vale", "tiempos": [0, 0.4, 0.7, 1, 1.8, 2.45, 2.6, 3.1], "giro": 20 },
+      { "id": "phase2", "texto": "phase2: se encoge y revienta hacia arriba con la careta abierta", "tiempos": [0, 0.4, 0.62, 0.75, 0.9, 1.45, 2, 2.5], "giro": 20 },
+      { "id": "death", "texto": "death: uno más, otro que no llega a dar, y se apoya en el martillo. Ha parado", "tiempos": [0, 0.4, 1.1, 1.7, 2.2, 2.6, 3.2, 4] }
+    ]
+  },
+  "nana": {
+    "titulo": "Nana, la que canta (en el juego, al doble de este tamaño)", "propio": true, "centro": [0, 50, -4], "alto": 7.2, "alto_animacion": 8.6, "giro": 35, "jugador": [-46, -20],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: se mece y canta; cuando una mano sube, la otra baja" },
+      { "id": "attack", "texto": "attack: sube las manos y las sacude (1,1 s): caen los juguetes", "tiempos": [0, 0.35, 0.6, 0.9, 1.02, 1.1, 1.3, 1.7] },
+      { "id": "cast", "texto": "cast: una nota de la serie (1,1 s); se repite por cada una", "tiempos": [0, 0.1, 0.2, 0.32, 0.42, 0.6, 0.8, 1] },
+      { "id": "hush", "texto": "hush: el latido. Un dedo en los labios y se para todo, la cuna también (2,4 s)", "tiempos": [0, 0.2, 0.35, 0.5, 1.2, 2.3, 2.7, 3], "giro": 15 },
+      { "id": "listen", "texto": "listen: te toca. La mano detrás de la oreja que no tiene, y la otra hacia ti", "giro": 20 },
+      { "id": "phase2", "texto": "phase2: se agarra a la cuna y la boca se le abre hasta donde no debería", "tiempos": [0, 0.35, 0.6, 0.75, 0.88, 1.3, 1.85, 2.4], "giro": 20 },
+      { "id": "death", "texto": "death: bosteza, se arropa y la cuna se va parando sola", "tiempos": [0, 0.5, 0.9, 1.4, 1.9, 2.5, 3.3, 4.4] }
+    ]
+  },
+  "pilardeath": {
+    "titulo": "PilarDeath, guardado y a medias (falta retocar el modelo y el combate)", "propio": true, "centro": [0, 66, -4], "alto": 9.2, "alto_animacion": 10.4, "giro": 30, "jugador": [-46, -20],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: se cose. Mete la aguja, tira hasta que el hilo se tensa y vuelve", "tiempos": [0, 0.55, 1, 1.65, 2.8, 3.35, 4.45, 5.2] },
+      { "id": "attack", "texto": "attack: se estira entera y clava las manos en el suelo (1,2 s)", "tiempos": [0, 0.35, 0.6, 0.92, 1.08, 1.2, 1.5, 2] },
+      { "id": "cast", "texto": "cast: se enrosca y se suelta en redondo (1,5 s): anillos y radios", "tiempos": [0, 0.4, 0.7, 1.05, 1.35, 1.5, 1.8, 2.3] },
+      { "id": "ask_ten", "texto": "ask_ten: muy derecha, las palmas hacia ti y la luz igual por todas partes", "tiempos": [0, 0.3, 0.65, 1.2, 1.8, 2.4, 2.7, 3], "giro": 20 },
+      { "id": "ask_ren", "texto": "ask_ren: se encoge y se abre de golpe; la luz se le sale", "tiempos": [0, 0.3, 0.45, 0.6, 1.2, 1.8, 2.4, 2.8], "giro": 20 },
+      { "id": "ask_zetsu", "texto": "ask_zetsu: se abraza, agacha la cabeza y se apaga entera", "tiempos": [0, 0.3, 0.5, 0.65, 1.4, 2.4, 2.7, 3], "giro": 20 },
+      { "id": "ask_ken", "texto": "ask_ken: los antebrazos delante, como un muro, y la luz en ellos", "tiempos": [0, 0.3, 0.5, 0.65, 1.4, 2.4, 2.7, 3], "giro": 20 },
+      { "id": "ask_ryu", "texto": "ask_ryu: la luz pasa de una mano a la otra", "tiempos": [0, 0.35, 0.65, 1.05, 1.2, 1.5, 1.95, 2.3], "giro": 30 },
+      { "id": "phase2", "texto": "phase2: se le saltan las costuras y se abre el pecho", "tiempos": [0, 0.4, 0.6, 0.75, 0.88, 1.35, 1.85, 2.4], "giro": 20 },
+      { "id": "death", "texto": "death: la última puntada, corta el hilo, cruza los brazos y vuelve a ser un pilar", "tiempos": [0, 0.5, 1.2, 1.45, 2, 2.6, 3.4, 4.4], "giro": 20 }
+    ]
   }
 }

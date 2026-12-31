@@ -105,6 +105,18 @@ def burning(cube, p):
     return hot, gone, along, mid, half
 
 
+def ragged(cube, face, p):
+    """Tela rota o pelo: el bajo («down»), o lo de arriba («up»), acaba en picos. La tela, además, lleva algún agujero; con whole, no."""
+    size, axis = cube["size"], {"east": 0, "west": 0, "up": 1, "down": 1, "north": 2, "south": 2}[face]
+    end = p[1] if cube["opt"]["torn"] == "down" else size[1] - p[1]
+    if axis == 1:
+        return end < 0.5
+    side, name = p[2] if axis == 0 else p[0], cube["name"]
+    tooth = abs((side + 5 * noise(name, face, "corte")) / 2.6 % 1.0 - 0.5) * 2
+    deep = min(4.5, size[1] * 0.4) * (0.25 + 0.75 * noise(name, face, "pico", int(side / 1.3))) * tooth
+    return end < deep or (size[1] > 6 and not cube["opt"].get("whole") and noise(name, face, "roto", int(p[1] / 1.2), int(side / 1.2)) < 0.03)
+
+
 def ringed(cube, p):
     """Un aro de sonido: si este punto es de alguno. rings: [desde, hasta], del centro (0) al borde (1). Los cantos de la lámina no se pintan."""
     wide = cube["size"].index(1)
@@ -303,6 +315,35 @@ def tone(cube, face, p, s, t):
         v = 0.50 + opt.get("shade", 0.0) + LIGHT[face] * 0.5 + 0.12 * along + (0.13 if vein < 0.32 else 0.0) - (0.14 * (1 - along / 0.18) if along < 0.18 else 0.0)
         if d - p[2] < 0.5:
             v += 0.12
+    elif mat == "bone":  # hueso viejo: vetas a lo largo, alguna grieta oscura y las puntas gastadas y claras
+        long = max(range(3), key=lambda a: size[a])
+        k = [i for i in range(3) if i not in (axis, long)][0] if long != axis else (0 if axis != 0 else 2)
+        across, along = int(p[k] * SCALE), int(p[long] * SCALE)
+        v += 0.62 + (0.07 if noise(name, axis, across, along // 7) > 0.8 else -0.08 if noise(name, axis, across, along // 5, 'b') < 0.18 else 0.0) + (n - 0.5) * 0.04
+        v -= 0.26 if noise(name, axis, 'grieta', across, along // 9) < 0.045 else 0.0
+        v += 0.1 * (1 - min(1.0, edge(p, size, axis) / 1.0))
+    elif mat == "copper":  # cobre viejo: chorretones de cardenillo que bajan, remaches y el canto pelado, que es lo más claro
+        wide = int((p[0] if axis != 0 else p[2]) * SCALE)
+        run = noise(name, axis, wide // 2)
+        drop = p[1] / max(1, h)
+        v += 0.44 + 0.12 * (run - 0.5) * (1.4 - drop) + (0.09 if noise(name, axis, wide // 3, iy // 4) > 0.8 else -0.09 if noise(name, axis, wide // 2, iy // 6, 'b') < 0.2 else 0.0) + (n - 0.5) * 0.05
+        rim = edge(p, size, axis)
+        v += 0.36 if rim < 0.5 and noise(name, face, 'canto', (ix + iy + iz) // 4) > 0.66 else -0.05 if rim < 1 else 0.0
+    elif mat in ("bark", "petal"):  # las dos van a lo largo. Corteza: fibras retorcidas, surcos y algún nudo. Pétalo: un nervio en medio, venas que se abren y el borde claro
+        long = max(range(3), key=lambda a: size[a])
+        k = [i for i in range(3) if i not in (axis, long)][0] if long != axis else (0 if axis != 0 else 2)
+        a, b = p[k], p[long]
+        if mat == "bark":
+            twist = int((a + b * 0.22) * SCALE)
+            v += 0.46 + 0.16 * (noise(name, axis, twist) - 0.5) + (0.10 if noise(name, axis, twist, int(b * SCALE) // 6) > 0.84 else 0.0) + (n - 0.5) * 0.04
+            v -= 0.20 if noise(name, axis, 'surco', twist, int(b * SCALE) // 11) < 0.13 else 0.0
+            v += 0.12 if edge(p, size, axis) < 0.5 and noise(name, face, 'canto', int(b * SCALE) // 3) > 0.5 else 0.0
+        else:
+            mid = abs(a - size[k] / 2)
+            vein = (b - mid * 0.8 + noise(name) * 3) % 3.0
+            rim = edge(p, size, axis)
+            v += 0.40 + 0.16 * (b / size[long] if opt.get("up", True) else 1 - b / size[long]) + (0.17 if mid < 0.5 else 0.10 if vein < 0.45 and rim > 0.6 else 0.0) + (n - 0.5) * 0.03
+            v += 0.22 if rim < 0.5 else 0.0
     elif mat == "iron":  # hierro conjurado: claro por arriba, oscuro por debajo y con un reflejo corto
         up = p[1] / h if axis != 1 else (1.0 if face == "up" else 0.0)
         long = max(range(3), key=lambda k: size[k])
@@ -322,6 +363,39 @@ def tone(cube, face, p, s, t):
         v = 0.62 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + (k if axis != 1 else 0.0) + 0.10 * (p[1] / h - 0.5)
         if axis != 1 and h >= 5 and 0.9 < p[1] < 1.6 and int(fold * SCALE) % 4 < 2:
             v += 0.16
+    elif mat == "mosaic":  # piel de serpiente rota en trozos: cada uno de un tono, y entre medias venas negras que no siguen ninguna fila
+        cell, near, gap = facets(cube, flat(p, face), 5.6 * opt.get("big", 1))
+        v = 0.74 + opt.get("shade", 0.0) + LIGHT[face] * 1.0 + 0.16 * (noise(name, "trozo", *cell) - 0.5) + 0.04 * (n - 0.5)
+        v -= 0.56 if gap < 0.55 else 0.10 if gap < 1.1 else 0.0
+        v -= 0.34 if gap > 1.1 and noise(name, "raya", *cell) > 0.7 and int((p[0] + p[1] * 0.7 + p[2] * 0.5) * SCALE) % 6 == 0 else 0.0
+    elif mat == "wrinkle":  # piel que sobra: arrugas que dan la vuelta, unas sobre otras, con el surco oscuro y el lomo claro
+        turn = p[2] + 0.8 * math.sin((p[0] + p[1] * 0.6) * 0.7 + noise(name) * 6) + 0.5 * math.sin(p[1] * 0.9)
+        k = (turn * 0.62) % 1.0
+        v = 0.56 + opt.get("shade", 0.0) + LIGHT[face] * 1.3 + (-0.24 if k < 0.2 else 0.12 if 0.45 < k < 0.8 else 0.0) + 0.05 * (n - 0.5)
+    elif mat == "scorch":  # piel ennegrecida: lisa y con volumen, como un músculo, con costras más oscuras de borde desigual y grietas finas que se quedan a medias
+        long = max(range(3), key=lambda a: size[a])
+        k = [i for i in range(3) if i not in (axis, long)][0] if long != axis else (0 if axis != 0 else 2)
+        side = abs(p[k] / size[k] - 0.5) * 2
+        cell, near, gap = facets(cube, flat(p, face), 5.2)
+        crust = noise(name, "costra", *cell) > 0.62
+        v = 0.58 + opt.get("shade", 0.0) * 1.3 + LIGHT[face] * opt.get("sun", 1.5) - 0.20 * side ** 4 + 0.16 * (p[1] / h - 0.5) + 0.05 * (n - 0.5) + (0.05 if noise(name, axis, "hebra", int(p[k] * SCALE), int(p[long] / 5)) > 0.8 else 0.0)
+        v -= 0.15 if crust and gap > 0.8 else 0.0
+        v += 0.11 if crust and 0.8 >= gap > 0.25 else -0.26 if gap < 0.5 and noise(name, "grieta", *sorted((cell, near))) > 0.66 else 0.0
+    elif mat == "jet":  # negro y pulido: casi sin luz, menos un brillo cuadrado arriba y su reflejo por abajo
+        up = p[1] / h if axis != 1 else 1 - p[2] / d if face == "up" else p[2] / d
+        side = p[0] / w if axis != 0 else p[2] / d
+        spot, big = max(abs(side - 0.3) * 1.5, abs(up - 0.76)), max(w, h, d) > 9
+        v = 0.17 + opt.get("shade", 0.0) + LIGHT[face] * 0.7 + 0.14 * up + (0.62 if spot < 0.075 else 0.24 if spot < 0.15 else 0.0) * big + (0.13 if 0.06 < up < 0.16 and 0.35 < side < 0.88 else 0.0)
+    elif mat == "burr":  # pelusa de planta: hebras cortas que van a lo largo, cada una con su punta clara; con luz arriba y muy oscura abajo
+        long = max(range(3), key=lambda a: size[a])
+        k = [i for i in range(3) if i not in (axis, long)][0] if long != axis else (0 if axis != 0 else 2)
+        row, along = int(p[k] * SCALE), p[long] + 3.5 * noise(name, axis, "hebra", int(p[k] * SCALE))
+        v = 0.42 + opt.get("shade", 0.0) + LIGHT[face] * 0.8 + 0.18 * (noise(name, axis, row, int(along / 3.5)) - 0.5) + (0.18 if along % 3.5 > 2.8 else -0.10 if along % 3.5 < 0.6 else 0.0)
+    elif mat == "stalk":  # carne de tallo: lisa y clara, con hebras muy finas a lo largo y la sombra a los lados, como un músculo
+        long = opt.get("along", 1)
+        k = [i for i in range(3) if i not in (axis, long)][0] if long != axis else (0 if axis != 0 else 2)
+        side = abs(p[k] / size[k] - 0.5) * 2
+        v = 0.70 + opt.get("shade", 0.0) * 1.3 + LIGHT[face] * 1.5 - 0.26 * side ** 4 + 0.26 * (p[1] / h - 0.5) - (0.20 if axis != 1 and p[1] < 0.55 else 0.10 if axis != 1 and p[1] < 1.05 else 0.0) + (0.05 if noise(name, axis, "hebra", int(p[k] * SCALE), int(p[long] / 5)) > 0.8 else -0.07 if noise(name, axis, "hilo", int(p[k] * SCALE), int(p[long] / 4)) < 0.10 else 0.0)
     elif mat == "bisque":  # porcelana: lisa y clara, con un brillo pequeño y alguna grieta fina
         cell, _, gap = facets(cube, flat(p, face), 7.0)
         v = 0.80 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + 0.08 * (p[1] / h - 0.5) + (0.10 if axis != 1 and h > 4 and p[1] > h - 2 and 0.6 < (p[0] if axis == 2 else p[2]) < 2 else 0.0)
@@ -383,6 +457,24 @@ def quantize(v):
     return RAMP[int(round(max(0.0, min(1.0, v)) * (len(RAMP) - 1)))]
 
 
+def dye(ramp, k):
+    """De un tono de gris al color de su material: la rampa va del más oscuro al más claro."""
+    stops = [tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) for c in ramp]
+    at = (k - RAMP[0]) / (RAMP[-1] - RAMP[0]) * (len(stops) - 1)
+    i = min(len(stops) - 2, max(0, int(at)))
+    return tuple(int(round(a + (b - a) * (at - i))) for a, b in zip(stops[i], stops[i + 1]))
+
+
+def colour(model, art, glow, owner):
+    """Un modelo a color se pinta igual que los demás, en grises, y al final cada píxel coge el color de su material."""
+    paint = model["paint"]
+    for y, x in zip(*np.nonzero(art[..., 3])):
+        art[y, x, :3] = dye(paint[owner[y, x]], int(art[y, x, 0]))
+        if glow[y, x, 3]:
+            glow[y, x, :3] = dye(paint["glow"], int(glow[y, x, 0]))
+            art[y, x, :3] = glow[y, x, :3] if glow[y, x, 3] > 200 else art[y, x, :3]
+
+
 def features(model, art, glow):
     """Lo que se dibuja a mano encima: ojos, ollares y boca. Lo da cada modelo en su archivo, en unidades de UV desde la esquina de la cara."""
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), model["id"] + ".detalles.json")
@@ -413,13 +505,19 @@ def main():
     art = np.zeros((H, W, 4), np.uint8)
     glow = np.zeros((H, W, 4), np.uint8)
     taken = np.zeros((H, W), bool)
+    owner = np.full((H, W), None, object)
     for cube in model["cubes"]:
+        if cube.get("like"):
+            continue  # usa lo pintado para otra pieza igual
         for face, (rect, at, _) in faces(cube).items():
             x1, y1, x2, y2 = (round(v * SCALE) for v in rect)
             box = slice(min(y1, y2), max(y1, y2)), slice(min(x1, x2), max(x1, x2))
+            if cube["kind"] == "flat" and taken[box].all():
+                continue  # un solo color, compartido: ya está pintado
             if taken[box].any():
                 raise SystemExit(f"Se pisan las UV en {cube['name']} {face}")
             taken[box] = True
+            owner[box] = cube["opt"].get("paint", cube["mat"])
             for y in range(box[0].start, box[0].stop):
                 for x in range(box[1].start, box[1].stop):
                     s, t = (x + 0.5 - x1) / (x2 - x1), (y + 0.5 - y1) / (y2 - y1)
@@ -431,6 +529,9 @@ def main():
                     art[y, x] = (k, k, k, 255)
                     if cube["mat"] == "smoke" and edge(p, cube["size"], AXIS[face]) < 0.8 and noise(cube["name"], face, "hueco", x, y) < 0.42:
                         art[y, x] = 0  # los bordes del humo, comidos
+                        continue
+                    if cube["opt"].get("torn") and ragged(cube, face, p):
+                        art[y, x] = 0
                         continue
                     if cube["mat"] == "flame":
                         hot, gone, *_ = burning(cube, p)
@@ -455,6 +556,8 @@ def main():
                         glow[y, x] = (k, k, k, 255 if lit_crack(cube, face, p) == 1 else 110)
     if not test:
         features(model, art, glow)
+        if model.get("paint"):
+            colour(model, art, glow, owner)
     Image.fromarray(art).save(sys.argv[2])
     if not test:
         Image.fromarray(glow).save(sys.argv[2].replace(".png", "_glowmask.png"))
