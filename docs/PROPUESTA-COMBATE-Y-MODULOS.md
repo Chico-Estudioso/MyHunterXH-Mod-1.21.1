@@ -86,6 +86,8 @@ Haría los dos primeros, en ese orden, y dejaría el tercero.
 
 ## 4. Que gane quien mejor lo usa
 
+**Desarrollado, con cuentas y un combate contado, en [`PROPUESTA-MAESTRIA.md`](PROPUESTA-MAESTRIA.md).** Espera cinco respuestas, ME6 a ME10.
+
 **Hoy el nivel pesa poco, y la Resistencia, muchísimo.** Entre dos personas iguales de entrenadas, nivel 30 contra 100 es una ventaja de ×1,9. Pero con la Resistencia al máximo, la de nivel 30 le gana a la de 100 sin entrenar por ×3,6. Eso no es saber usar el Nen: es un número.
 
 **Ya premian jugar bien** el Ko a tiempo, el choque de Hatsus, la esquiva, el Gyo, las combinaciones de elementos y los avisos de los jefes.

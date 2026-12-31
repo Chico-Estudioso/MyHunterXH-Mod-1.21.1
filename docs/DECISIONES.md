@@ -58,6 +58,18 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
 
+## 6. Que gane quien mejor usa el Nen
+
+Cubrirse gana a pegar, el Ko gana a cubrirse y pegar gana al Ko. Todo, con cuentas, en **[`PROPUESTA-MAESTRIA.md`](PROPUESTA-MAESTRIA.md)**: basta leer los puntos 2, 4 y 7. No se construye nada hasta que contestes.
+
+| | Pregunta | Por defecto |
+|---|---|---|
+| **ME6** | Entre personas, ¿ningún golpe quita más de media vida? | Sí |
+| **ME7** | Con el Ko cargado, ¿el cuerpo se queda sin defensa, como en la serie? | Sí, contra personas y contra los pocos rivales que cambian de postura |
+| **ME8** | ¿La parada sirve también contra enemigos corrientes? | Sí. Contra jefes, Examen, capítulos y expedientes, no |
+| **ME9** | ¿Qué rivales cambian de postura? | Los de su punto 3, y ningún jefe |
+| **ME10** | ¿Bien unas 7 u 8 horas de pelea para dominar una técnica? Es una estimación | Sí, y se ajusta al jugarlo |
+
 ## Cerradas hace poco
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
