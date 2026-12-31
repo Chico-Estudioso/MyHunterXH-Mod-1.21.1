@@ -70,7 +70,22 @@ Tu propuesta para el próximo bloque. Entera, con lo que hay hoy y cómo lo har�
 | **OF5** | ¿Lo que hoy pega más (Cazador y Forajido) se cambia por ventajas que no peguen más? | Sí |
 | **OF6** | Las tramas: ¿te vale alguna idea de las que hay, o las cuentas tú? | Las cuentas tú |
 
-## 6. Sueltas
+## 6. La flor carnívora de Greed Island
+
+Idea del autor (2026-12-31), en [`GUION-HISTORIA.md`](GUION-HISTORIA.md), arco 3. El modelo lo hace la sesión de Blockbench. No choca con la historia, pero hay que cuidar tres cosas:
+
+- **«Pórpora» se nombra desde el principio**: en la llave, en el Teléfono y en los textos. Para que sea una sorpresa, antes de la flor solo puede llamarse Greed Island.
+- **Los jefes de la isla son siete en muchos sitios**: los renaceres, las cartas, el Sin Nombre y las pruebas los cuentan. Si la flor fuera el octavo, habría que cambiarlo todo. Como combate de historia, no.
+- **Brion también es una planta.** Sale mucho después, en el Continente Oscuro: conviene que no se parezcan.
+
+| | Pregunta | Por defecto |
+|---|---|---|
+| **FL1** | ¿Sale al caer Meruem, antes del Palacio? | Sí, como combate de historia y sin contar como octavo jefe |
+| **FL2** | ¿Se quita el nombre de Pórpora de todo lo que se ve antes de la flor? | Sí |
+| **FL3** | La corrupción: ¿cómo se ve y cuánto dura? | Cambian el cielo, el agua y la vegetación, solo para quien la ha vencido, y se queda así |
+| **FL4** | Cómo se llama, de dónde sale y qué se cuenta en esa escena | Lo cuentas tú |
+
+## 7. Sueltas
 
 | Qué | Por qué importa |
 |---|---|

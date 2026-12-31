@@ -220,6 +220,14 @@ Los jefes siguen siendo 7 y en el mismo orden. Neferpitou y Meruem abren el cami
 >
 > **Meruem:** Lo que llevas ahí tiene dueño. Yo lo sentí nacer. Por eso me escondí en un juego.
 
+### La flor 🟦 Idea, sin construir
+
+🟦 **Tuyo (2026-12-31):** un jefe nuevo, una flor carnívora que se hace en Blockbench. Al vencerla, todo Greed Island se corrompe, se ve que es Pórpora y empieza la trama principal.
+
+🟨 **Mío, por confirmar:** va **después de Meruem y antes del Palacio**. Encaja porque hoy no hay ningún salto: la isla *ya es* Pórpora desde el principio, aunque nadie te lo cuente como una sorpresa. La flor sería lo que mantiene el disfraz.
+
+Las preguntas, en [`DECISIONES.md`](DECISIONES.md): FL1 a FL4. Hasta que llegue el modelo y se contesten, no se construye nada.
+
 ---
 
 ## Arco 4 — El Palacio
