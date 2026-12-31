@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Recién hecho** | [Los once Hatsus del cuarto lote](blockbench/RECETA-HATSUS.md), el cuerpo, el hielo y el rayo (#340, en borrador). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **el aspecto de los Hatsus por lotes** (toca el 5: agujas, hilos y lo que engaña), y después las otras bestias. En el resto del mod, [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
+| **Recién hecho** | [Los quince Hatsus del quinto lote](blockbench/RECETA-HATSUS.md), las agujas, la mirada y las copias (#342, en borrador): los 62 que se aprenden tienen ya su aspecto. Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **el aspecto de los Hatsus por lotes** (toca el 6 y último: los seis de nacimiento), y después las otras bestias. En el resto del mod, [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
 | **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289, T300–T303 y T311–T356 · **decir si entra el lote 4** (#340) **y si gusta el lote 5** |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289, T300–T303 y T311–T365 · **decir si entra el lote 5** (#342) |
 
 ## Cómo se lee
 
@@ -497,8 +497,8 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | HV1 | Lote 1: las tres del Jajanken y sus vecinas, cadenas, chicle, rayo y dragón (11) | 🔀 Aprobado por el autor y en `main`: la Roca en #335 y las otras diez en #336 |
 | HV2 | Lote 2: lo que se conjura (11) | 🔀 Aprobado por el autor y en `main` (#338) |
 | HV3 | Lote 3: lo que se lanza (14) | 🔀 Aprobado por el autor y en `main` (#339) |
-| HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | 🔀 #340, en borrador. En el juego; falta el visto bueno del autor para juntarlo |
-| HV5 | Lote 5: agujas, hilos y lo que engaña (15) | 🔨 Dibujado fuera del juego, en `claude/blockbench-hatsus-lote5`. Falta el visto bueno del autor para meterlo |
+| HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | 🔀 Aprobado por el autor y en `main` (#340) |
+| HV5 | Lote 5: agujas, hilos y lo que engaña (15) | 🔀 #342, en borrador. En el juego; falta el visto bueno del autor para juntarlo |
 | HV6 | Lote 6: los seis de nacimiento | ⬜ |
 
 
@@ -876,12 +876,34 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T354 | La Descarga y el Paso Relámpago | #340 | 🔀 | Contra una pared, en el aire y cayendo. ¿Se queda la figura donde estabas? |
 | T355 | El Entrenamiento de Ko | #340 | 🔀 | Al reventar los grilletes, ¿se ve bien el Ko que queda en el puño? |
 | T356 | Los once por tus ojos, lo que suenan y vistos por otra persona | #340 | 🔀 | **¿Alguno tapa la mira?** ¿Alguno cansa al repetirlo? |
+| T357 | La Danza del Titiritero | #342 | 🔀 | Con uno, con tres y con diez. Bajo techo, ¿se meten las manos en la piedra? |
+| T358 | La Mano de Midas | #342 | 🔀 | A un enemigo, a un jefe y a un bloque. ¿Se va el oro a la vez que lo que lo clava? |
+| T359 | La Copia de Nen | #342 | 🔀 | Copiando una que vuela, una que se mantiene y una de dos toques. ¿Se entiende cuál has copiado? |
+| T360 | La Lectura de Aura | #342 | 🔀 | A treinta bloques, ¿se ve? Doce segundos con el ojo pequeño encima, ¿cansa? |
+| T361 | Las tres agujas | #342 | 🔀 | A alguien que corre. La Hipnótica, también a un animal (cae al momento) y a uno grande |
+| T362 | El Lanzamiento Guiado | #342 | 🔀 | Con espada, hacha y pico, encantados y de otros mods. **¿Vuelve siempre a la mano?** ¿Y si cambias de ranura mientras vuela? |
+| T363 | La Nube de Esporas | #342 | 🔀 | Tirarla en el aire, ya en el suelo, y no tirarla |
+| T364 | Gallery Fake y Copiar Objeto | #342 | 🔀 | Con troncos, escaleras, cristal, arco y tridente. ¿Se reconoce lo que copias? |
+| T365 | Los quince por tus ojos, lo que suenan y vistos por otra persona | #342 | 🔀 | **¿Alguno tapa la mira?** ¿Alguno cansa al repetirlo? |
 
 ---
 
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — El lote 5, en el juego (#342), y el 4 en `main`
+
+- **Pedido por el autor:** juntar el lote 4 si pasaba todo, y meter el 5 en el juego. El 4 pasó sus comprobaciones (257 pruebas, y las fotos con y sin mods) y está en `main` (#340).
+- **Hecho:** los once modelos, guardados desde Blockbench. Los quince avisan desde el servidor y se dibujan en el juego, con sus sonidos y sus fotos en la CI, en un trabajo nuevo (`mente`).
+- **Lo que se copia es lo de verdad:** el arma que vuela, el objeto que se copia y el bloque que se copia se dibujan con su propio modelo. Lo encantado va sin su brillo.
+- **Decidido:** mientras el arma va y vuelve no se ve en la mano. Sigue ahí: es solo el dibujo.
+- **Decidido:** el suelo se abre 8 ticks después en la Onda de Vacío y en el Polvo de Escamas, cuando se ve. **El daño no espera**, y el pico del Lanzamiento Guiado excava al momento, como antes.
+- **Decidido:** el dardo viejo de las tres agujas sigue saliendo, sin verse: a quien toca lo confunde y lo frena.
+- **Decidido:** la Percepción de Minerales solo se dibuja al encenderla.
+- **Cambiado:** la Onda de Vacío se carga con el puño, y el segundo toque de las esporas se tira con la mano.
+- **Arreglado:** los trozos de un agujero recién abierto salían negros un par de imágenes, en todos los lotes.
+- **Sin comprobar:** las fotos de la CI, las líneas `HATSU` contra las de `main`, jugarlo, y verlo entre dos personas: T357–T365.
 
 ### 2026-12-31 — El lote 5, dibujado
 

@@ -13,8 +13,31 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 ## [Próximo] — En preparación
 
-Un aspecto propio para cada Hatsu, por lotes: ya están los cuatro primeros, con cuarenta y siete. Después de los demás, las otras ocho bestias, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
+Un aspecto propio para cada Hatsu, por lotes: ya están los sesenta y dos que se aprenden, y faltan los seis de nacimiento. Después, las otras ocho bestias, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe la primera bestia.
+
+## [0.115.0] — 2026-12-31 — Las agujas, la mirada y las copias
+
+**El quinto lote de Hatsus: quince más con aspecto propio. Con ellos, los sesenta y dos que se aprenden tienen ya el suyo.**
+
+- **Danza del Titiritero**: dos manos con guante, enormes, bajan del cielo, cogen los hilos y todos dan el tirón a la vez.
+- **Mano de Midas**: el oro le sube de los pies a la cabeza, se calla todo y se le abre un sol a la espalda.
+- **Copia de Nen**: un libro más grande que tú; una hoja se arranca, se te deshace en la mano y sale la técnica que copias, con su propio dibujo.
+- **Lectura de Aura**: un ojo enorme en el cielo y tres aros que encajan de uno en uno.
+- **Aguja Hipnótica**: se clava en la coronilla y abre una espiral más grande que quien la lleva.
+- **Lanzamiento Guiado**: tu arma, la que lleves de verdad, sale de punta, lo atraviesa y vuelve hecha un disco. Mientras vuela no se te ve en la mano. Con un pico, taladra.
+- **Nube de Esporas**: una seta te lanza, otra te hace de paracaídas y el suelo se llena de setas que sueltan veneno cada segundo.
+- **Polvo de Escamas**: alas de mariposa hechas de escamas, y un solo aletazo.
+- **Texture Surprise**: un pañuelo a cuadros se te cae encima, y de pronto no hay nadie debajo.
+- **Gallery Fake** y **Copiar Objeto**: el bloque y el objeto copiados son los de verdad, partidos en tantos como sacas o dibujados punto a punto.
+- **Aguja de Alfileres**, **Aguja Manipuladora**, **Onda de Vacío** y **Percepción de Minerales**, los más sencillos.
+- La Onda de Vacío se carga ahora con el puño, y las esporas se tiran con la mano.
+- No cambian el daño, las recargas, los costes ni a quién dan. El suelo se abre cuando se ve: 8 ticks después en la Onda de Vacío y en el Polvo de Escamas.
+- Con `visuals_3d` apagado se ven como antes.
+
+### Arreglado
+
+- Los trozos de suelo de un agujero recién abierto salían negros un par de imágenes.
 
 ## [0.114.0] — 2026-12-31 — El cuerpo, el hielo y el rayo
 
