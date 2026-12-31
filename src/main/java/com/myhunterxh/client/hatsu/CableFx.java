@@ -21,6 +21,7 @@ public final class CableFx extends HatsuFx {
 
     @Override public boolean turns() { return true; }
     @Override public boolean follows() { return true; }
+    @Override public double late() { return 0.15; }
     @Override public double ends(Cast c) { return lasts(c) + DOCK + FADE; }
     @Override public boolean busy(Cast c) { return c.t < lasts(c) + DOCK; }
     @Override public double hands() { return 0.8; }

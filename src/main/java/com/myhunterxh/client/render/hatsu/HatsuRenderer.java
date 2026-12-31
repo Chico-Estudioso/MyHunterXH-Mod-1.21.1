@@ -607,7 +607,7 @@ public final class HatsuRenderer {
         c.again = Double.isNaN(s.again) || Double.isNaN(still) || s.channel ? Show.since(s.again, time) : still;
         // Lo que dura cuenta desde que da, en los que vuelan, y desde que se suelta, en los demás.
         c.lasts = s.channel ? 1e6 : s.lasts;
-        if (s.isOver()) c.lasts = Math.min(c.lasts, (s.over - (s.fx.flies() > 0 ? s.landed : s.freed)) / 20);
+        if (s.isOver()) c.lasts = Math.min(c.lasts, (s.over - (s.fx.flies() > 0 ? s.landed : s.freed)) / 20 + s.fx.late());
         c.reach = s.reach;
         c.rgb = s.color & 0xFFFFFF;
         c.seed = s.seed;

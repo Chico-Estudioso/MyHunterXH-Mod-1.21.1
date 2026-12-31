@@ -14,6 +14,7 @@ import com.myhunterxh.nen.in.Prick;
 import com.myhunterxh.nen.in.Unseen;
 import com.myhunterxh.particle.AuraParticleOptions;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -255,6 +256,8 @@ public class NenProjectile extends Projectile implements GeoEntity {
         this.charge = charge;
         this.bursts = bursts;
         this.entityData.set(DATA_LOOK, technique);
+        // Ya está en el mundo, y lo que cambie ahora no llegaría hasta el tic siguiente: hasta entonces se vería el proyectil de siempre, pegado a la cara de quien lo lanza.
+        if (level() instanceof ServerLevel sl) sl.getChunkSource().broadcastAndSend(this, new ClientboundSetEntityDataPacket(getId(), entityData.getNonDefaultValues()));
         return this;
     }
 

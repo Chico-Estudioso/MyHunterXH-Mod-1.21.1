@@ -61,6 +61,9 @@ public abstract class HatsuFx {
     /** Si va con quien lo lanza aunque ya lo haya soltado: lo que se queda a su lado. */
     public boolean follows() { return false; }
 
+    /** Lo que espera a apagarse desde que el servidor lo da por acabado, en segundos. A quien se lleva a rastras se le ve llegar tres tics después de que haya llegado. */
+    public double late() { return 0; }
+
     /** Si lo que dura es de quien lo lanza, aunque de paso le dé a alguien: que ese muera no lo acaba. */
     public boolean owns() { return false; }
 

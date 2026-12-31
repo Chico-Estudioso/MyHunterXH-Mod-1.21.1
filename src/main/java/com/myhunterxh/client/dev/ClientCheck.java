@@ -900,7 +900,7 @@ public final class ClientCheck {
             born(mc, mend, Race.VAMPIRO);
             look(mc, mend, home, how, "control_sangre", 5, blood, bloodTo, Shot.of("sale", 0.26), Shot.of("aro", 1.2), Shot.again("barrena", 0.12), Shot.again("florece", 0.36));
             born(mc, mend, Race.AUTOMATA);
-            look(mc, mend, home, how, "brazo_cable", 7.4, new double[] {-6.0, 2.0, 2.6}, new double[] {0, 1.2, 3.0}, Shot.of("sale", 0.2), Shot.of("agarra", 0.3), Shot.of("carrete", 0.45), Shot.of("a-rastras", 0.6), Shot.of("encaja", 1.0));
+            look(mc, mend, home, how, "brazo_cable", 7.4, new double[] {-6.0, 2.0, 2.6}, new double[] {0, 1.2, 3.0}, Shot.of("sale", 0.1), Shot.of("agarra", 0.2), Shot.of("a-rastras", 0.3), Shot.of("carrete", 0.4), Shot.of("encaja", 0.65), Shot.of("vapor", 0.9));
             born(mc, mend, Race.AGUA);
             look(mc, mend, home, how, "marea", 5, wave, waveTo, Shot.of("nace", 0.1), Shot.of("cresta", 0.26), Shot.of("peces", 0.44), Shot.of("rompe", 0.72), Shot.of("se-escurre", 1.35));
             born(mc, mend, Race.LOBO);
