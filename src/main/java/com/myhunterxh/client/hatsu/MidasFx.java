@@ -41,7 +41,7 @@ public final class MidasFx extends HatsuFx {
         double[] hand = c.hand(s, 1), goal = c.wall ? c.struck : c.target, to = norm(new double[] {goal[0], 0, goal[2]}), side = {to[2], 0, -to[0]};
         double low = s.floor(goal[0], goal[2]), far = Math.hypot(goal[0], goal[2]), stay = c.wall ? 1.7 : Math.max(2.4, c.lasts), over = c.t - stay, sun = c.t - SUN, big = c.wall ? 0.8 : c.tall / 1.05, wide = Math.max(1, c.wide / 0.3);
         int gold = 0xFFD54F, shine = 0xFFE98A;
-        flash(s, c, hand, c.mine ? 0.5 : 1.0, 0.1, 1, c.t);
+        flash(s, c, hand, c.mine ? 0.28 : 1.0, 0.1, 1, c.t);
         // La vena: gotas de oro que corren por el suelo, cada vez más juntas.
         double run = span(c.t, 0.03, RUN), dry = 1 - span(c.t, 0.6, 1.3);
         if (run > 0 && dry > 0) for (int k = 0; k < (int) (far * 2.4); k++) {

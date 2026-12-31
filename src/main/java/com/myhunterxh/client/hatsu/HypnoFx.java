@@ -47,7 +47,7 @@ public final class HypnoFx extends HatsuFx {
         if (u > 0 && after < 0.1) {
             double[][] path = new double[31][];
             for (int i = 0; i <= 30; i++) { double v = Math.max(0, u - 0.6 * (30 - i) / 30.0), a = i * 0.9 - c.t * 30, r = 0.05 + 0.26 * (30 - i) / 30.0; double[] mid = bend(hand, up, high, goal, v), d = norm(sub(bend(hand, up, high, goal, Math.min(1, v + 0.03)), mid)); double[][] x = sides(length(d) == 0 ? to : d); path[i] = add(add(mid, x[0], Math.cos(a) * r), x[1], Math.sin(a) * r); }
-            thread(s, c, path, 0.024, 1 - span(after, 0, 0.1));
+            strand(s, c, path, 0.024, 1 - span(after, 0, 0.1));
         }
         flash(s, c, top, 0.9, 0.4, 1, after);
         if (open < 0) return;

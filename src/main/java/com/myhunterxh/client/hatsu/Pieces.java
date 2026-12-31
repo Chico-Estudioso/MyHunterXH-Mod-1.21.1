@@ -194,6 +194,15 @@ public final class Pieces {
         }
     }
 
+    /** Un hilo que, para quien lo lanza, se afina al pasarle cerca de los ojos: si no, le tapa la vista. */
+    public static void strand(Stage s, Cast c, double[][] path, double wide, double alpha) {
+        if (!c.mine) { thread(s, c, path, wide, alpha); return; }
+        for (int i = 0; i + 1 < path.length; i++) {
+            double far = length(sub(lerp(path[i], path[i + 1], 0.5), s.eye()));
+            if (far > 0.7) thread(s, c, new double[][] {path[i], path[i + 1]}, wide * clamp(far / 4), alpha);
+        }
+    }
+
     /** Lo que se lleva en la mano, de punta hacia {@code ahead}: los objetos se dibujan en diagonal, con el mango abajo a la izquierda. {@code spin}: lo que gira en su propio plano; {@code size}: lo que mide de lado. */
     public static double[] wield(double[] at, double[] ahead, double roll, double spin, double size) {
         double k = Math.sqrt(0.5);

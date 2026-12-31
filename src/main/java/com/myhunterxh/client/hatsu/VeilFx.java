@@ -69,12 +69,12 @@ public final class VeilFx extends HatsuFx {
             s.bone(MODEL, edge ? "hem" : "tile", m, edge ? 0xFFFFFF : (i + j) % 2 == 0 ? one : two, shine, Math.min(1, 0.22 + 0.7 * Math.sin(Math.PI * flip) + (c.t < COVER ? 0.25 : 0)));
         }
         double[] here = {0, s.floor(0, 0), 0};
-        if (c.t < COVER) flash(s, c, add(c.hand(s, 1), new double[] {0, 0.3, 0}, 1), c.mine ? 0.5 : 0.9, 0.2, 1, c.t);
+        if (c.t < COVER) flash(s, c, add(c.hand(s, 1), new double[] {0, 0.3, 0}, 1), c.mine ? 0.25 : 0.9, 0.2, 1, c.t);
         ring(s, here, 9, 0.9, 1.0, 0.26, 0xA8977F, 2, (c.t - COVER - 0.03) / 0.5);
         double shut = c.t - HOLD;
         if (shut >= 0) { // el hueco que deja
-            flash(s, c, add(here, new double[] {0, 1.1, 0}, 1), 1.5, 0.7, 3, shut);
-            if (shut < 0.4) for (int k = 0; k < 3; k++) { double y = 1.8 - 0.75 * k; hoop(s, c, new double[] {0, here[1] + y * (1 - 0.6 * shut), 0}, 0.42 * (1 - shut / 0.4) + 0.05, 0.03, 1 - shut / 0.4); }
+            flash(s, c, add(here, new double[] {0, 1.1, 0}, 1), 1.1, 0.7, 3, shut);
+            if (shut < 0.4 && !c.mine) for (int k = 0; k < 3; k++) { double y = 1.8 - 0.75 * k; hoop(s, c, new double[] {0, here[1] + y * (1 - 0.6 * shut), 0}, 0.42 * (1 - shut / 0.4) + 0.05, 0.03, 1 - shut / 0.4); }
         }
         if (after < 0) return;
         ring(s, here, 12, 0.8, 2.6, 0.30, 0xA8977F, 4, after / 0.5);

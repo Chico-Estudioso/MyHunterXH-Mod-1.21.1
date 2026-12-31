@@ -35,7 +35,7 @@ public final class VisionFx extends HatsuFx {
         } else {
             double[] mid = add(s.eye(), s.ahead(), 1.0);
             double r = 0.92 + 0.5 * (1 - in);
-            for (int n = 0; n < 2; n++) for (int k = 0; k < 4; k++) { double[][] arc = new double[9][]; for (int i = 0; i < 9; i++) { double a = k * 1.5708 + 0.25 + i * 0.13 + (n == 0 ? 0 : 0.2); arc[i] = add(add(mid, s.right(), Math.cos(a) * (r + n * 0.10) * 1.35), s.up(), Math.sin(a) * (r + n * 0.10) * 0.80); } thread(s, c, arc, n == 0 ? 0.012 : 0.006, 0.85 * left); }
+            for (int n = 0; n < 2; n++) for (int k = 0; k < 4; k++) { double[][] arc = new double[9][]; for (int i = 0; i < 9; i++) { double a = k * 1.5708 + 0.25 + i * 0.13 + (n == 0 ? 0 : 0.2); arc[i] = add(add(mid, s.right(), Math.cos(a) * (r + n * 0.10) * 1.35), s.up(), Math.sin(a) * (r + n * 0.10) * 0.80); } thread(s, c, arc, n == 0 ? 0.006 : 0.003, 0.85 * left); }
         }
         // La línea que barre.
         double u = span(c.t, SWEEP, SWEEP + TAKES);

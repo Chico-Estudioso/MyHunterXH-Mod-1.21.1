@@ -40,7 +40,7 @@ public final class PinFx extends HatsuFx {
             double[] goal = at[k] = add(add(c.target, side, x * wide), new double[] {-to[0] * 0.20 * wide, SPOT[k][1] * k0, -to[2] * 0.20 * wide}, 1), out = {side[0] * x * 5, 1.4 + (k < 2 ? 1.2 : -0.6), side[2] * x * 5};
             double u = span(c.t, leave, hit(k)), v = Math.min(1, u + 0.02);
             double[] near = add(add(hand, to, 1.2), out, 0.5), far = add(add(goal, to, -1.6), out, 0.45), now = bend(hand, near, far, goal, u), way = u < 1 ? sub(bend(hand, near, far, goal, v), bend(hand, near, far, goal, v - 0.02)) : sub(goal, far);
-            double grow = snap(span(c.t, 0, FIRST + 0.04 * k)), tail = 8 * PX * SIZE;
+            double size = PX * SIZE * snap(span(c.t, 0, FIRST + 0.04 * k)) * (c.mine ? 0.28 + 0.72 * u : 1);
             if (over > 0) { // salta
                 float left = (float) (1 - span(over, 0.35, 0.7));
                 double[] from = add(goal, to, -0.35);
@@ -50,13 +50,13 @@ public final class PinFx extends HatsuFx {
             }
             if (u <= 0) { now = add(add(hand, side, (k - 1.5) * 0.07), new double[] {0, 0.12, 0}, 1); way = add(to, side, (k - 1.5) * 0.35); }
             if (after > 0) way = way(turn(0.16 * Math.exp(-after * 9) * Math.sin(after * 95), 0, 0), way);
-            double[] m = mul(facing(add(now, norm(way), -11 * PX * SIZE), way, 0), scale(PX * SIZE * grow, PX * SIZE * grow, PX * SIZE * grow * (u > 0 && u < 1 ? 1.3 : 1)));
+            double[] m = mul(facing(add(now, norm(way), -11 * size), way, 0), scale(size, size, size * (u > 0 && u < 1 ? 1.3 : 1)));
             s.bone(MODEL, "pin", m, steel, shine, 0.5);
             s.bone(MODEL, "ball", mul(m, move(0, 0, 8 - 2 * Math.exp(-Math.max(0, after) * 12) * (after > 0 ? 1 : 0))), head, shine, 0.4 + 0.6 * (after > 0 ? Math.exp(-after * 3) : 1));
             if (u > 0 && after < 0.14) {
                 double[][] path = new double[9][];
                 for (int i = 0; i < 9; i++) path[i] = bend(hand, near, far, goal, Math.max(0, u - 0.55 * (8 - i) / 8.0));
-                thread(s, c, path, 0.022, 1 - span(after, 0, 0.14));
+                strand(s, c, path, 0.022, 1 - span(after, 0, 0.14));
             }
             flash(s, c, goal, k == 3 ? 0.8 : 0.5, 0.3, k, after);
             if (after > 0 && after < 0.3) for (int i = 0; i < 4; i++) { double a = i * 1.571 + 0.785, r = 0.12 + 1.1 * after; double[] d = add(scaled(side, Math.cos(a)), new double[] {0, 1, 0}, Math.sin(a)); streak(s, add(goal, d, r), add(goal, d, r + 0.16), 0.03, c.pale(), 1 - after / 0.3); }

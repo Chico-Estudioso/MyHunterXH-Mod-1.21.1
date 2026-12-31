@@ -13,7 +13,7 @@ public final class ScaleFx extends HatsuFx {
 
     static final String MODEL = "scale_powder";
     static final double GROW = 0.24, BEAT = 0.36, LOOSE = 0.44, FALL = 2.9;
-    static final int SIDE = 33;
+    static final int SIDE = 39, TOP = 30;
 
     @Override public double ends(Cast c) { return Math.max(FALL, c.lasts + 0.5); }
     @Override public boolean busy(Cast c) { return c.t < 0.7; }
@@ -26,18 +26,18 @@ public final class ScaleFx extends HatsuFx {
 
     @Override public Look aura(Cast c) { return c.t < 0 || c.t > 0.6 ? new Look(c.feet, c.stance, 0) : new Look(c.feet, AuraPainter.Shape.REN, 0); }
 
-    /** El sitio de cada escama en el ala: el ángulo desde el hombro, lo lejos, y si es de las que llevan un ojo. */
+    /** El sitio de cada escama en el ala: el ángulo desde el hombro, lo lejos, si es de las que llevan un ojo, lo grande, y qué puesto hace en su fila y cuál es el último. */
     private static double[] seatOf(int k) {
-        if (k < 24) { int ray = k / 6, n = k % 6; return new double[] {0.12 + 0.30 * ray, 0.55 + 0.43 * n * (1 - 0.05 * Math.abs(ray - 2)), ray == 1 && n == 4 || ray == 3 && n == 4 ? 1 : 0, 0.75 + 0.10 * n}; }
-        int ray = (k - 24) / 3, n = (k - 24) % 3;
-        return new double[] {-0.22 - 0.34 * ray, 0.55 + 0.46 * n, ray == 1 && n == 2 ? 1 : 0, 0.80 + 0.12 * n};
+        if (k < TOP) { int ray = k / 6, n = k % 6; return new double[] {0.10 + 0.27 * ray, 0.55 + 0.43 * n * (1.05 - 0.07 * Math.abs(ray - 2.4)), ray == 1 && n == 4 || ray == 3 && n == 4 ? 1 : 0, 0.75 + 0.19 * n, n, 5}; }
+        int ray = (k - TOP) / 3, n = (k - TOP) % 3;
+        return new double[] {-0.22 - 0.34 * ray, 0.55 + 0.46 * n, ray == 1 && n == 1 ? 1 : 0, 0.85 + 0.24 * n, n, 2};
     }
 
     @Override public void draw(Stage s, Cast c) {
         if (c.t < 0 || c.t > ends(c)) return;
         double go = c.t - LOOSE, low = c.spot != null ? c.spot[1] : s.floor(0, 0), yaw = Math.atan2(c.aim[0], c.aim[2]);
         double[] ahead = {Math.sin(yaw), 0, Math.cos(yaw)}, x = {ahead[2], 0, -ahead[0]}, up = {0, 1, 0}, back = add(new double[] {c.feet[0], c.feet[1] + 1.25, c.feet[2]}, ahead, -0.28);
-        int one = AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.30F), two = AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.62F), shine = AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.6F);
+        int edge = AuraPainter.mix(c.vivid(), 0x2A0A48, 0.30F), one = AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.30F), two = AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.62F), shine = AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.6F);
         double clap = c.t < BEAT ? 0.55 - 0.75 * smooth(span(c.t, GROW, BEAT)) : -0.20 + 1.25 * snap(span(c.t, BEAT, LOOSE)); // se echan atrás, y adelante de golpe
         for (int e = -1; e <= 1; e += 2) for (int k = 0; k < SIDE; k++) {
             int key = c.seed + k * 31 + e;
@@ -47,11 +47,11 @@ public final class ScaleFx extends HatsuFx {
             double[] flat = add(scaled(x, e * Math.cos(clap)), ahead, Math.sin(clap)), dir = add(scaled(flat, Math.cos(seat[0])), up, Math.sin(seat[0])), at = add(back, dir, seat[1] * 1.12);
             double[] normal = norm(cross(flat, up));
             String bone = seat[2] > 0 ? "eye" : "scale";
-            int tint = (k + k / 6) % 2 == 0 ? one : two;
-            double size = PX * 1.15 * seat[3];
+            int tint = seat[4] == seat[5] ? edge : (int) seat[4] % 2 == 0 ? one : two;
+            double size = PX * 1.15 * seat[3], loose = PX * 1.15 * Math.min(1.2, seat[3]);
             if (go < 0) { // en el ala: cuelgan hacia fuera, como tejas
                 double[] out = norm(cross(dir, normal));
-                s.bone(MODEL, bone, mul(axes(out, scaled(dir, -1), cross(scaled(dir, -1), out), at), scale(size * in)), tint, shine, 0.35 + 0.65 * Math.exp(-Math.abs(c.t - born - 0.05) * 9) + 0.4 * (Math.abs(((c.t - 0.10) * 9) % 3 - seat[1]) < 0.35 ? 1 : 0));
+                s.bone(MODEL, bone, mul(axes(out, scaled(dir, -1), cross(scaled(dir, -1), out), at), scale(size * in * (seat[2] > 0 ? 1 : 1.35), size * in, size * in)), tint, shine, 0.35 + 0.65 * Math.exp(-Math.abs(c.t - born - 0.05) * 9) + 0.4 * (Math.abs(((c.t - 0.10) * 9) % 3 - seat[1]) < 0.35 ? 1 : 0));
                 continue;
             }
             // Suelta: sale hacia su sitio del corro y cae meciéndose.
@@ -63,10 +63,10 @@ public final class ScaleFx extends HatsuFx {
             p[2] += 0.35 * run * Math.cos(drift * 1.9);
             boolean down = p[1] < s.floor(p[0], p[2]) + 0.08;
             double left = 1 - span(go, FALL - LOOSE - 0.7 - 0.5 * AuraPainter.rnd(key, 6), FALL - LOOSE - 0.1);
-            if (left <= 0 || length(sub(p, s.eye())) < 0.8) continue;
+            if (left <= 0 || length(sub(p, s.eye())) < (c.mine ? 1.7 : 0.8)) continue;
             double[] spin = down ? turn(Math.PI / 2, a, 0) : turn(go * (6 * Math.exp(-go * 1.5)) + Math.sin(drift * 2.2) * 0.9 + 0.8, drift * 1.3, 0.7 * Math.sin(drift * 2.7));
             double wink = Math.pow(Math.max(0, Math.sin(drift * 4.4)), 6);
-            s.bone(MODEL, bone, mul(move(p), mul(spin, scale(size * 0.62 * (0.4 + 0.6 * left)))), tint, 0xFFFFFF, Math.min(1, 0.30 + 0.7 * wink + 1 - left));
+            s.bone(MODEL, bone, mul(move(p), mul(spin, scale((loose * 0.62 + (size - loose * 0.62) * Math.exp(-go * 14)) * (0.4 + 0.6 * left)))), tint, 0xFFFFFF, Math.min(1, 0.30 + 0.7 * wink + 1 - left));
             if (wink > 0.85 && k % 3 == 0) flash(s, c, p, 0.34, 0.15, k, 0.04);
             if (go < 0.22 && k % 2 == 0) streak(s, lerp(at, p, 0.5), p, 0.05, c.pale(), 1 - go / 0.22);
         }
@@ -80,7 +80,7 @@ public final class ScaleFx extends HatsuFx {
             for (int k = 0; k < 30; k++) { // el polvo que brilla
                 int key = c.seed * 7 + k * 11;
                 double a = k * 2.399, d = c.reach * (0.2 + 0.75 * AuraPainter.rnd(key, 1)) * (1 - Math.exp(-go * 4)), v = (go * 0.55 + AuraPainter.rnd(key, 2)) % 1, left = 1 - span(go, 1.6, 2.4);
-                fleck(s, c, new double[] {Math.cos(a) * d, low + 0.3 + 2.2 * (1 - v), Math.sin(a) * d}, 0.24, (float) (Math.sin(Math.PI * v) * left));
+                if (!c.mine || d > 2) fleck(s, c, new double[] {Math.cos(a) * d, low + 0.3 + 2.2 * (1 - v), Math.sin(a) * d}, 0.24, (float) (Math.sin(Math.PI * v) * left));
             }
         }
         // Delante de los ojos de quien las respira.

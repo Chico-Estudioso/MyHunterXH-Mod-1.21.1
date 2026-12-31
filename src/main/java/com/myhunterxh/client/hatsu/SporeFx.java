@@ -66,7 +66,7 @@ public final class SporeFx extends HatsuFx {
             s.bone(MODEL, "spots", m, 0xFFFFFF, 0xFFFFFF, 0.6);
             s.bone(MODEL, "gills", m, AuraPainter.mix(c.vivid(), 0x2A1040, 0.5F), POISON, 0.8);
             if (!c.mine) for (int e = -1; e <= 1; e += 2) thread(s, c, rope(c.hand(s, e), at(m, new double[] {e * 6, 0, 0}), 0.02, 0.02, c.t, 4), 0.014, hang);
-            for (int k = 0; k < 10; k++) { double v = (c.t * 0.7 + k * 0.1) % 1, a = k * 2.4; fleck(s, c.dyed(k % 2 == 0 ? POISON : c.rgb), new double[] {over[0] + Math.cos(a) * 0.75, over[1] - 0.1 - 1.6 * v, over[2] + Math.sin(a) * 0.75}, 0.22, (float) ((1 - v) * hang)); }
+            for (int k = 0; k < 10 && !c.mine; k++) { double v = (c.t * 0.7 + k * 0.1) % 1, a = k * 2.4; fleck(s, c.dyed(k % 2 == 0 ? POISON : c.rgb), new double[] {over[0] + Math.cos(a) * 0.75, over[1] - 0.1 - 1.6 * v, over[2] + Math.sin(a) * 0.75}, 0.22, (float) ((1 - v) * hang)); }
         }
         if (c.again < 0 || c.struck == null) return;
         // La que tira.

@@ -12,7 +12,7 @@ import static com.myhunterxh.client.hatsu.Space.*;
 public final class ReadFx extends HatsuFx {
 
     static final String MODEL = "aura_reading";
-    static final double LOOK = 0.10, WAKE = 0.34, FALL = 0.44, ALL = 1.20, CLOSE = 2.35, SIZE = 1.75, HIGH = 5.4;
+    static final double LOOK = 0.10, WAKE = 0.34, FALL = 0.44, ALL = 1.20, CLOSE = 2.35, SIZE = 1.75;
     /** Cuándo encaja cada aro. */
     private static final double[] LOCK = {0.82, 0.98, 1.14};
     /** Dónde se le encienden los puntos flacos, en una persona. */
@@ -42,7 +42,7 @@ public final class ReadFx extends HatsuFx {
         if (line > 0) streak(s, chest, lerp(eyes, chest, c.mine ? 0.3 : 0), 0.10 * line, c.pale(), 0.8 * line);
         // El ojo del cielo mira a quien mira: siempre de frente, algo echado hacia abajo.
         double open = snap(span(c.t, LOOK, WAKE)) * (1 - smooth(span(c.t, CLOSE, CLOSE + 0.28))), there = span(c.t, 0.04, 0.14) * (1 - span(c.t, CLOSE + 0.28, CLOSE + 0.5));
-        double[] sky = add(c.target, new double[] {0, HIGH * Math.max(1, k0 * 0.8), 0}, 1), face = norm(new double[] {s.eye()[0] - sky[0], 0, s.eye()[2] - sky[2]});
+        double[] sky = add(c.target, new double[] {0, Math.max(3.9, Math.min(5.4, 2.9 + 0.22 * Math.hypot(c.target[0], c.target[2]))) * Math.max(1, k0 * 0.8), 0}, 1), face = norm(new double[] {s.eye()[0] - sky[0], 0, s.eye()[2] - sky[2]});
         double[] lid = mul(facing(sky, norm(add(face, new double[] {0, -1, 0}, 0.22)), 0), scale(PX * SIZE * (0.4 + 0.6 * there)));
         if (there > 0) {
             double blink = all > 0.45 && all < 0.62 ? 0.25 : 1, up = open * blink;

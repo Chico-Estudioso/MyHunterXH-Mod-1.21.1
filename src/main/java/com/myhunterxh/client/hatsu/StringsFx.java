@@ -89,16 +89,16 @@ public final class StringsFx extends HatsuFx {
                 if (c.t < HELD) { // los suyos
                     double[] tip = lerp(own[finger], ties[k], snap(clamp(go * 1.25 - 0.08 * k)));
                     double sag = 0.10 + 0.55 * span(c.t, TIE, DOWN) * (1 - lift);
-                    if (lift < 1) thread(s, c, rope(own[finger], tip, sag, 0.10, c.t, 14), 0.014, 1 - lift);
+                    if (lift < 1) strand(s, c, rope(own[finger], tip, sag, 0.10, c.t, 14), 0.014, 1 - lift);
                 }
                 if (come > 0 && tips[finger] != null && loose < 1) { // y los de las manos
                     double[] end = lerp(tips[finger], ties[k], c.t < HELD ? smooth(span(c.t, DOWN + 0.10, HELD)) : 1);
                     double slack = c.t < SNAP ? 0.30 * (1 - taut) : 0.06 * (1 + Math.sin(beat * 6 + k)) * (1 - taut), wide = 0.020 + 0.020 * taut;
                     if (loose > 0) end = add(tips[finger], new double[] {0.6 * Math.sin(k + i), -(length(sub(tips[finger], ties[k]))) * (1 - 0.6 * loose), 0}, 1);
                     double[][] path = rope(tips[finger], end, slack, 0.05 + 0.5 * loose, c.t * 0.4, 12);
-                    thread(s, c, path, wide, 1 - loose);
+                    strand(s, c, path, wide, 1 - loose);
                     double g = (beat * 1.0 + finger * 0.1) % 1 / 0.30; // la nota que baja por cada hilo
-                    if (beat > 0 && over < 0 && g < 1) flash(s, c, path[(int) (g * 12)], 0.30, 0.05, 40 + finger, 0.08);
+                    if (beat > 0 && over < 0 && g < 1) flash(s, c, path[(int) (g * 12)], c.mine ? 0.16 : 0.30, 0.05, 40 + finger, 0.08);
                 }
             }
             for (int k = 0; k < 3; k++) flash(s, c, ties[k], 0.45, 0.2, 10 + i * 3 + k, c.t - TIE);
@@ -114,7 +114,7 @@ public final class StringsFx extends HatsuFx {
             flash(s, c, add(f, new double[] {0, 1.1, 0}, 1), 1.5, 0.6, 60 + i, c.t - SNAP);
         }
         // Las cuerdas de sus manos a las grandes: es él quien toca.
-        if (lift > 0.3 && loose < 1) for (int k = 0; k < 10; k += 2) if (tips[k] != null) thread(s, c, rope(own[k], add(tips[k], new double[] {0, 1.0, 0}, 1), 0.20 * (1 - taut), 0.06, c.t * 0.4, 12), 0.012, 0.75 * span(lift, 0.3, 1) * (1 - loose));
+        if (lift > 0.3 && loose < 1) for (int k = 0; k < 10; k += 2) if (tips[k] != null) strand(s, c, rope(own[k], add(tips[k], new double[] {0, 1.0, 0}, 1), 0.20 * (1 - taut), 0.06, c.t * 0.4, 12), 0.012, 0.75 * span(lift, 0.3, 1) * (1 - loose));
         // El tirón.
         double hit = c.t - SNAP;
         double[] foot = {0, s.floor(0, 0), 0};

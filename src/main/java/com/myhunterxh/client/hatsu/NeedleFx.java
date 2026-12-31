@@ -53,7 +53,7 @@ public final class NeedleFx extends HatsuFx {
             double slack = c.t < HIT ? 0.25 : 0.55 * (1 - pull) * (1 - 0.4 * span(c.t, HIT, CUT));
             double[] end = loose > 0 ? add(lerp(hand, eye, smooth(loose)), new double[] {0, 0.8 * loose, 0}, 1) : hand;
             double[][] path = rope(end, eye, slack, c.t < HIT ? 0.22 : 0.10 * (1 - pull) + 0.03, c.t, 26);
-            thread(s, c, path, 0.016 + 0.010 * pull, 1);
+            strand(s, c, path, 0.016 + 0.010 * pull, 1);
             // La luz que corre por él en cada tirón, del dedo a la aguja.
             for (double t0 : new double[] {TUG, TUG_2}) { double g = (c.t - t0 + 0.06) / 0.12; if (g > 0 && g < 1.4) { int i = (int) Math.min(path.length - 1, g * path.length); flash(s, c, path[i], 0.34, 0.05, 30, 0.08); } }
             if (c.t < CUT && !c.mine) hoop(s, c, hand, 0.07, 0.02, 1); // la vuelta en el dedo
@@ -73,6 +73,6 @@ public final class NeedleFx extends HatsuFx {
         }
         if (after > 0) flash(s, c, top, 0.75, 0.4, 1, after);
         for (double t0 : new double[] {TUG, TUG_2}) if (c.t > t0) { double age = c.t - t0; if (age < 0.4) hoop(s, c, add(top, new double[] {0, 0.05 - 1.1 * age, 0}, 1), 0.36 + 0.5 * age, 0.022, 1 - age / 0.4); }
-        if (c.t < HIT + 0.1) { double back = Math.max(0, u - 0.5); double[][] path = new double[9][]; for (int i = 0; i < 9; i++) path[i] = bend(hand, up, high, goal, back + (u - back) * i / 8.0); thread(s, c, path, 0.03, 0.55 * (1 - span(after, 0, 0.1))); }
+        if (c.t < HIT + 0.1) { double back = Math.max(0, u - 0.5); double[][] path = new double[9][]; for (int i = 0; i < 9; i++) path[i] = bend(hand, up, high, goal, back + (u - back) * i / 8.0); strand(s, c, path, 0.03, 0.55 * (1 - span(after, 0, 0.1))); }
     }
 }

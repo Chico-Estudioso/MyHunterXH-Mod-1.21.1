@@ -83,9 +83,9 @@ public final class GuidedFx extends HatsuFx {
             if (c.wall) for (int k = 0; k < 16; k++) { float[] f = fall(0, 2 + 4 * AuraPainter.rnd(c.seed + k, 3), -0.4F, (float) after); double a = k * 2.399, gone = 1 - span(after, 0.7, 1.0); if (gone > 0) s.bit(add(goal, new double[] {Math.cos(a) * 2.2 * f[1], f[0], Math.sin(a) * 2.2 * f[1] - 0.6}, 1), new double[] {k + f[1] * 8, f[1] * 6, 0}, (0.14 + 0.16 * AuraPainter.rnd(c.seed + k, 4)) * gone, Stage.Bit.STONE); }
         }
         if (c.t >= back && land < 0.05) { // el disco
-            double[] y = norm(cross(aim, side)), r = norm(add(scaled(side, Math.cos(roll)), new double[] {0, 1, 0}, 0.5 * Math.sin(roll)));
+            double[] flat = wield(at, aim, roll, 0, 1), r = norm(new double[] {flat[0], flat[4], flat[8]}), y = norm(new double[] {flat[1], flat[5], flat[9]});
             double big = 0.95 * size * (1 - 0.3 * u);
-            swirl(s, c, at, scaled(r, big), scaled(aim, big), 0.35, 1 - 0.5 * span(land, 0, 0.05));
+            swirl(s, c, at, scaled(r, big), scaled(y, big), 0.35, 1 - 0.5 * span(land, 0, 0.05));
             double[] old = bend(end, add(add(end, side, 4.2), new double[] {0, 1.2, 0}, 1), add(add(hand, side, 2.6), new double[] {0, 0.8, 0}, 1), hand, Math.max(0, u - 0.18));
             if (u > 0.05) trail(s, c, old, at, 0.26 * size, (float) (0.9 * (1 - u * 0.4)));
         }

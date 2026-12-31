@@ -11,7 +11,7 @@ import static com.myhunterxh.client.hatsu.Space.*;
  */
 public final class BlockFx extends HatsuFx {
 
-    static final double TOUCH = 0.12, LIFT = 0.34, EIGHT = 0.50, ALL = 0.68, POUR = 0.90, TAKES = 0.75;
+    static final double TOUCH = 0.12, LIFT = 0.34, EIGHT = 0.50, ALL = 0.68, POUR = 0.94, TAKES = 0.80;
 
     /** Los que saca: de 16 a 64, según la carga. */
     private static int made(Cast c) { return Math.min(64, 16 + Math.round(c.charge * 48)); }
@@ -44,7 +44,7 @@ public final class BlockFx extends HatsuFx {
             frame(s, c, m, c.mine ? 0.008 : 0.018, 1);
             grid(s, c, m, (int) (c.charge * 3.01), c.mine ? 0.004 : 0.009, 0.8);
             gather(s, c, palm, (float) (small * 1.6), c.mine ? 0.4 : 0.8);
-            for (int k = 0; k < 3; k++) { double u = c.since - c.charge * 0; if (c.charge > (k + 1) / 3.0 - 0.02 && c.charge < (k + 1) / 3.0 + 0.05) flash(s, c, palm, small * 2.4, 0.2, k, 0.04); }
+            for (int k = 0; k < 3; k++) { if (c.charge > (k + 1) / 3.0 - 0.02 && c.charge < (k + 1) / 3.0 + 0.05) flash(s, c, palm, small * 1.7, -0.3, k, 0.04); }
             return;
         }
         if (c.struck == null) return;
@@ -56,7 +56,7 @@ public final class BlockFx extends HatsuFx {
         // El marco: encierra al de verdad y luego sube con la copia; el de verdad se queda con el suyo un momento.
         double hush = 1 - span(c.t, ALL + 0.05, ALL + 0.25);
         if (c.t < TOUCH + 0.35) frame(s, c, mul(move(block), scale(0.525)), 0.022, c.t < TOUCH ? 0 : 1 - span(c.t, TOUCH + 0.1, TOUCH + 0.35));
-        flash(s, c, block, 1.6, 0.8, 1, c.t - TOUCH);
+        flash(s, c, block, 1.3, 0.6, 1, c.t - TOUCH);
         double grown = c.t < EIGHT ? 1 : 1 + 0.35 * snap(span(c.t, EIGHT, EIGHT + 0.10)) + 0.55 * snap(span(c.t, ALL, ALL + 0.10));
         double[] whole = mul(move(at), mul(turn(0.30 * smooth(span(c.t, LIFT, ALL)), turn, 0), scale(size * grown)));
         if (hush > 0) { frame(s, c, whole, 0.026, hush); grid(s, c, whole, 1, 0.012, 0.6 * hush); }
@@ -73,7 +73,7 @@ public final class BlockFx extends HatsuFx {
         } else for (int i = 0; i < many; i++) {
             int n = (int) ((i * 37L) % 64); // para que con pocas no falte siempre el mismo lado
             if (many < 64) n = i;
-            double[] o = {(n % 4 - 1.5) * 0.36, ((many < 64 ? n / 16 - (many / 16 - 1) / 2.0 : n / 16 - 1.5)) * 0.36, (n / 4 % 4 - 1.5) * 0.36};
+            double[] o = {(n % 4 - 1.5) * 0.46, ((many < 64 ? n / 16 - (many / 16 - 1) / 2.0 : n / 16 - 1.5)) * 0.46, (n / 4 % 4 - 1.5) * 0.46};
             double leave = TAKES * 0.72 * i / many, u = span(pour, leave, leave + TAKES * 0.28);
             if (u >= 1) continue;
             double[] seat = add(at, way(turn(spin[0], spin[1], 0), o), 1), pos = seat;
@@ -87,7 +87,7 @@ public final class BlockFx extends HatsuFx {
         }
         for (double t0 : new double[] {EIGHT, ALL}) { // el golpe seco de cada vez
             double age = c.t - t0;
-            flash(s, c, at, t0 == EIGHT ? 1.6 : 2.3, 1.0, t0 == EIGHT ? 4 : 5, age);
+            flash(s, c, at, t0 == EIGHT ? 1.0 : 1.3, -0.3, t0 == EIGHT ? 4 : 5, age);
             if (age >= 0 && age < 0.3) for (int k = 0; k < 12; k++) { double a = k * 0.5236, r = 0.8 + 4 * age; double[] d = add(scaled(s.right(), Math.cos(a)), s.up(), Math.sin(a)); streak(s, add(at, d, r), add(at, d, r + 0.45), 0.05, k % 2 == 0 ? 0xFFFFFF : c.pale(), 1 - age / 0.3); }
         }
         double[] foot = {block[0], c.struck[1] + 0.05, block[2]};
