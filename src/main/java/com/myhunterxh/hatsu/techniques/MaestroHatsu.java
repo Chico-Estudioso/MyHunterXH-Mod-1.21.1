@@ -8,6 +8,7 @@ import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
 import com.myhunterxh.hatsu.HatsuCastMode;
 import com.myhunterxh.hatsu.HatsuImpact;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.MentorRank;
@@ -28,10 +29,14 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.List;
 import java.util.Optional;
 
 /** Tecnicas Hatsu de los mentores MAESTRO (fase 4.4). */
 public final class MaestroHatsu {
+
+    /** Lo que tarda en saltar el suelo del Big Bang Impact desde el puñetazo, en ticks: lo mismo que en su dibujo. */
+    private static final int BIG_BANG = 8;
 
     private MaestroHatsu() {}
 
@@ -46,23 +51,22 @@ public final class MaestroHatsu {
                 return com.myhunterxh.common.config.NenConfig.COMMON.hatsuChargeMaxTicks.get();
             }
             @Override public boolean executeCharged(ServerPlayer p, INenCapability cap, float pct) {
-                // Golpe al suelo devastador — radio extendido, doble onda
-                // Aura del Potenciador acumulándose en el puño + anillo de choque en expansión.
-                cast(p, aura(0xFFD700), 10 + (int) (pct * 10));
-                com.myhunterxh.hatsu.NenFlavor.ring(p.serverLevel(), p.position().add(0, 0.2, 0),
-                        3.0 + pct * 2.0, aura(0xFFD700), 30);
+                // Golpe al suelo devastador — radio extendido. El puño cae, hay un silencio, y entonces salta todo: el daño es
+                // del puñetazo; el suelo que se abre y el empujón, de cuando salta.
                 double radius = 10.0 + pct * 4.0;
-                for (LivingEntity t : Aim.near(p, radius)) {
+                List<LivingEntity> hit = Aim.near(p, radius);
+                for (LivingEntity t : hit) {
                     t.hurt(p.damageSources().playerAttack(p), scaledCharged(30.0F, pct));
-                    pushAway(p, t, 2.5 + pct * 1.5);
                     t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 3));
                 }
-                burst(p, p.position(), 0xFFD700, 140 + (int) (pct * 80));
-                com.myhunterxh.hatsu.HatsuImpact.shockwave(p.serverLevel(), p.position());
-                // Cráter masivo con profundidad (fuera de arenas): técnica devastadora.
-                com.myhunterxh.hatsu.HatsuImpact.bigCrater(p.serverLevel(),
-                        net.minecraft.core.BlockPos.containing(p.position()),
-                        8 + (int) (pct * 4), 4 + (int) (pct * 2));
+                HatsuLook.later(BIG_BANG, () -> { for (LivingEntity t : hit) if (t.isAlive() && t.level() == p.level()) pushAway(p, t, 2.5 + pct * 1.5); });
+                HatsuLook.blow(p, id()).all(hit).charge(pct).reach(radius).crater(p.blockPosition(), 8 + (int) (pct * 4), 4 + (int) (pct * 2), BIG_BANG).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(0xFFD700), 10 + (int) (pct * 10));
+                    NenFlavor.ring(p.serverLevel(), p.position().add(0, 0.2, 0), 3.0 + pct * 2.0, aura(0xFFD700), 30);
+                    burst(p, p.position(), 0xFFD700, 140 + (int) (pct * 80));
+                    HatsuImpact.wave(p.serverLevel(), p.position());
+                });
                 return true;
             }
         });
@@ -133,7 +137,6 @@ public final class MaestroHatsu {
         HatsuRegistry.register(new HatsuTechnique("rhythm_echo", NenType.TRANSMUTER, MentorRank.MAESTRO, 40F, 200, 110F) {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 // Dragón Dive: una cabeza de dragón de aura que arrasa a quien le da y a quien tenga alrededor.
-                cast(p, aura(0x8A2BE2), 8);
                 float dmg = scaled(20.0F);
                 com.myhunterxh.entity.NenProjectile pr =
                         com.myhunterxh.entity.NenProjectile.shoot(p, type(), dmg, 1.15F, false);
@@ -142,7 +145,11 @@ public final class MaestroHatsu {
                 pr.setSplash(4.0, 0.6F);
                 pr.setCraterRadius(6);
                 pr.setTrailAccent(Dust.of(0x8A2BE2, 1.8F));
-                burst(p, p.getEyePosition().add(p.getLookAngle().scale(0.8)), 0x8A2BE2, 24);
+                pr.drawnAs(id());
+                HatsuLook.before(() -> {
+                    cast(p, aura(0x8A2BE2), 8);
+                    burst(p, p.getEyePosition().add(p.getLookAngle().scale(0.8)), 0x8A2BE2, 24);
+                });
                 return true;
             }
         });

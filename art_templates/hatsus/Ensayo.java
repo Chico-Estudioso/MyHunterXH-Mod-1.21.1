@@ -28,6 +28,8 @@ public final class Ensayo {
         /** El gesto, y si al soltar se queda en «channel» lo que dure. */
         String gesto;
         boolean mantiene;
+        /** El gesto del segundo toque. */
+        String gesto2;
         /** Lo que tarda en llenarse, lo que se espera llena, y lo que dura una vez soltado, en segundos. */
         double carga, espera, dura;
         /** A cuántos bloques está quien lo recibe, y hasta dónde llega. */
@@ -39,6 +41,17 @@ public final class Ensayo {
         /** Cuándo se abre el suelo y el radio del cráter: sin carga, y lo que suma la carga entera. */
         double rompe = -1;
         double[] crater;
+        /** Los bloques que baja el centro del cráter, y si se abre bajo quien lo lanza en vez de bajo quien lo recibe. */
+        int hondo = 1;
+        boolean propio;
+        /** Cuándo da el segundo toque, en los que van en dos. */
+        double segundo = -1;
+        /** Quien lo lanza sale volando hacia delante, o quien lo recibe hacia él: cuándo, lo que tarda, cuántos bloques y lo alto que sube. */
+        double[] vuela, viene;
+        /** Con {@code segundo}: lo que lo echa hacia atrás y lo que lo levanta el segundo golpe, y cuándo da. */
+        double[] remate;
+        /** Otros que están cerca, en [x, z]. */
+        double[][] otros = {};
         /** Lo que tiembla la cámara con el golpe. */
         double temblor = 0.4;
         /** La cámara: ojo, a dónde mira y ángulo. «lado» empieza en el primero y se aparta hasta el segundo. */
@@ -94,28 +107,46 @@ public final class Ensayo {
         c.mine = mine;
         c.stance = c.since < 0 ? AuraPainter.Shape.REN : t < 0 ? AuraPainter.Shape.REN : AuraPainter.Shape.TEN;
         c.struck = new double[] {0, 0, papel.distancia};
-        c.spot = new double[] {0.5, 0, Math.floor(papel.distancia) + 0.5};
+        c.again = papel.segundo < 0 || t < papel.segundo ? -1 : t - papel.segundo;
+        c.others = Arrays.stream(papel.otros).map(o -> new double[] {o[0], c.tall, o[1]}).toArray(double[][]::new);
+        double middle = papel.propio ? 0 : (int) papel.distancia;
+        c.spot = new double[] {0.5, 0, Math.floor(middle) + 0.5};
         c.crater = papel.crater == null ? 0 : (int) (papel.crater[0] + full * papel.crater[1]);
         boolean open = c.crater > 0 && t >= papel.rompe;
-        s.ground = (x, z) -> open && Math.hypot(x, z - (int) papel.distancia) <= c.crater + 0.5 ? -1 : 0;
+        s.ground = (x, z) -> {
+            double far = Math.hypot(x, z - middle) / (c.crater + 0.5);
+            return !open || far > 1 ? 0 : -papel.hondo;
+        };
         s.ground(s.ground, 0, 2, 22);
 
         // Quien lo lanza
-        c.feet = new double[] {0, fallen(s.ground.high(0, 0), t - papel.rompe), 0};
+        c.feet = new double[] {0, fallen(s.ground.high(0, 0), t - papel.rompe) + arc(papel.vuela, t)[1], arc(papel.vuela, t)[0]};
         float[][] parts = Escena.stand();
-        PoseClip clip = clips.get(papel.gesto + (t < 0 ? ".charge" : papel.mantiene && t < papel.dura ? ".channel" : ".release"));
-        if (clip != null && c.since >= 0) PoseRig.solve(parts, clip.sample((float) (t < 0 ? c.since : papel.mantiene && t >= papel.dura ? t - papel.dura : t)), papel.mantiene && t < papel.dura ? (float) smooth(t / 0.12) : 1, 1, 0);
-        c.body = Escena.placed(parts, 0, c.feet[1], 0, 0);
-        if (!mine) { s.shadow(s.ground, 0, 0, 0.5); s.person(c.body, skin, 0xFFFFFF); }
+        boolean second = c.again >= 0 && papel.gesto2 != null;
+        PoseClip clip = second ? clips.get(papel.gesto2 + ".release") : clips.get(papel.gesto + (t < 0 ? ".charge" : papel.mantiene && t < papel.dura ? ".channel" : ".release"));
+        if (clip != null && c.since >= 0) PoseRig.solve(parts, clip.sample((float) (second ? c.again : t < 0 ? c.since : papel.mantiene && t >= papel.dura ? t - papel.dura : t)), papel.mantiene && t < papel.dura ? (float) smooth(t / 0.12) : 1, 1, 0);
+        c.body = Escena.placed(parts, 0, c.feet[1], c.feet[2], 0);
+        if (!mine) { s.shadow(s.ground, 0, c.feet[2], 0.5); s.person(c.body, skin, 0xFFFFFF); }
 
         // Quien lo recibe
         double after = papel.golpe < 0 ? -1 : t - papel.golpe, push = after < 0 ? 0 : (papel.empuje[0] + papel.empuje[1] * full) * (1 - Math.exp(-after * 4.5)), up = papel.alza[0] + papel.alza[1] * full;
-        double fz = papel.distancia + push, fy = after < 0 ? 0 : Math.max(s.floor(0, fz), Pieces.fall(0, (float) up, (float) s.floor(0, fz), (float) after)[0]);
+        double[] pull = arc(papel.viene, t);
+        if (papel.remate != null && t > papel.segundo + papel.remate[0]) { // el segundo golpe lo manda por los aires
+            after = t - papel.segundo - papel.remate[0];
+            push = papel.remate[1] * (1 - Math.exp(-after * 2.2));
+            up = papel.remate[2];
+        }
+        double fz = papel.distancia + push - pull[0], fy = pull[1] + (after < 0 ? 0 : Math.max(s.floor(0, fz), Pieces.fall(0, (float) up, (float) s.floor(0, fz), (float) after)[0]));
         float[][] his = Escena.stand();
         if (after >= 0) PoseRig.solve(his, hurt(), (float) (Math.min(1, after / 0.05) * (1 - smooth((after - 0.9) / 0.5)) * (up > 0 ? 1 : 0.35)), 1, 0);
         s.shadow(s.ground, 0, fz, 0.5);
         s.person(Escena.placed(his, 0, fy, fz, Math.PI), foe, after >= 0 && after < 0.4 ? 0xFF9090 : 0xFFFFFF);
         c.target = new double[] {0, fy, fz};
+        for (double[] o : papel.otros) {
+            double run = after < 0 ? 0 : push, far = Math.hypot(o[0], o[1]), x = o[0] + o[0] / far * run, z = o[1] + o[1] / far * run, y = after < 0 ? 0 : Math.max(0, Pieces.fall(0, (float) up, 0, (float) after)[0]);
+            s.shadow(s.ground, x, z, 0.5);
+            s.person(Escena.placed(his, x, y, z, Math.atan2(o[0], o[1]) + Math.PI), foe, after >= 0 && after < 0.4 ? 0xFF9090 : 0xFFFFFF);
+        }
 
         HatsuFx.Look look = mine ? null : fx.aura(c);
         if (look != null) s.aura(look.feet()[0], look.feet()[1], look.feet()[2], 0, look.shape(), rgb, c.seed, c.beat, look.bulk(), look.focus());
@@ -130,6 +161,13 @@ public final class Ensayo {
         return p;
     }
 
+    /** Lo que ha avanzado y lo que ha subido alguien que va por los aires. */
+    private static double[] arc(double[] way, double t) {
+        if (way == null || t < way[0]) return new double[] {0, 0};
+        double u = clamp((t - way[0]) / way[1]);
+        return new double[] {way[2] * (1 - Math.pow(1 - u, 1.6)), way[3] * 4 * u * (1 - u)};
+    }
+
     private double fallen(double floor, double t) { return papel.rompe < 0 || t < 0 ? 0 : Math.max(floor, -Pieces.GRAVITY * t * t / 2); }
 
     private void aim(Escena s, double t, String camera) {
@@ -137,8 +175,8 @@ public final class Ensayo {
         switch (camera) {
             case "cerca" -> s.camera(papel.cerca[0], papel.cerca[1], papel.cerca[2][0]);
             case "ojos" -> { // por sus ojos: si se abre el suelo, cae con él
-                double hit = papel.golpe >= 0 && t > papel.golpe ? papel.temblor * Math.max(0, 1 - (t - papel.golpe) / 0.5) : 0, y = 1.62 + fallen(-1, t - papel.rompe), dip = papel.carga > 0 ? 0.05 * smooth((t + 2) / 2) * (t < 0 ? 1 : 0) : 0;
-                s.camera(new double[] {0.06 * hit * Math.sin(t * 95), y - dip + 0.07 * hit * Math.cos(t * 83), 0}, new double[] {0, y - 0.55 + 0.05 * hit * Math.sin(t * 71), 4.6}, 70);
+                double hit = papel.golpe >= 0 && t > papel.golpe ? papel.temblor * Math.max(0, 1 - (t - papel.golpe) / 0.5) : 0, y = 1.62 + fallen(-papel.hondo, t - papel.rompe) + arc(papel.vuela, t)[1], z = arc(papel.vuela, t)[0], dip = papel.carga > 0 ? 0.05 * smooth((t + 2) / 2) * (t < 0 ? 1 : 0) : 0;
+                s.camera(new double[] {0.06 * hit * Math.sin(t * 95), y - dip + 0.07 * hit * Math.cos(t * 83), z}, new double[] {0, y - 0.55 + 0.05 * hit * Math.sin(t * 71), z + 4.6}, 70);
             }
             default -> {
                 double k = smooth((t + 0.45) / 0.5), hit = papel.golpe >= 0 && t > papel.golpe ? papel.temblor * Math.max(0, 1 - Math.abs(t - when - 0.18) / 0.35) : 0;

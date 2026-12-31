@@ -10,6 +10,7 @@
     "hatsu_piezas": { "carpeta": "hatsu", "sueltas": true, "animaciones": [] }
   },
   "modelos": { "pegaso": "bestia", "cuadrupedo_alas": "bestia", "cuadrupedo": "bestia", "cuerpo_tramos": "bestia", "humanoide": "jefe",
-    "jajanken_rock": "hatsu", "aguja": "hatsu_piezas", "cadena": "hatsu_piezas", "trozos": "hatsu_piezas" },
+    "jajanken_rock": "hatsu", "aguja": "hatsu_piezas", "cadena": "hatsu_piezas", "trozos": "hatsu_piezas",
+    "jajanken_scissors": "hatsu_piezas", "nen_chain": "hatsu_piezas", "judgment_chain": "hatsu_piezas", "dowsing_chain": "hatsu_piezas", "bungee": "hatsu_piezas", "big_bang_impact": "hatsu_piezas", "rhythm_echo": "hatsu_piezas" },
   "flotan": { "jajanken_rock": ["arm_", "orbit_"] }
 }

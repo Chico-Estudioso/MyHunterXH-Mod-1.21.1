@@ -14,7 +14,7 @@
 
 ## Cómo se sacan
 
-1. **Solas.** Al abrir o actualizar un PR, la CI hace el trabajo **`cliente (guaridas)`**, que incluye las bestias y el aura. Las fotos van dentro de su
+1. **Solas.** Al abrir o actualizar un PR, la CI hace el trabajo **`cliente (guaridas)`**, que incluye las bestias y el aura, y **`cliente (hatsus)`**. Las fotos van dentro de su
    registro, en las líneas `CLIENTE_JPG`.
 2. **A mano, en una máquina de la nube**, solo las bestias. Con `guaridas` en vez de `bestias` salen también las del aura:
 
@@ -27,14 +27,14 @@
    ```
    python art_templates/modelos/fotos.py registro.txt fotos bestia-
    ```
-   Para bajarlas de la CI ya juntas: `python art_templates/hatsus/nube.py <rama> guaridas [aura]`.
+   Para bajarlas de la CI ya juntas: `python art_templates/hatsus/nube.py <rama> guaridas [aura]`, o `<rama> hatsus [hatsu-big]`.
 
 El registro tiene que acabar en `CLIENTE OK`. Si pone `CLIENTE ERROR`, la línea dice qué ha fallado.
 
 ## La Roca del Jajanken
 
-Rama `claude/blockbench-hatsus`. Cómo tiene que verse: la lámina de [`RECETA-HATSUS.md`](blockbench/RECETA-HATSUS.md). Las hace `rock(…)` en `client/dev/ClientCheck`, dentro de **`cliente (guaridas)`** y de
-**`cliente (guaridas, con mods)`**. Se bajan con `python art_templates/hatsus/nube.py claude/blockbench-hatsus guaridas hatsu-roca`.
+En `main` desde #335. Cómo tiene que verse: la lámina de [`RECETA-HATSUS.md`](blockbench/RECETA-HATSUS.md). Las hace `rock(…)` en `client/dev/ClientCheck`, dentro de **`cliente (hatsus)`** y de
+**`cliente (hatsus, con mods)`**. Se bajan con `python art_templates/hatsus/nube.py <rama> hatsus hatsu-roca`.
 
 | Foto | Está bien si… | |
 |---|---|---|
@@ -45,6 +45,23 @@ Rama `claude/blockbench-hatsus`. Cómo tiene que verse: la lámina de [`RECETA-H
 | `hatsu-roca-noche`, `-noche-revienta` | Brillan el aura y las vetas. La piedra y el polvo, oscuros | 👁️ |
 | `hatsu-roca-aire`, `-aire-trozos` | Sin fogonazo ni grietas | 👁️ |
 | `hatsu-roca-sin-3d` | Las chispas de antes, sin nada nuevo | 👁️ |
+
+## Los otros diez del lote 1
+
+Rama `claude/blockbench-hatsus-lote1`. Cómo tienen que verse: [la lámina del lote](img/hatsu-lote1.jpg). Las hace `looks(…)`, en los mismos trabajos. Cada uno sale de lado, por tus ojos (`-ojos-`) y, los dos más caros, de noche (`-noche-`).
+Se bajan con `python art_templates/hatsus/nube.py claude/blockbench-hatsus-lote1 hatsus hatsu-big` (o el nombre que sea).
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-big-bang-impact-*` | La carga gana a la de la Roca. El punto negro, la columna y la nube se ven enteros, y el cráter sale con la explosión | 👁️ |
+| `hatsu-rhythm-echo-*` | El dragón va de tus manos al otro, muerde donde está y sube. Nada se corta por arriba | 👁️ |
+| `hatsu-jajanken-scissors-*` | El corte pasa por los que ha dado | 👁️ |
+| `hatsu-aura-burst-*` | La cúpula llega a cinco bloques y no atraviesa el suelo | 👁️ |
+| `hatsu-lightning-palm-*` | El rayo sale de la palma y llega al otro. En `-suelta` ya se está yendo | 👁️ |
+| `hatsu-judgment-chain-*`, `hatsu-nen-chain-*`, `hatsu-dowsing-chain-*` | Los eslabones van seguidos, de la mano o del suelo al otro. La Varita, con su segundo toque | 👁️ |
+| `hatsu-bungee-gum-*`, `hatsu-bungee-pull-*` | El chicle no se parte ni se separa de la mano | 👁️ |
+| `hatsu-*-ojos-*` | La mira queda libre | 👁️ |
+| `hatsu-nen-chain-sin-3d` | Las chispas de antes, sin nada nuevo | 👁️ |
 
 ## El aura
 

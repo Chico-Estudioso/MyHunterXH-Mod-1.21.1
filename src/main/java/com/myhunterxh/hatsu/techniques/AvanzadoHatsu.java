@@ -9,6 +9,7 @@ import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
 import com.myhunterxh.hatsu.HatsuCastMode;
 import com.myhunterxh.hatsu.HatsuImpact;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.MentorRank;
@@ -135,11 +136,10 @@ public final class AvanzadoHatsu {
                 // punto de anclaje.
                 ServerLevel level = p.serverLevel();
                 LivingEntity t = Aim.target(p, 40.0);
-                Vec3 anchor;
+                final Vec3 anchor;
                 if (t != null) {
                     anchor = t.getBoundingBox().getCenter();
                     t.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 40, 0)); // Oscuridad 2s
-                    com.myhunterxh.hatsu.NenFlavor.tetherToEntity(p, t, Dust.of(0x1E90FF, 1.2F));
                 } else {
                     anchor = Aim.point(p, 40.0);
                 }
@@ -150,17 +150,22 @@ public final class AvanzadoHatsu {
                 p.hurtMarked = true;
                 p.fallDistance = 0.0F;
                 p.connection.send(new ClientboundSetEntityMotionPacket(p));
-                // Hilo elástico azul desde el ojo hasta el punto de anclaje.
-                Vec3 eye = p.getEyePosition();
-                Vec3 seg = anchor.subtract(eye);
-                int n = Math.max(4, (int) seg.length());
-                DustParticleOptions thread = Dust.of(0x1E90FF, 1.0F);
-                for (int i = 1; i <= n; i++) {
-                    Vec3 q = eye.add(seg.scale((double) i / n));
-                    level.sendParticles(thread, q.x, q.y, q.z, 1, 0.0, 0.0, 0.0, 0.0);
-                }
-                cast(p, aura(0x1E90FF), 6);
-                burst(p, anchor, 0x1E90FF, 15);
+                HatsuLook.Blow blow = HatsuLook.blow(p, id()).reach(dir.length());
+                (t == null ? blow.at(anchor) : blow.on(t)).send();
+                HatsuLook.before(() -> {
+                    if (t != null) NenFlavor.tetherToEntity(p, t, Dust.of(0x1E90FF, 1.2F));
+                    // Hilo elástico azul desde el ojo hasta el punto de anclaje.
+                    Vec3 eye = p.getEyePosition();
+                    Vec3 seg = anchor.subtract(eye);
+                    int n = Math.max(4, (int) seg.length());
+                    DustParticleOptions thread = Dust.of(0x1E90FF, 1.0F);
+                    for (int i = 1; i <= n; i++) {
+                        Vec3 q = eye.add(seg.scale((double) i / n));
+                        level.sendParticles(thread, q.x, q.y, q.z, 1, 0.0, 0.0, 0.0, 0.0);
+                    }
+                    cast(p, aura(0x1E90FF), 6);
+                    burst(p, anchor, 0x1E90FF, 15);
+                });
                 return true;
             }
         });

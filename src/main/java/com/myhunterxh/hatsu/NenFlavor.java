@@ -28,22 +28,19 @@ public final class NenFlavor {
 
     /** Emite un puñado de partículas de acento en la mano: el casteo "sale de la palma". */
     public static void handBurst(ServerPlayer p, ParticleOptions accent, int count) {
-        handBurst(p.serverLevel()::sendParticles, p, accent, count, NenCapabilityProvider.get(p).getNenType().getColor());
-    }
-
-    /** Lo mismo, diciendo adónde van y de qué color es el orbe. */
-    public static void handBurst(HatsuLook.Sparks out, LivingEntity p, ParticleOptions accent, int count, int color) {
+        ServerLevel level = p.serverLevel();
+        int color = NenCapabilityProvider.get(p).getNenType().getColor();
         Vec3 hand = handPos(p);
         RandomSource rnd = p.getRandom();
         for (int i = 0; i < count; i++) {
             double jx = (rnd.nextDouble() - 0.5) * 0.25;
             double jy = (rnd.nextDouble() - 0.5) * 0.25;
             double jz = (rnd.nextDouble() - 0.5) * 0.25;
-            out.send(accent, hand.x + jx, hand.y + jy, hand.z + jz, 1, 0.0, 0.0, 0.0, 0.0);
+            level.sendParticles(accent, hand.x + jx, hand.y + jy, hand.z + jz, 1, 0.0, 0.0, 0.0, 0.0);
         }
         // Resplandor de Nen en la palma: orbe luminoso del color del tipo del lanzador. Da el
         // "fogonazo" vistoso del casteo a TODA técnica que emite acento desde la mano.
-        out.send(new GlowParticleOptions(color, 0.6F), hand.x, hand.y, hand.z, 1, 0.02, 0.02, 0.02, 0.0);
+        level.sendParticles(new GlowParticleOptions(color, 0.6F), hand.x, hand.y, hand.z, 1, 0.02, 0.02, 0.02, 0.0);
     }
 
     /** Orbe de brillo del color dado en la palma del lanzador (fogonazo de casteo). */

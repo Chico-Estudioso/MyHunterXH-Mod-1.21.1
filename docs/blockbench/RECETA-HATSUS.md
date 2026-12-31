@@ -10,6 +10,10 @@ Lo aprendido con la Roca del Jajanken, para que los demás salgan antes y con la
 
 *La Roca, también fuera del juego: así es la lámina de cada uno.*
 
+![Los diez que siguieron a la Roca](../img/hatsu-lote1.jpg)
+
+*El resto del primer lote, también fuera del juego.*
+
 **Cada Hatsu se escribe una sola vez.** Su dibujo no sabe nada de Minecraft: pide las cosas a un `Stage`. Uno es el ensayo, que hace las fotos y los vídeos; el otro es el juego (`client/render/hatsu/HatsuStage`). Así lo que se enseña fuera es lo
 que sale dentro.
 
@@ -33,6 +37,24 @@ Los scripts de dibujo están en `art_templates/hatsus/` y los de modelos en `art
 | 12 | Con el visto bueno del autor, **al juego** | [Al juego](#al-juego) |
 
 `python ficha.py`, sin nada detrás, comprueba que están todas las técnicas del mod, y que no hay dos con la misma silueta.
+
+## Cuánto espectáculo
+
+**El rango manda.** Es regla del autor (2026-12-31): cuanto más fuerte y cara es una técnica, más espectacular se ve, y se tiene que notar de qué rango es sin leerlo.
+
+| Rango | Cómo se tiene que ver | Lo que lleva |
+|---|---|---|
+| **Principiante** | Bien hecha y con su toque propio | Una forma clara, un golpe con su pausa y algo que se deshace. Pasa en el sitio, alrededor de las manos y del otro. La Roca es su techo |
+| **Avanzado** | **Mejor que cualquiera de Principiante y peor que cualquiera de Maestro** | Más grande y en dos tiempos: además de la cosa, el sitio cambia mientras dura (el suelo, el aire, la luz). Se ve desde diez bloques |
+| **Maestro** | Súper espectacular | Se ve desde cualquier parte. La carga o la llegada lleva varias capas a la vez y crece hacia arriba; hay un silencio antes; y el final es una escena aparte, de más de un segundo. Como el Big Bang Impact y el Dragón Dive |
+
+- **Nunca al revés.** Una de Avanzado no puede verse peor que una de Principiante, ni mejor que una de Maestro. Si pasa, se arregla la que se queda corta; no se le quita nada a la otra.
+- **Cada una tiene su algo**, sea del rango que sea: un detalle que solo hace ella.
+- **El coste ordena dentro del mismo rango**, no entre rangos. Las de nacimiento no tienen rango: van con las de Avanzado.
+- **Se comparan en la misma lámina** (`dibujar.py lote <n>`). `ficha.py <id>` dice su rango y con cuáles medirse.
+- **La carga también cuenta.** El primer Big Bang Impact reventaba bien y se cargaba peor que la Roca: hubo que rehacerlo.
+- **Más grande no es más brillo.** Lo que más hace es lo oscuro antes de la luz, algo que suba y se vea por encima de todo, y que el suelo se mueva.
+- **Nunca tapa la mira**, por fuerte que sea. En primera persona lo grande va a los lados y por encima.
 
 ## Las plantillas
 
@@ -65,11 +87,13 @@ Todas en `client/hatsu/Pieces`, ya colocadas y con su tiempo dentro.
 | | |
 |---|---|
 | **Cargar** | `gather` rayas que acuden a la mano · `stones` piedrecitas que suben |
+| **Cielo** | `pillar` la columna · `corona` rayos que salen de una bola · `hole` el agujero negro que se lo traga todo · `curtain` la cortina de luz que corre por el suelo · `dome` la cúpula |
 | **Luz** | `flash` el fogonazo · `trail` la estela · `streak` una raya · `hoop` un aro alrededor de algo · `fleck`, `flecks` lucecitas que suben |
 | **Energía** | `bolt` rayo quebrado · `wave` onda, por el suelo o de pie · `ribbon` cualquier dibujo tendido entre dos puntos |
-| **Suelo** | `cracks` grietas · `crater` el suelo que salta · `zone` el borde de una zona · `ring`, `dust`, `puff` polvo |
+| **Suelo** | `cracks` grietas · `crater` el suelo que salta · `quake` el suelo que se levanta al pasar algo · `slab` una losa del suelo de verdad · `zone` el borde de una zona · `ring`, `dust`, `puff` polvo |
 | **Trozos** | `shard` un hueso que sale volando, cae, bota y se deshace · `fall` la cuenta de esa caída |
-| **Hilos** | `rope` la cuerda que cuelga y culebrea · `coil` las vueltas alrededor de alguien · `join`, `steps`, `chain` los eslabones por el camino |
+| **Corte** | `slash` el tajo que se queda dibujado en el aire |
+| **Hilos** | `rope` la cuerda que cuelga y culebrea · `coil` las vueltas alrededor de alguien · `join`, `steps`, `chain` los eslabones por el camino · `gum` algo que se estira y se afina · `bend` una curva |
 
 Lo pintado a píxeles está en `FxPainter`, y las cuentas de sitio y giro, en `Space`.
 
@@ -146,13 +170,41 @@ Cuando el autor diga que sí a uno:
 
 1. En `hatsus.json`, `"estado": "juego"`, y `python dibujar.py iguales guardar`. Desde ahí, si una pieza común cambia, avisa.
 2. Otra vez `Taller.save('<id>')`: ahora el modelo ya va a `geo/hatsu/` y `textures/hatsu/`. Antes de aprobarlo se queda en `build/`.
-3. **Su línea en dos listas:** `Looks` dice quién lo dibuja y `hatsu/HatsuLook.READY`, que el servidor avise. Si no dicen lo mismo, la CI falla (`hatsuLooksMatch`).
-4. **La carga llega sola** con la postura. **El golpe se avisa** desde la técnica con `HatsuLook.hit`. Las chispas de antes se quitan de ahí y pasan a `HatsuRenderer.before`: salen con `visuals_3d` apagado.
-5. **Lo lanzado con In sigue escondido** (`nen/in/Unseen`): esos dos avisos ya lo miran. Uno nuevo tiene que mirarlo también.
-6. **Lo que rompa el suelo**, con `HatsuLook.craterLater`, a la vez que se ve. El daño no espera.
-7. En su clase: `hands()`, hasta cuándo ocupa las manos en primera persona; `cues()`, lo que suena; `shock()`, lo que tiembla la cámara.
-8. **Probarlo sin nadie delante** (`c.struck` es null), donde no se rompen bloques (`c.crater` es 0) y sin suelo debajo (`c.spot` es null).
-9. Su gesto en `CastFocus` si es nuevo, sus fotos en `ClientCheck` (se copia `rock(…)`; `HatsuRenderer.still` para el tiempo en cada momento) y lo que haya que mirar en [`CAPTURAS-PENDIENTES.md`](../CAPTURAS-PENDIENTES.md). Las fotos de la nube se bajan con `python nube.py <rama> <trabajo> <foto>`.
+3. **Si dos Hatsus llevan el mismo modelo**, cada uno lo dice en `hatsus.json` con `"modelo"` (los dos del chicle usan `bungee`).
+4. **Su línea en dos listas:** `Looks` dice quién lo dibuja y `hatsu/HatsuLook.READY`, que el servidor avise. Si no dicen lo mismo, la CI falla (`hatsuLooksMatch`).
+5. **La carga llega sola** con la postura. **El golpe se avisa** desde la técnica con `HatsuLook.blow(p, id)…send()`: [cómo](#lo-que-avisa-el-servidor). Las chispas de antes se meten en `HatsuLook.before(…)`: solo las ve quien tiene `visuals_3d` apagado.
+6. **Lo lanzado con In sigue escondido** (`nen/in/Unseen`): esos dos avisos ya lo miran. Uno nuevo tiene que mirarlo también.
+7. **Lo que rompa el suelo**, con `.crater(centro, radio, hondo, ticks)`, a la vez que se ve. El daño no espera.
+8. En su clase, lo que el juego le pregunta: [la tabla](#lo-que-dice-cada-uno).
+9. **Probarlo sin nadie delante** (`c.struck` es null), donde no se rompen bloques (`c.crater` es 0) y sin suelo debajo (`c.spot` es null).
+10. Su gesto en `CastFocus` si es nuevo, sus fotos en `ClientCheck` (una línea en `looks(…)`: a cuánto está el otro, la cámara y los momentos) y lo que haya que mirar en [`CAPTURAS-PENDIENTES.md`](../CAPTURAS-PENDIENTES.md). Las fotos de la nube se bajan con `python nube.py <rama> <trabajo> <foto>`.
+
+### Lo que avisa el servidor
+
+| | |
+|---|---|
+| `.on(quien)` · `.all(todos)` · `.at(sitio)` | A quién le ha dado, o el bloque en el que se ha parado |
+| `.charge(pct)` · `.reach(bloques)` · `.lasts(ticks)` | Cuánto iba cargado, hasta dónde llega y lo que se queda puesto |
+| `.flying()` | Ha salido y va por el aire. El golpe lo manda después su proyectil, con `NenProjectile.drawnAs(id)` |
+| `.again()` | El segundo toque |
+| `.pulse()` | **Uno por golpe en los que se mantienen.** Si pasa segundo y medio sin ninguno, el dibujo se acaba solo |
+| `.crater(…)` | El agujero, y cuántos ticks después se abre |
+| `HatsuLook.over(p, id)` | Se acaba antes de tiempo: se pasó el segundo toque, o lo que volaba se perdió |
+
+### Lo que dice cada uno
+
+| En su clase | Para qué | Si no se dice |
+|---|---|---|
+| `ends(c)` | Cuándo no queda nada | Hay que decirlo |
+| `lands(c)` · `flies()` | En los que vuelan, cuándo llega y cuánto puede alejarse | 0 |
+| `turns()` | Se gira hacia quien lo recibe, aunque mirases un poco a otro lado | No |
+| `busy(c)` | Hasta cuándo manda en el cuerpo y en el aura de quien lo lanza | Hasta que acaba |
+| `hands()` | Hasta cuándo ocupa las manos en primera persona | 0,5 s |
+| `aura(c)` | Dónde está el aura del cuerpo | En la mano, según la carga |
+| `cues()` | Lo que suena: `Cue(cuándo, segundos, sonido, volumen, tono)`. Cuándo: `CHARGE`, `LOOSE`, `HIT` o `AGAIN` | Nada |
+| `shock(c)` | Lo que tiembla la imagen, de 0 a 1 | Nada |
+
+Y lo que le llega en `Cast`: `struck` y `others`, a quién ha dado; `landed`, cuándo; `flown`, por dónde va el proyectil de verdad; `wall`, si ha dado en un bloque; `again`, los segundos desde el segundo toque o desde el último golpe.
 
 ## Fallos que ya han pasado
 
@@ -172,6 +224,9 @@ Cuando el autor diga que sí a uno:
 | La aguja, más larga que quien la lanza | El modelo se enseñaba a 1,3 | A 0,8. Se mira siempre al lado de una persona |
 | Salía polvo del suelo antes de que hubiera nada encima | El corro empezaba con el conjuro | Empieza cuando encaja la última pieza |
 | Los aros parecían astillas | Eran rayas sueltas, en punta | `hoop` |
+| Al dragón se le partía el cuello al morder | La cabeza ya miraba al cielo, por donde se iba a ir | Mira hacia donde va hasta que revienta |
+| De noche, lo hecho de aura parecía de plástico | Solo brillaban los cantos | Más luz en `_glowmask`, y más todavía en lo que tiene que verse de lejos |
+| Lo enorme se veía pequeño en la foto | La cámara estaba para una persona | Su cámara en `ensayos`, a tres veces lo que alcanza |
 | Dos dibujos «iguales» no lo eran | Retocar una pieza común cambia los que ya la usan | `dibujar.py iguales` antes de cada commit |
 
 ## Los 68, por parecido
@@ -183,100 +238,100 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 
 ### Lote 1
 
-| Hatsu | Parte de | Lo que lo distingue en negro | Cómo se mueve |
-|---|---|---|---|
-| Jajanken: Piedra (`jajanken_rock`) · *dibujado* | `golpe` | Un puño de piedra más grande que quien lo lleva | Crece a tirones, sale recto y revienta el suelo |
-| Big Bang Impact (`big_bang_impact`) | `golpe` | El puño liso y pequeño; lo enorme es el agujero | Silencio, todo se para, y entonces salta el suelo en diez bloques |
-| Jajanken: Tijeras (`jajanken_scissors`) | `golpe` | Dos hojas largas que salen de los dedos en uve | Se abren, se cruzan de lado a lado y dejan el corte dibujado en el aire |
-| Cadena de Nen (`nen_chain`) | `hilo` | Tres cadenas finas que salen del suelo | Suben alrededor de quien pillan y tiran de él hacia abajo |
-| Cadena del Juicio (`judgment_chain`) | `hilo` | Una sola cadena con una hoja en la punta | Busca ella: gira en el aire, se clava en el pecho y da una vuelta |
-| Varita del Choque (`dowsing_chain`) | `hilo` | Una vara corta con cadena y una bola al final | La bola da vueltas despacio, señala, y al segundo toque cae como una maza |
-| Bungee Gum (`bungee_gum`) | `hilo` | Un cordón gordo que se afina en medio | Se estira hasta casi romperse y tira de ti de golpe |
-| Tirón de Bungee (`bungee_pull`) | `hilo` | Un pegote plano en el otro, con hebras | Se queda pegado y flojo; al segundo toque se encoge y lo trae |
-| Palma del Rayo (`lightning_palm`) | `rayo` | Un rayo en abanico que sale de la palma | Quebrado, cambia a cada salto y engorda cuando pega |
-| Estallido de Aura (`aura_burst`) | `onda` | Media esfera que nace de la palma | Se encoge a una canica y se abre en cúpula hasta cinco bloques |
-| Dragón Dive (`rhythm_echo`) | `proyectil` | Cabeza de dragón con la mandíbula abierta y el cuerpo detrás | Ondula, abre la boca al llegar y muerde |
+| Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
+|---|---|---|---|---|
+| Jajanken: Piedra (`jajanken_rock`) · **en el juego** | `golpe` | Principiante | Un puño de piedra más grande que quien lo lleva | Crece a tirones, sale recto y revienta el suelo |
+| Big Bang Impact (`big_bang_impact`) · **en el juego** | `golpe` | Maestro | Una estrella de corteza rota sobre el puño, con tres anillos girando | Se aprieta en un punto negro que se lo traga todo y revienta: una columna hasta el cielo, el suelo rajado y una nube |
+| Jajanken: Tijeras (`jajanken_scissors`) · **en el juego** | `golpe` | Principiante | Dos hojas largas que salen de los dedos en uve | Se abren, se cruzan de lado a lado y dejan el corte dibujado en el aire |
+| Cadena de Nen (`nen_chain`) · **en el juego** | `hilo` | Principiante | Tres cadenas finas que salen del suelo | Suben alrededor de quien pillan y tiran de él hacia abajo |
+| Cadena del Juicio (`judgment_chain`) · **en el juego** | `hilo` | Principiante | Una sola cadena con una hoja en la punta | Busca ella: gira en el aire, se clava en el pecho y da una vuelta |
+| Varita del Choque (`dowsing_chain`) · **en el juego** | `hilo` | Principiante | Una vara corta con cadena y una bola al final | La bola da vueltas despacio, señala, y al segundo toque cae como una maza |
+| Bungee Gum (`bungee_gum`) · **en el juego** | `hilo` | Avanzado | Un cordón gordo que acaba en una estrella de chicle más alta que una persona | Se estira hasta casi romperse y tira de ti de golpe |
+| Tirón de Bungee (`bungee_pull`) · **en el juego** | `hilo` | Avanzado | Una red de chicle colgando entre los dos, cosida y con charcos debajo | Se queda pegado y flojo; al segundo toque se encoge y lo trae |
+| Palma del Rayo (`lightning_palm`) · **en el juego** | `rayo` | Principiante | Un rayo en abanico que sale de la palma | Quebrado, cambia a cada salto y engorda cuando pega |
+| Estallido de Aura (`aura_burst`) · **en el juego** | `onda` | Principiante | Media esfera que nace de la palma | Se encoge a una canica y se abre en cúpula hasta cinco bloques |
+| Dragón Dive (`rhythm_echo`) · **en el juego** | `proyectil` | Maestro | Un dragón entero de quince bloques, con melena de fuego | Vuela en espiral, muerde, revienta y sube dando la vuelta hasta el cielo |
 
 ### Lote 2
 
-| Hatsu | Parte de | Lo que lo distingue en negro | Cómo se mueve |
-|---|---|---|---|
-| Deme-chan (`deme_chan`) | `conjuro` | Aspiradora con boca, dientes y lengua | Respira, tira hacia sí de lo que hay y se le hincha la tripa |
-| Deep Purple (`deep_purple`) | `conjuro` | Siete soldados sin piernas, de humo | Se despegan de una sola nube y cada uno va a lo suyo |
-| Clon de Humo (`smoke_clone`) | `conjuro` | Tu propia silueta, con los bordes deshilachados | El humo se queda con tu forma cuando tú ya no estás |
-| Doble Falso (`fake_double`) | `conjuro` | Tú, igual, con una línea de aura por el borde | Sale de tu espalda dando un paso y se queda en guardia |
-| Barrera de Nen (`nen_barrier`) | `conjuro` | Un muro de placas que encajan como escamas | Se levanta del suelo de los lados al centro; se agrieta al acabar |
-| Escudo de Nen (`nen_shield`) | `conjuro` | Un disco curvo delante del brazo | Se abre desde la mano y se ondula donde le dan |
-| El Cristal (`aura_sense`) | `conjuro` | Un cristal de seis caras con un ojo de luz dentro | Flota, gira y manda un pulso; al estallar se parte en agujas |
-| Doctor Blythe (`doctor_blythe`) | `conjuro` | Enfermera alta y sin cara, con hilo y aguja | Se inclina detrás de ti, cose tres puntadas y se va |
-| Terpsichora (`terpsichora`) | `conjuro` | Una muñeca de alambres sobre tu espalda, con hilos a tus brazos | Baila un paso por delante de ti: ella tira y tú vas |
-| Pozo de Gravedad (`gravity_well`) | `zona` | Un hueco negro con un aro que se cae hacia dentro | Todo va hacia el centro: aro, polvo y hierba |
-| Cárcel de Humo (`smoky_jail`) | `zona` | Una jaula de barrotes de humo | Los barrotes suben, se doblan y se cierran por arriba |
+| Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
+|---|---|---|---|---|
+| Deme-chan (`deme_chan`) | `conjuro` | Avanzado | Aspiradora con boca, dientes y lengua | Respira, tira hacia sí de lo que hay y se le hincha la tripa |
+| Deep Purple (`deep_purple`) | `conjuro` | Maestro | Siete soldados sin piernas, de humo | Se despegan de una sola nube y cada uno va a lo suyo |
+| Clon de Humo (`smoke_clone`) | `conjuro` | Maestro | Tu propia silueta, con los bordes deshilachados | El humo se queda con tu forma cuando tú ya no estás |
+| Doble Falso (`fake_double`) | `conjuro` | Avanzado | Tú, igual, con una línea de aura por el borde | Sale de tu espalda dando un paso y se queda en guardia |
+| Barrera de Nen (`nen_barrier`) | `conjuro` | Avanzado | Un muro de placas que encajan como escamas | Se levanta del suelo de los lados al centro; se agrieta al acabar |
+| Escudo de Nen (`nen_shield`) | `conjuro` | Avanzado | Un disco curvo delante del brazo | Se abre desde la mano y se ondula donde le dan |
+| El Cristal (`aura_sense`) | `conjuro` | Principiante | Un cristal de seis caras con un ojo de luz dentro | Flota, gira y manda un pulso; al estallar se parte en agujas |
+| Doctor Blythe (`doctor_blythe`) | `conjuro` | Maestro | Enfermera alta y sin cara, con hilo y aguja | Se inclina detrás de ti, cose tres puntadas y se va |
+| Terpsichora (`terpsichora`) | `conjuro` | Maestro | Una muñeca de alambres sobre tu espalda, con hilos a tus brazos | Baila un paso por delante de ti: ella tira y tú vas |
+| Pozo de Gravedad (`gravity_well`) | `zona` | Maestro | Un hueco negro con un aro que se cae hacia dentro | Todo va hacia el centro: aro, polvo y hierba |
+| Cárcel de Humo (`smoky_jail`) | `zona` | Maestro | Una jaula de barrotes de humo | Los barrotes suben, se doblan y se cierran por arriba |
 
 ### Lote 3
 
-| Hatsu | Parte de | Lo que lo distingue en negro | Cómo se mueve |
-|---|---|---|---|
-| Bola de Nen (`nen_ball`) | `proyectil` | Una bola con otra dentro | Pesa: sale despacio y hunde lo que toca |
-| Puño de Nen a distancia (`nen_punch_ranged`) | `proyectil` | Un puño de aura con su muñeca | Sale girando como un tornillo y atraviesa |
-| Volea de Nen (`nen_volley`) | `proyectil` | De tres a seis estrellas pequeñas | Se abren en abanico y cada una tuerce hacia el suyo |
-| Lluvia de Estrellas (`star_rain`) | `proyectil` | Siete estrellas gordas de cinco puntas | Caen una detrás de otra, la del centro la última |
-| Bomba Rosa (`rose_bomb`) | `proyectil` | Un capullo de rosa cerrado | Cae en arco girando y al dar se abre pétalo a pétalo |
-| Lanza de Sangre (`blood_lance`) | `proyectil` | Una lanza larga de dos puntas, con gotas | Va recta y al dar vuelve un hilo rojo hasta ti |
-| Ripper Cyclotron (`ripper_cyclotron`) | `proyectil` | Un disco con dientes | Se le da cuerda girando el brazo; muerde el suelo por donde pasa |
-| Doble Orbe (`double_orb`) | `proyectil` | Dos bolas unidas por un hilo | Salen de cada mano, se cruzan girando y se funden al llegar |
-| Onda de Nen (`nen_wave`) | `rayo` | Un chorro ancho que se abre | Empuja sin parar, con ondas que lo recorren hacia fuera |
-| Absorción de Nen (`nen_absorption`) | `rayo` | Hebras que van hacia ti, no hacia él | El aura del otro se le despega y te entra por la mano |
-| Nen Médico (`medical_nen`) | `rayo` | Una cinta lisa y tranquila | Late despacio y al llegar se reparte como agua |
-| Radiación de Aura (`aura_radiation`) | `onda` | Un sol bajo de rayos cortos | Late una vez y lo que toca se queda manchado |
-| Campo de Llamas (`flame_field`) | `zona` | Llamas altas dentro de un aro bajo | Prende desde el centro y las llamas se inclinan todas a la vez |
-| Galería del Diablo (`devils_gallery`) | `conjuro` | Cartas negras en semicírculo | Giran delante de ti; la que para algo se da la vuelta y lo devuelve |
+| Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
+|---|---|---|---|---|
+| Bola de Nen (`nen_ball`) | `proyectil` | Avanzado | Una bola con otra dentro | Pesa: sale despacio y hunde lo que toca |
+| Puño de Nen a distancia (`nen_punch_ranged`) | `proyectil` | Principiante | Un puño de aura con su muñeca | Sale girando como un tornillo y atraviesa |
+| Volea de Nen (`nen_volley`) | `proyectil` | Avanzado | De tres a seis estrellas pequeñas | Se abren en abanico y cada una tuerce hacia el suyo |
+| Lluvia de Estrellas (`star_rain`) | `proyectil` | Maestro | Siete estrellas gordas de cinco puntas | Caen una detrás de otra, la del centro la última |
+| Bomba Rosa (`rose_bomb`) | `proyectil` | Maestro | Un capullo de rosa cerrado | Cae en arco girando y al dar se abre pétalo a pétalo |
+| Lanza de Sangre (`blood_lance`) | `proyectil` | Avanzado | Una lanza larga de dos puntas, con gotas | Va recta y al dar vuelve un hilo rojo hasta ti |
+| Ripper Cyclotron (`ripper_cyclotron`) | `proyectil` | Maestro | Un disco con dientes | Se le da cuerda girando el brazo; muerde el suelo por donde pasa |
+| Doble Orbe (`double_orb`) | `proyectil` | Maestro | Dos bolas unidas por un hilo | Salen de cada mano, se cruzan girando y se funden al llegar |
+| Onda de Nen (`nen_wave`) | `rayo` | Principiante | Un chorro ancho que se abre | Empuja sin parar, con ondas que lo recorren hacia fuera |
+| Absorción de Nen (`nen_absorption`) | `rayo` | Maestro | Hebras que van hacia ti, no hacia él | El aura del otro se le despega y te entra por la mano |
+| Nen Médico (`medical_nen`) | `rayo` | Principiante | Una cinta lisa y tranquila | Late despacio y al llegar se reparte como agua |
+| Radiación de Aura (`aura_radiation`) | `onda` | Maestro | Un sol bajo de rayos cortos | Late una vez y lo que toca se queda manchado |
+| Campo de Llamas (`flame_field`) | `zona` | Avanzado | Llamas altas dentro de un aro bajo | Prende desde el centro y las llamas se inclinan todas a la vez |
+| Galería del Diablo (`devils_gallery`) | `conjuro` | Avanzado | Cartas negras en semicírculo | Giran delante de ti; la que para algo se da la vuelta y lo devuelve |
 
 ### Lote 4
 
-| Hatsu | Parte de | Lo que lo distingue en negro | Cómo se mueve |
-|---|---|---|---|
-| Tormenta de Golpeos (`aura_ward`) | `golpe` | Seis puños seguidos hacia arriba | Lo levanta y los puños caen de lado, cada vez más deprisa |
-| Quiebra Montañas (`skin_fortification`) | `golpe` | Una grieta recta que corre por el suelo | Un golpe seco, medio segundo de nada, y la línea revienta entera |
-| Cadena de Rayo (`chain_lightning`) | `rayo` | Un rayo fino que va saltando | Toca a uno, se para, y salta al siguiente más flojo |
-| Descarga Eléctrica (`electric_dash`) | `rayo` | Tu estela hecha rayo, de pie | Desapareces en chispas y sales por delante |
-| Paso Relámpago (`blink_step`) | `rayo` | Un solo trazo entre dos siluetas tuyas | La primera se queda un instante y se apaga |
-| Nova de Escarcha (`frost_nova`) | `onda` | Corona de púas de hielo | Las púas crecen hacia fuera a tirones y se quedan |
-| Rugido de Nen (`nen_roar`) | `onda` | Arcos que salen de la boca | Tres anillos de sonido, uno detrás de otro |
-| Impulso de Velocidad (`speed_burst`) | `cuerpo` | Rayas atrás, a la altura de los pies | Dos remolinos en los tobillos mientras dura |
-| Refuerzo Muscular (`muscle_reinforce`) | `cuerpo` | Brazos y hombros más anchos, de aura | Se hinchan a golpes de corazón |
-| Curar con Galleta (`cookie_heal`) | `cuerpo` | Una galleta mordida | Se parte y las migas suben alrededor de ti |
-| Entrenamiento de Ko (`nen_regen_boost`) | `cuerpo` | Todo el aura en un solo puño, apretada | Se junta dos veces, la segunda más pequeña y más blanca |
+| Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
+|---|---|---|---|---|
+| Tormenta de Golpeos (`aura_ward`) | `golpe` | Avanzado | Seis puños seguidos hacia arriba | Lo levanta y los puños caen de lado, cada vez más deprisa |
+| Quiebra Montañas (`skin_fortification`) | `golpe` | Maestro | Una grieta recta que corre por el suelo | Un golpe seco, medio segundo de nada, y la línea revienta entera |
+| Cadena de Rayo (`chain_lightning`) | `rayo` | Avanzado | Un rayo fino que va saltando | Toca a uno, se para, y salta al siguiente más flojo |
+| Descarga Eléctrica (`electric_dash`) | `rayo` | Principiante | Tu estela hecha rayo, de pie | Desapareces en chispas y sales por delante |
+| Paso Relámpago (`blink_step`) | `rayo` | Principiante | Un solo trazo entre dos siluetas tuyas | La primera se queda un instante y se apaga |
+| Nova de Escarcha (`frost_nova`) | `onda` | Avanzado | Corona de púas de hielo | Las púas crecen hacia fuera a tirones y se quedan |
+| Rugido de Nen (`nen_roar`) | `onda` | Maestro | Arcos que salen de la boca | Tres anillos de sonido, uno detrás de otro |
+| Impulso de Velocidad (`speed_burst`) | `cuerpo` | Principiante | Rayas atrás, a la altura de los pies | Dos remolinos en los tobillos mientras dura |
+| Refuerzo Muscular (`muscle_reinforce`) | `cuerpo` | Avanzado | Brazos y hombros más anchos, de aura | Se hinchan a golpes de corazón |
+| Curar con Galleta (`cookie_heal`) | `cuerpo` | Avanzado | Una galleta mordida | Se parte y las migas suben alrededor de ti |
+| Entrenamiento de Ko (`nen_regen_boost`) | `cuerpo` | Avanzado | Todo el aura en un solo puño, apretada | Se junta dos veces, la segunda más pequeña y más blanca |
 
 ### Lote 5
 
-| Hatsu | Parte de | Lo que lo distingue en negro | Cómo se mueve |
-|---|---|---|---|
-| Aguja de Alfileres (`pin_needle`) | `proyectil` | Cuatro alfileres con cabeza redonda | Se clavan en manos y pies, uno por salto |
-| Aguja Manipuladora (`needle_curse`) | `proyectil` | Una aguja con ojo y un hilo hasta tu dedo | Se clava en la frente y el hilo da tirones |
-| Aguja Hipnótica (`hypnotic_needle`) | `proyectil` | Una aguja que lleva una espiral | Se clava y la espiral gira despacio sobre su cabeza |
-| Lanzamiento Guiado (`spiritual_message`) | `proyectil` | Lo que llevas en la mano, envuelto en aura | Sale de punta y vuelve a tu mano dando vueltas |
-| Onda de Vacío (`nen_whisper`) | `proyectil` | Nada: solo aire doblado en anillos | El puño se para y el aire sale; todo se hunde hacia dentro antes de estallar |
-| Danza del Titiritero (`puppeteer_dance`) | `hilo` | Hilos finos de los diez dedos a cada uno | Mueves los dedos y ellos dan un paso a la vez |
-| Nube de Esporas (`spore_cloud`) | `zona` | Una nube con sombreros de seta | Caes de arriba, la sueltas y se posa despacio |
-| Polvo de Escamas (`scale_powder`) | `onda` | Escamas planas que brillan al girar | Se abren como un abanico y caen meciéndose |
-| Mano de Midas (`nen_insight`) | `cuerpo` | La víctima cubierta de placas de oro | El oro sube de los pies a la cabeza y se queda quieto |
-| Texture Surprise (`texture_surprise`) | `cuerpo` | Un pañuelo que te tapa de arriba abajo | Pasa por delante de ti y detrás ya no hay nadie |
-| Percepción de Minerales (`nen_vision`) | `cuerpo` | Un aro alrededor de los ojos | Se enciende y manda una línea que barre el suelo |
-| Copia de Nen (`nen_copy`) | `cuerpo` | Un libro abierto que pasa páginas | Se para en una, y la página sale volando con tu última técnica |
-| Lectura de Aura (`aura_reading`) | `cuerpo` | Una mira de tres aros sobre el otro | Los aros giran, encajan y se quedan puestos |
-| Gallery Fake (`gallery_fake`) | `conjuro` | Un bloque de luz al lado del de verdad | La mano izquierda toca y la derecha lo saca |
-| Copiar Objeto (`copy_object`) | `conjuro` | Dos veces lo mismo, uno en cada mano | El segundo se dibuja línea a línea desde la empuñadura |
+| Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
+|---|---|---|---|---|
+| Aguja de Alfileres (`pin_needle`) | `proyectil` | Principiante | Cuatro alfileres con cabeza redonda | Se clavan en manos y pies, uno por salto |
+| Aguja Manipuladora (`needle_curse`) | `proyectil` | Principiante | Una aguja con ojo y un hilo hasta tu dedo | Se clava en la frente y el hilo da tirones |
+| Aguja Hipnótica (`hypnotic_needle`) | `proyectil` | Avanzado | Una aguja que lleva una espiral | Se clava y la espiral gira despacio sobre su cabeza |
+| Lanzamiento Guiado (`spiritual_message`) | `proyectil` | Avanzado | Lo que llevas en la mano, envuelto en aura | Sale de punta y vuelve a tu mano dando vueltas |
+| Onda de Vacío (`nen_whisper`) | `proyectil` | Principiante | Nada: solo aire doblado en anillos | El puño se para y el aire sale; todo se hunde hacia dentro antes de estallar |
+| Danza del Titiritero (`puppeteer_dance`) | `hilo` | Maestro | Hilos finos de los diez dedos a cada uno | Mueves los dedos y ellos dan un paso a la vez |
+| Nube de Esporas (`spore_cloud`) | `zona` | Avanzado | Una nube con sombreros de seta | Caes de arriba, la sueltas y se posa despacio |
+| Polvo de Escamas (`scale_powder`) | `onda` | Avanzado | Escamas planas que brillan al girar | Se abren como un abanico y caen meciéndose |
+| Mano de Midas (`nen_insight`) | `cuerpo` | Maestro | La víctima cubierta de placas de oro | El oro sube de los pies a la cabeza y se queda quieto |
+| Texture Surprise (`texture_surprise`) | `cuerpo` | Avanzado | Un pañuelo que te tapa de arriba abajo | Pasa por delante de ti y detrás ya no hay nadie |
+| Percepción de Minerales (`nen_vision`) | `cuerpo` | Principiante | Un aro alrededor de los ojos | Se enciende y manda una línea que barre el suelo |
+| Copia de Nen (`nen_copy`) | `cuerpo` | Maestro | Un libro abierto que pasa páginas | Se para en una, y la página sale volando con tu última técnica |
+| Lectura de Aura (`aura_reading`) | `cuerpo` | Maestro | Una mira de tres aros sobre el otro | Los aros giran, encajan y se quedan puestos |
+| Gallery Fake (`gallery_fake`) | `conjuro` | Avanzado | Un bloque de luz al lado del de verdad | La mano izquierda toca y la derecha lo saca |
+| Copiar Objeto (`copy_object`) | `conjuro` | Avanzado | Dos veces lo mismo, uno en cada mano | El segundo se dibuja línea a línea desde la empuñadura |
 
 ### Lote 6
 
-| Hatsu | Parte de | Lo que lo distingue en negro | Cómo se mueve |
-|---|---|---|---|
-| Rayo vital (`rayo_vital`) | `rayo` | Un rayo liso con un corazón de luz en tu pecho | Se calienta: cada segundo más ancho y más blanco, y tú más apagado |
-| Control de sangre (`control_sangre`) | `hilo` | Gotas que flotan y se juntan en un látigo | Salen de ellos, giran en tu mano y vuelven afiladas |
-| Brazo de cable (`brazo_cable`) | `hilo` | Tu mano suelta con un cable trenzado | Sale con un golpe seco, agarra, y el cable se recoge girando |
-| Marea (`marea`) | `onda` | Una ola con cresta, no un aro | Se levanta de tus pies, avanza entera y rompe al final |
-| Aullido (`aullido`) | `onda` | La cabeza de un lobo de aura sobre la tuya | Echas la cabeza atrás y el aire tiembla en capas |
-| Mollogones del hambre (`mollogones`) | `conjuro` | Cuatro brazos flacos con boca en la palma | Salen de la espalda de dos en dos y no paran de buscar |
+| Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
+|---|---|---|---|---|
+| Rayo vital (`rayo_vital`) | `rayo` | Avanzado | Un rayo liso con un corazón de luz en tu pecho | Se calienta: cada segundo más ancho y más blanco, y tú más apagado |
+| Control de sangre (`control_sangre`) | `hilo` | Avanzado | Gotas que flotan y se juntan en un látigo | Salen de ellos, giran en tu mano y vuelven afiladas |
+| Brazo de cable (`brazo_cable`) | `hilo` | Avanzado | Tu mano suelta con un cable trenzado | Sale con un golpe seco, agarra, y el cable se recoge girando |
+| Marea (`marea`) | `onda` | Avanzado | Una ola con cresta, no un aro | Se levanta de tus pies, avanza entera y rompe al final |
+| Aullido (`aullido`) | `onda` | Avanzado | La cabeza de un lobo de aura sobre la tuya | Echas la cabeza atrás y el aire tiembla en capas |
+| Mollogones del hambre (`mollogones`) | `conjuro` | Avanzado | Cuatro brazos flacos con boca en la palma | Salen de la espalda de dos en dos y no paran de buscar |
 
 <!-- fin de las tablas -->

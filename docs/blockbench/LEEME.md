@@ -32,6 +32,7 @@ Cada postura tiene `.charge` (se mantiene mientras cargas) y `.release` (al solt
 | `mind` | La sien |
 | `ground` | La mano en el suelo |
 | `throw` | Mano atrás, para lanzar |
+| `slam` | El Big Bang Impact: el puño arriba, por encima de la cabeza, y al soltar baja hasta el suelo con todo el cuerpo |
 | `rock` | La Roca: un pie atrás y el brazo cargado con todo el peso. En primera persona el brazo lo pone ella |
 
 Qué técnica usa cada una está en `hatsu/CastFocus.java`. `waist` arrastra cabeza, tronco y brazos. Quien sea zurdo ve la

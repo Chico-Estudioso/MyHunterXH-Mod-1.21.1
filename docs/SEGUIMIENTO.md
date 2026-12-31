@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Recién hecho** | [El aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **el aspecto de los Hatsus por lotes**, y después las otras bestias. En el resto del mod, [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
+| **Recién hecho** | [Los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **el aspecto de los Hatsus por lotes** (toca el 2, lo que se conjura), y después las otras bestias. En el resto del mod, [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
 | **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289 y T300–T303 |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289, T300–T303 y T311–T329 |
 
 ## Cómo se lee
 
@@ -489,12 +489,12 @@ Fase 6 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 
 ### Bloque 37 — El aspecto de los Hatsus
 
-Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, costes ni alcances. Cómo se hacen, y qué distingue a cada uno: [`RECETA-HATSUS.md`](blockbench/RECETA-HATSUS.md). Un PR por lote.
+Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, costes ni alcances. **El rango manda en lo espectacular**: Principiante, Avanzado y Maestro. Cómo se hacen, y qué distingue a cada uno: [`RECETA-HATSUS.md`](blockbench/RECETA-HATSUS.md). Un PR por lote.
 
 | Código | Qué | Estado |
 |---|---|---|
 | HV0 | Receta, ocho plantillas, piezas comunes, scripts y los 68 ordenados por parecido | 🔀 #335 |
-| HV1 | Lote 1: las tres del Jajanken y sus vecinas, cadenas, chicle, rayo y dragón (11) | 🔨 La Roca, en el juego (🔀 #335). Las otras diez, sin empezar |
+| HV1 | Lote 1: las tres del Jajanken y sus vecinas, cadenas, chicle, rayo y dragón (11) | 🔀 Aprobado por el autor y en `main`: la Roca en #335 y las otras diez en #336 |
 | HV2 | Lote 2: lo que se conjura (11) | ⬜ |
 | HV3 | Lote 3: lo que se lanza (14) | ⬜ |
 | HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | ⬜ |
@@ -836,6 +836,15 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T314 | El suelo que se abre | #335 | 🔀 | El cráter llega un cuarto de segundo después del daño. ¿Se siente a la vez que el golpe? |
 | T315 | El temblor y los sonidos de la Roca | #335 | 🔀 | ¿Sobran, o están bien? El temblor se baja en «Efectos de distorsión» de Minecraft |
 | T316 | La Roca de otro jugador, y con In | #335 | 🔀 | Con alguien al lado: ¿la ve? Y escondida con In, ¿deja de verla quien no lleva Gyo? |
+| T317 | Big Bang Impact y Dragón Dive | #336 | 🔀 | **Lo más importante.** ¿Son ahora los más espectaculares, también al cargarlos? ¿Va bien el juego mientras duran? |
+| T318 | El empujón del Big Bang Impact | #336 | 🔀 | El daño llega con el puño y el empujón, con la explosión, 0,4 s después. ¿Se siente bien? |
+| T319 | Las Tijeras y el Estallido de Aura | #336 | 🔀 | ¿El corte y la cúpula llegan hasta donde pegan? |
+| T320 | La Palma del Rayo | #336 | 🔀 | Mantenerla contra uno y contra tres. ¿Se nota cada golpe? ¿Se corta al soltar? |
+| T321 | Las tres cadenas | #336 | 🔀 | Cadena de Nen, Cadena del Juicio y Varita del Choque. ¿Se distinguen de lejos? La Varita, sin dar el segundo toque: ¿se va bien? |
+| T322 | El chicle | #336 | 🔀 | Bungee Gum contra una pared y contra alguien. El Tirón, con quien se mueve |
+| T323 | Los diez por tus ojos | #336 | 🔀 | **¿Alguno tapa la mira?** |
+| T324 | Lo que suenan | #336 | 🔀 | ¿Alguno cansa al repetirlo? |
+| T325 | Los gestos que cambian | #336 | 🔀 | Estallido de Aura, Big Bang Impact, Cadena de Nen y Varita del Choque |
 | T326 | Los dieciséis objetos en la mano | #337 | 🔀 | Cogerlos uno a uno, también en la izquierda. ¿Se reconocen? ¿Alguno estorba para apuntar o para jugar? |
 | T327 | Lo que se mueve | #337 | 🔀 | Teléfono, ordenador, Brújula sin Norte, Copa y Ojo de Aura. ¿Va a buen ritmo o distrae? |
 | T328 | En la mano de otro, en un marco y en el suelo | #337 | 🔀 | ¿Van cogidos por donde toca? |
@@ -855,7 +864,23 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Decidido:** la brújula del Sin Nombre no lleva el signo de la Asociación detrás, sino una placa con el nombre rayado.
 - **Decidido:** no dependen de `visuals_3d`. Si el autor lo quiere, se añade.
 - **Sin comprobar:** jugarlo. Las fotos las saca la nube: [`CAPTURAS-PENDIENTES.md`](CAPTURAS-PENDIENTES.md#los-objetos-en-la-mano).
-- **Sin probar por el autor:** T326–T329.
+- **Visto en las fotos de la CI:** en la mano, en marcos y en el suelo. En el inventario, por la barra de abajo: son los dibujos de siempre.
+- **Aprobado por el autor.** Espera a que lo juegue: T326–T329.
+
+### 2026-12-31 — Los otros diez del lote 1 (#336)
+
+- **Pedido por el autor:** más épico el Big Bang Impact, sobre todo su carga.
+- **Decidido por el autor:** el rango manda en lo espectacular. Maestro, súper espectacular; Avanzado, siempre mejor que Principiante y nunca mejor que Maestro; y todas con su toque propio.
+- **Hecho:** los diez, con su dibujo, siete modelos, sonidos y gesto. El Big Bang Impact y el Dragón Dive, rehechos después de verlos el autor.
+- **Hecho:** la regla está en [la receta](blockbench/RECETA-HATSUS.md#cuánto-espectáculo) y en `AGENTS.md`, y `ficha.py` dice el rango de cada uno y con cuáles compararlo.
+- **Repasado con esa regla:** los dos del chicle, que son de Avanzado y se veían peor que la Roca. Ahora se estampan, cuelgan en red y levantan el suelo.
+- **Visto en las fotos de la CI y arreglado:** al salir el Dragón Dive, un aro de aire tapaba la mira de quien lo lanza.
+- **Hecho:** el servidor avisa de todo lo que pasa con `HatsuLook.blow`: a quién da, a cuántos, si va por el aire, el segundo toque y cada golpe de los que se mantienen. Vale para los lotes que quedan.
+- **Hecho:** quien tiene `visuals_3d` apagado se lo dice al servidor, que solo a esa persona le manda las chispas de antes.
+- **Cambia sin tocar números:** el empujón y el cráter del Big Bang Impact llegan con la explosión, 8 ticks después del golpe. El daño, igual y a la vez que antes.
+- **Las fotos de los Hatsus van en su propio trabajo de la CI**, `hatsus`: crecerá con cada lote y no retrasa a los demás.
+- **Sin comprobar:** jugarlos, y verlos entre dos jugadores en red.
+- **Aprobado por el autor y en `main`.** Espera a que lo juegue: T317–T325.
 
 ### 2026-12-30 — La Roca, dentro del juego (#335)
 

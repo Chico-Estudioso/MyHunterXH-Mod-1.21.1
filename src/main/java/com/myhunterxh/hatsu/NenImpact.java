@@ -36,6 +36,9 @@ import java.util.List;
  */
 public final class NenImpact {
 
+    /** Lo que encadena el Conjurador, en ticks. */
+    public static final int CHAINED = 100;
+
     private NenImpact() {}
 
     /**
@@ -45,11 +48,11 @@ public final class NenImpact {
      */
     public static void apply(ServerLevel level, Vec3 pos, NenType type, ServerPlayer source, float power) { apply(level, pos, type, source, power, false); }
 
-    /** @param drawn el golpe ya tiene su propio dibujo: aquí solo lo que hace, sin chispas ni cráter */
+    /** @param drawn el golpe ya tiene su propio dibujo: las chispas, solo para quien no lo vea, y el cráter va por su cuenta */
     public static void apply(ServerLevel level, Vec3 pos, NenType type, ServerPlayer source, float power, boolean drawn) {
         int color = type.getColor();
         double radius = Math.min(6.0, 2.0 + power * 0.2);
-        if (!drawn) burst(level::sendParticles, pos, color, power);
+        sparks(drawn, () -> burst(level, pos, color, power));
 
         List<LivingEntity> targets = Aim.near(level, pos, radius, source);
         if (source != null) {
@@ -61,10 +64,8 @@ public final class NenImpact {
         switch (type) {
             case ENHANCER -> {
                 for (LivingEntity t : targets) push(t, pos, 1.3 + power * 0.05);
-                if (!drawn) {
-                    HatsuImpact.crater(level, BlockPos.containing(pos));
-                    slam(level::sendParticles, pos, color, power);
-                }
+                if (!drawn) HatsuImpact.crater(level, BlockPos.containing(pos));
+                sparks(drawn, () -> slam(level, pos, color, power));
             }
             case EMITTER -> {
                 HatsuImpact.blast(level, pos);
@@ -78,20 +79,21 @@ public final class NenImpact {
                 ElementAffinity aff = source != null
                         ? NenCapabilityProvider.get(source).getElementAffinity() : ElementAffinity.NONE;
                 HatsuImpact.elementalGround(level, pos, aff != null ? aff : ElementAffinity.NONE);
-                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.x, pos.y, pos.z, 24, 0.5, 0.5, 0.5, 0.1);
+                sparks(drawn, () -> level.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.x, pos.y, pos.z, 24, 0.5, 0.5, 0.5, 0.1));
                 for (LivingEntity t : targets) {
                     t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 2));
                 }
             }
             case CONJURER -> {
-                level.sendParticles(Dust.of(color, 1.2F), pos.x, pos.y, pos.z,
-                        20, 0.6, 0.6, 0.6, 0.02);
-                // Firma: círculo de conjuro (anillo del color) + destellos, como cadenas ancladas.
-                groundRing(level::sendParticles, pos, Dust.of(color, 1.3F), 2.0, 28);
-                level.sendParticles(ParticleTypes.ENCHANTED_HIT, pos.x, pos.y + 0.5, pos.z, 10, 0.5, 0.5, 0.5, 0.0);
+                sparks(drawn, () -> {
+                    level.sendParticles(Dust.of(color, 1.2F), pos.x, pos.y, pos.z, 20, 0.6, 0.6, 0.6, 0.02);
+                    // Firma: círculo de conjuro (anillo del color) + destellos, como cadenas ancladas.
+                    groundRing(level, pos, Dust.of(color, 1.3F), 2.0, 28);
+                    level.sendParticles(ParticleTypes.ENCHANTED_HIT, pos.x, pos.y + 0.5, pos.z, 10, 0.5, 0.5, 0.5, 0.0);
+                });
                 for (LivingEntity t : targets) {
-                    t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 5));
-                    t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 2));
+                    t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, CHAINED, 5));
+                    t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, CHAINED, 2));
                 }
             }
             case MANIPULATOR -> {
@@ -117,33 +119,38 @@ public final class NenImpact {
         }
     }
 
+    private static void sparks(boolean drawn, Runnable what) {
+        if (drawn) HatsuLook.before(what);
+        else what.run();
+    }
+
     /** Las chispas de cualquier golpe, del color de su tipo. */
-    public static void burst(HatsuLook.Sparks out, Vec3 pos, int color, float power) {
+    private static void burst(ServerLevel level, Vec3 pos, int color, float power) {
         double radius = Math.min(6.0, 2.0 + power * 0.2);
         // Estallido común del color del tipo.
-        out.send(Dust.of(color, 1.6F), pos.x, pos.y, pos.z,
+        level.sendParticles(Dust.of(color, 1.6F), pos.x, pos.y, pos.z,
                 Math.min(60, 20 + (int) (power * 3)), 0.4, 0.4, 0.4, 0.02);
         // Resplandor del impacto: un orbe grande central + una corona de orbes pequeños del color.
         float glowScale = 0.9F + Math.min(1.0F, power * 0.05F);
-        out.send(new com.myhunterxh.particle.GlowParticleOptions(color, glowScale),
+        level.sendParticles(new com.myhunterxh.particle.GlowParticleOptions(color, glowScale),
                 pos.x, pos.y, pos.z, 1, 0.0, 0.0, 0.0, 0.0);
-        out.send(new com.myhunterxh.particle.GlowParticleOptions(color, 0.45F),
+        level.sendParticles(new com.myhunterxh.particle.GlowParticleOptions(color, 0.45F),
                 pos.x, pos.y, pos.z, Math.min(12, 4 + (int) power), 0.45, 0.45, 0.45, 0.02);
         // Destellos que saltan del impacto: rematan el golpe con "brillitos" del color del tipo.
-        out.send(new com.myhunterxh.particle.SparkParticleOptions(color, 0.5F),
+        level.sendParticles(new com.myhunterxh.particle.SparkParticleOptions(color, 0.5F),
                 pos.x, pos.y, pos.z, Math.min(20, 8 + (int) (power * 1.5)), 0.2, 0.2, 0.2, 0.25);
         // Onda de choque: un anillo expansivo del color del tipo, con radio según la potencia.
-        out.send(new com.myhunterxh.particle.WaveParticleOptions(color, (float) (2.0 + radius)),
+        level.sendParticles(new com.myhunterxh.particle.WaveParticleOptions(color, (float) (2.0 + radius)),
                 pos.x, pos.y, pos.z, 1, 0.0, 0.0, 0.0, 0.0);
     }
 
     /** Las del puñetazo del Potenciador. */
-    public static void slam(HatsuLook.Sparks out, Vec3 pos, int color, float power) {
-        out.send(ParticleTypes.EXPLOSION, pos.x, pos.y, pos.z, 1, 0.0, 0.0, 0.0, 0.0);
+    private static void slam(ServerLevel level, Vec3 pos, int color, float power) {
+        level.sendParticles(ParticleTypes.EXPLOSION, pos.x, pos.y, pos.z, 1, 0.0, 0.0, 0.0, 0.0);
         // Firma: onda de impacto en el suelo del color del tipo (golpe físico).
-        groundRing(out, pos, Dust.of(color, 1.8F), Math.min(4.0, 1.5 + power * 0.1), 24);
+        groundRing(level, pos, Dust.of(color, 1.8F), Math.min(4.0, 1.5 + power * 0.1), 24);
         // Anillo expansivo tumbado en el suelo: refuerza el "slam" físico del Potenciador.
-        out.send(new com.myhunterxh.particle.WaveParticleOptions(color, (float) (2.5 + power * 0.1), true),
+        level.sendParticles(new com.myhunterxh.particle.WaveParticleOptions(color, (float) (2.5 + power * 0.1), true),
                 pos.x, pos.y + 0.1, pos.z, 1, 0.0, 0.0, 0.0, 0.0);
     }
 
@@ -154,13 +161,13 @@ public final class NenImpact {
     }
 
     /** Anillo horizontal de partículas a ras de suelo: firma de impacto en el terreno. */
-    private static void groundRing(HatsuLook.Sparks out, Vec3 center, net.minecraft.core.particles.ParticleOptions particle,
+    private static void groundRing(ServerLevel level, Vec3 center, net.minecraft.core.particles.ParticleOptions particle,
                                    double radius, int points) {
         for (int i = 0; i < points; i++) {
             double a = (Math.PI * 2.0 * i) / points;
             double x = center.x + Math.cos(a) * radius;
             double z = center.z + Math.sin(a) * radius;
-            out.send(particle, x, center.y + 0.1, z, 1, 0.0, 0.0, 0.0, 0.0);
+            level.sendParticles(particle, x, center.y + 0.1, z, 1, 0.0, 0.0, 0.0, 0.0);
         }
     }
 }

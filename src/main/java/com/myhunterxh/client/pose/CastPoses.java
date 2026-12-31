@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.client.aura.AuraRenderer;
+import com.myhunterxh.client.hatsu.Looks;
 import com.myhunterxh.client.render.hatsu.HatsuRenderer;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.hatsu.CastFocus;
@@ -72,6 +73,8 @@ public final class CastPoses {
         boolean announcedFull;
         long expires = Long.MAX_VALUE;
         ChargeSound sound;
+        /** Suelta un Hatsu con su propio aspecto que venía cargando: pasa de una cosa a otra de golpe, como el dibujo. */
+        boolean snaps;
     }
 
     /**
@@ -135,15 +138,20 @@ public final class CastPoses {
             return;
         }
         if (s == null) STATES.put(p.entityId(), s = new State());
+        boolean charged = s.phase == Phase.CHARGE;
         begin(s, p.phase());
         s.focus = p.focus();
         s.type = p.nenType();
         s.color = p.color();
         s.full = Math.max(1.0F, p.ticks());
-        // Suelta la Roca un tick por delante, como ella: el puño y lo que lleva encima salen a la vez.
-        if (s.phase == Phase.RELEASE && s.focus == CastFocus.ROCK) s.start = ticks - 1;
+        // Lo suelta un tick por delante, como su dibujo: el puño y lo que lleva encima salen a la vez.
+        if (s.phase == Phase.RELEASE && HatsuRenderer.isOn() && Looks.of(p.technique()) != null) {
+            s.start = ticks - 1;
+            s.snaps = charged;
+        }
         if (!p.technique().isEmpty() && mc.level != null && mc.level.getEntity(p.entityId()) instanceof Player caster) {
             if (p.phase() == Phase.RELEASE) HatsuRenderer.release(caster);
+            else if (p.phase() == Phase.CHANNEL) HatsuRenderer.channel(caster, p.technique(), p.color());
             else HatsuRenderer.charge(caster, p.technique(), p.color(), s.full);
         }
     }
@@ -157,7 +165,8 @@ public final class CastPoses {
         s.type = cap.getNenType();
         s.color = tech instanceof CustomHatsuTechnique custom ? custom.data().accentColor() : s.type.getColor();
         s.full = Math.max(1.0F, full);
-        HatsuRenderer.charge(player, tech.id(), s.color, s.full);
+        if (phase == Phase.CHANNEL) HatsuRenderer.channel(player, tech.id(), s.color);
+        else HatsuRenderer.charge(player, tech.id(), s.color, s.full);
     }
 
     /** Ha soltado la tecla: el servidor dirá si salió o no. */
@@ -180,6 +189,7 @@ public final class CastPoses {
         s.fromEnergy = now == null ? 0.0F : now.energy;
         s.phase = phase;
         s.start = ticks;
+        s.snaps = false;
         s.announcedFull = false;
         s.expires = Long.MAX_VALUE;
     }
@@ -275,6 +285,7 @@ public final class CastPoses {
             s.fromHands = chargeHands.sample(full / 20.0F);
             s.fromWeight = 1.0F;
             s.fromEnergy = 1.0F;
+            s.snaps = focus == CastFocus.ROCK;
         }
         return at(s, t, ticks + Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false));
     }
@@ -348,7 +359,7 @@ public final class CastPoses {
             }
         }
         Pose bodyPose = b.sample(sec), handsPose = h.sample(sec);
-        if (t < BLEND_IN && !(s.phase == Phase.RELEASE && s.focus == CastFocus.ROCK)) {
+        if (t < BLEND_IN && !s.snaps) {
             float in = t / BLEND_IN;
             if (s.fromBody != null && s.fromWeight > 0.0F) {
                 bodyPose = s.fromBody.blend(bodyPose, in);

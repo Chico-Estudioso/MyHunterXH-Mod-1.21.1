@@ -1,0 +1,66 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.bungee",
+				"texture_width": 128,
+				"texture_height": 64,
+				"visible_bounds_width": 7,
+				"visible_bounds_height": 2.5,
+				"visible_bounds_offset": [0, 0.75, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "cord",
+					"parent": "root",
+					"pivot": [0, 8, 0],
+					"cubes": [
+						{"origin": [-3, 5, -4], "size": [6, 6, 8], "uv": [88, 14]}
+					]
+				},
+				{
+					"name": "knob",
+					"parent": "root",
+					"pivot": [0, 8, -14],
+					"cubes": [
+						{"origin": [-4, 4, -18], "size": [8, 8, 8], "uv": [0, 0]},
+						{"origin": [-5, 5, -17], "size": [10, 6, 6], "uv": [0, 16]},
+						{"origin": [-3, 3, -17], "size": [6, 10, 6], "uv": [64, 0]},
+						{"origin": [-3, 5, -19], "size": [6, 6, 10], "uv": [32, 0]}
+					]
+				},
+				{
+					"name": "splat",
+					"parent": "root",
+					"pivot": [-30, 8, 0],
+					"cubes": [
+						{"origin": [-36, 2.5, -1.5], "size": [12, 11, 3], "uv": [88, 0]},
+						{"origin": [-33.5, 5, 0.1], "size": [7, 6, 3], "uv": [56, 16]},
+						{"origin": [-41, 9, -1.4], "size": [8, 4, 2], "pivot": [-37, 11, -0.4], "rotation": [0, 0, 24], "uv": [32, 26]},
+						{"origin": [-27.1, 7.6, -1.4], "size": [9, 4, 2], "pivot": [-22.6, 9.6, -0.4], "rotation": [0, 0, -12], "uv": [56, 25]},
+						{"origin": [-37, -2, -1.4], "size": [4, 8, 2], "pivot": [-35, 2, -0.4], "rotation": [0, 0, 30], "uv": [32, 16]},
+						{"origin": [-27.4, -3.5, -1.4], "size": [4, 9, 2], "pivot": [-25.4, 1, -0.4], "rotation": [0, 0, -22], "uv": [116, 14]},
+						{"origin": [-33, 11.6, -1.4], "size": [4, 8, 2], "pivot": [-31, 15.6, -0.4], "rotation": [0, 0, -8], "uv": [44, 16]},
+						{"origin": [-25.5, 12.5, -1.1], "size": [3, 5, 1], "pivot": [-24, 15, -0.6], "rotation": [0, 0, 40], "uv": [78, 23]},
+						{"origin": [-41.9, 12.9, -1.1], "size": [3, 3, 1], "uv": [0, 28]},
+						{"origin": [-20.5, 2.5, -1.1], "size": [3, 3, 1], "uv": [8, 28]}
+					]
+				},
+				{
+					"name": "drip",
+					"parent": "root",
+					"pivot": [-30, 8, -14],
+					"cubes": [
+						{"origin": [-31, 5.5, -15], "size": [2, 5, 2], "uv": [76, 16]},
+						{"origin": [-31.5, 3.1, -15.5], "size": [3, 3, 3], "uv": [116, 25]}
+					]
+				}
+			]
+		}
+	]
+}
