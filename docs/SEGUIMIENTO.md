@@ -489,7 +489,7 @@ Fase 6 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 
 ### Bloque 37 — El aspecto de los Hatsus
 
-Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, costes ni alcances. **Cuanto más cara y fuerte, más espectacular**, en cuatro niveles. Cómo se hacen, y qué distingue a cada uno: [`RECETA-HATSUS.md`](blockbench/RECETA-HATSUS.md). Un PR por lote.
+Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, costes ni alcances. **El rango manda en lo espectacular**: Principiante, Avanzado y Maestro. Cómo se hacen, y qué distingue a cada uno: [`RECETA-HATSUS.md`](blockbench/RECETA-HATSUS.md). Un PR por lote.
 
 | Código | Qué | Estado |
 |---|---|---|
@@ -853,9 +853,12 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 
 ### 2026-12-31 — Los otros diez del lote 1 (#336)
 
-- **Pedido por el autor:** más épico el Big Bang Impact, sobre todo su carga, y desde ahora una regla: cuanto más cara y fuerte sea una técnica, más espectacular se tiene que ver.
+- **Pedido por el autor:** más épico el Big Bang Impact, sobre todo su carga.
+- **Decidido por el autor:** el rango manda en lo espectacular. Maestro, súper espectacular; Avanzado, siempre mejor que Principiante y nunca mejor que Maestro; y todas con su toque propio.
 - **Hecho:** los diez, con su dibujo, siete modelos, sonidos y gesto. El Big Bang Impact y el Dragón Dive, rehechos después de verlos el autor.
-- **Hecho:** la regla está en [la receta](blockbench/RECETA-HATSUS.md#cuánto-espectáculo), en cuatro niveles, y `ficha.py` dice el de cada uno.
+- **Hecho:** la regla está en [la receta](blockbench/RECETA-HATSUS.md#cuánto-espectáculo) y en `AGENTS.md`, y `ficha.py` dice el rango de cada uno y con cuáles compararlo.
+- **Repasado con esa regla:** los dos del chicle, que son de Avanzado y se veían peor que la Roca. Ahora se estampan, cuelgan en red y levantan el suelo.
+- **Visto en las fotos de la CI y arreglado:** al salir el Dragón Dive, un aro de aire tapaba la mira de quien lo lanza.
 - **Hecho:** el servidor avisa de todo lo que pasa con `HatsuLook.blow`: a quién da, a cuántos, si va por el aire, el segundo toque y cada golpe de los que se mantienen. Vale para los lotes que quedan.
 - **Hecho:** quien tiene `visuals_3d` apagado se lo dice al servidor, que solo a esa persona le manda las chispas de antes.
 - **Cambia sin tocar números:** el empujón y el cráter del Big Bang Impact llegan con la explosión, 8 ticks después del golpe. El daño, igual y a la vez que antes.

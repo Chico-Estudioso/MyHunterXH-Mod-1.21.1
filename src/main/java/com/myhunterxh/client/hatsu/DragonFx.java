@@ -54,7 +54,7 @@ public final class DragonFx extends HatsuFx {
 
         // Sale de las manos: el fogonazo y dos aros de aire de pie, uno detrás de otro.
         flash(s, c, hand, c.mine ? 0.5 : 1.7, 0.2, 9, c.t - LEAVE * 0.5);
-        for (int k = 0; k < 2; k++) if (c.t > LEAVE + 0.07 * k && c.t < LEAVE + 0.07 * k + 0.45) wave(s, c, add(hand, way.way, 1.0 + 2.6 * k), scaled(way.side, 2.6 - 0.6 * k), scaled(way.up, 2.6 - 0.6 * k), c.t - LEAVE - 0.07 * k, 0.9);
+        for (int k = c.mine ? 1 : 0; k < 2; k++) if (c.t > LEAVE + 0.07 * k && c.t < LEAVE + 0.07 * k + (c.mine ? 0.16 : 0.45)) wave(s, c, add(hand, way.way, 1.0 + 2.6 * k), scaled(way.side, 2.6 - 0.6 * k), scaled(way.up, 2.6 - 0.6 * k), c.t - LEAVE - 0.07 * k, 0.9);
         if (c.t > LEAVE && c.t < LEAVE + 0.8) ring(s, c.feet, 14, 0.5, 2.4, 0.38, 0xA8977F, 3, (c.t - LEAVE) / 0.8);
         if (c.struck == null || after < BITE) return;
         flash(s, c, goal, 2.0, 1.2, 1, after - BITE);
