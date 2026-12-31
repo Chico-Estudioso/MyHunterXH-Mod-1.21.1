@@ -25,6 +25,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.locale.Language;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -169,7 +170,7 @@ public final class DossierTests {
                     jenny = cap().getJenny();
                 }
                 case SET -> set(it);
-                case NONE -> end();
+                case NONE -> { if (ticks - since > 5) end(); } // lo recoge un tick después
             }
         }
 
@@ -276,7 +277,7 @@ public final class DossierTests {
             }
             p.setHealth(p.getMaxHealth());
             last = p.getHealth();
-            check(ticks < LONG / 2 - 200, who + (knows ? " sabiendo" : " sin saber") + ": no se acaba nunca");
+            check(ticks < LONG / 2 - 200, who + (knows ? " sabiendo" : " sin saber") + ": no se acaba nunca. " + how());
             if (!state().isOpen()) {
                 over();
                 return;
@@ -310,6 +311,17 @@ public final class DossierTests {
             swing(foe);
             swings++;
             if (knows && who == Rogue.PELL) p.getInventory().selected = 3 - p.getInventory().selected;
+        }
+
+        /** Cómo iba la pelea, para cuando no se acaba. */
+        String how() {
+            StringBuilder s = new StringBuilder(swings + " espadazos, con " + p.getMainHandItem() + " (" + Math.round(p.getAttributeValue(Attributes.ATTACK_DAMAGE)) + ") y " + p.getActiveEffects());
+            s.append(", en ").append(cap().getActiveTechnique()).append(" con ").append(Math.round(cap().getCurrentAura())).append(" de aura");
+            if (Dossiers.scene(p) instanceof Ambush it && it.duel() != null) {
+                s.append(", ").append(it.duel().phase());
+                for (CastEntity f : it.duel().foes()) s.append(String.format(Locale.ROOT, ", %s con %.0f de %.0f a %.1f bloques", f.cast(), f.getHealth(), f.getMaxHealth(), f.distanceTo(p)));
+            }
+            return s.toString();
         }
 
         void over() {

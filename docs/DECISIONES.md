@@ -20,13 +20,9 @@ Hoy todo eso lo cuenta el Primero, así que **no se toca ningún texto del juego
 | **K4** | PilarDeath: ¿dónde está, y por qué vas a él? | Lo cuentas tú. Mientras, el segundo renacer sigue como hoy |
 | **K5** | Del tercer renacer en adelante, y las puertas del Continente, que hoy son del Primero, ¿qué hago? | Se quedan como están hasta que decidas dónde sale él |
 
-## 2. La tercera opción al acabar una trama
+## 2. La tercera opción al acabar una trama ✅
 
-Al completar una se elige **Pegaso, Hidra u otra recompensa que valga lo mismo**, para quien ya las tenga, haya hecho el vínculo exclusivo o no las quiera (2026-12-31). Todo, en **[`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md#el-premio-de-acabar-una-trama-)**.
-
-| | Pregunta | Por defecto |
-|---|---|---|
-| **TR7** | ¿Qué lleva esa tercera? | 5 fichas de Gacha y un Vial de Aura Máxima. Con el vínculo hecho, además, 10 de afecto con tu pareja |
+Decidida del todo (TR6 y TR7, 2026-12-31). Está en [`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md#el-premio-de-acabar-una-trama-) y se construye cuando la colección de bestias (#341) esté en el juego.
 
 ## 3. Las bestias que hablan ⏸️
 
@@ -52,7 +48,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 | Qué | Por qué importa |
 |---|---|
-| **MO3 · Ocho Hatsus que no enseña nadie** | Paso Relámpago, Lanza de Sangre, Nova de Escarcha, Tormenta de Golpeos, Campo de Llamas, Pozo de Gravedad, Cadena de Rayo y Lluvia de Estrellas solo salen como premio de La Vena. Cada instructor enseña tres y en sus pantallas no cabe una más. **Por defecto:** hago sitio para una cuarta y los reparto entre los de su tipo y rango |
+| **MO3 · Ocho Hatsus que no enseña nadie** | Solo salen como premio de La Vena. Cada instructor enseña tres y en sus pantallas no cabe una más. **Propuesta:** sitio para una cuarta, y uno a cada uno: Paso Relámpago (Killua), Cadena de Rayo (Silva), Nova de Escarcha (Hisoka), Tormenta de Golpeos (Biscuit), Campo de Llamas (Razor), Lanza de Sangre (Leorio), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging) |
 | **«No hay campana a la vista»** | Es lo que se lee al empezar su combate, y encima del altar hay una de treinta bloques. ¿Cambio el texto? Yo diría que sí |
 | **¿Se ve a las Calamidades antes de pelear?** | Hoy no: salen cuando se hunde la tarima. Podrían estar ahí dormidas al llegar. Yo las pondría dormidas |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
@@ -62,20 +58,18 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 ## 6. Que gane quien mejor usa el Nen
 
-Cubrirse gana a pegar, el Ko gana a cubrirse y pegar gana al Ko. Todo, con cuentas, en **[`PROPUESTA-MAESTRIA.md`](PROPUESTA-MAESTRIA.md)**: basta leer los puntos 2, 4 y 7. No se construye nada hasta que contestes.
+Cubrirse gana a pegar, el Ko gana a cubrirse y pegar gana al Ko. Todo, con cuentas, en **[`PROPUESTA-MAESTRIA.md`](PROPUESTA-MAESTRIA.md)**: basta leer los puntos 2, 4 y 7. El 2026-12-31 el autor contestó cuatro de las cinco. Falta esta.
 
 | | Pregunta | Por defecto |
 |---|---|---|
-| **ME6** | Entre personas, ¿ningún golpe quita más de media vida? | Sí |
-| **ME7** | Con el Ko cargado, ¿el cuerpo se queda sin defensa, como en la serie? | Sí, contra personas y contra los pocos rivales que cambian de postura |
-| **ME8** | ¿La parada sirve también contra enemigos corrientes? | Sí. Contra jefes, Examen, capítulos y expedientes, no |
-| **ME9** | ¿Qué rivales cambian de postura? | Los de su punto 3, y ningún jefe |
 | **ME10** | ¿Bien unas 7 u 8 horas de pelea para dominar una técnica? Es una estimación | Sí, y se ajusta al jugarlo |
 
 ## Cerradas hace poco
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
+- ✅ **ME6 a ME9** (2026-12-31): entre personas **no** hay tope de media vida, y alguien muy superior puede tumbarte de un golpe. Con el Ko cargado el cuerpo se queda sin defensa, la parada vale contra enemigos corrientes, y solo cambian de postura los rivales de la propuesta.
+- ✅ **TR7** (2026-12-31): la tercera recompensa de una trama son 5 fichas de Gacha y un Vial de Aura Máxima, y 10 de afecto con tu pareja si ya hay vínculo.
 - ✅ **AN1–AN3, SH1–SH5, MO1, MO2 y ME1–ME5:** aprobado [`PROPUESTA-COMBATE-Y-MODULOS.md`](PROPUESTA-COMBATE-Y-MODULOS.md), en su orden. Las técnicas de *My Hero Academia* siguen apartadas.
 - ✅ **R4, R9, R10 y R11:** las aldeas escondidas, una forma por persona, gente en el Continente y los asaltos solo a la casa que se registra. En [`PROPUESTA-RAZAS-Y-MUNDO.md`](PROPUESTA-RAZAS-Y-MUNDO.md).
 - ✅ **L3 a L6:** la gente recuerda auras y no caras, tu clan te reconoce por el estandarte, las siluetas de lo que viene, y Mauro, seco y con guasa. La **L2**, el cebo, se vuelve a preguntar en la K2, porque ha cambiado de dueño.

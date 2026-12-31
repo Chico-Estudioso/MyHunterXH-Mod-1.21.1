@@ -34,7 +34,7 @@ Con el grado I, en el Tablón y en el Ordenador hay **expedientes**, al lado de 
 | **Mirta Oscos**, «Apagón» | Un pueblo entero se despertó sin una sola vela | A oscuras nadie la ve. Con luz, es una persona normal | Llenar el sitio de antorchas antes de que llegue |
 | **Corvin Haze**, «Siete Puertas» | Lo han visto entrar en una celda. Salir, no | Aparece donde haya dejado su marca | Buscar las marcas con el Gyo y romperlas |
 | **Los Varela**, tres hermanos | Discuten hasta en mitad de un atraco | Lo que le haces a uno lo sufre el que esté más lejos | Juntarlos |
-| **Ágata Roen**, «La Estatua» | Cobra peaje en un puente. El puente no es suyo | Dentro de su círculo nadie puede con ella | Sacarla de ahí |
+| **Ágata Roen**, «La Estatua» | Cobra peaje en un puente. El puente no es suyo | Dentro de su círculo casi no le duele | Sacarla de ahí |
 | **Lucio Merk**, «El Usurero» | Le debes dinero. Todavía no lo sabes | Cada golpe que falla se lo guarda para el siguiente | Dejarle acertar uno pequeño |
 | **Sol Abarca**, «La Segunda» | Quedó segunda en todo lo que hizo. Un día decidió que todo pasara dos veces | Lo que le das vuelve, un momento después, al sitio desde el que se lo diste | Pegar y moverse. **Solo sale a quien ha acabado esta trama** |
 

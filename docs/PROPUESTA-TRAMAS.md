@@ -46,7 +46,7 @@ Reglas para empezar, todas con lo que el mod ya sabe hacer:
 | **La del farol** | A oscuras nadie la ve. Con luz, es una persona normal | Llenar el sitio de antorchas antes de que llegue |
 | **El de las siete puertas** | Aparece donde haya dejado su marca | Buscar las marcas con el Gyo y romperlas |
 | **Los tres hermanos** | Lo que le haces a uno lo sufre el que esté más lejos | Juntarlos |
-| **La que no se mueve** | Dentro de su círculo nadie puede con ella | Sacarla de ahí |
+| **La que no se mueve** | Dentro de su círculo casi no le duele | Sacarla de ahí |
 | **El que cobra** | Cada golpe que falla se lo guarda para el siguiente | Dejarle acertar uno pequeño |
 
 ### La trama

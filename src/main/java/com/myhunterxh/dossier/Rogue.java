@@ -31,7 +31,7 @@ public enum Rogue {
     HAZE(2, 3, NenType.EMITTER, Hour.ANY, DoorsDuel::new, Cast.HAZE),
     /** Lo que le haces a uno lo sufre el que esté más lejos. */
     VARELA(2, 2, NenType.MANIPULATOR, Hour.ANY, BrothersDuel::new, Cast.BRUNO, Cast.BLAS, Cast.BENITO),
-    /** Dentro de su círculo nadie puede con ella. */
+    /** Dentro de su círculo casi no le duele. */
     ROEN(3, 4, NenType.ENHANCER, Hour.ANY, StillDuel::new, Cast.ROEN),
     /** Cada golpe que falla se lo guarda para el siguiente. */
     MERK(3, 4, NenType.SPECIALIST, Hour.ANY, DebtDuel::new, Cast.MERK),

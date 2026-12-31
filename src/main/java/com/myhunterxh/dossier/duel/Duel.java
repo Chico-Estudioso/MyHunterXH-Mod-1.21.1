@@ -4,7 +4,6 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.dossier.Ambush;
 import com.myhunterxh.dossier.Rogue;
 import com.myhunterxh.entity.CastEntity;
-import com.myhunterxh.nen.NenType;
 import com.myhunterxh.plot.Cast;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -17,8 +16,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * El combate contra quien muerde el cebo, con su regla. Pelea como un enemigo corriente de los que le tocan a quien caza, y la regla decide cuánto le quita cada
- * golpe. Sin saberla se le puede ganar igual, y cuesta alrededor del doble: lo mide {@code DossierTests}.
+ * El combate contra quien muerde el cebo, con su regla. Pega y aguanta como un enemigo corriente de los que le tocan a quien caza, sin más técnicas que su regla, que
+ * decide cuánto le quita cada golpe. Sin saberla se le puede ganar igual, y cuesta alrededor del doble: lo mide {@code DossierTests}.
  */
 public abstract class Duel {
 
@@ -74,8 +73,8 @@ public abstract class Duel {
 
     protected final CastEntity enter(ServerPlayer p, Cast cast, int danger) {
         CastEntity c = in.put(p, cast, ARRIVES);
-        NenType type = rogue.type;
-        c.measure(p, danger, type, random);
+        c.measure(p, danger, rogue.type, random);
+        c.plain();
         c.toughen(NenConfig.COMMON.dossierHealth.get(), NenConfig.COMMON.dossierDamage.get());
         foes.add(c);
         return c;

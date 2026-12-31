@@ -1080,19 +1080,19 @@ Al escapar va a unos 3 bloques por segundo, y quien esprinta, a 5,6: siempre se 
 
 **La trama de Cazarrecompensas** (`plot`). Entre un capítulo y el siguiente pasan diez minutos como poco, y hace falta el grado: el último pide 70 puntos. No acertar cuál es la mentira cuesta 150 Jenny. Acabarla paga diez encargos de caza si se escribe el cartel, y cuatro si uno se queda la lista. Un cuarto cartel al día es de peligro 4 o 5: 3,2 o 4 encargos y 5 o 6 puntos. Con la lista, tres de cada ocho delitos son de gente que no ha hecho nada, y soltarla se paga como entregarla, y además te debe una. **No valen lo mismo en dinero:** el cuarto cartel deja más, y hay que ganárselo cada día; la lista deja menos y ahorra trabajo.
 
-**Los expedientes del Cazador** (`dossier`). Quien viene tiene tres veces la vida de alguien de un cartel igual de peligroso, y pega lo mismo. Los Varela, que son tres, la mitad de vida cada uno. Paga, en encargos de caza, 1,5 y 0,75 más por punto de peligro: 3 el de peligro 2 y 5,25 el de 5; y da de 4 a 7 puntos. Volver a cazar al mismo pide tres días, y entonces es un punto más peligroso, hasta dos.
+**Los expedientes del Cazador** (`dossier`). Quien viene tiene 2,6 veces la vida de alguien de un cartel igual de peligroso, pega lo mismo y no usa las técnicas corrientes de su tipo: solo su regla. Los Varela, que son tres, la mitad de vida cada uno. Paga, en encargos de caza, 1,5 y 0,75 más por punto de peligro: 3 el de peligro 2 y 5,25 el de 5; y da de 4 a 7 puntos. Volver a cazar al mismo pide tres días, y entonces es un punto más peligroso, hasta dos.
 
 | Quién | Grado | Peligro | Lo que hace su regla |
 |---|---|---|---|
-| Dorian Pell | I | 2 | El mismo golpe dos veces seguidas no le hace nada. Lo olvida en 2,5 s o con otro distinto |
+| Dorian Pell | I | 2 | El mismo golpe dos veces seguidas no le hace nada. Lo olvida en 2 s o con otro distinto |
 | Mirta Oscos | I | 2 | A oscuras le llega el 40 % de cada golpe. Cada 8 s apaga una antorcha que tenga cerca |
 | Corvin Haze | II | 3 | Seis marcas, y sale por otra cada 5 s. Sin ninguna, le entra ×1,6 |
-| Los Varela | II | 2 | A más de 5 bloques, el golpe lo sufre otro, y le llega el 40 % |
-| Ágata Roen | III | 4 | Dentro del círculo, nada. Fuera, ×1,6 durante 3,5 s. Su golpe quita el 22 % de la vida |
-| Lucio Merk | III | 4 | Su golpe quita el 12 %, y otro 12 % por cada fallo guardado, hasta cinco. Al cobrar, ×1,6 durante 3,5 s |
+| Los Varela | II | 2 | A más de 5 bloques, el golpe lo sufre otro, y le llega la mitad |
+| Ágata Roen | III | 4 | Dentro del círculo le llega el 40 % de cada golpe. Fuera, ×1,6 durante 3,5 s. Su golpe quita el 22 % de la vida |
+| Lucio Merk | III | 4 | Le llega el 60 % de cada golpe. El suyo quita el 12 %, y otro 12 % por cada fallo guardado, hasta cinco. Al cobrar, ×1,6 durante 3,5 s |
 | Sol Abarca | V, y la trama | 5 | Tu golpe vuelve en 0,9 s adonde estabas: quita el 14 %, y ella recupera tres cuartos de lo que le quitaste |
 
-**La trama de Cazador** (`fase`). La bestia va cuatro niveles por debajo de ti; saber de qué pata cojea le hace un 25 % más. La noche dura cuatro minutos, y aguantarla sin que te encuentre tres veces paga tres encargos. Contra el 201 no cuenta tu fuerza: tres tirones de la chapa, uno por cada golpe suyo que falle, y cada uno que acierta quita el 18 %. Por debajo del 30 % de vida, para y espera a que te repongas. Las dos maneras de acabarla pagan diez encargos y el mismo expediente. **Solo su número en la Tarjeta es para siempre, y no da fuerza.**
+**La trama de Cazador** (`fase`). La bestia va cuatro niveles por debajo de ti, y por debajo de nivel 30 lleva más vida, porque ahí el aura de un enemigo para mucho menos: así dura lo mismo contra cualquiera; saber de qué pata cojea le hace un 25 % más. La noche dura cuatro minutos, y aguantarla sin que te encuentre tres veces paga tres encargos. Contra el 201 no cuenta tu fuerza: tres tirones de la chapa, uno por cada golpe suyo que falle, y cada uno que acierta quita el 18 %. Por debajo del 30 % de vida, para y espera a que te repongas. Las dos maneras de acabarla pagan diez encargos y el mismo expediente. **Solo su número en la Tarjeta es para siempre, y no da fuerza.**
 
 **«¿Qué me falta?»** hace la misma cuenta del veredicto (§10) cambiando una sola cosa cada vez. No cuenta Hatsus ni esquivar, y lo dice. De los gigantes no hay cuenta que valga, porque mandan los reflejos: dice para qué nivel son, 60 y 75 (`giants.level`).
 

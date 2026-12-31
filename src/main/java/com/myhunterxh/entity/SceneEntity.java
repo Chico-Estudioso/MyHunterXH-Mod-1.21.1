@@ -3,6 +3,7 @@ package com.myhunterxh.entity;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.entity.ai.FleeGoal;
+import com.myhunterxh.entity.ai.NenCombatGoal;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenType;
@@ -52,6 +53,9 @@ public abstract class SceneEntity extends WorldNpcEntity {
 
     /** No pasea ni mira al tuntún: va solo a donde se le diga. */
     public void focus() { goalSelector.removeAllGoals(g -> g instanceof RandomStrollGoal || g instanceof RandomLookAroundGoal || g instanceof LookAtPlayerGoal); }
+
+    /** Sin las técnicas corrientes de su tipo: su Nen es otra cosa, y la cuenta su escena. */
+    public void plain() { goalSelector.removeAllGoals(g -> g instanceof NenCombatGoal); }
 
     /** Ni pelea por su cuenta: se mueve y pega cuando se le diga. */
     public void alone() {

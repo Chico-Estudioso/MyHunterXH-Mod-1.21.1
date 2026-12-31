@@ -6,6 +6,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.hunt.PreyBook;
 import com.myhunterxh.nen.NenTechnique;
+import com.myhunterxh.nen.NenTier;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -166,12 +167,18 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
 
     // ── La de una trama ────────────────────────────────────────
 
-    /** Ni busca pelea ni cambia de nivel, no se va en pacífico y no deja cuerpo que despiezar. */
+    /**
+     * Ni busca pelea ni cambia de nivel, no se va en pacífico y no deja cuerpo que despiezar. Por debajo del último tramo su aura para mucho menos: lleva más vida, para
+     * que dure lo mismo contra cualquiera.
+     */
     public void stage(int level) {
         staged = true;
         goalSelector.removeAllGoals(g -> !(g instanceof FloatGoal));
         targetSelector.removeAllGoals(g -> true);
         tune(level);
+        double lets = 1 - NenTier.fromLevel(level).tenResistance(), least = Math.max(0.05, 1 - NenTier.ELITE.tenResistance());
+        getAttribute(Attributes.MAX_HEALTH).setBaseValue(healthAt(kind, level) * Math.max(1, lets / least));
+        setHealth(getMaxHealth());
     }
 
     /** Lo que se ha aprendido mirándola: cuánto más avisa, cuánto más le duele y cuánto más descansa entre golpe y golpe. */

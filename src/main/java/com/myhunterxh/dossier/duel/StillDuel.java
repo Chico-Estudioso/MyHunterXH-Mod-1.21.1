@@ -13,7 +13,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * «La Estatua»: dentro de su círculo nadie puede con ella, pero un golpe a la carrera la mueve. Fuera, se cae al suelo un momento, y entonces duele el doble. Desde el
+ * «La Estatua»: dentro de su círculo casi no le duele, pero un golpe a la carrera la mueve. Fuera, se cae al suelo un momento, y entonces duele el doble. Desde el
  * centro golpea el suelo donde estés.
  */
 public final class StillDuel extends Duel {
@@ -84,7 +84,7 @@ public final class StillDuel extends Duel {
         who.setDeltaMovement(push.x, 0.1, push.z);
         who.hurtMarked = true;
         hint(p, who, "hint");
-        return 0;
+        return amount * NenConfig.COMMON.dossierStill.get().floatValue();
     }
 
     @Override
