@@ -4,7 +4,7 @@
 
 Con cada una va lo que haré si dices que sí. Para contestar basta con «sí a todo el grupo 1», o con los números que cambiarías.
 
-Última actualización: **2026-12-30**
+Última actualización: **2026-12-31**
 
 ## 1. La escena del primer renacer
 
@@ -57,7 +57,20 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **N1** | El Hatsu de nacimiento se duerme durante el reto del tercer acto, como todos los que no elegiste al renacer | [Las razas](DISENO-RAZAS.md#los-seis-de-nacimiento-en-el-juego) |
 | **I1–I4** | El In es para todos, el Gyo dura 8 s y tarda 10, los enemigos corrientes también esconden, y el doble es de dos tipos | [In y Gyo](DISENO-IN-GYO.md) |
 
-## 5. Sueltas
+## 5. Las profesiones, con su propia historia
+
+Tu propuesta para el próximo bloque. Entera, con lo que hay hoy y cómo lo haría: **[`PROPUESTA-PROFESIONES.md`](PROPUESTA-PROFESIONES.md)**.
+
+| | Pregunta | Por defecto |
+|---|---|---|
+| **OF1** | ¿Las seis que hay, o quitas, juntas o añades alguna? | Las seis |
+| **OF2** | ¿Se empieza por Cazarrecompensas? | Sí |
+| **OF3** | ¿Personajes nuevos del todo, o también alguno conocido? | Nuevos, y alguno conocido de paso |
+| **OF4** | ¿Una sola profesión por vida, y otra al renacer guardando la anterior? | Sí |
+| **OF5** | ¿Lo que hoy pega más (Cazador y Forajido) se cambia por ventajas que no peguen más? | Sí |
+| **OF6** | Las tramas: ¿te vale alguna idea de las que hay, o las cuentas tú? | Las cuentas tú |
+
+## 6. Sueltas
 
 | Qué | Por qué importa |
 |---|---|

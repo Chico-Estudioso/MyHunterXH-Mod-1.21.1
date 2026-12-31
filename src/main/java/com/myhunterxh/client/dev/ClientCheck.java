@@ -3425,7 +3425,7 @@ public final class ClientCheck {
     private static void missions(Minecraft mc) {
         NenConfig cfg = NenConfig.COMMON;
         then(1, () -> server(p -> {
-            INenCapability cap = NenCapabilityProvider.get(p);
+            NenCapability cap = (NenCapability) NenCapabilityProvider.get(p);
             before = cap.serializeNBT(p.registryAccess());
             before.put("bolsa", p.getInventory().save(new ListTag()));
             cap.deserializeNBT(p.registryAccess(), new NenCapability().serializeNBT(p.registryAccess()));
@@ -3491,7 +3491,7 @@ public final class ClientCheck {
             Compass.forget(p);
             p.getInventory().load(before.getList("bolsa", Tag.TAG_COMPOUND));
             before.remove("bolsa");
-            NenCapabilityProvider.get(p).deserializeNBT(p.registryAccess(), before);
+            ((NenCapability) NenCapabilityProvider.get(p)).deserializeNBT(p.registryAccess(), before);
             NenCapabilityProvider.sync(p);
         }));
         then(6, () -> mc.player.setXRot(0));
