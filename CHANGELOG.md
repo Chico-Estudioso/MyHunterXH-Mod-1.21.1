@@ -27,6 +27,20 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe las bestias jugando.
 
+## [0.126.0] — 2026-12-31 — La fase que quitaron
+
+- **Cazador tiene su propia historia,** en cinco capítulos. Al elegir la profesión llama Abel Corso, que conoce a todas las bestias por su nombre y no le dice a nadie dónde vive.
+- **Mirar antes de pegar:** con qué ataca, de qué pata cojea y cuánto descansa. Lo que hayas visto se nota en la pelea.
+- **Tres Cazadores sin Tarjeta,** que cuentan lo mismo: no los atacó, los esperó. Hay que encontrar desde dónde.
+- **Una noche te toca a ti.** Alguien te busca por el aura, por lo que corres y por tu olor. Zetsu, andar despacio y tres trapos para engañarlo.
+- **Dos finales,** y uno de ellos se gana sin levantar la mano. Tu número se queda en la Tarjeta para siempre.
+- **Expedientes:** siete personas a las que se les gana de una sola manera. Tres pistas te dicen cuál; luego pones un cebo donde quieras, preparas el sitio y viene. Con más profesión, más expedientes.
+- **«¿Qué me falta?»** en la comparación de la Tarjeta, contra cada rival: la espada, la armadura, los puntos sin gastar o el nivel, de lo que más ayuda a lo que menos. Solo sale si lo pides.
+- El veredicto de la comparación cuenta el arma que llevas en la barra. Antes, con la Tarjeta en la mano, te comparaba a puño limpio.
+- Kolumflower y PilarDeath entran en el Bestiario al pelear con ellos, y la Tarjeta dice para qué nivel son.
+- La brújula ya no se queda señalando el fuego después de entregar a quien buscabas.
+- Al cazar, Quiebra Montañas, Tormenta de Golpeos y Varita del Choque cuentan como golpes, y no como aura.
+
 ## [0.125.0] — En preparación — Las Calamidades
 
 Las ocho se ven ya mientras aguantas su Aliento. Las cinco que vienen de la serie son como allí; las otras tres, nuestras. Salen cuando se hunde la tarima, te miran, y cada golpe suyo cae a la vez que su marca. **El combate es el mismo**: ni pegan más, ni se les puede dar.

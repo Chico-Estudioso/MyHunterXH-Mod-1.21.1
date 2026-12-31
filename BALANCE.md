@@ -168,7 +168,7 @@ máxima; se cura entre golpes, así que mide lo que castiga cada jefe, no cuánt
 | Hierro y escudo | 0 de 6 | 0 de 6 |
 | Hierro, escudo y una manzana dorada | — | 2 de 6 |
 | Hierro, escudo y dos | — | 5 de 6 |
-| **Hierro, escudo y tres** | 0 de 3 | **6 de 6** |
+| **Hierro, escudo y tres** | 0 de 3 | **6 de 6** (en otra pasada, 5) |
 | Diamante, sin escudo | 1 de 6 | 6 de 6 |
 | Diamante y escudo | 5 de 6 | 6 de 6 |
 | Autómata con hierro, escudo, tres manzanas y ocho lingotes | — | 1 de 6 |
@@ -1079,6 +1079,22 @@ Medido en la CI, con el equipo que se lleva a cada nivel:
 Al escapar va a unos 3 bloques por segundo, y quien esprinta, a 5,6: siempre se le coge.
 
 **La trama de Cazarrecompensas** (`plot`). Entre un capítulo y el siguiente pasan diez minutos como poco, y hace falta el grado: el último pide 70 puntos. No acertar cuál es la mentira cuesta 150 Jenny. Acabarla paga diez encargos de caza si se escribe el cartel, y cuatro si uno se queda la lista. Un cuarto cartel al día es de peligro 4 o 5: 3,2 o 4 encargos y 5 o 6 puntos. Con la lista, tres de cada ocho delitos son de gente que no ha hecho nada, y soltarla se paga como entregarla, y además te debe una. **No valen lo mismo en dinero:** el cuarto cartel deja más, y hay que ganárselo cada día; la lista deja menos y ahorra trabajo.
+
+**Los expedientes del Cazador** (`dossier`). Quien viene tiene tres veces la vida y 1,3 veces el golpe de alguien de un cartel igual de peligroso. Paga, en encargos de caza, 1,5 y 0,75 más por punto de peligro: 3 el de peligro 2 y 5,25 el de 5; y da de 4 a 7 puntos. Volver a cazar al mismo pide tres días, y entonces es un punto más peligroso, hasta dos.
+
+| Quién | Grado | Peligro | Lo que hace su regla |
+|---|---|---|---|
+| Dorian Pell | I | 2 | El mismo golpe dos veces seguidas no le hace nada. Lo olvida en 2,5 s o con otro distinto |
+| Mirta Oscos | I | 2 | A oscuras le llega el 40 % de cada golpe. Cada 8 s apaga una antorcha que tenga cerca |
+| Corvin Haze | II | 3 | Seis marcas, y sale por otra cada 5 s. Sin ninguna, le entra ×1,6 |
+| Los Varela | II | 2 | A más de 5 bloques, el golpe lo sufre otro, y le llega el 40 % |
+| Ágata Roen | III | 4 | Dentro del círculo, nada. Fuera, ×1,6 durante 3,5 s. Su golpe quita el 22 % de la vida |
+| Lucio Merk | III | 4 | Su golpe quita el 12 %, y otro 12 % por cada fallo guardado, hasta cinco. Al cobrar, ×1,6 durante 3,5 s |
+| Sol Abarca | V, y la trama | 5 | Tu golpe vuelve en 0,9 s adonde estabas: quita el 14 %, y ella recupera tres cuartos de lo que le quitaste |
+
+**La trama de Cazador** (`fase`). La bestia va cuatro niveles por debajo de ti; saber de qué pata cojea le hace un 25 % más. La noche dura cuatro minutos, y aguantarla sin que te encuentre tres veces paga tres encargos. Contra el 201 no cuenta tu fuerza: tres tirones de la chapa, uno por cada golpe suyo que falle, y cada uno que acierta quita el 18 %. Por debajo del 30 % de vida, para y espera a que te repongas. Las dos maneras de acabarla pagan diez encargos y el mismo expediente. **Solo su número en la Tarjeta es para siempre, y no da fuerza.**
+
+**«¿Qué me falta?»** hace la misma cuenta del veredicto (§10) cambiando una sola cosa cada vez. No cuenta Hatsus ni esquivar, y lo dice. De los gigantes no hay cuenta que valga, porque mandan los reflejos: dice para qué nivel son, 60 y 75 (`giants.level`).
 
 **Enemigos enormes** (`giants`). Kolumflower tiene 1200 de vida y 25 más por nivel; PilarDeath, 1400 y 20 más. Cerrados, un golpe tuyo les quita como mucho un 4 % de la vida; abiertos, un 10 %, y un 16 % si se abren del todo. Quieto se cae en 37 y 55 s, con 13 golpes; jugando bien se ganan en 54 y 70 s. La tabla, en [`DISENO-GIGANTES.md`](docs/DISENO-GIGANTES.md#lo-medido).
 

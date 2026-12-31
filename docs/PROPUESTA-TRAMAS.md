@@ -23,7 +23,9 @@ Pedidas por el autor el 2026-12-31 y **confirmadas todas (🟦) ese mismo día**
 
 ---
 
-## Cazador: la fase que quitaron 🟦
+## Cazador: la fase que quitaron 🔀
+
+**Ya se juega entera, con sus expedientes.** El guion, frase por frase, y cómo está hecha: **[`GUION-LA-FASE-QUE-QUITARON.md`](GUION-LA-FASE-QUE-QUITARON.md)**.
 
 **Las bestias siguen, y se suman los malos.** Es la profesión de la serie, así que es la que más tiene de las dos cosas.
 
@@ -175,8 +177,8 @@ Suena el Teléfono. Alguien se ha perdido y te cuenta lo que ve: cómo es el sue
 
 ## En qué orden 🟦
 
-1. **La trama de Cazarrecompensas**, que ya tiene hecho todo lo que se juega.
-2. **Cazador**, con sus expedientes. Es la que más pides y la que más aprovecha lo que hay: la caza, los campamentos y los combates.
+1. **La trama de Cazarrecompensas**. ✅ Hecha, sin probar en juego.
+2. **Cazador**, con sus expedientes. ✅ Hecha, sin probar en juego.
 3. **Buscador** y **Forajido**, que usan el mundo y los sitios con guardia que ya existen.
 4. **Cazador de Tesoros** y **Médico**: las tumbas y las consultas hay que hacerlas desde cero.
 
