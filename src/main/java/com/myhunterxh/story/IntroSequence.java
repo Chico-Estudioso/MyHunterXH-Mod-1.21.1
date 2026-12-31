@@ -1,9 +1,12 @@
 package com.myhunterxh.story;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEntities;
+import com.myhunterxh.exam.HunterExam;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.phone.Compass;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -15,6 +18,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -45,6 +49,8 @@ public final class IntroSequence {
     /** Tag de estructura para localizar el Puesto del Examinador al terminar la intro. */
     public static final TagKey<Structure> EXAM_POST_TAG =
             TagKey.create(Registries.STRUCTURE, MyHunterXH.id("exam_post"));
+    /** Cómo se llama el rumbo hacia él en la brújula. */
+    public static final String EXAMINER = "entity.myhunterxh.examiner";
 
     private static final Map<UUID, Session> ACTIVE = new HashMap<>();
 
@@ -155,7 +161,7 @@ public final class IntroSequence {
             Map.Entry<UUID, Session> e = it.next();
             Session s = e.getValue();
             ServerPlayer player = server.getPlayerList().getPlayer(e.getKey());
-            if (player == null) { // desconexión: limpia el mundo y descarta la sesión.
+            if (player == null) { // no debería: de quien se va se encarga leave
                 cleanup(s);
                 it.remove();
                 continue;
@@ -178,21 +184,41 @@ public final class IntroSequence {
     }
 
     private static void finish(ServerPlayer player, Session s) {
+        settle(player, s);
+        NenCapabilityProvider.sync(player);
+        BlockPos target = examPostPos(s.level, s.origin);
+        if (target == null) {
+            Speech.tell(player, StoryGuide.NEXT + "Gon te ha indicado que busques a un Examinador. Explora para hallar su puesto.");
+            return;
+        }
+        Compass.point(player, target, EXAMINER);
+        Speech.tell(player, StoryGuide.NEXT + "Gon te ha indicado la dirección. El Examen Hunter te espera al §e" + direction(s.origin, target) + "§f. Sigue la brújula.");
+    }
+
+    /** Deja la sala como estaba y da la presentación por vista. */
+    private static void settle(ServerPlayer player, Session s) {
         cleanup(s);
         INenCapability cap = NenCapabilityProvider.get(player);
         if (cap.getStoryStage() < 1) cap.setStoryStage(1);
-        NenCapabilityProvider.sync(player);
+    }
 
-        BlockPos target = examPostPos(s.level, s.origin);
-        String dir = target == null ? null : direction(s.origin, target);
-        if (dir != null) {
-            Speech.tell(player, StoryGuide.NEXT + "Gon te ha indicado la dirección. El Examen Hunter te espera al §e" + dir + "§f. Sigue la brújula.");
-            // Activa la brújula del GPS hacia el Puesto del Examinador.
-            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player,
-                    new com.myhunterxh.network.GpsTargetPacket(target, false, "Examinador"));
-        } else {
-            Speech.tell(player, StoryGuide.NEXT + "Gon te ha indicado que busques a un Examinador. Explora para hallar su puesto.");
-        }
+    /** Se va a mitad: al volver ya no está la sala, pero sigue la historia y {@link #remind} le dice adónde ir. */
+    static void leave(ServerPlayer player) {
+        Session s = ACTIVE.remove(player.getUUID());
+        if (s != null) settle(player, s);
+    }
+
+    /** Al entrar sin rumbo: quien sigue la historia y no ha pasado el Examen tiene que saber siempre dónde está el Examinador. */
+    static void remind(ServerPlayer player) {
+        INenCapability cap = NenCapabilityProvider.get(player);
+        if (cap.getStoryStage() < 1 || cap.isNenUnlocked() || cap.isExamCompleted() || HunterExam.get().isInExam(player.getUUID())) return;
+        ServerLevel level = player.serverLevel();
+        if (level.dimension() != Level.OVERWORLD) return;
+        BlockPos target = examPostPos(level, player.blockPosition());
+        if (target == null) return;
+        Compass.point(player, target, EXAMINER);
+        String line = StoryGuide.NEXT + "El Examen Hunter te espera al §e" + direction(player.blockPosition(), target) + "§f. Sigue la brújula.";
+        Speech.remark(player, Speaker.of(line), Component.literal(line));
     }
 
     private static String direction(BlockPos from, BlockPos target) {
@@ -203,16 +229,17 @@ public final class IntroSequence {
     }
 
     private static BlockPos examPostPos(ServerLevel level, BlockPos from) {
-        try {
-            return level.findNearestMapStructure(EXAM_POST_TAG, from, 100, false);
-        } catch (Exception e) {
-            return null;
-        }
+        BlockPos corner = level.findNearestMapStructure(EXAM_POST_TAG, from, NenConfig.COMMON.gpsSearchRadiusChunks.get(), false);
+        return corner == null ? null : corner.offset(8, 0, 8); // la búsqueda da la esquina del chunk y se construye en el centro
     }
 
     /** El servidor se apaga: la sala no puede quedarse en el mundo. */
     static void endAll() {
-        for (Session s : ACTIVE.values()) cleanup(s);
+        for (Map.Entry<UUID, Session> e : ACTIVE.entrySet()) {
+            ServerPlayer player = e.getValue().level.getServer().getPlayerList().getPlayer(e.getKey());
+            if (player == null) cleanup(e.getValue());
+            else settle(player, e.getValue());
+        }
         ACTIVE.clear();
     }
 

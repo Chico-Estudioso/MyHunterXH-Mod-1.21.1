@@ -7,7 +7,6 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.nen.system.HeavensArena;
-import com.myhunterxh.network.GpsTargetPacket;
 import com.myhunterxh.party.Parties;
 import com.myhunterxh.story.underworld.UnderworldStory;
 import net.minecraft.core.BlockPos;
@@ -19,7 +18,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.tags.StructureTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.levelgen.structure.Structure;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -70,10 +68,15 @@ public final class PhoneLogic {
     private static Component gps(String key, Object... args) { return Component.translatable("phone.myhunterxh.gps." + key, args); }
 
     private static void locate(ServerPlayer sp, String key) {
-        if (key.equals("happening")) { // ya se sabe dónde está
-            Happenings.guide(sp);
-            return;
+        switch (key) {
+            case "off" -> Compass.forget(sp);
+            case "here" -> Compass.reached(sp);
+            case "happening" -> Happenings.guide(sp); // ya se sabe dónde está
+            default -> search(sp, key);
         }
+    }
+
+    private static void search(ServerPlayer sp, String key) {
         ServerLevel level = sp.serverLevel();
         String name = "screen.myhunterxh.phone.gps." + key;
         BlockPos target;
@@ -107,7 +110,7 @@ public final class PhoneLogic {
                 return;
             }
         }
-        PacketDistributor.sendToPlayer(sp, new GpsTargetPacket(target, false, name));
+        Compass.point(sp, target, name);
         sp.sendSystemMessage(gps("found", Component.translatable(name), target.getX(), target.getZ()));
     }
 }

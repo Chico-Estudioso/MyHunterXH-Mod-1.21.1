@@ -1,17 +1,21 @@
 package com.myhunterxh.client.hud;
 
 import com.myhunterxh.client.ClientNenData;
+import com.myhunterxh.network.PhoneActionPacket;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * Brújula del GPS del Teléfono (Fase 10.4): cuando hay un objetivo activo, dibuja una pequeña
  * cinta en lo alto de la pantalla con una marca que indica la dirección del objetivo respecto a
- * hacia dónde mira el jugador, más la distancia. Se limpia sola al llegar (radio < 6 bloques).
+ * hacia dónde mira el jugador, más la distancia. Se limpia sola al llegar (radio < 6 bloques). El rumbo lo guarda el servidor:
+ * {@link com.myhunterxh.phone.Compass}.
  */
 public final class PhoneCompassOverlay implements LayeredDraw.Layer {
 
@@ -28,9 +32,9 @@ public final class PhoneCompassOverlay implements LayeredDraw.Layer {
         double dz = (target.getZ() + 0.5) - self.z;
         double dist = Math.sqrt(dx * dx + dz * dz);
         if (dist < 6.0) { // llegada
+            mc.player.displayClientMessage(Component.translatable("phone.myhunterxh.gps.arrived", ClientNenData.gpsLabel()), true);
             ClientNenData.clearGpsTarget();
-            mc.player.displayClientMessage(
-                    net.minecraft.network.chat.Component.translatable("phone.myhunterxh.gps.arrived", ClientNenData.gpsLabel()), true);
+            PacketDistributor.sendToServer(new PhoneActionPacket("gps:here")); // que no se lo vuelva a dar al entrar
             return;
         }
 

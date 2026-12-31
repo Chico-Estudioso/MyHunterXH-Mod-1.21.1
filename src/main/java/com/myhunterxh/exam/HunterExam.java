@@ -10,7 +10,9 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.system.NenProgression;
+import com.myhunterxh.phone.Compass;
 import com.myhunterxh.story.BlockKeeper;
+import com.myhunterxh.story.IntroSequence;
 import com.myhunterxh.story.Speech;
 import com.myhunterxh.story.StoryDialogue;
 import com.myhunterxh.network.OpenExamQuizPacket;
@@ -125,6 +127,7 @@ public final class HunterExam {
         session.phase = ExamPhase.KNOWLEDGE;
         session.quizIds = pickQuizIds(player);
         sessions.put(player.getUUID(), session);
+        Compass.forget(player, IntroSequence.EXAMINER); // ya lo ha encontrado, sea este u otro
 
         cap.setExamPhase(ExamPhase.KNOWLEDGE.getIndex());
         NenCapabilityProvider.sync(player);

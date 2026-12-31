@@ -16,6 +16,17 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Ahora, las otras ocho bestias; después, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe la primera bestia.
 
+## [0.120.0] — 2026-12-31 — La brújula no se pierde
+
+**Arreglado: al salir de la partida y volver a entrar, la brújula hacia el Examinador desaparecía y no volvía.**
+
+- **El rumbo se guarda contigo**, y al entrar sigue ahí. Vale para el Examinador, los capítulos, el GPS del Teléfono, la isla, el Continente y el Coliseo.
+- **Si ya la habías perdido, vuelve sola:** quien sigue la historia y no ha pasado el Examen recibe al entrar la dirección del Examinador.
+- **Si sales en mitad de la presentación de Gon y Netero,** la historia ya no se pierde: al volver, la brújula te lleva al Examinador.
+- **En otro mundo no sale.** Antes, en el Nether o en Pórpora seguía apuntando a unas coordenadas que allí no eran nada. Al volver, reaparece.
+- Al llegar dice por fin adónde has llegado: el nombre salía en blanco.
+- Los sucesos, la gente de tu grupo y la carrera de Pórpora no se guardan: dentro de un rato no estarían ahí.
+
 ## [0.118.0] — 2026-12-31 — Los iconos de los primeros meses
 
 **Los 48 iconos más antiguos del mod, dibujados de nuevo al nivel de los últimos.**

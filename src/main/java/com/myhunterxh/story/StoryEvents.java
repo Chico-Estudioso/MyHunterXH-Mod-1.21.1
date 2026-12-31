@@ -1,6 +1,7 @@
 package com.myhunterxh.story;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.phone.Compass;
 import com.myhunterxh.story.underworld.UnderworldStory;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
@@ -76,9 +77,17 @@ public final class StoryEvents {
         }
     }
 
+    /** La brújula sigue apuntando adonde iba. */
+    @SubscribeEvent
+    public static void onLogin(final PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer p && !Compass.restore(p)) IntroSequence.remind(p);
+    }
+
+    /** Salta antes de que Minecraft guarde al jugador: lo que se le apunte aquí no se pierde. */
     @SubscribeEvent
     public static void onLogout(final PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer p) {
+            IntroSequence.leave(p);
             StoryEncounters.forget(p);
             StoryDialogue.clear(p);
             Speech.forget(p);

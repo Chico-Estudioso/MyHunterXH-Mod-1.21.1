@@ -575,7 +575,10 @@ public class HunterPhoneScreen extends PickScreen {
                 boolean going = ClientNenData.gpsTarget() != null;
                 int half = going ? (w - 4) / 2 : w;
                 out.add(new Act(tr("gps.go"), x, y, half, 18, hasSignal() || p.known(), () -> send("gps:" + p.key())));
-                if (going) out.add(new Act(tr("gps.stop"), x + half + 4, y, half, 18, true, ClientNenData::clearGpsTarget));
+                if (going) out.add(new Act(tr("gps.stop"), x + half + 4, y, half, 18, true, () -> {
+                    ClientNenData.clearGpsTarget();
+                    send("gps:off");
+                }));
             }
             case CARD -> {
                 INenCapability cap = ClientNenData.localPlayer();

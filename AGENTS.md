@@ -39,7 +39,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     a `client/dev/ClientCheck`, que la fotografía en la CI (trabajo `cliente`, por partes a la vez). Mirar la foto antes de darla por buena.
     Lo que cambie el estado del dibujo (ver a través de la roca) lleva su propio búfer: Iris y otros pintan el compartido más tarde (`NenOreRevealHandler`).
 17. **Bloques de quita y pon** (salas, arenas): con `story/BlockKeeper`, que devuelve también lo que guardaran los cofres.
-18. **Qué toca ahora**: `story/StoryGuide` es la única fuente. Un arco nuevo añade ahí sus pasos.
+18. **Qué toca ahora**: `story/StoryGuide` es la única fuente. Un arco nuevo añade ahí sus pasos. La brújula se pone solo desde `phone/Compass`: `point` guarda el
+    rumbo y lo devuelve al volver a entrar; `show`, para lo que se mueve o se acaba. Lo que solo sepa la pantalla se pierde al salir de la partida.
 
 19. **Renacer**: un campo nuevo del jugador se pierde al renacer salvo que se apunte en `nen/innate/Rebirth.KEPT`. Las reglas de las
     habilidades natas viven solo en `nen/innate/Innate`; quien lanza una técnica pregunta `boost` antes y avisa con `afterCast`.

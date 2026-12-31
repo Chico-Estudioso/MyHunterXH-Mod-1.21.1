@@ -153,20 +153,30 @@ public final class ClientNenData {
     // --- GPS del Teléfono de Cazador (Fase 10.4): objetivo activo de la brújula del HUD ---
     @Nullable
     private static net.minecraft.core.BlockPos gpsTarget;
+    @Nullable
+    private static net.minecraft.resources.ResourceLocation gpsWorld;
     private static String gpsLabel = "";
 
-    public static void setGpsTarget(net.minecraft.core.BlockPos pos, String label) {
+    public static void setGpsTarget(net.minecraft.core.BlockPos pos, @Nullable net.minecraft.resources.ResourceLocation world, String label) {
         gpsTarget = pos;
+        gpsWorld = world;
         gpsLabel = label == null ? "" : label;
     }
 
-    public static void clearGpsTarget() {
-        gpsTarget = null;
-        gpsLabel = "";
+    /** El mismo rumbo, que se ha movido un poco. */
+    public static void moveGpsTarget(net.minecraft.core.BlockPos pos, String label) { setGpsTarget(pos, gpsWorld, label); }
+
+    public static void clearGpsTarget() { setGpsTarget(null, null, ""); }
+
+    /** Hacia dónde hay que ir, o null: sin rumbo, o con él en otro mundo, donde esas coordenadas no dicen nada. */
+    @Nullable
+    public static net.minecraft.core.BlockPos gpsTarget() {
+        Minecraft mc = Minecraft.getInstance();
+        return mc.level != null && mc.level.dimension().location().equals(gpsWorld) ? gpsTarget : null;
     }
 
-    @Nullable
-    public static net.minecraft.core.BlockPos gpsTarget() { return gpsTarget; }
+    /** ¿El rumbo es hacia ahí? Se esté en el mundo que se esté. */
+    public static boolean isHeadedTo(@Nullable net.minecraft.core.BlockPos pos) { return gpsTarget != null && gpsTarget.equals(pos); }
 
     public static String gpsLabel() { return gpsLabel; }
 }

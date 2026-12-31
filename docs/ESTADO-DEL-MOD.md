@@ -179,7 +179,7 @@ Inframundo. Doc: `DISENO-GACHA.md`.
   - `PrestigeTool` (los diez objetos), `PrestigeGear` (lo que se les pide), `PrestigeEvents` (lo que hacen solos) y `Tracker` (el Ojo).
   - `Pouch`: contar y gastar piezas y minerales mirando también el zurrón. El temple está en `hunt/HuntForge`.
 - **Examen de Cazador** ✅: `HunterExam`, `ExamPhase`, `ExamArena`, `PersonalityTest`, `QuestionBank`.
-- **Teléfono** 🟡: `HunterPhone` + apps (Bestiary, GPS, misiones, contactos, historias Gon/Netero). Las visitas, en `phone/Visits`: llegan andando, avisan antes de irse y no
+- **Teléfono** 🟡: `HunterPhone` + apps (Bestiary, GPS, misiones, contactos, historias Gon/Netero). La brújula es de `phone/Compass`, que guarda el rumbo con el jugador y se lo devuelve al entrar (#346). Las visitas, en `phone/Visits`: llegan andando, avisan antes de irse y no
   vienen en mitad de una pelea. Rehecho en #309, **sin confirmar en juego**.
 - **Instructores** 🟡 (`mentor/`): rehechos en #309, **sin confirmar en juego**. Diseño en `DISENO-INSTRUCTORES.md`.
   - `Teacher`: los dieciocho, con su rango, dónde viven, qué enseñan, su prueba y cuándo empiezan a enseñar.

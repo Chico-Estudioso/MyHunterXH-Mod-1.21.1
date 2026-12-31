@@ -11,6 +11,7 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.Sparring;
 import com.myhunterxh.network.OpenColiseumPacket;
+import com.myhunterxh.phone.Compass;
 import com.myhunterxh.phone.Visits;
 import com.myhunterxh.story.StoryDialogue;
 import com.myhunterxh.story.StoryEncounters;
@@ -89,7 +90,7 @@ public final class ColiseumTravel {
         BlockPos site = Coliseum.of(p.server).site();
         if (!Visits.hasSignal(p.level())) return Component.translatable("phone.myhunterxh.gps.no_signal");
         if (site == null) return tr("not_yet");
-        PacketDistributor.sendToPlayer(p, new com.myhunterxh.network.GpsTargetPacket(site, false, "coliseum.myhunterxh.name"));
+        Compass.point(p, site, "coliseum.myhunterxh.name");
         return tr("found", site.getX(), site.getZ());
     }
 

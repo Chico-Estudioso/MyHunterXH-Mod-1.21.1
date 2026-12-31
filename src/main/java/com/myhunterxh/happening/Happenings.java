@@ -13,9 +13,9 @@ import com.myhunterxh.nen.ReputationStanding;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.NenProgression;
-import com.myhunterxh.network.GpsTargetPacket;
 import com.myhunterxh.network.HappeningPacket;
 import com.myhunterxh.party.Parties;
+import com.myhunterxh.phone.Compass;
 import com.myhunterxh.story.StoryEncounters;
 import com.myhunterxh.story.Tutorial;
 import net.minecraft.ChatFormatting;
@@ -243,7 +243,7 @@ public final class Happenings {
             p.sendSystemMessage(HappeningKind.tr("none"));
             return false;
         }
-        PacketDistributor.sendToPlayer(p, new GpsTargetPacket(h.at(), false, "happening.myhunterxh." + h.kind.id));
+        Compass.show(p, h.at(), "happening.myhunterxh." + h.kind.id);
         return true;
     }
 
