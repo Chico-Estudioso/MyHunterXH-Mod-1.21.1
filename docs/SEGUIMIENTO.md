@@ -496,7 +496,7 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | HV0 | Receta, ocho plantillas, piezas comunes, scripts y los 68 ordenados por parecido | 🔀 #335 |
 | HV1 | Lote 1: las tres del Jajanken y sus vecinas, cadenas, chicle, rayo y dragón (11) | 🔀 Aprobado por el autor y en `main`: la Roca en #335 y las otras diez en #336 |
 | HV2 | Lote 2: lo que se conjura (11) | 🔀 #338, en borrador. En el juego; falta el visto bueno del autor |
-| HV3 | Lote 3: lo que se lanza (14) | ⬜ |
+| HV3 | Lote 3: lo que se lanza (14) | A medias. Los catorce, dibujados y enseñados al autor; falta meterlos en el juego. Rama `claude/blockbench-hatsus-lote3` |
 | HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | ⬜ |
 | HV5 | Lote 5: agujas, hilos y lo que engaña (15) | ⬜ |
 | HV6 | Lote 6: los seis de nacimiento | ⬜ |
@@ -864,6 +864,15 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — El lote 3, dibujado
+
+- **Hecho:** los catorce, dibujados fuera del juego, con nueve modelos de Blockbench. Enseñados al autor en tres láminas y tres vídeos. **No están en el juego.**
+- **Con la regla del rango:** los seis de Maestro (Lluvia de Estrellas, Bomba Rosa, Ciclotrón, Doble Orbe, Radiación y Absorción) son los más grandes. Puño, Onda y Nen Médico, los más sencillos.
+- **Decidido:** el Campo de Llamas arde en naranja y el Nen Médico es verde, aunque su tipo sea rojo: así se ve lo que hacen.
+- **Decidido:** la explosión de la Bomba Rosa crece con el suelo que se lleva, que son doce bloques. El borde marcado sigue siendo el de verdad: seis.
+- **Decidido:** por los ojos de quien los lanza, los destellos de la Radiación y de la Absorción son pequeños, para no dejarle a ciegas.
+- **Pendiente:** el visto bueno del autor; los avisos desde el servidor; que la Volea y el Doble Orbe sigan a cada proyectil de verdad; las fotos de la CI; y la Bola sin mirar de cerca con sus cantos nuevos.
 
 ### 2026-12-31 — El lote 2, en el juego (#338)
 
