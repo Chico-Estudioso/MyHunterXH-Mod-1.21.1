@@ -495,7 +495,7 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 |---|---|---|
 | HV0 | Receta, ocho plantillas, piezas comunes, scripts y los 68 ordenados por parecido | 🔀 #335 |
 | HV1 | Lote 1: las tres del Jajanken y sus vecinas, cadenas, chicle, rayo y dragón (11) | 🔀 La Roca en #335 y las otras diez en #336, sin aprobar |
-| HV2 | Lote 2: lo que se conjura (11) | ⬜ |
+| HV2 | Lote 2: lo que se conjura (11) | 🔶 Dibujados y enseñados al autor. Aún no salen en el juego; rama `claude/blockbench-hatsus-lote2`, sin PR |
 | HV3 | Lote 3: lo que se lanza (14) | ⬜ |
 | HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | ⬜ |
 | HV5 | Lote 5: agujas, hilos y lo que engaña (15) | ⬜ |
@@ -850,6 +850,14 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — El lote 2, dibujado (sin PR todavía)
+
+- **Hecho:** los once, dibujados fuera del juego, con ocho modelos de Blockbench y humo propio. Enseñados al autor en láminas y vídeo, con el rango en el título.
+- **Con la regla del rango:** los de Maestro son los grandes (la carpa de la Doctor Blythe, el escenario de Terpsichora, el gigante del Clon de Humo, el agujero del Pozo de Gravedad); El Cristal, que es de Principiante, el más sencillo.
+- **A medias:** `HatsuStage` ya sabe dibujar una pieza con la piel de quien lanza y un trozo de lámina, pero los once **no salen en el juego**: faltan los avisos del servidor, los cuerpos de los soldados, los dobles y el cristal, las fotos de la CI y el changelog.
+- **Pendiente:** eso, y abrir su PR cuando se junte alguno de los dos que hay abiertos (#336 y #337).
+- **Sin comprobar:** nada de este lote se ha visto dentro del juego.
 
 ### 2026-12-31 — Los otros diez del lote 1 (#336)
 

@@ -10,6 +10,9 @@ import com.myhunterxh.client.hatsu.Stage;
 import com.myhunterxh.client.render.NenRenderTypes;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
@@ -227,7 +230,17 @@ final class HatsuStage implements Stage {
     private static final float[] FULL = {0, 0, 1, 0, 1, 1, 0, 1};
 
     @Override
-    public void glow(double[][] at, Print print, int tint, double alpha) {
+    public void glow(double[][] at, Print print, int tint, double alpha) { glow(at, FULL, print, tint, alpha); }
+
+    @Override
+    public void part(Print print, double u0, double v0, double u1, double v1, double[] mid, double[] r, double[] u, double alpha) {
+        float[] uv = {(float) u0, (float) v0, (float) u1, (float) v0, (float) u1, (float) v1, (float) u0, (float) v1};
+        double[][] at = new double[4][3];
+        for (int i = 0; i < 4; i++) for (int k = 0; k < 3; k++) at[i][k] = mid[k] + r[k] * (uv[2 * i] * 2 - 1) + u[k] * (1 - uv[2 * i + 1] * 2);
+        glow(at, uv, print, 0xFFFFFF, alpha);
+    }
+
+    private void glow(double[][] at, float[] uv, Print print, int tint, double alpha) {
         ResourceLocation tex = alpha <= 0 ? null : HatsuPrints.of(print);
         if (tex == null) return;
         float[] points = new float[12];
@@ -236,7 +249,7 @@ final class HatsuStage implements Stage {
             put(points, i, at[i]);
             far += ((at[i][0] - eye[0]) * ahead[0] + (at[i][1] - eye[1]) * ahead[1] + (at[i][2] - eye[2]) * ahead[2]) / 4;
         }
-        lights.add(new Late(far, inHand, tex, points, FULL, tint, (float) alpha));
+        lights.add(new Late(far, inHand, tex, points, uv, tint, (float) alpha));
     }
 
     /** Bloque a bloque, para que baje con el terreno. */
@@ -292,6 +305,48 @@ final class HatsuStage implements Stage {
             if (right) renderer.renderRightHand(pose, HAND, light, his);
             else renderer.renderLeftHand(pose, HAND, light, his);
         });
+    }
+
+    /** Con su piel y lo que lleve por encima. Se ve aunque quien lanza se haya vuelto invisible: es otro el que se le parece. */
+    @Override
+    public void limb(int piece, double[] m, int tint) {
+        if (who == null) return;
+        PoseStack pose = placed(m);
+        pose.scale(16, 16, 16);
+        PlayerModel<AbstractClientPlayer> model = ((PlayerRenderer) mc.getEntityRenderDispatcher().<AbstractClientPlayer>getRenderer(who)).getModel();
+        ModelPart[] parts = switch (piece) {
+            case 0 -> new ModelPart[] {model.head, model.hat};
+            case 1 -> new ModelPart[] {model.body, model.jacket};
+            case 2 -> new ModelPart[] {model.rightArm, model.rightSleeve};
+            case 3 -> new ModelPart[] {model.leftArm, model.leftSleeve};
+            case 4 -> new ModelPart[] {model.rightLeg, model.rightPants};
+            default -> new ModelPart[] {model.leftLeg, model.leftPants};
+        };
+        ResourceLocation skin = who.getSkin().texture();
+        int light = lightAt(new double[] {m[3], m[7], m[11]});
+        if (inHand) inHands.add(() -> limb(HAND, parts, pose, skin, light, tint));
+        else limb(WORLD, parts, pose, skin, light, tint);
+    }
+
+    /** El modelo es el mismo con el que se dibuja a los jugadores: se le deja como estaba. */
+    private static void limb(MultiBufferSource buffers, ModelPart[] parts, PoseStack pose, ResourceLocation skin, int light, int tint) {
+        VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCull(skin));
+        for (ModelPart part : parts) {
+            PartPose was = part.storePose();
+            float x = part.xScale, y = part.yScale, z = part.zScale;
+            boolean visible = part.visible, skipped = part.skipDraw;
+            part.loadPose(PartPose.ZERO);
+            part.xScale = part.yScale = part.zScale = 1;
+            part.visible = true;
+            part.skipDraw = false;
+            part.render(pose, vc, light, OverlayTexture.NO_OVERLAY, 0xFF000000 | tint);
+            part.loadPose(was);
+            part.xScale = x;
+            part.yScale = y;
+            part.zScale = z;
+            part.visible = visible;
+            part.skipDraw = skipped;
+        }
     }
 
     /** {@code m}, puesta en el mundo y desde la cámara. */
