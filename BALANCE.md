@@ -150,8 +150,32 @@ máxima; se cura entre golpes, así que mide lo que castiga cada jefe, no cuánt
 - **Illumi está vuelto a medir** en 0.85, tras arreglar lo que le entraba escondido en Zetsu.
 - **Razor sale flojo** porque el jugador de prueba devuelve los balones muy bien. A una persona le costará más: es T55.
 
-## 7. Examen de Cazador (`NenConfig` / `HunterExam`) — equilibrado ~tier hierro
-- Netero: 120 vida / 6 daño. Oleadas: 14→26 vida, 2.5→5.5 daño (4 oleadas). Duelo final: sobrevivir 90s.
+## 7. Examen de Cazador (`exam` en `NenConfig`, `HunterExam`, `story/ExamKit`)
+
+| | Antes | Ahora (#346) |
+|---|---|---|
+| Rivales por oleada | 3, 4, 5 y 6 (18) | 2, 3, 4 y 5 (14) |
+| Golpe, de la primera a la última | 2,5 → 5,5 | 2,5 → 4,3 |
+| Descanso entre oleadas | 3 s | 10 s |
+| Vida de cada rival | 14 → 26 | Igual |
+| Netero | 120 de vida, 6 de golpe: aguantar 90 s o quitarle la mitad | Igual |
+
+**Por qué.** Ponía «equilibrado para hierro» y nadie lo había medido. `ExamCheck` juega el Examen entero, sin esquivar. Veces que aprueba:
+
+| Con qué va | Antes | Ahora |
+|---|---|---|
+| Cuero y espada de piedra | 0 de 6 | 0 de 6 |
+| Hierro y escudo | 0 de 6 | 0 de 6 |
+| Hierro, escudo y una manzana dorada | — | 2 de 6 |
+| Hierro, escudo y dos | — | 5 de 6 |
+| **Hierro, escudo y tres** | 0 de 3 | **6 de 6** |
+| Diamante, sin escudo | 1 de 6 | 6 de 6 |
+| Diamante y escudo | 5 de 6 | 6 de 6 |
+| Autómata con hierro, escudo, tres manzanas y ocho lingotes | — | 1 de 6 |
+
+**Qué se aconseja** (`exam.kit_*`): hierro entero, arma de hierro, escudo, ocho de comida y tres manzanas doradas. Un autómata, dieciséis lingotes en vez de comida. Con diamante, solo arma y comida.
+
+`ExamCheck` falla si alguien a quien se le dice «vas bien» suspende más de la mitad, o si aprueba más de la mitad de quien «todavía no». Si se toca algo de la arena, mirar sus líneas `EXAMEN`.
 
 ## 8. Bestia Nen (`NenConfig`)
 - Vida base 16 (+1.2/nivel) · daño base 4 (+0.15/nivel) · invocar 30 aura · mantenimiento 2/s.
