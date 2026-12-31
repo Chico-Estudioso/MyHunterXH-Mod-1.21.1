@@ -37,6 +37,15 @@ public abstract class HatsuFx {
     /** Si el dibujo se gira hacia quien lo recibe, aunque quien lo lanza mirase un poco a otro lado. */
     public boolean turns() { return false; }
 
+    /** De los que se mantienen: si cada golpe solo cuenta cuando le da a alguien. Si no, cuentan todos. */
+    public boolean bites() { return false; }
+
+    /** Si va con quien lo lanza aunque ya lo haya soltado: lo que se queda a su lado. */
+    public boolean follows() { return false; }
+
+    /** Si se sigue viendo aunque quien lo lanza se haya vuelto invisible. */
+    public boolean stays() { return false; }
+
     /** Si quien lo lanza sigue haciendo algo: mientras tanto manda en su cuerpo y en su aura. */
     public boolean busy(Cast c) { return c.t <= ends(c); }
 

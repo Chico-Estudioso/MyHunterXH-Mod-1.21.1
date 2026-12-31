@@ -36,7 +36,8 @@ public final class HatsuLook {
     private HatsuLook() {}
 
     private static final Set<String> READY = Set.of("jajanken_rock", "jajanken_scissors", "aura_burst", "big_bang_impact", "lightning_palm", "rhythm_echo",
-            "judgment_chain", "nen_chain", "dowsing_chain", "bungee_gum", "bungee_pull");
+            "judgment_chain", "nen_chain", "dowsing_chain", "bungee_gum", "bungee_pull", "deme_chan", "deep_purple", "smoke_clone", "fake_double", "nen_barrier", "nen_shield", "aura_sense",
+            "gravity_well", "doctor_blythe", "terpsichora", "smoky_jail");
     /** A más distancia que esta no se dibuja. */
     public static final double FAR = 96;
 
@@ -59,6 +60,14 @@ public final class HatsuLook {
         } finally {
             onlyPlain = was;
         }
+    }
+
+    /** Las de una pieza que usan varios (una zona, una atadura, un soldado): si el Hatsu que la está usando ya tiene dibujo, como {@link #before}. */
+    public static void sparks(Runnable sparks) { sparks(HatsuTechnique.casting(), sparks); }
+
+    public static void sparks(String technique, Runnable sparks) {
+        if (has(technique)) before(sparks);
+        else sparks.run();
     }
 
     /** Un sonido de un golpe. Dentro de {@link #before}, solo para ellos: a los demás se lo pone su dibujo, a su tiempo. */
@@ -120,6 +129,13 @@ public final class HatsuLook {
             if (near.isEmpty()) return this;
             others = near.stream().skip(1).limit(MANY).map(LivingEntity::getId).toList();
             return on(near.getFirst());
+        }
+
+        /** Los que ha sacado él, en el orden en que salen. */
+        public Blow out(List<? extends LivingEntity> made) {
+            if (made.isEmpty()) return this;
+            others = made.stream().skip(1).limit(MANY).map(LivingEntity::getId).toList();
+            return on(made.getFirst());
         }
 
         /** No da a nadie: se queda en ese punto. */

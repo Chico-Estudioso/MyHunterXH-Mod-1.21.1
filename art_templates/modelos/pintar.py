@@ -226,6 +226,21 @@ def tone(cube, face, p, s, t):
     elif mat == "edge":  # una hoja de aura: el lomo apagado y el filo, en +x, casi blanco, con vetas a lo largo
         near = p[0] / w if axis != 0 else (1.0 if face == "east" else 0.0)
         v = 0.40 + opt.get("shade", 0.0) + 0.48 * near ** 1.6 + LIGHT[face] * 0.8 + (0.09 if noise(name, "veta", int(p[0] * SCALE), int((p[2] + p[0]) / 5)) > 0.74 else 0.0)
+    elif mat == "smoke":  # humo que ha cogido forma: volutas claras sobre oscuro, sin cantos marcados
+        a, b = p[0] + p[2] * 0.7, p[1]
+        curl = math.sin(a * 0.9 + 2.2 * math.sin(b * 0.55 + noise(name) * 6)) * math.cos(b * 0.8 + 1.3 * math.sin(a * 0.5))
+        v = 0.44 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + (0.17 if curl > 0.45 else 0.07 if curl > 0.1 else -0.10 if curl < -0.6 else 0.0) + 0.07 * (p[1] / h - 0.5) + 0.05 * (n - 0.5)
+    elif mat == "cloth":  # tela: pliegues que caen, con su sombra, y un pespunte cerca del bajo
+        fold = p[2] if axis == 0 else p[0]
+        k = [0.06, 0.02, -0.04, -0.13, 0.0, 0.05, -0.02][int(fold * 1.3 + noise(name) * 7) % 7]
+        v = 0.62 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + (k if axis != 1 else 0.0) + 0.10 * (p[1] / h - 0.5)
+        if axis != 1 and h >= 5 and 0.9 < p[1] < 1.6 and int(fold * SCALE) % 4 < 2:
+            v += 0.16
+    elif mat == "bisque":  # porcelana: lisa y clara, con un brillo pequeño y alguna grieta fina
+        cell, _, gap = facets(cube, flat(p, face), 7.0)
+        v = 0.80 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + 0.08 * (p[1] / h - 0.5) + (0.10 if axis != 1 and h > 4 and p[1] > h - 2 and 0.6 < (p[0] if axis == 2 else p[2]) < 2 else 0.0)
+        if min(w, h) > 2 and gap < 0.28 and noise(name, "grieta", *cell) > 0.72:
+            v -= 0.22
     elif mat == "light":  # aura prieta y lisa: sin marcar los cantos
         v = 0.66 + opt.get("shade", 0.0) + LIGHT[face] * 1.1 + 0.10 * (p[1] / h - 0.5) + (0.07 if noise(name, "veta", int(p[0]), int(p[1] + p[2] * 0.5)) > 0.8 else 0.0)
     else:
@@ -236,7 +251,7 @@ def tone(cube, face, p, s, t):
 
 
 # Lo que brilla solo cada material de aura, de 0 a 255, según lo cerca que está del filo y lo claro que es.
-GLOW = {"gum": lambda x, k: 60, "scale": lambda x, k: 130 + (k > 175) * 100, "iron": lambda x, k: 25 + (k > 200) * 90, "edge": lambda x, k: int(60 + 190 * x ** 2), "light": lambda x, k: 120}
+GLOW = {"gum": lambda x, k: 60, "scale": lambda x, k: 130 + (k > 175) * 100, "iron": lambda x, k: 25 + (k > 200) * 90, "edge": lambda x, k: int(60 + 190 * x ** 2), "light": lambda x, k: 120, "smoke": lambda x, k: 20 + (k > 150) * 45, "cloth": lambda x, k: 26, "bisque": lambda x, k: 40}
 
 
 def quantize(v):
@@ -289,6 +304,9 @@ def main():
                         continue
                     k = quantize(tone(cube, face, p, s, t))
                     art[y, x] = (k, k, k, 255)
+                    if cube["mat"] == "smoke" and edge(p, cube["size"], AXIS[face]) < 0.8 and noise(cube["name"], face, "hueco", x, y) < 0.42:
+                        art[y, x] = 0  # los bordes del humo, comidos
+                        continue
                     if cube["opt"].get("glow"):
                         glow[y, x] = (k, k, k, max(110, k) if cube["mat"] == "core" else 255)
                     elif cube["mat"] in GLOW:

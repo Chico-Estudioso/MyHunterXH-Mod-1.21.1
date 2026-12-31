@@ -72,6 +72,12 @@ final class Escena implements Stage {
     @Override public void glow(double[][] at, Print p, int tint, double alpha) { glow(at, FULL, new Tex(p.w(), p.h(), p.pixels()), tint, alpha); }
     @Override public void decal(Print p, double x, double z, double alpha) { decal(ground, x, z, new Tex(p.w(), p.h(), p.pixels()), alpha); }
     @Override public void bit(double[] at, double[] turn, double size, Bit what) { cube(at, turn, size, switch (what) { case TOP -> GRASS; case UNDER -> DIRT; case STONE -> STONE; }, 0xFFFFFF); }
+    @Override public void limb(int piece, double[] m, int tint) { limb(m, piece, skin, tint); }
+    @Override public void part(Print p, double u0, double v0, double u1, double v1, double[] mid, double[] r, double[] u, double alpha) {
+        double[][] uv = {{u0, v0}, {u1, v0}, {u1, v1}, {u0, v1}}, at = new double[4][];
+        for (int i = 0; i < 4; i++) at[i] = add(add(mid, r, uv[i][0] * 2 - 1), u, 1 - uv[i][1] * 2);
+        glow(at, uv, new Tex(p.w(), p.h(), p.pixels()), 0xFFFFFF, alpha);
+    }
     @Override public void arm(double[] m) { limb(m, 2, skin, 0xFFFFFF); }
     @Override public double floor(double x, double z) { return ground.high((int) Math.floor(x), (int) Math.floor(z)); }
     @Override public double light() { return ambient(); }

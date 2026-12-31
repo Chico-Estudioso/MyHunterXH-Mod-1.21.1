@@ -1,5 +1,6 @@
 package com.myhunterxh.gametest;
 
+import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
@@ -345,7 +346,7 @@ public final class HatsuTests {
         trial("gallery_fake", s -> s.look(s.at(-1, -0.5, 1)), s -> s.check(s.count(Items.STONE) == 16 || s.count(Items.STONE) == 64, "copia " + s.count(Items.STONE)));
         trial("copy_object", sword, s -> s.check(s.count(Items.IRON_SWORD) == 2, "no hay copia"));
         TRIALS.put("nen_barrier", new Trial(1, s -> {}, (s, t) -> {
-            boolean wall = s.level.getBlockState(BlockPos.containing(s.at(0, 1, -2))).is(Blocks.GREEN_STAINED_GLASS);
+            boolean wall = s.level.getBlockState(BlockPos.containing(s.at(0, 1, -2))).is(ModBlocks.NEN_WALL.get());
             if (wall) s.saw.add("muro"); else if (s.saw.contains("muro")) s.saw.add("recogido");
         }, s -> s.sees("muro", "recogido") + s.selfHas("resistance:2")));
         trial("fake_double", s -> s.sees("perdido", "señuelo"));

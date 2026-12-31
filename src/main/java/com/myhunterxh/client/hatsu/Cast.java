@@ -46,6 +46,8 @@ public final class Cast {
     public double[][] others = {};
     /** A qué altura tiene el pecho quien lo recibe, y lo que abulta desde el centro. */
     public double tall = 1.05, wide = 0.3;
+    /** En el juego, lo que se queda vivo (los soldados, el doble, el cristal) es una criatura y se dibuja sola: aquí solo se ve cómo sale. */
+    public boolean alive;
     /** El centro del bloque donde se abre el suelo, y hasta dónde se abre: 0 si ahí no se rompe. Null si no hay suelo debajo. */
     public double[] spot;
     public int crater;

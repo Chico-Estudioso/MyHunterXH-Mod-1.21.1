@@ -76,7 +76,7 @@ public final class NenControl {
             bind(t, durationTicks);
             t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, durationTicks, 1));
         }
-        level.sendParticles(Dust.of(color, 1.3F),
-                pos.x, pos.y + 0.3, pos.z, 40, radius * 0.5, 0.2, radius * 0.5, 0.0);
+        HatsuLook.sparks(() -> level.sendParticles(Dust.of(color, 1.3F),
+                        pos.x, pos.y + 0.3, pos.z, 40, radius * 0.5, 0.2, radius * 0.5, 0.0));
     }
 }

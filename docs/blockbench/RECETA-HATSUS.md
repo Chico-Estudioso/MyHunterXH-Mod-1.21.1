@@ -14,6 +14,10 @@ Lo aprendido con la Roca del Jajanken, para que los demás salgan antes y con la
 
 *El resto del primer lote, también fuera del juego.*
 
+![Los once del segundo lote](../img/hatsu-lote2.jpg)
+
+*El segundo lote: lo que se conjura. Fuera del juego.*
+
 **Cada Hatsu se escribe una sola vez.** Su dibujo no sabe nada de Minecraft: pide las cosas a un `Stage`. Uno es el ensayo, que hace las fotos y los vídeos; el otro es el juego (`client/render/hatsu/HatsuStage`). Así lo que se enseña fuera es lo
 que sale dentro.
 
@@ -184,11 +188,13 @@ Cuando el autor diga que sí a uno:
 | | |
 |---|---|
 | `.on(quien)` · `.all(todos)` · `.at(sitio)` | A quién le ha dado, o el bloque en el que se ha parado |
+| `.out(los suyos)` | Los que ha sacado él, en el orden en que salen |
 | `.charge(pct)` · `.reach(bloques)` · `.lasts(ticks)` | Cuánto iba cargado, hasta dónde llega y lo que se queda puesto |
 | `.flying()` | Ha salido y va por el aire. El golpe lo manda después su proyectil, con `NenProjectile.drawnAs(id)` |
 | `.again()` | El segundo toque |
 | `.pulse()` | **Uno por golpe en los que se mantienen.** Si pasa segundo y medio sin ninguno, el dibujo se acaba solo |
 | `.crater(…)` | El agujero, y cuántos ticks después se abre |
+| `HatsuLook.sparks(…)` | Las chispas de una pieza que usan varios (una zona, una atadura): solo se quitan si el que la usa ya tiene dibujo |
 | `HatsuLook.over(p, id)` | Se acaba antes de tiempo: se pasó el segundo toque, o lo que volaba se perdió |
 
 ### Lo que dice cada uno
@@ -199,12 +205,25 @@ Cuando el autor diga que sí a uno:
 | `lands(c)` · `flies()` | En los que vuelan, cuándo llega y cuánto puede alejarse | 0 |
 | `turns()` | Se gira hacia quien lo recibe, aunque mirases un poco a otro lado | No |
 | `busy(c)` | Hasta cuándo manda en el cuerpo y en el aura de quien lo lanza | Hasta que acaba |
+| `bites()` | De los que se mantienen: solo hace su gesto si el golpe le da a alguien | No: en todos |
+| `follows()` | Va con quien lo lanza aunque ya lo haya soltado | No: se queda donde lo soltó |
+| `stays()` | Se sigue viendo aunque quien lo lanza se haga invisible | No |
 | `hands()` | Hasta cuándo ocupa las manos en primera persona | 0,5 s |
 | `aura(c)` | Dónde está el aura del cuerpo | En la mano, según la carga |
 | `cues()` | Lo que suena: `Cue(cuándo, segundos, sonido, volumen, tono)`. Cuándo: `CHARGE`, `LOOSE`, `HIT` o `AGAIN` | Nada |
 | `shock(c)` | Lo que tiembla la imagen, de 0 a 1 | Nada |
 
 Y lo que le llega en `Cast`: `struck` y `others`, a quién ha dado; `landed`, cuándo; `flown`, por dónde va el proyectil de verdad; `wall`, si ha dado en un bloque; `again`, los segundos desde el segundo toque o desde el último golpe.
+
+### Lo que se queda vivo
+
+Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pueden vencer cuando el Hatsu ya ha acabado. Por eso **los dibuja la criatura, no el Hatsu**.
+
+1. En su clase, un método público y estático que dibuja a uno solo: dónde está, lo que lleva, lo que le queda y si anda (`DeepPurpleFx.soldier`, `FakeDoubleFx.twin`, `CrystalFx.stand`). El ensayo usa el mismo.
+2. En `draw`, con `c.alive` (en el juego siempre es verdad) se dibuja solo cómo sale. El resto lo pone la criatura.
+3. Su `EntityRenderer` pregunta a `HatsuBodies.take`. Si dice que no, porque lo 3D está apagado, dibuja lo de antes.
+4. Si tarda en verse porque aún lo está enseñando el Hatsu, se dice al sacarlo: `soldier.look(forma, ticks)`.
+5. Con la piel de alguien: `s.limb(pieza, dónde, tinte)`. En el juego es la de quien lo dejó, aunque ya no esté cerca.
 
 ## Fallos que ya han pasado
 
@@ -227,6 +246,7 @@ Y lo que le llega en `Cast`: `struck` y `others`, a quién ha dado; `landed`, cu
 | Al dragón se le partía el cuello al morder | La cabeza ya miraba al cielo, por donde se iba a ir | Mira hacia donde va hasta que revienta |
 | De noche, lo hecho de aura parecía de plástico | Solo brillaban los cantos | Más luz en `_glowmask`, y más todavía en lo que tiene que verse de lejos |
 | Lo enorme se veía pequeño en la foto | La cámara estaba para una persona | Su cámara en `ensayos`, a tres veces lo que alcanza |
+| Un muro de cristal verde debajo de las placas | Los bloques que paran el golpe eran de cristal | Un bloque propio que no se dibuja, y el suelo del dibujo no lo cuenta |
 | Dos dibujos «iguales» no lo eran | Retocar una pieza común cambia los que ya la usan | `dibujar.py iguales` antes de cada commit |
 
 ## Los 68, por parecido
@@ -256,17 +276,17 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Deme-chan (`deme_chan`) | `conjuro` | Avanzado | Aspiradora con boca, dientes y lengua | Respira, tira hacia sí de lo que hay y se le hincha la tripa |
-| Deep Purple (`deep_purple`) | `conjuro` | Maestro | Siete soldados sin piernas, de humo | Se despegan de una sola nube y cada uno va a lo suyo |
-| Clon de Humo (`smoke_clone`) | `conjuro` | Maestro | Tu propia silueta, con los bordes deshilachados | El humo se queda con tu forma cuando tú ya no estás |
-| Doble Falso (`fake_double`) | `conjuro` | Avanzado | Tú, igual, con una línea de aura por el borde | Sale de tu espalda dando un paso y se queda en guardia |
-| Barrera de Nen (`nen_barrier`) | `conjuro` | Avanzado | Un muro de placas que encajan como escamas | Se levanta del suelo de los lados al centro; se agrieta al acabar |
-| Escudo de Nen (`nen_shield`) | `conjuro` | Avanzado | Un disco curvo delante del brazo | Se abre desde la mano y se ondula donde le dan |
-| El Cristal (`aura_sense`) | `conjuro` | Principiante | Un cristal de seis caras con un ojo de luz dentro | Flota, gira y manda un pulso; al estallar se parte en agujas |
-| Doctor Blythe (`doctor_blythe`) | `conjuro` | Maestro | Enfermera alta y sin cara, con hilo y aguja | Se inclina detrás de ti, cose tres puntadas y se va |
-| Terpsichora (`terpsichora`) | `conjuro` | Maestro | Una muñeca de alambres sobre tu espalda, con hilos a tus brazos | Baila un paso por delante de ti: ella tira y tú vas |
-| Pozo de Gravedad (`gravity_well`) | `zona` | Maestro | Un hueco negro con un aro que se cae hacia dentro | Todo va hacia el centro: aro, polvo y hierba |
-| Cárcel de Humo (`smoky_jail`) | `zona` | Maestro | Una jaula de barrotes de humo | Los barrotes suben, se doblan y se cierran por arriba |
+| Deme-chan (`deme_chan`) · **en el juego** | `conjuro` | Avanzado | Aspiradora con boca, dientes y lengua | Respira, tira hacia sí de lo que hay y se le hincha la tripa |
+| Deep Purple (`deep_purple`) · **en el juego** | `conjuro` | Maestro | Siete soldados sin piernas, de humo | Se despegan de una sola nube y cada uno va a lo suyo |
+| Clon de Humo (`smoke_clone`) · **en el juego** | `conjuro` | Maestro | Tu propia silueta, con los bordes deshilachados | El humo se queda con tu forma cuando tú ya no estás |
+| Doble Falso (`fake_double`) · **en el juego** | `conjuro` | Avanzado | Tú, igual, con una línea de aura por el borde | Sale de tu espalda dando un paso y se queda en guardia |
+| Barrera de Nen (`nen_barrier`) · **en el juego** | `conjuro` | Avanzado | Un muro de placas que encajan como escamas | Se levanta del suelo de los lados al centro; se agrieta al acabar |
+| Escudo de Nen (`nen_shield`) · **en el juego** | `conjuro` | Avanzado | Un disco curvo delante del brazo | Se abre desde la mano y se ondula donde le dan |
+| El Cristal (`aura_sense`) · **en el juego** | `conjuro` | Principiante | Un cristal de seis caras con un ojo de luz dentro | Flota, gira y manda un pulso; al estallar se parte en agujas |
+| Doctor Blythe (`doctor_blythe`) · **en el juego** | `conjuro` | Maestro | Enfermera alta y sin cara, con hilo y aguja | Se inclina detrás de ti, cose tres puntadas y se va |
+| Terpsichora (`terpsichora`) · **en el juego** | `conjuro` | Maestro | Una muñeca de alambres sobre tu espalda, con hilos a tus brazos | Baila un paso por delante de ti: ella tira y tú vas |
+| Pozo de Gravedad (`gravity_well`) · **en el juego** | `zona` | Maestro | Un hueco negro con un aro que se cae hacia dentro | Todo va hacia el centro: aro, polvo y hierba |
+| Cárcel de Humo (`smoky_jail`) · **en el juego** | `zona` | Maestro | Una jaula de barrotes de humo | Los barrotes suben, se doblan y se cierran por arriba |
 
 ### Lote 3
 

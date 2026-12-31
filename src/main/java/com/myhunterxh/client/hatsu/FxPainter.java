@@ -187,6 +187,55 @@ public final class FxPainter {
         }
     }
 
+    /** Lado de una bola de humo. */
+    public static final int SMOKE = 36;
+
+    /** Humo de aura, que no se va solo: gris, revuelto, con la luz arriba y apenas encendido por debajo. {@code step}: su propio paso; {@code left}, de 1 a 0: se agujerea hasta quedar en hilachas. */
+    public static void smoke(int[] out, int rgb, int seed, int step, float left) {
+        Arrays.fill(out, 0);
+        int many = 9;
+        int[] tones = {AuraPainter.mix(0x2A2433, rgb, 0.16F), AuraPainter.mix(0x463E52, rgb, 0.18F), AuraPainter.mix(0x6A6078, rgb, 0.18F), AuraPainter.mix(0x948AA3, rgb, 0.14F), AuraPainter.mix(0xC6BED2, rgb, 0.08F)};
+        float mid = SMOKE / 2.0F, turn = step * 0.13F;
+        float[][] ball = new float[many][];
+        for (int k = 0; k < many; k++) {
+            float a = (k + 0.8F * AuraPainter.rnd(seed, k)) / (many - 1) * 6.2832F + turn * (k % 2 == 0 ? 1 : -1), away = k == many - 1 ? 0 : 0.36F + 0.16F * AuraPainter.rnd(seed, k + 20) + 0.03F * (float) Math.sin(step * 0.9 + k * 2);
+            ball[k] = new float[] {mid + (float) Math.cos(a) * away * mid, mid + (float) Math.sin(a) * away * mid, mid * (k == many - 1 ? 0.62F : 0.34F + 0.18F * AuraPainter.rnd(seed, k + 40)) * (0.6F + 0.4F * left)};
+        }
+        for (int y = 0; y < SMOKE; y++) for (int x = 0; x < SMOKE; x++) {
+            // Los bordes se tuercen: así no son bolas.
+            float wx = x + 0.5F + 5 * (AuraPainter.noise(x * 0.20F, y * 0.20F + step * 0.25F, seed + 11) - 0.5F), wy = y + 0.5F + 5 * (AuraPainter.noise(x * 0.20F + 40, y * 0.20F + step * 0.25F, seed + 12) - 0.5F);
+            float in = 0, curl = 0;
+            for (float[] b : ball) {
+                float dx = (wx - b[0]) / b[2], dy = (wy - b[1]) / b[2], d = 1 - dx * dx - dy * dy;
+                if (d > in) { in = d; curl = -0.8F * dy - 0.4F * dx; }
+            }
+            if (in <= 0 || AuraPainter.noise(x * 0.22F, y * 0.22F + step * 0.35F, seed + 3) > 0.26F + 0.85F * left) continue;
+            float low = (y + 0.5F) / SMOKE, light = 0.58F - 0.75F * (low - 0.5F) + 0.26F * curl + 0.22F * (AuraPainter.noise(x * 0.16F, y * 0.30F + step * 0.3F, seed + 7) - 0.5F);
+            int c = tones[Math.max(0, Math.min(4, (int) (light * 5)))];
+            if (low > 0.62F && light < 0.42F) c = AuraPainter.mix(c, rgb, 0.40F);
+            out[y * SMOKE + x] = AuraPainter.argb(c, in < 0.16F ? 0.45F * (0.5F + 0.5F * left) : in < 0.34F ? 0.78F : 0.95F);
+        }
+    }
+
+    /** Lado de un disco que gira. */
+    public static final int SWIRL = 112;
+
+    /** Un disco de luz que cae en espiral hacia su centro, visto desde arriba: casi blanco por dentro y a jirones por fuera. {@code hole}: el hueco de en medio, de 0 a 1. */
+    public static void swirl(int[] out, int rgb, int seed, int beat, float hole, float left) {
+        Arrays.fill(out, 0);
+        int dark = AuraPainter.tone(rgb, false), vivid = AuraPainter.tone(rgb, true), pale = AuraPainter.mix(vivid, 0xFFFFFF, 0.65F);
+        for (int y = 0; y < SWIRL; y++) for (int x = 0; x < SWIRL; x++) {
+            float dx = (x + 0.5F) / SWIRL * 2 - 1, dy = (y + 0.5F) / SWIRL * 2 - 1, r = (float) Math.sqrt(dx * dx + dy * dy);
+            if (r > 1 || r < hole) continue;
+            float far = (r - hole) / (1 - hole), a = (float) (Math.atan2(dy, dx) / (2 * Math.PI) + 0.5), turn = ((a + 0.9F * (float) Math.log(r + 0.2F) - beat * 0.05F) % 1 + 1) % 1 * 14, arm = AuraPainter.noise(turn, r * 5 + beat * 0.5F, seed);
+            if (turn > 13) arm = arm * (14 - turn) + AuraPainter.noise(turn - 14, r * 5 + beat * 0.5F, seed) * (turn - 13);
+            float need = 0.16F + 0.52F * far * far + (1 - left) * 0.6F;
+            if (arm < need) continue;
+            boolean lane = (int) (r * 26 + arm * 2) % 5 == 0;
+            out[y * SWIRL + x] = lane && far > 0.12F ? AuraPainter.argb(dark, 0.9F) : far < 0.14F ? 0xFFFFFFFF : AuraPainter.argb(far < 0.36F ? pale : arm > need + 0.22F ? vivid : dark, 0.95F * (1 - 0.35F * far));
+        }
+    }
+
     /** Lado de una corona, y dónde empieza, de 0 a 1 de medio dibujo. */
     public static final int CORONA = 112;
     public static final float CORONA_HEART = 0.46F;

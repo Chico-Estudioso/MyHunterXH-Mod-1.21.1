@@ -63,6 +63,22 @@ Se bajan con `python art_templates/hatsus/nube.py claude/blockbench-hatsus-lote1
 | `hatsu-*-ojos-*` | La mira queda libre | 👁️ |
 | `hatsu-nen-chain-sin-3d` | Las chispas de antes, sin nada nuevo | 👁️ |
 
+## Los once del lote 2
+
+Rama `claude/blockbench-hatsus-lote2`. Cómo tienen que verse: [la lámina del lote](img/hatsu-lote2.jpg). Las hace `looks(…)`, en los mismos trabajos: de lado y por tus ojos (`-ojos-`), y el Pozo, también de noche.
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-deep-purple-*` | Los siete salen de su columna, sin soldados de más ni saltos entre la nube y ellos. En `-pelean`, van a por el otro | 👁️ |
+| `hatsu-smoke-clone-*`, `hatsu-fake-double-*` | Llevan la piel de quien los deja. El gigante se encoge justo donde se queda el pequeño | 👁️ |
+| `hatsu-nen-barrier-*` | No se ve ningún bloque debajo de las placas, y las placas no se suben encima de ellos | 👁️ |
+| `hatsu-aura-sense-*` | El Cristal está posado, y en `-agujas` ya no queda ninguno | 👁️ |
+| `hatsu-gravity-well-*` | El hueco va encima de quien lo recibe, y el cráter coincide con el del suelo | 👁️ |
+| `hatsu-doctor-blythe-*`, `hatsu-terpsichora-*` | Enteras, sin cortarse por arriba, y con la aguja y los hilos donde toca | 👁️ |
+| `hatsu-smoky-jail-*` | La jaula rodea al otro | 👁️ |
+| `hatsu-deme-chan-*`, `hatsu-nen-shield-*` | En la mano. En `-suelta` ya se están yendo | 👁️ |
+| `hatsu-nen-barrier-sin-3d` | El muro, como el cristal verde de antes | 👁️ |
+
 ## El aura
 
 Rama `claude/blockbench-aura`. Cómo tiene que verse: [`DISENO-AURA.md`](DISENO-AURA.md).

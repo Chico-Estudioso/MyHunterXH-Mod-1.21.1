@@ -147,6 +147,49 @@ public final class Pieces {
         s.sheet(at, r, u, new Print(List.of("wave", c.rgb, c.seed, age), AuraPainter.GROUND, AuraPainter.GROUND, p -> AuraPainter.wave(p, c.rgb, c.seed, age)), 0xFFFFFF, alpha);
     }
 
+    // ── Humo ─────────────────────────────────────────────────────────────────
+
+    /** Una bola de humo que se queda, de cara a quien mira. {@code key}: con otro número, otra; {@code much}: lo que le queda, de 1 a 0. */
+    public static void smoke(Stage s, Cast c, double[] at, double half, int key, double much) {
+        float left = notch(much, 6);
+        if (left <= 0 || half <= 0.02 || length(sub(at, s.eye())) < half + 0.3) return; // metido en los ojos no deja ver nada
+        int one = Math.floorMod(key, 6), step = Math.floorMod(c.beat / 2 + key * 3, 6);
+        s.sprite(at, half, half, new Print(List.of("smoke", c.rgb, one, step, left), FxPainter.SMOKE, FxPainter.SMOKE, p -> FxPainter.smoke(p, c.rgb, one * 17 + 3, step, left)), AuraPainter.mix(0, 0xFFFFFF, (float) Math.max(0.62, s.light())), 1);
+    }
+
+    /** Un reguero de humo por un camino. {@code wide}: lo gordo que es en cada punto, de 0 al principio a 1 al final; {@code left}, lo que le queda. */
+    public static void plume(Stage s, Cast c, double[][] path, double step, java.util.function.DoubleUnaryOperator wide, java.util.function.DoubleUnaryOperator left, int key) {
+        List<double[][]> all = steps(path, step);
+        for (int i = 0; i < all.size(); i++) {
+            double u = 1 - i / (double) Math.max(1, all.size() - 1), w = wide.applyAsDouble(u);
+            int k = key + i * 7;
+            double[] off = {w * 0.5 * (AuraPainter.rnd(k, 1) - 0.5), w * 0.35 * Math.sin(c.beat * 0.5 + k), w * 0.5 * (AuraPainter.rnd(k, 2) - 0.5)};
+            smoke(s, c, add(all.get(i)[0], off, 1), w * (0.8 + 0.4 * AuraPainter.rnd(k, 3)), k, left.applyAsDouble(u));
+        }
+    }
+
+    // ── Hilos de luz ─────────────────────────────────────────────────────────
+
+    /** Un hilo por un camino, igual de gordo de punta a punta, con un borde del color del aura. */
+    public static void thread(Stage s, Cast c, double[][] path, double wide, double alpha) {
+        if (alpha <= 0) return;
+        for (int i = 0; i + 1 < path.length; i++) {
+            double[] n = norm(cross(sub(path[i + 1], path[i]), sub(s.eye(), path[i])));
+            for (int k = 0; k < 2; k++) {
+                double w = k == 0 ? wide * 2.2 : wide;
+                s.glow(new double[][] {add(path[i], n, w), add(path[i + 1], n, w), add(path[i + 1], n, -w), add(path[i], n, -w)}, plain(k == 0 ? c.vivid() : AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.8F)), 0xFFFFFF, k == 0 ? alpha * 0.45 : alpha);
+            }
+        }
+    }
+
+    /** Un disco de luz que gira y cae hacia su centro. {@code r} y {@code u}: su plano, con el largo del radio. Va a gajos, para que lo de delante tape lo que haya en medio y lo de detrás no. */
+    public static void swirl(Stage s, Cast c, double[] mid, double[] r, double[] u, double hole, double much) {
+        float in = notch(hole, 16), left = notch(much, 8);
+        if (left <= 0) return;
+        Print print = new Print(List.of("swirl", c.rgb, c.seed, c.beat, in, left), FxPainter.SWIRL, FxPainter.SWIRL, p -> FxPainter.swirl(p, c.rgb, c.seed, c.beat, in, left));
+        for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) s.part(print, i / 4.0, j / 4.0, (i + 1) / 4.0, (j + 1) / 4.0, mid, r, u, 1);
+    }
+
     // ── Suelo ────────────────────────────────────────────────────────────────
 
     /** Las grietas del suelo. {@code blocks}: lo que mide el dibujo de lado; {@code reach} y {@code glow}, como en el pintor. */

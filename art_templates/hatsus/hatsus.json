@@ -57,26 +57,29 @@
     "lightning_palm": {"lote": 1, "plantilla": "rayo", "silueta": "Un rayo en abanico que sale de la palma", "movimiento": "Quebrado, cambia a cada salto y engorda cuando pega", "estado": "juego"},
     "aura_burst": {"lote": 1, "plantilla": "onda", "silueta": "Media esfera que nace de la palma", "movimiento": "Se encoge a una canica y se abre en cúpula hasta cinco bloques", "estado": "juego"},
     "rhythm_echo": {"lote": 1, "plantilla": "proyectil", "silueta": "Un dragón entero de quince bloques, con melena de fuego", "movimiento": "Vuela en espiral, muerde, revienta y sube dando la vuelta hasta el cielo", "estado": "juego"},
-    "deme_chan": {"lote": 2, "plantilla": "conjuro", "silueta": "Aspiradora con boca, dientes y lengua", "movimiento": "Respira, tira hacia sí de lo que hay y se le hincha la tripa"},
-    "deep_purple": {"lote": 2, "plantilla": "conjuro", "silueta": "Siete soldados sin piernas, de humo", "movimiento": "Se despegan de una sola nube y cada uno va a lo suyo"},
-    "smoke_clone": {"lote": 2, "plantilla": "conjuro", "silueta": "Tu propia silueta, con los bordes deshilachados", "movimiento": "El humo se queda con tu forma cuando tú ya no estás"},
-    "fake_double": {"lote": 2, "plantilla": "conjuro", "silueta": "Tú, igual, con una línea de aura por el borde", "movimiento": "Sale de tu espalda dando un paso y se queda en guardia"},
+    "deme_chan": {"lote": 2, "plantilla": "conjuro", "silueta": "Aspiradora con boca, dientes y lengua", "movimiento": "Respira, tira hacia sí de lo que hay y se le hincha la tripa", "estado": "juego"},
+    "deep_purple": {"lote": 2, "plantilla": "conjuro", "silueta": "Siete soldados sin piernas, de humo", "movimiento": "Se despegan de una sola nube y cada uno va a lo suyo", "estado": "juego"},
+    "smoke_clone": {"lote": 2, "plantilla": "conjuro", "silueta": "Tu propia silueta, con los bordes deshilachados", "movimiento": "El humo se queda con tu forma cuando tú ya no estás", "estado": "juego"},
+    "fake_double": {"lote": 2, "plantilla": "conjuro", "silueta": "Tú, igual, con una línea de aura por el borde", "movimiento": "Sale de tu espalda dando un paso y se queda en guardia", "estado": "juego"},
     "nen_barrier": {
       "lote": 2, "plantilla": "conjuro", "silueta": "Un muro de placas que encajan como escamas",
-      "movimiento": "Se levanta del suelo de los lados al centro; se agrieta al acabar"
+      "movimiento": "Se levanta del suelo de los lados al centro; se agrieta al acabar",
+      "estado": "juego"
     },
-    "nen_shield": {"lote": 2, "plantilla": "conjuro", "silueta": "Un disco curvo delante del brazo", "movimiento": "Se abre desde la mano y se ondula donde le dan"},
+    "nen_shield": {"lote": 2, "plantilla": "conjuro", "silueta": "Un disco curvo delante del brazo", "movimiento": "Se abre desde la mano y se ondula donde le dan", "estado": "juego"},
     "aura_sense": {
       "lote": 2, "plantilla": "conjuro", "silueta": "Un cristal de seis caras con un ojo de luz dentro",
-      "movimiento": "Flota, gira y manda un pulso; al estallar se parte en agujas"
+      "movimiento": "Flota, gira y manda un pulso; al estallar se parte en agujas",
+      "estado": "juego"
     },
-    "doctor_blythe": {"lote": 2, "plantilla": "conjuro", "silueta": "Enfermera alta y sin cara, con hilo y aguja", "movimiento": "Se inclina detrás de ti, cose tres puntadas y se va"},
+    "doctor_blythe": {"lote": 2, "plantilla": "conjuro", "silueta": "Enfermera alta y sin cara, con hilo y aguja", "movimiento": "Se inclina detrás de ti, cose tres puntadas y se va", "estado": "juego"},
     "terpsichora": {
       "lote": 2, "plantilla": "conjuro", "silueta": "Una muñeca de alambres sobre tu espalda, con hilos a tus brazos",
-      "movimiento": "Baila un paso por delante de ti: ella tira y tú vas"
+      "movimiento": "Baila un paso por delante de ti: ella tira y tú vas",
+      "estado": "juego"
     },
-    "gravity_well": {"lote": 2, "plantilla": "zona", "silueta": "Un hueco negro con un aro que se cae hacia dentro", "movimiento": "Todo va hacia el centro: aro, polvo y hierba"},
-    "smoky_jail": {"lote": 2, "plantilla": "zona", "silueta": "Una jaula de barrotes de humo", "movimiento": "Los barrotes suben, se doblan y se cierran por arriba"},
+    "gravity_well": {"lote": 2, "plantilla": "zona", "silueta": "Un hueco negro con un aro que se cae hacia dentro", "movimiento": "Todo va hacia el centro: aro, polvo y hierba", "estado": "juego"},
+    "smoky_jail": {"lote": 2, "plantilla": "zona", "silueta": "Una jaula de barrotes de humo", "movimiento": "Los barrotes suben, se doblan y se cierran por arriba", "estado": "juego"},
     "nen_ball": {"lote": 3, "plantilla": "proyectil", "silueta": "Una bola con otra dentro", "movimiento": "Pesa: sale despacio y hunde lo que toca"},
     "nen_punch_ranged": {"lote": 3, "plantilla": "proyectil", "silueta": "Un puño de aura con su muñeca", "movimiento": "Sale girando como un tornillo y atraviesa"},
     "nen_volley": {"lote": 3, "plantilla": "proyectil", "silueta": "De tres a seis estrellas pequeñas", "movimiento": "Se abren en abanico y cada una tuerce hacia el suyo"},
@@ -221,6 +224,61 @@
     "cuerpo": {
       "dibujo": "Cuerpo", "gesto": "body", "carga": 0.7, "dura": 2.2, "distancia": 6.5, "temblor": 0,
       "lado": [[-4.6, 1.9, 2.6], [0, 1.1, 0], [-4.6, 1.9, 2.6], [0, 1.1, 0], [44]], "tipo": 0
+    },
+    "deep_purple": {
+      "dibujo": "DeepPurpleFx", "modelos": ["deep_purple"], "centro": [0, 18, 0], "lejos": 4.2, "gesto": "clasp", "dura": 3.4, "distancia": 6.4, "alcance": 2.5, "golpe": 2.0, "temblor": 0.1, "acaba": 4.1,
+      "lado": [[-7.2, 3.0, 5.4], [0, 1.6, 0.4], [-7.4, 3.0, 5.4], [0, 1.5, 1.2], [46]], "tipo": 4,
+      "momentos": [[0.22, "El humo cae de las manos"], [0.44, "Se levanta en una sola nube"], [0.68, "Se sueltan siete columnas"], [1.3, "Siete soldados, cada uno a lo suyo"], [2.05, "Y a pelear"]], "ojo": 1.2
+    },
+    "smoke_clone": {
+      "dibujo": "SmokeCloneFx", "gesto": "body", "dura": 3.0, "distancia": 5.2, "alcance": 5, "desaparece": 0.2, "temblor": 0.2, "acaba": 3.7,
+      "lado": [[-4.6, 2.6, 6.6], [0, 1.6, 0], [-6.0, 2.2, 9.4], [0, 2.6, 0], [50]], "tipo": 4,
+      "momentos": [[0.12, "El cuerpo se vuelve humo"], [0.32, "Y crece"], [0.72, "Un gigante con tu forma"], [1.14, "Se encoge de golpe"], [2.2, "Y se queda en tu sitio"]], "ojo": 0.5
+    },
+    "fake_double": {
+      "dibujo": "FakeDoubleFx", "gesto": "clasp", "dura": 3.0, "distancia": 5.2, "alcance": 5, "temblor": 0.1, "acaba": 3.7,
+      "lado": [[-5.0, 1.9, 4.4], [-0.5, 1.0, 0], [-5.0, 1.9, 4.4], [-0.7, 1.0, 0], [38]], "tipo": 3,
+      "momentos": [[0.2, "Alguien, solo con líneas"], [0.42, "El aro le va poniendo tu piel"], [0.82, "Da un paso"], [1.9, "En guardia, igual que tú"], [3.25, "Se rompe en trozos"]], "ojo": 0.5
+    },
+    "nen_barrier": {
+      "dibujo": "BarrierFx", "modelos": ["nen_barrier"], "centro": [0, 8, 0], "lejos": 2.4, "gesto": "palms", "dura": 3.2, "distancia": 5.4, "alcance": 5, "temblor": 0.2, "acaba": 4.0,
+      "lado": [[-6.0, 2.8, 5.2], [0, 1.3, -1.0], [-6.0, 2.8, 5.2], [0, 1.3, -1.2], [44]], "tipo": 3,
+      "momentos": [[0.12, "Se raja el suelo"], [0.26, "Suben de los lados al centro"], [0.5, "Encaja la última"], [1.4, "Seis se quedan contigo"], [3.5, "Se cae a trozos"]], "ojo": 0.6
+    },
+    "nen_shield": {
+      "dibujo": "ShieldFx", "modelos": ["nen_shield"], "centro": [0, 9, 0], "lejos": 2.6, "gesto": "palm", "mantiene": true, "dura": 2.4, "pulso": 0.5, "distancia": 3.6, "alcance": 3, "temblor": 0.1, "acaba": 2.8,
+      "lado": [[-4.0, 2.0, 4.6], [0, 1.25, 0.9], [-4.0, 2.0, 4.6], [0, 1.25, 0.9], [38]], "tipo": 3,
+      "momentos": [[0.1, "Sale de la palma"], [0.2, "Los pétalos se abren uno a uno"], [0.8, "Tapa lo justo"], [1.06, "Cada empujón manda una onda"], [2.52, "Se pliega sobre la mano"]], "ojo": 0.9
+    },
+    "aura_sense": {
+      "dibujo": "CrystalFx", "modelos": ["aura_sense"], "centro": [0, 16, 0], "lejos": 3.0, "gesto": "mind", "dura": 6, "distancia": 8.4, "viene": [1.2, 1.5, 3.0, 0], "alcance": 5, "golpe": -1, "segundo": 2.7, "remate": [0.05, 3.0, 4.5], "temblor": 0.2, "acaba": 3.7,
+      "lado": [[-6.4, 2.4, 1.0], [0, 1.0, 3.4], [-6.4, 2.4, 1.0], [0, 1.0, 3.8], [42]], "tipo": 5,
+      "momentos": [[0.24, "Saltan las esquirlas"], [0.6, "Se cierran alrededor de un ojo"], [1.7, "Vigila y manda un aro"], [2.66, "Alguien se acerca"], [2.86, "Agujas"]], "ojo": 1.0
+    },
+    "gravity_well": {
+      "dibujo": "GravityFx", "gesto": "sky", "dura": 4.2, "distancia": 7.5, "alcance": 5, "golpe": 0.36, "rompe": 0.34, "crater": [4, 0], "temblor": 0.7, "acaba": 5.7, "otros": [[-3.2, 8.4], [2.8, 6.0]],
+      "lado": [[-11.5, 4.8, 2.4], [0, 1.9, 4.8], [-12.5, 5.6, 2.0], [0, 2.3, 6.0], [46]], "tipo": 5,
+      "momentos": [[0.24, "Una gota negra cae del cielo"], [0.42, "Se abre y el suelo salta"], [1.6, "Todo cae hacia él"], [4.5, "Se cierra en un punto"], [4.72, "Y revienta"]], "ojo": 1.6
+    },
+    "doctor_blythe": {
+      "dibujo": "BlytheFx", "modelos": ["doctor_blythe"], "centro": [0, 26, 0], "lejos": 5.6, "gesto": "clasp", "carga": 2, "espera": 0.3, "distancia": 6.0, "alcance": 0, "golpe": 0.5, "cura": true, "otros": [[-3.4, 3.4], [3.2, 2.2]], "temblor": 0, "acaba": 2.6,
+      "lado": [[-7.4, 3.4, 6.4], [0, 2.9, -0.8], [-10.5, 7.2, 9.0], [0, 1.9, 0.0], [54]], "tipo": 3,
+      "momentos": [[-1.4, "Unos hilos la van tejiendo"], [-0.1, "Doctor Blythe"], [0.22, "Clava la aguja"], [0.48, "La costura corre por el borde"], [0.95, "A cada uno, su hilo"]], "ojo": 0.6
+    },
+    "terpsichora": {
+      "dibujo": "PuppetFx", "modelos": ["terpsichora"], "centro": [0, 23, 0], "lejos": 4.6, "gesto": "sky", "dura": 5.0, "distancia": 6.0, "alcance": 5, "temblor": 0, "acaba": 6.0,
+      "lado": [[-8.8, 3.2, 7.0], [0, 3.1, 0], [-8.8, 3.6, 7.0], [0, 3.2, 0], [54]], "tipo": 3,
+      "momentos": [[0.14, "Una cruz y sus hilos"], [0.42, "Baja girando"], [1.1, "Cuatro hilos te atan a ella"], [3.0, "Baila un paso por delante"], [5.4, "Los hilos se sueltan"]], "ojo": 1.0
+    },
+    "smoky_jail": {
+      "dibujo": "JailFx", "modelos": ["smoky_jail"], "centro": [0, 38, 0], "lejos": 4.4, "gesto": "ground", "dura": 3.4, "distancia": 7.0, "alcance": 2, "golpe": 0.26, "temblor": 0.5, "acaba": 4.3,
+      "lado": [[-8.4, 2.6, 0.4], [0, 1.6, 4.4], [-9.0, 2.8, -0.2], [0, 2.0, 5.2], [44]], "tipo": 4,
+      "momentos": [[0.18, "Un río de humo"], [0.36, "Revienta a su alrededor"], [0.56, "Los barrotes se doblan"], [1.5, "El carcelero se asoma"], [2.06, "Y aprieta, una vez por segundo"]], "ojo": 1.5
+    },
+    "deme_chan": {
+      "dibujo": "VacuumFx", "modelos": ["deme_chan"], "centro": [0, 12, 8], "lejos": 4.8, "gesto": "clasp", "mantiene": true, "dura": 3.4, "pulso": 1.0, "distancia": 3.4, "alcance": 7, "temblor": 0.1, "acaba": 4.0,
+      "lado": [[-6.0, 2.2, 3.8], [0.2, 0.9, 0.9], [-6.0, 2.2, 3.8], [0.2, 0.9, 0.9], [40]], "tipo": 3,
+      "momentos": [[0.16, "Se abre una boca"], [0.7, "Tira de todo"], [1.12, "Muerde el aura"], [1.4, "El bulto baja por el tubo"], [3.72, "Cierra y eructa"]], "ojo": 0.8
     }
   }
 }

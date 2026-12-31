@@ -219,35 +219,37 @@ public final class MaestroHatsu {
                 float heal = 8.0F * (1.0F + pct * 1.5F);
                 int regenDur = 300; // 15 s
                 int amp = pct > 0.6F ? 2 : 1;
-                for (LivingEntity ally : p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(8.0 + pct * 4.0),
-                        e -> e.isAlive() && (Aim.friend(p, e) || e instanceof Player && p.getLastHurtMob() != e && p.getLastHurtByMob() != e))) {
+                List<LivingEntity> healed = p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(8.0 + pct * 4.0),
+                        e -> e.isAlive() && (Aim.friend(p, e) || e instanceof Player && p.getLastHurtMob() != e && p.getLastHurtByMob() != e));
+                for (LivingEntity ally : healed) {
                     ally.heal(heal);
                     ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION, regenDur, amp));
                 }
-                // Área curativa verde (partículas de "felicidad"/corazones) alrededor del doctor.
-                ServerLevel level = p.serverLevel();
-                cast(p, aura(0x55FF99), 6);
-                for (int r = 1; r <= 3; r++) {
-                    com.myhunterxh.hatsu.NenFlavor.ring(level, p.position().add(0, 0.2, 0),
-                            r * 1.5, aura(0x55FF99), 12 + r * 6);
-                }
-                level.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER,
-                        p.getX(), p.getY() + 1.0, p.getZ(), 30, 3.0, 1.0, 3.0, 0.0);
-                level.sendParticles(net.minecraft.core.particles.ParticleTypes.HEART,
-                        p.getX(), p.getY() + p.getBbHeight() * 0.7, p.getZ(), 6, 0.5, 0.5, 0.5, 0.0);
-                burst(p, p.position(), 0x32CD32, 40);
+                HatsuLook.blow(p, id()).all(healed).charge(pct).reach(8.0 + pct * 4.0).send();
+                HatsuLook.before(() -> {
+                    // Área curativa verde (partículas de "felicidad"/corazones) alrededor del doctor.
+                    ServerLevel level = p.serverLevel();
+                    cast(p, aura(0x55FF99), 6);
+                    for (int r = 1; r <= 3; r++) NenFlavor.ring(level, p.position().add(0, 0.2, 0), r * 1.5, aura(0x55FF99), 12 + r * 6);
+                    level.sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + 1.0, p.getZ(), 30, 3.0, 1.0, 3.0, 0.0);
+                    level.sendParticles(ParticleTypes.HEART, p.getX(), p.getY() + p.getBbHeight() * 0.7, p.getZ(), 6, 0.5, 0.5, 0.5, 0.0);
+                    burst(p, p.position(), 0x32CD32, 40);
+                });
                 return true;
             }
         });
         HatsuRegistry.register(new HatsuTechnique("terpsichora", NenType.CONJURER, MentorRank.MAESTRO, 50F, 480, 120F) {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 // Terpsícora: marioneta conjurada que acelera los movimientos del jugador.
-                cast(p, aura(0x32CD32), 6);
-                com.myhunterxh.hatsu.NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 1.6, aura(0x32CD32), 18);
                 p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 240, 2));
                 p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 240, 2));
                 p.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 240, 2));
-                burst(p, p.position(), 0x32CD32, 40);
+                HatsuLook.blow(p, id()).lasts(240).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(0x32CD32), 6);
+                    NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 1.6, aura(0x32CD32), 18);
+                    burst(p, p.position(), 0x32CD32, 40);
+                });
                 return true;
             }
         });
@@ -259,13 +261,20 @@ public final class MaestroHatsu {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 SmokeSoldierEntity.dismiss(p);
                 int level = cap.getHunterLevel();
+                List<SmokeSoldierEntity> made = new java.util.ArrayList<>();
                 for (int i = 0; i < 7; i++) {
                     double ang = (Math.PI * 2.0 / 7) * i;
-                    SmokeSoldierEntity.summon(p, p.position().add(Math.cos(ang) * 2.5, 0.2, Math.sin(ang) * 2.5), type().getColor(),
+                    SmokeSoldierEntity soldier = SmokeSoldierEntity.summon(p, p.position().add(Math.cos(ang) * 2.5, 0.2, Math.sin(ang) * 2.5), type().getColor(),
                             12.0 + level * 0.3, 4.0 + level * 0.12, 600);
+                    if (soldier == null) continue;
+                    soldier.look(SmokeSoldierEntity.Shape.SOLDIER, 8 + (int) (i * 1.2)); // cada uno sale de su columna: DeepPurpleFx.RISE y EACH
+                    made.add(soldier);
                 }
-                cast(p, aura(type().getColor()), 8);
-                burst(p, p.position(), type().getColor(), 40);
+                HatsuLook.blow(p, id()).out(made).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(type().getColor()), 8);
+                    burst(p, p.position(), type().getColor(), 40);
+                });
                 return true;
             }
         });
@@ -275,7 +284,6 @@ public final class MaestroHatsu {
                 LivingEntity t = Aim.target(p, 24.0);
                 if (t == null) return fail(p, "target");
                 ServerLevel level = p.serverLevel();
-                cast(p, ParticleTypes.LARGE_SMOKE, 6);
                 NenControl.silence(t, 120);
                 NenControl.ensnare(level, t.position(), 2.0, 120, p, type().getColor());
                 float choke = scaled(3.0F);
@@ -284,13 +292,17 @@ public final class MaestroHatsu {
                     if (--left[0] < 0 || !t.isAlive()) return false;
                     if (left[0] % 20 == 0) {
                         asHatsu(() -> t.hurt(p.damageSources().indirectMagic(p, p), choke));
-                        level.sendParticles(ParticleTypes.LARGE_SMOKE, t.getX(), t.getY() + 1.0, t.getZ(), 14, 0.5, 0.7, 0.5, 0.01);
+                        HatsuLook.before(() -> level.sendParticles(ParticleTypes.LARGE_SMOKE, t.getX(), t.getY() + 1.0, t.getZ(), 14, 0.5, 0.7, 0.5, 0.01));
                     }
                     return true;
                 });
-                NenFlavor.ring(level, t.position().add(0, 0.5, 0), 1.6, ParticleTypes.LARGE_SMOKE, 20);
-                NenFlavor.tetherToEntity(p, t, ParticleTypes.SMOKE);
-                burst(p, t.position(), type().getColor(), 30);
+                HatsuLook.blow(p, id()).on(t).lasts(120).send();
+                HatsuLook.before(() -> {
+                    cast(p, ParticleTypes.LARGE_SMOKE, 6);
+                    NenFlavor.ring(level, t.position().add(0, 0.5, 0), 1.6, ParticleTypes.LARGE_SMOKE, 20);
+                    NenFlavor.tetherToEntity(p, t, ParticleTypes.SMOKE);
+                    burst(p, t.position(), type().getColor(), 30);
+                });
                 return true;
             }
         });

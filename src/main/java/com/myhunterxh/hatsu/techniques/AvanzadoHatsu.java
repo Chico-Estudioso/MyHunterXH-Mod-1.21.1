@@ -268,13 +268,16 @@ public final class AvanzadoHatsu {
                 if (elapsed % 20 != 0) return true;
                 p.removeEffect(MobEffects.POISON);
                 p.removeEffect(MobEffects.WITHER);
-                float drained = 0.0F;
+                List<LivingEntity> drained = new java.util.ArrayList<>();
                 for (LivingEntity e : Aim.near(p, 4.0)) {
-                    if (e.hurt(p.damageSources().indirectMagic(p, p), scaled(1.0F))) drained += 1.0F;
+                    if (e.hurt(p.damageSources().indirectMagic(p, p), scaled(1.0F))) drained.add(e);
                 }
-                if (drained > 0.0F) p.heal(Math.min(3.0F, drained));
-                cast(p, aura(0x32CD32), 4);
-                NenFlavor.ring(level, p.position().add(0, 1.0, 0), 2.0, aura(0x32CD32), 16);
+                if (!drained.isEmpty()) p.heal(Math.min(3.0F, drained.size()));
+                HatsuLook.blow(p, id()).all(drained).reach(7.0).pulse().send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(0x32CD32), 4);
+                    NenFlavor.ring(level, p.position().add(0, 1.0, 0), 2.0, aura(0x32CD32), 16);
+                });
                 return true;
             }
         });
@@ -293,9 +296,11 @@ public final class AvanzadoHatsu {
                 }
                 if (elapsed % 10 == 0) {
                     p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 15, 2, false, false));
-                    for (LivingEntity e : NenBeam.inCone(p, 3.0, 60.0)) pushAway(p, e, 0.7);
+                    List<LivingEntity> close = NenBeam.inCone(p, 3.0, 60.0);
+                    for (LivingEntity e : close) pushAway(p, e, 0.7);
+                    HatsuLook.blow(p, id()).all(close).reach(3.0).pulse().send();
                 }
-                disc(p, look);
+                HatsuLook.before(() -> disc(p, look));
                 return true;
             }
             private void disc(ServerPlayer p, Vec3 look) {
