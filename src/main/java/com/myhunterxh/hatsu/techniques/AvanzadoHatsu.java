@@ -74,23 +74,30 @@ public final class AvanzadoHatsu {
                 if (t instanceof NenMentor mentor && mentor.isBoss()) return fail(p, "will");
                 ServerLevel level = p.serverLevel();
                 String what;
+                int lasts;
                 if (t instanceof Mob mob && Aim.hostile(mob) && MobMinds.puppet(p, mob, 300, 150.0F)) {
                     mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 1));
                     mob.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 300, 1));
                     what = "puppet";
+                    lasts = 300;
                 } else if (t instanceof Animal || t instanceof WaterAnimal) {
                     if (t instanceof OwnableEntity pet && pet.getOwnerUUID() != null) return fail(p, "will"); // la mascota de otro
                     t.hurt(p.damageSources().playerAttack(p), t.getMaxHealth() * 4.0F + 1000.0F);
                     what = "slain";
+                    lasts = 0;
                 } else {
                     NenControl.stun(t, 80);
                     t.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 80, 0));
                     what = "stunned";
+                    lasts = 80;
                 }
-                cast(p, aura(0x9B30FF), 5);
-                NenFlavor.tetherToEntity(p, t, Dust.of(0x9B30FF, 0.9F));
-                NenProjectile.needleDart(p, t, 0x9B30FF); // dardo 3D teledirigido
-                burst(p, t.position(), 0x9B30FF, 20);
+                NenProjectile.needleDart(p, t, 0x9B30FF).drawnAmong(id()); // no se ve, pero a quien toca lo confunde
+                HatsuLook.blow(p, id()).on(t).reach(10.0).lasts(lasts).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(0x9B30FF), 5);
+                    NenFlavor.tetherToEntity(p, t, Dust.of(0x9B30FF, 0.9F));
+                    burst(p, t.position(), 0x9B30FF, 20);
+                });
                 p.displayClientMessage(Component.translatable("hatsu.myhunterxh.hypnotic_needle." + what, t.getDisplayName()), true);
                 return true;
             }
@@ -180,13 +187,16 @@ public final class AvanzadoHatsu {
             // Te despegas de los ojos de todos: quien te perseguía te pierde y nadie te encuentra mientras no pegues a alguien ni te
             // pongas a su lado (MobMinds).
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
-                cast(p, aura(0x1E90FF), 6);
                 p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 200, 0));
                 p.addEffect(new MobEffectInstance(ModEffects.TRUE_INVISIBILITY, 200, 0));
                 p.heal(4.0F);
                 cap.setEnActive(false);
                 MobMinds.shakeOff(p, 32.0);
-                burst(p, p.position(), 0x1E90FF, 15);
+                HatsuLook.blow(p, id()).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(0x1E90FF), 6);
+                    burst(p, p.position(), 0x1E90FF, 15);
+                });
                 return true;
             }
         });
@@ -342,9 +352,12 @@ public final class AvanzadoHatsu {
                 ItemStack made = new ItemStack(item, Math.min(item.getDefaultMaxStackSize(), 16 + Math.round(pct * 48)));
                 p.displayClientMessage(Component.translatable("hatsu.myhunterxh.gallery_fake.made", made.getCount(), st.getBlock().getName()), true);
                 if (!p.getInventory().add(made)) p.drop(made, false);
-                cast(p, aura(0x32CD32), 8);
-                NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 1.6, aura(0x32CD32), 16);
-                burst(p, p.position(), 0x32CD32, 60);
+                HatsuLook.blow(p, id()).at(Vec3.atBottomCenterOf(hit.getBlockPos())).charge(pct).reach(8.0).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(0x32CD32), 8);
+                    NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 1.6, aura(0x32CD32), 16);
+                    burst(p, p.position(), 0x32CD32, 60);
+                });
                 return true;
             }
             private boolean isPlain(BlockState st, float hardness, Item item) {
@@ -370,8 +383,11 @@ public final class AvanzadoHatsu {
                 ItemStack copy = ConjuredCopy.of(held, p.level().getGameTime() + seconds * 20L);
                 if (!p.getInventory().add(copy)) return fail(p, "no_room");
                 p.displayClientMessage(Component.translatable("hatsu.myhunterxh.copy_object.made", held.getHoverName(), seconds / 60), true);
-                cast(p, aura(0x32CD32), 6);
-                burst(p, p.position(), 0x32CD32, 20);
+                HatsuLook.blow(p, id()).charge(pct).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(0x32CD32), 6);
+                    burst(p, p.position(), 0x32CD32, 20);
+                });
                 return true;
             }
         });
@@ -382,14 +398,16 @@ public final class AvanzadoHatsu {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 List<LivingEntity> foes = Aim.near(p, 7.0);
                 if (foes.isEmpty()) return fail(p, "nobody");
-                cast(p, ParticleTypes.WITCH, 8);
-                NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.2, 0), 3.0, ParticleTypes.WITCH, 24);
                 for (LivingEntity t : foes) {
                     t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 2)); // Lentitud III
                     t.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 120, 0));
                 }
-                burst(p, p.position(), 0x9B30FF, 40);
-                HatsuImpact.crater(p.serverLevel(), p.blockPosition(), 2);
+                HatsuLook.blow(p, id()).all(foes).reach(7.0).lasts(120).crater(p.blockPosition(), 2, 1, 8).send(); // lo que tarda el aletazo: ScaleFx.LOOSE
+                HatsuLook.before(() -> {
+                    cast(p, ParticleTypes.WITCH, 8);
+                    NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.2, 0), 3.0, ParticleTypes.WITCH, 24);
+                    burst(p, p.position(), 0x9B30FF, 40);
+                });
                 return true;
             }
         });
@@ -406,17 +424,19 @@ public final class AvanzadoHatsu {
                 boolean imbued = held.isEnchanted() || NenImbuedItem.isImbued(held, level.getGameTime());
                 float dmg = scaled(0.8F * (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE) + (imbued ? 4.0F : 2.0F));
                 t.hurt(p.damageSources().playerAttack(p), dmg);
-                // Estela del arma "volando" hacia el objetivo.
-                Vec3 eye = p.getEyePosition();
-                Vec3 seg = t.getBoundingBox().getCenter().subtract(eye);
-                int n = Math.max(3, (int) seg.length());
-                DustParticleOptions trail = Dust.of(0x9B30FF, 1.2F);
-                for (int i = 1; i <= n; i++) {
-                    Vec3 q = eye.add(seg.scale((double) i / n));
-                    level.sendParticles(trail, q.x, q.y, q.z, 1, 0.0, 0.0, 0.0, 0.0);
-                }
-                cast(p, aura(0x9B30FF), 5);
-                burst(p, t.position(), 0x9B30FF, 18);
+                HatsuLook.blow(p, id()).on(t).reach(10.0).send();
+                HatsuLook.before(() -> {
+                    // Estela del arma "volando" hacia el objetivo.
+                    Vec3 eye = p.getEyePosition(), seg = t.getBoundingBox().getCenter().subtract(eye);
+                    int n = Math.max(3, (int) seg.length());
+                    DustParticleOptions trail = Dust.of(0x9B30FF, 1.2F);
+                    for (int i = 1; i <= n; i++) {
+                        Vec3 q = eye.add(seg.scale((double) i / n));
+                        level.sendParticles(trail, q.x, q.y, q.z, 1, 0.0, 0.0, 0.0, 0.0);
+                    }
+                    cast(p, aura(0x9B30FF), 5);
+                    burst(p, t.position(), 0x9B30FF, 18);
+                });
                 return true;
             }
             private boolean dig(ServerPlayer p, ItemStack pick) {
@@ -437,8 +457,11 @@ public final class AvanzadoHatsu {
                 }
                 if (dug == 0) return fail(p, "too_hard");
                 pick.hurtAndBreak(3, p, EquipmentSlot.MAINHAND);
-                cast(p, aura(0x9B30FF), 6);
-                burst(p, Vec3.atCenterOf(center), 0x9B30FF, 24);
+                HatsuLook.blow(p, id()).at(Vec3.atBottomCenterOf(center)).reach(10.0).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(0x9B30FF), 6);
+                    burst(p, Vec3.atCenterOf(center), 0x9B30FF, 24);
+                });
                 return true;
             }
         });

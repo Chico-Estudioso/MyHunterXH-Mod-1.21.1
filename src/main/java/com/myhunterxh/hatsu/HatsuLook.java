@@ -39,7 +39,8 @@ public final class HatsuLook {
             "judgment_chain", "nen_chain", "dowsing_chain", "bungee_gum", "bungee_pull", "deme_chan", "deep_purple", "smoke_clone", "fake_double", "nen_barrier", "nen_shield", "aura_sense",
             "gravity_well", "doctor_blythe", "terpsichora", "smoky_jail",
             "nen_ball", "nen_punch_ranged", "nen_volley", "star_rain", "rose_bomb", "blood_lance", "ripper_cyclotron", "double_orb", "nen_wave", "aura_radiation", "flame_field", "nen_absorption", "medical_nen", "devils_gallery",
-            "skin_fortification", "nen_roar", "aura_ward", "chain_lightning", "frost_nova", "muscle_reinforce", "cookie_heal", "nen_regen_boost", "electric_dash", "speed_burst", "blink_step");
+            "skin_fortification", "nen_roar", "aura_ward", "chain_lightning", "frost_nova", "muscle_reinforce", "cookie_heal", "nen_regen_boost", "electric_dash", "speed_burst", "blink_step",
+            "pin_needle", "needle_curse", "hypnotic_needle", "puppeteer_dance", "spiritual_message", "spore_cloud", "scale_powder", "texture_surprise", "nen_insight", "nen_vision", "nen_whisper", "nen_copy", "aura_reading", "gallery_fake", "copy_object");
     /** A más distancia que esta no se dibuja. */
     public static final double FAR = 96;
 

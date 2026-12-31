@@ -9,7 +9,8 @@ import java.util.Map;
  */
 public interface Stage {
 
-    enum Bit { TOP, UNDER, STONE }
+    /** Un trozo de suelo: lo de arriba, lo de debajo, piedra o, en COPY, el bloque que se está copiando. */
+    enum Bit { TOP, UNDER, STONE, COPY }
 
     /** Desde dónde se mira, y hacia dónde cae la derecha, lo de arriba y lo de delante de la imagen. */
     double[] eye();
@@ -47,6 +48,12 @@ public interface Stage {
      * @param m     de los píxeles de la pieza a su sitio
      */
     void limb(int piece, double[] m, int tint);
+
+    /** Lo que quien lanza lleva en la mano derecha, de verdad. {@code m} lleva a su sitio los dieciséis píxeles de su dibujo, con el cero en el centro: x a la derecha, y arriba. */
+    default void item(double[] m, int tint) {}
+
+    /** El dibujo de eso mismo, de dieciséis por dieciséis y de arriba abajo, en ARGB. */
+    default int[] icon() { return new int[256]; }
 
     double floor(double x, double z);
 

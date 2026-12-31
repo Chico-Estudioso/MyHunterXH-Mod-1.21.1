@@ -64,6 +64,12 @@ public abstract class HatsuFx {
     /** Hasta cuándo ocupa las manos en primera persona, en segundos desde que se suelta: después vuelve a verse lo que se llevaba. */
     public double hands() { return 0.5; }
 
+    /** Si lo que llevaba en la mano se ha ido con el Hatsu: mientras tanto no se le ve puesto. */
+    public boolean lends(Cast c) { return false; }
+
+    /** ¿Lo que lleva en la mano es parte del Hatsu? Entonces no se le esconde mientras hace el gesto. */
+    public boolean keeps() { return false; }
+
     /** Lo que tiembla la imagen de quien está cerca, de 0 a 1. */
     public double shock(Cast c) { return 0; }
 

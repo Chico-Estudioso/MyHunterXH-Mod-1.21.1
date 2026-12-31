@@ -76,8 +76,11 @@ public final class CastAnim {
         voice(player, tech);
     }
 
-    public static void release(ServerPlayer player, HatsuTechnique tech) {
-        send(player, Phase.RELEASE, tech, 0);
+    public static void release(ServerPlayer player, HatsuTechnique tech) { release(player, tech, false); }
+
+    /** @param again es el segundo toque, que puede tener su propio gesto */
+    public static void release(ServerPlayer player, HatsuTechnique tech, boolean again) {
+        send(player, Phase.RELEASE, tech, again ? CastFocus.again(tech) : CastFocus.of(tech), 0);
     }
 
     /** La voz de su tipo, cuando la técnica ha salido de verdad: al aire se ve el gesto, pero no suena. */
@@ -105,11 +108,13 @@ public final class CastAnim {
         send(player, new CastPosePacket(player.getId(), Phase.STOP, CastFocus.BODY, NenType.UNKNOWN, 0, 0, ""));
     }
 
-    private static void send(ServerPlayer player, Phase phase, HatsuTechnique tech, int ticks) {
+    private static void send(ServerPlayer player, Phase phase, HatsuTechnique tech, int ticks) { send(player, phase, tech, CastFocus.of(tech), ticks); }
+
+    private static void send(ServerPlayer player, Phase phase, HatsuTechnique tech, CastFocus focus, int ticks) {
         // El color es el del aura de quien la lanza; un Hatsu propio lleva el que eligió su autor.
         NenType type = NenCapabilityProvider.get(player).getNenType();
         int color = tech instanceof CustomHatsuTechnique custom ? custom.data().accentColor() : type.getColor();
-        send(player, new CastPosePacket(player.getId(), phase, CastFocus.of(tech), type, color, ticks, HatsuLook.has(tech.id()) ? tech.id() : ""));
+        send(player, new CastPosePacket(player.getId(), phase, focus, type, color, ticks, HatsuLook.has(tech.id()) ? tech.id() : ""));
     }
 
     private static void send(ServerPlayer player, CastPosePacket packet) {

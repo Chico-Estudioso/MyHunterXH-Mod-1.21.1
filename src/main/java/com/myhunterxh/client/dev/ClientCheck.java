@@ -323,8 +323,8 @@ import net.minecraft.world.entity.monster.Vindicator;
  * técnica en tercera y primera persona, las pantallas del mod y los sitios del Continente. Escribe las fotos en el registro
  * ({@code CLIENTE_JPG}) y «CLIENTE OK» si nada ha fallado. En una partida normal no hace nada.
  *
- * <p>El recorrido va en ocho partes, y la CI las hace a la vez: {@code pantallas}, {@code mundo}, {@code edificios}, {@code guaridas}, {@code hatsus}, {@code lanzados},
- * {@code cuerpo} y {@code cierre}. Con {@code todo} van seguidas. {@code bestias} es un trozo de {@code guaridas}, para mirar un modelo nuevo sin esperar a lo demás. Cada una tiene que valer por sí sola, sin contar con lo que haya hecho otra. Las que se conectan a un servidor
+ * <p>El recorrido va en nueve partes, y la CI las hace a la vez: {@code pantallas}, {@code mundo}, {@code edificios}, {@code guaridas}, {@code hatsus}, {@code lanzados},
+ * {@code cuerpo}, {@code mente} y {@code cierre}. Con {@code todo} van seguidas. {@code bestias} es un trozo de {@code guaridas}, para mirar un modelo nuevo sin esperar a lo demás. Cada una tiene que valer por sí sola, sin contar con lo que haya hecho otra. Las que se conectan a un servidor
  * están en {@link ConnectedCheck}.
  */
 @EventBusSubscriber(modid = MyHunterXH.MOD_ID, value = Dist.CLIENT)
@@ -453,7 +453,7 @@ public final class ClientCheck {
             rock(mc);
             looks(mc, "hatsus");
         }
-        for (String part : new String[] {"lanzados", "cuerpo"}) if (does(part)) looks(mc, part);
+        for (String part : new String[] {"lanzados", "cuerpo", "mente"}) if (does(part)) looks(mc, part);
         if (does("guaridas") || does("bestias")) for (Pair pair : Pair.values()) if (BeastForm.of(pair) != null) beast(mc, pair);
         if (does("guaridas")) {
             auras(mc);
@@ -715,6 +715,7 @@ public final class ClientCheck {
         switch (part) {
             case "lanzados" -> thrown(mc, mend, home);
             case "cuerpo" -> bodily(mc, mend, home);
+            case "mente" -> minded(mc, mend, home);
             default -> conjured(mc, mend, home);
         }
         then(20, () -> {
@@ -839,11 +840,55 @@ public final class ClientCheck {
         then(5, () -> photo(mc, "hatsu-frost-nova-sin-3d"));
     }
 
+    /** El quinto: las agujas, la mirada y las copias. */
+    private static void minded(Minecraft mc, Runnable mend, Vec3[] home) {
+        double[] strings = {-5.0, 3.4, 13.4}, stringsTo = {0, 3.5, 0.8}, gold = {-8.6, 3.2, -1.6}, goldTo = {0, 2.0, 4.6}, read = {-10.0, 3.2, -0.6}, readTo = {0, 3.2, 5.4}, sent = {-8.6, 3.0, 0.4}, sentTo = {0, 1.2, 4.4};
+        for (String how : new String[] {"", "ojos-"}) {
+            look(mc, mend, home, how, "puppeteer_dance", 4.6, strings, stringsTo, Shot.of("hilos", 0.14), Shot.of("manos", 0.55), Shot.of("tiron", 1.0), Shot.of("bailan", 2.4));
+            look(mc, mend, home, how, "nen_insight", 5, gold, goldTo, Shot.of("vena", 0.2), Shot.of("sube", 0.6), Shot.of("sol", 1.36), Shot.of("pepitas", 5.2));
+            look(mc, mend, home, how, "nen_copy", 10, new double[] {-6.4, 2.6, 8.2}, new double[] {0, 2.2, 0}, Shot.of("abre", 0.05), Shot.of("hoja", 0.15), Shot.of("vueltas", 1.0), Shot.of("portazo", 2.1));
+            look(mc, mend, home, how, "aura_reading", 7, read, readTo, Shot.of("ojo", 0.36), Shot.of("aros", 0.7), Shot.of("encajan", 1.26), Shot.of("se-queda", 3.2));
+            look(mc, mend, home, how, "hypnotic_needle", 5, new double[] {-7.2, 3.0, 0.6}, new double[] {0, 1.9, 3.6}, Shot.of("vuela", 0.24), Shot.of("clava", 0.38), Shot.of("espirales", 0.9), Shot.of("pequena", 3.0));
+            look(mc, mend, home, how, "spiritual_message", 7, sent, sentTo, Shot.of("sale", 0.07), Shot.of("de-punta", 0.2), Shot.of("atraviesa", 0.32), Shot.of("vuelve", 0.66), Shot.of("a-la-mano", 0.95));
+            look(mc, mend, home, how, "spore_cloud", 9, new double[] {-13, 6.0, 1.0}, new double[] {0, 2.4, 6.0}, Shot.of("salta", 0.09), Shot.of("paracaidas", 0.75), Shot.again("tira", 0.18), Shot.again("setas", 0.65), Shot.again("veneno", 2.4));
+            look(mc, mend, home, how, "scale_powder", 4.4, new double[] {-7.6, 4.4, 8.4}, new double[] {0, 1.4, 0}, Shot.of("alas", 0.14), Shot.of("atras", 0.34), Shot.of("aletazo", 0.5), Shot.of("en-corro", 1.0), Shot.of("caen", 2.0));
+            look(mc, mend, home, how, "texture_surprise", 14, new double[] {-4.4, 2.6, 4.6}, new double[] {0, 1.0, 0}, Shot.of("panuelo", 0.12), Shot.of("figura", 0.4), Shot.of("nadie", 0.72), Shot.of("vacio", 0.95));
+            look(mc, mend, home, how, "gallery_fake", 14, new double[] {-6.0, 2.8, 0.4}, new double[] {0, 1.5, 2.4}, Shot.of("encierra", 0.13), Shot.of("otro-igual", 0.44), Shot.of("ocho", 0.6), Shot.of("en-fila", 1.2));
+            look(mc, mend, home, how, "copy_object", 14, new double[] {0.8, 2.0, 5.4}, new double[] {0.6, 1.5, 0}, Shot.of("puntos", 0.05), Shot.of("color", 0.3), Shot.of("encoge", 0.54), Shot.of("dos", 0.72));
+            look(mc, mend, home, how, "nen_whisper", 9, new double[] {-10.5, 4.2, 1.0}, new double[] {0, 1.0, 6.4}, Shot.of("para", 0.08), Shot.of("sigue", 0.2), Shot.of("se-hunde", 0.42), Shot.of("estalla", 0.56));
+            look(mc, mend, home, how, "needle_curse", 5, new double[] {-5.4, 2.4, 1.4}, new double[] {0, 1.7, 3.0}, Shot.of("hilo", 0.06), Shot.of("coronilla", 0.36), Shot.of("tiron", 0.56), Shot.of("solo", 1.6));
+            look(mc, mend, home, how, "pin_needle", 5, new double[] {-5.2, 2.2, 1.6}, new double[] {0, 1.1, 3.3}, Shot.of("cuatro", 0.06), Shot.of("vuelan", 0.2), Shot.of("marco", 0.62), Shot.of("saltan", 3.2));
+            look(mc, mend, home, how, "nen_vision", 14, new double[] {-8.0, 4.8, 8.0}, new double[] {0, 0.8, 0}, Shot.of("aro", 0.05), Shot.of("ojos", 0.16), Shot.of("barre", 0.4), Shot.of("cuadricula", 0.75));
+        }
+        look(mc, mend, home, "bloque-", "nen_insight", 14, gold, goldTo, Shot.of("sube", 0.6), Shot.of("sol", 1.36));
+        look(mc, mend, home, "bloque-", "spiritual_message", 14, sent, sentTo, Shot.of("taladra", 0.3), Shot.of("vuelve", 0.66));
+        then(4, () -> server(p -> p.serverLevel().setDayTime(18_000)));
+        look(mc, mend, home, "noche-", "puppeteer_dance", 4.6, strings, stringsTo, Shot.of("tiron", 1.0));
+        look(mc, mend, home, "noche-", "nen_insight", 5, gold, goldTo, Shot.of("sol", 1.36));
+        look(mc, mend, home, "noche-", "aura_reading", 7, read, readTo, Shot.of("encajan", 1.26));
+        // Con lo 3D apagado, el polvo de antes.
+        then(4, () -> {
+            HatsuRenderer.forget();
+            server(p -> p.serverLevel().setDayTime(4_000));
+            NenConfig.COMMON.enable3dModels.set(false);
+            mend.run();
+            refill("scale_powder");
+            server(p -> lit(p, ModWorldNpcs.CAZADOR_RENEGADO.get(), 0, 4.4, NenTechnique.ZETSU));
+            watch(mc, home[0], new double[] {-7.6, 4.4, 8.4}, new double[] {0, 1.4, 0});
+        });
+        then(30, () -> PacketDistributor.sendToServer(new ActivateHatsuPacket("scale_powder")));
+        then(5, () -> photo(mc, "hatsu-scale-powder-sin-3d"));
+    }
+
     /** En los que dan a varios, dónde están los demás: a un lado y hacia delante, en bloques. */
     private static final Map<String, double[][]> AROUND = Map.of("skin_fortification", new double[][] {{0.3, 5.0}}, "nen_roar", new double[][] {{-4.6, -2.0}, {4.4, 2.4}}, "frost_nova", new double[][] {{-3.6, -1.6}, {3.4, 2.0}},
-            "chain_lightning", new double[][] {{3.6, 7.4}, {0.6, 10.6}, {-3.4, 9.2}, {-4.4, 5.2}});
+            "chain_lightning", new double[][] {{3.6, 7.4}, {0.6, 10.6}, {-3.4, 9.2}, {-4.4, 5.2}}, "puppeteer_dance", new double[][] {{-4.2, 2.4}, {4.4, 1.0}, {3.0, -3.6}, {-3.4, -3.0}},
+            "scale_powder", new double[][] {{-4.0, -2.2}, {4.4, 1.6}}, "spore_cloud", new double[][] {{-2.6, 10.4}, {2.4, 7.6}}, "nen_whisper", new double[][] {{1.8, 10.2}});
     /** Los que se quedan puestos más de diez segundos. Solo se espera a que se quite el más corto; los demás se quitan a mano. */
-    private static final Set<String> WORN = Set.of("muscle_reinforce", "cookie_heal", "speed_burst");
+    private static final Set<String> WORN = Set.of("muscle_reinforce", "cookie_heal", "speed_burst", "needle_curse", "aura_reading");
+    /** Lo que hay que llevar en la mano para lanzarlos, y lo que hay que tener delante. */
+    private static final Map<String, Item> HELD = Map.of("copy_object", Items.DIAMOND_SWORD, "spiritual_message", Items.DIAMOND_SWORD);
+    private static final Set<Item> LENT = Set.of(Items.DIAMOND_SWORD, Items.DIAMOND_PICKAXE, Items.BRICKS);
 
     /** Sin recarga, con toda el aura y siendo de su tipo. */
     private static void refill(String id) {
@@ -857,8 +902,12 @@ public final class ClientCheck {
         });
     }
 
+    /** Hacia dónde hay que mirar para que caigan donde toca. */
+    private static final Map<String, Integer> PITCH = Map.of("aura_sense", 25, "skin_fortification", 9, "spore_cloud", 30);
+
     /** Los que duran, en ticks: hay que verlos acabar antes de pasar al siguiente. */
-    private static final Map<String, Integer> LONG = Map.of("nen_barrier", 200, "gravity_well", 170, "terpsichora", 280, "smoky_jail", 155, "flame_field", 150, "frost_nova", 150, "electric_dash", 140);
+    private static final Map<String, Integer> LONG = Map.ofEntries(Map.entry("nen_barrier", 200), Map.entry("gravity_well", 170), Map.entry("terpsichora", 280), Map.entry("smoky_jail", 155), Map.entry("flame_field", 150), Map.entry("frost_nova", 150),
+            Map.entry("electric_dash", 140), Map.entry("puppeteer_dance", 150), Map.entry("scale_powder", 140), Map.entry("spore_cloud", 170), Map.entry("nen_insight", 140));
 
     /** Lanza {@code id} a alguien que está a {@code far} bloques y le hace sus fotos, parándolo en cada una. {@code how}: de lado, «ojos-» o «noche-». */
     private static void look(Minecraft mc, Runnable mend, Vec3[] home, String how, String id, double far, double[] eye, double[] to, Shot... shots) {
@@ -867,6 +916,7 @@ public final class ClientCheck {
         // Los que se mueven con quien los lanza, y los que van detrás de cada proyectil, no se pueden parar.
         boolean held = mode == HatsuCastMode.CHANNELED, live = held || id.equals("bungee_gum") || id.equals("nen_volley") || how.equals("tres-");
         String name = "hatsu-" + id.replace('_', '-') + "-" + how;
+        boolean block = how.equals("bloque-") || id.equals("gallery_fake"); // no van a por nadie, sino a por un bloque
         then(4, () -> {
             HatsuRenderer.still(Double.NaN);
             HatsuRenderer.forget();
@@ -874,6 +924,10 @@ public final class ClientCheck {
             refill(id);
             mc.player.setDeltaMovement(Vec3.ZERO);
             server(p -> {
+                p.getInventory().clearOrCountMatchingItems(s -> LENT.contains(s.getItem()), -1, p.inventoryMenu.getCraftSlots());
+                if (HELD.containsKey(id)) p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(block && id.equals("spiritual_message") ? Items.DIAMOND_PICKAXE : HELD.get(id)));
+                if (id.equals("nen_copy")) NenCapabilityProvider.get(p).setLastHatsu("nen_ball");
+                if (block) p.serverLevel().setBlockAndUpdate(p.blockPosition().offset(0, 0, 4), Blocks.BRICKS.defaultBlockState());
                 if (!how.equals("solo-")) for (double[] at : AROUND.getOrDefault(id, new double[0][])) {
                     Mob e = lit(p, ModWorldNpcs.CAZADOR_RENEGADO.get(), at[0], at[1], NenTechnique.ZETSU);
                     e.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
@@ -890,8 +944,9 @@ public final class ClientCheck {
                 }
                 for (int k = 0; k < (how.equals("tres-") ? 3 : 1); k++) {
                     Mob e = lit(p, ModWorldNpcs.CAZADOR_RENEGADO.get(), 0, far + 4 * k, NenTechnique.ZETSU);
-                    e.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
-                    e.setHealth(1000);
+                    int health = id.equals("needle_curse") ? 50 : 1000; // con uno grande no puede
+                    e.getAttribute(Attributes.MAX_HEALTH).setBaseValue(health);
+                    e.setHealth(health);
                 }
             });
             if (!how.equals("ojos-")) {
@@ -904,13 +959,18 @@ public final class ClientCheck {
         });
         // El Cristal se pone en el suelo, delante de quien va a acercarse.
         // Y Quiebra Montañas acaba en el suelo, para que se vea abrirse.
-        then(20, () -> { if (id.equals("aura_sense") || id.equals("skin_fortification")) mc.player.setXRot(id.equals("aura_sense") ? 25 : 9); });
+        // La Nube de Esporas se tira desde el aire, y los bloques están en el suelo.
+        then(20, () -> {
+            if (block || PITCH.containsKey(id)) mc.player.setXRot(block ? 18 : PITCH.get(id));
+            // Con la cámara fuera, el juego no manda hacia dónde se mira, y sin eso no se acierta al bloque.
+            if (block) server(p -> p.setXRot(18));
+        });
         then(4, () -> {
             if (!live && mode != HatsuCastMode.CHARGE) HatsuRenderer.still(shots[0].at);
             PacketDistributor.sendToServer(mode == HatsuCastMode.CHARGE ? new StartChargePacket(id) : mode == HatsuCastMode.INSTANT ? new ActivateHatsuPacket(id) : new StartCastPacket(id));
         });
         if (mode == HatsuCastMode.CHARGE) {
-            if (how.isEmpty()) then(1, () -> watch(mc, home[0], new double[] {-4.4, 2.2, 4.8}, new double[] {0, 2.5, 0.2}));
+            if (how.isEmpty() && !id.equals("copy_object")) then(1, () -> watch(mc, home[0], new double[] {-4.4, 2.2, 4.8}, new double[] {0, 2.5, 0.2}));
             then(18, () -> photo(mc, name + "carga"));
             then(32, () -> { photo(mc, name + "llena"); if (how.isEmpty()) watch(mc, home[0], eye, to); });
             then(2, () -> loose(id, live ? Double.NaN : shots[0].at));
@@ -935,7 +995,7 @@ public final class ClientCheck {
             }));
             then(shot ? 3 : wait, () -> {
                 photo(mc, name + now.name);
-                if (HatsuRenderer.count() == 0 && (held || !live || last == null)) error("No se dibuja " + id + " (" + name + now.name + ")");
+                if (HatsuRenderer.loosed() == 0 && (held || !live || last == null)) error("No se dibuja " + id + " (" + name + now.name + ")");
                 if (live) return;
                 HatsuRenderer.still(next == null ? Double.NaN : next.at);
                 if (next != null && next.again && !now.again) PacketDistributor.sendToServer(new ActivateHatsuPacket(id));

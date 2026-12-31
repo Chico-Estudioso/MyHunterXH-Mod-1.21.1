@@ -18,7 +18,10 @@ public final class Looks {
             Map.entry("flame_field", new FlameFx()), Map.entry("nen_absorption", new AbsorbFx()), Map.entry("medical_nen", new MedicalFx()), Map.entry("devils_gallery", new GalleryFx()),
             Map.entry("skin_fortification", new MountainFx()), Map.entry("nen_roar", new RoarFx()), Map.entry("aura_ward", new BarrageFx()), Map.entry("chain_lightning", new ChainFx()), Map.entry("frost_nova", new FrostFx()),
             Map.entry("muscle_reinforce", new MuscleFx()), Map.entry("cookie_heal", new CookieFx()), Map.entry("nen_regen_boost", new CuffsFx()), Map.entry("electric_dash", new DashFx()), Map.entry("speed_burst", new SpeedFx()),
-            Map.entry("blink_step", new BlinkFx()));
+            Map.entry("blink_step", new BlinkFx()),
+            Map.entry("pin_needle", new PinFx()), Map.entry("needle_curse", new NeedleFx()), Map.entry("hypnotic_needle", new HypnoFx()), Map.entry("puppeteer_dance", new StringsFx()), Map.entry("spiritual_message", new GuidedFx()),
+            Map.entry("spore_cloud", new SporeFx()), Map.entry("scale_powder", new ScaleFx()), Map.entry("texture_surprise", new VeilFx()), Map.entry("nen_insight", new MidasFx()), Map.entry("nen_vision", new VisionFx()),
+            Map.entry("nen_whisper", new VoidFx()), Map.entry("nen_copy", new BookFx()), Map.entry("aura_reading", new ReadFx()), Map.entry("gallery_fake", new BlockFx()), Map.entry("copy_object", new TwinFx()));
 
     /** Null si todavía no tiene el suyo. */
     public static HatsuFx of(String technique) { return ALL.get(technique); }

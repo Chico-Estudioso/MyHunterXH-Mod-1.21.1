@@ -46,6 +46,10 @@ public final class FirstPersonCast {
             event.setCanceled(true);
             return;
         }
+        if (event.getHand() == InteractionHand.OFF_HAND && HatsuRenderer.keeps(player)) {
+            event.setCanceled(true);
+            return;
+        }
         CastPoses.Frame f = HatsuRenderer.isShowing(player) ? null : CastPoses.frame(player, event.getPartialTick());
         // El gesto del Shu cortado a medias devuelve el arma al momento: hay un golpe esperando.
         if (f == null || f.handsPose() == null || f.focus() == CastFocus.EDGE && f.phase() == Phase.STOP) {

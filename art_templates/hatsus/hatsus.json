@@ -105,24 +105,24 @@
     "muscle_reinforce": {"lote": 4, "plantilla": "cuerpo", "silueta": "Brazos y pecho de músculo hecho de aura", "movimiento": "Se hinchan a golpes de corazón y echan vapor", "estado": "juego"},
     "cookie_heal": {"lote": 4, "plantilla": "cuerpo", "silueta": "Una galleta del tamaño de una rueda", "movimiento": "Dos bocados, se parte, y los trozos te suben alrededor y se te meten dentro", "estado": "juego"},
     "nen_regen_boost": {"lote": 4, "plantilla": "cuerpo", "silueta": "Cuatro grilletes de hierro en el brazo", "movimiento": "Se cierran del codo a la muñeca, te aprietan el aura en el puño y los revientas", "estado": "juego"},
-    "pin_needle": {"lote": 5, "plantilla": "proyectil", "silueta": "Cuatro alfileres con cabeza redonda", "movimiento": "Se clavan en manos y pies, uno por salto"},
-    "needle_curse": {"lote": 5, "plantilla": "proyectil", "silueta": "Una aguja con ojo y un hilo hasta tu dedo", "movimiento": "Se clava en la frente y el hilo da tirones"},
-    "hypnotic_needle": {"lote": 5, "plantilla": "proyectil", "silueta": "Una aguja que lleva una espiral", "movimiento": "Se clava y la espiral gira despacio sobre su cabeza"},
-    "spiritual_message": {"lote": 5, "plantilla": "proyectil", "silueta": "Lo que llevas en la mano, envuelto en aura", "movimiento": "Sale de punta y vuelve a tu mano dando vueltas"},
+    "pin_needle": {"lote": 5, "plantilla": "proyectil", "silueta": "Cuatro alfileres con cabeza redonda, y un marco como el de un insecto en su caja", "movimiento": "Se clavan en manos y pies, uno por salto", "estado": "juego"},
+    "needle_curse": {"lote": 5, "plantilla": "proyectil", "silueta": "Una aguja con ojo y un hilo hasta tu dedo", "movimiento": "Se clava en la coronilla, el hilo da dos tirones y se queda tieso hacia arriba", "estado": "juego"},
+    "hypnotic_needle": {"lote": 5, "plantilla": "proyectil", "silueta": "Una aguja con una bola colgando, y una espiral más grande que él", "movimiento": "Se clava en la coronilla y la bola lleva el compás de las espirales", "estado": "juego"},
+    "spiritual_message": {"lote": 5, "plantilla": "proyectil", "silueta": "Lo que llevas en la mano, cada vez más grande, y un pasillo de aros", "movimiento": "Sale de punta, lo atraviesa y vuelve hecho un disco", "estado": "juego"},
     "nen_whisper": {
       "lote": 5, "plantilla": "proyectil", "silueta": "Nada: solo aire doblado en anillos",
-      "movimiento": "El puño se para y el aire sale; todo se hunde hacia dentro antes de estallar"
+      "movimiento": "El puño se para y el aire sale; todo se hunde hacia dentro antes de estallar", "estado": "juego"
     },
-    "puppeteer_dance": {"lote": 5, "plantilla": "hilo", "silueta": "Hilos finos de los diez dedos a cada uno", "movimiento": "Mueves los dedos y ellos dan un paso a la vez"},
-    "spore_cloud": {"lote": 5, "plantilla": "zona", "silueta": "Una nube con sombreros de seta", "movimiento": "Caes de arriba, la sueltas y se posa despacio"},
-    "scale_powder": {"lote": 5, "plantilla": "onda", "silueta": "Escamas planas que brillan al girar", "movimiento": "Se abren como un abanico y caen meciéndose"},
-    "nen_insight": {"lote": 5, "plantilla": "cuerpo", "silueta": "La víctima cubierta de placas de oro", "movimiento": "El oro sube de los pies a la cabeza y se queda quieto"},
-    "texture_surprise": {"lote": 5, "plantilla": "cuerpo", "silueta": "Un pañuelo que te tapa de arriba abajo", "movimiento": "Pasa por delante de ti y detrás ya no hay nadie"},
-    "nen_vision": {"lote": 5, "plantilla": "cuerpo", "silueta": "Un aro alrededor de los ojos", "movimiento": "Se enciende y manda una línea que barre el suelo"},
-    "nen_copy": {"lote": 5, "plantilla": "cuerpo", "silueta": "Un libro abierto que pasa páginas", "movimiento": "Se para en una, y la página sale volando con tu última técnica"},
-    "aura_reading": {"lote": 5, "plantilla": "cuerpo", "silueta": "Una mira de tres aros sobre el otro", "movimiento": "Los aros giran, encajan y se quedan puestos"},
-    "gallery_fake": {"lote": 5, "plantilla": "conjuro", "silueta": "Un bloque de luz al lado del de verdad", "movimiento": "La mano izquierda toca y la derecha lo saca"},
-    "copy_object": {"lote": 5, "plantilla": "conjuro", "silueta": "Dos veces lo mismo, uno en cada mano", "movimiento": "El segundo se dibuja línea a línea desde la empuñadura"},
+    "puppeteer_dance": {"lote": 5, "plantilla": "hilo", "silueta": "Dos manos con guante, enormes, que bajan del cielo con los hilos", "movimiento": "Cogen los hilos, se paran, cierran los dedos y todos dan el tirón a la vez", "estado": "juego"},
+    "spore_cloud": {"lote": 5, "plantilla": "zona", "silueta": "Un corro de setas, con una más alta que una persona", "movimiento": "Una te lanza, otra te hace de paracaídas y las del suelo sueltan veneno cada segundo", "estado": "juego"},
+    "scale_powder": {"lote": 5, "plantilla": "onda", "silueta": "Unas alas de mariposa hechas de escamas", "movimiento": "Un solo aletazo, y se deshacen: caen meciéndose", "estado": "juego"},
+    "nen_insight": {"lote": 5, "plantilla": "cuerpo", "silueta": "Una estatua de oro con un sol de rayos a la espalda", "movimiento": "El oro sube de los pies a la cabeza, se calla todo y se abre el sol", "estado": "juego"},
+    "texture_surprise": {"lote": 5, "plantilla": "cuerpo", "silueta": "Un pañuelo a cuadros más grande que tú", "movimiento": "Se te cae encima, y de pronto no hay nadie debajo", "estado": "juego"},
+    "nen_vision": {"lote": 5, "plantilla": "cuerpo", "silueta": "Un aro alrededor de los ojos", "movimiento": "Se enciende y manda una línea que barre el suelo", "estado": "juego"},
+    "nen_copy": {"lote": 5, "plantilla": "cuerpo", "silueta": "Un libro abierto más grande que tú, y sus hojas dando vueltas", "movimiento": "Una hoja se arranca y se te deshace en la mano; al final se cierra de un portazo", "estado": "juego"},
+    "aura_reading": {"lote": 5, "plantilla": "cuerpo", "silueta": "Un ojo enorme en el cielo y tres aros debajo", "movimiento": "Los aros giran, encajan de uno en uno y se le ven los puntos flacos", "estado": "juego"},
+    "gallery_fake": {"lote": 5, "plantilla": "conjuro", "silueta": "Un cubo de luz a cuadros, y el bloque partido en tantos como saca", "movimiento": "Encierra al de verdad, se lleva otro igual, se parte y te entra en la mano en fila", "estado": "juego"},
+    "copy_object": {"lote": 5, "plantilla": "conjuro", "silueta": "Una plantilla de luz con el objeto dibujado en grande", "movimiento": "Se dibuja punto a punto desde el mango, se encoge y encaja en la otra mano", "estado": "juego"},
     "rayo_vital": {
       "lote": 6, "plantilla": "rayo", "silueta": "Un rayo liso con un corazón de luz en tu pecho",
       "movimiento": "Se calienta: cada segundo más ancho y más blanco, y tú más apagado"
@@ -404,6 +404,81 @@
       "dibujo": "CuffsFx", "modelos": ["nen_regen_boost"], "centro": [0, 16, 0], "lejos": 1.2, "gesto": "clasp", "distancia": 40, "alcance": 3, "golpe": -1, "empuje": [0, 0], "alza": [0, 0], "temblor": 0, "acaba": 1.8,
       "lado": [[-2.6, 1.7, 2.6], [0, 1.1, 0.2], [-2.8, 1.9, 2.8], [0, 1.1, 0.2], [52]], "tipo": 0,
       "momentos": [[0.08, "Un grillete"], [0.28, "Otro: el aura se le va al puño"], [0.6, "Los cuatro"], [0.75, "Los revienta"], [0.95, "Queda el Ko, a punto"]], "ojo": 0.45
+    },
+    "pin_needle": {
+      "dibujo": "PinFx", "modelos": ["pin_needle"], "centro": [0, 16, 0], "lejos": 1.4, "gesto": "throw", "dura": 3, "distancia": 5, "alcance": 10, "golpe": 0.23, "temblor": 0.1, "acaba": 3.9,
+      "lado": [[-4.8, 2.0, 1.6], [0, 1.1, 3.2], [-5.2, 2.2, 1.6], [0, 1.1, 3.3], [46]], "tipo": 4,
+      "momentos": [[0.06, "Cuatro alfileres"], [0.2, "Cada uno por su lado"], [0.36, "Uno por salto"], [0.62, "Y se cierra el marco"], [3.2, "Saltan de uno en uno"]], "ojo": 0.3
+    },
+    "needle_curse": {
+      "dibujo": "NeedleFx", "modelos": ["needle_curse"], "centro": [0, 16, 0], "lejos": 1.6, "gesto": "throw", "dura": 8, "distancia": 5, "alcance": 10, "golpe": 0.32, "temblor": 0, "acaba": 2.6,
+      "lado": [[-4.8, 2.0, 1.6], [0, 1.4, 3.0], [-5.4, 2.4, 1.4], [0, 1.7, 3.0], [50]], "tipo": 4,
+      "momentos": [[0.06, "Enhebrada, y el hilo en el dedo"], [0.22, "Sube y da la vuelta"], [0.36, "En la coronilla"], [0.56, "Un tirón"], [1.6, "Y ya se mueve solo"]], "ojo": 0.56
+    },
+    "hypnotic_needle": {
+      "dibujo": "HypnoFx", "modelos": ["hypnotic_needle"], "centro": [0, 16, 0], "lejos": 1.8, "gesto": "throw", "dura": 15, "distancia": 5, "alcance": 10, "golpe": 0.34, "temblor": 0.1, "acaba": 3.4,
+      "lado": [[-5.6, 2.2, 1.0], [0, 1.6, 3.2], [-7.2, 3.0, 0.6], [0, 1.9, 3.6], [54]], "tipo": 4,
+      "momentos": [[0.08, "Una aguja con una bola colgando"], [0.24, "Vuela enroscada"], [0.38, "Se clava, y se para todo"], [0.9, "Dos espirales y un péndulo"], [3.0, "Una pequeña, mientras dura"]], "ojo": 0.9
+    },
+    "spiritual_message": {
+      "dibujo": "GuidedFx", "gesto": "mind", "lleva": 0.0, "distancia": 7, "alcance": 10, "golpe": 0.26, "empuje": [0.4, 0], "temblor": 0.3, "acaba": 1.4,
+      "lado": [[-5.4, 2.0, 0.6], [0, 1.2, 2.6], [-8.6, 3.0, 0.4], [0, 1.2, 4.4], [56]], "tipo": 4,
+      "momentos": [[0.07, "Se despega de la mano"], [0.2, "De punta, y creciendo"], [0.32, "Lo atraviesa"], [0.66, "Vuelve hecho un disco"], [0.9, "Y a la mano"]], "ojo": 0.18
+    },
+    "nen_whisper": {
+      "dibujo": "VoidFx", "gesto": "fist", "carga": 1.5, "espera": 0.3, "distancia": 9, "alcance": 30, "golpe": 0.47, "rompe": 0.47, "crater": [7, 0], "hondo": 1, "empuje": [1.4, 0], "alza": [4, 0], "temblor": 0.5, "acaba": 1.9, "otros": [[1.8, 10.2]],
+      "lado": [[-3.6, 2.0, 2.8], [0, 1.2, 0.4], [-10.5, 4.2, 1.0], [0, 1.0, 6.4], [56]], "tipo": 5,
+      "momentos": [[-0.1, "El aire se dobla en aros"], [0.08, "El puño se para"], [0.2, "y el aire sigue"], [0.42, "Todo se hunde hacia un punto"], [0.56, "y estalla"]], "ojo": 0.22
+    },
+    "puppeteer_dance": {
+      "dibujo": "StringsFx", "modelos": ["puppeteer_dance"], "centro": [0, 14, 4], "lejos": 2.8, "gesto": "finger", "dura": 6, "distancia": 4.6, "alcance": 8, "golpe": 0.92, "temblor": 0.5, "acaba": 6.9, "otros": [[-4.2, 2.4], [4.4, 1.0], [3.0, -3.6], [-3.4, -3.0]],
+      "lado": [[-3.6, 2.6, 8.6], [0, 1.6, 1.0], [-5.0, 3.4, 13.4], [0, 3.5, 0.8], [60]], "tipo": 3,
+      "momentos": [[0.14, "Un hilo de cada dedo a cada uno"], [0.55, "Bajan dos manos del cielo"], [0.84, "Los cogen, y se paran"], [1.0, "El tirón, todos a la vez"], [2.4, "Y a bailar"]], "ojo": 1.0
+    },
+    "nen_insight": {
+      "dibujo": "MidasFx", "modelos": ["nen_insight"], "centro": [0, 16, 0], "lejos": 2.6, "gesto": "mind", "dura": 5, "distancia": 5, "alcance": 10, "golpe": 0.3, "temblor": 0.3, "acaba": 6.3,
+      "lado": [[-5.0, 2.0, 1.0], [0, 1.1, 3.0], [-8.6, 3.2, -1.6], [0, 2.0, 4.6], [56]], "tipo": 5,
+      "momentos": [[0.2, "Una vena de oro por el suelo"], [0.6, "Le sube pieza a pieza"], [1.06, "Se cierra la máscara, y silencio"], [1.36, "Un sol a su espalda"], [5.2, "Salta en pepitas"]], "ojo": 1.4
+    },
+    "nen_copy": {
+      "dibujo": "BookFx", "modelos": ["nen_copy"], "centro": [0, 16, 0], "lejos": 4.2, "gesto": "mind", "distancia": 40, "alcance": 3, "golpe": -1, "temblor": 0, "acaba": 2.9,
+      "lado": [[-5.6, 2.2, 7.4], [0, 2.0, 0], [-6.4, 2.6, 8.2], [0, 2.2, 0], [56]], "tipo": 5,
+      "momentos": [[0.05, "Se abre un libro más grande que él"], [0.15, "Una hoja se arranca"], [0.24, "Y se le deshace en la mano"], [1.0, "Las demás dan vueltas"], [2.1, "Se cierra de un portazo"]], "ojo": 0.7
+    },
+    "aura_reading": {
+      "dibujo": "ReadFx", "modelos": ["aura_reading"], "centro": [0, 16, 0], "lejos": 4.6, "gesto": "mind", "dura": 12, "distancia": 7, "alcance": 32, "golpe": -1, "temblor": 0, "acaba": 3.6,
+      "lado": [[-7.0, 2.4, 1.0], [0, 2.2, 4.4], [-10.0, 3.2, -0.6], [0, 3.2, 5.4], [60]], "tipo": 5,
+      "momentos": [[0.36, "Se abre un ojo en el cielo"], [0.7, "Caen tres aros"], [1.0, "Encajan de uno en uno"], [1.26, "Y se le ven los puntos flacos"], [3.2, "Se le queda el pequeño"]], "ojo": 1.3
+    },
+    "nen_vision": {
+      "dibujo": "VisionFx", "gesto": "mind", "distancia": 40, "alcance": 12, "golpe": -1, "temblor": 0, "acaba": 1.35,
+      "lado": [[-2.4, 2.2, 2.8], [0, 1.5, 0.2], [-8.0, 4.8, 8.0], [0, 0.8, 0], [56]], "tipo": 5,
+      "momentos": [[0.05, "Un aro se cierra"], [0.16, "alrededor de los ojos"], [0.4, "La mirada barre el suelo"], [0.75, "y lo cuadricula"]], "ojo": 0.45
+    },
+    "spore_cloud": {
+      "dibujo": "SporeFx", "modelos": ["spore_cloud"], "centro": [0, 8, 0], "lejos": 2.6, "gesto": "ground", "gesto2": "throw", "segundo": 1.1, "dura": 6, "vuela": [0.1, 3.2, 0.6, 4.6], "distancia": 9, "alcance": 18, "golpe": 1.4, "temblor": 0.2, "acaba": 8.2, "otros": [[-2.6, 10.4], [2.4, 7.6]],
+      "lado": [[-6.4, 3.0, 3.6], [0, 2.2, 0.8], [-13, 6.0, 1.0], [0, 2.4, 6.0], [56]], "tipo": 4,
+      "momentos": [[0.09, "Una seta le crece debajo"], [0.75, "Y otra le hace de paracaídas"], [1.28, "Tira la suya"], [1.75, "El suelo se llena"], [3.5, "Cada segundo sueltan veneno"]], "ojo": 2.6
+    },
+    "scale_powder": {
+      "dibujo": "ScaleFx", "modelos": ["scale_powder"], "centro": [0, 12, 0], "lejos": 1.6, "gesto": "palm", "dura": 6, "distancia": 4.4, "alcance": 7, "golpe": 0.5, "rompe": 0.44, "crater": [2, 0], "hondo": 1, "propio": true, "temblor": 0.3, "acaba": 3.0, "otros": [[-4.0, -2.2], [4.4, 1.6]],
+      "lado": [[-4.4, 2.4, 5.6], [0, 1.6, 0], [-7.6, 4.4, 8.4], [0, 1.4, 0], [56]], "tipo": 4,
+      "momentos": [[0.14, "Alas, escama a escama"], [0.34, "Las echa atrás"], [0.5, "Un aletazo"], [1.0, "Se abren en corro"], [2.0, "Y caen meciéndose"]], "ojo": 0.8
+    },
+    "texture_surprise": {
+      "dibujo": "VeilFx", "modelos": ["texture_surprise"], "centro": [0, 16, 0], "lejos": 0.8, "gesto": "palm", "distancia": 40, "alcance": 3, "golpe": -1, "temblor": 0, "desaparece": 0.31, "acaba": 1.9,
+      "lado": [[-3.6, 2.0, 3.8], [0, 1.2, 0], [-4.4, 2.6, 4.6], [0, 1.0, 0], [56]], "tipo": 1,
+      "momentos": [[0.12, "Un pañuelo más grande que él"], [0.4, "Se le ve la figura debajo"], [0.72, "Y de pronto no hay nadie"], [0.95, "Cae vacío"], [1.25, "Los cuadros se van solos"]], "ojo": 0.12
+    },
+    "gallery_fake": {
+      "dibujo": "BlockFx", "gesto": "clasp", "carga": 1.5, "espera": 0.3, "bloque": true, "distancia": 4, "alcance": 8, "golpe": -1, "temblor": 0, "acaba": 2.0,
+      "lado": [[-3.4, 2.0, 2.6], [0, 1.2, 0.4], [-6.0, 2.8, 0.4], [0, 1.5, 2.4], [54]], "tipo": 3,
+      "momentos": [[-0.1, "Un cubo vacío, a cuadros"], [0.13, "Encierra al de verdad"], [0.44, "y se lleva otro igual"], [0.8, "Ocho, y luego todos"], [1.2, "A la mano, en fila"]], "ojo": 0.8
+    },
+    "copy_object": {
+      "dibujo": "TwinFx", "modelos": ["copy_object"], "centro": [0, 16, 0], "lejos": 0.6, "gesto": "clasp", "carga": 1.5, "espera": 0.3, "lleva": 1000, "distancia": 40, "alcance": 3, "golpe": -1, "temblor": 0, "acaba": 1.5,
+      "lado": [[0.8, 1.9, 5.2], [0.7, 1.5, 0], [0.8, 2.0, 5.4], [0.6, 1.5, 0], [52]], "tipo": 3,
+      "momentos": [[-1.1, "Una raya lee, y al lado se dibuja"], [-0.1, "punto a punto, desde el mango"], [0.3, "Coge color"], [0.54, "Se encoge dando una vuelta"], [0.72, "Una en cada mano"]], "ojo": -0.4
     }
   }
 }

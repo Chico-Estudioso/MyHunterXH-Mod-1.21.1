@@ -71,7 +71,11 @@ final class Escena implements Stage {
     @Override public void bone(String model, String bone, double[] m, int tint, int shine, double glow) { model(models.get(model), bone, m, tint, shine, glow); }
     @Override public void glow(double[][] at, Print p, int tint, double alpha) { glow(at, FULL, new Tex(p.w(), p.h(), p.pixels()), tint, alpha); }
     @Override public void decal(Print p, double x, double z, double alpha) { decal(ground, x, z, new Tex(p.w(), p.h(), p.pixels()), alpha); }
-    @Override public void bit(double[] at, double[] turn, double size, Bit what) { cube(at, turn, size, switch (what) { case TOP -> GRASS; case UNDER -> DIRT; case STONE -> STONE; }, 0xFFFFFF); }
+    @Override public void bit(double[] at, double[] turn, double size, Bit what) { cube(at, turn, size, switch (what) { case TOP -> GRASS; case UNDER -> DIRT; case STONE -> STONE; case COPY -> BRICKS; }, 0xFFFFFF); }
+    @Override public void item(double[] m, int tint) {
+        for (int i = 0; i < 256; i++) if (ICON[i] >>> 24 > 0) block(mul(m, mul(move(i % 16 - 7.5, 7.5 - i / 16, 0), scale(0.5))), Tex.flat(ICON[i]), tint);
+    }
+    @Override public int[] icon() { return ICON.clone(); }
     @Override public void limb(int piece, double[] m, int tint) { limb(m, piece, skin, tint); }
     @Override public void part(Print p, double u0, double v0, double u1, double v1, double[] mid, double[] r, double[] u, double alpha) {
         double[][] uv = {{u0, v0}, {u1, v0}, {u1, v1}, {u0, v1}}, at = new double[4][];
@@ -175,6 +179,22 @@ final class Escena implements Stage {
         for (int i = 0; i < 256; i++) { double n = r.nextDouble(); p[i] = 0xFF000000 | (n < 0.45 ? a : n < 0.75 ? b : c); }
         return new Tex(16, 16, p);
     }
+    /** El bloque que se copia en el ensayo. */
+    static final Tex BRICKS = bricks();
+    private static Tex bricks() {
+        Random r = new Random(4);
+        int[] p = new int[256];
+        for (int i = 0; i < 256; i++) { int x = i % 16, y = i / 16, row = y / 4; p[i] = 0xFF000000 | (y % 4 == 3 || (x + row % 2 * 4) % 8 == 7 ? 0xB9ADA0 : new int[] {0x9C5A48, 0xA9634E, 0x8C4E3F}[r.nextInt(3)]); }
+        return new Tex(16, 16, p);
+    }
+    /** Lo que se lleva en la mano en el ensayo: una espada. */
+    static final int[] ICON = sword();
+    private static int[] sword() {
+        String[] rows = {".............OOO", "............OLLO", "...........OLMLO", "..........OLMLO.", ".........OLMLO..", "........OLMLO...", ".......OLMLO....", "..O...OLMLO.....", "..GO.OLMLO......", "..OGOLMLO.......", "...OGMLO........", "...BOGO.........", "..BWOOGO........", ".BWB..OGO.......", "OGB.............", "OO.............."};
+        int[] p = new int[256];
+        for (int i = 0; i < 256; i++) p[i] = switch (rows[i / 16].charAt(i % 16)) { case 'O' -> 0xFF2E3440; case 'L' -> 0xFFE6ECF2; case 'M' -> 0xFFA9B4C2; case 'G' -> 0xFFD8A640; case 'B' -> 0xFF4A3020; case 'W' -> 0xFF8A5A34; default -> 0; };
+        return p;
+    }
     private static Tex side() {
         int[] p = DIRT.p.clone();
         for (int x = 0; x < 16; x++) for (int y = 0; y < 2 + (x * 7 % 5 > 2 ? 2 : 1); y++) p[y * 16 + x] = GRASS.p[y * 16 + x];
@@ -225,8 +245,10 @@ final class Escena implements Stage {
     }
 
     /** Un cubito suelto, girado. */
-    void cube(double[] at, double[] turn, double size, Tex tex, int tint) {
-        double[] m = mul(mul(move(at[0], at[1], at[2]), turn(turn[0], turn[1], turn[2])), scale(size / 2));
+    void cube(double[] at, double[] turn, double size, Tex tex, int tint) { block(mul(mul(move(at[0], at[1], at[2]), turn(turn[0], turn[1], turn[2])), scale(size / 2)), tex, tint); }
+
+    /** Un cubo cualquiera: {@code m} lleva de -1 a 1 a su sitio. */
+    void block(double[] m, Tex tex, int tint) {
         for (int k = 0; k < 6; k++) {
             int a = k / 2, b = (a + 1) % 3, c = (a + 2) % 3;
             double s = k % 2 * 2 - 1;
@@ -234,7 +256,7 @@ final class Escena implements Stage {
             for (int i = 0; i < 4; i++) { double[] q = new double[3]; q[a] = s; q[b] = i == 0 || i == 3 ? -1 : 1; q[c] = i < 2 ? -1 : 1; p[i] = at(m, q); }
             double[] n = new double[3];
             n[a] = s;
-            double f = 0.4;
+            double f = tex == BRICKS ? 1 : 0.4;
             solid(p, new double[][] {{0, 0}, {f, 0}, {f, f}, {0, f}}, tex, tint, lit(norm(way(m, n))));
         }
     }
