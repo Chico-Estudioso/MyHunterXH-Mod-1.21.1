@@ -480,7 +480,7 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue examQuizMinCorrect;
     public final ModConfigSpec.IntValue examQuizSecondsPerQuestion;
     public final ModConfigSpec.IntValue examRetryMinutes;
-    public final ModConfigSpec.IntValue examKitArmor, examKitFood, examKitIron, examKitGolden, examKitStrongArmor;
+    public final ModConfigSpec.IntValue examKitArmor, examKitFood, examKitIron, examKitGolden, examKitGoldenMetal, examKitStrongArmor;
     public final ModConfigSpec.IntValue examArenaSurviveSeconds;
     public final ModConfigSpec.IntValue examCraftingSeconds;
     public final ModConfigSpec.IntValue examFinalDuelSeconds;
@@ -1437,6 +1437,7 @@ public final class NenConfig {
         examKitFood = b.defineInRange("kit_food", 8, 0, 64);
         examKitIron = b.comment("Lingotes para un automata, que no come: se repara con ellos.").defineInRange("kit_iron", 16, 0, 64);
         examKitGolden = b.comment("Manzanas doradas que se aconsejan a quien no llega a kit_strong_armor.").defineInRange("kit_golden_apples", 3, 0, 64);
+        examKitGoldenMetal = b.comment("Las mismas, para un automata: con el hierro se recupera mas despacio que comiendo.").defineInRange("kit_golden_apples_automata", 5, 0, 64);
         examKitStrongArmor = b.comment("Con esta armadura no hacen falta ni manzanas ni escudo. Veinte es el diamante entero.").defineInRange("kit_strong_armor", 20, 0, 30);
         examArenaSurviveSeconds = b.defineInRange("arena_survive_seconds", 180, 10, 3600);
         examCraftingSeconds = b.defineInRange("crafting_seconds", 300, 10, 3600);
@@ -2325,14 +2326,14 @@ public final class NenConfig {
         b.pop();
 
         b.comment("Los enemigos enormes: Kolumflower y PilarDeath, por ese orden").push("giants");
-        giantHealth = doubles(b, "health", "Vida, antes de contar tu nivel", 500, 700);
-        giantHealthLevel = doubles(b, "health_per_level", "Vida de mas por cada nivel tuyo", 12, 14);
-        giantDamage = doubles(b, "damage", "Vida maxima que quita un golpe entero, antes de tu defensa", 0.40, 0.46);
+        giantHealth = doubles(b, "health", "Vida, antes de contar tu nivel", 1200, 1400);
+        giantHealthLevel = doubles(b, "health_per_level", "Vida de mas por cada nivel tuyo", 25, 20);
+        giantDamage = doubles(b, "damage", "Vida maxima que quita un golpe entero, antes de tu defensa", 0.65, 0.75);
         giantShut = b.comment("Parte que le entra de cada golpe mientras esta cerrado").defineInRange("shut", 0.20, 0.0, 1.0);
         giantWide = b.comment("Lo mismo, abierto de par en par").defineInRange("wide", 1.5, 0.0, 10.0);
-        giantShutMost = b.comment("Parte de su vida que como mucho pierde cerrado, hasta que se vuelva a abrir").defineInRange("shut_most", 0.06, 0.0, 1.0);
-        giantOpenMost = b.comment("Lo mismo, cada vez que se abre").defineInRange("open_most", 0.15, 0.01, 1.0);
-        giantWideMost = b.comment("Lo mismo, cada vez que se abre de par en par").defineInRange("wide_most", 0.24, 0.01, 1.0);
+        giantShutMost = b.comment("Parte de su vida que como mucho pierde cerrado, hasta que se vuelva a abrir").defineInRange("shut_most", 0.04, 0.0, 1.0);
+        giantOpenMost = b.comment("Lo mismo, cada vez que se abre").defineInRange("open_most", 0.10, 0.01, 1.0);
+        giantWideMost = b.comment("Lo mismo, cada vez que se abre de par en par").defineInRange("wide_most", 0.16, 0.01, 1.0);
         giantThirstAura = b.comment("Kolumflower: parte de tu aura que se bebe si no llevas Ren").defineInRange("thirst_aura", 0.35, 0.0, 1.0);
         giantThirstHeal = b.comment("Kolumflower: parte de su vida que se cura con ella").defineInRange("thirst_heal", 0.05, 0.0, 1.0);
         giantSewnTicks = b.comment("PilarDeath: ticks que te deja cosido al suelo si no haces su postura").defineInRange("sewn_ticks", 30, 0, 200);

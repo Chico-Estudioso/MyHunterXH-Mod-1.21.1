@@ -48,7 +48,7 @@ public final class ExamKit {
         // Con hierro se llega a la última oleada, y ahí hace falta algo más. Con diamante, no.
         if (p.getArmorValue() < c.examKitStrongArmor.get()) {
             rows.add(row("shield", count(p, s -> s.getItem() instanceof ShieldItem), 1));
-            rows.add(row("golden", count(p, ExamKit::isGolden), c.examKitGolden.get()));
+            rows.add(row("golden", count(p, ExamKit::isGolden), metal ? c.examKitGoldenMetal.get() : c.examKitGolden.get()));
         }
         return rows;
     }

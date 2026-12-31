@@ -53,6 +53,8 @@ public final class GiantEntity extends Mob implements GeoEntity, Enemy, Boss {
     /** Lo que gira por tick, y lo que falta para el golpe cuando deja de girar: desde ahí, apunta a donde apunta. */
     private static final float TURN = 2.5F;
     private static final int AIMED = 12;
+    /** Y lo que tarda en volver a girar, ya dado. */
+    private static final int HELD = 8;
 
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
 
@@ -61,7 +63,7 @@ public final class GiantEntity extends Mob implements GeoEntity, Enemy, Boss {
     // En el servidor.
     @Nullable private Vec3 home;
     @Nullable private Entity target;
-    private int kept, goes, still;
+    private int kept, goes, still = -100;
     // En el cliente: desde cuándo se está yendo.
     private int left = -1;
 
@@ -136,7 +138,8 @@ public final class GiantEntity extends Mob implements GeoEntity, Enemy, Boss {
         }
         setPos(home); // nada lo mueve
         setDeltaMovement(Vec3.ZERO);
-        if (target == null || tickCount > still && still > tickCount - AIMED) return;
+        int since = tickCount - still;
+        if (target == null || since > 0 && since < AIMED + HELD) return;
         float to = yawTo(home, target.position());
         setYRot(getYRot() + Mth.clamp(Mth.wrapDegrees(to - getYRot()), -TURN, TURN));
     }

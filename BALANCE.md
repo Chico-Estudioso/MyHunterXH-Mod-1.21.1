@@ -172,8 +172,9 @@ máxima; se cura entre golpes, así que mide lo que castiga cada jefe, no cuánt
 | Diamante, sin escudo | 1 de 6 | 6 de 6 |
 | Diamante y escudo | 5 de 6 | 6 de 6 |
 | Autómata con hierro, escudo, tres manzanas y ocho lingotes | — | 1 de 6 |
+| Lo mismo con dieciséis lingotes, en cinco pasadas | — | 18 de 30 |
 
-**Qué se aconseja** (`exam.kit_*`): hierro entero, arma de hierro, escudo, ocho de comida y tres manzanas doradas. Un autómata, dieciséis lingotes en vez de comida. Con diamante, solo arma y comida.
+**Qué se aconseja** (`exam.kit_*`): hierro entero, arma de hierro, escudo, ocho de comida y tres manzanas doradas. Un autómata, dieciséis lingotes en vez de comida y **cinco** manzanas: con tres se le decía «vas bien» y suspendía cuatro de cada diez veces. Con diamante, solo arma y comida.
 
 `ExamCheck` falla si alguien a quien se le dice «vas bien» suspende más de la mitad, o si aprueba más de la mitad de quien «todavía no». Si se toca algo de la arena, mirar sus líneas `EXAMEN`.
 

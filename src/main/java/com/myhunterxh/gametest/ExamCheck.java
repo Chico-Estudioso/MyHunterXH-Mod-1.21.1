@@ -64,7 +64,7 @@ public final class ExamCheck {
         HIERRO_ESCUDO(Items.IRON_SWORD, IRON, true, 0, Race.HUMANA),
         HIERRO_MANZANAS(Items.IRON_SWORD, IRON, false, 3, Race.HUMANA),
         HIERRO_COMPLETO(Items.IRON_SWORD, IRON, true, 3, Race.HUMANA),
-        AUTOMATA_COMPLETO(Items.IRON_SWORD, IRON, true, 3, Race.AUTOMATA),
+        AUTOMATA_COMPLETO(Items.IRON_SWORD, IRON, true, 5, Race.AUTOMATA),
         DIAMANTE(Items.IRON_SWORD, DIAMOND, false, 0, Race.HUMANA),
         DIAMANTE_ESCUDO(Items.DIAMOND_SWORD, DIAMOND, true, 0, Race.HUMANA);
 
