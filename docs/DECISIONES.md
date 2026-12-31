@@ -6,40 +6,31 @@ Con cada una va lo que haré si dices que sí. Para contestar basta con «sí a 
 
 Última actualización: **2026-12-31**
 
-## 1. La escena del primer renacer
+## 1. Kolumflower y PilarDeath
 
-Confirmaste que alguien te ve renacer (R2). Para escribir la escena falta esto. Está en **[`GUION-PRIMER-RENACER.md`](GUION-PRIMER-RENACER.md)**.
+El autor ha decidido (2026-12-31) que quien te hace renacer la primera vez es **Kolumflower**, la flor carnívora, en Pórpora, y la segunda, **PilarDeath**. El Primero queda para más adelante. Qué cambiaría, escena por escena: **[`GUION-HISTORIA.md`](GUION-HISTORIA.md#arco-4--el-palacio)**.
 
-| | Pregunta | Por defecto |
-|---|---|---|
-| **L2** | ¿El talismán era un cebo del Primero? | Sí |
-| **L3** | ¿«La gente recuerda auras, no caras» como razón de que te olviden? | Sí |
-| **L4** | ¿Tu clan te reconoce por el estandarte? | Sí |
-| **L5** | ¿Se enseñan las siluetas de lo que viene, sin nombres? | Sí |
-| **L6** | ¿Mauro, seco y con guasa? | Sí |
-
-## 2. Tu origen y el mundo
-
-Para las fases 7 en adelante. Están en **[`PROPUESTA-RAZAS-Y-MUNDO.md`](PROPUESTA-RAZAS-Y-MUNDO.md)**.
+Hoy todo eso lo cuenta el Primero, así que **no se toca ningún texto del juego hasta que el autor confirme esto**:
 
 | | Pregunta | Por defecto |
 |---|---|---|
-| **R4** | ¿Las aldeas están escondidas y solo las ve quien es de esa raza? | Sí |
-| **R9** | ¿Cada persona consigue su forma, aunque haya varias de la misma raza? | Sí, con ajuste para servidores |
-| **R10** | ¿Pueden vivir personas en el Continente antes de Blockbench? | Sí, solo personas |
-| **R11** | ¿Los asaltos a casa son solo si la registras, sin romper ni robar? | Sí |
+| **K1** | ¿Está en la sala del trono del Palacio, en el sitio del Primero? | Sí, encima del trono |
+| **K2** | ¿El talismán es su cebo, y es ella quien se bebe todo lo que eras? | Sí |
+| **K3** | Una flor no habla. ¿Quién cuenta lo que contaba el Primero? | Nadie en la sala. Antes, Meruem; después, Netero |
+| **K4** | PilarDeath: ¿dónde está, y por qué vas a él? | Lo cuentas tú. Mientras, el segundo renacer sigue como hoy |
+| **K5** | Del tercer renacer en adelante, y las puertas del Continente, que hoy son del Primero, ¿qué hago? | Se quedan como están hasta que decidas dónde sale él |
 
-## 3. Las bestias que hablan
+## 2. Las profesiones
 
-Sin prisa. Están en **[`GUION-BESTIAS.md`](GUION-BESTIAS.md)**.
+Los grados de las seis y la de Cazarrecompensas entera ya están hechos: **[`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md)**. Queda por decidir:
 
 | | Pregunta | Por defecto |
 |---|---|---|
-| **B1** | ¿Las bestias hablan? | Sí, y solo las oyes tú |
-| **B2** | ¿Son parte de ti, o alguien aparte? | Parte de ti |
-| **B3** | ¿Van bien las nueve voces? | Las de ahí |
-| **B4** | ¿Tienen que ver con el Primero o con el talismán? | No |
-| **B5** | ¿Se habla con ella desde que se consigue? | Sí |
+| **OF6** | La trama de Cazarrecompensas: ¿te vale [la que propongo](DISENO-PROFESIONES.md#la-trama-por-confirmar), o la cuentas tú? | La cuentas tú |
+
+## 3. Las bestias que hablan ⏸️
+
+**En espera, por orden del autor (2026-12-31).** Las lleva por otro lado: no se construye nada, ni hace falta contestar las B1 a B5 de [`GUION-BESTIAS.md`](GUION-BESTIAS.md).
 
 ## 4. Ya está en el juego así
 
@@ -57,64 +48,27 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **N1** | El Hatsu de nacimiento se duerme durante el reto del tercer acto, como todos los que no elegiste al renacer | [Las razas](DISENO-RAZAS.md#los-seis-de-nacimiento-en-el-juego) |
 | **I1–I4** | El In es para todos, el Gyo dura 8 s y tarda 10, los enemigos corrientes también esconden, y el doble es de dos tipos | [In y Gyo](DISENO-IN-GYO.md) |
 
-## 5. Las profesiones, con su propia historia
-
-Los grados de las seis y la de Cazarrecompensas entera ya están hechos: **[`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md)**. Queda por decidir:
-
-| | Pregunta | Por defecto |
-|---|---|---|
-| **OF6** | La trama de Cazarrecompensas: ¿te vale [la que propongo](DISENO-PROFESIONES.md#la-trama-por-confirmar), o la cuentas tú? | La cuentas tú |
-| **OF7** | Las otras cinco, ¿con una mecánica propia cada una, como esta? | Sí, de una en una, después de que pruebes la primera |
-
-## 6. La flor carnívora de Greed Island
-
-Idea del autor (2026-12-31), en [`GUION-HISTORIA.md`](GUION-HISTORIA.md), arco 3. El modelo lo hace la sesión de Blockbench. No choca con la historia, pero hay que cuidar tres cosas:
-
-- **«Pórpora» se nombra desde el principio**: en la llave, en el Teléfono y en los textos. Para que sea una sorpresa, antes de la flor solo puede llamarse Greed Island.
-- **Los jefes de la isla son siete en muchos sitios**: los renaceres, las cartas, el Sin Nombre y las pruebas los cuentan. Si la flor fuera el octavo, habría que cambiarlo todo. Como combate de historia, no.
-- **Brion también es una planta.** Sale mucho después, en el Continente Oscuro: conviene que no se parezcan.
-
-| | Pregunta | Por defecto |
-|---|---|---|
-| **FL1** | ¿Sale al caer Meruem, antes del Palacio? | Sí, como combate de historia y sin contar como octavo jefe |
-| **FL2** | ¿Se quita el nombre de Pórpora de todo lo que se ve antes de la flor? | Sí |
-| **FL3** | La corrupción: ¿cómo se ve y cuánto dura? | Cambian el cielo, el agua y la vegetación, solo para quien la ha vencido, y se queda así |
-| **FL4** | Cómo se llama, de dónde sale y qué se cuenta en esa escena | Lo cuentas tú |
-
-## 7. Animaciones, Shu, módulos y maestrías
-
-Tu bloque del 2026-12-31. Lo que hay hoy, con números, y cómo lo haría: **[`PROPUESTA-COMBATE-Y-MODULOS.md`](PROPUESTA-COMBATE-Y-MODULOS.md)**. No se construye nada hasta que lo hablemos.
-
-| | Pregunta | Por defecto |
-|---|---|---|
-| **AN1** | ¿Quito ya los cortes de las animaciones, sin cambiar ningún gesto? | Sí |
-| **AN2** | En el aire, ¿unas piernas comunes a todos los gestos, o que cada Hatsu fuerte tenga las suyas? | Comunes, y propias solo para los de Maestro |
-| **AN3** | Al caer con un Hatsu cargado, ¿rodilla al suelo, o solo que se acomode? | Rodilla al suelo si la caída es alta |
-| **SH1** | Una espada de netherita quita unas 2,7 veces más por segundo que el puño. ¿Está bien? | Sí, pero sin Shu un poco menos |
-| **SH2** | ¿Hace falta el Shu para que la postura mejore el arma? | Sí |
-| **SH3** | ¿Desde qué nivel se puede usar el Shu? | El 40, como dice el árbol. Hoy se puede desde el principio |
-| **SH4** | ¿Qué espadas alargan qué Hatsus? | Cualquiera con Shu, y solo los que se lanzan de cerca |
-| **SH5** | ¿La maestría es de cada tipo de arma o de cada arma? | De cada tipo |
-| **MO1** | Con *addons*, ¿hablas de añadir cosas dentro de este mod, o de archivos aparte que instale otra gente? | Dentro de este mod |
-| **MO2** | ¿Un gesto por cada uso de Shu, o uno por tipo de arma? | Uno por tipo de arma |
-| **ME1** | ¿Con cuánta diferencia de nivel tiene que ser casi imposible ganar? | Nunca: que mande cómo se juega |
-| **ME2** | La maestría de una técnica, ¿se pierde al renacer? | Sí, como la de los Hatsus |
-| **ME3** | ¿Se pueden dominar todas, o hay que elegir? | Todas, pero cuesta |
-| **ME4** | ¿También cambian de postura algunos rivales? | Sí, unos pocos y avisando |
-| **ME5** | ¿Está bien que la Resistencia decida tanto entre jugadores? | No: bajarla solo entre personas |
-
-## 8. Sueltas
+## 5. Sueltas
 
 | Qué | Por qué importa |
 |---|---|
-| **Una Bola de Nen cargada tumba de un golpe a otra persona de tu nivel** | ¿Lo dejo así o hago que entre personas pegue menos? |
-| **Otra túnica, otro dibujo** | Guardada para siempre, el dibujo ya no cambia. ¿Fabricar una segunda túnica deja empezar uno nuevo? Yo diría que sí: cuesta lo suyo y nadie se queda con un error para siempre. Ahora mismo, no |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
 | **El Pegaso** | Verlo y decir si vale. Con él se fija el nivel de los demás modelos: hasta entonces no se empieza otro |
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
 
 ## Cerradas hace poco
+
+El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
+
+- ✅ **AN1–AN3, SH1–SH5, MO1, MO2 y ME1–ME5:** aprobado [`PROPUESTA-COMBATE-Y-MODULOS.md`](PROPUESTA-COMBATE-Y-MODULOS.md), en su orden. Las técnicas de *My Hero Academia* siguen apartadas.
+- ✅ **R4, R9, R10 y R11:** las aldeas escondidas, una forma por persona, gente en el Continente y los asaltos solo a la casa que se registra. En [`PROPUESTA-RAZAS-Y-MUNDO.md`](PROPUESTA-RAZAS-Y-MUNDO.md).
+- ✅ **L3 a L6:** la gente recuerda auras y no caras, tu clan te reconoce por el estandarte, las siluetas de lo que viene, y Mauro, seco y con guasa. La **L2**, el cebo, se vuelve a preguntar en la K2, porque ha cambiado de dueño.
+- ✅ **N1:** el Hatsu de nacimiento se duerme durante el reto del tercer acto.
+- ✅ **OF1 a OF5 y OF7:** las otras cinco profesiones, de una en una, después de que el autor pruebe la primera.
+- ✅ **Otra túnica:** fabricar una segunda deja empezar otro dibujo.
+- ✅ **La Bola de Nen cargada:** entre personas pegará menos. Va con la ME5, que baja también la Resistencia solo entre personas.
+- ✅ **FL1 a FL4:** ya no hacen falta. La flor no va en Greed Island.
 
 - ✅ **R18 a R21** (2026-12-27): La Caldera entera, como está en [`DISENO-LA-CALDERA.md`](DISENO-LA-CALDERA.md): su historia, el primer autómata, las tres distintas y la Prensa. **Es lo siguiente que se construye.**
 - ✅ **El aura nueva** (2026-12-30): entra como en los dibujos, y el cono y las partículas de antes se borran. El contorno brillante se queda como opción. Un ajuste deja elegir entre la completa, que viene de serie, y una más ligera.
