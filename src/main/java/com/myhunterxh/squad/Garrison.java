@@ -288,7 +288,7 @@ public final class Garrison extends Band implements Ground {
         }
         if (!waiting) return false;
         boolean guarded = soldiers.stream().anyMatch(s -> s.stands() && s.spot.closerThan(pos, 20));
-        stash.fill(p, layout.place().spoil, value(p) * (guarded ? NenConfig.COMMON.squadStolen.get() : 1.0));
+        stash.fill(p, layout.place().spoil, value(p) * (guarded ? NenConfig.COMMON.squadStolen.get() : 1.0), guarded);
         if (guarded) p.displayClientMessage(tr("stolen"), true);
         changed();
         return false;

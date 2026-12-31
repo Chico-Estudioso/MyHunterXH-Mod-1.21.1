@@ -278,6 +278,16 @@ def press_blueprint(i):
 
 
 @icon(halo=(196, 160, 255))
+def nen_cuffs(i):
+    steel, lit = (150, 158, 178), (178, 120, 255)
+    # Dos argollas y la cadena entre ellas, con el sello que no deja salir el aura.
+    i.arc(9.6, 11, 6.4, 3.4, steel, bevel=1.5).arc(22.4, 21, 6.4, 3.4, steel, bevel=1.5)
+    i.arc(9.6, 11, 6.4, .9, lit, bevel=0).arc(22.4, 21, 6.4, .9, lit, bevel=0)
+    for x, y in ((14.2, 14.6), (16, 16), (17.8, 17.4)): i.ell(x, y, 1.9, dark(steel, .15), 1.5, bevel=.6)
+    for x, y in ((5.2, 6.2), (26.8, 25.8)): i.rect(x - 2.3, y - 2.3, x + 2.3, y + 2.3, dark(steel, .3), 1, bevel=.9).ell(x, y, .9, lit, 1.1, bevel=0)
+
+
+@icon(halo=(196, 160, 255))
 def nen_bandages(i):
     cloth = (238, 230, 214)
     i.poly([(13, 22.4), (21, 24.6), (27, 23), (30, 25.4), (29, 29.4), (23, 29.2), (15, 29.8), (9, 27)], cloth, bevel=1.2)

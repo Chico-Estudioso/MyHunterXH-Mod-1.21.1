@@ -308,7 +308,7 @@ public final class Camp extends Band {
     /** Alguien va a abrir o a romper el cofre: es ahora cuando se llena. Sin haberlos vencido, la mitad. */
     void opens(ServerPlayer p, BlockPos pos) {
         if (!stash.isWaiting(pos)) return;
-        stash.fill(p, kind.spoil, worthFor(p, worth) * (stage == Stage.WON ? 1.0 : NenConfig.COMMON.squadStolen.get()));
+        stash.fill(p, kind.spoil, worthFor(p, worth) * (stage == Stage.WON ? 1.0 : NenConfig.COMMON.squadStolen.get()), stage != Stage.WON);
         if (stage != Stage.WON) p.displayClientMessage(tr("stolen"), true);
     }
 

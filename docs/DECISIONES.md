@@ -20,13 +20,17 @@ Hoy todo eso lo cuenta el Primero, así que **no se toca ningún texto del juego
 | **K4** | PilarDeath: ¿dónde está, y por qué vas a él? | Lo cuentas tú. Mientras, el segundo renacer sigue como hoy |
 | **K5** | Del tercer renacer en adelante, y las puertas del Continente, que hoy son del Primero, ¿qué hago? | Se quedan como están hasta que decidas dónde sale él |
 
-## 2. Las profesiones
+## 2. Las tramas de las profesiones
 
-La de muestra, Cazarrecompensas, está en marcha: **[`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md)**.
+La de Cazarrecompensas está confirmada. Las otras cinco, con cómo se juega cada una: **[`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md)**.
 
 | | Pregunta | Por defecto |
 |---|---|---|
-| **OF6** | Las tramas: ¿te vale alguna idea de las que hay, o las cuentas tú? | Las cuentas tú |
+| **TR1** | ¿Te valen las cinco, o cambias alguna? | Las cinco |
+| **TR2** | ¿Los seis maestros son del mismo año, con la foto? | Sí |
+| **TR3** | En la del Cazador, ¿se puede acabar con el malo sin matarlo, terminando su Examen? | Sí, a elegir |
+| **TR4** | ¿La de Tesoros puede adelantar el renacer sin nombrarlo? | Sí |
+| **TR5** | Los nombres de los personajes nuevos | Los propongo yo al construir cada una, y los cambias si quieres |
 
 ## 3. Las bestias que hablan ⏸️
 
@@ -65,7 +69,7 @@ El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que queda
 - ✅ **R4, R9, R10 y R11:** las aldeas escondidas, una forma por persona, gente en el Continente y los asaltos solo a la casa que se registra. En [`PROPUESTA-RAZAS-Y-MUNDO.md`](PROPUESTA-RAZAS-Y-MUNDO.md).
 - ✅ **L3 a L6:** la gente recuerda auras y no caras, tu clan te reconoce por el estandarte, las siluetas de lo que viene, y Mauro, seco y con guasa. La **L2**, el cebo, se vuelve a preguntar en la K2, porque ha cambiado de dueño.
 - ✅ **N1:** el Hatsu de nacimiento se duerme durante el reto del tercer acto.
-- ✅ **OF1 a OF5**, y las otras cinco profesiones, de una en una, después de que el autor pruebe la primera.
+- ✅ **OF1 a OF7:** las seis profesiones, de una en una, y la trama de Cazarrecompensas como está en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md#la-trama).
 - ✅ **Otra túnica:** fabricar una segunda deja empezar otro dibujo.
 - ✅ **La Bola de Nen cargada:** entre personas pegará menos. Va con la ME5, que baja también la Resistencia solo entre personas.
 - ✅ **FL1 a FL4:** ya no hacen falta. La flor no va en Greed Island.

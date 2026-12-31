@@ -56,7 +56,8 @@ public record SyncNenDataPacket(
         int missionProgress,
         boolean missionGivesFragment,
         String hunterRole,
-        int activeRolePrestige,
+        List<Integer> rolePoints,
+        net.minecraft.nbt.CompoundTag profession,
         List<String> equippedHatsus,
         int nenXpSpent,
         int renRecordTicks,
@@ -136,7 +137,8 @@ public record SyncNenDataPacket(
                 cap.getMissionProgress(),
                 cap.isMissionGivesFragment(),
                 cap.getHunterRole().getSerialName(),
-                cap.getActiveRolePrestige(),
+                java.util.Arrays.stream(com.myhunterxh.nen.HunterRole.values()).map(cap::getRolePrestige).toList(),
+                cap.profession().view(),
                 new ArrayList<>(cap.getEquippedHatsus()),
                 cap.getNenXpSpent(),
                 cap.getRenRecordTicks(),
@@ -213,7 +215,9 @@ public record SyncNenDataPacket(
         cap.setMissionGivesFragment(missionGivesFragment);
         com.myhunterxh.nen.HunterRole role = com.myhunterxh.nen.HunterRole.byName(hunterRole);
         cap.setHunterRole(role);
-        cap.setRolePrestige(role, activeRolePrestige);
+        com.myhunterxh.nen.HunterRole[] roles = com.myhunterxh.nen.HunterRole.values();
+        for (int i = 0; i < Math.min(roles.length, rolePoints.size()); i++) cap.setRolePrestige(roles[i], rolePoints.get(i));
+        cap.profession().load(profession);
         cap.setNenXpSpent(nenXpSpent);
         cap.setRenRecordTicks(renRecordTicks);
         cap.setMeditationXpToday(meditationXpToday);
@@ -308,7 +312,9 @@ public record SyncNenDataPacket(
         buf.writeVarInt(p.missionProgress);
         buf.writeBoolean(p.missionGivesFragment);
         buf.writeUtf(p.hunterRole);
-        buf.writeVarInt(p.activeRolePrestige);
+        buf.writeVarInt(p.rolePoints.size());
+        for (int points : p.rolePoints) buf.writeVarInt(points);
+        buf.writeNbt(p.profession);
         buf.writeVarInt(p.equippedHatsus.size());
         for (String id : p.equippedHatsus) {
             buf.writeUtf(id);
@@ -415,7 +421,8 @@ public record SyncNenDataPacket(
                 buf.readVarInt(),
                 buf.readBoolean(),
                 buf.readUtf(),
-                buf.readVarInt(),
+                readIntList(buf),
+                buf.readNbt(),
                 readStringList(buf),
                 buf.readVarInt(),
                 buf.readVarInt(),

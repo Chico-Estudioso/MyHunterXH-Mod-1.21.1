@@ -655,11 +655,27 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue progressionMaxAuraBase;
     public final ModConfigSpec.DoubleValue progressionMaxAuraPerLevel;
 
-    // --- Roles de cazador (prestigio y bonus) ---
-    public final ModConfigSpec.IntValue roleMedicRegenBaseTicks;
-    public final ModConfigSpec.IntValue roleMedicRegenTicksPerPrestige;
-    public final ModConfigSpec.IntValue rolePrestigePerContract;
-    public final ModConfigSpec.IntValue rolePrestigePerKill;
+    // --- Profesiones ---
+    public final ModConfigSpec.IntValue[] professionGrades;
+    public final ModConfigSpec.IntValue professionJob;
+    public final ModConfigSpec.IntValue professionAlpha;
+    public final ModConfigSpec.IntValue professionFind;
+    public final ModConfigSpec.IntValue professionBeaten;
+    public final ModConfigSpec.DoubleValue professionHealed;
+    public final ModConfigSpec.DoubleValue professionPay;
+    public final ModConfigSpec.DoubleValue professionLoot;
+    public final ModConfigSpec.DoubleValue professionGlint;
+    public final ModConfigSpec.DoubleValue professionCarving;
+    public final ModConfigSpec.DoubleValue professionSpeed;
+    public final ModConfigSpec.DoubleValue professionGps;
+    public final ModConfigSpec.IntValue professionPulse;
+    public final ModConfigSpec.IntValue professionPulseLess;
+    public final ModConfigSpec.DoubleValue professionReach;
+
+    // Carteles de «Se busca» (bounty/): lo que pagan, lo duros que son y cuánto aguantan antes de rendirse
+    public final ModConfigSpec.DoubleValue[] bountyPay, bountyHealth, bountyDamage;
+    public final ModConfigSpec.DoubleValue bountyBeaten, bountySurprise, bountyRunsAt, bountyRun, bountyYields, bountyRises, bountyLost;
+    public final ModConfigSpec.IntValue bountyDark, bountyRunTicks, bountyCornered;
 
     // --- Forajido: recompensa por su cabeza (bounty) ---
     public final ModConfigSpec.IntValue outlawBountyPerHostile;
@@ -667,8 +683,6 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue outlawBountyPerPlayer;
     public final ModConfigSpec.IntValue outlawBountyMax;
     public final ModConfigSpec.IntValue outlawBountyDecayPer10s;
-    public final ModConfigSpec.DoubleValue outlawBountyDamagePerPoint;
-    public final ModConfigSpec.DoubleValue outlawBountyDamageMax;
     public final ModConfigSpec.DoubleValue outlawBountySpeedPerPoint;
     public final ModConfigSpec.DoubleValue outlawBountySpeedMax;
 
@@ -1525,20 +1539,38 @@ public final class NenConfig {
                 .defineInRange("max_aura_per_level", 4.3, 0.0, 1000.0);
         b.pop();
 
-        b.comment("Roles de cazador (trabajos extra): prestigio y sus bonus")
-                .push("role");
-        roleMedicRegenBaseTicks = b.comment(
-                "Medico: intervalo base (ticks) entre puntos de regeneracion pasiva a prestigio 1")
-                .defineInRange("medic_regen_base_ticks", 200, 20, 12000);
-        roleMedicRegenTicksPerPrestige = b.comment(
-                "Medico: ticks que se restan al intervalo de regeneracion por cada punto de prestigio")
-                .defineInRange("medic_regen_ticks_per_prestige", 8, 0, 1000);
-        rolePrestigePerContract = b.comment(
-                "Prestigio del rol activo ganado al completar un contrato afin al rol")
-                .defineInRange("prestige_per_contract", 1, 0, 1000);
-        rolePrestigePerKill = b.comment(
-                "Prestigio del rol activo ganado por accion de combate afin (p.ej. Outlaw al matar jugador/NPC hostil)")
-                .defineInRange("prestige_per_kill", 1, 0, 1000);
+        b.comment("Las seis profesiones. Ninguna pega mas fuerte.").push("profession");
+        professionGrades = ints(b, "grade", "Puntos para llegar a los grados II, III, IV y V.", 1, 1000000, 5, 15, 35, 70);
+        professionJob = b.comment("Puntos por un encargo de los suyos, o por estudiar una especie.").defineInRange("job", 1, 0, 1000);
+        professionAlpha = b.comment("Cazador: puntos por estudiar una alfa.").defineInRange("alpha", 3, 0, 1000);
+        professionFind = b.comment("Puntos por un cofre con guardia, o por llegar por primera vez a un sitio.").defineInRange("find", 2, 0, 1000);
+        professionBeaten = b.comment("Forajido: vencidos con Nen que hacen falta para un punto.").defineInRange("beaten", 10, 1, 10000);
+        professionHealed = b.comment("Medico: vida devuelta a su grupo que hace falta para un punto.").defineInRange("healed", 40.0, 1.0, 100000.0);
+        professionPay = b.comment("Cazarrecompensas, y Forajido con las mafias: lo que cobra de mas en cada grado.").defineInRange("pay", 0.05, 0.0, 10.0);
+        professionLoot = b.comment("Cazador de Tesoros: lo que hay de mas en un cofre con guardia, en cada grado.").defineInRange("loot", 0.06, 0.0, 10.0);
+        professionGlint = b.comment("Cazador de Tesoros: desde cuantos bloques los ve brillar. Cada grado suma cuatro.").defineInRange("glint", 20.0, 0.0, 128.0);
+        professionCarving = b.comment("Cazador: lo que se suma a la nota de cada pieza en cada grado, de 0 a 1.").defineInRange("carving", 0.02, 0.0, 1.0);
+        professionSpeed = b.comment("Forajido: lo que corre de mas en cada grado.").defineInRange("speed", 0.03, 0.0, 1.0);
+        professionGps = b.comment("Buscador: lo que espera de menos el GPS del Telefono en cada grado.").defineInRange("gps", 0.15, 0.0, 0.2);
+        professionPulse = b.comment("Medico: ticks entre un punto de vida y otro en el primer grado.").defineInRange("pulse", 180, 20, 12000);
+        professionPulseLess = b.comment("Medico: ticks que se quitan en cada grado.").defineInRange("pulse_less", 25, 0, 1000);
+        professionReach = b.comment("Medico: a cuantos bloques cura tambien a su grupo.").defineInRange("reach", 10.0, 0.0, 64.0);
+        b.pop();
+
+        b.comment("Carteles de Se busca. Las listas van por peligro, de 1 a 5.").push("bounty");
+        bountyPay = doubles(b, "pay", "Lo que paga entregarlo, en encargos de caza.", 1.5, 2.0, 2.6, 3.2, 4.0);
+        bountyHealth = doubles(b, "health", "Su vida, en veces la de uno corriente.", 1.2, 1.5, 1.8, 2.1, 2.5);
+        bountyDamage = doubles(b, "damage", "Su golpe, en veces el de uno corriente.", 0.9, 1.0, 1.1, 1.2, 1.3);
+        bountyBeaten = b.comment("Lo que pagan si no se le coge vivo, en parte de lo que pone el cartel.").defineInRange("beaten", 0.4, 0.0, 1.0);
+        bountySurprise = b.comment("Vida con la que empieza si se le coge por sorpresa (0-1).").defineInRange("surprise", 0.75, 0.05, 1.0);
+        bountyDark = b.comment("Por sorpresa: ticks que tarda en encender el aura.").defineInRange("dark_ticks", 100, 0, 1200);
+        bountyRunsAt = b.comment("Por debajo de esta parte de su vida sale corriendo, una vez.").defineInRange("runs_at", 0.35, 0.0, 1.0);
+        bountyRun = b.comment("Lo que corre de mas al escapar.").defineInRange("run", 0.17, 0.0, 2.0);
+        bountyRunTicks = b.comment("Ticks que corre antes de darse la vuelta.").defineInRange("run_ticks", 160, 20, 6000);
+        bountyYields = b.comment("Por debajo de esta parte de su vida se queda acorralado.").defineInRange("yields", 0.12, 0.0, 1.0);
+        bountyCornered = b.comment("Ticks que esta acorralado: es cuando se le ponen las esposas.").defineInRange("cornered_ticks", 140, 20, 6000);
+        bountyRises = b.comment("Vida con la que se rehace si nadie se las pone (0-1).").defineInRange("rises", 0.3, 0.05, 1.0);
+        bountyLost = b.comment("Bloques a los que se le pierde de vista.").defineInRange("lost_blocks", 48.0, 16.0, 256.0);
         b.pop();
 
         b.comment("Forajido (Outlaw): recompensa por su cabeza (bounty volatil que sube al matar y decae)")
@@ -1553,11 +1585,6 @@ public final class NenConfig {
                 .defineInRange("max", 1000, 0, 1000000);
         outlawBountyDecayPer10s = b.comment("Recompensa que decae (se enfria) cada 10 segundos sin matar")
                 .defineInRange("decay_per_10s", 2, 0, 100000);
-        outlawBountyDamagePerPoint = b.comment(
-                "Dano de ataque extra (ADD_VALUE) por punto de recompensa")
-                .defineInRange("damage_per_point", 0.004, 0.0, 100.0);
-        outlawBountyDamageMax = b.comment("Tope del dano de ataque extra por recompensa")
-                .defineInRange("damage_max", 4.0, 0.0, 1000.0);
         outlawBountySpeedPerPoint = b.comment(
                 "Velocidad de movimiento extra (fraccion ADD_MULTIPLIED_BASE) por punto de recompensa")
                 .defineInRange("speed_per_point", 0.0003, 0.0, 10.0);

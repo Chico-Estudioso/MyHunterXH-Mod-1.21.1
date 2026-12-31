@@ -193,7 +193,7 @@ public abstract class Happening {
     }
 
     /** Un sitio seco y firme cerca de ese. Ni en el agua ni en la copa de un árbol, si se puede. */
-    static BlockPos settle(ServerLevel level, BlockPos want) {
+    public static BlockPos settle(ServerLevel level, BlockPos want) {
         for (BlockPos.MutableBlockPos p : BlockPos.spiralAround(want, 16, Direction.EAST, Direction.SOUTH)) {
             if (!level.isLoaded(p)) continue;
             BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p), floor = top.below();

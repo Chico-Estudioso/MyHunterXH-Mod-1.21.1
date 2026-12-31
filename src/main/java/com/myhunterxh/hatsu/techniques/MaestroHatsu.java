@@ -242,7 +242,7 @@ public final class MaestroHatsu {
                 List<LivingEntity> healed = p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(8.0 + pct * 4.0),
                         e -> e.isAlive() && (Aim.friend(p, e) || e instanceof Player && p.getLastHurtMob() != e && p.getLastHurtByMob() != e));
                 for (LivingEntity ally : healed) {
-                    ally.heal(heal);
+                    com.myhunterxh.profession.Professions.heal(p, ally, heal);
                     ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION, regenDur, amp));
                 }
                 HatsuLook.blow(p, id()).all(healed).charge(pct).reach(8.0 + pct * 4.0).send();

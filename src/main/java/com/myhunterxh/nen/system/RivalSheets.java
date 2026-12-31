@@ -6,6 +6,7 @@ import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.entity.WantedEntity;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.entity.ai.NenCombatGoal;
 import com.myhunterxh.hatsu.MentorRank;
@@ -191,8 +192,7 @@ public final class RivalSheets {
         double foeResist = foe.aura ? NenTier.fromLevel(foe.level).tenResistance() * foeDefense : 0.0;
         double myMult = tenOut * HunterAttributes.meleeMult(cap)
                 * (foe.aura ? cfg.combatDamageTen.get() : cfg.combatDamageNoNen.get())
-                * NenProgression.nenDamageScale(cap.getHunterLevel())
-                * RoleAttributes.nenDamageBonus(cap) * (1.0 - foeResist);
+                * NenProgression.nenDamageScale(cap.getHunterLevel()) * (1.0 - foeResist);
         double weapon = me.getAttributeValue(Attributes.ATTACK_DAMAGE);
         double ko = Math.max(weapon, myTier.koMultiplier()
                 * NenImbuedItem.channelingFactor(me.getMainHandItem(), me.level().getGameTime())) * myMult;
@@ -309,7 +309,7 @@ public final class RivalSheets {
         boolean player = foe instanceof Player && foeCap != null;
         NenType type = foe instanceof NenMentor m ? m.getMentorType()
                 : foeCap != null && foeCap.isNenUnlocked() ? foeCap.getNenType() : null;
-        return sheet(me, cap, BuiltInRegistries.ENTITY_TYPE.getKey(foe.getType()).getPath(), foe.getDisplayName(), type, stats,
+        return sheet(me, cap, foe instanceof WantedEntity wanted ? wanted.actor() : BuiltInRegistries.ENTITY_TYPE.getKey(foe.getType()).getPath(), foe.getDisplayName(), type, stats,
                 player ? HunterAttributes.values(foeCap) : hexagon(stats),
                 player ? HunterAttributes.auraDefense(foe, foeCap) : foe instanceof NenMentor m && m.isBoss()
                         ? m.getAuraGuard() / NenTier.fromLevel(stats.level).tenResistance() : 1.0F);

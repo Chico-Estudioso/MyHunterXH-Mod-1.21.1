@@ -54,7 +54,10 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 - **Enemigos corrientes** ✅ (sin confirmar en juego): `FoeGrowth` los pone a la altura del jugador al empezar la pelea (`FoeEvents`), mucho
   más despacio que él. Partida en `ModWorldNpcs`, reglas en la sección `foe_growth`, medidos por `FoeTests`. `BALANCE.md` §13.
 - **Combate** ✅: `NenCombat` (multiplicadores por cobertura + **Colapso de Aura**), `NenRegeneration`.
-- **Clanes/roles/tipos** ✅: `HunterClan`+`ClanPassives`, `HunterRole`+`RoleAttributes`, `NenType` (6+UNKNOWN, hexágono).
+- **Clanes/roles/tipos** ✅: `HunterClan`+`ClanPassives`, `HunterRole`+`profession/`, `NenType` (6+UNKNOWN, hexágono).
+- **Profesiones** 🔀 (`profession/`): seis, con cinco grados cada una. Con qué suben y lo que dan, solo en `Professions`; lo que lleva cada cual, en `ProfessionState`. Ninguna pega más fuerte. Config `profession`.
+- **Carteles de «Se busca»** 🔀 (`bounty/`): tres al día para cualquiera con Nen. Todo lo de un cartel sale de su semilla (`Poster`); por dónde va, en `BountyState`; lo que hay en el mundo, en `Pursuit`, que
+  lo pone al acercarse y lo recoge. Pelea como uno corriente de tu nivel, más duro según su peligro (`WantedEntity`). Config `bounty`. Trama, sin confirmar (OF6).
 - **Atributos** ✅ (sin confirmar en juego): seis por jugador, de 0 a 100. Reglas en `nen/system/HunterAttributes`; mini
   bonificaciones con estado en `AttributeBonuses`. Los puntos ganados se calculan, no se suman. Config `attributes`.
 - **Comparación** ✅ (sin confirmar en juego): `RivalSheets` saca el hexágono y el veredicto de los números de combate del
@@ -298,6 +301,7 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 - `DISENO-SHU-APLICACIONES.md`, `DISENO-SHU-ORERUTI.md` — Shu.
 - `DISENO-AJUSTES.md` — apagar la Mau y el Shu, sus gestos, los corazones y el estandarte del clan.
 - `DISENO-LLAMADAS.md` — la historia contada en 3D y por Teléfono.
+- `DISENO-PROFESIONES.md` — los grados de las seis profesiones, los carteles de «Se busca» y la trama por confirmar.
 - `DISENO-LA-CALDERA.md` — la montaña con la fábrica dentro, sus tres versiones y la Prensa.
 - `HATSU_MECHANICS.md` — qué hace, cuánto cuesta y cuánto daña cada Hatsu, medido. `HATSU_DESIGN.md` — cómo deberían verse.
 - `PENDIENTE-TESTEO-HATSUS.md` — lo que falta de su aspecto.

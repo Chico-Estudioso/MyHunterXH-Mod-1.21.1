@@ -1038,6 +1038,35 @@ Solo tiene una gracia: Mauro compra 20 piezas al día, y así caben mejores. Pre
 
 El cofre de la tomada es de los de fortaleza, y solo se llena una vez. El de la apagada lleva minerales, también una sola vez en todo el mundo.
 
+## 37. Las profesiones y los carteles (`profession/` y `bounty/`, secciones `profession` y `bounty` en `NenConfig`)
+
+**Ninguna profesión pega más fuerte ni aguanta más.** Lo que da cada grado:
+
+| | I | III | V |
+|---|---|---|---|
+| Cazador: lo que se suma a la nota de cada pieza | 2 % | 6 % | 10 % |
+| Cazarrecompensas: lo que cobra de más por encargo | 5 % | 15 % | 25 % |
+| Forajido: velocidad, y lo que cobra de más a las mafias | 3 % y 5 % | 9 % y 15 % | 15 % y 25 % |
+| Cazador de Tesoros: lo que hay de más en un cofre con guardia | 6 % | 18 % | 30 % |
+| Médico: segundos entre un punto de vida y otro, también para su grupo | 9 | 6,5 | 4 |
+| Buscador: lo que espera de menos el GPS | 15 % | 45 % | 75 % |
+
+Puntos para cada grado: 0, 5, 15, 35 y 70. Un encargo da 1.
+
+**Los carteles.** Tres al día. Lo que paga entregarlo, en encargos de caza, y lo duro que es respecto a un enemigo corriente de tu nivel:
+
+| Peligro | Paga | Puntos | Vida | Golpe |
+|---|---|---|---|---|
+| 1 | 1,5 | 2 | ×1,2 | ×0,9 |
+| 2 | 2 | 3 | ×1,5 | ×1 |
+| 3 | 2,6 | 4 | ×1,8 | ×1,1 |
+| 4 | 3,2 | 5 | ×2,1 | ×1,2 |
+| 5 | 4 | 6 | ×2,5 | ×1,3 |
+
+Si no se le coge vivo pagan un 40 %, y un punto. Por sorpresa empieza con el 75 % de la vida y cinco segundos sin aura.
+
+@@MEDIDO@@
+
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).
 - Afinar vida de Meruem: con su perfil ronda 1160 a nivel 39 (la nota anterior de ~245 no contaba el perfil).

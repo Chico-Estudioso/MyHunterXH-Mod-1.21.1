@@ -1,6 +1,7 @@
 package com.myhunterxh.phone;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.bounty.Bounties;
 import com.myhunterxh.coliseum.ColiseumTravel;
 import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.common.config.NenConfig;
@@ -61,6 +62,7 @@ public final class PhoneLogic {
             }
             case "gps" -> locate(sp, parts[1]);
             case "follow" -> follow(sp, parts[1]);
+            case "bounty" -> Bounties.handle(sp, parts[1]);
             case "party" -> Parties.handle(sp, parts[1]);
             case "coliseum" -> {
                 if (parts[1].equals("fight")) HeavensArena.requestBout(sp);
@@ -114,7 +116,7 @@ public final class PhoneLogic {
                 sp.sendSystemMessage(gps("wait", wait / 1000 + 1));
                 return;
             }
-            NEXT_SEARCH.put(sp.getUUID(), now + NenConfig.COMMON.gpsWaitSeconds.get() * 1000L);
+            NEXT_SEARCH.put(sp.getUUID(), now + (long) (NenConfig.COMMON.gpsWaitSeconds.get() * 1000L * com.myhunterxh.profession.Professions.gps(NenCapabilityProvider.get(sp))));
             // Una Caldera está más lejos de lo que alcanza una búsqueda, pero ya se sabe dónde.
             target = examiner ? IntroSequence.examPostPos(level, sp.blockPosition()) : caldera ? level.dimension() == Level.OVERWORLD ? Towns.next(sp) : null
                     : level.findNearestMapStructure(tag, sp.blockPosition(), NenConfig.COMMON.gpsSearchRadiusChunks.get(), false);

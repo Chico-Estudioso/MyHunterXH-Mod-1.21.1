@@ -50,7 +50,7 @@ public class StoryChoiceScreen extends NenScreen {
     private boolean answered;
 
     public StoryChoiceScreen(OpenStoryChoicePacket question) {
-        super(Component.literal(question.speaker()));
+        super(question.speaker());
         this.question = question;
     }
 
@@ -103,7 +103,7 @@ public class StoryChoiceScreen extends NenScreen {
 
         int tx = px + PORTRAIT_W + 10;
         int letters = (int) ((Util.getMillis() - openedAt) / MS_PER_LETTER);
-        String said = question.text().substring(0, Math.min(letters, question.text().length()));
+        String all = question.text().getString(), said = all.substring(0, Math.min(letters, all.length()));
         int y = py + 4;
         for (FormattedCharSequence line : this.font.split(Component.literal(said), l + W - PAD - tx)) {
             g.drawString(this.font, line, tx, y, TEXT, false);

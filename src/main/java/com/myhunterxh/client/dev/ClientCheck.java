@@ -489,6 +489,7 @@ public final class ClientCheck {
             group(mc);
             living(mc);
             camps(mc);
+            WantedCheck.plan(mc);
             expedition(mc);
             trials(mc);
             wall(mc);
@@ -1675,11 +1676,11 @@ public final class ClientCheck {
         ItemStack knife = new ItemStack(ModItems.NEN_KNIFE.get());
         float[] fell = {30, 62, 0, 10, 0, 0};
         int no = CarcassEntity.UNTOUCHED;
-        OpenHarvestPacket tiger = new OpenHarvestPacket(-1, "myhunterxh:alpha_tiger", 46, fell, false, new int[] {3, no, no, no, no}, 77L, 0.2, knife, 134, true, 0.6);
+        OpenHarvestPacket tiger = new OpenHarvestPacket(-1, "myhunterxh:alpha_tiger", 46, fell, false, new int[] {3, no, no, no, no}, 77L, 0.2, knife, 134, true, 0.6, 0);
         OpenHarvestPacket thug = new OpenHarvestPacket(-1, "myhunterxh:mercenario_elite", 30, new float[] {0, 20, 5, 0, 60, 15}, true,
-                new int[] {no, no, no}, 78L, 0, new ItemStack(ModItems.HUNTING_KNIFE.get()), 21, true, 0.6);
+                new int[] {no, no, no}, 78L, 0, new ItemStack(ModItems.HUNTING_KNIFE.get()), 21, true, 0.6, 0);
         OpenHarvestPacket cow = new OpenHarvestPacket(-1, "minecraft:cow", 5, new float[] {10, 0, 0, 0, 0, 0}, false, new int[] {0, -1, no}, 79L, 0,
-                new ItemStack(ModItems.HUNTING_KNIFE.get()), 200, true, 0.6);
+                new ItemStack(ModItems.HUNTING_KNIFE.get()), 200, true, 0.6, 0);
         screen(mc, "despiece", () -> new HarvestScreen(tiger));
         screen(mc, "despiece-vaca", () -> new HarvestScreen(cow));
         screen(mc, "despiece-persona", () -> new HarvestScreen(thug));
@@ -3525,7 +3526,7 @@ public final class ClientCheck {
         then(6, () -> mc.player.setXRot(0));
     }
 
-    private static void screen(Minecraft mc, String name, Supplier<Screen> open) {
+    static void screen(Minecraft mc, String name, Supplier<Screen> open) {
         then(4, () -> mc.setScreen(open.get()));
         then(15, () -> photo(mc, "gui-" + name));
         then(1, () -> mc.setScreen(null));

@@ -2,6 +2,7 @@ package com.myhunterxh.common.registry;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.entity.MafiaBossEntity;
+import com.myhunterxh.entity.WantedEntity;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.NenType;
@@ -196,7 +197,12 @@ public final class ModWorldNpcs {
             () -> EntityType.Builder.of(MafiaBossEntity::new, MobCategory.MONSTER)
                     .sized(0.7F, 2.1F).clientTrackingRange(10).build(key("jefe_mafioso")));
 
+    /** Quien sale en un cartel de «Se busca», y con quien se le puede confundir. Lo pone su encargo (bounty/Pursuit): suelto no aparece nunca. */
+    public static final Supplier<EntityType<WantedEntity>> BUSCADO = NPCS.register("buscado",
+            () -> EntityType.Builder.of(WantedEntity::new, MobCategory.CREATURE).sized(0.6F, 1.95F).clientTrackingRange(10).build(key("buscado")));
+
     static {
+        DEFS.put("buscado", new NpcDef(MyHunterXH.id("textures/entity/buscado/gabardina_0.png"), false, true, false, true, NenType.ENHANCER, HunterRank.HUNTER, 28.0, 3.2, 0.3, 3));
         // El jefe usa WorldNpcEntity.registerGoals/getTextureLocation, asi que necesita def.
         DEFS.put("jefe_mafioso", new NpcDef(
                 MyHunterXH.id("textures/entity/jefe_mafioso.png"), true, false, false, false, null, null,

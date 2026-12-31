@@ -186,6 +186,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     Teléfono, y en `client/hud/MissionOverlay`, que enseña la historia o la que se haya elegido seguir. **Nada va en el centro de arriba:** ahí enseñan otros mods el bloque que miras. Un panel nuevo se apunta en `MissionOverlay` para que se aparte. Qué equipo se recomienda para el Examen lo dice solo `story/ExamKit`, y **no se escribe un consejo sin medirlo**: `ExamCheck` juega
     el Examen con cada equipo y falla si el consejo no es verdad. Mirar sus líneas `EXAMEN` al tocar el Examen. Mirar las fotos `misiones-*`, `gui-solicitud*` y `gui-examinador*`.
 66. **Antes de programar algo, mirar si ya está modelado; antes de modelarlo, si ya está programado** (`docs/blockbench/LO-QUE-YA-HAY.md`): los ataques salen de las animaciones que haya, y las animaciones, de los ataques que haya, con sus tiempos. Mirar también las ramas `claude/blockbench-…` sin juntar.
+67. **Profesiones** (`profession/`, `docs/DISENO-PROFESIONES.md`): con qué sube cada una y lo que da cada grado lo dice solo `Professions`; quien lo aplica pregunta ahí, y quien da puntos llama a `earn`. **Ninguna pega más fuerte** (`ProfessionTests.noneHitsHarder`). Las tramas esperan al autor (OF6).
+68. **Carteles de «Se busca»** (`bounty/`): todo lo de un cartel sale de su semilla (`Poster`), sin azar fuera de ella. Una ropa nueva es una entrada en `Look.Outfit` y sus skins, de `art_templates/bounty/generar.py`; un apodo, un delito o una excusa, sus textos y su número en `Poster`. **Con las tres pistas tiene que quedar
+    una sola persona** (`BountyTests.threeCluesAreEnough`), y su aura no se manda a la pantalla. Lo que hay en el mundo lo pone y lo recoge `Pursuit`. Mirar las líneas `BUSCADO` y las fotos `cartel*` de la CI. Para probar: `/hxh buscado [peligro]`.
 
 ## Estado del proyecto (traspaso de sesión)
 
@@ -260,7 +263,7 @@ Nen por nivel (`NenProgression.nenDamageScale`, aplicado en `CombatNenEvents` en
 daño base; no toca el daño vanilla), aura máx creciente por nivel, y Tarjeta de Cazador con
 siguiente rango + acciones recomendadas (`RankRequirements`). Config `progression`.
 (2/5) **Roles** — `HunterRole` (Cazador/Forajido/Tesoros/Cazarrecompensas/Médico/Buscador)
-con prestigio propio por rol en la capability (NBT+sync), `RoleAttributes` (modificadores
+con prestigio propio por rol en la capability (NBT+sync), lo que daba cada uno (hoy, `profession/Professions`: ver el punto 67; antes, modificadores
 de velocidad/armadura + bonus de daño/contrato/regen), `SelectRolePacket`+`RoleSelectScreen`
 (elección única desde la Tarjeta), prestigio del Forajido al matar, regen del Médico y
 visión del Buscador en `PlayerNenEvents`. Config `role`.
@@ -270,7 +273,7 @@ y el contorno brillante (`nen/system/NenAuraGlow`), que viene apagado.
 Cazarrecompensas/Recolección/Exploración/Eliminación masiva) sobre el sistema `Missions`
 (reutiliza el slot de misión; nuevo tipo `exterminio`). `HunterContracts` asigna;
 `OpenHunterComputerPacket`/`HunterComputerActionPacket`. Recompensa = XP de Cazador; el rol
-Cazarrecompensas (`RoleAttributes.contractBonus`) recibe bonus en board, ordenador y mafia.
+Cazarrecompensas (hoy, `Professions.contracts`) recibe bonus en board, ordenador y mafia.
 (5/5) **Creación de personaje** — `CharacterCreationScreen` (test `PersonalityTest` que solo
 guarda `personalityLeaning`, no asigna Nen → clan `HunterClan` con bonus de atributo vía
 `ClanAttributes` → resumen), auto-abierta en login si `!characterCreated`, o con el ítem

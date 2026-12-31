@@ -1,7 +1,9 @@
 package com.myhunterxh.client.ui;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.bounty.Look;
 import com.myhunterxh.entity.AbstractNenNpc;
+import com.myhunterxh.entity.WantedEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -53,6 +55,7 @@ public final class GuiActor {
         return shown != null && NenUI.entityModel(g, x1, y1, x2, y2, mouseX, mouseY, shown, spare);
     }
 
+    /** Lo que va detrás de {@code #} es cómo va vestido, en quien se busca en un cartel. */
     private LivingEntity get(String wanted) {
         Minecraft mc = Minecraft.getInstance();
         if (!wanted.equals(id)) {
@@ -62,9 +65,11 @@ public final class GuiActor {
         }
         if (entity == null && !failed && mc.level != null) {
             try {
+                String[] parts = id.split("#", 2);
                 if (BuiltInRegistries.ENTITY_TYPE.get(
-                        id.indexOf(':') < 0 ? MyHunterXH.id(id) : ResourceLocation.parse(id))
+                        id.indexOf(':') < 0 ? MyHunterXH.id(parts[0]) : ResourceLocation.parse(parts[0]))
                         .create(mc.level) instanceof LivingEntity living) entity = living;
+                if (entity instanceof WantedEntity someone && parts.length > 1) someone.dress(Look.unpack(Integer.parseInt(parts[1])));
                 if (entity instanceof AbstractNenNpc npc) {
                     npc.setPosture(posture);
                     if (posture == AbstractNenNpc.Posture.NONE) npc.triggerAnim(hello);
