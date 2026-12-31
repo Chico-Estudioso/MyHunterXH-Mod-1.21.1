@@ -1,6 +1,6 @@
 # Propuesta: animaciones, Shu, módulos y maestrías
 
-🟨 **Es una propuesta: no se construye nada de aquí sin acordarlo antes.** Sale del bloque de sugerencias del autor del 2026-12-31. Las preguntas, juntas, en [`DECISIONES.md`](DECISIONES.md#7-animaciones-shu-módulos-y-maestrías).
+🟦 **Aprobada por el autor el 2026-12-31, con todas las respuestas por defecto.** Se construye en el orden del final. Lo que hace falta de Blockbench está en [`blockbench/ENCARGOS.md`](blockbench/ENCARGOS.md). Las técnicas de *My Hero Academia* (punto 5) siguen apartadas.
 
 **De dónde salen los números:** de seguir el código hasta el final y pasarlo a cuentas, no de jugarlo. El daño base de las armas de Minecraft va de memoria. En una pelea real todos bajan: aquí no se falla ningún golpe.
 

@@ -1,5 +1,7 @@
 # Antes de programar o de modelar: mirar lo que ya hay
 
+**Lo que se necesita ahora, listo para pegar: [`ENCARGOS.md`](ENCARGOS.md).**
+
 **Orden del autor (2026-12-31).** Vale para los dos lados:
 
 - **Vas a programar algo:** mira si ya está modelado. Si tiene animaciones, los ataques salen de ellas, con sus tiempos. No se inventa un ataque sin gesto teniendo uno hecho.
