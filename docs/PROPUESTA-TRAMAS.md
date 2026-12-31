@@ -155,6 +155,8 @@ Leorio pasa por aquí: es quien te manda a tu primera consulta.
 
 ## Buscador: la voz 🟦
 
+El guion entero, escena por escena, en [`GUION-LA-VOZ.md`](GUION-LA-VOZ.md). Todavía no se juega.
+
 ### Cómo se juega: la llamada
 
 Suena el Teléfono. Alguien se ha perdido y te cuenta lo que ve: cómo es el suelo, qué hay cerca, por dónde le da el sol, qué se oye. **Tienes tres preguntas y ninguna brújula.** Lo que describe es un sitio de verdad de tu mundo, así que hay que fijarse. Cuanto más cerca, mejor se le oye.
