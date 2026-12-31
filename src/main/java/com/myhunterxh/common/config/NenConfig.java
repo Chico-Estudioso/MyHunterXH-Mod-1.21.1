@@ -473,6 +473,7 @@ public final class NenConfig {
     // Balance de la Arena de Resistencia (oleadas + stats de los aspirantes por oleada).
     public final ModConfigSpec.IntValue examArenaWaves;
     public final ModConfigSpec.IntValue examArenaBaseMobsPerWave;
+    public final ModConfigSpec.IntValue examWaveRestSeconds;
     public final ModConfigSpec.DoubleValue examMobBaseHealth;
     public final ModConfigSpec.DoubleValue examMobHealthPerWave;
     public final ModConfigSpec.DoubleValue examMobBaseAttack;
@@ -1412,6 +1413,7 @@ public final class NenConfig {
         examArenaWaves = b.defineInRange("waves", 4, 1, 10);
         examArenaBaseMobsPerWave = b.comment("Enemigos por oleada = base + nº de oleada (oleada 1 = base+1).")
                 .defineInRange("base_mobs_per_wave", 2, 0, 20);
+        examWaveRestSeconds = b.comment("Segundos de descanso entre una oleada y la siguiente.").defineInRange("wave_rest_seconds", 3, 1, 60);
         examMobBaseHealth = b.defineInRange("mob_base_health", 14.0, 1.0, 200.0);
         examMobHealthPerWave = b.defineInRange("mob_health_per_wave", 4.0, 0.0, 100.0);
         examMobBaseAttack = b.defineInRange("mob_base_attack", 2.5, 0.0, 100.0);

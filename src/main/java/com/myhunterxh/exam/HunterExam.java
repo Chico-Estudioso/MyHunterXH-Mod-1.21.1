@@ -73,8 +73,6 @@ public final class HunterExam {
 
     /** Numero de oleadas de la Arena de Resistencia (configurable en {@code exam.arena.waves}). */
     private static int totalWaves() { return NenConfig.COMMON.examArenaWaves.get(); }
-    /** Pausa (ticks) entre una oleada despejada y la siguiente. */
-    private static final int WAVE_GRACE_TICKS = 60;
     /** Tiempo maximo (ticks) por oleada antes de forzar el avance (anti-atasco). */
     private static final int WAVE_TIMEOUT_TICKS = 120 * 20;
 
@@ -251,7 +249,7 @@ public final class HunterExam {
 
         // Pausa breve entre oleadas.
         if (session.waveGraceTicks <= 0) {
-            session.waveGraceTicks = WAVE_GRACE_TICKS;
+            session.waveGraceTicks = NenConfig.COMMON.examWaveRestSeconds.get() * 20;
             player.sendSystemMessage(Component.literal("§a¡Oleada despejada! Respira: viene otra."));
             return;
         }

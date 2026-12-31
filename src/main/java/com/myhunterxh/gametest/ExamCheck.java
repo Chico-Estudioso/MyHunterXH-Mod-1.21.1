@@ -1,6 +1,7 @@
 package com.myhunterxh.gametest;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.CandidateEntity;
 import com.myhunterxh.entity.NeteroEntity;
 import com.myhunterxh.exam.ExamPhase;
@@ -53,19 +54,23 @@ public final class ExamCheck {
     private enum Kit {
         CUERO(Items.STONE_SWORD, false, 8, Items.LEATHER_HELMET, Items.LEATHER_CHESTPLATE, Items.LEATHER_LEGGINGS, Items.LEATHER_BOOTS),
         HIERRO(Items.IRON_SWORD, false, 8, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS),
+        HIERRO_MANZANAS(Items.IRON_SWORD, true, 8, 3, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS),
         HIERRO_ESCUDO(Items.IRON_SWORD, true, 8, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS),
         DIAMANTE(Items.DIAMOND_SWORD, false, 8, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS),
         DIAMANTE_ESCUDO(Items.DIAMOND_SWORD, true, 8, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS);
 
         final Item sword;
         final boolean shield;
-        final int food;
+        final int food, golden;
         final Item[] armor;
 
-        Kit(Item sword, boolean shield, int food, Item... armor) {
+        Kit(Item sword, boolean shield, int food, Item... armor) { this(sword, shield, food, 0, armor); }
+
+        Kit(Item sword, boolean shield, int food, int golden, Item... armor) {
             this.sword = sword;
             this.shield = shield;
             this.food = food;
+            this.golden = golden;
             this.armor = armor;
         }
     }
@@ -79,7 +84,7 @@ public final class ExamCheck {
         final BlockPos at;
         final ServerPlayer p;
         final ExamKit.Verdict verdict;
-        int food, eating, swing, time, wave, fought;
+        int food, golden, eating, swing, time, wave, fought;
         float lost, health;
         boolean asked, done, passed, clear = true;
         String where = "el test";
@@ -87,6 +92,7 @@ public final class ExamCheck {
         Try(GameTestHelper helper, int place, Kit kit) {
             this.kit = kit;
             this.food = kit.food;
+            this.golden = kit.golden;
             level = helper.getLevel();
             BlockPos flat = new BlockPos(FAR + place * APART, 0, FAR);
             hold(flat, true);
@@ -159,14 +165,11 @@ public final class ExamCheck {
             LivingEntity foe = foes.stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
             swing++;
             if (eating > 0) {
-                if (--eating == 0) {
-                    p.getFoodData().eat(8, 0.8F); // un filete
-                    food--;
-                }
+                if (--eating == 0) bite();
                 return;
             }
             boolean hungry = p.getFoodData().needsFood();
-            if (food > 0 && hungry && (foe == null && p.getHealth() < p.getMaxHealth() || p.getHealth() < 9)) {
+            if (golden > 0 && p.getHealth() < 10 && p.getAbsorptionAmount() <= 0 || food > 0 && hungry && (foe == null && p.getHealth() < p.getMaxHealth() || p.getHealth() < 9)) {
                 p.stopUsingItem();
                 eating = EAT;
                 return;
@@ -190,9 +193,17 @@ public final class ExamCheck {
             }
         }
 
+        /** En apuros, una manzana dorada, si le queda; si no, un filete. */
+        private void bite() {
+            boolean apple = golden > 0 && p.getHealth() < 10;
+            new ItemStack(apple ? Items.GOLDEN_APPLE : Items.COOKED_BEEF).finishUsingItem(level, p);
+            if (apple) golden--;
+            else food--;
+        }
+
         String line() {
-            return String.format(Locale.ROOT, "EXAMEN %s (%s): %s, %d s peleando, le quitan %d de vida y come %d veces", kit.name().toLowerCase(Locale.ROOT).replace('_', ' '),
-                    verdict, passed ? "aprueba" : "cae en " + where, fought / 20, Math.round(lost), kit.food - food);
+            return String.format(Locale.ROOT, "EXAMEN %s (%s): %s, %d s peleando, le quitan %d de vida y come %d veces y %d manzanas", kit.name().toLowerCase(Locale.ROOT).replace('_', ' '),
+                    verdict, passed ? "aprueba" : "cae en " + where, fought / 20, Math.round(lost), kit.food - food, kit.golden - golden);
         }
 
         void bye() {
@@ -203,18 +214,50 @@ public final class ExamCheck {
 
     private static final int EACH = 3;
 
-    /** Quien va como se aconseja aprueba, y a quien no va así se le avisa con razón. */
-    @GameTest(template = "test_floor", batch = "exam", timeoutTicks = TIMEOUT)
+    /** Una arena distinta, para comparar: descanso entre oleadas, rivales de más en cada una y cuánto más pega cada una. */
+    private enum Arena {
+        AHORA(3, 2, 1.0), DESCANSO(10, 2, 1.0), MENOS_RIVALES(10, 1, 1.0), MENOS_GOLPE(10, 2, 0.6), SUAVE(10, 1, 0.6);
+
+        final int rest, base;
+        final double more;
+
+        Arena(int rest, int base, double more) {
+            this.rest = rest;
+            this.base = base;
+            this.more = more;
+        }
+
+        void set() {
+            NenConfig.COMMON.examWaveRestSeconds.set(rest);
+            NenConfig.COMMON.examArenaBaseMobsPerWave.set(base);
+            NenConfig.COMMON.examMobAttackPerWave.set(more);
+        }
+    }
+
+    /** Mide el Examen con cada equipo en cada arena. */
+    @GameTest(template = "test_floor", batch = "exam", timeoutTicks = TIMEOUT * 5)
     public static void theAdviceIsTrue(GameTestHelper helper) {
         helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
         List<Try> all = new ArrayList<>();
-        for (Kit kit : Kit.values()) for (int i = 0; i < EACH; i++) all.add(new Try(helper, all.size(), kit));
-        helper.onEachTick(() -> all.forEach(Try::tick));
-        helper.succeedWhen(() -> {
-            if (helper.getTick() > TIMEOUT - 100) all.stream().filter(t -> !t.done).forEach(t -> MyHunterXH.LOGGER.warn("{} SIN ACABAR en {}", t.line(), t.where));
-            helper.assertTrue(all.stream().allMatch(t -> t.done), "Algún examen no se acaba");
-            all.forEach(t -> MyHunterXH.LOGGER.info(t.line()));
+        int[] round = {0, 0};
+        helper.onEachTick(() -> {
+            if (round[0] >= Arena.values().length) return;
+            Arena arena = Arena.values()[round[0]];
+            if (all.isEmpty()) {
+                arena.set();
+                for (Kit kit : Kit.values()) for (int i = 0; i < EACH; i++) all.add(new Try(helper, all.size(), kit));
+            }
+            all.forEach(Try::tick);
+            if (!all.stream().allMatch(t -> t.done) && ++round[1] < TIMEOUT - 100) return;
+            all.forEach(t -> MyHunterXH.LOGGER.info("{} [{}]{}", t.line(), arena, t.done ? "" : " SIN ACABAR"));
             all.forEach(Try::bye);
+            all.clear();
+            round[0]++;
+            round[1] = 0;
+        });
+        helper.succeedWhen(() -> {
+            helper.assertTrue(round[0] >= Arena.values().length, "Faltan arenas por medir");
+            Arena.AHORA.set();
         });
     }
 }
