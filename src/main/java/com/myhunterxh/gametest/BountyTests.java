@@ -113,7 +113,7 @@ public final class BountyTests {
         check(helper, Bounties.most(cap) == Poster.TOP, "El último grado no los abre todos");
         Bounties.handle(p, "take:0");
         check(helper, bounty(p).step() == Step.WITNESS && bounty(p).isTaken(0, day) && !bounty(p).isTaken(1, day), "No coge el cartel que se le dice");
-        check(helper, Pouch.count(p, s -> s.is(ModItems.NEN_CUFFS.get())) == 1, "No le dan las esposas");
+        check(helper, Pouch.count(p, s -> s.is(ModItems.NEN_CUFFS.get())) == 0, "Le dan las esposas antes de llegar: si cae por el camino, las pierde");
         Bounties.handle(p, "take:1");
         check(helper, !bounty(p).isTaken(1, day), "Deja coger dos a la vez");
         BountyState again = new BountyState();
