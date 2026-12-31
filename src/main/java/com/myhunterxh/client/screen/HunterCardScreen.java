@@ -27,6 +27,7 @@ import com.myhunterxh.network.AttributeActionPacket;
 import com.myhunterxh.network.AppearancePacket;
 import com.myhunterxh.robe.Appearance;
 import com.myhunterxh.phone.Bestiary;
+import com.myhunterxh.plot.fase.LaFaseQueQuitaron;
 import com.myhunterxh.profession.Professions;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -83,6 +84,8 @@ public class HunterCardScreen extends NenScreen {
 
     /** Rival que se ve en 3D en Comparar. Es una entidad aparte, solo de esta pantalla. */
     private final GuiActor rivalActor = new GuiActor();
+    /** ¿Ha preguntado qué le falta? Solo se dice a quien lo pide. */
+    private boolean asks;
 
     public HunterCardScreen() {
         super(Component.translatable("screen.myhunterxh.card.title"));
@@ -92,6 +95,14 @@ public class HunterCardScreen extends NenScreen {
     public HunterCardScreen at(int which) {
         tab = which;
         return this;
+    }
+
+    /** Para las fotos: comparado con ese rival, y si se le pregunta qué falta. */
+    public HunterCardScreen against(String id, boolean asks) {
+        List<RivalSheet> all = ClientNenData.rivals();
+        for (int i = 0; i < all.size(); i++) if (all.get(i).entity().equals(id)) rival = i;
+        this.asks = asks;
+        return at(TAB_COMPARAR);
     }
 
     private int left() { return (this.width - W) / 2; }
@@ -199,6 +210,7 @@ public class HunterCardScreen extends NenScreen {
             default -> {
                 if (in(mx, my, l + 6, t + 41, 14, 13)) { stepRival(-1); return true; }
                 if (in(mx, my, l + 208, t + 41, 14, 13)) { stepRival(1); return true; }
+                if (in(mx, my, l + 130, t + 206, 96, 15) && !ClientNenData.rivals().isEmpty()) { asks = !asks; return true; }
             }
         }
         return super.mouseClicked(mx, my, button);
@@ -375,6 +387,8 @@ public class HunterCardScreen extends NenScreen {
         if (honor != null) NenUI.fitText(g, this.font, honor.label(), l + 48, y += each, 84, TEXT);
         s(g, Component.translatable("nen.myhunterxh.type." + type.getSerialName()).getString(), l + 48, y += each, color);
         s(g, stars > 0 ? "★".repeat(stars) : cap.getHunterRank().getDisplayName(), l + 48, y += each, TEXT);
+        int number = LaFaseQueQuitaron.number(cap); // el de la chapa que lleva desde el Examen
+        if (number > 0) right(g, tr("number", number), l + 131, y, DIM);
         s(g, tr("level", cap.getHunterLevel()), l + 48, y + each, DIM);
         NenUI.button(g, this.font, Component.translatable("screen.myhunterxh.robe.title"), l + 88, t + 80, 45, 13, true, in(mouseX, mouseY, l + 88, t + 80, 45, 13));
 
@@ -614,7 +628,12 @@ public class HunterCardScreen extends NenScreen {
         NenUI.radarShape(g, cx, cy, r, mine, NenUI.withAlpha(me, 90), me);
         shortLabels(g, cx, cy, r);
 
+        chip(g, tr(asks ? "need.back" : "need"), l + 130, t + 206, 96, mouseX, mouseY);
         int x = l + 232;
+        if (asks) {
+            renderNeeds(g, foe, x, t + 44);
+            return;
+        }
         right(g, tr("you"), l + 314, t + 44, me);
         right(g, tr("foe"), l + 343, t + 44, BAD);
         int y = t + 57;
@@ -640,6 +659,23 @@ public class HunterCardScreen extends NenScreen {
                 : foe.verdict().ordinal() <= RivalSheet.Verdict.FAVORABLE.ordinal() ? tr("advice_ready") : tr("advice_level");
         box(g, x, y + 19, 122, 64, foe.verdict().getColor());
         wrapped(g, advice, x + 5, y + 23, 114, 6, TEXT);
+    }
+
+    /** Cada cosa que ayudaría, por separado, y cómo saldría la pelea con ella. */
+    private void renderNeeds(GuiGraphics g, RivalSheet foe, int x, int y) {
+        pair(g, tr("need.now"), Component.translatable(foe.verdict().key()).getString(), x, y, foe.verdict().getColor());
+        g.fill(x, y + 12, x + 122, y + 13, 0xFF3C3850);
+        y += 19;
+        boolean enough = false;
+        for (RivalSheet.Need n : foe.needs()) {
+            NenUI.fitText(g, this.font, n.what(), x, y, 122, TEXT);
+            s(g, "→ " + Component.translatable(n.then().key()).getString(), x + 6, y + 11, n.then().getColor());
+            enough |= n.then().ordinal() < foe.verdict().ordinal();
+            y += 26;
+        }
+        boolean fine = foe.verdict().ordinal() <= RivalSheet.Verdict.FAVORABLE.ordinal(), beyond = foe.values()[0] >= RivalSheet.BEYOND;
+        String note = foe.needs().isEmpty() ? tr(fine ? "need.none" : beyond && foe.verdict() == RivalSheet.Verdict.HUYE ? "advice_beyond" : "need.play") : tr(beyond ? "need.giant" : enough ? "need.each" : "need.far");
+        wrapped(g, note, x, y + 2, 122, 6, DIM);
     }
 
     /** El rival en 3D, sobre una peana del color de su tipo de Nen. */

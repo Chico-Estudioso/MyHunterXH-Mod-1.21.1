@@ -243,6 +243,7 @@ import com.myhunterxh.network.AppearancePacket;
 import com.myhunterxh.robe.Appearance;
 import com.myhunterxh.robe.Robes;
 import com.myhunterxh.client.robe.RobeLooks;
+import com.myhunterxh.nen.system.RivalSheets;
 import com.myhunterxh.network.OpenIslandMapPacket;
 import com.myhunterxh.network.OpenStoryChoicePacket;
 import com.myhunterxh.network.PrestigeActionPacket;
@@ -506,7 +507,10 @@ public final class ClientCheck {
             trials(mc);
             wall(mc);
         }
-        if (does("tramas")) PlotCheck.plan(mc);
+        if (does("tramas")) {
+            PlotCheck.plan(mc);
+            DossierCheck.plan(mc);
+        }
         if (does("edificios")) SiteCheck.plan(mc);
         if (does("cierre")) closing(mc);
         if (STEPS.size() == before) error("No hay ninguna parte que se llame «" + PART + "»");
@@ -1426,6 +1430,18 @@ public final class ClientCheck {
         then(10, () -> photo(mc, "gui-inventario"));
         then(1, () -> mc.setScreen(null));
         screen(mc, "tarjeta", HunterCardScreen::new);
+        List<String> rivals = List.of("mercenario_elite", "kolumflower", "pilardeath");
+        then(1, () -> server(p -> {
+            NenCapabilityProvider.get(p).getBestiaryDiscovered().addAll(rivals);
+            RivalSheets.sendBook(p);
+        }));
+        then(6, () -> { });
+        screen(mc, "comparar", () -> new HunterCardScreen().against("mercenario_elite", false));
+        for (String who : rivals) screen(mc, "comparar-falta-" + who, () -> new HunterCardScreen().against(who, true));
+        then(1, () -> server(p -> {
+            rivals.forEach(NenCapabilityProvider.get(p).getBestiaryDiscovered()::remove);
+            RivalSheets.sendBook(p);
+        }));
         screen(mc, "personalizacion-inicial", () -> new HunterCardScreen().at(4));
         then(1, () -> new HunterCardScreen().at(0));
         screen(mc, "equipar", HatsuLoadoutScreen::new);

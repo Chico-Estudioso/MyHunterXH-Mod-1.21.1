@@ -258,6 +258,7 @@ final class MissionPanel {
         else if (e.kind() == Kind.PROFESSION) out.add(open(mc, "open.profession", x, y, w, new RoleSelectScreen()));
         else if (e.kind() == Kind.BOUNTY) out.add(open(mc, "open.bounty", x, y, w, new WantedScreen(in)));
         else if (e.kind() == Kind.POSTERS) out.add(open(mc, "open.posters", x, y, w, new WantedScreen(in)));
+        else if (e.kind() == Kind.DOSSIER || e.kind() == Kind.DOSSIERS) out.add(open(mc, "open.dossiers", x, y, w, new DossierScreen(in)));
         else if (e.kind() == Kind.HUNT) out.add(open(mc, "open.hunt", x, y, w, new HuntBookScreen()));
         else if (e.kind() == Kind.STAR && StarTrials.next(ClientNenData.localPlayer()) != null) out.add(open(mc, "open.star", x, y, w, new StarTrialScreen(in)));
     }

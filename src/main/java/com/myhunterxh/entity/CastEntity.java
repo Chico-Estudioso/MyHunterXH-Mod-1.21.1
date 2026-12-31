@@ -30,6 +30,9 @@ public class CastEntity extends SceneEntity {
         /** ¿Le hace algo ese golpe? */
         default boolean struck(CastEntity who, DamageSource source) { return false; }
 
+        /** Cuánto le quita de verdad, de lo que traía. */
+        default float takes(CastEntity who, DamageSource source, float amount) { return struck(who, source) ? amount : 0; }
+
         /** El golpe que acabaría con él. True si en vez de caer pasa otra cosa. */
         default boolean yields(CastEntity who) { return false; }
     }
@@ -71,7 +74,9 @@ public class CastEntity extends SceneEntity {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        return (level().isClientSide() || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || part != null && part.struck(this, source)) && super.hurt(source, amount);
+        if (level().isClientSide() || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurt(source, amount);
+        float takes = part == null ? 0 : part.takes(this, source, amount);
+        return takes > 0 && super.hurt(source, takes);
     }
 
     @Override

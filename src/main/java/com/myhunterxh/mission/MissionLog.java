@@ -10,6 +10,9 @@ import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.company.Clans;
 import com.myhunterxh.dimension.continent.Realm;
+import com.myhunterxh.dossier.DossierState;
+import com.myhunterxh.dossier.Dossiers;
+import com.myhunterxh.dossier.Rogue;
 import com.myhunterxh.expedition.Districts;
 import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.hatsu.MentorRank;
@@ -54,8 +57,8 @@ public final class MissionLog {
     /** Qué es cada línea. Su nombre es el que se guarda al seguirla. */
     public enum Kind {
         STORY(Group.STORY), STEP(Group.STORY), AHEAD(Group.STORY),
-        JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN),
-        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE),
+        JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN),
+        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE),
         PAST(Group.DONE);
 
         public final Group group;
@@ -86,7 +89,7 @@ public final class MissionLog {
         public static final Live NONE = new Live(null, null, null, false, 0, CommonComponents.EMPTY, false, 0);
     }
 
-    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070, BOUNTY = 0xFFFF9A5A;
+    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070, BOUNTY = 0xFFFF9A5A, HUNTER = 0xFFE8C860;
 
     private MissionLog() {}
 
@@ -101,6 +104,7 @@ public final class MissionLog {
         else first(cap, out, past);
         job(cap, live, out);
         plot(cap, out, past);
+        dossier(cap, out);
         bounty(cap, out);
         if (over) star(cap, out);
         if (cap.isNenUnlocked()) {
@@ -246,6 +250,12 @@ public final class MissionLog {
         else out.add(new Entry(Kind.PLOT, null, State.LATER, title, Professions.grade(cap) < s.chapter() ? tr("plot.wait", Professions.roman(s.chapter())) : tr("plot.soon"), s.chapter() - 1, Plot.CHAPTERS, GREY, false, () -> new ItemStack(Items.WRITABLE_BOOK)));
     }
 
+    /** El expediente que se lleva, y qué toca. */
+    private static void dossier(INenCapability cap, List<Entry> out) {
+        DossierState s = Dossiers.of(cap);
+        if (s.isOpen()) out.add(line(Kind.DOSSIER, tr("dossier", Dossiers.name(cap, s.rogue())), Dossiers.tr("next." + s.step().id()), s.clues(), Rogue.Clue.values().length, HUNTER, () -> new ItemStack(Items.WRITABLE_BOOK)));
+    }
+
     /** El cartel que se lleva, y qué toca. */
     private static void bounty(INenCapability cap, List<Entry> out) {
         BountyState s = Bounties.of(cap);
@@ -291,6 +301,11 @@ public final class MissionLog {
         if (!bounty.isOpen() && (over || bounty.caught() > 0)) {
             int taken = (int) IntStream.range(0, Bounties.daily(cap)).filter(i -> bounty.isTaken(i, live.day)).count();
             out.add(line(Kind.POSTERS, tr("posters"), taken < Bounties.daily(cap) ? tr("posters.text", Bounties.daily(cap)) : tr("posters.done"), taken, Bounties.daily(cap), BOUNTY, () -> new ItemStack(ModItems.NEN_CUFFS.get())));
+        }
+        if (cap.getHunterRole() == HunterRole.HUNTER && !Dossiers.of(cap).isOpen()) {
+            int known = (int) Arrays.stream(Rogue.values()).filter(r -> Dossiers.of(cap).beaten(r) > 0).count();
+            boolean any = Arrays.stream(Rogue.values()).anyMatch(r -> Dossiers.refusal(cap, r, live.day) == null);
+            out.add(line(Kind.DOSSIERS, tr("dossiers"), tr(any ? "dossiers.text" : "dossiers.done"), known, Rogue.values().length, HUNTER, () -> new ItemStack(Items.WRITABLE_BOOK)));
         }
         if (Arrays.stream(MentorRank.values()).anyMatch(r -> Bonds.known(cap, r).findAny().isPresent())) {
             int most = NenConfig.COMMON.lessonsWithXp.get(), given = Math.min(most, cap.bonds().lessonsOn(live.day));

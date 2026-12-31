@@ -36,6 +36,7 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue[] sealSeconds;
     public final ModConfigSpec.IntValue[] trialSeconds;
     public final ModConfigSpec.DoubleValue[] trialDamage;
+    public final ModConfigSpec.IntValue[] giantLevel;
     public final ModConfigSpec.DoubleValue[] giantHealth;
     public final ModConfigSpec.DoubleValue[] giantHealthLevel;
     public final ModConfigSpec.DoubleValue[] giantDamage;
@@ -685,8 +686,12 @@ public final class NenConfig {
 
     // Carteles de «Se busca» (bounty/): lo que pagan, lo duros que son y cuánto aguantan antes de rendirse
     public final ModConfigSpec.DoubleValue[] bountyPay, bountyHealth, bountyDamage;
+    public final ModConfigSpec.IntValue dossierRest, dossierForget, dossierPrepare, dossierSnuff, dossierDoors, dossierHop, dossierOpenTicks, dossierDebtMost, dossierEcho;
+    public final ModConfigSpec.DoubleValue dossierPay, dossierPayDanger, dossierHealth, dossierDamage, dossierNudge, dossierLost, dossierDark, dossierOpen, dossierShared, dossierApart, dossierPush, dossierStomp, dossierDebtFirst, dossierDebtEach, dossierGuard, dossierEchoShare, dossierEchoHeals;
     public final ModConfigSpec.IntValue plotRest, plotMistake, plotLegs, plotBurns;
     public final ModConfigSpec.DoubleValue plotNear, plotFar, plotInkLeaves, plotPay, plotPayList;
+    public final ModConfigSpec.IntValue faseWatch, faseMargin, faseNight, fasePulse, faseHead, faseRags, faseOpen, faseTugs, faseWait;
+    public final ModConfigSpec.DoubleValue faseSmell, faseWarns, faseHurts, faseRests, faseSpeed, faseHeld, faseShare, faseSpares, fasePay;
     public final ModConfigSpec.DoubleValue bountyBeaten, bountySurprise, bountyRunsAt, bountyRun, bountyYields, bountyRises, bountyLost;
     public final ModConfigSpec.IntValue bountyDark, bountyRunTicks, bountyCornered;
 
@@ -1598,6 +1603,56 @@ public final class NenConfig {
         plotPayList = b.comment("El cartel en blanco: lo que paga acabarla quedandose con la lista, en encargos de caza.").defineInRange("pay_list", 4.0, 0.0, 1000.0);
         b.pop();
 
+        b.comment("La fase que quitaron, la trama de Cazador.").push("fase");
+        faseWatch = b.comment("Ticks mirando cada costumbre de la bestia del corral hasta aprenderla.").defineInRange("watch_ticks", 70, 1, 1200);
+        faseSmell = b.comment("A cuantos bloques te huele. Agachado, la mitad; con Zetsu, un tercio.").defineInRange("smell", 14.0, 1.0, 40.0);
+        faseMargin = b.comment("Niveles por debajo del tuyo que tiene.").defineInRange("margin", 4, 0, 100);
+        faseWarns = b.comment("Lo que avisa quien ya has visto atacar (1 = como siempre).").defineInRange("warns", 1.35, 1.0, 5.0);
+        faseHurts = b.comment("Lo que le duele si sabes de que pata cojea.").defineInRange("hurts", 1.25, 1.0, 5.0);
+        faseRests = b.comment("Lo que descansa entre golpes si sabes cada cuanto lo hace.").defineInRange("rests", 1.5, 1.0, 5.0);
+        faseNight = b.comment("Segundos que dura la vela la noche en que te cazan.").defineInRange("night_seconds", 240, 10, 3600);
+        fasePulse = b.comment("Cada cuantos segundos late la Tarjeta y sabe donde estas.").defineInRange("pulse_seconds", 40, 5, 3600);
+        faseHead = b.comment("Segundos de ventaja que da al encontrarte.").defineInRange("head_start_seconds", 20, 1, 600);
+        faseRags = b.comment("Trapos con tu olor.").defineInRange("rags", 3, 0, 16);
+        faseSpeed = b.comment("A que paso anda quien te busca (1 = el de cualquiera).").defineInRange("speed", 0.95, 0.1, 3.0);
+        faseHeld = b.comment("Lo que se gana si no te encuentra tres veces, en encargos de caza.").defineInRange("held_pay", 3.0, 0.0, 1000.0);
+        faseShare = b.comment("La ultima chapa: parte de la vida que quita cada golpe suyo (0-1).").defineInRange("share", 0.18, 0.0, 1.0);
+        faseOpen = b.comment("La ultima chapa: ticks que queda al alcance cuando falla.").defineInRange("open_ticks", 32, 5, 400);
+        faseTugs = b.comment("La ultima chapa: tirones que hacen falta.").defineInRange("tugs", 3, 1, 20);
+        faseSpares = b.comment("La ultima chapa: por debajo de esta parte de la vida, para y espera (0-1).").defineInRange("spares", 0.3, 0.05, 1.0);
+        faseWait = b.comment("La ultima chapa: segundos que espera como mucho a que te repongas.").defineInRange("wait_seconds", 15, 1, 600);
+        fasePay = b.comment("Lo que paga acabarla, en encargos de caza.").defineInRange("pay", 10.0, 0.0, 1000.0);
+        b.pop();
+
+        b.comment("Los expedientes del Cazador.").push("dossier");
+        dossierRest = b.comment("Dias que tienen que pasar para volver a cazar al mismo.").defineInRange("rest_days", 3, 0, 100);
+        dossierPrepare = b.comment("Segundos que hay, como poco, para preparar el sitio desde que se pone el cebo.").defineInRange("prepare_seconds", 60, 0, 3600);
+        dossierPay = b.comment("Lo que paga, en encargos de caza.").defineInRange("pay", 1.5, 0.0, 100.0);
+        dossierPayDanger = b.comment("Lo que se suma por cada punto de peligro.").defineInRange("pay_per_danger", 0.75, 0.0, 100.0);
+        dossierHealth = b.comment("Vida, por la de alguien de un cartel igual de peligroso.").defineInRange("health", 3.0, 0.1, 100.0);
+        dossierDamage = b.comment("Golpe, por el de alguien de un cartel igual de peligroso.").defineInRange("damage", 1.3, 0.1, 100.0);
+        dossierForget = b.comment("Dos Veces: ticks que tarda en olvidar un golpe, si no recibe otro distinto antes.").defineInRange("forget_ticks", 50, 1, 1200);
+        dossierLost = b.comment("A cuantos bloques del cebo se da por perdida la pelea.").defineInRange("lost_blocks", 56.0, 24.0, 256.0);
+        dossierOpen = b.comment("Lo que se multiplica el golpe a quien se ha quedado sin defensa.").defineInRange("open", 1.6, 1.0, 10.0);
+        dossierOpenTicks = b.comment("Ticks que tarda en recomponerse.").defineInRange("open_ticks", 70, 10, 1200);
+        dossierDark = b.comment("Apagon: lo que llega de un golpe a oscuras (0-1).").defineInRange("dark", 0.4, 0.0, 1.0);
+        dossierSnuff = b.comment("Apagon: cada cuantos ticks apaga una antorcha que tenga cerca.").defineInRange("snuff_ticks", 160, 20, 12000);
+        dossierDoors = b.comment("Siete Puertas: marcas que deja.").defineInRange("doors", 6, 1, 12);
+        dossierHop = b.comment("Siete Puertas: cada cuantos ticks sale por otra marca.").defineInRange("hop_ticks", 100, 20, 1200);
+        dossierShared = b.comment("Los Varela: lo que le llega al que esta lejos de un golpe a otro (0-1).").defineInRange("shared", 0.4, 0.0, 1.0);
+        dossierApart = b.comment("Los Varela: a cuantos bloques deja de estar cerca.").defineInRange("apart", 5.0, 1.0, 32.0);
+        dossierNudge = b.comment("La Estatua: lo que la mueve un golpe a pie, de lo que la mueve uno a la carrera (0-1).").defineInRange("nudge", 0.3, 0.0, 1.0);
+        dossierPush = b.comment("La Estatua: lo que la mueve un golpe a la carrera.").defineInRange("push", 0.55, 0.0, 4.0);
+        dossierStomp = b.comment("La Estatua: parte de la vida que quita su golpe (0-1).").defineInRange("stomp", 0.22, 0.0, 1.0);
+        dossierDebtFirst = b.comment("El Usurero: parte de la vida que quita su primer golpe (0-1).").defineInRange("debt_first", 0.12, 0.0, 1.0);
+        dossierDebtEach = b.comment("El Usurero: lo que suma cada golpe que falla (0-1).").defineInRange("debt_each", 0.12, 0.0, 1.0);
+        dossierDebtMost = b.comment("El Usurero: cuantos golpes fallados se guarda como mucho.").defineInRange("debt_most", 5, 1, 20);
+        dossierGuard = b.comment("El Usurero: lo que llega de un golpe mientras no ha cobrado (0-1).").defineInRange("guard", 0.5, 0.0, 1.0);
+        dossierEcho = b.comment("La Segunda: ticks que tarda en volver un golpe.").defineInRange("echo_ticks", 18, 5, 200);
+        dossierEchoShare = b.comment("La Segunda: parte de la vida que quita al volver (0-1).").defineInRange("echo_share", 0.14, 0.0, 1.0);
+        dossierEchoHeals = b.comment("La Segunda: lo que recupera ella de ese golpe si te da (0-1).").defineInRange("echo_heals", 0.75, 0.0, 1.0);
+        b.pop();
+
         b.comment("Forajido (Outlaw): recompensa por su cabeza (bounty volatil que sube al matar y decae)")
                 .push("outlaw_bounty");
         outlawBountyPerHostile = b.comment("Recompensa ganada al matar un NPC hostil")
@@ -2339,6 +2394,7 @@ public final class NenConfig {
         b.pop();
 
         b.comment("Los enemigos enormes: Kolumflower y PilarDeath, por ese orden").push("giants");
+        giantLevel = ints(b, "level", "Nivel para el que estan hechos. Es lo que dice la comparacion de la Tarjeta", 1, 100, 60, 75);
         giantHealth = doubles(b, "health", "Vida, antes de contar tu nivel", 1200, 1400);
         giantHealthLevel = doubles(b, "health_per_level", "Vida de mas por cada nivel tuyo", 25, 20);
         giantDamage = doubles(b, "damage", "Vida maxima que quita un golpe entero, antes de tu defensa", 0.65, 0.75);

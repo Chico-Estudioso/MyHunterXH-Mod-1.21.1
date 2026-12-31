@@ -3,6 +3,7 @@ package com.myhunterxh.plot;
 import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.plot.cartel.CartelEnBlanco;
+import com.myhunterxh.plot.fase.LaFaseQueQuitaron;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 
@@ -11,7 +12,8 @@ import java.util.Locale;
 
 /** Las tramas de las profesiones, en {@code docs/PROPUESTA-TRAMAS.md}. Cada una tiene cinco capítulos, uno por grado. */
 public enum Plot {
-    CARTEL(HunterRole.BOUNTY, new CartelEnBlanco());
+    CARTEL(HunterRole.BOUNTY, new CartelEnBlanco()),
+    FASE(HunterRole.HUNTER, new LaFaseQueQuitaron());
 
     public static final int CHAPTERS = 5;
 

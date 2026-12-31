@@ -1,6 +1,7 @@
 package com.myhunterxh.gametest;
 
 import com.google.gson.JsonParser;
+import com.myhunterxh.giant.GiantKind;
 import com.myhunterxh.hatsu.CastFocus;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
@@ -12,7 +13,11 @@ import com.myhunterxh.nen.technique.RenHandler;
 import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.nen.technique.TenHandler;
 import com.myhunterxh.nen.technique.ZetsuHandler;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.InteractionHand;
+import com.myhunterxh.common.registry.ModItems;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -310,8 +315,8 @@ public final class AttributeTests {
                 helper.fail("El Bestiario nombra a una entidad que no existe: " + e.id());
             }
             RivalSheet s = RivalSheets.read(player, e);
-            if (e.id().equals("el_primero")) {
-                if (Arrays.stream(s.values()).anyMatch(v -> v != RivalSheet.BEYOND)) helper.fail("El Primero cabe en la ficha");
+            if (e.id().equals("el_primero") || GiantKind.byId(e.id()) != null) {
+                if (Arrays.stream(s.values()).anyMatch(v -> v != RivalSheet.BEYOND)) helper.fail(e.display() + " cabe en la ficha");
                 continue;
             }
             if (Arrays.stream(s.values()).anyMatch(v -> v < 0 || v > 100) || s.maxHealth() <= 0) {
@@ -328,6 +333,48 @@ public final class AttributeTests {
         if (RivalSheets.read(player, Bestiary.byId("meruem")).verdict() != RivalSheet.Verdict.HUYE) {
             helper.fail("Un novato debería huir de Meruem");
         }
+        helper.succeed();
+    }
+
+    /**
+     * «¿Qué me falta?»: a quien lleva hierro se le nombra lo siguiente que puede conseguir, de más a menos ayuda y sin prometer que nada empeore. Quien va
+     * sobrado no ve nada, y a un gigante se le pide el nivel para el que está hecho.
+     */
+    @GameTest(template = FLOOR)
+    public static void whatIsMissing(GameTestHelper helper) {
+        ServerPlayer p = HappeningTests.join(helper, 20);
+        INenCapability cap = NenCapabilityProvider.get(p);
+        cap.setAttributePointsEarned(cap.getAttributePointsEarned() + 20);
+        int asked = 0;
+        for (Bestiary.Entry e : Bestiary.all()) {
+            RivalSheet s = RivalSheets.read(p, e);
+            boolean fine = s.verdict().ordinal() <= RivalSheet.Verdict.FAVORABLE.ordinal();
+            if (fine && !s.needs().isEmpty()) helper.fail("Contra " + e.id() + " basta con lo que lleva, y aun así le pide algo");
+            RivalSheet.Verdict before = RivalSheet.Verdict.PAN_COMIDO;
+            for (RivalSheet.Need n : s.needs()) {
+                if (n.then().ordinal() < before.ordinal() || n.then().ordinal() > s.verdict().ordinal()) helper.fail("Contra " + e.id() + " no salen de más a menos: " + s.needs());
+                if (n.what().getString().contains("myhunterxh")) helper.fail("Sin traducir: " + n.what().getString());
+                before = n.then();
+            }
+            if (e.id().equals("mercenario_elite") || e.id().equals("alpha_wolf")) {
+                asked += s.needs().size();
+                MyHunterXH.LOGGER.info("COMPARAR nivel 20 con hierro contra {}: {}, {}", e.id(), s.verdict(), s.needs().stream().map(n -> n.what().getString() + " → " + n.then()).toList());
+            }
+        }
+        // Para abrir la Tarjeta hay que tenerla en la mano: cuenta la espada que lleva en la barra, no la Tarjeta.
+        RivalSheet armed = RivalSheets.read(p, Bestiary.byId("mercenario_elite"));
+        p.getInventory().setItem(p.getInventory().selected + 1, p.getMainHandItem());
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.HUNTER_CARD.get()));
+        p.doTick();
+        RivalSheet card = RivalSheets.read(p, Bestiary.byId("mercenario_elite"));
+        if (card.verdict() != armed.verdict() || !card.needs().equals(armed.needs())) helper.fail("Con la Tarjeta en la mano sale otra cosa: " + armed.needs() + " y " + card.needs());
+        if (asked < 4) helper.fail("A quien lleva hierro casi no se le dice qué le falta: " + asked);
+        if (cap.getHunterLevel() != 20) helper.fail("Echar las cuentas le cambia el nivel");
+        for (GiantKind kind : GiantKind.values()) {
+            RivalSheet s = RivalSheets.read(p, Bestiary.byId(kind.id));
+            if (s.verdict() != RivalSheet.Verdict.HUYE || s.needs().size() != 1) helper.fail(kind + " no dice para qué nivel es: " + s);
+        }
+        p.server.getPlayerList().remove(p);
         helper.succeed();
     }
 

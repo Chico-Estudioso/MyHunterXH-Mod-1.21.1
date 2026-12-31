@@ -159,6 +159,9 @@ public final class ClientScreenOpener {
         openContract(new com.myhunterxh.client.screen.HunterComputerScreen());
     }
 
+    /** Abre la foto del archivo del Examen. */
+    public static void openPlotPhoto() { Minecraft.getInstance().setScreen(new com.myhunterxh.client.screen.PlotPhotoScreen()); }
+
     /** Abre el Libro de cartas. */
     public static void openCardBook() {
         Minecraft.getInstance().setScreen(new com.myhunterxh.client.screen.CardBookScreen());
