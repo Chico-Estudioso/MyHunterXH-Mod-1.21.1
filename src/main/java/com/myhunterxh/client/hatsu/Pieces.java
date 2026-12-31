@@ -70,11 +70,54 @@ public final class Pieces {
 
     /** Un aro de luz tumbado alrededor de algo. {@code high}: su medio alto. */
     public static void hoop(Stage s, Cast c, double[] mid, double r, double high, double alpha) {
-        for (int k = 0; k < 20; k++) {
-            double a = k / 20.0 * 6.2832, b = (k + 1) / 20.0 * 6.2832;
+        int many = r > 3 ? 56 : 20;
+        for (int k = 0; k < many; k++) {
+            double a = k / (double) many * 6.2832, b = (k + 1) / (double) many * 6.2832;
             double[] p = {mid[0] + Math.cos(a) * r, mid[1], mid[2] + Math.sin(a) * r}, q = {mid[0] + Math.cos(b) * r, mid[1], mid[2] + Math.sin(b) * r}, up = {0, high, 0};
             s.glow(new double[][] {add(p, up, 1), add(q, up, 1), add(q, up, 0.3), add(p, up, 0.3)}, plain(c.pale()), 0xFFFFFF, alpha);
             s.glow(new double[][] {add(p, up, 0.3), add(q, up, 0.3), add(q, up, -1), add(p, up, -1)}, plain(c.vivid()), 0xFFFFFF, alpha * 0.7);
+        }
+    }
+
+    /** Una columna de luz que sube {@code high} bloques desde {@code foot}, de cara a quien mira. {@code half}: su medio ancho; {@code much}: lo que le queda, de 1 a 0. */
+    public static void pillar(Stage s, Cast c, double[] foot, double half, double high, int key, float much) {
+        float left = notch(much, 10);
+        if (left <= 0) return;
+        int seed = c.seed + key;
+        double[] side = norm(cross(sub(s.eye(), foot), new double[] {0, 1, 0}));
+        s.sheet(add(foot, new double[] {0, high / 2, 0}, 1), scaled(side, -half), new double[] {0, high / 2, 0}, new Print(List.of("pillar", c.rgb, seed, c.beat, left), FxPainter.PILLAR, FxPainter.PILLAR_HIGH, p -> FxPainter.pillar(p, c.rgb, seed, c.beat, left)), 0xFFFFFF, 1);
+    }
+
+    /** El fuego que rodea a algo que arde, de cara a quien mira y por detrás de ello. {@code r}: lo que mide lo que arde; {@code much}: lo largas que son las lenguas, de 0 a 1. */
+    public static void corona(Stage s, Cast c, double[] mid, double r, float much) {
+        float strong = notch(much, 6);
+        double half = r / FxPainter.CORONA_HEART;
+        s.sprite(add(mid, norm(sub(s.eye(), mid)), -r), half, half, new Print(List.of("corona", c.rgb, c.seed, c.beat, strong), FxPainter.CORONA, FxPainter.CORONA, p -> FxPainter.corona(p, c.rgb, c.seed, c.beat, strong)), 0xFFFFFF, 1);
+    }
+
+    /** Un punto negro que se traga la luz, de cara a quien mira. {@code r}: hasta dónde llega lo negro, en bloques. */
+    public static void hole(Stage s, Cast c, double[] mid, double r, double alpha) {
+        double half = r / FxPainter.HOLE_DARK;
+        s.sprite(mid, half, half, new Print(List.of("hole", c.rgb, c.seed, c.beat), FxPainter.HOLE, FxPainter.HOLE, p -> FxPainter.hole(p, c.rgb, c.seed, c.beat)), 0xFFFFFF, alpha);
+    }
+
+    /** La luz que sale por una raja, de un punto del suelo a otro. {@code high}: lo que sube donde más. */
+    public static void curtain(Stage s, Cast c, double[] from, double[] to, double high, int key, float much) {
+        float left = notch(much, 8);
+        if (left <= 0) return;
+        int seed = c.seed + key;
+        double[] up = {0, high, 0};
+        s.glow(new double[][] {add(from, up, 1), add(to, up, 1), to, from}, new Print(List.of("curtain", c.rgb, seed, c.beat, left), FxPainter.CURTAIN, FxPainter.CURTAIN_HIGH, p -> FxPainter.curtain(p, c.rgb, seed, c.beat, left)), 0xFFFFFF, 1);
+    }
+
+    /** Una losa entera de suelo, arrancada: varios bloques juntos que giran como uno solo. {@code wide}: cuántos bloques de lado. */
+    public static void slab(Stage s, double[] at, double[] turn, int wide, double size) {
+        double[] m = turn(turn[0], turn[1], turn[2]);
+        for (int i = 0; i < wide; i++) for (int j = 0; j < wide; j++) {
+            if (wide > 2 && (i == 0 || i == wide - 1) && (j == 0 || j == wide - 1)) continue; // sin esquinas: no es un cuadrado
+            double x = (i - (wide - 1) / 2.0) * size, z = (j - (wide - 1) / 2.0) * size;
+            s.bit(add(at, way(m, new double[] {x, 0, z}), 1), turn, size, Stage.Bit.TOP);
+            if ((i + j) % 2 == 0 || wide < 3) s.bit(add(at, way(m, new double[] {x, -size * 0.96, z}), 1), turn, size, (i * 3 + j) % 4 == 0 ? Stage.Bit.STONE : Stage.Bit.UNDER);
         }
     }
 
@@ -123,10 +166,13 @@ public final class Pieces {
     }
 
     /** Una nube de polvo, que no brilla. {@code age}, en saltos. */
-    public static void puff(Stage s, double[] at, double half, int color, int any, int age) {
+    public static void puff(Stage s, double[] at, double half, int color, int any, int age) { puff(s, at, half, color, any, age, 0); }
+
+    /** Y {@code lit}: lo que lleva encendido por dentro, de 0 a 1, que no se apaga de noche. */
+    public static void puff(Stage s, double[] at, double half, int color, int any, int age, double lit) {
         if (age < 0 || age >= FxPainter.PUFF_LIFE) return;
         int key = Math.floorMod(any * 7, 16);
-        s.sprite(at, half, half, new Print(List.of("puff", color, key, age), FxPainter.PUFF, FxPainter.PUFF, p -> FxPainter.puff(p, color, key, age)), AuraPainter.mix(0, 0xFFFFFF, (float) s.light()), 1);
+        s.sprite(at, half, half, new Print(List.of("puff", color, key, age), FxPainter.PUFF, FxPainter.PUFF, p -> FxPainter.puff(p, color, key, age)), AuraPainter.mix(0, 0xFFFFFF, (float) Math.max(lit, s.light())), 1);
     }
 
     /** Polvo que sale en corro del suelo. {@code ago}: de 0 a 1. */
@@ -145,9 +191,11 @@ public final class Pieces {
     /** El suelo salta por los aires: el borde se levanta y vuelve a caer, vuela la tierra y el polvo corre hacia fuera. {@code ago}: segundos desde que se abre; {@code full}: la carga. */
     public static void crater(Stage s, Cast c, double ago, double full) {
         int radius = c.crater, many = radius * 4, seed = c.seed;
-        double x0 = c.spot[0], y0 = c.spot[1], z0 = c.spot[2];
+        double x0 = c.spot[0], y0 = c.spot[1], z0 = c.spot[2], low = Math.min(-1, s.floor(x0, z0) - y0); // hay cráteres de varios bloques de hondo
+        boolean inside = Math.hypot(x0 - c.feet[0], z0 - c.feet[2]) < 1; // se abre debajo de quien lo lanza
         for (int k = 0; k < many; k++) {
             double a = (k + 0.6 * AuraPainter.rnd(seed + k, 60)) / many * 6.2832, d = radius + 0.1, wait = 0.05 + 0.08 * AuraPainter.rnd(seed + k, 61), rise = smooth((ago - wait) / 0.09) * (1 - smooth((ago - 0.95 - wait) / 0.3)), big = 0.75 + 0.5 * AuraPainter.rnd(seed + k, 62);
+            if (Math.hypot(x0 + Math.cos(a) * d - c.feet[0], z0 + Math.sin(a) * d - c.feet[2]) < 1.3) continue; // ni encima de él ni en su cara
             if (rise > 0) s.bit(new double[] {x0 + Math.cos(a) * d, y0 - 0.65 + 0.85 * rise, z0 + Math.sin(a) * d}, new double[] {Math.sin(a) * 0.6, k, -Math.cos(a) * 0.6}, big, k % 3 == 0 ? Stage.Bit.TOP : Stage.Bit.UNDER);
         }
         for (int k = 0; k < 16 + radius * 5; k++) {
@@ -155,7 +203,8 @@ public final class Pieces {
             double a = AuraPainter.rnd(key, 1) * 6.2832, d = radius * 0.75 * Math.sqrt(AuraPainter.rnd(key, 2)), big = 0.10 + 0.26 * AuraPainter.rnd(key, 3) * AuraPainter.rnd(key, 4) + 0.05 * full;
             float v = (float) ((3.5 + 7.5 * AuraPainter.rnd(key, 5)) * (0.75 + 0.25 * full));
             double out = 1.0 + 3.0 * AuraPainter.rnd(key, 6), x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d;
-            float[] f = fall(0, v, -1 + (float) big / 2, (float) ago);
+            if (inside && c.mine && d < 1.8) continue;
+            float[] f = fall(0, v, (float) (low + big / 2), (float) ago);
             double gone = 1 - smooth((ago - 0.9 - 0.4 * AuraPainter.rnd(key, 7)) / 0.2);
             if (gone > 0) s.bit(new double[] {x + Math.cos(a) * out * f[1], y0 + f[0], z + Math.sin(a) * out * f[1]}, new double[] {k + f[1] * 9, k * 2 + f[1] * 7, 0}, big * gone, k % 4 == 0 ? Stage.Bit.TOP : k % 4 == 1 ? Stage.Bit.STONE : Stage.Bit.UNDER);
         }
@@ -199,6 +248,58 @@ public final class Pieces {
         double spin = f[1] * (3 + 7 * AuraPainter.rnd(key, 3));
         if (left > 0) s.bone(model, bone, mul(move(at), mul(turn(spin, Math.PI + spin * 0.6, spin * 0.3), scale(PX * size * (0.35 + 0.65 * left)))), tint, shine, Math.min(1, 1.3 - left * 0.8));
         if (left < 1) flecks(s, c, at, 5, key, left, 1);
+    }
+
+    // ── Tajos, cúpulas y suelo que salta ─────────────────────────────────────
+
+    /** Un tajo en arco alrededor de {@code mid}. {@code left} y {@code front}: hacia dónde caen su izquierda y su frente, con el largo del radio. Lo demás, como en el pintor. */
+    public static void slash(Stage s, Cast c, double[] mid, double[] left, double[] front, int key, double half, double come, double much, double fat) {
+        float gone = notch(much, 12), on = notch(come, 12), wide = notch(fat, 32), open = notch(half, 64);
+        if (gone <= 0 || on <= 0) return;
+        int seed = c.seed + key;
+        s.sheet(mid, scaled(left, -1), front, new Print(List.of("slash", c.rgb, seed, open, on, gone, wide), FxPainter.SLASH, FxPainter.SLASH, p -> FxPainter.slash(p, c.rgb, seed, open, on, gone, wide)), 0xFFFFFF, 1);
+    }
+
+    /**
+     * Una bola de aura hueca, a facetas: se ve sobre todo el borde. Lo que caiga por debajo de {@code low} no se dibuja.
+     *
+     * @param strong lo que tapa, de 0 a 1
+     * @param gone   de 0 a 1: las facetas que ya han saltado
+     */
+    public static void dome(Stage s, Cast c, double[] mid, double r, double low, double strong, double gone) {
+        int around = 24, high = 12;
+        for (int j = 0; j < high; j++) for (int i = 0; i < around; i++) {
+            double b0 = Math.PI * (j / (double) high - 0.5), b1 = Math.PI * ((j + 1) / (double) high - 0.5), a0 = i * 6.2832 / around, a1 = (i + 1) * 6.2832 / around, b = (b0 + b1) / 2, a = (a0 + a1) / 2;
+            if (mid[1] + r * Math.sin(b1) < low) continue;
+            float any = AuraPainter.rnd(c.seed + i * 31 + j, 5), flick = AuraPainter.rnd(c.seed + i * 17 + j * 3, c.beat);
+            double away = gone > 0 ? Math.max(0, gone * 1.4 - any * 0.4) : 0;
+            if (away >= 1) continue;
+            double[] n = {Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)}, at = add(mid, n, r), look = norm(sub(s.eye(), at));
+            double rim = Math.pow(1 - Math.abs(dot(n, look)), 2.2), alpha = strong * (0.07 + 0.80 * rim + (flick > 0.9 ? 0.16 : 0)) * (1 - away);
+            if (alpha < 0.02) continue;
+            double out = r * (1 + 0.10 * away), k = 1 - 0.7 * away;
+            double[][] q = new double[4][];
+            double[][] ab = {{a0, b1}, {a1, b1}, {a1, b0}, {a0, b0}};
+            double[] centre = add(mid, n, out);
+            for (int v = 0; v < 4; v++) q[v] = lerp(centre, add(mid, new double[] {Math.cos(ab[v][0]) * Math.cos(ab[v][1]), Math.sin(ab[v][1]), Math.sin(ab[v][0]) * Math.cos(ab[v][1])}, out), k);
+            for (double[] v : q) v[1] = Math.max(low, v[1]);
+            s.glow(q, plain(rim > 0.45 ? c.pale() : c.vivid()), 0xFFFFFF, Math.min(1, alpha));
+        }
+    }
+
+    /** El suelo salta en corros que corren hacia fuera, de {@code from} a {@code to} bloques. {@code ago}: segundos desde que empieza; {@code fast}: bloques por segundo. */
+    public static void quake(Stage s, Cast c, double[] at, double from, double to, double ago, double fast, double high) {
+        for (double r = from; r <= to; r += 1.15) {
+            double when = ago - (r - from) / fast;
+            if (when < 0 || when > 0.62) continue;
+            int many = (int) (r * 4.2);
+            for (int k = 0; k < many; k++) {
+                int key = c.seed + (int) (r * 100) + k * 13;
+                double a = (k + 0.7 * AuraPainter.rnd(key, 1)) / many * 6.2832, d = r + 0.5 * AuraPainter.rnd(key, 2), x = at[0] + Math.cos(a) * d, z = at[2] + Math.sin(a) * d, v = high * (0.55 + 0.7 * AuraPainter.rnd(key, 3)) * (1 - 0.35 * r / to);
+                double y = v * when - GRAVITY * when * when / 2, big = 0.45 + 0.5 * AuraPainter.rnd(key, 4);
+                if (y > -0.4) s.bit(new double[] {x, s.floor(x, z) + y - big * 0.3, z}, new double[] {when * 5 * Math.sin(a), k + when * 2, -when * 5 * Math.cos(a)}, big, k % 3 == 0 ? Stage.Bit.UNDER : Stage.Bit.TOP);
+            }
+        }
     }
 
     // ── Hilos y cadenas ──────────────────────────────────────────────────────
@@ -260,5 +361,25 @@ public final class Pieces {
             if (k > 0) s.bone(model, i == 0 ? "tip" : "link", mul(facing(at, way, i % 2 * Math.PI / 2), scale(PX * size * (0.5 + 0.5 * k))), tint, shine, Math.min(1, glow + 1 - k));
             if (k < 1) flecks(s, c, at, 2, i * 7, (float) k, 1);
         }
+    }
+
+    /**
+     * Una cuerda de chicle por un camino, sin juntas: un taco del modelo, estirado de punto a punto.
+     *
+     * @param wide lo gordo que es en cada punto, en bloques: 0 es la mano y 1, la otra punta
+     */
+    public static void gum(Stage s, String model, double[][] path, java.util.function.DoubleUnaryOperator wide, int tint, int shine, double glow) {
+        for (int i = 0; i + 1 < path.length; i++) {
+            double[] d = sub(path[i + 1], path[i]);
+            double l = length(d), w = wide.applyAsDouble((i + 0.5) / (path.length - 1));
+            if (l < 0.001 || w <= 0.004) continue;
+            s.bone(model, "cord", mul(facing(lerp(path[i], path[i + 1], 0.5), d, 0), scale(w / 6, w / 6, (l + w * 0.35) / 8)), tint, shine, glow);
+        }
+    }
+
+    /** Una curva suave por tres puntos de apoyo: sale de {@code a} hacia {@code b} y llega a {@code d} desde {@code c}. */
+    public static double[] bend(double[] a, double[] b, double[] c, double[] d, double u) {
+        double[] p = lerp(a, b, u), q = lerp(b, c, u), r = lerp(c, d, u);
+        return lerp(lerp(p, q, u), lerp(q, r, u), u);
     }
 }

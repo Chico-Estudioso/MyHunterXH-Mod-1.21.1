@@ -8,14 +8,29 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
+import java.util.List;
+
 /**
- * Servidor -> quien lo vea: un Hatsu con aspecto propio ha dado a alguien.
+ * Servidor -> quien lo vea: lo que ha hecho un Hatsu con aspecto propio. Se rellena con {@code HatsuLook.blow}.
  *
- * @param at     los pies de quien lo recibe
- * @param power  lo fuerte que ha sido
- * @param crater hasta dónde se abre el suelo, o 0
+ * @param targetId a quién le da, o {@link #WALL} o {@link #NOBODY}
+ * @param at       los pies de quien lo recibe, el punto donde ha dado, o los pies de quien lo lanza si no da a nadie
+ * @param others   los demás a los que da a la vez
+ * @param reach    hasta dónde llega, en bloques
+ * @param ground   el centro del bloque donde se abre el suelo
+ * @param crater   hasta dónde se abre, o 0
+ * @param lasts    lo que se le queda a quien lo recibe, en ticks
  */
-public record HatsuHitPacket(int entityId, String technique, int color, float charge, int targetId, Vec3 at, float power, int crater) implements CustomPacketPayload {
+public record HatsuHitPacket(int entityId, String technique, int color, When when, float charge, int targetId, Vec3 at, List<Integer> others, float reach, Vec3 ground, int crater, int lasts)
+        implements CustomPacketPayload {
+
+    /** Ha salido y va por el aire, ha dado, es el segundo toque, es uno de los golpes de uno que se mantiene, o se ha acabado antes de tiempo. */
+    public enum When { FREE, HIT, AGAIN, PULSE, OVER }
+
+    /** Ha dado contra algo que no es nadie. */
+    public static final int WALL = -1;
+    /** No ha dado a nadie. */
+    public static final int NOBODY = -2;
 
     public static final Type<HatsuHitPacket> TYPE = new Type<>(MyHunterXH.id("hatsu_hit"));
 
@@ -24,13 +39,18 @@ public record HatsuHitPacket(int entityId, String technique, int color, float ch
                 buf.writeVarInt(p.entityId);
                 buf.writeUtf(p.technique);
                 buf.writeInt(p.color);
+                buf.writeEnum(p.when);
                 buf.writeFloat(p.charge);
                 buf.writeVarInt(p.targetId);
                 buf.writeVec3(p.at);
-                buf.writeFloat(p.power);
+                buf.writeCollection(p.others, (b, id) -> b.writeVarInt(id));
+                buf.writeFloat(p.reach);
+                buf.writeVec3(p.ground);
                 buf.writeVarInt(p.crater);
+                buf.writeVarInt(p.lasts);
             },
-            buf -> new HatsuHitPacket(buf.readVarInt(), buf.readUtf(), buf.readInt(), buf.readFloat(), buf.readVarInt(), buf.readVec3(), buf.readFloat(), buf.readVarInt()));
+            buf -> new HatsuHitPacket(buf.readVarInt(), buf.readUtf(), buf.readInt(), buf.readEnum(When.class), buf.readFloat(), buf.readVarInt(), buf.readVec3(), buf.readList(b -> b.readVarInt()),
+                    buf.readFloat(), buf.readVec3(), buf.readVarInt(), buf.readVarInt()));
 
     public static void handleClient(HatsuHitPacket payload, IPayloadContext context) { context.enqueueWork(() -> HatsuRenderer.hit(payload)); }
 

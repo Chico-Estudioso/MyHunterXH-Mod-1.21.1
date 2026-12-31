@@ -4,5 +4,5 @@
 module.exports = (m, mid, mat = 'rock') => (name, at, rot, ...parts) => {
     const p = at.map((v, k) => v + mid[k]);
     m.bone(name, 'root', p, rot);
-    parts.forEach(([c, size, r, opt = {}], i) => m.box(name, name + (i ? '_' + 'abcdef'[i] : ''), c.map((v, k) => v + p[k] - size[k] / 2), size, opt.mat || mat, { r: r || [0, 0, 0], o: c.map((v, k) => v + p[k]), opt, i: opt.i || 0 }));
+    parts.forEach(([c, size, r, opt = {}], i) => m.box(name, name + (i ? '_' + ('abcdefghijklmnopqrstuvwxyz'[i] || i) : ''), c.map((v, k) => v + p[k] - size[k] / 2), size, opt.mat || mat, { r: r || [0, 0, 0], o: c.map((v, k) => v + p[k]), opt, i: opt.i || 0 }));
 };

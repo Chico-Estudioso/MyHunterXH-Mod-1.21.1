@@ -7,7 +7,9 @@ public final class Looks {
 
     private Looks() {}
 
-    private static final Map<String, HatsuFx> ALL = Map.of("jajanken_rock", new RockFx());
+    private static final Map<String, HatsuFx> ALL = Map.ofEntries(Map.entry("jajanken_rock", new RockFx()), Map.entry("jajanken_scissors", new ScissorsFx()), Map.entry("aura_burst", new DomeFx()),
+            Map.entry("big_bang_impact", new BigBangFx()), Map.entry("lightning_palm", new BoltPalmFx()), Map.entry("rhythm_echo", new DragonFx()), Map.entry("judgment_chain", new JudgmentFx()), Map.entry("nen_chain", new BindFx()),
+            Map.entry("dowsing_chain", new DowsingFx()), Map.entry("bungee_gum", new GumFx()), Map.entry("bungee_pull", new GumPullFx()));
 
     /** Null si todavía no tiene el suyo. */
     public static HatsuFx of(String technique) { return ALL.get(technique); }

@@ -1,5 +1,7 @@
 package com.myhunterxh.client.dev;
 
+import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.client.hatsu.Looks;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.boss.BossArena;
 import com.myhunterxh.boss.BossMode;
@@ -316,7 +318,7 @@ import net.minecraft.world.entity.monster.Vindicator;
  * técnica en tercera y primera persona, las pantallas del mod y los sitios del Continente. Escribe las fotos en el registro
  * ({@code CLIENTE_JPG}) y «CLIENTE OK» si nada ha fallado. En una partida normal no hace nada.
  *
- * <p>El recorrido va en cinco partes, y la CI las hace a la vez: {@code pantallas}, {@code mundo}, {@code edificios}, {@code guaridas} y
+ * <p>El recorrido va en seis partes, y la CI las hace a la vez: {@code pantallas}, {@code mundo}, {@code edificios}, {@code guaridas}, {@code hatsus} y
  * {@code cierre}. Con {@code todo} van seguidas. {@code bestias} es un trozo de {@code guaridas}, para mirar un modelo nuevo sin esperar a lo demás. Cada una tiene que valer por sí sola, sin contar con lo que haya hecho otra. Las que se conectan a un servidor
  * están en {@link ConnectedCheck}.
  */
@@ -442,10 +444,13 @@ public final class ClientCheck {
             continent(mc);
             nameless(mc);
         }
+        if (does("hatsus")) {
+            rock(mc);
+            looks(mc);
+        }
         if (does("guaridas") || does("bestias")) for (Pair pair : Pair.values()) if (BeastForm.of(pair) != null) beast(mc, pair);
         if (does("guaridas")) {
             auras(mc);
-            rock(mc);
             fusion(mc);
             elements(mc);
             group(mc);
@@ -668,6 +673,138 @@ public final class ClientCheck {
     }
 
     private static final int ROCK_ROOM = 13;
+
+    /** Una foto de un Hatsu: a los {@code at} segundos de soltarlo, o del segundo toque si es de los que van en dos. */
+    private record Shot(String name, double at, boolean again) {
+        static Shot of(String name, double at) { return new Shot(name, at, false); }
+        static Shot again(String name, double at) { return new Shot(name, at, true); }
+    }
+
+    /** Los demás Hatsus con aspecto propio, lanzados de verdad: de lado, por sus ojos y, los más caros, de noche. */
+    private static void looks(Minecraft mc) {
+        NenConfig cfg = NenConfig.COMMON;
+        Map<BlockPos, BlockState> kept = new HashMap<>();
+        Vec3[] home = new Vec3[1];
+        NenType[] type = new NenType[1];
+        boolean[] breaks = {cfg.impactBlockDamage.get()};
+        Runnable mend = () -> server(p -> {
+            clear(p);
+            kept.forEach((pos, state) -> { if (p.serverLevel().getBlockState(pos) != state) p.serverLevel().setBlock(pos, state, 2); });
+            p.serverLevel().getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(40)).forEach(Entity::discard);
+            p.connection.teleport(home[0].x, home[0].y, home[0].z, 0, 0);
+        });
+        then(10, () -> {
+            home[0] = mc.player.position();
+            cfg.impactBlockDamage.set(true);
+            HatsuRenderer.cost();
+            server(p -> {
+                BlockPos.betweenClosedStream(p.blockPosition().offset(-16, -8, -16), p.blockPosition().offset(16, 3, 20)).forEach(b -> kept.put(b.immutable(), p.serverLevel().getBlockState(b)));
+                type[0] = NenCapabilityProvider.get(p).getNenType();
+            });
+            stance(NenTechnique.TEN, 1);
+        });
+        for (String how : new String[] {"", "ojos-"}) {
+            look(mc, mend, home, how, "jajanken_scissors", 3.6, new double[] {-4.8, 3.4, -1.4}, new double[] {0, 0.9, 2.4}, Shot.of("sale", 0.06), Shot.of("cruza", 0.18), Shot.of("corta", 0.24));
+            look(mc, mend, home, how, "aura_burst", 3.4, new double[] {-6.4, 3.8, 5.4}, new double[] {0, 0.9, 0}, Shot.of("abre", 0.2), Shot.of("cupula", 0.4), Shot.of("cae", 0.85));
+            look(mc, mend, home, how, "lightning_palm", 5.4, new double[] {-4.6, 2.2, -0.4}, new double[] {0, 1.1, 2.5}, Shot.of("sale", 0.15), Shot.of("pega", 0.6), Shot.of("sigue", 1.5));
+            look(mc, mend, home, how, "judgment_chain", 5.4, new double[] {-4.8, 2.5, -0.4}, new double[] {0, 1.1, 2.6}, Shot.of("vuela", 0.2), Shot.of("clava", 0.4), Shot.of("queda", 1.8));
+            look(mc, mend, home, how, "nen_chain", 4.6, new double[] {-4.6, 2.5, -0.2}, new double[] {0, 1.1, 2.6}, Shot.of("raja", 0.09), Shot.of("suben", 0.28), Shot.of("clavado", 1.4));
+            look(mc, mend, home, how, "dowsing_chain", 4.4, new double[] {-5.4, 3.0, -0.8}, new double[] {0, 1.2, 2.6}, Shot.of("gira", 0.1), Shot.of("cae", 0.3), Shot.of("espera", 1.2), Shot.again("sube", 0.12), Shot.again("lanza", 0.24));
+            look(mc, mend, home, how, "bungee_gum", 9, new double[] {-6.6, 2.8, 2.0}, new double[] {0, 1.2, 4.4}, Shot.of("pega", 0.15), Shot.of("tira", 0.4));
+            look(mc, mend, home, how, "bungee_pull", 7, new double[] {-5.6, 2.5, 0.8}, new double[] {0, 1.1, 3.4}, Shot.of("pegote", 0.05), Shot.of("floja", 0.8), Shot.again("tensa", 0.12), Shot.again("trae", 0.35));
+            look(mc, mend, home, how, "rhythm_echo", 11, new double[] {-11, 4.6, -0.6}, new double[] {0, 3.4, 6.6}, Shot.of("sale", 0.2), Shot.of("vuela", 0.42), Shot.of("muerde", 0.68), Shot.of("revienta", 0.82), Shot.of("sube", 1.45));
+            look(mc, mend, home, how, "big_bang_impact", 6, new double[] {-17, 7, 15}, new double[] {0, 5.6, 0}, Shot.of("silencio", 0.28), Shot.of("revienta", 0.56), Shot.of("columna", 0.95), Shot.of("nube", 1.75));
+        }
+        then(4, () -> server(p -> p.serverLevel().setDayTime(18_000)));
+        look(mc, mend, home, "noche-", "rhythm_echo", 11, new double[] {-11, 4.6, -0.6}, new double[] {0, 3.4, 6.6}, Shot.of("vuela", 0.42), Shot.of("sube", 1.3));
+        look(mc, mend, home, "noche-", "big_bang_impact", 6, new double[] {-17, 7, 15}, new double[] {0, 5.6, 0}, Shot.of("columna", 0.7));
+        // Con lo 3D apagado, lo de antes: al servidor hay que darle un momento para enterarse.
+        then(4, () -> { server(p -> p.serverLevel().setDayTime(4_000)); cfg.enable3dModels.set(false); mend.run(); watch(mc, home[0], new double[] {-6.6, 3.0, 0.6}, new double[] {0, 0.8, 3.0}); });
+        then(10, () -> { refill("nen_chain"); server(p -> lit(p, ModWorldNpcs.CAZADOR_RENEGADO.get(), 0, 4.4, NenTechnique.ZETSU)); });
+        then(20, () -> PacketDistributor.sendToServer(new ActivateHatsuPacket("nen_chain")));
+        then(5, () -> photo(mc, "hatsu-nen-chain-sin-3d"));
+        then(20, () -> {
+            cfg.enable3dModels.set(true);
+            cfg.impactBlockDamage.set(breaks[0]);
+            mend.run();
+            server(p -> {
+                NenCapabilityProvider.get(p).setNenType(type[0]);
+                NenCapabilityProvider.sync(p);
+            });
+            outside(mc, 0.7, 1.9, 4.8);
+        });
+        then(10, () -> { });
+    }
+
+    /** Sin recarga, con toda el aura y siendo de su tipo. */
+    private static void refill(String id) {
+        server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            cap.setNenType(HatsuRegistry.get(id).type());
+            cap.setHatsuCooldown(id, 0);
+            cap.setCurrentAura(cap.getMaxAura());
+            cap.setCollapseLockout(0);
+            NenCapabilityProvider.sync(p);
+        });
+    }
+
+    /** Lanza {@code id} a alguien que está a {@code far} bloques y le hace sus fotos, parándolo en cada una. {@code how}: de lado, «ojos-» o «noche-». */
+    private static void look(Minecraft mc, Runnable mend, Vec3[] home, String how, String id, double far, double[] eye, double[] to, Shot... shots) {
+        HatsuTechnique tech = HatsuRegistry.get(id);
+        HatsuCastMode mode = tech.castMode();
+        boolean held = mode == HatsuCastMode.CHANNELED, live = held || id.equals("bungee_gum"); // estos se mueven con quien los lanza: no se pueden parar
+        String name = "hatsu-" + id.replace('_', '-') + "-" + how;
+        then(4, () -> {
+            HatsuRenderer.still(Double.NaN);
+            mend.run();
+            refill(id);
+            server(p -> {
+                Mob e = lit(p, ModWorldNpcs.CAZADOR_RENEGADO.get(), 0, far, NenTechnique.ZETSU);
+                e.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
+                e.setHealth(1000);
+            });
+            if (!how.equals("ojos-")) {
+                watch(mc, home[0], eye, to);
+                return;
+            }
+            inside(mc);
+            mc.player.setYRot(0);
+            mc.player.setXRot(0);
+        });
+        then(24, () -> {
+            if (!live && mode != HatsuCastMode.CHARGE) HatsuRenderer.still(shots[0].at);
+            PacketDistributor.sendToServer(mode == HatsuCastMode.CHARGE ? new StartChargePacket(id) : mode == HatsuCastMode.INSTANT ? new ActivateHatsuPacket(id) : new StartCastPacket(id));
+        });
+        if (mode == HatsuCastMode.CHARGE) {
+            if (how.isEmpty()) then(1, () -> watch(mc, home[0], new double[] {-4.4, 2.2, 4.8}, new double[] {0, 2.5, 0.2}));
+            then(18, () -> photo(mc, name + "carga"));
+            then(32, () -> { photo(mc, name + "llena"); if (how.isEmpty()) watch(mc, home[0], eye, to); });
+            then(2, () -> loose(id, shots[0].at));
+        } else if (mode == HatsuCastMode.CAST_TIME) {
+            then(tech.castTimeTicks() - 3, () -> photo(mc, name + "carga"));
+            then(3, () -> { });
+        }
+        for (int i = 0; i < shots.length; i++) {
+            Shot now = shots[i], next = i + 1 < shots.length ? shots[i + 1] : null, last = i == 0 ? null : shots[i - 1];
+            // Lo que vuela tiene que haber llegado; lo que abre el suelo, que no lo haya abierto aún.
+            int wait = live ? (int) Math.round((now.at - (last == null ? 0 : last.at)) * 20) : last == null ? Looks.of(id).flies() > 0 ? 18 : 7 : now.again && !last.again ? 8 : 5;
+            then(wait, () -> {
+                photo(mc, name + now.name);
+                if (HatsuRenderer.count() == 0) error("No se dibuja " + id + " (" + name + now.name + ")");
+                if (live) return;
+                HatsuRenderer.still(next == null ? Double.NaN : next.at);
+                if (next != null && next.again && !now.again) PacketDistributor.sendToServer(new ActivateHatsuPacket(id));
+            });
+        }
+        if (held) {
+            then(1, () -> PacketDistributor.sendToServer(new StopCastPacket()));
+            then(4, () -> photo(mc, name + "suelta"));
+        }
+        then(110, () -> {
+            if (HatsuRenderer.count() > 0) error("No se quita al acabar " + id);
+            MyHunterXH.LOGGER.info("DIBUJO {} {}", id, HatsuRenderer.cost());
+        });
+    }
 
     /** La Roca del Jajanken: cargada y lanzada de verdad, con y sin romper el suelo, por sus ojos, de noche, al aire y con lo 3D apagado. */
     private static void rock(Minecraft mc) {
