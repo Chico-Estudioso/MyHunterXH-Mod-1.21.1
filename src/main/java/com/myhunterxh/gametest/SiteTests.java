@@ -15,10 +15,19 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -26,6 +35,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /** Los edificios del mundo: que sus planos se puedan construir, recorrer y pelear dentro. */
 @GameTestHolder(MyHunterXH.MOD_ID)
@@ -33,6 +43,8 @@ import java.util.Map;
 public final class SiteTests {
 
     private static final String FLOOR = "test_floor";
+
+    private static final Set<String> PLANTS = Set.of("short_grass", "fern", "dead_bush");
 
     private SiteTests() {}
 
@@ -82,6 +94,10 @@ public final class SiteTests {
                 wrong.add(id + ": " + block);
             }
         });
+        plan.forEach((at, block) -> {
+            String under = plan.get(at - SiteWalk.key(0, 1, 0) + SiteWalk.key(0, 0, 0));
+            if (PLANTS.contains(block) && under != null && !IslandSitePiece.state(under).is(BlockTags.DIRT) && !under.startsWith("farmland")) wrong.add(id + ": " + block + " crece encima de " + under);
+        });
         if (people.isEmpty() && !site.buried && site != Site.FALLEN_TREE && site != Site.CALDERA_DARK) wrong.add(id + ": está vacío");
         wrong.addAll(SiteWalk.check(id, Math.max(wide, deep), site.buried, site.hall, plan, people));
         if (site.isTown()) for (String role : roles) if (Folk.byId(role) == null) wrong.add(id + ": nadie sabe qué hace un " + role);
@@ -95,6 +111,32 @@ public final class SiteTests {
         if (!chests.containsKey(SitePen.Loot.CAMP) || !chests.containsKey(SitePen.Loot.VEILED)) wrong.add(id + ": le falta un cofre");
         int[] veiled = chests.get(SitePen.Loot.VEILED);
         if (veiled != null && !SitePen.AIR.equals(plan.getOrDefault(SiteWalk.key(veiled[0], veiled[1], veiled[2]), SitePen.AIR))) wrong.add(id + ": el cofre escondido cae dentro de un bloque");
+    }
+
+    /** Los cimientos no rellenan el sótano: lo que en el plano es hueco, en el mundo también. De las Calderas se mira todo, en {@link ServerSmokeTests}. */
+    @GameTest(template = FLOOR)
+    public static void cellarsAreHollow(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos at = new BlockPos(-6000, 60, 0);
+        List<String> wrong = new ArrayList<>();
+        for (Site site : Site.values()) {
+            if (site.depth == 0 || site.buried || site.isTown() || site == Site.BRIDGE || site == Site.BRIDGE_BANK) continue;
+            at = at.offset(-256, 0, 0);
+            SitePiece piece = new SitePiece(site, at, Rotation.NONE);
+            BoundingBox box = piece.getBoundingBox();
+            for (int x = box.minX() >> 4; x <= box.maxX() >> 4; x++) for (int z = box.minZ() >> 4; z <= box.maxZ() >> 4; z++) level.getChunk(x, z);
+            piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), RandomSource.create(1), box, new ChunkPos(at), at);
+            level.getEntitiesOfClass(Mob.class, AABB.of(box)).forEach(Entity::discard);
+            int[] hollow = new int[2];
+            piece.drawing().each((x, y, z, state) -> {
+                if (y >= 0 || !state.isAir()) return;
+                BlockState now = level.getBlockState(piece.at(x, y, z));
+                hollow[now.isAir() || now.is(Blocks.CHEST) ? 0 : 1]++;
+            });
+            if (hollow[1] > 0) wrong.add(site.id + ": " + hollow[1] + " huecos del sótano tapados, de " + (hollow[0] + hollow[1]));
+        }
+        if (!wrong.isEmpty()) helper.fail(String.join(" | ", wrong));
+        helper.succeed();
     }
 
     /** Un edificio por archivo y un archivo por edificio. */
