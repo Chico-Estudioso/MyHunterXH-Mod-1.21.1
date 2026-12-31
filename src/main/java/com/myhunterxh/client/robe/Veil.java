@@ -5,6 +5,7 @@ import com.myhunterxh.client.fusion.FusedLooks;
 import com.myhunterxh.client.pose.CastPoses;
 import com.myhunterxh.client.render.hatsu.HatsuRenderer;
 import com.myhunterxh.robe.RobeCut;
+import com.myhunterxh.robe.Appearance;
 import com.myhunterxh.robe.RobeDesign;
 import com.myhunterxh.robe.RobeExtra;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -49,12 +50,13 @@ public final class Veil {
         PARTS.clear();
         if (!(event.getEntity() instanceof AbstractClientPlayer p)) return;
 
-        if (RobeLooks.hides(p, RobeExtra.HELMET)) SLOTS.add(EquipmentSlot.HEAD);
+        boolean cover = RobeLooks.appearance(p) != Appearance.ARMOR;
+        if (cover || RobeLooks.hides(p, RobeExtra.HELMET)) SLOTS.add(EquipmentSlot.HEAD);
         boolean wings = p.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ElytraItem;
         // Planeando, los élitros se ven siempre: si no, quien lo mira no sabe qué está pasando.
-        if (wings ? RobeLooks.hides(p, RobeExtra.CAPE) && !p.isFallFlying() : RobeLooks.hides(p, RobeExtra.CHEST)) SLOTS.add(EquipmentSlot.CHEST);
-        if (RobeLooks.hides(p, RobeExtra.LEGS)) SLOTS.add(EquipmentSlot.LEGS);
-        if (RobeLooks.hides(p, RobeExtra.BOOTS)) SLOTS.add(EquipmentSlot.FEET);
+        if (wings ? (cover || RobeLooks.hides(p, RobeExtra.CAPE)) && !p.isFallFlying() : cover || RobeLooks.hides(p, RobeExtra.CHEST)) SLOTS.add(EquipmentSlot.CHEST);
+        if (cover || RobeLooks.hides(p, RobeExtra.LEGS)) SLOTS.add(EquipmentSlot.LEGS);
+        if (cover || RobeLooks.hides(p, RobeExtra.BOOTS)) SLOTS.add(EquipmentSlot.FEET);
         if (RobeLooks.hides(p, RobeExtra.CAPE)) PARTS.add(PlayerModelPart.CAPE);
 
         RobeDesign design = RobeLooks.worn(p);

@@ -20,6 +20,7 @@ import com.myhunterxh.network.SaveRobePacket;
 import com.myhunterxh.network.SetLoadoutPacket;
 import com.myhunterxh.network.StartChargePacket;
 import com.myhunterxh.network.SubmitCharacterPacket;
+import com.myhunterxh.network.EyeRowPacket;
 import com.myhunterxh.race.Race;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ConnectScreen;
@@ -100,6 +101,7 @@ final class ConnectedCheck {
             ClientCheck.photo(mc, "red-" + ClientCheck.PART + "-personaje");
             mc.setScreen(null);
             send(new SubmitCharacterPacket(List.of(0, 1, 2), ClientCheck.PART.equals(GUEST) ? Race.AUTOMATA.id : Race.HUMANA.id, HunterClan.values()[1].name()));
+            if (ClientCheck.PART.equals(GUEST)) send(new EyeRowPacket(-1));
         });
         until("no le llega su personaje", 200, () -> cap(mc).isCharacterCreated(), () -> mc.setScreen(null));
         if (ClientCheck.PART.equals(GUEST)) {
@@ -129,6 +131,8 @@ final class ConnectedCheck {
         });
         until("no ve el aura de la otra persona", 600, () -> other(mc) != null && lit(NenCapabilityProvider.get(other(mc))), () -> { });
         until("no ve la túnica de la otra persona", 600, () -> other(mc) != null && NenCapabilityProvider.get(other(mc)).robe().isWorn(), () -> beside(mc));
+        until("no ve la altura de los ojos de la otra persona", 200,
+                () -> other(mc) != null && NenCapabilityProvider.get(other(mc)).race().eyeOffset() == -1, () -> { });
         ClientCheck.then(30, () -> ClientCheck.photo(mc, "red-la-otra"));
     }
 
