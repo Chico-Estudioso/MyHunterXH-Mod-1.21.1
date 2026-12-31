@@ -531,7 +531,8 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | U8 | Los 48 iconos de mayo a julio, dibujados de nuevo, y un marco por clase de carta | 🔀 #332 |
 | AR1 | La brújula aguanta salir de la partida: el rumbo lo guarda el servidor, y a quien ya lo había perdido se le devuelve | 🔀 #346 |
 | AR2 | Misiones en pantalla: panel con la brújula, Solicitud del Examen y pestaña Misiones del Teléfono | 🔀 #346 |
-| AR3 | Qué equipo llevar al Examen: lo dicen la Solicitud y el Examinador, y la CI juega el Examen con cinco equipos | 🔀 #346 |
+| AR3 | Qué equipo llevar al Examen: lo dicen la Solicitud y el Examinador, y la CI juega el Examen con cada equipo | 🔀 #346 |
+| AR4 | La arena del Examen, más suave: se aprueba con hierro, escudo y manzanas doradas. Decidido por el autor | 🔀 #346 |
 | E8 | La Solicitud del Examen, en 3D en la mano, como los otros objetos que abren una pantalla ([receta](blockbench/RECETA-OBJETOS.md)) | ⬜ En la sesión de Blockbench |
 | CI1 | La CI prueba solo lo que hace falta: nada si son documentos, poco en borrador y sin repetir al mergear ([doc](CI.md)) | 🔀 #332 |
 
@@ -947,7 +948,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T405 | El panel de misiones | #346 | 🔀 | Partida nueva, sigue la historia. ¿Se entiende qué hacer sin leer nada más? ¿Molesta donde está? Con Jade y con tu minimapa, ¿se pisa algo? |
 | T406 | La Solicitud del Examen | #346 | 🔀 | Clic derecho con ella. ¿Queda claro qué son las cuatro pruebas y qué te falta? Piérdela y fabrícala con papel y una pluma |
 | T407 | Hablar con el Examinador | #346 | 🔀 | Ve sin armadura, y luego con ella. ¿Te dice lo que toca? «Volver luego» no gasta nada |
-| T408 | Los consejos, de verdad | #346 | 🔀 | Haz el Examen con lo que te recomienda. ¿Se aprueba? ¿Se queda corto o te sobra? |
+| T408 | Los consejos, de verdad | #346 | 🔀 | Haz el Examen con lo que te recomienda: hierro, escudo, comida y tres manzanas doradas. ¿Se aprueba? ¿Se queda corto o te sobra? |
 | T409 | Después del Examen | #346 | 🔀 | La Solicitud se la queda el Examinador, y las misiones siguen en el Teléfono, en Misiones, con el contrato que tengas |
 | T410 | Ir por tu cuenta | #346 | 🔀 | Partida nueva, sin seguir la historia. Solo salen la brújula y los contratos |
 
@@ -956,6 +957,15 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — Saber qué hacer desde el primer minuto (#346)
+
+- **Pedido por el autor,** al empezar una partida de cero: la típica lista de misiones en pantalla, que no choque con los mods que enseñan el bloque que miras, un objeto del principio que haga de registro y de brújula, y que alguien le diga con qué equipo ir al Examen.
+- **Hecho:** el panel con la brújula dentro, la Solicitud del Examen, la pestaña Misiones del Teléfono y el Examinador, que explica las pruebas y mira tu equipo antes de apuntarte.
+- **Medido antes de aconsejar, y salió mal:** la arena estaba escrita como «pensada para hierro», y con hierro y escudo no aprobaba nadie. El autor eligió suavizarla. Los números, en [`BALANCE.md`](../BALANCE.md) §7.
+- **Encontrado de paso, sin tocar:** las profesiones no suben por cumplir encargos, y la velocidad del Forajido no tiene tope. Van en la propuesta de abajo.
+- **Escrito, sin construir:** [las profesiones, con su propia historia](PROPUESTA-PROFESIONES.md), idea del autor para el próximo bloque.
+- **Sin probar en juego:** T405 a T410.
 
 ### 2026-12-31 — La brújula que se perdía (#346)
 
