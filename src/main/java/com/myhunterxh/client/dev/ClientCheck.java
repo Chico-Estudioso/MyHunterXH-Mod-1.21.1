@@ -906,8 +906,8 @@ public final class ClientCheck {
     private static final Map<String, Integer> PITCH = Map.of("aura_sense", 25, "skin_fortification", 9, "spore_cloud", 30);
 
     /** Los que duran, en ticks: hay que verlos acabar antes de pasar al siguiente. */
-    private static final Map<String, Integer> LONG = Map.of("nen_barrier", 200, "gravity_well", 170, "terpsichora", 280, "smoky_jail", 155, "flame_field", 150, "frost_nova", 150, "electric_dash", 140,
-            "puppeteer_dance", 150, "scale_powder", 140, "spore_cloud", 170);
+    private static final Map<String, Integer> LONG = Map.ofEntries(Map.entry("nen_barrier", 200), Map.entry("gravity_well", 170), Map.entry("terpsichora", 280), Map.entry("smoky_jail", 155), Map.entry("flame_field", 150), Map.entry("frost_nova", 150),
+            Map.entry("electric_dash", 140), Map.entry("puppeteer_dance", 150), Map.entry("scale_powder", 140), Map.entry("spore_cloud", 170), Map.entry("nen_insight", 140));
 
     /** Lanza {@code id} a alguien que está a {@code far} bloques y le hace sus fotos, parándolo en cada una. {@code how}: de lado, «ojos-» o «noche-». */
     private static void look(Minecraft mc, Runnable mend, Vec3[] home, String how, String id, double far, double[] eye, double[] to, Shot... shots) {
@@ -960,7 +960,11 @@ public final class ClientCheck {
         // El Cristal se pone en el suelo, delante de quien va a acercarse.
         // Y Quiebra Montañas acaba en el suelo, para que se vea abrirse.
         // La Nube de Esporas se tira desde el aire, y los bloques están en el suelo.
-        then(20, () -> { if (block || PITCH.containsKey(id)) mc.player.setXRot(block ? 18 : PITCH.get(id)); });
+        then(20, () -> {
+            if (block || PITCH.containsKey(id)) mc.player.setXRot(block ? 18 : PITCH.get(id));
+            // Con la cámara fuera, el juego no manda hacia dónde se mira, y sin eso no se acierta al bloque.
+            if (block) server(p -> p.setXRot(18));
+        });
         then(4, () -> {
             if (!live && mode != HatsuCastMode.CHARGE) HatsuRenderer.still(shots[0].at);
             PacketDistributor.sendToServer(mode == HatsuCastMode.CHARGE ? new StartChargePacket(id) : mode == HatsuCastMode.INSTANT ? new ActivateHatsuPacket(id) : new StartCastPacket(id));
@@ -991,7 +995,7 @@ public final class ClientCheck {
             }));
             then(shot ? 3 : wait, () -> {
                 photo(mc, name + now.name);
-                if (HatsuRenderer.count() == 0 && (held || !live || last == null)) error("No se dibuja " + id + " (" + name + now.name + ")");
+                if (HatsuRenderer.loosed() == 0 && (held || !live || last == null)) error("No se dibuja " + id + " (" + name + now.name + ")");
                 if (live) return;
                 HatsuRenderer.still(next == null ? Double.NaN : next.at);
                 if (next != null && next.again && !now.again) PacketDistributor.sendToServer(new ActivateHatsuPacket(id));

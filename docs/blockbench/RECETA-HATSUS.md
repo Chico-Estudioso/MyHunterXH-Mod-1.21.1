@@ -231,6 +231,7 @@ Cuando el autor diga que sí a uno:
 | `stays()` | Se sigue viendo aunque quien lo lanza se haga invisible | No |
 | `hands()` | Hasta cuándo ocupa las manos en primera persona | 0,5 s |
 | `lends(c)` | Lo que llevabas en la mano se ha ido con el Hatsu: mientras no vuelve, no se te ve puesto (el Lanzamiento Guiado) | No |
+| `keeps()` | Lo que llevas en la mano es parte del Hatsu: no se esconde mientras dura el gesto (Copiar Objeto) | No |
 | `aura(c)` | Dónde está el aura del cuerpo | En la mano, según la carga |
 | `cues()` | Lo que suena: `Cue(cuándo, segundos, sonido, volumen, tono)`. Cuándo: `CHARGE`, `LOOSE`, `HIT` o `AGAIN` | Nada |
 | `shock(c)` | Lo que tiembla la imagen, de 0 a 1 | Nada |

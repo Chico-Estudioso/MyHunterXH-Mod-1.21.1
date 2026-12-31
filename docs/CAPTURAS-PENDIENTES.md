@@ -105,7 +105,7 @@ Rama `claude/blockbench-hatsus-lote4`. Cómo tienen que verse: [la lámina del l
 |---|---|---|
 | `hatsu-skin-fortification-*` | El martinete va detrás del codo. La cordillera deja el paso libre por el medio, y al final hay un agujero. **Los picos que se hunden ya no salen negros** | 👁️ |
 | `hatsu-nen-roar-*` | La cabeza entera, sin meterse en el suelo. En `-aro`, uno en cada garganta | 👁️ |
-| `hatsu-aura-ward-*` | Los puños llegan a quien está en el aire, y el agujero sale debajo. **Los terrones no salen negros**: en `-ultimo` aún salían, y se ha arreglado en el lote 5 | 🔁 |
+| `hatsu-aura-ward-*` | Los puños llegan a quien está en el aire, y el agujero sale debajo. **Los terrones no salen negros**. Los bloques de tierra sueltos sí se ven oscuros un instante: son de Minecraft, no del dibujo | 👁️ |
 | `hatsu-chain-lightning-*` | Pasa por los cinco. En `-solo-`, le cae dos veces al mismo | 👁️ |
 | `hatsu-frost-nova-*` | Las púas salen del suelo y cada uno tiene su cepo | 👁️ |
 | `hatsu-muscle-reinforce-*` | Los músculos van pegados a los brazos y al pecho, sin girarse | 👁️ |
@@ -121,20 +121,20 @@ Rama `claude/blockbench-hatsus-lote5`. Cómo tienen que verse: [la lámina del l
 
 | Foto | Está bien si… | |
 |---|---|---|
-| `hatsu-puppeteer-dance-*` | Las dos manos caben enteras y hay un hilo a cada uno de los cinco | ⬜ |
-| `hatsu-nen-insight-*` | El oro va pegado al cuerpo del otro. En `-bloque-`, al bloque | ⬜ |
-| `hatsu-nen-copy-*` | El libro detrás, y además sale la técnica copiada (una Bola de Nen) | ⬜ |
-| `hatsu-aura-reading-*` | El ojo, encima del otro. En `-se-queda`, solo el pequeño | ⬜ |
-| `hatsu-hypnotic-needle-*`, `hatsu-needle-curse-*`, `hatsu-pin-needle-*` | Se clavan en él, no al lado. No se ve el dardo viejo | ⬜ |
-| `hatsu-spiritual-message-*` | **La espada de diamante de verdad**, de punta y del derecho. Mientras vuela, la mano está vacía. En `-bloque-`, el pico | ⬜ |
-| `hatsu-spore-cloud-*` | En `-paracaidas`, el sombrero va encima de quien salta. Las setas, apoyadas en el suelo | ⬜ |
-| `hatsu-scale-powder-*` | El agujero sale con el aletazo, y sus trozos no son negros | ⬜ |
-| `hatsu-texture-surprise-*` | En `-figura`, el bulto bajo el pañuelo; en `-vacio`, nadie | ⬜ |
-| `hatsu-gallery-fake-*` | **Son ladrillos**, como el bloque de delante, y no hierba ni piedra | ⬜ |
-| `hatsu-copy-object-*` | **Los puntos forman la espada de verdad**, y al final hay una en cada mano | ⬜ |
-| `hatsu-nen-whisper-*` | El aire se hunde antes de estallar, y el agujero sale al estallar | ⬜ |
-| `hatsu-nen-vision-*` | El aro, a la altura de los ojos. La línea barre veinte bloques | ⬜ |
-| `hatsu-scale-powder-sin-3d` | El polvo y las chispas de antes | ⬜ |
+| `hatsu-puppeteer-dance-*` | Las dos manos caben enteras y hay un hilo a cada uno de los cinco | 👁️ |
+| `hatsu-nen-insight-*` | El oro va pegado al cuerpo del otro. En `-bloque-`, al bloque: **la primera vez no se llegó a lanzar**, y se ha arreglado | 🔁 |
+| `hatsu-nen-copy-*` | El libro detrás, y además sale la técnica copiada (una Bola de Nen) | 👁️ |
+| `hatsu-aura-reading-*` | El ojo, encima del otro. En `-se-queda`, solo el pequeño | 👁️ |
+| `hatsu-hypnotic-needle-*`, `hatsu-needle-curse-*`, `hatsu-pin-needle-*` | Se clavan en él, no al lado. No se ve el dardo viejo | 👁️ |
+| `hatsu-spiritual-message-*` | **La espada de diamante de verdad**, de punta y del derecho. Mientras vuela, la mano está vacía. En `-bloque-`, el pico: igual que la de Midas | 🔁 |
+| `hatsu-spore-cloud-*` | En `-paracaidas`, el sombrero va encima de quien salta. Las setas, apoyadas en el suelo | 👁️ |
+| `hatsu-scale-powder-*` | El agujero sale con el aletazo, y sus trozos no son negros | 👁️ |
+| `hatsu-texture-surprise-*` | En `-figura`, el bulto bajo el pañuelo; en `-vacio`, nadie | 👁️ |
+| `hatsu-gallery-fake-*` | **Son ladrillos**, como el bloque de delante, y no hierba ni piedra. De lado no se llegó a lanzar, y se ha arreglado | 🔁 |
+| `hatsu-copy-object-*` | **Los puntos forman la espada de verdad**, y al final hay una en cada mano. **La suya no se veía**, y se ha arreglado | 🔁 |
+| `hatsu-nen-whisper-*` | El aire se hunde antes de estallar, y el agujero sale al estallar | 👁️ |
+| `hatsu-nen-vision-*` | El aro, a la altura de los ojos. La línea barre veinte bloques | 👁️ |
+| `hatsu-scale-powder-sin-3d` | El polvo y las chispas de antes | 👁️ |
 
 ## El aura
 
