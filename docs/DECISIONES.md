@@ -85,7 +85,29 @@ Idea del autor (2026-12-31), en [`GUION-HISTORIA.md`](GUION-HISTORIA.md), arco 3
 | **FL3** | La corrupción: ¿cómo se ve y cuánto dura? | Cambian el cielo, el agua y la vegetación, solo para quien la ha vencido, y se queda así |
 | **FL4** | Cómo se llama, de dónde sale y qué se cuenta en esa escena | Lo cuentas tú |
 
-## 7. Sueltas
+## 7. Animaciones, Shu, módulos y maestrías
+
+Tu bloque del 2026-12-31. Lo que hay hoy, con números, y cómo lo haría: **[`PROPUESTA-COMBATE-Y-MODULOS.md`](PROPUESTA-COMBATE-Y-MODULOS.md)**. No se construye nada hasta que lo hablemos.
+
+| | Pregunta | Por defecto |
+|---|---|---|
+| **AN1** | ¿Quito ya los cortes de las animaciones, sin cambiar ningún gesto? | Sí |
+| **AN2** | En el aire, ¿unas piernas comunes a todos los gestos, o que cada Hatsu fuerte tenga las suyas? | Comunes, y propias solo para los de Maestro |
+| **AN3** | Al caer con un Hatsu cargado, ¿rodilla al suelo, o solo que se acomode? | Rodilla al suelo si la caída es alta |
+| **SH1** | Una espada de netherita quita unas 2,7 veces más por segundo que el puño. ¿Está bien? | Sí, pero sin Shu un poco menos |
+| **SH2** | ¿Hace falta el Shu para que la postura mejore el arma? | Sí |
+| **SH3** | ¿Desde qué nivel se puede usar el Shu? | El 40, como dice el árbol. Hoy se puede desde el principio |
+| **SH4** | ¿Qué espadas alargan qué Hatsus? | Cualquiera con Shu, y solo los que se lanzan de cerca |
+| **SH5** | ¿La maestría es de cada tipo de arma o de cada arma? | De cada tipo |
+| **MO1** | Con *addons*, ¿hablas de añadir cosas dentro de este mod, o de archivos aparte que instale otra gente? | Dentro de este mod |
+| **MO2** | ¿Un gesto por cada uso de Shu, o uno por tipo de arma? | Uno por tipo de arma |
+| **ME1** | ¿Con cuánta diferencia de nivel tiene que ser casi imposible ganar? | Nunca: que mande cómo se juega |
+| **ME2** | La maestría de una técnica, ¿se pierde al renacer? | Sí, como la de los Hatsus |
+| **ME3** | ¿Se pueden dominar todas, o hay que elegir? | Todas, pero cuesta |
+| **ME4** | ¿También cambian de postura algunos rivales? | Sí, unos pocos y avisando |
+| **ME5** | ¿Está bien que la Resistencia decida tanto entre jugadores? | No: bajarla solo entre personas |
+
+## 8. Sueltas
 
 | Qué | Por qué importa |
 |---|---|
