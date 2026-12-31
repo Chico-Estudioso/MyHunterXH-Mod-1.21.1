@@ -179,6 +179,12 @@ Inframundo. Doc: `DISENO-GACHA.md`.
   - `PrestigeTool` (los diez objetos), `PrestigeGear` (lo que se les pide), `PrestigeEvents` (lo que hacen solos) y `Tracker` (el Ojo).
   - `Pouch`: contar y gastar piezas y minerales mirando también el zurrón. El temple está en `hunt/HuntForge`.
 - **Examen de Cazador** ✅: `HunterExam`, `ExamPhase`, `ExamArena`, `PersonalityTest`, `QuestionBank`.
+- **Misiones en pantalla y consejos del Examen** 🟡 (#346), **sin confirmar en juego**:
+  - `story/FirstStep`: las nueve primeras misiones, en orden, con lo que llevas de cada una. `StoryGuide` las usa para el primer arco.
+  - `client/hud/MissionOverlay`: el panel, con la brújula dentro. Se aparta de los otros paneles y lo coloca el ajuste `visuals_3d.mission_panel`.
+  - `items/ExamSheetItem`: la Solicitud del Examen. Abre `MissionsScreen`, que comparte lista y botones con el Teléfono (`MissionPanel`).
+  - `story/ExamKit`: qué equipo se recomienda y cómo de preparado vas. Lo enseñan la Solicitud y el Examinador (`ExamBriefScreen`).
+  - `ExamCheck` juega el Examen entero en la CI con cinco equipos: líneas `EXAMEN`.
 - **Teléfono** 🟡: `HunterPhone` + apps (Bestiary, GPS, misiones, contactos, historias Gon/Netero). La brújula es de `phone/Compass`, que guarda el rumbo con el jugador y se lo devuelve al entrar (#346). Las visitas, en `phone/Visits`: llegan andando, avisan antes de irse y no
   vienen en mitad de una pelea. Rehecho en #309, **sin confirmar en juego**.
 - **Instructores** 🟡 (`mentor/`): rehechos en #309, **sin confirmar en juego**. Diseño en `DISENO-INSTRUCTORES.md`.

@@ -16,6 +16,17 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Ahora, las bestias que faltan, todas en el mismo PR; después, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe la primera bestia.
 
+## [0.121.0] — 2026-12-31 — Saber qué hacer desde el primer minuto
+
+- **Panel de misiones en pantalla.** Debajo del minimapa: qué te toca, cuánto llevas y hacia dónde es. La brújula va dentro, así que ya no tapa el centro de arriba, donde otros mods enseñan el bloque que miras.
+- **Se aparta solo** cuando alguien habla, cuando lees a un rival o cuando vas en grupo. En los ajustes se cambia de lado o se quita.
+- **La Solicitud del Examen**, un objeto nuevo que recibes al empezar. Con clic derecho: tus primeras misiones, la brújula hacia el Examinador y qué te espera en el Examen. Si la pierdes, papel y una pluma. Al aprobar se la queda el Examinador.
+- **Las nueve primeras misiones,** del Examinador a tus primeras estrellas, con lo que hay que hacer y por qué. Después siguen en el Teléfono, en la pestaña **Misiones**, que sustituye a la de Contratos y lleva dentro el contrato que tengas.
+- **Cómo de preparado vas.** La Solicitud y el Examinador miran tu armadura, tu arma, tu escudo y tu comida, y te dicen si vas listo, justo o verde, y qué te falta.
+- **El Examinador ya no te mete en el Examen con un clic.** Antes te enseña las cuatro pruebas y tú dices cuándo.
+- **Suspender no quita nada:** no mueres ni pierdes objetos, y ahora el juego lo dice antes de entrar.
+- Quien eligió ir por su cuenta solo ve la brújula y sus contratos.
+
 ## [0.120.0] — 2026-12-31 — La brújula no se pierde
 
 **Arreglado: al salir de la partida y volver a entrar, la brújula hacia el Examinador desaparecía y no volvía.**
