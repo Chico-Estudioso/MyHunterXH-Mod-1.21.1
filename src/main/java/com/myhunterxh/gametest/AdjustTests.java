@@ -130,14 +130,14 @@ public final class AdjustTests {
         helper.succeed();
     }
 
-    /** El Sello de Shu es para siempre: no lo borran ni entrar en Zetsu ni el Golpe Perforante, que sí gasta el Shu corriente. */
+    /** El Sello de Shu es para siempre: no lo borran ni entrar en Zetsu ni el Golpe Perforante, que gasta el Shu corriente y con el Sello tarda en volver. */
     @GameTest(template = FLOOR)
     public static void theSealIsForever(GameTestHelper helper) {
         ServerPlayer p = hunter(helper);
         INenCapability cap = NenCapabilityProvider.get(p);
         cap.setShuApp(ShuCategory.SWORD.key(), ShuApp.PIERCING_STRIKE.id());
         LivingEntity foe = golem(helper, 1.5);
-        for (boolean sealed : new boolean[]{true, false}) {
+        for (boolean sealed : new boolean[]{false, true}) {
             ItemStack sword = new ItemStack(Items.IRON_SWORD);
             p.getInventory().setItem(p.getInventory().selected, sword);
             if (sealed) NenImbuedItem.imbuePermanent(sword, NenType.ENHANCER);
@@ -146,6 +146,7 @@ public final class AdjustTests {
             foe.hurt(p.damageSources().playerAttack(p), 6);
             if (NenImbuedItem.isImbued(sword, p.level().getGameTime()) != sealed) helper.fail(sealed ? "El Golpe Perforante borra el Sello" : "El Golpe Perforante no gasta el Shu");
             if (!sealed) continue;
+            if (!p.getCooldowns().isOnCooldown(Items.IRON_SWORD)) helper.fail("Con el Sello, el Golpe Perforante sale gratis en cada golpe");
             if (!ZetsuHandler.activate(p, cap)) helper.fail("No entra en Zetsu");
             if (!NenImbuedItem.isPermanent(sword)) helper.fail("Entrar en Zetsu borra el Sello");
             ZetsuHandler.deactivate(p, cap);
