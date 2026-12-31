@@ -497,7 +497,7 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | HV1 | Lote 1: las tres del Jajanken y sus vecinas, cadenas, chicle, rayo y dragón (11) | 🔀 Aprobado por el autor y en `main`: la Roca en #335 y las otras diez en #336 |
 | HV2 | Lote 2: lo que se conjura (11) | 🔀 Aprobado por el autor y en `main` (#338) |
 | HV3 | Lote 3: lo que se lanza (14) | 🔀 #339, en borrador. En el juego; falta el visto bueno del autor para juntarlo |
-| HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | 🟡 A medias: dibujados y enseñados al autor. **No están en el juego** |
+| HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | 🔨 A medias: dibujados y enseñados al autor. **No están en el juego** |
 | HV5 | Lote 5: agujas, hilos y lo que engaña (15) | ⬜ |
 | HV6 | Lote 6: los seis de nacimiento | ⬜ |
 
