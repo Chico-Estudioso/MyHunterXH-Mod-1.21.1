@@ -152,7 +152,7 @@ public final class Pieces {
     /** Una bola de humo que se queda, de cara a quien mira. {@code key}: con otro número, otra; {@code much}: lo que le queda, de 1 a 0. */
     public static void smoke(Stage s, Cast c, double[] at, double half, int key, double much) {
         float left = notch(much, 6);
-        if (left <= 0 || half <= 0.02) return;
+        if (left <= 0 || half <= 0.02 || length(sub(at, s.eye())) < half + 0.3) return; // metido en los ojos no deja ver nada
         int one = Math.floorMod(key, 6), step = Math.floorMod(c.beat / 2 + key * 3, 6);
         s.sprite(at, half, half, new Print(List.of("smoke", c.rgb, one, step, left), FxPainter.SMOKE, FxPainter.SMOKE, p -> FxPainter.smoke(p, c.rgb, one * 17 + 3, step, left)), AuraPainter.mix(0, 0xFFFFFF, (float) Math.max(0.62, s.light())), 1);
     }

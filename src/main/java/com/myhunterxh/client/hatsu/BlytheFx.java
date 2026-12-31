@@ -9,14 +9,18 @@ import static com.myhunterxh.client.hatsu.Space.*;
 
 /**
  * Doctor Blythe. Cargar: detrás de ti, unos hilos que suben del suelo van tejiendo a una enfermera altísima y sin cara, y una línea de puntos dice hasta dónde llega. Lanzar: se inclina por encima de
- * ti y clava la aguja en el suelo. Golpear: la costura corre por el borde justo de lo que cura, se cierra al otro lado y se tensa; a cada uno de los tuyos le llega su hilo, con dos puntadas en el
- * pecho. Desaparecer: corta los hilos con las tijeras y ella misma se desteje.
+ * ti y clava la aguja en el suelo, y las nueve que lleva abiertas a la espalda como un abanico salen volando. Golpear: cada aguja se clava en el borde justo de lo que cura y la costura corre de una a
+ * otra hasta cerrarse; de todas sube un hilo hasta ella, como una carpa, y en el suelo se borda una flor. A cada uno de los tuyos le llega su hilo, con dos puntadas en el pecho. Desaparecer: corta los
+ * hilos con las tijeras y ella misma se desteje.
  */
 public final class BlytheFx extends HatsuFx {
 
     static final String MODEL = "doctor_blythe";
     /** Cuándo clava la aguja, cuándo se cierra la costura, cuándo corta y cuándo empieza a destejerse. */
-    static final double STAB = 0.20, SEWN = 0.62, SNIP = 1.35, UNDO = 1.65, FADE = 0.85, SIZE = 1.42, BACK = 1.55;
+    static final double STAB = 0.20, SEWN = 0.62, SNIP = 1.35, UNDO = 1.65, FADE = 0.85, SIZE = 1.95, BACK = 2.25;
+    /** Las agujas del abanico, y lo alto que se juntan sus hilos. */
+    static final int FAN = 9;
+    static final double CROWN = 6.3;
 
     @Override public boolean busy(Cast c) { return c.t < SNIP; }
     @Override public double ends(Cast c) { return UNDO + FADE; }
@@ -51,6 +55,12 @@ public final class BlytheFx extends HatsuFx {
         double run = span(c.t, STAB, SEWN), tight = c.t < SEWN ? 0 : Math.exp(-(c.t - SEWN) * 6), cut = span(c.t, SNIP, SNIP + 0.5), stay = 1 - cut;
         if (c.t >= STAB) {
             flash(s, c, add(hit, new double[] {0, 0.2, 0}, 1), 1.1, 0.2, 2, c.t - STAB);
+        }
+        if (c.mine && c.t > STAB * 0.5 && cut < 1) { // a ella no la ves, que está detrás: sí su aguja, que te baja por encima del hombro
+            double[] down = norm(new double[] {0.10, -1, 0.42}), from = add(hit, down, -10.5 * PX * SIZE - 2.6 * Math.pow(1 - span(c.t, STAB * 0.5, STAB), 1.5) - 3 * cut);
+            s.bone(MODEL, "needle", mul(facing(from, down, 0), scale(PX * SIZE)), 0xFFFFFF, AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.35F), 1);
+        }
+        if (c.t >= STAB) {
             cracks(s, c, hit[0], hit[2], 3, 4, (float) span(c.t, STAB, STAB + 0.12), (float) stay, stay);
             thread(s, c, rope(hit, ground(s, feet, radius, 0), -0.05, 0.10 * (1 - run), c.t, 14), 0.026, stay * span(c.t, STAB, STAB + 0.06));
             int many = (int) (radius * 7);
@@ -73,6 +83,31 @@ public final class BlytheFx extends HatsuFx {
             flash(s, c, add(ground(s, feet, radius, 0.5), new double[] {0, 0.4, 0}, 1), 1.0, 0.2, 5, ago);
             for (int k = 0; k < 22 && ago < 1.2; k++) { double a = k * 2.399, d = radius * Math.sqrt((k + 0.5) / 22); flecks(s, c, new double[] {feet[0] + Math.sin(a) * d, feet[1] + 0.2, feet[2] + Math.cos(a) * d}, 2, k * 3, (float) (1 - ago / 1.2), 0.8F); }
         }
+        if (c.t >= SEWN - 0.12) { // la flor bordada, el telón de luz del borde y la luz que cae sobre cada uno
+            double grow = 1 - Math.pow(1 - span(c.t, SEWN - 0.12, SEWN + 0.38), 2), ago = Math.max(0, c.t - SEWN), veil = Math.exp(-ago * 2.6);
+            for (int k = 0; k < 8; k++) {
+                double mid = k / 8.0, tip8 = radius * (k % 2 == 0 ? 0.80 : 0.55);
+                for (int side = -1; side < 2; side += 2) {
+                    int upTo = (int) Math.round(12 * grow);
+                    double[][] petal = new double[upTo + 1][];
+                    for (int n = 0; n <= upTo; n++) { double u = n / 12.0; petal[n] = ground(s, feet, 0.5 + (tip8 - 0.5) * u, mid + side * 0.052 * Math.sin(Math.PI * u) / (0.35 + 0.65 * u)); }
+                    if (upTo > 0) thread(s, c, petal, 0.045, stay);
+                }
+                if (grow > 0.6) streak(s, ground(s, feet, 0.9, mid), ground(s, feet, 0.9 + (tip8 - 1.3) * span(grow, 0.6, 1), mid), 0.05, c.pale(), 0.75 * stay);
+            }
+            int wall = 36;
+            if (veil > 0.05) for (int k = 0; k < wall; k++) curtain(s, c, ground(s, feet, radius, k / (double) wall), ground(s, feet, radius, (k + 1) / (double) wall), 2.6 * snap(span(ago, 0, 0.16)) * (0.5 + 0.5 * veil), k % 3, (float) (0.8 * veil));
+        }
+        // Las agujas del abanico, cada una con su hilo hasta arriba: una carpa.
+        double[] crown = {foot[0], foot[1] + CROWN, foot[2] + 0.5};
+        for (int k = 0; k < FAN; k++) {
+            double[] m = needle(s, c, foot, feet, radius, k), eye = at(m, new double[] {0, 0, 4});
+            double u = Math.abs(k - FAN / 2) / (double) FAN, land = STAB + 2 * u * (SEWN - STAB) * 0.92, there = c.t - land;
+            double size = 1 - span(c.t, SNIP + 0.25, SNIP + 0.7);
+            if (size > 0.02) s.bone(MODEL, "needle", mul(m, scale(size)), 0xFFFFFF, AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.35F), 1);
+            if (there > 0) flash(s, c, at(m, new double[] {0, 0, -12}), 0.85, 0.15, 40 + k, there);
+            if (cut < 1 && c.t > 0.04) thread(s, c, rope(eye, lerp(crown, add(eye, new double[] {0, -0.4, 0}, 1), smooth(cut)), (there < 0 ? 0.5 : 0.10 + 0.5 * Math.exp(-there * 7)) + 0.9 * cut, there < 0 ? 0.25 : 0.10 * Math.exp(-there * 5), c.t, 16), 0.021, 0.95 * (1 - cut));
+        }
         // A cada uno, su hilo. El primero, quien lo lanza.
         double[][] all = new double[c.others.length + (c.target == null ? 1 : 2)][];
         System.arraycopy(c.others, 0, all, 0, c.others.length);
@@ -93,6 +128,7 @@ public final class BlytheFx extends HatsuFx {
             double sewn = c.t - (SEWN - 0.06 + 0.05 * k), still = 1 - span(c.t, UNDO, UNDO + 0.5);
             if (sewn < 0) continue;
             flash(s, c, chest, 0.75, 0.15, 20 + k, sewn);
+            if (sewn < 0.7) pillar(s, c, new double[] {all[k][0], s.floor(all[k][0], all[k][2]), all[k][2]}, 0.55, 3.4, 30 + k, (float) (0.75 * snap(span(sewn, 0, 0.1)) * (1 - span(sewn, 0.2, 0.7))));
             for (int n = 0; n < 2 && still > 0; n++) { // dos puntadas cruzadas
                 double w = 0.17 * snap(span(sewn, 0.06 * n, 0.06 * n + 0.10)), v = n == 0 ? 1 : -1;
                 double[] a = add(add(chest, s.right(), -w), s.up(), -w * v), b = add(add(chest, s.right(), w), s.up(), w * v);
@@ -100,6 +136,16 @@ public final class BlytheFx extends HatsuFx {
             }
             flecks(s, c, add(all[k], new double[] {0, -0.4, 0}, 1), 9, 60 + k * 9, (float) Math.max(0, 1 - sewn / 1.4), 0.7F);
         }
+    }
+
+    /** Una aguja del abanico: abierta a la espalda mientras se teje, volando y clavada en el borde. La punta mira a −z. */
+    private static double[] needle(Stage s, Cast c, double[] foot, double[] feet, double radius, int k) {
+        double fan = (k - FAN / 2) * 0.33, u = (k - FAN / 2) / (double) FAN, land = STAB + 2 * Math.abs(u) * (SEWN - STAB) * 0.92, go = smooth(span(c.t, land - 0.30, land)), size = PX * SIZE * 0.92;
+        double[] open = {Math.sin(fan), Math.cos(fan), -0.12}, from = add(new double[] {foot[0], foot[1] + 3.5, foot[2] - 0.55}, open, 1.15 + 0.10 * Math.sin(c.since * 2.2 + k));
+        double[] out = {Math.sin(u * 6.2832), 0, Math.cos(u * 6.2832)}, down = norm(new double[] {out[0] * 0.38, -1, out[2] * 0.38}), to = add(ground(s, feet, radius, u), down, -11.5 * size);
+        double[] at = add(lerp(from, to, go), new double[] {0, 2.4 * Math.sin(Math.PI * go), 0}, 1), way = norm(lerp(lerp(open, norm(add(out, new double[] {0, 0.6, 0}, 1)), Math.min(1, go * 2.5)), down, smooth(span(go, 0.35, 0.95))));
+        double shake = go < 1 ? 0 : 0.09 * Math.exp(-(c.t - land) * 7) * Math.sin((c.t - land) * 70);
+        return mul(mul(facing(at, way, 0), turn(shake, 0, 0)), scale(size));
     }
 
     /** El suelo delante de quien lo lanza, donde se clava la aguja. */
@@ -148,14 +194,18 @@ public final class BlytheFx extends HatsuFx {
         }
         double[] tip = at(needle, new double[] {0, 0, -14}), spool = at(torso, new double[] {-9, 24, 0});
         if (tool > 0.9 && extra > 0.9 && undo <= 0) thread(s, c, rope(spool, at(needle, new double[] {0, 0, 4}), 0.45, 0.02, c.since, 12), 0.013, 0.9); // del carrete a la aguja
+        if (!loose) for (int k = 0; k < FAN; k++) { // el abanico, que se abre aguja a aguja
+            double on = snap(span(come, 0.55 + 0.04 * Math.abs(k - FAN / 2), 0.68 + 0.04 * Math.abs(k - FAN / 2)));
+            if (on > 0) s.bone(MODEL, "needle", mul(needle(s, c, foot, c.feet, 8, k), scale(on)), 0xFFFFFF, d.shine, 1);
+        }
         // Los hilos que la tejen, dando vueltas por donde va, y los que se la llevan.
-        double busy = loose ? undo > 0 ? 1 - undo : 0 : 1 - span(come, 0.96, 1), line = loose ? 1 - undo : come, tall = 4.3 * line;
+        double busy = loose ? undo > 0 ? 1 - undo : 0 : 1 - span(come, 0.96, 1), line = loose ? 1 - undo : come, tall = 5.9 * line;
         if (busy > 0) for (int k = 0; k < 5; k++) {
-            double a = k * 1.2566 + c.since * 5, w = 0.95 - 0.45 * line;
+            double a = k * 1.2566 + c.since * 5, w = 1.30 - 0.60 * line;
             thread(s, c, coil(foot, w, Math.max(0, tall - 1.1), tall + 0.1, 0.55, a, 9), 0.017, busy);
             thread(s, c, new double[][] {{foot[0] + Math.sin(a * 0.4 + k) * 1.1, foot[1], foot[2] + Math.cos(a * 0.4 + k) * 0.9}, {foot[0] + Math.sin(a) * w, foot[1] + Math.max(0, tall - 1.1), foot[2] + Math.cos(a) * w}}, 0.010, busy * 0.8);
         }
-        if (undo > 0) for (int k = 0; k < 4; k++) flecks(s, c, add(foot, new double[] {0, 0.6 + k, 0}, 1), 6, 90 + k * 7, (float) (1 - undo), 0.8F);
+        if (undo > 0) for (int k = 0; k < 4; k++) flecks(s, c, add(foot, new double[] {0, 0.6 + 1.4 * k, 0}, 1), 6, 90 + k * 7, (float) (1 - undo), 0.8F);
         return tip;
     }
 }

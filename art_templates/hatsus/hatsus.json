@@ -229,7 +229,7 @@
     },
     "smoke_clone": {
       "dibujo": "SmokeCloneFx", "gesto": "body", "dura": 3.0, "distancia": 5.2, "alcance": 5, "desaparece": 0.2, "temblor": 0.2, "acaba": 3.7,
-      "lado": [[-7.4, 3.0, 5.8], [0, 1.7, 0.4], [-9.0, 2.4, 7.2], [0, 2.5, 0], [48]], "tipo": 4,
+      "lado": [[-4.6, 2.6, 6.6], [0, 1.6, 0], [-6.0, 2.2, 9.4], [0, 2.6, 0], [50]], "tipo": 4,
       "momentos": [[0.12, "El cuerpo se vuelve humo"], [0.32, "Y crece"], [0.72, "Un gigante con tu forma"], [1.14, "Se encoge de golpe"], [2.2, "Y se queda en tu sitio"]], "ojo": 0.5
     },
     "fake_double": {
@@ -259,12 +259,12 @@
     },
     "doctor_blythe": {
       "dibujo": "BlytheFx", "modelos": ["doctor_blythe"], "centro": [0, 26, 0], "lejos": 5.6, "gesto": "clasp", "carga": 2, "espera": 0.3, "distancia": 6.0, "alcance": 0, "golpe": 0.5, "cura": true, "otros": [[-3.4, 3.4], [3.2, 2.2]], "temblor": 0, "acaba": 2.6,
-      "lado": [[-7.6, 3.0, 5.6], [0, 2.0, -0.4], [-11.0, 6.0, 9.0], [0, 1.3, 1.0], [46]], "tipo": 3,
+      "lado": [[-7.4, 3.4, 6.4], [0, 2.9, -0.8], [-10.5, 7.2, 9.0], [0, 1.9, 0.0], [54]], "tipo": 3,
       "momentos": [[-1.4, "Unos hilos la van tejiendo"], [-0.1, "Doctor Blythe"], [0.22, "Clava la aguja"], [0.48, "La costura corre por el borde"], [0.95, "A cada uno, su hilo"]], "ojo": 0.6
     },
     "terpsichora": {
       "dibujo": "PuppetFx", "modelos": ["terpsichora"], "centro": [0, 23, 0], "lejos": 4.6, "gesto": "sky", "dura": 5.0, "distancia": 6.0, "alcance": 5, "temblor": 0, "acaba": 6.0,
-      "lado": [[-7.8, 2.6, 6.2], [0, 2.4, 0], [-7.8, 2.6, 6.2], [0, 2.5, 0], [52]], "tipo": 3,
+      "lado": [[-8.8, 3.2, 7.0], [0, 3.1, 0], [-8.8, 3.6, 7.0], [0, 3.2, 0], [54]], "tipo": 3,
       "momentos": [[0.14, "Una cruz y sus hilos"], [0.42, "Baja girando"], [1.1, "Cuatro hilos te atan a ella"], [3.0, "Baila un paso por delante"], [5.4, "Los hilos se sueltan"]], "ojo": 1.0
     },
     "smoky_jail": {

@@ -50,7 +50,7 @@ public final class SmokeCloneFx extends HatsuFx {
         if (c.t >= HIGH - 0.12) wave(s, c, feet, 5, c.t - HIGH + 0.12);
         if (c.t >= SMALL - 0.03) wave(s, c, feet, 2.6, c.t - SMALL + 0.03);
         if (c.t > 0.30 && c.t < 0.75) for (int k = 0; k < 3; k++) { double a = k * 2.094 + 0.6; bolt(s, c, new double[] {Math.sin(a) * 0.6, 0.6, Math.cos(a) * 0.6}, new double[] {Math.sin(a + 0.5) * 1.6, 1.9 * size, Math.cos(a + 0.5) * 1.6}, 0.45, k, 0.35F); }
-        if (c.alive && c.t > SMALL) return;
+        if (c.alive && c.t > SMALL || c.mine && length(sub(s.eye(), new double[] {0, s.eye()[1], 0})) < 1.4) return; // desde dentro no se ve
         double left = 1 - span(c.t, c.lasts, c.lasts + FADE - 0.2);
         clone(s, c, feet, 0, size, big, span(c.t, 0.06, 0.24), left, c.t, 0, 0);
     }
@@ -76,23 +76,23 @@ public final class SmokeCloneFx extends HatsuFx {
         if (left > 0.45 && born >= 1) for (int i = 0; i < (giant ? 4 : 6); i++) s.limb(i, body[i], tint);
         for (int i = 0; i < 6; i++) { // y se le deshilacha por los bordes
             boolean trunk = i == 1, head = i == 0, leg = i > 3;
-            int many = giant ? leg ? 5 : 6 : 3;
+            int many = giant ? leg ? 5 : head ? 0 : trunk ? 4 : 5 : 3;
             for (int k = 0; k < many; k++) {
                 double run = (time * 0.9 + AuraPainter.rnd(i * 9 + k, 1)) % 1, v = (k + 0.5) / many, u = AuraPainter.rnd(i * 9 + k, 2) < 0.5 ? -0.05 : 1.05;
-                double[] m = Doll.spot(body, i, leg && giant ? 0.5 : trunk || head ? u : 0.5, v, head ? 1.05 : k % 2 == 0 ? 1.1 : 0.0);
+                double[] m = Doll.spot(body, i, leg && giant ? 0.5 : trunk || head ? u : 0.5, giant && !leg && !trunk ? 0.35 + 0.65 * v : v, head || giant && !leg ? 1.15 : k % 2 == 0 ? 1.1 : 0.0);
                 m = add(m, new double[] {0.10 * Math.sin(time * 3 + i + k), 0.36 * run, 0}, giant ? 0.6 + 0.4 * size : 1);
                 double wide = (leg && giant ? 0.34 : giant ? 0.24 : 0.19) * size * (leg && giant ? 1 : 1 - 0.45 * run) * (1 + 0.9 * (1 - left));
                 smoke(s, c, m, wide * (0.6 + 0.4 * born), i * 31 + k * 5, born * left * (leg && giant ? 1 : 0.95 - 0.8 * run));
             }
         }
-        if (giant) for (int k = 0; k < 14; k++) { // el humo del que sale, y el que le corre por los hombros
-            double u = k / 13.0, a = k * 2.399 + time * 2.2, r = size * (0.20 + 0.22 * Math.sin(Math.PI * u));
+        if (giant) for (int k = 0; k < 16; k++) { // el humo del que sale
+            double u = 0.62 * k / 15.0, a = k * 2.399 + time * 2.2, r = size * (0.42 - 0.38 * u);
             smoke(s, c, new double[] {at[0] + Math.sin(a) * r, at[1] + 0.15 + 0.86 * size * u, at[2] + Math.cos(a) * r}, size * 0.24, 230 + k, born * left);
         }
         // Los pies no llegan a verse: se le van en humo.
         if (!giant) for (int k = 0; k < 5; k++) smoke(s, c, new double[] {at[0] + 0.34 * Math.sin(k * 1.257 + time * 0.6), at[1] + 0.14, at[2] + 0.34 * Math.cos(k * 1.257 + time * 0.6)}, 0.26, 200 + k, born * left * 0.9);
         // Los ojos.
-        double lit = span(born, 0.6, 1) * left * (0.8 + 0.2 * Math.sin(time * 5)), fat = size * (big > 0.35 ? 1.5 : 1);
+        double lit = span(born, 0.6, 1) * left * (0.8 + 0.2 * Math.sin(time * 5)), fat = size * (big > 0.35 ? 0.8 : 1);
         for (int k = 0; k < 2 && lit > 0; k++) {
             int side = k == 0 ? -1 : 1;
             double[] in = at(body[0], new double[] {1.0 * side, -3.4, -4.9 - 1.2 * big}), out = at(body[0], new double[] {3.2 * side + 1.0 * side * big, -4.4 - 0.9 * big, -4.9 - 1.2 * big});

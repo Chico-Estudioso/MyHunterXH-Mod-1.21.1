@@ -38,6 +38,14 @@ public final class FakeDoubleFx extends HatsuFx {
             double[] to = {at[0] + 0.3 * Math.sin(a), 0.1 + 1.8 * span(c.t, 0.05 * k, LINES + 0.05 * k), at[2] + 0.3 * Math.cos(a)};
             thread(s, c, rope(hands, to, 0.10, 0.12, c.t, 10), 0.012, 1 - span(c.t, 0.3, 0.5));
         }
+        if (c.mine) { // tú te ves tirar de los hilos, y el aro que te copia sube a tu alrededor
+            double pull = 1 - span(c.t, FILL - 0.1, FILL + 0.15), up = span(c.t, 0.05, FILL);
+            double[] r = c.hand(s, 1), l = c.hand(s, -1);
+            for (int k = 0; k < 4 && pull > 0; k++) thread(s, c, rope(r, l, 0.05 + 0.09 * k, 0.10, c.t * 2 + k, 12), 0.006, pull);
+            for (int k = 0; k < 6 && pull > 0; k++) { double a = k * 1.0472 + 0.5; thread(s, c, rope(k % 2 == 0 ? r : l, new double[] {1.3 * Math.sin(a), 2.0 * up, 1.3 * Math.cos(a)}, 0.10, 0.10, c.t, 10), 0.008, 0.8 * pull); }
+            if (up > 0 && up < 1) for (int k = 0; k < 3; k++) hoop(s, c, new double[] {0, 1.95 * up - 0.16 * k, 0}, 1.3, k == 0 ? 0.05 : 0.02, 1 - 0.3 * k);
+            if (length(sub(s.eye(), new double[] {at[0], s.eye()[1], at[2]})) < 0.9) return; // desde dentro no se ve
+        }
         double left = 1 - span(c.t, c.lasts, c.lasts + FADE);
         twin(s, c, at, 0, span(c.t, 0.02, LINES), span(c.t, LINES, FILL), left, c.t, c.t * 9, go > 0 && go < 1 ? 1 : 0);
     }

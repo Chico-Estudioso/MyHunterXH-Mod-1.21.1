@@ -65,9 +65,10 @@ public final class BarrierFx extends HatsuFx {
         }
         // Las que se quedan contigo.
         double ring = span(c.t, 0.30, 0.62), settle = smooth(span(c.t, 1.1, 1.6)), off = 1 - span(gone, -0.1, 0.4);
-        if (c.mine || ring <= 0 || off <= 0) return;
+        if (c.mine) off *= 1 - span(c.t, 1.6, 2.2); // a ti solo te pasan por delante al salir: no estorban para apuntar
+        if (ring <= 0 || off <= 0) return;
         for (int k = 0; k < 6; k++) {
-            double a = k * 1.0472 + c.t * (2.6 - 1.7 * settle), r = 0.98 - 0.20 * settle, y = 1.02 + 0.10 * Math.sin(c.t * 2 + k * 2) + (k % 2 == 0 ? 0.16 : -0.16);
+            double a = k * 1.0472 + c.t * (2.6 - 1.7 * settle), r = c.mine ? 1.35 : 0.98 - 0.20 * settle, y = 1.02 + 0.10 * Math.sin(c.t * 2 + k * 2) + (k % 2 == 0 ? 0.16 : -0.16);
             double[] way = {Math.sin(a), 0.10, Math.cos(a)}, p = {c.feet[0] + way[0] * r, c.feet[1] + y * snap(ring), c.feet[2] + way[2] * r};
             s.bone(MODEL, "plate", mul(facing(p, way, 0), scale(PX * 0.46 * snap(ring) * off)), tint, shine, 0.35 + 0.35 * Math.max(0, Math.sin(c.t * 3 - k)));
         }

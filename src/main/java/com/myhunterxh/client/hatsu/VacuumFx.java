@@ -86,6 +86,18 @@ public final class VacuumFx extends HatsuFx {
             else if (k % 4 == 1) puff(s, p, 0.30 * (0.3 + 0.7 * (1 - u)), 0xB0A590, k, 1 + (int) (u * 5));
             else streak(s, p, q, 0.035, k % 3 == 0 ? c.pale() : 0xFFFFFF, 0.75 * on);
         }
+        for (int k = 0; k < 6; k++) { // el embudo: seis brazos de viento que se enroscan hasta la boca
+            double turn = k * 1.0472 - c.t * 6.5;
+            for (int n = 0; n < 20; n++) {
+                double u = n / 20.0, v = (n + 1) / 20.0, d = 0.2 + (far - 1.2) * u * u, g = 0.2 + (far - 1.2) * v * v;
+                if (c.mine && d < 1.4) continue;
+                double[] p = spiral(mouth, aim, side, d, 0.07 + 0.30 * d, turn + 4.6 * u), q = spiral(mouth, aim, side, g, 0.07 + 0.30 * g, turn + 4.6 * v);
+                p[1] = Math.max(p[1], s.floor(p[0], p[2]) + 0.06);
+                q[1] = Math.max(q[1], s.floor(q[0], q[2]) + 0.06);
+                double w = 0.02 + 0.055 * v, lit = on * (0.65 + 0.35 * gulp) * (1 - 0.85 * u * u) * (0.55 + 0.45 * Math.sin(k * 2.1 + u * 9 + c.t * 11));
+                ribbon(s, p, q, w, plain(k % 2 == 0 ? c.vivid() : c.pale()), Math.max(0, lit) * 0.75);
+            }
+        }
         for (int n = 0; n < 3; n++) { // aros que se cierran en la boca
             double u = (c.t * 1.6 + n / 3.0) % 1, d = 0.25 + 2.7 * (1 - u), r = 0.16 + 0.95 * (1 - u);
             if (c.mine && d < 1.0) continue;
