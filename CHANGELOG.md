@@ -16,7 +16,7 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Ahora, las bestias que faltan, todas en el mismo PR; después, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe la primera bestia.
 
-## [0.117.0] — En preparación — Las bestias
+## [0.119.0] — En preparación — Las bestias
 
 - **El Grifo** ya tiene cuerpo: pico, pechera de plumas, garras delante, zarpas detrás y cola de león. Mira a golpes, salta, agarra y tapa con las alas.
 - Al fundirse contigo te cae encima, te clava de rodillas y te levantas con yelmo, gorguera, garras y cola.
@@ -36,6 +36,31 @@ habilidad nata, cuando el autor apruebe la primera bestia.
 - Mientras llevas puesta la cabeza de tu bestia, el casco de debajo no se dibuja. Sigue protegiendo igual.
 - No cambian el daño, las recargas ni a quién dan. Con `visuals_3d` apagado se ven como antes.
 - Todavía no se eligen al renacer: se prueban con `/hxh fusion <cuál> 100` (`grifo`, `dragon`, `cerbero`, `kukulkan`, `hidra`, `kraken` o `fenix`), y la J.
+
+## [0.118.0] — 2026-12-31 — Los iconos de los primeros meses
+
+**Los 48 iconos más antiguos del mod, dibujados de nuevo al nivel de los últimos.**
+
+- **El Teléfono y el Ordenador** ya no comparten dibujo: cada uno tiene el suyo.
+- **El Libro de Nen** pierde el recuadro gris, y **el Jenny**, el borde blanco. Siguen siendo tu libro de la mano roja y tu moneda de la espada y la granada.
+- **Las cartas de jefe** se leen de un vistazo: máscara, agujas, balón, mariposa, puño, gata y corona.
+- **Cada clase de carta tiene su marco:** dorado los jefes, azul las de utilidad, verde las bestias y rosa las cosméticas. En la mano y en el Libro.
+- **Las siete reliquias** estrenan dibujo. Antes usaban el de otros objetos: la de Hisoka era un dado.
+- También la Tarjeta, la Copa, el Perfil, el Libro de Cartas, los cristales de Nen, los talismanes, los viales, la pistola y cuatro efectos.
+
+## [0.117.0] — 2026-12-31 — La túnica, cuando tú digas
+
+**La túnica ya no se te pone nada más usarla. Píntala con calma, en las veces que quieras, y guárdala para siempre cuando te guste.**
+
+- **Mientras la pintas es un borrador.** Solo la ves tú, en el taller. Si pulsas Escape o sales de la partida, se guarda por donde ibas. La tela sigue en tu inventario.
+- **«Guardar para siempre»** te enseña cómo queda por delante y por detrás, y avisa de que ya no podrás cambiar el dibujo. Hasta que no lo confirmas, no se gasta ni se te pone.
+- **Después** puedes seguir cosiendo pegatinas, y quitártela y ponértela cuando quieras.
+- **Si ya tenías una,** puedes cambiarla una última vez y guardarla.
+- **La falda es de tela.** Se abre con la zancada, se queda atrás al correr, se levanta al caer y cae por delante al montar. Las piernas ya no la atraviesan.
+- **El cuello alto gira con la cabeza.** Antes se te salían las esquinas al mirar a un lado.
+- **La capa de Minecraft** va pegada a la espalda también cuando te inclinas, peleas o cargas un Hatsu.
+- La gente de tu clan se mueve igual con la suya.
+- En el taller, la última fila de pegatinas ya no tapa el texto.
 
 ## [0.116.0] — 2026-12-31 — Lo que llevas en la sangre
 
@@ -196,6 +221,20 @@ habilidad nata, cuando el autor apruebe la primera bestia.
 - **Es del color de tu aura**, y los demás jugadores lo ven igual que tú.
 - Con `visuals_3d` apagado, todo como antes. No cambia ningún número de daño, vida ni recarga.
 - Se prueba con `/hxh fusion pegaso 100` y la J. Todavía no se ofrece al renacer.
+
+## [0.105.0] — 2026-12-27 — La Caldera
+
+**Una montaña que se sube y, dentro, un pueblo con una fábrica encendida. Hay una en cada mundo, a unos 1700 bloques del centro.**
+
+- **Desde fuera solo se ve el humo.** Se entra por el sendero de la cumbre, por la cueva del río o por el túnel del tren, que tiene la reja echada y se abre desde dentro.
+- **Dentro vive gente:** obreros, vecinas, quien lleva la taberna, el taller donde hacen brazos nuevos y el primer autómata. Hablan de lo que ven, y uno de ellos sabe qué pasó en el taller de las mafias.
+- **La Prensa:** tres piezas iguales de la misma nota se convierten en una de la nota siguiente, hasta la S. Sirve con partes de caza, sangre y carne. Cinco veces al día, y dos más si le echas carbón.
+- **Dos tiendas nuevas:** el mercado, con lo que hace falta para construir máquinas, y la comida.
+- **El GPS del Teléfono la encuentra** cuando alguien te habla de ella: una periodista, su gente o las máquinas del taller.
+- **Los autómatas llevan el sello de la fábrica en el pecho.** Allí se lo dicen.
+- **Solo sale en terreno sin explorar.** En una partida ya empezada puede que ese sitio esté hecho: entonces el GPS lo dice.
+- El vial de cristal dice ya para qué sirve: se llena de tu aura con Ren o, a los vampiros, de sangre al vencer.
+- Dentro del pueblo no aparecen enemigos. Para probarla: `/hxh caldera [prensa]`.
 
 ## [0.104.0] — 2026-12-27 — Los Hatsus de nacimiento
 

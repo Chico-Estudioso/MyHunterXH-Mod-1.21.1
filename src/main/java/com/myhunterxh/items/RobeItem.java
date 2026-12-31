@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-/** Una túnica sin pintar. Al usarla se queda para siempre en el vestuario, y se abre el taller. Con una ya puesta solo abre el taller. */
+/** Una túnica sin pintar. Usarla abre el taller; se gasta, y se pone, al guardarla para siempre. Ver {@link Robes#save}. */
 public class RobeItem extends DescribedItem {
 
     public RobeItem(Properties properties) {
@@ -18,10 +18,7 @@ public class RobeItem extends DescribedItem {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        if (player instanceof ServerPlayer p && Robes.give(p)) {
-            player.getItemInHand(hand).shrink(1);
-            p.displayClientMessage(Component.translatable("robe.myhunterxh.first"), true);
-        }
+        if (player instanceof ServerPlayer p) Robes.open(p);
         return InteractionResultHolder.success(player.getItemInHand(hand));
     }
 }

@@ -234,7 +234,7 @@ Las incursiones serían la puerta al Sin Nombre, no otro sistema al lado.
 | **4** | Escuadrones, aura de grupo y botín | No | Mediana |
 | **5** | Puente, fortaleza, bosque y cuartel | No | Grande |
 | **6** | Creador de personaje y las cinco razas, con su ventaja y su desventaja | Solo el aspecto | Grande |
-| **6b** | [La Caldera](DISENO-LA-CALDERA.md): una montaña con una fábrica dentro. Añadida el 2026-12-26 | Solo la máquina | Grande |
+| **6b** | [La Caldera](DISENO-LA-CALDERA.md): una montaña con una fábrica dentro. Añadida el 2026-12-26. El paso 1, hecho | Solo la máquina | Grande |
 | **7** | Tu origen: visión, pistas y aldea. Primero la humana entera, y con esa plantilla las demás | Las formas | Muy grande |
 | **8** | Mejorar tu cuerpo | No | Mediana |
 | **9** | Último acto e incursiones | Algo | Grande |

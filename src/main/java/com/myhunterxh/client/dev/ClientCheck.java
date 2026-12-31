@@ -7,6 +7,7 @@ import com.myhunterxh.boss.BossArena;
 import com.myhunterxh.boss.BossMode;
 import com.myhunterxh.boss.Bosses;
 import com.myhunterxh.boss.fight.BossBrain;
+import com.myhunterxh.caldera.Press;
 import com.myhunterxh.client.GroundWait;
 import com.myhunterxh.client.NenCombatBar;
 import com.myhunterxh.client.clash.ClientClash;
@@ -27,6 +28,9 @@ import com.myhunterxh.client.screen.ClanScreen;
 import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.dimension.Landing;
 import net.minecraft.Util;
+import net.minecraft.client.multiplayer.PlayerInfo;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.nbt.CompoundTag;
 import com.myhunterxh.client.screen.ColiseumScreen;
 import com.myhunterxh.client.screen.HuntmasterScreen;
@@ -47,6 +51,7 @@ import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.happening.Talk;
 import com.myhunterxh.network.ActivateHatsuPacket;
+import com.myhunterxh.network.OpenPressPacket;
 import com.myhunterxh.network.PhoneActionPacket;
 import com.myhunterxh.hatsu.CastAnim;
 import com.myhunterxh.hunt.Trick;
@@ -96,6 +101,7 @@ import com.myhunterxh.expedition.WallCall;
 import com.myhunterxh.network.ExpeditionSyncPacket;
 import com.myhunterxh.network.OpenContinentMapPacket;
 import com.myhunterxh.network.PartyPacket;
+import com.myhunterxh.network.PressActionPacket;
 import com.myhunterxh.network.StartCastPacket;
 import com.myhunterxh.network.StopCastPacket;
 import com.myhunterxh.race.birth.BirthHatsu;
@@ -127,6 +133,7 @@ import com.myhunterxh.network.HuntSyncPacket;
 import com.myhunterxh.network.OpenGroundPacket;
 import com.myhunterxh.network.OpenHarvestPacket;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import com.myhunterxh.client.screen.AchievementsScreen;
 import com.myhunterxh.client.screen.AlchemyTableScreen;
@@ -153,6 +160,7 @@ import com.myhunterxh.client.screen.NenGuideScreen;
 import com.myhunterxh.client.screen.NenRevealScreen;
 import com.myhunterxh.client.screen.OfferingScreen;
 import com.myhunterxh.client.screen.PieceScreen;
+import com.myhunterxh.client.screen.PressScreen;
 import com.myhunterxh.client.screen.RaceScreen;
 import com.myhunterxh.client.screen.RoleSelectScreen;
 import com.myhunterxh.client.screen.ShopScreen;
@@ -209,7 +217,6 @@ import com.myhunterxh.robe.RobeMotif;
 import com.myhunterxh.robe.RobePalette;
 import com.myhunterxh.robe.RobeState;
 import com.myhunterxh.robe.RobeZone;
-import com.myhunterxh.robe.Robes;
 import com.myhunterxh.robe.Sticker;
 import com.myhunterxh.client.screen.RobeScreen;
 import com.myhunterxh.hatsu.element.Elements;
@@ -281,6 +288,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.WorldOptions;
+import java.lang.reflect.Field;
 import java.util.Optional;
 import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings;
 import net.minecraft.world.level.levelgen.WorldDimensions;
@@ -347,6 +355,8 @@ public final class ClientCheck {
     private static int waited;
     private static int total;
     private static ArmorStand camera;
+    /** Lo que hay que repetir en cada tick mientras dure. */
+    private static Runnable eachTick;
 
     private ClientCheck() {}
 
@@ -364,6 +374,8 @@ public final class ClientCheck {
             finish(mc);
             return;
         }
+        if (eachTick != null && mc.player != null) eachTick.run();
+        if (mc.screen != null) mc.getToasts().clear(); // un aviso de receta taparía la esquina
         if (mc.level == null || mc.player == null) {
             if (ConnectedCheck.isOn()) ConnectedCheck.outside(mc);
             else if (!creating && mc.getOverlay() == null && mc.screen != null && total > 40) {
@@ -505,7 +517,13 @@ public final class ClientCheck {
         });
     }
 
-    private static boolean does(String part) { return ALL || PART.equals(part); }
+    /** Las partes en que se reparten las fotos. La CI lee esta línea para saber cuáles hay (.github/que-probar.sh). */
+    private static final List<String> PARTS = List.of("pantallas", "mundo", "edificios", "guaridas", "hatsus", "lanzados", "cuerpo", "mente", "bestias", "cierre");
+
+    private static boolean does(String part) {
+        if (!PARTS.contains(part)) error("«" + part + "» no está en PARTS, y la CI no la haría");
+        return ALL || PART.equals(part);
+    }
 
     /** Segundos entre llegar a un sitio nuevo y cerrar la partida, una vuelta con cada uno: cambia lo que queda a medio generar. */
     private static final int[] LEAVE_AFTER = {1, 3, 6, 10, 14, 18};
@@ -1508,6 +1526,7 @@ public final class ClientCheck {
             then(1, () -> mc.setScreen(null));
         }
         then(1, () -> server(p -> { Races.become(p, Race.HUMANA, HunterClan.NONE); p.setHealth(p.getMaxHealth()); }));
+        screen(mc, "objetos", () -> new IconWall(0));
         screen(mc, "libro", () -> new CardBookScreen(0, "mirror"));
         then(1, () -> server(p -> {
             INenCapability cap = NenCapabilityProvider.get(p);
@@ -1555,6 +1574,7 @@ public final class ClientCheck {
         robe(mc);
         races(mc);
         pieces(mc);
+        caldera(mc);
         births(mc);
         // Los siete jefes en su arena, cada uno con un ataque a punto de caer.
         String[][] shots = {{"illumi", "needle_fan"}, {"illumi", "shadow_needle"}, {"hisoka", "feint"}, {"razor", "serve"},
@@ -2051,14 +2071,19 @@ public final class ClientCheck {
     /** Tiempo que se le da a dibujar todo lo que se ve: aquí no hay tarjeta gráfica. */
     static final int DRAW_WAIT = 20 * 45;
 
-    /** ¿Lleva un segundo sin tener nada pendiente de dibujar? A veces se queda sin trabajo un instante antes de acabar. */
+    /**
+     * ¿Lleva un segundo sin tener nada pendiente de dibujar? A veces se queda sin trabajo un instante antes de acabar. Y mientras el juego no
+     * sabe qué trozos se ven tampoco tiene trabajo: con la máquina ocupada en generar terreno, las fotos salían con el cielo y nada debajo.
+     */
     static BooleanSupplier drawn(Minecraft mc) {
         int[] calm = {0};
         return () -> {
-            calm[0] = mc.levelRenderer.hasRenderedAllSections() ? calm[0] + 1 : 0;
+            calm[0] = mc.levelRenderer.hasRenderedAllSections() && isGroundDrawn(mc) ? calm[0] + 1 : 0;
             return calm[0] >= 20;
         };
     }
+
+    static boolean isGroundDrawn(Minecraft mc) { return mc.levelRenderer.countRenderedSections() > 0; }
 
     /** A cuántos bloques de un sitio se puede aparecer. */
     private static final int AWAY = 130;
@@ -2273,7 +2298,7 @@ public final class ClientCheck {
 
     private static HunterPhoneScreen phone() {
         return new HunterPhoneScreen("gon,netero", "", "gon,killua,hisoka",
-                "FF6FCF6FEl Examen del Cazador\nLlama a Killua Zoldyck para que venga. Pasa su prueba y te enseñará tu primer Hatsu.");
+                "FF6FCF6FEl Examen del Cazador\nLlama a Killua Zoldyck para que venga. Pasa su prueba y te enseñará tu primer Hatsu.", true);
     }
 
     /** Los instructores: sin prueba, con ella, enseñando, cerrados, y en la agenda conocidos y por conocer. */
@@ -2397,8 +2422,7 @@ public final class ClientCheck {
         // Los mismos, con la túnica de quien fundó el clan.
         then(1, () -> server(p -> {
             RobeState robe = NenCapabilityProvider.get(p).robe();
-            robe.give();
-            robe.setDesign(painted(RobeCut.HAIR).design());
+            dress(robe, painted(RobeCut.HAIR));
             robe.share(true);
         }));
         then(5, () -> look(mc, new Vec3(2, 2.6, -5), new Vec3(3, 1.4, -14)));
@@ -2848,11 +2872,10 @@ public final class ClientCheck {
         then(1, () -> server(p -> {
             for (EquipmentSlot s : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) p.setItemSlot(s, ItemStack.EMPTY);
             RobeState robe = NenCapabilityProvider.get(p).robe();
-            robe.give();
-            robe.setDesign(painted(RobeCut.HAIR).design());
+            dress(robe, painted(RobeCut.HAIR));
             robe.wear(true);
         }));
-        then(10, () -> photo(mc, name + "tunica"));
+        then(25, () -> photo(mc, name + "tunica")); // la túnica se manda una vez por segundo
         then(1, () -> server(p -> {
             NenCapabilityProvider.get(p).robe().wear(false);
             p.setNoGravity(true); // colgado en el aire: cayendo, la cámara llega siempre tarde
@@ -3064,15 +3087,36 @@ public final class ClientCheck {
         return d;
     }
 
+    /** Le pone una capa de Minecraft, que en la CI nadie tiene. El dibujo da igual: es para ver si sigue a la espalda. */
+    private static void cape(AbstractClientPlayer p) {
+        try {
+            PlayerInfo info = Minecraft.getInstance().getConnection().getPlayerInfo(p.getUUID());
+            PlayerSkin was = info.getSkin();
+            PlayerSkin with = new PlayerSkin(was.texture(), was.textureUrl(), ResourceLocation.withDefaultNamespace("textures/block/red_wool.png"), was.elytraTexture(), was.model(), was.secure());
+            Field skin = PlayerInfo.class.getDeclaredField("skinLookup");
+            skin.setAccessible(true);
+            skin.set(info, (Supplier<PlayerSkin>) () -> with);
+        } catch (ReflectiveOperationException e) {
+            error("No se le puede poner una capa: " + e);
+        }
+    }
+
+    /** La guarda para siempre con ese dibujo, aunque ya tuviera otra. */
+    private static void dress(RobeState robe, RobeDraft d) {
+        robe.reopen();
+        robe.setDraft(d.design());
+        robe.seal();
+    }
+
     /** El vestuario, y la túnica puesta en el mundo haciendo de todo: si algo atraviesa la tela, se ve aquí. */
     private static void robe(Minecraft mc) {
         then(1, () -> { inside(mc); mc.setScreen(new RobeScreen().at(RobeScreen.Tab.WARDROBE, RobeZone.BODY, null, 0).without()); });
         then(8, () -> photo(mc, "gui-tunica-sin"));
         then(1, () -> mc.setScreen(null));
         then(1, () -> server(p -> {
-            Robes.give(p);
-            for (Sticker s : Sticker.values()) if (s != Sticker.MERUEM && s != Sticker.HONDURA) NenCapabilityProvider.get(p).robe().earn(s);
-            NenCapabilityProvider.get(p).robe().setDesign(painted(RobeCut.FACE).design());
+            RobeState robe = NenCapabilityProvider.get(p).robe();
+            for (Sticker s : Sticker.values()) if (s != Sticker.MERUEM && s != Sticker.HONDURA) robe.earn(s);
+            dress(robe, painted(RobeCut.FACE));
             p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.DIAMOND_HELMET));
             p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE));
         }));
@@ -3082,8 +3126,10 @@ public final class ClientCheck {
         screen(mc, "tunica-manga", () -> new RobeScreen().at(RobeScreen.Tab.MOTIF, RobeZone.RIGHT_SLEEVE, painted(RobeCut.HAIR), 90));
         screen(mc, "tunica-pegatinas", () -> new RobeScreen().at(RobeScreen.Tab.STICKERS, RobeZone.BODY, painted(RobeCut.FACE), 180));
         screen(mc, "tunica-ver", () -> new RobeScreen().at(RobeScreen.Tab.WARDROBE, RobeZone.BODY, painted(RobeCut.FACE), 20));
-        // En el mundo, con la armadura encima y sin ella.
-        then(4, () -> outside(mc, 0.9, 1.3, 2.2));
+        screen(mc, "tunica-preguntar", () -> new RobeScreen().at(RobeScreen.Tab.PAINT, RobeZone.BODY, painted(RobeCut.FACE), 0).asking());
+        screen(mc, "tunica-guardada", () -> new RobeScreen().at(RobeScreen.Tab.STICKERS, RobeZone.BODY, painted(RobeCut.FACE), 150).sealed());
+        // En el mundo, con la armadura encima y sin ella. Con el aura apagada, que taparía la tela.
+        then(4, () -> { outside(mc, 0.9, 1.3, 2.2); server(p -> { Stances.off(p, NenCapabilityProvider.get(p)); NenCapabilityProvider.sync(p); }); });
         then(6, () -> photo(mc, "tunica-con-armadura"));
         then(1, () -> server(p -> NenCapabilityProvider.get(p).robe().hide(EnumSet.of(RobeExtra.HELMET, RobeExtra.CHEST))));
         then(25, () -> photo(mc, "tunica-delante"));
@@ -3091,16 +3137,24 @@ public final class ClientCheck {
         then(4, () -> photo(mc, "tunica-detras"));
         then(1, () -> { outside(mc, 2.2, 1.2, 0.8); mc.options.keyShift.setDown(true); });
         then(8, () -> photo(mc, "tunica-agachado"));
-        then(1, () -> { mc.options.keyShift.setDown(false); mc.options.keyUp.setDown(true); });
-        then(9, () -> { outside(mc, 2.2, 1.2, 0.8); photo(mc, "tunica-andando"); });
-        then(2, () -> { outside(mc, 2.2, 1.2, 0.8); photo(mc, "tunica-andando-2"); });
-        then(1, () -> mc.options.keyUp.setDown(false));
+        then(1, () -> { mc.options.keyShift.setDown(false); stroll(mc, 2.2, 1.2, 0.8); });
+        then(14, () -> strolling(mc, "tunica-andando"));
+        then(6, () -> strolling(mc, "tunica-andando-2")); // media zancada después: la otra pierna
+        then(1, () -> eachTick = null);
+        // El cuello, con la cabeza girada: es donde antes asomaban las esquinas. Y la capa de Minecraft, que va aparte.
+        then(12, () -> { outside(mc, 1.0, 1.9, 1.5); mc.player.yBodyRot = mc.player.yBodyRotO = mc.player.getYRot() - 48; });
+        then(1, () -> { mc.player.yBodyRot = mc.player.yBodyRotO = mc.player.getYRot() - 48; photo(mc, "tunica-cuello"); });
+        then(1, () -> { cape(mc.player); stroll(mc, -1.6, 1.3, -1.9); });
+        then(14, () -> strolling(mc, "tunica-capa-andando"));
+        then(1, () -> eachTick = null);
         for (CastFocus focus : List.of(CastFocus.PALMS, CastFocus.GROUND, CastFocus.SKY)) {
             then(12, () -> { outside(mc, 1.3, 1.3, 2.0); pose(mc, Phase.CHARGE, focus, NenType.TRANSMUTER, 60); });
             then(24, () -> photo(mc, "tunica-carga-" + focus.name().toLowerCase(java.util.Locale.ROOT)));
+            then(1, () -> outside(mc, -1.9, 1.3, -1.6));
+            then(3, () -> photo(mc, "tunica-carga-detras-" + focus.name().toLowerCase(java.util.Locale.ROOT)));
             then(1, () -> pose(mc, Phase.STOP, focus, NenType.TRANSMUTER, 0));
         }
-        then(12, () -> server(p -> NenCapabilityProvider.get(p).robe().setDesign(painted(RobeCut.EYES).design())));
+        then(12, () -> server(p -> dress(NenCapabilityProvider.get(p).robe(), painted(RobeCut.EYES))));
         then(25, () -> { outside(mc, 0.5, 1.7, 1.4); photo(mc, "tunica-ojos"); });
         // En primera persona, la manga.
         then(1, () -> { inside(mc); mc.player.getInventory().selected = 8; });
@@ -3109,6 +3163,7 @@ public final class ClientCheck {
             RobeState robe = NenCapabilityProvider.get(p).robe();
             robe.wear(false);
             robe.hide(Set.of());
+            Stances.rest(p, NenCapabilityProvider.get(p));
             p.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
             p.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
         }));
@@ -3206,6 +3261,40 @@ public final class ClientCheck {
         }));
         then(1, () -> { inside(mc); mc.player.getInventory().selected = 0; });
         then(12, () -> { if (!NenCapabilityProvider.get(mc.player).race().worn().isEmpty()) error("Al volver a ser humano se queda las piezas de otra raza"); });
+    }
+
+    /** La gente de La Caldera de cerca, y la Prensa: sin nada, con qué prensar, a media prensada y sin más veces por hoy. */
+    private static void caldera(Minecraft mc) {
+        ListTag[] had = new ListTag[1];
+        then(1, () -> server(p -> {
+            had[0] = p.getInventory().save(new ListTag());
+            p.setGameMode(GameType.SURVIVAL);
+            p.getInventory().clearContent();
+            clearStage(p);
+            p.level().setBlockAndUpdate(p.blockPosition().offset(0, 0, 3), ModBlocks.CALDERA_PRESS.get().defaultBlockState());
+            List<EntityType<WorldNpcEntity>> folk = List.of(ModWorldNpcs.CALDERA_OBRERO.get(), ModWorldNpcs.CALDERA_VECINA.get(), ModWorldNpcs.CALDERA_REMENDADA.get(), ModWorldNpcs.CALDERA_AUTOMATA.get());
+            for (int i = 0; i < folk.size(); i++) npc(p, folk.get(i), i * 1.4 - 2.1, 4.6, 180, AbstractNenNpc.Posture.NONE);
+        }));
+        then(20, () -> look(mc, new Vec3(0, 2.1, 0.2), new Vec3(0, 0.95, 4)));
+        then(12, () -> photo(mc, "caldera-gente"));
+        screen(mc, "prensa-vacia", () -> new PressScreen(new OpenPressPacket(5, 2, false)));
+        then(1, () -> { inside(mc); server(Press::stock); });
+        then(12, () -> server(Press::open));
+        then(14, () -> { if (!(mc.screen instanceof PressScreen)) error("La Prensa no se abre"); });
+        then(1, () -> photo(mc, "gui-prensa"));
+        then(1, () -> PacketDistributor.sendToServer(new PressActionPacket(Press.piles(mc.player).getFirst().id())));
+        then(9, () -> photo(mc, "gui-prensa-golpe"));
+        then(20, () -> server(p -> { p.getInventory().add(HuntPartItem.create(PartKind.FANG, "minecraft:wolf", Grade.A, 64)); while (Press.press(p, Press.piles(p).getFirst().id()) || Press.coal(p)) { } Press.open(p); }));
+        then(16, () -> photo(mc, "gui-prensa-cansada"));
+        then(1, () -> mc.setScreen(null));
+        screen(mc, "tienda-caldera", () -> new ShopScreen("caldera"));
+        then(1, () -> server(p -> {
+            clearStage(p);
+            for (var e : p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(16))) e.discard();
+            p.getInventory().load(had[0]);
+            p.setGameMode(GameType.CREATIVE);
+        }));
+        then(1, () -> { inside(mc); mc.player.getInventory().selected = 0; });
     }
 
     /** Los seis Hatsus de nacimiento: su pestaña, dormido y despierto, la barra con lo que cuesta cada uno, y los seis en marcha. */
@@ -3319,8 +3408,7 @@ public final class ClientCheck {
 
     private static void screen(Minecraft mc, String name, Supplier<Screen> open) {
         then(4, () -> mc.setScreen(open.get()));
-        then(14, () -> { mc.getToasts().clear(); }); // un aviso de receta taparía la esquina
-        then(1, () -> photo(mc, "gui-" + name));
+        then(15, () -> photo(mc, "gui-" + name));
         then(1, () -> mc.setScreen(null));
     }
 
@@ -3379,6 +3467,20 @@ public final class ClientCheck {
         camera.yBodyRot = camera.yBodyRotO = yaw;
         mc.options.setCameraType(CameraType.FIRST_PERSON);
         mc.setCameraEntity(camera);
+    }
+
+    /** Echa a andar hacia delante con la cámara a su lado. Las teclas no sirven: con la cámara fuera, el juego no las escucha. */
+    private static void stroll(Minecraft mc, double dx, double dy, double dz) {
+        eachTick = () -> {
+            Vec3 ahead = Vec3.directionFromRotation(0, mc.player.getYRot()).scale(0.2);
+            mc.player.setDeltaMovement(ahead.x, mc.player.getDeltaMovement().y, ahead.z);
+            outside(mc, dx, dy, dz);
+        };
+    }
+
+    private static void strolling(Minecraft mc, String name) {
+        if (mc.player.walkAnimation.speed() < 0.3F) error("En " + name + " no se anda");
+        photo(mc, name);
     }
 
     // ── Fotos ─────────────────────────────────────────────────────────────────

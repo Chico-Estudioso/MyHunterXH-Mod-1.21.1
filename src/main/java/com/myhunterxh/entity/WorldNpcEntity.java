@@ -1,5 +1,7 @@
 package com.myhunterxh.entity;
 
+import com.myhunterxh.caldera.Folk;
+import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.entity.ai.FleeGoal;
 import com.myhunterxh.entity.ai.HeedGoal;
@@ -54,6 +56,8 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
     private int alarmedUntil;
     /** El grupo con el que va, si va con alguno. No se guarda: al cerrar se recogen. */
     private Band squad;
+    /** Su oficio, si vive en una Caldera. Su pueblo lo pone y lo recoge, así que tampoco se guarda. */
+    private Folk folk;
 
     public WorldNpcEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -76,9 +80,9 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
     public int echo() { return entityData.get(ECHO); }
     public void setEcho(boolean greater) { entityData.set(ECHO, (byte) (greater ? 2 : 1)); }
 
-    /** Los ecos no se guardan con el mundo: si te alejas o cierras, se van. */
+    /** Ni los ecos ni la gente de una Caldera se guardan con el mundo: si te alejas o cierras, se van. */
     @Override
-    public boolean shouldBeSaved() { return echo() == 0 && super.shouldBeSaved(); }
+    public boolean shouldBeSaved() { return echo() == 0 && folk == null && super.shouldBeSaved(); }
 
     /** Ataca a los jugadores en cuanto los ve. */
     public boolean isHostile() {
@@ -94,6 +98,8 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
 
     public Band squad() { return squad; }
     public void setSquad(Band squad) { this.squad = squad; }
+    public Folk folk() { return folk; }
+    public void setFolk(Folk folk) { this.folk = folk; }
 
     /** No pelea nunca, ni aunque le peguen: gente corriente y quien vende. */
     public boolean isCivilian() {
@@ -208,6 +214,10 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         // Los figurantes de un combate de historia no atienden la tienda.
         if (com.myhunterxh.story.StoryEncounters.belongsToStory(this)) return InteractionResult.PASS;
+        if (Folk.isLocal(getType())) {
+            if (folk != null && hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer sp) Towns.talk(sp, this, folk);
+            return InteractionResult.sidedSuccess(level().isClientSide());
+        }
         ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(getType());
         String vendor = vendor();
         if (vendor != null && !level().isClientSide() && Happenings.isMerchant(this)) {
@@ -225,7 +235,8 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
             case "aldeano_cazador", "periodista", "estudiante_medicina" -> true;
             default -> false;
         };
-        if (civilian && hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer sp && com.myhunterxh.company.Clans.invite(sp, this)) return InteractionResult.SUCCESS;
+        if (civilian && hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer sp
+                && (key.getPath().equals("periodista") && Towns.rumor(sp, this) || com.myhunterxh.company.Clans.invite(sp, this))) return InteractionResult.SUCCESS;
         return super.mobInteract(player, hand);
     }
 

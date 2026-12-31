@@ -10,7 +10,7 @@ import java.util.Set;
 /** Recorre un plano a pie desde fuera: dice si queda alguien metido en una pared, flotando o donde no se puede llegar. */
 public final class SiteWalk {
 
-    private static final String OPEN = "(.*carpet|.*_door|.*fence_gate|ladder|.*torch|.*banner|.*sign|.*rail|.*pressure_plate|.*button|water|cobweb"
+    private static final String OPEN = "(.*carpet|.*_door|.*fence_gate|ladder|lever|.*torch|.*banner|.*sign|.*rail|.*pressure_plate|.*button|water|cobweb"
             + "|short_grass|fern|dead_bush|poppy|allium|.*tulip|cornflower|.*sapling|vine|air|lily_pad|snow|tripwire.*)";
     private static final String LOW = "(.*fence|.*wall|.*pane|iron_bars|.*fence_gate)";
 

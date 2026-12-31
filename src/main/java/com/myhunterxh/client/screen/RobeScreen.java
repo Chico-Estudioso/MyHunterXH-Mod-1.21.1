@@ -16,7 +16,9 @@ import com.myhunterxh.robe.RobePalette;
 import com.myhunterxh.robe.RobePattern;
 import com.myhunterxh.robe.RobeState;
 import com.myhunterxh.robe.RobeZone;
+import com.myhunterxh.robe.Robes;
 import com.myhunterxh.robe.Sticker;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -35,17 +37,24 @@ import java.util.Set;
 
 /**
  * El vestuario: el taller donde se pinta la túnica, sus motivos, sus pegatinas y qué se enseña de lo que se lleva puesto. La figura
- * de la izquierda es el propio jugador con lo que se está pintando. Se guarda solo al cerrar.
+ * de la izquierda es el propio jugador con lo que se está pintando. Se cierre como se cierre queda el borrador; ponérsela pide confirmar
+ * que se guarda para siempre, y desde ahí solo cambian las pegatinas.
  */
 public class RobeScreen extends NenScreen {
 
     private static final int W = 456, H = 252;
-    private static final int STAGE_W = 112, STAGE_H = 150;
+    private static final int STAGE_W = 112, STAGE_H = 138;
     private static final int ART_X = 126, ART_Y = 61, ART_W = 202, ART_H = 184;
     private static final int SIDE_X = 334, SIDE_W = 114;
     private static final int INK_W = 14, INK_H = 11;
-    private static final int GRID = 22, GRID_COLS = 5;
+    /** En la columna de la izquierda, bajo la figura: los cortes y, a partir de ahí, los botones. */
+    private static final int CUTS_Y = 169;
+    /** En la pregunta, el texto y sus dos botones. */
+    private static final int ASK_X = 232, ASK_W = 214;
+    private static final int GRID = 19, GRID_COLS = 6, GRID_ROWS = Math.ceilDiv(Sticker.values().length, GRID_COLS);
     private static final int ROW_H = 19;
+    /** Cada cuánto se manda el borrador mientras se pinta, por si el juego se cierra de golpe. En ticks. */
+    private static final int KEEP = 200;
 
     public enum Tab { PAINT, MOTIF, STICKERS, WARDROBE }
 
@@ -66,6 +75,13 @@ public class RobeScreen extends NenScreen {
     private RobeZone zone = RobeZone.BODY;
     private RobeDraft draft;
     private boolean owned, worn, shared;
+    /** ¿Se puede pintar? Hasta que se guarda para siempre, con la tela encima. */
+    private boolean open;
+    /** Con la pregunta delante, y con el sí ya dicho. */
+    private boolean asking, forever;
+    /** Cómo estaba al abrir, y lo último que sabe el servidor. */
+    private RobeDesign started, kept;
+    private int sinceKept;
     /** ¿Hay un clan al que vestir? */
     private boolean clan;
     private final Set<RobeExtra> hidden = EnumSet.noneOf(RobeExtra.class);
@@ -86,7 +102,7 @@ public class RobeScreen extends NenScreen {
         super(tr("title"));
         INenCapability cap = ClientNenData.localPlayer();
         if (cap == null) {
-            draft = new RobeDraft(RobeDesign.BLANK);
+            draft = new RobeDraft(started = kept = RobeDesign.BLANK);
             return;
         }
         RobeState robe = cap.robe();
@@ -95,7 +111,8 @@ public class RobeScreen extends NenScreen {
         shared = robe.isShared();
         clan = robe.hasClan();
         hidden.addAll(robe.hidden());
-        draft = new RobeDraft(robe.design());
+        open = Robes.canPaint(Minecraft.getInstance().player);
+        draft = new RobeDraft(started = kept = robe.draft());
     }
 
     /** Para las fotos: en esa pestaña y con ese dibujo. */
@@ -103,8 +120,22 @@ public class RobeScreen extends NenScreen {
         tab = t;
         zone = z;
         if (d != null) draft = d;
+        started = kept = draft.design();
         turn = turned;
-        owned = worn = clan = true;
+        owned = worn = clan = open = true;
+        return this;
+    }
+
+    /** Para las fotos: como quien ya la guardó para siempre. */
+    public RobeScreen sealed() {
+        open = false;
+        return this;
+    }
+
+    /** Para las fotos: con la pregunta delante. */
+    public RobeScreen asking() {
+        owned = worn = false;
+        asking = true;
         return this;
     }
 
@@ -116,7 +147,7 @@ public class RobeScreen extends NenScreen {
 
     /** Para las fotos: como quien todavía no tiene túnica. */
     public RobeScreen without() {
-        owned = worn = clan = false;
+        owned = worn = clan = open = false;
         return this;
     }
 
@@ -125,7 +156,9 @@ public class RobeScreen extends NenScreen {
     private int left() { return (this.width - W) / 2; }
     private int top() { return (this.height - H) / 2; }
     private int sideX() { return left() + SIDE_X; }
-    private Tab tab() { return owned ? tab : Tab.WARDROBE; }
+    /** Las que tocan: ya guardada, la tela no se vuelve a pintar. */
+    private List<Tab> shownTabs() { return owned && !open ? List.of(Tab.STICKERS, Tab.WARDROBE) : List.of(Tab.values()); }
+    private Tab tab() { return !owned && !open ? Tab.WARDROBE : shownTabs().contains(tab) ? tab : Tab.STICKERS; }
 
     // ── El lienzo ─────────────────────────────────────────────────────────────
 
@@ -212,23 +245,34 @@ public class RobeScreen extends NenScreen {
         int l = left(), t = top();
         frame(g, l, t, W, H, this.title, closeLabel(), mouseX, mouseY);
 
-        // La figura: lo que se ve aquí es lo que verán los demás.
         cap.robe().hide(hidden);
-        RobeLooks.tryOn(owned && (tab() != Tab.WARDROBE || worn) ? draft.design() : null, tab() != Tab.WARDROBE);
+        if (asking) {
+            question(g, mouseX, mouseY);
+            drawActs(g, mouseX, mouseY);
+            super.render(g, mouseX, mouseY, partial);
+            return;
+        }
+
+        // La figura: pintando, cómo va quedando; en «Qué se ve», lo que ven los demás ahora mismo.
+        RobeLooks.tryOn(tab() != Tab.WARDROBE ? draft.design() : !owned || !worn ? null : open ? cap.robe().design() : draft.design(), tab() != Tab.WARDROBE);
         stage(g, l + 8, t + 27, STAGE_W, STAGE_H, cap.auraColor());
         NenUI.playerTurned(g, l + 8, t + 27, l + 8 + STAGE_W, t + 27 + STAGE_H, 60, turn);
         Component hint = tr("turn");
         g.drawString(this.font, hint, l + 8 + (STAGE_W - this.font.width(hint)) / 2, t + 29, 0x60FFFFFF, false);
 
         List<Component> names = new ArrayList<>();
-        for (Tab one : Tab.values()) names.add(tr("tab." + one.name().toLowerCase(Locale.ROOT)));
-        tabs(g, names, tab().ordinal(), l + ART_X, t + 27, SIDE_X + SIDE_W - ART_X + 2, mouseX, mouseY);
+        for (Tab one : shownTabs()) names.add(tr("tab." + one.name().toLowerCase(Locale.ROOT)));
+        tabs(g, names, shownTabs().indexOf(tab()), l + ART_X, t + 27, SIDE_X + SIDE_W - ART_X + 2, mouseX, mouseY);
         if (tab() == Tab.WARDROBE) {
             wardrobe(g, cap, me, mouseX, mouseY);
         } else {
-            List<Component> cuts = new ArrayList<>();
-            for (RobeCut c : RobeCut.values()) cuts.add(Component.translatable(c.key()));
-            tabs(g, cuts, draft.cut().ordinal(), l + 8, t + 181, STAGE_W + 2, mouseX, mouseY);
+            if (open) {
+                List<Component> cuts = new ArrayList<>();
+                for (RobeCut c : RobeCut.values()) cuts.add(Component.translatable(c.key()));
+                tabs(g, cuts, draft.cut().ordinal(), l + 8, t + CUTS_Y, STAGE_W + 2, mouseX, mouseY);
+            } else {
+                lines(g, tr("sealed"), l + 8, t + CUTS_Y, STAGE_W, 3, DIM);
+            }
             zones(g, mouseX, mouseY);
             art(g, mouseX, mouseY);
             switch (tab()) {
@@ -239,6 +283,24 @@ public class RobeScreen extends NenScreen {
         }
         drawActs(g, mouseX, mouseY);
         super.render(g, mouseX, mouseY, partial);
+    }
+
+    /** Antes de guardarla para siempre: cómo queda por delante y por detrás, y qué significa. Escape vuelve a pintar. */
+    private void question(GuiGraphics g, int mouseX, int mouseY) {
+        int l = left(), t = top(), w = 104, h = 196;
+        INenCapability cap = ClientNenData.localPlayer();
+        RobeLooks.tryOn(draft.design(), true);
+        for (int i = 0; i < 2; i++) {
+            int x = l + 10 + i * (w + 4);
+            stage(g, x, t + 30, w, h, cap == null ? GOLD : cap.auraColor());
+            NenUI.playerTurned(g, x, t + 30, x + w, t + 30 + h, 74, i == 0 ? -20 : 160);
+            Component side = tr(i == 0 ? "face.front" : "face.back");
+            g.drawString(this.font, side, x + (w - this.font.width(side)) / 2, t + 30 + h + 5, DIM, false);
+        }
+        int x = l + ASK_X, y = lines(g, tr("ask.title"), x, t + 34, ASK_W, 2, GOLD) + 6;
+        y = lines(g, tr("ask.forever"), x, y, ASK_W, 5, TEXT) + 5;
+        y = lines(g, tr("ask.later"), x, y, ASK_W, 5, DIM) + 5;
+        lines(g, tr(draft.design().equals(RobeDesign.BLANK) ? "ask.blank" : "ask.unsure"), x, y, ASK_W, 4, draft.design().equals(RobeDesign.BLANK) ? BAD : DIM);
     }
 
     private void zones(GuiGraphics g, int mouseX, int mouseY) {
@@ -330,9 +392,9 @@ public class RobeScreen extends NenScreen {
             if (on) g.fill(x, y + GRID - 3, x + GRID - 2, y + GRID - 2, GOOD);
             if (s == chosen) outline(g, x, y, GRID - 2, GRID - 2, GOLD);
             else if (hit(mouseX, mouseY, x, y, GRID - 2, GRID - 2)) outline(g, x, y, GRID - 2, GRID - 2, EDGE);
-            sticker(g, s, x + 1, y + 1, 18, mine ? 0xFFFFFFFF : 0xFF26222E);
+            sticker(g, s, x + 1, y + 1, 15, mine ? 0xFFFFFFFF : 0xFF26222E);
         }
-        int y = top() + 44 + 4 * GRID + 4;
+        int y = top() + 44 + GRID_ROWS * GRID + 4;
         boolean mine = cap.robe().earned().contains(chosen);
         NenUI.fitText(g, this.font, Component.translatable(chosen.key()), sideX(), y, SIDE_W, mine ? GOLD : OFF);
         lines(g, Component.translatable(chosen.key() + ".how"), sideX(), y + 12, SIDE_W, 3, mine ? TEXT : DIM);
@@ -354,9 +416,11 @@ public class RobeScreen extends NenScreen {
 
     private int rows() { return owned && clan ? CLAN_ROW + 1 : CLAN_ROW; }
 
+    private static Component stateOf(boolean owned, boolean worn, boolean open) { return tr(owned ? worn ? "worn" : "stored" : open ? "unfinished" : "none"); }
+
     private void wardrobe(GuiGraphics g, INenCapability cap, Player me, int mouseX, int mouseY) {
         int x = left() + ART_X, w = SIDE_X + SIDE_W - ART_X;
-        row(g, 0, new ItemStack(ModItems.HUNTER_ROBE.get()), tr("robe"), owned ? tr(worn ? "worn" : "stored") : tr("none"), owned && worn, owned, x, w, mouseX, mouseY);
+        row(g, 0, new ItemStack(ModItems.HUNTER_ROBE.get()), tr("robe"), stateOf(owned, worn, open), owned && worn, owned, x, w, mouseX, mouseY);
         for (RobeExtra e : RobeExtra.values()) {
             ItemStack stack = switch (e) {
                 case HELMET -> me.getItemBySlot(EquipmentSlot.HEAD);
@@ -371,7 +435,7 @@ public class RobeScreen extends NenScreen {
         }
         if (rows() > CLAN_ROW) row(g, CLAN_ROW, new ItemStack(ModBlocks.CLAN_BANNER.get()), tr("clan"), tr(shared ? "clan.on" : "clan.off"), shared, true, x, w, mouseX, mouseY);
         int y = rowY(rows()) + 5;
-        if (!owned) lines(g, tr("craft"), x, y, w, 4, TEXT);
+        if (!owned) lines(g, tr(open ? "hint.unfinished" : "craft"), x, y, w, 4, TEXT);
         else lines(g, tr(rows() > CLAN_ROW && hit(mouseX, mouseY, x, rowY(CLAN_ROW), w, ROW_H - 2) ? "hint.clan" : "hint.wardrobe"), x, y, w, 4, DIM);
     }
 
@@ -390,22 +454,34 @@ public class RobeScreen extends NenScreen {
     protected List<Act> acts() {
         List<Act> out = new ArrayList<>();
         int l = left(), t = top();
+        if (asking) {
+            out.add(new Act(tr("ask.no"), l + ASK_X, t + 196, ASK_W, 18, true, () -> asking = false));
+            out.add(new Act(tr("forever"), l + ASK_X, t + 220, ASK_W, 18, true, this::keepForever));
+            return out;
+        }
+        if (open) out.add(new Act(tr("forever"), l + 8, t + CUTS_Y + 58, STAGE_W, 18, true, () -> asking = true));
         if (tab() == Tab.WARDROBE) return out;
-        out.add(new Act(tr(draft.collar() ? "collar.on" : "collar.off"), l + 8, t + 199, STAGE_W, 15, true, () -> {
+        if (open) out.add(new Act(tr(draft.collar() ? "collar.on" : "collar.off"), l + 8, t + CUTS_Y + 18, STAGE_W, 15, true, () -> {
             draft.mark();
             draft.setCollar(!draft.collar());
         }));
         int half = STAGE_W / 2 - 1;
-        out.add(new Act(tr("undo"), l + 8, t + 217, half, 15, draft.canUndo(), draft::undo));
-        out.add(new Act(tr("redo"), l + 8 + half + 2, t + 217, half, 15, draft.canRedo(), draft::redo));
+        out.add(new Act(tr("undo"), l + 8, t + CUTS_Y + 36, half, 15, draft.canUndo(), draft::undo));
+        out.add(new Act(tr("redo"), l + 8 + half + 2, t + CUTS_Y + 36, half, 15, draft.canRedo(), draft::redo));
         if (tab() == Tab.STICKERS) {
             boolean on = draft.stickers().stream().anyMatch(p -> p.sticker() == chosen);
             INenCapability cap = ClientNenData.localPlayer();
             boolean mine = cap != null && cap.robe().earned().contains(chosen);
-            out.add(new Act(tr(on ? "unstick" : "stick"), sideX(), t + 44 + 4 * GRID + 62, SIDE_W, 16,
+            out.add(new Act(tr(on ? "unstick" : "stick"), sideX(), t + 44 + GRID_ROWS * GRID + 62, SIDE_W, 16,
                     on || mine && draft.stickers().size() < Sticker.MAX, this::toggleSticker));
         }
         return out;
+    }
+
+    /** El sí: se cierra, y el servidor se la pone. */
+    private void keepForever() {
+        forever = true;
+        onClose();
     }
 
     private void toggleSticker() {
@@ -425,17 +501,17 @@ public class RobeScreen extends NenScreen {
             onClose();
             return true;
         }
-        if (press(mx, my)) return true;
+        if (press(mx, my) || asking) return true;
         if (hit(mx, my, l + 8, t + 27, STAGE_W, STAGE_H)) return turning = true;
-        int on = tabAt(Tab.values().length, l + ART_X, t + 27, SIDE_X + SIDE_W - ART_X + 2, mx, my);
-        if (on >= 0 && owned) {
+        int on = tabAt(shownTabs().size(), l + ART_X, t + 27, SIDE_X + SIDE_W - ART_X + 2, mx, my);
+        if (on >= 0 && (owned || open)) {
             click();
-            tab = Tab.values()[on];
+            tab = shownTabs().get(on);
             if (tab == Tab.STICKERS) zone = RobeZone.BODY;
             return true;
         }
         if (tab() == Tab.WARDROBE) return clickWardrobe(mx, my);
-        int cut = tabAt(RobeCut.values().length, l + 8, t + 181, STAGE_W + 2, mx, my);
+        int cut = open ? tabAt(RobeCut.values().length, l + 8, t + CUTS_Y, STAGE_W + 2, mx, my) : -1;
         if (cut >= 0) {
             click();
             draft.mark();
@@ -571,6 +647,10 @@ public class RobeScreen extends NenScreen {
 
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
+        if (asking) {
+            if (key == GLFW.GLFW_KEY_ESCAPE) asking = false; // Escape nunca dice que sí
+            return true;
+        }
         if (Screen.hasControlDown() && (key == GLFW.GLFW_KEY_Z || key == GLFW.GLFW_KEY_Y)) {
             if (key == GLFW.GLFW_KEY_Y || Screen.hasShiftDown()) draft.redo();
             else draft.undo();
@@ -579,11 +659,26 @@ public class RobeScreen extends NenScreen {
         return super.keyPressed(key, scan, modifiers);
     }
 
-    /** Se cierre como se cierre, lo pintado se guarda. */
+    @Override
+    public void tick() {
+        super.tick();
+        if (++sinceKept < KEEP || !open || draft.design().equals(kept)) return;
+        keep();
+    }
+
+    private void keep() {
+        sinceKept = 0;
+        kept = draft.design();
+        if (this.minecraft != null && this.minecraft.getConnection() != null) PacketDistributor.sendToServer(SaveRobePacket.of(kept, worn, shared, hidden, forever));
+    }
+
+    /** Se cierre como se cierre, lo pintado se guarda: como borrador, salvo que se haya dicho que es para siempre. */
     @Override
     public void removed() {
         RobeLooks.stopTrying();
-        if (this.minecraft != null && this.minecraft.getConnection() != null) PacketDistributor.sendToServer(SaveRobePacket.of(draft.design(), worn, shared, hidden));
+        boolean changed = !draft.design().equals(started);
+        keep();
+        if (open && !forever && changed && this.minecraft != null && this.minecraft.player != null) this.minecraft.player.displayClientMessage(tr("kept"), true);
         super.removed();
     }
 }

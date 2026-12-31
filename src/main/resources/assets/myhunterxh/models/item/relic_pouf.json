@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "myhunterxh:item/phantom_brooch"
+    "layer0": "myhunterxh:item/relic_pouf"
   }
 }

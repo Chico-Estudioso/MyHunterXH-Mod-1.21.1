@@ -156,6 +156,39 @@ public final class ShopCatalog {
         card("cosmetic_crown", 1, 800)
     );
 
+    /** El mercado de La Caldera: metal, carbón y lo que piden sus máquinas. */
+    public static final List<ShopEntry> CALDERA = List.of(
+        anyone(Items.COAL, 16, 60),
+        anyone(Items.COPPER_INGOT, 8, 90),
+        anyone(Items.IRON_INGOT, 4, 120),
+        anyone(Items.REDSTONE, 8, 60),
+        anyone(Items.RAIL, 16, 150),
+        anyone(Items.LANTERN, 2, 60),
+        anyone(Items.PISTON, 2, 90),
+        anyone(Items.HOPPER, 1, 140),
+        anyone(Items.BLAST_FURNACE, 1, 300),
+        anyone(Items.MINECART, 1, 200),
+        anyone(Items.ANVIL, 1, 900),
+        anyone(ModItems.CRYSTAL_VIAL.get(), 4, 80),
+        anyone(ModItems.SILVER_DISC.get(), 1, 55)
+    );
+
+    /** La taberna y la tienda de comida de La Caldera. */
+    public static final List<ShopEntry> CALDERA_VIVERES = List.of(
+        anyone(Items.BREAD, 8, 50),
+        anyone(Items.BAKED_POTATO, 8, 70),
+        anyone(Items.COOKED_BEEF, 4, 120),
+        anyone(Items.RABBIT_STEW, 1, 60),
+        anyone(Items.HONEY_BOTTLE, 2, 60),
+        anyone(Items.PUMPKIN_PIE, 4, 90),
+        anyone(Items.GOLDEN_CARROT, 4, 180),
+        anyone(ModItems.NEN_BANDAGES.get(), 1, 150)
+    );
+
+    private static ShopEntry anyone(net.minecraft.world.level.ItemLike what, int count, int price) {
+        return new ShopEntry(new ItemStack(what, count), price, Integer.MIN_VALUE);
+    }
+
     /** Lo que Naipe compra: cualquier carta de las suyas, a una cuarta parte, y las que no vende, que son las mejores. */
     private static final List<ShopEntry> NAIPE_VENTA = naipeBuys();
 
@@ -177,6 +210,8 @@ public final class ShopCatalog {
             case "tematico" -> TEMATICO;
             case "mercado_negro" -> MERCADO_NEGRO;
             case "naipe" -> NAIPE;
+            case "caldera" -> CALDERA;
+            case "caldera_viveres" -> CALDERA_VIVERES;
             default -> List.of();
         };
     }
@@ -189,7 +224,7 @@ public final class ShopCatalog {
 
     public static List<ShopEntry> sellListFor(String vendorId) {
         return switch (vendorId == null ? "" : vendorId) {
-            case "comerciante", "ambulante", "caravana", "tematico", "mercado_negro" -> VENTA;
+            case "comerciante", "ambulante", "caravana", "tematico", "mercado_negro", "caldera" -> VENTA;
             case "naipe" -> NAIPE_VENTA;
             default -> List.of();
         };

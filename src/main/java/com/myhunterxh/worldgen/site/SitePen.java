@@ -50,6 +50,55 @@ public final class SitePen {
         if (both && x != 0) canvas.set(-x, y, z, mirrored(block));
     }
 
+    private static final String[] SIDES = {"north", "east", "south", "west"};
+
+    /**
+     * Otro plano dentro de este: su centro cae en {@code (cx, cy, cz)} y todo él sale girado. {@code quarter}: cuartos de vuelta hacia la derecha,
+     * así que lo que miraba al norte pasa a mirar al este.
+     */
+    public SitePen turned(int cx, int cy, int cz, int quarter) {
+        int q = quarter & 3;
+        Canvas outer = canvas;
+        return new SitePen(new Canvas() {
+            private int x(int x, int z) { return cx + (q == 0 ? x : q == 1 ? -z : q == 2 ? -x : z); }
+
+            private int z(int x, int z) { return cz + (q == 0 ? z : q == 1 ? x : q == 2 ? -z : -x); }
+
+            @Override
+            public void set(int x, int y, int z, String block) { outer.set(x(x, z), cy + y, z(x, z), turned(block, q)); }
+
+            @Override
+            public void npc(int x, int y, int z, String entity, String name, int yaw) { outer.npc(x(x, z), cy + y, z(x, z), entity, name, yaw + 90 * q); }
+
+            @Override
+            public void chest(int x, int y, int z, String facing, Loot loot) { outer.chest(x(x, z), cy + y, z(x, z), side(facing, q), loot); }
+        });
+    }
+
+    private static String side(String side, int quarter) {
+        for (int i = 0; i < SIDES.length; i++) if (SIDES[i].equals(side)) return SIDES[i + quarter & 3];
+        return side;
+    }
+
+    /** El mismo bloque, girado. */
+    static String turned(String block, int quarter) {
+        int at = block.indexOf('[');
+        if (at < 0 || quarter == 0) return block;
+        String[] props = block.substring(at + 1, block.length() - 1).split(",");
+        for (int i = 0; i < props.length; i++) {
+            int eq = props[i].indexOf('=');
+            String key = props[i].substring(0, eq), value = props[i].substring(eq + 1);
+            boolean odd = (quarter & 1) == 1;
+            props[i] = side(key, quarter) + "=" + switch (key) {
+                case "facing" -> side(value, quarter);
+                case "axis" -> odd && value.equals("x") ? "z" : odd && value.equals("z") ? "x" : value;
+                case "shape" -> odd && value.equals("north_south") ? "east_west" : odd && value.equals("east_west") ? "north_south" : value;
+                default -> value;
+            };
+        }
+        return block.substring(0, at + 1) + String.join(",", props) + "]";
+    }
+
     /** El mismo bloque visto en un espejo: el este pasa a ser el oeste. */
     static String mirrored(String block) {
         int at = block.indexOf('[');

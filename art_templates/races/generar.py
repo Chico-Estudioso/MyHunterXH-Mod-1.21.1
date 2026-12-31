@@ -121,6 +121,9 @@ def automata():
     # Del núcleo sale un cable hasta el hombro de metal.
     b = BODY['f']
     s.fill(b, 2, 2, 6, 6, edge)
+    # Alrededor, el sello de la fábrica de La Caldera: una rueda dentada de latón.
+    for x, y in ((2, 1), (3, 1), (4, 1), (5, 1), (6, 2), (6, 3), (6, 4), (6, 5), (5, 6), (3, 6), (2, 6), (1, 5), (1, 4)): s.dot(b, x, y, (214, 160, 74))
+    for x, y in ((6, 1), (7, 3), (7, 4), (6, 6), (1, 6), (3, 0), (4, 0)): s.dot(b, x, y, (150, 104, 46))
     for x, y in ((1, 3), (1, 2), (0, 2), (0, 1)): s.dot(b, x, y, dark)
     for x, y in ((4, 6), (4, 7), (5, 8), (5, 9)): s.dot(b, x, y, dark)
     for y in range(1, 11): s.dot(BODY['b'], 3, y, dark if y % 2 else steel); s.dot(BODY['b'], 4, y, steel if y % 2 else dark)

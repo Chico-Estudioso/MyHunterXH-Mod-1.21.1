@@ -15,6 +15,7 @@ import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.ChargedHatsuPacket;
 import com.myhunterxh.network.ClashPacket;
 import com.myhunterxh.network.NenTechniquePacket;
+import com.myhunterxh.client.screen.RobeScreen;
 import com.myhunterxh.network.SaveRobePacket;
 import com.myhunterxh.network.SetLoadoutPacket;
 import com.myhunterxh.network.StartChargePacket;
@@ -345,10 +346,11 @@ final class ConnectedCheck {
             if (mc.player.tickCount % 60 == 0 && !cap(mc).isNenUnlocked()) mc.player.connection.sendChat(READY);
             return cap(mc).isNenUnlocked();
         }, () -> send(new NenTechniquePacket(NenTechniquePacket.Action.REN)));
-        until("no le llega su túnica", 600, () -> cap(mc).robe().isOwned(), () -> {
+        until("no se le abre el taller de la túnica", 600, () -> mc.screen instanceof RobeScreen, () -> {
             mc.setScreen(null);
-            send(SaveRobePacket.of(cap(mc).robe().design(), true, false, List.of()));
+            send(SaveRobePacket.of(cap(mc).robe().draft(), true, false, List.of(), true));
         });
+        until("no le llega su túnica", 600, () -> cap(mc).robe().isWorn(), () -> { });
         until("no ve a la primera persona", 600, () -> mc.level.players().size() > 1, () -> { });
         ClientCheck.then(60, () -> ClientCheck.photo(mc, "red-la-primera"));
         ClientCheck.when(() -> {

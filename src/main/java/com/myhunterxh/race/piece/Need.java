@@ -44,7 +44,11 @@ public sealed interface Need {
         @Override
         public boolean accepts(ItemStack stack) {
             if (!(stack.getItem() instanceof HuntPartItem part) || !kind.accepts(part.kind())) return false;
-            if (!strong) return true;
+            return !strong || isStrong(stack);
+        }
+
+        /** ¿Es de una presa que se defiende? */
+        public static boolean isStrong(ItemStack stack) {
             Prey prey = PreyBook.byId(HuntPartItem.preyOf(stack));
             return prey != null && (prey.big() || prey.level() >= STRONG);
         }

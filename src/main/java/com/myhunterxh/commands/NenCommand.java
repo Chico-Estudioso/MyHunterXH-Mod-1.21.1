@@ -182,6 +182,11 @@ public final class NenCommand {
                                 .then(Commands.argument("quien", StringArgumentType.word())
                                         .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.squad.Faction.values()).map(k -> k.id()), b))
                                         .executes(ctx -> ground(ctx.getSource(), StringArgumentType.getString(ctx, "cual"), StringArgumentType.getString(ctx, "quien"))))))
+                // /hxh caldera [prensa]  → te lleva al pueblo; prensa → además, qué prensar y la Prensa como si hoy no la hubieras tocado
+                .then(Commands.literal("caldera")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> caldera(ctx.getSource(), false))
+                        .then(Commands.literal("prensa").executes(ctx -> caldera(ctx.getSource(), true))))
                 // /hxh rumor bien|mal|nada  → lo que se dice de ti estos días
                 .then(Commands.literal("rumor")
                         .requires(s -> s.hasPermission(2))
@@ -405,6 +410,17 @@ public final class NenCommand {
         return 0;
     }
 
+    private static int caldera(CommandSourceStack source, boolean press) {
+        ServerPlayer player = source.getPlayer();
+        String wrong = player == null ? "players_only" : com.myhunterxh.caldera.Towns.visit(player, com.myhunterxh.worldgen.Calderas.Kind.LIT) ? "" : "caldera_gone";
+        if (!wrong.isEmpty()) {
+            source.sendFailure(Component.translatable("cmd.myhunterxh." + wrong));
+            return 0;
+        }
+        if (press) com.myhunterxh.caldera.Press.stock(player);
+        return 1;
+    }
+
     private static int talk(CommandSourceStack source, Talk.Word word) {
         ServerPlayer player = source.getPlayer();
         if (player == null) {
@@ -539,7 +555,10 @@ public final class NenCommand {
             return 0;
         }
         for (com.myhunterxh.robe.Sticker s : com.myhunterxh.robe.Sticker.values()) NenCapabilityProvider.get(player).robe().earn(s);
-        com.myhunterxh.robe.Robes.give(player);
+        com.myhunterxh.robe.RobeState robe = NenCapabilityProvider.get(player).robe();
+        robe.reopen(); // para volver a probarla, o para quien la guardó sin querer
+        if (!com.myhunterxh.robe.Robes.canPaint(player)) player.getInventory().placeItemBackInInventory(new ItemStack(ModItems.HUNTER_ROBE.get()));
+        com.myhunterxh.robe.Robes.open(player);
         return 1;
     }
 
