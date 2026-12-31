@@ -1,6 +1,7 @@
 package com.myhunterxh.client.dev;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.clash.ClientClash;
 import com.myhunterxh.client.party.ClientParty;
 import com.myhunterxh.client.screen.CharacterCreationScreen;
@@ -15,6 +16,7 @@ import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.ChargedHatsuPacket;
 import com.myhunterxh.network.ClashPacket;
 import com.myhunterxh.network.NenTechniquePacket;
+import com.myhunterxh.network.PhoneActionPacket;
 import com.myhunterxh.client.screen.RobeScreen;
 import com.myhunterxh.network.SaveRobePacket;
 import com.myhunterxh.network.SetLoadoutPacket;
@@ -65,6 +67,8 @@ final class ConnectedCheck {
     private static float before;
     private static int level;
     private static int known;
+    /** Adónde apuntaba la brújula al salir. */
+    private static BlockPos heading;
     /** La otra persona ya ha dicho quién es. Antes, una orden que le abra otra pantalla le taparía la pregunta. */
     private static boolean ready;
     private static final String READY = "ya estoy", CLASH = "a cargar", CLASHING = "blood_lance";
@@ -325,6 +329,8 @@ final class ConnectedCheck {
     // ── Salir y volver ────────────────────────────────────────────────────────
 
     private static void comeBack(Minecraft mc) {
+        ClientCheck.then(20, () -> send(new PhoneActionPacket("gps:home")));
+        until("la brújula no apunta a casa", 200, () -> ClientNenData.gpsTarget() != null, () -> heading = ClientNenData.gpsTarget());
         ClientCheck.then(40, () -> {
             level = cap(mc).getHunterLevel();
             known = cap(mc).getLearnedHatsu().size();
@@ -333,9 +339,13 @@ final class ConnectedCheck {
         });
         until("al volver a entrar no tiene lo que tenía", 400, () -> cap(mc).getHunterLevel() == level && cap(mc).getLearnedHatsu().size() == known && level > 0,
                 () -> MyHunterXH.LOGGER.info("VUELTA: nivel {} y {} Hatsus, igual que al salir", level, known));
+        until("al volver a entrar la brújula ya no apunta adonde iba", 200, () -> heading != null && heading.equals(ClientNenData.gpsTarget()),
+                () -> { });
         ClientCheck.then(20, () -> {
             if (mc.screen instanceof CharacterCreationScreen) ClientCheck.error("al volver a entrar le pregunta otra vez quién es");
+            mc.setScreen(null); // la habilidad nata que falta por elegir taparía lo que se quiere enseñar
         });
+        ClientCheck.then(5, () -> ClientCheck.photo(mc, "red-vuelta-brujula"));
     }
 
     // ── La compañía ───────────────────────────────────────────────────────────

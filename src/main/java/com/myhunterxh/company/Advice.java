@@ -19,7 +19,7 @@ public record Advice(Component text, String action) {
     /** Por este orden se levanta un pueblo: primero comer y dormir, luego lo que da dinero, y con eso el dojo. */
     private static final List<BuildingKind> ORDER = List.of(BuildingKind.SEDE, BuildingKind.HUERTO, BuildingKind.CASA, BuildingKind.PABELLON, BuildingKind.CASA, BuildingKind.MINA,
             BuildingKind.MERCADO, BuildingKind.DOJO, BuildingKind.CASA, BuildingKind.ASERRADERO, BuildingKind.FRAGUA, BuildingKind.CASA, BuildingKind.ENFERMERIA,
-            BuildingKind.EMBARCADERO, BuildingKind.CASA);
+            BuildingKind.EMBARCADERO, BuildingKind.CASA, BuildingKind.PRENSA);
 
     private static Advice of(String key, String action, Object... args) { return new Advice(Clan.tr("advice." + key, args), action); }
 

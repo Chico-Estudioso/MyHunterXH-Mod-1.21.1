@@ -13,7 +13,7 @@ import java.util.function.Supplier;
  * dice dónde va cada uno con {@code npc("oficio", …)}; lo que dicen está en {@code caldera.myhunterxh.<oficio>.<n>}.
  */
 public enum Folk {
-    STATION(ModWorldNpcs.CALDERA_VECINA, 1, 3),
+    STATION(ModWorldNpcs.CALDERA_VECINA, 1, 4),
     WORKER(ModWorldNpcs.CALDERA_OBRERO, 3, 3),
     SMITH(ModWorldNpcs.CALDERA_OBRERO, 1, 2),
     STOKER(ModWorldNpcs.CALDERA_OBRERO, 2, 2),
@@ -27,7 +27,9 @@ public enum Folk {
     GROCER(ModWorldNpcs.CALDERA_VECINA, 1, "caldera_viveres"),
     INNKEEPER(ModWorldNpcs.CALDERA_VECINA, 1, "caldera_viveres"),
     PATRON(ModWorldNpcs.CALDERA_OBRERO, 1, 2),
-    KID(ModWorldNpcs.CALDERA_VECINA, 12, 3);
+    KID(ModWorldNpcs.CALDERA_VECINA, 12, 3),
+    /** Quien lleva la Prensa en la tomada, que no tiene autómata. Lo que dice, solo allí. */
+    KEEPER(ModWorldNpcs.CALDERA_OBRERO, 1, 0);
 
     /** Lo que mide un crío, respecto a los demás. */
     static final double SMALL = 0.62;
@@ -50,6 +52,12 @@ public enum Folk {
         this.lines = lines;
         this.vendor = vendor;
     }
+
+    /** ¿Sigue en su sitio con el pueblo ocupado? Los que andaban por la calle, no. */
+    public boolean stays() { return this != WALKER && this != KID && this != TRADER && this != GROCER; }
+
+    /** Cuántas cosas dice en el pueblo que ha vuelto a ser suyo. */
+    public int freed() { return this == WALKER || this == KEEPER ? 2 : 1; }
 
     public String id() { return name().toLowerCase(Locale.ROOT); }
 

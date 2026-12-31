@@ -131,7 +131,7 @@ final class BastionPlans {
             p.box(4, 1, -26, 4, 4, -25, WALL);
             p.set(4, 4, -27, "polished_blackstone");
             p.box(7, 1, -29, 7, 2, -29, "barrel[facing=up]");
-            p.box(7, 1, -25, 7, 1, -26, "dark_oak_slab[type=top]");
+            p.box(7, 1, -26, 7, 1, -25, "dark_oak_slab[type=top]");
             p.set(7, 2, -25, "candle[candles=2,lit=true]");
             p.set(6, 4, -27, "lantern[hanging=true]");
         });
@@ -245,6 +245,7 @@ final class BastionPlans {
         p.set(-12, 1, 12, "lectern[facing=north]");
         p.set(-10, 1, 9, stair("dark_oak_stairs", "south"));
         // Arriba, el despacho de quien manda, sobre la entrada.
+        p.box(-15, 12, 12, 15, 12, 12, (x, y, z) -> Math.abs(x) == 13 ? null : "stripped_dark_oak_log[axis=x]"); // la viga, entre las dos chimeneas
         for (int x = -12; x <= 12; x += 12) p.hang(x, 12, 12, 0, "lantern");
         p.box(-3, 7, 4, 3, 7, 6, "red_carpet");
         p.box(-2, 7, 9, 2, 7, 9, top("dark_oak_slab"));

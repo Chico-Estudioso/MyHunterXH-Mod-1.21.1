@@ -28,7 +28,7 @@ import java.util.Map;
  * lo que pide y lo que paga; y, si ya tienes uno, su ficha en grande con el progreso. Se lee en vivo, así que la pantalla se
  * queda abierta al aceptar, entregar o cancelar.
  */
-abstract class ContractScreen extends NenScreen {
+public abstract class ContractScreen extends NenScreen {
 
     protected static final int W = 440;
     protected static final int H = 250;
@@ -204,7 +204,7 @@ abstract class ContractScreen extends NenScreen {
         return actors.computeIfAbsent(id, k -> new GuiActor());
     }
 
-    static int color(String type) {
+    public static int color(String type) {
         return switch (type) {
             case "caza" -> 0xFFFFAA44;
             case "caza_elite" -> 0xFFCC88FF;
@@ -232,7 +232,7 @@ abstract class ContractScreen extends NenScreen {
         return "entrega".equals(cap.getMissionType()) ? stackOf(cap.getMissionTarget()) : new ItemStack(Items.COMPASS);
     }
 
-    static int progress(INenCapability cap) {
+    public static int progress(INenCapability cap) {
         Player p = net.minecraft.client.Minecraft.getInstance().player;
         if (p == null) return 0;
         if ("entrega".equals(cap.getMissionType())) {
@@ -247,7 +247,7 @@ abstract class ContractScreen extends NenScreen {
         }
     }
 
-    static int need(INenCapability cap) {
+    public static int need(INenCapability cap) {
         return "exploracion".equals(cap.getMissionType()) ? FAR : cap.getMissionRequired();
     }
 

@@ -36,8 +36,10 @@ public enum Site {
     BRIDGE("bridge", BridgePlan.WIDEST / 2 + BridgePlan.BANK, BridgePlan.depth(BridgePlan.HIGHEST), 36, 0, p -> BridgePlan.draw(p, BridgePlan.WIDEST / 2, 4)),
     /** Una orilla del puente: no pone nada, solo allana el terreno. */
     BRIDGE_BANK("bridge_bank", 9, 1, 10, 0, p -> { }),
-    /** El pueblo y la fábrica. La montaña de alrededor es de {@link CalderaShape}. */
-    CALDERA("caldera", 56, 11, 47, 0, CalderaPlans::lit);
+    /** El pueblo y la fábrica. La montaña de alrededor es de {@link CalderaShape}. Las otras dos son el mismo plano en otro momento. */
+    CALDERA("caldera", 56, 11, 47, 0, CalderaPlans::lit),
+    CALDERA_TAKEN("caldera_taken", 56, 11, 47, 0, CalderaPlans::taken),
+    CALDERA_DARK("caldera_dark", 56, 11, 47, 0, CalderaPlans::dark);
 
     public final String id;
     /** Hasta dónde llega desde su centro, cuánto baja y cuánto sube. */
@@ -89,7 +91,7 @@ public enum Site {
     public boolean isManned() { return ordinal() >= FORTRESS.ordinal() && !isTown(); }
 
     /** Un pueblo con su montaña: ni lo guarda nadie ni se busca el sitio él solo. */
-    public boolean isTown() { return this == CALDERA; }
+    public boolean isTown() { return ordinal() >= CALDERA.ordinal(); }
 
     /** El terreno se allana a su alrededor. Los árboles se apoyan en el que haya. */
     public boolean isLevelled() { return !buried && this != BRIDGE && !isTown() && (!isPart() || this == BRIDGE_BANK); }

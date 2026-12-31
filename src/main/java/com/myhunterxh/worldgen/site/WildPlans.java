@@ -191,7 +191,7 @@ final class WildPlans {
             p.set(8, 1, 3, "purple_bed[facing=south,part=foot]");
             p.set(8, 1, 4, "purple_bed[facing=south,part=head]");
             p.set(10, 1, 2, "barrel[facing=up]");
-            p.hang(8, 4, 1, 0, "soul_lantern");
+            p.hang(8, 6, 1, 2, "soul_lantern");
         });
         for (int i = 0; i < 5; i++) {
             double a = Math.toRadians(50 + i * 20);

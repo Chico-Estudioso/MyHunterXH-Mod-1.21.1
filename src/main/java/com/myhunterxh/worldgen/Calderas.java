@@ -93,13 +93,17 @@ public final class Calderas {
             return far <= CalderaShape.REACH && pos.getY() >= center.getY() - CalderaShape.DEEP && (far <= CalderaShape.VALLEY + 2 || isInTunnel(pos));
         }
 
-        private boolean isInTunnel(BlockPos pos) {
-            Rotation back = switch (turn) {
+        /** Al revés que {@link #at}: qué punto del plano es ese. */
+        public BlockPos plan(BlockPos pos) {
+            return pos.subtract(center).rotate(switch (turn) {
                 case CLOCKWISE_90 -> Rotation.COUNTERCLOCKWISE_90;
                 case COUNTERCLOCKWISE_90 -> Rotation.CLOCKWISE_90;
                 default -> turn;
-            };
-            BlockPos plan = pos.subtract(center).rotate(back);
+            });
+        }
+
+        private boolean isInTunnel(BlockPos pos) {
+            BlockPos plan = plan(pos);
             return CalderaShape.isInTunnel(plan.getX(), plan.getY(), plan.getZ(), mouths[1]);
         }
     }
@@ -283,7 +287,9 @@ public final class Calderas {
         }
         RandomSource random = RandomSource.create(land.seed ^ SALT * 31 + kind.ordinal());
         Rotation turn = Rotation.getRandom(random);
-        BlockPos center = new BlockPos(best.getMiddleBlockX(), Math.min(bestFloor, land.height.getMaxBuildHeight() - CalderaShape.HIGH - 4), best.getMiddleBlockZ());
+        // Ni la cumbre se sale por arriba ni el sótano por abajo: en un mundo plano, el pueblo queda más alto que lo de fuera.
+        int floor = Math.clamp(bestFloor, land.height.getMinBuildHeight() + CalderaShape.CELLAR, land.height.getMaxBuildHeight() - CalderaShape.HIGH - 4);
+        BlockPos center = new BlockPos(best.getMiddleBlockX(), floor, best.getMiddleBlockZ());
         int[] mouths = new int[CalderaShape.MOUTHS.length];
         for (int i = 0; i < mouths.length; i++) {
             BlockPos at = new BlockPos(CalderaShape.MOUTHS[i][0], 0, CalderaShape.MOUTHS[i][1]).rotate(turn).offset(center);

@@ -87,10 +87,10 @@ public class NenImbuedItem extends Item {
         return NenType.byName(data.copyTag().getString(TAG_TYPE));
     }
 
-    /** Limpia la impregnacion (tras consumir el golpe o expirar). */
+    /** Limpia la impregnacion (tras consumir el golpe o expirar). El Sello de Shu es para siempre: ese no se toca. */
     public static void clearImbue(ItemStack stack) {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        if (data == null) return;
+        if (data == null || isPermanent(stack)) return;
         CompoundTag tag = data.copyTag();
         tag.remove(TAG_TYPE);
         tag.remove(TAG_EXPIRY);

@@ -3,14 +3,13 @@ package com.myhunterxh.island.training;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.dimension.island.IslandSite;
 import com.myhunterxh.dimension.island.RaceTrack;
-import com.myhunterxh.network.GpsTargetPacket;
+import com.myhunterxh.phone.Compass;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.neoforged.neoforge.common.ModConfigSpec;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Pradera · Agilidad: una vuelta pasando por ocho columnas de luz. */
 final class RaceTraining extends Training {
@@ -50,13 +49,12 @@ final class RaceTraining extends Training {
 
     private void guide() {
         double[] p = RaceTrack.point(next);
-        PacketDistributor.sendToPlayer(player, new GpsTargetPacket(BlockPos.containing(p[0], p[1], p[2]), false,
-                (next + 1) + "/" + RaceTrack.POINTS));
+        Compass.show(player, BlockPos.containing(p[0], p[1], p[2]), (next + 1) + "/" + RaceTrack.POINTS);
     }
 
     @Override
     protected void cleanup() {
-        PacketDistributor.sendToPlayer(player, new GpsTargetPacket(BlockPos.ZERO, true, ""));
+        Compass.restore(player); // y sigue adonde iba antes de correr
     }
 
     @Override protected int score() { return time; }

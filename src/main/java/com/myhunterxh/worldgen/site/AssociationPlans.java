@@ -109,8 +109,8 @@ final class AssociationPlans {
         p.box(-1, 2, -1, -1, 3, -1, SitePen.AIR);
         p.clear(-2, 2, -2, 0, 4, -2);
         p.door(-1, 2, -1, "spruce_door", "south", "left");
-        p.hang(-4, 5, -3, 0, "lantern");
-        p.hang(2, 5, -3, 0, "lantern");
+        p.hang(-4, 6, -3, 1, "lantern");
+        p.hang(2, 6, -3, 1, "lantern");
         p.set(-6, 2, -3, stair("spruce_stairs", "west"));
         p.set(4, 2, -3, "barrel[facing=up]");
         // Dentro: el tablón, la mesa y el hogar.
@@ -343,8 +343,8 @@ final class AssociationPlans {
         p.set(2, 1, 10, "anvil[facing=east]");
         p.set(3, 1, 10, "barrel");
         p.set(-3, 1, 10, "grindstone[face=floor]");
-        p.hang(-2, 5, 8, 0, "lantern");
-        p.hang(2, 5, 8, 0, "lantern");
+        p.hang(-2, 8, 8, 3, "lantern");
+        p.hang(2, 8, 8, 3, "lantern");
         p.npc(0, 1, -1, BEGINNERS, 180);
     }
 }

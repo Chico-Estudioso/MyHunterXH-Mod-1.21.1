@@ -1,5 +1,6 @@
 package com.myhunterxh.shu;
 
+import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.items.NenImbuedItem;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -42,9 +43,12 @@ public final class ShuSword {
                 // Golpe Perforante: consume TODO el Shu restante y este golpe ignora ~50% de la
                 // armadura. Como el evento es previo a la mitigación, lo aproximamos devolviendo la
                 // mitad del daño que la armadura absorbería (~2% por punto de armadura).
+                // El Sello no se gasta: tarda en volver lo que habría durado un Shu corriente.
+                if (attacker.getCooldowns().isOnCooldown(weapon.getItem())) break;
                 double armor = target.getArmorValue();
                 float pierce = (float) (amount * armor * 0.02);
-                NenImbuedItem.clearImbue(weapon);
+                if (NenImbuedItem.isPermanent(weapon)) attacker.getCooldowns().addCooldown(weapon.getItem(), NenConfig.COMMON.imbueDurationTicks.get());
+                else NenImbuedItem.clearImbue(weapon);
                 attacker.displayClientMessage(Component.translatable("shu.myhunterxh.piercing"), true);
                 return amount + pierce;
             }

@@ -127,7 +127,7 @@ final class UnderworldPlans {
             p.walls(9, 8, -15, 15, 8, -9, (x, y, z) -> (x + z & 1) == 0 ? "deepslate_brick_wall" : "polished_deepslate_slab");
             for (int x = 10; x <= 14; x += 4) for (int z = -14; z <= -10; z += 4) p.post(x, z, 8, 10, "dark_oak_fence");
             p.hip(9, -15, 15, -9, 11, "deepslate_tile_stairs", "deepslate_tiles", 99);
-            p.set(12, 9, -12, "soul_lantern");
+            p.set(12, 8, -12, "soul_lantern");
         });
         p.box(-4, 6, -14, 4, 6, -14, "polished_deepslate");
         // La nave: contrafuertes, ventanas con reja y tejado de sierra.
@@ -245,7 +245,7 @@ final class UnderworldPlans {
             p.box(9, 5, -9, 9, 5, 4, eave("dark_oak_stairs", "east"));
             for (int z = -8; z <= 4; z += 4) p.post(9, z, 2, 5, "stripped_dark_oak_log");
             for (int z = -8; z <= 3; z++) p.set(11, 7, z, stair("crimson_stairs", "east"));
-            p.post(11, 5, 2, 7, "ladder[facing=north]");
+            p.post(11, 5, 2, 7, "ladder[facing=west]");
             p.box(9, 6, 5, 10, 6, 5, "dark_oak_planks");
             for (int z = -6; z <= 2; z += 8) p.hang(5, 11, z, 2, "lantern");
         });

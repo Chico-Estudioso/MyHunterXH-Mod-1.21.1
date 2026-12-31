@@ -37,6 +37,9 @@ public final class BondState {
         return ++lessonsToday;
     }
 
+    /** Cuántas lecciones van ese día. */
+    public int lessonsOn(long day) { return day == lessonDay ? lessonsToday : 0; }
+
     /** True la primera vez que se le pregunta cada día: el primer duelo ganado trae premio. */
     public boolean firstWin(long day) {
         if (duelDay == day) return false;
