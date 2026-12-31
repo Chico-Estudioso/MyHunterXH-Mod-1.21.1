@@ -23,6 +23,7 @@ import com.myhunterxh.nen.system.StarTrials;
 import com.myhunterxh.story.underworld.UnderworldChapter;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;

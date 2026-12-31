@@ -188,7 +188,7 @@ public final class RivalSheets {
     private record Self(INenCapability cap, double health, double weapon, double channel, double armor, double toughness, double guard) {
 
         static Self of(Player me, INenCapability cap) {
-            ItemStack weapon = weapon(me);
+            ItemStack weapon = RivalSheets.weapon(me);
             double hits = me.getAttributeValue(Attributes.ATTACK_DAMAGE) + (weapon == me.getMainHandItem() ? 0 : gives(weapon, Attributes.ATTACK_DAMAGE));
             return new Self(cap, me.getMaxHealth() + me.getAbsorptionAmount(), hits, NenImbuedItem.channelingFactor(weapon, me.level().getGameTime()),
                     me.getAttributeValue(Attributes.ARMOR), me.getAttributeValue(Attributes.ARMOR_TOUGHNESS), HunterAttributes.auraDefense(me, cap));
