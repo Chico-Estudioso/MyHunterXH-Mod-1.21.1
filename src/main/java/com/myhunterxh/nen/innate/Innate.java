@@ -291,7 +291,7 @@ public final class Innate {
         if (!done) return false; // la técnica ya ha dicho por qué
         cap.consumeAura(cost, false);
         HatsuMastery.spent(cap, tech.id());
-        CastAnim.release(p, tech);
+        CastAnim.release(p, tech, secondTap);
         if (HatsuTechnique.consumePrimed() || tech.isPrimedAfterCast(p, cap)) {
             // De dos toques: el primero solo la prepara, y la misma tecla la remata.
             TwoStep.arm(p, cap, tech, HatsuTechnique.consumePrimedTarget());

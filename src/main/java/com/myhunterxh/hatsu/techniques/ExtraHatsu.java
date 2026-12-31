@@ -332,13 +332,15 @@ public final class ExtraHatsu {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 LivingEntity t = Aim.target(p, 10.0);
                 if (t == null) return fail(p, "target");
-                // Aguja de control: chispa morada en la palma + hilo que clava al objetivo.
-                cast(p, aura(0x9B30FF), 5);
-                com.myhunterxh.hatsu.NenFlavor.tetherToEntity(p, t, Dust.of(0x9B30FF, 0.9F));
-                com.myhunterxh.entity.NenProjectile.needleDart(p, t, 0x9B30FF); // dardo 3D teledirigido
+                com.myhunterxh.entity.NenProjectile.needleDart(p, t, 0x9B30FF).drawnAmong(id()); // no se ve, pero a quien toca lo confunde
                 NenControl.bind(t, 60);
                 NenControl.silence(t, 80);
-                burst(p, t.position(), 0x9B30FF, 20);
+                HatsuLook.blow(p, id()).on(t).reach(10.0).lasts(60).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(0x9B30FF), 5);
+                    NenFlavor.tetherToEntity(p, t, Dust.of(0x9B30FF, 0.9F));
+                    burst(p, t.position(), 0x9B30FF, 20);
+                });
                 return true;
             }
         });
@@ -548,15 +550,17 @@ public final class ExtraHatsu {
                 // En dos toques: el primero te impulsa ~5 bloques hacia arriba y te suspende (caída lenta 3s);
                 // el segundo arroja la nube de esporas donde apuntas, aunque ya hayas aterrizado.
                 if (isSecondTap()) {
-                    com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.WITCH, 6);
+                    HatsuLook.before(() -> NenFlavor.handBurst(p, ParticleTypes.WITCH, 6));
                     Vec3 at = Aim.ground(p, 18.0);
                     com.myhunterxh.hatsu.NenZone.spawn(p.serverLevel(), at, 5.0, 120, 20, type(), p,
                             com.myhunterxh.hatsu.NenZone.Kind.POISON, scaled(5.0F));
+                    HatsuLook.blow(p, id()).at(at).again().reach(18.0).lasts(120).send();
                     p.removeEffect(MobEffects.SLOW_FALLING);
                     return true;
                 }
                 // Primer tiempo: salto suspendido.
-                cast(p, net.minecraft.core.particles.ParticleTypes.WITCH, 6);
+                HatsuLook.blow(p, id()).at(p.position()).reach(18.0).lasts(120).send(); // espera ahí el segundo toque
+                HatsuLook.before(() -> cast(p, ParticleTypes.WITCH, 6));
                 p.setDeltaMovement(p.getDeltaMovement().x, 1.0, p.getDeltaMovement().z);
                 p.hurtMarked = true;
                 p.fallDistance = 0.0F;
@@ -650,15 +654,18 @@ public final class ExtraHatsu {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 List<LivingEntity> foes = Aim.near(p, 8.0);
                 if (foes.isEmpty()) return fail(p, "nobody");
-                cast(p, aura(0x32CD32), 8);
-                NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 3.0, aura(0x32CD32), 26);
                 for (LivingEntity t : foes) {
                     t.hurt(p.damageSources().playerAttack(p), scaled(7.0F));
                     t.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 120, 0));
                     t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 1));
                     if (t instanceof Player) t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 2));
                 }
-                burst(p, p.position(), 0x32CD32, 60);
+                HatsuLook.blow(p, id()).all(foes).reach(8.0).lasts(120).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(0x32CD32), 8);
+                    NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 3.0, aura(0x32CD32), 26);
+                    burst(p, p.position(), 0x32CD32, 60);
+                });
                 return true;
             }
         });
@@ -712,9 +719,13 @@ public final class ExtraHatsu {
                     level.setBlockAndUpdate(pos, Blocks.GOLD_ORE.defaultBlockState());
                     where = Vec3.atBottomCenterOf(pos);
                 }
-                cast(p, aura(0xFFD700), 6);
-                level.sendParticles(Dust.of(0xFFD700, 1.4F), where.x, where.y + 1.0, where.z, 30, 0.4, 0.6, 0.4, 0.0);
-                burst(p, where, 0xFFD700, 30);
+                HatsuLook.Blow blow = HatsuLook.blow(p, id()).reach(10.0).lasts(100);
+                (t != null ? blow.on(t) : blow.at(where)).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(0xFFD700), 6);
+                    level.sendParticles(Dust.of(0xFFD700, 1.4F), where.x, where.y + 1.0, where.z, 30, 0.4, 0.6, 0.4, 0.0);
+                    burst(p, where, 0xFFD700, 30);
+                });
                 return true;
             }
         });

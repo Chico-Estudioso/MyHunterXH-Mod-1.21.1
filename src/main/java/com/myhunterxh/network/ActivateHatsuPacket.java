@@ -98,7 +98,7 @@ public record ActivateHatsuPacket(String techniqueId) implements CustomPacketPay
                 }
                 NenCapabilityProvider.sync(player);
                 Unseen.by(hidden ? player : null, () -> {
-                    com.myhunterxh.hatsu.CastAnim.release(player, tech);
+                    com.myhunterxh.hatsu.CastAnim.release(player, tech, secondTap);
                     com.myhunterxh.hatsu.CastAnim.voice(player, tech);
                 });
             }

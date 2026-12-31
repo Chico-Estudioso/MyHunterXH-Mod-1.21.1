@@ -2,7 +2,7 @@ name: Build
 
 # Qué se prueba y cuándo (docs/CI.md):
 #   PR en borrador  → compilar y las pruebas del servidor. Unos 5 minutos.
-#   PR listo        → además, lo que pida lo que haya cambiado (.github/que-probar.sh). Entero, unos 160.
+#   PR listo        → además, lo que pida lo que haya cambiado (.github/que-probar.sh). Entero, unos 180.
 #   main            → que compile, que arranque y que el juego se abra. Lo demás ya se probó en el PR.
 #   Solo documentos → nada.
 #   A mano          → Actions → Build → Run workflow: todo, o solo una parte.
@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       que:
-        description: "todo, isla, red, o una parte de las fotos: pantallas, mundo, edificios, guaridas, hatsus, lanzados, cuerpo, cierre"
+        description: "todo, isla, red, o una parte de las fotos: pantallas, mundo, edificios, guaridas, hatsus, lanzados, cuerpo, mente, cierre"
         default: todo
 
 permissions:

@@ -3,6 +3,7 @@ package com.myhunterxh.client.robe;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.client.fusion.FusedLooks;
 import com.myhunterxh.client.pose.CastPoses;
+import com.myhunterxh.client.render.hatsu.HatsuRenderer;
 import com.myhunterxh.robe.RobeCut;
 import com.myhunterxh.robe.RobeDesign;
 import com.myhunterxh.robe.RobeExtra;
@@ -66,9 +67,10 @@ public final class Veil {
 
         CastPoses.Frame f = CastPoses.frame(p, event.getPartialTick());
         if (f != null && f.bodyPose() != null || FusedLooks.usesFists(p)) { // la energía va en las manos: lo que llevara no se ve mientras tanto
-            SLOTS.add(EquipmentSlot.MAINHAND);
+            if (!HatsuRenderer.keeps(p)) SLOTS.add(EquipmentSlot.MAINHAND);
             SLOTS.add(EquipmentSlot.OFFHAND);
         }
+        if (HatsuRenderer.lends(p)) SLOTS.add(EquipmentSlot.MAINHAND); // va volando
         if (!SLOTS.isEmpty() || !PARTS.isEmpty()) drawn = p;
     }
 

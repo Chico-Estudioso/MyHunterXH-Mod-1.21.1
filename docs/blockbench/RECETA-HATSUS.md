@@ -26,6 +26,10 @@ Lo aprendido con la Roca del Jajanken, para que los demás salgan antes y con la
 
 *El cuarto lote: el cuerpo, el hielo y el rayo. Fuera del juego.*
 
+![Los quince del quinto lote](../img/hatsu-lote5.jpg)
+
+*El quinto lote: las agujas, los hilos y lo que engaña. Fuera del juego.*
+
 **Cada Hatsu se escribe una sola vez.** Su dibujo no sabe nada de Minecraft: pide las cosas a un `Stage`. Uno es el ensayo, que hace las fotos y los vídeos; el otro es el juego (`client/render/hatsu/HatsuStage`). Así lo que se enseña fuera es lo
 que sale dentro.
 
@@ -226,11 +230,17 @@ Cuando el autor diga que sí a uno:
 | `follows()` | Va con quien lo lanza aunque ya lo haya soltado | No: se queda donde lo soltó |
 | `stays()` | Se sigue viendo aunque quien lo lanza se haga invisible | No |
 | `hands()` | Hasta cuándo ocupa las manos en primera persona | 0,5 s |
+| `lends(c)` | Lo que llevabas en la mano se ha ido con el Hatsu: mientras no vuelve, no se te ve puesto (el Lanzamiento Guiado) | No |
+| `keeps()` | Lo que llevas en la mano es parte del Hatsu: no se esconde mientras dura el gesto (Copiar Objeto) | No |
 | `aura(c)` | Dónde está el aura del cuerpo | En la mano, según la carga |
 | `cues()` | Lo que suena: `Cue(cuándo, segundos, sonido, volumen, tono)`. Cuándo: `CHARGE`, `LOOSE`, `HIT` o `AGAIN` | Nada |
 | `shock(c)` | Lo que tiembla la imagen, de 0 a 1 | Nada |
 
 Y lo que le llega en `Cast`: `struck` y `others`, a quién ha dado; `landed`, cuándo; `flown`, por dónde va el proyectil de verdad; `wall`, si ha dado en un bloque; `again`, los segundos desde el segundo toque o desde el último golpe.
+
+**Lo que se copia es lo de verdad.** `s.item(dónde, tinte)` dibuja lo que quien lanza lleva en la mano, plano y sin el brillo de lo encantado; `s.icon()` da sus dieciséis por dieciséis puntos; y `Bit.COPY` es el bloque al que se avisó con `.at(…)`.
+
+**El segundo toque puede tener otro gesto:** se dice en `CastFocus.again`. Las esporas se saltan desde el suelo y se tiran con la mano. Si también dura, `.again()` lleva su `.lasts(…)`.
 
 ### Lo que se queda vivo
 
@@ -267,6 +277,7 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 | La lanza, flotando encima de quien la llevaba clavada | Al abrirse el suelo, él bajaba y ella no | Desde el golpe, lo que se queda clavado va con `c.target` |
 | La figura del suelo, invisible | Los trozos de alrededor la tapaban, y el agujero se la llevaba | Flota donde estaba el suelo, y los trozos vuelan bajos |
 | La explosión, más pequeña que su agujero | El ensayo tenía un cráter de mentira | En `ensayos`, el `crater` de verdad: sale de la técnica |
+| Cascotes negros un par de imágenes al abrirse el suelo | El bloque roto se queda a oscuras hasta que le llega la luz | Mientras, la del hueco de encima (`HatsuStage.lightAt`) |
 | Dos dibujos «iguales» no lo eran | Retocar una pieza común cambia los que ya la usan | `dibujar.py iguales` antes de cada commit |
 
 ## Los 68, por parecido
@@ -347,21 +358,21 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Aguja de Alfileres (`pin_needle`) | `proyectil` | Principiante | Cuatro alfileres con cabeza redonda | Se clavan en manos y pies, uno por salto |
-| Aguja Manipuladora (`needle_curse`) | `proyectil` | Principiante | Una aguja con ojo y un hilo hasta tu dedo | Se clava en la frente y el hilo da tirones |
-| Aguja Hipnótica (`hypnotic_needle`) | `proyectil` | Avanzado | Una aguja que lleva una espiral | Se clava y la espiral gira despacio sobre su cabeza |
-| Lanzamiento Guiado (`spiritual_message`) | `proyectil` | Avanzado | Lo que llevas en la mano, envuelto en aura | Sale de punta y vuelve a tu mano dando vueltas |
-| Onda de Vacío (`nen_whisper`) | `proyectil` | Principiante | Nada: solo aire doblado en anillos | El puño se para y el aire sale; todo se hunde hacia dentro antes de estallar |
-| Danza del Titiritero (`puppeteer_dance`) | `hilo` | Maestro | Hilos finos de los diez dedos a cada uno | Mueves los dedos y ellos dan un paso a la vez |
-| Nube de Esporas (`spore_cloud`) | `zona` | Avanzado | Una nube con sombreros de seta | Caes de arriba, la sueltas y se posa despacio |
-| Polvo de Escamas (`scale_powder`) | `onda` | Avanzado | Escamas planas que brillan al girar | Se abren como un abanico y caen meciéndose |
-| Mano de Midas (`nen_insight`) | `cuerpo` | Maestro | La víctima cubierta de placas de oro | El oro sube de los pies a la cabeza y se queda quieto |
-| Texture Surprise (`texture_surprise`) | `cuerpo` | Avanzado | Un pañuelo que te tapa de arriba abajo | Pasa por delante de ti y detrás ya no hay nadie |
-| Percepción de Minerales (`nen_vision`) | `cuerpo` | Principiante | Un aro alrededor de los ojos | Se enciende y manda una línea que barre el suelo |
-| Copia de Nen (`nen_copy`) | `cuerpo` | Maestro | Un libro abierto que pasa páginas | Se para en una, y la página sale volando con tu última técnica |
-| Lectura de Aura (`aura_reading`) | `cuerpo` | Maestro | Una mira de tres aros sobre el otro | Los aros giran, encajan y se quedan puestos |
-| Gallery Fake (`gallery_fake`) | `conjuro` | Avanzado | Un bloque de luz al lado del de verdad | La mano izquierda toca y la derecha lo saca |
-| Copiar Objeto (`copy_object`) | `conjuro` | Avanzado | Dos veces lo mismo, uno en cada mano | El segundo se dibuja línea a línea desde la empuñadura |
+| Aguja de Alfileres (`pin_needle`) · **en el juego** | `proyectil` | Principiante | Cuatro alfileres con cabeza redonda, y un marco como el de un insecto en su caja | Se clavan en manos y pies, uno por salto |
+| Aguja Manipuladora (`needle_curse`) · **en el juego** | `proyectil` | Principiante | Una aguja con ojo y un hilo hasta tu dedo | Se clava en la coronilla, el hilo da dos tirones y se queda tieso hacia arriba |
+| Aguja Hipnótica (`hypnotic_needle`) · **en el juego** | `proyectil` | Avanzado | Una aguja con una bola colgando, y una espiral más grande que él | Se clava en la coronilla y la bola lleva el compás de las espirales |
+| Lanzamiento Guiado (`spiritual_message`) · **en el juego** | `proyectil` | Avanzado | Lo que llevas en la mano, cada vez más grande, y un pasillo de aros | Sale de punta, lo atraviesa y vuelve hecho un disco |
+| Onda de Vacío (`nen_whisper`) · **en el juego** | `proyectil` | Principiante | Nada: solo aire doblado en anillos | El puño se para y el aire sale; todo se hunde hacia dentro antes de estallar |
+| Danza del Titiritero (`puppeteer_dance`) · **en el juego** | `hilo` | Maestro | Dos manos con guante, enormes, que bajan del cielo con los hilos | Cogen los hilos, se paran, cierran los dedos y todos dan el tirón a la vez |
+| Nube de Esporas (`spore_cloud`) · **en el juego** | `zona` | Avanzado | Un corro de setas, con una más alta que una persona | Una te lanza, otra te hace de paracaídas y las del suelo sueltan veneno cada segundo |
+| Polvo de Escamas (`scale_powder`) · **en el juego** | `onda` | Avanzado | Unas alas de mariposa hechas de escamas | Un solo aletazo, y se deshacen: caen meciéndose |
+| Mano de Midas (`nen_insight`) · **en el juego** | `cuerpo` | Maestro | Una estatua de oro con un sol de rayos a la espalda | El oro sube de los pies a la cabeza, se calla todo y se abre el sol |
+| Texture Surprise (`texture_surprise`) · **en el juego** | `cuerpo` | Avanzado | Un pañuelo a cuadros más grande que tú | Se te cae encima, y de pronto no hay nadie debajo |
+| Percepción de Minerales (`nen_vision`) · **en el juego** | `cuerpo` | Principiante | Un aro alrededor de los ojos | Se enciende y manda una línea que barre el suelo |
+| Copia de Nen (`nen_copy`) · **en el juego** | `cuerpo` | Maestro | Un libro abierto más grande que tú, y sus hojas dando vueltas | Una hoja se arranca y se te deshace en la mano; al final se cierra de un portazo |
+| Lectura de Aura (`aura_reading`) · **en el juego** | `cuerpo` | Maestro | Un ojo enorme en el cielo y tres aros debajo | Los aros giran, encajan de uno en uno y se le ven los puntos flacos |
+| Gallery Fake (`gallery_fake`) · **en el juego** | `conjuro` | Avanzado | Un cubo de luz a cuadros, y el bloque partido en tantos como saca | Encierra al de verdad, se lleva otro igual, se parte y te entra en la mano en fila |
+| Copiar Objeto (`copy_object`) · **en el juego** | `conjuro` | Avanzado | Una plantilla de luz con el objeto dibujado en grande | Se dibuja punto a punto desde el mango, se encoge y encaja en la otra mano |
 
 ### Lote 6
 

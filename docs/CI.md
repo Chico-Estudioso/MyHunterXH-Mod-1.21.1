@@ -1,6 +1,6 @@
 # Qué comprueba la CI, y cuándo
 
-La CI es la máquina de GitHub que compila el mod y lo prueba en cada cambio. Todo entero son unos **160 minutos** de máquina, repartidos en una docena de
+La CI es la máquina de GitHub que compila el mod y lo prueba en cada cambio. Todo entero son unos **180 minutos** de máquina, repartidos en una docena de
 trabajos a la vez. Aquí se cuenta qué se lanza en cada caso, para no gastar de más.
 
 Con el repositorio público los minutos son gratis. En privado se descuentan de los que GitHub incluye cada mes (unos 2.000 en el plan gratuito, según su página de precios), y al acabarse la CI
@@ -12,7 +12,7 @@ deja de arrancar.
 |---|---|---|
 | Solo cambian documentos, láminas o modelos sin exportar | Nada | 0 |
 | PR en **borrador** | Que compile y las pruebas del servidor | 5 |
-| PR **listo para revisar** | Lo anterior y lo que pida lo que haya cambiado | de 5 a 160 |
+| PR **listo para revisar** | Lo anterior y lo que pida lo que haya cambiado | de 5 a 180 |
 | Al mergear a `main` | Que compile, las pruebas del servidor y que el juego se abra y se cierre | 10 |
 | A mano | Lo que se elija | — |
 
@@ -46,7 +46,7 @@ En el resumen de cada ejecución, la línea «Se prueba por» dice el motivo.
 | `build` | Compila, pasa las pruebas del servidor y decide lo demás | 5 |
 | `isla` | Un servidor dedicado con Pórpora: genera la isla y juega jefes, distritos, Coliseo y parejas | de 9 a 18 |
 | `cliente (pantallas)`, `(mundo)`, `(edificios)`, `(guaridas)`, `(cierre)` | Abre el juego de verdad y hace fotos | de 5 a 15 cada uno |
-| `cliente (hatsus)`, `(lanzados)`, `(cuerpo)` | Lo mismo, con el aspecto de cada Hatsu | de 6 a 11 cada uno |
+| `cliente (hatsus)`, `(lanzados)`, `(cuerpo)`, `(mente)` | Lo mismo, con el aspecto de cada Hatsu | de 6 a 11 cada uno |
 | `cliente (…, con mods)` | Lo mismo, con Sodium, Iris y los demás más usados | de 6 a 15 cada uno |
 | `red` | Dos personas en un servidor con el `.jar`, y el `.jar` solo en un servidor recién instalado | 9 |
 

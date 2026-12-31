@@ -341,9 +341,11 @@ public final class MaestroHatsu {
                 boolean cast = repeat(p, cap, copied);
                 if (!cast) return false; // la copiada ya ha dicho por qué
                 p.displayClientMessage(Component.translatable("hatsu.myhunterxh.nen_copy.done", Component.translatable(copied.nameKey())), true);
-                // Mimetismo del Especialista: destello rosa en la palma antes de relanzar la técnica.
-                cast(p, aura(0xFF69B4), 8);
-                burst(p, p.position(), 0xFF69B4, 40);
+                HatsuLook.blow(p, id()).send(); // el libro; la copiada ya ha mandado su propio dibujo
+                HatsuLook.before(() -> {
+                    cast(p, aura(0xFF69B4), 8);
+                    burst(p, p.position(), 0xFF69B4, 40);
+                });
                 return true;
             }
 
@@ -379,8 +381,11 @@ public final class MaestroHatsu {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 LivingEntity t = Aim.target(p, 32.0);
                 if (t == null) return fail(p, "target");
-                cast(p, aura(type().getColor()), 4);
-                NenFlavor.ring(p.serverLevel(), p.getEyePosition(), 0.7, aura(type().getColor()), 14);
+                HatsuLook.blow(p, id()).on(t).reach(32.0).lasts(240).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(type().getColor()), 4);
+                    NenFlavor.ring(p.serverLevel(), p.getEyePosition(), 0.7, aura(type().getColor()), 14);
+                });
                 t.addEffect(new MobEffectInstance(ModEffects.ANALYZED, 240, 0));
                 t.addEffect(new MobEffectInstance(MobEffects.GLOWING, 240, 0));
                 INenCapability tc = t.getData(ModCapabilities.NEN);
