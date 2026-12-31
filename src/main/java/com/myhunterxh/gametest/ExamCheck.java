@@ -1,15 +1,17 @@
 package com.myhunterxh.gametest;
 
 import com.myhunterxh.MyHunterXH;
-import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.CandidateEntity;
 import com.myhunterxh.entity.NeteroEntity;
 import com.myhunterxh.exam.ExamPhase;
 import com.myhunterxh.exam.HunterExam;
 import com.myhunterxh.exam.QuestionBank;
+import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.OpenExamQuizPacket;
+import com.myhunterxh.race.Race;
+import com.myhunterxh.race.Races;
 import com.myhunterxh.story.ExamKit;
 import io.netty.channel.embedded.EmbeddedChannel;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
@@ -31,9 +33,9 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -41,7 +43,7 @@ import java.util.Locale;
 
 /**
  * El Examen entero, jugado con cada equipo: de aquí sale lo que aconsejan {@link ExamKit} y el Examinador. Quien lo juega pega cuando el arma está lista,
- * come entre oleadas o cuando le queda poca vida, y no esquiva: una persona lo hará algo mejor. Mirar sus líneas {@code EXAMEN}.
+ * come entre oleadas o cuando le queda poca vida, y no esquiva: una persona lo hará algo mejor. Falla si el consejo deja de ser verdad. Mirar sus líneas {@code EXAMEN}.
  */
 @GameTestHolder(MyHunterXH.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -49,29 +51,36 @@ public final class ExamCheck {
 
     /** Lejos de las demás pruebas, y unos de otros: cada arena ocupa treinta bloques. */
     private static final int FAR = 12_000, APART = 128, TIMEOUT = 6_000;
-    private static final int EAT = 32, INNER = 13;
+    private static final int EAT = 32, INNER = 13, FOOD = 8;
 
+    private static final Item[] LEATHER = {Items.LEATHER_HELMET, Items.LEATHER_CHESTPLATE, Items.LEATHER_LEGGINGS, Items.LEATHER_BOOTS},
+            IRON = {Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS},
+            DIAMOND = {Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS};
+
+    /** Con qué se presenta: arma, armadura, escudo, manzanas doradas y raza. Todos llevan ocho filetes, o ocho lingotes si no comen. */
     private enum Kit {
-        CUERO(Items.STONE_SWORD, false, 8, Items.LEATHER_HELMET, Items.LEATHER_CHESTPLATE, Items.LEATHER_LEGGINGS, Items.LEATHER_BOOTS),
-        HIERRO(Items.IRON_SWORD, false, 8, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS),
-        HIERRO_MANZANAS(Items.IRON_SWORD, true, 8, 3, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS),
-        HIERRO_ESCUDO(Items.IRON_SWORD, true, 8, Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS),
-        DIAMANTE(Items.DIAMOND_SWORD, false, 8, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS),
-        DIAMANTE_ESCUDO(Items.DIAMOND_SWORD, true, 8, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS);
+        CUERO(Items.STONE_SWORD, LEATHER, true, 0, Race.HUMANA),
+        HIERRO(Items.IRON_SWORD, IRON, false, 0, Race.HUMANA),
+        HIERRO_ESCUDO(Items.IRON_SWORD, IRON, true, 0, Race.HUMANA),
+        HIERRO_UNA(Items.IRON_SWORD, IRON, true, 1, Race.HUMANA),
+        HIERRO_DOS(Items.IRON_SWORD, IRON, true, 2, Race.HUMANA),
+        HIERRO_MANZANAS(Items.IRON_SWORD, IRON, true, 3, Race.HUMANA),
+        AUTOMATA(Items.IRON_SWORD, IRON, true, 3, Race.AUTOMATA),
+        DIAMANTE(Items.DIAMOND_SWORD, DIAMOND, false, 0, Race.HUMANA),
+        DIAMANTE_ESCUDO(Items.DIAMOND_SWORD, DIAMOND, true, 0, Race.HUMANA);
 
         final Item sword;
-        final boolean shield;
-        final int food, golden;
         final Item[] armor;
+        final boolean shield;
+        final int golden;
+        final Race race;
 
-        Kit(Item sword, boolean shield, int food, Item... armor) { this(sword, shield, food, 0, armor); }
-
-        Kit(Item sword, boolean shield, int food, int golden, Item... armor) {
+        Kit(Item sword, Item[] armor, boolean shield, int golden, Race race) {
             this.sword = sword;
-            this.shield = shield;
-            this.food = food;
-            this.golden = golden;
             this.armor = armor;
+            this.shield = shield;
+            this.golden = golden;
+            this.race = race;
         }
     }
 
@@ -84,14 +93,13 @@ public final class ExamCheck {
         final BlockPos at;
         final ServerPlayer p;
         final ExamKit.Verdict verdict;
-        int food, golden, eating, swing, time, wave, fought;
+        int food = FOOD, golden, eating, swing, time, wave, fought;
         float lost, health;
         boolean asked, done, passed, clear = true;
         String where = "el test";
 
         Try(GameTestHelper helper, int place, Kit kit) {
             this.kit = kit;
-            this.food = kit.food;
             this.golden = kit.golden;
             level = helper.getLevel();
             BlockPos flat = new BlockPos(FAR + place * APART, 0, FAR);
@@ -106,7 +114,9 @@ public final class ExamCheck {
             p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(kit.sword));
             if (kit.shield) p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.SHIELD));
             for (int i = 0; i < WORN.length; i++) p.setItemSlot(WORN[i], new ItemStack(kit.armor[i]));
-            p.getInventory().add(new ItemStack(Items.COOKED_BEEF, food));
+            if (kit.race != Race.HUMANA) Races.become(p, kit.race, HunterClan.NONE);
+            p.getInventory().add(new ItemStack(kit.race == Race.AUTOMATA ? Items.IRON_INGOT : Items.COOKED_BEEF, food));
+            if (golden > 0) p.getInventory().add(new ItemStack(Items.GOLDEN_APPLE, golden));
             p.doTick(); // para que cuente lo que lleva puesto
             verdict = ExamKit.verdict(p);
             health = p.getHealth();
@@ -168,7 +178,8 @@ public final class ExamCheck {
                 if (--eating == 0) bite();
                 return;
             }
-            boolean hungry = p.getFoodData().needsFood();
+            if (kit.race == Race.AUTOMATA) repair();
+            boolean hungry = kit.race != Race.AUTOMATA && p.getFoodData().needsFood();
             if (golden > 0 && p.getHealth() < 10 && p.getAbsorptionAmount() <= 0 || food > 0 && hungry && (foe == null && p.getHealth() < p.getMaxHealth() || p.getHealth() < 9)) {
                 p.stopUsingItem();
                 eating = EAT;
@@ -193,6 +204,16 @@ public final class ExamCheck {
             }
         }
 
+        /** Un autómata no come: se repara con hierro, que no le para. */
+        private void repair() {
+            if (food <= 0 || p.getHealth() > p.getMaxHealth() * 0.85F || p.getCooldowns().isOnCooldown(Items.IRON_INGOT)) return;
+            ItemStack sword = p.getMainHandItem();
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_INGOT));
+            CommonHooks.onItemRightClick(p, InteractionHand.MAIN_HAND);
+            p.setItemInHand(InteractionHand.MAIN_HAND, sword);
+            food--;
+        }
+
         /** En apuros, una manzana dorada, si le queda; si no, un filete. */
         private void bite() {
             boolean apple = golden > 0 && p.getHealth() < 10;
@@ -203,7 +224,7 @@ public final class ExamCheck {
 
         String line() {
             return String.format(Locale.ROOT, "EXAMEN %s (%s): %s, %d s peleando, le quitan %d de vida y come %d veces y %d manzanas", kit.name().toLowerCase(Locale.ROOT).replace('_', ' '),
-                    verdict, passed ? "aprueba" : "cae en " + where, fought / 20, Math.round(lost), kit.food - food, kit.golden - golden);
+                    verdict, passed ? "aprueba" : "cae en " + where, fought / 20, Math.round(lost), FOOD - food, kit.golden - golden);
         }
 
         void bye() {
@@ -212,52 +233,34 @@ public final class ExamCheck {
         }
     }
 
-    private static final int EACH = 3;
+    private static final int EACH = 6;
 
-    /** Una arena distinta, para comparar: descanso entre oleadas, rivales de más en cada una y cuánto más pega cada una. */
-    private enum Arena {
-        AHORA(3, 2, 1.0), DESCANSO(10, 2, 1.0), MENOS_RIVALES(10, 1, 1.0), MENOS_GOLPE(10, 2, 0.6), SUAVE(10, 1, 0.6);
-
-        final int rest, base;
-        final double more;
-
-        Arena(int rest, int base, double more) {
-            this.rest = rest;
-            this.base = base;
-            this.more = more;
-        }
-
-        void set() {
-            NenConfig.COMMON.examWaveRestSeconds.set(rest);
-            NenConfig.COMMON.examArenaBaseMobsPerWave.set(base);
-            NenConfig.COMMON.examMobAttackPerWave.set(more);
-        }
-    }
-
-    /** Mide el Examen con cada equipo en cada arena. */
-    @GameTest(template = "test_floor", batch = "exam", timeoutTicks = TIMEOUT * 5)
+    /** Quien va como se aconseja aprueba casi siempre, y a quien se le dice que todavía no, no le engañan. */
+    @GameTest(template = "test_floor", batch = "exam", timeoutTicks = TIMEOUT)
     public static void theAdviceIsTrue(GameTestHelper helper) {
         helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
         List<Try> all = new ArrayList<>();
-        int[] round = {0, 0};
+        for (Kit kit : Kit.values()) for (int i = 0; i < EACH; i++) all.add(new Try(helper, all.size(), kit));
+        boolean[] told = {false};
         helper.onEachTick(() -> {
-            if (round[0] >= Arena.values().length) return;
-            Arena arena = Arena.values()[round[0]];
-            if (all.isEmpty()) {
-                arena.set();
-                for (Kit kit : Kit.values()) for (int i = 0; i < EACH; i++) all.add(new Try(helper, all.size(), kit));
-            }
+            if (told[0]) return;
             all.forEach(Try::tick);
-            if (!all.stream().allMatch(t -> t.done) && ++round[1] < TIMEOUT - 100) return;
-            all.forEach(t -> MyHunterXH.LOGGER.info("{} [{}]{}", t.line(), arena, t.done ? "" : " SIN ACABAR"));
+            boolean late = helper.getTick() == TIMEOUT - 100;
+            if (!late && !all.stream().allMatch(t -> t.done)) return;
+            told[0] = true;
+            all.forEach(t -> MyHunterXH.LOGGER.info("{}{}", t.line(), t.done ? "" : " SIN ACABAR"));
             all.forEach(Try::bye);
-            all.clear();
-            round[0]++;
-            round[1] = 0;
-        });
-        helper.succeedWhen(() -> {
-            helper.assertTrue(round[0] >= Arena.values().length, "Faltan arenas por medir");
-            Arena.AHORA.set();
+            List<String> wrong = new ArrayList<>();
+            for (Kit kit : Kit.values()) {
+                List<Try> with = all.stream().filter(t -> t.kit == kit).toList();
+                long passed = with.stream().filter(t -> t.passed).count();
+                ExamKit.Verdict said = with.getFirst().verdict;
+                MyHunterXH.LOGGER.info("EXAMEN {} ({}): aprueba {} de {}", kit.name().toLowerCase(Locale.ROOT).replace('_', ' '), said, passed, EACH);
+                if (said == ExamKit.Verdict.LISTO && passed * 2 < EACH || said == ExamKit.Verdict.VERDE && passed * 2 > EACH) wrong.add(kit + " va " + said + " y aprueba " + passed);
+            }
+            helper.assertFalse(late, "Algún examen no se acaba");
+            helper.assertTrue(wrong.isEmpty(), "El consejo no es verdad: " + wrong);
+            helper.succeed();
         });
     }
 }

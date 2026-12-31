@@ -178,9 +178,17 @@ public final class MissionTests {
         verdict(helper, p, ExamKit.Verdict.JUSTO, "sin escudo ni comida");
         p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.SHIELD));
         p.getInventory().add(new ItemStack(Items.BREAD, 64));
+        verdict(helper, p, ExamKit.Verdict.JUSTO, "sin manzanas doradas");
+        p.getInventory().add(new ItemStack(Items.GOLDEN_APPLE, NenConfig.COMMON.examKitGolden.get()));
         verdict(helper, p, ExamKit.Verdict.LISTO, "con todo");
         p.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
         verdict(helper, p, ExamKit.Verdict.JUSTO, "sin el peto");
+        p.getInventory().clearOrCountMatchingItems(s -> s.is(Items.GOLDEN_APPLE), -1, p.inventoryMenu.getCraftSlots());
+        p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.DIAMOND_HELMET));
+        p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE));
+        p.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.DIAMOND_LEGGINGS));
+        p.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.DIAMOND_BOOTS));
+        verdict(helper, p, ExamKit.Verdict.LISTO, "de diamante y sin manzanas");
         bye(p);
         helper.succeed();
     }
@@ -212,7 +220,7 @@ public final class MissionTests {
     public static void everyMissionHasItsWords(GameTestHelper helper) {
         List<String> keys = new ArrayList<>(List.of("mission.myhunterxh.first.hatsu.teacher", "mission.myhunterxh.kit.ready", "exam.myhunterxh.fail"));
         for (FirstStep s : FirstStep.values()) keys.addAll(List.of("mission.myhunterxh.first." + s.id(), "mission.myhunterxh.first." + s.id() + ".text"));
-        for (String kit : List.of("armor", "weapon", "shield", "food", "iron")) keys.addAll(List.of("mission.myhunterxh.kit." + kit, "mission.myhunterxh.kit." + kit + ".why"));
+        for (String kit : List.of("armor", "weapon", "shield", "food", "iron", "golden")) keys.addAll(List.of("mission.myhunterxh.kit." + kit, "mission.myhunterxh.kit." + kit + ".why"));
         for (String trial : List.of("quiz", "arena", "workshop", "netero")) keys.addAll(List.of("exam.myhunterxh." + trial, "exam.myhunterxh." + trial + ".text"));
         for (ExamKit.Verdict v : ExamKit.Verdict.values()) keys.add("exam.myhunterxh.verdict." + v.name().toLowerCase(java.util.Locale.ROOT));
         for (String lang : List.of("es_es", "en_us")) {

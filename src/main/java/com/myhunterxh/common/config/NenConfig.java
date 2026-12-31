@@ -466,7 +466,7 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue examQuizMinCorrect;
     public final ModConfigSpec.IntValue examQuizSecondsPerQuestion;
     public final ModConfigSpec.IntValue examRetryMinutes;
-    public final ModConfigSpec.IntValue examKitArmor, examKitFood;
+    public final ModConfigSpec.IntValue examKitArmor, examKitFood, examKitGolden, examKitStrongArmor;
     public final ModConfigSpec.IntValue examArenaSurviveSeconds;
     public final ModConfigSpec.IntValue examCraftingSeconds;
     public final ModConfigSpec.IntValue examFinalDuelSeconds;
@@ -1403,21 +1403,23 @@ public final class NenConfig {
         examRetryMinutes = b.defineInRange("retry_minutes", 10, 0, 1440);
         examKitArmor = b.comment("Lo que se aconseja llevar al Examen. Quince de armadura es el hierro entero.").defineInRange("kit_armor", 15, 0, 30);
         examKitFood = b.defineInRange("kit_food", 8, 0, 64);
+        examKitGolden = b.comment("Manzanas doradas que se aconsejan a quien no llega a kit_strong_armor.").defineInRange("kit_golden_apples", 3, 0, 64);
+        examKitStrongArmor = b.comment("Con esta armadura ya no hacen falta. Veinte es el diamante entero.").defineInRange("kit_strong_armor", 20, 0, 30);
         examArenaSurviveSeconds = b.defineInRange("arena_survive_seconds", 180, 10, 3600);
         examCraftingSeconds = b.defineInRange("crafting_seconds", 300, 10, 3600);
         examFinalDuelSeconds = b.comment("Duracion maxima del duelo final contra Netero (resistir = aprobar)")
                 .defineInRange("final_duel_seconds", 90, 10, 3600);
         b.comment("Arena de Resistencia: nº de oleadas y stats de los aspirantes (escala por oleada).",
-                        "Dificultad media: superable con equipo hierro/diamante y esfuerzo, no imposible.")
+                        "Se aprueba con hierro entero, escudo y manzanas doradas, o con diamante. Lo mide ExamCheck: mirar sus lineas EXAMEN al tocar algo.")
                 .push("arena");
         examArenaWaves = b.defineInRange("waves", 4, 1, 10);
         examArenaBaseMobsPerWave = b.comment("Enemigos por oleada = base + nº de oleada (oleada 1 = base+1).")
-                .defineInRange("base_mobs_per_wave", 2, 0, 20);
-        examWaveRestSeconds = b.comment("Segundos de descanso entre una oleada y la siguiente.").defineInRange("wave_rest_seconds", 3, 1, 60);
+                .defineInRange("base_mobs_per_wave", 1, 0, 20);
+        examWaveRestSeconds = b.comment("Segundos de descanso entre una oleada y la siguiente.").defineInRange("wave_rest_seconds", 10, 1, 60);
         examMobBaseHealth = b.defineInRange("mob_base_health", 14.0, 1.0, 200.0);
         examMobHealthPerWave = b.defineInRange("mob_health_per_wave", 4.0, 0.0, 100.0);
         examMobBaseAttack = b.defineInRange("mob_base_attack", 2.5, 0.0, 100.0);
-        examMobAttackPerWave = b.defineInRange("mob_attack_per_wave", 1.0, 0.0, 50.0);
+        examMobAttackPerWave = b.defineInRange("mob_attack_per_wave", 0.6, 0.0, 50.0);
         b.pop();
         b.pop();
 

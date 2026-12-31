@@ -18,6 +18,7 @@ import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.TridentItem;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
 
@@ -41,10 +42,14 @@ public final class ExamKit {
         NenConfig c = NenConfig.COMMON;
         // Un autómata no come: con lo que se recupera es con hierro.
         boolean metal = NenCapabilityProvider.get(p).race().is(Race.AUTOMATA);
-        return List.of(row("armor", p.getArmorValue(), c.examKitArmor.get()),
+        List<Row> rows = new ArrayList<>(List.of(row("armor", p.getArmorValue(), c.examKitArmor.get()),
                 row("weapon", count(p, ExamKit::isGoodWeapon), 1),
                 row("shield", count(p, s -> s.getItem() instanceof ShieldItem), 1),
-                metal ? row("iron", count(p, s -> s.is(Items.IRON_INGOT)), c.examKitFood.get()) : row("food", count(p, s -> s.has(DataComponents.FOOD)), c.examKitFood.get()));
+                metal ? row("iron", count(p, s -> s.is(Items.IRON_INGOT)), c.examKitFood.get())
+                        : row("food", count(p, s -> s.has(DataComponents.FOOD) && !isGolden(s)), c.examKitFood.get())));
+        // Lo que separa a quien va con hierro de quien va con diamante es la última oleada.
+        if (p.getArmorValue() < c.examKitStrongArmor.get()) rows.add(row("golden", count(p, ExamKit::isGolden), c.examKitGolden.get()));
+        return rows;
     }
 
     /** Cómo va. Sin arma, o con la mitad de la armadura, no se pasa de la arena. */
@@ -63,6 +68,8 @@ public final class ExamKit {
         if (s.getItem() instanceof TieredItem t) return (t instanceof SwordItem || t instanceof AxeItem) && t.getTier().getAttackDamageBonus() >= Tiers.IRON.getAttackDamageBonus();
         return s.getItem() instanceof ProjectileWeaponItem || s.getItem() instanceof TridentItem || s.getItem() instanceof MaceItem;
     }
+
+    private static boolean isGolden(ItemStack s) { return s.is(Items.GOLDEN_APPLE) || s.is(Items.ENCHANTED_GOLDEN_APPLE); }
 
     private static int count(Player p, Predicate<ItemStack> which) {
         Inventory bag = p.getInventory();
