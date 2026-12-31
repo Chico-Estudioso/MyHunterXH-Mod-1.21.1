@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | **Recién hecho** | [Los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **las otras bestias**, ahora que los 68 Hatsus tienen su aspecto: el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra y el Kraken están en el juego (#344, en borrador) y toca el Fénix. En el resto del mod, [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
+| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **las otras bestias**, ahora que los 68 Hatsus tienen su aspecto: el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra, el Kraken y el Fénix están en el juego (#344, en borrador) y toca el Bloop, el último. En el resto del mod, [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
 | **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
 | **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289, T300–T303 y T311–T390 |
 
@@ -509,7 +509,7 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 |---|---|---|
 | E1 | Modelos del Corazón Carmesí | ⬜ |
 | E2 | Modelo del Primero | ⬜ Antes, bocetos: lo elige el autor |
-| E3 | 9 bestias de Nen | 🔨 1 de 9: el Pegaso 🔀 #333, sin aprobar. El Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra y el Kraken 🔀, en el PR de las bestias (#344). Faltan dos, y van entrando en ese mismo PR |
+| E3 | 9 bestias de Nen | 🔨 1 de 9: el Pegaso 🔀 #333, sin aprobar. El Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra, el Kraken y el Fénix 🔀, en el PR de las bestias (#344). Falta el Bloop, que entra en ese mismo PR |
 | E4 | Modelos de los Guardianes | ⬜ |
 | E5 | Modelos de los 7 jefes | ⬜ |
 | E6 | Modelos de mentores | ⬜ |
@@ -910,12 +910,24 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T388 | El Kraken suelto | Bestias | 🔀 | Invocarlo y salir a pelear. ¿Pisa de verdad con los seis brazos? ¿Se entiende cuándo va a agarrar? ¿Se ve que está contando? |
 | T389 | Fundirse con el Kraken | Bestias | 🔀 | `/hxh fusion kraken 100` y la J. Con y sin armadura, y con la túnica puesta. ¿El faldón estorba al andar? ¿Se ve abierto al caer? |
 | T390 | El Kraken en primera persona y en la ráfaga | Bestias | 🔀 | ¿Los brazos vendados tapan la mira? ¿Se ve que da con un brazo cada vez y, al final, con los ocho? |
+| T391 | El Fénix suelto | Bestias | 🔀 | Invocarlo y salir a pelear. ¿Se nota que flota y no resbala? ¿Se entiende que se envuelve antes de lanzar? |
+| T392 | Fundirse con el Fénix | Bestias | 🔀 | `/hxh fusion fenix 100` y la J. Con y sin armadura, y con la túnica puesta. ¿Se lee que los brazos son alas? ¿Las cintas estorban al andar? |
+| T393 | El Fénix en primera persona y en la ráfaga | Bestias | 🔀 | ¿Las plumas del brazo tapan la mira? ¿Se ve un ala, la otra y las garras, y el estallido del final? |
 
 ---
 
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — El Fénix, y las escamas que se transparentaban
+
+- **Hecho:** el Fénix suelto (73 huesos, 189 cubos, ocho animaciones) y sus piezas al fundirse contigo (66 huesos, 155 cubos, cinco animaciones), dentro del juego y en la rama de las bestias (#344). [Suelto](img/modelo-fenix.png) y [fundido](img/modelo-fenix-fusion.png).
+- **Qué lo distingue de los demás:** es el tranquilo. Flota con los ojos casi cerrados y las piernas colgando, y le está volviendo a salir media ala izquierda. No lleva alas a la espalda al fundirse: son tus brazos.
+- **Miradas las fotos del juego** del Cerbero, el Kukulkán, la Hidra y el Kraken, y las repetidas del Grifo y el Dragón. Las posturas, los golpes y la mira están bien.
+- **Un fallo encontrado en ellas, y arreglado:** los cuellos de la Hidra y el morro del Kukulkán salían medio transparentes. La capa de brillo de GeckoLib borra de la textura lo que brilla, y nuestras escamas brillaban a medias. Ahora hay una capa propia, `client/render/GlowMaskLayer`, que pinta la luz encima sin borrar nada, y las escamas de una bestia solo brillan por el canto.
+- **Comprobado:** `comprobar.js` en el Fénix y en las cuatro bestias con escamas, sueltas y fundidas, y el mod compila.
+- **Sin comprobar:** el arreglo y el Fénix, dentro del juego (faltan las fotos de la CI). Jugarlo: T391–T393.
 
 ### 2026-12-31 — El Kraken, en Blockbench y en el juego
 

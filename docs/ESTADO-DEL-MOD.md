@@ -225,7 +225,7 @@ Inframundo. Doc: `DISENO-GACHA.md`.
   - **Forma híbrida** (`fusion/`): `Pair` lista las nueve parejas y sus casillas; cada `fusion/kit/*` es lo que hace una, y `Strikes`, lo que hacen todas. `Fusions` lleva quién está fundido,
     `Fusion` una en marcha (recargas, a quién apunta, cómo pega) y `FusionState` lo que se guarda. `Shot` es lo que vuela, `Ailment` los cuatro estados, `Clash` el choque de ráfagas,
     `Stillness` a quién se le ha parado el tiempo y `Hush` dónde no se puede lanzar nada. En el cliente, `client/fusion/` (barra, teclas, siluetas, pantalla) y `FusionScreen`. El cuerpo lo pone
-    `entity/BeastForm`: quien esté en esa lista tiene modelo (de momento, el Pegaso, el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra y el Kraken). **Sin elegir al renacer** hasta que el autor lo apruebe: se prueba con `/hxh fusion`. La CI lo juega (`FusionTests`, `FusionCheck`): líneas `PAREJA` y `FUSION`.
+    `entity/BeastForm`: quien esté en esa lista tiene modelo (de momento, el Pegaso, el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra, el Kraken y el Fénix). **Sin elegir al renacer** hasta que el autor lo apruebe: se prueba con `/hxh fusion`. La CI lo juega (`FusionTests`, `FusionCheck`): líneas `PAREJA` y `FUSION`.
   - **Ojo de Aura**: `nen/system/AuraEye`. Sus plazos van en las recargas de Hatsu, así que se guardan y sincronizan solos.
 
 ## 10. Cliente / UI / red ✅
@@ -263,7 +263,7 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 - **Habilidades natas** — 7 de las 8 del guion. Cuerpo de quimera espera a Blockbench.
 - **Iconos** — ninguno en negro y rosa. Los provisionales, en `TEXTURAS-PENDIENTES.md`.
 - **Sonidos** — 29 propios: aura, posturas, voz de cada tipo, forma híbrida, examen y Copa (`ModSounds`, `art_templates/sounds/generar.py`). Lo demás usa sonidos de Minecraft: Hatsus sueltos, jefes, Maus y distritos.
-- **Criaturas 3D** — de las 9 bestias (E3), el Pegaso, el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra y el Kraken. Las demás usan el cuadrúpedo de siempre hasta tener su modelo.
+- **Criaturas 3D** — de las 9 bestias (E3), el Pegaso, el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra, el Kraken y el Fénix. El Bloop usa el cuadrúpedo de siempre hasta tener su modelo.
 - **Enganche** — `PlayerNenEvents.java:106` desbloqueo de Maus/entrega de mesa por afinar.
 
 ## Docs de seguimiento (índice)
@@ -283,7 +283,7 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 - `DISENO-TUNICA.md` — la túnica que pinta cada jugador y el Vestuario.
 - `DISENO-RITMO.md` — cuánto dura cada tramo, las pruebas de estrella, Mauro y el Coliseo. `GUION-PRIMER-RENACER.md` — borrador de trama, fuera del juego.
 - `COMPARATIVA-NAMHS.md` — nuestro mod frente a uno de los de anime que más crecen: qué tiene cada uno, horas por tramo y once propuestas sin decidir.
-- `DISENO-FORMA-HIBRIDA.md` — fundirse con una bestia de Nen. Los ataques están hechos; el cuerpo, los del Pegaso, el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra y el Kraken.
+- `DISENO-FORMA-HIBRIDA.md` — fundirse con una bestia de Nen. Los ataques están hechos; el cuerpo, los del Pegaso, el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra, el Kraken y el Fénix.
 - `blockbench/RECETA.md` — cómo se hace un modelo, de la idea al juego. `CAPTURAS-PENDIENTES.md` — las fotos y pruebas que se hacen en la nube.
 - `DISENO-SHU-APLICACIONES.md`, `DISENO-SHU-ORERUTI.md` — Shu.
 - `DISENO-AJUSTES.md` — apagar la Mau y el Shu, sus gestos, los corazones y el estandarte del clan.

@@ -47,6 +47,7 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `cuatro_patas.js` | Cómo se mueve: `walk`, `run`, `idle` y los golpes. Se le pasa solo lo que cambia |
 | `tramos.js` y `por_tramos.js` | Una fila de huesos que se dobla, la ola que la recorre, el latigazo, y sus siete animaciones |
 | `alas.js` y `alas_membrana.js` | El ala derecha, de plumas o de piel. Los huesos se llaman igual, así que se mueven igual y se abren con el mismo `fan` |
+| `alas_fuego.js` | El ala que arde: los huesos de `alas.js` y, además, `right_ember_1` a `_5`, las puntas sueltas de las cinco plumas largas |
 | `tentaculos.js` | Brazos en corro que cuelgan de un cuerpo. Se dice dónde apoya cada uno y salen los giros, así que no patinan (`planted`), o se les da la forma a mano (`fixed`) |
 | `humano.js` | El cuerpo de persona. Las animaciones las lee de `nen_npc.animation.json`: si allí se cambia una, aquí también |
 
@@ -87,8 +88,9 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 - **Pocos tonos:** diecinueve grises fijos (`RAMP`). El cuerpo, a medio gris; lo que destaca (plumas, crin), claro; cascos y sombras, oscuro.
 - **Luz de arriba**, seguida en todo el cuerpo: que no vuelva a empezar en cada cubo.
 - **Trazos cortos**, no ruido. El ruido por todas partes ensucia; una raya de cada diez basta.
-- **Materiales** que ya hay: `fur`, `face`, `muzzle`, `hoof`, `metal`, `gem`, `hair`, `scales`, `feather`. El dragón pedirá uno de escama y otro de membrana.
+- **Materiales** que ya hay: `fur`, `face`, `muzzle`, `hoof`, `metal`, `gem`, `hair`, `scales`, `feather`. Para escamas grandes, `scale`; para membrana, `skin`; para piel mojada, `slick` y `sucker`. **`flame`** es una pluma que se vuelve fuego: `heat` dice lo encendida que está en la raíz y en la punta, y con `tip` acaba en llama.
 - **Los ojos** se dibujan a mano, en `<id>.detalles.json`. En negativo, además, brillan y van a `_glowmask.png`.
+- **El brillo se pinta encima**, con `client/render/GlowMaskLayer`, y vale brillar a medias. La capa de GeckoLib no: borra de la textura todo lo que brilla.
 - **Si se pinta a color**, el juego lo nota y deja de teñirla.
 - **Las UV** las reparte `m.pack([...])` por hojas. Si dos caras se pisan, no deja seguir.
 
@@ -150,6 +152,9 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 | El cuello llega y la cabeza se queda mirando al suelo | En un mordisco, cada junta iba más tarde que la anterior | En el golpe, todas a la vez; el retraso, solo en lo lento |
 | Lo que brilla no se nota | Rodeado de piezas igual de claras | Oscurecer lo de alrededor |
 | Un brazo que pisa se hunde al moverse deprisa el cuerpo | Entre un fotograma y otro el cuerpo ya se ha ido | 28 fotogramas por animación en `stand`, y el pie a 2,1 px del suelo |
+| Se veía el cielo a través de las escamas | La capa de brillo de GeckoLib borra la textura de debajo, y brillaban a medias | `GlowMaskLayer`. En `pintar.py`, lo que brilla en un ser vivo va en `ALIVE` |
+| Un ala, al envolverse, cruzaba el cuerpo | Se doblaba tumbada | Primero el brazo girado sobre sí mismo (x cerca de 86): las plumas cuelgan y el ala se dobla por la z, como una cortina |
+| Visto desde atrás, todo blanco | Las caras de arriba no hacían caso a la sombra | `dark: 1` en `scales` |
 | Un pulpo que parecía una mantis | Cabeza estrecha, brazos rectos y ojos tapados | Cabeza ancha, brazos con curva de lado y los ojos en dos bultos que sobresalen |
 | Varios cuellos se leen como un bulto | Están a la misma altura y del mismo gris que el cuerpo | Cada uno con su altura y su lado, cuerpo oscuro y cabezas claras. Mirar la silueta en negro |
 | La cola se clava en el suelo al levantarse de manos | Sus giros se sumaban a los del cuerpo | Con `serpiente.js` también en la cola: se cuenta desde el suelo |
@@ -169,5 +174,5 @@ En este orden, por parecido. La frase es el punto de partida, no algo cerrado.
 | ✔ | Kukulkán | `serpiente.js` | Larguísima, con corona de plumas | Una ola que no para. Se enrosca y sale recta |
 | ✔ | Hidra | `serpiente.js` sobre `cuatro_patas.js` | Un abanico de cuellos | Cuellos a destiempo; si uno pega, otro vigila |
 | ✔ | Kraken | `tentaculos.js` sobre `serpiente.js` | Cabeza en punta y brazos por todas partes | Los brazos tantean; agarra y aplasta |
-| 7 | Fénix | Alas y cola, sin patas de delante | Cola de cintas más larga que el cuerpo | Flota. Se deja caer y vuelve a subir |
+| ✔ | Fénix | `alas_fuego.js` y `serpiente.js` | Cola de cintas más larga que el cuerpo | Flota. Se deja caer y vuelve a subir |
 | 8 | Bloop | Cuerpo propio | Una boca que ocupa medio cuerpo | Lento, hasta que abre la boca |

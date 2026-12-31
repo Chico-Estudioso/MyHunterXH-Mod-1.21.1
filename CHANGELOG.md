@@ -30,9 +30,12 @@ habilidad nata, cuando el autor apruebe la primera bestia.
 - Al fundirse contigo se abre como una flor y te muerden las cinco a la vez. Una se te queda de yelmo y las otras cuatro te van saliendo de la espalda, vivas.
 - **El Kraken** ya tiene cuerpo: cabeza en punta, ojos de rendija y ocho brazos. Con seis pisa y con dos cuenta lo que tiene. Se hincha y se tapa los ojos antes de lanzar, y agarra con las dos manos.
 - Al fundirse contigo salta y te cae encima abierto como un paraguas. Te ata, aprieta dos veces y se abre: su cabeza de capucha, un faldón de cuatro brazos y dos manos grandes a los lados.
+- **El Fénix** ya tiene cuerpo: plumas oscuras que se vuelven fuego en la punta, cresta de tres llamas y tres cintas más largas que él. No pisa. Se deja caer, y de un golpe de alas vuelve a subir. Avisa envolviéndose en ellas como un huevo.
+- Al fundirse contigo se inclina, se apaga hasta quedar en un ascua y te entra por la espalda. Te vas encendiendo de los pies a la cabeza. Tus brazos son sus alas: las plumas se abren al planear y al pegar.
+- Las escamas de las bestias salían medio transparentes y se veía el cielo a través. Ya no.
 - Mientras llevas puesta la cabeza de tu bestia, el casco de debajo no se dibuja. Sigue protegiendo igual.
 - No cambian el daño, las recargas ni a quién dan. Con `visuals_3d` apagado se ven como antes.
-- Todavía no se eligen al renacer: se prueban con `/hxh fusion <cuál> 100` (`grifo`, `dragon`, `cerbero`, `kukulkan`, `hidra` o `kraken`), y la J.
+- Todavía no se eligen al renacer: se prueban con `/hxh fusion <cuál> 100` (`grifo`, `dragon`, `cerbero`, `kukulkan`, `hidra`, `kraken` o `fenix`), y la J.
 
 ## [0.116.0] — 2026-12-31 — Lo que llevas en la sangre
 

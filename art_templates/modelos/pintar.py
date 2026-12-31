@@ -7,6 +7,7 @@ una cuadrícula de colores para ver si alguna cara está estirada o del revés.
 """
 import json
 import math
+import os
 import sys
 from functools import lru_cache
 
@@ -83,6 +84,25 @@ def lit_crack(cube, face, p):
         return 0.0
     a, b, gap = facets(cube, flat(p, face), 6.5)
     return 0.0 if noise(cube["name"], "luz", *sorted((a, b))) < 0.45 else 1.0 if gap < 0.5 else 0.45 if gap < 1.1 else 0.0
+
+
+def burning(cube, p):
+    """Una pluma que se vuelve fuego: lo encendido que está este punto (0 a 1) y si ya no hay pluma. heat: el calor en la raíz y en la punta."""
+    size, opt, wide = cube["size"], cube["opt"], cube["size"].index(1)
+    flow = {"z": 2, "y": 1, "down": 1}[opt.get("flow", "z")]
+    across = 3 - flow - wide
+    along = p[flow] / size[flow]
+    if opt.get("flow") == "down":
+        along = 1 - along
+    mid, half = p[across] - size[across] / 2, size[across] / 2
+    a, b = opt.get("heat", [0, 1])
+    lick = 0.22 * (noise(cube["name"].replace("left", "right"), "lengua", int((mid + 20) * 1.4)) - 0.5)
+    hot = max(0.0, min(1.0, (a + (b - a) * along + lick - 0.45) / 0.45))
+    gone = False
+    if opt.get("tip"):  # la punta, en llama: se afila y va comida a bocados
+        k = max(0.0, (along - 0.42) / 0.58)
+        gone = abs(mid) > half * (1 - k ** 1.7) + 0.7 * (noise(cube["name"], "bocado", int(p[flow] * 1.1), mid > 0) - 0.42) * (k > 0) + 0.02
+    return hot, gone, along, mid, half
 
 
 def tone(cube, face, p, s, t):
@@ -165,7 +185,7 @@ def tone(cube, face, p, s, t):
         if down > 1.5 and abs(u) > 0.5 or abs(u) > 0.75 and down > 1:
             v -= 0.24 * k
         if axis == 1:
-            v = 0.80 + 0.05 * (noise(name, ix, iz // 3) - 0.5)
+            v = 0.80 + 0.05 * (noise(name, ix, iz // 3) - 0.5) + (opt.get("shade", 0.0) if opt.get("dark") else 0.0)  # dark: también por arriba
     elif mat == "feather":
         flow = {"z": 2, "y": 1, "down": 1}[opt.get("flow", "z")]
         wide = 0 if size[0] > 1 and axis != 0 else 1 if flow == 2 else 2
@@ -183,6 +203,16 @@ def tone(cube, face, p, s, t):
                 v -= 0.05  # las barbas, en espiga
         if along < 0.3:
             v -= 0.16 * (1 - along / 0.3)  # la sombra de las de encima
+    elif mat == "flame":  # pluma que arde: con sus barbas en la raíz y lenguas de luz hacia la punta
+        hot, _, along, mid, half = burning(cube, p)
+        v = LIGHT[face] * 0.5 + opt.get("shade", 0.0) + 0.52 + 0.10 * along
+        if half > 0.6 and abs(mid) < 0.5:
+            v += 0.12
+        elif int((along * 14 - abs(mid) * 0.8) * SCALE) % 5 == 0:
+            v -= 0.07
+        if along < 0.25 and not opt.get("run"):
+            v -= 0.16 * (1 - along / 0.25)
+        v = v * (1 - hot) + hot * (0.90 + 0.12 * hot - 0.10 * (abs(mid) > half - 0.5))
     elif mat == "rock":  # facetas grandes de tonos distintos, juntas oscuras, cantos mordidos con la luz arriba y algún picotazo
         cell, _, gap = facets(cube, flat(p, face), 6.5)
         small, _, thin = facets(cube, [v + 40 for v in flat(p, face)], 3.2)
@@ -315,6 +345,9 @@ def tone(cube, face, p, s, t):
 # Lo que brilla solo cada material de aura, de 0 a 255, según lo cerca que está del filo y lo claro que es.
 GLOW = {"gold": lambda x, k: 60 + (k > 215) * 100, "page": lambda x, k: 60, "ice": lambda x, k: 70 + (k > 200) * 110, "fibre": lambda x, k: 70 + (k > 170) * 90, "gum": lambda x, k: 60, "scale": lambda x, k: 130 + (k > 175) * 100, "iron": lambda x, k: 25 + (k > 200) * 90, "edge": lambda x, k: int(60 + 190 * x ** 2), "light": lambda x, k: 120, "smoke": lambda x, k: 20 + (k > 150) * 45, "cloth": lambda x, k: 26, "bisque": lambda x, k: 40}
 
+# En un ser vivo las escamas solo sueltan un poco de luz por el canto: si no, de noche sería una lámpara. Los Hatsus, que son aura, sí lucen.
+ALIVE = {**GLOW, "scale": lambda x, k: (k > 175) * 70}
+
 
 def quantize(v):
     """A la rampa de tonos: pocos y limpios, como en Minecraft."""
@@ -323,7 +356,6 @@ def quantize(v):
 
 def features(model, art, glow):
     """Lo que se dibuja a mano encima: ojos, ollares y boca. Lo da cada modelo en su archivo, en unidades de UV desde la esquina de la cara."""
-    import os
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), model["id"] + ".detalles.json")
     if not os.path.exists(path):
         return
@@ -347,6 +379,8 @@ def main():
     model = json.load(open(sys.argv[1], encoding="utf8"))
     test = len(sys.argv) > 3 and sys.argv[3] == "prueba"
     W, H = (v * SCALE for v in model["tex"])
+    kinds = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tipos.json"), encoding="utf8"))["modelos"]
+    shine = GLOW if kinds.get(model["id"], "hatsu").startswith("hatsu") else ALIVE
     art = np.zeros((H, W, 4), np.uint8)
     glow = np.zeros((H, W, 4), np.uint8)
     taken = np.zeros((H, W), bool)
@@ -369,10 +403,17 @@ def main():
                     if cube["mat"] == "smoke" and edge(p, cube["size"], AXIS[face]) < 0.8 and noise(cube["name"], face, "hueco", x, y) < 0.42:
                         art[y, x] = 0  # los bordes del humo, comidos
                         continue
+                    if cube["mat"] == "flame":
+                        hot, gone, *_ = burning(cube, p)
+                        if gone:
+                            art[y, x] = 0
+                        elif hot > 0.06:
+                            glow[y, x] = (k, k, k, int(40 + 215 * hot))
+                        continue
                     if cube["opt"].get("glow"):
                         glow[y, x] = (k, k, k, max(110, k) if cube["mat"] == "core" else 255)
-                    elif cube["mat"] in GLOW:
-                        glow[y, x] = (k, k, k, GLOW[cube["mat"]](p[0] / cube["size"][0], k))
+                    elif cube["mat"] in shine:
+                        glow[y, x] = (k, k, k, shine[cube["mat"]](p[0] / cube["size"][0], k))
                     elif cube["mat"] == "aura":  # brilla por los cantos
                         glow[y, x] = (k, k, k, 210 if edge(p, cube["size"], AXIS[face]) < 0.5 else 70)
                     elif cube["mat"] == "rock" and lit_crack(cube, face, p):

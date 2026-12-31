@@ -108,7 +108,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 38. **Forma híbrida** (`fusion/`): una pareja es una entrada en `Pair` y su clase en `fusion/kit/`; lo que es de todas, en `Strikes`. Se pega con `Fusion.hurt`, en los mismos puntos que los Hatsus, y lo que dura algo se
     lanza con `run`, `repeat` o `after`: así se recoge solo al separarse. Lo que pare, mueva o desarme a alguien pasa por `Fusion.lasting`, que a un jefe le deja un tercio. **Una fusión da más maneras de pelear, no más daño**: mirar
     las líneas `PAREJA` y `FUSION` de la CI antes de tocar un número. Un ataque nuevo necesita icono en `textures/gui/fusion/` (salen de `art_templates/fusion_icons/generar.py`), textos y su prueba en `FusionTests`. Una bestia tiene cuerpo cuando está en `entity/BeastForm`; cómo se hace,
-    en `docs/blockbench/RECETA.md`, y lo que haya que ver en el juego, en `docs/CAPTURAS-PENDIENTES.md`. No se ofrece al renacer hasta que el autor apruebe la primera. Para probar: `/hxh fusion <pareja> [armonía]` y la J.
+    en `docs/blockbench/RECETA.md` (lo que brilla lo pinta `client/render/GlowMaskLayer`, no la capa de GeckoLib, que borra lo de debajo), y lo que haya que ver en el juego, en `docs/CAPTURAS-PENDIENTES.md`. No se ofrece al renacer hasta que el autor apruebe la primera. Para probar: `/hxh fusion <pareja> [armonía]` y la J.
 
 39. **Sonidos**: uno nuevo es una línea en `ModSounds`, su función en `art_templates/sounds/generar.py` (que escribe el `.ogg`), su entrada en `sounds.json` y su subtítulo en los dos idiomas; `SoundTests`
     falla si falta algo. En mono y hechos desde cero: nada de audio de otros. Se tocan con `ModSounds.play`; la voz de un tipo al lanzar, con `CastAnim.voice`.
