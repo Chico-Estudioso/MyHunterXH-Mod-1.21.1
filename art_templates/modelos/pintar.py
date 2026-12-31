@@ -134,6 +134,12 @@ def tone(cube, face, p, s, t):
             v += 0.26  # la corona del casco
         elif iy % 2 == 0:
             v -= 0.05
+    elif mat == "beak":  # pico y uñas: liso, con el lomo muy claro, vetas a lo largo y la punta oscura
+        v = LIGHT[face] * 0.7 + 0.60 + opt.get("shade", 0.0) + 0.14 * (p[1] / h - 0.5) - (0.05 if int((p[1] * 2 + p[2] * 0.5)) % 4 == 0 else 0.0)
+        if axis != 1 and p[1] > h - 0.5:
+            v += 0.16
+        if opt.get("tip"):
+            v -= 0.10 * (1 - p[1] / h if h > d else 1 - p[2] / d)
     elif mat == "metal":
         v = LIGHT[face] * 0.4 + (0.60 if p[1] > h - 0.5 else 0.46 if p[1] > 0.5 and h > 1 else 0.36)
     elif mat == "gem":
@@ -154,9 +160,10 @@ def tone(cube, face, p, s, t):
     elif mat == "scales":  # un manto de plumas cortas, en filas que se pisan
         row, col = int((h - p[1]) / 2), (p[2] if axis == 0 else p[0])
         u, down = (col + row % 2) % 2 - 1, (h - p[1]) % 2
-        v = LIGHT[face] * 0.5 + 0.84 - 0.12 * (1 - down / 2) + (0.10 if abs(u) < 0.5 else 0.0)
+        k = opt.get("soft", 1.0)  # menos de 1: el dibujo de las plumas, más suave
+        v = LIGHT[face] * 0.5 + 0.84 + (opt.get("shade", 0.0) if "soft" in opt else 0.0) + k * (-0.12 * (1 - down / 2) + (0.10 if abs(u) < 0.5 else 0.0))
         if down > 1.5 and abs(u) > 0.5 or abs(u) > 0.75 and down > 1:
-            v -= 0.24
+            v -= 0.24 * k
         if axis == 1:
             v = 0.80 + 0.05 * (noise(name, ix, iz // 3) - 0.5)
     elif mat == "feather":

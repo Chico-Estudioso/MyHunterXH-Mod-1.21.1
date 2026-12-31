@@ -1,5 +1,17 @@
 {
   "": { "pose": "idle", "centro": [0, 22, 0], "alto": 3.6, "alto_animacion": 4.4, "giro": 90, "jugador": [-26, -4], "color": "BFE4FF" },
+  "grifo": {
+    "titulo": "Grifo, la bestia suelta", "color": "E8C04A", "centro": [0, 23, 5], "alto": 4.2, "jugador": [-32, -6],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: se queda clavado y mira a golpes, como un ave", "giro": 35, "alto": 3.8 },
+      { "id": "walk", "texto": "walk: al paso, levantando mucho las garras y con la cabeza quieta", "alto": 3.8 },
+      { "id": "run", "texto": "run: a saltos de león, con las alas ayudando", "alto": 3.8 },
+      { "id": "attack", "texto": "attack: se agacha (aviso), salta, agarra con las dos garras y tapa con las alas mientras pica", "tiempos": [0, 0.13, 0.24, 0.32, 0.38, 0.42, 0.6, 0.78], "centro": [0, 29, -4], "alto": 5.4 },
+      { "id": "cast", "texto": "cast: se yergue con una garra en alto (aviso) y la baja como un mazo", "tiempos": [0, 0.16, 0.34, 0.5, 0.57, 0.63, 0.9, 1.2], "giro": 50, "centro": [0, 26, -4], "alto": 4.8 },
+      { "id": "rush", "texto": "rush: araña de arriba abajo, una garra cada 0,15 s; al final, las dos y el pico", "tiempos": [0, 0.06, 0.15, 0.21, 0.36, 0.51, 1.34, 1.43], "giro": 55, "centro": [0, 32, -4], "alto": 5.4 },
+      { "id": "fuse", "texto": "fuse: sube a plomo, mira desde arriba y cae en picado sobre tu espalda", "tiempos": [0, 0.13, 0.26, 0.42, 0.58, 0.74, 0.88, 0.97], "giro": 65, "centro": [0, 36, -8], "alto": 6 }
+    ]
+  },
   "pegaso": {
     "titulo": "Pegaso, la bestia suelta", "color": "BFE4FF", "centro": [-4, 23, 0], "alto": 4.0, "jugador": [-32, -6],
     "animaciones": [
@@ -19,6 +31,15 @@
       { "id": "idle", "texto": "idle", "giro": 150, "picado": 12 },
       { "id": "air", "texto": "air: en el aire", "giro": 150, "picado": 14 },
       { "id": "rush", "texto": "rush: alas atrás mientras el Pegaso pega por delante", "giro": 30, "picado": 10 }
+    ]
+  },
+  "grifo_fusion": {
+    "titulo": "Grifo, fundido contigo", "color": "E8C04A", "centro": [0, 21, 2], "alto": 3.4,
+    "animaciones": [
+      { "id": "fuse", "texto": "fuse, el segundo 1 en adelante: te clava de rodillas, brotan las piezas y te levantas abriendo las garras", "tiempos": [0.9, 1.05, 1.16, 1.26, 1.36, 1.46, 1.68, 2.0], "giro": 25, "picado": 10 },
+      { "id": "idle", "texto": "idle", "giro": 150, "picado": 12 },
+      { "id": "air", "texto": "air: en el aire", "giro": 150, "picado": 14 },
+      { "id": "rush", "texto": "rush: alas en alto mientras el Grifo araña por delante", "giro": 30, "picado": 10 }
     ]
   },
   "cuadrupedo_alas": {

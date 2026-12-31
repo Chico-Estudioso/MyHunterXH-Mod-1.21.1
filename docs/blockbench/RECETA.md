@@ -137,6 +137,7 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 | Las fotos salían vacías | La textura tarda en cargarse | `Taller.sheet` en otra llamada |
 | Las fotos desaparecían | Dentro de Blockbench, `rmSync` borra **más tarde** y se lleva las nuevas | Borrar archivo a archivo con `unlinkSync` |
 | Se exportaba otro modelo | Al cerrar una pestaña, Blockbench salta a otra | `Taller.open(id)` antes de nada |
+| Una pata se hunde justo al saltar | El cuerpo despega entre dos pasos del cálculo de las patas (van de 0,02 en 0,02 s) | Poner el despegue del cuerpo en un múltiplo de 0,02 |
 | Al cambiar de paso, un salto | GeckoLib multiplica la velocidad por todo el tiempo que lleva | `PacedController` |
 | El juego se cerraba al dibujar la silueta del paso atrás | El dibujo de GeckoLib usa siempre su propio búfer | `defaultRender` con el que dan |
 | Fotos con el menú de pausa delante | La ventana perdió el foco | `pauseOnLostFocus = false`, y las fotos, en la nube |

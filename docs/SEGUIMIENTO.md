@@ -509,7 +509,7 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 |---|---|---|
 | E1 | Modelos del Corazón Carmesí | ⬜ |
 | E2 | Modelo del Primero | ⬜ Antes, bocetos: lo elige el autor |
-| E3 | 9 bestias de Nen | 🔨 1 de 9: el Pegaso 🔀 #333, sin aprobar. Las demás, después del aura y los Hatsus |
+| E3 | 9 bestias de Nen | 🔨 1 de 9: el Pegaso 🔀 #333, sin aprobar. 🟡 El Grifo, hecho en Blockbench y sin meter en el juego: espera el visto bueno del autor. Faltan siete |
 | E4 | Modelos de los Guardianes | ⬜ |
 | E5 | Modelos de los 7 jefes | ⬜ |
 | E6 | Modelos de mentores | ⬜ |
@@ -898,6 +898,13 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — El Grifo, en Blockbench
+
+- **Hecho:** el Grifo suelto (52 huesos, 156 cubos, ocho animaciones) y sus piezas al fundirse contigo (49 huesos, 145 cubos, cinco animaciones). Rama `claude/blockbench-grifo`, sin PR. [Suelto](img/modelo-grifo.png) y [fundido](img/modelo-grifo-fusion.png).
+- **Qué lo distingue del Pegaso:** pico, pechera de plumas, delante garras y detrás zarpas, y cola de león. Mira a golpes, como un ave. Al fundirse sube a plomo y te cae encima.
+- **Comprobado:** nada suelto, nada se hunde en el suelo y los bucles casan (`comprobar.js`). El Pegaso no cambia.
+- **Falta:** el visto bueno del autor. Después, su línea en `entity/BeastForm`, sus fotos en la CI y sus casillas de pruebas.
 
 ### 2026-12-31 — El lote 6, en el juego (#343), y el 5 en `main`
 
