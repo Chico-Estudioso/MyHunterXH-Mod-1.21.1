@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Recién hecho** | [Los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **el aspecto de los Hatsus por lotes** (toca el 2, lo que se conjura), y después las otras bestias. En el resto del mod, [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
+| **Recién hecho** | [Los once Hatsus del segundo lote](blockbench/RECETA-HATSUS.md), lo que se conjura (#338, en borrador). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **el aspecto de los Hatsus por lotes** (toca el 3, lo que se lanza), y después las otras bestias. En el resto del mod, [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
 | **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289, T300–T303 y T311–T329 |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289, T300–T303 y T311–T338 · **ver las fotos del lote 2 y decir si entra** (#338) |
 
 ## Cómo se lee
 
@@ -495,7 +495,7 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 |---|---|---|
 | HV0 | Receta, ocho plantillas, piezas comunes, scripts y los 68 ordenados por parecido | 🔀 #335 |
 | HV1 | Lote 1: las tres del Jajanken y sus vecinas, cadenas, chicle, rayo y dragón (11) | 🔀 Aprobado por el autor y en `main`: la Roca en #335 y las otras diez en #336 |
-| HV2 | Lote 2: lo que se conjura (11) | 🔶 Dibujados y enseñados al autor. Aún no salen en el juego; rama `claude/blockbench-hatsus-lote2`, sin PR |
+| HV2 | Lote 2: lo que se conjura (11) | 🔀 #338, en borrador. En el juego; falta el visto bueno del autor |
 | HV3 | Lote 3: lo que se lanza (14) | ⬜ |
 | HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | ⬜ |
 | HV5 | Lote 5: agujas, hilos y lo que engaña (15) | ⬜ |
@@ -849,6 +849,15 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T327 | Lo que se mueve | #337 | 🔀 | Teléfono, ordenador, Brújula sin Norte, Copa y Ojo de Aura. ¿Va a buen ritmo o distrae? |
 | T328 | En la mano de otro, en un marco y en el suelo | #337 | 🔀 | ¿Van cogidos por donde toca? |
 | T329 | El inventario | #337 | 🔀 | Tiene que verse exactamente igual que antes |
+| T330 | Los siete soldados | #338 | 🔀 | **Lo más importante.** Que peleen, corran y caigan. ¿Se entiende lo que hacen? ¿Va bien el juego con los siete delante? |
+| T331 | El clon y el doble | #338 | 🔀 | ¿Llevan tu piel? ¿Engañan? El doble sale un paso por detrás: ¿estorba en un pasillo? |
+| T332 | Los dos con otra persona | #338 | 🔀 | Con alguien al lado: ¿los ve con tu piel, y no con la suya? ¿Y si te alejas mucho? |
+| T333 | La Barrera de Nen | #338 | 🔀 | El muro para y se puede romper, pero las placas siguen dibujadas donde lo rompas. ¿Molesta? |
+| T334 | El Cristal | #338 | 🔀 | Ponerlo y que alguien se acerque. ¿Se ve a dónde mira? ¿Las agujas llegan hasta donde pega? |
+| T335 | El Pozo de Gravedad | #338 | 🔀 | ¿Llega el agujero del suelo a la vez que la gota? ¿Tapa demasiado estando dentro? |
+| T336 | Doctor Blythe y Terpsichora | #338 | 🔀 | Son enormes: ¿caben bajo techo, o molestan? Terpsichora, corriendo los doce segundos |
+| T337 | Deme-chan, el Escudo y la Cárcel | #338 | 🔀 | Mantenerlos con y sin nadie delante. La Cárcel, con quien se teletransporta |
+| T338 | Los once por tus ojos, y lo que suenan | #338 | 🔀 | **¿Alguno tapa la mira?** ¿Alguno cansa al repetirlo? |
 
 ---
 
@@ -856,13 +865,21 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
 
-### 2026-12-31 — El lote 2, dibujado (sin PR todavía)
+### 2026-12-31 — El lote 2, en el juego (#338)
+
+- **Pedido por el autor:** juntar el lote 1 (#336, hecho) y los objetos (#337, al acabar su comprobación), y seguir con el lote 2.
+- **Hecho:** los once avisan desde el servidor y se dibujan en el juego, con sus ocho modelos, sus sonidos y sus fotos en la CI.
+- **Decidido:** lo que se queda vivo (soldados, clon, doble y Cristal) lo dibuja su propia criatura, esté donde esté, y no el Hatsu que la saca: así corre, pega y cae de verdad. Lo une `client/render/hatsu/HatsuBodies`.
+- **Decidido:** el muro de la Barrera es un bloque nuevo, `nen_wall`, sin objeto, que no se ve mientras `visuals_3d` esté encendido. El Cristal es una criatura nueva, `aura_crystal`.
+- **Decidido:** el cráter del Pozo espera seis ticks, a que caiga la gota. El Doble Falso sale 0,8 bloques por detrás si cabe. Nada más cambia de lo que hacen.
+- **Sabido:** si alguien rompe un trozo del muro, la placa de ahí sigue dibujada hasta que acaba (T333).
+- **Sin comprobar:** jugarlo, y verlo entre dos personas: T330–T338.
+
+### 2026-12-31 — El lote 2, dibujado
 
 - **Hecho:** los once, dibujados fuera del juego, con ocho modelos de Blockbench y humo propio. Enseñados al autor en láminas y vídeo, con el rango en el título.
 - **Con la regla del rango:** los de Maestro son los grandes (la carpa de la Doctor Blythe, el escenario de Terpsichora, el gigante del Clon de Humo, el agujero del Pozo de Gravedad); El Cristal, que es de Principiante, el más sencillo.
-- **A medias:** `HatsuStage` ya sabe dibujar una pieza con la piel de quien lanza y un trozo de lámina, pero los once **no salen en el juego**: faltan los avisos del servidor, los cuerpos de los soldados, los dobles y el cristal, las fotos de la CI y el changelog.
-- **Pendiente:** eso, y abrir su PR cuando se junte alguno de los dos que hay abiertos (#336 y #337).
-- **Sin comprobar:** nada de este lote se ha visto dentro del juego.
+
 ### 2026-12-31 — Objetos con cuerpo (#337)
 
 - **Pedido por el autor:** dar modelo 3D a los objetos de la lista, con sus plantillas y reglas, para hacerlos del tirón.

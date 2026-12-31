@@ -13,8 +13,27 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 ## [Próximo] — En preparación
 
-Un aspecto propio para cada Hatsu, por lotes: ya está el primero, con once. Después de los demás, las otras ocho bestias, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
+Un aspecto propio para cada Hatsu, por lotes: ya están los dos primeros, con veintidós. Después de los demás, las otras ocho bestias, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe la primera bestia.
+
+## [0.112.0] — 2026-12-31 — Lo que se conjura, con cuerpo
+
+**El segundo lote de Hatsus: once más con aspecto propio, casi todos cosas y criaturas que aparecen de verdad a tu lado.**
+
+- **Deep Purple**: siete soldados de humo, sin piernas y con tu color, que salen de una sola nube y corren, pegan y se deshacen al caer.
+- **Clon de Humo**: te vuelves un gigante de humo con tu forma, que se encoge de golpe y se queda en tu sitio.
+- **Doble Falso**: alguien se dibuja con líneas detrás de ti hasta tener tu misma piel. Lo delata una línea fina de aura.
+- **Deme-chan**: una aspiradora viva, con dientes y lengua, a la que se le hincha la tripa cuando muerde aura.
+- **Barrera de Nen**: placas que suben del suelo y encajan. El muro ya no es de cristal verde.
+- **Escudo de Nen**: un disco de pétalos que se abre desde la mano y se ondula cuando empuja a alguien.
+- **El Cristal**: un ojo de luz entre esquirlas, que mira a quien se acerca y estalla en agujas.
+- **Pozo de Gravedad**: una gota negra cae del cielo y se abre en un hueco que se lo traga todo; al acabar, revienta.
+- **Doctor Blythe**: una enfermera enorme y sin cara te cose de una puntada, y manda un hilo a cada uno de los tuyos.
+- **Terpsichora**: una bailarina de alambre baja de una cruz, te ata cuatro hilos y baila a tu alrededor mientras dura la velocidad.
+- **Cárcel de Humo**: un río de humo, barrotes que se doblan por arriba y un carcelero que aprieta cada segundo.
+- El doble que dejas al lanzar escondido con In también tiene ahora tu forma.
+- No cambian el daño, las recargas, los costes ni a quién dan. El Pozo de Gravedad abre el suelo un cuarto de segundo más tarde, cuando cae la gota, y el Doble Falso sale un paso por detrás de ti si hay sitio.
+- Con `visuals_3d` apagado se ven como antes.
 
 ## [0.111.0] — 2026-12-31 — Objetos con cuerpo
 
