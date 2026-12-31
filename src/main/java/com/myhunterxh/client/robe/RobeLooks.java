@@ -3,6 +3,8 @@ package com.myhunterxh.client.robe;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.client.render.Pixels;
+import com.myhunterxh.client.race.RaceLooks;
+import com.myhunterxh.robe.Appearance;
 import com.myhunterxh.client.screen.RobeScreen;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.RobeLookPacket;
@@ -10,7 +12,6 @@ import com.myhunterxh.robe.RobeCut;
 import com.myhunterxh.robe.RobeDesign;
 import com.myhunterxh.robe.RobeExtra;
 import com.myhunterxh.robe.RobePattern;
-import com.myhunterxh.robe.RobeState;
 import com.myhunterxh.robe.Sticker;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.client.Minecraft;
@@ -72,11 +73,24 @@ public final class RobeLooks {
         return bare && p == Minecraft.getInstance().player || NenCapabilityProvider.get(p).robe().hides(extra);
     }
 
+    /** El probador solo sustituye la elección en la figura que se está dibujando. */
+    public static Appearance appearance(Player p) {
+        var cap = NenCapabilityProvider.get(p);
+        if (p == Minecraft.getInstance().player) {
+            if (RaceLooks.previewing()) return Appearance.GRAFTS;
+            if (fitting) {
+                if (trying != null) return Appearance.ROBE;
+                if (cap.robe().isWorn()) return Appearance.ARMOR;
+            }
+        }
+        return cap.robe().appearance(cap.race());
+    }
+
     /** La túnica que lleva puesta, o null. */
     public static RobeDesign worn(Player p) {
+        if (appearance(p) != Appearance.ROBE) return null;
         if (fitting && p == Minecraft.getInstance().player) return trying;
-        RobeState robe = NenCapabilityProvider.get(p).robe();
-        return robe.isWorn() ? robe.design() : null;
+        return NenCapabilityProvider.get(p).robe().design();
     }
 
     static ResourceLocation texture(Player p, RobeDesign design) {

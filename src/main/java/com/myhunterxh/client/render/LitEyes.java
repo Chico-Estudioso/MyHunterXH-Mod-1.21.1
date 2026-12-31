@@ -1,6 +1,7 @@
 package com.myhunterxh.client.render;
 
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.client.race.RaceLooks;
 import com.myhunterxh.nen.innate.Innate;
 import com.myhunterxh.nen.innate.InnateAbility;
 import com.myhunterxh.particle.GlowParticleOptions;
@@ -21,6 +22,8 @@ public final class LitEyes {
             if (p == mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson()) continue;
             Vec3 look = Vec3.directionFromRotation(p.getXRot(), p.getYHeadRot());
             Vec3 side = Vec3.directionFromRotation(0, p.getYHeadRot() + 90).scale(0.12), face = p.getEyePosition().add(look.scale(0.27));
+            int offset = RaceLooks.eyes(p);
+            if (offset != 0) face = face.add(Vec3.directionFromRotation(p.getXRot() + 90, p.getYHeadRot()).scale(offset / 16.0));
             for (int s = -1; s <= 1; s += 2) {
                 Vec3 at = face.add(side.scale(s));
                 mc.level.addParticle(new GlowParticleOptions(InnateAbility.OJOS.color() & 0xFFFFFF, 0.09F), at.x, at.y, at.z, 0, 0, 0);

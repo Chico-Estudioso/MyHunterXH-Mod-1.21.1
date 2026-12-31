@@ -2,8 +2,8 @@
 """Lo que cada raza pinta sobre el jugador y los tres trozos de carne. Uso: python3 generar.py  (desde la raíz del repositorio)
 
 Cada raza son dos imágenes de 64x64 con el reparto de una skin de Minecraft: <raza>.png, lo que se pinta sobre el cuerpo (lo transparente deja ver
-la skin de cada cual), y <raza>_glow.png, lo que brilla a oscuras. Lo que sobresale (orejas, aletas, hombrera) usa los huecos de la segunda capa:
-sus medidas están en client/race/RaceModel. Se pueden repintar a mano: este script solo hay que pasarlo si se quiere volver a empezar.
+la skin de cada cual), y <raza>_glow.png, lo que brilla a oscuras. Las otras dos posiciones de los ojos ocupan huecos de la segunda capa.
+Los relieves de Blockbench salen de taller.py.
 """
 import os, random
 from PIL import Image
@@ -33,10 +33,6 @@ class Skin:
         for y in range(y0, y1):
             for x in range(x0, x1): self.dot(face, x, y, self.shade(rgb, rough), a)
 
-    def rect(self, x, y, w, h, rgb, a=255, rough=0):
-        for j in range(y, y + h):
-            for i in range(x, x + w): self.body.putpixel((i, j), self.shade(rgb, rough) + (a,))
-
     def shade(self, rgb, rough):
         k = self.dice.randint(-rough, rough) if rough else 0
         return tuple(max(0, min(255, c + k)) for c in rgb)
@@ -46,13 +42,39 @@ class Skin:
         self.dot(face, x, y, rgb)
         self.glow.putpixel((face[0] + x, face[1] + y), tuple(rgb) + (255,))
 
-    def lit(self, x, y, rgb):
-        self.body.putpixel((x, y), tuple(rgb) + (255,))
-        self.glow.putpixel((x, y), tuple(rgb) + (255,))
-
     def save(self, name):
+        for im in (self.body, self.glow): eye_rows(im, name)
         self.body.save(OUT + 'entity/race/' + name + '.png')
         self.glow.save(OUT + 'entity/race/' + name + '_glow.png')
+
+
+def eye_rows(im, name):
+    """Reserva dos cabezas completas en los huecos de la skin. Solo se desplaza la zona de los ojos."""
+    head = im.crop((0, 0, 32, 16))
+    # Cada rectángulo incluye el sombreado que acompaña al ojo y deja fuera la boca.
+    areas = {
+        'vampiro': [(9,11,11,14), (13,11,15,14)],
+        'automata': [(8,11,11,14)],
+        'agua': [(9,11,11,13), (13,11,15,13)],
+        'lobo': [(9,11,11,13), (13,11,15,13)],
+        'canibal': [(13,11,15,13)],
+        'ojo_rapaz': [(12,10,20,15)],
+        'visor': [(0,11,32,14)],
+        'agua_abisal': [(0,10,24,14)],
+        'hocico': [(9,11,10,14), (14,11,15,14)],
+        'ojo_rojo': [(8,11,16,14)],
+        'latido_ajeno': [(8,10,9,13), (15,10,16,13), (9,13,10,14), (14,13,15,14)]
+    }
+    for dy, uv in ((-1,(32,0)), (1,(0,32))):
+        copy = head.copy()
+        for x,y,r,b in areas.get(name, []):
+            edge = y if dy > 0 else b-1
+            if name in ('ojo_rapaz','visor','agua_abisal','ojo_rojo','latido_ajeno'):
+                copy.paste((0,0,0,0), (x,edge,r,edge+1))
+            else:
+                copy.paste(head.crop((x,10,r,11)), (x,edge))
+            copy.paste(head.crop((x,y,r,b)), (x,y+dy))
+        im.paste(copy, uv)
 
 
 def around(part, y0, y1):
@@ -86,8 +108,6 @@ def vampiro():
     s.fill(BODY['t'], 0, 0, 8, 4, deep, 255, 6)
     for x, y in ((3, 2), (4, 2), (3, 3), (4, 3)): s.light(BODY['f'], x, y, (230, 30, 56))  # el broche
     s.dot(BODY['f'], 3, 4, deep); s.dot(BODY['f'], 4, 4, deep)
-    s.rect(32, 0, 6, 5, (226, 204, 204), 255, 6)
-    s.rect(34, 2, 2, 3, (200, 150, 156), 255, 5)
     s.save('vampiro')
 
 
@@ -128,12 +148,6 @@ def automata():
     for x, y in ((4, 6), (4, 7), (5, 8), (5, 9)): s.dot(b, x, y, dark)
     for y in range(1, 11): s.dot(BODY['b'], 3, y, dark if y % 2 else steel); s.dot(BODY['b'], 4, y, steel if y % 2 else dark)
     for y in (2, 5, 8): s.light(BODY['b'], 4, y, blue)
-    s.rect(32, 0, 8, 6, steel, 255, 7); s.rect(35, 3, 1, 3, edge); s.lit(33, 4, cyan)  # el perno
-    s.rect(40, 0, 8, 4, dark, 255, 5)
-    for x, y in ((41, 1), (43, 1), (41, 3), (43, 3)): s.body.putpixel((x, y), steel + (255,))
-    for x, y in ((42, 1), (41, 2), (42, 2), (43, 2), (42, 3)): s.lit(x, y, cyan if (x, y) != (42, 2) else (224, 255, 255))
-    s.rect(0, 32, 20, 9, steel, 255, 7); s.rect(0, 37, 20, 1, (182, 190, 200)); s.rect(0, 40, 20, 1, edge)
-    for x in (1, 4, 6, 9, 11, 14, 16, 19): s.body.putpixel((min(x, 19), 38), edge + (255,))
     s.save('automata')
 
 
@@ -174,13 +188,6 @@ def agua():
                     if (x + y) % 2 == 0: s.dot(leg[k], x, y, scale, 90 + 20 * (y - 6))
     for y in range(12): s.dot(BODY['b'], 3, y, deep, 215); s.dot(BODY['b'], 4, y, scale, 215)
     for x, y in ((0, 0), (1, 1), (0, 2), (7, 0), (6, 1), (7, 2), (3, 0), (4, 0)): s.dot(BODY['f'], x, y, scale, 215)
-    s.rect(32, 0, 14, 8, scale, 255, 8)
-    for x in range(32, 46, 2): s.rect(x, 6, 1, 2, deep)
-    s.rect(32, 6, 14, 1, (96, 190, 208), 255, 6)
-    s.rect(48, 0, 8, 7, scale, 255, 8)
-    for y in (4, 6): s.rect(48, y, 8, 1, (110, 206, 214), 255, 6)
-    s.rect(0, 32, 8, 8, scale, 255, 8)
-    for y in (36, 38): s.rect(0, y, 8, 1, (110, 206, 214), 255, 6)
     s.save('agua')
 
 
@@ -222,13 +229,6 @@ def lobo():
     for x in range(4): hair(BODY['r'], x, 0, x + 1, 1); hair(BODY['l'], x, 0, x + 1, 1)
     hair(BODY['t'], 0, 0, 8, 4)
     s.dot(BODY['f'], 3, 0, light); s.dot(BODY['f'], 4, 0, light); s.dot(BODY['f'], 3, 1, light)
-    s.rect(32, 0, 8, 4, fur, 255, 8); s.rect(34, 2, 1, 2, (196, 140, 130))  # orejas, con lo de dentro rosado
-    s.rect(33, 0, 3, 1, dark)
-    s.rect(40, 0, 12, 5, light, 255, 8); s.rect(42, 0, 4, 2, fur, 255, 7)  # hocico
-    s.rect(43, 2, 2, 1, (28, 24, 26)); s.rect(42, 4, 4, 1, (60, 44, 44)); s.rect(42, 4, 1, 1, claw); s.rect(45, 4, 1, 1, claw)
-    s.rect(0, 32, 20, 10, fur, 255, 9); s.rect(7, 39, 3, 3, dark, 255, 6)  # la cola
-    s.rect(17, 39, 3, 3, light, 255, 8)
-    for y in (39, 40, 41): s.rect(0, y, 1, 1, light); s.rect(9, y, 1, 1, light)
     s.save('lobo')
 
 
@@ -259,9 +259,6 @@ def canibal():
     b = BODY['b']
     s.fill(b, 1, 5, 3, 10, deep, 255, 8); s.fill(b, 5, 5, 7, 10, deep, 255, 8)
     for x, y in ((3, 4), (4, 4), (3, 7), (4, 7), (0, 4), (7, 4), (1, 3), (6, 3), (1, 10), (6, 10), (0, 11), (7, 11)): s.light(b, x, y, (150, 16, 54))
-    for y in range(7): s.rect(0, 32 + y, 8, 1, red if y % 2 else deep, 255, 9)
-    for x in (2, 4): s.lit(x, 38, (255, 70, 90))
-    s.rect(8, 32, 4, 4, deep, 255, 8); s.rect(8, 33, 4, 1, red, 255, 8)
     s.save('canibal')
 
 

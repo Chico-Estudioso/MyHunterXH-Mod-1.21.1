@@ -430,8 +430,10 @@ public class RobeScreen extends NenScreen {
                 case CAPE -> new ItemStack(Items.ELYTRA);
                 case RACE -> cap.race().race().emblem();
             };
-            boolean seen = !hidden.contains(e);
-            row(g, 1 + e.ordinal(), stack, Component.translatable(e.key()), tr(seen ? "seen" : "hidden"), seen, true, x, w, mouseX, mouseY);
+            boolean armor = e != RobeExtra.CAPE && e != RobeExtra.RACE;
+            boolean active = !armor || RobeLooks.appearance(me) == com.myhunterxh.robe.Appearance.ARMOR;
+            boolean seen = active && !hidden.contains(e);
+            row(g, 1 + e.ordinal(), stack, Component.translatable(e.key()), tr(!active ? "armor_only" : seen ? "seen" : "hidden"), seen, active, x, w, mouseX, mouseY);
         }
         if (rows() > CLAN_ROW) row(g, CLAN_ROW, new ItemStack(ModBlocks.CLAN_BANNER.get()), tr("clan"), tr(shared ? "clan.on" : "clan.off"), shared, true, x, w, mouseX, mouseY);
         int y = rowY(rows()) + 5;
@@ -542,6 +544,8 @@ public class RobeScreen extends NenScreen {
                 shared = !shared;
             } else {
                 RobeExtra e = RobeExtra.values()[i - 1];
+                if (e != RobeExtra.CAPE && e != RobeExtra.RACE
+                        && RobeLooks.appearance(this.minecraft.player) != com.myhunterxh.robe.Appearance.ARMOR) return true;
                 if (!hidden.remove(e)) hidden.add(e);
             }
             click();
