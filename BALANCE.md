@@ -173,8 +173,9 @@ máxima; se cura entre golpes, así que mide lo que castiga cada jefe, no cuánt
 | Diamante y escudo | 5 de 6 | 6 de 6 |
 | Autómata con hierro, escudo, tres manzanas y ocho lingotes | — | 1 de 6 |
 | Lo mismo con dieciséis lingotes, en cinco pasadas | — | 18 de 30 |
+| Lo mismo con cinco manzanas | — | 2 de 6 |
 
-**Qué se aconseja** (`exam.kit_*`): hierro entero, arma de hierro, escudo, ocho de comida y tres manzanas doradas. Un autómata, dieciséis lingotes en vez de comida y **cinco** manzanas: con tres se le decía «vas bien» y suspendía cuatro de cada diez veces. Con diamante, solo arma y comida.
+**Qué se aconseja** (`exam.kit_*`): hierro entero, arma de hierro, escudo, ocho de comida y tres manzanas doradas. Con diamante, solo arma y comida. **A un autómata se le aconseja diamante**, y dieciséis lingotes en vez de comida: con hierro aprueba más o menos una de cada dos veces, y llevar más manzanas no lo arregla. Hasta ahora se le decía «vas bien».
 
 `ExamCheck` falla si alguien a quien se le dice «vas bien» suspende más de la mitad, o si aprueba más de la mitad de quien «todavía no». Si se toca algo de la arena, mirar sus líneas `EXAMEN`.
 
@@ -1066,7 +1067,18 @@ Puntos para cada grado: 0, 5, 15, 35 y 70. Un encargo da 1.
 
 Si no se le coge vivo pagan un 40 %, y un punto. Por sorpresa empieza con el 75 % de la vida y cinco segundos sin aura.
 
-@@MEDIDO@@
+Medido en la CI, con el equipo que se lleva a cada nivel:
+
+| Nivel | Peligro 1 | Peligro 3 | Peligro 5 |
+|---|---|---|---|
+| 8 | 38 de vida, golpe 3,2 · pan comido | 60 y 4,1 · pan comido | 101 y 5,7 · favorable |
+| 30 | 44 y 4,7 · pan comido | 70 y 6 · pan comido | 117 y 8,3 · favorable |
+| 60 | 50 y 8,8 · favorable | 79 y 11,3 · favorable | 133 y 15,7 · reñido |
+| 100 | 54 y 10,3 · pan comido | 85 y 13,2 · favorable | 143 y 18,4 · reñido |
+
+Al escapar va a unos 3 bloques por segundo, y quien esprinta, a 5,6: siempre se le coge.
+
+**Enemigos enormes** (`giants`). Kolumflower tiene 1200 de vida y 25 más por nivel; PilarDeath, 1400 y 20 más. Cerrados, un golpe tuyo les quita como mucho un 4 % de la vida; abiertos, un 10 %, y un 16 % si se abren del todo. Quieto se cae en 37 y 55 s, con 13 golpes; jugando bien se ganan en 54 y 70 s. La tabla, en [`DISENO-GIGANTES.md`](docs/DISENO-GIGANTES.md#lo-medido).
 
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).

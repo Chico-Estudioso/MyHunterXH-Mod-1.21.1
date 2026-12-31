@@ -211,15 +211,15 @@ public final class BountyTests {
             h.hit(h.wanted(), 1);
             check(helper, h.wanted().getHealth() < h.wanted().getMaxHealth() * NenConfig.COMMON.bountySurprise.get(), "Señalado, y los golpes no le hacen nada");
             h.wanted().setHealth(h.wanted().getMaxHealth() * 0.3F);
-        }).thenWaitUntil(() -> h.until("fire/run")).thenExecuteAfter(20, () -> last[0] = h.wanted().position()).thenExecuteFor(40, () -> {
+        }).thenWaitUntil(() -> h.until("fire/run")).thenExecuteAfter(20, () -> last[0] = h.wanted().position()).thenExecuteFor(100, () -> {
             Vec3 pos = h.wanted().position();
             double step = pos.subtract(last[0]).horizontalDistance();
             run[0] += step;
             run[1] = Math.max(run[1], h.wanted().distanceTo(h.p));
             last[0] = pos;
         }).thenExecute(() -> {
-            MyHunterXH.LOGGER.info(String.format(Locale.ROOT, "BUSCADO huye a %.1f bloques por segundo y se aleja %.0f; quien esprinta va a %.1f", run[0] / 2, run[1], SPRINT));
-            check(helper, run[0] / 2 < SPRINT, "Corre más que quien lo persigue: " + run[0] / 2);
+            MyHunterXH.LOGGER.info(String.format(Locale.ROOT, "BUSCADO huye a %.1f bloques por segundo y se aleja %.0f; quien esprinta va a %.1f", run[0] / 5, run[1], SPRINT));
+            check(helper, run[0] / 5 < SPRINT, "Corre más que quien lo persigue: " + run[0] / 5);
             check(helper, run[1] > 6, "Dice que corre y no se aleja: " + run[1]);
             h.wanted().setHealth(h.wanted().getMaxHealth() * 0.05F);
         }).thenWaitUntil(() -> h.until("fire/cornered")).thenExecute(() -> {

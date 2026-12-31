@@ -44,7 +44,14 @@ Si aciertas, se le abre el pecho. Si no, te pega y te deja **cosido al suelo** s
 
 ## Lo medido
 
-@@GIGANTES@@
+Medido en la CI con el equipo de su nivel. Quien juega ve cada aviso y tarda un tercio de segundo en moverse:
+
+| | Quieto | Jugando | Se le abre |
+|---|---|---|---|
+| **Kolumflower**, nivel 60 | Cae en 37 s, con 13 golpes | Gana en 54 s, 0 golpes | 6 veces: ahí le quitas el 81 % de su vida |
+| **PilarDeath**, nivel 75 | Cae en 55 s, con 13 golpes | Gana en 70 s, 0 golpes | 7 veces: ahí le quitas el 72 % |
+
+Duran algo menos que [una guarida](../BALANCE.md) y perdonan un poco más. Cero golpes quiere decir que todo se puede esquivar, no que sea fácil. **Pegarle cerrado apenas le hace nada:** hay que hacer que se abra.
 
 ## Para quien programe
 

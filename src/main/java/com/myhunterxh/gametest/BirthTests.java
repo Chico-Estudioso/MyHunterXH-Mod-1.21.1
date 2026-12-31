@@ -91,25 +91,24 @@ public final class BirthTests {
         Objects.requireNonNull(mob.getAttribute(Attributes.MAX_HEALTH)).setBaseValue(health);
         mob.setHealth((float) health);
         helper.getLevel().addFreshEntity(mob);
-        // Su terreno, y el de alrededor: sin esto se pide y llega cuando puede, y aquí los ticks no esperan a nadie.
-        for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) helper.getLevel().getChunk((mob.getBlockX() >> 4) + x, (mob.getBlockZ() >> 4) + z);
         return mob;
     }
 
-    /** ¿Está en marcha el terreno del enemigo? Hasta entonces ni se le puede apuntar ni se mueve, así que las pruebas con alguien lejos lo preguntan antes de empezar. */
-    private static boolean isLive(GameTestHelper helper, ServerPlayer p, Mob foe) {
-        helper.getLevel().getChunkSource().move(p); // se carga alrededor de quien juega, y hay que decir dónde está
-        return helper.getLevel().isPositionEntityTicking(foe.blockPosition());
+    /** Su terreno, y el de alrededor, en marcha o suelto. Quien juega también lo pide, pero le llega cuando puede, y aquí los ticks no esperan a nadie. */
+    private static void hold(GameTestHelper helper, Mob foe, boolean on) {
+        for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) helper.getLevel().setChunkForced((foe.getBlockX() >> 4) + x, (foe.getBlockZ() >> 4) + z, on);
     }
 
     /** En cuanto se le pueda apuntar, lo mira y sigue. */
     private static void whenLive(GameTestHelper helper, ServerPlayer p, Mob foe, Runnable then) {
         boolean[] started = {false};
+        hold(helper, foe, true);
         helper.onEachTick(() -> {
-            if (started[0] || !isLive(helper, p, foe)) return;
+            if (started[0] || !helper.getLevel().isPositionEntityTicking(foe.blockPosition())) return;
             started[0] = true;
             look(p, foe.getBoundingBox().getCenter());
             then.run();
+            hold(helper, foe, false);
         });
     }
 
@@ -301,10 +300,11 @@ public final class BirthTests {
     private static void reel(GameTestHelper helper, ServerPlayer p, @Nullable Mob foe, String wrong, BooleanSupplier done, Runnable clean) {
         NenCapabilityProvider.get(p).learnHatsu(own(p).id());
         if (foe == null) use(p);
+        else hold(helper, foe, true);
         int[] ticks = {foe == null ? 0 : -1};
         helper.onEachTick(() -> {
             if (ticks[0] < 0) {
-                if (!isLive(helper, p, foe)) return;
+                if (!helper.getLevel().isPositionEntityTicking(foe.blockPosition())) return;
                 look(p, foe.getBoundingBox().getCenter());
                 use(p);
                 ticks[0] = 0;
@@ -312,6 +312,7 @@ public final class BirthTests {
             p.doTick();
             boolean there = done.getAsBoolean();
             if (!there && ++ticks[0] < 40) return;
+            if (foe != null) hold(helper, foe, false);
             clean.run();
             leave(p);
             if (!there) helper.fail(wrong);
