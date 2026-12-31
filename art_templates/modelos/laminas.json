@@ -411,5 +411,30 @@
       {"id": "greet", "texto": "greet: no se inclina; te llama con un dedo", "tiempos": [0, 0.2, 0.35, 0.52, 0.7, 0.88, 1.1, 1.4], "giro": 30},
       {"id": "sit", "texto": "sit: una rodilla arriba y la mano en la barbilla", "tiempos": [0, 1.5, 3, 4.5], "giro": 30}
     ]
+  },
+  "neferpitou_body": {
+    "titulo": "Neferpitou", "propio": true, "centro": [0, 33, 4], "alto": 5.2, "alto_animacion": 5.8, "giro": 40, "jugador": [0, 0, 1.875], "al_lado": 46,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: la cola a su aire; oye algo, se gira una oreja y luego la cabeza", "tiempos": [0, 0.62, 1.42, 1.7, 2.3, 2.7, 3, 3.6], "giro": 25},
+      {"id": "walk", "texto": "walk: ligero, de puntillas y moviendo la cadera", "tiempos": [0, 0.11, 0.22, 0.34, 0.45, 0.56, 0.67, 0.79], "giro": 60},
+      {"id": "wind_pitou_claw", "texto": "wind_pitou_claw (Zarpazo): el aviso, 11 tics", "tiempos": [0.0, 0.11, 0.22, 0.33, 0.44, 0.55], "giro": 40},
+      {"id": "hit_pitou_claw", "texto": "hit_pitou_claw: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.22, 0.33, 0.44, 0.54], "giro": 60},
+      {"id": "wind_pounce", "texto": "wind_pounce (Salto): el aviso, 13 tics", "tiempos": [0.0, 0.13, 0.26, 0.39, 0.52, 0.65], "giro": 40},
+      {"id": "hit_pounce", "texto": "hit_pounce: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.46, 0.69, 0.92, 1.13], "giro": 60},
+      {"id": "wind_flurry", "texto": "wind_flurry (Zarpazos en cadena): el aviso, 10 tics", "tiempos": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5], "giro": 40},
+      {"id": "hit_flurry", "texto": "hit_flurry: se repite cada 18 tics: una garra y luego la otra", "tiempos": [0.0, 0.11, 0.23, 0.34, 0.45, 0.56, 0.68, 0.79], "giro": 60},
+      {"id": "wind_tail", "texto": "wind_tail (Coletazo): el aviso, 20 tics", "tiempos": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0], "giro": 40},
+      {"id": "hit_tail", "texto": "hit_tail: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.4, 0.6, 0.8, 0.98], "giro": 60},
+      {"id": "wind_doctor_blythe", "texto": "wind_doctor_blythe (Doctor Blythe): el aviso, 14 tics", "tiempos": [0.0, 0.14, 0.28, 0.42, 0.56, 0.7], "giro": 40},
+      {"id": "hit_doctor_blythe", "texto": "hit_doctor_blythe: se repite hasta que le pegan o acaba de curarse", "tiempos": [0.0, 0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1], "giro": 60},
+      {"id": "phase2", "texto": "phase2 (Terpsícora): se le aflojan los brazos y unos hilos lo levantan de un tirón, en el tic 12", "tiempos": [0, 0.36, 0.52, 0.6, 0.78, 0.9, 1.1, 1.26], "giro": 25},
+      {"id": "idle_dance", "texto": "idle_dance: quieto en la última fase, medio colgado; cada poco, un hilo tira de algo", "tiempos": [0, 0.45, 0.58, 1.1, 1.6, 1.68, 2.2, 2.7], "giro": 25},
+      {"id": "attack", "texto": "attack: un zarpazo con la izquierda, sin mover los pies", "tiempos": [0, 0.08, 0.12, 0.16, 0.22, 0.3, 0.42, 0.55], "giro": 30},
+      {"id": "cast", "texto": "cast: levanta una mano y mueve los dedos, como quien lleva una marioneta", "tiempos": [0, 0.26, 0.42, 0.5, 0.6, 0.7, 0.85, 1], "giro": 25},
+      {"id": "greet", "texto": "greet: saluda con la mano como una pata y ladea la cabeza", "tiempos": [0, 0.2, 0.32, 0.5, 0.68, 0.86, 1.1, 1.4], "giro": 25},
+      {"id": "sit", "texto": "sit: en cuclillas, como un gato", "tiempos": [0, 1.4, 2.2, 3.4, 3.62, 5], "giro": 30},
+      {"id": "stagger", "texto": "stagger: hinca la rodilla, sacude la cabeza y se levanta", "tiempos": [0, 0.2, 0.5, 1, 1.6, 2, 2.3, 2.6], "giro": 30},
+      {"id": "death", "texto": "death: no muere; se queda respirando, como en kneel", "tiempos": [0, 0.3, 0.6, 0.9, 1.15, 1.3, 1.7, 2.4], "giro": 30}
+    ]
   }
 }

@@ -67,6 +67,7 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `humano.js` | El cuerpo de persona. Las animaciones las lee de `nen_npc.animation.json`: si allí se cambia una, aquí también |
 | `persona.js` | Una persona con codos, rodillas y dedos: el esqueleto a partir de sus medidas, la mano, los ojos, las piezas que van de un punto a otro (`limb`), un lado que se repite en el otro (`sides`) y seis tonos a partir de un color (`ramp`) |
 | `jefe.js` | Cómo se mueve: de postura en postura (`go`), aviso y golpe que casan solos (`attack`), pies que no patinan (`step`), la mano en seis formas (`grip`), una cola que sigue al cuerpo y lo que cuelga (`hang`) |
+| `cola.js` | Una cola larga por rumbos: reparte unos pocos entre todos los tramos (`spread`), la pasa al otro lado (`other`) y la mueve sin parar (`sway`). La usan Meruem y Neferpitou |
 | `gestos_jefe.js` | Los gestos que piden todos, a la medida de cada cuerpo: rodilla en tierra, aturdido, vencido, cambio de fase, lanzar, golpe corto, saludar, hablar, sentarse y frenar |
 
 **Se reutilizan el esqueleto y la base del movimiento. Nunca la silueta ni el golpe.** El Pegaso sale de `cuatro_patas.js` sin cambiarle nada: si se toca ese archivo, su `.json` tiene que

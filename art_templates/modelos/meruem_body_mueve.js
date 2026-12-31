@@ -12,8 +12,7 @@ module.exports = m => {
     const dress = (out, times, info) => { for (const n of ['right', 'left']) hang(out, times, info, { bones: [n + '_feeler', n + '_feeler_tip'], min: -6, max: 70 }); };
     const J = of(m, { rest: REST, split: { chest: 0.55 }, dress, toe: 11.5, heel: 4, tail: { names: T.names, rest: T.rest, lag: 0.018, on: ['body'] } });
     const go = (...a) => J.go(m, ...a), R = how => grip('right', how), L = how => grip('left', how);
-    // La cola que no para: cada tramo sigue al de delante. up y side, cuánto; de qué postura sale, base
-    const sway = (length, { base = T.rest, up = 4, side = 8, turns = 1, lag = 0.06, grow = 0.08 } = {}) => t => base.map(([a, b], i) => { const u = 2 * Math.PI * (turns * t / length - i * lag), g = 1 + i * grow; return [a + Math.sin(u) * up * g, b + Math.sin(u + 1.1) * side * g]; });
+    const sway = (length, { base = T.rest, ...o } = {}) => T.sway(length, base, o); // la cola que no para
 
     const { KNEEL, HEAVE } = require('./gestos_jefe')(J, m, { wear: {
         kneel: { tail: T.floor }, death: { tail: T.floor }, stagger: { tail: T.floor }, hit_leap: { tail: T.back }, sit: { tail: T.floor }, phase2: { tail: T.high }, cast: { tail: T.high }, attack: { tail: T.high },

@@ -1,6 +1,6 @@
 # Los siete jefes
 
-Aquí está lo que hace cada uno en su combate y lo que le pide a su cuerpo. **[Uvogin](#uvogin) y [Meruem](#meruem) están hechos** y esperan el visto bueno del autor 🟨: no están enganchados al juego. Los otros cinco, sin empezar ⬜.
+Aquí está lo que hace cada uno en su combate y lo que le pide a su cuerpo. **[Uvogin](#uvogin), [Meruem](#meruem) y [Neferpitou](#neferpitou) están hechos** y esperan el visto bueno del autor 🟨: no están enganchados al juego. Los otros cuatro, sin empezar ⬜.
 
 Los números salen de sus kits, en `boss/fight/`. No se tocan.
 
@@ -76,6 +76,28 @@ Como en la serie: delgado, de tu altura con el casco puesto, las mangas moradas,
 - **De `idle` a un aviso saltan 3 píxeles**, en la punta de la cola. No se nota si un gesto se mezcla con el siguiente.
 - Solo le brillan los iris.
 
+## Neferpitou
+
+![Neferpitou desde los cuatro lados, en silueta y con sus ataques y gestos. Dibujo de Blockbench, no del juego](../img/modelo-neferpitou-body.png)
+
+Como en la serie: orejas de gato, el pelo blanco lleno de rizos, la chaqueta azul de doble botonadura, el pantalón corto y las medias a rayas, y la rodilla al aire con su bola de muñeco. 45 huesos, 243 cubos y 36 animaciones. Mide 2 bloques con las orejas; con la cola en alto, 2,6.
+
+**Se mueve como un gato.** Orejas, cola y cabeza van cada una a lo suyo. Al atacar, las orejas se le van hacia atrás.
+
+| Ataque | Aviso, en tics | El golpe | Qué se ve |
+|---|---|---|---|
+| `pitou_claw` | 11 | 11 | Lleva la garra detrás de la oreja y la baja cruzada |
+| `pounce` | 13 | 23 | A cuatro patas y pegado al suelo, **menea la cadera**; sale estirado con las dos garras y cae en el tic 7 |
+| `flurry` | 10 | 18, en bucle | Una garra y luego la otra: la derecha llega en el tic 1 y la izquierda en el 10, como en su combate |
+| `tail` | 20 | 20 | Manos al suelo, la cola recogida y mirando por encima del hombro. Gira a ras y la cola barre todo |
+| `doctor_blythe` | 14 | 48, en bucle | De rodillas, levanta las manos y luego cose sin parar, hasta que le pegan o acaba de curarse |
+
+- **La última fase:** en `phase2` se le aflojan los brazos y unos hilos lo levantan de un tirón en el tic 12. **`idle_dance`** es como está quieto desde entonces, medio colgado. Hoy nadie lo pide: al engancharlo, hay que ponerlo en lugar de `idle` en la fase tres.
+- **`attack`:** un zarpazo con la izquierda. **`cast`:** mueve los dedos, como quien lleva una marioneta. **`greet`:** saluda con la mano como una pata. **`sit`:** en cuclillas, como un gato.
+- **`stagger`** dura 52 y **`death`**, 48: acaba donde empieza `kneel`, de rodillas y respirando.
+- **De `idle` a un aviso saltan 6 píxeles**, en la punta de la cola. No se nota si un gesto se mezcla con el siguiente.
+- El salto encadenado avisa en 11 tics y vuela en 6: es el mismo gesto, más rápido.
+
 ## Cómo se hace otro
 
 Desde `art_templates/modelos/`:
@@ -88,6 +110,6 @@ Desde `art_templates/modelos/`:
 
 ## Por dónde seguiría
 
-Neferpitou, que tiene cola como Meruem; luego Pouf, y al final Razor, Hisoka e Illumi, que son los que más se parecen a una persona.
+Pouf, que tiene alas; y al final Razor, Hisoka e Illumi, que son los que más se parecen a una persona.
 
 [Kolumflower y PilarDeath](RENACER.md) **no valen para estos siete**, que ya tienen su aspecto en la serie. Son quienes te hacen renacer.

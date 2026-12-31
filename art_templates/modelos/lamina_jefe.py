@@ -34,7 +34,7 @@ def kit(name, notes=False):
 def attack_rows(name, title, wind, hit, loop):
     warn = [round(wind / 20 * k / 5, 2) for k in range(6)]
     if loop:
-        blow, what = [round(hit * k / 8, 2) for k in range(8)], "se repite hasta que choca"
+        blow, what = [round(hit * k / 8, 2) for k in range(8)], f"se repite {loop if isinstance(loop, str) else 'hasta que choca'}"
     else:  # el golpe pasa enseguida: cuatro momentos seguidos, y después la recuperación
         blow, what = [0, .05, .12, .2] + [round(hit * k, 2) for k in (.4, .6, .8, .98)], "el golpe"
     return [{"id": f"wind_{name}", "texto": f"wind_{name} ({title}): el aviso, {wind} tics", "tiempos": warn, "giro": 40},

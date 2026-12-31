@@ -1,0 +1,24 @@
+{
+  "ficha": {"titulo": "Neferpitou", "propio": true, "centro": [0, 33, 4], "alto": 5.2, "alto_animacion": 5.8, "giro": 40, "jugador": [0, 0, 1.875], "al_lado": 46},
+  "quieto": [
+    {"id": "idle", "texto": "idle: la cola a su aire; oye algo, se gira una oreja y luego la cabeza", "tiempos": [0, 0.62, 1.42, 1.7, 2.3, 2.7, 3, 3.6], "giro": 25},
+    {"id": "walk", "texto": "walk: ligero, de puntillas y moviendo la cadera", "tiempos": [0, 0.11, 0.22, 0.34, 0.45, 0.56, 0.67, 0.79], "giro": 60}
+  ],
+  "ataques": [
+    {"nombre": "pitou_claw", "golpe": 0.55},
+    {"nombre": "pounce", "golpe": 1.15},
+    {"nombre": "flurry", "golpe": 0.9, "repite": "cada 18 tics: una garra y luego la otra"},
+    {"nombre": "tail", "golpe": 1},
+    {"nombre": "doctor_blythe", "golpe": 2.4, "repite": "hasta que le pegan o acaba de curarse"}
+  ],
+  "gestos": [
+    {"id": "phase2", "texto": "phase2 (Terpsícora): se le aflojan los brazos y unos hilos lo levantan de un tirón, en el tic 12", "tiempos": [0, 0.36, 0.52, 0.6, 0.78, 0.9, 1.1, 1.26], "giro": 25},
+    {"id": "idle_dance", "texto": "idle_dance: quieto en la última fase, medio colgado; cada poco, un hilo tira de algo", "tiempos": [0, 0.45, 0.58, 1.1, 1.6, 1.68, 2.2, 2.7], "giro": 25},
+    {"id": "attack", "texto": "attack: un zarpazo con la izquierda, sin mover los pies", "tiempos": [0, 0.08, 0.12, 0.16, 0.22, 0.3, 0.42, 0.55], "giro": 30},
+    {"id": "cast", "texto": "cast: levanta una mano y mueve los dedos, como quien lleva una marioneta", "tiempos": [0, 0.26, 0.42, 0.5, 0.6, 0.7, 0.85, 1], "giro": 25},
+    {"id": "greet", "texto": "greet: saluda con la mano como una pata y ladea la cabeza", "tiempos": [0, 0.2, 0.32, 0.5, 0.68, 0.86, 1.1, 1.4], "giro": 25},
+    {"id": "sit", "texto": "sit: en cuclillas, como un gato", "tiempos": [0, 1.4, 2.2, 3.4, 3.62, 5], "giro": 30},
+    {"id": "stagger", "texto": "stagger: hinca la rodilla, sacude la cabeza y se levanta", "tiempos": [0, 0.2, 0.5, 1, 1.6, 2, 2.3, 2.6], "giro": 30},
+    {"id": "death", "texto": "death: no muere; se queda respirando, como en kneel", "tiempos": [0, 0.3, 0.6, 0.9, 1.15, 1.3, 1.7, 2.4], "giro": 30}
+  ]
+}

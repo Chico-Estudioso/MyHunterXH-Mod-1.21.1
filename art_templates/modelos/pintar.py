@@ -378,6 +378,11 @@ def tone(cube, face, p, s, t):
         v = 0.62 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + (k if axis != 1 else 0.0) + 0.10 * (p[1] / h - 0.5)
         if axis != 1 and h >= 5 and 0.9 < p[1] < 1.6 and int(fold * SCALE) % 4 < 2:
             v += 0.16
+    elif mat == "stripe":  # tela a rayas de arriba abajo: una oscura cada tres píxeles, contadas desde el centro para que casen por los dos lados
+        c = (p[2] - d / 2 if axis == 0 else p[0] - w / 2)
+        v = 0.70 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + (0.10 * (p[1] / h - 0.5) if axis != 1 else 0.0)
+        if axis != 1 and math.floor(c + 0.5) % 3 == 0:
+            v -= 0.30
     elif mat == "mosaic":  # piel de serpiente rota en trozos: cada uno de un tono, y entre medias venas negras que no siguen ninguna fila
         cell, near, gap = facets(cube, flat(p, face), 5.6 * opt.get("big", 1))
         v = 0.74 + opt.get("shade", 0.0) + LIGHT[face] * 1.0 + 0.16 * (noise(name, "trozo", *cell) - 0.5) + 0.04 * (n - 0.5)
