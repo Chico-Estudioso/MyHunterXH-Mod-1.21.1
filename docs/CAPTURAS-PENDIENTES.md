@@ -148,6 +148,21 @@ Hay que colocarse a mano, o añadirlas a `beast(…)` en `client/dev/ClientCheck
 | Cambiar de dimensión y morir, fundido | Con el comando y un portal | Las piezas siguen ahí al llegar y no se quedan puestas al morir | ⬜ |
 | No patina | Mirar al Pegaso seguir a alguien andando y corriendo | Las pezuñas no resbalan en el suelo | ⬜ |
 
+## Los objetos en la mano
+
+Trabajo `cliente (guaridas)`. Se hacen solas: `python art_templates/hatsus/nube.py <rama> guaridas objetos`.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `objetos-ojos-1` … `-8` | Hay uno en cada mano, se leen de frente y ninguno tapa la mira | ⬜ |
+| `objetos-fuera` | El jugador lleva dos, cogidos por donde toca | ⬜ |
+| `objetos-otros` | Ocho soportes con dos cada uno. Ninguno flota lejos de la mano | ⬜ |
+| `objetos-marcos` | Los dieciséis en la pared, de frente, sin meterse en ella | ⬜ |
+| `objetos-suelo` | Tirados en el suelo, enteros y sin hundirse | ⬜ |
+| `objetos-inventario` | Aquí **no** hay modelos: los dibujos planos de siempre | ⬜ |
+
+Las pantallas, el agua y lo demás que se mueve no se nota en una foto: lo mira el autor (T327).
+
 ## Lo que ha salido mal
 
 *(Vacío. Una línea por cosa: nombre de la foto, qué se ve y qué debería verse.)*
