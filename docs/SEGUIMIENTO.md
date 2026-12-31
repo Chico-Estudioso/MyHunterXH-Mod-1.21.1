@@ -961,7 +961,8 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Miradas las fotos del juego** del Fénix y las repetidas de la Hidra, el Kukulkán y el Dragón. Las escamas ya salen macizas.
 - **Un fallo encontrado en ellas, y arreglado:** en la ráfaga del Fénix, en primera persona, una cinta de la cola te pasaba por delante de los ojos. Ahora las tres se abren en alto. `comprobar.js` mira desde tus ojos en las nueve, y falla si una bestia te tapa la mira más de un 15 % de la ráfaga.
 - **Comprobado:** `comprobar.js` en el Bloop, suelto y fundido, y la ráfaga de las nueve. El mod compila.
-- **Sin comprobar:** el Bloop y la ráfaga nueva del Fénix, dentro del juego (faltan las fotos de la CI). Jugarlo: T400–T402.
+- **Miradas después las fotos del juego** del Bloop, suelto y fundido, y la ráfaga nueva del Fénix: bien. Durante la ráfaga, tu puño cruza la mira en el instante del golpe, igual en las seis bestias comparadas: si molesta, lo dice quien juegue.
+- **Sin comprobar:** jugarlo, T397–T402. En las fotos no se ve si se mueve bien.
 
 ### 2026-12-31 — El Fénix, y las escamas que se transparentaban
 
