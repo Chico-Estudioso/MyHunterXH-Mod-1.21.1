@@ -112,7 +112,7 @@ Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistr
   ritmo; no usa las metas de Minecraft. Los avisos viajan en `BossCuePacket` y los pinta `client/render/BossCueRenderer`.
   Las arenas salen de `ArenaPlan` y `ArenaGuard` las hace indestructibles (mixin en `Level.setBlock`). Perder no mata y devuelve la
   carta (`BossReturn`). La CI juega los catorce combates con `gametest/BossCheck`; números en `BALANCE.md` §6.
-- **3D/criaturas** 🟡: las 9 bestias tienen modelo de Blockbench, sin jugar (E3 en el seguimiento). Las Calamidades, en muestra y fuera del juego: `blockbench/CALAMIDADES.md`.
+- **3D/criaturas** 🟡: las 9 bestias tienen modelo de Blockbench, sin jugar (E3 en el seguimiento). Las ocho Calamidades salen en su combate, sin jugar: `entity/CalamityEntity`, `blockbench/CALAMIDADES.md`. Dos cuerpos más esperan sitio: `blockbench/MODELOS-GUARDADOS.md`.
 
 ## 6. Ítems y bloques ✅
 

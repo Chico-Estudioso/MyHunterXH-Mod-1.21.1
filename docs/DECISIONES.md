@@ -63,9 +63,9 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 |---|---|
 | **Una Bola de Nen cargada tumba de un golpe a otra persona de tu nivel** | ¿Lo dejo así o hago que entre personas pegue menos? |
 | **Otra túnica, otro dibujo** | Guardada para siempre, el dibujo ya no cambia. ¿Fabricar una segunda túnica deja empezar uno nuevo? Yo diría que sí: cuesta lo suyo y nadie se queda con un error para siempre. Ahora mismo, no |
-| **Hellbell, Brion, Tizne y Nana, las cuatro primeras Calamidades** | [Verlas](blockbench/CALAMIDADES.md) y decir si valen. Con ellas se fija el estilo de las otras cuatro |
+| **Kolumflower y PilarDeath** | Dos cuerpos casi hechos que se han quedado sin sitio: [cómo están](blockbench/MODELOS-GUARDADOS.md). ¿Qué jefes son, dónde viven y por qué? No corre prisa |
 | **«No hay campana a la vista»** | Es lo que se lee al empezar su combate, y encima del altar hay una de treinta bloques. ¿Cambio el texto? Yo diría que sí |
-| **¿Se ve a las Calamidades antes de pelear?** | Hoy no. Podrían estar ahí dormidas al llegar, o aparecer cuando se hunde la tarima. Yo las pondría dormidas |
+| **¿Se ve a las Calamidades antes de pelear?** | Hoy no: salen cuando se hunde la tarima. Podrían estar ahí dormidas al llegar. Yo las pondría dormidas |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
 | **Las nueve bestias** | Están en el juego y nadie las ha jugado. Al probarlas, decir si se pueden elegir ya al renacer. Hasta entonces, no |
 | **Próximo ejecutable** | Espera a que lo digas |
@@ -73,6 +73,8 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 ## Cerradas hace poco
 
+- ✅ **Las Calamidades de la serie** (2026-12-31): Brion, Hellbell, Ai, Pap y Zobae se hacen como se ven allí. De la que se vea poco, se inventa el resto sin perder lo que la hace reconocible.
+- ✅ **Los dos cuerpos que sobran** (2026-12-31): se llaman **Kolumflower** y **PilarDeath**, se guardan y se reutilizan. La Hellbell inventada pasa a ser Numa.
 - ✅ **R18 a R21** (2026-12-27): La Caldera entera, como está en [`DISENO-LA-CALDERA.md`](DISENO-LA-CALDERA.md): su historia, el primer autómata, las tres distintas y la Prensa. **Es lo siguiente que se construye.**
 - ✅ **El aura nueva** (2026-12-30): entra como en los dibujos, y el cono y las partículas de antes se borran. El contorno brillante se queda como opción. Un ajuste deja elegir entre la completa, que viene de serie, y una más ligera.
 - ✅ **El aura de un enemigo** (2026-12-30): blanca hasta que lo miras con Gyo.

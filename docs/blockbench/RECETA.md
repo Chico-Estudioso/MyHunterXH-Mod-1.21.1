@@ -2,6 +2,7 @@
 
 Lo aprendido con el Pegaso, para que los demás salgan antes y con la misma calidad. Las posturas del jugador al cargar una técnica van aparte, en [`LEEME.md`](LEEME.md).
 Los Hatsus tienen su propia receta: [`RECETA-HATSUS.md`](RECETA-HATSUS.md).
+**Antes de empezar uno desde cero**, mira [los modelos guardados](MODELOS-GUARDADOS.md): Kolumflower y PilarDeath tienen el cuerpo hecho y les falta sitio.
 
 ![Las cuatro plantillas, dibujadas en Blockbench](../img/modelo-plantillas.png)
 
@@ -96,6 +97,8 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 - **El brillo se pinta encima**, con `client/render/GlowMaskLayer`, y vale brillar a medias. La capa de GeckoLib no: borra de la textura todo lo que brilla.
 - **Si se pinta a color**, el juego lo nota y deja de teñirla. El color se dice en el modelo, con `m.paint`: una lista por material, del tono más oscuro al más claro, y `glow` para lo que brilla. Se pinta igual, en grises, y al final cada píxel coge el color de su material. En `laminas.json`, `"propio": true`.
 - **Más materiales**: `bone`, hueso viejo con vetas y grietas; `copper`, cobre con chorretones y el canto pelado, que es su tono más claro; `bark`, corteza retorcida; `petal`, pétalo u hoja, con su nervio y sus venas. Un cubo puede usar el dibujo de un material y el color de otro: `opt: { paint: 'leaf' }`.
+- **Y para las Calamidades de la serie:** `mosaic`, retazos con venas oscuras; `wrinkle`, piel suelta y arrugada; `jet`, negro lustroso; `burr`, pelusa de planta a trazos cortos; `stalk`, carne lisa de planta, que marca el canto de cada músculo; `scorch`, piel ennegrecida, con costras y grietas.
+- **Cuando hay cientos de piezas parecidas** (pelo, hojas), `opt.share` reparte unos pocos dibujos entre todas y `flat` hace un cubo de un solo color que no gasta textura. `torn` acaba en picos una tira, por abajo (`down`) o por arriba (`up`).
 - **Las UV** las reparte `m.pack([...])` por hojas. Si dos caras se pisan, no deja seguir.
 
 ## Tiempos
@@ -117,6 +120,8 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 - **Nada se para a la vez.** La cola, las orejas y las puntas llegan entre 0,02 y 0,1 s después que el cuerpo.
 - **Los bucles** se hacen con `wave`, que casa consigo mismo. A mano, el último fotograma igual que el primero.
 - **Las patas no se giran a mano:** se dice dónde va la pezuña y `patas.js` saca los giros. Avanza `stride / part` píxeles por vuelta; de ahí sale el número de `BeastForm`.
+- **Un cuerpo que sigue una curva** (una serpiente colgada, una cola que apunta) se hace con `curvas.js`: se dan los puntos por donde pasa y salen los huesos. `limber` no deja que una junta doble más de lo que se le diga.
+- **Una animación calculada momento a momento ocupa mucho.** `curvas.slim` quita los fotogramas que no cambian nada: las de Ai pasaron de 1.043 a 298 KB. Se le pasa al final, a los huesos ya hechos.
 - **Las serpientes** avanzan `largo del tramo / lag` píxeles por vuelta.
 
 ## Al juego

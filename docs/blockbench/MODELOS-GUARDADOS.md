@@ -16,7 +16,7 @@ Ya no son Calamidades: hay que darles otro sitio, otro nombre en pantalla si hac
 
 ![Kolumflower desde los cuatro lados, en silueta y en sus seis animaciones. Dibujo de Blockbench, no del juego](../img/modelo-kolumflower.png)
 
-84 huesos, 280 cubos y seis animaciones. Mide 5 bloques; en el juego se pensó para verse al doble.
+84 huesos, 280 cubos y seis animaciones. Mide 6 bloques; en el juego se pensó para verse al doble.
 
 | Parte | Cómo está |
 |---|---|
