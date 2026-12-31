@@ -48,12 +48,20 @@ public final class Spoils {
                 add(out, ModItems.NEN_GEM.get(), some(3 * worth, random));
                 out.add(card(CardRarity.E, random));
             }
+            case LODE -> {
+                add(out, ModItems.REFINED_NEN_CRYSTAL.get(), 2);
+                add(out, ModItems.NEN_GEM.get(), some(6 * worth, random));
+                add(out, Items.DIAMOND, some(4 * worth, random));
+                add(out, Items.EMERALD, some(4 * worth, random));
+                add(out, Items.GOLD_INGOT, 10 + random.nextInt(7));
+                out.add(card(CardRarity.E, random));
+            }
             case VEILED -> out.add(random.nextBoolean() ? new ItemStack(ModItems.GACHA_TOKEN.get()) : card(CardRarity.C, random));
         }
         return out;
     }
 
-    static void fill(Container box, Spoil spoil, double worth, INenCapability cap, RandomSource random) {
+    public static void fill(Container box, Spoil spoil, double worth, INenCapability cap, RandomSource random) {
         List<ItemStack> all = roll(spoil, worth, cap, random);
         int step = 2, at = 13 - (all.size() - 1); // en la fila de en medio, con un hueco entre cosa y cosa
         for (ItemStack stack : all) {

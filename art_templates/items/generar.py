@@ -265,6 +265,18 @@ def conjure_blueprint(i):
     for x in (4.6, 27.4): i.rect(x - 2, 3.6, x + 2, 28.4, (92, 156, 234), 1.8, bevel=1.4)
 
 
+@icon()
+def press_blueprint(i):
+    paper, ink, copper = (232, 208, 158), (88, 58, 44), (226, 122, 70)
+    # Enrollado por los dos lados, con la Prensa dibujada: el marco, el pistón y lo que sale de debajo.
+    i.tilt(8).rect(5, 5, 27, 27, paper, bevel=.8, down=(208, 176, 122))
+    for x in (9.4, 22.6): i.line([(x, 8), (x, 24.6)], 1.7, ink, bevel=0)
+    i.rect(8, 6.8, 24, 9.8, ink, bevel=0).rect(14.4, 9.6, 17.6, 14.2, (142, 104, 78), bevel=0)
+    i.rect(11, 13.8, 21, 17.6, copper, bevel=1).rect(7.8, 22, 24.2, 25.2, ink, bevel=0)
+    i.poly(hexagon(16, 20, 2.3), (255, 186, 62), bevel=.7)
+    for y in (3.9, 28.1): i.rect(3.4, y - 2, 28.6, y + 2, (204, 158, 92), 1.8, bevel=1.4).rect(14.4, y - 2, 17.6, y + 2, (176, 52, 44), bevel=.8)
+
+
 @icon(halo=(196, 160, 255))
 def nen_bandages(i):
     cloth = (238, 230, 214)

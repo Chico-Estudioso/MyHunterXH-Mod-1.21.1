@@ -167,18 +167,24 @@ public final class CalderaTests {
         ServerPlayer p = player(helper);
         List<String> wrong = new ArrayList<>();
         Races.become(p, Race.HUMANA, HunterClan.NONE);
-        int before = Towns.lines(p, Folk.PRESS).size();
+        int before = Towns.lines(p, Folk.PRESS, Calderas.Kind.LIT, false).size();
         Races.become(p, Race.AUTOMATA, HunterClan.NONE);
-        if (Towns.lines(p, Folk.PRESS).size() != before + 1) wrong.add("Al autómata no se le habla de su sello");
+        if (Towns.lines(p, Folk.PRESS, Calderas.Kind.LIT, false).size() != before + 1) wrong.add("Al autómata no se le habla de su sello");
         for (String lang : new String[] {"es_es", "en_us"}) {
             JsonObject texts = json("lang/" + lang + ".json");
             for (String key : List.of("press.seal", "maker.workshop", "rumor", "told")) if (!texts.has("caldera.myhunterxh." + key)) wrong.add(lang + ": falta " + key);
-            for (Folk folk : Folk.values()) {
-                List<String> keys = new ArrayList<>(Towns.lines(p, folk));
-                keys.add(folk.id());
-                for (String key : keys) if (!texts.has("caldera.myhunterxh." + key)) wrong.add(lang + ": falta caldera.myhunterxh." + key);
-                if (folk.vendor.isEmpty() == Towns.lines(p, folk).isEmpty()) wrong.add(folk.id() + " ni vende ni dice nada, o las dos cosas");
+            for (Calderas.Kind kind : Calderas.Kind.values()) for (boolean held : new boolean[] {false, true}) {
+                if (held && kind != Calderas.Kind.TAKEN) continue;
+                for (SiteDrawing.Person who : SiteDrawing.of(kind.site(), 0, 0).people) {
+                    Folk folk = Folk.byId(who.who());
+                    if (!who.name().isEmpty() || folk == null || held && !folk.stays()) continue;
+                    List<String> keys = new ArrayList<>(folk.vendor.isEmpty() || held ? Towns.lines(p, folk, kind, held) : List.of());
+                    if (keys.isEmpty() && (folk.vendor.isEmpty() || held)) wrong.add(folk.id() + " no dice nada en " + kind.id);
+                    keys.add(folk.id());
+                    for (String key : keys) if (!texts.has("caldera.myhunterxh." + key)) wrong.add(lang + ": falta caldera.myhunterxh." + key);
+                }
             }
+            for (int page = 1; page <= 4; page++) if (texts.get("caldera.myhunterxh.dark.notebook." + page).getAsString().length() > 250) wrong.add(lang + ": no cabe la página " + page + " del cuaderno");
         }
         if (!wrong.isEmpty()) helper.fail(String.join(" | ", wrong.subList(0, Math.min(8, wrong.size()))));
         bye(helper, p);

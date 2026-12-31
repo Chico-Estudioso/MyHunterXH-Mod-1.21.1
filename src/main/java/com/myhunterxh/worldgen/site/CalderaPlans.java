@@ -12,7 +12,7 @@ import static com.myhunterxh.worldgen.site.SitePen.top;
  * El pueblo de La Caldera, con su fábrica en medio. La montaña es de {@link CalderaShape}. El tren llega por el sur, el río baja por el
  * norte y pasa por detrás de la fábrica. A la gente se la nombra por su oficio; quién es cada cual lo decide quien la pone.
  */
-final class CalderaPlans {
+public final class CalderaPlans {
 
     private static final Paint BRICK = of("bricks", "bricks", "bricks", "bricks", "bricks", "granite", "mud_bricks");
     private static final Paint FOOT = of("deepslate_bricks", "polished_deepslate", "deepslate_bricks", "cobbled_deepslate");
@@ -40,14 +40,173 @@ final class CalderaPlans {
     private CalderaPlans() {}
 
     /** La encendida. */
-    static void lit(SitePen p) {
+    static void lit(SitePen p) { whole(p, "press"); }
+
+    private static void whole(SitePen p, String keeper) {
         ground(p);
         canal(p);
         railway(p);
-        factory(p);
+        factory(p, keeper);
         cellar(p);
         square(p);
         town(p);
+    }
+
+    // ── La tomada ─────────────────────────────────────────────────────────────
+
+    /**
+     * Una familia la ha ocupado: barricadas, hogueras, la fachada tapada y las máquinas del sótano en marcha. Quien vive allí no lleva zona; quien la
+     * ocupa, sí: es con quién se da la voz. Al liberarla, todo lo que no es como en la encendida se cambia por lo que hay en ella.
+     */
+    static void taken(SitePen p) {
+        whole(p, "keeper");
+        barricade(p.turned(-14, 0, 29, 0));
+        barricade(p.turned(14, 0, 29, 0));
+        barricade(p.turned(-38, 0, 0, 1));
+        barricade(p.turned(38, 0, 0, 1));
+        barricade(p.turned(4, 0, 47, 1));
+        for (int[] at : new int[][] {{8, 27}, {-9, 27}, {8, 49}, {-24, -17}, {24, -17}}) brazier(p, at[0], at[1]);
+        // Farolas rotas: de noche se ve por las hogueras.
+        for (int[] at : new int[][] {{-5, 17}, {5, 26}, {-22, 12}, {20, -10}, {-28, 5}, {34, 3}, {27, 24}, {-13, -31}, {8, 46}}) p.set(at[0], 5, at[1], "waxed_oxidized_copper_bulb[lit=false]");
+        drapes(p);
+        machines(p);
+        // El tren, descargado a medias.
+        crates(p, 4, 37, 2);
+        crates(p, 6, 41, 2);
+        crates(p, -6, 12, 1);
+        crates(p, 6, 8, 1);
+        p.chest(0, -9, 3, "north", SitePen.Loot.CAMP);
+        p.chest(22, 1, 4, "north", SitePen.Loot.VEILED);
+        p.npc(-3, 1, 53, "post", "station", 0);
+        p.npc(3, 1, 52, "post", "station", 0);
+        p.npc(7, 1, 51, "fire", "station", 180);
+        p.npc(-2, 1, 40, "walk", "station", 90);
+        p.npc(-4, 1, 18, "post", "square", 0);
+        p.npc(4, 1, 18, "post", "square", 0);
+        p.npc(8, 1, 29, "fire", "square", 180);
+        p.npc(10, 1, 27, "fire", "square", 90);
+        p.npc(-9, 1, 29, "fire", "square", 180);
+        p.npc(-24, 1, -19, "fire", "river", 0);
+        p.npc(5, 1, -26, "walk", "river", 0);
+        p.npc(24, 1, -15, "post", "river", -90);
+        p.npc(-3, 1, 10, "post", "hall", 0);
+        p.npc(11, 1, 9, "walk", "hall", 90);
+        p.npc(15, 7, 1, "watch", "hall", 90);
+        p.npc(-15, 7, 1, "watch", "hall", -90);
+        p.npc(4, 1, -7, "post", "hall", 0);
+        p.npc(-9, -9, -4, "post", "cellar", 90);
+        p.npc(4, -9, 1, "post", "cellar", 90);
+        p.npc(0, -9, -4, "lead", "cellar", 90);
+    }
+
+    /** Lo que han encontrado por el pueblo, atravesado en la calle. Se pasa por un lado. */
+    private static void barricade(SitePen p) {
+        String[] low = {"spruce_log[axis=z]", "barrel[facing=up]", "spruce_planks", "barrel[facing=north]", "spruce_log[axis=x]"}, high = {"spruce_fence", null, "spruce_trapdoor[open=true,facing=south]", "spruce_fence", null};
+        for (int i = 0; i < low.length; i++) {
+            p.set(i - 3, 1, 0, low[i]);
+            p.set(i - 3, 2, 0, high[i]);
+        }
+        p.set(-2, 1, -1, stair("spruce_stairs", "south"));
+        p.set(1, 1, 1, stair("spruce_stairs", "north"));
+    }
+
+    private static void brazier(SitePen p, int x, int z) { p.set(x, 1, z, "campfire"); }
+
+    private static void crates(SitePen p, int x, int z, int y) {
+        p.set(x, y, z, "barrel[facing=up]");
+        p.set(x + 1, y, z, "barrel[facing=north]");
+        p.set(x, y + 1, z, "barrel[facing=west]");
+    }
+
+    /** Una tela negra con el corazón de la familia sobre el sello, y otras dos a los lados del portón. */
+    private static void drapes(SitePen p) {
+        String[] heart = {" # # ", "#####", "#####", " ### ", "  #  "};
+        p.box(-5, 9, 16, 5, 19, 16, (x, y, z) -> {
+            int row = 17 - y, col = x + 2;
+            if (y == 9 && (x & 1) != 0) return null;
+            return row >= 0 && row < heart.length && col >= 0 && col < 5 && heart[row].charAt(col) == '#' ? "red_wool" : "black_wool";
+        });
+        p.both(() -> p.box(8, 3, 16, 10, 10, 16, (x, y, z) -> y == 3 && x == 9 ? null : x == 9 ? "red_wool" : "black_wool"));
+    }
+
+    /** Las del sótano, destapadas: en medio, lo que saca el aura; encima, el frasco donde se junta. */
+    private static void machines(SitePen p) {
+        for (int x = -7; x <= 7; x += 14) for (int z = -8; z <= 0; z += 8) {
+            int mx = x, mz = z;
+            p.box(x - 1, -8, z - 1, x + 1, -6, z + 1, (a, y, b) -> a == mx && b == mz ? y == -8 ? MACHINE : y == -7 ? "red_stained_glass" : "waxed_copper_bulb[lit=true]"
+                    : a != mx && b != mz ? "waxed_cut_copper" : SitePen.AIR);
+            p.box(x - 1, -9, z - 1, x + 1, -9, z + 1, (a, y, b) -> (a == mx) != (b == mz) ? "polished_blackstone_slab" : "polished_blackstone");
+        }
+        for (int[] web : new int[][] {{-10, -5, -11}, {10, -5, 3}, {3, -5, -11}, {-9, -5, 3}, {5, -9, -4}}) p.set(web[0], web[1], web[2], SitePen.AIR);
+        for (int x = -7; x <= 7; x += 14) p.box(x, -5, -6, x, -5, -2, "waxed_copper_block");
+        p.box(-6, -5, -4, 6, -5, -4, (x, y, z) -> x == 0 ? null : "waxed_copper_block");
+        for (int x = -3; x <= 3; x += 6) p.set(x, -6, -4, "soul_lantern[hanging=true]");
+    }
+
+    static final String MACHINE = "myhunterxh:aura_extractor";
+
+    // ── La apagada ────────────────────────────────────────────────────────────
+
+    /** La boca del río en el pueblo, donde está la compuerta, y la que da a la cueva. */
+    static final int SLUICE = -48, DAM = 47;
+    /** La palanca de la compuerta. */
+    public static final int[] SLUICE_LEVER = {WET + 2, 2, SLUICE};
+    /** Las tres llaves del vapor: las de los hornos y, la última, la de la Prensa. Su luz está encima de lo que las sujeta. */
+    public static final int[][] VALVES = {{-8, 2, -12}, {8, 2, -12}, {3, 3, -1}}, VALVE_LAMPS = {{-8, 3, -13}, {8, 3, -13}, {3, 4, -2}};
+    /** El centro de cada horno, de oeste a este; la boca está en {@code z = -8}. */
+    public static final int[] FURNACES = {-12, -4, 4, 12};
+    public static final int MOUTH = -8;
+    /** Donde está la reja del túnel. De ahí hacia fuera, más. */
+    public static final int GATE = 56;
+
+    /** De la apagada, con qué vuelve lo que hay en ese punto: 0, con el agua; de 1 a 4, con su horno; 5, con el vapor. Negativo, no es cosa suya. */
+    public static int wakes(int x, int y, int z) {
+        for (int[] lamp : VALVE_LAMPS) if (x == lamp[0] && y == lamp[1] && z == lamp[2]) return -1; // va con su llave
+        if (y >= -3 && y <= 1 && (wet(x, z) || bank(x, z))) return 0;
+        if (y >= 1 && z >= -14 && z <= -6) for (int i = 0; i < FURNACES.length; i++) if (Math.abs(x - FURNACES[i]) <= 3) return i + 1;
+        return FURNACES.length + 1;
+    }
+
+    /** Vacía y a oscuras: el río cortado, los hornos fríos, la Prensa quieta. Se vuelve a encender con lo que hay en la encendida. */
+    static void dark(SitePen p) {
+        SitePen bare = new SitePen(new SitePen.Canvas() {
+            @Override
+            public void set(int x, int y, int z, String block) { p.set(x, y, z, cold(x, y, z, block)); }
+
+            /** No queda nadie. */
+            @Override
+            public void npc(int x, int y, int z, String entity, String name, int yaw) { }
+
+            @Override
+            public void chest(int x, int y, int z, String facing, SitePen.Loot loot) { p.chest(x, y, z, facing, loot); }
+        });
+        whole(bare, "");
+        // La compuerta, echada, y otra donde el río sale a la cueva, para que no vuelva a entrar.
+        p.box(-WET, -2, SLUICE, WET, 1, SLUICE, "waxed_weathered_cut_copper");
+        p.box(DAM, -2, BEND - WET, DAM, 0, BEND + WET, "waxed_weathered_cut_copper");
+        // Por el cauce se puede andar: hacen falta por dónde subir.
+        p.box(WET, -2, -36, WET, 0, -36, "ladder[facing=west]");
+        p.set(WET + 1, 1, -36, SitePen.AIR);
+        p.box(20, -2, BEND + WET, 20, 0, BEND + WET, "ladder[facing=north]");
+        p.set(20, 1, BEND + WET + 1, SitePen.AIR);
+        p.chest(0, -9, 3, "north", SitePen.Loot.CAMP);
+    }
+
+    /** Cómo está eso cuando no hay fuego, ni agua, ni nadie. */
+    private static String cold(int x, int y, int z, String block) {
+        if (block == null) return null;
+        if (block.equals("water") && y <= 0 && y >= -2 && (z > SLUICE || x > WET) && x < DAM) return y == -2 && SitePen.chance(x, 1, z) < 0.35 ? "mud" : SitePen.AIR;
+        String id = block.contains("[") ? block.substring(0, block.indexOf('[')) : block;
+        double luck = SitePen.chance(x, y + 3, z);
+        return switch (id) {
+            case "waxed_copper_bulb", "campfire", "furnace", "blast_furnace", "candle" -> block.contains("lit=") ? block.replace("lit=true", "lit=false") : id.equals("campfire") ? "campfire[lit=false]" : block;
+            case "lantern", "soul_lantern" -> luck < 0.5 ? SitePen.AIR : "chain";
+            case "shroomlight", "magma_block" -> "black_concrete_powder";
+            case "wheat", "carrots", "short_grass" -> luck < 0.5 ? "dead_bush" : SitePen.AIR;
+            case "farmland" -> "coarse_dirt";
+            case "glass_pane" -> luck < 0.12 ? SitePen.AIR : block;
+            default -> block;
+        };
     }
 
     // ── El suelo ──────────────────────────────────────────────────────────────
@@ -102,6 +261,10 @@ final class CalderaPlans {
                 if (post) p.set(x, 2, z, "lantern");
             }
         }
+        // La compuerta, subida, con su palanca en la orilla.
+        for (int x = -WET - 1; x <= WET + 1; x += 2 * WET + 2) p.box(x, 1, SLUICE, x, 3, SLUICE, "polished_deepslate");
+        p.box(-WET, 3, SLUICE, WET, 3, SLUICE, "stripped_dark_oak_log[axis=x]");
+        p.set(SLUICE_LEVER[0], SLUICE_LEVER[1], SLUICE_LEVER[2], "lever[face=wall,facing=east]");
         // Escalones para bajar a la barca.
         p.set(30, 1, BEND + WET + 1, SitePen.AIR);
         p.set(30, 0, BEND + WET + 1, stair("stone_brick_stairs", "south"));
@@ -161,13 +324,13 @@ final class CalderaPlans {
     // ── La fábrica ────────────────────────────────────────────────────────────
 
     /** La nave con el tejado en sierra; detrás, la sala de hornos con sus cuatro chimeneas y la rueda en el río. */
-    private static void factory(SitePen p) {
+    private static void factory(SitePen p, String keeper) {
         p.box(-19, 0, -15, 19, 0, 15, FOOT);
         nave(p);
         furnaces(p);
         for (int x = -12; x <= 12; x += 8) chimney(p, x, -10);
         wheel(p);
-        press(p);
+        press(p, keeper);
         limbs(p);
         coal(p);
     }
@@ -292,10 +455,20 @@ final class CalderaPlans {
         p.box(-15, 7, -8, 15, 7, -8, "waxed_copper_block");
         for (int x = -8; x <= 8; x += 8) p.hang(x, HALL + 1, -7, 1, "lantern");
         p.set(15, 1, -7, "water_cauldron[level=3]");
+        // Dos de las tres llaves del vapor, entre horno y horno. La otra está en la Prensa.
+        p.both(() -> valve(p, 8, 2, -13));
         // Salida al río.
         p.door(0, 1, -14, "spruce_door", "south", "left");
         p.npc(-8, 1, -7, "stoker", 0);
         p.npc(9, 1, -7, "stoker", 0);
+    }
+
+    /** Una llave: la palanca y, encima, la luz que dice si pasa el vapor. */
+    private static void valve(SitePen p, int x, int y, int z) {
+        for (int h = 1; h < y; h++) p.set(x, h, z, "polished_blackstone");
+        p.set(x, y, z, "waxed_exposed_copper");
+        p.set(x, y + 1, z, LAMP);
+        p.set(x, y, z + 1, "lever[face=wall,facing=south]");
     }
 
     /** Redondas, con anillos de cobre; asoman por encima del pueblo, pero no de la montaña. Solo el humo. */
@@ -329,7 +502,7 @@ final class CalderaPlans {
     }
 
     /** La Prensa, al fondo de la nave y delante de los hornos: dos columnas, la maza en medio y la bandeja. */
-    private static void press(SitePen p) {
+    private static void press(SitePen p, String keeper) {
         p.box(-4, 1, -4, 4, 1, 0, (x, y, z) -> z == 0 ? stair("polished_deepslate_stairs", "north") : "polished_deepslate");
         p.both(() -> {
             p.set(5, 1, 0, SitePen.AIR);
@@ -345,11 +518,13 @@ final class CalderaPlans {
         p.set(0, 3, -2, "myhunterxh:caldera_press[facing=south]");
         p.set(-1, 3, -2, "heavy_core");
         p.box(-1, 2, -1, 1, 2, -1, stair("stone_stairs", "north"));
+        p.set(3, 4, -2, LAMP);
+        p.set(3, 3, -1, "lever[face=wall,facing=south]");
         // De los hornos bajan los tubos que la mueven.
         for (int x = -2; x <= 2; x += 4) p.box(x, 11, -7, x, 11, -3, "waxed_copper_block");
         p.box(-2, 8, -7, -2, 11, -7, "waxed_copper_block");
         p.box(2, 8, -7, 2, 11, -7, "waxed_copper_block");
-        p.npc(3, 1, 2, "press", 180);
+        p.npc(3, 1, 2, keeper, 180);
     }
 
     /** Al este, el taller donde hacen brazos y piernas nuevos, con sus camas. */

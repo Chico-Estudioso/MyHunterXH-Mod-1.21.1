@@ -1,0 +1,240 @@
+package com.myhunterxh.gametest;
+
+import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.caldera.Folk;
+import com.myhunterxh.caldera.Press;
+import com.myhunterxh.caldera.Towns;
+import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.common.registry.ModBlocks;
+import com.myhunterxh.common.registry.ModItems;
+import com.myhunterxh.company.BuildingKind;
+import com.myhunterxh.company.Clan;
+import com.myhunterxh.company.ClanActions;
+import com.myhunterxh.company.ClanDebug;
+import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.nen.NenTechnique;
+import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.technique.Stances;
+import com.myhunterxh.prestige.Pouch;
+import com.myhunterxh.squad.Occupation;
+import com.myhunterxh.worldgen.Calderas;
+import com.myhunterxh.worldgen.site.CalderaPlans;
+import com.myhunterxh.worldgen.site.CalderaShape;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+import java.util.Comparator;
+import java.util.List;
+
+/** Las otras dos Calderas, enteras y en su sitio: la tomada se libera, la apagada se enciende por su orden, y las dos acaban como la encendida. */
+@GameTestHolder(MyHunterXH.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class TownTests {
+
+    private static final String FLOOR = "test_floor", BATCH = "towns";
+    /** Todo el valle, en trozos de terreno. */
+    private static final int WIDE = 4;
+
+    private TownTests() {}
+
+    private static void check(GameTestHelper helper, boolean right, String wrong) { if (!right) helper.fail(wrong); }
+
+    /** Una de verdad, puesta donde le toca, con alguien delante de la fábrica. */
+    private static final class Visit {
+        final GameTestHelper helper;
+        final ServerLevel level;
+        final Calderas.Spot spot;
+        final ServerPlayer p;
+        final int unlike;
+
+        Visit(GameTestHelper helper, Calderas.Kind kind, int hunter) {
+            this.helper = helper;
+            level = helper.getLevel();
+            spot = Calderas.spot(level, kind);
+            BlockPos c = spot.center();
+            check(helper, ServerSmokeTests.place(level, MyHunterXH.id(kind.id), c.getX(), c.getY(), c.getZ(), (CalderaShape.REACH >> 4) + 2), kind.id + " no se genera");
+            hold(true);
+            unlike = Towns.unlike(level, spot).size();
+            p = HappeningTests.join(helper, hunter);
+            cap().setExamCompleted(true);
+            cap().stars().setEnrolled(true);
+            Stances.enter(p, cap(), NenTechnique.ZETSU);
+            stand(3, 1, 24);
+            Towns.open(level, spot);
+        }
+
+        INenCapability cap() { return NenCapabilityProvider.get(p); }
+        BlockPos at(int... xyz) { return spot.at(xyz[0], xyz[1], xyz[2]); }
+        void stand(int... xyz) { p.setPos(Vec3.atBottomCenterOf(at(xyz))); }
+        String state() { return String.valueOf(Towns.state(level, spot.kind())); }
+        ChestBlockEntity coffer() { return (ChestBlockEntity) level.getBlockEntity(at(0, -9, 3)); }
+
+        /** Se pone al lado y lo toca con la mano vacía. */
+        void click(int... xyz) {
+            stand(xyz[0], xyz[1], xyz[2] + 1);
+            BlockPos pos = at(xyz);
+            p.gameMode.useItemOn(p, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+        }
+
+        void hold(boolean on) {
+            for (int x = -WIDE; x <= WIDE; x++) for (int z = -WIDE; z <= WIDE; z++) level.setChunkForced((spot.center().getX() >> 4) + x, (spot.center().getZ() >> 4) + z, on);
+        }
+
+        /** Ya no se distingue de la encendida. */
+        void likeTheLit() {
+            List<String> left = Towns.unlike(level, spot);
+            MyHunterXH.LOGGER.info("CALDERA {}: {} bloques distintos antes y {} después {}", spot.kind().id, unlike, left.size(), left.stream().limit(12).toList());
+            check(helper, unlike > 200, "Recién hecha solo tiene " + unlike + " bloques distintos de la encendida");
+            check(helper, left.isEmpty(), "Al arreglarla quedan " + left.size() + " bloques sin cambiar: " + left.stream().limit(8).toList());
+        }
+
+        void bye() {
+            Towns.shut(level, spot.kind());
+            hold(false);
+            p.server.getPlayerList().remove(p);
+        }
+    }
+
+    // ── La tomada ─────────────────────────────────────────────────────────────
+
+    /**
+     * Las máquinas quitan aura, menos en Zetsu, y la devuelven al romperlas. Al caer quien manda se van los demás, vuelve todo a su sitio y a su
+     * gente, y quien lleva la Prensa da el plano, uno por persona.
+     */
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = 4000)
+    public static void theTakenIsFreed(GameTestHelper helper) {
+        Visit v = new Visit(helper, Calderas.Kind.TAKEN, 40);
+        float[] aura = new float[1];
+        int[] posted = new int[1];
+        helper.startSequence().thenWaitUntil(() -> {
+            Occupation band = Towns.band(Calderas.Kind.TAKEN);
+            helper.assertTrue(band != null && band.left() > 0 && band.standing().size() == band.left(), "No están todos los que la ocupan: " + (band == null ? "nadie" : band.standing().size() + " de " + band.left()));
+        }).thenExecute(() -> {
+            Occupation band = Towns.band(Calderas.Kind.TAKEN);
+            posted[0] = band.left();
+            MyHunterXH.LOGGER.info("CALDERA tomada: {} en pie en {}, {} máquinas, y a nivel 40 se ve {}", posted[0], band.zones(), band.machinesLeft(), band.verdict(v.p));
+            check(helper, band.machinesLeft() == 4 && band.zones().size() == 5 && band.isLed(), "Falta algo de quien la ocupa: " + v.state());
+            band.standing().forEach(e -> e.setNoAi(true));
+            check(helper, folk(v, Folk.WALKER) == null && folk(v, Folk.KEEPER) != null, "Con ella ocupada sigue la gente en la calle, o falta quien lleva la Prensa");
+            // Con el pueblo ocupado la Prensa no va.
+            v.stand(0, 1, 2);
+            Press.stock(v.p);
+            check(helper, Press.piles(v.p).stream().noneMatch(pile -> Press.press(v.p, pile.id())), "La Prensa va con el pueblo ocupado");
+            v.p.getInventory().clearContent();
+            v.p.setInvulnerable(true);
+            v.stand(0, -9, -1);
+            aura[0] = v.cap().getCurrentAura();
+        }).thenIdle(45).thenExecute(() -> {
+            check(helper, v.cap().getCurrentAura() >= aura[0], "En Zetsu las máquinas también quitan aura");
+            Stances.enter(v.p, v.cap(), NenTechnique.TEN);
+            v.cap().setCurrentAura(aura[0] = v.cap().getMaxAura());
+        }).thenIdle(65).thenExecute(() -> {
+            float lost = 1 - v.cap().getCurrentAura() / v.cap().getMaxAura();
+            MyHunterXH.LOGGER.info("CALDERA tomada: las cuatro máquinas quitan el {} % del aura en tres segundos", Math.round(lost * 100));
+            check(helper, lost > 0.05 && lost < 0.4, "Las máquinas quitan " + lost + " del aura en tres segundos");
+            aura[0] = v.cap().getCurrentAura();
+            v.level.removeBlock(v.at(7, -8, 0), false);
+        }).thenWaitUntil(() -> helper.assertTrue(Towns.band(Calderas.Kind.TAKEN).machinesLeft() == 3, "No se entera de que falta una máquina")).thenExecute(() -> {
+            check(helper, v.cap().getCurrentAura() > aura[0], "Romper una máquina no devuelve aura");
+            // Uno solo: quien manda.
+            BlockPos lead = v.at(0, -9, -4);
+            WorldNpcEntity boss = Towns.band(Calderas.Kind.TAKEN).standing().stream().min(Comparator.comparingDouble(e -> e.distanceToSqr(Vec3.atBottomCenterOf(lead)))).orElseThrow();
+            for (int i = 0; i < 40 && boss.isAlive(); i++) {
+                boss.invulnerableTime = 0;
+                boss.hurt(v.p.damageSources().playerAttack(v.p), 100000);
+            }
+            check(helper, !boss.isAlive(), "Quien manda no cae");
+        }).thenWaitUntil(() -> helper.assertTrue(v.state().equals("arreglada"), "Sin quien los mande no se van: " + v.state())).thenWaitUntil(() -> {
+            helper.assertTrue(Towns.isSettled(v.level, Calderas.Kind.TAKEN), "No acaba de cambiar");
+            int[] here = Towns.headcount(Calderas.Kind.TAKEN);
+            helper.assertTrue(here[0] == here[1], "Han vuelto " + here[0] + " de " + here[1]);
+        }).thenExecute(() -> {
+            v.likeTheLit();
+            check(helper, v.coffer() != null, "El cofre ha desaparecido");
+            WorldNpcEntity keeper = folk(v, Folk.KEEPER);
+            for (int i = 0; i < 2; i++) Towns.talk(v.p, keeper, Folk.KEEPER);
+            check(helper, Pouch.count(v.p, s -> s.is(ModItems.PRESS_BLUEPRINT.get())) == 1, "El plano no se da una vez y nada más");
+            v.stand(0, 1, 2);
+            Press.stock(v.p);
+            check(helper, Press.piles(v.p).stream().anyMatch(pile -> Press.press(v.p, pile.id())), "Con el pueblo libre la Prensa sigue sin ir");
+            check(helper, v.level.getBlockState(v.at(7, -8, 0)).getBlock() != ModBlocks.AURA_EXTRACTOR.get(), "Las máquinas siguen ahí");
+            v.bye();
+        }).thenSucceed();
+    }
+
+    private static WorldNpcEntity folk(Visit v, Folk who) {
+        return v.level.getEntitiesOfClass(WorldNpcEntity.class, new AABB(v.spot.center()).inflate(70), e -> e.folk() == who).stream().findFirst().orElse(null);
+    }
+
+    // ── La apagada ────────────────────────────────────────────────────────────
+
+    /** El agua, los cuatro hornos y las llaves, con la de la Prensa la última. Saltarse el orden no enciende nada, y hasta que no hay vapor el cofre no se abre. */
+    @GameTest(template = FLOOR, batch = BATCH + "_dark", timeoutTicks = 4000)
+    public static void theDarkWakesInOrder(GameTestHelper helper) {
+        Visit v = new Visit(helper, Calderas.Kind.DARK, 40);
+        int coal = NenConfig.COMMON.calderaCoal.get(), all = coal * CalderaPlans.FURNACES.length;
+        int[][] mouths = new int[CalderaPlans.FURNACES.length][];
+        for (int i = 0; i < mouths.length; i++) mouths[i] = new int[] {CalderaPlans.FURNACES[i], 1, CalderaPlans.MOUTH};
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(v.state().equals("apagada: 000000"), "Aún no se ha enterado de que hay alguien: " + v.state())).thenIdle(25).thenExecute(() -> {
+            check(helper, Towns.headcount(Calderas.Kind.DARK)[1] == 0, "En la apagada vive alguien");
+            Pouch.give(v.p, new ItemStack(Items.COAL, 64));
+            for (int left = all - 64; left > 0; left -= 64) Pouch.give(v.p, new ItemStack(Items.COAL, Math.min(64, left)));
+            v.click(mouths[0]);
+            v.click(CalderaPlans.VALVES[0]);
+            v.click(0, -9, 3);
+            check(helper, v.state().equals("apagada: 000000") && Pouch.count(v.p, s -> s.is(Items.COAL)) == Math.max(64, all), "Sin agua ya se enciende algo: " + v.state());
+            check(helper, v.coffer().isEmpty(), "El cofre se abre sin vapor");
+            v.click(CalderaPlans.SLUICE_LEVER);
+            check(helper, v.state().equals("apagada: 100000"), "La compuerta no trae el agua: " + v.state());
+            for (int[] mouth : mouths) for (int i = 0; i < 2; i++) v.click(mouth);
+            check(helper, v.state().equals("apagada: 111110"), "No se encienden los cuatro hornos: " + v.state());
+            check(helper, Pouch.count(v.p, s -> s.is(Items.COAL)) == Math.max(64, all) - all, "Los hornos no gastan " + coal + " de carbón cada uno");
+            // Con prisa: la de la Prensa antes que las otras.
+            v.p.setHealth(v.p.getMaxHealth());
+            v.p.invulnerableTime = 0;
+            v.click(CalderaPlans.VALVES[0]);
+            v.click(CalderaPlans.VALVES[2]);
+            check(helper, v.p.getHealth() < v.p.getMaxHealth() && v.p.isAlive() && v.state().equals("apagada: 111110"), "Saltarse una llave no revienta el vapor");
+            for (int[] valve : CalderaPlans.VALVES) v.click(valve);
+            check(helper, v.state().equals("arreglada"), "Con las tres llaves abiertas no arranca: " + v.state());
+        }).thenWaitUntil(() -> helper.assertTrue(Towns.isSettled(v.level, Calderas.Kind.DARK), "No acaba de encenderse")).thenExecute(() -> {
+            v.likeTheLit();
+            v.click(0, -9, 3);
+            check(helper, !v.coffer().isEmpty(), "El cofre está vacío");
+            v.p.closeContainer();
+            v.coffer().clearContent();
+            v.click(0, -9, 3);
+            check(helper, v.coffer().isEmpty(), "El cofre se vuelve a llenar");
+            v.bye();
+        }).thenSucceed();
+    }
+
+    // ── La Prensa del clan ────────────────────────────────────────────────────
+
+    /** Sin el plano no se levanta; con él, sí, y el clan se acuerda. */
+    @GameTest(template = FLOOR)
+    public static void aClanNeedsTheBlueprint(GameTestHelper helper) {
+        Clan clan = ClanDebug.start(RandomSource.create(5));
+        clan.fame = Clan.fameFor(BuildingKind.PRENSA.needs(1));
+        check(helper, ClanActions.refusal(clan, BuildingKind.PRENSA) != null, "La Prensa se levanta sin plano");
+        clan.hasPress = true;
+        check(helper, Clan.load(clan.save(new CompoundTag())).hasPress, "El clan se olvida del plano");
+        helper.succeed();
+    }
+}

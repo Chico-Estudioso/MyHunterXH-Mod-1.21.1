@@ -93,13 +93,17 @@ public final class Calderas {
             return far <= CalderaShape.REACH && pos.getY() >= center.getY() - CalderaShape.DEEP && (far <= CalderaShape.VALLEY + 2 || isInTunnel(pos));
         }
 
-        private boolean isInTunnel(BlockPos pos) {
-            Rotation back = switch (turn) {
+        /** Al revés que {@link #at}: qué punto del plano es ese. */
+        public BlockPos plan(BlockPos pos) {
+            return pos.subtract(center).rotate(switch (turn) {
                 case CLOCKWISE_90 -> Rotation.COUNTERCLOCKWISE_90;
                 case COUNTERCLOCKWISE_90 -> Rotation.CLOCKWISE_90;
                 default -> turn;
-            };
-            BlockPos plan = pos.subtract(center).rotate(back);
+            });
+        }
+
+        private boolean isInTunnel(BlockPos pos) {
+            BlockPos plan = plan(pos);
             return CalderaShape.isInTunnel(plan.getX(), plan.getY(), plan.getZ(), mouths[1]);
         }
     }

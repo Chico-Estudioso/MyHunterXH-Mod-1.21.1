@@ -106,7 +106,7 @@ public final class PhoneLogic {
             }
             NEXT_SEARCH.put(sp.getUUID(), now + NenConfig.COMMON.gpsWaitSeconds.get() * 1000L);
             // Una Caldera está más lejos de lo que alcanza una búsqueda, pero ya se sabe dónde.
-            target = examiner ? IntroSequence.examPostPos(level, sp.blockPosition()) : caldera ? level.dimension() == Level.OVERWORLD ? Towns.nearest(level, sp.blockPosition()) : null
+            target = examiner ? IntroSequence.examPostPos(level, sp.blockPosition()) : caldera ? level.dimension() == Level.OVERWORLD ? Towns.next(sp) : null
                     : level.findNearestMapStructure(tag, sp.blockPosition(), NenConfig.COMMON.gpsSearchRadiusChunks.get(), false);
             if (target == null) {
                 sp.sendSystemMessage(gps(caldera ? "none.caldera" : "none", Component.translatable(name)));

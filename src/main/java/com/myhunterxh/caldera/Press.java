@@ -3,6 +3,7 @@ package com.myhunterxh.caldera;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.common.registry.ModItems;
+import com.myhunterxh.company.Clans;
 import com.myhunterxh.hunt.Grade;
 import com.myhunterxh.hunt.PartKind;
 import com.myhunterxh.hunt.Prey;
@@ -115,9 +116,22 @@ public final class Press {
 
     public static void open(ServerPlayer p) { answer(p, false); }
 
+    /** Al tocar esa: en un pueblo ocupado o a oscuras no se puede. */
+    public static void open(ServerPlayer p, BlockPos at) {
+        Component no = Towns.pressRefusal(p.serverLevel(), at);
+        if (no == null) open(p);
+        else p.displayClientMessage(no, true);
+    }
+
     private static void answer(ServerPlayer p, boolean worked) {
         PressLog log = PressLog.of(p.server);
-        PacketDistributor.sendToPlayer(p, new OpenPressPacket(log.left(p), log.extra(p), worked));
+        PacketDistributor.sendToPlayer(p, new OpenPressPacket(log.left(p), log.extra(p), cost(p, near(p)), worked));
+    }
+
+    /** El carbón que pide esa. Las de los clanes, cuanto mejores, menos; lo que dan al día es lo mismo en todas. */
+    public static int cost(ServerPlayer p, @Nullable BlockPos at) {
+        int level = at == null || p.level().dimension() != Level.OVERWORLD ? 0 : Clans.of(p.server).pressAt(at);
+        return Math.max(1, NenConfig.COMMON.pressCoal.get() - Math.max(0, level - 1) * NenConfig.COMMON.pressSave.get());
     }
 
     /** Lo que pide la pantalla: un montón, o echarle carbón si no dice ninguno. */
@@ -144,8 +158,8 @@ public final class Press {
     /** Le echa carbón para que hoy dé una vez más. */
     public static boolean coal(ServerPlayer p) {
         PressLog log = PressLog.of(p.server);
-        int cost = NenConfig.COMMON.pressCoal.get();
         BlockPos at = near(p);
+        int cost = cost(p, at);
         if (at == null || log.extra(p) <= 0 || coalOf(p) < cost) return false;
         Pouch.spend(p, s -> s.is(ItemTags.COALS), cost);
         log.stoke(p);
@@ -169,6 +183,7 @@ public final class Press {
 
     /** La que tiene al lado, o null. */
     private static @Nullable BlockPos near(ServerPlayer p) {
-        return BlockPos.findClosestMatch(p.blockPosition(), NEAR, NEAR, at -> p.level().getBlockState(at).is(ModBlocks.CALDERA_PRESS.get())).orElse(null);
+        return BlockPos.findClosestMatch(p.blockPosition(), NEAR, NEAR, at -> p.level().getBlockState(at).is(ModBlocks.CALDERA_PRESS.get()))
+                .filter(at -> Towns.pressRefusal(p.serverLevel(), at) == null).orElse(null);
     }
 }

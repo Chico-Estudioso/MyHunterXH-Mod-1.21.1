@@ -238,7 +238,7 @@ public final class ServerSmokeTests {
     /** Coloca una estructura con el terreno ya cargado, como exige /place. */
     private static boolean place(ServerLevel level, ResourceLocation id, int x, int y, int z) { return place(level, id, x, y, z, 6); }
 
-    private static boolean place(ServerLevel level, ResourceLocation id, int x, int y, int z, int far) {
+    static boolean place(ServerLevel level, ResourceLocation id, int x, int y, int z, int far) {
         for (int cx = -far; cx <= far; cx++) {
             for (int cz = -far; cz <= far; cz++) level.getChunk((x >> 4) + cx, (z >> 4) + cz);
         }

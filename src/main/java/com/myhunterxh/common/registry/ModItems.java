@@ -555,6 +555,10 @@ public final class ModItems {
     public static final java.util.Map<com.myhunterxh.hunt.alpha.AlphaKind, DeferredItem<SpawnEggItem>> ALPHA_EGGS =
             new java.util.EnumMap<>(com.myhunterxh.hunt.alpha.AlphaKind.class);
 
+    /** Lo que da quien lleva la Prensa del pueblo tomado, al liberarlo. */
+    public static final DeferredItem<com.myhunterxh.items.PressBlueprintItem> PRESS_BLUEPRINT = ITEMS.registerItem("press_blueprint", com.myhunterxh.items.PressBlueprintItem::new,
+            new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE));
+
     public static final DeferredHolder<Item, com.myhunterxh.items.HuntKnifeItem> HUNTING_KNIFE = ITEMS.registerItem("hunting_knife",
             props -> new com.myhunterxh.items.HuntKnifeItem(0, () -> Ingredient.of(net.minecraft.world.item.Items.IRON_INGOT), props),
             new Item.Properties().durability(com.myhunterxh.items.HuntKnifeItem.PLAIN_USES));
@@ -778,6 +782,7 @@ public final class ModItems {
                         output.accept(ModBlocks.ALCHEMY_TABLE_ITEM.get());
                         ModBlocks.RACE_TABLES.values().forEach(t -> output.accept(t.get()));
                         output.accept(ModBlocks.CALDERA_PRESS.get());
+                        output.accept(PRESS_BLUEPRINT.get());
                         output.accept(ModBlocks.AURA_LANTERN.get());
                         output.accept(ModBlocks.REINFORCED_MISSION_BOARD.get());
                         output.accept(ModBlocks.MEDITATION_STONE.get());

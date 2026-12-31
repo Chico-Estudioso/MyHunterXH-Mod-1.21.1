@@ -67,6 +67,8 @@ final class SiteCheck {
         });
         for (Site site : Site.values()) if (!site.isPart() && !site.isTown()) visit(mc, site);
         town(mc);
+        other(mc, Calderas.Kind.TAKEN, "tomada", "liberada");
+        other(mc, Calderas.Kind.DARK, "apagada", "encendida");
     }
 
     // ── La Caldera ────────────────────────────────────────────────────────────
@@ -87,7 +89,7 @@ final class SiteCheck {
             // Al cambiar la distancia el juego vuelve a repartir el terreno alrededor de la cámara: si sigue en el sitio de antes, aquí no se dibuja nada.
             mc.setCameraEntity(mc.player);
             ClientCheck.see(mc, 12);
-            ClientCheck.server(SiteCheck::goToTown);
+            ClientCheck.server(p -> goToTown(p, Calderas.Kind.LIT));
         });
         ClientCheck.when(() -> lost || found != null && here(mc) && ClientCheck.isGroundLoaded(mc), ClientCheck.SITE_WAIT, () -> {
             if (lost) return;
@@ -119,18 +121,55 @@ final class SiteCheck {
         });
     }
 
-    private static void goToTown(ServerPlayer p) {
+    /** Una de las otras dos, tal como se la encuentra uno, y la plaza cuando ya está arreglada. */
+    private static void other(Minecraft mc, Calderas.Kind kind, String now, String later) {
+        ClientCheck.then(1, () -> {
+            found = null;
+            lost = false;
+            mc.setCameraEntity(mc.player);
+            ClientCheck.server(p -> {
+                NenCapabilityProvider.get(p).setExamCompleted(true);
+                NenCapabilityProvider.get(p).stars().setEnrolled(true);
+                goToTown(p, kind);
+            });
+        });
+        ClientCheck.when(() -> lost || found != null && here(mc) && ClientCheck.isGroundLoaded(mc), ClientCheck.SITE_WAIT, () -> {
+            if (lost) return;
+            if (found == null || !here(mc) || !ClientCheck.isGroundLoaded(mc)) ClientCheck.error("No llega el terreno de La Caldera " + now);
+            ClientCheck.standIn(mc);
+        });
+        Map<String, Vec3[]> views = new LinkedHashMap<>();
+        views.put("-plaza", TOWN.get("-plaza"));
+        if (kind == Calderas.Kind.TAKEN) views.put("-sotano", new Vec3[] {new Vec3(9.5, -5.6, 3.4), new Vec3(-3, -8, -6)});
+        else views.put("-prensa", TOWN.get("-prensa"));
+        views.forEach((name, view) -> {
+            ClientCheck.then(1, () -> { if (found != null) aim(mc, view[0], view[1]); });
+            ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> { if (found != null) photo(mc, "edificio-caldera-" + now + name); });
+        });
+        ClientCheck.then(1, () -> {
+            if (found == null) return;
+            aim(mc, TOWN.get("-plaza")[0], TOWN.get("-plaza")[1]);
+            ClientCheck.server(p -> {
+                MyHunterXH.LOGGER.info("CALDERA {}: {}", now, Towns.state(p.serverLevel(), kind));
+                if (!Towns.settle(p.serverLevel(), kind, true)) ClientCheck.error("La Caldera " + now + " no se arregla");
+            });
+        });
+        ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> { if (found != null) photo(mc, "edificio-caldera-" + later + "-plaza"); }, 60);
+        ClientCheck.then(1, () -> ClientCheck.server(p -> p.setGameMode(GameType.SPECTATOR)));
+    }
+
+    private static void goToTown(ServerPlayer p, Calderas.Kind kind) {
         long start = Util.getMillis();
-        Calderas.Spot spot = Calderas.spot(p.server.overworld(), Calderas.Kind.LIT);
+        Calderas.Spot spot = Calderas.spot(p.server.overworld(), kind);
         long took = Util.getMillis() - start;
         StructureStart built = Calderas.standing(p.server.overworld(), spot);
         p.setGameMode(GameType.CREATIVE); // a quien mira de espectador no le sale nadie
-        if (built == null || !Towns.visit(p, Calderas.Kind.LIT)) {
-            ClientCheck.error("La Caldera no está donde dice que está, en " + spot.center().toShortString());
+        if (built == null || !Towns.visit(p, kind)) {
+            ClientCheck.error(kind.id + " no está donde dice que está, en " + spot.center().toShortString());
             lost = true;
             return;
         }
-        MyHunterXH.LOGGER.info("EDIFICIO caldera: en {}, a {} bloques, {} ms en encontrarlo", spot.center().toShortString(), (int) spot.from(0, 0), took);
+        MyHunterXH.LOGGER.info("EDIFICIO {}: en {}, a {} bloques, {} ms en encontrarlo", kind.id, spot.center().toShortString(), (int) spot.from(0, 0), took);
         found = built.getPieces().stream().filter(SitePiece.class::isInstance).map(SitePiece.class::cast).findFirst().orElse(null);
         lost = found == null;
     }

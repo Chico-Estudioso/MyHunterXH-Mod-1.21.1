@@ -69,6 +69,8 @@ public final class Clan {
     public final Member mauro;
     /** Ya se ha quedado a vivir aquí. */
     public boolean hasMauro;
+    /** Tiene el plano de la Prensa. */
+    public boolean hasPress;
     public final List<Member> members = new ArrayList<>();
     public final List<Building> buildings = new ArrayList<>();
     public final List<Candidate> board = new ArrayList<>();
@@ -434,6 +436,7 @@ public final class Clan {
         tag.putBoolean("unpaid", unpaid);
         tag.putBoolean("hungry", hungry);
         tag.putBoolean("mauro", hasMauro);
+        tag.putBoolean("press", hasPress);
         tag.putInt("lastId", lastId);
         tag.putDouble("sold", sold);
         tag.put("members", list(members.stream().map(Member::save).toList()));
@@ -482,6 +485,7 @@ public final class Clan {
         c.unpaid = tag.getBoolean("unpaid");
         c.hungry = tag.getBoolean("hungry");
         c.hasMauro = tag.getBoolean("mauro");
+        c.hasPress = tag.getBoolean("press");
         c.lastId = tag.getInt("lastId");
         c.sold = tag.getDouble("sold");
         for (Tag t : tag.getList("members", Tag.TAG_COMPOUND)) c.members.add(Member.load((CompoundTag) t));

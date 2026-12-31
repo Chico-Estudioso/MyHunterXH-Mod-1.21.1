@@ -1024,6 +1024,20 @@ Solo tiene una gracia: Mauro compra 20 piezas al día, y así caben mejores. Pre
 
 **Cuánto ahorra.** De tres D a una S hacen falta 81 piezas y 40 prensadas: ocho días sin gastar en otra cosa. Vale para aprovechar lo que sobra, no para dejar de cazar. La SS nunca sale de aquí.
 
+**La del clan** cuenta con las mismas cinco veces al día: no suma otras cinco. Lo que ahorra es carbón, 16 en el primer nivel, 12 en el segundo y 8 en el tercero.
+
+### Las otras dos Calderas
+
+| | |
+|---|---|
+| Quien ocupa la tomada | 20, en cinco zonas. Son de los que salen en una fortaleza a tu nivel |
+| Lo que quitan las máquinas | 1,25 % del aura máxima por segundo cada una: 5 % las cuatro. En Zetsu, nada |
+| Lo que devuelve romper una | 20 % del aura máxima |
+| Carbón para la apagada | 64: 16 por horno |
+| Abrir la llave de la Prensa antes de tiempo | Un 25 % de la vida máxima. No mata a quien esté sano |
+
+El cofre de la tomada es de los de fortaleza, y solo se llena una vez. El de la apagada lleva minerales, también una sola vez en todo el mundo.
+
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).
 - Afinar vida de Meruem: con su perfil ronda 1160 a nivel 39 (la nota anterior de ~245 no contaba el perfil).

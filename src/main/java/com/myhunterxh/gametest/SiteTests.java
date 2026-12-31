@@ -52,7 +52,7 @@ public final class SiteTests {
         int wide = half > 0 ? BridgePlan.SIDE : site.reach, deep = half > 0 ? half + BridgePlan.BANK : site.reach, down = half > 0 ? BridgePlan.depth(water) : site.depth;
         Map<Long, String> plan = new HashMap<>();
         List<int[]> people = new ArrayList<>();
-        List<String> roles = new ArrayList<>();
+        List<String> roles = new ArrayList<>(), guards = new ArrayList<>();
         Map<SitePen.Loot, int[]> chests = new HashMap<>();
         site.draw(new SitePen(new SitePen.Canvas() {
             @Override
@@ -64,7 +64,8 @@ public final class SiteTests {
             @Override
             public void npc(int x, int y, int z, String entity, String name, int yaw) {
                 people.add(new int[] {x, y, z});
-                roles.add(entity);
+                if (site.isTown() && !name.isEmpty()) guards.add(entity); // con zona, de los que la ocupan; sin ella, vive allí
+                else roles.add(entity);
                 if (!site.isManned() && !site.isTown()) for (String who : entity.split("\\|")) if (!BuiltInRegistries.ENTITY_TYPE.containsKey(MyHunterXH.id(who))) wrong.add(id + ": no hay nadie que se llame " + who);
             }
 
@@ -81,9 +82,11 @@ public final class SiteTests {
                 wrong.add(id + ": " + block);
             }
         });
-        if (people.isEmpty() && !site.buried && site != Site.FALLEN_TREE) wrong.add(id + ": está vacío");
+        if (people.isEmpty() && !site.buried && site != Site.FALLEN_TREE && site != Site.CALDERA_DARK) wrong.add(id + ": está vacío");
         wrong.addAll(SiteWalk.check(id, Math.max(wide, deep), site.buried, site.hall, plan, people));
         if (site.isTown()) for (String role : roles) if (Folk.byId(role) == null) wrong.add(id + ": nadie sabe qué hace un " + role);
+        if (site == Site.CALDERA_TAKEN && (guards.stream().filter("lead"::equals).count() != 1 || !List.of("post", "watch", "walk", "fire", "lead").containsAll(guards))) wrong.add(id + ": no se sabe quién la ocupa: " + guards);
+        if (site.isTown() && site != Site.CALDERA && !chests.containsKey(SitePen.Loot.CAMP)) wrong.add(id + ": le falta el cofre");
         if (!site.isManned()) return;
         boolean wood = site == Site.BEAST_FOREST || site.isPart();
         for (String role : roles) if (!(wood ? List.of("alpha", "beast") : List.of("post", "watch", "walk", "fire", "lead")).contains(role)) wrong.add(id + ": nadie sabe qué hace un " + role);

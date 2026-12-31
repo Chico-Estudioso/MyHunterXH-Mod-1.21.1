@@ -3289,7 +3289,7 @@ public final class ClientCheck {
         }));
         then(20, () -> look(mc, new Vec3(0, 2.1, 0.2), new Vec3(0, 0.95, 4)));
         then(12, () -> photo(mc, "caldera-gente"));
-        screen(mc, "prensa-vacia", () -> new PressScreen(new OpenPressPacket(5, 2, false)));
+        screen(mc, "prensa-vacia", () -> new PressScreen(new OpenPressPacket(5, 2, 16, false)));
         then(1, () -> { inside(mc); server(Press::stock); });
         then(12, () -> server(Press::open));
         then(14, () -> { if (!(mc.screen instanceof PressScreen)) error("La Prensa no se abre"); });

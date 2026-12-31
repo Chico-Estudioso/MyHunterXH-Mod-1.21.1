@@ -124,6 +124,12 @@ public final class Clans extends SavedData {
         return cap.getJenny() < NenConfig.COMMON.clanCost.get() ? Clan.tr("found.cost", NenConfig.COMMON.clanCost.get()) : null;
     }
 
+    /** De qué nivel es la Prensa que hay ahí, o 0 si no es de ningún clan. */
+    public int pressAt(BlockPos at) {
+        for (Clan c : all.values()) for (Building b : c.buildings) if (b.kind == BuildingKind.PRENSA && b.level > 0 && b.covers(at.getX(), at.getZ(), 0)) return b.level;
+        return 0;
+    }
+
     /** ¿Hay algún clan a menos de {@code reach} bloques? */
     public boolean isNear(BlockPos at, int reach) {
         for (Clan c : all.values()) if (c.banner != null && c.banner.atY(0).closerThan(at.atY(0), reach)) return true;

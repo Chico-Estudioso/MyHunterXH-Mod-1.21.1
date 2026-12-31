@@ -16,6 +16,17 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Ahora, las bestias que faltan, todas en el mismo PR; después, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe la primera bestia.
 
+## [0.122.0] — 2026-12-31 — Las otras dos Calderas
+
+- **La tomada.** Una familia ha ocupado el pueblo y ha vuelto a encender las máquinas del sótano. Son veinte en cinco zonas: se les vence una a una, o se va a por quien manda. Por el río y en Zetsu se llega hasta abajo sin que te vean.
+- **Las máquinas del sótano te quitan aura** mientras estés cerca, menos en Zetsu. Al romperlas te devuelven parte.
+- **Al liberarla, el pueblo vuelve a la vida delante de ti,** calle a calle, y se queda así para siempre.
+- **La apagada.** Vacía y a oscuras. Se vuelve a encender por su orden: el agua, el carbón y el vapor. El cuaderno de la estación lo cuenta, y quien se lo salta se lleva un susto.
+- **Su cofre va con vapor:** hasta que la enciendas no se abre ni se rompe. Dentro, minerales.
+- **La Prensa del clan.** Con el plano que te dan en la tomada, tu clan puede levantar la suya desde el nivel 3. Cuenta con las mismas veces al día, pero gasta menos carbón y ahorra el viaje.
+- La reja del túnel se fuerza desde fuera con Ren, Ken o Ko, donde no vive gente en paz.
+- El GPS lleva primero a la Caldera en la que no has estado.
+
 ## [0.121.0] — 2026-12-31 — Saber qué hacer desde el primer minuto
 
 - **Panel de misiones en pantalla.** Debajo del minimapa: qué te toca, cuánto llevas y hacia dónde es. La brújula va dentro, así que ya no tapa el centro de arriba, donde otros mods enseñan el bloque que miras.

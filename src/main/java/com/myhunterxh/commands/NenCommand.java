@@ -182,11 +182,14 @@ public final class NenCommand {
                                 .then(Commands.argument("quien", StringArgumentType.word())
                                         .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.squad.Faction.values()).map(k -> k.id()), b))
                                         .executes(ctx -> ground(ctx.getSource(), StringArgumentType.getString(ctx, "cual"), StringArgumentType.getString(ctx, "quien"))))))
-                // /hxh caldera [prensa]  → te lleva al pueblo; prensa → además, qué prensar y la Prensa como si hoy no la hubieras tocado
+                // /hxh caldera [prensa|tomada|apagada]  → te lleva al pueblo; prensa → además, qué prensar y la Prensa como si hoy no la hubieras tocado
+                // /hxh caldera tomada|apagada nueva|arreglada  → como si nadie la hubiera tocado, o ya resuelta
                 .then(Commands.literal("caldera")
                         .requires(s -> s.hasPermission(2))
-                        .executes(ctx -> caldera(ctx.getSource(), false))
-                        .then(Commands.literal("prensa").executes(ctx -> caldera(ctx.getSource(), true))))
+                        .executes(ctx -> caldera(ctx.getSource(), com.myhunterxh.worldgen.Calderas.Kind.LIT, ""))
+                        .then(Commands.literal("prensa").executes(ctx -> caldera(ctx.getSource(), com.myhunterxh.worldgen.Calderas.Kind.LIT, "prensa")))
+                        .then(caldera("tomada", com.myhunterxh.worldgen.Calderas.Kind.TAKEN))
+                        .then(caldera("apagada", com.myhunterxh.worldgen.Calderas.Kind.DARK)))
                 // /hxh rumor bien|mal|nada  → lo que se dice de ti estos días
                 .then(Commands.literal("rumor")
                         .requires(s -> s.hasPermission(2))
@@ -410,14 +413,21 @@ public final class NenCommand {
         return 0;
     }
 
-    private static int caldera(CommandSourceStack source, boolean press) {
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> caldera(String name, com.myhunterxh.worldgen.Calderas.Kind kind) {
+        return Commands.literal(name).executes(ctx -> caldera(ctx.getSource(), kind, ""))
+                .then(Commands.literal("nueva").executes(ctx -> caldera(ctx.getSource(), kind, "nueva")))
+                .then(Commands.literal("arreglada").executes(ctx -> caldera(ctx.getSource(), kind, "arreglada")));
+    }
+
+    private static int caldera(CommandSourceStack source, com.myhunterxh.worldgen.Calderas.Kind kind, String how) {
         ServerPlayer player = source.getPlayer();
-        String wrong = player == null ? "players_only" : com.myhunterxh.caldera.Towns.visit(player, com.myhunterxh.worldgen.Calderas.Kind.LIT) ? "" : "caldera_gone";
+        String wrong = player == null ? "players_only" : com.myhunterxh.caldera.Towns.visit(player, kind) ? "" : "caldera_gone";
         if (!wrong.isEmpty()) {
             source.sendFailure(Component.translatable("cmd.myhunterxh." + wrong));
             return 0;
         }
-        if (press) com.myhunterxh.caldera.Press.stock(player);
+        if (how.equals("prensa")) com.myhunterxh.caldera.Press.stock(player);
+        else if (!how.isEmpty()) com.myhunterxh.caldera.Towns.settle(player.server.overworld(), kind, how.equals("arreglada"));
         return 1;
     }
 

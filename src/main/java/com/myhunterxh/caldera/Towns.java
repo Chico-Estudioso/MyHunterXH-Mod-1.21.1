@@ -1,27 +1,52 @@
 package com.myhunterxh.caldera;
 
 import com.myhunterxh.MyHunterXH;
-import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.common.registry.ModBlocks;
+import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.dimension.Landing;
+import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.OpenShopPacket;
+import com.myhunterxh.prestige.Pouch;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.race.Races;
+import com.myhunterxh.squad.Occupation;
+import com.myhunterxh.squad.Spoil;
+import com.myhunterxh.squad.Spoils;
 import com.myhunterxh.story.Speaker;
 import com.myhunterxh.story.Speech;
 import com.myhunterxh.story.underworld.UnderworldStory;
 import com.myhunterxh.worldgen.Calderas;
+import com.myhunterxh.worldgen.SiteDrawing;
+import com.myhunterxh.worldgen.site.CalderaPlans;
 import com.myhunterxh.worldgen.site.CalderaShape;
+import com.myhunterxh.worldgen.site.Site;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -42,6 +67,8 @@ public final class Towns {
     private static final int EVERY = 20;
     /** En los datos del jugador que no se pierden al morir ni al renacer: ya le han hablado de La Caldera. */
     private static final String TOLD = "myhunterxh_caldera";
+    /** Y en cuáles ha estado, un bit por cada una. */
+    private static final String SEEN = "myhunterxh_caldera_seen";
     private static final int GOLD = 0xF0B040;
     /** En el plano, la plaza de delante de la fábrica, junto a la vía. */
     private static final BlockPos SQUARE = new BlockPos(3, 1, 24);
@@ -58,6 +85,7 @@ public final class Towns {
 
     @SubscribeEvent
     public static void onTick(final ServerTickEvent.Post event) {
+        TOWNS.values().forEach(Town::fast);
         if (event.getServer().getTickCount() % EVERY != 0) return;
         ServerLevel level = event.getServer().overworld();
         for (Calderas.Kind kind : Calderas.Kind.values()) {
@@ -68,14 +96,94 @@ public final class Towns {
                 TOWNS.put(kind, town = new Town(spot));
             }
             town.tick(level);
-            for (ServerPlayer p : level.players()) if (!isTold(p) && town.spot.from(p.getX(), p.getZ()) <= CalderaShape.VALLEY) tell(p);
+            for (ServerPlayer p : level.players()) if (town.spot.from(p.getX(), p.getZ()) <= CalderaShape.VALLEY) {
+                if (!isTold(p)) tell(p);
+                see(p, kind);
+            }
         }
     }
 
     /** ¿Es el valle de una con gente, o su túnel? Ahí no salen monstruos ni matones. */
     public static boolean isHomely(BlockPos pos) {
-        for (Town town : TOWNS.values()) if (town.spot.isInside(pos)) return true;
+        for (Town town : TOWNS.values()) if (!town.wild && town.spot.isInside(pos)) return true;
         return false;
+    }
+
+    private static @Nullable Town at(BlockPos pos) {
+        for (Town town : TOWNS.values()) if (town.spot.from(pos.getX(), pos.getZ()) <= CalderaShape.REACH) return town;
+        return null;
+    }
+
+    // ── Tocar algo ────────────────────────────────────────────────────────────
+
+    /** Lo que en estos pueblos no hace lo de siempre: la reja del túnel, lo que enciende la apagada y su cofre. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onUse(final PlayerInteractEvent.RightClickBlock event) {
+        if (event.getHand() != InteractionHand.MAIN_HAND || !(event.getEntity() instanceof ServerPlayer p) || p.isSpectator() || p.level().dimension() != Level.OVERWORLD) return;
+        Town town = at(event.getPos());
+        if (town == null || !use(p, town, event.getPos())) return;
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
+    }
+
+    private static boolean use(ServerPlayer p, Town town, BlockPos pos) {
+        BlockState state = p.level().getBlockState(pos);
+        BlockPos at = town.spot.plan(pos);
+        if (state.getBlock() instanceof DoorBlock door && at.getZ() == CalderaPlans.GATE && !state.getValue(DoorBlock.OPEN) && town.spot.plan(p.blockPosition()).getZ() > CalderaPlans.GATE) {
+            force(p, town, pos, state, door);
+            return true;
+        }
+        return refusesChest(p, town, pos, state) || town.works != null && town.isDark(p.serverLevel()) && town.works.click(p, at, pos, state);
+    }
+
+    /** Desde fuera, la reja solo cede con el aura por delante. Donde vive gente en paz no se fuerza la puerta. */
+    private static void force(ServerPlayer p, Town town, BlockPos pos, BlockState state, DoorBlock door) {
+        INenCapability cap = NenCapabilityProvider.get(p);
+        boolean strong = cap.isNenActivated() && (cap.getActiveTechnique() == NenTechnique.REN || cap.getActiveTechnique() == NenTechnique.KEN || cap.isKoArmed());
+        boolean home = town.spot.kind() != Calderas.Kind.DARK && !town.isHeld(p.serverLevel());
+        if (home || !strong) {
+            p.displayClientMessage(tr(home ? "gate.inside" : "gate.hint"), true);
+            p.playNotifySound(SoundEvents.CHAIN_HIT, SoundSource.BLOCKS, 0.8F, 0.6F);
+            return;
+        }
+        door.setOpen(null, p.level(), state, pos, true);
+        p.level().playSound(null, pos, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.BLOCKS, 0.9F, 0.6F);
+        p.serverLevel().sendParticles(ParticleTypes.CRIT, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 20, 0.4, 0.8, 0.4, 0.2);
+        p.displayClientMessage(tr("gate.open"), true);
+        // Eso se oye.
+        if (town.band != null) town.band.rouse("station", p);
+    }
+
+    /** El cofre de la apagada tiene un cierre de vapor: no se abre ni se rompe hasta que lo haya. La primera vez, lo que guarda. */
+    private static boolean refusesChest(ServerPlayer p, Town town, BlockPos pos, BlockState state) {
+        if (town.spot.kind() != Calderas.Kind.DARK || !(p.level().getBlockEntity(pos) instanceof ChestBlockEntity box) || !town.isCoffer(pos)) return false;
+        if (town.isDark(p.serverLevel())) {
+            p.displayClientMessage(tr("dark.coffer"), true);
+            return true;
+        }
+        Fates.Fate fate = town.fate(p.serverLevel());
+        if (fate.looted || !box.isEmpty()) return false;
+        fate.looted = true;
+        Fates.of(p.server).setDirty();
+        Spoils.fill(box, Spoil.LODE, 1.0, NenCapabilityProvider.get(p), p.getRandom());
+        return false;
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onBreak(final BlockEvent.BreakEvent event) {
+        if (!(event.getPlayer() instanceof ServerPlayer p) || p.level().dimension() != Level.OVERWORLD) return;
+        Town town = at(event.getPos());
+        if (town == null) return;
+        if (event.getState().is(ModBlocks.CALDERA_PRESS.get()) && !p.isCreative()) {
+            p.displayClientMessage(tr("press.stays"), true);
+            event.setCanceled(true);
+        } else if (refusesChest(p, town, event.getPos(), event.getState())) event.setCanceled(true);
+    }
+
+    /** Por qué no se puede usar esa Prensa ahora mismo, o null. */
+    static @Nullable Component pressRefusal(ServerLevel level, BlockPos pos) {
+        Town town = level.dimension() == Level.OVERWORLD ? at(pos) : null;
+        return town == null ? null : town.isHeld(level) ? tr("taken.press") : town.isDark(level) ? tr("dark.press") : null;
     }
 
     /** Desde donde ya pueden salir monstruos dentro: antes de que se vea a nadie. */
@@ -106,13 +214,16 @@ public final class Towns {
     public static void talk(ServerPlayer p, WorldNpcEntity who, Folk folk) {
         who.getNavigation().stop();
         who.getLookControl().setLookAt(p, 60, 30);
-        if (!folk.vendor.isEmpty()) {
+        Town town = at(who.blockPosition());
+        boolean held = town != null && town.isHeld(p.serverLevel());
+        if (!folk.vendor.isEmpty() && !held) {
             who.triggerAnim("greet");
             PacketDistributor.sendToPlayer(p, new OpenShopPacket(folk.vendor));
             return;
         }
         if (Speech.isListening(p)) return;
-        List<String> all = lines(p, folk);
+        boolean plan = folk == Folk.KEEPER && !held && town != null && town.spot.kind() == Calderas.Kind.TAKEN && gift(p, town);
+        List<String> all = plan ? List.of("freed.keeper.plan") : lines(p, folk, town == null ? Calderas.Kind.LIT : town.spot.kind(), held);
         int next = HEARD.computeIfAbsent(p.getUUID(), id -> new EnumMap<>(Folk.class)).merge(folk, 1, Integer::sum) - 1;
         who.triggerAnim(next % 2 == 0 ? "talk_right" : "talk_left");
         String face = BuiltInRegistries.ENTITY_TYPE.getKey(who.getType()).getPath();
@@ -120,9 +231,22 @@ public final class Towns {
         Speech.remark(p, new Speaker(name.getString(), GOLD, face, Speaker.Kind.PERSON, false), line);
     }
 
+    /** El plano de la Prensa, uno por persona. */
+    private static boolean gift(ServerPlayer p, Town town) {
+        if (!town.fate(p.serverLevel()).gifted.add(p.getUUID())) return false;
+        Fates.of(p.server).setDirty();
+        Pouch.give(p, new ItemStack(ModItems.PRESS_BLUEPRINT.get()));
+        return true;
+    }
+
     /** Lo que tiene que contarle, por orden. Lo primero, lo que solo le dice a quien es como es o ha hecho lo que ha hecho. */
-    public static List<String> lines(ServerPlayer p, Folk folk) {
+    public static List<String> lines(ServerPlayer p, Folk folk, Calderas.Kind kind, boolean held) {
         List<String> out = new ArrayList<>();
+        if (held) return List.of("held." + folk.id());
+        if (kind == Calderas.Kind.TAKEN) {
+            for (int i = 1; i <= folk.freed(); i++) out.add("freed." + folk.id() + "." + i);
+            return out;
+        }
         INenCapability cap = NenCapabilityProvider.get(p);
         // El sello de la fábrica es una de las pistas de un autómata sobre su origen.
         if (folk == Folk.PRESS && Races.of(p) == Race.AUTOMATA) out.add("press.seal");
@@ -168,16 +292,84 @@ public final class Towns {
         return true;
     }
 
-    /** El pie del sendero de la más cercana de las que hay en pie, o null: en una partida de antes, ese terreno podía estar ya hecho. */
-    public static @Nullable BlockPos nearest(ServerLevel level, BlockPos from) {
+    private static void see(ServerPlayer p, Calderas.Kind kind) {
+        CompoundTag kept = kept(p);
+        int seen = kept.getInt(SEEN);
+        if ((seen >> kind.ordinal() & 1) != 0) return;
+        kept.putInt(SEEN, seen | 1 << kind.ordinal());
+        p.getPersistentData().put(ServerPlayer.PERSISTED_NBT_TAG, kept);
+    }
+
+    /**
+     * El pie del sendero de la que le toca: por orden, la primera en la que no ha estado; vistas todas, la más cercana. Null si no hay ninguna en pie:
+     * en una partida de antes, ese terreno podía estar ya hecho.
+     */
+    public static @Nullable BlockPos next(ServerPlayer p) {
+        ServerLevel level = p.server.overworld();
         BlockPos best = null;
         for (Calderas.Kind kind : Calderas.Kind.values()) {
             if (kind.site() == null) continue;
             Calderas.Spot spot = Calderas.spot(level, kind);
             if (Calderas.standing(level, spot) == null) continue;
             BlockPos foot = spot.at(CalderaShape.MOUTHS[0][0], spot.mouths()[0], CalderaShape.MOUTHS[0][1]);
-            if (best == null || foot.distSqr(from) < best.distSqr(from)) best = foot;
+            if ((kept(p).getInt(SEEN) >> kind.ordinal() & 1) == 0) return foot;
+            if (best == null || foot.distSqr(p.blockPosition()) < best.distSqr(p.blockPosition())) best = foot;
         }
         return best;
+    }
+
+    // ── Para probar ───────────────────────────────────────────────────────────
+
+    /** La deja arreglada de golpe, o como estaba al principio. False si esa no se arregla o no está en pie. */
+    public static boolean settle(ServerLevel level, Calderas.Kind kind, boolean good) {
+        Calderas.Spot spot = Calderas.spot(level, kind);
+        if (Repair.parts(kind) == 0 || kind.site() == null || Calderas.standing(level, spot) == null) return false;
+        TOWNS.computeIfAbsent(kind, k -> new Town(spot)).rush(level, !good);
+        return true;
+    }
+
+    /** Como si alguien acabara de llegar a una que nadie ha tocado, aunque no la haya hecho el terreno: la han puesto con una orden. */
+    public static void open(ServerLevel level, Calderas.Spot spot) {
+        Town had = TOWNS.put(spot.kind(), new Town(spot));
+        if (had != null) had.close();
+        Fates.of(level.getServer()).forget(spot.kind());
+    }
+
+    /** Deja de estar pendiente de ella. */
+    public static void shut(ServerLevel level, Calderas.Kind kind) {
+        Town town = TOWNS.remove(kind);
+        if (town != null) town.close();
+        Fates.of(level.getServer()).forget(kind);
+    }
+
+    /** ¿Se ve ya en todo el pueblo lo que se ha arreglado? */
+    public static boolean isSettled(ServerLevel level, Calderas.Kind kind) {
+        Fates.Fate fate = Fates.of(level.getServer(), kind);
+        for (int part = 0; part < Repair.parts(kind); part++) if (!fate.isSettled(part)) return false;
+        return true;
+    }
+
+    /** En qué se diferencia de la encendida, bloque a bloque. Con ella cargada. */
+    public static List<String> unlike(ServerLevel level, Calderas.Spot spot) {
+        List<String> out = new ArrayList<>();
+        SiteDrawing.of(Site.CALDERA, 0, 0).each((x, y, z, state) -> {
+            BlockState now = level.getBlockState(spot.at(x, y, z));
+            if (now.is(Blocks.CHEST)) return; // el suyo se queda
+            boolean same = now.is(state.getBlock()) && (!state.hasProperty(BlockStateProperties.LIT) || now.getValue(BlockStateProperties.LIT).equals(state.getValue(BlockStateProperties.LIT)));
+            if (!same) out.add(x + "," + y + "," + z + ": " + BuiltInRegistries.BLOCK.getKey(now.getBlock()).getPath() + " y no " + BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath());
+        });
+        return out;
+    }
+
+    /** Lo que queda por arreglar en ella: quien la ocupa y las máquinas, o lo que falta por encender. Null si no hay nadie cerca. */
+    public static @Nullable String state(ServerLevel level, Calderas.Kind kind) {
+        Town town = TOWNS.get(kind);
+        return town == null ? null : town.state(level);
+    }
+
+    /** Quien la ocupa, si hay alguien cerca. */
+    public static @Nullable Occupation band(Calderas.Kind kind) {
+        Town town = TOWNS.get(kind);
+        return town == null ? null : town.band;
     }
 }
