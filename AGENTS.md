@@ -185,6 +185,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     primeras son `story/FirstStep`, con sus dos textos (`mission.myhunterxh.first.<id>` y `.text`); la de la historia la dice `StoryGuide`. Lo que solo sabe el servidor llega por `StoryStepPacket`, y la pantalla lo junta en `client/ClientMissions`. Se ven en `client/screen/MissionPanel`, que vale igual para la Solicitud y para el
     Teléfono, y en `client/hud/MissionOverlay`, que enseña la historia o la que se haya elegido seguir. **Nada va en el centro de arriba:** ahí enseñan otros mods el bloque que miras. Un panel nuevo se apunta en `MissionOverlay` para que se aparte. Qué equipo se recomienda para el Examen lo dice solo `story/ExamKit`, y **no se escribe un consejo sin medirlo**: `ExamCheck` juega
     el Examen con cada equipo y falla si el consejo no es verdad. Mirar sus líneas `EXAMEN` al tocar el Examen. Mirar las fotos `misiones-*`, `gui-solicitud*` y `gui-examinador*`.
+66. **Antes de programar algo, mirar si ya está modelado; antes de modelarlo, si ya está programado** (`docs/blockbench/LO-QUE-YA-HAY.md`): los ataques salen de las animaciones que haya, y las animaciones, de los ataques que haya, con sus tiempos. Mirar también las ramas `claude/blockbench-…` sin juntar.
 
 ## Estado del proyecto (traspaso de sesión)
 

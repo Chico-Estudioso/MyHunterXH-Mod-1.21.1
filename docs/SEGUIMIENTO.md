@@ -977,6 +977,7 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Encontrado y arreglado de paso:** la onda del mazo se repetía sin fin y el Sello de Shu se perdía. Los dos con su prueba.
 - **Leído, y contestado con una propuesta:** el bloque de sugerencias del autor. [Animaciones, Shu, módulos y maestrías](PROPUESTA-COMBATE-Y-MODULOS.md), sin construir nada, y sus preguntas en [`DECISIONES.md`](DECISIONES.md).
 - **Apartado por orden del autor:** los Hatsus de *My Hero Academia*. Hay que hacerlos, pero no ahora.
+- **Norma nueva, del autor:** antes de programar o de modelar algo, [mirar lo que ya tiene](blockbench/LO-QUE-YA-HAY.md). Ahí está también lo que hace cada Calamidad en su combate.
 - **Sin probar en juego:** T417 a T421.
 
 ### 2026-12-31 — Las otras dos Calderas (#346)
