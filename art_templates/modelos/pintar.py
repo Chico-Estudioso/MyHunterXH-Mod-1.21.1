@@ -106,7 +106,7 @@ def burning(cube, p):
 
 
 def ragged(cube, face, p):
-    """Tela rota: el bajo («down»), o lo de arriba («up»), acaba en picos y con algún agujero."""
+    """Tela rota o pelo: el bajo («down»), o lo de arriba («up»), acaba en picos. La tela, además, lleva algún agujero; con whole, no."""
     size, axis = cube["size"], {"east": 0, "west": 0, "up": 1, "down": 1, "north": 2, "south": 2}[face]
     end = p[1] if cube["opt"]["torn"] == "down" else size[1] - p[1]
     if axis == 1:
@@ -114,7 +114,7 @@ def ragged(cube, face, p):
     side, name = p[2] if axis == 0 else p[0], cube["name"]
     tooth = abs((side + 5 * noise(name, face, "corte")) / 2.6 % 1.0 - 0.5) * 2
     deep = min(4.5, size[1] * 0.4) * (0.25 + 0.75 * noise(name, face, "pico", int(side / 1.3))) * tooth
-    return end < deep or (size[1] > 6 and noise(name, face, "roto", int(p[1] / 1.2), int(side / 1.2)) < 0.03)
+    return end < deep or (size[1] > 6 and not cube["opt"].get("whole") and noise(name, face, "roto", int(p[1] / 1.2), int(side / 1.2)) < 0.03)
 
 
 def ringed(cube, p):
@@ -507,9 +507,13 @@ def main():
     taken = np.zeros((H, W), bool)
     owner = np.full((H, W), None, object)
     for cube in model["cubes"]:
+        if cube.get("like"):
+            continue  # usa lo pintado para otra pieza igual
         for face, (rect, at, _) in faces(cube).items():
             x1, y1, x2, y2 = (round(v * SCALE) for v in rect)
             box = slice(min(y1, y2), max(y1, y2)), slice(min(x1, x2), max(x1, x2))
+            if cube["kind"] == "flat" and taken[box].all():
+                continue  # un solo color, compartido: ya está pintado
             if taken[box].any():
                 raise SystemExit(f"Se pisan las UV en {cube['name']} {face}")
             taken[box] = True
