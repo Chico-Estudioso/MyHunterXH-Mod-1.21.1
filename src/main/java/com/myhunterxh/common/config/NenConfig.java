@@ -1570,8 +1570,8 @@ public final class NenConfig {
 
         b.comment("Carteles de Se busca. Las listas van por peligro, de 1 a 5.").push("bounty");
         bountyPay = doubles(b, "pay", "Lo que paga entregarlo, en encargos de caza.", 1.5, 2.0, 2.6, 3.2, 4.0);
-        bountyHealth = doubles(b, "health", "Su vida, en veces la de uno corriente.", 1.2, 1.5, 1.8, 2.1, 2.5);
-        bountyDamage = doubles(b, "damage", "Su golpe, en veces el de uno corriente.", 0.9, 1.0, 1.1, 1.2, 1.3);
+        bountyHealth = doubles(b, "health", "Su vida, en veces la de uno corriente.", 1.2, 1.5, 1.9, 2.5, 3.2);
+        bountyDamage = doubles(b, "damage", "Su golpe, en veces el de uno corriente.", 0.9, 1.0, 1.15, 1.35, 1.6);
         bountyBeaten = b.comment("Lo que pagan si no se le coge vivo, en parte de lo que pone el cartel.").defineInRange("beaten", 0.4, 0.0, 1.0);
         bountySurprise = b.comment("Vida con la que empieza si se le coge por sorpresa (0-1).").defineInRange("surprise", 0.75, 0.05, 1.0);
         bountyDark = b.comment("Por sorpresa: ticks que tarda en encender el aura.").defineInRange("dark_ticks", 100, 0, 1200);
