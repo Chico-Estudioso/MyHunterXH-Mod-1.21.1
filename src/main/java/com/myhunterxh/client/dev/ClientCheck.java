@@ -490,6 +490,7 @@ public final class ClientCheck {
             living(mc);
             camps(mc);
             WantedCheck.plan(mc);
+            GiantCheck.plan(mc);
             expedition(mc);
             trials(mc);
             wall(mc);
@@ -3575,11 +3576,13 @@ public final class ClientCheck {
     }
 
     /** Mira al jugador desde un punto a su alrededor, con una cámara puesta en un soporte que no existe en el mundo. */
-    private static void outside(Minecraft mc, double dx, double dy, double dz) {
+    private static void outside(Minecraft mc, double dx, double dy, double dz) { view(mc, mc.player.position().add(dx, dy, dz), mc.player.position().add(0, 1.0, 0)); }
+
+    /** Lo mismo, de un punto a otro cualquiera. */
+    static void view(Minecraft mc, Vec3 eye, Vec3 to) {
         mc.options.hideGui = true;
         mc.getToasts().clear();
-        Vec3 at = mc.player.position().add(dx, dy - camera.getEyeHeight(), dz);
-        Vec3 look = mc.player.position().add(0, 1.0, 0).subtract(at.add(0, camera.getEyeHeight(), 0));
+        Vec3 at = eye.subtract(0, camera.getEyeHeight(), 0), look = to.subtract(eye);
         float yaw = (float) Math.toDegrees(Math.atan2(-look.x, look.z));
         float pitch = (float) -Math.toDegrees(Math.atan2(look.y, Math.hypot(look.x, look.z)));
         camera.absMoveTo(at.x, at.y, at.z, yaw, pitch);
