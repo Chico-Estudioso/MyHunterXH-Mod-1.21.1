@@ -497,7 +497,9 @@ def features(model, art, glow):
 
 
 def main():
+    global SCALE
     model = json.load(open(sys.argv[1], encoding="utf8"))
+    SCALE = model.get("detail", SCALE)
     test = len(sys.argv) > 3 and sys.argv[3] == "prueba"
     W, H = (v * SCALE for v in model["tex"])
     kinds = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tipos.json"), encoding="utf8"))["modelos"]
