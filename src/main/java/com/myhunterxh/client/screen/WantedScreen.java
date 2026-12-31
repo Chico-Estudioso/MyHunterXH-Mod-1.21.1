@@ -97,6 +97,9 @@ public class WantedScreen extends NenScreen {
         g.pose().popPose();
     }
 
+    /** Lo mismo, encogido si no cabe. */
+    private void fit(GuiGraphics g, Component text, int cx, int y, int room, int color) { write(g, text, cx, y, Math.min(1, room / (float) Math.max(1, this.font.width(text))), color); }
+
     private void danger(GuiGraphics g, int danger, int x, int y) {
         for (int i = 0; i < Poster.TOP; i++) g.drawString(this.font, i < danger ? "★" : "☆", x + i * 9, y, i < danger ? RED : FADED, false);
     }
@@ -108,13 +111,13 @@ public class WantedScreen extends NenScreen {
         g.fill(px - 2, py - 2, px + 50, py + 50, INK);
         g.fillGradient(px - 1, py - 1, px + 49, py + 49, 0xFFD8C08C, 0xFFA88C5C);
         NenUI.image(g, NOBODY, px, py, 48, 48, 0, 0, 32, 32, 32, 32, 0xFFFFFFFF);
-        write(g, poster.name(), x + w / 2, y + 82, Math.min(1, (w - 12) / (float) this.font.width(poster.name())), INK);
-        danger(g, poster.danger(), x + w / 2 - 22, y + 93);
-        lines(g, poster.crime(), x + 8, y + 106, w - 16, 5, INK);
+        fit(g, poster.name(), x + w / 2, y + 81, w - 12, INK);
+        danger(g, poster.danger(), x + w / 2 - 22, y + 91);
+        lines(g, poster.crime(), x + 8, y + 103, w - 16, 5, INK);
         Missions.Pay pay = Bounties.worth(cap, poster.danger());
-        write(g, Bounties.tr("reward", pay.jenny()), x + w / 2, y + h - 48, 1, RED);
-        write(g, Bounties.tr(cap.getHunterRole() == HunterRole.BOUNTY ? "reward.more" : "reward.xp", pay.xp(), Bounties.points(poster.danger())), x + w / 2, y + h - 37, 1, FADED);
-        if (why != null) write(g, why, x + w / 2, y + h - 17, Math.min(1, (w - 10) / (float) this.font.width(why)), INK);
+        fit(g, Bounties.tr("reward", pay.jenny()), x + w / 2, y + h - 47, w - 12, RED);
+        fit(g, Bounties.tr(cap.getHunterRole() == HunterRole.BOUNTY ? "reward.more" : "reward.xp", pay.xp(), Bounties.points(poster.danger())), x + w / 2, y + h - 36, w - 12, FADED);
+        if (why != null) fit(g, why, x + w / 2, y + h - 17, w - 10, INK);
     }
 
     // ── El que se lleva ───────────────────────────────────────────────────────
@@ -126,7 +129,7 @@ public class WantedScreen extends NenScreen {
         int h = H - HEAD - 23;
         paper(g, x, y, SHEET, h, true);
         person(g, s, wanted, x + SHEET / 2, y + 30);
-        write(g, poster.name(), x + SHEET / 2, y + h - 29, Math.min(1, (SHEET - 12) / (float) this.font.width(poster.name())), INK);
+        fit(g, poster.name(), x + SHEET / 2, y + h - 29, SHEET - 12, INK);
         danger(g, poster.danger(), x + SHEET / 2 - 22, y + h - 17);
 
         int cx = x + SHEET + 12, w = W - 16 - SHEET - 12;
