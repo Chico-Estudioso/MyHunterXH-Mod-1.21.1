@@ -4,27 +4,45 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.authlib.GameProfile;
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.boss.BossDef;
+import com.myhunterxh.boss.Bosses;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.exam.HunterExam;
+import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.items.ExamSheetItem;
+import com.myhunterxh.mission.MissionLog.Entry;
+import com.myhunterxh.mission.MissionLog.Group;
+import com.myhunterxh.mission.MissionLog.Kind;
+import com.myhunterxh.mission.MissionLog.State;
+import com.myhunterxh.mission.MissionLog;
+import com.myhunterxh.nen.ElementAffinity;
+import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.capability.NenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.innate.InnateAbility;
+import com.myhunterxh.nen.innate.InnateBuild;
+import com.myhunterxh.nen.innate.Rebirth;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.network.OpenExamBriefPacket;
 import com.myhunterxh.network.StoryStepPacket;
 import com.myhunterxh.phone.GonStory;
+import com.myhunterxh.phone.PhoneLogic;
 import com.myhunterxh.story.ExamKit;
 import com.myhunterxh.story.FirstStep;
 import com.myhunterxh.story.StoryGuide;
 import com.myhunterxh.story.underworld.UnderworldChapter;
+import com.myhunterxh.story.underworld.UnderworldEnding;
 import com.myhunterxh.story.underworld.UnderworldStory;
 import io.netty.channel.embedded.EmbeddedChannel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
@@ -41,9 +59,14 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-/** Las misiones de quien empieza: qué toca en cada momento, la Solicitud del Examen, lo que se manda a la pantalla y si se va preparado. */
+/** Las misiones: qué toca en cada momento, la lista de todo el juego, la Solicitud del Examen, lo que se manda a la pantalla y si se va preparado. */
 @GameTestHolder(MyHunterXH.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class MissionTests {
@@ -163,6 +186,115 @@ public final class MissionTests {
         helper.succeed();
     }
 
+    private static List<Kind> kinds(INenCapability cap, MissionLog.Live live) { return MissionLog.of(cap, live).stream().map(Entry::kind).toList(); }
+
+    /** Nadie se queda sin saber qué hacer: del primer minuto al quinto renacer hay algo en la lista, contado en los dos idiomas y sin repetirse. */
+    @GameTest(template = FLOOR)
+    public static void theListIsNeverEmpty(GameTestHelper helper) {
+        ServerPlayer p = newcomer(helper);
+        INenCapability cap = cap(p);
+        listed(helper, cap, "al empezar");
+        helper.assertTrue(kinds(cap, MissionLog.Live.NONE).stream().allMatch(k -> k == Kind.STEP), "Sin Nen se le cuenta algo más que las primeras");
+        cap.setExamCompleted(true);
+        cap.setNenUnlocked(true);
+        cap.setNenType(NenType.EMITTER);
+        listed(helper, cap, "recién aprobado");
+        for (UnderworldChapter c : UnderworldChapter.values()) {
+            cap.setStoryStage(c == UnderworldChapter.FIN ? UnderworldStory.STAGE_RESOLVED : UnderworldStory.START_STAGE);
+            cap.setStoryChapter(c.id());
+            listed(helper, cap, "en " + c);
+            long done = MissionLog.of(cap, told(cap)).stream().filter(e -> e.group() == Group.DONE).count();
+            helper.assertTrue(done == c.ordinal() + 1, "En " + c + " hay " + done + " hechas: tienen que ser los capítulos de antes y el Examen");
+        }
+        cap.setStoryChoice(UnderworldEnding.PROPIO.id);
+        for (BossDef b : Bosses.ordered()) {
+            listed(helper, cap, "antes de " + b.id());
+            helper.assertTrue(kinds(cap, told(cap)).contains(Kind.CARDS), "En la isla no se le habla del Libro de Cartas");
+            cap.markBossDefeated(b.id());
+        }
+        listed(helper, cap, "ante el Palacio");
+        for (int lives = 1; lives <= 5; lives++) {
+            cap.innate().setRebirths(lives);
+            listed(helper, cap, "con " + lives + " renaceres y sin elegir");
+            cap.innate().setBuild(new InnateBuild(InnateAbility.DEVORADOR, new int[]{2, 1, 0}, Set.of(), ElementAffinity.NONE));
+            listed(helper, cap, "con " + lives + " renaceres");
+            cap.innate().setBuild(null);
+        }
+        bye(p);
+        helper.succeed();
+    }
+
+    private static MissionLog.Live told(INenCapability cap) {
+        return new MissionLog.Live(FirstStep.isOver(cap) ? StoryGuide.current(cap) : null, null, HappeningKind.PREY, false, 75, Component.literal("Levanta la Sede"), true, 0);
+    }
+
+    private static void listed(GameTestHelper helper, INenCapability cap, String when) {
+        List<Entry> all = MissionLog.of(cap, told(cap));
+        helper.assertTrue(all.stream().filter(e -> e.state() == State.NOW).count() == 1, "Tiene que haber una sola que toque ahora, " + when + ": " + all.stream().map(e -> e.kind() + " " + e.state()).toList());
+        helper.assertTrue(all.getFirst().state() == State.NOW, "Lo que toca no es lo primero, " + when);
+        for (int i = 1; i < all.size(); i++) helper.assertTrue(all.get(i).group().ordinal() >= all.get(i - 1).group().ordinal(), "Los apartados salen mezclados, " + when);
+        for (Entry e : all) {
+            for (Component c : List.of(e.title(), e.text())) {
+                if (c.getContents() instanceof TranslatableContents t) WORDS.add(t.getKey());
+                else helper.assertTrue(!c.getString().isBlank(), e.kind() + " sin nada escrito, " + when);
+            }
+            helper.assertTrue(e.have() <= e.need(), e.kind() + " va por " + e.amount() + ", " + when);
+            helper.assertTrue(!e.icon().get().isEmpty(), e.kind() + " sin dibujo, " + when);
+        }
+        List<Kind> once = all.stream().map(Entry::kind).filter(Kind::canFollow).toList();
+        helper.assertTrue(once.size() == Set.copyOf(once).size(), "Algo que se puede seguir sale dos veces, " + when + ": " + once);
+        missing(helper, WORDS);
+    }
+
+    /** Todo lo que ha salido escrito en la lista. */
+    private static final Set<String> WORDS = new HashSet<>();
+
+    /** Se elige cuál se lleva en pantalla; dura al salir y al renacer; y si deja de estar, vuelve la historia. */
+    @GameTest(template = FLOOR)
+    public static void youChooseWhatToFollow(GameTestHelper helper) {
+        ServerPlayer p = newcomer(helper);
+        INenCapability cap = cap(p);
+        cap.setExamCompleted(true);
+        cap.setNenUnlocked(true);
+        cap.setNenType(NenType.EMITTER);
+        cap.setStoryStage(UnderworldStory.START_STAGE);
+        cap.setStoryChapter(UnderworldChapter.ENCARGO.id());
+        PhoneLogic.handle(p, "follow:hunt");
+        Entry pinned = MissionLog.followed(cap, MissionLog.Live.NONE);
+        helper.assertTrue(pinned != null && pinned.kind() == Kind.HUNT, "No se sigue la caza: " + cap.getFollowed());
+        NenCapability loaded = new NenCapability();
+        loaded.deserializeNBT(p.registryAccess(), ((NenCapability) cap).serializeNBT(p.registryAccess()));
+        helper.assertTrue(loaded.getFollowed().equals("hunt") && Rebirth.kept().contains("followed"), "Se pierde al salir o al renacer");
+        PhoneLogic.handle(p, "follow:caldera");
+        helper.assertTrue(MissionLog.followed(cap, MissionLog.Live.NONE) == null, "Se sigue una que no está en la lista");
+        for (String bad : List.of("none", "story", "past", "no_job", "cualquiera")) {
+            PhoneLogic.handle(p, "follow:hunt");
+            PhoneLogic.handle(p, "follow:" + bad);
+            helper.assertTrue(cap.getFollowed().isEmpty(), "Deja seguir «" + bad + "»");
+        }
+        bye(p);
+        helper.succeed();
+    }
+
+    /** A la pantalla le llega también lo que aconseja la Sede. */
+    @GameTest(template = FLOOR)
+    public static void theClanIsOnTheList(GameTestHelper helper) {
+        ServerPlayer p = newcomer(helper);
+        INenCapability cap = cap(p);
+        cap.setExamCompleted(true);
+        cap.setNenUnlocked(true);
+        cap.setNenType(NenType.EMITTER);
+        cap.setStoryStage(UnderworldStory.START_STAGE);
+        cap.setStoryChapter(UnderworldChapter.ENCARGO.id());
+        cap.setHunterXP(HunterRank.STAR_1.getXpThreshold());
+        NenProgression.recalculate(cap);
+        helper.assertTrue(kinds(cap, told(cap)).contains(Kind.FOUND) && !kinds(cap, told(cap)).contains(Kind.CLAN), "Con la primera estrella no se le dice que puede fundar un clan");
+        cap.stars().note(1, cap.stars().pace());
+        helper.assertTrue(kinds(cap, told(cap)).contains(Kind.CLAN) && !kinds(cap, told(cap)).contains(Kind.FOUND), "Con clan no sale lo que aconseja la Sede");
+        bye(p);
+        helper.succeed();
+    }
+
     /** El consejo mira lo que se lleva puesto y encima. */
     @GameTest(template = FLOOR)
     public static void theKitLooksAtWhatYouCarry(GameTestHelper helper) {
@@ -223,15 +355,27 @@ public final class MissionTests {
         for (String kit : List.of("armor", "weapon", "shield", "food", "iron", "golden")) keys.addAll(List.of("mission.myhunterxh.kit." + kit, "mission.myhunterxh.kit." + kit + ".why"));
         for (String trial : List.of("quiz", "arena", "workshop", "netero")) keys.addAll(List.of("exam.myhunterxh." + trial, "exam.myhunterxh." + trial + ".text"));
         for (ExamKit.Verdict v : ExamKit.Verdict.values()) keys.add("exam.myhunterxh.verdict." + v.name().toLowerCase(java.util.Locale.ROOT));
-        for (String lang : List.of("es_es", "en_us")) {
-            try (var in = new InputStreamReader(MissionTests.class.getResourceAsStream("/assets/" + MyHunterXH.MOD_ID + "/lang/" + lang + ".json"), StandardCharsets.UTF_8)) {
-                JsonObject all = JsonParser.parseReader(in).getAsJsonObject();
-                List<String> missing = keys.stream().filter(k -> !all.has(k)).toList();
-                helper.assertTrue(missing.isEmpty(), "Faltan en " + lang + ": " + missing);
-            } catch (java.io.IOException e) {
-                throw new IllegalStateException(e);
-            }
-        }
+        for (Group group : Group.values()) keys.add("mission.myhunterxh.group." + group.name().toLowerCase(java.util.Locale.ROOT));
+        for (String word : List.of("follow", "followed", "panel", "panel.short", "panel.on", "panel.off", "panel.tip", "side", "xp", "open.card", "open.hunt", "open.star", "open.coliseum")) keys.add("mission.myhunterxh." + word);
+        missing(helper, keys);
         helper.succeed();
+    }
+
+    private static final Map<String, JsonObject> LANG = new HashMap<>();
+
+    private static void missing(GameTestHelper helper, Collection<String> keys) {
+        for (String lang : List.of("es_es", "en_us")) {
+            JsonObject all = LANG.computeIfAbsent(lang, MissionTests::read);
+            List<String> missing = keys.stream().filter(k -> k.contains("myhunterxh") && !all.has(k)).toList();
+            helper.assertTrue(missing.isEmpty(), "Faltan en " + lang + ": " + missing);
+        }
+    }
+
+    private static JsonObject read(String lang) {
+        try (var in = new InputStreamReader(MissionTests.class.getResourceAsStream("/assets/" + MyHunterXH.MOD_ID + "/lang/" + lang + ".json"), StandardCharsets.UTF_8)) {
+            return JsonParser.parseReader(in).getAsJsonObject();
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
+        }
     }
 }

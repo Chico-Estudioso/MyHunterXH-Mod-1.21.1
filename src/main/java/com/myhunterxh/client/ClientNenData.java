@@ -184,8 +184,21 @@ public final class ClientNenData {
     @Nullable
     private static com.myhunterxh.story.StoryGuide.Step story;
 
-    /** Lo que toca en la historia, tal como lo escribe el servidor. Vacío lo quita. */
-    public static void setStory(String step) { story = com.myhunterxh.story.StoryGuide.decode(step); }
+    private static net.minecraft.network.chat.Component clanAdvice = net.minecraft.network.chat.CommonComponents.EMPTY;
+    private static boolean caldera;
+
+    /** Lo que cuenta el servidor para la lista de misiones. Null lo quita. */
+    public static void setStory(@Nullable com.myhunterxh.network.StoryStepPacket news) {
+        story = news == null ? null : com.myhunterxh.story.StoryGuide.decode(news.step());
+        clanAdvice = news == null ? net.minecraft.network.chat.CommonComponents.EMPTY : news.clan();
+        caldera = news != null && news.caldera();
+    }
+
+    /** Lo que aconseja hacer la Sede de tu clan, o nada. */
+    public static net.minecraft.network.chat.Component clanAdvice() { return clanAdvice; }
+
+    /** ¿Te han hablado ya de La Caldera? */
+    public static boolean knowsCaldera() { return caldera; }
 
     /** Lo que toca, o null si todavía no se sabe. En las primeras misiones no hace falta: las dice {@link com.myhunterxh.story.FirstStep}. */
     @Nullable

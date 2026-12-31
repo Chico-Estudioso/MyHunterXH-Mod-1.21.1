@@ -52,6 +52,9 @@ public final class HuntState {
     public int feat(Trick.Feat f) { return f == Trick.Feat.SPECIES ? best.size() : feats.getOrDefault(f, 0); }
     public void did(Trick.Feat f) { feats.merge(f, 1, Integer::sum); }
 
+    /** Especies de las que ya ha sacado algo. */
+    public int species() { return best.size(); }
+
     /** Cuántas piezas ha vendido ya ese día. */
     public int sold(long day) { return day == soldDay ? sold : 0; }
     public void sell(long day, int count) {

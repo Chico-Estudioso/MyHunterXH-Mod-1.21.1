@@ -268,6 +268,7 @@ public final class NenConfig {
 
     public final ModConfigSpec.BooleanValue singleRowHearts;
     public final ModConfigSpec.BooleanValue storyCalls;
+    public final ModConfigSpec.BooleanValue missionPanelOn;
     public final ModConfigSpec.EnumValue<MissionSide> missionPanel;
     public final ModConfigSpec.BooleanValue castAnimations;    // postura del cuerpo al cargar y lanzar
 
@@ -2331,7 +2332,9 @@ public final class NenConfig {
                 .define("single_row_hearts", true);
         storyCalls = b.comment("Quien te habla en la historia sale en 3D a la derecha y, si no esta contigo, te llama. Si no, por el chat.")
                 .define("story_calls", true);
-        missionPanel = b.comment("DERECHA, IZQUIERDA o NADA: donde va el panel de misiones. Con NADA sigue saliendo la brujula cuando hay un rumbo puesto.")
+        missionPanelOn = b.comment("El panel de misiones en pantalla. Sin el sigue saliendo la brujula cuando hay un rumbo puesto. Se cambia tambien en la pestana de Misiones del Telefono.")
+                .define("mission_panel_on", true);
+        missionPanel = b.comment("DERECHA o IZQUIERDA: en que lado va el panel de misiones.")
                 .defineEnum("mission_panel", MissionSide.DERECHA);
         fusionScreen = b.comment("Efectos de pantalla de la fusion: el mundo en gris con el tiempo parado, la imagen que ondula y el aire que se dobla.")
                 .define("fusion_screen_effects", true);

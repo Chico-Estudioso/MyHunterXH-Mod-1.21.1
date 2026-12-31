@@ -15,6 +15,7 @@ import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.mentor.BondState;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Teacher;
+import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -103,7 +104,7 @@ public class HunterPhoneScreen extends PickScreen {
     private final StoryGuide.Step story;
     private final GuiActor actor = new GuiActor();
     private final ColiseumPanel coliseum = new ColiseumPanel(this);
-    private final MissionPanel missions = new MissionPanel(this, this::openContacts);
+    private final MissionPanel missions = new MissionPanel(this, new MissionPanel.Doors(this::openContacts, () -> tab(Tab.COLISEUM.ordinal())));
     private Tab tab = Tab.CONTACTS;
 
     public HunterPhoneScreen(String unlockedCsv, String playerCsv, String bestiaryCsv, String story, boolean caldera) {
@@ -137,6 +138,13 @@ public class HunterPhoneScreen extends PickScreen {
         tab = Tab.values()[index];
         sel = scroll = 0;
         if (tab == Tab.MISSIONS) select(missions.now());
+        return this;
+    }
+
+    /** Abierta por una misión. */
+    public HunterPhoneScreen missions(MissionLog.Kind kind) {
+        tab(Tab.MISSIONS.ordinal());
+        select(missions.find(kind));
         return this;
     }
 
@@ -182,7 +190,12 @@ public class HunterPhoneScreen extends PickScreen {
 
     /** En contactos, abajo va lo que toca hacer en la historia. */
     @Override
-    protected int footH() { return tab == Tab.CONTACTS && story != null ? 50 : 8; }
+    protected int footH() { return tab == Tab.CONTACTS && story != null ? 50 : tab == Tab.MISSIONS ? MissionPanel.FOOT + 4 : 8; }
+
+    private int panelY() { return top() + H - MissionPanel.FOOT - 4; }
+
+    @Override
+    protected boolean isHead(int i) { return tab == Tab.MISSIONS && missions.isHead(i); }
 
     @Override
     protected int listW() { return tab == Tab.MISSIONS ? 180 : 150; }
@@ -208,6 +221,7 @@ public class HunterPhoneScreen extends PickScreen {
             lines(g, !been ? ColiseumPanel.tr("first_walk") : wait > 0 ? ColiseumPanel.tr("wait", (wait + 59) / 60) : ColiseumPanel.tr("ready"),
                     x + ColiseumPanel.STAGE_W + 12, ty, w - ColiseumPanel.STAGE_W - 12, 4, been && wait == 0 ? GOOD : DIM);
         }
+        if (tab == Tab.MISSIONS) missions.foot(g, x, panelY(), w, mouseX, mouseY);
         if (tab == Tab.MESSAGES && count() == 0) g.drawCenteredString(this.font, tr("messages.none"), l + W / 2, t + 104, DIM);
         if (tab == Tab.PLAYERS) {
             boolean nobody = players().isEmpty();
@@ -225,6 +239,11 @@ public class HunterPhoneScreen extends PickScreen {
 
     @Override
     protected boolean headClick(double mx, double my) {
+        if (tab == Tab.MISSIONS && MissionPanel.overPill(left() + 8, panelY(), mx, my)) {
+            click();
+            MissionPanel.flipPanel();
+            return true;
+        }
         int next = tabAt(Tab.values().length, left() + 8, top() + HEAD, W - 16, mx, my);
         if (next < 0) return false;
         click();
@@ -569,7 +588,10 @@ public class HunterPhoneScreen extends PickScreen {
                     send("gps:off");
                 }));
             }
-            case MISSIONS -> out.addAll(missions.acts(sel, x, y, w));
+            case MISSIONS -> {
+                out.addAll(missions.acts(sel, x, y, w));
+                out.add(MissionPanel.footSide(left() + 8, panelY(), W - 16));
+            }
             case CARD -> {
                 INenCapability cap = ClientNenData.localPlayer();
                 boolean clan = cap != null && Clans.canFound(cap) && cap.innate().rebirths() >= NenConfig.COMMON.clanRebirths.get();

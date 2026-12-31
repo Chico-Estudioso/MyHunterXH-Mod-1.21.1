@@ -110,6 +110,8 @@ import com.myhunterxh.network.PressActionPacket;
 import com.myhunterxh.network.StartCastPacket;
 import com.myhunterxh.network.StopCastPacket;
 import com.myhunterxh.phone.Compass;
+import com.myhunterxh.phone.PhoneLogic;
+import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.race.birth.BirthHatsu;
 import com.myhunterxh.race.birth.Births;
 import com.myhunterxh.squad.Camps;
@@ -3448,9 +3450,9 @@ public final class ClientCheck {
         then(40, () -> photo(mc, "misiones-panel-hablando"));
         then(1, () -> { ClientSpeech.clear(); cfg.missionPanel.set(MissionSide.IZQUIERDA); });
         then(6, () -> photo(mc, "misiones-panel-izquierda"));
-        then(1, () -> cfg.missionPanel.set(MissionSide.NADA));
+        then(1, () -> { cfg.missionPanel.set(MissionSide.DERECHA); cfg.missionPanelOn.set(false); });
         then(6, () -> photo(mc, "misiones-solo-brujula"));
-        then(1, () -> cfg.missionPanel.set(MissionSide.DERECHA));
+        then(1, () -> cfg.missionPanelOn.set(true));
         screen(mc, "solicitud", MissionsScreen::new);
         screen(mc, "solicitud-examen", () -> new MissionsScreen().at(FirstStep.EXAMEN));
         screen(mc, "solicitud-despues", () -> new MissionsScreen().at(FirstStep.NIVEL));
@@ -3489,6 +3491,30 @@ public final class ClientCheck {
         }));
         then(30, ClientSpeech::clear); // lo que toca ya lo ha dicho: sin quien habla se ve el panel entero
         then(6, () -> photo(mc, "misiones-panel-historia"));
+        // La lista entera, con algo de cada apartado, y una elegida para la pantalla.
+        then(1, () -> server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            Compass.forget(p);
+            cap.stars().setEnrolled(true);
+            cap.setStoryChapter(UnderworldChapter.VENA.id());
+            cap.setHunterXP(HunterRank.STAR_1.getXpThreshold() + 900);
+            NenProgression.recalculate(cap);
+            cap.setAttributePointsEarned(6);
+            cap.setArenaFloor(12);
+            Bonds.meet(p, cap, Teacher.LEORIO);
+            NenCapabilityProvider.sync(p);
+        }));
+        then(30, ClientSpeech::clear);
+        screen(mc, "misiones-todo", () -> phone().tab(3));
+        for (MissionLog.Kind kind : List.of(MissionLog.Kind.STAR, MissionLog.Kind.LESSONS, MissionLog.Kind.HUNT, MissionLog.Kind.FOUND, MissionLog.Kind.PAST)) {
+            screen(mc, "misiones-" + kind.id(), () -> phone().missions(kind));
+        }
+        then(1, () -> { cfg.missionPanelOn.set(false); server(p -> PhoneLogic.handle(p, "follow:star")); });
+        then(6, () -> { });
+        screen(mc, "misiones-apagado", () -> phone().missions(MissionLog.Kind.STAR));
+        then(6, () -> { ClientSpeech.clear(); photo(mc, "misiones-panel-apagado"); });
+        then(1, () -> cfg.missionPanelOn.set(true));
+        then(6, () -> photo(mc, "misiones-panel-seguida"));
         then(1, () -> server(p -> {
             Compass.forget(p);
             p.getInventory().load(before.getList("bolsa", Tag.TAG_COMPOUND));

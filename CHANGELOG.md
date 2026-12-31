@@ -16,6 +16,16 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Ahora, las bestias que faltan, todas en el mismo PR; después, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe la primera bestia.
 
+## [0.123.0] — 2026-12-31 — Todas tus misiones, en un solo sitio
+
+- **La pestaña Misiones del Teléfono cuenta ya todo el juego,** no solo el principio. En cuatro apartados: la historia, lo que tienes en marcha, lo que puedes hacer cuando quieras y lo que ya has hecho.
+- **Ahí salen** la próxima estrella con todo lo que pide, tu encargo, los sucesos, lo que aconseja la Sede de tu clan, los puntos sin repartir, las lecciones de hoy, la caza, el Coliseo, las cartas y la Caldera, si te han hablado de ella. Cada una lleva el botón que te deja donde se hace.
+- **Tú eliges cuál se ve en pantalla.** Si no eliges ninguna, la de la historia.
+- **El panel de la pantalla se enciende y se apaga ahí mismo,** y se cambia de lado. También en la Solicitud del Examen.
+- **De lo que viene después solo se dice cuánto queda,** sin nombrarlo: nada se destripa.
+- **Arreglado: la onda sísmica del mazo podía tirar el servidor** si había dos criaturas juntas.
+- **Arreglado: el Sello de Shu se perdía** al entrar en Zetsu o al dar un Golpe Perforante. Ahora es para siempre, como dice, y ese golpe con el Sello tarda en volver.
+
 ## [0.122.0] — 2026-12-31 — Las otras dos Calderas
 
 - **La tomada.** Una familia ha ocupado el pueblo y ha vuelto a encender las máquinas del sótano. Son veinte en cinco zonas: se les vence una a una, o se va a por quien manda. Por el río y en Zetsu se llega hasta abajo sin que te vean.

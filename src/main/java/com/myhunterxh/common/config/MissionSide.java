@@ -5,9 +5,9 @@ import net.neoforged.neoforge.common.TranslatableEnum;
 
 import java.util.Locale;
 
-/** Dónde va el panel de misiones. En el centro, arriba, dibujan otros mods lo que estás mirando: ahí no se pone nunca. */
+/** En qué lado va el panel de misiones. En el centro, arriba, dibujan otros mods lo que estás mirando: ahí no se pone nunca. */
 public enum MissionSide implements TranslatableEnum {
-    DERECHA, IZQUIERDA, NADA;
+    DERECHA, IZQUIERDA;
 
     public MissionSide next() { return values()[(ordinal() + 1) % values().length]; }
 

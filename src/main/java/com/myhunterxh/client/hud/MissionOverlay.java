@@ -1,5 +1,6 @@
 package com.myhunterxh.client.hud;
 
+import com.myhunterxh.client.ClientMissions;
 import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.party.ClientParty;
 import com.myhunterxh.client.screen.ContractScreen;
@@ -7,8 +8,11 @@ import com.myhunterxh.client.speech.SpeechOverlay;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.common.config.MissionSide;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.mission.Missions;
+import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.system.StarTrials;
 import com.myhunterxh.network.PhoneActionPacket;
 import com.myhunterxh.story.ExamKit;
 import com.myhunterxh.story.FirstStep;
@@ -34,7 +38,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * El panel de misiones: qué toca ahora, hacia dónde y el encargo que se lleva. La brújula va dentro. Nunca se pone arriba en el centro, que es donde otros
+ * El panel de misiones: qué toca ahora, o la que se haya elegido seguir en el Teléfono, hacia dónde y el encargo que se lleva. La brújula va dentro. Nunca se pone arriba en el centro, que es donde otros
  * mods enseñan el bloque o la criatura que se mira, y se encoge si alguien habla o hay otro panel debajo. El rumbo lo guarda el servidor:
  * {@link com.myhunterxh.phone.Compass}.
  */
@@ -88,7 +92,7 @@ public final class MissionOverlay implements LayeredDraw.Layer {
         MissionSide side = NenConfig.COMMON.missionPanel.get();
         onLeft = side == MissionSide.IZQUIERDA && !NamelessOverlay.isShown(mc);
         BlockPos goal = ClientNenData.gpsTarget();
-        View view = side == MissionSide.NADA ? null : view(mc, cap);
+        View view = NenConfig.COMMON.missionPanelOn.get() ? view(mc, cap) : null;
         if (goal == null && view == null) return;
 
         int x = onLeft ? MARGIN : g.guiWidth() - W - MARGIN, y = onLeft ? LEFT_TOP : RIGHT_TOP, room = floor(mc, g, delta, x) - y;
@@ -127,6 +131,8 @@ public final class MissionOverlay implements LayeredDraw.Layer {
         Component job = cap.hasMission() ? Missions.describeActive(cap) : null;
         int have = job == null ? 0 : ContractScreen.progress(cap), need = job == null ? 0 : ContractScreen.need(cap);
         String amount = have + "/" + need;
+        MissionLog.Entry pinned = ClientMissions.followed(cap);
+        if (pinned != null) return followed(mc, cap, pinned, job == null || pinned.kind() == MissionLog.Kind.JOB ? null : new Row(job, amount, have >= need));
         boolean first = !FirstStep.isOver(cap);
         StoryGuide.Step story = first ? null : ClientNenData.story();
         // Quien va por su cuenta no ve las primeras misiones aquí: las tiene en la Solicitud, por si quiere.
@@ -142,6 +148,15 @@ public final class MissionOverlay implements LayeredDraw.Layer {
         FirstStep now = FirstStep.current(cap);
         return new View(StoryGuide.EXAM, tr("first"), now.ordinal() + 1 + "/" + FirstStep.values().length, now.title(),
                 now.need() > 1 ? now.have(cap) + "/" + now.need() : "", List.of(), rows);
+    }
+
+    /** La que ha elegido: la próxima estrella, con lo que pide; de las demás, qué hay que hacer. */
+    private static View followed(Minecraft mc, INenCapability cap, MissionLog.Entry e, @Nullable Row job) {
+        List<Row> rows = new ArrayList<>();
+        HunterRank trial = e.kind() == MissionLog.Kind.STAR ? StarTrials.next(cap) : null;
+        if (trial != null) for (StarTrials.Task t : StarTrials.tasks(cap, trial)) rows.add(new Row(t.goal().what(), t.goal().amount(), t.goal().met()));
+        if (job != null) rows.add(job);
+        return new View(e.color(), e.title(), e.amount(), null, "", mc.font.getSplitter().splitLines(e.text(), W - 14, Style.EMPTY), rows);
     }
 
     /** Al cumplir una de las primeras, sale tachada un momento donde va el título. */

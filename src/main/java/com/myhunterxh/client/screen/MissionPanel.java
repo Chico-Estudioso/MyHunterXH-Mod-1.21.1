@@ -1,110 +1,126 @@
 package com.myhunterxh.client.screen;
 
+import com.myhunterxh.client.ClientMissions;
 import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.ui.GuiActor;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.common.config.MissionSide;
 import com.myhunterxh.common.config.NenConfig;
-import com.myhunterxh.common.registry.ModBlocks;
-import com.myhunterxh.common.registry.ModItems;
-import com.myhunterxh.mission.Missions;
+import com.myhunterxh.hatsu.MentorRank;
+import com.myhunterxh.mentor.Bonds;
+import com.myhunterxh.mission.MissionLog;
+import com.myhunterxh.mission.MissionLog.Entry;
+import com.myhunterxh.mission.MissionLog.Group;
+import com.myhunterxh.mission.MissionLog.Kind;
+import com.myhunterxh.mission.MissionLog.State;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.system.StarTrials;
+import com.myhunterxh.network.ClanActionPacket;
 import com.myhunterxh.network.PhoneActionPacket;
 import com.myhunterxh.phone.Visits;
 import com.myhunterxh.story.FirstStep;
-import com.myhunterxh.story.StoryGuide;
+import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/** La lista de misiones, igual en la Solicitud del Examen que en el Teléfono: lo que toca, el encargo que se lleva y las primeras, hechas o por hacer. */
+/** Cómo se ve la lista de misiones, igual en la Solicitud del Examen que en el Teléfono. Qué hay en ella lo dice {@link MissionLog}. */
 final class MissionPanel {
 
-    private enum Kind { STORY, JOB, NO_JOB, STAR, STEP }
-    private enum State { NOW, OPEN, DONE, LATER }
+    /** Lo que solo se puede abrir desde el Teléfono. */
+    record Doors(Runnable contacts, Runnable coliseum) {}
 
-    /** Una fila. {@code step} solo lo tienen las primeras misiones. */
-    private record Entry(Kind kind, @Nullable FirstStep step, State state, Component title, Component text, int have, int need, int color, boolean hidden) {
-        String amount() { return !hidden && need > 1 || kind == Kind.JOB ? have + "/" + need : ""; }
-    }
+    /** Una fila: el título de un apartado o una misión. */
+    private record Line(Group group, @Nullable Entry entry) {}
 
-    /** El recuadro del retrato. Con la lista de lo que hay que llevar debajo, más bajo. */
-    private static final int STAGE_H = 74, STAGE_LOW = 62, CYAN = 0xFF55CCFF;
+    /** El recuadro del retrato, y más bajo si debajo va una lista. */
+    private static final int STAGE_H = 74, STAGE_LOW = 62, STAGE_STAR = 48, CYAN = 0xFF55CCFF;
+    /** Lo que ocupa, abajo, el interruptor del panel. */
+    static final int FOOT = 28;
+    private static final int SIDE_W = 104;
+    /** Lo que vale la lista sin volver a mirarla: se pregunta por ella muchas veces en cada fotograma. */
+    private static final long FRESH = 100;
 
     private final NenScreen in;
-    /** Lo que se hace para ir a los contactos, o null si desde aquí no se puede. */
-    private final @Nullable Runnable contacts;
+    /** Null en la Solicitud, que es papel. */
+    private final @Nullable Doors doors;
     private final GuiActor actor = new GuiActor();
     private final ExamPanel exam;
+    private List<Line> lines = List.of();
+    private long read;
 
-    MissionPanel(NenScreen in, @Nullable Runnable contacts) {
+    MissionPanel(NenScreen in, @Nullable Doors doors) {
         this.in = in;
         this.exam = new ExamPanel(in);
-        this.contacts = contacts;
+        this.doors = doors;
     }
 
-    static Component tr(String key, Object... args) { return Component.translatable("mission.myhunterxh." + key, args); }
+    static Component tr(String key, Object... args) { return MissionLog.tr(key, args); }
 
     // ── La lista ──────────────────────────────────────────────────────────────
 
     /** Se lee en vivo: con la pantalla abierta cambian los metros, la caza y lo que se lleva encima. */
-    private static List<Entry> entries() {
-        INenCapability cap = ClientNenData.localPlayer();
-        List<Entry> out = new ArrayList<>();
-        if (cap == null) return out;
-        boolean over = FirstStep.isOver(cap);
-        FirstStep now = over ? null : FirstStep.current(cap);
-        StoryGuide.Step story = over ? ClientNenData.story() : null;
-        if (story != null) out.add(new Entry(Kind.STORY, null, State.NOW, Component.literal(story.title()), Component.literal(story.text()), 0, 1, story.color(), false));
-        if (cap.hasMission()) {
-            out.add(new Entry(Kind.JOB, null, State.OPEN, tr("job"), Missions.describeActive(cap), ContractScreen.progress(cap), ContractScreen.need(cap), ContractScreen.color(cap.getMissionType()), false));
-        } else if (cap.isNenUnlocked() && now != FirstStep.ENCARGO) {
-            out.add(new Entry(Kind.NO_JOB, null, State.LATER, tr("no_job"), tr("no_job.text"), 0, 1, NenScreen.OFF, false));
+    private List<Line> lines() {
+        long now = Util.getMillis();
+        if (now - read < FRESH && !lines.isEmpty()) return lines;
+        read = now;
+        List<Line> out = new ArrayList<>();
+        Group last = null;
+        for (Entry e : ClientMissions.all()) {
+            if (e.group() != last) out.add(new Line(last = e.group(), null));
+            out.add(new Line(last, e));
         }
-        HunterRank star = over ? StarTrials.next(cap) : null;
-        if (star != null) out.add(new Entry(Kind.STAR, null, State.OPEN, tr("star", star.getDisplayName()), tr("star.text"), 0, 1, NenScreen.GOLD, false));
-        for (FirstStep s : FirstStep.values()) {
-            State state = s.isDone(cap) ? State.DONE : s == now ? State.NOW : State.LATER;
-            // A quien no ha pasado el Examen no se le cuenta lo de después.
-            boolean hidden = !cap.isNenUnlocked() && s.ordinal() > FirstStep.EXAMEN.ordinal();
-            out.add(new Entry(Kind.STEP, s, state, hidden ? Component.literal("???") : s.title(), hidden ? tr("hidden") : s.text(cap), s.have(cap), s.need(),
-                    state == State.DONE ? NenScreen.GOOD : state == State.NOW ? StoryGuide.EXAM : NenScreen.OFF, hidden));
-        }
-        return out;
+        return lines = out;
     }
 
-    int count() { return entries().size(); }
+    int count() { return lines().size(); }
+
+    boolean isHead(int i) { return i < count() && lines().get(i).entry == null; }
 
     /** La fila de lo que toca ahora. */
     int now() {
-        List<Entry> all = entries();
-        for (int i = 0; i < all.size(); i++) if (all.get(i).state == State.NOW) return i;
+        List<Line> all = lines();
+        for (int i = 0; i < all.size(); i++) if (all.get(i).entry != null && all.get(i).entry.state() == State.NOW) return i;
         return 0;
     }
 
-    private static @Nullable Entry at(int i) {
-        List<Entry> all = entries();
-        return i < all.size() ? all.get(i) : null; // puede cumplirse con la pantalla abierta
+    int find(Kind kind) {
+        for (int i = 0; i < count(); i++) if (lines().get(i).entry != null && lines().get(i).entry.kind() == kind) return i;
+        return now();
     }
 
+    int find(FirstStep step) {
+        for (int i = 0; i < count(); i++) if (lines().get(i).entry != null && lines().get(i).entry.step() == step) return i;
+        return now();
+    }
+
+    private @Nullable Entry at(int i) { return i < count() ? lines().get(i).entry : null; }
+
     void row(GuiGraphics g, int i, int x, int y, int w, int h, boolean on, boolean hover) {
+        if (i >= count()) return;
+        Font font = Minecraft.getInstance().font;
+        int ty = y + h / 2 - 4;
         Entry e = at(i);
-        if (e == null) return;
-        var font = Minecraft.getInstance().font;
-        int ty = y + h / 2 - 4, right = font.width(e.amount());
-        NenScreen.cell(g, x, y, w, h, on, hover, e.color);
-        g.drawString(font, switch (e.state) { case DONE -> "✔"; case NOW -> "▶"; case OPEN -> "!"; case LATER -> "•"; }, x + 7, ty, e.color, false);
-        NenUI.fitText(g, font, e.title, x + 18, ty, w - 25 - right, on ? NenScreen.GOLD : e.state == State.LATER ? NenScreen.DIM : NenScreen.TEXT);
+        if (e == null) {
+            Component name = tr("group." + lines().get(i).group.name().toLowerCase(java.util.Locale.ROOT));
+            g.drawString(font, name, x + 2, ty + 2, NenScreen.EDGE, false);
+            g.fill(x + 8 + font.width(name), ty + 6, x + w, ty + 7, 0xFF3A3450);
+            return;
+        }
+        int right = font.width(e.amount());
+        NenScreen.cell(g, x, y, w, h, on, hover, e.color());
+        g.drawString(font, switch (e.state()) { case DONE -> "✔"; case NOW -> "▶"; case OPEN -> e.kind().group == Group.OPEN ? "!" : "•"; case LATER -> "•"; }, x + 7, ty, e.color(), false);
+        NenUI.fitText(g, font, e.title(), x + 18, ty, w - 25 - right, on ? NenScreen.GOLD : e.state() == State.LATER || e.state() == State.DONE ? NenScreen.DIM : NenScreen.TEXT);
         g.drawString(font, e.amount(), x + w - 5 - right, ty, NenScreen.DIM, false);
     }
 
@@ -115,39 +131,47 @@ final class MissionPanel {
         INenCapability cap = ClientNenData.localPlayer();
         Minecraft mc = Minecraft.getInstance();
         if (e == null || cap == null || mc.player == null) return;
-        if (e.step == FirstStep.EXAMEN && e.state != State.DONE) { // aquí cuentan más las pruebas que un retrato
-            exam.trials(g, x, in.lines(g, e.title, x, y, w, 1, NenScreen.GOLD) + 3, w, 36);
+        if (e.step() == FirstStep.EXAMEN && e.state() != State.DONE) { // aquí cuentan más las pruebas que un retrato
+            exam.trials(g, x, in.lines(g, e.title(), x, y, w, 1, NenScreen.GOLD) + 3, w, 36);
             return;
         }
-        boolean kit = e.step == FirstStep.EXAMINADOR && e.state == State.NOW;
-        int tall = kit ? STAGE_LOW : STAGE_H;
-        NenScreen.stage(g, x, y, w, tall, e.color);
-        boolean guided = canGuide(e);
-        int cx = guided ? x + w * 2 / 3 : x + w / 2;
+        boolean kit = isExaminer(e);
+        int tall = kit ? STAGE_LOW : e.kind() == Kind.STAR ? STAGE_STAR : STAGE_H;
+        NenScreen.stage(g, x, y, w, tall, e.color());
+        int cx = kit ? x + w * 2 / 3 : x + w / 2;
         picture(g, e, cap, cx, y, tall, mouseX, mouseY);
-        if (guided) compass(g, mc, x + w / 4, y + tall / 2, tall / 2 - 13);
-        int ty = in.lines(g, e.title, x, y + tall + 6, w, 2, e.state == State.LATER ? NenScreen.TEXT : NenScreen.GOLD) + 3;
-        if (e.kind == Kind.STAR) {
-            HunterRank star = StarTrials.next(cap);
-            if (star != null) for (StarTrials.Task t : StarTrials.tasks(cap, star)) ty = in.need(g, t.goal().what(), t.goal().amount(), t.goal().met(), x, ty, w);
-            in.lines(g, e.text, x, ty + 3, w, 2, NenScreen.DIM);
+        if (kit) compass(g, mc, x + w / 4, y + tall / 2, tall / 2 - 13);
+        int ty = in.lines(g, e.title(), x, y + tall + 6, w, 2, e.state() == State.LATER ? NenScreen.TEXT : NenScreen.GOLD) + 3;
+        if (e.kind() == Kind.STAR) {
+            star(g, e, cap, x, ty, w);
             return;
         }
-        ty = in.lines(g, e.text, x, ty, w, kit ? 3 : 6, NenScreen.TEXT) + 4;
+        ty = in.lines(g, e.text(), x, ty, w, kit ? 3 : 5, NenScreen.TEXT) + 4;
         if (kit) exam.kit(g, mc.player, x, ty, w);
-        else if (e.need > 1 && e.state != State.LATER) NenScreen.bar(g, x, ty, w, 6, e.have / (float) e.need, e.color);
-        if (e.kind == Kind.JOB) in.lines(g, Component.translatable("screen.myhunterxh.phone.contract." + ("mafia_caza".equals(cap.getMissionType()) ? "mafia" : "back")), x, ty + 11, w, 2, NenScreen.DIM);
+        else if (e.need() > 1 && e.state() != State.LATER) NenScreen.bar(g, x, ty, w, 6, e.have() / (float) e.need(), e.color());
+        if (e.kind() == Kind.JOB) in.lines(g, Component.translatable("screen.myhunterxh.phone.contract." + ("mafia_caza".equals(cap.getMissionType()) ? "mafia" : "back")), x, ty + 11, w, 2, NenScreen.DIM);
+    }
+
+    /** La experiencia que pide y, si tiene prueba, cada cosa de la prueba. */
+    private void star(GuiGraphics g, Entry e, INenCapability cap, int x, int y, int w) {
+        HunterRank trial = StarTrials.next(cap);
+        int xp = trial == null ? e.need() : trial.getXpThreshold(), have = Math.min(cap.getHunterXP(), xp);
+        y = in.need(g, tr("xp"), have + "/" + xp, have >= xp, x, y, w);
+        if (trial != null) for (StarTrials.Task t : StarTrials.tasks(cap, trial)) y = in.need(g, t.goal().what(), t.goal().amount(), t.goal().met(), x, y, w);
+        in.lines(g, e.text(), x, y + 3, w, 2, NenScreen.DIM);
     }
 
     /** Quién o qué es: una persona, un enemigo o un objeto. */
     private void picture(GuiGraphics g, Entry e, INenCapability cap, int cx, int y, int tall, int mouseX, int mouseY) {
-        String who = switch (e.kind) {
+        String who = switch (e.kind()) {
             case JOB -> ContractScreen.targets(cap).stream().findFirst().orElse("");
-            case STEP -> e.hidden ? "" : face(e.step, cap);
+            case STEP -> e.hidden() ? "" : face(e.step(), cap);
+            case LESSONS -> java.util.Arrays.stream(MentorRank.values()).flatMap(r -> Bonds.known(cap, r)).findFirst().map(t -> t.id).orElse("");
             default -> "";
         };
         if (!who.isEmpty() && actor.render(g, who, cx - 40, y + 3, cx + 40, y + tall - 2, mouseX, mouseY)) return;
-        NenScreen.showcase(g, icon(e, cap), cx, y + tall / 2, 40, e.color);
+        ItemStack icon = e.kind() == Kind.JOB ? ContractScreen.icon(cap) : e.icon().get();
+        NenScreen.showcase(g, icon, cx, y + tall / 2, Math.min(40, tall - 12), e.color());
     }
 
     private static String face(FirstStep step, INenCapability cap) {
@@ -160,25 +184,9 @@ final class MissionPanel {
         };
     }
 
-    private static ItemStack icon(Entry e, INenCapability cap) {
-        return switch (e.kind) {
-            case JOB -> ContractScreen.icon(cap);
-            case NO_JOB -> new ItemStack(Items.PAPER);
-            case STAR -> new ItemStack(ModItems.STAR_FRAGMENT.get());
-            case STORY -> new ItemStack(Items.WRITABLE_BOOK);
-            case STEP -> new ItemStack(e.hidden ? ModItems.EXAM_SHEET.get() : switch (e.step) {
-                case COPA -> ModItems.SILVER_CUP_LEAF.get();
-                case ENCARGO -> ModBlocks.MISSION_BOARD.get().asItem();
-                case NIVEL -> ModItems.NEN_BOOK.get();
-                case ESTRELLA -> ModItems.STAR_FRAGMENT.get();
-                default -> ModItems.EXAM_SHEET.get();
-            });
-        };
-    }
-
     // ── La brújula ────────────────────────────────────────────────────────────
 
-    private static boolean canGuide(Entry e) { return e.step == FirstStep.EXAMINADOR && e.state == State.NOW; }
+    private static boolean isExaminer(Entry e) { return e.step() == FirstStep.EXAMINADOR && e.state() == State.NOW; }
 
     private static boolean isGoing() { return ClientNenData.gpsTarget() != null; }
 
@@ -202,30 +210,92 @@ final class MissionPanel {
 
     // ── Botones ───────────────────────────────────────────────────────────────
 
+    /** Lo que se puede hacer con la misión elegida: ir a donde se hace y llevarla en pantalla. */
     List<NenScreen.Act> acts(int i, int x, int y, int w) {
         List<NenScreen.Act> out = new ArrayList<>();
         Entry e = at(i);
         Minecraft mc = Minecraft.getInstance();
-        if (e == null || mc.level == null) return out;
+        INenCapability cap = ClientNenData.localPlayer();
+        if (e == null || cap == null || mc.level == null) return out;
         int half = (w - 4) / 2;
-        boolean signal = Visits.hasSignal(mc.level), job = e.kind == Kind.NO_JOB || e.step == FirstStep.ENCARGO && e.state == State.NOW;
-        if (canGuide(e) && isGoing()) {
-            out.add(new NenScreen.Act(tr("unmark"), x, y, half, 18, true, () -> {
-                ClientNenData.clearGpsTarget();
-                send("gps:off");
-            }));
-        } else if (canGuide(e) || job) {
-            out.add(new NenScreen.Act(tr(job ? "find_board" : "mark"), x, y, half, 18, signal, () -> send(job ? "gps:post" : "gps:examiner")));
-        } else if (contacts != null && e.state == State.NOW && (e.kind == Kind.STORY || e.step == FirstStep.HATSU || e.step == FirstStep.GON || e.step == FirstStep.NETERO)) {
-            out.add(new NenScreen.Act(tr("contacts"), x, y, half, 18, true, contacts));
+        go(e, mc, x, y, half, out);
+        if (doors == null) {
+            out.add(side(out.isEmpty() ? x : x + half + 4, y, out.isEmpty() ? w : half));
+            return out;
         }
-        MissionSide side = NenConfig.COMMON.missionPanel.get();
-        out.add(new NenScreen.Act(tr("panel", side.getTranslatedName()), out.isEmpty() ? x : x + half + 4, y, out.isEmpty() ? w : half, 18, true, () -> {
-            NenConfig.COMMON.missionPanel.set(side.next());
-            NenConfig.COMMON.missionPanel.save();
+        boolean story = e.kind() == Kind.STORY || e.kind() == Kind.STEP && e.state() == State.NOW;
+        if (!story && !e.kind().canFollow() || e.state() == State.DONE) return out;
+        // Si no se sigue ninguna, en pantalla va la historia.
+        Entry pinned = ClientMissions.followed(cap);
+        boolean shown = story ? pinned == null : pinned != null && pinned.kind() == e.kind();
+        out.add(new NenScreen.Act(tr(shown ? "followed" : "follow"), out.isEmpty() ? x : x + half + 4, y, out.isEmpty() ? w : half, 18, !shown, () -> {
+            cap.setFollowed(story ? "" : e.kind().id()); // el servidor lo repite enseguida
+            send("follow:" + (story ? "none" : e.kind().id()));
         }));
         return out;
     }
 
+    private void go(Entry e, Minecraft mc, int x, int y, int w, List<NenScreen.Act> out) {
+        boolean signal = Visits.hasSignal(mc.level), now = e.state() == State.NOW;
+        if (isExaminer(e) && isGoing()) {
+            out.add(new NenScreen.Act(tr("unmark"), x, y, w, 18, true, () -> {
+                ClientNenData.clearGpsTarget();
+                send("gps:off");
+            }));
+        } else if (isExaminer(e)) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, signal, () -> send("gps:examiner")));
+        else if (e.kind() == Kind.NO_JOB || e.step() == FirstStep.ENCARGO && now) out.add(new NenScreen.Act(tr("find_board"), x, y, w, 18, signal, () -> send("gps:post")));
+        else if (e.kind() == Kind.HAPPENING) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, true, () -> send("gps:happening")));
+        else if (e.kind() == Kind.CALDERA) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, signal, () -> send("gps:caldera")));
+        if (doors == null || !out.isEmpty()) return;
+        boolean call = now && (e.kind() == Kind.STORY || e.step() == FirstStep.HATSU || e.step() == FirstStep.GON || e.step() == FirstStep.NETERO);
+        if (call || e.kind() == Kind.LESSONS) out.add(new NenScreen.Act(tr("contacts"), x, y, w, 18, true, doors.contacts));
+        else if (e.kind() == Kind.COLISEUM) out.add(new NenScreen.Act(tr("open.coliseum"), x, y, w, 18, true, doors.coliseum));
+        else if (e.kind() == Kind.CLAN) out.add(new NenScreen.Act(Component.translatable("screen.myhunterxh.phone.card.own_clan"), x, y, w, 18, true, () -> PacketDistributor.sendToServer(new ClanActionPacket("open"))));
+        else if (e.kind() == Kind.POINTS) out.add(open(mc, "open.card", x, y, w, new HunterCardScreen()));
+        else if (e.kind() == Kind.HUNT) out.add(open(mc, "open.hunt", x, y, w, new HuntBookScreen()));
+        else if (e.kind() == Kind.STAR && StarTrials.next(ClientNenData.localPlayer()) != null) out.add(open(mc, "open.star", x, y, w, new StarTrialScreen(in)));
+    }
+
+    private static NenScreen.Act open(Minecraft mc, String key, int x, int y, int w, Screen screen) {
+        return new NenScreen.Act(tr(key), x, y, w, 18, true, () -> mc.setScreen(screen));
+    }
+
     private static void send(String action) { PacketDistributor.sendToServer(new PhoneActionPacket(action)); }
+
+    // ── El panel de la pantalla ───────────────────────────────────────────────
+
+    static boolean isPanelOff() { return !NenConfig.COMMON.missionPanelOn.get(); }
+
+    static void flipPanel() {
+        NenConfig.COMMON.missionPanelOn.set(isPanelOff());
+        NenConfig.COMMON.missionPanelOn.save();
+    }
+
+    private static NenScreen.Act side(int x, int y, int w) {
+        MissionSide side = NenConfig.COMMON.missionPanel.get();
+        return new NenScreen.Act(tr("side", side.getTranslatedName()), x, y, w, 18, !isPanelOff(), () -> {
+            NenConfig.COMMON.missionPanel.set(side.next());
+            NenConfig.COMMON.missionPanel.save();
+        });
+    }
+
+    /** Abajo, a todo lo ancho: encender o apagar el panel. El lado va al final, como botón. */
+    void foot(GuiGraphics g, int x, int y, int w, int mouseX, int mouseY) {
+        Font font = Minecraft.getInstance().font;
+        boolean off = isPanelOff();
+        g.fill(x, y + 3, x + w, y + 4, 0xFF3A3450);
+        g.drawString(font, tr("panel"), x + 2, y + 13, NenScreen.TEXT, false);
+        int px = pillX(x);
+        PickScreen.pill(g, px, y + 12, off, overPill(x, y, mouseX, mouseY));
+        g.drawString(font, tr(off ? "panel.off" : "panel.on"), px + PickScreen.PILL + 5, y + 13, off ? NenScreen.BAD : NenScreen.GOOD, false);
+    }
+
+    private static int pillX(int x) { return x + 8 + Minecraft.getInstance().font.width(tr("panel")); }
+
+    /** Vale también pinchar en lo que pone al lado. */
+    static boolean overPill(int x, int y, double mx, double my) {
+        return mx >= x && mx < pillX(x) + PickScreen.PILL + 5 + Minecraft.getInstance().font.width(tr("panel.off")) + 4 && my >= y + 7 && my < y + 27;
+    }
+
+    static NenScreen.Act footSide(int x, int y, int w) { return side(x + w - SIDE_W, y + 7, SIDE_W); }
 }

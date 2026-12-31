@@ -53,7 +53,7 @@ public final class NenClientGameEvents {
     @SubscribeEvent
     public static void onLeave(final ClientPlayerNetworkEvent.LoggingOut event) {
         ClientNenData.clearGpsTarget();
-        ClientNenData.setStory("");
+        ClientNenData.setStory(null);
         com.myhunterxh.client.hud.MissionOverlay.forget();
     }
 

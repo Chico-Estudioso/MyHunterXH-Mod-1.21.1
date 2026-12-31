@@ -181,7 +181,8 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 - **Examen de Cazador** ✅: `HunterExam`, `ExamPhase`, `ExamArena`, `PersonalityTest`, `QuestionBank`.
 - **Misiones en pantalla y consejos del Examen** 🟡 (#346), **sin confirmar en juego**:
   - `story/FirstStep`: las nueve primeras misiones, en orden, con lo que llevas de cada una. `StoryGuide` las usa para el primer arco.
-  - `client/hud/MissionOverlay`: el panel, con la brújula dentro. Se aparta de los otros paneles y lo coloca el ajuste `visuals_3d.mission_panel`.
+  - `mission/MissionLog`: la lista entera, de la historia a lo que se hace cuando se quiere, y qué se puede seguir. La pantalla la monta con `client/ClientMissions`; lo que solo sabe el servidor (la historia, el clan y si te han hablado de la Caldera) llega por `StoryStepPacket`.
+  - `client/hud/MissionOverlay`: el panel, con la brújula dentro. Enseña la historia, o la misión que se haya elegido. Se aparta de los otros paneles. Se enciende y se cambia de lado en la pestaña Misiones del Teléfono, o con `visuals_3d.mission_panel_on` y `visuals_3d.mission_panel`.
   - `items/ExamSheetItem`: la Solicitud del Examen. Abre `MissionsScreen`, que comparte lista y botones con el Teléfono (`MissionPanel`).
   - `story/ExamKit`: qué equipo se recomienda y cómo de preparado vas. Lo enseñan la Solicitud y el Examinador (`ExamBriefScreen`).
   - `ExamCheck` juega el Examen entero en la CI con cada equipo y falla si el consejo deja de ser verdad: líneas `EXAMEN`.

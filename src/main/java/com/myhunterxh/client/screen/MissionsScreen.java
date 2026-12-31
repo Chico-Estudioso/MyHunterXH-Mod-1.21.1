@@ -18,12 +18,13 @@ public final class MissionsScreen extends PickScreen {
 
     /** Abierta por una de las primeras misiones. */
     public MissionsScreen at(FirstStep step) {
-        select(missions.count() - FirstStep.values().length + step.ordinal());
+        select(missions.find(step));
         return this;
     }
 
     @Override protected int listW() { return 186; }
     @Override protected int count() { return missions.count(); }
+    @Override protected boolean isHead(int i) { return missions.isHead(i); }
     @Override protected void row(GuiGraphics g, int i, int x, int y, int w, int h, boolean on, boolean hover) { missions.row(g, i, x, y, w, h, on, hover); }
 
     @Override
@@ -31,4 +32,11 @@ public final class MissionsScreen extends PickScreen {
 
     @Override
     protected List<Act> acts() { return missions.acts(sel, detailX(), listY() + bodyH() - 18, detailW()); }
+
+    // El panel de la pantalla se enciende y se apaga aquí también.
+    @Override protected boolean hasSwitch() { return true; }
+    @Override protected boolean isSwitchOff() { return MissionPanel.isPanelOff(); }
+    @Override protected Component switchText() { return MissionPanel.tr("panel.short"); }
+    @Override protected Component switchTip() { return MissionPanel.tr("panel.tip"); }
+    @Override protected void flipSwitch() { MissionPanel.flipPanel(); }
 }

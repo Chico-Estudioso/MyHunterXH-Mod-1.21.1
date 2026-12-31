@@ -2,6 +2,10 @@ package com.myhunterxh.story;
 
 import com.myhunterxh.boss.BossDef;
 import com.myhunterxh.boss.Bosses;
+import com.myhunterxh.caldera.Towns;
+import com.myhunterxh.company.Advice;
+import com.myhunterxh.company.Clan;
+import com.myhunterxh.company.Clans;
 import com.myhunterxh.dimension.continent.Realm;
 import com.myhunterxh.expedition.ActFour;
 import com.myhunterxh.expedition.Districts;
@@ -17,6 +21,7 @@ import com.myhunterxh.prestige.Offering;
 import com.myhunterxh.prestige.PrestigeState;
 import com.myhunterxh.story.underworld.UnderworldChapter;
 import com.myhunterxh.story.underworld.UnderworldEnding;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -223,14 +228,21 @@ public final class StoryGuide {
     }
 
     /** Lo último que se le ha mandado a cada pantalla. */
-    private static final Map<UUID, String> SHOWN = new HashMap<>();
+    private static final Map<UUID, StoryStepPacket> SHOWN = new HashMap<>();
+    private static final StoryStepPacket NOTHING = new StoryStepPacket("", CommonComponents.EMPTY, false);
+    /** Cada cuántos segundos se le vuelve a preguntar a la Sede: hay que mirar a toda su gente. */
+    private static final int ASK_CLAN = 5;
 
-    /** Para el panel de misiones: lo que toca, cuando cambia. Las primeras las sabe la pantalla sola. */
+    /** Para la lista de misiones: lo que la pantalla no sabe sola, cuando cambia. Las primeras misiones sí las sabe. */
     private static void show(ServerPlayer p, INenCapability cap) {
-        if (FirstStep.isOver(cap)) {
-            String step = encode(cap);
-            if (!step.equals(SHOWN.put(p.getUUID(), step))) PacketDistributor.sendToPlayer(p, new StoryStepPacket(step));
-        }
+        StoryStepPacket before = SHOWN.getOrDefault(p.getUUID(), NOTHING);
+        Clan clan = Clans.of(p.server).owned(p);
+        Component advice = clan == null ? CommonComponents.EMPTY
+                : before.clan().getString().isEmpty() || p.server.getTickCount() / 20 % ASK_CLAN == 0 ? Advice.next(clan, cap, p.getInventory()).text() : before.clan();
+        StoryStepPacket now = new StoryStepPacket(FirstStep.isOver(cap) ? encode(cap) : "", advice, Towns.isTold(p));
+        if (now.equals(before)) return;
+        SHOWN.put(p.getUUID(), now);
+        PacketDistributor.sendToPlayer(p, now);
     }
 
     static void forget(ServerPlayer p) { SHOWN.remove(p.getUUID()); }

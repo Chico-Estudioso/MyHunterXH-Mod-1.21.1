@@ -6,6 +6,8 @@ import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.mentor.Teacher;
+import com.myhunterxh.mission.MissionLog;
+import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.HeavensArena;
 import com.myhunterxh.party.Parties;
 import com.myhunterxh.story.IntroSequence;
@@ -58,6 +60,7 @@ public final class PhoneLogic {
                 if (t != null) Visits.call(sp, t);
             }
             case "gps" -> locate(sp, parts[1]);
+            case "follow" -> follow(sp, parts[1]);
             case "party" -> Parties.handle(sp, parts[1]);
             case "coliseum" -> {
                 if (parts[1].equals("fight")) HeavensArena.requestBout(sp);
@@ -65,6 +68,13 @@ public final class PhoneLogic {
             }
             default -> { }
         }
+    }
+
+    /** Qué misión se lleva en pantalla. Con cualquier otra cosa, la de la historia. */
+    private static void follow(ServerPlayer sp, String mission) {
+        MissionLog.Kind kind = MissionLog.Kind.byId(mission);
+        NenCapabilityProvider.get(sp).setFollowed(kind != null && kind.canFollow() ? mission : "");
+        NenCapabilityProvider.sync(sp);
     }
 
     private static Component gps(String key, Object... args) { return Component.translatable("phone.myhunterxh.gps." + key, args); }
