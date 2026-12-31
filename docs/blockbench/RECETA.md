@@ -148,6 +148,8 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 | Las alas, al cerrarse delante, eran un tablón visto de canto | Giraban tumbadas | Primero se cuelga la piel (giro en x) y luego se lleva el ala delante (y). La muñeca y la mano se cierran en z |
 | El cuello llega y la cabeza se queda mirando al suelo | En un mordisco, cada junta iba más tarde que la anterior | En el golpe, todas a la vez; el retraso, solo en lo lento |
 | Lo que brilla no se nota | Rodeado de piezas igual de claras | Oscurecer lo de alrededor |
+| Varios cuellos se leen como un bulto | Están a la misma altura y del mismo gris que el cuerpo | Cada uno con su altura y su lado, cuerpo oscuro y cabezas claras. Mirar la silueta en negro |
+| La cola se clava en el suelo al levantarse de manos | Sus giros se sumaban a los del cuerpo | Con `serpiente.js` también en la cola: se cuenta desde el suelo |
 | Al cambiar de paso, un salto | GeckoLib multiplica la velocidad por todo el tiempo que lleva | `PacedController` |
 | El juego se cerraba al dibujar la silueta del paso atrás | El dibujo de GeckoLib usa siempre su propio búfer | `defaultRender` con el que dan |
 | Fotos con el menú de pausa delante | La ventana perdió el foco | `pauseOnLostFocus = false`, y las fotos, en la nube |
@@ -162,7 +164,7 @@ En este orden, por parecido. La frase es el punto de partida, no algo cerrado.
 | ✔ | Dragón | `cuatro_patas.js` y `alas_membrana.js` | Alas de membrana, cuernos y cola larga con púas | Pesado y lento. Las patas no se mueven del sitio: pega con el cuello y con la cola |
 | ✔ | Cerbero | `cuatro_patas.js` | Tres cabezas a distinta altura, hombros anchos | Cada cabeza va a lo suyo. Muerden una detrás de otra |
 | ✔ | Kukulkán | `serpiente.js` | Larguísima, con corona de plumas | Una ola que no para. Se enrosca y sale recta |
-| 5 | Hidra | `serpiente.js` sobre `cuatro_patas.js` | Un abanico de cuellos | Cuellos a destiempo; si uno pega, otro vigila |
+| ✔ | Hidra | `serpiente.js` sobre `cuatro_patas.js` | Un abanico de cuellos | Cuellos a destiempo; si uno pega, otro vigila |
 | 6 | Kraken | `serpiente.js`, tentáculos en corro | Cabeza en punta y brazos por todas partes | Los brazos tantean; agarra y aplasta |
 | 7 | Fénix | Alas y cola, sin patas de delante | Cola de cintas más larga que el cuerpo | Flota. Se deja caer y vuelve a subir |
 | 8 | Bloop | Cuerpo propio | Una boca que ocupa medio cuerpo | Lento, hasta que abre la boca |

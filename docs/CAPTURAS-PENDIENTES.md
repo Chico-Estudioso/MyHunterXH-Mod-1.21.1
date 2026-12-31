@@ -236,6 +236,23 @@ Hay que colocarse a mano, o añadirlas a `beast(…)` en `client/dev/ClientCheck
 | Cambiar de dimensión y morir, fundido | Con el comando y un portal | Las piezas siguen ahí al llegar y no se quedan puestas al morir | ⬜ |
 | No patina | Mirar al Pegaso seguir a alguien andando y corriendo | Las pezuñas no resbalan en el suelo | ⬜ |
 
+## Hidra
+
+Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelta](img/modelo-hidra.png) y [fundida](img/modelo-hidra-fusion.png). Trabajo **`cliente (bestias)`**.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `bestia-hidra-aparece`, `-se-abre`, `-quieta` | Se cuentan las cinco cabezas, cada una a su altura, y caben en la foto | ⬜ |
+| `bestia-hidra-corre` | Los cuellos van tendidos hacia delante y los pies pisan | ⬜ |
+| `bestia-hidra-ataca-1` a `-8` | Se recogen con las aletas abiertas **antes** de que el enemigo se ponga rojo. Muerden tres, y una mira hacia atrás | ⬜ |
+| `bestia-hidra-fundirse-…` (seis) | Se abre como una flor, te muerden las cinco y las cuatro te van saliendo de la espalda | ⬜ |
+| `bestia-hidra-delante`, `-detras` | Se te ve la cara bajo los colmillos. Los cuellos nacen de la espalda y no atraviesan los hombros | ⬜ |
+| `bestia-hidra-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, el pecho ni los brazos | ⬜ |
+| `bestia-hidra-aire-1`, `-aire-2` | Las cuatro se abren en abanico y la cola se tiende | ⬜ |
+| `bestia-hidra-rafaga-…` (seis), `-vuelve` | Muerden por turnos, al final las cinco, y al acabar no queda ninguna bestia suelta | ⬜ |
+| `bestia-hidra-manos`, `-manos-golpe-1`, `-golpe-2` | Los colmillos de los nudillos, desde tus ojos, no tapan la mira | ⬜ |
+| `bestia-hidra-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | ⬜ |
+
 ## Kukulkán
 
 Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-kukulkan.png) y [fundido](img/modelo-kukulkan-fusion.png). Trabajo **`cliente (bestias)`**.
@@ -300,7 +317,7 @@ Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-gri
 | `bestia-grifo-delante`, `-detras` | Se te ve la cara por debajo del pico. Las dos piernas se distinguen | ⬜ repetir |
 | `bestia-grifo-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, las garras ni las zarpas | ⬜ repetir |
 | `bestia-grifo-aire-1`, `-aire-2` | Las alas se abren y baten | ⬜ repetir |
-| `bestia-grifo-rafaga-…` (seis), `-vuelve` | Araña por delante, con las dos garras, y al acabar no queda ninguna bestia suelta | ⬜ repetir |
+| `bestia-grifo-rafaga-…` (seis), `-vuelve` | Araña por delante, con las dos garras, y al acabar no queda ninguna bestia suelta | 👁️ |
 | `bestia-grifo-manos`, `-manos-golpe-1`, `-golpe-2` | Las dos garras, desde tus ojos, no tapan la mira | 👁️ |
 | `bestia-grifo-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | 👁️ |
 

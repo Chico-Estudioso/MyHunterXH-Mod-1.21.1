@@ -105,6 +105,27 @@
       { "id": "rush", "texto": "rush", "giro": 30, "picado": 10, "alto": 3.8 }
     ]
   },
+  "hidra": {
+    "titulo": "Hidra, la bestia suelta", "color": "5FB83A", "centro": [0, 20, 4], "alto": 4.6, "jugador": [-28, -20],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: cada una a lo suyo, y de golpe las cinco miran al mismo sitio", "giro": 35, "alto": 4 },
+      { "id": "walk", "texto": "walk: anda como un lagarto pesado; los cuellos, a destiempo", "alto": 5.2, "centro": [0, 18, 4] },
+      { "id": "run", "texto": "run", "alto": 5.4, "centro": [0, 16, 0] },
+      { "id": "attack", "texto": "attack: se recogen con las aletas abiertas (aviso). Muerden tres seguidas; una mira a la espalda y la joven bufa", "tiempos": [0, 0.16, 0.32, 0.42, 0.5, 0.58, 0.7, 0.86], "giro": 40, "centro": [0, 16, -6], "alto": 4.6 },
+      { "id": "cast", "texto": "cast: hunden la cabeza (aviso) y se abren en abanico, escupiendo", "tiempos": [0, 0.2, 0.44, 0.56, 0.62, 0.76, 0.96, 1.2], "giro": 35, "centro": [0, 20, -4], "alto": 4.6 },
+      { "id": "rush", "texto": "rush: muerde una cada 0,15 s; al final, las cinco a la vez", "tiempos": [0, 0.06, 0.21, 0.36, 0.51, 0.66, 1.33, 1.44], "giro": 50, "centro": [0, 28, -8], "alto": 5.4 },
+      { "id": "fuse", "texto": "fuse: se levanta, se abre como una flor, salta y las cinco se cierran sobre ti", "tiempos": [0, 0.16, 0.32, 0.5, 0.66, 0.78, 0.88, 0.96], "giro": 45, "centro": [0, 24, -14], "alto": 6 }
+    ]
+  },
+  "hidra_fusion": {
+    "titulo": "Hidra, fundida contigo", "color": "5FB83A", "centro": [0, 22, 2], "alto": 3.9,
+    "animaciones": [
+      { "id": "fuse", "texto": "fuse, el segundo 1 en adelante: te muerden, te doblas y las cuatro te van saliendo de la espalda", "tiempos": [0.9, 1.06, 1.2, 1.3, 1.44, 1.56, 1.76, 2.0], "giro": 30, "picado": 10, "alto": 4.2 },
+      { "id": "idle", "texto": "idle: cada una mira a un sitio, y de golpe las cuatro al mismo", "giro": 30, "picado": 12, "alto": 3.8 },
+      { "id": "air", "texto": "air", "giro": 150, "picado": 14, "alto": 4 },
+      { "id": "rush", "texto": "rush: muerden de dos en dos", "giro": 40, "picado": 10, "alto": 3.8 }
+    ]
+  },
   "cuadrupedo_alas": {
     "titulo": "Plantilla: cuatro patas con alas", "centro": [-4, 23, 0], "alto": 4.0, "jugador": [-32, -6],
     "animaciones": [{ "id": "idle", "texto": "idle", "giro": 35 }, { "id": "walk", "texto": "walk" }, { "id": "run", "texto": "run" }, { "id": "attack", "texto": "attack", "tiempos": [0, 0.1, 0.22, 0.33, 0.39, 0.42, 0.56, 0.8], "centro": [0, 26, -4] },

@@ -26,9 +26,11 @@ habilidad nata, cuando el autor apruebe la primera bestia.
 - Al fundirse contigo te muerde la cabeza y los dos brazos. Te quedas con la de en medio por yelmo y una cabeza en cada puño, y aulláis los tres.
 - **El Kukulkán** ya tiene cuerpo: una serpiente larguísima que no pisa el suelo, enroscada en el aire, con una corona de plumas que abre y cierra. Se aprieta como un muelle y sale recta como una lanza.
 - Al fundirse contigo te rodea entero y aprieta. Al abrir los brazos se te abre un penacho como un sol, con su cuerpo a la cintura y plumas en los antebrazos.
+- **La Hidra** ya tiene cuerpo: baja y ancha, con patas cortas, cola de tritón y cinco cuellos en abanico. Dos le salen del mismo muñón: donde le cortaron uno, crecieron dos. Muerden tres, y siempre queda otra mirando a la espalda.
+- Al fundirse contigo se abre como una flor y te muerden las cinco a la vez. Una se te queda de yelmo y las otras cuatro te van saliendo de la espalda, vivas.
 - Mientras llevas puesta la cabeza de tu bestia, el casco de debajo no se dibuja. Sigue protegiendo igual.
 - No cambian el daño, las recargas ni a quién dan. Con `visuals_3d` apagado se ven como antes.
-- Todavía no se eligen al renacer: se prueban con `/hxh fusion <cuál> 100` (`grifo`, `dragon`, `cerbero` o `kukulkan`), y la J.
+- Todavía no se eligen al renacer: se prueban con `/hxh fusion <cuál> 100` (`grifo`, `dragon`, `cerbero`, `kukulkan` o `hidra`), y la J.
 
 ## [0.116.0] — 2026-12-31 — Lo que llevas en la sangre
 
