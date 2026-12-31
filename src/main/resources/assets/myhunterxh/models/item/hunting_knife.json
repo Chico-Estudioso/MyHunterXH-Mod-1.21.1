@@ -1,6 +1,15 @@
 {
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "myhunterxh:item/hunting_knife"
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "myhunterxh:item/held/hunting_knife"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/handheld",
+      "textures": {
+        "layer0": "myhunterxh:item/hunting_knife"
+      }
+    }
   }
 }

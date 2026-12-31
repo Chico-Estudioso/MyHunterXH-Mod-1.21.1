@@ -451,6 +451,7 @@ public final class ClientCheck {
         if (does("guaridas") || does("bestias")) for (Pair pair : Pair.values()) if (BeastForm.of(pair) != null) beast(mc, pair);
         if (does("guaridas")) {
             auras(mc);
+            HeldCheck.plan(mc);
             fusion(mc);
             elements(mc);
             group(mc);
@@ -664,7 +665,7 @@ public final class ClientCheck {
     }
 
     /** Mira de {@code eye} a {@code look}, contados desde {@code home}. */
-    private static void watch(Minecraft mc, Vec3 home, double[] eye, double[] look) {
+    static void watch(Minecraft mc, Vec3 home, double[] eye, double[] look) {
         outside(mc, 0, 1, 1);
         Vec3 at = home.add(eye[0], eye[1] - camera.getEyeHeight(), eye[2]), to = home.add(look[0], look[1], look[2]).subtract(home.add(eye[0], eye[1], eye[2]));
         float yaw = (float) Math.toDegrees(Math.atan2(-to.x, to.z));
@@ -3057,7 +3058,7 @@ public final class ClientCheck {
         CastPoses.receive(new CastPosePacket(mc.player.getId(), phase, focus, type, type.getColor(), ticks, ""));
     }
 
-    private static void inside(Minecraft mc) {
+    static void inside(Minecraft mc) {
         mc.options.hideGui = false; // con la interfaz oculta no se dibujan las manos
         mc.getToasts().clear();
         mc.options.setCameraType(CameraType.FIRST_PERSON);
