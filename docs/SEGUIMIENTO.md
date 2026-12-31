@@ -499,7 +499,7 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | HV3 | Lote 3: lo que se lanza (14) | 🔀 Aprobado por el autor y en `main` (#339) |
 | HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | 🔀 Aprobado por el autor y en `main` (#340) |
 | HV5 | Lote 5: agujas, hilos y lo que engaña (15) | 🔀 #342, en borrador. En el juego; falta el visto bueno del autor para juntarlo |
-| HV6 | Lote 6: los seis de nacimiento | ⬜ |
+| HV6 | Lote 6: los seis de nacimiento | 🟡 Los seis, dibujados fuera del juego en `claude/blockbench-hatsus-lote6`. Falta el visto bueno del autor, pasar los modelos por Blockbench y meterlos |
 
 
 
@@ -891,6 +891,13 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — El lote 6, dibujado
+
+- **Hecho:** los seis de nacimiento, dibujados fuera del juego y enseñados al autor en lámina y vídeo. **No están en el juego**, y sus modelos aún no han pasado por Blockbench.
+- **Como los de Avanzado:** no tienen rango, así que van en ese escalón. En la lámina llevan su raza en vez del tipo.
+- **Decidido:** la sangre es roja sea cual sea el color del aura de quien la usa.
+- **Hará falta al meterlos:** un gesto nuevo para el Aullido (la cabeza hacia atrás), y que el servidor diga cómo se usa el Control de sangre (aro de espinas o barrena).
 
 ### 2026-12-31 — El lote 5, en el juego (#342), y el 4 en `main`
 

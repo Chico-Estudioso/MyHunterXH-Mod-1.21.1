@@ -192,7 +192,8 @@ def half(number, part, who, names):
     codes = {k: ficha.rank(known[k][2])[0] for k in who}
     stills = shoot([(k, f"{k}_m", (640, 360), "DAY", look(k)[0], 1, look(k)[1], "lado", [t for t, _ in PLAYS[k]["momentos"]]) for k in who]
                    + [(k, f"{k}_y", (640, 360), "DAY", look(k)[0], 1, look(k)[1], "ojos", [PLAYS[k]["ojo"]]) for k in who])
-    rows = [(f"{names[k]} · {type_of(k)[0]} · {codes[k]}", [*zip(p, (foot for _, foot in PLAYS[k]["momentos"])), (y[0], "Por tus ojos")]) for k, p, y in zip(who, stills, stills[len(who):])]
+    title = lambda k: f"{names[k]} · de nacimiento · {PLAYS[k]['raza']}" if "raza" in PLAYS[k] else f"{names[k]} · {type_of(k)[0]} · {codes[k]}"
+    rows = [(title(k), [*zip(p, (foot for _, foot in PLAYS[k]["momentos"])), (y[0], "Por tus ojos")]) for k, p, y in zip(who, stills, stills[len(who):])]
     sheet("", rows, OUT / f"lote{number}_{part}.jpg", 2040)
     films = shoot([(k, f"{k}_v", (640, 360), "DAY", look(k)[0], 1, look(k)[1], "lado", span(begins(k) - 0.3, ends(k) + 0.15)) for k in who])
     font, frames = ImageFont.truetype("segoeuib.ttf", 20), []
