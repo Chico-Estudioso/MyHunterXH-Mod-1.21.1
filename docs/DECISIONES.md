@@ -63,7 +63,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 |---|---|
 | **Una Bola de Nen cargada tumba de un golpe a otra persona de tu nivel** | ¿Lo dejo así o hago que entre personas pegue menos? |
 | **Otra túnica, otro dibujo** | Guardada para siempre, el dibujo ya no cambia. ¿Fabricar una segunda túnica deja empezar uno nuevo? Yo diría que sí: cuesta lo suyo y nadie se queda con un error para siempre. Ahora mismo, no |
-| **Hellbell y Brion, las dos primeras Calamidades** | [Verlas](blockbench/CALAMIDADES.md) y decir si valen. Con ellas se fija el estilo de las otras seis |
+| **Hellbell, Brion y Tizne, las tres primeras Calamidades** | [Verlas](blockbench/CALAMIDADES.md) y decir si valen. Con ellas se fija el estilo de las otras cinco |
 | **«No hay campana a la vista»** | Es lo que se lee al empezar su combate, y encima del altar hay una de treinta bloques. ¿Cambio el texto? Yo diría que sí |
 | **¿Se ve a las Calamidades antes de pelear?** | Hoy no. Podrían estar ahí dormidas al llegar, o aparecer cuando se hunde la tarima. Yo las pondría dormidas |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |

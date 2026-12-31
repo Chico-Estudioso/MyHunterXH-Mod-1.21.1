@@ -46,6 +46,19 @@ Modelada (84 huesos, 280 cubos) y **sin enganchar al juego**. Mide 5 bloques aqu
 - **Cuando pide Ren se abre entera** durante el tiempo que tienes para ponerlo, saca lo que lleva dentro y se le ve pasar el trago por el tallo. Luego se cierra de golpe.
 - **Por mirar en el juego:** que las patas no tapen el altar ni las marcas del centro. Pisa unos tres bloques alrededor.
 
+## Tizne, la muestra 🟨
+
+![Tizne desde los cuatro lados, en silueta y en sus seis animaciones. Dibujo de Blockbench, no del juego](../img/modelo-tizne.png)
+
+Modelada (50 huesos, 159 cubos) y **sin enganchar al juego**. Mide 6 bloques aquí e irá al doble.
+
+- **Sale del altar como el humo de una brasa mal apagada.** Un mandil de herrero, un yugo por hombros y una careta de hierro, y dentro nadie: hollín y un ascua. De frente no se nota; por detrás, sí.
+- **Un brazo es enorme y el otro flaco.** El grande lleva el martillo y el flaco hace de yunque: en reposo se golpea su propia palma, sin parar y sin acertar con el compás. Es lo que oyó Osk, el herrero del diario.
+- **Del cinto le cuelgan chapas de latón** a medio fundir, sin nada escrito.
+- **Lo que hace dice lo que viene.** Tres martillazos, y el tercero, el ancho, con las dos manos. Para los radios da una vuelta entera antes de plantarlo.
+- **Cuando tizna levanta la careta**, no hay cara, y te pone la palma delante. Al cerrar la mano, la postura que llevabas ya no vale.
+- **Al acabar, para.** Da un golpe más, levanta otro que no llega a dar y se apoya en el martillo, que es lo que cuenta Beyra después.
+
 El combate entero está en `expedition/BreathEncounter`; las guaridas, en `dimension/continent/LairPlan`.
 
 ## Una por una
@@ -57,14 +70,14 @@ El combate entero está en `expedition/BreathEncounter`; las guaridas, en `dimen
 | **Ai**, el gas | Doce árboles pálidos con cara, un estanque de niebla y esferas de luz | Todo es gas menos dos o tres huecos | Gyo, para ver los huecos | Un velo con muchas manos abiertas: unas dan y otras cobran. Donde iría la cara, el hueco de uno de sus árboles. Coge aire, y al soltarlo desaparece dentro de su propio gas |
 | **Pap**, la bestia | Un nido trenzado con lana, huevos y todo lo que brilla | Tira de ti hacia el centro, que quema, y de vez en cuando abraza | Ken, al abrazar | Tan grande que no se ve entera: el lomo y las patas rodean el círculo, por fuera. Suave. Da más miedo cuanto más mima |
 | **Zobae**, la que no deja morir | Pilares blancos sin una marca, algunos con alguien dentro | Un poco de todas, y cada vez otra técnica. Si caes, te levanta | Una distinta cada vez | Uno de los pilares, que se despega: alguien muy alto, envuelto en vendas que no acaban. No enseña heridas: enseña remiendos. Cada postura que pide la hace antes |
-| **Tizne**, el martillo | Un yunque por suelo, ocho hornos y un martillo como una casa, colgado de cuatro cadenas | Tres martillazos seguidos, el tercero más ancho, y tizna la postura que llevas | Cambiar de postura | El martillo ya está: falta quien lo mueve. Dos brazos de hollín que bajan por las cadenas, un mandil vacío y nadie dentro |
+| **Tizne**, el martillo | Un yunque por suelo, ocho hornos y un martillo como una casa, colgado de cuatro cadenas | Tres martillazos seguidos, el tercero más ancho, y tizna la postura que llevas | Cambiar de postura | **Quien mueve el martillo.** [Modelada](#tizne-la-muestra-), a la espera del autor |
 | **Numa**, la que mira | Un lago, y arriba el mismo lago boca abajo, con su altar | Se marca el reflejo: el golpe cae al otro lado del centro | En, y a ratos Zetsu | Vive en el lago de arriba, boca abajo: baja despacio, con un ojo solo. Su mirada barre como un faro |
 | **Nana**, la que canta | Una cuna de carne y un móvil enorme con siete juguetes | Juguetes que caen, el latido, y una serie que hay que devolver | Quieto en el latido; repetir la serie | El móvil ya está: faltan las manos que lo mecen. Dos manos enormes al compás y una boca que canta, sin cara. En el latido se paran |
 
 ## Orden propuesto 🟨
 
 1. **Hellbell**: un cuerpo solo, que cuelga, y una animación por golpe. Sirve de prueba de cómo se engancha una Calamidad al combate.
-2. **Brion** (hecha) y **Tizne**: salen del foso y golpean donde está la marca.
+2. **Brion** y **Tizne** (hechas): salen del foso y golpean donde está la marca.
 3. **Nana** y **Zobae**: su cuerpo dice lo que hay que hacer.
 4. **Pap**, **Ai** y **Numa**: las tres que no caben, no tienen forma o están al revés.
 

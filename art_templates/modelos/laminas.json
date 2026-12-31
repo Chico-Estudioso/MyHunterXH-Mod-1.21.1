@@ -230,5 +230,16 @@
       { "id": "phase2", "texto": "phase2: se encoge y revienta abierta, temblando", "tiempos": [0, 0.4, 0.6, 0.72, 0.9, 1.4, 2.1, 2.4], "giro": 30 },
       { "id": "death", "texto": "death: se vuelve a dormir; cierra la flor, la vence y deja caer los brazos", "tiempos": [0, 0.5, 0.9, 1.3, 1.7, 2.1, 2.5, 3.2] }
     ]
+  },
+  "tizne": {
+    "titulo": "Tizne, el martillo (en el juego, al doble de este tamaño)", "propio": true, "centro": [-2, 56, -8], "alto": 7.6, "alto_animacion": 9.4, "giro": 40, "jugador": [-44, -20],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: el martillo no para, y lleva mal el compás. Se golpea la palma", "tiempos": [0, 0.45, 0.7, 1.1, 1.3, 2.4, 2.9, 4.1] },
+      { "id": "attack", "texto": "attack: tres martillazos (1,4, 2,1 y 2,8 s); el tercero, con las dos manos", "tiempos": [0, 0.6, 1.12, 1.4, 1.85, 2.1, 2.6, 2.8] },
+      { "id": "cast", "texto": "cast: coge vuelo, da una vuelta entera y lo planta (1,7 s): salen los radios", "tiempos": [0, 0.6, 1, 1.2, 1.35, 1.54, 1.7, 2.6] },
+      { "id": "brand", "texto": "brand: levanta la careta —no hay nadie— y te pone la palma delante. Cuando la cierra (2,6 s), tu postura ya no vale", "tiempos": [0, 0.4, 0.7, 1, 1.8, 2.45, 2.6, 3.1], "giro": 20 },
+      { "id": "phase2", "texto": "phase2: se encoge y revienta hacia arriba con la careta abierta", "tiempos": [0, 0.4, 0.62, 0.75, 0.9, 1.45, 2, 2.5], "giro": 20 },
+      { "id": "death", "texto": "death: uno más, otro que no llega a dar, y se apoya en el martillo. Ha parado", "tiempos": [0, 0.4, 1.1, 1.7, 2.2, 2.6, 3.2, 4] }
+    ]
   }
 }

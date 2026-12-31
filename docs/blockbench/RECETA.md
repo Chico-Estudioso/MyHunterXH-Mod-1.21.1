@@ -49,6 +49,7 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `alas.js` y `alas_membrana.js` | El ala derecha, de plumas o de piel. Los huesos se llaman igual, así que se mueven igual y se abren con el mismo `fan` |
 | `alas_fuego.js` | El ala que arde: los huesos de `alas.js` y, además, `right_ember_1` a `_5`, las puntas sueltas de las cinco plumas largas |
 | `tentaculos.js` | Brazos en corro que cuelgan de un cuerpo. Se dice dónde apoya cada uno y salen los giros, así que no patinan (`planted`), o se les da la forma a mano (`fixed`) |
+| `brazos.js` | Un brazo con codo. Se dice dónde está la mano y hacia dónde apunta lo que lleva, contado desde el suelo, y el codo sale solo aunque el cuerpo se doble. Lo estrena Tizne con su martillo |
 | `humano.js` | El cuerpo de persona. Las animaciones las lee de `nen_npc.animation.json`: si allí se cambia una, aquí también |
 
 **Se reutilizan el esqueleto y la base del movimiento. Nunca la silueta ni el golpe.** El Pegaso sale de `cuatro_patas.js` sin cambiarle nada: si se toca ese archivo, su `.json` tiene que
