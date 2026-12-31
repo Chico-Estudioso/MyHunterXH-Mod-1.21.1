@@ -54,6 +54,7 @@ public final class TwoStep {
             // Solo puede haber una preparada: la anterior se pierde y entra en recarga.
             HatsuTechnique old = HatsuLookup.resolve(cap, previous);
             if (old != null) HatsuTechnique.applyCooldown(cap, old);
+            HatsuLook.over(player, previous);
         }
         int window = windowTicks();
         cap.setPrimedHatsu(tech.id());
@@ -64,6 +65,7 @@ public final class TwoStep {
 
     /** Borra el estado y apaga el aviso del HUD. No aplica recarga. */
     public static void disarm(ServerPlayer player, INenCapability cap) {
+        HatsuLook.over(player, cap.getPrimedHatsu());
         cap.setPrimedHatsu("");
         cap.setPrimedUntilTick(0);
         cap.setPrimedTarget(null);

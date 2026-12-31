@@ -2,16 +2,16 @@
 
 **La página para saber en qué punto está todo.** Se actualiza en **cada PR**, sin excepción.
 
-Última actualización: **2026-12-30**
+Última actualización: **2026-12-31**
 
 ## Ahora mismo
 
 | | |
 |---|---|
-| **Recién hecho** | Los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, la Roca del Jajanken, el primer Hatsu con aspecto propio (#335). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **el aspecto de los Hatsus por lotes**, y después las otras bestias. En el resto del mod, en pausa hasta que el autor avise: [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada, que se libera, y la apagada, que se vuelve a encender |
+| **Recién hecho** | Los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los once Hatsus del cuarto lote](blockbench/RECETA-HATSUS.md), el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **el aspecto de los Hatsus por lotes** (toca el 5: agujas, hilos y lo que engaña), y después las otras bestias. En el resto del mod, en pausa hasta que el autor avise: [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada, que se libera, y la apagada, que se vuelve a encender |
 | **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T296 y T300–T322 |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T296 y T300–T362 |
 
 ## Cómo se lee
 
@@ -496,15 +496,15 @@ Fase 6 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 
 ### Bloque 37 — El aspecto de los Hatsus
 
-Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, costes ni alcances. Cómo se hacen, y qué distingue a cada uno: [`RECETA-HATSUS.md`](blockbench/RECETA-HATSUS.md). Un PR por lote.
+Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, costes ni alcances. **El rango manda en lo espectacular**: Principiante, Avanzado y Maestro. Cómo se hacen, y qué distingue a cada uno: [`RECETA-HATSUS.md`](blockbench/RECETA-HATSUS.md). Un PR por lote.
 
 | Código | Qué | Estado |
 |---|---|---|
 | HV0 | Receta, ocho plantillas, piezas comunes, scripts y los 68 ordenados por parecido | 🔀 #335 |
-| HV1 | Lote 1: las tres del Jajanken y sus vecinas, cadenas, chicle, rayo y dragón (11) | 🔨 La Roca, en el juego (🔀 #335). Las otras diez, sin empezar |
-| HV2 | Lote 2: lo que se conjura (11) | ⬜ |
-| HV3 | Lote 3: lo que se lanza (14) | ⬜ |
-| HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | ⬜ |
+| HV1 | Lote 1: las tres del Jajanken y sus vecinas, cadenas, chicle, rayo y dragón (11) | 🔀 Aprobado por el autor y en `main`: la Roca en #335 y las otras diez en #336 |
+| HV2 | Lote 2: lo que se conjura (11) | 🔀 Aprobado por el autor y en `main` (#338) |
+| HV3 | Lote 3: lo que se lanza (14) | 🔀 Aprobado por el autor y en `main` (#339) |
+| HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | 🔀 #340, en borrador. En el juego; falta el visto bueno del autor para juntarlo |
 | HV5 | Lote 5: agujas, hilos y lo que engaña (15) | ⬜ |
 | HV6 | Lote 6: los seis de nacimiento | ⬜ |
 
@@ -520,7 +520,7 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | E4 | Modelos de los Guardianes | ⬜ |
 | E5 | Modelos de los 7 jefes | ⬜ |
 | E6 | Modelos de mentores | ⬜ |
-| E7 | Los objetos que abren una interfaz, en 3D en la mano: teléfono, tarjeta, copa, ordenador, libros… ([lista](blockbench/OBJETOS-EN-LA-MANO.md)) | ⬜ En Blockbench |
+| E7 | Los 16 objetos que abren una interfaz o se empuñan, en 3D en la mano ([receta](blockbench/RECETA-OBJETOS.md)) | 🔀 #337, en `main` |
 | U1 | Estilo común de pantallas (`NenScreen`, `PickScreen`) | 🔀 #302 |
 | U2 | Pantallas de personaje | 🔀 #302 |
 | U3 | Pantallas de técnicas | 🔀 Creador #300; el resto #302 |
@@ -851,18 +851,142 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T314 | El suelo que se abre | #335 | 🔀 | El cráter llega un cuarto de segundo después del daño. ¿Se siente a la vez que el golpe? |
 | T315 | El temblor y los sonidos de la Roca | #335 | 🔀 | ¿Sobran, o están bien? El temblor se baja en «Efectos de distorsión» de Minecraft |
 | T316 | La Roca de otro jugador, y con In | #335 | 🔀 | Con alguien al lado: ¿la ve? Y escondida con In, ¿deja de verla quien no lleva Gyo? |
-| T317 | Pintar la túnica en varias veces | #332 | 🔀 | Pinta, Escape, sal de la partida y vuelve. ¿Sigue por donde iba? ¿Nadie te la ve puesta? |
-| T318 | Guardarla para siempre | #332 | 🔀 | ¿Queda claro que es definitivo antes de pulsar? |
-| T319 | La falda y el cuello | #332 | 🔀 | Andar, correr, saltar, agacharse, montar y mirar a los lados. ¿Se atraviesa algo? ¿Es demasiado o poco vuelo? |
-| T320 | La capa de Minecraft | #332 | 🔀 | Con tu capa, cargando un Hatsu y agachado. ¿Va pegada a la espalda? |
-| T321 | La túnica en la gente de tu clan | #332 | 🔀 | Verlos andar por el pueblo con ella |
-| T322 | Los iconos nuevos | #332 | 🔀 | En el inventario, en la mano y en el Libro de Cartas. ¿Alguno no se entiende o no pega con el resto? |
+| T317 | Big Bang Impact y Dragón Dive | #336 | 🔀 | **Lo más importante.** ¿Son ahora los más espectaculares, también al cargarlos? ¿Va bien el juego mientras duran? |
+| T318 | El empujón del Big Bang Impact | #336 | 🔀 | El daño llega con el puño y el empujón, con la explosión, 0,4 s después. ¿Se siente bien? |
+| T319 | Las Tijeras y el Estallido de Aura | #336 | 🔀 | ¿El corte y la cúpula llegan hasta donde pegan? |
+| T320 | La Palma del Rayo | #336 | 🔀 | Mantenerla contra uno y contra tres. ¿Se nota cada golpe? ¿Se corta al soltar? |
+| T321 | Las tres cadenas | #336 | 🔀 | Cadena de Nen, Cadena del Juicio y Varita del Choque. ¿Se distinguen de lejos? La Varita, sin dar el segundo toque: ¿se va bien? |
+| T322 | El chicle | #336 | 🔀 | Bungee Gum contra una pared y contra alguien. El Tirón, con quien se mueve |
+| T323 | Los diez por tus ojos | #336 | 🔀 | **¿Alguno tapa la mira?** |
+| T324 | Lo que suenan | #336 | 🔀 | ¿Alguno cansa al repetirlo? |
+| T325 | Los gestos que cambian | #336 | 🔀 | Estallido de Aura, Big Bang Impact, Cadena de Nen y Varita del Choque |
+| T326 | Los dieciséis objetos en la mano | #337 | 🔀 | Cogerlos uno a uno, también en la izquierda. ¿Se reconocen? ¿Alguno estorba para apuntar o para jugar? |
+| T327 | Lo que se mueve | #337 | 🔀 | Teléfono, ordenador, Brújula sin Norte, Copa y Ojo de Aura. ¿Va a buen ritmo o distrae? |
+| T328 | En la mano de otro, en un marco y en el suelo | #337 | 🔀 | ¿Van cogidos por donde toca? |
+| T329 | El inventario | #337 | 🔀 | Tiene que verse exactamente igual que antes |
+| T330 | Los siete soldados | #338 | 🔀 | **Lo más importante.** Que peleen, corran y caigan. ¿Se entiende lo que hacen? ¿Va bien el juego con los siete delante? |
+| T331 | El clon y el doble | #338 | 🔀 | ¿Llevan tu piel? ¿Engañan? El doble sale un paso por detrás: ¿estorba en un pasillo? |
+| T332 | Los dos con otra persona | #338 | 🔀 | Con alguien al lado: ¿los ve con tu piel, y no con la suya? ¿Y si te alejas mucho? |
+| T333 | La Barrera de Nen | #338 | 🔀 | El muro para y se puede romper, pero las placas siguen dibujadas donde lo rompas. ¿Molesta? |
+| T334 | El Cristal | #338 | 🔀 | Ponerlo y que alguien se acerque. ¿Se ve a dónde mira? ¿Las agujas llegan hasta donde pega? |
+| T335 | El Pozo de Gravedad | #338 | 🔀 | ¿Llega el agujero del suelo a la vez que la gota? ¿Tapa demasiado estando dentro? |
+| T336 | Doctor Blythe y Terpsichora | #338 | 🔀 | Son enormes: ¿caben bajo techo, o molestan? Terpsichora, corriendo los doce segundos |
+| T337 | Deme-chan, el Escudo y la Cárcel | #338 | 🔀 | Mantenerlos con y sin nadie delante. La Cárcel, con quien se teletransporta |
+| T338 | Los once por tus ojos, y lo que suenan | #338 | 🔀 | **¿Alguno tapa la mira?** ¿Alguno cansa al repetirlo? |
+| T339 | Lo que vuela | #339 | 🔀 | **Lo más importante.** Bola, Lanza, Puño, Ciclotrón, Volea y Doble Orbe, contra alguien que se mueve. ¿Da donde se ve que da? |
+| T340 | El Ciclotrón y el Puño, con varios en fila | #339 | 🔀 | ¿Se ve que cruza a cada uno? ¿Y contra una pared? |
+| T341 | La Bomba Rosa | #339 | 🔀 | El suelo se abre un tercio de segundo después de dar. ¿Se nota bien, o llega tarde? ¿Tapa demasiado estando cerca? |
+| T342 | La Lluvia de Estrellas | #339 | 🔀 | En una cueva o bajo techo: ¿dónde sale la figura? |
+| T343 | La Radiación de Aura y el Campo de Llamas | #339 | 🔀 | Estando dentro: ¿se ve algo? ¿Va bien el juego? |
+| T344 | La Onda, la Absorción y el Nen Médico | #339 | 🔀 | Mantenerlos con y sin nadie delante, y curándote a ti |
+| T345 | La Galería del Diablo | #339 | 🔀 | Que te disparen. ¿Se entiende que lo ha parado la carta? |
+| T346 | Los catorce por tus ojos, y lo que suenan | #339 | 🔀 | **¿Alguno tapa la mira?** ¿Alguno cansa al repetirlo? |
+| T347 | Lanzados por otra persona | #339 | 🔀 | ¿Se ven ir por el mismo sitio que los ve quien los lanza? |
+| T348 | Quiebra Montañas | #340 | 🔀 | **Lo más importante.** En llano, cuesta arriba, contra una pared y mirando al cielo. ¿Se entiende el silencio antes de que reviente? |
+| T349 | El Rugido | #340 | 🔀 | ¿Cabe la cabeza bajo techo? Por tus ojos, ¿tapan demasiado los colmillos y el polvo? |
+| T350 | La Tormenta de Golpeos | #340 | 🔀 | Contra alguien que se mueve: ¿le siguen los puños por el aire? El daño llega antes que el último puño: ¿se nota raro? |
+| T351 | La Cadena de Rayo | #340 | 🔀 | Con cinco, con dos y con uno solo |
+| T352 | La Nova de Escarcha | #340 | 🔀 | ¿Se quita el cepo a la vez que el frío? ¿Y si uno muere? |
+| T353 | Lo que se queda puesto | #340 | 🔀 | Refuerzo, Galleta e Impulso: con armadura, con túnica, agachado, nadando y a caballo. ¿Cansa verlo veinte segundos? |
+| T354 | La Descarga y el Paso Relámpago | #340 | 🔀 | Contra una pared, en el aire y cayendo. ¿Se queda la figura donde estabas? |
+| T355 | El Entrenamiento de Ko | #340 | 🔀 | Al reventar los grilletes, ¿se ve bien el Ko que queda en el puño? |
+| T356 | Los once por tus ojos, lo que suenan y vistos por otra persona | #340 | 🔀 | **¿Alguno tapa la mira?** ¿Alguno cansa al repetirlo? |
+| T357 | Pintar la túnica en varias veces | #332 | 🔀 | Pinta, Escape, sal de la partida y vuelve. ¿Sigue por donde iba? ¿Nadie te la ve puesta? |
+| T358 | Guardarla para siempre | #332 | 🔀 | ¿Queda claro que es definitivo antes de pulsar? |
+| T359 | La falda y el cuello | #332 | 🔀 | Andar, correr, saltar, agacharse, montar y mirar a los lados. ¿Se atraviesa algo? ¿Es demasiado o poco vuelo? |
+| T360 | La capa de Minecraft | #332 | 🔀 | Con tu capa, cargando un Hatsu y agachado. ¿Va pegada a la espalda? |
+| T361 | La túnica en la gente de tu clan | #332 | 🔀 | Verlos andar por el pueblo con ella |
+| T362 | Los iconos nuevos | #332 | 🔀 | En el inventario, en la mano y en el Libro de Cartas. ¿Alguno no se entiende o no pega con el resto? |
 
 ---
 
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — El lote 4, en el juego (#340)
+
+- **Pedido por el autor:** juntar el lote 3 (#339) y seguir: le gustan los once.
+- **Hecho:** los once avisan desde el servidor y se dibujan en el juego, con sus siete modelos, sus sonidos y sus fotos en la CI, en un trabajo nuevo (`cuerpo`).
+- **Decidido:** el suelo se abre cuando se ve: entre 4 y 8 ticks en Quiebra Montañas, 15 en la Tormenta de Golpeos, 4 en la Descarga y 1 o 2 en la Nova y el Rugido. En Quiebra Montañas también se espera el empujón, 4 ticks. **El daño no espera.**
+- **Decidido:** las migas de la Galleta duran lo que la regeneración, no lo que la absorción, que es más larga.
+- **Decidido:** la Descarga Eléctrica y el Impulso rompen el suelo como antes, pero solo saltan unos terrones: son de Principiante.
+- **Cambiado:** Quiebra Montañas y la Tormenta de Golpeos se cargan con el puño.
+- **Arreglado:** con varios alcanzados, si moría el más cercano se les quitaba el dibujo a todos; y un golpe al aire dibujaba un agujero que no había.
+- **Mirado:** las fotos de la CI, con y sin mods. Se dibujan los once. Los picos y los terrones que se hundían en el suelo salían negros: arreglado, falta volver a mirarlo.
+- **Arreglado, y era un fallo de estos lotes:** la **Palma Relámpago** (desde el lote 1, en `main`) y la **Cadena de Rayo** (solo en este) habían dejado de frenar con Lentitud III a quien tocaba su rayo. Se había quitado el
+  rayo viejo creyendo que era solo dibujo. Vuelve a salir, sin verse, y `HatsuTests` lo mira. Comparadas las 62 técnicas con las de antes del lote 1: no se perdió nada más.
+- **Sin comprobar:** jugarlo, y verlo entre dos personas: T348–T356.
+
+### 2026-12-31 — El lote 4, dibujado
+
+- **Hecho:** los once, dibujados fuera del juego, con siete modelos nuevos (todavía sin guardar desde Blockbench). Enseñados al autor en tres láminas y tres vídeos. **No están en el juego.**
+- **Con la regla del rango:** los dos de Maestro son los más grandes: Quiebra Montañas levanta una cordillera partida en dos, y el Rugido, una cabeza de león más alta que quien ruge. Los tres de Principiante (Descarga Eléctrica, Paso Relámpago e Impulso de Velocidad) son los más sencillos y no llevan modelo.
+- **Decidido:** la Tormenta de Golpeos enseña tantos puños como golpes da, de tres a siete, según la carga. La Cadena de Rayo salta en el orden en que da a cada uno.
+- **Decidido:** la corona de la Nova dura dos segundos y medio, pero el cepo de los pies aguanta lo mismo que el frío. El Refuerzo y el Impulso se quedan puestos, más pequeños, mientras duran: así se sabe cuándo se acaban.
+- **Comprobado del lote 3 (#339):** las 159 fotos del juego, con mods y sin ellos, sin errores; y el daño, igual que en `main`: 257 pruebas en verde. En la Volea cambia a quién le toca cada bala de una vez a otra, como ya pasaba, y el total es el mismo.
+- **Pendiente:** el visto bueno del autor; guardar los modelos desde Blockbench; los avisos desde el servidor; los gestos (Quiebra Montañas y la Tormenta se han dibujado con el puño, y hoy usan el del cuerpo); y las fotos de la CI.
+
+### 2026-12-31 — El lote 3, en el juego (#339)
+
+- **Pedido por el autor:** le gustan los catorce, juntar el lote 2 (#338) y seguir.
+- **Hecho:** los catorce avisan desde el servidor y se dibujan en el juego, con sus nueve modelos, sus sonidos y sus fotos en la CI, en un trabajo nuevo (`lanzados`).
+- **Decidido:** lo que vuela se dibuja donde está el proyectil de verdad, no donde tocaría. De la Volea se sigue cada bala; del Ciclotrón y del Puño, cada persona que cruzan; y los dos orbes, si dan juntos, son un solo golpe.
+- **Decidido:** el suelo se abre cuando revienta lo que se ve: 1 tick en Puño y Lanza, 2 en la Bola y la Radiación, 3 en Ciclotrón y Orbes, y 7 en la Bomba Rosa. La Volea y las estrellas, al momento, como antes. **El daño no espera.**
+- **Arreglado en el dibujo:** la Lanza se quedaba en el aire cuando el suelo se abría debajo de quien la llevaba, y la figura de la Lluvia de Estrellas no se veía. Ahora la figura flota sobre el agujero.
+- **Sin comprobar:** jugarlo, y verlo entre dos personas: T339–T347.
+
+### 2026-12-31 — El lote 3, dibujado
+
+- **Hecho:** los catorce, dibujados fuera del juego, con nueve modelos de Blockbench. Enseñados al autor en tres láminas y tres vídeos. **No están en el juego.**
+- **Con la regla del rango:** los seis de Maestro (Lluvia de Estrellas, Bomba Rosa, Ciclotrón, Doble Orbe, Radiación y Absorción) son los más grandes. Puño, Onda y Nen Médico, los más sencillos.
+- **Decidido:** el Campo de Llamas arde en naranja y el Nen Médico es verde, aunque su tipo sea rojo: así se ve lo que hacen.
+- **Decidido:** la explosión de la Bomba Rosa crece con el suelo que se lleva, que son doce bloques. El borde marcado sigue siendo el de verdad: seis.
+- **Decidido:** por los ojos de quien los lanza, los destellos de la Radiación y de la Absorción son pequeños, para no dejarle a ciegas.
+- **Pendiente:** el visto bueno del autor; los avisos desde el servidor; que la Volea y el Doble Orbe sigan a cada proyectil de verdad; las fotos de la CI; y la Bola sin mirar de cerca con sus cantos nuevos.
+
+### 2026-12-31 — El lote 2, en el juego (#338)
+
+- **Pedido por el autor:** juntar el lote 1 (#336) y los objetos (#337), los dos ya en `main`, y seguir con el lote 2.
+- **Hecho:** los once avisan desde el servidor y se dibujan en el juego, con sus ocho modelos, sus sonidos y sus fotos en la CI.
+- **Decidido:** lo que se queda vivo (soldados, clon, doble y Cristal) lo dibuja su propia criatura, esté donde esté, y no el Hatsu que la saca: así corre, pega y cae de verdad. Lo une `client/render/hatsu/HatsuBodies`.
+- **Decidido:** el muro de la Barrera es un bloque nuevo, `nen_wall`, sin objeto, que no se ve mientras `visuals_3d` esté encendido. El Cristal es una criatura nueva, `aura_crystal`.
+- **Decidido:** el cráter del Pozo espera seis ticks, a que caiga la gota. El Doble Falso sale 0,8 bloques por detrás si cabe. Nada más cambia de lo que hacen.
+- **Sabido:** si alguien rompe un trozo del muro, la placa de ahí sigue dibujada hasta que acaba (T333).
+- **Visto en las fotos de la CI,** con y sin mods de rendimiento: los once salen como en el dibujo. Se ha quitado un rayo del Clon de Humo que cruzaba la vista en primera persona.
+- **Arreglado:** en la prueba de dos personas, los dos juegos sacaban sus librerías a la misma carpeta y a veces el segundo no arrancaba. Ahora cada uno tiene la suya.
+- **Sin comprobar:** jugarlo, y verlo entre dos personas: T330–T338.
+
+### 2026-12-31 — El lote 2, dibujado
+
+- **Hecho:** los once, dibujados fuera del juego, con ocho modelos de Blockbench y humo propio. Enseñados al autor en láminas y vídeo, con el rango en el título.
+- **Con la regla del rango:** los de Maestro son los grandes (la carpa de la Doctor Blythe, el escenario de Terpsichora, el gigante del Clon de Humo, el agujero del Pozo de Gravedad); El Cristal, que es de Principiante, el más sencillo.
+
+### 2026-12-31 — Objetos con cuerpo (#337)
+
+- **Pedido por el autor:** dar modelo 3D a los objetos de la lista, con sus plantillas y reglas, para hacerlos del tirón.
+- **Hecho:** los dieciséis, en Blockbench y enganchados en el juego. Además, siete formas de las que sale cualquier otro, cinco maneras de cogerlo, los scripts que lo preparan, lo dibujan y lo comprueban, y [la receta](blockbench/RECETA-OBJETOS.md).
+- **Decidido:** sin código. Los une `neoforge:separate_transforms`: en el inventario, el dibujo; en lo demás, el modelo. Lo que se mueve son texturas animadas.
+- **Decidido:** la brújula del Sin Nombre no lleva el signo de la Asociación detrás, sino una placa con el nombre rayado.
+- **Decidido:** no dependen de `visuals_3d`. Si el autor lo quiere, se añade.
+- **Sin comprobar:** jugarlo. Las fotos las saca la nube: [`CAPTURAS-PENDIENTES.md`](CAPTURAS-PENDIENTES.md#los-objetos-en-la-mano).
+- **Visto en las fotos de la CI:** en la mano, en marcos y en el suelo. En el inventario, por la barra de abajo: son los dibujos de siempre.
+- **Aprobado por el autor.** Espera a que lo juegue: T326–T329.
+
+### 2026-12-31 — Los otros diez del lote 1 (#336)
+
+- **Pedido por el autor:** más épico el Big Bang Impact, sobre todo su carga.
+- **Decidido por el autor:** el rango manda en lo espectacular. Maestro, súper espectacular; Avanzado, siempre mejor que Principiante y nunca mejor que Maestro; y todas con su toque propio.
+- **Hecho:** los diez, con su dibujo, siete modelos, sonidos y gesto. El Big Bang Impact y el Dragón Dive, rehechos después de verlos el autor.
+- **Hecho:** la regla está en [la receta](blockbench/RECETA-HATSUS.md#cuánto-espectáculo) y en `AGENTS.md`, y `ficha.py` dice el rango de cada uno y con cuáles compararlo.
+- **Repasado con esa regla:** los dos del chicle, que son de Avanzado y se veían peor que la Roca. Ahora se estampan, cuelgan en red y levantan el suelo.
+- **Visto en las fotos de la CI y arreglado:** al salir el Dragón Dive, un aro de aire tapaba la mira de quien lo lanza.
+- **Hecho:** el servidor avisa de todo lo que pasa con `HatsuLook.blow`: a quién da, a cuántos, si va por el aire, el segundo toque y cada golpe de los que se mantienen. Vale para los lotes que quedan.
+- **Hecho:** quien tiene `visuals_3d` apagado se lo dice al servidor, que solo a esa persona le manda las chispas de antes.
+- **Cambia sin tocar números:** el empujón y el cráter del Big Bang Impact llegan con la explosión, 8 ticks después del golpe. El daño, igual y a la vez que antes.
+- **Las fotos de los Hatsus van en su propio trabajo de la CI**, `hatsus`: crecerá con cada lote y no retrasa a los demás.
+- **Sin comprobar:** jugarlos, y verlos entre dos jugadores en red.
+- **Aprobado por el autor y en `main`.** Espera a que lo juegue: T317–T325.
 
 ### 2026-12-30 — Los iconos de los primeros meses (#332)
 
@@ -875,8 +999,8 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Decidido:** un marco por clase de carta, del color de su clase. Los dibujos de encima, que son de diciembre, no se tocan.
 - **Cómo se ha hecho:** con código, en `art_templates/items/`, para poder retocar uno sin rehacer los demás.
 - **Para que no vuelva a pasar:** la CI falla si dos objetos llevan el mismo dibujo, si uno es demasiado grande o si le queda fondo detrás. Y hay una foto con todos los objetos del mod en casillas de inventario.
-- **Pedido por el autor, para más adelante:** los objetos que abren una interfaz, con modelo 3D en la mano. Se recomienda Blockbench, y la lista está en [`blockbench/OBJETOS-EN-LA-MANO.md`](blockbench/OBJETOS-EN-LA-MANO.md). E7.
-- **Sin probar en juego:** T322.
+- **Pedido por el autor:** los objetos que abren una interfaz, con modelo 3D en la mano. Se hicieron en Blockbench, en #337. E7.
+- **Sin probar en juego:** T362.
 
 ### 2026-12-30 — La túnica se guarda cuando tú quieras (#332)
 
@@ -890,7 +1014,7 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Visto en las fotos y arreglado:** en el taller la falda se abría como una campana, porque la pantalla gira el cuerpo de golpe y la tela lo tomaba por un giro de verdad; y la última fila de pegatinas pisaba el texto. Las fotos de andar no andaban: con la cámara fuera, el juego no escucha las teclas.
 - **La CI encontró dos fallos, ya arreglados:** las pruebas del brazo de cable y del rayo empezaban a veces antes de que cargara el terreno del enemigo, y las fotos de La Caldera salían sin terreno.
 - **Pedido por el autor:** no seguir con La Caldera. Se junta lo que hay, y a esperar.
-- **Sin probar en juego:** T317–T321.
+- **Sin probar en juego:** T357–T361.
 
 ### 2026-12-30 — La Roca, dentro del juego (#335)
 

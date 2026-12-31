@@ -19,6 +19,7 @@ public final class NenPacketHandler {
                 SyncNenDataPacket::handleClient);
 
         registrar.playToClient(ClanViewPacket.TYPE, ClanViewPacket.CODEC, ClanViewPacket::handleClient);
+        registrar.playToServer(PlainLooksPacket.TYPE, PlainLooksPacket.CODEC, PlainLooksPacket::handleServer);
         registrar.playToServer(ClanActionPacket.TYPE, ClanActionPacket.CODEC, ClanActionPacket::handleServer);
         registrar.playToClient(HuntSyncPacket.TYPE, HuntSyncPacket.CODEC, HuntSyncPacket::handleClient);
         registrar.playToClient(OpenHarvestPacket.TYPE, OpenHarvestPacket.CODEC, OpenHarvestPacket::handleClient);

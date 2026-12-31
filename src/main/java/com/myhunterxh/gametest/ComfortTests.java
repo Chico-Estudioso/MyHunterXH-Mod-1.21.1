@@ -129,7 +129,10 @@ public final class ComfortTests {
             String id = key.getPath(), all = "";
             try (var in = ComfortTests.class.getResourceAsStream(assets + "models/item/" + id + ".json")) {
                 if (in == null) { wrong.add(id + " no tiene modelo"); continue; }
-                JsonObject textures = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonObject("textures");
+                JsonObject model = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+                // Los que tienen cuerpo en la mano llevan su dibujo aparte, para el inventario.
+                if (model.has("perspectives")) model = model.getAsJsonObject("perspectives").getAsJsonObject("gui");
+                JsonObject textures = model.getAsJsonObject("textures");
                 if (textures == null) continue; // un bloque o un huevo: su dibujo es otro
                 for (Map.Entry<String, JsonElement> layer : textures.entrySet()) {
                     if (!layer.getKey().startsWith("layer")) continue;

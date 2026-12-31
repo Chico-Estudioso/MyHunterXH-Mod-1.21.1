@@ -1,0 +1,69 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.devils_gallery",
+				"texture_width": 128,
+				"texture_height": 64,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "card",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-6, 7, -0.5], "size": [12, 18, 1], "uv": [12, 0]}
+					]
+				},
+				{
+					"name": "frame",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-6.5, 24.9, -1], "size": [13, 1, 2], "uv": [66, 4]},
+						{"origin": [-6.5, 6.1, -1], "size": [13, 1, 2], "uv": [96, 4]},
+						{"origin": [-6.9, 7, -1], "size": [1, 18, 2], "uv": [0, 0]},
+						{"origin": [5.9, 7, -1], "size": [1, 18, 2], "uv": [6, 0]},
+						{"origin": [4.2, 6.8, -1], "size": [2, 2, 2], "pivot": [5.2, 7.8, 0], "rotation": [0, 0, 45], "uv": [66, 0]},
+						{"origin": [4.2, 23.2, -1], "size": [2, 2, 2], "pivot": [5.2, 24.2, 0], "rotation": [0, 0, 45], "uv": [74, 0]},
+						{"origin": [-6.2, 6.8, -1], "size": [2, 2, 2], "pivot": [-5.2, 7.8, 0], "rotation": [0, 0, 45], "uv": [82, 0]},
+						{"origin": [-6.2, 23.2, -1], "size": [2, 2, 2], "pivot": [-5.2, 24.2, 0], "rotation": [0, 0, 45], "uv": [90, 0]}
+					]
+				},
+				{
+					"name": "mark",
+					"parent": "root",
+					"pivot": [0, 16, -0.8],
+					"cubes": [
+						{"origin": [1.7, 17.6, -1.3], "size": [1, 4, 1], "pivot": [2.2, 19.6, -0.8], "rotation": [0, 0, -32], "uv": [58, 0]},
+						{"origin": [3.3, 20.7, -1.3], "size": [1, 3, 1], "pivot": [3.8, 22.2, -0.8], "rotation": [0, 0, 14], "uv": [112, 0]},
+						{"origin": [1.7, 11.9, -1.3], "size": [1, 5, 1], "pivot": [2.2, 14.4, -0.8], "rotation": [0, 0, 28], "uv": [50, 0]},
+						{"origin": [-2.7, 17.6, -1.3], "size": [1, 4, 1], "pivot": [-2.2, 19.6, -0.8], "rotation": [0, 0, 32], "uv": [62, 0]},
+						{"origin": [-4.3, 20.7, -1.3], "size": [1, 3, 1], "pivot": [-3.8, 22.2, -0.8], "rotation": [0, 0, -14], "uv": [116, 0]},
+						{"origin": [-2.7, 11.9, -1.3], "size": [1, 5, 1], "pivot": [-2.2, 14.4, -0.8], "rotation": [0, 0, -28], "uv": [54, 0]},
+						{"origin": [-2.5, 16.3, -1.3], "size": [5, 1, 1], "uv": [38, 6]},
+						{"origin": [-1, 13.9, -1.3], "size": [2, 3, 1], "pivot": [0, 15.4, -0.8], "rotation": [0, 0, 45], "uv": [106, 0]},
+						{"origin": [-1, 9.4, -1.3], "size": [2, 2, 1], "pivot": [0, 10.4, -0.8], "rotation": [0, 0, 45], "uv": [58, 5]}
+					]
+				},
+				{
+					"name": "back",
+					"parent": "root",
+					"pivot": [0, 16, 0.8],
+					"cubes": [
+						{"origin": [-2.5, 13.5, 0.3], "size": [5, 5, 1], "pivot": [0, 16, 0.8], "rotation": [0, 0, 45], "uv": [38, 0]},
+						{"origin": [-1.5, 14.5, 0.5], "size": [3, 3, 1], "pivot": [0, 16, 1], "rotation": [0, 0, 45], "uv": [98, 0]}
+					]
+				}
+			]
+		}
+	]
+}

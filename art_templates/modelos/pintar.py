@@ -201,11 +201,71 @@ def tone(cube, face, p, s, t):
         near, along = edge(p, size, axis), max(range(3), key=lambda k: size[k])
         vein = noise(name, "veta", int(p[along] * 0.7), int((p[(along + 1) % 3] + p[along] * 0.35) * 1.4))
         v = 0.60 + opt.get("shade", 0.0) + LIGHT[face] * 1.1 + (0.30 if near < 0.5 else 0.12 if near < 1.0 and min(size) > 2 else 0.0) + (0.10 if vein > 0.80 else -0.08 if vein < 0.22 else 0.0)
+    elif mat == "gum":  # chicle: liso y blando, claro por arriba, con un brillo largo y alguna burbuja
+        up = p[1] / h if axis != 1 else (1.0 if face == "up" else 0.0)
+        v = 0.56 + opt.get("shade", 0.0) + 0.20 * up + LIGHT[face] * 0.6
+        if axis != 1 and 0.62 < up < 0.82 and h > 3 and edge(p, size, axis) > 0.7:
+            v += 0.26  # el brillo
+        cx, cy = int(p[0] + p[2]) // 3, int(p[1]) // 3
+        if noise(name, "burbuja", face, cx, cy) > 0.86 and int((p[0] + p[2]) * SCALE) % 6 in (2, 3) and int(p[1] * SCALE) % 6 in (2, 3):
+            v += 0.16
+    elif mat == "scale":  # escamas: filas que se pisan, cada una con su canto claro y su sombra; por debajo, más oscuras
+        long, side = p[2] if axis != 2 else p[1], p[1] if axis == 0 else p[0]
+        row = int(long / 2)
+        u, down = (side + row % 2) % 2 - 1, long % 2
+        v = 0.60 + opt.get("shade", 0.0) + LIGHT[face] * 1.3 + 0.10 * (noise(name, row, int((side + row % 2) / 2)) - 0.5)
+        v += 0.10 if down < 0.5 and abs(u) < 0.75 else -0.13 if down > 1.5 and abs(u) > 0.25 else 0.0
+        if axis == 0:
+            v += 0.10 * (p[1] / h - 0.5)
+    elif mat == "iron":  # hierro conjurado: claro por arriba, oscuro por debajo y con un reflejo corto
+        up = p[1] / h if axis != 1 else (1.0 if face == "up" else 0.0)
+        long = max(range(3), key=lambda k: size[k])
+        v = 0.42 + opt.get("shade", 0.0) + 0.30 * up + LIGHT[face] * 0.8 + 0.05 * (n - 0.5)
+        if up > 0.6 and 0.25 < p[long] / size[long] < 0.55:
+            v += 0.16
+    elif mat == "edge":  # una hoja de aura: el lomo apagado y el filo, en +x, casi blanco, con vetas a lo largo
+        near = p[0] / w if axis != 0 else (1.0 if face == "east" else 0.0)
+        v = 0.40 + opt.get("shade", 0.0) + 0.48 * near ** 1.6 + LIGHT[face] * 0.8 + (0.09 if noise(name, "veta", int(p[0] * SCALE), int((p[2] + p[0]) / 5)) > 0.74 else 0.0)
+    elif mat == "smoke":  # humo que ha cogido forma: volutas claras sobre oscuro, sin cantos marcados
+        a, b = p[0] + p[2] * 0.7, p[1]
+        curl = math.sin(a * 0.9 + 2.2 * math.sin(b * 0.55 + noise(name) * 6)) * math.cos(b * 0.8 + 1.3 * math.sin(a * 0.5))
+        v = 0.44 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + (0.17 if curl > 0.45 else 0.07 if curl > 0.1 else -0.10 if curl < -0.6 else 0.0) + 0.07 * (p[1] / h - 0.5) + 0.05 * (n - 0.5)
+    elif mat == "cloth":  # tela: pliegues que caen, con su sombra, y un pespunte cerca del bajo
+        fold = p[2] if axis == 0 else p[0]
+        k = [0.06, 0.02, -0.04, -0.13, 0.0, 0.05, -0.02][int(fold * 1.3 + noise(name) * 7) % 7]
+        v = 0.62 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + (k if axis != 1 else 0.0) + 0.10 * (p[1] / h - 0.5)
+        if axis != 1 and h >= 5 and 0.9 < p[1] < 1.6 and int(fold * SCALE) % 4 < 2:
+            v += 0.16
+    elif mat == "bisque":  # porcelana: lisa y clara, con un brillo pequeño y alguna grieta fina
+        cell, _, gap = facets(cube, flat(p, face), 7.0)
+        v = 0.80 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + 0.08 * (p[1] / h - 0.5) + (0.10 if axis != 1 and h > 4 and p[1] > h - 2 and 0.6 < (p[0] if axis == 2 else p[2]) < 2 else 0.0)
+        if min(w, h) > 2 and gap < 0.28 and noise(name, "grieta", *cell) > 0.72:
+            v -= 0.22
+    elif mat == "light":  # aura prieta y lisa: sin marcar los cantos
+        v = 0.66 + opt.get("shade", 0.0) + LIGHT[face] * 1.1 + 0.10 * (p[1] / h - 0.5) + (0.07 if noise(name, "veta", int(p[0]), int(p[1] + p[2] * 0.5)) > 0.8 else 0.0)
+    elif mat == "ice":  # hielo: caras lisas de dos tonos, cantos casi blancos y un brillo en diagonal
+        cell, _, gap = facets(cube, flat(p, face), 8.0)
+        near = edge(p, size, axis)
+        slant = (p[0] + p[2] + p[1] * 0.8 + noise(name) * 9) % 9
+        v = 0.62 + opt.get("shade", 0.0) + LIGHT[face] * 0.9 + 0.12 * (noise(name, face, "cara", *cell) - 0.5) + 0.10 * (p[1] / h - 0.5) + (0.24 if near < 0.5 else 0.0) + (0.16 if slant < 1.0 else 0.10 if 1.7 < slant < 2.2 else 0.0) - (0.10 if gap < 0.3 else 0.0)
+    elif mat == "fibre":  # músculo hecho de aura: hebras a lo largo, con un surco oscuro entre una y otra
+        long = opt.get("along", 1)
+        over = p[(long + 1) % 3] + p[(long + 2) % 3] * 0.6 + 0.7 * math.sin(p[long] / size[long] * math.pi)
+        strand = (over * 0.9 + noise(name) * 5) % 1.5
+        v = 0.60 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + (-0.17 if strand < 0.42 else 0.13 if 0.85 < strand < 1.25 else 0.0) + 0.08 * math.sin(p[long] / size[long] * math.pi)
+    elif mat == "cookie":  # galleta: miga desigual, más tostada por los cantos, y alguna grieta
+        cell, _, gap = facets(cube, [v + 7 for v in flat(p, face)], 3.4)
+        near = edge(p, size, axis)
+        v = 0.70 + opt.get("shade", 0.0) + LIGHT[face] * 1.1 + 0.12 * (n - 0.5) + 0.10 * (noise(name, *cell) - 0.5) - (0.10 if near < 0.6 else 0.0) - (0.20 if gap < 0.28 and noise(name, "raja", *cell) > 0.55 else 0.0)
     else:
         raise SystemExit("Material sin pintar: " + mat)
     if opt.get("inner") and axis == 2 and (w - p[0] if opt.get("mirrored") else p[0]) < 0.5:
         v -= 0.24  # la línea entre las dos piernas: sin ella parecen una sola pieza
     return v
+
+
+# Lo que brilla solo cada material de aura, de 0 a 255, según lo cerca que está del filo y lo claro que es.
+GLOW = {"ice": lambda x, k: 70 + (k > 200) * 110, "fibre": lambda x, k: 70 + (k > 170) * 90, "gum": lambda x, k: 60, "scale": lambda x, k: 130 + (k > 175) * 100, "iron": lambda x, k: 25 + (k > 200) * 90, "edge": lambda x, k: int(60 + 190 * x ** 2), "light": lambda x, k: 120, "smoke": lambda x, k: 20 + (k > 150) * 45, "cloth": lambda x, k: 26, "bisque": lambda x, k: 40}
 
 
 def quantize(v):
@@ -258,8 +318,13 @@ def main():
                         continue
                     k = quantize(tone(cube, face, p, s, t))
                     art[y, x] = (k, k, k, 255)
+                    if cube["mat"] == "smoke" and edge(p, cube["size"], AXIS[face]) < 0.8 and noise(cube["name"], face, "hueco", x, y) < 0.42:
+                        art[y, x] = 0  # los bordes del humo, comidos
+                        continue
                     if cube["opt"].get("glow"):
                         glow[y, x] = (k, k, k, max(110, k) if cube["mat"] == "core" else 255)
+                    elif cube["mat"] in GLOW:
+                        glow[y, x] = (k, k, k, GLOW[cube["mat"]](p[0] / cube["size"][0], k))
                     elif cube["mat"] == "aura":  # brilla por los cantos
                         glow[y, x] = (k, k, k, 210 if edge(p, cube["size"], AXIS[face]) < 0.5 else 70)
                     elif cube["mat"] == "rock" and lit_crack(cube, face, p):

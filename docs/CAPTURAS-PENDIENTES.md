@@ -14,7 +14,7 @@
 
 ## Cómo se sacan
 
-1. **Solas.** Al abrir o actualizar un PR, la CI hace el trabajo **`cliente (guaridas)`**, que incluye las bestias y el aura. Las fotos van dentro de su
+1. **Solas.** Al abrir o actualizar un PR, la CI hace el trabajo **`cliente (guaridas)`**, que incluye las bestias y el aura, y **`cliente (hatsus)`**. Las fotos van dentro de su
    registro, en las líneas `CLIENTE_JPG`.
 2. **A mano, en una máquina de la nube**, solo las bestias. Con `guaridas` en vez de `bestias` salen también las del aura:
 
@@ -27,14 +27,14 @@
    ```
    python art_templates/modelos/fotos.py registro.txt fotos bestia-
    ```
-   Para bajarlas de la CI ya juntas: `python art_templates/hatsus/nube.py <rama> guaridas [aura]`.
+   Para bajarlas de la CI ya juntas: `python art_templates/hatsus/nube.py <rama> guaridas [aura]`, o `<rama> hatsus [hatsu-big]`.
 
 El registro tiene que acabar en `CLIENTE OK`. Si pone `CLIENTE ERROR`, la línea dice qué ha fallado.
 
 ## La Roca del Jajanken
 
-Rama `claude/blockbench-hatsus`. Cómo tiene que verse: la lámina de [`RECETA-HATSUS.md`](blockbench/RECETA-HATSUS.md). Las hace `rock(…)` en `client/dev/ClientCheck`, dentro de **`cliente (guaridas)`** y de
-**`cliente (guaridas, con mods)`**. Se bajan con `python art_templates/hatsus/nube.py claude/blockbench-hatsus guaridas hatsu-roca`.
+En `main` desde #335. Cómo tiene que verse: la lámina de [`RECETA-HATSUS.md`](blockbench/RECETA-HATSUS.md). Las hace `rock(…)` en `client/dev/ClientCheck`, dentro de **`cliente (hatsus)`** y de
+**`cliente (hatsus, con mods)`**. Se bajan con `python art_templates/hatsus/nube.py <rama> hatsus hatsu-roca`.
 
 | Foto | Está bien si… | |
 |---|---|---|
@@ -45,6 +45,75 @@ Rama `claude/blockbench-hatsus`. Cómo tiene que verse: la lámina de [`RECETA-H
 | `hatsu-roca-noche`, `-noche-revienta` | Brillan el aura y las vetas. La piedra y el polvo, oscuros | 👁️ |
 | `hatsu-roca-aire`, `-aire-trozos` | Sin fogonazo ni grietas | 👁️ |
 | `hatsu-roca-sin-3d` | Las chispas de antes, sin nada nuevo | 👁️ |
+
+## Los otros diez del lote 1
+
+Rama `claude/blockbench-hatsus-lote1`. Cómo tienen que verse: [la lámina del lote](img/hatsu-lote1.jpg). Las hace `looks(…)`, en los mismos trabajos. Cada uno sale de lado, por tus ojos (`-ojos-`) y, los dos más caros, de noche (`-noche-`).
+Se bajan con `python art_templates/hatsus/nube.py claude/blockbench-hatsus-lote1 hatsus hatsu-big` (o el nombre que sea).
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-big-bang-impact-*` | La carga gana a la de la Roca. El punto negro, la columna y la nube se ven enteros, y el cráter sale con la explosión | 👁️ |
+| `hatsu-rhythm-echo-*` | El dragón va de tus manos al otro, muerde donde está y sube. Nada se corta por arriba | 👁️ |
+| `hatsu-jajanken-scissors-*` | El corte pasa por los que ha dado | 👁️ |
+| `hatsu-aura-burst-*` | La cúpula llega a cinco bloques y no atraviesa el suelo | 👁️ |
+| `hatsu-lightning-palm-*` | El rayo sale de la palma y llega al otro. En `-suelta` ya se está yendo | 👁️ |
+| `hatsu-judgment-chain-*`, `hatsu-nen-chain-*`, `hatsu-dowsing-chain-*` | Los eslabones van seguidos, de la mano o del suelo al otro. La Varita, con su segundo toque | 👁️ |
+| `hatsu-bungee-gum-*`, `hatsu-bungee-pull-*` | El chicle no se parte ni se separa de la mano | 👁️ |
+| `hatsu-*-ojos-*` | La mira queda libre | 👁️ |
+| `hatsu-nen-chain-sin-3d` | Las chispas de antes, sin nada nuevo | 👁️ |
+
+## Los once del lote 2
+
+Rama `claude/blockbench-hatsus-lote2`. Cómo tienen que verse: [la lámina del lote](img/hatsu-lote2.jpg). Las hace `looks(…)`, en los mismos trabajos: de lado y por tus ojos (`-ojos-`), y el Pozo, también de noche.
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-deep-purple-*` | Los siete salen de su columna, sin soldados de más ni saltos entre la nube y ellos. En `-pelean`, van a por el otro | 👁️ |
+| `hatsu-smoke-clone-*`, `hatsu-fake-double-*` | Llevan la piel de quien los deja. El gigante se encoge justo donde se queda el pequeño | 👁️ |
+| `hatsu-nen-barrier-*` | No se ve ningún bloque debajo de las placas, y las placas no se suben encima de ellos | 👁️ |
+| `hatsu-aura-sense-*` | El Cristal está posado, y en `-agujas` ya no queda ninguno | 👁️ |
+| `hatsu-gravity-well-*` | El hueco va encima de quien lo recibe, y el cráter coincide con el del suelo | 👁️ |
+| `hatsu-doctor-blythe-*`, `hatsu-terpsichora-*` | Enteras, sin cortarse por arriba, y con la aguja y los hilos donde toca | 👁️ |
+| `hatsu-smoky-jail-*` | La jaula rodea al otro | 👁️ |
+| `hatsu-deme-chan-*`, `hatsu-nen-shield-*` | En la mano. En `-suelta` ya se están yendo | 👁️ |
+| `hatsu-nen-barrier-sin-3d` | El muro, como el cristal verde de antes | 👁️ |
+
+## Los catorce del lote 3
+
+Rama `claude/blockbench-hatsus-lote3`. Cómo tienen que verse: [la lámina del lote](img/hatsu-lote3.jpg). Van en su propio trabajo, **`cliente (lanzados)`** (y `lanzados, con mods`): de lado, por tus ojos (`-ojos-`) y los más caros, de noche.
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-rose-bomb-*` | El capullo se abre donde cae, y el agujero sale con la explosión, no antes | 👁️ |
+| `hatsu-star-rain-*` | Las estrellas caen de la figura del cielo. En `-queda`, la otra figura flota sobre el agujero | 👁️ |
+| `hatsu-ripper-cyclotron-tres-*`, `hatsu-nen-punch-ranged-tres-*` | Con tres en fila: el dibujo va cruzando a cada uno, sin quedarse en el primero ni ir por otro lado | 👁️ |
+| `hatsu-nen-volley-*` | Cada estrella va por su lado y acaba en el otro | 👁️ |
+| `hatsu-double-orb-*` | Una sola explosión, no dos | 👁️ |
+| `hatsu-nen-ball-*`, `hatsu-blood-lance-*` | Salen de la mano y llegan al otro. La lanza se queda en él aunque se hunda | 👁️ |
+| `hatsu-aura-radiation-*` | El sol sale por encima de la cabeza y no se corta. El agujero, a la vez que toca el suelo | 👁️ |
+| `hatsu-flame-field-*` | Las llamas, dentro del aro y apoyadas en el suelo | 👁️ |
+| `hatsu-nen-wave-*`, `hatsu-nen-absorption-*`, `hatsu-medical-nen-*` | De la mano al otro. El Nen Médico, al lobo | 👁️ |
+| `hatsu-devils-gallery-*` | En `-devuelve`, una carta girada hacia quien disparó la flecha | 👁️ |
+| `hatsu-nen-ball-sin-3d` | La bola y las chispas de antes | 👁️ |
+
+## Los once del lote 4
+
+Rama `claude/blockbench-hatsus-lote4`. Cómo tienen que verse: [la lámina del lote](img/hatsu-lote4.jpg). Van en su propio trabajo, **`cliente (cuerpo)`** (y `cuerpo, con mods`): de lado, por tus ojos (`-ojos-`) y los dos de Maestro, de noche.
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-skin-fortification-*` | El martinete va detrás del codo. La cordillera deja el paso libre por el medio, y al final hay un agujero. **Los picos que se hunden ya no salen negros** | ⬜ |
+| `hatsu-nen-roar-*` | La cabeza entera, sin meterse en el suelo. En `-aro`, uno en cada garganta | 👁️ |
+| `hatsu-aura-ward-*` | Los puños llegan a quien está en el aire, y el agujero sale debajo. **Los terrones ya no salen negros** | ⬜ |
+| `hatsu-chain-lightning-*` | Pasa por los cinco. En `-solo-`, le cae dos veces al mismo | 👁️ |
+| `hatsu-frost-nova-*` | Las púas salen del suelo y cada uno tiene su cepo | 👁️ |
+| `hatsu-muscle-reinforce-*` | Los músculos van pegados a los brazos y al pecho, sin girarse | 👁️ |
+| `hatsu-cookie-heal-*`, `hatsu-nen-regen-boost-*` | La galleta, delante de la cara. Los grilletes, en el brazo que pega | 👁️ |
+| `hatsu-electric-dash-*` | Los raíles van desde donde salió hasta donde está | 👁️ |
+| `hatsu-blink-step-*` | La figura se queda donde estaba, no donde aparece | 👁️ |
+| `hatsu-speed-burst-*` | Un remolino en cada tobillo | 👁️ |
+| `hatsu-frost-nova-sin-3d` | Los copos y las chispas de antes | 👁️ |
 
 ## El aura
 
@@ -130,6 +199,21 @@ Hay que colocarse a mano, o añadirlas a `beast(…)` en `client/dev/ClientCheck
 | Dos personas | Trabajo `red`, o dos clientes. Uno se funde, hace la ráfaga y se separa; el otro mira. Después, el segundo sale, vuelve a entrar y mira otra vez | El segundo ve las piezas, la bestia y la separación, y al volver a entrar las sigue viendo | ⬜ |
 | Cambiar de dimensión y morir, fundido | Con el comando y un portal | Las piezas siguen ahí al llegar y no se quedan puestas al morir | ⬜ |
 | No patina | Mirar al Pegaso seguir a alguien andando y corriendo | Las pezuñas no resbalan en el suelo | ⬜ |
+
+## Los objetos en la mano
+
+Trabajo `cliente (guaridas)`. Se hacen solas: `python art_templates/hatsus/nube.py <rama> guaridas objetos`.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `objetos-ojos-1` … `-8` | Hay uno en cada mano, se leen de frente y ninguno tapa la mira | ⬜ |
+| `objetos-fuera` | El jugador lleva dos, cogidos por donde toca | ⬜ |
+| `objetos-otros` | Ocho soportes con dos cada uno. Ninguno flota lejos de la mano | ⬜ |
+| `objetos-marcos` | Los dieciséis en la pared, de frente, sin meterse en ella | ⬜ |
+| `objetos-suelo` | Tirados en el suelo, enteros y sin hundirse | ⬜ |
+| `objetos-inventario` | Aquí **no** hay modelos: los dibujos planos de siempre | ⬜ |
+
+Las pantallas, el agua y lo demás que se mueve no se nota en una foto: lo mira el autor (T327).
 
 ## Lo que ha salido mal
 

@@ -1,5 +1,6 @@
 package com.myhunterxh.gametest;
 
+import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
@@ -245,6 +246,8 @@ public final class HatsuTests {
 
         String foeHas(String... effects) { return has(onFoe, "al enemigo", effects); }
 
+        String otherHas(String... effects) { return has(onOther, "al de al lado", effects); }
+
         String selfHas(String... effects) { return has(onSelf, "a quien la lanza", effects); }
 
         /** «efecto» o «efecto:nivel», que es el mínimo. */
@@ -308,14 +311,14 @@ public final class HatsuTests {
         trial("skin_fortification", s -> s.hits(30));
         trial("nen_roar", s -> s.hitsBoth(24) + s.foeHas("slowness:3", "forced_zetsu"));
         // Transmutador
-        trial("lightning_palm", s -> s.hits(40) + s.foeHas("slowness"));
+        trial("lightning_palm", s -> s.hits(40) + s.foeHas("slowness") + s.otherHas("slowness:3"));
         trial("speed_burst", s -> s.selfHas("speed:4", "strength:2"));
         trial("blink_step", s -> s.check(s.p.position().distanceTo(s.spot) > 3, "no se mueve"));
         trial("electric_dash", s -> s.hits(10) + s.check(s.fastest > 1, "no arranca"));
         trial("bungee_gum", s -> s.foeHas("darkness") + s.check(s.fastest > 1, "no tira"));
         trial("texture_surprise", s -> s.sees("perdido") + s.selfHas("true_invisibility", "invisibility"));
         trial("frost_nova", s -> s.hitsBoth(14) + s.foeHas("slowness:5"));
-        trial("chain_lightning", s -> s.hitsBoth(12));
+        trial("chain_lightning", s -> s.hitsBoth(12) + s.foeHas("slowness:3") + s.otherHas("slowness:3"));
         TRIALS.put("bungee_pull", new Trial(2, s -> {}, (s, t) -> {}, s -> s.sees("recarga") + s.check(s.pulled > 0.5, "el segundo toque no tira")));
         trial("double_orb", s -> s.hitsBoth(40));
         trial("rhythm_echo", s -> s.hitsBoth(45));
@@ -345,7 +348,7 @@ public final class HatsuTests {
         trial("gallery_fake", s -> s.look(s.at(-1, -0.5, 1)), s -> s.check(s.count(Items.STONE) == 16 || s.count(Items.STONE) == 64, "copia " + s.count(Items.STONE)));
         trial("copy_object", sword, s -> s.check(s.count(Items.IRON_SWORD) == 2, "no hay copia"));
         TRIALS.put("nen_barrier", new Trial(1, s -> {}, (s, t) -> {
-            boolean wall = s.level.getBlockState(BlockPos.containing(s.at(0, 1, -2))).is(Blocks.GREEN_STAINED_GLASS);
+            boolean wall = s.level.getBlockState(BlockPos.containing(s.at(0, 1, -2))).is(ModBlocks.NEN_WALL.get());
             if (wall) s.saw.add("muro"); else if (s.saw.contains("muro")) s.saw.add("recogido");
         }, s -> s.sees("muro", "recogido") + s.selfHas("resistance:2")));
         trial("fake_double", s -> s.sees("perdido", "señuelo"));

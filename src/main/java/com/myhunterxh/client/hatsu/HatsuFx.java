@@ -17,18 +17,49 @@ public abstract class HatsuFx {
      */
     public record Look(double[] feet, AuraPainter.Shape shape, double bulk, AuraPainter.Focus... focus) {}
 
-    /**
-     * Un sonido de Minecraft.
-     *
-     * @param loose  si suena al soltarlo, a los {@code at} segundos; si no, al llegar a esa carga
-     * @param landed solo si le ha dado a alguien
-     */
-    public record Cue(boolean loose, double at, boolean landed, String sound, float volume, float pitch) {}
+    /** Cuándo suena algo: al llegar a esa carga; desde que se suelta; desde que da, solo si le ha dado a alguien; o desde el segundo toque. */
+    public enum When { CHARGE, LOOSE, HIT, AGAIN }
+
+    /** Un sonido de Minecraft. {@code at}: la carga, de 0 a 1, o los segundos que pasan desde lo que diga {@code when}. */
+    public record Cue(When when, double at, String sound, float volume, float pitch) {}
 
     public abstract void draw(Stage s, Cast c);
 
     /** Cuándo ha terminado del todo, en segundos desde que se suelta. */
     public abstract double ends(Cast c);
+
+    /** Cuándo llega a quien lo recibe, en segundos desde que se suelta. Solo lo dicen los que vuelan: en los demás, los golpes ya cuentan desde ahí. */
+    public double lands(Cast c) { return 0; }
+
+    /** Los bloques que puede alejarse de quien lo lanza sin haber dado, si vuela. */
+    public double flies() { return 0; }
+
+    /** Cuántos lanza a la vez, como mucho, si el dibujo sigue a cada uno por su lado ({@link Cast#swarm}). Con uno, 0. */
+    public int swarm() { return 0; }
+
+    /** Si lo que lanza puede atravesar a alguien y seguir: cada uno al que da está en {@link Cast#bites}, y cuándo se deshace, en {@link Cast#gone}. */
+    public boolean pierces() { return false; }
+
+    /** De los que lanzan varios que cuentan como un solo golpe: a cuántos bloques del primero puede dar el segundo sin que se dibuje otra vez. */
+    public double merges() { return 0; }
+
+    /** Si el dibujo se gira hacia quien lo recibe, aunque quien lo lanza mirase un poco a otro lado. */
+    public boolean turns() { return false; }
+
+    /** De los que se mantienen: si cada golpe solo cuenta cuando le da a alguien. Si no, cuentan todos. */
+    public boolean bites() { return false; }
+
+    /** Si va con quien lo lanza aunque ya lo haya soltado: lo que se queda a su lado. */
+    public boolean follows() { return false; }
+
+    /** Si lo que dura es de quien lo lanza, aunque de paso le dé a alguien: que ese muera no lo acaba. */
+    public boolean owns() { return false; }
+
+    /** Si se sigue viendo aunque quien lo lanza se haya vuelto invisible. */
+    public boolean stays() { return false; }
+
+    /** Si quien lo lanza sigue haciendo algo: mientras tanto manda en su cuerpo y en su aura. */
+    public boolean busy(Cast c) { return c.t <= ends(c); }
 
     /** Hasta cuándo ocupa las manos en primera persona, en segundos desde que se suelta: después vuelve a verse lo que se llevaba. */
     public double hands() { return 0.5; }

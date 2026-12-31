@@ -10,6 +10,9 @@ import com.myhunterxh.client.hatsu.Stage;
 import com.myhunterxh.client.render.NenRenderTypes;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
@@ -17,11 +20,13 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -66,6 +71,9 @@ final class HatsuStage implements Stage {
     private double cos = 1, sin;
     private double[] eye, right, up, ahead;
     private AbstractClientPlayer who;
+    /** La piel de lo que se le parece. */
+    private PlayerSkin skin;
+    private int overlay = OverlayTexture.NO_OVERLAY;
     private int side;
     private boolean inHand;
     private BlockState[] ground;
@@ -87,6 +95,7 @@ final class HatsuStage implements Stage {
         if (!origin.equals(this.origin)) floors.clear();
         this.origin = origin;
         this.who = who;
+        skin = who == null ? null : who.getSkin();
         this.side = side;
         this.ground = ground;
         cam = camera.getPosition();
@@ -101,6 +110,12 @@ final class HatsuStage implements Stage {
         float sky = mc.level.getBrightness(LightLayer.SKY, at) / 15.0F * (mc.level.getSkyDarken(1) - 0.2F) / 0.8F, block = mc.level.getBrightness(LightLayer.BLOCK, at) / 15.0F;
         brightness = 0.35 + 0.65 * Mth.clamp(Math.max(sky, block), 0, 1);
     }
+
+    /** Lo que se dibuje con {@link #limb} lleva esta piel. */
+    void like(PlayerSkin skin) { this.skin = skin; }
+
+    /** Lo macizo que venga ahora, en rojo: le acaban de dar. */
+    void hurt(boolean hurt) { overlay = OverlayTexture.pack(0, hurt); }
 
     /** Del mundo a donde lo ve el Hatsu. */
     double[] in(Vec3 world) {
@@ -204,30 +219,44 @@ final class HatsuStage implements Stage {
                 uv[2 * n + 1] = f.uv()[i][1];
             }
         }
-        if (inHand) inHands.add(() -> solid(HAND, of.skin(), at, uv, normals, tint, light));
-        else solid(WORLD, of.skin(), at, uv, normals, tint, light);
+        if (inHand) inHands.add(() -> solid(HAND, of.skin(), at, uv, normals, tint, light, OverlayTexture.NO_OVERLAY));
+        else solid(WORLD, of.skin(), at, uv, normals, tint, light, overlay);
         if (glow > 0) (inHand ? lights : skins).add(new Late(1e6, inHand, of.light(), at, uv, shine, (float) glow));
     }
 
-    private static void solid(MultiBufferSource buffers, ResourceLocation skin, float[] at, float[] uv, float[] normals, int tint, int light) {
+    private static void solid(MultiBufferSource buffers, ResourceLocation skin, float[] at, float[] uv, float[] normals, int tint, int light, int overlay) {
         VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCull(skin));
         for (int i = 0; i < at.length / 3; i++) {
             int f = i / 4 * 3;
             vc.addVertex(at[3 * i], at[3 * i + 1], at[3 * i + 2]).setColor(tint >> 16 & 255, tint >> 8 & 255, tint & 255, 255).setUv(uv[2 * i], uv[2 * i + 1])
-                    .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(normals[f], normals[f + 1], normals[f + 2]);
+                    .setOverlay(overlay).setLight(light).setNormal(normals[f], normals[f + 1], normals[f + 2]);
         }
     }
 
     private int lightAt(double[] p) {
         BlockPos pos = BlockPos.containing(out(p));
-        if (mc.level.getBlockState(pos).isSolidRender(mc.level, pos)) pos = inHand && who != null ? BlockPos.containing(who.getEyePosition()) : pos.above();
+        // Lo que está metido en el suelo no tiene luz: se le da la del primer hueco que haya encima, y si es de la mano, la de los ojos.
+        for (int up = 0; up < 8 && mc.level.getBlockState(pos).isSolidRender(mc.level, pos); up++) {
+            if (inHand && who != null) { pos = BlockPos.containing(who.getEyePosition()); break; }
+            pos = pos.above();
+        }
         return LevelRenderer.getLightColor(mc.level, pos);
     }
 
     private static final float[] FULL = {0, 0, 1, 0, 1, 1, 0, 1};
 
     @Override
-    public void glow(double[][] at, Print print, int tint, double alpha) {
+    public void glow(double[][] at, Print print, int tint, double alpha) { glow(at, FULL, print, tint, alpha); }
+
+    @Override
+    public void part(Print print, double u0, double v0, double u1, double v1, double[] mid, double[] r, double[] u, double alpha) {
+        float[] uv = {(float) u0, (float) v0, (float) u1, (float) v0, (float) u1, (float) v1, (float) u0, (float) v1};
+        double[][] at = new double[4][3];
+        for (int i = 0; i < 4; i++) for (int k = 0; k < 3; k++) at[i][k] = mid[k] + r[k] * (uv[2 * i] * 2 - 1) + u[k] * (1 - uv[2 * i + 1] * 2);
+        glow(at, uv, print, 0xFFFFFF, alpha);
+    }
+
+    private void glow(double[][] at, float[] uv, Print print, int tint, double alpha) {
         ResourceLocation tex = alpha <= 0 ? null : HatsuPrints.of(print);
         if (tex == null) return;
         float[] points = new float[12];
@@ -236,7 +265,7 @@ final class HatsuStage implements Stage {
             put(points, i, at[i]);
             far += ((at[i][0] - eye[0]) * ahead[0] + (at[i][1] - eye[1]) * ahead[1] + (at[i][2] - eye[2]) * ahead[2]) / 4;
         }
-        lights.add(new Late(far, inHand, tex, points, FULL, tint, (float) alpha));
+        lights.add(new Late(far, inHand, tex, points, uv, tint, (float) alpha));
     }
 
     /** Bloque a bloque, para que baje con el terreno. */
@@ -294,6 +323,48 @@ final class HatsuStage implements Stage {
         });
     }
 
+    /** Con su piel y lo que lleve por encima. Se ve aunque quien lanza se haya vuelto invisible: es otro el que se le parece. */
+    @Override
+    public void limb(int piece, double[] m, int tint) {
+        if (skin == null || !(mc.getEntityRenderDispatcher().getSkinMap().get(skin.model()) instanceof PlayerRenderer renderer)) return;
+        PoseStack pose = placed(m);
+        pose.scale(16, 16, 16);
+        PlayerModel<AbstractClientPlayer> model = renderer.getModel();
+        ModelPart[] parts = switch (piece) {
+            case 0 -> new ModelPart[] {model.head, model.hat};
+            case 1 -> new ModelPart[] {model.body, model.jacket};
+            case 2 -> new ModelPart[] {model.rightArm, model.rightSleeve};
+            case 3 -> new ModelPart[] {model.leftArm, model.leftSleeve};
+            case 4 -> new ModelPart[] {model.rightLeg, model.rightPants};
+            default -> new ModelPart[] {model.leftLeg, model.leftPants};
+        };
+        ResourceLocation texture = skin.texture();
+        int light = lightAt(new double[] {m[3], m[7], m[11]});
+        if (inHand) inHands.add(() -> limb(HAND, parts, pose, texture, light, OverlayTexture.NO_OVERLAY, tint));
+        else limb(WORLD, parts, pose, texture, light, overlay, tint);
+    }
+
+    /** El modelo es el mismo con el que se dibuja a los jugadores: se le deja como estaba. */
+    private static void limb(MultiBufferSource buffers, ModelPart[] parts, PoseStack pose, ResourceLocation skin, int light, int overlay, int tint) {
+        VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCull(skin));
+        for (ModelPart part : parts) {
+            PartPose was = part.storePose();
+            float x = part.xScale, y = part.yScale, z = part.zScale;
+            boolean visible = part.visible, skipped = part.skipDraw;
+            part.loadPose(PartPose.ZERO);
+            part.xScale = part.yScale = part.zScale = 1;
+            part.visible = true;
+            part.skipDraw = false;
+            part.render(pose, vc, light, overlay, 0xFF000000 | tint);
+            part.loadPose(was);
+            part.xScale = x;
+            part.yScale = y;
+            part.zScale = z;
+            part.visible = visible;
+            part.skipDraw = skipped;
+        }
+    }
+
     /** {@code m}, puesta en el mundo y desde la cámara. */
     private PoseStack placed(double[] m) {
         PoseStack pose = new PoseStack();
@@ -326,7 +397,9 @@ final class HatsuStage implements Stage {
     static double top(net.minecraft.world.level.Level level, int x, double from, int z, int deep) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int y = Mth.floor(from), end = y - deep; y > end; y--) {
-            VoxelShape shape = level.getBlockState(pos.set(x, y, z)).getCollisionShape(level, pos);
+            BlockState state = level.getBlockState(pos.set(x, y, z));
+            if (state.getRenderShape() == RenderShape.INVISIBLE) continue; // el muro de la Barrera no es suelo
+            VoxelShape shape = state.getCollisionShape(level, pos);
             if (!shape.isEmpty()) return y + shape.max(Direction.Axis.Y);
         }
         return Double.NaN;

@@ -1,0 +1,93 @@
+{
+  "credit": "Hecho en Blockbench",
+  "textures": {
+    "0": "myhunterxh:item/held/hunter_phone",
+    "1": "myhunterxh:item/held/hunter_phone_vivo",
+    "particle": "myhunterxh:item/held/hunter_phone"
+  },
+  "gui_light": "front",
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        62,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3.4,
+        1.2
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        -14,
+        -20,
+        4
+      ],
+      "translation": [
+        -1.2,
+        4.2,
+        0.6
+      ],
+      "scale": [
+        0.52,
+        0.52,
+        0.52
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        -180,
+        0
+      ],
+      "translation": [
+        0,
+        13,
+        7
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        -180,
+        0
+      ]
+    }
+  },
+  "elements": [
+    {"name": "cuerpo", "from": [4.5, 2, 7.1], "to": [11.5, 14, 8.9], "faces": {"north": {"uv": [9.5, 0, 13, 6], "texture": "#0"}, "east": {"uv": [13, 0, 14, 6], "texture": "#0"}, "south": {"uv": [6, 0, 9.5, 6], "texture": "#0"}, "west": {"uv": [14, 0, 15, 6], "texture": "#0"}, "up": {"uv": [9.75, 6.5, 13.25, 7.5], "texture": "#0"}, "down": {"uv": [0, 10.75, 3.5, 11.75], "texture": "#0"}}},
+    {"name": "cantos", "from": [5, 1.5, 7.16], "to": [11, 14.5, 8.84], "faces": {"north": {"uv": [3, 0, 6, 6.5], "texture": "#0"}, "south": {"uv": [0, 0, 3, 6.5], "texture": "#0"}, "up": {"uv": [3.5, 10.75, 6.5, 11.5], "texture": "#0"}, "down": {"uv": [6.5, 10.75, 9.5, 11.5], "texture": "#0"}}},
+    {"name": "marco", "from": [4.95, 4.7, 8.77], "to": [11.05, 13.3, 9.07], "faces": {"east": {"uv": [3, 6.5, 3.25, 10.75], "texture": "#0"}, "south": {"uv": [0, 6.5, 3, 10.75], "texture": "#0"}, "west": {"uv": [3.25, 6.5, 3.5, 10.75], "texture": "#0"}, "up": {"uv": [0, 12.5, 3, 12.75], "texture": "#0"}, "down": {"uv": [3, 12.5, 6, 12.75], "texture": "#0"}}},
+    {"name": "pantalla", "from": [5.25, 5, 8.87], "to": [10.75, 13, 9.17], "faces": {"south": {"uv": [0, 0, 11, 16], "texture": "#1"}}, "neoforge_data": {"block_light": 15, "sky_light": 15}},
+    {"name": "boton", "from": [7.25, 2.35, 8.7], "to": [8.75, 3.85, 9.2], "rotation": {"angle": 45, "axis": "z", "origin": [8, 3.1, 8.95]}, "faces": {"east": {"uv": [15.5, 10.75, 15.75, 11.5], "texture": "#0"}, "south": {"uv": [9.5, 10.75, 10.25, 11.5], "texture": "#0"}, "west": {"uv": [15.75, 10.75, 16, 11.5], "texture": "#0"}, "up": {"uv": [5.5, 12.75, 6.25, 13], "texture": "#0"}, "down": {"uv": [6.25, 12.75, 7, 13], "texture": "#0"}}},
+    {"name": "oido", "from": [7, 13.55, 8.775], "to": [9, 14.05, 9.025], "faces": {"east": {"uv": [9.5, 12.75, 9.75, 13], "texture": "#0"}, "south": {"uv": [2.5, 12.75, 3.5, 13], "texture": "#0"}, "west": {"uv": [9.75, 12.75, 10, 13], "texture": "#0"}, "up": {"uv": [3.5, 12.75, 4.5, 13], "texture": "#0"}, "down": {"uv": [4.5, 12.75, 5.5, 13], "texture": "#0"}}},
+    {"name": "antena", "from": [9.75, 14.1, 7.25], "to": [10.85, 17.3, 8.35], "faces": {"north": {"uv": [4, 6.5, 4.5, 8], "texture": "#0"}, "east": {"uv": [4.5, 6.5, 5, 8], "texture": "#0"}, "south": {"uv": [3.5, 6.5, 4, 8], "texture": "#0"}, "west": {"uv": [5, 6.5, 5.5, 8], "texture": "#0"}, "up": {"uv": [9.5, 11.75, 10, 12.25], "texture": "#0"}, "down": {"uv": [10, 11.75, 10.5, 12.25], "texture": "#0"}}},
+    {"name": "punta", "from": [9.55, 17.05, 7.05], "to": [11.05, 18.35, 8.55], "faces": {"north": {"uv": [11, 10.75, 11.75, 11.5], "texture": "#0"}, "east": {"uv": [11.75, 10.75, 12.5, 11.5], "texture": "#0"}, "south": {"uv": [10.25, 10.75, 11, 11.5], "texture": "#0"}, "west": {"uv": [12.5, 10.75, 13.25, 11.5], "texture": "#0"}, "up": {"uv": [13.25, 10.75, 14, 11.5], "texture": "#0"}, "down": {"uv": [14, 10.75, 14.75, 11.5], "texture": "#0"}}, "neoforge_data": {"block_light": 15, "sky_light": 15}},
+    {"name": "lado", "from": [11.4, 9.2, 7.6], "to": [11.8, 11.6, 8.4], "faces": {"north": {"uv": [9, 6.5, 9.25, 7.75], "texture": "#0"}, "east": {"uv": [8.25, 6.5, 8.75, 7.75], "texture": "#0"}, "south": {"uv": [8.75, 6.5, 9, 7.75], "texture": "#0"}, "up": {"uv": [11, 11.75, 11.25, 12.25], "texture": "#0"}, "down": {"uv": [11.25, 11.75, 11.5, 12.25], "texture": "#0"}}},
+    {"name": "lado_b", "from": [4.2, 10.4, 7.6], "to": [4.6, 11.6, 8.4], "faces": {"north": {"uv": [11.75, 11.75, 12, 12.25], "texture": "#0"}, "south": {"uv": [11.5, 11.75, 11.75, 12.25], "texture": "#0"}, "west": {"uv": [10.5, 11.75, 11, 12.25], "texture": "#0"}, "up": {"uv": [12, 11.75, 12.25, 12.25], "texture": "#0"}, "down": {"uv": [12.25, 11.75, 12.5, 12.25], "texture": "#0"}}},
+    {"name": "camara", "from": [8.5, 11, 6.8], "to": [10.9, 13.4, 7.2], "faces": {"north": {"uv": [7, 6.5, 8.25, 7.75], "texture": "#0"}, "east": {"uv": [9.25, 6.5, 9.5, 7.75], "texture": "#0"}, "west": {"uv": [9.5, 6.5, 9.75, 7.75], "texture": "#0"}, "up": {"uv": [0, 12.75, 1.25, 13], "texture": "#0"}, "down": {"uv": [1.25, 12.75, 2.5, 13], "texture": "#0"}}},
+    {"name": "lente", "from": [9.05, 11.55, 6.6], "to": [10.35, 12.85, 7], "rotation": {"angle": 45, "axis": "z", "origin": [9.7, 12.2, 6.8]}, "faces": {"north": {"uv": [14.75, 10.75, 15.5, 11.5], "texture": "#0"}, "east": {"uv": [0, 11.75, 0.25, 12.5], "texture": "#0"}, "west": {"uv": [0.25, 11.75, 0.5, 12.5], "texture": "#0"}, "up": {"uv": [7, 12.75, 7.75, 13], "texture": "#0"}, "down": {"uv": [7.75, 12.75, 8.5, 13], "texture": "#0"}}},
+    {"name": "signo_0", "from": [5.7, 6.386, 6.85], "to": [10.3, 7.214, 7.25], "rotation": {"angle": 45, "axis": "z", "origin": [8, 6.8, 7.05]}, "faces": {"north": {"uv": [2.75, 11.75, 5, 12.25], "texture": "#0"}, "east": {"uv": [12.5, 11.75, 12.75, 12.25], "texture": "#0"}, "south": {"uv": [0.5, 11.75, 2.75, 12.25], "texture": "#0"}, "west": {"uv": [12.75, 11.75, 13, 12.25], "texture": "#0"}, "up": {"uv": [6, 12.5, 8.25, 12.75], "texture": "#0"}, "down": {"uv": [8.25, 12.5, 10.5, 12.75], "texture": "#0"}}},
+    {"name": "signo_1", "from": [5.7, 6.386, 6.835], "to": [10.3, 7.214, 7.265], "rotation": {"angle": -45, "axis": "z", "origin": [8, 6.8, 7.05]}, "faces": {"north": {"uv": [7.25, 11.75, 9.5, 12.25], "texture": "#0"}, "east": {"uv": [13, 11.75, 13.25, 12.25], "texture": "#0"}, "south": {"uv": [5, 11.75, 7.25, 12.25], "texture": "#0"}, "west": {"uv": [13.25, 11.75, 13.5, 12.25], "texture": "#0"}, "up": {"uv": [10.5, 12.5, 12.75, 12.75], "texture": "#0"}, "down": {"uv": [12.75, 12.5, 15, 12.75], "texture": "#0"}}},
+    {"name": "signo_gema", "from": [7.448, 5.374, 6.7], "to": [8.552, 8.226, 7.4], "faces": {"north": {"uv": [6, 6.5, 6.5, 8], "texture": "#0"}, "east": {"uv": [6.5, 6.5, 6.75, 8], "texture": "#0"}, "south": {"uv": [5.5, 6.5, 6, 8], "texture": "#0"}, "west": {"uv": [6.75, 6.5, 7, 8], "texture": "#0"}, "up": {"uv": [8.5, 12.75, 9, 13], "texture": "#0"}, "down": {"uv": [9, 12.75, 9.5, 13], "texture": "#0"}}, "neoforge_data": {"block_light": 15, "sky_light": 15}}
+  ]
+}

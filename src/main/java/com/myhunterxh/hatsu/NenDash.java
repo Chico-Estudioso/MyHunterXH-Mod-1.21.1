@@ -19,7 +19,10 @@ public final class NenDash {
 
     private NenDash() {}
 
-    public static boolean blink(ServerPlayer player, double maxDist, int color) {
+    public static boolean blink(ServerPlayer player, double maxDist, int color) { return blink(player, maxDist, color, () -> { }); }
+
+    /** {@code leaving}: lo que haga falta hacer justo antes de irse, cuando ya se sabe que se va. */
+    public static boolean blink(ServerPlayer player, double maxDist, int color, Runnable leaving) {
         Vec3 eye = player.getEyePosition();
         Vec3 look = player.getLookAngle();
         Vec3 end = eye.add(look.scale(maxDist));
@@ -32,13 +35,14 @@ public final class NenDash {
         ServerLevel level = player.serverLevel();
         Vec3 feet = landing(player, target.subtract(0, player.getEyeHeight(), 0));
         if (feet == null || feet.distanceToSqr(player.position()) < 1.0) return false;
-        spark(level, player.position().add(0, player.getBbHeight() * 0.5, 0), color);
+        leaving.run();
+        HatsuLook.sparks(() -> spark(level, player.position().add(0, player.getBbHeight() * 0.5, 0), color));
 
         player.teleportTo(feet.x, feet.y, feet.z);
         player.fallDistance = 0.0F;
         player.resetFallDistance();
 
-        spark(level, player.position().add(0, player.getBbHeight() * 0.5, 0), color);
+        HatsuLook.sparks(() -> spark(level, player.position().add(0, player.getBbHeight() * 0.5, 0), color));
         return true;
     }
 

@@ -1,5 +1,6 @@
 package com.myhunterxh.hatsu.techniques;
 
+import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
 import com.myhunterxh.dimension.ArenaProtection;
@@ -10,6 +11,7 @@ import com.myhunterxh.hatsu.AuraCrystal;
 import com.myhunterxh.hatsu.Dust;
 import com.myhunterxh.hatsu.HatsuCastMode;
 import com.myhunterxh.hatsu.HatsuImpact;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.MentorRank;
@@ -44,6 +46,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -65,8 +68,9 @@ public final class ExtraHatsu {
         HatsuRegistry.register(new HatsuTechnique("blink_step", NenType.TRANSMUTER, MentorRank.PRINCIPIANTE, 12F, 80, 45F) {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 // Parpadeo eléctrico: chispas en la palma al desaparecer.
-                cast(p, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, 6);
-                return NenDash.blink(p, 8.0, type().getColor()) || fail(p, "no_way");
+                HatsuLook.before(() -> cast(p, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, 6));
+                // Se avisa antes de irse: el dibujo se queda donde estaba.
+                return NenDash.blink(p, 8.0, type().getColor(), () -> HatsuLook.blow(p, id()).reach(8.0).send()) || fail(p, "no_way");
             }
         });
 
@@ -85,7 +89,8 @@ public final class ExtraHatsu {
                 pr.setShape("lance"); // modelo 3D de lanza
                 pr.setRenderScale(0.8F + pct * 0.7F); // más grande cuanto más se cargó
                 pr.setTrailAccent(com.myhunterxh.hatsu.Dust.of(0x8B0000, 1.3F));
-                com.myhunterxh.hatsu.NenFlavor.handBurst(p, com.myhunterxh.hatsu.Dust.of(0x8B0000, 1.3F), 6);
+                pr.drawnAs(id(), pct, 1);
+                HatsuLook.before(() -> com.myhunterxh.hatsu.NenFlavor.handBurst(p, com.myhunterxh.hatsu.Dust.of(0x8B0000, 1.3F), 6));
                 return true;
             }
         });
@@ -93,16 +98,19 @@ public final class ExtraHatsu {
         // Nova de Escarcha (TRANSMUTER) — AoE alrededor: daño + congela y ralentiza a los cercanos.
         HatsuRegistry.register(new HatsuTechnique("frost_nova", NenType.TRANSMUTER, MentorRank.AVANZADO, 28F, 150, 80F) {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
-                com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, 6);
-                for (LivingEntity t : Aim.near(p, 6.0)) {
+                List<LivingEntity> hit = Aim.near(p, 6.0);
+                HatsuLook.blow(p, id()).all(hit).reach(6.0).lasts(120).crater(p.blockPosition(), 2, 1, 1).send();
+                for (LivingEntity t : hit) {
                     t.hurt(p.damageSources().playerAttack(p), scaled(8.0F));
                     t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 4));
                     t.setTicksFrozen(t.getTicksFrozen() + 160);
                 }
-                p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE,
-                        p.getX(), p.getY() + 1.0, p.getZ(), 60, 2.0, 0.6, 2.0, 0.05);
-                burst(p, p.position(), type().getColor(), 40);
-                com.myhunterxh.hatsu.HatsuImpact.crater(p.serverLevel(), p.blockPosition(), 2);
+                HatsuLook.before(() -> {
+                    com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, 6);
+                    p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE,
+                            p.getX(), p.getY() + 1.0, p.getZ(), 60, 2.0, 0.6, 2.0, 0.05);
+                    burst(p, p.position(), type().getColor(), 40);
+                });
                 return true;
             }
         });
@@ -119,7 +127,10 @@ public final class ExtraHatsu {
                 ServerLevel level = p.serverLevel();
                 LivingEntity t = Aim.target(p, 6.0);
                 if (t == null) return fail(p, "target");
-                cast(p, aura(type().getColor()), 8);
+                // El suelo se abre con el último puñetazo (BarrageFx.BREAK), donde estaba al empezar.
+                HatsuLook.blow(p, id()).on(t).charge(pct).reach(6.0)
+                        .crater(t.blockPosition(), Math.max(3, NenConfig.COMMON.impactCraterRadius.get()), 1, 15).send();
+                HatsuLook.before(() -> cast(p, aura(type().getColor()), 8));
                 // Lo lanza hacia arriba.
                 t.push(0.0, 1.1, 0.0);
                 t.hurtMarked = true;
@@ -128,10 +139,9 @@ public final class ExtraHatsu {
                 for (int i = 0; i < punches; i++) {
                     t.invulnerableTime = 0; // permite golpes consecutivos (gatling)
                     t.hurt(p.damageSources().playerAttack(p), perPunch);
-                    burst(p, t.position(), type().getColor(), 12);
+                    HatsuLook.before(() -> burst(p, t.position(), type().getColor(), 12));
                 }
-                com.myhunterxh.hatsu.HatsuImpact.crater(level, t.blockPosition(), 3);
-                com.myhunterxh.hatsu.HatsuImpact.shockwave(level, t.position());
+                HatsuLook.before(() -> com.myhunterxh.hatsu.HatsuImpact.wave(level, t.position()));
                 return true;
             }
         });
@@ -143,9 +153,10 @@ public final class ExtraHatsu {
                 return com.myhunterxh.common.config.NenConfig.COMMON.hatsuChargeMaxTicks.get();
             }
             @Override public boolean executeCharged(ServerPlayer p, INenCapability cap, float pct) {
-                com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.FLAME, 6);
+                HatsuLook.before(() -> com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.FLAME, 6));
                 Vec3 at = Aim.ground(p, 16.0);
                 double r = 2.5 + pct * 2.5; // radio de la zona escala con la carga
+                HatsuLook.blow(p, id()).at(at).charge(pct).reach(r).lasts(100).send();
                 com.myhunterxh.hatsu.NenZone.spawn(p.serverLevel(), at, r, 100, 20, type(), p,
                         com.myhunterxh.hatsu.NenZone.Kind.FIRE, scaledCharged(3.5F, pct * 0.5F));
                 return true;
@@ -155,14 +166,15 @@ public final class ExtraHatsu {
         // Pozo de Gravedad (SPECIALIST) — agujero negro que atrae y daña en zona.
         HatsuRegistry.register(new HatsuTechnique("gravity_well", NenType.SPECIALIST, MentorRank.MAESTRO, 45F, 260, 120F) {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
-                com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.PORTAL, 8);
                 Vec3 at = Aim.ground(p, 20.0);
                 com.myhunterxh.hatsu.NenZone.spawn(p.serverLevel(), at, 5.0, 120, 5, type(), p,
                         com.myhunterxh.hatsu.NenZone.Kind.VOID, scaled(1.0F));
-                // Mini-terremoto: destroza un poco la zona + partículas rosas persistentes.
-                com.myhunterxh.hatsu.HatsuImpact.crater(p.serverLevel(), net.minecraft.core.BlockPos.containing(at), 4);
-                p.serverLevel().sendParticles(com.myhunterxh.hatsu.Dust.of(0xFF69B4, 1.4F),
-                        at.x, at.y + 0.5, at.z, 40, 4.0, 1.0, 4.0, 0.0);
+                // Mini-terremoto: destroza un poco la zona, cuando cae la gota (GravityFx.DROP).
+                HatsuLook.blow(p, id()).at(at).reach(5.0).lasts(120).crater(BlockPos.containing(at), 4, 1, 6).send();
+                HatsuLook.before(() -> {
+                    com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.PORTAL, 8);
+                    p.serverLevel().sendParticles(com.myhunterxh.hatsu.Dust.of(0xFF69B4, 1.4F), at.x, at.y + 0.5, at.z, 40, 4.0, 1.0, 4.0, 0.0);
+                });
                 // El pozo ignora la armadura (daño mágico) y precipita a todo lo que esté en el aire.
                 for (LivingEntity t : Aim.near(p.serverLevel(), at, 5.0, p)) {
                     t.hurt(p.damageSources().indirectMagic(p, p), scaled(4.0F));
@@ -179,10 +191,11 @@ public final class ExtraHatsu {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 LivingEntity t = Aim.target(p, 18.0);
                 if (t == null) return fail(p, "target");
-                com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, 6);
+                HatsuLook.before(() -> com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, 6));
                 boolean alone = Aim.near(p.serverLevel(), t.position(), 5.0, p).size() < 2;
-                com.myhunterxh.hatsu.NenChain.lightning(p.serverLevel(), p, t, type().getColor(), scaled(7.0F), 5, 5.0);
-                com.myhunterxh.entity.NenProjectile.visualBolt(p, type(), type().getColor(), t); // rayo 3D al objetivo
+                // En el orden en que salta: el dibujo va de uno a otro igual.
+                HatsuLook.blow(p, id()).out(com.myhunterxh.hatsu.NenChain.lightning(p.serverLevel(), p, t, type().getColor(), scaled(7.0F), 5, 5.0)).reach(18.0).send();
+                com.myhunterxh.entity.NenProjectile.visualBolt(p, type(), type().getColor(), t).drawnAmong(id()); // no se ve: es quien frena
                 // Si no hay más objetivos que encadenar, el rayo golpea al último una segunda vez.
                 if (alone && t.isAlive()) {
                     t.invulnerableTime = 0;
@@ -197,7 +210,7 @@ public final class ExtraHatsu {
             // Siete estrellas: una al centro, que es donde apuntas, y seis alrededor. Quien está debajo se lleva la suya y lo que le
             // salpica de las demás.
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
-                NenFlavor.handBurst(p, ParticleTypes.END_ROD, 6);
+                HatsuLook.before(() -> NenFlavor.handBurst(p, ParticleTypes.END_ROD, 6));
                 Vec3 at = Aim.ground(p, 24.0);
                 // Bajo techo caen desde el techo.
                 HitResult roof = p.level().clip(new ClipContext(at.add(0, 0.5, 0), at.add(0, 10.5, 0),
@@ -207,8 +220,11 @@ public final class ExtraHatsu {
                     double ang = Math.toRadians(i * 60), far = i == 6 ? 0.0 : 2.0;
                     Vec3 from = at.add(Math.cos(ang) * far, up, Math.sin(ang) * far);
                     NenProjectile.spawnAt(p, type(), scaled(5.5F), from, new Vec3(0.0, -1.3, 0.0), true)
-                            .setSplash(2.2, 0.5F).setVolley(true).setGravity(true).setShape("star"); // modelo 3D de estrella
+                            .setSplash(2.2, 0.5F).setVolley(true).setGravity(true).setShape("star") // modelo 3D de estrella
+                            .drawnAmong(id());
                 }
+                // Cada una abre su agujero al caer; entre todas se llevan cinco bloques alrededor.
+                HatsuLook.blow(p, id()).at(at).reach(up).opened(BlockPos.containing(at), 2 + NenConfig.COMMON.impactExplosionRadius.get()).send();
                 return true;
             }
         });
@@ -221,21 +237,24 @@ public final class ExtraHatsu {
                 // Rework — Tijera con más alcance y un tajo en arco: corta a todos los seres en un cono
                 // frontal de 7 bloques (no solo al enfilado).
                 ServerLevel level = p.serverLevel();
-                cast(p, aura(0xFFD700), 5);
                 float dmg = scaled(6.0F * HunterAttributes.meleeMult(cap)); // la cuchilla es de aura: da igual el arma
                 Vec3 look = p.getLookAngle();
-                boolean any = false;
+                List<LivingEntity> hit = new ArrayList<>();
                 for (LivingEntity t : Aim.near(p, 7.0)) {
                     Vec3 to = t.getBoundingBox().getCenter().subtract(p.getEyePosition());
                     if (to.normalize().dot(look) < 0.35 || !p.hasLineOfSight(t)) continue; // solo dentro del arco frontal
                     t.hurt(p.damageSources().playerAttack(p), dmg);
-                    burst(p, t.position(), 0xFFD700, 14);
-                    any = true;
+                    hit.add(t);
                 }
-                // Tajo de barrido dorado delante del jugador.
-                Vec3 c = p.getEyePosition().add(look.scale(2.0));
-                level.sendParticles(net.minecraft.core.particles.ParticleTypes.SWEEP_ATTACK, c.x, c.y, c.z, 3, 1.0, 0.4, 1.0, 0.0);
-                return any || fail(p, "nobody");
+                HatsuLook.blow(p, id()).all(hit).reach(7.0).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(0xFFD700), 5);
+                    for (LivingEntity t : hit) burst(p, t.position(), 0xFFD700, 14);
+                    // Tajo de barrido dorado delante del jugador.
+                    Vec3 c = p.getEyePosition().add(look.scale(2.0));
+                    level.sendParticles(net.minecraft.core.particles.ParticleTypes.SWEEP_ATTACK, c.x, c.y, c.z, 3, 1.0, 0.4, 1.0, 0.0);
+                });
+                return !hit.isEmpty() || fail(p, "nobody");
             }
         });
 
@@ -243,24 +262,29 @@ public final class ExtraHatsu {
         HatsuRegistry.register(new HatsuTechnique("electric_dash", NenType.TRANSMUTER, MentorRank.PRINCIPIANTE, 18F, 120, 45F) {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 Vec3 look = p.getLookAngle();
-                // Chispas eléctricas en la palma al arrancar el dash.
-                cast(p, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, 8);
                 // Impulso violento hacia adelante
                 p.push(look.x * 3.5, 0.6, look.z * 3.5);
                 p.hurtMarked = true;
                 p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 120, 3));
                 p.addEffect(new MobEffectInstance(MobEffects.JUMP, 120, 2));
                 p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 80, 1));
-                burst(p, p.position(), 0x1E90FF, 60);
                 // Daño de rayo a entidades en la trayectoria
                 Vec3 dest = p.position().add(look.scale(5.0));
+                List<LivingEntity> hit = new ArrayList<>();
                 for (LivingEntity t : Aim.near(p, 7.0)) {
                     if (!t.getBoundingBox().intersects(new AABB(p.position(), dest).inflate(1.5))) continue;
                     t.hurt(p.damageSources().playerAttack(p), scaled(6.0F));
                     t.push(look.x * 1.5, 0.5, look.z * 1.5);
-                    burst(p, t.position(), 0x66BBFF, 20);
+                    hit.add(t);
                 }
-                com.myhunterxh.hatsu.HatsuImpact.shockwave(p.serverLevel(), dest);
+                // El suelo salta cuando llega (DashFx.SLAM).
+                HatsuLook.blow(p, id()).all(hit).reach(5.0).lasts(120).crater(BlockPos.containing(dest), NenConfig.COMMON.impactCraterRadius.get(), 1, 4).send();
+                HatsuLook.before(() -> {
+                    cast(p, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, 8);
+                    burst(p, p.position(), 0x1E90FF, 60);
+                    for (LivingEntity t : hit) burst(p, t.position(), 0x66BBFF, 20);
+                    com.myhunterxh.hatsu.HatsuImpact.wave(p.serverLevel(), dest);
+                });
                 return true;
             }
         });
@@ -273,10 +297,14 @@ public final class ExtraHatsu {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) { return onChannelTick(p, cap, 0); }
             // Un chorro ancho que pega dos veces por segundo y echa hacia atrás: nadie se te acerca mientras lo mantienes.
             @Override public boolean onChannelTick(ServerPlayer p, INenCapability cap, int elapsed) {
-                cast(p, aura(type().getColor()), 3);
-                NenBeam.spray(p.serverLevel(), p, type().getColor(), 8.0, 28.0, null);
+                HatsuLook.before(() -> {
+                    cast(p, aura(type().getColor()), 3);
+                    NenBeam.spray(p.serverLevel(), p, type().getColor(), 8.0, 28.0, null);
+                });
                 if (elapsed % 10 != 0) return true;
-                for (LivingEntity t : NenBeam.inCone(p, 8.0, 28.0)) {
+                List<LivingEntity> hit = NenBeam.inCone(p, 8.0, 28.0);
+                HatsuLook.blow(p, id()).all(hit).pulse().reach(8.0).send();
+                for (LivingEntity t : hit) {
                     t.hurt(p.damageSources().playerAttack(p), scaled(2.5F));
                     pushAway(p, t, 0.7);
                 }
@@ -289,11 +317,12 @@ public final class ExtraHatsu {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 // Cadena conjurada teledirigida: su impacto encadena (lentitud + debilidad) por la
                 // firma de tipo CONJURER de NenImpact.
-                cast(p, aura(type().getColor()), 6);
+                HatsuLook.before(() -> cast(p, aura(type().getColor()), 6));
                 com.myhunterxh.entity.NenProjectile pr =
                         com.myhunterxh.entity.NenProjectile.shoot(p, type(), scaled(7.0F), 1.4F, false);
                 pr.setHoming(true);
                 pr.setTrailAccent(Dust.of(type().getColor(), 1.4F));
+                pr.drawnAs(id());
                 return true;
             }
         });
@@ -320,9 +349,12 @@ public final class ExtraHatsu {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 Vec3 at = Aim.ground(p, 12.0);
                 AuraCrystal.place(p, at, scaled(10.0F), type().getColor());
-                cast(p, aura(type().getColor()), 6);
-                NenFlavor.ring(p.serverLevel(), at.add(0, 1.0, 0), 1.2, aura(type().getColor()), 18);
-                burst(p, at, type().getColor(), 24);
+                HatsuLook.blow(p, id()).at(at).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(type().getColor()), 6);
+                    NenFlavor.ring(p.serverLevel(), at.add(0, 1.0, 0), 1.2, aura(type().getColor()), 18);
+                    burst(p, at, type().getColor(), 24);
+                });
                 return true;
             }
         });
@@ -339,13 +371,17 @@ public final class ExtraHatsu {
             }
             @Override public boolean executeCharged(ServerPlayer p, INenCapability cap, float pct) {
                 p.heal(6.0F * (1.0F + pct * 1.5F));
-                p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200 + (int) (pct * 200), pct > 0.6F ? 2 : 1));
+                int heals = 200 + (int) (pct * 200);
+                p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, heals, pct > 0.6F ? 2 : 1));
                 p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 300 + (int) (pct * 300), pct > 0.6F ? 2 : 1));
-                // Cookie-chan: aura curativa rosa + corazones sobre el jugador.
-                cast(p, aura(0xFF69B4), 6);
-                p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.HEART,
-                        p.getX(), p.getY() + p.getBbHeight() * 0.7, p.getZ(), 5, 0.4, 0.5, 0.4, 0.0);
-                burst(p, p.position(), 0xFF69B4, 30);
+                // Las tres migas le acompañan mientras se está curando.
+                HatsuLook.blow(p, id()).charge(pct).lasts(heals).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(0xFF69B4), 6);
+                    p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.HEART,
+                            p.getX(), p.getY() + p.getBbHeight() * 0.7, p.getZ(), 5, 0.4, 0.5, 0.4, 0.0);
+                    burst(p, p.position(), 0xFF69B4, 30);
+                });
                 return true;
             }
         });
@@ -369,9 +405,12 @@ public final class ExtraHatsu {
                     glued.hasImpulse = true;
                     glued.hurtMarked = true;
                     glued.fallDistance = 0.0F;
-                    cast(p, aura(GUM_COLOR), 8);
-                    com.myhunterxh.hatsu.NenFlavor.tetherToEntity(p, glued, gum);
-                    burst(p, glued.position(), GUM_COLOR, 28);
+                    HatsuLook.blow(p, id()).on(glued).again().send();
+                    HatsuLook.before(() -> {
+                        cast(p, aura(GUM_COLOR), 8);
+                        com.myhunterxh.hatsu.NenFlavor.tetherToEntity(p, glued, gum);
+                        burst(p, glued.position(), GUM_COLOR, 28);
+                    });
                     p.level().playSound(null, glued.blockPosition(),
                             com.myhunterxh.common.registry.ModSounds.vanilla("entity.slime.jump"),
                             net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 0.7F);
@@ -383,9 +422,12 @@ public final class ExtraHatsu {
                     return false;
                 }
                 t.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 0)); // Veneno I, 4s (daño, no estado)
-                cast(p, aura(GUM_COLOR), 6);
-                com.myhunterxh.hatsu.NenFlavor.tetherToEntity(p, t, gum);
-                burst(p, t.position(), GUM_COLOR, 16);
+                HatsuLook.blow(p, id()).on(t).lasts(com.myhunterxh.hatsu.TwoStep.windowTicks()).send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(GUM_COLOR), 6);
+                    com.myhunterxh.hatsu.NenFlavor.tetherToEntity(p, t, gum);
+                    burst(p, t.position(), GUM_COLOR, 16);
+                });
                 p.level().playSound(null, t.blockPosition(),
                         com.myhunterxh.common.registry.ModSounds.vanilla("entity.slime.squish"),
                         net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 1.2F);
@@ -396,8 +438,8 @@ public final class ExtraHatsu {
             /** Mientras está pegado se ve la goma tensa entre tu mano y el enemigo. */
             @Override public void onArmedTick(ServerPlayer p, INenCapability cap, LivingEntity target) {
                 if (target == null || p.tickCount % 4 != 0) return;
-                com.myhunterxh.hatsu.NenFlavor.tether(p.serverLevel(), com.myhunterxh.hatsu.NenFlavor.handPos(p),
-                        target.getBoundingBox().getCenter(), Dust.of(GUM_COLOR, 0.8F), 0.9);
+                HatsuLook.before(() -> com.myhunterxh.hatsu.NenFlavor.tether(p.serverLevel(), com.myhunterxh.hatsu.NenFlavor.handPos(p),
+                        target.getBoundingBox().getCenter(), Dust.of(GUM_COLOR, 0.8F), 0.9));
             }
         });
 
@@ -415,7 +457,8 @@ public final class ExtraHatsu {
                 int count = 3 + Math.round(pct * 3); // 3..6
                 Vec3 look = p.getLookAngle();
                 float dmg = scaledCharged(4.5F, pct * 0.5F); // cargar da sobre todo más estrellas
-                cast(p, aura(type().getColor()), 8);
+                HatsuLook.blow(p, id()).charge(pct).flying().send();
+                HatsuLook.before(() -> cast(p, aura(type().getColor()), 8));
                 for (int i = 0; i < count; i++) {
                     com.myhunterxh.entity.NenProjectile pr =
                             com.myhunterxh.entity.NenProjectile.shoot(p, type(), dmg, 1.2F, false);
@@ -427,8 +470,9 @@ public final class ExtraHatsu {
                     pr.setDeltaMovement(spread);
                     pr.setHoming(true).setVolley(true);
                     pr.setTrailAccent(Dust.of(type().getColor(), 1.3F));
+                    pr.drawnAmong(id());
                 }
-                burst(p, p.getEyePosition().add(look.scale(1.2)), type().getColor(), 24);
+                HatsuLook.before(() -> burst(p, p.getEyePosition().add(look.scale(1.2)), type().getColor(), 24));
                 return true;
             }
         });
@@ -438,23 +482,28 @@ public final class ExtraHatsu {
             // Para huir: levanta un muro a tu espalda que se deshace solo a los ocho segundos, y mientras tanto aguantas más.
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 ServerLevel level = p.serverLevel();
-                cast(p, aura(0x32CD32), 6);
-                NenFlavor.ring(level, p.position().add(0, 1.0, 0), 1.8, aura(0x32CD32), 22);
                 p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 160, 1)); // Resistencia II
                 p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 160, 0));
-                if (!ArenaProtection.isProtected(level, p.blockPosition())) wall(p, level);
-                burst(p, p.position(), 0x32CD32, 30);
+                HatsuLook.Blow blow = HatsuLook.blow(p, id()).lasts(160);
+                if (!ArenaProtection.isProtected(level, p.blockPosition())) blow.at(wall(p, level));
+                blow.send();
+                HatsuLook.before(() -> {
+                    cast(p, aura(0x32CD32), 6);
+                    NenFlavor.ring(level, p.position().add(0, 1.0, 0), 1.8, aura(0x32CD32), 22);
+                    burst(p, p.position(), 0x32CD32, 30);
+                });
                 return true;
             }
-            private void wall(ServerPlayer p, ServerLevel level) {
+            /** Devuelve el pie del muro, en su centro. */
+            private Vec3 wall(ServerPlayer p, ServerLevel level) {
                 Vec3 back = Vec3.directionFromRotation(0.0F, p.getYRot()).scale(-1.0);
                 Vec3 side = new Vec3(-back.z, 0, back.x);
                 BlockKeeper wall = new BlockKeeper(level);
                 for (int w = -2; w <= 2; w++) for (int h = 0; h < 3; h++) {
                     BlockPos pos = BlockPos.containing(p.position().add(back.scale(2.0)).add(side.scale(w)).add(0, h + 0.1, 0));
-                    // Cristal: deja ver a quien se queda detrás y no suelta nada si lo pican.
+                    // Deja ver a quien se queda detrás y no suelta nada si lo pican.
                     if (level.getBlockState(pos).isAir() && !p.getBoundingBox().intersects(new AABB(pos))) {
-                        wall.set(pos, Blocks.GREEN_STAINED_GLASS.defaultBlockState());
+                        wall.set(pos, ModBlocks.NEN_WALL.get().defaultBlockState());
                     }
                 }
                 MauEffects.add(new MauEffects.Active() {
@@ -466,6 +515,7 @@ public final class ExtraHatsu {
                     }
                     @Override public void close() { wall.restore(); }
                 });
+                return p.position().add(back.scale(2.0));
             }
         });
 
@@ -473,12 +523,21 @@ public final class ExtraHatsu {
         HatsuRegistry.register(new HatsuTechnique("fake_double", NenType.CONJURER, MentorRank.AVANZADO, 25F, 300, 75F) {
             // Un doble que se queda donde estabas: quien iba a por ti se va a por él.
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
-                cast(p, aura(0x32CD32), 5);
-                NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 1.5, ParticleTypes.LARGE_SMOKE, 14);
                 MobMinds.shakeOff(p, 14.0);
                 SmokeSoldierEntity.dismiss(p);
-                SmokeSoldierEntity.summon(p, p.position(), type().getColor(), 12.0 + cap.getHunterLevel() * 0.4, 0.0, 240);
-                burst(p, p.position(), 0x808080, 40);
+                // Un paso por detrás, para que se vea salir; si ahí no cabe, donde estás.
+                Vec3 step = Vec3.directionFromRotation(0.0F, p.getYRot()).scale(-0.8);
+                Vec3 at = p.level().noCollision(p, p.getBoundingBox().move(step)) ? p.position().add(step) : p.position();
+                SmokeSoldierEntity twin = SmokeSoldierEntity.summon(p, at, type().getColor(), 12.0 + cap.getHunterLevel() * 0.4, 0.0, 240);
+                if (twin != null) {
+                    twin.look(SmokeSoldierEntity.Shape.DOUBLE, 0);
+                    HatsuLook.blow(p, id()).on(twin).send();
+                }
+                HatsuLook.before(() -> {
+                    cast(p, aura(0x32CD32), 5);
+                    NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 1.5, ParticleTypes.LARGE_SMOKE, 14);
+                    burst(p, p.position(), 0x808080, 40);
+                });
                 return true;
             }
         });
@@ -513,17 +572,21 @@ public final class ExtraHatsu {
         // Uvogin (ENHANCER) — Rugido de Nen: empuje masivo + daño + lentitud en area amplia.
         HatsuRegistry.register(new HatsuTechnique("nen_roar", NenType.ENHANCER, MentorRank.MAESTRO, 45F, 240, 120F) {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
-                // Rugido: aura dorada estallando en anillo de choque desde el Potenciador.
-                cast(p, aura(0xFFD700), 10);
-                com.myhunterxh.hatsu.NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 3.0, aura(0xFFD700), 28);
-                for (LivingEntity t : Aim.near(p, 8.0)) {
+                // Rugido: el suelo se abre cuando abre la boca (RoarFx.OPEN). El aro de la garganta dura lo que el corte de Nen.
+                List<LivingEntity> hit = Aim.near(p, 8.0);
+                HatsuLook.blow(p, id()).all(hit).reach(8.0).lasts(40).crater(p.blockPosition(), NenConfig.COMMON.impactCraterRadius.get(), 1, 2).send();
+                for (LivingEntity t : hit) {
                     t.hurt(p.damageSources().playerAttack(p), scaled(14.0F));
                     pushAway(p, t, 2.2);
                     t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 2));
                     NenControl.silence(t, 40); // se le corta lo que estuviera haciendo
                 }
-                burst(p, p.position(), 0xFFD700, 80);
-                com.myhunterxh.hatsu.HatsuImpact.shockwave(p.serverLevel(), p.position());
+                HatsuLook.before(() -> {
+                    cast(p, aura(0xFFD700), 10);
+                    com.myhunterxh.hatsu.NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 3.0, aura(0xFFD700), 28);
+                    burst(p, p.position(), 0xFFD700, 80);
+                    com.myhunterxh.hatsu.HatsuImpact.wave(p.serverLevel(), p.position());
+                });
                 return true;
             }
         });
@@ -540,7 +603,7 @@ public final class ExtraHatsu {
                 // Ciclotron: disco-proyectil que TRASPASA varios objetivos (pierce) y revienta el
                 // terreno con el elemento del Transmutador (firma de impacto TRANSMUTER en NenImpact).
                 float dmg = scaledCharged(18.0F, pct);
-                cast(p, aura(type().getColor()), 8);
+                HatsuLook.before(() -> cast(p, aura(type().getColor()), 8));
                 com.myhunterxh.entity.NenProjectile pr =
                         com.myhunterxh.entity.NenProjectile.shoot(p, type(), dmg, 1.6F + pct * 0.6F, true);
                 pr.setPierce(3 + Math.round(pct * 2));
@@ -548,6 +611,7 @@ public final class ExtraHatsu {
                 pr.setShape("disc");     // modelo 3D de disco/sierra (encima de las partículas)
                 pr.setRenderScale(0.9F + pct * 0.7F); // más grande cuanto más se cargó
                 pr.setTrailAccent(Dust.of(type().getColor(), 1.6F));
+                pr.drawnAs(id(), pct, 3); // lo que tarda en morder: DiscFx.GRIND
                 return true;
             }
         });
@@ -564,7 +628,7 @@ public final class ExtraHatsu {
                 // Rework — Bomba Rosa: proyectil que cae en arco y detona con un cráter enorme (radio 12),
                 // deja una nube de pétalos rosas y marchita (Wither 5s) a todo lo cercano al impacto.
                 float dmg = scaledCharged(32.0F, pct);
-                cast(p, aura(0xFF1493), 8);
+                HatsuLook.before(() -> cast(p, aura(0xFF1493), 8));
                 com.myhunterxh.entity.NenProjectile pr =
                         com.myhunterxh.entity.NenProjectile.shoot(p, type(), dmg, 1.3F + pct * 0.5F, false);
                 pr.setGravity(true);
@@ -575,6 +639,7 @@ public final class ExtraHatsu {
                 pr.setCraterRadius(12);            // cráter enorme (puede generar lag; es intencional)
                 pr.setImpactWither(100, 6.0);      // Wither 5s a los seres cercanos al impacto
                 pr.setTrailAccent(Dust.of(0xFF1493, 1.5F));
+                pr.drawnAs(id(), pct, 7); // lo que tarda en abrirse antes de reventar: RoseFx.HUSH + BLOOM
                 return true;
             }
         });
@@ -602,15 +667,21 @@ public final class ExtraHatsu {
         HatsuRegistry.register(new HatsuTechnique("smoke_clone", NenType.MANIPULATOR, MentorRank.MAESTRO, 35F, 400, 120F) {
             // Desapareces y el humo se queda en tu sitio: los enemigos pelean con él mientras tú te mueves.
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
-                cast(p, ParticleTypes.LARGE_SMOKE, 8);
-                NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 1.8, ParticleTypes.LARGE_SMOKE, 20);
                 p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 200, 0));
                 p.addEffect(new MobEffectInstance(ModEffects.TRUE_INVISIBILITY, 200, 0));
                 p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 1));
                 MobMinds.shakeOff(p, 32.0);
                 SmokeSoldierEntity.dismiss(p);
-                SmokeSoldierEntity.summon(p, p.position(), type().getColor(), 20.0 + cap.getHunterLevel() * 0.6, 0.0, 200);
-                burst(p, p.position(), 0x696969, 70);
+                SmokeSoldierEntity clone = SmokeSoldierEntity.summon(p, p.position(), type().getColor(), 20.0 + cap.getHunterLevel() * 0.6, 0.0, 200);
+                if (clone != null) {
+                    clone.look(SmokeSoldierEntity.Shape.CLONE, 25); // hasta entonces es el gigante: SmokeCloneFx.SMALL
+                    HatsuLook.blow(p, id()).on(clone).send();
+                }
+                HatsuLook.before(() -> {
+                    cast(p, ParticleTypes.LARGE_SMOKE, 8);
+                    NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 1.8, ParticleTypes.LARGE_SMOKE, 20);
+                    burst(p, p.position(), 0x696969, 70);
+                });
                 return true;
             }
         });

@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -34,6 +33,18 @@ public final class HatsuImpact {
     /** ¿Se rompe el suelo ahí? */
     public static boolean opens(ServerLevel level, BlockPos center) { return blockDamageEnabled() && !com.myhunterxh.dimension.ArenaProtection.isProtected(level, center); }
 
+    /** ¿Hay suelo que se rompa en ese agujero? Un puñetazo al aire no abre nada, aunque llegue hasta ahí. */
+    public static boolean digs(ServerLevel level, BlockPos center, int radius, int depth) {
+        double max = NenConfig.COMMON.impactMaxBlockHardness.get();
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, -depth, -radius), center.offset(radius, depth > 1 ? 1 : 0, radius))) {
+            if (depth > 1 ? Math.pow(pos.getX() - center.getX(), 2) + Math.pow(pos.getZ() - center.getZ(), 2) > radius * radius : center.distSqr(pos) > (radius + 0.5) * (radius + 0.5)) continue;
+            BlockState st = level.getBlockState(pos);
+            float hardness = st.getDestroySpeed(level, pos);
+            if (hardness >= 0 && hardness <= max && !st.getCollisionShape(level, pos).isEmpty()) return true;
+        }
+        return false;
+    }
+
     /** Punto de impacto: primer bloque solido en la linea de mira (o el punto final). */
     public static Vec3 lookImpact(ServerPlayer p, double range) {
         Vec3 eye = p.getEyePosition();
@@ -53,20 +64,27 @@ public final class HatsuImpact {
 
     /** Cratere de explosion grande. Radio de config {@code explosion_radius}. */
     public static void blast(ServerLevel level, Vec3 center) {
-        BlockPos at = BlockPos.containing(center);
+        boom(level, center);
+        crater(level, BlockPos.containing(center), NenConfig.COMMON.impactExplosionRadius.get());
+    }
+
+    /** Lo que se ve y se oye de esa explosion, sin romper nada. */
+    public static void boom(ServerLevel level, Vec3 center) {
         level.sendParticles(ParticleTypes.EXPLOSION, center.x, center.y, center.z, 6, 1.5, 0.4, 1.5, 0.0);
-        level.playSound(null, at, ModSounds.vanilla("entity.generic.explode"),
-                SoundSource.PLAYERS, 1.2F, 0.8F);
-        crater(level, at, NenConfig.COMMON.impactExplosionRadius.get());
+        HatsuLook.sound(level, center, ModSounds.vanilla("entity.generic.explode"), 1.2F, 0.8F);
     }
 
     /** Onda de choque visual (sin daño): partículas de nube + cratere fisico. */
     public static void shockwave(ServerLevel level, Vec3 center) {
+        wave(level, center);
+        crater(level, BlockPos.containing(center), NenConfig.COMMON.impactCraterRadius.get());
+    }
+
+    /** Lo que se ve y se oye de esa onda, sin romper nada. */
+    public static void wave(ServerLevel level, Vec3 center) {
         level.sendParticles(ParticleTypes.EXPLOSION, center.x, center.y, center.z, 4, 1.2, 0.2, 1.2, 0.0);
         level.sendParticles(ParticleTypes.CLOUD, center.x, center.y + 0.1, center.z, 30, 2.0, 0.1, 2.0, 0.05);
-        level.playSound(null, BlockPos.containing(center), ModSounds.vanilla("entity.generic.explode"),
-                SoundSource.PLAYERS, 1.0F, 1.1F);
-        crater(level, BlockPos.containing(center), NenConfig.COMMON.impactCraterRadius.get());
+        HatsuLook.sound(level, center, ModSounds.vanilla("entity.generic.explode"), 1.0F, 1.1F);
     }
 
     /** Cratere fisico de radio explicito (usado por el casteo cargado para agrandarlo). */

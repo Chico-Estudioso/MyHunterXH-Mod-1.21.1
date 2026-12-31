@@ -13,10 +13,10 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 ## [Próximo] — En preparación
 
-Un aspecto propio para cada Hatsu, por lotes: del primero ya está la Roca. Después, las otras ocho bestias, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
+Un aspecto propio para cada Hatsu, por lotes: ya están los cuatro primeros, con cuarenta y siete. Después de los demás, las otras ocho bestias, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe la primera bestia.
 
-## [0.110.0] — 2026-12-30 — Los iconos de los primeros meses
+## [0.116.0] — 2026-12-31 — Los iconos de los primeros meses
 
 **Los 48 iconos más antiguos del mod, dibujados de nuevo al nivel de los últimos.**
 
@@ -27,7 +27,7 @@ habilidad nata, cuando el autor apruebe la primera bestia.
 - **Las siete reliquias** estrenan dibujo. Antes usaban el de otros objetos: la de Hisoka era un dado.
 - También la Tarjeta, la Copa, el Perfil, el Libro de Cartas, los cristales de Nen, los talismanes, los viales, la pistola y cuatro efectos.
 
-## [0.109.0] — 2026-12-30 — La túnica, cuando tú digas
+## [0.115.0] — 2026-12-31 — La túnica, cuando tú digas
 
 **La túnica ya no se te pone nada más usarla. Píntala con calma, en las veces que quieras, y guárdala para siempre cuando te guste.**
 
@@ -40,6 +40,90 @@ habilidad nata, cuando el autor apruebe la primera bestia.
 - **La capa de Minecraft** va pegada a la espalda también cuando te inclinas, peleas o cargas un Hatsu.
 - La gente de tu clan se mueve igual con la suya.
 - En el taller, la última fila de pegatinas ya no tapa el texto.
+
+## [0.114.0] — 2026-12-31 — El cuerpo, el hielo y el rayo
+
+**El cuarto lote de Hatsus: once más con aspecto propio, los que te cambian a ti, los que hielan y los que electrocutan.**
+
+- **Quiebra Montañas**: un martinete detrás del codo, un hilo de luz, un instante de silencio, y la raja levanta una cordillera partida en dos.
+- **Rugido de Nen**: la cabeza de un león de aura, más alta que tú, y tres murallas de aire. A quien le llega, un aro en la garganta mientras tiene el Nen cortado.
+- **Tormenta de Golpeos**: tantos puños vendados como golpes da. El primero lo levanta y el último, enorme, le cae encima.
+- **Cadena de Rayo**: salta de uno a otro en el orden en que les da, sigue encendida y al final se descarga entera.
+- **Nova de Escarcha**: un copo en el suelo, una corona de púas y un cepo en los pies de cada uno, que dura lo que el frío.
+- **Refuerzo Muscular**, **Curar con Galleta** y **Entrenamiento de Ko**: músculos que laten, una galleta gigante que se te mete dentro y cuatro grilletes que revientas.
+- **Descarga Eléctrica**, **Paso Relámpago** e **Impulso de Velocidad**, los más sencillos.
+- Lo que te dura (los músculos, las migas y los remolinos) se te ve puesto hasta que se acaba, más pequeño.
+- Quiebra Montañas y la Tormenta de Golpeos se cargan ahora con el puño, no con todo el cuerpo.
+- No cambian el daño, las recargas, los costes ni a quién dan. El suelo se abre cuando lo rompe lo que se ve: hasta tres cuartos de segundo después, en la Tormenta.
+- **Arreglado:** la Palma Relámpago vuelve a frenar a quien toca su rayo, también al de al lado. Lo había perdido en la 0.109.
+- Con `visuals_3d` apagado se ven como antes.
+
+### Arreglado
+
+- Si un Hatsu se le quedaba puesto a varios y el más cercano moría, se les quitaba el dibujo a todos.
+- Un golpe al aire ya no dibuja un agujero donde no se ha abierto ninguno.
+
+## [0.113.0] — 2026-12-31 — Lo que se lanza, con cuerpo
+
+**El tercer lote de Hatsus: catorce más con aspecto propio. Lo que vuela se ve ir por donde va de verdad y dar donde da.**
+
+- **Bomba Rosa**: un capullo que se clava, calla un instante y se abre en quince pétalos como casas antes de reventar.
+- **Lluvia de Estrellas**: una constelación en el cielo, y siete estrellas que caen de ella.
+- **Ripper Cyclotron**: un disco de dieciséis dientes que abre una zanja, muerde, cruza a quien pilla y sigue.
+- **Doble Orbe**: uno en cada mano, que se buscan por el aire y revientan en cruz.
+- **Radiación de Aura**: un sol sobre tu cabeza, que se te cae encima y lo llena todo.
+- **Absorción de Nen**: cinco garfios y un cable por el que le arrancas el aura.
+- **Bola de Nen**, **Volea de Nen**, **Lanza de Sangre**, **Campo de Llamas** y **Galería del Diablo**: con peso, cada bala por su lado, bebiendo por un hilo, ardiendo cinco segundos y devolviendo lo que le tiran.
+- **Puño de Nen a distancia**, **Onda de Nen** y **Nen Médico**, los más sencillos.
+- No cambian el daño, las recargas, los costes ni a quién dan. El suelo se abre un poco después del golpe, cuando revienta lo que se ve: un tercio de segundo en la Bomba Rosa, que es la que más tarda.
+- Con `visuals_3d` apagado se ven como antes.
+
+## [0.112.0] — 2026-12-31 — Lo que se conjura, con cuerpo
+
+**El segundo lote de Hatsus: once más con aspecto propio, casi todos cosas y criaturas que aparecen de verdad a tu lado.**
+
+- **Deep Purple**: siete soldados de humo, sin piernas y con tu color, que salen de una sola nube y corren, pegan y se deshacen al caer.
+- **Clon de Humo**: te vuelves un gigante de humo con tu forma, que se encoge de golpe y se queda en tu sitio.
+- **Doble Falso**: alguien se dibuja con líneas detrás de ti hasta tener tu misma piel. Lo delata una línea fina de aura.
+- **Deme-chan**: una aspiradora viva, con dientes y lengua, a la que se le hincha la tripa cuando muerde aura.
+- **Barrera de Nen**: placas que suben del suelo y encajan. El muro ya no es de cristal verde.
+- **Escudo de Nen**: un disco de pétalos que se abre desde la mano y se ondula cuando empuja a alguien.
+- **El Cristal**: un ojo de luz entre esquirlas, que mira a quien se acerca y estalla en agujas.
+- **Pozo de Gravedad**: una gota negra cae del cielo y se abre en un hueco que se lo traga todo; al acabar, revienta.
+- **Doctor Blythe**: una enfermera enorme y sin cara te cose de una puntada, y manda un hilo a cada uno de los tuyos.
+- **Terpsichora**: una bailarina de alambre baja de una cruz, te ata cuatro hilos y baila a tu alrededor mientras dura la velocidad.
+- **Cárcel de Humo**: un río de humo, barrotes que se doblan por arriba y un carcelero que aprieta cada segundo.
+- El doble que dejas al lanzar escondido con In también tiene ahora tu forma.
+- No cambian el daño, las recargas, los costes ni a quién dan. El Pozo de Gravedad abre el suelo un cuarto de segundo más tarde, cuando cae la gota, y el Doble Falso sale un paso por detrás de ti si hay sitio.
+- Con `visuals_3d` apagado se ven como antes.
+
+## [0.111.0] — 2026-12-31 — Objetos con cuerpo
+
+**Los dieciséis objetos que abren algo o se empuñan son ahora modelos en 3D: en tu mano, en la de los demás, en un marco y en el suelo.**
+
+- **Teléfono, tarjeta, ordenador, perfil, los dos libros, mapa, brújula, copa, cuerda, llave, Ojo de Aura, ficha de gacha, túnica y los dos cuchillos.**
+- **Doce se mueven:** la pantalla del Teléfono sigue un punto en el mapa, el ordenador escribe, la aguja de la Brújula sin Norte duda, el agua de la copa hace ondas y el Ojo de Aura mira a los lados y parpadea.
+- **En el inventario, igual que antes:** su dibujo de siempre.
+- No cambia para qué sirve ninguno.
+
+## [0.109.0] — 2026-12-31 — Diez Hatsus más con aspecto propio
+
+**Acaba el primer lote. Cuanto más alto es el rango de una técnica, más espectacular se ve: Principiante, Avanzado y Maestro.**
+
+- **Big Bang Impact**: al cargarlo crece sobre el puño una estrella de corteza rota con tres anillos, y el suelo se levanta a tu alrededor. Al soltarlo, un punto negro se lo traga todo, y entonces revienta: una columna hasta el cielo, el suelo
+  rajado y una nube de la que llueven losas.
+- **Dragón Dive**: un dragón de quince bloques sale de entre las manos, levanta el suelo al pasar, muerde, revienta y sube dando vueltas hasta el cielo.
+- **Jajanken: Tijeras**: dos hojas largas salen de los dedos, se cruzan y dejan el corte dibujado en el aire.
+- **Estallido de Aura**: el aura se encoge a una canica y se abre en una cúpula de cinco bloques.
+- **Palma del Rayo**: ramas de rayo que cambian sin parar y engordan cada vez que pegan.
+- **Cadena del Juicio**: tuerce ella sola, se clava en el pecho y se le queda puesta a quien la recibe lo que dure.
+- **Cadena de Nen**: una raja de luz por el suelo, y tres cadenas que suben, se cierran y tiran hacia abajo.
+- **Varita del Choque**: la bola da la vuelta y cae como una maza. Con el segundo toque pega desde abajo.
+- **Bungee Gum**: se estampa en una estrella de chicle, el suelo salta y sales disparado con el chicle de los pies soltándose. **Tirón de Bungee**: queda una red colgando entre los dos, que se trenza en un cable y lo trae.
+- **Cada uno suena a lo suyo**, con sonidos de Minecraft, y los más fuertes hacen temblar un poco la cámara.
+- Cambian de gesto el Estallido de Aura, el Big Bang Impact, la Cadena de Nen y la Varita del Choque, para que el cuerpo haga lo mismo que se ve.
+- Escondidos con In, no los ve quien no puede verlos. Con `visuals_3d` apagado, las chispas de antes.
+- No cambian el daño, el coste, la recarga ni el alcance. El empujón y el cráter del Big Bang Impact llegan con la explosión, 0,4 segundos después del golpe.
 
 ## [0.108.0] — 2026-12-30 — La Roca del Jajanken
 
