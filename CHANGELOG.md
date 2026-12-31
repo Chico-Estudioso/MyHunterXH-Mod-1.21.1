@@ -23,7 +23,7 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe las bestias jugando.
 
-## [0.126.0] — En preparación — Quienes te hacen renacer
+## [0.126.0] — En preparación — Quienes te hacen renacer (#352)
 
 **Todavía no se ven en el juego**: están los cuerpos y sus gestos, y falta el combate.
 
