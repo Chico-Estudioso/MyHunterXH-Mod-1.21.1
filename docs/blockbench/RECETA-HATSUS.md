@@ -190,10 +190,14 @@ Cuando el autor diga que sí a uno:
 | `.on(quien)` · `.all(todos)` · `.at(sitio)` | A quién le ha dado, o el bloque en el que se ha parado |
 | `.out(los suyos)` | Los que ha sacado él, en el orden en que salen |
 | `.charge(pct)` · `.reach(bloques)` · `.lasts(ticks)` | Cuánto iba cargado, hasta dónde llega y lo que se queda puesto |
-| `.flying()` | Ha salido y va por el aire. El golpe lo manda después su proyectil, con `NenProjectile.drawnAs(id)` |
+| `.flying()` | Ha salido y va por el aire. El golpe lo manda después su proyectil |
+| `NenProjectile.drawnAs(id, carga, ticks)` | Avisa de que sale y de dónde da. Los ticks, lo que tarda en abrirse el suelo desde que da: cuando revienta lo que se ve |
+| `NenProjectile.drawnWith(id, carga, ticks)` | Sale con otro que ya ha avisado (el segundo orbe): solo dice dónde da |
+| `NenProjectile.drawnAmong(id)` | Uno de muchos (las balas, las estrellas): no dice nada. Quien mira sigue cada bala él solo, y el suelo se abre en el momento |
 | `.again()` | El segundo toque |
 | `.pulse()` | **Uno por golpe en los que se mantienen.** Si pasa segundo y medio sin ninguno, el dibujo se acaba solo |
 | `.crater(…)` | El agujero, y cuántos ticks después se abre |
+| `.opened(centro, radio)` | El agujero lo abren otros (las estrellas, al caer): solo dice cuánto, para dibujarlo |
 | `HatsuLook.sparks(…)` | Las chispas de una pieza que usan varios (una zona, una atadura): solo se quitan si el que la usa ya tiene dibujo |
 | `HatsuLook.over(p, id)` | Se acaba antes de tiempo: se pasó el segundo toque, o lo que volaba se perdió |
 
@@ -206,6 +210,9 @@ Cuando el autor diga que sí a uno:
 | `turns()` | Se gira hacia quien lo recibe, aunque mirases un poco a otro lado | No |
 | `busy(c)` | Hasta cuándo manda en el cuerpo y en el aura de quien lo lanza | Hasta que acaba |
 | `bites()` | De los que se mantienen: solo hace su gesto si el golpe le da a alguien | No: en todos |
+| `swarm()` | Cuántos lanza y se siguen de uno en uno. Llegan en `c.swarm` y `c.down` | 0: ninguno |
+| `pierces()` | Atraviesa a la gente: el dibujo sigue al de verdad, y cada mordisco llega en `c.bites` | No |
+| `merges()` | A cuántos bloques un segundo golpe es el mismo que el primero | 0: son dos |
 | `follows()` | Va con quien lo lanza aunque ya lo haya soltado | No: se queda donde lo soltó |
 | `stays()` | Se sigue viendo aunque quien lo lanza se haga invisible | No |
 | `hands()` | Hasta cuándo ocupa las manos en primera persona | 0,5 s |
@@ -247,6 +254,9 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 | De noche, lo hecho de aura parecía de plástico | Solo brillaban los cantos | Más luz en `_glowmask`, y más todavía en lo que tiene que verse de lejos |
 | Lo enorme se veía pequeño en la foto | La cámara estaba para una persona | Su cámara en `ensayos`, a tres veces lo que alcanza |
 | Un muro de cristal verde debajo de las placas | Los bloques que paran el golpe eran de cristal | Un bloque propio que no se dibuja, y el suelo del dibujo no lo cuenta |
+| La lanza, flotando encima de quien la llevaba clavada | Al abrirse el suelo, él bajaba y ella no | Desde el golpe, lo que se queda clavado va con `c.target` |
+| La figura del suelo, invisible | Los trozos de alrededor la tapaban, y el agujero se la llevaba | Flota donde estaba el suelo, y los trozos vuelan bajos |
+| La explosión, más pequeña que su agujero | El ensayo tenía un cráter de mentira | En `ensayos`, el `crater` de verdad: sale de la técnica |
 | Dos dibujos «iguales» no lo eran | Retocar una pieza común cambia los que ya la usan | `dibujar.py iguales` antes de cada commit |
 
 ## Los 68, por parecido
