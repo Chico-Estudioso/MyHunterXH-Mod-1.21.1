@@ -14,6 +14,21 @@ const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], size = v => Math.
 const heading = v => [Math.asin(Math.max(-1, Math.min(1, v[1] / size(v)))) / RAD, Math.atan2(v[0], -v[2]) / RAD];
 const way = ([rise, side]) => [Math.cos(rise * RAD) * Math.sin(side * RAD), Math.sin(rise * RAD), -Math.cos(rise * RAD) * Math.cos(side * RAD)];
 
+// Un mismo giro se puede escribir de dos maneras, y dando vueltas enteras de más. De un momento al siguiente se coge siempre la más cercana: si no, la muñeca
+// da una vuelta que nadie ha pedido.
+const smooth = (tracks, still) => {
+    Object.values(tracks).forEach(({ rotation }, i) => {
+        let was = null;
+        for (const k of rotation) {
+            const raw = k[1].map((v, j) => v + still[i][j]), near = v => v.map((x, j) => was ? x - 360 * Math.round((x - was[j]) / 360) : x);
+            const a = near(raw), b = near([raw[0] + 180, 180 - raw[1], raw[2] + 180]), far = v => v.reduce((n, x, j) => n + Math.abs(x - was[j]), 0);
+            was = was && far(b) < far(a) - 1e-6 ? b : a;
+            k[1] = was.map((v, j) => Math.round((v - still[i][j]) * 100) / 100);
+        }
+    });
+    return tracks;
+};
+
 const arm = ({ name, at, pivot, len, hint }) => {
     const [a, b] = len, names = s.names(name, 3);
     const shoulder = body => { const B = s.matrix(body.r), v = sub(at, pivot); return plus(plus(B.map(r => dot(r, v)), pivot), body.p); };
@@ -24,8 +39,8 @@ const arm = ({ name, at, pivot, len, hint }) => {
     };
     const poses = (rest, list) => {
         const bodies = new Map(list.map(([t, , , , body]) => [t, body || STILL]));
-        return s.poses(names, -1, rest, list.map(([t, hand, end, e, body]) => [t, aim(hand, end, body), e]), t => bodies.get(t).r);
+        return smooth(s.poses(names, -1, rest, list.map(([t, hand, end, e, body]) => [t, aim(hand, end, body), e]), t => bodies.get(t).r), s.angles(-1, rest));
     };
     return { name, names, len, at, aim, poses, shoulder };
 };
-module.exports = { arm, way, heading };
+module.exports = { arm, way, heading, smooth };

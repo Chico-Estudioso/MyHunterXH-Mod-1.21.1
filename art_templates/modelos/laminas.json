@@ -241,5 +241,17 @@
       { "id": "phase2", "texto": "phase2: se encoge y revienta hacia arriba con la careta abierta", "tiempos": [0, 0.4, 0.62, 0.75, 0.9, 1.45, 2, 2.5], "giro": 20 },
       { "id": "death", "texto": "death: uno más, otro que no llega a dar, y se apoya en el martillo. Ha parado", "tiempos": [0, 0.4, 1.1, 1.7, 2.2, 2.6, 3.2, 4] }
     ]
+  },
+  "nana": {
+    "titulo": "Nana, la que canta (en el juego, al doble de este tamaño)", "propio": true, "centro": [0, 50, -4], "alto": 7.2, "alto_animacion": 8.6, "giro": 35, "jugador": [-46, -20],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: se mece y canta; cuando una mano sube, la otra baja" },
+      { "id": "attack", "texto": "attack: sube las manos y las sacude (1,1 s): caen los juguetes", "tiempos": [0, 0.35, 0.6, 0.9, 1.02, 1.1, 1.3, 1.7] },
+      { "id": "cast", "texto": "cast: una nota de la serie (1,1 s); se repite por cada una", "tiempos": [0, 0.1, 0.2, 0.32, 0.42, 0.6, 0.8, 1] },
+      { "id": "hush", "texto": "hush: el latido. Un dedo en los labios y se para todo, la cuna también (2,4 s)", "tiempos": [0, 0.2, 0.35, 0.5, 1.2, 2.3, 2.7, 3], "giro": 15 },
+      { "id": "listen", "texto": "listen: te toca. La mano detrás de la oreja que no tiene, y la otra hacia ti", "giro": 20 },
+      { "id": "phase2", "texto": "phase2: se agarra a la cuna y la boca se le abre hasta donde no debería", "tiempos": [0, 0.35, 0.6, 0.75, 0.88, 1.3, 1.85, 2.4], "giro": 20 },
+      { "id": "death", "texto": "death: bosteza, se arropa y la cuna se va parando sola", "tiempos": [0, 0.5, 0.9, 1.4, 1.9, 2.5, 3.3, 4.4] }
+    ]
   }
 }

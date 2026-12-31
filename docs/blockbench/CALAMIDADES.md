@@ -59,6 +59,19 @@ Modelada (50 huesos, 159 cubos) y **sin enganchar al juego**. Mide 6 bloques aqu
 - **Cuando tizna levanta la careta**, no hay cara, y te pone la palma delante. Al cerrar la mano, la postura que llevabas ya no vale.
 - **Al acabar, para.** Da un golpe más, levanta otro que no llega a dar y se apoya en el martillo, que es lo que cuenta Beyra después.
 
+## Nana, la muestra 🟨
+
+![Nana desde los cuatro lados, en silueta y en sus siete animaciones. Dibujo de Blockbench, no del juego](../img/modelo-nana.png)
+
+Modelada (41 huesos, 226 cubos) y **sin enganchar al juego**. Mide 7 bloques aquí e irá al doble.
+
+- **Una cuna de hueso que se mece sobre el altar** y, dentro, algo muy grande envuelto en una colcha de retales, con gorro de dormir. Bajo la capucha no hay cara: hay una boca.
+- **Las manos, enormes, llevan el compás**, y de ellas cuelgan los juguetes: luna, pelota y estrella, los mismos en cada mano.
+- **Lo que hace dice lo que viene.** Sube las manos y las sacude: caen los juguetes.
+- **En el latido se lleva un dedo a los labios y se para todo**, la cuna también. Es lo que te pide a ti.
+- **En la serie** canta una nota y la señala con la mano. Cuando te toca, se pone la mano detrás de la oreja que no tiene.
+- **A mitad de la canción** la boca se le abre hasta donde no debería. Al acabar bosteza, se arropa y la cuna se va parando sola.
+
 El combate entero está en `expedition/BreathEncounter`; las guaridas, en `dimension/continent/LairPlan`.
 
 ## Una por una
@@ -72,13 +85,13 @@ El combate entero está en `expedition/BreathEncounter`; las guaridas, en `dimen
 | **Zobae**, la que no deja morir | Pilares blancos sin una marca, algunos con alguien dentro | Un poco de todas, y cada vez otra técnica. Si caes, te levanta | Una distinta cada vez | Uno de los pilares, que se despega: alguien muy alto, envuelto en vendas que no acaban. No enseña heridas: enseña remiendos. Cada postura que pide la hace antes |
 | **Tizne**, el martillo | Un yunque por suelo, ocho hornos y un martillo como una casa, colgado de cuatro cadenas | Tres martillazos seguidos, el tercero más ancho, y tizna la postura que llevas | Cambiar de postura | **Quien mueve el martillo.** [Modelada](#tizne-la-muestra-), a la espera del autor |
 | **Numa**, la que mira | Un lago, y arriba el mismo lago boca abajo, con su altar | Se marca el reflejo: el golpe cae al otro lado del centro | En, y a ratos Zetsu | Vive en el lago de arriba, boca abajo: baja despacio, con un ojo solo. Su mirada barre como un faro |
-| **Nana**, la que canta | Una cuna de carne y un móvil enorme con siete juguetes | Juguetes que caen, el latido, y una serie que hay que devolver | Quieto en el latido; repetir la serie | El móvil ya está: faltan las manos que lo mecen. Dos manos enormes al compás y una boca que canta, sin cara. En el latido se paran |
+| **Nana**, la que canta | Una cuna de carne y un móvil enorme con siete juguetes | Juguetes que caen, el latido, y una serie que hay que devolver | Quieto en el latido; repetir la serie | **Quien mece la cuna, dentro de la cuna.** [Modelada](#nana-la-muestra-), a la espera del autor |
 
 ## Orden propuesto 🟨
 
 1. **Hellbell**: un cuerpo solo, que cuelga, y una animación por golpe. Sirve de prueba de cómo se engancha una Calamidad al combate.
 2. **Brion** y **Tizne** (hechas): salen del foso y golpean donde está la marca.
-3. **Nana** y **Zobae**: su cuerpo dice lo que hay que hacer.
+3. **Nana** (hecha) y **Zobae**: su cuerpo dice lo que hay que hacer.
 4. **Pap**, **Ai** y **Numa**: las tres que no caben, no tienen forma o están al revés.
 
 ## Lo que falta por saber
