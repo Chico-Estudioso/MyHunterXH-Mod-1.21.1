@@ -489,6 +489,7 @@ public final class ClientCheck {
             group(mc);
             living(mc);
             camps(mc);
+            WantedCheck.plan(mc);
             expedition(mc);
             trials(mc);
             wall(mc);
@@ -3525,7 +3526,7 @@ public final class ClientCheck {
         then(6, () -> mc.player.setXRot(0));
     }
 
-    private static void screen(Minecraft mc, String name, Supplier<Screen> open) {
+    static void screen(Minecraft mc, String name, Supplier<Screen> open) {
         then(4, () -> mc.setScreen(open.get()));
         then(15, () -> photo(mc, "gui-" + name));
         then(1, () -> mc.setScreen(null));

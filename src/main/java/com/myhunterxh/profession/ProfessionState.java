@@ -1,5 +1,6 @@
 package com.myhunterxh.profession;
 
+import com.myhunterxh.bounty.BountyState;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.core.BlockPos;
@@ -16,9 +17,13 @@ public final class ProfessionState {
     private double healed;
     /** Del Buscador: los sitios a los que ya ha llegado. */
     private final LongSet found = new LongOpenHashSet();
+    /** El cartel de «Se busca» que lleva entre manos, sea de la profesión que sea. */
+    private final BountyState bounty = new BountyState();
 
     public int life() { return life; }
     public void setLife(int life) { this.life = Math.max(0, life); }
+
+    public BountyState bounty() { return bounty; }
 
     /** Suma uno, y dice si con ese se completa la cuenta. */
     boolean beat(int each) {
@@ -44,6 +49,7 @@ public final class ProfessionState {
         tag.putInt("beaten", beaten);
         tag.putDouble("healed", healed);
         tag.putLongArray("found", found.toLongArray());
+        tag.put("bounty", bounty.save());
         return tag;
     }
 
@@ -60,6 +66,7 @@ public final class ProfessionState {
         healed = Math.max(0, tag.getDouble("healed"));
         found.clear();
         for (long at : tag.getLongArray("found")) found.add(at);
+        bounty.load(tag.getCompound("bounty"));
     }
 
     public void copyFrom(ProfessionState other) { load(other.save()); }

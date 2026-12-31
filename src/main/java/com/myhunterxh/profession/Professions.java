@@ -48,7 +48,7 @@ public final class Professions {
     public static int grade(INenCapability cap) { return cap.getHunterRole() == HunterRole.NONE ? 0 : gradeOf(cap.getActiveRolePrestige()); }
 
     /** El suyo si es de esa profesión, y si no 0. */
-    private static int gradeIn(INenCapability cap, HunterRole role) { return cap.getHunterRole() == role ? grade(cap) : 0; }
+    public static int gradeIn(INenCapability cap, HunterRole role) { return cap.getHunterRole() == role ? grade(cap) : 0; }
 
     public static int gradeOf(int points) {
         int grade = 1;

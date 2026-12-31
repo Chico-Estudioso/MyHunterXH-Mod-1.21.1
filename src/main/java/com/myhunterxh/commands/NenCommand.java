@@ -166,6 +166,12 @@ public final class NenCommand {
                         .then(Commands.argument("cual", StringArgumentType.word())
                                 .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(HappeningKind.values()).map(k -> k.id), b))
                                 .executes(ctx -> happening(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
+                // /hxh buscado [peligro]  → un cartel ya cogido, con todo a unos pasos
+                .then(Commands.literal("buscado")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> wanted(ctx.getSource(), 1))
+                        .then(Commands.argument("peligro", IntegerArgumentType.integer(1, com.myhunterxh.bounty.Poster.TOP))
+                                .executes(ctx -> wanted(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "peligro")))))
                 // /hxh escuadron <tamaño>|fuera  → un campamento ahí delante; fuera → recoge los que haya cerca
                 .then(Commands.literal("escuadron")
                         .requires(s -> s.hasPermission(2))
@@ -388,6 +394,16 @@ public final class NenCommand {
             return 0;
         }
         Happenings.summon(player, kind);
+        return 1;
+    }
+
+    private static int wanted(CommandSourceStack source, int danger) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            source.sendFailure(Component.translatable("cmd.myhunterxh.players_only"));
+            return 0;
+        }
+        com.myhunterxh.bounty.Bounties.summon(player, danger);
         return 1;
     }
 

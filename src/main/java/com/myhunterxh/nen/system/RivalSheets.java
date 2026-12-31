@@ -6,6 +6,7 @@ import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.entity.WantedEntity;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.entity.ai.NenCombatGoal;
 import com.myhunterxh.hatsu.MentorRank;
@@ -308,7 +309,7 @@ public final class RivalSheets {
         boolean player = foe instanceof Player && foeCap != null;
         NenType type = foe instanceof NenMentor m ? m.getMentorType()
                 : foeCap != null && foeCap.isNenUnlocked() ? foeCap.getNenType() : null;
-        return sheet(me, cap, BuiltInRegistries.ENTITY_TYPE.getKey(foe.getType()).getPath(), foe.getDisplayName(), type, stats,
+        return sheet(me, cap, foe instanceof WantedEntity wanted ? wanted.actor() : BuiltInRegistries.ENTITY_TYPE.getKey(foe.getType()).getPath(), foe.getDisplayName(), type, stats,
                 player ? HunterAttributes.values(foeCap) : hexagon(stats),
                 player ? HunterAttributes.auraDefense(foe, foeCap) : foe instanceof NenMentor m && m.isBoss()
                         ? m.getAuraGuard() / NenTier.fromLevel(stats.level).tenResistance() : 1.0F);

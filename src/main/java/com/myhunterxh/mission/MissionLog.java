@@ -1,5 +1,8 @@
 package com.myhunterxh.mission;
 
+import com.myhunterxh.bounty.Bounties;
+import com.myhunterxh.bounty.BountyState;
+import com.myhunterxh.bounty.Poster;
 import com.myhunterxh.boss.BossDef;
 import com.myhunterxh.boss.Bosses;
 import com.myhunterxh.card.Cards;
@@ -35,6 +38,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.Supplier;
+import java.util.stream.IntStream;
 
 /**
  * Todo lo que alguien tiene abierto, en un solo sitio: la historia, lo que lleva a medias, lo que puede hacer cuando quiera y lo que ya ha hecho. De aquí
@@ -49,8 +53,8 @@ public final class MissionLog {
     /** Qué es cada línea. Su nombre es el que se guarda al seguirla. */
     public enum Kind {
         STORY(Group.STORY), STEP(Group.STORY), AHEAD(Group.STORY),
-        JOB(Group.OPEN), NO_JOB(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN),
-        POINTS(Group.FREE), PROFESSION(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE),
+        JOB(Group.OPEN), NO_JOB(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN),
+        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE),
         PAST(Group.DONE);
 
         public final Group group;
@@ -81,7 +85,7 @@ public final class MissionLog {
         public static final Live NONE = new Live(null, null, null, false, 0, CommonComponents.EMPTY, false, 0);
     }
 
-    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070;
+    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070, BOUNTY = 0xFFFF9A5A;
 
     private MissionLog() {}
 
@@ -95,6 +99,7 @@ public final class MissionLog {
         if (over) story(cap, live, out, past);
         else first(cap, out, past);
         job(cap, live, out);
+        bounty(cap, out);
         if (over) star(cap, out);
         if (cap.isNenUnlocked()) {
             clan(cap, live, out);
@@ -226,6 +231,12 @@ public final class MissionLog {
         }
     }
 
+    /** El cartel que se lleva, y qué toca. */
+    private static void bounty(INenCapability cap, List<Entry> out) {
+        BountyState s = Bounties.of(cap);
+        if (s.isOpen()) out.add(line(Kind.BOUNTY, tr("bounty", s.poster().name()), Bounties.tr("next." + s.step().id()), s.clues(), BountyState.Clue.values().length, BOUNTY, () -> new ItemStack(ModItems.NEN_CUFFS.get())));
+    }
+
     /** La próxima estrella: con prueba, lo que pide; sin ella, la experiencia que falta. */
     private static void star(INenCapability cap, List<Entry> out) {
         HunterRank trial = StarTrials.next(cap), now = cap.getHunterRank(), top = HunterRank.values()[HunterRank.values().length - 1];
@@ -261,6 +272,11 @@ public final class MissionLog {
             out.add(line(Kind.PROFESSION, tr("profession.yours", Component.translatable(job.getTranslationKey()), Professions.roman(grade)), Component.translatable(job.getTranslationKey() + ".earns"),
                     have, need, 0xFF000000 | job.getColor(), () -> new ItemStack(ModItems.HUNTER_CARD.get())));
         } else if (over) out.add(line(Kind.PROFESSION, tr("profession"), tr("profession.text"), 0, 1, GOLD, () -> new ItemStack(ModItems.HUNTER_CARD.get())));
+        BountyState bounty = Bounties.of(cap);
+        if (!bounty.isOpen() && (over || bounty.caught() > 0)) {
+            int taken = (int) IntStream.range(0, Poster.DAILY).filter(i -> bounty.isTaken(i, live.day)).count();
+            out.add(line(Kind.POSTERS, tr("posters"), tr(taken < Poster.DAILY ? "posters.text" : "posters.done"), taken, Poster.DAILY, BOUNTY, () -> new ItemStack(ModItems.NEN_CUFFS.get())));
+        }
         if (Arrays.stream(MentorRank.values()).anyMatch(r -> Bonds.known(cap, r).findAny().isPresent())) {
             int most = NenConfig.COMMON.lessonsWithXp.get(), given = Math.min(most, cap.bonds().lessonsOn(live.day));
             out.add(line(Kind.LESSONS, tr("lessons"), tr(given < most ? "lessons.text" : "lessons.done", most - given), given, most, CYAN, () -> new ItemStack(ModItems.HUNTER_PHONE.get())));

@@ -672,6 +672,11 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue professionPulseLess;
     public final ModConfigSpec.DoubleValue professionReach;
 
+    // Carteles de «Se busca» (bounty/): lo que pagan, lo duros que son y cuánto aguantan antes de rendirse
+    public final ModConfigSpec.DoubleValue[] bountyPay, bountyHealth, bountyDamage;
+    public final ModConfigSpec.DoubleValue bountyBeaten, bountySurprise, bountyRunsAt, bountyRun, bountyYields, bountyRises, bountyLost;
+    public final ModConfigSpec.IntValue bountyDark, bountyRunTicks, bountyCornered;
+
     // --- Forajido: recompensa por su cabeza (bounty) ---
     public final ModConfigSpec.IntValue outlawBountyPerHostile;
     public final ModConfigSpec.IntValue outlawBountyPerVillager;
@@ -1550,6 +1555,22 @@ public final class NenConfig {
         professionPulse = b.comment("Medico: ticks entre un punto de vida y otro en el primer grado.").defineInRange("pulse", 180, 20, 12000);
         professionPulseLess = b.comment("Medico: ticks que se quitan en cada grado.").defineInRange("pulse_less", 25, 0, 1000);
         professionReach = b.comment("Medico: a cuantos bloques cura tambien a su grupo.").defineInRange("reach", 10.0, 0.0, 64.0);
+        b.pop();
+
+        b.comment("Carteles de Se busca. Las listas van por peligro, de 1 a 5.").push("bounty");
+        bountyPay = doubles(b, "pay", "Lo que paga entregarlo, en encargos de caza.", 1.5, 2.0, 2.6, 3.2, 4.0);
+        bountyHealth = doubles(b, "health", "Su vida, en veces la de uno corriente.", 1.2, 1.5, 1.8, 2.1, 2.5);
+        bountyDamage = doubles(b, "damage", "Su golpe, en veces el de uno corriente.", 0.9, 1.0, 1.1, 1.2, 1.3);
+        bountyBeaten = b.comment("Lo que pagan si no se le coge vivo, en parte de lo que pone el cartel.").defineInRange("beaten", 0.4, 0.0, 1.0);
+        bountySurprise = b.comment("Vida con la que empieza si se le coge por sorpresa (0-1).").defineInRange("surprise", 0.75, 0.05, 1.0);
+        bountyDark = b.comment("Por sorpresa: ticks que tarda en encender el aura.").defineInRange("dark_ticks", 100, 0, 1200);
+        bountyRunsAt = b.comment("Por debajo de esta parte de su vida sale corriendo, una vez.").defineInRange("runs_at", 0.35, 0.0, 1.0);
+        bountyRun = b.comment("Lo que corre de mas al escapar.").defineInRange("run", 0.17, 0.0, 2.0);
+        bountyRunTicks = b.comment("Ticks que corre antes de darse la vuelta.").defineInRange("run_ticks", 160, 20, 6000);
+        bountyYields = b.comment("Por debajo de esta parte de su vida se queda acorralado.").defineInRange("yields", 0.12, 0.0, 1.0);
+        bountyCornered = b.comment("Ticks que esta acorralado: es cuando se le ponen las esposas.").defineInRange("cornered_ticks", 140, 20, 6000);
+        bountyRises = b.comment("Vida con la que se rehace si nadie se las pone (0-1).").defineInRange("rises", 0.3, 0.05, 1.0);
+        bountyLost = b.comment("Bloques a los que se le pierde de vista.").defineInRange("lost_blocks", 48.0, 16.0, 256.0);
         b.pop();
 
         b.comment("Forajido (Outlaw): recompensa por su cabeza (bounty volatil que sube al matar y decae)")

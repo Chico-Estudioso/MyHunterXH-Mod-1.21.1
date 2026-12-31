@@ -8,6 +8,7 @@ import com.myhunterxh.entity.ExaminerEntity;
 import com.myhunterxh.entity.MafiaBossEntity;
 import com.myhunterxh.entity.MentorEntity;
 import com.myhunterxh.entity.NeteroEntity;
+import com.myhunterxh.entity.WantedEntity;
 import com.myhunterxh.entity.WorldNpcEntity;
 import net.minecraft.world.entity.EntityType;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -40,6 +41,7 @@ public final class ModEntityAttributes {
                     net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
                             .getKey(npc.get()).getPath())).build());
         }
+        event.put(ModWorldNpcs.BUSCADO.get(), WantedEntity.createAttributes().build());
         event.put(ModWorldNpcs.JEFE_MAFIOSO.get(), MafiaBossEntity.createAttributes().build());
     }
 }
