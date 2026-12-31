@@ -44,10 +44,10 @@ public final class Gestos {
 
     private static BufferedImage draw(int w, int h, double turn, double tilt, Escena.Tex skin, String item, double[][] arm, Escena.Tex look, String shot) {
         String[] cut = shot.split("@");
-        double lift = Double.parseDouble(cut[1]), far = 5.2;
+        double lift = Double.parseDouble(cut[1]), far = arm == null ? 5.2 : 5.9, ahead = arm == null ? 0 : 0.4; // con un arma, sitio para ella
         Escena s = new Escena(w, h, Escena.Place.DAY);
         double mid = TALL + lift * 0.8;
-        s.camera(new double[] {-far * Math.sin(turn) * Math.cos(tilt), mid + far * Math.sin(tilt), far * Math.cos(turn) * Math.cos(tilt)}, new double[] {0, mid - 0.08, 0}, 33);
+        s.camera(new double[] {-far * Math.sin(turn) * Math.cos(tilt), mid + far * Math.sin(tilt), ahead + far * Math.cos(turn) * Math.cos(tilt)}, new double[] {0, mid - 0.08, ahead}, 33);
         s.ground = (x, z) -> 0;
         s.ground(s.ground, 0, 0, 6);
         s.shadow(s.ground, 0, 0, 0.5);

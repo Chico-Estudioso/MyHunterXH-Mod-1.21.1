@@ -55,7 +55,8 @@ def main(a):
             dibujar.sheet(title,rows,to,1500)
     elif a[0]=='shu':
         import shu
-        strip(*shu.sheet(),(REPO/'docs/img/gestos-shu.jpg') if 'lamina' in a else OUT/'gestos-shu.jpg')
+        title,rows=shu.sheet(); only=[r for r in rows if len(a)<3 or a[2] in str(r[1][0][0])]
+        strip(title,only,(REPO/'docs/img/gestos-shu.jpg') if 'lamina' in a else OUT/'gestos-shu.jpg',(250,220))
     else:
         item=a[a.index('--arma')+1] if '--arma' in a else ''; up=float(a[a.index('--alto')+1]) if '--alto' in a else 0
         stop=min([i for i,x in enumerate(a) if x.startswith('--')] or [len(a)])

@@ -6,7 +6,7 @@ Se ponen debajo de cualquier gesto: mueven solo root, right_leg y left_leg, y ro
 La pierna es una sola pieza, sin rodilla. Una rodilla doblada se dice metiendo la pierna hacia dentro del cuerpo (up) o tumbándola en el suelo.
 """
 import math
-from comun import at, clip, corners, low, times, write
+from comun import clip, corners, low, plant, times, write
 
 class L:
     """unas piernas: giro de cada una (rl, ll), cuánto se mueve su cadera (rp, lp: lado, arriba, atrás), y la raíz"""
@@ -30,14 +30,7 @@ down=L(rl=(90,0,3),ll=(-17,0,-7),rp=(0,-2.1,-2.6),lp=(.6,5.8,-2.7),rpos=(0,-7.9,
 mid=L(rl=(60,0,3),ll=(-30,0,-4),rp=(0,.2,-1.2),lp=(.3,3.2,-1.4),rpos=(0,-4.4,0))
 A['air.kneel']=clip([(0,Z,'linear'),(.05,mid,'easeInQuad'),(.1,down,'easeOutQuad'),(.44,down,'linear'),(.56,mid,'easeInOutSine'),(.7,Z,'easeInOutSine')],.7)
 
-def rest(anim,step=.02):
-    """la raíz baja lo justo: se apunta un fotograma cada dos centésimas y en cada uno se corrige la altura de cada pierna, para que toque el suelo sin hundirse"""
-    b=anim['bones']; ts=times(anim,step)
-    baked={leg:{k:{f'{t:.2f}':{'vector':[round(a,2) for a in at(anim,leg,k,t)],'easing':'linear'} for t in ts} for k in ('rotation','position')} for leg in ('right_leg','left_leg')}
-    b['root']={'position':{f'{t:.2f}':{'vector':[round(a,2) for a in at(anim,'root','position',t)],'easing':'linear'} for t in ts}}; b.update(baked)
-    for t in ts:
-        for leg,h in low(anim,t).items(): baked[leg]['position'][f'{t:.2f}']['vector'][1]=round(baked[leg]['position'][f'{t:.2f}']['vector'][1]-h,2)+0.
-for n in ('air.land','air.kneel'): rest(A[n])
+for n in ('air.land','air.kneel'): plant(A[n])
 
 # ── Las de los doce Hatsus de Maestro, al cargarlos en el aire. Cada una se distingue por la silueta ──
 OWN={}

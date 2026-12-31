@@ -62,6 +62,40 @@ def unwrap(c):
             prev=v
     return c
 
+# ── El arma en la mano derecha ──
+def mul(m,v): return [sum(m[r][c]*v[c] for c in range(3)) for r in range(3)]
+def mm(a,b): return [[sum(a[r][k]*b[k][c] for k in range(3)) for c in range(3)] for r in range(3)]
+def unit(v): n=math.sqrt(sum(a*a for a in v)); return [a/n for a in v]
+def cross(a,b): return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+def _held(p,rot,move,k):
+    """un punto del dibujo del arma (en bloques, de 0 a 1) en el espacio del brazo, en píxeles: ItemInHandLayer y el «display» de su modelo"""
+    q=[k*(a-.5) for a in p]
+    for axis in (2,1,0): q=mul(mat(*[rot[i] if i==axis else 0 for i in range(3)]),q)
+    q=[q[i]+move[i]/16+(1/16,.125,-.625)[i] for i in range(3)]
+    return [16*a for a in mul(mat(-90,0,0),mul(mat(0,180,0),q))]
+_px=lambda x,y: ((x+.5)/16,1-(y+.5)/16,.5)
+# por arma: la empuñadura, la punta y, en las que se cogen con las dos manos, por dónde va la otra; y después, sus esquinas. Píxeles del dibujo; en el tridente, de su modelo
+WEAPONS={}
+for _n,_q,_d in (('netherite_sword',((2,13),(15,0),(1,14),(15,0)),((0,-90,55),(0,4,.5),.85)),('netherite_axe',((4,13),(12,3),(8,9),(9,1),(14,3),(13,8)),((0,-90,55),(0,4,.5),.85)),
+                         ('mace',((3,12),(12,3),(5,10),(9,3),(12,0),(15,3),(12,6)),((0,-90,55),(0,4,1),1)),('bow',((8,7),(2,2),(8,7),(2,13),(13,2)),((-80,260,-40),(-1,-2,2.5),.9))):
+    WEAPONS[_n]=[_held(_px(*q),*_d) for q in _q]
+WEAPONS['trident']=[_held((0,-y/16,0),(0,60,0),(11,17,-2),1) for y in (14,-4,4,-4,27)]
+def aimed(weapon,a,b,waist=(0,0,0)):
+    """los giros del brazo derecho para que cuelgue hacia a y el arma apunte lo más cerca que pueda de b (el arma va casi a escuadra con el brazo). a y b, vistos desde fuera"""
+    g,t=WEAPONS[weapon][:2]; w=[t[i]-g[i] for i in range(3)]; w[1]=0; w=unit(w); W=mat(*waist)
+    a,b=unit(tmul(W,a)),unit(tmul(W,b)); d=sum(x*y for x,y in zip(a,b)); b=unit([y-d*x for x,y in zip(a,b)])
+    F,T=[(0,1,0),w,cross((0,1,0),w)],[a,b,cross(a,b)]
+    m=[[sum(T[k][r]*F[k][c] for k in range(3)) for c in range(3)] for r in range(3)]
+    return tuple(math.degrees(x) for x in (math.atan2(m[2][1],m[2][2]),math.asin(max(-1,min(1,-m[2][0]))),math.atan2(m[1][0],m[0][0])))
+def held(weapon,rot,off,waist,wpos=(0,0,0),root=(0,0,0),rpos=(0,0,0)):
+    """dónde quedan la empuñadura, la punta, el sitio de la otra mano y las esquinas, vistos desde fuera"""
+    out=[]
+    for q in WEAPONS[weapon]:
+        q=mul(mat(*rot),q); q=[q[0]-5+off[0],q[1]+2-off[1]-12,q[2]+off[2]]
+        q=mul(mat(*waist),q); q=[q[0]+wpos[0],q[1]+12-wpos[1]-24,q[2]+wpos[2]]
+        q=mul(mat(*root),q); out.append([q[0]+rpos[0],q[1]+24-rpos[1],q[2]+rpos[2]])
+    return out
+
 # ── Lo que se mira antes de escribir un archivo ──
 EASE={'linear':lambda t:t,'easeInOutSine':lambda t:.5-.5*math.cos(t*math.pi),'easeOutSine':lambda t:math.sin(t*math.pi/2),'easeInSine':lambda t:1-math.cos(t*math.pi/2),'easeOutQuad':lambda t:1-(1-t)**2,
       'easeInQuad':lambda t:t*t,'easeInCubic':lambda t:t**3,'easeOutCubic':lambda t:1-(1-t)**3,'easeOutBack':lambda t:1+2.70158*(t-1)**3+1.70158*(t-1)**2}
@@ -96,6 +130,13 @@ def low(anim,when):
     return {leg:min(c[1] for c in cs) for leg,cs in corners(anim,when).items()}
 def times(anim,step=.02):
     n=max(1,round(anim['animation_length']/step)); return [anim['animation_length']*i/n for i in range(n+1)]
+def plant(anim,step=.02):
+    """la raíz baja lo justo: se apunta un fotograma cada dos centésimas y en cada uno se corrige la altura de cada pierna, para que toque el suelo sin hundirse"""
+    b=anim['bones']; ts=times(anim,step)
+    baked={leg:{k:{f'{t:.2f}':{'vector':[round(a,2) for a in at(anim,leg,k,t)],'easing':'linear'} for t in ts} for k in ('rotation','position')} for leg in ('right_leg','left_leg')}
+    b['root']={**({'rotation':b['root']['rotation']} if 'rotation' in b['root'] else {}),'position':{f'{t:.2f}':{'vector':[round(a,2) for a in at(anim,'root','position',t)],'easing':'linear'} for t in ts}}; b.update(baked)
+    for t in ts:
+        for leg,h in low(anim,t).items(): baked[leg]['position'][f'{t:.2f}']['vector'][1]=round(baked[leg]['position'][f'{t:.2f}']['vector'][1]-h,2)+0.
 def write(file,anims):
     """una clave por línea: se lee, y se compara bien en un PR"""
     rows=[]
