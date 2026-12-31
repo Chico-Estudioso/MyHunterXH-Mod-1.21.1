@@ -35,10 +35,11 @@ final class MissionPanel {
 
     /** Una fila. {@code step} solo lo tienen las primeras misiones. */
     private record Entry(Kind kind, @Nullable FirstStep step, State state, Component title, Component text, int have, int need, int color, boolean hidden) {
-        String amount() { return need > 1 || kind == Kind.JOB ? have + "/" + need : ""; }
+        String amount() { return !hidden && need > 1 || kind == Kind.JOB ? have + "/" + need : ""; }
     }
 
-    private static final int STAGE_H = 74, CYAN = 0xFF55CCFF;
+    /** El recuadro del retrato. Con la lista de lo que hay que llevar debajo, más bajo. */
+    private static final int STAGE_H = 74, STAGE_LOW = 62, CYAN = 0xFF55CCFF;
 
     private final NenScreen in;
     /** Lo que se hace para ir a los contactos, o null si desde aquí no se puede. */
@@ -118,19 +119,20 @@ final class MissionPanel {
             exam.trials(g, x, in.lines(g, e.title, x, y, w, 1, NenScreen.GOLD) + 3, w, 36);
             return;
         }
-        NenScreen.stage(g, x, y, w, STAGE_H, e.color);
+        boolean kit = e.step == FirstStep.EXAMINADOR && e.state == State.NOW;
+        int tall = kit ? STAGE_LOW : STAGE_H;
+        NenScreen.stage(g, x, y, w, tall, e.color);
         boolean guided = canGuide(e);
         int cx = guided ? x + w * 2 / 3 : x + w / 2;
-        picture(g, e, cap, cx, y, mouseX, mouseY);
-        if (guided) compass(g, mc, x + w / 4, y + STAGE_H / 2);
-        int ty = in.lines(g, e.title, x, y + STAGE_H + 6, w, 2, e.state == State.LATER ? NenScreen.TEXT : NenScreen.GOLD) + 3;
+        picture(g, e, cap, cx, y, tall, mouseX, mouseY);
+        if (guided) compass(g, mc, x + w / 4, y + tall / 2, tall / 2 - 13);
+        int ty = in.lines(g, e.title, x, y + tall + 6, w, 2, e.state == State.LATER ? NenScreen.TEXT : NenScreen.GOLD) + 3;
         if (e.kind == Kind.STAR) {
             HunterRank star = StarTrials.next(cap);
             if (star != null) for (StarTrials.Task t : StarTrials.tasks(cap, star)) ty = in.need(g, t.goal().what(), t.goal().amount(), t.goal().met(), x, ty, w);
             in.lines(g, e.text, x, ty + 3, w, 2, NenScreen.DIM);
             return;
         }
-        boolean kit = e.step == FirstStep.EXAMINADOR && e.state == State.NOW;
         ty = in.lines(g, e.text, x, ty, w, kit ? 3 : 6, NenScreen.TEXT) + 4;
         if (kit) exam.kit(g, mc.player, x, ty, w);
         else if (e.need > 1 && e.state != State.LATER) NenScreen.bar(g, x, ty, w, 6, e.have / (float) e.need, e.color);
@@ -138,14 +140,14 @@ final class MissionPanel {
     }
 
     /** Quién o qué es: una persona, un enemigo o un objeto. */
-    private void picture(GuiGraphics g, Entry e, INenCapability cap, int cx, int y, int mouseX, int mouseY) {
+    private void picture(GuiGraphics g, Entry e, INenCapability cap, int cx, int y, int tall, int mouseX, int mouseY) {
         String who = switch (e.kind) {
             case JOB -> ContractScreen.targets(cap).stream().findFirst().orElse("");
             case STEP -> e.hidden ? "" : face(e.step, cap);
             default -> "";
         };
-        if (!who.isEmpty() && actor.render(g, who, cx - 40, y + 3, cx + 40, y + STAGE_H - 2, mouseX, mouseY)) return;
-        NenScreen.showcase(g, icon(e, cap), cx, y + STAGE_H / 2, 40, e.color);
+        if (!who.isEmpty() && actor.render(g, who, cx - 40, y + 3, cx + 40, y + tall - 2, mouseX, mouseY)) return;
+        NenScreen.showcase(g, icon(e, cap), cx, y + tall / 2, 40, e.color);
     }
 
     private static String face(FirstStep step, INenCapability cap) {
@@ -180,22 +182,22 @@ final class MissionPanel {
 
     private static boolean isGoing() { return ClientNenData.gpsTarget() != null; }
 
-    private static void compass(GuiGraphics g, Minecraft mc, int cx, int cy) {
+    private static void compass(GuiGraphics g, Minecraft mc, int cx, int cy, int r) {
         BlockPos goal = ClientNenData.gpsTarget();
-        NenUI.disc(g, cx, cy, 24, 0xFF0B1422);
-        NenUI.ring(g, cx, cy, 24, 2, goal == null ? 0xFF2F4A60 : CYAN);
+        NenUI.disc(g, cx, cy, r, 0xFF0B1422);
+        NenUI.ring(g, cx, cy, r, 2, goal == null ? 0xFF2F4A60 : CYAN);
         if (goal == null) {
             g.drawCenteredString(mc.font, "?", cx, cy - 4, NenScreen.OFF);
             return;
         }
         double dx = goal.getX() + 0.5 - mc.player.getX(), dz = goal.getZ() + 0.5 - mc.player.getZ();
         double a = Math.atan2(dz, dx) - Math.toRadians(mc.player.getYRot()) - Math.PI;
-        int ex = cx + (int) Math.round(Math.cos(a) * 17), ey = cy + (int) Math.round(Math.sin(a) * 17);
+        int ex = cx + (int) Math.round(Math.cos(a) * (r - 7)), ey = cy + (int) Math.round(Math.sin(a) * (r - 7));
         NenUI.line(g, cx, cy, ex, ey, NenScreen.GOLD);
         NenUI.line(g, cx + 1, cy, ex + 1, ey, NenScreen.GOLD);
         NenUI.disc(g, ex, ey, 3, NenScreen.GOLD);
         String far = Math.round(Math.hypot(dx, dz)) + " m";
-        g.drawCenteredString(mc.font, far, cx, cy + 26, CYAN);
+        g.drawCenteredString(mc.font, far, cx, cy + r + 2, CYAN);
     }
 
     // ── Botones ───────────────────────────────────────────────────────────────

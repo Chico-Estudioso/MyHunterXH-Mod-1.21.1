@@ -3461,6 +3461,7 @@ public final class ClientCheck {
             for (int i = 0; i < worn.length; i++) p.setItemSlot(slots[i], new ItemStack(worn[i]));
             p.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
             p.getInventory().add(new ItemStack(Items.BREAD, 20));
+            p.getInventory().add(new ItemStack(Items.GOLDEN_APPLE, NenConfig.COMMON.examKitGolden.get()));
         }));
         then(6, () -> { });
         screen(mc, "examinador-listo", ExamBriefScreen::new);
@@ -3486,7 +3487,8 @@ public final class ClientCheck {
             NenCapabilityProvider.sync(p);
             Compass.point(p, p.blockPosition().offset(300, 0, 40), "screen.myhunterxh.phone.gps.village");
         }));
-        then(30, () -> photo(mc, "misiones-panel-historia"));
+        then(30, ClientSpeech::clear); // lo que toca ya lo ha dicho: sin quien habla se ve el panel entero
+        then(6, () -> photo(mc, "misiones-panel-historia"));
         then(1, () -> server(p -> {
             Compass.forget(p);
             p.getInventory().load(before.getList("bolsa", Tag.TAG_COMPOUND));
