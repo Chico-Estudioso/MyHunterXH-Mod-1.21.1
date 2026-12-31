@@ -4,7 +4,7 @@
 'use strict';
 const { Model } = require('./taller');
 const c = require('./curvas'), s = require('./serpiente');
-const m = new Model('uvogin_body', [512, 512]);
+const m = new Model('uvogin_body', [512, 512]); m.detail = 1; // hecho al doble y dibujado a la mitad: 32 píxeles por bloque
 const RAD = Math.PI / 180;
 m.paint = {
     skin: ['341c12', '54311f', '77492c', '976039', 'b47c4e', 'd19c6c'],

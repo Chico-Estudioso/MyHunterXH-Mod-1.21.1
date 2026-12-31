@@ -28,6 +28,7 @@ habilidad nata, cuando el autor apruebe las bestias jugando.
 **Todavía no se ven en el juego.**
 
 - **Uvogin**, el primero: el doble de ancho que nadie, con su melena, sus pieles y la araña en la espalda. Cada uno de sus seis ataques tiene su propio gesto, y también sabe estar tranquilo, sentarse y hablar.
+- **Meruem:** delgado y de tu altura, con su casco, las mangas moradas y la cola con aguijón. Casi no se mueve hasta que pega. Barre con la cola girando en el aire, y en el Gungi coge una pieza con dos dedos y la planta en el suelo.
 
 ## [0.126.0] — En preparación — Quienes te hacen renacer
 

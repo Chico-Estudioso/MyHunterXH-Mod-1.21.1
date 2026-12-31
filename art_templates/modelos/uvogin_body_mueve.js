@@ -6,53 +6,21 @@ const h = require('./humano');
 const { wave } = require('./taller');
 const { keys, both } = require('./gestos');
 const { at, EASE } = require('./patas');
-const { slim } = require('./curvas');
-// Las piernas: cadera, rodilla y tobillo, vistos de lado
-const HIP = [42, 0], KNEE = [25, -0.6], ANKLE = [4, 0.8], DEG = 180 / Math.PI;
-const len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), A = len(HIP, KNEE), B = len(KNEE, ANKLE), turn = (a, b) => Math.atan2(-(b[1] - a[1]), a[0] - b[0]); // 0 si cuelga recto, + hacia delante
-const T0 = turn(HIP, KNEE), S0 = turn(KNEE, ANKLE);
-const leg = (root, foot) => {
-    const hip = [HIP[0] + root[1], HIP[1] + root[2]], ankle = [ANKLE[0] + foot[1], ANKLE[1] + foot[2]], D = Math.min(A + B - 0.02, len(hip, ankle)), aim = turn(hip, ankle);
-    const t = aim + Math.acos((A * A + D * D - B * B) / (2 * A * D)), s = aim - Math.acos((B * B + D * D - A * A) / (2 * B * D));
-    return [(t - T0) * DEG, (s - S0) * DEG - (t - T0) * DEG, -(s - S0) * DEG + (foot[0] || 0)];
-};
-// Lo que hay que subir el tobillo para que, con la punta levantada o bajada, ni el talón ni la punta entren en el suelo
-const TOE = 13.5, HEEL = 5, clear = ([a, up, back]) => [a, Math.max(up, a < 0 ? TOE * Math.sin(-a / DEG) - 4 * (1 - Math.cos(a / DEG)) : HEEL * Math.sin(a / DEG)), back];
-const STEP = 0.05, SLACK = 6;
-// root: por dónde va la cadera. feet: { right, left }, cada uno [punta del pie arriba o abajo, sube, se va hacia atrás]. Lo demás, tal cual
-const act = (m, name, length, loop, { root = [[0, [0, 0, 0]]], right = [[0, [0, 0, 0]]], left = [[0, [0, 0, 0]]], ...bones }) => {
-    const out = { ...bones }, times = [];
-    for (let t = 0; t < length - 1e-6; t += STEP) times.push(+t.toFixed(3));
-    times.push(length);
-    out.root = { position: times.map(t => [t, at(root, t)]) };
-    for (const [n, foot] of [['right', right], ['left', left]]) {
-        const all = times.map(t => leg(at(root, t), clear(at(foot, t)))), side = k => -at(root, 0)[0] * 0 + k;
-        out[n + '_leg'] = { rotation: times.map((t, i) => [t, [all[i][0], 0, side(-at(root, t)[0] * 1.4)]]) };
-        out[n + '_shin'] = { rotation: times.map((t, i) => [t, [all[i][1], 0, 0]]) };
-        out[n + '_foot'] = { rotation: times.map((t, i) => [t, [all[i][2], 0, side(at(root, t)[0] * 1.4)]]) };
-    }
-    // La melena de atrás: aquí + la echa hacia fuera. Si levanta la cabeza, la espalda la empuja; nunca se le mete por dentro
+const REST = { arm: [4, 0, 7], fore: [16, 0, 0] }, SLACK = 6;
+// La melena de atrás: aquí + la echa hacia fuera. Si levanta la cabeza, la espalda la empuja; nunca se le mete por dentro
+const dress = (out, times) => {
     const x = (b, t) => out[b] && out[b].rotation ? at(out[b].rotation, t) : [0, 0, 0], back = times.map(t => { const v = x('mane_back', t); return [t, [Math.min(-v[0], SLACK - x('head', t)[0]), v[1], v[2]]]; });
     if (back.some(k => k[1].some(v => Math.abs(v) > 0.01))) out.mane_back = { rotation: back };
     if (out.mane_tail) out.mane_tail = { rotation: times.map(t => { const v = x('mane_tail', t); return [t, [Math.min(-v[0], 8), v[1], v[2]]]; }) };
-    m.animations[name] = { length, loop, bones: slim(out) };
 };
-const rot = (...k) => ({ rotation: keys(...k) }), pos = (...k) => keys(...k);
-// Un gesto que empieza en reposo, y otro que sale de donde acabó el aviso y vuelve
-const REST = { arm: [4, 0, 7], fore: [16, 0, 0] };
+const J = require('./jefe')({ hip: [42, 0], knee: [25, -0.6], ankle: [4, 0.8], dress, rest: { right_arm: REST.arm, left_arm: [REST.arm[0], 0, -REST.arm[2]], right_forearm: REST.fore, left_forearm: REST.fore } });
+const { act, rot, pos } = J, { more } = require('./jefe');
 
 module.exports = m => {
     h.animate(m, { k: 2 }); // los avisos y golpes comunes; todo lo demás es suyo
     for (const [name, a] of Object.entries(m.animations)) if (!a.bones.right_forearm) for (const n of ['right', 'left']) a.bones[n + '_forearm'] = { rotation: [[0, [14, 0, 0]]] };
     // ── Los gestos tranquilos y los de caer. Se llaman y duran como los de nen_npc, pero él tiene codos y rodillas ──
-    // De una postura a otra: P = { hueso: [x, y, z] }, con root y los pies como en act. Lo que una no diga, en reposo
-    const REST_ALL = { root: [0, 0, 0], right: [0, 0, 0], left: [0, 0, 0], right_arm: REST.arm, left_arm: [REST.arm[0], 0, -REST.arm[2]], right_forearm: REST.fore, left_forearm: REST.fore };
-    const go2 = (name, length, loop, ...list) => {
-        const names = [...new Set(list.flatMap(k => Object.keys(k[1])))], out = {}, spot = ['root', 'right', 'left'];
-        for (const b of new Set([...names, ...Object.keys(REST_ALL)])) { const track = keys(...list.map(([t, p, e]) => [t, ...(p[b] || REST_ALL[b] || [0, 0, 0]), e])); out[b] = spot.includes(b) ? track : { rotation: track }; }
-        act(m, name, length, loop, out);
-    };
-    const more = (p, q) => ({ ...p, ...q }), IO = 'easeInOutSine', OUT = 'easeOutQuad', IN = 'easeInQuad', BACK = 'easeOutBack';
+    const go2 = (name, length, loop, ...list) => J.go(m, name, length, loop, ...list), IO = 'easeInOutSine', OUT = 'easeOutQuad', IN = 'easeInQuad', BACK = 'easeOutBack';
     // Rodilla derecha y puño derecho en el suelo, el otro brazo encima de la pierna de delante
     const KNEEL = {
         root: [0, -20.5, 0], right: [-72, 0, 17], left: [0, 0, -13], body: [-36, 8, 0], head: [-8, -4, 0], right_arm: [46, 4, 8], right_forearm: [8, 0, 0], left_arm: [50, 0, -10], left_forearm: [44, 0, 0],
@@ -127,17 +95,7 @@ module.exports = m => {
         right_pelt: { rotation: wave(W, [6, 0, 0], { base: [0, 0, 3], phase: 0.25 }) }, left_pelt: { rotation: wave(W, [-6, 0, 0], { base: [0, 0, -3], phase: 0.25 }) },
     });
 
-    // Los ataques. aviso: hasta dónde llega y cuándo (en el juego, el aviso dura w tics). golpe: desde ahí
-    const pair = (id, w, wind, hit) => {
-        const W2 = w / 20, end = {}, from = {};
-        act(m, 'wind_' + id, W2, 'hold', wind(W2));
-        const a = wind(W2), last = track => track[track.length - 1][1];
-        for (const b in a) from[b] = Array.isArray(a[b]) ? last(a[b]) : last(a[b].rotation);
-        const g = hit(from);
-        // Lo que el aviso movió y el golpe no dice, vuelve solo a su sitio
-        for (const b in from) if (!g.moves[b]) g.moves[b] = ['root', 'right', 'left'].includes(b) ? pos([0, ...from[b]], [g.length * 0.6, 0, 0, 0, 'easeInOutSine'], [g.length, 0, 0, 0]) : rot([0, ...from[b]], [g.length * 0.6, 0, 0, 0, 'easeInOutSine'], [g.length, 0, 0, 0]);
-        act(m, 'hit_' + id, g.length, false, g.moves);
-    };
+    const pair = (id, w, wind, hit) => J.pair(m, id, w, wind, hit);
     const go = (from, ...more) => rot([0, ...from], ...more);
 
     // Puñetazo: echa el brazo atrás con todo el cuerpo, y lo mete dando un paso
@@ -244,20 +202,8 @@ module.exports = m => {
     } }));
 
     // Los tres últimos tics del aviso ya son la primera zancada: si no, al echar a correr daba un salto
-    const warn = m.animations.wind_bull_charge, run = m.animations.hit_bull_charge.bones, L = warn.length, from = L - 0.15;
-    for (const b of new Set([...Object.keys(warn.bones), ...Object.keys(run)])) for (const c of ['rotation', 'position']) {
-        const w = warn.bones[b] && warn.bones[b][c], r = run[b] && run[b][c];
-        if (!w && !r) continue;
-        const rest = [0, 0, 0], keep = (w || [[0, rest]]).filter(k => k[0] < from - 1e-3);
-        (warn.bones[b] = warn.bones[b] || {})[c] = [...keep, [+from.toFixed(4), w ? at(w, from) : rest], [L, r ? at(r, 0) : rest]];
-    }
-
-    // Los nombres comunes de nen_npc (wind_slam, hit_slam…), por si el código los pide sin mirar qué ataque es: los suyos, a la velocidad de siempre
-    const copy = (name, from) => {
-        const a = m.animations[from], long = m.animations[name].length, k = a.loop === true ? 1 : long / a.length, bones = {};
-        for (const [b, tracks] of Object.entries(a.bones)) { bones[b] = {}; for (const [c, l] of Object.entries(tracks)) bones[b][c] = l.map(([t, v, e]) => [+(t * k).toFixed(4), v, e]); }
-        m.animations[name] = { length: a.length * k, loop: a.loop, bones };
-    };
+    J.blend(m, 'bull_charge');
+    const copy = (name, from) => J.copy(m, name, from); // los nombres comunes de nen_npc
     for (const [pose, own] of [['jab', 'uvogin_strike'], ['throw', 'boulder'], ['slam', 'big_bang'], ['crouch', 'bull_charge'], ['gather', 'roar'], ['aim', 'uvogin_strike']]) copy('wind_' + pose, 'wind_' + own);
     for (const [pose, own] of [['throw', 'boulder'], ['slam', 'big_bang'], ['release', 'roar'], ['aim', 'uvogin_strike']]) copy('hit_' + pose, 'hit_' + own);
     // Al frenar la embestida: los dos pies delante y el cuerpo que se le va

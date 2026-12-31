@@ -421,6 +421,14 @@ def tone(cube, face, p, s, t):
                 v += 0.09 * (p[1] > h - 1) - 0.09 * (p[1] < 1 and h > 3) + 0.05 * (u < 0.6)
         elif min(w, h) > 2 and gap < 0.28 and noise(name, "grieta", *cell) > 0.72:
             v -= 0.22
+    elif mat == "husk":  # caparazón: liso y redondo, más oscuro por los lados y por abajo, con un brillo largo a un lado y el canto de arriba claro
+        side, wide = (p[0], w) if axis != 0 else (p[2], d)
+        u, up = side / wide, (p[1] / h if axis != 1 else p[2] / d)
+        v = 0.55 + opt.get("shade", 0.0) + LIGHT[face] * 1.4 - 0.20 * (2 * abs(u - 0.5)) ** 2
+        if axis != 1:
+            v += 0.10 * (up - 0.5) + (0.10 if p[1] > h - 0.5 else -0.10 if p[1] < 0.5 and h > 2 else 0.0)
+        if wide > 2 and 0.20 < u < 0.42 and (0.22 < up < 0.90 or h <= 3):
+            v += 0.20 if 0.26 < u < 0.38 or wide < 5 else 0.10
     elif mat == "light":  # aura prieta y lisa: sin marcar los cantos
         v = 0.66 + opt.get("shade", 0.0) + LIGHT[face] * 1.1 + 0.10 * (p[1] / h - 0.5) + (0.07 if noise(name, "veta", int(p[0]), int(p[1] + p[2] * 0.5)) > 0.8 else 0.0)
     elif mat == "ice":  # hielo: caras lisas de dos tonos, cantos casi blancos y un brillo en diagonal
@@ -523,7 +531,8 @@ def main():
     test = len(sys.argv) > 3 and sys.argv[3] == "prueba"
     W, H = (v * SCALE for v in model["tex"])
     kinds = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tipos.json"), encoding="utf8"))["modelos"]
-    shine = GLOW if kinds.get(model["id"], "hatsu").startswith("hatsu") else ALIVE
+    kind = kinds.get(model["id"], "hatsu")
+    shine = GLOW if kind.startswith("hatsu") else {} if kind in ("jefe", "jefe_grande") else ALIVE  # en una persona, ni la ropa ni los dientes dan luz: solo lo que lleve glow
     art = np.zeros((H, W, 4), np.uint8)
     glow = np.zeros((H, W, 4), np.uint8)
     taken = np.zeros((H, W), bool)

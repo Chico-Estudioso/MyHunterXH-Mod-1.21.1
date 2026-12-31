@@ -157,6 +157,27 @@
         return times.length;
     };
 
+    const empty = dir => { fs.mkdirSync(dir, { recursive: true }); fs.readdirSync(dir).forEach(f => fs.unlinkSync(dir + f)); return dir; };
+    // Mientras se hace: cuatro vistas del cuerpo y, si se dice dónde está, cuatro de la cara. Las junta «mirar.py vistas». pose: [animación, segundo]
+    T.around = (id, at, size, face, pose) => {
+        T.open(id);
+        const dir = empty(OUT + id + '_vistas/'), turns = [0, 40, 90, 180];
+        T.pose(...(pose || []));
+        turns.forEach((turn, i) => T.shot(`${dir}a${i}.png`, turn, 6, at, size, 480, 600));
+        if (face) [0, 40, 90, 160].forEach((turn, i) => T.shot(`${dir}b${i}.png`, turn, 4, face[0], face[1], 480, 480));
+        return dir;
+    };
+    // Un vídeo: cada animación entera a 14 fotogramas por segundo, una detrás de otra. list: ['idle', ['wind_x', 'hit_x'], …]. Lo juntan «mirar.py video» y «mirar.py momentos»
+    T.clip = (list, turn, tilt, at, size, w = 620, h = 560, from = 0) => {
+        const dir = OUT + 'video/', saved = from ? JSON.parse(fs.readFileSync(dir + 'clip.json', 'utf8')).slice(0, from) : (empty(dir), []);
+        for (const name of list.flat()) {
+            const a = Animation.all.find(x => x.name === name), n = Math.max(1, Math.round(a.length * 14));
+            for (let i = 0; i < n; i++) { T.pose(name, i / 14); T.shot(`${dir}${String(saved.length).padStart(4, '0')}.png`, turn, tilt, at, size, w, h); saved.push([name, i / 14]); }
+        }
+        fs.writeFileSync(dir + 'clip.json', JSON.stringify(saved));
+        return saved.length; // lo que hay que pasar en from para seguir
+    };
+
     // Todas las fotos de la lámina, según laminas.json. Las junta lamina.py.
     T.sheet = id => {
         T.open(id);
@@ -164,10 +185,14 @@
         fs.mkdirSync(dir, { recursive: true });
         fs.readdirSync(dir).forEach(f => fs.unlinkSync(dir + f)); // rmSync borra más tarde, aquí dentro: se llevaría las nuevas
         const fused = id.endsWith('_fusion'), views = c.vistas || [[0, 6], [90, 6], [180, 8], [35, 16]];
-        if (fused) T.wear(); else T.dummy(...c.jugador);
+        if (fused) T.wear(); else if (!c.al_lado) T.dummy(...c.jugador);
         if (c.suelo) T.floor(c.suelo);
         T.pose(c.pose, 0);
-        views.forEach(([turn, tilt], i) => T.shot(dir + 'vista_' + i + '.png', turn, tilt, c.centro, c.alto, 480, 440));
+        views.forEach(([turn, tilt], i) => {
+            const a = turn * Math.PI / 180, right = [-Math.cos(a), 0, -Math.sin(a)], far = c.al_lado || 0; // al_lado: el jugador, siempre a la derecha de la foto y a la misma distancia que él
+            if (far) T.dummy(right[0] * far, right[2] * far, (c.jugador || [])[2]);
+            T.shot(dir + 'vista_' + i + '.png', turn, tilt, c.centro.map((v, j) => v + right[j] * far * 0.36), c.alto, 480, 440);
+        });
         if (!fused) T.undummy();
         if (c.suelo) T.floor(c.suelo);
         const poses = c.posturas ? c.posturas.momentos : []; // momentos sueltos en grande, que lamina.py repite en silueta

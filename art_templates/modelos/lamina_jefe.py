@@ -2,13 +2,33 @@
 
     python lamina_jefe.py jefes/uvogin_body.json
 
-El archivo del jefe dice sus ataques (nombre, tics del aviso, lo que dura el golpe) y los demás gestos con sus momentos. Los de los golpes se reparten solos.
+El archivo del jefe dice sus ataques (nombre y lo que dura el golpe) y los demás gestos con sus momentos. Lo que dura cada aviso y cómo se llama en pantalla salen de su kit y de los textos
+del juego, así que no pueden decir otra cosa. Los momentos de los golpes se reparten solos. Un jefe nuevo se empieza con nuevo_jefe.py.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parent
+MAIN = HERE.parent.parent / "src/main"
+
+
+def kit(name, notes=False):
+    """Los ataques de un jefe, leídos de boss/fight/<Nombre>Kit.java: { id: (tics del aviso, nombre en pantalla, notas) }. Y las líneas que no ha sabido leer."""
+    code = (MAIN / f"java/com/myhunterxh/boss/fight/{name.capitalize()}Kit.java").read_text("utf8")
+    words = json.loads((MAIN / "resources/assets/myhunterxh/lang/es_es.json").read_text("utf8"))
+    found, odd = {}, []
+    for line in code.splitlines():
+        hit = re.search(r'\bmove\("(\w+)", (\d+), (\d+), \d+\)(.*)', line)
+        if hit:
+            i, wind, rest, tail = hit[1], int(hit[2]), hit[3], hit[4]
+            pose, reach, phase = re.search(r"Pose\.(\w+)", tail), re.search(r"range\(([\d.]+), ([\d.]+)\)", tail), re.search(r"from\((\d)\)", tail)
+            note = f"gesto común, {pose[1].lower() if pose else 'jab'}; se recupera en {rest} tics" + (f"; de {reach[1]} a {reach[2]} bloques" if reach else "") + (f"; desde la fase {phase[1]}" if phase else "")
+            found[i] = (wind, words.get(f"boss.myhunterxh.move.{i}", i), note)
+        elif re.search(r"\bmove\((?!\w+ )", line) or "Pose.LEAP" in line and "move(" in line:
+            odd.append(line.strip()[:160])
+    return (found, odd) if notes else {i: v[:2] for i, v in found.items()}
 
 
 def attack_rows(name, title, wind, hit, loop):
@@ -24,7 +44,17 @@ def attack_rows(name, title, wind, hit, loop):
 def main(path):
     path = HERE / path
     boss, model = json.loads(path.read_text("utf8")), path.stem
-    rows = boss["quieto"] + [r for a in boss["ataques"] for r in attack_rows(a["nombre"], a["titulo"], a["aviso"], a["golpe"], a.get("repite", False))] + boss["gestos"]
+    known, rows = kit(model.removesuffix("_body")), list(boss["quieto"])
+    for a in boss["ataques"]:
+        wind, title = known.get(a["nombre"]) or (a["aviso"], a["titulo"])  # a mano, solo los que el kit monta de otra manera
+        rows += attack_rows(a["nombre"], title, wind, a["golpe"], a.get("repite", False))
+    left = [i for i in known if i not in {a["nombre"] for a in boss["ataques"]}]
+    if left:
+        raise SystemExit(f"{model}: faltan ataques de su kit: {', '.join(left)}")
+    rows += boss["gestos"]
+    holes = re.findall(r"J\.attack\(m, '(\w+)'.*← FALTA", (HERE / f"{model}_mueve.js").read_text("utf8"))
+    if holes:
+        print(f"{model}: sin hacer todavía: {', '.join(holes)}")
     file = HERE / "laminas.json"
     raw = file.read_bytes().decode("utf8")
     end = "\r\n" if "\r\n" in raw else "\n"
@@ -43,5 +73,6 @@ def main(path):
     print(f"{model}: {len(rows)} filas")
 
 
-for arg in sys.argv[1:]:
-    main(arg)
+if __name__ == "__main__":
+    for arg in sys.argv[1:]:
+        main(arg)

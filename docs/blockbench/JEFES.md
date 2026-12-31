@@ -1,6 +1,6 @@
 # Los siete jefes
 
-Aquí está lo que hace cada uno en su combate y lo que le pide a su cuerpo. **[Uvogin](#uvogin) está hecho** y espera el visto bueno del autor 🟨: no está enganchado al juego. Los otros seis, sin empezar ⬜.
+Aquí está lo que hace cada uno en su combate y lo que le pide a su cuerpo. **[Uvogin](#uvogin) y [Meruem](#meruem) están hechos** y esperan el visto bueno del autor 🟨: no están enganchados al juego. Los otros cinco, sin empezar ⬜.
 
 Los números salen de sus kits, en `boss/fight/`. No se tocan.
 
@@ -12,6 +12,7 @@ Los números salen de sus kits, en `boss/fight/`. No se tocan.
 - **Doce gestos para todos es poco.** Con cuerpo propio, cada ataque pide el suyo. Bastaría con que se buscara antes uno con el nombre del ataque y, si no está, tirase del común 🟨.
 - **El aviso no dura siempre lo mismo.** Se acorta con las fases y con la dificultad (`BossBrain.ticks`): el gesto se estira o se encoge, nunca se corta.
 - **Su modelo se llama `<nombre>_body`**, como `uvogin_body`. Con el nombre a secas, al exportar se pisa la piel que ya tienen en `textures/entity/`.
+- **Están hechos al doble y se dibujan a la mitad (0,5).** Así caben los dedos y la cara. Su textura va a 32 píxeles por bloque ya dibujada (`m.detail = 1`). En `NenNpcRenderer`, 0,5 por lo que diga `Attributes.SCALE`.
 - **La caja de golpes no cambia.** Lo que sobresalga, como colas o alas, no recibe golpes.
 
 ## Uno a uno
@@ -52,14 +53,41 @@ Como en la serie: el doble de ancho que nadie, la melena gris de punta, las piel
 - **`phase2`**, a mitad de combate: se encoge y revienta en el tic 12. **`stagger`** dura 52. **`death`** dura 48 y acaba donde empieza `kneel`: **se queda de rodillas, respirando**. No muere.
 - **De `idle` a un aviso, y del golpe a `idle`, saltan 5,6 píxeles**, sobre todo en las rodillas. No se nota si un gesto se mezcla con el siguiente.
 
+## Meruem
+
+![Meruem desde los cuatro lados, en silueta y con sus ataques y gestos. Dibujo de Blockbench, no del juego](../img/modelo-meruem-body.png)
+
+Como en la serie: delgado, de tu altura con el casco puesto, las mangas moradas, el chaleco abierto y la cola de anillos con el aguijón. 39 huesos, 218 cubos y 39 animaciones. Mide 2 bloques; con la cola en alto, 3.
+
+**Casi no se mueve.** Está quieto, con la barbilla alta, y de golpe ya te ha dado. Avisa con la cola y con una sola mano.
+
+| Ataque | Aviso, en tics | El golpe | Qué se ve |
+|---|---|---|---|
+| `meruem_strike` | 13 | 12 | Lleva la garra atrás y cruza todo lo que tiene delante |
+| `tail_sweep` | 21 | 22 | Se agacha con la cola enroscada, salta girando y la cola barre todo alrededor |
+| `royal_dash` | 13 | 8, en bucle | Se tira al suelo como quien va a correr y sale rasante, con la garra por delante. Al frenar, `hit_leap` |
+| `aura_beam` | 28 | 26 | Recoge el aura en la palma y la suelta con el brazo estirado. El otro brazo ni se mueve |
+| `drain` | 30 | 22 | Abre los brazos con las palmas arriba, cierra los puños y se lo lleva todo al pecho |
+| `gungi` | 32 | 32 | Coge una pieza con dos dedos, la levanta y la planta con la rodilla en el suelo. **En el tic 19 la empuja una casilla**: es la segunda tanda |
+| `supernova` | 42 | 40 | Se encoge, se levanta del suelo con la cola alrededor y se abre entero en el aire |
+
+- **`attack`**, el golpe corto, es un aguijonazo por encima del hombro. **`cast`:** te señala con un dedo. **`greet`:** no se inclina, te llama con un dedo. **`sit`:** como en la serie, con una rodilla arriba y la mano en la barbilla.
+- **`phase2`:** se tapa la cara con la mano y la aparta de un manotazo en el tic 12. **`death`** acaba donde empieza `kneel`: de rodillas y respirando.
+- **De `idle` a un aviso saltan 3 píxeles**, en la punta de la cola. No se nota si un gesto se mezcla con el siguiente.
+- Solo le brillan los iris.
+
 ## Cómo se hace otro
 
-1. El cuerpo, en `art_templates/modelos/<nombre>_body.js`, y cómo se mueve, en `<nombre>_body_mueve.js`. En `tipos.json`, `jefe` si va con el cuerpo de una persona y `jefe_grande` si es más grande.
-2. Sus ataques, en `art_templates/modelos/jefes/<nombre>_body.json`, con los tics de [la tabla](#uno-a-uno). `python lamina_jefe.py jefes/<nombre>_body.json` hace con eso su ficha de la lámina.
-3. `node juntas.js <nombre>_body wind_x:hit_x` dice si el aviso casa con el golpe.
+Desde `art_templates/modelos/`:
+
+1. `python nuevo_jefe.py <nombre>`. Copia [la plantilla](RECETA.md#un-jefe-que-es-una-persona) y le pone un hueco por cada ataque de su kit, con sus tics y el nombre que sale en pantalla. **No hay que copiar números a mano.** Si un ataque no lo sabe leer, como los dos saques de Razor, lo dice.
+2. El cuerpo, en `<nombre>_body.js`. Se mira mientras se hace con `Taller.around` y `python mirar.py vistas <nombre>_body`.
+3. Cómo se mueve, en `<nombre>_body_mueve.js`: se rellenan los huecos `← FALTA`.
+4. `python lamina_jefe.py jefes/<nombre>_body.json` hace su ficha de la lámina con los datos del juego. Se queja si falta un ataque.
+5. `node juntas.js <nombre>_body wind_x:hit_x` dice si el aviso casa con el golpe.
 
 ## Por dónde seguiría
 
-Después de Uvogin, Meruem y Neferpitou, que comparten piernas y cola; luego Pouf, y al final Razor, Hisoka e Illumi, que son los que más se parecen a una persona.
+Neferpitou, que tiene cola como Meruem; luego Pouf, y al final Razor, Hisoka e Illumi, que son los que más se parecen a una persona.
 
 [Kolumflower y PilarDeath](RENACER.md) **no valen para estos siete**, que ya tienen su aspecto en la serie. Son quienes te hacen renacer.
