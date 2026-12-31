@@ -1412,7 +1412,7 @@ public final class NenConfig {
         examKitFood = b.defineInRange("kit_food", 8, 0, 64);
         examKitIron = b.comment("Lingotes para un automata, que no come: se repara con ellos.").defineInRange("kit_iron", 16, 0, 64);
         examKitGolden = b.comment("Manzanas doradas que se aconsejan a quien no llega a kit_strong_armor.").defineInRange("kit_golden_apples", 3, 0, 64);
-        examKitStrongArmor = b.comment("Con esta armadura no hacen falta ni manzanas ni escudo. Veinte es el diamante entero.").defineInRange("kit_strong_armor", 20, 0, 30);
+        examKitStrongArmor = b.comment("Con esta armadura no hacen falta ni manzanas ni escudo, y es la que se le aconseja a un automata. Veinte es el diamante entero.").defineInRange("kit_strong_armor", 20, 0, 30);
         examArenaSurviveSeconds = b.defineInRange("arena_survive_seconds", 180, 10, 3600);
         examCraftingSeconds = b.defineInRange("crafting_seconds", 300, 10, 3600);
         examFinalDuelSeconds = b.comment("Duracion maxima del duelo final contra Netero (resistir = aprobar)")

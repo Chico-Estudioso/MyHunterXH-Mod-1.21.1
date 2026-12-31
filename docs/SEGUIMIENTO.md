@@ -1000,6 +1000,7 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Miradas las fotos del juego** de las ocho, desde fuera y desde los ojos de quien aguanta: enteras, sin nada que flote ni que tape las marcas, y cada gesto en su golpe. En Ai se ven los huecos del gas.
 - **Visto de paso, y sin tocar:** el aviso «Qué toca ahora» tapa medio letrero de la técnica que te piden («Póntelo antes de que acabe») mientras está abierto. Ya pasaba antes de los modelos.
 - **Pendiente:** jugarlas (T430–T433).
+- **De paso, el consejo del Examen a un autómata:** se le decía «vas bien» con armadura de hierro y suspendía casi siempre, y por eso fallaban las pruebas del servidor, también en `main`. Ahora se le aconseja diamante. Es el arreglo del #350, copiado aquí igual para no esperar.
 
 ### 2026-12-31 — Cuatro Calamidades, en su combate (#347)
 

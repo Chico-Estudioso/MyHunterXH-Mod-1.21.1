@@ -5036,6 +5036,8 @@
   "myhunterxh.configuration.mission_panel.izquierda": "izquierda",
   "mission.myhunterxh.kit.shield": "Escudo",
   "mission.myhunterxh.kit.armor.why": "Hazte antes la armadura de hierro entera, o una mejor. Con menos, la arena te tumba.",
+  "mission.myhunterxh.kit.armor.metal": "Armadura de diamante",
+  "mission.myhunterxh.kit.armor.metal.why": "Un autómata se cura más despacio. Con hierro apruebas una de cada dos veces; con diamante, casi siempre.",
   "mission.myhunterxh.kit.weapon.why": "Con un arma peor que el hierro, cada rival dura demasiado y se te juntan.",
   "mission.myhunterxh.kit.shield.why": "Con un escudo paras los golpes de quien tengas delante. Ponte de espaldas a una esquina.",
   "mission.myhunterxh.kit.food.why": "Lleva más comida: es como te recuperas entre oleada y oleada.",
