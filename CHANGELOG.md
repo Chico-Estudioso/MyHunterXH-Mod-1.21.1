@@ -19,6 +19,7 @@ habilidad nata, cuando el autor apruebe la primera bestia.
 ## [0.120.0] — En preparación — Las Calamidades
 
 - **Hellbell**, la primera, ya tiene modelo: quien hace sonar la campana de su guarida, con la cabeza por badajo y los ojos vendados. Es una muestra: todavía no aparece en el juego.
+- **Brion** también: lo que hay debajo del suelo de su guarida. Una flor cerrada sobre seis raíces, que se abre entera cuando te pide Ren. Otra muestra, fuera del juego.
 - Los modelos pueden llevar color propio. Hasta ahora iban en grises y los teñía el aura.
 
 ## [0.119.0] — En preparación — Las bestias

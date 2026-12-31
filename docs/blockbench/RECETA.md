@@ -94,7 +94,7 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 - **Lo que cuelga y no pisa** se apunta en `cuelgan`: puede bajar del suelo sin que `comprobar.js` se queje.
 - **El brillo se pinta encima**, con `client/render/GlowMaskLayer`, y vale brillar a medias. La capa de GeckoLib no: borra de la textura todo lo que brilla.
 - **Si se pinta a color**, el juego lo nota y deja de teñirla. El color se dice en el modelo, con `m.paint`: una lista por material, del tono más oscuro al más claro, y `glow` para lo que brilla. Se pinta igual, en grises, y al final cada píxel coge el color de su material. En `laminas.json`, `"propio": true`.
-- **Más materiales**: `bone`, hueso viejo con vetas y grietas; `copper`, cobre con chorretones y el canto pelado, que es su tono más claro.
+- **Más materiales**: `bone`, hueso viejo con vetas y grietas; `copper`, cobre con chorretones y el canto pelado, que es su tono más claro; `bark`, corteza retorcida; `petal`, pétalo u hoja, con su nervio y sus venas. Un cubo puede usar el dibujo de un material y el color de otro: `opt: { paint: 'leaf' }`.
 - **Las UV** las reparte `m.pack([...])` por hojas. Si dos caras se pisan, no deja seguir.
 
 ## Tiempos
