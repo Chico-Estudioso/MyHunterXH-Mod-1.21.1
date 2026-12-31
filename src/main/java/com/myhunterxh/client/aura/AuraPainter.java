@@ -615,11 +615,15 @@ public final class AuraPainter {
         return out;
     }
 
+    /** El rojo de la sangre, que se queda rojo: con la regla de los demás se iría al rosa. */
+    public static final int BLOOD = 0xB80F28;
+
     /**
      * El mismo color, más vivo o más oscuro. El vivo se corre hacia el amarillo, el cian o el magenta, que son los que más lucen, y el oscuro hacia el rojo,
      * el verde o el azul: así salen tres tonos distintos de cualquier color.
      */
     public static int tone(int rgb, boolean vivid) {
+        if (rgb == BLOOD) return vivid ? 0xFF3A38 : 0x7A0610;
         float r = (rgb >> 16 & 255) / 255F, g = (rgb >> 8 & 255) / 255F, b = (rgb & 255) / 255F, max = Math.max(r, Math.max(g, b)), d = max - Math.min(r, Math.min(g, b));
         float h = d == 0 ? 0 : max == r ? (g - b) / d : max == g ? (b - r) / d + 2 : (r - g) / d + 4, sat = max == 0 ? 0 : d / max;
         // Dos que no siguen la regla: el rojo va al magenta y el dorado al ámbar, porque con el amarillo se ensucian de noche.
