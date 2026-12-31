@@ -132,7 +132,6 @@ public final class Bounties {
     static void advance(ServerPlayer p, BountyState s, BountyState.Step to) {
         ServerLevel level = p.server.overworld();
         s.go(to, next(p, s, level));
-        cuffs(p);
         BlockPos from = p.level() == level ? p.blockPosition() : level.getSharedSpawnPos();
         long far = Math.round(Math.hypot(s.spot().getX() - from.getX(), s.spot().getZ() - from.getZ()));
         p.sendSystemMessage(tr("go." + to.id(), HappeningKind.tr("wind." + Happenings.wind(from, s.spot())), far));
@@ -152,8 +151,8 @@ public final class Bounties {
 
     private static String label(BountyState s) { return "bounty.myhunterxh.goal." + s.step().id(); }
 
-    /** Sin esposas no hay manera, así que nunca faltan. */
-    private static void cuffs(ServerPlayer p) { if (!hasCuffs(p)) Pouch.give(p, new ItemStack(ModItems.NEN_CUFFS.get())); }
+    /** Sin esposas no hay manera, así que nunca faltan. Se dan al llegar a cada parada, y no antes: a quien acaba de caer se le perderían. */
+    static void cuffs(ServerPlayer p) { if (!hasCuffs(p)) Pouch.give(p, new ItemStack(ModItems.NEN_CUFFS.get())); }
 
     static boolean hasCuffs(ServerPlayer p) { return Pouch.count(p, s -> s.is(ModItems.NEN_CUFFS.get())) > 0; }
 

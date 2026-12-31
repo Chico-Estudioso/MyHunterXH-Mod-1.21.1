@@ -104,6 +104,7 @@ public final class Pursuits {
             if (far > see || !level.isPositionEntityTicking(s.spot())) return;
             it = new Pursuit(p, s, level);
             NOW.put(p.getUUID(), it);
+            if (s.step() != BountyState.Step.CUFFED) Bounties.cuffs(p);
         } else if (it.isLost(far)) {
             drop(p);
             it.escaped(p, s);

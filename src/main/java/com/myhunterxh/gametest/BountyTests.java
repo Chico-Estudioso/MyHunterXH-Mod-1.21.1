@@ -302,8 +302,12 @@ public final class BountyTests {
         helper.startSequence().thenWaitUntil(() -> h.until("witness/wait")).thenExecute(() -> h.talk(h.now().people().getFirst(), 1)).thenWaitUntil(() -> h.until("fire/wait")).thenExecute(() -> {
             h.talk(h.wanted(), 0);
             h.p.setPos(h.p.position().add(NenConfig.COMMON.bountyLost.get() + 6, 0, 0));
-        }).thenWaitUntil(() -> helper.assertTrue(h.state().step() == Step.HUNT, "Se aleja y sigue la pelea")).thenExecute(() -> h.p.setPos(helper.absoluteVec(new Vec3(1.5, 2, 1.5)))).thenWaitUntil(() -> helper.assertTrue(h.now() != null && h.state().step() == Step.HUNT && h.now().people().size() == 1, "No vuelve a aparecer")).thenWaitUntil(() -> h.until("hunt/fight")).thenExecute(() -> {
+        }).thenWaitUntil(() -> helper.assertTrue(h.state().step() == Step.HUNT, "Se aleja y sigue la pelea")).thenExecute(() -> {
+            h.p.getInventory().clearContent();
+            h.p.setPos(helper.absoluteVec(new Vec3(1.5, 2, 1.5)));
+        }).thenWaitUntil(() -> helper.assertTrue(h.now() != null && h.state().step() == Step.HUNT && h.now().people().size() == 1, "No vuelve a aparecer")).thenWaitUntil(() -> h.until("hunt/fight")).thenExecute(() -> {
             check(helper, h.wanted().hasCustomName() && h.state().hasRun(), "Vuelve como si nada");
+            check(helper, h.cuffs() == 1, "Quien pierde las esposas se queda sin manera de cogerlo");
             h.bye();
         }).thenSucceed();
     }

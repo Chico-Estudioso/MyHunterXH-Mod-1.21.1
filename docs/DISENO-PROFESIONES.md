@@ -63,7 +63,7 @@ De los cuatro, **cada uno de los otros tres coincide en dos pistas y falla en un
 
 - Al perder dos tercios de la vida **sale corriendo**. Si se te va, hay que buscarlo otra vez, un poco más allá. Solo lo hace una vez.
 - Con poca vida **queda acorralado** unos segundos. Ahí, las **Esposas de Nen**. Si no llegas, se rehace.
-- **Las esposas** te las dan con cada caso, y si las pierdes te dan otras en la siguiente parada.
+- **Las esposas** te las dan al llegar a cada parada, si no las llevas.
 - **Un golpe de más no lo mata de primeras:** lo deja acorralado. Si sigues, ya es cosa tuya, y pagan menos de la mitad.
 
 ### 5. Entregarlo, o no
