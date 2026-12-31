@@ -59,16 +59,12 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 ## 5. Las profesiones, con su propia historia
 
-Tu propuesta para el próximo bloque. Entera, con lo que hay hoy y cómo lo haría: **[`PROPUESTA-PROFESIONES.md`](PROPUESTA-PROFESIONES.md)**.
+Los grados de las seis y la de Cazarrecompensas entera ya están hechos: **[`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md)**. Queda por decidir:
 
 | | Pregunta | Por defecto |
 |---|---|---|
-| **OF1** | ¿Las seis que hay, o quitas, juntas o añades alguna? | Las seis |
-| **OF2** | ¿Se empieza por Cazarrecompensas? | Sí |
-| **OF3** | ¿Personajes nuevos del todo, o también alguno conocido? | Nuevos, y alguno conocido de paso |
-| **OF4** | ¿Una sola profesión por vida, y otra al renacer guardando la anterior? | Sí |
-| **OF5** | ¿Lo que hoy pega más (Cazador y Forajido) se cambia por ventajas que no peguen más? | Sí |
-| **OF6** | Las tramas: ¿te vale alguna idea de las que hay, o las cuentas tú? | Las cuentas tú |
+| **OF6** | La trama de Cazarrecompensas: ¿te vale [la que propongo](DISENO-PROFESIONES.md#la-trama-por-confirmar), o la cuentas tú? | La cuentas tú |
+| **OF7** | Las otras cinco, ¿con una mecánica propia cada una, como esta? | Sí, de una en una, después de que pruebes la primera |
 
 ## 6. La flor carnívora de Greed Island
 

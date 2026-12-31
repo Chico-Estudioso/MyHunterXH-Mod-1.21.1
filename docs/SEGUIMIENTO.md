@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Recién hecho** | [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **las otras bestias**, ahora que los 68 Hatsus tienen su aspecto: las ocho que faltaban, del Grifo al Bloop, están en `main` (#344). Después, **las Calamidades**. En el resto del mod, por orden del autor (2026-12-31): [las profesiones](DISENO-PROFESIONES.md), con una entera de muestra, la de Cazarrecompensas |
+| **Recién hecho** | [Las profesiones, y a quien se busca](DISENO-PROFESIONES.md): cinco grados cada una y los carteles de Cazarrecompensas (#PRP). Antes, [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **las otras bestias**, ahora que los 68 Hatsus tienen su aspecto: las ocho que faltaban, del Grifo al Bloop, están en `main` (#344). Después, **las Calamidades**. En el resto del mod: que el autor pruebe [la profesión de muestra](DISENO-PROFESIONES.md) y diga si las otras cinco van igual (OF7) |
 | **Después** | [Animaciones, Shu, módulos y maestrías](PROPUESTA-COMBATE-Y-MODULOS.md), cuando se acuerde qué se hace · **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · [La flor carnívora](DECISIONES.md#6-la-flor-carnívora-de-greed-island) de Greed Island, cuando llegue su modelo (FL1–FL4) · las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen, R4, R9, R10 y R11, la trama de las profesiones (OF6), la flor (FL1–FL4) y las del [bloque de combate](DECISIONES.md#7-animaciones-shu-módulos-y-maestrías) · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T296 y T300–T424 |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen, R4, R9, R10 y R11, la trama de las profesiones y las otras cinco (OF6 y OF7), la flor (FL1–FL4) y las del [bloque de combate](DECISIONES.md#7-animaciones-shu-módulos-y-maestrías) · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T296 y T300–T433 |
 
 ## Cómo se lee
 
@@ -508,7 +508,16 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | HV5 | Lote 5: agujas, hilos y lo que engaña (15) | 🔀 Aprobado por el autor y en `main` (#342) |
 | HV6 | Lote 6: los seis de nacimiento | 🔀 #343, en `main`. Aprobado por el autor el 2026-12-31. Sin jugar |
 
+### Bloque 38 — Las profesiones
 
+Pedido por el autor el 2026-12-31. Diseño: [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md).
+
+| Código | Qué | Estado |
+|---|---|---|
+| OF-1 | Cinco grados para las seis, cada una con lo suyo, y su pantalla | 🔨 |
+| OF-2 | Cazarrecompensas: carteles, rastro, sospechosos y esposas | 🔨 |
+| OF-3 | La trama de Cazarrecompensas | ⛔ Espera la OF6 |
+| OF-4 | Una mecánica propia para las otras cinco | ⛔ Espera la OF7, después de probar la primera |
 
 ### En paralelo
 
@@ -965,12 +974,30 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T422 | Los sótanos | #346 | 🔀 | En terreno nuevo, el de la Caldera y el de la Fortaleza: se baja y se anda por ellos, sin piedra en medio |
 | T423 | Muy lejos del Coliseo | #346 | 🔀 | A más de treinta mil bloques, con el Coliseo ya en pie: se pone y se rompe en cualquier sitio |
 | T424 | Nada flota | #346 | 🔀 | En terreno nuevo: los faroles de las casas cuelgan del techo con su cadena, y por la torre del reloj se sube hasta arriba |
+| T425 | Los grados | #PRP | 🔀 | Elige profesión en la Tarjeta y haz algo de lo suyo. ¿Se entiende qué la hace subir? |
+| T426 | Sin daño de más | #PRP | 🔀 | Si eras Cazador o Forajido, ¿se nota que ya no pegas más? ¿Compensa lo que dan a cambio? |
+| T427 | Los carteles | #PRP | 🔀 | Botón Carteles en el Tablón. ¿Dan ganas de coger uno? ¿Hacen gracia? |
+| T428 | El rastro | #PRP | 🔀 | `/hxh buscado` lo pone todo cerca. ¿Se sabe qué hacer en cada parada sin mirar nada más? |
+| T429 | Los cuatro | #PRP | 🔀 | Con las tres pistas, ¿se distingue bien a quien es? ¿Y con dos, tienta arriesgarse? |
+| T430 | Por la espalda | #PRP | 🔀 | En Zetsu, con las esposas en la mano y por detrás. ¿Se siente bien? |
+| T431 | La huida | #PRP | 🔀 | ¿Se le puede alcanzar corriendo? ¿Se hace larga? |
+| T432 | Entregar o dejar ir | #PRP | 🔀 | Lee lo que cuenta. ¿Dudas alguna vez? |
+| T433 | Lo duros que son | #PRP | 🔀 | `/hxh buscado 5` a tu nivel. ¿Cuesta lo que promete? |
 
 ---
 
 ## Diario
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
+
+### 2026-12-31 — Las profesiones, y a quien se busca (#PRP)
+
+- **Pedido por el autor:** profundizar en las profesiones, que sea divertido, y empezar ya. Con las respuestas por defecto de OF1 a OF5.
+- **Hecho:** cinco grados para las seis, y una entera de muestra, la de Cazarrecompensas: carteles, un rastro con tres pistas, cuatro sospechosos, una huida y unas esposas.
+- **Lo que ya no está:** el Cazador y el Forajido pegaban más por cada punto, sin tope. Ahora ninguna profesión pega más fuerte, y una prueba lo mira.
+- **Encontrado de paso, y arreglado:** los puntos no subían por cumplir encargos, y la armadura del Cazador de Tesoros crecía sin fin.
+- **Sin construir:** la trama. Hay [una propuesta](DISENO-PROFESIONES.md#la-trama-por-confirmar) y espera la confirmación del autor (OF6).
+- **Sin probar en juego:** T425 a T433.
 
 ### 2026-12-31 — Todas las misiones en un solo sitio (#346)
 

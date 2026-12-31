@@ -16,6 +16,18 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Ahora, las bestias que faltan, todas en el mismo PR; después, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe la primera bestia.
 
+## [0.124.0] — 2026-12-31 — Las profesiones, y a quien se busca
+
+- **Las seis profesiones tienen cinco grados.** Cada una sube solo con lo suyo: el Cazador estudiando presas, el Médico curando a su grupo, el Buscador llegando a sitios nuevos… Al elegir ya tienes el primero.
+- **La pantalla de profesiones es nueva:** qué hace subir a cada una, qué da y cuánto te falta.
+- **Ninguna pega más fuerte.** El Cazador y el Forajido cambian su daño de más por otras cosas: piezas de caza mejores, y velocidad y mejores tratos con las mafias.
+- **Una por vida.** Al renacer puedes cambiar, y los grados de la otra se quedan guardados.
+- **Carteles de «Se busca»,** en el Tablón de Misiones, en el Ordenador y en Misiones. Tres al día, para cualquiera con Nen; los más peligrosos, para Cazarrecompensas.
+- **Hay que encontrar a esa persona.** Alguien la vio, durmió en algún sitio y ahora está junto a un fuego, con otras tres que se le parecen. Con tres pistas (la ropa, lo que lleva en la mano y el color de su aura) se sabe quién es.
+- **Señala bien y la coges por sorpresa.** Si te equivocas, se levanta entre el humo y te espera. Y sin aura, por la espalda y con las esposas en la mano, no hace falta pelear.
+- **Se la coge viva.** Sale corriendo una vez, se queda sin fuerzas, y ahí le pones las **Esposas de Nen**. Si se te va la mano, pagan menos.
+- **Entregarla o dejarla ir.** Todas tienen algo que contar. Si la dejas marchar no cobras, pero te deberá una.
+
 ## [0.123.0] — 2026-12-31 — Todas tus misiones, en un solo sitio
 
 - **La pestaña Misiones del Teléfono cuenta ya todo el juego,** no solo el principio. En cuatro apartados: la historia, lo que tienes en marcha, lo que puedes hacer cuando quieras y lo que ya has hecho.
