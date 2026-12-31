@@ -304,6 +304,32 @@
       { "id": "sink", "texto": "sink: se marchita, se enrosca y se la traga el suelo (0,5 s)", "tiempos": [0, 0.1, 0.2, 0.28, 0.35, 0.4, 0.45, 0.5], "centro": [0, 17, 0] }
     ]
   },
+  "uvogin_body": {
+    "titulo": "Uvogin (en el juego, a 1,25 de este tamaño)", "propio": true, "centro": [0, 45, 0], "alto": 6.8, "alto_animacion": 7.4, "giro": 35, "jugador": [-46, -6],
+    "animaciones": [
+      {"id": "idle", "texto": "idle: respira con los hombros, aprieta el puño y mira a un lado y a otro", "tiempos": [0, 0.6, 1.2, 1.7, 2.1, 2.9, 3.4, 3.9]},
+      {"id": "walk", "texto": "walk: zancada larga, y el peso cae en cada pie", "tiempos": [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05], "giro": 70},
+      {"id": "wind_uvogin_strike", "texto": "wind_uvogin_strike (Puñetazo): el aviso, 15 tics", "tiempos": [0.0, 0.15, 0.3, 0.45, 0.6, 0.75], "giro": 40},
+      {"id": "hit_uvogin_strike", "texto": "hit_uvogin_strike: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.36, 0.54, 0.72, 0.88], "giro": 60},
+      {"id": "wind_big_bang", "texto": "wind_big_bang (Big Bang Impact): el aviso, 32 tics", "tiempos": [0.0, 0.32, 0.64, 0.96, 1.28, 1.6], "giro": 40},
+      {"id": "hit_big_bang", "texto": "hit_big_bang: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.68, 1.02, 1.36, 1.67], "giro": 60},
+      {"id": "wind_bull_charge", "texto": "wind_bull_charge (Embestida): el aviso, 22 tics", "tiempos": [0.0, 0.22, 0.44, 0.66, 0.88, 1.1], "giro": 40},
+      {"id": "hit_bull_charge", "texto": "hit_bull_charge: se repite hasta que choca", "tiempos": [0.0, 0.06, 0.12, 0.19, 0.25, 0.31, 0.38, 0.44], "giro": 60},
+      {"id": "wind_boulder", "texto": "wind_boulder (Pedrada): el aviso, 22 tics", "tiempos": [0.0, 0.22, 0.44, 0.66, 0.88, 1.1], "giro": 40},
+      {"id": "hit_boulder", "texto": "hit_boulder: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.44, 0.66, 0.88, 1.08], "giro": 60},
+      {"id": "wind_roar", "texto": "wind_roar (Rugido): el aviso, 28 tics", "tiempos": [0.0, 0.28, 0.56, 0.84, 1.12, 1.4], "giro": 40},
+      {"id": "hit_roar", "texto": "hit_roar: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.48, 0.72, 0.96, 1.18], "giro": 60},
+      {"id": "wind_double_ring", "texto": "wind_double_ring (Doble sacudida): el aviso, 24 tics", "tiempos": [0.0, 0.24, 0.48, 0.72, 0.96, 1.2], "giro": 40},
+      {"id": "hit_double_ring", "texto": "hit_double_ring: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.6, 0.9, 1.2, 1.47], "giro": 60},
+      {"id": "stagger", "texto": "stagger: hinca la rodilla, sacude la cabeza y se levanta", "tiempos": [0, 0.2, 0.5, 1, 1.6, 2, 2.3, 2.6], "giro": 30},
+      {"id": "phase2", "texto": "phase2: a mitad de combate. Se encoge y revienta (0,6 s)", "tiempos": [0, 0.3, 0.5, 0.62, 0.75, 0.95, 1.2, 1.5], "giro": 30},
+      {"id": "death", "texto": "death: recula, quiere volver y la rodilla no le aguanta. Se queda respirando, como en kneel", "tiempos": [0, 0.3, 0.6, 0.9, 1.15, 1.3, 1.7, 2.4], "giro": 30},
+      {"id": "cast", "texto": "cast: choca los puños", "tiempos": [0, 0.2, 0.4, 0.5, 0.6, 0.7, 0.85, 1], "giro": 30},
+      {"id": "greet", "texto": "greet: dos puñetazos en el pecho", "tiempos": [0, 0.2, 0.4, 0.7, 0.9, 1.1, 1.3, 1.5], "giro": 30},
+      {"id": "talk_both", "texto": "talk_both: se encoge de hombros", "tiempos": [0, 0.3, 0.6, 0.9, 1.2, 1.7], "giro": 30},
+      {"id": "sit", "texto": "sit: con la mano detrás y el brazo en la rodilla", "tiempos": [0, 1.5, 3, 4.5], "giro": 30}
+    ]
+  },
   "tizne": {
     "titulo": "Tizne, el martillo (en el juego, al doble de este tamaño)", "propio": true, "centro": [-2, 56, -8], "alto": 7.6, "alto_animacion": 9.4, "giro": 40, "jugador": [-44, -20],
     "animaciones": [

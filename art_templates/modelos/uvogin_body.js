@@ -4,7 +4,7 @@
 'use strict';
 const { Model } = require('./taller');
 const c = require('./curvas'), s = require('./serpiente');
-const m = new Model('uvogin', [512, 512]);
+const m = new Model('uvogin_body', [512, 512]);
 const RAD = Math.PI / 180;
 m.paint = {
     skin: ['341c12', '54311f', '77492c', '976039', 'b47c4e', 'd19c6c'],
@@ -86,7 +86,7 @@ for (const k of [1, -1]) {
     cube('body', 'shoulder_blade', at([7.6, 56, 7.6]), [10, 11, 3], 'skin', [4, -k * 8, -k * 8], tan(0.03));
     limb('body', 'spine_muscle', at([2.8, 55, 6.4]), at([3, 40, 5.6]), 4, 3, 'skin', tan(0.02));
     // Vello del pecho
-    for (let i = 0; i < 9; i++) { const x = 1.2 + (i % 5) * 2 + (i > 4) * 1, y = 58.6 - (i > 4) * 2.6 - rnd(i + 20) * 1.4 - (i % 5) * 0.3; limb('body', 'fuzz', at([x, y + 1, -9.05 + (y - 57) * 0.4]), at([x + 0.5, y - 0.6, -9.35 + (y - 57) * 0.4]), 1, 1, 'fuzz', { flat: true }); }
+    for (let i = 0; i < 9; i++) { const x = 1.2 + (i % 5) * 2 + (i > 4) * 1, y = 58.6 - (i > 4) * 2.6 - rnd(i + 20) * 1.4 - (i % 5) * 0.3; limb('body', 'fuzz', at([x, y + 1, -8.7 + (y - 57) * 0.4]), at([x + 0.5, y - 0.6, -9.0 + (y - 57) * 0.4]), 1, 1, 'fuzz', { flat: true }); }
 }
 // La araña de la espalda, con su 11
 {
@@ -114,7 +114,7 @@ for (const [n, k] of [['right', 1], ['left', -1]]) {
     limb(B, 'forearm_top', at([20.6, 46.8, -0.8]), at([21, 36.6, -2.8]), 8, 9, 'skin', tan(0.05));
     // Vello, por fuera y a contrapelo
     for (let i = 0; i < 7; i++) { const u = rnd(i + 50), y = 45 - i * 1.7, x = 25.3 - (45 - y) * 0.03, z = -4.6 + u * 6; limb(B, 'fuzz', at([x - 0.7, y, z]), at([x, y - 2, z - 0.8]), 1, 1, 'fuzz', { flat: true }); }
-    for (let i = 0; i < 6; i++) { const y = 62 - i * 1.6, z = -3.6 + rnd(i + 70) * 7; limb(A, 'fuzz', at([21.7 + i * 0.35, y, z]), at([22.4 + i * 0.35, y - 2, z]), 1, 1, 'fuzz', { flat: true }); }
+    for (let i = 0; i < 6; i++) { const y = 62 - i * 1.6 - (i > 3 ? 1.4 : 0), z = -3.6 + rnd(i + 70) * 7; limb(A, 'fuzz', at([i > 3 ? 21.1 : 21.2 + i * 0.2, y, z]), at([i > 3 ? 21.4 : 21.9 + i * 0.2, y - 2, z]), 1, 1, 'fuzz', { flat: true }); }
     // El puño: palma, cuatro dedos doblados y el pulgar por delante
     cube(H, 'palm', at([20.6, 28.8, -3.4]), [7, 8, 9], 'skin', [10, 0, 0], tan(-0.02));
     for (let i = 0; i < 4; i++) {
@@ -173,5 +173,5 @@ for (let i = 0; i < 11; i++) { // lo que cae, en punta y hacia el centro
 }
 
 m.pack([/^skin$/, /^hair$/, /^pelt$/, /^navy$/, /^shoe$/, /^maw$/, /^light$/, /./]);
-if (require('fs').existsSync(__dirname + '/uvogin_mueve.js')) require('./uvogin_mueve')(m);
+require('./uvogin_body_mueve')(m);
 m.save(process.argv[2]);

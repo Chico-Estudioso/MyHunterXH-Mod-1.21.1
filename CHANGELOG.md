@@ -23,6 +23,12 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe las bestias jugando.
 
+## [0.127.0] — En preparación — Los siete jefes, con su cuerpo
+
+**Todavía no se ven en el juego.**
+
+- **Uvogin**, el primero: el doble de ancho que nadie, con su melena, sus pieles y la araña en la espalda. Cada uno de sus seis ataques tiene su propio gesto, y también sabe estar tranquilo, sentarse y hablar.
+
 ## [0.126.0] — En preparación — Quienes te hacen renacer
 
 **Todavía no se ven en el juego**: están los cuerpos y sus gestos, y falta el combate.

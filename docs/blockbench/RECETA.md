@@ -29,7 +29,7 @@ Los scripts están en `art_templates/modelos/`. Se llaman desde esa carpeta.
 | 13 | **Apuntar lo que hay que mirar** en [`CAPTURAS-PENDIENTES.md`](../CAPTURAS-PENDIENTES.md). El juego no se abre en el ordenador del autor: las fotos se hacen en la nube | Copiar las tablas del Pegaso |
 
 Para tener `Taller` en Blockbench hay que ejecutar una vez la línea que hay al principio de `blockbench.js`. Si se cambia ese archivo, se ejecuta otra vez.
-Un modelo nuevo se apunta en `tipos.json` (qué animaciones le tocan) y en `laminas.json` (qué se fotografía). Un jefe que sea una persona es `jefe`; si tiene cuerpo propio, `jefe_criatura`.
+Un modelo nuevo se apunta en `tipos.json` (qué animaciones le tocan) y en `laminas.json` (qué se fotografía). Un jefe que sea una persona es `jefe`; una persona más grande de lo normal, como Uvogin, `jefe_grande`; y si no es una persona, `jefe_criatura`. **Quien ya tenga piel en el juego se llama `<nombre>_body`**, o al exportar se pisa su piel ([los siete jefes](JEFES.md#cómo-se-hace-otro)).
 
 En `laminas.json` se puede pedir, además: `posturas`, unos momentos en grande que se repiten en silueta, para ver si se distinguen; `cogido`, una persona puesta donde diga un hueso, como cuando alguien la lleva en la mano; y `suelo`, un suelo para ver lo que sale de debajo.
 `m.detail` en el modelo dice cuántos píxeles por píxel lleva la textura: 2, lo normal, y 1 para lo pequeño que en el juego va a su tamaño.
