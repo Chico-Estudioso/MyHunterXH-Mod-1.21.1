@@ -116,6 +116,14 @@ public final class RaceTests {
         var registries = helper.getLevel().registryAccess();
         NenCapability before = new NenCapability();
         before.race().setRace(Race.CANIBAL);
+        before.race().setEyeOffset(-1);
+        RaceState seen = new RaceState();
+        seen.load(before.race().look());
+        if (seen.eyeOffset() != -1) helper.fail("No se ve la altura de los ojos");
+        seen.load(new CompoundTag());
+        if (seen.eyeOffset() != 0) helper.fail("Una skin sin ajuste debería usar la quinta fila");
+        seen.setEyeOffset(99);
+        if (seen.eyeOffset() != 1) helper.fail("Se puede sacar el ojo de la cara");
         before.race().taste("minecraft:zombie");
         CompoundTag saved = before.serializeNBT(registries);
         NenCapability after = new NenCapability();
@@ -123,6 +131,7 @@ public final class RaceTests {
         if (!after.race().is(Race.CANIBAL) || !after.race().tasted().contains("minecraft:zombie")) helper.fail("Al renacer se pierde la raza");
         NenCapability copy = new NenCapability();
         copy.copyFrom(before);
+        if (copy.race().eyeOffset() != -1 || after.race().eyeOffset() != -1) helper.fail("Al morir o renacer se pierde la altura de los ojos");
         if (!copy.race().is(Race.CANIBAL) || copy.race().tasted().size() != 1) helper.fail("Al morir se pierde la raza");
         saved.remove("race");
         after.deserializeNBT(registries, saved);

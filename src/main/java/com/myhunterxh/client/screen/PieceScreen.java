@@ -112,7 +112,11 @@ public class PieceScreen extends NenScreen {
         Piece over = null;
         for (int i = 0; i < two.size(); i++) if (hit(mouseX, mouseY, l + CARD_X, cardY(i), CARD_W, CARD_H)) over = two.get(i);
         RaceLooks.tryOn(over == null ? null : new Worn(over, grade(s, over)));
-        body(g, s, color, l + 8, t + TOP, mouseX, mouseY);
+        try {
+            body(g, s, color, l + 8, t + TOP, mouseX, mouseY);
+        } finally {
+            RaceLooks.stopFitting();
+        }
         for (int i = 0; i < two.size(); i++) card(g, s, me, two.get(i), l + CARD_X, cardY(i), mouseX, mouseY);
         lines(g, foot(s, over), l + CARD_X + 2, cardY(2) + 1, CARD_W - 4, 2, bench && s.worn(slot) != null && over == null && !Pieces.keeps(s) ? BAD : DIM);
         drawActs(g, mouseX, mouseY);
@@ -268,7 +272,7 @@ public class PieceScreen extends NenScreen {
 
     @Override
     public void removed() {
-        RaceLooks.tryOn((Worn) null);
+        RaceLooks.stopFitting();
         super.removed();
     }
 

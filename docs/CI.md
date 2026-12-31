@@ -8,13 +8,18 @@ deja de arrancar.
 
 ## Cuándo se lanza qué
 
-| Cuándo | Qué se prueba | Minutos |
+| Cuándo | Qué se prueba | Minutos orientativos |
 |---|---|---|
 | Solo cambian documentos, láminas o modelos sin exportar | Nada | 0 |
 | PR en **borrador** | Que compile y las pruebas del servidor | 5 |
-| PR **listo para revisar** | Lo anterior y lo que pida lo que haya cambiado | de 5 a 180 |
+| PR listo de iconos, textos o pantallas | Compilación, servidor y fotos de las pantallas | 20 |
+| PR listo de dibujo en el mundo | Todo salvo edificios, isla y red | 75 |
+| PR listo de reglas del juego | Todo salvo repetir las fotos con otros mods | 80 |
+| PR listo mixto o delicado | Todo | 110 |
 | Al mergear a `main` | Que compile, las pruebas del servidor y que el juego se abra y se cierre | 10 |
 | A mano | Lo que se elija | — |
+
+Los tiempos de la tabla son el presupuesto inicial en minutos de máquina, sumando los trabajos que van a la vez. No son límites de ejecución. Con los recorridos actuales la batería completa puede alcanzar los 180 minutos.
 
 - **Un commit nuevo cancela** lo que estuviera corriendo del anterior.
 - **Primero compila.** Si eso falla, lo demás ni empieza.
@@ -35,6 +40,8 @@ Lo decide `.github/que-probar.sh` con la lista de archivos del PR. **Ante la dud
 | Recetas, cofres y logros | La prueba en red, que instala el `.jar` |
 | Sonidos y pruebas del servidor | Nada más: ya se miran al compilar |
 | Reglas del juego | Todo, menos repetir las fotos con otros mods |
+| Mezclar pantallas, dibujo en el mundo o reglas del juego | Todo |
+| Paquetes de red, registros, datos del jugador o renacer | Todo |
 | Lo que se mete dentro de Minecraft (`mixin`), dependencias, Gradle o la propia CI | Todo |
 
 En el resumen de cada ejecución, la línea «Se prueba por» dice el motivo.
@@ -64,7 +71,7 @@ Sirve para tener fotos de un PR que sigue en borrador sin lanzar todo lo demás.
 
 ## Al tocar `que-probar.sh`
 
-Se prueba en el ordenador, sin gastar nada:
+La tabla se comprueba con `python3 .github/test_ci.py` en cada ejecución. Para probar una lista concreta en el ordenador se usa el mismo selector de la CI.
 
 ```
 echo src/main/java/com/myhunterxh/client/screen/RobeScreen.java | .github/que-probar.sh

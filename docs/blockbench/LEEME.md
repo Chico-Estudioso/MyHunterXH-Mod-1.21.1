@@ -42,3 +42,16 @@ postura en espejo.
 
 - Los codos no se doblan: el brazo del jugador es una sola pieza.
 - Con un objeto en la mano, este se oculta mientras dura la postura.
+
+## Razas e injertos
+
+Abre [razas.bbmodel](../../art/blockbench/razas.bbmodel) para los rasgos y los injertos humanos o [piezas.bbmodel](../../art/blockbench/piezas.bbmodel) para las otras 50 piezas. En este último, `__base` permite ver la raza al probar las piezas. Cada grupo raíz muestra el mismo maniquí con una combinación distinta. El juego solo usa los grupos cuyo nombre acaba en `__detalle`. La postura es la del jugador. La [lámina](../img/razas-blockbench.png) reúne las vistas de Blockbench.
+
+El modelo de trabajo está en `art_templates/races/`. Se comparte la plantilla de cuerpo, las formas repetidas, el reparto de UV y la pintura de cada material. Cada raza conserva su propia silueta. Los cubos del relieve miden unidades enteras con `inflate` para las fracciones. Un bloque equivale a 16 unidades y la textura de detalle usa dos píxeles por unidad. Los cristales del autómata llevan luz propia. Todo el relieve comparte una textura de 256 × 256 con recorte de transparencia.
+
+1. Cambia las medidas en `relieves.py` o `piezas.py` y los materiales en `taller.py`. Las caras, los brillos y las tres filas de ojos se generan con `art_templates/races/generar.py` y `art_templates/race_pieces/generar.py`.
+2. Desde la raíz, ejecuta `python art_templates/races/taller.py`. Abre `build/razas/razas.geo.json` como modelo Bedrock y carga `build/razas/razas.png`. Repite con `piezas.geo.json` y `piezas.png`. Los conjuntos siguen el orden de `Piece.java`. El formato sirve de intercambio para el jugador de Java.
+3. Revisa las vistas de frente, de lado y de espaldas. Pasa cualquier retoque a la plantilla. Conserva los pivotes de los huesos y gira cada cubo alrededor de su centro. Guarda el editable en `art/blockbench/razas.bbmodel` y exporta la geometría a `build/razas/export.geo.json`. Para las piezas guarda `art/blockbench/piezas.bbmodel` y exporta `build/razas/piezas-export.geo.json`.
+4. Ejecuta `python art_templates/races/taller.py build/razas/export.geo.json build/razas/piezas-export.geo.json` y después `python art_templates/races/comprobar.py`. Se comparan el editable, la plantilla, el atlas, las alturas de ojos y los datos de `race_details.json`.
+5. Para rehacer la lámina, guarda en `build/razas/fotos.txt` los PNG de Blockbench en base64, uno por línea. Por cada figura de izquierda a derecha van dos vistas de 430 × 680, frontal y posterior, con zoom ortográfico 0,395. Ejecuta `python art_templates/races/lamina.py`.
+6. Para la [lámina de piezas](../img/piezas-blockbench.png), guarda las veinte vistas de 460 × 700 en `build/razas/piezas-fotos.txt` y ejecuta `python art_templates/races/lamina.py piezas`. Sigue el orden de `OUTFITS`, con el frente y la espalda de cada conjunto.

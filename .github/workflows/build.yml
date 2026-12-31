@@ -9,10 +9,10 @@ name: Build
 on:
   push:
     branches: [main]
-    paths-ignore: ["**.md", "docs/**", "art/**", "art_templates/**", ".claude/**"]
+    paths-ignore: ["**.md", "**.bbmodel", "docs/**", "art/**", "art_templates/**", ".claude/**"]
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths-ignore: ["**.md", "docs/**", "art/**", "art_templates/**", ".claude/**"]
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+    paths-ignore: ["**.md", "**.bbmodel", "docs/**", "art/**", "art_templates/**", ".claude/**"]
   workflow_dispatch:
     inputs:
       que:
@@ -40,6 +40,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 2 # el commit de prueba de un PR y lo que había en main, para saber qué cambia
+
+      - name: Verificar la tabla de pruebas
+        run: python3 .github/test_ci.py
 
       - name: Qué hay que probar
         id: que

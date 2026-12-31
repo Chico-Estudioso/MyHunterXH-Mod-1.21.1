@@ -238,6 +238,11 @@ import com.myhunterxh.network.ChargedHatsuPacket;
 import com.myhunterxh.network.ClashPacket;
 import com.myhunterxh.network.HeraldPacket;
 import com.myhunterxh.network.InnateUsePacket;
+import com.myhunterxh.network.EyeRowPacket;
+import com.myhunterxh.network.AppearancePacket;
+import com.myhunterxh.robe.Appearance;
+import com.myhunterxh.robe.Robes;
+import com.myhunterxh.client.robe.RobeLooks;
 import com.myhunterxh.network.OpenIslandMapPacket;
 import com.myhunterxh.network.OpenStoryChoicePacket;
 import com.myhunterxh.network.PrestigeActionPacket;
@@ -469,6 +474,11 @@ public final class ClientCheck {
         NenConfig.COMMON.squadOn.set(false); // que ninguno salga en la foto de otra cosa
         int before = STEPS.size();
         if (does("pantallas")) screens(mc);
+        if (PART.equals("razas")) {
+            for (Race r : Race.values()) screen(mc, "personaje-raza-" + r.id, () -> new CharacterCreationScreen().step(1, r, 0));
+            races(mc);
+            pieces(mc);
+        }
         if (does("mundo")) {
             coliseum(mc);
             continent(mc);
@@ -1439,6 +1449,8 @@ public final class ClientCheck {
         then(10, () -> photo(mc, "gui-inventario"));
         then(1, () -> mc.setScreen(null));
         screen(mc, "tarjeta", HunterCardScreen::new);
+        screen(mc, "personalizacion-inicial", () -> new HunterCardScreen().at(4));
+        then(1, () -> new HunterCardScreen().at(0));
         screen(mc, "equipar", HatsuLoadoutScreen::new);
         screen(mc, "creador", HatsuCreatorScreen::new);
         screen(mc, "creador-efectos", () -> creator(HatsuCreatorScreen.Tab.EFFECTS, 53, HatsuCastMode.CHARGE,
@@ -3221,6 +3233,16 @@ public final class ClientCheck {
             if (r == Race.HUMANA) continue;
             then(1, () -> { server(p -> Races.become(p, r, HunterClan.NONE)); outside(mc, 0.9, 1.4, 1.9); });
             then(16, () -> photo(mc, "raza-" + r.id + "-delante"));
+            if (r == Race.LOBO || r == Race.VAMPIRO) {
+                for (int dy : new int[]{-1, 1, 0}) {
+                    then(1, () -> PacketDistributor.sendToServer(new EyeRowPacket(dy)));
+                    then(12, () -> {
+                        if (NenCapabilityProvider.get(mc.player).race().eyeOffset() != dy) error("No llega la altura de los ojos");
+                        photo(mc, "raza-" + r.id + "-ojos-" + (5 + dy));
+                    });
+                }
+                screen(mc, "carnet-ojos-" + r.id, RaceScreen::new);
+            }
             then(1, () -> outside(mc, -0.9, 1.4, -1.9));
             then(3, () -> photo(mc, "raza-" + r.id + "-detras"));
             then(1, () -> { inside(mc); mc.player.getInventory().selected = 8; });
@@ -3265,18 +3287,39 @@ public final class ClientCheck {
                 }
                 p.getInventory().add(new ItemStack(Items.IRON_INGOT, 12));
                 Races.refresh(p);
+                Robes.choose(p, Appearance.GRAFTS);
             }); });
             then(20, () -> {
                 int on = NenCapabilityProvider.get(mc.player).race().worn().size();
                 if (on != 5) error("El cliente cree que " + r.id + " lleva " + on + " piezas y son 5");
             });
             screen(mc, "piezas-" + r.id, () -> new PieceScreen(null, r != Race.AUTOMATA).at(r == Race.AUTOMATA ? Slot.PECHO : r.ordinal() % 2 == 0 ? Slot.CABEZA : Slot.PIERNAS));
+            if (r == Race.HUMANA) personalization(mc);
             then(1, () -> outside(mc, 0.9, 1.4, 1.9));
             then(6, () -> photo(mc, "raza-" + r.id + "-piezas-delante"));
             then(1, () -> outside(mc, -0.9, 1.4, -1.9));
             then(3, () -> photo(mc, "raza-" + r.id + "-piezas-detras"));
             then(1, () -> { inside(mc); mc.player.getInventory().selected = 8; });
             then(12, () -> photo(mc, "raza-" + r.id + "-piezas-yo"));
+            List<Piece> options = Piece.of(r);
+            then(1, () -> server(p -> {
+                RaceState state = NenCapabilityProvider.get(p).race();
+                for (int i = 1; i < options.size(); i += 2) state.wear(new Worn(options.get(i), Grade.S));
+                Races.refresh(p);
+            }));
+            then(15, () -> {
+                RaceState state = NenCapabilityProvider.get(mc.player).race();
+                for (int i = 1; i < options.size(); i += 2) {
+                    Piece part = options.get(i);
+                    if (state.worn(part.slot) == null || state.worn(part.slot).piece() != part) error("No llega " + part.id);
+                }
+                outside(mc, -.9, 1.4, 1.9);
+            });
+            then(5, () -> photo(mc, "raza-" + r.id + "-piezas-dos"));
+            then(1, () -> outside(mc, .9, 1.4, -1.9));
+            then(3, () -> photo(mc, "raza-" + r.id + "-piezas-dos-detras"));
+            then(1, () -> inside(mc));
+            then(12, () -> photo(mc, "raza-" + r.id + "-piezas-dos-yo"));
         }
         // Dos aldeanos detrás de una pared, uno herido: solo del herido se nota el corazón.
         then(1, () -> server(p -> {
@@ -3338,6 +3381,51 @@ public final class ClientCheck {
             p.setGameMode(GameType.CREATIVE);
         }));
         then(1, () -> { inside(mc); mc.player.getInventory().selected = 0; });
+    }
+
+    /** El mismo personaje con armadura, piezas y túnica disponibles. Cambia solo lo visible. */
+    private static void personalization(Minecraft mc) {
+        then(1, () -> server(p -> {
+            // Una pantalla anterior puede dejar abierto otro contenedor en el servidor.
+            // El inventario del jugador es el que sincroniza las cuatro ranuras de armadura.
+            if (p.containerMenu != p.inventoryMenu) p.closeContainer();
+            RobeState robe = NenCapabilityProvider.get(p).robe();
+            dress(robe, painted(RobeCut.FACE));
+            robe.hide(Set.of());
+            p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+            p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
+            p.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.IRON_LEGGINGS));
+            p.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.IRON_BOOTS));
+            p.inventoryMenu.broadcastFullState();
+            Robes.choose(p, Appearance.GRAFTS);
+        }));
+        for (Appearance mode : List.of(Appearance.ARMOR, Appearance.ROBE, Appearance.GRAFTS)) {
+            then(12, () -> PacketDistributor.sendToServer(new AppearancePacket(mode)));
+            then(15, () -> {
+                var cap = NenCapabilityProvider.get(mc.player);
+                if (RobeLooks.appearance(mc.player) != mode) error("No llega el modo " + mode);
+                if ((RobeLooks.worn(mc.player) != null) != (mode == Appearance.ROBE)) error("Túnica incorrecta en " + mode);
+                if (cap.race().worn().size() != 5) error("Faltan piezas en " + mode);
+                if (!mc.player.getItemBySlot(EquipmentSlot.CHEST).is(Items.IRON_CHESTPLATE)) error("No llega el peto en " + mode);
+                server(p -> {
+                    if (!p.getItemBySlot(EquipmentSlot.CHEST).is(Items.IRON_CHESTPLATE)) error("El servidor perdió el peto en " + mode);
+                });
+            });
+            String id = "personalizacion-" + mode.name().toLowerCase(java.util.Locale.ROOT);
+            screen(mc, id, () -> new HunterCardScreen().at(4));
+            then(1, () -> outside(mc, .9, 1.4, 1.9));
+            then(6, () -> photo(mc, id));
+            then(1, () -> { inside(mc); mc.player.getInventory().selected = 8; });
+            then(12, () -> photo(mc, id + "-yo"));
+        }
+        then(1, () -> {
+            new HunterCardScreen().at(0);
+            server(p -> {
+                for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET))
+                    p.setItemSlot(slot, ItemStack.EMPTY);
+                p.inventoryMenu.broadcastFullState();
+            });
+        });
     }
 
     /** Los seis Hatsus de nacimiento: su pestaña, dormido y despierto, la barra con lo que cuesta cada uno, y los seis en marcha. */
