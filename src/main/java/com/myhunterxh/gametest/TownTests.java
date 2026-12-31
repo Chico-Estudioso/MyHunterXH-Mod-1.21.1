@@ -18,6 +18,7 @@ import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.prestige.Pouch;
 import com.myhunterxh.squad.Occupation;
+import com.myhunterxh.story.Speech;
 import com.myhunterxh.worldgen.Calderas;
 import com.myhunterxh.worldgen.site.CalderaPlans;
 import com.myhunterxh.worldgen.site.CalderaShape;
@@ -163,12 +164,13 @@ public final class TownTests {
             helper.assertTrue(Towns.isSettled(v.level, Calderas.Kind.TAKEN), "No acaba de cambiar");
             int[] here = Towns.headcount(Calderas.Kind.TAKEN);
             helper.assertTrue(here[0] == here[1], "Han vuelto " + here[0] + " de " + here[1]);
-        }).thenExecute(() -> {
+        }).thenWaitUntil(() -> helper.assertTrue(!Speech.isListening(v.p), "Le siguen hablando, y a quien escucha no le cuentan otra cosa")).thenExecute(() -> {
             v.likeTheLit();
             check(helper, v.coffer() != null, "El cofre ha desaparecido");
             WorldNpcEntity keeper = folk(v, Folk.KEEPER);
             for (int i = 0; i < 2; i++) Towns.talk(v.p, keeper, Folk.KEEPER);
-            check(helper, Pouch.count(v.p, s -> s.is(ModItems.PRESS_BLUEPRINT.get())) == 1, "El plano no se da una vez y nada más");
+            int plans = Pouch.count(v.p, s -> s.is(ModItems.PRESS_BLUEPRINT.get()));
+            check(helper, plans == 1, "El plano se da una vez y nada más, y tiene " + plans);
             v.stand(0, 1, 2);
             Press.stock(v.p);
             check(helper, Press.piles(v.p).stream().anyMatch(pile -> Press.press(v.p, pile.id())), "Con el pueblo libre la Prensa sigue sin ir");
