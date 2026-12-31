@@ -1,6 +1,6 @@
 package com.myhunterxh.race.birth;
 
-import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.entity.Boss;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
 import com.myhunterxh.hatsu.HatsuLook;
@@ -59,7 +59,7 @@ final class CableArm extends BirthHatsu {
 
     /** ¿Pesa demasiado para traérselo? Los jefes, y todo lo que no se puede empujar. */
     private static boolean isAnchor(LivingEntity t) {
-        return t instanceof NenMentor mentor && mentor.isBoss() || t.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) >= 1;
+        return Boss.is(t) || t.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) >= 1;
     }
 
     /** El cable recogiéndose. Con {@code goes}, quien se mueve es él. */

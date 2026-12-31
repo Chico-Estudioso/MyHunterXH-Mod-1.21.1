@@ -2,6 +2,7 @@ package com.myhunterxh.nen.in;
 
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
+import com.myhunterxh.entity.Boss;
 import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.entity.SmokeSoldierEntity;
 import com.myhunterxh.hatsu.Aim;
@@ -117,7 +118,7 @@ public final class InHandler {
         List<LivingEntity> foes = aimed != null ? List.of(aimed) : Aim.near(p.serverLevel(), p.position(), 12, p).stream().filter(Aim::hostile).toList();
         if (foes.isEmpty()) return null; // para una trampa no hace falta tener a nadie delante
         if (foes.stream().allMatch(e -> !(e instanceof Player) && Unseen.pierces(e, p))) return "seen";
-        if (foes.stream().allMatch(e -> Unseen.knows(e, p) && !(e instanceof NenMentor mentor && mentor.isBoss()))) return "known";
+        if (foes.stream().allMatch(e -> Unseen.knows(e, p) && !Boss.is(e))) return "known";
         return null;
     }
 
@@ -159,7 +160,7 @@ public final class InHandler {
         if (type != NenType.MANIPULATOR && type != NenType.SPECIALIST) return;
         List<Mob> after = new ArrayList<>();
         for (LivingEntity e : Aim.near(p.serverLevel(), p.position(), 14, p)) {
-            if (e instanceof Mob mob && mob.getTarget() == p && !(mob instanceof NenMentor mentor && mentor.isBoss())) after.add(mob);
+            if (e instanceof Mob mob && mob.getTarget() == p && !Boss.is(mob)) after.add(mob);
         }
         if (after.isEmpty()) return;
         NenConfig cfg = NenConfig.COMMON;

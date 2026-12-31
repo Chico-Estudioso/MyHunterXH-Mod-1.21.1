@@ -2,7 +2,7 @@ package com.myhunterxh.nen.system;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.registry.ModEffects;
-import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.entity.Boss;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.nen.mau.MauEffects;
 import net.minecraft.core.Holder;
@@ -40,7 +40,7 @@ public final class MobMinds {
     private MobMinds() {}
 
     private static boolean immune(LivingEntity e) {
-        return e instanceof NenMentor mentor && mentor.isBoss();
+        return Boss.is(e);
     }
 
     // ── Aguja y confusión ─────────────────────────────────────────────────────

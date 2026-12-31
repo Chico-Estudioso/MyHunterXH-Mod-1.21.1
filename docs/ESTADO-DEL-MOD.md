@@ -55,7 +55,12 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 - **Enemigos corrientes** ✅ (sin confirmar en juego): `FoeGrowth` los pone a la altura del jugador al empezar la pelea (`FoeEvents`), mucho
   más despacio que él. Partida en `ModWorldNpcs`, reglas en la sección `foe_growth`, medidos por `FoeTests`. `BALANCE.md` §13.
 - **Combate** ✅: `NenCombat` (multiplicadores por cobertura + **Colapso de Aura**), `NenRegeneration`.
-- **Clanes/roles/tipos** ✅: `HunterClan`+`ClanPassives`, `HunterRole`+`RoleAttributes`, `NenType` (6+UNKNOWN, hexágono).
+- **Clanes/roles/tipos** ✅: `HunterClan`+`ClanPassives`, `HunterRole`+`profession/`, `NenType` (6+UNKNOWN, hexágono).
+- **Gigantes** 🔀 (`giant/`): los combates de Kolumflower y PilarDeath, con los ataques que su modelo ya tenía animados. Aún fuera de la historia: `/hxh gigante <cuál>`. Config `giants`. Doc: `DISENO-GIGANTES.md`.
+- **Profesiones** 🔀 (`profession/`): seis, con cinco grados cada una. Con qué suben y lo que dan, solo en `Professions`; lo que lleva cada cual, en `ProfessionState`. Ninguna pega más fuerte. Config `profession`.
+- **Tramas de las profesiones** 🔀 (`plot/`): cinco capítulos, uno por grado. Hecha la de Cazarrecompensas, «El cartel en blanco»; las otras cinco, por construir. Cuándo y dónde pasa cada cosa, en `Plots`; qué pasa, en el `Script` de cada una. Config `plot`. Doc: `GUION-CARTEL-EN-BLANCO.md`.
+- **Carteles de «Se busca»** 🔀 (`bounty/`): tres al día para cualquiera con Nen. Todo lo de un cartel sale de su semilla (`Poster`); por dónde va, en `BountyState`; lo que hay en el mundo, en `Pursuit`, que
+  lo pone al acercarse y lo recoge. Pelea como uno corriente de tu nivel, más duro según su peligro (`WantedEntity`). Config `bounty`. Trama, sin confirmar (OF6).
 - **Atributos** ✅ (sin confirmar en juego): seis por jugador, de 0 a 100. Reglas en `nen/system/HunterAttributes`; mini
   bonificaciones con estado en `AttributeBonuses`. Los puntos ganados se calculan, no se suman. Config `attributes`.
 - **Comparación** ✅ (sin confirmar en juego): `RivalSheets` saca el hexágono y el veredicto de los números de combate del
@@ -113,7 +118,7 @@ Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistr
   ritmo; no usa las metas de Minecraft. Los avisos viajan en `BossCuePacket` y los pinta `client/render/BossCueRenderer`.
   Las arenas salen de `ArenaPlan` y `ArenaGuard` las hace indestructibles (mixin en `Level.setBlock`). Perder no mata y devuelve la
   carta (`BossReturn`). La CI juega los catorce combates con `gametest/BossCheck`; números en `BALANCE.md` §6.
-- **3D/criaturas** 🟡: las 9 bestias tienen modelo de Blockbench, sin jugar (E3 en el seguimiento). Las ocho Calamidades salen en su combate, sin jugar: `entity/CalamityEntity`, `blockbench/CALAMIDADES.md`. Kolumflower y PilarDeath, quienes te hacen renacer, tienen cuerpo y gestos, **sin enganchar**: `blockbench/RENACER.md`.
+- **3D/criaturas** 🟡: las 9 bestias tienen modelo de Blockbench, sin jugar (E3 en el seguimiento). Las ocho Calamidades salen en su combate, sin jugar: `entity/CalamityEntity`, `blockbench/CALAMIDADES.md`. Kolumflower y PilarDeath, quienes te hacen renacer, salen en su combate con su cuerpo acabado; los gestos de la escena (dormir, despertar, coger, tragar) esperan a la historia: `blockbench/RENACER.md`.
 
 ## 6. Ítems y bloques ✅
 
@@ -298,7 +303,10 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 - `DISENO-SHU-APLICACIONES.md`, `DISENO-SHU-ORERUTI.md` — Shu.
 - `DISENO-AJUSTES.md` — apagar la Mau y el Shu, sus gestos, los corazones y el estandarte del clan.
 - `DISENO-LLAMADAS.md` — la historia contada en 3D y por Teléfono.
+- `DISENO-PROFESIONES.md` — los grados de las seis profesiones, los carteles de «Se busca» y la trama por confirmar.
 - `DISENO-LA-CALDERA.md` — la montaña con la fábrica dentro, sus tres versiones y la Prensa.
+- `PROPUESTA-MAESTRIA.md` — guardias, parada, Ko que parte y maestría de las técnicas base. Sin construir: espera al autor.
+- `AMPLIAR-EL-MOD.md` — cómo añadir un Hatsu, un uso de Shu, un gesto, una carta o un sonido, con plantillas.
 - `HATSU_MECHANICS.md` — qué hace, cuánto cuesta y cuánto daña cada Hatsu, medido. `HATSU_DESIGN.md` — cómo deberían verse.
 - `PENDIENTE-TESTEO-HATSUS.md` — lo que falta de su aspecto.
 - `TEXTURAS-PENDIENTES.md`, `ART_CHECKLIST.md` — arte pendiente.

@@ -349,7 +349,7 @@ import net.minecraft.world.entity.monster.Vindicator;
  * técnica en tercera y primera persona, las pantallas del mod y los sitios del Continente. Escribe las fotos en el registro
  * ({@code CLIENTE_JPG}) y «CLIENTE OK» si nada ha fallado. En una partida normal no hace nada.
  *
- * <p>El recorrido va en once partes, y la CI las hace a la vez: {@code pantallas}, {@code mundo}, {@code edificios}, {@code guaridas}, {@code hatsus}, {@code lanzados},
+ * <p>El recorrido va en doce partes, y la CI las hace a la vez: {@code pantallas}, {@code mundo}, {@code edificios}, {@code guaridas}, {@code tramas} ({@link PlotCheck}), {@code hatsus}, {@code lanzados},
  * {@code cuerpo} (con los de nacimiento), {@code mente}, {@code bestias}, {@code calamidades} ({@link LairCheck}) y {@code cierre}. Con {@code todo} van seguidas. Cada una tiene que valer por sí sola, sin contar con lo que haya hecho otra. Las que se conectan a un servidor
  * están en {@link ConnectedCheck}.
  */
@@ -500,10 +500,13 @@ public final class ClientCheck {
             group(mc);
             living(mc);
             camps(mc);
+            WantedCheck.plan(mc);
+            GiantCheck.plan(mc);
             expedition(mc);
             trials(mc);
             wall(mc);
         }
+        if (does("tramas")) PlotCheck.plan(mc);
         if (does("edificios")) SiteCheck.plan(mc);
         if (does("cierre")) closing(mc);
         if (STEPS.size() == before) error("No hay ninguna parte que se llame «" + PART + "»");
@@ -542,7 +545,7 @@ public final class ClientCheck {
     }
 
     /** Las partes en que se reparten las fotos. La CI lee esta línea para saber cuáles hay (.github/que-probar.sh). */
-    private static final List<String> PARTS = List.of("pantallas", "mundo", "edificios", "guaridas", "hatsus", "lanzados", "cuerpo", "mente", "bestias", "calamidades", "cierre");
+    private static final List<String> PARTS = List.of("pantallas", "mundo", "edificios", "guaridas", "tramas", "hatsus", "lanzados", "cuerpo", "mente", "bestias", "calamidades", "cierre");
 
     private static boolean does(String part) {
         if (!PARTS.contains(part)) error("«" + part + "» no está en PARTS, y la CI no la haría");
@@ -1688,11 +1691,11 @@ public final class ClientCheck {
         ItemStack knife = new ItemStack(ModItems.NEN_KNIFE.get());
         float[] fell = {30, 62, 0, 10, 0, 0};
         int no = CarcassEntity.UNTOUCHED;
-        OpenHarvestPacket tiger = new OpenHarvestPacket(-1, "myhunterxh:alpha_tiger", 46, fell, false, new int[] {3, no, no, no, no}, 77L, 0.2, knife, 134, true, 0.6);
+        OpenHarvestPacket tiger = new OpenHarvestPacket(-1, "myhunterxh:alpha_tiger", 46, fell, false, new int[] {3, no, no, no, no}, 77L, 0.2, knife, 134, true, 0.6, 0);
         OpenHarvestPacket thug = new OpenHarvestPacket(-1, "myhunterxh:mercenario_elite", 30, new float[] {0, 20, 5, 0, 60, 15}, true,
-                new int[] {no, no, no}, 78L, 0, new ItemStack(ModItems.HUNTING_KNIFE.get()), 21, true, 0.6);
+                new int[] {no, no, no}, 78L, 0, new ItemStack(ModItems.HUNTING_KNIFE.get()), 21, true, 0.6, 0);
         OpenHarvestPacket cow = new OpenHarvestPacket(-1, "minecraft:cow", 5, new float[] {10, 0, 0, 0, 0, 0}, false, new int[] {0, -1, no}, 79L, 0,
-                new ItemStack(ModItems.HUNTING_KNIFE.get()), 200, true, 0.6);
+                new ItemStack(ModItems.HUNTING_KNIFE.get()), 200, true, 0.6, 0);
         screen(mc, "despiece", () -> new HarvestScreen(tiger));
         screen(mc, "despiece-vaca", () -> new HarvestScreen(cow));
         screen(mc, "despiece-persona", () -> new HarvestScreen(thug));
@@ -3614,7 +3617,7 @@ public final class ClientCheck {
         then(6, () -> mc.player.setXRot(0));
     }
 
-    private static void screen(Minecraft mc, String name, Supplier<Screen> open) {
+    static void screen(Minecraft mc, String name, Supplier<Screen> open) {
         then(4, () -> mc.setScreen(open.get()));
         then(15, () -> photo(mc, "gui-" + name));
         then(1, () -> mc.setScreen(null));
@@ -3663,11 +3666,13 @@ public final class ClientCheck {
     }
 
     /** Mira al jugador desde un punto a su alrededor, con una cámara puesta en un soporte que no existe en el mundo. */
-    private static void outside(Minecraft mc, double dx, double dy, double dz) {
+    private static void outside(Minecraft mc, double dx, double dy, double dz) { view(mc, mc.player.position().add(dx, dy, dz), mc.player.position().add(0, 1.0, 0)); }
+
+    /** Lo mismo, de un punto a otro cualquiera. */
+    static void view(Minecraft mc, Vec3 eye, Vec3 to) {
         mc.options.hideGui = true;
         mc.getToasts().clear();
-        Vec3 at = mc.player.position().add(dx, dy - camera.getEyeHeight(), dz);
-        Vec3 look = mc.player.position().add(0, 1.0, 0).subtract(at.add(0, camera.getEyeHeight(), 0));
+        Vec3 at = eye.subtract(0, camera.getEyeHeight(), 0), look = to.subtract(eye);
         float yaw = (float) Math.toDegrees(Math.atan2(-look.x, look.z));
         float pitch = (float) -Math.toDegrees(Math.atan2(look.y, Math.hypot(look.x, look.z)));
         camera.absMoveTo(at.x, at.y, at.z, yaw, pitch);

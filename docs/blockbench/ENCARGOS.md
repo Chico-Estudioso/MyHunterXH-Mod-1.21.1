@@ -4,7 +4,7 @@ Lo que el código necesita ahora, en orden y por separado. Cada bloque se le pue
 
 | | Encargo | Para qué | Corre prisa |
 |---|---|---|---|
-| 1 | [Esposas de Nen, en la mano](#1-esposas-de-nen) | Los carteles de «Se busca» | Cuando las profesiones estén en `main` |
+| 1 | [Esposas de Nen, en la mano](#1-esposas-de-nen) | Los carteles de «Se busca» | Ya se puede: el objeto llegó con las profesiones (#350) |
 
 **No hacen falta todavía:** las bestias que hablan, que las lleva el autor aparte; las formas de cada raza, hasta que esté escrito cómo se usan; y el Primero, que espera a que se decida dónde sale.
 
@@ -14,7 +14,7 @@ Lo que el código necesita ahora, en orden y por separado. Cada bloque se le pue
 
 ## 1. Esposas de Nen
 
-Todavía no: el objeto llega a `main` con las profesiones.
+El objeto ya está en `main` (`nen_cuffs`), con un dibujo plano en la mano.
 
 ```text
 Encargo pequeño: el modelo en la mano de las Esposas de Nen (nen_cuffs). Receta: docs/blockbench/RECETA-OBJETOS.md. Dos aros de metal oscuro con una línea de aura violeta por dentro, unidos por dos eslabones: como su icono, textures/item/nen_cuffs.png. Agarre colgar, con un aro en los dedos y el otro suelto. La línea violeta brilla poco, entre 5 y 9.

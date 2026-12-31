@@ -187,6 +187,15 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     Teléfono, y en `client/hud/MissionOverlay`, que enseña la historia o la que se haya elegido seguir. **Nada va en el centro de arriba:** ahí enseñan otros mods el bloque que miras. Un panel nuevo se apunta en `MissionOverlay` para que se aparte. Qué equipo se recomienda para el Examen lo dice solo `story/ExamKit`, y **no se escribe un consejo sin medirlo**: `ExamCheck` juega
     el Examen con cada equipo y falla si el consejo no es verdad. Mirar sus líneas `EXAMEN` al tocar el Examen. Mirar las fotos `misiones-*`, `gui-solicitud*` y `gui-examinador*`.
 66. **Antes de programar algo, mirar si ya está modelado; antes de modelarlo, si ya está programado** (`docs/blockbench/LO-QUE-YA-HAY.md`): los ataques salen de las animaciones que haya, y las animaciones, de los ataques que haya, con sus tiempos. Mirar también las ramas `claude/blockbench-…` sin juntar.
+67. **Profesiones** (`profession/`, `docs/DISENO-PROFESIONES.md`): con qué sube cada una y lo que da cada grado lo dice solo `Professions`; quien lo aplica pregunta ahí, y quien da puntos llama a `earn`. **Ninguna pega más fuerte** (`ProfessionTests.noneHitsHarder`). Las tramas esperan al autor (OF6).
+68. **Carteles de «Se busca»** (`bounty/`): todo lo de un cartel sale de su semilla (`Poster`), sin azar fuera de ella. Una ropa nueva es una entrada en `Look.Outfit` y sus skins, de `art_templates/bounty/generar.py`; un apodo, un delito o una excusa, sus textos y su número en `Poster`. **Con las tres pistas tiene que quedar
+    una sola persona** (`BountyTests.threeCluesAreEnough`), y su aura no se manda a la pantalla. Lo que hay en el mundo lo pone y lo recoge `Pursuit`. Mirar las líneas `BUSCADO` y las fotos `cartel*` de la CI. Para probar: `/hxh buscado [peligro]`.
+69. **Enemigos enormes** (`giant/`, `docs/DISENO-GIGANTES.md`): uno nuevo es una entrada en `GiantKind` con los tiempos de su animación, su clase que hereda de `GiantFight` y sus textos. **Cada golpe es un gesto que su modelo ya tiene** y cae cuando él lo da (`GiantTests.gesturesMatchTheModel`). Qué es un jefe se
+    pregunta con `entity/Boss.is`, nunca con `NenMentor`. Los avisos del suelo son de `CueField`. Mirar las líneas `GIGANTE` y las fotos `gigante-*` de la CI. Su sitio en la historia espera a las K1 a K5. Para probar: `/hxh gigante <cuál>`.
+70. **Tramas de las profesiones** (`plot/`, `docs/PROPUESTA-TRAMAS.md`): cuándo llama alguien y dónde pasa cada parte lo dice solo `Plots`; qué pasa, el `Script` de cada una, y lo que hay en el mundo, sus `Scene`. Una parte nueva es un nombre en `beats()` con sus dos textos (`goal.` y `next.`); un personaje, una
+    entrada en `Cast`, su cara de `art_templates/plots/generar.py` y su línea en `Speaker`. **Nunca puede quedarse parada** ni matar a nadie de ella, y su premio no pega más fuerte. El guion se escribe antes, y si una frase cambia en el juego, cambia en el guion. Mirar las líneas `TRAMA` y las fotos `trama-*` de la CI. Para probar: `/hxh trama <capítulo>`.
+71. **Ampliar el mod** (`docs/AMPLIAR-EL-MOD.md`): para añadir un Hatsu, un uso de Shu, un gesto, una carta o un sonido se empieza por ahí: qué archivos, en qué orden y qué copiar de `art_templates/plantillas/`. Antes de darlo por
+    acabado, `python3 art_templates/plantillas/que-falta.py hatsu <id>` (o `shu`, `gesto`, `carta`, `sonido`). **Hay olvidos que no caza ninguna prueba:** el elemento, la herida, quién lo enseña y los textos. Si una de esas listas cambia de sitio, se cambia también en el script.
 
 ## Estado del proyecto (traspaso de sesión)
 
@@ -261,7 +270,7 @@ Nen por nivel (`NenProgression.nenDamageScale`, aplicado en `CombatNenEvents` en
 daño base; no toca el daño vanilla), aura máx creciente por nivel, y Tarjeta de Cazador con
 siguiente rango + acciones recomendadas (`RankRequirements`). Config `progression`.
 (2/5) **Roles** — `HunterRole` (Cazador/Forajido/Tesoros/Cazarrecompensas/Médico/Buscador)
-con prestigio propio por rol en la capability (NBT+sync), `RoleAttributes` (modificadores
+con prestigio propio por rol en la capability (NBT+sync), lo que daba cada uno (hoy, `profession/Professions`: ver el punto 67; antes, modificadores
 de velocidad/armadura + bonus de daño/contrato/regen), `SelectRolePacket`+`RoleSelectScreen`
 (elección única desde la Tarjeta), prestigio del Forajido al matar, regen del Médico y
 visión del Buscador en `PlayerNenEvents`. Config `role`.
@@ -271,7 +280,7 @@ y el contorno brillante (`nen/system/NenAuraGlow`), que viene apagado.
 Cazarrecompensas/Recolección/Exploración/Eliminación masiva) sobre el sistema `Missions`
 (reutiliza el slot de misión; nuevo tipo `exterminio`). `HunterContracts` asigna;
 `OpenHunterComputerPacket`/`HunterComputerActionPacket`. Recompensa = XP de Cazador; el rol
-Cazarrecompensas (`RoleAttributes.contractBonus`) recibe bonus en board, ordenador y mafia.
+Cazarrecompensas (hoy, `Professions.contracts`) recibe bonus en board, ordenador y mafia.
 (5/5) **Creación de personaje** — `CharacterCreationScreen` (test `PersonalityTest` que solo
 guarda `personalityLeaning`, no asigna Nen → clan `HunterClan` con bonus de atributo vía
 `ClanAttributes` → resumen), auto-abierta en login si `!characterCreated`, o con el ítem

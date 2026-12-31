@@ -123,8 +123,14 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
         alarmedUntil = tickCount + ALARM_TICKS;
     }
 
+    /** Ya no hay de qué huir. */
+    public void calm() { alarmedUntil = 0; }
+
     public boolean isAlarmed() { return tickCount < alarmedUntil; }
     public Vec3 alarmedFrom() { return alarmedFrom; }
+
+    /** Con los números de quién pelea: los suyos, salvo que se haga pasar por otro. */
+    public String kind() { return BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath(); }
 
     protected ModWorldNpcs.NpcDef def() {
         ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(getType());
