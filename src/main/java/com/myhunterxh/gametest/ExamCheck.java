@@ -1,6 +1,7 @@
 package com.myhunterxh.gametest;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.CandidateEntity;
 import com.myhunterxh.entity.NeteroEntity;
 import com.myhunterxh.exam.ExamPhase;
@@ -51,22 +52,20 @@ public final class ExamCheck {
 
     /** Lejos de las demás pruebas, y unos de otros: cada arena ocupa treinta bloques. */
     private static final int FAR = 12_000, APART = 128, TIMEOUT = 6_000;
-    private static final int EAT = 32, INNER = 13, FOOD = 8;
+    private static final int EAT = 32, INNER = 13;
 
     private static final Item[] LEATHER = {Items.LEATHER_HELMET, Items.LEATHER_CHESTPLATE, Items.LEATHER_LEGGINGS, Items.LEATHER_BOOTS},
             IRON = {Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS},
             DIAMOND = {Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS};
 
-    /** Con qué se presenta: arma, armadura, escudo, manzanas doradas y raza. Todos llevan ocho filetes, o ocho lingotes si no comen. */
+    /** Con qué se presenta: arma, armadura, escudo, manzanas doradas y raza. Lleva además la comida, o el hierro, que se aconseja. */
     private enum Kit {
         CUERO(Items.STONE_SWORD, LEATHER, true, 0, Race.HUMANA),
-        HIERRO(Items.IRON_SWORD, IRON, false, 0, Race.HUMANA),
         HIERRO_ESCUDO(Items.IRON_SWORD, IRON, true, 0, Race.HUMANA),
-        HIERRO_UNA(Items.IRON_SWORD, IRON, true, 1, Race.HUMANA),
-        HIERRO_DOS(Items.IRON_SWORD, IRON, true, 2, Race.HUMANA),
-        HIERRO_MANZANAS(Items.IRON_SWORD, IRON, true, 3, Race.HUMANA),
-        AUTOMATA(Items.IRON_SWORD, IRON, true, 3, Race.AUTOMATA),
-        DIAMANTE(Items.DIAMOND_SWORD, DIAMOND, false, 0, Race.HUMANA),
+        HIERRO_MANZANAS(Items.IRON_SWORD, IRON, false, 3, Race.HUMANA),
+        HIERRO_COMPLETO(Items.IRON_SWORD, IRON, true, 3, Race.HUMANA),
+        AUTOMATA_COMPLETO(Items.IRON_SWORD, IRON, true, 3, Race.AUTOMATA),
+        DIAMANTE(Items.IRON_SWORD, DIAMOND, false, 0, Race.HUMANA),
         DIAMANTE_ESCUDO(Items.DIAMOND_SWORD, DIAMOND, true, 0, Race.HUMANA);
 
         final Item sword;
@@ -74,6 +73,8 @@ public final class ExamCheck {
         final boolean shield;
         final int golden;
         final Race race;
+
+        int food() { return race == Race.AUTOMATA ? NenConfig.COMMON.examKitIron.get() : NenConfig.COMMON.examKitFood.get(); }
 
         Kit(Item sword, Item[] armor, boolean shield, int golden, Race race) {
             this.sword = sword;
@@ -93,13 +94,14 @@ public final class ExamCheck {
         final BlockPos at;
         final ServerPlayer p;
         final ExamKit.Verdict verdict;
-        int food = FOOD, golden, eating, swing, time, wave, fought;
+        int food, golden, eating, swing, time, wave, fought;
         float lost, health;
         boolean asked, done, passed, clear = true;
         String where = "el test";
 
         Try(GameTestHelper helper, int place, Kit kit) {
             this.kit = kit;
+            this.food = kit.food();
             this.golden = kit.golden;
             level = helper.getLevel();
             BlockPos flat = new BlockPos(FAR + place * APART, 0, FAR);
@@ -224,7 +226,7 @@ public final class ExamCheck {
 
         String line() {
             return String.format(Locale.ROOT, "EXAMEN %s (%s): %s, %d s peleando, le quitan %d de vida y come %d veces y %d manzanas", kit.name().toLowerCase(Locale.ROOT).replace('_', ' '),
-                    verdict, passed ? "aprueba" : "cae en " + where, fought / 20, Math.round(lost), FOOD - food, kit.golden - golden);
+                    verdict, passed ? "aprueba" : "cae en " + where, fought / 20, Math.round(lost), kit.food() - food, kit.golden - golden);
         }
 
         void bye() {

@@ -42,13 +42,14 @@ public final class ExamKit {
         NenConfig c = NenConfig.COMMON;
         // Un autómata no come: con lo que se recupera es con hierro.
         boolean metal = NenCapabilityProvider.get(p).race().is(Race.AUTOMATA);
-        List<Row> rows = new ArrayList<>(List.of(row("armor", p.getArmorValue(), c.examKitArmor.get()),
-                row("weapon", count(p, ExamKit::isGoodWeapon), 1),
-                row("shield", count(p, s -> s.getItem() instanceof ShieldItem), 1),
-                metal ? row("iron", count(p, s -> s.is(Items.IRON_INGOT)), c.examKitFood.get())
+        List<Row> rows = new ArrayList<>(List.of(row("armor", p.getArmorValue(), c.examKitArmor.get()), row("weapon", count(p, ExamKit::isGoodWeapon), 1),
+                metal ? row("iron", count(p, s -> s.is(Items.IRON_INGOT)), c.examKitIron.get())
                         : row("food", count(p, s -> s.has(DataComponents.FOOD) && !isGolden(s)), c.examKitFood.get())));
-        // Lo que separa a quien va con hierro de quien va con diamante es la última oleada.
-        if (p.getArmorValue() < c.examKitStrongArmor.get()) rows.add(row("golden", count(p, ExamKit::isGolden), c.examKitGolden.get()));
+        // Con hierro se llega a la última oleada, y ahí hace falta algo más. Con diamante, no.
+        if (p.getArmorValue() < c.examKitStrongArmor.get()) {
+            rows.add(row("shield", count(p, s -> s.getItem() instanceof ShieldItem), 1));
+            rows.add(row("golden", count(p, ExamKit::isGolden), c.examKitGolden.get()));
+        }
         return rows;
     }
 

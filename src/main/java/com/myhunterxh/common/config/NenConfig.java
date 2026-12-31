@@ -466,7 +466,7 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue examQuizMinCorrect;
     public final ModConfigSpec.IntValue examQuizSecondsPerQuestion;
     public final ModConfigSpec.IntValue examRetryMinutes;
-    public final ModConfigSpec.IntValue examKitArmor, examKitFood, examKitGolden, examKitStrongArmor;
+    public final ModConfigSpec.IntValue examKitArmor, examKitFood, examKitIron, examKitGolden, examKitStrongArmor;
     public final ModConfigSpec.IntValue examArenaSurviveSeconds;
     public final ModConfigSpec.IntValue examCraftingSeconds;
     public final ModConfigSpec.IntValue examFinalDuelSeconds;
@@ -1403,8 +1403,9 @@ public final class NenConfig {
         examRetryMinutes = b.defineInRange("retry_minutes", 10, 0, 1440);
         examKitArmor = b.comment("Lo que se aconseja llevar al Examen. Quince de armadura es el hierro entero.").defineInRange("kit_armor", 15, 0, 30);
         examKitFood = b.defineInRange("kit_food", 8, 0, 64);
+        examKitIron = b.comment("Lingotes para un automata, que no come: se repara con ellos.").defineInRange("kit_iron", 16, 0, 64);
         examKitGolden = b.comment("Manzanas doradas que se aconsejan a quien no llega a kit_strong_armor.").defineInRange("kit_golden_apples", 3, 0, 64);
-        examKitStrongArmor = b.comment("Con esta armadura ya no hacen falta. Veinte es el diamante entero.").defineInRange("kit_strong_armor", 20, 0, 30);
+        examKitStrongArmor = b.comment("Con esta armadura no hacen falta ni manzanas ni escudo. Veinte es el diamante entero.").defineInRange("kit_strong_armor", 20, 0, 30);
         examArenaSurviveSeconds = b.defineInRange("arena_survive_seconds", 180, 10, 3600);
         examCraftingSeconds = b.defineInRange("crafting_seconds", 300, 10, 3600);
         examFinalDuelSeconds = b.comment("Duracion maxima del duelo final contra Netero (resistir = aprobar)")
