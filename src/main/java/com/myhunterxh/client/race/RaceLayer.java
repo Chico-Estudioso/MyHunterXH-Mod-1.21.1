@@ -28,22 +28,13 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RenderArmEvent;
 
-import java.util.EnumMap;
-import java.util.Map;
+import java.util.Collection;
 
 /** Dibuja la raza de un jugador sobre él, en tercera persona, en las pantallas y en sus propios brazos. */
 @EventBusSubscriber(modid = MyHunterXH.MOD_ID, value = Dist.CLIENT)
 public final class RaceLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
 
-    private static final Map<Race, RaceModel> MODELS = new EnumMap<>(Race.class);
-
     public RaceLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) { super(parent); }
-
-    private static RaceModel model(Race race) { return MODELS.computeIfAbsent(race, RaceModel::new); }
-
-    private static RaceModel pieces;
-
-    private static RaceModel pieces() { return pieces == null ? pieces = RaceModel.forPieces() : pieces; }
 
     private static boolean isSlim(AbstractClientPlayer p) { return p.getSkin().model() == PlayerSkin.Model.SLIM; }
 
@@ -53,22 +44,29 @@ public final class RaceLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
         if (p.isInvisible() || p.isSpectator()) return;
         Race race = RaceLooks.seen(p);
         boolean slim = isSlim(p), dressed = RaceLooks.isDressed(p);
-        if (race != null) skin(race, slim, dressed, p, pose, buffers, light);
-        for (Worn w : RaceLooks.pieces(p)) {
-            pieces().render(w.piece().slot, getParentModel(), slim, dressed, pose, buffers.getBuffer(RenderType.entityTranslucent(RaceLooks.look(w.piece()))), light,
-                    LivingEntityRenderer.getOverlayCoords(p, 0.0F));
+        Collection<Worn> worn = RaceLooks.pieces(p);
+        if (race == null && worn.isEmpty()) return;
+        int eyes = RaceLooks.eyes(p), overlay = LivingEntityRenderer.getOverlayCoords(p, 0);
+        var body = getParentModel();
+        if (race != null) {
+            RaceLooks.Skin skin = RaceLooks.skin(race);
+            RaceModel.SKIN.render(body, eyes, slim, dressed, pose, buffers.getBuffer(RenderType.entityTranslucent(skin.body())), light, overlay);
+            RaceModel.SKIN.render(body, eyes, slim, dressed, pose, buffers.getBuffer(RenderType.eyes(skin.glow())), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        }
+        for (Worn w : worn) {
+            Slot slot = w.piece().slot;
+            RaceModel model = slot == Slot.CORAZON ? RaceModel.HEART : RaceModel.PIECES;
+            model.render(slot, body, eyes, slim, dressed, pose, buffers.getBuffer(RenderType.entityTranslucent(RaceLooks.look(w.piece()))), light, overlay);
+        }
+        var detail = buffers.getBuffer(RaceDetails.TYPE);
+        if (race != null) RaceDetails.render(race.id, body, eyes, slim, dressed, pose, detail, light, overlay);
+        for (Worn w : worn) {
+            RaceDetails.render(w.piece().id, body, eyes, slim, dressed, pose, detail, light, overlay);
         }
     }
 
-    private void skin(Race race, boolean slim, boolean dressed, AbstractClientPlayer p, PoseStack pose, MultiBufferSource buffers, int light) {
-        RaceLooks.Skin skin = RaceLooks.skin(race);
-        model(race).render(getParentModel(), slim, dressed, pose, buffers.getBuffer(RenderType.entityTranslucent(skin.body())), light,
-                LivingEntityRenderer.getOverlayCoords(p, 0.0F));
-        model(race).render(getParentModel(), slim, dressed, pose, buffers.getBuffer(RenderType.eyes(skin.glow())), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
-    }
-
     @SubscribeEvent
-    public static void onLeave(final ClientPlayerNetworkEvent.LoggingOut event) { RaceLooks.tryOn((Race) null); RaceLooks.tryOn((Worn) null); }
+    public static void onLeave(final ClientPlayerNetworkEvent.LoggingOut event) { RaceLooks.tryOn((Race) null); RaceLooks.stopFitting(); }
 
     /** En primera persona, sobre el brazo. Con la túnica puesta lo tapa la manga. */
     @SubscribeEvent(priority = EventPriority.LOW)
@@ -96,12 +94,14 @@ public final class RaceLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
             sleeve.render(pose, buffers.getBuffer(RenderType.entityTranslucent(own)), light, OverlayTexture.NO_OVERLAY);
         }
         boolean slim = isSlim(p);
-        if (arms != null) {
-            pieces().renderArm(event.getArm(), arm, slim, pose, buffers.getBuffer(RenderType.entityTranslucent(RaceLooks.look(arms.piece()))), light, OverlayTexture.NO_OVERLAY);
+        if (race != null) {
+            RaceLooks.Skin skin = RaceLooks.skin(race);
+            RaceModel.SKIN.renderArm(event.getArm(), arm, slim, pose, buffers.getBuffer(RenderType.entityTranslucent(skin.body())), light, OverlayTexture.NO_OVERLAY);
+            RaceModel.SKIN.renderArm(event.getArm(), arm, slim, pose, buffers.getBuffer(RenderType.eyes(skin.glow())), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         }
-        if (race == null) return;
-        RaceLooks.Skin skin = RaceLooks.skin(race);
-        model(race).renderArm(event.getArm(), arm, slim, pose, buffers.getBuffer(RenderType.entityTranslucent(skin.body())), light, OverlayTexture.NO_OVERLAY);
-        model(race).renderArm(event.getArm(), arm, slim, pose, buffers.getBuffer(RenderType.eyes(skin.glow())), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        if (arms != null) {
+            RaceModel.PIECES.renderArm(event.getArm(), arm, slim, pose, buffers.getBuffer(RenderType.entityTranslucent(RaceLooks.look(arms.piece()))), light, OverlayTexture.NO_OVERLAY);
+            RaceDetails.arm(arms.piece().id, event.getArm(), arm, slim, pose, buffers.getBuffer(RaceDetails.TYPE), light, OverlayTexture.NO_OVERLAY);
+        }
     }
 }
