@@ -17,10 +17,22 @@ public final class DiscFx extends ShotFx {
 
     public DiscFx() { super(0.10, 32, 12, 70); }
 
-    @Override public double ends(Cast c) { return c.struck == null ? hit(c) + 0.8 : hit(c) + GRIND + ON + GONE; }
+    @Override public double ends(Cast c) { return c.struck == null ? hit(c) + 0.8 : breaks(c) + GONE; }
+    @Override public boolean pierces() { return true; }
+
+    /** Cuándo no puede más: de verdad, cuando se acaba el proyectil; en el ensayo, un poco después de cruzarlo. */
+    private double breaks(Cast c) {
+        double hit = hit(c);
+        return c.flown == null ? hit + GRIND + ON : goes(c, hit) ? c.gone < 0 ? hit + 4.5 : c.gone : hit + GRIND;
+    }
     @Override public double hands() { return 0.5; }
     @Override public java.util.List<Cue> cues() { return CUES; }
-    @Override public double shock(Cast c) { double t = c.t - hit(c), b = t - GRIND - ON; return c.struck == null || t < 0 ? 0 : t < GRIND ? 0.7 : Math.max(0.6 * Math.max(0, 1 - (t - GRIND) / 0.4), b < 0 ? 0 : 0.7 * Math.max(0, 1 - b / 0.4)); }
+    @Override public double shock(Cast c) {
+        if (c.struck == null || c.t < hit(c)) return 0;
+        double bite = c.t - hit(c), broke = c.t - breaks(c);
+        for (double[] b : c.bites) if (c.t >= b[3]) bite = Math.min(bite, c.t - b[3]);
+        return Math.max(broke < 0 ? 0 : 0.7 * Math.max(0, 1 - broke / 0.5), bite < GRIND ? 0.7 : 0.6 * Math.max(0, 1 - (bite - GRIND) / 0.4));
+    }
 
     private static final java.util.List<Cue> CUES = java.util.List.of(new Cue(When.CHARGE, 0.1, "block.grindstone.use", 0.6F, 0.7F), new Cue(When.CHARGE, 0.4, "block.grindstone.use", 0.7F, 1.0F), new Cue(When.CHARGE, 0.7, "block.grindstone.use", 0.8F, 1.4F),
             new Cue(When.CHARGE, 1, "block.beacon.power_select", 0.9F, 1.9F), new Cue(When.LOOSE, 0, "item.trident.riptide_2", 1.2F, 0.8F), new Cue(When.LOOSE, 0.05, "entity.breeze.wind_burst", 1.2F, 0.7F),
@@ -35,8 +47,8 @@ public final class DiscFx extends ShotFx {
         double[] hand = c.hand(s, 1), aim = norm(c.aim), start = c.mine ? add(hand, s.up(), 0.10) : add(hand, new double[] {0, 1, 0}, 0.30 + 0.25 * c.charge), goal = goal(c, start, far, 0), way = norm(c.t < leave ? aim : sub(goal, start));
         // Muerde despacio y luego sigue de largo.
         double past = after < 0 ? 0 : after < GRIND ? 0.5 * after / GRIND : 0.5 + fast * 0.8 * Math.min(ON, after - GRIND);
-        double[] at = c.t < leave ? add(start, way, -0.45 * smooth(Math.max(0, c.t) / leave)) : after < 0 ? at(c, start, goal) : c.struck == null ? goal : add(goal, way, past);
-        double broke = c.struck == null ? after : after - GRIND - ON, spin = turns(c, Math.min(c.t, hit)) + (after > 0 ? after * 30 : 0);
+        double[] at = c.t < leave ? add(start, way, -0.45 * smooth(Math.max(0, c.t) / leave)) : after < 0 ? at(c, start, goal) : c.struck == null ? goal : c.flown != null ? c.flown : add(goal, way, past);
+        double broke = c.struck == null ? after : c.t - breaks(c), spin = turns(c, Math.min(c.t, hit)) + (after > 0 ? after * 30 : 0);
         double[] x = sides(way)[0], y = sides(way)[1], flat = norm(add(y, x, c.t < leave ? 0.25 : 0.22 * Math.sin(c.t * 9)));
         double[] side = norm(cross(way, flat)), up = cross(side, way);
         int tint = AuraPainter.mix(0xD9DEE6, c.rgb, 0.34F), shine = AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.50F);
@@ -52,6 +64,14 @@ public final class DiscFx extends ShotFx {
         }
         flight(s, c, start, way, side, c.t < leave ? 0 : length(sub(at, start)), r, fast, hit, broke);
         if (after < 0 || c.struck == null) { if (broke > 0) shatter(s, c, at, broke, full, tint, shine, false); return; }
+        bite(s, c, goal, way, side, up, after);
+        for (double[] b : c.bites) bite(s, c, b, way, side, up, c.t - b[3]);
+        if (broke > 0) shatter(s, c, at, broke, full, tint, shine, true);
+    }
+
+    /** Muerde a alguien, y lo cruza. */
+    private static void bite(Stage s, Cast c, double[] goal, double[] way, double[] side, double[] up, double after) {
+        if (after < 0 || after > 1.2) return;
         double[] low = {goal[0], s.floor(goal[0], goal[2]), goal[2]};
         if (after < GRIND + 0.05) { // las chispas de morder, a chorro hacia atrás
             flash(s, c, goal, 1.8 + 0.5 * Math.sin(after * 90), 0.8, 2 + (int) (after / 0.05), after % 0.05);
@@ -74,7 +94,6 @@ public final class DiscFx extends ShotFx {
             wave(s, c, low, 3.6, cut);
             quake(s, c, low, 0.8, 3.0, cut, 12, 4);
         }
-        if (broke > 0) shatter(s, c, at, broke, full, tint, shine, true);
     }
 
     /** Las vueltas que lleva: cada vez más deprisa mientras se carga. */

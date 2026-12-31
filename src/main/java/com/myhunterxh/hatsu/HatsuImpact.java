@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -53,11 +52,14 @@ public final class HatsuImpact {
 
     /** Cratere de explosion grande. Radio de config {@code explosion_radius}. */
     public static void blast(ServerLevel level, Vec3 center) {
-        BlockPos at = BlockPos.containing(center);
+        boom(level, center);
+        crater(level, BlockPos.containing(center), NenConfig.COMMON.impactExplosionRadius.get());
+    }
+
+    /** Lo que se ve y se oye de esa explosion, sin romper nada. */
+    public static void boom(ServerLevel level, Vec3 center) {
         level.sendParticles(ParticleTypes.EXPLOSION, center.x, center.y, center.z, 6, 1.5, 0.4, 1.5, 0.0);
-        level.playSound(null, at, ModSounds.vanilla("entity.generic.explode"),
-                SoundSource.PLAYERS, 1.2F, 0.8F);
-        crater(level, at, NenConfig.COMMON.impactExplosionRadius.get());
+        HatsuLook.sound(level, center, ModSounds.vanilla("entity.generic.explode"), 1.2F, 0.8F);
     }
 
     /** Onda de choque visual (sin daño): partículas de nube + cratere fisico. */

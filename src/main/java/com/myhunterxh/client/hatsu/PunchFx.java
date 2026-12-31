@@ -16,7 +16,14 @@ public final class PunchFx extends ShotFx {
 
     public PunchFx() { super(0.07, 36, 12, 60); }
 
-    @Override public double ends(Cast c) { return hit(c) + (c.struck == null ? 0 : SQUASH) + FADE; }
+    @Override public double ends(Cast c) { return spent(c) + FADE; }
+    @Override public boolean pierces() { return true; }
+
+    /** Cuándo empieza a deshacerse. */
+    private double spent(Cast c) {
+        double hit = hit(c);
+        return c.struck == null ? hit : goes(c, hit) ? c.gone < 0 ? hit + 4.5 : c.gone : hit + SQUASH;
+    }
     @Override public double hands() { return 0.35; }
     @Override public java.util.List<Cue> cues() { return CUES; }
     @Override public double shock(Cast c) { double t = c.t - hit(c); return c.struck == null || t < 0 ? 0 : 0.16 * Math.max(0, 1 - t / 0.2); }
@@ -28,13 +35,17 @@ public final class PunchFx extends ShotFx {
 
     @Override public void draw(Stage s, Cast c) {
         if (c.since < 0 || c.t > ends(c)) return;
-        double hit = hit(c), after = c.t - hit, u = span(c.t, leave, hit), size = (c.mine && c.t < leave ? 0.36 : 1) * (0.62 + 0.42 * c.charge), left = 1 - span(after, c.struck == null ? 0 : SQUASH, (c.struck == null ? 0 : SQUASH) + FADE);
+        double hit = hit(c), after = c.t - hit, u = span(c.t, leave, hit), size = (c.mine && c.t < leave ? 0.36 : 1) * (0.62 + 0.42 * c.charge), left = 1 - span(c.t, spent(c), spent(c) + FADE);
+        boolean goes = goes(c, hit);
+        double bitten = after; // desde la última vez que ha dado
+        for (double[] b : c.bites) if (c.t >= b[3]) bitten = Math.min(bitten, c.t - b[3]);
         double[] hand = c.hand(s, 1), goal = goal(c, hand, far, 0.5), way = norm(c.t < leave ? c.aim : sub(goal, hand)), at = after < 0 ? at(c, hand, goal) : goal;
-        if (after > SQUASH && c.charge > 0.5 && c.struck != null) at = add(goal, way, 7 * (after - SQUASH)); // cargado, lo atraviesa
+        if (after > SQUASH && c.charge > 0.5 && c.struck != null && c.flown == null) at = add(goal, way, 7 * (after - SQUASH)); // cargado, lo atraviesa
+        if (after >= 0 && goes) at = c.flown;
         int tint = AuraPainter.mix(0xF4EFEA, c.rgb, 0.30F), shine = AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.35F);
-        double wind = c.t < 0 ? 0 : c.t < leave ? -0.10 * smooth(c.t / leave) : 0, flat = after < 0 ? 1 : 1 - 0.42 * Math.exp(-after * 11), roll = c.t < leave ? 0 : after < 0 ? u * length(sub(goal, hand)) * 1.5 : length(sub(goal, hand)) * 1.5, long_ = c.t < leave ? 1 : after < 0 ? 1.22 : flat;
+        double wind = c.t < 0 ? 0 : c.t < leave ? -0.10 * smooth(c.t / leave) : 0, flat = after < 0 ? 1 : 1 - 0.42 * Math.exp(-bitten * 11), roll = c.t < leave ? 0 : after < 0 ? u * length(sub(goal, hand)) * 1.5 : length(sub(goes ? at : goal, hand)) * 1.5, long_ = c.t < leave ? 1 : after < 0 ? 1.22 : flat;
         double[] m = mul(facing(add(at, way, wind + (c.t < leave ? 0.16 * size : 0)), way, roll), scale(PX * size * (2 - flat), PX * size * (2 - flat), PX * size * long_));
-        double grown = c.t < 0 ? 0.12 + 0.88 * c.charge : 1;
+        double heat = after >= 0 ? 0.4 * Math.exp(-bitten * 9) : 0, grown = c.t < 0 ? 0.12 + 0.88 * c.charge : 1;
         // De la muñeca a los nudillos; los alerones, los últimos, y al salir se cierran.
         s.bones(MODEL).forEach((bone, p) -> {
             int fin = number(bone);
@@ -42,12 +53,13 @@ public final class PunchFx extends ShotFx {
             if (in <= 0 || left <= 0) return;
             double shut = c.t < leave ? 0.25 * Math.sin(c.since * 5 + fin) : -0.35;
             double[] own = mul(seat(p, 16, 1), fin >= 0 ? mul(turn(0, 0, -fin * Math.PI / 2), turn(shut, 0, 0)) : scale(1));
-            s.bone(MODEL, bone, mul(m, mul(own, scale(in * (0.35 + 0.65 * left)))), tint, shine, 0.55 + (after >= 0 ? 0.4 * Math.exp(-after * 9) : 0));
+            s.bone(MODEL, bone, mul(m, mul(own, scale(in * (0.35 + 0.65 * left)))), tint, shine, 0.55 + heat);
         });
         if (c.t < 0) gather(s, c, hand, 0.10F + 0.16F * c.charge, c.mine ? 0.35 : 1);
-        if (u > 0 && after < 0.1) {
-            double[] back = lerp(hand, goal, Math.max(0, u - 2.6 / Math.max(2.6, length(sub(goal, hand))))), x = norm(cross(way, new double[] {0.01, 1, 0})), y = cross(x, way);
-            trail(s, c, back, at, 0.42 * size, (float) (0.9 * (1 - span(after, 0, 0.1))));
+        double ending = goes ? c.t - spent(c) : after;
+        if (u > 0 && ending < 0.1) {
+            double[] back = add(at, way, -Math.min(2.6, length(sub(at, hand)))), x = norm(cross(way, new double[] {0.01, 1, 0})), y = cross(x, way);
+            trail(s, c, back, at, 0.42 * size, (float) (0.9 * (1 - span(ending, 0, 0.1))));
             // La rosca que va dejando.
             for (int arm = 0; arm < 2; arm++) for (int k = 0; k < 9; k++) {
                 double d = 0.32 * k, a = roll - d * 2.3 + arm * Math.PI, e = a - 0.32 * 2.3, r = 0.36 * size * (1 + 0.10 * k);
@@ -60,6 +72,10 @@ public final class PunchFx extends ShotFx {
         if (left < 1) flecks(s, c, at, 7, 40, (float) left, 1);
         if (c.struck == null || after < 0) return;
         double[] x = norm(cross(way, new double[] {0.01, 1, 0}));
+        for (double[] b : c.bites) {
+            flash(s, c, b, 0.65 + 0.4 * c.charge, 0.5, 9, c.t - b[3]);
+            wave(s, c, b, scaled(x, 1.1 + 0.7 * c.charge), scaled(cross(x, way), 1.1 + 0.7 * c.charge), (c.t - b[3]) * 1.3, 0.9);
+        }
         flash(s, c, goal, 0.65 + 0.4 * c.charge, 0.5, 1, after);
         wave(s, c, goal, scaled(x, 1.1 + 0.7 * c.charge), scaled(cross(x, way), 1.1 + 0.7 * c.charge), after * 1.3, 0.9);
         ring(s, c.struck, 7, 0.3, 1.0, 0.24, 0xA8977F, 4, after / 0.45);

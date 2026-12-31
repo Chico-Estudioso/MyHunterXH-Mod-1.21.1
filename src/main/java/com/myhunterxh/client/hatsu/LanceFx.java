@@ -38,6 +38,7 @@ public final class LanceFx extends ShotFx {
         double hit = hit(c), after = c.t - hit, size = (0.62 + 0.42 * c.charge) * (c.mine && c.t < leave ? 0.62 : 1), half = 26 * PX * size;
         double[] hand = c.mine ? add(c.hand(s, 1), s.up(), 0.10) : c.hand(s, 1), start = add(hand, norm(c.aim), c.mine ? 0.5 : 0.25), goal = goal(c, start, far, 0), way = norm(c.t < leave ? c.aim : sub(goal, start));
         // Clavada: la punta sale por el otro lado.
+        if (after > 0 && c.target != null && !c.wall) goal = add(goal, sub(c.target, c.struck), 1); // va con él
         double[] stuck = add(goal, way, 0.55 - half * 0.55), at = c.t < leave ? add(start, way, -0.30 * smooth(Math.max(0, c.t) / leave)) : after < 0 ? at(c, start, goal) : stuck;
         boolean lost = c.struck == null || c.wall;
         double grown = c.t < 0 ? 0.08 + 0.92 * c.charge : 1, gone = after < 0 ? 0 : lost ? span(after, 0.05, FADE) : span(after, 0.25, DRINK), roll = c.t < leave ? c.since * 1.2 : Math.min(c.t, hit) * 14;

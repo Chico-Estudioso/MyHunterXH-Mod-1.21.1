@@ -19,6 +19,7 @@ public final class OrbsFx extends ShotFx {
 
     @Override public double ends(Cast c) { return hit(c) + (c.struck == null && c.landed >= 0 ? 0.5 : PRESS + GONE); }
     @Override public double hands() { return 0.5; }
+    @Override public double merges() { return 4; }
     @Override public java.util.List<Cue> cues() { return CUES; }
     @Override public double shock(Cast c) { double t = c.t - hit(c) - PRESS; return t < 0 ? 0 : 0.9 * Math.pow(Math.max(0, 1 - t / 0.7), 1.4); }
 

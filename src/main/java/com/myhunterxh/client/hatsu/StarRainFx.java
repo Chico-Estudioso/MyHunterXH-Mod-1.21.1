@@ -7,7 +7,7 @@ import static com.myhunterxh.client.hatsu.Space.*;
 
 /**
  * La Lluvia de Estrellas. Lanzar: la mano al cielo, y allí arriba se dibuja de golpe una constelación, a la altura de la que caen de verdad. Caen: siete estrellas gordas, dando vueltas y ardiendo.
- * Golpear: cada una abre su agujero, levanta una columna y se parte en sus cinco brazos. Desaparecer: la constelación se queda un momento marcada en el suelo, y se apaga de punta en punta.
+ * Golpear: cada una abre su agujero, levanta una columna y se parte en sus cinco brazos. Desaparecer: la constelación se queda un momento flotando sobre el agujero, y se apaga de punta en punta.
  */
 public final class StarRainFx extends HatsuFx {
 
@@ -60,13 +60,13 @@ public final class StarRainFx extends HatsuFx {
         zone(s, c, c.struck[0], c.struck[2], 4.2, (float) (0.8 * span(c.t, 0, 0.15) * (1 - span(after, 0.9, 1.5))));
         for (int k = 0; k < 7; k++) star(s, c, k, tint, shine);
         if (after < 0) return;
-        // El suelo: la misma figura, encendida, que se apaga de punta en punta.
-        double[] low = add(c.struck, new double[] {0, 0.14, 0}, 1);
+        // Donde estaba el suelo, la misma figura, encendida sobre el agujero, que se apaga de punta en punta.
+        double[] low = add(c.struck, new double[] {0, 0.16, 0}, 1);
         double lit = 1 - span(after, 1.2, GONE);
         figure(s, c, low, 1, 0, span(after, 0.05, 0.25), lit, 0.055, c.t);
         for (int k = 0; k < 6; k++) { // de punta a punta, la luz que sale por la raja
             double much = Math.min(span(after, 0.10 + 0.03 * k, 0.24 + 0.03 * k), 1 - span(after, 0.75 + 0.12 * k, 1.15 + 0.12 * k));
-            if (much > 0) curtain(s, c, point(c, k, 0.05), point(c, (k + 2) % 6, 0.05), 1.7 * much, 30 + k, (float) much);
+            if (much > 0) curtain(s, c, point(c, k, 0.10), point(c, (k + 2) % 6, 0.10), 1.7 * much, 30 + k, (float) much);
         }
         double all = after - 0.17;
         if (all > 0) {
@@ -101,7 +101,7 @@ public final class StarRainFx extends HatsuFx {
     private static void star(Stage s, Cast c, int k, int tint, int shine) {
         double hit = hit(c, k), after = c.t - hit, fall = fall(c), big = SIZE * (k == 6 ? 1.35 : 1);
         double[] foot = point(c, k, 0);
-        foot[1] = s.floor(foot[0], foot[2]) < foot[1] - 2 ? foot[1] : Math.max(foot[1], s.floor(foot[0], foot[2]));
+        if (s.floor(foot[0], foot[2]) > foot[1] - 6) foot[1] = s.floor(foot[0], foot[2]);
         if (after < 0) {
             double u = span(c.t, OPEN + hit - fall, hit), v = 26 / (26 + 6 * (fall - OPEN)), down = v * u + (1 - v) * u * u;
             double[] at = add(point(c, k, high(c)), new double[] {0, 1, 0}, -high(c) * down + 0.4);

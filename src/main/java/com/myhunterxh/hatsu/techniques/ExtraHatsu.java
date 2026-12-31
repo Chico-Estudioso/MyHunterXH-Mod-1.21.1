@@ -88,7 +88,8 @@ public final class ExtraHatsu {
                 pr.setShape("lance"); // modelo 3D de lanza
                 pr.setRenderScale(0.8F + pct * 0.7F); // más grande cuanto más se cargó
                 pr.setTrailAccent(com.myhunterxh.hatsu.Dust.of(0x8B0000, 1.3F));
-                com.myhunterxh.hatsu.NenFlavor.handBurst(p, com.myhunterxh.hatsu.Dust.of(0x8B0000, 1.3F), 6);
+                pr.drawnAs(id(), pct, 1);
+                HatsuLook.before(() -> com.myhunterxh.hatsu.NenFlavor.handBurst(p, com.myhunterxh.hatsu.Dust.of(0x8B0000, 1.3F), 6));
                 return true;
             }
         });
@@ -146,9 +147,10 @@ public final class ExtraHatsu {
                 return com.myhunterxh.common.config.NenConfig.COMMON.hatsuChargeMaxTicks.get();
             }
             @Override public boolean executeCharged(ServerPlayer p, INenCapability cap, float pct) {
-                com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.FLAME, 6);
+                HatsuLook.before(() -> com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.FLAME, 6));
                 Vec3 at = Aim.ground(p, 16.0);
                 double r = 2.5 + pct * 2.5; // radio de la zona escala con la carga
+                HatsuLook.blow(p, id()).at(at).charge(pct).reach(r).lasts(100).send();
                 com.myhunterxh.hatsu.NenZone.spawn(p.serverLevel(), at, r, 100, 20, type(), p,
                         com.myhunterxh.hatsu.NenZone.Kind.FIRE, scaledCharged(3.5F, pct * 0.5F));
                 return true;
@@ -201,7 +203,7 @@ public final class ExtraHatsu {
             // Siete estrellas: una al centro, que es donde apuntas, y seis alrededor. Quien está debajo se lleva la suya y lo que le
             // salpica de las demás.
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
-                NenFlavor.handBurst(p, ParticleTypes.END_ROD, 6);
+                HatsuLook.before(() -> NenFlavor.handBurst(p, ParticleTypes.END_ROD, 6));
                 Vec3 at = Aim.ground(p, 24.0);
                 // Bajo techo caen desde el techo.
                 HitResult roof = p.level().clip(new ClipContext(at.add(0, 0.5, 0), at.add(0, 10.5, 0),
@@ -211,8 +213,11 @@ public final class ExtraHatsu {
                     double ang = Math.toRadians(i * 60), far = i == 6 ? 0.0 : 2.0;
                     Vec3 from = at.add(Math.cos(ang) * far, up, Math.sin(ang) * far);
                     NenProjectile.spawnAt(p, type(), scaled(5.5F), from, new Vec3(0.0, -1.3, 0.0), true)
-                            .setSplash(2.2, 0.5F).setVolley(true).setGravity(true).setShape("star"); // modelo 3D de estrella
+                            .setSplash(2.2, 0.5F).setVolley(true).setGravity(true).setShape("star") // modelo 3D de estrella
+                            .drawnAmong(id());
                 }
+                // Cada una abre su agujero al caer; entre todas se llevan cinco bloques alrededor.
+                HatsuLook.blow(p, id()).at(at).reach(up).opened(BlockPos.containing(at), 2 + NenConfig.COMMON.impactExplosionRadius.get()).send();
                 return true;
             }
         });
@@ -280,10 +285,14 @@ public final class ExtraHatsu {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) { return onChannelTick(p, cap, 0); }
             // Un chorro ancho que pega dos veces por segundo y echa hacia atrás: nadie se te acerca mientras lo mantienes.
             @Override public boolean onChannelTick(ServerPlayer p, INenCapability cap, int elapsed) {
-                cast(p, aura(type().getColor()), 3);
-                NenBeam.spray(p.serverLevel(), p, type().getColor(), 8.0, 28.0, null);
+                HatsuLook.before(() -> {
+                    cast(p, aura(type().getColor()), 3);
+                    NenBeam.spray(p.serverLevel(), p, type().getColor(), 8.0, 28.0, null);
+                });
                 if (elapsed % 10 != 0) return true;
-                for (LivingEntity t : NenBeam.inCone(p, 8.0, 28.0)) {
+                List<LivingEntity> hit = NenBeam.inCone(p, 8.0, 28.0);
+                HatsuLook.blow(p, id()).all(hit).pulse().reach(8.0).send();
+                for (LivingEntity t : hit) {
                     t.hurt(p.damageSources().playerAttack(p), scaled(2.5F));
                     pushAway(p, t, 0.7);
                 }
@@ -432,7 +441,8 @@ public final class ExtraHatsu {
                 int count = 3 + Math.round(pct * 3); // 3..6
                 Vec3 look = p.getLookAngle();
                 float dmg = scaledCharged(4.5F, pct * 0.5F); // cargar da sobre todo más estrellas
-                cast(p, aura(type().getColor()), 8);
+                HatsuLook.blow(p, id()).charge(pct).flying().send();
+                HatsuLook.before(() -> cast(p, aura(type().getColor()), 8));
                 for (int i = 0; i < count; i++) {
                     com.myhunterxh.entity.NenProjectile pr =
                             com.myhunterxh.entity.NenProjectile.shoot(p, type(), dmg, 1.2F, false);
@@ -444,8 +454,9 @@ public final class ExtraHatsu {
                     pr.setDeltaMovement(spread);
                     pr.setHoming(true).setVolley(true);
                     pr.setTrailAccent(Dust.of(type().getColor(), 1.3F));
+                    pr.drawnAmong(id());
                 }
-                burst(p, p.getEyePosition().add(look.scale(1.2)), type().getColor(), 24);
+                HatsuLook.before(() -> burst(p, p.getEyePosition().add(look.scale(1.2)), type().getColor(), 24));
                 return true;
             }
         });
@@ -572,7 +583,7 @@ public final class ExtraHatsu {
                 // Ciclotron: disco-proyectil que TRASPASA varios objetivos (pierce) y revienta el
                 // terreno con el elemento del Transmutador (firma de impacto TRANSMUTER en NenImpact).
                 float dmg = scaledCharged(18.0F, pct);
-                cast(p, aura(type().getColor()), 8);
+                HatsuLook.before(() -> cast(p, aura(type().getColor()), 8));
                 com.myhunterxh.entity.NenProjectile pr =
                         com.myhunterxh.entity.NenProjectile.shoot(p, type(), dmg, 1.6F + pct * 0.6F, true);
                 pr.setPierce(3 + Math.round(pct * 2));
@@ -580,6 +591,7 @@ public final class ExtraHatsu {
                 pr.setShape("disc");     // modelo 3D de disco/sierra (encima de las partículas)
                 pr.setRenderScale(0.9F + pct * 0.7F); // más grande cuanto más se cargó
                 pr.setTrailAccent(Dust.of(type().getColor(), 1.6F));
+                pr.drawnAs(id(), pct, 3); // lo que tarda en morder: DiscFx.GRIND
                 return true;
             }
         });
@@ -596,7 +608,7 @@ public final class ExtraHatsu {
                 // Rework — Bomba Rosa: proyectil que cae en arco y detona con un cráter enorme (radio 12),
                 // deja una nube de pétalos rosas y marchita (Wither 5s) a todo lo cercano al impacto.
                 float dmg = scaledCharged(32.0F, pct);
-                cast(p, aura(0xFF1493), 8);
+                HatsuLook.before(() -> cast(p, aura(0xFF1493), 8));
                 com.myhunterxh.entity.NenProjectile pr =
                         com.myhunterxh.entity.NenProjectile.shoot(p, type(), dmg, 1.3F + pct * 0.5F, false);
                 pr.setGravity(true);
@@ -607,6 +619,7 @@ public final class ExtraHatsu {
                 pr.setCraterRadius(12);            // cráter enorme (puede generar lag; es intencional)
                 pr.setImpactWither(100, 6.0);      // Wither 5s a los seres cercanos al impacto
                 pr.setTrailAccent(Dust.of(0xFF1493, 1.5F));
+                pr.drawnAs(id(), pct, 7); // lo que tarda en abrirse antes de reventar: RoseFx.HUSH + BLOOM
                 return true;
             }
         });

@@ -35,6 +35,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ExperienceOrb;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.OwnableEntity;
@@ -197,13 +198,14 @@ public final class AvanzadoHatsu {
                 float dmg = scaledCharged(14.0F, pct);
                 float speed = 1.4F + pct * 0.9F;
                 // El proyectil lleva el tipo de la técnica (EMITTER): su impacto es la firma de ese tipo.
-                cast(p, aura(type().getColor()), 8);
+                HatsuLook.before(() -> cast(p, aura(type().getColor()), 8));
                 com.myhunterxh.entity.NenProjectile pr =
                         com.myhunterxh.entity.NenProjectile.shoot(p, type(), dmg, speed, pct > 0.5F);
                 pr.setPowerSphere(true); // Bola de aura de Razor: esfera de poder en vuelo.
                 pr.setRenderScale(0.85F + pct * 0.7F); // más grande cuanto más se cargó
                 pr.setTrailAccent(Dust.of(type().getColor(), 1.6F));
-                burst(p, p.getEyePosition().add(p.getLookAngle().scale(0.8)), type().getColor(), 16);
+                pr.drawnAs(id(), pct, 2); // lo que tarda en aplastarse: BallFx.CRUSH
+                HatsuLook.before(() -> burst(p, p.getEyePosition().add(p.getLookAngle().scale(0.8)), type().getColor(), 16));
                 return true;
             }
         });
@@ -215,27 +217,28 @@ public final class AvanzadoHatsu {
             @Override public boolean onChannelTick(ServerPlayer p, INenCapability cap, int elapsed) {
                 for (Projectile shot : p.level().getEntitiesOfClass(Projectile.class, p.getBoundingBox().inflate(5.0),
                         x -> x.isAlive() && !Aim.friend(p, x.getOwner() == null ? x : x.getOwner()))) {
-                    bounce(p, shot);
+                    Entity from = shot.getOwner();
+                    // La carta que lo para se da la vuelta y mira a quien lo lanzó.
+                    if (bounce(p, shot)) (from instanceof LivingEntity who ? HatsuLook.blow(p, id()).on(who) : HatsuLook.blow(p, id()).at(shot.position())).pulse().reach(5.0).send();
                 }
                 if (elapsed % 5 == 0) {
                     p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 12, 1, false, false));
-                    NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 2.5, aura(type().getColor()), 14);
+                    HatsuLook.before(() -> NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 2.5, aura(type().getColor()), 14));
                 }
                 return true;
             }
-            private void bounce(ServerPlayer p, Projectile shot) {
-                if (shot instanceof NenProjectile nen) {
-                    nen.bounce(p);
-                    return;
-                }
+            /** Devuelve si lo ha parado. */
+            private boolean bounce(ServerPlayer p, Projectile shot) {
+                if (shot instanceof NenProjectile nen) return nen.bounce(p);
                 Vec3 v = shot.getDeltaMovement();
-                if (v.lengthSqr() < 0.04) return; // una flecha clavada en el suelo
+                if (v.lengthSqr() < 0.04) return false; // una flecha clavada en el suelo
                 Vec3 back = shot.getOwner() == null ? v.scale(-1.0)
                         : shot.getOwner().getBoundingBox().getCenter().subtract(shot.position()).normalize().scale(v.length());
                 shot.setOwner(p);
                 shot.setDeltaMovement(back);
                 shot.hasImpulse = true;
                 shot.hurtMarked = true;
+                return true;
             }
         });
 

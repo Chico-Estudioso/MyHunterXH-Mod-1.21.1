@@ -68,11 +68,14 @@ public final class NenImpact {
                 sparks(drawn, () -> slam(level, pos, color, power));
             }
             case EMITTER -> {
-                HatsuImpact.blast(level, pos);
-                level.sendParticles(ParticleTypes.FLAME, pos.x, pos.y, pos.z, 30, 0.5, 0.5, 0.5, 0.05);
-                // Firma: humo y brasas del estallido explosivo.
-                level.sendParticles(ParticleTypes.LARGE_SMOKE, pos.x, pos.y + 0.2, pos.z, 12, 0.4, 0.4, 0.4, 0.03);
-                level.sendParticles(ParticleTypes.LAVA, pos.x, pos.y, pos.z, 6, 0.3, 0.3, 0.3, 0.0);
+                if (!drawn) HatsuImpact.blast(level, pos);
+                sparks(drawn, () -> {
+                    if (drawn) HatsuImpact.boom(level, pos);
+                    level.sendParticles(ParticleTypes.FLAME, pos.x, pos.y, pos.z, 30, 0.5, 0.5, 0.5, 0.05);
+                    // Firma: humo y brasas del estallido explosivo.
+                    level.sendParticles(ParticleTypes.LARGE_SMOKE, pos.x, pos.y + 0.2, pos.z, 12, 0.4, 0.4, 0.4, 0.03);
+                    level.sendParticles(ParticleTypes.LAVA, pos.x, pos.y, pos.z, 6, 0.3, 0.3, 0.3, 0.0);
+                });
                 for (LivingEntity t : targets) t.setRemainingFireTicks(60);
             }
             case TRANSMUTER -> {

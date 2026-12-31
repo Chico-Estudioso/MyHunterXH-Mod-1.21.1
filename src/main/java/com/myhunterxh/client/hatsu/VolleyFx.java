@@ -28,6 +28,7 @@ public final class VolleyFx extends HatsuFx {
         return Math.min(last, 4) + FADE;
     }
     @Override public double hands() { return 0.4; }
+    @Override public int swarm() { return 6; }
     @Override public boolean busy(Cast c) { return c.t < 0.4; }
     @Override public java.util.List<Cue> cues() { return CUES; }
 
@@ -56,9 +57,10 @@ public final class VolleyFx extends HatsuFx {
         }
         if (!c.mine) flash(s, c, add(hand, aim, 0.3), 0.7, 0.3, 3, c.t - LEAVE);
         for (int k = 0; k < many; k++) {
+            if (c.swarm.length > 0 && k >= c.swarm.length) break; // de verdad han salido menos
             double hit = hit(c, k), after = c.t - hit;
             if (after > FADE) continue;
-            double[] at = where(c, hand, x, y, k, Math.min(c.t, hit)), back = where(c, hand, x, y, k, Math.min(c.t, hit) - 0.012), way = sub(at, back);
+            double[] at = where(c, hand, x, y, k, Math.min(c.t, hit)), back = c.swarm.length > 0 ? behind(c, k) : where(c, hand, x, y, k, Math.min(c.t, hit) - 0.012), way = sub(at, back);
             if (length(way) < 1e-4) way = aim;
             double left = 1 - span(after, 0.10, FADE);
             star(s, at, way, size * (0.4 + 0.6 * left), c.t < hit ? c.t * 22 + k : hit * 22 + k, tint, shine);
@@ -68,7 +70,10 @@ public final class VolleyFx extends HatsuFx {
                     if (b < LEAVE) break;
                     streak(s, where(c, hand, x, y, k, a), where(c, hand, x, y, k, b), 0.13 * (1 - n / 7.0), n < 2 ? c.pale() : c.vivid(), 0.9 * (1 - n / 8.0) * (1 - span(after, 0, 0.12)));
                 }
-            else if (after < 0 && length(way) > 1e-3) trail(s, c, add(at, norm(way), -1.5), at, 0.22, 0.9F);
+            else if (after < 0.12) {
+                double[][] been = c.swarm[k];
+                for (int n = 0; n + 1 < been.length && n < 4; n++) if (!c.mine || c.t > 0.15) streak(s, been[n], been[n + 1], 0.13 * (1 - n / 4.0), n < 1 ? c.pale() : c.vivid(), 0.9 * (1 - n / 5.0) * (1 - span(after, 0, 0.12)));
+            }
             if (after < 0) continue;
             flash(s, c, at, 0.55 + 0.1 * (k % 3), 0.4, 11 + k, after);
             for (int n = 0; n < 4; n++) { // la chispa de cuatro puntas
@@ -80,6 +85,9 @@ public final class VolleyFx extends HatsuFx {
         }
     }
 
+    /** De verdad, por dónde acaba de pasar. */
+    private static double[] behind(Cast c, int k) { return c.swarm[k][Math.min(1, c.swarm[k].length - 1)]; }
+
     private static void star(Stage s, double[] at, double[] way, double size, double roll, int tint, int shine) {
         double[] m = mul(facing(at, way, roll), scale(PX * size));
         s.bone(MODEL, "star", m, tint, shine, 0.6);
@@ -88,7 +96,7 @@ public final class VolleyFx extends HatsuFx {
 
     /** Dónde está cada una en ese momento: se abren y luego tuercen hacia el pecho de quien lo recibe. */
     private static double[] where(Cast c, double[] hand, double[] x, double[] y, int k, double t) {
-        if (c.swarm.length > k) return c.swarm[k];
+        if (c.swarm.length > k) return c.swarm[k][0];
         double a = k * 6.2832 / many(c) + 0.6, u = span(t, LEAVE, hit(c, k));
         double[] out = add(scaled(x, Math.cos(a)), y, 0.75 * Math.sin(a) + 0.35), goal = c.struck == null ? add(add(hand, norm(c.aim), 34), out, 5) : add(add(add(new double[] {c.struck[0], c.struck[1] + c.tall, c.struck[2]}, x, 0.16 * Math.cos(a)), y, 0.30 * Math.sin(a)), norm(c.aim), -0.35);
         double whole = length(sub(goal, hand));

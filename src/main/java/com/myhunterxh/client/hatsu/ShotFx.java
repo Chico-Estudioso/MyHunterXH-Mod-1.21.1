@@ -33,6 +33,9 @@ abstract class ShotFx extends HatsuFx {
         return add(chest, norm(sub(chest, hand)), -before);
     }
 
+    /** De los que atraviesan: si le ha dado a alguien y de verdad sigue volando, o ha seguido. En el ensayo no se sabe. */
+    static boolean goes(Cast c, double hit) { return c.flown != null && c.struck != null && !c.wall && (c.gone < 0 ? c.t - hit < 4.5 : c.gone > hit + 0.09); }
+
     /** Por dónde va ahora. */
     final double[] at(Cast c, double[] hand, double[] goal) { return c.t > leave && c.t < hit(c) && c.flown != null ? c.flown : lerp(hand, goal, span(c.t, leave, hit(c))); }
 }
