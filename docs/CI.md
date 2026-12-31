@@ -21,7 +21,7 @@ deja de arrancar.
 
 Los tiempos de la tabla son el presupuesto inicial en minutos de máquina, sumando los trabajos que van a la vez. No son límites de ejecución. Con los recorridos actuales la batería completa puede alcanzar los 180 minutos.
 
-- **Un commit nuevo cancela** lo que estuviera corriendo del anterior.
+- **Un commit nuevo cancela** lo que estuviera corriendo del anterior. También uno de solo documentos, si el PR ya lleva código: GitHub mira todo lo que cambia el PR, no solo lo último que se sube. Con las pruebas a medias, los documentos esperan.
 - **Primero compila.** Si eso falla, lo demás ni empieza.
 - Un commit que lleve `[skip ci]` en el mensaje no lanza nada. Sirve para tocar un documento en un PR que ya está listo.
 
@@ -52,7 +52,7 @@ En el resumen de cada ejecución, la línea «Se prueba por» dice el motivo.
 |---|---|---|
 | `build` | Compila, pasa las pruebas del servidor y decide lo demás | 5 |
 | `isla` | Un servidor dedicado con Pórpora: genera la isla y juega jefes, distritos, Coliseo y parejas | de 9 a 18 |
-| `cliente (pantallas)`, `(mundo)`, `(edificios)`, `(guaridas)`, `(bestias)`, `(cierre)` | Abre el juego de verdad y hace fotos | de 5 a 15 cada uno |
+| `cliente (pantallas)`, `(mundo)`, `(edificios)`, `(guaridas)`, `(bestias)`, `(calamidades)`, `(cierre)` | Abre el juego de verdad y hace fotos | de 5 a 15 cada uno |
 | `cliente (hatsus)`, `(lanzados)`, `(cuerpo)`, `(mente)` | Lo mismo, con el aspecto de cada Hatsu | de 6 a 11 cada uno |
 | `cliente (…, con mods)` | Lo mismo, con Sodium, Iris y los demás más usados | de 6 a 15 cada uno |
 | `red` | Dos personas en un servidor con el `.jar`, y el `.jar` solo en un servidor recién instalado | 9 |

@@ -96,10 +96,12 @@ public final class BirthTests {
 
     /**
      * ¿Está en marcha el terreno del enemigo? Hasta entonces ni se le puede apuntar ni se mueve. Aquí el tiempo corre más deprisa que el
-     * terreno al cargar, así que las pruebas con alguien lejos lo preguntan antes de empezar.
+     * terreno al cargar, así que las pruebas con alguien lejos lo preguntan antes de empezar. Y en las pruebas solo está en marcha el trozo de
+     * terreno de quien juega: el del enemigo hay que pedirlo, o la prueba dependerá de dónde le toque ponerse. Al acabar la tanda se suelta solo.
      */
     private static boolean isLive(GameTestHelper helper, ServerPlayer p, Mob foe) {
         helper.getLevel().getChunkSource().move(p); // se carga alrededor de quien juega, y hay que decir dónde está
+        helper.getLevel().setChunkForced(foe.chunkPosition().x, foe.chunkPosition().z, true);
         return helper.getLevel().isPositionEntityTicking(foe.blockPosition());
     }
 

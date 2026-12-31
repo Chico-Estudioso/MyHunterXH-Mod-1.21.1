@@ -352,7 +352,7 @@ public final class MissionTests {
     public static void everyMissionHasItsWords(GameTestHelper helper) {
         List<String> keys = new ArrayList<>(List.of("mission.myhunterxh.first.hatsu.teacher", "mission.myhunterxh.kit.ready", "exam.myhunterxh.fail"));
         for (FirstStep s : FirstStep.values()) keys.addAll(List.of("mission.myhunterxh.first." + s.id(), "mission.myhunterxh.first." + s.id() + ".text"));
-        for (String kit : List.of("armor", "weapon", "shield", "food", "iron", "golden")) keys.addAll(List.of("mission.myhunterxh.kit." + kit, "mission.myhunterxh.kit." + kit + ".why"));
+        for (String kit : List.of("armor", "armor.metal", "weapon", "shield", "food", "iron", "golden")) keys.addAll(List.of("mission.myhunterxh.kit." + kit, "mission.myhunterxh.kit." + kit + ".why"));
         for (String trial : List.of("quiz", "arena", "workshop", "netero")) keys.addAll(List.of("exam.myhunterxh." + trial, "exam.myhunterxh." + trial + ".text"));
         for (ExamKit.Verdict v : ExamKit.Verdict.values()) keys.add("exam.myhunterxh.verdict." + v.name().toLowerCase(java.util.Locale.ROOT));
         for (Group group : Group.values()) keys.add("mission.myhunterxh.group." + group.name().toLowerCase(java.util.Locale.ROOT));
