@@ -69,15 +69,15 @@ Rama `claude/blockbench-hatsus-lote2`. Cómo tienen que verse: [la lámina del l
 
 | Foto | Está bien si… | |
 |---|---|---|
-| `hatsu-deep-purple-*` | Los siete salen de su columna, sin soldados de más ni saltos entre la nube y ellos. En `-pelean`, van a por el otro | 📷 |
-| `hatsu-smoke-clone-*`, `hatsu-fake-double-*` | Llevan la piel de quien los deja. El gigante se encoge justo donde se queda el pequeño | 📷 |
-| `hatsu-nen-barrier-*` | No se ve ningún bloque debajo de las placas, y las placas no se suben encima de ellos | 📷 |
-| `hatsu-aura-sense-*` | El Cristal está posado, y en `-agujas` ya no queda ninguno | 📷 |
-| `hatsu-gravity-well-*` | El hueco va encima de quien lo recibe, y el cráter coincide con el del suelo | 📷 |
-| `hatsu-doctor-blythe-*`, `hatsu-terpsichora-*` | Enteras, sin cortarse por arriba, y con la aguja y los hilos donde toca | 📷 |
-| `hatsu-smoky-jail-*` | La jaula rodea al otro | 📷 |
-| `hatsu-deme-chan-*`, `hatsu-nen-shield-*` | En la mano. En `-suelta` ya se están yendo | 📷 |
-| `hatsu-nen-barrier-sin-3d` | El muro, como el cristal verde de antes | 📷 |
+| `hatsu-deep-purple-*` | Los siete salen de su columna, sin soldados de más ni saltos entre la nube y ellos. En `-pelean`, van a por el otro | ⬜ |
+| `hatsu-smoke-clone-*`, `hatsu-fake-double-*` | Llevan la piel de quien los deja. El gigante se encoge justo donde se queda el pequeño | ⬜ |
+| `hatsu-nen-barrier-*` | No se ve ningún bloque debajo de las placas, y las placas no se suben encima de ellos | ⬜ |
+| `hatsu-aura-sense-*` | El Cristal está posado, y en `-agujas` ya no queda ninguno | ⬜ |
+| `hatsu-gravity-well-*` | El hueco va encima de quien lo recibe, y el cráter coincide con el del suelo | ⬜ |
+| `hatsu-doctor-blythe-*`, `hatsu-terpsichora-*` | Enteras, sin cortarse por arriba, y con la aguja y los hilos donde toca | ⬜ |
+| `hatsu-smoky-jail-*` | La jaula rodea al otro | ⬜ |
+| `hatsu-deme-chan-*`, `hatsu-nen-shield-*` | En la mano. En `-suelta` ya se están yendo | ⬜ |
+| `hatsu-nen-barrier-sin-3d` | El muro, como el cristal verde de antes | ⬜ |
 
 ## El aura
 
