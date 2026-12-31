@@ -513,7 +513,7 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | E4 | Modelos de los Guardianes | ⬜ |
 | E5 | Modelos de los 7 jefes | ⬜ |
 | E6 | Modelos de mentores | ⬜ |
-| E7 | Los 16 objetos que abren una interfaz o se empuñan, en 3D en la mano ([receta](blockbench/RECETA-OBJETOS.md)) | 🔀 #337 |
+| E7 | Los 16 objetos que abren una interfaz o se empuñan, en 3D en la mano ([receta](blockbench/RECETA-OBJETOS.md)) | 🔀 #337, en `main` |
 | U1 | Estilo común de pantallas (`NenScreen`, `PickScreen`) | 🔀 #302 |
 | U2 | Pantallas de personaje | 🔀 #302 |
 | U3 | Pantallas de técnicas | 🔀 Creador #300; el resto #302 |
@@ -867,12 +867,14 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 
 ### 2026-12-31 — El lote 2, en el juego (#338)
 
-- **Pedido por el autor:** juntar el lote 1 (#336, hecho) y los objetos (#337, al acabar su comprobación), y seguir con el lote 2.
+- **Pedido por el autor:** juntar el lote 1 (#336) y los objetos (#337), los dos ya en `main`, y seguir con el lote 2.
 - **Hecho:** los once avisan desde el servidor y se dibujan en el juego, con sus ocho modelos, sus sonidos y sus fotos en la CI.
 - **Decidido:** lo que se queda vivo (soldados, clon, doble y Cristal) lo dibuja su propia criatura, esté donde esté, y no el Hatsu que la saca: así corre, pega y cae de verdad. Lo une `client/render/hatsu/HatsuBodies`.
 - **Decidido:** el muro de la Barrera es un bloque nuevo, `nen_wall`, sin objeto, que no se ve mientras `visuals_3d` esté encendido. El Cristal es una criatura nueva, `aura_crystal`.
 - **Decidido:** el cráter del Pozo espera seis ticks, a que caiga la gota. El Doble Falso sale 0,8 bloques por detrás si cabe. Nada más cambia de lo que hacen.
 - **Sabido:** si alguien rompe un trozo del muro, la placa de ahí sigue dibujada hasta que acaba (T333).
+- **Visto en las fotos de la CI,** con y sin mods de rendimiento: los once salen como en el dibujo. Se ha quitado un rayo del Clon de Humo que cruzaba la vista en primera persona.
+- **Arreglado:** en la prueba de dos personas, los dos juegos sacaban sus librerías a la misma carpeta y a veces el segundo no arrancaba. Ahora cada uno tiene la suya.
 - **Sin comprobar:** jugarlo, y verlo entre dos personas: T330–T338.
 
 ### 2026-12-31 — El lote 2, dibujado
