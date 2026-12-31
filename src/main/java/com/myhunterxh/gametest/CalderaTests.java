@@ -115,6 +115,7 @@ public final class CalderaTests {
             if (!spot.equals(Calderas.spot(helper.getLevel(), kind))) helper.fail(kind.id + " cambia de sitio");
             double far = spot.from(0, 0);
             if (far < kind.far - 1000 || far > kind.far + 1000) helper.fail(kind.id + " sale a " + (int) far + " bloques");
+            if (spot.at(0, 1 - CalderaShape.CELLAR, 0).getY() <= helper.getLevel().getMinBuildHeight()) helper.fail("El sótano de " + kind.id + " se sale por debajo del mundo");
             for (Calderas.Spot other : all) if (spot.from(other.center().getX(), other.center().getZ()) < CalderaShape.REACH * 2.5) helper.fail(kind.id + " pisa a " + other.kind().id);
             all.add(spot);
         }

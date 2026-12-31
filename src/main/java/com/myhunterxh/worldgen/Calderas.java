@@ -287,7 +287,9 @@ public final class Calderas {
         }
         RandomSource random = RandomSource.create(land.seed ^ SALT * 31 + kind.ordinal());
         Rotation turn = Rotation.getRandom(random);
-        BlockPos center = new BlockPos(best.getMiddleBlockX(), Math.min(bestFloor, land.height.getMaxBuildHeight() - CalderaShape.HIGH - 4), best.getMiddleBlockZ());
+        // Ni la cumbre se sale por arriba ni el sótano por abajo: en un mundo plano, el pueblo queda más alto que lo de fuera.
+        int floor = Math.clamp(bestFloor, land.height.getMinBuildHeight() + CalderaShape.CELLAR, land.height.getMaxBuildHeight() - CalderaShape.HIGH - 4);
+        BlockPos center = new BlockPos(best.getMiddleBlockX(), floor, best.getMiddleBlockZ());
         int[] mouths = new int[CalderaShape.MOUTHS.length];
         for (int i = 0; i < mouths.length; i++) {
             BlockPos at = new BlockPos(CalderaShape.MOUTHS[i][0], 0, CalderaShape.MOUTHS[i][1]).rotate(turn).offset(center);
