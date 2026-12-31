@@ -946,17 +946,20 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
 
-### 2026-12-31 — Las bestias, en `main`
+### 2026-12-31 — Las bestias, en `main`, y un cuello que daba vueltas (#348)
 
 - **Hecho:** #344 juntado, con todas sus pruebas pasadas. Van las ocho que faltaban, sueltas y fundidas contigo.
 - **Decidido por el autor:** se juntan al pasar todo, y las Calamidades se quedan fuera.
+- **Arreglado 🔀:** en la forma híbrida de la Hidra, algunos cuellos daban una vuelta entera en dos fotogramas: quieto, andando, en el aire y en la ráfaga. En el Kraken les pasaba a los brazos al unirse contigo, cuando ya casi no se ven. Era el mismo giro escrito de dos maneras.
+- **Para que no vuelva:** lo evita `serpiente.js` y lo mira `giros.py`, que repasa todas las animaciones en cinco segundos.
+- **Comprobado:** fuera del juego, 4661 pistas y ningún giro de más. En las otras bestias no ha cambiado ni un número.
 - **Pendiente:** jugarlas (T379–T402). Hasta entonces no se eligen al renacer.
 
 ### 2026-12-31 — Nana, la cuarta muestra
 
 - **Hecho:** [Nana modelada](blockbench/CALAMIDADES.md#nana-la-muestra-) (41 huesos, 226 cubos, siete animaciones). Una cuna que se mece, una colcha de retales, dos manos enormes y una boca sin cara. En el latido se lleva un dedo a los labios y se para todo.
 - **Decidido al hacerla 🟨:** no son dos manos sueltas, como ponía la propuesta: están en un cuerpo, y es ella quien va en la cuna.
-- **Arreglado:** al escuchar, una muñeca daba una vuelta de más. Lo evita ahora `brazos.js`, para ella y para las que vengan.
+- **Arreglado:** al escuchar, una muñeca daba una vuelta de más. También a Tizne. Es el mismo fallo que el de los cuellos de la Hidra, y se arregla igual (#348).
 - **Comprobado:** `comprobar.js`: nada suelto y nada hundido en el suelo. En las cuatro muestras, toda animación menos la de dormirse acaba como empieza.
 - **Pendiente:** el visto bueno del autor y engancharla a su combate. Faltan cuatro: Zobae, Pap, Ai y Numa.
 

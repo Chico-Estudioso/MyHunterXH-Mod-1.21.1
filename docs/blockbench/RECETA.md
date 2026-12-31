@@ -138,6 +138,7 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 | Sucia y con granos | Ruido en cada píxel | Trazos cortos y pocos tonos |
 | Fundido, un gólem | Piezas gordas y todo tapado | Láminas finas y los brazos al aire |
 | Puños y botas, bloques lisos | Un solo color y sin cortes | Corona, pared oscura con hendidura, herradura y cernejas |
+| Un cuello da una vuelta entera en dos fotogramas | Un mismo giro se puede escribir de dos maneras (355 y −5) y se pasaba de una a otra. En la lámina no se ve | Lo evita `serpiente.js`. Al acabar un modelo, `python giros.py` los repasa todos; una vuelta querida se apunta en `QUERIDAS` |
 | La cabeza, suelta del cuello | La crin hacía de puente y no se notaba | `comprobar.js` mira que cada hueso toque a aquel del que cuelga |
 | La pezuña se hundía al lanzar | Pocos fotogramas en un gesto rápido | Uno cada 0,02 s, y `thin()` quita los que sobran |
 | La cola se clavaba en el suelo al levantarse | Cola larga en un cuerpo bajo | `tailUp: -1` |

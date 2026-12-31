@@ -24,6 +24,11 @@ habilidad nata, cuando el autor apruebe las bestias jugando.
 - **Nana**, la cuarta: una cuna que se mece, dos manos enormes y una boca sin cara. En el latido se lleva un dedo a los labios. También fuera del juego.
 - Los modelos pueden llevar color propio. Hasta ahora iban en grises y los teñía el aura.
 
+## [0.119.1] — En preparación — Un cuello que daba vueltas
+
+- En la forma híbrida de la Hidra, los cuellos ya no dan una vuelta entera de golpe. Tampoco los brazos del Kraken al unirse contigo.
+- `giros.py` mira que ningún modelo tenga giros así.
+
 ## [0.119.0] — En preparación — Las bestias
 
 - **El Grifo** ya tiene cuerpo: pico, pechera de plumas, garras delante, zarpas detrás y cola de león. Mira a golpes, salta, agarra y tapa con las alas.
