@@ -150,7 +150,7 @@ for (const id of process.argv.slice(2)) {
         }
         if (found.size) say(`${name}: sueltas ${[...found].map(([n, t]) => `${n} (${t.toFixed(2)} s)`).join(', ')}`);
         if (split.size) say(`${name}: separados ${[...split].map(([n, t]) => `${n} (${t.toFixed(2)} s)`).join(', ')}`);
-        if (['idle', 'walk', 'run', 'attack', 'cast'].includes(name) && kind !== 'fusion' && low < -0.9) say(`${name}: se hunde ${(-low).toFixed(1)} px en el suelo ${lowest}`);
+        if (['idle', 'walk', 'run', 'attack', 'cast'].includes(name) && kind !== 'fusion' && !(KINDS.cuelgan || []).includes(id) && low < -0.9) say(`${name}: se hunde ${(-low).toFixed(1)} px en el suelo ${lowest}`);
     }
     if (kind === 'bestia' && model.animations.rush) {
         const a = model.animations.rush, seen = [];

@@ -63,8 +63,9 @@ def main(name):
     for i, v in enumerate(views):
         sheet.alpha_composite(v, (i * 480, y + 34))
     y += VH + 34
-    band("Con el color de su aura, como la tiñe el juego, y en silueta")
-    for i, v in enumerate([tint(views[3], color), tint(views[1], color), shadow(views[1]), shadow(views[3])]):
+    own = conf.get("propio")  # va a color: no lo tiñe nadie
+    band("Y en silueta" if own else "Con el color de su aura, como la tiñe el juego, y en silueta")
+    for i, v in enumerate([shadow(views[k]) for k in (0, 1, 2, 3)] if own else [tint(views[3], color), tint(views[1], color), shadow(views[1]), shadow(views[3])]):
         sheet.alpha_composite(v, (i * 480, y + 34))
     y += VH + 34
     for k, row in enumerate(rows):

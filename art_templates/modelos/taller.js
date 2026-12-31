@@ -14,6 +14,7 @@ class Model {
         this.cubes = [];
         this.locators = [];
         this.animations = {};
+        this.paint = null; // a color: { material: ['oscuro', …, 'claro'] } y «glow» para lo que brilla. Sin esto, en grises
     }
 
     bone(name, parent, pivot, rot) {
@@ -98,7 +99,7 @@ class Model {
     }
 
     save(file) {
-        fs.writeFileSync(file, JSON.stringify({ id: this.id, tex: this.tex, bones: this.bones, cubes: this.cubes, locators: this.locators, animations: this.animations }));
+        fs.writeFileSync(file, JSON.stringify({ id: this.id, tex: this.tex, bones: this.bones, cubes: this.cubes, locators: this.locators, animations: this.animations, paint: this.paint }));
     }
 }
 

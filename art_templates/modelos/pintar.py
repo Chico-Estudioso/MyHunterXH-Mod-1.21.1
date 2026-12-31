@@ -303,6 +303,20 @@ def tone(cube, face, p, s, t):
         v = 0.50 + opt.get("shade", 0.0) + LIGHT[face] * 0.5 + 0.12 * along + (0.13 if vein < 0.32 else 0.0) - (0.14 * (1 - along / 0.18) if along < 0.18 else 0.0)
         if d - p[2] < 0.5:
             v += 0.12
+    elif mat == "bone":  # hueso viejo: vetas a lo largo, alguna grieta oscura y las puntas gastadas y claras
+        long = max(range(3), key=lambda a: size[a])
+        k = [i for i in range(3) if i not in (axis, long)][0] if long != axis else (0 if axis != 0 else 2)
+        across, along = int(p[k] * SCALE), int(p[long] * SCALE)
+        v += 0.62 + (0.07 if noise(name, axis, across, along // 7) > 0.8 else -0.08 if noise(name, axis, across, along // 5, 'b') < 0.18 else 0.0) + (n - 0.5) * 0.04
+        v -= 0.26 if noise(name, axis, 'grieta', across, along // 9) < 0.045 else 0.0
+        v += 0.1 * (1 - min(1.0, edge(p, size, axis) / 1.0))
+    elif mat == "copper":  # cobre viejo: chorretones de cardenillo que bajan, remaches y el canto pelado, que es lo más claro
+        wide = int((p[0] if axis != 0 else p[2]) * SCALE)
+        run = noise(name, axis, wide // 2)
+        drop = p[1] / max(1, h)
+        v += 0.44 + 0.12 * (run - 0.5) * (1.4 - drop) + (0.09 if noise(name, axis, wide // 3, iy // 4) > 0.8 else -0.09 if noise(name, axis, wide // 2, iy // 6, 'b') < 0.2 else 0.0) + (n - 0.5) * 0.05
+        rim = edge(p, size, axis)
+        v += 0.36 if rim < 0.5 and noise(name, face, 'canto', (ix + iy + iz) // 4) > 0.66 else -0.05 if rim < 1 else 0.0
     elif mat == "iron":  # hierro conjurado: claro por arriba, oscuro por debajo y con un reflejo corto
         up = p[1] / h if axis != 1 else (1.0 if face == "up" else 0.0)
         long = max(range(3), key=lambda k: size[k])
@@ -383,6 +397,24 @@ def quantize(v):
     return RAMP[int(round(max(0.0, min(1.0, v)) * (len(RAMP) - 1)))]
 
 
+def dye(ramp, k):
+    """De un tono de gris al color de su material: la rampa va del más oscuro al más claro."""
+    stops = [tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) for c in ramp]
+    at = (k - RAMP[0]) / (RAMP[-1] - RAMP[0]) * (len(stops) - 1)
+    i = min(len(stops) - 2, max(0, int(at)))
+    return tuple(int(round(a + (b - a) * (at - i))) for a, b in zip(stops[i], stops[i + 1]))
+
+
+def colour(model, art, glow, owner):
+    """Un modelo a color se pinta igual que los demás, en grises, y al final cada píxel coge el color de su material."""
+    paint = model["paint"]
+    for y, x in zip(*np.nonzero(art[..., 3])):
+        art[y, x, :3] = dye(paint[owner[y, x]], int(art[y, x, 0]))
+        if glow[y, x, 3]:
+            glow[y, x, :3] = dye(paint["glow"], int(glow[y, x, 0]))
+            art[y, x, :3] = glow[y, x, :3] if glow[y, x, 3] > 200 else art[y, x, :3]
+
+
 def features(model, art, glow):
     """Lo que se dibuja a mano encima: ojos, ollares y boca. Lo da cada modelo en su archivo, en unidades de UV desde la esquina de la cara."""
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), model["id"] + ".detalles.json")
@@ -413,6 +445,7 @@ def main():
     art = np.zeros((H, W, 4), np.uint8)
     glow = np.zeros((H, W, 4), np.uint8)
     taken = np.zeros((H, W), bool)
+    owner = np.full((H, W), None, object)
     for cube in model["cubes"]:
         for face, (rect, at, _) in faces(cube).items():
             x1, y1, x2, y2 = (round(v * SCALE) for v in rect)
@@ -420,6 +453,7 @@ def main():
             if taken[box].any():
                 raise SystemExit(f"Se pisan las UV en {cube['name']} {face}")
             taken[box] = True
+            owner[box] = cube["opt"].get("paint", cube["mat"])
             for y in range(box[0].start, box[0].stop):
                 for x in range(box[1].start, box[1].stop):
                     s, t = (x + 0.5 - x1) / (x2 - x1), (y + 0.5 - y1) / (y2 - y1)
@@ -455,6 +489,8 @@ def main():
                         glow[y, x] = (k, k, k, 255 if lit_crack(cube, face, p) == 1 else 110)
     if not test:
         features(model, art, glow)
+        if model.get("paint"):
+            colour(model, art, glow, owner)
     Image.fromarray(art).save(sys.argv[2])
     if not test:
         Image.fromarray(glow).save(sys.argv[2].replace(".png", "_glowmask.png"))

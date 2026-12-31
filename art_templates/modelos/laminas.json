@@ -208,5 +208,16 @@
     "titulo": "Plantilla: personaje y jefe", "centro": [-4, 16, 0], "alto": 3.0, "alto_animacion": 2.8, "jugador": [-26, 0],
     "animaciones": [{ "id": "idle", "texto": "idle", "giro": 35 }, { "id": "walk", "texto": "walk" }, { "id": "attack", "texto": "attack", "giro": 50 }, { "id": "wind_slam", "texto": "wind_slam", "giro": 50 }, { "id": "hit_slam", "texto": "hit_slam", "giro": 50 },
       { "id": "sit", "texto": "sit", "giro": 50 }, { "id": "phase2", "texto": "phase2", "tiempos": [0, 0.2, 0.4, 0.5, 0.56, 0.64, 1.0, 1.5], "giro": 35 }, { "id": "death", "texto": "death", "giro": 50 }]
+  },
+  "hellbell": {
+    "titulo": "Hellbell, la campana (en el juego, al doble de este tamaño)", "propio": true, "centro": [0, 62, 0], "alto": 9.4, "alto_animacion": 9.6, "giro": 20, "jugador": [-34, -10],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: se mece y te busca con una bocina y con la otra; a mitad se para, como si te hubiera oído" },
+      { "id": "attack", "texto": "attack: guarda la cabeza y se iza con los brazos (aviso, 1,2 s); la suelta entera hacia abajo", "tiempos": [0, 0.4, 0.8, 1.02, 1.14, 1.2, 1.42, 1.8], "giro": 60 },
+      { "id": "cast", "texto": "cast: la cabeza pega en un lado y en el otro, y a cada golpe sale un anillo", "tiempos": [0, 0.44, 0.7, 0.8, 0.94, 1.2, 1.7, 2.2], "giro": 0 },
+      { "id": "listen", "texto": "listen: tres toques; luego baja la cabeza, abre las bocinas y no se mueve nada", "tiempos": [0, 0.06, 0.6, 0.9, 1.8, 2.14, 2.5, 2.8], "giro": 20 },
+      { "id": "phase2", "texto": "phase2: se iza, abre las costillas como una mano y grita", "tiempos": [0, 0.4, 0.6, 0.8, 0.94, 1.4, 1.9, 2.2], "giro": 30 },
+      { "id": "death", "texto": "death: no muere, se vuelve a dormir; guarda la cabeza y cierra la campana", "tiempos": [0, 0.6, 1.2, 1.6, 2, 2.4, 2.8, 3], "giro": 20 }
+    ]
   }
 }

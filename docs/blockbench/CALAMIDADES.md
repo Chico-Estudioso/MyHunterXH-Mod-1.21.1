@@ -1,0 +1,62 @@
+# Las Calamidades
+
+Son ocho y van después de las bestias. **En el juego, hoy no se ven**: su combate es el suelo marcado, partículas y una voz. Aquí está lo que hace cada una en el juego y de dónde partir. Las siluetas son
+una **propuesta** 🟨: se enseñan en imagen antes de cablear nada.
+
+## Lo que vale para todas
+
+- **No son enemigos.** Se aguanta de pie hasta que vuelven a dormirse. No tienen vida, no se las pega y no persiguen. Un modelo no cambia nada de eso: ni daño, ni tiempos, ni a quién dan.
+- **Dónde caben.** Un círculo de 13 bloques de radio, despejado. Al empezar, la tarima del centro se hunde (6 bloques de radio) y el altar se queda flotando a 2 de altura. Ese foso es su sitio.
+- **Cada guarida ya tiene su pieza grande** hecha de bloques, y la criatura encaja con ella; no la repite.
+- **No pueden estorbar.** Ni tapar el suelo marcado, que es exactamente lo que hace daño, ni la mira. Sin caja de golpes: no empujan ni paran nada.
+- **El aviso ya existe; el modelo lo cuenta.** Cada golpe se marca entre 22 y 50 tics antes (1,1 a 2,5 s) y cada petición de técnica da entre 46 y 56. Esa es la anticipación de su animación.
+- **Despiertas**, con su Aliento devuelto en el altar, pegan desde el principio como en la segunda mitad. Se tiene que notar en el cuerpo, no solo en el nombre.
+- **De nadie.** El nombre de cinco viene de la serie; el aspecto, no: se dibujan desde cero.
+- Con `visuals_3d` apagado se quedan como hoy.
+
+## Cómo se hacen
+
+- **A color.** Las bestias van en grises porque el juego las tiñe con tu aura; a una Calamidad no la tiñe nadie. En su `.js`, `m.paint` dice el color de cada material, del más oscuro al más claro.
+- Sus animaciones: `idle`, `attack`, `cast`, `phase2` y `death`, que aquí es volver a dormirse, y las que pida su combate.
+- **El golpe cae cuando lo marca `BreathEncounter`**: la animación se mide contra esos tics, no al revés.
+- Lo demás, como cualquier modelo: [la receta](RECETA.md).
+
+## Hellbell, la muestra 🟨
+
+![Hellbell desde los cuatro lados, en silueta y en sus seis animaciones. Dibujo de Blockbench, no del juego](../img/modelo-hellbell.png)
+
+Modelada (62 huesos, 220 cubos) y **sin enganchar al juego**: antes la tiene que ver el autor. Mide 8 bloques aquí e irá al doble.
+
+- **Cuelga del yugo de una campana** con dos brazos larguísimos. Donde tendría que haber una cabeza hay una soga.
+- **Las costillas son una falda de campana**, con chapas de cobre viejo entre medias. Faltan tres trozos, y por ahí se le ve el cuello.
+- **La cabeza va dentro y es el badajo**, con la mandíbula de hierro. Lleva los ojos vendados: te busca con dos bocinas que se le encienden por dentro.
+- **Lo que hace dice lo que viene.** Recoge la cabeza antes de soltarla sobre ti. Para los anillos, se golpea las costillas a un lado y a otro. En el tañido da tres toques, baja la cabeza, abre las bocinas y **no se mueve nada**: es lo mismo que te pide a ti.
+- **A mitad de combate** abre las costillas como una mano. Al acabar guarda la cabeza y cierra la campana.
+
+El combate entero está en `expedition/BreathEncounter`; las guaridas, en `dimension/continent/LairPlan`.
+
+## Una por una
+
+| Calamidad | Su guarida ya tiene | Qué hace en su combate | Qué pide | De dónde partir 🟨 |
+|---|---|---|---|---|
+| **Brion**, la planta | Muros en anillo, de ladrillo rojo y musgo | Raíces bajo los pies cada 2 s y radios de púas cada 10. No persigue: espera | Ren. Lo débil se lo bebe | Un bulbo del tamaño del foso, cerrado en espiral como su laberinto. Sin cara. Al beber se abre, y cada marca del suelo es una raíz suya |
+| **Hellbell**, la campana | Una campana de treinta bloques sobre el altar, con su badajo, dentro de seis costillas | Anillos que salen del centro uno tras otro, y el tañido: tres toques seguidos | Zetsu y quieto | **Ella hace de badajo.** [Modelada](#hellbell-la-muestra-), a la espera del autor |
+| **Ai**, el gas | Doce árboles pálidos con cara, un estanque de niebla y esferas de luz | Todo es gas menos dos o tres huecos | Gyo, para ver los huecos | Un velo con muchas manos abiertas: unas dan y otras cobran. Donde iría la cara, el hueco de uno de sus árboles. Coge aire, y al soltarlo desaparece dentro de su propio gas |
+| **Pap**, la bestia | Un nido trenzado con lana, huevos y todo lo que brilla | Tira de ti hacia el centro, que quema, y de vez en cuando abraza | Ken, al abrazar | Tan grande que no se ve entera: el lomo y las patas rodean el círculo, por fuera. Suave. Da más miedo cuanto más mima |
+| **Zobae**, la que no deja morir | Pilares blancos sin una marca, algunos con alguien dentro | Un poco de todas, y cada vez otra técnica. Si caes, te levanta | Una distinta cada vez | Uno de los pilares, que se despega: alguien muy alto, envuelto en vendas que no acaban. No enseña heridas: enseña remiendos. Cada postura que pide la hace antes |
+| **Tizne**, el martillo | Un yunque por suelo, ocho hornos y un martillo como una casa, colgado de cuatro cadenas | Tres martillazos seguidos, el tercero más ancho, y tizna la postura que llevas | Cambiar de postura | El martillo ya está: falta quien lo mueve. Dos brazos de hollín que bajan por las cadenas, un mandil vacío y nadie dentro |
+| **Numa**, la que mira | Un lago, y arriba el mismo lago boca abajo, con su altar | Se marca el reflejo: el golpe cae al otro lado del centro | En, y a ratos Zetsu | Vive en el lago de arriba, boca abajo: baja despacio, con un ojo solo. Su mirada barre como un faro |
+| **Nana**, la que canta | Una cuna de carne y un móvil enorme con siete juguetes | Juguetes que caen, el latido, y una serie que hay que devolver | Quieto en el latido; repetir la serie | El móvil ya está: faltan las manos que lo mecen. Dos manos enormes al compás y una boca que canta, sin cara. En el latido se paran |
+
+## Orden propuesto 🟨
+
+1. **Hellbell**: un cuerpo solo, que cuelga, y una animación por golpe. Sirve de prueba de cómo se engancha una Calamidad al combate.
+2. **Brion** y **Tizne**: salen del foso y golpean donde está la marca.
+3. **Nana** y **Zobae**: su cuerpo dice lo que hay que hacer.
+4. **Pap**, **Ai** y **Numa**: las tres que no caben, no tienen forma o están al revés.
+
+## Lo que falta por saber
+
+- Al empezar el combate de Hellbell se lee «No hay campana a la vista», y encima del altar hay una de treinta bloques. Una de las dos cosas sobra: lo dice el autor.
+- Si se las ve **antes** de empezar (dormidas en el foso) o solo desde que se hunde la tarima. Dormidas se podrían ver al llegar, pero hoy el juego dice que en las guaridas no se ve a la dueña.
+- Cómo cuelgan del combate: una criatura sin caja ni metas que siga a `BreathEncounter`, o un dibujo del cliente como los Hatsus. Se decide con la primera.
