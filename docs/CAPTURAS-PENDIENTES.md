@@ -237,22 +237,39 @@ Hay que colocarse a mano, o añadirlas a `beast(…)` en `client/dev/ClientCheck
 | Cambiar de dimensión y morir, fundido | Con el comando y un portal | Las piezas siguen ahí al llegar y no se quedan puestas al morir | ⬜ |
 | No patina | Mirar al Pegaso seguir a alguien andando y corriendo | Las pezuñas no resbalan en el suelo | ⬜ |
 
+## Bloop
+
+Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-bloop.png) y [fundido](img/modelo-bloop-fusion.png). Trabajo **`cliente (bestias)`**.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `bestia-bloop-aparece`, `-se-abre`, `-quieta` | Se ve que la boca le parte medio cuerpo. Los ojos son dos rendijas que brillan, y la cola de ballena va en alto | ⬜ |
+| `bestia-bloop-corre` | Se tira de barriga, sin hundirse en el suelo | ⬜ |
+| `bestia-bloop-ataca-1` a `-8` | Abre la boca entera **antes** de que el enemigo se ponga rojo, y luego la cierra de golpe | ⬜ |
+| `bestia-bloop-fundirse-…` (seis) | Se hunde, sale de debajo de ti con la boca abierta y te quedas dentro hasta que la abres con los brazos | ⬜ |
+| `bestia-bloop-delante`, `-detras` | Se te ve la cara dentro de la boca. Los colmillos no la tapan, y por detrás cae la capa con la cola | ⬜ |
+| `bestia-bloop-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan la capucha, el cuello ni los guanteletes | ⬜ |
+| `bestia-bloop-aire-1`, `-aire-2` | La capa se abre como una manta raya | ⬜ |
+| `bestia-bloop-rafaga-…` (seis), `-vuelve` | Un mordisco detrás de otro y, al final, el grito. Al acabar no queda ninguna bestia suelta | ⬜ |
+| `bestia-bloop-manos`, `-manos-golpe-1`, `-golpe-2` | Los guanteletes, desde tus ojos, no tapan la mira | ⬜ |
+| `bestia-bloop-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | ⬜ |
+
 ## Fénix
 
 Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-fenix.png) y [fundido](img/modelo-fenix-fusion.png). Trabajo **`cliente (bestias)`**.
 
 | Foto | Está bien si… | Estado |
 |---|---|---|
-| `bestia-fenix-aparece`, `-se-abre`, `-quieta` | Se abre entero al salir. Flota, con las piernas colgando y las tres cintas sin tocar el suelo | ⬜ |
-| `bestia-fenix-corre` | Va tumbado, con las cintas rectas detrás | ⬜ |
-| `bestia-fenix-ataca-1` a `-8` | Alza las alas **antes** de que el enemigo se ponga rojo, y las cierra por delante | ⬜ |
-| `bestia-fenix-fundirse-…` (seis) | Inclina la cabeza, se envuelve, queda en un ascua y te vas encendiendo desde los pies | ⬜ |
-| `bestia-fenix-delante`, `-detras` | Se te ve la cara bajo el pico. Las plumas de los brazos suben por fuera, y a la espalda no hay alas | ⬜ |
-| `bestia-fenix-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan la capucha, el pecho ni los brazos | ⬜ |
-| `bestia-fenix-aire-1`, `-aire-2` | Las plumas de los brazos se abren y las cintas flotan | ⬜ |
-| `bestia-fenix-rafaga-…` (seis), `-vuelve` | Un ala, la otra y las garras; al final se encoge y revienta abierto. Al acabar no queda ninguna bestia suelta | ⬜ |
-| `bestia-fenix-manos`, `-manos-golpe-1`, `-golpe-2` | Las plumas del brazo, desde tus ojos, no tapan la mira | ⬜ |
-| `bestia-fenix-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | ⬜ |
+| `bestia-fenix-aparece`, `-se-abre`, `-quieta` | Se abre entero al salir. Flota, con las piernas colgando y las tres cintas sin tocar el suelo | 👁️ |
+| `bestia-fenix-corre` | Va tumbado, con las cintas rectas detrás | 👁️ |
+| `bestia-fenix-ataca-1` a `-8` | Alza las alas **antes** de que el enemigo se ponga rojo, y las cierra por delante | 👁️ |
+| `bestia-fenix-fundirse-…` (seis) | Inclina la cabeza, se envuelve, queda en un ascua y te vas encendiendo desde los pies | 👁️ |
+| `bestia-fenix-delante`, `-detras` | Se te ve la cara bajo el pico. Las plumas de los brazos suben por fuera, y a la espalda no hay alas | 👁️ |
+| `bestia-fenix-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan la capucha, el pecho ni los brazos | 👁️ |
+| `bestia-fenix-aire-1`, `-aire-2` | Las plumas de los brazos se abren y las cintas flotan | 👁️ |
+| `bestia-fenix-rafaga-…` (seis), `-vuelve` | Un ala, la otra y las garras; al final se encoge y revienta abierto. Al acabar no queda ninguna bestia suelta | 🔁 |
+| `bestia-fenix-manos`, `-manos-golpe-1`, `-golpe-2` | Las plumas del brazo, desde tus ojos, no tapan la mira | 👁️ |
+| `bestia-fenix-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | 🔁 |
 
 ## Kraken
 
@@ -277,16 +294,16 @@ Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelta](img/modelo-hid
 
 | Foto | Está bien si… | Estado |
 |---|---|---|
-| `bestia-hidra-aparece`, `-se-abre`, `-quieta` | Se cuentan las cinco cabezas, cada una a su altura, y caben en la foto | 🔁 |
+| `bestia-hidra-aparece`, `-se-abre`, `-quieta` | Se cuentan las cinco cabezas, cada una a su altura, y caben en la foto | 👁️ |
 | `bestia-hidra-corre` | Los cuellos van tendidos hacia delante y los pies pisan | 👁️ |
 | `bestia-hidra-ataca-1` a `-8` | Se recogen con las aletas abiertas **antes** de que el enemigo se ponga rojo. Muerden tres, y una mira hacia atrás | 👁️ |
-| `bestia-hidra-fundirse-…` (seis) | Se abre como una flor, te muerden las cinco y las cuatro te van saliendo de la espalda | 🔁 |
-| `bestia-hidra-delante`, `-detras` | Se te ve la cara bajo los colmillos. Los cuellos nacen de la espalda y no atraviesan los hombros | 🔁 |
-| `bestia-hidra-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, el pecho ni los brazos | 🔁 |
-| `bestia-hidra-aire-1`, `-aire-2` | Las cuatro se abren en abanico y la cola se tiende | 🔁 |
-| `bestia-hidra-rafaga-…` (seis), `-vuelve` | Muerden por turnos, al final las cinco, y al acabar no queda ninguna bestia suelta | 🔁 |
+| `bestia-hidra-fundirse-…` (seis) | Se abre como una flor, te muerden las cinco y las cuatro te van saliendo de la espalda | 👁️ |
+| `bestia-hidra-delante`, `-detras` | Se te ve la cara bajo los colmillos. Los cuellos nacen de la espalda y no atraviesan los hombros | 👁️ |
+| `bestia-hidra-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, el pecho ni los brazos | 👁️ |
+| `bestia-hidra-aire-1`, `-aire-2` | Las cuatro se abren en abanico y la cola se tiende | 👁️ |
+| `bestia-hidra-rafaga-…` (seis), `-vuelve` | Muerden por turnos, al final las cinco, y al acabar no queda ninguna bestia suelta | 👁️ |
 | `bestia-hidra-manos`, `-manos-golpe-1`, `-golpe-2` | Los colmillos de los nudillos, desde tus ojos, no tapan la mira | 👁️ |
-| `bestia-hidra-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | 🔁 |
+| `bestia-hidra-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | 👁️ |
 
 ## Kukulkán
 
@@ -294,16 +311,16 @@ Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-kuk
 
 | Foto | Está bien si… | Estado |
 |---|---|---|
-| `bestia-kukulkan-aparece`, `-se-abre`, `-quieta` | Sale girando y se enrosca en el aire. No toca el suelo ni se mete en él, y la rosca no se atraviesa | 🔁 |
+| `bestia-kukulkan-aparece`, `-se-abre`, `-quieta` | Sale girando y se enrosca en el aire. No toca el suelo ni se mete en él, y la rosca no se atraviesa | 👁️ |
 | `bestia-kukulkan-corre` | Va estirado, haciendo una ola, con la corona pegada | 👁️ |
 | `bestia-kukulkan-ataca-1` a `-8` | Se aprieta y abre la corona **antes** de que el enemigo se ponga rojo, y sale recto | 👁️ |
-| `bestia-kukulkan-fundirse-…` (seis) | Sale hacia ti, te rodea entero, aprieta y se te abre el penacho | 🔁 |
-| `bestia-kukulkan-delante`, `-detras` | Se te ve la cara bajo los colmillos. Lo de la cintura se lee como un cuerpo enrollado | 🔁 |
-| `bestia-kukulkan-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, el pectoral ni los brazaletes | 🔁 |
-| `bestia-kukulkan-aire-1`, `-aire-2` | La cola se tiende y se abren las plumas de los brazos | 🔁 |
-| `bestia-kukulkan-rafaga-…` (seis), `-vuelve` | Sale por un lado y por el otro, al final cae en picado, y al acabar no queda ninguna bestia suelta | 🔁 |
+| `bestia-kukulkan-fundirse-…` (seis) | Sale hacia ti, te rodea entero, aprieta y se te abre el penacho | 👁️ |
+| `bestia-kukulkan-delante`, `-detras` | Se te ve la cara bajo los colmillos. Lo de la cintura se lee como un cuerpo enrollado | 👁️ |
+| `bestia-kukulkan-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, el pectoral ni los brazaletes | 👁️ |
+| `bestia-kukulkan-aire-1`, `-aire-2` | La cola se tiende y se abren las plumas de los brazos | 👁️ |
+| `bestia-kukulkan-rafaga-…` (seis), `-vuelve` | Sale por un lado y por el otro, al final cae en picado, y al acabar no queda ninguna bestia suelta | 👁️ |
 | `bestia-kukulkan-manos`, `-manos-golpe-1`, `-golpe-2` | Las plumas de los antebrazos, desde tus ojos, no tapan la mira | 👁️ |
-| `bestia-kukulkan-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | 🔁 |
+| `bestia-kukulkan-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | 👁️ |
 
 ## Cerbero
 
@@ -328,13 +345,13 @@ Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-dra
 
 | Foto | Está bien si… | Estado |
 |---|---|---|
-| `bestia-dragon-aparece`, `-se-abre`, `-quieta` | Se hincha con el cuello en alto y lo suelta. Después, las cuatro patas pisan, la cola no toca el suelo y las alas caen como un manto | 🔁 |
+| `bestia-dragon-aparece`, `-se-abre`, `-quieta` | Se hincha con el cuello en alto y lo suelta. Después, las cuatro patas pisan, la cola no toca el suelo y las alas caen como un manto | 👁️ |
 | `bestia-dragon-corre` | El cuello por delante y la cola tendida detrás | 👁️ |
 | `bestia-dragon-ataca-1` a `-8` | Recoge el cuello **antes** de que el enemigo se ponga rojo, y las patas no se mueven del sitio | 👁️ |
 | `bestia-dragon-fundirse-…` (seis) | Se alza detrás de ti, te cierra las alas alrededor y las abres de golpe | 👁️ |
 | `bestia-dragon-delante`, `-detras` | Se te ve la cara entre las mandíbulas. El horno brilla entre las placas del pecho | 👁️ |
-| `bestia-dragon-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, el pecho ni las zarpas | 🔁 |
-| `bestia-dragon-aire-1`, `-aire-2` | Las alas se abren y baten | 🔁 |
+| `bestia-dragon-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, el pecho ni las zarpas | 👁️ |
+| `bestia-dragon-aire-1`, `-aire-2` | Las alas se abren y baten | 👁️ |
 | `bestia-dragon-rafaga-…` (seis), `-vuelve` | Muerde a un lado y a otro por delante, y al acabar no queda ninguna bestia suelta | 👁️ |
 | `bestia-dragon-manos`, `-manos-golpe-1`, `-golpe-2` | Las dos zarpas, desde tus ojos, no tapan la mira | 👁️ |
 | `bestia-dragon-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | 👁️ |
@@ -377,7 +394,8 @@ Una línea por cosa: nombre de la foto, qué se ve y qué debería verse.
 
 | Foto | Qué se veía | Cómo va |
 |---|---|---|
-| `bestia-hidra-delante`, `bestia-kukulkan-rafaga-…` y otras con escamas | El cielo a través de los cuellos y del morro | Arreglado con `GlowMaskLayer`. Por eso las de la Hidra, el Kukulkán y el Dragón están en 🔁 |
+| `bestia-hidra-delante`, `bestia-kukulkan-rafaga-…` y otras con escamas | El cielo a través de los cuellos y del morro | Arreglado con `GlowMaskLayer`, y visto en las fotos: macizos |
+| `bestia-fenix-ojos-rafaga-1393` | Una cinta de la cola por delante de tus ojos | Arreglado: en la ráfaga las tres se abren en alto. Por eso las dos filas de la ráfaga del Fénix están en 🔁 |
 
 ## Cada cosa nueva
 

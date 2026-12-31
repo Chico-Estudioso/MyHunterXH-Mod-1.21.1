@@ -42,6 +42,8 @@ def main(branch, job, part=""):
     with ThreadPoolExecutor() as pool:
         for name, log in list(pool.map(fetch, jobs)):
             print(f"── {name}")
+            for old in (OUT / name).glob("*.jpg"):  # las de otra vez, si no, se mezclan con las nuevas
+                old.unlink()
             fotos.main(log, OUT / name, part)
 
 

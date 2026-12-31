@@ -105,6 +105,15 @@ def burning(cube, p):
     return hot, gone, along, mid, half
 
 
+def ringed(cube, p):
+    """Un aro de sonido: si este punto es de alguno. rings: [desde, hasta], del centro (0) al borde (1). Los cantos de la lámina no se pintan."""
+    wide = cube["size"].index(1)
+    a, b = [k for k in range(3) if k != wide]
+    x, y = (abs(p[k] / cube["size"][k] * 2 - 1) for k in (a, b))
+    r = max(x, y, (x + y) * 0.73)  # de ocho lados: redondo, pero de cubos
+    return any(i <= r <= j for i, j in cube["opt"].get("rings", [[0.74, 0.98]]))
+
+
 def tone(cube, face, p, s, t):
     size, mat, opt = cube["size"], cube["mat"], cube["opt"]
     w, h, d = size
@@ -259,6 +268,26 @@ def tone(cube, face, p, s, t):
         rows = max(1, int(wide / 1.5))
         r = math.hypot((side - (wide - rows * 1.5) / 2) % 1.5 - 0.75, along % 1.5 - 0.75)
         v = 0.80 + opt.get("shade", 0.0) + LIGHT[face] * 0.3 + (-0.42 if r < 0.3 else 0.14 if r < 0.6 else -0.10)
+    elif mat == "whale":  # piel de ballena vieja: lisa y oscura, con nubes, arañazos finos y claros y el lomo que coge la luz
+        cell = facets(cube, flat(p, face), 5.5)[0]
+        side, up = (p[2] if axis != 2 else p[0]), (p[1] if axis != 1 else p[0])
+        slant = up * 0.9 + side * 0.34 + noise(name, face.replace("west", "east")) * 17
+        row, part = int(slant / 2.6), int((side + 40) / 4.5)
+        v = 0.56 + opt.get("shade", 0.0) + max(LIGHT[face], -0.06) * 1.6 + 0.06 * (noise(name, "nube", *cell) - 0.5)
+        if axis != 1:
+            v -= 0.12 * (p[1] / h - 0.5)  # más clara cuanto más abajo
+            v += 0.10 if p[1] > h - 0.5 and min(size) > 2 else 0.0
+        if noise(name, "arañazo", row, part) > 0.88 and slant % 2.6 < 0.5:
+            v += 0.20
+    elif mat == "pleat":  # la garganta de una ballena: pliegues a lo largo, claros, con el surco oscuro
+        across = (p[0] - w / 2 if axis != 0 else p[1]) + 60
+        k = across % 2
+        v = 0.80 + opt.get("shade", 0.0) + LIGHT[face] * 0.5 + (-0.34 if k < 0.5 else 0.08 if k > 1.4 else 0.0)
+    elif mat == "maw":  # la boca por dentro: negra, con costillas que se hunden hacia la garganta
+        deep = (p[2] if axis != 2 else p[1]) + 60
+        v = 0.05 + opt.get("shade", 0.0) + (0.13 if deep % 3 < 0.5 else 0.05 if deep % 3 < 1.0 else 0.0) + (0.06 if edge(p, size, axis) < 0.5 else 0.0)
+    elif mat == "sonar":  # un aro de sonido en una lámina: lo demás es aire
+        v = 0.92 + opt.get("shade", 0.0) + 0.08 * (noise(name, ix // 2, iy // 2) - 0.5)
     elif mat == "scale":  # escamas: filas que se pisan, cada una con su canto claro y su sombra; por debajo, más oscuras
         long, side = p[2] if axis != 2 else p[1], p[1] if axis == 0 else p[0]
         long, side = long / opt.get("big", 1), side / opt.get("big", 1)  # big: escamas más grandes, para bichos grandes
@@ -409,6 +438,12 @@ def main():
                             art[y, x] = 0
                         elif hot > 0.06:
                             glow[y, x] = (k, k, k, int(40 + 215 * hot))
+                        continue
+                    if cube["mat"] == "sonar":
+                        if AXIS[face] != cube["size"].index(1) or not ringed(cube, p):
+                            art[y, x] = 0
+                        else:
+                            glow[y, x] = (k, k, k, 255)
                         continue
                     if cube["opt"].get("glow"):
                         glow[y, x] = (k, k, k, max(110, k) if cube["mat"] == "core" else 255)

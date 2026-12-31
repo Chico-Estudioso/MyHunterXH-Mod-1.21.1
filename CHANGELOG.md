@@ -32,10 +32,12 @@ habilidad nata, cuando el autor apruebe la primera bestia.
 - Al fundirse contigo salta y te cae encima abierto como un paraguas. Te ata, aprieta dos veces y se abre: su cabeza de capucha, un faldón de cuatro brazos y dos manos grandes a los lados.
 - **El Fénix** ya tiene cuerpo: plumas oscuras que se vuelven fuego en la punta, cresta de tres llamas y tres cintas más largas que él. No pisa. Se deja caer, y de un golpe de alas vuelve a subir. Avisa envolviéndose en ellas como un huevo.
 - Al fundirse contigo se inclina, se apaga hasta quedar en un ascua y te entra por la espalda. Te vas encendiendo de los pies a la cabeza. Tus brazos son sus alas: las plumas se abren al planear y al pegar.
+- **El Bloop** ya tiene cuerpo, y con él las nueve: una mole callada a la que la boca le parte medio cuerpo. Oye en vez de mirar: gira una oreja, luego la otra, y se las tapa. Se arrastra, y para correr se tira de barriga como una foca.
+- Al fundirse contigo se hunde como una ballena y sale de debajo de ti con la boca abierta. Te quedas dentro, mirando desde su garganta, hasta que la abres con los brazos. Al saltar, la capa se abre como una manta raya.
 - Las escamas de las bestias salían medio transparentes y se veía el cielo a través. Ya no.
 - Mientras llevas puesta la cabeza de tu bestia, el casco de debajo no se dibuja. Sigue protegiendo igual.
 - No cambian el daño, las recargas ni a quién dan. Con `visuals_3d` apagado se ven como antes.
-- Todavía no se eligen al renacer: se prueban con `/hxh fusion <cuál> 100` (`grifo`, `dragon`, `cerbero`, `kukulkan`, `hidra`, `kraken` o `fenix`), y la J.
+- Todavía no se eligen al renacer: se prueban con `/hxh fusion <cuál> 100` (`grifo`, `dragon`, `cerbero`, `kukulkan`, `hidra`, `kraken`, `fenix` o `bloop`), y la J.
 
 ## [0.118.0] — 2026-12-31 — Los iconos de los primeros meses
 

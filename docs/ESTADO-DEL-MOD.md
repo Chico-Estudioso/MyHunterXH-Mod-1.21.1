@@ -266,7 +266,7 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 - **Habilidades natas** — 7 de las 8 del guion. Cuerpo de quimera espera a Blockbench.
 - **Iconos** — ninguno en negro y rosa ni compartido por dos objetos. Los de los primeros meses se rehicieron en la 0.118.0 con `art_templates/items/`. Los provisionales, en `TEXTURAS-PENDIENTES.md`.
 - **Sonidos** — 29 propios: aura, posturas, voz de cada tipo, forma híbrida, examen y Copa (`ModSounds`, `art_templates/sounds/generar.py`). Lo demás usa sonidos de Minecraft: Hatsus sueltos, jefes, Maus y distritos.
-- **Criaturas 3D** — de las 9 bestias (E3), el Pegaso, el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra, el Kraken y el Fénix. El Bloop usa el cuadrúpedo de siempre hasta tener su modelo.
+- **Criaturas 3D** — las 9 bestias (E3), sueltas y fundidas contigo. Las hizo Blockbench y las reparte `entity/BeastForm`. Sin aprobar: no se eligen al renacer.
 - **Enganche** — `PlayerNenEvents.java:106` desbloqueo de Maus/entrega de mesa por afinar.
 
 ## Docs de seguimiento (índice)

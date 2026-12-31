@@ -88,8 +88,9 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 - **Pocos tonos:** diecinueve grises fijos (`RAMP`). El cuerpo, a medio gris; lo que destaca (plumas, crin), claro; cascos y sombras, oscuro.
 - **Luz de arriba**, seguida en todo el cuerpo: que no vuelva a empezar en cada cubo.
 - **Trazos cortos**, no ruido. El ruido por todas partes ensucia; una raya de cada diez basta.
-- **Materiales** que ya hay: `fur`, `face`, `muzzle`, `hoof`, `metal`, `gem`, `hair`, `scales`, `feather`. Para escamas grandes, `scale`; para membrana, `skin`; para piel mojada, `slick` y `sucker`. **`flame`** es una pluma que se vuelve fuego: `heat` dice lo encendida que está en la raíz y en la punta, y con `tip` acaba en llama.
+- **Materiales** que ya hay: `fur`, `face`, `muzzle`, `hoof`, `metal`, `gem`, `hair`, `scales`, `feather`. Para escamas grandes, `scale`; para membrana, `skin`; para piel mojada, `slick` y `sucker`; para piel de ballena, `whale`, con sus pliegues en `pleat`; por dentro de una boca, `maw`; para anillos de sonido, `sonar` (y `rings`, que los pinta sobre otro material). **`flame`** es una pluma que se vuelve fuego: `heat` dice lo encendida que está en la raíz y en la punta, y con `tip` acaba en llama.
 - **Los ojos** se dibujan a mano, en `<id>.detalles.json`. En negativo, además, brillan y van a `_glowmask.png`.
+- **Lo que flota de verdad** (anillos de sonido, piedras en órbita) se apunta en `flotan`, en `tipos.json`: si no, `comprobar.js` lo da por suelto, quieto o en marcha.
 - **El brillo se pinta encima**, con `client/render/GlowMaskLayer`, y vale brillar a medias. La capa de GeckoLib no: borra de la textura todo lo que brilla.
 - **Si se pinta a color**, el juego lo nota y deja de teñirla.
 - **Las UV** las reparte `m.pack([...])` por hojas. Si dos caras se pisan, no deja seguir.
@@ -158,8 +159,13 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 | Un pulpo que parecía una mantis | Cabeza estrecha, brazos rectos y ojos tapados | Cabeza ancha, brazos con curva de lado y los ojos en dos bultos que sobresalen |
 | Varios cuellos se leen como un bulto | Están a la misma altura y del mismo gris que el cuerpo | Cada uno con su altura y su lado, cuerpo oscuro y cabezas claras. Mirar la silueta en negro |
 | La cola se clava en el suelo al levantarse de manos | Sus giros se sumaban a los del cuerpo | Con `serpiente.js` también en la cola: se cuenta desde el suelo |
+| Fundido, el cuerpo parecía un bloque | Cinturón, chaleco y guanteletes a la misma altura y del mismo tono | Oscuro por fuera y claro por dentro, como una ballena, y las piezas a alturas distintas |
+| No se te veía la cara dentro de la boca | Los dientes de delante hacían de reja | En reposo, la boca abierta, y delante solo dos o tres colmillos, a los lados |
+| Dos anillos en los puños parecían ojos de broma | Al fundirse, las manos pasaban por delante de la cara | Las manos, a las orejas, y los anillos aparecen después |
+| En primera persona, la cola te tapaba los ojos | En la ráfaga la bestia sale delante y a tu derecha: lo que lleva detrás te queda encima | La cola, en alto o a un lado. `comprobar.js` lanza rayos desde tus ojos y falla si tapa más de un 15 % del tiempo |
 | Al cambiar de paso, un salto | GeckoLib multiplica la velocidad por todo el tiempo que lleva | `PacedController` |
 | El juego se cerraba al dibujar la silueta del paso atrás | El dibujo de GeckoLib usa siempre su propio búfer | `defaultRender` con el que dan |
+| Una foto mala que ya estaba arreglada | Era de la tanda anterior, en la misma carpeta | `nube.py` vacía la carpeta antes de bajar las nuevas |
 | Fotos con el menú de pausa delante | La ventana perdió el foco | `pauseOnLostFocus = false`, y las fotos, en la nube |
 
 ## Las que siguen
@@ -175,4 +181,4 @@ En este orden, por parecido. La frase es el punto de partida, no algo cerrado.
 | ✔ | Hidra | `serpiente.js` sobre `cuatro_patas.js` | Un abanico de cuellos | Cuellos a destiempo; si uno pega, otro vigila |
 | ✔ | Kraken | `tentaculos.js` sobre `serpiente.js` | Cabeza en punta y brazos por todas partes | Los brazos tantean; agarra y aplasta |
 | ✔ | Fénix | `alas_fuego.js` y `serpiente.js` | Cola de cintas más larga que el cuerpo | Flota. Se deja caer y vuelve a subir |
-| 8 | Bloop | Cuerpo propio | Una boca que ocupa medio cuerpo | Lento, hasta que abre la boca |
+| ✔ | Bloop | Cuerpo propio | Una boca que ocupa medio cuerpo | Lento, hasta que abre la boca. Oye en vez de mirar |

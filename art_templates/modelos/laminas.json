@@ -126,6 +126,27 @@
       { "id": "rush", "texto": "rush: muerden de dos en dos", "giro": 40, "picado": 10, "alto": 3.8 }
     ]
   },
+  "bloop": {
+    "titulo": "Bloop, la bestia suelta", "color": "3F86D8", "centro": [0, 13, 4], "alto": 4, "jugador": [-34, -18],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: escucha con una oreja, luego con la otra; algo suena y se las tapa", "giro": 35, "alto": 4, "centro": [0, 13, 4] },
+      { "id": "walk", "texto": "walk: se arrastra con un remo y con el otro", "giro": 60, "picado": 16, "alto": 4, "centro": [0, 13, 4] },
+      { "id": "run", "texto": "run: a barrigazos, como una foca", "giro": 70, "picado": 14, "alto": 4.2, "centro": [0, 14, 4] },
+      { "id": "attack", "texto": "attack: abre la boca entera (aviso), la cierra de golpe y traga", "tiempos": [0, 0.14, 0.24, 0.35, 0.42, 0.5, 0.66, 0.84], "giro": 50, "centro": [0, 15, 0], "alto": 4.6 },
+      { "id": "cast", "texto": "cast: se tapa las orejas y se le hincha la garganta (aviso); suelta todo el ruido que lleva dentro", "tiempos": [0, 0.26, 0.42, 0.55, 0.64, 0.74, 0.86, 1.16], "giro": 40, "centro": [0, 16, -6], "alto": 5.4 },
+      { "id": "rush", "texto": "rush: un bocado cada 0,15 s, y al final el grito", "tiempos": [0, 0.06, 0.15, 0.21, 0.36, 0.51, 1.32, 1.46], "giro": 50, "centro": [0, 20, -2], "alto": 5.6 },
+      { "id": "fuse", "texto": "fuse: te oye, se hunde como una ballena y sale por debajo de ti con la boca abierta", "tiempos": [0, 0.16, 0.3, 0.42, 0.68, 0.8, 0.9, 0.97], "giro": 60, "centro": [0, 14, -16], "alto": 7 }
+    ]
+  },
+  "bloop_fusion": {
+    "titulo": "Bloop, fundido contigo", "color": "3F86D8", "centro": [0, 20, 2], "alto": 3.6,
+    "animaciones": [
+      { "id": "fuse", "texto": "fuse, el segundo 1 en adelante: estás dentro de su boca cerrada, y la abres tú con los dos brazos", "tiempos": [0.94, 1.05, 1.16, 1.38, 1.52, 1.62, 1.74, 2.0], "giro": 30, "picado": 8, "alto": 4.8, "centro": [0, 21, -4] },
+      { "id": "idle", "texto": "idle: una oreja va hacia lo que suena, y luego la otra", "giro": 30, "picado": 10, "alto": 3.9 },
+      { "id": "air", "texto": "air: la capa se abre como una raya", "giro": 150, "picado": 18, "alto": 4.6, "centro": [0, 20, 8] },
+      { "id": "rush", "texto": "rush: muerde con él, y los tambores suenan", "giro": 40, "picado": 10, "alto": 4.2 }
+    ]
+  },
   "fenix": {
     "titulo": "Fénix, la bestia suelta", "color": "FF7A2A", "centro": [0, 26, 8], "alto": 5, "jugador": [-46, -14],
     "animaciones": [
