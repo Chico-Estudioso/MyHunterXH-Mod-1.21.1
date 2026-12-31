@@ -32,6 +32,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.locale.Language;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -363,7 +364,9 @@ public final class PlotTests {
             check(helper, Compass.goal(p) == null, "La brújula sigue señalando algo de la trama");
             if (first == 1) check(helper, watched == 1 && lost == 0, "Quien sigue bien a alguien se ve descubierto " + watched + " veces y lo pierde " + lost);
             check(helper, burns == (writes ? 0 : 1), "Los papeles arden " + burns + " veces");
-            check(helper, cap().speech().entries().stream().noneMatch(e -> e.text().contains("plot.myhunterxh")), "Alguien dice algo sin escribir");
+            // Lo dicho se guarda sin traducir: hay que leerlo como lo leería quien juega
+            List<String> said = cap().speech().entries().stream().map(e -> Component.Serializer.fromJson(e.text(), p.registryAccess()).getString()).toList();
+            check(helper, !said.isEmpty() && said.stream().noneMatch(t -> t.contains("plot.myhunterxh")), "Alguien dice algo sin escribir: " + said);
             int many = Bounties.daily(cap());
             List<Poster> today = Poster.today(p.getUUID(), 40, many);
             check(helper, today.size() == Poster.DAILY + (writes ? 1 : 0) && (!writes || today.getLast().danger() >= 4), "Carteles al día: " + today);
