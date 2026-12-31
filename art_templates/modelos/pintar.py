@@ -351,6 +351,30 @@ def tone(cube, face, p, s, t):
         v = 0.62 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + (k if axis != 1 else 0.0) + 0.10 * (p[1] / h - 0.5)
         if axis != 1 and h >= 5 and 0.9 < p[1] < 1.6 and int(fold * SCALE) % 4 < 2:
             v += 0.16
+    elif mat == "mosaic":  # piel de serpiente rota en trozos: cada uno de un tono, y entre medias venas negras que no siguen ninguna fila
+        cell, near, gap = facets(cube, flat(p, face), 5.6 * opt.get("big", 1))
+        v = 0.74 + opt.get("shade", 0.0) + LIGHT[face] * 1.0 + 0.16 * (noise(name, "trozo", *cell) - 0.5) + 0.04 * (n - 0.5)
+        v -= 0.56 if gap < 0.55 else 0.10 if gap < 1.1 else 0.0
+        v -= 0.34 if gap > 1.1 and noise(name, "raya", *cell) > 0.7 and int((p[0] + p[1] * 0.7 + p[2] * 0.5) * SCALE) % 6 == 0 else 0.0
+    elif mat == "wrinkle":  # piel que sobra: arrugas que dan la vuelta, unas sobre otras, con el surco oscuro y el lomo claro
+        turn = p[2] + 0.8 * math.sin((p[0] + p[1] * 0.6) * 0.7 + noise(name) * 6) + 0.5 * math.sin(p[1] * 0.9)
+        k = (turn * 0.62) % 1.0
+        v = 0.56 + opt.get("shade", 0.0) + LIGHT[face] * 1.3 + (-0.24 if k < 0.2 else 0.12 if 0.45 < k < 0.8 else 0.0) + 0.05 * (n - 0.5)
+    elif mat == "jet":  # negro y pulido: casi sin luz, menos un brillo cuadrado arriba y su reflejo por abajo
+        up = p[1] / h if axis != 1 else 1 - p[2] / d if face == "up" else p[2] / d
+        side = p[0] / w if axis != 0 else p[2] / d
+        spot, big = max(abs(side - 0.3) * 1.5, abs(up - 0.76)), max(w, h, d) > 9
+        v = 0.17 + opt.get("shade", 0.0) + LIGHT[face] * 0.7 + 0.14 * up + (0.62 if spot < 0.075 else 0.24 if spot < 0.15 else 0.0) * big + (0.13 if 0.06 < up < 0.16 and 0.35 < side < 0.88 else 0.0)
+    elif mat == "burr":  # pelusa de planta: hebras cortas que van a lo largo, cada una con su punta clara; con luz arriba y muy oscura abajo
+        long = max(range(3), key=lambda a: size[a])
+        k = [i for i in range(3) if i not in (axis, long)][0] if long != axis else (0 if axis != 0 else 2)
+        row, along = int(p[k] * SCALE), p[long] + 3.5 * noise(name, axis, "hebra", int(p[k] * SCALE))
+        v = 0.42 + opt.get("shade", 0.0) + LIGHT[face] * 0.8 + 0.18 * (noise(name, axis, row, int(along / 3.5)) - 0.5) + (0.18 if along % 3.5 > 2.8 else -0.10 if along % 3.5 < 0.6 else 0.0)
+    elif mat == "stalk":  # carne de tallo: lisa y clara, con hebras muy finas a lo largo y la sombra a los lados, como un músculo
+        long = opt.get("along", 1)
+        k = [i for i in range(3) if i not in (axis, long)][0] if long != axis else (0 if axis != 0 else 2)
+        side = abs(p[k] / size[k] - 0.5) * 2
+        v = 0.70 + opt.get("shade", 0.0) * 1.3 + LIGHT[face] * 1.5 - 0.26 * side ** 4 + 0.26 * (p[1] / h - 0.5) - (0.20 if axis != 1 and p[1] < 0.55 else 0.10 if axis != 1 and p[1] < 1.05 else 0.0) + (0.05 if noise(name, axis, "hebra", int(p[k] * SCALE), int(p[long] / 5)) > 0.8 else -0.07 if noise(name, axis, "hilo", int(p[k] * SCALE), int(p[long] / 4)) < 0.10 else 0.0)
     elif mat == "bisque":  # porcelana: lisa y clara, con un brillo pequeño y alguna grieta fina
         cell, _, gap = facets(cube, flat(p, face), 7.0)
         v = 0.80 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + 0.08 * (p[1] / h - 0.5) + (0.10 if axis != 1 and h > 4 and p[1] > h - 2 and 0.6 < (p[0] if axis == 2 else p[2]) < 2 else 0.0)

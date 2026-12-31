@@ -78,11 +78,11 @@
     // hatsu/, sin animaciones, y al juego solo cuando en hatsus.json pone que están aprobados.
     T.save = id => {
         T.open(id);
-        // Una plantilla no va al juego: su .bbmodel, a plantillas/, y lo demás a build/, para que comprobar.js lo mire.
+        // Una plantilla no va al juego: su .bbmodel, a plantillas/, y lo demás a build/, para que comprobar.js lo mire. Tampoco un modelo guardado para más adelante.
         const base = fs.existsSync(REPO + 'art_templates/modelos/plantillas/' + id + '.js');
         const kinds = JSON.parse(fs.readFileSync(REPO + 'art_templates/modelos/tipos.json', 'utf8')), dir = (kinds.tipos[kinds.modelos[id]] || {}).carpeta || 'entity', hatsu = dir === 'hatsu';
         // Un modelo puede ser de varios Hatsus: lo dice "modelo" en hatsus.json.
-        const all = hatsu ? Object.entries(JSON.parse(fs.readFileSync(REPO + 'art_templates/hatsus/hatsus.json', 'utf8')).hatsus) : [], wait = base || hatsu && !all.some(([k, v]) => (v.modelo || k) === id && ['aprobado', 'juego'].includes(v.estado));
+        const all = hatsu ? Object.entries(JSON.parse(fs.readFileSync(REPO + 'art_templates/hatsus/hatsus.json', 'utf8')).hatsus) : [], wait = base || kinds.guardados.includes(id) || hatsu && !all.some(([k, v]) => (v.modelo || k) === id && ['aprobado', 'juego'].includes(v.estado));
         const assets = wait ? OUT + 'plantillas/' : REPO + 'src/main/resources/assets/myhunterxh/', bb = REPO + 'art/blockbench/' + (base ? 'plantillas/' : '') + id + '.bbmodel';
         T.undummy();
         T.pose();

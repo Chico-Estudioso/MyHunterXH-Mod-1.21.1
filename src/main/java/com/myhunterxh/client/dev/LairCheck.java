@@ -3,6 +3,7 @@ package com.myhunterxh.client.dev;
 import com.myhunterxh.client.fusion.BeastBodies;
 import com.myhunterxh.dimension.Landing;
 import com.myhunterxh.dimension.continent.ContinentSite;
+import com.myhunterxh.dimension.continent.Realm;
 import com.myhunterxh.entity.CalamityEntity;
 import com.myhunterxh.entity.CalamityForm;
 import com.myhunterxh.expedition.BreathEncounter;
@@ -156,6 +157,8 @@ final class LairCheck {
     /** Desde fuera y un poco alto, con ella y quien aguanta en la misma foto. */
     private static void far(Minecraft mc, ContinentSite lair) {
         Vec3 me = mc.player.position(), middle = new Vec3(lair.x + 0.5, lair.floor, lair.z + 0.5).subtract(me);
-        ClientCheck.look(mc, middle.add(17, 9, 14), middle.add(0, 7, 2));
+        // En el laberinto, desde dentro del primer muro, o solo se ven ladrillos.
+        if (lair.realm == Realm.TIERRA_ROJA) ClientCheck.look(mc, middle.add(11, 7.5, 9), middle.add(0, 6, 0));
+        else ClientCheck.look(mc, middle.add(17, 9, 14), middle.add(0, 7, 2));
     }
 }

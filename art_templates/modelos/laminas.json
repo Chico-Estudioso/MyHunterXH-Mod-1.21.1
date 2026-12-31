@@ -210,18 +210,41 @@
       { "id": "sit", "texto": "sit", "giro": 50 }, { "id": "phase2", "texto": "phase2", "tiempos": [0, 0.2, 0.4, 0.5, 0.56, 0.64, 1.0, 1.5], "giro": 35 }, { "id": "death", "texto": "death", "giro": 50 }]
   },
   "hellbell": {
-    "titulo": "Hellbell, la campana (en el juego, al doble de este tamaño)", "propio": true, "centro": [0, 62, 0], "alto": 9.4, "alto_animacion": 9.6, "giro": 20, "jugador": [-34, -10],
+    "titulo": "Hellbell, la serpiente de dos colas (en el juego, al doble de este tamaño)", "propio": true, "centro": [0, 70, -6], "alto": 9, "alto_animacion": 11, "giro": 24, "jugador": [-64, -26],
     "animaciones": [
-      { "id": "idle", "texto": "idle: se mece y te busca con una bocina y con la otra; a mitad se para, como si te hubiera oído" },
-      { "id": "attack", "texto": "attack: guarda la cabeza y se iza con los brazos (aviso, 1,2 s); la suelta entera hacia abajo", "tiempos": [0, 0.4, 0.8, 1.02, 1.14, 1.2, 1.42, 1.8], "giro": 60 },
-      { "id": "cast", "texto": "cast: la cabeza pega en un lado y en el otro, y a cada golpe sale un anillo", "tiempos": [0, 0.44, 0.7, 0.8, 0.94, 1.2, 1.7, 2.2], "giro": 0 },
-      { "id": "listen", "texto": "listen: tres toques; luego baja la cabeza, abre las bocinas y no se mueve nada", "tiempos": [0, 0.06, 0.6, 0.9, 1.8, 2.14, 2.5, 2.8], "giro": 20 },
-      { "id": "phase2", "texto": "phase2: se iza, abre las costillas como una mano y grita", "tiempos": [0, 0.4, 0.6, 0.8, 0.94, 1.4, 1.9, 2.2], "giro": 30 },
-      { "id": "death", "texto": "death: no muere, se vuelve a dormir; guarda la cabeza y cierra la campana", "tiempos": [0, 0.6, 1.2, 1.6, 2, 2.4, 2.8, 3], "giro": 20 }
+      { "id": "idle", "texto": "idle: cuelga del travesaño y te busca despacio con la cabeza; las colas se rizan", "tiempos": [0, 0.8, 1.6, 2.4, 3.2, 4, 4.8, 5.6] },
+      { "id": "attack", "texto": "attack: encoge el fuelle y echa la cabeza atrás (aviso, 1,2 s); lo suelta entero hacia ti", "tiempos": [0, 0.4, 0.8, 1.02, 1.12, 1.2, 1.42, 1.8], "giro": 60 },
+      { "id": "cast", "texto": "cast: toca la campana con las agujas, una y otra, y a cada golpe sale un anillo", "tiempos": [0, 0.44, 0.7, 0.86, 1.2, 1.36, 1.7, 2.2], "giro": 10 },
+      { "id": "listen", "texto": "listen: la campana suena tres veces; luego levanta la cabeza y no se mueve nada", "tiempos": [0, 0.26, 0.66, 1.06, 1.3, 2, 2.6, 2.84], "giro": 20 },
+      { "id": "phase2", "texto": "phase2: se encoge y revienta: la boca, el cuello y las dos colas, abiertos", "tiempos": [0, 0.4, 0.6, 0.8, 0.94, 1.4, 1.9, 2.2], "giro": 24 },
+      { "id": "death", "texto": "death: no muere, se vuelve a dormir; arrima la cabeza a su propio cuerpo y cierra los ojos", "tiempos": [0, 0.5, 1, 1.4, 1.8, 2.2, 2.6, 3], "giro": 24 }
     ]
   },
   "brion": {
-    "titulo": "Brion, la planta (en el juego, al doble de este tamaño)", "propio": true, "centro": [0, 44, -4], "alto": 6.8, "alto_animacion": 8.8, "giro": 50, "jugador": [-52, -24],
+    "titulo": "Brion, el arma vegetal (en el juego, al doble de este tamaño)", "propio": true, "centro": [0, 48, 0], "alto": 7, "alto_animacion": 8.4, "giro": 24, "jugador": [-44, -20],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: casi quieto, con los brazos caídos; la bola gira despacio sobre los hombros", "tiempos": [0, 0.8, 1.6, 2.4, 3.2, 4, 4.8, 5.6] },
+      { "id": "attack", "texto": "attack: baja una mano hacia el suelo (aviso, 1,3 s), cierra el puño y tira: la raíz sale debajo de ti", "tiempos": [0, 0.4, 0.8, 1.1, 1.2, 1.3, 1.5, 2] },
+      { "id": "cast", "texto": "cast: se encoge con los brazos cruzados (1,7 s) y se abre de golpe; la bola se eriza y salen los radios", "tiempos": [0, 0.5, 1, 1.6, 1.7, 1.86, 2.2, 2.6] },
+      { "id": "drink", "texto": "drink: te tiende las manos, la bola se abre en gajos y bebe (2,3 s); se cierra de golpe", "tiempos": [0, 0.5, 0.9, 1.3, 1.8, 2.24, 2.36, 2.9] },
+      { "id": "phase2", "texto": "phase2: se dobla y revienta: la bola entreabierta, erizada y temblando", "tiempos": [0, 0.4, 0.7, 0.8, 1, 1.4, 1.8, 2.3] },
+      { "id": "death", "texto": "death: no muere, se vuelve a dormir; deja caer los brazos y la bola se le vence sobre el pecho", "tiempos": [0, 0.5, 1, 1.4, 1.8, 2.2, 2.6, 3.2] }
+    ]
+  },
+  "numa": {
+    "titulo": "Numa, la que mira (en el juego, al doble de este tamaño)", "propio": true, "centro": [0, 60, 0], "alto": 9.4, "alto_animacion": 10, "giro": 20, "jugador": [-38, -10],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: se mece y te mira; a mitad parpadea, y al abrir ya está mirando a otro lado", "tiempos": [0, 0.8, 1.6, 2.6, 2.8, 3.1, 4, 5] },
+      { "id": "attack", "texto": "attack: guarda el ojo y se iza (aviso, 1,4 s); se suelta entera hacia abajo, y arriba salta el agua", "tiempos": [0, 0.5, 1, 1.22, 1.34, 1.4, 1.6, 2], "giro": 50 },
+      { "id": "cast", "texto": "cast: abre las ocho hojas, junta la luz en un punto y barre de lado a lado (2 s)", "tiempos": [0, 0.5, 1, 1.8, 2, 2.3, 2.6, 3] },
+      { "id": "veil", "texto": "veil: cierra el ojo y las hojas: no está donde la ves (2,5 s, mientras pide En)", "tiempos": [0, 0.3, 0.6, 1, 2.4, 2.54, 2.7, 3] },
+      { "id": "search", "texto": "search: baja la cabeza y pasea la luz como un faro (2,5 s, mientras pide Zetsu); acaba parada en ti", "tiempos": [0, 0.5, 1, 1.4, 1.7, 2.2, 2.5, 3] },
+      { "id": "phase2", "texto": "phase2: se encoge y revienta abierta, con el ojo de par en par", "tiempos": [0, 0.4, 0.64, 0.8, 0.9, 1.3, 1.9, 2.3] },
+      { "id": "death", "texto": "death: parpadea cada vez más despacio, guarda el ojo y se cierra", "tiempos": [0, 0.5, 0.9, 1.4, 1.9, 2.4, 3, 3.6] }
+    ]
+  },
+  "kolumflower": {
+    "titulo": "Kolumflower, guardada para un jefe (falta el combate)", "propio": true, "centro": [0, 44, -4], "alto": 6.8, "alto_animacion": 8.8, "giro": 50, "jugador": [-52, -24],
     "animaciones": [
       { "id": "idle", "texto": "idle: respira por la flor y tantea; cada brazo va a lo suyo" },
       { "id": "attack", "texto": "attack: sube los brazos (aviso, 1,3 s) y los clava a la vez; la raíz sale debajo de ti", "tiempos": [0, 0.4, 0.75, 1.08, 1.2, 1.3, 1.75, 2.1] },
@@ -252,6 +275,21 @@
       { "id": "listen", "texto": "listen: te toca. La mano detrás de la oreja que no tiene, y la otra hacia ti", "giro": 20 },
       { "id": "phase2", "texto": "phase2: se agarra a la cuna y la boca se le abre hasta donde no debería", "tiempos": [0, 0.35, 0.6, 0.75, 0.88, 1.3, 1.85, 2.4], "giro": 20 },
       { "id": "death", "texto": "death: bosteza, se arropa y la cuna se va parando sola", "tiempos": [0, 0.5, 0.9, 1.4, 1.9, 2.5, 3.3, 4.4] }
+    ]
+  },
+  "pilardeath": {
+    "titulo": "PilarDeath, guardado y a medias (falta retocar el modelo y el combate)", "propio": true, "centro": [0, 66, -4], "alto": 9.2, "alto_animacion": 10.4, "giro": 30, "jugador": [-46, -20],
+    "animaciones": [
+      { "id": "idle", "texto": "idle: se cose. Mete la aguja, tira hasta que el hilo se tensa y vuelve", "tiempos": [0, 0.55, 1, 1.65, 2.8, 3.35, 4.45, 5.2] },
+      { "id": "attack", "texto": "attack: se estira entera y clava las manos en el suelo (1,2 s)", "tiempos": [0, 0.35, 0.6, 0.92, 1.08, 1.2, 1.5, 2] },
+      { "id": "cast", "texto": "cast: se enrosca y se suelta en redondo (1,5 s): anillos y radios", "tiempos": [0, 0.4, 0.7, 1.05, 1.35, 1.5, 1.8, 2.3] },
+      { "id": "ask_ten", "texto": "ask_ten: muy derecha, las palmas hacia ti y la luz igual por todas partes", "tiempos": [0, 0.3, 0.65, 1.2, 1.8, 2.4, 2.7, 3], "giro": 20 },
+      { "id": "ask_ren", "texto": "ask_ren: se encoge y se abre de golpe; la luz se le sale", "tiempos": [0, 0.3, 0.45, 0.6, 1.2, 1.8, 2.4, 2.8], "giro": 20 },
+      { "id": "ask_zetsu", "texto": "ask_zetsu: se abraza, agacha la cabeza y se apaga entera", "tiempos": [0, 0.3, 0.5, 0.65, 1.4, 2.4, 2.7, 3], "giro": 20 },
+      { "id": "ask_ken", "texto": "ask_ken: los antebrazos delante, como un muro, y la luz en ellos", "tiempos": [0, 0.3, 0.5, 0.65, 1.4, 2.4, 2.7, 3], "giro": 20 },
+      { "id": "ask_ryu", "texto": "ask_ryu: la luz pasa de una mano a la otra", "tiempos": [0, 0.35, 0.65, 1.05, 1.2, 1.5, 1.95, 2.3], "giro": 30 },
+      { "id": "phase2", "texto": "phase2: se le saltan las costuras y se abre el pecho", "tiempos": [0, 0.4, 0.6, 0.75, 0.88, 1.35, 1.85, 2.4], "giro": 20 },
+      { "id": "death", "texto": "death: la última puntada, corta el hilo, cruza los brazos y vuelve a ser un pilar", "tiempos": [0, 0.5, 1.2, 1.45, 2, 2.6, 3.4, 4.4], "giro": 20 }
     ]
   }
 }

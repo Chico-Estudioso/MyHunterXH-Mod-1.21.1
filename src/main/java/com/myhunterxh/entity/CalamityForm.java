@@ -12,14 +12,14 @@ import java.util.Map;
  */
 public enum CalamityForm {
 
-    /** Cuelga del badajo de su campana: baja de ahí y ahí se vuelve. */
+    /** Va enroscada en un travesaño que cuelga del badajo de la campana grande: baja de ahí y ahí se vuelve. */
     HELLBELL(Realm.DUNAS, 4.2, true, 1.6F, "", 0, 0, 60, Map.of(
             Move.BLOW, new Gesture("attack", 24, 24, 44, 1),
             Move.SWEEP, new Gesture("cast", 14, 34, 52, 1),
             Move.ASK, new Gesture("listen", 54, 54, 68, 2),
             Move.ROAR, new Gesture("phase2", 16, 30, 48, 1))),
-    /** Echa raíces: los pies no se mueven, y solo se gira la flor. */
-    BRION(Realm.TIERRA_ROJA, 0, false, 0, "stem_1", 360, 2.2F, 64, Map.of(
+    /** De las rodillas para abajo son raíces: los pies no se mueven, y se gira por la cintura, hasta donde haga falta, como un tallo. */
+    BRION(Realm.TIERRA_ROJA, 0, false, 0, "waist", 360, 2.2F, 64, Map.of(
             Move.BLOW, new Gesture("attack", 26, 26, 48, 0),
             Move.SWEEP, new Gesture("cast", 34, 34, 58, 1),
             Move.ASK, new Gesture("drink", 46, 46, 66, 2),
