@@ -3,7 +3,7 @@
 // hasta 2,8 s escuchando (56).
 'use strict';
 const s = require('./serpiente');
-const { arm, smooth } = require('./brazos');
+const { arm } = require('./brazos');
 const { keys, wave } = { ...require('./gestos'), ...require('./taller') };
 module.exports = (m, { right, HOLD, R0, THREADS }) => {
     const R3 = v => Math.round(v * 1000) / 1000, E = 'easeInOutSine', IN = 'easeInQuad', OUT = 'easeOutQuad', TAU = Math.PI * 2;
@@ -20,7 +20,7 @@ module.exports = (m, { right, HOLD, R0, THREADS }) => {
             const rest = a.aim(REST[hand], REST[dir]), body = k => ({ r: k.r, p: [0, 0, 0] });
             Object.assign(out, a.poses(rest, full.map(k => [k.t, k[hand], k[dir], k.e, body(k)])));
             THREADS.forEach((_, i) => { // cada hilo es un cuarto tramo que siempre mira al suelo
-                const b = `${a.name.replace('arm', 'thread')}_${i + 1}`, still = [...rest, [-90, rest[2][1]]], all = smooth(s.poses([...a.names, b], -1, still, full.map(k => [k.t, [...a.aim(k[hand], k[dir], body(k)), [-90 + k.w * [1, -0.7, 0.8][i] * side, k[dir][1]]], k.e]), t => full.find(k => k.t === t).r), s.angles(-1, still));
+                const b = `${a.name.replace('arm', 'thread')}_${i + 1}`, still = [...rest, [-90, rest[2][1]]], all = s.poses([...a.names, b], -1, still, full.map(k => [k.t, [...a.aim(k[hand], k[dir], body(k)), [-90 + k.w * [1, -0.7, 0.8][i] * side, k[dir][1]]], k.e]), t => full.find(k => k.t === t).r);
                 out[b] = all[b];
             });
         }

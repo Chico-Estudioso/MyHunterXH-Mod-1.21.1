@@ -3,7 +3,6 @@
 // y 2,6 s el tizne (52), que es cuando se cierra la mano.
 'use strict';
 const s = require('./serpiente');
-const { way } = require('./brazos');
 const { keys, wave } = { ...require('./gestos'), ...require('./taller') };
 module.exports = (m, { right, left, HOLD, TAIL }) => {
     const R3 = v => Math.round(v * 1000) / 1000, E = 'easeInOutSine', IN = 'easeInQuad', OUT = 'easeOutQuad';
@@ -20,7 +19,7 @@ module.exports = (m, { right, left, HOLD, TAIL }) => {
             skirt: { rotation: full.map((k, i) => [lag(k, i), [Math.min(8, -k.r[0] * 0.9), 0, -k.r[2]], k.e]) },
         };
     };
-    const tail = (L, turns, lean = () => [0, 0, 0]) => s.flow(s.names('tail', 4), -1, TAIL, L, t => TAIL.map(([r, a], i) => [r + (4 + i * 3) * Math.sin(2 * Math.PI * (turns * t / L - i * 0.17)), a + (6 + i * 9) * Math.cos(2 * Math.PI * (turns * t / L - i * 0.21))]), { turns, base: lean });
+    const tail = (L, turns) => s.flow(s.names('tail', 4), -1, TAIL, L, t => TAIL.map(([r, a], i) => [r + (4 + i * 3) * Math.sin(2 * Math.PI * (turns * t / L - i * 0.17)), a + (6 + i * 9) * Math.cos(2 * Math.PI * (turns * t / L - i * 0.21))]), { turns });
     const loose = (L, turns, a = 1) => {
         const out = {};
         [1, 2, 3].forEach((k, i) => { out[`skirt_${k}`] = { rotation: wave(L, [4 * a, 0, 2 * a], { phase: i * 0.21, turns }) }; out[`skirt_${k}_low`] = { rotation: wave(L, [7 * a, 0, 3 * a], { phase: i * 0.21 + 0.16, turns }) }; });
