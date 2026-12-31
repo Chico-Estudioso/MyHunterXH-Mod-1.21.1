@@ -323,8 +323,8 @@ import net.minecraft.world.entity.monster.Vindicator;
  * técnica en tercera y primera persona, las pantallas del mod y los sitios del Continente. Escribe las fotos en el registro
  * ({@code CLIENTE_JPG}) y «CLIENTE OK» si nada ha fallado. En una partida normal no hace nada.
  *
- * <p>El recorrido va en seis partes, y la CI las hace a la vez: {@code pantallas}, {@code mundo}, {@code edificios}, {@code guaridas}, {@code hatsus} y
- * {@code cierre}. Con {@code todo} van seguidas. {@code bestias} es un trozo de {@code guaridas}, para mirar un modelo nuevo sin esperar a lo demás. Cada una tiene que valer por sí sola, sin contar con lo que haya hecho otra. Las que se conectan a un servidor
+ * <p>El recorrido va en ocho partes, y la CI las hace a la vez: {@code pantallas}, {@code mundo}, {@code edificios}, {@code guaridas}, {@code hatsus}, {@code lanzados},
+ * {@code cuerpo} y {@code cierre}. Con {@code todo} van seguidas. {@code bestias} es un trozo de {@code guaridas}, para mirar un modelo nuevo sin esperar a lo demás. Cada una tiene que valer por sí sola, sin contar con lo que haya hecho otra. Las que se conectan a un servidor
  * están en {@link ConnectedCheck}.
  */
 @EventBusSubscriber(modid = MyHunterXH.MOD_ID, value = Dist.CLIENT)
@@ -451,9 +451,9 @@ public final class ClientCheck {
         }
         if (does("hatsus")) {
             rock(mc);
-            looks(mc, false);
+            looks(mc, "hatsus");
         }
-        if (does("lanzados")) looks(mc, true);
+        for (String part : new String[] {"lanzados", "cuerpo"}) if (does(part)) looks(mc, part);
         if (does("guaridas") || does("bestias")) for (Pair pair : Pair.values()) if (BeastForm.of(pair) != null) beast(mc, pair);
         if (does("guaridas")) {
             auras(mc);
@@ -687,8 +687,8 @@ public final class ClientCheck {
         static Shot again(String name, double at) { return new Shot(name, at, true); }
     }
 
-    /** Los demás Hatsus con aspecto propio, usados de verdad: de lado, por sus ojos y, los más caros, de noche. {@code thrown}: los que se lanzan, que van en su propia parte de la CI. */
-    private static void looks(Minecraft mc, boolean thrown) {
+    /** Los demás Hatsus con aspecto propio, usados de verdad: de lado, por sus ojos y, los más caros, de noche. {@code part}: cuáles, que cada lote va en su parte de la CI. */
+    private static void looks(Minecraft mc, String part) {
         NenConfig cfg = NenConfig.COMMON;
         Map<BlockPos, BlockState> kept = new HashMap<>();
         Vec3[] home = new Vec3[1];
@@ -707,13 +707,16 @@ public final class ClientCheck {
             cfg.impactBlockDamage.set(true);
             HatsuRenderer.cost();
             server(p -> {
-                BlockPos.betweenClosedStream(p.blockPosition().offset(-16, -8, -16), p.blockPosition().offset(16, 3, thrown ? 34 : 20)).forEach(b -> kept.put(b.immutable(), p.serverLevel().getBlockState(b)));
+                BlockPos.betweenClosedStream(p.blockPosition().offset(-16, -8, -16), p.blockPosition().offset(16, 3, part.equals("lanzados") ? 34 : 20)).forEach(b -> kept.put(b.immutable(), p.serverLevel().getBlockState(b)));
                 type[0] = NenCapabilityProvider.get(p).getNenType();
             });
             stance(NenTechnique.TEN, 1);
         });
-        if (thrown) thrown(mc, mend, home);
-        else conjured(mc, mend, home);
+        switch (part) {
+            case "lanzados" -> thrown(mc, mend, home);
+            case "cuerpo" -> bodily(mc, mend, home);
+            default -> conjured(mc, mend, home);
+        }
         then(20, () -> {
             cfg.enable3dModels.set(true);
             cfg.impactBlockDamage.set(breaks[0]);
@@ -804,6 +807,44 @@ public final class ClientCheck {
         then(5, () -> photo(mc, "hatsu-nen-ball-sin-3d"));
     }
 
+    /** El cuarto: el cuerpo, el hielo y el rayo. */
+    private static void bodily(Minecraft mc, Runnable mend, Vec3[] home) {
+        double[] range = {-11.5, 5.4, 0.5}, rangeTo = {0, 1.9, 6.6}, head = {-6.4, 3.4, 8.6}, headTo = {0, 2.3, 0.4}, bolt = {-9.6, 4.8, -1.0}, boltTo = {0, 1.0, 5.2};
+        for (String how : new String[] {"", "ojos-"}) {
+            look(mc, mend, home, how, "skin_fortification", 9, range, rangeTo, Shot.of("hilo", 0.08), Shot.of("revienta", 0.34), Shot.of("cordillera", 0.62), Shot.of("se-hunden", 2.4));
+            look(mc, mend, home, how, "nen_roar", 4.6, head, headTo, Shot.of("ojos", 0.06), Shot.of("abre", 0.16), Shot.of("murallas", 0.36), Shot.of("aro", 1.2));
+            look(mc, mend, home, how, "aura_ward", 4, new double[] {-7.6, 2.4, 6.6}, new double[] {0, 2.6, 2.0}, Shot.of("levanta", 0.12), Shot.of("ultimo", 0.66), Shot.of("suelo", 0.88));
+            look(mc, mend, home, how, "chain_lightning", 5.5, bolt, boltTo, Shot.of("primero", 0.08), Shot.of("salta", 0.3), Shot.of("red", 0.7), Shot.of("descarga", 0.8));
+            look(mc, mend, home, how, "frost_nova", 4, new double[] {-6.8, 4.6, 7.4}, new double[] {0, 0.6, 0.2}, Shot.of("copo", 0.05), Shot.of("corona", 0.45), Shot.of("cepos", 1.6), Shot.of("se-rompe", 2.8));
+            look(mc, mend, home, how, "muscle_reinforce", 14, new double[] {-2.3, 1.9, 3.3}, new double[] {0, 1.15, 0}, Shot.of("hincha", 0.06), Shot.of("vapor", 0.7), Shot.of("puesto", 2.4));
+            look(mc, mend, home, how, "cookie_heal", 14, new double[] {-3.2, 2.0, 2.9}, new double[] {0, 1.2, 0.3}, Shot.of("bocados", 0.34), Shot.of("se-parte", 0.75), Shot.of("dentro", 1.25), Shot.of("migas", 2.6));
+            look(mc, mend, home, how, "nen_regen_boost", 14, new double[] {-2.8, 1.9, 2.8}, new double[] {0, 1.1, 0.2}, Shot.of("uno", 0.08), Shot.of("cuatro", 0.6), Shot.of("revientan", 0.8), Shot.of("ko", 1.3));
+            look(mc, mend, home, how, "electric_dash", 4.5, new double[] {-8.0, 3.8, -4.0}, new double[] {0, 0.8, 8.0}, Shot.of("flechas", 0.16), Shot.of("railes", 0.4), Shot.of("se-apagan", 0.75));
+            look(mc, mend, home, how, "speed_burst", 14, new double[] {-3.0, 1.6, 2.6}, new double[] {0, 0.75, 0}, Shot.of("aprieta", 0.05), Shot.of("puesto", 0.9));
+            look(mc, mend, home, how, "blink_step", 14, new double[] {-6.4, 2.0, 3.0}, new double[] {0, 1.0, 3.5}, Shot.of("trazo", 0.05), Shot.of("rodajas", 0.28));
+        }
+        look(mc, mend, home, "solo-", "chain_lightning", 5.5, bolt, boltTo, Shot.of("otra-vez", 0.22));
+        then(4, () -> server(p -> p.serverLevel().setDayTime(18_000)));
+        look(mc, mend, home, "noche-", "skin_fortification", 9, range, rangeTo, Shot.of("cordillera", 0.62));
+        look(mc, mend, home, "noche-", "nen_roar", 4.6, head, headTo, Shot.of("murallas", 0.36));
+        // Con lo 3D apagado, los copos y las chispas de antes.
+        then(4, () -> {
+            server(p -> { p.serverLevel().setDayTime(4_000); lit(p, ModWorldNpcs.CAZADOR_RENEGADO.get(), 0, 14, NenTechnique.ZETSU); });
+            NenConfig.COMMON.enable3dModels.set(false);
+            mend.run();
+            refill("frost_nova");
+            watch(mc, home[0], new double[] {-6.8, 4.6, 7.4}, new double[] {0, 0.6, 0.2});
+        });
+        then(30, () -> PacketDistributor.sendToServer(new ActivateHatsuPacket("frost_nova")));
+        then(5, () -> photo(mc, "hatsu-frost-nova-sin-3d"));
+    }
+
+    /** En los que dan a varios, dónde están los demás: a un lado y hacia delante, en bloques. */
+    private static final Map<String, double[][]> AROUND = Map.of("skin_fortification", new double[][] {{0.3, 5.0}}, "nen_roar", new double[][] {{-4.6, -2.0}, {4.4, 2.4}}, "frost_nova", new double[][] {{-3.6, -1.6}, {3.4, 2.0}},
+            "chain_lightning", new double[][] {{3.6, 7.4}, {0.6, 10.6}, {-3.4, 9.2}, {-4.4, 5.2}});
+    /** Los que se quedan puestos más de diez segundos. Solo se espera a que se quite el más corto; los demás se quitan a mano. */
+    private static final Set<String> WORN = Set.of("muscle_reinforce", "cookie_heal", "speed_burst");
+
     /** Sin recarga, con toda el aura y siendo de su tipo. */
     private static void refill(String id) {
         server(p -> {
@@ -817,7 +858,7 @@ public final class ClientCheck {
     }
 
     /** Los que duran, en ticks: hay que verlos acabar antes de pasar al siguiente. */
-    private static final Map<String, Integer> LONG = Map.of("nen_barrier", 200, "gravity_well", 170, "terpsichora", 280, "smoky_jail", 155, "flame_field", 150);
+    private static final Map<String, Integer> LONG = Map.of("nen_barrier", 200, "gravity_well", 170, "terpsichora", 280, "smoky_jail", 155, "flame_field", 150, "frost_nova", 150, "electric_dash", 140);
 
     /** Lanza {@code id} a alguien que está a {@code far} bloques y le hace sus fotos, parándolo en cada una. {@code how}: de lado, «ojos-» o «noche-». */
     private static void look(Minecraft mc, Runnable mend, Vec3[] home, String how, String id, double far, double[] eye, double[] to, Shot... shots) {
@@ -828,9 +869,16 @@ public final class ClientCheck {
         String name = "hatsu-" + id.replace('_', '-') + "-" + how;
         then(4, () -> {
             HatsuRenderer.still(Double.NaN);
+            HatsuRenderer.forget();
             mend.run();
             refill(id);
+            mc.player.setDeltaMovement(Vec3.ZERO);
             server(p -> {
+                if (!how.equals("solo-")) for (double[] at : AROUND.getOrDefault(id, new double[0][])) {
+                    Mob e = lit(p, ModWorldNpcs.CAZADOR_RENEGADO.get(), at[0], at[1], NenTechnique.ZETSU);
+                    e.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
+                    e.setHealth(1000);
+                }
                 if (id.equals("medical_nen")) { // no hay a quien pegar, sino a quien curar
                     Wolf w = EntityType.WOLF.create(p.serverLevel());
                     w.moveTo(p.getX(), p.getY(), p.getZ() + far, 90, 0);
@@ -855,7 +903,8 @@ public final class ClientCheck {
             mc.player.setXRot(0);
         });
         // El Cristal se pone en el suelo, delante de quien va a acercarse.
-        then(20, () -> { if (id.equals("aura_sense")) mc.player.setXRot(25); });
+        // Y Quiebra Montañas acaba en el suelo, para que se vea abrirse.
+        then(20, () -> { if (id.equals("aura_sense") || id.equals("skin_fortification")) mc.player.setXRot(id.equals("aura_sense") ? 25 : 9); });
         then(4, () -> {
             if (!live && mode != HatsuCastMode.CHARGE) HatsuRenderer.still(shots[0].at);
             PacketDistributor.sendToServer(mode == HatsuCastMode.CHARGE ? new StartChargePacket(id) : mode == HatsuCastMode.INSTANT ? new ActivateHatsuPacket(id) : new StartCastPacket(id));
@@ -869,6 +918,8 @@ public final class ClientCheck {
             then(tech.castTimeTicks() - 3, () -> photo(mc, name + "carga"));
             then(3, () -> { });
         }
+        // Quien se lleva la Tormenta sube por los aires, y aquí nadie se mueve solo.
+        if (id.equals("aura_ward")) then(1, () -> server(p -> p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(12)).forEach(e -> e.setPos(e.getX(), home[0].y + 3.4, e.getZ()))));
         for (int i = 0; i < shots.length; i++) {
             Shot now = shots[i], next = i + 1 < shots.length ? shots[i + 1] : null, last = i == 0 ? null : shots[i - 1];
             // Lo que vuela tiene que haber llegado; lo que abre el suelo, que no lo haya abierto aún.
@@ -894,8 +945,10 @@ public final class ClientCheck {
             then(1, () -> PacketDistributor.sendToServer(new StopCastPacket()));
             then(4, () -> photo(mc, name + "suelta"));
         }
-        then(LONG.getOrDefault(id, 110), () -> {
-            if (HatsuRenderer.count() > 0) error("No se quita al acabar " + id);
+        boolean left = WORN.contains(id) && !(id.equals("speed_burst") && how.isEmpty());
+        then(left ? 5 : WORN.contains(id) ? 260 : LONG.getOrDefault(id, 110), () -> {
+            if (left && HatsuRenderer.count() == 0) error("Se quita antes de tiempo " + id);
+            if (!left && HatsuRenderer.count() > 0) error("No se quita al acabar " + id);
             MyHunterXH.LOGGER.info("DIBUJO {} {}", id, HatsuRenderer.cost());
         });
     }

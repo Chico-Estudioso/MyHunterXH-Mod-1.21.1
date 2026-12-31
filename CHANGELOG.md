@@ -13,8 +13,29 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 ## [Próximo] — En preparación
 
-Un aspecto propio para cada Hatsu, por lotes: ya están los tres primeros, con treinta y seis. Después de los demás, las otras ocho bestias, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
+Un aspecto propio para cada Hatsu, por lotes: ya están los cuatro primeros, con cuarenta y siete. Después de los demás, las otras ocho bestias, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe la primera bestia.
+
+## [0.114.0] — 2026-12-31 — El cuerpo, el hielo y el rayo
+
+**El cuarto lote de Hatsus: once más con aspecto propio, los que te cambian a ti, los que hielan y los que electrocutan.**
+
+- **Quiebra Montañas**: un martinete detrás del codo, un hilo de luz, un instante de silencio, y la raja levanta una cordillera partida en dos.
+- **Rugido de Nen**: la cabeza de un león de aura, más alta que tú, y tres murallas de aire. A quien le llega, un aro en la garganta mientras tiene el Nen cortado.
+- **Tormenta de Golpeos**: tantos puños vendados como golpes da. El primero lo levanta y el último, enorme, le cae encima.
+- **Cadena de Rayo**: salta de uno a otro en el orden en que les da, sigue encendida y al final se descarga entera.
+- **Nova de Escarcha**: un copo en el suelo, una corona de púas y un cepo en los pies de cada uno, que dura lo que el frío.
+- **Refuerzo Muscular**, **Curar con Galleta** y **Entrenamiento de Ko**: músculos que laten, una galleta gigante que se te mete dentro y cuatro grilletes que revientas.
+- **Descarga Eléctrica**, **Paso Relámpago** e **Impulso de Velocidad**, los más sencillos.
+- Lo que te dura (los músculos, las migas y los remolinos) se te ve puesto hasta que se acaba, más pequeño.
+- Quiebra Montañas y la Tormenta de Golpeos se cargan ahora con el puño, no con todo el cuerpo.
+- No cambian el daño, las recargas, los costes ni a quién dan. El suelo se abre cuando lo rompe lo que se ve: hasta tres cuartos de segundo después, en la Tormenta.
+- Con `visuals_3d` apagado se ven como antes.
+
+### Arreglado
+
+- Si un Hatsu se le quedaba puesto a varios y el más cercano moría, se les quitaba el dibujo a todos.
+- Un golpe al aire ya no dibuja un agujero donde no se ha abierto ninguno.
 
 ## [0.113.0] — 2026-12-31 — Lo que se lanza, con cuerpo
 

@@ -125,12 +125,15 @@ public final class PrincipianteHatsu {
                 p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, dur, 3));
                 p.addEffect(new MobEffectInstance(MobEffects.JUMP, dur, 2));
                 p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 100 + (int) (pct * 100), pct > 0.6F ? 2 : 1));
-                // Descarga eléctrica del Transmutador: chispas en la palma + estela azul al acelerar.
-                com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, 8);
-                burst(p, p.position(), 0x1E90FF, 60);
-                com.myhunterxh.hatsu.NenFlavor.ring(p.serverLevel(), p.position().add(0, 0.1, 0), 1.5,
-                        net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, 16);
-                com.myhunterxh.hatsu.HatsuImpact.shockwave(p.serverLevel(), p.position());
+                HatsuLook.blow(p, id()).charge(pct).lasts(dur).crater(p.blockPosition(), NenConfig.COMMON.impactCraterRadius.get(), 1, 0).send();
+                HatsuLook.before(() -> {
+                    // Descarga eléctrica del Transmutador: chispas en la palma + estela azul al acelerar.
+                    com.myhunterxh.hatsu.NenFlavor.handBurst(p, net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, 8);
+                    burst(p, p.position(), 0x1E90FF, 60);
+                    com.myhunterxh.hatsu.NenFlavor.ring(p.serverLevel(), p.position().add(0, 0.1, 0), 1.5,
+                            net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, 16);
+                    com.myhunterxh.hatsu.HatsuImpact.wave(p.serverLevel(), p.position());
+                });
                 return true;
             }
         });

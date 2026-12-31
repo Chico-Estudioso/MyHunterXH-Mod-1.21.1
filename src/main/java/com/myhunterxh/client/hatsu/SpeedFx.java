@@ -45,6 +45,7 @@ public final class SpeedFx extends HatsuFx {
         if (c.t < 0) { if (c.charge > 0.3) stones(s, c); return; }
         double[] foot = {c.feet[0], low, c.feet[2]};
         wave(s, c, foot, 2.8, c.t);
+        if (c.crater > 0 && c.spot != null) scuff(s, c, c.t);
         ring(s, foot, 9, 0.4, 1.7, 0.32, 0xA8977F, 2, c.t / 0.6);
         if (c.t < 0.35 && !c.mine) for (int k = 0; k < 10; k++) { double a = k * 0.6283, u = c.t / 0.35, r = 0.5 + 0.9 * u; double[] p = {foot[0] + Math.cos(a) * r, low + 0.15 + 1.6 * u, foot[2] + Math.sin(a) * r}; streak(s, add(p, new double[] {0, -0.5 * (1 - u), 0}, 1), p, 0.05 * (1 - u), c.pale(), 1 - u); }
         // Las cintas: salen de cada talón y ondean hacia atrás.

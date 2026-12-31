@@ -41,8 +41,9 @@ public final class MountainFx extends HatsuFx {
         if (c.since < 0 || c.t > ends(c)) return;
         double[] aim = norm(c.aim), flat = norm(new double[] {aim[0], 0, aim[2]});
         if (Math.abs(aim[1]) > 0.98) flat = new double[] {0, 0, 1};
-        double[] end = c.spot != null && c.t >= 0 ? new double[] {c.spot[0], c.spot[1], c.spot[2]} : add(new double[] {0, 1.62, 0}, aim, c.reach);
-        double far = c.t < 0 ? c.reach : Math.max(2.5, Math.hypot(end[0], end[2])), ago = c.t - BOOM;
+        double reach = c.t < 0 ? 9 + 3 * c.charge : c.reach; // cargando, aún no se sabe dónde acaba: lo que llegaría en llano
+        double[] end = c.spot != null && c.t >= 0 ? new double[] {c.spot[0], c.spot[1], c.spot[2]} : add(new double[] {0, 1.62, 0}, aim, reach);
+        double far = c.t < 0 ? reach : Math.max(2.5, Math.hypot(end[0], end[2])), ago = c.t - BOOM;
         ram(s, c, aim);
         if (c.t < 0) {
             stones(s, c);

@@ -22,6 +22,10 @@ Lo aprendido con la Roca del Jajanken, para que los demás salgan antes y con la
 
 *El tercer lote: lo que se lanza. Fuera del juego.*
 
+![Los once del cuarto lote](../img/hatsu-lote4.jpg)
+
+*El cuarto lote: el cuerpo, el hielo y el rayo. Fuera del juego.*
+
 **Cada Hatsu se escribe una sola vez.** Su dibujo no sabe nada de Minecraft: pide las cosas a un `Stage`. Uno es el ensayo, que hace las fotos y los vídeos; el otro es el juego (`client/render/hatsu/HatsuStage`). Así lo que se enseña fuera es lo
 que sale dentro.
 
@@ -98,7 +102,7 @@ Todas en `client/hatsu/Pieces`, ya colocadas y con su tiempo dentro.
 | **Cielo** | `pillar` la columna · `corona` rayos que salen de una bola · `hole` el agujero negro que se lo traga todo · `curtain` la cortina de luz que corre por el suelo · `dome` la cúpula |
 | **Luz** | `flash` el fogonazo · `trail` la estela · `streak` una raya · `hoop` un aro alrededor de algo · `fleck`, `flecks` lucecitas que suben |
 | **Energía** | `bolt` rayo quebrado · `wave` onda, por el suelo o de pie · `ribbon` cualquier dibujo tendido entre dos puntos |
-| **Suelo** | `cracks` grietas · `crater` el suelo que salta · `quake` el suelo que se levanta al pasar algo · `slab` una losa del suelo de verdad · `zone` el borde de una zona · `ring`, `dust`, `puff` polvo |
+| **Suelo** | `cracks` grietas · `crater` el suelo que salta · `scuff` lo mismo, con cuatro terrones, para los sencillos · `quake` el suelo que se levanta al pasar algo · `slab` una losa del suelo de verdad · `zone` el borde de una zona · `ring`, `dust`, `puff` polvo |
 | **Trozos** | `shard` un hueso que sale volando, cae, bota y se deshace · `fall` la cuenta de esa caída |
 | **Corte** | `slash` el tajo que se queda dibujado en el aire |
 | **Hilos** | `rope` la cuerda que cuelga y culebrea · `coil` las vueltas alrededor de alguien · `join`, `steps`, `chain` los eslabones por el camino · `gum` algo que se estira y se afina · `bend` una curva |
@@ -192,7 +196,7 @@ Cuando el autor diga que sí a uno:
 | | |
 |---|---|
 | `.on(quien)` · `.all(todos)` · `.at(sitio)` | A quién le ha dado, o el bloque en el que se ha parado |
-| `.out(los suyos)` | Los que ha sacado él, en el orden en que salen |
+| `.out(varios)` | Los que ha sacado él, en el orden en que salen, o a los que va dando uno detrás de otro (la Cadena de Rayo) |
 | `.charge(pct)` · `.reach(bloques)` · `.lasts(ticks)` | Cuánto iba cargado, hasta dónde llega y lo que se queda puesto |
 | `.flying()` | Ha salido y va por el aire. El golpe lo manda después su proyectil |
 | `NenProjectile.drawnAs(id, carga, ticks)` | Avisa de que sale y de dónde da. Los ticks, lo que tarda en abrirse el suelo desde que da: cuando revienta lo que se ve |
@@ -200,7 +204,7 @@ Cuando el autor diga que sí a uno:
 | `NenProjectile.drawnAmong(id)` | Uno de muchos (las balas, las estrellas): no dice nada. Quien mira sigue cada bala él solo, y el suelo se abre en el momento |
 | `.again()` | El segundo toque |
 | `.pulse()` | **Uno por golpe en los que se mantienen.** Si pasa segundo y medio sin ninguno, el dibujo se acaba solo |
-| `.crater(…)` | El agujero, y cuántos ticks después se abre |
+| `.crater(…)` | El agujero, y cuántos ticks después se abre. Si ahí solo hay aire o hierba, se le dice al dibujo que no hay agujero (`HatsuImpact.digs`) |
 | `.opened(centro, radio)` | El agujero lo abren otros (las estrellas, al caer): solo dice cuánto, para dibujarlo |
 | `HatsuLook.sparks(…)` | Las chispas de una pieza que usan varios (una zona, una atadura): solo se quitan si el que la usa ya tiene dibujo |
 | `HatsuLook.over(p, id)` | Se acaba antes de tiempo: se pasó el segundo toque, o lo que volaba se perdió |
@@ -212,6 +216,7 @@ Cuando el autor diga que sí a uno:
 | `ends(c)` | Cuándo no queda nada | Hay que decirlo |
 | `lands(c)` · `flies()` | En los que vuelan, cuándo llega y cuánto puede alejarse | 0 |
 | `turns()` | Se gira hacia quien lo recibe, aunque mirases un poco a otro lado | No |
+| `owns()` | Lo que dura es de quien lo lanza, aunque de paso le dé a alguien: que ese muera no lo acaba (la Descarga Eléctrica) | No |
 | `busy(c)` | Hasta cuándo manda en el cuerpo y en el aura de quien lo lanza | Hasta que acaba |
 | `bites()` | De los que se mantienen: solo hace su gesto si el golpe le da a alguien | No: en todos |
 | `swarm()` | Cuántos lanza y se siguen de uno en uno. Llegan en `c.swarm` y `c.down` | 0: ninguno |
@@ -325,17 +330,17 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Tormenta de Golpeos (`aura_ward`) | `golpe` | Avanzado | Un abanico de puños vendados detrás de los hombros | Uno por golpe: el primero lo levanta, los demás le van detrás cada vez más deprisa y el último, enorme, le cae encima |
-| Quiebra Montañas (`skin_fortification`) | `golpe` | Maestro | Una cordillera partida en dos por una línea de luz | Un martinete en el codo, un golpe seco, un instante de nada, y la línea revienta entera |
-| Cadena de Rayo (`chain_lightning`) | `rayo` | Avanzado | Un rayo que salta de uno a otro y se queda encendido | Salta en arcos, cada vez más fino; al acabar, la red entera se descarga a la vez |
-| Descarga Eléctrica (`electric_dash`) | `rayo` | Principiante | Dos raíles de rayo por donde has pisado, y flechas de luz | El suelo salta, las flechas le siguen y los raíles se apagan de atrás adelante |
-| Paso Relámpago (`blink_step`) | `rayo` | Principiante | Un solo trazo entre dos figuras tuyas | La primera aguanta un instante y se va a rodajas |
-| Nova de Escarcha (`frost_nova`) | `onda` | Avanzado | Una corona de púas de hielo con seis puntas | Un copo se dibuja en el suelo y el hielo revienta por él a tirones; a quien pilla, un cepo en los pies |
-| Rugido de Nen (`nen_roar`) | `onda` | Maestro | Una cabeza de león de aura, más grande que tú | Primero los ojos; abre la boca y suelta tres murallas de aire seguidas |
-| Impulso de Velocidad (`speed_burst`) | `cuerpo` | Principiante | Un remolino en cada tobillo y dos cintas de viento | Se aprietan de golpe y se quedan puestos mientras dura |
-| Refuerzo Muscular (`muscle_reinforce`) | `cuerpo` | Avanzado | Brazos y pecho de músculo hecho de aura | Se hinchan a golpes de corazón y echan vapor |
-| Curar con Galleta (`cookie_heal`) | `cuerpo` | Avanzado | Una galleta del tamaño de una rueda | Dos bocados, se parte, y los trozos te suben alrededor y se te meten dentro |
-| Entrenamiento de Ko (`nen_regen_boost`) | `cuerpo` | Avanzado | Cuatro grilletes de hierro en el brazo | Se cierran del codo a la muñeca, te aprietan el aura en el puño y los revientas |
+| Tormenta de Golpeos (`aura_ward`) · **en el juego** | `golpe` | Avanzado | Un abanico de puños vendados detrás de los hombros | Uno por golpe: el primero lo levanta, los demás le van detrás cada vez más deprisa y el último, enorme, le cae encima |
+| Quiebra Montañas (`skin_fortification`) · **en el juego** | `golpe` | Maestro | Una cordillera partida en dos por una línea de luz | Un martinete en el codo, un golpe seco, un instante de nada, y la línea revienta entera |
+| Cadena de Rayo (`chain_lightning`) · **en el juego** | `rayo` | Avanzado | Un rayo que salta de uno a otro y se queda encendido | Salta en arcos, cada vez más fino; al acabar, la red entera se descarga a la vez |
+| Descarga Eléctrica (`electric_dash`) · **en el juego** | `rayo` | Principiante | Dos raíles de rayo por donde has pisado, y flechas de luz | El suelo salta, las flechas le siguen y los raíles se apagan de atrás adelante |
+| Paso Relámpago (`blink_step`) · **en el juego** | `rayo` | Principiante | Un solo trazo entre dos figuras tuyas | La primera aguanta un instante y se va a rodajas |
+| Nova de Escarcha (`frost_nova`) · **en el juego** | `onda` | Avanzado | Una corona de púas de hielo con seis puntas | Un copo se dibuja en el suelo y el hielo revienta por él a tirones; a quien pilla, un cepo en los pies |
+| Rugido de Nen (`nen_roar`) · **en el juego** | `onda` | Maestro | Una cabeza de león de aura, más grande que tú | Primero los ojos; abre la boca y suelta tres murallas de aire seguidas |
+| Impulso de Velocidad (`speed_burst`) · **en el juego** | `cuerpo` | Principiante | Un remolino en cada tobillo y dos cintas de viento | Se aprietan de golpe y se quedan puestos mientras dura |
+| Refuerzo Muscular (`muscle_reinforce`) · **en el juego** | `cuerpo` | Avanzado | Brazos y pecho de músculo hecho de aura | Se hinchan a golpes de corazón y echan vapor |
+| Curar con Galleta (`cookie_heal`) · **en el juego** | `cuerpo` | Avanzado | Una galleta del tamaño de una rueda | Dos bocados, se parte, y los trozos te suben alrededor y se te meten dentro |
+| Entrenamiento de Ko (`nen_regen_boost`) · **en el juego** | `cuerpo` | Avanzado | Cuatro grilletes de hierro en el brazo | Se cierran del codo a la muñeca, te aprietan el aura en el puño y los revientas |
 
 ### Lote 5
 

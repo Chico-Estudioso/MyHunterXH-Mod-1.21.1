@@ -60,13 +60,13 @@ public enum CastFocus {
     static {
         put(ROCK, "jajanken_rock");
         put(SLAM, "big_bang_impact");
-        put(FIST, "nen_punch_ranged", "ripper_cyclotron");
+        put(FIST, "nen_punch_ranged", "ripper_cyclotron", "skin_fortification", "aura_ward");
         put(PALMS, "nen_ball", "nen_wave", "double_orb", "nen_barrier");
         put(PALM, "lightning_palm", "chain_lightning", "texture_surprise", "bungee_pull",
                 "nen_shield", "scale_powder");
         put(FINGER, "nen_volley", "jajanken_scissors", "puppeteer_dance", "devils_gallery");
         put(SKY, "aura_burst", "star_rain", "gravity_well", "terpsichora");
-        put(BODY, "muscle_reinforce", "skin_fortification", "aura_ward", "speed_burst", "electric_dash",
+        put(BODY, "muscle_reinforce", "speed_burst", "electric_dash",
                 "blink_step", "nen_roar", "aura_radiation", "smoke_clone");
         put(CLASP, "medical_nen", "nen_regen_boost", "cookie_heal", "nen_absorption", "rhythm_echo", "deme_chan",
                 "gallery_fake", "copy_object", "fake_double", "doctor_blythe", "deep_purple");

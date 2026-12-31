@@ -41,7 +41,7 @@ public final class BarrageFx extends HatsuFx {
         if (Math.abs(c.aim[1]) > 0.98) flat = new double[] {0, 0, 1};
         double full = 3 + 4 * c.charge;
         int n = c.t < 0 ? (int) Math.ceil(full - 0.001) : many(c);
-        double[] goal = c.struck == null ? add(new double[] {0, 1.4, 0}, c.aim, c.reach) : c.chest();
+        double[] goal = c.struck == null ? add(new double[] {0, 1.4, 0}, c.aim, 6) : c.chest();
         for (int k = 0; k < n; k++) {
             double born = k < 3 ? snap(span(c.since, 0.05 * k, 0.05 * k + 0.16)) : c.t < 0 ? snap(full - k) : 1;
             double[] slot = slot(s, c, flat, k, c.t < 0 ? Math.max(3, full) : n);

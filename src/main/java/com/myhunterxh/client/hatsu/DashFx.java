@@ -12,9 +12,10 @@ import static com.myhunterxh.client.hatsu.Space.*;
 public final class DashFx extends HatsuFx {
 
     /** Lo que tarda el rastro en empezar a apagarse y en irse del todo, y dónde pega la onda. */
-    static final double HOLD = 0.45, FADE = 0.55, FAR = 5;
+    static final double HOLD = 0.45, FADE = 0.55, SLAM = 0.22;
 
     @Override public double ends(Cast c) { return Math.max(HOLD + FADE + 0.2, c.lasts); }
+    @Override public boolean owns() { return true; }
     @Override public boolean busy(Cast c) { return c.t < 0.5; }
     @Override public double hands() { return 0.1; }
     @Override public java.util.List<Cue> cues() { return CUES; }
@@ -47,7 +48,7 @@ public final class DashFx extends HatsuFx {
                     for (int n = 0; n < 4; n++) { double a = n * 1.571 + 0.785, r = 0.30 + 0.12 * k; streak(s, add(add(add(tip, way, -0.55 - 0.05 * k), side, Math.cos(a) * r), new double[] {0, Math.sin(a) * r * 1.3, 0}, 1), tip, 0.055, n % 2 == 0 ? c.pale() : c.vivid(), sharp * (0.4 + 0.6 * u)); }
                 }
             }
-            if (c.spot != null) { double when = c.t - 0.22; wave(s, c, c.spot, 2.6, when); flash(s, c, add(c.spot, new double[] {0, 0.5, 0}, 1), 1.1, 0.6, 3, when); if (c.crater > 0) crater(s, c, when, 0.2); }
+            if (c.spot != null) { double when = c.t - SLAM; wave(s, c, c.spot, 2.6, when); flash(s, c, add(c.spot, new double[] {0, 0.5, 0}, 1), 1.1, 0.6, 3, when); if (c.crater > 0) scuff(s, c, when); }
             if (c.struck != null) { flash(s, c, c.chest(), 0.9, 0.5, 4, c.t - 0.12); }
             for (int k = 0; k < c.others.length; k++) flash(s, c, c.others[k], 0.9, 0.5, 5 + k, c.t - 0.12);
             if (c.mine) for (int k = 0; k < 10 && c.t < 0.35; k++) { // las rayas que se quedan atrás
