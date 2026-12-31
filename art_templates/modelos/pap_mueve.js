@@ -6,7 +6,7 @@ const c = require('./curvas');
 module.exports = (m, { right, left, HOLD, FEEL, WAVE, K, reach, TIE, string, HEADS, EYES, DOLLS }) => {
     const R3 = v => Math.round(v * 1000) / 1000, E = 'easeInOutSine', IN = 'easeInQuad', OUT = 'easeOutQuad', TAU = Math.PI * 2;
     const ease = { [E]: u => (1 - Math.cos(Math.PI * u)) / 2, [IN]: u => u * u, [OUT]: u => u * (2 - u) };
-    const add = (name, length, loop, ...parts) => { const bones = {}; for (const p of parts) for (const b in p) bones[b] = { ...bones[b], ...p[b] }; m.animations[name] = { length, loop, bones }; };
+    const add = (name, length, loop, ...parts) => { const bones = {}; for (const p of parts) for (const b in p) bones[b] = { ...bones[b], ...p[b] }; m.animations[name] = { length, loop, bones: c.slim(bones) }; };
     const mix = (a, b, u) => Array.isArray(a) ? a.map((v, i) => mix(v, b[i], u)) : a + (b - a) * u;
     const at = (l, t) => { const i = l.findIndex(k => k[0] >= t - 1e-6); if (i < 0) return l[l.length - 1][1]; if (!i) return l[0][1]; const [a, b] = [l[i - 1], l[i]]; return mix(a[1], b[1], (ease[b[2]] || (v => v))((t - a[0]) / (b[0] - a[0]))); };
     const times = (L, step, own) => { const all = [...new Set([0, L, ...own])].filter(t => t <= L).sort((a, b) => a - b), out = []; all.forEach((t, i) => { if (i) { const a = all[i - 1], n = Math.max(1, Math.round((t - a) / step)); for (let k = 1; k < n; k++) out.push(R3(a + (t - a) * k / n)); } out.push(t); }); return out; };

@@ -231,6 +231,16 @@
       { "id": "death", "texto": "death: no muere, se vuelve a dormir; deja caer los brazos y la bola se le vence sobre el pecho", "tiempos": [0, 0.5, 1, 1.4, 1.8, 2.2, 2.6, 3.2] }
     ]
   },
+  "ai": {
+    "titulo": "Ai, el gas que concede y cobra (en el juego, al doble de este tamaño)", "propio": true, "centro": [0, 32, 4], "alto": 7.0, "alto_animacion": 9.0, "giro": 24, "jugador": [-78, -36],
+    "animaciones": [
+      { "id": "idle", "texto": "idle, en bucle: cada uno va a lo suyo; uno se hunde y sale por otro lado", "tiempos": [0, 1.2, 3.1, 4.6] },
+      { "id": "attack", "texto": "attack: saltan y se zambullen (aquí no hay suelo que los tape); el grande da en el suelo (1,3 s, los 26 tics de lo que cae bajo tus pies)", "tiempos": [0.4, 1, 1.3, 1.9] },
+      { "id": "cast", "texto": "cast: cogen aire, se hinchan y se sueltan (3,7 s, 74 tics): solo quedan los ojos", "tiempos": [1.1, 3.5, 3.72, 3.95] },
+      { "id": "phase2", "texto": "phase2: se juntan todos en uno (1,5 s) y los vuelve a soltar", "tiempos": [0.8, 1.5, 2.15, 2.35] },
+      { "id": "death", "texto": "death: se van deshaciendo; el último se despide", "tiempos": [1.2, 2.3, 3.2, 3.62] }
+    ]
+  },
   "pap": {
     "titulo": "Pap, la que cuida a quien se deja (en el juego, al doble de este tamaño)", "propio": true, "centro": [0, 35, 0], "alto": 6.6, "alto_animacion": 8.4, "giro": 24, "jugador": [-70, -34],
     "animaciones": [

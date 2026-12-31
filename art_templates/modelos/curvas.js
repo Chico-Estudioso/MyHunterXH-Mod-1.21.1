@@ -99,4 +99,20 @@ const poses = (names, rest, keys) => {
     const still = turns(rest), all = keys.map(k => turns(k[1]));
     return Object.fromEntries(names.map((b, i) => [b, { rotation: shortest(all.map(r => r[i]), still[i]).map((r, k) => [round(keys[k][0], 3), r.map((v, j) => round(v - still[i][j], 2)), keys[k][2]]) }]));
 };
-module.exports = { spline, length, follow, limber, way, places, turns, build, poses, one, less, far };
+// Quita los momentos que no aportan nada: los que caen, casi, en la recta entre los de al lado. Solo toca las pistas sin curvas (las que se calculan momento a momento), que
+// son las que abultan. SLACK: lo que se puede apartar, en grados, en píxeles y en tamaño.
+const SLACK = { rotation: 0.3, position: 0.05, scale: 0.006 };
+const slim = bones => {
+    const cut = (l, most) => {
+        if (l.length < 3 || l.some(k => k[2])) return l;
+        const keep = new Set([0, l.length - 1]), todo = [[0, l.length - 1]];
+        while (todo.length) {
+            const [a, b] = todo.pop(); let worst = most, who = -1;
+            for (let i = a + 1; i < b; i++) { const u = (l[i][0] - l[a][0]) / (l[b][0] - l[a][0] || 1), d = Math.max(...l[i][1].map((v, j) => Math.abs(v - l[a][1][j] - (l[b][1][j] - l[a][1][j]) * u))); if (d > worst) { worst = d; who = i; } }
+            if (who > 0) { keep.add(who); todo.push([a, who], [who, b]); }
+        }
+        return l.filter((_, i) => keep.has(i));
+    };
+    return Object.fromEntries(Object.entries(bones).map(([b, tracks]) => [b, Object.fromEntries(Object.entries(tracks).map(([c, l]) => [c, cut(l, SLACK[c])]))]));
+};
+module.exports = { slim, spline, length, follow, limber, way, places, turns, build, poses, one, less, far };
