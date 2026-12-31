@@ -517,7 +517,7 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | E1 | Modelos del Corazón Carmesí | ⬜ |
 | E2 | Modelo del Primero | ⬜ Antes, bocetos: lo elige el autor |
 | E3 | 9 bestias de Nen | 🔀 Las 9, sin aprobar: el Pegaso (#333) y, en el PR de las bestias (#344), el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra, el Kraken, el Fénix y el Bloop. No se eligen al renacer hasta que lo diga el autor |
-| E3b | Las ocho [Calamidades](blockbench/CALAMIDADES.md) | 🔨 Hellbell, modelada como muestra y fuera del juego hasta que la vea el autor. Faltan siete |
+| E3b | Las ocho [Calamidades](blockbench/CALAMIDADES.md) | 🔨 #347. Hellbell, modelada como muestra y fuera del juego hasta que la vea el autor. Faltan siete |
 | E4 | Modelos de los Guardianes | ⬜ |
 | E5 | Modelos de los 7 jefes | ⬜ |
 | E6 | Modelos de mentores | ⬜ |
@@ -948,10 +948,11 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 
 ### 2026-12-31 — Hellbell, la muestra de las Calamidades
 
-- **Hecho:** [la ficha de las ocho](blockbench/CALAMIDADES.md), con lo que hace cada una en su combate y una silueta propuesta, y **Hellbell modelada** (62 huesos, 220 cubos, seis animaciones). En su propia rama, aparte de las bestias.
+- **Hecho:** [la ficha de las ocho](blockbench/CALAMIDADES.md), con lo que hace cada una en su combate y una silueta propuesta, y **Hellbell modelada** (62 huesos, 220 cubos, seis animaciones). En su propio PR, #347, aparte de las bestias.
 - **Decidido al hacerla 🟨:** no es otra campana, porque su guarida ya tiene una de treinta bloques. Es quien la toca: cuelga de ella, y su cabeza es el badajo. Lleva los ojos vendados y te busca de oído.
 - **Nuevo en la receta:** los modelos pueden ir a color, y hay hueso viejo y cobre viejo.
 - **Comprobado:** `comprobar.js` en Hellbell: nada suelto ni separado en sus seis animaciones.
+- **Un error mío:** subir unos documentos a la rama de las bestias canceló sus pruebas a medias, y han vuelto a empezar. Apuntado en [CI.md](CI.md).
 - **Pendiente:** no está en el juego. Faltan el visto bueno del autor, engancharla a su combate y las otras siete.
 
 ### 2026-12-31 — El Bloop: ya están las nueve bestias

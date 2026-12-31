@@ -16,7 +16,7 @@ deja de arrancar.
 | Al mergear a `main` | Que compile, las pruebas del servidor y que el juego se abra y se cierre | 10 |
 | A mano | Lo que se elija | — |
 
-- **Un commit nuevo cancela** lo que estuviera corriendo del anterior.
+- **Un commit nuevo cancela** lo que estuviera corriendo del anterior. También uno de solo documentos, si el PR ya lleva código: GitHub mira todo lo que cambia el PR, no solo lo último que se sube. Con las pruebas a medias, los documentos esperan.
 - **Primero compila.** Si eso falla, lo demás ni empieza.
 - Un commit que lleve `[skip ci]` en el mensaje no lanza nada. Sirve para tocar un documento en un PR que ya está listo.
 
