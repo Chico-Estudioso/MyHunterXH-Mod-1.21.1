@@ -19,7 +19,8 @@ public final class GuidedFx extends HatsuFx {
 
     @Override public double ends(Cast c) { return caught(c) + 0.45; }
     @Override public boolean turns() { return true; }
-    @Override public double hands() { return 1.2; }
+    @Override public double hands() { return LEAVE; }
+    @Override public boolean lends(Cast c) { return c.t >= 0 && c.t < caught(c); }
     @Override public java.util.List<Cue> cues() { return CUES; }
     @Override public double shock(Cast c) { double u = c.t - hit(c), v = c.t - caught(c); return u < 0 ? 0 : v >= 0 ? 0.3 * Math.max(0, 1 - v / 0.2) : 0.45 * Math.max(0, 1 - u / 0.25); }
 

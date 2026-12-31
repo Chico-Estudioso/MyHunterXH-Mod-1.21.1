@@ -3,6 +3,7 @@ package com.myhunterxh.client.robe;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.client.fusion.FusedLooks;
 import com.myhunterxh.client.pose.CastPoses;
+import com.myhunterxh.client.render.hatsu.HatsuRenderer;
 import com.myhunterxh.robe.RobeCut;
 import com.myhunterxh.robe.RobeDesign;
 import com.myhunterxh.robe.RobeExtra;
@@ -69,6 +70,7 @@ public final class Veil {
             SLOTS.add(EquipmentSlot.MAINHAND);
             SLOTS.add(EquipmentSlot.OFFHAND);
         }
+        if (HatsuRenderer.lends(p)) SLOTS.add(EquipmentSlot.MAINHAND); // va volando
         if (!SLOTS.isEmpty() || !PARTS.isEmpty()) drawn = p;
     }
 
