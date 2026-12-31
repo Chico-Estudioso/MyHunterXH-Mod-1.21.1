@@ -324,4 +324,20 @@ public final class FxPainter {
             out[y * SLASH + x] = alpha << 24 | (in < 0.16 ? 0xFFFFFF : in < 0.4 ? pale : vivid);
         }
     }
+
+    public static final int FLAME = 24, FLAME_HIGH = 40;
+
+    /** Una lengua de fuego que nace abajo: oscura por el borde y casi blanca en la raíz. En cada salto, otra. {@code left}: lo que le queda, de 1 a 0. */
+    public static void flame(int[] out, int rgb, int seed, int beat, float left) {
+        Arrays.fill(out, 0);
+        int dark = AuraPainter.tone(rgb, false), vivid = AuraPainter.tone(rgb, true), pale = AuraPainter.mix(vivid, 0xFFFFFF, 0.55F), core = AuraPainter.mix(vivid, 0xFFFFFF, 0.88F);
+        for (int y = 0; y < FLAME_HIGH; y++) {
+            float v = 1 - (y + 0.5F) / FLAME_HIGH, top = v / Math.max(0.05F, left), wide = top >= 1 ? 0 : FLAME * 0.46F * (float) Math.pow(1 - top, 0.62) * Math.min(1, 0.55F + top * 2.4F), sway = v * FLAME * 0.30F * (float) Math.sin(v * 3.4F - beat * 0.95F + seed * 1.7F);
+            for (int x = 0; x < FLAME; x++) {
+                float d = wide * (0.52F + 0.80F * AuraPainter.noise(x * 0.24F, y * 0.17F + beat * 1.5F, seed)) - Math.abs(x + 0.5F - FLAME / 2.0F - sway);
+                if (d <= 0) continue;
+                out[y * FLAME + x] = d < 1.1F ? AuraPainter.argb(dark, 0.80F) : d < 3.0F ? AuraPainter.argb(vivid, 0.92F) : d < 5.4F || v > 0.42F ? AuraPainter.argb(pale, 0.95F) : AuraPainter.argb(core, 1);
+            }
+        }
+    }
 }
