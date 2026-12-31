@@ -205,6 +205,15 @@ public abstract class StoryEncounter {
         return ally;
     }
 
+    /** Se queda con alguien que ya está en el mundo, como si lo hubiera puesto el combate. */
+    protected final void adopt(Mob mob) {
+        mob.getPersistentData().putString(OWNER, playerId.toString());
+        allies.add(mob);
+    }
+
+    /** Al acabar, qué hace con cada aliado: por defecto desaparece. */
+    protected void collect(Mob ally) { ally.discard(); }
+
     private <T extends Mob> T place(EntityType<T> type, BlockPos wanted, BlockPos fallback, String name) {
         T mob = type.spawn(level, StoryPlaces.freeSpot(level, type, wanted, fallback), MobSpawnType.EVENT);
         if (mob == null) return null;
@@ -329,7 +338,7 @@ public abstract class StoryEncounter {
         bar.removeAllPlayers();
         for (ServerPlayer guest : company()) StoryEncounters.unfollow(guest);
         for (WorldNpcEntity foe : foes) if (foe.isAlive()) foe.discard();
-        for (Mob ally : allies) if (ally.isAlive()) ally.discard();
+        for (Mob ally : allies) if (ally.isAlive()) collect(ally);
         cleanup();
     }
 

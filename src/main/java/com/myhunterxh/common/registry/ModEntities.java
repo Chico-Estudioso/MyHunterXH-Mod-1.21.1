@@ -111,6 +111,19 @@ public final class ModEntities {
         return out;
     }
 
+    /** Los enemigos enormes. No se guardan: los pone y los recoge su combate. */
+    public static final Map<com.myhunterxh.giant.GiantKind, Supplier<EntityType<com.myhunterxh.giant.GiantEntity>>> GIANTS = giants();
+
+    private static Map<com.myhunterxh.giant.GiantKind, Supplier<EntityType<com.myhunterxh.giant.GiantEntity>>> giants() {
+        Map<com.myhunterxh.giant.GiantKind, Supplier<EntityType<com.myhunterxh.giant.GiantEntity>>> out = new java.util.EnumMap<>(com.myhunterxh.giant.GiantKind.class);
+        for (com.myhunterxh.giant.GiantKind kind : com.myhunterxh.giant.GiantKind.values()) {
+            out.put(kind, ENTITIES.register(kind.id, () -> EntityType.Builder.<com.myhunterxh.giant.GiantEntity>of(
+                            (type, level) -> new com.myhunterxh.giant.GiantEntity(kind, type, level), MobCategory.MISC)
+                    .sized(kind.width, kind.height).fireImmune().noSave().clientTrackingRange(10).build(entityKey(kind.id))));
+        }
+        return out;
+    }
+
     private static String entityKey(String name) { return MyHunterXH.id(name).toString(); }
 
     // --- Mentores (data-driven) ---

@@ -36,6 +36,17 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue[] sealSeconds;
     public final ModConfigSpec.IntValue[] trialSeconds;
     public final ModConfigSpec.DoubleValue[] trialDamage;
+    public final ModConfigSpec.DoubleValue[] giantHealth;
+    public final ModConfigSpec.DoubleValue[] giantHealthLevel;
+    public final ModConfigSpec.DoubleValue[] giantDamage;
+    public final ModConfigSpec.DoubleValue giantShut;
+    public final ModConfigSpec.DoubleValue giantWide;
+    public final ModConfigSpec.DoubleValue giantShutMost;
+    public final ModConfigSpec.DoubleValue giantOpenMost;
+    public final ModConfigSpec.DoubleValue giantWideMost;
+    public final ModConfigSpec.DoubleValue giantThirstAura;
+    public final ModConfigSpec.DoubleValue giantThirstHeal;
+    public final ModConfigSpec.IntValue giantSewnTicks;
     public final ModConfigSpec.IntValue crustSeconds;
     public final ModConfigSpec.DoubleValue pulseShare;
     public final ModConfigSpec.IntValue callSeconds;
@@ -2311,6 +2322,20 @@ public final class NenConfig {
         fusionRewindTicks = b.comment("Un paso atras: ticks que se vuelve.").defineInRange("rewind_ticks", 60, 1, 600);
         fusionAilmentTicks = b.comment("Ticks que duran los estados que dejan sus ataques.").defineInRange("ailment_ticks", 160, 1, 6000);
         fusionExposed = b.comment("Al descubierto: cuanto mas duele todo por cada nivel.").defineInRange("exposed", 0.15, 0.0, 10.0);
+        b.pop();
+
+        b.comment("Los enemigos enormes: Kolumflower y PilarDeath, por ese orden").push("giants");
+        giantHealth = doubles(b, "health", "Vida, antes de contar tu nivel", 500, 700);
+        giantHealthLevel = doubles(b, "health_per_level", "Vida de mas por cada nivel tuyo", 12, 14);
+        giantDamage = doubles(b, "damage", "Vida maxima que quita un golpe entero, antes de tu defensa", 0.40, 0.46);
+        giantShut = b.comment("Parte que le entra de cada golpe mientras esta cerrado").defineInRange("shut", 0.20, 0.0, 1.0);
+        giantWide = b.comment("Lo mismo, abierto de par en par").defineInRange("wide", 1.5, 0.0, 10.0);
+        giantShutMost = b.comment("Parte de su vida que como mucho pierde cerrado, hasta que se vuelva a abrir").defineInRange("shut_most", 0.06, 0.0, 1.0);
+        giantOpenMost = b.comment("Lo mismo, cada vez que se abre").defineInRange("open_most", 0.15, 0.01, 1.0);
+        giantWideMost = b.comment("Lo mismo, cada vez que se abre de par en par").defineInRange("wide_most", 0.24, 0.01, 1.0);
+        giantThirstAura = b.comment("Kolumflower: parte de tu aura que se bebe si no llevas Ren").defineInRange("thirst_aura", 0.35, 0.0, 1.0);
+        giantThirstHeal = b.comment("Kolumflower: parte de su vida que se cura con ella").defineInRange("thirst_heal", 0.05, 0.0, 1.0);
+        giantSewnTicks = b.comment("PilarDeath: ticks que te deja cosido al suelo si no haces su postura").defineInRange("sewn_ticks", 30, 0, 200);
         b.pop();
 
         b.comment("El Sin Nombre: los ecos, la ceniza y la Fila de jefes").push("nameless");

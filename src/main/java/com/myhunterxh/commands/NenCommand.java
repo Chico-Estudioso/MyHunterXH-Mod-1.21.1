@@ -116,6 +116,13 @@ public final class NenCommand {
                         .then(Commands.argument("hondura", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 1000))
                                 .executes(ctx -> nameless(ctx.getSource(), "ir",
                                         "" + com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "hondura")))))
+                // /hxh gigante <cuál>  → sale del suelo delante de ti y empieza su combate
+                .then(Commands.literal("gigante")
+                        .requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("cual", StringArgumentType.word())
+                                .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                        java.util.Arrays.stream(com.myhunterxh.giant.GiantKind.values()).map(k -> k.id), b))
+                                .executes(ctx -> giant(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
                 // /hxh renacer  → el renacer sin pasar por el Palacio; /hxh renacer restaurar → deshace el último
                 .then(Commands.literal("renacer")
                         .requires(s -> s.hasPermission(2))
@@ -548,6 +555,19 @@ public final class NenCommand {
         boolean there = com.myhunterxh.coliseum.ColiseumTravel.bring(player);
         source.sendSuccess(() -> Component.translatable(there ? "coliseum.myhunterxh.name" : "coliseum.myhunterxh.not_yet"), false);
         return 1;
+    }
+
+    private static int giant(CommandSourceStack source, String id) {
+        ServerPlayer player = source.getPlayer();
+        var kind = com.myhunterxh.giant.GiantKind.byId(id);
+        if (player == null || kind == null) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "giant.myhunterxh.unknown", id));
+            return 0;
+        }
+        var ahead = net.minecraft.world.phys.Vec3.directionFromRotation(0, player.getYRot()).scale(9);
+        Component why = com.myhunterxh.giant.GiantFight.start(player, kind, player.blockPosition().offset((int) Math.round(ahead.x), 0, (int) Math.round(ahead.z)));
+        if (why != null) source.sendFailure(why);
+        return why == null ? 1 : 0;
     }
 
     private static int clash(CommandSourceStack source) {
