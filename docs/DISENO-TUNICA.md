@@ -29,7 +29,7 @@ A la izquierda, tu personaje con lo que estás pintando. Se gira arrastrando. En
 - **Pintar:** lápiz, pincel, cubo, goma y cuentagotas (o el botón derecho). El espejo pinta los dos lados y «Dos mangas», las dos a la vez. Cuarenta pasos de deshacer.
 - **Motivos:** lisa, ribete, nubes, llamas, rayas y degradado, con los dos colores que quieras. Para empezar por algo que quede bien.
 - **Pegatinas:** hasta **tres**. Se arrastran por el patrón y dan la vuelta por el costado.
-- **Qué se ve:** esconde el casco, el peto, las grebas, las botas o la capa **sin quitártelos**. Funciona también sin túnica.
+- **Qué se ve** permite ocultar partes del equipo cuando está activo el modo Armadura, además de la capa y los rasgos de la raza. En [Personalización](DISENO-RAZAS.md#personalización) se elige entre Injertos, Túnica y Armadura. Ponerse la túnica desde el vestuario activa ese modo. Quitársela devuelve la vista de Armadura.
 
 ## Guardarla para siempre
 

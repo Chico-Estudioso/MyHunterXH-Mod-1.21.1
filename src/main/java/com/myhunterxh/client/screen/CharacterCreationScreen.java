@@ -6,6 +6,7 @@ import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.exam.PersonalityTest;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.network.StoryChoicePacket;
+import com.myhunterxh.network.EyeRowPacket;
 import com.myhunterxh.network.SubmitCharacterPacket;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.race.Trait;
@@ -41,6 +42,7 @@ public class CharacterCreationScreen extends NenScreen {
     private int question;
     private int race;
     private int clan;
+    private int eyes;
 
     public CharacterCreationScreen() {
         super(Component.translatable("character.myhunterxh.title"));
@@ -120,7 +122,7 @@ public class CharacterCreationScreen extends NenScreen {
         int l = left(), t = top();
         NenUI.cardPanel(g, l, t, W, H);
         g.drawCenteredString(this.font, this.title, l + W / 2, t + 6, GOLD);
-        RaceLooks.tryOn(phase == Phase.TEST ? Race.HUMANA : race());
+        RaceLooks.preview(phase == Phase.TEST ? Race.HUMANA : race(), eyes);
         // Los pasos, con el que toca encendido.
         List<Phase> path = path();
         int each = (W - 16) / path.size();
@@ -145,9 +147,11 @@ public class CharacterCreationScreen extends NenScreen {
 
     private void you(GuiGraphics g, int color, int mouseX, int mouseY) {
         int x = left() + 8, y = bodyY();
-        stage(g, x, y, STAGE_W, bodyH(), color);
-        NenUI.glow(g, x + STAGE_W / 2, y + bodyH() / 2, 40, color, 60, 6);
-        NenUI.playerIn(g, x, y + 8, x + STAGE_W, y + bodyH() - 6, 74, mouseX, mouseY);
+        int h = phase == Phase.RACE ? bodyH() - 28 : bodyH();
+        stage(g, x, y, STAGE_W, h, color);
+        NenUI.glow(g, x + STAGE_W / 2, y + h / 2, 40, color, 60, 6);
+        NenUI.playerIn(g, x, y + 8, x + STAGE_W, y + h - 6, phase == Phase.RACE ? 63 : 74, mouseX, mouseY);
+        if (phase == Phase.RACE) EyeRow.draw(g, minecraft.player, x, y + h + 4, eyes);
     }
 
     private static final int ROW = 24;
@@ -281,6 +285,7 @@ public class CharacterCreationScreen extends NenScreen {
                 if (question > 0) out.add(new Act(tr("back"), l + W - 78, bodyY() - 1, 70, 14, true, () -> question--));
             }
             case RACE -> {
+                out.add(EyeRow.button(l + 8, bodyY() + bodyH() - 24, eyes, () -> eyes = EyeRow.next(eyes)));
                 int w = textW(), third = (w - 8) / 3;
                 out.add(new Act(tr("back"), x, y, third, 18, true, () -> phase = Phase.TEST));
                 out.add(new Act(tr("random"), x + third + 4, y, third, 18, true, () -> race = new java.util.Random().nextInt(RACES.length)));
@@ -299,6 +304,7 @@ public class CharacterCreationScreen extends NenScreen {
                     List<Integer> list = new ArrayList<>(answers.length);
                     for (int a : answers) list.add(a);
                     PacketDistributor.sendToServer(new SubmitCharacterPacket(list, race().id, hasLineage() ? CLANS[clan].getSerialName() : HunterClan.NONE.getSerialName()));
+                    PacketDistributor.sendToServer(new EyeRowPacket(eyes));
                     phase = Phase.STORY;
                 }));
             }

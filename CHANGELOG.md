@@ -11,12 +11,19 @@ implementación definido en el mega-prompt del Sistema de Nen.
 | **0.7.0** | 1.21.1 | El mod pasa a la 1.21.1. Desde el apartado 0.88.0 |
 | **0.7.1** | 1.21.1 | El In y el Gyo. Desde el apartado 0.90.0 |
 
+## [CI] — 2026-12-31 — Selección de pruebas (#349)
+
+- GitHub Actions comprueba la tabla de pruebas y ejecuta la batería completa para cambios mixtos, de red, de registros y de guardado.
+
 ## [Próximo] — En preparación
+
+- **Personalización** en la Tarjeta del Cazador. Elige entre Injertos, Túnica y Armadura sin perder la protección ni los efectos del equipo. Las opciones bloqueadas indican cómo conseguirlas.
+- **Razas y piezas** con volumen. Las cinco razas no humanas y las sesenta piezas tienen detalles de Blockbench. Puedes ajustar la altura de los ojos de tu skin en el creador y en el carnet.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe las bestias jugando.
 
-## [0.121.0] — En preparación — Quienes te hacen renacer
+## [0.126.0] — En preparación — Quienes te hacen renacer
 
 **Todavía no se ven en el juego**: están los cuerpos y sus gestos, y falta el combate.
 
@@ -24,7 +31,7 @@ habilidad nata, cuando el autor apruebe las bestias jugando.
 - **PilarDeath**, el del segundo, está acabado. Dormido es un pilar blanco y nada más; al despertar se abre en dos hojas y dentro hay alguien vendado, cosido a la piedra. Cada postura que te pide se reconoce por los brazos y por dónde le brilla la luz.
 - Cuándo pega cada gesto y cuánto sitio pide cada uno: `docs/blockbench/RENACER.md`.
 
-## [0.120.0] — En preparación — Las Calamidades
+## [0.125.0] — En preparación — Las Calamidades
 
 Las ocho se ven ya mientras aguantas su Aliento. Las cinco que vienen de la serie son como allí; las otras tres, nuestras. Salen cuando se hunde la tarima, te miran, y cada golpe suyo cae a la vez que su marca. **El combate es el mismo**: ni pegan más, ni se les puede dar.
 
@@ -41,7 +48,7 @@ Las ocho se ven ya mientras aguantas su Aliento. Las cinco que vienen de la seri
 - Los modelos pueden llevar color propio. Hasta ahora iban en grises y los teñía el aura.
 - Dos cuerpos hechos por el camino, **Kolumflower** y **PilarDeath**, quedan guardados para ser jefes algún día.
 
-## [0.119.1] — En preparación — Un cuello que daba vueltas
+## [0.124.0] — En preparación — Un cuello que daba vueltas
 
 - En la forma híbrida de la Hidra, los cuellos ya no dan una vuelta entera de golpe. Tampoco los brazos del Kraken al unirse contigo.
 - `giros.py` mira que ningún modelo tenga giros así.

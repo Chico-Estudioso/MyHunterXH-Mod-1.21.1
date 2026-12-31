@@ -1,5 +1,6 @@
 package com.myhunterxh.robe;
 
+import com.myhunterxh.race.RaceState;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
@@ -19,7 +20,9 @@ public final class RobeState {
     /** Nadie lleva nada. No se toca. */
     public static final CompoundTag NO_UNIFORM = new CompoundTag();
 
-    private boolean owned, worn;
+    private boolean owned;
+    // Hasta elegir otra cosa, el primer injerto se enseña solo. Sin piezas se ve la armadura.
+    private Appearance preferred = Appearance.GRAFTS;
     /** ¿Está el dibujo guardado para siempre? Quien la tenía de antes de que esto existiera todavía puede cambiarlo, una última vez. */
     private boolean sealed;
     /** ¿Se la pone también la gente de su clan? */
@@ -37,7 +40,16 @@ public final class RobeState {
 
     public boolean isOwned() { return owned; }
     /** ¿La lleva puesta ahora? */
-    public boolean isWorn() { return owned && worn; }
+    public boolean isWorn() { return owned && preferred == Appearance.ROBE; }
+    public Appearance appearance(RaceState race) {
+        return preferred.available(this, race) ? preferred : Appearance.ARMOR;
+    }
+
+    public void choose(Appearance next, RaceState race) {
+        if (!next.available(this, race) || preferred == next) return;
+        preferred = next;
+        dirty = true;
+    }
     public RobeDesign design() { return design; }
     public boolean isSealed() { return sealed; }
     /** Lo que sale en el taller: el borrador o, ya guardada, la túnica. */
@@ -55,7 +67,8 @@ public final class RobeState {
     public boolean seal() {
         if (sealed) return false;
         design = draft;
-        owned = worn = sealed = dirty = true;
+        owned = sealed = dirty = true;
+        preferred = Appearance.ROBE;
         return true;
     }
 
@@ -72,8 +85,8 @@ public final class RobeState {
     }
 
     public void wear(boolean on) {
-        if (worn == on) return;
-        worn = on;
+        if (!owned || isWorn() == on) return;
+        preferred = on ? Appearance.ROBE : Appearance.ARMOR;
         dirty = true;
     }
 
@@ -121,7 +134,8 @@ public final class RobeState {
     public CompoundTag look() {
         CompoundTag tag = new CompoundTag();
         tag.putBoolean("owned", owned);
-        tag.putBoolean("worn", worn);
+        tag.putBoolean("worn", isWorn());
+        tag.putString("appearance", preferred.name());
         if (isWorn()) tag.put("design", design.save());
         tag.put("hidden", names(hidden.stream().map(Enum::name).toList()));
         return tag;
@@ -139,7 +153,6 @@ public final class RobeState {
 
     public void load(CompoundTag tag) {
         owned = tag.getBoolean("owned");
-        worn = tag.getBoolean("worn");
         shared = tag.getBoolean("shared");
         clan = tag.getBoolean("clan");
         RobeDesign next = tag.contains("design") ? RobeDesign.load(tag.getCompound("design")) : RobeDesign.BLANK;
@@ -154,6 +167,15 @@ public final class RobeState {
         hidden.clear();
         for (Tag t : tag.getList("hidden", Tag.TAG_STRING)) {
             for (RobeExtra e : RobeExtra.values()) if (e.name().equals(t.getAsString())) hidden.add(e);
+        }
+        // Partidas anteriores: respetar la túnica puesta y los rasgos ocultos.
+        preferred = owned && tag.getBoolean("worn") ? Appearance.ROBE
+                : hides(RobeExtra.RACE) ? Appearance.ARMOR : Appearance.GRAFTS;
+        if (tag.contains("appearance")) {
+            preferred = Appearance.ARMOR;
+            for (Appearance mode : Appearance.values()) {
+                if (mode.name().equals(tag.getString("appearance")) && (mode != Appearance.ROBE || owned)) preferred = mode;
+            }
         }
     }
 
