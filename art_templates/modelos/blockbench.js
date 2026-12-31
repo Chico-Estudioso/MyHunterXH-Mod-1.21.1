@@ -61,9 +61,11 @@
         for (const bone in a.bones) {
             if (!groups[bone]) throw Error('No hay hueso ' + bone + ' en ' + name);
             const animator = anim.getBoneAnimator(groups[bone]);
-            for (const channel in a.bones[bone]) for (const [t, v, curve] of a.bones[bone][channel]) {
-                const smooth = curve === 'smooth';
-                const kf = animator.addKeyframe({ channel, time: t, interpolation: smooth ? 'catmullrom' : 'linear', data_points: [{ x: String(v[0]), y: String(v[1]), z: String(v[2]) }] });
+            for (const channel in a.bones[bone]) for (const [i, [t, v, curve]] of a.bones[bone][channel].entries()) {
+                const track = a.bones[bone][channel], point = p => ({ x: String(p[0]), y: String(p[1]), z: String(p[2]) });
+                if (i && track[i - 1][0] === t) continue; // dos momentos a la misma hora son uno con dos valores: el de llegada y el de salida
+                const smooth = curve === 'smooth', twin = track[i + 1] && track[i + 1][0] === t;
+                const kf = animator.addKeyframe({ channel, time: t, interpolation: smooth ? 'catmullrom' : 'linear', data_points: twin ? [point(v), point(track[i + 1][1])] : [point(v)] });
                 if (channel === 'scale') kf.uniform = false;
                 if (curve && !smooth && curve !== 'linear') kf.easing = curve;
             }

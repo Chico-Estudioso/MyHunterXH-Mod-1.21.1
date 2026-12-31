@@ -26,7 +26,7 @@ const animations = file => {
             const value = v => { const o = v && v.post ? v.post : v, w = o && o.vector ? o.vector : o; return Array.isArray(w) ? w.map(Number) : [+w, +w, +w]; };
             const list = Array.isArray(keys) || typeof keys !== 'object' || keys.vector ? [['0', keys]] : Object.entries(keys);
             const sign = channel === 'rotation' ? [-1, -1, 1] : channel === 'position' ? [-1, 1, 1] : [1, 1, 1];
-            (tracks[bone] = tracks[bone] || {})[channel] = list.map(([t, v]) => [+t, value(v).map((n, k) => n * sign[k]), v.lerp_mode === 'catmullrom' ? 'smooth' : v.easing || 'linear']).sort((x, y) => x[0] - y[0]);
+            (tracks[bone] = tracks[bone] || {})[channel] = list.flatMap(([t, v]) => v && v.pre && v.post ? [[+t - 0.001, v.pre], [t, v.post]] : [[t, v]]).map(([t, v]) => [+t, value(v).map((n, k) => n * sign[k]), v.lerp_mode === 'catmullrom' ? 'smooth' : v.easing || 'linear']).sort((x, y) => x[0] - y[0]);
         }
         out[name] = { length: a.animation_length, loop: a.loop === true, hold: a.loop === 'hold_on_last_frame', tracks };
     }

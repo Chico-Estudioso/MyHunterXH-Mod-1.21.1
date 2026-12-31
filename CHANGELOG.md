@@ -13,8 +13,13 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 ## [Próximo] — En preparación
 
-Los sesenta y ocho Hatsus tienen ya su aspecto. Ahora, las bestias que faltan, todas en el mismo PR; después, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
-habilidad nata, cuando el autor apruebe la primera bestia.
+Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
+habilidad nata, cuando el autor apruebe las bestias jugando.
+
+## [0.119.1] — En preparación — Un cuello que daba vueltas
+
+- En la forma híbrida de la Hidra, los cuellos ya no dan una vuelta entera de golpe. Tampoco los brazos del Kraken al unirse contigo.
+- `giros.py` mira que ningún modelo tenga giros así.
 
 ## [0.119.0] — En preparación — Las bestias
 
