@@ -25,7 +25,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
@@ -234,7 +233,7 @@ public final class TownTests {
         clan.fame = Clan.fameFor(BuildingKind.PRENSA.needs(1));
         check(helper, ClanActions.refusal(clan, BuildingKind.PRENSA) != null, "La Prensa se levanta sin plano");
         clan.hasPress = true;
-        check(helper, Clan.load(clan.save(new CompoundTag())).hasPress, "El clan se olvida del plano");
+        check(helper, Clan.load(clan.save()).hasPress, "El clan se olvida del plano");
         helper.succeed();
     }
 }
