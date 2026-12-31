@@ -140,6 +140,8 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 | Se exportaba otro modelo | Al cerrar una pestaña, Blockbench salta a otra | `Taller.open(id)` antes de nada |
 | Una pata se hunde justo al saltar | El cuerpo despega entre dos pasos del cálculo de las patas (van de 0,02 en 0,02 s) | Poner el despegue del cuerpo en un múltiplo de 0,02 |
 | Las uñas se clavan al levantar el pie | Son largas, y al inclinarse la zarpa la punta baja | `nail` en `cuatro_patas.js`: lo que sobresalen por delante del tobillo |
+| Un cuerpo largo se dobla donde no toca | Los giros se suman de un tramo al siguiente, y a ojo no hay quien lo siga | `serpiente.js`: se dice el rumbo de cada tramo desde el suelo y salen los giros |
+| Al acabar de dar vueltas, gira al revés | La animación acaba en 720° y la siguiente empieza en 0 | Volver a 0 de golpe dos milésimas después de cerrar la vuelta entera: no se nota |
 | Dos cabezas de más salen gemelas | Se llaman `right_…` y `left_…`, y `mirror()` copia una en la otra | Llamarlas de otra manera (`_a`, `_b`) y sacarlas de una misma tabla de medidas: `NECKS` en `cerbero.js` |
 | Los ojos y los colmillos no destacan | Todo el pelaje es gris claro | Oscurecer el pelo de una vez al final, por material: `COAT` en `cerbero.js` |
 | El pelo erizado se mete en el lomo | El giro va al revés: con `+x`, lo que cuelga hacia atrás baja | `-x` en las hileras de crin |
@@ -159,8 +161,8 @@ En este orden, por parecido. La frase es el punto de partida, no algo cerrado.
 | ✔ | Grifo | `cuadrupedo_alas` | Pico y pecho enormes, delante garras y detrás zarpas | Seco, como un ave: mira a golpes. Salta y agarra |
 | ✔ | Dragón | `cuatro_patas.js` y `alas_membrana.js` | Alas de membrana, cuernos y cola larga con púas | Pesado y lento. Las patas no se mueven del sitio: pega con el cuello y con la cola |
 | ✔ | Cerbero | `cuatro_patas.js` | Tres cabezas a distinta altura, hombros anchos | Cada cabeza va a lo suyo. Muerden una detrás de otra |
-| 4 | Kukulkán | `cuerpo_tramos` | Larguísima, con corona de plumas | Una ola que no para. Se enrosca y sale recta |
-| 5 | Hidra | `cuerpo_tramos` sobre patas | Un abanico de cuellos | Cuellos a destiempo; si uno pega, otro vigila |
-| 6 | Kraken | `cuerpo_tramos`, tentáculos en corro | Cabeza en punta y brazos por todas partes | Los brazos tantean; agarra y aplasta |
+| ✔ | Kukulkán | `serpiente.js` | Larguísima, con corona de plumas | Una ola que no para. Se enrosca y sale recta |
+| 5 | Hidra | `serpiente.js` sobre `cuatro_patas.js` | Un abanico de cuellos | Cuellos a destiempo; si uno pega, otro vigila |
+| 6 | Kraken | `serpiente.js`, tentáculos en corro | Cabeza en punta y brazos por todas partes | Los brazos tantean; agarra y aplasta |
 | 7 | Fénix | Alas y cola, sin patas de delante | Cola de cintas más larga que el cuerpo | Flota. Se deja caer y vuelve a subir |
 | 8 | Bloop | Cuerpo propio | Una boca que ocupa medio cuerpo | Lento, hasta que abre la boca |

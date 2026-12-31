@@ -6,7 +6,7 @@ Bloque 19 del [plan](PLAN-NUEVA-ERA.md), códigos **Y1–Y4**. Pedido por el aut
 |---|---|
 | Los ataques, el poder, el remate y el movimiento de las nueve parejas | 🔀 Hechos (#317). Lo medido, en [`BALANCE.md`](../BALANCE.md) §25 |
 | La barra, la ficha, las siluetas y los efectos de pantalla | 🔀 Hechos (#317) |
-| El cuerpo: la bestia suelta y las piezas de fusión | 🔨 El **Pegaso**, hecho y dentro del juego (#333), a falta del visto bueno del autor. El **Grifo**, también dentro ([suelto](img/modelo-grifo.png), [fundido](img/modelo-grifo-fusion.png)), el **Dragón** ([suelto](img/modelo-dragon.png), [fundido](img/modelo-dragon-fusion.png)) y el **Cerbero** ([suelto](img/modelo-cerbero.png), [fundido](img/modelo-cerbero-fusion.png)). Faltan cinco |
+| El cuerpo: la bestia suelta y las piezas de fusión | 🔨 El **Pegaso**, hecho y dentro del juego (#333), a falta del visto bueno del autor. El **Grifo**, también dentro ([suelto](img/modelo-grifo.png), [fundido](img/modelo-grifo-fusion.png)), el **Dragón** ([suelto](img/modelo-dragon.png), [fundido](img/modelo-dragon-fusion.png)), el **Cerbero** ([suelto](img/modelo-cerbero.png), [fundido](img/modelo-cerbero-fusion.png)) y el **Kukulkán** ([suelto](img/modelo-kukulkan.png), [fundido](img/modelo-kukulkan-fusion.png)). Faltan cuatro |
 | Elegir la pareja al renacer, sus tres ajustes y cómo sube la armonía | ⬜ Con la primera bestia aprobada |
 
 Para probarlo ya: `/hxh fusion <pareja> [armonía]` y la **J**. Agachándote y pulsando la J se abre su ficha. `/hxh fusion fuera` lo quita.

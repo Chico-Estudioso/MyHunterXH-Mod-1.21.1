@@ -236,6 +236,23 @@ Hay que colocarse a mano, o añadirlas a `beast(…)` en `client/dev/ClientCheck
 | Cambiar de dimensión y morir, fundido | Con el comando y un portal | Las piezas siguen ahí al llegar y no se quedan puestas al morir | ⬜ |
 | No patina | Mirar al Pegaso seguir a alguien andando y corriendo | Las pezuñas no resbalan en el suelo | ⬜ |
 
+## Kukulkán
+
+Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-kukulkan.png) y [fundido](img/modelo-kukulkan-fusion.png). Trabajo **`cliente (bestias)`**.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `bestia-kukulkan-aparece`, `-se-abre`, `-quieta` | Sale girando y se enrosca en el aire. No toca el suelo ni se mete en él, y la rosca no se atraviesa | ⬜ |
+| `bestia-kukulkan-corre` | Va estirado, haciendo una ola, con la corona pegada | ⬜ |
+| `bestia-kukulkan-ataca-1` a `-8` | Se aprieta y abre la corona **antes** de que el enemigo se ponga rojo, y sale recto | ⬜ |
+| `bestia-kukulkan-fundirse-…` (seis) | Sale hacia ti, te rodea entero, aprieta y se te abre el penacho | ⬜ |
+| `bestia-kukulkan-delante`, `-detras` | Se te ve la cara bajo los colmillos. Lo de la cintura se lee como un cuerpo enrollado | ⬜ |
+| `bestia-kukulkan-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, el pectoral ni los brazaletes | ⬜ |
+| `bestia-kukulkan-aire-1`, `-aire-2` | La cola se tiende y se abren las plumas de los brazos | ⬜ |
+| `bestia-kukulkan-rafaga-…` (seis), `-vuelve` | Sale por un lado y por el otro, al final cae en picado, y al acabar no queda ninguna bestia suelta | ⬜ |
+| `bestia-kukulkan-manos`, `-manos-golpe-1`, `-golpe-2` | Las plumas de los antebrazos, desde tus ojos, no tapan la mira | ⬜ |
+| `bestia-kukulkan-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | ⬜ |
+
 ## Cerbero
 
 Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-cerbero.png) y [fundido](img/modelo-cerbero-fusion.png). Trabajo **`cliente (bestias)`**.
