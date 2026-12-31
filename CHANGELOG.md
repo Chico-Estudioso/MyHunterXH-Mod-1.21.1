@@ -13,8 +13,15 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 ## [Próximo] — En preparación
 
-Los sesenta y ocho Hatsus tienen ya su aspecto. Ahora, las otras ocho bestias; después, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
+Los sesenta y ocho Hatsus tienen ya su aspecto. Ahora, las bestias que faltan, todas en el mismo PR; después, las personas y las Calamidades del Continente. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe la primera bestia.
+
+## [0.117.0] — En preparación — Las bestias
+
+- **El Grifo** ya tiene cuerpo: pico, pechera de plumas, garras delante, zarpas detrás y cola de león. Mira a golpes, salta, agarra y tapa con las alas.
+- Al fundirse contigo te cae encima, te clava de rodillas y te levantas con yelmo, gorguera, garras y cola.
+- No cambian el daño, las recargas ni a quién da. Con `visuals_3d` apagado se ve como antes.
+- Todavía no se elige al renacer: se prueba con `/hxh fusion grifo 100` y la J.
 
 ## [0.116.0] — 2026-12-31 — Lo que llevas en la sangre
 

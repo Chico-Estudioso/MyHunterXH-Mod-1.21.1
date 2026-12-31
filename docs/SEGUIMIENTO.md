@@ -11,7 +11,7 @@
 | **Recién hecho** | [Los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343, en borrador): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
 | **Siguiente** | En Blockbench, por orden del autor (2026-12-30): **las otras bestias**, ahora que los 68 Hatsus tienen su aspecto: tocan el grifo y el dragón, que salen del Pegaso. En el resto del mod, [La Caldera](DISENO-LA-CALDERA.md), la montaña con la fábrica dentro. **Confirmada entera por el autor el 2026-12-27.** Se empieza por la montaña, el pueblo, la fábrica encendida y la Prensa |
 | **Después** | Las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2, en cuanto confirme L2–L5 · la bestia que habla ([borrador](GUION-BESTIAS.md)) · la trama del primer renacer, cuando el autor la amplíe ([borrador](GUION-PRIMER-RENACER.md)) · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289, T300–T303 y T311–T372 · **decir si entra el lote 6** (#343) |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las siguientes que harán falta son las de tu origen: R4, R9, R10 y R11 · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **decir si vale el Pegaso** · probar T11, T13–T289, T300–T303 y T311–T375 · **decir si entra el lote 6** (#343) |
 
 ## Cómo se lee
 
@@ -509,7 +509,7 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 |---|---|---|
 | E1 | Modelos del Corazón Carmesí | ⬜ |
 | E2 | Modelo del Primero | ⬜ Antes, bocetos: lo elige el autor |
-| E3 | 9 bestias de Nen | 🔨 1 de 9: el Pegaso 🔀 #333, sin aprobar. 🟡 El Grifo, hecho en Blockbench y sin meter en el juego: espera el visto bueno del autor. Faltan siete |
+| E3 | 9 bestias de Nen | 🔨 1 de 9: el Pegaso 🔀 #333, sin aprobar. El Grifo 🔀, en el PR de las bestias. Faltan siete, y van entrando en ese mismo PR |
 | E4 | Modelos de los Guardianes | ⬜ |
 | E5 | Modelos de los 7 jefes | ⬜ |
 | E6 | Modelos de mentores | ⬜ |
@@ -892,6 +892,9 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T370 | El Aullido | #343 | 🔀 | Con uno, con diez y sin nadie. En una cueva, ¿se mete la luna en la piedra? |
 | T371 | Los Mollogones | #343 | 🔀 | Andando, trepando y parando un golpe. **Doce segundos por tus ojos, ¿molestan?** |
 | T372 | Los seis: con cada raza y sus piezas, lo que suenan y vistos por otra persona | #343 | 🔀 | ¿Alguno tapa la mira? |
+| T373 | El Grifo suelto | Bestias | 🔀 | Invocarlo y salir a pelear. ¿Se reconoce de lejos? ¿Se entiende cuándo va a saltar? |
+| T374 | Fundirse con el Grifo | Bestias | 🔀 | `/hxh fusion grifo 100` y la J. Con y sin armadura, y con la túnica puesta |
+| T375 | Las garras en primera persona | Bestias | 🔀 | ¿Molestan para apuntar? ¿Se nota que son garras? |
 
 ---
 
@@ -899,12 +902,14 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 
 Lo más nuevo arriba. Una entrada por sesión de trabajo.
 
-### 2026-12-31 — El Grifo, en Blockbench
+### 2026-12-31 — El Grifo, en Blockbench y en el juego
 
-- **Hecho:** el Grifo suelto (52 huesos, 156 cubos, ocho animaciones) y sus piezas al fundirse contigo (49 huesos, 145 cubos, cinco animaciones). Rama `claude/blockbench-grifo`, sin PR. [Suelto](img/modelo-grifo.png) y [fundido](img/modelo-grifo-fusion.png).
+- **Pedido por el autor:** las bestias, en su propio PR, y cada una nueva se junta en esa rama.
+- **Hecho:** el Grifo suelto (52 huesos, 156 cubos, ocho animaciones) y sus piezas al fundirse contigo (49 huesos, 145 cubos, cinco animaciones). Los dos, dentro del juego. [Suelto](img/modelo-grifo.png) y [fundido](img/modelo-grifo-fusion.png).
 - **Qué lo distingue del Pegaso:** pico, pechera de plumas, delante garras y detrás zarpas, y cola de león. Mira a golpes, como un ave. Al fundirse sube a plomo y te cae encima.
 - **Comprobado:** nada suelto, nada se hunde en el suelo y los bucles casan (`comprobar.js`). El Pegaso no cambia.
-- **Falta:** el visto bueno del autor. Después, su línea en `entity/BeastForm`, sus fotos en la CI y sus casillas de pruebas.
+- **En la CI:** las bestias tienen ya su propio trabajo, `cliente (bestias)`, y dejan de alargar el de las guaridas.
+- **Sin comprobar:** jugarlo: T373–T375. No se ofrece al renacer hasta que lo diga el autor.
 
 ### 2026-12-31 — El lote 6, en el juego (#343), y el 5 en `main`
 

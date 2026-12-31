@@ -14,9 +14,9 @@
 
 ## Cómo se sacan
 
-1. **Solas.** Al abrir o actualizar un PR, la CI hace el trabajo **`cliente (guaridas)`**, que incluye las bestias y el aura, y **`cliente (hatsus)`**. Las fotos van dentro de su
+1. **Solas.** Al abrir o actualizar un PR, la CI hace el trabajo **`cliente (bestias)`**, **`cliente (guaridas)`**, que incluye el aura, y **`cliente (hatsus)`**. Las fotos van dentro de su
    registro, en las líneas `CLIENTE_JPG`.
-2. **A mano, en una máquina de la nube**, solo las bestias. Con `guaridas` en vez de `bestias` salen también las del aura:
+2. **A mano, en una máquina de la nube**, solo las bestias. Con `guaridas` en vez de `bestias` salen las del aura:
 
    ```
    LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientCheck -Pfotos=bestias > registro.txt 2>&1
@@ -27,7 +27,7 @@
    ```
    python art_templates/modelos/fotos.py registro.txt fotos bestia-
    ```
-   Para bajarlas de la CI ya juntas: `python art_templates/hatsus/nube.py <rama> guaridas [aura]`, o `<rama> hatsus [hatsu-big]`.
+   Para bajarlas de la CI ya juntas: `python art_templates/hatsus/nube.py <rama> bestias [bestia-grifo]`, `<rama> guaridas [aura]` o `<rama> hatsus [hatsu-big]`.
 
 El registro tiene que acabar en `CLIENTE OK`. Si pone `CLIENTE ERROR`, la línea dice qué ha fallado.
 
@@ -224,7 +224,7 @@ Hay que colocarse a mano, o añadirlas a `beast(…)` en `client/dev/ClientCheck
 | Agachado, nadando, planeando y montado | Fundido, en cada postura | Las piezas siguen al cuerpo y las alas no lo cruzan | ⬜ |
 | Con un arma en la mano | Fundido, con la barra de combate abierta y cerrada | Con la barra abierta se ven los puños; cerrada, el arma | ⬜ |
 | Con `visuals_3d` apagado | Cambiarlo en la configuración y volver a entrar | Vuelve lo de antes: el cuadrúpedo de siempre y solo partículas | ⬜ |
-| Con Iris y un sombreador puesto | Trabajo `cliente (guaridas, con mods)` y, además, un sombreador | Los ojos brillan y la bestia que sale no desaparece | ⬜ |
+| Con Iris y un sombreador puesto | Trabajo `cliente (bestias, con mods)` y, además, un sombreador | Los ojos brillan y la bestia que sale no desaparece | ⬜ |
 
 ### Pruebas que no son una foto
 
@@ -235,6 +235,23 @@ Hay que colocarse a mano, o añadirlas a `beast(…)` en `client/dev/ClientCheck
 | Dos personas | Trabajo `red`, o dos clientes. Uno se funde, hace la ráfaga y se separa; el otro mira. Después, el segundo sale, vuelve a entrar y mira otra vez | El segundo ve las piezas, la bestia y la separación, y al volver a entrar las sigue viendo | ⬜ |
 | Cambiar de dimensión y morir, fundido | Con el comando y un portal | Las piezas siguen ahí al llegar y no se quedan puestas al morir | ⬜ |
 | No patina | Mirar al Pegaso seguir a alguien andando y corriendo | Las pezuñas no resbalan en el suelo | ⬜ |
+
+## Grifo
+
+Rama `claude/blockbench-bestias`. Cómo tiene que verse: [suelto](img/modelo-grifo.png) y [fundido](img/modelo-grifo-fusion.png). Trabajo **`cliente (bestias)`**.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `bestia-grifo-aparece`, `-se-abre`, `-quieta` | Se yergue con una garra en alto y la baja. Después, las cuatro patas pisan y la cola no toca el suelo | ⬜ |
+| `bestia-grifo-corre` | Va a saltos de león, con las alas ayudando | ⬜ |
+| `bestia-grifo-ataca-1` a `-8` | Se agacha y salta **antes** de que el enemigo se ponga rojo. Agarra con las dos garras y tapa con las alas | ⬜ |
+| `bestia-grifo-fundirse-…` (seis) | Te cae encima desde arriba, te clava de rodillas y te levantas abriendo las garras | ⬜ |
+| `bestia-grifo-delante`, `-detras` | Se te ve la cara por debajo del pico. Las dos piernas se distinguen | ⬜ |
+| `bestia-grifo-armadura`, `-tunica` | Ni la armadura ni la túnica atraviesan el yelmo, las garras ni las zarpas | ⬜ |
+| `bestia-grifo-aire-1`, `-aire-2` | Las alas se abren y baten | ⬜ |
+| `bestia-grifo-rafaga-…` (seis), `-vuelve` | Araña por delante, con las dos garras, y al acabar no queda ninguna bestia suelta | ⬜ |
+| `bestia-grifo-manos`, `-manos-golpe-1`, `-golpe-2` | Las dos garras, desde tus ojos, no tapan la mira | ⬜ |
+| `bestia-grifo-ojos-rafaga-…` (tres) | La mira queda libre y se ve a quién pega | ⬜ |
 
 ## Los objetos en la mano
 

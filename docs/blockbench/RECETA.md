@@ -114,7 +114,7 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 ## Al juego
 
 1. `Taller.save` ya ha dejado los archivos en su sitio, con el nombre de la pareja: `pegaso` y `pegaso_fusion`.
-2. En `entity/BeastForm`, su línea: bloques por tick al paso y corriendo. Se calculan así: `stride / part / length / 16 / 20`. Pegaso: 11 / 0,62 / 1 / 320 = 0,0554.
+2. En `entity/BeastForm`, su línea: bloques por tick al paso y corriendo. Se calculan así: `stride / part / length / 16 / 20`. Pegaso: 11 / 0,62 / 1 / 320 = 0,0554. Lo que la bestia no diga en su `_mueve.js` sale de `cuatro_patas.js`.
 3. Nada más. El color, el brillo, las piezas, la ráfaga y las fotos de la CI salen solos.
 4. Con `visuals_3d` apagado vuelve lo de antes: no se quita.
 
@@ -148,7 +148,7 @@ En este orden, por parecido. La frase es el punto de partida, no algo cerrado.
 
 | | Bestia | Parte de | Lo que la distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| 1 | Grifo | `cuadrupedo_alas` | Pico y pecho enormes, delante garras y detrás zarpas | Seco, como un ave: mira a golpes. Salta y agarra |
+| ✔ | Grifo | `cuadrupedo_alas` | Pico y pecho enormes, delante garras y detrás zarpas | Seco, como un ave: mira a golpes. Salta y agarra |
 | 2 | Dragón | `cuadrupedo_alas` | Alas de membrana, cuernos y cola larga con púas | Pesado y lento. Pega con el cuello y con la cola |
 | 3 | Cerbero | `cuadrupedo` | Tres cabezas a distinta altura, hombros anchos | Cada cabeza va a lo suyo. Muerden una detrás de otra |
 | 4 | Kukulkán | `cuerpo_tramos` | Larguísima, con corona de plumas | Una ola que no para. Se enrosca y sale recta |

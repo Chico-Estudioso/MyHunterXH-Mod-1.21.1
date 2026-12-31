@@ -7,7 +7,7 @@ import java.util.Map;
 
 /**
  * Cómo se mueve cada bestia de Nen que ya tiene cuerpo propio. Los pasos salen de su animación en {@code art_templates/modelos}: con ellos la
- * pezuña no patina, vaya a la velocidad que vaya.
+ * pata no patina, vaya a la velocidad que vaya.
  *
  * @param walk bloques que avanza por tick al paso, a velocidad normal de la animación
  * @param run  y al galope
@@ -15,7 +15,8 @@ import java.util.Map;
 public record BeastForm(double walk, double run) {
 
     private static final Map<Pair, BeastForm> ALL = Map.of(
-            Pair.PEGASO, new BeastForm(0.0554, 0.316));
+            Pair.PEGASO, new BeastForm(0.0554, 0.316),
+            Pair.GRIFO, new BeastForm(0.0504, 0.295));
 
     /** La de esa pareja, o null si todavía no tiene modelo. */
     @Nullable
