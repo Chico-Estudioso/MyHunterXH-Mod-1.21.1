@@ -55,6 +55,7 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
   más despacio que él. Partida en `ModWorldNpcs`, reglas en la sección `foe_growth`, medidos por `FoeTests`. `BALANCE.md` §13.
 - **Combate** ✅: `NenCombat` (multiplicadores por cobertura + **Colapso de Aura**), `NenRegeneration`.
 - **Clanes/roles/tipos** ✅: `HunterClan`+`ClanPassives`, `HunterRole`+`profession/`, `NenType` (6+UNKNOWN, hexágono).
+- **Gigantes** 🔀 (`giant/`): los combates de Kolumflower y PilarDeath, con los ataques que su modelo ya tenía animados. Aún fuera de la historia: `/hxh gigante <cuál>`. Config `giants`. Doc: `DISENO-GIGANTES.md`.
 - **Profesiones** 🔀 (`profession/`): seis, con cinco grados cada una. Con qué suben y lo que dan, solo en `Professions`; lo que lleva cada cual, en `ProfessionState`. Ninguna pega más fuerte. Config `profession`.
 - **Carteles de «Se busca»** 🔀 (`bounty/`): tres al día para cualquiera con Nen. Todo lo de un cartel sale de su semilla (`Poster`); por dónde va, en `BountyState`; lo que hay en el mundo, en `Pursuit`, que
   lo pone al acercarse y lo recoge. Pelea como uno corriente de tu nivel, más duro según su peligro (`WantedEntity`). Config `bounty`. Trama, sin confirmar (OF6).

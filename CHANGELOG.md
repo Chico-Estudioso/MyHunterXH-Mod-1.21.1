@@ -27,6 +27,8 @@ habilidad nata, cuando el autor apruebe la primera bestia.
 - **Señala bien y la coges por sorpresa.** Si te equivocas, se levanta entre el humo y te espera. Y sin aura, por la espalda y con las esposas en la mano, no hace falta pelear.
 - **Se la coge viva.** Sale corriendo una vez, se queda sin fuerzas, y ahí le pones las **Esposas de Nen**. Si se te va la mano, pagan menos.
 - **Entregarla o dejarla ir.** Todas tienen algo que contar. Si la dejas marchar no cobras, pero te deberá una.
+- **Kolumflower y PilarDeath ya pelean.** Diez y veinte bloques de alto, clavados en su sitio, y con los ataques que ya tenían animados. Todavía no salen en la historia: se prueban con `/hxh gigante kolumflower` y `/hxh gigante pilardeath`.
+- **A Kolumflower se le gana dejándole beber de más:** cuando se abre, ponte en Ren. **A PilarDeath, copiándole la postura** con la que te mira.
 
 ## [0.123.0] — 2026-12-31 — Todas tus misiones, en un solo sitio
 

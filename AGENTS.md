@@ -189,6 +189,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 67. **Profesiones** (`profession/`, `docs/DISENO-PROFESIONES.md`): con qué sube cada una y lo que da cada grado lo dice solo `Professions`; quien lo aplica pregunta ahí, y quien da puntos llama a `earn`. **Ninguna pega más fuerte** (`ProfessionTests.noneHitsHarder`). Las tramas esperan al autor (OF6).
 68. **Carteles de «Se busca»** (`bounty/`): todo lo de un cartel sale de su semilla (`Poster`), sin azar fuera de ella. Una ropa nueva es una entrada en `Look.Outfit` y sus skins, de `art_templates/bounty/generar.py`; un apodo, un delito o una excusa, sus textos y su número en `Poster`. **Con las tres pistas tiene que quedar
     una sola persona** (`BountyTests.threeCluesAreEnough`), y su aura no se manda a la pantalla. Lo que hay en el mundo lo pone y lo recoge `Pursuit`. Mirar las líneas `BUSCADO` y las fotos `cartel*` de la CI. Para probar: `/hxh buscado [peligro]`.
+69. **Enemigos enormes** (`giant/`, `docs/DISENO-GIGANTES.md`): uno nuevo es una entrada en `GiantKind` con los tiempos de su animación, su clase que hereda de `GiantFight` y sus textos. **Cada golpe es un gesto que su modelo ya tiene** y cae cuando él lo da (`GiantTests.gesturesMatchTheModel`). Qué es un jefe se
+    pregunta con `entity/Boss.is`, nunca con `NenMentor`. Los avisos del suelo son de `CueField`. Mirar las líneas `GIGANTE` y las fotos `gigante-*` de la CI. Su sitio en la historia espera a las K1 a K5. Para probar: `/hxh gigante <cuál>`.
 
 ## Estado del proyecto (traspaso de sesión)
 
