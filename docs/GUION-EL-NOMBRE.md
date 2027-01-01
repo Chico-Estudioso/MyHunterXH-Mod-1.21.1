@@ -18,6 +18,10 @@ La trama de **Forajido**, escena por escena. El argumento lo confirmó el autor 
 
 **Dalia sale en la foto.** Es la del sombrero y las gafas. En su ficha pone que aprobó sin que nadie le viera la cara. Aquí se cuenta por qué.
 
+![La hoguera, el cartel que te hacen, la casa de empeños, el cuarto de las cuatro ventanas, la pantalla del golpe y quien viene a por ti](img/trama-nombre.jpg)
+
+*Fotos del juego: la hoguera de la banda, el cartel que te hacen, la casa de empeños, el cuarto de las cuatro ventanas, la pantalla del golpe y quien viene a por ti.*
+
 ---
 
 ## Lo que se juega fuera de la trama: el golpe
