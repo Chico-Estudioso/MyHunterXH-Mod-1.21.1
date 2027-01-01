@@ -165,6 +165,22 @@ El **Arma con voluntad** no la enseña nadie: se le gana a quien la lleva.
 
 Rehacen el Doble Falso y el Clon de Humo. 🟨 El daño se reparte entre los que lanzan: diez clones no pegan por diez.
 
+**Hechos** (#NUEVO), a falta de jugarlos. Los números, 🟨:
+
+| | Doble Falso | Clon de Humo |
+|---|---|---|
+| Cuántos | Uno, a tu espalda | Tres. Salís del humo los cuatro, y a ti te toca el sitio de cualquiera |
+| Cuánto aguantan | 12 de vida, y más con tu nivel | Un golpe. Quien rompe uno de cerca no ve nada 2 segundos |
+| Cuánto duran | 12 segundos | 12 segundos. Además corréis más |
+| Cambiarte por uno | La misma tecla, cada segundo y medio, sin gastar aura | Igual. Si miras a uno, por ese |
+| Lanzar todos | No | Agachado y la misma tecla: el próximo Hatsu sale de los cuatro |
+
+- **Lanzar todos** cuesta la mitad más por cada clon, y entre los cuatro quitan un 30 % más que tú solo. Después se deshacen. Vale para siete: los que salen de ti hacia donde miras y se cargan, como la Bola de Nen.
+- **Quien te da a ti ya sabe cuál eres,** durante 6 segundos. Si os cambiáis, lo pierde.
+- **Quien mira con Gyo o con En** ve humo o una línea de aura, no a ti.
+- **A un jefe no lo engañan.** Si no, se pasaría la pelea pegándole al aire.
+- **La recarga** empieza cuando se acaban.
+
 ## 5 · Armas y Letras de Nen
 
 🟦 **El puño sigue siendo lo que mejor pelea.** Un arma con Shu gana por lo que hace: **el efecto de su tipo, más una letra**.

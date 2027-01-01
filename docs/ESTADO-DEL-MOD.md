@@ -87,6 +87,7 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 ## 2. Hatsu ✅ (+ Creador ✅)
 
 - **62 técnicas** que se consiguen jugando, los doce de las razas y **26 nuevas sin instructor** ([`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md): `hatsu/strike/`, `hatsu/matter/`, `hatsu/trick/` y `hatsu/inner/`) + **19 umbrellas** (árboles por mentor).
+- **Clones** 🔀 (`hatsu/trick/Clones`, `client/render/hatsu/Lookalikes`; #NUEVO): el Doble Falso y el Clon de Humo repiten a su dueño entero, con su gesto y su aura. Se cambia de sitio con ellos y, los de humo, lanzan con él.
 - Modelo string-id: `HatsuRegistry`/`HatsuTechnique` (modos INSTANT/CHARGE/CHANNELED/CAST_TIME), maestría (`HatsuMastery`: no se pierde al morir, más alcance a nivel 3 y gratis de vez en cuando a nivel 5), cooldowns, `HatsuCasting`, upgrades (`umbrella/`).
 - **Dos toques** (`TwoStep`): `bungee_pull`, `dowsing_chain`, `spore_cloud`. El jugador guarda la técnica preparada y a quién enganchó; `HatsuArmedPacket` avisa al HUD.
 - **Iconos** (`client/ui/HatsuIcons`): `textures/gui/hatsu/<id>.png`, con `type_<tipo>.png` de reserva para los Hatsus creados.

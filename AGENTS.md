@@ -250,6 +250,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 86. **Conocer a un instructor** (`mentor/meet/`, [`docs/GUION-INSTRUCTORES.md`](docs/GUION-INSTRUCTORES.md)): alguien te habla de él (`Tells`), la brújula te lleva a su sitio (`Places`), te pide algo y te enseña. **Lo que pide cada uno es una clase que hereda de `Errand`**, su línea en `Meetings.MAKERS` y `Trial.ERRAND` en `Teacher`;
     cómo se hace, en [`AMPLIAR-EL-MOD.md`](docs/AMPLIAR-EL-MOD.md#7-el-encargo-de-un-instructor). **Salir mal no cuesta nada y nunca se queda parado**: lo que haya que recordar va en `MeetState`, que sobrevive a salir y a morir. Nadie le da su número a nadie sin conocerse: para que alguien hable de otra persona, `Meetings.hear`, no `Bonds.meet`.
     El primero es siempre de tu tipo y está cerca. Mirar las líneas `ENCARGO` y las fotos `encargo-*` y `gui-encargo-*` de la CI. Para probar: `/hxh instructor <quién>` y `/hxh instructor deuda`.
+87. **Clones** (`hatsu/trick/Clones`, [`docs/DISENO-BLOQUE-GRANDE.md`](docs/DISENO-BLOQUE-GRANDE.md#4--los-clones)): no tienen dibujo propio; `client/render/hatsu/Lookalikes` dibuja otra vez a su dueño. Algo nuevo que se pinte alrededor de un jugador se repite en `Lookalikes.of(p)`, o se sabrá cuál es. Un Hatsu que puedan lanzar todos lleva
+    `.shared()` en su ficha: se carga y sale de quien lo lanza hacia donde mira. **Entre todos no pegan por cuatro** (`trickClonePower`). Lo que salga de un clon lleva su número en `HatsuLook.from`. Mirar las líneas `CLONES` y las fotos `clones-*` y `red-clones*` de la CI.
 
 ## Estado del proyecto (traspaso de sesión)
 

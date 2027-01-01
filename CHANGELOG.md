@@ -32,6 +32,15 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.153.0] — 2027-01-01 — Clones que no se distinguen de ti (#NUEVO)
+
+- **Doble Falso y Clon de Humo, rehechos.** Los clones llevan tu cara, tu ropa, tu arma y tu aura. Andan, saltan y levantan la mano contigo, pero solo lanzas tú.
+- **El Clon de Humo saca tres,** y a ti te deja en el sitio de cualquiera. Caen de un golpe, y a quien rompe uno de cerca se le mete el humo en los ojos.
+- **Con la misma tecla te cambias por uno:** el golpe se lo lleva él.
+- **Agachado, los de humo lanzan contigo** el próximo Hatsu, por mucha más aura. Entre todos quitan un 30 % más que tú solo, no cuatro veces más.
+- **Con Gyo o con En se les nota,** también entre dos personas. A un jefe no lo engañan.
+- Su recarga empieza cuando se acaban.
+
 ## [0.152.0] — 2027-01-01 — A los instructores se les conoce en persona (#NUEVO)
 
 - **Al acabar el Examen te llama Gon** y te dice quién te puede enseñar. Está cerca de un Puesto de Cazadores, y la brújula te lleva.

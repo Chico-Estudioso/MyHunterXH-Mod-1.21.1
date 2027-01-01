@@ -1281,6 +1281,12 @@ Sale de las líneas `COSTUMBRE` con «antes quitaba». Cada uno se pasa 75 s del
 | Guardia Real | 41 % | Del 41 al 45 % |
 | Un Matón de la historia | 0 % | 0 % |
 
+## 42. Clones (`hatsu/trick/Clones`, `trickClone*` en `NenConfig`)
+
+Lanzar con los tres de humo cuesta 2,5 veces el Hatsu y quita 1,3 veces lo que tú solo, así que rinde la mitad por cada punto de aura. Lo que da es pegar más en un momento y desde cuatro sitios, no salir a cuenta. Después se deshacen y empieza su recarga.
+
+`CloneTests` lo comprueba con la Bola de Nen: falla si los cuatro quitan el doble que uno, o si no cuesta lo que dice. Lo medido sale en la línea `CLONES` de la CI.
+
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).
 - Afinar vida de Meruem: con su perfil ronda 1160 a nivel 39 (la nota anterior de ~245 no contaba el perfil).
