@@ -31,7 +31,7 @@ Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres 
 | | Pregunta | Lo que haría |
 |---|---|---|
 | **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
-| **DF4** | Cómo se llaman los cinco enemigos nuevos, y quiénes son | Están hechos con el nombre de su papel. Te propongo nombre e historia, aparte |
+| **DF4** | Cómo se llaman los cinco enemigos nuevos, y quiénes son | Están hechos con el nombre de su papel. Se rellenan en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md#2-los-cinco-enemigos-nuevos) |
 
 ## 3. La tercera opción al acabar una trama ✅
 

@@ -52,4 +52,6 @@ Esta carpeta **NO se empaqueta en el mod** (está fuera de `src/`); es solo mate
 - **`player_animations/`** — los gestos y posturas del jugador, en primera y en tercera persona. Se abren con Blockbench. `generar.py`, las posturas de carga; `aire.py`, las piernas en el aire; `shu.py`, los golpes con un arma con Shu; `ensenar.py` los dibuja sin abrir el juego. [Cómo](../docs/blockbench/LEEME.md)
 - **`foes/`** — los enemigos corrientes que salen sueltos desde la curva D, uno por función. `python3 art_templates/foes/generar.py lamina.png` los escribe y los enseña juntos.
 - **`balance/`** — no es arte: las cuentas de lo difíciles que son los enemigos corrientes y sus gráficas. `python3 art_templates/balance/curva.py`. Cómo se usa: [`AMPLIAR-EL-MOD.md`](../docs/AMPLIAR-EL-MOD.md#6-la-dificultad-de-los-enemigos).
+- **`mapas/`** — quién conoce a quién, con las caras del mod y líneas entre ellas. `python3 art_templates/mapas/quien_con_quien.py art_templates/mapas/instructores.json salida.jpg`. Para otro mapa, otro JSON: la cabecera del script dice qué lleva.
+- **`personajes/`** — una lámina con las skins de frente, su nombre y su archivo. `python3 art_templates/personajes/lamina.py art_templates/personajes/caras.json docs/img/personajes-caras.jpg`. Hay que volver a pasarla cuando cambie una cara.
 - **`hud/`** — los corazones que se tiñen según la vida.

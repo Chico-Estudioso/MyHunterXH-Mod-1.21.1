@@ -6,6 +6,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 
 1. **Empieza por [`docs/SEGUIMIENTO.md`](docs/SEGUIMIENTO.md)**: qué está hecho, qué sigue y qué espera al autor.
    Las decisiones pendientes están todas en [`docs/DECISIONES.md`](docs/DECISIONES.md): una nueva se apunta ahí, y una contestada se quita.
+   Un personaje nuevo sin nombre o sin cara, en [`docs/PERSONAJES-PENDIENTES.md`](docs/PERSONAJES-PENDIENTES.md): **lo rellena el autor**, así que se mira si ha escrito algo antes de tocarlo.
    **Antes de modelar un jefe o un enemigo nuevo, mira [`docs/blockbench/MODELOS-GUARDADOS.md`](docs/blockbench/MODELOS-GUARDADOS.md)**: ahí se apunta lo que esté hecho y sin sitio. **Kolumflower** y **PilarDeath** ya pelean con su cuerpo ([`DISENO-GIGANTES.md`](docs/DISENO-GIGANTES.md)) y les falta su escena en la historia: qué gesto es cada cosa, en [`RENACER.md`](docs/blockbench/RENACER.md).
 2. **Cada PR actualiza el seguimiento**: estado del código (F1, A1…), número de PR y entrada en el diario. También
    `CHANGELOG.md`, y `docs/ESTADO-DEL-MOD.md` si cambia un subsistema. Un PR sin seguimiento no está terminado.
