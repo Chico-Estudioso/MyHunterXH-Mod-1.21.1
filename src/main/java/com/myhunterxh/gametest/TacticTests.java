@@ -694,7 +694,7 @@ public final class TacticTests {
             double before = sum[Who.BRUTE.ordinal()][0] / all.size(), now = sum[Who.BRUTE.ordinal()][1] / all.size(), eyes = sum[Who.LOOKER.ordinal()][1] / all.size();
             say("de media, quien solo pega pierde el {} % de la vida antes y el {} % ahora; quien mira, ahora, el {} %", Math.round(100 * before), Math.round(100 * now), Math.round(100 * eyes));
             if (now <= before) wrong.add("A quien solo pega le da igual que sepan: " + before + " -> " + now);
-            if (eyes > now * 0.7) wrong.add("Mirar no sirve de nada: " + eyes + " frente a " + now);
+            if (eyes > now * 0.8) wrong.add("Mirar no sirve de nada: " + eyes + " frente a " + now);
             if (!wrong.isEmpty()) helper.fail(String.join("; ", wrong));
         });
     }

@@ -1281,6 +1281,45 @@ Sale de las líneas `COSTUMBRE` con «antes quitaba». Cada uno se pasa 75 s del
 | Guardia Real | 41 % | Del 41 al 45 % |
 | Un Matón de la historia | 0 % | 0 % |
 
+### Saber pelear (`foe/Tactics`, `minds.tactics`)
+
+Cualquier enemigo corriente, según su nivel: [qué hace y cómo se le gana](docs/DISENO-RIVALES.md#saber-pelear). Las partes son de su golpe de siempre, menos donde se diga otra cosa.
+
+| | |
+|---|---|
+| Entre un golpe suyo y el siguiente | 20 ticks, los de siempre, haga lo que haga en medio |
+| Castigar un fallo | Pega de ×0,4 a ×0,6, según su nivel, cada 7,5 a 5 s. 9 ticks agachado |
+| Ken | 2 s como mucho, cada 7 s. Si le pegas, devuelve ×0,8 a los 8 ticks. Cargando tú, se cubre la mitad de las veces |
+| Ko | Pega ×1,6, o ×2 los tipos que de otro modo subirían su golpe un rato. Quita el 40 % de tu vida como mucho. 24 ticks de aviso, los 11 últimos con la línea marcada |
+| Cuándo da el Ko | En 7 de cada 10 veces que le tocaría su técnica, teniéndote cerca. Nunca además de ella |
+| Ren | 3 s, cada 11. Pega como en Ren y lleva un nivel de Al descubierto |
+| Turnos | Dos de cerca y dos de lejos. Lo que hay que esquivar, de uno en uno y cada 2,5 s |
+
+| Su aura, de 100 | |
+|---|---|
+| Recupera | 2 por segundo peleando, 10 sin pelear y 25 en Zetsu |
+| Su técnica | 25 |
+| Ko | 45, y 15 más si falla |
+| Ken | 20 por segundo y 6 por golpe |
+| Ren | 10 por segundo |
+| Castigar un fallo | 6 |
+| A cero | 2,5 s tambaleándose con un 45 % más de daño recibido. Vuelve con 50 |
+
+**Sin medir.** La CI todavía no lo ha jugado: saldrá en las líneas `TACTICA`, y cambiarán las `SUELTO` y las `ESCUADRON`. Lo que había antes, de las líneas `SUELTO`, con alguien que va de frente y da un espadazo cada 14 ticks:
+
+| Quién, y a qué nivel juegas | Duraba | Te quitaba |
+|---|---|---|
+| Delincuente con Nen, 13 | 4,2 s | 13 % |
+| Cazador Renegado, 24 | 5,6 s | 32 % |
+| Mercenario de Élite, 24 | 6,1 s | 36 % |
+| Mercenario de Élite, 40 | 8,0 s | 32 % |
+| Guardia Real, 40 | 10,6 s | 48 % |
+| El que te persigue, 40 | 12,0 s | 8 % |
+
+**Si sale demasiado duro,** lo primero que se toca es `minds.tactics`: `levels_later` retrasa todo, y `on` lo apaga. Si alguno tarda de más en caer, se le quita vida, no se le quita lo que sabe.
+
+**Encontrado de paso:** la técnica de un enemigo sale cada 160 a 280 ticks, de 8 a 14 s. El código dice de 80 a 140, pero Minecraft solo lo pregunta un tick sí y otro no. Las cuentas de `RivalSheets` y de `curva.py` usan 110, así que le suponen el doble de técnicas de las que lanza. No se ha tocado: arreglarlo sería subirles el daño.
+
 ## 42. Clones (`hatsu/trick/Clones`, `trickClone*` en `NenConfig`)
 
 Lanzar con los tres de humo cuesta 2,5 veces el Hatsu y quita 1,3 veces lo que tú solo, así que rinde la mitad por cada punto de aura. Lo que da es pegar más en un momento y desde cuatro sitios, no salir a cuenta. Después se deshacen y empieza su recarga.

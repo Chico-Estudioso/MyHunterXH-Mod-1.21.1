@@ -140,6 +140,8 @@ Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistr
 - **Rivales que piensan** 🔀 (`foe/`): `Habits` dice qué sabe cada cual (seis costumbres, en `Habit`) y `FoeMind`, que lleva todo `AbstractNenNpc`, decide. Lo que hace es un `Move`: `Cut`, `Answer` o `Retreat`. Engañar son
   `Twin` y `Ambush`. `Watch` son los ojos y `Memory`, lo que le han lanzado; los siete grandes usan los dos dentro de `BossBrain`. `Minds` corta la carga (`ChargeCutPacket`) y dice a quién le toca contestar y quién se ha quitado de algo. Aparte, `Reflex` (a quien saca mucho
   nivel casi no le tocan) y `HeadShot` (lo que vuela y da en la cabeza). No se guarda nada con el mundo. Los juega `RivalTests`, y a los siete, `ClashCheck`; números en `BALANCE.md` §41. Doc: `DISENO-RIVALES.md`.
+- **Saber pelear** 🔀 (`foe/Tactic` y `Tactics`): lo que sabe cualquier enemigo corriente según su nivel, del salto atrás al Ko, y su aura, que se gasta. Se cambia por tipo en `data_maps/entity_type/foe_tactics.json`. Fuera: escenas, historia, salas, ecos, Examen, jefes e instructores. Lo juega
+  `TacticTests`, sin pasar aún por la CI. Doc: `DISENO-RIVALES.md`.
 - **3D/criaturas** 🟡: las 9 bestias tienen modelo de Blockbench, sin jugar (E3 en el seguimiento). Las ocho Calamidades salen en su combate, sin jugar: `entity/CalamityEntity`, `blockbench/CALAMIDADES.md`. Kolumflower y PilarDeath, quienes te hacen renacer, salen en su combate con su cuerpo acabado; los gestos de la escena (dormir, despertar, coger, tragar) esperan a la historia: `blockbench/RENACER.md`.
 
 ## 6. Ítems y bloques ✅
