@@ -222,8 +222,8 @@ public final class DossierTests {
         final Rogue who;
         final int hunter;
         final long was;
-        boolean knows, fought;
-        int swings, took, first;
+        boolean knows, fought, open;
+        int swings, took, opens, first;
         float lost, last;
 
         Bout(GameTestHelper helper, Rogue who, int hunter) {
@@ -245,7 +245,7 @@ public final class DossierTests {
 
         void start(boolean knows) {
             this.knows = knows;
-            ticks = swings = took = 0;
+            ticks = swings = took = opens = 0;
             lost = 0;
             fought = false;
             p.removeAllEffects();
@@ -288,6 +288,9 @@ public final class DossierTests {
                 fought = true;
                 ticks = 0; // lo que tarda en llegar no cuenta
             }
+            boolean now = it.duel().phase().equals("open");
+            if (now && !open) opens++;
+            open = now;
             fight(it, it.duel());
         }
 
@@ -325,8 +328,8 @@ public final class DossierTests {
         }
 
         void over() {
-            MyHunterXH.LOGGER.info(String.format(Locale.ROOT, "EXPEDIENTE %s nivel %d %s: %d s, %d espadazos, le dan %d veces y le quitan %.1f vidas", who.id(), hunter, knows ? "sabiendo" : "sin saber",
-                    ticks / 20, swings, took, lost / p.getMaxHealth()));
+            MyHunterXH.LOGGER.info(String.format(Locale.ROOT, "EXPEDIENTE %s nivel %d %s: %d s, %d espadazos, le deja sin defensa %d veces, le dan %d y le quitan %.1f vidas", who.id(), hunter, knows ? "sabiendo" : "sin saber",
+                    ticks / 20, swings, opens, took, lost / p.getMaxHealth()));
             if (!knows) {
                 first = ticks;
                 start(true);

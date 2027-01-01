@@ -20,10 +20,10 @@ import net.minecraft.world.phys.Vec3;
 public final class StillDuel extends Duel {
 
     public static final double CIRCLE = 3.2;
-    private static final int EVERY = 55, WARN = 22, CALM = 14, LOST = 160;
+    private static final int EVERY = 55, WARN = 22, CALM = 14, LOST = 160, SETTLES = 30;
 
     private Vec3 centre = Vec3.ZERO;
-    private int open, struck = -CALM, out, blows;
+    private int open, struck = -CALM, out, home, blows;
 
     public StillDuel(Ambush in) { super(in); }
 
@@ -47,6 +47,7 @@ public final class StillDuel extends Duel {
             return;
         }
         if (off > CIRCLE) {
+            home = 0;
             if (out++ == 0) { // la primera vez que se ve fuera
                 open = NenConfig.COMMON.dossierOpenTicks.get();
                 she.setPosture(Posture.KNEEL);
@@ -59,7 +60,7 @@ public final class StillDuel extends Duel {
                 out = 0;
                 return;
             }
-        } else if (off < 0.8) out = 0;
+        } else if (out > 0 && (off < 0.8 || ++home > SETTLES)) out = 0; // vale con volver a pisarlo un momento: con alguien en medio no llegaría nunca
         if (off > 0.6 && age - struck > CALM && age % 10 == 0) she.getNavigation().moveTo(centre.x, centre.y, centre.z, 0.9);
         she.getLookControl().setLookAt(p);
         if (age % EVERY != 0 || off > CIRCLE) return;
@@ -81,7 +82,7 @@ public final class StillDuel extends Duel {
         if (open > 0) return amount * NenConfig.COMMON.dossierOpen.get().floatValue();
         if (who.position().subtract(centre).horizontalDistance() > CIRCLE) return amount;
         // Un golpe a la carrera la saca; uno a pie casi no la mueve, y vuelve a su sitio. Un Hatsu o algo lanzado empuja como a la carrera.
-        // Mientras vuelve de haberse caído no hay quien la pare: hasta que no llega, no se la puede sacar otra vez.
+        // Mientras vuelve de haberse caído no hay quien la pare: hasta que no se planta, no se la puede sacar otra vez.
         boolean runs = p.isSprinting() || HatsuTechnique.isCasting() || source.getDirectEntity() != p;
         if (out == 0) {
             if (runs) {
