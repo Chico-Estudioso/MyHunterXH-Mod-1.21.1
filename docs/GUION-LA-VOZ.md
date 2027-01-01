@@ -12,6 +12,10 @@ La trama de **Buscador**, escena por escena. El argumento lo confirmó el autor 
 | **Elvira Ibarz** | Hace doce años que su hija salió a dibujar un mapa | Pone siempre dos platos |
 | **Nora Ibarz** | Su hija. Solo se la ve en el último capítulo | Las manos manchadas de tinta |
 
+![Nico esperando, la cobertura en pantalla, la Centralita, la casa de Elvira, el mapa de Nora y el cuarto del final](img/trama-voz.jpg)
+
+*Fotos del juego: Nico esperando, la cobertura mientras lo buscas, la Centralita, la casa de Elvira, el mapa de Nora y el cuarto del final.*
+
 **La regla de la voz.** Es un voto de Nen: *puede ver cualquier lugar del mundo mientras nadie sepa dónde está ella.*
 
 **Hugo sale en la foto.** Es el que mira hacia otro lado, porque oyó algo justo cuando la hicieron. Aquí se cuenta qué.
