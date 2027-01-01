@@ -1,6 +1,6 @@
 # Guion — Los instructores
 
-**Confirmado por el autor el 2027-01-01, y sin construir todavía.** Cómo se conoce a cada uno, qué le pasa con los demás y qué te va contando.
+**Confirmado por el autor el 2027-01-01.** Cómo se conoce a cada uno, qué le pasa con los demás y qué te va contando.
 
 - 🟦 **Idea del autor.** Lo demás lo propuse yo y lo ha confirmado.
 - Los nombres, lo que enseña cada uno y lo que piden los doce nuevos están en [`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md#las-fichas).
@@ -9,9 +9,28 @@
 
 *Esquema, con las caras del mod. Los que salen en gris son los doce nuevos, que aún no tienen cara. El color del marco es su tipo.*
 
+## Qué está construido
+
+**Sin confirmar en juego.** Cómo se añade lo que falta: [`AMPLIAR-EL-MOD.md`](AMPLIAR-EL-MOD.md#7-el-encargo-de-un-instructor).
+
+| Qué | Estado |
+|---|---|
+| Que alguien te hable de otra persona, y la brújula te lleve | 🔀 |
+| Los encargos de Gon, Killua, Leorio, Kurapika, Illumi y Pairo | 🔀 |
+| La deuda con Illumi | 🔀 |
+| Las misiones, de la llamada de Gon al primer Hatsu | 🔀 |
+| Los otros doce de ahora | 🔨 Se va a verlos a su sitio, y de momento piden lo de antes: lecciones, un duelo o vencerlos en Greed Island |
+| Los encargos de Biscuit, Shizuku, Kortopi, Morel y Ging | ⬜ |
+| Los mensajes y los ocho asuntos | ⬜ |
+| Los doce instructores nuevos | ⬜ |
+
+**Las frases de los seis encargos son de relleno.** Este guion cuenta qué pide cada uno, no con qué palabras. Las que hay dicen qué hacer y no cuentan nada nuevo: se cambian cuando el autor quiera ([IN8](DECISIONES.md#2-el-bloque-grande)).
+
+Para probarlo: `/hxh instructor <quién>` lo pone a unos pasos, y `/hxh instructor deuda` trae a Illumi a cobrar.
+
 ## Cómo se conoce a uno
 
-Hoy te dan un número de teléfono y ya está. Pasa a ser esto:
+Antes te daban un número de teléfono y ya está. Ahora es esto:
 
 1. **Alguien te habla de esa persona,** y te dice dónde encontrarla. La brújula te lleva.
 2. **Está en su sitio, haciendo lo suyo.** No te esperaba.
