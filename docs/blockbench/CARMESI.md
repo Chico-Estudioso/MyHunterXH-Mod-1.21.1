@@ -1,6 +1,6 @@
 # El Corazón Carmesí
 
-Aquí está cómo es cada uno del sindicato, qué gestos lleva y lo que falta para verlo en su capítulo. **Están hechos el [Corazón Escarlata](#corazón-escarlata), la [Arteria](#la-arteria-carmesí), [La Vena](#la-vena), [El Sangrador](#el-sangrador) y [El Forzado](#el-forzado)**, que esperan el visto bueno del autor 🟨. **No están enganchados:** en el juego siguen llevando el cuerpo de persona de siempre, con su piel.
+Aquí está cómo es cada uno del sindicato, qué gestos lleva y lo que falta para verlo en su capítulo. **Están hechos el [Corazón Escarlata](#corazón-escarlata), la [Arteria](#la-arteria-carmesí), [La Vena](#la-vena), [El Sangrador](#el-sangrador), [El Forzado](#el-forzado) y los [rasos](#los-rasos)**, que esperan el visto bueno del autor 🟨. **No están enganchados:** en el juego siguen llevando el cuerpo de persona de siempre, con su piel.
 
 Son gente del mod, no de la serie. La regla es del [guion](../GUION-HISTORIA.md): **el núcleo es escarlata y los miembros, púrpura**. Nadie con nombre muere.
 
@@ -11,7 +11,7 @@ Son gente del mod, no de la serie. La regla es del [guion](../GUION-HISTORIA.md)
 | **La Vena** | Primera teniente, rapidísima. Aparece a tu espalda, y antes salta una chispa | Ligera y en tensión; el aviso tiene que verse en ella | ✔ |
 | **El Sangrador** | Dirige el taller donde se saca el aura. Mientras quede una máquina en pie, se cura | Alto y de taller, con sus frascos encima | ✔ |
 | **El Forzado** | No tenía Nen y le abrieron los nodos a la fuerza. Pega fuerte y dura poco | El cuerpo no le aguanta lo que lleva dentro | ✔ |
-| **Miembro y Verdugo Púrpura** | Rasos: uno de cerca y otro de lejos | Uniforme, para distinguirlos de un vistazo. Sencillos: cuerpo de jugador, algo más grandes, y el trabajo en la textura | |
+| **Miembro y Verdugo Púrpura** | Rasos: uno de cerca y otro de lejos | Uniforme, para distinguirlos de un vistazo. Sencillos: cuerpo de jugador, algo más grandes, y el trabajo en la textura | ✔ |
 
 Los números salen de `ModWorldNpcs` y `NenConfig`. No se tocan, ni la caja de golpes tampoco.
 
@@ -108,6 +108,17 @@ Las grietas son de luz, nunca de sangre. Nunca ataca él: el brazo sale solo, y 
 
 Y los comunes: `sit`, `stagger`, `greet` y `talk_*`.
 
+## Los rasos
+
+![Miembro y Verdugo Púrpura desde los cuatro lados y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-carmesi-rasos.png)
+
+**El mismo uniforme para los dos**: todo morado, los ojos rojos y la sonrisa de dientes. De la insignia del pecho, un corazón, sale una vena encendida que baja por cada brazo. La textura es nueva.
+
+- **Miembro** (de cerca): puños vendados con nudillos, hombreras y rodilleras, y siempre en guardia.
+- **Verdugo** (de lejos): capucha de pico, esclavina y faldones acabados en dientes, y las manos encendidas, que es por donde dispara.
+
+Son **gente sencilla**: cuerpo de jugador, unas 25 piezas y las animaciones de todos, con `idle`, `walk`, `attack` y `cast` nuevos. Cómo se hacen, en la [receta](RECETA.md).
+
 ## Para engancharlos
 
 Cuando el autor los apruebe, en otro PR. **El Corazón:**
@@ -146,3 +157,5 @@ Cuando el autor los apruebe, en otro PR. **El Corazón:**
 3. Al acabarse, `death` en vez de desaparecer de golpe.
 4. El fuego que suelta al perder vida es azul (`SOUL_FIRE_FLAME`) y el suyo es dorado: con el cuerpo nuevo, `FLAME`.
 5. Con `visuals_3d` apagado, el cuerpo de hoy. Fotos: quieto, andando, reventando y de rodillas.
+
+**Los rasos:** `carmesi_purpura` y `carmesi_verdugo` se dibujan con su `_body` a 1,1. Con `visuals_3d` apagado, el cuerpo de hoy. Fotos: quietos, andando y atacando.

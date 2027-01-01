@@ -65,7 +65,14 @@ class Model {
     // piezas iguales de tamaño y de material solo se pintan n, y las demás van cogiendo una de esas por turno.
     pack(order) {
         const [W, H] = this.tex, groups = new Map(), tone = c => [c.mat, c.opt.paint, c.opt.glow, c.opt.shade].join(), patches = new Map(), alike = new Map();
+        const free = []; // por filas: la lista de alturas ocupadas de cada columna
+        for (let x = 0; x < W; x++) free.push(0);
         for (const c of this.cubes) {
+            if (c.opt.at) { // su sitio está dicho, como en una skin de siempre: lo demás se reparte alrededor
+                const [w, h, d] = c.size, [u, v] = c.uv = c.opt.at;
+                for (let x = u; x < u + 2 * (w + d); x++) free[x] = Math.max(free[x], v + d + h);
+                continue;
+            }
             if (c.opt.share) {
                 const key = [c.kind, c.mat, c.size, c.opt.paint, c.opt.torn, c.opt.flow].join(), same = alike.get(key) || alike.set(key, { done: [], next: 0 }).get(key);
                 if (same.done.length >= c.opt.share) { c.like = same.done[same.next++ % same.done.length]; continue; }
@@ -91,8 +98,6 @@ class Model {
                 groups.get(key).push({ c, part: 'edge', w: [1, Math.max(w, d), w][thin], h: 4 });
             }
         }
-        const free = []; // por filas: la lista de alturas ocupadas de cada columna
-        for (let x = 0; x < W; x++) free.push(0);
         const put = r => {
             let best = null;
             for (let x = 0; x + r.w <= W; x++) {

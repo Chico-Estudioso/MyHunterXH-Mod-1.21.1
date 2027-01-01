@@ -116,6 +116,28 @@ seguir saliendo igual.
 | lo mismo | `python mirar.py video salida.webp` | El vídeo |
 | `Taller.sheet(id)` | `python mirar.py lamina <id>` | Comprueba, hace la lámina y la parte en trozos que se leen |
 
+## La gente sencilla
+
+Rasos, guardianes, instructores: el cuerpo del jugador y la skin de siempre, con cuatro detalles en volumen. Cada uno son **dos archivos cortos**.
+
+| Pieza | Qué hace |
+|---|---|
+| `sencillo.js` | El cuerpo, la segunda capa de la skin y un `idle`, `walk`, `attack` y `cast` para todos. `stance` es cómo se planta cada uno; `speed`, la suya en `ModWorldNpcs`, para que no patine |
+| `<id>.js` | Sus detalles: una caja por pieza (`pair` hace también la del otro lado) y lo que le cuelga (`T.hang`) |
+| `piel.py` y `pieles/<id>.py` | La pintura. Parte de una skin que ya existe (`s.base('gon')`) o de cero, y pinta cada pieza por su nombre. Una función por punto del cuerpo: lo que da la vuelta casa solo |
+| `pieles/uniforme_purpura.py`, `guardian.js` y `pieles/guardianes.py` | Lo que comparte un grupo. Un uniforme se escribe una vez |
+| `grupos.json` | Quién sale en cada lámina |
+
+```
+python hacer.py porpora_vidente_body                     el modelo y su textura
+Taller.load('…')   y, en otra llamada,   Taller.save('…')    en Blockbench
+node comprobar.js porpora_vidente_body
+Taller.group('guardianes-porpora')                       las fotos de todo el grupo
+python lamina.py grupo:guardianes-porpora                → docs/img/modelo-guardianes-porpora.png
+```
+
+Un paño que cuelga por delante se cose cerca del cinturón (`z` a −3,2 como mucho): más lejos se despega al agacharse.
+
 ## Medidas
 
 16 píxeles son un bloque. Delante es −z, arriba +y, y la derecha del personaje, +x. Se hace el lado derecho y `m.mirror()` copia el otro.

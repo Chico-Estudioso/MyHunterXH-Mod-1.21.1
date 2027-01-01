@@ -676,4 +676,5 @@ def main():
     print(f"{model['id']}: {W}x{H}, ocupado el {taken.mean() * 100:.0f} %")
 
 
-main()
+if __name__ == "__main__":
+    main()

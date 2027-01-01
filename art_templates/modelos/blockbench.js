@@ -208,6 +208,26 @@
         return fs.readdirSync(dir).length;
     };
 
+    // La gente sencilla, junta en una lámina: de cada uno, cuatro vistas con un jugador al lado y ocho momentos. Lo que sale de cada grupo, en grupos.json. Las junta «lamina.py grupo:<nombre>».
+    // from: por cuál seguir, si son muchos para una sola llamada; most: cuántos en esta. Devuelve por cuál va.
+    T.group = (name, from = 0, most = 4) => {
+        const all = JSON.parse(fs.readFileSync(REPO + 'art_templates/modelos/grupos.json', 'utf8')), c = { ...all[''], ...all[name] }, ids = Object.keys(c.gente);
+        for (const id of ids.slice(from, from + most)) {
+            T.open(id);
+            const dir = empty(OUT + id + '_lamina/'), own = { ...c, ...(c.cambios || {})[id] };
+            T.pose('idle', 0);
+            [[0, 6], [35, 14], [90, 6], [180, 8]].forEach(([turn, tilt], i) => {
+                const a = turn * Math.PI / 180, right = [-Math.cos(a), 0, -Math.sin(a)];
+                T.dummy(right[0] * own.al_lado, right[2] * own.al_lado, 0.9375 / own.escala);
+                T.shot(`${dir}vista_${i}.png`, turn, tilt, own.centro.map((v, j) => v + right[j] * own.al_lado * 0.42), own.alto, 480, 440);
+            });
+            T.undummy();
+            own.momentos.forEach(([a, t, turn], i) => { T.pose(a, t); T.shot(`${dir}momento_${i}.png`, turn, 8, own.centro, own.alto * 1.06, 240, 220); });
+            T.pose();
+        }
+        return `${Math.min(ids.length, from + most)} de ${ids.length}`;
+    };
+
     // ── Un jugador de pega. No es parte del modelo: se quita antes de guardar ─
     // [color, tamaño, centro, hueso, pivote]
     const BODY = [

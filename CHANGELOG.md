@@ -29,13 +29,16 @@ habilidad nata, cuando el autor apruebe las bestias jugando.
 
 ## [0.135.0] — En preparación — El Corazón Carmesí, con su cuerpo
 
-**Todavía no se ven en el juego.** Están los cuatro con nombre y el Forzado.
+**Todavía no se ven en el juego.** Están los siete.
 
 - **El Corazón Escarlata:** se toma el pulso mientras te mira, y su capa, por detrás, es un corazón. Cuando se clava el Ojo de Aura, se le ve en el pecho: con el ojo abierto y las venas encendidas, aguanta; cuando se lo tapa con la mano, pégale.
 - **La Arteria Carmesí:** toda ella es un torniquete, con un sombrero enorme y dos cintas que pesan y se arrastran. Con una te alcanza; con las dos te rodea y aprieta. En la subasta, chasquea los dedos y se apagan las luces.
 - **La Vena:** una corredora con cuchillas en los pies, una coleta en forma de rayo y la línea de su pulso en la máscara. Antes de aparecer a tu espalda se pone en posición de salida. Nadie le ha visto la cara; gánale y se la verás.
 - **El Sangrador:** seis tubos de colores a la espalda, cada uno con su etiqueta, y un portasueros como bastón. Cada máquina que le rompes le duele, y al ganarle se le vacían los seis, uno a uno.
 - **El Forzado:** un chico con su único traje y el número de candidato todavía puesto. El aura no le cabe en el brazo y se le va en llamas. Cuando se apaga, no muere.
+- **El Miembro y el Verdugo Púrpura:** el mismo uniforme, los ojos rojos y una sonrisa de dientes. El Miembro lleva los puños vendados; el Verdugo, capucha de pico y las manos encendidas.
+
+**Los seis Guardianes de Pórpora, con su cuerpo.** Todavía no salen en el juego. Son las estatuas de la avenida del Palacio: piedra, máscara de mármol y, por las grietas, la luz de su tipo de Nen. El Centinela lleva escudo; el Alquimista, un alambique a la espalda; dentro del Espectro no hay nadie; el Conjurador carga un aro de luz; el Titiritero, un muñeco; y la Vidente ve con el ojo de su mitra.
 
 ## [0.133.0] — En preparación — Las seis alfas, con su cuerpo (#357)
 

@@ -1,0 +1,42 @@
+{
+  "": {
+    "momentos": [["idle", 0.9, -30], ["walk", 0, 90], ["walk", 0.25, 60], ["attack", 0.09, 50], ["attack", 0.15, 50], ["cast", 0.28, 40], ["cast", 0.5, 50], ["greet", 0.5, -20]],
+    "centro": [0, 17, 0],
+    "alto": 2.7,
+    "al_lado": 17,
+    "escala": 1
+  },
+  "carmesi-rasos": {
+    "titulo": "Los rasos del Corazón Carmesí",
+    "escala": 1.1,
+    "gente": {
+      "carmesi_purpura_body": "Miembro Púrpura, el que se te echa encima: puños vendados, hombreras y rodilleras",
+      "carmesi_verdugo_body": "Verdugo Púrpura, el que dispara desde lejos: el mismo uniforme, con capucha de pico, esclavina, faldones y las manos encendidas"
+    }
+  },
+  "guardianes-porpora": {
+    "titulo": "Los seis Guardianes de Pórpora",
+    "al_lado": 20,
+    "escala": 1.12,
+    "centro": [0, 19, 0],
+    "alto": 3,
+    "cambios": {
+      "porpora_centinela_body": {
+        "escala": 1.22
+      },
+      "porpora_vidente_body": {
+        "escala": 1.15,
+        "alto": 3.1,
+        "centro": [0, 20, 0]
+      }
+    },
+    "gente": {
+      "porpora_centinela_body": "Centinela (Potenciador): la muralla. Yelmo con cresta, peto y escudo; pega con los puños de piedra",
+      "porpora_alquimista_body": "Alquimista (Transmutador): el alambique encendido a la espalda, lentes redondas y el delantal salpicado",
+      "porpora_espectro_body": "Espectro (Emisor): dentro de la capucha no hay nadie, solo media máscara rota y dos luces",
+      "porpora_conjurador_body": "Conjurador: un aro de losas de luz a la espalda, que se abre cuando dispara",
+      "porpora_titiritero_body": "Titiritero (Manipulador): media cara ríe y la otra media llora. De la mano le cuelga un muñeco",
+      "porpora_vidente_body": "Vidente (Especialista), la más dura: los ojos vendados y, en la mitra, el ojo que sí ve"
+    }
+  }
+}
