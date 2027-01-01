@@ -111,8 +111,9 @@ se queda en la mitad. A quien se le ha leído el aura le entra un 25 % más.
 enemigo por punto de aura; menos si además controla o alcanza a muchos.
 
 ## 6. Jefes de Greed Island (`Bosses`, `boss/fight/`)
-Vida = `(100 + rango×80 + nivel×5) × perfil × hpMult`. `nivel` es el del jugador, con 20 como mínimo (`boss_fight.min_level`), y
-`perfil` el del personaje: Illumi 1,2 · Hisoka 1,5 · Razor 1,6 · Pouf 1,4 · Uvogin 2,7 · Neferpitou 2,3 · Meruem 3,0. El daño es
+Vida = `(100 + rango×80 + nivel×5) × perfil × hpMult`. `nivel` es el del jugador, y no baja del de cada jefe: Illumi 39 · Hisoka 40 · Razor 42 · Pouf 44 ·
+Uvogin 46 · Neferpitou 48 · Meruem 50 (`Bosses`). Es un poco menos de lo que se suele llevar al llegar a cada uno, así que a quien va a su hora no le cambia nada.
+En la Fila y en los combates con otras reglas el mínimo sigue siendo 20 (`boss_fight.min_level`). `perfil` es el del personaje: Illumi 1,2 · Hisoka 1,5 · Razor 1,6 · Pouf 1,4 · Uvogin 2,7 · Neferpitou 2,3 · Meruem 3,0. El daño es
 fijo por jefe y cada ataque lo multiplica.
 
 | Jefe | Rango | hpMult isla / plena potencia | Daño isla / plena potencia | XP | Jenny |
@@ -124,6 +125,11 @@ fijo por jefe y cada ataque lo multiplica.
 | Uvogin | Maestro | 0,80 / 1,30 | 8,5 / 9,5 | 600 / 1800 | 900 / 2700 |
 | Neferpitou | Maestro | 0,95 / 1,35 | 8 / 9 | 800 / 2400 | 1200 / 3600 |
 | Meruem | Maestro | 1,10 / 1,45 | 8 / 9,5 | 1200 / 3600 | 2000 / 6000 |
+
+**No se llega a ellos sin progresar.** La carta de Illumi se fabrica con casi nada y vencerle da la llave de la isla, así que con netherita encantada se podía ir
+a por él a nivel 5 y saltarse medio mod: unos 53 golpes de espada, sin que se te pidiera nada. Ahora solo contesta a quien es ★3 o ya se ha ganado la isla, y no
+baja de su nivel. Las líneas `EQUIPO` de la CI dicen, para cada jefe, los golpes de espada que aguanta y lo que quita el suyo con diamante, con netherita
+encantada, y a nivel 5 con netherita encantada.
 
 **Su aura para casi todo.** El 80 % del daño mientras pelea, el 70 % recién terminado un ataque y el 50 % aturdido
 (`boss_fight.aura_guard`, `open_guard`, `stagger_guard`). O sea: pegar en la abertura rinde ×1,5 y con el jefe aturdido ×2,5.

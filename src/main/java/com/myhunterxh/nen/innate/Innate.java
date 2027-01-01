@@ -5,6 +5,7 @@ import com.myhunterxh.hatsu.CastAnim;
 import com.myhunterxh.hatsu.HatsuCastMode;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuMastery;
+import com.myhunterxh.hatsu.HatsuSheets;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.hatsu.TwoStep;
@@ -249,7 +250,7 @@ public final class Innate {
             int level = NenCapabilityProvider.get(victim).getHunterLevel();
             MentorRank top = level >= NenProgression.levelFromXp(HunterRank.STAR_3.getXpThreshold()) ? MentorRank.AVANZADO : MentorRank.PRINCIPIANTE;
             known = HatsuRegistry.all().stream().filter(t -> t.type() == type && t.rank().ordinal() <= top.ordinal()
-                    && canDevour(t)).toList();
+                    && !HatsuSheets.isWaiting(t.id()) && canDevour(t)).toList();
         }
         return known.isEmpty() ? null : known.get(p.getRandom().nextInt(known.size()));
     }

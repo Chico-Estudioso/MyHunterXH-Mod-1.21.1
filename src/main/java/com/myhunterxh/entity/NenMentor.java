@@ -382,10 +382,11 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
      * que sea tan letal y destructivo como en la serie.
      */
     private void applyStats(ServerPlayer scaleWith, boolean hostile) {
-        rankStatsApplied = true;
-        int playerLevel = scaleWith == null ? 0
-                : NenCapabilityProvider.get(scaleWith).getHunterLevel();
+        applyStats(scaleWith == null ? 0 : NenCapabilityProvider.get(scaleWith).getHunterLevel(), hostile);
+    }
 
+    private void applyStats(int playerLevel, boolean hostile) {
+        rankStatsApplied = true;
         ModEntities.CombatProfile prof = hostile ? getCombatProfile() : ModEntities.CombatProfile.DEFAULT;
         hatsuIntervalMult = prof.hatsuIntervalMult();
 
@@ -425,13 +426,16 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
      * Convierte a este mentor en un <b>jefe</b>: perfil canon escalado al jugador, vida y daño propios y <b>aura de verdad</b>
      * (nivel, Ten y las mismas reglas de golpes que un jugador). Lo que hace en el combate lo decide su
      * {@link com.myhunterxh.boss.fight.BossBrain}, así que se le quitan las metas de Minecraft.
+     *
+     * @param least nivel del que no baja, tenga el que tenga quien le reta
      */
-    public void startBossFight(ServerPlayer challenger, double hpMult, double attack, double speed, double scale) {
+    public void startBossFight(ServerPlayer challenger, double hpMult, double attack, double speed, double scale, int least) {
+        int level = Math.max(Math.max(NenConfig.COMMON.bossMinLevel.get(), least), NenCapabilityProvider.get(challenger).getHunterLevel());
         this.sparring = false;
         this.lesson = null;
         this.kneelUntil = 0;
         setHostile(true);
-        applyStats(challenger, true);
+        applyStats(level, true);
         double health = getAttributeValue(Attributes.MAX_HEALTH);
         var hpAttr = getAttribute(Attributes.MAX_HEALTH);
         // El valor base no está recortado; el que devuelve el atributo, sí.
@@ -449,8 +453,7 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
         INenCapability cap = NenCapabilityProvider.get(this);
         cap.setNenUnlocked(true);
         cap.setNenType(getMentorType());
-        cap.setHunterXP(com.myhunterxh.nen.system.NenProgression.xpForLevel(
-                Math.max(NenConfig.COMMON.bossMinLevel.get(), NenCapabilityProvider.get(challenger).getHunterLevel())));
+        cap.setHunterXP(com.myhunterxh.nen.system.NenProgression.xpForLevel(level));
         com.myhunterxh.nen.system.NenProgression.recalculate(cap);
         cap.setCurrentAura(cap.getMaxAura());
         com.myhunterxh.nen.technique.Stances.enter(this, cap, com.myhunterxh.nen.NenTechnique.TEN);

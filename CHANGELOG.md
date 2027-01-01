@@ -27,6 +27,12 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.142.0] — 2027-01-01 — A los jefes se llega progresando (#PRRIVAL)
+
+- **Las cartas de jefe contestan a quien es Cazador ★3** o ya se ha ganado la isla. Antes, con buen equipo de Minecraft se podía retar a Illumi recién aprobado el Examen, quedarse la llave de Pórpora y saltarse el arco 2. Si es pronto, la carta no se gasta y el Libro dice qué falta.
+- **Cada jefe tiene un nivel del que no baja,** de 39 (Illumi) a 50 (Meruem). Quien llega a su hora no nota nada.
+- **Los nodos no se saltan con lava ni con dinamita:** en ese capítulo, lo que no fuera un golpe tuyo les hacía todo el daño antes de usar el Ojo de Aura.
+
 ## [0.141.0] — 2027-01-01 — Rivales que piensan (#PRRIVAL)
 
 - **Los rivales se fijan en lo que haces.** Hay seis costumbres: cortarte la carga, contestar con la suya, irse a curar, engañarte, esquivar lo que repites y mandar a otro. Cada uno sabe una o dos; los mejores, tres. Las llevan los enemigos corrientes, los jefes de las mafias, los instructores cuando van en serio y los siete grandes.

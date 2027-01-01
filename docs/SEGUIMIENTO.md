@@ -592,6 +592,15 @@ Lo que pidió el autor el 2027-01-01, pasado al Nen: [`DISENO-BLOQUE-GRANDE.md`]
 | BG-6 | Las tres familias, con los tres últimos renaceres | 🎨 | |
 | BG-7 | Bestias injertadas y cíborg | 🎨 Lo último | |
 
+### Bloque 43 — La dificultad
+
+El autor la dejó a mi criterio (2027-01-01): un mod medio difícil, donde saber mucho de Minecraft no baste. Sin subidones de poder.
+
+| Código | Qué | Estado | PR |
+|---|---|---|---|
+| DF-1 | A los jefes se llega progresando: la carta pide ★3 o la isla ganada, y cada jefe tiene un nivel del que no baja | 🔀 | #PRRIVAL |
+| DF-2 | Los enemigos corrientes: cuatro curvas comparadas, para que elija el autor | 🎨 | |
+
 ### En paralelo
 
 | Código | Qué | Estado |
@@ -1187,11 +1196,20 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T555 | Llevar a alguien | #364 | 🔀 | Con otra persona, en el lobo y en la orca |
 | T556 | Volver en el aire | #364 | 🔀 | Que te peguen volando: bajas despacio, sin hacerte daño |
 | T557 | Armazón y Rampage | #364 | 🔀 | `/hxh raza forma armazon` y `rampage`. Solo cómo pelean: el cuerpo es prestado |
+| T570 | La carta de Illumi, demasiado pronto | #PRRIVAL | 🔀 | Fabrícala con ★1 y mírala en el Libro: el botón dice qué falta, y la carta no se gasta |
 | T539 | Los Hatsus de la aldea | #361 | 🔀 | `/hxh raza <cuál>` y `/hxh raza aldea`. Los seis. ¿Alguno no sirve para nada? |
 
 ---
 
 ## Diario
+
+### 2027-01-01 — A los jefes se llega progresando (#PRRIVAL)
+
+- **Decidido por el autor:** nada de subidones de poder, que el reparto de Hunter × Hunter ya está bien. Y la dificultad, como yo la vea mejor.
+- **DF-1.** Con netherita encantada se podía retar a Illumi a nivel 5, quedarse la llave de Pórpora y saltarse el arco 2. Ahora su carta contesta a quien es ★3 o ya se ha ganado la isla, y cada jefe tiene un nivel del que no baja.
+- **Corregido de paso:** en el capítulo de los nodos, la lava y la dinamita hacían todo el daño antes de usar el Ojo de Aura.
+- **Los enemigos corrientes no se han tocado:** esperan a que el autor elija entre las cuatro curvas.
+- **Sin probar en juego:** T570.
 
 ### 2027-01-01 — La ficha de cada Hatsu (#PRFICHA)
 
