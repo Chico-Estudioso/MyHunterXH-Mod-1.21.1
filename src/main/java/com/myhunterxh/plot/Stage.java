@@ -3,6 +3,7 @@ package com.myhunterxh.plot;
 import com.myhunterxh.bounty.Bounties;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.entity.CastEntity;
+import com.myhunterxh.entity.Citizen;
 import com.myhunterxh.happening.Happening;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.skills.SkillTree;
@@ -104,6 +105,9 @@ public abstract class Stage implements CastEntity.Part {
 
     protected CastEntity place(Cast cast, Vec3 pos, Vec3 towards) {
         CastEntity who = stage(level, cast, pos, towards, this);
+        // Cada guardia, con su cara y por orden: quien vuelve a entrar se encuentra a los mismos. El primero lleva la de siempre, que es la que sale cuando habla uno.
+        int before = (int) people.stream().filter(c -> c.cast() == Cast.GUARDIA).count();
+        if (cast == Cast.GUARDIA && before > 0) who.setFace(Citizen.guard(before - 1).face());
         people.add(who);
         return who;
     }

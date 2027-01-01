@@ -18,6 +18,8 @@ import java.util.Set;
 public final class ColiseumCrowd {
 
     private static final int SEATS = 14;
+    /** Lo que cambia la semilla de un puesto al siguiente: otra cabeza, otra ropa y otra forma de ser ({@code company/Look}). */
+    private static final long NEXT = (1L << 48) + (5L << 20) + 7919;
 
     /** Un sitio: dónde, hacia dónde mira y si está sentado. */
     private record Post(Vec3 at, float yaw, boolean sits) {}
@@ -74,7 +76,7 @@ public final class ColiseumCrowd {
         e.moveTo(at.x, at.y, at.z, post.yaw, 0);
         e.setYHeadRot(post.yaw);
         e.yBodyRot = post.yaw;
-        e.postAt(i, site.asLong() * 31 + i * 7919L, i == 0 ? Component.translatable("coliseum.myhunterxh.desk") : null, post.sits ? Posture.SIT : Posture.NONE);
+        e.postAt(i, site.asLong() * 31 + i * NEXT, i == 0 ? Component.translatable("coliseum.myhunterxh.desk") : null, post.sits ? Posture.SIT : Posture.NONE);
         level.addFreshEntity(e);
     }
 }

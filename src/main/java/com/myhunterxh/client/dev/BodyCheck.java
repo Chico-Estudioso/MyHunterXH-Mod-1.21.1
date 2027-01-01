@@ -4,10 +4,9 @@ import com.myhunterxh.client.screen.NenScreen;
 import com.myhunterxh.client.ui.GuiActor;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.AbstractNenNpc;
-import com.myhunterxh.entity.CastEntity;
-import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.entity.Citizen;
 import com.myhunterxh.MyHunterXH;
-import com.myhunterxh.plot.Cast;
+import com.myhunterxh.nen.system.HeavensArena;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -15,10 +14,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** Los doce de la serie, los enemigos nuevos y la gente de las tramas con su cuerpo: de frente, de espaldas, andando, pegando y lanzando; en una pantalla; y, con los efectos en 3D apagados, con el de siempre. Y quien solo tiene skin, quieto: también las veinte caras de los cazadores furtivos. */
+/** Los doce de la serie, los enemigos nuevos y la gente de las tramas con su cuerpo: de frente, de espaldas, andando, pegando y lanzando; en una pantalla; y, con los efectos en 3D apagados, con el de siempre. Y quien solo tiene skin, quieto: también las veinte caras de los cazadores furtivos, la gente corriente y los quince del Coliseo. */
 final class BodyCheck {
 
     private static final String[] WHO = {"gon", "killua", "kurapika", "leorio", "netero", "biscuit", "silva", "ging", "morel", "shizuku", "kortopi", "pairo"};
@@ -33,7 +33,12 @@ final class BodyCheck {
             "furtivo_trampero#0", "furtivo_trampero#1", "furtivo_trampero#2", "furtivo_rastreador#0", "furtivo_rastreador#1"};
     private static final String[] POACHER_CHIEFS = {"furtivo_tirador#0", "furtivo_medico#0", "furtivo_duelista#0", "furtivo_duelista#1",
             "furtivo_mando#0", "furtivo_mando#1", "furtivo_mando#2", "furtivo_mando#3", "furtivo_mando#4", "furtivo_mando#5"};
-    private static final int ROW = 6;
+    /** La gente corriente, cada oficio con su skin: los vecinos, quien vigila, los de mala vida y el naipe. Los de La Caldera salen en su foto, {@code caldera-gente}. */
+    private static final String[] CITIZENS = Arrays.stream(Citizen.values()).filter(c -> !c.isSteam()).map(c -> "aldeano_cazador#" + c.id()).toArray(String[]::new);
+    /** Los quince luchadores del Coliseo, con el cuerpo de un jugador. */
+    private static final String[] FIGHTERS = HeavensArena.fighters().stream().map(HeavensArena.Rival::face).toArray(String[]::new);
+    /** Por fila: en el mundo y en una pantalla con pocos. Con muchos, en una pantalla caben diez. */
+    private static final int ROW = 6, CROWD = 10;
     private static final List<AbstractNenNpc> HERE = new ArrayList<>();
 
     private BodyCheck() {}
@@ -45,6 +50,14 @@ final class BodyCheck {
         skins(mc, SKINS, "gente-skins");
         skins(mc, POACHERS, "gente-furtivos");
         skins(mc, POACHER_CHIEFS, "gente-furtivos-mandos");
+        skins(mc, FIGHTERS, "gente-coliseo");
+        // Son treinta y nueve: en el mundo, de doce en doce y de frente; en una pantalla, todos juntos.
+        for (int i = 0; i < CITIZENS.length; i += ROW * 2) {
+            put(mc, Arrays.copyOfRange(CITIZENS, i, Math.min(CITIZENS.length, i + ROW * 2)), 180, it -> it.setNoAi(true));
+            still(mc, "gente-ciudadanos-" + (i / ROW / 2 + 1));
+        }
+        ClientCheck.then(1, () -> ClientCheck.server(p -> clear()));
+        ClientCheck.screen(mc, "gente-ciudadanos", () -> new Wall(CITIZENS, false));
     }
 
     private static void skins(Minecraft mc, String[] who, String name) {
@@ -88,10 +101,9 @@ final class BodyCheck {
         ClientCheck.then(2, () -> ClientCheck.server(p -> {
             clear();
             for (int i = 0; i < who.length; i++) {
-                String[] parts = who[i].split("#");
+                String[] parts = who[i].split("#", 2);
                 if (!(BuiltInRegistries.ENTITY_TYPE.get(MyHunterXH.id(parts[0])).create(p.serverLevel()) instanceof AbstractNenNpc it)) continue;
-                if (it instanceof CastEntity someone) someone.dress(Cast.byId(parts[1]));
-                if (it instanceof WorldNpcEntity someone && parts.length > 1) someone.setFace(Integer.parseInt(parts[1]));
+                if (parts.length > 1) GuiActor.dress(it, parts[1]);
                 it.goalSelector.removeAllGoals(g -> true); // que nadie vaya a por quien hace la foto
                 it.targetSelector.removeAllGoals(g -> true);
                 it.moveTo(p.getX() + 3.75 - i % ROW * 1.5 - i / ROW * 0.7, p.getY(), p.getZ() + 4.5 + i / ROW * 2.2, yaw, 0);
@@ -113,6 +125,7 @@ final class BodyCheck {
 
         private final String[] who;
         private final boolean faces;
+        private final int row;
         private final GuiActor[] actors;
 
         Wall(String[] who, boolean faces) {
@@ -120,15 +133,16 @@ final class BodyCheck {
             this.who = who;
             actors = new GuiActor[who.length];
             this.faces = faces;
+            row = who.length > ROW * 3 ? CROWD : ROW;
             for (int i = 0; i < actors.length; i++) actors[i] = new GuiActor().greets("neutral");
         }
 
         @Override
         public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
             renderBackground(g, mouseX, mouseY, partial);
-            int w = Math.min(76, width / ROW), h = Math.min(120, height / ((who.length + ROW - 1) / ROW) - 6), x0 = (width - w * ROW) / 2;
+            int w = Math.min(76, width / row), h = Math.min(120, height / ((who.length + row - 1) / row) - 6), x0 = (width - w * row) / 2;
             for (int i = 0; i < who.length; i++) {
-                int x = x0 + i % ROW * w, y = 4 + i / ROW * (h + 4);
+                int x = x0 + i % row * w, y = 4 + i / row * (h + 4);
                 g.fill(x + 1, y, x + w - 1, y + h, 0x40FFFFFF);
                 if (faces) actors[i].bust(g, who[i], x + 1, y, x + w - 1, y + h, 0, 0);
                 else actors[i].render(g, who[i], x + 1, y, x + w - 1, y + h, x + w / 2, y + h / 2);

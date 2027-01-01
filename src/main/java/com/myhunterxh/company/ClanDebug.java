@@ -135,7 +135,7 @@ public final class ClanDebug {
         for (BuildingKind kind : TOWN) if (clan.count(kind) < kind.most) raise(level, clan, kind, to);
         // Con la gente que ya hay en la semilla: repetirla daría a los nuevos el identificador de otros.
         RandomSource random = RandomSource.create(clan.owner.getLeastSignificantBits() + clan.members.size());
-        while (clan.members.size() < Math.min(clan.most(), clan.beds())) clan.members.add(Member.fresh(Names.free(clan, random), clan.level(), random));
+        while (clan.members.size() < Math.min(clan.most(), clan.beds())) clan.members.add(Member.fresh(clan, Names.free(clan, random), clan.level(), random));
         clan.settle();
         Job[] order = {Job.CONSTRUCTOR, Job.LABRIEGO, Job.INSTRUCTOR, Job.ALUMNO, Job.MINERO, Job.HERRERO, Job.MERCADER, Job.ALUMNO, Job.LENADOR, Job.SANADOR, Job.ALUMNO, Job.INSTRUCTOR, Job.LABRIEGO, Job.ALUMNO};
         for (int i = 0; i < clan.members.size(); i++) clan.assign(clan.members.get(i), order[i % order.length]);
@@ -159,7 +159,7 @@ public final class ClanDebug {
 
     /** Gente nueva, que todavía no es del clan. */
     public static List<Member> people(Clan clan, int n, RandomSource random) {
-        return java.util.stream.IntStream.range(0, n).mapToObj(i -> Member.fresh(Names.free(clan, random) + i, clan.level(), random)).toList();
+        return java.util.stream.IntStream.range(0, n).mapToObj(i -> Member.fresh(clan, Names.free(clan, random) + i, clan.level(), random)).toList();
     }
 
     /** Un clan recién fundado, sobre el papel. */

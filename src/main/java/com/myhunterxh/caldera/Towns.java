@@ -202,8 +202,8 @@ public final class Towns {
         HEARD.clear();
     }
 
-    /** Pone a uno donde se diga, igual que en su pueblo. */
-    public static WorldNpcEntity place(ServerLevel level, Folk folk, BlockPos at, float yaw) { return Town.place(level, folk, at, yaw); }
+    /** Pone a uno donde se diga, igual que en su pueblo y con esa cara ({@link Folk#face}). */
+    public static WorldNpcEntity place(ServerLevel level, Folk folk, BlockPos at, float yaw, int face) { return Town.place(level, folk, at, yaw, face); }
 
     /** Los que hay ahora mismo en ese pueblo y los que tendría que haber. */
     public static int[] headcount(Calderas.Kind kind) {
@@ -229,9 +229,8 @@ public final class Towns {
         List<String> all = plan ? List.of("freed.keeper.plan") : lines(p, folk, town == null ? Calderas.Kind.LIT : town.spot.kind(), held);
         int next = HEARD.computeIfAbsent(p.getUUID(), id -> new EnumMap<>(Folk.class)).merge(folk, 1, Integer::sum) - 1;
         who.triggerAnim(next % 2 == 0 ? "talk_right" : "talk_left");
-        String face = BuiltInRegistries.ENTITY_TYPE.getKey(who.getType()).getPath();
-        Component name = folk.label(), line = Component.literal("§6[").append(name).append("] §f").append(tr(all.get(next % all.size())));
-        Speech.remark(p, new Speaker(name.getString(), GOLD, face, Speaker.Kind.PERSON, false), line);
+        Component name = folk.label(who.face()), line = Component.literal("§6[").append(name).append("] §f").append(tr(all.get(next % all.size())));
+        Speech.remark(p, new Speaker(name.getString(), GOLD, who.actor(), Speaker.Kind.PERSON, false), line);
     }
 
     /** El plano de la Prensa, uno por persona. */

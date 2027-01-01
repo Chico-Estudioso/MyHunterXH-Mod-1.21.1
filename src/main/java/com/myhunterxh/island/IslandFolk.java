@@ -1,6 +1,8 @@
 package com.myhunterxh.island;
 
 import com.myhunterxh.dimension.island.IslandSite;
+import com.myhunterxh.entity.Citizen;
+import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.island.training.IslandTraining;
 import com.myhunterxh.island.training.Trainings;
 import com.myhunterxh.mission.Missions;
@@ -8,11 +10,13 @@ import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.OpenShopPacket;
 import com.myhunterxh.story.StoryChoices;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -39,6 +43,22 @@ public final class IslandFolk {
             npc.setCustomNameVisible(true);
         }
         npc.getPersistentData().putString(TAG, role);
+        if (npc instanceof WorldNpcEntity one && face(role) instanceof Integer own) one.setFace(own);
+    }
+
+    /** La cara de quien hace ese papel, si es siempre la misma ({@link Citizen#face}; 0, la de su tipo), o null si vale la que le haya tocado. */
+    public static @Nullable Integer face(String role) {
+        return switch (role) {
+            case "naipe" -> Citizen.NAIPE.face();
+            case "barquero" -> 0;
+            default -> null;
+        };
+    }
+
+    /** El papel que tenía alguien ya guardado, o null si no es de la isla. */
+    public static @Nullable String roleIn(CompoundTag saved) {
+        CompoundTag own = saved.getCompound("NeoForgeData");
+        return own.contains(TAG) ? own.getString(TAG) : null;
     }
 
     public static boolean isResident(Entity e) {

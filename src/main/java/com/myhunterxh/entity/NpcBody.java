@@ -5,6 +5,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -25,12 +26,16 @@ public record NpcBody(String id, float size, float step, float tall) {
      * con {@code art_templates/personajes/revisar.py}, que dice si va aquí.
      */
     public static final Set<String> SIDED = Set.of("textures/entity/comerciante_ambulante.png", "textures/entity/mercader_tematico.png", "textures/entity/mercado_negro.png",
+            "textures/entity/candidate.png", "textures/entity/cazador_experimentado.png", "textures/entity/estudiante_medicina.png", "textures/entity/jefe_mafioso.png",
+            "textures/entity/periodista.png", "textures/entity/naipe.png", "textures/entity/komonrra.png",
             // Los cazadores furtivos (squad/Poachers).
             "textures/entity/cartel_novata_correo.png", "textures/entity/cartel_novato_muelle.png", "textures/entity/cartel_novato_ojeador.png", "textures/entity/cartel_novata_guia.png",
             "textures/entity/cartel_novato_pugil.png", "textures/entity/cartel_veterano_rastreador.png", "textures/entity/cartel_veterana_vigia.png", "textures/entity/cartel_veterano_sabueso.png",
             "textures/entity/cartel_veterana_cobradora.png", "textures/entity/cartel_veterano_escolta.png", "textures/entity/cartel_elite_tiradora.png", "textures/entity/cartel_elite_medico.png",
             "textures/entity/cartel_elite_duelista.png", "textures/entity/cartel_elite_sombra.png", "textures/entity/cartel_capitan_puerto.png", "textures/entity/cartel_capitana_rutas.png",
             "textures/entity/cartel_capitan_cantera.png", "textures/entity/cartel_lugarteniente_cobros.png", "textures/entity/cartel_lugarteniente_caza.png", "textures/entity/cartel_jefa.png");
+    /** Y las carpetas en las que todas van así. */
+    public static final List<String> SIDED_IN = List.of("textures/entity/ciudadano/", "textures/entity/caldera/", "textures/entity/coliseo/");
     /** Lo que avanza Illumi escondido, que va más largo que al paso. */
     private static final float HIDDEN = 31.7F;
 
@@ -98,7 +103,7 @@ public record NpcBody(String id, float size, float step, float tall) {
     public static NpcBody of(ResourceLocation skin) { return BY_SKIN.get(skin.getPath()); }
 
     /** ¿Lleva esa skin cada lado con su dibujo? Ver {@link #SIDED}. */
-    public static boolean isSided(ResourceLocation skin) { return SIDED.contains(skin.getPath()); }
+    public static boolean isSided(ResourceLocation skin) { return SIDED.contains(skin.getPath()) || SIDED_IN.stream().anyMatch(skin.getPath()::startsWith); }
 
     public static Collection<NpcBody> all() { return BY_SKIN.values(); }
 

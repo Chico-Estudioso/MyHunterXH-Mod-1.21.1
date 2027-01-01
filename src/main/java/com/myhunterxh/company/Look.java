@@ -1,62 +1,104 @@
 package com.myhunterxh.company;
 
-import java.util.Random;
+import com.myhunterxh.entity.Citizen;
+
+import java.util.List;
 
 /**
- * El aspecto de un miembro del clan, sacado de su semilla: piel, pelo, ojos y ropa. Las caras las pinta el cliente a partir de esto, así
- * que no hacen falta imágenes ni hay dos iguales. La ropa la pone el oficio. (Viene de Cari&amp;Company, del propio autor.)
+ * El aspecto de un miembro del clan: la cabeza de uno de los vecinos, que sale de su semilla y no cambia nunca, y la ropa de otro, que la pone el oficio. Aquí se dice cuáles y cómo se
+ * cosen; la textura la hace el cliente, así que no hay una imagen para cada uno.
  */
-public record Look(int skin, int hair, int hairStyle, int eyes, int shirt, int pants, int shoes, boolean freckles) {
+public record Look(Citizen head, Citizen clothes) {
 
-    public static final int[] SKINS = {0xFFF6D7C3, 0xFFEFC3A4, 0xFFD9A07A, 0xFFB97A56, 0xFF8D5A3B, 0xFF5E3A24};
-    /** Los últimos, menos corrientes, salen poco. */
-    public static final int[] HAIRS = {0xFF2B1B10, 0xFF1C1C22, 0xFF4A2E1A, 0xFF7A4A24, 0xFFB5823B, 0xFFE3C27A, 0xFF9C3A1E,
-            0xFFD9DCE6, 0xFF3C5A9A, 0xFFC2588E, 0xFF3F7D5A};
-    private static final int COMMON_HAIRS = 7;
-    /** 0 rapado, 1 corto, 2 de punta, 3 media melena, 4 melena, 5 coleta. */
-    public static final int HAIR_STYLES = 6;
-    public static final int[] EYES = {0xFF3B2414, 0xFF2F5D8A, 0xFF3E7A3A, 0xFF6B4A2B, 0xFF7A3FA0};
-    public static final int[] SHIRTS = {0xFFC0392B, 0xFF2980B9, 0xFF27AE60, 0xFF8E44AD, 0xFFF39C12, 0xFF16A085, 0xFFD35400, 0xFF7F8C8D,
-            0xFFE84393, 0xFF34495E};
-    public static final int[] PANTS = {0xFF2C3E50, 0xFF5D4037, 0xFF37474F, 0xFF1B4F72, 0xFF4E342E, 0xFF263238};
-    public static final int[] SHOES = {0xFF3E2723, 0xFF212121, 0xFF5D4037, 0xFF455A64};
+    /** Lo que mide una skin. */
+    public static final int SIZE = 64;
+    /** Solo cabezas que valgan para cualquier nombre, que salen por otro lado: sin barba ni bigote y con la cara al aire. */
+    private static final List<Citizen> HEADS = List.of(Citizen.ALFARERA, Citizen.CARPINTERA, Citizen.ESCRIBANO, Citizen.FRUTERA, Citizen.MENSAJERO, Citizen.MOZO_CUADRAS, Citizen.PASTORA,
+            Citizen.PESCADERA, Citizen.POSADERA, Citizen.PREGONERA, Citizen.RECAUDADOR, Citizen.SANADORA, Citizen.SASTRE, Citizen.TABERNERA, Citizen.TINTORERA, Citizen.TROVADORA, Citizen.VIDRIERA);
+    /** Lo que es de la cabeza en una skin: las dieciséis filas de arriba. */
+    private static final int NECK = 16;
+    /** Los bits de la semilla que dicen la cabeza. La forma de ser sale de los otros cuarenta y ocho, así que se puede cambiar una sin tocar la otra. */
+    private static final int HEAD_BITS = 48;
+    /** Los cinco tonos de piel con los que están pintados los vecinos. */
+    private static final int[][] TONES = {{224, 191, 168}, {213, 170, 141}, {191, 133, 100}, {152, 93, 73}, {124, 71, 55}};
+    /** Cuánto puede apartarse un color del tono y seguir siendo piel, y entre qué luces. */
+    private static final int NEAR = 14;
+    private static final float DARK = 0.62F, LIGHT = 1.25F;
 
-    public static Look of(long seed) {
-        Random random = new Random(seed);
-        int skin = random.nextInt(SKINS.length);
-        int hair = random.nextInt(6) == 0 ? COMMON_HAIRS + random.nextInt(HAIRS.length - COMMON_HAIRS) : random.nextInt(COMMON_HAIRS);
-        return new Look(skin, hair, random.nextInt(9) == 0 ? 0 : 1 + random.nextInt(HAIR_STYLES - 1), random.nextInt(EYES.length),
-                random.nextInt(SHIRTS.length), random.nextInt(PANTS.length), random.nextInt(SHOES.length), random.nextInt(4) == 0);
-    }
+    public static Look of(long seed, Job job) { return new Look(head(seed), clothes(seed, job)); }
 
-    public int skinColor() { return SKINS[skin]; }
-    public int hairColor() { return HAIRS[hair]; }
-    public int eyeColor() { return EYES[eyes]; }
-    public int shoeColor() { return SHOES[shoes]; }
+    public static Citizen head(long seed) { return HEADS.get((int) (seed >>> HEAD_BITS) % HEADS.size()); }
 
-    /** La camisa del oficio, o la suya si no tiene. */
-    public int shirtColor(Job job) {
+    /** La ropa de su oficio; sin él, la que traía. */
+    private static Citizen clothes(long seed, Job job) {
         return switch (job) {
-            case LABRIEGO -> 0xFFE9D8A6;     // camisa clara, con peto encima
-            case LENADOR -> 0xFFB03A2E;      // cuadros rojos
-            case MINERO -> 0xFF5C5148;       // de faena
-            case HERRERO -> 0xFF7A6A5A;      // lino, con delantal de cuero
-            case MERCADER -> 0xFF7B2D8E;     // túnica morada
-            case SANADOR -> 0xFFEDF3F1;      // bata blanca
-            case CONSTRUCTOR -> 0xFFD98A2B;  // chaleco naranja
-            case INSTRUCTOR -> 0xFF23232E;   // kimono oscuro
-            case ALUMNO -> 0xFFF2F0EA;       // kimono blanco
-            case NINGUNO -> SHIRTS[shirt];
+            case CONSTRUCTOR -> Citizen.CARPINTERA;
+            case LABRIEGO -> Citizen.LABRADOR;
+            case LENADOR -> Citizen.PEREGRINO;
+            case MINERO -> Citizen.CANTERO;
+            case HERRERO -> Citizen.HERRERO;
+            case MERCADER -> Citizen.RECAUDADOR;
+            case SANADOR -> Citizen.SANADORA;
+            case INSTRUCTOR -> Citizen.MONJE;
+            case ALUMNO -> Citizen.ESCRIBANO;
+            case NINGUNO -> Citizen.neighbours().get((int) (seed >>> 20 & 0xFFFF) % Citizen.neighbours().size());
         };
     }
 
-    public int pantsColor(Job job) {
-        return switch (job) {
-            case LABRIEGO -> 0xFF3A5A8C;
-            case MINERO -> 0xFF3B3B3B;
-            case SANADOR, ALUMNO -> 0xFFE4E2DA;
-            case INSTRUCTOR -> 0xFF2D2D3A;
-            default -> PANTS[pants];
-        };
+    /** La misma semilla, con una cabeza que no lleve nadie del clan ni de los que esperan. Si no queda ninguna, la que le tocaba. */
+    static long free(Clan clan, long seed) {
+        for (int i = 0; i < HEADS.size(); i++) {
+            long next = seed + ((long) i << HEAD_BITS);
+            Citizen head = head(next);
+            if (clan.members.stream().noneMatch(m -> head(m.seed) == head) && clan.board.stream().noneMatch(c -> head(c.who.seed) == head)) return next;
+        }
+        return seed;
     }
+
+    // ── Coser ─────────────────────────────────────────────────────────────────
+
+    /** Una skin con la cabeza de una y la ropa de la otra, las dos de 64×64 en 0xAARRGGBB y por filas. Las manos salen del tono de la cara. */
+    public static int[] sew(int[] head, int[] clothes) {
+        int[] out = clothes.clone(), from = TONES[tone(clothes)], to = TONES[tone(head)];
+        System.arraycopy(head, 0, out, 0, NECK * SIZE);
+        if (from == to) return out;
+        for (int i = NECK * SIZE; i < out.length; i++) if (isSkin(out[i], from)) out[i] = tinted(out[i], from, to);
+        return out;
+    }
+
+    /** Cuál de los cinco tonos lleva alguien en la cara: el que más se repite de los ojos para abajo. */
+    public static int tone(int[] skin) {
+        int best = 0, most = -1;
+        for (int t = 0; t < TONES.length; t++) {
+            int n = 0;
+            for (int y = NECK - 6; y < NECK; y++) for (int x = 0; x < SIZE / 2; x++) if (isClose(skin[y * SIZE + x], TONES[t])) n++;
+            if (n > most) {
+                most = n;
+                best = t;
+            }
+        }
+        return best;
+    }
+
+    private static boolean isClose(int color, int[] tone) {
+        for (int k = 0; k < 3; k++) if (Math.abs(channel(color, k) - tone[k]) >= NEAR) return false;
+        return true;
+    }
+
+    /** ¿Es piel de ese tono, con más o menos luz? */
+    private static boolean isSkin(int color, int[] tone) {
+        if (color >>> 24 == 0) return false;
+        float light = (float) (channel(color, 0) + channel(color, 1) + channel(color, 2)) / (tone[0] + tone[1] + tone[2]), off = 0;
+        for (int k = 0; k < 3; k++) off += Math.abs(channel(color, k) - tone[k] * light);
+        return off < NEAR && light > DARK && light < LIGHT;
+    }
+
+    private static int tinted(int color, int[] from, int[] to) {
+        int out = color & 0xFF000000;
+        for (int k = 0; k < 3; k++) out |= Math.min(255, Math.round((float) channel(color, k) * to[k] / from[k])) << 16 - 8 * k;
+        return out;
+    }
+
+    /** Rojo, verde o azul. */
+    private static int channel(int color, int k) { return color >> 16 - 8 * k & 0xFF; }
 }
