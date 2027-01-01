@@ -290,7 +290,7 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
 
     @Override
     public void performRangedAttack(LivingEntity target, float velocity) {
-        if (isTwin()) return; // un doble no tiene flechas
+        if (isTwin() || mind().isSpent()) return; // un doble no tiene flechas, y quien acaba de contestar ya ha usado su turno
         Arrow arrow = new Arrow(level(), this, new ItemStack(Items.ARROW), null);
         // Una flecha quita su daño por su velocidad (1,6): así pega lo mismo que su golpe, y crece con él.
         arrow.setBaseDamage(getAttributeValue(Attributes.ATTACK_DAMAGE) / 1.6);

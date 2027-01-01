@@ -78,6 +78,16 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `rings`, `lock`, `mark` y `claw`, en `persona.js` | Bandas a rayas en un brazo o una cintura; un mechón que acaba en punta; un dibujo a puntos sobre la ropa o la cara, con los cuatro palos de la baraja ya hechos; y uñas largas en `hand` |
 | `trail` y `drape`, en `jefe.js` | El pelo que sube y se queda atrás cuando el cuerpo se mueve; y la tela que cae por delante o por detrás de las piernas, que se aparta cuando suben |
 | `mane`, en `jefe.js` | El pelo largo y liso, en varias cortinas de tres tramos: cae recto aunque el cuerpo se agache, no atraviesa la espalda cuando gira la cabeza, se queda atrás en los giros y vuela en una vuelta entera. Con `hair: [subido, abierto]` lo levanta el aura. Lo estrena Illumi |
+| `tela.js` | **Lo que cuelga con peso**: cintas, faldas, cadenas, bufandas. Se dice de qué huesos está hecho, lo que pesa y qué no puede atravesar, y se calcula en todas las animaciones a la vez. Los paños de una falda se cosen entre sí (`sewn`). En una postura, `air` le da viento y cada cinta puede ser látigo o aro. Lo estrena la Arteria Carmesí |
+| `put` y `shed`, en `donde.js` | Dejar un hueso en un sitio del suelo aunque quien lo llevaba se mueva. Con `shed` se dice en la postura: el sombrero de la Arteria, la máscara de La Vena |
+| `hands`, en `jefe.js` | Las manos, ya preparadas: una (`to`), las dos en espejo (`both`) o apoyadas en el suelo con el tronco doblado (`floor`) |
+| `held`, en `jefe.js` | Un bastón, una lanza o cualquier cosa larga: se dice dónde está el palo, y la mano va con él en todo momento, sin hundirse ni patinar. También a dos manos, y se puede soltar |
+| `falda.js` | Faldas, faldones y batas: coloca los paños en campana y los deja listos para `tela.js` |
+| `tela.js` con `weight` negativo | Cae hacia arriba: llamas de aura que suben solas y se quedan atrás al moverse. Ejemplo, `FLAMES` en `forzado_body.js` |
+| Luces que se apagan | Lo que brilla va en su hueso `light_*`, encima de algo oscuro; al encogerlo a 0,72 se mete dentro. Sirve para parpadear |
+| `glow_<algo>`, en `m.paint` | Que algo brille de su propio color, y no todo del mismo |
+| `cloak`, en `jefe.js` | Una capa entera en columnas de tres tramos, con una ola que la recorre. Se levanta y se abre. En la postura: `cape: [subida, abierta]`. La estrena el Corazón Escarlata |
+| `reach`, en `jefe.js` | Lleva una mano a un sitio sin buscar los giros: dónde, hacia dónde apuntan los dedos y adónde mira la palma. El codo sale solo |
 | `desde=`, en `brazo.js` | Busca el brazo a partir de la postura de la que viene, para que no dé un rodeo |
 | `zigzag`, en `pintar.py` | Tela con una franja en dientes de sierra y su ribete, para ropa de deporte: `opt: { band, line }` dicen de qué colores |
 | `grip(mano, cómo, 'up')` | La palma hacia arriba con el antebrazo por delante. Hasta el 2027-01-01 salía al revés. Con el brazo hacia atrás, es `'down'` |
@@ -107,6 +117,34 @@ seguir saliendo igual.
 | `Taller.clip([['wind_x', 'hit_x'], 'walk'], 35, 8, [0, 34, 0], 5.8)` | `python mirar.py momentos 8` | Un fotograma de cada ocho, con su segundo |
 | lo mismo | `python mirar.py video salida.webp` | El vídeo |
 | `Taller.sheet(id)` | `python mirar.py lamina <id>` | Comprueba, hace la lámina y la parte en trozos que se leen |
+
+## La gente sencilla
+
+Rasos, guardianes, instructores: el cuerpo del jugador y la skin de siempre, con cuatro detalles en volumen. Cada uno son **dos archivos cortos**.
+
+| Pieza | Qué hace |
+|---|---|
+| `sencillo.js` | El cuerpo, la segunda capa de la skin y un `idle`, `walk`, `attack` y `cast` para todos. `stance` es cómo se planta cada uno; `speed`, la suya en `ModWorldNpcs`, para que no patine |
+| `<id>.js` | Sus detalles: una caja por pieza (`pair` hace también la del otro lado) y lo que le cuelga (`T.hang`) |
+| `piel.py` y `pieles/<id>.py` | La pintura. Parte de una skin que ya existe (`s.base('gon')`) o de cero, y pinta cada pieza por su nombre. Una función por punto del cuerpo: lo que da la vuelta casa solo |
+| `pieles/uniforme_purpura.py`, `guardian.js` y `pieles/guardianes.py` | Lo que comparte un grupo. Un uniforme se escribe una vez |
+| `build`, en `sencillo.js` | Otras medidas: `SLIM`, el brazo de tres píxeles de las skins finas; `KID`, un niño; o `{ leg, torso, arm }` para un grandullón. La skin se ajusta sola, quitando o repitiendo filas, sin estirar un píxel |
+| `spike`, en `sencillo.js` | Un mechón en punta: de dónde sale, largo, ancho y hacia dónde |
+| `detalles.js` | Zapatillas, gafas, cadenas y faldas, para cualquiera. Sus dibujos, en `pieles/serie.py` |
+| `pieles/retoques.py` | Retoca una skin de 64 × 64 sin pasar por el modelo: parte de `pieles/originales/` y deja `pieles/skins/`. `skins.py` las enseña por los cuatro lados y `lienzo.js` es el cuerpo donde pinta |
+| `grupos.json` | Quién sale en cada lámina |
+
+```
+python hacer.py porpora_vidente_body                     el modelo y su textura
+Taller.load('…')   y, en otra llamada,   Taller.save('…')    en Blockbench
+node comprobar.js porpora_vidente_body
+Taller.group('guardianes-porpora')                       las fotos de todo el grupo
+python lamina.py grupo:guardianes-porpora                → docs/img/modelo-guardianes-porpora.png
+Taller.faces('serie')      python mirar.py caras serie   las caras de todos, de cerca. Lo primero que hay que mirar
+Taller.parade('serie', 0, 4)   python mirar.py desfile serie salida.webp     todos a la vez en un vídeo (de cuatro en cuatro)
+```
+
+Un paño que cuelga por delante se cose cerca del cinturón (`z` a −3,2 como mucho): más lejos se despega al agacharse. Si aun así se despega, `deep: 2`. El pelo no puede tapar la cara: es lo que dice quién es.
 
 ## Medidas
 
@@ -232,6 +270,7 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 | Una cara que tenía que dar miedo sonreía | La nariz y los ojos dibujados con pocos píxeles se leen como una carita | Tapar los ojos (una venda) y dejar solo grietas finas: de lejos se lee el color, no el dibujo |
 | Una foto mala que ya estaba arreglada | Era de la tanda anterior, en la misma carpeta | `nube.py` vacía la carpeta antes de bajar las nuevas |
 | Fotos con el menú de pausa delante | La ventana perdió el foco | `pauseOnLostFocus = false`, y las fotos, en la nube |
+| Las fotos de Blockbench salen vacías | Se pidieron en la misma llamada que `Taller.load`, y el modelo aún no estaba | En dos llamadas distintas |
 
 ## Las que siguen
 

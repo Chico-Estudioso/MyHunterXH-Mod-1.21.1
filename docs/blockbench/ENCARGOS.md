@@ -94,7 +94,7 @@ QUÉ DEJAR DE CADA UNO
 3. Su sitio en grupos.json y en la lámina del grupo, como la de la serie, y su línea en GENTE.md, en docs/blockbench/: cómo se le reconoce, cuerpo y tamaño.
 
 CÓMO TRABAJAR
-- Antes de empezar, lee en docs/blockbench/ el GENTE.md entero y «La gente sencilla» de RECETA.md. Parte de donde estén los doce: main si ya han entrado, y si no, su rama.
+- Antes de empezar, lee en docs/blockbench/ el GENTE.md entero y «La gente sencilla» de RECETA.md. Parte de main: los doce ya están ahí.
 - Empieza por uno solo y enséñame la lámina y la cara. Con mi visto bueno, los demás de cuatro en cuatro.
 - No los enganches al juego ni toques el código Java: de eso se encarga la otra sesión.
 - Lo que valga para más de uno (unas gafas, una túnica, un bastón) va en detalles.js y en la receta, no dentro de un personaje.

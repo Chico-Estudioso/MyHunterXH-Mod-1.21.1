@@ -1,0 +1,221 @@
+{
+  "ficha": {
+    "titulo": "El Sangrador",
+    "color": "C41C30",
+    "propio": true,
+    "centro": [
+      0,
+      40,
+      -2
+    ],
+    "alto": 6.4,
+    "alto_animacion": 6.6,
+    "giro": 30,
+    "jugador": [
+      0,
+      0,
+      1.875
+    ],
+    "al_lado": 56
+  },
+  "quieto": [
+    {
+      "id": "idle",
+      "texto": "idle: cuenta los tubos por encima del hombro y le da un toque al frasco",
+      "tiempos": [
+        0,
+        1.1,
+        1.7,
+        2.1,
+        2.9,
+        3.9,
+        4.25,
+        5.1
+      ],
+      "giro": -25
+    },
+    {
+      "id": "walk",
+      "texto": "walk: deprisa, con el frasco por delante",
+      "tiempos": [
+        0,
+        0.08,
+        0.15,
+        0.23,
+        0.3,
+        0.38,
+        0.45,
+        0.53
+      ],
+      "giro": 60
+    }
+  ],
+  "ataques": [],
+  "gestos": [
+    {
+      "id": "attack",
+      "texto": "attack: con el pie del portasueros, a dos manos; pega en el tic 3",
+      "tiempos": [
+        0,
+        0.04,
+        0.07,
+        0.1,
+        0.14,
+        0.25,
+        0.4,
+        0.5
+      ],
+      "giro": 55
+    },
+    {
+      "id": "cast",
+      "texto": "cast: lanza lo que hay en el frasco, en el tic 10",
+      "tiempos": [
+        0,
+        0.2,
+        0.4,
+        0.45,
+        0.5,
+        0.66,
+        0.8,
+        0.9
+      ],
+      "giro": 55
+    },
+    {
+      "id": "broken",
+      "texto": "broken: le rompen una máquina, y le duele",
+      "tiempos": [
+        0,
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.45,
+        0.55,
+        0.75
+      ],
+      "giro": -20
+    },
+    {
+      "id": "alone",
+      "texto": "alone: la última. El frasco se apaga, y tira de los tubos que lleva a la espalda",
+      "tiempos": [
+        0,
+        0.25,
+        0.5,
+        0.66,
+        1,
+        1.1,
+        1.35,
+        1.6
+      ],
+      "giro": -25
+    },
+    {
+      "id": "death",
+      "texto": "death: se le va el portasueros, cae de rodillas y los tubos se vacían uno a uno",
+      "tiempos": [
+        0.16,
+        0.3,
+        0.46,
+        0.6,
+        0.88,
+        1.5,
+        2.3,
+        4.4
+      ],
+      "giro": 15
+    },
+    {
+      "id": "sit",
+      "texto": "sit: en cuclillas",
+      "tiempos": [
+        0,
+        0.8,
+        1.5,
+        2.2,
+        2.6,
+        3.4,
+        4.6,
+        5.4
+      ],
+      "giro": -25
+    },
+    {
+      "id": "greet",
+      "texto": "greet: se toca su propia etiqueta y se inclina",
+      "tiempos": [
+        0,
+        0.15,
+        0.3,
+        0.42,
+        0.52,
+        0.9,
+        1.15,
+        1.4
+      ],
+      "giro": -25
+    },
+    {
+      "id": "talk_right",
+      "texto": "talk_right: te enseña el frasco",
+      "tiempos": [
+        0,
+        0.2,
+        0.35,
+        0.75,
+        1.1,
+        1.24,
+        1.4,
+        1.6
+      ],
+      "giro": -25
+    },
+    {
+      "id": "talk_left",
+      "texto": "talk_left: no toques nada",
+      "tiempos": [
+        0,
+        0.26,
+        0.42,
+        0.58,
+        0.74,
+        0.9,
+        1.1,
+        1.35
+      ],
+      "giro": -25
+    },
+    {
+      "id": "talk_both",
+      "texto": "talk_both: cada uno de ellos es una persona",
+      "tiempos": [
+        0,
+        0.2,
+        0.4,
+        0.65,
+        0.85,
+        1.05,
+        1.25,
+        1.6
+      ],
+      "giro": -25
+    },
+    {
+      "id": "stagger",
+      "texto": "stagger: aturdido",
+      "tiempos": [
+        0,
+        0.15,
+        0.3,
+        0.6,
+        1,
+        1.5,
+        2,
+        2.5
+      ],
+      "giro": -25
+    }
+  ]
+}

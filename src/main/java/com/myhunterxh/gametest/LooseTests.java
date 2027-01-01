@@ -212,6 +212,7 @@ public final class LooseTests {
                 if (t == 0 && round < 5) {
                     foe.setTarget(p);
                     shield.raise(round == 4 ? 40 : 600);
+                    if (round == 4) stand(0, 14); // lejos no lanza nada: lo que se mira es cuándo se le cae, no cuándo alza el siguiente
                     check(shield.isUp() && shield.left() == 1, "No levanta el escudo");
                 }
                 float sword = (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE);
