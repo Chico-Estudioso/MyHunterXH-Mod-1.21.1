@@ -27,6 +27,17 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe las bestias jugando.
 
+## [0.130.0] — En preparación — Las seis alfas, con su cuerpo (#357)
+
+**Todavía no se ven en el juego.** Cada golpe tiene su aviso, y se distingue de los demás.
+
+- **El lobo hueco:** una melena enorme y, detrás, las costillas abiertas con una luz fría dentro. Se le apaga justo antes de barrer.
+- **El tigre blanco:** hombros de oso y uñas de hielo, medio guardadas. Si las saca, va a pegar.
+- **La tortuga de guerra:** una muralla de placas sueltas, con los arpones de quienes lo intentaron antes. Se encierra, las levanta y las cierra de golpe.
+- **La cucaracha de fuego:** laca oscura con grietas de brasa y unas alas que arden. Para escupir sube el vientre por encima de la cabeza.
+- **El acechador:** tumbado es un islote más del pantano, con sus setas y su árbol seco. Hasta que se levanta sobre ocho patas.
+- **El gusano reptante:** piedra en capas, con ámbar dentro. Con la cabeza cerrada es un taladro; abierta, una flor de colmillos. Se clava girando, desaparece y sale de debajo.
+
 ## [0.129.0] — En preparación — Los siete jefes, con su cuerpo (#354)
 
 **Todavía no se ven en el juego.**
