@@ -13,11 +13,11 @@ import net.minecraft.world.phys.Vec3;
 /** No para quieta: se esconde con In y tira piedras desde donde no se la ve. Con el Gyo se la encuentra, y del susto se queda un momento sin defensa. */
 public final class HidesBout extends Bout {
 
-    private static final int SHOWN = 70, HIDDEN = 130, THROW = 45, STUN = 60, SHY = 100;
+    private static final int SHOWN = 50, HIDDEN = 160, THROW = 45, STUN = 60, SHY = 100, SLIP = 40;
     private static final double FIND = 14;
 
     private boolean hidden;
-    private int since, open, brave;
+    private int since, open, brave, slipped;
     private double side = 1;
 
     public HidesBout(Call call) { super(call); }
@@ -26,6 +26,7 @@ public final class HidesBout extends Bout {
     protected void turn(ServerPlayer p) {
         CastEntity she = foe();
         if (isDown(she)) return;
+        if (age == 1) hide(she); // empieza ya escondida
         if (open > 0) {
             if (--open == 0) {
                 she.setPosture(Posture.NONE);
@@ -72,6 +73,16 @@ public final class HidesBout extends Bout {
         she.glow(null);
     }
 
+    /** Le han dado a ciegas: se escurre hacia un lado, y hay que volver a buscarla. */
+    private void slip(CastEntity she) {
+        slipped = age;
+        burst(ParticleTypes.POOF, she.position().add(0, 0.6, 0), 8, 0.3, 0.02);
+        double a = random.nextDouble() * Math.PI * 2;
+        Vec3 to = inside(she.position().add(Math.cos(a) * 5, 0, Math.sin(a) * 5));
+        she.setPos(to.x, to.y, to.z);
+        she.getNavigation().stop();
+    }
+
     private void show(CastEntity she) {
         hidden = false;
         since = age;
@@ -85,6 +96,7 @@ public final class HidesBout extends Bout {
         if (open > 0) return amount * NenConfig.COMMON.tourneyOpen.get().floatValue();
         if (!hidden) return amount;
         hint(p, who);
+        if (age - slipped > SLIP) slip(who);
         return amount * NenConfig.COMMON.tourneyHidden.get().floatValue();
     }
 
