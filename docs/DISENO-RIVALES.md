@@ -50,6 +50,45 @@ Paso 1 del [bloque grande](DISENO-BLOQUE-GRANDE.md#1--rivales-que-piensan). **Es
 
 **A la cabeza.** 🟦 Una flecha, un tridente o un Hatsu que vuele y dé en la cabeza hace un 25 % más, a ellos y a ti. Disparar recto a alguien de tu altura da en el pecho: hay que apuntar. No cuentan las pociones, las explosiones ni lo que cae del cielo.
 
+## Cómo ha quedado
+
+![Con el Gyo se lee lo que sabe un Guardia Real; en la Tarjeta, lo de un Mercenario; debajo, los cinco enemigos nuevos](img/rivales-que-piensan.jpg)
+
+*Fotos del juego, de la CI.*
+
+Medido en la CI el 2027-01-01, con alguien que juega solo y siempre igual. **Sin confirmar jugando.**
+
+**Saben más y no pegan más.** Lo que quita cada uno por segundo a alguien que se queda quieto cargando sin parar:
+
+| Quién | Antes | Ahora | Cargas que corta |
+|---|---|---|---|
+| Matón | 1,7 % | 1,4 % | 8 de 31 |
+| Mercenario de Élite | 6,3 % | 5,9 % | 10 de 31 |
+| Guardia Real | 8,1 % | 7,0 % | 9 de 31 |
+| Asesino a Sueldo | 7,9 % | 7,0 % | Ninguna: engaña y se aparta |
+| La Arteria | 4,5 % | 4,3 % | 10 de 31 |
+| **Cazador de Élite** | 1,8 % | **2,4 %** | 9 de 31 |
+
+- **El Cazador de Élite es el único que aprieta más,** y poco: dispara, y lo que contesta no falla a quien está quieto.
+- **Quedarse quieto cargando es lo que castigan.** Te ven en medio segundo y tardan otro tanto en llegar. Si te mueves, la carga sale.
+- **Dejar que se escondan sale caro:** vuelven con el 63 % de la vida. Con el Gyo los encuentras cuando llevan el 30 %.
+- **Ganarles un choque los tumba.** Perderlo te quita un 5 %.
+- **Los de mucho menos nivel casi no te tocan:** a nivel 90, un Matón falla 83 de cada 100 golpes, y un Guardia Real, 43.
+
+**Los siete jefes también te ven cargar,** y contestan en menos de medio segundo. Así quedan sus peleas; cuánto duran y cuántas barras de vida enteras te quitan en total, que es lo que hay que curarse:
+
+| Jefe | Con el nivel justo | A plena potencia |
+|---|---|---|
+| Illumi | 65 s · 0,4 | 121 s · 2,7 |
+| Hisoka | 77 s · 1,5 | 124 s · 5,9 |
+| Razor | 72 s · 0 | 125 s · 0,9 |
+| Pouf | 99 s · 1,1 | 153 s · 4,2 |
+| Uvogin | 119 s · 1,3 | 166 s · 5,5 |
+| Neferpitou | 133 s · 2,2 | 230 s · 8,6 |
+| Meruem | 170 s · 2,5 | 201 s · 7,6 |
+
+**Razor es el más flojo de los siete:** sus pelotas avisan tanto que quien las mira no recibe casi ninguna. 🟨 No lo toco hasta que alguien juegue contra él.
+
 ## Para probar
 
 `/hxh costumbre <corta|choca|se_aparta|engana|se_cansa|manda>` mirando a alguien que pelee.

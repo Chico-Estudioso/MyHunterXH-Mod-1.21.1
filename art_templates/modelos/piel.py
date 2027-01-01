@@ -8,10 +8,16 @@ En pieles/<id>.py, una función pinta(s):
     s.paint('body jacket', lambda p: ROJO[2] if p.y < 14 else None)      None deja lo que hubiera. p.x, p.y, p.z: el punto en el modelo (derecha +x, delante -z); p.i, p.j: el píxel de esa cara; p.w, p.h: lo que mide
     s.paint('body', lambda p: p.c and aclara(p.c, 0.1))    p.c: el color que ya había, o None
     s.draw('head', 'north', 3, 6, ['.XX.', 'XooX'], {'X': '200818', 'o': luz('ff3040')})      un dibujo a mano, letra a letra. luz(): además, brilla. '': lo borra
+
+Y, si la tiene, otra función skin(s), con las mismas herramientas: pinta su skin normal de 64 × 64 (la de quien juega sin modelos 3D) y la deja en pieles/skins/<id sin _body>.png, antes que el cuerpo,
+que así puede partir de ella con s.base(). Empieza de la del autor, si está en pieles/originales/, y si no, en blanco. Con brazos de cuatro píxeles, que es lo que pide el juego.
+
+Si el personaje es nuevo de arriba abajo, no hace falta: con una función carita(s), la skin normal se calca sola del cuerpo ya pintado (calcar.py) y ahí solo se vuelve a dibujar la cara, a 8 × 8.
 """
 import fnmatch
 import importlib.util
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -213,17 +219,50 @@ class Piel:
                     yield f"{name} {face}"
 
 
+def lienzo():
+    """El cuerpo de jugador sin nada encima (lienzo.js)."""
+    canvas = HERE.parent.parent / "build/modelos/persona_4.json"
+    if not canvas.exists():
+        subprocess.run(["node", "lienzo.js", str(canvas.parent)], cwd=HERE, check=True)
+    return json.loads(canvas.read_text("utf8"))
+
+
+def skin(who, name):
+    """La skin normal, sobre el cuerpo de jugador."""
+    scale, s = pintar.SCALE, Piel(lienzo())
+    drawn = HERE / "pieles/originales" / f"{name}.png"
+    s.art[:] = np.array(Image.open(drawn).convert("RGBA")) if drawn.exists() else 0
+    s.done = s.art[..., 3] > 0
+    who.skin(s)
+    holes = list(s.holes())
+    if holes:
+        print(f"{name}, la skin: sin pintar: {', '.join(holes)}")
+    Image.fromarray(s.art).save(SKINS / f"{name}.png")
+    pintar.SCALE = scale
+
+
 def main(model, out):
     model = json.loads(Path(model).read_text("utf8"))
     sys.path.insert(0, str(HERE / "pieles"))  # para lo que comparten varios, como un uniforme
     spec = importlib.util.spec_from_file_location("piel_de", HERE / "pieles" / f"{model['id']}.py")
     who = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(who)
+    if hasattr(who, "skin"):
+        skin(who, model["id"].removesuffix("_body"))
     s = Piel(model)
     who.pinta(s)
     holes = list(s.holes())
     if holes:
         print(f"{model['id']}: sin pintar: {', '.join(holes)}")
+    if hasattr(who, "carita"):
+        import calcar
+        persona = lienzo()
+        scale, pintar.SCALE = pintar.SCALE, 1
+        t = Piel(persona)
+        t.art = calcar.calca(model, s.art, persona, t.rect)
+        who.carita(t)
+        Image.fromarray(t.art).save(SKINS / f"{model['id'].removesuffix('_body')}.png")
+        pintar.SCALE = scale
     Image.fromarray(s.art).save(out)
     Image.fromarray(s.glow).save(out.replace(".png", "_glowmask.png"))
     print(f"{model['id']}: {s.art.shape[1]}x{s.art.shape[0]}, piel")

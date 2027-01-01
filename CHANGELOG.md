@@ -100,6 +100,16 @@ Por dentro: jugando no cambia nada.
 - **En el Palacio hay una voz.** Sale por el chat cada vez que entras, y firma «???».
 - **El Primero sale más tarde,** cuando se abren las Puertas del Continente Oscuro. Y se presenta.
 
+## [0.141.2] — 2027-01-01 — La gente nueva, con su cuerpo (#368)
+
+**Todavía no salen en el juego.** Son veintinueve, de los dibujos y las skins del autor:
+
+- **Once instructores:** Machi, Kalluto, Melody, Nobunaga, Kuin Lila, Porporoncho Sharp, Quilate, Virsical, Ronoban, Sosta e Ínfernal. Falta Komonrra.
+- **Los cinco enemigos con Nen, ya con su nombre:** Yango Sergon (el que despierta contigo), Sargento Escarlata (el veterano de la mafia), Krust Goldon (el del escudo), Denkonito (el que te persigue) y Pirs Sitto (el tirador).
+- **Quienes enseñan los Hatsus de las aldeas:** Rebeka Blue, Lepre BrisaDurmiente, Ardion y Milo Lucifer.
+- **La gente de la trama:** Vispen, Mateo, Estrada, Luna Fall, Lance, Lázaro, Pablo y Ruxiona.
+- **El Primero:** una capucha vacía con dos ojos encendidos y otro de oro en el pecho. Flota.
+
 ## [0.141.1] — 2027-01-01 — Las formas de raza, con su cuerpo (#365)
 
 **Todavía no se ven en el juego:** siguen saliendo los animales de Minecraft hasta que se enganchen. [Cómo son y cómo se enganchan](docs/blockbench/FORMAS.md).
