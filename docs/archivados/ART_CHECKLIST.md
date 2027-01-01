@@ -141,6 +141,7 @@ estudiante_medicina, examiner, ging, gon, guardia_mafia, guardia_real, hisoka, i
 killua, kortopi, kurapika, leorio, mafioso_armado, maton_callejero, mercenario_elite, meruem, morel,
 neferpitou, nen_beast, netero, pairo, periodista, pouf, razor, shizuku, silva, soldado_peligroso, uvogin,
 y de `art_templates/foes`: despierta_contigo, escudo_nen, perseguidor_nen, tirador_nen, veterano_mafia.
+Del autor, las veinte `cartel_*`: los cazadores furtivos.
 *(`nen_projectile` no lleva textura: se dibuja con partículas.)*
 
 **Items (29):** los listados arriba. Resto ya correctos.

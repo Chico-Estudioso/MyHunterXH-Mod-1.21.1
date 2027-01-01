@@ -257,6 +257,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 89. **Letras de Nen** (`letter/`, [`docs/DISENO-LETRAS.md`](docs/DISENO-LETRAS.md)): una nueva es una entrada en `Glyph` con sus trazos, sin clases de Minecraft, y su rama en `LetterStrike`; los pasos, en [`AMPLIAR-EL-MOD.md`](docs/AMPLIAR-EL-MOD.md#9-una-letra-de-nen). **La nota la pone siempre el servidor** repitiendo el trazo
     (`TraceGame`). Lo que lleva escrito un objeto es su `Ink`, en su propia etiqueta. **El pergamino de guardar no pierde ni duplica nada** (`LetterTests.aScrollLosesNothing`), y el de técnica no sirve para encadenar: una recarga para todos (`Written.REST`). Un Hatsu que pida un segundo toque, abra una pantalla o deje algo en la mano lleva
     `.unwritten()` en su ficha. Mirar las líneas `LETRA` y `PERGAMINO` y las fotos `gui-letras*` y `letras-*` de la CI. Para probar: `/hxh letra [todas|trampa|escondida|olvidar]`.
+90. **Cazadores furtivos** (`squad/Poachers`, [`docs/DISENO-FURTIVOS.md`](docs/DISENO-FURTIVOS.md)): **un tipo de enemigo por papel, no uno por cara**. Una cara es una palabra en la lista de `Poachers` y su `cartel_<nombre>.png`; un papel, su línea en `ModWorldNpcs` y su clase, que hereda de `foe/Poacher` y se apunta en `Knack.of`.
+    **Hace una sola cosa, avisa y se puede evitar**: `PoacherTests` la juega con alguien que reacciona a tiempo. **Ninguno pega más que el de siempre de su nivel**, y no se cuenta nada de ellos hasta que lo diga el autor (FU1 a FU3). En las pruebas y las fotos, `id#n` pone la cara. Mirar las líneas `FURTIVO` y `ESCUADRON … de furtivos` y las fotos
+    `gente-furtivos*`, `campamento-furtivos-*` y `furtivo-*` de la CI. Para probar: `/hxh furtivos <destacamento|escuadron|compania|jefa>`.
 
 ## Estado del proyecto (traspaso de sesión)
 
