@@ -85,6 +85,8 @@ final class SiteCheck {
         TOWN.put("-valle", new Vec3[] {new Vec3(30, 55, 40), new Vec3(-4, 4, -4)});
         TOWN.put("-plaza", new Vec3[] {new Vec3(11.5, 8, 31.5), new Vec3(-3, 6, 14)});
         TOWN.put("-prensa", new Vec3[] {new Vec3(-6, 6, 8), new Vec3(0.5, 4, -2)});
+        TOWN.put("-puesto", new Vec3[] {new Vec3(-16.5, 3.2, 25), new Vec3(-20.5, 1, 19)}); // Virsical y sus agujeros
+        TOWN.put("-puerta", new Vec3[] {new Vec3(-6, 2.8, 23), new Vec3(-2.5, 1.4, 18.5)}); // Ronoban, barriendo encima de la casa de Virsical
     }
 
     private static void town(Minecraft mc) {
@@ -145,8 +147,13 @@ final class SiteCheck {
         });
         Map<String, Vec3[]> views = new LinkedHashMap<>();
         views.put("-plaza", TOWN.get("-plaza"));
-        if (kind == Calderas.Kind.TAKEN) views.put("-sotano", new Vec3[] {new Vec3(9.5, -5.6, 3.4), new Vec3(-3, -8, -6)});
-        else views.put("-prensa", TOWN.get("-prensa"));
+        if (kind == Calderas.Kind.TAKEN) {
+            views.put("-sotano", new Vec3[] {new Vec3(9.5, -5.6, 3.4), new Vec3(-3, -8, -6)});
+            views.put("-celda", new Vec3[] {new Vec3(8.6, -7.2, -2.4), new Vec3(13.5, -7.9, -3.5)});
+        } else {
+            views.put("-prensa", TOWN.get("-prensa"));
+            views.put("-horno", new Vec3[] {new Vec3(10.4, 2.6, -3.4), new Vec3(12.5, 1.5, -9.5)});
+        }
         views.forEach((name, view) -> {
             ClientCheck.then(1, () -> { if (found != null) aim(mc, view[0], view[1]); });
             ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> { if (found != null) photo(mc, "edificio-caldera-" + now + name); });

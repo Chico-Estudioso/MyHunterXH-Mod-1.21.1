@@ -60,7 +60,9 @@ public final class Meetings {
             Map.entry(Teacher.BISCUIT, BiscuitErrand::new), Map.entry(Teacher.SHIZUKU, ShizukuErrand::new), Map.entry(Teacher.KORTOPI, KortopiErrand::new),
             Map.entry(Teacher.MOREL, MorelErrand::new), Map.entry(Teacher.GING, GingErrand::new), Map.entry(Teacher.MACHI, MachiErrand::new),
             Map.entry(Teacher.KALLUTO, KallutoErrand::new), Map.entry(Teacher.NOBUNAGA, NobunagaErrand::new), Map.entry(Teacher.MELODY, MelodyErrand::new),
-            Map.entry(Teacher.KOMONRRA, KomonrraErrand::new), Map.entry(Teacher.KUIN_LILA, KuinLilaErrand::new), Map.entry(Teacher.PORPORONCHO_SHARP, PorporonchoErrand::new));
+            Map.entry(Teacher.KOMONRRA, KomonrraErrand::new), Map.entry(Teacher.KUIN_LILA, KuinLilaErrand::new), Map.entry(Teacher.PORPORONCHO_SHARP, PorporonchoErrand::new),
+            Map.entry(Teacher.QUILATE, QuilateErrand::new), Map.entry(Teacher.VIRSICAL, VirsicalErrand::new), Map.entry(Teacher.RONOBAN, RonobanErrand::new),
+            Map.entry(Teacher.SOSTA, SostaErrand::new), Map.entry(Teacher.INFERNAL, InfernalErrand::new));
 
     @FunctionalInterface
     interface Maker { Meeting make(ServerPlayer p, ServerLevel level, BlockPos at, Teacher teacher); }
@@ -145,7 +147,7 @@ public final class Meetings {
     public static void go(ServerPlayer p, Teacher t, BlockPos from) {
         INenCapability cap = NenCapabilityProvider.get(p);
         if (!canGo(cap, t)) return;
-        boolean here = t == Teacher.ILLUMI || p.level() == p.server.overworld() && Places.house(p, p.serverLevel(), from, t) != null;
+        boolean here = t == Teacher.ILLUMI || p.level() == p.server.overworld() && Places.isHome(p, p.serverLevel(), from, t);
         begin(p, cap, t, t == Teacher.ILLUMI ? p.blockPosition() : here ? from : from.relative(p.getDirection().getClockWise(), ASIDE), false);
     }
 
@@ -170,7 +172,7 @@ public final class Meetings {
             BlockPos from = p.level() == level ? p.blockPosition() : level.getSharedSpawnPos();
             long far = Math.round(Math.hypot(s.spot().getX() - from.getX(), s.spot().getZ() - from.getZ()));
             p.sendSystemMessage(tr("go", t.display(), HappeningKind.tr("wind." + Happenings.wind(from, s.spot())), far));
-            point(p, t, s.spot());
+            point(p, t, Places.way(p, t, s.spot()));
         }
         NenCapabilityProvider.sync(p);
     }
@@ -238,7 +240,9 @@ public final class Meetings {
         if (it != null) {
             if (far > see + LEAVE || it.isBroken()) drop(p);
             else it.run(p);
-        } else if (far <= see && p.serverLevel().isPositionEntityTicking(s.spot())) {
+            return;
+        }
+        if (far <= see && p.serverLevel().isPositionEntityTicking(s.spot())) {
             GOING.removeIf(m -> {
                 if (!m.owner.equals(p.getUUID())) return false;
                 m.clean();

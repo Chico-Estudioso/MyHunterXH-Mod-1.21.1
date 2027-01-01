@@ -83,6 +83,8 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
     private Lesson lesson;
     /** Es una silueta de la lección de Sombras: no se guarda, no pega y desaparece con ella. */
     private boolean shade;
+    /** Es de un pueblo que lo pone y lo recoge. */
+    private boolean lodger;
     /** Está esperando a alguien en su sitio: lo que haga lo dice su encuentro. */
     private @org.jetbrains.annotations.Nullable com.myhunterxh.mentor.meet.Meeting meeting;
     /** Tick hasta el que sigue con la rodilla en el suelo; 0 si está de pie. */
@@ -160,6 +162,9 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
     /** Vino por una llamada: se va solo y no se guarda. */
     public boolean isVisiting() { return getPersistentData().getBoolean(com.myhunterxh.phone.Visits.VISITOR); }
 
+    /** Vive en una Caldera: lo pone y lo recoge su pueblo, como a los demás de allí. */
+    public void lodge() { lodger = true; }
+
     public void setMeeting(com.myhunterxh.mentor.meet.Meeting meeting) { this.meeting = meeting; }
 
     /** Vive ahí: ni ha venido por una llamada, ni espera a nadie en concreto. */
@@ -172,7 +177,7 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
     public boolean isBusy() { return lesson != null || sparring || isMentorHostile() || isKneeling(); }
 
     @Override
-    public boolean shouldBeSaved() { return !shade && meeting == null && !isVisiting() && super.shouldBeSaved(); }
+    public boolean shouldBeSaved() { return !shade && !lodger && meeting == null && !isVisiting() && super.shouldBeSaved(); }
 
     /** Se acabó la pelea: hinca la rodilla y, al poco, se levanta como si nada. Un instructor no se muere. */
     private void kneel(ServerLevel level) {

@@ -1,10 +1,14 @@
 package com.myhunterxh.caldera;
 
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.squad.Occupation;
 import com.myhunterxh.worldgen.Calderas;
 import com.myhunterxh.worldgen.SiteDrawing;
+import com.myhunterxh.worldgen.site.CalderaPlans;
+import com.myhunterxh.worldgen.site.Site;
 import com.myhunterxh.worldgen.site.SitePen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -12,10 +16,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
@@ -34,7 +42,7 @@ final class Town {
 
     final Calderas.Spot spot;
     private final List<SiteDrawing.Person> plan;
-    private final WorldNpcEntity[] here;
+    private final Mob[] here;
     private final Repair[] repairs = new Repair[Repair.MOST];
     @Nullable Occupation band;
     @Nullable Relight works;
@@ -47,7 +55,7 @@ final class Town {
     Town(Calderas.Spot spot) {
         this.spot = spot;
         this.plan = SiteDrawing.of(spot.kind().site(), 0, 0).people.stream().filter(p -> p.name().isEmpty()).toList();
-        this.here = new WorldNpcEntity[plan.size()];
+        this.here = new Mob[plan.size()];
     }
 
     int[] headcount() { return new int[] {(int) Arrays.stream(here).filter(e -> e != null && !e.isRemoved()).count(), here.length}; }
@@ -119,6 +127,7 @@ final class Town {
 
     /** Esa parte vuelve a estar como en la encendida. Los bloques cambian poco a poco. */
     void fix(ServerLevel level, int part) {
+        if (spot.kind() == Calderas.Kind.DARK && part == CalderaPlans.FURNACES.length) empty(level);
         fate(level).fix(part);
         Fates.of(level.getServer()).setDirty();
         mend(level);
@@ -175,12 +184,15 @@ final class Town {
         for (int i = 0; i < here.length; i++) {
             SiteDrawing.Person who = plan.get(i);
             Folk folk = Folk.byId(who.who());
-            if (folk == null || held && !folk.stays()) continue;
+            Teacher teacher = folk == null ? Teacher.byId(who.who()) : null;
+            if (folk == null && teacher == null || held && folk != null && !folk.stays()) continue;
             if (here[i] != null && !here[i].isRemoved()) continue;
             if (here[i] != null && here[i].getRemovalReason() == Entity.RemovalReason.KILLED) continue; // hasta la próxima visita
-            BlockPos at = spot.at(who.x(), who.y(), who.z());
+            BlockPos at = teacher == Teacher.INFERNAL ? oven(level) : spot.at(who.x(), who.y(), who.z());
             if (!level.isPositionEntityTicking(at)) continue;
-            here[i] = place(level, folk, at, who.yaw() + 90.0F * spot.turn().ordinal());
+            if (teacher != null) dig(level, teacher);
+            float yaw = who.yaw() + 90.0F * spot.turn().ordinal();
+            here[i] = teacher != null ? lodge(level, teacher, at, yaw) : place(level, folk, at, yaw);
             if (!slowly) continue;
             level.sendParticles(ParticleTypes.HAPPY_VILLAGER, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 6, 0.3, 0.5, 0.3, 0);
             return;
@@ -205,6 +217,52 @@ final class Town {
         e.goalSelector.addGoal(4, new MoveTowardsRestrictionGoal(e, 0.6));
         level.addFreshEntity(e);
         return e;
+    }
+
+    /** Un instructor que vive ahí: está en su sitio, no se guarda y se le habla como a cualquier otro. */
+    private static Mob lodge(ServerLevel level, Teacher teacher, BlockPos at, float yaw) {
+        NenMentor e = teacher.entity().create(level);
+        if (e == null) return null;
+        e.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yaw, 0);
+        e.setYBodyRot(yaw);
+        e.setYHeadRot(yaw);
+        e.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null);
+        e.lodge();
+        e.setPersistenceRequired();
+        e.restrictTo(at, 1);
+        e.goalSelector.addGoal(4, new MoveTowardsRestrictionGoal(e, 0.6));
+        level.addFreshEntity(e);
+        return e;
+    }
+
+    /** Dónde está Ínfernal: dentro del último horno mientras está frío y, encendido, delante. */
+    BlockPos oven(ServerLevel level) {
+        int[] at = fate(level).has(CalderaPlans.FURNACES.length) ? CalderaPlans.FREE : CalderaPlans.OVEN;
+        return spot.at(at[0], at[1], at[2]);
+    }
+
+    /** En una Caldera hecha antes de que vivieran ahí no hay celda ni hueco en el horno: se abre ahora. */
+    private void dig(ServerLevel level, Teacher who) {
+        boolean cell = who == Teacher.SOSTA;
+        if (!cell && (who != Teacher.INFERNAL || fate(level).has(CalderaPlans.FURNACES.length))) return;
+        int[] seat = cell ? CalderaPlans.CELL : CalderaPlans.OVEN, box = cell ? CalderaPlans.CELL_BOX : CalderaPlans.OVEN_BOX;
+        BlockPos at = spot.at(seat[0], seat[1], seat[2]);
+        if (level.getBlockState(at).getCollisionShape(level, at).isEmpty()) return;
+        Site like = isDone(level) ? Site.CALDERA : spot.kind().site();
+        SiteDrawing.of(like, 0, 0).each((x, y, z, state) -> {
+            if (x >= box[0] && y >= box[1] && z >= box[2] && x <= box[3] && y <= box[4] && z <= box[5]) level.setBlock(spot.at(x, y, z), state.rotate(spot.turn()), Block.UPDATE_CLIENTS);
+        });
+    }
+
+    /** El último horno se vuelve a llenar: quien esté dentro sale antes. */
+    private void empty(ServerLevel level) {
+        int[] box = CalderaPlans.OVEN_BOX;
+        BlockPos out = spot.at(CalderaPlans.FREE[0], CalderaPlans.FREE[1], CalderaPlans.FREE[2]);
+        AABB in = AABB.encapsulatingFullBlocks(spot.at(box[0], box[1], box[2]), spot.at(box[3], box[4], box[5]));
+        for (LivingEntity who : level.getEntitiesOfClass(LivingEntity.class, in)) {
+            who.teleportTo(out.getX() + 0.5, out.getY(), out.getZ() + 0.5);
+            if (who instanceof NenMentor m && m.hasRestriction()) m.restrictTo(out, 1);
+        }
     }
 
     void close() {

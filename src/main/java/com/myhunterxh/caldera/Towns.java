@@ -345,6 +345,24 @@ public final class Towns {
         Fates.of(level.getServer()).forget(kind);
     }
 
+    // ── Lo que lleva hecho ────────────────────────────────────────────────────
+
+    /** ¿Está ahí de verdad? La ha hecho el terreno, o la han puesto con una orden. */
+    public static boolean isStanding(ServerLevel level, Calderas.Spot spot) { return TOWNS.containsKey(spot.kind()) || Calderas.standing(level, spot) != null; }
+
+    /** Cuántas partes hay que arreglar en esa, y cuántas lo están ya. */
+    public static int parts(Calderas.Kind kind) { return Repair.parts(kind); }
+
+    public static int fixed(ServerLevel level, Calderas.Kind kind) {
+        Fates.Fate fate = Fates.of(level.getServer(), kind);
+        int out = 0;
+        for (int part = 0; part < Repair.parts(kind); part++) if (fate.has(part)) out++;
+        return out;
+    }
+
+    /** ¿Arde ya ese horno de la apagada? */
+    public static boolean isBurning(ServerLevel level, int furnace) { return Fates.of(level.getServer(), Calderas.Kind.DARK).has(furnace + 1); }
+
     /** ¿Se ve ya en todo el pueblo lo que se ha arreglado? */
     public static boolean isSettled(ServerLevel level, Calderas.Kind kind) {
         Fates.Fate fate = Fates.of(level.getServer(), kind);

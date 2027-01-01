@@ -12,6 +12,7 @@ import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.mentor.meet.BiscuitErrand;
 import com.myhunterxh.mentor.meet.GingErrand;
+import com.myhunterxh.mentor.meet.InfernalErrand;
 import com.myhunterxh.mentor.meet.KallutoErrand;
 import com.myhunterxh.mentor.meet.KomonrraErrand;
 import com.myhunterxh.mentor.meet.KortopiErrand;
@@ -24,12 +25,18 @@ import com.myhunterxh.mentor.meet.MelodyErrand;
 import com.myhunterxh.mentor.meet.MorelErrand;
 import com.myhunterxh.mentor.meet.NobunagaErrand;
 import com.myhunterxh.mentor.meet.PorporonchoErrand;
+import com.myhunterxh.mentor.meet.QuilateErrand;
+import com.myhunterxh.mentor.meet.RonobanErrand;
 import com.myhunterxh.mentor.meet.ShizukuErrand;
+import com.myhunterxh.mentor.meet.SostaErrand;
+import com.myhunterxh.mentor.meet.VirsicalErrand;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.HunterRole;
+import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.phone.Compass;
 import com.myhunterxh.plot.Cast;
 import com.myhunterxh.prestige.Pouch;
@@ -160,6 +167,23 @@ public final class HomeErrandTests {
 
     @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
     public static void porporonchoOutside(GameTestHelper helper) { new Ink(helper, 22, null).run(); }
+
+    // Los de las Calderas, en su sitio, están en TownTests: aquí, como se montan donde no hay Caldera.
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void quilateOutside(GameTestHelper helper) { new Debt(helper, 23).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void virsicalOutside(GameTestHelper helper) { new Buried(helper, 24).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void ronobanOutside(GameTestHelper helper) { new Scraps(helper, 25).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void sostaOutside(GameTestHelper helper) { new Cage(helper, 26).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void infernalOutside(GameTestHelper helper) { new Mouths(helper, 27).run(); }
 
     // ── De principio a fin ────────────────────────────────────────────────────
 
@@ -1006,6 +1030,192 @@ public final class HomeErrandTests {
 
         @Override
         String note() { return ", " + (found + 1) + " escondites, " + waits / 20 + " s esperándole"; }
+    }
+
+    // ── Quilate ───────────────────────────────────────────────────────────────
+
+    /** Sin dinero no se le ofrece pagar; con él, sí, y lo que paga sale de su bolsillo. */
+    private static final class Debt extends Task {
+
+        private int had = -1;
+        private boolean looked;
+
+        Debt(GameTestHelper helper, int place) { super(helper, place, Teacher.QUILATE, null); }
+
+        @Override
+        boolean canFail() { return false; }
+
+        @Override
+        BlockPos lives() { return at; }
+
+        /** La última: pagar del propio bolsillo. */
+        @Override
+        int pick() { return 2; }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (!(it instanceof QuilateErrand town)) return;
+            if (!state().isAsked() || state().goal().equals("back")) {
+                if (had >= 0 && state().isAsked()) check(cap().getJenny() == had - NenConfig.COMMON.meetDebt.get(), "Ha pagado " + (had - cap().getJenny()));
+                greet(it);
+                return;
+            }
+            walk(town.owed().position(), 1.5);
+            if (!near(town.owed().position(), 2) || ticks % 10 != 0) return;
+            if (!looked) {
+                looked = true;
+                cap().addJenny(-cap().getJenny());
+                town.talk(p, town.owed());
+                StoryChoices.answer(p, StoryChoices.openTicket(p), 2);
+                check(state().goal().equals("pay") && cap().getJenny() == 0, "Sin dinero le dejan pagar");
+                return;
+            }
+            had = NenConfig.COMMON.meetDebt.get() + 50;
+            cap().addJenny(had - cap().getJenny());
+            town.talk(p, town.owed());
+        }
+    }
+
+    // ── Virsical ──────────────────────────────────────────────────────────────
+
+    /** Escucha, y va hacia donde le dicen. */
+    private static final class Buried extends Task {
+
+        private int listened;
+
+        Buried(GameTestHelper helper, int place) { super(helper, place, Teacher.VIRSICAL, null); }
+
+        @Override
+        boolean canFail() { return false; }
+
+        @Override
+        BlockPos lives() { return at; }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (!(it instanceof VirsicalErrand dig)) return;
+            if (!state().isAsked()) greet(it);
+            else if (listen(p, dig)) listened++;
+        }
+
+        @Override
+        String note() { return ", " + listened + " escuchas"; }
+    }
+
+    // ── Ronoban ───────────────────────────────────────────────────────────────
+
+    /** Llega corriendo y las asusta; después, andando. */
+    private static final class Scraps extends Task {
+
+        Scraps(GameTestHelper helper, int place) { super(helper, place, Teacher.RONOBAN, null); }
+
+        @Override
+        BlockPos lives() { return at; }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (!(it instanceof RonobanErrand sweep)) return;
+            erred |= state().tries() > 0;
+            if (!state().isAsked() || state().goal().equals("back")) greet(it);
+            else gather(p, sweep, state(), erred);
+        }
+
+        @Override
+        void gone() {
+            p.setSprinting(false);
+            check(level.getEntitiesOfClass(ItemEntity.class, AABB.of(area).inflate(12), e -> e.getItem().is(Items.IRON_NUGGET)).isEmpty(), "Quedan virutas por el suelo");
+        }
+    }
+
+    // ── Sosta ─────────────────────────────────────────────────────────────────
+
+    /** La reja no cede con la mano; con el Ren, sí. */
+    private static final class Cage extends Task {
+
+        private boolean tried;
+
+        Cage(GameTestHelper helper, int place) { super(helper, place, Teacher.SOSTA, null); }
+
+        @Override
+        boolean canFail() { return false; }
+
+        @Override
+        BlockPos lives() { return at; }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (!(it instanceof SostaErrand cage)) return;
+            if (!state().isAsked() || state().goal().equals("tell")) {
+                Vec3 out = cage.host().position().add(0, 0, -3); // desde fuera, por el hueco
+                walk(out, 0);
+                if (near(out, 0.1)) p.interactOn(cage.host(), InteractionHand.MAIN_HAND);
+                return;
+            }
+            if (ticks % 10 != 0) return;
+            if (!tried) {
+                tried = true;
+                click(cage.bar());
+                check(cage.bar() != null && state().goal().equals("free"), "La reja cede sin aura");
+                return;
+            }
+            Stances.enter(p, cap(), NenTechnique.REN);
+            click(cage.bar());
+            check(cage.bar() == null && state().goal().equals("tell"), "Con el Ren no cede");
+        }
+    }
+
+    // ── Ínfernal ──────────────────────────────────────────────────────────────
+
+    /** Enciende una y espera a que se apague; después, las tres seguidas. */
+    private static final class Mouths extends Task {
+
+        Mouths(GameTestHelper helper, int place) { super(helper, place, Teacher.INFERNAL, null); }
+
+        @Override
+        BlockPos lives() { return at; }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (!(it instanceof InfernalErrand fire)) return;
+            if (!state().isAsked() || state().goal().equals("tell")) {
+                greet(it);
+                return;
+            }
+            erred |= state().tries() > 0;
+            if (cap().getActiveTechnique() != NenTechnique.REN) Stances.enter(p, cap(), NenTechnique.REN);
+            cap().setCurrentAura(cap().getMaxAura());
+            for (int i = 0; i < fire.mouths().size(); i++) {
+                if (fire.burns(i)) {
+                    if (!erred) return; // con una basta, hasta que se apague
+                    continue;
+                }
+                Vec3 to = Vec3.atBottomCenterOf(fire.mouths().get(i));
+                walk(to, 1.6);
+                if (near(to, 1.8)) click(fire.mouths().get(i));
+                return;
+            }
+        }
+    }
+
+    /** Un tick buscándola: agachado un par de segundos y unos pasos hacia allí. True cada vez que echa a andar. */
+    static boolean listen(ServerPlayer p, VirsicalErrand dig) {
+        long beat = p.level().getGameTime() % 60;
+        p.setShiftKeyDown(beat < 45);
+        Vec3 way = dig.house().subtract(p.position()).multiply(1, 0, 1);
+        if (beat >= 45 && way.length() > 0.3) p.setPos(p.position().add(way.normalize().scale(Math.min(0.25, way.length()))));
+        p.setDeltaMovement(Vec3.ZERO);
+        return beat == 45;
+    }
+
+    /** Un tick detrás de la que tenga más cerca. */
+    static void gather(ServerPlayer p, RonobanErrand sweep, MeetState s, boolean slowly) {
+        Vec3 next = null;
+        for (int i = 0; i < s.need(); i++) if (!s.has(i) && (next == null || sweep.scrap(i).distanceTo(p.position()) < next.distanceTo(p.position()))) next = sweep.scrap(i);
+        p.setSprinting(!slowly);
+        p.setDeltaMovement(Vec3.ZERO);
+        if (next == null || slowly && sweep.areScared()) return;
+        Vec3 way = next.subtract(p.position()).multiply(1, 0, 1);
+        if (way.length() > 0.5) p.setPos(p.position().add(way.normalize().scale(slowly ? 0.2 : 0.3)));
     }
 
     // ── Reglas ────────────────────────────────────────────────────────────────

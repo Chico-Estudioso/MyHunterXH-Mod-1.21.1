@@ -49,12 +49,12 @@ public enum Teacher {
     KOMONRRA(Gate.OPEN, Trial.ERRAND, 1, LessonKind.AGUANTE, Items.HONEYCOMB),
     KUIN_LILA(Gate.OPEN, Trial.ERRAND, 1, LessonKind.PILLA, Items.BREAD),
     PORPORONCHO_SHARP(Gate.OPEN, Trial.ERRAND, 1, LessonKind.SOMBRAS, Items.INK_SAC),
-    QUILATE(Gate.OPEN, Trial.LESSONS, 1, LessonKind.OCULTO, Items.GOLD_NUGGET),
+    QUILATE(Gate.OPEN, Trial.ERRAND, 1, LessonKind.OCULTO, Items.GOLD_NUGGET),
     /** Los cuatro de las Calderas ({@code caldera/}). */
-    VIRSICAL(Gate.OPEN, Trial.LESSONS, 1, LessonKind.PILLA, Items.IRON_SHOVEL),
-    RONOBAN(Gate.OPEN, Trial.LESSONS, 1, LessonKind.DESCARGA, Items.IRON_NUGGET),
-    SOSTA(Gate.OPEN, Trial.LESSONS, 1, LessonKind.AGUANTE, Items.SHEARS),
-    INFERNAL(Gate.OPEN, Trial.LESSONS, 1, LessonKind.GOLPES, Items.COAL);
+    VIRSICAL(Gate.OPEN, Trial.ERRAND, 1, LessonKind.PILLA, Items.IRON_SHOVEL),
+    RONOBAN(Gate.OPEN, Trial.ERRAND, 1, LessonKind.DESCARGA, Items.IRON_NUGGET),
+    SOSTA(Gate.OPEN, Trial.ERRAND, 1, LessonKind.AGUANTE, Items.SHEARS),
+    INFERNAL(Gate.OPEN, Trial.ERRAND, 1, LessonKind.GOLPES, Items.COAL);
 
     /** Qué hace falta, además del rango de Cazador, para que te enseñe. */
     public enum Gate {

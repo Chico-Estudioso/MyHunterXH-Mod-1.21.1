@@ -9,6 +9,7 @@ import com.myhunterxh.mentor.meet.LeorioErrand;
 import com.myhunterxh.mentor.meet.MeetState;
 import com.myhunterxh.mentor.meet.Meeting;
 import com.myhunterxh.mentor.meet.Meetings;
+import com.myhunterxh.mentor.meet.QuilateErrand;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.phone.Compass;
 import com.myhunterxh.story.StoryChoices;
@@ -77,6 +78,17 @@ final class MeetCheck {
         }, new Vec3(0.6, 2, -4.6), new Vec3(0.9, 0.7, 0), 20);
         shot(mc, Teacher.KUIN_LILA, 6_000, 3.4, 1.5, -4.2);
         shot(mc, Teacher.PORPORONCHO_SHARP, 6_000, 2, 1.7, -3.6);
+        shot(mc, Teacher.QUILATE, 6_000, 2.2, 1.7, -3.4);
+        ask(mc, Teacher.QUILATE, () -> ClientCheck.server(p -> { // lo que le preguntan en la calle
+            StoryDialogue.clear(p);
+            asked(NenCapabilityProvider.get(p).meet(), "pay", 1);
+            NenCapabilityProvider.get(p).addJenny(5_000);
+            if (Meetings.of(p) instanceof QuilateErrand it) it.talk(p, it.owed());
+        }));
+        shot(mc, Teacher.VIRSICAL, 6_000, 2, 1.7, -3.4);
+        shot(mc, Teacher.RONOBAN, "", 6_000, s -> asked(s, "scraps", 8), new Vec3(3, 3.6, -3.4), new Vec3(-2, 0.4, 4), 60); // que le dé tiempo a andar
+        shot(mc, Teacher.SOSTA, "", 6_000, s -> asked(s, "free", 1), new Vec3(1.8, 1.9, -4.6), new Vec3(0, 1, -1), 20);
+        shot(mc, Teacher.INFERNAL, "", 18_000, s -> asked(s, "light", 3), new Vec3(3.6, 2.6, -6), new Vec3(0, 0.9, 1), 20);
         ClientCheck.then(4, () -> {
             ClientCheck.inside(mc);
             ClientCheck.server(p -> {

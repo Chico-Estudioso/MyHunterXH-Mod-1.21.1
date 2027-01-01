@@ -2,13 +2,17 @@ package com.myhunterxh.mentor.meet;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.bounty.Bounties;
+import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.hatsu.MentorRank;
+import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.story.StoryPlaces;
+import com.myhunterxh.worldgen.Calderas;
 import com.myhunterxh.worldgen.SitePiece;
 import com.myhunterxh.worldgen.SiteStructure;
+import com.myhunterxh.worldgen.site.CalderaShape;
 import com.myhunterxh.worldgen.site.Site;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,7 +21,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.StructureTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
@@ -45,9 +51,49 @@ final class Places {
             Map.entry(Teacher.MACHI, Site.TAILOR), Map.entry(Teacher.KALLUTO, Site.PAPER_SHRINE), Map.entry(Teacher.NOBUNAGA, Site.EMPTY_HALL), Map.entry(Teacher.MELODY, Site.QUIET_GLADE),
             Map.entry(Teacher.KOMONRRA, Site.BATH_HOUSE), Map.entry(Teacher.KUIN_LILA, Site.WINDMILL), Map.entry(Teacher.PORPORONCHO_SHARP, Site.PAINTED_HOUSE));
 
+    /** Y en qué Caldera, los que viven en una: su sitio, en el plano del pueblo. */
+    private record Lodging(Calderas.Kind kind, int x, int y, int z) {}
+    private static final Map<Teacher, Lodging> LODGINGS = Map.of(Teacher.VIRSICAL, new Lodging(Calderas.Kind.LIT, -21, 1, 19), Teacher.RONOBAN, new Lodging(Calderas.Kind.LIT, -3, 1, 18),
+            Teacher.SOSTA, new Lodging(Calderas.Kind.TAKEN, 13, -9, -4), Teacher.INFERNAL, new Lodging(Calderas.Kind.DARK, 12, 1, -6));
+
+    /** Quilate: a cuántos bloques se empieza a buscar su pueblo de esta semana. */
+    private static final int MOVES = 320;
+    private static final int WEEK = 7;
+
     private Places() {}
 
-    static boolean hasHome(Teacher t) { return HOMES.containsKey(t); }
+    static boolean hasHome(Teacher t) { return HOMES.containsKey(t) || LODGINGS.containsKey(t); }
+
+    /** ¿Está en su casa, y es ahí? */
+    static boolean isHome(ServerPlayer p, ServerLevel level, BlockPos near, Teacher t) { return house(p, level, near, t) != null || town(p, level, near, t) != null; }
+
+    /** La Caldera en la que vive, si es esa de ahí, está en pie y no se está probando a unos pasos. */
+    static @Nullable Calderas.Spot town(ServerPlayer p, ServerLevel level, BlockPos near, Teacher t) {
+        Lodging home = LODGINGS.get(t);
+        if (home == null || NenCapabilityProvider.get(p).meet().isClose() || Bounties.isPinned(p.getUUID())) return null;
+        Calderas.Spot spot = Calderas.known(level, home.kind);
+        return spot != null && spot.from(near.getX(), near.getZ()) <= CalderaShape.REACH && Towns.isStanding(level, spot) ? spot : null;
+    }
+
+    private static @Nullable BlockPos lodging(ServerLevel level, Lodging home) {
+        Calderas.Spot spot = Calderas.spot(level, home.kind);
+        return !Towns.isStanding(level, spot) ? null : spot.at(home.x, home.y, home.z);
+    }
+
+    /** Hacia dónde apunta la brújula: a su sitio o, si vive en una Caldera y se viene de fuera, al pie del sendero por el que se entra. */
+    static BlockPos way(ServerPlayer p, Teacher t, BlockPos at) {
+        Calderas.Spot spot = p.level().dimension() == Level.OVERWORLD ? town(p, p.serverLevel(), at, t) : null;
+        if (spot == null || spot.from(p.getX(), p.getZ()) <= CalderaShape.VALLEY) return at;
+        return spot.at(CalderaShape.MOUTHS[0][0], spot.mouths()[0], CalderaShape.MOUTHS[0][1]);
+    }
+
+    /** Cada semana, en un pueblo distinto: el que haya más cerca yendo hacia un lado, que con la semana cambia. */
+    private static @Nullable BlockPos village(ServerPlayer p, ServerLevel level, BlockPos from) {
+        long week = Bonds.today(p) / WEEK;
+        double a = (week * 2.4 + Math.floorMod(level.getSeed(), 360L)) % (Math.PI * 2);
+        BlockPos found = level.findNearestMapStructure(StructureTags.VILLAGE, from.offset((int) Math.round(Math.cos(a) * MOVES), 0, (int) Math.round(Math.sin(a) * MOVES)), REACH, false);
+        return found == null ? null : found.offset(HALF, 0, HALF);
+    }
 
     /** Su casa, si está ahí al lado y no se está probando a unos pasos. */
     static @Nullable SitePiece house(ServerPlayer p, ServerLevel level, BlockPos near, Teacher t) {
@@ -64,7 +110,9 @@ final class Places {
             boolean sede = t == Teacher.KURAPIKA && !first;
             BlockPos found = level.findNearestMapStructure(sede ? StoryPlaces.HEADQUARTERS : POST, from, REACH, false);
             if (found != null && (!first || Math.hypot(found.getX() - from.getX(), found.getZ() - from.getZ()) <= NenConfig.COMMON.meetFar.get())) at = sede ? found.offset(HALF, 0, HALF) : beside(found, t.ordinal());
-        } else if (HOMES.containsKey(t)) {
+        } else if (LODGINGS.containsKey(t)) at = lodging(level, LODGINGS.get(t));
+        else if (t == Teacher.QUILATE) at = village(p, level, from);
+        else if (HOMES.containsKey(t)) {
             BlockPos found = home(level, HOMES.get(t), from);
             if (found != null) at = found.offset(HALF, 0, HALF);
         }

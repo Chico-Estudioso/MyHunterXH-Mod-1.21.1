@@ -3,11 +3,13 @@ package com.myhunterxh.gametest;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.caldera.Folk;
 import com.myhunterxh.dimension.continent.Hollow;
+import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.village.Kin;
 import com.myhunterxh.worldgen.OldPiece;
 import com.myhunterxh.worldgen.SitePiece;
 import com.myhunterxh.worldgen.island.IslandSitePiece;
 import com.myhunterxh.worldgen.site.BridgePlan;
+import com.myhunterxh.worldgen.site.CalderaPlans;
 import com.myhunterxh.worldgen.site.Site;
 import com.myhunterxh.worldgen.site.SitePen;
 import com.myhunterxh.worldgen.site.SiteWalk;
@@ -114,10 +116,17 @@ public final class SiteTests {
             if (PLANTS.contains(block) && under != null && !IslandSitePiece.state(under).is(BlockTags.DIRT) && !under.startsWith("farmland")) wrong.add(id + ": " + block + " crece encima de " + under);
             if (!holds(plan, at, block)) wrong.add(id + ": no hay nada que sujete " + block + " en " + ((at >> 40) - 512) + "," + height(at) + "," + ((at & 0xFFFFF) - 512));
         });
-        if (people.isEmpty() && !site.buried && site != Site.FALLEN_TREE && site != Site.CALDERA_DARK) wrong.add(id + ": está vacío");
+        if (people.isEmpty() && !site.buried && site != Site.FALLEN_TREE) wrong.add(id + ": está vacío");
         if (site.isVillage()) village(site, id, plan, people, roles, wrong);
-        else wrong.addAll(SiteWalk.check(id, Math.max(wide, deep), site.buried, site.hall, plan, people));
-        if (site.isTown()) for (String role : roles) if (Folk.byId(role) == null) wrong.add(id + ": nadie sabe qué hace un " + role);
+        else {
+            // A la celda de la tomada no se llega hasta que se abre: en la encendida, que es como queda, sí.
+            int cell = site == Site.CALDERA_TAKEN ? roles.size() - 1 : -1;
+            if (cell >= 0 && !roles.get(cell).equals(Teacher.SOSTA.id)) wrong.add(id + ": falta quien está en la celda");
+            if (cell >= 0) people.removeLast();
+            if (site == Site.CALDERA || site == Site.CALDERA_DARK) people.add(CalderaPlans.CELL);
+            wrong.addAll(SiteWalk.check(id, Math.max(wide, deep), site.buried, site.hall, plan, people));
+        }
+        if (site.isTown()) for (String role : roles) if (Folk.byId(role) == null && Teacher.byId(role) == null) wrong.add(id + ": nadie sabe qué hace un " + role);
         if (site == Site.CALDERA_TAKEN && (guards.stream().filter("lead"::equals).count() != 1 || !List.of("post", "watch", "walk", "fire", "lead").containsAll(guards))) wrong.add(id + ": no se sabe quién la ocupa: " + guards);
         if (site.isTown() && site != Site.CALDERA && !chests.containsKey(SitePen.Loot.CAMP)) wrong.add(id + ": le falta el cofre");
         if (!site.isManned()) return;
