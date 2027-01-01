@@ -12,9 +12,9 @@ Son 23 de [los que pidió el autor](DISENO-BLOQUE-GRANDE.md#2--veinticuatro-hats
 
 ## Para repasarlos
 
-Qué pediste y qué cambió por el camino. **El #366 espera a tu ok.** La última columna es para ti: «sí», o lo que cambiarías.
+Qué pediste y qué cambió por el camino. ✅ **Visto bueno del autor el 2027-01-01**, para todos. Si al probarlos cambiarías alguno, apúntalo en la última columna.
 
-| Hatsu | Qué pediste | Qué cambié o se quedó fuera | ✏️ Tu ok |
+| Hatsu | Qué pediste | Qué cambié o se quedó fuera | ✏️ Lo que cambiarías |
 |---|---|---|---|
 | **Patada de remolino** | La patada especial de la Hoja | No es secreta de ninguna aldea: la aprende quien quiera | |
 | **Puños de brasa** | Quemadura que se acumula y fundir minerales | El calor tiene tope, cinco golpes. Fundir una mena gasta aura | |
