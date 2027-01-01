@@ -9,9 +9,10 @@ const LINING = ['3f0610', '6d0b1b', '9c1429', 'c5213a', 'e24656', 'ff8a88'];
 m.paint = {
     fur: ['1d060a', '330b12', '4b121b', '661b26', '842a34', 'a8454a'], face: ['14060a', '220a10', '341018', '481820', '60242b', '82383c'], ruff: ['2c0a10', '461219', '621c23', '7f2a2f', '9e4140', 'c4685c'],
     skin: ['12050a', '200911', '320d19', '481323', '641d31', '8a3347'], lining: LINING, scale: ['1a070c', '2c0c14', '40121d', '591b28', '772a36', '9c444a'], beak: ['1c0b0e', '2f1317', '4a1f23', '6c3235', '93504d', 'c48a7c'],
-    bone: ['8f8478', 'b8ab9a', 'd8ccb8', 'ebe2d2', 'f7f2e8', 'ffffff'], sonar: ['7a0e1e', 'b81c33', 'e83a4c', 'ff7a78', 'ffc2b8'], light: ['c40e2a', 'e01432', 'f01c3a', 'ff2440', 'ff5a60'], glow: ['c40e2a', 'e01432', 'f01c3a', 'ff2440', 'ff5a60'],
+    bone: ['8f8478', 'b8ab9a', 'd8ccb8', 'ebe2d2', 'f7f2e8', 'ffffff'], sonar: ['7a0e1e', 'b81c33', 'e83a4c', 'ff7a78', 'ffc2b8'], glow_cian: ['0a5f8f', '0c86bd', '12a9e0', '1cc8f5', '5fe0ff'], light: ['c40e2a', 'e01432', 'f01c3a', 'ff2440', 'ff5a60'], glow: ['c40e2a', 'e01432', 'f01c3a', 'ff2440', 'ff5a60'],
 };
 const LINED = [{ paint: 'lining', lining: true }];
+const CYAN = { paint: 'glow_cian', glow: true }; // su toque de color: solo en cosas pequeñas, y da un poco de luz
 m.bone('root', null, [0, 0, 0]);
 m.bone('hook', 'root', [0, 22.2, 0]);
 m.bone('body', 'hook', [0, 7.4, 0]);
@@ -48,19 +49,22 @@ const ear = (bone, name, at, size, o = {}) => m.plate(bone, name, at, size, 'ski
 ear('right_ear', 'right_ear_low', [0, 13.2, -2], [5, 3, 1], { i: 0.1 });
 ear('right_ear', 'right_ear_mid', [0.5, 16, -2], [4, 3, 1], { i: 0 });
 ear('right_ear', 'right_ear_inner', [1, 13.6, -2.3], [3, 5, 1], { i: -0.12, opt: { paint: 'lining', shade: -0.04 } });
-m.flat('right_ear', 'right_ear_leaf', [0.8, 13.6, -3], [1, 2, 1], 'fur', { r: [-14, 0, 0], o: [1, 14, -2.4], i: -0.16, opt: { paint: 'ruff' } });
+m.flat('right_ear', 'right_ear_leaf', [0.8, 13.6, -3], [1, 2, 1], 'light', { r: [-14, 0, 0], o: [1, 14, -2.4], i: -0.16, opt: CYAN });
 m.bone('right_ear_tip', 'right_ear', [2.6, 18.9, -1.5]);
 ear('right_ear_tip', 'right_ear_tip', [1.4, 18.8, -2], [2, 2, 1], { i: 0.02 });
 ear('right_ear_tip', 'right_ear_point', [1.9, 20.6, -2], [1, 1, 1], { i: -0.08, opt: { shade: -0.04 } });
 
 // ── Las alas ─────────────────────────────────────────────────────────────────
 m.bone('shoulders', 'body', [0, 9, -0.6]);
-require('./alas_membrana')(m, 'shoulders', [2.4, 9, -0.6], 0.68, { bite: 4, skin: -0.02 });
+require('./alas_membrana')(m, 'shoulders', [2.4, 9, -0.6], 0.68, { bite: 4, skin: -0.02, tips: CYAN });
 for (const c of m.cubes) if (/_web/.test(c.name) && /wing|quill/.test(c.name)) c.opt = { ...c.opt, zones: LINED };
 // Plegada, una capa: el hombro con su garra, el costado, la parte de atrás y, en su bisagra, la de delante, que casi se cierra sobre el pecho
 m.bone('right_shut', 'body', [3.2, 10.6, 1]);
 const cape = (bone, name, at, size, r, o, opt) => m.plate(bone, name, at, size, 'skin', { r, o, sheet: 'cape', opt: { hangs: true, shade: -0.02, zones: LINED, ...opt } });
-const rib = (bone, name, at, len, r, o) => m.plate(bone, name, at, [1, len, 1], 'beak', { r, o, i: -0.18, sheet: 'cape', opt: { shade: -0.12 } });
+const rib = (bone, name, at, len, r, o) => {
+    m.plate(bone, name, at, [1, len, 1], 'beak', { r, o, i: -0.18, sheet: 'cape', opt: { shade: -0.12 } });
+    m.flat(bone, name + '_tip', at, [1, 1, 1], 'light', { r, o, i: -0.1, sheet: 'cape', opt: CYAN });
+};
 m.box('right_shut', 'right_wrist', [2.9, 9.4, -3.8], [2, 2, 5], 'scale', { r: [10, 0, -8], o: [3.6, 10.4, 0], i: 0.05, sheet: 'cape', opt: { shade: -0.04 } });
 m.flat('right_shut', 'right_claw', [3.5, 11, -4.2], [1, 2, 1], 'bone', { r: [-24, 0, -14], o: [4, 11, -3.6], i: -0.2 });
 cape('right_shut', 'right_cape_side', [3.3, 0.9, -3.2], [1, 9, 6], [0, 0, 5], [3.8, 10, 0]);
@@ -83,7 +87,7 @@ m.bone('right_foot', 'right_leg', [1.5, 0.6, 0.2]);
 // ── El eco: dos aros que salen de la boca. Solo se ven en «echo» ─────────────
 for (const i of [1, 2]) {
     m.bone(`ring_${i}`, 'head', [0, 10.8, -7]);
-    m.plate(`ring_${i}`, `ring_${i}`, [-3, 7.8, -7.5], [6, 6, 1], 'sonar', { i: -0.3, sheet: 'ring', opt: { rings: [[i === 1 ? 0.74 : 0.8, 0.98]] } });
+    m.plate(`ring_${i}`, `ring_${i}`, [-3, 7.8, -7.5], [6, 6, 1], 'sonar', { i: -0.3, sheet: 'ring', opt: { rings: [[i === 1 ? 0.74 : 0.8, 0.98]], ...(i === 2 && { paint: 'glow_cian' }) } });
 }
 m.mirror();
 m.pack([/torso/, /wing|quill/, /cape/, /./]);

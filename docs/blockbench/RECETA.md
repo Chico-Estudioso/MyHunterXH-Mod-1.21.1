@@ -63,7 +63,7 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `cuerpo4.js` | Esqueleto de cuatro patas **por medidas**: alto de patas, largo, ancho, grueso, cuello, cabeza, cola y pies (casco, zarpa o garra) |
 | `cuatro_patas.js` | Cómo se mueve: `walk`, `run`, `idle` y los golpes. Se le pasa solo lo que cambia |
 | `tramos.js` y `por_tramos.js` | Una fila de huesos que se dobla, la ola que la recorre, el latigazo, y sus siete animaciones |
-| `alas.js` y `alas_membrana.js` | El ala derecha, de plumas o de piel. Los huesos se llaman igual, así que se mueven igual y se abren con el mismo `fan` |
+| `alas.js` y `alas_membrana.js` | El ala derecha, de plumas o de piel. Los huesos se llaman igual, así que se mueven igual y se abren con el mismo `fan`. En la de piel, `tips` pinta la punta de cada dedo de otro color |
 | `alas_fuego.js` | El ala que arde: los huesos de `alas.js` y, además, `right_ember_1` a `_5`, las puntas sueltas de las cinco plumas largas |
 | `tentaculos.js` | Brazos en corro que cuelgan de un cuerpo. Se dice dónde apoya cada uno y salen los giros, así que no patinan (`planted`), o se les da la forma a mano (`fixed`) |
 | `brazos.js` | Un brazo con codo. Se dice dónde está la mano y hacia dónde apunta lo que lleva, contado desde el suelo, y el codo sale solo aunque el cuerpo se doble. Lo estrena Tizne con su martillo |
@@ -111,7 +111,7 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | El puño por su raíl, en `form_frame_mueve.js` | Algo que sale disparado de un brazo y vuelve. En la postura, `ext: [derecho, izquierdo]`; para soltarlo, el hueso se encoge y el juego lo dibuja aparte |
 | El lomo con alguien encima, en `form_wolf_mueve.js` y `form_orca_mueve.js` | Un hueso `seat` donde menos se mueve el cuerpo, y el paso hecho para no sacudir a quien va ahí. Cuánto se mueve: `node donde.js form_wolf run seat 1` |
 | `hull`, `rod`, `grille` y `hazard`, en `pintar.py` | Chapa remachada con uso, barra pulida, rejilla y rayas de peligro |
-| `zones` y `paint`, en las opciones de `pintar.py` | Una zona de la pieza con otro color: el morro más claro, la pata negra por abajo. Con `lining`, solo la cara que mira hacia dentro: el forro de una capa |
+| `zones` y `paint`, en las opciones de `pintar.py` | Una zona de la pieza con otro color: el morro más claro, la pata negra por abajo. Con `lining`, solo la cara que mira hacia dentro: el forro de una capa. Con `slash`, franjas que nacen arriba, caen inclinadas y se afilan, y siguen de un cubo a otro: las de la orca |
 | `hangs`, en las opciones de `pintar.py` | Piel plegada que cuelga, con sus pliegues. Las alas cerradas del murciélago |
 
 **Se reutilizan el esqueleto y la base del movimiento. Nunca la silueta ni el golpe.** El Pegaso sale de `cuatro_patas.js` sin cambiarle nada: si se toca ese archivo, su `.json` tiene que

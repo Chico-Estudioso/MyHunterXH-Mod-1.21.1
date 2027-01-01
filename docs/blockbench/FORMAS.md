@@ -11,9 +11,9 @@ El cuerpo en el que se transforma quien juega, según su raza. Lo que se pidió 
 | El cuervo | `form_crow` | 0,5 | Aprobado por el autor (2027-01-01) 🔀 |
 | El Armazón | `form_frame` | 0,5 | Aprobado por el autor (2027-01-01) 🔀 |
 | Rampage | `form_rampage` | 0,5 | Aprobado por el autor (2027-01-01) 🔀. De lejos parece una araña, y así se queda: lo que lo hace un monstruo es la textura, muy hostil |
-| El lobo | `form_wolf` | 1 | Hecho 🔀, con los cambios que pidió el autor: más rojizo, más cabreado y las patas negras por abajo |
-| La orca | `form_orca` | 1 | Hecha 🔀, a falta de su visto bueno |
-| El murciélago | `form_bat` | 0,5 | Hecho 🔀, a falta de su visto bueno |
+| El lobo | `form_wolf` | 1 | Aprobado por el autor (2027-01-01) 🔀, con sus cambios: más rojizo, más cabreado y las patas negras por abajo |
+| La orca | `form_orca` | 1 | Hecha 🔀. Le gusta al autor; con las franjas moradas que pidió, a falta de que las vea |
+| El murciélago | `form_bat` | 0,5 | Hecho 🔀. Le gusta al autor; con los toques cian que pidió, a falta de que los vea |
 
 Los de 0,5 están hechos al doble, para que la textura tenga el doble de detalle. El centro de todos, en los pies de quien juega.
 
@@ -126,7 +126,7 @@ Rojizo, con las patas negras por abajo y mal genio. Más bajo y más largo que e
 
 ![La orca, por los cuatro lados y con sus seis animaciones. Dibujo de Blockbench](../img/modelo-form-orca.png)
 
-Un torpedo blanco y negro de 4,2 bloques. Nada con el cuerpo entero y de arriba abajo, como las ballenas.
+Un torpedo blanco y negro de 4,2 bloques, con franjas moradas que nacen en el lomo y se afilan hacia la panza, y dos que cruzan la aleta. Nada con el cuerpo entero y de arriba abajo, como las ballenas.
 
 | Animación | Dura | Para qué |
 |---|---|---|
@@ -147,7 +147,7 @@ Un torpedo blanco y negro de 4,2 bloques. Nada con el cuerpo entero y de arriba 
 
 ![El murciélago, por los cuatro lados y con sus siete animaciones. Dibujo de Blockbench](../img/modelo-form-bat.png)
 
-Rojo oscuro, con orejas enormes, los ojos encendidos y dos colmillos. Plegadas, las alas son una capa con el forro rojo. En ninguna animación pasa de 0,7 bloques de alto.
+Rojo oscuro, con orejas enormes, los ojos encendidos y dos colmillos. El azul cian va solo en cosas pequeñas, y da luz: la punta de los dedos del ala, la hoja de dentro de la oreja y el segundo anillo del eco. Plegadas, las alas son una capa con el forro rojo. En ninguna animación pasa de 0,7 bloques de alto.
 
 | Animación | Dura | Para qué |
 |---|---|---|

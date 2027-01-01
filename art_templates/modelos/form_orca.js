@@ -7,13 +7,16 @@ const m = new Model('form_orca', [288, 224]);
 m.paint = {
     whale: ['0a0c13', '131722', '1d2331', '2a3244', '3d475c', '5b6a82'], pale: ['a9b8c7', 'd2dce5', 'eaf0f4', 'f8fafb', 'ffffff', 'ffffff'], saddle: ['1c242f', '2b3542', '3d4a5a', '52627a', '6b7c92', '8b9bae'],
     pleat: ['8997a8', 'aebac7', 'cfd8e0', 'e6ecf1', 'f5f8fa', 'ffffff'], maw: ['2a0f16', '5c2530', '8a3f4c', 'b0616c', 'd08d94', 'ecc0c2'], skin: ['5c2530', '8a3f4c', 'b0616c', 'c97c86', 'e0a3a8', 'f0c8c8'], beak: ['05070b', '0b0e14', '141924', '202836', '36425a', '566a8a'],
-    bone: ['8f8a78', 'b8b29c', 'd8d3bf', 'ebe7d8', 'f7f4ea', 'ffffff'], water: ['3f8fb8', '66b3d2', '92d0e4', 'bde6f1', 'e0f5f9', 'ffffff'], light: ['1c6f7c', '36a8ae', '62d8d2', 'a4faec', 'e6fffa'], glow: ['1c6f7c', '36a8ae', '62d8d2', 'a4faec', 'e6fffa'],
+    violet: ['2e1657', '4a2390', '6a35c0', '8a55dc', 'ab7df0', 'd0b2ff'], bone: ['8f8a78', 'b8b29c', 'd8d3bf', 'ebe7d8', 'f7f4ea', 'ffffff'], water: ['3f8fb8', '66b3d2', '92d0e4', 'bde6f1', 'e0f5f9', 'ffffff'], light: ['1c6f7c', '36a8ae', '62d8d2', 'a4faec', 'e6fffa'], glow: ['1c6f7c', '36a8ae', '62d8d2', 'a4faec', 'e6fffa'],
 };
 const Y = 8;
-// El dibujo de una orca, de una vez para todo el cuerpo: la panza blanca, el brazo blanco que sube por el costado, la mancha de detrás del ojo y la silla gris tras la aleta
+// Las franjas moradas: nacen en el lomo, caen hacia atrás y se afilan antes de llegar al blanco. Cada una con su largo: [z, arriba, abajo, ancho]
+const SLASH = { paint: 'violet', lean: 24, slash: [[-20.5, 13.4, 9.6, 1.6], [-12.6, 15, 8.6, 1.9], [-4.6, 15, 5.4, 2.2], [-0.8, 15, 7.4, 1.7], [3, 15, 9, 1.5], [13.4, 13.6, 8.6, 2], [17.6, 13, 7.2, 1.7], [22.6, 12, 6.6, 1.6], [26.4, 11.5, 6.6, 1.3]] };
+// El dibujo de una orca, de una vez para todo el cuerpo: la silla gris tras la aleta, la panza blanca y el brazo blanco que sube por el costado
 const ZONES = [
+    { paint: 'saddle', oval: [6.6, 13.6, 4.6, 2.6, -14], above: true }, SLASH,
     { paint: 'pale', under: [[-30, 6.6], [-25, 5.2], [-20, 4.3], [-13, 3.6], [-6, 2.6], [1, 2.8], [6, 4], [12, 4.4], [18, 5], [24, 5.6], [34, 6]] },
-    { paint: 'pale', oval: [10.5, 6.2, 8, 2.3, 17] }, { paint: 'saddle', oval: [6.6, 13.6, 4.6, 2.6, -14], above: true },
+    { paint: 'pale', oval: [10.5, 6.2, 8, 2.3, 17] },
 ];
 const HIDE = (shade = 0) => ({ shade, zones: ZONES }), DARK = (shade = 0) => ({ shade });
 // Un tramo redondo: uno ancho y bajo, otro estrecho y alto y el de en medio. Con tres ya no se ve la caja
@@ -53,7 +56,7 @@ for (let i = 0; i < 4; i++) {
 
 // ── La aleta del lomo: un filo tumbado por delante y otro casi recto por detrás. Con una mella: no es la primera vez que pelea ─
 m.bone('dorsal', 'body', [0, Y + 6.4, -3]);
-[[11, 4, 32, -6.6], [8, 4, 10, -2.6], [5, 3, 4, 0]].forEach(([h, len, lean, z], i) => m.box('dorsal', `dorsal_${i + 1}`, [-1, Y + 5.4, z], [2, h, len], 'whale', { i: [0.1, -0.1, -0.2][i], r: [lean, 0, 0], o: [0, Y + 5.6, z + len / 2], sheet: 'fins', opt: DARK(0.02 * i) }));
+[[11, 4, 32, -6.6], [8, 4, 10, -2.6], [5, 3, 4, 0]].forEach(([h, len, lean, z], i) => m.box('dorsal', `dorsal_${i + 1}`, [-1, Y + 5.4, z], [2, h, len], 'whale', { i: [0.1, -0.1, -0.2][i], r: [lean, 0, 0], o: [0, Y + 5.6, z + len / 2], sheet: 'fins', opt: { shade: 0.02 * i, zones: [[-4, 16.4], [-2, 20.2]].map(([z, y]) => ({ paint: 'violet', oval: [z, y, 9, 0.85, -26] })) } }));
 m.bone('seat', 'body', [0, Y + 7, -10]);
 // Los remos: cortos, anchos y redondos
 m.bone('right_fin', 'body', [5.6, Y - 4, -9], [0, 26, -18]);

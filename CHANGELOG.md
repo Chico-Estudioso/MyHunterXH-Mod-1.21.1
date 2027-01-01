@@ -35,8 +35,8 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **El Armazón,** de los autómatas: una máquina pesada que se hunde a cada paso y que mira antes con la luz que con la cabeza. Los puños salen por un raíl; uno se va volando y vuelve. Abre el pecho y suelta el rayo del núcleo, o se cierra detrás de dos escudos.
 - **Rampage,** de los caníbales: encorvado, media cara de hueso, un ojo encendido y seis mollogones que no paran. Corriendo le llevan cuatro, como a una araña.
 - **El lobo:** rojizo, con las patas negras y mal genio. Vigila, gruñe, olfatea el suelo y aúlla. Corre con el lomo casi llano, que lleva a alguien encima.
-- **La orca:** nada con todo el cuerpo, salta fuera del agua y suelta el chorro. En tierra se queda varada y lo intenta.
-- **El murciélago:** cuelga envuelto en sus alas como en una capa, vuela a tirones y lanza su eco en anillos, también volando.
+- **La orca:** blanca y negra, con franjas moradas por el lomo y la aleta. Nada con todo el cuerpo, salta fuera del agua y suelta el chorro. En tierra se queda varada y lo intenta.
+- **El murciélago:** rojo oscuro, con toques de azul cian que dan luz. Cuelga envuelto en sus alas como en una capa, vuela a tirones y lanza su eco en anillos, uno rojo y otro cian, también volando.
 - **Arreglado:** El Corazón Escarlata, La Arteria, La Vena, Polo y El Forzado daban una vuelta entera a la muñeca en algún gesto, al hablar, al lanzar o al caer. Ahora la mano va derecha a su sitio.
 
 ## [0.140.0] — En preparación — El Corazón Carmesí, los Guardianes, la máquina de la Caldera y los doce de la serie, con su cuerpo (#363)

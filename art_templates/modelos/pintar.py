@@ -205,6 +205,7 @@ def zone(cube, face, p):
         {"paint": "pale", "under": [[z, y], …]}                      por debajo de esa línea, que va de delante atrás
         {"paint": "lining", "lining": true}                          el forro de un ala o de una capa: la cara que mira hacia dentro o hacia abajo
         {"paint": "pale", "oval": [z, y, largo, alto, grados]}       un óvalo en los costados; con grados, sube hacia atrás. above: también por arriba, mirando solo lo que se aleja en z y en x
+        {"paint": "violet", "slash": [[z, arriba, abajo, ancho], …], "lean": grados}  franjas que nacen arriba, caen inclinadas hacia atrás y se afilan hasta abajo; cruzan el lomo
     """
     o, a = cube.get("origin") or [0, 0, 0], math.radians((cube.get("rot") or [0, 0, 0])[0])
     x, y, z = (cube["from"][k] + p[k] for k in range(3))
@@ -220,6 +221,9 @@ def zone(cube, face, p):
             k = next((i for i in range(1, len(line)) if z <= line[i][0]), len(line) - 1)
             (z0, y0), (z1, y1) = line[k - 1], line[k]
             inside = face != "up" and y < y0 + (y1 - y0) * max(0.0, min(1.0, (z - z0) / (z1 - z0))) + rough
+        elif "slash" in spot:
+            lean = math.tan(math.radians(spot.get("lean", 0)))
+            inside = face != "down" and any(y > low and abs(z - at - (top - min(y, top)) * lean) < wide / 2 * min(1.0, (y - low) / (top - low) * 1.7) for at, top, low, wide in spot["slash"])
         else:
             cz, cy, rz, ry, turn = spot["oval"]
             b = math.radians(turn)
