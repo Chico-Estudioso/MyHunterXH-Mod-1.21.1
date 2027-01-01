@@ -72,7 +72,7 @@ public final class Tricks {
     // ── Elegir ────────────────────────────────────────────────────────────────
 
     /** Abre la pantalla donde se elige cómo sale ese Hatsu. Siempre false: abrirla no cuesta nada. */
-    static boolean open(ServerPlayer p, String id) {
+    public static boolean open(ServerPlayer p, String id) {
         TrickState state = NenCapabilityProvider.get(p).tricks();
         CompoundTag tag = state.save();
         tag.remove("parcel");
