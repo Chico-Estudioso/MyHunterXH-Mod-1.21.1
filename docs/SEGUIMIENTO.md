@@ -1203,6 +1203,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Comprobado fuera del juego:** nada suelto ni hundido, cada golpe a la hora del código y todas las medidas del encargo.
 - **Una cosa para el autor:** el lobo es ahora rojizo y la piel de quien es de su raza sigue marrón. Ya no van a juego.
 - **Falta:** el visto bueno del lobo, la orca y el murciélago, y engancharlos, que es de la otra sesión. **Nadie los ha visto en el juego:** T561 a T566.
+- **Las muñecas del Corazón Carmesí:** al pasar `giros.py` a todo el mod salieron 33 vueltas de más en manos, brazos y el portasueros de cinco cuerpos que ya están en `main` (#363, sin enganchar): El Corazón, La Arteria, La Vena, Polo y El Forzado. Quitadas desde `jefe.js`, y quedan cero. Los demás jefes y las formas salen idénticos. Miradas en Blockbench; en el juego, no.
 
 ### 2027-01-01 — Rampage, vestido (#365)
 

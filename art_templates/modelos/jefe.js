@@ -16,6 +16,9 @@ const DEG = 180 / Math.PI, STEP = 0.05, NONE = [0, 0, 0], SPOTS = ['root', 'righ
 const len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), turn = (a, b) => Math.atan2(-(b[1] - a[1]), a[0] - b[0]); // 0 si cuelga recto, + hacia delante
 const rot = (...k) => ({ rotation: keys(...k) }), pos = (...k) => keys(...k);
 
+// Un brazo llevado a un sitio puede salir escrito de dos maneras (355 y -5), y pasar de una a otra es dar la vuelta entera: aquí se quita. Lo mide giros.py
+const straight = out => { for (const b in out) if (/_(arm|forearm|hand)$|^staff$/.test(b) && Array.isArray(out[b].rotation)) out[b] = { ...out[b], rotation: s.unspun(out[b].rotation) }; };
+
 // toe, heel: lo que hay del tobillo a la punta y al talón. heel_low: lo bajo que queda el talón, si va a levantar mucho la punta (sentarse con las piernas estiradas). rise: a qué altura está el tobillo. sway: lo que se inclinan las piernas si la cadera se va de lado
 // own: { wings: [0, 0, 0] }: algo que se dice en la postura y que dress traduce a huesos; aquí, cómo está si no se dice
 // stance: { wide, toes }: de pie con las piernas abiertas. wide, lo que se aparta cada pie de debajo de su cadera; toes, lo que mira hacia fuera, en grados. Aunque la cadera baje o se vaya de lado, cada pie sigue en su sitio y plano
@@ -86,6 +89,7 @@ module.exports = ({ hip: HIP, knee: KNEE, ankle: ANKLE, toe: TOE = 13.5, heel: H
         }
         if (dress) dress(out, times, { length, loop, name });
         if (TAIL) tail(out, times);
+        straight(out);
         m.animations[name] = { length, loop, bones: slim(out) };
     };
 
@@ -294,7 +298,7 @@ module.exports.held = (m, bone, { hand = 'right', rest = [13, 44, -10], up = [0,
             names.forEach((b, i) => { out[b] = { ...out[b], rotation: all[i] }; });
         }
     };
-    const all = names => { for (const name of names) { const a = m.animations[name], times = d.every(0, a.length, STEP); dress(a.bones, times); Object.assign(a.bones, Object.fromEntries(Object.entries(module.exports.grip(hand, 'fist')).map(([b, r]) => [b, { rotation: [[0, r]] }]))); } };
+    const all = names => { for (const name of names) { const a = m.animations[name], times = d.every(0, a.length, STEP); dress(a.bones, times); straight(a.bones); Object.assign(a.bones, Object.fromEntries(Object.entries(module.exports.grip(hand, 'fist')).map(([b, r]) => [b, { rotation: [[0, r]] }]))); } };
     // Cómo queda girado el palo suelto, con la punta hacia U y su delante hacia F: para staff_turn, si se le cae (shed, en donde.js). was: el giro de antes, para que no dé la vuelta por el otro lado
     const turn = (U, F, was = NONE) => { const u = V.unit(U), f = V.unit(V.less(F, u.map(x => x * V.dot(u, F)))), x = V.cross(f, u); return like(s.euler([0, 1, 2].map(i => [x[i], -f[i], -u[i]])), was).map(v => +v.toFixed(1)); };
     return { own, dress, all, turn };

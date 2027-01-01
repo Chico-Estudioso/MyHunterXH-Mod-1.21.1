@@ -56,7 +56,7 @@ const road = (p, q) => {
     for (let i = 1; i <= 16; i++) { const now = matrix(p.map((v, j) => v + (q[j] - v) * i / 16)); n += apart(was, now); was = now; }
     return n;
 };
-const lost = (p, q) => road(p, q) > apart(matrix(p), matrix(q)) + 30;
+const lost = (p, q, more = 30) => road(p, q) > apart(matrix(p), matrix(q)) + more;
 const nearest = (r, was) => {
     const near = v => v.map((x, j) => x - 360 * Math.round((x - was[j]) / 360)), a = near(r), b = near([r[0] + 180, 180 - r[1], r[2] + 180]);
     return road(was, b) < road(was, a) - 1 ? b : a;
@@ -72,11 +72,11 @@ const CURVES = {
     linear: k => k, easeInQuad: k => k * k, easeOutQuad: k => k * (2 - k), easeInOutSine: k => (1 - Math.cos(Math.PI * k)) / 2, easeInOutQuad: k => k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) ** 2,
     easeInCubic: k => k ** 3, easeOutCubic: k => 1 - (1 - k) ** 3, easeOutBack: k => 1 + 2.70158 * (k - 1) ** 3 + 1.70158 * (k - 1) ** 2,
 };
-const steady = (rotation, still) => {
+const steady = (rotation, still, start = still) => {
     const full = rotation.map(([t, r, e]) => [t, r.map((v, j) => v + still[j]), e]), first = full[0][1], last = full[full.length - 1][1], off = v => v.some((x, j) => Math.abs(x - still[j]) > 190);
     if (!off(first) && !off(last) && !full.some((k, i) => i && lost(full[i - 1][1], k[1]))) return rotation;
     const out = [];
-    let was = still;
+    let was = start;
     full.forEach(([t, r, e], i) => {
         const to = nearest(r, was);
         if (i && lost(was, to)) {
@@ -97,6 +97,15 @@ const steady = (rotation, still) => {
     return out.map(([t, r, e]) => [round(t, 3), less(r, still), e]);
 };
 
+// Lo mismo para una pista suelta, la de un brazo que se lleva a un sitio. Solo toca la que da una vuelta de más, y empieza y acaba escrita como estaba: lo de antes y lo de después ya casan con eso
+const unspun = track => {
+    if (track[0][1].some(v => Math.abs(v) > 340)) track = track.map(([t, r, e]) => [t, r.map((v, j) => v - 360 * Math.round(track[0][1][j] / 360)), e]); // empieza una vuelta más allá: se cuenta desde la de siempre
+    if (!track.some((k, i) => i && k[0] - track[i - 1][0] > 0.002 && lost(track[i - 1][1], k[1], 60))) return track; // 60, como giros.py
+    const out = steady(track, [0, 0, 0], track[0][1]), [t, end] = track[track.length - 1];
+    if (out[out.length - 1][1].some((v, j) => Math.abs(v - end[j]) > 90)) out.push([t, end]);
+    return out;
+};
+
 const poses = (list, sign, rest, keys, base = () => [0, 0, 0]) => {
     const still = angles(sign, rest), out = Object.fromEntries(list.map(b => [b, { rotation: [] }]));
     for (const [t, headings, curve] of keys) angles(sign, headings, base(t)).forEach((r, i) => out[list[i]].rotation.push([round(t, 3), less(r, still[i]), curve]));
@@ -112,4 +121,4 @@ const flow = (list, sign, rest, length, at, { turns = 1, base = () => [0, 0, 0],
 // De unos rumbos a otros: k = 0, los primeros; 1, los segundos.
 const mix = (a, b, k) => a.map((v, i) => v.map((x, j) => x + ((b[i][j] || 0) - x) * k));
 
-module.exports = { build, poses, flow, mix, names, angles, matrix, under, euler };
+module.exports = { build, poses, flow, mix, names, angles, matrix, under, euler, unspun };
