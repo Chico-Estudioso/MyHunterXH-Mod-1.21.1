@@ -6,6 +6,8 @@ import com.myhunterxh.entity.MafiaBossEntity;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.happening.Talk;
+import com.myhunterxh.heist.Crew;
+import com.myhunterxh.heist.Heists;
 import com.myhunterxh.mission.Missions;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -77,6 +79,11 @@ public final class Garrison extends Band implements Ground {
     @Override boolean isFoe(Player p) { return stance(p) == Stance.FOE; }
     public Faction holder() { return memory.holder; }
     public boolean isWon() { return memory.won; }
+    public ServerLevel level() { return level; }
+    /** ¿Ya se han llevado lo que guardaban? */
+    public boolean isEmptied() { return stash.taken; }
+    /** A cuántos bloques está de su borde. */
+    public double far(Entity e) { return layout.farFrom(e); }
 
     /** Lo que piensan de él. Quien va con alguien a malas está a malas también, mientras vayan juntos. */
     public Stance stance(Player p) {
@@ -84,6 +91,8 @@ public final class Garrison extends Band implements Ground {
     }
 
     private Stance own(ServerPlayer p) {
+        // A quien viene a robar ni se le pide peaje ni se le avisa: o lo ven, o no lo ven.
+        if (Heists.isHere(p, at())) return Heists.isHunted(p, at()) ? Stance.FOE : Stance.PAID;
         if (memory.foes.contains(p.getUUID())) return Stance.FOE;
         Stance known = opinion(memory.holder, NenCapabilityProvider.get(p));
         return known == Stance.STRANGER && memory.paid.contains(p.getUUID()) ? Stance.PAID : known;
@@ -160,6 +169,29 @@ public final class Garrison extends Band implements Ground {
         return null;
     }
 
+    /** A cuántos bloques está el más cercano de los que lo ven, que no le quita ojo; o -1 si no lo ve nadie. */
+    public double spots(ServerPlayer p) {
+        double near = -1;
+        for (Soldier s : soldiers) {
+            if (!s.stands() || !notices(s, p)) continue;
+            double far = s.npc.distanceTo(p);
+            if (s.npc.getTarget() == null) s.npc.getLookControl().setLookAt(p, 30, 30);
+            if (near < 0 || far < near) near = far;
+        }
+        return near;
+    }
+
+    /** Ya no se acuerdan de él: vuelven a lo suyo. */
+    public void forgets(ServerPlayer p) {
+        for (Soldier s : soldiers) if (s.stands() && s.npc.getTarget() == p) {
+            s.npc.setTarget(null);
+            s.awake = s.strikes = false;
+            rest(s);
+        }
+        calm();
+        stances.clear();
+    }
+
     /** A quien no conocen: fuera le piden que pague, y dentro le dan unos segundos para irse. Si nadie lo ve, nadie dice nada. */
     private void gate() {
         for (ServerPlayer p : level.players()) {
@@ -204,6 +236,11 @@ public final class Garrison extends Band implements Ground {
     @Override
     boolean struck(ServerPlayer p) {
         if (stance(p) == Stance.FOE) return true;
+        if (Heists.isHere(p, at())) {
+            Heists.blow(p, at());
+            offend(p);
+            return true;
+        }
         long now = level.getGameTime(), first = slips.getOrDefault(p.getUUID(), -FORGIVEN - 1L);
         if (now - first > FORGIVEN) {
             slips.put(p.getUUID(), now);
@@ -218,7 +255,10 @@ public final class Garrison extends Band implements Ground {
     @Override
     void lost(Soldier s) {
         memory.down.add(soldiers.indexOf(s));
-        if (s.npc != null && !s.npc.isAlive() && s.npc.getLastHurtByMob() instanceof ServerPlayer p && stance(p) != Stance.FOE) offend(p);
+        if (s.npc != null && s.npc.getLastHurtByMob() instanceof ServerPlayer p) {
+            Heists.fell(p, at());
+            if (!s.npc.isAlive() && stance(p) != Stance.FOE) offend(p);
+        }
         changed();
     }
 
@@ -238,7 +278,7 @@ public final class Garrison extends Band implements Ground {
     boolean talk(ServerPlayer p, WorldNpcEntity npc) {
         Stance stance = stance(p);
         // Quien manda en una familia tiene lo suyo que ofrecer.
-        if (memory.won || stance == Stance.FOE || npc.getTarget() != null || of(npc) == null || npc instanceof MafiaBossEntity && memory.holder.vouches(NenCapabilityProvider.get(p))) return false;
+        if (memory.won || stance == Stance.FOE || Heists.isHere(p, at()) || npc.getTarget() != null || of(npc) == null || npc instanceof MafiaBossEntity && memory.holder.vouches(NenCapabilityProvider.get(p))) return false;
         npc.getLookControl().setLookAt(p);
         INenCapability cap = NenCapabilityProvider.get(p);
         PacketDistributor.sendToPlayer(p, new OpenGroundPacket(npc.getId(), layout.place(), memory.holder, stance, toll(cap), cap.getJenny(), memory.holder.reputation(cap), memory.gifted.contains(p.getUUID())));
@@ -279,7 +319,8 @@ public final class Garrison extends Band implements Ground {
     public boolean opens(ServerPlayer p, BlockPos pos) {
         boolean waiting = stash.isWaiting(pos);
         if (!waiting && !stash.isFound(pos)) return false;
-        if (!memory.won && stance(p) != Stance.FOE && sees(p) != null) {
+        boolean heist = Heists.isHere(p, at());
+        if (!memory.won && !heist && stance(p) != Stance.FOE && sees(p) != null) {
             if (warned.add(p.getUUID())) {
                 p.displayClientMessage(tr("not_yours"), true);
                 return true;
@@ -288,8 +329,10 @@ public final class Garrison extends Band implements Ground {
         }
         if (!waiting) return false;
         boolean guarded = soldiers.stream().anyMatch(s -> s.stands() && s.spot.closerThan(pos, 20));
-        stash.fill(p, layout.place().spoil, value(p) * (guarded ? NenConfig.COMMON.squadStolen.get() : 1.0), guarded);
-        if (guarded) p.displayClientMessage(tr("stolen"), true);
+        boolean half = guarded && !Heists.brings(p, at(), Crew.TINO);
+        stash.fill(p, layout.place().spoil, value(p) * (half ? NenConfig.COMMON.squadStolen.get() : 1.0), guarded);
+        if (half) p.displayClientMessage(tr("stolen"), true);
+        Heists.opened(p, level, at(), pos, guarded);
         changed();
         return false;
     }

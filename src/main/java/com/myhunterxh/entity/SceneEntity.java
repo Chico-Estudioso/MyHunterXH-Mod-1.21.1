@@ -57,6 +57,13 @@ public abstract class SceneEntity extends WorldNpcEntity {
     /** Sin las técnicas corrientes de su tipo: su Nen es otra cosa, y la cuenta su escena. */
     public void plain() { goalSelector.removeAllGoals(g -> g instanceof NenCombatGoal); }
 
+    /** Solo pelea con quien se le diga. */
+    public void calm() {
+        focus();
+        targetSelector.removeAllGoals(g -> true);
+        setTarget(null);
+    }
+
     /** Ni pelea por su cuenta: se mueve y pega cuando se le diga. */
     public void alone() {
         goalSelector.removeAllGoals(g -> true);

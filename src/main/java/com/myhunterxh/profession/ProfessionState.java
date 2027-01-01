@@ -4,6 +4,7 @@ import java.util.EnumMap;
 import java.util.Map;
 import com.myhunterxh.bounty.BountyState;
 import com.myhunterxh.dossier.DossierState;
+import com.myhunterxh.heist.HeistState;
 import com.myhunterxh.lost.LostState;
 import com.myhunterxh.plot.Plot;
 import com.myhunterxh.plot.PlotState;
@@ -30,6 +31,8 @@ public final class ProfessionState {
     private final DossierState dossier = new DossierState();
     /** A quién está buscando, si es de Buscador, y a quién ha encontrado. */
     private final LostState lost = new LostState();
+    /** El golpe que lleva entre manos, si es de Forajido, y los que ha dado. */
+    private final HeistState heist = new HeistState();
     /** Por dónde va en la trama de cada una. */
     private final Map<Plot, PlotState> plots = new EnumMap<>(Plot.class);
 
@@ -39,6 +42,7 @@ public final class ProfessionState {
     public BountyState bounty() { return bounty; }
     public DossierState dossier() { return dossier; }
     public LostState lost() { return lost; }
+    public HeistState heist() { return heist; }
     public PlotState plot(Plot which) { return plots.computeIfAbsent(which, w -> new PlotState()); }
 
     /** Suma uno, y dice si con ese se completa la cuenta. */
@@ -68,6 +72,7 @@ public final class ProfessionState {
         tag.put("bounty", bounty.save());
         tag.put("dossier", dossier.save());
         tag.put("lost", lost.save());
+        tag.put("heist", heist.save());
         CompoundTag told = new CompoundTag();
         plots.forEach((plot, s) -> told.put(plot.id(), s.save()));
         tag.put("plots", told);
@@ -91,6 +96,7 @@ public final class ProfessionState {
         bounty.load(tag.getCompound("bounty"));
         dossier.load(tag.getCompound("dossier"));
         lost.load(tag.getCompound("lost"));
+        heist.load(tag.getCompound("heist"));
         plots.clear();
         CompoundTag told = tag.getCompound("plots");
         for (Plot plot : Plot.values()) if (told.contains(plot.id())) plot(plot).load(told.getCompound(plot.id()));
