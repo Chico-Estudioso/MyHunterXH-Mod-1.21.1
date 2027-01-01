@@ -9,6 +9,7 @@ Qué se toca para añadir algo a este mod, en qué orden y quién avisa si te de
 | Un gesto del jugador | [`Gesto.py`](../art_templates/plantillas/Gesto.py) | [3](#3-un-gesto) |
 | Una carta | Una línea y un método | [4](#4-una-carta) |
 | Un sonido | Una línea y una función | [5](#5-un-sonido) |
+| Un enemigo corriente, o cambiarle los números | Las cuentas de [`curva.py`](../art_templates/balance/curva.py) | [6](#6-la-dificultad-de-los-enemigos) |
 
 ## Cómo se trabaja
 
@@ -283,6 +284,27 @@ Que haga lo que dice se prueba en `CardTests.cardsDoWhatTheySay`: añade ahí la
 | 4 | Su subtítulo | `subtitles.myhunterxh.<id>`, en los dos idiomas |
 
 Se toca con `ModSounds.play`. **Hecho desde cero y en mono**: nada de audio de otros. Un Hatsu no suele necesitar uno: suena con los de Minecraft, que se dicen en `cues()` de su dibujo.
+
+---
+
+## 6. La dificultad de los enemigos
+
+Antes de tocar un número de los enemigos corrientes, mira qué le pasa a la curva entera. Son segundos y no hace falta abrir el juego:
+
+```
+python3 art_templates/balance/curva.py                         cuánta vida cuesta un encuentro a cada nivel, hoy y en cada propuesta
+python3 art_templates/balance/curva.py enemigo <id>            uno solo, de nivel 1 a 100
+python3 art_templates/balance/curva.py calibrar <registro>     lo compara con lo que midió la CI
+python3 art_templates/balance/curva.py dibujar                 rehace las gráficas
+```
+
+- **Lee los números del código** (`NenConfig`, `ModWorldNpcs` y las apariciones). Un cambio tuyo ya cuenta.
+- **Las fórmulas están copiadas.** Si cambias una de `CombatNenEvents`, `FoeGrowth`, `NenAttributes`, `NenCombatGoal`, `Reflex` o `Band`, cámbiala también ahí.
+- **Calibra antes de fiarte.** El registro es el del trabajo `build` de la CI: busca las líneas `ENEMIGO` y `ESCUADRON`. Las de los golpes tienen que salir iguales.
+- **Para probar una idea**, añade una línea a `CURVES`. Un enemigo que aún no existe es un `Foe`, como los de `NEW`.
+- **No sabe de Hatsus, de esquivar ni de costumbres**, ni de los jefes. Después manda la CI, y luego jugarlo.
+
+Salió de [`PROPUESTA-DIFICULTAD.md`](PROPUESTA-DIFICULTAD.md).
 
 ---
 
