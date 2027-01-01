@@ -394,4 +394,50 @@ public final class FxPainter {
             }
         }
     }
+
+    // ── Agua y chorro ────────────────────────────────────────────────────────
+
+    /** Lado de un trozo de agua, y las fases que da antes de repetirse. */
+    public static final int WATER = 32, WATER_TURN = 24;
+
+    /** La luz del agua en un punto: de 0, nada, a 1, encima de una línea. Casa consigo misma cada {@link #WATER} píxeles. */
+    private static float shine(double x, double y, int phase) {
+        double k = 2 * Math.PI / WATER, b = phase * 2 * Math.PI / WATER_TURN;
+        double v = Math.sin(k * (x + 2 * y) + b) + Math.sin(k * (2 * x - y) - b) + 0.8 * Math.sin(k * (3 * x + y) + 2 * b) + 0.6 * Math.sin(k * (x - 3 * y) - b + 1);
+        return (float) Math.max(0, 1 - Math.abs(v - 0.25) / 0.42);
+    }
+
+    /** Un trozo de agua que se mueve: claro, con la malla de luz por encima. Se pone uno al lado de otro sin que se note la junta. {@code lit}: lo que tapa lo que no es línea, de 0 a 1. */
+    public static void water(int[] out, int rgb, int phase, float lit) {
+        int dark = AuraPainter.tone(rgb, false), vivid = AuraPainter.tone(rgb, true), pale = AuraPainter.mix(vivid, 0xFFFFFF, 0.7F);
+        for (int y = 0; y < WATER; y++) for (int x = 0; x < WATER; x++) {
+            float on = shine(x + 0.5, y + 0.5, phase);
+            out[y * WATER + x] = on > 0.80F ? 0xE8FFFFFF : on > 0.52F ? AuraPainter.argb(pale, 0.45F + 0.6F * lit) : on > 0.16F ? AuraPainter.argb(vivid, 0.14F + 0.9F * lit) : AuraPainter.argb(AuraPainter.mix(dark, vivid, 0.45F), lit);
+        }
+    }
+
+    /** La luz que el agua echa en el suelo, hasta {@code radius} píxeles, con el borde mojado. {@code left}: lo que se ve, de 0 a 1. */
+    public static void caustics(int[] out, int side, int rgb, int phase, float radius, float left) {
+        Arrays.fill(out, 0);
+        int dark = AuraPainter.tone(rgb, false), vivid = AuraPainter.tone(rgb, true), pale = AuraPainter.mix(vivid, 0xFFFFFF, 0.75F);
+        for (int y = 0; y < side; y++) for (int x = 0; x < side; x++) {
+            float dx = x + 0.5F - side / 2.0F, dy = y + 0.5F - side / 2.0F, in = radius - (float) Math.hypot(dx, dy) + 2.4F * (AuraPainter.noise(x * 0.11F, y * 0.11F, 5) - 0.5F);
+            if (in < 0) continue;
+            float on = shine(dx * 0.8, dy * 0.8, phase);
+            out[y * side + x] = in < 1.2F ? AuraPainter.argb(pale, 0.95F * left) : in < 3.4F ? AuraPainter.argb(vivid, 0.75F * left) : on > 0.55F ? AuraPainter.argb(pale, 0.72F * left) : on > 0.1F ? AuraPainter.argb(vivid, 0.42F * left) : AuraPainter.argb(dark, 0.30F * left);
+        }
+    }
+
+    /** Largo y alto de un tramo de chorro. */
+    public static final int JET = 64, JET_HIGH = 16;
+
+    /** Un tramo de un chorro de luz macizo: hebras que corren a lo largo, más blancas por el centro. Casa consigo mismo a lo largo. {@code left}: lo que le queda, de 1 a 0. */
+    public static void jet(int[] out, int rgb, int seed, int beat, float left) {
+        int vivid = AuraPainter.tone(rgb, true), pale = AuraPainter.mix(vivid, 0xFFFFFF, 0.6F), run = beat * 13 % JET;
+        for (int y = 0; y < JET_HIGH; y++) for (int x = 0; x < JET; x++) {
+            float v = Math.abs(y + 0.5F - JET_HIGH / 2.0F) / (JET_HIGH / 2.0F), a = (float) (2 * Math.PI * Math.floorMod(x - run, JET) / JET);
+            float thread = AuraPainter.noise(3 + 2.2F * (float) Math.cos(a), 3 + 2.2F * (float) Math.sin(a) + y * 0.9F, seed + 4);
+            out[y * JET + x] = thread > 0.35F + 0.9F * left ? 0 : thread > 0.66F - 0.2F * (1 - v) ? 0xFFFFFFFF : v < 0.45F || thread > 0.46F ? AuraPainter.argb(pale, 0.95F) : AuraPainter.argb(v > 0.86F ? rgb : vivid, 0.80F);
+        }
+    }
 }

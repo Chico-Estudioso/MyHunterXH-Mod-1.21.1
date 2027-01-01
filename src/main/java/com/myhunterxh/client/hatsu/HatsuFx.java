@@ -82,6 +82,14 @@ public abstract class HatsuFx {
     /** ¿Lo que lleva en la mano es parte del Hatsu? Entonces no se le esconde mientras hace el gesto. */
     public boolean keeps() { return false; }
 
+    /** Si mientras tanto no se dibuja a quien lo lanza: su cuerpo, o lo que quede de él, lo pone el dibujo. */
+    public boolean hides(Cast c) { return false; }
+
+    /** De los que dan varios golpes y cada uno sale hacia donde se mire entonces: cuándo sale cada uno, en segundos desde que se suelta. Su sitio, en {@link Cast#swing}. */
+    public double[] swings() { return NO_SWINGS; }
+
+    private static final double[] NO_SWINGS = {};
+
     /** Lo que tiembla la imagen de quien está cerca, de 0 a 1. */
     public double shock(Cast c) { return 0; }
 

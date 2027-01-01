@@ -47,7 +47,7 @@ Los scripts de dibujo están en `art_templates/hatsus/` y los de modelos en `art
 | 2 | **Una frase para la silueta y otra para el movimiento.** Si se parece a otro, se cambia antes de dibujar | `hatsus.json`, en «hatsus» |
 | 3 | **Copiar la plantilla** a `client/hatsu/<Nombre>Fx.java` y cambiar todo lo que lleve `◆` | La columna «Parte de» de [las tablas](#los-que-hay-por-parecido) |
 | 4 | **Apuntar su ensayo**: gesto, carga, alcance, cuándo da y a cuánto está el otro. Con los números del paso 1 | `hatsus.json`, en «ensayos» |
-| 5 | **Mirarlo ya**, aunque sea con el modelo de la plantilla | `python dibujar.py prueba <id>` |
+| 5 | **Mirarlo ya**, aunque sea con el modelo de la plantilla | `python dibujar.py prueba <id>`, o varios a la vez: `varias burbuja:lado:0.3,0.6 desgarro:ojos:0.5,0.9` |
 | 6 | **El modelo**, si es una cosa: `<id>.js` en `art_templates/modelos/`, y su línea en `tipos.json` | `python hacer.py <id>`, y en Blockbench `Taller.load('<id>'); Taller.save('<id>')` |
 | 7 | **Comprobar el modelo** | `node comprobar.js <id>` |
 | 8 | **El golpe, fotograma a fotograma.** Es donde se nota el peso | `python dibujar.py golpe <id>` |
@@ -114,6 +114,11 @@ Todas en `client/hatsu/Pieces`, ya colocadas y con su tiempo dentro.
 | **Trozos** | `shard` un hueso que sale volando, cae, bota y se deshace · `fall` la cuenta de esa caída |
 | **Corte** | `slash` el tajo que se queda dibujado en el aire |
 | **Hilos** | `rope` la cuerda que cuelga y culebrea · `coil` las vueltas alrededor de alguien · `join`, `steps`, `chain` los eslabones por el camino · `gum` algo que se estira y se afina · `bend` una curva |
+| **Pájaros** | En `Bird`: `fly` volando, `perch` posado, `blind` tapándole los ojos a alguien y `shadow` su sombra por el suelo. Vale para cualquier pájaro con los huesos de `bandada.js` |
+| **Agua** | En el pintor: `water` una lámina que se repite sin que se note la junta, y `caustics` la luz que echa en el suelo. Para cualquier cúpula, ola o cortina: `BubbleFx` |
+| **Chorros** | En el pintor, `jet`: un tramo de chorro que se repite. Con cuatro lados, un prisma: `CannonFx` |
+
+Para mover un modelo por huesos, `Doll`: `set` lo gira, y `fold` lo cierra hacia delante, como un ala que abraza.
 
 Lo pintado a píxeles está en `FxPainter`, y las cuentas de sitio y giro, en `Space`.
 
@@ -197,7 +202,7 @@ Cuando el autor diga que sí a uno:
 6. **Lo lanzado con In sigue escondido** (`nen/in/Unseen`): esos dos avisos ya lo miran. Uno nuevo tiene que mirarlo también.
 7. **Lo que rompa el suelo**, con `.crater(centro, radio, hondo, ticks)`, a la vez que se ve. El daño no espera.
 8. En su clase, lo que el juego le pregunta: [la tabla](#lo-que-dice-cada-uno).
-9. **Probarlo sin nadie delante** (`c.struck` es null), donde no se rompen bloques (`c.crater` es 0) y sin suelo debajo (`c.spot` es null).
+9. **Probarlo sin nadie delante**, con `python dibujar.py prueba <id> nadie` (`c.struck` es null), donde no se rompen bloques (`c.crater` es 0) y sin suelo debajo (`c.spot` es null).
 10. Su gesto en `CastFocus` si es nuevo, sus fotos en `ClientCheck` (una línea en `looks(…)`: a cuánto está el otro, la cámara y los momentos) y lo que haya que mirar en [`CAPTURAS-PENDIENTES.md`](../CAPTURAS-PENDIENTES.md). Las fotos de la nube se bajan con `python nube.py <rama> <trabajo> <foto>`.
 
 ### Lo que avisa el servidor
@@ -237,6 +242,8 @@ Cuando el autor diga que sí a uno:
 | `swarm()` | Cuántos lanza y se siguen de uno en uno. Llegan en `c.swarm` y `c.down` | 0: ninguno |
 | `pierces()` | Atraviesa a la gente: el dibujo sigue al de verdad, y cada mordisco llega en `c.bites` | No |
 | `merges()` | A cuántos bloques un segundo golpe es el mismo que el primero | 0: son dos |
+| `hides(c)` | Que quien lo lanza no se dibuja: ni el cuerpo ni las manos. El nombre sí (la Niebla roja) | No |
+| `swings()` | Cuándo sale cada golpe de una tanda. Luego `c.swing(k, ladeo)` da el sitio y hacia dónde miraba **en ese momento**: lo que ya ha salido no gira con quien lanza (el Desgarro) | Ninguno |
 | `follows()` | Va con quien lo lanza aunque ya lo haya soltado | No: se queda donde lo soltó |
 | `stays()` | Se sigue viendo aunque quien lo lanza se haga invisible | No |
 | `hands()` | Hasta cuándo ocupa las manos en primera persona | 0,5 s |
@@ -291,6 +298,17 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 | La explosión, más pequeña que su agujero | El ensayo tenía un cráter de mentira | En `ensayos`, el `crater` de verdad: sale de la técnica |
 | Cascotes negros un par de imágenes al abrirse el suelo | El bloque roto se queda a oscuras hasta que le llega la luz | Mientras, la del hueco de encima (`HatsuStage.lightAt`) |
 | Dos dibujos «iguales» no lo eran | Retocar una pieza común cambia los que ya la usan | `dibujar.py iguales` antes de cada commit |
+| `iguales` decía que la Piedra había cambiado, y en el juego estaba igual | Comparaba con la textura de prueba, que se repinta cuando mejora el taller | Ahora usa la del juego, y prepara sola los modelos que falten |
+| Un copo de humo tapaba media pantalla | Lo que se queda flotando pasa pegado a los ojos de quien lanza | Por tus ojos, nada de humo a menos de 4,5 bloques |
+| El cuervo, encima de la cabeza y no de los ojos | Estaba posado en lo alto, y las plumas no llegaban | Agarrado a la frente, y `fold` para que las alas se crucen |
+| En la foto no se veía lo que pasaba antes de lanzar | La cámara ya se había apartado | `"aparta"` en `ensayos`: cuándo empieza a alejarse |
+| El rojo salía rosa | `tone` lleva los rojos hacia el magenta | `AuraPainter.BLOOD`, que tiene sus dos tonos puestos a mano |
+| Tres tiras, una encima de otra, a cuadros | Estaban en el mismo plano y se peleaban | Cada capa, dos centésimas más cerca de quien mira |
+| La cúpula de agua parecía una red | Muchos trozos pequeños, con las rayas igual de blancas que de cerca | Trozos más grandes, más relleno y menos raya |
+| Lucecitas colgadas en el aire que no se iban | `flecks` y `shard`, con lo que les queda a cero, siguen dejando unas pocas | Dejar de llamarlos cuando se acaba |
+| Al morir quien lo lanza, su pieza se quedaba en el aire | Iba con él, pero nadie dice cuánto dura | Lo que `follows()` y no trae `.lasts(…)` se va con él (`HatsuRenderer`) |
+| El taller de Blockbench no cargaba: «Unexpected token <<» | Marcas de un conflicto sin resolver, de juntar ramas | Después de juntar, `git grep -nE "^(<<<<<<<\|>>>>>>>)"`: no puede salir nada |
+| El golpe no se veía, solo el destello | Uno de bloque y medio encima de cada golpe | Medio bloque, y que se vea lo que pega |
 
 ## Los que hay, por parecido
 
@@ -403,7 +421,7 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Bandada (`bandada`) | `conjuro` | Avanzado | Una nube de cuervos con las alas abiertas que te sale de la espalda | Dan vueltas a distintas alturas, sin tapar la mira, y se van de uno en uno |
+| Bandada (`bandada`) · **en el juego** | `conjuro` | Avanzado | Una nube de cuervos con las alas abiertas que te sale de la espalda | Dan vueltas a distintas alturas, sin tapar la mira, y se van de uno en uno |
 | Niebla roja (`niebla_roja`) | `cuerpo` | Avanzado | Jirones rojos donde estabas tú | El cuerpo se deshace en tiras y se vuelve a juntar. Mientras dura, no se ve |
 | Cañón del núcleo (`canon_nucleo`) | `rayo` | Avanzado | El pecho abierto de par en par y un rayo recto y grueso que sale de él | Se abre, se enciende el núcleo, dispara y se queda echando vapor |
 | Burbuja (`burbuja`) | `zona` | Avanzado | Una cúpula de agua quieta, con brillo | Sube del suelo, tiembla donde le dan y se cae toda a la vez. Se tiene que ver desde dentro |

@@ -61,6 +61,17 @@ public final class Cast implements Cloneable {
     public double[] spot;
     public int crater;
 
+    /** Lo que corre quien lo lanza, en bloques por segundo: lo que lleva suelto se le queda atrás. */
+    public double[] run = {0, 0, 0};
+    /** De los que dan varios golpes, desde dónde ha salido cada uno y hacia dónde: x, y, z, giro e inclinación. El que aún no ha salido va con quien lo lanza. */
+    public double[][] swings = {};
+
+    /** Del sitio de un golpe, con el cero en los pies y +z hacia donde se miraba al darlo, al del dibujo. {@code tilt}: cuánto cuenta si se miraba arriba o abajo, de 0 a 1. */
+    public double[] swing(int k, double tilt) {
+        double[] w = swings[k];
+        return Space.mul(Space.move(w[0], w[1], w[2]), Space.turn(-w[4] * tilt, w[3], 0));
+    }
+
     /** El mismo momento, con el aura de otro color: para lo que se vuelve de otra cosa. */
     public Cast dyed(int color) {
         try {

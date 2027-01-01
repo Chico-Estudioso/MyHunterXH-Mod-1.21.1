@@ -152,6 +152,24 @@ Rama `claude/blockbench-hatsus-lote6`. Cómo tienen que verse: [la lámina del l
 | `hatsu-mollogones-*` | Salen de la espalda. En `-se-estira` y `-muerde`, el brazo llega hasta el otro. **No hay ocho brazos**: los de antes no se ven | 👁️ |
 | `hatsu-mollogones-sin-3d` | Los brazos de antes, y solo esos | 👁️ |
 
+## Los del lote 7
+
+Rama `claude/blockbench-hatsus-7`. Van al final de **`cliente (mente)`** (y `mente, con mods`), cada uno con el cuerpo de su raza: de lado, por tus ojos (`-ojos-`) y dos de noche. Cómo tienen que verse: [la primera lámina](img/hatsu-lote7-1.jpg) y [la segunda](img/hatsu-lote7-2.jpg).
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-bandada-*` | De `-capa` a `-se-van`: los cuervos le tapan, se les encienden los ojos, revientan y dan vueltas hasta nueve bloques. A los tres de alrededor, uno les tapa los ojos. Al acabar no queda ninguno | ⬜ |
+| `hatsu-bandada-ojos-*` | Ningún cuervo ni humo delante de la mira | ⬜ |
+| `hatsu-bandada-noche-encima` | Se siguen viendo: los ojos y las puntas, encendidos | ⬜ |
+| `hatsu-bandada-nadie-encima` | Sin nadie cerca, los cuervos dan vueltas igual | ⬜ |
+| `hatsu-niebla-roja-*` | En `-roja` el cuerpo se pone rojo, y desde `-jirones` **no hay cuerpo**: ni brazos, ni ropa, ni lo que lleve en la mano. El nombre, sí. En `-vuelve` las tiras se le enrollan | ⬜ |
+| `hatsu-niebla-roja-cortada` | Se ha cortado antes de tiempo: se le ve entero, y las tiras cayendo | ⬜ |
+| `hatsu-canon-nucleo-*` | El pecho se abre al cargar. En `-chorro` atraviesa a los dos. En `-vapor`, los radiadores de la espalda al rojo, sin salirse del cuerpo del autómata. En `-se-cierra`, casi cerrado | ⬜ |
+| `hatsu-burbuja-*` | Cúpula entera, sin rayas entre trozos. En `-peces` hay tres. Por los ojos se ve lo de fuera a través | ⬜ |
+| `hatsu-burbuja-noche-peces` | Se ve sin deslumbrar | ⬜ |
+| `hatsu-desgarro-*` | Cada zarpazo, cuatro cortes negros con el filo rojo. En `-zanjas`, las del suelo pegadas a los bloques, no flotando | ⬜ |
+| `hatsu-dentellada-*` | La mandíbula se cierra con el otro dentro, no delante. En `-tira`, el hilo llega hasta quien muerde | ⬜ |
+
 ## El aura
 
 Rama `claude/blockbench-aura`. Cómo tiene que verse: [`DISENO-AURA.md`](archivados/DISENO-AURA.md).
