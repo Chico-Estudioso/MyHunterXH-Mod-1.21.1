@@ -541,7 +541,7 @@ Pedido por el autor el 2026-12-31. Diseño: [`DISENO-GIGANTES.md`](DISENO-GIGANT
 
 | Código | Qué | Estado |
 |---|---|---|
-| E1 | Modelos del Corazón Carmesí | ⬜ |
+| E1 | Modelos del [Corazón Carmesí](blockbench/CARMESI.md): hecho el cuerpo del Corazón Escarlata, sin enganchar. Faltan la Arteria, la Vena, el Sangrador, el Forzado y los Púrpura | 🔨 |
 | E2 | Modelo del Primero | ⬜ Antes, bocetos: lo elige el autor |
 | E3 | 9 bestias de Nen | 🔀 Las 9, en `main`: el Pegaso (#333) y el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra, el Kraken, el Fénix y el Bloop (#344). Sin jugar todavía. No se eligen al renacer hasta que lo diga el autor |
 | E3b | Las ocho [Calamidades](blockbench/CALAMIDADES.md) | 🔀 #347. Las ocho, en su combate. Sin jugar |
@@ -1089,6 +1089,13 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ---
 
 ## Diario
+
+### 2027-01-01 — El Corazón Escarlata, con su cuerpo
+
+- **Hecho:** el cuerpo del [líder del Corazón Carmesí](blockbench/CARMESI.md#corazón-escarlata): 68 huesos, 475 cubos y 33 animaciones. Cada momento de su combate tiene gesto: el talismán, los nodos abiertos, los nodos cerrados, las raíces y la rendición. En la rama `claude/blockbench-carmesi`.
+- **Para reutilizar:** `cloak`, una capa entera por columnas que se mueve sola, y `reach`, que lleva la mano a un sitio, los dos en `jefe.js`. `lamina_jefe.py` vale ya para quien no es un jefe con ataques propios.
+- **Comprobado fuera del juego:** nada suelto ni separado en ninguna animación, y el aviso de las raíces acaba donde empieza el golpe.
+- **Pendiente:** el visto bueno del autor y, con él, [engancharlo](blockbench/CARMESI.md#para-engancharlo). Después, los otros cinco. **Nadie lo ha visto en el juego.**
 
 ### 2027-01-01 — Las seis alfas de Pórpora, con su cuerpo (#357)
 

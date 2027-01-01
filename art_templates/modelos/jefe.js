@@ -182,6 +182,45 @@ module.exports.mane = (out, times, { length, loop }, { columns, lag = 0.09, turn
         });
     }
 };
+// Una capa echada sobre los hombros: columnas de tres tramos, [[arriba, en medio, bajo], …], colgadas del pecho. Cae por detrás sin entrar en la espalda ni en las piernas (una que se va hacia atrás la
+// empuja), se queda atrás en los giros, y al agacharse se dobla en el suelo en vez de atravesarlo. En la postura, cape: [lo que se levanta, lo que se abre], en grados. hem: a qué altura acaba.
+module.exports.cloak = (m, out, times, { length, loop }, { columns, hem = 6, lag = 0.1, turn = 0.4, room = [14, 20] }) => {
+    const r = (b, t) => out[b] && out[b].rotation ? at(out[b].rotation, t) : NONE, late = (t, n) => loop === true ? (t - lag * n + 2 * length) % length : Math.max(0, t - lag * n * Math.min(1, (length - t) / 0.3)), cap = (v, top) => Math.max(-top, Math.min(top, v));
+    const spot = Object.fromEntries(m.bones.map(b => [b.name, b.pivot])), flat = (v, a) => [v[0] * Math.cos(a / DEG) - v[1] * Math.sin(a / DEG), v[0] * Math.sin(a / DEG) + v[1] * Math.cos(a / DEG)], add = (a, b) => [a[0] + b[0], a[1] + b[1]], from = (a, b) => [spot[b][1] - spot[a][1], spot[b][2] - spot[a][2]];
+    const torso = (t, j) => r('body', t)[j] + r('chest', t)[j], yaw = t => torso(t, 1) + r('root', t)[1], wind = out.cape || [[0, NONE]]; delete out.cape;
+    for (const [a, b, c] of columns) {
+        const side = a.startsWith('right') ? 1 : a.startsWith('left') ? -1 : 0, legs = side > 0 ? ['right'] : side < 0 ? ['left'] : ['right', 'left'], rows = times.map(t => {
+            const T = torso(t, 0), soft = T * 0.35 + torso(late(t, 1), 0) * 0.65, [up, wide] = at(wind, late(t, 0.6)), root = out.root && out.root.position ? at(out.root.position, t) : NONE;
+            // Dónde está cada bisagra, vista de lado: [alto, fondo]
+            const hips = [spot.body[1] + root[1], spot.body[2] + root[2]], waist = add(hips, flat(from('body', 'chest'), r('body', t)[0])), top = add(waist, flat(from('chest', a), T));
+            const low = (p, v, w) => { let n = w; while (add(p, flat(v, n))[0] < 1.6 && n > -96) n -= 2; return n; }; // si toca el suelo, se abre hacia atrás
+            const w0 = low(top, from(a, b), Math.min(T, 0) - up * 0.2), p1 = add(top, flat(from(a, b), w0));
+            const w1 = low(p1, from(b, c), Math.min(Math.min(0, soft) * 0.3, ...legs.map(l => r(l + '_leg', t)[0] + room[0])) - up * 0.6), p2 = add(p1, flat(from(b, c), w1));
+            const w2 = low(p2, [hem - spot[c][1], 0.5], Math.min(Math.min(0, soft) * 0.1, w1 * 0.5, ...legs.map(l => r(l + '_leg', t)[0] + r(l + '_shin', t)[0] + room[1])) - up);
+            const gap = yaw(late(t, 1)) - yaw(t), sweep = cap(gap * turn, 30), fly = Math.min(60, Math.max(0, Math.abs(gap) - 40) * 0.7), hang = -cap(torso(late(t, 1), 2), 25);
+            return [[w0 - T - fly * 0.4, sweep * 0.4, hang * 0.5 + side * (wide + fly * 0.4) * 0.35 + sweep * 0.3], [w1 - w0 - fly * 0.3, 0, hang * 0.5 + side * wide * 0.35 + sweep * 0.3], [w2 - w1, 0, side * wide * 0.3 + sweep * 0.3]];
+        });
+        [a, b, c].forEach((n, i) => { if (!out[n]) out[n] = { rotation: times.map((t, j) => [t, rows[j][i]]) }; });
+    }
+};
+// Llevar una mano a un sitio, sin probar ángulos a ojo: devuelve el giro del brazo y lo que se dobla el codo para que la muñeca llegue a wrist. Se cuenta con el pecho recto: si se gira, va con él.
+//     ...reach(m, 'right', [5, 43, -9], { pole: [1, -1, 0.5], point: [-1, -0.3, 0], palm: [0, -1, 0] })
+// pole: hacia dónde sale el codo. point: hacia dónde van los dedos. palm: hacia dónde mira la palma. Sin esos dos, la mano sigue al antebrazo. Si no alcanza, se estira hacia allí
+const V = { less: (a, b) => a.map((v, i) => v - b[i]), dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], unit: a => { const L = Math.hypot(...a) || 1; return a.map(v => v / L); }, cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], turn: (M, v) => M.map(r => V.dot(r, v)) };
+const axes = (a, b) => { const x = V.unit(a), y = V.unit(V.less(b, x.map(v => v * V.dot(x, b)))); return [x, y, V.cross(x, y)]; }; // tres ejes: el primero va por a y el segundo, hacia b
+const onto = (A, B) => [0, 1, 2].map(i => [0, 1, 2].map(j => A.reduce((sum, _, k) => sum + B[k][i] * A[k][j], 0))), times3 = (A, B) => A.map(r => [0, 1, 2].map(k => r[0] * B[0][k] + r[1] * B[1][k] + r[2] * B[2][k])), flipped = M => M[0].map((_, i) => M.map(r => r[i]));
+module.exports.reach = (m, n, wrist, { pole = null, point = null, palm = null } = {}) => {
+    const k = n === 'right' ? 1 : -1, P = v => [v[0] * k, v[1], v[2]], [S, E, W] = [m.size.shoulder, m.size.elbow, m.size.wrist].map(P), a = V.less(E, S), b = V.less(W, E), to = V.less(wrist, S);
+    const bent = f => a.map((v, i) => v + V.turn(s.matrix([f, 0, 0]), b)[i]), goal = Math.hypot(...to);
+    let lo = 0, hi = 150; // el codo solo se dobla hacia un lado: cuanto más, más cerca queda la muñeca
+    for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (Math.hypot(...bent(mid)) > goal) lo = mid; else hi = mid; }
+    const v = bent(lo), M = onto(axes(v, a), axes(to, pole || [k, -1, 0.6])), out = { [n + '_arm']: s.euler(M), [n + '_forearm']: [lo, 0, 0], [n + '_hand']: NONE };
+    if (point || palm) {
+        const now = times3(M, s.matrix([lo, 0, 0])), fingers = point || V.turn(now, [0, -1, 0]), want = onto(axes([0, -1, 0], [-k, 0, 0]), axes(fingers, palm || V.turn(now, [-k, 0, 0])));
+        out[n + '_hand'] = s.euler(times3(flipped(now), want));
+    }
+    return Object.fromEntries(Object.entries(out).map(([bone, r]) => [bone, r.map(x => +x.toFixed(1))]));
+};
 module.exports.more = (p, q) => ({ ...p, ...q });
 module.exports.of = (m, o = {}) => module.exports({ hip: m.size.hip.slice(1), knee: m.size.knee.slice(1), ankle: m.size.ankle.slice(1), rise: m.size.ankle[1], ...o });
 

@@ -27,6 +27,12 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe las bestias jugando.
 
+## [0.135.0] — En preparación — El Corazón Carmesí, con su cuerpo
+
+**Todavía no se ve en el juego.** Está el primero, el que manda.
+
+- **El Corazón Escarlata:** se toma el pulso mientras te mira, y su capa, por detrás, es un corazón. Cuando se clava el Ojo de Aura, se le ve en el pecho: con el ojo abierto y las venas encendidas, aguanta; cuando se lo tapa con la mano, pégale.
+
 ## [0.133.0] — En preparación — Las seis alfas, con su cuerpo (#357)
 
 **Todavía no se ven en el juego.** Cada golpe tiene su aviso, y se distingue de los demás.
