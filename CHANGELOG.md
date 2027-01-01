@@ -32,6 +32,19 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.161.0] — 2027-01-01 — Saber pelear (#371)
+
+Cualquier enemigo corriente con Nen pelea ahora como alguien de su nivel. [Qué sabe cada uno](docs/DISENO-RIVALES.md#saber-pelear).
+
+- **Entra y sale,** en vez de quedarse pegado. Si das al aire o te pones a comer, se te echa encima.
+- **Se cubre en Ken** cuando le caen dos golpes o te ve cargar, y devuelve el que le des. **Un Ko le rompe la guardia.**
+- **Aprieta en Ren** si te quedas sin guardia o sin aura, **descansa en Zetsu** si no te ve y **mira con Gyo** si le das con algo escondido.
+- **Su Ko se ve venir:** más de un segundo con el puño encendido y la línea en el suelo. Con un paso a un lado falla, y se queda abierto.
+- **Su aura se acaba.** Sin ella se tambalea, no pega y todo le duele más.
+- **Los sueltos van por turnos:** dos de cerca y dos de lejos. Los demás te rodean.
+- **No pega más que antes.** Cuánto sabe cada uno sale de su nivel, y se cambia con una línea de datos.
+- Para probar: `/hxh tactica <cuál>`. Para volver a lo de antes, `minds.tactics.on`.
+
 ## [0.160.0] — 2027-01-01 — Golpes que tumban de una vez (#371)
 
 - **Las ocho Calamidades, Kolumflower y PilarDeath** tienen un golpe que te tumba aunque estés a tope, y ninguna defensa lo para. Cada uno es distinto y se esquiva de una manera: un hueco con aire que solo se ve con Gyo, un reflejo que miente, tres martillos seguidos… [Los diecisiete](docs/DISENO-GOLPES-LETALES.md).

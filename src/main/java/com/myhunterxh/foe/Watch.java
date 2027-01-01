@@ -26,7 +26,7 @@ public final class Watch {
             seen = 0;
             judged = false;
         }
-        if (!Minds.isCharging(p) || !who.hasLineOfSight(p)) {
+        if (!Minds.isCharging(p, who) || !who.hasLineOfSight(p)) {
             seen = 0;
             judged = false;
             return false;

@@ -33,6 +33,7 @@ public final class FoeEvents {
             FoeGrowth.meet(foe, p);
         }
         if (event.getEntity() instanceof WorldNpcEntity foe && foe.knack() instanceof Bulwark shield) shield.braces(event.getSource());
+        if (!event.getEntity().level().isClientSide() && event.getEntity() instanceof WorldNpcEntity foe) foe.mind().braces(event.getSource());
     }
 
     /** Y después de todas: el escudo para lo que de verdad iba a entrar. */
