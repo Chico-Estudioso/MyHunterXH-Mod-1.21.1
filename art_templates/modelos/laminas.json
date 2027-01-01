@@ -726,5 +726,21 @@
       {"id": "talk_right", "texto": "talk_right: habla con la mano del guante", "tiempos": [0, 0.35, 0.9, 1.4], "giro": 10},
       {"id": "talk_both", "texto": "talk_both: abre las dos manos", "tiempos": [0, 0.5, 1, 1.5], "giro": 350}
     ]
+  },
+  "carmesi_arteria_body": {
+    "titulo": "La Arteria Carmesí, segunda al mando", "color": "9B30FF", "propio": true, "centro": [0, 34, 0], "alto": 5.6, "alto_animacion": 5.8, "giro": 30, "jugador": [0, 0, 1.875], "al_lado": 48,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: un codo en la otra mano; te mira de lado y por debajo del ala", "tiempos": [0, 0.6, 1.2, 1.9, 2.5, 3.1, 3.7, 4.3], "giro": 15},
+      {"id": "walk", "texto": "walk: una mano en la cintura y las cintas detrás", "tiempos": [0, 0.14, 0.28, 0.42, 0.56, 0.7, 0.84, 0.98], "giro": 40},
+      {"id": "attack", "texto": "attack: un latigazo con la cinta; pega en el tic 3", "tiempos": [0, 0.08, 0.14, 0.2, 0.28, 0.36, 0.44, 0.56], "giro": -40},
+      {"id": "cast", "texto": "cast: el torniquete: las dos cintas te rodean y tira; se cierra en el tic 10", "tiempos": [0, 0.14, 0.24, 0.34, 0.42, 0.5, 0.66, 0.84], "giro": -40},
+      {"id": "lights", "texto": "lights: levanta la mano y chasquea los dedos (0,6 s): se apagan las luces", "tiempos": [0, 0.25, 0.5, 0.6, 0.68, 1.3, 1.8, 2.2], "giro": -20},
+      {"id": "greet", "texto": "greet: dos dedos al ala", "tiempos": [0, 0.25, 0.42, 0.6, 0.8, 1, 1.2, 1.45], "giro": -20},
+      {"id": "talk_both", "texto": "talk_both", "tiempos": [0, 0.2, 0.42, 0.7, 0.95, 1.2, 1.5, 1.75], "giro": -20},
+      {"id": "talk_right", "texto": "talk_right", "tiempos": [0, 0.16, 0.32, 0.5, 0.8, 0.98, 1.25, 1.5], "giro": -20},
+      {"id": "stagger", "texto": "stagger: aturdida", "tiempos": [0, 0.15, 0.3, 0.6, 1, 1.5, 2, 2.5], "giro": -20},
+      {"id": "death", "texto": "death: se arrodilla muy derecha, se le va el sombrero y te lo tiende", "tiempos": [0, 0.16, 0.5, 0.9, 1.16, 1.3, 2.2, 3.6], "giro": -25},
+      {"id": "sit", "texto": "sit: arrodillada, con la falda alrededor", "tiempos": [0, 0.8, 1.6, 2.4, 3.1, 3.9, 4.6, 5.4], "giro": -25}
+    ]
   }
 }

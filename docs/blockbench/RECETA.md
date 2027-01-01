@@ -76,6 +76,8 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `rings`, `lock`, `mark` y `claw`, en `persona.js` | Bandas a rayas en un brazo o una cintura; un mechón que acaba en punta; un dibujo a puntos sobre la ropa o la cara, con los cuatro palos de la baraja ya hechos; y uñas largas en `hand` |
 | `trail` y `drape`, en `jefe.js` | El pelo que sube y se queda atrás cuando el cuerpo se mueve; y la tela que cae por delante o por detrás de las piernas, que se aparta cuando suben |
 | `mane`, en `jefe.js` | El pelo largo y liso, en varias cortinas de tres tramos: cae recto aunque el cuerpo se agache, no atraviesa la espalda cuando gira la cabeza, se queda atrás en los giros y vuela en una vuelta entera. Con `hair: [subido, abierto]` lo levanta el aura. Lo estrena Illumi |
+| `tela.js` | **Lo que cuelga con peso**: cintas, faldas, cadenas, bufandas. Se dice de qué huesos está hecho, lo que pesa y qué no puede atravesar, y se calcula en todas las animaciones a la vez. Los paños de una falda se cosen entre sí (`sewn`). En una postura, `air` le da viento y cada cinta puede ser látigo o aro. Lo estrena la Arteria Carmesí |
+| `put`, en `donde.js` | Dejar un hueso en un sitio del suelo aunque quien lo llevaba se mueva: un sombrero que se cae |
 | `cloak`, en `jefe.js` | Una capa entera en columnas de tres tramos, con una ola que la recorre. Se levanta y se abre. En la postura: `cape: [subida, abierta]`. La estrena el Corazón Escarlata |
 | `reach`, en `jefe.js` | Lleva una mano a un sitio sin buscar los giros: dónde, hacia dónde apuntan los dedos y adónde mira la palma. El codo sale solo |
 | `desde=`, en `brazo.js` | Busca el brazo a partir de la postura de la que viene, para que no dé un rodeo |

@@ -18,7 +18,7 @@ const rot = (...k) => ({ rotation: keys(...k) }), pos = (...k) => keys(...k);
 
 // toe, heel: lo que hay del tobillo a la punta y al talón. rise: a qué altura está el tobillo. sway: lo que se inclinan las piernas si la cadera se va de lado
 // own: { wings: [0, 0, 0] }: algo que se dice en la postura y que dress traduce a huesos; aquí, cómo está si no se dice
-// split: { chest: 0.55 } reparte lo que se dobla el tronco entre body y chest. dress(out, times, { length, loop }): lo que cada uno lleva colgando y va a su aire (para eso está hang)
+// split: { chest: 0.55 } reparte lo que se dobla el tronco entre body y chest. dress(out, times, { length, loop, name }): lo que cada uno lleva colgando y va a su aire (para eso está hang)
 // tail: { names, rest, lag, on: ['body'] }: una cola que va por rumbos; cada tramo llega un poco después que el anterior, y al acabar están todos en su sitio
 module.exports = ({ hip: HIP, knee: KNEE, ankle: ANKLE, toe: TOE = 13.5, heel: HEEL = 5, rise: RISE = 4, sway = 1.4, rest: REST = {}, split = null, dress = null, own: OWN = {}, tail: TAIL = null }) => {
     const A = len(HIP, KNEE), B = len(KNEE, ANKLE), T0 = turn(HIP, KNEE), S0 = turn(KNEE, ANKLE);
@@ -71,7 +71,7 @@ module.exports = ({ hip: HIP, knee: KNEE, ankle: ANKLE, toe: TOE = 13.5, heel: H
             out.chest = { rotation: all.map(([t, v, e]) => [t, v.map(x => x * split.chest), e]) };
             out.body = { ...out.body, rotation: all.map(([t, v, e]) => [t, v.map(x => x * (1 - split.chest)), e]) };
         }
-        if (dress) dress(out, times, { length, loop });
+        if (dress) dress(out, times, { length, loop, name });
         if (TAIL) tail(out, times);
         m.animations[name] = { length, loop, bones: slim(out) };
     };
