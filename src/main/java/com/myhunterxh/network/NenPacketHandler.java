@@ -34,6 +34,10 @@ public final class NenPacketHandler {
         registrar.playToClient(FusionFxPacket.TYPE, FusionFxPacket.CODEC, FusionFxPacket::handleClient);
         registrar.playToClient(FusionLookPacket.TYPE, FusionLookPacket.CODEC, FusionLookPacket::handleClient);
         registrar.playToServer(FusionActionPacket.TYPE, FusionActionPacket.CODEC, FusionActionPacket::handleServer);
+        registrar.playToClient(FormSyncPacket.TYPE, FormSyncPacket.CODEC, FormSyncPacket::handleClient);
+        registrar.playToClient(FormLookPacket.TYPE, FormLookPacket.CODEC, FormLookPacket::handleClient);
+        registrar.playToClient(FormSignPacket.TYPE, FormSignPacket.CODEC, FormSignPacket::handleClient);
+        registrar.playToServer(FormActionPacket.TYPE, FormActionPacket.CODEC, FormActionPacket::handleServer);
         registrar.playToClient(AuraLookPacket.TYPE, AuraLookPacket.CODEC, AuraLookPacket::handleClient);
         registrar.playToClient(AuraTypePacket.TYPE, AuraTypePacket.CODEC, AuraTypePacket::handleClient);
         registrar.playToClient(RobeLookPacket.TYPE, RobeLookPacket.CODEC, RobeLookPacket::handleClient);
@@ -327,6 +331,7 @@ public final class NenPacketHandler {
         registrar.playToClient(HatsuHitPacket.TYPE, HatsuHitPacket.CODEC, HatsuHitPacket::handleClient);
 
         registrar.playToClient(OpenPlotPagePacket.TYPE, OpenPlotPagePacket.CODEC, OpenPlotPagePacket::handleClient);
+        registrar.playToClient(OpenTalePacket.TYPE, OpenTalePacket.CODEC, OpenTalePacket::handleClient);
         registrar.playToClient(SignalPacket.TYPE, SignalPacket.CODEC, SignalPacket::handleClient);
         registrar.playToClient(AlarmPacket.TYPE, AlarmPacket.CODEC, AlarmPacket::handleClient);
         registrar.playToClient(TombPacket.TYPE, TombPacket.CODEC, TombPacket::handleClient);

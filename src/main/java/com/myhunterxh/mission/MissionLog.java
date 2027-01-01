@@ -14,6 +14,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.company.Clans;
+import com.myhunterxh.dimension.continent.Hollow;
 import com.myhunterxh.dimension.continent.Realm;
 import com.myhunterxh.dossier.DossierState;
 import com.myhunterxh.dossier.Dossiers;
@@ -50,6 +51,11 @@ import com.myhunterxh.story.underworld.UnderworldChapter;
 import com.myhunterxh.story.underworld.UnderworldEnding;
 import com.myhunterxh.tomb.TombState;
 import com.myhunterxh.tomb.Tombs;
+import com.myhunterxh.village.Kin;
+import com.myhunterxh.village.Villages;
+import com.myhunterxh.village.tale.Beat;
+import com.myhunterxh.village.tale.Tale;
+import com.myhunterxh.village.tale.Tales;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -77,8 +83,8 @@ public final class MissionLog {
     /** Qué es cada línea. Su nombre es el que se guarda al seguirla. */
     public enum Kind {
         STORY(Group.STORY), STEP(Group.STORY), AHEAD(Group.STORY),
-        JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), LOST(Group.OPEN), HEIST(Group.OPEN), TOMB(Group.OPEN), CONSULT(Group.OPEN), TECHNIQUE(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN),
-        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), CONSULTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE),
+        JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), LOST(Group.OPEN), HEIST(Group.OPEN), TOMB(Group.OPEN), CONSULT(Group.OPEN), ORIGIN(Group.OPEN), TECHNIQUE(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN),
+        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), CONSULTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE), PEOPLE(Group.FREE),
         BEASTS(Group.OPEN), PAST(Group.DONE);
 
         public final Group group;
@@ -121,7 +127,7 @@ public final class MissionLog {
         public static final Live NONE = new Live(null, null, null, false, 0, CommonComponents.EMPTY, false, 0, Bond.NONE);
     }
 
-    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070, BOUNTY = 0xFFFF9A5A, HUNTER = 0xFFE8C860, LOST = 0xFF9AD8C0, HEIST = 0xFFB388FF, TOMB = 0xFFE0C48A, CLINIC = 0xFFFF9AA8;
+    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070, BOUNTY = 0xFFFF9A5A, HUNTER = 0xFFE8C860, LOST = 0xFF9AD8C0, HEIST = 0xFFB388FF, TOMB = 0xFFE0C48A, CLINIC = 0xFFFF9AA8, RAVEN = 0xFFB79CFF;
 
     private MissionLog() {}
 
@@ -134,6 +140,7 @@ public final class MissionLog {
         boolean over = FirstStep.isOver(cap);
         if (over) story(cap, live, out, past);
         else first(cap, out, past);
+        origin(cap, live, out, past);
         technique(cap, over, out);
         job(cap, live, out);
         plot(cap, out, past);
@@ -328,6 +335,25 @@ public final class MissionLog {
         Component title = tr("plot.chapter", plot.title(), Professions.roman(s.chapter()));
         if (s.isOpen()) out.add(line(Kind.PLOT, title, plot.tr("next." + s.beat()), s.chapter() - 1, Plot.CHAPTERS, color, () -> new ItemStack(Items.WRITABLE_BOOK)));
         else out.add(new Entry(Kind.PLOT, null, State.LATER, title, Professions.grade(cap) < s.chapter() ? tr("plot.wait", Professions.roman(s.chapter())) : tr("plot.soon"), s.chapter() - 1, Plot.CHAPTERS, GREY, false, () -> new ItemStack(Items.WRITABLE_BOOK)));
+    }
+
+    /** «¿De dónde vengo?», y lo que le guardan los suyos cuando ya manda en la aldea. Antes de la visión no se dice nada. */
+    private static void origin(INenCapability cap, Live live, List<Entry> out, List<Entry> past) {
+        Hollow home = Tales.home(cap);
+        if (home == null || cap.village().tale(home).is(Beat.VISION)) return;
+        Tale t = cap.village().tale(home);
+        Component elder = Kin.ELDER.who(home, 0).label();
+        if (t.is(Beat.CHIEF)) {
+            past.addFirst(past(Tales.tr("title"), tr("past.plot")));
+            long left = NenConfig.COMMON.taleGift.get() - (live.day - t.gift());
+            out.add(line(Kind.PEOPLE, Villages.label(home), left <= 0 ? Tales.tr("people.gift", elder) : Tales.tr("people.wait", Tales.days(left)), 0, 1, RAVEN, () -> new ItemStack(ModItems.RAVEN_MEDALLION.get())));
+            return;
+        }
+        Component wait = Tales.missing(cap, t);
+        if (wait == null && !t.isTold()) wait = t.is(Beat.MARK) || t.is(Beat.PAGE) ? Tales.tr("wait.call") : t.is(Beat.TRAIL) && t.nights() == 0 ? Tales.tr("wait.night") : null;
+        Component text = wait != null ? wait : Tales.tr("mission." + t.beat().id() + (t.is(Beat.PAGE) && t.has(Tale.Once.COPY) ? ".copy" : ""), elder);
+        out.add(new Entry(Kind.ORIGIN, null, wait != null ? State.LATER : State.OPEN, Tales.tr("title"), text, t.beat().ordinal() - 1, Beat.CHIEF.ordinal() - 1, wait != null ? GREY : RAVEN, false,
+                () -> new ItemStack(t.isPast(Beat.TRAIL) ? ModItems.RAVEN_FEATHER.get() : Items.SPYGLASS)));
     }
 
     /** El expediente que se lleva, y qué toca. */

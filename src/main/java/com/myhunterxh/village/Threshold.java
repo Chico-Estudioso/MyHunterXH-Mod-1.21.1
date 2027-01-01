@@ -5,6 +5,7 @@ import com.myhunterxh.dimension.Porpora;
 import com.myhunterxh.dimension.continent.Hollow;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.technique.GyoHandler;
+import com.myhunterxh.village.tale.Tales;
 import com.myhunterxh.worldgen.island.IslandSitePiece;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -112,7 +113,7 @@ final class Threshold {
 
     private static @Nullable Hollow mine(ServerPlayer p) {
         if (!Porpora.isInside(p)) return null;
-        for (Hollow home : Hollow.values()) if (far(p, home) <= FORGET && Villages.isWelcome(p, home)) return home;
+        for (Hollow home : Hollow.values()) if (far(p, home) <= FORGET && Villages.isWelcome(p, home) && Tales.knowsWay(p, home)) return home;
         return null;
     }
 

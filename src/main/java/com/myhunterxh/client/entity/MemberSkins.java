@@ -27,6 +27,7 @@ public final class MemberSkins {
     private MemberSkins() {}
 
     public static ResourceLocation texture(long seed, Job job) {
+        if (seed == Wanderer.SEED) return Cast.ALA_GUARDIA.texture(); // ya tenía cara antes de entrar en el clan
         return DONE.computeIfAbsent(new Key(seed, job), k -> {
             ResourceLocation id = MyHunterXH.id("clan/" + Long.toHexString(seed) + job.id);
             Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(paint(seed, job)));

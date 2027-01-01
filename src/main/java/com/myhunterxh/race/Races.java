@@ -260,7 +260,8 @@ public final class Races {
         set(p, Attributes.STEP_HEIGHT, Pieces.STEP, state.worth(Change.ORUGAS) > 0 ? Pieces.STEP_MORE : 0, AttributeModifier.Operation.ADD_VALUE);
     }
 
-    private static void set(ServerPlayer p, Holder<Attribute> what, ResourceLocation id, double amount, AttributeModifier.Operation how) {
+    /** Le deja ese cambio con ese nombre, y solo uno; con 0, se lo quita. */
+    public static void set(ServerPlayer p, Holder<Attribute> what, ResourceLocation id, double amount, AttributeModifier.Operation how) {
         AttributeInstance own = p.getAttribute(what);
         if (own == null) return;
         AttributeModifier was = own.getModifier(id);
