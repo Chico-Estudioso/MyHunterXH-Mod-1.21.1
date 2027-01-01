@@ -1160,7 +1160,10 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Aprobado por el autor:** el cuervo. Y cambia el orden: primero Rampage y después el Armazón.
 - **Hecho:** Rampage, con su textura y sus diez animaciones. [Su lámina](img/modelo-form-rampage.png) es un dibujo de Blockbench. Cada golpe cae cuando lo da el código de `race/form/kit/Rampage`.
 - **Para reutilizar:** `garfio.js` y `garfios_mueve.js`, brazos de tramos que salen de una espalda, cada uno a su ritmo; `stance` y `handsUp`, en `jefe.js`; y `gash`, carne agrietada, en `pintar.py`. Cinco modelos de antes, rehechos con los scripts de ahora, salen idénticos.
-- **Falta:** que el autor vea la lámina. Después, y de uno en uno, el Armazón, el lobo, la orca y el murciélago.
+- **Aprobado por el autor:** Rampage. Pide el Armazón y el lobo seguidos, sin esperar su respuesta entre uno y otro.
+- **A medias, el Armazón** (`form_frame.js` y `form_frame_mueve.js`): hechos el cuerpo, la chapa (`hull`, en `pintar.py`) y las animaciones, más `catch`, que es cuando vuelve el puño. Sin exportar y sin lámina. Por corregir: los brazos
+  de `shut` y de `slam`, la mano izquierda de `fist`, que tapa el pecho, y el destello de `chest`, demasiado grande. Después: `comprobar.js`, `giros.py`, `medidas.js`, apuntarlo en `tipos.json` y `laminas.json`, lámina y vídeo.
+- **Falta:** acabar el Armazón y hacer el lobo, que solo tiene la silueta. Con la lámina de los dos vista, la orca y el murciélago.
 - **Sin probar en juego:** T542.
 
 ### 2027-01-01 — El cuervo, vestido (las formas de raza, a medias, #365)

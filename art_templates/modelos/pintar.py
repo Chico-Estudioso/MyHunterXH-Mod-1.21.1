@@ -257,6 +257,31 @@ def tone(cube, face, p, s, t):
             v -= 0.10 * (1 - p[1] / h if h > d else 1 - p[2] / d)
     elif mat == "metal":
         v = LIGHT[face] * 0.4 + (0.60 if p[1] > h - 0.5 else 0.46 if p[1] > 0.5 and h > 1 else 0.36)
+    elif mat == "hull":  # chapa de robot: cada cara es un panel, con su junta, sus remaches en las esquinas, el canto de arriba pelado y algún arañazo. panel: a cuánto del borde va la junta (0, sin ella)
+        a, b = [(p[i], size[i]) for i in range(3) if i != axis]
+        near, seam = edge(p, size, axis), opt.get("panel", 2)
+        big = min(a[1], b[1]) >= 9 and seam
+        v = 0.53 + opt.get("shade", 0.0) + LIGHT[face] * 1.5 + 0.13 * (p[1] / h - 0.5) * (axis != 1) + 0.05 * (noise(name, axis, "cepillado", int(p[1] if axis != 1 else p[2])) - 0.5)
+        v += (0.17 if p[1] > h - 1 else -0.15 if p[1] < 1 else 0.04 if near < 1 else 0.0) if axis != 1 and h > 2 else 0.08 if near < 1 else 0.0
+        if big:
+            v += -0.20 if seam <= near < seam + 1 else 0.07 if seam + 1 <= near < seam + 2 else 0.0
+            v += 0.24 if all(seam - 1 <= min(q, s - q) < seam for q, s in (a, b)) else 0.0
+        v += 0.20 if near < 2 and noise(name, "mella", int(p[0] / 2), int(p[1] / 2), int(p[2] / 2)) > 0.94 else 0.0
+        line = a[0] + b[0] * 0.55 + noise(name, face, "sesgo") * 31
+        v += 0.12 if line % 17 < 0.9 and noise(name, face, "arañazo", int(line / 17), int(b[0] / 5)) > 0.62 else 0.0
+        v -= 0.07 * (1 - p[1] / h) if axis != 1 and noise(name, axis, "chorreo", int(a[0] if axis == 2 else b[0])) > 0.86 else 0.0
+    elif mat == "grille":  # rejilla: ranuras oscuras de lado a lado, dentro de un marco. flow: «y», de arriba abajo
+        k = int(p[1] if opt.get("flow") != "y" else p[0] if axis != 0 else p[2])
+        v = 0.52 + opt.get("shade", 0.0) + LIGHT[face] + (0.14 if p[1] > h - 1 else 0.0) if edge(p, size, axis) < 1 or axis == 1 else 0.10 if k % 2 else 0.44 + opt.get("shade", 0.0)
+    elif mat == "rod":  # vástago de pistón: pulido, con un brillo a lo largo y un anillo cada tanto
+        long = opt.get("along", max(range(3), key=lambda i: size[i]))
+        k = [i for i in range(3) if i not in (axis, long)][0] if axis != long else (long + 1) % 3
+        side = p[k] / size[k]
+        v = 0.50 + opt.get("shade", 0.0) + LIGHT[face] + (0.34 if 0.2 < side < 0.45 else -0.16 if side > 0.8 else 0.0) - (0.22 if p[long] % opt.get("ring", 7) < 1 else 0.0)
+    elif mat == "hazard":  # franjas de aviso, en diagonal: claras y oscuras, con la pintura saltada
+        a, b = [p[i] for i in range(3) if i != axis]
+        v = (0.86 if (a + b) % 6 < 3 else 0.10) + opt.get("shade", 0.0) + LIGHT[face]
+        v = 0.40 if noise(name, face, "saltada", int(a / 1.5), int(b / 1.5)) > 0.84 else v
     elif mat == "gem":
         c = math.hypot((p[0] - w / 2) / w, (p[1] - h / 2) / h)
         v = 1.0 - 0.45 * c
