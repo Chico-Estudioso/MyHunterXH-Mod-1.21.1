@@ -231,7 +231,7 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue mindSlow, mindFast, mindRest, mindTurn, mindTired, mindFleeTicks, mindTwin, mindLearn, mindDodge, reflexFrom, reflexFull, reflexWild;
     public final ModConfigSpec.IntValue knackWakeTicks, knackGuardReel, knackGuardOpen, knackChaseLose;
     public final ModConfigSpec.DoubleValue knackWakeRange, knackGuardShare, knackGuardArc, knackGuardTurn, knackChaseFar, knackChaseNear, knackChaseSpeed;
-    public final ModConfigSpec.DoubleValue mindChance, mindCutHit, mindAnswerHit, mindSpill, mindFleeAt, mindFleeTo, reflexMost, headFrom, headHit;
+    public final ModConfigSpec.DoubleValue mindChance, mindCutHit, mindAnswerHit, mindArcher, mindSpill, mindFleeAt, mindFleeTo, reflexMost, headFrom, headHit;
 
     // --- Mau (触, instinto innato del tipo de Nen) ---
     public final ModConfigSpec.DoubleValue mauAuraCost;     // coste base (común); menor que cualquier Hatsu
@@ -1079,6 +1079,7 @@ public final class NenConfig {
         mindTired = b.comment("Ticks que espera su tecnica de siempre despues de contestar").defineInRange("tired_ticks", 60, 0, 1200);
         mindCutHit = b.comment("Corta: dano, en partes de su ataque").defineInRange("cut_hit", 0.6, 0.0, 10.0);
         mindAnswerHit = b.comment("Choca: dano si la suelta sin chocar, en partes de su ataque").defineInRange("clash_hit", 1.5, 0.0, 10.0);
+        mindArcher = b.comment("Quien tira de lejos: parte de eso que quita lo que contesta. Sus flechas fallan, y esto a quien esta quieto no").defineInRange("archer_hit", 0.5, 0.0, 10.0);
         mindSpill = b.comment("Parte de su vida que hay que quitarle de un golpe para que suelte lo que esta juntando").defineInRange("spill", 0.06, 0.0, 1.0);
         mindFleeAt = b.comment("Se aparta: con que parte de su vida se va").defineInRange("retreat_below", 0.35, 0.0, 1.0);
         mindFleeTo = b.comment("Y con cual vuelve, como mucho").defineInRange("retreat_heals_to", 0.6, 0.0, 1.0);
