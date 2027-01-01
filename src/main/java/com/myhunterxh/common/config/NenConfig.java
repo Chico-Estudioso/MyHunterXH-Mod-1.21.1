@@ -634,6 +634,21 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue rowGoldSeconds;
     public final ModConfigSpec.IntValue rowSilverSeconds;
 
+    // Lo que pesa cada cosa en un combate
+    public final ModConfigSpec.IntValue weightFrom;
+    public final ModConfigSpec.IntValue weightFull;
+    public final ModConfigSpec.DoubleValue weightArm;
+    public final ModConfigSpec.DoubleValue weightShu;
+    public final ModConfigSpec.DoubleValue weightFist;
+    public final ModConfigSpec.DoubleValue weightFistBase;
+    public final ModConfigSpec.DoubleValue weightFistLevel;
+    public final ModConfigSpec.DoubleValue weightAura;
+    public final ModConfigSpec.DoubleValue weightAuraRen;
+    public final ModConfigSpec.DoubleValue weightAuraArm;
+    public final ModConfigSpec.IntValue weightAuraTicks;
+    public final ModConfigSpec.DoubleValue weightCardFists;
+    public final ModConfigSpec.DoubleValue weightCardHatsu;
+
     // --- Tu clan ---
     public final ModConfigSpec.IntValue clanRebirths;
     public final ModConfigSpec.IntValue huntmasterDay;
@@ -1875,7 +1890,7 @@ public final class NenConfig {
                 + "Hatsu y se exige ser Cazador para competir (canon: 200)")
                 .defineInRange("nen_floor", 200, 1, 1000);
         arenaHpBase = b.comment("Vida de un rival del Coliseo respecto a la de un duelo de entrenamiento")
-                .defineInRange("hp_base", 2.0, 0.1, 100.0);
+                .defineInRange("hp_base", 3.4, 0.1, 100.0);
         arenaDmgBase = b.comment("Golpe de un rival del Coliseo respecto al de un duelo de entrenamiento")
                 .defineInRange("dmg_base", 0.3, 0.0, 100.0);
         arenaKnockback = b.comment("Cuanto aguanta los empujones un rival del Coliseo (0-1). Sin esto, con la espada no llega ni a acercarse")
@@ -3035,7 +3050,7 @@ public final class NenConfig {
         formWolfJump = b.comment("Lobo: bloques que salta.").defineInRange("wolf_jump", 3.0, 0.0, 32.0);
         formWolfFall = b.comment("Lobo: bloques desde los que cae sin hacerse dano.").defineInRange("wolf_fall", 12.0, 0.0, 256.0);
         formWolfSmell = b.comment("Lobo: por cuanto se multiplica la distancia a la que huele.").defineInRange("wolf_smell", 2.0, 1.0, 16.0);
-        formDamage = b.comment("Pelea: por cuanto se multiplica todo lo que pegan, antes de contar el aura y el nivel como en un Hatsu.").defineInRange("damage", 1.35, 0.0, 100.0);
+        formDamage = b.comment("Pelea: por cuanto se multiplica todo lo que pegan, antes de contar el aura y el nivel como en un Hatsu.").defineInRange("damage", 1.55, 0.0, 100.0);
         formFrameDamage = doubles(b, "frame_damage", "Armazon, lo que pega: el punetazo, el puno suelto a la ida y a la vuelta, la caida de los propulsores y cada toque del rayo (son diez)", 2.1, 4.0, 2.0, 5.0, 1.5);
         formFrameRest = doubles(b, "frame_rest", "Armazon, segundos de espera: puno suelto, propulsores, cerrarse y abrir el pecho", 7.0, 9.0, 12.0, 15.0);
         formFrameReach = b.comment("Armazon: bloques a los que llegan sus punetazos.").defineInRange("frame_reach", 5.0, 1.0, 32.0);
@@ -3103,6 +3118,23 @@ public final class NenConfig {
         rowGoldSeconds = b.comment("Segundos para el oro.").defineInRange("gold_seconds", 480, 1, 100000);
         rowSilverSeconds = b.comment("Segundos para la plata.").defineInRange("silver_seconds", 720, 1, 100000);
         b.pop();
+        b.pop();
+
+        b.comment("Lo que pesa cada cosa contra quien domina el Nen: primero los Hatsus, despues el puno con aura y al final las armas. Contra quien no lo usa no cambia nada")
+                .push("weight");
+        weightFrom = b.comment("Nivel de Nen hasta el que las armas y los punos hacen lo de siempre.").defineInRange("from_level", 12, 0, 100);
+        weightFull = b.comment("Nivel desde el que se nota entero.").defineInRange("full_level", 30, 1, 100);
+        weightArm = b.comment("Parte del dano que le hace un arma sin Shu.").defineInRange("arm", 0.28, 0.0, 10.0);
+        weightShu = b.comment("Parte del dano que le hace un arma con Shu.").defineInRange("arm_shu", 0.33, 0.0, 10.0);
+        weightFist = b.comment("Parte del dano que le hace un puno con aura.").defineInRange("fist", 0.42, 0.0, 10.0);
+        weightFistBase = b.comment("Dano que suma el aura a un punetazo en Ten, Ryu o Ren, con la mano vacia.").defineInRange("fist_base", 3.75, 0.0, 1000.0);
+        weightFistLevel = b.comment("Y lo que suma ademas por cada nivel.").defineInRange("fist_per_level", 0.025, 0.0, 100.0);
+        weightAura = b.comment("Aura que devuelve un punetazo entero que llega, en Ten o en Ryu.").defineInRange("aura_back", 4.0, 0.0, 1000.0);
+        weightAuraRen = b.comment("Parte de eso que devuelve en Ren: con 0.5 compensa lo que gasta, y no mas.").defineInRange("aura_back_ren", 0.5, 0.0, 10.0);
+        weightAuraArm = b.comment("Parte de eso que devuelve con un arma en la mano, o en Ken.").defineInRange("aura_back_arm", 0.33, 0.0, 10.0);
+        weightAuraTicks = b.comment("Ticks entre dos golpes que devuelven aura.").defineInRange("aura_back_ticks", 10, 1, 1200);
+        weightCardFists = b.comment("Punetazos por segundo que supone la comparacion de la Tarjeta.").defineInRange("card_fists_per_second", 1.9, 0.0, 20.0);
+        weightCardHatsu = b.comment("Dano que supone la comparacion por cada punto de aura gastado en Hatsus.").defineInRange("card_damage_per_aura", 0.5, 0.0, 100.0);
         b.pop();
 
         b.comment("Efectos 3D (GeckoLib) — opcionales. Con false solo se ven las particulas vanilla (modo purista).")

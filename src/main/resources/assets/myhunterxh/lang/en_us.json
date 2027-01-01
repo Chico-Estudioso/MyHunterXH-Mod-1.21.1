@@ -2806,9 +2806,9 @@
   "screen.myhunterxh.card.need.points": "%s points in %s",
   "screen.myhunterxh.card.need.level": "Level %s",
   "screen.myhunterxh.card.need.none": "What you carry is enough.",
-  "screen.myhunterxh.card.need.each": "Each one on its own, everything else the same. Your Hatsus and your dodging are not counted.",
+  "screen.myhunterxh.card.need.each": "Each one on its own, everything else the same. The Hatsus on your bar count roughly; your dodging does not.",
   "screen.myhunterxh.card.need.far": "None is enough on its own: it takes several.",
-  "screen.myhunterxh.card.need.play": "Neither a better sword nor more levels change this. Here it is about how you play.",
+  "screen.myhunterxh.card.need.play": "Neither another Hatsu nor more levels change this. Here it is about how you play.",
   "screen.myhunterxh.card.need.giant": "The level it was made for.",
   "screen.myhunterxh.card.advice_beyond": "Nothing you train will prepare you for this.",
   "porpora.myhunterxh.busy": "§cNot now: you are in the middle of a fight.",
@@ -3596,7 +3596,7 @@
   "guide.myhunterxh.types": "The six types",
   "guide.myhunterxh.types.text": "Neighbours are compatible: learning and using their techniques costs a bit more than yours. The further away, the dearer; the opposite one is the worst.\n\nEnhancer: strength and endurance.\nTransmuter: changes what their aura is.\nEmitter: aura at a distance.\nConjurer: creates objects and conditions.\nManipulator: controls others.\nSpecialist: whatever fits nowhere else.",
   "guide.myhunterxh.techniques": "Basic techniques",
-  "guide.myhunterxh.techniques.text": "You can hold only one stance at a time: Ten, Ren, Zetsu, Ken or Ryu. Gyo and En add to it. When you drop Ren, Ken or Ryu you return to Ten.\n\nIn hides your next Hatsu. Gyo or En shows what others hide from you.",
+  "guide.myhunterxh.techniques.text": "You can hold only one stance at a time: Ten, Ren, Zetsu, Ken or Ryu. Gyo and En add to it. When you drop Ren, Ken or Ryu you return to Ten.\n\nIn hides your next Hatsu. Gyo or En shows what others hide from you.\n\nAgainst someone who masters Nen, Hatsus count the most. Then your fists: empty hand, in Ten, Ryu or Ren. Weapons come last and barely hurt them; with Shu, a little more. Every blow that lands gives you aura back, and fists give more: hit to charge up and finish with a Hatsu. Against animals and anyone without Nen, a weapon works as always.",
   "guide.myhunterxh.techniques.level": "  level %s · key %s",
   "guide.myhunterxh.keys": "Keys",
   "guide.myhunterxh.keys.text": "In Nen mode, keys 1 to 8 cast your Hatsu.",
@@ -8365,5 +8365,7 @@
   "cmd.myhunterxh.tactic_none": "There is nothing called \"%s\".",
   "cmd.myhunterxh.habit_nobody": "Look at someone who fights: a foe, a mafia boss or a mentor.",
   "cmd.myhunterxh.people_none": "There is nobody to show yet from the race \"%s\".",
-  "cmd.myhunterxh.habit_cannot": "They can't right now: they need people, room or to be closer."
+  "cmd.myhunterxh.habit_cannot": "They can't right now: they need people, room or to be closer.",
+  "tutorial.myhunterxh.weight": "§b[Tip] §fA weapon barely hurts someone who masters Nen, and with Shu only a little more. Put it away and hit with an empty hand in Ten, Ryu or Ren: it hurts more, and every blow gives you aura back for your next Hatsu, which is what hurts them most.",
+  "screen.myhunterxh.card.need.hatsus": "%s Hatsus that hit on your bar"
 }

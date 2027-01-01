@@ -4,6 +4,7 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.fusion.Brawl;
 import com.myhunterxh.fusion.Hush;
+import com.myhunterxh.nen.system.Weight;
 import com.myhunterxh.network.FormLookPacket;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
@@ -36,6 +37,9 @@ public final class Shift extends Brawl {
 
     @Override
     protected String source() { return SOURCE; }
+
+    /** Un golpe sin técnica, el del clic: contra quien domina el Nen pesa como un puño, igual que en su cuerpo. */
+    public void strike(LivingEntity e, double base) { Weight.bare(() -> hurt(e, base)); }
 
     @Override
     protected void struck(LivingEntity target) { kit.struck(target); }

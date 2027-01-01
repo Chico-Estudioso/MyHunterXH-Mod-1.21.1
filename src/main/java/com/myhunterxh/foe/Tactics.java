@@ -333,10 +333,10 @@ public final class Tactics {
     /** Lo suelto que está, de 0 a 1: los del principio se lo piensan más y dan más flojo. */
     private float grown() { return Mth.clamp(Minds.level(foe) / 30F, 0, 1); }
 
-    /** Sale: después de dar, cuando le caen dos seguidas sin saber cubrirse, o si tira de lejos y se le ha pegado alguien. */
+    /** Sale: después de dar, cuando le caen dos seguidas sin saber cubrirse, o si tira de lejos y se le ha pegado alguien. Por lo que le caiga, solo si entre tanto no le tocaba pegar: apartarse no puede salirle más caro que quedarse. */
     private boolean leaves(ServerPlayer p, double far) {
         if (!knows(Tactic.STEPS) || hop > 0 || !foe.onGround()) return false;
-        boolean after = leaves && foe.tickCount - struck < 10, beaten = !known.contains(Tactic.KEN) && blows >= 2 && foe.tickCount - took <= 20, crowded = foe.shoots() && far < 4.5;
+        boolean after = leaves && foe.tickCount - struck < 10, beaten = !known.contains(Tactic.KEN) && blows >= 2 && foe.tickCount - took <= 20 && foe.tickCount - struck <= NenConfig.COMMON.tacticStrikes.get() - Skip.LASTS, crowded = foe.shoots() && far < 4.5;
         leaves = false;
         if (!after && !beaten && !crowded || far > FAR || !after && !crowded && !isTime()) return false;
         blows = 0;

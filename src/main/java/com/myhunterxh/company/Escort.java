@@ -19,6 +19,7 @@ import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.Sparring;
+import com.myhunterxh.nen.system.Weight;
 import com.myhunterxh.party.Duels;
 import com.myhunterxh.phone.Visits;
 import com.myhunterxh.story.StoryEncounters;
@@ -327,7 +328,7 @@ public final class Escort {
     /** Un golpe: la parte que le toca de lo que has pegado tú, y nunca el último. */
     private void strike(ServerPlayer p, LivingEntity e, boolean ranged) {
         // Si no has pegado desde el último, lo que pegarías a mano: nunca más de su parte.
-        float amount = (float) Math.max(owed, share(who) * p.getAttributeValue(Attributes.ATTACK_DAMAGE));
+        float amount = (float) Math.max(owed, share(who) * p.getAttributeValue(Attributes.ATTACK_DAMAGE) * Weight.factor(Weight.inHand(p), e));
         owed = 0;
         body.triggerAnim(ranged ? "cast" : "attack");
         if (ranged) line(e);

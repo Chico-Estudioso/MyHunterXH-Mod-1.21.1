@@ -267,7 +267,7 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
         if (def.hostile()) {
             this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
         }
-        // Técnicas de combate por tipo cada 4-7 segundos. Quien no tiene Nen no las usa hasta que lo despierta.
+        // Técnicas de combate por tipo cada 8-14 segundos. Quien no tiene Nen no las usa hasta que lo despierta.
         if (def.hostile() || def.retaliates()) {
             this.goalSelector.addGoal(0, new FoeMind.Hold(this));
             this.goalSelector.addGoal(2, new NenCombatGoal(this));

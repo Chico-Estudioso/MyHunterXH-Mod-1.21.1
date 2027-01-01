@@ -2806,9 +2806,9 @@
   "screen.myhunterxh.card.need.points": "%s puntos en %s",
   "screen.myhunterxh.card.need.level": "Nivel %s",
   "screen.myhunterxh.card.need.none": "Con lo que llevas te basta.",
-  "screen.myhunterxh.card.need.each": "Cada cosa por separado, con todo lo demás igual. No cuenta tus Hatsus ni que esquives.",
+  "screen.myhunterxh.card.need.each": "Cada cosa por separado, con todo lo demás igual. Cuenta a ojo los Hatsus de tu barra, y no que esquives.",
   "screen.myhunterxh.card.need.far": "Ninguna basta por sí sola: hacen falta varias.",
-  "screen.myhunterxh.card.need.play": "Ni otra espada ni más nivel lo cambian. Aquí manda cómo juegues.",
+  "screen.myhunterxh.card.need.play": "Ni otro Hatsu ni más nivel lo cambian. Aquí manda cómo juegues.",
   "screen.myhunterxh.card.need.giant": "Es el nivel para el que está hecho.",
   "screen.myhunterxh.card.advice_beyond": "Nada de lo que entrenes te prepara para esto.",
   "porpora.myhunterxh.busy": "§cAhora no: estás en mitad de un combate.",
@@ -3596,7 +3596,7 @@
   "guide.myhunterxh.types": "Los seis tipos",
   "guide.myhunterxh.types.text": "Los que se tocan son compatibles: aprender y usar sus técnicas cuesta algo más que las tuyas. Cuanto más lejos, más caro; el de enfrente es el peor.\n\nPotenciador: fuerza y aguante.\nTransmutador: cambia lo que es su aura.\nEmisor: aura a distancia.\nConjurador: crea objetos y condiciones.\nManipulador: controla a otros.\nEspecialista: lo que no encaja en ningún sitio.",
   "guide.myhunterxh.techniques": "Técnicas básicas",
-  "guide.myhunterxh.techniques.text": "Solo puedes estar en una postura a la vez: Ten, Ren, Zetsu, Ken o Ryu. Gyo y En se suman a la que lleves. Al soltar Ren, Ken o Ryu vuelves a Ten.\n\nEl In esconde tu próximo Hatsu. Con Gyo o En ves lo que te esconden a ti.",
+  "guide.myhunterxh.techniques.text": "Solo puedes estar en una postura a la vez: Ten, Ren, Zetsu, Ken o Ryu. Gyo y En se suman a la que lleves. Al soltar Ren, Ken o Ryu vuelves a Ten.\n\nEl In esconde tu próximo Hatsu. Con Gyo o En ves lo que te esconden a ti.\n\nContra quien domina el Nen, lo que más pesa son los Hatsus. Después, los puños: con la mano vacía y en Ten, Ryu o Ren. Lo último, las armas, que apenas le hacen nada; con Shu, algo más. Cada golpe que le llega te devuelve aura, y a puño más: pega para cargarte y remata con un Hatsu. Contra animales y contra quien no usa el Nen, un arma sirve como siempre.",
   "guide.myhunterxh.techniques.level": "  nivel %s · tecla %s",
   "guide.myhunterxh.keys": "Teclas",
   "guide.myhunterxh.keys.text": "En modo Nen, las teclas 1 a 8 lanzan tus Hatsus.",
@@ -8365,5 +8365,7 @@
   "cmd.myhunterxh.tactic_none": "No hay nada que se llame «%s».",
   "cmd.myhunterxh.habit_nobody": "Mira a alguien que pelee: un enemigo, un jefe de la mafia o un instructor.",
   "cmd.myhunterxh.people_none": "De la raza «%s» no hay nadie que enseñar todavía.",
-  "cmd.myhunterxh.habit_cannot": "Ahora no puede: le falta gente, sitio o estar más cerca."
+  "cmd.myhunterxh.habit_cannot": "Ahora no puede: le falta gente, sitio o estar más cerca.",
+  "tutorial.myhunterxh.weight": "§b[Consejo] §fUn arma apenas le hace nada a quien domina el Nen, y con Shu, poco más. Guárdala y pega con la mano vacía en Ten, Ryu o Ren: duele más, y cada golpe te devuelve aura para el siguiente Hatsu, que es lo que más le quita.",
+  "screen.myhunterxh.card.need.hatsus": "%s Hatsus que peguen en tu barra"
 }
