@@ -1251,7 +1251,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 
 ## Diario
 
-### 2027-01-01 — Nueve nombres nuevos
+### 2027-01-01 — Nueve nombres nuevos (#369)
 
 - **Del autor,** que los puso entre paréntesis en cada imagen. Los enemigos con Nen: **Yango Sergon** (`despierta_contigo`), **Sargento Escarlata** (`veterano_mafia`), **Krust Goldon** (`escudo_nen`), **Denkonito** (`perseguidor_nen`) y **Pirs Sitto** (`tirador_nen`). Quienes enseñan los Hatsus de las familias: **Rebeka Blue** (`blue_maestro`), **Lepre BrisaDurmiente** (`grin_maestro`), **Ardion** (`carmesi_maestro`) y **Milo Lucifer** (`yevia_libro`).
 - **Hecho:** los cinco enemigos se llaman así en el juego, en los dos idiomas: encima de la cabeza, en su huevo y en el Bestiario. Y en todos los documentos que se usan. Los archivos y las órdenes no cambian, así que las partidas guardadas no se enteran.
