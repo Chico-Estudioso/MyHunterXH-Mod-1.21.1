@@ -221,22 +221,31 @@ public class LetterScreen extends NenScreen {
         }
         for (Glyph g : Glyph.values()) {
             if (!hit(mx, my, left() + 8, rowY(g), LIST_W, ROW - 2)) continue;
-            click();
             glyph = g;
-            step = Step.CHOOSING;
-            play = null;
-            return true;
+            return chosen();
+        }
+        int tab = glyph.isScroll() ? -1 : tabAt(2, sideX(), boardY() + 13, SIDE_W + 2, mx, my);
+        if (tab >= 0) {
+            surface = Surface.of(tab);
+            return chosen();
         }
         if (glyph == Glyph.ART) {
             List<HatsuTechnique> all = techniques();
             for (int i = page * ACROSS * DOWN; i < Math.min(all.size(), (page + 1) * ACROSS * DOWN); i++) {
                 if (!hit(mx, my, iconX(i), iconY(i), ICON, ICON)) continue;
-                click();
                 technique = all.get(i).id();
-                return true;
+                return chosen();
             }
         }
         return press(mx, my) || super.mouseClicked(mx, my, button);
+    }
+
+    /** Cambiar de idea antes de empezar vuelve al principio: lo que se pide se mira otra vez. */
+    private boolean chosen() {
+        click();
+        step = Step.CHOOSING;
+        play = null;
+        return true;
     }
 
     @Override
@@ -249,7 +258,7 @@ public class LetterScreen extends NenScreen {
 
     private int rowY(Glyph g) { return top() + HEAD + g.ordinal() * ROW; }
     private int iconX(int i) { return sideX() + 3 + i % ACROSS * ICON; }
-    private int iconY(int i) { return top() + HEAD + 34 + i / ACROSS % DOWN * ICON; }
+    private int iconY(int i) { return top() + HEAD + 14 + i / ACROSS % DOWN * ICON; }
 
     @Override
     protected List<Act> acts() {
@@ -258,13 +267,9 @@ public class LetterScreen extends NenScreen {
         List<Act> out = new ArrayList<>();
         out.add(new Act(tr("trace"), x, y, SIDE_W, 20, step == Step.CHOOSING && whyNot(false) == null, this::trace));
         out.add(new Act(tr("copy"), x, y + 23, SIDE_W, 20, step == Step.CHOOSING && whyNot(true) == null, this::copy));
-        if (!glyph.isScroll()) {
-            int each = (SIDE_W - 2) / 2;
-            out.add(new Act(tr("weapon"), x, boardY() + 13, each, 16, surface != Surface.WEAPON, () -> surface = Surface.WEAPON));
-            out.add(new Act(tr("ground"), x + each + 2, boardY() + 13, each, 16, surface != Surface.GROUND, () -> surface = Surface.GROUND));
-        } else if (glyph == Glyph.ART && techniques().size() > ACROSS * DOWN) {
+        if (glyph == Glyph.ART && techniques().size() > ACROSS * DOWN) {
             int pages = (techniques().size() + ACROSS * DOWN - 1) / (ACROSS * DOWN);
-            out.add(new Act(Component.literal(page + 1 + "/" + pages + " »"), x + SIDE_W - 40, boardY() + 13, 40, 16, true, () -> page = (page + 1) % pages));
+            out.add(new Act(Component.literal(page + 1 + "/" + pages + " »"), x + SIDE_W - 30, boardY() - 1, 30, 12, true, () -> page = (page + 1) % pages));
         }
         return out;
     }
@@ -385,16 +390,16 @@ public class LetterScreen extends NenScreen {
         else if (data.hidden() && where() == Surface.GROUND) lines(g, tr("hidden"), x + 8, Math.min(ty + 1, y + h - 11), MiniGame.W - 14, 1, 0xFFB79CFF);
     }
 
+    /** Dónde se escribe o qué técnica, y lo que cuesta. Las pestañas van en el orden de {@link Surface}. */
     private void renderSide(GuiGraphics g, int mouseX, int mouseY) {
         int x = sideX(), y = boardY();
         g.drawString(this.font, tr(glyph == Glyph.ART ? "which" : "where"), x, y + 1, DIM, false);
-        int ny = y + 40;
-        if (glyph == Glyph.STORE) {
-            cell(g, x, y + 13, SIDE_W, 16, false, false, GOLD);
-            g.drawString(this.font, tr("scroll"), x + 8, y + 17, TEXT, false);
-        } else if (glyph == Glyph.ART) {
+        int ny = y + 36;
+        if (glyph == Glyph.STORE) tabs(g, List.of(tr("scroll")), 0, x, y + 13, SIDE_W + 2, mouseX, mouseY);
+        else if (!glyph.isScroll()) tabs(g, List.of(tr("weapon"), tr("ground")), surface.ordinal(), x, y + 13, SIDE_W + 2, mouseX, mouseY);
+        else {
             List<HatsuTechnique> all = techniques();
-            if (all.isEmpty()) lines(g, tr("none"), x, y + 36, SIDE_W, 6, DIM);
+            if (all.isEmpty()) lines(g, tr("none"), x, y + 16, SIDE_W, 6, DIM);
             for (int i = page * ACROSS * DOWN; i < Math.min(all.size(), (page + 1) * ACROSS * DOWN); i++) {
                 int ix = iconX(i), iy = iconY(i);
                 boolean on = all.get(i).id().equals(technique), resting = cap().getHatsuCooldown(all.get(i).id()) > 0;
@@ -402,7 +407,7 @@ public class LetterScreen extends NenScreen {
                 HatsuIcons.draw(g, all.get(i), ix + 1, iy + 1);
                 if (resting) g.fill(ix + 1, iy + 1, ix + ICON - 1, iy + ICON - 1, 0xA0000000);
             }
-            ny = y + 34 + DOWN * ICON + 6;
+            ny = y + 14 + DOWN * ICON + 6;
         }
         HatsuTechnique tech = picked();
         int paper = Letters.paper(glyph), have = Letters.papers(this.minecraft.player);

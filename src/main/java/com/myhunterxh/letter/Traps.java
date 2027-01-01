@@ -41,7 +41,7 @@ public final class Traps extends SavedData {
     private static final String FILE = "myhunterxh_letras";
     /** Lo que mide dibujada, y cada cuántos ticks se repasa: un punto de cada tantos, y otros la vez siguiente. */
     private static final double SIZE = 1.7;
-    private static final int PACE = 5, PART = 4;
+    private static final int PACE = 4, PART = 4;
 
     /** {@code pos}, el hueco de encima del suelo. {@code hidden}, escrita con In. */
     record Trap(ResourceKey<Level> dim, BlockPos pos, UUID owner, Glyph glyph, int note, float yaw, boolean hidden, int color, long until) {
