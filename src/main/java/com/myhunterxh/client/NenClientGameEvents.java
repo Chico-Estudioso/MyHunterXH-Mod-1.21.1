@@ -20,6 +20,7 @@ import com.myhunterxh.network.ChargedHatsuPacket;
 import com.myhunterxh.network.NenTechniquePacket;
 import com.myhunterxh.network.QuickUsePacket;
 import com.myhunterxh.client.pose.CastPoses;
+import com.myhunterxh.client.race.form.ClientForm;
 import com.myhunterxh.network.CastPosePacket.Phase;
 import com.myhunterxh.network.StartCastPacket;
 import com.myhunterxh.network.StartChargePacket;
@@ -80,7 +81,7 @@ public final class NenClientGameEvents {
         if (mc.player.isAlive()) NenCombatBar.tickArmed();
         else NenCombatBar.clearArmed();
         INenCapability cap = mc.player.getData(ModCapabilities.NEN);
-        boolean usable = mc.screen == null && NenCombatBar.isActive() && !ClientFusion.isFused() // fundido, la barra es de la pareja
+        boolean usable = mc.screen == null && NenCombatBar.isActive() && !ClientFusion.isFused() && !ClientForm.isWorn() // con otro cuerpo, la barra no es la de los Hatsus
                 && cap != null && cap.isNenUnlocked();
 
         // Carga en curso: si se soltó la tecla (o ya no se puede usar) -> lanzar/cancelar.
@@ -183,10 +184,12 @@ public final class NenClientGameEvents {
      */
     @SubscribeEvent
     public static void onRenderGuiLayer(final RenderGuiLayerEvent.Pre event) {
-        if (!NenCombatBar.isActive()) return;
+        boolean form = ClientForm.isWorn();
+        if (!form && !NenCombatBar.isActive()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.options.hideGui) return;
-        if (event.getName().equals(VanillaGuiLayers.HOTBAR) || ClientFusion.isFused()
+        // Con otro cuerpo, en el sitio de la experiencia va lo que queda. De viaje se siguen viendo los objetos, aunque no se usen.
+        if (event.getName().equals(VanillaGuiLayers.HOTBAR) && (!form || ClientForm.isFighting()) || (form || ClientFusion.isFused())
                 && (event.getName().equals(VanillaGuiLayers.EXPERIENCE_BAR) || event.getName().equals(VanillaGuiLayers.EXPERIENCE_LEVEL))) {
             event.setCanceled(true);
         }
@@ -261,7 +264,9 @@ public final class NenClientGameEvents {
         }
 
         // Bestia de Nen: B conjura/despide; Sneak+B ordena atacar a lo que miras.
+        // A quien tiene la forma de su raza le vale además para transformarse, manteniéndola.
         while (NenKeyMappings.NEN_BEAST.consumeClick()) {
+            if (com.myhunterxh.client.race.form.FormInput.takes(mc)) continue;
             PacketDistributor.sendToServer(new com.myhunterxh.network.NenBeastPacket(
                     mc.player.isShiftKeyDown()
                             ? com.myhunterxh.network.NenBeastPacket.Action.COMMAND_ATTACK

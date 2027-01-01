@@ -18,8 +18,11 @@ Cómo se usa cada una, para poder modelarlas y programarlas. Lo que ya estaba ac
 | **Pelear** | 🟦 No se puede. 🟨 Ni pegar, ni lanzar, ni romper bloques, ni abrir cofres | Pega lo mismo que tú. 🟨 Tus Hatsus descansan: la barra cambia a la suya |
 | **Si te pegan** | 🟨 Vuelves a tu cuerpo. Si estabas en el aire, bajas despacio hasta el suelo | Aguantas, como siempre |
 
-- 🟨 **Va en la barra, como un Hatsu más.** La pulsas y te transformas; la vuelves a pulsar y vuelves. Así no hay otra tecla que aprender, y la **J** sigue siendo de tu bestia.
-- 🟨 **No se mezcla con la fusión.** Mientras dura una no se puede usar la otra.
+- 🟦 **No va en la barra ni tiene tecla nueva.** Se hace de dos maneras:
+  - **Con el botón «Evolución»**, en el menú de elegir Hatsus (la **H**). Solo le sale a quien tiene una forma, y debajo se ve cuánto falta para repetir. Son los cinco segundos quieto.
+  - **Manteniendo diez segundos la tecla de la bestia** (la **O**). Los cinco últimos son la transformación: hay que estarse quieto, y si sueltas, te mueves o te pegan, se corta sin gastar nada.
+- 🟦 **Un toque corto de la O** sigue sacando a tu bestia, pero al soltar la tecla. A quien no tiene una forma no le cambia nada. Transformado, un toque de la **O**, o el mismo botón, te devuelve a tu cuerpo.
+- 🟦 **No se mezcla con la fusión.** Mientras dura una no se puede usar la otra.
 - 🟦 **Dónde no vale:** jefes, Coliseo y guaridas. 🟨 Tampoco en el torneo de una aldea, en una tumba ni en mitad de un golpe: ahí volar se saltaría el juego.
 - 🟦 **Las dos murallas del Continente no se cruzan por arriba.**
 - 🟨 **Se guarda cómo eras.** Tu skin, tu túnica y lo que llevas vuelven iguales. Nada se cae al suelo.
@@ -95,14 +98,14 @@ Cada una es un modelo nuevo, con su textura. El código ya sabe cuándo suena ca
 
 Mientras no estén, el código usa los animales de Minecraft que más se parecen (loro, murciélago, delfín y lobo), y las dos de pelea no salen.
 
-## Lo que te pregunto
+## Lo que se decidió
 
-| | Pregunta | Lo que haría |
+Contestado el 1 de enero de 2027.
+
+| | Pregunta | Respuesta |
 |---|---|---|
-| **FO1** | ¿La forma va en la barra, como un Hatsu más? | Sí. La **J** ya es de la bestia |
-| **FO2** | ¿El lobo y la orca llevan a alguien encima? | Sí, a uno |
-| **FO3** | ¿Una pega pequeña para cada una de viaje (lluvia, sol, tierra, puertas)? | Sí. Van con lo que ya es cada raza |
-| **FO4** | ¿Rampage dura más cuantos más vences, hasta 90 segundos? | Sí. Es lo que la hace distinta de Armazón |
-| **FO5** | ¿La forma se queda al renacer? | Sí |
-
-«Sí a todo» vale.
+| **FO1** | ¿La forma va en la barra, como un Hatsu más? | 🟦 No, y tampoco con una tecla nueva: con el botón «Evolución» o manteniendo la **O** |
+| **FO2** | ¿El lobo y la orca llevan a alguien encima? | 🟦 Sí, a una persona |
+| **FO3** | ¿Una pega pequeña para cada una de viaje (lluvia, sol, tierra, puertas)? | 🟦 Sí |
+| **FO4** | ¿Rampage dura más cuantos más vences, hasta 90 segundos? | 🟦 Sí |
+| **FO5** | ¿La forma se queda al renacer? | 🟦 Sí |

@@ -116,6 +116,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     private final com.myhunterxh.expedition.ExpeditionState expedition = new com.myhunterxh.expedition.ExpeditionState();
     private final com.myhunterxh.nameless.NamelessState nameless = new com.myhunterxh.nameless.NamelessState();
     private final com.myhunterxh.fusion.FusionState fusion = new com.myhunterxh.fusion.FusionState();
+    private final com.myhunterxh.race.form.FormState form = new com.myhunterxh.race.form.FormState();
     private final com.myhunterxh.robe.RobeState robe = new com.myhunterxh.robe.RobeState();
     private final com.myhunterxh.race.RaceState race = new com.myhunterxh.race.RaceState();
     private final com.myhunterxh.village.VillageState village = new com.myhunterxh.village.VillageState();
@@ -498,6 +499,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     @Override public com.myhunterxh.nameless.NamelessState nameless() { return nameless; }
     @Override public com.myhunterxh.village.VillageState village() { return village; }
     @Override public com.myhunterxh.fusion.FusionState fusion() { return fusion; }
+    @Override public com.myhunterxh.race.form.FormState form() { return form; }
 
     @Override public String getIslandAnswer() { return islandAnswer; }
     @Override public void setIslandAnswer(String answer) { this.islandAnswer = answer == null ? "" : answer; }
@@ -642,6 +644,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         this.expedition.copyFrom(other.expedition());
         this.nameless.copyFrom(other.nameless());
         this.fusion.copyFrom(other.fusion());
+        this.form.copyFrom(other.form());
         this.robe.copyFrom(other.robe());
         this.race.copyFrom(other.race());
         this.village.copyFrom(other.village());
@@ -828,6 +831,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         tag.put("nameless", nameless.save());
         tag.put("village", village.save());
         tag.put("fusion", fusion.save());
+        tag.put("form", form.save());
         tag.put("robe", robe.save());
         tag.put("race", race.save(provider));
         tag.put("stars", stars.save());
@@ -1030,6 +1034,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         expedition.load(tag.getCompound("expedition"));
         nameless.load(tag.getCompound("nameless"));
         fusion.load(tag.getCompound("fusion"));
+        form.load(tag.getCompound("form"));
         robe.load(tag.getCompound("robe"));
         race.load(tag.getCompound("race"), provider);
         village.load(tag.getCompound("village"));

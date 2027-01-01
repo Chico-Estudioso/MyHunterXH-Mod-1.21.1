@@ -5,6 +5,7 @@ import com.myhunterxh.fusion.Fusions;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.custom.CustomHatsuTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.race.form.Forms;
 
 /**
  * El voto con el que empieza el tercer acto: hasta comer el fruto solo responden la habilidad nata, las técnicas base y los tres
@@ -23,13 +24,13 @@ public enum Vow {
     /** Lo que se multiplica el golpe de un Hatsu propio. */
     public float strength() { return isSworn() ? NenConfig.COMMON.vowStrength.get().floatValue() : 1.0F; }
 
-    /** ¿Duerme esta técnica por el voto, o porque ahora mismo va fundido con una bestia? */
+    /** ¿Duerme esta técnica por el voto, o porque ahora mismo lleva otro cuerpo: fundido con una bestia o con la forma de su raza? */
     public static boolean sleeps(INenCapability cap, HatsuTechnique tech) {
-        return cap.fusion().isFused() || cap.expedition().vow().isSworn() && !(tech instanceof CustomHatsuTechnique);
+        return cap.fusion().isFused() || cap.form().worn() != null || cap.expedition().vow().isSworn() && !(tech instanceof CustomHatsuTechnique);
     }
 
     /** Lo que se le dice a quien intenta lanzar una que duerme. */
-    public static String why(INenCapability cap) { return cap.fusion().isFused() ? Fusions.ASLEEP : "expedition.myhunterxh.vow.asleep"; }
+    public static String why(INenCapability cap) { return cap.form().worn() != null ? Forms.ASLEEP : cap.fusion().isFused() ? Fusions.ASLEEP : "expedition.myhunterxh.vow.asleep"; }
 
     static Vow byName(String name) {
         for (Vow v : values()) if (v.name().equals(name)) return v;

@@ -2,6 +2,7 @@ package com.myhunterxh.client.fusion;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.client.NenKeyMappings;
+import com.myhunterxh.client.hud.SkillCell;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.fusion.FusionState;
@@ -16,7 +17,7 @@ import net.minecraft.util.Mth;
 /** Fundido, la barra es la de la pareja: tres ataques, el poder, el remate y agarrar. Encima, lo que queda de fusión. */
 public final class FusionBar {
 
-    private static final int CELL = 22, GAP = 4, WIDE = 182;
+    private static final int CELL = SkillCell.SIDE, GAP = SkillCell.GAP;
 
     private FusionBar() {}
 
@@ -30,14 +31,8 @@ public final class FusionBar {
         int color = 0xFF000000 | pair.color, x0 = (g.guiWidth() - Pair.SLOTS * CELL - (Pair.SLOTS - 1) * GAP) / 2, y = g.guiHeight() - CELL - 1;
 
         // Lo que queda, en el sitio de la barra de experiencia.
-        int bx = (g.guiWidth() - WIDE) / 2, by = g.guiHeight() - 29;
-        float left = ClientFusion.leftPart();
         int fill = ClientFusion.isFinishing() ? 0xFFFFFFFF : ClientFusion.left() < 100 && ClientFusion.fusedFor() / 5 % 2 == 0 ? 0xFFFF5050 : color;
-        g.fill(bx - 1, by - 1, bx + WIDE + 1, by + 5, 0xCC0B0B12);
-        g.fill(bx, by, bx + Math.round(WIDE * left), by + 4, fill);
-        g.fill(bx, by, bx + Math.round(WIDE * left), by + 1, NenUI.lerp(fill, 0xFFFFFFFF, 0.5F));
-        String secs = String.valueOf((ClientFusion.left() + 19) / 20);
-        g.drawString(font, secs, (g.guiWidth() - font.width(secs)) / 2, by - 10, 0xFFFFFFFF, true);
+        SkillCell.left(g, font, ClientFusion.left(), ClientFusion.leftPart(), fill);
 
         for (int i = 0; i < Pair.SLOTS; i++) cell(g, font, pair, i, x0 + i * (CELL + GAP), y, color);
 
@@ -47,41 +42,17 @@ public final class FusionBar {
         if (ClientFusion.fusedFor() < 60) {
             Component name = Component.translatable(pair.key());
             int alpha = Math.min(255, (60 - ClientFusion.fusedFor()) * 12);
-            if (alpha > 8) g.drawCenteredString(font, name, g.guiWidth() / 2, by - 38, NenUI.withAlpha(pair.color, alpha));
+            if (alpha > 8) g.drawCenteredString(font, name, g.guiWidth() / 2, g.guiHeight() - 67, NenUI.withAlpha(pair.color, alpha));
         }
         if (ClientFusion.clash() > 0) clash(g, font, color);
     }
 
     private static void cell(GuiGraphics g, Font font, Pair pair, int slot, int x, int y, int color) {
         boolean opened = FusionState.opens(slot, ClientFusion.harmony());
-        int rest = ClientFusion.rest(slot);
-        float open = ClientFusion.open(slot), held = ClientFusion.held(slot);
-        int edge = !opened ? 0xFF33333C : slot == Pair.FINISH ? NenUI.GOLD : slot == Pair.GRAB ? 0xFF8A8698 : color;
-        g.fill(x, y, x + CELL, y + CELL, 0xCC0B0B12);
-        if (opened && slot != Pair.GRAB) g.fillGradient(x + 1, y + 1, x + CELL - 1, y + CELL - 1, NenUI.withAlpha(edge, 18), NenUI.withAlpha(edge, 70));
-        icon(g, pair.skill(slot).id(), x + 3, y + 3);
-        if (!opened) {
-            g.fill(x, y, x + CELL, y + CELL, 0xC4000000);
-            String need = String.valueOf(FusionState.needs(slot));
-            g.drawString(font, need, x + CELL / 2 - font.width(need) / 2, y + 7, 0xFF8A8698, true);
-        } else if (rest > 0) {
-            g.fill(x + 1, y + 1, x + CELL - 1, y + 1 + Math.round((CELL - 2) * ClientFusion.restPart(slot)), 0xB8000000);
-            String secs = String.valueOf((rest + 19) / 20);
-            g.drawString(font, secs, x + CELL / 2 - font.width(secs) / 2, y + 7, 0xFFFFFFFF, true);
-        }
-        frame(g, x, y, CELL, rest > 0 || !opened ? 0xFF44444E : edge);
-        if (slot == Pair.POWER && opened) frame(g, x - 1, y - 1, CELL + 2, NenUI.withAlpha(color, rest > 0 ? 60 : 150));
-        if (held > 0) {
-            int h = Math.round((CELL - 2) * held);
-            g.fill(x + 1, y + CELL - 1 - h, x + CELL - 1, y + CELL - 1, 0x88FFD23C);
-            frame(g, x, y, CELL, held >= 1 ? 0xFFFFFFFF : NenUI.GOLD);
-        } else if (open > 0) {
-            // Sigue abierta: otra pulsación hace algo.
-            int h = Math.round((CELL - 2) * Math.min(1, open));
-            g.fill(x + 1, y + CELL - 1 - h, x + 3, y + CELL - 1, 0xFFFFFFFF);
-            frame(g, x, y, CELL, ClientFusion.fusedFor() / 4 % 2 == 0 ? 0xFFFFFFFF : edge);
-        }
-        g.drawString(font, String.valueOf(slot + 1), x + 2, y + 1, opened ? NenUI.GOLD : 0xFF555566, true);
+        int rest = ClientFusion.rest(slot), edge = !opened ? 0xFF33333C : slot == Pair.FINISH ? NenUI.GOLD : slot == Pair.GRAB ? 0xFF8A8698 : color;
+        SkillCell.draw(g, font, icon(pair.skill(slot).id()), x, y, slot, edge, slot != Pair.GRAB, opened ? null : String.valueOf(FusionState.needs(slot)), rest, ClientFusion.restPart(slot),
+                ClientFusion.held(slot), ClientFusion.open(slot), ClientFusion.fusedFor());
+        if (slot == Pair.POWER && opened) g.renderOutline(x - 1, y - 1, CELL + 2, CELL + 2, NenUI.withAlpha(color, rest > 0 ? 60 : 150));
         int count = ClientFusion.count(slot);
         if (opened && count > 0) {
             String n = String.valueOf(count);
@@ -108,10 +79,6 @@ public final class FusionBar {
         boolean now = phase > 0.75F || phase < 0.25F;
         com.myhunterxh.client.clash.ClashOverlay.ring(g, cx, cy, 1 - phase, now, color & 0xFFFFFF);
         g.drawCenteredString(font, Component.translatable("fusion.myhunterxh.clash"), cx, cy + 22, now ? 0xFFFFFFFF : color);
-    }
-
-    private static void frame(GuiGraphics g, int x, int y, int side, int color) {
-        g.renderOutline(x, y, side, side, color);
     }
 
     /** Fuera de la fusión, el aro de la tecla: con quién, y cuánto falta para volver a fundirse. */

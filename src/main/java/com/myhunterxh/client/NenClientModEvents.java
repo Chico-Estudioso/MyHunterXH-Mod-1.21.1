@@ -69,6 +69,9 @@ public final class NenClientModEvents {
         // Habilidad nata: recarga y, con el Pulso, el aro de la mira.
         event.registerAbove(MyHunterXH.id("aura_eye"),
                 MyHunterXH.id("innate"), new com.myhunterxh.client.hud.InnateOverlay());
+        // La forma de su raza: lo que lleva de transformarse, lo que le queda y, si es de pelea, su barra.
+        event.registerAbove(MyHunterXH.id("innate"),
+                MyHunterXH.id("form"), new com.myhunterxh.client.race.form.FormBar());
         // Preparado o venda de la Ciencia Quimera, y lo que le queda.
         event.registerAbove(MyHunterXH.id("innate"),
                 MyHunterXH.id("prep"), new com.myhunterxh.client.hud.PrepOverlay());

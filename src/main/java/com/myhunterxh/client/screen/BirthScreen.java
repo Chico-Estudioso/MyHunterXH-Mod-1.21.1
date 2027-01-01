@@ -1,6 +1,7 @@
 package com.myhunterxh.client.screen;
 
 import com.myhunterxh.client.ClientNenData;
+import com.myhunterxh.client.NenKeyMappings;
 import com.myhunterxh.client.ui.HatsuIcons;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.common.registry.ModItems;
@@ -10,16 +11,21 @@ import com.myhunterxh.race.Race;
 import com.myhunterxh.race.RaceState;
 import com.myhunterxh.race.birth.BirthHatsu;
 import com.myhunterxh.race.birth.Births;
+import com.myhunterxh.race.form.Form;
+import com.myhunterxh.race.form.Forms;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** La pestaña de los Hatsus del carnet: el de nacimiento y el de la aldea, uno abierto con todo lo suyo y el otro en una línea, y la forma, que llegará más adelante. */
+/** La pestaña de los Hatsus del carnet: el de nacimiento y el de la aldea, uno abierto con todo lo suyo y el otro en una línea, y la forma: si la tiene, cómo se llama y cómo se usa. */
 public class BirthScreen extends NenScreen {
 
     private static final int W = 420, H = 250;
@@ -77,12 +83,26 @@ public class BirthScreen extends NenScreen {
             else row(g, hatsu(race, each), has(s, each), x, rowY(each), color, hit(mouseX, mouseY, x, rowY(each), LIST_W, ROW_H));
         }
         y += CARD_H + ROW_H + 6;
-        cell(g, x, y, LIST_W, LATER_H, false, false, OFF);
-        g.drawString(this.font, tr("form"), x + 8, y + 8, DIM, false);
-        Component later = tr("later");
-        g.drawString(this.font, later, x + LIST_W - 8 - this.font.width(later), y + 8, OFF, false);
+        form(g, cap, x, y, color);
         drawActs(g, mouseX, mouseY);
         super.render(g, mouseX, mouseY, partial);
+        if (Form.of(race).hasBody() && hit(mouseX, mouseY, x, y, LIST_W, LATER_H)) {
+            List<FormattedCharSequence> tip = new ArrayList<>(this.font.split(Form.of(race).about(), 200));
+            tip.addAll(this.font.split(Form.of(race).cost().copy().withStyle(ChatFormatting.GRAY), 200));
+            g.renderTooltip(this.font, tip, mouseX, mouseY);
+        }
+    }
+
+    /** La forma de su raza, en una línea. Las que aún no se pueden dibujar llegarán más adelante. */
+    private void form(GuiGraphics g, INenCapability cap, int x, int y, int color) {
+        Form form = Form.of(cap.race().race());
+        boolean has = Forms.owns(cap, form);
+        cell(g, x, y, LIST_W, LATER_H, false, false, has && form.hasBody() ? color : OFF);
+        Component name = form.hasBody() ? tr("form.named", form.label()) : tr("form");
+        Component how = !form.hasBody() ? tr("later") : has ? tr("form.how", NenKeyMappings.NEN_BEAST.getTranslatedKeyMessage()) : tr("form.none");
+        int room = this.font.width(how);
+        NenUI.fitText(g, this.font, name, x + 8, y + 8, LIST_W - 24 - room, has && form.hasBody() ? GOLD : DIM);
+        g.drawString(this.font, how, x + LIST_W - 8 - room, y + 8, has ? DIM : OFF, false);
     }
 
     /** El abierto: qué hace, qué cuesta y cómo se usa. */

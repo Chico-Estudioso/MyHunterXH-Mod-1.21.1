@@ -162,6 +162,8 @@ public final class PlayerNenEvents {
 
         // Fundido con una bestia: lo que tenga en marcha y sus recargas.
         com.myhunterxh.fusion.Fusions.tick(serverPlayer, cap);
+        // Con la forma de su raza, o transformándose.
+        com.myhunterxh.race.form.Forms.tick(serverPlayer, cap);
 
         // Bestia de Nen: mantenimiento de aura por segundo mientras esta activa.
         if (serverPlayer.tickCount % 20 == 0) {
@@ -210,6 +212,7 @@ public final class PlayerNenEvents {
             com.myhunterxh.network.ExpeditionSyncPacket.send(player);
             com.myhunterxh.nameless.NamelessTrip.sync(player, "");
             com.myhunterxh.fusion.Fusions.sync(player);
+            com.myhunterxh.race.form.Forms.sync(player);
 
             // Mundo nuevo / personaje sin crear: abre la creación de personaje automáticamente.
             if (!cap.isCharacterCreated()) {
@@ -240,6 +243,7 @@ public final class PlayerNenEvents {
             com.myhunterxh.network.ExpeditionSyncPacket.send(player);
             com.myhunterxh.nameless.NamelessTrip.sync(player, "");
             com.myhunterxh.fusion.Fusions.sync(player);
+            com.myhunterxh.race.form.Forms.sync(player);
         }
     }
 
@@ -260,6 +264,7 @@ public final class PlayerNenEvents {
             com.myhunterxh.network.ExpeditionSyncPacket.send(player);
             com.myhunterxh.nameless.NamelessTrip.sync(player, "");
             com.myhunterxh.fusion.Fusions.sync(player);
+            com.myhunterxh.race.form.Forms.sync(player);
         }
     }
 }
