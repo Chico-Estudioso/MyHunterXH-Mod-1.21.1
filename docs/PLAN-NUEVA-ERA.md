@@ -30,7 +30,7 @@ Blockbench. **Primero se prepara, luego se construye.**
 | **16. Detrás de la Segunda Muralla** | S1–S7 | El cuarto acto. Sin entidades, como el tercero |
 | **17. El Creador y las Calamidades** | CH1–CH4 | Le da al Creador un sitio en la segunda mitad del juego |
 | **18. La túnica del clan** | V1–V5 | Se lleva puesta, la pinta cada uno y la ven los demás |
-| **19. La forma híbrida** | Y1–Y4 | Los ataques, hechos (#317). El cuerpo y elegirla al renacer necesitan las bestias de Blockbench |
+| **19. La forma híbrida** | Y1–Y4 | Ataques hechos (#317). Colección, afecto y elección por misión implementados. Queda conectar la transformación |
 | **20. Bloque extra, modular** | J1–J2 | El otro bloque de ideas del autor, cuando lo pase |
 | **21. El ritmo** | W1–W8 | De ★1 a ★3 se iba demasiado deprisa, y la segunda vida se hacía larga |
 | **En paralelo** | E1–E6 (Blockbench) y U1–U4 (pantallas) | Avanzan a la vez que el bloque que las usa |
@@ -272,13 +272,13 @@ Pedido por el autor el 2026-12-25. Un traje de cuerpo entero que represente a tu
 
 ## Bloque 19 — La forma híbrida
 
-Pedido por el autor el 2026-12-25. Los ataques están hechos (#317); **el cuerpo y elegirla al renacer esperan a las bestias de Blockbench.** Diseño: [`DISENO-FORMA-HIBRIDA.md`](DISENO-FORMA-HIBRIDA.md).
+Diseño revisado el 2026-12-31 en [La forma híbrida](DISENO-FORMA-HIBRIDA.md) y [La bestia te habla](GUION-BESTIAS.md). La transformación queda en pausa.
 
 | Código | Qué |
 |---|---|
-| **Y1** | Al renacer se puede elegir la forma híbrida con **una** de tus bestias de Nen, **en vez de** una habilidad nata |
-| **Y2** | Esa bestia deja de usar Hatsus, o usa uno solo, que tiene que ser tuyo y del Creador |
-| **Y3** | Luchando juntos sube la **armonía**. Con ella llena os fundís un rato, y en ese estado hay poderes que no existen fuera |
+| **Y1** | Conseguir bestias con fichas. La primera abre una misión de afecto. Con afecto muy alto se opta a una única pareja híbrida sin gastar la habilidad nata |
+| **Y2** | Una invocada a la vez. Volver a llamar a la misma lleva poco tiempo y cambiar de bestia lleva más. Puede acompañarte en combate |
+| **Y3** | Afecto propio de cada bestia, conservado al renacer. Sube al luchar juntos y cumplir peticiones. Las conversaciones revelan sus mejoras |
 | **Y4** | Repertorio de cada pareja: cinco golpes comunes y tres ataques propios, basados en Roundabout |
 
 ## Bloque 20 — Bloque extra, modular
@@ -385,6 +385,6 @@ Con cada una va lo que haré si no dices nada.
 | **D16–D17** | Razas al renacer: ¿una u otra?, ¿estas ocho? | Lo de [razas](DISENO-RAZAS-Y-PRESTIGIO.md) |
 | **D24–D27** | Cuarto acto: el giro de Sergon, si el cuarto renacer lo pide, el nombre del Primero y qué cambian las tres respuestas | Lo del [diseño](DISENO-SEGUNDA-MURALLA.md) |
 | ~~D29~~ | El voto del tercer acto: ¿para todo el mundo o solo para quien lo acepte? | ✅ **Decidido: para todo el mundo**, y se puede quitar en la configuración |
-| ~~D30~~ | La forma híbrida, ¿ocupa el sitio de la habilidad nata o se suma a ella? | ✅ **Decidido: la sustituye** |
+| ~~D30~~ | ¿El vínculo ocupa el sitio de la habilidad nata? | Revisado el 2026-12-31. Se elige por misión y conserva la nata |
 | ~~D28~~ | ¿Qué mod de JoJo es el que tiene permiso de quien lo hizo? | ✅ **Roundabout**, de Hydraheads. Lo que se toma, en el [diseño](DISENO-FORMA-HIBRIDA.md#lo-que-enseña-roundabout) |
 | **D13–D15** | Calamidades nuevas, fruto permanente y técnica de cada distrito | Lo del [diseño](DISENO-CONTINENTE-OSCURO.md) |

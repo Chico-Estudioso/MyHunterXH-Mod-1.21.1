@@ -148,6 +148,9 @@ public class NenBeastEntity extends AbstractNenNpc {
         Player owner = getOwner();
         if (owner == null || owner.isRemoved() || owner.isDeadOrDying()) {
             dissipate();
+        } else if (!isLent() && !getUUID().equals(com.myhunterxh.nen.capability.NenCapabilityProvider.get(owner).beasts().active())) {
+            // Una copia antigua, descargada al viajar, no puede volver a combatir.
+            dissipate();
         } else if (lent > 0 && --lent == 0) {
             dissipate();
         }

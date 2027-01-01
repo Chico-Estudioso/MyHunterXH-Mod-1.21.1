@@ -28,10 +28,6 @@ Los **nombres** ya los ha repasado: [`NOMBRES.md`](NOMBRES.md).
 
 Decidida del todo (TR6 y TR7, 2026-12-31). Está en [`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md#el-premio-de-acabar-una-trama-) y se construye cuando la colección de bestias (#341) esté en el juego.
 
-## 3. Las bestias que hablan ⏸️
-
-**En espera, por orden del autor (2026-12-31).** Las lleva por otro lado: no se construye nada, ni hace falta contestar las B1 a B5 de [`GUION-BESTIAS.md`](GUION-BESTIAS.md).
-
 ## 4. Ya está en el juego así
 
 Se construyó con la opción por defecto. **No hace falta contestar**, solo decirlo si quieres cambiar alguna.
