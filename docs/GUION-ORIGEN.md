@@ -49,7 +49,7 @@ Los nombres los puso el autor: [`NOMBRES.md`](NOMBRES.md#6-las-aldeas-de-cada-ra
 
 ## 1 · La visión
 
-*Después de elegir tu habilidad nata, la primera vez que renaces. Dura unos segundos.*
+*Después de elegir qué recuerdas, la primera vez que renaces. Dura unos segundos.*
 
 *(Negro. Batir de alas, muchas. Una plaza de piedra con gente de espaldas. Todos llevan una pluma negra. Alguien cierra una puerta enorme desde dentro, y antes de que se cierre, una persona se vuelve y te mira.)*
 
@@ -225,7 +225,7 @@ La guerra entre aldeas 🟦 queda para cuando estén las seis.
 
 Funciona entera, sin probar todavía. Lo que dice cada uno es lo de arriba, palabra por palabra. Esto es lo que hubo que decidir al construirla:
 
-- **La visión** sale al renacer, en cuanto eliges tu habilidad nata. Dura doce segundos y se puede saltar.
+- **La visión** sale al renacer, en cuanto eliges qué recuerdas. Dura doce segundos y se puede saltar.
 - **La marca:** cualquier agua vale, mirándola de cerca con el Gyo.
 - **La hoja** está en la librería o el atril de una Sede de la Asociación, y la brújula te lleva. Si no hay ninguna cerca, te llega una copia al Teléfono.
 - **Quien te sigue** deja huellas una noche y una pluma la siguiente. La tercera ya está ahí, y hay que buscarla con el Gyo. Si pierdes, vuelve a la noche siguiente.

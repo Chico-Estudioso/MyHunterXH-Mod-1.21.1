@@ -177,7 +177,6 @@ import com.myhunterxh.client.screen.HatsuLoadoutScreen;
 import com.myhunterxh.client.screen.HunterCardScreen;
 import com.myhunterxh.client.screen.HunterComputerScreen;
 import com.myhunterxh.client.screen.HunterPhoneScreen;
-import com.myhunterxh.client.screen.InnateCreatorScreen;
 import com.myhunterxh.client.screen.IslandMapScreen;
 import com.myhunterxh.client.screen.MafiaMissionScreen;
 import com.myhunterxh.client.screen.MauSelectScreen;
@@ -214,7 +213,6 @@ import com.myhunterxh.hatsu.custom.HatsuDial;
 import com.myhunterxh.hatsu.custom.HatsuDraft;
 import com.myhunterxh.hatsu.custom.Craft;
 import com.myhunterxh.hatsu.custom.Teaching;
-import com.myhunterxh.nen.ElementAffinity;
 import com.myhunterxh.mentor.BondState;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Teacher;
@@ -223,13 +221,11 @@ import com.myhunterxh.mentor.lesson.Lessons;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.NenType;
+import com.myhunterxh.client.screen.RecallScreen;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.in.InHandler;
-import com.myhunterxh.nen.innate.InnateAbility;
-import com.myhunterxh.nen.innate.InnateBuild;
-import com.myhunterxh.nen.innate.InnateOath;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.technique.KoHandler;
 import com.myhunterxh.nen.technique.RenHandler;
@@ -254,6 +250,7 @@ import com.myhunterxh.network.ChargedHatsuPacket;
 import com.myhunterxh.network.ClashPacket;
 import com.myhunterxh.network.HeraldPacket;
 import com.myhunterxh.network.InnateUsePacket;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.network.EyeRowPacket;
 import com.myhunterxh.network.AppearancePacket;
 import com.myhunterxh.robe.Appearance;
@@ -1579,31 +1576,41 @@ public final class ClientCheck {
             GachaScreen.reveal(new GachaPrize.Won(Component.translatable("item.myhunterxh.card_beast_guardian"), new ItemStack(ModItems.UTILITY_CARDS.get("beast_guardian").get()), 0xFFFFC94A));
             return new GachaScreen();
         });
-        // Arco 4: lo que se va, el eco y las tres habilidades natas.
+        // Arco 4: lo que se va, el eco y la elección de qué vuelve.
         RebornPacket lost = new RebornPacket(new int[] {82, 64, 71, 90, 55, 48}, 63, 14, 25_000, "Hatsu propio", 1);
         screen(mc, "cero-antes", () -> new ZeroScreen(lost, 5_500));
         screen(mc, "cero-encoge", () -> new ZeroScreen(lost, 12_200));
         screen(mc, "cero-final", () -> new ZeroScreen(lost, 17_500));
         screen(mc, "cero-eco", () -> new ZeroScreen(lost, 25_000));
-        screen(mc, "nata-devorador", () -> new InnateCreatorScreen(new InnateBuild(InnateAbility.DEVORADOR, new int[] {2, 1, 0},
-                Set.of(), ElementAffinity.NONE)));
-        screen(mc, "nata-elemento", () -> new InnateCreatorScreen(new InnateBuild(InnateAbility.ELEMENTO, new int[] {2, 1, 2},
-                Set.of(InnateOath.FRAGIL), ElementAffinity.HIELO)));
-        screen(mc, "nata-pulso", () -> new InnateCreatorScreen(new InnateBuild(InnateAbility.PULSO, new int[] {3, 2, 0},
-                Set.of(InnateOath.SIN_ZETSU, InnateOath.AURA_LENTA), ElementAffinity.NONE)));
-        for (InnateAbility a : List.of(InnateAbility.OJOS, InnateAbility.LADRONA, InnateAbility.HILO, InnateAbility.SANGRE)) {
-            screen(mc, "nata-" + a.id(), () -> new InnateCreatorScreen(new InnateBuild(a, new int[] {2, 1, 0}, Set.of(), ElementAffinity.NONE)));
-        }
+        int[] had = {0};
         then(1, () -> server(p -> {
+            had[0] = NenCapabilityProvider.get(p).getHunterXP();
+            reborn(p, 1);
+        }));
+        then(10, () -> { });
+        screen(mc, "renacer-recordar", () -> new RecallScreen().at("nen_ball"));
+        screen(mc, "renacer-dormido", () -> new RecallScreen().at("big_bang_impact"));
+        screen(mc, "renacer-abrirse", () -> new RecallScreen().at(Recall.doors(NenCapabilityProvider.get(mc.player)).getFirst().getSerialName()));
+        screen(mc, "tarjeta-por-elegir", HunterCardScreen::new);
+        then(1, () -> server(p -> {
+            reborn(p, 3);
             INenCapability cap = NenCapabilityProvider.get(p);
-            cap.innate().setRebirths(1);
-            cap.innate().setBuild(new InnateBuild(InnateAbility.PULSO, new int[] {2, 2, 0}, Set.of(InnateOath.SIN_ZETSU), ElementAffinity.NONE));
+            Recall.remember(cap, "nen_ball");
+            Recall.remember(cap, "big_bang_impact");
+            Recall.open(cap, Recall.doors(cap).getFirst());
             NenCapabilityProvider.sync(p);
         }));
+        then(10, () -> { });
         screen(mc, "tarjeta-renacido", HunterCardScreen::new);
-        then(10, () -> { inside(mc); mc.player.setXRot(-20.0F); });
-        then(9, () -> photo(mc, "hud-pulso"));
-        then(1, () -> mc.player.setXRot(0.0F));
+        then(1, () -> server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            cap.setHunterXP(had[0]);
+            NenProgression.recalculate(cap);
+            cap.innate().setRebirths(1);
+            cap.innate().forgetChoices();
+            Recall.settle(cap);
+            NenCapabilityProvider.sync(p);
+        }));
         // El In preparado: el ojo sobre quien lo descubriría, y nada sobre quien no.
         then(1, () -> server(p -> {
             NenMentor guard = ModEntities.NEFERPITOU.get().create(p.serverLevel());
@@ -2866,12 +2873,12 @@ public final class ClientCheck {
         }));
     }
 
-    /** El espejo y las natas nuevas: sus pantallas, y cómo se ven puestas en el mundo. */
+    /** El espejo: sus pantallas, y cómo se ve en el mundo lo que se lleva puesto. */
     private static void mirror(Minecraft mc) {
         then(1, () -> server(p -> {
             INenCapability cap = NenCapabilityProvider.get(p);
             cap.innate().setRebirths(5);
-            cap.innate().setBuild(new InnateBuild(InnateAbility.OJOS, new int[] {2, 1, 0}, Set.of(), ElementAffinity.NONE));
+            Recall.settle(cap);
             Keepsakes.tickSecond(p, cap);
             for (Keepsake k : List.of(Keepsake.VOLVIO, Keepsake.BRAZOS, Keepsake.ASCUAS, Keepsake.FIRMA)) PrestigeGear.act(p, PrestigeActionPacket.Kind.WEAR, k.id);
             cap.setShuApp(ShuCategory.PICKAXE.key(), ShuApp.VEIN.id());
@@ -2902,25 +2909,13 @@ public final class ClientCheck {
         }
         then(1, () -> HeraldText.receive(new HeraldPacket(mc.player.getId(), "Puño del alba", 0xFF8A3C)));
         then(10, () -> photo(mc, "firma"));
-        // Los ojos, por la red de verdad: se encienden, se gasta vida y sale en el HUD.
-        then(40, () -> {
-            inside(mc);
-            PacketDistributor.sendToServer(new InnateUsePacket());
-        });
-        then(20, () -> {
-            photo(mc, "hud-ojos");
-            if (NenCapabilityProvider.get(mc.player).innate().burn() <= 0) error("Los ojos no se encienden con la tecla");
-        });
-        then(1, () -> outside(mc, 0.5, 1.7, 1.4));
-        then(10, () -> photo(mc, "ojos-encendidos"));
         then(1, () -> {
             inside(mc);
             server(p -> {
                 INenCapability cap = NenCapabilityProvider.get(p);
                 cap.innate().setRebirths(1);
-                cap.innate().setBurn(0, 0, 0);
-                cap.getHatsuCooldowns().clear();
-                HunterAttributes.apply(p, cap);
+                cap.innate().forgetChoices();
+                Recall.settle(cap);
                 for (Keepsake k : List.of(Keepsake.VOLVIO, Keepsake.SUELO, Keepsake.ASCUAS, Keepsake.FIRMA)) {
                     if (k.isWorn(cap)) PrestigeGear.act(p, PrestigeActionPacket.Kind.WEAR, k.id);
                     cap.prestige().wear(k, false);
@@ -3245,6 +3240,20 @@ public final class ClientCheck {
     }
 
     private static List<Vindicator> vindicators(ServerPlayer p) { return p.serverLevel().getEntitiesOfClass(Vindicator.class, p.getBoundingBox().inflate(24)); }
+
+    /** Recién renacido por vez {@code times}, a nivel 1, con cuatro Hatsus que recordar y sin haber elegido nada. */
+    private static void reborn(ServerPlayer p, int times) {
+        INenCapability cap = NenCapabilityProvider.get(p);
+        cap.innate().setRebirths(times);
+        cap.innate().forgetChoices();
+        Map.of("nen_ball", 320, "jajanken_rock", 140, "cookie_heal", 45, "big_bang_impact", 30).forEach((id, uses) -> {
+            cap.learnHatsu(id);
+            cap.getAbilityUsage().put(id, uses);
+        });
+        cap.setHunterXP(0);
+        NenProgression.recalculate(cap);
+        NenCapabilityProvider.sync(p);
+    }
 
     private static void pair(ServerPlayer p, Pair pair, int harmony) {
         INenCapability cap = NenCapabilityProvider.get(p);

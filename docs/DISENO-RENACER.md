@@ -2,6 +2,7 @@
 
 **Decidido con el autor el 2027-01-01.** Las habilidades natas no convencían, así que se acaban: renacer da otra cosa.
 
+- **Hecho en #NUEVO**, sin probar todavía. Lo que hubo que decidir al construirlo, [al final](#en-el-juego).
 - 🟦 **Decidido**: lo ha elegido el autor.
 - 🟨 **Por confirmar**: detalle mío.
 
@@ -45,7 +46,7 @@
 
 🟦 **La tecla J queda libre.** Solo la usará la fusión con una bestia, que aún no se ofrece.
 
-Con las natas se van también sus juramentos, como el Cuerpo frágil o el Aura lenta.
+Con las natas se van también sus juramentos, como el Cuerpo frágil o el Aura lenta. El último commit que las tiene enteras es `bd7cd34`: de ahí salen Emperor Time, la hoja de la mano, Manos de asesino y los tres Hatsus.
 
 ## Las partidas que ya hay
 
@@ -54,3 +55,15 @@ Con las natas se van también sus juramentos, como el Cuerpo frágil o el Aura l
 ## Lo que no cambia
 
 El equipo de cada renacer, los títulos, las auras y los minerales: [`archivados/DISENO-RAZAS-Y-PRESTIGIO.md`](archivados/DISENO-RAZAS-Y-PRESTIGIO.md). Y lo que se pierde, tampoco: la tabla de [la historia](GUION-HISTORIA.md#el-renacer-volver-a-empezar-con-ventaja).
+
+## En el juego
+
+- **La pantalla** sale al despertar. A la izquierda, tus Hatsus, los más usados primero, y los dos tipos. A la derecha, qué da cada uno. Como es para siempre, el botón pregunta dos veces.
+- **Se puede dejar para luego.** La banda de la Tarjeta la vuelve a abrir, y mientras quede algo por elegir la historia te lo recuerda. Si alguien no tiene nada que elegir, no se le pide.
+- **Lo que recuerdas y aún duerme** se ve apagado en tus ranuras y dice qué estrella le falta. Despierta solo al tenerla.
+- **La banda de la Tarjeta** enseña lo que recuerdas y los tipos abiertos.
+- **No cuenta para más.** Un tipo abierto no acerca a sus instructores, no abarata aprender ni cambia lo que te deja hacer el Creador: solo el aura que cuesta lanzar.
+- **No se puede recordar** un Hatsu del Creador, que ya se queda uno, ni el del cuerpo de tu raza, que nunca se pierde.
+- **La primera vez que alguien renazca** después de este cambio, los Hatsus de la vida que deja quedan apuntados. Así, aunque lo deje para luego, elige entre los de entonces y no entre los de ahora.
+
+Las reglas viven en `nen/innate/Recall`, y lo que se guarda, en `InnateState`. Lo juegan `RebirthTests` e `IslandCheck`. Para probar: `/hxh recordar`, que olvida lo elegido y abre la pantalla.

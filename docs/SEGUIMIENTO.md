@@ -106,8 +106,8 @@ Pedido por el autor antes del arco 4.
 | P1 | Palacio | 🔀 | #299 |
 | P2 | Combate contra el Primero | 🔀 | #299 |
 | P3 | Reinicio del personaje | 🔀 | #299 |
-| P4 | Creador de habilidad nata | 🔀 | #299 |
-| P5 | Primeras habilidades natas | 🔀 | #299 |
+| P4 | Creador de habilidad nata | ❌ Ahora se [recuerda o se abre](DISENO-RENACER.md) | #299, quitado en #NUEVO |
+| P5 | Primeras habilidades natas | ❌ Repartidas | #299, quitado en #NUEVO |
 | P6 | Prestigio y límite de equipo | 🔀 | #299 |
 
 ### Bloque 5 — Jefes y cartas
@@ -240,7 +240,7 @@ Diseño en [`DISENO-RAZAS-Y-PRESTIGIO.md`](archivados/DISENO-RAZAS-Y-PRESTIGIO.m
 |---|---|---|---|
 | R1 | Cambiar de raza al renacer | ⛔ Falta Blockbench | |
 | R2 | Más variedad en cada prestigio: El espejo | 🔀 | #311 |
-| R3 | Cuatro habilidades natas más | 🔀 | #311 |
+| R3 | Cuatro habilidades natas más | ❌ Repartidas | #311, quitado en #NUEVO |
 
 ### Bloque 15 — Que todo lo que se vende sirva
 
@@ -609,7 +609,7 @@ Pedido por el autor (2027-01-01): las habilidades natas no convencen. Diseño: [
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
-| RE-1 | Recordar un Hatsu o abrirse a un tipo vecino, en cada renacer | 🔨 | |
+| RE-1 | Recordar un Hatsu o abrirse a un tipo vecino, en cada renacer | 🔀 | #NUEVO |
 | RE-2 | Señor del elemento, Pulso perfecto e Hilo de vida, como Hatsus que se aprenden | ⬜ | |
 | RE-3 | [La historia de los instructores](GUION-INSTRUCTORES.md): quién es cada cual, cómo se cruzan y cómo se les conoce. Confirmada | ⬜ | |
 | RE-4 | Siempre hay una misión: al acabar el Examen se sabe a quién ver y cómo, y todo lo que se pueda hacer sale en la lista | ⬜ | |
@@ -699,8 +699,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T43 | El Palacio | #299 | 🔀 | Tras vencer a Meruem, o con `/hxh isla palacio`. ¿Impresiona al llegar? ¿Se arrodillan los Guardianes? |
 | T44 | El Primero | #299 | — | Ya no sale en el primer renacer: ahora, la T495 |
 | T45 | Renacer | #299 | 🔀 | Compara antes y después con la tabla del guion. `/hxh renacer restaurar` lo deshace |
-| T46 | Las tres habilidades natas | #299 | 🔀 | `/hxh nata` deja elegir otra vez. ¿Alguna se queda corta o se pasa? |
-| T47 | Pulso perfecto con retraso | #299 | 🔀 | En un servidor: ¿el aro y el golpe van a la vez? |
+| T46 | Recordar o abrirse | #NUEVO | 🔀 | Renace, o `/hxh recordar`. ¿Se entiende qué da cada cosa? ¿Cuesta elegir? |
 | T48 | Volver a subir | #299 | 🔀 | ¿Se hace pesado hasta el nivel de antes? |
 | T49 | Objetos que piden rango | #299 | 🔀 | Recién renacido, con un talismán o una Esencia de Nen |
 | T50 | Creador de Hatsus nuevo | #300 | 🔀 | ¿Se entiende sin explicaciones? ¿Cabe con tu escala de GUI? ¿Se ve bien tu personaje? |
@@ -740,7 +739,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T84 | Cuerpos por todas partes | #305 | 🔀 | Caza un rato seguido. ¿Molestan? ¿Va peor el juego? |
 | T85 | Encontrar un mineral | #306 | 🔀 | `/hxh prestigio 1` y busca Ecolita muy hondo, con Gyo. ¿Cuesta lo justo? ¿Se ve bien? |
 | T86 | El disfraz | #306 | 🔀 | Con dos jugadores: que el que no ha renacido vea piedra corriente donde el otro ve la mena |
-| T87 | Equipo del Cazador | #306 | 🔀 | Tecla U, o la banda de tu habilidad nata en la Tarjeta. ¿Se entiende? ¿Cabe con tu escala de GUI? |
+| T87 | Equipo del Cazador | #306 | 🔀 | Tecla U. ¿Se entiende? ¿Cabe con tu escala de GUI? |
 | T88 | Los diez objetos | #306 | 🔀 | **Lo más importante.** `/hxh prestigio 5 equipo` te los da todos. ¿Cuáles usas de verdad y cuál sobra? |
 | T89 | Doble salto | #306 | 🔀 | Botas ingrávidas. ¿Sale con naturalidad? ¿Molesta con los élitros? |
 | T90 | El Ojo rastreador | #306 | 🔀 | ¿Ayuda o estorba en la pantalla? Se apaga desde su ficha |
@@ -784,10 +783,6 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T128 | Caer allí | #310 | 🔀 | Con cosas encima. No se pierde nada y te levantas en el ancla |
 | T129 | Títulos, auras y trofeos | #310 | 🔀 | `/hxh sinnombre todo`. ¿El color se ve bien en Ren? ¿Los trofeos quedan bien en el pueblo? |
 | T130 | Dos jugadores | #310 | 🔀 | Que cada uno vea su grieta, y el aura y el título del otro (el aura en 3D de los demás no se veía hasta ahora) |
-| T131 | Ojos encendidos | #311 | 🔀 | `/hxh nata` y elegirla. ¿Compensa la vida que cuesta? ¿Se ven los ojos desde fuera? |
-| T132 | Mano ladrona | #311 | 🔀 | Bajarle la vida a un enemigo de Nen y pulsar J mirándolo. Agachado + J roba otra vez. ¿Se entiende? |
-| T133 | Hilo de vida | #311 | 🔀 | Con un lobo o con otro jugador. ¿El nudo salva cuando toca? |
-| T134 | Sangre de asesino | #311 | 🔀 | Golpear por la espalda a quien no te ha visto. ¿El aviso se nota? |
 | T135 | El espejo | #311 | 🔀 | `/hxh prestigio 5`, Equipo del Cazador, El espejo |
 | T136 | Posturas de reposo | #311 | 🔀 | Quedarse quieto. ¿Tardan demasiado en salir? ¿Molestan? |
 | T137 | Dos usos de Shu | #311 | 🔀 | Un pico con Veta y Fortuna a la vez |
@@ -806,7 +801,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T150 | Tus Hatsus de antes | #314 | 🔀 | **Lo más importante.** Los que ya tenías pegan distinto. ¿Siguen valiendo la pena? |
 | T151 | Lo que enseña cada Calamidad | #314 | 🔀 | Semilla, Eco, Marca, Coraza y Pacto de sangre. `/hxh expedicion` para llegar antes |
 | T152 | Los candados del Creador | #314 | 🔀 | Que se entienda qué falta y quién lo enseña, sin destripar la historia antes de tiempo |
-| T153 | El voto | #314 | 🔀 | `/hxh voto`. Las mafias con tres Hatsus tuyos y la nata: ¿reto o castigo? |
+| T153 | El voto | #314 | 🔀 | `/hxh voto`. Las mafias con tres Hatsus tuyos y lo que recuerdas: ¿reto o castigo? |
 | T154 | Cumplir el voto | #314 | 🔀 | Comer el fruto: vuelve todo, y el título está en El espejo |
 | T155 | Pintar la túnica | #314 | 🔀 | `/hxh tunica`. ¿Es fácil? ¿Echas en falta alguna herramienta? |
 | T156 | La túnica en movimiento | #314 | 🔀 | Andar, correr, nadar, montar, planear, agacharse y lanzar técnicas. Que nada atraviese la tela |
@@ -1055,7 +1050,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T402 | El Bloop en primera persona y en la ráfaga | Bestias | 🔀 | ¿Los guanteletes tapan la mira? ¿Se ven los mordiscos seguidos y el grito del final? |
 | TB1 | Colección y espera | #341 | 🔀 | Gastar nueve fichas sin repetir. Despedir y volver a invocar a los 10 s. Cambiar a los 5 min. Viajar y reconectar |
 | TB2 | Afecto | #341 | 🔀 | Meditar, rechazar tres veces, probar la alternativa y escuchar al Bloop al subir el afecto |
-| TB3 | Pareja | #341 | 🔀 | Tras renacer con 90 de afecto, superar la prueba, pensarlo y confirmar. Comprobar la colección y la nata en otra vida |
+| TB3 | Pareja | #341 | 🔀 | Tras renacer con 90 de afecto, superar la prueba, pensarlo y confirmar. Comprobar la colección en otra vida |
 | T403 | La brújula al volver a entrar | #346 | 🔀 | En tu partida de ahora, entra: ¿vuelve sola? Después, sal y entra otra vez, y cierra el juego entero. En el Nether no sale, y al volver, sí |
 | T404 | Salir en mitad de Gon y Netero | #346 | 🔀 | Partida nueva, sigue la historia y sal mientras hablan. ¿Al entrar te lleva al Examinador y no queda nada de la sala? |
 | T405 | El panel de misiones | #346 | 🔀 | Partida nueva, sigue la historia. ¿Se entiende qué hacer sin leer nada más? ¿Molesta donde está? Con Jade y con tu minimapa, ¿se pisa algo? |
@@ -1225,10 +1220,20 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T580 | El veterano y el tirador | #366 | 🔀 | `/summon myhunterxh:veterano_mafia` y `tirador_nen`. ¿Se distinguen de los de siempre? |
 | T581 | La curva nueva | #366 | 🔀 | Juega normal en cada estrella. ¿Medio difícil, o cansa? ¿Sigues sintiéndote fuerte con la calle? |
 | T582 | Lo que dicen los caníbales | #366 | 🔀 | `/hxh aldea gente canibal`. Quédate cerca y háblales varias veces. ¿Da tiempo a leerlas? ¿Hablan mucho o poco? |
+| T583 | Lo que duerme | #NUEVO | 🔀 | Recuerda un Hatsu Avanzado siendo ★0. En la barra sale apagado. ¿Avisa al despertar, con ★2? |
+| T584 | Un tipo abierto | #NUEVO | 🔀 | Ábrete a un vecino y mira el coste de sus Hatsus en la barra. ¿Se nota para qué sirve? |
 
 ---
 
 ## Diario
+
+### 2027-01-01 — Recordar o abrirse (#NUEVO)
+
+- **Pedido por el autor:** las técnicas del renacer no convencían. Eligió él lo nuevo y dónde acaba cada una de las siete.
+- **Hecho:** en cada renacer se elige un Hatsu que ya no se olvida, con su maestría, o un tipo vecino que pasa a costar como el propio. Pantalla nueva, banda en la Tarjeta y las partidas de antes con sus elecciones pendientes.
+- **Quitado:** las siete habilidades natas, sus juramentos y su tecla. Trece clases y más de cien textos.
+- **Decidido al construirlo:** un tipo abierto solo abarata lanzar. No acerca a sus instructores ni cambia el Creador.
+- **Sin probar en juego:** T46, T583 y T584.
 
 ### 2027-01-01 — Lo que dicen los caníbales (#366)
 

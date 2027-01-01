@@ -33,7 +33,7 @@ public record ActivateHatsuPacket(String techniqueId) implements CustomPacketPay
             if (tech == null || !cap.hasLearnedHatsu(payload.techniqueId)) return;
 
             if (com.myhunterxh.expedition.Vow.sleeps(cap, tech)) {
-                player.displayClientMessage(Component.translatable(com.myhunterxh.expedition.Vow.why(cap)), true);
+                player.displayClientMessage(com.myhunterxh.expedition.Vow.why(cap, tech), true);
                 return;
             }
             // Contrapartes del Hatsu propio: condiciones/juramentos que pueden bloquear el lanzamiento.
@@ -54,8 +54,7 @@ public record ActivateHatsuPacket(String techniqueId) implements CustomPacketPay
             int mastery = com.myhunterxh.hatsu.HatsuMastery.level(cap, payload.techniqueId);
             // El segundo toque no se cobra: el aura ya se pagó en el primero.
             boolean secondTap = com.myhunterxh.hatsu.TwoStep.isArmed(player, cap, payload.techniqueId);
-            var innate = com.myhunterxh.nen.innate.Innate.boost(player, cap, tech);
-            float cost = secondTap ? 0.0F : tech.realCost(cap) * innate.cost();
+            float cost = secondTap ? 0.0F : tech.realCost(cap);
             if (cap.getCurrentAura() < cost) {
                 player.displayClientMessage(Component.translatable("nen.myhunterxh.fail.aura"), true);
                 return;
@@ -67,7 +66,7 @@ public record ActivateHatsuPacket(String techniqueId) implements CustomPacketPay
             com.myhunterxh.foe.Minds.launching(player, payload.techniqueId, hidden);
             HatsuTechnique.beginCast(com.myhunterxh.hatsu.HatsuMastery.damageMult(mastery)
                     * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.damageMult(cap, payload.techniqueId)
-                    * HatsuTechnique.auraScale(cap.getMaxAura()) * innate.damage(), payload.techniqueId);
+                    * HatsuTechnique.auraScale(cap.getMaxAura()), payload.techniqueId);
             HatsuTechnique.beginPrimeCheck(com.myhunterxh.hatsu.TwoStep.isArmed(player, cap, payload.techniqueId));
             try {
                 executed = Unseen.during(hidden ? player : null, () -> tech.execute(player, cap));
@@ -90,7 +89,6 @@ public record ActivateHatsuPacket(String techniqueId) implements CustomPacketPay
                 }
                 com.myhunterxh.hatsu.HatsuMastery.used(player, cap, tech);
                 if (!primed) com.myhunterxh.nen.system.HunterAttributes.onHatsuCast(player, cap, cost);
-                com.myhunterxh.nen.innate.Innate.afterCast(player, cap, innate);
                 com.myhunterxh.nen.system.NenXp.grantFromHatsu(cap);
                 HatsuTechnique.remember(cap, tech);
                 if (tech instanceof com.myhunterxh.hatsu.custom.CustomHatsuTechnique cht2) {

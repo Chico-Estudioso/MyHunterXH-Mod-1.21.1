@@ -22,10 +22,8 @@ import com.myhunterxh.expedition.ExpeditionState;
 import com.myhunterxh.expedition.Tally;
 import com.myhunterxh.expedition.WallCall;
 import com.myhunterxh.expedition.WallDoors;
-import com.myhunterxh.nen.ElementAffinity;
 import com.myhunterxh.nen.NenTechnique;
-import com.myhunterxh.nen.innate.InnateAbility;
-import com.myhunterxh.nen.innate.InnateBuild;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.story.StoryChoices;
 import com.myhunterxh.story.StoryDialogue;
@@ -36,7 +34,6 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import java.util.function.BooleanSupplier;
 
 import static com.myhunterxh.gametest.ExpeditionCheck.cap;
@@ -75,7 +72,7 @@ final class WallCheck {
     private static void prepare() {
         hold(false);
         StoryDialogue.clear(p());
-        cap().innate().setBuild(new InnateBuild(InnateAbility.DEVORADOR, new int[]{2, 1, 0}, Set.of(), ElementAffinity.NONE));
+        Recall.settle(cap());
         BossCheck.dress(LEVEL, true);
         BossCheck.settle();
         Bosses.ordered().forEach(b -> cap().markBossDefeated(b.id()));

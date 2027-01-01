@@ -1,7 +1,8 @@
 package com.myhunterxh.prestige;
 
 import com.myhunterxh.hunt.Grade;
-import com.myhunterxh.nen.innate.InnateState;
+import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.innate.Recall;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -68,7 +69,7 @@ public final class PrestigeState {
         };
     }
 
-    public static Grade asked(InnateState innate) { return innate.mustChoose() ? null : asked(innate.rebirths()); }
+    public static Grade asked(INenCapability cap) { return Recall.mustChoose(cap) ? null : asked(cap.innate().rebirths()); }
 
     public boolean hasOffered(String prey) { return offered.contains(prey); }
     public void offer(String prey) { offered.add(prey); }

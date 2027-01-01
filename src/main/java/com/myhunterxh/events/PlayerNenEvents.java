@@ -3,6 +3,7 @@ package com.myhunterxh.events;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.system.NenCombat;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.system.NenRegeneration;
@@ -132,8 +133,8 @@ public final class PlayerNenEvents {
             changed |= com.myhunterxh.quimera.QuimeraGrant.check(serverPlayer, cap);
             // Creador de Hatsus: se abre con uno de los tres primeros jefes; los huecos, por nivel.
             changed |= com.myhunterxh.hatsu.custom.HatsuCreatorUnlock.update(serverPlayer, cap);
-            // Renacido: despierta el Hatsu que sobrevivió.
-            changed |= com.myhunterxh.nen.innate.Innate.tickSecond(serverPlayer, cap);
+            // Renacido: despierta lo que recuerda y el Hatsu que sobrevivió, cada uno con su estrella.
+            changed |= Recall.tickSecond(serverPlayer, cap);
             com.myhunterxh.prestige.Keepsakes.tickSecond(serverPlayer, cap);
             com.myhunterxh.quimera.Preps.tickSecond(serverPlayer, cap);
         }
@@ -219,7 +220,7 @@ public final class PlayerNenEvents {
             if (!cap.isCharacterCreated()) {
                 net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player,
                         new com.myhunterxh.network.OpenCharacterCreationPacket());
-            } else if (cap.innate().mustChoose()) {
+            } else if (Recall.mustChoose(cap)) {
                 net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, com.myhunterxh.network.RebornPacket.CHOOSE);
             }
         }

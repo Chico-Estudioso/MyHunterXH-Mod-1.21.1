@@ -215,15 +215,8 @@ public final class CombatNenEvents {
         if (event.getSource().getEntity() instanceof ServerPlayer striker && striker != target) {
             // Lectura de Aura: a quien le has leído el aura le entra todo mejor.
             if (target.hasEffect(ModEffects.ANALYZED)) amount *= 1.0F + NenConfig.COMMON.hatsuAnalyzedBonus.get().floatValue();
-            // Sangre de asesino: el golpe que nadie ve venir. Antes de que golpear rompa la invisibilidad.
-            if (openerCap != null && amount > 0.0F) amount *= com.myhunterxh.nen.innate.Innate.opening(striker, openerCap, target);
             // Golpear rompe la invisibilidad: es para llegar, no para pelear sin que te vean.
             if (amount > 0.0F && striker.removeEffect(ModEffects.TRUE_INVISIBILITY)) striker.removeEffect(MobEffects.INVISIBILITY);
-        }
-
-        // Señor del elemento: un Hatsu que acierta deja su huella.
-        if (event.getSource().getEntity() instanceof ServerPlayer caster && openerCap != null) {
-            com.myhunterxh.nen.innate.Innate.onHit(caster, openerCap, target, event.getSource());
         }
 
         // Defensa del objetivo: Ken es la que más aguanta, luego Ryu, y al final Ten y Ren. Crece con el tier del
@@ -377,8 +370,6 @@ public final class CombatNenEvents {
         com.myhunterxh.party.Parties.countKill(killer,
                 net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
                         .getKey(event.getEntity().getType()).getPath());
-        // Devorador: absorbe a quien vence.
-        com.myhunterxh.nen.innate.Innate.onKill(killer, cap, event.getEntity());
 
         NenCapabilityProvider.sync(killer);
     }

@@ -15,7 +15,7 @@ Estado de cada pieza: [`SEGUIMIENTO.md`](SEGUIMIENTO.md). Trabajo que implica: [
 | 1 | **2. Las mafias y el talismán** | Las mafias buscan un talismán que abre los nodos del cuerpo | ★1 → ★3 | 🟦 Idea fijada · base jugable, falta alargarlo |
 | 1 | **3. Greed Island** | El mundo de las cartas: entrenar, ganar dinero, vencer a los 7 jefes | ★3 → ★5 | 🟦 Jefes y cartas hechos · el mundo es Pórpora, falta ampliarlo |
 | 1 | **4. El Palacio** | Kolumflower, con un Nen nunca visto, te derrota y te hace empezar de cero | ★5 | 🟦 Hecho con el Primero (#299) · 🟦 confirmado cambiarlo por la flor, sin hacer |
-| 2 | **5. Acto 2 de la Nueva Era** | Vuelves a empezar, con una habilidad nata y enemigos nuevos | Primer renacer | 🟦 Idea fijada · se elabora más adelante |
+| 2 | **5. Acto 2 de la Nueva Era** | Vuelves a empezar, con algo que no se te ha olvidado y enemigos nuevos | Primer renacer | 🟦 Idea fijada · se elabora más adelante |
 | 3 | **6. La semilla** | Las mafias otra vez, pero ahora buscan una semilla | Segundo renacer · ★1 → ★3 | 🟦 Hecho (#308) |
 | 3 | **7. La isla que recuerda** | Greed Island y Pórpora saben quién eres | ★3 → ★5 | 🟦 Hecho (#308) |
 | 3 | **8. La expedición** | El Continente Oscuro: seis distritos y las cinco calamidades | ★5 | 🟦 Hecho sin entidades (#307, #308) |
@@ -29,7 +29,7 @@ nodos de quien lo toca. Eso da una razón a cada paso:
 1. **Arco 2**: las mafias se matan por él sin saber lo que es.
 2. **Arco 3**: el talismán late cerca de las cartas. Lleva al jugador hacia la isla.
 3. **Arco 4**: el dueño del poder lo reclama. Al arrancártelo, te cierra los nodos y pierdes todo.
-4. **Parte 2**: lo que el talismán dejó dentro de ti despierta como **habilidad nata**. Volver a empezar deja
+4. **Parte 2**: lo que el talismán dejó dentro de ti hace que [no lo olvides todo](DISENO-RENACER.md). Volver a empezar deja
    de ser un castigo y tiene explicación.
 5. **Parte 3**: ese poder no nació aquí. Vino de fuera, igual que la semilla. Los dos salieron del Continente Oscuro.
 
@@ -424,8 +424,8 @@ con guardarlo todo en un cofre antes de entrar.
 adelante. 🟨 Semillas para no olvidarlas:
 
 - No repites el Examen: Netero te reconoce y te dice que **nadie más se acuerda de ti**.
-- El puerto bajo ya no es de las mafias. Al caer el Corazón Carmesí alguien ocupó el hueco: gente con
-  habilidades natas, como tú.
+- El puerto bajo ya no es de las mafias. Al caer el Corazón Carmesí alguien ocupó el hueco: gente que
+  tampoco lo ha olvidado todo, como tú.
 - Los enemigos nuevos **no tienen tipo de Nen**. Gyo no los lee, el hexágono de tipos no sirve contra ellos y hay
   que fijarse en su ficha de atributos.
 - El Primero no es el último. Es el primero de una lista.

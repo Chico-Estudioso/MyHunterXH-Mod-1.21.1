@@ -55,7 +55,7 @@ No pega más que otros jefes. **Te va quitando cosas.** Es lo que él entiende p
 - **Levanta la mano abierta** y marca uno de los Hatsus de tu barra. Tienes dos segundos.
 - **Si le pegas con ese mismo Hatsu antes de que cierre la mano,** no se lo lleva y pierde el equilibrio. Es cuando más daño recibe.
 - **Si la cierra,** ese Hatsu se apaga hasta el final del combate.
-- **Nunca te deja con menos de tres,** ni toca las posturas, ni tu habilidad nata, ni los puños. Con eso se le tiene que poder ganar.
+- **Nunca te deja con menos de tres,** ni toca las posturas, ni los puños. Con eso se le tiene que poder ganar.
 - **Cada tercio de su vida** cambia: primero de pie y sin prisa, luego andando hacia ti, y al final con las dos manos.
 
 Lo que hace que sea suyo y no de otro: **acabas con menos de lo que traías, igual que al renacer, y ganas igual.**

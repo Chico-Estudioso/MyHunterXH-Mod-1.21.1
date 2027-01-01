@@ -53,7 +53,7 @@ final class Pressure {
         NenConfig c = NenConfig.COMMON;
         float before = amount;
         amount = Math.min(1, before + more);
-        Component need = answer.label(cap);
+        Component need = answer.label();
         String how = answer.isTechnique() ? "" : "." + answer.name().toLowerCase(java.util.Locale.ROOT);
         if (before < 0.6F && amount >= 0.6F) p.displayClientMessage(Component.translatable("expedition.myhunterxh.pressing" + how, need), true);
         if (amount > 0.6F && p.tickCount % 40 < Expedition.STEP) {

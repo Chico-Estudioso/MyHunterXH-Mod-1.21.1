@@ -18,7 +18,6 @@ import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
-import com.myhunterxh.nen.innate.Innate;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.technique.Stances;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
@@ -858,7 +857,6 @@ public final class FusionTests {
         s.press(Pair.FINISH);
         check(wrong, f != null && !f.isResting(2) && !f.isFinishing(), "abre casillas que piden más armonía");
         check(wrong, Vow.sleeps(s.cap, Objects.requireNonNull(HatsuRegistry.get("double_orb"))), "los Hatsus no se duermen");
-        check(wrong, "fusion.myhunterxh.innate_asleep".equals(Innate.blocked(s.p, s.cap)), "la habilidad nata sigue despierta");
 
         f = s.reset(Pair.HIDRA, 100);
         check(wrong, f != null && f.left() == 20 * cfg.fusionLongSeconds.get(), "con toda la armonía no dura más");

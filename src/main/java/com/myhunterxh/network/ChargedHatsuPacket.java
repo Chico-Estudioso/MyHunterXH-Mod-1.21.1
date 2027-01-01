@@ -64,7 +64,7 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
         if (cap.getHatsuCooldown(techniqueId) > 0) return false;
 
         if (com.myhunterxh.expedition.Vow.sleeps(cap, tech)) {
-            player.displayClientMessage(Component.translatable(com.myhunterxh.expedition.Vow.why(cap)), true);
+            player.displayClientMessage(com.myhunterxh.expedition.Vow.why(cap, tech), true);
             return false;
         }
         if (tech instanceof com.myhunterxh.hatsu.custom.CustomHatsuTechnique cht) {
@@ -79,12 +79,10 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
                 : 0.0F;
 
         int mastery = com.myhunterxh.hatsu.HatsuMastery.level(cap, techniqueId);
-        var innate = com.myhunterxh.nen.innate.Innate.boost(player, cap, tech);
         float cm = com.myhunterxh.hatsu.HatsuMastery.costMult(cap, techniqueId)
                 * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.auraMult(cap, techniqueId)
                 * com.myhunterxh.nen.system.HunterAttributes.hatsuCostMult(cap)
-                * (tech.hasType() ? com.myhunterxh.quimera.Preps.costMult(cap, tech.type()) : 1.0F)
-                * innate.cost();
+                * (tech.hasType() ? com.myhunterxh.quimera.Preps.costMult(cap, tech.type()) : 1.0F);
 
         float base = tech.costFor(type) * cm;
         float aura = cap.getCurrentAura();
@@ -112,7 +110,7 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
             Minds.launching(player, techniqueId, hidden);
             HatsuTechnique.beginCast(com.myhunterxh.hatsu.HatsuMastery.damageMult(mastery)
                     * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.damageMult(cap, techniqueId)
-                    * HatsuTechnique.auraScale(cap.getMaxAura()) * innate.damage(), techniqueId);
+                    * HatsuTechnique.auraScale(cap.getMaxAura()), techniqueId);
             HatsuTechnique.beginPrimeCheck(com.myhunterxh.hatsu.TwoStep.isArmed(player, cap, techniqueId));
             try {
                 return Unseen.during(hidden ? player : null, () -> tech.executeCharged(player, cap, power));
@@ -135,7 +133,6 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
             }
             com.myhunterxh.hatsu.HatsuMastery.used(player, cap, tech);
             if (!primed) com.myhunterxh.nen.system.HunterAttributes.onHatsuCast(player, cap, cost);
-            com.myhunterxh.nen.innate.Innate.afterCast(player, cap, innate);
             com.myhunterxh.nen.system.NenXp.grantFromHatsu(cap);
             HatsuTechnique.remember(cap, tech);
             if (tech instanceof com.myhunterxh.hatsu.custom.CustomHatsuTechnique cht2) {

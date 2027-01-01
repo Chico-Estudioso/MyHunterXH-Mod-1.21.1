@@ -225,7 +225,6 @@ public final class NenClientGameEvents {
         CastPoses.tick(mc);
         com.myhunterxh.client.pose.RestPoses.tick(mc);
         com.myhunterxh.client.render.Trails.tick(mc);
-        com.myhunterxh.client.render.LitEyes.tick(mc);
         com.myhunterxh.client.speech.ClientSpeech.tick(mc);
         if (mc.player == null || mc.level == null) return;
 
@@ -277,12 +276,12 @@ public final class NenClientGameEvents {
                             : com.myhunterxh.network.NenBeastPacket.Action.TOGGLE));
         }
 
-        // Habilidad nata: la usa o, si quedó por elegir, abre la elección.
+        // Fundirse con la bestia; agachado, su ficha. Si quedó algo por elegir al renacer, lo abre.
         while (NenKeyMappings.INNATE.consumeClick()) {
             INenCapability innateCap = mc.player.getData(ModCapabilities.NEN);
             if (mc.screen == null && mc.player.isShiftKeyDown() && innateCap.fusion().pair() != null) {
                 mc.setScreen(new com.myhunterxh.client.screen.FusionScreen(innateCap.fusion().pair()));
-            } else if (mc.screen == null && innateCap.innate().mustChoose()) mc.setScreen(new com.myhunterxh.client.screen.InnateCreatorScreen());
+            } else if (mc.screen == null && com.myhunterxh.nen.innate.Recall.mustChoose(innateCap)) mc.setScreen(new com.myhunterxh.client.screen.RecallScreen());
             else PacketDistributor.sendToServer(new com.myhunterxh.network.InnateUsePacket());
         }
 

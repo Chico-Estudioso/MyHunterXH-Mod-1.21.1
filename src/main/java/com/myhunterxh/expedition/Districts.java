@@ -4,7 +4,6 @@ import com.myhunterxh.dimension.continent.ContinentSite;
 import com.myhunterxh.dimension.continent.Realm;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
-import com.myhunterxh.nen.innate.InnateOath;
 import net.minecraft.network.chat.Component;
 
 import java.util.Arrays;
@@ -35,12 +34,7 @@ public final class Districts {
 
         public boolean isTechnique() { return this != CHANGE && this != PULSE; }
 
-        private static boolean noZetsu(INenCapability cap) { return cap.innate().has(InnateOath.SIN_ZETSU); }
-
-        /** Cómo se le pide a este jugador. */
-        public Component label(INenCapability cap) {
-            return Component.translatable(this == ZETSU && noZetsu(cap) ? "expedition.myhunterxh.aura_off" : key());
-        }
+        public Component label() { return Component.translatable(key()); }
 
         public String key() {
             String id = name().toLowerCase(java.util.Locale.ROOT);
@@ -51,8 +45,6 @@ public final class Districts {
             if (!isTechnique()) return false;
             if (this == GYO) return cap.getGyoActiveTicks() > 0;
             if (this == EN) return cap.isEnActive();
-            // Quien juró no usar Zetsu puede apagar el aura: la campana tampoco lo oye.
-            if (this == ZETSU && noZetsu(cap)) return !cap.isNenActivated();
             return cap.getActiveTechnique() == NenTechnique.valueOf(name());
         }
 

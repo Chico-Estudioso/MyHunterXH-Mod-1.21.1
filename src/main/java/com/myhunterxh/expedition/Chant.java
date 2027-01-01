@@ -3,7 +3,6 @@ package com.myhunterxh.expedition;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.expedition.Districts.Answer;
 import com.myhunterxh.nen.capability.INenCapability;
-import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.skills.SkillTree;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -81,7 +80,7 @@ final class Chant {
         Answer note = notes.get(i);
         StringBuilder dots = new StringBuilder();
         for (int k = 0; k < notes.size(); k++) dots.append(k == i ? "◆ " : "◇ ");
-        Expedition.flash(p, note.label(NenCapabilityProvider.get(p)).copy().withColor(COLORS[NOTES.indexOf(note)]), Component.literal(dots.toString().trim()));
+        Expedition.flash(p, note.label().copy().withColor(COLORS[NOTES.indexOf(note)]), Component.literal(dots.toString().trim()));
         sound(p, note);
     }
 

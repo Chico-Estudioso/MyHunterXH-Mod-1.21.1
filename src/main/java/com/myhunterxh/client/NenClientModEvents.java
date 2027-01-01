@@ -66,20 +66,17 @@ public final class NenClientModEvents {
         // Quien te habla en la historia. El choque va por encima.
         event.registerAbove(VanillaGuiLayers.CHAT,
                 MyHunterXH.id("speech"), new com.myhunterxh.client.speech.SpeechOverlay());
-        // Habilidad nata: recarga y, con el Pulso, el aro de la mira.
-        event.registerAbove(MyHunterXH.id("aura_eye"),
-                MyHunterXH.id("innate"), new com.myhunterxh.client.hud.InnateOverlay());
         // La forma de su raza: lo que lleva de transformarse, lo que le queda y, si es de pelea, su barra.
-        event.registerAbove(MyHunterXH.id("innate"),
+        event.registerAbove(MyHunterXH.id("aura_eye"),
                 MyHunterXH.id("form"), new com.myhunterxh.client.race.form.FormBar());
         // Preparado o venda de la Ciencia Quimera, y lo que le queda.
-        event.registerAbove(MyHunterXH.id("innate"),
+        event.registerAbove(MyHunterXH.id("aura_eye"),
                 MyHunterXH.id("prep"), new com.myhunterxh.client.hud.PrepOverlay());
         // La raza: el sol, lo mojado que está o la luna, cuando cambian algo.
         event.registerAbove(MyHunterXH.id("prep"),
                 MyHunterXH.id("race"), new com.myhunterxh.client.race.RaceOverlay());
         // Ojo rastreador: la presa más cercana y cómo va la que se caza.
-        event.registerAbove(MyHunterXH.id("innate"),
+        event.registerAbove(MyHunterXH.id("aura_eye"),
                 MyHunterXH.id("tracker"), new com.myhunterxh.client.hud.TrackerOverlay());
         // El Continente: la presión del distrito y el sello que se está encendiendo.
         event.registerAbove(MyHunterXH.id("tracker"),

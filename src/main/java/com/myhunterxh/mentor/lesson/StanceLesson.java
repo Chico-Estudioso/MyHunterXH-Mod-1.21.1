@@ -32,8 +32,8 @@ public final class StanceLesson extends Lesson {
 
         public boolean isHeld(INenCapability cap) { return stance == null ? cap.isNenActivated() == on : stance.isHeld(cap); }
 
-        Component label(INenCapability cap) {
-            return stance != null ? stance.label(cap) : Component.translatable("lesson.myhunterxh.posturas." + (on ? "on" : "off"), Component.keybind("key.myhunterxh.toggle_aura"));
+        Component label() {
+            return stance != null ? stance.label() : Component.translatable("lesson.myhunterxh.posturas." + (on ? "on" : "off"), Component.keybind("key.myhunterxh.toggle_aura"));
         }
     }
 
@@ -68,7 +68,7 @@ public final class StanceLesson extends Lesson {
     }
 
     private void tell(INenCapability cap) {
-        player.displayClientMessage(Component.translatable("lesson.myhunterxh.posturas.ask", asked.label(cap), "|".repeat(Math.max(1, (until - ticks) / 4))), true);
+        player.displayClientMessage(Component.translatable("lesson.myhunterxh.posturas.ask", asked.label(), "|".repeat(Math.max(1, (until - ticks) / 4))), true);
     }
 
     @Override

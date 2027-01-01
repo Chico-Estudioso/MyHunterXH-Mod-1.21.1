@@ -148,7 +148,7 @@ Las sedas y las estatuas, en `Essences`. Devolver un Aliento, en `expedition/Off
 
 ## 8. Gacha ✅
 
-**Bestias de Nen** 🔨 · En el Gacha o con Ctrl + la tecla de bestia. `beast/BeastBook` guarda la colección, la invocación, las peticiones y el vínculo. `BeastBonds` valida las acciones de `BeastScreen` y `BeastEvents` reconoce el combate compartido. El afecto se lee de `FusionState`. La elección permanente queda separada de la transformación y de la habilidad nata. [Reglas](DISENO-FORMA-HIBRIDA.md#cómo-se-consigue).
+**Bestias de Nen** 🔨 · En el Gacha o con Ctrl + la tecla de bestia. `beast/BeastBook` guarda la colección, la invocación, las peticiones y el vínculo. `BeastBonds` valida las acciones de `BeastScreen` y `BeastEvents` reconoce el combate compartido. El afecto se lee de `FusionState`. La elección permanente queda separada de la transformación y de lo que se elige al renacer. [Reglas](DISENO-FORMA-HIBRIDA.md#cómo-se-consigue).
 
 `gacha/`: gastas una Ficha y sale un premio de `GachaPrize`. El gordo es un Mau extra de tu tipo; el resto, Jenny,
 fichas, viales, Manzana de Nen y cartas. Siempre da algo. Las fichas las sueltan los mentores y el arco del
@@ -250,9 +250,8 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
     `PillarEncounter` (PilarDeath, el del segundo renacer) y `Voice` (la voz que firma «???» por el chat).
   - **Renacer** (`nen/innate/Rebirth`): parte de un jugador nuevo y le devuelve solo lo de `KEPT`. Guarda antes una copia en
     `<mundo>/myhunterxh_renacer/`.
-  - **Habilidad nata** (`nen/innate/`): `Innate` tiene todas las reglas, `InnateBuild` la cuenta de puntos, `InnateState` lo que se
-    guarda y `GearLimit` los objetos que piden rango. Las cifras, en `NenConfig`, sección `rebirth`. Las cuatro de #311 tienen su clase
-    (`ScarletEyes`, `ThiefHand`, `LifeThread`, `AssassinBlood`), y lo que hacen solas está en `InnateEvents`.
+  - **Recordar o abrirse** 🔀 (`nen/innate/`): `Recall` tiene todas las reglas de lo que se elige al renacer; `InnateState`, lo que se guarda; y
+    `GearLimit`, los objetos que piden rango. Se elige en `RecallScreen`. Doc: [`DISENO-RENACER.md`](DISENO-RENACER.md).
   - **Lo que deja cada renacer** (`prestige/Keepsake`, `Keepsakes`): títulos, auras, posturas de reposo, estelas, la firma y el segundo uso de Shu
     (`ShuEffects.all`). Se pone en `MirrorScreen`. Los demás lo ven por `AuraLookPacket`; lo dibujan `RestPoses`, `Trails` y `HeraldText`.
   - **Forma híbrida** (`fusion/`): `Pair` lista las nueve parejas y sus casillas; cada `fusion/kit/*` es lo que hace una, y `Strikes`, lo que hacen todas. `Fusions` lleva quién está fundido,
@@ -265,7 +264,7 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
 
 - **33 pantallas** (`client/screen/`): HatsuCreator, HatsuTree, UmbrellaTree, HatsuLoadout, **MauSelect**, **ShuSelect**,
   Shop, Bank, MissionBoard, MafiaMission, AlchemyTable, CardBook, HunterCard, HunterComputer, HunterPhone,
-  Exam/Quiz, Achievements, Training, NenGuide, NenReveal, RoleSelect, CharacterCreation, Gacha, StoryChoice, IslandMap, Zero, InnateCreator,
+  Exam/Quiz, Achievements, Training, NenGuide, NenReveal, RoleSelect, CharacterCreation, Gacha, StoryChoice, IslandMap, Zero, Recall,
   Harvest, HuntBook, Forge, Fusion, StarTrial, Huntmaster, Coliseum.
   Todas se montan con las piezas de `NenScreen` (marco, casillas, pestañas, botones, barras). Las de lista y detalle heredan de
   `PickScreen`, y las de encargos, de `ContractScreen`. `HatsuTreeScreen` es el árbol antiguo: ya no se abre desde ningún sitio.
@@ -294,7 +293,7 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
 ## Pendientes / placeholders conocidos (por sistema)
 
 - **Ciencia Quimera** — `AlchemyTableBlock` abre panel sin BlockEntity.
-- **Habilidades natas** — 7 de las 8 del guion. Cuerpo de quimera espera a Blockbench.
+- **Las antiguas habilidades natas** — Devorador ya es un Hatsu. Faltan otros tres (RE-2) y las tres de los linajes, con Emperor Time.
 - **Iconos** — ninguno en negro y rosa ni compartido por dos objetos. Los de los primeros meses se rehicieron en la 0.118.0 con `art_templates/items/`. Los provisionales, en `archivados/TEXTURAS-PENDIENTES.md`.
 - **Sonidos** — 29 propios: aura, posturas, voz de cada tipo, forma híbrida, examen y Copa (`ModSounds`, `art_templates/sounds/generar.py`). Lo demás usa sonidos de Minecraft: Hatsus sueltos, jefes, Maus y distritos.
 - **Criaturas 3D** — las 9 bestias (E3), sueltas y fundidas contigo. Las hizo Blockbench y las reparte `entity/BeastForm`. Se eligen desde la colección.

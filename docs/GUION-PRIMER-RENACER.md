@@ -40,7 +40,7 @@ Todas estas frases están ya en el juego. Hoy parecen sueltas:
 
 ## La escena
 
-Va entre la de «Cero» y elegir la habilidad nata. Dura un minuto y medio y se puede saltar.
+Va entre la de «Cero» y elegir qué recuerdas. Dura un minuto y medio y se puede saltar.
 
 ### 1. Lo que vio el Ojo
 

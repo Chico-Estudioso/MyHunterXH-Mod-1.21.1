@@ -5,7 +5,6 @@ import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
-import com.myhunterxh.nen.innate.Innate;
 import com.myhunterxh.nen.system.AuraLook;
 import com.myhunterxh.prestige.Keepsake;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -23,7 +22,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * @param fill  la que le queda: con {@link AuraLook#PLENTY} no se nota, y hacia 0 encoge y parpadea
  */
 public record AuraLookPacket(int entityId, boolean on, String nenType, String technique, String tint, String title,
-                             String rest, String trail, boolean litEyes, int power, int fill) implements CustomPacketPayload {
+                             String rest, String trail, int power, int fill) implements CustomPacketPayload {
 
     public static final Type<AuraLookPacket> TYPE = new Type<>(MyHunterXH.id("aura_look"));
 
@@ -37,19 +36,18 @@ public record AuraLookPacket(int entityId, boolean on, String nenType, String te
                 buf.writeUtf(p.title);
                 buf.writeUtf(p.rest);
                 buf.writeUtf(p.trail);
-                buf.writeBoolean(p.litEyes);
                 buf.writeVarInt(p.power);
                 buf.writeVarInt(p.fill);
             },
             buf -> new AuraLookPacket(buf.readVarInt(), buf.readBoolean(), buf.readUtf(32), buf.readUtf(32), buf.readUtf(64), buf.readUtf(64),
-                    buf.readUtf(32), buf.readUtf(32), buf.readBoolean(), buf.readVarInt(), buf.readVarInt()));
+                    buf.readUtf(32), buf.readUtf(32), buf.readVarInt(), buf.readVarInt()));
 
     public static AuraLookPacket of(LivingEntity p) {
         INenCapability cap = NenCapabilityProvider.get(p);
         boolean secret = p instanceof Mob;
         return new AuraLookPacket(p.getId(), cap.isNenUnlocked() && cap.isNenActivated() && !(secret && p.isInvisible()), (secret ? NenType.UNKNOWN : cap.getNenType()).getSerialName(),
                 AuraLook.stance(p, cap).getSerialName(), secret ? "" : cap.nameless().tint(), cap.nameless().title(),
-                worn(cap, Keepsake.Slot.REST), worn(cap, Keepsake.Slot.TRAIL), cap.getHatsuCooldown(Innate.EYES) > 0,
+                worn(cap, Keepsake.Slot.REST), worn(cap, Keepsake.Slot.TRAIL),
                 AuraLook.power(cap.getHunterLevel()), AuraLook.fill(p, cap));
     }
 

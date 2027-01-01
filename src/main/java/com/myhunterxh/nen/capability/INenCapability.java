@@ -417,7 +417,7 @@ public interface INenCapability {
 
     // --- Renacer ---
 
-    /** Habilidad nata y todo lo que queda al renacer. */
+    /** Todo lo que queda al renacer: lo que recuerda, los tipos abiertos y las veces que van. */
     com.myhunterxh.nen.innate.InnateState innate();
 
     // --- Caza ---

@@ -16,7 +16,7 @@ import net.minecraft.util.Mth;
 
 /**
  * Cero: la ficha se abre sola y el hexágono se encoge, vértice a vértice, mientras habla la voz del Palacio o el Primero. Después, negro, un
- * latido y la voz de Netero. Al acabar (o al saltarla) se elige la habilidad nata. Todo está ya guardado cuando se abre.
+ * latido y la voz de Netero. Al acabar (o al saltarla) se elige qué se recuerda. Todo está ya guardado cuando se abre.
  */
 public class ZeroScreen extends NenScreen {
 
@@ -205,7 +205,7 @@ public class ZeroScreen extends NenScreen {
     public void onClose() {
         if (done) return;
         done = true;
-        this.minecraft.setScreen(new InnateCreatorScreen());
+        this.minecraft.setScreen(new RecallScreen());
     }
 
     @Override

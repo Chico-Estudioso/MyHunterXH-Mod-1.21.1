@@ -540,32 +540,13 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue endingRep;
     public final ModConfigSpec.DoubleValue endingAssocXp;
     public final ModConfigSpec.DoubleValue endingFamilyJenny;
-    // Arco 4: el Primero, el renacer y las habilidades natas
+    // Arco 4: el Primero y el renacer
     public final ModConfigSpec.IntValue firstPatienceSeconds;
     public final ModConfigSpec.IntValue firstPatienceHits;
     public final ModConfigSpec.IntValue firstRestSeconds;
     public final ModConfigSpec.DoubleValue rebirthXp;
     public final ModConfigSpec.DoubleValue rebirthJenny;
     public final ModConfigSpec.BooleanValue rebirthGearLimit;
-    public final ModConfigSpec.DoubleValue oathFragile;
-    public final ModConfigSpec.DoubleValue oathSlowAura;
-    public final ModConfigSpec.DoubleValue oathEdge;
-    public final ModConfigSpec.IntValue devourSeconds;
-    public final ModConfigSpec.IntValue elementSeconds;
-    public final ModConfigSpec.DoubleValue elementRadius;
-    public final ModConfigSpec.IntValue pulsePeriod;
-    public final ModConfigSpec.IntValue pulseOpenSeconds;
-    public final ModConfigSpec.IntValue pulseSeconds;
-    public final ModConfigSpec.IntValue eyesSeconds;
-    public final ModConfigSpec.DoubleValue eyesMost;
-    public final ModConfigSpec.IntValue thiefSeconds;
-    public final ModConfigSpec.IntValue thiefStealSeconds;
-    public final ModConfigSpec.DoubleValue thiefRange;
-    public final ModConfigSpec.IntValue threadSeconds;
-    public final ModConfigSpec.DoubleValue threadAura;
-    public final ModConfigSpec.DoubleValue threadCatch;
-    public final ModConfigSpec.IntValue shadowSeconds;
-    private final java.util.Map<String, ModConfigSpec.DoubleValue[]> innateDials = new java.util.HashMap<>();
     // Ojo de Aura
     public final ModConfigSpec.IntValue eyeOpenSeconds;
     public final ModConfigSpec.DoubleValue eyeAura;
@@ -2286,7 +2267,7 @@ public final class NenConfig {
         b.pop();
         b.pop();
 
-        b.comment("Arco 4: el Palacio, el renacer y las habilidades natas.").push("rebirth");
+        b.comment("Arco 4: el Palacio y el renacer.").push("rebirth");
         firstPatienceSeconds = b.comment("Segundos que la flor del Palacio se queda cerrada dejandose pegar.")
                 .defineInRange("first_patience_seconds", 30, 1, 600);
         firstPatienceHits = b.comment("Golpes con los que empieza antes a pelear.")
@@ -2299,56 +2280,6 @@ public final class NenConfig {
                 .defineInRange("jenny_kept", 0.5, 0.0, 1.0);
         rebirthGearLimit = b.comment("Quien ha renacido necesita rango para usar reliquias, viales y objetos potentes del mod.")
                 .define("gear_needs_rank", true);
-        b.push("oaths");
-        oathFragile = b.comment("Cuerpo fragil: parte de la vida maxima que pierdes.")
-                .defineInRange("fragile_health", 0.2, 0.0, 0.95);
-        oathSlowAura = b.comment("Aura lenta: parte de la regeneracion que pierdes.")
-                .defineInRange("slow_aura", 0.25, 0.0, 1.0);
-        oathEdge = b.comment("Al limite: la habilidad solo responde por debajo de esta parte de la vida.")
-                .defineInRange("edge_health", 0.5, 0.0, 1.0);
-        b.pop();
-        devourSeconds = b.comment("Devorador: recarga entre usos de la tecnica devorada.")
-                .defineInRange("devour_seconds", 20, 0, 3600);
-        elementSeconds = b.comment("Senor del elemento: recarga del estallido.")
-                .defineInRange("element_seconds", 30, 0, 3600);
-        elementRadius = b.comment("Senor del elemento: radio del estallido.")
-                .defineInRange("element_radius", 5.0, 1.0, 32.0);
-        pulsePeriod = b.comment("Pulso perfecto: ticks entre latidos.")
-                .defineInRange("pulse_period", 40, 10, 400);
-        pulseOpenSeconds = b.comment("Pulso perfecto: segundos en los que todos los latidos cuentan.")
-                .defineInRange("pulse_open_seconds", 6, 1, 600);
-        pulseSeconds = b.comment("Pulso perfecto: recarga de lo anterior.")
-                .defineInRange("pulse_seconds", 90, 0, 3600);
-        eyesSeconds = b.comment("Ojos encendidos: recarga.")
-                .defineInRange("eyes_seconds", 120, 0, 3600);
-        eyesMost = b.comment("Ojos encendidos: parte de la vida maxima que se puede llegar a gastar en un dia.")
-                .defineInRange("eyes_most", 0.5, 0.0, 0.95);
-        thiefSeconds = b.comment("Mano ladrona: recarga minima de la tecnica robada. Si la suya es mas larga, manda la suya.")
-                .defineInRange("thief_seconds", 20, 0, 3600);
-        thiefStealSeconds = b.comment("Mano ladrona: segundos hasta poder usar lo que se acaba de robar.")
-                .defineInRange("thief_steal_seconds", 3, 0, 3600);
-        thiefRange = b.comment("Mano ladrona: a cuantos bloques llega la mano.")
-                .defineInRange("thief_range", 5.0, 1.0, 32.0);
-        threadSeconds = b.comment("Hilo de vida: recarga de la cura.")
-                .defineInRange("thread_seconds", 40, 0, 3600);
-        threadAura = b.comment("Hilo de vida: parte del aura maxima que cuesta coser.")
-                .defineInRange("thread_aura", 0.12, 0.0, 1.0);
-        threadCatch = b.comment("Hilo de vida: parte de la vida con la que se levanta quien iba a caer.")
-                .defineInRange("thread_catch", 0.3, 0.01, 1.0);
-        shadowSeconds = b.comment("Sangre de asesino: recarga de la sombra.")
-                .defineInRange("shadow_seconds", 60, 0, 3600);
-        b.comment("Diales de cada habilidad. Valor en el nivel n (0 a 3) = base + n * step.").push("dials");
-        for (com.myhunterxh.nen.innate.InnateAbility ability : com.myhunterxh.nen.innate.InnateAbility.values()) {
-            b.push(ability.id());
-            for (int i = 0; i < com.myhunterxh.nen.innate.InnateAbility.DIALS; i++) {
-                com.myhunterxh.nen.innate.InnateAbility.Dial dial = ability.dial(i);
-                innateDials.put(ability.id() + i, new ModConfigSpec.DoubleValue[]{
-                        b.defineInRange(dial.id() + "_base", dial.base(), 0.0, 10000.0),
-                        b.defineInRange(dial.id() + "_step", dial.step(), -10000.0, 10000.0)});
-            }
-            b.pop();
-        }
-        b.pop();
         b.pop();
 
         b.comment("Isla de Porpora (arco 3). Las listas _1 a _6 van por zona: pradera, bosque, sierra, costa, pantano y altiplano.")
@@ -2464,7 +2395,7 @@ public final class NenConfig {
         b.pop();
 
         b.comment("El Continente Oscuro: la semilla, el aire, la presion de cada distrito, los sellos y las guaridas").push("expedition");
-        vow = b.comment("El tercer acto empieza con un voto: hasta comer el fruto, solo la habilidad nata y tres Hatsus del Creador").define("vow", true);
+        vow = b.comment("El tercer acto empieza con un voto: hasta comer el fruto, solo lo que se recuerda de otras vidas y tres Hatsus del Creador").define("vow", true);
         vowStrength = b.comment("Lo que se multiplica el dano de un Hatsu propio mientras dura el voto").defineInRange("vow_strength", 1.3, 1.0, 10.0);
         seedAura = b.comment("Parte del aura maxima que cuesta regar el brote").defineInRange("seed_aura", 0.15, 0.0, 1.0);
         seedSeconds = b.comment("Segundos entre un riego y otro").defineInRange("seed_seconds", 20, 0, 3600);
@@ -2745,12 +2676,6 @@ public final class NenConfig {
         fusionScreen = b.comment("Efectos de pantalla de la fusion: el mundo en gris con el tiempo parado, la imagen que ondula y el aire que se dobla.")
                 .define("fusion_screen_effects", true);
         b.pop();
-    }
-
-    /** Lo que vale el dial {@code i} de una habilidad nata en ese nivel. */
-    public double innateDial(com.myhunterxh.nen.innate.InnateAbility ability, int i, int level) {
-        ModConfigSpec.DoubleValue[] v = innateDials.get(ability.id() + i);
-        return Math.max(0.0, v[0].get() + level * v[1].get());
     }
 
     /** Un número por posición: {@code name_1}, {@code name_2}... */

@@ -36,7 +36,7 @@ public final class PressureOverlay implements LayeredDraw.Layer {
         g.fill(x, y, x + W, y + h, 0xB00C0A12);
         g.fill(x, y, x + 2, y + h, color);
         NenUI.fitText(g, mc.font, Component.translatable(realm.key()), x + 6, y + 4, 74, 0xFFFFFFFF);
-        Component how = now.calm() ? Component.translatable("expedition.myhunterxh.hud.calm") : answer.label(cap);
+        Component how = now.calm() ? Component.translatable("expedition.myhunterxh.hud.calm") : answer.label();
         int room = W - 90, tw = Math.min(room, mc.font.width(how));
         NenUI.fitText(g, mc.font, how, x + W - 5 - tw, y + 4, room, color);
         gauge(g, x + 6, y + 16, W - 11, p, color);

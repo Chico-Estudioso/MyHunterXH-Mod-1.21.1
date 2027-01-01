@@ -9,7 +9,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
  * Servidor -> cliente: el jugador acaba de renacer. Lleva lo que tenía, para verlo irse. Con {@code hexagon} vacío va
- * directo a elegir la habilidad nata (quien lo dejó para más tarde). {@code rebirths}: cuántas veces van, con esta.
+ * directo a elegir qué recuerda (quien lo dejó para más tarde). {@code rebirths}: cuántas veces van, con esta.
  */
 public record RebornPacket(int[] hexagon, int level, int hatsus, int jenny, String kept, int rebirths) implements CustomPacketPayload {
 

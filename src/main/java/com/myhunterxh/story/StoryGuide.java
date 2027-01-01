@@ -16,6 +16,7 @@ import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.innate.InnateState;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.network.StoryStepPacket;
 import com.myhunterxh.phone.GonStory;
@@ -54,13 +55,13 @@ public final class StoryGuide {
 
     public static Step current(INenCapability cap) {
         Step now = step(cap);
-        if (Districts.needsName(cap) && !cap.innate().mustChoose()) {
+        if (Districts.needsName(cap) && !Recall.mustChoose(cap)) {
             int have = cap.expedition().outerBreaths();
             return new Step(now.key, CONTINENT, ActFour.knowsName(cap) ? "Cuarto acto · Un nombre para el Primero" : "Cuarto acto · Los que se quedaron " + have + "/" + Realm.outer().length,
                     now.key.startsWith("a6_") ? now.text : now.title + ". " + now.text);
         }
         // En el tercer acto se va siempre a lo mismo: los cinco Alientos y volver a renacer. Que no se pierda de vista.
-        if (!Districts.needsBreaths(cap) || cap.innate().mustChoose()) return now;
+        if (!Districts.needsBreaths(cap) || Recall.mustChoose(cap)) return now;
         String text = now.key.startsWith("a5_") ? now.text : now.title + ". " + now.text;
         // Mientras dura el voto, lo que hay que saber es con qué se cuenta.
         return new Step(now.key, CONTINENT, cap.expedition().vow().isSworn() ? "Tercer acto · Tu voto: solo Hatsus del Creador"
@@ -68,7 +69,7 @@ public final class StoryGuide {
     }
 
     private static Step step(INenCapability cap) {
-        if (cap.innate().mustChoose()) return palace(cap);
+        if (Recall.mustChoose(cap)) return palace(cap);
         UnderworldChapter chapter = UnderworldChapter.of(cap);
         if (chapter == null) return firstArc(cap);
         if (chapter != UnderworldChapter.FIN) {
@@ -113,10 +114,10 @@ public final class StoryGuide {
         return new Step("a1_" + key, EXAM, "El Examen del Cazador", text);
     }
 
-    /** Arco 4: del latido a la habilidad nata. Null si no toca: antes de Meruem, o ya renacido y elegido. */
+    /** Arco 4: del latido a lo que se elige al renacer. Null si no toca: antes de Meruem, o ya renacido y elegido. */
     private static Step palace(INenCapability cap) {
-        if (cap.innate().mustChoose()) {
-            return new Step("a4_nata", PALACE, "El eco", "Queda una sola cosa dentro de ti. Elige tu habilidad nata en la Tarjeta de Cazador.");
+        if (Recall.mustChoose(cap)) {
+            return new Step("a4_nata", PALACE, "El eco", "Queda una sola cosa dentro de ti. Elige cuál en la Tarjeta de Cazador.");
         }
         if (cap.innate().isReborn() || !Bosses.allDefeated(cap)) return null;
         return new Step("a4_palacio", PALACE, "El Palacio",
@@ -199,7 +200,7 @@ public final class StoryGuide {
             return new Step("a4_subir", PALACE, "Volver a empezar", "Vuelve a tu nivel de antes (" + cap.getHunterLevel() + "/" + former
                     + "): hasta entonces aprendes más deprisa. Netero puede volver a presentarte a quien te enseñe.");
         }
-        Grade asked = PrestigeState.asked(cap.innate());
+        Grade asked = PrestigeState.asked(cap);
         if (asked == null) {
             return cap.nameless().hasCompass() ? new Step("a4_sin_nombre", PALACE, "Lo que no tiene nombre",
                     "Ya no queda nada que terminar. Usa la Brújula sin Norte y mira hasta dónde llegas: hondura " + cap.nameless().best() + " por ahora.")

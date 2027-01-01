@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.Locale;
 
-/** El preparado o la venda que se lleva puesta y lo que le queda, encima de la habilidad nata. */
+/** El preparado o la venda que se lleva puesta y lo que le queda. */
 public final class PrepOverlay implements LayeredDraw.Layer {
 
     private static final int R = 9;

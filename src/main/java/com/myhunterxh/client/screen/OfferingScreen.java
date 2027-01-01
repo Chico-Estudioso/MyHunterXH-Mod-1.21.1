@@ -80,7 +80,7 @@ public class OfferingScreen extends PickScreen {
         INenCapability cap = ClientNenData.localPlayer();
         if (cap == null) return;
         int now = cap.innate().rebirths();
-        Grade asked = PrestigeState.asked(cap.innate());
+        Grade asked = PrestigeState.asked(cap);
         stage(g, x, y, w, STAGE_H, WHITE);
         NenUI.glow(g, x + w / 2, y + STAGE_H / 2 - 4, 34, WHITE, 90, 8);
         for (int k = 0; k < 3; k++) { // los escalones

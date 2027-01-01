@@ -10,6 +10,7 @@ import com.myhunterxh.nameless.Honor;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.network.ExpeditionSyncPacket;
 import com.myhunterxh.story.Speaker;
 import com.myhunterxh.story.StoryChoices;
@@ -48,18 +49,18 @@ public final class ActThree {
     public static void check(ServerPlayer p, INenCapability cap) {
         ExpeditionState state = cap.expedition();
         adopt(p, cap);
-        if (state.vow().isSworn() && !state.hasSeen(ExpeditionState.SEEN_VOW) && !cap.innate().mustChoose() && !StoryDialogue.isPlaying(p)) {
+        if (state.vow().isSworn() && !state.hasSeen(ExpeditionState.SEEN_VOW) && !Recall.mustChoose(cap) && !StoryDialogue.isPlaying(p)) {
             state.see(ExpeditionState.SEEN_VOW);
             StoryDialogue.play(p, List.of(
                     "§8§o(Buscas lo que te enseñaron. Está ahí, como una palabra en la punta de la lengua. No sale.)",
                     voice("Has vuelto a dejarlo todo. Esta vez hazlo bien: §ofuera de aquí nadie te enseñó nada§r§f."),
                     voice("Hasta que respires de otra manera, tu Nen solo reconocerá lo que hayas inventado tú. Eso es un voto. Y los votos se pagan bien."),
-                    goal("Tu §evoto§f: solo tu habilidad nata, las técnicas base y §etres Hatsus del Creador§f. Pegan más fuerte mientras dure."),
+                    goal("Tu §evoto§f: solo lo que recuerdas, las técnicas base y §etres Hatsus del Creador§f. Pegan más fuerte mientras dure."),
                     goal("El §eCreador§f ya está abierto (H → Árbol). Se cumple al comer el §afruto§f de la semilla.")));
             return;
         }
         ActFour.check(p, cap);
-        if (!Districts.needsBreaths(cap) || cap.innate().mustChoose() || state.hasSeen(ExpeditionState.SEEN_THREAT)
+        if (!Districts.needsBreaths(cap) || Recall.mustChoose(cap) || state.hasSeen(ExpeditionState.SEEN_THREAT)
                 || cap.getHunterRank().ordinal() < HunterRank.STAR_1.ordinal() || StoryDialogue.isPlaying(p) || StoryEncounters.isFighting(p)) return;
         state.see(ExpeditionState.SEEN_THREAT);
         ExpeditionSyncPacket.send(p);
@@ -92,7 +93,7 @@ public final class ActThree {
 
     /** ¿Se le espera en el Palacio por el Continente, y no por una ofrenda? */
     public static boolean isAwaited(INenCapability cap) {
-        return ActFour.isAwaited(cap) || Districts.isActThree(cap) && !cap.innate().mustChoose() && Bosses.allDefeated(cap)
+        return ActFour.isAwaited(cap) || Districts.isActThree(cap) && !Recall.mustChoose(cap) && Bosses.allDefeated(cap)
                 && (Districts.needsBreaths(cap) || !cap.expedition().isOpen());
     }
 
@@ -190,7 +191,7 @@ public final class ActThree {
 
     private static boolean canReturn(ServerPlayer p) {
         INenCapability cap = NenCapabilityProvider.get(p);
-        return Districts.needsBreaths(cap) && !cap.innate().mustChoose() && cap.expedition().breaths() >= Districts.BREATHS
+        return Districts.needsBreaths(cap) && !Recall.mustChoose(cap) && cap.expedition().breaths() >= Districts.BREATHS
                 && Bosses.allDefeated(cap) && p.isAlive() && PalaceStory.isBeforeHost(p);
     }
 

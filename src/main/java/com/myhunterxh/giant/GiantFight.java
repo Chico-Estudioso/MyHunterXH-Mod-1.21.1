@@ -401,7 +401,7 @@ public abstract class GiantFight extends StoryEncounter {
 
     private void name(ServerPlayer p) {
         named = true;
-        Expedition.title(p, asked.label(NenCapabilityProvider.get(p)).copy().withColor(0xFFE27A), Component.translatable(kind.key() + ".ask"));
+        Expedition.title(p, asked.label().copy().withColor(0xFFE27A), Component.translatable(kind.key() + ".ask"));
     }
 
     private void judge(ServerPlayer p, INenCapability cap) {

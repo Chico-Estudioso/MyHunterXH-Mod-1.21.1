@@ -32,7 +32,7 @@ public final class Offering {
     private Offering() {}
 
     /** ¿Se le pide una ofrenda? No antes del primer renacer, ni después del quinto. */
-    public static boolean isWaiting(INenCapability cap) { return PrestigeState.asked(cap.innate()) != null; }
+    public static boolean isWaiting(INenCapability cap) { return PrestigeState.asked(cap) != null; }
 
     /** La del segundo renacer no es para el Primero: se le da a quien duerme en el pilar, y después hay que vencerle. */
     public static boolean isForPillar(INenCapability cap) { return cap.innate().rebirths() < Districts.ACT_THREE; }
@@ -41,7 +41,7 @@ public final class Offering {
 
     /** Le vale: de la letra que pide o mejor, y de una especie nueva para él. */
     public static boolean accepts(INenCapability cap, ItemStack stack) {
-        Grade asked = PrestigeState.asked(cap.innate()), grade = HuntGrade.of(stack);
+        Grade asked = PrestigeState.asked(cap), grade = HuntGrade.of(stack);
         String prey = HuntPartItem.preyOf(stack);
         return asked != null && grade != null && grade.atLeast(asked) && stack.getItem() instanceof HuntPartItem
                 && PreyBook.byId(prey) != null && !cap.prestige().hasOffered(prey);

@@ -16,13 +16,12 @@ import com.myhunterxh.expedition.Districts;
 import com.myhunterxh.giant.GiantEntity;
 import com.myhunterxh.giant.GiantKind;
 import com.myhunterxh.island.IslandFolk;
-import com.myhunterxh.nen.ElementAffinity;
+import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
-import com.myhunterxh.nen.innate.InnateAbility;
-import com.myhunterxh.nen.innate.InnateBuild;
 import com.myhunterxh.nen.innate.InnateState;
 import com.myhunterxh.nen.innate.Rebirth;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.network.ExpeditionSyncPacket;
 import com.myhunterxh.prestige.Mineral;
 import com.myhunterxh.prestige.Offering;
@@ -55,7 +54,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Comparator;
 import java.util.List;
-import java.util.Set;
 
 /**
  * El arco 4: el latido, los que esperan, la puerta, quien duerme delante del trono y el despertar. En cada renacer hay alguien distinto en la misma sala
@@ -88,7 +86,7 @@ public final class PalaceStory {
         static Host of(INenCapability cap) {
             if (!cap.isNenUnlocked()) return NOBODY;
             if (!cap.innate().isReborn()) return FLOWER;
-            if (cap.innate().mustChoose()) return NOBODY;
+            if (Recall.mustChoose(cap)) return NOBODY;
             if (ActThree.isAwaited(cap)) return cap.expedition().isOpen() ? FIRST : NOBODY; // las Puertas las abre la voz, con la sala vacía
             return !Offering.isWaiting(cap) ? NOBODY : Offering.isForPillar(cap) ? PILLAR : FIRST;
         }
@@ -114,7 +112,7 @@ public final class PalaceStory {
             StoryDialogue.play(p, List.of(
                     scene("El latido otra vez. Ahora sabes de quién es."),
                     "§8[Objetivo] §f" + (Host.of(cap) == Host.FIRST ? ActFour.host(cap) + " espera en el §bPalacio§f." : "Te esperan en el §bPalacio§f.")
-                            + " Quiere algo que no haya visto: una pieza §e" + PrestigeState.asked(cap.innate()).name() + "§f de una especie nueva."), PalaceStory::guide);
+                            + " Quiere algo que no haya visto: una pieza §e" + PrestigeState.asked(cap).name() + "§f de una especie nueva."), PalaceStory::guide);
             return;
         }
         cap.innate().see(InnateState.SEEN_PULSE);
@@ -150,7 +148,7 @@ public final class PalaceStory {
             if (!state.isReborn() && guards) once(p, cap, InnateState.SEEN_GUARDIANS, List.of(
                     scene("Los Guardianes no te atacan. Se apartan y se arrodillan, uno tras otro."),
                     scene("No es por ti. Miran lo que llevas.")));
-            if (!inHall || state.mustChoose()) continue;
+            if (!inHall || Recall.mustChoose(cap)) continue;
             Host who = Host.of(cap);
             if (!arrive(p, cap, who) && comes) Voice.greet(p, who);
             if (who != Host.FLOWER || z > PalacePlan.ARENA_Z + THRONE_REACH || StoryDialogue.isPlaying(p) || StoryEncounters.recentlyLost(p)) continue;
@@ -171,7 +169,7 @@ public final class PalaceStory {
             case PILLAR -> once(p, cap, InnateState.SEEN_RETURN, List.of(
                     scene("Donde estaba la flor hay un pilar. Y alguien, de pie contra él, con los brazos cruzados."),
                     voice("Dijiste que me traerías algo que no hubiera visto. Enséñamelo."),
-                    "§8[Objetivo] §fToca a quien duerme en el pilar para hacer la §eofrenda§f: una pieza §e" + PrestigeState.asked(cap.innate()).name() + "§f o mejor."));
+                    "§8[Objetivo] §fToca a quien duerme en el pilar para hacer la §eofrenda§f: una pieza §e" + PrestigeState.asked(cap).name() + "§f o mejor."));
             case FIRST -> once(p, cap, InnateState.SEEN_RETURN, List.of(
                     scene("Está sentado en el mismo escalón. Esta vez levanta la vista antes de que llegues."),
                     "§f[" + ActFour.host(cap) + "] Dijiste que me traerías algo que no hubiera visto. Enséñamelo."));
@@ -276,8 +274,8 @@ public final class PalaceStory {
         int times = Math.min(lives, Districts.ACT_THREE);
         state.setRebirths(times);
         state.forget(~0);
-        if (times == 0) state.setBuild(null);
-        else if (state.mustChoose()) state.setBuild(new InnateBuild(InnateAbility.DEVORADOR, new int[] {2, 1, 0}, Set.of(), ElementAffinity.NONE));
+        if (times == 0) state.forgetChoices();
+        else Recall.settle(cap);
         cap.expedition().beginLap(times);
         if (times == Districts.ACT_THREE) {
             cap.expedition().setLungs(true);
@@ -348,18 +346,15 @@ public final class PalaceStory {
 
     // ── El despertar ──────────────────────────────────────────────────────────
 
-    /** El jugador ha elegido su habilidad nata, o ha cerrado la pantalla ({@code build} nulo) para elegir más tarde. */
-    public static void chosen(ServerPlayer p, InnateBuild build) {
+    /** Ha elegido el Hatsu que recuerda o el tipo al que se abre, o ha cerrado la pantalla (las dos vacías) para elegir más tarde. */
+    public static void chosen(ServerPlayer p, String hatsu, String type) {
         INenCapability cap = NenCapabilityProvider.get(p);
-        if (!cap.innate().mustChoose()) return;
-        boolean picked = build != null && build.isValid(cap.innate().extraPoints());
-        if (picked) {
-            cap.innate().setBuild(build);
-            NenProgression.recalculate(cap);
-            HunterAttributes.apply(p, cap);
-            p.setHealth(Math.min(p.getHealth(), p.getMaxHealth()));
-            NenCapabilityProvider.sync(p);
-        }
+        if (!Recall.mustChoose(cap)) return;
+        NenType door = Recall.doors(cap).stream().filter(t -> t.getSerialName().equals(type)).findFirst().orElse(null);
+        boolean picked = door != null ? Recall.open(cap, door) : Recall.remember(cap, hatsu);
+        boolean first = picked && !cap.innate().hasSeen(InnateState.AWAKENED);
+        if (first) cap.innate().see(InnateState.AWAKENED);
+        if (picked) NenCapabilityProvider.sync(p);
         wake(p);
         if (!picked) {
             p.sendSystemMessage(Component.translatable("innate.myhunterxh.later"));
@@ -367,8 +362,10 @@ public final class PalaceStory {
         }
         p.serverLevel().sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY(0.5), p.getZ(), 60, 0.4, 0.8, 0.4, 0.08);
         p.playNotifySound(SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.6F, 1.4F);
-        p.sendSystemMessage(Component.translatable("innate.myhunterxh.awakened",
-                Component.translatable(build.ability().key()), Component.keybind("key.myhunterxh.innate")));
+        p.sendSystemMessage(door != null ? Component.translatable("innate.myhunterxh.recall.opened", Component.translatable(door.getTranslationKey())) : Recall.told(cap, hatsu));
+        // Si aún le queda algo por elegir, se le vuelve a abrir. Lo que se dice al despertar espera a que acabe, y se dice una vez por renacer.
+        if (Recall.mustChoose(cap)) PacketDistributor.sendToPlayer(p, RebornPacket.CHOOSE);
+        if (!first) return;
         Mineral mineral = Mineral.of(cap.innate().rebirths());
         if (mineral != null) {
             p.sendSystemMessage(Component.translatable("prestige.myhunterxh.recognised",

@@ -16,6 +16,7 @@ import com.myhunterxh.hatsu.element.Element;
 import com.myhunterxh.hatsu.element.Elements;
 import com.myhunterxh.hatsu.custom.HatsuLookup;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.network.SetLoadoutPacket;
 import com.myhunterxh.race.birth.BirthHatsu;
 import com.myhunterxh.race.form.Form;
@@ -253,7 +254,8 @@ public class HatsuLoadoutScreen extends PickScreen {
             NenUI.fitText(g, this.font, cost, x + 56, y + 36, w - 56, GOLD);
         }
         boolean asleep = cap != null && Vow.sleeps(cap, t);
-        lines(g, Component.translatable(asleep ? "screen.myhunterxh.hatsu_loadout.vow" : t.descKey()), x, y + 55, w, 5, asleep ? DIM : TEXT);
+        Component about = !asleep ? Component.translatable(t.descKey()) : Recall.sleeps(cap, t) ? Vow.why(cap, t) : Component.translatable("screen.myhunterxh.hatsu_loadout.vow");
+        lines(g, about, x, y + 55, w, 5, asleep ? DIM : TEXT);
         if (cap == null) return;
         int uses = cap.getAbilityUsage(t.id()), level = HatsuMastery.level(uses), next = HatsuMastery.usesForNext(level);
         int my = y + h - 40;

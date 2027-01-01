@@ -77,7 +77,7 @@ public final class NenPacketHandler {
         registrar.playToClient(WatchersPacket.TYPE, WatchersPacket.CODEC, WatchersPacket::handleClient);
         registrar.playToClient(WindPacket.TYPE, WindPacket.CODEC, WindPacket::handleClient);
         registrar.playToClient(RebornPacket.TYPE, RebornPacket.CODEC, RebornPacket::handleClient);
-        registrar.playToServer(InnateChoicePacket.TYPE, InnateChoicePacket.CODEC, InnateChoicePacket::handleServer);
+        registrar.playToServer(RecallPacket.TYPE, RecallPacket.CODEC, RecallPacket::handleServer);
         registrar.playToServer(InnateUsePacket.TYPE, InnateUsePacket.CODEC, InnateUsePacket::handleServer);
         registrar.playToClient(OpenIslandMapPacket.TYPE, OpenIslandMapPacket.CODEC, OpenIslandMapPacket::handleClient);
         registrar.playToServer(IslandMapActionPacket.TYPE, IslandMapActionPacket.CODEC, IslandMapActionPacket::handleServer);

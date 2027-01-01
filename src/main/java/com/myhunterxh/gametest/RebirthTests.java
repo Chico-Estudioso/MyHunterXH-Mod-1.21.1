@@ -12,7 +12,6 @@ import com.myhunterxh.hatsu.custom.CustomHatsuTechnique;
 import com.myhunterxh.hatsu.custom.HatsuCreatorUnlock;
 import com.myhunterxh.hatsu.custom.HatsuLookup;
 import com.myhunterxh.items.NenImbuedItem;
-import com.myhunterxh.nen.ElementAffinity;
 import com.myhunterxh.nen.HunterAttribute;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.HunterRank;
@@ -21,44 +20,33 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.innate.GearLimit;
-import com.myhunterxh.nen.innate.Innate;
-import com.myhunterxh.nen.innate.InnateAbility;
-import com.myhunterxh.nen.innate.InnateBuild;
-import com.myhunterxh.nen.innate.InnateOath;
 import com.myhunterxh.nen.innate.InnateState;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.innate.Rebirth;
 import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.system.NenProgression;
-import com.myhunterxh.nen.technique.ZetsuHandler;
 import com.myhunterxh.network.PrestigeActionPacket;
 import com.myhunterxh.network.SyncNenDataPacket;
 import com.myhunterxh.prestige.Keepsake;
 import com.myhunterxh.prestige.Keepsakes;
 import com.myhunterxh.prestige.PrestigeGear;
+import com.myhunterxh.quimera.Prep;
+import com.myhunterxh.quimera.Preps;
 import com.myhunterxh.shu.ShuApp;
 import com.myhunterxh.shu.ShuCategory;
 import com.myhunterxh.shu.ShuEffects;
 import io.netty.buffer.Unpooled;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.animal.Wolf;
-import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.damagesource.DamageContainer;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.network.connection.ConnectionType;
@@ -66,7 +54,7 @@ import net.neoforged.neoforge.network.connection.ConnectionType;
 import java.util.List;
 import java.util.Set;
 
-/** Pruebas del renacer y de las habilidades natas (arco 4). */
+/** Pruebas del renacer: qué se queda, qué se recuerda y a qué se abre uno (arco 4). */
 @GameTestHolder(MyHunterXH.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class RebirthTests {
@@ -74,11 +62,6 @@ public final class RebirthTests {
     private static final String FLOOR = "test_floor";
 
     private RebirthTests() {}
-
-    private static InnateBuild build(InnateAbility ability, int a, int b, int c, InnateOath... oaths) {
-        return new InnateBuild(ability, new int[]{a, b, c}, Set.of(oaths),
-                ability == InnateAbility.ELEMENTO ? ElementAffinity.HIELO : ElementAffinity.NONE);
-    }
 
     /** La tabla: lo que se queda, lo que se pierde y el Hatsu propio que sobrevive dormido. */
     @GameTest(template = FLOOR)
@@ -136,7 +119,7 @@ public final class RebirthTests {
                 || after.getCustomHatsu(slot).type() != NenType.CONJURER || !after.innate().dormantHatsu().equals(slot)) {
             helper.fail("No queda solo el Hatsu propio, dormido: " + after.getLearnedHatsu());
         }
-        if (after.innate().rebirths() != 1 || after.innate().formerLevel() != 70 || !after.innate().mustChoose()) {
+        if (after.innate().rebirths() != 1 || after.innate().formerLevel() != 70 || Recall.pending(after) != 1 || !Recall.mustChoose(after)) {
             helper.fail("No queda apuntado que ha renacido");
         }
         // Sin ningún Hatsu propio no sobrevive nada, y no debe fallar.
@@ -183,32 +166,17 @@ public final class RebirthTests {
         helper.succeed();
     }
 
-    /** La cuenta de puntos, y que sobreviva al guardado, a la muerte y a la red. */
+    /** Lo que recuerda y a lo que se abre sobrevive al guardado, a la muerte y a la red, y una copia no comparte datos con el original. */
     @GameTest(template = FLOOR)
-    public static void innatePointsAddUp(GameTestHelper helper) {
-        valid(helper, build(InnateAbility.DEVORADOR, 2, 1, 0), true);
-        valid(helper, build(InnateAbility.DEVORADOR, 3, 0, 0), false);
-        valid(helper, build(InnateAbility.PULSO, 3, 1, 0, InnateOath.AURA_LENTA), true);
-        valid(helper, build(InnateAbility.PULSO, 1, 1, 1, InnateOath.FRAGIL, InnateOath.SIN_ZETSU, InnateOath.AURA_LENTA), false);
-        valid(helper, new InnateBuild(InnateAbility.PULSO, new int[]{-3, 0, 0}, Set.of(), ElementAffinity.NONE), false);
-        valid(helper, new InnateBuild(InnateAbility.PULSO, new int[]{70_000, 0, 0}, Set.of(), ElementAffinity.NONE), false);
-        valid(helper, new InnateBuild(InnateAbility.PULSO, new int[0], Set.of(), ElementAffinity.NONE), false);
-        valid(helper, new InnateBuild(null, new int[3], Set.of(), ElementAffinity.NONE), false);
-        valid(helper, new InnateBuild(InnateAbility.ELEMENTO, new int[3], Set.of(), ElementAffinity.NONE), false);
-        valid(helper, InnateState.loadBuild(new CompoundTag()), false);
-
-        NenCapability cap = new NenCapability();
+    public static void whatIsChosenIsSaved(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        NenCapability cap = lived(registries, 2);
         InnateState state = cap.innate();
-        state.setRebirths(2);
         state.setFormerLevel(48);
         state.setDormantHatsu("custom:0");
-        state.setDevoured("nen_ball", 3);
-        state.setStolen("nen_wave");
-        state.setBurn(18, 4, 90_000);
         state.see(InnateState.SEEN_DOOR);
-        state.setBuild(build(InnateAbility.ELEMENTO, 2, 2, 1, InnateOath.FRAGIL, InnateOath.MANOS_VACIAS));
+        if (!Recall.remember(cap, MASTER) || !Recall.open(cap, Recall.doors(cap).getFirst())) helper.fail("No deja elegir");
         CompoundTag want = state.save();
-        var registries = helper.getLevel().registryAccess();
 
         NenCapability loaded = new NenCapability();
         loaded.deserializeNBT(registries, cap.serializeNBT(registries));
@@ -219,102 +187,154 @@ public final class RebirthTests {
         SyncNenDataPacket.CODEC.encode(buf, SyncNenDataPacket.of(1, cap));
         SyncNenDataPacket.CODEC.decode(buf).applyTo(synced);
         for (NenCapability each : List.of(loaded, copied, synced)) {
-            if (!each.innate().save().equals(want)) helper.fail("Se pierde la habilidad nata: " + want + " -> " + each.innate().save());
+            if (!each.innate().save().equals(want)) helper.fail("Se pierde lo elegido: " + want + " -> " + each.innate().save());
+            if (!each.innate().isAsleep(MASTER)) helper.fail("Se olvida de que duerme");
         }
-        copied.innate().setDevoured("", 0);
+        copied.innate().forgetChoices();
         if (!state.save().equals(want)) helper.fail("La copia al morir comparte datos con el original");
+
+        // Una partida de cuando había habilidades natas: lo de entonces se va, y se puede elegir.
+        CompoundTag old = new CompoundTag();
+        old.putInt("rebirths", 1);
+        old.put("build", new CompoundTag());
+        NenCapability before = lived(registries, 1);
+        before.innate().load(old);
+        if (!Recall.mustChoose(before) || !before.innate().hasSeen(InnateState.AWAKENED)) helper.fail("Con una partida de antes no se puede elegir, o se repite el despertar");
         helper.succeed();
     }
 
-    private static void valid(GameTestHelper helper, InnateBuild build, boolean want) {
-        if (build.isValid(0) != want) helper.fail(build + (want ? " no se acepta" : " se acepta"));
+    /** Uno de Principiante que ha usado mucho, uno de Maestro que ha usado poco y el que se hizo él. */
+    private static final String NOVICE = "nen_ball", MASTER = "big_bang_impact";
+
+    /** Quien tenía nivel 70 y esos tres Hatsus, después de renacer tantas veces sin elegir nada. */
+    private static NenCapability lived(HolderLookup.Provider registries, int rebirths) {
+        NenCapability cap = new NenCapability();
+        cap.setNenUnlocked(true);
+        cap.setNenType(NenType.ENHANCER);
+        String slot = HatsuLookup.slotId(0);
+        cap.setCustomHatsu(slot, CustomHatsuData.defaultFor(NenType.ENHANCER));
+        cap.learnHatsu(slot);
+        for (int i = 0; i < rebirths; i++) {
+            cap.setHunterXP(NenProgression.xpForLevel(70));
+            NenProgression.recalculate(cap);
+            cap.learnHatsu(NOVICE);
+            cap.learnHatsu(MASTER);
+            cap.getAbilityUsage().put(NOVICE, 300);
+            cap.getAbilityUsage().put(MASTER, 40);
+            NenCapability after = new NenCapability();
+            after.deserializeNBT(registries, Rebirth.reborn(cap.serializeNBT(registries), slot, 0.5, registries));
+            cap = after;
+        }
+        return cap;
+    }
+
+    /** Recordar: se ofrece lo que sabía y nada más, vuelve con su maestría y no se pierde nunca más. El de Maestro duerme hasta su estrella. */
+    @GameTest(template = FLOOR)
+    public static void rememberedHatsusComeBack(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        NenCapability cap = lived(registries, 1);
+        HatsuTechnique novice = HatsuRegistry.get(NOVICE), master = HatsuRegistry.get(MASTER);
+        if (!Recall.memories(cap).equals(List.of(novice, master))) helper.fail("No se ofrece lo que sabía, lo más usado primero: " + Recall.memories(cap));
+        if (cap.hasLearnedHatsu(NOVICE)) helper.fail("Lo sabe sin haberlo elegido");
+        if (Recall.remember(cap, "aura_burst") || Recall.remember(cap, HatsuLookup.slotId(0)) || Recall.remember(cap, "") || Recall.remember(cap, "no_existe")) helper.fail("Recuerda lo que no sabía");
+        if (!Recall.remember(cap, NOVICE)) helper.fail("No deja recordar");
+        if (Recall.mustChoose(cap) || Recall.remember(cap, MASTER) || Recall.open(cap, Recall.doors(cap).getFirst())) helper.fail("Con un renacer elige dos cosas");
+        if (!cap.hasLearnedHatsu(NOVICE) || cap.getAbilityUsage(NOVICE) != 300 || !cap.getEquippedHatsus().contains(NOVICE)) helper.fail("No vuelve con su maestría y puesto en la barra");
+        if (Recall.sleeps(cap, novice) || Vow.sleeps(cap, novice)) helper.fail("Uno de Principiante no responde desde el principio");
+
+        // Otra vida: lo recordado sigue, con lo que lo haya usado, y ya no se ofrece. En esta hay un voto, y lo recordado responde.
+        cap.getAbilityUsage().put(NOVICE, 500);
+        cap.learnHatsu(MASTER);
+        cap.getAbilityUsage().put(MASTER, 40);
+        NenCapability next = new NenCapability();
+        next.deserializeNBT(registries, Rebirth.reborn(cap.serializeNBT(registries), HatsuLookup.slotId(0), 0.5, registries));
+        if (!next.hasLearnedHatsu(NOVICE) || next.getAbilityUsage(NOVICE) != 500) helper.fail("Lo recordado se pierde en la vida siguiente");
+        if (Recall.pending(next) != 1 || !Recall.memories(next).equals(List.of(master))) helper.fail("En la segunda vez se ofrece " + Recall.memories(next));
+        if (!next.expedition().vow().isSworn() || Vow.sleeps(next, novice)) helper.fail("El voto calla lo que recuerda");
+        if (!Recall.remember(next, MASTER) || !next.hasLearnedHatsu(MASTER) || !Recall.sleeps(next, master) || !Vow.sleeps(next, master)) helper.fail("El de Maestro responde a nivel 1");
+        next.expedition().setVow(Vow.KEPT);
+        if (!Vow.sleeps(next, master)) helper.fail("Sin voto, el de Maestro despierta antes de su estrella");
+
+        // Quien no sabía nada se puede abrir; quien ya lo tiene todo no se queda esperando.
+        NenCapability bare = new NenCapability();
+        bare.setNenType(NenType.EMITTER);
+        bare.innate().setRebirths(1);
+        if (!Recall.memories(bare).isEmpty() || !Recall.mustChoose(bare)) helper.fail("Quien no sabía nada no tiene qué elegir");
+        bare.innate().setRebirths(3);
+        for (NenType door : Recall.doors(bare)) Recall.open(bare, door);
+        if (Recall.pending(bare) != 1 || Recall.mustChoose(bare)) helper.fail("Pide elegir entre nada");
+        helper.succeed();
+    }
+
+    /** Lo que duerme se despierta al llegar a su estrella, y solo entonces. */
+    @GameTest(template = FLOOR)
+    public static void sleepingHatsusWakeWithTheirStar(GameTestHelper helper) {
+        ServerPlayer p = reborn(helper, 1);
+        INenCapability cap = NenCapabilityProvider.get(p);
+        cap.setHunterXP(0);
+        NenProgression.recalculate(cap);
+        cap.learnHatsu(MASTER);
+        HatsuTechnique master = HatsuRegistry.get(MASTER);
+        if (!Recall.remember(cap, MASTER) || !Recall.sleeps(cap, master)) helper.fail("Recién renacido, el de Maestro no duerme");
+        if (Recall.tickSecond(p, cap) || !Recall.sleeps(cap, master)) helper.fail("Se despierta sin su estrella");
+        cap.setHunterXP(NenProgression.xpForLevel(90));
+        NenProgression.recalculate(cap);
+        if (!master.rank().canTrain(cap.getHunterRank())) helper.fail("La prueba no llega al rango que pide: " + cap.getHunterRank());
+        if (!Recall.tickSecond(p, cap) || Recall.sleeps(cap, master)) helper.fail("No se despierta con su estrella");
+        if (Recall.tickSecond(p, cap)) helper.fail("Se despierta dos veces");
+        leave(helper, p);
+        helper.succeed();
+    }
+
+    /** Abrirse: los dos vecinos y ninguno más, cuestan como el propio, y ni pega más ni abarata lo demás. */
+    @GameTest(template = FLOOR)
+    public static void openedTypesCostAsYourOwn(GameTestHelper helper) {
+        ServerPlayer p = reborn(helper, 2);
+        INenCapability cap = NenCapabilityProvider.get(p);
+        if (Recall.doors(cap).size() != 2) helper.fail("No hay dos vecinos: " + Recall.doors(cap));
+        for (NenType t : NenType.hexagon()) if (!cap.getNenType().isAdjacentTo(t) && Recall.open(cap, t)) helper.fail("Se abre a " + t);
+        for (NenType door : Recall.doors(cap)) {
+            HatsuTechnique tech = HatsuRegistry.all().stream().filter(h -> h.hasType() && h.type() == door && h.baseNenCost() > 0).findFirst().orElseThrow();
+            float before = tech.realCost(cap), hits = HatsuTechnique.powerOf(cap, tech);
+            if (!Recall.open(cap, door) || Recall.open(cap, door)) helper.fail("No se abre a " + door + ", o se abre dos veces");
+            near(helper, door + " cuesta como el propio", tech.realCost(cap), before / cap.getNenType().costMultiplier(door));
+            near(helper, door + " no pega más", HatsuTechnique.powerOf(cap, tech), hits);
+            // Una venda de ese tipo ya no le quita nada más: por debajo de lo propio no baja.
+            Preps.take(p, Prep.wrap(door));
+            near(helper, door + " con una venda", tech.realCost(cap), before / cap.getNenType().costMultiplier(door));
+        }
+        for (HatsuTechnique tech : HatsuRegistry.all()) {
+            if (tech.hasType() && !cap.innate().opened().contains(tech.type()) && Recall.costMult(cap, tech.type()) != 1.0F) helper.fail("Abarata " + tech.id() + ", que no es de un tipo abierto");
+        }
+        if (Recall.mustChoose(cap)) helper.fail("Le queda algo por elegir con las dos puertas abiertas");
+        leave(helper, p);
+        helper.succeed();
     }
 
     private static void near(GameTestHelper helper, String what, float got, float want) {
         if (Math.abs(got - want) > 0.01F) helper.fail(what + ": " + got + ", se esperaba " + want);
     }
 
-    /** Lo que hace cada habilidad y cada contraparte. */
+    /** Un Hatsu propio que duerme no se deja lanzar, y despierta al llegar a dos estrellas. */
     @GameTest(template = FLOOR)
-    public static void innateRulesApply(GameTestHelper helper) {
-        ServerPlayer p = MockPlayers.connect(helper.getLevel());
+    public static void theSurvivorSleeps(GameTestHelper helper) {
+        ServerPlayer p = reborn(helper, 1);
         INenCapability cap = NenCapabilityProvider.get(p);
-        cap.setNenUnlocked(true);
-        cap.setHunterXP(NenProgression.xpForLevel(30));
-        NenProgression.recalculate(cap);
-        cap.setCurrentAura(cap.getMaxAura());
-        HunterAttributes.apply(p, cap);
-        float health = p.getMaxHealth();
-        HatsuTechnique ball = HatsuRegistry.get("nen_ball");
-        if (Innate.costMult(p, cap, ball) != 1.0F || Innate.boost(p, cap, ball).onBeat()) helper.fail("Sin habilidad nata algo cambia");
-
-        cap.innate().setRebirths(1);
-        cap.innate().setBuild(build(InnateAbility.ELEMENTO, 2, 0, 0, InnateOath.FRAGIL, InnateOath.MANOS_VACIAS));
-        HunterAttributes.apply(p, cap);
-        near(helper, "Cuerpo frágil", p.getMaxHealth(), health * (1 - NenConfig.COMMON.oathFragile.get().floatValue()));
-        near(helper, "Dominio", Innate.costMult(p, cap, ball), 1 - (float) NenConfig.COMMON.innateDial(InnateAbility.ELEMENTO, 0, 2) / 100);
-        p.getInventory().setItem(p.getInventory().selected, new ItemStack(Items.STICK));
-        if (Innate.costMult(p, cap, ball) != 1.0F || Innate.blocked(p, cap) == null) helper.fail("Manos vacías no pide las manos vacías");
-        p.getInventory().clearContent();
-
-        cap.innate().setBuild(build(InnateAbility.PULSO, 0, 1, 0, InnateOath.SIN_ZETSU));
-        HunterAttributes.apply(p, cap);
-        near(helper, "Al quitar Cuerpo frágil", p.getMaxHealth(), health);
-        if (ZetsuHandler.activate(p, cap)) helper.fail("Sin Zetsu deja entrar en Zetsu");
         String slot = HatsuLookup.slotId(0);
         cap.setCustomHatsu(slot, CustomHatsuData.defaultFor(NenType.ENHANCER));
         if (HatsuLookup.resolve(cap, slot) instanceof CustomHatsuTechnique own) {
             if (CustomHatsuCast.canCast(p, cap, own) != null) helper.fail("Un Hatsu propio despierto no se deja lanzar");
             cap.innate().setDormantHatsu(slot);
             if (CustomHatsuCast.canCast(p, cap, own) == null) helper.fail("El Hatsu dormido se deja lanzar");
+            if (cap.getHunterRank().ordinal() < HunterRank.STAR_2.ordinal()) helper.fail("La prueba no llega a dos estrellas");
+            if (!Recall.tickSecond(p, cap) || CustomHatsuCast.canCast(p, cap, own) != null) helper.fail("No despierta con dos estrellas");
         } else helper.fail("No se encuentra el Hatsu propio");
-        int period = NenConfig.COMMON.pulsePeriod.get();
-        if (Innate.beatDistance(period * 7L) != 0 || Innate.beatDistance(period * 7L - 2) != 2
-                || Innate.beatDistance(period * 7L + period / 2) != period / 2) helper.fail("El compás del Pulso no cuadra");
-        long wait = Math.floorMod(-helper.getLevel().getGameTime(), (long) period);
-        helper.runAfterDelay(wait, () -> {
-            Innate.Boost beat = Innate.boost(p, cap, ball);
-            if (!beat.onBeat() || beat.cost() != 0.0F || beat.damage() <= 1.0F) helper.fail("En el latido no sale gratis: " + beat);
-            Innate.afterCast(p, cap, beat);
-            if (Innate.boost(p, cap, ball).onBeat()) helper.fail("El Pulso no descansa después de un latido");
-            Innate.use(p);
-            if (!Innate.boost(p, cap, ball).onBeat()) helper.fail("La tecla no abre todos los latidos");
-            helper.getLevel().getServer().getPlayerList().remove(p);
-            helper.succeed();
-        });
-    }
-
-    /** La tecla del Devorador lanza lo guardado y gasta un uso. */
-    @GameTest(template = FLOOR)
-    public static void devouredTechniqueIsSpent(GameTestHelper helper) {
-        ServerPlayer p = MockPlayers.connect(helper.getLevel());
-        INenCapability cap = NenCapabilityProvider.get(p);
-        cap.setNenUnlocked(true);
-        cap.setNenType(NenType.EMITTER);
-        cap.setHunterXP(NenProgression.xpForLevel(40));
-        NenProgression.recalculate(cap);
-        cap.setCurrentAura(cap.getMaxAura());
-        cap.innate().setRebirths(1);
-        cap.innate().setBuild(build(InnateAbility.DEVORADOR, 0, 1, 0));
-        Innate.use(p);
-        if (cap.getHatsuCooldown(Innate.COOLDOWN) > 0) helper.fail("Sin nada devorado gasta la recarga");
-        cap.innate().setDevoured("nen_ball", 2);
-        Innate.use(p);
-        if (cap.innate().devouredUses() != 1 || cap.getCurrentAura() >= cap.getMaxAura()) {
-            helper.fail("No lanza lo devorado: " + cap.innate().devouredUses() + " usos");
-        }
-        Innate.use(p);
-        if (cap.innate().devouredUses() != 1) helper.fail("Se salta la recarga");
-        cap.getHatsuCooldowns().clear();
-        Innate.use(p);
-        if (!cap.innate().devoured().isEmpty()) helper.fail("Quedan usos de más");
-        if (HatsuTechnique.isCasting()) helper.fail("Se queda lanzando");
-        helper.getLevel().getServer().getPlayerList().remove(p);
+        leave(helper, p);
         helper.succeed();
     }
 
-    /** Quien ya renació, con esa habilidad y el aura llena. */
-    private static ServerPlayer reborn(GameTestHelper helper, InnateBuild build, int rebirths) {
+    /** Quien ya renació tantas veces, a nivel 40, con el aura llena y sin haber elegido nada. */
+    private static ServerPlayer reborn(GameTestHelper helper, int rebirths) {
         ServerPlayer p = MockPlayers.connect(helper.getLevel());
         Vec3 at = helper.absoluteVec(new Vec3(2.5, 2, 2.5));
         p.moveTo(at.x, at.y, at.z, 0, 0);
@@ -326,144 +346,16 @@ public final class RebirthTests {
         NenProgression.recalculate(cap);
         cap.setCurrentAura(cap.getMaxAura());
         cap.innate().setRebirths(rebirths);
-        cap.innate().setBuild(build);
         HunterAttributes.apply(p, cap);
         return p;
     }
 
     private static void leave(GameTestHelper helper, ServerPlayer p) { helper.getLevel().getServer().getPlayerList().remove(p); }
 
-    /** Ojos encendidos: lo ajeno cuesta como lo propio y pega más; la vida máxima se gasta, con tope, y vuelve al amanecer. */
-    @GameTest(template = FLOOR)
-    public static void scarletEyesBurnUntilDawn(GameTestHelper helper) {
-        ServerPlayer p = reborn(helper, build(InnateAbility.OJOS, 0, 1, 0), 1);
-        INenCapability cap = NenCapabilityProvider.get(p);
-        HatsuTechnique ball = HatsuRegistry.get("nen_ball"), own = HatsuRegistry.get("aura_burst");
-        float health = p.getMaxHealth(), foreign = cap.getNenType().costMultiplier(ball.type());
-        if (foreign <= 1.0F || own.type() != cap.getNenType()) helper.fail("La prueba no compara tipos distintos");
-        near(helper, "Apagados no cambian nada", Innate.costMult(p, cap, ball) * Innate.damageMult(p, cap, ball), 1);
-        Innate.use(p);
-        near(helper, "Lo ajeno cuesta como lo propio", foreign * Innate.costMult(p, cap, ball), 1);
-        near(helper, "Filo", Innate.boost(p, cap, ball).damage(), 1 + (float) Innate.value(cap, 1) / 100);
-        near(helper, "Lo propio no cambia", Innate.costMult(p, cap, own) * Innate.damageMult(p, cap, own), 1);
-        double burn = Innate.value(cap, 2) / 100, most = NenConfig.COMMON.eyesMost.get();
-        near(helper, "Vida gastada", p.getMaxHealth(), health * (float) (1 - burn));
-        for (int i = 0; i < 6; i++) {
-            cap.getHatsuCooldowns().clear();
-            Innate.use(p);
-        }
-        near(helper, "Vida gastada como mucho", p.getMaxHealth(), health * (float) (1 - most));
-        if (Innate.tickSecond(p, cap)) helper.fail("La vida vuelve sin que amanezca");
-        cap.innate().setBurn(cap.innate().burn(), cap.innate().burnDay() - 1, 0);
-        if (!Innate.tickSecond(p, cap)) helper.fail("Amanece y no pasa nada");
-        near(helper, "Al amanecer", p.getMaxHealth(), health);
-        leave(helper, p);
-        helper.succeed();
-    }
-
-    /** Mano ladrona: solo a un rival de Nen malherido, y lo robado se queda hasta robar otra cosa. */
-    @GameTest(template = FLOOR)
-    public static void thiefKeepsWhatItTakes(GameTestHelper helper) {
-        ServerPlayer p = reborn(helper, build(InnateAbility.LADRONA, 0, 0, 0), 1);
-        INenCapability cap = NenCapabilityProvider.get(p);
-        Zombie foe = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new Vec3(2.5, 2, 5.0));
-        foe.setHealth(1.0F);
-        helper.runAfterDelay(2, () -> {
-            Innate.use(p);
-            if (!cap.innate().stolen().isEmpty()) helper.fail("Le roba una técnica a quien no tiene Nen");
-            INenCapability theirs = NenCapabilityProvider.get(foe);
-            theirs.setNenUnlocked(true);
-            theirs.setNenType(NenType.EMITTER);
-            foe.setHealth(foe.getMaxHealth());
-            Innate.use(p);
-            if (!cap.innate().stolen().isEmpty() || cap.getHatsuCooldown(Innate.COOLDOWN) > 0) helper.fail("Roba a quien está entero");
-            foe.setHealth(foe.getMaxHealth() * (float) Innate.value(cap, 0) / 100 - 0.1F);
-            Innate.use(p);
-            HatsuTechnique tech = HatsuRegistry.get(cap.innate().stolen());
-            if (tech == null || tech.type() != NenType.EMITTER) helper.fail("No roba una técnica suya: «" + cap.innate().stolen() + "»");
-            Innate.use(p);
-            if (cap.getCurrentAura() < cap.getMaxAura()) helper.fail("La lanza nada más robarla");
-            // Con una fija, que la que toque puede no salir sin objetivo.
-            cap.innate().setStolen("nen_ball");
-            HatsuTechnique ball = HatsuRegistry.get("nen_ball");
-            for (int i = 0; i < 2; i++) {
-                cap.getHatsuCooldowns().clear();
-                cap.setCurrentAura(cap.getMaxAura());
-                Innate.use(p);
-                near(helper, "Lo que cuesta lo robado", cap.getMaxAura() - cap.getCurrentAura(), ball.realCost(cap) * (float) Innate.value(cap, 1) / 100);
-            }
-            if (cap.getHatsuCooldown(Innate.COOLDOWN) < Math.max(NenConfig.COMMON.thiefSeconds.get() * 20, ball.cooldownTicks())) helper.fail("Se recarga antes de tiempo");
-            if (!cap.innate().stolen().equals("nen_ball")) helper.fail("Lo robado se gasta");
-            leave(helper, p);
-            helper.succeed();
-        });
-    }
-
-    /** Hilo de vida: cura a los suyos y a nadie más, y sujeta una vez a quien cae. */
-    @GameTest(template = FLOOR)
-    public static void threadHoldsTheFallen(GameTestHelper helper) {
-        ServerPlayer p = reborn(helper, build(InnateAbility.HILO, 1, 0, 0), 1);
-        INenCapability cap = NenCapabilityProvider.get(p);
-        Wolf pet = helper.spawnWithNoFreeWill(EntityType.WOLF, new Vec3(4.5, 2, 2.5));
-        Zombie foe = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new Vec3(2.5, 2, 5.0));
-        pet.tame(p);
-        helper.runAfterDelay(2, () -> {
-            Innate.use(p);
-            if (cap.getHatsuCooldown(Innate.COOLDOWN) > 0) helper.fail("Cose sin heridas");
-            for (LivingEntity e : List.of(p, pet, foe)) e.setHealth(2.0F);
-            Innate.use(p);
-            float part = (float) Innate.value(cap, 0) / 100;
-            near(helper, "Se cura", p.getHealth(), 2 + p.getMaxHealth() * part);
-            near(helper, "Cura al lobo", pet.getHealth(), 2 + pet.getMaxHealth() * part);
-            near(helper, "No cura al enemigo", foe.getHealth(), 2);
-            ServerLevel level = helper.getLevel();
-            foe.hurt(p.damageSources().generic(), 1000);
-            if (foe.isAlive() || cap.getHatsuCooldown(Innate.KNOT) > 0) helper.fail("El nudo sujeta a un enemigo");
-            pet.hurt(p.damageSources().generic(), 1000);
-            if (!pet.isAlive() || cap.getHatsuCooldown(Innate.KNOT) == 0) helper.fail("El nudo no sujeta al lobo");
-            pet.invulnerableTime = 0;
-            pet.removeAllEffects();
-            pet.hurt(p.damageSources().generic(), 1000);
-            if (pet.isAlive()) helper.fail("El nudo sujeta dos veces seguidas");
-            leave(helper, p);
-            helper.succeed();
-        });
-    }
-
-    /** Sangre de asesino: lo que no le hace nada, lo que le dura menos y el golpe que nadie ve venir. */
-    @GameTest(template = FLOOR)
-    public static void assassinStrikesUnseen(GameTestHelper helper) {
-        ServerPlayer p = reborn(helper, build(InnateAbility.SANGRE, 1, 1, 0), 1);
-        INenCapability cap = NenCapabilityProvider.get(p);
-        p.addEffect(new MobEffectInstance(MobEffects.POISON, 200));
-        p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 200));
-        p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 200));
-        if (p.hasEffect(MobEffects.POISON)) helper.fail("El veneno le hace algo");
-        MobEffectInstance weak = p.getEffect(MobEffects.WEAKNESS), good = p.getEffect(MobEffects.DAMAGE_RESISTANCE);
-        int want = (int) (200 * (1 - Innate.value(cap, 1) / 100));
-        if (weak == null || Math.abs(weak.getDuration() - want) > 1) helper.fail("La Debilidad le dura " + (weak == null ? "nada" : weak.getDuration()) + ", y no " + want);
-        if (good == null || good.getDuration() < 199) helper.fail("Lo bueno también le dura menos");
-        // Por el evento: a un jugador recién conectado no se le puede herir, y la prueba no diría nada.
-        if (!NeoForge.EVENT_BUS.post(new LivingIncomingDamageEvent(p, new DamageContainer(p.damageSources().lightningBolt(), 5))).isCanceled()) helper.fail("Un rayo le hace daño");
-        if (NeoForge.EVENT_BUS.post(new LivingIncomingDamageEvent(p, new DamageContainer(p.damageSources().inFire(), 5))).isCanceled()) helper.fail("El fuego no le hace daño");
-
-        Zombie foe = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new Vec3(2.5, 2, 5.0));
-        float more = 1 + (float) Innate.value(cap, 0) / 100;
-        near(helper, "Sin que le vea", Innate.opening(p, cap, foe), more);
-        foe.setTarget(p);
-        near(helper, "Viéndole venir", Innate.opening(p, cap, foe), 1);
-        Innate.use(p);
-        if (foe.getTarget() == p) helper.fail("La sombra no le quita de encima al que le perseguía");
-        foe.setTarget(p);
-        near(helper, "Desde la sombra", Innate.opening(p, cap, foe), more);
-        leave(helper, p);
-        helper.succeed();
-    }
-
     /** El espejo: cada renacer deja lo suyo una vez, y no se puede llevar lo que aún no toca. */
     @GameTest(template = FLOOR)
     public static void rebirthsLeaveKeepsakes(GameTestHelper helper) {
-        ServerPlayer p = reborn(helper, build(InnateAbility.PULSO, 1, 1, 0), 3);
+        ServerPlayer p = reborn(helper, 3);
         INenCapability cap = NenCapabilityProvider.get(p);
         Keepsakes.tickSecond(p, cap);
         if (cap.prestige().gifts() != 3 || !cap.nameless().owns(Keepsake.VOLVIO.id) || cap.nameless().owns(Keepsake.CINCO_VIDAS.id)) helper.fail("No se entrega lo que toca");

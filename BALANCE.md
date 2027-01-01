@@ -458,7 +458,7 @@ Jenny, y cualquier comerciante los compra por 300.
 
 ## 16. Los minerales del renacer (`prestige/`, sección `prestige` en `NenConfig`)
 **Volver a renacer** pide los siete jefes vencidos otra vez, ★5 (40.000 de experiencia) y una pieza: A, S, S y SS, siempre de una especie que no se haya
-ofrecido. Por el techo de §15, una A sale de presas de nivel 45, una S de 65 y una SS de 85. La habilidad nata gana un punto por cada renacer desde el segundo.
+ofrecido. Por el techo de §15, una A sale de presas de nivel 45, una S de 65 y una SS de 85.
 
 **Cuánto hay.** Medio mundo tiene veta (`vein_chance` 0,5 por trozo de 16×16), y cada una da de 3 a 5. **Cuánto se gasta**: 12, 12, 16, 16 y 20 en los dos
 objetos de cada mineral, y 2 por grado y pieza en el temple. Un equipo entero (cuatro armaduras y un arma) son 10 más de cada uno. Entre 6 y 8 vetas por mineral.
@@ -685,18 +685,16 @@ Cuesta de 45 (una carta) a 900 (el aura sin luz). Todos los títulos y colores q
 La Fila entera, así y sin haber entrenado ningún atributo, sale entre 11 y 15 minutos según los favores: plata o bronce. El oro pide usar lo que
 se tiene. Uvogin sigue siendo quien más pega: su golpe grande quita un 70 % a quien no ha entrenado Resistencia.
 
-## 21. Las natas nuevas y lo que deja cada renacer (`nen/innate/`, `prestige/Keepsake`)
-Las cifras van de lo que da el dial sin puntos a lo que da con tres. Son de partida: las pruebas de la CI comprueban que se aplican, **no que estén equilibradas**.
+## 21. Recordar, abrirse y lo que deja cada renacer (`nen/innate/Recall`, `prestige/Keepsake`)
+Hasta el 2027-01-01 se ganaba una habilidad nata. Ya no hay: cada renacer da una de estas dos cosas, y ninguna sube el daño.
 
-| Nata | Dial 1 | Dial 2 | Dial 3 | Recarga | Lo que la frena |
-|---|---|---|---|---|---|
-| **Ojos encendidos** | Dura 12–27 s | Lo ajeno pega +5–20 % | Gasta 18–6 % de vida máxima | 120 s | Se acumula hasta el 50 % y no vuelve hasta el amanecer |
-| **Mano ladrona** | Roba por debajo del 25–55 % de vida | Lo robado cuesta el 150–105 % | Deja sin Nen 4–10 s | La de la técnica, y 20 s como poco | Una sola a la vez. Ni a instructores ni a quien no tiene Nen |
-| **Hilo de vida** | Cura un 10–25 % | Alcanza 6–12 bloques | Un nudo cada 12–6 min | 40 s | Cuesta el 12 % del aura máxima. El nudo no actúa en combates de jefe |
-| **Sangre de asesino** | Golpe sin ser visto +40–100 % | Lo malo dura 25–70 % menos | Se esconde 3–6 s | 60 s | Un golpe: en cuanto te ven, se acabó. A un jefe hay que esconderse antes |
+| Qué se elige | Qué cambia | Hasta dónde |
+|---|---|---|
+| **Recordar** un Hatsu | Se sabe desde su estrella (al momento, ★2 o ★3), con los usos que tenía | Uno por renacer |
+| **Abrirse** a un tipo vecino | Lanzar sus Hatsus cuesta ×1 en vez de ×1,5 | Dos tipos, que son los vecinos que hay |
 
-- **Ojos encendidos no sube el techo.** Una técnica del tipo opuesto cuesta 2,5 veces: encendidos cuesta lo normal. Lo propio ni se abarata ni pega más.
-- **El golpe sin ser visto** multiplica ese golpe y ninguno más. Un enemigo cualquiera deja de contar en cuanto te tiene por objetivo.
+- **Lo recordado no salta el rango.** Un Hatsu de Maestro no responde hasta ★3, que es cuando se puede aprender. Lo que ahorra es encontrar a quien lo enseña y volver a dominarlo.
+- **El tipo abierto no cambia** lo que cuesta aprender, ni a quién se alcanza, ni la distancia en el Creador.
 - **El segundo uso de Shu** solo entra en herramientas. En espada, arco, tridente y maza sumaría daño, y por eso no está.
 - Todo lo demás que deja un renacer es aspecto.
 
@@ -710,7 +708,7 @@ Todo está en la sección `quimera` de la configuración. Son de partida.
 | Lente de plata | +50 % de alcance del En |
 | Té de jazmín | Meditar ×2, con el mismo tope diario |
 | Gominola | 2 usos de Shu por cada uno |
-| Venda | Un paso menos en el hexágono: ×2,5 pasa a ×2, ×2 a ×1,5 y ×1,5 a ×1. Nunca por debajo de lo propio, ni con Ojos encendidos |
+| Venda | Un paso menos en el hexágono: ×2,5 pasa a ×2, ×2 a ×1,5 y ×1,5 a ×1. Nunca por debajo de lo propio. A un tipo abierto no le hace falta |
 | Estatuas | 1.000, 3.000 y 8.000 Jenny |
 | Seda de regalo | 4 de vínculo. Lo que más le gusta da 5 |
 | Calamidad despierta | Hay que aguantar un 40 % más, quita un 35 % más y va todo el rato como al final |

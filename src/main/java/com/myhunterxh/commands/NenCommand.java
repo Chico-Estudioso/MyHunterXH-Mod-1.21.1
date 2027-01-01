@@ -18,6 +18,7 @@ import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.system.NenAssignment;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.system.StarTrials;
@@ -322,7 +323,7 @@ public final class NenCommand {
                                 .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
                                         java.util.Arrays.stream(com.myhunterxh.race.Race.values()).map(r -> r.id), b))
                                 .executes(ctx -> race(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
-                // /hxh fusion <pareja> [armonía]  → te da esa pareja para probarla con la tecla de la habilidad nata; fuera → la quita
+                // /hxh fusion <pareja> [armonía]  → te da esa pareja para probarla con la J; fuera → la quita
                 .then(Commands.literal("fusion")
                         .requires(s -> s.hasPermission(2))
                         .then(Commands.literal("fuera").executes(ctx -> fusion(ctx.getSource(), "", 0)))
@@ -333,10 +334,10 @@ public final class NenCommand {
                                 .then(Commands.argument("armonia", IntegerArgumentType.integer(0, 100))
                                         .executes(ctx -> fusion(ctx.getSource(), StringArgumentType.getString(ctx, "pareja"),
                                                 IntegerArgumentType.getInteger(ctx, "armonia"))))))
-                // /hxh nata  → abre otra vez la elección de habilidad nata
-                .then(Commands.literal("nata")
+                // /hxh recordar  → vuelve a elegir qué recuerda y a qué se abre, una vez por cada renacer
+                .then(Commands.literal("recordar")
                         .requires(s -> s.hasPermission(2))
-                        .executes(ctx -> innate(ctx.getSource())))
+                        .executes(ctx -> recall(ctx.getSource())))
                 // /hxh atributo <nombre|todos> <0-100>  → fija un atributo para probar sus bonificaciones
                 .then(Commands.literal("atributo")
                         .requires(s -> s.hasPermission(2))
@@ -987,20 +988,19 @@ public final class NenCommand {
         if (!cap.isNenUnlocked()) debug(source);
         cap.innate().setRebirths(times);
         cap.expedition().beginLap(times); // en el tercer acto, los capítulos de las mafias ya buscan la semilla
-        cap.innate().setBuild(cap.innate().build()); // con menos renaceres puede que ya no le lleguen los puntos
         if (gear) {
             for (var tool : com.myhunterxh.prestige.PrestigeTool.values()) if (tool.mineral.isKnownWith(times)) cap.prestige().add(tool);
         }
         NenCapabilityProvider.sync(player);
         com.myhunterxh.network.PrestigeSyncPacket.send(player);
         source.sendSuccess(() -> Component.literal("Prestigio " + times + "."), true);
-        if (cap.innate().mustChoose()) {
+        if (Recall.mustChoose(cap)) {
             net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, com.myhunterxh.network.RebornPacket.CHOOSE);
         }
         return 1;
     }
 
-    private static int innate(CommandSourceStack source) {
+    private static int recall(CommandSourceStack source) {
         ServerPlayer player = source.getPlayer();
         if (player == null) {
             source.sendFailure(Component.translatable("cmd.myhunterxh.players_only"));
@@ -1009,8 +1009,7 @@ public final class NenCommand {
         INenCapability cap = NenCapabilityProvider.get(player);
         if (!cap.isNenUnlocked()) debug(source);
         var state = cap.innate();
-        state.setBuild(null);
-        state.setDevoured("", 0);
+        state.forgetChoices();
         if (!state.isReborn()) state.setRebirths(1);
         NenCapabilityProvider.sync(player);
         net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, com.myhunterxh.network.RebornPacket.CHOOSE);

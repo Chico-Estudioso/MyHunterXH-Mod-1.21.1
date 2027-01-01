@@ -42,7 +42,7 @@ Tres avisos:
 | **2** | **El Continente está vacío.** La expedición eran 149 y no encontró a nadie | Las aldeas están **escondidas con In**. Solo las ve quien lleva esa sangre, y con el Gyo. Por eso nadie las ha contado nunca |
 | **3** | **En Pórpora sí vive gente**: hay tres poblaciones | Los vecinos son piezas del juego de cartas, no personas. Es lo que dirá la aldea: «Ahí no vive nadie. Eso son muñecos» |
 | **4** | **Habría dos bestias**: la de Nen, con la que te fundes para pelear, y el animal de tu raza | Se reparten el trabajo. La bestia es tuya y sirve para **pelear**. El animal es de la aldea y sirve para **viajar**. Y se llaman distinto: *bestia* y *forma* |
-| **5** | **Raza, linaje y habilidad nata** harían casi lo mismo | La raza se elige al crear el personaje y es para todo ese mundo. La nata sigue siendo el premio de renacer. El linaje (Zoldyck, Freecss…) pasa a ser **la ventaja de los humanos** |
+| **5** | **Raza, linaje y habilidad nata** harían casi lo mismo | La raza se elige al crear el personaje y es para todo ese mundo. El premio de renacer es [recordar o abrirse](DISENO-RENACER.md), desde el 2027-01-01. El linaje (Zoldyck, Freecss…) pasa a ser **la ventaja de los humanos** |
 | **6** | **Volar se salta el juego**: la Muralla, las arenas, la presión de los distritos | La forma no se puede usar en combate de jefe, Coliseo ni guaridas. Las dos murallas no se cruzan por arriba |
 | **7** | **Asaltar tu casa.** En el #320 quitamos que apareciera nadie dentro, porque molestaba | Solo pasa si tú registras la casa. Se avisa por teléfono, no rompen ni un bloque y no tocan tus cofres |
 

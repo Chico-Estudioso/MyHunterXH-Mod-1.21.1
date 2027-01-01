@@ -45,8 +45,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 18. **Qué toca ahora**: `story/StoryGuide` es la única fuente. Un arco nuevo añade ahí sus pasos. La brújula se pone solo desde `phone/Compass`: `point` guarda el
     rumbo y lo devuelve al volver a entrar; `show`, para lo que se mueve o se acaba. Lo que solo sepa la pantalla se pierde al salir de la partida.
 
-19. **Renacer**: un campo nuevo del jugador se pierde al renacer salvo que se apunte en `nen/innate/Rebirth.KEPT`. Las reglas de las
-    habilidades natas viven solo en `nen/innate/Innate`; quien lanza una técnica pregunta `boost` antes y avisa con `afterCast`.
+19. **Renacer**: un campo nuevo del jugador se pierde al renacer salvo que se apunte en `nen/innate/Rebirth.KEPT`. Lo que se elige cada vez,
+    recordar un Hatsu o abrirse a un tipo vecino, y todas sus reglas, solo en `nen/innate/Recall` ([cómo](docs/DISENO-RENACER.md)). **Nada de eso pega más fuerte.** Lo que cuesta un Hatsu se pregunta con `Preps.costMult(cap, tech.type())`,
+    que ya cuenta los tipos abiertos. Para probar: `/hxh recordar`.
 20. **Creador de Hatsus**: un ajuste nuevo es una línea en `hatsu/custom/HatsuDial` y otra en `AdvantageDim`. Lo que llega del
     cliente pasa siempre por `HatsuDraft`. Una contraparte dice en `Counterpart.appliesTo` a qué técnicas les quita algo. Lo que enseña cada Calamidad es una
     entrada en `Teaching`; lo que sabe cada cual, `Craft`. Cuánto pega lo dice solo `HatsuBalance.power`: mirar las líneas `CREADOR` de la CI antes de tocarlo.
@@ -628,7 +629,7 @@ animations, sounds.json, patchouli_books/nen_guide).
 de percepción (En **XOR** Gyo; activar uno cancela el otro). Zetsu apaga ambos overlays;
 activar En o Gyo levanta el Zetsu. Postura y overlay sí coexisten (p.ej. Ren+Gyo).
 
-`TOGGLE_AURA` (V) enciende el aura base sin técnica. **J** usa la habilidad nata, tras renacer. **Hatsu**: **LALT** alterna la
+`TOGGLE_AURA` (V) enciende el aura base sin técnica. **J** es la de la forma híbrida, que aún no se ofrece. **Hatsu**: **LALT** alterna la
 **barra de combate** (modo Nen) y **H** abre el **loadout** (ver Fase 8 abajo). Desde el
 loadout, el botón «Árbol» abre el **Árbol de Hatsu** (`HatsuTreeScreen`): auto-entrena las
 técnicas de tu tipo (+ adyacentes). Lo que pide cada rama lo dice solo `mentor/Learning`, se mire desde el árbol o hablando con el instructor.

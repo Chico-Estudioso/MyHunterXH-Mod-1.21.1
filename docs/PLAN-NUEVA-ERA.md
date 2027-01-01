@@ -111,8 +111,8 @@ Aprendido de Pórpora: una fase por PR, F4 hecho antes, y no dar terreno por ter
 | **P1** | Estructura del Palacio en Pórpora y camino de los Guardianes |
 | **P2** | El Primero: combate en 3 fases imposible de ganar, sin perder objetos |
 | **P3** | Reinicio del personaje: qué se borra y qué se queda. Copia de seguridad previa por si algo falla |
-| **P4** | Creador de habilidad nata |
-| **P5** | Primeras 3 habilidades natas; el resto, después |
+| **P4** | Creador de habilidad nata. **Quitado el 2027-01-01**: ahora se [recuerda o se abre](DISENO-RENACER.md) |
+| **P5** | Primeras 3 habilidades natas; el resto, después. **Repartidas el 2027-01-01** |
 | **P6** | Marca de prestigio en la Tarjeta y límite de rango para usar equipo potente |
 
 `/nen reset` **no sirve** para P3: borra el examen, la XP y la especialización, pero deja Hatsus, cartas, Maus y
@@ -219,7 +219,7 @@ Anotado el 2026-12-25 a petición del autor. Detalle en [`DISENO-RAZAS-Y-PRESTIG
 |---|---|
 | **R1** | Al renacer, habilidad nata o cambiar de raza. Ocho razas. Espera a Blockbench |
 | **R2** | Más variedad de recompensas en cada prestigio. Hecho en #311: El espejo |
-| **R3** | Cuatro habilidades natas más: Ojos encendidos, Mano ladrona, Hilo de vida y Sangre de asesino. Hecho en #311 |
+| **R3** | Cuatro habilidades natas más: Ojos encendidos, Mano ladrona, Hilo de vida y Sangre de asesino. Hecho en #311 y repartido el 2027-01-01 |
 
 ## Bloque 15 — Que todo lo que se vende sirva
 
@@ -276,7 +276,7 @@ Diseño revisado el 2026-12-31 en [La forma híbrida](DISENO-FORMA-HIBRIDA.md) y
 
 | Código | Qué |
 |---|---|
-| **Y1** | Conseguir bestias con fichas. La primera abre una misión de afecto. Con afecto muy alto se opta a una única pareja híbrida sin gastar la habilidad nata |
+| **Y1** | Conseguir bestias con fichas. La primera abre una misión de afecto. Con afecto muy alto se opta a una única pareja híbrida aparte de lo que se elige al renacer |
 | **Y2** | Una invocada a la vez. Volver a llamar a la misma lleva poco tiempo y cambiar de bestia lleva más. Puede acompañarte en combate |
 | **Y3** | Afecto propio de cada bestia, conservado al renacer. Sube al luchar juntos y cumplir peticiones. Las conversaciones revelan sus mejoras |
 | **Y4** | Repertorio de cada pareja: cinco golpes comunes y tres ataques propios, basados en Roundabout |
@@ -355,7 +355,7 @@ Hay 23. Se rediseñan por grupos, cada uno con el bloque que lo usa, partiendo d
 |---|---|---|
 | **U1** | Estilo común: pestañas, botón de volver, tarjetas, colores | Base `NenScreen` / `NenUI` |
 | **U2** | Personaje | Tarjeta, Logros, Rol, Creación, Revelación de tipo |
-| **U3** | Técnicas | Árbol, Paraguas, Loadout, Mau, Shu, Entrenamiento, Creador, habilidad nata |
+| **U3** | Técnicas | Árbol, Paraguas, Loadout, Mau, Shu, Entrenamiento, Creador, recordar o abrirse |
 | **U4** | Mundo | Teléfono, Ordenador, Tablón, Mafia, Tienda, Banco, Cartas, Gacha, Alquimia, Guía, Test |
 
 ---
@@ -368,7 +368,7 @@ Con cada una va lo que haré si no dices nada.
 |---|---|---|
 | ~~D1~~ | ¿Dónde está el mundo del arco 3 y dónde el Palacio? | ✅ **Decidido: los dos en Pórpora** |
 | **D2** | ¿Vale la tabla de qué se pierde y qué se queda al renacer? | ✅ **Sí, la del guion.** Aprobada por el autor el 2026-12-23 |
-| **D3** | La habilidad nata, ¿se elige de una lista, se crea, o mezcla? | Mezcla: núcleo + ajustes |
+| **D3** | La habilidad nata, ¿se elige de una lista, se crea, o mezcla? | ~~Mezcla: núcleo + ajustes~~. Desde el 2027-01-01 no hay: se [recuerda o se abre](DISENO-RENACER.md) |
 | **D4** | ¿Te valen los 6 atributos? | Fuerza, Resistencia, Agilidad, Aura, Control, Percepción |
 | **D5** | Nombre del enemigo del Palacio | "El Primero", provisional |
 | **D6** | ¿Puede bajar la defensa de quien no entrene Resistencia? | Sí, con las cifras del diseño |
@@ -385,6 +385,6 @@ Con cada una va lo que haré si no dices nada.
 | **D16–D17** | Razas al renacer: ¿una u otra?, ¿estas ocho? | Lo de [razas](archivados/DISENO-RAZAS-Y-PRESTIGIO.md) |
 | **D24–D27** | Cuarto acto: el giro de Sergon, si el cuarto renacer lo pide, el nombre del Primero y qué cambian las tres respuestas | Lo del [diseño](archivados/DISENO-SEGUNDA-MURALLA.md) |
 | ~~D29~~ | El voto del tercer acto: ¿para todo el mundo o solo para quien lo acepte? | ✅ **Decidido: para todo el mundo**, y se puede quitar en la configuración |
-| ~~D30~~ | ¿El vínculo ocupa el sitio de la habilidad nata? | Revisado el 2026-12-31. Se elige por misión y conserva la nata |
+| ~~D30~~ | ¿El vínculo ocupa el sitio de la habilidad nata? | Revisado el 2026-12-31. Se elige por misión y va aparte de lo del renacer |
 | ~~D28~~ | ¿Qué mod de JoJo es el que tiene permiso de quien lo hizo? | ✅ **Roundabout**, de Hydraheads. Lo que se toma, en el [diseño](DISENO-FORMA-HIBRIDA.md#lo-que-enseña-roundabout) |
 | **D13–D15** | Calamidades nuevas, fruto permanente y técnica de cada distrito | Lo del [diseño](archivados/DISENO-CONTINENTE-OSCURO.md) |

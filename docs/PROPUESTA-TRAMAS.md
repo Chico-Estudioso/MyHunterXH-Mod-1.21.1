@@ -217,7 +217,7 @@ Idea del autor, 2026-12-31: **al completar cualquiera de las seis eliges una bes
 
 ⚠️ **Se construye cuando entre en el mod la colección de bestias (#341)**, que lleva otra sesión: de ahí salen el afecto y el vínculo. Quien acabe antes una trama no pierde nada, se le pregunta entonces.
 
-⚠️ Allí el vínculo **ya no ocupa el sitio de la habilidad nata**. Cuando se conecte la transformación habrá que mirar las dos juntas: propongo que compartan descanso, para que no se usen a la vez.
+⚠️ El vínculo va aparte de [lo que se elige al renacer](DISENO-RENACER.md). Las habilidades natas ya no existen, así que la transformación no comparte tecla ni descanso con nada.
 
 ## Lo decidido
 

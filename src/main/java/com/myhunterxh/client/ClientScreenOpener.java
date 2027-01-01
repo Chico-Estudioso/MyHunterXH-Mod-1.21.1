@@ -71,9 +71,9 @@ public final class ClientScreenOpener {
         Minecraft.getInstance().setScreen(new com.myhunterxh.client.screen.StoryChoiceScreen(question));
     }
 
-    /** El renacer: primero lo que se va y después la elección de habilidad nata. */
+    /** El renacer: primero lo que se va y después lo que se recuerda o a qué se abre. */
     public static void openReborn(com.myhunterxh.network.RebornPacket lost) {
-        Minecraft.getInstance().setScreen(lost.hexagon().length == 0 ? new com.myhunterxh.client.screen.InnateCreatorScreen()
+        Minecraft.getInstance().setScreen(lost.hexagon().length == 0 ? new com.myhunterxh.client.screen.RecallScreen()
                 : new com.myhunterxh.client.screen.ZeroScreen(lost));
     }
 

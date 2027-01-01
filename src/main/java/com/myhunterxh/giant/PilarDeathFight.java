@@ -114,7 +114,7 @@ public class PilarDeathFight extends GiantFight {
             NenControl.bind(p, cfg().giantSewnTicks.get());
             sound("entity.leash_knot.place", 3, 0.4F);
             for (int i = 0; i < 4; i++) thread(toward(i * 90, 3).add(0, 6, 0), p.position().add(0, 0.6, 0), THREAD);
-            p.displayClientMessage(Component.translatable("giant.myhunterxh.pilardeath.sewn", what.label(NenCapabilityProvider.get(p))), true);
+            p.displayClientMessage(Component.translatable("giant.myhunterxh.pilardeath.sewn", what.label()), true);
             rest(cfg().giantSewnTicks.get() + 10);
             return;
         }

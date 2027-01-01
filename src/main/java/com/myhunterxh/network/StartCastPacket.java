@@ -2,7 +2,6 @@ package com.myhunterxh.network;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.hatsu.HatsuCastMode;
-import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -41,7 +40,7 @@ public record StartCastPacket(String techniqueId) implements CustomPacketPayload
             if (mode != HatsuCastMode.CHANNELED && mode != HatsuCastMode.CAST_TIME) return;
 
             if (com.myhunterxh.expedition.Vow.sleeps(cap, tech)) {
-                player.displayClientMessage(Component.translatable(com.myhunterxh.expedition.Vow.why(cap)), true);
+                player.displayClientMessage(com.myhunterxh.expedition.Vow.why(cap, tech), true);
                 return;
             }
             if (tech instanceof com.myhunterxh.hatsu.custom.CustomHatsuTechnique cht) {
