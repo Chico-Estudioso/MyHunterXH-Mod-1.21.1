@@ -44,6 +44,8 @@ public final class Tactics {
     private static final int CHECK = 20, TURNS = 10;
     /** Ticks en los que dos golpes cuentan como seguidos, y lo que tarda en olvidarse el ritmo de quien da al aire. */
     private static final int COMBO = 45, FORGETS = 40;
+    /** Los que tarda en volver a entrar de un brinco: sale un poco antes de poder pegar. */
+    private static final int RETURNS = 6;
     private static final double NEAR = 1.9, FAR = 5, REACH = 3.2, CROWD = 16;
 
     /** Ticks del servidor hasta los que nadie más le hace nada especial a cada cual, y hasta los que no se le da otro consejo. */
@@ -64,7 +66,11 @@ public final class Tactics {
     private int struck = -100, took = -100, swung = -100, hit = -100;
     /** Golpes seguidos que le han dado, espadazos seguidos que ha visto, y lo que lleva esperando el momento. */
     private int blows, rhythm, waited;
+    /** Ticks que pasan entre sus dos últimos espadazos: el ritmo que lleva. */
+    private int beat;
     private boolean leaves;
+    /** Acaba de salir, y le toca volver a entrar. */
+    private boolean out;
     /** Se ha quedado a cero, y aún no lo ha pagado. */
     private boolean dry;
     /** Lo que lleva viendo cargar, o un Ko en la mano, y si ya ha decidido. */
@@ -179,7 +185,8 @@ public final class Tactics {
         breathe(p != null);
         if (p == null) {
             if (press > 0) calm();
-            rhythm = blind = blows = 0;
+            rhythm = blind = blows = beat = 0;
+            out = false;
             dry = false;
             turn = true;
             return;
@@ -192,6 +199,7 @@ public final class Tactics {
     }
 
     private void swings() {
+        beat = foe.tickCount - swung > FORGETS ? 0 : foe.tickCount - swung;
         swung = foe.tickCount;
         rhythm++;
     }
@@ -264,7 +272,7 @@ public final class Tactics {
         }
         if (mind.waits()) return;
         double far = foe.distanceTo(p);
-        if (seesCharge(p, far) || seesKo(p, far) || covers(p) || lunges(p, far) || leaves(p, far) || hides(p, far)) return;
+        if (seesCharge(p, far) || seesKo(p, far) || covers(p) || lunges(p, far) || leaves(p, far) || hides(p, far) || enters(p, far)) return;
         presses(p);
     }
 
@@ -330,9 +338,24 @@ public final class Tactics {
         if (!knows(Tactic.STEPS) || hop > 0 || !foe.onGround()) return false;
         boolean after = leaves && foe.tickCount - struck < 10, beaten = !known.contains(Tactic.KEN) && blows >= 2 && foe.tickCount - took <= 20, crowded = foe.shoots() && far < 4.5;
         leaves = false;
-        if (!after && !beaten && !crowded || far > FAR) return false;
+        if (!after && !beaten && !crowded || far > FAR || !after && !crowded && !isTime()) return false;
         blows = 0;
-        return steps(p, 0.45, 1);
+        out = steps(p, 0.45, 1) && !foe.shoots();
+        return out;
+    }
+
+    /** Quien ya sabe esperar no salta al tuntún: le coge el ritmo a quien pega siempre igual y se quita justo antes del siguiente, que da al aire. */
+    private boolean isTime() { return !knows(Tactic.TIMING) || beat == 0 || foe.tickCount - swung >= beat - NenConfig.COMMON.tacticAhead.get(); }
+
+    /** Y entra: vuelve de un brinco en cuanto puede pegar otra vez. Si volviera andando, cada salto le costaría un golpe. */
+    private boolean enters(ServerPlayer p, double far) {
+        if (!out || !foe.onGround() || foe.tickCount - struck < NenConfig.COMMON.tacticStrikes.get() - RETURNS) return false;
+        out = false;
+        Vec3 way = p.position().subtract(foe.position()).multiply(1, 0, 1).normalize();
+        if (far < NEAR || far > FAR + 1 || NenCapabilityProvider.get(p).isKoArmed() || !Skip.hasRoom(foe, way)) return false;
+        foe.setDeltaMovement(way.scale(Math.min(0.6, 0.15 * far)).add(0, 0.2, 0));
+        foe.hurtMarked = true;
+        return true;
     }
 
     /** Un salto corto: {@code side} hacia un lado, {@code back} hacia atrás. False si no tiene adónde. */
