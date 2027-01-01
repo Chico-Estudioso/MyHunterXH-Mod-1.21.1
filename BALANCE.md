@@ -1271,7 +1271,7 @@ Sale de las líneas `COSTUMBRE` con «antes quitaba». Cada uno se pasa 75 s del
 | Perder un choque contra él | El 6 %. Si lo ganas, pierdes lo mismo y él cae |
 | Con cuánta vida vuelve si se le deja | El 63 %, a los 5,5 s. Con el Gyo se le encuentra antes, con el 30 % |
 | El golpe escondido, quieto | El 3 %. Andando, nada |
-| Cuánto tarda cada uno de los siete en contestar | |
+| Cuánto tarda cada uno de los siete en contestar | Meruem, 7 ticks. Illumi, Hisoka, Razor y Neferpitou, 8 o 9. Uvogin, de 8 a 15. Pouf, en esta prueba no llegó a hacerlo |
 
 **Reflejos.** Los golpes que ni te rozan van del 0 % con 25 niveles de ventaja al 85 % con 60. Lo medido, de las líneas `REFLEJOS`, a nivel 90:
 

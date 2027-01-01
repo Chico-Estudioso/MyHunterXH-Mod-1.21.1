@@ -669,6 +669,9 @@ public final class IslandCheck {
         STEPS.add(() -> pause(80));
         STEPS.add(once(() -> {
             player.setInvulnerable(false); // lo es desde que acabó la prueba de morir
+            // Ha vuelto a entrar en la isla, y sin un cliente que avise de que ya ha cargado nada le hace daño.
+            player.hasChangedDimension();
+            MockPlayers.ready(player);
             // Dos: con Resistencia 60, el primer golpe mortal se aguanta.
             for (int i = 0; i < 2; i++) {
                 player.invulnerableTime = 0;

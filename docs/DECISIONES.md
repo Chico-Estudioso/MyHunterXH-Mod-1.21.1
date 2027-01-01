@@ -65,6 +65,9 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
 | **Las nueve bestias** | Están en el juego y nadie las ha jugado. Al probarlas, decir si se pueden elegir ya al renacer. Hasta entonces, no |
 | **Tres frases de los caníbales** | «Tan'nin» parece una errata de «Tanin» (他人, los demás). La de «Kono sekai wa machigatte iru» no traía traducción y he puesto «El mundo está equivocado.». Y la de los números, creo que en la serie es «Sen hiku nana wa?». El japonés está como lo escribiste. [Las quince](GUION-ORIGEN.md#lo-que-dicen-los-caníbales-) |
+| **¿Porporoncho Sharp o Komonrra?** | La imagen de Porporoncho es una túnica verde y negra con capucha, y así se describe a Komonrra, que no ha llegado. Se ha hecho con el nombre de Porporoncho. Si estaban cambiadas, es cambiar el nombre |
+| **El libro de Milo Lucifer** | Lleva el libro de los Yevia y en su imagen no hay ninguno. Yo se lo pondría, atado a la muñeca |
+| **Las otras caras de la trama** | Vispen, Mateo, Estrada, Luna Fall y Lance salen también de jóvenes o de ahora, con su skin de antes, que ya no se parece a la nueva. ¿Mandas imagen o las saco yo de las nuevas? |
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
 

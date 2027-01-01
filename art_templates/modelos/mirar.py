@@ -1,6 +1,6 @@
 """Para mirar un modelo mientras se hace. Las fotos las saca Blockbench (Taller.around, Taller.clip y Taller.sheet); esto las junta.
 
-    python mirar.py vistas meruem_body            las vistas de Taller.around('meruem_body', …), en build/vistas.png
+    python mirar.py vistas meruem_body            las vistas de Taller.around('meruem_body', …), en build/vistas.png. Con varios nombres, uno por fila
     python mirar.py lamina meruem_body            comprueba lo exportado, hace la lámina y la parte en trozos que se ven bien: build/lamina_1.png…
     python mirar.py momentos 8                    lo último de Taller.clip, un fotograma de cada tantos, con su nombre y su segundo: build/momentos.png
     python mirar.py caras serie                   las caras de un grupo (Taller.faces): build/caras.png
@@ -32,8 +32,12 @@ def grid(images, cols, out, labels=None):
     print(out, sheet.size, len(images))
 
 
-def views(name):
-    grid([Image.open(f).convert("RGBA") for f in sorted((BUILD / f"modelos/{name}_vistas").glob("*.png"))], 4, BUILD / "vistas.png")
+def views(*names):
+    shots = {n: sorted((BUILD / f"modelos/{n}_vistas").glob("*.png")) for n in names}
+    if len(names) == 1:
+        return grid([Image.open(f).convert("RGBA") for f in shots[names[0]]], 4, BUILD / "vistas.png")
+    # Varios a la vez: cada uno en su fila, con dos de la cara
+    grid([Image.open(f).convert("RGBA").resize((288, 360)) if f.stem[0] == "a" else Image.open(f).convert("RGBA").resize((360, 360)).crop((36, 0, 324, 360)) for n in names for f in shots[n][:6]], 6, BUILD / "vistas.png")
 
 
 def sheet(name):
