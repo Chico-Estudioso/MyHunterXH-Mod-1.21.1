@@ -33,7 +33,7 @@ Hay tres maneras, y puedes mezclarlas:
 
 *Esquema, con las caras del mod.*
 
-**Ya están los doce en el juego.** Once, con la imagen que mandaste. **Falta la de Komonrra:** lleva una skin provisional, hecha con código. Si la de la túnica verde y negra era la suya y no la de Porporoncho, [dímelo](DECISIONES.md#5-sueltas) y se cambian.
+**Ya están los doce en el juego,** con las imágenes que mandaste. Once tienen cuerpo propio; Komonrra, que llegó después, lleva su skin y el cuerpo de todos. Lo único pendiente es el color de su túnica, en su fila.
 
 | Papel o persona | Nombre | Cómo es | Archivo | Skin o 3D | Hecho |
 |---|---|---|---|---|---|
