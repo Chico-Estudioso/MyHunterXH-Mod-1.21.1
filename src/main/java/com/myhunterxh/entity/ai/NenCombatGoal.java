@@ -5,6 +5,7 @@ import com.myhunterxh.common.registry.ModCapabilities;
 import com.myhunterxh.common.registry.ModEffects;
 import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.foe.Knack;
 import com.myhunterxh.hatsu.NenControl;
 import com.myhunterxh.nameless.Echoes;
 import com.myhunterxh.nen.NenType;
@@ -37,6 +38,7 @@ import java.util.List;
  *  MANIPULATOR – Aura Bind: Slowness + Weakness en el objetivo
  *  SPECIALIST  – Combo: pega más, corre más y frena al objetivo
  *
+ * Quien tiene algo suyo ({@link Knack}) lo usa en lugar de la de su tipo.
  * Quien sabe engañar ({@link com.myhunterxh.foe.Habit#TRICKS}) cambia de vez en cuando su técnica por un golpe escondido o un doble.
  *
  * La llevan todos los que pelean, pero solo la usa quien tiene Nen: los de la calle lo despiertan más tarde (FoeGrowth).
@@ -63,6 +65,7 @@ public class NenCombatGoal extends Goal {
         if (cooldown-- > 0) return false;
         if (mob instanceof AbstractNenNpc npc && (npc.isTwin() || npc.mind().isSpent())) return false; // ya ha usado su turno en otra cosa
         if (mob instanceof WorldNpcEntity npc && npc.squad() != null && npc.squad().waits(npc)) return false; // aún no le toca
+        if (Knack.holds(mob)) return false;
         INenCapability cap = mob.getData(ModCapabilities.NEN);
         if (!cap.isNenUnlocked() || !cap.isNenActivated() || NenControl.isSilenced(mob)) return false;
         LivingEntity target = mob.getTarget();
@@ -84,7 +87,9 @@ public class NenCombatGoal extends Goal {
                 Math.max(0, cap.getHunterLevel() / 5 - 1));
         int dur   = 60 + power * 20;
 
-        if (!(mob instanceof AbstractNenNpc npc && target instanceof ServerPlayer p && npc.mind().tricks(p))) activate(cap.getNenType(), power, dur, target, level);
+        boolean done = mob instanceof AbstractNenNpc npc && target instanceof ServerPlayer p && npc.mind().tricks(p)
+                || mob instanceof WorldNpcEntity w && w.knack() != null && w.knack().cast(dur);
+        if (!done) activate(cap.getNenType(), power, dur, target, level);
         cooldown = MIN_COOLDOWN + mob.getRandom().nextInt(COOLDOWN_JITTER);
     }
 

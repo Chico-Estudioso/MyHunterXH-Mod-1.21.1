@@ -87,7 +87,7 @@ public final class FoeMind {
     }
 
     /** Clavado, sin Nen o en manos de otro: no puede hacer nada de esto. */
-    private boolean isHindered() { return !foe.isAlive() || NenControl.isSilenced(foe) || MobMinds.isHeld(foe) || foe.hasEffect(ModEffects.BOUND); }
+    private boolean isHindered() { return !foe.isAlive() || Knack.holds(foe) || NenControl.isSilenced(foe) || MobMinds.isHeld(foe) || foe.hasEffect(ModEffects.BOUND); }
 
     /** Lo ha visto cargar. Quien no tiene Nen no ve el aura y no se entera; un jefe de la mafia sí, que lleva toda la vida viendo pelear. */
     private void react(ServerPlayer p, boolean awake) {
@@ -222,7 +222,7 @@ public final class FoeMind {
         }
 
         @Override
-        public boolean canUse() { return foe.mind().isBusy(); }
+        public boolean canUse() { return foe.mind().isBusy() || Knack.holds(foe); }
         @Override
         public boolean isInterruptable() { return false; }
     }

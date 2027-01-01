@@ -113,6 +113,8 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue foeIslandMargin;
     public final ModConfigSpec.DoubleValue foeXpPerLevel;
     /** Los que salen sueltos por el mundo. */
+    /** Los que suben a su ritmo, por el nombre de su entidad. */
+    public final java.util.Map<String, ModConfigSpec.DoubleValue> foeOwnGrowth = new java.util.HashMap<>();
     public final ModConfigSpec.DoubleValue looseBornPerLevel, looseHealth, looseDamage, looseForgives, looseXpPerLevel;
     public final ModConfigSpec.DoubleValue foeFuryEnhancer;
     public final ModConfigSpec.DoubleValue foeFuryTransmuter;
@@ -227,6 +229,8 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue inWindowTicks, inRestTicks, inLostTicks, inPierceLevels, inPrickTicks, inPrickEarly, inTimelyTicks, inOpenTicks, inDoubleTicks;
     public final ModConfigSpec.DoubleValue inCost, inFoeChance, inFoeHit, inDoubleHealth;
     public final ModConfigSpec.IntValue mindSlow, mindFast, mindRest, mindTurn, mindTired, mindFleeTicks, mindTwin, mindLearn, mindDodge, reflexFrom, reflexFull, reflexWild;
+    public final ModConfigSpec.IntValue knackWakeTicks, knackGuardReel, knackGuardOpen, knackChaseLose;
+    public final ModConfigSpec.DoubleValue knackWakeRange, knackGuardShare, knackGuardArc, knackGuardTurn, knackChaseFar, knackChaseNear, knackChaseSpeed;
     public final ModConfigSpec.DoubleValue mindChance, mindCutHit, mindAnswerHit, mindSpill, mindFleeAt, mindFleeTo, reflexMost, headFrom, headHit;
 
     // --- Mau (触, instinto innato del tipo de Nen) ---
@@ -1045,6 +1049,26 @@ public final class NenConfig {
         mindTwin = b.comment("Engana: ticks que dura su doble").defineInRange("double_ticks", 160, 1, 72000);
         mindLearn = b.comment("Se cansa: a la cuantas veces seguidas se sabe una tecnica. La siguiente la esquiva").defineInRange("learns_after", 3, 1, 100);
         mindDodge = b.comment("Ticks que dura el quiebro: lo que llegue de esa tecnica mientras tanto no le da").defineInRange("dodge_ticks", 28, 1, 1200);
+        b.pop();
+
+        b.comment("Lo que solo sabe hacer uno").push("knacks");
+        b.comment("El que despierta contigo").push("wakes");
+        knackWakeTicks = b.comment("Ticks que tarda en encender el aura, parado y sin defensa").defineInRange("ticks", 24, 1, 1200);
+        knackWakeRange = b.comment("A cuantos bloques empieza").defineInRange("range", 14.0, 1.0, 64.0);
+        b.pop();
+        b.comment("El del escudo").push("shield");
+        knackGuardShare = b.comment("Lo que aguanta, en partes de la vida maxima de quien lo lleva").defineInRange("holds", 0.4, 0.01, 10.0);
+        knackGuardArc = b.comment("Grados que cubre por delante").defineInRange("arc", 140.0, 1.0, 360.0);
+        knackGuardTurn = b.comment("Grados que gira en cada tick: cuantos menos, mas facil rodearlo").defineInRange("turn", 3.0, 0.0, 180.0);
+        knackGuardReel = b.comment("Ticks que se queda parado cuando se lo rompen").defineInRange("reel_ticks", 16, 0, 1200);
+        knackGuardOpen = b.comment("Ticks que se queda al descubierto").defineInRange("open_ticks", 60, 0, 1200);
+        b.pop();
+        b.comment("El que te persigue").push("chase");
+        knackChaseFar = b.comment("Bloques a los que sigue un rastro, y a los que se le oye llegar").defineInRange("reach", 48.0, 8.0, 128.0);
+        knackChaseNear = b.comment("Desde cuantos bloques echa a correr").defineInRange("run_from", 9.0, 1.0, 64.0);
+        knackChaseSpeed = b.comment("Cuanto corre de mas mientras esta lejos").defineInRange("run_bonus", 0.35, 0.0, 5.0);
+        knackChaseLose = b.comment("Ticks en Zetsu, lejos o a cubierto, para que pierda el rastro").defineInRange("lose_ticks", 60, 1, 1200);
+        b.pop();
         b.pop();
 
         b.comment("Reflejos: a quien saca mucho nivel a un enemigo corriente, ese casi no le toca").push("reflex");
@@ -2402,6 +2426,10 @@ public final class NenConfig {
         looseForgives = b.comment("Cuanto se les baja la vida para compensar que su Ten mejora (1 = todo, 0 = nada: cada vez cuesta mas vencerlos)")
                 .defineInRange("ten_forgiven", 0.5, 0.0, 1.0);
         looseXpPerLevel = b.comment("XP de Cazador extra al vencer a cualquiera que salga suelto, por cada nivel suyo").defineInRange("xp_per_level", 1.0, 0.0, 100.0);
+        b.pop();
+        b.comment("Niveles que suben por cada nivel del jugador los que tienen su propio ritmo").push("own");
+        Object[][] own = {{"despierta_contigo", 0.4}, {"veterano_mafia", 0.5}, {"escudo_nen", 0.5}, {"perseguidor_nen", 0.5}, {"tirador_nen", 0.5}};
+        for (Object[] o : own) foeOwnGrowth.put((String) o[0], b.defineInRange((String) o[0], (double) o[1], 0.0, 1.0));
         b.pop();
         b.comment("Cuanto sube su golpe cuando usan su tecnica (1.0 = el doble)").push("fury");
         foeFuryEnhancer = b.defineInRange("enhancer", 1.0, 0.0, 10.0);

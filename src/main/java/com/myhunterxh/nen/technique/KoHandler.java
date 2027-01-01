@@ -4,12 +4,15 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.nen.NenTier;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.nen.system.NenCombat;
 import com.myhunterxh.hatsu.CastAnim;
 import com.myhunterxh.hatsu.CastFocus;
+import com.myhunterxh.hatsu.HatsuTechnique;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
@@ -48,6 +51,12 @@ public final class KoHandler {
         cap.setHatsuCooldown(WINDOW, NenConfig.COMMON.koWindowTicks.get());
         ModSounds.play(entity, ModSounds.KO_READY, 0.8F, 1.0F);
         if (entity instanceof ServerPlayer player) CastAnim.arm(player, true);
+    }
+
+    /** ¿Es ese golpe el que lleva preparado? Solo de cerca: ni un Hatsu, ni una flecha ni un proyectil lo gastan. */
+    public static boolean isBlow(LivingEntity who, DamageSource source) {
+        INenCapability cap = NenCapabilityProvider.getOrNull(who);
+        return cap != null && cap.isKoArmed() && !HatsuTechnique.isCasting() && source.getDirectEntity() == who;
     }
 
     /** El golpe armado se gasta: ha dado en algo. */

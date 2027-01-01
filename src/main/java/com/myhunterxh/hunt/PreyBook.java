@@ -39,7 +39,7 @@ public final class PreyBook {
     /** Personas con Nen a las que se puede registrar. Los de la historia no están: su final lo cuenta el capítulo. */
     private static final List<String> PEOPLE = List.of("delincuente_nen", "cazador_novel", "carmesi_purpura", "carmesi_verdugo", "jefe_mafioso",
             "asesino_sueldo", "cazador_experimentado", "soldado_peligroso", "cazador_renegado", "cazador_elite", "mercenario_elite",
-            "carmesi_arteria", "guardia_real", "porpora_centinela", "porpora_alquimista", "porpora_espectro", "porpora_titiritero",
+            "carmesi_arteria", "guardia_real", "despierta_contigo", "veterano_mafia", "escudo_nen", "perseguidor_nen", "tirador_nen", "porpora_centinela", "porpora_alquimista", "porpora_espectro", "porpora_titiritero",
             "porpora_conjurador", "porpora_vidente");
 
     private static final Map<String, Prey> ALL = new LinkedHashMap<>();

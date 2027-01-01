@@ -9,6 +9,7 @@ import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.entity.SceneEntity;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.entity.ai.NenCombatGoal;
+import com.myhunterxh.foe.Awakening;
 import com.myhunterxh.foe.Habit;
 import com.myhunterxh.foe.Habits;
 import com.myhunterxh.foe.Reflex;
@@ -110,7 +111,7 @@ public final class RivalSheets {
         boolean nen = cap != null && cap.isNenUnlocked();
         int cast = e instanceof com.myhunterxh.hunt.alpha.AlphaEntity ? ALPHA_MOVE : nen && e instanceof WorldNpcEntity ? NenCombatGoal.AVERAGE_INTERVAL : 0;
         return new Stats(e.getHealth(), e.getMaxHealth(), attack, speed, follow, nen ? cap.getHunterLevel() : 0,
-                nen && cap.isNenActivated(), nen ? cap.getMaxAura() : 0, 0, cast, nen ? cap.getHunterLevel() : 0,
+                nen && (cap.isNenActivated() || e instanceof WorldNpcEntity w && w.knack() instanceof Awakening), nen ? cap.getMaxAura() : 0, 0, cast, nen ? cap.getHunterLevel() : 0,
                 e instanceof WorldNpcEntity npc && FoeGrowth.isCommon(npc) ? FoeGrowth.level(npc) : -1);
     }
 

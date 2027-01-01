@@ -43,6 +43,8 @@ public final class NenSpawnGate {
 
     private static final Set<String> MAFIA_FACTION_IDS =
             Set.of("maton_callejero", "mafioso_armado", "guardia_mafia");
+    /** De la mafia pero con Nen: tampoco salen cerca de un aliado suyo, y como los demás con Nen, piden un rango. */
+    private static final String VETERAN = "veterano_mafia";
 
     private NenSpawnGate() {}
 
@@ -91,6 +93,12 @@ public final class NenSpawnGate {
             return;
         }
 
+        boolean family = id.equals(VETERAN);
+        if (family && cap != null && cap.getReputationMafia() >= c.spawnMafiaAllyThreshold.get()) {
+            event.setSpawnCancelled(true);
+            return;
+        }
+
         // NPCs sin requisito de rango (civiles): no se tocan.
         if (def.requiredRank() == null) return;
 
@@ -98,7 +106,7 @@ public final class NenSpawnGate {
         if (cap != null && cap.isNenUnlocked()) {
             int effectiveReq = def.requiredRank().ordinal();
             // Los criminales con Nen reaccionan a tu reputacion con la Asociacion.
-            if (def.hostile() && def.hasNen()) {
+            if (def.hostile() && !family) {
                 int rep = cap.getReputationAssociation();
                 // Notorio, o con el Ojo de Aura sin sellar encima: te buscan.
                 if (rep <= c.spawnNotoriousThreshold.get()

@@ -7,6 +7,7 @@ import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.common.registry.ModWorldNpcs.NpcDef;
 import com.myhunterxh.dimension.island.IslandZone;
 import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.foe.Awakening;
 import com.myhunterxh.island.IslandAccess;
 import com.myhunterxh.island.IslandFoes;
 import com.myhunterxh.nen.NenTechnique;
@@ -72,8 +73,10 @@ public final class FoeGrowth {
         return def.requiredRank() == null ? 1 : NenProgression.levelFromXp(def.requiredRank().getXpThreshold());
     }
 
-    private static Growth growth(NpcDef def, boolean loose) {
+    private static Growth growth(String id, NpcDef def, boolean loose) {
         NenConfig c = NenConfig.COMMON;
+        var own = c.foeOwnGrowth.get(id);
+        if (own != null) return new Growth(own.get(), 1, 1, c.looseForgives.get()); // sus números ya están pensados para salir sueltos
         if (loose && def.hasNen()) return new Growth(c.looseBornPerLevel.get(), c.looseHealth.get(), c.looseDamage.get(), c.looseForgives.get());
         return new Growth(c.foePerPlayerLevel.get(), 1, 1, 1);
     }
@@ -99,23 +102,23 @@ public final class FoeGrowth {
     }
 
     /** Fuera de Pórpora. */
-    private static Grown inTheWorld(NpcDef def, int playerLevel, boolean loose) {
-        return grow(def, def.nenLevel(), startLevel(def), playerLevel, growth(def, loose));
+    private static Grown inTheWorld(String id, NpcDef def, int playerLevel, boolean loose) {
+        return grow(def, def.nenLevel(), startLevel(def), playerLevel, growth(id, def, loose));
     }
 
     /** En Pórpora manda la zona: solo crecen para quien le saca muchos niveles. */
-    private static Grown onIsland(NpcDef def, int zone, int playerLevel) {
+    private static Grown onIsland(String id, NpcDef def, int zone, int playerLevel) {
         int level = NenConfig.COMMON.islandFoeLevel[zone].get();
-        return grow(def, level, level + NenConfig.COMMON.foeIslandMargin.get(), playerLevel, growth(def, false));
+        return grow(def, level, level + NenConfig.COMMON.foeIslandMargin.get(), playerLevel, growth(id, def, false));
     }
 
     /** Cómo es hoy para ese jugador un enemigo que no tiene delante: el que le saldría suelto. Los de Pórpora, en la última zona que ha abierto. */
     static Grown preview(String id, NpcDef def, INenCapability player) {
         if (STORY_ONLY.contains(id)) return new Grown(def.nenLevel(), def.hasNen(), 1.0, 1.0);
-        if (!IslandFoes.isFoe(id)) return inTheWorld(def, player.getHunterLevel(), true);
+        if (!IslandFoes.isFoe(id)) return inTheWorld(id, def, player.getHunterLevel(), true);
         int zone = 0;
         for (IslandZone z : IslandZone.sectors()) if (IslandAccess.isOpen(player, z)) zone = z.ordinal();
-        Grown g = onIsland(def, zone, player.getHunterLevel());
+        Grown g = onIsland(id, def, zone, player.getHunterLevel());
         return new Grown(g.level(), true, g.health() * NenConfig.COMMON.islandFoeHealth[zone].get(),
                 g.attack() * NenConfig.COMMON.islandFoeDamage[zone].get());
     }
@@ -167,9 +170,9 @@ public final class FoeGrowth {
         var data = foe.getPersistentData();
         if (data.getInt(MET) != with && !(data.contains(MET) && foe.getHealth() < foe.getMaxHealth())) { // a media pelea no cambia
             data.putInt(MET, with);
-            apply(foe, def, onIsland(foe) ? onIsland(def, IslandFoes.homeOf(foe).ordinal(), with) : inTheWorld(def, with, isLoose(foe)));
+            apply(foe, def, onIsland(foe) ? onIsland(id(foe), def, IslandFoes.homeOf(foe).ordinal(), with) : inTheWorld(id(foe), def, with, isLoose(foe)));
         }
-        if (!def.hasNen() && NenCapabilityProvider.get(foe).isNenUnlocked() && player instanceof ServerPlayer p) {
+        if (!def.hasNen() && !(foe.knack() instanceof Awakening) && NenCapabilityProvider.get(foe).isNenUnlocked() && player instanceof ServerPlayer p) {
             Tutorial.once(p, "street_nen", "§a[Gon] §fOjo: ese ha despertado el Nen. Los de la calle también aprenden: no te confíes.");
         }
     }
@@ -189,9 +192,10 @@ public final class FoeGrowth {
             }
             cap.setHunterXP(NenProgression.xpForLevel(to.level()));
             NenProgression.recalculate(cap);
+            cap.setCurrentAura(cap.getMaxAura());
+            if (foe.knack() instanceof Awakening && !cap.isNenActivated()) return; // lo enciende él, y a la vista
             cap.setNenActivated(true);
             cap.setActiveTechnique(NenTechnique.TEN);
-            cap.setCurrentAura(cap.getMaxAura());
         } else if (cap.isNenUnlocked()) { // lo había despertado alguien de más nivel
             cap.setNenActivated(false);
             cap.setActiveTechnique(NenTechnique.NONE);

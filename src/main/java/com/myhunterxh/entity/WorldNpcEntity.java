@@ -13,6 +13,7 @@ import com.myhunterxh.entity.ai.SquadGoal;
 import com.myhunterxh.foe.FoeMind;
 import com.myhunterxh.foe.Habit;
 import com.myhunterxh.foe.Habits;
+import com.myhunterxh.foe.Knack;
 import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.story.StoryEncounters;
@@ -44,6 +45,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * NPC generico del mundo (civiles y mafiosos sin Nen), data-driven via
@@ -65,6 +67,8 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
     private Band squad;
     /** Su oficio, si vive en una Caldera. Su pueblo lo pone y lo recoge, así que tampoco se guarda. */
     private Folk folk;
+    /** Lo que solo sabe hacer él, si es de los que tienen algo así. */
+    private final @Nullable Knack knack = Knack.of(this);
 
     public WorldNpcEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -107,8 +111,12 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (knack() instanceof Knack own) own.tick();
         mind().tick();
     }
+
+    /** Lo suyo, o null si pelea como todos. Un doble solo lo parece. */
+    public @Nullable Knack knack() { return isTwin() ? null : knack; }
 
     /** Pelea de lejos. */
     @Override

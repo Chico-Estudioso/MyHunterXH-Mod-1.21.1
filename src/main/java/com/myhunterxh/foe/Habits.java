@@ -38,6 +38,12 @@ public final class Habits {
         know("soldado_peligroso", CUTS, RETREATS);
         know("mercenario_elite", CUTS, LEARNS);
         know("guardia_real", CUTS, CLASHES, LEARNS);
+        // Los cinco de la curva D.
+        know("despierta_contigo", CUTS);
+        know("veterano_mafia", ORDERS, CUTS);
+        know("escudo_nen", TRICKS, CLASHES);
+        know("perseguidor_nen", CUTS, LEARNS);
+        know("tirador_nen", CLASHES, RETREATS);
         // Las mafias. El Forzado no está: ese solo sabe ir hacia delante.
         know("jefe_mafioso", ORDERS, LEARNS);
         know("carmesi_purpura", CUTS);

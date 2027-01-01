@@ -42,6 +42,8 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> PRICK = register("nen.prick");
     public static final DeferredHolder<SoundEvent, SoundEvent> VEIL_BREAK = register("nen.veil.break");
     public static final DeferredHolder<SoundEvent, SoundEvent> EN = register("nen.en");
+    /** Los pasos de quien te sigue el rastro. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHASE = register("foe.chase");
     public static final DeferredHolder<SoundEvent, SoundEvent> COLLAPSE = register("nen.collapse");
     public static final DeferredHolder<SoundEvent, SoundEvent> EXAM_CORRECT = register("nen.exam.correct");
     public static final DeferredHolder<SoundEvent, SoundEvent> EXAM_WRONG = register("nen.exam.wrong");
