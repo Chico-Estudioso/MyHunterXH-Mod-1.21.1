@@ -30,7 +30,6 @@ Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres 
 
 | | Pregunta | Lo que haría |
 |---|---|---|
-| **BG2** | [La historia de los instructores](GUION-INSTRUCTORES.md), cómo se cruzan y cómo conoces a cada uno (IN5 a IN7) | Los ocho asuntos, un encargo de cada uno, y guardar a los Zoldyck y a los Kurta para su linaje. Hasta que digas que sí no se construye |
 | **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
 | **DF4** | Cómo se llaman los cinco enemigos nuevos, y quiénes son | Están hechos con el nombre de su papel. Te propongo nombre e historia, aparte |
 
@@ -91,6 +90,7 @@ El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que queda
 - ✅ **La dificultad, a mi criterio** (2027-01-01): que sea un mod medio difícil, donde saber mucho de Minecraft no baste para saltarse a un jefe. Lo hecho, en [`BALANCE.md`](../BALANCE.md) §6.
 - ✅ **El bloque grande y JV1 a JV8** (2027-01-01): todo lo decidido está en [`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md) y en [`PROPUESTA-FAMILIAS.md`](PROPUESTA-FAMILIAS.md). Se quitan los cinco sellos que protegían el terreno.
 - ✅ **O1 a O8** (2027-01-01): el guion de [`¿De dónde vengo?`](GUION-ORIGEN.md) vale entero, la voz habla en la visión y la aldea humana se llama **Cruelo**.
+- ✅ **BG2, IN5 a IN7** (2027-01-01): [la historia de los instructores](GUION-INSTRUCTORES.md). Un encargo de cada uno, los ocho asuntos tal cual, y lo de los Zoldyck y los Kurta se guarda para su linaje. **Y una regla para todo el mod:** lo que se pueda ir haciendo se pone como misión, para que nadie se quede sin saber qué toca.
 - ✅ **FO1 a FO5** (2027-01-01): [la forma de cada raza](DISENO-FORMAS.md). **Sin tecla nueva:** un botón «Evolución» en el menú de Hatsus, o mantener diez segundos la tecla de la bestia. El lobo y la orca llevan a alguien, cada una tiene su pega, Rampage se alarga y la forma se queda al renacer.
 - ✅ **Los nombres** (2027-01-01): los 41 que cambió el autor, en [`NOMBRES.md`](NOMBRES.md).
 - ✅ **ME10** (2026-12-31): dominar una técnica base cuenta los usos bien hechos, con tres grados, y son unas 7 u 8 horas buscando solo esa. Se ajusta cuando se juegue.

@@ -1,8 +1,8 @@
-# Guion — Los instructores 🟨
+# Guion — Los instructores
 
-**Propuesta, sin confirmar y sin construir (2027-01-01).** Cómo se conoce a cada uno, qué le pasa con los demás y qué te va contando.
+**Confirmado por el autor el 2027-01-01, y sin construir todavía.** Cómo se conoce a cada uno, qué le pasa con los demás y qué te va contando.
 
-- 🟦 **Del autor.** Lo demás es mío, y se puede cambiar entero.
+- 🟦 **Idea del autor.** Lo demás lo propuse yo y lo ha confirmado.
 - Los nombres, lo que enseña cada uno y lo que piden los doce nuevos están en [`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md#las-fichas).
 
 ![Quién te habla de quién](img/instructores-hilos.jpg)
@@ -19,6 +19,21 @@ Hoy te dan un número de teléfono y ya está. Pasa a ser esto:
 4. **Si lo haces, te enseña y te da su número.** Las lecciones siguen ahí, para entrenar y subir el vínculo.
 
 🟦 **El primero sale en un par de minutos.** Gon te llama al acabar el Examen, y quien es de tu tipo está en el Puesto más cercano. Su encargo es corto.
+
+### Siempre hay una misión
+
+🟦 Al acabar el Examen hay que saber **perfectamente** qué hacer para conocer al primero. Y vale para todo lo que venga después: **lo que se pueda ir haciendo, se pone como misión.**
+
+| Cuándo | La misión dice |
+|---|---|
+| Acabas el Examen | Coge la llamada de Gon |
+| Te ha dicho quién y dónde | Ve a ver a esa persona. Con la brújula puesta |
+| Ya habéis hablado | Lo que te ha pedido, con lo que llevas hecho |
+| Hecho | Aprende tu primer Hatsu, y pruébalo |
+| Alguien te habla de otra persona | Ve a conocerla, si quieres. Nunca tapa la de la historia |
+| Te pide un recado para otra persona | A quién, qué llevas y dónde está |
+
+Si alguien se ha mudado, no está o tarda, la misión lo dice y da otra cosa que hacer. Nunca se queda vacía.
 
 ## Los mensajes
 
@@ -147,10 +162,12 @@ Estas dos historias son de las tramas de los linajes ([BG5](DECISIONES.md#2-el-b
 - **Los Zoldyck.** Illumi, Kalluto y Silva te preguntan por Killua, cada uno a su manera. Killua solo pregunta por Kalluto.
 - **Kurapika, Pairo y Melody.** Melody toca para que Kurapika duerma. Pairo te pide que le digas que está bien.
 
-## Lo que hay que decidir
+## Lo que se decidió
 
-| | Pregunta | Lo que haría |
+El 2027-01-01.
+
+| | Pregunta | Respuesta |
 |---|---|---|
 | **IN5** | Lo que te piden la primera vez, ¿un encargo de cada uno o la lección de ahora? | Un encargo de cada uno |
-| **IN6** | ¿Qué asuntos entre dos valen, y cuáles cambias? | Los ocho |
+| **IN6** | ¿Qué asuntos entre dos valen, y cuáles cambias? | Los ocho, tal cual |
 | **IN7** | Los Zoldyck y los Kurta, ¿aquí o en la trama de su linaje? | En la de su linaje |
