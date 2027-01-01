@@ -7,6 +7,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.hatsu.CastAnim;
 import com.myhunterxh.hatsu.HatsuCasting;
 import com.myhunterxh.hatsu.HatsuTechnique;
@@ -66,6 +67,9 @@ public final class Minds {
 
     /** ¿Se le ve juntar energía? Con In no se ve nada. */
     static boolean isCharging(ServerPlayer p) { return !holding(p).isEmpty() && !InHandler.isReady(NenCapabilityProvider.get(p)); }
+
+    /** Lo mismo, para quien mira: con Gyo se ve también lo que se carga con In. */
+    public static boolean isCharging(ServerPlayer p, LivingEntity who) { return who instanceof AbstractNenNpc npc && npc.mind().sees() ? !holding(p).isEmpty() : isCharging(p); }
 
     /** ¿Chocaría lo que está cargando, desde donde está? */
     static boolean canClash(ServerPlayer p, LivingEntity foe) {
@@ -193,18 +197,28 @@ public final class Minds {
 
     @SubscribeEvent
     public static void onHurt(final LivingDamageEvent.Post event) {
-        if (event.getEntity() instanceof AbstractNenNpc foe && !foe.level().isClientSide()) foe.mind().hurt(event.getNewDamage() / foe.getMaxHealth());
+        if (event.getEntity() instanceof AbstractNenNpc foe && !foe.level().isClientSide()) foe.mind().hurt(event.getSource(), event.getNewDamage() / foe.getMaxHealth());
+        if (event.getEntity() instanceof ServerPlayer && event.getSource().getDirectEntity() instanceof WorldNpcEntity foe && event.getNewDamage() > 0) foe.mind().landed();
+    }
+
+    /** Por fuerte que pegue, su Ko no quita más de una parte de la vida. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onLanding(final LivingDamageEvent.Pre event) {
+        if (event.getEntity() instanceof ServerPlayer p && event.getSource().getEntity() instanceof WorldNpcEntity foe && foe.mind().isSmashing())
+            event.setNewDamage(Math.min(event.getNewDamage(), p.getMaxHealth() * NenConfig.COMMON.tacticKoMost.get().floatValue()));
     }
 
     @SubscribeEvent
     public static void onLogout(final PlayerEvent.PlayerLoggedOutEvent event) {
         TURN.remove(event.getEntity().getUUID());
         CUT.remove(event.getEntity().getUUID());
+        Tactics.forget(event.getEntity().getUUID());
     }
 
     @SubscribeEvent
     public static void onStopping(final ServerStoppingEvent event) {
         TURN.clear();
         CUT.clear();
+        Tactics.clear();
     }
 }

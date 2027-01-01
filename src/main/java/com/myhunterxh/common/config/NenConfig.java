@@ -231,6 +231,11 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue mindSlow, mindFast, mindRest, mindTurn, mindTired, mindFleeTicks, mindTwin, mindLearn, mindDodge, reflexFrom, reflexFull, reflexWild;
     public final ModConfigSpec.IntValue knackWakeTicks, knackGuardReel, knackGuardOpen, knackChaseLose;
     public final ModConfigSpec.DoubleValue knackWakeRange, knackGuardShare, knackGuardArc, knackGuardTurn, knackChaseFar, knackChaseNear, knackChaseSpeed;
+    public final ModConfigSpec.BooleanValue tacticsOn;
+    public final ModConfigSpec.IntValue tacticLater, tacticSteps, tacticLunge, tacticTiming, tacticTurnsClose, tacticTurnsRanged, tacticAlone, tacticAdvice, tacticStrikes, tacticSpent, tacticSpentOpen, tacticOpen, tacticHop, tacticRhythm,
+            tacticLungeRest, tacticLungeRestBest, tacticSecond, tacticKenAfter, tacticKenTicks, tacticKenRest, tacticKenOpen, tacticKoOpen, tacticRenTicks, tacticRenRest, tacticGyoTicks, tacticWait;
+    public final ModConfigSpec.DoubleValue tacticBack, tacticCalm, tacticTechnique, tacticSpentBack, tacticLeaves, tacticLungeHit, tacticLungeHitBest, tacticLungeCost, tacticKenChance, tacticKenCost, tacticKenBlow, tacticKenHit,
+            tacticKoChance, tacticKoCost, tacticKoMiss, tacticKoHit, tacticKoFury, tacticKoMost, tacticKoSpill, tacticKoDodge, tacticRenCost, tacticRenBelow, tacticZetsuBelow, tacticZetsuBack, tacticGyoCost;
     public final ModConfigSpec.DoubleValue mindChance, mindCutHit, mindAnswerHit, mindArcher, mindSpill, mindFleeAt, mindFleeTo, reflexMost, headFrom, headHit;
 
     // --- Mau (触, instinto innato del tipo de Nen) ---
@@ -1105,6 +1110,78 @@ public final class NenConfig {
         mindTwin = b.comment("Engana: ticks que dura su doble").defineInRange("double_ticks", 160, 1, 72000);
         mindLearn = b.comment("Se cansa: a la cuantas veces seguidas se sabe una tecnica. La siguiente la esquiva").defineInRange("learns_after", 3, 1, 100);
         mindDodge = b.comment("Ticks que dura el quiebro: lo que llegue de esa tecnica mientras tanto no le da").defineInRange("dodge_ticks", 28, 1, 1200);
+
+        b.comment("Lo que sabe de pelear cualquier enemigo corriente segun su nivel: cubrirse, apretar, castigar un fallo, entrar y salir",
+                "Su aura va de 0 a 1 (todo lo que le cabe). Para cambiar lo que sabe un tipo concreto: data/myhunterxh/data_maps/entity_type/foe_tactics.json").push("tactics");
+        tacticsOn = b.comment("En false pelean como antes: de frente y con su tecnica cada rato").define("on", true);
+        tacticLater = b.comment("Niveles que se retrasa todo lo que saben. En negativo, se adelanta").defineInRange("levels_later", 0, -100, 100);
+        tacticSteps = b.comment("Nivel desde el que entran y salen, y no se quedan quietos delante de un golpe cargado").defineInRange("steps_level", 1, 0, 100);
+        tacticLunge = b.comment("Nivel desde el que castigan a quien da al aire o se pone a comer").defineInRange("lunge_level", 5, 0, 100);
+        tacticTiming = b.comment("Nivel desde el que esperan a que su tecnica sirva de algo").defineInRange("timing_level", 10, 0, 100);
+        b.comment("Cuantos a la vez").push("turns");
+        tacticTurnsClose = b.comment("Sueltos que van a la vez a por la misma persona de cerca. Los demas la rodean").defineInRange("close", 2, 1, 100);
+        tacticTurnsRanged = b.comment("Lo mismo, los que tiran de lejos").defineInRange("ranged", 2, 1, 100);
+        tacticAlone = b.comment("Ticks en los que solo uno le hace algo que haya que esquivar").defineInRange("alone_ticks", 50, 0, 1200);
+        tacticStrikes = b.comment("Ticks entre un golpe suyo y el siguiente, haga lo que haga en medio. Son los de siempre").defineInRange("strike_ticks", 20, 0, 1200);
+        tacticAdvice = b.comment("Ticks entre un consejo y otro: cada uno sale una sola vez, y no todos en la misma pelea").defineInRange("advice_ticks", 300, 0, 72000);
+        b.pop();
+        b.comment("Su aura").push("aura");
+        tacticBack = b.comment("Parte que recupera cada segundo peleando").defineInRange("back", 0.02, 0.0, 1.0);
+        tacticCalm = b.comment("Y sin pelear").defineInRange("calm", 0.1, 0.0, 1.0);
+        tacticTechnique = b.comment("Lo que le cuesta su tecnica de siempre").defineInRange("technique", 0.25, 0.0, 1.0);
+        tacticSpent = b.comment("Ticks que se queda tambaleandose cuando se le acaba").defineInRange("spent_ticks", 50, 1, 1200);
+        tacticSpentOpen = b.comment("Niveles de Al descubierto mientras tanto (cada uno, un 15 % mas de dano)").defineInRange("spent_open", 3, 0, 3);
+        tacticSpentBack = b.comment("Parte con la que vuelve").defineInRange("spent_back", 0.5, 0.05, 1.0);
+        tacticOpen = b.comment("Niveles de Al descubierto al fallar su golpe fuerte, al prepararlo y al romperle la guardia").defineInRange("open", 2, 1, 3);
+        b.pop();
+        b.comment("Entrar y salir").push("steps");
+        tacticLeaves = b.comment("Probabilidad de apartarse despues de dar").defineInRange("leaves", 0.45, 0.0, 1.0);
+        tacticHop = b.comment("Ticks entre un salto y otro").defineInRange("rest_ticks", 50, 0, 72000);
+        tacticKoDodge = b.comment("Probabilidad de apartarse de quien lleva un Ko en la mano").defineInRange("ko_dodge", 0.5, 0.0, 1.0);
+        b.pop();
+        b.comment("Castigar un fallo").push("lunge");
+        tacticLungeHit = b.comment("Dano, en partes de su ataque, de los que empiezan").defineInRange("hit", 0.4, 0.0, 10.0);
+        tacticLungeHitBest = b.comment("Y de los de nivel 30 en adelante").defineInRange("hit_best", 0.6, 0.0, 10.0);
+        tacticLungeRest = b.comment("Ticks hasta que lo repiten, los que empiezan").defineInRange("rest_ticks", 150, 0, 72000);
+        tacticLungeRestBest = b.comment("Y los de nivel 30 en adelante").defineInRange("rest_ticks_best", 100, 0, 72000);
+        tacticLungeCost = b.comment("Aura que le cuesta").defineInRange("aura", 0.06, 0.0, 1.0);
+        tacticRhythm = b.comment("Espadazos seguidos que tiene que ver para cogerle el ritmo a quien los da sin parar").defineInRange("rhythm", 3, 1, 100);
+        b.pop();
+        b.comment("Cubrirse con Ken").push("ken");
+        tacticKenAfter = b.comment("Golpes seguidos que le tienen que caer").defineInRange("after_blows", 2, 1, 100);
+        tacticKenTicks = b.comment("Ticks que aguanta como mucho").defineInRange("ticks", 40, 1, 1200);
+        tacticKenRest = b.comment("Ticks hasta que lo repite").defineInRange("rest_ticks", 140, 0, 72000);
+        tacticKenCost = b.comment("Aura que se le va cada segundo").defineInRange("aura", 0.2, 0.0, 10.0);
+        tacticKenBlow = b.comment("Y con cada golpe que aguanta").defineInRange("aura_blow", 0.06, 0.0, 1.0);
+        tacticKenHit = b.comment("El golpe que devuelve, en partes de su ataque").defineInRange("answer_hit", 0.8, 0.0, 10.0);
+        tacticKenOpen = b.comment("Ticks que se queda abierto si se la rompen con un Ko").defineInRange("broken_ticks", 40, 1, 1200);
+        tacticKenChance = b.comment("Probabilidad de cubrirse al ver cargar un Hatsu").defineInRange("charge_chance", 0.5, 0.0, 1.0);
+        tacticSecond = b.comment("Ticks que tarda de mas en decidirlo, para dar paso a quien sabe contestar").defineInRange("charge_slow", 4, 0, 200);
+        b.pop();
+        b.comment("Su golpe fuerte, el Ko").push("ko");
+        tacticKoChance = b.comment("Probabilidad de darlo en lugar de su tecnica de siempre").defineInRange("chance", 0.7, 0.0, 1.0);
+        tacticKoHit = b.comment("Dano, en partes de su ataque").defineInRange("hit", 1.6, 0.0, 10.0);
+        tacticKoFury = b.comment("Y de quien de otro modo subiria su golpe un rato (Potenciador, Transmutador y Especialista)").defineInRange("hit_strong", 2.0, 0.0, 10.0);
+        tacticKoMost = b.comment("Parte de la vida que quita como mucho").defineInRange("most", 0.4, 0.01, 1.0);
+        tacticKoCost = b.comment("Aura que le cuesta").defineInRange("aura", 0.45, 0.0, 1.0);
+        tacticKoMiss = b.comment("Y la que pierde ademas si falla").defineInRange("aura_missed", 0.15, 0.0, 1.0);
+        tacticKoOpen = b.comment("Ticks que se queda abierto si falla").defineInRange("missed_ticks", 30, 1, 1200);
+        tacticKoSpill = b.comment("Parte de su vida que hay que quitarle de un golpe para que lo suelte").defineInRange("spill", 0.3, 0.0, 1.0);
+        b.pop();
+        b.comment("Apretar con Ren a quien se ha quedado sin guardia").push("ren");
+        tacticRenTicks = b.comment("Ticks que dura").defineInRange("ticks", 60, 1, 1200);
+        tacticRenRest = b.comment("Ticks hasta que lo repite").defineInRange("rest_ticks", 160, 0, 72000);
+        tacticRenCost = b.comment("Aura que se le va cada segundo").defineInRange("aura", 0.1, 0.0, 10.0);
+        tacticRenBelow = b.comment("Con que parte de tu aura te ve vendido, aunque lleves una postura").defineInRange("your_aura", 0.25, 0.0, 1.0);
+        b.pop();
+        b.comment("Recuperarse con Zetsu, mirar con Gyo y esperar el momento").push("rest");
+        tacticZetsuBelow = b.comment("Con menos aura que esto, y sin nadie a la vista, la apaga").defineInRange("zetsu_below", 0.35, 0.0, 1.0);
+        tacticZetsuBack = b.comment("Parte que recupera asi cada segundo").defineInRange("zetsu_back", 0.25, 0.0, 10.0);
+        tacticGyoTicks = b.comment("Ticks que mira con Gyo despues de que le den con algo escondido").defineInRange("gyo_ticks", 160, 1, 72000);
+        tacticGyoCost = b.comment("Aura que le cuesta").defineInRange("gyo_aura", 0.1, 0.0, 1.0);
+        tacticWait = b.comment("Ticks que guarda su tecnica como mucho, esperando a que sirva").defineInRange("technique_wait", 60, 0, 1200);
+        b.pop();
+        b.pop();
         b.pop();
 
         b.comment("Lo que solo sabe hacer uno").push("knacks");

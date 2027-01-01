@@ -6,6 +6,7 @@ import com.myhunterxh.caldera.Folk;
 import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.entity.ai.FleeGoal;
+import com.myhunterxh.entity.ai.FoeMeleeGoal;
 import com.myhunterxh.entity.ai.HeedGoal;
 import com.myhunterxh.entity.ai.NenCombatGoal;
 import com.myhunterxh.entity.ai.ReputationAllyGoal;
@@ -36,7 +37,6 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
@@ -140,6 +140,10 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
         if (!level().isClientSide()) strike("attack");
     }
 
+    /** Quien se ha plantado no se mueve del sitio. */
+    @Override
+    public void knockback(double strength, double x, double z) { if (!mind().isPlanted()) super.knockback(strength, x, z); }
+
     // ── Caer a su manera ──────────────────────────────────────────────────────
 
     /** Quien tiene su manera de caer no desaparece: se arrodilla, habla y se va. Para el combate ya está vencido desde ahora. Quien deja cuerpo que despiezar cae como todos. */
@@ -228,7 +232,7 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
             if (def.ranged()) {
                 this.goalSelector.addGoal(3, new RangedAttackGoal(this, 1.0, SHOOTS_EVERY, 15.0F));
             } else {
-                this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.1, false));
+                this.goalSelector.addGoal(3, new FoeMeleeGoal(this, 1.1));
             }
         }
         if (def.hostile()) {
