@@ -67,7 +67,7 @@ public final class Pursuit extends Knack {
             lost = 0;
             if (foe.getTarget() == null) foe.setTarget(p);
         }
-        boolean runs = foe.distanceTo(p) > c.knackChaseNear.get();
+        boolean runs = lost == 0 && foe.distanceTo(p) > c.knackChaseNear.get(); // sin sentirlo, va más despacio
         speed(runs);
         if (runs) comes(p);
     }

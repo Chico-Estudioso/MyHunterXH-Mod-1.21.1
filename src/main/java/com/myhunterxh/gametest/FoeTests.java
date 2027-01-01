@@ -145,7 +145,11 @@ public final class FoeTests {
                 new Row(ModWorldNpcs.MAFIA_GUARD.get(), 1, 1, 1), new Row(ModWorldNpcs.JEFE_MAFIOSO.get(), 1, 1, 3),
                 new Row(ModWorldNpcs.DELINCUENTE_NEN.get(), 1, 5, 8), new Row(ModWorldNpcs.ASESINO_SUELDO.get(), 12, 5, 8),
                 new Row(ModWorldNpcs.CARMESI_PURPURA.get(), 12, 5, 7), new Row(ModWorldNpcs.CAZADOR_RENEGADO.get(), 23, 6, 9),
-                new Row(ModWorldNpcs.MERCENARIO_ELITE.get(), 23, 7, 10), new Row(ModWorldNpcs.GUARDIA_REAL.get(), 39, 8, 10));
+                new Row(ModWorldNpcs.MERCENARIO_ELITE.get(), 23, 7, 10), new Row(ModWorldNpcs.GUARDIA_REAL.get(), 39, 8, 10),
+                // Los cinco, con sus propios números. Al que te persigue le salen 11: aquí se pega sin contar la Fuerza, y en el juego son 9.
+                new Row(ModWorldNpcs.DESPIERTA_CONTIGO.get(), 1, 2, 4), new Row(ModWorldNpcs.VETERANO_MAFIA.get(), 12, 5, 8),
+                new Row(ModWorldNpcs.ESCUDO_NEN.get(), 23, 7, 10), new Row(ModWorldNpcs.PERSEGUIDOR_NEN.get(), 39, 9, 12),
+                new Row(ModWorldNpcs.TIRADOR_NEN.get(), 39, 8, 10));
         List<String> wrong = new java.util.ArrayList<>(); // se miden todos antes de quejarse
         for (Row row : rows) {
             StringBuilder line = new StringBuilder();
@@ -155,6 +159,7 @@ public final class FoeTests {
                 at(p, level);
                 WorldNpcEntity foe = spawn(helper, row.type);
                 FoeGrowth.meet(foe, p);
+                if (foe.knack() != null) foe.knack().hurry(); // el que despierta contigo, ya despierto
                 double bite = bite(p, foe);
                 int with = FoeGrowth.level(foe), blows = blows(p, foe);
                 foe.discard();

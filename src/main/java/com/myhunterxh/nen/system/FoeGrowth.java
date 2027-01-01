@@ -69,7 +69,7 @@ public final class FoeGrowth {
     // ── Las cuentas ───────────────────────────────────────────────────────────
 
     /** Nivel que tiene el jugador cuando este enemigo empieza a salir. */
-    private static int startLevel(NpcDef def) {
+    public static int startLevel(NpcDef def) {
         return def.requiredRank() == null ? 1 : NenProgression.levelFromXp(def.requiredRank().getXpThreshold());
     }
 
@@ -133,7 +133,7 @@ public final class FoeGrowth {
 
     /** De los corrientes: ni de la historia, ni de una sala, ni un eco, ni el doble de nadie. */
     public static boolean isCommon(WorldNpcEntity foe) { return grows(foe, ModWorldNpcs.npcDef(id(foe))); }
-    static boolean isCommon(String id) { return ModWorldNpcs.npcDef(id) != null && !STORY_ONLY.contains(id); }
+    public static boolean isCommon(String id) { return ModWorldNpcs.npcDef(id) != null && !STORY_ONLY.contains(id); }
 
     private static boolean grows(WorldNpcEntity foe, NpcDef def) {
         return !foe.isTwin() && def != null && (def.hostile() || def.retaliates()) && !STORY_ONLY.contains(id(foe))
