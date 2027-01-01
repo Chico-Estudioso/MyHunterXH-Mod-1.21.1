@@ -211,7 +211,8 @@ public final class GiantTests {
 
         /** Sale de lo que duele por el camino más corto que no cruce nada a punto de caer; si no hay nada, se arrima. */
         void walk() {
-            Vec3 from = new Vec3(p.getX(), middle.y, p.getZ()), to = from;
+            // Primero el tirón, que en un cliente lo suma él con lo que frena el suelo, y luego sus pasos: quien se queda en el borde tiene que seguir andando.
+            Vec3 from = new Vec3(p.getX(), middle.y, p.getZ()).add(fight.pulling().scale(2)), to = from;
             if (!p.hasEffect(ModEffects.BOUND)) {
                 if (fight.isDanger(from, REACT)) to = way(from);
                 else {
@@ -223,7 +224,6 @@ public final class GiantTests {
                     }
                 }
             }
-            to = to.add(fight.pulling().scale(2)); // lo que en un cliente suma él, con lo que frena el suelo
             p.setPos(to.x, middle.y, to.z);
             p.setDeltaMovement(Vec3.ZERO);
         }

@@ -25,6 +25,8 @@ import com.myhunterxh.mentor.lesson.LessonKind;
 import com.myhunterxh.mentor.lesson.Lessons;
 import com.myhunterxh.mentor.lesson.StanceLesson;
 import com.myhunterxh.mentor.lesson.VeiledLesson;
+import com.myhunterxh.mentor.meet.Meetings;
+import com.myhunterxh.mentor.meet.Tells;
 import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.NenTechnique;
@@ -213,10 +215,11 @@ public final class MentorTests {
             }
             leave(p);
         }
-        // Y quien no tiene vecinos en su rango habla de quien haya.
+        // Y quien ya ha hablado de los suyos habla de alguien de su rango.
         ServerPlayer p = player(helper, NenType.TRANSMUTER, 30);
         INenCapability cap = NenCapabilityProvider.get(p);
         cap.setHunterRank(HunterRank.STAR_3);
+        for (Teacher own : Tells.of(Teacher.SILVA)) Meetings.hear(p, cap, own, "gon");
         Bonds.meet(p, cap, Teacher.SILVA);
         Bonds.add(p, cap, Teacher.SILVA, Bonds.Level.ALUMNO.need());
         if (knownOf(cap, MentorRank.MAESTRO).size() != 3) helper.fail("Silva habla de " + cap.meet().heard());
@@ -704,6 +707,7 @@ public final class MentorTests {
         steps.add(wait(60)); // que el terreno empiece a moverse
         for (LessonKind kind : LessonKind.values()) {
             Teacher t = java.util.Arrays.stream(Teacher.values()).filter(o -> o.lesson == kind && o.gate != Teacher.Gate.BOSS).findFirst().orElseThrow();
+            steps.add(once(() -> Bonds.meet(y.p, y.cap, t))); // sin conocerse no hay lección
             for (boolean plays : new boolean[] {false, true}) {
                 int[] score = {0};
                 lesson(y, steps, t, plays, score);
