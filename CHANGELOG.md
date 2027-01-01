@@ -1919,7 +1919,7 @@ Los **"default mejorado"** de cada tipo (rareza 🔵 rara), reutilizando los efe
 
 ## [0.49.8] — 2026-07-09 — Mau (1ª tanda · A): infraestructura de rareza + UI de colección
 
-Primer paso de la ampliación de Maus (plan completo en `docs/archivados/DISENO-MAU.md`).
+Primer paso de la ampliación de Maus (plan completo en `docs/DISENO-MAU.md`).
 
 - **Enum `MauRarity`** (común 🟢 / rara 🔵 / épica 🟣) y registro con rareza en `MauRegistry`
   (`register(..., rarity, ...)` + `rarityOf(id)`), retrocompatible con lo existente.

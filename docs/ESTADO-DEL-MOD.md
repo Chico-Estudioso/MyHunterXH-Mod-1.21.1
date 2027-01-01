@@ -127,7 +127,7 @@ Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistr
 - **Rareza** (común / rara / épica) con coste y recarga según rareza. Solo se equipan los de tu tipo.
 - **Se consiguen** con Ciencia Quimera (los Quimera) y Gacha (los extra). Los 2 universales siguen con desbloqueo
   provisional (`EXAMPLE_MAUS`).
-- **Falta**: probar y afinar números en juego. Doc: `archivados/DISENO-MAU.md`.
+- **Falta**: probar y afinar números en juego. Doc: `DISENO-MAU.md`.
 
 ## 5. Entidades / Boss 🟡
 

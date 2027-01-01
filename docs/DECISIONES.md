@@ -121,6 +121,7 @@ Lo demás lo he decidido yo y [está apuntado](DISENO-FURTIVOS.md#lo-que-he-pues
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
+- ✅ **Las Maus** (2027-01-01): 24, cuatro por tipo; se llevan todas, se eligen con la rueda y se lanzan con la 9; una recarga para todas; un material por tipo; y se quitan las dos que podía llevar cualquiera. Los números son propuesta mía y se afinan jugando: [`DISENO-MAU.md`](DISENO-MAU.md). Sin hacer.
 - ✅ **SP1 a SP4** (2027-01-01): [saber pelear](DISENO-RIVALES.md#saber-pelear) es para todos los enemigos corrientes, según su nivel. Los instructores y el Coliseo lo tendrán con el bloque del Coliseo; la historia de los instructores y sus misiones se quedan pase lo que pase. Su técnica sigue saliendo cada 8 a 14 segundos, y lo corregido es el texto. Y lo que sabe cada uno se ve en la Tarjeta y con el Gyo. Hecho.
 - ✅ **V1** (2027-01-01): La Vena se para mientras avisa su carrera, y se le puede pegar. Hecho.
 - ✅ **GL1 y LE1 a LE3** (2027-01-01): los nombres de los golpes letales, desde cuándo se escriben letras, quién puede lanzar un Hatsu escrito y las seis letras se quedan como están.

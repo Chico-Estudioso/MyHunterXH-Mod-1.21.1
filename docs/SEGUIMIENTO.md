@@ -628,6 +628,18 @@ Pedido por el autor (2027-01-01): primero los Hatsus, después las posturas a pu
 | PE-2 | El consejo, el Libro y la comparación de la Tarjeta | 🔀 | #371 |
 | PE-3 | Las pruebas de combate se juegan con Hatsus y a puño (`gametest/Hand`), y `WeightTests` mide la escala | 🔀 Sin pasar por la CI | #371 |
 
+### Bloque 46 — Las Maus
+
+Las 26 de antes se quedan en 24, cuatro por tipo, y se cambian peleando con la rueda del ratón. Decidido con el autor (2027-01-01): [`DISENO-MAU.md`](DISENO-MAU.md). El código va después del Coliseo.
+
+| Código | Qué | Estado | PR |
+|---|---|---|---|
+| MA-1 | La novena ranura: la rueda elige, la 9 lanza, y una recarga para todas | 🎨 | |
+| MA-2 | Las once que siguen, arregladas: a quién le dan, los jefes y los bloques que dejaban | 🎨 | |
+| MA-3 | Las trece nuevas | 🎨 | |
+| MA-4 | De dónde sale cada una, y que nadie pierda las que tenía | 🎨 | |
+| MA-5 | Su aspecto, con un material por tipo: [el encargo](blockbench/ENCARGOS.md#las-veinticuatro-maus) | ⬜ Espera a Blockbench, después del lote 11 | |
+
 ### En paralelo
 
 | Código | Qué | Estado |
@@ -1357,6 +1369,13 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ---
 
 ## Diario
+
+### 2027-01-01 — Las Maus, decididas (#NUEVO)
+
+- **Qué:** el autor ha visto las 26 una por una. Quedan 24, cuatro por tipo: una ofensiva, las de abrir hueco y una de explorar. Trece son nuevas.
+- **Cómo se llevan:** todas a la vez, en una novena ranura de la barra de Nen. La rueda del ratón elige y la 9 lanza. Con la barra cerrada, el gesto saca la de explorar.
+- **Se quitan** Paso de Vacío y Nova, que podía llevar cualquiera.
+- **Código:** ninguno todavía. Están el documento, un boceto de la barra (`art_templates/maus/boceto_barra.py`), `art_templates/hatsus/maus.json` y el encargo para Blockbench.
 
 ### 2027-01-01 — Los carteles de «Se busca», con cara (#NUEVO)
 
