@@ -417,7 +417,7 @@ public interface INenCapability {
 
     // --- Renacer ---
 
-    /** Habilidad nata y todo lo que queda al renacer. */
+    /** Todo lo que queda al renacer: lo que recuerda, los tipos abiertos y las veces que van. */
     com.myhunterxh.nen.innate.InnateState innate();
 
     // --- Caza ---
@@ -446,6 +446,9 @@ public interface INenCapability {
     /** La forma de su raza: si la tiene, lo que le falta para repetir y la que lleva puesta. */
     com.myhunterxh.race.form.FormState form();
 
+    /** Lo que guarda de los Hatsus que engañan, invocan o piden un precio. */
+    com.myhunterxh.hatsu.trick.TrickState tricks();
+
     /** Su túnica, sus pegatinas y lo que ha decidido no enseñar. */
     com.myhunterxh.robe.RobeState robe();
 
@@ -470,6 +473,12 @@ public interface INenCapability {
     /** Los gestos de agachado y clic derecho que ha apagado (bits de {@link com.myhunterxh.nen.QuickUse}). */
     int getQuickOff();
     void setQuickOff(int bits);
+
+    /** Lo que ha elegido que le salga de un Hatsu que sabe hacer varias cosas ({@link com.myhunterxh.hatsu.matter.Shape}), o vacío. */
+    String getShape(String technique);
+    void setShape(String technique, String shape);
+    net.minecraft.nbt.CompoundTag getShapes();
+    void setShapes(net.minecraft.nbt.CompoundTag chosen);
 
     /** La misión que quiere ver en pantalla (un nombre de {@link com.myhunterxh.mission.MissionLog.Kind}), o vacío: la de la historia. */
     String getFollowed();

@@ -25,7 +25,9 @@ public enum Cast {
     /** «La misma cuenta», la de Médico. Los siete primeros son también quienes vienen a la consulta cada día. */
     GENARO, TOMASA, RITA, CELIA, BARTOLO, PURA, EUSEBIO, LAZARO, MINA,
     /** La aldea de los humanos ({@link com.myhunterxh.village.Kin}), la que lleva un ala por marca. */
-    ALA_GUARDIA, ALA_MAYOR, ALA_GEMELO, ALA_OTRO, ALA_HERRERA, ALA_HUESPED, ALA_VECINA, ALA_VECINO, ALA_CRIO;
+    ALA_GUARDIA, ALA_MAYOR, ALA_GEMELO, ALA_OTRO, ALA_HERRERA, ALA_HUESPED, ALA_VECINA, ALA_VECINO, ALA_CRIO,
+    /** Dos caníbales, sin nombre ni aldea todavía. Lo que dicen es de {@link com.myhunterxh.village.Saying}. */
+    BOCA_VECINO, BOCA_VECINA;
 
     /** Con lo que se pide para dibujarlo: su criatura y, detrás, quién es. */
     public static final String ACTOR = "personaje#";

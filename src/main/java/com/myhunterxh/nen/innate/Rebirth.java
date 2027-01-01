@@ -2,12 +2,15 @@ package com.myhunterxh.nen.innate;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.hatsu.HatsuRegistry;
+import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.TwoStep;
 import com.myhunterxh.hatsu.custom.HatsuLookup;
 import com.myhunterxh.expedition.Districts;
 import com.myhunterxh.expedition.ExpeditionState;
 import com.myhunterxh.fusion.FusionState;
 import com.myhunterxh.expedition.Vow;
+import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.story.underworld.UnderworldChapter;
 import com.myhunterxh.story.underworld.UnderworldStory;
 import com.myhunterxh.nen.StarState;
@@ -24,6 +27,8 @@ import com.myhunterxh.nen.system.RelicAttributes;
 import com.myhunterxh.profession.Professions;
 import com.myhunterxh.nen.system.TalismanAttributes;
 import com.myhunterxh.nen.technique.Stances;
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -58,7 +63,7 @@ public final class Rebirth {
             "bestiaryDiscovered", "completedAchievements", "renRecordTicks", "sparWins", "meditationXpTotal",
             "arenaFloor", "missionsCompleted", "ownedCards", "phoneContacts", "islandTraining", "hunt", "prestige", "expedition", "nameless", "robe", "fusion", "beasts", "coliseum", "speech",
             // Cómo le gusta jugar
-            "quickOff", "followed");
+            "quickOff", "followed", "shapes", "tricks");
 
     private static final String FOLDER = "myhunterxh_renacer";
     /** En la copia: si llevaba el Ojo de Aura, que es un objeto y no está en sus datos. */
@@ -79,14 +84,12 @@ public final class Rebirth {
 
         InnateState state = new InnateState();
         state.load(before.getCompound("innate"));
-        state.setBuild(null);
-        state.setDevoured("", 0);
-        state.setStolen("");
-        state.setBurn(0, 0, 0);
         state.setRebirths(state.rebirths() + 1);
         state.setFormerLevel(Math.max(state.formerLevel(), before.getInt("hunterLevel")));
         state.setDormantHatsu("");
         state.forget(InnateState.SEEN_RETURN);
+        state.forget(InnateState.OFFERED);
+        state.forget(InnateState.AWAKENED);
 
         // La armonía con cada bestia se queda; con cuál se funde se vuelve a elegir.
         FusionState bond = new FusionState();
@@ -105,6 +108,7 @@ public final class Rebirth {
         trip.beginLap(state.rebirths());
         if (state.rebirths() == Districts.ACT_THREE && !trip.hasLungs() && trip.vow() == Vow.NONE && NenConfig.COMMON.vow.get()) trip.setVow(Vow.SWORN);
 
+        ListTag learned = new ListTag();
         CompoundTag own = before.getCompound("customHatsus");
         if (own.contains(survivor)) {
             // Pasa al primer hueco: es el único que habrá cuando se vuelva a abrir el Creador.
@@ -112,19 +116,37 @@ public final class Rebirth {
             CompoundTag one = new CompoundTag();
             one.put(slot, own.get(survivor).copy());
             after.put("customHatsus", one);
-            ListTag learned = new ListTag();
             learned.add(StringTag.valueOf(slot));
-            after.put("learnedHatsu", learned);
-            ListTag equipped = learned.copy();
-            after.put("equippedHatsus", equipped);
             if (!trip.vow().isSworn()) state.setDormantHatsu(slot); // con el voto es lo único que tiene: sigue despierto
         }
+        remember(state, before, learned, after);
+        after.put("learnedHatsu", learned);
+        after.put("equippedHatsus", learned.copy()); // en la barra, por orden: primero el suyo
         after.put("innate", state.save());
 
         after.put("expedition", trip.save());
         after.putInt("storyStage", UnderworldStory.START_STAGE);
         after.putString("storyChapter", UnderworldChapter.ENCARGO.id());
         return after;
+    }
+
+    /** Apunta lo que sabía, para que pueda elegir qué recordar, y le devuelve lo que ya recordaba de otras veces, con lo que lo tenía dominado. */
+    private static void remember(InnateState state, CompoundTag before, ListTag learned, CompoundTag after) {
+        CompoundTag uses = before.getCompound("abilityUsage"), kept = new CompoundTag();
+        Map<String, Integer> past = new HashMap<>();
+        for (Tag each : before.getList("learnedHatsu", Tag.TAG_STRING)) {
+            String id = each.getAsString();
+            if (Recall.isTaught(id) && !state.remembers(id)) past.put(id, uses.getInt(id));
+        }
+        state.setPast(past);
+        for (String id : state.remembered()) {
+            HatsuTechnique tech = HatsuRegistry.get(id);
+            if (tech == null) continue;
+            learned.add(StringTag.valueOf(id));
+            kept.putInt(id, uses.getInt(id));
+            state.setAsleep(id, !tech.rank().canTrain(HunterRank.HUNTER));
+        }
+        after.put("abilityUsage", kept);
     }
 
     /** El Hatsu propio que sobrevive: el último usado en el combate o, si no usó ninguno, el que más ha usado. */
@@ -140,6 +162,7 @@ public final class Rebirth {
         com.myhunterxh.entity.NenBeasts.dismiss(p);
         com.myhunterxh.fusion.Fusions.separate(p);
         com.myhunterxh.race.form.Forms.leave(p, null);
+        com.myhunterxh.hatsu.trick.Tricks.stop(p);
         Stances.off(p, cap);
         TwoStep.disarm(p, cap);
         cap.setCastingHatsu("");

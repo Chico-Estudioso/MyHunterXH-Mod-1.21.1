@@ -21,15 +21,13 @@ import com.myhunterxh.mission.MissionLog.Group;
 import com.myhunterxh.mission.MissionLog.Kind;
 import com.myhunterxh.mission.MissionLog.State;
 import com.myhunterxh.mission.MissionLog;
-import com.myhunterxh.nen.ElementAffinity;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
-import com.myhunterxh.nen.innate.InnateAbility;
-import com.myhunterxh.nen.innate.InnateBuild;
 import com.myhunterxh.nen.innate.Rebirth;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.network.OpenExamBriefPacket;
 import com.myhunterxh.network.StoryStepPacket;
@@ -265,9 +263,9 @@ public final class MissionTests {
         for (int lives = 1; lives <= 5; lives++) {
             cap.innate().setRebirths(lives);
             listed(helper, cap, "con " + lives + " renaceres y sin elegir");
-            cap.innate().setBuild(new InnateBuild(InnateAbility.DEVORADOR, new int[]{2, 1, 0}, Set.of(), ElementAffinity.NONE));
+            Recall.settle(cap);
             listed(helper, cap, "con " + lives + " renaceres");
-            cap.innate().setBuild(null);
+            cap.innate().forgetChoices();
         }
         bye(p);
         helper.succeed();

@@ -64,25 +64,39 @@ public final class ModEffects {
                     .addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, MyHunterXH.id("chilled"), -0.15,
                             net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
+    /** Pie marinero: anda y corre por encima del agua de Mar abierto ({@code block/LentSeaBlock}). */
+    public static final DeferredHolder<MobEffect, MobEffect> SEA_LEGS =
+            EFFECTS.register("sea_legs", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0x2E8BFF) {}
+                    .addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, MyHunterXH.id("sea_legs"), 0.3,
+                            net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+
+    /** Lo que dura de tres Hatsus: el elemento prestado, los latidos en la mira y el hilo que sujeta. Lo que hacen está en hatsu/inner. */
+    public static final DeferredHolder<MobEffect, MobEffect> ELEMENT_LORD = boon("element_lord", 0x5FC8FF);
+    public static final DeferredHolder<MobEffect, MobEffect> PERFECT_PULSE = boon("perfect_pulse", 0xFFD23C);
+    public static final DeferredHolder<MobEffect, MobEffect> LIFE_THREAD = boon("life_thread", 0x5FE0A0);
+
     // Lo que dejan los ataques de una fusión. Lo que hace cada nivel está en fusion/Ailment.
     public static final DeferredHolder<MobEffect, MobEffect> BLEEDING = ailment("bleeding", 0xB01824);
     public static final DeferredHolder<MobEffect, MobEffect> OFF_BALANCE = ailment("off_balance", 0xE0B04A);
     public static final DeferredHolder<MobEffect, MobEffect> MELTING = ailment("melting", 0x7FC83A);
     public static final DeferredHolder<MobEffect, MobEffect> EXPOSED = ailment("exposed", 0xFF6A4A);
 
+    /** Roto por dentro, del Bisturí de aura: se desangra hasta que algo lo cure. Lo que hace está en hatsu/strike/Torn. */
+    public static final DeferredHolder<MobEffect, MobEffect> TORN = ailment("torn", 0x9E1B3C);
+
     private static DeferredHolder<MobEffect, MobEffect> ailment(String id, int color) {
         return EFFECTS.register(id, () -> new MobEffect(MobEffectCategory.HARMFUL, color) {});
     }
 
     // Cartas que duran un rato. Lo que hacen está en card/CardEvents.
-    public static final DeferredHolder<MobEffect, MobEffect> CARD_WARD = card("card_ward", 0x4878D8);
-    public static final DeferredHolder<MobEffect, MobEffect> CARD_MIRROR = card("card_mirror", 0x9CD8F0);
-    public static final DeferredHolder<MobEffect, MobEffect> CARD_LESSON = card("card_lesson", 0xFFD23C);
-    public static final DeferredHolder<MobEffect, MobEffect> CARD_PHOENIX = card("card_phoenix", 0xF0541C);
-    public static final DeferredHolder<MobEffect, MobEffect> CARD_PETALS = card("card_petals", 0xF8A8CC);
-    public static final DeferredHolder<MobEffect, MobEffect> CARD_CROWN = card("card_crown", 0xB05CFF);
+    public static final DeferredHolder<MobEffect, MobEffect> CARD_WARD = boon("card_ward", 0x4878D8);
+    public static final DeferredHolder<MobEffect, MobEffect> CARD_MIRROR = boon("card_mirror", 0x9CD8F0);
+    public static final DeferredHolder<MobEffect, MobEffect> CARD_LESSON = boon("card_lesson", 0xFFD23C);
+    public static final DeferredHolder<MobEffect, MobEffect> CARD_PHOENIX = boon("card_phoenix", 0xF0541C);
+    public static final DeferredHolder<MobEffect, MobEffect> CARD_PETALS = boon("card_petals", 0xF8A8CC);
+    public static final DeferredHolder<MobEffect, MobEffect> CARD_CROWN = boon("card_crown", 0xB05CFF);
 
-    private static DeferredHolder<MobEffect, MobEffect> card(String id, int color) {
+    private static DeferredHolder<MobEffect, MobEffect> boon(String id, int color) {
         return EFFECTS.register(id, () -> new MobEffect(MobEffectCategory.BENEFICIAL, color) {});
     }
 

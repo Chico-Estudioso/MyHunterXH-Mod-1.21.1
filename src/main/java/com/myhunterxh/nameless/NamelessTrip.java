@@ -9,6 +9,7 @@ import com.myhunterxh.dimension.nameless.NamelessShape;
 import com.myhunterxh.dimension.nameless.NamelessShape.Rift;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.network.NamelessSyncPacket;
 import com.myhunterxh.prestige.Pouch;
 import com.myhunterxh.prestige.PrestigeGear;
@@ -56,7 +57,7 @@ public final class NamelessTrip {
 
     /** ¿Ha hecho lo que hace falta? Los renaceres para tenerla; el nivel, además, para usarla. */
     public static boolean isStrong(INenCapability cap) {
-        return !cap.innate().mustChoose() && cap.getHunterLevel() >= NenConfig.COMMON.namelessLevel.get();
+        return !Recall.mustChoose(cap) && cap.getHunterLevel() >= NenConfig.COMMON.namelessLevel.get();
     }
 
     /** Una vez por segundo: el Primero se la da a quien vuelve a estar en lo más alto con los renaceres hechos. */

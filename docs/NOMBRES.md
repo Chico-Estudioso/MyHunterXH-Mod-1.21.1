@@ -52,6 +52,21 @@ Salen en la historia principal o dan nombre a algo grande.
 | **Luna Fall** | Forajido. «Es la primera vez que nos vemos» |
 | **Lance El Vivo** | Cazador de Tesoros. Ve perfectamente, dice él. Sale también en la foto del Examen |
 
+## 3 bis. Instructores nuevos
+
+Elegidos por el autor el 2027-01-01. Aún no están en el juego: antes va [su historia](DISENO-BLOQUE-GRANDE.md#su-historia-y-cómo-se-cruzan).
+
+| Nombre | Quién es |
+|---|---|
+| **Komonrra** | No ve, y nunca ha visto. Siempre con una túnica verde y negra |
+| **Kuin Lila** | Una leyenda entre los Potenciadores, por los Ocho nodos |
+| **Porporoncho Sharp** | Pinta encima de todo, por miedo a la hoja en blanco |
+| **Quilate** | Lleno de oro que no dura hasta mañana. Hermano de Machi |
+| **Virsical** | Cava en la Caldera encendida |
+| **Ronoban** | Barre las virutas de la fábrica |
+| **Sosta** | Curaba a los heridos de los dos lados. En una celda de la Caldera tomada |
+| **Ínfernal** | Dentro del horno de la Caldera apagada |
+
 ## 4. Los demás de cada trama
 
 **El cartel en blanco** (Cazarrecompensas)

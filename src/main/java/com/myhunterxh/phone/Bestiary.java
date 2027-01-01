@@ -113,6 +113,17 @@ public final class Bestiary {
                     "Cobra caro y rápido. De los golpes más duros que hay sin subir a un maestro."),
             new Entry("guardia_real", "Guardia Real", Category.AMENAZA, NenType.SPECIALIST,
                     "Escolta de reyes. Mucha vida y peor genio."),
+            // Los cinco de la curva D: el nombre es el de su papel hasta que el autor les ponga el suyo.
+            new Entry("despierta_contigo", "El que despierta contigo", Category.AMENAZA, null,
+                    "Al principio, uno más. Cuando tú ya peleas con Nen, él también: se para y lo enciende delante de ti. Ese es el momento de pegarle."),
+            new Entry("veterano_mafia", "Veterano de la mafia", Category.AMENAZA, NenType.TRANSMUTER,
+                    "De la mafia, y con Nen. Te corta la carga, o manda a otro a hacerlo."),
+            new Entry("escudo_nen", "El del escudo", Category.AMENAZA, NenType.CONJURER,
+                    "Conjura un escudo que para todo lo que le llega de frente. Rodéalo, rómpelo a golpes o de uno solo con un Ko."),
+            new Entry("perseguidor_nen", "El que te persigue", Category.AMENAZA, NenType.ENHANCER,
+                    "No te suelta por dejar de verte, pero se le oye venir. Zetsu, lejos o a cubierto, le borra el rastro."),
+            new Entry("tirador_nen", "Tirador", Category.AMENAZA, NenType.EMITTER,
+                    "Dispara de lejos, contesta a tu Hatsu con el suyo y, si va mal, se aparta a curarse. No le dejes sitio."),
             new Entry("porpora_centinela", "Centinela de Pórpora", Category.AMENAZA, NenType.ENHANCER,
                     "Guardián de la Pórpora. Lleva siglos sin moverse de su puesto."),
             new Entry("porpora_alquimista", "Alquimista de Pórpora", Category.AMENAZA, NenType.TRANSMUTER,
@@ -126,7 +137,7 @@ public final class Bestiary {
             new Entry("porpora_vidente", "Vidente de Pórpora", Category.AMENAZA, NenType.SPECIALIST,
                     "Sabe por dónde vas a atacar. La más fuerte de los guardianes."),
             new Entry("el_primero", "El Primero", Category.AMENAZA, null,
-                    "No tiene tipo de Nen. No cabe en ninguna ficha. El talismán era suyo."),
+                    "No tiene tipo de Nen y no cabe en ninguna ficha. Dice que fue el primero en volver."),
             // ── Bestias alfa de Pórpora ───────────────────────────────────────
             new Entry("alpha_roach", "Cucaracha de Fuego", Category.AMENAZA, NenType.ENHANCER,
                     "Alfa de la Pradera. Embiste en línea recta y escupe brasas. Si arde el suelo, ya has llegado tarde."),
@@ -142,7 +153,7 @@ public final class Bestiary {
                     "Alfa del Altiplano. Si desaparece, mira al suelo y corre."),
             // ── Enemigos enormes ─────────────────────────────────────────────
             new Entry("kolumflower", "Kolumflower", Category.AMENAZA, null,
-                    "Una flor cerrada sobre seis raíces. Cerrada, casi nada le entra. Se abre para beber, y es entonces cuando hay que pegarle."),
+                    "Una flor cerrada sobre seis raíces. El talismán era su cebo. Cerrada, casi nada le entra: se abre para beber, y es entonces cuando hay que pegarle."),
             new Entry("pilardeath", "PilarDeath", Category.AMENAZA, null,
                     "Alguien muy alto, cosido a un pilar. Te enseña una postura: haz la misma y se abre."));
 

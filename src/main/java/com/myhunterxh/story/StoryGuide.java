@@ -15,6 +15,8 @@ import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.innate.InnateState;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.network.StoryStepPacket;
 import com.myhunterxh.phone.GonStory;
@@ -53,13 +55,13 @@ public final class StoryGuide {
 
     public static Step current(INenCapability cap) {
         Step now = step(cap);
-        if (Districts.needsName(cap) && !cap.innate().mustChoose()) {
+        if (Districts.needsName(cap) && !Recall.mustChoose(cap)) {
             int have = cap.expedition().outerBreaths();
             return new Step(now.key, CONTINENT, ActFour.knowsName(cap) ? "Cuarto acto · Un nombre para el Primero" : "Cuarto acto · Los que se quedaron " + have + "/" + Realm.outer().length,
                     now.key.startsWith("a6_") ? now.text : now.title + ". " + now.text);
         }
         // En el tercer acto se va siempre a lo mismo: los cinco Alientos y volver a renacer. Que no se pierda de vista.
-        if (!Districts.needsBreaths(cap) || cap.innate().mustChoose()) return now;
+        if (!Districts.needsBreaths(cap) || Recall.mustChoose(cap)) return now;
         String text = now.key.startsWith("a5_") ? now.text : now.title + ". " + now.text;
         // Mientras dura el voto, lo que hay que saber es con qué se cuenta.
         return new Step(now.key, CONTINENT, cap.expedition().vow().isSworn() ? "Tercer acto · Tu voto: solo Hatsus del Creador"
@@ -67,7 +69,7 @@ public final class StoryGuide {
     }
 
     private static Step step(INenCapability cap) {
-        if (cap.innate().mustChoose()) return palace(cap);
+        if (Recall.mustChoose(cap)) return palace(cap);
         UnderworldChapter chapter = UnderworldChapter.of(cap);
         if (chapter == null) return firstArc(cap);
         if (chapter != UnderworldChapter.FIN) {
@@ -112,10 +114,10 @@ public final class StoryGuide {
         return new Step("a1_" + key, EXAM, "El Examen del Cazador", text);
     }
 
-    /** Arco 4: del latido a la habilidad nata. Null si no toca: antes de Meruem, o ya renacido y elegido. */
+    /** Arco 4: del latido a lo que se elige al renacer. Null si no toca: antes de Meruem, o ya renacido y elegido. */
     private static Step palace(INenCapability cap) {
-        if (cap.innate().mustChoose()) {
-            return new Step("a4_nata", PALACE, "El eco", "Queda una sola cosa dentro de ti. Elige tu habilidad nata en la Tarjeta de Cazador.");
+        if (Recall.mustChoose(cap)) {
+            return new Step("a4_nata", PALACE, "El eco", "Queda una sola cosa dentro de ti. Elige cuál en la Tarjeta de Cazador.");
         }
         if (cap.innate().isReborn() || !Bosses.allDefeated(cap)) return null;
         return new Step("a4_palacio", PALACE, "El Palacio",
@@ -137,10 +139,10 @@ public final class StoryGuide {
             return far("jefes", "Vuelve a Greed Island y vence a los siete jefes (" + done + "/" + Bosses.ordered().size()
                     + "). La isla te recuerda: son algo más duros que la última vez.");
         }
-        if (!s.isOpen()) return far("palacio", "El mar se ha retirado. Ve al Palacio: el Primero te está esperando.");
+        if (!s.isOpen()) return far("palacio", "El mar se ha retirado. Vuelve al Palacio: hoy no vas a perder nada.");
         if (!goal) return null;
         Realm realm = Districts.current(s);
-        if (realm == null) return far("renacer", "Tienes los cinco Alientos. Vuelve al Palacio y habla con el Primero: puedes renacer por tercera vez.");
+        if (realm == null) return far("renacer", "Tienes los cinco Alientos. Vuelve al Palacio y habla con quien espera en los escalones: puedes renacer por tercera vez.");
         String name = Component.translatable(realm.key()).getString(), how = Component.translatable(Districts.answer(realm).key()).getString();
         if (!s.hasBeacon(Districts.beacon(realm))) {
             return far("faro_" + realm.id, realm == Realm.UMBRAL ? "Cruza las Puertas del Confín y llega al campamento de la expedición."
@@ -198,7 +200,7 @@ public final class StoryGuide {
             return new Step("a4_subir", PALACE, "Volver a empezar", "Vuelve a tu nivel de antes (" + cap.getHunterLevel() + "/" + former
                     + "): hasta entonces aprendes más deprisa. Netero puede volver a presentarte a quien te enseñe.");
         }
-        Grade asked = PrestigeState.asked(cap.innate());
+        Grade asked = PrestigeState.asked(cap);
         if (asked == null) {
             return cap.nameless().hasCompass() ? new Step("a4_sin_nombre", PALACE, "Lo que no tiene nombre",
                     "Ya no queda nada que terminar. Usa la Brújula sin Norte y mira hasta dónde llegas: hondura " + cap.nameless().best() + " por ahora.")
@@ -210,14 +212,17 @@ public final class StoryGuide {
         if (!Bosses.allDefeated(cap)) {
             int done = (int) Bosses.ordered().stream().filter(b -> cap.hasDefeatedBoss(b.id())).count();
             return new Step("a4_jefes" + turn, PALACE, title, "Los jefes de la isla vuelven a estar en pie (" + done + "/" + Bosses.ordered().size()
-                    + "). Véncelos para volver al Palacio, y caza por el camino: el Primero querrá una pieza " + asked.name() + ".");
+                    + "). Véncelos para volver al Palacio, y caza por el camino: allí te pedirán una pieza " + asked.name() + ".");
         }
         if (!Offering.hasRank(cap)) {
-            return new Step("a4_rango" + turn, PALACE, title, "El Primero solo mira a quien ha llegado arriba. Vuelve a ser " + Offering.rank(cap).getDisplayName()
+            return new Step("a4_rango" + turn, PALACE, title, "En el Palacio solo miran a quien ha llegado arriba. Vuelve a ser " + Offering.rank(cap).getDisplayName()
                     + ": " + cap.getHunterXP() + "/" + Offering.rank(cap).getXpThreshold() + " XP.");
         }
-        return new Step("a4_ofrenda" + turn, PALACE, title, "Lleva al Palacio una pieza " + asked.name()
-                + " o mejor, de una especie que el Primero no haya visto. Si se la ofreces, vuelves a empezar.");
+        if (cap.innate().hasSeen(InnateState.OFFERED)) {
+            return new Step("a4_pilar" + turn, PALACE, title, "Ya has dado la ofrenda. Vuelve al Palacio, toca a quien duerme en el pilar y vence a PilarDeath: así se renace.");
+        }
+        return new Step("a4_ofrenda" + turn, PALACE, title, "Lleva al Palacio una pieza " + asked.name() + " o mejor, de una especie que no hayas ofrecido nunca. "
+                + (Offering.isForPillar(cap) ? "Dásela a quien duerme en el pilar y véncele: así se renace." : "Si se la ofreces al Primero, vuelves a empezar."));
     }
 
     private static Step island(INenCapability cap) {

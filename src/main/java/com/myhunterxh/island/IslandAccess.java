@@ -12,6 +12,7 @@ import com.myhunterxh.dimension.island.IslandZone;
 import com.myhunterxh.expedition.ExpeditionAccess;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.story.underworld.UnderworldChapter;
 import com.myhunterxh.story.underworld.UnderworldEnding;
 import net.minecraft.core.particles.ParticleTypes;
@@ -72,7 +73,7 @@ public final class IslandAccess {
         IslandZone zone = IslandShape.zoneAt(x, z);
         INenCapability cap = NenCapabilityProvider.get(p);
         // Al renacer, los jefes vuelven a estar en pie y el centro se cierra: quien aún está despertando no se mueve.
-        if (isOpen(cap, zone) || zone == IslandZone.CENTRO && cap.innate().mustChoose()) {
+        if (isOpen(cap, zone) || zone == IslandZone.CENTRO && Recall.mustChoose(cap)) {
             LAST.put(p.getUUID(), p.position());
             return;
         }

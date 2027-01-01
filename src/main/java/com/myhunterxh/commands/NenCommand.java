@@ -18,6 +18,7 @@ import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.system.NenAssignment;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.system.StarTrials;
@@ -92,6 +93,11 @@ public final class NenCommand {
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> village(ctx.getSource(), true))
                         .then(Commands.literal("umbral").executes(ctx -> village(ctx.getSource(), false)))
+                        // gente <raza>: los que ya tienen cara y algo que decir se ponen delante, estés donde estés, y se van solos
+                        .then(Commands.literal("gente").then(Commands.argument("raza", StringArgumentType.word())
+                                .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.race.Race.values())
+                                        .filter(r -> !com.myhunterxh.village.Saying.people(r).isEmpty()).map(r -> r.id), b))
+                                .executes(ctx -> people(ctx.getSource(), StringArgumentType.getString(ctx, "raza")))))
                         // combate <cuál>: con los anteriores ganados, y a la piedra
                         .then(Commands.literal("combate").then(Commands.argument("cual", StringArgumentType.word())
                                 .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
@@ -142,6 +148,12 @@ public final class NenCommand {
                                 .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
                                         java.util.Arrays.stream(com.myhunterxh.giant.GiantKind.values()).map(k -> k.id), b))
                                 .executes(ctx -> giant(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
+                // /hxh palacio <flor|pilar|puertas|primero>  → delante del trono, con lo que haga falta para ese renacer
+                .then(Commands.literal("palacio")
+                        .requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("cual", StringArgumentType.word())
+                                .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(com.myhunterxh.story.palace.PalaceStory.TRIES, b))
+                                .executes(ctx -> palace(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
                 // /hxh renacer  → el renacer sin pasar por el Palacio; /hxh renacer restaurar → deshace el último
                 .then(Commands.literal("renacer")
                         .requires(s -> s.hasPermission(2))
@@ -179,6 +191,12 @@ public final class NenCommand {
                 .then(Commands.literal("choque")
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> clash(ctx.getSource())))
+                // /hxh costumbre <cuál>  → quien miras hace eso ya, como si te hubiera visto cargar
+                .then(Commands.literal("costumbre")
+                        .requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("cual", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.foe.Habit.values()).map(h -> h.id), b))
+                                .executes(ctx -> habit(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
                 // /hxh elemento <cuál>  → a quien miras le llega ese elemento, como si le hubieras dado con un Hatsu
                 .then(Commands.literal("elemento")
                         .requires(s -> s.hasPermission(2))
@@ -305,7 +323,7 @@ public final class NenCommand {
                                 .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
                                         java.util.Arrays.stream(com.myhunterxh.race.Race.values()).map(r -> r.id), b))
                                 .executes(ctx -> race(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
-                // /hxh fusion <pareja> [armonía]  → te da esa pareja para probarla con la tecla de la habilidad nata; fuera → la quita
+                // /hxh fusion <pareja> [armonía]  → te da esa pareja para probarla con la J; fuera → la quita
                 .then(Commands.literal("fusion")
                         .requires(s -> s.hasPermission(2))
                         .then(Commands.literal("fuera").executes(ctx -> fusion(ctx.getSource(), "", 0)))
@@ -316,10 +334,10 @@ public final class NenCommand {
                                 .then(Commands.argument("armonia", IntegerArgumentType.integer(0, 100))
                                         .executes(ctx -> fusion(ctx.getSource(), StringArgumentType.getString(ctx, "pareja"),
                                                 IntegerArgumentType.getInteger(ctx, "armonia"))))))
-                // /hxh nata  → abre otra vez la elección de habilidad nata
-                .then(Commands.literal("nata")
+                // /hxh recordar  → vuelve a elegir qué recuerda y a qué se abre, una vez por cada renacer
+                .then(Commands.literal("recordar")
                         .requires(s -> s.hasPermission(2))
-                        .executes(ctx -> innate(ctx.getSource())))
+                        .executes(ctx -> recall(ctx.getSource())))
                 // /hxh atributo <nombre|todos> <0-100>  → fija un atributo para probar sus bonificaciones
                 .then(Commands.literal("atributo")
                         .requires(s -> s.hasPermission(2))
@@ -416,6 +434,15 @@ public final class NenCommand {
         var home = com.myhunterxh.village.Villages.of(NenCapabilityProvider.get(player).race().race());
         com.myhunterxh.village.Villages.visit(player, home == null ? com.myhunterxh.dimension.continent.Hollow.HUMANA : home, inside);
         return 1;
+    }
+
+    /** Pone delante a gente de esa raza. Para probar. */
+    private static int people(CommandSourceStack source, String id) {
+        ServerPlayer player = source.getPlayer();
+        var race = com.myhunterxh.race.Race.byId(id);
+        if (player != null && race.id.equals(id) && com.myhunterxh.village.Passers.call(player, race)) return 1;
+        source.sendFailure(Component.translatable("cmd.myhunterxh.people_none", id));
+        return 0;
     }
 
     /** La misión de su gente, por esa parte. Quien sea de una raza sin aldea todavía pasa a ser de la humana. Para probar. */
@@ -776,6 +803,22 @@ public final class NenCommand {
         return why == null ? 1 : 0;
     }
 
+    /** El Palacio, por el renacer que se pida. Para probar: no se guarda lo que se tuviera de los demás. */
+    private static int palace(CommandSourceStack source, String id) {
+        ServerPlayer player = source.getPlayer();
+        int lives = com.myhunterxh.story.palace.PalaceStory.TRIES.indexOf(id);
+        if (player == null || lives < 0) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "cmd.myhunterxh.palace_none", id));
+            return 0;
+        }
+        if (!NenCapabilityProvider.get(player).isNenUnlocked()) debug(source);
+        if (!com.myhunterxh.story.palace.PalaceStory.stage(player, lives)) {
+            source.sendFailure(Component.translatable("giant.myhunterxh.busy"));
+            return 0;
+        }
+        return 1;
+    }
+
     private static int clash(CommandSourceStack source) {
         ServerPlayer player = source.getPlayer();
         com.myhunterxh.boss.fight.BossBrain boss = player == null ? null : com.myhunterxh.boss.BossArena.brainOf(player.getUUID());
@@ -786,6 +829,22 @@ public final class NenCommand {
         com.myhunterxh.hatsu.clash.Clashes.rested(player);
         boss.clashSoon(60);
         return 1;
+    }
+
+    private static int habit(CommandSourceStack source, String id) {
+        ServerPlayer player = source.getPlayer();
+        com.myhunterxh.foe.Habit habit = com.myhunterxh.foe.Habit.byId(id);
+        var target = player == null ? null : com.myhunterxh.hatsu.Aim.target(player, 32);
+        String wrong = player == null ? "players_only" : habit == null ? "habit_none" : !(target instanceof com.myhunterxh.entity.AbstractNenNpc)
+                || target instanceof com.myhunterxh.entity.NenMentor m && (m.isBoss() || !m.isSparring() && !m.isMentorHostile()) ? "habit_nobody" : "";
+        if (wrong.isEmpty()) {
+            var foe = (com.myhunterxh.entity.AbstractNenNpc) target;
+            foe.setTarget(player);
+            if (foe.mind().show(habit, player)) return 1;
+            wrong = "habit_cannot";
+        }
+        source.sendFailure(Component.translatable("cmd.myhunterxh." + wrong, id));
+        return 0;
     }
 
     private static int element(CommandSourceStack source, String id) {
@@ -929,20 +988,19 @@ public final class NenCommand {
         if (!cap.isNenUnlocked()) debug(source);
         cap.innate().setRebirths(times);
         cap.expedition().beginLap(times); // en el tercer acto, los capítulos de las mafias ya buscan la semilla
-        cap.innate().setBuild(cap.innate().build()); // con menos renaceres puede que ya no le lleguen los puntos
         if (gear) {
             for (var tool : com.myhunterxh.prestige.PrestigeTool.values()) if (tool.mineral.isKnownWith(times)) cap.prestige().add(tool);
         }
         NenCapabilityProvider.sync(player);
         com.myhunterxh.network.PrestigeSyncPacket.send(player);
         source.sendSuccess(() -> Component.literal("Prestigio " + times + "."), true);
-        if (cap.innate().mustChoose()) {
+        if (Recall.mustChoose(cap)) {
             net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, com.myhunterxh.network.RebornPacket.CHOOSE);
         }
         return 1;
     }
 
-    private static int innate(CommandSourceStack source) {
+    private static int recall(CommandSourceStack source) {
         ServerPlayer player = source.getPlayer();
         if (player == null) {
             source.sendFailure(Component.translatable("cmd.myhunterxh.players_only"));
@@ -951,8 +1009,7 @@ public final class NenCommand {
         INenCapability cap = NenCapabilityProvider.get(player);
         if (!cap.isNenUnlocked()) debug(source);
         var state = cap.innate();
-        state.setBuild(null);
-        state.setDevoured("", 0);
+        state.forgetChoices();
         if (!state.isReborn()) state.setRebirths(1);
         NenCapabilityProvider.sync(player);
         net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, com.myhunterxh.network.RebornPacket.CHOOSE);

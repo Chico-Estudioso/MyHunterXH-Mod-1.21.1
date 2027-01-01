@@ -4,6 +4,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.innate.Recall;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -73,8 +74,9 @@ public final class Preps {
 
     public static float meditationMult(INenCapability cap) { return left(cap, Prep.TE) > 0 ? cfg().prepMeditation.get().floatValue() : 1.0F; }
 
-    /** Con la venda de ese tipo, sus Hatsus cuestan como si estuviera un paso más cerca en el hexágono. */
+    /** Con ese tipo abierto al renacer, sus Hatsus cuestan como los propios. Con su venda, como si estuviera un paso más cerca en el hexágono. */
     public static float costMult(INenCapability cap, NenType tech) {
+        if (cap.innate().opened().contains(tech)) return Recall.costMult(cap, tech);
         Prep wrap = Prep.wrap(tech);
         NenType own = cap.getNenType();
         if (wrap == null || own == tech || own == NenType.UNKNOWN || left(cap, wrap) <= 0) return 1.0F;

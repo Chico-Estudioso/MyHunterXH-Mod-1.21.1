@@ -18,7 +18,7 @@ public final class FusionState {
     /** Está fundido ahora mismo. No se guarda: al salir del juego os separáis. */
     private boolean fused;
 
-    /** La bestia elegida, o null si no la hay. Mientras la haya, ocupa el sitio de la habilidad nata. */
+    /** La bestia elegida, o null si no la hay. */
     @Nullable
     public Pair pair() { return pair; }
     public void setPair(@Nullable Pair pair) { this.pair = pair; }

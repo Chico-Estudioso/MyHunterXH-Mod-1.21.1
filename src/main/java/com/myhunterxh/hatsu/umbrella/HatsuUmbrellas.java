@@ -1,5 +1,6 @@
 package com.myhunterxh.hatsu.umbrella;
 
+import com.myhunterxh.hatsu.HatsuSheets;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.nen.NenType;
 
@@ -61,49 +62,9 @@ public final class HatsuUmbrellas {
         for (Node n : nodes) BY_TECHNIQUE.put(n.techniqueId(), u);
     }
 
+    /** Quién enseña qué, y en qué orden, está en {@link HatsuSheets}. Cada paraguas es el árbol de su instructor y de nadie más. */
     private static void build() {
-        // PRINCIPIANTE
-        def("gon_jajanken", "Jajanken", "gon", NenType.ENHANCER, MentorRank.PRINCIPIANTE,
-                "jajanken_rock", "aura_burst", "jajanken_scissors");
-        def("killua_lightning", "Electricidad de los Zoldyck", "killua", NenType.TRANSMUTER, MentorRank.PRINCIPIANTE,
-                "lightning_palm", "speed_burst", "electric_dash", "blink_step");
-        def("leorio_medic", "Nen Médico", "leorio", NenType.EMITTER, MentorRank.PRINCIPIANTE,
-                "nen_punch_ranged", "medical_nen", "nen_wave", "blood_lance");
-        def("kurapika_chains", "Cadenas del Clan Kurta", "kurapika", NenType.CONJURER, MentorRank.PRINCIPIANTE,
-                "nen_chain", "dowsing_chain", "judgment_chain");
-        def("illumi_needles", "Agujas de Illumi", "illumi", NenType.MANIPULATOR, MentorRank.PRINCIPIANTE,
-                "needle_curse", "pin_needle", "hypnotic_needle");
-        def("pairo_senses", "Sentidos de Pairo", "pairo", NenType.SPECIALIST, MentorRank.PRINCIPIANTE,
-                "nen_vision", "nen_whisper", "aura_sense");
-        // AVANZADO
-        def("biscuit_training", "Entrenamiento de Bisky", "biscuit", NenType.ENHANCER, MentorRank.AVANZADO,
-                "muscle_reinforce", "nen_regen_boost", "cookie_heal", "aura_ward");
-        def("hisoka_bungee", "Bungee Gum", "hisoka", NenType.TRANSMUTER, MentorRank.AVANZADO,
-                "bungee_gum", "texture_surprise", "bungee_pull", "frost_nova");
-        def("razor_demons", "Demonios de Razor", "razor", NenType.EMITTER, MentorRank.AVANZADO,
-                "nen_ball", "devils_gallery", "nen_volley", "flame_field");
-        def("shizuku_demechan", "Deme-chan", "shizuku", NenType.CONJURER, MentorRank.AVANZADO,
-                "deme_chan", "nen_shield", "nen_barrier");
-        def("kortopi_gallery", "Galería de Kortopi", "kortopi", NenType.CONJURER, MentorRank.AVANZADO,
-                "gallery_fake", "copy_object", "fake_double");
-        def("pouf_powder", "Polvo de Pouf", "pouf", NenType.MANIPULATOR, MentorRank.AVANZADO,
-                "scale_powder", "spiritual_message", "spore_cloud");
-        // MAESTRO
-        def("uvogin_bigbang", "Big Bang", "uvogin", NenType.ENHANCER, MentorRank.MAESTRO,
-                "big_bang_impact", "skin_fortification", "nen_roar");
-        def("silva_orbs", "Esferas de Silva", "silva", NenType.TRANSMUTER, MentorRank.MAESTRO,
-                "double_orb", "rhythm_echo", "ripper_cyclotron", "chain_lightning");
-        def("meruem_king", "Aura del Rey", "meruem", NenType.EMITTER, MentorRank.MAESTRO,
-                "aura_radiation", "nen_absorption", "rose_bomb", "star_rain");
-        def("pitou_puppets", "Marionetas de Pitou", "neferpitou", NenType.CONJURER, MentorRank.MAESTRO,
-                "doctor_blythe", "terpsichora", "puppeteer_dance");
-        def("morel_smoke", "Humo de Morel", "morel", NenType.MANIPULATOR, MentorRank.MAESTRO,
-                "deep_purple", "smoky_jail", "smoke_clone");
-        def("ging_nen", "Nen de Ging", "ging", NenType.SPECIALIST, MentorRank.MAESTRO,
-                "nen_copy", "aura_reading", "nen_insight", "gravity_well");
-
-        // Sin injertos cruzados: cada paraguas es el árbol limpio de SU mentor (raíz + ramas). Las
-        // técnicas de otros mentores se aprenden en el paraguas de su propio mentor → árbol legible.
+        for (HatsuSheets.Lessons l : HatsuSheets.lessons()) def(l.id(), l.display(), l.mentor(), l.type(), l.rank(), l.sheets().stream().map(t -> t.id).toArray(String[]::new));
     }
 
     // ── Consulta ────────────────────────────────────────────────────────────────

@@ -344,8 +344,8 @@ public final class AttributeTests {
     public static void whatIsMissing(GameTestHelper helper) {
         ServerPlayer p = HappeningTests.join(helper, 20);
         INenCapability cap = NenCapabilityProvider.get(p);
-        cap.setAttributePointsEarned(cap.getAttributePointsEarned() + 20);
-        int asked = 0;
+        for (int i = 0; i < 40; i++) p.doTick(); // que se le cuenten los puntos que ya tiene ganados
+        int level = cap.getHunterLevel(), asked = 0;
         for (Bestiary.Entry e : Bestiary.all()) {
             RivalSheet s = RivalSheets.read(p, e);
             boolean fine = s.verdict().ordinal() <= RivalSheet.Verdict.FAVORABLE.ordinal();
@@ -369,7 +369,7 @@ public final class AttributeTests {
         RivalSheet card = RivalSheets.read(p, Bestiary.byId("mercenario_elite"));
         if (card.verdict() != armed.verdict() || !card.needs().equals(armed.needs())) helper.fail("Con la Tarjeta en la mano sale otra cosa: " + armed.needs() + " y " + card.needs());
         if (asked < 4) helper.fail("A quien lleva hierro casi no se le dice qué le falta: " + asked);
-        if (cap.getHunterLevel() != 20) helper.fail("Echar las cuentas le cambia el nivel");
+        if (cap.getHunterLevel() != level) helper.fail("Echar las cuentas le cambia el nivel");
         for (GiantKind kind : GiantKind.values()) {
             RivalSheet s = RivalSheets.read(p, Bestiary.byId(kind.id));
             if (s.verdict() != RivalSheet.Verdict.HUYE || s.needs().size() != 1) helper.fail(kind + " no dice para qué nivel es: " + s);

@@ -4,6 +4,7 @@ import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
+import com.myhunterxh.entity.ConjuredEntity;
 import com.myhunterxh.entity.SmokeSoldierEntity;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.CastAnim;
@@ -13,6 +14,7 @@ import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.NenControl;
 import com.myhunterxh.hatsu.TwoStep;
+import com.myhunterxh.hatsu.clash.Rhythm;
 import com.myhunterxh.hatsu.custom.Craft;
 import com.myhunterxh.hatsu.custom.CustomEffect;
 import com.myhunterxh.hatsu.custom.CustomHatsuData;
@@ -22,6 +24,13 @@ import com.myhunterxh.hatsu.custom.HatsuLookup;
 import com.myhunterxh.hatsu.custom.Teaching;
 import com.myhunterxh.hatsu.element.Element;
 import com.myhunterxh.hatsu.element.Elements;
+import com.myhunterxh.hatsu.strike.AuraNodes;
+import com.myhunterxh.hatsu.strike.Burrow;
+import com.myhunterxh.hatsu.strike.EightNodes;
+import com.myhunterxh.hatsu.strike.Embers;
+import com.myhunterxh.hatsu.strike.Series;
+import com.myhunterxh.hatsu.trick.Heart;
+import com.myhunterxh.hatsu.trick.Vessel;
 import com.myhunterxh.items.ConjuredCopy;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.NenTechnique;
@@ -55,6 +64,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.Item;
@@ -406,6 +416,120 @@ public final class HatsuTests {
             s.health(s.a, 480); // a medias: cuanto más herido esté, más cura
             s.a.setHealth(240);
         }, s -> s.hits(80) + s.check(s.healed >= s.p.getMaxHealth() * 0.05, "cura " + s.healed));
+        // Golpes (StrikeHatsu): cuerpo a cuerpo, así que los enemigos se acercan
+        Consumer<Stage> close = s -> {
+            s.a.setPos(s.at(0, 0, 2.5));
+            s.b.setPos(s.at(1.5, 0, 2));
+            s.look(s.a.getBoundingBox().getCenter());
+        };
+        TRIALS.put("whirl_kick", new Trial(2, close, (s, t) -> {}, s -> s.hitsBoth(30) + s.foeHas("bound") + s.otherHas("bound")
+                + s.check(s.fastest > 0.3, "no salta") + s.check(s.pulled > 0.4, "la segunda patada no aparta")));
+        TRIALS.put("ember_fists", new Trial(1, close, (s, t) -> {
+            if (s.p.getAttackStrengthScale(0.5F) >= 0.95F) s.p.attack(s.a);
+            if (Embers.heat(s.p) == NenConfig.COMMON.strikeEmberMost.get()) s.saw.add("al rojo");
+        }, s -> s.hits(20) + s.sees("al rojo")));
+        double[] calm = new double[2];
+        TRIALS.put("eight_nodes", new Trial(1, s -> {
+            s.p.doTick(); // para que ya no cuente lo que llevara en la mano
+            calm[0] = s.p.getAttributeValue(Attributes.MOVEMENT_SPEED);
+            calm[1] = s.p.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        }, (s, t) -> {
+            if (t == 30 || t == 60 || t == 90) press(s.p, s.tech, false);
+            if (t == 100 && EightNodes.count(s.p) == 4 && s.p.getAttributeValue(Attributes.MOVEMENT_SPEED) > calm[0] && s.p.getAttributeValue(Attributes.ATTACK_DAMAGE) > calm[1]) s.saw.add("cuatro");
+            if (t == 150) EightNodes.shut(s.p);
+            // Lo que pega depende también del aura que le quede, y ha gastado: se compara con lo que suman los cuatro, no con lo de antes.
+            if (t == 155 && s.p.getAttributeValue(Attributes.MOVEMENT_SPEED) == calm[0] && s.p.getAttributeValue(Attributes.ATTACK_DAMAGE) <= calm[1] && s.cap.getCollapseLockout() == 0) s.saw.add("devuelto");
+        }, s -> s.sees("cuatro", "devuelto") + s.check(s.hurt > 0, "no cuesta vida")));
+        TRIALS.put("node_fist", new Trial(1, close.andThen(s -> s.look(AuraNodes.at(s.p, s.a, 1))), (s, t) -> {
+            if (t == 0 && s.cap.getHatsuCooldown("node_fist") <= s.tech.cooldownTicks() / 2) s.saw.add("nodo");
+        }, s -> s.hits(40) + s.sees("nodo") + s.check(s.lostB == 0, "da al de al lado")));
+        TRIALS.put("sixty_four", new Trial(1, close, (s, t) -> {
+            int beat = Series.beat(s.p);
+            if (beat > 0) Series.press(s.p, Rhythm.LEAD + (beat - 1) * NenConfig.COMMON.strikeSeriesEvery.get());
+        }, s -> s.hits(90) + s.foeHas("forced_zetsu", "bound") + s.check(s.lostB == 0, "da al de al lado")));
+        TRIALS.put("aura_whirl", new Trial(1, close, HatsuTests::arrow, s -> s.hitsBoth(40) + s.selfHas("resistance:3", "nausea", "slowness:2", "weakness")
+                + s.check(s.hurt == 0, "la flecha llega")));
+        TRIALS.put("aura_scalpel", new Trial(2, close, (s, t) -> {
+            if (t == 20) press(s.p, s.tech, false);
+        }, s -> s.hits(60) + s.foeHas("torn") + s.check(s.lostB == 0 && !s.onOther.containsKey("torn"), "corta al de al lado")));
+        TRIALS.put("mole", new Trial(1, s -> {}, (s, t) -> {
+            if (t == 5 && !s.p.hurt(s.a.damageSources().mobAttack(s.a), 6)) s.saw.add("intocable");
+            if (t == 10) s.p.teleportTo(s.a.getX(), s.a.getY(), s.a.getZ());
+            if (t == 14) press(s.p, s.tech, false);
+            if (t == 15 && !Burrow.isUnder(s.p)) s.saw.add("fuera");
+        }, s -> s.hitsBoth(30) + s.selfHas("true_invisibility", "speed:3") + s.sees("intocable", "fuera")));
+        // Los que engañan, invocan o piden un precio. Los que siguen en marcha se acaban dentro de la prueba, que es cuando empieza su recarga.
+        trial("living_ink", s -> s.hits(50));
+        trial("paper_folding", s -> s.hitsBoth(40));
+        trial("mirages", s -> s.foeHas("bound") + s.otherHas("bound") + s.sees("perdido"));
+        TRIALS.put("three_beast_flute", new Trial(1, s -> {}, (s, t) -> {
+            s.p.setShiftKeyDown(t == 180);
+            if (t >= 20 && t % 20 == 0) press(s.p, s.tech, false); // quieto: cada vez, la siguiente a por quien mira
+            if (ConjuredEntity.of(s.p).size() == 3) s.saw.add("tres"); else if (s.saw.contains("tres") && ConjuredEntity.of(s.p).isEmpty()) s.saw.add("guardadas");
+        }, s -> s.hits(60) + s.sees("tres", "guardadas")));
+        TRIALS.put("two_in_one", new Trial(1, s -> s.health(s.a, 10), (s, t) -> {
+            if (t == 5 && Vessel.isInside(s.p) && !s.a.isAlive() && s.p.distanceTo(s.a) < 1) s.saw.add("dentro");
+            if (t == 20) {
+                s.b.setTarget(null);
+                s.b.setTarget(s.p);
+                if (s.b.getTarget() == null) s.saw.add("uno más");
+                s.p.hurt(s.p.damageSources().generic(), 6);
+            }
+            if (t == 60) press(s.p, s.tech, false);
+            if (t == 62 && !Vessel.isInside(s.p) && !s.level.getEntitiesOfClass(Husk.class, s.p.getBoundingBox().inflate(2), h -> h != s.b && h.getHealth() < 10).isEmpty()) s.saw.add("fuera");
+        }, s -> s.sees("dentro", "uno más", "fuera")));
+        TRIALS.put("blood_rite", new Trial(1, sword.andThen(s -> {
+            s.a.setAbsorptionAmount(0); // con corazones de oro no sangra
+            s.p.attack(s.a);
+        }), (s, t) -> {
+            if (t == 20 || t == 50 || t == 80) press(s.p, s.tech, false);
+            s.p.setShiftKeyDown(t == 150);
+            if (t == 150) press(s.p, s.tech, false);
+        }, s -> s.hits(150) + s.check(s.lostB == 0, "da a quien no es") + s.check(s.hurt >= s.p.getMaxHealth() * 0.3, "cuesta " + s.hurt)));
+        trial("five_hearts", s -> {
+            s.cap.tricks().hearts().clear();
+            s.cap.tricks().addHeart(new Heart("entity.minecraft.husk", "big_bang_impact"));
+        }, s -> s.hits(40));
+        // Los tres que antes eran habilidades natas. Lo que hacen con los demás Hatsus, en InnerTests.
+        trial("perfect_pulse", s -> s.selfHas("perfect_pulse"));
+        trial("life_thread", hurt, s -> s.check(s.healed >= s.p.getMaxHealth() * 0.15, "cura " + s.healed) + s.selfHas("life_thread"));
+        trial("element_lord", s -> s.hitsBoth(6) + s.selfHas("element_lord"));
+        matter();
+    }
+
+    /** Los de materia. Lo que construyen o inundan dura aquí menos, para ver también que se recoge. */
+    private static void matter() {
+        NenConfig cfg = NenConfig.COMMON;
+        // De un toque ata a uno; cargada, corta a los dos.
+        trial("aura_web", s -> s.hits(4) + s.check(s.onFoe.containsKey("bound") != (s.lostB > 0), "ni ata ni corta"));
+        trial("bone_thorns", s -> s.hits(9) + s.foeHas("bleeding"));
+        trial("spider_gold", s -> s.check(s.count(Items.GOLDEN_SWORD) == 1, "no hay espada"));
+        TRIALS.put("scale_model", new Trial(1, s -> cfg.modelSeconds.set(4), (s, t) -> {
+            if (s.level.getBlockState(BlockPos.containing(s.at(0, 1, 2))).is(ModBlocks.LENT_MODEL)) s.saw.add("muro");
+        }, s -> {
+            cfg.modelSeconds.set(cfg.modelSeconds.getDefault());
+            return s.sees("muro") + s.check(s.level.getBlockState(BlockPos.containing(s.at(0, 1, 2))).isAir(), "el muro se queda");
+        }));
+        trial("branches", s -> s.hits(14) + s.foeHas("bound"));
+        TRIALS.put("mist_field", new Trial(1, s -> cfg.mistSeconds.set(5), (s, t) -> {}, s -> {
+            cfg.mistSeconds.set(cfg.mistSeconds.getDefault());
+            return s.sees("perdido") + s.foeHas("blindness") + s.otherHas("blindness");
+        }));
+        // Se agacha para hundirse: debajo, y sin gastar aura un rato, deja de verse.
+        TRIALS.put("open_sea", new Trial(1, s -> {
+            cfg.seaSeconds.set(7);
+            cfg.seaRadius.set(6);
+        }, (s, t) -> {
+            if (t == 12) s.p.setShiftKeyDown(true);
+            if (t == 40 && s.level.getBlockState(BlockPos.containing(s.at(0, 1, 3))).is(ModBlocks.LENT_SEA)) s.saw.add("agua");
+        }, s -> {
+            cfg.seaSeconds.set(cfg.seaSeconds.getDefault());
+            cfg.seaRadius.set(cfg.seaRadius.getDefault());
+            s.p.setShiftKeyDown(false);
+            return s.hitsBoth(10) + s.sees("agua", "perdido") + s.foeHas("nausea") + s.selfHas("sea_legs", "true_invisibility")
+                    + s.check(MatterTests.isDry(s.level, BlockPos.containing(s.spot), 8), "no queda todo seco");
+        }));
+        trial("iron_dust", s -> s.hits(14));
     }
 
     /** El paquete, como si llegara de ese jugador. */
@@ -429,7 +553,7 @@ public final class HatsuTests {
         }
     }
 
-    private static ServerPlayer player(GameTestHelper helper) {
+    static ServerPlayer player(GameTestHelper helper) {
         helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
         ServerPlayer p = MockPlayers.connect(helper.getLevel());
         p.setGameMode(GameType.SURVIVAL);
@@ -440,6 +564,7 @@ public final class HatsuTests {
         cap.setHunterXP(NenProgression.xpForLevel(LEVEL));
         NenProgression.recalculate(cap);
         cap.setNenActivated(true);
+        cap.setHatsuTreeUnlocked(true); // si no, al primer segundo le cae en la mano una mesa de alquimia
         return p;
     }
 
@@ -500,10 +625,10 @@ public final class HatsuTests {
             for (Element e : Elements.of(tech, s.cap)) if (e.stays && e != Element.VENENO && !s.worn.contains(e)) missing += " enseña " + e + " y no lo deja;";
             // Esconder con In uno que no toca a nadie sería gastarlo en nada.
             boolean touches = s.lostA + s.lostB > 0 || !s.onFoe.isEmpty() || !s.onOther.isEmpty();
-            if (!touches && s.pulled <= 0.5 && !InHandler.PLAIN.contains(tech.id())) missing += " no toca a nadie y no está en InHandler.PLAIN;";
+            if (!touches && s.pulled <= 0.5 && !InHandler.isPlain(tech.id())) missing += " no toca a nadie y su ficha no dice alone();";
             // Que se mueva no cuenta aquí: un doble que pasea también empuja al que se cruza.
             // Y lo que golpean los mollogones, tampoco: es a la vista y mucho después de lanzarlo.
-            if (touches && InHandler.PLAIN.contains(tech.id()) && !tech.id().equals("mollogones")) missing += " toca a alguien y está en InHandler.PLAIN;";
+            if (touches && InHandler.isPlain(tech.id()) && !tech.id().equals("mollogones")) missing += " toca a alguien y su ficha dice alone();";
             s.saw.remove("recarga");
             // Entre los dos: una salva teledirigida puede irse entera al de al lado, que está igual de cerca.
             float dealt = s.lostA + s.lostB;

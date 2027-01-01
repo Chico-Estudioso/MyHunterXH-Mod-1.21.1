@@ -170,6 +170,7 @@ public abstract class HatsuTechnique {
     /** La técnica no sale: se dice por qué, no gasta aura y no se recarga. */
     protected static boolean fail(ServerPlayer player, String why, Object... args) {
         player.displayClientMessage(net.minecraft.network.chat.Component.translatable("hatsu.myhunterxh.fail." + why, args), true);
+        com.myhunterxh.foe.Minds.fizzled(player, casting());
         return false;
     }
 

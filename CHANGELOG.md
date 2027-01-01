@@ -11,6 +11,11 @@ implementación definido en el mega-prompt del Sistema de Nen.
 | **0.7.0** | 1.21.1 | El mod pasa a la 1.21.1. Desde el apartado 0.88.0 |
 | **0.7.1** | 1.21.1 | El In y el Gyo. Desde el apartado 0.90.0 |
 
+## [Documentos] — 2027-01-01 — Los acabados, archivados (#366)
+
+- Los 46 documentos de lo que ya está hecho pasan a [`docs/archivados/`](docs/archivados/README.md), con una tabla que dice de qué va cada uno. Fuera quedan los 25 que se están usando o esperan una respuesta.
+- Sacar o meter uno es una orden, `archivar.py`, que arregla los enlaces sola. `enlaces.py` dice si queda alguno roto.
+
 ## [Guía] — 2026-12-31 — Ampliar el mod (#350)
 
 - [`AMPLIAR-EL-MOD.md`](docs/AMPLIAR-EL-MOD.md): qué se toca para añadir un Hatsu, un uso de Shu, un gesto, una carta o un sonido, con plantillas para copiar y una orden que dice qué falta.
@@ -27,7 +32,70 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
-## [0.143.0] — 2027-01-01 — La gente nueva, con su cuerpo (#368)
+## [0.149.0] — 2027-01-01 — Veintiséis Hatsus nuevos (#366)
+
+- **Con el cuerpo:** Patada de remolino, Puños de brasa, Ocho nodos, Puño de nodos, Sesenta y cuatro golpes, Remolino, Bisturí de aura y Topo.
+- **Que construyen y cambian el sitio:** Telaraña, Espinas, Oro de araña, Maqueta, Ramas, Campo de niebla, Mar abierto y Polvo de hierro.
+- **Que engañan, invocan o piden un precio:** Tinta viva, Papel, Espejismos, Flauta de las tres bestias, Dos en uno, Ritual de sangre y Cinco corazones.
+- **Que antes eran habilidades natas:** Señor del elemento, Pulso perfecto e Hilo de vida.
+- **Varios saben hacer más de una cosa.** Agáchate y lánzalo para elegir. En Tinta viva dibujas tu propia criatura.
+- **El Arma con voluntad,** una espada que se come tu aura hasta que te acepta.
+- **Todavía no se consiguen jugando:** les falta quien los enseñe, y su aspecto. Para probarlos: `/hxh hatsu learn <id>`. Qué hace cada uno, en [`HATSUS-NUEVOS.md`](docs/HATSUS-NUEVOS.md).
+
+## [0.148.0] — 2027-01-01 — Recordar o abrirse (#366)
+
+- **Renacer ya no da una habilidad nata.** Cada vez eliges una de dos cosas, y es para siempre:
+  - **Recordar** un Hatsu de la vida que dejas. Vuelve con su maestría y no se te olvida nunca más. Los de Principiante responden al momento; los demás, cuando tengas su estrella.
+  - **Abrirte** a uno de los dos tipos vecinos del tuyo. Sus Hatsus te cuestan como los de tu tipo.
+- **Nada de esto pega más fuerte.**
+- **Si ya habías renacido,** tienes pendientes tantas elecciones como veces lo hayas hecho. Están en la Tarjeta.
+- Se van las siete habilidades natas, con sus juramentos y su tecla. Cuatro vuelven como Hatsus, y las otras tres, con los linajes.
+- Para probar: `/hxh recordar`.
+
+## [0.147.0] — 2027-01-01 — Lo que dicen los caníbales (#366)
+
+- **Quince frases del autor,** guiños a *Tokyo Ghoul*. Un caníbal suelta una cuando pasas cerca, de vez en cuando, y otra cuando le hablas. Se lee en japonés y, debajo, en tu idioma.
+- **Hay frases de hombre y de mujer,** unas solo al acercarte y otras solo al hablar. No se repiten hasta haber oído las demás, y nadie las dice en mitad de una pelea ni encima de otra conversación.
+- **Los dos primeros caníbales,** un hombre y una mujer vestidos para cenar. Su aldea no está todavía: de momento se ven con un comando.
+- **Corregido de paso:** el generador de caras tenía dos lanas con el mismo nombre, y al volver a usarlo le cambiaba la bufanda a Estrada.
+- Para probar: `/hxh aldea gente canibal`.
+
+## [0.146.0] — 2027-01-01 — Los enemigos del mundo, medio difíciles (#366)
+
+- **Los enemigos con Nen que salen sueltos crecen el doble de deprisa contigo,** aguantan algo más y pegan algo más. Antes, desde el nivel 5 un encuentro te quitaba alrededor de un 5 % de la vida; ahora, entre el 15 y el 25 % casi hasta renacer. Dan más experiencia. Campamentos, sucesos, tramas, Pórpora y jefes no cambian.
+- **La calle deja sitio.** Matones, Mafiosos y Guardias siguen cayendo de un golpe cuando eres fuerte, y salen menos con cada estrella.
+- **Cinco enemigos nuevos:** uno que despierta el Nen delante de ti, otro con un escudo que hay que rodear o romper, otro que te sigue el rastro hasta que apagas el aura, un veterano de la mafia y un tirador. Sus nombres son provisionales.
+
+## [0.145.0] — 2027-01-01 — A los jefes se llega progresando (#366)
+
+- **Las cartas de jefe contestan a quien es Cazador ★3** o ya se ha ganado la isla. Antes, con buen equipo de Minecraft se podía retar a Illumi recién aprobado el Examen, quedarse la llave de Pórpora y saltarse el arco 2. Si es pronto, la carta no se gasta y el Libro dice qué falta.
+- **Cada jefe tiene un nivel del que no baja,** de 39 (Illumi) a 50 (Meruem). Quien llega a su hora no nota nada.
+- **Los nodos no se saltan con lava ni con dinamita:** en ese capítulo, lo que no fuera un golpe tuyo les hacía todo el daño antes de usar el Ojo de Aura.
+
+## [0.144.0] — 2027-01-01 — Rivales que piensan (#366)
+
+- **Los rivales se fijan en lo que haces.** Hay seis costumbres: cortarte la carga, contestar con la suya, irse a curar, engañarte, esquivar lo que repites y mandar a otro. Cada uno sabe una o dos; los mejores, tres. Las llevan los enemigos corrientes, los jefes de las mafias, los instructores cuando van en serio y los siete grandes.
+- **No pegan más que antes.** Lo que hacen es en vez de pegar. Siempre tardan un poco y siempre avisan.
+- **Lo que sabe cada uno sale en su ficha** y al mirarlo con Gyo, con cómo se le gana.
+- **A quien le sacas mucho nivel casi no te toca.** Con jefes, con los de la historia y con otras personas, no.
+- **A la cabeza duele más** lo que vuela: flechas, tridentes y Hatsus. También a ti.
+- Para probar: `/hxh costumbre <cuál>`.
+
+## [0.143.0] — 2027-01-01 — La ficha de cada Hatsu (#366)
+
+Por dentro: jugando no cambia nada.
+
+- **Una línea por Hatsu** en `hatsu/HatsuSheets`: quién lo enseña, su gesto, su elemento, la herida que deja, con qué choca, si solo te toca a ti y si ya tiene su dibujo. Antes eran siete listas en siete archivos, y de dos de ellas nadie avisaba si te las dejabas. Las listas salen ahora de la ficha.
+- `que-falta.py` y `ficha.py` leen la ficha. Dicen de los 74 Hatsus lo mismo que decían antes.
+
+## [0.142.0] — 2027-01-01 — Delante del trono (#366)
+
+- **Quien te hace renacer la primera vez es Kolumflower,** una flor más alta que una casa, delante del trono del Palacio. Se pelea de verdad y no se le puede ganar. A la tercera te coge.
+- **La segunda, PilarDeath.** Duerme contra un pilar hasta que lo tocas. Le das la ofrenda y después hay que vencerle. Si pierdes, vuelves cuando quieras sin dar otra.
+- **En el Palacio hay una voz.** Sale por el chat cada vez que entras, y firma «???».
+- **El Primero sale más tarde,** cuando se abren las Puertas del Continente Oscuro. Y se presenta.
+
+## [0.141.2] — 2027-01-01 — La gente nueva, con su cuerpo (#368)
 
 **Todavía no salen en el juego.** Son veintinueve, de los dibujos y las skins del autor:
 
@@ -37,7 +105,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **La gente de la trama:** Vispen, Mateo, Estrada, Luna Fall, Lance, Lázaro, Pablo y Ruxiona.
 - **El Primero:** una capucha vacía con dos ojos encendidos y otro de oro en el pecho. Flota.
 
-## [0.142.0] — 2027-01-01 — Las formas de raza, con su cuerpo (#365)
+## [0.141.1] — 2027-01-01 — Las formas de raza, con su cuerpo (#365)
 
 **Todavía no se ven en el juego:** siguen saliendo los animales de Minecraft hasta que se enganchen. [Cómo son y cómo se enganchan](docs/blockbench/FORMAS.md).
 
@@ -1452,7 +1520,7 @@ Se prepara todo antes de construir. **No cambia nada del juego.**
 - **Guion completo** (`docs/GUION-HISTORIA.md`): Examen, mafias y talismán en 10 capítulos, Greed Island con 6 zonas,
   el Palacio, y el renacer con habilidad nata.
 - **Plan de trabajo** (`docs/PLAN-NUEVA-ERA.md`): arreglos, ficha, arco 2, mundo, Palacio, modelos y pantallas.
-- **Ficha nueva** (`docs/DISENO-ATRIBUTOS-FICHA.md`): 6 atributos entrenables, hexágono, puntos y comparación con el
+- **Ficha nueva** (`docs/archivados/DISENO-ATRIBUTOS-FICHA.md`): 6 atributos entrenables, hexágono, puntos y comparación con el
   enemigo, con boceto.
 - **Seguimiento** (`docs/SEGUIMIENTO.md`): estado de cada tarea, lo que falta por probar y diario. Obligatorio en
   cada PR (`AGENTS.md` y plantilla de PR).
@@ -1588,7 +1656,7 @@ Arranca el rework de la dimensión Pórpora. Primer paso: los **enemigos** (prer
   spawn. Añadidos a los **spawners del bioma de Pórpora** (spawn natural) + **huevos** en la pestaña
   creativa + nombres **ES/EN**.
 - Texturas **provisionales** (reusan skins existentes) hasta tener arte propio.
-- Plan completo del rework en `docs/DISENO-PORPORA.md`. Siguiente: **terreno** (montañas/bosques/minas).
+- Plan completo del rework en `docs/archivados/DISENO-PORPORA.md`. Siguiente: **terreno** (montañas/bosques/minas).
 
 ## [0.51.2] — 2026-07-09 — Maus: efectos reales (Puño certero + Manto elemental)
 
@@ -1667,7 +1735,7 @@ Los **"default mejorado"** de cada tipo (rareza 🔵 rara), reutilizando los efe
 
 ## [0.49.8] — 2026-07-09 — Mau (1ª tanda · A): infraestructura de rareza + UI de colección
 
-Primer paso de la ampliación de Maus (plan completo en `docs/DISENO-MAU.md`).
+Primer paso de la ampliación de Maus (plan completo en `docs/archivados/DISENO-MAU.md`).
 
 - **Enum `MauRarity`** (común 🟢 / rara 🔵 / épica 🟣) y registro con rareza en `MauRegistry`
   (`register(..., rarity, ...)` + `rarityOf(id)`), retrocompatible con lo existente.
@@ -2680,7 +2748,7 @@ sistema de Nen: el **sistema de casteo/activación de técnicas**.
 
 ## [0.31.20] — 2026-06-14 — Documento de diseño de Hatsus (hoja de ruta del rework)
 
-- Nuevo `docs/HATSU_DESIGN.md`: ficha de las 54 técnicas (propósito, efecto actual, estado,
+- Nuevo `docs/archivados/HATSU_DESIGN.md`: ficha de las 54 técnicas (propósito, efecto actual, estado,
   identidad visual a añadir) agrupadas por tipo de Nen, + plan de rework por tandas. Conclusión
   de la revisión: las 54 funcionan mecánicamente; el trabajo pendiente es **visual** (animaciones,
   proyectiles y sonidos únicos), no mecánico.

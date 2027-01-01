@@ -18,6 +18,7 @@ public final class NenPacketHandler {
                 SyncNenDataPacket.CODEC,
                 SyncNenDataPacket::handleClient);
 
+        registrar.playToClient(ChargeCutPacket.TYPE, ChargeCutPacket.CODEC, ChargeCutPacket::handleClient);
         registrar.playToClient(BeastViewPacket.TYPE, BeastViewPacket.CODEC, BeastViewPacket::handleClient);
         registrar.playToServer(BeastActionPacket.TYPE, BeastActionPacket.CODEC, BeastActionPacket::handleServer);
         registrar.playToClient(ClanViewPacket.TYPE, ClanViewPacket.CODEC, ClanViewPacket::handleClient);
@@ -36,6 +37,9 @@ public final class NenPacketHandler {
         registrar.playToServer(FusionActionPacket.TYPE, FusionActionPacket.CODEC, FusionActionPacket::handleServer);
         registrar.playToClient(FormSyncPacket.TYPE, FormSyncPacket.CODEC, FormSyncPacket::handleClient);
         registrar.playToClient(FormLookPacket.TYPE, FormLookPacket.CODEC, FormLookPacket::handleClient);
+        registrar.playToClient(OpenTrickPacket.TYPE, OpenTrickPacket.CODEC, OpenTrickPacket::handleClient);
+        registrar.playToServer(PickTrickPacket.TYPE, PickTrickPacket.CODEC, PickTrickPacket::handleServer);
+        registrar.playToClient(HostLookPacket.TYPE, HostLookPacket.CODEC, HostLookPacket::handleClient);
         registrar.playToClient(FormSignPacket.TYPE, FormSignPacket.CODEC, FormSignPacket::handleClient);
         registrar.playToServer(FormActionPacket.TYPE, FormActionPacket.CODEC, FormActionPacket::handleServer);
         registrar.playToClient(AuraLookPacket.TYPE, AuraLookPacket.CODEC, AuraLookPacket::handleClient);
@@ -74,9 +78,12 @@ public final class NenPacketHandler {
         registrar.playToClient(SpeechPacket.TYPE, SpeechPacket.CODEC, SpeechPacket::handleClient);
         registrar.playToClient(SpeechLogPacket.TYPE, SpeechLogPacket.CODEC, SpeechLogPacket::handleClient);
         registrar.playToClient(WatchersPacket.TYPE, WatchersPacket.CODEC, WatchersPacket::handleClient);
+        registrar.playToClient(NodesPacket.TYPE, NodesPacket.CODEC, NodesPacket::handleClient);
+        registrar.playToClient(SeriesPacket.TYPE, SeriesPacket.CODEC, SeriesPacket::handleClient);
+        registrar.playToServer(SeriesBeatPacket.TYPE, SeriesBeatPacket.CODEC, SeriesBeatPacket::handleServer);
         registrar.playToClient(WindPacket.TYPE, WindPacket.CODEC, WindPacket::handleClient);
         registrar.playToClient(RebornPacket.TYPE, RebornPacket.CODEC, RebornPacket::handleClient);
-        registrar.playToServer(InnateChoicePacket.TYPE, InnateChoicePacket.CODEC, InnateChoicePacket::handleServer);
+        registrar.playToServer(RecallPacket.TYPE, RecallPacket.CODEC, RecallPacket::handleServer);
         registrar.playToServer(InnateUsePacket.TYPE, InnateUsePacket.CODEC, InnateUsePacket::handleServer);
         registrar.playToClient(OpenIslandMapPacket.TYPE, OpenIslandMapPacket.CODEC, OpenIslandMapPacket::handleClient);
         registrar.playToServer(IslandMapActionPacket.TYPE, IslandMapActionPacket.CODEC, IslandMapActionPacket::handleServer);
@@ -328,6 +335,8 @@ public final class NenPacketHandler {
                 CastPosePacket.TYPE,
                 CastPosePacket.CODEC,
                 CastPosePacket::handleClient);
+        registrar.playToClient(MistPacket.TYPE, MistPacket.CODEC, MistPacket::handleClient);
+        registrar.playToServer(PickShapePacket.TYPE, PickShapePacket.CODEC, PickShapePacket::handleServer);
         registrar.playToClient(HatsuHitPacket.TYPE, HatsuHitPacket.CODEC, HatsuHitPacket::handleClient);
 
         registrar.playToClient(OpenPlotPagePacket.TYPE, OpenPlotPagePacket.CODEC, OpenPlotPagePacket::handleClient);

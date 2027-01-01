@@ -2,7 +2,7 @@
 // Sale de: hatsu/techniques/PrincipianteHatsu.java · jajanken_rock
 // Va en:   hatsu/techniques/<Rango>Hatsu.java, dentro de register()
 // Guía:    docs/AMPLIAR-EL-MOD.md. Lo marcado con ◆ se cambia. Esto no se compila: está para copiarlo.
-// Se carga, así que hay que decidir si choca: hatsu/clash/Clashing.java.
+// Se carga, así que hay que decidir si choca: .clash(…) o .noClash() en su ficha, hatsu/HatsuSheets.java.
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.HatsuLook;

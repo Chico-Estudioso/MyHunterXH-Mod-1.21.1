@@ -1,8 +1,10 @@
 package com.myhunterxh.hatsu;
 
+import com.myhunterxh.foe.Minds;
 import com.myhunterxh.nen.in.InHandler;
 import com.myhunterxh.nen.in.Unseen;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.hatsu.inner.Pulse;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -40,12 +42,12 @@ public final class HatsuCasting {
         switch (tech.castMode()) {
             case CHANNELED -> {
                 boolean hidden = InHandler.hidesHeld(player, cap, tech, elapsed);
-                float cost = channelCost(cap, tech) * com.myhunterxh.nen.innate.Innate.costMult(player, cap, tech) * (hidden ? InHandler.costMult() : 1.0F);
+                float cost = channelCost(cap, tech) * (hidden ? InHandler.costMult() : 1.0F);
                 if (cap.getCurrentAura() < cost) { endChannel(player, cap, tech, elapsed); return; }
                 if (cost > 0.0F) cap.consumeAura(cost, false);
+                if (elapsed == 0) Minds.launching(player, tech.id(), hidden);
                 boolean keepGoing;
-                HatsuTechnique.beginCast(HatsuTechnique.powerOf(cap, tech)
-                        * com.myhunterxh.nen.innate.Innate.damageMult(player, cap, tech), tech.id()); // canalizada pega con lo mismo que las demás
+                HatsuTechnique.beginCast(HatsuTechnique.powerOf(cap, tech), tech.id()); // canalizada pega con lo mismo que las demás
                 try {
                     keepGoing = Unseen.during(hidden ? player : null, () -> tech.onChannelTick(player, cap, elapsed));
                 } finally {
@@ -96,15 +98,16 @@ public final class HatsuCasting {
     private static void complete(ServerPlayer player, INenCapability cap, HatsuTechnique tech) {
         NenType type = cap.getNenType();
         int mastery = HatsuMastery.level(cap, tech.id());
-        var innate = com.myhunterxh.nen.innate.Innate.boost(player, cap, tech);
-        float cost = tech.realCost(cap) * innate.cost();
+        boolean onBeat = Pulse.isOnBeat(player, tech);
+        float cost = onBeat ? 0.0F : tech.realCost(cap);
         boolean executed = false, clashed = false, hidden = cap.getCurrentAura() >= cost && InHandler.hides(player, cap, tech, cost);
 
         if (cap.getCurrentAura() >= cost) {
             BooleanSupplier land = () -> {
+                Minds.launching(player, tech.id(), hidden);
                 HatsuTechnique.beginCast(HatsuMastery.damageMult(mastery)
                         * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.damageMult(cap, tech.id())
-                        * HatsuTechnique.auraScale(cap.getMaxAura()) * innate.damage(), tech.id());
+                        * HatsuTechnique.auraScale(cap.getMaxAura()) * Pulse.power(onBeat), tech.id());
                 HatsuTechnique.beginPrimeCheck(com.myhunterxh.hatsu.TwoStep.isArmed(player, cap, tech.id()));
                 try {
                     return Unseen.during(hidden ? player : null, () -> tech.execute(player, cap));
@@ -116,6 +119,7 @@ public final class HatsuCasting {
             executed = clashed || land.getAsBoolean();
             if (executed) {
                 cap.consumeAura(cost, false);
+                if (onBeat) Pulse.landed(player);
                 // Técnicas en dos tiempos ("en espera"): el toque de armado no aplica cooldown todavía.
                 boolean primed = !clashed && (HatsuTechnique.consumePrimed() || tech.isPrimedAfterCast(player, cap));
                 if (primed) {
@@ -127,7 +131,6 @@ public final class HatsuCasting {
                 }
                 reward(player, cap, tech);
                 if (!primed) com.myhunterxh.nen.system.HunterAttributes.onHatsuCast(player, cap, cost);
-                com.myhunterxh.nen.innate.Innate.afterCast(player, cap, innate);
                 payOaths(player, cap, tech);
             }
         }

@@ -111,8 +111,9 @@ se queda en la mitad. A quien se le ha leído el aura le entra un 25 % más.
 enemigo por punto de aura; menos si además controla o alcanza a muchos.
 
 ## 6. Jefes de Greed Island (`Bosses`, `boss/fight/`)
-Vida = `(100 + rango×80 + nivel×5) × perfil × hpMult`. `nivel` es el del jugador, con 20 como mínimo (`boss_fight.min_level`), y
-`perfil` el del personaje: Illumi 1,2 · Hisoka 1,5 · Razor 1,6 · Pouf 1,4 · Uvogin 2,7 · Neferpitou 2,3 · Meruem 3,0. El daño es
+Vida = `(100 + rango×80 + nivel×5) × perfil × hpMult`. `nivel` es el del jugador, y no baja del de cada jefe: Illumi 39 · Hisoka 40 · Razor 42 · Pouf 44 ·
+Uvogin 46 · Neferpitou 48 · Meruem 50 (`Bosses`). Es un poco menos de lo que se suele llevar al llegar a cada uno, así que a quien va a su hora no le cambia nada.
+En la Fila y en los combates con otras reglas el mínimo sigue siendo 20 (`boss_fight.min_level`). `perfil` es el del personaje: Illumi 1,2 · Hisoka 1,5 · Razor 1,6 · Pouf 1,4 · Uvogin 2,7 · Neferpitou 2,3 · Meruem 3,0. El daño es
 fijo por jefe y cada ataque lo multiplica.
 
 | Jefe | Rango | hpMult isla / plena potencia | Daño isla / plena potencia | XP | Jenny |
@@ -124,6 +125,11 @@ fijo por jefe y cada ataque lo multiplica.
 | Uvogin | Maestro | 0,80 / 1,30 | 8,5 / 9,5 | 600 / 1800 | 900 / 2700 |
 | Neferpitou | Maestro | 0,95 / 1,35 | 8 / 9 | 800 / 2400 | 1200 / 3600 |
 | Meruem | Maestro | 1,10 / 1,45 | 8 / 9,5 | 1200 / 3600 | 2000 / 6000 |
+
+**No se llega a ellos sin progresar.** La carta de Illumi se fabrica con casi nada y vencerle da la llave de la isla, así que con netherita encantada se podía ir
+a por él a nivel 5 y saltarse medio mod: unos 53 golpes de espada, sin que se te pidiera nada. Ahora solo contesta a quien es ★3 o ya se ha ganado la isla, y no
+baja de su nivel. Las líneas `EQUIPO` de la CI dicen, para cada jefe, los golpes de espada que aguanta y lo que quita el suyo con diamante, con netherita
+encantada, y a nivel 5 con netherita encantada.
 
 **Su aura para casi todo.** El 80 % del daño mientras pelea, el 70 % recién terminado un ataque y el 50 % aturdido
 (`boss_fight.aura_guard`, `open_guard`, `stagger_guard`). O sea: pegar en la abertura rinde ×1,5 y con el jefe aturdido ×2,5.
@@ -297,8 +303,34 @@ recompra las cartas a una cuarta parte, así que nunca se gana dinero comprando 
 Suben **un nivel por cada cinco tuyos** desde que empiezan a salir. Su vida crece con `nivel^0,4`: deprisa al principio y luego casi nada,
 así que tu fuerza los deja atrás. Se miden al empezar la pelea, y al renacer vuelven a empezar.
 
-**Medido en la CI** (`FoeTests`, líneas `ENEMIGO`): golpes de espada que aguantan · parte de tu vida que quita uno suyo. Tú, en Ten y con los
-seis atributos a tu nivel: hierro hasta el 12, diamante hasta el 39 y netherita después, sin encantar.
+**Los que nacen con Nen y salen sueltos van aparte** (`foe_growth.loose`, desde #366): **dos niveles por cada cinco tuyos**, ×1,1 de vida, ×1,2 de
+golpe y solo la mitad de su Ten perdonada. Es la curva D de [`PROPUESTA-DIFICULTAD.md`](docs/PROPUESTA-DIFICULTAD.md), la que eligió el autor. Los cinco nuevos llevan
+su propio ritmo (`foe_growth.own`): 0,4 niveles por cada uno tuyo el que despierta contigo, y 0,5 los demás.
+
+**Los que salen sueltos, en cuentas** (`curva.py`; 🔀 sin medir en la CI): golpes de espada que aguantan · parte de tu vida que quita uno suyo. Tú, en Ten y
+con los seis atributos a tu nivel: hierro hasta el 12, diamante hasta el 39 y netherita después, sin encantar.
+
+| Enemigo | Su nivel | Tú 1 | Tú 12 | Tú 23 | Tú 39 | Tú 62 | Tú 100 |
+|---|---|---|---|---|---|---|---|
+| Delincuente con Nen | 3 → 43 | 4 · 12,1 % | 6 · 12,0 % | 5 · 6,2 % | 6 · 5,5 % | 5 · 5,9 % | 7 · 6,3 % |
+| El que despierta contigo | 10 → 50 | 2 · 8,7 % | 3 · 18,6 % | 3 · 7,6 % | 3 · 6,2 % | 4 · 6,2 % | 3 · 6,1 % |
+| Asesino a Sueldo | 11 → 46 | — | 6 · 11,4 % | 6 · 5,2 % | 5 · 4,7 % | 7 · 4,7 % | 6 · 4,7 % |
+| Miembro Púrpura | 8 → 43 | — | 5 · 13,4 % | 4 · 6,1 % | 5 · 5,8 % | 4 · 6,1 % | 5 · 6,2 % |
+| Veterano de la mafia | 15 → 59 | — | 8 · 12,3 % | 6 · 5,9 % | 6 · 5,1 % | 7 · 5,3 % | 6 · 5,4 % |
+| Cazador Renegado | 21 → 52 | — | — | 8 · 6,5 % | 7 · 5,3 % | 9 · 5,3 % | 8 · 5,0 % |
+| Mercenario de Élite | 23 → 54 | — | — | 9 · 7,8 % | 8 · 6,2 % | 10 · 6,2 % | 9 · 5,7 % |
+| El del escudo, sin él | 23 → 62 | — | — | 8 · 9,3 % | 11 · 8,0 % | 9 · 8,3 % | 8 · 8,3 % |
+| Guardia Real | 38 → 62 | — | — | — | 16 · 7,4 % | 12 · 6,7 % | 10 · 5,9 % |
+| El que te persigue | 36 → 67 | — | — | — | 17 · 6,0 % | 13 · 6,0 % | 11 · 5,8 % |
+| Tirador | 36 → 67 | — | — | — | 13 · 5,3 % | 11 · 5,3 % | 9 · 5,1 % |
+
+- **El escudo** aguanta el 40 % de su vida máxima, cubre 140 grados y gira 3 por tick. Roto, 16 ticks parado y 60 al descubierto (`knacks.shield`).
+- **Despertar** son 24 ticks sin defensa (`knacks.wakes`). **El rastro** se sigue hasta 48 bloques, y se pierde con 60 ticks de Zetsu lejos o a cubierto (`knacks.chase`).
+- **Dan 1 de experiencia por nivel suyo**; los demás, 0,5.
+- **La calle se retira:** de los Matones, Mafiosos y Guardias sueltos deja de salir el 25 % con ★1, el 50 % con ★2 y el 75 % desde ★3 (`spawn.street_fade`).
+- **Una pelea entera** la mide `LooseTests` en las líneas `SUELTO`: cuánto dura y qué parte de la vida quita. Todavía no ha pasado por la CI.
+
+**Los de la calle en cualquier sitio, y los demás cuando los pone un campamento, un suceso o una trama. Medido en la CI** (líneas `ENEMIGO` de antes de #366), con lo mismo:
 
 | Enemigo | Su nivel | Tú 1 | Tú 12 | Tú 23 | Tú 39 | Tú 62 | Tú 100 |
 |---|---|---|---|---|---|---|---|
@@ -314,10 +346,11 @@ seis atributos a tu nivel: hierro hasta el 12, diamante hasta el 39 y netherita 
 | Guardia Real | 38 → 50 | — | — | — | 15 · 6,1 % | 11 · 4,9 % | 9 · 3,6 % |
 
 - **El Nen** lo despiertan al nivel 12 suyo (`awaken_level`): el Matón, cuando tú llegas al 54.
-- **La regla**: los del principio caen de un golpe a nivel 100; los que ya salen fuertes, no. `FoeTests` falla si se rompe.
+- **La regla**: los de la calle caen de un golpe a nivel 100, y los sueltos que nacen con Nen aguantan de 5 a 10. `FoeTests` falla si se rompe.
 - **En Pórpora manda la zona** (§11): solo crecen para quien le saca más de 20 niveles.
 - No crecen los de la historia ni los de un combate de jefe.
 - Los números de partida están en `ModWorldNpcs` y son los que tiene a su nivel de salida.
+- La tabla mide los golpes que llegan. A quien les saca más de 25 niveles, además, no le llegan todos: los reflejos, en §41.
 
 ## 14. Ritmo de la progresión
 Llegar a nivel 100 pide 39.204 de experiencia; a ★1, 484.
@@ -425,7 +458,7 @@ Jenny, y cualquier comerciante los compra por 300.
 
 ## 16. Los minerales del renacer (`prestige/`, sección `prestige` en `NenConfig`)
 **Volver a renacer** pide los siete jefes vencidos otra vez, ★5 (40.000 de experiencia) y una pieza: A, S, S y SS, siempre de una especie que no se haya
-ofrecido. Por el techo de §15, una A sale de presas de nivel 45, una S de 65 y una SS de 85. La habilidad nata gana un punto por cada renacer desde el segundo.
+ofrecido. Por el techo de §15, una A sale de presas de nivel 45, una S de 65 y una SS de 85.
 
 **Cuánto hay.** Medio mundo tiene veta (`vein_chance` 0,5 por trozo de 16×16), y cada una da de 3 a 5. **Cuánto se gasta**: 12, 12, 16, 16 y 20 en los dos
 objetos de cada mineral, y 2 por grado y pieza en el temple. Un equipo entero (cuatro armaduras y un arma) son 10 más de cada uno. Entre 6 y 8 vetas por mineral.
@@ -652,18 +685,16 @@ Cuesta de 45 (una carta) a 900 (el aura sin luz). Todos los títulos y colores q
 La Fila entera, así y sin haber entrenado ningún atributo, sale entre 11 y 15 minutos según los favores: plata o bronce. El oro pide usar lo que
 se tiene. Uvogin sigue siendo quien más pega: su golpe grande quita un 70 % a quien no ha entrenado Resistencia.
 
-## 21. Las natas nuevas y lo que deja cada renacer (`nen/innate/`, `prestige/Keepsake`)
-Las cifras van de lo que da el dial sin puntos a lo que da con tres. Son de partida: las pruebas de la CI comprueban que se aplican, **no que estén equilibradas**.
+## 21. Recordar, abrirse y lo que deja cada renacer (`nen/innate/Recall`, `prestige/Keepsake`)
+Hasta el 2027-01-01 se ganaba una habilidad nata. Ya no hay: cada renacer da una de estas dos cosas, y ninguna sube el daño.
 
-| Nata | Dial 1 | Dial 2 | Dial 3 | Recarga | Lo que la frena |
-|---|---|---|---|---|---|
-| **Ojos encendidos** | Dura 12–27 s | Lo ajeno pega +5–20 % | Gasta 18–6 % de vida máxima | 120 s | Se acumula hasta el 50 % y no vuelve hasta el amanecer |
-| **Mano ladrona** | Roba por debajo del 25–55 % de vida | Lo robado cuesta el 150–105 % | Deja sin Nen 4–10 s | La de la técnica, y 20 s como poco | Una sola a la vez. Ni a instructores ni a quien no tiene Nen |
-| **Hilo de vida** | Cura un 10–25 % | Alcanza 6–12 bloques | Un nudo cada 12–6 min | 40 s | Cuesta el 12 % del aura máxima. El nudo no actúa en combates de jefe |
-| **Sangre de asesino** | Golpe sin ser visto +40–100 % | Lo malo dura 25–70 % menos | Se esconde 3–6 s | 60 s | Un golpe: en cuanto te ven, se acabó. A un jefe hay que esconderse antes |
+| Qué se elige | Qué cambia | Hasta dónde |
+|---|---|---|
+| **Recordar** un Hatsu | Se sabe desde su estrella (al momento, ★2 o ★3), con los usos que tenía | Uno por renacer |
+| **Abrirse** a un tipo vecino | Lanzar sus Hatsus cuesta ×1 en vez de ×1,5 | Dos tipos, que son los vecinos que hay |
 
-- **Ojos encendidos no sube el techo.** Una técnica del tipo opuesto cuesta 2,5 veces: encendidos cuesta lo normal. Lo propio ni se abarata ni pega más.
-- **El golpe sin ser visto** multiplica ese golpe y ninguno más. Un enemigo cualquiera deja de contar en cuanto te tiene por objetivo.
+- **Lo recordado no salta el rango.** Un Hatsu de Maestro no responde hasta ★3, que es cuando se puede aprender. Lo que ahorra es encontrar a quien lo enseña y volver a dominarlo.
+- **El tipo abierto no cambia** lo que cuesta aprender, ni a quién se alcanza, ni la distancia en el Creador.
 - **El segundo uso de Shu** solo entra en herramientas. En espada, arco, tridente y maza sumaría daño, y por eso no está.
 - Todo lo demás que deja un renacer es aspecto.
 
@@ -677,7 +708,7 @@ Todo está en la sección `quimera` de la configuración. Son de partida.
 | Lente de plata | +50 % de alcance del En |
 | Té de jazmín | Meditar ×2, con el mismo tope diario |
 | Gominola | 2 usos de Shu por cada uno |
-| Venda | Un paso menos en el hexágono: ×2,5 pasa a ×2, ×2 a ×1,5 y ×1,5 a ×1. Nunca por debajo de lo propio, ni con Ojos encendidos |
+| Venda | Un paso menos en el hexágono: ×2,5 pasa a ×2, ×2 a ×1,5 y ×1,5 a ×1. Nunca por debajo de lo propio. A un tipo abierto no le hace falta |
 | Estatuas | 1.000, 3.000 y 8.000 Jenny |
 | Seda de regalo | 4 de vínculo. Lo que más le gusta da 5 |
 | Calamidad despierta | Hay que aguantar un 40 % más, quita un 35 % más y va todo el rato como al final |
@@ -882,7 +913,7 @@ Medido en la CI (`HappeningTests`, líneas `SUCESO`), con el equipo que se lleva
 
 ## 30. Alguien de tu clan va contigo
 
-Diseño: [`docs/DISENO-ACOMPANANTE.md`](docs/DISENO-ACOMPANANTE.md). Los números, en `own_clan` de la configuración (`escort_*`).
+Diseño: [`docs/archivados/DISENO-ACOMPANANTE.md`](docs/archivados/DISENO-ACOMPANANTE.md). Los números, en `own_clan` de la configuración (`escort_*`).
 
 | | Sin entrenar | Los seis atributos a 100 |
 |---|---|---|
@@ -903,7 +934,7 @@ Medido en la CI (`EscortTests`, líneas `ESCOLTA`): entrenada al máximo y a niv
 
 ## 31. Los campamentos y el aura de un grupo
 
-Diseño: [`docs/DISENO-ESCUADRONES.md`](docs/DISENO-ESCUADRONES.md). Los números, en `squads` de la configuración.
+Diseño: [`docs/archivados/DISENO-ESCUADRONES.md`](docs/archivados/DISENO-ESCUADRONES.md). Los números, en `squads` de la configuración.
 
 | | |
 |---|---|
@@ -930,7 +961,7 @@ El color dice la verdad: en «pan comido» y «favorable» se gana hasta sin esq
 
 ## 32. Los sitios con guardia
 
-Diseño: [`docs/DISENO-LUGARES.md`](docs/DISENO-LUGARES.md). Los números, en `grounds`; la pelea y el botín, en `squads`.
+Diseño: [`docs/archivados/DISENO-LUGARES.md`](docs/archivados/DISENO-LUGARES.md). Los números, en `grounds`; la pelea y el botín, en `squads`.
 
 | | |
 |---|---|
@@ -1141,6 +1172,8 @@ La alarma sube 20 por segundo mientras te ven, y 40 a menos de seis bloques: gri
 
 **Enemigos enormes** (`giants`). Kolumflower tiene 1200 de vida y 25 más por nivel; PilarDeath, 1400 y 20 más. Cerrados, un golpe tuyo les quita como mucho un 4 % de la vida; abiertos, un 10 %, y un 16 % si se abren del todo. Quieto se cae en 37 y 55 s, con 13 golpes; jugando bien se ganan en 54 y 70 s. La tabla, en [`DISENO-GIGANTES.md`](docs/DISENO-GIGANTES.md#lo-medido).
 
+**En el Palacio** (`rebirth.first_*`). A la flor del primer renacer no se le baja del 40 %, y cerrada no le entra nada. Se deja pegar 30 s, o 12 golpes si llegan antes y han pasado 10 s. Cada vez que bebe te deja como mucho con la mitad de la vida, y luego con un cuarto, y da 7 s para curarse. Si te pilla en Ren, no te quita nada. PilarDeath pelea con sus números de siempre.
+
 ## 38. Los Hatsus de la aldea
 
 Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#los-seis-de-la-aldea-en-el-juego). Los números, en `race.village`.
@@ -1197,6 +1230,56 @@ Medido en la CI (líneas `FORMA` y `ORIGEN`). Las cuatro formas de viaje no pele
 - **El Armazón pegaba de más.** La primera vez, abrir el pecho en cuanto se podía y volver a su cuerpo hacía un 124 %: salía a cuenta transformarse solo para el rayo. Se han bajado sus cinco golpes.
 - **Rampage gana contra varios.** Los mollogones del clic, el abanico y agarrar dan a más de uno, y cada enemigo que cae alarga la forma. Contra uno solo, pelea peor que su dueño a propósito.
 - **Quien te sigue en la visión** aguanta 31 segundos a nivel 45. Ahí se cuenta una historia: no es un combate para perder.
+
+## 41. Rivales que piensan (`foe/`, secciones `minds`, `reflex` y `head` en `NenConfig`)
+
+Diseño: [`docs/DISENO-RIVALES.md`](docs/DISENO-RIVALES.md). La regla es que **saber más no es pegar más**: lo que hace un rival por una costumbre es en vez de su golpe y en vez de su técnica.
+
+| | |
+|---|---|
+| Darse cuenta de que cargas | 12 ticks con poco nivel, 7 desde el 60 |
+| Contesta | El 65 % de las veces. El mismo, cada 6 s; entre todos, uno cada 1,5 s |
+| Espera después su técnica | 3 s |
+| Corta | 10 ticks de gesto. Pega ×0,6 |
+| Choca, si no chocas tú | 46 ticks, y los 14 últimos con la línea marcada. Pega ×1,5 |
+| Quien dispara | Lo que contesta quita la mitad |
+| Se le cae lo que junta | Con un golpe del 6 % de su vida |
+| Se aparta | Por debajo del 35 % de su vida. Vuelve con el 60 % o a los 8 s |
+| Su doble | 8 s |
+| Se cansa | A la tercera seguida. La cuarta la esquiva durante 28 ticks |
+| A la cabeza | El 16 % de arriba. Pega ×1,25 |
+
+Medido en la CI, de media en cuatro vueltas. El del Cazador de Élite es de una sola, con el último arreglo.
+
+| Quién, y a qué nivel juegas | Quita por segundo antes | Ahora | Cargas que corta |
+|---|---|---|---|
+| Matón, 62 | 1,5 % | 1,5 % | 1 de 31 |
+| Mercenario de Élite, 30 | 6,2 % | 5,9 % | 10 de 31 |
+| Cazador de Élite, 30 | 1,7 % | 2,2 % | 9 de 31 |
+| Guardia Real, 45 | 7,7 % | 6,7 % | 9 de 31 |
+| Asesino a Sueldo, 15 | 8,2 % | 7,0 % | Ninguna |
+| La Arteria, 30 | 4,6 % | 4,4 % | 10 de 31 |
+
+Sale de las líneas `COSTUMBRE` con «antes quitaba». Cada uno se pasa 75 s delante de alguien quieto que carga sin parar, primero como eran antes y luego con lo que sabe. `RivalTests` falla si alguno quita un cuarto más que antes.
+
+**El Cazador de Élite es el único que quita algo más.** Dispara, y a esa distancia falla más de la mitad de las flechas; lo que contesta no falla nunca a quien está quieto. Por eso quien dispara contesta con la mitad.
+
+| Lo demás de las líneas `COSTUMBRE` | |
+|---|---|
+| La carga se corta, de lejos y de cerca | A los 29 ticks, y quita el 3 %. A los 21, y el 6 % |
+| Lo que suelta si no chocas, quieto | Del 2 al 5 %. Apartándose, nada |
+| Perder un choque contra él | El 6 %. Si lo ganas, pierdes lo mismo y él cae |
+| Con cuánta vida vuelve si se le deja | El 63 %, a los 5,5 s. Con el Gyo se le encuentra antes, con el 30 % |
+| El golpe escondido, quieto | El 3 %. Andando, nada |
+| Cuánto tarda cada uno de los siete en contestar | Meruem, 7 ticks. Illumi, Hisoka, Razor y Neferpitou, 8 o 9. Uvogin, de 8 a 15. Pouf, en esta prueba no llegó a hacerlo |
+
+**Reflejos.** Los golpes que ni te rozan van del 0 % con 25 niveles de ventaja al 85 % con 60. Lo medido, de las líneas `REFLEJOS`, a nivel 90:
+
+| Quién | Por la cuenta | Medido |
+|---|---|---|
+| Matón | 85 % | Del 82 al 85 % |
+| Guardia Real | 41 % | Del 41 al 45 % |
+| Un Matón de la historia | 0 % | 0 % |
 
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).

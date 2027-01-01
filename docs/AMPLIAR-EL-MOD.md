@@ -9,6 +9,7 @@ Qué se toca para añadir algo a este mod, en qué orden y quién avisa si te de
 | Un gesto del jugador | [`Gesto.py`](../art_templates/plantillas/Gesto.py) | [3](#3-un-gesto) |
 | Una carta | Una línea y un método | [4](#4-una-carta) |
 | Un sonido | Una línea y una función | [5](#5-un-sonido) |
+| Un enemigo corriente, o cambiarle los números | Las cuentas de [`curva.py`](../art_templates/balance/curva.py) | [6](#6-la-dificultad-de-los-enemigos) |
 
 ## Cómo se trabaja
 
@@ -66,21 +67,36 @@ Decide cinco cosas y enséñaselas al autor:
 | # | Qué decides | Dónde | Quién avisa si falta |
 |---|---|---|---|
 | 1 | Qué hace, aura, recarga y aura de aprenderlo | `hatsu/techniques/<Rango>Hatsu.java`, dentro de `register()` | No existe |
-| 2 | Quién lo enseña | `hatsu/umbrella/HatsuUmbrellas.java`, `build()` | `MentorTests.everyHatsuCanBeLearned` |
-| 3 | El gesto al lanzarlo | `hatsu/CastFocus.java`, su `put(…)` | `AttributeTests.everyTechniqueHasAPose` |
-| 4 | Con qué choca, si se carga o se conjura | `hatsu/clash/Clashing.java`: `REACH` o `NEVER` | `ClashTests.everyChargedOneIsDecided` |
-| 5 | De qué elemento es | `hatsu/element/Elements.java`: `TECHNIQUES` u `OWN` | **Nadie** |
-| 6 | Qué herida deja al cazar | `hunt/Wounds.java`, `TECHNIQUES` | **Nadie** |
-| 7 | Si no toca a nadie | `nen/in/InHandler.java`, `PLAIN` | `HatsuTests.everyTechniqueWorks`, tanto si sobra como si falta |
-| 8 | Cómo se comprueba | `gametest/HatsuTests.java`, `TRIALS` | La misma: «no tiene prueba» |
-| 9 | Nombre, qué hace, para qué sirve y cómo se usa | `lang/es_es.json` y `en_us.json`: `hatsu.myhunterxh.<id>`, `.desc`, `.use` y `.howto` | **Nadie** |
-| 10 | El icono, 32×32 | `textures/gui/hatsu/<id>.png`, con su función en `art_templates/hatsu_icons/generar.py` | `ServerSmokeTests.everyTechniqueHasIcon` |
-| 11 | Cómo se ve | `client/hatsu/<Nombre>Fx.java`, su línea en `client/hatsu/Looks.java` y otra en `READY`, de `hatsu/HatsuLook.java` | `ServerSmokeTests.hatsuLooksMatch`, **solo si está en una lista y no en la otra** |
-| 12 | La ficha y el ensayo de su dibujo | `art_templates/hatsus/hatsus.json` | `python3 art_templates/hatsus/ficha.py`, a mano |
-| 13 | Sus fotos | `client/dev/ClientCheck.java`, una línea `look(…)` | **Nadie** |
-| 14 | Los papeles | Su fila en `HATSU_MECHANICS.md`, `CHANGELOG.md` y [`SEGUIMIENTO.md`](SEGUIMIENTO.md) | **Nadie** |
+| 2 | **Su ficha: todo lo demás que el juego sabe de él** | Una línea en `hatsu/HatsuSheets.java`, [dentro de quien lo enseña](#la-ficha) | `AttributeTests.everyTechniqueHasAPose`, si no está |
+| 3 | Cómo se comprueba | `gametest/HatsuTests.java`, `TRIALS` | La misma: «no tiene prueba» |
+| 4 | Nombre, qué hace, para qué sirve y cómo se usa | `lang/es_es.json` y `en_us.json`: `hatsu.myhunterxh.<id>`, `.desc`, `.use` y `.howto` | **Nadie** |
+| 5 | El icono, 32×32 | `textures/gui/hatsu/<id>.png`, con su función en `art_templates/hatsu_icons/generar.py` | `ServerSmokeTests.everyTechniqueHasIcon` |
+| 6 | Cómo se ve | `client/hatsu/<Nombre>Fx.java` y su línea en `client/hatsu/Looks.java`. Al ponerlo se quita `.undrawn()` de su ficha | `ServerSmokeTests.hatsuLooksMatch`, si no dicen lo mismo |
+| 7 | La ficha y el ensayo de su dibujo | `art_templates/hatsus/hatsus.json` | `python3 art_templates/hatsus/ficha.py`, a mano |
+| 8 | Sus fotos | `client/dev/ClientCheck.java`, una línea `look(…)` | **Nadie** |
+| 9 | Los papeles | Una lámina con los iconos, `hatsu_icons/lamina.py`. Su fila en `HATSU_MECHANICS.md`, `CHANGELOG.md` y [`SEGUIMIENTO.md`](SEGUIMIENTO.md) | **Nadie** |
 
 **Sale solo:** equiparlo, la barra, el árbol, su página del Libro, las mejoras de la rama y la voz al lanzarlo (va por el tipo).
+
+### La ficha
+
+Antes eran siete listas en siete archivos. Ahora es una línea, y las listas salen de ella:
+
+```java
+is("jajanken_rock", ROCK).wound(Wound.BLUNT).element(Element.GOLPE).clash(6)
+```
+
+| Se escribe | Qué dice | Quién avisa |
+|---|---|---|
+| `is("<id>", GESTO)` | [El gesto al lanzarlo](#el-gesto). Es lo único que llevan todas | `AttributeTests.everyTechniqueHasAPose` |
+| `.again(GESTO)` | El del segundo toque, si no es el mismo | **Nadie** |
+| `.element(Element.…)` o `.ownElement()` | De qué está hecho, o que es el de quien lo lanza | **Nadie** |
+| `.wound(Wound.…)` | Qué herida deja al cazar. Sin esto, de aura | **Nadie** |
+| `.clash(bloques)` o `.noClash()` | Si se carga o se conjura, con cuánto choca o que no choca | `ClashTests.everyChargedOneIsDecided` |
+| `.alone()` | Solo te toca a ti: esconderlo con In no sirve | `HatsuTests.everyTechniqueWorks`, si sobra y si falta |
+| `.undrawn()` | Todavía no tiene su dibujo | `ServerSmokeTests.hatsuLooksMatch` |
+
+**Va dentro del `teaches(…)` de quien lo enseña**, en el orden en que se aprende. Los de nacimiento y los de la aldea no los enseña nadie: van en `birth(…)`.
 
 ### Escribirlo
 
@@ -93,16 +109,18 @@ Decide cinco cosas y enséñaselas al autor:
 
 ### Quién lo enseña
 
-Una sola lista: la de su rama, en `HatsuUmbrellas.def`. De ahí la sacan también el Libro, el Teléfono y quien le roba una técnica. La primera de la lista es la raíz: viene al abrir la rama. Las demás cuelgan de ella: piden usarla y vínculo, y cada una más que la de antes. Todo lo que se pide sale de `mentor/Learning`.
+Una sola lista: la de su rama, su `teaches(…)` de `HatsuSheets`. De ahí la sacan también el Libro, el Teléfono y quien le roba una técnica. La primera de la lista es la raíz: viene al abrir la rama. Las demás cuelgan de ella: piden usarla y vínculo, y cada una más que la de antes. Todo lo que se pide sale de `mentor/Learning`.
 
 **Caben cuatro, y ocho instructores ya las tienen:** Killua, Leorio, Biscuit, Hisoka, Razor, Silva, Meruem y Ging. La cuarta pide 60 usos de la raíz y vínculo 45, y es la que puede regalar La Vena (`HatsuUmbrellas.isRare`).
 Para un Hatsu nuevo hay tres caminos, y elige el autor:
 
 | Camino | Qué cuesta |
 |---|---|
-| Ser la cuarta de quien tiene tres | Su línea en `HatsuUmbrellas`, y cambiar la cuenta en `MentorTests.eightTeachersHaveAFourth` |
+| Ser la cuarta de quien tiene tres | Su ficha, la última de esa rama, y cambiar la cuenta en `MentorTests.eightTeachersHaveAFourth` |
 | Cambiar una de las que ya enseña | Decidir qué pasa con quien ya sabía la otra |
 | Un instructor nuevo | `mentor/Teacher`, `registerMentor` y su perfil de combate en `ModEntities`, su rama, `story/Speaker`, `phone/Bestiary`, su piel, dónde vive y sus textos. Los suyos los mira `MentorTests.teachersHaveTheirWords` |
+
+**Si todavía no se sabe quién,** su ficha va en `waiting(…)`, al final de `HatsuSheets`: funciona y se prueba, pero jugando no sale. Se aprende con `/hxh hatsu learn <id>`.
 
 Una quinta no cabe: ni en `UmbrellaTreeScreen`, que tiene los sitios contados, ni en `TrainingScreen`.
 
@@ -112,9 +130,9 @@ Puede enseñar una de otro rango: Illumi enseña la Aguja Hipnótica, que es ava
 
 | | Cómo se decide |
 |---|---|
-| **Elemento** | Si moja, quema, hiela, envenena, sopla, electrocuta o golpea, se apunta. **Y tiene que dejarlo de verdad.** `HatsuTests` lo comprueba con agua, fuego y hielo; los demás, a ojo. Si no hace daño, llama a `Elements.touch`. Si es el de quien lo lanza, va en `OWN`. Más en [`DISENO-ELEMENTOS.md`](DISENO-ELEMENTOS.md) |
-| **Herida** | `BLADE` corta, `POINT` pincha, `BLUNT` golpea y `FIRE` quema. Sin apuntar cuenta como `AURA`, y al cazar no estropea lo que debería. La Bola de Nen es de aura a propósito |
-| **Choque** | `REACH`, si va de frente contra alguien: algo menos de lo que alcanza a media carga. `NEVER`, si cura, mejora, invoca o deja una zona. Más en [`DISENO-CHOQUE.md`](DISENO-CHOQUE.md) |
+| **Elemento** | Si moja, quema, hiela, envenena, sopla, electrocuta o golpea, va en su ficha, `.element(…)`. **Y tiene que dejarlo de verdad.** `HatsuTests` lo comprueba con agua, fuego y hielo; los demás, a ojo. Si no hace daño, llama a `Elements.touch`. Si es el de quien lo lanza, `.ownElement()`. Más en [`DISENO-ELEMENTOS.md`](archivados/DISENO-ELEMENTOS.md) |
+| **Herida** | `.wound(…)`: `BLADE` corta, `POINT` pincha, `BLUNT` golpea y `FIRE` quema. Sin decirlo cuenta como `AURA`, y al cazar no estropea lo que debería. La Bola de Nen es de aura a propósito |
+| **Choque** | `.clash(bloques)`, si va de frente contra alguien: algo menos de lo que alcanza a media carga. `.noClash()`, si cura, mejora, invoca o deja una zona. Más en [`DISENO-CHOQUE.md`](archivados/DISENO-CHOQUE.md) |
 
 ### El gesto
 
@@ -125,7 +143,7 @@ Elige uno de `CastFocus` por dónde se junta la energía: el puño (`FIST`), una
 Lo cuenta entero [`RECETA-HATSUS.md`](blockbench/RECETA-HATSUS.md), con sus plantillas. Aquí solo lo que toca al código:
 
 - **El golpe se avisa** con `HatsuLook.blow(p, id())…send()`, o con `drawnAs` si es un proyectil. Uno que se mantiene manda un `.pulse()` por golpe: a los 1,5 segundos sin ninguno, su dibujo se apaga.
-- **`HatsuLook.before(…)` es solo para quien tiene lo 3D apagado.** Mientras no tenga su línea en `Looks` y en `READY`, no se ve nada: ni dibujo, ni esas chispas.
+- **`HatsuLook.before(…)` es solo para quien tiene lo 3D apagado.** Mientras su ficha diga `.undrawn()`, no se ve nada: ni dibujo, ni esas chispas.
 - **Se enseña al autor antes de meterlo.**
 
 ### Su prueba
@@ -169,7 +187,7 @@ Es el que trae una raza. Pide lo mismo, con estos cambios:
 |---|---|
 | **La técnica** | Su clase en `race/birth/`, que hereda de `BirthHatsu`, y su línea en `Births.register` |
 | **Los números** | En `NenConfig`, con los demás `birth…`. La recarga, en `rest()` |
-| **Quién lo enseña** | Nadie. No va en `HatsuUmbrellas` |
+| **Quién lo enseña** | Nadie. Su ficha va en `birth(…)`, al final de `HatsuSheets` |
 | **Textos** | Uno más: `birth.myhunterxh.<id>.price`, lo que se paga. Aquí sí avisa `BirthTests.everyRaceIsBornWithOne` |
 
 **El de la aldea** es igual, pero hereda de `VillageHatsu`, va en la segunda lista de `Births.register` y sus números están en `race.village`. No se despierta solo: lo da `Births.teach`. Lo que tiene que hacer y lo que no se prueba en `VillageTests`.
@@ -223,7 +241,7 @@ La postura de quien juega al lanzar algo. Hay dos clases: **cargado**, que se ag
 | 1 | El nombre, y si es rápido, su tick | `hatsu/CastFocus.java`, **el último** | No existe. Que vaya el último, **nadie** |
 | 2 | Cómo se mueve el cuerpo | `art_templates/player_animations/generar.py`: `add` o `quick` | `AttributeTests.everyTechniqueHasAPose` |
 | 3 | Cómo se mueven los brazos en primera persona | El mismo archivo: `fadd` o `fquick` | La misma |
-| 4 | Quién lo usa | `put` o `mau`, en `CastFocus`; o `CastAnim.release` desde donde se lance | **Nadie** |
+| 4 | Quién lo usa | Una ficha de `HatsuSheets`, o `mau` en `CastFocus`; o `CastAnim.release` desde donde se lance | **Nadie** |
 | 5 | Si sigue la mirada | `client/pose/PlayerPoser.java`. Por defecto, sí | **Nadie** |
 | 6 | Dónde se junta la energía | `client/pose/CastEnergyLayer.java` y `FirstPersonCast.java`. Por defecto, en la mano principal | **Nadie** |
 | 7 | Dónde se hincha el aura | `client/aura/AuraBody.java`, `held`, y `FirstPersonAura.java`, `size`. Por defecto, igual | **Nadie** |
@@ -268,6 +286,31 @@ Que haga lo que dice se prueba en `CardTests.cardsDoWhatTheySay`: añade ahí la
 | 4 | Su subtítulo | `subtitles.myhunterxh.<id>`, en los dos idiomas |
 
 Se toca con `ModSounds.play`. **Hecho desde cero y en mono**: nada de audio de otros. Un Hatsu no suele necesitar uno: suena con los de Minecraft, que se dicen en `cues()` de su dibujo.
+
+---
+
+## 6. La dificultad de los enemigos
+
+Antes de tocar un número de los enemigos corrientes, mira qué le pasa a la curva entera. Son segundos y no hace falta abrir el juego:
+
+```
+python3 art_templates/balance/curva.py                         cuánta vida cuesta un encuentro a cada nivel: lo que hay (D) y las otras tres
+python3 art_templates/balance/curva.py enemigo <id>            uno solo, de nivel 1 a 100
+python3 art_templates/balance/curva.py calibrar <registro>     lo compara con lo que midió la CI
+python3 art_templates/balance/curva.py dibujar                 rehace las gráficas
+```
+
+- **Lee los números del código** (`NenConfig`, `ModWorldNpcs` y las apariciones). Un cambio tuyo ya cuenta.
+- **Las fórmulas están copiadas.** Si cambias una de `CombatNenEvents`, `FoeGrowth`, `NenAttributes`, `NenCombatGoal`, `Reflex`, `Knack` o `Band`, cámbiala también ahí.
+- **Calibra antes de fiarte.** El registro es el del trabajo `build` de la CI: busca las líneas `ENEMIGO`, `SUELTO` y `ESCUADRON`. Las de los golpes tienen que salir iguales.
+- **Para probar una idea**, añade una línea a `CURVES`. Un enemigo nuevo se pone en `ModWorldNpcs` con su `npc_<id>.json`, y las cuentas ya lo ven.
+- **No sabe de Hatsus, de esquivar ni de costumbres**, ni de los jefes. Después manda la CI, y luego jugarlo.
+
+**Un enemigo corriente nuevo**, en este orden: su línea en `ModWorldNpcs` y su huevo en `ModItems` · `neoforge/biome_modifier/npc_<id>.json` · su aspecto, una función en
+`art_templates/foes/generar.py` · `foe/Habits` · `phone/Bestiary` · `hunt/PreyBook` · `events/NpcDropEvents` · los textos · su fila en `FoeTests`. `LooseTests` juega sola la pelea de todos los que salen sueltos. Si sube a
+su ritmo, `foe_growth.own`; si sabe algo que nadie más, una clase que hereda de `foe/Knack` y su línea en `Knack.of`.
+
+Salió de [`PROPUESTA-DIFICULTAD.md`](PROPUESTA-DIFICULTAD.md).
 
 ---
 

@@ -44,6 +44,9 @@ jobs:
       - name: Verificar la tabla de pruebas
         run: python3 .github/test_ci.py
 
+      - name: Modelos hechos y sin usar
+        run: python3 art_templates/modelos/sin_enganchar.py ci
+
       - name: Qué hay que probar
         id: que
         env:

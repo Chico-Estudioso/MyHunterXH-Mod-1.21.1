@@ -45,7 +45,7 @@ import java.util.UUID;
 
 /**
  * Los expedientes del Cazador: cuáles se pueden abrir, por dónde se va y lo que pagan. En un cartel se busca a alguien; aquí se sabe quién es, y lo que falta es
- * cómo se le gana. El diseño, en {@code docs/GUION-LA-FASE-QUE-QUITARON.md}.
+ * cómo se le gana. El diseño, en {@code docs/archivados/GUION-LA-FASE-QUE-QUITARON.md}.
  */
 @EventBusSubscriber(modid = MyHunterXH.MOD_ID)
 public final class Dossiers {

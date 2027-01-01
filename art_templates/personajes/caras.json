@@ -1,0 +1,390 @@
+[
+ [
+  "Enemigos nuevos (sin nombre)",
+  [
+   [
+    "despierta_contigo",
+    "El que despierta contigo"
+   ],
+   [
+    "veterano_mafia",
+    "Veterano de la mafia"
+   ],
+   [
+    "escudo_nen",
+    "El del escudo"
+   ],
+   [
+    "perseguidor_nen",
+    "El que te persigue"
+   ],
+   [
+    "tirador_nen",
+    "Tirador"
+   ]
+  ]
+ ],
+ [
+  "Cinco oficios con la misma cara",
+  [
+   [
+    "comerciante_ambulante",
+    "Comerciante Ambulante"
+   ],
+   [
+    "mercader_tematico",
+    "Mercader Temático"
+   ],
+   [
+    "mercado_negro",
+    "Mercader del Mercado Negro"
+   ],
+   [
+    "estudiante_medicina",
+    "Estudiante de Medicina"
+   ],
+   [
+    "periodista",
+    "Periodista"
+   ]
+  ]
+ ],
+ [
+  "La Caldera: cuatro caras para quince vecinos",
+  [
+   [
+    "caldera_obrero",
+    "Obrero de La Caldera"
+   ],
+   [
+    "caldera_vecina",
+    "Vecina de La Caldera"
+   ],
+   [
+    "caldera_remendada",
+    "Vecino con brazos nuevos"
+   ],
+   [
+    "caldera_automata",
+    "Primer autómata"
+   ]
+  ]
+ ],
+ [
+  "La aldea de los humanos",
+  [
+   [
+    "personaje/ala_guardia",
+    "Bilina"
+   ],
+   [
+    "personaje/ala_mayor",
+    "Ruxiona"
+   ],
+   [
+    "personaje/ala_gemelo",
+    "Un Grin"
+   ],
+   [
+    "personaje/ala_otro",
+    "El otro Grin"
+   ],
+   [
+    "personaje/ala_herrera",
+    "Kibara"
+   ],
+   [
+    "personaje/ala_huesped",
+    "Pablo"
+   ],
+   [
+    "personaje/ala_vecina",
+    "Vecina"
+   ],
+   [
+    "personaje/ala_vecino",
+    "Vecino"
+   ],
+   [
+    "personaje/ala_crio",
+    "Crío"
+   ]
+  ]
+ ],
+ [
+  "Quien te enseña cada profesión",
+  [
+   [
+    "personaje/vesna",
+    "Vispen"
+   ],
+   [
+    "personaje/abel",
+    "Mateo Yevia"
+   ],
+   [
+    "personaje/hugo",
+    "Estrada Eyeclown"
+   ],
+   [
+    "personaje/dalia",
+    "Luna Fall"
+   ],
+   [
+    "personaje/osvaldo_hoy",
+    "Lance El Vivo"
+   ],
+   [
+    "personaje/lazaro",
+    "Lázaro"
+   ]
+  ]
+ ],
+ [
+  "Cazarrecompensas",
+  [
+   [
+    "personaje/elio",
+    "Nero"
+   ],
+   [
+    "personaje/bruna",
+    "Masup"
+   ],
+   [
+    "personaje/teo",
+    "Reinycap"
+   ],
+   [
+    "personaje/aldana",
+    "Rusa"
+   ],
+   [
+    "personaje/mensajero",
+    "Quien lleva el sobre"
+   ],
+   [
+    "personaje/tinta",
+    "Tinta"
+   ],
+   [
+    "personaje/impresor",
+    "De la Imprenta"
+   ]
+  ]
+ ],
+ [
+  "Cazador",
+  [
+   [
+    "personaje/nadir",
+    "El 201"
+   ],
+   [
+    "personaje/ruth",
+    "Kit Amber"
+   ],
+   [
+    "personaje/kasimir",
+    "Kasimir Holt"
+   ],
+   [
+    "personaje/lia",
+    "Lía Sergon"
+   ],
+   [
+    "personaje/odile",
+    "Odile Maryetto"
+   ],
+   [
+    "personaje/ines",
+    "Risotto Vidal"
+   ]
+  ]
+ ],
+ [
+  "Buscador",
+  [
+   [
+    "personaje/nora",
+    "Nora Yostar"
+   ],
+   [
+    "personaje/elvira",
+    "Elvira Yostar"
+   ],
+   [
+    "personaje/nico",
+    "Nico"
+   ],
+   [
+    "personaje/lila",
+    "Lila"
+   ],
+   [
+    "personaje/fermin",
+    "Fermín"
+   ],
+   [
+    "personaje/clara",
+    "Clara"
+   ],
+   [
+    "personaje/julio",
+    "Julio"
+   ],
+   [
+    "personaje/baltasar",
+    "Basaltar"
+   ]
+  ]
+ ],
+ [
+  "Forajido",
+  [
+   [
+    "personaje/tino",
+    "Tino Luky"
+   ],
+   [
+    "personaje/magda",
+    "Magna Cantimplora"
+   ],
+   [
+    "personaje/ovidio",
+    "Bravinio Trote"
+   ],
+   [
+    "personaje/remedios",
+    "Kams Cepeda"
+   ],
+   [
+    "personaje/guardia",
+    "Guardia"
+   ],
+   [
+    "personaje/capo",
+    "Cabeza de familia"
+   ],
+   [
+    "personaje/funcionario",
+    "Funcionario"
+   ],
+   [
+    "personaje/ladron",
+    "Ladrón"
+   ],
+   [
+    "personaje/dueno",
+    "Su dueño"
+   ],
+   [
+    "personaje/perseguidor",
+    "Perseguidor"
+   ]
+  ]
+ ],
+ [
+  "Cazador de Tesoros",
+  [
+   [
+    "personaje/temprano",
+    "YaporAky"
+   ],
+   [
+    "personaje/simon",
+    "Simón Alba"
+   ],
+   [
+    "personaje/osvaldo",
+    "Lance El Vivo"
+   ]
+  ]
+ ],
+ [
+  "Médico",
+  [
+   [
+    "personaje/mina",
+    "Mina"
+   ],
+   [
+    "personaje/genaro",
+    "Crimson"
+   ],
+   [
+    "personaje/tomasa",
+    "Tomasa"
+   ],
+   [
+    "personaje/rita",
+    "Rita"
+   ],
+   [
+    "personaje/celia",
+    "Celia"
+   ],
+   [
+    "personaje/bartolo",
+    "Bartolo"
+   ],
+   [
+    "personaje/pura",
+    "Pura"
+   ],
+   [
+    "personaje/eusebio",
+    "Eusebio"
+   ]
+  ]
+ ],
+ [
+  "Expedientes",
+  [
+   [
+    "personaje/pell",
+    "Dorian Pell"
+   ],
+   [
+    "personaje/oscos",
+    "Mirta Oscos"
+   ],
+   [
+    "personaje/haze",
+    "Corvin Geits"
+   ],
+   [
+    "personaje/bruno",
+    "Bruno Blue"
+   ],
+   [
+    "personaje/blas",
+    "Blas Blue"
+   ],
+   [
+    "personaje/benito",
+    "Benito Blue"
+   ],
+   [
+    "personaje/roen",
+    "Iris Bronze"
+   ],
+   [
+    "personaje/merk",
+    "Lucio Merk"
+   ],
+   [
+    "personaje/segunda",
+    "Bi Dueto"
+   ],
+   [
+    "personaje/testigo",
+    "Superviviente"
+   ],
+   [
+    "personaje/maton",
+    "Matón"
+   ]
+  ]
+ ]
+]

@@ -4,12 +4,13 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.boss.BossArena;
 import com.myhunterxh.boss.fight.BossBrain;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.fusion.Fusions;
 import com.myhunterxh.hatsu.CastAnim;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.custom.HatsuLookup;
-import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.hatsu.strike.Series;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.in.InHandler;
 import com.myhunterxh.network.ChargedHatsuPacket;
@@ -66,8 +67,11 @@ public final class Clashes {
 
     private Clashes() {}
 
-    /** ¿Está trabado? Ni lanza, ni pega, ni le pegan. */
-    public static boolean holds(@Nullable Entity e) { return e != null && !BY.isEmpty() && BY.containsKey(e.getUUID()); }
+    /** ¿Está trabado, o en mitad de una serie a compás? Ni lanza ni pega otra cosa. */
+    public static boolean holds(@Nullable Entity e) { return isLocked(e) || Series.holds(e); }
+
+    /** ¿Está en un choque? Además, no le pegan. */
+    private static boolean isLocked(@Nullable Entity e) { return e != null && !BY.isEmpty() && BY.containsKey(e.getUUID()); }
 
     // ── Empezar ───────────────────────────────────────────────────────────────
 
@@ -108,7 +112,7 @@ public final class Clashes {
             }
         }
         BossBrain boss = BossArena.brainOf(foe);
-        return boss != null ? new Side.Boss(boss) : new Side.Rival((NenMentor) foe);
+        return boss != null ? new Side.Boss(boss) : foe instanceof NenMentor m ? new Side.Rival(m) : new Side.Foe((AbstractNenNpc) foe);
     }
 
     /** Con quién chocaría si lo soltara ahora, o null. */
@@ -125,6 +129,7 @@ public final class Clashes {
     /** ¿Está él soltando algo contra {@code p}? */
     private static boolean answers(LivingEntity e, ServerPlayer p) {
         if (e instanceof NenMentor m) return m.isCharging() && m.getTarget() == p && !holds(m);
+        if (e instanceof AbstractNenNpc foe) return foe.mind().isGathering() && foe.getTarget() == p && !holds(foe);
         if (!(e instanceof ServerPlayer o) || !NenConfig.COMMON.clashPlayers.get() || !isFree(o) || !Parties.canFight(p, o) || !p.canHarmPlayer(o) || !o.canHarmPlayer(p)
                 || o.isSpectator() || o.getAbilities().invulnerable || p.getAbilities().invulnerable) return false;
         HatsuTechnique his = charging(o);
@@ -211,7 +216,7 @@ public final class Clashes {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onIncoming(final LivingIncomingDamageEvent event) {
-        if (holds(event.getEntity()) && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) event.setCanceled(true);
+        if (isLocked(event.getEntity()) && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) event.setCanceled(true);
     }
 
     @SubscribeEvent

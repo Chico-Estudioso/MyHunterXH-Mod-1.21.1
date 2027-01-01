@@ -15,6 +15,10 @@ public final class Hatsus {
         com.myhunterxh.hatsu.techniques.AvanzadoHatsu.register();
         com.myhunterxh.hatsu.techniques.MaestroHatsu.register();
         com.myhunterxh.hatsu.techniques.ExtraHatsu.register();
+        com.myhunterxh.hatsu.techniques.StrikeHatsu.register();
+        com.myhunterxh.hatsu.techniques.MatterHatsu.register();
+        com.myhunterxh.hatsu.techniques.TrickHatsu.register();
+        com.myhunterxh.hatsu.techniques.InnerHatsu.register();
         com.myhunterxh.race.birth.Births.register();
     }
 }

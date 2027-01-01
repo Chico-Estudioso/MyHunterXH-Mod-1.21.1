@@ -26,15 +26,13 @@ Los **nombres** ya los ha repasado: [`NOMBRES.md`](NOMBRES.md).
 
 ## 2. El bloque grande
 
-Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres familias están decididos, y escritos en **[`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md)**. Quedan cinco cosas por hablar:
+Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres familias están decididos, y escritos en **[`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md)**. Queda por hablar:
 
 | | Pregunta | Lo que haría |
 |---|---|---|
-| **BG1** | [Las fichas de los tutores nuevos](DISENO-BLOQUE-GRANDE.md#las-fichas). ¿Cuáles quitas o cambias? | Las que hay |
-| **BG2** | ¿Cómo conoces a los dieciocho instructores de ahora? | Te traigo la lista, con un sitio y un encargo para cada uno |
-| **BG3** | Las Manos de asesino de los Zoldyck y la nata «Sangre de asesino» hacen casi lo mismo | Quitarle a la nata lo de desaparecer, y dejarle lo de aguantar venenos y rayos |
-| **BG4** | La hoja de la mano y la nata «Mano ladrona» roban técnicas las dos | Que convivan: la hoja es una sola y cuesta lo normal; la nata cambia cuantas veces quieras y cuesta más aura |
 | **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
+| **BG6** | Quién lleva el **Arma con voluntad** y cómo se consigue. Es historia | Está hecha y no sale de ningún sitio. Espera a que lo digas |
+| **DF4** | Cómo se llaman los cinco enemigos nuevos, y quiénes son | Están hechos con el nombre de su papel. Se rellenan en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md#2-los-cinco-enemigos-nuevos) |
 
 ## 3. La tercera opción al acabar una trama ✅
 
@@ -46,15 +44,16 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 | | Qué se eligió | Dónde |
 |---|---|---|
-| **D3–D8** | La habilidad nata mezcla núcleo y ajustes, los seis atributos, el nombre «el Primero», la defensa baja de quien no entrena, el Ojo de Aura es el talismán, y a las personas se las registra | [Plan](PLAN-NUEVA-ERA.md#lo-que-necesito-que-decidas) |
-| **D10–D12** | Cinco prestigios con cinco minerales y cinco regiones, lo estudiado se queda al renacer, y los nombres | [Caza y prestigio](DISENO-CAZA-Y-PRESTIGIO.md#por-confirmar) |
-| **D13–D15** | Los nombres de Tizne, Caribdis y Nana, el fruto vale para siempre, y qué técnica aguanta cada distrito | [Continente Oscuro](DISENO-CONTINENTE-OSCURO.md#por-confirmar) |
-| **D18–D20** | El nombre de Lo Olvidado, al caer solo se pierde la racha, y los colores de aura con ceniza | [Lo Olvidado](DISENO-SIN-NOMBRE.md) |
-| **D21** | Las cuatro natas nuevas y lo que deja cada renacer | [Razas y prestigio](DISENO-RAZAS-Y-PRESTIGIO.md) |
-| **D22–D23** | Una estatua ahorra los usos que falten, y un solo preparado a la vez | [Ciencia Quimera](DISENO-CIENCIA-QUIMERA.md) |
-| **D24–D27** | Sergon renació antes que el Primero, el cuarto renacer pide acabar el acto, el Primero se llama **Iven**, y contestar a Sergon solo cambia un título | [Segunda Muralla](DISENO-SEGUNDA-MURALLA.md) |
+| **D4–D8** | Los seis atributos, el nombre «el Primero», la defensa baja de quien no entrena, el Ojo de Aura es el talismán, y a las personas se las registra | [Plan](PLAN-NUEVA-ERA.md#lo-que-necesito-que-decidas) |
+| **D10–D12** | Cinco prestigios con cinco minerales y cinco regiones, lo estudiado se queda al renacer, y los nombres | [Caza y prestigio](archivados/DISENO-CAZA-Y-PRESTIGIO.md#por-confirmar) |
+| **D13–D15** | Los nombres de Tizne, Caribdis y Nana, el fruto vale para siempre, y qué técnica aguanta cada distrito | [Continente Oscuro](archivados/DISENO-CONTINENTE-OSCURO.md#por-confirmar) |
+| **D18–D20** | El nombre de Lo Olvidado, al caer solo se pierde la racha, y los colores de aura con ceniza | [Lo Olvidado](archivados/DISENO-SIN-NOMBRE.md) |
+| **D21** | Lo que deja cada renacer: títulos, auras, posturas y rastros | [Razas y prestigio](archivados/DISENO-RAZAS-Y-PRESTIGIO.md) |
+| **D22–D23** | Una estatua ahorra los usos que falten, y un solo preparado a la vez | [Ciencia Quimera](archivados/DISENO-CIENCIA-QUIMERA.md) |
+| **D24–D27** | Sergon renació antes que el Primero, el cuarto renacer pide acabar el acto, el Primero se llama **Iven**, y contestar a Sergon solo cambia un título | [Segunda Muralla](archivados/DISENO-SEGUNDA-MURALLA.md) |
 | **N1** | El Hatsu de nacimiento se duerme durante el reto del tercer acto, como todos los que no elegiste al renacer | [Las razas](DISENO-RAZAS.md#los-seis-de-nacimiento-en-el-juego) |
-| **I1–I4** | El In es para todos, el Gyo dura 8 s y tarda 10, los enemigos corrientes también esconden, y el doble es de dos tipos | [In y Gyo](DISENO-IN-GYO.md) |
+| **I1–I4** | El In es para todos, el Gyo dura 8 s y tarda 10, los enemigos corrientes también esconden, y el doble es de dos tipos | [In y Gyo](archivados/DISENO-IN-GYO.md) |
+| **Los Hatsus nuevos** | El octavo nodo cuesta tres días sin Nen, y la deuda espera en la historia, el Examen y los duelos. La niebla ciega también a tu grupo. La recarga de Mar abierto empieza cuando se acaba. Un corazón te levanta al morir cada cinco minutos. El Ritual vale con cualquier espada o hacha. Los tipos y rangos de los tres que eran natas | [Los veintiséis](HATSUS-NUEVOS.md) |
 
 ## 5. Sueltas
 
@@ -65,6 +64,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **¿Cuánto brillan los objetos en la mano?** | Por un fallo del taller, lo que brilla en los dieciséis primeros lo hace al máximo, hasta de noche: la llave, el Cuchillo de Nen, el agua de la Copa… Yo bajaría las piedras y el agua, y dejaría al máximo las pantallas. Mientras, se quedan como están |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
 | **Las nueve bestias** | Están en el juego y nadie las ha jugado. Al probarlas, decir si se pueden elegir ya al renacer. Hasta entonces, no |
+| **Tres frases de los caníbales** | «Tan'nin» parece una errata de «Tanin» (他人, los demás). La de «Kono sekai wa machigatte iru» no traía traducción y he puesto «El mundo está equivocado.». Y la de los números, creo que en la serie es «Sen hiku nana wa?». El japonés está como lo escribiste. [Las quince](GUION-ORIGEN.md#lo-que-dicen-los-caníbales-) |
 | **¿Porporoncho Sharp o Komonrra?** | La imagen de Porporoncho es una túnica verde y negra con capucha, y así se describe a Komonrra, que no ha llegado. Se ha hecho con el nombre de Porporoncho. Si estaban cambiadas, es cambiar el nombre |
 | **El libro de Milo Lucifer** | Lleva el libro de los Yevia y en su imagen no hay ninguno. Yo se lo pondría, atado a la muñeca |
 | **Las otras caras de la trama** | Vispen, Mateo, Estrada, Luna Fall y Lance salen también de jóvenes o de ahora, con su skin de antes, que ya no se parece a la nueva. ¿Mandas imagen o las saco yo de las nuevas? |
@@ -73,7 +73,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 ## 6. Los instructores
 
-Contestadas todas. El repaso entero, con sus notas y sus fallos: **[`REVISION-INSTRUCTORES.md`](REVISION-INSTRUCTORES.md)**. La última, el hueco del Especialista en Avanzado (**IN4**), lo llena «Dos en uno», de [los veinticuatro Hatsus nuevos](DISENO-BLOQUE-GRANDE.md#2--veinticuatro-hatsus).
+Contestadas todas. El repaso entero, con sus notas y sus fallos: **[`REVISION-INSTRUCTORES.md`](archivados/REVISION-INSTRUCTORES.md)**. La última, el hueco del Especialista en Avanzado (**IN4**), lo llena «Dos en uno», de [los veinticuatro Hatsus nuevos](DISENO-BLOQUE-GRANDE.md#2--veinticuatro-hatsus).
 
 ## 7. Las tres últimas tramas
 
@@ -81,28 +81,34 @@ Los argumentos los confirmaste tú; esto son detalles que puse yo. **Ya están e
 
 | Trama | Qué puse yo |
 |---|---|
-| **[Forajido](GUION-EL-NOMBRE.md)** | Quedarse el nombre da un golpe más al día; quemarlo, llevar siempre a los tres. Cuál compensa más está sin medir. A quien se lo queda le persigue alguien cada tres días |
-| **[Cazador de Tesoros](GUION-SIEMPRE-LLEGA-ANTES.md)** | Lance era amigo de quien hizo las tumbas, y lo olvidó: lo que se encierra en la caja, se olvida. Se insinúa algo de renacer. El tercer trozo del mapa sale de los cofres de campamentos y sitios con guardia |
-| **[Médico](GUION-LA-MISMA-CUENTA.md)** | Lázaro era quien decía en la ventanilla que no quedaban camas. Para cerrarle la técnica, tiene que querer él. El remedio de la última página es «Quedarse». Y el Invierno: arder quema la mitad, y mojarse da hambre |
+| **[Forajido](archivados/GUION-EL-NOMBRE.md)** | Quedarse el nombre da un golpe más al día; quemarlo, llevar siempre a los tres. Cuál compensa más está sin medir. A quien se lo queda le persigue alguien cada tres días |
+| **[Cazador de Tesoros](archivados/GUION-SIEMPRE-LLEGA-ANTES.md)** | Lance era amigo de quien hizo las tumbas, y lo olvidó: lo que se encierra en la caja, se olvida. Se insinúa algo de renacer. El tercer trozo del mapa sale de los cofres de campamentos y sitios con guardia |
+| **[Médico](archivados/GUION-LA-MISMA-CUENTA.md)** | Lázaro era quien decía en la ventanilla que no quedaban camas. Para cerrarle la técnica, tiene que querer él. El remedio de la última página es «Quedarse». Y el Invierno: arder quema la mitad, y mojarse da hambre |
 
 ## Cerradas hace poco
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
-- ✅ **El bloque grande y JV1 a JV8** (2027-01-01): todo lo decidido está en [`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md) y en [`PROPUESTA-FAMILIAS.md`](PROPUESTA-FAMILIAS.md). Se quitan los cinco sellos que protegían el terreno y la nata «Ojos encendidos».
+- ✅ **Renacer** (2027-01-01): se acaban las habilidades natas. En cada renacer eliges entre **recordar** un Hatsu, con lo que lo tenías dominado, o **abrirte** a un tipo de Nen vecino. Las siete de antes se reparten: [`DISENO-RENACER.md`](DISENO-RENACER.md).
+- ✅ **BG1, BG3 y BG4** (2027-01-01): los instructores nuevos, con sus nombres. Las Manos de asesino y la hoja de la mano se quedan como estaban pensadas.
+- ✅ **Sin subidones de poder** (2027-01-01): el reparto de fuerza de Hunter × Hunter ya está bien, y tocarlo sería un error. No habrá potenciadores ni transformaciones sueltas, y el Ojo de Aura se queda como está.
+- ✅ **DF1 a DF3** (2027-01-01): la curva D, con los cinco enemigos nuevos, y a nivel 100 los sueltos con Nen aguantan de 5 a 10 golpes. Hecho: [`PROPUESTA-DIFICULTAD.md`](PROPUESTA-DIFICULTAD.md). **Pendiente: nombres y lore de los cinco**, que el autor decide aparte. De momento llevan el de su papel.
+- ✅ **La dificultad, a mi criterio** (2027-01-01): que sea un mod medio difícil, donde saber mucho de Minecraft no baste para saltarse a un jefe. Lo hecho, en [`BALANCE.md`](../BALANCE.md) §6.
+- ✅ **El bloque grande y JV1 a JV8** (2027-01-01): todo lo decidido está en [`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md) y en [`PROPUESTA-FAMILIAS.md`](PROPUESTA-FAMILIAS.md). Se quitan los cinco sellos que protegían el terreno.
 - ✅ **O1 a O8** (2027-01-01): el guion de [`¿De dónde vengo?`](GUION-ORIGEN.md) vale entero, la voz habla en la visión y la aldea humana se llama **Cruelo**.
+- ✅ **BG2, IN5 a IN7** (2027-01-01): [la historia de los instructores](GUION-INSTRUCTORES.md). Un encargo de cada uno, los ocho asuntos tal cual, y lo de los Zoldyck y los Kurta se guarda para su linaje. **Y una regla para todo el mod:** lo que se pueda ir haciendo se pone como misión, para que nadie se quede sin saber qué toca.
 - ✅ **FO1 a FO5** (2027-01-01): [la forma de cada raza](DISENO-FORMAS.md). **Sin tecla nueva:** un botón «Evolución» en el menú de Hatsus, o mantener diez segundos la tecla de la bestia. El lobo y la orca llevan a alguien, cada una tiene su pega, Rampage se alarga y la forma se queda al renacer.
 - ✅ **Los nombres** (2027-01-01): los 41 que cambió el autor, en [`NOMBRES.md`](NOMBRES.md).
 - ✅ **ME10** (2026-12-31): dominar una técnica base cuenta los usos bien hechos, con tres grados, y son unas 7 u 8 horas buscando solo esa. Se ajusta cuando se juegue.
 - ✅ **MO3** (2026-12-31): los ocho Hatsus que no enseñaba nadie pasan a ser la cuarta técnica de un instructor: Paso Relámpago (Killua), Cadena de Rayo (Silva), Nova de Escarcha (Hisoka), Tormenta de Golpeos (Biscuit), Campo de Llamas (Razor), Lanza de Sangre (Leorio), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging). Hecho en #361.
-- ✅ **IN1 a IN3** (2026-12-31): se arregla todo lo de [`REVISION-INSTRUCTORES.md`](REVISION-INSTRUCTORES.md): los fallos, con Illumi a 2.000 Jenny, y que se entienda antes de elegir. Hecho en #361.
+- ✅ **IN1 a IN3** (2026-12-31): se arregla todo lo de [`REVISION-INSTRUCTORES.md`](archivados/REVISION-INSTRUCTORES.md): los fallos, con Illumi a 2.000 Jenny, y que se entienda antes de elegir. Hecho en #361.
 - ✅ **ME6 a ME9** (2026-12-31): entre personas **no** hay tope de media vida, y alguien muy superior puede tumbarte de un golpe. Con el Ko cargado el cuerpo se queda sin defensa, la parada vale contra enemigos corrientes, y solo cambian de postura los rivales de la propuesta.
 - ✅ **TR7** (2026-12-31): la tercera recompensa de una trama son 5 fichas de Gacha y un Vial de Aura Máxima, y 10 de afecto con tu pareja si ya hay vínculo.
 - ✅ **AN1–AN3, SH1–SH5, MO1, MO2 y ME1–ME5:** aprobado [`PROPUESTA-COMBATE-Y-MODULOS.md`](PROPUESTA-COMBATE-Y-MODULOS.md), en su orden. Las técnicas de *My Hero Academia* siguen apartadas.
 - ✅ **R4, R9, R10 y R11:** las aldeas escondidas, una forma por persona, gente en el Continente y los asaltos solo a la casa que se registra. En [`PROPUESTA-RAZAS-Y-MUNDO.md`](PROPUESTA-RAZAS-Y-MUNDO.md).
 - ✅ **L3 a L6:** la gente recuerda auras y no caras, tu clan te reconoce por el estandarte, las siluetas de lo que viene, y Mauro, seco y con guasa. La **L2**, el cebo, se vuelve a preguntar en la K2, porque ha cambiado de dueño.
 - ✅ **N1:** el Hatsu de nacimiento se duerme durante el reto del tercer acto.
-- ✅ **OF1 a OF7:** las seis profesiones, de una en una, y la trama de Cazarrecompensas como está en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md#la-trama).
+- ✅ **OF1 a OF7:** las seis profesiones, de una en una, y la trama de Cazarrecompensas como está en [`DISENO-PROFESIONES.md`](archivados/DISENO-PROFESIONES.md#la-trama).
 - ✅ **Otra túnica:** fabricar una segunda deja empezar otro dibujo.
 - ✅ **La Bola de Nen cargada:** entre personas pegará menos. Va con la ME5, que baja también la Resistencia solo entre personas.
 - ✅ **FL1 a FL4:** ya no hacen falta. La flor no va en Greed Island.

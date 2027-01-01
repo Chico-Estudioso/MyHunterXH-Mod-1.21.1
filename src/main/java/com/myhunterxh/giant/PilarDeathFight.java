@@ -22,7 +22,7 @@ import java.util.List;
  * PilarDeath. Cosido a su pilar, no le entra nada. Hace una postura con el cuerpo y espera la tuya: si es la misma, se le abre el pecho; si no, te cose al suelo.
  * A media vida deja de decir cuál es y pide varias seguidas.
  */
-final class PilarDeathFight extends GiantFight {
+public class PilarDeathFight extends GiantFight {
 
     private static final ParticleOptions THREAD = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.BONE_BLOCK.defaultBlockState());
     private static final List<Answer> POSES = List.of(Answer.TEN, Answer.REN, Answer.ZETSU, Answer.KEN, Answer.RYU);
@@ -40,6 +40,9 @@ final class PilarDeathFight extends GiantFight {
     @Nullable private Answer last;
 
     PilarDeathFight(ServerPlayer p, BlockPos center) { super(p, GiantKind.PILARDEATH, center); }
+
+    /** El que estaba dormido. */
+    protected PilarDeathFight(ServerPlayer p, GiantEntity asleep) { super(p, asleep); }
 
     @Override protected ParticleOptions dust() { return THREAD; }
 
@@ -111,7 +114,7 @@ final class PilarDeathFight extends GiantFight {
             NenControl.bind(p, cfg().giantSewnTicks.get());
             sound("entity.leash_knot.place", 3, 0.4F);
             for (int i = 0; i < 4; i++) thread(toward(i * 90, 3).add(0, 6, 0), p.position().add(0, 0.6, 0), THREAD);
-            p.displayClientMessage(Component.translatable("giant.myhunterxh.pilardeath.sewn", what.label(NenCapabilityProvider.get(p))), true);
+            p.displayClientMessage(Component.translatable("giant.myhunterxh.pilardeath.sewn", what.label()), true);
             rest(cfg().giantSewnTicks.get() + 10);
             return;
         }

@@ -386,7 +386,8 @@ public final class NenUI {
         float over = own == null ? 0 : Math.max(0, own.tall() * entity.getScale() - entity.getBbHeight());
         float tall = (y2 - y1) * 0.88F / Math.max(0.5F, entity.getBbHeight() + over);
         float wide = (x2 - x1) * 0.55F / Math.max(0.4F, entity.getBbWidth());
-        int scale = Math.max(8, (int) Math.min(tall, wide));
+        int least = entity.getBbHeight() > 8 ? 3 : 8; // los gigantes caben enteros
+        int scale = Math.max(least, (int) Math.min(tall, wide));
         return model(g, x1, y1 - spare, x2, y2 + spare, scale, scale * over / entity.getScale() / 2, faceX, faceY, entity);
     }
 

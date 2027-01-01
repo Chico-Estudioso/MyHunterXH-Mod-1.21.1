@@ -4,6 +4,7 @@ import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.ui.GuiActor;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.entity.AbstractNenNpc.Posture;
+import com.myhunterxh.giant.GiantKind;
 import com.myhunterxh.hunt.Grade;
 import com.myhunterxh.items.HuntGrade;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -11,6 +12,7 @@ import com.myhunterxh.network.PrestigeActionPacket;
 import com.myhunterxh.prestige.Mineral;
 import com.myhunterxh.prestige.Offering;
 import com.myhunterxh.prestige.PrestigeState;
+import com.myhunterxh.story.Speaker;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -18,19 +20,21 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.List;
 
-/** La ofrenda: a la izquierda, lo que llevas que le vale; a la derecha, el Primero, lo que pide y lo que cambia si se lo das. */
+/** La ofrenda: a la izquierda, lo que llevas que vale; a la derecha, a quién se le da, lo que pide y lo que cambia si se lo das. */
 public class OfferingScreen extends PickScreen {
 
     private static final int WHITE = 0xF2EAD0;
     private static final int STAGE_H = 92;
 
-    private final GuiActor first = new GuiActor().posed(Posture.SIT);
+    private final GuiActor actor = new GuiActor().posed(Posture.SIT);
+    /** PilarDeath no habla: lo que se lee lo dice la voz. */
+    private final boolean pillar = ClientNenData.localPlayer() != null && Offering.isForPillar(ClientNenData.localPlayer());
     private List<ItemStack> choices = List.of();
     /** Ofrecer pide confirmarlo: no tiene vuelta atrás. */
     private boolean sure;
 
     public OfferingScreen() {
-        super(Component.translatable("entity.myhunterxh.el_primero"));
+        super(ClientNenData.localPlayer() != null && Offering.isForPillar(ClientNenData.localPlayer()) ? Component.literal(Speaker.NOBODY) : Component.translatable("entity.myhunterxh.el_primero"));
     }
 
     private static Component tr(String key, Object... args) { return Component.translatable("prestige.myhunterxh.offer." + key, args); }
@@ -76,7 +80,7 @@ public class OfferingScreen extends PickScreen {
         INenCapability cap = ClientNenData.localPlayer();
         if (cap == null) return;
         int now = cap.innate().rebirths();
-        Grade asked = PrestigeState.asked(cap.innate());
+        Grade asked = PrestigeState.asked(cap);
         stage(g, x, y, w, STAGE_H, WHITE);
         NenUI.glow(g, x + w / 2, y + STAGE_H / 2 - 4, 34, WHITE, 90, 8);
         for (int k = 0; k < 3; k++) { // los escalones
@@ -84,7 +88,7 @@ public class OfferingScreen extends PickScreen {
             g.fill(x + w / 2 - half, top, x + w / 2 + half, top + 8, NenUI.lerp(0xFF4A4460, 0xFF2A2638, k / 2.0F));
             g.fill(x + w / 2 - half, top, x + w / 2 + half, top + 1, 0xFF6A6488);
         }
-        first.render(g, "el_primero", x + 50, y - 6, x + w - 50, y + STAGE_H - 4, mouseX, mouseY);
+        actor.render(g, pillar ? GiantKind.PILARDEATH.id : "el_primero", x + 50, pillar ? y + 1 : y - 6, x + w - 50, y + STAGE_H - 4, mouseX, mouseY);
         int ty = lines(g, tr("quote" + Math.max(1, Math.min(4, now))), x, y + STAGE_H + 6, w, 2, TEXT) + 4;
         if (asked == null) return;
         boolean piece = !choices.isEmpty(), rank = Offering.hasRank(cap);
@@ -96,7 +100,7 @@ public class OfferingScreen extends PickScreen {
             Component gain = tr("gain", Component.translatable(next.item().getDescriptionId()).withColor(next.color));
             g.drawString(this.font, gain, x + w - this.font.width(gain), ty, DIM, false);
         }
-        lines(g, tr("price"), x, ty + 12, w, 2, OFF);
+        lines(g, tr(pillar ? "price.pillar" : "price"), x, ty + 12, w, 2, OFF);
     }
 
     private int need(GuiGraphics g, Component text, boolean ok, int x, int y, int w) {
@@ -117,7 +121,7 @@ public class OfferingScreen extends PickScreen {
     protected List<Act> acts() {
         INenCapability cap = ClientNenData.localPlayer();
         boolean can = cap != null && !choices.isEmpty() && Offering.hasRank(cap);
-        return List.of(new Act(tr(sure ? "sure" : "give"), detailX(), top() + H - 27, detailW(), 19, can, () -> {
+        return List.of(new Act(tr(sure ? "sure" : pillar ? "give.pillar" : "give"), detailX(), top() + H - 27, detailW(), 19, can, () -> {
             if (!sure) {
                 sure = true;
                 return;

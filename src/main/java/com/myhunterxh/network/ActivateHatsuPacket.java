@@ -1,8 +1,8 @@
 package com.myhunterxh.network;
 
 import com.myhunterxh.MyHunterXH;
-import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.inner.Pulse;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.in.Unseen;
@@ -34,7 +34,7 @@ public record ActivateHatsuPacket(String techniqueId) implements CustomPacketPay
             if (tech == null || !cap.hasLearnedHatsu(payload.techniqueId)) return;
 
             if (com.myhunterxh.expedition.Vow.sleeps(cap, tech)) {
-                player.displayClientMessage(Component.translatable(com.myhunterxh.expedition.Vow.why(cap)), true);
+                player.displayClientMessage(com.myhunterxh.expedition.Vow.why(cap, tech), true);
                 return;
             }
             // Contrapartes del Hatsu propio: condiciones/juramentos que pueden bloquear el lanzamiento.
@@ -55,8 +55,8 @@ public record ActivateHatsuPacket(String techniqueId) implements CustomPacketPay
             int mastery = com.myhunterxh.hatsu.HatsuMastery.level(cap, payload.techniqueId);
             // El segundo toque no se cobra: el aura ya se pagó en el primero.
             boolean secondTap = com.myhunterxh.hatsu.TwoStep.isArmed(player, cap, payload.techniqueId);
-            var innate = com.myhunterxh.nen.innate.Innate.boost(player, cap, tech);
-            float cost = secondTap ? 0.0F : tech.realCost(cap) * innate.cost();
+            boolean onBeat = Pulse.isOnBeat(player, tech);
+            float cost = secondTap || onBeat ? 0.0F : tech.realCost(cap);
             if (cap.getCurrentAura() < cost) {
                 player.displayClientMessage(Component.translatable("nen.myhunterxh.fail.aura"), true);
                 return;
@@ -65,9 +65,10 @@ public record ActivateHatsuPacket(String techniqueId) implements CustomPacketPay
             // Lanzar con el aura apagada o en Zetsu la enciende.
             com.myhunterxh.nen.technique.Stances.wake(player, cap);
             boolean executed, hidden = com.myhunterxh.nen.in.InHandler.hides(player, cap, tech, cost);
+            com.myhunterxh.foe.Minds.launching(player, payload.techniqueId, hidden);
             HatsuTechnique.beginCast(com.myhunterxh.hatsu.HatsuMastery.damageMult(mastery)
                     * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.damageMult(cap, payload.techniqueId)
-                    * HatsuTechnique.auraScale(cap.getMaxAura()) * innate.damage(), payload.techniqueId);
+                    * HatsuTechnique.auraScale(cap.getMaxAura()) * Pulse.power(onBeat), payload.techniqueId);
             HatsuTechnique.beginPrimeCheck(com.myhunterxh.hatsu.TwoStep.isArmed(player, cap, payload.techniqueId));
             try {
                 executed = Unseen.during(hidden ? player : null, () -> tech.execute(player, cap));
@@ -76,6 +77,7 @@ public record ActivateHatsuPacket(String techniqueId) implements CustomPacketPay
             }
             if (executed) {
                 cap.consumeAura(cost, false);
+                if (onBeat) Pulse.landed(player);
                 // Técnicas en dos tiempos ("en espera"): el toque de armado NO aplica cooldown todavía
                 // (así el segundo toque no choca contra "En recarga"); solo el lanzamiento final lo hace.
                 boolean primed = HatsuTechnique.consumePrimed() || tech.isPrimedAfterCast(player, cap);
@@ -90,7 +92,6 @@ public record ActivateHatsuPacket(String techniqueId) implements CustomPacketPay
                 }
                 com.myhunterxh.hatsu.HatsuMastery.used(player, cap, tech);
                 if (!primed) com.myhunterxh.nen.system.HunterAttributes.onHatsuCast(player, cap, cost);
-                com.myhunterxh.nen.innate.Innate.afterCast(player, cap, innate);
                 com.myhunterxh.nen.system.NenXp.grantFromHatsu(cap);
                 HatsuTechnique.remember(cap, tech);
                 if (tech instanceof com.myhunterxh.hatsu.custom.CustomHatsuTechnique cht2) {

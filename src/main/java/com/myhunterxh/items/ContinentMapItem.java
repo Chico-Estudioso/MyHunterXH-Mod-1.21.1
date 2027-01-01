@@ -13,7 +13,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-/** El mapa del Primero: casi todo en blanco hasta que se recorre. */
+/** El mapa que se encuentra en el Palacio: casi todo en blanco hasta que se recorre. */
 public class ContinentMapItem extends Item {
 
     public ContinentMapItem(Properties properties) {

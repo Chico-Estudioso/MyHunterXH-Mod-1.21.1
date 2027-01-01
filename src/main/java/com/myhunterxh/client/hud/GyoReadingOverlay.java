@@ -2,10 +2,12 @@ package com.myhunterxh.client.hud;
 
 import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.ui.NenUI;
+import com.myhunterxh.foe.Habit;
 import com.myhunterxh.nen.HunterAttribute;
 import com.myhunterxh.nen.RivalSheet;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.system.HunterAttributes;
+import java.util.List;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -21,6 +23,8 @@ public final class GyoReadingOverlay implements LayeredDraw.Layer {
 
     private static final int W = 104;
     private static final int H = 104;
+    /** Lo que ocupa el renglón de lo que sabe hacer. */
+    private static final int KNOWS = 11;
     private static final int R = 24;
 
     static boolean isShown(Minecraft mc) {
@@ -42,7 +46,8 @@ public final class GyoReadingOverlay implements LayeredDraw.Layer {
         int x = right(g) - W;
         int y = top(g);
         int foeColor = foe.type() == null ? 0xFFFF4650 : 0xFF000000 | foe.type().getColor();
-        g.fill(x, y, x + W, y + H, 0xB00C0A12);
+        List<Habit> habits = Habit.read(foe.habits());
+        g.fill(x, y, x + W, y + H + (habits.isEmpty() ? 0 : KNOWS), 0xB00C0A12);
         g.fill(x, y, x + W, y + 1, foeColor);
 
         g.drawString(font, font.plainSubstrByWidth(foe.name().getString(), W - 8), x + 4, y + 4, 0xFFFFFFFF, false);
@@ -72,5 +77,14 @@ public final class GyoReadingOverlay implements LayeredDraw.Layer {
             g.drawString(font, label, tx, ty, foe.values()[i] < 0 ? 0xFF7A7A8E : 0xFFCED0DE, false);
         }
         g.drawCenteredString(font, Component.translatable(foe.verdict().key()), cx, y + H - 10, foe.verdict().getColor());
+        if (habits.isEmpty()) return;
+        String all = "";
+        for (Habit h : habits) all += (all.isEmpty() ? "" : " · ") + h.title().getString();
+        float fit = Math.min(1.0F, (W - 6.0F) / font.width(all));
+        g.pose().pushPose();
+        g.pose().translate(cx, y + H + 1, 0);
+        g.pose().scale(fit, fit, 1);
+        g.drawCenteredString(font, all, 0, 0, 0xFFFFD27A);
+        g.pose().popPose();
     }
 }

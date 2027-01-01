@@ -10,6 +10,7 @@ import com.myhunterxh.hatsu.custom.Teaching;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.network.ExpeditionSyncPacket;
 import com.myhunterxh.story.StoryChoices;
 import com.myhunterxh.story.StoryDialogue;
@@ -70,7 +71,7 @@ public final class ActFour {
     /** Una vez por segundo. */
     static void check(ServerPlayer p, INenCapability cap) {
         ExpeditionState state = cap.expedition();
-        if (!Districts.isActFour(cap) || !state.isOpen() || cap.innate().mustChoose() || state.hasSeen(ExpeditionState.SEEN_WALL)
+        if (!Districts.isActFour(cap) || !state.isOpen() || Recall.mustChoose(cap) || state.hasSeen(ExpeditionState.SEEN_WALL)
                 || cap.getHunterRank().ordinal() < HunterRank.STAR_1.ordinal() || StoryDialogue.isPlaying(p) || StoryEncounters.isFighting(p)) return;
         state.see(ExpeditionState.SEEN_WALL);
         ExpeditionSyncPacket.send(p);
@@ -269,7 +270,7 @@ public final class ActFour {
     // ── El Palacio ────────────────────────────────────────────────────────────
 
     /** ¿Lo espera el Primero por su nombre, y no por una ofrenda? */
-    public static boolean isAwaited(INenCapability cap) { return Districts.needsName(cap) && !cap.innate().mustChoose() && Bosses.allDefeated(cap); }
+    public static boolean isAwaited(INenCapability cap) { return Districts.needsName(cap) && !Recall.mustChoose(cap) && Bosses.allDefeated(cap); }
 
     /** El latido, cuando cae Meruem en el cuarto acto. */
     static List<String> pulse(INenCapability cap) {
@@ -311,7 +312,7 @@ public final class ActFour {
 
     private static boolean canReturn(ServerPlayer p) {
         INenCapability cap = NenCapabilityProvider.get(p);
-        return isAwaited(cap) && knowsName(cap) && p.isAlive() && PalaceStory.isBeforeFirst(p);
+        return isAwaited(cap) && knowsName(cap) && p.isAlive() && PalaceStory.isBeforeHost(p);
     }
 
     private static void offer(ServerPlayer p) {

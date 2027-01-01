@@ -32,7 +32,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
@@ -191,8 +190,7 @@ public final class PrincipianteHatsu {
                 LivingEntity worst = null;
                 float left = 1.0F;
                 for (LivingEntity e : p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(8.0),
-                        e -> e.isAlive() && !e.isSpectator() && (Aim.friend(p, e)
-                                || e instanceof Player && p.getLastHurtMob() != e && p.getLastHurtByMob() != e))) {
+                        e -> e.isAlive() && Aim.mends(p, e))) {
                     float share = e.getHealth() / e.getMaxHealth();
                     if (share < left) {
                         left = share;

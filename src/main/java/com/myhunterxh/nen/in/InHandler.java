@@ -6,6 +6,7 @@ import com.myhunterxh.entity.Boss;
 import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.entity.SmokeSoldierEntity;
 import com.myhunterxh.hatsu.Aim;
+import com.myhunterxh.hatsu.HatsuSheets;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -24,7 +25,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 /**
  * In: esconde el aura. Se prepara como el Ko y el siguiente Hatsu sale sin que se vea ({@link Unseen}). Cuesta más aura y luego hay que
@@ -35,9 +35,8 @@ public final class InHandler {
     /** Cuenta atrás para lanzar, recarga y Hatsu que se está manteniendo escondido: van entre las recargas del jugador, como el Ko. */
     public static final String WINDOW = "in_window", REST = "in_rest", HOLDING = "in_holding";
 
-    /** Los que solo te tocan a ti: escondidos o a la vista, da lo mismo. {@code HatsuTests} mira que no falte ni sobre ninguno. */
-    public static final Set<String> PLAIN = Set.of("blink_step", "burbuja", "cookie_heal", "copy_object", "doctor_blythe", "fake_double", "gallery_fake", "medical_nen",
-            "mollogones", "muscle_reinforce", "nen_barrier", "nen_regen_boost", "nen_shield", "nen_vision", "niebla_roja", "smoke_clone", "speed_burst", "terpsichora", "texture_surprise");
+    /** ¿Solo te toca a ti? Escondido o a la vista, da lo mismo. Lo dice su ficha, y {@code HatsuTests} mira que sea verdad. */
+    public static boolean isPlain(String technique) { return HatsuSheets.get(technique) instanceof HatsuSheets.Sheet sheet && sheet.isAlone(); }
 
     private static final int REACH = 32, HOLD = 72_000;
 
@@ -113,7 +112,7 @@ public final class InHandler {
 
     @Nullable
     private static String useless(ServerPlayer p, HatsuTechnique tech) {
-        if (PLAIN.contains(tech.id())) return "plain";
+        if (isPlain(tech.id())) return "plain";
         LivingEntity aimed = Aim.target(p, REACH);
         List<LivingEntity> foes = aimed != null ? List.of(aimed) : Aim.near(p.serverLevel(), p.position(), 12, p).stream().filter(Aim::hostile).toList();
         if (foes.isEmpty()) return null; // para una trampa no hace falta tener a nadie delante

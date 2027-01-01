@@ -3,7 +3,6 @@ package com.myhunterxh.client;
 import com.myhunterxh.common.registry.ModCapabilities;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.network.SyncNenDataPacket;
-import com.myhunterxh.nen.innate.Innate;
 import com.myhunterxh.prestige.Keepsake;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
@@ -44,7 +43,6 @@ public final class ClientNenData {
         cap.nameless().setTitle(look.title());
         cap.prestige().show(Keepsake.Slot.REST, Keepsake.byId(look.rest()));
         cap.prestige().show(Keepsake.Slot.TRAIL, Keepsake.byId(look.trail()));
-        cap.setHatsuCooldown(Innate.EYES, look.litEyes() ? Integer.MAX_VALUE : 0);
         com.myhunterxh.client.aura.AuraRenderer.told(look.entityId(), look.power(), look.fill());
         if (other instanceof net.minecraft.world.entity.player.Player player) player.refreshDisplayName();
     }

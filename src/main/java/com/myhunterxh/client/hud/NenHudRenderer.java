@@ -10,6 +10,7 @@ import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.NenTier;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.technique.GyoHandler;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -121,7 +122,7 @@ public final class NenHudRenderer implements LayeredDraw.Layer {
             int catColor = 0xFF000000 | (tech.category().getColor() & 0xFFFFFF);
             int cd = cap.getHatsuCooldown(id);
             // Se decide siempre con el coste real; el número que se lee lo es a partir de Control 30.
-            float cost = tech.realCost(cap) * com.myhunterxh.nen.innate.Innate.costMult(Minecraft.getInstance().player, cap, tech);
+            float cost = tech.realCost(cap);
             boolean readsCost = com.myhunterxh.nen.system.HunterAttributes.has(
                     cap, com.myhunterxh.nen.HunterAttribute.CONTROL, 1);
             boolean cheap = readsCost && com.myhunterxh.nen.system.HunterAttributes.isNextTechniqueCheap(cap);
@@ -134,6 +135,14 @@ public final class NenHudRenderer implements LayeredDraw.Layer {
             // icono + marco del color de la categoría (apagado si no se puede lanzar)
             boolean armed = NenCombatBar.isArmed(id);
             HatsuIcons.draw(g, tech, x + 2, y0 + 3);
+            com.myhunterxh.hatsu.matter.Shape shape = com.myhunterxh.hatsu.matter.Shape.chosen(cap, id);
+            if (shape != null) { // lo que lleva elegido, pequeño, en la esquina libre
+                g.pose().pushPose();
+                g.pose().translate(x + cw - 10, y0 + 1, -140);
+                g.pose().scale(0.56F, 0.56F, 1);
+                g.renderItem(shape.icon(), 0, 0);
+                g.pose().popPose();
+            }
             if (!ready && cd <= 0 && !armed) g.fill(x, y0, x + cw, y0 + chh, 0x99200008); // sin aura
             frame(g, x, y0, cw, chh, ready ? catColor : 0xFF44444E);
 
@@ -142,7 +151,7 @@ public final class NenHudRenderer implements LayeredDraw.Layer {
             boolean free = com.myhunterxh.hatsu.HatsuMastery.isFree(cap, id);
             String mark = birth == null || armed || free ? "" : birth.mark(cap);
             boolean both = !mark.isEmpty() && tech.costFor(type) > 0; // aura y algo más: cada cosa en su esquina
-            String costText = armed || free ? "0" : mark.isEmpty() || both ? String.valueOf((int) (readsCost ? cost : tech.costFor(type))) : mark;
+            String costText = armed || free ? "0" : mark.isEmpty() || both ? String.valueOf((int) (readsCost ? cost : tech.costFor(type) * Recall.costMult(cap, tech.type()))) : mark;
             g.drawString(font, costText, x + cw - font.width(costText) - 1,
                     y0 + chh - 9, armed || (both ? aura >= cost : paid) ? (cheap || free ? 0xFF8CFF9C : 0xFF9CD2FF) : 0xFFFF6060, true);
             if (both) g.drawString(font, mark, x + cw - font.width(mark) - 1, y0 + 1, birth.canPay(Minecraft.getInstance().player, cap) ? 0xFFFF9C9C : 0xFFFF6060, true);

@@ -3,6 +3,7 @@ package com.myhunterxh.story;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.items.ExamSheetItem;
 import com.myhunterxh.phone.Compass;
+import com.myhunterxh.story.palace.PalaceStory;
 import com.myhunterxh.story.underworld.UnderworldStory;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
@@ -96,6 +97,7 @@ public final class StoryEvents {
             Speech.forget(p);
             StoryChoices.clear(p);
             StoryPlaces.forget(p);
+            PalaceStory.forget(p);
             StoryGuide.forget(p);
         }
     }
@@ -108,6 +110,7 @@ public final class StoryEvents {
         Speech.forgetAll();
         StoryChoices.clearAll();
         StoryPlaces.forgetAll();
+        PalaceStory.forgetAll();
         StoryGuide.forgetAll();
     }
 }

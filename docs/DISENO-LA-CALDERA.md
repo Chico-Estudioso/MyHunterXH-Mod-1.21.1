@@ -1,6 +1,6 @@
 # La Caldera: una montaña con una fábrica dentro
 
-✅ **Confirmada entera por el autor el 2026-12-27**, historia incluida. Pedida el 2026-12-26. **Las tres están hechas:** la encendida, la tomada y la apagada. Falta jugarlas, y enganchar la máquina que vigila la apagada, que [ya tiene su modelo](blockbench/CALDERA.md).
+✅ **Confirmada entera por el autor el 2026-12-27**, historia incluida. Pedida el 2026-12-26. **Las tres están hechas:** la encendida, la tomada y la apagada. Falta jugarlas, y enganchar a **Furnadoom**, la máquina que vigila la apagada, que [ya tiene su modelo](blockbench/CALDERA.md).
 
 - 🟦 **Tuyo**: una montaña que se sube, con un valle en medio. Dentro, una aldea industrial con casas y una fábrica grande en el centro. Como mucho tres en todo el mundo.
 - 🟨 **Mío, y ya confirmado**: el nombre, la historia, qué pasa en cada una y qué da.
@@ -43,7 +43,7 @@ Es el mismo plano, pero cada una está en un momento diferente. Así, encontrar 
 
 ### La tomada, por dentro
 
-- **Veinte de una familia,** en cinco zonas: la estación, la plaza, el río, la sala de hornos y el sótano. Pelean como los de los [sitios con guardia](DISENO-LUGARES.md), pero aquí no hay peaje ni aval: solo se van si los echas.
+- **Veinte de una familia,** en cinco zonas: la estación, la plaza, el río, la sala de hornos y el sótano. Pelean como los de los [sitios con guardia](archivados/DISENO-LUGARES.md), pero aquí no hay peaje ni aval: solo se van si los echas.
 - **Dos maneras de ganarla.** Zona a zona, o yendo a por quien manda, que está en el sótano: si cae, los demás se rinden. Por el río y en Zetsu se llega hasta abajo sin que nadie te vea.
 - **Las cuatro máquinas del sótano** te quitan aura mientras estés abajo, menos en Zetsu. Al romper una recuperas parte de lo que se había llevado.
 - **La gente sigue allí,** encerrada en casa. Quien lleva las tiendas y la Prensa no puede atenderte hasta que se vayan.
@@ -83,9 +83,9 @@ Es la recompensa de verdad, y sirve a las seis razas.
 | Paso | Qué | Blockbench |
 |---|---|---|
 | **1** ✅ | La montaña, el valle, el pueblo y la fábrica, con la encendida entera y la Prensa | No |
-| **2** ✅ | La tomada, con la gente de los [sitios con guardia](DISENO-LUGARES.md), y la Prensa del clan | No |
+| **2** ✅ | La tomada, con la gente de los [sitios con guardia](archivados/DISENO-LUGARES.md), y la Prensa del clan | No |
 | **3** ✅ | La apagada, que se enciende por su orden | No |
-| **4** 🔨 | La máquina que vigila la apagada: hecho [el modelo](blockbench/CALDERA.md), sin enganchar | Sí |
+| **4** 🔨 | **Furnadoom**, la máquina que vigila la apagada: hecho [el modelo](blockbench/CALDERA.md), sin enganchar. Al ganarle se vuelve un aliado y se queda allí | Sí |
 
 - **Va después de las razas**, porque la Prensa trabaja con sus piezas. Y antes de tu origen, porque es una de sus pistas.
 - Es lo más grande que genera el mod en el mundo normal. Se levanta trozo a trozo según te acercas, así que no pesa más que cualquier otro terreno.

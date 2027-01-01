@@ -505,6 +505,18 @@ public final class ModItems {
             ITEMS.registerItem("cazador_renegado_spawn_egg",
                     props -> new DeferredSpawnEggItem(ModWorldNpcs.CAZADOR_RENEGADO, 0x5A1E1E, 0xFF2020, props));
 
+    // Los cinco de la curva D.
+    public static final DeferredItem<SpawnEggItem> DESPIERTA_CONTIGO_EGG = ITEMS.registerItem(
+            "despierta_contigo_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.DESPIERTA_CONTIGO, 0x6E5A3C, 0xF2F2E6, props));
+    public static final DeferredItem<SpawnEggItem> VETERANO_MAFIA_EGG = ITEMS.registerItem(
+            "veterano_mafia_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.VETERANO_MAFIA, 0x2A2026, 0x1E90FF, props));
+    public static final DeferredItem<SpawnEggItem> ESCUDO_NEN_EGG = ITEMS.registerItem(
+            "escudo_nen_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.ESCUDO_NEN, 0x3E5560, 0x32CD32, props));
+    public static final DeferredItem<SpawnEggItem> PERSEGUIDOR_NEN_EGG = ITEMS.registerItem(
+            "perseguidor_nen_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.PERSEGUIDOR_NEN, 0x5C2A1C, 0xFFD700, props));
+    public static final DeferredItem<SpawnEggItem> TIRADOR_NEN_EGG = ITEMS.registerItem(
+            "tirador_nen_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.TIRADOR_NEN, 0x4A5232, 0xFF2020, props));
+
     // Huevos de los Guardianes de Pórpora (enemigos de la dimensión).
     public static final DeferredItem<SpawnEggItem> PORPORA_CENTINELA_EGG = ITEMS.registerItem(
             "porpora_centinela_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.PORPORA_CENTINELA, 0x6A3AA0, 0xFFD700, props));
@@ -568,6 +580,10 @@ public final class ModItems {
     public static final DeferredItem<com.myhunterxh.items.RavenItem> RAVEN_FEATHER = ITEMS.registerItem("raven_feather", props -> new com.myhunterxh.items.RavenItem(false, props),
             new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON));
     public static final DeferredItem<com.myhunterxh.items.RavenItem> RAVEN_MEDALLION = ITEMS.registerItem("raven_medallion", props -> new com.myhunterxh.items.RavenItem(true, props),
+            new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
+
+    /** El Arma con voluntad. Quién la lleva lo dirá la historia: de momento, solo con una orden o en creativo. */
+    public static final DeferredItem<com.myhunterxh.items.WillfulBladeItem> WILLFUL_BLADE = ITEMS.registerItem("willful_blade", com.myhunterxh.items.WillfulBladeItem::new,
             new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
 
     public static final DeferredHolder<Item, com.myhunterxh.items.HuntKnifeItem> HUNTING_KNIFE = ITEMS.registerItem("hunting_knife",
@@ -689,6 +705,7 @@ public final class ModItems {
                         }
                         output.accept(NEN_IMBUED_TOKEN.get());
                         output.accept(SILVA_CARD.get());
+                        output.accept(WILLFUL_BLADE.get());
                         output.accept(JENNY.get());
                         output.accept(HUNTER_COMPUTER.get());
                         output.accept(HUNTER_PHONE.get());
@@ -837,6 +854,11 @@ public final class ModItems {
                         output.accept(MAFIA_GUARD_EGG.get());
                         output.accept(JEFE_MAFIOSO_EGG.get());
                         output.accept(CAZADOR_RENEGADO_EGG.get());
+                        output.accept(DESPIERTA_CONTIGO_EGG.get());
+                        output.accept(VETERANO_MAFIA_EGG.get());
+                        output.accept(ESCUDO_NEN_EGG.get());
+                        output.accept(PERSEGUIDOR_NEN_EGG.get());
+                        output.accept(TIRADOR_NEN_EGG.get());
                         output.accept(PORPORA_CENTINELA_EGG.get());
                         output.accept(PORPORA_ALQUIMISTA_EGG.get());
                         output.accept(PORPORA_ESPECTRO_EGG.get());

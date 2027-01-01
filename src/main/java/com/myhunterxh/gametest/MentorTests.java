@@ -8,6 +8,7 @@ import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.exam.HunterExam;
 import com.myhunterxh.hatsu.HatsuRegistry;
+import com.myhunterxh.hatsu.HatsuSheets;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.MentorRank;
@@ -215,12 +216,16 @@ public final class MentorTests {
         helper.succeed();
     }
 
-    /** Todo Hatsu lo enseña alguien de su tipo, y nadie más. Los del cuerpo no: el de nacimiento viene solo y el otro lo dan en su aldea. */
+    /** Todo Hatsu lo enseña alguien de su tipo, y nadie más. Los del cuerpo no: el de nacimiento viene solo y el otro lo dan en su aldea. Los que esperan sitio, nadie. */
     @GameTest(template = FLOOR)
     public static void everyHatsuCanBeLearned(GameTestHelper helper) {
         for (HatsuTechnique t : HatsuRegistry.all()) {
             if (t instanceof BirthHatsu) continue;
             HatsuUmbrellas.Umbrella u = HatsuUmbrellas.forTechnique(t.id());
+            if (HatsuSheets.isWaiting(t.id())) {
+                if (u != null) helper.fail(t.id() + " espera sitio y ya lo enseña " + u.mentorId());
+                continue;
+            }
             if (u == null) helper.fail("Nadie enseña " + t.id());
             else if (u.type() != t.type()) helper.fail(t.id() + " es de " + t.type() + " y lo enseña " + u.mentorId() + ", que es de " + u.type());
             if (HatsuUmbrellas.all().stream().filter(each -> each.nodes().stream().anyMatch(n -> n.techniqueId().equals(t.id()))).count() > 1) helper.fail(t.id() + " lo enseñan dos");
@@ -297,7 +302,7 @@ public final class MentorTests {
         follow(helper, p, cap);
         for (Teacher t : Teacher.values()) if (t.gate == Teacher.Gate.BOSS) cap.markBossDefeated(t.id);
         follow(helper, p, cap);
-        for (HatsuTechnique t : HatsuRegistry.all()) if (!(t instanceof BirthHatsu) && !cap.hasLearnedHatsu(t.id())) helper.fail("Haciendo caso a la misión no se llega a " + t.id());
+        for (HatsuTechnique t : HatsuRegistry.all()) if (!(t instanceof BirthHatsu) && !HatsuSheets.isWaiting(t.id()) && !cap.hasLearnedHatsu(t.id())) helper.fail("Haciendo caso a la misión no se llega a " + t.id());
         leave(p);
         helper.succeed();
     }

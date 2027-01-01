@@ -15,7 +15,7 @@ Estado de cada pieza: [`SEGUIMIENTO.md`](SEGUIMIENTO.md). Trabajo que implica: [
 | 1 | **2. Las mafias y el talismán** | Las mafias buscan un talismán que abre los nodos del cuerpo | ★1 → ★3 | 🟦 Idea fijada · base jugable, falta alargarlo |
 | 1 | **3. Greed Island** | El mundo de las cartas: entrenar, ganar dinero, vencer a los 7 jefes | ★3 → ★5 | 🟦 Jefes y cartas hechos · el mundo es Pórpora, falta ampliarlo |
 | 1 | **4. El Palacio** | Kolumflower, con un Nen nunca visto, te derrota y te hace empezar de cero | ★5 | 🟦 Hecho con el Primero (#299) · 🟦 confirmado cambiarlo por la flor, sin hacer |
-| 2 | **5. Acto 2 de la Nueva Era** | Vuelves a empezar, con una habilidad nata y enemigos nuevos | Primer renacer | 🟦 Idea fijada · se elabora más adelante |
+| 2 | **5. Acto 2 de la Nueva Era** | Vuelves a empezar, con algo que no se te ha olvidado y enemigos nuevos | Primer renacer | 🟦 Idea fijada · se elabora más adelante |
 | 3 | **6. La semilla** | Las mafias otra vez, pero ahora buscan una semilla | Segundo renacer · ★1 → ★3 | 🟦 Hecho (#308) |
 | 3 | **7. La isla que recuerda** | Greed Island y Pórpora saben quién eres | ★3 → ★5 | 🟦 Hecho (#308) |
 | 3 | **8. La expedición** | El Continente Oscuro: seis distritos y las cinco calamidades | ★5 | 🟦 Hecho sin entidades (#307, #308) |
@@ -29,7 +29,7 @@ nodos de quien lo toca. Eso da una razón a cada paso:
 1. **Arco 2**: las mafias se matan por él sin saber lo que es.
 2. **Arco 3**: el talismán late cerca de las cartas. Lleva al jugador hacia la isla.
 3. **Arco 4**: el dueño del poder lo reclama. Al arrancártelo, te cierra los nodos y pierdes todo.
-4. **Parte 2**: lo que el talismán dejó dentro de ti despierta como **habilidad nata**. Volver a empezar deja
+4. **Parte 2**: lo que el talismán dejó dentro de ti hace que [no lo olvides todo](DISENO-RENACER.md). Volver a empezar deja
    de ser un castigo y tiene explicación.
 5. **Parte 3**: ese poder no nació aquí. Vino de fuera, igual que la semilla. Los dos salieron del Continente Oscuro.
 
@@ -98,9 +98,9 @@ En el juego desde #296, sin confirmar por el autor.
 
 > *(Una guarida a oscuras. Un hombre sentado contra la pared, vivo, con la mirada perdida.)*
 >
-> **Corredor:** Ese es Dante. Levantaba coches con una mano. Míralo ahora: no le queda aura ni para tener frío.
+> **El más desconocido:** Ese es Dante. Levantaba coches con una mano. Míralo ahora: no le queda aura ni para tener frío.
 >
-> **Corredor:** No le han robado. Lo han *vaciado*.
+> **El más desconocido:** No le han robado. Lo han *vaciado*.
 >
 > *(Algo se mueve al fondo. Un chico tiembla, envuelto en un aura que se le escapa por todas partes.)*
 >
@@ -130,7 +130,7 @@ En el juego desde #296, sin confirmar por el autor.
 
 > **Kurapika:** ¡Ni se te ocurra! ¡No sabes lo que te va a costar!
 >
-> **Corredor:** Sabe lo que le va a costar no hacerlo. Úsalo.
+> **El más desconocido:** Sabe lo que le va a costar no hacerlo. Úsalo.
 >
 > *(El HUD late. El aura del jugador se duplica. Durante 20 segundos es otro.)*
 
@@ -160,7 +160,7 @@ En los tres casos **acabas llevándolo encima**, porque la historia lo necesita 
 
 > *(Última línea, elijas lo que elijas. Tienes una carta en la mano.)*
 >
-> **Corredor:** Qué raro. Al lado de esa carta... late más fuerte.
+> **El más desconocido:** Qué raro. Al lado de esa carta... late más fuerte.
 
 ### Cómo funciona el talismán ✅
 
@@ -181,7 +181,7 @@ Necesita un mundo de verdad: montañas, bosques, etc.
 🟦 **Ese mundo es Pórpora**, y el Palacio del arco 4 está en el mismo sitio.
 
 **Hecho en #297, sin confirmar en juego:** la entrada, las seis zonas con sus entrenamientos, las tres poblaciones y el
-cierre. Detalle en [`DISENO-PORPORA.md`](DISENO-PORPORA.md).
+cierre. Detalle en [`DISENO-PORPORA.md`](archivados/DISENO-PORPORA.md).
 
 ### Entrada
 
@@ -196,7 +196,7 @@ cierre. Detalle en [`DISENO-PORPORA.md`](DISENO-PORPORA.md).
 
 ### Seis zonas de Pórpora, seis formas de entrenar 🟨
 
-Cada zona entrena un atributo de la ficha ([diseño](DISENO-ATRIBUTOS-FICHA.md)). Así explorar, entrenar y ganar
+Cada zona entrena un atributo de la ficha ([diseño](archivados/DISENO-ATRIBUTOS-FICHA.md)). Así explorar, entrenar y ganar
 dinero son lo mismo.
 
 | Zona | Paisaje | Atributo | Entrenamiento | Se abre con |
@@ -237,23 +237,9 @@ Los jefes siguen siendo 7 y en el mismo orden. Neferpitou y Meruem abren el cami
 
 - **La voz no es del Primero** (K5, la A): le vences en el tercer renacer y sigue hablando. Es Lo Olvidado, y el final de verdad es contra él, en el quinto. [Paso a paso](#de-quién-es-la-voz-).
 
-⚠️ **El juego todavía cuenta la versión de antes,** la del Primero, que es la que sigue escrita más abajo.
+✅ **En el juego desde #366:** los dos primeros renaceres. Del tercero en adelante sigue como estaba, salvo que las Puertas ya las abre la voz. El autor aprobó todas las frases el 2027-01-01.
 
-### Con Kolumflower 🟨
-
-Lo que cambiaría. Casi todo lo que ya se dice en los arcos 2 y 3 encaja sin tocar una palabra, porque **una planta carnívora caza con cebo**: el talismán es suyo.
-
-| # | Escena | Hoy | Con la flor |
-|---|---|---|---|
-| 1 | El latido | El talismán tira de ti | Igual. Quiere volver a su planta |
-| 2 | Los que esperan | Los Guardianes se arrodillan, y no es por ti | Igual |
-| 3 | La puerta | Con el Gyo solo ves blanco | Igual |
-| 4 | El trono | El Primero, sentado, y habla | El trono, vacío. Raíces por las gradas y, delante, una flor cerrada. Quien habla es la voz: «**???:** Has tardado. Lo solté hace mucho para ver quién me lo traía» |
-| 5 | El combate | Tus golpes no le bajan la vida, y luego da tres | Lo mismo: cerrada no le haces nada. Se abre, te da dos veces con tiempo para curarte, y a la tercera te coge |
-| 6 | Cero | Te quita el talismán y con él todo | Se abre sobre ti y te bebe. Tu ficha se encoge hasta ser un punto |
-| 7 | El eco | Netero, y eliges tu habilidad nata | Igual |
-
-Lo que ya está escrito y pasa a tener otro sentido:
+Casi todo lo que ya se decía en los arcos 2 y 3 encaja sin tocar una palabra, porque **una planta carnívora caza con cebo**:
 
 | Frase | Quién | Con la flor |
 |---|---|---|
@@ -261,19 +247,111 @@ Lo que ya está escrito y pasa a tener otro sentido:
 | «Lo que llevas ahí tiene dueño. Yo lo sentí nacer. Por eso me escondí en un juego.» | Meruem | La sintió brotar, y huyó |
 | Ese poder no nació aquí: vino de fuera, igual que la semilla | El hilo de la historia, arriba | Los dos salen de una planta del Continente Oscuro |
 
-### PilarDeath, en el segundo 🟨
+### La voz del Palacio ✅
 
-Propuesta, con lo que su modelo ya hace:
+Sale **por el chat**, con un latido, y firma **???**. No tiene cara ni llama por teléfono. Habla cada vez que alguien entra en la sala después de haber estado fuera medio minuto, y lo que dice depende de quién espere:
 
-- **Quién es.** Alguien que llegó hasta aquí antes que tú y no quiso perderlo todo. Se agarró, y ahí se quedó, cosiéndose a lo que era. Por eso copia posturas: es lo que le queda.
-- **Por qué vas.** La voz te llama: «Dijiste que me traerías algo que no hubiera visto». Hace falta la ofrenda, como hoy.
-- **Cómo te hace renacer.** Con el gesto que ya tiene al caer: corta el hilo que llevaba todo el combate cosiendo. Era el tuyo. No hace falta otra animación.
+| Quién espera | Qué dice, una de estas |
+|---|---|
+| La flor | «Vuelves. Ella no se ha movido. Nunca le hace falta.» · «Te ha olido desde la escalinata.» |
+| PilarDeath | «Tócalo cuando quieras. Yo miro.» · «¿Traes algo, o vienes a mirar?» |
+| El Primero | «No le hagas esperar.» · «Cuenta tus pasos. Él también lo hace.» |
+| Nadie | «Aquí no queda nadie. Bueno. Casi nadie.» · «Vuelve cuando tengas algo que perder.» · «¿Oyes lo bien que suena esto vacío?» |
 
-Su pilar mide 17 bloques, lo mismo que la sala: hay que subir el techo.
+### El primer renacer: Kolumflower ✅
+
+Pasa en el centro de Pórpora, el mismo mundo donde llevas todo el arco 3 entrenando. Se ve de lejos desde el principio, cerrado, hasta que cae Meruem.
+
+| # | Escena | Qué pasa |
+|---|---|---|
+| 1 | **El latido** | Al caer Meruem, el talismán deja de obedecerte. Tira de ti hacia un punto del mapa: quiere volver a su planta |
+| 2 | **Los que esperan** | Los Guardianes no te atacan. Se apartan y se arrodillan. No es por ti |
+| 3 | **La puerta** | Gyo no muestra un color: muestra la pantalla entera blanca |
+| 4 | **El trono** | Está vacío. Delante, en el suelo, una flor cerrada más alta que una casa. Al acercarte habla la voz |
+| 5 | **El combate** | No se le puede ganar. A la tercera que va a beber, te coge |
+| 6 | **Cero** | Se cierra contigo dentro y se bebe todo lo que eras |
+| 7 | **El eco** | Despiertas. Queda una sola cosa dentro. Eliges qué es |
+
+### Escena 4 — El trono
+
+> *(El trono está vacío. Delante, en el suelo, hay una flor cerrada, más alta que una casa. El talismán tira de ti hacia ella.)*
+>
+> **???:** Has tardado. Lo solté hace mucho para ver quién me lo traía.
+>
+> **???:** Ladrones, reyes, hormigas. Todos lo usaron para ser más. Tú también. No pasa nada.
+>
+> **???:** Enséñale lo que has construido. Tiene sed.
+
+La flor despierta, y la comparación de la Tarjeta se abre sola: **Huye**, tengas el nivel que tengas.
+
+### Escena 5 — El combate
+
+Tiene que parecer un combate de verdad, no una cinemática. El jugador conserva el control, y todo lo que hace la flor se puede esquivar: son sus ataques de siempre ([cómo se pelea](DISENO-GIGANTES.md)).
+
+- **Primero se deja pegar,** cerrada. Tus golpes llegan y su vida **no baja**. La voz comenta lo que haces.
+- **Después ataca:** raíces, espinas y beber. Si te pilla con Ren se atraganta, y entonces sí baja. Nunca de un 40 %.
+- **Si bebe,** te deja a media vida, y la segunda vez a un cuarto. Te da tiempo a curarte.
+- **A la tercera te coge,** te levanta y se cierra. Agacharse no vale para soltarse. Caigas por lo que caigas, aquí no se muere ni se pierden objetos.
+
+> *(Si usas Ko)* **???:** Todo en un punto. Valiente. Y pequeño.
+>
+> *(Si usas un Hatsu creado por ti)* **???:** Este es tuyo. De verdad tuyo. Guárdalo bien.
+>
+> *(Si abres los nodos)* **???:** Eso ya era mío.
+>
+> *(Antes de beber)* **???:** Ya ha visto bastante. Ahora bebe.
+>
+> *(Si se atraganta)* **???:** Vaya. Se ha atragantado. Hacía tiempo. — *(la segunda)* Otra vez. Casi me das pena: no va a servirte.
+>
+> *(Si te bebe)* **???:** Sabe a entrenamiento. A los años que le has echado. — *(la segunda)* Queda poco. Se nota, ¿verdad?
+>
+> *(Cuando te coge)* **???:** Basta.
+>
+> *(En el aire)* **???:** Las flores así no persiguen a nadie. Ponen un cebo y esperan. Mira lo que llevas colgado.
+
+### Escena 6 — Cero
+
+> **???:** No voy a matarte. Sería desperdiciarte.
+>
+> **???:** Aprendiste bien, pero aprendiste *lo de otros*. Los tipos, los rangos, las estrellas... Reglas
+> de una era que se acaba esta noche.
+>
+> *(La ficha del jugador se abre sola. El hexágono se encoge, vértice a vértice, hasta ser un punto.)*
+>
+> **???:** Empieza otra vez. Y esta vez, tráeme algo que no haya visto.
+
+### Escena 7 — El eco
+
+> *(Negro. Un latido. No es el del talismán: es el tuyo.)*
+>
+> **Voz de Netero:** Siempre hay alguien por encima. Se me olvidó decirte la segunda parte.
+>
+> **Voz de Netero:** También lo hay por debajo, justo antes de saltar.
+>
+> *(Se abre la elección: recordar o abrirse.)*
+
+### El segundo renacer: PilarDeath ✅
+
+> *(Donde estaba la flor hay un pilar. Y alguien, de pie contra él, con los brazos cruzados.)*
+>
+> **???:** Dijiste que me traerías algo que no hubiera visto. Enséñamelo.
+
+- **Duerme hasta que lo tocas.** Al tocarlo se abre la ofrenda: la pieza de caza que ya se pedía.
+- **Después hay que ganarle,** con [su combate de siempre](DISENO-GIGANTES.md). A este sí se puede, y todo el rato sale un hilo de ti hacia sus manos.
+- **Si pierdes,** se vuelve a dormir. La ofrenda ya está dada: basta con tocarlo otra vez.
+- **Te hace renacer** con el gesto que ya tenía al caer: corta el hilo.
+
+> *(Al dar la ofrenda)* **???:** Sirve. Ahora quítaselo a él.
+>
+> *(Si pierdes, silencio. Vuelve a dormirse.)*
+>
+> *(Al ganar: cruza los brazos. El hilo que llevaba todo el rato cosiendo sale de tu pecho.)*
+
+**Quién es** no lo dice el juego todavía: es la [K6](DECISIONES.md#1-kolumflower-pilardeath-y-la-voz). La propuesta es que llegó hasta aquí antes que tú, no quiso perderlo todo, se agarró y ahí se quedó, cosiéndose a lo que era. Por eso copia posturas: es lo que le queda.
 
 ### De quién es la voz 🟦
 
-**El autor ha elegido la A (2027-01-01).** La B se queda escrita para saber qué se descartó.
+**El autor ha elegido la A (2027-01-01).** La B se queda escrita para saber qué se descartó. Cómo serían esos tres renaceres, escena por escena: **[el guion, por aprobar](GUION-LOS-TRES-ULTIMOS.md)**.
 
 Las dos salidas empiezan igual: la flor, PilarDeath y, en el tercero, el Primero se levanta del trono. Ahí se le puede ganar, que hoy no se puede.
 
@@ -290,113 +368,25 @@ Las dos salidas empiezan igual: la flor, PilarDeath y, en el tercero, el Primero
 
 **Cuidado con Brion,** que también es una planta y sale en el Continente. Su modelo ya es otro, y conviene que se cuente como parienta o que no se mencione.
 
-### Lo que hay hoy en el juego
-
-Pasa en el centro de Pórpora, el mismo mundo donde llevas todo el arco 3 entrenando. Se ve de lejos desde el principio, cerrado, hasta que cae Meruem.
-
-| # | Escena | Qué pasa |
-|---|---|---|
-| 1 | **El latido** | Al caer Meruem, el talismán deja de obedecerte. Tira de ti hacia un punto del mapa |
-| 2 | **Los que esperan** | Los Guardianes no te atacan. Se apartan y se arrodillan. No es por ti |
-| 3 | **La puerta** | Gyo no muestra un color: muestra la pantalla entera blanca |
-| 4 | **El trono** | Conversación. Se abre la comparación de hexágonos: el suyo se sale de la ficha |
-| 5 | **El combate** | Tres intentos tuyos, un gesto suyo |
-| 6 | **Cero** | Te quita el talismán y con él todo lo demás |
-| 7 | **El eco** | Despiertas. Queda una sola cosa dentro. Eliges qué es |
-
-### Escena 4 — El trono
-
-> *(Una sala enorme y vacía. Alguien sentado en los escalones, no en el trono.)*
->
-> **El Primero:** Has tardado. Lo solté hace mucho para ver quién me lo traía.
->
-> **El Primero:** Ladrones, reyes, hormigas. Todos lo usaron para ser más. Tú también. No pasa nada.
->
-> **El Primero:** Enséñame lo que has construido.
-
-### Escena 5 — El combate
-
-Tiene que parecer un combate de verdad, no una cinemática. El jugador conserva el control.
-
-- **Fase 1.** No se mueve. Tus golpes conectan y su vida **no baja**. Comenta lo que haces: si usas Ko, si usas un
-  Hatsu propio, si abres los nodos.
-- **Fase 2.** Se levanta. Un golpe te deja a media vida. Te deja curarte.
-- **Fase 3.** Al llegar a 0 de vida **no mueres**: empieza la escena 6. No se pierden objetos.
-
-> *(Si usas Ko)* **El Primero:** Todo en un punto. Valiente. Y pequeño.
->
-> *(Si usas un Hatsu creado por ti)* **El Primero:** Este es tuyo. De verdad tuyo. Guárdalo bien.
->
-> *(Si abres los nodos)* **El Primero:** Eso ya era mío.
-
-### Escena 6 — Cero
-
-> **El Primero:** No voy a matarte. Sería desperdiciarte.
->
-> **El Primero:** Aprendiste bien, pero aprendiste *lo de otros*. Los tipos, los rangos, las estrellas... Reglas
-> de una era que se acaba esta noche.
->
-> *(La ficha del jugador se abre sola. El hexágono se encoge, vértice a vértice, hasta ser un punto.)*
->
-> **El Primero:** Empieza otra vez. Y esta vez, tráeme algo que no haya visto.
-
-### Escena 7 — El eco
-
-> *(Negro. Un latido. No es el del talismán: es el tuyo.)*
->
-> **Voz de Netero:** Siempre hay alguien por encima. Se me olvidó decirte la segunda parte.
->
-> **Voz de Netero:** También lo hay por debajo, justo antes de saltar.
->
-> *(Se abre la elección de habilidad nata.)*
-
 ---
 
 ## El renacer: volver a empezar con ventaja
 
-🟦 El personaje se reinicia, pero ganas una **habilidad nata**, que funciona como modo de prestigio. Se crea en la
-línea del Creador de Hatsus. Ejemplos tuyos: absorber cuerpos y quedarte con ellos, como Meruem, o dominar un
-elemento con mucha más facilidad.
+🟦 El personaje se reinicia, pero **el mundo te olvida y tú no**. Cada vez eliges una cosa: **recordar** un Hatsu, con lo que lo tenías dominado, o **abrirte** a un tipo de Nen vecino. Cómo funciona, en [`DISENO-RENACER.md`](DISENO-RENACER.md).
 
-### Habilidades natas 🟨
-
-| Habilidad | Qué hace | Inspirada en | Ya tenemos |
-|---|---|---|---|
-| **Devorador** | Absorbes al enemigo vencido: ganas un poco de su mejor atributo y guardas una técnica suya | Meruem | — |
-| **Señor del elemento** | Eliges un elemento: tus técnicas de ese elemento cuestan menos y dejan más huella | — | Afinidad elemental del Transmutador |
-| **Ojos encendidos** | Un rato, usas los 6 tipos sin penalización. Te cuesta vida máxima ese día | Kurapika | Hexágono de tipos |
-| **Mano ladrona** | Robas un Hatsu y lo usas hasta robar otro | Chrollo | Técnica `nen_copy` de Ging |
-| **Cuerpo de quimera** | Adoptas rasgos de una bestia: alas, garras, tentáculos | Hormigas Quimera | 9 bestias diseñadas (E3) |
-| **Hilo de vida** | Curas a otros y reanimas aliados caídos | Neferpitou | Técnica `doctor_blythe` |
-| **Sangre de asesino** | Inmune a venenos y rayos; el primer golpe sin ser visto es crítico | Los Zoldyck | Pasiva del clan (solo veneno) |
-| **Pulso perfecto** | Si actúas en el momento exacto, la técnica sale gratis | Netero | — |
-
-Hechas en #299: **Devorador**, **Señor del elemento** y **Pulso perfecto**. En #311: **Ojos encendidos**, **Mano ladrona**, **Hilo de vida** y **Sangre de
-asesino**. **Cuerpo de quimera** espera a los modelos de Blockbench.
-
-Cómo han quedado las cuatro últimas:
-
-- **Ojos encendidos:** mientras arden, las técnicas de otro tipo cuestan como propias y pegan algo más. Cada vez gasta vida máxima, como mucho la mitad, y vuelve al amanecer.
-- **Mano ladrona:** roba solo a un rival de Nen malherido, y lo deja un momento sin técnicas. A los instructores no se les roba: sería aprender sin pasar por lo que piden.
-- **Hilo de vida:** cura a los tuyos y a ti. El nudo salva a quien iba a caer, y luego tarda minutos en volver. En un combate de jefe no actúa.
-- **Sangre de asesino:** ni venenos ni rayos. El golpe por sorpresa pega más; a un jefe hay que esconderse antes.
-
-Cómo se elige: **un núcleo** de esta lista + **ajuste con puntos y contrapartes**, con las mismas reglas que el
-Creador de Hatsus. Así no hay dos iguales y ninguna sale gratis.
+Hasta el 2027-01-01 se ganaba una habilidad nata, entre siete. No convencían, y se han repartido entre los linajes y los Hatsus.
 
 ### Escena 8 — Volver con algo 🟨
 
-⚠️ El segundo renacer pasará a ser cosa de **PilarDeath** (2026-12-31). Lo de aquí es lo que hay hoy.
+*(Hecha en #306 y repartida en #366: el segundo renacer es de [PilarDeath](#el-segundo-renacer-pilardeath-), y el quinto, del Primero, que vuelve a su escalón.)*
 
-*(Hecha en #306. El Primero vuelve a su escalón cuando has vencido otra vez a los jefes. Se repite hasta el quinto renacer.)*
-
-> *(Está sentado en el mismo escalón. Esta vez levanta la vista antes de que llegues.)*
+> *(En el quinto. Está sentado en el mismo escalón. Esta vez levanta la vista antes de que llegues.)*
 >
-> **El Primero:** Dijiste que me traerías algo que no hubiera visto. Enséñamelo.
+> **Iven:** Dijiste que me traerías algo que no hubiera visto. Enséñamelo.
 
-Lo que dice al recibirlo cambia cada vez:
+Lo que se oye al renacer cambia cada vez. En los dos primeros habla la voz; en los demás, él:
 
-| Renacer | El Primero |
+| Renacer | Qué se oye |
 |---|---|
 | Segundo | «La primera vez te lo quité yo. Ahora lo sueltas tú. Conocí reyes que murieron sin aprender a hacerlo.» |
 | Tercero | «No miras lo que pierdes. Me miras las manos, para ver cómo lo hago. No hago nada: eres tú quien deja de sujetarlo.» |
@@ -434,21 +424,21 @@ con guardarlo todo en un cofre antes de entrar.
 adelante. 🟨 Semillas para no olvidarlas:
 
 - No repites el Examen: Netero te reconoce y te dice que **nadie más se acuerda de ti**.
-- El puerto bajo ya no es de las mafias. Al caer el Corazón Carmesí alguien ocupó el hueco: gente con
-  habilidades natas, como tú.
+- El puerto bajo ya no es de las mafias. Al caer el Corazón Carmesí alguien ocupó el hueco: gente que
+  tampoco lo ha olvidado todo, como tú.
 - Los enemigos nuevos **no tienen tipo de Nen**. Gyo no los lee, el hexágono de tipos no sirve contra ellos y hay
   que fijarse en su ficha de atributos.
 - El Primero no es el último. Es el primero de una lista.
 - 🟦 **Renacer varias veces.** Cada vez aparece un mineral nuevo. 🟨 El Primero vuelve a abrir la puerta a quien le traiga *algo que no haya
   visto*: una pieza de caza rara. Es la frase con la que te despide en el arco 4.
 - 🟦 **Pórpora crece hacia el Continente Oscuro**, muchísimo más grande. 🟨 La isla está en medio de un mar interior y el Continente lo rodea entero.
-- Detalle en [`DISENO-CAZA-Y-PRESTIGIO.md`](DISENO-CAZA-Y-PRESTIGIO.md).
+- Detalle en [`DISENO-CAZA-Y-PRESTIGIO.md`](archivados/DISENO-CAZA-Y-PRESTIGIO.md).
 
 ---
 
 ## Parte 3 — La expedición
 
-Mundo, distritos y reglas: [`DISENO-CONTINENTE-OSCURO.md`](DISENO-CONTINENTE-OSCURO.md).
+Mundo, distritos y reglas: [`DISENO-CONTINENTE-OSCURO.md`](archivados/DISENO-CONTINENTE-OSCURO.md).
 
 🟦 Empieza **al renacer por segunda vez**. Al avanzar, el jugador se entera de que la verdadera amenaza estaba por llegar. 🟦 Termina cuando puede **renacer por
 tercera vez**, y eso se le recuerda en todo momento.
@@ -487,9 +477,9 @@ tercera vez**, y eso se le recuerda en todo momento.
 
 **Cap. 3 — El cuerpo vacío**
 
-> **Corredor:** No le falta aura. Le falta aire. Tiene los pulmones secos como una hoja vieja.
+> **El más desconocido:** No le falta aura. Le falta aire. Tiene los pulmones secos como una hoja vieja.
 >
-> **Corredor:** Llevaba un frasco vacío. En la etiqueta solo ponía «fuera».
+> **El más desconocido:** Llevaba un frasco vacío. En la etiqueta solo ponía «fuera».
 
 **Cap. 4 — El Cartel Yevia**
 
@@ -503,7 +493,7 @@ tercera vez**, y eso se le recuerda en todo momento.
 
 > **Polo el Carmesí:** Diez personas de aura le he dado. ¡Diez! Y no abre.
 >
-> **Corredor:** *(mirando la semilla)* Claro que no. Se la has quitado a otros. Solo bebe de quien se la da.
+> **El más desconocido:** *(mirando la semilla)* Claro que no. Se la has quitado a otros. Solo bebe de quien se la da.
 
 **Cap. 10 — El corazón deja de latir**
 
@@ -543,13 +533,23 @@ Cada jefe tiene su frase al empezar el combate, y los vecinos de las poblaciones
 
 *(El Palacio, con los jefes vencidos y el fruto comido.)*
 
-> **El Primero:** No. Hoy no vienes a perder nada.
+> *(La sala está vacía. Ni flor ni pilar. Solo las marcas que dejaron en el suelo.)*
 >
-> **El Primero:** El mar se ha retirado. Lo oyes, ¿verdad? Eso que respira al otro lado no soy yo. Yo solo soy el primero que volvió.
+> **???:** No. Hoy no vienes a perder nada.
 >
-> *(Te da un mapa. Casi todo está en blanco.)*
+> **???:** El mar se ha retirado. ¿Lo oyes? Al otro lado respira algo.
 >
-> **El Primero:** Cinco cosas matan ahí fuera. Tráeme el aliento de las cinco. Entonces hablaremos de empezar otra vez.
+> *(En el suelo, donde estaba el pilar, hay un mapa. Casi todo está en blanco.)*
+>
+> **???:** Cinco cosas matan ahí fuera. Tráeme el aliento de las cinco. Entonces hablaremos de empezar otra vez.
+
+**El Primero sale aquí por primera vez,** la siguiente que entres en la sala:
+
+> *(En los escalones hay alguien sentado. No en el trono.)*
+>
+> **El Primero:** Soy el primero que volvió de allí. Llámame así, si hace falta llamarme algo.
+>
+> **El Primero:** Las Puertas ya están abiertas, entonces. No las he abierto yo. Trae lo que te han pedido y hablamos.
 
 ### Arco 8 — La expedición
 
@@ -586,7 +586,7 @@ Lo que hay detrás es la Parte 4.
 
 ## Parte 4 — Los que se quedaron 🟦 Hecho (#315)
 
-Reglas y lugares: [`DISENO-SEGUNDA-MURALLA.md`](DISENO-SEGUNDA-MURALLA.md). Todo es propuesta: los nombres, el giro y el final se pueden cambiar.
+Reglas y lugares: [`DISENO-SEGUNDA-MURALLA.md`](archivados/DISENO-SEGUNDA-MURALLA.md). Todo es propuesta: los nombres, el giro y el final se pueden cambiar.
 
 Empieza **al renacer por tercera vez** y termina cuando se puede **renacer por cuarta**.
 

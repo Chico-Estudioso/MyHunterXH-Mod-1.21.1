@@ -1,9 +1,15 @@
 package com.myhunterxh.entity;
 
+import com.myhunterxh.foe.FoeMind;
+import com.myhunterxh.foe.Habit;
+import com.myhunterxh.foe.Twin;
+import java.util.Set;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -55,6 +61,9 @@ public abstract class AbstractNenNpc extends PathfinderMob implements GeoEntity 
             SynchedEntityData.defineId(AbstractNenNpc.class, EntityDataSerializers.BYTE);
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+    private final FoeMind mind = new FoeMind(this);
+    /** No se le ve, y es el doble de alguien: ni pega, ni lo cuenta nadie, ni se guarda. */
+    private boolean hidden, twin;
 
     protected AbstractNenNpc(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -84,6 +93,50 @@ public abstract class AbstractNenNpc extends PathfinderMob implements GeoEntity 
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
     }
+
+    // ── Cómo piensa ───────────────────────────────────────────────────────────
+
+    /** Su cabeza, para quien pelea. Solo la usa el servidor, y quien no llama a su {@code tick} no piensa. */
+    public final FoeMind mind() { return mind; }
+    /** Lo que sabe hacer, donde está ahora. */
+    public Set<Habit> habits() { return Set.of(); }
+    /** Pelea de lejos. */
+    public boolean shoots() { return false; }
+
+    /** Que se le vea o no. Minecraft vuelve a enseñar a cualquiera en su primer tick y cada vez que le cambia un efecto: por eso se apunta aparte. */
+    public void hide(boolean hidden) {
+        this.hidden = hidden;
+        setInvisible(hidden);
+    }
+
+    @Override
+    protected void updateInvisibilityStatus() {
+        super.updateInvisibilityStatus();
+        if (hidden) setInvisible(true);
+    }
+
+    public boolean isTwin() { return twin; }
+
+    /** Es un engaño de {@code real}: se le parece en todo y no es nadie. */
+    public void beTwinOf(AbstractNenNpc real) {
+        twin = true;
+        setCustomName(real.getCustomName());
+        setCustomNameVisible(real.isCustomNameVisible());
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (!twin || level().isClientSide()) return super.hurt(source, amount);
+        Twin.strike(this, source.getEntity());
+        return false;
+    }
+
+    /** El brazo de un doble pasa de largo. */
+    @Override
+    public boolean doHurtTarget(Entity target) { return !twin && super.doHurtTarget(target); }
+
+    @Override
+    public boolean shouldBeSaved() { return !twin && super.shouldBeSaved(); }
 
     /** Textura del NPC, resuelta por el modelo GeckoLib compartido. */
     public abstract ResourceLocation getTextureLocation();

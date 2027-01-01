@@ -12,6 +12,7 @@ import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.phone.GonStory;
 import com.myhunterxh.race.birth.Births;
 import com.myhunterxh.story.underworld.UnderworldChapter;
@@ -30,7 +31,7 @@ public enum FirstStep {
     EXAMINADOR, EXAMEN, COPA, HATSU, ENCARGO, NIVEL, GON, ESTRELLA, NETERO;
 
     /** ¿Ya va por los arcos siguientes? */
-    public static boolean isOver(INenCapability cap) { return UnderworldChapter.of(cap) != null || cap.innate().mustChoose(); }
+    public static boolean isOver(INenCapability cap) { return UnderworldChapter.of(cap) != null || Recall.mustChoose(cap); }
 
     /** La que toca. */
     public static FirstStep current(INenCapability cap) {

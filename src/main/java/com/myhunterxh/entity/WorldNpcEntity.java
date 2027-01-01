@@ -1,5 +1,7 @@
 package com.myhunterxh.entity;
 
+import com.myhunterxh.boss.fight.ArenaGuard;
+import com.myhunterxh.boss.fight.BossBrain;
 import com.myhunterxh.caldera.Folk;
 import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.common.registry.ModWorldNpcs;
@@ -8,8 +10,14 @@ import com.myhunterxh.entity.ai.HeedGoal;
 import com.myhunterxh.entity.ai.NenCombatGoal;
 import com.myhunterxh.entity.ai.ReputationAllyGoal;
 import com.myhunterxh.entity.ai.SquadGoal;
+import com.myhunterxh.foe.FoeMind;
+import com.myhunterxh.foe.Habit;
+import com.myhunterxh.foe.Habits;
+import com.myhunterxh.foe.Knack;
 import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.happening.Happenings;
+import com.myhunterxh.story.StoryEncounters;
+import java.util.Set;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -37,6 +45,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * NPC generico del mundo (civiles y mafiosos sin Nen), data-driven via
@@ -58,6 +67,8 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
     private Band squad;
     /** Su oficio, si vive en una Caldera. Su pueblo lo pone y lo recoge, así que tampoco se guarda. */
     private Folk folk;
+    /** Lo que solo sabe hacer él, si es de los que tienen algo así. */
+    private final @Nullable Knack knack = Knack.of(this);
 
     public WorldNpcEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -80,6 +91,12 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
     public int echo() { return entityData.get(ECHO); }
     public void setEcho(boolean greater) { entityData.set(ECHO, (byte) (greater ? 2 : 1)); }
 
+    @Override
+    public void beTwinOf(AbstractNenNpc real) {
+        super.beTwinOf(real);
+        if (real instanceof WorldNpcEntity npc) entityData.set(ECHO, npc.entityData.get(ECHO));
+    }
+
     /** Ni los ecos ni la gente de una Caldera se guardan con el mundo: si te alejas o cierras, se van. */
     @Override
     public boolean shouldBeSaved() { return echo() == 0 && folk == null && super.shouldBeSaved(); }
@@ -90,7 +107,25 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
         return def != null && def.hostile();
     }
 
+    /** En una sala, en un combate de la historia, con su escuadrón o si es un eco no se va a ningún sitio a curarse. Una marioneta de un jefe no piensa. */
+    @Override
+    public Set<Habit> habits() {
+        if (getPersistentData().getBoolean(BossBrain.MINION)) return Set.of();
+        return echo() > 0 || squad != null || StoryEncounters.belongsToStory(this) || ArenaGuard.inRoom(level(), getX(), getY(), getZ()) ? Habits.staying(kind()) : Habits.of(kind());
+    }
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (knack() instanceof Knack own) own.tick();
+        mind().tick();
+    }
+
+    /** Lo suyo, o null si pelea como todos. Un doble solo lo parece. */
+    public @Nullable Knack knack() { return isTwin() ? null : knack; }
+
     /** Pelea de lejos. */
+    @Override
     public boolean shoots() {
         ModWorldNpcs.NpcDef def = def();
         return def != null && def.ranged();
@@ -159,6 +194,7 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
         }
         // Técnicas de combate por tipo cada 4-7 segundos. Quien no tiene Nen no las usa hasta que lo despierta.
         if (def.hostile() || def.retaliates()) {
+            this.goalSelector.addGoal(0, new FoeMind.Hold(this));
             this.goalSelector.addGoal(2, new NenCombatGoal(this));
             this.goalSelector.addGoal(1, new SquadGoal(this));
         }
@@ -177,6 +213,7 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
             net.minecraft.world.entity.SpawnGroupData data) {
         net.minecraft.world.entity.SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, data);
         ModWorldNpcs.NpcDef def = def();
+        com.myhunterxh.nen.system.FoeGrowth.appeared(this, reason);
         if (def != null && def.hasNen() && def.nenType() != null) {
             com.myhunterxh.nen.capability.INenCapability cap =
                     this.getData(com.myhunterxh.common.registry.ModCapabilities.NEN);
@@ -253,6 +290,7 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
 
     @Override
     public void performRangedAttack(LivingEntity target, float velocity) {
+        if (isTwin() || mind().isSpent()) return; // un doble no tiene flechas, y quien acaba de contestar ya ha usado su turno
         Arrow arrow = new Arrow(level(), this, new ItemStack(Items.ARROW), null);
         // Una flecha quita su daño por su velocidad (1,6): así pega lo mismo que su golpe, y crece con él.
         arrow.setBaseDamage(getAttributeValue(Attributes.ATTACK_DAMAGE) / 1.6);

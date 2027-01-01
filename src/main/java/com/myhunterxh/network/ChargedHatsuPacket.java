@@ -2,9 +2,10 @@ package com.myhunterxh.network;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
-import com.myhunterxh.hatsu.HatsuRegistry;
+import com.myhunterxh.foe.Minds;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.clash.Clashes;
+import com.myhunterxh.hatsu.inner.Pulse;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -38,7 +39,7 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
         context.enqueueWork(() -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
             INenCapability cap = NenCapabilityProvider.get(player);
-            if (!cap.isNenUnlocked() || Clashes.holds(player)) return;
+            if (!cap.isNenUnlocked() || Clashes.holds(player) || Minds.wasCut(player)) return;
 
             // Se cierra la carga pase lo que pase: si algo de lo de abajo la rechaza, el cuerpo vuelve a su sitio.
             int charged = com.myhunterxh.hatsu.CastAnim.endCharge(player, payload.techniqueId, payload.chargeTicks);
@@ -64,7 +65,7 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
         if (cap.getHatsuCooldown(techniqueId) > 0) return false;
 
         if (com.myhunterxh.expedition.Vow.sleeps(cap, tech)) {
-            player.displayClientMessage(Component.translatable(com.myhunterxh.expedition.Vow.why(cap)), true);
+            player.displayClientMessage(com.myhunterxh.expedition.Vow.why(cap, tech), true);
             return false;
         }
         if (tech instanceof com.myhunterxh.hatsu.custom.CustomHatsuTechnique cht) {
@@ -79,12 +80,13 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
                 : 0.0F;
 
         int mastery = com.myhunterxh.hatsu.HatsuMastery.level(cap, techniqueId);
-        var innate = com.myhunterxh.nen.innate.Innate.boost(player, cap, tech);
         float cm = com.myhunterxh.hatsu.HatsuMastery.costMult(cap, techniqueId)
                 * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.auraMult(cap, techniqueId)
                 * com.myhunterxh.nen.system.HunterAttributes.hatsuCostMult(cap)
-                * (tech.hasType() ? com.myhunterxh.quimera.Preps.costMult(cap, tech.type()) : 1.0F)
-                * innate.cost();
+                * (tech.hasType() ? com.myhunterxh.quimera.Preps.costMult(cap, tech.type()) : 1.0F);
+
+        boolean onBeat = Pulse.isOnBeat(player, tech);
+        if (onBeat) cm = 0.0F;
 
         float base = tech.costFor(type) * cm;
         float aura = cap.getCurrentAura();
@@ -109,9 +111,10 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
         float power = pct;
         // Lo que hace la técnica. Si choca con otra espera a ganar, así que lleva consigo todo lo que hace falta para salir más tarde.
         BooleanSupplier land = () -> {
+            Minds.launching(player, techniqueId, hidden);
             HatsuTechnique.beginCast(com.myhunterxh.hatsu.HatsuMastery.damageMult(mastery)
                     * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.damageMult(cap, techniqueId)
-                    * HatsuTechnique.auraScale(cap.getMaxAura()) * innate.damage(), techniqueId);
+                    * HatsuTechnique.auraScale(cap.getMaxAura()) * Pulse.power(onBeat), techniqueId);
             HatsuTechnique.beginPrimeCheck(com.myhunterxh.hatsu.TwoStep.isArmed(player, cap, techniqueId));
             try {
                 return Unseen.during(hidden ? player : null, () -> tech.executeCharged(player, cap, power));
@@ -123,6 +126,7 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
         boolean clashed = !hidden && Clashes.begin(player, tech, power, land);
         if (clashed || land.getAsBoolean()) {
             cap.consumeAura(cost, false);
+            if (onBeat) Pulse.landed(player);
             // Técnicas en dos tiempos ("en espera"): el toque de armado no aplica cooldown todavía.
             boolean primed = !clashed && (HatsuTechnique.consumePrimed() || tech.isPrimedAfterCast(player, cap));
             if (primed) {
@@ -134,7 +138,6 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
             }
             com.myhunterxh.hatsu.HatsuMastery.used(player, cap, tech);
             if (!primed) com.myhunterxh.nen.system.HunterAttributes.onHatsuCast(player, cap, cost);
-            com.myhunterxh.nen.innate.Innate.afterCast(player, cap, innate);
             com.myhunterxh.nen.system.NenXp.grantFromHatsu(cap);
             HatsuTechnique.remember(cap, tech);
             if (tech instanceof com.myhunterxh.hatsu.custom.CustomHatsuTechnique cht2) {

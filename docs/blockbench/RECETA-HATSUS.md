@@ -45,7 +45,7 @@ Los scripts de dibujo están en `art_templates/hatsus/` y los de modelos en `art
 |---|---|---|
 | 1 | **Leer qué hace de verdad**: alcance, duración, golpes, elemento. Si el nombre dice una cosa y el código otra, manda el código | `python ficha.py <id>` |
 | 2 | **Una frase para la silueta y otra para el movimiento.** Si se parece a otro, se cambia antes de dibujar | `hatsus.json`, en «hatsus» |
-| 3 | **Copiar la plantilla** a `client/hatsu/<Nombre>Fx.java` y cambiar todo lo que lleve `◆` | La columna «Parte de» de [las tablas](#los-68-por-parecido) |
+| 3 | **Copiar la plantilla** a `client/hatsu/<Nombre>Fx.java` y cambiar todo lo que lleve `◆` | La columna «Parte de» de [las tablas](#los-que-hay-por-parecido) |
 | 4 | **Apuntar su ensayo**: gesto, carga, alcance, cuándo da y a cuánto está el otro. Con los números del paso 1 | `hatsus.json`, en «ensayos» |
 | 5 | **Mirarlo ya**, aunque sea con el modelo de la plantilla | `python dibujar.py prueba <id>` |
 | 6 | **El modelo**, si es una cosa: `<id>.js` en `art_templates/modelos/`, y su línea en `tipos.json` | `python hacer.py <id>`, y en Blockbench `Taller.load('<id>'); Taller.save('<id>')` |
@@ -191,7 +191,7 @@ Cuando el autor diga que sí a uno:
 1. En `hatsus.json`, `"estado": "juego"`, y `python dibujar.py iguales guardar`. Desde ahí, si una pieza común cambia, avisa.
 2. Otra vez `Taller.save('<id>')`: ahora el modelo ya va a `geo/hatsu/` y `textures/hatsu/`. Antes de aprobarlo se queda en `build/`.
 3. **Si dos Hatsus llevan el mismo modelo**, cada uno lo dice en `hatsus.json` con `"modelo"` (los dos del chicle usan `bungee`).
-4. **Su línea en dos listas:** `Looks` dice quién lo dibuja y `hatsu/HatsuLook.READY`, que el servidor avise. Si no dicen lo mismo, la CI falla (`hatsuLooksMatch`).
+4. **Su línea en `Looks`**, que dice quién lo dibuja, y **quitar `.undrawn()` de su ficha** en `hatsu/HatsuSheets`, para que el servidor avise. Si no dicen lo mismo, la CI falla (`hatsuLooksMatch`).
 5. **La carga llega sola** con la postura. **El golpe se avisa** desde la técnica con `HatsuLook.blow(p, id)…send()`: [cómo](#lo-que-avisa-el-servidor). Las chispas de antes se meten en `HatsuLook.before(…)`: solo las ve quien tiene `visuals_3d` apagado.
    **Un proyectil viejo no es solo dibujo**, aunque su daño sea cero: al tocar frena, quema o moja. No se quita: se lanza con `.drawnAmong(id())`, que no se ve. Al acabar, comparar las líneas `HATSU` de la CI con las de `main`, también «al lado».
 6. **Lo lanzado con In sigue escondido** (`nen/in/Unseen`): esos dos avisos ya lo miran. Uno nuevo tiene que mirarlo también.
@@ -250,7 +250,7 @@ Y lo que le llega en `Cast`: `struck` y `others`, a quién ha dado; `landed`, cu
 
 **Lo que se copia es lo de verdad.** `s.item(dónde, tinte)` dibuja lo que quien lanza lleva en la mano, plano y sin el brillo de lo encantado; `s.icon()` da sus dieciséis por dieciséis puntos; y `Bit.COPY` es el bloque al que se avisó con `.at(…)`.
 
-**El segundo toque puede tener otro gesto:** se dice en `CastFocus.again`. Las esporas se saltan desde el suelo y se tiran con la mano. Si también dura, `.again()` lleva su `.lasts(…)`.
+**El segundo toque puede tener otro gesto:** se dice con `.again(…)` en su ficha, `hatsu/HatsuSheets`. Las esporas se saltan desde el suelo y se tiran con la mano. Si también dura, `.again()` lleva su `.lasts(…)`.
 
 **Lo que pega solo muchas veces** (los Mollogones) manda un `.again()` por golpe, con su `.mode(brazo)` y lo que le queda en `.lasts(…)`. No vuelve a empezar: el dibujo se busca solo el golpe que toca.
 
@@ -292,7 +292,9 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 | Cascotes negros un par de imágenes al abrirse el suelo | El bloque roto se queda a oscuras hasta que le llega la luz | Mientras, la del hueco de encima (`HatsuStage.lightAt`) |
 | Dos dibujos «iguales» no lo eran | Retocar una pieza común cambia los que ya la usan | `dibujar.py iguales` antes de cada commit |
 
-## Los 68, por parecido
+## Los que hay, por parecido
+
+Cien: los 68 primeros están en el juego, y del lote 7 al 11 faltan por dibujar.
 
 En cada lote van seguidos los que comparten plantilla: el primero cuesta y los demás salen rápido. La frase es el punto de partida, no algo cerrado.
 Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py tabla`.
@@ -396,5 +398,62 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 | Marea (`marea`) · **en el juego** | `onda` | Avanzado | Una ola con cresta, no un aro | Se levanta de tus pies, avanza entera y rompe al final |
 | Aullido (`aullido`) · **en el juego** | `onda` | Avanzado | Un lobo de aura sentado detrás de ti, contra la luna | Echa la cabeza atrás, el aire tiembla en capas y la manada los rodea |
 | Mollogones del hambre (`mollogones`) · **en el juego** | `conjuro` | Avanzado | Cuatro brazos flacos con boca en la palma | Salen de la espalda de dos en dos y no paran de buscar |
+
+### Lote 7
+
+| Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
+|---|---|---|---|---|
+| Bandada (`bandada`) | `conjuro` | Avanzado | Una nube de cuervos con las alas abiertas que te sale de la espalda | Dan vueltas a distintas alturas, sin tapar la mira, y se van de uno en uno |
+| Niebla roja (`niebla_roja`) | `cuerpo` | Avanzado | Jirones rojos donde estabas tú | El cuerpo se deshace en tiras y se vuelve a juntar. Mientras dura, no se ve |
+| Cañón del núcleo (`canon_nucleo`) | `rayo` | Avanzado | El pecho abierto de par en par y un rayo recto y grueso que sale de él | Se abre, se enciende el núcleo, dispara y se queda echando vapor |
+| Burbuja (`burbuja`) | `zona` | Avanzado | Una cúpula de agua quieta, con brillo | Sube del suelo, tiembla donde le dan y se cae toda a la vez. Se tiene que ver desde dentro |
+| Desgarro (`desgarro`) | `golpe` | Avanzado | Tres surcos en diagonal, más altos que una persona | Derecha, izquierda, derecha; el tercero abre el suelo |
+| Dentellada (`dentellada`) | `golpe` | Avanzado | Una mandíbula suelta, sin cabeza | Se abre, se cierra de golpe y vuelve contigo por un hilo rojo |
+
+### Lote 8
+
+| Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
+|---|---|---|---|---|
+| Patada de remolino (`whirl_kick`) | `golpe` | Principiante | Una media luna a ras de suelo y otra de pie | Salto con giro y barrido a todos; si alguno cae, la segunda sale recta hacia donde miras |
+| Puños de brasa (`ember_fists`) | `cuerpo` | Maestro | Los dos puños convertidos en brasas que gotean | Cada golpe seguido los enciende un grado más; al quinto, los antebrazos arden enteros y el suelo humea debajo. Si no pega, se apagan |
+| Ocho nodos (`eight_nodes`) | `cuerpo` | Maestro | Ocho puntos de luz en fila por el cuerpo, de la tripa a la frente | Se abren de uno en uno, de abajo arriba, y cada uno suelta un chorro. Con el octavo revienta todo y te quedas dentro de una columna |
+| Puño de nodos (`node_fist`) | `golpe` | Avanzado | Una mano abierta con un punto de luz en la palma | Entra sin empujar, el punto se apaga y una onda le sale al otro por la espalda |
+| Sesenta y cuatro golpes (`sixty_four`) | `golpe` | Maestro | Un círculo partido en ocho en el suelo, con los dos dentro | Seis ráfagas, cada una con el doble de palmas que la anterior y más seguidas. Silencio, y la última le apaga el cuerpo entero |
+| Remolino (`aura_whirl`) | `onda` | Maestro | Una peonza de aire más alta que tú | Giras sobre un pie, los anillos suben y lo que te tiran sale despedido por donde vino. Acaba en seco y te tambaleas |
+| Bisturí de aura (`aura_scalpel`) | `golpe` | Avanzado | Una hoja de luz más fina que un dedo | Tres toques que se quedan dibujados sobre el cuerpo; con el tercero se juntan, y por dentro se le encienden las venas |
+| Pulso perfecto (`perfect_pulse`) | `cuerpo` | Avanzado | Un tambor de luz en el suelo, debajo de ti | Late cada 2 s. Si un Hatsu sale en el latido, el tambor salta y el anillo se ve desde lejos. El aro de la mira ya está hecho |
+
+### Lote 9
+
+| Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
+|---|---|---|---|---|
+| Telaraña (`aura_web`) | `hilo` | Avanzado | Una tela de araña entera, con sus radios | Un hilo desde la muñeca; donde toca, se abre la tela. Atado, le da dos vueltas; de gancho, se tensa y tira de ti; cortando, es un abanico de hilos tirantes |
+| Espinas (`bone_thorns`) | `proyectil` | Avanzado | Un costillar que crece hacia delante | Cada tramo sale del anterior con un chasquido y a mitad de camino se abre en tres. De abrigo, salen de la espalda y los hombros y se erizan si te pegan |
+| Polvo de hierro (`iron_dust`) | `hilo` | Avanzado | Un brazo de limaduras con una mano demasiado grande | Se alarga, agarra y aprieta tres veces, y a cada una se le clavan más. Las púas salen del suelo de fuera adentro; el escudo son placas que giran; la arena se cierra como un puño |
+| Oro de araña (`spider_gold`) | `conjuro` | Maestro | Un chorro de oro líquido que se para en el aire con la forma ya hecha | Gotea de la mano, se estira en la forma elegida y se endurece de un golpe, con un brillo que la recorre. Cuanta más carga, más capas. Con toda, una telaraña de oro detrás de ti |
+| Maqueta (`scale_model`) | `conjuro` | Avanzado | Una casita de papel entre las manos | La despliegas, la sueltas, y crece hasta su tamaño de un tirón, con sus líneas de dibujo en el aire antes de ser de verdad. Al recogerse se pliega al revés |
+| Ramas (`branches`) | `hilo` | Avanzado | Una mano hecha de ramas que sale del suelo | Trepan en espiral por quien pillan, lo levantan y lo estampan. Con las otras dos, el tronco y las tablas salen con hojas, que se caen al acabar |
+
+### Lote 10
+
+| Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
+|---|---|---|---|---|
+| Campo de niebla (`mist_field`) | `zona` | Avanzado | Un banco de niebla con cuerpo, como una nube posada en el suelo | Sale de ti rodando por el suelo, se amontona en el borde y se queda respirando. Dentro se mueven sombras que no son nadie. Se abre a jirones |
+| Mar abierto (`open_sea`) | `onda` | Maestro | Una pared de agua en círculo que se abre desde tus pies | Un silencio, el agua sube en corro y te levanta. Las olas son murallas con cresta; la columna sube girando. Al acabar se va por el centro, como por un desagüe |
+| Señor del elemento (`element_lord`) | `onda` | Avanzado | Siete coronas distintas, una por elemento | El elemento se aprieta encima de la mano y estalla a su manera: el fuego sube, el agua rompe, el hielo cruje, el veneno se arrastra, el rayo salta, el viento gira y la tierra se levanta. Luego te queda un aro pequeño suyo |
+| Hilo de vida (`life_thread`) | `hilo` | Maestro | Una aguja enorme que cose el aire entre los tuyos | Da una puntada en cada uno, el hilo se tensa y late despacio. Cuando alguien va a morir, todo el hilo corre hacia él, hace un nudo, lo levanta y se rompe |
+| Topo (`mole`) | `zona` | Principiante | Un montón de tierra que corre | Te hundes de un giro, el montón abre un surco y, al salir, el suelo revienta hacia arriba con quien tenga encima |
+| Espejismos (`mirages`) | `zona` | Avanzado | El suelo roto como un espejo, con negro debajo | Se raja, los trozos caen y queda un agujero que no existe. Tus tres copias salen de tus propios trozos. A quien cree morirse se le parte el cuerpo en cachos y se los queda mirando |
+
+### Lote 11
+
+| Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
+|---|---|---|---|---|
+| Tinta viva (`living_ink`) | `conjuro` | Avanzado | Un trazo de pincel en el aire que se vuelve animal | Un tigre de tinta a brochazos, un pájaro con alas de pincelada y tres ratones que son una gota con patas. Andando dejan manchas, y al acabar se corren como con la lluvia |
+| Papel (`paper_folding`) | `conjuro` | Avanzado | Una hoja que se dobla sola en el aire | Cuatro dobleces secos y sale. La grulla aletea, el avión va recto, la rana salta y el muñeco se queda de pie con los brazos abiertos. Al llegar se desdobla y se ve lo que llevaba escrito |
+| Flauta de las tres bestias (`three_beast_flute`) | `conjuro` | Maestro | Tres bestias enormes agachadas detrás de quien toca, con una partitura de luz entre las cuatro | Cada nota despierta a una: la ancha de tres bocas, la larga que escupe y la que cae desde arriba. Hilos de música las unen a la flauta; si te mueves se aflojan, y las tres van a su aire |
+| Dos en uno (`two_in_one`) | `cuerpo` | Avanzado | Tu sombra metiéndose en la de otro | Te estiras, entras por su pecho y los ojos se le encienden de tu color. Al salir te despegas de su espalda; si ha muerto contigo dentro, sales despedido y a oscuras |
+| Ritual de sangre (`blood_rite`) | `zona` | Maestro | Un círculo de sangre con dos redondeles unidos por una raya | Se dibuja solo desde tus pies, apuntando siempre a tu rival. En cada corte el círculo se enciende, se te ve el hueso un instante y al otro le aparece la misma herida por un hilo. Al acabar se seca y se levanta en escamas |
+| Cinco corazones (`five_hearts`) | `golpe` | Maestro | Cinco corazones flotando a la espalda, como máscaras | La mano entra en el pecho sin herida y se queda el latido. Si cae, su corazón se le va, llega a tu mano y se coloca detrás de ti. Al gastarlo se le abre una cara y se deshace; si te salva, uno se te mete en el pecho y te levanta |
 
 <!-- fin de las tablas -->

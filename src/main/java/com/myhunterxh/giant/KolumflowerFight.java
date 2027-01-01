@@ -17,11 +17,13 @@ import net.minecraft.world.level.block.Blocks;
  * Kolumflower. Cerrada no hay quien le haga daño: se abre sola para beber, y tira de ti. Con Ren le das más de lo que puede tragar y se atraganta, abierta de par en
  * par; sin Ren se bebe tu aura y se cura con ella.
  */
-final class KolumflowerFight extends GiantFight {
+public class KolumflowerFight extends GiantFight {
 
     private static final ParticleOptions ROOTS = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MANGROVE_ROOTS.defaultBlockState());
     /** Cuándo empieza a abrirse para beber, y a cerrarse, según su animación. */
     private static final int OPENS = 17 + GiantEntity.BLEND, SNAPS = 48 + GiantEntity.BLEND;
+    /** Hasta cuándo enseña el centro cuando se atraganta. */
+    private static final int GAPES = 48 + GiantEntity.BLEND;
     /** Cada cuánto vuelve a salir la raíz que te persigue. */
     private static final int CHASE = 11;
     /** Lo que tarda la segunda tanda de espinas, por los huecos de la primera. */
@@ -29,6 +31,9 @@ final class KolumflowerFight extends GiantFight {
     private static final double PULL = 0.034;
 
     KolumflowerFight(ServerPlayer p, BlockPos center) { super(p, GiantKind.KOLUMFLOWER, center); }
+
+    /** La que estaba dormida. */
+    protected KolumflowerFight(ServerPlayer p, GiantEntity asleep) { super(p, asleep); }
 
     @Override protected ParticleOptions dust() { return ROOTS; }
 
@@ -42,7 +47,7 @@ final class KolumflowerFight extends GiantFight {
     }
 
     /** Levanta los cuatro brazos y los clava: la raíz sale debajo de ti, y vuelve a salir donde estés. */
-    private void roots(ServerPlayer p, boolean late) {
+    protected final void roots(ServerPlayer p, boolean late) {
         int hit = act(Gesture.ATTACK), times = late ? 3 : 2;
         for (int i = 0; i < times; i++) {
             if (i == 0) mark(p, under(p, 2.4), hit, 0.5F);
@@ -54,7 +59,7 @@ final class KolumflowerFight extends GiantFight {
     }
 
     /** Golpea hacia fuera y el suelo se parte en radios. Uno va siempre a por ti; a media vida, después van los huecos. */
-    private void thorns(ServerPlayer p, boolean late) {
+    protected final void thorns(ServerPlayer p, boolean late) {
         int hit = act(Gesture.CAST), count = late ? 6 : 5;
         float yaw = yawTo(p);
         spokes(p, yaw, count, hit);
@@ -69,7 +74,7 @@ final class KolumflowerFight extends GiantFight {
     }
 
     /** Se abre y tira de ti. */
-    private void drink(ServerPlayer p, boolean late) {
+    protected final void drink(ServerPlayer p, boolean late) {
         int thirst = act(Gesture.DRINK);
         ask(p, Answer.REN, thirst, true);
         after(OPENS, () -> {
@@ -90,12 +95,12 @@ final class KolumflowerFight extends GiantFight {
     @Override
     protected void answered(ServerPlayer p, Answer what, boolean right) {
         if (right) {
-            act(Gesture.BURST);
-            open(Guard.WIDE, length(Gesture.BURST) - 8);
+            act(Gesture.STAGGER);
+            open(Guard.WIDE, GAPES);
             sound("entity.ravager.stunned", 3, 0.6F);
             level.sendParticles(ParticleTypes.CRIMSON_SPORE, middle.x, middle.y + 5, middle.z, 120, 2, 2, 2, 0.1);
             p.displayClientMessage(Component.translatable("giant.myhunterxh.kolumflower.choked"), true);
-            rest(length(Gesture.BURST));
+            rest(length(Gesture.STAGGER));
             return;
         }
         INenCapability cap = NenCapabilityProvider.get(p);

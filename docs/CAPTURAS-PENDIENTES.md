@@ -154,7 +154,7 @@ Rama `claude/blockbench-hatsus-lote6`. Cómo tienen que verse: [la lámina del l
 
 ## El aura
 
-Rama `claude/blockbench-aura`. Cómo tiene que verse: [`DISENO-AURA.md`](DISENO-AURA.md).
+Rama `claude/blockbench-aura`. Cómo tiene que verse: [`DISENO-AURA.md`](archivados/DISENO-AURA.md).
 
 ### Fotos que ya salen solas
 

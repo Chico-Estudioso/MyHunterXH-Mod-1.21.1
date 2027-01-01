@@ -32,7 +32,7 @@ import java.util.UUID;
 
 /**
  * Los carteles de «Se busca»: cuáles se pueden coger, por dónde se va, lo que pagan y cómo acaban. Lo que hay en el mundo es cosa de {@link Pursuits}.
- * Los puede coger cualquiera con Nen; los puntos son solo para quien es Cazarrecompensas. El diseño, en {@code docs/DISENO-PROFESIONES.md}.
+ * Los puede coger cualquiera con Nen; los puntos son solo para quien es Cazarrecompensas. El diseño, en {@code docs/archivados/DISENO-PROFESIONES.md}.
  */
 public final class Bounties {
 

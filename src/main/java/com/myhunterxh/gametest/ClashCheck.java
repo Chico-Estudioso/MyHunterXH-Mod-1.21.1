@@ -9,6 +9,8 @@ import com.myhunterxh.boss.fight.BossBrain;
 import com.myhunterxh.boss.fight.BossKit;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
+import com.myhunterxh.foe.Habit;
+import com.myhunterxh.foe.Habits;
 import com.myhunterxh.hatsu.CastAnim;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
@@ -16,6 +18,7 @@ import com.myhunterxh.hatsu.clash.Clashes;
 import com.myhunterxh.hatsu.clash.Rhythm;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import java.util.Set;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
@@ -61,6 +64,7 @@ final class ClashCheck {
                 for (Way way : Way.values()) one(steps, def, move, way, false);
                 if (move.equals("bull_charge")) one(steps, def, move, Way.GANA, true);
             }
+            habits(steps, def);
             steps.add(BossCheck.once(() -> BossArena.forfeit(p())));
             steps.add(BossCheck.wait(6));
         }
@@ -102,6 +106,60 @@ final class ClashCheck {
             health = 0;
         }));
         steps.add(() -> play(name, way, on));
+    }
+
+    /** Lo que sabe, además de sus ataques: no espera a su turno si te ve cargar, y se cansa de que le tires siempre lo mismo. */
+    private static void habits(List<BooleanSupplier> steps, BossDef def) {
+        Set<Habit> knows = Habits.of(def.id());
+        HatsuTechnique ball = HatsuRegistry.get(BALL);
+        BooleanSupplier calm = () -> {
+            BossBrain b = brain();
+            BossCheck.settle();
+            still();
+            return b == null || b.state() == BossBrain.State.IDLE;
+        };
+        if (knows.contains(Habit.CUTS) || knows.contains(Habit.CLASHES)) {
+            steps.add(calm);
+            steps.add(BossCheck.once(() -> {
+                BossBrain b = brain();
+                if (b == null) return;
+                b.attentive();
+                t = b.replied();
+                waited = 0;
+            }));
+            steps.add(() -> {
+                BossBrain b = brain();
+                if (b == null) return true;
+                still();
+                if (b.replied() > t) {
+                    MyHunterXH.LOGGER.info("COSTUMBRE {}: te ve cargar y contesta con {} a los {} ticks", def.id(), b.current() == null ? "nada" : b.current().id, waited % 120);
+                    CastAnim.cancelCharge(p());
+                    return true;
+                }
+                // Si está en otra cosa, se le deja y se carga otra vez.
+                if (waited % 120 == 0) {
+                    CastAnim.cancelCharge(p());
+                    CastAnim.beginCharge(p(), ball);
+                }
+                if (++waited < 1_800) return false;
+                expect.that(false, def.id() + ": te ve cargar y no hace nada");
+                return true;
+            });
+        }
+        if (!knows.contains(Habit.LEARNS)) return;
+        for (int i = 0; i <= NenConfig.COMMON.mindLearn.get(); i++) {
+            boolean last = i == NenConfig.COMMON.mindLearn.get();
+            if (i == 0) steps.add(BossCheck.once(() -> { if (brain() != null) brain().watched("otra"); }));
+            // En el mismo tick en el que está quieto: en el siguiente ya podría haber empezado un ataque, y a medias de uno no se quita.
+            steps.add(() -> {
+                if (!calm.getAsBoolean()) return false;
+                BossBrain b = brain();
+                if (b == null) return true;
+                b.watched(BALL);
+                expect.that(b.dodges(BALL) == last, def.id() + (last ? ": no se cansa de lo mismo" : ": lo esquiva antes de tiempo"));
+                return true;
+            });
+        }
     }
 
     private static void still() {

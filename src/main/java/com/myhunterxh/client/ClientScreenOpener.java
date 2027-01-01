@@ -71,9 +71,9 @@ public final class ClientScreenOpener {
         Minecraft.getInstance().setScreen(new com.myhunterxh.client.screen.StoryChoiceScreen(question));
     }
 
-    /** El renacer: primero lo que se va y después la elección de habilidad nata. */
+    /** El renacer: primero lo que se va y después lo que se recuerda o a qué se abre. */
     public static void openReborn(com.myhunterxh.network.RebornPacket lost) {
-        Minecraft.getInstance().setScreen(lost.hexagon().length == 0 ? new com.myhunterxh.client.screen.InnateCreatorScreen()
+        Minecraft.getInstance().setScreen(lost.hexagon().length == 0 ? new com.myhunterxh.client.screen.RecallScreen()
                 : new com.myhunterxh.client.screen.ZeroScreen(lost));
     }
 
@@ -233,6 +233,9 @@ public final class ClientScreenOpener {
         if (Minecraft.getInstance().screen instanceof com.myhunterxh.client.screen.PressScreen open) open.update(said);
         else if (!said.worked()) Minecraft.getInstance().setScreen(new com.myhunterxh.client.screen.PressScreen(said));
     }
+
+    /** Elegir cómo sale un Hatsu de los que tienen varias maneras. */
+    public static void openTrick(com.myhunterxh.network.OpenTrickPacket said) { Minecraft.getInstance().setScreen(new com.myhunterxh.client.screen.TrickScreen(said)); }
 
     /** La mesa de su raza. */
     public static void openRaceTable() {

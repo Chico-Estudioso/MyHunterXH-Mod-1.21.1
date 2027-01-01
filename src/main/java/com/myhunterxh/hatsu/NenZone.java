@@ -1,6 +1,7 @@
 package com.myhunterxh.hatsu;
 
 import com.myhunterxh.hatsu.Dust;
+import com.myhunterxh.foe.Minds;
 import com.myhunterxh.hatsu.element.Element;
 import com.myhunterxh.hatsu.element.Elements;
 import com.myhunterxh.nen.NenType;
@@ -97,6 +98,7 @@ public final class NenZone implements MauEffects.Active {
         DamageSource src = ownerP != null
                 ? ownerP.damageSources().playerAttack(ownerP) : level.damageSources().magic();
         HatsuTechnique.asHatsu(technique, () -> Aim.near(level, center, radius, ownerP).forEach(t -> {
+            if (Minds.slips(t)) return;
             touch(t, src);
             if (Elements.of(technique, null) == null && ownerP instanceof ServerPlayer p) Elements.touch(p, t, kind.element); // las del Creador
         }));

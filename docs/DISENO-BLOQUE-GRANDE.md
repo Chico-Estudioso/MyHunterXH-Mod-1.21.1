@@ -1,6 +1,6 @@
 # El bloque grande, pasado al Nen
 
-**Decidido con el autor el 2027-01-01, pregunta a pregunta. Todavía no hay nada construido.**
+**Decidido con el autor el 2027-01-01, pregunta a pregunta.** Ya están construidos, sin jugar, los [rivales que piensan](DISENO-RIVALES.md), [veintiséis Hatsus](HATSUS-NUEVOS.md) y [el nuevo renacer](DISENO-RENACER.md). Los Hatsus esperan a que el autor los repase. Lo demás está sin empezar.
 
 Sale de las ideas que tenía para un mod propio de Naruto. Aquí está lo que entra, lo que no y lo que falta por hablar.
 
@@ -38,6 +38,8 @@ Antes del paso 1 va la **ficha única por técnica**, ya aprobada en [la propues
 
 Hoy los jefes y los expedientes leen lo que haces. Los enemigos corrientes, no: van hacia ti y sueltan su técnica cada pocos segundos.
 
+**Hecho: [`DISENO-RIVALES.md`](DISENO-RIVALES.md).** 🟦 El autor pidió después que lo llevaran también los jefes de las mafias y los personajes que saben pelear. Para los jefes hay una sexta 🟨: **Manda**.
+
 🟨 Cinco costumbres, y **cada enemigo sabe una o dos**. El más fuerte no es el que más pega, sino el que más sabe:
 
 | Costumbre | Qué hace | Cómo se le gana |
@@ -55,7 +57,9 @@ Hoy los jefes y los expedientes leen lo que haces. Los enemigos corrientes, no: 
 
 ## 2 · Veinticuatro Hatsus
 
-🟦 Todos aceptados. Primero se montan, y después se decide dónde va cada uno.
+🟦 Todos aceptados. **Montados en #366**, a la espera de sus instructores: cómo quedaron, cómo se para cada uno y qué le falta, en [`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md).
+
+![Los veintitrés y los tres que antes eran habilidades natas](img/hatsus-nuevos.jpg)
 
 | Hatsu | Tipo y rango 🟨 | Qué hace |
 |---|---|---|
@@ -104,9 +108,9 @@ Hoy los jefes y los expedientes leen lo que haces. Los enemigos corrientes, no: 
 
 ### Las fichas
 
-🟨 **Borrador, para que el autor quite, cambie o añada.** No se construye ninguno hasta que diga que sí. Los de la Caldera no llevan nombre propio, como el resto de su gente.
+🟦 **Elegidos todos por el autor (2027-01-01),** con sus nombres. 🟨 Lo que pide cada uno es mío, y se repasa en el bloque siguiente junto con su historia.
 
-**De la serie** (🟦 elegidos):
+**De la serie:**
 
 | | Dónde está | Qué te pide | Qué enseña |
 |---|---|---|---|
@@ -115,18 +119,30 @@ Hoy los jefes y los expedientes leen lo que haces. Los enemigos corrientes, no: 
 | **Melody** | Un claro donde no cantan los pájaros | Que te quedes a escuchar una canción entera sin moverte, pase lo que pase | Flauta de las tres bestias |
 | **Nobunaga** | Sentado en medio de una sala vacía. Nadie entra en su círculo | Que entres | Las armas y el Shu |
 
-**Propios** (🟨 me los he inventado yo):
+**Propios:**
 
 | | Cómo es | Dónde está | Qué te pide | Qué enseña |
 |---|---|---|---|---|
-| **Nadir** | No ve, y nunca ha visto. Da masajes y sabe cómo estás antes de que hables. *«Tienes el hombro izquierdo mintiendo.»* | Una casa de baños | Que le traigas a tres personas cansadas | Puño de nodos, Remolino, Sesenta y cuatro golpes |
-| **Tomasa Brinco** | Ochenta años, y no baja una escalera andando. *«¿Sentarme? Ya me sentaré cuando me muera.»* | Lo alto de un molino | Que la alcances | Patada de remolino, Ocho nodos |
-| **Ovidio Mancha** | Le tiene miedo a una hoja en blanco, y por eso pinta encima de todo. *«No la toques. Aún está pensando.»* | Una casa con las paredes dibujadas por dentro y por fuera | Encontrar un dibujo que se le ha escapado | Tinta viva, Maqueta |
-| **Quilate** | Debe dinero a todo el mundo y va lleno de oro. Ninguna pieza dura hasta mañana. *«Te lo pago ahora mismo. Cóbralo deprisa.»* | Cada semana, en un pueblo distinto, huyendo | Que cobres a alguien con oro de pega, o que no lo hagas | Oro de araña |
-| **Quien cava** | Sale del suelo donde menos lo esperas y se lleva un susto siempre | Caldera encendida, en un puesto con más agujeros que mostrador | Buscar su casa: la ha enterrado y no se acuerda de dónde | Topo, Ramas |
-| **Quien barre** | Barre las virutas de la fábrica, y las virutas le siguen | Caldera encendida, a la puerta de la fábrica | Recoger el hierro que se ha ido detrás de otra persona | Polvo de hierro |
-| **Quien está preso** | Curaba a los heridos de los dos lados, y a nadie le gustó | Caldera tomada, encerrado | Que la liberes | Bisturí de aura |
-| **La última lumbre** | Cuando se apagó la fábrica se quedó calentándola a puñetazos. No ha dado bastante | Caldera apagada, dentro del horno | Que la enciendas | Puños de brasa |
+| **Komonrra** | No ve, y nunca ha visto. Siempre con una túnica verde y negra. Da masajes y sabe cómo estás antes de que hables. *«Tienes el hombro izquierdo mintiendo.»* | Una casa de baños | Que le traigas a tres personas cansadas | Puño de nodos, Remolino, Sesenta y cuatro golpes |
+| **Kuin Lila** | Una leyenda entre los Potenciadores, precisamente por los Ocho nodos. Ochenta años, y no baja una escalera andando. *«¿Sentarme? Ya me sentaré cuando me muera.»* | Lo alto de un molino | Que le alcances | Patada de remolino, Ocho nodos |
+| **Porporoncho Sharp** | Le tiene miedo a una hoja en blanco, y por eso pinta encima de todo. *«No la toques. Aún está pensando.»* | Una casa con las paredes dibujadas por dentro y por fuera | Encontrar un dibujo que se le ha escapado | Tinta viva, Maqueta |
+| **Quilate** | Debe dinero a todo el mundo y va lleno de oro. Ninguna pieza dura hasta mañana. Es el hermano de Machi. *«Te lo pago ahora mismo. Cóbralo deprisa.»* | Cada semana, en un pueblo distinto, huyendo | Que cobres a alguien con oro de pega, o que no lo hagas | Oro de araña, y solo eso |
+| **Virsical** | Cava. Sale del suelo donde menos te lo esperas y se lleva un susto siempre | Caldera encendida, en un puesto con más agujeros que mostrador | Buscar su casa: la ha enterrado y no se acuerda de dónde | Topo, Ramas |
+| **Ronoban** | Barre las virutas de la fábrica, y las virutas le siguen | Caldera encendida, a la puerta de la fábrica | Recoger el hierro que se ha ido detrás de otra persona | Polvo de hierro |
+| **Sosta** | Curaba a los heridos de los dos lados, y a nadie le gustó | Caldera tomada, en una celda | Que liberes la Caldera | Bisturí de aura |
+| **Ínfernal** | Cuando se apagó la fábrica se quedó calentándola a puñetazos. No ha dado bastante | Caldera apagada, dentro del horno | Que la enciendas | Puños de brasa |
+
+Estos cuatro son los únicos de la Caldera con nombre propio. El resto de su gente sigue sin él.
+
+### Su historia, y cómo se cruzan
+
+🟦 **Cada instructor tiene su vida y sus líos con los demás.** Hablando con uno te habla de otro, te dice dónde encontrarlo y te pasa su contacto. Se hace en el bloque siguiente, para los nuevos y para los dieciocho de ahora: está en [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md), y el autor la ha confirmado.
+
+🟦 **Machi y Quilate** (del autor, 2027-01-01):
+
+- Son hermanos. Quilate **se negó en redondo** a que Machi entrara en el Genei Ryodan, y huyó de Ciudad Meteoro.
+- Al volver se enteró de lo que había pasado con Machi. **Desde entonces se odian.**
+- Tú hablas con los dos por separado, y en los mensajes de cada uno **se nota que se echan de menos**. Gracias a ti, algo se mueve.
 
 **De las familias** (con sus aldeas, del tercer renacer al quinto):
 
@@ -181,7 +197,7 @@ Rehacen el Doble Falso y el Clon de Humo. 🟨 El daño se reparte entre los que
 |---|---|
 | La tienes dormida, y despertarla del todo es muy difícil | Las mafias coleccionan ojos. Consigues los dos primeros y **se los das a Kurapika**, si os lleváis bien. Él te enseña, y vas a por otros dos para ti, con un injerto |
 
-🟦 **La habilidad nata «Ojos encendidos» se quita,** porque hace lo mismo. 🟨 Quien ya la tenga elige otra, sin renacer.
+🟦 **La habilidad nata «Ojos encendidos» acaba aquí.** Las siete natas se reparten, y renacer da otra cosa: [`DISENO-RENACER.md`](DISENO-RENACER.md).
 
 🟦 **El Byakugan es el Gyo dominado,** y puede llegar cualquiera: el mundo en blanco y negro, lo vivo en amarillo, cada aura con su tamaño y su color, y más lejos cuanto más te concentras.
 
@@ -265,8 +281,7 @@ Su dueño no la pierde. 🟦 Te quedas con esa para siempre, y **solo se cambia 
 
 | | Pregunta | Lo que haría |
 |---|---|---|
-| **BG1** | **Las fichas de los tutores nuevos.** ¿Cuáles quitas o cambias? | Las de arriba |
-| **BG2** | **Cómo conoces a los dieciocho de ahora.** El autor pidió hablarlo | Te traigo la lista, con un sitio y un encargo para cada uno |
-| **BG3** | Las Manos de asesino de los Zoldyck y la nata **«Sangre de asesino»** hacen casi lo mismo: que no te vean y pegar más por sorpresa | Quitarle a la nata lo de desaparecer, y dejarle lo de aguantar venenos y rayos |
-| **BG4** | La hoja de la mano y la nata **«Mano ladrona»** roban técnicas las dos | Que convivan. La nata roba a un rival malherido, cambia cuantas veces quieras y cuesta más aura; la hoja es una sola, y cuesta lo normal |
+| **BG2** | **La historia de los instructores** y cómo se conoce a cada uno, los nuevos y los dieciocho de ahora | ✅ [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md), confirmado |
 | **BG5** | Las tramas de las nueve familias. Son historia, así que van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
+
+**Contestadas el 2027-01-01:** las fichas (BG1), las Manos de asesino como estaban pensadas (BG3) y la hoja de la mano (BG4). Las dos últimas chocaban con dos natas que ya no existen.

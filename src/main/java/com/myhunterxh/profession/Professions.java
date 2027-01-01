@@ -26,7 +26,7 @@ import net.minecraft.world.entity.player.Player;
 
 /**
  * Las seis profesiones: con qué sube cada una y lo que da cada grado. <b>Todas sus reglas están aquí</b>; quien las aplica pregunta. Ninguna pega más
- * fuerte ni aguanta más golpes. El diseño, en {@code docs/DISENO-PROFESIONES.md}.
+ * fuerte ni aguanta más golpes. El diseño, en {@code docs/archivados/DISENO-PROFESIONES.md}.
  */
 public final class Professions {
 

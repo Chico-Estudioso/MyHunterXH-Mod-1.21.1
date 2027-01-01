@@ -3,6 +3,7 @@ package com.myhunterxh.prestige;
 import com.myhunterxh.nameless.Ashes;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.network.HeraldPacket;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -17,7 +18,7 @@ public final class Keepsakes {
     /** Una vez por segundo: lo que falte por entregar, también a quien renació antes de que existiera. */
     public static void tickSecond(ServerPlayer p, INenCapability cap) {
         int had = cap.prestige().gifts(), now = cap.innate().rebirths();
-        if (now <= had || cap.innate().mustChoose()) return;
+        if (now <= had || Recall.mustChoose(cap)) return;
         MutableComponent list = Component.empty();
         for (Keepsake k : Keepsake.values()) {
             if (k.rebirths <= had || k.rebirths > now) continue;

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "hard=0": {
+      "model": "myhunterxh:block/spider_gold_soft"
+    },
+    "hard=1": {
+      "model": "myhunterxh:block/spider_gold_soft"
+    },
+    "hard=2": {
+      "model": "myhunterxh:block/spider_gold"
+    },
+    "hard=3": {
+      "model": "myhunterxh:block/spider_gold"
+    }
+  }
+}

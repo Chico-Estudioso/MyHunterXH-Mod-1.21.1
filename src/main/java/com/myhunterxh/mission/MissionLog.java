@@ -35,6 +35,7 @@ import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.system.StarTrials;
 import com.myhunterxh.plot.Plot;
@@ -221,7 +222,7 @@ public final class MissionLog {
     private enum Arc { EXAMEN, MAFIAS, ISLA, PALACIO, CONTINENTE, MURALLA, DESPUES }
 
     private static Arc now(INenCapability cap) {
-        if (cap.innate().mustChoose()) return Arc.PALACIO;
+        if (Recall.mustChoose(cap)) return Arc.PALACIO;
         if (UnderworldEnding.of(cap) == null) return Arc.MAFIAS;
         int lives = cap.innate().rebirths();
         if (lives == 0) return Bosses.allDefeated(cap) ? Arc.PALACIO : Arc.ISLA;

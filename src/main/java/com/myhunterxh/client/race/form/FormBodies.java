@@ -78,7 +78,7 @@ public final class FormBodies {
     }
 
     /** Su nombre encima, con las reglas de siempre: el propio no, y de lejos tampoco. */
-    private static void name(Player p, PoseStack pose, MultiBufferSource buffer, int light) {
+    public static void name(Player p, PoseStack pose, MultiBufferSource buffer, int light) {
         Minecraft mc = Minecraft.getInstance();
         double far = mc.getEntityRenderDispatcher().distanceToSqr(p), most = p.isDiscrete() ? NAME_LOW : NAME;
         if (!Minecraft.renderNames() || p == mc.getCameraEntity() || mc.player == null || p.isInvisibleTo(mc.player) || far > most * most) return;

@@ -24,7 +24,8 @@ public final class ExpeditionState {
     /** Escenas que ya ha visto. */
     public static final int SEEN_THREAT = 1, SEEN_GATE = 2, SEEN_AIR = 4, SEEN_BREATHS = 8, SEEN_PRESSURE = 16, SEEN_FAREWELL = 32, SEEN_VOW = 64,
             SEEN_WALL = 128, SEEN_NAME = 256, SEEN_NOBODY = 512,
-            SEEN_COUNT = 1024, SEEN_KNOCK = 2048; // Las tres puertas: 2048, 4096 y 8192.
+            SEEN_COUNT = 1024, SEEN_KNOCK = 2048, // Las tres puertas: 2048, 4096 y 8192.
+            SEEN_FIRST = 16384;
 
     /** Ha comido el fruto: respira en el Continente. */
     private boolean lungs;

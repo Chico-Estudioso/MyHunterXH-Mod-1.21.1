@@ -4,6 +4,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.entity.ai.FleeGoal;
 import com.myhunterxh.entity.ai.NenCombatGoal;
+import com.myhunterxh.foe.Habit;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenType;
@@ -11,6 +12,7 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.FoeGrowth;
 import com.myhunterxh.MyHunterXH;
+import java.util.Set;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -41,6 +43,10 @@ public abstract class SceneEntity extends WorldNpcEntity {
     private String like;
 
     protected SceneEntity(EntityType<? extends PathfinderMob> type, Level level) { super(type, level); }
+
+    /** Cada uno de estos tiene su propia regla, y la cuenta su escena. */
+    @Override
+    public Set<Habit> habits() { return Set.of(); }
 
     /** Como se pide para dibujarlo en una pantalla. */
     public abstract String actor();

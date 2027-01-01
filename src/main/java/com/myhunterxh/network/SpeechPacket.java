@@ -15,9 +15,10 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * @param kind qué es ({@code Speaker.Kind}, por su orden)
  * @param call habla por el Teléfono
  * @param ring acaba de llamar: antes suena
+ * @param tone lo grave que lo dice, sobre su voz de siempre: uno es como siempre
  * @param line la línea entera, con el nombre delante
  */
-public record SpeechPacket(String name, int color, String face, int kind, boolean call, boolean ring, Component line) implements CustomPacketPayload {
+public record SpeechPacket(String name, int color, String face, int kind, boolean call, boolean ring, float tone, Component line) implements CustomPacketPayload {
 
     public static final Type<SpeechPacket> TYPE = new Type<>(MyHunterXH.id("speech"));
 
@@ -29,10 +30,11 @@ public record SpeechPacket(String name, int color, String face, int kind, boolea
                 buf.writeVarInt(p.kind);
                 buf.writeBoolean(p.call);
                 buf.writeBoolean(p.ring);
+                buf.writeFloat(p.tone);
                 ComponentSerialization.STREAM_CODEC.encode(buf, p.line);
             },
             buf -> new SpeechPacket(buf.readUtf(), buf.readInt(), buf.readUtf(), buf.readVarInt(), buf.readBoolean(), buf.readBoolean(),
-                    ComponentSerialization.STREAM_CODEC.decode(buf)));
+                    buf.readFloat(), ComponentSerialization.STREAM_CODEC.decode(buf)));
 
     public static void handleClient(SpeechPacket payload, IPayloadContext context) { context.enqueueWork(() -> ClientSpeech.receive(payload)); }
 

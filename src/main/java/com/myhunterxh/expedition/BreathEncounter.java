@@ -330,7 +330,7 @@ public final class BreathEncounter extends StoryEncounter {
             act(Move.SWEEP, 74);
             seenPockets = false;
             sound(p, "block.fire.extinguish", 1.2F, 0.5F);
-            p.displayClientMessage(Component.translatable("expedition.myhunterxh.gas", answer.label(NenCapabilityProvider.get(p))), true);
+            p.displayClientMessage(Component.translatable("expedition.myhunterxh.gas", answer.label()), true);
         }
         if (c >= 205 && t % 30 == 0) {
             act(Move.BLOW, 26);
@@ -589,7 +589,7 @@ public final class BreathEncounter extends StoryEncounter {
             sound(p, "block.note_block.bell", 1.5F, 0.7F);
             return;
         }
-        Component name = what.label(NenCapabilityProvider.get(p));
+        Component name = what.label();
         Expedition.title(p, name.copy().withColor(0xFFE27A), Component.translatable(quiet ? "expedition.myhunterxh.ask.still" : "expedition.myhunterxh.ask"));
         sound(p, "block.note_block.bell", 1.5F, 0.7F);
     }
@@ -605,7 +605,7 @@ public final class BreathEncounter extends StoryEncounter {
         boolean held = isHeld(NenCapabilityProvider.get(p)), moved = still && stood.distanceTo(p.position()) > STILL;
         if (held && !moved) right(p);
         else wrong(p, Component.translatable(moved && held ? "expedition.myhunterxh.ask.moved" : asked == Districts.Answer.CHANGE ? "expedition.myhunterxh.ask.tarred"
-                : "expedition.myhunterxh.ask.missed", asked.label(NenCapabilityProvider.get(p))));
+                : "expedition.myhunterxh.ask.missed", asked.label()));
     }
 
     private boolean isHeld(INenCapability cap) {

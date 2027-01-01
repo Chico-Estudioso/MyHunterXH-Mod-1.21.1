@@ -348,7 +348,7 @@ public class ContinentMapScreen extends NenScreen {
         y = row(g, Component.translatable("expedition.myhunterxh.map.state"), Component.translatable("expedition.myhunterxh.map." + now), x, y, w,
                 free ? GOOD : open ? GOLD : hidden ? DIM : BAD);
         if (hidden) return lines(g, Component.translatable(realm.key() + ".desc"), x, y + 2, w, 3, TEXT);
-        if (answer != null) y = row(g, Component.translatable("expedition.myhunterxh.map.hold"), answer.label(ClientNenData.localPlayer()), x, y, w, TEXT);
+        if (answer != null) y = row(g, Component.translatable("expedition.myhunterxh.map.hold"), answer.label(), x, y, w, TEXT);
         if (answer != null) {
             int lit = Districts.sealsLit(state, realm);
             y = row(g, Component.translatable(outer ? "expedition.myhunterxh.map.memories" : "expedition.myhunterxh.map.seals"),

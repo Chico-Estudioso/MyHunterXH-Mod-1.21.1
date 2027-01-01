@@ -21,18 +21,18 @@ Para probarlo ya: `/hxh fusion <pareja> [armonía]` y la **J**. Agachándote y p
 
 ## La idea
 
-Puedes coleccionar las nueve bestias, luchar con cualquiera de ellas y ganarte su confianza. Solo con **una** podrás conseguir la forma híbrida. La pareja se conserva al renacer y la habilidad nata se sigue eligiendo por separado.
+Puedes coleccionar las nueve bestias, luchar con cualquiera de ellas y ganarte su confianza. Solo con **una** podrás conseguir la forma híbrida. La pareja se conserva al renacer, aparte de [lo que elijas recordar](DISENO-RENACER.md).
 
 ## Cómo se consigue
 
-**Diseño aprobado el 2026-12-31.** Sustituye la elección de pareja en la pantalla de habilidades natas (D30).
+**Diseño aprobado el 2026-12-31.** Sustituye la elección de pareja al renacer (D30).
 
 | Etapa | Qué vive el jugador |
 |---|---|
 | Fichas | Intenta conseguir una bestia. Cuando sale, se anuncia su nombre y queda en la colección |
 | Primera bestia | Se abre la misión de ganar todo el afecto posible en la etapa actual |
 | Invocación | Solo una a la vez. Hay que despedirla antes de cambiar. Volver a llamar a la misma tarda 10 segundos y llamar a otra, 5 minutos |
-| Confianza | Cada bestia conserva su propio afecto al renacer. Luchar juntos y cumplir [sus peticiones](GUION-BESTIAS.md) lo aumenta |
+| Confianza | Cada bestia conserva su propio afecto al renacer. Luchar juntos y cumplir [sus peticiones](archivados/GUION-BESTIAS.md) lo aumenta |
 | Primer hito | Al llegar a 60 de afecto, la bestia explica qué puede llegar a hacer y qué mejoras esperan a 80 y 100 |
 | Afecto casi máximo | Se ofrece una misión para intentar acceder a la forma híbrida con esa bestia. Antes de decidir, se explica que todas son buenas y que solo podrá elegir una |
 | Elección | Conservar las demás bestias y poder seguir invocándolas. Renacer no concede otra elección |
@@ -47,7 +47,7 @@ El afecto es la armonía de cada bestia. Evitar dos contadores para la misma rel
 
 **Primera versión para probar.** Se gana +1 por victoria compartida (+5 frente a un jefe), +1 por protegerse una vez al día y +3 por la petición. Repetir el mismo tipo de rival con la misma bestia reduce los puntos a la mitad, redondeando hacia abajo, hasta el día siguiente. El afecto nunca baja.
 
-Con **90 de afecto y un renacer**, la prueba provisional pide vencer juntos a tres tipos distintos de enemigo. Ambos deben golpear en los últimos 20 segundos y uno de los dos debe rematar. Se puede abandonar sin perder afecto. Tras superarla se pide una confirmación expresa. La elección se guarda para futuras vidas y deja disponible la habilidad nata.
+Con **90 de afecto y un renacer**, la prueba provisional pide vencer juntos a tres tipos distintos de enemigo. Ambos deben golpear en los últimos 20 segundos y uno de los dos debe rematar. Se puede abandonar sin perder afecto. Tras superarla se pide una confirmación expresa. La elección se guarda para futuras vidas.
 
 La propuesta de que la bestia pueda llevar un único Hatsu propio del Creador queda aparte de esta primera entrega. El voto del tercer acto, la tecla de activación y los antiguos ajustes Lazo, Aguante y Vuelta se revisarán cuando se retomen las transformaciones.
 
@@ -205,8 +205,7 @@ Con **una** bestia entera se puede construir todo el sistema. Las otras ocho son
 En su propio paquete, `fusion/`, sin nada de la historia de este mod: una pareja es una línea en una lista, con su movimiento, sus tres ataques, su poder y su remate. Así
 sirve para las piezas reutilizables que pide el bloque 20.
 
-Al renacer es una entrada más en `InnateAbility`: hereda la pantalla de elegir, los tres ajustes, la tecla y el voto. Lo único nuevo que hay que apuntar en
-`Rebirth.KEPT` es la armonía.
+La tecla es la J, que desde que no hay habilidades natas es solo suya. Lo que hay que apuntar en `Rebirth.KEPT` es la pareja y su armonía.
 
 ## Lo que enseña Roundabout
 

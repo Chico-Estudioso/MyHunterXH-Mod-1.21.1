@@ -2,6 +2,8 @@ package com.myhunterxh.entity;
 
 import com.myhunterxh.boss.fight.BossBrain;
 import com.myhunterxh.common.registry.ModEntities;
+import com.myhunterxh.foe.HeadShot;
+import com.myhunterxh.foe.Minds;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
 import com.myhunterxh.common.config.NenConfig;
@@ -37,6 +39,7 @@ import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -283,7 +286,10 @@ public class NenProjectile extends Projectile implements GeoEntity {
     }
 
     /** Una barrera se lo devuelve a quien lo lanzó. Los balones que hay que devolver a mano y las bolas de un entrenamiento, no. Dice si lo ha parado. */
-    public boolean bounce(ServerPlayer by) {
+    public boolean bounce(ServerPlayer by) { return deflect(by, null); }
+
+    /** Como {@link #bounce}, pero hacia donde diga {@code way}; con null, de vuelta. */
+    public boolean deflect(ServerPlayer by, @Nullable Vec3 way) {
         if (harmless || isReturnable()) return false;
         if (isHiddenAura() && !Unseen.looks(by)) return false; // la barrera no devuelve lo que no se ha visto venir
         if (onStrike != null || !(getOwner() instanceof LivingEntity from)) {
@@ -293,7 +299,8 @@ public class NenProjectile extends Projectile implements GeoEntity {
         fromBoss = false;
         impactCrater = false;
         craterRadius = 0;
-        redirect(by, from.getBoundingBox().getCenter().subtract(position()).normalize().scale(Math.max(0.8, getDeltaMovement().length())));
+        Vec3 to = way != null ? way : from.getBoundingBox().getCenter().subtract(position());
+        redirect(by, to.normalize().scale(Math.max(0.8, getDeltaMovement().length())));
         return true;
     }
 
@@ -371,7 +378,7 @@ public class NenProjectile extends Projectile implements GeoEntity {
     @Override
     protected boolean canHitEntity(Entity entity) {
         if (fromBoss && (entity == getOwner() || entity.getPersistentData().getBoolean(BossBrain.MINION))) return false;
-        return !harmless && super.canHitEntity(entity) && !hitEntities.contains(entity.getUUID()) && !Aim.friend(getOwner(), entity) && !RedMist.isMist(entity);
+        return !harmless && super.canHitEntity(entity) && !hitEntities.contains(entity.getUUID()) && !Minds.slips(entity, technique) && !Aim.friend(getOwner(), entity) && !RedMist.isMist(entity);
     }
 
     @Override
@@ -555,7 +562,7 @@ public class NenProjectile extends Projectile implements GeoEntity {
         }
         if (target instanceof LivingEntity living) {
             float before = living.getHealth() + living.getAbsorptionAmount();
-            strike(living, damage);
+            strike(living, fromBoss ? damage : HeadShot.on(living, this, damage)); // lo de un jefe ya trae sus cuentas
             float dealt = before - living.getHealth() - living.getAbsorptionAmount();
             // Se roba lo que de verdad se quita: ni lo que frena una armadura ni lo que sobra al rematar.
             if (lifesteal > 0.0F && dealt > 0.0F && getOwner() instanceof LivingEntity owner) owner.heal(Math.min(lifestealMost, dealt * lifesteal));

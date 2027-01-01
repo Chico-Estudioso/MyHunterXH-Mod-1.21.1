@@ -2,11 +2,14 @@ package com.myhunterxh.client.screen;
 
 import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.ClientScreenOpener;
-import com.myhunterxh.client.NenKeyMappings;
 import com.myhunterxh.client.ui.GuiActor;
+import com.myhunterxh.client.ui.HatsuIcons;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.foe.Habit;
 import com.myhunterxh.hatsu.HatsuMastery;
+import com.myhunterxh.hatsu.HatsuRegistry;
+import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.mission.Missions;
 import com.myhunterxh.nen.ElementAffinity;
 import com.myhunterxh.nen.HunterAttribute;
@@ -15,10 +18,8 @@ import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.RivalSheet;
 import com.myhunterxh.nen.capability.INenCapability;
-import com.myhunterxh.nen.innate.InnateAbility;
-import com.myhunterxh.nen.innate.InnateBuild;
-import com.myhunterxh.nen.innate.InnateOath;
 import com.myhunterxh.nen.innate.InnateState;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.system.NenAchievements;
 import com.myhunterxh.nen.system.NenProgression;
@@ -29,6 +30,7 @@ import com.myhunterxh.robe.Appearance;
 import com.myhunterxh.phone.Bestiary;
 import com.myhunterxh.plot.fase.LaFaseQueQuitaron;
 import com.myhunterxh.profession.Professions;
+import java.util.Objects;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -75,7 +77,7 @@ public class HunterCardScreen extends NenScreen {
 
     private static final int ROW_TOP = 42;
     private static final int ROW_H = 17;
-    private static final int INNATE_W = 212;
+    private static final int REBORN_W = 212;
 
     // Se recuerdan entre aperturas: repartir puntos o consultar un rival suele hacerse a ratos.
     private static int tab = TAB_FICHA;
@@ -86,6 +88,8 @@ public class HunterCardScreen extends NenScreen {
     private final GuiActor rivalActor = new GuiActor();
     /** ¿Ha preguntado qué le falta? Solo se dice a quien lo pide. */
     private boolean asks;
+    /** La costumbre del rival que se está señalando, o null. */
+    private Habit told;
 
     public HunterCardScreen() {
         super(Component.translatable("screen.myhunterxh.card.title"));
@@ -168,11 +172,11 @@ public class HunterCardScreen extends NenScreen {
                     this.minecraft.setScreen(new RobeScreen());
                     return true;
                 }
-                if (cap.innate().mustChoose() && in(mx, my, l + 142, t + 41, INNATE_W, 15)) {
-                    this.minecraft.setScreen(new InnateCreatorScreen());
+                if (Recall.mustChoose(cap) && in(mx, my, l + 142, t + 41, REBORN_W, 15)) {
+                    this.minecraft.setScreen(new RecallScreen());
                     return true;
                 }
-                if (cap.innate().isReborn() && in(mx, my, l + 142, t + 41, INNATE_W, 15)) {
+                if (cap.innate().isReborn() && in(mx, my, l + 142, t + 41, REBORN_W, 15)) {
                     this.minecraft.setScreen(new GearScreen());
                     return true;
                 }
@@ -311,6 +315,7 @@ public class HunterCardScreen extends NenScreen {
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         this.renderBackground(g, mouseX, mouseY, partialTick);
         int l = left(), t = top();
+        told = null;
         g.fill(l - 1, t - 1, l + W + 1, t + H + 1, PANEL_BORDER);
         g.fill(l, t, l + W, t + H, PANEL_BG);
         g.fill(l, t, l + W, t + 19, HEADER_BG);
@@ -331,6 +336,7 @@ public class HunterCardScreen extends NenScreen {
             default -> renderComparar(g, cap, l, t, mouseX, mouseY);
         }
         super.render(g, mouseX, mouseY, partialTick);
+        if (told != null) g.renderTooltip(this.font, this.font.split(told.about(), 190), mouseX, mouseY);
     }
 
     private static int typeColor(INenCapability cap) {
@@ -422,7 +428,7 @@ public class HunterCardScreen extends NenScreen {
         boolean hover = free > 0 && in(mouseX, mouseY, l + 6, t + 210, 128, 12);
         s(g, tr("points_free", free) + (free > 0 ? " »" : ""), l + 6, t + 212, hover ? 0xFFFFFFFF : free > 0 ? GOLD : DIM);
 
-        innate(g, cap, l + 142, t + 41, mouseX, mouseY);
+        reborn(g, cap, l + 142, t + 41, mouseX, mouseY);
         int cx = l + 249, cy = t + 122, r = 44;
         int[] trained = new int[total.length];
         for (HunterAttribute a : HunterAttribute.values()) trained[a.ordinal()] = HunterAttributes.trained(cap, a);
@@ -437,34 +443,45 @@ public class HunterCardScreen extends NenScreen {
         s(g, tr("points"), l + 281, t + 209, DIM);
     }
 
-    /** Marca de prestigio y habilidad nata. Si aún no la ha elegido, se pulsa para hacerlo. */
-    private void innate(GuiGraphics g, INenCapability cap, int x, int y, int mouseX, int mouseY) {
+    /** Las veces que ha renacido y lo que se ha traído: los Hatsus que recuerda y los tipos a los que se ha abierto. Si le queda algo por elegir, se pulsa para hacerlo. */
+    private void reborn(GuiGraphics g, INenCapability cap, int x, int y, int mouseX, int mouseY) {
         InnateState state = cap.innate();
         if (!state.isReborn()) return;
-        InnateBuild build = state.build();
-        int color = build == null ? GOLD : build.ability().color();
-        boolean hover = in(mouseX, mouseY, x, y, INNATE_W, 15);
-        g.fill(x, y, x + INNATE_W, y + 15, hover ? CELL_SEL : CELL_BG);
-        g.fill(x, y, x + 2, y + 15, color);
+        boolean asks = Recall.mustChoose(cap), hover = in(mouseX, mouseY, x, y, REBORN_W, 15);
+        g.fill(x, y, x + REBORN_W, y + 15, hover ? CELL_SEL : CELL_BG);
+        g.fill(x, y, x + 2, y + 15, GOLD);
         String mark = "✦".repeat(Math.min(5, state.rebirths()));
-        s(g, mark, x + 7, y + 4, color);
+        s(g, mark, x + 7, y + 4, GOLD);
         int tx = x + 12 + this.font.width(mark);
-        s(g, build == null ? tr("innate_choose") + " »" : Component.translatable(build.ability().key()).getString(), tx, y + 4,
-                build == null || hover ? GOLD : TEXT);
-        if (build == null) return;
-        String key = NenKeyMappings.INNATE.getTranslatedKeyMessage().getString();
-        right(g, "[" + key + "]", x + INNATE_W - 5, y + 4, DIM);
+        List<HatsuTechnique> kept = state.remembered().stream().map(HatsuRegistry::get).filter(Objects::nonNull).toList();
+        if (asks) s(g, tr("reborn_choose") + " »", tx, y + 4, GOLD);
+        else {
+            for (HatsuTechnique tech : kept) {
+                HatsuIcons.draw(g, tech, tx, y + 1, 13);
+                if (Recall.sleeps(cap, tech)) g.fill(tx, y + 1, tx + 13, y + 14, 0xA0101018);
+                tx += 16;
+            }
+            for (NenType type : state.opened()) {
+                NenUI.disc(g, tx + 6, y + 7, 4, 0xFF000000 | type.getColor());
+                tx += 16;
+            }
+        }
         if (!hover) return;
         List<Component> lines = new ArrayList<>();
-        lines.add(Component.translatable(build.ability().key()).withColor(color & 0xFFFFFF));
-        if (build.ability() == InnateAbility.ELEMENTO) lines.add(Component.literal(build.element().getDisplayName()));
-        for (int i = 0; i < InnateAbility.DIALS; i++) lines.add(InnateCreatorScreen.dialText(build, i).copy().withStyle(ChatFormatting.GRAY));
-        for (InnateOath oath : build.oaths()) lines.add(Component.translatable(oath.key()).withStyle(ChatFormatting.RED));
+        for (HatsuTechnique tech : kept) {
+            Component name = Component.translatable(tech.nameKey());
+            lines.add(Recall.sleeps(cap, tech) ? Component.translatable("screen.myhunterxh.card.reborn_asleep", name, tech.rank().getMinHunterRank().getDisplayName()).withStyle(ChatFormatting.DARK_GRAY)
+                    : Component.translatable("screen.myhunterxh.card.reborn_kept", name));
+        }
+        for (NenType type : state.opened()) {
+            lines.add(Component.translatable("screen.myhunterxh.card.reborn_open", Component.translatable(type.getTranslationKey()).withColor(type.getColor() & 0xFFFFFF)));
+        }
         if (!state.dormantHatsu().isEmpty() && cap.getCustomHatsu(state.dormantHatsu()) != null) {
             lines.add(Component.translatable("innate.myhunterxh.dormant.sheet",
                     cap.getCustomHatsu(state.dormantHatsu()).name()).withStyle(ChatFormatting.DARK_GRAY));
         }
-        lines.add(Component.translatable("prestige.myhunterxh.click").withStyle(ChatFormatting.GOLD));
+        lines.add(asks ? Component.translatable("screen.myhunterxh.recall.left", Recall.pending(cap)).withStyle(ChatFormatting.GOLD)
+                : Component.translatable("prestige.myhunterxh.click").withStyle(ChatFormatting.GOLD));
         g.renderComponentTooltip(this.font, lines, mouseX, mouseY);
     }
 
@@ -621,6 +638,7 @@ public class HunterCardScreen extends NenScreen {
         center(g, (rival + 1) + "/" + rivals.size(), l + 114, t + 209, DIM);
 
         renderRival(g, foe, l + 6, t + 58, 82, 147, mouseX, mouseY);
+        renderHabits(g, foe, l + 47, t + 202, mouseX, mouseY);
 
         int cx = l + 157, cy = t + 130, r = 38;
         NenUI.radarGrid(g, cx, cy, r, 4, GRID, AXIS);
@@ -659,6 +677,20 @@ public class HunterCardScreen extends NenScreen {
                 : foe.verdict().ordinal() <= RivalSheet.Verdict.FAVORABLE.ordinal() ? tr("advice_ready") : tr("advice_level");
         box(g, x, y + 19, 122, 64, foe.verdict().getColor());
         wrapped(g, advice, x + 5, y + 23, 114, 6, TEXT);
+    }
+
+    /** Lo que sabe hacer, a sus pies y por delante de él. Con el ratón se lee cómo se le gana. {@code bottom}: hasta dónde llega el último. */
+    private void renderHabits(GuiGraphics g, RivalSheet foe, int cx, int bottom, int mouseX, int mouseY) {
+        List<Habit> habits = Habit.read(foe.habits());
+        int y = bottom - 17 * habits.size() + 2;
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 200); // el rival se dibuja en 3D y, si no, los taparía
+        for (Habit h : habits) {
+            int w = this.font.width(h.title()) + 8;
+            if (chip(g, h.title().getString(), cx - w / 2, y, w, mouseX, mouseY)) told = h;
+            y += 17;
+        }
+        g.pose().popPose();
     }
 
     /** Cada cosa que ayudaría, por separado, y cómo saldría la pelea con ella. */

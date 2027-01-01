@@ -4,6 +4,7 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.registry.ModEffects;
 import com.myhunterxh.entity.Boss;
 import com.myhunterxh.hatsu.Aim;
+import com.myhunterxh.hatsu.matter.Mist;
 import com.myhunterxh.nen.mau.MauEffects;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
@@ -125,7 +126,7 @@ public final class MobMinds {
         LivingEntity who = event.getEntity(), to = event.getNewAboutToBeSetTarget();
         if (to == null || who.level().isClientSide() || immune(who)) return;
         Grip grip = GRIPS.get(who.getUUID());
-        boolean unseen = (isBlind(who) || to.hasEffect(ModEffects.TRUE_INVISIBILITY)) && who.distanceTo(to) > TOUCH;
+        boolean unseen = (isBlind(who) || to.hasEffect(ModEffects.TRUE_INVISIBILITY)) && who.distanceTo(to) > TOUCH || Mist.hides(who, to);
         if (unseen || grip != null && !grip.accepts(to)) event.setCanceled(true);
     }
 

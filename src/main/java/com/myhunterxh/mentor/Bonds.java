@@ -6,6 +6,7 @@ import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas;
 import com.myhunterxh.items.AuraVialItem;
+import com.myhunterxh.items.Lent;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -273,6 +274,7 @@ public final class Bonds {
 
     /** Lo que vale un objeto como regalo. 0 = no es un regalo. */
     public static int giftValue(Teacher t, ItemStack stack) {
+        if (Lent.is(stack)) return 0; // se desharía en sus manos
         if (stack.is(t.favourite())) return NenConfig.COMMON.bondFavourite.get();
         if (stack.is(Essences.silk(t.type()))) return NenConfig.COMMON.bondSilk.get();
         int i = GIFTS.indexOf(stack.getItem());

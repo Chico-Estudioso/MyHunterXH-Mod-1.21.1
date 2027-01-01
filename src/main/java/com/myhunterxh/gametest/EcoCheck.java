@@ -21,10 +21,8 @@ import com.myhunterxh.nameless.Rifts;
 import com.myhunterxh.nameless.Row;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
-import com.myhunterxh.nen.innate.InnateAbility;
-import com.myhunterxh.nen.innate.InnateBuild;
-import com.myhunterxh.nen.ElementAffinity;
 import com.myhunterxh.nen.HunterAttribute;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.story.StoryDialogue;
 import com.myhunterxh.story.StoryEncounters;
@@ -118,7 +116,7 @@ final class EcoCheck {
         StoryDialogue.clear(p());
         p().setLastHurtByMob(null);
         cap().innate().setRebirths(NenConfig.COMMON.namelessRebirths.get());
-        cap().innate().setBuild(new InnateBuild(InnateAbility.DEVORADOR, new int[] {2, 1, 0}, Set.of(), ElementAffinity.NONE));
+        Recall.settle(cap());
         train(TRAINED);
         BossCheck.dress(100, true);
         NamelessTrip.again(p()); // puede que ya se la diera en el cuarto acto, y la mochila se acaba de vaciar

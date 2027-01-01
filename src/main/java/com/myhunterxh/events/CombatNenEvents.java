@@ -11,7 +11,6 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.technique.ZetsuHandler;
 import com.myhunterxh.common.registry.ModEffects;
-import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.NenControl;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -92,8 +91,7 @@ public final class CombatNenEvents {
             // El puño (mano vacía) canaliza a pleno; armas vanilla apenas canalizan.
             // Resultado: max(dañoKo·canalización, dañoArma) → el puño supera armas vanilla
             // a partir del tier Avanzado.
-            if (attackerCap != null && attackerCap.isKoArmed() && !HatsuTechnique.isCasting()
-                    && event.getSource().getDirectEntity() == attacker) {
+            if (attackerCap != null && com.myhunterxh.nen.technique.KoHandler.isBlow(attacker, event.getSource())) {
                 NenTier tier = NenTier.fromLevel(attackerCap.getHunterLevel());
                 float channeling = NenImbuedItem.channelingFactor(weapon, gameTime);
                 float koDmg = tier.koMultiplier() * channeling;
@@ -217,15 +215,8 @@ public final class CombatNenEvents {
         if (event.getSource().getEntity() instanceof ServerPlayer striker && striker != target) {
             // Lectura de Aura: a quien le has leído el aura le entra todo mejor.
             if (target.hasEffect(ModEffects.ANALYZED)) amount *= 1.0F + NenConfig.COMMON.hatsuAnalyzedBonus.get().floatValue();
-            // Sangre de asesino: el golpe que nadie ve venir. Antes de que golpear rompa la invisibilidad.
-            if (openerCap != null && amount > 0.0F) amount *= com.myhunterxh.nen.innate.Innate.opening(striker, openerCap, target);
             // Golpear rompe la invisibilidad: es para llegar, no para pelear sin que te vean.
             if (amount > 0.0F && striker.removeEffect(ModEffects.TRUE_INVISIBILITY)) striker.removeEffect(MobEffects.INVISIBILITY);
-        }
-
-        // Señor del elemento: un Hatsu que acierta deja su huella.
-        if (event.getSource().getEntity() instanceof ServerPlayer caster && openerCap != null) {
-            com.myhunterxh.nen.innate.Innate.onHit(caster, openerCap, target, event.getSource());
         }
 
         // Defensa del objetivo: Ken es la que más aguanta, luego Ryu, y al final Ten y Ren. Crece con el tier del
@@ -338,7 +329,7 @@ public final class CombatNenEvents {
         boolean ren = cap.getActiveTechnique() == com.myhunterxh.nen.NenTechnique.REN;
         boolean nenActive = cap.isNenActivated();
         int xp = NenProgression.xpForKill(nenActive, ren)
-                + (int) Math.round(com.myhunterxh.nen.system.FoeGrowth.level(event.getEntity()) * NenConfig.COMMON.foeXpPerLevel.get());
+                + com.myhunterxh.nen.system.FoeGrowth.xp(event.getEntity());
 
         // Un jefe da MUCHA mas XP de cazador (escala con su rango).
         if (boss != null) {
@@ -379,8 +370,6 @@ public final class CombatNenEvents {
         com.myhunterxh.party.Parties.countKill(killer,
                 net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
                         .getKey(event.getEntity().getType()).getPath());
-        // Devorador: absorbe a quien vence.
-        com.myhunterxh.nen.innate.Innate.onKill(killer, cap, event.getEntity());
 
         NenCapabilityProvider.sync(killer);
     }

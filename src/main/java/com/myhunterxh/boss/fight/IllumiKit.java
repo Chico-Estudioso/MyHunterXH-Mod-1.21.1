@@ -44,7 +44,7 @@ final class IllumiKit extends BossKit {
             }
             return t < 42;
         });
-        move("buried_needles", 12, 22, 280).range(0, 24).pose(Pose.CROUCH).when(BossBrain::canVeil)
+        move("buried_needles", 12, 22, 280).range(0, 24).pose(Pose.CROUCH).aside().when(BossBrain::canVeil)
                 .strike(b -> {
                     spring = b.prick();
                     double turn = b.random().nextDouble() * 360;
@@ -53,7 +53,7 @@ final class IllumiKit extends BossKit {
                     b.later(spring, () -> b.sound("block.chain.place", 1.2F, 0.6F));
                 })
                 .active((b, t) -> t <= spring + 1);
-        move("vanish", 12, 24, 260).range(0, 24).pose(Pose.CROUCH).active(this::hide);
+        move("vanish", 12, 24, 260).range(0, 24).pose(Pose.CROUCH).aside().active(this::hide);
         move("puppets", 22, 20, 520).from(2).range(0, 30).pose(Pose.GATHER).weight(30)
                 .when(b -> b.spawned().stream().noneMatch(e -> e instanceof WorldNpcEntity))
                 .strike(this::summon);

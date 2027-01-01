@@ -19,7 +19,7 @@ import java.util.List;
  * @param needs     lo que más ayudaría contra él, de más a menos; vacío si no hace falta nada o si nada ayuda
  */
 public record RivalSheet(String entity, Component name, NenType type, int[] values, float health, float maxHealth,
-                         Verdict verdict, int worst, List<Need> needs) {
+                         Verdict verdict, int worst, List<Need> needs, int habits) {
 
     /** Una sola cosa que cambiar, y cómo saldría la pelea con ella y todo lo demás igual. */
     public record Need(Component what, Verdict then) {}
@@ -64,6 +64,7 @@ public record RivalSheet(String entity, Component name, NenType type, int[] valu
             ComponentSerialization.STREAM_CODEC.encode(buf, n.what);
             buf.writeEnum(n.then);
         }
+        buf.writeVarInt(s.habits);
     }
 
     private static RivalSheet read(RegistryFriendlyByteBuf buf) {
@@ -77,6 +78,6 @@ public record RivalSheet(String entity, Component name, NenType type, int[] valu
         int worst = buf.readByte(), many = buf.readVarInt();
         List<Need> needs = new ArrayList<>(many);
         for (int i = 0; i < many; i++) needs.add(new Need(ComponentSerialization.STREAM_CODEC.decode(buf), buf.readEnum(Verdict.class)));
-        return new RivalSheet(entity, name, t >= 0 && t < NenType.values().length ? NenType.values()[t] : null, values, health, maxHealth, verdict, worst, needs);
+        return new RivalSheet(entity, name, t >= 0 && t < NenType.values().length ? NenType.values()[t] : null, values, health, maxHealth, verdict, worst, needs, buf.readVarInt());
     }
 }

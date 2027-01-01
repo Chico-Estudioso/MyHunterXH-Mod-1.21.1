@@ -29,14 +29,13 @@ import com.myhunterxh.expedition.Offering;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
-import com.myhunterxh.nen.innate.InnateAbility;
-import com.myhunterxh.nen.innate.InnateBuild;
-import com.myhunterxh.nen.ElementAffinity;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.prestige.Mineral;
 import com.myhunterxh.story.StoryChoices;
 import com.myhunterxh.story.StoryDialogue;
 import com.myhunterxh.story.StoryEncounters;
+import com.myhunterxh.story.palace.PalaceStory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -50,7 +49,6 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
-import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
@@ -144,14 +142,14 @@ final class ExpeditionCheck {
         StoryDialogue.clear(p());
         INenCapability cap = cap();
         cap.innate().setRebirths(Districts.ACT_THREE);
-        cap.innate().setBuild(new InnateBuild(InnateAbility.DEVORADOR, new int[]{2, 1, 0}, Set.of(), ElementAffinity.NONE));
+        Recall.settle(cap);
         cap.expedition().beginLap(Districts.ACT_THREE);
         cap.expedition().setSeedFound(true);
         cap.expedition().see(ExpeditionState.SEEN_THREAT);
         BossCheck.dress(LEVEL, true);
         BossCheck.settle();
         Bosses.ordered().forEach(b -> cap.markBossDefeated(b.id()));
-        expect.accept(!cap.innate().mustChoose(), "Expedición: el jugador de prueba sigue sin habilidad nata");
+        expect.accept(!Recall.mustChoose(cap), "Expedición: el jugador de prueba sigue sin elegir qué recuerda");
         ContinentSite gate = ContinentSite.GATE;
         expect.accept(ExpeditionAccess.refusal(p(), gate.x, gate.z - 60) == null, "Expedición: no se puede ni navegar hasta las Puertas");
         expect.accept(ExpeditionAccess.refusal(p(), gate.x, gate.z + 60) != null, "Expedición: se pasan las Puertas sin permiso");
@@ -176,15 +174,16 @@ final class ExpeditionCheck {
             expect.accept(state().hasLungs() && !ExpeditionEvents.isChoking(p()), "Expedición: el fruto no enseña a respirar");
             p().setHealth(p().getMaxHealth());
             StoryDialogue.clear(p());
-            // El Palacio: el Primero abre las Puertas y da el mapa sin tener que hablarle.
+            // El Palacio: la voz abre las Puertas y da el mapa, con la sala vacía.
             IslandSite palace = IslandSite.PALACIO;
             p().setNoGravity(false);
             place.at(palace.x + 0.5, palace.floor + PalacePlan.HALL_FLOOR, palace.z + PalacePlan.ARENA_Z + 3.5);
         }));
-        steps.add(until("el Primero no abre las Puertas", 200, () -> state().isOpen()));
+        steps.add(until("la voz no abre las Puertas", 200, () -> state().isOpen()));
         steps.add(once(() -> {
             expect.accept(p().getInventory().countItem(ModItems.CONTINENT_MAP.get()) == 1, "Expedición: no da el mapa");
-            expect.accept(cap().innate().rebirths() == Districts.ACT_THREE, "Expedición: el Primero pelea en vez de hablar");
+            expect.accept(cap().innate().rebirths() == Districts.ACT_THREE, "Expedición: al abrir las Puertas se renace");
+            expect.accept(!PalaceStory.isBeforeHost(p()) && !cap().getBestiaryDiscovered().contains("el_primero"), "Expedición: hay alguien en la sala antes de abrir las Puertas");
             StoryDialogue.clear(p());
             p().setNoGravity(true);
             load(ContinentSite.GATE);
@@ -452,6 +451,7 @@ final class ExpeditionCheck {
             for (Realm realm : Realm.inner()) {
                 if (!realm.calamity.isEmpty()) expect.accept(p().getInventory().countItem(BreathEncounter.breath(realm)) == 0, "Expedición: el Primero no se queda con " + realm.calamity);
             }
+            expect.accept(cap().getBestiaryDiscovered().contains("el_primero"), "Expedición: el Primero no se presenta");
             expect.accept(Porpora.isInside(p()) && !p().serverLevel().getBlockState(p().blockPosition()).is(Blocks.LAVA), "Expedición: se renace en mal sitio");
             MyHunterXH.LOGGER.info("EXPEDICION completa: tercer renacer");
         }));

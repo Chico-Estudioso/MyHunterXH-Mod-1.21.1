@@ -10,6 +10,7 @@ import com.myhunterxh.mission.Missions;
 import com.myhunterxh.nen.HunterAttribute;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.NenTechnique;
+import com.myhunterxh.nen.NenTier;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.RivalSheet;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -60,7 +61,7 @@ public final class FoeTests {
 
     private FoeTests() {}
 
-    private static ServerPlayer player(GameTestHelper helper) {
+    static ServerPlayer player(GameTestHelper helper) {
         helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true); // en Fácil quitarían la mitad
         ServerPlayer p = MockPlayers.connect(helper.getLevel());
         p.setPos(helper.absoluteVec(new Vec3(3.5, 2, 3.5)));
@@ -73,7 +74,7 @@ public final class FoeTests {
     }
 
     /** Como iría de verdad a ese nivel: equipo, atributos y en Ten. */
-    private static void at(ServerPlayer p, int level) {
+    static void at(ServerPlayer p, int level) {
         INenCapability cap = NenCapabilityProvider.get(p);
         Item[] gear = level >= 62 ? NETHERITE : level >= 23 ? DIAMOND : IRON;
         for (int i = 0; i < gear.length; i++) p.setItemSlot(SLOTS[i], new ItemStack(gear[i]));
@@ -95,8 +96,11 @@ public final class FoeTests {
         p.setHealth(p.getMaxHealth());
     }
 
-    private static WorldNpcEntity spawn(GameTestHelper helper, EntityType<? extends WorldNpcEntity> type) {
-        WorldNpcEntity foe = type.spawn(helper.getLevel(), helper.absolutePos(new BlockPos(5, 2, 5)), MobSpawnType.EVENT);
+    /** Como el que sale suelto por el mundo. */
+    private static WorldNpcEntity spawn(GameTestHelper helper, EntityType<? extends WorldNpcEntity> type) { return spawn(helper, type, MobSpawnType.COMMAND); }
+
+    private static WorldNpcEntity spawn(GameTestHelper helper, EntityType<? extends WorldNpcEntity> type, MobSpawnType how) {
+        WorldNpcEntity foe = type.spawn(helper.getLevel(), helper.absolutePos(new BlockPos(5, 2, 5)), how);
         if (foe == null) throw new IllegalStateException("No aparece " + type);
         foe.setNoAi(true);
         return foe;
@@ -129,19 +133,24 @@ public final class FoeTests {
 
     /**
      * Lo que se nota jugando, medido con golpes de verdad. Los del principio empiezan durando varios golpes y a nivel 100 caen
-     * de uno; los que ya salen fuertes, no. Ninguno deja de hacer daño ni mata de un par de golpes a quien lleva su nivel.
+     * de uno; los que nacen con Nen, no. Ninguno deja de hacer daño ni mata de un par de golpes a quien lleva su nivel.
      */
     @GameTest(template = FLOOR)
     public static void weakFoesFallAndStrongOnesHold(GameTestHelper helper) {
         ServerPlayer p = player(helper);
         int[] levels = {1, 12, 23, 39, 62, 100};
-        // En qué nivel sale cada uno, y golpes que aguanta como poco y como mucho a nivel 100.
+        // En qué nivel sale cada uno, y golpes que aguanta como poco y como mucho a nivel 100. Los que nacen con Nen, entre 5 y 10: es la curva D de
+        // docs/PROPUESTA-DIFICULTAD.md, la que eligió el autor. Antes caían de uno a nueve.
         record Row(EntityType<? extends WorldNpcEntity> type, int from, int least, int most) {}
         List<Row> rows = List.of(new Row(ModWorldNpcs.MATON.get(), 1, 1, 1), new Row(ModWorldNpcs.MAFIOSO_ARMADO.get(), 1, 1, 1),
                 new Row(ModWorldNpcs.MAFIA_GUARD.get(), 1, 1, 1), new Row(ModWorldNpcs.JEFE_MAFIOSO.get(), 1, 1, 3),
-                new Row(ModWorldNpcs.DELINCUENTE_NEN.get(), 1, 1, 2), new Row(ModWorldNpcs.ASESINO_SUELDO.get(), 12, 1, 3),
-                new Row(ModWorldNpcs.CARMESI_PURPURA.get(), 12, 1, 3), new Row(ModWorldNpcs.CAZADOR_RENEGADO.get(), 23, 2, 5),
-                new Row(ModWorldNpcs.MERCENARIO_ELITE.get(), 23, 2, 5), new Row(ModWorldNpcs.GUARDIA_REAL.get(), 39, 4, 9));
+                new Row(ModWorldNpcs.DELINCUENTE_NEN.get(), 1, 5, 8), new Row(ModWorldNpcs.ASESINO_SUELDO.get(), 12, 5, 8),
+                new Row(ModWorldNpcs.CARMESI_PURPURA.get(), 12, 5, 7), new Row(ModWorldNpcs.CAZADOR_RENEGADO.get(), 23, 6, 9),
+                new Row(ModWorldNpcs.MERCENARIO_ELITE.get(), 23, 7, 10), new Row(ModWorldNpcs.GUARDIA_REAL.get(), 39, 8, 10),
+                // Los cinco, con sus propios números. Al que te persigue le salen 11: aquí se pega sin contar la Fuerza, y en el juego son 9.
+                new Row(ModWorldNpcs.DESPIERTA_CONTIGO.get(), 1, 2, 4), new Row(ModWorldNpcs.VETERANO_MAFIA.get(), 12, 5, 8),
+                new Row(ModWorldNpcs.ESCUDO_NEN.get(), 23, 7, 10), new Row(ModWorldNpcs.PERSEGUIDOR_NEN.get(), 39, 9, 12),
+                new Row(ModWorldNpcs.TIRADOR_NEN.get(), 39, 8, 10));
         List<String> wrong = new java.util.ArrayList<>(); // se miden todos antes de quejarse
         for (Row row : rows) {
             StringBuilder line = new StringBuilder();
@@ -151,6 +160,7 @@ public final class FoeTests {
                 at(p, level);
                 WorldNpcEntity foe = spawn(helper, row.type);
                 FoeGrowth.meet(foe, p);
+                if (foe.knack() != null) foe.knack().hurry(); // el que despierta contigo, ya despierto
                 double bite = bite(p, foe);
                 int with = FoeGrowth.level(foe), blows = blows(p, foe);
                 foe.discard();
@@ -221,6 +231,30 @@ public final class FoeTests {
         story.discard();
         bye(helper, p);
     }
+
+    /** El que sale suelto crece más que el mismo puesto por un campamento o un suceso, y vencerlo enseña más. Los de la calle, igual en los dos sitios. */
+    @GameTest(template = FLOOR)
+    public static void looseOnesGrowFaster(GameTestHelper helper) {
+        ServerPlayer p = player(helper);
+        for (int level : new int[] {23, 62, 100}) {
+            at(p, level);
+            WorldNpcEntity loose = spawn(helper, ModWorldNpcs.CAZADOR_RENEGADO.get()), placed = spawn(helper, ModWorldNpcs.CAZADOR_RENEGADO.get(), MobSpawnType.EVENT);
+            WorldNpcEntity street = spawn(helper, ModWorldNpcs.MATON.get()), guard = spawn(helper, ModWorldNpcs.MATON.get(), MobSpawnType.EVENT);
+            for (WorldNpcEntity foe : List.of(loose, placed, street, guard)) FoeGrowth.meet(foe, p);
+            if (!FoeGrowth.isLoose(loose) || FoeGrowth.isLoose(placed)) helper.fail("No se distingue a quien sale suelto");
+            if (FoeGrowth.level(loose) < FoeGrowth.level(placed) || endures(loose) <= endures(placed)
+                    || loose.getAttributeValue(Attributes.ATTACK_DAMAGE) <= placed.getAttributeValue(Attributes.ATTACK_DAMAGE)) {
+                helper.fail("A nivel " + level + " el suelto no es más duro: " + endures(loose) + " y " + endures(placed));
+            }
+            if (street.getMaxHealth() != guard.getMaxHealth() || FoeGrowth.level(street) != FoeGrowth.level(guard)) helper.fail("Los de la calle también cambian a nivel " + level);
+            if (FoeGrowth.xp(loose) <= FoeGrowth.xp(placed)) helper.fail("El suelto no da más experiencia a nivel " + level);
+            List.of(loose, placed, street, guard).forEach(Entity::discard);
+        }
+        bye(helper, p);
+    }
+
+    /** Lo que aguanta en Ten. Su vida sola engaña: al subir de tramo se le baja, porque para mucho más. */
+    private static double endures(WorldNpcEntity foe) { return foe.getMaxHealth() / (1 - NenTier.fromLevel(FoeGrowth.level(foe)).tenResistance()); }
 
     /** La ficha del Bestiario enseña al enemigo como es hoy, igual que si lo tuviera delante. */
     @GameTest(template = FLOOR)

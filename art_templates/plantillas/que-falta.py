@@ -108,20 +108,41 @@ def techniques():
     return out
 
 
+SHEETS = "hatsu/HatsuSheets.java"
+
+
 @lru_cache(None)
-def focuses(call="put"):
-    return {i: re.search(r"\((\w+)", args)[1] for ids, args in calls("hatsu/CastFocus.java", call) for i in ids}
+def sheets():
+    """La ficha de cada técnica: su línea is("id", GESTO).… en HatsuSheets, con lo que lleva detrás."""
+    out = {}
+    for m in re.finditer(r'\bis\("(\w+)", (\w+)\)((?:\.\w+\([^()]*\))*)', java(SHEETS)):
+        more = dict(re.findall(r"\.(\w+)\(([^()]*)\)", m[3]))
+        out[m[1]] = dict(gesture=m[2], line=m[0], **{k: v.split(".", 1)[-1] if k in ("element", "wound") else v for k, v in more.items()})
+    return out
+
+
+@lru_cache(None)
+def maus(): return {i: re.search(r"\((\w+)", args)[1] for ids, args in calls("hatsu/CastFocus.java", "mau") for i in ids}
+
+
+def focuses(): return {i: x["gesture"] for i, x in sheets().items()}
 
 
 @lru_cache(None)
 def teachers():
     """Quién enseña qué, del árbol, y de qué tipo y rango es cada personaje."""
     tree, person = {}, {}
-    for m in re.finditer(r'def\("\w+", "[^"]*", "(\w+)", NenType\.(\w+), MentorRank\.(\w+),([^;]*)\);', java("hatsu/umbrella/HatsuUmbrellas.java")):
-        tree[m[1]] = m[2], m[3], re.findall(r'"(\w+)"', m[4])
+    for m in re.finditer(r'teaches\("(\w+)", "\w+", "[^"]*", NenType\.(\w+), MentorRank\.(\w+),([^;]*)\);', java(SHEETS)):
+        tree[m[1]] = m[2], m[3], re.findall(r'\bis\("(\w+)"', m[4])
     for m in re.finditer(r'registerMentor\(\s*"(\w+)", MentorRank\.(\w+), NenType\.(\w+)\);', java("common/registry/ModEntities.java")):
         person[m[1]] = m[3], m[2]
     return tree, person
+
+
+@lru_cache(None)
+def waiting():
+    """Los que están hechos y aún no enseña nadie."""
+    return {i for m in re.finditer(r"^        waiting\(([^;]*)\);", java(SHEETS), re.M) for i in re.findall(r'\bis\("(\w+)"', m[1])}
 
 
 def fits():
@@ -160,8 +181,9 @@ def hatsu(who):
     if "◆" in code:
         add(NO, "Huecos", f"quedan {code.count('◆')} ◆ de la plantilla en su código")
 
-    gesture = focuses().get(who)
-    has(gesture, "Gesto", f"{gesture}", 'sin put(GESTO, "' + who + '") en hatsu/CastFocus.java', "AttributeTests.everyTechniqueHasAPose")
+    sheet = sheets().get(who, {})
+    gesture = sheet.get("gesture")
+    has(gesture, "Ficha", sheet.get("line"), f'sin su línea is("{who}", GESTO) en {SHEETS}', "AttributeTests.everyTechniqueHasAPose")
 
     icon = ASSETS / f"textures/gui/hatsu/{who}.png"
     size = struct.unpack(">II", icon.read_bytes()[16:24]) if icon.is_file() else None
@@ -170,10 +192,12 @@ def hatsu(who):
         add(ASK, "Icono", "no sale de art_templates/hatsu_icons/generar.py: bien si es un dibujo a mano")
 
     fx = pairs("client/hatsu/Looks.java", "ALL =").get(who)
-    ready = who in listed("hatsu/HatsuLook.java", "READY =")
+    ready = bool(sheet) and "undrawn" not in sheet
     has(fx and (JAVA / f"client/hatsu/{fx}.java").is_file(), "Aspecto", f"client/hatsu/{fx}.java", "sin su clase Fx y su línea en client/hatsu/Looks.java: no se ve", "ServerSmokeTests.hatsuLooksMatch, solo si está a medias")
-    has(ready, "Aspecto, servidor", "en READY", f'falta "{who}" en READY, de hatsu/HatsuLook.java', "ServerSmokeTests.hatsuLooksMatch, solo si está a medias")
-    tells = re.search(r"HatsuLook\.blow\(|\.drawn(As|With|Among)\(", code)
+    has(ready, "Aspecto, servidor", "lo dice su ficha", "su ficha dice undrawn(): quítalo al ponerlo en Looks", "ServerSmokeTests.hatsuLooksMatch, solo si está a medias")
+    # Los que dejan algo en marcha avisan desde su propia clase, la que lleva su ID.
+    own = "".join(t for t in (read(f) for f in sorted((JAVA / "hatsu").glob("*/*.java"))) if re.search(rf'\bID = "{who}"', t))
+    tells = re.search(r"HatsuLook\.blow\(|\.drawn(As|With|Among)\(", code + own)
     has(tells, "Aviso del golpe", "la técnica avisa a quien la dibuja", "no llama a HatsuLook.blow(p, id())…send() ni a drawnAs: el golpe no se dibuja")
     if t["how"] == "mantenido" and tells and not re.search(r"\.(pulse|touch)\(\)", code):
         add(NO, "Aviso del golpe", "se mantiene y no manda .pulse(): su dibujo se apaga al segundo y medio")
@@ -189,32 +213,31 @@ def hatsu(who):
         lost = [p.relative_to(REPO).as_posix() for p in need if not p.is_file()]
         has(not lost, "Modelo", m, f"{m}: no está {', '.join(lost)}")
 
-    reach, never = pairs("hatsu/clash/Clashing.java", "REACH ="), listed("hatsu/clash/Clashing.java", "NEVER =")
     test = "ClashTests.everyChargedOneIsDecided"
     if t["how"] in ("cargado", "conjurado"):
-        has((who in reach) != (who in never), "Choque", f"a {reach[who]} bloques" if who in reach else "no choca", "se carga: va en REACH o en NEVER, de hatsu/clash/Clashing.java", test)
+        has(("clash" in sheet) != ("noClash" in sheet), "Choque", f"a {sheet.get('clash')} bloques" if "clash" in sheet else "no choca", "se carga: su ficha lleva .clash(bloques) o .noClash()", test)
     else:
-        has(who not in reach, "Choque", "no se carga: no hace falta", "está en REACH y no se carga", test)
+        has("clash" not in sheet, "Choque", "no se carga: no hace falta", "su ficha lleva .clash(…) y no se carga", test)
 
-    element = pairs("hatsu/element/Elements.java", "TECHNIQUES =").get(who, "").replace("Element.", "") or ("el de quien lo lanza" if who in listed("hatsu/element/Elements.java", "OWN =") else None)
+    element = sheet.get("element") or ("el de quien lo lanza" if "ownElement" in sheet else None)
     clue = next((name for name, hint in (("FUEGO", r"Kind\.FIRE|igniteFor|setRemainingFireTicks"), ("HIELO", r"Kind\.FROST|setTicksFrozen"),
                                        ("VENENO", r"Kind\.POISON|new MobEffectInstance\(MobEffects\.POISON"), ("RAYO", r"NenChain\.lightning")) if re.search(hint, code)), None)
     hurts = re.search(r"\.hurt\(|NenProjectile\.(shoot|spawnAt)\(|NenZone\.spawn\(", code)
     if element:
         add(OK, "Elemento", element, "HatsuTests.everyTechniqueWorks mira que lo deje. El olvido, " + NOBODY)
     else:
-        add(ASK if clue else BARE, "Elemento", f"ninguno, y su código parece de {clue}: hatsu/element/Elements.java" if clue else "ninguno. Si moja, quema, hiela, envenena, sopla, electrocuta o golpea: hatsu/element/Elements.java")
+        add(ASK if clue else BARE, "Elemento", f"ninguno, y su código parece de {clue}: .element(Element.{clue}) en su ficha" if clue else "ninguno. Si moja, quema, hiela, envenena, sopla, electrocuta o golpea: .element(Element.…) en su ficha")
 
-    wound = pairs("hunt/Wounds.java", "TECHNIQUES =").get(who, "").replace("Wound.", "")
+    wound = sheet.get("wound")
     # FUEGO no cuenta: los del Emisor lo llevan por su tipo, y la Bola de Nen deja herida de aura a propósito (HuntTests).
     why = f"elemento {element}" if element in ("GOLPE", "RAYO") else f"gesto {gesture}" if gesture in ("FIST", "ROCK", "SLAM") else None
     if wound:
         add(OK, "Herida de caza", wound)
     else:
-        add(ASK if hurts and why else BARE, "Herida de caza", f"cuenta como aura, y con {why} parece un golpe: hunt/Wounds.java" if hurts and why else "aura. Si corta, pincha, golpea o quema: hunt/Wounds.java")
+        add(ASK if hurts and why else BARE, "Herida de caza", f"cuenta como aura, y con {why} parece un golpe: .wound(Wound.…) en su ficha" if hurts and why else "aura. Si corta, pincha, golpea o quema: .wound(Wound.…) en su ficha")
 
-    plain = who in listed("nen/in/InHandler.java", "PLAIN =")
-    has(not (plain and hurts and not born), "Toca a alguien", "no: está en PLAIN" if plain else "sí. Si no toca a nadie, va en PLAIN, de nen/in/InHandler.java", "está en PLAIN, de nen/in/InHandler.java, y su código hace daño", "HatsuTests.everyTechniqueWorks, en los dos sentidos")
+    plain = "alone" in sheet
+    has(not (plain and hurts and not born), "Toca a alguien", "no: su ficha dice alone()" if plain else "sí. Si no toca a nadie, .alone() en su ficha", "su ficha dice alone() y su código hace daño", "HatsuTests.everyTechniqueWorks, en los dos sentidos")
     after = [block(code, m.start(), "(", ")") for m in re.finditer(r"MauEffects\.add\(|HatsuLook\.later\(", code)]
     if any(".hurt(" in a and "asHatsu(" not in a for a in after):
         add(ASK, "Daño de después", "algo pasa más tarde y no hay asHatsu(id(), …): ese daño no contaría como de esta técnica")
@@ -225,7 +248,10 @@ def hatsu(who):
         add(OK, "Quién lo enseña", f"su aldea, con Births.teach: es de {t['race']}" if village else f"nadie: es de nacimiento, de {t['race']}", texts)
     else:
         tree = {m: v for m, v in teachers()[0].items() if who in v[2]}
-        has(tree, "Quién lo enseña", ", ".join(tree), "nadie: hatsu/umbrella/HatsuUmbrellas.java, build()", "MentorTests.everyHatsuCanBeLearned")
+        if who in waiting():
+            add(BARE, "Quién lo enseña", "espera a que el autor lo diga: su ficha está en waiting(…)")
+        else:
+            has(tree, "Quién lo enseña", ", ".join(tree), "nadie: hatsu/umbrella/HatsuUmbrellas.java, build()", "MentorTests.everyHatsuCanBeLearned")
         if tree:
             for m, (kind, rank, all_) in tree.items():
                 if kind != t["type"]: # de otro rango sí: la aguja de Illumi, la cadena de Silva
@@ -237,7 +263,7 @@ def hatsu(who):
     keys += [f"hatsu.myhunterxh.fail.{m}" for m in re.findall(r'fail\(p, "(\w+)"', code)] + re.findall(r'translatable\("([\w.]+)"[,)]', code)
     lost = untold(*dict.fromkeys(keys))
     has(not lost, "Textos", f"{len(set(keys))} claves, en los dos idiomas", "faltan " + ", ".join(lost), texts if born else NOBODY)
-    has(re.search(rf'look\(mc, mend, home, [^,]+, "{who}"|String id = "{who}"', java("client/dev/ClientCheck.java")), "Fotos", "en ClientCheck", f'sin look(…, "{who}", …) en client/dev/ClientCheck.java')
+    has(re.search(rf'look\(mc, \w+, home, [^,]+, "{who}"|String id = "{who}"', java("client/dev/ClientCheck.java")), "Fotos", "en ClientCheck", f'sin look(…, "{who}", …) en client/dev/ClientCheck.java')
     if not born:
         has(f"`{who}`" in read(REPO / "docs/HATSU_MECHANICS.md"), "Papeles", "en HATSU_MECHANICS.md", "sin su fila en docs/HATSU_MECHANICS.md. Las cifras, de su línea HATSU en la CI")
     name = lang("es_es").get(f"hatsu.myhunterxh.{who}", who)
@@ -316,9 +342,9 @@ def gesto(who):
     gen = read(ART / "player_animations/generar.py")
     own = re.search(r"^HATSUS=\(([^)]*)\)", gen, re.M)
     has(re.search(rf"\b(add|quick)\('{who}'", gen) or own and f"'{who}'" in own[1], "De dónde sale", "art_templates/player_animations/generar.py", "no está en art_templates/player_animations/generar.py: la próxima vez que se ejecute, se pierde")
-    users = [t for t, f in focuses().items() if f == NAME] + [m for m, f in focuses("mau").items() if f == NAME]
+    users = [t for t, f in focuses().items() if f == NAME] + [m for m, f in maus().items() if f == NAME]
     users += [f.stem for f in sorted(JAVA.rglob("*.java")) if f.stem != "CastFocus" and "/gametest/" not in f.as_posix() and "/client/" not in f.as_posix() and re.search(rf"CastFocus\.{NAME}\b", read(f))]
-    has(users, "Quién lo usa", ", ".join(users), 'nadie: put o mau en hatsu/CastFocus.java, o CastAnim.release(p, CastFocus.' + NAME + ")")
+    has(users, "Quién lo usa", ", ".join(users), 'nadie: una ficha de hatsu/HatsuSheets.java, mau en hatsu/CastFocus.java, o CastAnim.release(p, CastFocus.' + NAME + ")")
     named = lambda text: re.search(rf"case [A-Z, ]*\b{NAME}\b", text)
     poser = java("client/pose/PlayerPoser.java")
     add(OK, "Sigue la mirada", "no" if named(poser) else "no mientras se carga, sí al soltar" if re.search(rf"CastFocus\.{NAME}\b", poser) else "sí, por defecto (client/pose/PlayerPoser.java, aim)")
@@ -399,10 +425,9 @@ def lists():
     for m in sorted(tree.keys() | person.keys()):
         a, b = tree.get(m), person.get(m)
         if not a or not b or a[:2] != b:
-            out.append((NO, f"{m}: HatsuUmbrellas y ModEntities no dicen lo mismo de su tipo o de su rango"))
-    for where, ids in {"hatsu/CastFocus.java": focuses(), "client/hatsu/Looks.java": pairs("client/hatsu/Looks.java", "ALL ="), "hatsu/clash/Clashing.java": pairs("hatsu/clash/Clashing.java", "REACH =").keys() | listed("hatsu/clash/Clashing.java", "NEVER ="),
-                       "hatsu/element/Elements.java": pairs("hatsu/element/Elements.java", "TECHNIQUES =").keys() | listed("hatsu/element/Elements.java", "OWN ="), "hunt/Wounds.java": pairs("hunt/Wounds.java", "TECHNIQUES ="),
-                       "nen/in/InHandler.java": listed("nen/in/InHandler.java", "PLAIN ="), "gametest/HatsuTests.java": re.findall(r'(?:trial|TRIALS\.put)\("(\w+)"', java("gametest/HatsuTests.java")),
+            out.append((NO, f"{m}: HatsuSheets y ModEntities no dicen lo mismo de su tipo o de su rango"))
+    for where, ids in {SHEETS: focuses(), "client/hatsu/Looks.java": pairs("client/hatsu/Looks.java", "ALL ="),
+                       "gametest/HatsuTests.java": re.findall(r'(?:trial|TRIALS\.put)\("(\w+)"', java("gametest/HatsuTests.java")),
                        "quien lo enseña": [i for v in tree.values() for i in v[2]], "art_templates/hatsus/hatsus.json": data(ART / "hatsus/hatsus.json")["hatsus"]}.items():
         out += [(NO, f"{i} está en {where} y no es ninguna técnica") for i in sorted(set(ids) - known)]
     kinds = {k.lower() for k in re.findall(r"^    ([A-Z_]+)\(", java("shu/ShuCategory.java"), re.M)}
@@ -462,17 +487,14 @@ def nuevo(a):
     print(f"1 · La técnica, en {dest.relative_to(REPO).as_posix()}, dentro de register():\n\n{code}")
     if lack:
         print("    Y arriba, los imports que ese archivo no tiene:\n" + "\n".join("        " + i for i in lack) + "\n")
-    steps = [("El gesto, en hatsu/CastFocus.java. Añádelo al put del gesto que elijas", f'put({focuses()[source]}, …, "{who}");'),
-             ("El icono, 32×32", f"textures/gui/hatsu/{who}.png, con su def {who}(c) en art_templates/hatsu_icons/generar.py")]
-    if a.como in ("cargado", "proyectil"):
-        steps.append(("Se carga: con qué choca, en hatsu/clash/Clashing.java. En REACH, algo menos de lo que alcanza a media carga; o en NEVER", mine("hatsu/clash/Clashing.java", r'Map\.entry\("ID", [\d.]+\)')))
-    steps += [("Su elemento, si moja, quema, hiela, envenena, sopla, electrocuta o golpea, en hatsu/element/Elements.java", f'Map.entry("{who}", Element.…)'),
-              ("Su herida, si corta, pincha, golpea o quema, en hunt/Wounds.java", f'Map.entry("{who}", Wound.…)'),
-              ("Si no toca a nadie, en nen/in/InHandler.java, PLAIN", f'"{who}"'),
+    sheet = re.sub(r"\.(element|wound)\([^()]*\)|\.(ownElement|alone|undrawn)\(\)", "", sheets()[source]["line"]).replace(f'"{source}"', f'"{who}"') + ".undrawn()"
+    steps = [(f"Su ficha, en {SHEETS}, dentro del teaches(…) de quien lo enseña: en su pantalla caben {fits()}. De {kind} {rank}: {', '.join(free) or 'nadie todavía'}.\n      Lleva el gesto y, "
+              "si se carga, .clash(bloques), algo menos de lo que alcanza a media carga, o .noClash(). Además: .element(Element.…) si moja, quema, hiela, envenena, sopla, electrocuta o golpea;\n      "
+              ".wound(Wound.…) si corta, pincha, golpea o quema; .alone() si no toca a nadie; y .undrawn() hasta que tenga su dibujo", sheet),
+             ("El icono, 32×32", f"textures/gui/hatsu/{who}.png, con su def {who}(c) en art_templates/hatsu_icons/generar.py"),
               ("Su prueba, en gametest/HatsuTests.java", mine("gametest/HatsuTests.java", r'^ *trial\("ID".*;$')),
-              (f"Quién lo enseña, en hatsu/umbrella/HatsuUmbrellas.java. De {kind} {rank}: {', '.join(free) or 'nadie todavía'}. En su pantalla caben {fits()}", f'"{who}"'),
               ("Los textos, en lang/es_es.json y lang/en_us.json", "\n      ".join(f'"hatsu.myhunterxh.{who}{k}": "…",' for k in TEXTS)),
-              ("El aspecto, por docs/blockbench/RECETA-HATSUS.md, que se enseña antes. Al aprobarse, en client/hatsu/Looks.java y en READY, de hatsu/HatsuLook.java", f'Map.entry("{who}", new {camel}Fx())   ·   "{who}"'),
+              ("El aspecto, por docs/blockbench/RECETA-HATSUS.md, que se enseña antes. Al aprobarse, en client/hatsu/Looks.java, y se quita .undrawn() de su ficha", f'Map.entry("{who}", new {camel}Fx())'),
               ("Sus fotos, en client/dev/ClientCheck.java", mine("client/dev/ClientCheck.java", r'look\(mc, mend, home, how, "ID".*;$')),
               ("Los papeles", "docs/HATSU_MECHANICS.md, CHANGELOG.md y docs/SEGUIMIENTO.md")]
     for k, (what, line) in enumerate(steps, 2):

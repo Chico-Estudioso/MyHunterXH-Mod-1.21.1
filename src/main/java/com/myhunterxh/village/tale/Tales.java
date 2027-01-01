@@ -9,6 +9,7 @@ import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.nen.technique.GyoHandler;
 import com.myhunterxh.network.OpenTalePacket;
@@ -180,7 +181,7 @@ public final class Tales {
             return;
         }
         boolean auto = NenConfig.COMMON.taleOn.get() || t.has(Once.RUSHED);
-        if (!auto || t.is(Beat.VISION) && cap.innate().mustChoose() || !isDue(p, cap, t) || !isFree(p)) return;
+        if (!auto || t.is(Beat.VISION) && Recall.mustChoose(cap) || !isDue(p, cap, t) || !isFree(p)) return;
         switch (t.beat()) {
             case VISION -> { if (second % AGAIN == 0) open(p, "vision"); }
             case MARK -> { if (!t.isTold() && Visits.hasSignal(p.level())) call(p, home, t, null, "mark.call#2"); }
@@ -314,7 +315,7 @@ public final class Tales {
         Tale t = cap.village().tale(home);
         switch (action) {
             case "woke" -> {
-                if (!t.is(Beat.VISION) || cap.innate().mustChoose()) return;
+                if (!t.is(Beat.VISION) || Recall.mustChoose(cap)) return;
                 go(p, t, Beat.MARK);
                 if (cap.getFollowed().isEmpty()) cap.setFollowed(com.myhunterxh.mission.MissionLog.Kind.ORIGIN.id());
                 say(p, home, null, "vision.call#3");

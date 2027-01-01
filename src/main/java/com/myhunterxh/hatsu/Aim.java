@@ -49,6 +49,11 @@ public final class Aim {
         return e instanceof SmokeSoldierEntity smoke && smoke.belongsTo(caster);
     }
 
+    /** ¿Se le cura? A los tuyos, y a cualquier otro jugador con el que no te estés pegando. */
+    public static boolean mends(ServerPlayer p, LivingEntity e) {
+        return !e.isSpectator() && (friend(p, e) || e instanceof Player && p.getLastHurtMob() != e && p.getLastHurtByMob() != e);
+    }
+
     /** Va a por alguien, o iría si lo viera. Un neutral solo cuenta cuando ya está enfadado. */
     public static boolean hostile(LivingEntity e) {
         if (e instanceof Player) return true;

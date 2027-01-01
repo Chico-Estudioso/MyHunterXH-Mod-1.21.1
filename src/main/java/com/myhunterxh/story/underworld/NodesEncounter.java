@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -87,8 +88,9 @@ final class NodesEncounter extends UnderworldEncounter {
 
     @Override
     protected float damageToFoe(WorldNpcEntity foe, DamageSource source, float amount) {
+        // Venga de donde venga: ni con lava ni con dinamita se les hace daño antes de abrir los nodos.
+        if (!opened && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return amount * NenConfig.COMMON.nodesTaken.get().floatValue();
         if (!(source.getEntity() instanceof ServerPlayer p)) return amount;
-        if (!opened) return amount * NenConfig.COMMON.nodesTaken.get().floatValue();
         return AuraEye.isOpen(NenCapabilityProvider.get(p))
                 ? amount * NenConfig.COMMON.nodesOpenDealt.get().floatValue() : amount;
     }

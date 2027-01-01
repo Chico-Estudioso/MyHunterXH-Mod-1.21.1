@@ -5,14 +5,12 @@ import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.dimension.continent.Hollow;
 import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.mission.MissionLog;
-import com.myhunterxh.nen.ElementAffinity;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
-import com.myhunterxh.nen.innate.InnateAbility;
-import com.myhunterxh.nen.innate.InnateBuild;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.robe.RobeDesign;
@@ -39,7 +37,6 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
 import java.util.Locale;
-import java.util.Set;
 
 /** «¿De dónde vengo?»: cuándo toca cada parte, que no falte nada de lo que se dice, y las tres pistas jugadas. Lo de dentro de la aldea, en {@link VillageCheck}. */
 @GameTestHolder(MyHunterXH.MOD_ID)
@@ -144,8 +141,8 @@ public final class TaleTests {
             cap().innate().setRebirths(1);
             Tales.jump(p, Beat.VISION);
             Tales.handle(p, "woke");
-            check(tale().is(Beat.VISION), "La visión sale antes de elegir la habilidad nata");
-            cap().innate().setBuild(new InnateBuild(InnateAbility.PULSO, new int[] {1, 1, 0}, Set.of(), ElementAffinity.NONE));
+            check(tale().is(Beat.VISION), "La visión sale antes de elegir qué vuelve con él");
+            Recall.settle(cap());
             Tales.handle(p, "page");
             check(tale().is(Beat.VISION), "Se puede saltar la visión con un mensaje");
             Tales.handle(p, "woke");

@@ -223,6 +223,15 @@ def en(r):
     return room(r, 0.8 * out + 0.7 * ring, 0.9, 0.4)
 
 
+def chase(r):
+    """Alguien que corre hacia ti: dos zancadas pesadas, la tierra que salta y el aire entre una y otra."""
+    t = time(0.62)
+    steps = thump(t, 0.0, 150, 48, 0.16) + 0.85 * thump(t, 0.27, 138, 45, 0.16)
+    dirt = breath(r, t, 1500, 0.8) * (curve(t, (0, 0), (0.012, 1), (0.09, 0)) + 0.8 * curve(t, (0.27, 0), (0.285, 1), (0.37, 0)))
+    gasp = breath(r, t, curve(t, (0, 620), (0.3, 1000), (0.62, 480)), 0.5) * curve(t, (0, 0), (0.2, 0.5), (0.3, 0.1), (0.48, 0.45), (0.62, 0))
+    return room(r, 1.5 * steps + 0.7 * dirt + 0.5 * gasp, 0.35, 0.18)
+
+
 def collapse(r):
     """Se acaba el aura: todo se cae, y quedan dos latidos."""
     t = time(1.8)
@@ -416,7 +425,7 @@ SOUNDS = {
     "nen/ken_activate": (ken, 6, -18), "nen/ryu_activate": (ryu, 7, -19), "nen/stance_off": (stance_off, 8, -23),
     "nen/ko_ready": (ko_ready, 9, -18), "nen/ko_hit": (ko_hit, 10, -14), "nen/gyo": (gyo, 11, -22), "nen/en": (en, 12, -20),
     "nen/in_ready": (in_ready, 17, -23), "nen/prick": (prick, 18, -17), "nen/veil_break": (veil_break, 19, -18),
-    "nen/collapse": (collapse, 13, -17),
+    "nen/collapse": (collapse, 13, -17), "foe/chase": (chase, 20, -18),
     "nen/exam_correct": (correct, 14, -20), "nen/exam_wrong": (wrong, 15, -20), "nen/reveal_type": (reveal, 16, -19),
     "hatsu/enhancer": (cast_enhancer, 21, -18), "hatsu/transmuter": (cast_transmuter, 22, -20), "hatsu/emitter": (cast_emitter, 23, -19),
     "hatsu/conjurer": (cast_conjurer, 24, -21), "hatsu/manipulator": (cast_manipulator, 25, -20), "hatsu/specialist": (cast_specialist, 26, -20),

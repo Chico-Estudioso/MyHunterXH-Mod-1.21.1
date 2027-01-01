@@ -15,9 +15,8 @@ import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
-import com.myhunterxh.nen.innate.InnateAbility;
-import com.myhunterxh.nen.innate.InnateBuild;
 import com.myhunterxh.nen.innate.Rebirth;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.network.PrestigeActionPacket.Kind;
@@ -58,7 +57,6 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
-import java.util.Set;
 
 /** Pruebas de los minerales del prestigio: la ofrenda, las vetas, el Equipo del Cazador y el temple. */
 @GameTestHolder(MyHunterXH.MOD_ID)
@@ -71,7 +69,7 @@ public final class PrestigeTests {
 
     // ── Ayudas ────────────────────────────────────────────────
 
-    /** Alguien que ha renacido {@code rebirths} veces y ya ha elegido su habilidad nata. */
+    /** Alguien que ha renacido {@code rebirths} veces y ya ha elegido. */
     private static ServerPlayer reborn(GameTestHelper helper, int rebirths) {
         helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
         ServerPlayer p = MockPlayers.connect(helper.getLevel());
@@ -82,7 +80,7 @@ public final class PrestigeTests {
         cap.setNenUnlocked(true);
         cap.setNenType(NenType.ENHANCER);
         cap.innate().setRebirths(rebirths);
-        cap.innate().setBuild(new InnateBuild(InnateAbility.PULSO, new int[] {1, 1, 0}, Set.of(), com.myhunterxh.nen.ElementAffinity.NONE));
+        Recall.settle(cap);
         return p;
     }
 

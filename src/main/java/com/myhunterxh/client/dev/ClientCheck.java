@@ -5,8 +5,10 @@ import com.myhunterxh.client.hud.MissionOverlay;
 import com.myhunterxh.client.screen.ExamBriefScreen;
 import com.myhunterxh.client.screen.MissionsScreen;
 import com.myhunterxh.common.config.MissionSide;
+import com.myhunterxh.foe.Bulwark;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.client.hatsu.Looks;
+import com.myhunterxh.client.matter.MistVeil;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.boss.BossArena;
 import com.myhunterxh.boss.BossMode;
@@ -33,7 +35,10 @@ import com.myhunterxh.client.screen.ClanScreen;
 import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.dimension.Landing;
 import com.myhunterxh.dimension.continent.Hollow;
+import com.myhunterxh.village.Passers;
 import com.myhunterxh.village.Round;
+import com.myhunterxh.village.Saying;
+import com.myhunterxh.village.Sayings;
 import com.myhunterxh.village.VillageState;
 import net.minecraft.Util;
 import net.minecraft.client.multiplayer.PlayerInfo;
@@ -72,6 +77,8 @@ import com.myhunterxh.nameless.Echoes;
 import com.myhunterxh.client.screen.NamelessScreen;
 import com.myhunterxh.client.screen.FavorScreen;
 import com.myhunterxh.client.ClientNenData;
+import com.myhunterxh.foe.Habit;
+import com.myhunterxh.foe.Habits;
 import com.myhunterxh.company.BuildingKind;
 import com.myhunterxh.company.Clan;
 import com.myhunterxh.company.ClanDebug;
@@ -92,6 +99,7 @@ import com.myhunterxh.nen.StarState;
 import com.myhunterxh.nen.system.HeavensArena;
 import com.myhunterxh.network.FusionActionPacket;
 import com.myhunterxh.client.screen.GearScreen;
+import com.myhunterxh.client.screen.ShapeScreen;
 import com.myhunterxh.client.screen.MirrorScreen;
 import com.myhunterxh.client.screen.GroundScreen;
 import com.myhunterxh.client.screen.HarvestScreen;
@@ -116,6 +124,7 @@ import com.myhunterxh.network.StartCastPacket;
 import com.myhunterxh.network.StopCastPacket;
 import com.myhunterxh.phone.Compass;
 import com.myhunterxh.phone.PhoneLogic;
+import com.myhunterxh.plot.Cast;
 import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.race.birth.BirthHatsu;
 import com.myhunterxh.race.birth.Births;
@@ -170,7 +179,6 @@ import com.myhunterxh.client.screen.HatsuLoadoutScreen;
 import com.myhunterxh.client.screen.HunterCardScreen;
 import com.myhunterxh.client.screen.HunterComputerScreen;
 import com.myhunterxh.client.screen.HunterPhoneScreen;
-import com.myhunterxh.client.screen.InnateCreatorScreen;
 import com.myhunterxh.client.screen.IslandMapScreen;
 import com.myhunterxh.client.screen.MafiaMissionScreen;
 import com.myhunterxh.client.screen.MauSelectScreen;
@@ -186,6 +194,7 @@ import com.myhunterxh.client.screen.ShopScreen;
 import com.myhunterxh.client.screen.ShuSelectScreen;
 import com.myhunterxh.client.screen.StoryChoiceScreen;
 import com.myhunterxh.client.screen.TrainingScreen;
+import com.myhunterxh.client.screen.TrickScreen;
 import com.myhunterxh.client.screen.UmbrellaTreeScreen;
 import com.myhunterxh.client.screen.ZeroScreen;
 import com.myhunterxh.common.registry.ModEntities;
@@ -198,6 +207,7 @@ import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.exam.QuestionBank;
 import com.myhunterxh.hatsu.CastFocus;
 import com.myhunterxh.hatsu.HatsuCastMode;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.clash.Clashes;
@@ -207,7 +217,6 @@ import com.myhunterxh.hatsu.custom.HatsuDial;
 import com.myhunterxh.hatsu.custom.HatsuDraft;
 import com.myhunterxh.hatsu.custom.Craft;
 import com.myhunterxh.hatsu.custom.Teaching;
-import com.myhunterxh.nen.ElementAffinity;
 import com.myhunterxh.mentor.BondState;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Teacher;
@@ -216,13 +225,11 @@ import com.myhunterxh.mentor.lesson.Lessons;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.NenType;
+import com.myhunterxh.client.screen.RecallScreen;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.in.InHandler;
-import com.myhunterxh.nen.innate.InnateAbility;
-import com.myhunterxh.nen.innate.InnateBuild;
-import com.myhunterxh.nen.innate.InnateOath;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.technique.KoHandler;
 import com.myhunterxh.nen.technique.RenHandler;
@@ -241,12 +248,25 @@ import com.myhunterxh.robe.Sticker;
 import com.myhunterxh.client.screen.RobeScreen;
 import com.myhunterxh.hatsu.element.Elements;
 import com.myhunterxh.hatsu.element.Reaction;
+import com.myhunterxh.hatsu.strike.EightNodes;
+import com.myhunterxh.hatsu.trick.BloodRite;
+import com.myhunterxh.hatsu.trick.Heart;
+import com.myhunterxh.hatsu.trick.Hearts;
+import com.myhunterxh.hatsu.trick.Ink;
+import com.myhunterxh.hatsu.trick.Mirages;
+import com.myhunterxh.hatsu.trick.Paper;
+import com.myhunterxh.hatsu.trick.Pick;
+import com.myhunterxh.hatsu.trick.Sketch;
+import com.myhunterxh.hatsu.trick.TrickState;
+import com.myhunterxh.hatsu.trick.Tricks;
 import com.myhunterxh.network.CastPosePacket;
 import com.myhunterxh.network.ClanActionPacket;
 import com.myhunterxh.network.ChargedHatsuPacket;
 import com.myhunterxh.network.ClashPacket;
 import com.myhunterxh.network.HeraldPacket;
+import com.myhunterxh.network.MistPacket;
 import com.myhunterxh.network.InnateUsePacket;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.network.EyeRowPacket;
 import com.myhunterxh.network.AppearancePacket;
 import com.myhunterxh.robe.Appearance;
@@ -255,9 +275,13 @@ import com.myhunterxh.client.robe.RobeLooks;
 import com.myhunterxh.client.screen.TaleMarkScreen;
 import com.myhunterxh.client.screen.TalePageScreen;
 import com.myhunterxh.client.screen.TaleVisionScreen;
+import com.myhunterxh.hatsu.inner.LifeThread;
+import com.myhunterxh.hatsu.inner.Lord;
+import com.myhunterxh.hatsu.inner.Pulse;
 import com.myhunterxh.nen.system.RivalSheets;
 import com.myhunterxh.network.OpenIslandMapPacket;
 import com.myhunterxh.network.OpenStoryChoicePacket;
+import com.myhunterxh.network.OpenTrickPacket;
 import com.myhunterxh.network.PrestigeActionPacket;
 import com.myhunterxh.network.PreyMarkPacket;
 import com.myhunterxh.network.PrestigeSyncPacket;
@@ -513,6 +537,7 @@ public final class ClientCheck {
         if (does("calamidades")) LairCheck.plan(mc);
         if (does("guaridas")) {
             auras(mc);
+            rivals(mc);
             HeldCheck.plan(mc);
             fusion(mc);
             elements(mc);
@@ -528,6 +553,7 @@ public final class ClientCheck {
         if (does("tramas")) {
             PlotCheck.plan(mc);
             DossierCheck.plan(mc);
+            PalaceCheck.plan(mc);
         }
         if (does("edificios")) SiteCheck.plan(mc);
         if (does("cierre")) closing(mc);
@@ -902,6 +928,44 @@ public final class ClientCheck {
         });
         then(30, () -> PacketDistributor.sendToServer(new ActivateHatsuPacket("nen_ball")));
         then(5, () -> photo(mc, "hatsu-nen-ball-sin-3d"));
+        matter(mc, mend, home);
+    }
+
+    /** Los de materia, sin dibujo todavía: cómo se ven hoy, con sus bloques y sus chispas. Lo que dura mucho, aquí dura menos. */
+    private static void matter(Minecraft mc, Runnable mend, Vec3[] home) {
+        NenConfig cfg = NenConfig.COMMON;
+        then(1, () -> {
+            cfg.enable3dModels.set(true);
+            cfg.modelSeconds.set(6);
+            cfg.mistSeconds.set(6);
+            cfg.seaSeconds.set(8);
+        });
+        for (String how : new String[] {"", "ojos-"}) {
+            look(mc, mend, home, how, "aura_web", 5, new double[] {-6.0, 3.0, 1.0}, new double[] {0, 1.1, 3.4}, Shot.of("corta", 0.1));
+            look(mc, mend, home, how, "bone_thorns", 7, new double[] {-7.4, 3.6, 1.0}, new double[] {0, 1.0, 5.0}, Shot.of("crecen", 0.15), Shot.of("se-abren", 0.35));
+            look(mc, mend, home, how, "spider_gold", 7, new double[] {-2.4, 1.8, 2.6}, new double[] {0, 1.0, 0}, Shot.of("espada", 0.3));
+            look(mc, mend, home, how, "scale_model", 6, new double[] {-8.4, 4.4, -3.0}, new double[] {0, 1.6, 2.6}, Shot.of("sale", 0.15), Shot.of("muro", 1.0));
+            look(mc, mend, home, how, "branches", 6, new double[] {-6.0, 2.6, 2.0}, new double[] {0, 1.1, 5.0}, Shot.of("agarran", 0.6), Shot.of("estampan", 1.3));
+            look(mc, mend, home, how, "mist_field", 6, new double[] {-15, 6.4, -3.0}, new double[] {0, 1.0, 2.0}, Shot.of("sale", 0.6), Shot.of("puesta", 2.5));
+            look(mc, mend, home, how, "open_sea", 6, new double[] {-17, 8.0, -5.0}, new double[] {0, 1.0, 2.0}, Shot.of("sube", 0.25), Shot.of("ola", 0.6), Shot.of("puesto", 3.0));
+            look(mc, mend, home, how, "iron_dust", 6, new double[] {-6.4, 3.0, 2.0}, new double[] {0, 1.0, 5.4}, Shot.of("tiembla", 0.3), Shot.of("puas", 0.65));
+        }
+        // La niebla de otro: a tres bloques ya no se ve a nadie.
+        then(1, () -> {
+            cfg.modelSeconds.set(cfg.modelSeconds.getDefault());
+            cfg.mistSeconds.set(cfg.mistSeconds.getDefault());
+            cfg.seaSeconds.set(cfg.seaSeconds.getDefault());
+            mend.run();
+            inside(mc);
+            server(p -> {
+                lit(p, ModWorldNpcs.CAZADOR_RENEGADO.get(), -0.8, 2.4, NenTechnique.ZETSU);
+                lit(p, ModWorldNpcs.CAZADOR_RENEGADO.get(), 1.4, 6, NenTechnique.ZETSU);
+            });
+        });
+        then(10, () -> MistVeil.receive(new MistPacket(-1, mc.player.position(), 10, 3, 80, -1)));
+        then(30, () -> photo(mc, "hatsu-mist-field-dentro"));
+        then(1, () -> MistVeil.receive(new MistPacket(-1, mc.player.position(), 10, 3, 0, -1)));
+        then(20, mend::run);
     }
 
     /** El cuarto: el cuerpo, el hielo y el rayo. */
@@ -921,6 +985,7 @@ public final class ClientCheck {
             look(mc, mend, home, how, "blink_step", 14, new double[] {-6.4, 2.0, 3.0}, new double[] {0, 1.0, 3.5}, Shot.of("trazo", 0.05), Shot.of("rodajas", 0.28));
         }
         look(mc, mend, home, "solo-", "chain_lightning", 5.5, bolt, boltTo, Shot.of("otra-vez", 0.22));
+        struck(mc, mend, home);
         then(4, () -> server(p -> p.serverLevel().setDayTime(18_000)));
         look(mc, mend, home, "noche-", "skin_fortification", 9, range, rangeTo, Shot.of("cordillera", 0.62));
         look(mc, mend, home, "noche-", "nen_roar", 4.6, head, headTo, Shot.of("murallas", 0.36));
@@ -934,6 +999,29 @@ public final class ClientCheck {
         });
         then(30, () -> PacketDistributor.sendToServer(new ActivateHatsuPacket("frost_nova")));
         then(5, () -> photo(mc, "hatsu-frost-nova-sin-3d"));
+    }
+
+    /** Los de StrikeHatsu, que aún esperan su dibujo: partículas, los nodos que enseña el Gyo y el aro de la serie. */
+    private static void struck(Minecraft mc, Runnable mend, Vec3[] home) {
+        double[] near = {-4.6, 2.3, 0.6}, nearTo = {0, 1.0, 1.4};
+        Runnable gyo = () -> server(p -> {
+            NenCapabilityProvider.get(p).setGyoActiveTicks(200);
+            NenCapabilityProvider.sync(p);
+        });
+        look(mc, mend, home, "", "whirl_kick", 2.4, near, nearTo, Shot.of("primera", 0.15), Shot.again("segunda", 0.15));
+        look(mc, mend, home, "", "ember_fists", 2.4, new double[] {-2.6, 1.8, 2.2}, new double[] {0, 1.1, 0.3}, Shot.of("prende", 0.1), Shot.of("arden", 0.9));
+        look(mc, mend, home, "", "aura_scalpel", 2.8, near, nearTo, Shot.of("uno", 0.1), Shot.of("hoja", 0.7), Shot.again("dos", 0.1));
+        look(mc, mend, home, "", "mole", 3.2, near, nearTo, Shot.of("bajo", 0.3), Shot.of("surco", 0.9), Shot.again("sale", 0.1));
+        for (String how : new String[] {"", "ojos-"}) {
+            look(mc, mend, home, how, "aura_whirl", 3.0, near, nearTo, Shot.of("gira", 0.2), Shot.of("devuelve", 0.9), Shot.of("mareo", 2.4));
+            then(1, gyo);
+            look(mc, mend, home, how, "node_fist", 2.6, near, nearTo, Shot.of("golpe", 0.1), Shot.of("nodos", 0.5));
+            then(1, gyo);
+            look(mc, mend, home, how, "sixty_four", 2.6, near, nearTo, Shot.of("aro", 0.6), Shot.of("compases", 1.6));
+        }
+        // El último: dura veinte segundos, así que se cierra a mano.
+        look(mc, mend, home, "", "eight_nodes", 14, new double[] {-2.8, 1.9, 2.8}, new double[] {0, 1.1, 0}, Shot.of("uno", 0.1), Shot.of("sigue", 1.3), Shot.again("dos", 0.1));
+        then(1, () -> server(EightNodes::shut));
     }
 
     /** El quinto: las agujas, la mirada y las copias. */
@@ -958,6 +1046,7 @@ public final class ClientCheck {
         }
         look(mc, mend, home, "bloque-", "nen_insight", 14, gold, goldTo, Shot.of("sube", 0.6), Shot.of("sol", 1.36));
         look(mc, mend, home, "bloque-", "spiritual_message", 14, sent, sentTo, Shot.of("taladra", 0.3), Shot.of("vuelve", 0.66));
+        tricked(mc, mend, home);
         then(4, () -> server(p -> p.serverLevel().setDayTime(18_000)));
         look(mc, mend, home, "noche-", "puppeteer_dance", 4.6, strings, stringsTo, Shot.of("tiron", 1.0));
         look(mc, mend, home, "noche-", "nen_insight", 5, gold, goldTo, Shot.of("sol", 1.36));
@@ -974,6 +1063,104 @@ public final class ClientCheck {
         });
         then(30, () -> PacketDistributor.sendToServer(new ActivateHatsuPacket("scale_powder")));
         then(5, () -> photo(mc, "hatsu-scale-powder-sin-3d"));
+    }
+
+    /** Un gato, para Tinta viva: cada número es una tinta. */
+    private static final String CAT = "................" + "..1.........1..." + ".151.......151.." + ".1551.....1551.." + ".1555111115551.." + ".1555555555551.." + "155555555555551." + "155335555533551." + "155315555513551."
+            + "155555545555551." + ".1555541455551.." + ".1555554555551.." + "..15555555551..1" + "..15585558551.18" + "..1558555855111." + "...111...111....";
+
+    private static byte[] cat() {
+        byte[] out = new byte[Sketch.SIZE];
+        for (int i = 0; i < CAT.length(); i++) out[i] = (byte) (CAT.charAt(i) == '.' ? 0 : CAT.charAt(i) - '0');
+        return out;
+    }
+
+    private static void choose(Consumer<TrickState> what) { server(p -> what.accept(NenCapabilityProvider.get(p).tricks())); }
+
+    /** Los que engañan, invocan o piden un precio. Sin dibujo todavía: salen con cuerpos prestados y partículas. */
+    private static void tricked(Minecraft mc, Runnable mend, Vec3[] home) {
+        Runnable tidy = () -> {
+            server(Tricks::stop);
+            mend.run();
+        };
+        double[] run = {-7.0, 3.0, 1.4}, runTo = {0, 0.9, 4.0}, band = {-7.2, 3.6, 6.0}, bandTo = {0, 1.0, 1.6};
+        for (String how : new String[] {"", "ojos-"}) {
+            then(1, () -> choose(s -> s.draw(Pick.Drawn.TIGER)));
+            look(mc, tidy, home, how, "living_ink", 8, run, runTo, Shot.of("sale", 0.15), Shot.of("corre", 0.6), Shot.of("zarpazo", 1.3));
+            look(mc, tidy, home, how, "paper_folding", 9, run, runTo, Shot.of("vuela", 0.45), Shot.of("estalla", 1.0));
+            look(mc, tidy, home, how, "mirages", 6, new double[] {-8.0, 5.0, 2.0}, new double[] {0, 0.5, 5.4}, Shot.of("hueco", 0.3));
+            look(mc, tidy, home, how, "three_beast_flute", 6, band, bandTo, Shot.of("salen", 0.4), Shot.again("la-primera", 0.8), Shot.again("muerde", 1.7));
+        }
+        then(1, () -> choose(s -> {
+            s.draw(Pick.Drawn.SKETCH);
+            s.setSketch(cat());
+            s.fold(Pick.Figure.FROG, Pick.Use.VENOM);
+            s.setMirage(Pick.Mirage.TWINS);
+        }));
+        for (String how : new String[] {"", "ojos-"}) {
+            look(mc, tidy, home, how, "life_thread", 4, run, runTo, Shot.of("cose", 0.15), Shot.of("atados", 1.2));
+            look(mc, tidy, home, how, "element_lord", 4, run, runTo, Shot.of("estalla", 0.1), Shot.of("arde", 0.6));
+        }
+        look(mc, tidy, home, "", "perfect_pulse", 6, run, runTo, Shot.of("late", 0.1));
+        then(1, () -> server(LivingEntity::removeAllEffects));
+        look(mc, tidy, home, "dibujo-", "living_ink", 5, run, runTo, Shot.of("sale", 0.3), Shot.of("pelea", 1.6));
+        look(mc, tidy, home, "rana-", "paper_folding", 7, run, runTo, Shot.of("salta", 0.4), Shot.of("veneno", 1.8));
+        look(mc, tidy, home, "iguales-", "mirages", 8, band, bandTo, Shot.of("salen", 0.3));
+        // El pájaro, desde su espalda: poco rato, que se va lejos.
+        then(4, () -> {
+            tidy.run();
+            refill(Ink.ID);
+            choose(s -> s.draw(Pick.Drawn.BIRD));
+            inside(mc);
+        });
+        then(10, () -> PacketDistributor.sendToServer(new ActivateHatsuPacket(Ink.ID)));
+        then(14, () -> photo(mc, "hatsu-living-ink-pajaro"));
+        // Un lobo delante, y mirándolo: en la gente del mod no se entra.
+        Runnable wolf = () -> {
+            tidy.run();
+            server(p -> {
+                Wolf w = EntityType.WOLF.create(p.serverLevel());
+                w.moveTo(p.getX(), p.getY(), p.getZ() + 3.4, 180, 0);
+                w.setNoAi(true);
+                p.serverLevel().addFreshEntity(w);
+                p.connection.teleport(home[0].x, home[0].y, home[0].z, 0, 17);
+            });
+        };
+        look(mc, wolf, home, "", "two_in_one", 14, new double[] {-3.6, 1.8, 5.8}, new double[] {0, 0.6, 3.4}, Shot.of("dentro", 0.5));
+        then(1, () -> inside(mc));
+        then(8, () -> photo(mc, "hatsu-two-in-one-ojos-dentro"));
+        Runnable bled = () -> {
+            tidy.run();
+            server(p -> {
+                Mob e = lit(p, ModWorldNpcs.CAZADOR_RENEGADO.get(), 2.2, 4.6, NenTechnique.ZETSU);
+                e.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
+                e.setHealth(1000);
+                p.setGameMode(GameType.SURVIVAL); // en creativo no duele, y no hay ritual
+                BloodRite.sample(p, e);
+            });
+        };
+        look(mc, bled, home, "", "blood_rite", 14, new double[] {-5.4, 4.6, -1.6}, new double[] {0.6, 0.6, 1.8}, Shot.of("circulo", 0.4), Shot.again("corte", 0.1));
+        then(1, () -> server(p -> p.setGameMode(GameType.CREATIVE)));
+        then(1, () -> choose(s -> {
+            s.hearts().clear();
+            s.addHeart(new Heart("entity.myhunterxh.cazador_renegado", "nen_ball"));
+        }));
+        look(mc, tidy, home, "", "five_hearts", 7, run, runTo, Shot.of("sale", 0.3));
+        then(4, tidy);
+    }
+
+    /** Lo que enseña la pantalla de elegir: el gato dibujado y tres corazones, uno de ellos sin Hatsu. */
+    private static CompoundTag chosen() {
+        TrickState s = new TrickState();
+        s.draw(Pick.Drawn.SKETCH);
+        s.setSketch(cat());
+        s.fold(Pick.Figure.CRANE, Pick.Use.LISTEN);
+        s.addHeart(new Heart("entity.myhunterxh.hisoka", "texture_surprise"));
+        s.addHeart(new Heart("entity.myhunterxh.cazador_renegado", "aura_sense"));
+        s.addHeart(new Heart("entity.myhunterxh.carmesi_purpura", ""));
+        CompoundTag tag = s.save();
+        tag.merge(s.saveHearts());
+        return tag;
     }
 
     /** El sexto lote: los de nacimiento. Cada uno con el cuerpo de su raza, que sin él no salen, y con el aura del color con que se enseñaron. */
@@ -1065,7 +1252,7 @@ public final class ClientCheck {
     private static final Set<String> WAITED = Set.of("speed_burst", "mollogones");
     /** Lo que hay que llevar en la mano para lanzarlos, y lo que hay que tener delante. */
     private static final Map<String, Item> HELD = Map.of("copy_object", Items.DIAMOND_SWORD, "spiritual_message", Items.DIAMOND_SWORD);
-    private static final Set<Item> LENT = Set.of(Items.DIAMOND_SWORD, Items.DIAMOND_PICKAXE, Items.BRICKS);
+    private static final Set<Item> LENT = Set.of(Items.DIAMOND_SWORD, Items.DIAMOND_PICKAXE, Items.BRICKS, Items.GOLDEN_SWORD);
 
     /** Sin recarga, con toda el aura y siendo de su tipo. */
     private static void refill(String id) {
@@ -1086,7 +1273,7 @@ public final class ClientCheck {
 
     /** Los que duran, en ticks: hay que verlos acabar antes de pasar al siguiente. */
     private static final Map<String, Integer> LONG = Map.ofEntries(Map.entry("nen_barrier", 200), Map.entry("gravity_well", 170), Map.entry("terpsichora", 280), Map.entry("smoky_jail", 155), Map.entry("flame_field", 150), Map.entry("frost_nova", 150),
-            Map.entry("electric_dash", 140), Map.entry("puppeteer_dance", 150), Map.entry("scale_powder", 140), Map.entry("spore_cloud", 170), Map.entry("nen_insight", 140));
+            Map.entry("electric_dash", 140), Map.entry("puppeteer_dance", 150), Map.entry("scale_powder", 140), Map.entry("spore_cloud", 170), Map.entry("nen_insight", 140), Map.entry("ember_fists", 200), Map.entry("aura_whirl", 130));
 
     /** Lanza {@code id} a alguien que está a {@code far} bloques y le hace sus fotos, parándolo en cada una. {@code how}: de lado, «ojos-» o «noche-». */
     private static void look(Minecraft mc, Runnable mend, Vec3[] home, String how, String id, double far, double[] eye, double[] to, Shot... shots) {
@@ -1094,6 +1281,8 @@ public final class ClientCheck {
         HatsuCastMode mode = tech.castMode();
         // Los que se mueven con quien los lanza, y los que van detrás de cada proyectil, no se pueden parar.
         boolean held = mode == HatsuCastMode.CHANNELED, live = held || Set.of("bungee_gum", "nen_volley", "brazo_cable", "mollogones").contains(id) || how.equals("tres-");
+        // Los que esperan su dibujo solo llevan partículas: no hay nada que parar, y las fotos van en tiempo real.
+        boolean drawn = HatsuLook.has(id);
         String name = "hatsu-" + id.replace('_', '-') + "-" + how;
         boolean block = how.equals("bloque-") || id.equals("gallery_fake"); // no van a por nadie, sino a por un bloque
         then(4, () -> {
@@ -1112,7 +1301,7 @@ public final class ClientCheck {
                     e.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
                     e.setHealth(id.equals("control_sangre") ? 500 : 1000); // solo se la saca a los heridos
                 }
-                if (id.equals("medical_nen")) { // no hay a quien pegar, sino a quien curar
+                if (id.equals("medical_nen") || id.equals(LifeThread.ID)) { // no hay a quien pegar, sino a quien curar
                     Wolf w = EntityType.WOLF.create(p.serverLevel());
                     w.moveTo(p.getX(), p.getY(), p.getZ() + far, 90, 0);
                     w.setNoAi(true);
@@ -1150,14 +1339,14 @@ public final class ClientCheck {
             if (block) server(p -> p.setXRot(18));
         });
         then(4, () -> {
-            if (!live && mode != HatsuCastMode.CHARGE) HatsuRenderer.still(shots[0].at);
+            if (drawn && !live && mode != HatsuCastMode.CHARGE) HatsuRenderer.still(shots[0].at);
             PacketDistributor.sendToServer(mode == HatsuCastMode.CHARGE ? new StartChargePacket(id) : mode == HatsuCastMode.INSTANT ? new ActivateHatsuPacket(id) : new StartCastPacket(id));
         });
         if (mode == HatsuCastMode.CHARGE) {
             if (how.isEmpty() && !id.equals("copy_object")) then(1, () -> watch(mc, home[0], new double[] {-4.4, 2.2, 4.8}, new double[] {0, 2.5, 0.2}));
             then(18, () -> photo(mc, name + "carga"));
             then(32, () -> { photo(mc, name + "llena"); if (how.isEmpty()) watch(mc, home[0], eye, to); });
-            then(2, () -> loose(id, live ? Double.NaN : shots[0].at));
+            then(2, () -> loose(id, live || !drawn ? Double.NaN : shots[0].at));
         } else if (mode == HatsuCastMode.CAST_TIME) {
             then(tech.castTimeTicks() - 3, () -> photo(mc, name + "carga"));
             then(3, () -> { });
@@ -1167,7 +1356,7 @@ public final class ClientCheck {
         for (int i = 0; i < shots.length; i++) {
             Shot now = shots[i], next = i + 1 < shots.length ? shots[i + 1] : null, last = i == 0 ? null : shots[i - 1];
             // Lo que vuela tiene que haber llegado; lo que abre el suelo, que no lo haya abierto aún.
-            int wait = live ? (int) Math.round((now.at - (last == null ? 0 : last.at)) * 20) : last == null ? Looks.of(id).flies() > 0 ? 18 : 7 : now.again && !last.again ? id.equals("aura_sense") || id.equals("control_sangre") ? 16 : 8 : 5;
+            int wait = !drawn ? Math.max(1, (int) Math.round((now.at - (last == null || now.again && !last.again ? 0 : last.at)) * 20)) : live ? (int) Math.round((now.at - (last == null ? 0 : last.at)) * 20) : last == null ? Looks.of(id).flies() > 0 ? 18 : 7 : now.again && !last.again ? id.equals("aura_sense") || id.equals("control_sangre") ? 16 : 8 : 5;
             boolean shot = now.name.equals("devuelve");
             if (shot) then(wait - 3, () -> server(p -> { // una flecha, para que haya algo que devolver
                 for (WorldNpcEntity e : p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(12))) {
@@ -1179,9 +1368,9 @@ public final class ClientCheck {
             }));
             then(shot ? 3 : wait, () -> {
                 photo(mc, name + now.name);
-                if (HatsuRenderer.loosed() == 0 && (held || !live || last == null)) error("No se dibuja " + id + " (" + name + now.name + ")");
+                if (drawn && HatsuRenderer.loosed() == 0 && (held || !live || last == null)) error("No se dibuja " + id + " (" + name + now.name + ")");
                 if (live) return;
-                HatsuRenderer.still(next == null ? Double.NaN : next.at);
+                if (drawn) HatsuRenderer.still(next == null ? Double.NaN : next.at);
                 if (next != null && next.again && !now.again && how.equals("latigo-")) server(p -> p.setShiftKeyDown(true));
                 if (next != null && next.again && !now.again) PacketDistributor.sendToServer(new ActivateHatsuPacket(id));
             });
@@ -1328,6 +1517,44 @@ public final class ClientCheck {
 
     private static void clear(ServerPlayer p) { p.serverLevel().getEntitiesOfClass(AbstractNenNpc.class, p.getBoundingBox().inflate(32)).forEach(Entity::discard); }
 
+    /** Lo que sabe hacer un rival, debajo de lo que se le lee con Gyo. Y quien se esconde para curarse: a su lado hay otro a la vista, y de él no se tiene que ver ni el aura. */
+    private static void rivals(Minecraft mc) {
+        then(4, () -> {
+            inside(mc);
+            mc.player.setYRot(0);
+            mc.player.setXRot(4);
+            server(p -> {
+                NenCapabilityProvider.get(p).setGyoActiveTicks(0);
+                NenCapabilityProvider.sync(p);
+                lit(p, ModWorldNpcs.ASESINO_SUELDO.get(), -1.6, 5, NenTechnique.TEN);
+                ((AbstractNenNpc) lit(p, ModWorldNpcs.ASESINO_SUELDO.get(), 1.6, 5, NenTechnique.TEN)).hide(true);
+            });
+        });
+        then(50, () -> {
+            photo(mc, "rival-escondido");
+            List<AbstractNenNpc> both = mc.level.getEntitiesOfClass(AbstractNenNpc.class, mc.player.getBoundingBox().inflate(12), AbstractNenNpc::isNoAi);
+            long gone = both.stream().filter(Entity::isInvisible).count(), glow = both.stream().filter(e -> NenCapabilityProvider.get(e).isNenActivated()).count();
+            if (both.size() != 2 || gone != 1 || glow != 1) error("De " + both.size() + " rivales se esconde " + gone + " y se les ve el aura a " + glow);
+            server(p -> {
+                clear(p);
+                lit(p, ModWorldNpcs.GUARDIA_REAL.get(), 0, 5, NenTechnique.TEN);
+                NenCapabilityProvider.get(p).setGyoActiveTicks(400);
+                NenCapabilityProvider.sync(p);
+            });
+        });
+        when(() -> ClientNenData.reading() != null, 200, () -> {
+            photo(mc, "rival-gyo");
+            int knows = ClientNenData.reading() == null ? -1 : Habit.read(ClientNenData.reading().habits()).size();
+            if (knows != Habits.of("guardia_real").size()) error("Con el Gyo se leen " + knows + " costumbres del Guardia Real");
+            server(p -> {
+                clear(p);
+                NenCapabilityProvider.get(p).setGyoActiveTicks(0);
+                NenCapabilityProvider.sync(p);
+            });
+        });
+        then(6, () -> { });
+    }
+
     /** Las posturas, las pantallas, la túnica y los jefes en su arena. */
     private static void screens(Minecraft mc) {
         // Cada postura: cargada del todo y soltándose, desde fuera y desde los ojos.
@@ -1416,9 +1643,10 @@ public final class ClientCheck {
             p.setHealth(p.getMaxHealth());
             p.setGameMode(GameType.CREATIVE);
         }));
-        // Quien te habla en la historia: llamando, en 3D, sin cara, una voz, un cuaderno, una acotación y lo que toca.
+        // Quien te habla en la historia: llamando, la voz del Palacio (por el chat), en 3D, sin cara, una voz, un cuaderno, una acotación y lo que toca.
         String[][] said = {{"corredor", "§8[El más desconocido] §fEs el §cCorazón Carmesí§f. El núcleo viste de rojo; su gente, de púrpura. No roban oro: roban §baura§f."},
-                {"primero", "§5[El Primero] §fLadrones, reyes, hormigas. Todos lo usaron para ser más. Tú también. No pasa nada."},
+                {"nadie", "§f[???] Ladrones, reyes, hormigas. Todos lo usaron para ser más. Tú también. No pasa nada."},
+                {"primero", "§f[El Primero] §fRimbanen tenía mala letra. Pero lo contó bien."},
                 {"voz", "§7[Voz de la isla] §fHas tardado."}, {"cuaderno", "§e[Cuaderno de Rimbanen] §rDía 1. Somos ciento cuarenta y nueve. Sergon dice que las Puertas ya estaban abiertas."},
                 {"acotacion", "§8§o(Se apagan las luces. Cuando vuelven, todos los guardias visten de púrpura.)"},
                 {"toca", "§8[Objetivo] §fLlama a Killua Zoldyck para que venga. Pasa su prueba y te enseñará tu primer Hatsu."},
@@ -1452,6 +1680,9 @@ public final class ClientCheck {
             NenCapabilityProvider.sync(p);
         }));
         then(70, () -> photo(mc, "hud-ren"));
+        then(1, () -> server(Pulse::open));
+        then(9, () -> photo(mc, "hud-pulso"));
+        then(1, () -> server(LivingEntity::removeAllEffects));
         then(1, () -> server(p -> {
             INenCapability cap = NenCapabilityProvider.get(p);
             cap.setGyoActiveTicks(0);
@@ -1532,31 +1763,41 @@ public final class ClientCheck {
             GachaScreen.reveal(new GachaPrize.Won(Component.translatable("item.myhunterxh.card_beast_guardian"), new ItemStack(ModItems.UTILITY_CARDS.get("beast_guardian").get()), 0xFFFFC94A));
             return new GachaScreen();
         });
-        // Arco 4: lo que se va, el eco y las tres habilidades natas.
+        // Arco 4: lo que se va, el eco y la elección de qué vuelve.
         RebornPacket lost = new RebornPacket(new int[] {82, 64, 71, 90, 55, 48}, 63, 14, 25_000, "Hatsu propio", 1);
         screen(mc, "cero-antes", () -> new ZeroScreen(lost, 5_500));
         screen(mc, "cero-encoge", () -> new ZeroScreen(lost, 12_200));
         screen(mc, "cero-final", () -> new ZeroScreen(lost, 17_500));
         screen(mc, "cero-eco", () -> new ZeroScreen(lost, 25_000));
-        screen(mc, "nata-devorador", () -> new InnateCreatorScreen(new InnateBuild(InnateAbility.DEVORADOR, new int[] {2, 1, 0},
-                Set.of(), ElementAffinity.NONE)));
-        screen(mc, "nata-elemento", () -> new InnateCreatorScreen(new InnateBuild(InnateAbility.ELEMENTO, new int[] {2, 1, 2},
-                Set.of(InnateOath.FRAGIL), ElementAffinity.HIELO)));
-        screen(mc, "nata-pulso", () -> new InnateCreatorScreen(new InnateBuild(InnateAbility.PULSO, new int[] {3, 2, 0},
-                Set.of(InnateOath.SIN_ZETSU, InnateOath.AURA_LENTA), ElementAffinity.NONE)));
-        for (InnateAbility a : List.of(InnateAbility.OJOS, InnateAbility.LADRONA, InnateAbility.HILO, InnateAbility.SANGRE)) {
-            screen(mc, "nata-" + a.id(), () -> new InnateCreatorScreen(new InnateBuild(a, new int[] {2, 1, 0}, Set.of(), ElementAffinity.NONE)));
-        }
+        int[] had = {0};
         then(1, () -> server(p -> {
+            had[0] = NenCapabilityProvider.get(p).getHunterXP();
+            reborn(p, 1);
+        }));
+        then(10, () -> { });
+        screen(mc, "renacer-recordar", () -> new RecallScreen().at("nen_ball"));
+        screen(mc, "renacer-dormido", () -> new RecallScreen().at("big_bang_impact"));
+        screen(mc, "renacer-abrirse", () -> new RecallScreen().at(Recall.doors(NenCapabilityProvider.get(mc.player)).getFirst().getSerialName()));
+        screen(mc, "tarjeta-por-elegir", HunterCardScreen::new);
+        then(1, () -> server(p -> {
+            reborn(p, 3);
             INenCapability cap = NenCapabilityProvider.get(p);
-            cap.innate().setRebirths(1);
-            cap.innate().setBuild(new InnateBuild(InnateAbility.PULSO, new int[] {2, 2, 0}, Set.of(InnateOath.SIN_ZETSU), ElementAffinity.NONE));
+            Recall.remember(cap, "nen_ball");
+            Recall.remember(cap, "big_bang_impact");
+            Recall.open(cap, Recall.doors(cap).getFirst());
             NenCapabilityProvider.sync(p);
         }));
+        then(10, () -> { });
         screen(mc, "tarjeta-renacido", HunterCardScreen::new);
-        then(10, () -> { inside(mc); mc.player.setXRot(-20.0F); });
-        then(9, () -> photo(mc, "hud-pulso"));
-        then(1, () -> mc.player.setXRot(0.0F));
+        then(1, () -> server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            cap.setHunterXP(had[0]);
+            NenProgression.recalculate(cap);
+            cap.innate().setRebirths(1);
+            cap.innate().forgetChoices();
+            Recall.settle(cap);
+            NenCapabilityProvider.sync(p);
+        }));
         // El In preparado: el ojo sobre quien lo descubriría, y nada sobre quien no.
         then(1, () -> server(p -> {
             NenMentor guard = ModEntities.NEFERPITOU.get().create(p.serverLevel());
@@ -1573,8 +1814,41 @@ public final class ClientCheck {
         then(1, () -> server(p -> {
             InHandler.toggle(p, NenCapabilityProvider.get(p));
             NenCapabilityProvider.sync(p);
-            p.serverLevel().getEntitiesOfClass(AbstractNenNpc.class, p.getBoundingBox().inflate(12)).forEach(net.minecraft.world.entity.Entity::discard);
+            nobody(p);
         }));
+        // Los cinco que salen sueltos y crecen a su ritmo, de frente y de espaldas. Después, uno encendiendo el aura y otro con el escudo en alto.
+        for (boolean back : new boolean[] {false, true}) {
+            then(1, () -> server(p -> {
+                nobody(p);
+                double x = 3.0;
+                for (var type : List.of(ModWorldNpcs.DESPIERTA_CONTIGO, ModWorldNpcs.VETERANO_MAFIA, ModWorldNpcs.ESCUDO_NEN, ModWorldNpcs.PERSEGUIDOR_NEN, ModWorldNpcs.TIRADOR_NEN)) {
+                    npc(p, type.get(), x, 4.5, back ? 0.0F : 180.0F, AbstractNenNpc.Posture.NONE);
+                    x -= 1.5;
+                }
+            }));
+            then(24, () -> mc.options.hideGui = true);
+            then(4, () -> photo(mc, back ? "enemigos-sueltos-espalda" : "enemigos-sueltos"));
+            then(1, () -> mc.options.hideGui = false);
+        }
+        then(1, () -> server(p -> {
+            nobody(p);
+            WorldNpcEntity wakes = npc(p, ModWorldNpcs.DESPIERTA_CONTIGO.get(), 1.2, 3.5, 180.0F, AbstractNenNpc.Posture.NONE);
+            WorldNpcEntity shield = npc(p, ModWorldNpcs.ESCUDO_NEN.get(), -1.2, 3.5, 180.0F, AbstractNenNpc.Posture.NONE);
+            wakes.setTarget(p);
+            for (WorldNpcEntity e : List.of(wakes, shield)) {
+                INenCapability cap = NenCapabilityProvider.get(e);
+                cap.setNenUnlocked(true);
+                cap.setNenActivated(e == shield);
+                cap.setActiveTechnique(e == shield ? NenTechnique.TEN : NenTechnique.NONE);
+                cap.setNenType(e == shield ? NenType.CONJURER : NenType.ENHANCER);
+            }
+            ((Bulwark) shield.knack()).raise(400);
+        }));
+        for (int i = 0; i < 16; i++) { // están quietos para la foto, y quien está quieto no piensa: se les da cuerda a mano
+            then(1, () -> server(p -> p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(12), e -> e.knack() != null).forEach(e -> e.knack().tick())));
+        }
+        then(1, () -> photo(mc, "enemigos-lo-suyo"));
+        then(1, () -> server(ClientCheck::nobody));
         // El Primero sentado y dos Guardianes de rodillas, de frente y de lado.
         then(1, () -> server(p -> {
             npc(p, ModWorldNpcs.EL_PRIMERO.get(), 0.0, 4.0, 180.0F, AbstractNenNpc.Posture.SIT);
@@ -1641,6 +1915,11 @@ public final class ClientCheck {
         screen(mc, "tienda-tematica", () -> new ShopScreen("tematico").at(ModItems.ESSENCE_STATUE_EMITTER_MASTER.get()));
         screen(mc, "tienda-cartas", () -> new ShopScreen("naipe"));
         screen(mc, "mau", MauSelectScreen::new);
+        screen(mc, "forma-oro", () -> new ShapeScreen(HatsuRegistry.get("spider_gold")));
+        screen(mc, "forma-maqueta", () -> new ShapeScreen(HatsuRegistry.get("scale_model")));
+        screen(mc, "forma-elemento", () -> new ShapeScreen(HatsuRegistry.get(Lord.ID)));
+        for (String trick : List.of(Ink.ID, Paper.ID, Mirages.ID, Hearts.ID)) screen(mc, "elegir-" + trick.replace('_', '-'), () -> new TrickScreen(new OpenTrickPacket(trick, chosen())));
+        screen(mc, "elegir-sin-corazones", () -> new TrickScreen(new OpenTrickPacket(Hearts.ID, new CompoundTag())));
         screen(mc, "shu", ShuSelectScreen::new);
         screen(mc, "alquimia", AlchemyTableScreen::new);
         then(1, () -> server(p -> {
@@ -2786,12 +3065,12 @@ public final class ClientCheck {
         }));
     }
 
-    /** El espejo y las natas nuevas: sus pantallas, y cómo se ven puestas en el mundo. */
+    /** El espejo: sus pantallas, y cómo se ve en el mundo lo que se lleva puesto. */
     private static void mirror(Minecraft mc) {
         then(1, () -> server(p -> {
             INenCapability cap = NenCapabilityProvider.get(p);
             cap.innate().setRebirths(5);
-            cap.innate().setBuild(new InnateBuild(InnateAbility.OJOS, new int[] {2, 1, 0}, Set.of(), ElementAffinity.NONE));
+            Recall.settle(cap);
             Keepsakes.tickSecond(p, cap);
             for (Keepsake k : List.of(Keepsake.VOLVIO, Keepsake.BRAZOS, Keepsake.ASCUAS, Keepsake.FIRMA)) PrestigeGear.act(p, PrestigeActionPacket.Kind.WEAR, k.id);
             cap.setShuApp(ShuCategory.PICKAXE.key(), ShuApp.VEIN.id());
@@ -2822,25 +3101,13 @@ public final class ClientCheck {
         }
         then(1, () -> HeraldText.receive(new HeraldPacket(mc.player.getId(), "Puño del alba", 0xFF8A3C)));
         then(10, () -> photo(mc, "firma"));
-        // Los ojos, por la red de verdad: se encienden, se gasta vida y sale en el HUD.
-        then(40, () -> {
-            inside(mc);
-            PacketDistributor.sendToServer(new InnateUsePacket());
-        });
-        then(20, () -> {
-            photo(mc, "hud-ojos");
-            if (NenCapabilityProvider.get(mc.player).innate().burn() <= 0) error("Los ojos no se encienden con la tecla");
-        });
-        then(1, () -> outside(mc, 0.5, 1.7, 1.4));
-        then(10, () -> photo(mc, "ojos-encendidos"));
         then(1, () -> {
             inside(mc);
             server(p -> {
                 INenCapability cap = NenCapabilityProvider.get(p);
                 cap.innate().setRebirths(1);
-                cap.innate().setBurn(0, 0, 0);
-                cap.getHatsuCooldowns().clear();
-                HunterAttributes.apply(p, cap);
+                cap.innate().forgetChoices();
+                Recall.settle(cap);
                 for (Keepsake k : List.of(Keepsake.VOLVIO, Keepsake.SUELO, Keepsake.ASCUAS, Keepsake.FIRMA)) {
                     if (k.isWorn(cap)) PrestigeGear.act(p, PrestigeActionPacket.Kind.WEAR, k.id);
                     cap.prestige().wear(k, false);
@@ -3165,6 +3432,20 @@ public final class ClientCheck {
     }
 
     private static List<Vindicator> vindicators(ServerPlayer p) { return p.serverLevel().getEntitiesOfClass(Vindicator.class, p.getBoundingBox().inflate(24)); }
+
+    /** Recién renacido por vez {@code times}, a nivel 1, con cuatro Hatsus que recordar y sin haber elegido nada. */
+    private static void reborn(ServerPlayer p, int times) {
+        INenCapability cap = NenCapabilityProvider.get(p);
+        cap.innate().setRebirths(times);
+        cap.innate().forgetChoices();
+        Map.of("nen_ball", 320, "jajanken_rock", 140, "cookie_heal", 45, "big_bang_impact", 30).forEach((id, uses) -> {
+            cap.learnHatsu(id);
+            cap.getAbilityUsage().put(id, uses);
+        });
+        cap.setHunterXP(0);
+        NenProgression.recalculate(cap);
+        NenCapabilityProvider.sync(p);
+    }
 
     private static void pair(ServerPlayer p, Pair pair, int harmony) {
         INenCapability cap = NenCapabilityProvider.get(p);
@@ -3618,6 +3899,7 @@ public final class ClientCheck {
         }));
         then(12, () -> { if (NenCapabilityProvider.get(mc.player).village().wins(Hollow.HUMANA) != Round.TWINS.ordinal()) error("El cliente no se entera de cómo lleva el torneo"); });
         screen(mc, "gente-torneo", () -> new PeopleScreen(null));
+        cannibals(mc);
         origin(mc);
         then(1, () -> server(p -> {
             NenCapabilityProvider.get(p).village().load(new CompoundTag());
@@ -3631,6 +3913,21 @@ public final class ClientCheck {
             INenCapability cap = NenCapabilityProvider.get(mc.player);
             if (cap.hasLearnedHatsu("mollogones") || cap.hasLearnedHatsu("dentellada")) error("Al cambiar de raza se quedan los Hatsus de la otra");
         });
+    }
+
+    /** Los dos caníbales de cerca, y la más larga de sus frases, a medias y entera: lo que quiere decir tiene que caber en el cuadro. */
+    private static void cannibals(Minecraft mc) {
+        then(1, () -> { inside(mc); server(p -> {
+            clearStage(p);
+            p.setYRot(0); // salen delante de donde mira
+            if (!Passers.call(p, Race.CANIBAL)) error("No hay caníbales que enseñar");
+        }); });
+        then(20, () -> look(mc, new Vec3(0, 1.75, 0.4), new Vec3(0, 1.0, 3.5)));
+        then(12, () -> photo(mc, "gente-canibales"));
+        then(1, () -> { inside(mc); ClientSpeech.clear(); server(p -> Sayings.tell(p, Cast.BOCA_VECINA, Saying.ANGEL)); });
+        then(62, () -> photo(mc, "gente-canibal-habla"));
+        then(110, () -> photo(mc, "gente-canibal-habla-fin"));
+        then(1, () -> { ClientSpeech.clear(); server(Passers::forget); });
     }
 
     /** La forma de cada raza: el botón del menú, los segundos de cambiar, las cuatro de viaje por delante, por detrás y desde los ojos, y la barra de las de pelea. */
@@ -3892,7 +4189,10 @@ public final class ClientCheck {
         then(1, () -> mc.setScreen(null));
     }
 
-    private static void npc(ServerPlayer p, EntityType<WorldNpcEntity> type, double dx, double dz, float yaw, AbstractNenNpc.Posture posture) {
+    /** Quita a todos los de alrededor. */
+    private static void nobody(ServerPlayer p) { p.serverLevel().getEntitiesOfClass(AbstractNenNpc.class, p.getBoundingBox().inflate(12)).forEach(net.minecraft.world.entity.Entity::discard); }
+
+    private static WorldNpcEntity npc(ServerPlayer p, EntityType<WorldNpcEntity> type, double dx, double dz, float yaw, AbstractNenNpc.Posture posture) {
         WorldNpcEntity e = type.create(p.serverLevel());
         e.moveTo(p.getX() + dx, p.getY(), p.getZ() + dz, yaw, 0.0F);
         e.setYHeadRot(yaw);
@@ -3900,6 +4200,7 @@ public final class ClientCheck {
         e.setNoAi(true);
         e.setPosture(posture);
         p.serverLevel().addFreshEntity(e);
+        return e;
     }
 
     /** Un gesto rápido: cogiendo impulso y en su momento fuerte, desde fuera y desde los ojos. El del Shu lleva una espada. */

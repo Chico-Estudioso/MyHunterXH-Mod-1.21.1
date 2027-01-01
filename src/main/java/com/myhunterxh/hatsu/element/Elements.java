@@ -1,12 +1,15 @@
 package com.myhunterxh.hatsu.element;
 
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.foe.Minds;
 import com.myhunterxh.fusion.Ailment;
 import com.myhunterxh.hatsu.Aim;
+import com.myhunterxh.hatsu.HatsuSheets;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.NenControl;
 import com.myhunterxh.hatsu.custom.CustomEffect;
 import com.myhunterxh.hatsu.custom.CustomHatsuTechnique;
+import com.myhunterxh.hatsu.inner.Lord;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -32,9 +35,9 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.stream.Collectors;
 
 /**
  * Los elementos de los Hatsus. Un golpe con elemento deja a quien lo recibe mojado, ardiendo, helado o envenenado, y si ya llevaba otro que
@@ -46,33 +49,19 @@ public final class Elements {
     public static final String SOURCE = "reaction";
     private static final String REST = "ElementRest";
 
-    private static final Map<String, Element> TECHNIQUES = Map.ofEntries(
-            Map.entry("flame_field", Element.FUEGO), Map.entry("rose_bomb", Element.FUEGO), Map.entry("nen_ball", Element.FUEGO),
-            Map.entry("nen_volley", Element.FUEGO), Map.entry("star_rain", Element.FUEGO), Map.entry("blood_lance", Element.FUEGO),
-            Map.entry("lightning_palm", Element.RAYO), Map.entry("chain_lightning", Element.RAYO), Map.entry("electric_dash", Element.RAYO),
-            Map.entry("frost_nova", Element.HIELO), Map.entry("nen_whisper", Element.HIELO),
-            Map.entry("nen_wave", Element.VIENTO), Map.entry("nen_roar", Element.VIENTO), Map.entry("aura_burst", Element.VIENTO),
-            Map.entry("spore_cloud", Element.VENENO), Map.entry("aura_radiation", Element.VENENO),
-            Map.entry("jajanken_rock", Element.GOLPE), Map.entry("big_bang_impact", Element.GOLPE), Map.entry("nen_punch_ranged", Element.GOLPE),
-            Map.entry("skin_fortification", Element.GOLPE), Map.entry("aura_ward", Element.GOLPE), Map.entry("dowsing_chain", Element.GOLPE),
-            Map.entry("marea", Element.AGUA), Map.entry("brazo_cable", Element.GOLPE));
-
-    /** Las que llevan el elemento de quien las lanza. */
-    private static final Set<String> OWN = Set.of("ripper_cyclotron", "double_orb", "rhythm_echo");
-
     private Elements() {}
 
     /** Las que tienen elemento, lo lleve quien lo lleve. */
     public static Set<String> techniques() {
-        Set<String> all = new TreeSet<>(TECHNIQUES.keySet());
-        all.addAll(OWN);
-        return all;
+        return HatsuSheets.all().stream().filter(s -> s.element() != null || s.hasOwnElement()).map(s -> s.id).collect(Collectors.toCollection(TreeSet::new));
     }
 
     /** De qué está hecha una técnica del mod en manos de alguien, o null. */
     public static @Nullable Element of(String technique, @Nullable INenCapability cap) {
-        if (OWN.contains(technique)) return cap == null ? null : Element.of(cap.getElementAffinity());
-        return TECHNIQUES.get(technique);
+        HatsuSheets.Sheet sheet = HatsuSheets.get(technique);
+        if (sheet == null) return null;
+        if (technique.equals(Lord.ID)) return cap == null ? null : Element.of(Lord.chosen(cap));
+        return sheet.hasOwnElement() ? cap == null ? null : Element.of(cap.getElementAffinity()) : sheet.element();
     }
 
     /** Lo que deja el impacto de cada tipo de Nen. */
@@ -109,7 +98,7 @@ public final class Elements {
 
     /** A {@code e} le llega un elemento de {@code by}. Si casa con el que llevaba, combinan; si no, se queda con él. */
     public static @Nullable Reaction touch(@Nullable ServerPlayer by, LivingEntity e, @Nullable Element element) {
-        if (element == null || by == null || !e.isAlive() || Aim.friend(by, e) || e instanceof Player other && !by.canHarmPlayer(other)) return null;
+        if (element == null || by == null || !e.isAlive() || Minds.slips(e) || Aim.friend(by, e) || e instanceof Player other && !by.canHarmPlayer(other)) return null;
         Reaction r = isRested(e) ? on(e, element) : null;
         if (r != null) {
             react(by, e, r, element);

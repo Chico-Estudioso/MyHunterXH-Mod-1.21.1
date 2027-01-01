@@ -2,7 +2,7 @@
 // Sale de: hatsu/techniques/PrincipianteHatsu.java · nen_punch_ranged
 // Va en:   hatsu/techniques/<Rango>Hatsu.java, dentro de register()
 // Guía:    docs/AMPLIAR-EL-MOD.md. Lo marcado con ◆ se cambia. Esto no se compila: está para copiarlo.
-// Se carga, así que hay que decidir si choca: hatsu/clash/Clashing.java. Si no se carga: quita maxChargeTicks y pasa todo a execute, con pct a 0.
+// Se carga, así que hay que decidir si choca: .clash(…) o .noClash() en su ficha, hatsu/HatsuSheets.java. Si no se carga: quita maxChargeTicks y pasa todo a execute, con pct a 0.
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.NenProjectile;
 import com.myhunterxh.hatsu.Dust;

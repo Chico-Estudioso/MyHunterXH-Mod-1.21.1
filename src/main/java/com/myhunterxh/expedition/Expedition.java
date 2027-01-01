@@ -121,7 +121,7 @@ public final class Expedition {
         Districts.Answer answer = Districts.answer(realm);
         Component line = answer == null ? Component.translatable(realm.key() + ".tag")
                 : Districts.isFree(state, realm) ? Component.translatable("expedition.myhunterxh.arrive_free").withColor(0x8FE6A0)
-                : Component.translatable("expedition.myhunterxh.arrive", answer.label(cap));
+                : Component.translatable("expedition.myhunterxh.arrive", answer.label());
         title(p, Component.translatable(realm.key()).withColor(realm.color | 0x303030), line);
         p.playNotifySound(ModSounds.vanilla("ambient.cave"), SoundSource.AMBIENT, 0.8F, 0.7F);
         if (Districts.isOuter(realm) && !state.hasBeacon(Districts.beacon(realm))) Speech.tell(p, Component.translatable("expedition.myhunterxh.how." + realm.id));
@@ -158,7 +158,7 @@ public final class Expedition {
         trip.charge = charge(trip.charge, step, answer, cap);
         ServerLevel level = p.serverLevel();
         if (!held) {
-            p.displayClientMessage(Component.translatable("expedition.myhunterxh.seal." + (answer.rests(cap) ? "wait" : "hold"), answer.label(cap)), true);
+            p.displayClientMessage(Component.translatable("expedition.myhunterxh.seal." + (answer.rests(cap) ? "wait" : "hold"), answer.label()), true);
             return trip.charge;
         }
         level.sendParticles(ParticleTypes.GLOW, site.x + 0.5, site.floor + 2.5, site.z + 0.5, 4 + (int) (14 * trip.charge), 0.5, 0.9, 0.5, 0.04);
@@ -273,7 +273,7 @@ public final class Expedition {
             guideTo(p, Districts.door(next));
             return;
         }
-        Speech.tell(p, Component.translatable("expedition.myhunterxh.next", name, Districts.answer(next).label(cap)));
+        Speech.tell(p, Component.translatable("expedition.myhunterxh.next", name, Districts.answer(next).label()));
         guideTo(p, Districts.beacon(next));
     }
 

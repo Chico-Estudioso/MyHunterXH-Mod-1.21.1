@@ -17,29 +17,39 @@ import com.myhunterxh.dimension.island.SitePlan;
 import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.NenProjectile;
 import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.expedition.Vow;
+import com.myhunterxh.giant.GiantEntity;
+import com.myhunterxh.giant.GiantFight;
+import com.myhunterxh.giant.GiantKind;
 import com.myhunterxh.hatsu.custom.CustomHatsuData;
 import com.myhunterxh.hatsu.custom.HatsuLookup;
+import com.myhunterxh.hunt.Grade;
+import com.myhunterxh.hunt.PartKind;
 import com.myhunterxh.island.IslandFoes;
 import com.myhunterxh.island.IslandFolk;
 import com.myhunterxh.island.IslandMap;
 import com.myhunterxh.island.training.IslandTraining;
 import com.myhunterxh.island.training.Trainings;
-import com.myhunterxh.nen.ElementAffinity;
+import com.myhunterxh.items.HuntPartItem;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenType;
+import com.myhunterxh.nen.RivalSheet;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
-import com.myhunterxh.nen.innate.InnateAbility;
-import com.myhunterxh.nen.innate.InnateBuild;
+import com.myhunterxh.nen.innate.InnateState;
 import com.myhunterxh.nen.innate.Rebirth;
+import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.system.NenProgression;
+import com.myhunterxh.nen.system.RivalSheets;
 import com.myhunterxh.nen.technique.GyoHandler;
 import com.myhunterxh.nen.technique.KenHandler;
 import com.myhunterxh.nen.technique.RenHandler;
 import com.myhunterxh.nen.technique.TenHandler;
 import com.myhunterxh.prestige.Mineral;
 import com.myhunterxh.prestige.MineralVeins;
+import com.myhunterxh.prestige.Offering;
 import com.myhunterxh.race.birth.Births;
+import com.myhunterxh.story.StoryDialogue;
 import com.myhunterxh.story.StoryEncounters;
 import com.myhunterxh.story.palace.PalaceStory;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
@@ -546,7 +556,7 @@ public final class IslandCheck {
 
     /**
      * El arco 4 entero: los Guardianes se arrodillan, el combate que no se gana, el renacer, la copia de seguridad y la
-     * elección de habilidad nata.
+     * elección de qué se recuerda.
      */
     private static void addPalace(ServerLevel island) {
         IslandSite site = IslandSite.PALACIO;
@@ -575,9 +585,37 @@ public final class IslandCheck {
                 expect(near == (guard.getPosture() == AbstractNenNpc.Posture.KNEEL),
                         "Guardián a " + guard.distanceTo(player) + " bloques: " + guard.getPosture());
             }
+            place(site.x + 0.5, site.floor + PalacePlan.HALL_FLOOR, site.z + PalacePlan.HALL_SOUTH - 1.5);
+        }));
+        STEPS.add(() -> pause(45));
+        STEPS.add(once(() -> {
+            GiantEntity flower = sleeper(island);
+            expect(flower != null && flower.kind == GiantKind.KOLUMFLOWER && flower.isAsleep(), "No hay ninguna flor dormida delante del trono: " + flower);
+            expect(!StoryEncounters.isFighting(player), "La flor empieza sin que nadie se le acerque");
+            if (flower != null) expect(RivalSheets.read(player, flower).verdict() == RivalSheet.Verdict.HUYE, "La Tarjeta dice que a la flor del Palacio se le puede ganar");
+            expect(island.getEntitiesOfClass(WorldNpcEntity.class, player.getBoundingBox().inflate(60), e -> e.getType() == ModWorldNpcs.EL_PRIMERO.get()).isEmpty(),
+                    "El Primero sale en el primer renacer");
             place(site.x + 0.5, site.floor + PalacePlan.HALL_FLOOR, site.z + PalacePlan.ARENA_Z + 3.5);
         }));
-        STEPS.add(() -> NenCapabilityProvider.get(player).innate().isReborn());
+        // Se queda quieto y se cura: lo coge igual, y no se suelta.
+        boolean[] held = {false};
+        int[] took = {0};
+        STEPS.add(() -> {
+            took[0]++;
+            if (NenCapabilityProvider.get(player).innate().isReborn()) return true;
+            player.setHealth(player.getMaxHealth());
+            if (!held[0] && player.getVehicle() instanceof GiantEntity giant && giant.holds(player)) {
+                held[0] = true;
+                player.stopRiding();
+                expect(player.getVehicle() == giant, "Agachándose se suelta de la flor");
+            }
+            return false;
+        });
+        STEPS.add(once(() -> {
+            MyHunterXH.LOGGER.info("ISLA: la flor del Palacio hace renacer en {} s", took[0] / 20);
+            expect(held[0], "La flor hace renacer sin coger a nadie");
+            expect(player.getVehicle() == null, "Después de renacer sigue cogido");
+        }));
         STEPS.add(() -> pause(25));
         STEPS.add(once(() -> {
             INenCapability cap = NenCapabilityProvider.get(player);
@@ -586,22 +624,98 @@ public final class IslandCheck {
             expect(cap.getJenny() == 500, "No queda la mitad del Jenny: " + cap.getJenny());
             expect(cap.hasLearnedHatsu(HatsuLookup.slotId(0)) && Births.learned(cap) == 1 && cap.hasLearnedHatsu("rayo_vital"), "Hatsus después de renacer: " + cap.getLearnedHatsu());
             expect(cap.getDefeatedBosses().isEmpty(), "Los jefes siguen vencidos");
-            expect(cap.getBestiaryDiscovered().contains("el_primero"), "El Primero no queda en el Bestiario");
-            expect(cap.innate().mustChoose() && player.isAlive(), "No queda pendiente elegir la habilidad nata");
+            expect(cap.getBestiaryDiscovered().contains("kolumflower") && !cap.getBestiaryDiscovered().contains("el_primero"), "En el Bestiario tiene que quedar la flor, y solo ella: " + cap.getBestiaryDiscovered());
+            expect(Recall.mustChoose(cap) && player.isAlive(), "No queda pendiente elegir qué recuerda");
             expect(IslandSite.near(player.getX(), player.getZ(), 0) == site, "Al renacer lo echan del Palacio antes de elegir");
-            expect(!StoryEncounters.isFighting(player) && island.getEntitiesOfClass(WorldNpcEntity.class,
-                    player.getBoundingBox().inflate(60), e -> e.getType() == ModWorldNpcs.EL_PRIMERO.get()).isEmpty(), "El Primero sigue ahí");
+            expect(!StoryEncounters.isFighting(player) && sleeper(island) == null, "La flor sigue ahí después de renacer");
             expect(Rebirth.restore(player) && cap.getHunterLevel() == 60 && cap.getLearnedHatsu().contains("nen_ball")
                     && !cap.innate().isReborn(), "La copia de antes de renacer no devuelve lo que había");
             PalaceStory.fall(player, own);
-            PalaceStory.chosen(player, new InnateBuild(InnateAbility.DEVORADOR, new int[]{3, 3, 3}, Set.of(), ElementAffinity.NONE));
-            expect(cap.innate().mustChoose(), "Se acepta una habilidad nata sin puntos para pagarla");
-            PalaceStory.chosen(player, new InnateBuild(InnateAbility.DEVORADOR, new int[]{2, 1, 0}, Set.of(), ElementAffinity.NONE));
-            expect(cap.innate().is(InnateAbility.DEVORADOR), "No se guarda la habilidad nata");
+            PalaceStory.chosen(player, "big_bang_impact", "");
+            expect(Recall.mustChoose(cap) && !cap.hasLearnedHatsu("big_bang_impact"), "Recuerda un Hatsu que no sabía");
+            PalaceStory.chosen(player, "nen_ball", "");
+            expect(!Recall.mustChoose(cap) && cap.innate().remembers("nen_ball") && cap.hasLearnedHatsu("nen_ball"), "No recuerda el Hatsu que ha elegido");
             expect(!Porpora.isInside(player), "Al elegir no se despierta fuera de la isla");
             expect(IslandMap.enter(player), "Quien ha renacido no puede volver a la isla");
         }));
+        addPillar(island);
     }
+
+    /** Quien duerme delante del trono, o null. */
+    private static GiantEntity sleeper(ServerLevel island) {
+        return island.getEntitiesOfClass(GiantEntity.class, player.getBoundingBox().inflate(60), GiantEntity::isRooted).stream().findFirst().orElse(null);
+    }
+
+    /** El segundo renacer: PilarDeath no se despierta hasta que le dan la ofrenda, si se pierde no pide otra, y al ganarle se renace. */
+    private static void addPillar(ServerLevel island) {
+        IslandSite site = IslandSite.PALACIO;
+        STEPS.add(once(() -> {
+            expect(PalaceStory.stage(player, 1), "No se puede preparar el segundo renacer");
+            player.getInventory().add(HuntPartItem.create(PartKind.HIDE, "minecraft:cow", Grade.A, 2));
+            place(site.x + 0.5, site.floor + PalacePlan.HALL_FLOOR, site.z + PalacePlan.SLEEPER_Z + 6.5);
+        }));
+        STEPS.add(() -> pause(15));
+        STEPS.add(() -> !StoryDialogue.isPlaying(player));
+        STEPS.add(once(() -> {
+            GiantEntity pillar = sleeper(island);
+            expect(pillar != null && pillar.kind == GiantKind.PILARDEATH && pillar.isAsleep(), "No hay nadie dormido en el pilar: " + pillar);
+            if (pillar != null) PalaceStory.touch(player, pillar);
+            expect(!StoryEncounters.isFighting(player), "PilarDeath se despierta sin ofrenda");
+            Offering.give(player, Offering.choices(player).stream().map(Offering::idOf).findFirst().orElse(""));
+            expect(StoryEncounters.isFighting(player) && parts() == 1, "Dar la ofrenda no despierta a PilarDeath, o se queda con " + parts());
+            expect(!Recall.mustChoose(NenCapabilityProvider.get(player)), "Se renace con dar la ofrenda, sin pelear");
+        }));
+        STEPS.add(() -> sleeper(island) != null && !sleeper(island).isAsleep());
+        STEPS.add(() -> pause(80));
+        STEPS.add(once(() -> {
+            player.setInvulnerable(false); // lo es desde que acabó la prueba de morir
+            // Ha vuelto a entrar en la isla, y sin un cliente que avise de que ya ha cargado nada le hace daño.
+            player.hasChangedDimension();
+            MockPlayers.ready(player);
+            // Dos: con Resistencia 60, el primer golpe mortal se aguanta.
+            for (int i = 0; i < 2; i++) {
+                player.invulnerableTime = 0;
+                player.hurt(island.damageSources().magic(), 1_000_000);
+            }
+            player.setInvulnerable(true);
+        }));
+        STEPS.add(() -> pause(40));
+        // Si entró en la sala mientras le hablaban de otra cosa, lo que le dicen al llegar se lo dicen ahora; y a quien le están hablando, tocarlo no le hace nada.
+        STEPS.add(() -> !StoryDialogue.isPlaying(player));
+        STEPS.add(once(() -> {
+            expect(player.isAlive() && !StoryEncounters.isFighting(player) && NenCapabilityProvider.get(player).innate().rebirths() == 1, "Perder contra PilarDeath mata, o hace renacer");
+            GiantEntity pillar = sleeper(island);
+            expect(pillar != null && pillar.isAsleep(), "Al perder, PilarDeath no vuelve a dormirse");
+            if (pillar != null) PalaceStory.touch(player, pillar);
+            expect(StoryEncounters.isFighting(player) && parts() == 1, "Después de perder vuelve a pedir la ofrenda: hablando " + StoryDialogue.isPlaying(player)
+                    + ", ofrecido " + NenCapabilityProvider.get(player).innate().hasSeen(InnateState.OFFERED) + ", piezas " + parts() + ", en " + player.position() + ", él en " + (pillar == null ? "ninguna parte" : pillar.position()));
+        }));
+        STEPS.add(() -> sleeper(island) != null && !sleeper(island).isAsleep());
+        STEPS.add(() -> pause(80));
+        STEPS.add(once(() -> {
+            if (StoryEncounters.current(player) instanceof GiantFight fight && fight.giant() != null) fight.giant().setHealth(1);
+            else error("El combate con PilarDeath se corta solo");
+        }));
+        STEPS.add(() -> NenCapabilityProvider.get(player).innate().rebirths() == 2);
+        STEPS.add(() -> pause(25));
+        STEPS.add(once(() -> {
+            INenCapability cap = NenCapabilityProvider.get(player);
+            expect(cap.getHunterLevel() == 1 && Recall.mustChoose(cap) && !cap.innate().hasSeen(InnateState.OFFERED), "Vencer a PilarDeath no hace renacer del todo");
+            expect(sleeper(island) == null, "PilarDeath sigue en la sala después de renacer");
+            expect(cap.hasLearnedHatsu("nen_ball"), "Lo que recordó la primera vez se pierde al renacer otra");
+            NenType door = Recall.doors(cap).getFirst();
+            PalaceStory.chosen(player, "", door.getSerialName());
+            expect(!Recall.mustChoose(cap) && cap.innate().opened().contains(door), "No se abre al tipo que ha elegido");
+            // Lo de después se mide con un solo renacer, y sin el voto: con él duermen los Hatsus con los que se choca.
+            cap.innate().setRebirths(1);
+            cap.expedition().beginLap(1);
+            cap.expedition().setVow(Vow.NONE);
+            player.getInventory().clearOrCountMatchingItems(s -> s.getItem() instanceof HuntPartItem, -1, player.inventoryMenu.getCraftSlots());
+            expect(IslandMap.enter(player), "Después del segundo renacer no se puede volver a la isla");
+        }));
+    }
+
+    private static int parts() { return player.getInventory().items.stream().filter(s -> s.getItem() instanceof HuntPartItem).mapToInt(net.minecraft.world.item.ItemStack::getCount).sum(); }
 
     private static void checkLeave(MinecraftServer server) {
         IslandMap.goHome(player);

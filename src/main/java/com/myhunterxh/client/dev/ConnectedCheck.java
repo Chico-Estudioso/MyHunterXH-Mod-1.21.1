@@ -347,7 +347,7 @@ final class ConnectedCheck {
                 () -> { });
         ClientCheck.then(20, () -> {
             if (mc.screen instanceof CharacterCreationScreen) ClientCheck.error("al volver a entrar le pregunta otra vez quién es");
-            mc.setScreen(null); // la habilidad nata que falta por elegir taparía lo que se quiere enseñar
+            mc.setScreen(null); // lo que falta por elegir del renacer taparía lo que se quiere enseñar
         });
         ClientCheck.then(5, () -> ClientCheck.photo(mc, "red-vuelta-brujula"));
     }

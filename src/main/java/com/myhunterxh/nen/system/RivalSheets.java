@@ -9,6 +9,10 @@ import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.entity.SceneEntity;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.entity.ai.NenCombatGoal;
+import com.myhunterxh.foe.Awakening;
+import com.myhunterxh.foe.Habit;
+import com.myhunterxh.foe.Habits;
+import com.myhunterxh.foe.Reflex;
 import com.myhunterxh.giant.GiantEntity;
 import com.myhunterxh.giant.GiantKind;
 import com.myhunterxh.hatsu.MentorRank;
@@ -24,6 +28,7 @@ import com.myhunterxh.nen.capability.NenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.RivalSheetsPacket;
 import com.myhunterxh.phone.Bestiary;
+import java.util.Set;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -73,12 +78,13 @@ public final class RivalSheets {
      * @param hatsu     daño de su Hatsu (solo mentores)
      * @param castTicks ticks entre técnicas (0 = no usa)
      * @param senses    parte de Percepción que no depende de la distancia, 0-100
+     * @param common    nivel con el que cuenta para tus reflejos ({@link Reflex}), o -1 si no es de los corrientes
      */
     private record Stats(double health, double maxHealth, double attack, double speed, double follow,
-                         int level, boolean aura, double maxAura, double hatsu, int castTicks, int senses) {
+                         int level, boolean aura, double maxAura, double hatsu, int castTicks, int senses, int common) {
 
         /** Como antes de que nadie le tocara. */
-        Stats fresh() { return new Stats(maxHealth, maxHealth, attack, speed, follow, level, aura, maxAura, hatsu, castTicks, senses); }
+        Stats fresh() { return new Stats(maxHealth, maxHealth, attack, speed, follow, level, aura, maxAura, hatsu, castTicks, senses, common); }
     }
 
     // ── De dónde salen los números ────────────────────────────────────────────
@@ -94,18 +100,19 @@ public final class RivalSheets {
             double strike = attack * cfg.tenOffenseMultiplier.get() * cfg.combatDamageTen.get()
                     * NenProgression.nenDamageScale(cap.getHunterLevel());
             return new Stats(e.getHealth() * m.toughness(), e.getMaxHealth() * m.toughness(), attack, speed, follow,
-                    cap.getHunterLevel(), true, cap.getMaxAura(), strike, BOSS_CAST, rankSenses(m.getMentorRank()));
+                    cap.getHunterLevel(), true, cap.getMaxAura(), strike, BOSS_CAST, rankSenses(m.getMentorRank()), -1);
         }
         if (e instanceof NenMentor m) {
             return new Stats(e.getHealth(), e.getMaxHealth(), attack, speed, follow, 0, false, 0,
                     attack * NenConfig.COMMON.mentorHatsuDamageFactor.get(), m.hatsuIntervalTicks(),
-                    rankSenses(m.getMentorRank()));
+                    rankSenses(m.getMentorRank()), -1);
         }
         INenCapability cap = NenCapabilityProvider.getOrNull(e);
         boolean nen = cap != null && cap.isNenUnlocked();
         int cast = e instanceof com.myhunterxh.hunt.alpha.AlphaEntity ? ALPHA_MOVE : nen && e instanceof WorldNpcEntity ? NenCombatGoal.AVERAGE_INTERVAL : 0;
         return new Stats(e.getHealth(), e.getMaxHealth(), attack, speed, follow, nen ? cap.getHunterLevel() : 0,
-                nen && cap.isNenActivated(), nen ? cap.getMaxAura() : 0, 0, cast, nen ? cap.getHunterLevel() : 0);
+                nen && (cap.isNenActivated() || e instanceof WorldNpcEntity w && w.knack() instanceof Awakening), nen ? cap.getMaxAura() : 0, 0, cast, nen ? cap.getHunterLevel() : 0,
+                e instanceof WorldNpcEntity npc && FoeGrowth.isCommon(npc) ? FoeGrowth.level(npc) : -1);
     }
 
     /** Su nivel de Nen, o 0 si no lo usa. */
@@ -125,14 +132,14 @@ public final class RivalSheets {
             return new Stats(s.health(), s.health(), s.attack(), s.speed(), follow, 0, false, 0,
                     s.attack() * NenConfig.COMMON.mentorHatsuDamageFactor.get(),
                     (int) (NenConfig.COMMON.mentorHatsuIntervalTicks.get() * prof.hatsuIntervalMult()),
-                    rankSenses(mentor.rank()));
+                    rankSenses(mentor.rank()), -1);
         }
         com.myhunterxh.hunt.alpha.AlphaKind alpha = com.myhunterxh.hunt.alpha.AlphaKind.byId(entry.id());
         if (alpha != null) {
             int level = com.myhunterxh.hunt.alpha.AlphaEntity.levelAgainst(alpha, me.getHunterLevel());
             double hp = com.myhunterxh.hunt.alpha.AlphaEntity.healthAt(alpha, level);
             return new Stats(hp, hp, com.myhunterxh.hunt.alpha.AlphaEntity.attackAt(alpha, level), alpha.speed, follow, level, true,
-                    NenProgression.maxAuraForLevel(level), 0, ALPHA_MOVE, level);
+                    NenProgression.maxAuraForLevel(level), 0, ALPHA_MOVE, level, -1);
         }
         ModWorldNpcs.NpcDef def = ModWorldNpcs.npcDef(entry.id());
         FoeGrowth.Grown now = def != null ? FoeGrowth.preview(entry.id(), def, me) : new FoeGrowth.Grown(0, false, 1.0, 1.0);
@@ -141,7 +148,7 @@ public final class RivalSheets {
         double hp = attr(base, Attributes.MAX_HEALTH) * now.health();
         return new Stats(hp, hp, attr(base, Attributes.ATTACK_DAMAGE) * now.attack(), attr(base, Attributes.MOVEMENT_SPEED), follow,
                 level, nen, nen ? NenProgression.maxAuraForLevel(level) : 0, 0,
-                nen ? NenCombatGoal.AVERAGE_INTERVAL : 0, level);
+                nen ? NenCombatGoal.AVERAGE_INTERVAL : 0, level, FoeGrowth.isCommon(entry.id()) ? now.level() : -1);
     }
 
     /** Los mentores no llevan nivel de Nen: su rango hace de nivel (un tercio de 100 por rango). */
@@ -234,6 +241,7 @@ public final class RivalSheets {
         double myResist = NenTier.fromLevel(me.cap.getHunterLevel()).tenResistance() * me.guard;
         double hit = foe.attack * (foe.aura
                 ? tenOut * cfg.combatDamageTen.get() * NenProgression.nenDamageScale(foe.level) : 1.0);
+        if (foe.common >= 0) hit *= 1.0 - Reflex.chance(me.cap.getHunterLevel(), foe.common);
         double foeDps = afterArmor(me, hit * (1.0 - myResist)) * cfg.cmpFoeHits.get();
         if (foe.hatsu > 0 && foe.castTicks > 0) foeDps += foe.hatsu * (1.0 - myResist) * 20.0 / foe.castTicks;
         return foeDps;
@@ -364,7 +372,7 @@ public final class RivalSheets {
     // ── Ficha completa ────────────────────────────────────────────────────────
 
     private static RivalSheet sheet(Player me, INenCapability cap, String entity, Component name, NenType type,
-                                    Stats foe, int[] hexagon, float foeDefense, List<Need> needs) {
+                                    Stats foe, int[] hexagon, float foeDefense, List<Need> needs, Set<Habit> habits) {
         int[] mine = HunterAttributes.values(cap);
         int[] seen = hide(cap, hexagon);
         int worst = -1;
@@ -377,7 +385,7 @@ public final class RivalSheets {
         }
         boolean readsHealth = HunterAttributes.has(cap, HunterAttribute.PERCEPCION, 1);
         return new RivalSheet(entity, name, type, seen, readsHealth ? (float) foe.health : -1.0F, (float) foe.maxHealth,
-                verdictFor(ratio(Self.of(me, cap), foe, foeDefense)), worst, needs);
+                verdictFor(ratio(Self.of(me, cap), foe, foeDefense)), worst, needs, Habit.mask(habits));
     }
 
     /** Con poca Percepción no se leen los vértices que no se ven a simple vista. */
@@ -407,14 +415,15 @@ public final class RivalSheets {
     private static RivalSheet beyond(String entity, Component name, Verdict verdict, List<Need> needs) {
         int[] all = new int[HunterAttribute.COUNT];
         java.util.Arrays.fill(all, RivalSheet.BEYOND);
-        return new RivalSheet(entity, name, null, all, -1.0F, 1.0F, verdict, -1, needs);
+        return new RivalSheet(entity, name, null, all, -1.0F, 1.0F, verdict, -1, needs, 0);
     }
 
     /** Ficha de alguien que está delante. Otro jugador enseña sus atributos de verdad. */
     public static RivalSheet read(Player me, LivingEntity foe) {
         if (foe.getType() == ModWorldNpcs.EL_PRIMERO.get()) return beyond("el_primero", foe.getDisplayName(), Verdict.HUYE, List.of());
         INenCapability cap = NenCapabilityProvider.get(me);
-        if (foe instanceof GiantEntity giant) return beyond(cap, giant.kind);
+        // A la del primer renacer no se le puede ganar, se tenga el nivel que se tenga.
+        if (foe instanceof GiantEntity giant) return giant.isRooted() && !cap.innate().isReborn() ? beyond(giant.kind.id, giant.kind.title(), Verdict.HUYE, List.of()) : beyond(cap, giant.kind);
         if (foe instanceof WorldNpcEntity npc) FoeGrowth.meet(npc, me); // se lee como va a pelear
         INenCapability foeCap = NenCapabilityProvider.getOrNull(foe);
         Stats stats = ofEntity(foe);
@@ -424,7 +433,8 @@ public final class RivalSheets {
         return sheet(me, cap, foe instanceof SceneEntity someone ? someone.actor() : BuiltInRegistries.ENTITY_TYPE.getKey(foe.getType()).getPath(), foe.getDisplayName(), type, stats,
                 player ? HunterAttributes.values(foeCap) : hexagon(stats),
                 player ? HunterAttributes.auraDefense(foe, foeCap) : foe instanceof NenMentor m && m.isBoss()
-                        ? m.getAuraGuard() / NenTier.fromLevel(stats.level).tenResistance() : 1.0F, List.of());
+                        ? m.getAuraGuard() / NenTier.fromLevel(stats.level).tenResistance() : 1.0F, List.of(),
+                foe instanceof AbstractNenNpc npc ? Habits.shown(npc.habits(), foe instanceof NenMentor || stats.level > 0) : Set.of());
     }
 
     /** Ficha de un rival del Bestiario. */
@@ -439,7 +449,8 @@ public final class RivalSheets {
         GiantKind giant = GiantKind.byId(entry.id());
         if (giant != null) return beyond(cap, giant);
         Stats stats = ofEntry(cap, entry);
-        return sheet(me, cap, entry.id(), Component.literal(entry.display()), entry.type(), stats, hexagon(stats), 1.0F, needs(self, steps, c -> ofEntry(c, entry)));
+        return sheet(me, cap, entry.id(), Component.literal(entry.display()), entry.type(), stats, hexagon(stats), 1.0F, needs(self, steps, c -> ofEntry(c, entry)),
+                Habits.shown(Habits.of(entry.id()), ModEntities.mentorDef(entry.id()) != null || stats.level > 0));
     }
 
     /** Todos los rivales que conoce, en el orden del Bestiario. */

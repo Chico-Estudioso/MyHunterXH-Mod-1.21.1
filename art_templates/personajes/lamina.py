@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Lámina de skins vistas de frente, cada una con su nombre y el de su archivo debajo.
+
+    python3 art_templates/personajes/lamina.py <lista.json> <salida.jpg> [columnas]
+
+El JSON es una lista de grupos: [["Título", [["archivo sin .png", "Nombre"], ...]], ...]. El archivo se busca dentro de textures/entity, así que
+los de las tramas van con su carpeta: "personaje/vesna". Vale para skins de 64×64 y de 128×128.
+"""
+import json, os, sys
+from PIL import Image, ImageDraw, ImageFont
+
+PIELES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/main/resources/assets/myhunterxh/textures/entity')
+K, HUECO, FILA = 5, 150, 222
+
+
+def letra(n, negrita=False):
+    return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if negrita else ''), n)
+
+
+def frente(piel, cada_brazo):
+    """El cuerpo entero de frente. Quien sale en una trama lleva cada brazo y cada pierna con su dibujo; los demás, el derecho en los dos lados."""
+    s = Image.open(os.path.join(PIELES, piel + '.png')).convert('RGBA'); k = s.width // 64
+    out = Image.new('RGBA', (16, 32))
+    izq = ((36, 52), (52, 52), (20, 52), (4, 52)) if cada_brazo else ((44, 20), (44, 36), (4, 20), (4, 36))
+    for (x, y), de, encima, w, h, vuelta in (((4, 0), (8, 8), (40, 8), 8, 8, False), ((4, 8), (20, 20), (20, 36), 8, 12, False), ((0, 8), (44, 20), (44, 36), 4, 12, False),
+                                             ((12, 8), izq[0], izq[1], 4, 12, not cada_brazo), ((4, 20), (4, 20), (4, 36), 4, 12, False), ((8, 20), izq[2], izq[3], 4, 12, not cada_brazo)):
+        for u, v in (de, encima):
+            c = s.crop((u * k, v * k, (u + w) * k, (v + h) * k)).resize((w, h), Image.NEAREST)
+            out.alpha_composite(c.transpose(Image.FLIP_LEFT_RIGHT) if vuelta else c, (x, y))
+    return out.resize((16 * K, 32 * K), Image.NEAREST)
+
+
+def main(lista, salida, columnas='12'):
+    grupos, n = json.load(open(lista)), int(columnas)
+    alto = sum(46 + FILA * -(-len(g) // n) for _, g in grupos) + 20
+    im = Image.new('RGB', (n * HUECO + 20, alto), '#12141c'); d = ImageDraw.Draw(im); y = 10
+    for titulo, gente in grupos:
+        d.text((16, y + 8), titulo, font=letra(22, True), fill='#f2e6c0'); y += 46
+        for i, (piel, nombre) in enumerate(gente):
+            x, yy = 10 + i % n * HUECO, y + i // n * FILA
+            d.rectangle([x + 3, yy, x + HUECO - 4, yy + FILA - 8], fill='#1d2130')
+            f = frente(piel, piel.startswith('personaje/')); im.paste(f, (x + (HUECO - f.width) // 2, yy + 8), f)
+            for texto, dy, t, c in ((nombre, 172, 14, '#ffffff'), (piel.split('/')[-1], 192, 11, '#9fb4d8')):
+                while d.textlength(texto, font=letra(t)) > HUECO - 12: t -= 1
+                d.text((x + (HUECO - d.textlength(texto, font=letra(t))) / 2, yy + dy), texto, font=letra(t), fill=c)
+        y += FILA * -(-len(gente) // n)
+    im.save(salida, quality=88)
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:4])

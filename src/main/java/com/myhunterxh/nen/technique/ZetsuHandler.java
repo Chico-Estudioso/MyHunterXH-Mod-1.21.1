@@ -6,7 +6,6 @@ import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.nen.system.NenCombat;
-import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.LivingEntity;
@@ -35,7 +34,6 @@ public final class ZetsuHandler {
     public static boolean activate(LivingEntity entity, INenCapability cap) {
         if (!SkillTree.ZETSU.isUnlocked(cap)) return false;
         if (NenCombat.isLockedOut(cap)) return false;
-        if (cap.innate().has(com.myhunterxh.nen.innate.InnateOath.SIN_ZETSU)) return false;
         if (com.myhunterxh.race.Races.cannotHide(entity, cap)) return false;
 
         // El aura queda suprimida: tecnica Zetsu, aura base apagada, percepcion En/Gyo off.
