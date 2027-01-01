@@ -27,7 +27,7 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe las bestias jugando.
 
-## [0.130.0] — 2027-01-01 — El nombre (#PRNOM)
+## [0.130.0] — 2027-01-01 — El nombre (#358)
 
 - **Forajido tiene su propia historia,** en cinco capítulos. Al elegir la profesión llama Dalia Quill, que siempre dice que es la primera vez que os veis.
 - **El golpe:** uno al día, a un puente, un cuartel o una fortaleza. Eliges a dos de una banda de tres: quien abre, quien distrae cantando fatal o quien os saca de allí en mula.
