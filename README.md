@@ -52,15 +52,10 @@ El mod está en desarrollo activo. El **mapa completo y el estado al día** de t
 - [`docs/SEGUIMIENTO.md`](docs/SEGUIMIENTO.md) — **empieza aquí**: hecho, en curso y por probar.
 - [`docs/GUION-HISTORIA.md`](docs/GUION-HISTORIA.md) — la historia completa.
 - [`docs/PLAN-NUEVA-ERA.md`](docs/PLAN-NUEVA-ERA.md) — el trabajo que viene.
-- [`docs/DISENO-ATRIBUTOS-FICHA.md`](docs/DISENO-ATRIBUTOS-FICHA.md) — ficha, hexágono y comparación.
-- [`docs/DISENO-CREADOR-HATSUS.md`](docs/DISENO-CREADOR-HATSUS.md) — Creador de Hatsus.
-- [`docs/DISENO-MAU.md`](docs/DISENO-MAU.md) — sistema de Mau.
-- [`docs/DISENO-CIENCIA-QUIMERA.md`](docs/DISENO-CIENCIA-QUIMERA.md) — alquimia + roadmap general.
-- [`docs/DISENO-SHU-APLICACIONES.md`](docs/DISENO-SHU-APLICACIONES.md), [`docs/DISENO-SHU-ORERUTI.md`](docs/DISENO-SHU-ORERUTI.md) — Shu.
-- [`docs/PLAN-3D-GECKOLIB.md`](docs/PLAN-3D-GECKOLIB.md) — modelos y efectos 3D.
 - [`docs/blockbench/RECETA.md`](docs/blockbench/RECETA.md), [`RECETA-HATSUS.md`](docs/blockbench/RECETA-HATSUS.md) y [`RECETA-OBJETOS.md`](docs/blockbench/RECETA-OBJETOS.md) — cómo se hacen los modelos, el aspecto de los Hatsus y los objetos en la mano.
 - [`docs/CAPTURAS-PENDIENTES.md`](docs/CAPTURAS-PENDIENTES.md) — fotos y pruebas dentro del juego, para la nube.
-- [`docs/HATSU_DESIGN.md`](docs/HATSU_DESIGN.md), [`docs/HATSU_MECHANICS.md`](docs/HATSU_MECHANICS.md) — Hatsu.
+- [`docs/HATSU_MECHANICS.md`](docs/HATSU_MECHANICS.md) — qué hace cada Hatsu, medido.
+- [`docs/archivados/README.md`](docs/archivados/README.md) — los documentos de lo que ya está acabado, con de qué va cada uno: la ficha, el Creador, las Maus, el Shu, el clan, la caza…
 
 ## Dependencias
 

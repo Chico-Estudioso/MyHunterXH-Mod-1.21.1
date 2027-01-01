@@ -129,9 +129,9 @@ Puede enseñar una de otro rango: Illumi enseña la Aguja Hipnótica, que es ava
 
 | | Cómo se decide |
 |---|---|
-| **Elemento** | Si moja, quema, hiela, envenena, sopla, electrocuta o golpea, va en su ficha, `.element(…)`. **Y tiene que dejarlo de verdad.** `HatsuTests` lo comprueba con agua, fuego y hielo; los demás, a ojo. Si no hace daño, llama a `Elements.touch`. Si es el de quien lo lanza, `.ownElement()`. Más en [`DISENO-ELEMENTOS.md`](DISENO-ELEMENTOS.md) |
+| **Elemento** | Si moja, quema, hiela, envenena, sopla, electrocuta o golpea, va en su ficha, `.element(…)`. **Y tiene que dejarlo de verdad.** `HatsuTests` lo comprueba con agua, fuego y hielo; los demás, a ojo. Si no hace daño, llama a `Elements.touch`. Si es el de quien lo lanza, `.ownElement()`. Más en [`DISENO-ELEMENTOS.md`](archivados/DISENO-ELEMENTOS.md) |
 | **Herida** | `.wound(…)`: `BLADE` corta, `POINT` pincha, `BLUNT` golpea y `FIRE` quema. Sin decirlo cuenta como `AURA`, y al cazar no estropea lo que debería. La Bola de Nen es de aura a propósito |
-| **Choque** | `.clash(bloques)`, si va de frente contra alguien: algo menos de lo que alcanza a media carga. `.noClash()`, si cura, mejora, invoca o deja una zona. Más en [`DISENO-CHOQUE.md`](DISENO-CHOQUE.md) |
+| **Choque** | `.clash(bloques)`, si va de frente contra alguien: algo menos de lo que alcanza a media carga. `.noClash()`, si cura, mejora, invoca o deja una zona. Más en [`DISENO-CHOQUE.md`](archivados/DISENO-CHOQUE.md) |
 
 ### El gesto
 

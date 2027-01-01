@@ -37,7 +37,7 @@ import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
-/** «La voz», la trama de Buscador. El guion, frase por frase, en {@code docs/GUION-LA-VOZ.md}. Las llamadas las lleva {@link Lost}. */
+/** «La voz», la trama de Buscador. El guion, frase por frase, en {@code docs/archivados/GUION-LA-VOZ.md}. Las llamadas las lleva {@link Lost}. */
 public final class LaVoz implements Script {
 
     /** Las partes, por orden. */

@@ -11,6 +11,11 @@ implementación definido en el mega-prompt del Sistema de Nen.
 | **0.7.0** | 1.21.1 | El mod pasa a la 1.21.1. Desde el apartado 0.88.0 |
 | **0.7.1** | 1.21.1 | El In y el Gyo. Desde el apartado 0.90.0 |
 
+## [Documentos] — 2027-01-01 — Los acabados, archivados (#PRARCHIVO)
+
+- Los 46 documentos de lo que ya está hecho pasan a [`docs/archivados/`](docs/archivados/README.md), con una tabla que dice de qué va cada uno. Fuera quedan los 25 que se están usando o esperan una respuesta.
+- Sacar o meter uno es una orden, `archivar.py`, que arregla los enlaces sola. `enlaces.py` dice si queda alguno roto.
+
 ## [Guía] — 2026-12-31 — Ampliar el mod (#350)
 
 - [`AMPLIAR-EL-MOD.md`](docs/AMPLIAR-EL-MOD.md): qué se toca para añadir un Hatsu, un uso de Shu, un gesto, una carta o un sonido, con plantillas para copiar y una orden que dice qué falta.
@@ -1421,7 +1426,7 @@ Se prepara todo antes de construir. **No cambia nada del juego.**
 - **Guion completo** (`docs/GUION-HISTORIA.md`): Examen, mafias y talismán en 10 capítulos, Greed Island con 6 zonas,
   el Palacio, y el renacer con habilidad nata.
 - **Plan de trabajo** (`docs/PLAN-NUEVA-ERA.md`): arreglos, ficha, arco 2, mundo, Palacio, modelos y pantallas.
-- **Ficha nueva** (`docs/DISENO-ATRIBUTOS-FICHA.md`): 6 atributos entrenables, hexágono, puntos y comparación con el
+- **Ficha nueva** (`docs/archivados/DISENO-ATRIBUTOS-FICHA.md`): 6 atributos entrenables, hexágono, puntos y comparación con el
   enemigo, con boceto.
 - **Seguimiento** (`docs/SEGUIMIENTO.md`): estado de cada tarea, lo que falta por probar y diario. Obligatorio en
   cada PR (`AGENTS.md` y plantilla de PR).
@@ -1557,7 +1562,7 @@ Arranca el rework de la dimensión Pórpora. Primer paso: los **enemigos** (prer
   spawn. Añadidos a los **spawners del bioma de Pórpora** (spawn natural) + **huevos** en la pestaña
   creativa + nombres **ES/EN**.
 - Texturas **provisionales** (reusan skins existentes) hasta tener arte propio.
-- Plan completo del rework en `docs/DISENO-PORPORA.md`. Siguiente: **terreno** (montañas/bosques/minas).
+- Plan completo del rework en `docs/archivados/DISENO-PORPORA.md`. Siguiente: **terreno** (montañas/bosques/minas).
 
 ## [0.51.2] — 2026-07-09 — Maus: efectos reales (Puño certero + Manto elemental)
 
@@ -1636,7 +1641,7 @@ Los **"default mejorado"** de cada tipo (rareza 🔵 rara), reutilizando los efe
 
 ## [0.49.8] — 2026-07-09 — Mau (1ª tanda · A): infraestructura de rareza + UI de colección
 
-Primer paso de la ampliación de Maus (plan completo en `docs/DISENO-MAU.md`).
+Primer paso de la ampliación de Maus (plan completo en `docs/archivados/DISENO-MAU.md`).
 
 - **Enum `MauRarity`** (común 🟢 / rara 🔵 / épica 🟣) y registro con rareza en `MauRegistry`
   (`register(..., rarity, ...)` + `rarityOf(id)`), retrocompatible con lo existente.
@@ -2649,7 +2654,7 @@ sistema de Nen: el **sistema de casteo/activación de técnicas**.
 
 ## [0.31.20] — 2026-06-14 — Documento de diseño de Hatsus (hoja de ruta del rework)
 
-- Nuevo `docs/HATSU_DESIGN.md`: ficha de las 54 técnicas (propósito, efecto actual, estado,
+- Nuevo `docs/archivados/HATSU_DESIGN.md`: ficha de las 54 técnicas (propósito, efecto actual, estado,
   identidad visual a añadir) agrupadas por tipo de Nen, + plan de rework por tandas. Conclusión
   de la revisión: las 54 funcionan mecánicamente; el trabajo pendiente es **visual** (animaciones,
   proyectiles y sonidos únicos), no mecánico.

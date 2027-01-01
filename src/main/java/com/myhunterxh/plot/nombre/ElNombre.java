@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
-/** «El nombre», la trama de Forajido. El guion, frase por frase, en {@code docs/GUION-EL-NOMBRE.md}. Los golpes de cada día los lleva {@link Heists}. */
+/** «El nombre», la trama de Forajido. El guion, frase por frase, en {@code docs/archivados/GUION-EL-NOMBRE.md}. Los golpes de cada día los lleva {@link Heists}. */
 public final class ElNombre implements Script {
 
     /** Las partes, por orden. Todas pasan en algún sitio. */

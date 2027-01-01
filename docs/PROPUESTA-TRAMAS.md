@@ -1,6 +1,6 @@
 # Las tramas de las seis profesiones
 
-Pedidas por el autor el 2026-12-31 y **confirmadas todas (🟦) ese mismo día**. Ya se juegan las seis 🔀: [Cazarrecompensas](GUION-CARTEL-EN-BLANCO.md), [Cazador](GUION-LA-FASE-QUE-QUITARON.md), [Buscador](GUION-LA-VOZ.md), [Forajido](GUION-EL-NOMBRE.md), [Cazador de Tesoros](GUION-SIEMPRE-LLEGA-ANTES.md) y [Médico](GUION-LA-MISMA-CUENTA.md). Al acabar cada una [se elige un premio](#el-premio-de-acabar-una-trama-). Cómo se juega cada profesión y sus grados, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md).
+Pedidas por el autor el 2026-12-31 y **confirmadas todas (🟦) ese mismo día**. Ya se juegan las seis 🔀: [Cazarrecompensas](archivados/GUION-CARTEL-EN-BLANCO.md), [Cazador](archivados/GUION-LA-FASE-QUE-QUITARON.md), [Buscador](archivados/GUION-LA-VOZ.md), [Forajido](archivados/GUION-EL-NOMBRE.md), [Cazador de Tesoros](archivados/GUION-SIEMPRE-LLEGA-ANTES.md) y [Médico](archivados/GUION-LA-MISMA-CUENTA.md). Al acabar cada una [se elige un premio](#el-premio-de-acabar-una-trama-). Cómo se juega cada profesión y sus grados, en [`DISENO-PROFESIONES.md`](archivados/DISENO-PROFESIONES.md).
 
 ## De un vistazo
 
@@ -25,7 +25,7 @@ Pedidas por el autor el 2026-12-31 y **confirmadas todas (🟦) ese mismo día**
 
 ## Cazador: la fase que quitaron 🔀
 
-**Ya se juega entera, con sus expedientes.** El guion, frase por frase, y cómo está hecha: **[`GUION-LA-FASE-QUE-QUITARON.md`](GUION-LA-FASE-QUE-QUITARON.md)**.
+**Ya se juega entera, con sus expedientes.** El guion, frase por frase, y cómo está hecha: **[`GUION-LA-FASE-QUE-QUITARON.md`](archivados/GUION-LA-FASE-QUE-QUITARON.md)**.
 
 **Las bestias siguen, y se suman los malos.** Es la profesión de la serie, así que es la que más tiene de las dos cosas.
 
@@ -72,13 +72,13 @@ Reglas para empezar, todas con lo que el mod ya sabe hacer:
 
 ## Cazarrecompensas: el cartel en blanco 🟦
 
-Confirmada el 2026-12-31. Entera, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md#la-trama). Es la primera que se construye.
+Confirmada el 2026-12-31. Entera, en [`DISENO-PROFESIONES.md`](archivados/DISENO-PROFESIONES.md#la-trama). Es la primera que se construye.
 
 ---
 
 ## Forajido: el nombre 🟦
 
-El guion entero, escena por escena, en [`GUION-EL-NOMBRE.md`](GUION-EL-NOMBRE.md). Ya se juega 🔀.
+El guion entero, escena por escena, en [`GUION-EL-NOMBRE.md`](archivados/GUION-EL-NOMBRE.md). Ya se juega 🔀.
 
 ### Cómo se juega: el golpe
 
@@ -107,7 +107,7 @@ No hace falta vencer a nadie. El precio que ponen por ti se ve en tu propio cart
 
 ## Cazador de Tesoros: siempre llega antes 🟦
 
-El guion entero, escena por escena, en [`GUION-SIEMPRE-LLEGA-ANTES.md`](GUION-SIEMPRE-LLEGA-ANTES.md). Ya se juega 🔀.
+El guion entero, escena por escena, en [`GUION-SIEMPRE-LLEGA-ANTES.md`](archivados/GUION-SIEMPRE-LLEGA-ANTES.md). Ya se juega 🔀.
 
 ### Cómo se juega: la tumba
 
@@ -135,7 +135,7 @@ Los mapas vienen partidos: con dos trozos sabes la zona y con tres, la puerta. D
 
 ## Médico: la misma cuenta 🟦
 
-El guion entero, escena por escena, en [`GUION-LA-MISMA-CUENTA.md`](GUION-LA-MISMA-CUENTA.md). Ya se juega 🔀.
+El guion entero, escena por escena, en [`GUION-LA-MISMA-CUENTA.md`](archivados/GUION-LA-MISMA-CUENTA.md). Ya se juega 🔀.
 
 ### Cómo se juega: la consulta
 
@@ -161,7 +161,7 @@ Leorio pasa por aquí: es quien te manda a tu primera consulta.
 
 ## Buscador: la voz 🟦
 
-El guion entero, escena por escena, en [`GUION-LA-VOZ.md`](GUION-LA-VOZ.md). Ya se juega 🔀.
+El guion entero, escena por escena, en [`GUION-LA-VOZ.md`](archivados/GUION-LA-VOZ.md). Ya se juega 🔀.
 
 ### Cómo se juega: la llamada
 

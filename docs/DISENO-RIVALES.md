@@ -9,9 +9,9 @@ Paso 1 del [bloque grande](DISENO-BLOQUE-GRANDE.md#1--rivales-que-piensan). **Es
 | Costumbre | Qué hace | Cómo se le gana |
 |---|---|---|
 | **Corta** | Te ve cargar un Hatsu y te tira algo, o salta encima si estás cerca. Si te da, pierdes la carga. No te cuesta aura ni recarga | Carga a cubierto, quítate cuando le veas el gesto o suéltalo antes |
-| **Choca** | Te ve cargar y junta lo suyo. Si sueltas mientras lo tiene en la mano, [chocáis](DISENO-CHOQUE.md). Si no, sale en línea recta y avisa de por dónde | A ritmo, quitándote de la línea o con un buen golpe, que se lo tira |
+| **Choca** | Te ve cargar y junta lo suyo. Si sueltas mientras lo tiene en la mano, [chocáis](archivados/DISENO-CHOQUE.md). Si no, sale en línea recta y avisa de por dónde | A ritmo, quitándote de la línea o con un buen golpe, que se lo tira |
 | **Se aparta** | Con un tercio de la vida echa a correr, se esconde en Zetsu y se cura hasta poco más de la mitad. Una vez por pelea | No dejándole irse. Escondido, con Gyo o de un golpe: en Zetsu no tiene defensa |
-| **Engaña** | De vez en cuando, en vez de su técnica, deja un golpe [escondido con In](DISENO-IN-GYO.md). Los Conjuradores se parten en dos | Gyo a la punzada, o andar. El doble no hace daño y se deshace al tocarlo |
+| **Engaña** | De vez en cuando, en vez de su técnica, deja un golpe [escondido con In](archivados/DISENO-IN-GYO.md). Los Conjuradores se parten en dos | Gyo a la punzada, o andar. El doble no hace daño y se deshace al tocarlo |
 | **Se cansa** | Si le lanzas tres veces seguidas lo mismo, se lo aprende y avisa. La cuarta la esquiva | Cambiar de técnica: se le olvida |
 | **Manda** 🟨 | Te ve cargar y envía a uno de los suyos a cortarte | Quitarle antes a la gente de alrededor |
 

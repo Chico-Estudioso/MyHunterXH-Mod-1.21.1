@@ -45,7 +45,7 @@ import java.util.UUID;
 
 /**
  * Las llamadas del Buscador: alguien se ha perdido, contesta a tres preguntas y hay que dar con él sin brújula. Cuanto más cerca, mejor se le oye. El diseño,
- * en {@code docs/GUION-LA-VOZ.md}.
+ * en {@code docs/archivados/GUION-LA-VOZ.md}.
  */
 @EventBusSubscriber(modid = MyHunterXH.MOD_ID)
 public final class Lost {

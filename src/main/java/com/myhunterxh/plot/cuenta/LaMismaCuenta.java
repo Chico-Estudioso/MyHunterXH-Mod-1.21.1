@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
-/** «La misma cuenta», la trama de Médico. El guion, frase por frase, en {@code docs/GUION-LA-MISMA-CUENTA.md}. Las consultas de cada día las lleva {@link Clinic}. */
+/** «La misma cuenta», la trama de Médico. El guion, frase por frase, en {@code docs/archivados/GUION-LA-MISMA-CUENTA.md}. Las consultas de cada día las lleva {@link Clinic}. */
 public final class LaMismaCuenta implements Script {
 
     /** Las partes, por orden. Todas pasan en algún sitio. */

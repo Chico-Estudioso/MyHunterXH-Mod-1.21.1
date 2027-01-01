@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
-/** «Siempre llega antes», la trama de Cazador de Tesoros. El guion, frase por frase, en {@code docs/GUION-SIEMPRE-LLEGA-ANTES.md}. Las tumbas de cada día las lleva {@link Tombs}. */
+/** «Siempre llega antes», la trama de Cazador de Tesoros. El guion, frase por frase, en {@code docs/archivados/GUION-SIEMPRE-LLEGA-ANTES.md}. Las tumbas de cada día las lleva {@link Tombs}. */
 public final class SiempreLlegaAntes implements Script {
 
     /** Las partes, por orden. Todas pasan en algún sitio. */

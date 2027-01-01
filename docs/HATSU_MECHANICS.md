@@ -1,7 +1,7 @@
 # Sondeo de los Hatsus
 
 > Qué hace cada una de las 62 técnicas, si servía de algo y qué se ha cambiado. Sustituye a la lista de mejoras que había aquí.
-> Cómo se ven no entra: se rehace con Blockbench. Eso sigue en `HATSU_DESIGN.md`.
+> Cómo se ven no entra: se rehace con Blockbench. Eso sigue en `archivados/HATSU_DESIGN.md`.
 
 ## Resultado
 

@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| **Recién hecho** | [Kolumflower delante del trono, PilarDeath y la voz del Palacio](GUION-HISTORIA.md#arco-4--el-palacio): los dos primeros renaceres (#PRFLOR). Antes, [¿De dónde vengo?](GUION-ORIGEN.md#en-el-juego), la misión que lleva a la aldea de Cruelo, y [la forma de tu raza](DISENO-FORMAS.md) (#364). Antes, la [colección de bestias y su vínculo](DISENO-FORMA-HIBRIDA.md) (#341). Antes, [Los instructores](DISENO-INSTRUCTORES.md): qué enseña cada uno, cuánto te falta y una cuarta técnica para ocho, después de quitar los tropiezos del primer día (#361). Antes, [La misma cuenta](GUION-LA-MISMA-CUENTA.md), la trama de Médico, y una consulta al día (#360). Con ella están las seis. Antes, [Siempre llega antes](GUION-SIEMPRE-LLEGA-ANTES.md), la trama de Cazador de Tesoros, y una tumba al día (#359). Antes, [El nombre](GUION-EL-NOMBRE.md), la trama de Forajido, y un golpe al día (#358). Antes, [La voz](GUION-LA-VOZ.md), la trama de Buscador, y las llamadas de la gente que se pierde (#356). Antes, [La fase que quitaron](GUION-LA-FASE-QUE-QUITARON.md), la trama de Cazador, con sus siete expedientes, y «¿Qué me falta?» en la Tarjeta (#353). Antes, **[los cuerpos de Kolumflower y PilarDeath](blockbench/RENACER.md), acabados** (#352): su combate ya sale con ellos, y sus gestos nuevos esperan a la escena de la historia. Y [las piernas en el aire y los golpes con Shu](blockbench/LEEME.md#las-piernas-en-el-aire-nen_air) (#351), que el código todavía no usa. Antes, [El cartel en blanco](GUION-CARTEL-EN-BLANCO.md), la trama de Cazarrecompensas, entera (#350). Antes, [Kolumflower y PilarDeath](DISENO-GIGANTES.md) ya pelean, aún fuera de la historia (#350). Antes, [Las profesiones, y a quien se busca](DISENO-PROFESIONES.md): cinco grados cada una y los carteles de Cazarrecompensas (#350). Antes, **[Las ocho Calamidades](blockbench/CALAMIDADES.md) salen en su combate** (#347): Hellbell, Brion, Zobae, Pap y Ai, como en la serie; Tizne, Nana y Caribdis, nuestras. Antes, [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Recién hecho** | [Kolumflower delante del trono, PilarDeath y la voz del Palacio](GUION-HISTORIA.md#arco-4--el-palacio): los dos primeros renaceres (#PRFLOR). Antes, [¿De dónde vengo?](GUION-ORIGEN.md#en-el-juego), la misión que lleva a la aldea de Cruelo, y [la forma de tu raza](DISENO-FORMAS.md) (#364). Antes, la [colección de bestias y su vínculo](DISENO-FORMA-HIBRIDA.md) (#341). Antes, [Los instructores](archivados/DISENO-INSTRUCTORES.md): qué enseña cada uno, cuánto te falta y una cuarta técnica para ocho, después de quitar los tropiezos del primer día (#361). Antes, [La misma cuenta](archivados/GUION-LA-MISMA-CUENTA.md), la trama de Médico, y una consulta al día (#360). Con ella están las seis. Antes, [Siempre llega antes](archivados/GUION-SIEMPRE-LLEGA-ANTES.md), la trama de Cazador de Tesoros, y una tumba al día (#359). Antes, [El nombre](archivados/GUION-EL-NOMBRE.md), la trama de Forajido, y un golpe al día (#358). Antes, [La voz](archivados/GUION-LA-VOZ.md), la trama de Buscador, y las llamadas de la gente que se pierde (#356). Antes, [La fase que quitaron](archivados/GUION-LA-FASE-QUE-QUITARON.md), la trama de Cazador, con sus siete expedientes, y «¿Qué me falta?» en la Tarjeta (#353). Antes, **[los cuerpos de Kolumflower y PilarDeath](blockbench/RENACER.md), acabados** (#352): su combate ya sale con ellos, y sus gestos nuevos esperan a la escena de la historia. Y [las piernas en el aire y los golpes con Shu](blockbench/LEEME.md#las-piernas-en-el-aire-nen_air) (#351), que el código todavía no usa. Antes, [El cartel en blanco](archivados/GUION-CARTEL-EN-BLANCO.md), la trama de Cazarrecompensas, entera (#350). Antes, [Kolumflower y PilarDeath](DISENO-GIGANTES.md) ya pelean, aún fuera de la historia (#350). Antes, [Las profesiones, y a quien se busca](archivados/DISENO-PROFESIONES.md): cinco grados cada una y los carteles de Cazarrecompensas (#350). Antes, **[Las ocho Calamidades](blockbench/CALAMIDADES.md) salen en su combate** (#347): Hellbell, Brion, Zobae, Pap y Ai, como en la serie; Tizne, Nana y Caribdis, nuestras. Antes, [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](archivados/DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](archivados/DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](archivados/DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](archivados/DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](archivados/DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](archivados/DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](archivados/DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](archivados/DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](archivados/DISENO-ACOMPANANTE.md) y [un mundo que se mueve](archivados/DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](archivados/DISENO-GRUPO.md) y los [elementos que se combinan](archivados/DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](archivados/DISENO-CHOQUE.md) (#323) |
 | **Siguiente** | Por orden del autor (2027-01-01): **[el bloque grande](DISENO-BLOQUE-GRANDE.md)**, que empieza por la ficha única de cada técnica y por rivales que piensan · en Blockbench, por orden del autor (2026-12-31), [los siete jefes](blockbench/JEFES.md): Uvogin, Meruem, Neferpitou, Pouf, Razor, Hisoka e Illumi ya tienen cuerpo (#354); falta engancharlos a sus combates, cuando el autor lo diga. En [los encargos](blockbench/ENCARGOS.md) esperan las seis formas de raza y los seis Hatsus de la aldea. [Las seis alfas](blockbench/ALFAS.md) ya tienen cuerpo (#357); el autor ha dicho de engancharlas a su caza, en otro PR |
 | **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · [los tres últimos renaceres](GUION-LOS-TRES-ULTIMOS.md), con [las tres familias](PROPUESTA-FAMILIAS.md) dentro: es la siguiente fase del mod · las fases 8 a 11, después de tu origen. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · conectar la transformación al vínculo cuando se retome |
 | **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Lo primero, [las fichas de los tutores nuevos](DISENO-BLOQUE-GRANDE.md#las-fichas) (BG1) · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar la colección y el vínculo** (TB1–TB3) · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296 y T300–T557 |
@@ -39,7 +39,7 @@ El detalle de cada código está en [`PLAN-NUEVA-ERA.md`](PLAN-NUEVA-ERA.md).
 |---|---|---|
 | G1 | [Guion de la historia](GUION-HISTORIA.md) | 🎨 Por revisar |
 | G2 | [Plan y listado de trabajo](PLAN-NUEVA-ERA.md) | 🎨 Por revisar |
-| G3 | [Ficha, atributos y comparación](DISENO-ATRIBUTOS-FICHA.md) + boceto | 🎨 Por revisar |
+| G3 | [Ficha, atributos y comparación](archivados/DISENO-ATRIBUTOS-FICHA.md) + boceto | 🎨 Por revisar |
 
 ### Bloque 0 — Arreglos
 
@@ -134,7 +134,7 @@ Pedido por el autor antes del arco 4.
 
 ### Bloque 7 — La caza
 
-Diseño y pantallas: [`DISENO-CAZA-Y-PRESTIGIO.md`](DISENO-CAZA-Y-PRESTIGIO.md).
+Diseño y pantallas: [`DISENO-CAZA-Y-PRESTIGIO.md`](archivados/DISENO-CAZA-Y-PRESTIGIO.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -156,7 +156,7 @@ Diseño y pantallas: [`DISENO-CAZA-Y-PRESTIGIO.md`](DISENO-CAZA-Y-PRESTIGIO.md).
 
 ### Bloque 9 — El Continente Oscuro (tercer acto)
 
-Diseño y mapa: [`DISENO-CONTINENTE-OSCURO.md`](DISENO-CONTINENTE-OSCURO.md).
+Diseño y mapa: [`DISENO-CONTINENTE-OSCURO.md`](archivados/DISENO-CONTINENTE-OSCURO.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -180,7 +180,7 @@ Diseño y mapa: [`DISENO-CONTINENTE-OSCURO.md`](DISENO-CONTINENTE-OSCURO.md).
 
 ### Bloque 11 — Instructores y teléfono
 
-Diseño: [`DISENO-INSTRUCTORES.md`](DISENO-INSTRUCTORES.md).
+Diseño: [`DISENO-INSTRUCTORES.md`](archivados/DISENO-INSTRUCTORES.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -205,7 +205,7 @@ Diseño: [`DISENO-INSTRUCTORES.md`](DISENO-INSTRUCTORES.md).
 
 ### Bloque 12 — Tu clan
 
-Diseño: [`DISENO-CLAN.md`](DISENO-CLAN.md).
+Diseño: [`DISENO-CLAN.md`](archivados/DISENO-CLAN.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -226,7 +226,7 @@ Diseño: [`DISENO-CLAN.md`](DISENO-CLAN.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
-| Z1 | [Lo Olvidado](DISENO-SIN-NOMBRE.md): un mundo sin fin con los nueve suelos, distinto en cada partida | 🔀 | #310 |
+| Z1 | [Lo Olvidado](archivados/DISENO-SIN-NOMBRE.md): un mundo sin fin con los nueve suelos, distinto en cada partida | 🔀 | #310 |
 | Z2 | Los ecos: quien ya has vencido, a nivel 100 y más fuerte cuanto más hondo | 🔀 | #310 |
 | Z3 | La Fila (Boss Rush): en orden, torcida y sin fin, con diez favores, siete cargas y medallas | 🔀 | #310 |
 | Z4 | Grietas: oleadas, cacería, círculo y recuerdo. Cerrarlas deja un ancla | 🔀 | #310 |
@@ -234,7 +234,7 @@ Diseño: [`DISENO-CLAN.md`](DISENO-CLAN.md).
 
 ### Bloque 14 — Razas y prestigio
 
-Diseño en [`DISENO-RAZAS-Y-PRESTIGIO.md`](DISENO-RAZAS-Y-PRESTIGIO.md).
+Diseño en [`DISENO-RAZAS-Y-PRESTIGIO.md`](archivados/DISENO-RAZAS-Y-PRESTIGIO.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -244,7 +244,7 @@ Diseño en [`DISENO-RAZAS-Y-PRESTIGIO.md`](DISENO-RAZAS-Y-PRESTIGIO.md).
 
 ### Bloque 15 — Que todo lo que se vende sirva
 
-Diseño al final de [`DISENO-CIENCIA-QUIMERA.md`](DISENO-CIENCIA-QUIMERA.md).
+Diseño al final de [`DISENO-CIENCIA-QUIMERA.md`](archivados/DISENO-CIENCIA-QUIMERA.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -256,7 +256,7 @@ Diseño al final de [`DISENO-CIENCIA-QUIMERA.md`](DISENO-CIENCIA-QUIMERA.md).
 
 ### Bloque 16 — Detrás de la Segunda Muralla (cuarto acto)
 
-Diseño en [`DISENO-SEGUNDA-MURALLA.md`](DISENO-SEGUNDA-MURALLA.md).
+Diseño en [`DISENO-SEGUNDA-MURALLA.md`](archivados/DISENO-SEGUNDA-MURALLA.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -296,7 +296,7 @@ Diseño en [`DISENO-SEGUNDA-MURALLA.md`](DISENO-SEGUNDA-MURALLA.md).
 | Código | Qué | Estado | PR |
 |---|---|---|---|
 | Y1 | [Colección y acceso por misión](DISENO-FORMA-HIBRIDA.md) | 🔀 Nueve bestias sin repetidas. La prueba permite confirmar una pareja permanente sin consumir la nata | #341 |
-| Y2 | Bestia suelta | 🔀 Selección, invocación, esperas, [peticiones y conversación](GUION-BESTIAS.md). El Hatsu del Creador queda aparte | #333, #341 |
+| Y2 | Bestia suelta | 🔀 Selección, invocación, esperas, [peticiones y conversación](archivados/GUION-BESTIAS.md). El Hatsu del Creador queda aparte | #333, #341 |
 | Y3 | Afecto y armonía | 🔀 Se gana en juego y se conserva al renacer. Conectar la pareja con la transformación sigue en pausa | #317, #341 |
 | Y4 | Los ataques, el poder, el remate y el movimiento de las nueve parejas | 🔀 Las nueve ya tienen cuerpo | #317, #333, #344 |
 
@@ -308,7 +308,7 @@ Diseño en [`DISENO-SEGUNDA-MURALLA.md`](DISENO-SEGUNDA-MURALLA.md).
 
 ### Bloque 21 — El ritmo
 
-Diseño: [`DISENO-RITMO.md`](DISENO-RITMO.md).
+Diseño: [`DISENO-RITMO.md`](archivados/DISENO-RITMO.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -324,7 +324,7 @@ Diseño: [`DISENO-RITMO.md`](DISENO-RITMO.md).
 
 ### Bloque 22 — Menos peajes
 
-Sale de la [comparativa con NAMHS](COMPARATIVA-NAMHS.md), propuestas 1 a 4 y parte de la 10.
+Sale de la [comparativa con NAMHS](archivados/COMPARATIVA-NAMHS.md), propuestas 1 a 4 y parte de la 10.
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -349,7 +349,7 @@ Pedido por el autor: bajar de la 1.21.4 a la 1.21.1, que es donde están los mod
 
 ### Bloque 24 — In y Gyo
 
-La propuesta 5 de la [comparativa](COMPARATIVA-NAMHS.md). Diseño: [`DISENO-IN-GYO.md`](DISENO-IN-GYO.md). Versión **0.7.1**.
+La propuesta 5 de la [comparativa](archivados/COMPARATIVA-NAMHS.md). Diseño: [`DISENO-IN-GYO.md`](archivados/DISENO-IN-GYO.md). Versión **0.7.1**.
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -361,7 +361,7 @@ La propuesta 5 de la [comparativa](COMPARATIVA-NAMHS.md). Diseño: [`DISENO-IN-G
 
 ### Bloque 25 — El choque de Hatsus
 
-La propuesta 6 de la [comparativa](COMPARATIVA-NAMHS.md). Diseño: [`DISENO-CHOQUE.md`](DISENO-CHOQUE.md).
+La propuesta 6 de la [comparativa](archivados/COMPARATIVA-NAMHS.md). Diseño: [`DISENO-CHOQUE.md`](archivados/DISENO-CHOQUE.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -373,7 +373,7 @@ La propuesta 6 de la [comparativa](COMPARATIVA-NAMHS.md). Diseño: [`DISENO-CHOQ
 
 ### Bloque 26 — Los elementos
 
-La propuesta 7 de la [comparativa](COMPARATIVA-NAMHS.md). Diseño: [`DISENO-ELEMENTOS.md`](DISENO-ELEMENTOS.md).
+La propuesta 7 de la [comparativa](archivados/COMPARATIVA-NAMHS.md). Diseño: [`DISENO-ELEMENTOS.md`](archivados/DISENO-ELEMENTOS.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -383,7 +383,7 @@ La propuesta 7 de la [comparativa](COMPARATIVA-NAMHS.md). Diseño: [`DISENO-ELEM
 
 ### Bloque 27 — Jugar con amigos
 
-La propuesta 9 de la [comparativa](COMPARATIVA-NAMHS.md). Diseño: [`DISENO-GRUPO.md`](DISENO-GRUPO.md).
+La propuesta 9 de la [comparativa](archivados/COMPARATIVA-NAMHS.md). Diseño: [`DISENO-GRUPO.md`](archivados/DISENO-GRUPO.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -394,7 +394,7 @@ La propuesta 9 de la [comparativa](COMPARATIVA-NAMHS.md). Diseño: [`DISENO-GRUP
 
 ### Bloque 28 — Un mundo que se mueve
 
-La propuesta 10 de la [comparativa](COMPARATIVA-NAMHS.md). Diseño: [`DISENO-MUNDO-VIVO.md`](DISENO-MUNDO-VIVO.md).
+La propuesta 10 de la [comparativa](archivados/COMPARATIVA-NAMHS.md). Diseño: [`DISENO-MUNDO-VIVO.md`](archivados/DISENO-MUNDO-VIVO.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -405,7 +405,7 @@ La propuesta 10 de la [comparativa](COMPARATIVA-NAMHS.md). Diseño: [`DISENO-MUN
 
 ### Bloque 29 — Alguien de tu clan va contigo
 
-La propuesta 11 de la [comparativa](COMPARATIVA-NAMHS.md). Diseño: [`DISENO-ACOMPANANTE.md`](DISENO-ACOMPANANTE.md).
+La propuesta 11 de la [comparativa](archivados/COMPARATIVA-NAMHS.md). Diseño: [`DISENO-ACOMPANANTE.md`](archivados/DISENO-ACOMPANANTE.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -416,7 +416,7 @@ La propuesta 11 de la [comparativa](COMPARATIVA-NAMHS.md). Diseño: [`DISENO-ACO
 
 ### Bloque 30 — La marca de caza
 
-Idea del autor. Diseño: [`DISENO-CAZA-Y-PRESTIGIO.md`](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza).
+Idea del autor. Diseño: [`DISENO-CAZA-Y-PRESTIGIO.md`](archivados/DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -426,7 +426,7 @@ Idea del autor. Diseño: [`DISENO-CAZA-Y-PRESTIGIO.md`](DISENO-CAZA-Y-PRESTIGIO.
 
 ### Bloque 31 — Interruptores, gestos, corazones y estandarte
 
-Fase 1 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DISENO-AJUSTES.md`](DISENO-AJUSTES.md).
+Fase 1 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DISENO-AJUSTES.md`](archivados/DISENO-AJUSTES.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -437,7 +437,7 @@ Fase 1 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 
 ### Bloque 32 — Las llamadas
 
-Fase 2 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DISENO-LLAMADAS.md`](DISENO-LLAMADAS.md).
+Fase 2 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DISENO-LLAMADAS.md`](archivados/DISENO-LLAMADAS.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -450,7 +450,7 @@ Fase 2 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 
 ### Bloque 33 — Los edificios y los bloques de antes
 
-Fase 3 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DISENO-ESTRUCTURAS.md`](DISENO-ESTRUCTURAS.md).
+Fase 3 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DISENO-ESTRUCTURAS.md`](archivados/DISENO-ESTRUCTURAS.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -462,7 +462,7 @@ Fase 3 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 
 ### Bloque 34 — Los campamentos
 
-Fase 4 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DISENO-ESCUADRONES.md`](DISENO-ESCUADRONES.md).
+Fase 4 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DISENO-ESCUADRONES.md`](archivados/DISENO-ESCUADRONES.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -474,7 +474,7 @@ Fase 4 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 
 ### Bloque 35 — Los sitios con guardia
 
-Fase 5 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DISENO-LUGARES.md`](DISENO-LUGARES.md).
+Fase 5 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DISENO-LUGARES.md`](archivados/DISENO-LUGARES.md).
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
@@ -522,22 +522,23 @@ Cada uno se tiene que reconocer sin leer su nombre. No cambia daño, recargas, c
 | HV4 | Lote 4: el cuerpo, el hielo y el rayo (11) | 🔀 Aprobado por el autor y en `main` (#340) |
 | HV5 | Lote 5: agujas, hilos y lo que engaña (15) | 🔀 Aprobado por el autor y en `main` (#342) |
 | HV6 | Lote 6: los seis de nacimiento | 🔀 #343, en `main`. Aprobado por el autor el 2026-12-31. Sin jugar |
+| HV7 | [Que la invisibilidad esconda también la armadura y lo que llevas en la mano](archivados/PENDIENTE-TESTEO-HATSUS.md), en Texture Surprise y Clon de Humo | ⬜ |
 
 ### Bloque 38 — Las profesiones
 
-Pedido por el autor el 2026-12-31. Diseño: [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md).
+Pedido por el autor el 2026-12-31. Diseño: [`DISENO-PROFESIONES.md`](archivados/DISENO-PROFESIONES.md).
 
 | Código | Qué | Estado |
 |---|---|---|
 | OF-1 | Cinco grados para las seis, cada una con lo suyo, y su pantalla | 🔨 |
 | OF-2 | Cazarrecompensas: carteles, rastro, sospechosos y esposas | 🔨 |
-| OF-3 | [La trama de Cazarrecompensas](GUION-CARTEL-EN-BLANCO.md), con los cinco capítulos y los dos finales | 🔨 |
-| OF-4 | [La trama de Cazador](GUION-LA-FASE-QUE-QUITARON.md), con los cinco capítulos, los dos finales y siete expedientes | 🔨 #353 |
-| OF-5 | [La trama de Buscador](GUION-LA-VOZ.md), con los cinco capítulos y los dos finales, y tres llamadas al día | 🔨 #356 |
+| OF-3 | [La trama de Cazarrecompensas](archivados/GUION-CARTEL-EN-BLANCO.md), con los cinco capítulos y los dos finales | 🔨 |
+| OF-4 | [La trama de Cazador](archivados/GUION-LA-FASE-QUE-QUITARON.md), con los cinco capítulos, los dos finales y siete expedientes | 🔨 #353 |
+| OF-5 | [La trama de Buscador](archivados/GUION-LA-VOZ.md), con los cinco capítulos y los dos finales, y tres llamadas al día | 🔨 #356 |
 | OF-6 | Las tres que faltaban, con su mecánica y su trama | 🔨 [Confirmadas](PROPUESTA-TRAMAS.md) (2026-12-31). Repartidas en OF-7, OF-8 y OF-9 |
-| OF-7 | [La trama de Forajido](GUION-EL-NOMBRE.md), con los cinco capítulos y los dos finales, y un golpe al día | 🔨 #358 |
-| OF-8 | [La trama de Cazador de Tesoros](GUION-SIEMPRE-LLEGA-ANTES.md), con los cinco capítulos y los dos finales, y una tumba al día | 🔨 #359 |
-| OF-9 | [La trama de Médico](GUION-LA-MISMA-CUENTA.md), con los cinco capítulos y los dos finales, y una consulta al día | 🔨 #360 |
+| OF-7 | [La trama de Forajido](archivados/GUION-EL-NOMBRE.md), con los cinco capítulos y los dos finales, y un golpe al día | 🔨 #358 |
+| OF-8 | [La trama de Cazador de Tesoros](archivados/GUION-SIEMPRE-LLEGA-ANTES.md), con los cinco capítulos y los dos finales, y una tumba al día | 🔨 #359 |
+| OF-9 | [La trama de Médico](archivados/GUION-LA-MISMA-CUENTA.md), con los cinco capítulos y los dos finales, y una consulta al día | 🔨 #360 |
 
 ### Bloque 39 — Kolumflower y PilarDeath
 
@@ -631,6 +632,7 @@ El autor la dejó a mi criterio (2027-01-01): un mod medio difícil, donde saber
 | MO2 | Un golpe por tipo de arma con Shu, en tercera persona ([lámina](img/gestos-shu.jpg)) | ⏳ Los cinco, hechos (#351). Falta que el código los use, y la primera persona |
 | MO-1 | Guía para ampliar el mod, plantillas y una orden que dice qué falta ([doc](AMPLIAR-EL-MOD.md)) | 🔨 #350. La ficha única por técnica, ⬜ |
 | CI1 | La CI prueba solo lo que hace falta: nada si son documentos, poco en borrador y sin repetir al mergear ([doc](CI.md)) | 🔀 #332, #349 |
+| DOC1 | Los 46 documentos de lo acabado, en [`docs/archivados/`](archivados/README.md), y una orden para meterlos y sacarlos (`art_templates/documentos/`) | 🔀 #PRARCHIVO |
 
 ---
 
@@ -1251,18 +1253,18 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 
 ### 2027-01-01 — Los instructores, que se entiendan (#361)
 
-- **Pedido por el autor:** la otra mitad del [repaso](REVISION-INSTRUCTORES.md), que se entienda, y que los ocho Hatsus sueltos tengan quien los enseñe (MO3).
+- **Pedido por el autor:** la otra mitad del [repaso](archivados/REVISION-INSTRUCTORES.md), que se entienda, y que los ocho Hatsus sueltos tengan quien los enseñe (MO3).
 - **Hecho:** la cuarta técnica de ocho instructores, las ramas que se leen antes de abrirlas, la lección apagada con su motivo, lo que enseña cada uno en el Teléfono y la misión «Tu próxima técnica».
 - **Por dentro:** lo que enseña cada instructor estaba escrito en dos listas. Ahora solo en `HatsuUmbrellas`; `que-falta.py` y la guía de ampliar el mod ya lo saben.
 - **Decidido al construirlo:** con la rama cerrada se dice lo que pedirá, sin cuentas: aún no cuenta nada. La misión propone la que menos te falta, y no sale con el voto hecho, porque entonces esas técnicas duermen.
 - **En la CI:** haciéndole caso siempre a la misión se llega de no conocer a nadie a saberlos todos.
-- **Falta:** cambiar la lámina de `DISENO-INSTRUCTORES.md` por fotos nuevas de la CI.
+- **Falta:** cambiar la lámina de `archivados/DISENO-INSTRUCTORES.md` por fotos nuevas de la CI.
 - **Juntado** con permiso del autor, las dos mitades a la vez y encima de las aldeas (#361). Los Hatsus de la aldea son del cuerpo, como los de nacimiento: no tienen instructor, no salen en «Tu próxima técnica» ni en La Vena, y al enseñarse también se ponen solos en la barra.
 - **Sin probar en juego:** T477 a T484.
 
 ### 2027-01-01 — Los instructores, desde el primer día (#361)
 
-- **Pedido por el autor:** repasar cómo se aprenden los Hatsus. Leyó el [repaso](REVISION-INSTRUCTORES.md) y dijo que se arreglara todo. Esta mitad es la de los fallos.
+- **Pedido por el autor:** repasar cómo se aprenden los Hatsus. Leyó el [repaso](archivados/REVISION-INSTRUCTORES.md) y dijo que se arreglara todo. Esta mitad es la de los fallos.
 - **Hecho:** los dos tipos que tropezaban en el primer paso ya no tropiezan; lo que aprendes sale en la barra y la misión te dice qué teclas pulsar; La Vena ofrece los Hatsus que no salían nunca; y Netero no se queda sin gente mientras la haya.
 - **Por qué no se había visto:** la CI jugaba las lecciones con alguien de nivel 30 y ★3. Ahora juega las seis primeras con alguien que acaba de aprobar, y Posturas otra vez a nivel 5, 10 y 20.
 - **Decidido al construirlo:** lo de los encargos pasa a llamarse **Méritos**; el objeto se queda con «Fragmento de Estrella». Netero cuenta a cada persona una sola vez. Y si el más cercano a tu tipo vive donde aún no puedes entrar, lo deja para el final.
@@ -1294,7 +1296,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 
 ### 2027-01-01 — La misma cuenta (#360)
 
-- **Hecho:** las consultas del Médico, una al día, con doce males, cuatro pulsos y alguien que miente; y los cinco capítulos, del [guion](GUION-LA-MISMA-CUENTA.md) al juego, con sus dos finales. **Con esta están las seis tramas.**
+- **Hecho:** las consultas del Médico, una al día, con doce males, cuatro pulsos y alguien que miente; y los cinco capítulos, del [guion](archivados/GUION-LA-MISMA-CUENTA.md) al juego, con sus dos finales. **Con esta están las seis tramas.**
 - **No muere nadie:** quien se va sin curar se cura en otro sitio. En la trama no hay prisa: si se acaban las horas, Leorio paga otras dos.
 - **Concretado al construirlo:** lo que se averigua con los ojos y con los dedos se señala solo en el libro; lo que cuentan, no. A quien tiene prisa siempre le basta con una hora. Y los seis remedios del último capítulo se pueden repetir hasta dar con el orden.
 - **Comprobado fuera del juego:** 6000 consultas sorteadas. Quien lee el libro cura a todo el mundo siempre, a la primera; con tres pacientes, una de cada tres veces sin que le sobre ni una hora.
@@ -1304,7 +1306,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 
 ### 2027-01-01 — Siempre llega antes (#359)
 
-- **Hecho:** las tumbas del Cazador de Tesoros, una al día, con cinco clases de galería; y los cinco capítulos, del [guion](GUION-SIEMPRE-LLEGA-ANTES.md) al juego, con sus dos finales.
+- **Hecho:** las tumbas del Cazador de Tesoros, una al día, con cinco clases de galería; y los cinco capítulos, del [guion](archivados/GUION-SIEMPRE-LLEGA-ANTES.md) al juego, con sus dos finales.
 - **Nada hace daño:** los dardos son de goma y el foso tiene paja. Lo que se pierde es una vasija por cada trampa que salta, y la última no se rompe nunca.
 - **Concretado al construirlo:** el tercer trozo del mapa sale de los cofres con dueño, y quien no dé con la puerta lo recibe de Osvaldo. En la tercera tumba se sigue a alguien en vez de mirar. Y en el segundo final las trampas las pones tú.
 - **Comprobado fuera del juego:** 3600 tumbas andadas enteras, todas con salida. Con cuidado se tarda 25 s de media en llegar al fondo y salir, sin contar lo que se tarde en mirar.
@@ -1313,14 +1315,14 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 
 ### 2027-01-01 — El nombre (#358)
 
-- **Hecho:** los golpes del Forajido, uno al día en un puente, un cuartel o una fortaleza de los que ya hay en el mundo; y los cinco capítulos, del [guion](GUION-EL-NOMBRE.md) al juego, con sus dos finales.
+- **Hecho:** los golpes del Forajido, uno al día en un puente, un cuartel o una fortaleza de los que ya hay en el mundo; y los cinco capítulos, del [guion](archivados/GUION-EL-NOMBRE.md) al juego, con sus dos finales.
 - **Robar ya no es pelear:** a quien da un golpe ni le piden peaje ni le avisan. O lo ven, y sube la alarma, o no lo ven. Sin que caiga nadie se paga más, y perderlo no cuesta nada.
 - **Concretado al construirlo:** el golpe que no se puede dar es firmar en el libro de visitas de los Tres Candados y salir. La cuarta hoja de la Aduana no hace falta para seguir. Y quien viene a por ti si te quedas el nombre te tiene delante y pregunta por ti.
 - **Sin probar en juego:** T485 a T494.
 
 ### 2027-01-01 — La voz (#356)
 
-- **Hecho:** las llamadas de la gente que se pierde, con cinco personas que se pierden siempre y una cosa de la que no fiarse en cada una; y los cinco capítulos, del [guion](GUION-LA-VOZ.md) al juego, con sus dos finales.
+- **Hecho:** las llamadas de la gente que se pierde, con cinco personas que se pierden siempre y una cosa de la que no fiarse en cada una; y los cinco capítulos, del [guion](archivados/GUION-LA-VOZ.md) al juego, con sus dos finales.
 - **Lo que cuentan es verdad:** sale del bioma, la altura, el agua y el rumbo del sitio que ha tocado, sin cargar el terreno. Vale con biomas de otros mods.
 - **Cambiado al construirlo:** las preguntas de Nora son qué hay al otro lado de su puerta, qué se oye y por dónde le entra la luz, que es lo que se ha visto por sus ojos. Y Elvira sale al camino y pone la mesa a medio camino: así el paseo se juega y no se hace largo.
 - **Arreglado de paso:** pasar de un capítulo a otro con `/hxh trama` dejaba la llamada anterior sonando.
@@ -1393,7 +1395,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ### 2026-12-31 — La fase que quitaron (#353)
 
 - **Pedido por el autor:** que el Cazador fuera como en la serie, a por los malos además de a por las bestias, y que diera ganas de elegirlo.
-- **Hecho:** los cinco capítulos, del [guion](GUION-LA-FASE-QUE-QUITARON.md) al juego, con sus dos finales; y siete expedientes, cada uno con una regla que se averigua antes de pelear.
+- **Hecho:** los cinco capítulos, del [guion](archivados/GUION-LA-FASE-QUE-QUITARON.md) al juego, con sus dos finales; y siete expedientes, cada uno con una regla que se averigua antes de pelear.
 - **Hecho, AR5:** «¿Qué me falta?» en la comparación de la Tarjeta. Prueba una cosa cada vez con la cuenta de siempre y las ordena. Los dos gigantes entran en el Bestiario.
 - **Cambiado al construirlo:** la noche en que te cazan dura lo que una vela, cuatro minutos, y no hasta el alba: la noche entera se hacía larga. Y la ventaja que da no son cinco minutos.
 - **Para las cuatro que faltan:** en las pruebas, quien juega una trama hereda de `PlotTale`, y quien pelea o anda, de `Walker`.
@@ -1436,7 +1438,7 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 ### 2026-12-31 — El cartel en blanco (#350)
 
 - **Pedido por el autor:** las seis tramas, con la misma densidad con que estaban propuestas. Esta es la primera.
-- **Hecho:** los cinco capítulos de Cazarrecompensas, del [guion](GUION-CARTEL-EN-BLANCO.md) al juego: el primer cartel con Vesna al lado, la pelea del cruce, las tres mentiras, seguir a quien lleva el sobre, defender la lista y los dos finales.
+- **Hecho:** los cinco capítulos de Cazarrecompensas, del [guion](archivados/GUION-CARTEL-EN-BLANCO.md) al juego: el primer cartel con Vesna al lado, la pelea del cruce, las tres mentiras, seguir a quien lleva el sobre, defender la lista y los dos finales.
 - **Lo que vale para las otras cinco:** `plot/Plots`, que dice cuándo llama cada cual y adónde se va; `plot/Scene`, un sitio con su gente; y quien sale, `plot/Cast`. La siguiente, la del Cazador, solo necesita su guion y sus escenas.
 - **Cambiado al escribirlo:** la primera frase de Bruna era también mentira, así que había dos falsas. Ahora solo hay una.
 - **Sin probar en juego:** T445 a T450.
@@ -1526,7 +1528,7 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Hecho:** cinco grados para las seis, y una entera de muestra, la de Cazarrecompensas: carteles, un rastro con tres pistas, cuatro sospechosos, una huida y unas esposas.
 - **Lo que ya no está:** el Cazador y el Forajido pegaban más por cada punto, sin tope. Ahora ninguna profesión pega más fuerte, y una prueba lo mira.
 - **Encontrado de paso, y arreglado:** los puntos no subían por cumplir encargos, y la armadura del Cazador de Tesoros crecía sin fin.
-- **Sin construir:** la trama. Está [confirmada](DISENO-PROFESIONES.md#la-trama), y es lo siguiente de este bloque.
+- **Sin construir:** la trama. Está [confirmada](archivados/DISENO-PROFESIONES.md#la-trama), y es lo siguiente de este bloque.
 - **Sin probar en juego:** T434 a T442.
 
 ### 2026-12-31 — Bestias de Nen (#341)
@@ -1562,7 +1564,7 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 - **Hecho:** el panel con la brújula dentro, la Solicitud del Examen, la pestaña Misiones del Teléfono y el Examinador, que explica las pruebas y mira tu equipo antes de apuntarte.
 - **Medido antes de aconsejar, y salió mal:** la arena estaba escrita como «pensada para hierro», y con hierro y escudo no aprobaba nadie. El autor eligió suavizarla. Los números, en [`BALANCE.md`](../BALANCE.md) §7.
 - **Encontrado de paso, sin tocar:** las profesiones no suben por cumplir encargos, y la velocidad del Forajido no tiene tope. Van en la propuesta de abajo.
-- **Escrito, sin construir:** [las profesiones, con su propia historia](PROPUESTA-PROFESIONES.md), idea del autor para el próximo bloque.
+- **Escrito, sin construir:** [las profesiones, con su propia historia](archivados/PROPUESTA-PROFESIONES.md), idea del autor para el próximo bloque.
 - **Sin probar en juego:** T405 a T410.
 
 ### 2026-12-31 — La brújula que se perdía (#346)
@@ -1852,7 +1854,7 @@ Cada PR pasaba la prueba entera con cada commit y otra vez al mergear, y un comm
 
 ### 2026-12-30 — El aura nueva, en el juego (#334)
 
-- **Hecho:** el aura de llamas en jugadores, enemigos y jefes: Ten, Ren, Ken, Ryu, Ko, Zetsu, el estallido, la carga de un Hatsu, correr, poca aura y la primera persona. Cómo está hecha: [`DISENO-AURA.md`](DISENO-AURA.md).
+- **Hecho:** el aura de llamas en jugadores, enemigos y jefes: Ten, Ren, Ken, Ryu, Ko, Zetsu, el estallido, la carga de un Hatsu, correr, poca aura y la primera persona. Cómo está hecha: [`DISENO-AURA.md`](archivados/DISENO-AURA.md).
 - **Pedido por el autor:** fuera el cono y las partículas de antes. El contorno brillante se queda como opción, y otro ajuste deja elegir entre la completa y una más ligera.
 - **Decidido:** el contorno viene apagado, y en un servidor manda el servidor: deja ver a través de las paredes.
 - **Pedido por el autor:** la de un enemigo sale blanca hasta que lo miras con Gyo. Los tuyos y quien te enseña, siempre de su color.
@@ -1863,7 +1865,7 @@ Cada PR pasaba la prueba entera con cada commit y otra vez al mergear, y un comm
 
 ### 2026-12-30 — El aura nueva, dibujada fuera del juego
 
-- **Hecho:** la forma del aura en [`DISENO-AURA.md`](DISENO-AURA.md): Ten, Ren, Ken, Ryu, Ko, Zetsu, el estallido al encender el Ren y los seis colores, de día y de noche. La pinta `client/aura/AuraPainter`, que todavía no usa nadie.
+- **Hecho:** la forma del aura en [`DISENO-AURA.md`](archivados/DISENO-AURA.md): Ten, Ren, Ken, Ryu, Ko, Zetsu, el estallido al encender el Ren y los seis colores, de día y de noche. La pinta `client/aura/AuraPainter`, que todavía no usa nadie.
 - **Aprobado por el autor:** la forma del Ren.
 - **Quedó pendiente** para la entrada de arriba: su visto bueno a lo demás, el Ryu, el contorno brillante y aligerarla.
 
@@ -2032,7 +2034,7 @@ Cada PR pasaba la prueba entera con cada commit y otra vez al mergear, y un comm
 ### 2026-12-26 — Jugar con amigos (#324)
 
 - **Hecho:** JA1 a JA4. Va en el mismo PR que los elementos.
-- **Se adelanta a la 8:** los textos de la bestia que habla son historia y los confirma el autor. Queda el [borrador](GUION-BESTIAS.md), con cinco preguntas (B1–B5).
+- **Se adelanta a la 8:** los textos de la bestia que habla son historia y los confirma el autor. Queda el [borrador](archivados/GUION-BESTIAS.md), con cinco preguntas (B1–B5).
 - **Decidido:** ir en grupo da para más, pero nadie pega más fuerte. Los jefes, el Coliseo, el examen y las guaridas siguen siendo de una sola persona: ahí se sube de estrella.
 - **Decidido:** quien acompaña en la historia y va por otro capítulo ayuda, pero no se le adelanta nada.
 - **Quitado:** `/guild`. No se guardaba y no hacía nada más que apuntar nombres.
@@ -2062,7 +2064,7 @@ Cada PR pasaba la prueba entera con cada commit y otra vez al mergear, y un comm
 
 - **Pedido por el autor:** el In y el Gyo, la propuesta 5 de la comparativa.
 - **Hecho:** O1 a O5.
-- **Decidido por mi cuenta, por confirmar:** I1 a I4 del [diseño](DISENO-IN-GYO.md#lo-que-decides-tú).
+- **Decidido por mi cuenta, por confirmar:** I1 a I4 del [diseño](archivados/DISENO-IN-GYO.md#lo-que-decides-tú).
 - **Encontrado de paso:** los sellos de la Selva Muda pedían 16 segundos de Gyo y duraba 15, así que sin Percepción no se encendían nunca. Ahora esperan mientras se recarga.
 - **Pruebas:** `InTests` y `ExpeditionTests.aSealWaitsForTheGyo`. `BossCheck` enciende el Gyo al notar la punzada, y falla si aun así se come lo escondido.
 - **Pedido por el autor:** comprobarlo todo antes de publicar, para que la 1.21.1 quede igual o mejor que la 1.21.4 (V5).
@@ -2102,7 +2104,7 @@ Cada PR pasaba la prueba entera con cada commit y otra vez al mergear, y un comm
 
 ### 2026-12-25 — Menos peajes (#320)
 
-- **Pedido por el autor:** empezar por las propuestas pequeñas de la [comparativa](COMPARATIVA-NAMHS.md); después, publicar lo que hay para la 1.21.4, bajar a la 1.21.1 y hacer el In y el Gyo.
+- **Pedido por el autor:** empezar por las propuestas pequeñas de la [comparativa](archivados/COMPARATIVA-NAMHS.md); después, publicar lo que hay para la 1.21.4, bajar a la 1.21.1 y hacer el In y el Gyo.
 - **Hecho:** X1 a X5.
 - **Decidido por mi cuenta, por confirmar:** a nivel 3 un Hatsu llega más lejos y sus mejoras duran más; a nivel 5 sale gratis una vez por minuto; y fundar el clan no se perdona nunca, porque de ahí sale lo que viene después.
 - **Encontrado de paso:** tres descripciones decían que ciertos objetos los sueltan enemigos que no los sueltan.
@@ -2115,7 +2117,7 @@ Cada PR pasaba la prueba entera con cada commit y otra vez al mergear, y un comm
 
 - **Pedido por el autor:** frenar de ★1 a ★3 con cosas que hacer, adelantar el clan y la túnica, un experto en bestias en el clan, un solo Coliseo al que se viaje con el Teléfono y
   una segunda vida más corta. También, que los documentos lleven imágenes.
-- **Decidido por el autor:** el diseño entero ([`DISENO-RITMO.md`](DISENO-RITMO.md)) y que el maestro de bestias se llame **Mauro**. La trama del primer renacer la ampliará el autor: de ella no hay
+- **Decidido por el autor:** el diseño entero ([`DISENO-RITMO.md`](archivados/DISENO-RITMO.md)) y que el maestro de bestias se llame **Mauro**. La trama del primer renacer la ampliará el autor: de ella no hay
   nada en el juego.
 - **Encontrado de paso:** el Coliseo no tenía edificio; perder en él te dejaba a un golpe de morir; los usos de un Hatsu se perdían al morir, así que las pruebas llevan su propia
   cuenta; y la segunda técnica de Illumi pedía ★2, justo la estrella que ahora pide dos técnicas.
@@ -2179,7 +2181,7 @@ Cada PR pasaba la prueba entera con cada commit y otra vez al mergear, y un comm
 ### 2026-12-25 — Tu túnica (#314)
 
 - **Pedido por el autor:** un traje de cuerpo entero que pinte cada uno, que lo vea todo el mundo, con pegatinas ganadas y accesorios que se esconden. V1–V5.
-- **Documento:** [`DISENO-TUNICA.md`](DISENO-TUNICA.md).
+- **Documento:** [`DISENO-TUNICA.md`](archivados/DISENO-TUNICA.md).
 - **Decidido por mi cuenta:** la puede tener cualquiera con una Gema de Nen, sin esperar a fundar un clan, porque las primeras pegatinas salen de Greed Island. No da estadísticas.
 - **Sin probar en juego:** T155–T159. Lo de verla entre dos jugadores no lo puede comprobar la CI.
 
@@ -2240,7 +2242,7 @@ Cada PR pasaba la prueba entera con cada commit y otra vez al mergear, y un comm
 ### 2026-12-25 — Instructores, tu clan y el indicador de aura (#309)
 
 - **Hecho:** I1–I6, L1–L8 y U6. Anotadas las razas y el lote de recompensas de prestigio (bloque 14), que esperan a Blockbench.
-- **Catorce cosas que estaban mal** en los instructores, con su porqué, en [`DISENO-INSTRUCTORES.md`](DISENO-INSTRUCTORES.md). Las gordas: matar a Gon era la forma más rápida
+- **Catorce cosas que estaban mal** en los instructores, con su porqué, en [`DISENO-INSTRUCTORES.md`](archivados/DISENO-INSTRUCTORES.md). Las gordas: matar a Gon era la forma más rápida
   de subir de nivel, Meruem te lo presentaban como profesor antes de pisar la isla, y las ramas se podían aprender sin cumplir lo que pedían.
 - **El clan adapta la aldea de Cari&Company** (repositorio Caricraft, del autor): el tablón, convencer a la gente, los oficios que se ven y se cuentan aparte, y las obras.
 - **La CI lo juega**: las seis lecciones quieto y jugando, el pueblo entero a tres niveles andando a cada puesto, y sesenta días de economía. Cifras en `BALANCE.md` §18 y §19.

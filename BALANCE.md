@@ -888,7 +888,7 @@ Medido en la CI (`HappeningTests`, líneas `SUCESO`), con el equipo que se lleva
 
 ## 30. Alguien de tu clan va contigo
 
-Diseño: [`docs/DISENO-ACOMPANANTE.md`](docs/DISENO-ACOMPANANTE.md). Los números, en `own_clan` de la configuración (`escort_*`).
+Diseño: [`docs/archivados/DISENO-ACOMPANANTE.md`](docs/archivados/DISENO-ACOMPANANTE.md). Los números, en `own_clan` de la configuración (`escort_*`).
 
 | | Sin entrenar | Los seis atributos a 100 |
 |---|---|---|
@@ -909,7 +909,7 @@ Medido en la CI (`EscortTests`, líneas `ESCOLTA`): entrenada al máximo y a niv
 
 ## 31. Los campamentos y el aura de un grupo
 
-Diseño: [`docs/DISENO-ESCUADRONES.md`](docs/DISENO-ESCUADRONES.md). Los números, en `squads` de la configuración.
+Diseño: [`docs/archivados/DISENO-ESCUADRONES.md`](docs/archivados/DISENO-ESCUADRONES.md). Los números, en `squads` de la configuración.
 
 | | |
 |---|---|
@@ -936,7 +936,7 @@ El color dice la verdad: en «pan comido» y «favorable» se gana hasta sin esq
 
 ## 32. Los sitios con guardia
 
-Diseño: [`docs/DISENO-LUGARES.md`](docs/DISENO-LUGARES.md). Los números, en `grounds`; la pelea y el botín, en `squads`.
+Diseño: [`docs/archivados/DISENO-LUGARES.md`](docs/archivados/DISENO-LUGARES.md). Los números, en `grounds`; la pelea y el botín, en `squads`.
 
 | | |
 |---|---|
