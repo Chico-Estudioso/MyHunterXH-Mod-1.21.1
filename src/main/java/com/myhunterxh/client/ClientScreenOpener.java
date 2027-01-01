@@ -159,8 +159,32 @@ public final class ClientScreenOpener {
         openContract(new com.myhunterxh.client.screen.HunterComputerScreen());
     }
 
-    /** Abre la foto del archivo del Examen. */
-    public static void openPlotPhoto() { Minecraft.getInstance().setScreen(new com.myhunterxh.client.screen.PlotPhotoScreen()); }
+    /** La de un paciente, o una de las de la trama de Médico. */
+    private static boolean openClinicPage(String page) {
+        if (page.startsWith(com.myhunterxh.clinic.Ward.PAGE)) {
+            Minecraft.getInstance().setScreen(new com.myhunterxh.client.screen.ClinicScreen(null, Integer.parseInt(page.substring(com.myhunterxh.clinic.Ward.PAGE.length()))));
+            return true;
+        }
+        if (!page.startsWith(com.myhunterxh.plot.cuenta.LaMismaCuenta.PAGE)) return false;
+        String which = page.substring(com.myhunterxh.plot.cuenta.LaMismaCuenta.PAGE.length());
+        Minecraft.getInstance().setScreen(which.equals(com.myhunterxh.plot.cuenta.LaMismaCuenta.PAIRS) ? new com.myhunterxh.client.screen.PlotLedgerScreen()
+                : which.equals(com.myhunterxh.plot.cuenta.LaMismaCuenta.DOSES) ? new com.myhunterxh.client.screen.PlotDosesScreen()
+                : new com.myhunterxh.client.screen.PlotPulseScreen(Integer.parseInt(which.substring(com.myhunterxh.plot.cuenta.LaMismaCuenta.PULSE.length()))));
+        return true;
+    }
+
+    /** Abre la pantalla de una trama: la foto del archivo del Examen o el mapa a medias. */
+    public static void openPlotPage(String plot) {
+        if (openClinicPage(plot)) return;
+        if (plot.equals(com.myhunterxh.plot.Plot.CAJA.id())) {
+            var cap = ClientNenData.localPlayer();
+            boolean letters = cap != null && com.myhunterxh.plot.Plot.CAJA.state(cap).is(com.myhunterxh.plot.caja.SiempreLlegaAntes.LETTER);
+            Minecraft.getInstance().setScreen(letters ? new com.myhunterxh.client.screen.PlotLetterScreen() : new com.myhunterxh.client.screen.PlotBoxScreen());
+            return;
+        }
+        Minecraft.getInstance().setScreen(plot.equals(com.myhunterxh.plot.Plot.VOZ.id()) ? new com.myhunterxh.client.screen.PlotMapScreen()
+                : plot.equals(com.myhunterxh.plot.Plot.NOMBRE.id()) ? new com.myhunterxh.client.screen.PlotPosterScreen() : new com.myhunterxh.client.screen.PlotPhotoScreen());
+    }
 
     /** Abre el Libro de cartas. */
     public static void openCardBook() {

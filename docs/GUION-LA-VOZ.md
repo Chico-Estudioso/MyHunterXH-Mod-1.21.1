@@ -1,6 +1,6 @@
 # La voz
 
-La trama de **Buscador**, escena por escena. El argumento lo confirmó el autor el 2026-12-31 (🟦). Los nombres, las frases y los detalles son propuesta mía (TR5): **lo que no guste se cambia aquí y en el juego.** Todavía no se juega: esto es el guion, y se escribe antes que el código.
+La trama de **Buscador**, escena por escena. El argumento lo confirmó el autor el 2026-12-31 (🟦). Los nombres, las frases y los detalles son propuesta mía (TR5): **lo que no guste se cambia aquí y en el juego.** Ya se juega entera 🔀: `/hxh trama 1 voz`, y así hasta el 5.
 
 ## Quién sale
 
@@ -10,6 +10,11 @@ La trama de **Buscador**, escena por escena. El argumento lo confirmó el autor 
 | **La voz** | Alguien que llama desde un sitio que no sale en ningún mapa | No se le ve hasta el final. Lo describe todo muy bien, y nunca dice «yo» |
 | **Nico** | Tu primer perdido. Tiene seis años y no lo está pasando mal | Un cubo en la cabeza. Es un casco |
 | **Elvira Ibarz** | Hace doce años que su hija salió a dibujar un mapa | Pone siempre dos platos |
+| **Nora Ibarz** | Su hija. Solo se la ve en el último capítulo | Las manos manchadas de tinta |
+
+![Nico esperando, la cobertura en pantalla, la Centralita, la casa de Elvira, el mapa de Nora y el cuarto del final](img/trama-voz.jpg)
+
+*Fotos del juego: Nico esperando, la cobertura mientras lo buscas, la Centralita, la casa de Elvira, el mapa de Nora y el cuarto del final.*
 
 **La regla de la voz.** Es un voto de Nen: *puede ver cualquier lugar del mundo mientras nadie sepa dónde está ella.*
 
@@ -19,22 +24,28 @@ La trama de **Buscador**, escena por escena. El argumento lo confirmó el autor 
 
 ## Lo que se juega fuera de la trama: la llamada
 
-Con el grado I, de vez en cuando suena el Teléfono: alguien se ha perdido. También se puede llamar a Hugo desde Misiones y pedirle una. **Tres al día.**
+Cuando ya has encontrado a Nico, de vez en cuando suena el Teléfono: alguien se ha perdido. También se le puede pedir una llamada a Hugo desde la **Centralita**, que está en Misiones y en el Ordenador de Cazador. **Tres al día.** En la Centralita se ve también quién te ha llamado ya, cuántas veces y en qué no hay que hacerle caso.
 
 1. **Hugo te lo pasa.** Dice quién es, y ahí ya hay una pista: de quién te vas a poder fiar, y para qué.
 2. **Tres preguntas, de cinco.** Lo que contesta es verdad y es de tu mundo: por dónde salió el sol, cuánto ha andado, qué pisa, qué oye y si subió o bajó. **Cada persona contesta fatal a una de las cinco**, y se puede adivinar cuál.
 3. **Sin brújula.** Echas a andar. En pantalla solo hay cinco rayas de cobertura: cuanto más cerca, mejor se le oye. De lejos es ruido; luego, palabras sueltas; luego te dice que te ve.
 4. **Encontrarlo no siempre es el final.** A veces tiene hambre, a veces hay algo rondándole y a veces se queda sin batería y dejas de oírle.
 
-| Quién llama | Lo que contesta fatal |
-|---|---|
-| **Una criatura de seis años** | Cuánto ha andado. «Mil. O cien. ¿Cuál es más?» |
-| **Alguien muy mayor** | Qué oye. «¿Cómo?» |
-| **Quien iba leyendo** | Si subió o bajó. «Estaba en lo mejor del capítulo» |
-| **Alguien enamorado** | Por dónde salió. «Iba mirando a otro sitio» |
-| **Un comerciante** | Qué pisa. «Terreno edificable» |
+| Quién llama | Cómo es | Lo que contesta fatal |
+|---|---|---|
+| **Lila** | Seis años y una capa que antes era un mantel. Se va de misión todas las semanas | Cuánto ha andado. «Veinte. Y luego otra vez veinte. Y luego me he cansado» |
+| **Fermín** | Ochenta y siete años. Salió a por el pan el martes | Qué oye. «¿Cómo?» |
+| **Clara** | Lee mientras anda. Se ha caído en dos pozos y no soltó el libro en ninguno | Si subió o bajó. «Ni idea. Estaba en lo mejor del capítulo» |
+| **Julio** | Va a ver a alguien y nunca llega | Por dónde salió el sol. «No me fijé. Iba mirando a otro sitio» |
+| **Baltasar** | Lo vende todo, hasta el sitio donde se ha perdido | Qué pisa. «Terreno edificable. Con vistas» |
 
-**Nunca se queda parada.** Se le puede pedir a Hugo que lo triangule cuando se quiera: pone la brújula, y se cobra la mitad.
+| Qué se complica | Qué se hace |
+|---|---|
+| Tiene hambre | Se le da algo de comer. Si no llevas nada, hay una mata de bayas al lado |
+| Le rondan los lobos | Primero, los lobos. Más cuanto más grado tengas |
+| Se queda sin batería | Dejas de oírle, y las rayas se apagan. Hugo le dice que encienda un fuego: se busca el humo |
+
+**Nunca se queda parada.** Se le puede pedir a Hugo que triangule cuando se quiera: pone la brújula, y se cobra la mitad.
 
 ---
 
@@ -73,7 +84,7 @@ Con el grado I, de vez en cuando suena el Teléfono: alguien se ha perdido. Tamb
 
 **Se juega** otra llamada, y es distinta de todas. **Las cinco preguntas las contesta bien**, con una precisión que da un poco de miedo.
 
-> **La voz:** Doscientos doce pasos de los tuyos. De los míos, no lo sé.
+> **La voz:** Doscientos doce pasos de los tuyos. De los míos, no lo sé. *(Y son doscientos doce: nadie más lo dice sin redondear.)*
 
 **Al llegar no hay nadie.** Una hoguera apagada hace nada, y una piedra con rayas.
 
@@ -94,13 +105,20 @@ Con el grado I, de vez en cuando suena el Teléfono: alguien se ha perdido. Tamb
 
 ## III · Lo que le falta al mapa
 
-*Grado III.* Una casa con la mesa puesta para dos.
+*Grado III.*
+
+> **Hugo:** Hay una señora que me llama todos los meses. Esta vez ha preguntado por ti.
+> **Hugo:** Ve tú, anda. Yo no puedo.
+
+Una casa con la mesa puesta para dos.
 
 > **Elvira:** Nora dibujaba mapas. A los siete años ya me corregía el camino a la escuela.
 > **Elvira:** Decía que todos los mapas mienten por las esquinas, y que ella iba a hacer uno entero. Salió a verlo todo. De eso hace doce años.
 > **Elvira:** Aquí se dejó el que llevaba hecho. Mire los agujeros. Se le dan mejor que a nadie los agujeros.
 
 **Se juega el mapa.** Es grande, está dibujado a mano y **le faltan seis trozos**. Suena el Teléfono, y la voz describe un sitio: «Entra un río por arriba y no sale por ningún lado». Hay que **decir en qué hueco cabe**, mirando lo que tiene alrededor. Son tres llamadas, y cada una se dibuja sola al acertar.
+
+Los seis agujeros y lo que los rodea salen distintos en cada partida, de entre nueve: un lago, un vado, un camino que se acaba, un recodo, un puerto de montaña, un cruce, un claro, un cabo y una desembocadura. En cada hueco cabe uno solo.
 
 *Los tres sitios que te ha contado son tres agujeros. Uno es el de la hoguera.*
 
@@ -127,8 +145,8 @@ Lo que dice es verdad: lo que llevas en la mano, si llueve, lo que pisas. **Y po
 
 - «Te veo la espalda.» Está detrás.
 - «De perfil.» A un lado.
-- «Hola.» La tienes delante: anda recto.
-- «Qué pequeño se te ve.» «Más grande.» «Te veo la nariz.»
+- «Hola. Qué lejos se te ve.» La tienes delante: anda recto.
+- «Hola. Más cerca.» «Te veo la nariz.» Casi.
 
 En el sitio no hay nadie. Hay **un punto de aura en el aire, del tamaño de un ojo**; con el Gyo, brilla. Al tocarlo, durante un momento, **eres tú quien ve lo que hay al otro lado.** Son tres, y cada uno enseña una cosa del sitio donde está ella: qué pisa, qué se oye y por dónde le entra el sol.
 
@@ -144,7 +162,7 @@ En el sitio no hay nadie. Hay **un punto de aura en el aire, del tamaño de un o
 
 > **La voz:** Esta vez pregunto yo.
 
-**Se juega la llamada al revés.** Te hace **tres preguntas**, las mismas que le haces tú a todo el mundo: qué pisa, qué oye y por dónde le entra el sol. Contestas con lo que viste. Con cada acierto se le apaga un poco la voz.
+**Se juega la llamada al revés.** Te hace **tres preguntas**, las mismas que le haces tú a todo el mundo: qué hay al otro lado de su puerta, qué se oye y por dónde le entra la luz. Se contesta eligiendo entre tres. Contestas con lo que viste. Con cada acierto se le apaga un poco la voz.
 
 > **La voz:** Doce años contándole el mundo a la gente, y nadie me había contado a mí dónde estoy.
 
@@ -160,10 +178,10 @@ En el sitio no hay nadie. Hay **un punto de aura en el aire, del tamaño de un o
 
 | | **Decir dónde está** | **Guardarle el secreto** |
 |---|---|---|
-| Qué haces | Llamas a Elvira. **Se juega** acompañarla hasta casa: lleva doce años sin salir y se para a tocarlo todo | Sales, cierras y **cuentas hasta cien** sin darte la vuelta. **Se juega** eso: ruidos detrás de ti, la puerta, pasos, y tú mirando al frente. Si te giras, se queda un rato más y vuelves a empezar |
+| Qué haces | Llamas a Elvira, que sale andando y pone la mesa a medio camino. **Se juega** acompañar a Nora hasta ella: lleva doce años sin salir y se para a tocarlo todo. Si te adelantas, se para a esperarte | Sales, cierras y **cuentas hasta cien** sin darte la vuelta. **Se juega** eso: ruidos detrás de ti, la puerta, pasos, y tú mirando al frente. Si te giras, se queda un rato más y vuelves a empezar |
 | **Nora** | *Con los pies en el agua.* En el mapa puse «frío». Hay que ver qué mapa más malo | *Por el Teléfono, ya lejos.* Ciento uno. Has contado muy despacio. Gracias |
 | **Elvira** | *Hay dos platos, y los dos están usados.* | Sigue poniendo dos platos. Pero ahora, los domingos, suena su Teléfono y nadie habla. Ella tampoco cuelga |
-| **Hugo** | La caja del dinero le llega para el viaje y le sobra. *(Mira a la cámara por primera vez.)* | Este año no me ha dicho ningún sitio. …No me lo cuentes. De verdad. No me lo cuentes |
+| **Hugo** | La caja llega para el viaje y sobra. Voy para allá. …Por una vez, sé dónde es | Este año no me ha dicho ningún sitio. …No me lo cuentes. De verdad. No me lo cuentes |
 | **Te llevas** | **Su mapa, sin acabar.** Una vez al día señala un sitio con guardia que no has pisado | **Sus llamadas.** Una vez al día suena el Teléfono y te cuenta un escondrijo que no conoce nadie más |
 
 Ninguna de las dos pega más fuerte.
@@ -182,15 +200,23 @@ Nadie se acuerda de ti. Lo hecho se queda, y Hugo vuelve a presentarse:
 
 ---
 
-## Cómo se va a hacer
+## Cómo está hecho
 
-| | Cómo |
+| | Dónde |
 |---|---|
-| Que lo que describen sea verdad | Se elige el sitio y se le pregunta al mundo: el bioma, lo alto que está, si hay agua o un pueblo cerca y hacia dónde cae. Vale también con biomas de otros mods, porque se mira de qué tipo son |
-| Las rayas de cobertura | En pantalla, pegadas al panel de misiones. Nada en el centro de arriba |
-| Los capítulos I y II | La misma llamada, con la gente cambiada |
-| El mapa del III | Una pantalla como la de la foto del Cazador. El dibujo sale de una semilla, así que cada partida tiene el suyo |
-| «¿Me ves?» | Las frases salen de hacia dónde miras y lo lejos que estás del punto |
-| Quien aún no sabe Gyo | El punto también suelta una chispa de vez en cuando: tarda más, y llega igual |
+| Cuándo llama cada cual y adónde se va | `plot/Plots` y `plot/Scene`, los mismos que en [«El cartel en blanco»](GUION-CARTEL-EN-BLANCO.md#cómo-está-hecho) |
+| Las llamadas de cada día, y las de la trama | `lost/`. Quién llama y en qué no es de fiar, `Caller`; lo que se pregunta, `Question`; lo que se hace, `Lost`; dónde espera y qué se complica, `Rescue` |
+| Que lo que cuentan sea verdad | `lost/Trail`. Se elige el sitio y se le pregunta al mundo: el bioma, la altura, el agua que haya cerca y hacia dónde cae. Vale con biomas de otros mods, porque se mira de qué tipo son |
+| Las rayas de cobertura | En el panel de misiones, debajo de la brújula. Nada en el centro de arriba |
+| La Centralita | `client/screen/LostScreen` |
+| Los cinco capítulos | `plot/voz/LaVoz`, que es solo el guion |
+| La hoguera | `plot/voz/ColdCamp` |
+| El mapa | `plot/voz/TwoPlates`, la casa; `MapSheet`, el dibujo, que sale de una semilla; y `client/screen/PlotMapScreen` |
+| «¿Me ves?» | `plot/voz/Stare`. Las frases salen de hacia dónde miras y lo lejos que estás del punto |
+| La casa de Nora y los dos finales | `plot/voz/MapRoom` |
 
-**Nunca se queda parada.** Las tres preguntas mal elegidas se arreglan andando: con las rayas basta. Fallar un hueco del mapa solo cuesta otra pista. Y si se cierra la partida, se sigue por la misma parte.
+**Nunca se queda parada.** Las tres preguntas mal elegidas se arreglan andando: con las rayas basta. Fallar un hueco del mapa solo cuesta otra pista. Quien aún no sabe Gyo ve una chispa de vez en cuando donde está el punto: tarda más, y llega igual. Si Nora se atasca por el camino, sale del atasco sola. Y si se cierra la partida, se sigue por la misma parte.
+
+Si te has ido muy lejos entre el cuarto capítulo y el quinto, Nora vive en otro sitio que se parece al que viste. No se nota, y nadie se queda sin final por haberse mudado.
+
+La CI la juega entera dos veces, una por cada final y una de ellas equivocándose en todo; y juega aparte las llamadas, una con cada complicación (`VozTests`, líneas `TRAMA` y `LLAMADA`).

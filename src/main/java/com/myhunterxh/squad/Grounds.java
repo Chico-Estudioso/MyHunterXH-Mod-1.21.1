@@ -11,6 +11,7 @@ import com.myhunterxh.worldgen.SitePiece;
 import com.myhunterxh.worldgen.SiteStructure;
 import com.myhunterxh.worldgen.site.Site;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
@@ -49,6 +50,8 @@ public final class Grounds extends SavedData {
     private static final int REACH = 9;
     /** A cuántos bloques de un sitio ya se ha llegado. */
     private static final int ARRIVED = 12;
+    /** Cuánto más allá se mira si el de al lado ya está vacío. */
+    private static final int FURTHER = 900;
 
     private static final Map<Long, Ground> NOW = new LinkedHashMap<>();
 
@@ -93,6 +96,9 @@ public final class Grounds extends SavedData {
         for (Ground g : NOW.values()) if (best == null || g.layout().farFrom(p) < best.layout().farFrom(p)) best = g;
         return best;
     }
+
+    /** Los que guardan el sitio que tiene ahí el centro, si ya están puestos. */
+    public static @Nullable Garrison garrison(BlockPos center) { return NOW.get(center.asLong()) instanceof Garrison g ? g : null; }
 
     static List<Ground> all() { return List.copyOf(NOW.values()); }
 
@@ -153,15 +159,41 @@ public final class Grounds extends SavedData {
         return g;
     }
 
+    /** El más cercano de ese tipo, visto desde ahí. */
+    private static @Nullable Layout nearest(ServerLevel level, Place place, BlockPos from) {
+        var structure = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getOrThrow(ResourceKey.create(Registries.STRUCTURE, MyHunterXH.id(place.site.id)));
+        var near = level.getChunkSource().getGenerator().findNearestMapStructure(level, HolderSet.direct(structure), from, 100, false);
+        if (near == null) return null;
+        BlockPos at = near.getFirst();
+        StructureStart start = level.getChunk(at.getX() >> 4, at.getZ() >> 4, ChunkStatus.STRUCTURE_STARTS).getStartForStructure(structure.value());
+        return start == null ? null : layout(start);
+    }
+
+    /** Uno para dar un golpe. Sin {@code layout}, no lo hay; y {@code robbed}, lo hay pero ya está vacío. */
+    public record Found(@Nullable Layout layout, boolean robbed) {}
+
+    /** El más cercano de ese tipo que todavía tenga algo que llevarse. Si el de al lado ya está vacío, se mira más allá. */
+    public static Found seek(ServerPlayer p, Place place) {
+        ServerLevel level = p.server.overworld();
+        BlockPos from = p.level() == level ? p.blockPosition() : level.getSharedSpawnPos();
+        Layout first = nearest(level, place, from);
+        if (first == null || isFull(level, first)) return new Found(first, false);
+        for (Direction way : Direction.Plane.HORIZONTAL) {
+            Layout other = nearest(level, place, from.relative(way, FURTHER));
+            if (other != null && isFull(level, other)) return new Found(other, false);
+        }
+        return new Found(null, true);
+    }
+
+    private static boolean isFull(ServerLevel level, Layout layout) {
+        Memory m = of(level.getServer()).memories.get(layout.center().asLong());
+        return m == null || m.turn != Camps.turn(level) || !m.taken && !m.won;
+    }
+
     /** Lo lleva delante del más cercano, con quien se diga dentro. False si no hay ninguno. Para probar. */
     public static boolean visit(ServerPlayer p, Place place, @Nullable Faction holder) {
         ServerLevel level = p.server.overworld();
-        var structure = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getOrThrow(ResourceKey.create(Registries.STRUCTURE, MyHunterXH.id(place.site.id)));
-        var near = level.getChunkSource().getGenerator().findNearestMapStructure(level, HolderSet.direct(structure), p.level() == level ? p.blockPosition() : level.getSharedSpawnPos(), 100, false);
-        if (near == null) return false;
-        BlockPos at = near.getFirst();
-        StructureStart start = level.getChunk(at.getX() >> 4, at.getZ() >> 4, ChunkStatus.STRUCTURE_STARTS).getStartForStructure(structure.value());
-        Layout layout = start == null ? null : layout(start);
+        Layout layout = nearest(level, place, p.level() == level ? p.blockPosition() : level.getSharedSpawnPos());
         if (layout == null) return false;
         BlockPos gate = layout.gate();
         level.getChunk(gate);

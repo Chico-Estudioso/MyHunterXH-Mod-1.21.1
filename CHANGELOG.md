@@ -27,6 +27,53 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.133.0] — En preparación — Las seis alfas, con su cuerpo (#357)
+
+**Todavía no se ven en el juego.** Cada golpe tiene su aviso, y se distingue de los demás.
+
+- **El lobo hueco:** una melena enorme y, detrás, las costillas abiertas con una luz fría dentro. Se le apaga justo antes de barrer.
+- **El tigre blanco:** hombros de oso y uñas de hielo, medio guardadas. Si las saca, va a pegar.
+- **La tortuga de guerra:** una muralla de placas sueltas, con los arpones de quienes lo intentaron antes. Se encierra, las levanta y las cierra de golpe.
+- **La cucaracha de fuego:** laca oscura con grietas de brasa y unas alas que arden. Para escupir sube el vientre por encima de la cabeza.
+- **El acechador:** tumbado es un islote más del pantano, con sus setas y su árbol seco. Hasta que se levanta sobre ocho patas.
+- **El gusano reptante:** piedra en capas, con ámbar dentro. Con la cabeza cerrada es un taladro; abierta, una flor de colmillos. Se clava girando, desaparece y sale de debajo.
+
+## [0.132.0] — 2027-01-01 — La misma cuenta
+
+- **Médico tiene su propia historia,** en cinco capítulos. Al elegir la profesión llama Leorio, que tiene una carpa con tres pacientes y no llega. Con esta ya están las seis.
+- **Las consultas:** una al día, con dos o tres pacientes y una hora más que pacientes. Miras con el Gyo dónde se les atasca el aura, les sigues el pulso con el dedo y les preguntas qué han hecho. Alguno miente, y esconde algo debajo de la cama.
+- **Un libro con doce males** y seis remedios, los de la Mesa de Alquimia. Abrirlo antes de preguntar es lo que hace que lleguen las horas. Equivocarse no mata a nadie, pero eructan jazmín.
+- **Reconocer a alguien por el pulso,** unir una libreta que no cuadra, decidir a quién le toca lo que no quiere nadie y dar seis remedios en su orden.
+- **Dos finales,** y ninguno pega más fuerte. En uno te llevas un cuaderno con doce años de pacientes; en el otro, un frío que no se va.
+- **De la trama de Cazador de Tesoros:** la carta de la caja cabe entera, posdata incluida, y en la mesa de los papeles cada hoja se desdobla del todo.
+
+## [0.131.0] — 2027-01-01 — Siempre llega antes
+
+- **Cazador de Tesoros tiene su propia historia,** en cinco capítulos. Al elegir la profesión llama Osvaldo Renn, que lleva treinta años acampado en la puerta de una tumba y ve perfectamente.
+- **Las tumbas:** un mapa al día, partido en tres. Con dos trozos sabes la zona; el tercero sale de los cofres de campamentos y sitios con guardia.
+- **Cinco galerías distintas:** losas que se hunden, dardos de goma, suelo que no está, puertas que son pared y una bola que salió cuadrada. Toda trampa se ve antes de pisarla, si te paras. Ninguna hace daño, pero cada una que salta rompe una vasija del tesoro.
+- **Seguir a alguien que no mira dónde pisa,** comparar letras, hacer caso a unos papeles sin saber de quién son y poner tú las trampas.
+- **Dos finales,** y ninguno pega más fuerte. Con los dos te encuentras después notas en la pared, y siempre dicen la verdad.
+- **Los personajes de las tramas ya no empujan.** Temprano, esperando a tu lado, te metía debajo de la bola.
+
+## [0.130.0] — 2027-01-01 — El nombre (#358)
+
+- **Forajido tiene su propia historia,** en cinco capítulos. Al elegir la profesión llama Dalia Quill, que siempre dice que es la primera vez que os veis.
+- **El golpe:** uno al día, a un puente, un cuartel o una fortaleza. Eliges a dos de una banda de tres: quien abre, quien distrae cantando fatal o quien os saca de allí en mula.
+- **Una alarma que sube mientras te ven** y baja cuando te pierden. Si llega arriba, a correr: la banda espera en un punto, y no para siempre. Si no cae nadie pagan más, y perder no cuesta nada.
+- **Tu firma,** una entre cinco, queda pintada en cada cofre que te lleves con sus dueños delante. Hasta que aparece en uno que no has vaciado tú.
+- **Contar un robo que no has hecho,** comprobar tres coartadas en mitad de otro y guardar tu propio escondite de alguien que entra mejor que tú.
+- **Dos finales,** y ninguno pega más fuerte. Con uno das cada día un golpe de los imposibles, y de vez en cuando viene alguien a por ti que no te reconoce; con el otro, van los tres a todo.
+
+## [0.128.0] — 2027-01-01 — La voz
+
+- **Buscador tiene su propia historia,** en cinco capítulos. Al elegir la profesión llama Hugo Sanz, que lleva la centralita a la que llama la gente que se ha perdido.
+- **Encontrar a alguien solo por lo que cuenta.** Tres preguntas de cinco, ninguna brújula y cinco rayas de cobertura. Lo que te dicen es verdad y es de tu mundo.
+- **Cinco personas que se pierden siempre,** y cada una contesta fatal a una cosa. Tres llamadas al día. A veces tienen hambre, a veces les rondan los lobos y a veces se quedan sin batería.
+- **Otra voz en la línea,** que lo ve todo y no dice dónde está. Una hoguera que aún quema, un mapa al que le faltan seis trozos y alguien que pone siempre dos platos.
+- **Dos finales,** y ninguno pega más fuerte. Con uno te llevas un mapa sin acabar; con el otro, un escondrijo al día.
+- **Centralita:** en Misiones y en el Ordenador de Cazador. Quién ha llamado, cuántas veces y de qué no fiarse. Si no das con alguien, Hugo triangula y vais a medias.
+
 ## [0.129.0] — En preparación — Los siete jefes, con su cuerpo (#354)
 
 **Todavía no se ven en el juego.**

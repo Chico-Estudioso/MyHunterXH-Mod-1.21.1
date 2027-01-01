@@ -85,6 +85,22 @@ public final class NenUI {
         }
     }
 
+    private static final int[] BARS = {0xFFE0604A, 0xFFE8904A, 0xFFE8C84A, 0xFFB4DC6A, 0xFF7CE08A};
+
+    /** Cinco rayas de cobertura, de 29 de ancho y 11 de alto. La última que se enciende va a medias, y así se nota cada paso. {@code strength}: de 0 a 100. */
+    public static void signal(GuiGraphics g, int x, int y, int strength, boolean dead) {
+        int full = strength * BARS.length / 100, color = BARS[Math.clamp(full, 0, BARS.length - 1)];
+        for (int i = 0; i < BARS.length; i++) {
+            int tall = 3 + i * 2, bx = x + i * 6, lit = dead ? 0 : i < full ? tall : i > full || strength <= 0 ? 0 : Math.max(1, tall * (strength * BARS.length % 100) / 100);
+            g.fill(bx, y + 11 - tall, bx + 5, y + 11, 0xFF2C2838);
+            g.fill(bx, y + 11 - lit, bx + 5, y + 11, color);
+        }
+        if (dead) for (int i = 0; i < 9; i++) { // una equis: no queda batería
+            g.fill(x + 10 + i, y + 1 + i, x + 12 + i, y + 2 + i, 0xFFE0604A);
+            g.fill(x + 18 - i, y + 1 + i, x + 20 - i, y + 2 + i, 0xFFE0604A);
+        }
+    }
+
     /** Anillo (annulus) completo del color dado. */
     public static void ring(GuiGraphics g, int cx, int cy, int rOuter, int thickness, int color) {
         arc(g, cx, cy, rOuter, thickness, 0f, 1f, color);

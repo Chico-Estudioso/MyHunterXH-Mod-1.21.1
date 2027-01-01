@@ -8,6 +8,7 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.party.Parties;
 import com.myhunterxh.prestige.PrestigeTool;
+import com.myhunterxh.tomb.Tombs;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -115,6 +116,7 @@ public final class Professions {
     /** Se lleva lo que guardaba alguien. {@code stolen}: con sus dueños delante. */
     public static void looted(ServerPlayer p, boolean stolen) {
         earn(p, HunterRole.TREASURE, cfg().professionFind.get());
+        Tombs.found(p);
         if (stolen) earn(p, HunterRole.OUTLAW, cfg().professionFind.get());
     }
 

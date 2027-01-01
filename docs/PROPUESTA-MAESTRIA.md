@@ -236,7 +236,7 @@ La maestría no puede ir en la lista de usos de los Hatsus: de ahí sale cuál v
 
 ## 7. Lo que necesito que decidas
 
-**El 2026-12-31 el autor contestó la ME6 a la ME9.** Los combates del punto 5 y los cuadros con tope están hechos con el de media vida: hay que repetirlos sin él antes de construir. Queda la ME10.
+**El 2026-12-31 el autor contestó la ME6 a la ME9.** Los combates del punto 5 y los cuadros con tope están hechos con el de media vida: hay que repetirlos sin él antes de construir. Ese mismo día contestó también la ME10: adelante.
 
 | | Pregunta | Por defecto |
 |---|---|---|

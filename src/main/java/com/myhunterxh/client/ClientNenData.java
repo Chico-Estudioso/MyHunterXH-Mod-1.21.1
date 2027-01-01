@@ -180,6 +180,36 @@ public final class ClientNenData {
 
     public static String gpsLabel() { return gpsLabel; }
 
+    // --- La cobertura, mientras se busca a alguien que se ha perdido ---
+    @Nullable
+    private static com.myhunterxh.network.SignalPacket signal;
+
+    public static void setSignal(@Nullable com.myhunterxh.network.SignalPacket now) { signal = now; }
+
+    /** Cuánto se le oye, o null si no se busca a nadie. */
+    @Nullable
+    public static com.myhunterxh.network.SignalPacket signal() { return signal; }
+
+    // --- La alarma, mientras se da un golpe ---
+    @Nullable
+    private static com.myhunterxh.network.AlarmPacket alarm;
+
+    public static void setAlarm(@Nullable com.myhunterxh.network.AlarmPacket now) { alarm = now; }
+
+    /** Cómo va, o null si no se está robando nada. */
+    @Nullable
+    public static com.myhunterxh.network.AlarmPacket alarm() { return alarm; }
+
+    // --- Por dónde va, mientras está dentro de una tumba ---
+    @Nullable
+    private static com.myhunterxh.network.TombPacket tomb;
+
+    public static void setTomb(@Nullable com.myhunterxh.network.TombPacket now) { tomb = now; }
+
+    /** La galería y lo que pone en la pared, o null si no está en ninguna. */
+    @Nullable
+    public static com.myhunterxh.network.TombPacket tomb() { return tomb; }
+
     // --- Misiones ---
     @Nullable
     private static com.myhunterxh.story.StoryGuide.Step story;

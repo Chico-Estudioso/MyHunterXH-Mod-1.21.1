@@ -379,11 +379,11 @@ Trabajo `cliente (guaridas)`. Se hacen solas: `python art_templates/hatsus/nube.
 
 | Foto | Está bien si… | Estado |
 |---|---|---|
-| `objetos-ojos-1` … `-9` | Hay uno en cada mano, se leen de frente y ninguno tapa la mira. En la última, uno solo. En las Esposas de Nen se ven las dos argollas y los eslabones | ⬜ |
-| `objetos-fuera` | El jugador lleva dos, cogidos por donde toca | ⬜ |
-| `objetos-otros` | Nueve soportes con dos cada uno, menos el último. Ninguno flota lejos de la mano. Las Esposas cuelgan de los dedos | ⬜ |
-| `objetos-marcos` | Los diecisiete en la pared, de frente, sin meterse en ella | ⬜ |
-| `objetos-suelo` | Tirados en el suelo, enteros y sin hundirse | ⬜ |
+| `objetos-ojos-1` … `-9` | Hay uno en cada mano, se leen de frente y ninguno tapa la mira. En la última, uno solo. En las Esposas de Nen se ven las dos argollas y los eslabones | 👁️ |
+| `objetos-fuera` | El jugador lleva dos, cogidos por donde toca | 👁️ |
+| `objetos-otros` | Nueve soportes con dos cada uno, menos el último. Ninguno flota lejos de la mano. Las Esposas cuelgan de los dedos | 👁️ |
+| `objetos-marcos` | Los diecisiete en la pared, de frente, sin meterse en ella | 👁️ |
+| `objetos-suelo` | Tirados en el suelo, enteros y sin hundirse | 👁️ |
 | `objetos-inventario` | Aquí **no** hay modelos: los dibujos planos de siempre | ⬜ |
 
 Las pantallas, el agua y lo demás que se mueve no se nota en una foto: lo mira el autor (T327).
@@ -411,6 +411,7 @@ Una línea por cosa: nombre de la foto, qué se ve y qué debería verse.
 | Foto | Qué se veía | Cómo va |
 |---|---|---|
 | `bestia-hidra-delante`, `bestia-kukulkan-rafaga-…` y otras con escamas | El cielo a través de los cuellos y del morro | Arreglado con `GlowMaskLayer`, y visto en las fotos: macizos |
+| `objetos-inventario` | Se abre por la pestaña de bloques de construcción: no sale ningún objeto del mod, así que no demuestra nada | Por arreglar en `ClientCheck`: abrir la pestaña del mod. En la barra de abajo de `objetos-ojos-*` sí se ven los dibujos planos |
 | `bestia-fenix-ojos-rafaga-1393` | Una cinta de la cola por delante de tus ojos | Arreglado, y visto en la tanda siguiente: en la ráfaga las tres se abren en alto y la vista queda libre |
 
 ## Cada cosa nueva

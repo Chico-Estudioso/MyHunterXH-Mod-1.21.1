@@ -2,10 +2,13 @@ package com.myhunterxh.plot;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.bounty.Bounties;
+import com.myhunterxh.clinic.Clinic;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.happening.Happenings;
+import com.myhunterxh.heist.Heists;
+import com.myhunterxh.lost.Lost;
 import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -14,6 +17,7 @@ import com.myhunterxh.profession.Professions;
 import com.myhunterxh.story.Speech;
 import com.myhunterxh.story.StoryChoices;
 import com.myhunterxh.story.StoryDialogue;
+import com.myhunterxh.tomb.Tombs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -114,6 +118,12 @@ public final class Plots {
 
     public static void point(ServerPlayer p, Plot plot, PlotState s) { Compass.point(p, Level.OVERWORLD, s.spot(), label(plot, s)); }
 
+    /** ¿Hay adónde ir en la parte en la que está? */
+    public static boolean canPoint(INenCapability cap) {
+        Plot plot = Plot.of(cap);
+        return plot != null && plot.state(cap).isOpen() && canPoint(plot, plot.state(cap).beat());
+    }
+
     private static boolean canPoint(Plot plot, String beat) { return plot.script.hasPlace(beat) && !plot.script.follows(beat); }
 
     private static String label(Plot plot, PlotState s) { return plot.key("goal." + s.beat()); }
@@ -142,6 +152,10 @@ public final class Plots {
         StoryDialogue.clear(p);
         StoryChoices.clear(p);
         drop(p);
+        if (Lost.of(cap).isOpen()) Lost.close(p);
+        if (Heists.of(cap).isOpen()) Heists.close(p, false);
+        if (Tombs.of(cap).isOpen()) Tombs.close(p);
+        if (Clinic.of(cap).isOpen()) Clinic.close(p);
         plot.state(cap).restart(chapter, cap.innate().rebirths());
         NenCapabilityProvider.sync(p);
     }
@@ -218,7 +232,7 @@ public final class Plots {
             if (!plot.script.hasPlace(s.beat())) plot.script.idle(p, s);
             return;
         }
-        if (!s.isClose() && Professions.grade(cap) < s.chapter()) return;
+        if (!s.isClose() && Professions.grade(cap) < s.chapter() || !plot.script.canBegin(p)) return;
         if (s.life() != lives) {
             s.meet(lives);
             if (s.chapter() > 1) say(p, plot, null, plot.script.again());

@@ -83,7 +83,7 @@ public final class PlotTests {
         back.load(cap.profession().save());
         check(helper, back.plot(Plot.CARTEL).note("told") == 1 && back.plot(Plot.CARTEL).spot().equals(new BlockPos(12, 70, -340)), "No se guarda por dónde se va");
         cap.setHunterRole(HunterRole.MEDIC);
-        check(helper, Plot.of(cap) == null, "Quien cambia de profesión sigue con la trama de la otra");
+        check(helper, Plot.of(cap) == Plot.CUENTA && Plot.CUENTA.state(cap).note("told") == 0, "Quien cambia de profesión sigue con la trama de la otra");
         p.server.getPlayerList().remove(p);
         helper.succeed();
     }

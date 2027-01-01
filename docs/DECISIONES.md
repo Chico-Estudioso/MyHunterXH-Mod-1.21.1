@@ -6,19 +6,23 @@ Con cada una va lo que haré si dices que sí. Para contestar basta con «sí a 
 
 Última actualización: **2027-01-01**
 
-## 1. Kolumflower y PilarDeath
+## 1. Kolumflower, PilarDeath y la voz
 
 El autor ha decidido (2026-12-31) que quien te hace renacer la primera vez es **Kolumflower**, la flor carnívora, en Pórpora, y la segunda, **PilarDeath**. El Primero queda para más adelante. Qué cambiaría, escena por escena: **[`GUION-HISTORIA.md`](GUION-HISTORIA.md#arco-4--el-palacio)**.
 
-Hoy todo eso lo cuenta el Primero, así que **no se toca ningún texto del juego hasta que el autor confirme esto**:
+El 2027-01-01 contestó de la **K1** a la **K4**: la flor va **delante** del trono, el talismán es su cebo, en el Palacio habla una voz firmada con interrogaciones, y hay un enemigo por renacer: la flor, PilarDeath y el final. Y en la **K5**, la A: [la voz no era del Primero, era el Sin Nombre](GUION-HISTORIA.md#de-quién-es-la-voz-).
 
-| | Pregunta | Por defecto |
+Ese mismo día dijo que sí de la **K6** a la **K10**, y después pidió **parar y repasarlas con calma**, sobre todo los nombres. Así que siguen abiertas, y **el tercero, el cuarto y el quinto renacer no se empiezan hasta que dé el ok**:
+
+| | Pregunta | Dónde |
 |---|---|---|
-| **K1** | ¿Está en la sala del trono del Palacio, en el sitio del Primero? | Sí, encima del trono |
-| **K2** | ¿El talismán es su cebo, y es ella quien se bebe todo lo que eras? | Sí |
-| **K3** | Una flor no habla. ¿Quién cuenta lo que contaba el Primero? | Nadie en la sala. Antes, Meruem; después, Netero |
-| **K4** | PilarDeath: ¿dónde está, y por qué vas a él? | Lo cuentas tú. Mientras, el segundo renacer sigue como hoy |
-| **K5** | Del tercer renacer en adelante, y las puertas del Continente, que hoy son del Primero, ¿qué hago? | Se quedan como están hasta que decidas dónde sale él |
+| **K6** | PilarDeath, ¿alguien que llegó antes que tú, no quiso perderlo todo y se quedó cosido? Te hace renacer cortando tu hilo | [Su escena](GUION-HISTORIA.md#arco-4--el-palacio) |
+| **K7** | La voz, ¿alguien que renació tantas veces que nadie se acuerda de quién era, ni ella? Se queda con lo que pierden los demás | [Lo que hay debajo](GUION-LOS-TRES-ULTIMOS.md#lo-que-hay-debajo) |
+| **K8** | Contra el Primero, la mano abierta: te apaga Hatsus de la barra, y se le para pegándole con el que marca | [El combate](GUION-LOS-TRES-ULTIMOS.md#el-combate-la-mano-abierta) |
+| **K9** | Contra la voz, lo que has perdido: la flor, PilarDeath, el Primero y, al final, tú en cada una de tus vidas | [El combate](GUION-LOS-TRES-ULTIMOS.md#el-combate-lo-que-has-perdido) |
+| **K10** | Tres salidas al ganarle: ponerle un nombre, que Beyra la cuente, o que te devuelva lo perdido | [Al ganar](GUION-LOS-TRES-ULTIMOS.md#al-ganar) |
+
+Y los **nombres**, que también quiere repasar: están todos, con quién es cada cual y alternativas, en **[`NOMBRES.md`](NOMBRES.md)**.
 
 ## 2. La tercera opción al acabar una trama ✅
 
@@ -44,7 +48,6 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 | Qué | Por qué importa |
 |---|---|
-| **MO3 · Ocho Hatsus que no enseña nadie** | Solo salen como premio de La Vena. Cada instructor enseña tres y en sus pantallas no cabe una más. **Propuesta:** sitio para una cuarta, y uno a cada uno: Paso Relámpago (Killua), Cadena de Rayo (Silva), Nova de Escarcha (Hisoka), Tormenta de Golpeos (Biscuit), Campo de Llamas (Razor), Lanza de Sangre (Leorio), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging) |
 | **«No hay campana a la vista»** | Es lo que se lee al empezar su combate, y encima del altar hay una de treinta bloques. ¿Cambio el texto? Yo diría que sí |
 | **¿Se ve a las Calamidades antes de pelear?** | Hoy no: salen cuando se hunde la tarima. Podrían estar ahí dormidas al llegar. Yo las pondría dormidas |
 | **¿Cuánto brillan los objetos en la mano?** | Por un fallo del taller, lo que brilla en los dieciséis primeros lo hace al máximo, hasta de noche: la llave, el Cuchillo de Nen, el agua de la Copa… Yo bajaría las piedras y el agua, y dejaría al máximo las pantallas. Mientras, se quedan como están |
@@ -53,18 +56,31 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
 
-## 6. Que gane quien mejor usa el Nen
+## 6. Los instructores
 
-Cubrirse gana a pegar, el Ko gana a cubrirse y pegar gana al Ko. Todo, con cuentas, en **[`PROPUESTA-MAESTRIA.md`](PROPUESTA-MAESTRIA.md)**: basta leer los puntos 2, 4 y 7. El 2026-12-31 el autor contestó cuatro de las cinco. Falta esta.
+Contestadas casi todas el 2026-12-31. El repaso entero, con sus notas y sus fallos: **[`REVISION-INSTRUCTORES.md`](REVISION-INSTRUCTORES.md)**. Queda una, que es historia:
 
 | | Pregunta | Por defecto |
 |---|---|---|
-| **ME10** | ¿Bien unas 7 u 8 horas de pelea para dominar una técnica? Es una estimación | Sí, y se ajusta al jugarlo |
+| **IN4** | El Especialista no tiene a nadie en Avanzado, y el Emisor nadie suyo entre Leorio y Greed Island. ¿Quién? | Se queda como está. Al Emisor le ayuda Lanza de Sangre, que pasa a enseñarla Leorio |
+
+## 7. Las tres últimas tramas
+
+Los argumentos los confirmaste tú; esto son detalles que puse yo. **Ya están en el juego así, y no hace falta contestar**: solo dilo si quieres cambiar alguno.
+
+| Trama | Qué puse yo |
+|---|---|
+| **[Forajido](GUION-EL-NOMBRE.md)** | Quedarse el nombre da un golpe más al día; quemarlo, llevar siempre a los tres. Cuál compensa más está sin medir. A quien se lo queda le persigue alguien cada tres días |
+| **[Cazador de Tesoros](GUION-SIEMPRE-LLEGA-ANTES.md)** | Osvaldo era amigo de quien hizo las tumbas, y lo olvidó: lo que se encierra en la caja, se olvida. Se insinúa algo de renacer. El tercer trozo del mapa sale de los cofres de campamentos y sitios con guardia |
+| **[Médico](GUION-LA-MISMA-CUENTA.md)** | Lázaro era quien decía en la ventanilla que no quedaban camas. Para cerrarle la técnica, tiene que querer él. El remedio de la última página es «Quedarse». Y el Invierno: arder quema la mitad, y mojarse da hambre |
 
 ## Cerradas hace poco
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
+- ✅ **ME10** (2026-12-31): dominar una técnica base cuenta los usos bien hechos, con tres grados, y son unas 7 u 8 horas buscando solo esa. Se ajusta cuando se juegue.
+- ✅ **MO3** (2026-12-31): los ocho Hatsus que no enseñaba nadie pasan a ser la cuarta técnica de un instructor: Paso Relámpago (Killua), Cadena de Rayo (Silva), Nova de Escarcha (Hisoka), Tormenta de Golpeos (Biscuit), Campo de Llamas (Razor), Lanza de Sangre (Leorio), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging).
+- ✅ **IN1 a IN3** (2026-12-31): se arregla todo lo de [`REVISION-INSTRUCTORES.md`](REVISION-INSTRUCTORES.md), en dos PR: los fallos, con Illumi a 2.000 Jenny, y que se entienda antes de elegir.
 - ✅ **ME6 a ME9** (2026-12-31): entre personas **no** hay tope de media vida, y alguien muy superior puede tumbarte de un golpe. Con el Ko cargado el cuerpo se queda sin defensa, la parada vale contra enemigos corrientes, y solo cambian de postura los rivales de la propuesta.
 - ✅ **TR7** (2026-12-31): la tercera recompensa de una trama son 5 fichas de Gacha y un Vial de Aura Máxima, y 10 de afecto con tu pareja si ya hay vínculo.
 - ✅ **AN1–AN3, SH1–SH5, MO1, MO2 y ME1–ME5:** aprobado [`PROPUESTA-COMBATE-Y-MODULOS.md`](PROPUESTA-COMBATE-Y-MODULOS.md), en su orden. Las técnicas de *My Hero Academia* siguen apartadas.

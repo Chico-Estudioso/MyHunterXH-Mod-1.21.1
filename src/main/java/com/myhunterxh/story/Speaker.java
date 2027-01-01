@@ -63,6 +63,41 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         person("Kasimir", Cast.KASIMIR.actor(), false);
         person("Odile", Cast.ODILE.actor(), false);
         person("Nadir", Cast.NADIR.actor(), true);
+        person("Hugo", Cast.HUGO.actor(), true);
+        person("Nico", Cast.NICO.actor(), true);
+        person("Elvira", Cast.ELVIRA.actor(), true);
+        person("Nora", Cast.NORA.actor(), true);
+        person("Lila", Cast.LILA.actor(), true);
+        person("Clara", Cast.CLARA.actor(), true);
+        person("Julio", Cast.JULIO.actor(), true);
+        person("Baltasar", Cast.BALTASAR.actor(), true);
+        person("Dalia", Cast.DALIA.actor(), true);
+        person("Dalia Quill", Cast.DALIA_CARA.actor(), false); // con la cara al aire, con su nombre entero
+        person("Tino", Cast.TINO.actor(), false);
+        person("Magda", Cast.MAGDA.actor(), false);
+        person("Ovidio", Cast.OVIDIO.actor(), false);
+        person("Remedios", Cast.REMEDIOS.actor(), false);
+        person("Osvaldo", Cast.OSVALDO_HOY.actor(), true);
+        person("Temprano", Cast.TEMPRANO.actor(), false);
+        person("Simón", Cast.TEMPRANO.actor(), false); // el mismo, con su nombre
+        person("Leorio", "leorio", true);
+        person("Lázaro", Cast.LAZARO.actor(), false);
+        person("Mina", Cast.MINA.actor(), false);
+        person("Genaro", Cast.GENARO.actor(), false);
+        person("Tomasa", Cast.TOMASA.actor(), false);
+        person("Rita", Cast.RITA.actor(), false);
+        person("Celia", Cast.CELIA.actor(), false);
+        person("Bartolo", Cast.BARTOLO.actor(), false);
+        person("Pura", Cast.PURA.actor(), false);
+        person("Eusebio", Cast.EUSEBIO.actor(), false);
+        for (String guard : new String[] {"Guardia", "Guard"}) person(guard, Cast.GUARDIA.actor(), false);
+        for (String thief : new String[] {"Ladrón", "Thief"}) person(thief, Cast.LADRON.actor(), false);
+        for (String owner : new String[] {"Su dueño", "Its owner"}) person(owner, Cast.DUENO.actor(), false);
+        for (String chaser : new String[] {"Perseguidor", "Pursuer"}) person(chaser, Cast.PERSEGUIDOR.actor(), false);
+        for (String clerk : new String[] {"Funcionario", "Clerk"}) person(clerk, Cast.FUNCIONARIO.actor(), false);
+        for (String door : new String[] {"Su madre", "Her mother"}) KNOWN.put(door, new Known("", Kind.VOICE, false)); // habla desde el otro lado de la puerta
+        for (String fermin : new String[] {"Fermín", "Fermin"}) person(fermin, Cast.FERMIN.actor(), true);
+        for (String she : new String[] {"La voz", "The voice"}) KNOWN.put(she, new Known("", Kind.VOICE, true)); // solo se le ve al final
         for (String lia : new String[] {"Lía", "Lia"}) person(lia, Cast.LIA.actor(), false);
         for (String he : new String[] {"El 201", "The 201"}) person(he, Cast.NADIR.actor(), false);
         for (String alive : new String[] {"Superviviente", "Survivor"}) person(alive, Cast.TESTIGO.actor(), false);

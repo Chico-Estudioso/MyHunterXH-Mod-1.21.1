@@ -4,7 +4,7 @@ Los dos cuerpos están hechos y **salen en su combate** ([`DISENO-GIGANTES.md`](
 
 | | Modelo | Enemigo entero | Dónde sale | Lo que falta |
 |---|---|---|---|---|
-| **[Kolumflower](#kolumflower)** | 100 %, sin jugar 🔀 | 70 % | Sala del trono del Palacio, en Pórpora | La escena, frases, sonidos y botín. Las K1 a K3 de [`DECISIONES.md`](../DECISIONES.md#1-kolumflower-y-pilardeath) |
+| **[Kolumflower](#kolumflower)** | 100 %, sin jugar 🔀 | 70 % | Sala del trono del Palacio, en Pórpora | La escena, frases, sonidos y botín. Las K1 a K3 de [`DECISIONES.md`](../DECISIONES.md#1-kolumflower-pilardeath-y-la-voz) |
 | **[PilarDeath](#pilardeath)** | 100 %, sin jugar 🔀 | 65 % | Lo decide el autor (K4) | Lo mismo, y **el gesto con el que te hace renacer**: depende de la historia y no se ha inventado |
 
 *El porcentaje del modelo es lo que se hace en Blockbench; el del enemigo cuenta también lo que falta en el juego. Son cuentas a ojo.*
@@ -48,6 +48,8 @@ El hueso `hold` son **los pies** de quien lleva cogido. Está vacío: solo sirve
 | `swallow`, después | 0 | de 4,4 a 5,1, latiendo | de 4,3 a 5,0 |
 
 El hueso `heart` es el centro de la flor abierta, para poner ahí un objeto. En `stagger` está a unos 6 bloques de alto y 4,6 por delante.
+
+✅ **Resuelto (K1, 2027-01-01):** va delante del trono, en el suelo de la sala, así que la mano te coge a tu altura. Lo de abajo era el problema.
 
 ⚠️ **El trono está en alto.** El brazo te coge al nivel de sus raíces, a 5,75 bloques por delante, y el trono de la sala va sobre cinco escalones. Quien esté abajo, en el suelo de la sala, queda más lejos y más bajo que la mano: hay que acercarlo a `hold` durante el aviso, o bajar a Kolumflower del trono para pelear.
 
