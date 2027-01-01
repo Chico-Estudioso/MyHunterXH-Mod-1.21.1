@@ -202,7 +202,8 @@ public final class NenConfig {
     // Un mundo que se mueve
     public final ModConfigSpec.BooleanValue squadOn, groundOn;
     // --- La Caldera ---
-    public final ModConfigSpec.IntValue calderaSee, villageSee, pressEach, pressDaily, pressCoal, pressExtra, pressSave;
+    public final ModConfigSpec.DoubleValue tourneyHealth, tourneyDamage, tourneyTwin, tourneyOpen, tourneyHidden, tourneyHeal, tourneyGuard, tourneyFeathers, tourneyStone, tourneyPincer, tourneyBlow, tourneyDive;
+    public final ModConfigSpec.IntValue calderaSee, villageSee, tourneyWindow, tourneyOpenTicks, pressEach, pressDaily, pressCoal, pressExtra, pressSave;
     public final ModConfigSpec.DoubleValue calderaDrain, calderaBurst;
     public final ModConfigSpec.IntValue calderaCoal;
     public final ModConfigSpec.IntValue groundSee, groundLeash, groundFriend, groundFoe, groundGrace, groundAnger, groundFame;
@@ -1061,6 +1062,20 @@ public final class NenConfig {
 
         b.comment("Las aldeas escondidas de cada raza").push("village");
         villageSee = b.comment("Bloques desde la plaza a los que hay que acercarse para que aparezca su gente").defineInRange("appear_blocks", 80, 50, 200);
+        tourneyHealth = b.comment("Torneo: vida de cada rival, por la de alguien de un cartel igual de peligroso").defineInRange("rival_health", 2.6, 0.1, 100.0);
+        tourneyDamage = b.comment("Torneo: golpe de cada rival, por el de alguien de un cartel igual de peligroso").defineInRange("rival_damage", 1.0, 0.1, 100.0);
+        tourneyOpen = b.comment("Torneo: lo que se multiplica el golpe a quien se ha quedado sin defensa").defineInRange("open", 1.6, 1.0, 10.0);
+        tourneyOpenTicks = b.comment("Torneo: ticks que tarda en recomponerse").defineInRange("open_ticks", 70, 10, 1200);
+        tourneyStone = b.comment("Torneo: parte de la vida que quita un golpe avisado de los pequenos (0-1)").defineInRange("small_blow", 0.1, 0.0, 1.0);
+        tourneyHidden = b.comment("Quien se esconde: lo que le llega de un golpe a ciegas (0-1)").defineInRange("hidden", 0.35, 0.0, 1.0);
+        tourneyTwin = b.comment("Los gemelos: vida de cada uno, por la de quien pelea solo").defineInRange("twin_health", 0.6, 0.05, 10.0);
+        tourneyHeal = b.comment("Los gemelos: lo que le cura al otro lo que le quitas a uno (0-1)").defineInRange("twin_heals", 0.6, 0.0, 1.0);
+        tourneyWindow = b.comment("Los gemelos: ticks que hay para darle tambien al otro").defineInRange("twin_ticks", 40, 5, 400);
+        tourneyPincer = b.comment("Los gemelos: parte de la vida que quita cada linea de su golpe a dos (0-1)").defineInRange("twin_blow", 0.12, 0.0, 1.0);
+        tourneyGuard = b.comment("Quien no se mueve: lo que le llega de un golpe mientras se cubre (0-1)").defineInRange("guard", 0.35, 0.0, 1.0);
+        tourneyBlow = b.comment("Quien no se mueve: parte de la vida que quita su golpe (0-1)").defineInRange("big_blow", 0.25, 0.0, 1.0);
+        tourneyFeathers = b.comment("El de las plumas: lo que le llega de un golpe cuando pelea de frente (0-1)").defineInRange("feathers", 0.45, 0.0, 1.0);
+        tourneyDive = b.comment("El de las plumas: parte de la vida que quita al caer, si no le encuentras (0-1)").defineInRange("dive", 0.22, 0.0, 1.0);
         b.pop();
 
         b.comment("La Caldera: el pueblo de la montana y su Prensa").push("caldera");

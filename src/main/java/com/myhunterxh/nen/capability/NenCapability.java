@@ -118,6 +118,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     private final com.myhunterxh.fusion.FusionState fusion = new com.myhunterxh.fusion.FusionState();
     private final com.myhunterxh.robe.RobeState robe = new com.myhunterxh.robe.RobeState();
     private final com.myhunterxh.race.RaceState race = new com.myhunterxh.race.RaceState();
+    private final com.myhunterxh.village.VillageState village = new com.myhunterxh.village.VillageState();
     private final com.myhunterxh.nen.StarState stars = new com.myhunterxh.nen.StarState();
     private final com.myhunterxh.profession.ProfessionState profession = new com.myhunterxh.profession.ProfessionState();
     private final com.myhunterxh.coliseum.ColiseumPass coliseum = new com.myhunterxh.coliseum.ColiseumPass();
@@ -495,6 +496,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     @Override public String getFollowed() { return followed; }
     @Override public void setFollowed(String mission) { followed = mission; }
     @Override public com.myhunterxh.nameless.NamelessState nameless() { return nameless; }
+    @Override public com.myhunterxh.village.VillageState village() { return village; }
     @Override public com.myhunterxh.fusion.FusionState fusion() { return fusion; }
 
     @Override public String getIslandAnswer() { return islandAnswer; }
@@ -642,6 +644,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         this.fusion.copyFrom(other.fusion());
         this.robe.copyFrom(other.robe());
         this.race.copyFrom(other.race());
+        this.village.copyFrom(other.village());
         this.stars.copyFrom(other.stars());
         this.profession.copyFrom(other.profession());
         this.coliseum.copyFrom(other.coliseum());
@@ -823,6 +826,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         tag.put("prestige", prestige.save(provider));
         tag.put("expedition", expedition.save());
         tag.put("nameless", nameless.save());
+        tag.put("village", village.save());
         tag.put("fusion", fusion.save());
         tag.put("robe", robe.save());
         tag.put("race", race.save(provider));
@@ -1028,6 +1032,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         fusion.load(tag.getCompound("fusion"));
         robe.load(tag.getCompound("robe"));
         race.load(tag.getCompound("race"), provider);
+        village.load(tag.getCompound("village"));
         stars.load(tag.getCompound("stars"));
         profession.load(tag.getCompound("profession"));
         // Antes el Forajido ganaba un punto con cada enemigo: ahora valen diez veces más.

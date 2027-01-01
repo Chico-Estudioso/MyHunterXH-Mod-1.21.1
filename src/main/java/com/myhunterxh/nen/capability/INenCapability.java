@@ -436,6 +436,9 @@ public interface INenCapability {
     /** Lo que lleva hecho en el Sin Nombre. */
     com.myhunterxh.nameless.NamelessState nameless();
 
+    /** Lo que lleva hecho en la aldea de cada raza. */
+    com.myhunterxh.village.VillageState village();
+
     /** Con qué bestia de Nen se funde y cómo se llevan. */
     com.myhunterxh.fusion.FusionState fusion();
 

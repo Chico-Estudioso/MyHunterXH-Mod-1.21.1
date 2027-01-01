@@ -90,7 +90,12 @@ public final class NenCommand {
                 .then(Commands.literal("aldea")
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> village(ctx.getSource(), true))
-                        .then(Commands.literal("umbral").executes(ctx -> village(ctx.getSource(), false))))
+                        .then(Commands.literal("umbral").executes(ctx -> village(ctx.getSource(), false)))
+                        // combate <cuál>: con los anteriores ganados, y a la piedra
+                        .then(Commands.literal("combate").then(Commands.argument("cual", StringArgumentType.word())
+                                .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                        java.util.Arrays.stream(com.myhunterxh.village.Round.values()).map(com.myhunterxh.village.Round::id), b))
+                                .executes(ctx -> bout(ctx.getSource(), StringArgumentType.getString(ctx, "cual"))))))
                 // /hxh expedicion <distrito> [guarida|puerta|fin]  → con todo lo anterior hecho. «guarida», ya con los sellos o los recuerdos;
                 // «puerta», delante de una de la Segunda Muralla; «fin», con la Calamidad del distrito ya aguantada
                 .then(Commands.literal("expedicion")
@@ -395,6 +400,17 @@ public final class NenCommand {
         var home = com.myhunterxh.village.Villages.of(NenCapabilityProvider.get(player).race().race());
         com.myhunterxh.village.Villages.visit(player, home == null ? com.myhunterxh.dimension.continent.Hollow.HUMANA : home, inside);
         return 1;
+    }
+
+    /** Ese combate del torneo de su aldea. Para probar. */
+    private static int bout(CommandSourceStack source, String id) {
+        ServerPlayer player = source.getPlayer();
+        var round = com.myhunterxh.village.Round.byId(id);
+        if (player == null || round == null || village(source, true) == 0) return 0;
+        var home = com.myhunterxh.village.Villages.where(player);
+        if (home == null) return 0;
+        NenCapabilityProvider.get(player).village().set(home, round.ordinal());
+        return com.myhunterxh.village.Tourney.start(player, home) ? 1 : 0;
     }
 
     /** El tercer acto, o el cuarto, por el distrito que se pida. No quita nada de lo que ya se tuviera. Para probar. */

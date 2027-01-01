@@ -64,6 +64,11 @@ final class Village implements CastEntity.Part {
             Kin kin = Kin.byId(it.who());
             if (kin == null) continue;
             int which = met.merge(kin, 1, Integer::sum) - 1;
+            if (Tourney.isOut(home, kin)) { // está en la piedra, peleando
+                if (here[i] != null && !here[i].isRemoved()) here[i].discard();
+                here[i] = null;
+                continue;
+            }
             if (here[i] != null && !here[i].isRemoved()) continue;
             BlockPos at = Villages.at(home, it.x(), it.y(), it.z());
             if (level.isPositionEntityTicking(at)) here[i] = place(level, kin, which, at, it.yaw());
@@ -95,5 +100,6 @@ final class Village implements CastEntity.Part {
     public void talk(ServerPlayer p, CastEntity who) {
         who.getNavigation().stop();
         who.getLookControl().setLookAt(p, 60, 30);
+        if (who == one(Kin.ELDER)) Tourney.offer(p, home, who);
     }
 }

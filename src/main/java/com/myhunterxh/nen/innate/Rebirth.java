@@ -53,7 +53,7 @@ public final class Rebirth {
     private static final Set<String> KEPT = Set.of(
             // Quién es
             "nenType", "elementAffinity", "nenUnlocked", "examCompleted", "examPhase",
-            "race", "hunterClan", "personalityLeaning", "characterCreated", "hunterRole", "rolePrestige", "profession",
+            "race", "village", "hunterClan", "personalityLeaning", "characterCreated", "hunterRole", "rolePrestige", "profession",
             // Lo que ha visto y conseguido
             "bestiaryDiscovered", "completedAchievements", "renRecordTicks", "sparWins", "meditationXpTotal",
             "arenaFloor", "missionsCompleted", "ownedCards", "phoneContacts", "islandTraining", "hunt", "prestige", "expedition", "nameless", "robe", "fusion", "coliseum", "speech",

@@ -135,6 +135,7 @@ public final class Villages {
     @SubscribeEvent
     public static void onTick(final ServerTickEvent.Post event) {
         int now = event.getServer().getTickCount();
+        Tourney.tick(event.getServer());
         ServerLevel level = now % LOOK == 0 ? event.getServer().getLevel(Porpora.DIM) : null;
         if (level == null) return;
         for (ServerPlayer p : java.util.List.copyOf(level.players())) if (p.isAlive() && !p.isSpectator()) Threshold.tick(p, now % EVERY == 0);
@@ -159,10 +160,15 @@ public final class Villages {
     }
 
     @SubscribeEvent
-    public static void onLogout(final PlayerEvent.PlayerLoggedOutEvent event) { if (event.getEntity() instanceof ServerPlayer p) Threshold.forget(p); }
+    public static void onLogout(final PlayerEvent.PlayerLoggedOutEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer p)) return;
+        Threshold.forget(p);
+        Tourney.forget(p);
+    }
 
     @SubscribeEvent
     public static void onStopping(final ServerStoppingEvent event) {
+        Tourney.forgetAll();
         OPEN.values().forEach(Village::close);
         OPEN.clear();
         Threshold.forgetAll();
