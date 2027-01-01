@@ -214,7 +214,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     aún no se ha mirado (`ClinicState.view`). Lo que hace cada botón es de `Ward`, igual para la de cada día y para la de un capítulo, que hereda de `plot/cuenta/Infirmary`. Un pulso es una entrada en `Pulse` y se sigue con `PulseTrack`. Mirar las líneas `CONSULTA` y las fotos `trama-consulta*` y `gui-consulta*` de la CI. Para probar: `/hxh consulta [cuaderno]`.
 78. **Aldeas de cada raza** (`village/`, `docs/GUION-ORIGEN.md`): una nueva es una entrada en `Hollow` (dónde está y cómo es el terreno) y otra en `Site`, con su plano en `worldgen/site/` y su gente en `Kin.who`. Solo entra quien es de esa raza, y la puerta solo se ve con Gyo: todo lo dice `Villages.isWelcome`. El plano se recorre a pie en
     `SiteTests.village`, y en el mundo lo mira `VillageCheck`. Un rival del torneo es una entrada en `Round` y su clase, que hereda de `village/bout/Bout`: **tiene una sola regla, se nota mirando y se le puede ganar sin saberla**; sabiéndola tiene que costar bastante menos. **Nadie dice nada de la historia hasta que el autor confirme el guion.** Mirar las líneas `ALDEA` y `TORNEO` y las fotos
-    `edificio-aldea-*` y `gui-gente-*` de la CI. Para probar: `/hxh aldea [umbral]` y `/hxh aldea combate <cuál>`.
+    `aldea-*` y `gui-gente-*` de la CI. Para probar: `/hxh aldea [umbral]` y `/hxh aldea combate <cuál>`.
 
 ## Estado del proyecto (traspaso de sesión)
 
