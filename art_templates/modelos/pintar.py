@@ -14,6 +14,8 @@ from functools import lru_cache
 import numpy as np
 from PIL import Image
 
+import mariposa
+
 SCALE = 2  # píxeles por unidad: 32 por bloque
 RAMP = [46, 62, 80, 98, 116, 132, 147, 161, 174, 186, 197, 207, 217, 226, 234, 241, 247, 252, 255]
 
@@ -136,6 +138,16 @@ def ringed(cube, p):
     x, y = (abs(p[k] / cube["size"][k] * 2 - 1) for k in (a, b))
     r = max(x, y, (x + y) * 0.73)  # de ocho lados: redondo, pero de cubos
     return any(i <= r <= j for i, j in cube["opt"].get("rings", [[0.74, 0.98]]))
+
+
+def zigzag(cube, face, p):
+    """La franja de un pantalón de deporte: opt.band por dentro, un ribete en dientes de sierra de opt.line y, fuera, su propio color."""
+    opt, (w, h, d) = cube["opt"], cube["size"]
+    if AXIS[face] == 1:
+        return opt["paint"]
+    off = abs(p[2] - d / 2) if AXIS[face] == 0 else d / 2
+    reach = d * 0.27 + abs((p[1] / opt.get("tooth", 3.6)) % 1 - 0.5) * 3.4
+    return opt["band"] if off < reach - 1 else opt["line"] if off < reach else opt["paint"]
 
 
 def tone(cube, face, p, s, t):
@@ -372,12 +384,17 @@ def tone(cube, face, p, s, t):
         a, b = p[0] + p[2] * 0.7, p[1]
         curl = math.sin(a * 0.9 + 2.2 * math.sin(b * 0.55 + noise(name) * 6)) * math.cos(b * 0.8 + 1.3 * math.sin(a * 0.5))
         v = 0.44 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + (0.17 if curl > 0.45 else 0.07 if curl > 0.1 else -0.10 if curl < -0.6 else 0.0) + 0.07 * (p[1] / h - 0.5) + 0.05 * (n - 0.5)
-    elif mat == "cloth":  # tela: pliegues que caen, con su sombra, y un pespunte cerca del bajo
+    elif mat in ("cloth", "zigzag"):  # tela: pliegues que caen, con su sombra, y un pespunte cerca del bajo. zigzag, la misma con una franja: ver zigzag()
         fold = p[2] if axis == 0 else p[0]
         k = [0.06, 0.02, -0.04, -0.13, 0.0, 0.05, -0.02][int(fold * 1.3 + noise(name) * 7) % 7]
         v = 0.62 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + (k if axis != 1 else 0.0) + 0.10 * (p[1] / h - 0.5)
         if axis != 1 and h >= 5 and 0.9 < p[1] < 1.6 and int(fold * SCALE) % 4 < 2:
             v += 0.16
+    elif mat == "stripe":  # tela a rayas de arriba abajo: una oscura cada tres píxeles, contadas desde el centro para que casen por los dos lados
+        c = (p[2] - d / 2 if axis == 0 else p[0] - w / 2)
+        v = 0.70 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + (0.10 * (p[1] / h - 0.5) if axis != 1 else 0.0)
+        if axis != 1 and math.floor(c + 0.5) % 3 == 0:
+            v -= 0.30
     elif mat == "mosaic":  # piel de serpiente rota en trozos: cada uno de un tono, y entre medias venas negras que no siguen ninguna fila
         cell, near, gap = facets(cube, flat(p, face), 5.6 * opt.get("big", 1))
         v = 0.74 + opt.get("shade", 0.0) + LIGHT[face] * 1.0 + 0.16 * (noise(name, "trozo", *cell) - 0.5) + 0.04 * (n - 0.5)
@@ -421,6 +438,14 @@ def tone(cube, face, p, s, t):
                 v += 0.09 * (p[1] > h - 1) - 0.09 * (p[1] < 1 and h > 3) + 0.05 * (u < 0.6)
         elif min(w, h) > 2 and gap < 0.28 and noise(name, "grieta", *cell) > 0.72:
             v -= 0.22
+    elif mat == "husk":  # caparazón: liso y redondo, más oscuro por los lados y por abajo, con un brillo largo a un lado y el canto de arriba claro
+        side, wide = (p[0], w) if axis != 0 else (p[2], d)
+        u, up = side / wide, (p[1] / h if axis != 1 else p[2] / d)
+        v = 0.55 + opt.get("shade", 0.0) + LIGHT[face] * 1.4 - 0.20 * (2 * abs(u - 0.5)) ** 2
+        if axis != 1:
+            v += 0.10 * (up - 0.5) + (0.10 if p[1] > h - 0.5 else -0.10 if p[1] < 0.5 and h > 2 else 0.0)
+        if wide > 2 and 0.20 < u < 0.42 and (0.22 < up < 0.90 or h <= 3):
+            v += 0.20 if 0.26 < u < 0.38 or wide < 5 else 0.10
     elif mat == "light":  # aura prieta y lisa: sin marcar los cantos
         v = 0.66 + opt.get("shade", 0.0) + LIGHT[face] * 1.1 + 0.10 * (p[1] / h - 0.5) + (0.07 if noise(name, "veta", int(p[0]), int(p[1] + p[2] * 0.5)) > 0.8 else 0.0)
     elif mat == "ice":  # hielo: caras lisas de dos tonos, cantos casi blancos y un brillo en diagonal
@@ -491,7 +516,7 @@ def colour(model, art, glow, owner):
     for y, x in zip(*np.nonzero(art[..., 3])):
         art[y, x, :3] = dye(paint[owner[y, x]], int(art[y, x, 0]))
         if glow[y, x, 3]:
-            glow[y, x, :3] = dye(paint["glow"], int(glow[y, x, 0]))
+            glow[y, x, :3] = dye(paint[owner[y, x] if owner[y, x].startswith("wing_") else "glow"], int(glow[y, x, 0]))  # las alas dan luz de su color
             art[y, x, :3] = glow[y, x, :3] if glow[y, x, 3] > 200 else art[y, x, :3]
 
 
@@ -523,7 +548,8 @@ def main():
     test = len(sys.argv) > 3 and sys.argv[3] == "prueba"
     W, H = (v * SCALE for v in model["tex"])
     kinds = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tipos.json"), encoding="utf8"))["modelos"]
-    shine = GLOW if kinds.get(model["id"], "hatsu").startswith("hatsu") else ALIVE
+    kind = kinds.get(model["id"], "hatsu")
+    shine = GLOW if kind.startswith("hatsu") else {} if kind in ("jefe", "jefe_grande") else ALIVE  # en una persona, ni la ropa ni los dientes dan luz: solo lo que lleve glow
     art = np.zeros((H, W, 4), np.uint8)
     glow = np.zeros((H, W, 4), np.uint8)
     taken = np.zeros((H, W), bool)
@@ -547,6 +573,15 @@ def main():
                     if test:
                         art[y, x] = [int(p[0] * 40) % 256, int(p[1] * 25) % 256, int(p[2] * 14) % 256, 255] if (int(p[0]) + int(p[1]) + int(p[2])) % 2 else [255, 255, 255, 255]
                         continue
+                    if cube["mat"] == "butterfly":  # un ala de mariposa: cada píxel dice su color, no solo su tono
+                        seen = mariposa.wing(cube, face, p)
+                        if seen:
+                            k, owner[y, x] = quantize(seen[0]), seen[1]
+                            art[y, x] = (k, k, k, 255)
+                            glow[y, x] = (k, k, k, seen[2]) if seen[2] else 0
+                        continue
+                    if cube["mat"] == "zigzag":
+                        owner[y, x] = zigzag(cube, face, p)
                     k = quantize(tone(cube, face, p, s, t))
                     art[y, x] = (k, k, k, 255)
                     if cube["mat"] == "smoke" and edge(p, cube["size"], AXIS[face]) < 0.8 and noise(cube["name"], face, "hueco", x, y) < 0.42:

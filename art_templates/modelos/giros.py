@@ -12,6 +12,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 ASSETS = [REPO / "src/main/resources/assets/myhunterxh", REPO / "build/modelos/plantillas"]  # lo que no va al juego se queda en build/
 QUERIDAS = {("kukulkan", "cast", "body"), ("kukulkan", "rush", "body"), ("kukulkan", "rush_wind", "body"), ("nen_orb", "spin", "orb"), ("tizne", "cast", "spin")}
+SUELTOS = {("razor_body", "ball"), ("razor_body", "ball_2")}  # lo que rueda porque es un balón: en cualquier gesto
 STEPS = 24
 
 
@@ -57,7 +58,7 @@ def main(only):
                 looked += 1
                 r, keys = rest.get(bone, [0, 0, 0]), moments(track)
                 for (t0, p), (t1, q) in zip(keys, keys[1:]):
-                    if t1 - t0 < 0.002 or (name, anim, bone) in QUERIDAS:
+                    if t1 - t0 < 0.002 or (name, anim, bone) in QUERIDAS or (name, bone) in SUELTOS:
                         continue
                     way = [matrix([r[i] + p[i] + (q[i] - p[i]) * k / STEPS for i in range(3)]) for k in range(STEPS + 1)]
                     far, road = apart(way[0], way[-1]), sum(apart(x, y) for x, y in zip(way, way[1:]))

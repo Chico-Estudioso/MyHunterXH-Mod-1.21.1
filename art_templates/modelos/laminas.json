@@ -204,6 +204,18 @@
     "animaciones": [{ "id": "idle", "texto": "idle", "giro": 60 }, { "id": "walk", "texto": "walk, desde arriba", "giro": 0, "picado": 70 }, { "id": "attack", "texto": "attack", "tiempos": [0, 0.16, 0.3, 0.36, 0.42, 0.48, 0.6, 0.85] }, { "id": "cast", "texto": "cast", "giro": 40 },
       { "id": "rush", "texto": "rush", "tiempos": [0, 0.07, 0.15, 0.22, 0.3, 0.37, 1.34, 1.43] }, { "id": "fuse", "texto": "fuse", "tiempos": [0, 0.22, 0.42, 0.6, 0.74, 0.84, 0.92, 0.98] }]
   },
+  "jefe_persona": {
+    "titulo": "Plantilla: jefe con codos, rodillas y dedos", "propio": true, "centro": [0, 32, 0], "alto": 5.2, "alto_animacion": 5.4, "giro": 35, "jugador": [0, 0, 1.875], "al_lado": 46,
+    "animaciones": [
+      {"id": "walk", "texto": "walk", "giro": 70},
+      {"id": "wind_jab", "texto": "wind_jab: el ataque de muestra, el aviso", "tiempos": [0, 0.13, 0.26, 0.39, 0.52, 0.65]},
+      {"id": "hit_jab", "texto": "hit_jab: el golpe", "tiempos": [0, 0.04, 0.08, 0.16, 0.24, 0.36, 0.48, 0.58]},
+      {"id": "death", "texto": "death, de gestos_jefe.js", "tiempos": [0, 0.3, 0.6, 0.9, 1.15, 1.3, 1.7, 2.4]},
+      {"id": "phase2", "texto": "phase2, de gestos_jefe.js", "tiempos": [0, 0.3, 0.5, 0.62, 0.75, 0.95, 1.2, 1.5]},
+      {"id": "talk_both", "texto": "talk_both y sit, de gestos_jefe.js", "tiempos": [0, 0.4, 0.9, 1.4]},
+      {"id": "sit", "texto": "sit", "tiempos": [0, 1.5, 3, 4.5]}
+    ]
+  },
   "humanoide": {
     "titulo": "Plantilla: personaje y jefe", "centro": [-4, 16, 0], "alto": 3.0, "alto_animacion": 2.8, "jugador": [-26, 0],
     "animaciones": [{ "id": "idle", "texto": "idle", "giro": 35 }, { "id": "walk", "texto": "walk" }, { "id": "attack", "texto": "attack", "giro": 50 }, { "id": "wind_slam", "texto": "wind_slam", "giro": 50 }, { "id": "hit_slam", "texto": "hit_slam", "giro": 50 },
@@ -304,6 +316,32 @@
       { "id": "sink", "texto": "sink: se marchita, se enrosca y se la traga el suelo (0,5 s)", "tiempos": [0, 0.1, 0.2, 0.28, 0.35, 0.4, 0.45, 0.5], "centro": [0, 17, 0] }
     ]
   },
+  "uvogin_body": {
+    "titulo": "Uvogin (en el juego, a 1,25 de este tamaño)", "propio": true, "centro": [0, 45, 0], "alto": 6.8, "alto_animacion": 7.4, "giro": 35, "jugador": [0, 0, 1.875], "al_lado": 62,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: respira con los hombros, aprieta el puño y mira a un lado y a otro", "tiempos": [0, 0.6, 1.2, 1.7, 2.1, 2.9, 3.4, 3.9]},
+      {"id": "walk", "texto": "walk: zancada larga, y el peso cae en cada pie", "tiempos": [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05], "giro": 70},
+      {"id": "wind_uvogin_strike", "texto": "wind_uvogin_strike (Puñetazo): el aviso, 15 tics", "tiempos": [0.0, 0.15, 0.3, 0.45, 0.6, 0.75], "giro": 40},
+      {"id": "hit_uvogin_strike", "texto": "hit_uvogin_strike: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.36, 0.54, 0.72, 0.88], "giro": 60},
+      {"id": "wind_big_bang", "texto": "wind_big_bang (Big Bang Impact): el aviso, 32 tics", "tiempos": [0.0, 0.32, 0.64, 0.96, 1.28, 1.6], "giro": 40},
+      {"id": "hit_big_bang", "texto": "hit_big_bang: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.68, 1.02, 1.36, 1.67], "giro": 60},
+      {"id": "wind_bull_charge", "texto": "wind_bull_charge (Embestida): el aviso, 22 tics", "tiempos": [0.0, 0.22, 0.44, 0.66, 0.88, 1.1], "giro": 40},
+      {"id": "hit_bull_charge", "texto": "hit_bull_charge: se repite hasta que choca", "tiempos": [0.0, 0.06, 0.12, 0.19, 0.25, 0.31, 0.38, 0.44], "giro": 60},
+      {"id": "wind_boulder", "texto": "wind_boulder (Pedrada): el aviso, 22 tics", "tiempos": [0.0, 0.22, 0.44, 0.66, 0.88, 1.1], "giro": 40},
+      {"id": "hit_boulder", "texto": "hit_boulder: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.44, 0.66, 0.88, 1.08], "giro": 60},
+      {"id": "wind_roar", "texto": "wind_roar (Rugido): el aviso, 28 tics", "tiempos": [0.0, 0.28, 0.56, 0.84, 1.12, 1.4], "giro": 40},
+      {"id": "hit_roar", "texto": "hit_roar: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.48, 0.72, 0.96, 1.18], "giro": 60},
+      {"id": "wind_double_ring", "texto": "wind_double_ring (Doble sacudida): el aviso, 24 tics", "tiempos": [0.0, 0.24, 0.48, 0.72, 0.96, 1.2], "giro": 40},
+      {"id": "hit_double_ring", "texto": "hit_double_ring: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.6, 0.9, 1.2, 1.47], "giro": 60},
+      {"id": "stagger", "texto": "stagger: hinca la rodilla, sacude la cabeza y se levanta", "tiempos": [0, 0.2, 0.5, 1, 1.6, 2, 2.3, 2.6], "giro": 30},
+      {"id": "phase2", "texto": "phase2: a mitad de combate. Se encoge y revienta (0,6 s)", "tiempos": [0, 0.3, 0.5, 0.62, 0.75, 0.95, 1.2, 1.5], "giro": 30},
+      {"id": "death", "texto": "death: recula, quiere volver y la rodilla no le aguanta. Se queda respirando, como en kneel", "tiempos": [0, 0.3, 0.6, 0.9, 1.15, 1.3, 1.7, 2.4], "giro": 30},
+      {"id": "cast", "texto": "cast: choca los puños", "tiempos": [0, 0.2, 0.4, 0.5, 0.6, 0.7, 0.85, 1], "giro": 30},
+      {"id": "greet", "texto": "greet: dos puñetazos en el pecho", "tiempos": [0, 0.2, 0.4, 0.7, 0.9, 1.1, 1.3, 1.5], "giro": 30},
+      {"id": "talk_both", "texto": "talk_both: se encoge de hombros", "tiempos": [0, 0.3, 0.6, 0.9, 1.2, 1.7], "giro": 30},
+      {"id": "sit", "texto": "sit: con la mano detrás y el brazo en la rodilla", "tiempos": [0, 1.5, 3, 4.5], "giro": 30}
+    ]
+  },
   "tizne": {
     "titulo": "Tizne, el martillo (en el juego, al doble de este tamaño)", "propio": true, "centro": [-2, 56, -8], "alto": 7.6, "alto_animacion": 9.4, "giro": 40, "jugador": [-44, -20],
     "animaciones": [
@@ -344,6 +382,173 @@
       { "id": "phase2", "texto": "phase2: se le saltan las costuras y se abre el pecho", "tiempos": [0, 0.4, 0.6, 0.75, 0.88, 1.35, 1.85, 2.4] },
       { "id": "stagger", "texto": "stagger: se le va la luz y se queda colgando de las vendas, con el pecho a la vista (tics 10 a 46)", "tiempos": [0, 0.14, 0.35, 0.55, 0.95, 1.6, 2.5, 2.9] },
       { "id": "death", "texto": "death: la última puntada, corta el hilo, se recoge dentro y el pilar se cierra", "tiempos": [0, 0.5, 1.2, 1.45, 2.2, 2.8, 3.5, 4.4] }
+    ]
+  },
+  "meruem_body": {
+    "titulo": "Meruem", "propio": true, "centro": [0, 34, 0], "alto": 5.8, "alto_animacion": 5.6, "giro": 35, "jugador": [0, 0, 1.875], "al_lado": 50,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: quieto, con la barbilla alta; abre y cierra una mano, y la cola va a su aire", "tiempos": [0, 0.6, 1.2, 1.7, 2.1, 2.9, 3.4, 3.9]},
+      {"id": "walk", "texto": "walk: sin prisa y casi sin mover los brazos", "tiempos": [0, 0.14, 0.28, 0.42, 0.55, 0.69, 0.83, 0.97], "giro": 70},
+      {"id": "wind_meruem_strike", "texto": "wind_meruem_strike (Golpe del Rey): el aviso, 13 tics", "tiempos": [0.0, 0.13, 0.26, 0.39, 0.52, 0.65], "giro": 40},
+      {"id": "hit_meruem_strike", "texto": "hit_meruem_strike: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.24, 0.36, 0.48, 0.59], "giro": 60},
+      {"id": "wind_tail_sweep", "texto": "wind_tail_sweep (Barrido de cola): el aviso, 21 tics", "tiempos": [0.0, 0.21, 0.42, 0.63, 0.84, 1.05], "giro": 40},
+      {"id": "hit_tail_sweep", "texto": "hit_tail_sweep: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.44, 0.66, 0.88, 1.08], "giro": 60},
+      {"id": "wind_royal_dash", "texto": "wind_royal_dash (Acometida): el aviso, 13 tics", "tiempos": [0.0, 0.13, 0.26, 0.39, 0.52, 0.65], "giro": 40},
+      {"id": "hit_royal_dash", "texto": "hit_royal_dash: se repite hasta que choca", "tiempos": [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35], "giro": 60},
+      {"id": "wind_aura_beam", "texto": "wind_aura_beam (Rayo de aura): el aviso, 28 tics", "tiempos": [0.0, 0.28, 0.56, 0.84, 1.12, 1.4], "giro": 40},
+      {"id": "hit_aura_beam", "texto": "hit_aura_beam: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.52, 0.78, 1.04, 1.27], "giro": 60},
+      {"id": "wind_drain", "texto": "wind_drain (Devorar aura): el aviso, 30 tics", "tiempos": [0.0, 0.3, 0.6, 0.9, 1.2, 1.5], "giro": 40},
+      {"id": "hit_drain", "texto": "hit_drain: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.44, 0.66, 0.88, 1.08], "giro": 60},
+      {"id": "wind_gungi", "texto": "wind_gungi (Gungi): el aviso, 32 tics", "tiempos": [0.0, 0.32, 0.64, 0.96, 1.28, 1.6], "giro": 40},
+      {"id": "hit_gungi", "texto": "hit_gungi: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.64, 0.96, 1.28, 1.57], "giro": 60},
+      {"id": "wind_supernova", "texto": "wind_supernova (Toda su aura: ¡acércate!): el aviso, 42 tics", "tiempos": [0.0, 0.42, 0.84, 1.26, 1.68, 2.1], "giro": 40},
+      {"id": "hit_supernova", "texto": "hit_supernova: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.8, 1.2, 1.6, 1.96], "giro": 60},
+      {"id": "attack", "texto": "attack: un aguijonazo por encima del hombro", "tiempos": [0, 0.08, 0.12, 0.16, 0.22, 0.3, 0.42, 0.55], "giro": 60},
+      {"id": "stagger", "texto": "stagger: hinca la rodilla, sacude la cabeza y se levanta", "tiempos": [0, 0.2, 0.5, 1, 1.6, 2, 2.3, 2.6], "giro": 30},
+      {"id": "phase2", "texto": "phase2: se tapa la cara con la mano y la aparta de un manotazo (0,6 s)", "tiempos": [0, 0.3, 0.5, 0.62, 0.75, 0.95, 1.2, 1.5], "giro": 30},
+      {"id": "death", "texto": "death: recula, quiere volver y la rodilla no le aguanta. Se queda respirando, como en kneel", "tiempos": [0, 0.3, 0.6, 0.9, 1.15, 1.3, 1.7, 2.4], "giro": 30},
+      {"id": "cast", "texto": "cast: te señala con un dedo", "tiempos": [0, 0.2, 0.4, 0.5, 0.6, 0.7, 0.85, 1], "giro": 30},
+      {"id": "greet", "texto": "greet: no se inclina; te llama con un dedo", "tiempos": [0, 0.2, 0.35, 0.52, 0.7, 0.88, 1.1, 1.4], "giro": 30},
+      {"id": "sit", "texto": "sit: una rodilla arriba y la mano en la barbilla", "tiempos": [0, 1.5, 3, 4.5], "giro": 30}
+    ]
+  },
+  "neferpitou_body": {
+    "titulo": "Neferpitou", "propio": true, "centro": [0, 33, 4], "alto": 5.2, "alto_animacion": 5.8, "giro": 40, "jugador": [0, 0, 1.875], "al_lado": 46,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: la cola a su aire; oye algo, se gira una oreja y luego la cabeza", "tiempos": [0, 0.62, 1.42, 1.7, 2.3, 2.7, 3, 3.6], "giro": 25},
+      {"id": "walk", "texto": "walk: ligero, de puntillas y moviendo la cadera", "tiempos": [0, 0.11, 0.22, 0.34, 0.45, 0.56, 0.67, 0.79], "giro": 60},
+      {"id": "wind_pitou_claw", "texto": "wind_pitou_claw (Zarpazo): el aviso, 11 tics", "tiempos": [0.0, 0.11, 0.22, 0.33, 0.44, 0.55], "giro": 40},
+      {"id": "hit_pitou_claw", "texto": "hit_pitou_claw: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.22, 0.33, 0.44, 0.54], "giro": 60},
+      {"id": "wind_pounce", "texto": "wind_pounce (Salto): el aviso, 13 tics", "tiempos": [0.0, 0.13, 0.26, 0.39, 0.52, 0.65], "giro": 40},
+      {"id": "hit_pounce", "texto": "hit_pounce: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.46, 0.69, 0.92, 1.13], "giro": 60},
+      {"id": "wind_flurry", "texto": "wind_flurry (Zarpazos en cadena): el aviso, 10 tics", "tiempos": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5], "giro": 40},
+      {"id": "hit_flurry", "texto": "hit_flurry: se repite cada 18 tics: una garra y luego la otra", "tiempos": [0.0, 0.11, 0.23, 0.34, 0.45, 0.56, 0.68, 0.79], "giro": 60},
+      {"id": "wind_tail", "texto": "wind_tail (Coletazo): el aviso, 20 tics", "tiempos": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0], "giro": 40},
+      {"id": "hit_tail", "texto": "hit_tail: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.4, 0.6, 0.8, 0.98], "giro": 60},
+      {"id": "wind_doctor_blythe", "texto": "wind_doctor_blythe (Doctor Blythe): el aviso, 14 tics", "tiempos": [0.0, 0.14, 0.28, 0.42, 0.56, 0.7], "giro": 40},
+      {"id": "hit_doctor_blythe", "texto": "hit_doctor_blythe: se repite hasta que le pegan o acaba de curarse", "tiempos": [0.0, 0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1], "giro": 60},
+      {"id": "phase2", "texto": "phase2 (Terpsícora): se le aflojan los brazos y unos hilos lo levantan de un tirón, en el tic 12", "tiempos": [0, 0.36, 0.52, 0.6, 0.78, 0.9, 1.1, 1.26], "giro": 25},
+      {"id": "idle_dance", "texto": "idle_dance: quieto en la última fase, medio colgado; cada poco, un hilo tira de algo", "tiempos": [0, 0.45, 0.58, 1.1, 1.6, 1.68, 2.2, 2.7], "giro": 25},
+      {"id": "attack", "texto": "attack: un zarpazo con la izquierda, sin mover los pies", "tiempos": [0, 0.08, 0.12, 0.16, 0.22, 0.3, 0.42, 0.55], "giro": 30},
+      {"id": "cast", "texto": "cast: levanta una mano y mueve los dedos, como quien lleva una marioneta", "tiempos": [0, 0.26, 0.42, 0.5, 0.6, 0.7, 0.85, 1], "giro": 25},
+      {"id": "greet", "texto": "greet: saluda con la mano como una pata y ladea la cabeza", "tiempos": [0, 0.2, 0.32, 0.5, 0.68, 0.86, 1.1, 1.4], "giro": 25},
+      {"id": "sit", "texto": "sit: en cuclillas, como un gato", "tiempos": [0, 1.4, 2.2, 3.4, 3.62, 5], "giro": 30},
+      {"id": "stagger", "texto": "stagger: hinca la rodilla, sacude la cabeza y se levanta", "tiempos": [0, 0.2, 0.5, 1, 1.6, 2, 2.3, 2.6], "giro": 30},
+      {"id": "death", "texto": "death: no muere; se queda respirando, como en kneel", "tiempos": [0, 0.3, 0.6, 0.9, 1.15, 1.3, 1.7, 2.4], "giro": 30}
+    ]
+  },
+  "pouf_body": {
+    "titulo": "Pouf", "propio": true, "centro": [0, 40, 2], "alto": 5.2, "alto_animacion": 6.8, "giro": 40, "jugador": [0, 0, 1.875], "al_lado": 62,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: la mano en el corazón y las alas plegadas; suspira, y se entreabren", "tiempos": [0, 0.8, 1.6, 2, 2.3, 2.6, 3.1, 4], "giro": 25},
+      {"id": "walk", "texto": "walk: pasos largos, la espalda recta y una mano por delante", "tiempos": [0, 0.14, 0.28, 0.41, 0.55, 0.69, 0.83, 0.96], "giro": 60},
+      {"id": "wind_pouf_strike", "texto": "wind_pouf_strike (Bofetada): el aviso, 13 tics", "tiempos": [0.0, 0.13, 0.26, 0.39, 0.52, 0.65], "giro": 40},
+      {"id": "hit_pouf_strike", "texto": "hit_pouf_strike: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.24, 0.36, 0.48, 0.59], "giro": 60},
+      {"id": "wind_pollen", "texto": "wind_pollen (Polen): el aviso, 22 tics", "tiempos": [0.0, 0.22, 0.44, 0.66, 0.88, 1.1], "giro": 40},
+      {"id": "hit_pollen", "texto": "hit_pollen: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.56, 0.84, 1.12, 1.37], "giro": 60},
+      {"id": "wind_hidden_pollen", "texto": "wind_hidden_pollen (Polen escondido): el aviso, 14 tics", "tiempos": [0.0, 0.14, 0.28, 0.42, 0.56, 0.7], "giro": 40},
+      {"id": "hit_hidden_pollen", "texto": "hit_hidden_pollen: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.48, 0.72, 0.96, 1.18], "giro": 60},
+      {"id": "wind_scales", "texto": "wind_scales (Escamas): el aviso, 14 tics", "tiempos": [0.0, 0.14, 0.28, 0.42, 0.56, 0.7], "giro": 40},
+      {"id": "hit_scales", "texto": "hit_scales: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.6, 0.9, 1.2, 1.47], "giro": 60},
+      {"id": "wind_read_stance", "texto": "wind_read_stance (Te está leyendo): el aviso, 18 tics", "tiempos": [0.0, 0.18, 0.36, 0.54, 0.72, 0.9], "giro": 40},
+      {"id": "hit_read_stance", "texto": "hit_read_stance: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.44, 0.66, 0.88, 1.08], "giro": 60},
+      {"id": "wind_decoys", "texto": "wind_decoys (Copias): el aviso, 14 tics", "tiempos": [0.0, 0.14, 0.28, 0.42, 0.56, 0.7], "giro": 40},
+      {"id": "hit_decoys", "texto": "hit_decoys: el golpe", "tiempos": [0, 0.05, 0.12, 0.2, 0.56, 0.84, 1.12, 1.37], "giro": 60},
+      {"id": "hit_scales_long", "texto": "hit_scales_long: las Escamas desde la segunda fase, seis sacudidas en vez de tres", "tiempos": [0, 0.06, 0.36, 0.66, 0.96, 1.26, 1.56, 2], "giro": 40},
+      {"id": "phase2", "texto": "phase2: se tapa la cara, llora, y las alas revientan abiertas en el tic 12", "tiempos": [0, 0.34, 0.52, 0.58, 0.64, 0.82, 1.12, 1.4], "giro": 25},
+      {"id": "attack", "texto": "attack: aparta con el dorso de la izquierda, sin mirar", "tiempos": [0, 0.08, 0.12, 0.16, 0.22, 0.3, 0.42, 0.55], "giro": 30},
+      {"id": "cast", "texto": "cast: sopla algo de la palma de la mano", "tiempos": [0, 0.2, 0.3, 0.42, 0.5, 0.65, 0.8, 1], "giro": 30},
+      {"id": "greet", "texto": "greet: la reverencia entera", "tiempos": [0, 0.15, 0.3, 0.5, 0.7, 0.95, 1.2, 1.4], "giro": 40},
+      {"id": "sit", "texto": "sit: las piernas cruzadas y la barbilla en el dorso de la mano", "tiempos": [0, 1.5, 3, 4.4], "giro": 30},
+      {"id": "stagger", "texto": "stagger: hinca la rodilla, sacude la cabeza y se levanta", "tiempos": [0, 0.2, 0.5, 1, 1.6, 2, 2.3, 2.6], "giro": 30},
+      {"id": "death", "texto": "death: no muere; se queda respirando, como en kneel", "tiempos": [0, 0.3, 0.6, 0.9, 1.15, 1.3, 1.7, 2.4], "giro": 30}
+    ]
+  },
+  "razor_body": {
+    "titulo": "Razor", "color": "FF7A2A", "propio": true, "centro": [0, 38, 0], "alto": 5.6, "alto_animacion": 7.4, "giro": 38, "jugador": [0, 0, 1.875], "al_lado": 52,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: con los ojos cerrados, echa el balón al aire y lo recoge sin mirar", "tiempos": [0, 1, 1.75, 1.95, 2.15, 2.35, 2.6, 2.95], "giro": 30},
+      {"id": "walk", "texto": "walk: pasos largos, con el balón saltándole en la palma", "tiempos": [0, 0.13, 0.26, 0.39, 0.52, 0.65, 0.78, 0.92], "giro": 40},
+      {"id": "wind_razor_shove", "texto": "wind_razor_shove (Empujón): el aviso, 14 tics", "tiempos": [0.0, 0.14, 0.28, 0.42, 0.56, 0.7], "giro": 40},
+      {"id": "hit_razor_shove", "texto": "hit_razor_shove: un pase de pecho sin soltar el balón", "tiempos": [0, 0.05, 0.12, 0.2, 0.32, 0.48, 0.64, 0.78], "giro": 60},
+      {"id": "wind_serve", "texto": "wind_serve (Saque): el aviso, 22 tics", "tiempos": [0.0, 0.22, 0.44, 0.66, 0.88, 1.1], "giro": 40},
+      {"id": "hit_serve", "texto": "hit_serve: le pega en lo más alto; el balón sale en ese instante y se le vuelve a formar en la mano", "tiempos": [0, 0.05, 0.12, 0.2, 0.56, 0.84, 1.12, 1.37], "giro": 60},
+      {"id": "wind_double_serve", "texto": "wind_double_serve (Doble saque): el aviso, 22 tics", "tiempos": [0.0, 0.22, 0.44, 0.66, 0.88, 1.1], "giro": 40},
+      {"id": "hit_double_serve", "texto": "hit_double_serve: con otro balón en la zurda; en cuanto cae lo lanza, y el segundo golpe es a los 18 tics justos", "tiempos": [0, 0.05, 0.12, 0.2, 0.88, 1.32, 1.76, 2.16], "giro": 60},
+      {"id": "wind_spike", "texto": "wind_spike (Remate): el aviso, 18 tics", "tiempos": [0.0, 0.18, 0.36, 0.54, 0.72, 0.9], "giro": 40},
+      {"id": "hit_spike", "texto": "hit_spike: lo estrella contra el suelo; el salto de verdad lo pone el juego", "tiempos": [0, 0.05, 0.12, 0.2, 0.52, 0.78, 1.04, 1.27], "giro": 60},
+      {"id": "wind_ball_rain", "texto": "wind_ball_rain (Lluvia de balones): el aviso, 14 tics", "tiempos": [0.0, 0.14, 0.28, 0.42, 0.56, 0.7], "giro": 40},
+      {"id": "hit_ball_rain", "texto": "hit_ball_rain: uno al cielo con las dos manos y cinco más, uno cada 5 tics", "tiempos": [0, 0.05, 0.12, 0.2, 0.84, 1.26, 1.68, 2.06], "giro": 60},
+      {"id": "idle_rally", "texto": "idle_rally y hit_return: mientras el balón va y viene, lo espera agachado; y se lo devuelve con los antebrazos", "tiempos": [0, 0.3, 0.6, 0.9], "giro": 40},
+      {"id": "hit_return", "texto": "hit_return: la recepción", "tiempos": [0, 0.05, 0.12, 0.18, 0.26, 0.4, 0.55, 0.7], "giro": 40},
+      {"id": "attack", "texto": "attack: palmada con la zurda; es también la que da cuando devuelve el balón hoy", "tiempos": [0, 0.08, 0.12, 0.15, 0.22, 0.28, 0.42, 0.55], "giro": 30},
+      {"id": "phase2", "texto": "phase2: aprieta el balón hasta que revienta en dos (0,6 s)", "tiempos": [0, 0.35, 0.5, 0.6, 0.7, 0.95, 1.2, 1.5], "giro": 20},
+      {"id": "stagger", "texto": "stagger: se le deshace el balón, hinca la rodilla, sacude la cabeza y se levanta", "tiempos": [0, 0.2, 0.5, 1, 1.6, 2, 2.3, 2.6], "giro": 30},
+      {"id": "death", "texto": "death: no muere; se queda respirando, como en kneel", "tiempos": [0, 0.3, 0.6, 0.9, 1.15, 1.3, 1.7, 2.4], "giro": 30},
+      {"id": "greet", "texto": "greet: lo hace girar en la punta del dedo", "tiempos": [0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4], "giro": 20},
+      {"id": "cast", "texto": "cast: igual, pero en alto y con todo el cuerpo", "tiempos": [0, 0.2, 0.35, 0.45, 0.6, 0.75, 0.88, 1], "giro": 20},
+      {"id": "talk_right", "texto": "talk_right: se cambia el balón de mano para hablar con la derecha", "tiempos": [0, 0.2, 0.3, 0.5, 0.8, 1.05, 1.35, 1.6], "giro": 20},
+      {"id": "sit", "texto": "sit: con el balón al lado", "tiempos": [0, 1.5, 3, 4.5], "giro": 40}
+    ]
+  },
+  "hisoka_body": {
+    "titulo": "Hisoka", "color": "FF5FA8", "propio": true, "centro": [0, 35, 0], "alto": 5.4, "alto_animacion": 5.1, "giro": 32, "jugador": [0, 0, 1.875], "al_lado": 48,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: la cadera a un lado y una mano en ella; voltea la carta, la abre en abanico y la cierra", "tiempos": [0, 1.35, 1.5, 1.8, 2.9, 3.1, 3.6, 4.4], "giro": 20},
+      {"id": "walk", "texto": "walk: contoneándose, sin ninguna prisa", "tiempos": [0, 0.14, 0.29, 0.43, 0.58, 0.72, 0.86, 1.01], "giro": 35},
+      {"id": "wind_hisoka_strike", "texto": "wind_hisoka_strike (Zarpazo): el aviso, 12 tics", "tiempos": [0.0, 0.12, 0.24, 0.36, 0.48, 0.6], "giro": 40},
+      {"id": "hit_hisoka_strike", "texto": "hit_hisoka_strike: la carta atrás y en alto, y un corte de lado a lado", "tiempos": [0, 0.05, 0.12, 0.2, 0.3, 0.45, 0.6, 0.73], "giro": 60},
+      {"id": "wind_card_fan", "texto": "wind_card_fan (Baraja): el aviso, 14 tics", "tiempos": [0.0, 0.14, 0.28, 0.42, 0.56, 0.7], "giro": 40},
+      {"id": "hit_card_fan", "texto": "hit_card_fan: se tapa la sonrisa con el abanico; tres tandas, en los tics 1, 10 y 19, que es cuando salen", "tiempos": [0, 0.05, 0.12, 0.2, 0.76, 1.14, 1.52, 1.86], "giro": 60},
+      {"id": "wind_bungee_gum", "texto": "wind_bungee_gum (Bungee Gum): el aviso, 17 tics", "tiempos": [0.0, 0.17, 0.34, 0.51, 0.68, 0.85], "giro": 40},
+      {"id": "hit_bungee_gum", "texto": "hit_bungee_gum: te la enseña entre las dos manos, apunta con el dedo y tira", "tiempos": [0, 0.05, 0.12, 0.2, 0.48, 0.72, 0.96, 1.18], "giro": 60},
+      {"id": "wind_feint", "texto": "wind_feint (Amago): el aviso, 24 tics", "tiempos": [0.0, 0.24, 0.48, 0.72, 0.96, 1.2], "giro": 40},
+      {"id": "hit_feint", "texto": "hit_feint: una mano en alto para que la mires, y en la otra, a su espalda, la baraja abierta", "tiempos": [0, 0.05, 0.12, 0.2, 0.4, 0.6, 0.8, 0.98], "giro": 60},
+      {"id": "wind_hidden_gum", "texto": "wind_hidden_gum (Goma escondida): el aviso, 12 tics", "tiempos": [0.0, 0.12, 0.24, 0.36, 0.48, 0.6], "giro": 40},
+      {"id": "hit_hidden_gum", "texto": "hit_hidden_gum: la carta es para que mires ahí: la goma baja por detrás hasta el suelo", "tiempos": [0, 0.05, 0.12, 0.2, 1.16, 1.74, 2.32, 2.84], "giro": 60},
+      {"id": "wind_combo", "texto": "wind_combo (Sin prisa): el aviso, 8 tics", "tiempos": [0.0, 0.08, 0.16, 0.24, 0.32, 0.4], "giro": 40},
+      {"id": "hit_combo", "texto": "hit_combo: la embestida; cada golpe de la serie tiene su gesto, más abajo", "tiempos": [0, 0.05, 0.12, 0.2, 0.38, 0.57, 0.76, 0.93], "giro": 60},
+      {"id": "hit_gum_punch", "texto": "wind_gum_punch y hit_gum_punch: si te engancha, el puñetazo que te espera", "tiempos": [0, 0.04, 0.08, 0.12, 0.2, 0.3, 0.5, 0.7], "giro": 40},
+      {"id": "hit_feint_back", "texto": "hit_feint_back: la otra salida del amago, hacia atrás y dando la vuelta", "tiempos": [0, 0.05, 0.1, 0.15, 0.22, 0.3, 0.42, 0.6], "giro": 40},
+      {"id": "hit_snap", "texto": "hit_snap: pisas la goma escondida, encoge el dedo y vienes", "tiempos": [0, 0.04, 0.07, 0.1, 0.15, 0.2, 0.25, 0.3], "giro": 40},
+      {"id": "hit_combo_1", "texto": "hit_combo_1: un zarpazo de abajo arriba", "tiempos": [0, 0.03, 0.06, 0.1, 0.15, 0.25, 0.4, 0.55], "giro": 40},
+      {"id": "hit_combo_2", "texto": "hit_combo_2: otro con la zurda, y se para a arreglarse el pelo", "tiempos": [0, 0.05, 0.12, 0.25, 0.45, 0.65, 0.85, 1.05], "giro": 30},
+      {"id": "hit_combo_3", "texto": "hit_combo_3: la patada que remata", "tiempos": [0, 0.04, 0.08, 0.15, 0.3, 0.4, 0.55, 0.85], "giro": 40},
+      {"id": "phase2", "texto": "phase2: se tapa la cara, tiembla de gusto y abre los brazos con las dos barajas (0,6 s)", "tiempos": [0, 0.25, 0.42, 0.54, 0.62, 0.84, 1.1, 1.45], "giro": 15},
+      {"id": "stagger", "texto": "stagger: hinca la rodilla, sacude la cabeza y se levanta", "tiempos": [0, 0.2, 0.5, 1, 1.6, 2, 2.3, 2.6], "giro": 30},
+      {"id": "death", "texto": "death: no muere; se queda respirando, como en kneel", "tiempos": [0, 0.3, 0.6, 0.9, 1.15, 1.3, 1.7, 2.4], "giro": 30},
+      {"id": "cast", "texto": "cast: estira la goma entre los dedos y la suelta", "tiempos": [0, 0.18, 0.3, 0.45, 0.55, 0.68, 0.78, 0.95], "giro": 15},
+      {"id": "greet", "texto": "greet: la mano vacía, una carta, cinco, y te ofrece una", "tiempos": [0, 0.2, 0.34, 0.45, 0.6, 0.8, 1.05, 1.4], "giro": 10},
+      {"id": "sit", "texto": "sit: hace un castillo de naipes; pone la de arriba y se la vuelve a llevar", "tiempos": [0, 2.1, 2.4, 3.4], "giro": 330}
+    ]
+  },
+  "illumi_body": {
+    "titulo": "Illumi", "color": "3FA98A", "propio": true, "centro": [0, 34, 0], "alto": 5.4, "alto_animacion": 5.2, "giro": 32, "jugador": [0, 0, 1.875], "al_lado": 48,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: como un muñeco al que nadie mira; de pronto ladea la cabeza y le asoman las agujas entre los dedos", "tiempos": [0, 1.5, 2.7, 3, 3.3, 3.8, 4.5, 5.2], "giro": 20},
+      {"id": "walk", "texto": "walk: se desliza; ni los hombros ni la cabeza se mueven", "tiempos": [0, 0.14, 0.28, 0.41, 0.55, 0.69, 0.83, 0.96], "giro": 35},
+      {"id": "wind_illumi_strike", "texto": "wind_illumi_strike (Golpe de mano): el aviso, 13 tics", "tiempos": [0.0, 0.13, 0.26, 0.39, 0.52, 0.65], "giro": 40},
+      {"id": "hit_illumi_strike", "texto": "hit_illumi_strike: el brazo cruzado sobre el pecho y un revés que barre de lado a lado", "tiempos": [0, 0.05, 0.12, 0.2, 0.3, 0.45, 0.6, 0.73], "giro": 60},
+      {"id": "wind_needle_fan", "texto": "wind_needle_fan (Abanico de agujas): el aviso, 18 tics", "tiempos": [0.0, 0.18, 0.36, 0.54, 0.72, 0.9], "giro": 40},
+      {"id": "hit_needle_fan", "texto": "hit_needle_fan: se arranca los botones del chaleco, que son agujas; en alto las cruza y abre los brazos", "tiempos": [0, 0.05, 0.12, 0.2, 0.46, 0.69, 0.92, 1.13], "giro": 60},
+      {"id": "wind_shadow_needle", "texto": "wind_shadow_needle (Agujas a la sombra): el aviso, 10 tics", "tiempos": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5], "giro": 40},
+      {"id": "hit_shadow_needle", "texto": "hit_shadow_needle: derecha, izquierda y derecha, en los tics 1, 12 y 23, que es cuando caen", "tiempos": [0, 0.05, 0.12, 0.2, 0.64, 0.96, 1.28, 1.57], "giro": 60},
+      {"id": "wind_buried_needles", "texto": "wind_buried_needles (Agujas enterradas): el aviso, 12 tics", "tiempos": [0.0, 0.12, 0.24, 0.36, 0.48, 0.6], "giro": 40},
+      {"id": "hit_buried_needles", "texto": "hit_buried_needles: las hunde en el suelo, espera sin moverse y en el tic 40 cierra el puño: ahí saltan", "tiempos": [0, 0.05, 0.12, 0.2, 1.0, 1.5, 2.0, 2.45], "giro": 60},
+      {"id": "wind_vanish", "texto": "wind_vanish (Zetsu): el aviso, 12 tics", "tiempos": [0.0, 0.12, 0.24, 0.36, 0.48, 0.6], "giro": 40},
+      {"id": "hit_vanish", "texto": "hit_vanish: Zetsu: como si lo apagaran", "tiempos": [0, 0.05, 0.12, 0.2, 0.4, 0.6, 0.8, 0.98], "giro": 60},
+      {"id": "wind_puppets", "texto": "wind_puppets (Hombres aguja): el aviso, 22 tics", "tiempos": [0.0, 0.22, 0.44, 0.66, 0.88, 1.1], "giro": 40},
+      {"id": "hit_puppets", "texto": "hit_puppets: clava una a cada lado, donde salen los hombres aguja, y los levanta con unos hilos que no se ven", "tiempos": [0, 0.05, 0.12, 0.2, 0.6, 0.9, 1.2, 1.47], "giro": 60},
+      {"id": "walk_hidden", "texto": "walk_hidden: escondido, agachado; solo se le ve con En o con Gyo", "tiempos": [0, 0.14, 0.28, 0.41, 0.55, 0.69, 0.83, 0.96], "giro": 50},
+      {"id": "wind_behind", "texto": "wind_behind: aparece a tu espalda (14 tics)", "tiempos": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.69], "giro": 35},
+      {"id": "hit_behind", "texto": "hit_behind: una vuelta entera con todas las agujas", "tiempos": [0, 0.04, 0.08, 0.12, 0.17, 0.24, 0.45, 0.7], "giro": 35},
+      {"id": "attack", "texto": "attack: una sola aguja, con un golpe de muñeca", "tiempos": [0, 0.05, 0.08, 0.12, 0.15, 0.2, 0.3, 0.45], "giro": 50},
+      {"id": "phase2", "texto": "phase2: se queda sin cuerda y revienta; el pelo se le abre en el aire (0,6 s)", "tiempos": [0, 0.3, 0.52, 0.6, 0.7, 0.95, 1.3, 1.68], "giro": 20},
+      {"id": "stagger", "texto": "stagger: hinca la rodilla, sacude la cabeza y se levanta", "tiempos": [0, 0.2, 0.5, 1, 1.6, 2, 2.3, 2.6], "giro": 30},
+      {"id": "death", "texto": "death: no muere; se queda respirando, como en kneel", "tiempos": [0, 0.3, 0.6, 0.9, 1.15, 1.3, 1.7, 2.4], "giro": 30},
+      {"id": "cast", "texto": "cast: la saca del chaleco y la lanza", "tiempos": [0, 0.15, 0.27, 0.43, 0.48, 0.52, 0.65, 0.85], "giro": 40},
+      {"id": "greet", "texto": "greet: levanta la mano, la deja ahí y ladea la cabeza; ni una sonrisa", "tiempos": [0, 0.15, 0.3, 0.6, 0.7, 0.8, 1.2, 1.5], "giro": 10},
+      {"id": "sit", "texto": "sit: de rodillas sobre los talones, recto; solo gira la cabeza", "tiempos": [0, 2.5, 3, 4.6], "giro": 330}
     ]
   }
 }
