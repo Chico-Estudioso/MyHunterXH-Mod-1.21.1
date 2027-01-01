@@ -19,6 +19,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -35,6 +36,8 @@ public abstract class Stage implements CastEntity.Part {
     /** Lo que se quedan quienes ya han dicho lo suyo, si nadie se va antes. */
     private static final int STAYS = 1200;
     private static final double GONE = 24;
+    /** Lo que levanta una criatura. */
+    private static final double SMALL = 0.62;
 
     public final UUID owner;
     public final ServerLevel level;
@@ -113,6 +116,8 @@ public abstract class Stage implements CastEntity.Part {
         who.finalizeSpawn(level, level.getCurrentDifficultyAt(who.blockPosition()), MobSpawnType.EVENT, null);
         who.dress(cast);
         who.glow(null);
+        var size = cast.isSmall() ? who.getAttribute(Attributes.SCALE) : null;
+        if (size != null) size.setBaseValue(SMALL);
         who.setPart(part);
         who.setPersistenceRequired();
         who.setNoAi(true);

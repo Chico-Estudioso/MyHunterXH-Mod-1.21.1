@@ -10,15 +10,11 @@ Con cada una va lo que haré si dices que sí. Para contestar basta con «sí a 
 
 El autor ha decidido (2026-12-31) que quien te hace renacer la primera vez es **Kolumflower**, la flor carnívora, en Pórpora, y la segunda, **PilarDeath**. El Primero queda para más adelante. Qué cambiaría, escena por escena: **[`GUION-HISTORIA.md`](GUION-HISTORIA.md#arco-4--el-palacio)**.
 
-Hoy todo eso lo cuenta el Primero, así que **no se toca ningún texto del juego hasta que el autor confirme esto**:
+El 2027-01-01 contestó de la **K1** a la **K4**: la flor va **delante** del trono, el talismán es su cebo, en el Palacio habla una voz firmada con interrogaciones, y hay un enemigo por renacer: la flor, PilarDeath y el final. Y en la **K5**, la A: [la voz no era del Primero, era el Sin Nombre](GUION-HISTORIA.md#de-quién-es-la-voz-). Queda una:
 
 | | Pregunta | Por defecto |
 |---|---|---|
-| **K1** | ¿Está en la sala del trono del Palacio, en el sitio del Primero? | Sí, encima del trono |
-| **K2** | ¿El talismán es su cebo, y es ella quien se bebe todo lo que eras? | Sí |
-| **K3** | Una flor no habla. ¿Quién cuenta lo que contaba el Primero? | Nadie en la sala. Antes, Meruem; después, Netero |
-| **K4** | PilarDeath: ¿dónde está, y por qué vas a él? | Lo cuentas tú. Mientras, el segundo renacer sigue como hoy |
-| **K5** | Del tercer renacer en adelante, y las puertas del Continente, que hoy son del Primero, ¿qué hago? | Se quedan como están hasta que decidas dónde sale él |
+| **K6** | PilarDeath, ¿alguien que llegó antes que tú, no quiso perderlo todo y se quedó cosido? Te hace renacer cortando tu hilo | Sí |
 
 ## 2. La tercera opción al acabar una trama ✅
 
@@ -48,7 +44,6 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 | Qué | Por qué importa |
 |---|---|
-| **MO3 · Ocho Hatsus que no enseña nadie** | Solo salen como premio de La Vena. Cada instructor enseña tres y en sus pantallas no cabe una más. **Propuesta:** sitio para una cuarta, y uno a cada uno: Paso Relámpago (Killua), Cadena de Rayo (Silva), Nova de Escarcha (Hisoka), Tormenta de Golpeos (Biscuit), Campo de Llamas (Razor), Lanza de Sangre (Leorio), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging) |
 | **«No hay campana a la vista»** | Es lo que se lee al empezar su combate, y encima del altar hay una de treinta bloques. ¿Cambio el texto? Yo diría que sí |
 | **¿Se ve a las Calamidades antes de pelear?** | Hoy no: salen cuando se hunde la tarima. Podrían estar ahí dormidas al llegar. Yo las pondría dormidas |
 | **¿Cuánto brillan los objetos en la mano?** | Por un fallo del taller, lo que brilla en los dieciséis primeros lo hace al máximo, hasta de noche: la llave, el Cuchillo de Nen, el agua de la Copa… Yo bajaría las piedras y el agua, y dejaría al máximo las pantallas. Mientras, se quedan como están |
@@ -57,18 +52,21 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
 
-## 6. Que gane quien mejor usa el Nen
+## 6. Los instructores
 
-Cubrirse gana a pegar, el Ko gana a cubrirse y pegar gana al Ko. Todo, con cuentas, en **[`PROPUESTA-MAESTRIA.md`](PROPUESTA-MAESTRIA.md)**: basta leer los puntos 2, 4 y 7. El 2026-12-31 el autor contestó cuatro de las cinco. Falta esta.
+Contestadas casi todas el 2026-12-31. El repaso entero, con sus notas y sus fallos: **[`REVISION-INSTRUCTORES.md`](REVISION-INSTRUCTORES.md)**. Queda una, que es historia:
 
 | | Pregunta | Por defecto |
 |---|---|---|
-| **ME10** | ¿Bien unas 7 u 8 horas de pelea para dominar una técnica? Es una estimación | Sí, y se ajusta al jugarlo |
+| **IN4** | El Especialista no tiene a nadie en Avanzado, y el Emisor nadie suyo entre Leorio y Greed Island. ¿Quién? | Se queda como está. Al Emisor le ayuda Lanza de Sangre, que pasa a enseñarla Leorio |
 
 ## Cerradas hace poco
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
+- ✅ **ME10** (2026-12-31): dominar una técnica base cuenta los usos bien hechos, con tres grados, y son unas 7 u 8 horas buscando solo esa. Se ajusta cuando se juegue.
+- ✅ **MO3** (2026-12-31): los ocho Hatsus que no enseñaba nadie pasan a ser la cuarta técnica de un instructor: Paso Relámpago (Killua), Cadena de Rayo (Silva), Nova de Escarcha (Hisoka), Tormenta de Golpeos (Biscuit), Campo de Llamas (Razor), Lanza de Sangre (Leorio), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging).
+- ✅ **IN1 a IN3** (2026-12-31): se arregla todo lo de [`REVISION-INSTRUCTORES.md`](REVISION-INSTRUCTORES.md), en dos PR: los fallos, con Illumi a 2.000 Jenny, y que se entienda antes de elegir.
 - ✅ **ME6 a ME9** (2026-12-31): entre personas **no** hay tope de media vida, y alguien muy superior puede tumbarte de un golpe. Con el Ko cargado el cuerpo se queda sin defensa, la parada vale contra enemigos corrientes, y solo cambian de postura los rivales de la propuesta.
 - ✅ **TR7** (2026-12-31): la tercera recompensa de una trama son 5 fichas de Gacha y un Vial de Aura Máxima, y 10 de afecto con tu pareja si ya hay vínculo.
 - ✅ **AN1–AN3, SH1–SH5, MO1, MO2 y ME1–ME5:** aprobado [`PROPUESTA-COMBATE-Y-MODULOS.md`](PROPUESTA-COMBATE-Y-MODULOS.md), en su orden. Las técnicas de *My Hero Academia* siguen apartadas.

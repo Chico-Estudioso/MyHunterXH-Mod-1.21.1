@@ -63,6 +63,16 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         person("Kasimir", Cast.KASIMIR.actor(), false);
         person("Odile", Cast.ODILE.actor(), false);
         person("Nadir", Cast.NADIR.actor(), true);
+        person("Hugo", Cast.HUGO.actor(), true);
+        person("Nico", Cast.NICO.actor(), true);
+        person("Elvira", Cast.ELVIRA.actor(), true);
+        person("Nora", Cast.NORA.actor(), true);
+        person("Lila", Cast.LILA.actor(), true);
+        person("Clara", Cast.CLARA.actor(), true);
+        person("Julio", Cast.JULIO.actor(), true);
+        person("Baltasar", Cast.BALTASAR.actor(), true);
+        for (String fermin : new String[] {"Fermín", "Fermin"}) person(fermin, Cast.FERMIN.actor(), true);
+        for (String she : new String[] {"La voz", "The voice"}) KNOWN.put(she, new Known("", Kind.VOICE, true)); // solo se le ve al final
         for (String lia : new String[] {"Lía", "Lia"}) person(lia, Cast.LIA.actor(), false);
         for (String he : new String[] {"El 201", "The 201"}) person(he, Cast.NADIR.actor(), false);
         for (String alive : new String[] {"Superviviente", "Survivor"}) person(alive, Cast.TESTIGO.actor(), false);

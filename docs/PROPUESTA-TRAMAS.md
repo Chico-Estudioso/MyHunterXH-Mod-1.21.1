@@ -155,7 +155,7 @@ Leorio pasa por aquí: es quien te manda a tu primera consulta.
 
 ## Buscador: la voz 🟦
 
-El guion entero, escena por escena, en [`GUION-LA-VOZ.md`](GUION-LA-VOZ.md). Todavía no se juega.
+El guion entero, escena por escena, en [`GUION-LA-VOZ.md`](GUION-LA-VOZ.md). Ya se juega 🔀.
 
 ### Cómo se juega: la llamada
 
@@ -181,8 +181,9 @@ Suena el Teléfono. Alguien se ha perdido y te cuenta lo que ve: cómo es el sue
 
 1. **La trama de Cazarrecompensas**. ✅ Hecha, sin probar en juego.
 2. **Cazador**, con sus expedientes. ✅ Hecha, sin probar en juego.
-3. **Buscador** y **Forajido**, que usan el mundo y los sitios con guardia que ya existen.
-4. **Cazador de Tesoros** y **Médico**: las tumbas y las consultas hay que hacerlas desde cero.
+3. **Buscador**, con las llamadas de quien se pierde. ✅ Hecha, sin probar en juego.
+4. **Forajido**, que usa el mundo y los sitios con guardia que ya existen.
+5. **Cazador de Tesoros** y **Médico**: las tumbas y las consultas hay que hacerlas desde cero.
 
 ## El premio de acabar una trama 🟦
 

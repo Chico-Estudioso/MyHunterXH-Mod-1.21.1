@@ -14,7 +14,7 @@ Estado de cada pieza: [`SEGUIMIENTO.md`](SEGUIMIENTO.md). Trabajo que implica: [
 | 1 | **1. El Examen** | Te haces Cazador y despiertas el Nen | ★0 → ★1 | 🟦 Se queda como está |
 | 1 | **2. Las mafias y el talismán** | Las mafias buscan un talismán que abre los nodos del cuerpo | ★1 → ★3 | 🟦 Idea fijada · base jugable, falta alargarlo |
 | 1 | **3. Greed Island** | El mundo de las cartas: entrenar, ganar dinero, vencer a los 7 jefes | ★3 → ★5 | 🟦 Jefes y cartas hechos · el mundo es Pórpora, falta ampliarlo |
-| 1 | **4. El Palacio** | Kolumflower, con un Nen nunca visto, te derrota y te hace empezar de cero | ★5 | 🟦 Hecho con el Primero (#299) · 🟨 cambiarlo por la flor espera la confirmación del guion |
+| 1 | **4. El Palacio** | Kolumflower, con un Nen nunca visto, te derrota y te hace empezar de cero | ★5 | 🟦 Hecho con el Primero (#299) · 🟦 confirmado cambiarlo por la flor, sin hacer |
 | 2 | **5. Acto 2 de la Nueva Era** | Vuelves a empezar, con una habilidad nata y enemigos nuevos | Primer renacer | 🟦 Idea fijada · se elabora más adelante |
 | 3 | **6. La semilla** | Las mafias otra vez, pero ahora buscan una semilla | Segundo renacer · ★1 → ★3 | 🟦 Hecho (#308) |
 | 3 | **7. La isla que recuerda** | Greed Island y Pórpora saben quién eres | ★3 → ★5 | 🟦 Hecho (#308) |
@@ -228,9 +228,16 @@ Los jefes siguen siendo 7 y en el mismo orden. Neferpitou y Meruem abren el cami
 
 🟦 **En el segundo renacer hay otro distinto: PilarDeath.** El autor lo tiene a medio preparar.
 
-🟦 **El Primero**, que era quien esperaba aquí, se guarda para más adelante. Dónde sale lo decidirá el autor.
+🟦 **Contestado por el autor el 2027-01-01** (K1 a K4):
 
-⚠️ **El juego todavía cuenta la versión de antes,** la del Primero, que es la que sigue escrita más abajo. No se toca hasta que el autor confirme las K1 a K5 de [`DECISIONES.md`](DECISIONES.md#1-kolumflower-y-pilardeath).
+- La flor está **delante del trono**, en el suelo de la sala. Encima no cabe.
+- El talismán es **su cebo**, y es ella quien se bebe todo lo que eras.
+- La flor no habla, pero en el Palacio **hay una voz**: sale por el chat, firmada con interrogaciones, cada vez que entras. Es la de quien lo controla todo, el enemigo final.
+- **Un enemigo por renacer, siempre delante del mismo trono:** la flor en el primero, PilarDeath en el segundo y, en el tercero, el enemigo final.
+
+- **La voz no es del Primero** (K5, la A): le vences en el tercer renacer y sigue hablando. Es el Sin Nombre, y el final de verdad es contra él, en el quinto. [Paso a paso](#de-quién-es-la-voz-).
+
+⚠️ **El juego todavía cuenta la versión de antes,** la del Primero, que es la que sigue escrita más abajo.
 
 ### Con Kolumflower 🟨
 
@@ -241,7 +248,7 @@ Lo que cambiaría. Casi todo lo que ya se dice en los arcos 2 y 3 encaja sin toc
 | 1 | El latido | El talismán tira de ti | Igual. Quiere volver a su planta |
 | 2 | Los que esperan | Los Guardianes se arrodillan, y no es por ti | Igual |
 | 3 | La puerta | Con el Gyo solo ves blanco | Igual |
-| 4 | El trono | El Primero, sentado, y habla | Nadie sentado. Raíces por las gradas y, encima del trono, una flor cerrada. No habla |
+| 4 | El trono | El Primero, sentado, y habla | El trono, vacío. Raíces por las gradas y, delante, una flor cerrada. Quien habla es la voz: «**???:** Has tardado. Lo solté hace mucho para ver quién me lo traía» |
 | 5 | El combate | Tus golpes no le bajan la vida, y luego da tres | Lo mismo: cerrada no le haces nada. Se abre, te da dos veces con tiempo para curarte, y a la tercera te coge |
 | 6 | Cero | Te quita el talismán y con él todo | Se abre sobre ti y te bebe. Tu ficha se encoge hasta ser un punto |
 | 7 | El eco | Netero, y eliges tu habilidad nata | Igual |
@@ -253,6 +260,33 @@ Lo que ya está escrito y pasa a tener otro sentido:
 | «Creíamos que lo habíamos robado. Se dejó llevar.» | Corazón Escarlata | Es lo que hace un cebo |
 | «Lo que llevas ahí tiene dueño. Yo lo sentí nacer. Por eso me escondí en un juego.» | Meruem | La sintió brotar, y huyó |
 | Ese poder no nació aquí: vino de fuera, igual que la semilla | El hilo de la historia, arriba | Los dos salen de una planta del Continente Oscuro |
+
+### PilarDeath, en el segundo 🟨
+
+Propuesta, con lo que su modelo ya hace:
+
+- **Quién es.** Alguien que llegó hasta aquí antes que tú y no quiso perderlo todo. Se agarró, y ahí se quedó, cosiéndose a lo que era. Por eso copia posturas: es lo que le queda.
+- **Por qué vas.** La voz te llama: «Dijiste que me traerías algo que no hubiera visto». Hace falta la ofrenda, como hoy.
+- **Cómo te hace renacer.** Con el gesto que ya tiene al caer: corta el hilo que llevaba todo el combate cosiendo. Era el tuyo. No hace falta otra animación.
+
+Su pilar mide 17 bloques, lo mismo que la sala: hay que subir el techo.
+
+### De quién es la voz 🟦
+
+**El autor ha elegido la A (2027-01-01).** La B se queda escrita para saber qué se descartó.
+
+Las dos salidas empiezan igual: la flor, PilarDeath y, en el tercero, el Primero se levanta del trono. Ahí se le puede ganar, que hoy no se puede.
+
+| | ✅ **A. La voz no era la suya** | **B. La voz era la suya** |
+|---|---|---|
+| **Las Puertas del Continente** | Las abre la voz, con la sala vacía y el mapa en el suelo | Igual |
+| **Tercer renacer** | Vences al Primero. Se calla… y la voz sigue hablando | Vences al Primero. La voz se calla para siempre |
+| **Cuarto** | Beyra te da su nombre. Se lo dices a Iven, y te cuenta que él lleva cincuenta años oyéndola | Beyra te da su nombre, y es la despedida, como hoy |
+| **Quinto** | Contra la voz: el Sin Nombre. Ese es el final de verdad | Voluntario, como hoy, sin enemigo |
+| **El Sin Nombre** | Quien mueve la mano de Iven. Es lo que se confirmó en la R3 | Solo un sitio para después del final |
+| **Lo que cuesta** | El combate del tercero y el último acto, que ya estaba en la lista | Solo el combate del tercero |
+
+**Por qué la A.** Guarda el golpe más fuerte para el final y no toca lo que ya dicen Beyra e Iven.
 
 **Cuidado con Brion,** que también es una planta y sale en el Continente. Su modelo ya es otro, y conviene que se cuente como parienta o que no se mencione.
 

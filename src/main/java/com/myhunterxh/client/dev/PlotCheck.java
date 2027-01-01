@@ -2,10 +2,15 @@ package com.myhunterxh.client.dev;
 
 import com.myhunterxh.bounty.Bounties;
 import com.myhunterxh.client.screen.HunterCardScreen;
+import com.myhunterxh.client.screen.LostScreen;
+import com.myhunterxh.client.screen.PlotMapScreen;
 import com.myhunterxh.client.screen.PlotPhotoScreen;
 import com.myhunterxh.client.screen.StoryChoiceScreen;
 import com.myhunterxh.client.screen.WantedScreen;
 import com.myhunterxh.entity.CastEntity;
+import com.myhunterxh.lost.Caller;
+import com.myhunterxh.lost.Lost;
+import com.myhunterxh.lost.LostState;
 import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -20,6 +25,10 @@ import com.myhunterxh.plot.fase.Hideout;
 import com.myhunterxh.plot.fase.LaFaseQueQuitaron;
 import com.myhunterxh.plot.fase.LastFire;
 import com.myhunterxh.plot.fase.LongNight;
+import com.myhunterxh.plot.voz.LaVoz;
+import com.myhunterxh.plot.voz.MapSheet;
+import com.myhunterxh.plot.voz.Stare;
+import com.myhunterxh.story.Speech;
 import com.myhunterxh.story.StoryChoices;
 import com.myhunterxh.story.StoryDialogue;
 import net.minecraft.client.Minecraft;
@@ -28,6 +37,7 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
+import org.lwjgl.glfw.GLFW;
 
 import java.util.function.Supplier;
 
@@ -63,6 +73,7 @@ final class PlotCheck {
         });
         cartel(mc);
         fase(mc);
+        voz(mc);
         ClientCheck.then(4, () -> {
             ClientCheck.inside(mc);
             ClientCheck.server(p -> {
@@ -205,6 +216,108 @@ final class PlotCheck {
         ClientCheck.then(1, () -> ClientCheck.server(p -> Plot.FASE.state(NenCapabilityProvider.get(p)).note(LaFaseQueQuitaron.NUMBER, 0)));
     }
 
+    private static void voz(Minecraft mc) {
+        // I: la centralita, las preguntas y quien se ha perdido
+        ClientCheck.then(4, () -> {
+            mc.setScreen(null);
+            ClientCheck.inside(mc);
+            ClientCheck.server(p -> {
+                StoryDialogue.clear(p);
+                StoryChoices.clear(p);
+                p.serverLevel().setDayTime(6_000);
+                Plots.jump(p, Plot.VOZ, 1);
+                Lost.begin(p, Caller.NICO, LostState.Trouble.NONE, true);
+            });
+        });
+        ClientCheck.when(() -> mc.screen instanceof StoryChoiceScreen, WAIT, () -> { }, 90);
+        ClientCheck.then(1, () -> ClientCheck.photo(mc, "gui-trama-llamada"));
+        for (int i = 0; i < Lost.QUESTIONS; i++) { // la segunda de cada vez: cuánto ha andado, y lo que viene detrás
+            ClientCheck.when(() -> mc.screen instanceof StoryChoiceScreen, WAIT, () -> mc.screen.keyPressed(GLFW.GLFW_KEY_2, 0, 0), 4);
+            ClientCheck.then(2, () -> ClientCheck.server(Speech::hurry));
+        }
+        ClientCheck.when(() -> look().startsWith("found/"), WAIT, () -> ClientCheck.view(mc, there.add(2.6, 1.9, -3.4), there.add(0, 0.7, 0)), 20);
+        ClientCheck.then(30, () -> ClientCheck.photo(mc, "trama-nico"));
+        ClientCheck.then(1, () -> ClientCheck.server(p -> p.connection.teleport(spot.x, spot.y, spot.z - AHEAD, 0, 8)));
+        ClientCheck.then(1, () -> ClientCheck.inside(mc));
+        ClientCheck.then(40, () -> ClientCheck.photo(mc, "trama-cobertura"));
+        ClientCheck.screen(mc, "centralita", () -> new LostScreen(null));
+        // II
+        at(mc, Plot.VOZ, 2, LaVoz.CAMP, 6_000);
+        shot(mc, "hoguera", "", 30, 4.6, 4.2, -6.8);
+        // III
+        at(mc, Plot.VOZ, 3, LaVoz.ROOM, 13_200);
+        shot(mc, "dos-platos", "", 30, 0.6, 2.2, -7.4);
+        ClientCheck.screen(mc, "trama-mapa", PlotMapScreen::new);
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            MapSheet sheet = new MapSheet(Plot.VOZ.state(NenCapabilityProvider.get(p)).note(LaVoz.SEED));
+            StoryDialogue.clear(p);
+            p.connection.teleport(spot.x, spot.y, spot.z - 2.5, 0, 8);
+            Plots.handle(p, "hole:" + sheet.asked(0));
+            Plots.handle(p, "hole:" + (sheet.asked(1) + 1) % MapSheet.HOLES);
+        }));
+        ClientCheck.then(8, () -> { });
+        ClientCheck.screen(mc, "trama-mapa-falla", PlotMapScreen::new);
+        ClientCheck.then(1, () -> ClientCheck.server(p -> p.connection.teleport(spot.x, spot.y, spot.z - AHEAD, 0, 8)));
+        // IV
+        at(mc, Plot.VOZ, 4, LaVoz.EYES, 18_000);
+        ClientCheck.when(() -> look().endsWith("/stares"), WAIT, () -> ClientCheck.inside(mc), 30);
+        ClientCheck.then(1, () -> ClientCheck.server(p -> { // de cara y a cinco pasos, con el Gyo
+            if (!(Plots.of(p) instanceof Stare it) || it.eye() == null) return;
+            Vec3 eye = it.eye();
+            NenCapabilityProvider.get(p).setGyoActiveTicks(400);
+            p.connection.teleport(eye.x, p.getY(), eye.z - 5, 0, 4);
+        }));
+        ClientCheck.then(44, () -> ClientCheck.photo(mc, "trama-mirada"));
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            NenCapabilityProvider.get(p).setGyoActiveTicks(0);
+            p.connection.teleport(spot.x, spot.y, spot.z - AHEAD, 0, 8);
+        }));
+        // V
+        at(mc, Plot.VOZ, 5, LaVoz.HOUSE, 6_000);
+        shot(mc, "cuarto", "talks", 20, 0.3, 2.3, -2.2);
+        ClientCheck.then(1, () -> ClientCheck.view(mc, spot.add(7.5, 4.6, -9), spot.add(0, 1.4, 0)));
+        ClientCheck.then(4, () -> ClientCheck.photo(mc, "trama-casa-nora"));
+        ClientCheck.then(1, () -> {
+            ClientCheck.inside(mc);
+            ClientCheck.server(p -> {
+                Scene it = Plots.of(p);
+                if (it == null || it.one(Cast.NORA) == null) ClientCheck.error("No está Nora en su casa");
+                else it.talk(p, it.one(Cast.NORA));
+            });
+        });
+        ClientCheck.when(() -> mc.screen instanceof StoryChoiceScreen, WAIT, () -> { }, 90); // antes cuenta lo suyo
+        ClientCheck.then(1, () -> ClientCheck.photo(mc, "gui-trama-contarlo"));
+        ClientCheck.then(1, () -> mc.setScreen(null));
+        at(mc, Plot.VOZ, 5, LaVoz.WALK, 6_000);
+        ClientCheck.then(1, () -> ClientCheck.server(p -> p.connection.teleport(spot.x + 1.5, spot.y, spot.z - 7.5, 0, 8))); // solo anda si se va con ella
+        ClientCheck.then(1, () -> ClientCheck.view(mc, spot.add(10, 5.5, -25), spot.add(-1, 1, -11)));
+        ClientCheck.then(70, () -> ClientCheck.photo(mc, "trama-paseo"));
+        ClientCheck.then(1, () -> ClientCheck.view(mc, spot.add(4, 2.4, -27), spot.add(0, 1, -31)));
+        ClientCheck.then(4, () -> ClientCheck.photo(mc, "trama-mesa-fuera"));
+        ClientCheck.then(1, () -> ClientCheck.server(p -> p.connection.teleport(spot.x, spot.y, spot.z - AHEAD, 0, 8)));
+        at(mc, Plot.VOZ, 5, LaVoz.COUNT, 13_200);
+        ClientCheck.when(() -> look().endsWith("/counts"), WAIT, () -> ClientCheck.inside(mc), 1);
+        ClientCheck.then(1, () -> ClientCheck.server(p -> p.connection.teleport(spot.x, spot.y, spot.z - AHEAD, 180, 0))); // de espaldas a la puerta
+        ClientCheck.then(175, () -> ClientCheck.view(mc, spot.add(3.4, 2.4, -14), spot.add(0, 1, -5)));
+        ClientCheck.then(4, () -> ClientCheck.photo(mc, "trama-cuenta"));
+        // Lo que queda
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            StoryDialogue.clear(p);
+            Plots.jump(p, Plot.VOZ, Plot.CHAPTERS);
+            Plots.rest(p, Plot.VOZ);
+            Plot.VOZ.state(cap).note(LaVoz.END, 2);
+            NenCapabilityProvider.sync(p);
+        }));
+        ClientCheck.then(8, () -> { });
+        ClientCheck.screen(mc, "centralita-despues", () -> new LostScreen(null));
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            Plots.jump(p, Plot.VOZ, 1);
+            Plot.VOZ.state(NenCapabilityProvider.get(p)).note(LaVoz.END, 0);
+            NenCapabilityProvider.sync(p);
+        }));
+    }
+
     /** Como si hubiera acabado así. */
     private static void after(ServerPlayer p, int end) {
         Plots.jump(p, 1);
@@ -233,6 +346,11 @@ final class PlotCheck {
     private static String look() {
         ClientCheck.server(p -> {
             Scene it = Plots.of(p);
+            if (Lost.scene(p) != null) { // a quien se busca, aunque la trama no tenga sitio
+                there = Vec3.atBottomCenterOf(Lost.scene(p).center());
+                now = "found/";
+                return;
+            }
             if (it instanceof LongNight n) there = n.hunter().position();
             else if (it instanceof Corral c && c.beast() != null) there = c.beast().position();
             now = it == null ? "" : Plot.of(NenCapabilityProvider.get(p)).state(NenCapabilityProvider.get(p)).beat() + "/" + it.phase() + (it instanceof LastFire f && f.field().isDanger(p.position(), 8) ? "/falls" : "");

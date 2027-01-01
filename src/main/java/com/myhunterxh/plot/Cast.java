@@ -13,15 +13,19 @@ public enum Cast {
     /** Los de los expedientes del Cazador ({@link com.myhunterxh.dossier.Rogue}), y quien sabe algo de ellos. */
     PELL, OSCOS, HAZE, BRUNO, BLAS, BENITO, ROEN, MERK, TESTIGO, MATON,
     /** «La fase que quitaron», la de Cazador, y los siete de su foto. */
-    ABEL, NADIR, RUTH, KASIMIR, LIA, ODILE, DALIA, OSVALDO, ABEL_JOVEN, VESNA_JOVEN, HUGO, INES,
+    ABEL, NADIR, RUTH, KASIMIR, LIA, ODILE, DALIA, OSVALDO, ABEL_JOVEN, VESNA_JOVEN, HUGO_JOVEN, INES,
     /** El expediente que deja al acabar. */
-    SEGUNDA;
+    SEGUNDA,
+    /** «La voz», la de Buscador, y quienes llaman a la centralita ({@link com.myhunterxh.lost.Caller}). */
+    HUGO, NORA, ELVIRA, NICO, LILA, FERMIN, CLARA, JULIO, BALTASAR;
 
     /** Con lo que se pide para dibujarlo: su criatura y, detrás, quién es. */
     public static final String ACTOR = "personaje#";
 
     public String id() { return name().toLowerCase(Locale.ROOT); }
     public String actor() { return ACTOR + id(); }
+    /** ¿Es una criatura? Levanta la mitad que los demás. */
+    public boolean isSmall() { return this == NICO || this == LILA; }
     public Component label() { return Component.translatable("plot.myhunterxh.cast." + id()); }
     public ResourceLocation texture() { return MyHunterXH.id("textures/entity/personaje/" + id() + ".png"); }
 

@@ -180,6 +180,16 @@ public final class ClientNenData {
 
     public static String gpsLabel() { return gpsLabel; }
 
+    // --- La cobertura, mientras se busca a alguien que se ha perdido ---
+    @Nullable
+    private static com.myhunterxh.network.SignalPacket signal;
+
+    public static void setSignal(@Nullable com.myhunterxh.network.SignalPacket now) { signal = now; }
+
+    /** Cuánto se le oye, o null si no se busca a nadie. */
+    @Nullable
+    public static com.myhunterxh.network.SignalPacket signal() { return signal; }
+
     // --- Misiones ---
     @Nullable
     private static com.myhunterxh.story.StoryGuide.Step story;

@@ -690,6 +690,8 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue dossierPay, dossierPayDanger, dossierHealth, dossierDamage, dossierStill, dossierNudge, dossierLost, dossierDark, dossierOpen, dossierLeaving, dossierBrothers, dossierShared, dossierApart, dossierPush, dossierStomp, dossierDebtFirst, dossierDebtEach, dossierGuard, dossierEchoShare, dossierEchoHeals;
     public final ModConfigSpec.IntValue plotRest, plotMistake, plotLegs, plotBurns;
     public final ModConfigSpec.DoubleValue plotNear, plotFar, plotInkLeaves, plotPay, plotPayList;
+    public final ModConfigSpec.IntValue lostDaily, lostEvery, lostBattery, lostWolves, vozCount;
+    public final ModConfigSpec.DoubleValue lostPay, lostPayGrade, lostAided, lostSee, lostWolfHealth, lostWolfBite, vozEye, vozTouch, vozPay;
     public final ModConfigSpec.IntValue faseWatch, faseMargin, faseNight, fasePulse, faseHead, faseRags, faseOpen, faseTugs, faseWait;
     public final ModConfigSpec.DoubleValue faseSmell, faseWarns, faseHurts, faseRests, faseSpeed, faseHeld, faseShare, faseSpares, fasePay;
     public final ModConfigSpec.DoubleValue bountyBeaten, bountySurprise, bountyRunsAt, bountyRun, bountyYields, bountyRises, bountyLost;
@@ -1654,6 +1656,23 @@ public final class NenConfig {
         dossierEcho = b.comment("La Segunda: ticks que tarda en volver un golpe.").defineInRange("echo_ticks", 18, 5, 200);
         dossierEchoShare = b.comment("La Segunda: parte de la vida que quita al volver (0-1).").defineInRange("echo_share", 0.14, 0.0, 1.0);
         dossierEchoHeals = b.comment("La Segunda: lo que recupera ella de ese golpe si te da (0-1).").defineInRange("echo_heals", 0.75, 0.0, 1.0);
+        b.pop();
+
+        b.comment("La gente que se pierde y llama a la centralita del Buscador, y su trama.").push("lost");
+        lostDaily = b.comment("Llamadas al dia.").defineInRange("daily", 3, 0, 100);
+        lostEvery = b.comment("Minutos entre una llamada y la siguiente, si no se pide.").defineInRange("every_minutes", 12, 0, 1440);
+        lostPay = b.comment("Lo que paga encontrar a alguien, en encargos de caza.").defineInRange("pay", 0.8, 0.0, 1000.0);
+        lostPayGrade = b.comment("Lo que se le suma por cada grado.").defineInRange("pay_per_grade", 0.15, 0.0, 1000.0);
+        lostAided = b.comment("Parte que se cobra si Hugo dice donde esta (0-1).").defineInRange("aided", 0.5, 0.0, 1.0);
+        lostBattery = b.comment("Segundos que le dura la bateria a quien se queda sin ella.").defineInRange("battery_seconds", 75, 5, 3600);
+        lostSee = b.comment("A cuantos bloques se pone en el mundo a quien se ha perdido.").defineInRange("see", 48.0, 8.0, 128.0);
+        lostWolves = b.comment("Lobos que le rondan, y uno mas cada dos grados.").defineInRange("wolves", 2, 1, 12);
+        lostWolfHealth = b.comment("Vida de cada uno a nivel 0.").defineInRange("wolf_health", 12.0, 1.0, 1000.0);
+        lostWolfBite = b.comment("Lo que muerde cada uno a nivel 0.").defineInRange("wolf_bite", 3.0, 0.0, 1000.0);
+        vozEye = b.comment("La voz: a cuantos bloques esta desde donde te mira.").defineInRange("eye", 14.0, 4.0, 40.0);
+        vozTouch = b.comment("La voz: lo cerca que hay que ponerse para ver lo que ve ella.").defineInRange("eye_touch", 1.6, 0.5, 6.0);
+        vozCount = b.comment("La voz: segundos que se tarda en contar hasta cien.").defineInRange("count_seconds", 30, 5, 600);
+        vozPay = b.comment("La voz: lo que paga acabarla, en encargos de caza.").defineInRange("plot_pay", 10.0, 0.0, 1000.0);
         b.pop();
 
         b.comment("Forajido (Outlaw): recompensa por su cabeza (bounty volatil que sube al matar y decae)")
