@@ -249,7 +249,7 @@ public final class ModWorldNpcs {
             () -> EntityType.Builder.of(CastEntity::new, MobCategory.CREATURE).sized(0.6F, 1.95F).clientTrackingRange(10).build(key("personaje")));
 
     static {
-        DEFS.put("buscado", new NpcDef(MyHunterXH.id("textures/entity/buscado/gabardina_0.png"), false, true, false, true, NenType.ENHANCER, HunterRank.HUNTER, 28.0, 3.2, 0.3, 3));
+        DEFS.put("buscado", new NpcDef(MyHunterXH.id("textures/entity/buscado/gabardina_0_0.png"), false, true, false, true, NenType.ENHANCER, HunterRank.HUNTER, 28.0, 3.2, 0.3, 3));
         DEFS.put("personaje", new NpcDef(MyHunterXH.id("textures/entity/personaje/vesna.png"), false, true, false, true, NenType.ENHANCER, HunterRank.HUNTER, 28.0, 3.2, 0.3, 3));
         // El jefe usa WorldNpcEntity.registerGoals/getTextureLocation, asi que necesita def.
         DEFS.put("jefe_mafioso", new NpcDef(

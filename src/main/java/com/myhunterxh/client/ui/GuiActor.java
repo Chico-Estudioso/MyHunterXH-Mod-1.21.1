@@ -4,6 +4,7 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.bounty.Look;
 import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.CastEntity;
+import com.myhunterxh.entity.MentorEntity;
 import com.myhunterxh.entity.WantedEntity;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.plot.Cast;
@@ -11,6 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
@@ -58,7 +60,20 @@ public final class GuiActor {
         return shown != null && NenUI.entityModel(g, x1, y1, x2, y2, mouseX, mouseY, shown, spare);
     }
 
-    /** Lo que va detrás de {@code #} es cómo va vestido, en quien se busca en un cartel; quién es, en quien sale en una trama; o qué cara lleva, en un furtivo. */
+    /**
+     * Lo que va detrás de {@code #}: cómo va vestido, en quien se busca en un cartel; quién es, en quien sale en una trama; qué cara lleva, en un furtivo o en gente corriente; o la skin de
+     * quién, en un instructor que hace de luchador del Coliseo.
+     */
+    public static void dress(Entity who, String how) {
+        switch (who) {
+            case WantedEntity one -> one.dress(Look.unpack(Integer.parseInt(how)));
+            case CastEntity one -> one.dress(Cast.byId(how));
+            case WorldNpcEntity one -> one.dress(how);
+            case MentorEntity one -> one.disguise(how, null);
+            case null, default -> throw new IllegalArgumentException(how);
+        }
+    }
+
     private LivingEntity get(String wanted) {
         Minecraft mc = Minecraft.getInstance();
         if (!wanted.equals(id)) {
@@ -72,9 +87,7 @@ public final class GuiActor {
                 if (BuiltInRegistries.ENTITY_TYPE.get(
                         id.indexOf(':') < 0 ? MyHunterXH.id(parts[0]) : ResourceLocation.parse(parts[0]))
                         .create(mc.level) instanceof LivingEntity living) entity = living;
-                if (entity instanceof WantedEntity someone && parts.length > 1) someone.dress(Look.unpack(Integer.parseInt(parts[1])));
-                if (entity instanceof CastEntity someone && parts.length > 1) someone.dress(Cast.byId(parts[1]));
-                if (entity instanceof WorldNpcEntity someone && parts.length > 1) someone.setFace(Integer.parseInt(parts[1]));
+                if (parts.length > 1) dress(entity, parts[1]);
                 if (entity instanceof AbstractNenNpc npc) {
                     if (mc.player != null) npc.tickCount = mc.player.tickCount; // un gesto cuenta desde la edad que tenga al empezarlo
                     npc.setPosture(posture);

@@ -435,6 +435,24 @@ python3 art_templates/letras/letras.py docs/img/letras-de-nen.jpg  la lámina de
 
 **Lo que pare a alguien o le corte el Nen** va con `NenControl`, y a un jefe, con `hatsuBossControl`. **Un Hatsu nuevo que pida un segundo toque,** abra una pantalla o deje algo en la mano de quien lo lanza lleva `.unwritten()` en su ficha: si no, se podría escribir en un pergamino. Mira su línea `PERGAMINO` en la CI.
 
+
+---
+
+## 10. Un cartel de «Se busca», o un cuadro
+
+Los carteles son quince, tres por cada peligro, y las imágenes grandes no están en el repositorio. Para cambiar una cara o rehacerlos:
+
+| # | Qué | Dónde |
+|---|---|---|
+| 1 | La cara y sus cuatro colores | `art_templates/bounty/caras.py`. Los cuatro, igual de claros: el cartel va en sepia y no puede descartar a nadie |
+| 2 | Las skins de la gente del fuego | `python3 art_templates/bounty/generar.py [lámina.png]` |
+| 3 | El papel, los retratos, las cifras y los cuadros | `python3 -I art_templates/bounty/carteles.py <sin la cifra> <con la cifra>`: dos carpetas con los quince PNG de 1024×1536. Se para si alguno no lleva el mismo papel que los demás |
+| 4 | Las láminas del documento | `python3 art_templates/bounty/lamina.py` |
+| 5 | Su prueba | `BountyTests.theFaceSaysNothing` |
+
+**Un cuadro en la pared de un edificio:** su `.json` en `data/myhunterxh/painting_variant/`, su imagen en `textures/painting/`, su título y su autor en los dos idiomas (`painting.myhunterxh.<id>.title` y `.author`) y una línea en el plano, `p.painting(x, y, z, "hacia dónde mira", "<id>")`.
+Los de los carteles miden dos por tres: el sitio que se dice es el de la fila de en medio, a la izquierda de quien lo mira. `SiteTests` falla si le falta pared o algo lo tapa; con otra medida hay que enseñárselo.
+
 ---
 
 ## Lo que `que-falta.py` no sabe

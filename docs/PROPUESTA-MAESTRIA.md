@@ -161,7 +161,7 @@ Pocos, y siempre avisando con lo mismo que una persona: la forma del aura y su s
 | **Guardia Real** | Se pone en **Ken** 2 s de cada 10. Mientras, pega sin aura | Espera, o pártelo con un Ko |
 | **Cazador Renegado y Asesino a Sueldo** | El golpe escondido con **In** que ya tienen. Nada nuevo | Gyo a la punzada |
 | **Vidente de Pórpora** | Su In de hoy, y Ken entre golpe y golpe | Las dos cosas |
-| **Coliseo, desde el piso 200** | Muralla Dao, Ko. Leyenda Aru, Ken. Condesa Velk para. Humo esconde | Es donde se practica todo |
+| **Coliseo, desde el piso 200** | Puño Sandía, Ko. Rodillas de Oro, Ken. Conde Dientón para. Ojo de Plato esconde | Es donde se practica todo |
 | **Instructores en su duelo** | Hisoka, In y parada. Silva, Ko. Ging, todo | Es su examen: hay que leerlos |
 
 - **La lección de posturas** de Kurapika, Pouf y Meruem gana un final: parar tres golpes suyos. Es donde se explica.

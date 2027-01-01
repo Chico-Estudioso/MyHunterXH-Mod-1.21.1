@@ -7,7 +7,7 @@
 
 ![Quién te habla de quién](img/instructores-hilos.jpg)
 
-*Esquema, con las caras del mod. El color del marco es su tipo. La de Komonrra es provisional: su imagen no ha llegado.*
+*Esquema, con las caras del mod. El color del marco es su tipo.*
 
 ## Qué está construido
 
@@ -63,7 +63,7 @@ Siete tienen casa nueva en el mundo, cuatro viven en las Calderas y Quilate no t
 - **Salir mal no cuesta nada.** Y si en tu mundo no hay esa casa, esa aldea o esa Caldera, espera en otro sitio y pide algo parecido: a Sosta se le abre una jaula con el aura, y a Ínfernal se le encienden tres bocas de horno.
 - **En las Calderas** no se cuenta nada fuera de sus [cuatro hechos](DISENO-LA-CALDERA.md#quiénes-son).
 - **No los enseña nadie todavía:** Señor del elemento, Pulso perfecto e Hilo de vida, porque las fichas no dicen quién ([IN9](DECISIONES.md#2-el-bloque-grande)). Los cinco de las familias esperan a su aldea.
-- **Komonrra** lleva una skin provisional, verde y negra, con los ojos cerrados y el cuerpo de todos.
+- **Komonrra** lleva la skin del autor y el cuerpo de todos. 🟨 Viene de rosa, y su ficha dice «siempre una túnica verde y negra»: está preguntado.
 
 ### Cómo han quedado los mensajes y los asuntos
 

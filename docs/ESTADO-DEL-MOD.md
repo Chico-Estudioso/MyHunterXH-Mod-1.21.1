@@ -75,7 +75,8 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 - **Las tumbas del Cazador de Tesoros** 🔀 (`tomb/`): una al día. El plano, sin clases de Minecraft, `TombPlan`; puesta en el mundo, `Tomb`; la de cada mapa, `Dig`; cuándo se da uno y lo que paga, `Tombs`; lo que lleva cada cual, `TombState`; lo que dicen las notas, `Notes`. Config `tomb`.
 - **Las consultas del Médico** 🔀 (`clinic/`): una al día. El libro, `Ill`, `Pulse` y `Dose`; cada paciente, `Patient`; mirar, escuchar, preguntar y tratar, `Ward`; la carpa, `Tent`; cuándo hay y lo que paga, `Clinic`; lo que lleva cada cual, `ClinicState`; seguir un pulso, `PulseTrack`. Config `clinic`.
 - **Carteles de «Se busca»** 🔀 (`bounty/`): tres al día para cualquiera con Nen. Todo lo de un cartel sale de su semilla (`Poster`); por dónde va, en `BountyState`; lo que hay en el mundo, en `Pursuit`, que
-  lo pone al acercarse y lo recoge. Pelea como uno corriente de tu nivel, más duro según su peligro (`WantedEntity`). Config `bounty`. Trama, sin confirmar (OF6).
+  lo pone al acercarse y lo recoge. Pelea como uno corriente de tu nivel, más duro según su peligro (`WantedEntity`). Config `bounty`. Trama, sin confirmar (OF6). Los quince carteles son del autor: tres caras por peligro, y quien está junto
+  al fuego lleva la del suyo (`Look`, 15 caras × 6 ropas × 4 colores). El papel, el retrato y la cifra que se paga los dibuja `client/ui/WantedSheet`. Colgados de verdad, como cuadros, cinco en el Puesto de Cazadores y diez en la Sede. [Cómo se ven](archivados/DISENO-PROFESIONES.md#1-el-cartel).
 - **Atributos** ✅ (sin confirmar en juego): seis por jugador, de 0 a 100. Reglas en `nen/system/HunterAttributes`; mini
   bonificaciones con estado en `AttributeBonuses`. Los puntos ganados se calculan, no se suman. Config `attributes`.
 - **Comparación** ✅ (sin confirmar en juego): `RivalSheets` saca el hexágono y el veredicto de los números de combate del
@@ -126,7 +127,7 @@ Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistr
 - **Rareza** (común / rara / épica) con coste y recarga según rareza. Solo se equipan los de tu tipo.
 - **Se consiguen** con Ciencia Quimera (los Quimera) y Gacha (los extra). Los 2 universales siguen con desbloqueo
   provisional (`EXAMPLE_MAUS`).
-- **Falta**: probar y afinar números en juego. Doc: `archivados/DISENO-MAU.md`.
+- **Falta**: probar y afinar números en juego. Doc: `DISENO-MAU.md`.
 
 ## 5. Entidades / Boss 🟡
 
@@ -134,6 +135,8 @@ Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistr
   (✅ soldado, clon o doble, según `Shape`), `aura_crystal` (el Cristal), `nen_projectile` (✅ orbe/formas 3D) + **21 mentores** + NPCs de mundo. La mayoría de NPC
   usan el humanoide `nen_npc` con skin. Con cuerpo propio de Blockbench (`entity/NpcBody`), los doce de la serie, los seis Guardianes y los siete del Corazón Carmesí 🔀; lo que solo sabe hacer uno,
   en `entity/NpcFeat`, y caer a su manera, en `WorldNpcEntity`.
+- **La cara de la gente corriente** 🔀 (`entity/Citizen`, #371): 28 vecinos, seis de la guardia, cuatro de mala vida, Naipe y los quince de La Caldera. Cada aldeano sale con una y se queda con ella (`WorldNpcEntity.face`); quien ya estaba en la partida saca la suya de su identificador.
+  Los quince del Coliseo van en `HeavensArena`, y los de La Caldera los reparte `caldera/Folk`. Lo mira `SkinTests`. Las skins, de dónde vienen y qué falta: [`SKINS.md`](blockbench/SKINS.md).
 - **Boss** 🔀 (`boss/`): siete jefes con sus números en `Bosses` y el combate en `BossArena`. Cada uno es un **kit** de ataques
   (`boss/fight/<Nombre>Kit`): aviso en el suelo, golpe y abertura, con distancia preferida y fases. `BossBrain` decide y lleva el
   ritmo; no usa las metas de Minecraft. Los avisos viajan en `BossCuePacket` y los pinta `client/render/BossCueRenderer`.
@@ -144,9 +147,9 @@ Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistr
 - **Rivales que piensan** 🔀 (`foe/`): `Habits` dice qué sabe cada cual (seis costumbres, en `Habit`) y `FoeMind`, que lleva todo `AbstractNenNpc`, decide. Lo que hace es un `Move`: `Cut`, `Answer` o `Retreat`. Engañar son
   `Twin` y `Ambush`. `Watch` son los ojos y `Memory`, lo que le han lanzado; los siete grandes usan los dos dentro de `BossBrain`. `Minds` corta la carga (`ChargeCutPacket`) y dice a quién le toca contestar y quién se ha quitado de algo. Aparte, `Reflex` (a quien saca mucho
   nivel casi no le tocan) y `HeadShot` (lo que vuela y da en la cabeza). No se guarda nada con el mundo. Los juega `RivalTests`, y a los siete, `ClashCheck`; números en `BALANCE.md` §41. Doc: `DISENO-RIVALES.md`.
-- **Saber pelear** 🔀 (`foe/Tactic` y `Tactics`): lo que sabe cualquier enemigo corriente según su nivel, del salto atrás al Ko, y su aura, que se gasta. Se cambia por tipo en `data_maps/entity_type/foe_tactics.json`. Fuera: escenas, historia, salas, ecos, Examen, jefes e instructores. Lo juega
-  `TacticTests`, sin pasar aún por la CI. Doc: `DISENO-RIVALES.md`.
-- **3D/criaturas** 🟡: las 9 bestias tienen modelo de Blockbench, sin jugar (E3 en el seguimiento). Las ocho Calamidades salen en su combate, sin jugar: `entity/CalamityEntity`, `blockbench/CALAMIDADES.md`. Kolumflower y PilarDeath, quienes te hacen renacer, salen en su combate con su cuerpo acabado; los gestos de la escena (dormir, despertar, coger, tragar) esperan a la historia: `blockbench/RENACER.md`.
+- **Saber pelear** 🔀 (`foe/Tactic` y `Tactics`): lo que sabe cualquier enemigo corriente según su nivel, del salto atrás al Ko, y su aura, que se gasta. Se cambia por tipo en `data_maps/entity_type/foe_tactics.json`. Fuera: escenas, historia, salas, ecos, Examen, jefes e instructores. Se ve en la Tarjeta y con el Gyo. Lo juega
+  `TacticTests`; números en `BALANCE.md` §41, de antes de la escala. Doc: `DISENO-RIVALES.md`.
+- **3D/criaturas** 🟡: las 9 bestias tienen modelo de Blockbench, sin jugar (E3 en el seguimiento). Las ocho Calamidades duermen en su guarida y despiertan para su combate, sin jugar: `expedition/Sleepers`, `entity/CalamityEntity`, `blockbench/CALAMIDADES.md`. Kolumflower y PilarDeath, quienes te hacen renacer, salen en su combate con su cuerpo acabado; los gestos de la escena (dormir, despertar, coger, tragar) esperan a la historia: `blockbench/RENACER.md`.
 
 ## 6. Ítems y bloques ✅
 
@@ -238,7 +241,7 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
   - `Job`, `Goods`, `Dojo`, `Errand` y `Dispatch`: oficios, lo que producen, las clases y exámenes, y los encargos.
   - `Topic`, `Candidate` y `Recruiting`: qué pide cada persona, cómo se consigue y cómo entra. `Staff` reparte los oficios. `Advice` es la guía de la Sede.
   - `Roads`: los caminos entre edificios. La hoguera la enciende `Works`.
-  - `Townsfolk` pone en el mundo a la gente (`ClanMemberEntity`, no se guarda) y decide qué hace cada uno según la hora. La cara la pinta `client/entity/MemberSkins`.
+  - `Townsfolk` pone en el mundo a la gente (`ClanMemberEntity`, no se guarda) y decide qué hace cada uno según la hora. Qué cara y qué ropa le toca a cada uno lo dice `company/Look`, con las de los vecinos, y las cose `client/entity/MemberSkins`.
   - `Huntmaster`: Mauro, el maestro de bestias. No está en la lista de miembros: no cobra, no ocupa cama y no se le despide. Sus trucos son `hunt/Trick`; el rastro, `hunt/Trails`. Pantalla:
     `HuntmasterScreen`.
   - Lo que pide el cliente llega siempre por `ClanActions`. Pantallas: `ClanScreen`, `ClanNameScreen` y `PlotPlacer`, que enseña el edificio en su sitio.

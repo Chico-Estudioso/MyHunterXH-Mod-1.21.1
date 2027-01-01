@@ -27,7 +27,9 @@ public enum Cast {
     /** La aldea de los humanos ({@link com.myhunterxh.village.Kin}), la que lleva un ala por marca. */
     ALA_GUARDIA, ALA_MAYOR, ALA_GEMELO, ALA_OTRO, ALA_HERRERA, ALA_HUESPED, ALA_VECINA, ALA_VECINO, ALA_CRIO,
     /** Dos caníbales, sin nombre ni aldea todavía. Lo que dicen es de {@link com.myhunterxh.village.Saying}. */
-    BOCA_VECINO, BOCA_VECINA;
+    BOCA_VECINO, BOCA_VECINA,
+    /** Quien llama de parte del Cartel Yevia. No sale en ninguna trama: solo se le ve la cara al hablar. */
+    YEVIA_AGENTE;
 
     /** Con lo que se pide para dibujarlo: su criatura y, detrás, quién es. */
     public static final String ACTOR = "personaje#";

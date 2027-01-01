@@ -47,6 +47,9 @@ jobs:
       - name: Modelos hechos y sin usar
         run: python3 art_templates/modelos/sin_enganchar.py ci
 
+      - name: Nada pide objetos del mod antes de que existan
+        run: python3 .github/registro_antes.py
+
       - name: Qué hay que probar
         id: que
         env:

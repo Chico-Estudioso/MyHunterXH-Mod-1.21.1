@@ -10,6 +10,7 @@ import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,6 +21,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 /**
  * Coliseo del Cielo (Heavens Arena): combates por pisos contra retadores generados.
@@ -30,27 +32,33 @@ public final class HeavensArena {
 
     private HeavensArena() {}
 
-    /** Un luchador del Coliseo: su cara, su nombre (en lang) y de quién toma el tipo y el rango. */
-    private record Fighter(String name, String face, Supplier<EntityType<MentorEntity>> like) {}
+    /** Un luchador del Coliseo: quién es y de quién toma el tipo, el rango y la manera de pelear. Su nombre está en {@code arena.myhunterxh.fighter.<id>} y su skin, en {@code coliseo/<id>.png}. */
+    private record Fighter(String id, Supplier<EntityType<MentorEntity>> like) {
+        String skin() { return SKINS + id; }
+        Component name() { return Component.translatable("arena.myhunterxh.fighter." + id); }
+    }
+
+    /** Dónde están sus skins, dentro de {@code textures/entity}. */
+    public static final String SKINS = "coliseo/";
 
     private static final List<Fighter> TIER1 = List.of(
-            new Fighter("bruto", "maton_callejero", ModEntities.GON),
-            new Fighter("zurda", "delincuente_nen", ModEntities.KILLUA),
-            new Fighter("doctor", "estudiante_medicina", ModEntities.LEORIO),
-            new Fighter("guarda", "guardia_mafia", ModEntities.KURAPIKA),
-            new Fighter("sonrisas", "comerciante_ambulante", ModEntities.ILLUMI),
-            new Fighter("novel", "candidate", ModEntities.PAIRO));
+            new Fighter("pecho_palomo", ModEntities.GON),
+            new Fighter("talon_de_aquiles", ModEntities.KILLUA),
+            new Fighter("bigote_manillar", ModEntities.LEORIO),
+            new Fighter("don_cejon", ModEntities.KURAPIKA),
+            new Fighter("don_desparejado", ModEntities.ILLUMI),
+            new Fighter("trenza_kilometrica", ModEntities.PAIRO));
     private static final List<Fighter> TIER2 = List.of(
-            new Fighter("martillo", "mafioso_armado", ModEntities.BISCUIT),
-            new Fighter("sombra", "asesino_sueldo", ModEntities.HISOKA),
-            new Fighter("artillera", "soldado_peligroso", ModEntities.RAZOR),
-            new Fighter("cartera", "mercader_tematico", ModEntities.SHIZUKU),
-            new Fighter("renegado", "cazador_renegado", ModEntities.POUF));
+            new Fighter("patillas_de_hacha", ModEntities.BISCUIT),
+            new Fighter("nariz_faro", ModEntities.HISOKA),
+            new Fighter("cresta_en_llamas", ModEntities.RAZOR),
+            new Fighter("barba_escoba", ModEntities.SHIZUKU),
+            new Fighter("musculo_y_medio", ModEntities.POUF));
     private static final List<Fighter> TIER3 = List.of(
-            new Fighter("muralla", "mercenario_elite", ModEntities.UVOGIN),
-            new Fighter("condesa", "cazador_elite", ModEntities.SILVA),
-            new Fighter("leyenda", "guardia_real", ModEntities.MOREL),
-            new Fighter("humo", "mercado_negro", ModEntities.NEFERPITOU));
+            new Fighter("puno_sandia", ModEntities.UVOGIN),
+            new Fighter("conde_dienton", ModEntities.SILVA),
+            new Fighter("rodillas_de_oro", ModEntities.MOREL),
+            new Fighter("ojo_de_plato", ModEntities.NEFERPITOU));
 
     /** Contra quién toca en ese piso: siempre el mismo para cada cual, y nunca dos veces seguidas. Null es Hisoka, en persona. */
     private static Fighter pickOpponent(UUID who, int floor) {
@@ -60,12 +68,17 @@ public final class HeavensArena {
         return tier.get(Math.floorMod(who.hashCode() + floor, tier.size()));
     }
 
-    /** La cara de quien espera en ese piso (id de la entidad) y su nombre. */
+    /** Quien espera en un piso: cómo se pide para dibujarlo en una pantalla ({@code GuiActor}) y su nombre. */
     public record Rival(String face, Component name) {}
+
+    /** Los quince, para las fotos y las pruebas. */
+    public static List<Rival> fighters() { return Stream.of(TIER1, TIER2, TIER3).flatMap(List::stream).map(HeavensArena::shown).toList(); }
+
+    private static Rival shown(Fighter f) { return new Rival(BuiltInRegistries.ENTITY_TYPE.getKey(f.like.get()).getPath() + "#" + f.skin(), f.name()); }
 
     public static Rival rival(UUID who, int floor) {
         Fighter f = pickOpponent(who, floor);
-        return f == null ? new Rival("hisoka", ModEntities.HISOKA.get().getDescription()) : new Rival(f.face, Component.translatable("arena.myhunterxh.fighter." + f.name));
+        return f == null ? new Rival("hisoka", ModEntities.HISOKA.get().getDescription()) : shown(f);
     }
 
     /** Lo que paga ese piso: Jenny y experiencia. */
@@ -122,7 +135,7 @@ public final class HeavensArena {
         // Al llegar a los pisos de Nen espera Hisoka, en persona. Los demás son luchadores de la casa.
         Fighter fighter = pickOpponent(player.getUUID(), floor);
         MentorEntity opp = (fighter == null ? ModEntities.HISOKA : fighter.like).get().spawn(level, pos, MobSpawnType.EVENT);
-        if (opp != null && fighter != null) opp.disguise(fighter.face, Component.translatable("arena.myhunterxh.fighter." + fighter.name));
+        if (opp != null && fighter != null) opp.disguise(fighter.skin(), fighter.name());
         if (opp == null) {
             player.displayClientMessage(Component.translatable("arena.myhunterxh.no_space"), true);
             return;

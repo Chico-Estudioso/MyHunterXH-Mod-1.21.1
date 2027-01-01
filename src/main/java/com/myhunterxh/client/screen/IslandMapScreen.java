@@ -139,9 +139,9 @@ public class IslandMapScreen extends NenScreen {
         if (!open(selected.zone)) return selected.zone.boss;
         return switch (selected) {
             case SANTUARIO -> "porpora_vidente";
-            case MERCADO -> "mercader_tematico";
+            case MERCADO -> "mercader_tematico#naipe";
             case PUERTO -> "aldeano_cazador";
-            case CONTRATOS -> "cazador_elite";
+            case CONTRATOS -> "cazador_elite#escribano";
             case PALACIO -> "porpora_centinela";
             default -> IslandTraining.of(selected.zone).teacher;
         };

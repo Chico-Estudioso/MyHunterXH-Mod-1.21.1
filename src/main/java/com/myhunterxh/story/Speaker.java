@@ -42,7 +42,7 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         person("Gon", "gon", true);
         person("Kurapika", "kurapika", true);
         person("El más desconocido", "", true); // nadie le ha visto la cara
-        person("Cartel Yevia", "jefe_mafioso", true);
+        person("Cartel Yevia", Cast.YEVIA_AGENTE.actor(), true);
         person("Examinador", "examiner", false);
         person("Meruem", "meruem", false);
         person("El Primero", "el_primero", false);
