@@ -680,12 +680,15 @@ public final class IslandCheck {
             player.setInvulnerable(true);
         }));
         STEPS.add(() -> pause(40));
+        // Si entró en la sala mientras le hablaban de otra cosa, lo que le dicen al llegar se lo dicen ahora; y a quien le están hablando, tocarlo no le hace nada.
+        STEPS.add(() -> !StoryDialogue.isPlaying(player));
         STEPS.add(once(() -> {
             expect(player.isAlive() && !StoryEncounters.isFighting(player) && NenCapabilityProvider.get(player).innate().rebirths() == 1, "Perder contra PilarDeath mata, o hace renacer");
             GiantEntity pillar = sleeper(island);
             expect(pillar != null && pillar.isAsleep(), "Al perder, PilarDeath no vuelve a dormirse");
             if (pillar != null) PalaceStory.touch(player, pillar);
-            expect(StoryEncounters.isFighting(player) && parts() == 1, "Después de perder vuelve a pedir la ofrenda");
+            expect(StoryEncounters.isFighting(player) && parts() == 1, "Después de perder vuelve a pedir la ofrenda: hablando " + StoryDialogue.isPlaying(player)
+                    + ", ofrecido " + NenCapabilityProvider.get(player).innate().hasSeen(InnateState.OFFERED) + ", piezas " + parts() + ", en " + player.position() + ", él en " + (pillar == null ? "ninguna parte" : pillar.position()));
         }));
         STEPS.add(() -> sleeper(island) != null && !sleeper(island).isAsleep());
         STEPS.add(() -> pause(80));
