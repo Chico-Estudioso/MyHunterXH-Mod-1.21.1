@@ -1035,7 +1035,7 @@ public final class ClientCheck {
         then(10, () -> PacketDistributor.sendToServer(new ActivateHatsuPacket(Ink.ID)));
         then(14, () -> photo(mc, "hatsu-living-ink-pajaro"));
         // Un lobo delante, y mirándolo: en la gente del mod no se entra.
-        look(mc, () -> {
+        Runnable wolf = () -> {
             tidy.run();
             server(p -> {
                 Wolf w = EntityType.WOLF.create(p.serverLevel());
@@ -1044,10 +1044,11 @@ public final class ClientCheck {
                 p.serverLevel().addFreshEntity(w);
                 p.connection.teleport(home[0].x, home[0].y, home[0].z, 0, 17);
             });
-        }, home, "", "two_in_one", 14, new double[] {-3.6, 1.8, 5.8}, new double[] {0, 0.6, 3.4}, Shot.of("dentro", 0.5));
+        };
+        look(mc, wolf, home, "", "two_in_one", 14, new double[] {-3.6, 1.8, 5.8}, new double[] {0, 0.6, 3.4}, Shot.of("dentro", 0.5));
         then(1, () -> inside(mc));
         then(8, () -> photo(mc, "hatsu-two-in-one-ojos-dentro"));
-        look(mc, () -> {
+        Runnable bled = () -> {
             tidy.run();
             server(p -> {
                 Mob e = lit(p, ModWorldNpcs.CAZADOR_RENEGADO.get(), 2.2, 4.6, NenTechnique.ZETSU);
@@ -1056,7 +1057,8 @@ public final class ClientCheck {
                 p.setGameMode(GameType.SURVIVAL); // en creativo no duele, y no hay ritual
                 BloodRite.sample(p, e);
             });
-        }, home, "", "blood_rite", 14, new double[] {-5.4, 4.6, -1.6}, new double[] {0.6, 0.6, 1.8}, Shot.of("circulo", 0.4), Shot.again("corte", 0.1));
+        };
+        look(mc, bled, home, "", "blood_rite", 14, new double[] {-5.4, 4.6, -1.6}, new double[] {0.6, 0.6, 1.8}, Shot.of("circulo", 0.4), Shot.again("corte", 0.1));
         then(1, () -> server(p -> p.setGameMode(GameType.CREATIVE)));
         then(1, () -> choose(s -> {
             s.hearts().clear();
