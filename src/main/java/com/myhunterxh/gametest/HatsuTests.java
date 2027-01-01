@@ -389,8 +389,8 @@ public final class HatsuTests {
         trial("bandada", s -> s.sees("perdido") + s.foeHas("blindness", "glowing") + s.otherHas("blindness", "glowing"));
         TRIALS.put("niebla_roja", new Trial(1, s -> {}, (s, t) -> {
             if (t != 10 && t != 60) return;
-            boolean hurt = s.p.hurt(s.a.damageSources().mobAttack(s.a), 6);
-            if (hurt == (t == 60)) s.saw.add(t == 60 ? "cuerpo" : "intocable");
+            boolean landed = s.p.hurt(s.a.damageSources().mobAttack(s.a), 6);
+            if (landed == (t == 60)) s.saw.add(t == 60 ? "cuerpo" : "intocable");
         }, s -> s.sees("intocable", "cuerpo")));
         TRIALS.put("canon_nucleo", new Trial(1, s -> {}, (s, t) -> {
             if (s.cap.race().isHot()) s.saw.add("caliente"); else if (s.saw.contains("caliente")) s.saw.add("frío");
