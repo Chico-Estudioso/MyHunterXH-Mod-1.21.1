@@ -102,7 +102,7 @@ abstract class PlotTale extends Walker {
         check(Compass.goal(p) == null, "La brújula sigue señalando algo de la trama");
         // Lo dicho se guarda sin traducir: hay que leerlo como lo leería quien juega
         List<String> said = cap().speech().entries().stream().map(e -> Component.Serializer.fromJson(e.text(), p.registryAccess()).getString()).toList();
-        check(!said.isEmpty() && said.stream().noneMatch(t -> t.contains("plot.myhunterxh")), "Alguien dice algo sin escribir: " + said);
+        check(!said.isEmpty() && said.stream().noneMatch(t -> t.contains("myhunterxh.")), "Alguien dice algo sin escribir: " + said);
         check(MissionLog.of(cap(), MissionLog.Live.NONE).stream().noneMatch(e -> e.kind() == MissionLog.Kind.PLOT), "Sigue en la lista de misiones");
         end();
         Bounties.pin(p, null);

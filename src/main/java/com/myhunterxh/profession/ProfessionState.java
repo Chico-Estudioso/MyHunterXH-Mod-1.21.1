@@ -4,6 +4,7 @@ import java.util.EnumMap;
 import java.util.Map;
 import com.myhunterxh.bounty.BountyState;
 import com.myhunterxh.dossier.DossierState;
+import com.myhunterxh.lost.LostState;
 import com.myhunterxh.plot.Plot;
 import com.myhunterxh.plot.PlotState;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
@@ -27,6 +28,8 @@ public final class ProfessionState {
 
     /** El expediente que lleva entre manos, si es de Cazador, y a quién ha cazado. */
     private final DossierState dossier = new DossierState();
+    /** A quién está buscando, si es de Buscador, y a quién ha encontrado. */
+    private final LostState lost = new LostState();
     /** Por dónde va en la trama de cada una. */
     private final Map<Plot, PlotState> plots = new EnumMap<>(Plot.class);
 
@@ -35,6 +38,7 @@ public final class ProfessionState {
 
     public BountyState bounty() { return bounty; }
     public DossierState dossier() { return dossier; }
+    public LostState lost() { return lost; }
     public PlotState plot(Plot which) { return plots.computeIfAbsent(which, w -> new PlotState()); }
 
     /** Suma uno, y dice si con ese se completa la cuenta. */
@@ -63,6 +67,7 @@ public final class ProfessionState {
         tag.putLongArray("found", found.toLongArray());
         tag.put("bounty", bounty.save());
         tag.put("dossier", dossier.save());
+        tag.put("lost", lost.save());
         CompoundTag told = new CompoundTag();
         plots.forEach((plot, s) -> told.put(plot.id(), s.save()));
         tag.put("plots", told);
@@ -73,6 +78,7 @@ public final class ProfessionState {
     public CompoundTag view() {
         CompoundTag tag = save();
         tag.remove("found");
+        tag.put("lost", lost.view());
         return tag;
     }
 
@@ -84,6 +90,7 @@ public final class ProfessionState {
         for (long at : tag.getLongArray("found")) found.add(at);
         bounty.load(tag.getCompound("bounty"));
         dossier.load(tag.getCompound("dossier"));
+        lost.load(tag.getCompound("lost"));
         plots.clear();
         CompoundTag told = tag.getCompound("plots");
         for (Plot plot : Plot.values()) if (told.contains(plot.id())) plot(plot).load(told.getCompound(plot.id()));

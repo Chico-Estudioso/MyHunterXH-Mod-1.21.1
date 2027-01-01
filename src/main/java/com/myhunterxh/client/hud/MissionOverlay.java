@@ -8,12 +8,15 @@ import com.myhunterxh.client.speech.SpeechOverlay;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.common.config.MissionSide;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.lost.Lost;
+import com.myhunterxh.lost.LostState;
 import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.mission.Missions;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.system.StarTrials;
 import com.myhunterxh.network.PhoneActionPacket;
+import com.myhunterxh.network.SignalPacket;
 import com.myhunterxh.story.ExamKit;
 import com.myhunterxh.story.FirstStep;
 import com.myhunterxh.story.StoryGuide;
@@ -48,8 +51,8 @@ public final class MissionOverlay implements LayeredDraw.Layer {
     /** A la derecha, por debajo de los efectos de Minecraft; a la izquierda, por debajo del rango y del entrenamiento. */
     private static final int RIGHT_TOP = 62, LEFT_TOP = 54, MARGIN = 6;
     /** Lo que ocupan la cabecera con su primera línea, la brújula, y lo que va debajo de cada uno. */
-    private static final int HEAD = 29, NEEDLE = 17, LINE = 10, ROW = 11, PAD = 3, MOST_LINES = 3;
-    private static final int BACK = 0xB00C0A12, CYAN = 0xFF55CCFF, GOLD = 0xFFFFD23C, TEXT = 0xFFE4E4EE, DIM = 0xFF9A9AAC, GOOD = 0xFF8FE6A0;
+    private static final int HEAD = 29, NEEDLE = 17, SIGNAL = 15, LINE = 10, ROW = 11, PAD = 3, MOST_LINES = 3, MOST_NOTES = 2;
+    private static final int BACK = 0xB00C0A12, CYAN = 0xFF55CCFF, GOLD = 0xFFFFD23C, TEXT = 0xFFE4E4EE, DIM = 0xFF9A9AAC, GOOD = 0xFF8FE6A0, CALL = 0xFF9AD8C0;
     private static final double THERE = 6;
     private static final long CHEER = 3500;
 
@@ -93,15 +96,20 @@ public final class MissionOverlay implements LayeredDraw.Layer {
         onLeft = side == MissionSide.IZQUIERDA && !NamelessOverlay.isShown(mc);
         BlockPos goal = ClientNenData.gpsTarget();
         View view = NenConfig.COMMON.missionPanelOn.get() ? view(mc, cap) : null;
-        if (goal == null && view == null) return;
+        SignalPacket signal = Lost.of(cap).is(LostState.Step.SEARCHING) ? ClientNenData.signal() : null;
+        if (goal == null && view == null && signal == null) return;
 
         int x = onLeft ? MARGIN : g.guiWidth() - W - MARGIN, y = onLeft ? LEFT_TOP : RIGHT_TOP, room = floor(mc, g, delta, x) - y;
+        // Lo que se busca va lo primero: sin las rayas no se encuentra a nadie.
+        List<FormattedText> notes = signal == null ? List.of() : mc.font.getSplitter().splitLines(Lost.notes(Lost.of(cap)), W - 14, Style.EMPTY);
+        int told = signal == null || room < SIGNAL + PAD ? 0 : SIGNAL + LINE * Math.min(Math.min(MOST_NOTES, notes.size()), (room - SIGNAL - PAD) / LINE);
+        room -= told;
         boolean needle = goal != null && room >= NEEDLE + PAD, head = view != null && room >= HEAD + PAD + (needle ? NEEDLE : 0);
-        if (!needle && !head) return;
+        if (!needle && !head && told == 0) return;
         int left = room - PAD - (head ? HEAD : 0) - (needle ? NEEDLE : 0);
         int more = head ? Math.max(0, Math.min(Math.min(MOST_LINES, view.lines.size()) - 1, left / LINE)) : 0;
         int rows = head ? Math.max(0, Math.min(view.rows.size(), (left - more * LINE) / ROW)) : 0;
-        int h = (head ? HEAD + more * LINE + rows * ROW : 0) + (needle ? NEEDLE : 0) + PAD, color = head ? view.color : CYAN;
+        int h = (head ? HEAD + more * LINE + rows * ROW : 0) + (needle ? NEEDLE : 0) + told + PAD, color = head ? view.color : needle ? CYAN : CALL;
         g.fill(x, y, x + W, y + h, BACK);
         g.fill(x, y, x + 2, y + h, color);
         bottom = y + h;
@@ -111,6 +119,7 @@ public final class MissionOverlay implements LayeredDraw.Layer {
             y += NEEDLE;
         }
         for (int i = 0; i < rows; i++, y += ROW) row(g, mc.font, view.rows.get(i), x, y + 2);
+        if (told > 0) signal(g, mc.font, Lost.of(cap).caller().label(), signal, notes, (told - SIGNAL) / LINE, x, y);
     }
 
     /** Hasta dónde puede bajar sin tapar a nadie. */
@@ -198,6 +207,17 @@ public final class MissionOverlay implements LayeredDraw.Layer {
         int right = font.width(r.amount);
         NenUI.fitText(g, font, r.what, x + 17, y, W - 26 - right, r.met ? DIM : TEXT);
         g.drawString(font, r.amount, x + W - 5 - right, y, r.met ? GOOD : DIM, false);
+    }
+
+    /** Lo bien que se le oye a quien se busca, y lo que ha contado. */
+    private static void signal(GuiGraphics g, Font font, Component who, SignalPacket s, List<FormattedText> notes, int lines, int x, int y) {
+        NenUI.fitText(g, font, who, x + 7, y + 4, W - 48, CALL);
+        NenUI.signal(g, x + W - 33, y + 2, s.strength(), s.dead());
+        for (int i = 0; i < lines; i++) {
+            FormattedText line = notes.get(i);
+            if (i == lines - 1 && lines < notes.size()) line = FormattedText.of(font.plainSubstrByWidth(line.getString().stripTrailing(), W - 20) + "…");
+            g.drawString(font, Language.getInstance().getVisualOrder(line), x + 7, y + SIGNAL + i * LINE, DIM, false);
+        }
     }
 
     /** Hacia dónde, cómo se llama y a cuánto está. */

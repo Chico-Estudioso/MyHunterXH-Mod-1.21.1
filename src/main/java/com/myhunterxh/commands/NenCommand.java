@@ -187,7 +187,17 @@ public final class NenCommand {
                                 .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.dossier.Rogue.values()).map(com.myhunterxh.dossier.Rogue::id), b))
                                 .executes(ctx -> dossier(ctx.getSource(), StringArgumentType.getString(ctx, "quien"), false))
                                 .then(Commands.literal("cebo").executes(ctx -> dossier(ctx.getSource(), StringArgumentType.getString(ctx, "quien"), true)))))
-                // /hxh trama [capítulo] [cartel|fase]  → ese capítulo de la trama de tu profesión, o de esa, sin mirar el grado y con todo a unos pasos
+                // /hxh llamada [quién] [hambre|lobos|bateria]  → alguien que se ha perdido, a unos pasos
+                .then(Commands.literal("llamada")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> lost(ctx.getSource(), "lila", "nada"))
+                        .then(Commands.argument("quien", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(LOST_WHO, b))
+                                .executes(ctx -> lost(ctx.getSource(), StringArgumentType.getString(ctx, "quien"), "nada"))
+                                .then(Commands.argument("pega", StringArgumentType.word())
+                                        .suggests((ctx, b) -> SharedSuggestionProvider.suggest(LOST_HOW, b))
+                                        .executes(ctx -> lost(ctx.getSource(), StringArgumentType.getString(ctx, "quien"), StringArgumentType.getString(ctx, "pega"))))))
+                // /hxh trama [capítulo] [cartel|fase|voz]  → ese capítulo de la trama de tu profesión, o de esa, sin mirar el grado y con todo a unos pasos
                 .then(Commands.literal("trama")
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> plot(ctx.getSource(), 1, null))
@@ -442,6 +452,21 @@ public final class NenCommand {
         if (now) com.myhunterxh.dossier.Dossiers.lure(player);
         return 1;
     }
+
+    /** Quién puede perderse, y lo que se complica, en el orden de {@code LostState.Trouble}. */
+    private static final java.util.List<String> LOST_WHO = com.myhunterxh.lost.Caller.USUAL.stream().map(com.myhunterxh.lost.Caller::id).toList(), LOST_HOW = java.util.List.of("nada", "hambre", "lobos", "bateria");
+
+    private static int lost(CommandSourceStack source, String id, String how) {
+        ServerPlayer player = source.getPlayer();
+        int who = LOST_WHO.indexOf(id), trouble = LOST_HOW.indexOf(how);
+        if (player == null || who < 0 || trouble < 0) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "cmd.myhunterxh.lost.unknown", who < 0 ? id : how));
+            return 0;
+        }
+        com.myhunterxh.lost.Lost.begin(player, com.myhunterxh.lost.Caller.USUAL.get(who), com.myhunterxh.lost.LostState.Trouble.values()[trouble], true);
+        return 1;
+    }
+
     private static int plot(CommandSourceStack source, int chapter, @org.jetbrains.annotations.Nullable String which) {
         ServerPlayer player = source.getPlayer();
         com.myhunterxh.plot.Plot told = java.util.Arrays.stream(com.myhunterxh.plot.Plot.values()).filter(k -> k.id().equals(which)).findFirst().orElse(null);

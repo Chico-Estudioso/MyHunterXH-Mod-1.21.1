@@ -8,8 +8,10 @@ import com.myhunterxh.client.ui.GuiActor;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.dossier.Dossiers;
+import com.myhunterxh.lost.Lost;
 import com.myhunterxh.mission.MafiaMissions;
 import com.myhunterxh.mission.Missions;
+import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.network.FusionLookPacket.Act;
 import net.minecraft.Util;
@@ -270,6 +272,7 @@ public abstract class ContractScreen extends NenScreen {
         int bottom = top() + H - 8;
         if (hasPosters()) out.add(new Act(Bounties.tr("title"), left() + W - 84, top() + 4, 76, 16, true, () -> this.minecraft.setScreen(new WantedScreen(this))));
         if (hasPosters()) out.add(new Act(Dossiers.tr("title"), left() + W - 164, top() + 4, 76, 16, true, () -> this.minecraft.setScreen(new DossierScreen(this))));
+        if (hasPosters() && cap.getHunterRole() == HunterRole.SEEKER) out.add(new Act(Lost.tr("title"), left() + W - 244, top() + 4, 76, 16, true, () -> this.minecraft.setScreen(new LostScreen(this))));
         if (cap.hasMission()) {
             String type = cap.getMissionType();
             int half = (sheetW() - 6) / 2;
