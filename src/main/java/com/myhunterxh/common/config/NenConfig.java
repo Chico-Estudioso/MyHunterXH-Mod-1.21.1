@@ -1724,7 +1724,7 @@ public final class NenConfig {
         b.comment("Las consultas del Medico, y su trama.").push("clinic");
         clinicDaily = b.comment("Consultas al dia.").defineInRange("daily", 1, 0, 100);
         clinicThirdFrom = b.comment("Desde que grado hay tres pacientes en vez de dos.").defineInRange("third_from", 3, 0, 6);
-        clinicPay = b.comment("Lo que paga cada paciente curado, en encargos de caza.").defineInRange("pay", 0.25, 0.0, 1000.0);
+        clinicPay = b.comment("Lo que paga cada paciente curado, en encargos de caza.").defineInRange("pay", 0.2, 0.0, 1000.0);
         clinicPayGrade = b.comment("Lo que se le suma por cada grado.").defineInRange("pay_per_grade", 0.05, 0.0, 1000.0);
         clinicUrgent = b.comment("Lo que se multiplica si tenia prisa.").defineInRange("urgent", 2.0, 1.0, 100.0);
         clinicWrong = b.comment("Lo que se multiplica si se le ha dado antes otra cosa.").defineInRange("wrong", 0.5, 0.0, 1.0);
