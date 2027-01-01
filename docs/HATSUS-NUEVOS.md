@@ -123,6 +123,5 @@ Una espada que se come tu aura. Hasta que te acepta, te quita vida con cada golp
 | Cinco corazones | La mano entrando, y los corazones a la espalda |
 | Señor del elemento | Un estallido distinto para cada uno de los siete |
 
-- **Avisar del golpe a quien lo dibuja** (`HatsuLook.blow`), en los siete de `hatsu/trick/`: se pone a la vez que su dibujo. Los demás ya avisan.
 - **Jugarlos.** Las pruebas de la CI los lanzan todos contra dos enemigos, pero nadie los ha probado a mano.
 - **Lo que no mira ninguna prueba:** Mar abierto junto a una aldea o a lava, la niebla con dos personas y con sombras, volar en el pájaro con una pantalla delante, y el Topo en una arena.

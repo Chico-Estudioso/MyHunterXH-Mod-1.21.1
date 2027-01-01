@@ -45,7 +45,7 @@ Los scripts de dibujo están en `art_templates/hatsus/` y los de modelos en `art
 |---|---|---|
 | 1 | **Leer qué hace de verdad**: alcance, duración, golpes, elemento. Si el nombre dice una cosa y el código otra, manda el código | `python ficha.py <id>` |
 | 2 | **Una frase para la silueta y otra para el movimiento.** Si se parece a otro, se cambia antes de dibujar | `hatsus.json`, en «hatsus» |
-| 3 | **Copiar la plantilla** a `client/hatsu/<Nombre>Fx.java` y cambiar todo lo que lleve `◆` | La columna «Parte de» de [las tablas](#los-68-por-parecido) |
+| 3 | **Copiar la plantilla** a `client/hatsu/<Nombre>Fx.java` y cambiar todo lo que lleve `◆` | La columna «Parte de» de [las tablas](#los-que-hay-por-parecido) |
 | 4 | **Apuntar su ensayo**: gesto, carga, alcance, cuándo da y a cuánto está el otro. Con los números del paso 1 | `hatsus.json`, en «ensayos» |
 | 5 | **Mirarlo ya**, aunque sea con el modelo de la plantilla | `python dibujar.py prueba <id>` |
 | 6 | **El modelo**, si es una cosa: `<id>.js` en `art_templates/modelos/`, y su línea en `tipos.json` | `python hacer.py <id>`, y en Blockbench `Taller.load('<id>'); Taller.save('<id>')` |
@@ -292,7 +292,9 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 | Cascotes negros un par de imágenes al abrirse el suelo | El bloque roto se queda a oscuras hasta que le llega la luz | Mientras, la del hueco de encima (`HatsuStage.lightAt`) |
 | Dos dibujos «iguales» no lo eran | Retocar una pieza común cambia los que ya la usan | `dibujar.py iguales` antes de cada commit |
 
-## Los 68, por parecido
+## Los que hay, por parecido
+
+Cien: los 68 primeros están en el juego, y del lote 7 al 11 faltan por dibujar.
 
 En cada lote van seguidos los que comparten plantilla: el primero cuesta y los demás salen rápido. La frase es el punto de partida, no algo cerrado.
 Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py tabla`.

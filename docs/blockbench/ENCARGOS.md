@@ -2,7 +2,9 @@
 
 Lo que el código necesita ahora, en orden y por separado. Cada bloque se le puede pegar tal cual a la sesión de Blockbench. Cuando uno llega a `main`, se borra de aquí.
 
-**Ahora mismo hay tres:** [las seis formas de raza](#las-seis-formas-de-raza), [los seis Hatsus de la aldea](#los-seis-hatsus-de-la-aldea) y, cuando el autor tenga las imágenes, [los personajes sencillos](#personajes-sencillos-desde-una-imagen).
+**Ahora mismo hay tres:** [los seis Hatsus de la aldea](#los-seis-hatsus-de-la-aldea), [los veintiséis Hatsus nuevos](#los-veintiséis-hatsus-nuevos) y, cuando el autor tenga las imágenes, [los personajes sencillos](#personajes-sencillos-desde-una-imagen). Las seis formas de raza ya tienen cuerpo (#365): las engancha la sesión del código.
+
+**Qué está hecho y nadie usa todavía** lo dice [un script](LO-QUE-YA-HAY.md#lo-que-está-hecho-y-el-juego-no-usa). Un modelo nuevo se engancha o se apunta en `art_templates/modelos/esperan.json`.
 
 **No hacen falta todavía:** las bestias que hablan, que las lleva el autor aparte; y el Primero, que espera a que se decida dónde sale.
 
@@ -65,7 +67,89 @@ Lo que mide cada uno es lo que hace de verdad: antes de dibujar, `ficha.py <id>`
 | `desgarro` (lobo) | Tres surcos en diagonal: derecha, izquierda, derecha | `DRAW` | 4,5 bloques; caen a 0,2, 0,45 y 0,7 s |
 | `dentellada` (caníbales) | Una mandíbula suelta que se cierra, y un hilo rojo que vuelve | `PALM` | 4 bloques. `charge` dice lo herido que estaba el otro: cuanto más, más gordo el hilo |
 
-La bandada y [la forma del cuervo](../DISENO-FORMAS.md) son el mismo pájaro: conviene hacerlos juntos.
+Son el lote 7 de [la receta](RECETA-HATSUS.md#los-que-hay-por-parecido). La bandada y [la forma del cuervo](../DISENO-FORMAS.md) son el mismo pájaro: conviene hacerlos juntos.
+
+## Los veintiséis Hatsus nuevos
+
+Ya funcionan, con partículas. Falta su aspecto, con [la receta](RECETA-HATSUS.md#los-que-hay-por-parecido). Qué hace cada uno y cómo se le para, en [`HATSUS-NUEVOS.md`](../HATSUS-NUEVOS.md).
+
+![Los iconos de los veintiséis](../img/hatsus-nuevos.jpg)
+
+| Lote | Qué son | Cuáles |
+|---|---|---|
+| 8 | Golpes y cuerpo | Patada de remolino, Puños de brasa, Ocho nodos, Puño de nodos, Sesenta y cuatro golpes, Remolino, Bisturí de aura, Pulso perfecto |
+| 9 | Materia | Telaraña, Espinas, Polvo de hierro, Oro de araña, Maqueta, Ramas |
+| 10 | Sitios y engaños | Campo de niebla, Mar abierto, Señor del elemento, Hilo de vida, Topo, Espejismos |
+| 11 | Criaturas y rituales | Tinta viva, Papel, Flauta de las tres bestias, Dos en uno, Ritual de sangre, Cinco corazones |
+
+La silueta, el movimiento, las medidas y los avisos de cada uno están en `art_templates/hatsus/hatsus.json`, y los enseña `python ficha.py <id>`. Cuando uno está en el juego, se le quitan `medidas` y `avisa`.
+
+**Lo primero**, para pegar tal cual. Lleva dentro el lote 8:
+
+```
+Te encargo el aspecto de los veintiséis Hatsus nuevos del mod, en cuatro lotes. Ya funcionan, con partículas: falta dibujarlos como los 68 anteriores.
+
+ANTES DE EMPEZAR
+- Parte de main al día y lee entero docs/blockbench/RECETA-HATSUS.md. Los que quedan están en sus tablas, del lote 7 al 11. El 7 son los seis de la aldea: si no los has hecho, van primero.
+- Para cada uno, python ficha.py <id> te dice qué hace, su rango, su gesto, su elemento, lo que mide de verdad, lo que el servidor ya avisa (mode, again, over) y el código. Manda el código. La silueta y el movimiento son el punto de partida: mejóralos si se te ocurre algo mejor.
+
+CÓMO TIENEN QUE SER
+- El rango manda. Los de Maestro, súper espectaculares: silencio antes, varias capas, y un final que sea una escena aparte. Los de Avanzado, siempre por encima de los de Principiante y por debajo de los de Maestro. Cada uno con su toque propio.
+- Dos no pueden tener la misma silueta, tampoco con los 68 de antes. Se reutilizan las piezas, no la silueta.
+- Miden lo que hacen, ni más ni menos. Y no tapan la mira de quien lo lanza.
+- El que lleve un elemento, que se note cuál es.
+
+CÓMO TRABAJAR
+- Empieza por uno solo y enséñame la lámina y el vídeo. Con mi visto bueno, los demás de tres en tres.
+- Con el visto bueno, al juego: los pasos están en «Al juego» de la receta. Quita .undrawn() de su ficha en HatsuSheets y añade sus fotos.
+- Antes de cada commit, python dibujar.py iguales: nada de lo aprobado puede cambiar.
+- Lo que uses dos veces, como pieza o script, y apuntado en la receta. Los fallos nuevos, en su lista de fallos.
+- No cambies lo que hace ningún Hatsu, ni su daño ni sus tiempos. Si te falta un aviso para dibujar algo, dímelo y lo añade la otra sesión.
+- Un gesto nuevo se hace como dice docs/AMPLIAR-EL-MOD.md, punto 3.
+- Para verlos en el juego: /hxh hatsu learn <id>.
+- Un pull request por lote, con el seguimiento y el changelog al día.
+
+AHORA
+Lote 8, golpes y cuerpo: whirl_kick, ember_fists, eight_nodes, node_fist, sixty_four, aura_whirl, aura_scalpel, perfect_pulse.
+- Gestos nuevos: un salto con giro y barrido para whirl_kick, con una patada al frente para la segunda; y girar el cuerpo entero sobre un pie para aura_whirl.
+- eight_nodes y sixty_four son de los que más se tienen que recordar del mod. En los ocho nodos, cada nodo que se abre tiene que verse más que el anterior. En los 64 golpes, cada ráfaga va más deprisa.
+- El aro de la mira de perfect_pulse ya está hecho (PulseOverlay): no lo toques.
+```
+
+**Después, uno cada vez,** cuando el anterior esté en `main`:
+
+```
+Sigue con el lote 9, materia: aura_web, bone_thorns, iron_dust, spider_gold, scale_model, branches.
+- Los bloques de spider_gold, scale_model y branches los pone ya el juego. Aquí va lo de alrededor: cómo salen y cómo se van.
+- bone_thorns sigue la mirada mientras crece: no es una línea recta. Hace falta también el modelo de la púa que se lleva en la mano, que hoy es un hueso de Minecraft: el modelo con docs/blockbench/RECETA-OBJETOS.md, y me avisas para que la otra sesión lo enganche.
+- aura_web e iron_dust hacen cuatro cosas distintas cada uno: las cuatro tienen que verse de la misma familia.
+```
+
+```
+Sigue con el lote 10, sitios y engaños: mist_field, open_sea, element_lord, life_thread, mole, mirages.
+- mist_field ya ciega por dentro. Falta verla desde fuera, y tiene que parecer un sitio y no humo.
+- El agua de open_sea la pone el juego. Aquí, cómo sube, la ola, la columna y cómo se va.
+- element_lord son siete estallidos, uno por elemento: que se sepa cuál es con los ojos medio cerrados.
+- En mole no se te ve: se ve la tierra.
+```
+
+```
+Sigue con el lote 11, criaturas y rituales: living_ink, paper_folding, three_beast_flute, two_in_one, blood_rite, five_hearts. Es el más largo.
+- living_ink y paper_folding llevan criaturas pequeñas que hoy son animales de Minecraft teñidos: tigre, pájaro, ratón, grulla, avión, rana y muñeco. Sus cuerpos los dibuja ConjuredRenderer. El dibujo que pinta cada jugador ya sale con relieve: no lo toques.
+- three_beast_flute necesita tres bestias propias. Hoy llevan prestados los cuerpos de Cerbero, Hidra y Grifo. Haz primero una y enséñamela. También la flauta en la mano y un gesto de tocarla, quieto y andando.
+- blood_rite necesita un gesto de cortarse. Sin sangre a chorros: un corte y un hilo.
+- five_hearts: los corazones que llevas ganados se ven flotando a tu espalda mientras tengas el Hatsu elegido.
+```
+
+**El Arma con voluntad,** cuando se quiera: no depende de los demás.
+
+```
+Haz el modelo en la mano del Arma con voluntad (willful_blade), con docs/blockbench/RECETA-OBJETOS.md.
+- Es una espada grande y oscura que se come el aura de a quien golpea, y que muerde a quien la lleva hasta que lo acepta.
+- Hoja casi negra con venas moradas que brillan, un ojo en la guarda y dientes a lo largo del filo. Que parezca viva aunque esté quieta.
+- El dibujo del inventario no cambia.
+- Enséñame la lámina antes de darla por buena. Para verla: /give @s myhunterxh:willful_blade.
+```
 
 ## Personajes sencillos, desde una imagen
 
