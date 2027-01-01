@@ -27,7 +27,7 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe las bestias jugando.
 
-## [0.127.0] — En preparación — Los siete jefes, con su cuerpo
+## [0.127.0] — En preparación — Los siete jefes, con su cuerpo (#354)
 
 **Todavía no se ven en el juego.**
 
