@@ -294,6 +294,7 @@ public final class Tomb {
         double c = g.c(l.x), r = g.r(l.z), before = f.room == g.index ? f.along : r;
         f.room = g.index;
         f.along = r;
+        p.resetFallDistance(); // quien cae al foso saltando cae de más alto, y ni así le duele
         if (l.y < -1.2 && g.kind == Kind.AIR) {
             if (++f.fallen >= PIT) {
                 f.fallen = 0;

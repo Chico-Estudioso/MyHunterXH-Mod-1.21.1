@@ -24,7 +24,7 @@ final class TombWalk {
     /** Un paso del camino. {@code falls}: la trampa en la que se mete a propósito, o -1. En cuanto salta, sigue. */
     private record Leg(Spot to, @Nullable Gallery in, int falls) {}
 
-    private static final double CROUCHED = 0.0655, PIT = -3;
+    private static final double CROUCHED = 0.0655, PIT = -3, BODY = 0.3;
 
     final Tomb tomb;
     private final ServerPlayer p;
@@ -94,10 +94,12 @@ final class TombWalk {
         p.setDeltaMovement(Vec3.ZERO);
         p.resetFallDistance();
         p.setSprinting(false);
-        if (!isOver() && legs.get(next).falls >= 0 && tomb.has(legs.get(next).falls)) on();
+        if (isOver()) return true;
+        Vec3 l = tomb.local(p.position());
+        // Al foso se cae después de que salte: cuando ya no queda suelo debajo de ningún pie.
+        if (legs.get(next).falls >= 0 && tomb.has(legs.get(next).falls) && (legs.get(next).in.kind != Kind.AIR || l.y < -1.2)) on();
         if (isOver()) return true;
         Leg leg = legs.get(next);
-        Vec3 l = tomb.local(p.position());
         if (l.y < -1.2 && l.z > 0) return false; // en el foso: ya lo sacarán
         double dx = leg.to.x() - l.x, dz = leg.to.z() - l.z, far = Math.hypot(dx, dz);
         p.setShiftKeyDown(leg.to.move() == Move.CROUCH || careful && tomb.zone(p) == TombPlan.Zone.STAIRS);
@@ -114,7 +116,7 @@ final class TombWalk {
         }
         if (leg.to.move() == Move.DOOR) touch(p, door(leg.in, leg.in.answer(0)));
         if (leg.to.move() == Move.HIDE) {
-            if (!clear(leg.in)) return false;
+            if (far > 0.02 || !clear(leg.in)) return false; // en el tick en que llega no sale: puede que tenga que esperar a alguien
             on();
             return tick(); // sale en cuanto puede
         }
@@ -129,11 +131,14 @@ final class TombWalk {
 
     private BlockPos door(Gallery g, int i) { return tomb.pos(g.cellX(g.door(i)), 0, g.cellZ(Gallery.DOOR)); }
 
-    /** ¿No hay suelo ahí? */
+    /** ¿No hay suelo debajo de ningún pie? Con uno en el borde, se aguanta: meterlo ya en el foso sería meterlo en la pared. */
     private boolean drops(double x, double z) {
-        Gallery g = tomb.plan.at(x, z);
-        int trap = g == null || g.kind != Kind.AIR ? -1 : g.under(g.c(x), g.r(z));
-        return trap >= 0 && tomb.has(g.first + trap);
+        for (double dx = -BODY; dx <= BODY; dx += 2 * BODY) for (double dz = -BODY; dz <= BODY; dz += 2 * BODY) {
+            Gallery g = tomb.plan.at(x + dx, z + dz);
+            int trap = g == null || g.kind != Kind.AIR ? -1 : g.under(g.c(x + dx), g.r(z + dz));
+            if (trap < 0 || !tomb.has(g.first + trap)) return false;
+        }
+        return true;
     }
 
     private static double height(int ticks) {
