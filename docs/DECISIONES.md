@@ -4,7 +4,7 @@
 
 Con cada una va lo que haré si dices que sí. Para contestar basta con «sí a todo el grupo 1», o con los números que cambiarías.
 
-Última actualización: **2026-12-31**
+Última actualización: **2027-01-01**
 
 ## 1. Kolumflower y PilarDeath
 
@@ -55,6 +55,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **MO3 · Ocho Hatsus que no enseña nadie** | Paso Relámpago, Lanza de Sangre, Nova de Escarcha, Tormenta de Golpeos, Campo de Llamas, Pozo de Gravedad, Cadena de Rayo y Lluvia de Estrellas solo salen como premio de La Vena. Cada instructor enseña tres y en sus pantallas no cabe una más. **Por defecto:** hago sitio para una cuarta y los reparto entre los de su tipo y rango |
 | **«No hay campana a la vista»** | Es lo que se lee al empezar su combate, y encima del altar hay una de treinta bloques. ¿Cambio el texto? Yo diría que sí |
 | **¿Se ve a las Calamidades antes de pelear?** | Hoy no: salen cuando se hunde la tarima. Podrían estar ahí dormidas al llegar. Yo las pondría dormidas |
+| **¿Cuánto brillan los objetos en la mano?** | Por un fallo del taller, lo que brilla en los dieciséis primeros lo hace al máximo, hasta de noche: la llave, el Cuchillo de Nen, el agua de la Copa… Yo bajaría las piedras y el agua, y dejaría al máximo las pantallas. Mientras, se quedan como están |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
 | **Las nueve bestias** | Están en el juego y nadie las ha jugado. Al probarlas, decir si se pueden elegir ya al renacer. Hasta entonces, no |
 | **Próximo ejecutable** | Espera a que lo digas |

@@ -379,10 +379,10 @@ Trabajo `cliente (guaridas)`. Se hacen solas: `python art_templates/hatsus/nube.
 
 | Foto | Está bien si… | Estado |
 |---|---|---|
-| `objetos-ojos-1` … `-8` | Hay uno en cada mano, se leen de frente y ninguno tapa la mira | ⬜ |
+| `objetos-ojos-1` … `-9` | Hay uno en cada mano, se leen de frente y ninguno tapa la mira. En la última, uno solo. En las Esposas de Nen se ven las dos argollas y los eslabones | ⬜ |
 | `objetos-fuera` | El jugador lleva dos, cogidos por donde toca | ⬜ |
-| `objetos-otros` | Ocho soportes con dos cada uno. Ninguno flota lejos de la mano | ⬜ |
-| `objetos-marcos` | Los dieciséis en la pared, de frente, sin meterse en ella | ⬜ |
+| `objetos-otros` | Nueve soportes con dos cada uno, menos el último. Ninguno flota lejos de la mano. Las Esposas cuelgan de los dedos | ⬜ |
+| `objetos-marcos` | Los diecisiete en la pared, de frente, sin meterse en ella | ⬜ |
 | `objetos-suelo` | Tirados en el suelo, enteros y sin hundirse | ⬜ |
 | `objetos-inventario` | Aquí **no** hay modelos: los dibujos planos de siempre | ⬜ |
 
