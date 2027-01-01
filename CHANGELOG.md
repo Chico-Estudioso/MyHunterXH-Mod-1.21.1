@@ -27,7 +27,7 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
-## [0.143.0] — 2027-01-01 — La gente nueva, con su cuerpo (#NNN)
+## [0.143.0] — 2027-01-01 — La gente nueva, con su cuerpo (#368)
 
 **Todavía no salen en el juego.** Son veintinueve, de los dibujos y las skins del autor:
 

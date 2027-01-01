@@ -437,7 +437,7 @@ Trabajo `cliente (bestias)`. Se hacen solas: `python art_templates/hatsus/nube.p
 
 ## La gente nueva
 
-**Todavía no están enganchados** (#NNN). Cuando lo estén, las mismas fotos que los doce de la serie, de seis en seis. Cómo tienen que verse: las láminas de [`GENTE.md`](blockbench/GENTE.md#la-gente-de-las-aldeas-de-la-trama-y-los-instructores).
+**Todavía no están enganchados** (#368). Cuando lo estén, las mismas fotos que los doce de la serie, de seis en seis. Cómo tienen que verse: las láminas de [`GENTE.md`](blockbench/GENTE.md#la-gente-de-las-aldeas-de-la-trama-y-los-instructores).
 
 | Qué | Está bien si… | Estado |
 |---|---|---|
