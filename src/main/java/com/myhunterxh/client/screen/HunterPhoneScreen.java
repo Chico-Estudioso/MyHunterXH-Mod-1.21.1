@@ -28,6 +28,7 @@ import com.myhunterxh.party.Parties;
 import com.myhunterxh.phone.Bestiary;
 import com.myhunterxh.phone.PhoneContacts;
 import com.myhunterxh.phone.Visits;
+import com.myhunterxh.profession.Professions;
 import com.myhunterxh.story.Speaker;
 import com.myhunterxh.story.SpeechLog;
 import com.myhunterxh.story.FirstStep;
@@ -543,7 +544,7 @@ public class HunterPhoneScreen extends PickScreen {
                 {"card.rank", Component.literal(cap.getHunterRank().getDisplayName()), GOLD},
                 {"card.type", typed ? Component.translatable("nen.myhunterxh.type." + cap.getNenType().getSerialName()) : Component.literal("???"), color},
                 {"card.clan", Component.translatable(cap.getHunterClan().getTranslationKey()), TEXT},
-                {"card.role", role == HunterRole.NONE ? tr("card.no_role") : Component.literal(role.getDisplayName()), TEXT},
+                {"card.role", role == HunterRole.NONE ? tr("card.no_role") : Component.translatable(role.getTranslationKey()).append(" " + Professions.roman(Professions.grade(cap)) + " · " + Professions.progress(cap)), TEXT},
                 {"card.jenny", Component.literal(String.format("%,d", cap.getJenny())), TEXT}};
         int ty = y + 26;
         for (Object[] row : rows) {

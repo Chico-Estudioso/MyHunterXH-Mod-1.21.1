@@ -1,8 +1,8 @@
 package com.myhunterxh.hatsu;
 
+import com.myhunterxh.entity.Boss;
 import com.myhunterxh.entity.ClanMemberEntity;
 import com.myhunterxh.entity.NenBeastEntity;
-import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.entity.SmokeSoldierEntity;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.party.Parties;
@@ -56,7 +56,7 @@ public final class Aim {
         if (mob.getTarget() != null) return true;
         if (mob instanceof NeutralMob) return false;
         return mob instanceof Enemy || mob instanceof WorldNpcEntity npc && npc.isHostile()
-                || mob instanceof NenMentor mentor && mentor.isBoss();
+                || Boss.is(mob);
     }
 
     /** A quien miras, si no hay una pared en medio. */

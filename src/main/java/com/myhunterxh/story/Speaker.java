@@ -2,6 +2,7 @@ package com.myhunterxh.story;
 
 import com.myhunterxh.expedition.ActFour;
 import com.myhunterxh.mentor.Teacher;
+import com.myhunterxh.plot.Cast;
 
 import java.util.HashMap;
 import java.util.Locale;
@@ -50,8 +51,15 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         person("Corazón Escarlata", "carmesi_corazon", false);
         person("Carretero", "comerciante_ambulante", false);
         person("Subastador", "", false);
+        // Los de las tramas de las profesiones (plot/Cast)
+        person("Vesna", Cast.VESNA.actor(), true);
+        person("Aldana", Cast.ALDANA.actor(), true);
+        person("Elio", Cast.ELIO.actor(), false);
+        person("Bruna", Cast.BRUNA.actor(), false);
+        person("Teo", Cast.TEO.actor(), false);
+        person("Tinta", Cast.TINTA.actor(), false);
         for (String voice : new String[] {"Voz", "Voz de la isla", "La grieta", "Rhoe", "Beyra"}) KNOWN.put(voice, new Known("", Kind.VOICE, false));
-        for (String note : new String[] {"Cuaderno de Dorn", "Dorn's notebook", "Hoja de Beyra", "Beyra's page"}) KNOWN.put(note, new Known("", Kind.NOTE, false));
+        for (String note : new String[] {"Cuaderno de Dorn", "Dorn's notebook", "Hoja de Beyra", "Beyra's page", "Recibo", "Receipt", "El papel", "The paper"}) KNOWN.put(note, new Known("", Kind.NOTE, false));
         for (String next : new String[] {"Objetivo", "Goal", "Objective"}) KNOWN.put(next, new Known("", Kind.NEXT, false));
         for (String tip : new String[] {"Consejo", "Tip", "Historia", "Story"}) KNOWN.put(tip, new Known("", Kind.TIP, false));
     }

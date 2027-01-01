@@ -152,7 +152,7 @@ public final class Herd implements Ground {
     @Override
     public boolean opens(ServerPlayer p, BlockPos pos) {
         if (!stash.isWaiting(pos)) return false;
-        stash.fill(p, layout.place().spoil, memory.won ? 1.0 : NenConfig.COMMON.squadStolen.get());
+        stash.fill(p, layout.place().spoil, memory.won ? 1.0 : NenConfig.COMMON.squadStolen.get(), false);
         if (!memory.won) p.displayClientMessage(Garrison.tr("stolen_den"), true);
         changed();
         return false;

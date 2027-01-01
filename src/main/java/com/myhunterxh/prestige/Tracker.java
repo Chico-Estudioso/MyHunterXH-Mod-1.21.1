@@ -59,7 +59,7 @@ public final class Tracker {
         Prey prey = PreyBook.of(foe);
         Grade ceiling = Grade.ceiling(HuntEvents.levelOf(foe, prey));
         return prey.parts().stream().mapToInt(part -> {
-            Grade g = ceiling.with(Harvest.note(part, 100, Wounds.of(foe), Wounds.unseen(foe), spoil));
+            Grade g = ceiling.with(Harvest.note(part, 100, Wounds.of(foe), Wounds.unseen(foe), spoil) + com.myhunterxh.profession.Professions.carving(com.myhunterxh.nen.capability.NenCapabilityProvider.get(p)));
             return g == null ? -1 : g.ordinal();
         }).toArray();
     }

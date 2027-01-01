@@ -13,6 +13,7 @@
 | Qué es | Lo que hace | Cómo se ve |
 |---|---|---|
 | Una Calamidad | Su método en `expedition/BreathEncounter` | `geo/entity/<id>.geo.json` y `animations/entity/<id>.animation.json`; cuándo pega cada gesto, en `entity/CalamityForm` |
+| Un gigante | Su clase en `giant/` | Lo mismo, con su id; cuándo pega cada gesto, en `giant/GiantKind` |
 | Un jefe | Los `move(...)` de su kit, en `boss/fight/` | Lo mismo, con su id |
 | Una bestia y su forma híbrida | Su clase en `fusion/kit/` | Lo mismo, y `entity/BeastForm` |
 | Un Hatsu | `art_templates/hatsus/ficha.py <id>`, que lo cuenta todo | Su clase en `client/hatsu/` |
@@ -20,6 +21,15 @@
 | Un objeto en la mano | Su clase en `items/` | `art_templates/objetos/objetos.py` |
 
 **Mirar también los PR abiertos:** lo último de Blockbench suele estar en una rama `claude/blockbench-…` que todavía no ha llegado a `main`.
+
+## Los gigantes
+
+| | Lo que hace en su combate | Con qué gesto |
+|---|---|---|
+| **Kolumflower** | Raíces bajo los pies · radios de espinas · beber, que se contesta con Ren · se atraganta | `attack` · `cast` · `drink` · `phase2` |
+| **PilarDeath** | Hilos por el suelo · anillos alternos · las cinco posturas · se le abre el pecho | `attack` · `cast` · `ask_*` · `phase2` |
+
+Los dos duermen con `death`. Entero, en [`DISENO-GIGANTES.md`](../DISENO-GIGANTES.md).
 
 ## Las Calamidades
 
@@ -38,7 +48,7 @@ Las ocho **ya tienen su combate programado**, desde el tercer y el cuarto acto, 
 
 ## Quienes te hacen renacer
 
-Al revés que las Calamidades: **tienen cuerpo y gestos, y les falta el combate.** Cuándo pega cada uno, dónde va la persona cogida y lo que ocupan, en [`RENACER.md`](RENACER.md).
+**Tienen cuerpo, gestos y combate** ([`DISENO-GIGANTES.md`](../DISENO-GIGANTES.md)), y les falta la escena de la historia. Cuándo pega cada uno, dónde va la persona cogida y lo que ocupan, en [`RENACER.md`](RENACER.md).
 
 | | Lo que ya sabe hacer |
 |---|---|

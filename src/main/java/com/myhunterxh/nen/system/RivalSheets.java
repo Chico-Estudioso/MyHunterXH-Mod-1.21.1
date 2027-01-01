@@ -6,8 +6,10 @@ import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.entity.SceneEntity;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.entity.ai.NenCombatGoal;
+import com.myhunterxh.giant.GiantEntity;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.items.NenImbuedItem;
 import com.myhunterxh.nen.HunterAttribute;
@@ -191,8 +193,7 @@ public final class RivalSheets {
         double foeResist = foe.aura ? NenTier.fromLevel(foe.level).tenResistance() * foeDefense : 0.0;
         double myMult = tenOut * HunterAttributes.meleeMult(cap)
                 * (foe.aura ? cfg.combatDamageTen.get() : cfg.combatDamageNoNen.get())
-                * NenProgression.nenDamageScale(cap.getHunterLevel())
-                * RoleAttributes.nenDamageBonus(cap) * (1.0 - foeResist);
+                * NenProgression.nenDamageScale(cap.getHunterLevel()) * (1.0 - foeResist);
         double weapon = me.getAttributeValue(Attributes.ATTACK_DAMAGE);
         double ko = Math.max(weapon, myTier.koMultiplier()
                 * NenImbuedItem.channelingFactor(me.getMainHandItem(), me.level().getGameTime())) * myMult;
@@ -292,7 +293,7 @@ public final class RivalSheets {
         return hexagon(ofEntity(foe));
     }
 
-    /** Lo que se lee del Primero: no tiene tipo, no cabe en la ficha y no hay nada que comparar. */
+    /** Lo que se lee del Primero, y de un gigante: no tiene tipo, no cabe en la ficha y no hay nada que comparar. */
     private static RivalSheet beyond(String entity, Component name) {
         int[] all = new int[HunterAttribute.COUNT];
         java.util.Arrays.fill(all, RivalSheet.BEYOND);
@@ -302,6 +303,7 @@ public final class RivalSheets {
     /** Ficha de alguien que está delante. Otro jugador enseña sus atributos de verdad. */
     public static RivalSheet read(Player me, LivingEntity foe) {
         if (foe.getType() == ModWorldNpcs.EL_PRIMERO.get()) return beyond("el_primero", foe.getDisplayName());
+        if (foe instanceof GiantEntity giant) return beyond(giant.kind.id, giant.kind.title()); // tampoco tiene un tipo que se pueda leer
         INenCapability cap = NenCapabilityProvider.get(me);
         if (foe instanceof WorldNpcEntity npc) FoeGrowth.meet(npc, me); // se lee como va a pelear
         INenCapability foeCap = NenCapabilityProvider.getOrNull(foe);
@@ -309,7 +311,7 @@ public final class RivalSheets {
         boolean player = foe instanceof Player && foeCap != null;
         NenType type = foe instanceof NenMentor m ? m.getMentorType()
                 : foeCap != null && foeCap.isNenUnlocked() ? foeCap.getNenType() : null;
-        return sheet(me, cap, BuiltInRegistries.ENTITY_TYPE.getKey(foe.getType()).getPath(), foe.getDisplayName(), type, stats,
+        return sheet(me, cap, foe instanceof SceneEntity someone ? someone.actor() : BuiltInRegistries.ENTITY_TYPE.getKey(foe.getType()).getPath(), foe.getDisplayName(), type, stats,
                 player ? HunterAttributes.values(foeCap) : hexagon(stats),
                 player ? HunterAttributes.auraDefense(foe, foeCap) : foe instanceof NenMentor m && m.isBoss()
                         ? m.getAuraGuard() / NenTier.fromLevel(stats.level).tenResistance() : 1.0F);

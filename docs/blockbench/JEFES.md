@@ -151,7 +151,7 @@ De sus otros gestos: en `phase2` aprieta el balón hasta que revienta en dos (ti
 
 ![Hisoka desde los cuatro lados, en silueta y con sus ataques y gestos. Dibujo de Blockbench, no del juego](../img/modelo-hisoka-body.png)
 
-Como en la serie: el pelo rojo hacia arriba como una llama y morado por debajo, la estrella y la lágrima en la cara, la chaquetilla celeste con los cuatro palos de la baraja, las bandas rosas, el pañuelo amarillo y los zapatos de punta vuelta. 43 huesos, 410 cubos y 44 animaciones. Mide 2,3 bloques, sin contar su `Attributes.SCALE`.
+Como en la serie: el pelo rojo hacia arriba como una llama y morado por debajo, la estrella y la lágrima en la cara, la chaquetilla celeste con los cuatro palos de la baraja, las bandas rosas, el pañuelo amarillo y los zapatos de punta vuelta. 43 huesos, 410 cubos y 44 animaciones. Mide 2,3 bloques.
 
 **Te miente con el cuerpo.** Enseña una mano y trabaja con la otra, pero siempre se puede ver: en el amago, las cartas abiertas están a su espalda, y en la goma escondida, el hilo baja por detrás hasta el suelo. En reposo tiene una mano en la cadera y con la otra juega con una carta.
 

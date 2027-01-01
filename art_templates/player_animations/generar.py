@@ -6,57 +6,9 @@ Las posturas se dicen por dónde está cada mano, en píxeles del modelo (x: la 
 suelo está en 24; z: delante es negativo), y de ahí salen los giros. Los archivos se abren con Blockbench.
 """
 import json, math, os, sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 OUT=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../src/main/resources/assets/myhunterxh/player_animations')
-def mat(x,y,z):
-    x,y,z=[math.radians(a) for a in (x,y,z)]
-    cx,sx,cy,sy,cz,sz=math.cos(x),math.sin(x),math.cos(y),math.sin(y),math.cos(z),math.sin(z)
-    return [[cz*cy,cz*sy*sx-sz*cx,cz*sy*cx+sz*sx],[sz*cy,sz*sy*sx+cz*cx,sz*sy*cx-cz*sx],[-sy,cy*sx,cy*cx]]
-def tmul(m,v): return [sum(m[r][c]*v[r] for r in range(3)) for c in range(3)]
-R=lambda v:[round(a,1) for a in v]
-class P:
-    """una postura: objetivos de las manos en el espacio del modelo (y hacia abajo, -z delante, -x derecha)"""
-    def __init__(s,waist=(0,0,0),wpos=(0,0,0),root=(0,0,0),rpos=(0,0,0),head=(0,0,0),r=None,l=None,rl=(0,0,0),ll=(0,0,0),rz=0,lz=0):
-        s.b={}
-        s.b['waist']=(waist,wpos); s.b['root']=(root,rpos); s.b['head']=(head,(0,0,0))
-        s.b['right_leg']=(rl,(0,0,0)); s.b['left_leg']=(ll,(0,0,0))
-        W=mat(*waist)
-        for side,t,tw in (('right_arm',r,rz),('left_arm',l,lz)):
-            if t is None: continue
-            sh=[-5,2,0] if side[0]=='r' else [5,2,0]
-            # objetivo en el espacio del tronco
-            q=[t[0]-wpos[0],t[1]-12+wpos[1],t[2]-wpos[2]]
-            q=tmul(W,q); q[1]+=12
-            d=[q[i]-sh[i] for i in range(3)]; n=math.sqrt(sum(a*a for a in d)); u=[a/n for a in d]
-            # la mano está a 9 px del hombro; el hombro cede hasta 3
-            give=max(-3,min(3,n-9)); pos=[u[0]*give,-u[1]*give,u[2]*give]
-            x=-math.degrees(math.acos(max(-1,min(1,u[1])))); y=math.degrees(math.atan2(-u[0],-u[2]))
-            s.b[side]=((x,y,tw),pos)
-def clip(keys,length,loop='hold_on_last_frame'):
-    """keys: [(t, P, easing)]"""
-    bones={}
-    for t,p,e in keys:
-        for b,(rot,pos) in p.b.items():
-            d=bones.setdefault(b,{'rotation':{},'position':{}})
-            for k,v in (('rotation',rot),('position',pos)):
-                d[k][f'{t:.2f}']={'vector':R(v),'easing':e}
-    for b in list(bones):
-        for k in ('rotation','position'):
-            if all(all(abs(a)<1e-6 for a in v['vector']) for v in bones[b][k].values()): del bones[b][k]
-        if not bones[b]: del bones[b]
-    return {'loop':loop,'animation_length':length,'bones':bones}
-def unwrap(c):
-    for b in c['bones'].values():
-        r=b.get('rotation')
-        if not r: continue
-        prev=None
-        for k in r:
-            v=r[k]['vector']
-            if prev:
-                for i in range(3):
-                    while v[i]-prev[i]>180: v[i]=round(v[i]-360,1)
-                    while v[i]-prev[i]<-180: v[i]=round(v[i]+360,1)
-            prev=v
-    return c
+from comun import mat, P, clip, unwrap
 A={}
 def add(name,charge,release,channel=None):
     A[name+'.charge']=unwrap(charge); A[name+'.release']=unwrap(release)

@@ -191,7 +191,7 @@ public class SmokeSoldierEntity extends PathfinderMob implements GeoEntity {
     /** Quien iba a por su dueño, o no va a por nadie, se cree que el bueno es este. */
     private void taunt(ServerPlayer who) {
         for (LivingEntity e : Aim.near(who.serverLevel(), position(), 14.0, who)) {
-            if (e instanceof Mob mob && Aim.hostile(mob) && !(mob instanceof NenMentor boss && boss.isBoss())
+            if (e instanceof Mob mob && Aim.hostile(mob) && !Boss.is(mob)
                     && (mob.getTarget() == null || mob.getTarget() == who)) {
                 mob.setTarget(this);
             }

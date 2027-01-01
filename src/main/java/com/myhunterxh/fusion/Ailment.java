@@ -2,7 +2,7 @@ package com.myhunterxh.fusion;
 
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
-import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.entity.Boss;
 import com.myhunterxh.hunt.alpha.AlphaEntity;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -35,7 +35,7 @@ public enum Ailment {
     }
 
     public static boolean isBoss(LivingEntity e) {
-        return e instanceof NenMentor mentor && mentor.isBoss() || e instanceof AlphaEntity || e instanceof WitherBoss || e instanceof EnderDragon || e instanceof Warden;
+        return Boss.is(e) || e instanceof AlphaEntity || e instanceof WitherBoss || e instanceof EnderDragon || e instanceof Warden;
     }
 
     public static int lasting(LivingEntity e, int ticks) {

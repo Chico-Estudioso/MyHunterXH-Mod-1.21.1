@@ -1,17 +1,17 @@
 # Quienes te hacen renacer: Kolumflower y PilarDeath
 
-Los dos cuerpos están hechos y guardados en el mod, **sin enganchar**: falta su combate, que es del código. Los encargó el autor el 2026-12-31. Esta página es para quien lo programe: cuándo pega cada gesto, dónde va cada cosa y lo que ocupa.
+Los dos cuerpos están hechos y **salen en su combate** ([`DISENO-GIGANTES.md`](../DISENO-GIGANTES.md)). Falta la escena de la historia, que usará los gestos nuevos. Los encargó el autor el 2026-12-31. Esta página es para quien la programe: cuándo pega cada gesto, dónde va cada cosa y lo que ocupa.
 
 | | Modelo | Enemigo entero | Dónde sale | Lo que falta |
 |---|---|---|---|---|
-| **[Kolumflower](#kolumflower)** | 100 %, sin jugar 🔀 | 45 % | Sala del trono del Palacio, en Pórpora | Combate, frases, sonidos y botín. Las K1 a K3 de [`DECISIONES.md`](../DECISIONES.md#1-kolumflower-y-pilardeath) |
-| **[PilarDeath](#pilardeath)** | 100 %, sin jugar 🔀 | 35 % | Lo decide el autor (K4) | Lo mismo, y **el gesto con el que te hace renacer**: depende de la historia y no se ha inventado |
+| **[Kolumflower](#kolumflower)** | 100 %, sin jugar 🔀 | 70 % | Sala del trono del Palacio, en Pórpora | La escena, frases, sonidos y botín. Las K1 a K3 de [`DECISIONES.md`](../DECISIONES.md#1-kolumflower-y-pilardeath) |
+| **[PilarDeath](#pilardeath)** | 100 %, sin jugar 🔀 | 65 % | Lo decide el autor (K4) | Lo mismo, y **el gesto con el que te hace renacer**: depende de la historia y no se ha inventado |
 
 *El porcentaje del modelo es lo que se hace en Blockbench; el del enemigo cuenta también lo que falta en el juego. Son cuentas a ojo.*
 
 **Los números de esta página ya van al doble**, que es como se verán. Un segundo son 20 tics. En `tipos.json` los dos son `jefe_criatura`, el tipo de los jefes con cuerpo propio (`jefe` es solo para personas).
 
-**Su combate se está haciendo en el #350** (`giant/`), con los modelos de antes. Comprobado el 2026-12-31: estos duran lo mismo que pide `GiantKind` en todos los gestos que usa, y pegan en el mismo tic. Al juntar las dos ramas **se quedan estos archivos** (`geo`, `animations` y `textures`) y no hay que tocar ningún número. Lo que ese combate no usa todavía: `sleep`, `wake`, `shrug`, `catch`, `swallow` y `stagger`.
+**Su combate está en `giant/`** (#350) y usa ya estos archivos: duran lo mismo que pide `GiantKind` en todos sus gestos, y pegan en el mismo tic. Lo que ese combate no usa todavía: `sleep`, `wake`, `shrug`, `catch`, `swallow` y `stagger`.
 
 ## Kolumflower
 

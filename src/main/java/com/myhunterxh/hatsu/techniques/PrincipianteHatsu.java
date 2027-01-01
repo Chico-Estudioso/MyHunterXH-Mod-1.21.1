@@ -174,7 +174,7 @@ public final class PrincipianteHatsu {
                 if (elapsed % 5 != 0) return true;
                 LivingEntity target = worstOff(p);
                 if (target == null) return elapsed > 0 ? false : fail(p, "healthy");
-                target.heal(1.0F);
+                com.myhunterxh.profession.Professions.heal(p, target, 1.0F);
                 ServerLevel level = p.serverLevel();
                 HatsuLook.blow(p, id()).on(target).pulse().reach(8.0).send();
                 HatsuLook.before(() -> {
