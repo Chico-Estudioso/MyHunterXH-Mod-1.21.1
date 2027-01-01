@@ -5,10 +5,13 @@ import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.screen.HeistScreen;
 import com.myhunterxh.client.screen.HunterCardScreen;
 import com.myhunterxh.client.screen.LostScreen;
+import com.myhunterxh.client.screen.PlotBoxScreen;
+import com.myhunterxh.client.screen.PlotLetterScreen;
 import com.myhunterxh.client.screen.PlotMapScreen;
 import com.myhunterxh.client.screen.PlotPhotoScreen;
 import com.myhunterxh.client.screen.PlotPosterScreen;
 import com.myhunterxh.client.screen.StoryChoiceScreen;
+import com.myhunterxh.client.screen.TombScreen;
 import com.myhunterxh.client.screen.WantedScreen;
 import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.heist.Chaser;
@@ -24,6 +27,9 @@ import com.myhunterxh.plot.Cast;
 import com.myhunterxh.plot.Plot;
 import com.myhunterxh.plot.Plots;
 import com.myhunterxh.plot.Scene;
+import com.myhunterxh.plot.caja.Crypt;
+import com.myhunterxh.plot.caja.OwnTomb;
+import com.myhunterxh.plot.caja.SiempreLlegaAntes;
 import com.myhunterxh.plot.cartel.CartelEnBlanco;
 import com.myhunterxh.plot.fase.Archive;
 import com.myhunterxh.plot.fase.Corral;
@@ -38,7 +44,12 @@ import com.myhunterxh.plot.voz.Stare;
 import com.myhunterxh.story.Speech;
 import com.myhunterxh.story.StoryChoices;
 import com.myhunterxh.story.StoryDialogue;
+import com.myhunterxh.tomb.Tomb;
+import com.myhunterxh.tomb.TombPlan;
+import com.myhunterxh.tomb.Tombs;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Mob;
@@ -59,6 +70,7 @@ final class PlotCheck {
     /** En qué parte y en qué momento está, contado por el servidor, y qué hay que mirar. */
     private static volatile String now = "";
     private static volatile Vec3 there = Vec3.ZERO;
+    private static volatile Tomb tomb;
 
     private PlotCheck() {}
 
@@ -82,6 +94,7 @@ final class PlotCheck {
         fase(mc);
         voz(mc);
         nombre(mc);
+        caja(mc);
         ClientCheck.then(4, () -> {
             ClientCheck.inside(mc);
             ClientCheck.server(p -> {
@@ -359,7 +372,7 @@ final class PlotCheck {
         shot(mc, "cuatro-ventanas", "waits", 20, () -> spot.add(-4, 2.5, -4), () -> spot.add(0.8, 0.8, 1));
         // V
         at(mc, Plot.NOMBRE, 5, ElNombre.TRUTH, 13_200);
-        shot(mc, "dalia-cara", ElNombre.TRUTH, 20, 1.6, 1.8, 0.2);
+        shot(mc, "dalia-cara", ElNombre.TRUTH, 20, () -> spot.add(2, 1.7, 0.6), () -> spot.add(0.6, 1.3, 3.2));
         asks(mc, "el-nombre", Cast.DALIA_CARA);
         at(mc, Plot.NOMBRE, 5, ElNombre.LAST, 18_000);
         shot(mc, "tres-candados-guardia", "in", 20, () -> spot.add(-5, 3.4, -5), () -> spot.add(1, 0.6, 1.5));
@@ -389,6 +402,85 @@ final class PlotCheck {
             Plots.jump(p, Plot.NOMBRE, 1);
             sign(p, Signature.CORONA, 0);
         }));
+    }
+
+    private static void caja(Minecraft mc) {
+        // I: el campamento, y la primera galería como la ve quien se para, con su panel
+        at(mc, Plot.CAJA, 1, SiempreLlegaAntes.MEET, 1_000);
+        shot(mc, "tumba-campamento", "out", 20, () -> spot.add(-2.4, 3.2, -9.6), () -> spot.add(3.6, 0.8, -1.4));
+        asks(mc, "gafas", Cast.OSVALDO_HOY);
+        at(mc, Plot.CAJA, 1, SiempreLlegaAntes.FIRST, 1_000);
+        stands(2.5, 5.5, 22);
+        ClientCheck.then(50, () -> ClientCheck.photo(mc, "trama-tumba-losas"));
+        // II: los papeles que ha dejado alguien
+        at(mc, Plot.CAJA, 2, SiempreLlegaAntes.SECOND, 1_000);
+        shot(mc, "tumba-papeles", "out", 20, () -> in(2.2, 1.8, 15.2), () -> in(5, 1.3, 16.2));
+        // III: el panadero y la bola, que salió cuadrada
+        at(mc, Plot.CAJA, 3, SiempreLlegaAntes.RACE, 1_000);
+        shot(mc, "temprano", "meets", 20, () -> spot.add(-1.2, 1.9, -4.2), () -> spot.add(1, 1, -0.8));
+        stands(8.5, 23.5, 10);
+        ClientCheck.when(() -> tomb != null && Math.abs(Math.floorMod(tomb.age(), TombPlan.CYCLE) - TombPlan.SLIDES - 12) < 5, WAIT, () -> ClientCheck.photo(mc, "trama-tumba-bola"), 1);
+        // IV: la mesa de los papeles, y la panadería
+        at(mc, Plot.CAJA, 4, SiempreLlegaAntes.LETTER, 1_000);
+        shot(mc, "tumba-mesa", "", 20, 3.2, 2.4, -4.6);
+        ClientCheck.screen(mc, "trama-letras", PlotLetterScreen::new);
+        ClientCheck.screen(mc, "trama-letras-no", () -> new PlotLetterScreen().missed(1));
+        at(mc, Plot.CAJA, 4, SiempreLlegaAntes.HOUSE, 1_000);
+        shot(mc, "panaderia", "out", 20, () -> spot.add(-3.4, 2.6, -6.4), () -> spot.add(3.4, 0.9, -3));
+        stands(2.5, 14.5, 10);
+        ClientCheck.then(50, () -> ClientCheck.photo(mc, "trama-tumba-dardos"));
+        // V: la caja, la carta, lo que se elige y las dos últimas
+        at(mc, Plot.CAJA, 5, SiempreLlegaAntes.FIFTH, 1_000);
+        shot(mc, "tumba-caja", "out", 20, () -> spot.add(0.6, 2, -6.4), () -> spot.add(0.8, 0.8, -1));
+        ClientCheck.screen(mc, "trama-carta", PlotBoxScreen::new);
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            Plot.CAJA.state(NenCapabilityProvider.get(p)).note(Crypt.KEY, 1);
+            Plot.CAJA.state(NenCapabilityProvider.get(p)).note("read", 1);
+        }));
+        asks(mc, "la-caja", Cast.OSVALDO_GAFAS);
+        at(mc, Plot.CAJA, 5, SiempreLlegaAntes.SIXTH, 1_000);
+        shot(mc, "tumba-los-tres", "out", 20, () -> in(8.5, 2, 12.6), () -> in(8.5, 1, 7));
+        at(mc, Plot.CAJA, 5, SiempreLlegaAntes.OWN, 1_000);
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            if (Plots.of(p) instanceof OwnTomb it) for (int[] c : new int[][] {{1, 2}, {2, 3}, {3, 2}, {0, 5}, {2, 6}}) it.tomb.touch(p, it.tile(c[0], c[1]));
+        }));
+        stands(2.5, 5.5, 26);
+        ClientCheck.then(30, () -> ClientCheck.photo(mc, "trama-tumba-propia"));
+        // Las de cada día: el mapa a medias, entero, y la puerta
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            StoryDialogue.clear(p);
+            Plots.jump(p, Plot.CAJA, Plot.CHAPTERS);
+            Plots.rest(p, Plot.CAJA);
+            SiempreLlegaAntes.finished(NenCapabilityProvider.get(p));
+            p.connection.teleport(spot.x, spot.y, spot.z - AHEAD, 0, 8);
+            Tombs.begin(p, BlockPos.containing(spot), 4, 3);
+        }));
+        ClientCheck.then(20, () -> { });
+        ClientCheck.screen(mc, "tumba", () -> new TombScreen(null));
+        ClientCheck.then(1, () -> ClientCheck.server(Tombs::found));
+        ClientCheck.then(10, () -> ClientCheck.inside(mc));
+        ClientCheck.then(20, () -> ClientCheck.photo(mc, "trama-tumba-puerta"));
+        ClientCheck.screen(mc, "tumba-entera", () -> new TombScreen(null));
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            StoryDialogue.clear(p);
+            Tombs.close(p);
+            Plots.jump(p, Plot.CAJA, 1);
+            p.connection.teleport(spot.x, spot.y, spot.z - AHEAD, 0, 8);
+        }));
+    }
+
+    /** Ese punto de la tumba que haya puesta, contado como en su plano. */
+    private static Vec3 in(double x, double y, double z) { return tomb == null ? spot : tomb.world(x, y, z); }
+
+    /** Le planta ahí dentro, mirando un poco hacia abajo, y la cámara en sus ojos: lo del panel y lo que se nota solo sale a quien está dentro. */
+    private static void stands(double x, double z, int pitch) {
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            StoryDialogue.clear(p);
+            if (!(Plots.of(p) instanceof Crypt it)) return;
+            Vec3 to = it.tomb.stand(x, z);
+            p.connection.teleport(to.x, to.y, to.z, it.tomb.yaw(x > 5.5 ? Direction.NORTH : Direction.SOUTH), pitch);
+        }));
+        ClientCheck.then(8, () -> ClientCheck.inside(Minecraft.getInstance()));
     }
 
     private static String chased() {
@@ -421,6 +513,7 @@ final class PlotCheck {
                 StoryChoices.clear(p);
                 p.serverLevel().setDayTime(hour);
                 Plots.jump(p, plot, chapter);
+                if (!p.blockPosition().closerThan(BlockPos.containing(spot), AHEAD + 6) || p.getZ() > spot.z - 1) p.connection.teleport(spot.x, spot.y, spot.z - AHEAD, 0, 8); // se ha quedado dentro de algo
                 if (!plot.state(NenCapabilityProvider.get(p)).is(beat)) Plots.go(p, plot, beat);
             });
         });
@@ -436,6 +529,7 @@ final class PlotCheck {
                 now = "found/";
                 return;
             }
+            tomb = it instanceof Crypt c ? c.tomb : null;
             if (it instanceof LongNight n) there = n.hunter().position();
             else if (it instanceof Corral c && c.beast() != null) there = c.beast().position();
             now = it == null ? "" : Plot.of(NenCapabilityProvider.get(p)).state(NenCapabilityProvider.get(p)).beat() + "/" + it.phase() + (it instanceof LastFire f && f.field().isDanger(p.position(), 8) ? "/falls" : "");
@@ -460,7 +554,7 @@ final class PlotCheck {
                 else it.talk(p, it.one(who));
             });
         });
-        ClientCheck.when(() -> mc.screen instanceof StoryChoiceScreen, WAIT, () -> { }, 60);
+        ClientCheck.when(() -> mc.screen instanceof StoryChoiceScreen, WAIT, () -> { }, 120);
         ClientCheck.then(1, () -> ClientCheck.photo(mc, "gui-trama-" + name));
         ClientCheck.then(1, () -> mc.setScreen(null));
     }

@@ -161,6 +161,12 @@ public final class ClientScreenOpener {
 
     /** Abre la pantalla de una trama: la foto del archivo del Examen o el mapa a medias. */
     public static void openPlotPage(String plot) {
+        if (plot.equals(com.myhunterxh.plot.Plot.CAJA.id())) {
+            var cap = ClientNenData.localPlayer();
+            boolean letters = cap != null && com.myhunterxh.plot.Plot.CAJA.state(cap).is(com.myhunterxh.plot.caja.SiempreLlegaAntes.LETTER);
+            Minecraft.getInstance().setScreen(letters ? new com.myhunterxh.client.screen.PlotLetterScreen() : new com.myhunterxh.client.screen.PlotBoxScreen());
+            return;
+        }
         Minecraft.getInstance().setScreen(plot.equals(com.myhunterxh.plot.Plot.VOZ.id()) ? new com.myhunterxh.client.screen.PlotMapScreen()
                 : plot.equals(com.myhunterxh.plot.Plot.NOMBRE.id()) ? new com.myhunterxh.client.screen.PlotPosterScreen() : new com.myhunterxh.client.screen.PlotPhotoScreen());
     }

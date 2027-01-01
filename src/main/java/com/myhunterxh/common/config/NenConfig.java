@@ -694,6 +694,8 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue lostPay, lostPayGrade, lostAided, lostSee, lostWolfHealth, lostWolfBite, vozEye, vozTouch, vozPay;
     public final ModConfigSpec.IntValue heistDaily, heistChase, heistSong, heistWait, nombreWindow, nombreLatch;
     public final ModConfigSpec.DoubleValue heistRise, heistFall, heistClose, heistSongDrop, heistMeet, heistMeetMule, heistPay, heistPayGrade, heistQuiet, heistNobody, heistHard, heistChaseTip, heistChaseWin, nombreSight, nombreZetsu, nombrePay;
+    public final ModConfigSpec.IntValue tombDaily, tombSpare, tombBigFrom;
+    public final ModConfigSpec.DoubleValue tombPay, tombPayGrade, tombBig, tombClean, tombBigChance, tombZone, tombWorth, tombWorthGrade, cajaPay;
     public final ModConfigSpec.IntValue faseWatch, faseMargin, faseNight, fasePulse, faseHead, faseRags, faseOpen, faseTugs, faseWait;
     public final ModConfigSpec.DoubleValue faseSmell, faseWarns, faseHurts, faseRests, faseSpeed, faseHeld, faseShare, faseSpares, fasePay;
     public final ModConfigSpec.DoubleValue bountyBeaten, bountySurprise, bountyRunsAt, bountyRun, bountyYields, bountyRises, bountyLost;
@@ -1700,6 +1702,21 @@ public final class NenConfig {
         heistChaseTip = b.comment("Lo que paga por decirle por donde se ha ido, en encargos de caza.").defineInRange("chase_tip", 0.25, 0.0, 1000.0);
         heistChaseWin = b.comment("Y lo que da ganarle.").defineInRange("chase_win", 1.0, 0.0, 1000.0);
         nombrePay = b.comment("El nombre: lo que paga acabarla, en encargos de caza.").defineInRange("plot_pay", 10.0, 0.0, 1000.0);
+        b.pop();
+
+        b.comment("Las tumbas del Cazador de Tesoros, y su trama.").push("tomb");
+        tombDaily = b.comment("Mapas al dia.").defineInRange("daily", 1, 0, 100);
+        tombSpare = b.comment("Trozos de mapa que se pueden guardar.").defineInRange("spare", 3, 0, 100);
+        tombZone = b.comment("A cuantos bloques de la puerta puede caer el centro de la zona, con dos trozos.").defineInRange("zone", 40.0, 0.0, 200.0);
+        tombPay = b.comment("Lo que paga una tumba ademas de lo que haya en las vasijas, en encargos de caza.").defineInRange("pay", 0.6, 0.0, 1000.0);
+        tombPayGrade = b.comment("Lo que se le suma por cada grado.").defineInRange("pay_per_grade", 0.1, 0.0, 1000.0);
+        tombWorth = b.comment("Lo que hay entre las cinco vasijas, en encargos de caza.").defineInRange("worth", 0.6, 0.0, 1000.0);
+        tombWorthGrade = b.comment("Lo que se le suma por cada grado.").defineInRange("worth_per_grade", 0.12, 0.0, 1000.0);
+        tombClean = b.comment("Lo que se multiplica la paga si no ha saltado ninguna trampa.").defineInRange("clean", 1.25, 1.0, 100.0);
+        tombBigFrom = b.comment("Desde que grado hay tumbas de cinco galerias.").defineInRange("big_from", 3, 0, 5);
+        tombBigChance = b.comment("Cuantas de cada una lo son.").defineInRange("big_chance", 0.4, 0.0, 1.0);
+        tombBig = b.comment("Lo que se multiplica en ellas.").defineInRange("big", 1.5, 1.0, 100.0);
+        cajaPay = b.comment("Siempre llega antes: lo que paga acabarla, en encargos de caza.").defineInRange("plot_pay", 10.0, 0.0, 1000.0);
         b.pop();
 
         b.comment("Forajido (Outlaw): recompensa por su cabeza (bounty volatil que sube al matar y decae)")

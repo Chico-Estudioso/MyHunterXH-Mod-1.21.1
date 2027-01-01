@@ -209,7 +209,14 @@ public final class NenCommand {
                                 .then(Commands.argument("fuera", StringArgumentType.word())
                                         .suggests((ctx, b) -> SharedSuggestionProvider.suggest(new String[] {"tino", "magda", "ovidio", "imposible"}, b))
                                         .executes(ctx -> heist(ctx.getSource(), StringArgumentType.getString(ctx, "sitio"), StringArgumentType.getString(ctx, "fuera"))))))
-                // /hxh trama [capítulo] [cartel|fase|voz|nombre]  → ese capítulo de la trama de tu profesión, o de esa, sin mirar el grado y con todo a unos pasos
+                // /hxh tumba [grande|nota]  → una tumba ahí delante con el mapa entero: de cinco galerías, o con una nota de quien pasó antes
+                .then(Commands.literal("tumba")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> tomb(ctx.getSource(), ""))
+                        .then(Commands.argument("como", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(new String[] {"grande", "nota"}, b))
+                                .executes(ctx -> tomb(ctx.getSource(), StringArgumentType.getString(ctx, "como")))))
+                // /hxh trama [capítulo] [cartel|fase|voz|nombre|caja]  → ese capítulo de la trama de tu profesión, o de esa, sin mirar el grado y con todo a unos pasos
                 .then(Commands.literal("trama")
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> plot(ctx.getSource(), 1, null))
@@ -511,6 +518,16 @@ public final class NenCommand {
         com.myhunterxh.squad.Grounds.open(player.serverLevel(), ground.layout(), null, player);
         com.myhunterxh.heist.Heists.begin(player, ground.layout(), hard ? 0 : crew, hard);
         source.sendSuccess(() -> Component.translatable("cmd.myhunterxh.heist", place.label()), false);
+        return 1;
+    }
+
+    private static int tomb(CommandSourceStack source, String how) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null || !java.util.List.of("", "grande", "nota").contains(how) || !com.myhunterxh.tomb.Tombs.demo(player, how.equals("grande"), how.equals("nota"))) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "cmd.myhunterxh.tomb.none", how));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.translatable("cmd.myhunterxh.tomb"), false);
         return 1;
     }
 

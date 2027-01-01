@@ -66,6 +66,13 @@ public class CastEntity extends SceneEntity {
         setDropChance(EquipmentSlot.MAINHAND, 0);
     }
 
+    /** Ni empuja ni se le empuja: quien espera a su lado en una tumba acabaría debajo de la bola, y quien está sentado, fuera de su silla. */
+    @Override
+    public boolean isPushable() { return false; }
+
+    @Override
+    protected void pushEntities() {}
+
     @Override
     public String actor() { return cast().actor(); }
 

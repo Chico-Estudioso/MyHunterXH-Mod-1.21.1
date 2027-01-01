@@ -200,6 +200,16 @@ public final class ClientNenData {
     @Nullable
     public static com.myhunterxh.network.AlarmPacket alarm() { return alarm; }
 
+    // --- Por dónde va, mientras está dentro de una tumba ---
+    @Nullable
+    private static com.myhunterxh.network.TombPacket tomb;
+
+    public static void setTomb(@Nullable com.myhunterxh.network.TombPacket now) { tomb = now; }
+
+    /** La galería y lo que pone en la pared, o null si no está en ninguna. */
+    @Nullable
+    public static com.myhunterxh.network.TombPacket tomb() { return tomb; }
+
     // --- Misiones ---
     @Nullable
     private static com.myhunterxh.story.StoryGuide.Step story;
