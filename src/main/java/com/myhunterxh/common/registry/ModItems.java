@@ -576,6 +576,16 @@ public final class ModItems {
     /** La noche en que te cazan: a quien te busca, le lleva la contraria. */
     public static final DeferredItem<com.myhunterxh.items.ScentedRagItem> SCENTED_RAG = ITEMS.registerItem("scented_rag", com.myhunterxh.items.ScentedRagItem::new, new Item.Properties().stacksTo(16));
 
+    /** Las letras de Nen: con qué se escriben, y lo escrito. Los tres últimos llevan dentro la letra y su nota. */
+    public static final DeferredItem<com.myhunterxh.items.NenBrushItem> NEN_BRUSH = ITEMS.registerItem("nen_brush", com.myhunterxh.items.NenBrushItem::new,
+            new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON));
+    public static final DeferredItem<com.myhunterxh.items.LetterTalismanItem> LETTER_TALISMAN = ITEMS.registerItem("letter_talisman", com.myhunterxh.items.LetterTalismanItem::new,
+            new Item.Properties().stacksTo(16));
+    public static final DeferredItem<com.myhunterxh.items.StorageScrollItem> STORAGE_SCROLL = ITEMS.registerItem("storage_scroll", com.myhunterxh.items.StorageScrollItem::new,
+            new Item.Properties().stacksTo(1).fireResistant().rarity(net.minecraft.world.item.Rarity.UNCOMMON));
+    public static final DeferredItem<com.myhunterxh.items.ArtScrollItem> ART_SCROLL = ITEMS.registerItem("art_scroll", com.myhunterxh.items.ArtScrollItem::new,
+            new Item.Properties().stacksTo(1).fireResistant().rarity(net.minecraft.world.item.Rarity.RARE));
+
     /** De la aldea de los humanos: lo que señala la entrada, y lo que dice quién manda. */
     public static final DeferredItem<com.myhunterxh.items.RavenItem> RAVEN_FEATHER = ITEMS.registerItem("raven_feather", props -> new com.myhunterxh.items.RavenItem(false, props),
             new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON));
@@ -813,6 +823,8 @@ public final class ModItems {
                         output.accept(PRESS_BLUEPRINT.get());
                         output.accept(NEN_CUFFS.get());
                         output.accept(SCENTED_RAG.get());
+                        output.accept(NEN_BRUSH.get());
+                        com.myhunterxh.letter.Letters.samples().forEach(output::accept);
                         output.accept(RAVEN_FEATHER.get());
                         output.accept(RAVEN_MEDALLION.get());
                         output.accept(ModBlocks.AURA_LANTERN.get());

@@ -63,7 +63,9 @@ public final class Rebirth {
             "bestiaryDiscovered", "completedAchievements", "renRecordTicks", "sparWins", "meditationXpTotal",
             "arenaFloor", "missionsCompleted", "ownedCards", "phoneContacts", "islandTraining", "hunt", "prestige", "expedition", "nameless", "robe", "fusion", "beasts", "coliseum", "speech",
             // Cómo le gusta jugar
-            "quickOff", "followed", "shapes", "tricks");
+            "quickOff", "followed", "shapes", "tricks",
+            // Lo que ha aprendido con la mano
+            "letters");
 
     private static final String FOLDER = "myhunterxh_renacer";
     /** En la copia: si llevaba el Ojo de Aura, que es un objeto y no está en sus datos. */

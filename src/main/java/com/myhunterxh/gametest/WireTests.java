@@ -42,7 +42,7 @@ import java.util.TreeMap;
 public final class WireTests {
 
     /** Mandan un número en un byte (o en tres) a propósito: son posiciones de una lista corta o notas que nunca pasan de ahí. */
-    private static final Set<String> NARROW = Set.of("attribute_action", "fusion_action", "rival_sheets", "harvest_part");
+    private static final Set<String> NARROW = Set.of("attribute_action", "fusion_action", "rival_sheets", "harvest_part", "write_letter");
 
     private WireTests() {}
 
