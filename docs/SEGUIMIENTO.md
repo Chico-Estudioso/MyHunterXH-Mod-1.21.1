@@ -1194,6 +1194,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Por dentro:** los dos combates con Bilina son el mismo, uno en la calle y otro en la piedra.
 - **Arreglado antes de juntarla:** Ruxiona no llegaba andando. Se quedaba lejos y, a los 25 segundos, hablaba desde allí. Ahora va derecha con `entity/ai/PostGoal`, se para delante y habla. La línea `ALDEA` dice de dónde sale, a cuánto habla y lo que tarda.
 - **Visto en fotos:** un recuadro en el reflejo del agua, un texto cortado en «Tu gente» y otro encima de la esfera del aura con la forma de orca. Arreglados los tres.
+- **Una prueba que salía según la suerte:** la de los carteles pedía que quien huye se alejara más de 6 bloques en una sala cerrada de 7. Dependía del rincón al que corriera. Ahora quien persigue se pone en el rincón más cercano a él, y tiene que cruzar la sala.
 - **Falta:** las otras cinco aldeas, cada una con su guion.
 - **Sin probar en juego:** T541 a T549.
 
