@@ -6,6 +6,7 @@ import com.myhunterxh.entity.Boss;
 import com.myhunterxh.entity.SmokeSoldierEntity;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.NenControl;
 import com.myhunterxh.hatsu.trick.Pick.Mirage;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -84,7 +85,8 @@ public final class Mirages {
         if (in.isEmpty()) return "nobody";
         List<LivingEntity> fooled = in.stream().filter(e -> fools(p, e)).toList();
         if (fooled.isEmpty()) return "sees_through";
-        p.serverLevel().sendParticles(Dust.of(COLOR, 1.4F), at.x, at.y + 0.1, at.z, 50, radius * 0.5, 0.05, radius * 0.5, 0);
+        HatsuLook.blow(p, ID).at(at).reach(radius).lasts(ticks).send();
+        HatsuLook.sparks(ID, () -> p.serverLevel().sendParticles(Dust.of(COLOR, 1.4F), at.x, at.y + 0.1, at.z, 50, radius * 0.5, 0.05, radius * 0.5, 0));
         for (LivingEntity e : fooled) new Pit(p, e, shorter(e, ticks), at, radius).begin();
         return null;
     }
@@ -99,6 +101,7 @@ public final class Mirages {
         LivingEntity t = Aim.target(p, RANGE);
         if (t == null) return "target";
         if (Boss.is(t) || !fools(p, t)) return "sees_through";
+        HatsuLook.blow(p, ID).on(t).lasts(ticks).mode(2).send();
         new Doom(p, t, ticks).begin();
         return null;
     }
@@ -125,6 +128,7 @@ public final class Mirages {
         for (LivingEntity e : Aim.near(p, 14)) {
             if (e instanceof Mob mob && !Boss.is(mob) && mob.getTarget() == p && fools(p, mob)) mob.setTarget(three.get(p.getRandom().nextInt(three.size())));
         }
+        HatsuLook.blow(p, ID).out(three).lasts(ticks).mode(1).send();
         TWINS.put(p.getUUID(), three);
         return null;
     }

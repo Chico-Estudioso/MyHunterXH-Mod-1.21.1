@@ -7,6 +7,7 @@ import com.myhunterxh.entity.ConjuredEntity.Kind;
 import com.myhunterxh.entity.ConjuredEntity.Script;
 import com.myhunterxh.entity.NenProjectile;
 import com.myhunterxh.hatsu.Aim;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.NenControl;
 import com.myhunterxh.nen.NenType;
@@ -76,6 +77,7 @@ public final class Flute extends Ongoing {
             beast.body.setColor(cap.auraColor());
             flute.beasts.add(beast);
         }
+        HatsuLook.blow(p, ID).out(flute.beasts.stream().map(b -> b.body).toList()).lasts(flute.left).send();
         flute.note(1.0F);
         Tricks.say(p, "flute");
     }
@@ -88,6 +90,7 @@ public final class Flute extends Ongoing {
         }
         if (still < STILL) {
             order = Order.values()[(order.ordinal() + 1) % Order.values().length];
+            HatsuLook.blow(p, ID).mode(1 + BEASTS.length + order.ordinal()).lasts(left).again().send();
             Tricks.say(p, "flute_" + order.name().toLowerCase(Locale.ROOT));
             note(0.8F);
             return;
@@ -97,6 +100,8 @@ public final class Flute extends Ongoing {
             if (!beast.body.isAlive()) continue;
             beast.foe = Aim.target(p, RANGE);
             beast.place = beast.foe == null ? Aim.ground(p, RANGE) : null;
+            HatsuLook.Blow sent = HatsuLook.blow(p, ID).mode(1 + List.of(BEASTS).indexOf(beast.kind)).lasts(left).again();
+            (beast.foe == null ? sent.at(beast.place) : sent.on(beast.foe)).send();
             Component who = Component.translatable("trick.myhunterxh.beast." + beast.kind.name().toLowerCase(Locale.ROOT));
             if (beast.foe == null) Tricks.say(p, "flute_goes", who);
             else Tricks.say(p, "flute_hunts", who, beast.foe.getDisplayName());
@@ -118,7 +123,7 @@ public final class Flute extends Ongoing {
             beasts.forEach(Beast::free);
         } else if (++still >= STILL && left % 25 == 0) { // se oye que está tocando
             note(new float[] {1.0F, 1.2F, 1.5F, 1.33F}[left / 25 % 4]);
-            p.serverLevel().sendParticles(ParticleTypes.NOTE, p.getX(), p.getEyeY() + 0.4, p.getZ(), 1, 0.2, 0.1, 0.2, 1);
+            HatsuLook.sparks(ID, () -> p.serverLevel().sendParticles(ParticleTypes.NOTE, p.getX(), p.getEyeY() + 0.4, p.getZ(), 1, 0.2, 0.1, 0.2, 1));
         }
         return true;
     }
@@ -126,6 +131,7 @@ public final class Flute extends Ongoing {
     @Override
     protected void close() {
         beasts.forEach(b -> b.body.vanish());
+        HatsuLook.over(p, ID);
         Tricks.sound(p, "block.note_block.flute", 1.0F, 0.5F);
     }
 

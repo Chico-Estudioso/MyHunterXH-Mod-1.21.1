@@ -4,7 +4,11 @@ import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.fusion.Pair;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.trick.Flute;
+import com.myhunterxh.hatsu.trick.Ink;
+import com.myhunterxh.hatsu.trick.Paper;
 import com.myhunterxh.hatsu.trick.Sketch;
 import com.myhunterxh.hatsu.trick.Tricks;
 import net.minecraft.core.particles.ParticleOptions;
@@ -32,6 +36,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -65,6 +70,8 @@ public class ConjuredEntity extends PathfinderMob implements OwnableEntity {
 
         public boolean isInk() { return ordinal() <= SKETCH.ordinal(); }
         public boolean isPaper() { return !isInk() && pair == null; }
+        /** De qué Hatsu sale. */
+        private String technique() { return isInk() ? Ink.ID : isPaper() ? Paper.ID : Flute.ID; }
     }
 
     /** Lo que hace. Solo en el servidor. */
@@ -117,6 +124,9 @@ public class ConjuredEntity extends PathfinderMob implements OwnableEntity {
     public static List<ConjuredEntity> of(ServerPlayer owner) {
         return List.copyOf(owner.serverLevel().getEntities(ModEntities.CONJURED.get(), c -> c.isAlive() && owner.getUUID().equals(c.getOwnerUUID())));
     }
+
+    /** Las que acaban de salirle ahora mismo, en el orden en que han salido. */
+    public static List<ConjuredEntity> fresh(ServerPlayer owner) { return of(owner).stream().filter(c -> c.tickCount == 0).sorted(Comparator.comparingInt(Entity::getId)).toList(); }
 
     public Kind kind() { return Kind.values()[Math.floorMod(entityData.get(DATA_KIND), Kind.values().length)]; }
     public int color() { return entityData.get(DATA_COLOR); }
@@ -180,7 +190,7 @@ public class ConjuredEntity extends PathfinderMob implements OwnableEntity {
         if (!(level() instanceof ServerLevel level)) return;
         Kind kind = kind();
         ParticleOptions what = kind.isInk() ? ParticleTypes.SQUID_INK : kind.isPaper() ? Dust.of(0xF4F1E6, 0.8F) : Dust.of(color(), 1.4F);
-        level.sendParticles(what, getX(), getY(0.5), getZ(), many, getBbWidth() * 0.4, getBbHeight() * 0.3, getBbWidth() * 0.4, 0.02);
+        HatsuLook.sparks(kind.technique(), () -> level.sendParticles(what, getX(), getY(0.5), getZ(), many, getBbWidth() * 0.4, getBbHeight() * 0.3, getBbWidth() * 0.4, 0.02));
     }
 
     @Override

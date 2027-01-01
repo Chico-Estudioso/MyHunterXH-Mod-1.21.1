@@ -69,6 +69,10 @@ gh workflow run build.yml --ref <rama> -f que=guaridas
 
 Sirve para tener fotos de un PR que sigue en borrador sin lanzar todo lo demás. **Antes de publicar una versión**, se lanza `todo` sobre `main`.
 
+## Modelos hechos y sin usar
+
+`build` pasa `python3 art_templates/modelos/sin_enganchar.py ci`. Falla si hay un modelo de Blockbench que ningún código pide y que nadie ha apuntado en `art_templates/modelos/esperan.json`. [Cómo va](blockbench/LO-QUE-YA-HAY.md#lo-que-está-hecho-y-el-juego-no-usa).
+
 ## Al tocar `que-probar.sh`
 
 La tabla se comprueba con `python3 .github/test_ci.py` en cada ejecución. Para probar una lista concreta en el ordenador se usa el mismo selector de la CI.

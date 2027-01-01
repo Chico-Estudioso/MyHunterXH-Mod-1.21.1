@@ -6,6 +6,7 @@ import com.myhunterxh.entity.ConjuredEntity;
 import com.myhunterxh.entity.ConjuredEntity.Kind;
 import com.myhunterxh.entity.ConjuredEntity.Script;
 import com.myhunterxh.hatsu.Aim;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.race.form.Forms;
 import net.minecraft.server.level.ServerPlayer;
@@ -47,6 +48,7 @@ public final class Ink {
             case SKETCH -> sketch(p, state.sketch(), power);
         };
         if (why == null) {
+            HatsuLook.blow(p, ID).out(ConjuredEntity.fresh(p)).lasts(state.drawn() == Pick.Drawn.BIRD ? cfg().trickInkFlight.get() : cfg().trickInkTicks.get()).mode(state.drawn().ordinal()).send();
             p.displayClientMessage(state.drawn().label(), true);
             Tricks.sound(p, "item.ink_sac.use", 1.0F, 0.8F);
         }

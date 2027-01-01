@@ -8,6 +8,7 @@ import com.myhunterxh.exam.HunterExam;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
 import com.myhunterxh.hatsu.HatsuCastMode;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuSheets;
 import com.myhunterxh.hatsu.HatsuTechnique;
@@ -69,7 +70,8 @@ public final class Hearts {
         if (worthy && !full && !had) HOOKS.put(p.getUUID(), new Hook(t, p.level().getGameTime() + cfg().trickHeartHook.get()));
         Tricks.say(p, full ? "heart_full" : had ? "heart_had" : worthy ? "heart_hook" : "heart_weak", t.getDisplayName());
         Tricks.sound(t, "entity.warden.heartbeat", 1.2F, 1.0F);
-        p.serverLevel().sendParticles(Dust.of(0xC2182B, 1.2F), t.getX(), t.getY(0.7), t.getZ(), 16, 0.2, 0.2, 0.2, 0.02);
+        HatsuLook.blow(p, ID).on(t).lasts(worthy && !full && !had ? cfg().trickHeartHook.get() : 0).send();
+        HatsuLook.sparks(ID, () -> p.serverLevel().sendParticles(Dust.of(0xC2182B, 1.2F), t.getX(), t.getY(0.7), t.getZ(), 16, 0.2, 0.2, 0.2, 0.02));
         t.hurt(p.damageSources().playerAttack(p), GRAB * power);
         return null;
     }
@@ -105,6 +107,7 @@ public final class Hearts {
     public static void keep(ServerPlayer p, LivingEntity from) {
         HatsuTechnique tech = techniqueOf(p, from);
         if (!NenCapabilityProvider.get(p).tricks().addHeart(new Heart(name(from), tech == null ? "" : tech.id()))) return;
+        HatsuLook.blow(p, ID).on(from).mode(1).send();
         Tricks.sound(p, "entity.warden.heartbeat", 1.5F, 0.7F);
         p.displayClientMessage(Component.translatable("trick.myhunterxh.say.heart_won", from.getDisplayName(), tech == null ? "—" : Component.translatable(tech.nameKey())), false);
     }
@@ -151,11 +154,12 @@ public final class Hearts {
         if (state.worn() == null || state.lifeWait() > 0 || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || mustFall(p)) return false;
         Heart heart = state.worn();
         spend(p, state);
+        HatsuLook.blow(p, ID).mode(3).send();
         state.setLifeWait(cfg().trickHeartWait.get());
         p.setHealth(p.getMaxHealth() * cfg().trickHeartLife.get().floatValue());
         p.clearFire();
         p.invulnerableTime = 40;
-        p.serverLevel().sendParticles(ParticleTypes.DAMAGE_INDICATOR, p.getX(), p.getY(0.6), p.getZ(), 24, 0.5, 0.6, 0.5, 0.1);
+        HatsuLook.sparks(ID, () -> p.serverLevel().sendParticles(ParticleTypes.DAMAGE_INDICATOR, p.getX(), p.getY(0.6), p.getZ(), 24, 0.5, 0.6, 0.5, 0.1));
         p.displayClientMessage(Component.translatable("trick.myhunterxh.say.heart_saved", heart.owner(), state.hearts().size()), false);
         return true;
     }

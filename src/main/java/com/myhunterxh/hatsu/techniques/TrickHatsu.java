@@ -1,6 +1,7 @@
 package com.myhunterxh.hatsu.techniques;
 
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.MentorRank;
@@ -122,6 +123,7 @@ public final class TrickHatsu {
                 // Si es de dos toques, el segundo es de este mismo corazón: ya está gastado, pero sigue abierto.
                 state.setOpen(heart.hatsu());
                 Hearts.spend(p, state);
+                HatsuLook.blow(p, id()).mode(2).send();
                 return true;
             }
         });

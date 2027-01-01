@@ -4,6 +4,7 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.Boss;
 import com.myhunterxh.fusion.Fusions;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.clash.Clashes;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -110,6 +111,7 @@ public final class Vessel extends Ongoing {
         reshape(p);
         v.quicken();
         v.borrow();
+        HatsuLook.blow(p, ID).at(p.position()).lasts(v.left).send();
         puff(p);
         show(p);
         Tricks.say(p, "host_in", mob.getDisplayName());
@@ -188,6 +190,7 @@ public final class Vessel extends Ongoing {
         if (speed != null) speed.removeModifier(SPEED);
         reshape(p);
         show(p);
+        HatsuLook.blow(p, ID).at(p.position()).mode(died ? 1 : 0).again().send();
         puff(p);
         if (died) {
             state.setHost(new CompoundTag());
@@ -244,7 +247,7 @@ public final class Vessel extends Ongoing {
     static void seen(ServerPlayer who, ServerPlayer by) { if (isInside(who)) PacketDistributor.sendToPlayer(by, HostLookPacket.of(who)); }
 
     private static void puff(ServerPlayer p) {
-        p.serverLevel().sendParticles(ParticleTypes.SCULK_SOUL, p.getX(), p.getY(0.5), p.getZ(), 18, 0.4, 0.5, 0.4, 0.03);
+        HatsuLook.sparks(ID, () -> p.serverLevel().sendParticles(ParticleTypes.SCULK_SOUL, p.getX(), p.getY(0.5), p.getZ(), 18, 0.4, 0.5, 0.4, 0.03));
         Tricks.sound(p, "entity.illusioner.mirror_move", 1.0F, 0.7F);
     }
 }

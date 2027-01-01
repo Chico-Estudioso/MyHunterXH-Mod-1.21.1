@@ -106,7 +106,8 @@ public final class LifeThread implements MauEffects.Active {
         who.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2));
         var cap = NenCapabilityProvider.get(p);
         cap.setHatsuCooldown(ID, Math.max(cap.getHatsuCooldown(ID), cfg().threadSpent.get()));
-        NenFlavor.tether(level, NenFlavor.handPos(p), who.getBoundingBox().getCenter(), Dust.of(0x5FE0A0, 1.2F), 0.15);
+        HatsuLook.blow(p, ID).on(who).again().send();
+        HatsuLook.sparks(ID, () -> NenFlavor.tether(level, NenFlavor.handPos(p), who.getBoundingBox().getCenter(), Dust.of(0x5FE0A0, 1.2F), 0.15));
         level.playSound(null, who.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.7F, 1.5F);
         p.displayClientMessage(who == p ? Component.translatable("hatsu.myhunterxh.life_thread.self") : Component.translatable("hatsu.myhunterxh.life_thread.held", who.getDisplayName()), false);
         if (who != p && who instanceof ServerPlayer friend) friend.displayClientMessage(Component.translatable("hatsu.myhunterxh.life_thread.by", p.getDisplayName()), false);

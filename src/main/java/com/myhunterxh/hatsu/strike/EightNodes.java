@@ -69,6 +69,9 @@ public final class EightNodes implements MauEffects.Active {
     /** Cuántos tiene abiertos. */
     public static int count(ServerPlayer p) { return of(p) == null ? 0 : of(p).open; }
 
+    /** Los ticks que le quedan. */
+    public static int left(ServerPlayer p) { return of(p) == null ? 0 : of(p).left; }
+
     /** ¿Tiene alguno abierto? Lo sabe también su pantalla. */
     public static boolean isOpen(INenCapability cap) { return cap.getHatsuCooldown(OPEN) > 0; }
 
@@ -176,6 +179,7 @@ public final class EightNodes implements MauEffects.Active {
         if (open == ALL) cap.setHatsuCooldown(OWED, NenConfig.COMMON.strikeEightDays.get() * DAY);
         if (owed(cap) > 0) collect(p, cap);
         if (p.hasDisconnected()) return;
+        HatsuLook.over(p, "eight_nodes");
         HatsuLook.sound(level, p.position(), SoundEvents.BEACON_DEACTIVATE, 0.9F, 0.7F);
         NenCapabilityProvider.sync(p);
     }

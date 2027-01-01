@@ -23,6 +23,19 @@
 
 **Mirar también los PR abiertos:** lo último de Blockbench suele estar en una rama `claude/blockbench-…` que todavía no ha llegado a `main`.
 
+## Lo que está hecho y el juego no usa
+
+Las dos sesiones no se avisan: lo único que comparten es este repositorio. Por eso lo dice un script, y no la memoria de nadie:
+
+```
+git fetch origin
+python3 art_templates/modelos/sin_enganchar.py ramas
+```
+
+- **Saca los modelos y las skins que ningún código pide,** los de aquí y los que traen las ramas `claude/blockbench-…` que aún no han entrado.
+- **Un modelo nuevo se engancha o se apunta** en `art_templates/modelos/esperan.json`, con a quién le toca y qué espera. Si no, falla la CI.
+- **La sesión del código lo pasa al empezar cada bloque y cada vez que entra un PR de Blockbench**, y engancha lo que le toque. Al enganchar algo, se quita de la lista.
+
 ## Los gigantes
 
 | | Lo que hace en su combate | Con qué gesto |

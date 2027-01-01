@@ -101,6 +101,7 @@ public final class Series implements MauEffects.Active {
         foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 15, 1, false, false));
         int node = AuraNodes.aimed(p, foe);
         if (node >= 0) AuraNodes.close(p, foe, node, NenConfig.COMMON.strikeSeriesDrain.get());
+        HatsuLook.blow(p, "sixty_four").on(foe).mode(beat).again().send();
         HatsuLook.sparks("sixty_four", () -> draw(beat));
     }
 
@@ -123,6 +124,7 @@ public final class Series implements MauEffects.Active {
         if (landed < BEATS || rhythm.score() < BEATS) return end(SeriesPacket.State.OVER);
         NenControl.silence(foe, NenConfig.COMMON.strikeSeriesSilence.get());
         NenControl.bind(foe, 20); // a un jefe no se le corta el Nen, pero un momento sí se queda
+        HatsuLook.blow(p, "sixty_four").on(foe).mode(BEATS + 1).again().send(); // entera: se le cierra el Nen
         HatsuLook.sparks("sixty_four", () -> {
             level.sendParticles(ParticleTypes.FLASH, foe.getX(), foe.getY(0.6), foe.getZ(), 1, 0, 0, 0, 0);
             HatsuLook.sound(level, foe.position(), ModSounds.COLLAPSE.get(), 0.8F, 1.3F);
@@ -132,6 +134,7 @@ public final class Series implements MauEffects.Active {
 
     private boolean end(SeriesPacket.State how) {
         BY.remove(p.getUUID(), this);
+        if (how != SeriesPacket.State.PERFECT) HatsuLook.over(p, "sixty_four");
         if (!p.hasDisconnected()) PacketDistributor.sendToPlayer(p, new SeriesPacket(how, foe.getId(), 0, 0));
         return false;
     }

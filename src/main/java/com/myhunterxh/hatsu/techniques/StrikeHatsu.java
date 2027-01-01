@@ -102,7 +102,7 @@ public final class StrikeHatsu {
                 if (p.isShiftKeyDown() && EightNodes.shut(p)) return false;
                 String why = EightNodes.next(p);
                 if (why != null) return fail(p, why, c().strikeEightDays.get());
-                HatsuLook.blow(p, id()).mode(EightNodes.count(p)).send();
+                HatsuLook.blow(p, id()).lasts(EightNodes.left(p)).mode(EightNodes.count(p)).send();
                 return true;
             }
         });

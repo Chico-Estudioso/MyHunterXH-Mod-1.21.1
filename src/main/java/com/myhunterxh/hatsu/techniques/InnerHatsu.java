@@ -56,7 +56,7 @@ public final class InnerHatsu {
                 double reach = c().lordReach.get();
                 List<LivingEntity> near = Aim.near(p, reach);
                 Lord.burst(p, cap, near, scaled(c().lordBurst.get().floatValue()));
-                HatsuLook.blow(p, id()).all(near).reach(reach).lasts(c().lordTicks.get()).send();
+                HatsuLook.blow(p, id()).all(near).reach(reach).lasts(c().lordTicks.get()).mode(Lord.chosen(cap).ordinal()).send();
                 HatsuLook.sparks(id(), () -> {
                     int color = Lord.chosen(cap).getColor();
                     NenFlavor.shockwave(p.serverLevel(), p.position().add(0, 0.1, 0), color, (float) reach);

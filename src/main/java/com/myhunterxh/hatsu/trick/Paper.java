@@ -5,6 +5,7 @@ import com.myhunterxh.entity.ConjuredEntity;
 import com.myhunterxh.entity.ConjuredEntity.Kind;
 import com.myhunterxh.entity.ConjuredEntity.Script;
 import com.myhunterxh.hatsu.Aim;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.NenZone;
 import com.myhunterxh.hatsu.trick.Pick.Figure;
@@ -81,6 +82,7 @@ public final class Paper {
             CARRIERS.put(p.getUUID(), body);
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         }
+        HatsuLook.blow(p, ID).out(List.of(body)).lasts(figure == Figure.DOLL ? TRAP : WAY).mode(figure.ordinal()).send();
         Tricks.sound(p, "item.book.page_turn", 1.0F, 1.3F);
         Tricks.say(p, "fold", figure.label(), use.label());
         return null;
@@ -206,9 +208,10 @@ public final class Paper {
         private boolean land(ConjuredEntity body, ServerPlayer owner, @Nullable LivingEntity who) {
             ServerLevel level = owner.serverLevel();
             Vec3 at = body.position();
+            HatsuLook.blow(owner, ID).at(at).reach(use == Use.BURST || use == Use.VENOM ? BURST : 0).mode(use.ordinal()).again().send();
             switch (use) {
                 case BURST -> {
-                    level.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y + 0.3, at.z, 3, 0.6, 0.3, 0.6, 0);
+                    HatsuLook.sparks(ID, () -> level.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y + 0.3, at.z, 3, 0.6, 0.3, 0.6, 0));
                     Tricks.sound(body, "entity.generic.explode", 0.8F, 1.5F);
                     for (LivingEntity e : Aim.near(level, at, BURST, owner)) body.strike(e, ID, cfg().trickPaperBurst.get().floatValue() * power);
                 }

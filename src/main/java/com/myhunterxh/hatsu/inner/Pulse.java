@@ -2,6 +2,7 @@ package com.myhunterxh.hatsu.inner;
 
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.NenFlavor;
 import net.minecraft.network.chat.Component;
@@ -46,7 +47,8 @@ public final class Pulse {
 
     /** Ha salido en el latido: que se note. */
     public static void landed(ServerPlayer p) {
-        NenFlavor.shockwave(p.serverLevel(), p.position().add(0, 0.1, 0), COLOR, 3.5F);
+        HatsuLook.blow(p, ID).lasts(cfg().pulseEvery.get()).again().send();
+        HatsuLook.sparks(ID, () -> NenFlavor.shockwave(p.serverLevel(), p.position().add(0, 0.1, 0), COLOR, 3.5F));
         p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1.0F, 1.8F);
         p.displayClientMessage(Component.translatable("hatsu.myhunterxh.perfect_pulse.hit"), true);
     }

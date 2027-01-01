@@ -7,6 +7,7 @@ import com.myhunterxh.entity.ConjuredEntity;
 import com.myhunterxh.entity.SmokeSoldierEntity;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import net.minecraft.core.registries.Registries;
@@ -97,6 +98,7 @@ public final class BloodRite extends Ongoing {
         if (kept.from.distanceTo(p) > FAR) return "rite_far";
         SAMPLES.remove(p.getUUID());
         new BloodRite(p, kept.from, power).begin();
+        HatsuLook.blow(p, ID).on(kept.from).reach(RADIUS).lasts(cfg().trickRiteTicks.get()).send();
         Tricks.sound(p, "block.respawn_anchor.charge", 1.0F, 0.6F);
         Tricks.say(p, "rite", kept.from.getDisplayName());
         return null;
@@ -135,7 +137,8 @@ public final class BloodRite extends Ongoing {
         done += base;
         float damage = (float) (base * (Boss.is(other) ? cfg().trickRiteBoss.get() : 1)) * power;
         HatsuTechnique.asHatsu(ID, () -> other.hurt(p.damageSources().playerAttack(p), damage));
-        thread();
+        HatsuLook.blow(p, ID).on(other).reach(RADIUS).lasts(left).again().send();
+        HatsuLook.sparks(ID, this::thread);
     }
 
     /** Un hilo rojo de uno a otro: se ve de dónde le viene. */
@@ -153,7 +156,7 @@ public final class BloodRite extends Ongoing {
         if (rest > 0) rest--;
         outside = isInside() ? 0 : outside + 1;
         if (outside > OUTSIDE || !other.isAlive() || other.level() != p.level() || other.distanceTo(p) > FAR || done >= cfg().trickRiteMost.get()) return false;
-        if (left % 5 == 0) ring(p.serverLevel());
+        if (left % 5 == 0) HatsuLook.sparks(ID, () -> ring(p.serverLevel()));
         return true;
     }
 
@@ -175,5 +178,8 @@ public final class BloodRite extends Ongoing {
     private void dot(ServerLevel level, double x, double z) { level.sendParticles(Dust.of(RED, 0.9F), center.x + x, center.y + 0.06, center.z + z, 1, 0, 0, 0, 0); }
 
     @Override
-    protected void close() { Tricks.say(p, "rite_over"); }
+    protected void close() {
+        HatsuLook.over(p, ID);
+        Tricks.say(p, "rite_over");
+    }
 }

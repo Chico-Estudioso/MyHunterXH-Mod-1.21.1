@@ -74,6 +74,7 @@ public final class Embers implements MauEffects.Active {
         boolean wet = p.isInWater();
         if (!p.isAlive() || p.hasDisconnected() || p.level() != level || wet || ++age >= NenConfig.COMMON.strikeEmberTicks.get()) {
             LIT.remove(p.getUUID(), this);
+            HatsuLook.over(p, "ember_fists");
             if (wet || p.isAlive() && !p.hasDisconnected()) HatsuLook.sound(level, p.position(), SoundEvents.FIRE_EXTINGUISH, 0.7F, 1.1F);
             return false;
         }
@@ -103,6 +104,7 @@ public final class Embers implements MauEffects.Active {
         Embers e = of(source.getEntity());
         if (e == null || !AttributeBonuses.isMelee(e.p, target, source) || !AttributeBonuses.isCharged(e.p)) return;
         Elements.touch(e.p, target, Element.FUEGO);
+        HatsuLook.blow(e.p, "ember_fists").on(target).lasts(NenConfig.COMMON.strikeEmberTicks.get() - e.age).mode(e.heat).again().send();
         HatsuLook.sparks("ember_fists", () -> {
             e.level.sendParticles(ParticleTypes.FLAME, target.getX(), target.getY(0.6), target.getZ(), 4 + 4 * e.heat, 0.25, 0.3, 0.25, 0.02 + 0.01 * e.heat);
             HatsuLook.sound(e.level, target.position(), SoundEvents.FIRECHARGE_USE, 0.5F, 0.8F + 0.12F * e.heat);
