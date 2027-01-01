@@ -27,6 +27,16 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe las bestias jugando.
 
+## [0.134.0] — En preparación — Las aldeas de cada raza (#361)
+
+**La aldea de los humanos.** En el Continente Oscuro hay una hoya entre montañas con once casas, una fragua, una plaza de piedra y nidos por todas partes. Está escondida con In: la entrada solo la ve, con el Gyo, alguien de tu raza.
+
+- **El torneo.** En la plaza se pelea contra cuatro rivales, uno detrás de otro. Cada uno tiene su manera de pelear y se nota mirando. No muere nadie, y quien pierde vuelve al día siguiente.
+- **Los Hatsus de la aldea.** Cada raza tiene un segundo Hatsu: Bandada (humana), Niebla roja (vampiros), Cañón del núcleo (autómatas), Burbuja (agua), Desgarro (lobo) y Dentellada (caníbales). Se enseña una vez, no se pierde al renacer y no cuenta como aprendido. El carnet enseña los dos, y el que te falta dice cómo se consigue.
+- **Tu gente**, la cuarta pestaña del carnet: si has encontrado tu aldea y cómo llevas el torneo.
+- **Todavía no:** la historia que lleva hasta allí, quien enseña el Hatsu, la forma de cada raza y las otras cinco aldeas. Los Hatsus aún no tienen su aspecto.
+- Para probar: `/hxh aldea`, `/hxh aldea umbral`, `/hxh aldea combate <hides|twins|anvil|cloud>` y `/hxh raza aldea`.
+
 ## [0.133.0] — En preparación — Las seis alfas, con su cuerpo (#357)
 
 **Todavía no se ven en el juego.** Cada golpe tiene su aviso, y se distingue de los demás.

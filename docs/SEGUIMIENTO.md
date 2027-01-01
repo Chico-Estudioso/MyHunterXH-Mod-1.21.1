@@ -537,6 +537,21 @@ Pedido por el autor el 2026-12-31. Diseño: [`DISENO-GIGANTES.md`](DISENO-GIGANT
 | GI-2 | Sus combates, con los ataques que ya tenían animados | 🔨 |
 | GI-3 | Su sitio en la historia | ⛔ Espera a las [K1 a K5](DECISIONES.md#1-kolumflower-pilardeath-y-la-voz) |
 
+### Bloque 40 — Tu origen y las aldeas
+
+Fase 7 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Guion: [`GUION-ORIGEN.md`](GUION-ORIGEN.md). Formas: [`DISENO-FORMAS.md`](DISENO-FORMAS.md).
+
+| Código | Qué | Estado | PR |
+|---|---|---|---|
+| OR1 | El guion de la misión y de la aldea humana | ⛔ Espera a las [O1 a O8](DECISIONES.md#8-de-dónde-vengo-la-misión-de-tu-origen) | #361 |
+| OR2 | La aldea humana: la hoya, las casas, la entrada escondida con In y su gente | 🔨 | #361 |
+| OR3 | El torneo: cuatro combates, cada uno con su regla | 🔨 | #361 |
+| OR4 | Los seis Hatsus de la aldea. Falta quien los enseñe, que es cosa del guion, y su [aspecto](blockbench/ENCARGOS.md#los-seis-hatsus-de-la-aldea) | 🔨 | #361 |
+| OR5 | «Tu gente», la cuarta pestaña del carnet | 🔨 | #361 |
+| OR6 | La misión, los diálogos, el medallón y ser jefe | ⬜ Detrás de OR1 | |
+| OR7 | Las seis formas | ⛔ Espera a las [FO1 a FO5](DECISIONES.md#9-la-forma-de-tu-raza) | |
+| OR8 | Las otras cinco aldeas, cada una con su guion | ⬜ | |
+
 ### En paralelo
 
 | Código | Qué | Estado |
@@ -1085,10 +1100,27 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T528 | Una noche | #360 | 🔀 | El primer final. ¿Se hace corta o larga? ¿Emociona? |
 | T529 | El Invierno | #360 | 🔀 | El segundo. Después, arde un poco y métete en el agua. ¿Se nota? |
 | T531 | El cuaderno de Lázaro | #360 | 🔀 | `/hxh consulta cuaderno`. ¿Ayuda sin dártelo hecho? |
+| T532 | Encontrar la entrada | #361 | 🔀 | `/hxh aldea umbral`. Con el Gyo se ve una puerta donde no hay nada. ¿Se da con ella? ¿Y sin Gyo, se nota algo? |
+| T533 | La aldea humana | #361 | 🔀 | `/hxh aldea`. Anda por ella. ¿Parece un sitio donde vive gente? ¿Te pierdes? |
+| T534 | La que se esconde | #361 | 🔀 | `/hxh aldea combate hides`. ¿Caes en usar el Gyo? |
+| T535 | Los gemelos | #361 | 🔀 | `/hxh aldea combate twins`. ¿Se ve que uno cura al otro? |
+| T536 | La herrera | #361 | 🔀 | `/hxh aldea combate anvil`. ¿Se ve cuándo se le puede pegar? |
+| T537 | La nube | #361 | 🔀 | `/hxh aldea combate cloud`. ¿Distingues al de verdad? **¿Cuál de los cuatro te gusta menos?** |
+| T538 | Tu gente | #361 | 🔀 | El carnet, cuarta pestaña, antes y después de entrar en la aldea |
+| T539 | Los Hatsus de la aldea | #361 | 🔀 | `/hxh raza <cuál>` y `/hxh raza aldea`. Los seis. ¿Alguno no sirve para nada? |
 
 ---
 
 ## Diario
+
+### 2027-01-01 — La aldea humana y los seis Hatsus de la aldea (#361)
+
+- **Pedido por el autor:** seguir con las razas, las aldeas y la historia, con dos a la vez. Mientras, manda los nombres que quiere cambiar.
+- **Hecho:** la aldea de los humanos en el Continente, escondida con In, con su gente; el torneo de la plaza, con cuatro combates; los seis Hatsus de la aldea; y «Tu gente», la cuarta pestaña del carnet.
+- **Sin historia todavía:** nadie de la aldea dice nada, y se les llama por lo que hacen. Los nombres y los diálogos esperan a que el autor confirme el [guion](GUION-ORIGEN.md).
+- **Escrito:** [cómo se usa la forma de cada raza](DISENO-FORMAS.md), con las medidas que necesita Blockbench, y el encargo del aspecto de los seis Hatsus.
+- **De paso:** las pruebas de los duelos comparaban dos peleas contra gente distinta, con más o menos vida, y alguna vez fallaban por eso. Ahora miran lo que se tarda por punto de vida.
+- **Sin probar en juego:** T532 a T539.
 
 ### 2027-01-01 — Las seis alfas de Pórpora, con su cuerpo (#357)
 
