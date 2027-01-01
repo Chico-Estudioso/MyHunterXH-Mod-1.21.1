@@ -95,7 +95,7 @@ Lo que faltaba por concretar, y cómo se ha hecho (🟨 todo esto se cambia si n
 
 ## Lo que hace falta modelar
 
-Cada una es un modelo nuevo, con su textura. El código ya sabe cuándo suena cada gesto, así que **los tiempos importan**: el golpe cae en el segundo que pone.
+Cada una es un modelo nuevo, con su textura. El encargo entero, con el nombre de cada gesto y de qué se parte, está en [`blockbench/ENCARGOS.md`](blockbench/ENCARGOS.md#las-seis-formas-de-raza). El código ya sabe cuándo suena cada gesto, así que **los tiempos importan**: el golpe cae en el segundo que pone.
 
 | Modelo | Tamaño en bloques | Gestos que se repiten | Gestos de una vez |
 |---|---|---|---|
@@ -104,7 +104,7 @@ Cada una es un modelo nuevo, con su textura. El código ya sabe cuándo suena ca
 | `form_orca` | 4,2 de largo, 1,5 de alto | flotar, nadar, nadar deprisa, varada | salto (1,2 s), soplar (0,8 s) |
 | `form_wolf` | 2,6 de largo, 1,7 de alto al lomo | quieto, andar, correr, olfatear | salto (0,7 s), caer (0,4 s), aullar (1,5 s) |
 | `form_frame` | 2,8 de alto, 1,9 de ancho | quieto, andar, correr, en el aire, cerrado | puño derecho e izquierdo (cae a 0,25 s), puño suelto (sale a 0,35 s), despegar (0,3 s), caer (0,5 s), abrir el pecho (rayo de 0,6 a 1,6 s) |
-| `form_rampage` | 2,2 de alto; los mollogones llegan a 4 | quieto, andar, correr, en la pared | golpe de cada lado (cae a 0,25 s), agarrar (coge a 0,3 s, lanza a 0,9 s), engancharse (0,4 s), abanico (cae a 0,45 s), atracón (cae a 0,4 s) |
+| `form_rampage` | 2,2 de alto; los mollogones llegan a 4 | quieto, andar, correr, en la pared | golpe de los dos lados (caen a 0,25 y a 0,4 s), agarrar (coge a 0,3 s, lanza a 0,9 s), engancharse (0,4 s), abanico (cae a 0,45 s), atracón (cae a 0,4 s) |
 
 - **La orca y el lobo** llevan un hueso `seat` donde se sienta quien va montado.
 - **El cuervo** es el mismo de la Bandada, más grande y con detalle. Conviene hacerlos juntos.
