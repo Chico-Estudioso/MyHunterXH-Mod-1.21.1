@@ -3,6 +3,7 @@ package com.myhunterxh.client.hud;
 import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.foe.Habit;
+import com.myhunterxh.foe.Tactic;
 import com.myhunterxh.nen.HunterAttribute;
 import com.myhunterxh.nen.RivalSheet;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -47,7 +48,8 @@ public final class GyoReadingOverlay implements LayeredDraw.Layer {
         int y = top(g);
         int foeColor = foe.type() == null ? 0xFFFF4650 : 0xFF000000 | foe.type().getColor();
         List<Habit> habits = Habit.read(foe.habits());
-        g.fill(x, y, x + W, y + H + (habits.isEmpty() ? 0 : KNOWS), 0xB00C0A12);
+        List<Component> ways = Tactic.read(foe.tactics()).stream().filter(Tactic::isStance).map(Tactic::title).toList();
+        g.fill(x, y, x + W, y + H + (habits.isEmpty() ? 0 : KNOWS) + (ways.isEmpty() ? 0 : KNOWS), 0xB00C0A12);
         g.fill(x, y, x + W, y + 1, foeColor);
 
         g.drawString(font, font.plainSubstrByWidth(foe.name().getString(), W - 8), x + 4, y + 4, 0xFFFFFFFF, false);
@@ -77,14 +79,19 @@ public final class GyoReadingOverlay implements LayeredDraw.Layer {
             g.drawString(font, label, tx, ty, foe.values()[i] < 0 ? 0xFF7A7A8E : 0xFFCED0DE, false);
         }
         g.drawCenteredString(font, Component.translatable(foe.verdict().key()), cx, y + H - 10, foe.verdict().getColor());
-        if (habits.isEmpty()) return;
-        String all = "";
-        for (Habit h : habits) all += (all.isEmpty() ? "" : " · ") + h.title().getString();
+        knows(g, font, habits.stream().map(Habit::title).toList(), cx, y + H + 1, 0xFFFFD27A);
+        knows(g, font, ways, cx, y + H + 1 + (habits.isEmpty() ? 0 : KNOWS), 0xFF9FD0FF);
+    }
+
+    /** Una fila con lo que sabe hacer, encogida si no cabe. */
+    private static void knows(GuiGraphics g, Font font, List<Component> what, int cx, int y, int color) {
+        if (what.isEmpty()) return;
+        String all = String.join(" · ", what.stream().map(Component::getString).toList());
         float fit = Math.min(1.0F, (W - 6.0F) / font.width(all));
         g.pose().pushPose();
-        g.pose().translate(cx, y + H + 1, 0);
+        g.pose().translate(cx, y, 0);
         g.pose().scale(fit, fit, 1);
-        g.drawCenteredString(font, all, 0, 0, 0xFFFFD27A);
+        g.drawCenteredString(font, all, 0, 0, color);
         g.pose().popPose();
     }
 }

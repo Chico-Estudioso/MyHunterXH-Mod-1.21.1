@@ -7,6 +7,7 @@ import com.myhunterxh.client.ui.HatsuIcons;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.foe.Habit;
+import com.myhunterxh.foe.Tactic;
 import com.myhunterxh.hatsu.HatsuMastery;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
@@ -35,6 +36,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -89,7 +91,8 @@ public class HunterCardScreen extends NenScreen {
     /** ¿Ha preguntado qué le falta? Solo se dice a quien lo pide. */
     private boolean asks;
     /** La costumbre del rival que se está señalando, o null. */
-    private Habit told;
+    private Component told;
+    private boolean reads;
 
     public HunterCardScreen() {
         super(Component.translatable("screen.myhunterxh.card.title"));
@@ -107,6 +110,12 @@ public class HunterCardScreen extends NenScreen {
         for (int i = 0; i < all.size(); i++) if (all.get(i).entity().equals(id)) rival = i;
         this.asks = asks;
         return at(TAB_COMPARAR);
+    }
+
+    /** Enseña lo que sabe de pelear sin pasarle el ratón por encima: para la foto de la CI. */
+    public HunterCardScreen reading() {
+        reads = true;
+        return this;
     }
 
     private int left() { return (this.width - W) / 2; }
@@ -336,7 +345,7 @@ public class HunterCardScreen extends NenScreen {
             default -> renderComparar(g, cap, l, t, mouseX, mouseY);
         }
         super.render(g, mouseX, mouseY, partialTick);
-        if (told != null) g.renderTooltip(this.font, this.font.split(told.about(), 190), mouseX, mouseY);
+        if (told != null) g.renderTooltip(this.font, this.font.split(told, 210), reads ? l + 90 : mouseX, reads ? t + 50 : mouseY);
     }
 
     private static int typeColor(INenCapability cap) {
@@ -682,13 +691,22 @@ public class HunterCardScreen extends NenScreen {
     /** Lo que sabe hacer, a sus pies y por delante de él. Con el ratón se lee cómo se le gana. {@code bottom}: hasta dónde llega el último. */
     private void renderHabits(GuiGraphics g, RivalSheet foe, int cx, int bottom, int mouseX, int mouseY) {
         List<Habit> habits = Habit.read(foe.habits());
-        int y = bottom - 17 * habits.size() + 2;
+        List<Tactic> tactics = Tactic.read(foe.tactics());
+        int y = bottom - 17 * (habits.size() + (tactics.isEmpty() ? 0 : 1)) + 2;
         g.pose().pushPose();
         g.pose().translate(0, 0, 200); // el rival se dibuja en 3D y, si no, los taparía
         for (Habit h : habits) {
             int w = this.font.width(h.title()) + 8;
-            if (chip(g, h.title().getString(), cx - w / 2, y, w, mouseX, mouseY)) told = h;
+            if (chip(g, h.title().getString(), cx - w / 2, y, w, mouseX, mouseY)) told = h.about();
             y += 17;
+        }
+        if (!tactics.isEmpty() && (chip(g, tr("tactics", tactics.size()), cx - 38, y, 76, mouseX, mouseY) || reads)) {
+            MutableComponent all = Component.empty();
+            for (Tactic t : tactics) {
+                if (t != tactics.getFirst()) all.append("\n");
+                all.append(t.title().copy().withStyle(ChatFormatting.GOLD)).append(" ").append(t.about());
+            }
+            told = all;
         }
         g.pose().popPose();
     }

@@ -269,7 +269,7 @@ public final class FoeTests {
             at(p, level);
             WorldNpcEntity foe = spawn(helper, ModWorldNpcs.MERCENARIO_ELITE.get());
             RivalSheet seen = RivalSheets.read(p, foe), book = RivalSheets.read(p, Bestiary.byId("mercenario_elite"));
-            if (Math.abs(seen.maxHealth() - book.maxHealth()) > 0.1F || seen.verdict() != book.verdict()) {
+            if (Math.abs(seen.maxHealth() - book.maxHealth()) > 0.1F || seen.verdict() != book.verdict() || seen.tactics() != book.tactics() || seen.tactics() == 0) {
                 helper.fail("A nivel " + level + " el Bestiario dice " + book + " y delante es " + seen);
             }
             foe.discard();
