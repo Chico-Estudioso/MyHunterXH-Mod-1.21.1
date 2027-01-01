@@ -1,0 +1,24 @@
+{
+  "ficha": {"titulo": "Uvogin (en el juego, a 1,25 de este tamaño)", "propio": true, "centro": [0, 45, 0], "alto": 6.8, "alto_animacion": 7.4, "giro": 35, "jugador": [0, 0, 1.875], "al_lado": 62},
+  "quieto": [
+    {"id": "idle", "texto": "idle: respira con los hombros, aprieta el puño y mira a un lado y a otro", "tiempos": [0, 0.6, 1.2, 1.7, 2.1, 2.9, 3.4, 3.9]},
+    {"id": "walk", "texto": "walk: zancada larga, y el peso cae en cada pie", "tiempos": [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05], "giro": 70}
+  ],
+  "ataques": [
+    {"nombre": "uvogin_strike", "golpe": 0.9},
+    {"nombre": "big_bang", "golpe": 1.7},
+    {"nombre": "bull_charge", "golpe": 0.5, "repite": true},
+    {"nombre": "boulder", "golpe": 1.1},
+    {"nombre": "roar", "golpe": 1.2},
+    {"nombre": "double_ring", "golpe": 1.5}
+  ],
+  "gestos": [
+    {"id": "stagger", "texto": "stagger: hinca la rodilla, sacude la cabeza y se levanta", "tiempos": [0, 0.2, 0.5, 1, 1.6, 2, 2.3, 2.6], "giro": 30},
+    {"id": "phase2", "texto": "phase2: a mitad de combate. Se encoge y revienta (0,6 s)", "tiempos": [0, 0.3, 0.5, 0.62, 0.75, 0.95, 1.2, 1.5], "giro": 30},
+    {"id": "death", "texto": "death: recula, quiere volver y la rodilla no le aguanta. Se queda respirando, como en kneel", "tiempos": [0, 0.3, 0.6, 0.9, 1.15, 1.3, 1.7, 2.4], "giro": 30},
+    {"id": "cast", "texto": "cast: choca los puños", "tiempos": [0, 0.2, 0.4, 0.5, 0.6, 0.7, 0.85, 1], "giro": 30},
+    {"id": "greet", "texto": "greet: dos puñetazos en el pecho", "tiempos": [0, 0.2, 0.4, 0.7, 0.9, 1.1, 1.3, 1.5], "giro": 30},
+    {"id": "talk_both", "texto": "talk_both: se encoge de hombros", "tiempos": [0, 0.3, 0.6, 0.9, 1.2, 1.7], "giro": 30},
+    {"id": "sit", "texto": "sit: con la mano detrás y el brazo en la rodilla", "tiempos": [0, 1.5, 3, 4.5], "giro": 30}
+  ]
+}

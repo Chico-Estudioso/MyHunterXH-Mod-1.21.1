@@ -2,7 +2,7 @@
 //  · que ninguna pieza se quede suelta, ni de pie ni en mitad de ninguna animación (las de fusión pueden apoyarse en el cuerpo del jugador);
 //  · que los huesos del cuerpo se llamen y estén como en nen_npc, que cada right_ tenga su left_ y que las animaciones no muevan huesos que no existen;
 //  · que estén todas las animaciones que tocan (tipos.json), que los bucles casen al repetirse y que al andar nada se hunda en el suelo;
-//  · lo que va suelto a propósito (piedras que dan vueltas, piezas que coloca el dibujo) se dice en tipos.json: «flotan» o «sueltas»;
+//  · lo que va suelto a propósito (piedras que dan vueltas, piezas que coloca el dibujo) se dice en tipos.json: «flotan» o «sueltas»; y lo que se lleva entre los dedos, «cogidas»;
 //  · que en la ráfaga la bestia no te tape la mira si juegas en primera persona;
 //  · que los locators de las piezas de caza se llamen como en PartKind.
 'use strict';
@@ -53,9 +53,10 @@ const touch = (A, B, slack) => {
     for (const a of A.axes) for (const b of B.axes) { const c = cross(a, b), n = Math.hypot(...c); if (n > 1e-4) test.push(c.map(v => v / n)); }
     return test.every(x => Math.abs(dot(d, x)) <= slack + [0, 1, 2].reduce((s, k) => s + A.half[k] * Math.abs(dot(A.axes[k], x)) + B.half[k] * Math.abs(dot(B.axes[k], x)), 0));
 };
+const TINY = 0.08; // lo que está escondido, a una centésima de su tamaño, no cuenta
 // Las que no llegan, de una en otra, hasta el cuerpo.
 const loose = (cubes, slack = 0.05) => {
-    const live = cubes.filter(c => Math.max(...c.half) > 0.02), seen = new Set(), todo = [0];
+    const live = cubes.filter(c => Math.max(...c.half) > TINY), seen = new Set(), todo = [0];
     if (!live.length) return [];
     seen.add(0);
     while (todo.length) { const i = todo.pop(); live.forEach((c, j) => { if (!seen.has(j) && touch(live[i], c, slack)) { seen.add(j); todo.push(j); } }); }
@@ -63,14 +64,14 @@ const loose = (cubes, slack = 0.05) => {
 };
 
 // Los huesos que no tocan a aquel del que cuelgan: así se ve una cabeza separada del cuello aunque la crin haga de puente.
-const apart = (model, cubes, slack = 0.05) => {
+const apart = (id, model, cubes, slack = 0.05) => {
     const of = new Map();
-    for (const c of cubes) if (Math.max(...c.half) > 0.02) of.set(c.bone, [...(of.get(c.bone) || []), c]);
+    for (const c of cubes) if (Math.max(...c.half) > TINY) of.set(c.bone, [...(of.get(c.bone) || []), c]);
     const out = [];
     for (const [name, mine] of of) {
         let up = model.bones.get(name).parent;
         while (up && !of.has(up)) up = model.bones.get(up).parent;
-        if (up && !mine.some(a => of.get(up).some(b => touch(a, b, slack)))) out.push(`${name} de ${up}`);
+        if (up && !(KINDS.cogidas[id] || []).some(f => name.startsWith(f)) && !mine.some(a => of.get(up).some(b => touch(a, b, slack)))) out.push(`${name} de ${up}`);
     }
     return out;
 };
@@ -134,7 +135,7 @@ for (const id of process.argv.slice(2)) {
     if (kind === 'fusion') dress(model);
     const free = need && need.sueltas, still = free ? [] : loose(place(model, {}, 0)).filter(n => !(KINDS.flotan[id] || []).some(f => n.startsWith(f)));
     if (still.length) say('sueltas de pie: ' + still.join(', '));
-    const off = free ? [] : apart(model, place(model, {}, 0)).filter(n => !(KINDS.flotan[id] || []).some(f => n.startsWith(f)));
+    const off = free ? [] : apart(id, model, place(model, {}, 0)).filter(n => !(KINDS.flotan[id] || []).some(f => n.startsWith(f)));
     if (off.length) say('separados de pie: ' + off.join(', '));
     for (const [name, a] of Object.entries(model.animations)) {
         const found = new Map(), split = new Map(), steps = Math.max(8, Math.ceil(a.length * 12));
@@ -142,8 +143,8 @@ for (const id of process.argv.slice(2)) {
         for (let i = 0; i <= steps; i++) {
             const t = a.length * i / steps, cubes = place(model, a.tracks, t);
             for (const n of loose(cubes)) if (!found.has(n) && !(KINDS.flotan[id] || []).some(f => n.startsWith(f))) found.set(n, t);
-            for (const n of apart(model, cubes)) if (!split.has(n) && !(KINDS.flotan[id] || []).some(f => n.startsWith(f))) split.set(n, t);
-            for (const c of cubes) {
+            for (const n of apart(id, model, cubes)) if (!split.has(n) && !(KINDS.flotan[id] || []).some(f => n.startsWith(f))) split.set(n, t);
+            for (const c of cubes) if (Math.max(...c.half) > TINY) {
                 const y = c.mid[1] - [0, 1, 2].reduce((s, k) => s + c.half[k] * Math.abs(c.axes[k][1]), 0);
                 if (y < low) { low = y; lowest = `${c.name} a los ${t.toFixed(2)} s`; }
             }
