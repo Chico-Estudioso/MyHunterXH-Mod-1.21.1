@@ -46,7 +46,8 @@ public final class Origins {
             "mission_board", "nen_bandages", "nen_book", "nen_crystal_block", "nen_dice", "nen_essence", "nen_forge", "nen_gem", "nen_imbued_token", "nen_knife",
             "refined_nen_crystal", "refined_nen_crystal_block", "reinforced_mission_board", "silva_card", "silver_cup_leaf", "star_fragment", "table_agua", "table_automata",
             "table_canibal", "table_humana", "table_lobo", "table_vampiro", "talisman_conjurer",
-            "talisman_emitter", "talisman_enhancer", "talisman_manipulator", "talisman_specialist", "talisman_transmuter", "training_dummy");
+            "talisman_emitter", "talisman_enhancer", "talisman_manipulator", "talisman_specialist", "talisman_transmuter", "training_dummy",
+            "war_scythe", "katana", "weighted_chain", "war_fan");
 
     /** Quién vende y cómo se llama. */
     private static final Map<String, String> VENDORS = new LinkedHashMap<>();

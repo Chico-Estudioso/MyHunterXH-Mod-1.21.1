@@ -61,7 +61,7 @@ public final class Rebirth {
             "race", "village", "form", "hunterClan", "personalityLeaning", "characterCreated", "hunterRole", "rolePrestige", "profession",
             // Lo que ha visto y conseguido
             "bestiaryDiscovered", "completedAchievements", "renRecordTicks", "sparWins", "meditationXpTotal",
-            "arenaFloor", "missionsCompleted", "ownedCards", "phoneContacts", "islandTraining", "hunt", "prestige", "expedition", "nameless", "robe", "fusion", "beasts", "coliseum", "speech",
+            "arenaFloor", "missionsCompleted", "ownedCards", "phoneContacts", "islandTraining", "hunt", "prestige", "expedition", "nameless", "robe", "fusion", "beasts", "coliseum", "speech", "arms",
             // Cómo le gusta jugar
             "quickOff", "followed", "shapes", "tricks");
 

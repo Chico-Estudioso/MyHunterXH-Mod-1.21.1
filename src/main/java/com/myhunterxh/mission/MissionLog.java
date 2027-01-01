@@ -59,8 +59,11 @@ import com.myhunterxh.village.Villages;
 import com.myhunterxh.village.tale.Beat;
 import com.myhunterxh.village.tale.Tale;
 import com.myhunterxh.village.tale.Tales;
+import com.myhunterxh.weapon.Arm;
+import com.myhunterxh.weapon.Venom;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.Nullable;
@@ -87,7 +90,7 @@ public final class MissionLog {
     public enum Kind {
         STORY(Group.STORY), STEP(Group.STORY), AHEAD(Group.STORY),
         JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), LOST(Group.OPEN), HEIST(Group.OPEN), TOMB(Group.OPEN), CONSULT(Group.OPEN), ORIGIN(Group.OPEN), TECHNIQUE(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN), MEET(Group.OPEN), DEBT(Group.OPEN),
-        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), CONSULTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE), PEOPLE(Group.FREE),
+        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), CONSULTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE), PEOPLE(Group.FREE), ARMS(Group.FREE), VENOMS(Group.FREE),
         BEASTS(Group.OPEN), PAST(Group.DONE);
 
         public final Group group;
@@ -133,7 +136,7 @@ public final class MissionLog {
         public static final Live NONE = new Live(null, null, null, false, 0, CommonComponents.EMPTY, false, 0, Bond.NONE);
     }
 
-    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070, BOUNTY = 0xFFFF9A5A, HUNTER = 0xFFE8C860, LOST = 0xFF9AD8C0, HEIST = 0xFFB388FF, TOMB = 0xFFE0C48A, CLINIC = 0xFFFF9AA8, RAVEN = 0xFFB79CFF;
+    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070, BOUNTY = 0xFFFF9A5A, HUNTER = 0xFFE8C860, LOST = 0xFF9AD8C0, HEIST = 0xFFB388FF, TOMB = 0xFFE0C48A, CLINIC = 0xFFFF9AA8, RAVEN = 0xFFB79CFF, BLADE = 0xFFC8D4E8;
 
     private MissionLog() {}
 
@@ -451,6 +454,16 @@ public final class MissionLog {
         }
     }
 
+    /** Las cuatro armas y, cuando ya sabe usar una, los venenos. Dice cuáles faltan. */
+    private static void arms(INenCapability cap, boolean over, List<Entry> out) {
+        List<Component> left = Arrays.stream(Arm.values()).filter(a -> !a.isUsed(cap)).map(Arm::label).toList();
+        int all = Arm.values().length, used = all - left.size();
+        if (over || used > 0) out.add(line(Kind.ARMS, tr("arms"), left.isEmpty() ? tr("arms.done") : tr(used == 0 ? "arms.first" : "arms.text", ComponentUtils.formatList(left, c -> c)), used, all, BLADE, () -> new ItemStack(Arm.KATANA.item())));
+        List<Component> vials = Arrays.stream(Venom.values()).filter(v -> !v.isUsed(cap)).map(Venom::label).toList();
+        int kinds = Venom.values().length, tried = kinds - vials.size();
+        if (used > 0 || tried > 0) out.add(line(Kind.VENOMS, tr("venoms"), vials.isEmpty() ? tr("venoms.done") : tr("venoms.text", ComponentUtils.formatList(vials, c -> c)), tried, kinds, GREEN, () -> new ItemStack(Venom.LENTO.item())));
+    }
+
     /** Nada de esto corre prisa. A quien está con las primeras misiones solo se le enseña lo que ya ha empezado. */
     private static void free(INenCapability cap, Live live, boolean over, List<Entry> out) {
         int points = HunterAttributes.pointsFree(cap);
@@ -493,6 +506,7 @@ public final class MissionLog {
         }
         int species = cap.hunt().species(), prey = PreyBook.all().size();
         if (over || species > 0) out.add(line(Kind.HUNT, tr("hunt"), tr(species < prey ? "hunt.text" : "hunt.done"), species, prey, HUNT, () -> new ItemStack(ModItems.HUNTING_KNIFE.get())));
+        arms(cap, over, out);
         int floor = cap.getArenaFloor();
         boolean been = cap.coliseum().hasVisited();
         if (over || been) out.add(line(Kind.COLISEUM, floor > 0 ? tr("coliseum.floor", floor) : tr("coliseum"), been ? tr("coliseum.text") : Component.translatable("coliseum.myhunterxh.first_walk"), 0, 1, GOLD, () -> new ItemStack(Items.GOLDEN_SWORD)));

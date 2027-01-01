@@ -586,6 +586,14 @@ public final class ModItems {
     public static final DeferredItem<com.myhunterxh.items.WillfulBladeItem> WILLFUL_BLADE = ITEMS.registerItem("willful_blade", com.myhunterxh.items.WillfulBladeItem::new,
             new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
 
+    /** Las cuatro armas de Nen y los cinco venenos. */
+    public static final java.util.Map<com.myhunterxh.weapon.Arm, DeferredItem<com.myhunterxh.weapon.ArmItem>> ARMS = new java.util.EnumMap<>(com.myhunterxh.weapon.Arm.class);
+    public static final java.util.Map<com.myhunterxh.weapon.Venom, DeferredItem<com.myhunterxh.weapon.VenomItem>> VENOMS = new java.util.EnumMap<>(com.myhunterxh.weapon.Venom.class);
+    static {
+        for (com.myhunterxh.weapon.Arm arm : com.myhunterxh.weapon.Arm.values()) ARMS.put(arm, ITEMS.registerItem(arm.id, p -> new com.myhunterxh.weapon.ArmItem(arm, p), new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)));
+        for (com.myhunterxh.weapon.Venom venom : com.myhunterxh.weapon.Venom.values()) VENOMS.put(venom, ITEMS.registerItem("venom_" + venom.id, p -> new com.myhunterxh.weapon.VenomItem(venom, p), new Item.Properties().stacksTo(16)));
+    }
+
     public static final DeferredHolder<Item, com.myhunterxh.items.HuntKnifeItem> HUNTING_KNIFE = ITEMS.registerItem("hunting_knife",
             props -> new com.myhunterxh.items.HuntKnifeItem(0, () -> Ingredient.of(net.minecraft.world.item.Items.IRON_INGOT), props),
             new Item.Properties().durability(com.myhunterxh.items.HuntKnifeItem.PLAIN_USES));
@@ -706,6 +714,8 @@ public final class ModItems {
                         output.accept(NEN_IMBUED_TOKEN.get());
                         output.accept(SILVA_CARD.get());
                         output.accept(WILLFUL_BLADE.get());
+                        ARMS.values().forEach(i -> output.accept(i.get()));
+                        VENOMS.values().forEach(i -> output.accept(i.get()));
                         output.accept(JENNY.get());
                         output.accept(HUNTER_COMPUTER.get());
                         output.accept(HUNTER_PHONE.get());

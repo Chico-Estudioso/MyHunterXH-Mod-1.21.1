@@ -129,6 +129,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     private final com.myhunterxh.happening.Talk talk = new com.myhunterxh.happening.Talk();
     private final com.myhunterxh.story.SpeechLog speech = new com.myhunterxh.story.SpeechLog();
     private int quickOff;
+    private int armsUsed;
     private String followed = "";
     private CompoundTag shapes = new CompoundTag();
     /** Lo que le falta al ritmo lento para dar otro punto de experiencia. No se guarda. */
@@ -499,6 +500,8 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     @Override public com.myhunterxh.story.SpeechLog speech() { return speech; }
     @Override public int getQuickOff() { return quickOff; }
     @Override public void setQuickOff(int bits) { quickOff = bits; }
+    @Override public int getArmsUsed() { return armsUsed; }
+    @Override public void setArmsUsed(int bits) { armsUsed = bits; }
     @Override public String getFollowed() { return followed; }
     @Override public void setFollowed(String mission) { followed = mission; }
     @Override public String getShape(String technique) { return shapes.getString(technique); }
@@ -668,6 +671,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         this.talk.copyFrom(other.talk());
         this.speech.copyFrom(other.speech());
         this.quickOff = other.getQuickOff();
+        this.armsUsed = other.getArmsUsed();
         this.followed = other.getFollowed();
         setShapes(other.getShapes());
         for (IslandZone zone : IslandZone.sectors()) {
@@ -859,6 +863,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         tag.put("talk", talk.save());
         tag.put("speech", speech.save());
         tag.putInt("quickOff", quickOff);
+        tag.putInt("arms", armsUsed);
         tag.putString("followed", followed);
         tag.put("shapes", shapes.copy());
         CompoundTag training = new CompoundTag();
@@ -1070,6 +1075,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         talk.load(tag.getCompound("talk"));
         speech.load(tag.getCompound("speech"));
         quickOff = tag.getInt("quickOff");
+        armsUsed = tag.getInt("arms");
         followed = tag.getString("followed");
         setShapes(tag.getCompound("shapes"));
         CompoundTag training = tag.getCompound("islandTraining");

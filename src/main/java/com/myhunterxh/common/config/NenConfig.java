@@ -859,6 +859,12 @@ public final class NenConfig {
             trickMirageRadius, trickCloneHealth, trickCloneHealthLevel, trickCloneAura, trickClonePower, trickFluteSpecial, trickFluteBite, trickFluteHealth, trickFluteHealthLevel, trickHostShare, trickHostPrice,
             trickRiteCut, trickRitePower, trickRiteMost, trickRiteBoss, trickHeartLife, trickBladeBite, trickBladeDrain, trickBladeShare;
 
+    // --- Las cuatro armas de Nen y los venenos ---
+    public final ModConfigSpec.IntValue armBleedSeconds, armBleedStacks, armGuardWindow, armGuardWait, armCutLasts, armHookWait, armDisarmWait, armDisarmTicks, armFanTurns, armFanWait,
+            venomHits, venomWait, venomSlow, venomBlind, venomHush;
+    public final ModConfigSpec.DoubleValue armBleedShare, armGuardBoss, armCutRange, armCutPower, armHookRange, armHookDamage, armHookPull, armDisarmWeak, armFanRange, armFanDamage, armFanPush, armFanFall,
+            venomLeech, venomLate, venomUsedTo;
+
     // --- Talismanes de Nen (bonus por tipo, escalado por afinidad) ---
     public final ModConfigSpec.DoubleValue talHealth;
     public final ModConfigSpec.DoubleValue talDamage;
@@ -1475,6 +1481,42 @@ public final class NenConfig {
         trickBladeDrain = b.comment("Arma con voluntad: aura que le come al rival en cada golpe").defineInRange("blade_drain", 8.0, 0.0, 1000.0);
         trickBladeShare = b.comment("Arma con voluntad: parte de lo que come que te da a ti").defineInRange("blade_share", 0.5, 0.0, 1.0);
         trickBladeHunger = b.comment("Arma con voluntad: ticks sin comer hasta que vuelve a morderte").defineInRange("blade_hunger_ticks", 12000, 20, 7200000);
+        b.pop();
+
+        b.comment("Las cuatro armas de Nen, con el Shu puesto. Lo que pega cada una y lo deprisa que va es de su ficha (weapon/Arm)").push("arms");
+        armBleedShare = b.comment("Guadana: parte de cada corte que se pierde ademas sangrando").defineInRange("bleed_share", 0.3, 0.0, 10.0);
+        armBleedSeconds = b.comment("Guadana: segundos en los que se reparte").defineInRange("bleed_seconds", 4, 1, 600);
+        armBleedStacks = b.comment("Guadana: cortes que se suman, como mucho").defineInRange("bleed_stacks", 3, 1, 100);
+        armGuardWindow = b.comment("Katana: ticks desde que se levanta la guardia en los que para un golpe").defineInRange("guard_ticks", 8, 1, 72000);
+        armGuardWait = b.comment("Katana: ticks de espera si se baja sin haber parado nada").defineInRange("guard_wait_ticks", 20, 0, 72000);
+        armGuardBoss = b.comment("Katana: parte que entra de un golpe parado, si es de un jefe").defineInRange("guard_boss", 0.4, 0.0, 1.0);
+        armCutLasts = b.comment("Katana: ticks que se guarda el corte a distancia despues de parar").defineInRange("cut_lasts_ticks", 60, 1, 72000);
+        armCutRange = b.comment("Katana: bloques que avanza ese corte").defineInRange("cut_range", 12.0, 1.0, 128.0);
+        armCutPower = b.comment("Katana: lo que pega, en partes de un golpe suyo").defineInRange("cut_power", 1.5, 0.0, 100.0);
+        armHookRange = b.comment("Cadena: bloques a los que llega el peso").defineInRange("hook_range", 11.0, 1.0, 128.0);
+        armHookDamage = b.comment("Cadena: dano del enganche").defineInRange("hook_damage", 3.0, 0.0, 1000.0);
+        armHookPull = b.comment("Cadena: lo fuerte que trae, como mucho").defineInRange("hook_pull", 1.7, 0.0, 10.0);
+        armHookWait = b.comment("Cadena: ticks entre dos enganches").defineInRange("hook_wait_ticks", 80, 0, 72000);
+        armDisarmWait = b.comment("Cadena: ticks de espera despues de intentar desarmar").defineInRange("disarm_wait_ticks", 240, 0, 72000);
+        armDisarmTicks = b.comment("Cadena: ticks que pasa un enemigo sin lo que llevaba en la mano").defineInRange("disarm_ticks", 120, 1, 72000);
+        armDisarmWeak = b.comment("Cadena: parte del dano que pierde mientras tanto").defineInRange("disarm_weak", 0.35, 0.0, 1.0);
+        armFanFall = b.comment("Abanico: lo mas deprisa que se cae con el abierto, en bloques por tick").defineInRange("fan_fall", 0.14, 0.01, 10.0);
+        armFanTurns = b.comment("Abanico: ticks recien abierto en los que devuelve lo que le tiran").defineInRange("fan_turns_ticks", 30, 0, 72000);
+        armFanWait = b.comment("Abanico: ticks entre dos rafagas").defineInRange("fan_wait_ticks", 50, 0, 72000);
+        armFanRange = b.comment("Abanico: bloques a los que llega la rafaga").defineInRange("fan_range", 6.0, 1.0, 64.0);
+        armFanDamage = b.comment("Abanico: dano de una rafaga entera").defineInRange("fan_damage", 3.0, 0.0, 1000.0);
+        armFanPush = b.comment("Abanico: lo que empuja una rafaga entera").defineInRange("fan_push", 1.5, 0.0, 10.0);
+        b.pop();
+
+        b.comment("Los venenos con los que se impregna un arma. Ninguno quita vida").push("venoms");
+        venomHits = b.comment("Golpes que dura un frasco").defineInRange("hits", 8, 1, 10000);
+        venomSlow = b.comment("Espeso: ticks que frena").defineInRange("slow_ticks", 80, 1, 72000);
+        venomBlind = b.comment("Tinta: ticks que ciega").defineInRange("blind_ticks", 60, 1, 72000);
+        venomHush = b.comment("Silencio: ticks sin Nen").defineInRange("hush_ticks", 60, 1, 72000);
+        venomLeech = b.comment("Sanguijuela: parte del aura maxima que se va en cada golpe").defineInRange("leech", 0.06, 0.0, 1.0);
+        venomWait = b.comment("Lento: ticks que tarda en notarse").defineInRange("wait_ticks", 200, 1, 72000);
+        venomLate = b.comment("Lento: lo que hace cuando llega, en partes de lo que hacen los otros cuatro").defineInRange("late", 2.0, 0.0, 100.0);
+        venomUsedTo = b.comment("Parte que le entra a quien esta hecho a los venenos").defineInRange("used_to", 0.5, 0.0, 1.0);
         b.pop();
 
         b.comment("Los tres Hatsus que antes eran habilidades natas").push("hatsu_inner");

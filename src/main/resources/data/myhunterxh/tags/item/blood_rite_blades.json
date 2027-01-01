@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "#minecraft:swords",
-    "#minecraft:axes"
+    "myhunterxh:war_scythe"
   ]
 }

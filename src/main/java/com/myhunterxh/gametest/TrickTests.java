@@ -33,6 +33,7 @@ import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.technique.GyoHandler;
 import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.network.PickTrickPacket;
+import com.myhunterxh.weapon.Arm;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -427,6 +428,10 @@ public final class TrickTests {
         must(helper, !use(p, BloodRite.ID), "A puñetazos también se saca sangre");
         foe.invulnerableTime = 0;
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD));
+        foe.hurt(p.damageSources().playerAttack(p), 1);
+        must(helper, !use(p, BloodRite.ID), "Vale cualquier filo");
+        foe.invulnerableTime = 0;
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Arm.GUADANA.item()));
         foe.hurt(p.damageSources().playerAttack(p), 1);
         p.setGameMode(GameType.CREATIVE);
         must(helper, !use(p, BloodRite.ID), "En creativo no duele, y vale");

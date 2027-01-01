@@ -48,6 +48,7 @@ import com.myhunterxh.network.StartCastPacket;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.race.Races;
 import com.myhunterxh.race.birth.BirthHatsu;
+import com.myhunterxh.weapon.Arm;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -483,6 +484,8 @@ public final class HatsuTests {
             if (t == 62 && !Vessel.isInside(s.p) && !s.level.getEntitiesOfClass(Husk.class, s.p.getBoundingBox().inflate(2), h -> h != s.b && h.getHealth() < 10).isEmpty()) s.saw.add("fuera");
         }, s -> s.sees("dentro", "uno más", "fuera")));
         TRIALS.put("blood_rite", new Trial(1, sword.andThen(s -> {
+            s.p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Arm.GUADANA.item()));
+            s.p.doTick();
             s.a.setAbsorptionAmount(0); // con corazones de oro no sangra
             s.p.attack(s.a);
         }), (s, t) -> {

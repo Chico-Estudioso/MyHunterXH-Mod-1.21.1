@@ -477,6 +477,10 @@ public interface INenCapability {
     int getQuickOff();
     void setQuickOff(int bits);
 
+    /** Las armas y los venenos que ya ha sabido usar (un bit cada uno: {@link com.myhunterxh.weapon.Arm} y detrás {@link com.myhunterxh.weapon.Venom}). */
+    int getArmsUsed();
+    void setArmsUsed(int bits);
+
     /** Lo que ha elegido que le salga de un Hatsu que sabe hacer varias cosas ({@link com.myhunterxh.hatsu.matter.Shape}), o vacío. */
     String getShape(String technique);
     void setShape(String technique, String shape);

@@ -10,6 +10,7 @@ import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.prestige.Pouch;
 import com.myhunterxh.story.underworld.UnderworldStory;
+import com.myhunterxh.weapon.Venom;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -102,6 +103,14 @@ public final class AlchemyRecipes {
                     AlchemyRecipe.Ingredient.of(Essences.silk(type), 1),
                     AlchemyRecipe.Ingredient.of(ModItems.NEN_BANDAGES.get(), 2)),
                     () -> new ItemStack(wrap.item())));
+        }
+
+        // Venenos: un frasco, dos ojos de araña y lo que le da a cada uno lo suyo.
+        for (Venom venom : Venom.values()) {
+            RECIPES.add(new AlchemyRecipe("venom_" + venom.id, AlchemyRecipe.Group.VENENOS, List.of(
+                    AlchemyRecipe.Ingredient.of(venom.base(), venom.isLate() ? 2 : 1),
+                    AlchemyRecipe.Ingredient.of(Items.SPIDER_EYE, 2),
+                    AlchemyRecipe.Ingredient.of(Items.GLASS_BOTTLE, 1)), () -> new ItemStack(venom.item())));
         }
     }
 
