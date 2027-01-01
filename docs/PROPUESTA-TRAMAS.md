@@ -1,6 +1,6 @@
 # Las tramas de las seis profesiones
 
-Pedidas por el autor el 2026-12-31 y **confirmadas todas (🟦) ese mismo día**. Ya se juegan cuatro 🔀: [Cazarrecompensas](GUION-CARTEL-EN-BLANCO.md), [Cazador](GUION-LA-FASE-QUE-QUITARON.md), [Buscador](GUION-LA-VOZ.md) y [Forajido](GUION-EL-NOMBRE.md). Cazador de Tesoros y Médico, todavía no. Al acabar cada una [se elige un premio](#el-premio-de-acabar-una-trama-). Cómo se juega cada profesión y sus grados, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md).
+Pedidas por el autor el 2026-12-31 y **confirmadas todas (🟦) ese mismo día**. Ya se juegan cinco 🔀: [Cazarrecompensas](GUION-CARTEL-EN-BLANCO.md), [Cazador](GUION-LA-FASE-QUE-QUITARON.md), [Buscador](GUION-LA-VOZ.md), [Forajido](GUION-EL-NOMBRE.md) y [Cazador de Tesoros](GUION-SIEMPRE-LLEGA-ANTES.md). Médico, todavía no. Al acabar cada una [se elige un premio](#el-premio-de-acabar-una-trama-). Cómo se juega cada profesión y sus grados, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md).
 
 ## De un vistazo
 
@@ -107,6 +107,8 @@ No hace falta vencer a nadie. El precio que ponen por ti se ve en tu propio cart
 
 ## Cazador de Tesoros: siempre llega antes 🟦
 
+El guion entero, escena por escena, en [`GUION-SIEMPRE-LLEGA-ANTES.md`](GUION-SIEMPRE-LLEGA-ANTES.md). Ya se juega 🔀.
+
 ### Cómo se juega: la tumba
 
 Los mapas vienen partidos: con dos trozos sabes la zona y con tres, la puerta. Dentro, **toda trampa se puede ver antes de pisarla**: un escalón gastado, un agujero en la pared, aire donde no debería. El Gyo enseña lo que dejó quien la hizo. Correr es la manera de caer.
@@ -185,7 +187,8 @@ Suena el Teléfono. Alguien se ha perdido y te cuenta lo que ve: cómo es el sue
 2. **Cazador**, con sus expedientes. ✅ Hecha, sin probar en juego.
 3. **Buscador**, con las llamadas de quien se pierde. ✅ Hecha, sin probar en juego.
 4. **Forajido**, con un golpe al día en los sitios con guardia. ✅ Hecha, sin probar en juego.
-5. **Cazador de Tesoros** y **Médico**: las tumbas y las consultas hay que hacerlas desde cero.
+5. **Cazador de Tesoros**, con una tumba al día. ✅ Hecha, sin probar en juego.
+6. **Médico**: las consultas hay que hacerlas desde cero.
 
 ## El premio de acabar una trama 🟦
 

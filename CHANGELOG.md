@@ -27,6 +27,14 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe las bestias jugando.
 
+## [0.133.0] — 2027-01-01 — Siempre llega antes
+
+- **Cazador de Tesoros tiene su propia historia,** en cinco capítulos. Al elegir la profesión llama Osvaldo Renn, que lleva treinta años acampado en la puerta de una tumba y ve perfectamente.
+- **Las tumbas:** un mapa al día, partido en tres. Con dos trozos sabes la zona; el tercero sale de los cofres de campamentos y sitios con guardia.
+- **Cinco galerías distintas:** losas que se hunden, dardos de goma, suelo que no está, puertas que son pared y una bola que salió cuadrada. Toda trampa se ve antes de pisarla, si te paras. Ninguna hace daño, pero cada una que salta rompe una vasija del tesoro.
+- **Seguir a alguien que no mira dónde pisa,** comparar letras, hacer caso a unos papeles sin saber de quién son y poner tú las trampas.
+- **Dos finales,** y ninguno pega más fuerte. Con los dos te encuentras después notas en la pared, y siempre dicen la verdad.
+
 ## [0.131.0] — 2027-01-01 — El nombre
 
 - **Forajido tiene su propia historia,** en cinco capítulos. Al elegir la profesión llama Dalia Quill, que siempre dice que es la primera vez que os veis.
