@@ -668,11 +668,13 @@ public final class IslandCheck {
         STEPS.add(() -> sleeper(island) != null && !sleeper(island).isAsleep());
         STEPS.add(() -> pause(80));
         STEPS.add(once(() -> {
+            player.setInvulnerable(false); // lo es desde que acabó la prueba de morir
             // Dos: con Resistencia 60, el primer golpe mortal se aguanta.
             for (int i = 0; i < 2; i++) {
                 player.invulnerableTime = 0;
                 player.hurt(island.damageSources().magic(), 1_000_000);
             }
+            player.setInvulnerable(true);
         }));
         STEPS.add(() -> pause(40));
         STEPS.add(once(() -> {
