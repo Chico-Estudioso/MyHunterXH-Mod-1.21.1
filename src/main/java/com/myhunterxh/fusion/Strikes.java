@@ -5,10 +5,8 @@ import com.myhunterxh.boss.BossArena;
 import com.myhunterxh.boss.fight.BossBrain;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.dimension.ArenaProtection;
-import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.entity.NenProjectile;
 import com.myhunterxh.hatsu.HatsuImpact;
-import com.myhunterxh.hatsu.NenControl;
 import com.myhunterxh.network.FusionFxPacket;
 import com.myhunterxh.network.FusionLookPacket.Act;
 import net.minecraft.core.BlockPos;
@@ -17,7 +15,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -225,7 +222,7 @@ final class Strikes {
         }
         LivingEntity e = f.target(REACH);
         if (e != null) {
-            if (!isLight(e)) {
+            if (!Brawl.isLight(e)) {
                 f.say("big");
                 return false;
             }
@@ -240,11 +237,6 @@ final class Strikes {
         grabbedFor = 0;
         f.sound("entity.fishing_bobber.retrieve", 0.8F, 0.7F);
         return false;
-    }
-
-    /** Ni jefes, ni instructores, ni otros jugadores, ni nada más ancho que quien lo coge. */
-    private static boolean isLight(LivingEntity e) {
-        return e instanceof Mob && !(e instanceof NenMentor) && !Fusion.isBoss(e) && e.getBbWidth() <= 1.4F && e.getBbHeight() <= 2.6F && !e.isPassenger() && !e.isVehicle();
     }
 
     /** Arranca el bloque que mira, si se puede romper y no es de nadie. */
@@ -271,17 +263,7 @@ final class Strikes {
             f.rest(Pair.GRAB);
             return;
         }
-        Vec3 at = f.p.getEyePosition().add(f.p.getLookAngle().scale(1.9 + e.getBbWidth() / 2)).add(0, -e.getBbHeight() / 2, 0);
-        if (e instanceof LivingEntity alive) {
-            if (grabbedFor % 8 == 1) NenControl.stun(alive, 12);
-            e.teleportTo(at.x, at.y, at.z);
-        } else {
-            e.setPos(at.x, at.y, at.z);
-        }
-        e.setDeltaMovement(Vec3.ZERO);
-        e.hurtMarked = true;
-        e.resetFallDistance();
-        if (grabbedFor % 3 == 0) f.line(f.p.getEyePosition().add(0, -0.4, 0), at.add(0, e.getBbHeight() / 2, 0), 0.2F);
+        f.clutch(e, grabbedFor);
     }
 
     private void drop() {
@@ -293,31 +275,8 @@ final class Strikes {
     private void hurl() {
         Entity e = grabbed;
         drop();
-        Vec3 v = f.p.getLookAngle().scale(1.7).add(0, 0.15, 0);
-        e.setDeltaMovement(v);
-        e.hurtMarked = true;
         f.p.swing(InteractionHand.MAIN_HAND, true);
-        f.sound("entity.player.attack.knockback", 1.0F, 0.7F);
-        f.run(t -> {
-            if (e.isRemoved() || t > 40) return false;
-            if (t < 6 && e instanceof LivingEntity) { // el primer empujón, sostenido: si no, el roce lo frena en seco
-                e.setDeltaMovement(v.scale(Math.pow(0.93, t)));
-                e.hurtMarked = true;
-            }
-            f.sparks(e.position().add(0, e.getBbHeight() / 2, 0), 2, 0.2);
-            boolean crash = t > 1 && (e.horizontalCollision || e.onGround());
-            for (LivingEntity other : f.near(e.getBoundingBox().getCenter(), 1.4)) {
-                if (other == e) continue;
-                f.hurt(other, THROW);
-                f.pushFrom(other, f.p.position(), 0.9, 0.35);
-                crash = true;
-            }
-            if (!crash) return true;
-            if (e instanceof LivingEntity alive) f.hurt(alive, THROW);
-            f.wave(e.position(), 2.5F);
-            f.sound("entity.generic.explode", e.position(), 0.6F, 1.4F);
-            return false;
-        });
+        f.hurl(e, f.p.getLookAngle().scale(1.7).add(0, 0.15, 0), THROW);
     }
 
     // ── Rebote ────────────────────────────────────────────────────────────────

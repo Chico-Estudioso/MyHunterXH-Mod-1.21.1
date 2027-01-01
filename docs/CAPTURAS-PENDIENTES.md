@@ -439,6 +439,23 @@ Trabajo `cliente (pantallas)`. Se hacen solas: `python art_templates/hatsus/nube
 | Rampage, con un zombi cogido | El zombi está en la punta del primer mollogón, delante de la cara | ⬜ |
 | Rampage, el abanico en mitad de varios enemigos | Los seis, abiertos, cuando les da | ⬜ |
 | Rampage, de noche | Solo brillan el ojo y algunas grietas | ⬜ |
+| El Armazón, de pie junto a un jugador | Le saca una cabeza larga. Se lee la luz de la rendija y el núcleo del pecho | ⬜ |
+| El Armazón, andando y corriendo | Los pies caen enteros y no patinan | ⬜ |
+| El Armazón, pegando con cada puño | El puño está fuera del todo cuando duele | ⬜ |
+| El Armazón, con el puño suelto en el aire, y al volver | Mientras vuela, el brazo se queda con el raíl y sin puño. Nunca se ven dos | ⬜ |
+| El Armazón, con el rayo | Sale del pecho abierto, no de la cara ni de los pies | ⬜ |
+| El Armazón, cerrado | Los dos escudos hacen pared y no se ve la cabeza | ⬜ |
+| El lobo, junto a un jugador y junto al lobo hueco | No se confunden: rojizo, con las patas negras y solo los ojos encendidos | ⬜ |
+| El lobo, andando, corriendo y olfateando | Ninguna pata patina ni se hunde | ⬜ |
+| El lobo, con alguien encima, quieto y corriendo | Va sentado en el lomo, ni hundido ni en el aire | ⬜ |
+| El lobo, saltando y al caer | Se queda estirado hasta tocar el suelo | ⬜ |
+| La orca, nadando y a toda velocidad | La ola va de la cabeza a la cola, de arriba abajo | ⬜ |
+| La orca, con alguien encima | Va sentado detrás de la cabeza y no se le mete la aleta | ⬜ |
+| La orca, saltando fuera del agua | Sale con el morro hacia arriba y entra de cabeza | ⬜ |
+| La orca, en tierra | Con la panza en el suelo, sin hundirse | ⬜ |
+| El murciélago, volando, junto a un jugador | Pequeño y rojo oscuro. Se le ven la cara, los ojos y los colmillos | ⬜ |
+| El murciélago, en el suelo y andando | Envuelto en las alas, con los pies en el suelo | ⬜ |
+| El murciélago, lanzando el eco en vuelo | Salen los anillos de la boca y no deja de volar | ⬜ |
 
 ## Lo que ha salido mal
 

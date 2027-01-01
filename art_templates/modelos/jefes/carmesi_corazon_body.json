@@ -1,0 +1,266 @@
+{
+  "ficha": {
+    "titulo": "Corazón Escarlata, el líder del Corazón Carmesí",
+    "color": "E0142A",
+    "propio": true,
+    "centro": [
+      0,
+      34,
+      0
+    ],
+    "alto": 5.4,
+    "alto_animacion": 5.6,
+    "giro": 30,
+    "jugador": [
+      0,
+      0,
+      1.875
+    ],
+    "al_lado": 48
+  },
+  "quieto": [
+    {
+      "id": "idle",
+      "texto": "idle: se toma el pulso con dos dedos; los tubos le laten al mismo compás",
+      "tiempos": [
+        0,
+        0.5,
+        1,
+        1.5,
+        2,
+        2.5,
+        3,
+        3.5
+      ],
+      "giro": 20
+    },
+    {
+      "id": "walk",
+      "texto": "walk: anda despacio, con la mano en el broche",
+      "tiempos": [
+        0,
+        0.15,
+        0.3,
+        0.45,
+        0.6,
+        0.75,
+        0.9,
+        1.05
+      ],
+      "giro": 35
+    },
+    {
+      "id": "idle_open",
+      "texto": "idle_open: nodos abiertos: el ojo mira y las venas se le encienden por todo el cuerpo",
+      "tiempos": [
+        0,
+        0.4,
+        0.8,
+        1.2,
+        1.6,
+        2,
+        2.4,
+        2.8
+      ],
+      "giro": 15
+    },
+    {
+      "id": "walk_open",
+      "texto": "walk_open: nodos abiertos: se te echa encima",
+      "tiempos": [
+        0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "giro": 40
+    },
+    {
+      "id": "idle_shut",
+      "texto": "idle_shut: nodos cerrados: se tapa el ojo con la mano y se encoge",
+      "tiempos": [
+        0,
+        0.5,
+        1,
+        1.5,
+        2,
+        2.5,
+        3,
+        3.5
+      ],
+      "giro": 25
+    },
+    {
+      "id": "walk_shut",
+      "texto": "walk_shut: nodos cerrados: le cuesta dar cada paso",
+      "tiempos": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1,
+        1.2,
+        1.4
+      ],
+      "giro": 40
+    }
+  ],
+  "ataques": [
+    {
+      "nombre": "roots",
+      "aviso": 26,
+      "titulo": "raíces, desde el segundo renacer",
+      "golpe": 1.2,
+      "nota": "le salen de la espalda, se clavan y él tira hacia arriba: ahí brotan bajo tus pies"
+    }
+  ],
+  "gestos": [
+    {
+      "id": "attack",
+      "texto": "attack: un tajo con la mano del guante, los dedos por delante",
+      "tiempos": [
+        0,
+        0.05,
+        0.08,
+        0.12,
+        0.15,
+        0.2,
+        0.33,
+        0.5
+      ],
+      "giro": 50
+    },
+    {
+      "id": "cast",
+      "texto": "cast: cierra el puño como quien aprieta un corazón",
+      "tiempos": [
+        0,
+        0.15,
+        0.3,
+        0.42,
+        0.5,
+        0.56,
+        0.7,
+        0.9
+      ],
+      "giro": 15
+    },
+    {
+      "id": "phase2",
+      "texto": "phase2: enseña el Ojo de Aura, se lo hunde en el pecho y se le abren los nodos",
+      "tiempos": [
+        0,
+        0.45,
+        0.75,
+        0.95,
+        1.06,
+        1.4,
+        1.7,
+        2.4
+      ],
+      "giro": 15
+    },
+    {
+      "id": "shut",
+      "texto": "shut: se le cierran los nodos",
+      "tiempos": [
+        0,
+        0.12,
+        0.25,
+        0.38,
+        0.5,
+        0.62,
+        0.75,
+        0.95
+      ],
+      "giro": 25
+    },
+    {
+      "id": "open",
+      "texto": "open: se le vuelven a abrir",
+      "tiempos": [
+        0,
+        0.1,
+        0.2,
+        0.32,
+        0.45,
+        0.58,
+        0.7,
+        0.85
+      ],
+      "giro": 25
+    },
+    {
+      "id": "stagger",
+      "texto": "stagger: cae sobre una rodilla y se levanta",
+      "tiempos": [
+        0,
+        0.2,
+        0.5,
+        1,
+        1.6,
+        2,
+        2.3,
+        2.58
+      ],
+      "giro": 30
+    },
+    {
+      "id": "death",
+      "texto": "death: no muere: cae de rodillas, el ojo se le suelta, lo mira en la mano y se ríe",
+      "tiempos": [
+        0,
+        0.4,
+        0.9,
+        1.4,
+        2.1,
+        2.5,
+        2.85,
+        3.1
+      ],
+      "giro": 20
+    },
+    {
+      "id": "greet",
+      "texto": "greet: una reverencia con la mano en el pecho",
+      "tiempos": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1,
+        1.3,
+        1.6
+      ],
+      "giro": 10
+    },
+    {
+      "id": "talk_right",
+      "texto": "talk_right: habla con la mano del guante",
+      "tiempos": [
+        0,
+        0.35,
+        0.9,
+        1.4
+      ],
+      "giro": 10
+    },
+    {
+      "id": "talk_both",
+      "texto": "talk_both: abre las dos manos",
+      "tiempos": [
+        0,
+        0.5,
+        1,
+        1.5
+      ],
+      "giro": 350
+    }
+  ]
+}

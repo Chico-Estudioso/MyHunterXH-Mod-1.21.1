@@ -27,11 +27,58 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
-## [0.139.0] — En preparación — Las formas de raza (#365)
+## [0.142.0] — En preparación — Las formas de raza, con su cuerpo (#365)
 
-- **El cuervo** de la raza humana tiene cuerpo, textura y siete animaciones: mira a golpes, anda a saltitos, vuela, planea, grazna y se posa.
-- **Rampage**, la de los caníbales: encorvado, media cara de hueso, un ojo encendido y seis mollogones que no paran. Diez animaciones, con los golpes a su tiempo. Corriendo le llevan cuatro mollogones, como a una araña.
-- Ninguna de las dos se ve todavía en el juego. [Cómo son y cómo se enganchan](docs/blockbench/FORMAS.md).
+**Todavía no se ven en el juego:** siguen saliendo los animales de Minecraft hasta que se enganchen. [Cómo son y cómo se enganchan](docs/blockbench/FORMAS.md).
+
+- **El cuervo** de la raza humana: mira a golpes, anda a saltitos, vuela, planea, grazna y se posa. Plumas moradas y azules, y los ojos encendidos.
+- **El Armazón,** de los autómatas: una máquina pesada que se hunde a cada paso y que mira antes con la luz que con la cabeza. Los puños salen por un raíl; uno se va volando y vuelve. Abre el pecho y suelta el rayo del núcleo, o se cierra detrás de dos escudos.
+- **Rampage,** de los caníbales: encorvado, media cara de hueso, un ojo encendido y seis mollogones que no paran. Corriendo le llevan cuatro, como a una araña.
+- **El lobo:** rojizo, con las patas negras y mal genio. Vigila, gruñe, olfatea el suelo y aúlla. Corre con el lomo casi llano, que lleva a alguien encima.
+- **La orca:** nada con todo el cuerpo, salta fuera del agua y suelta el chorro. En tierra se queda varada y lo intenta.
+- **El murciélago:** cuelga envuelto en sus alas como en una capa, vuela a tirones y lanza su eco en anillos, también volando.
+
+## [0.140.0] — En preparación — El Corazón Carmesí, los Guardianes, la máquina de la Caldera y los doce de la serie, con su cuerpo (#363)
+
+**Todavía no se ven en el juego.** Están los siete.
+
+- **El Corazón Escarlata:** se toma el pulso mientras te mira, y su capa, por detrás, es un corazón. Cuando se clava el Ojo de Aura, se le ve en el pecho: con el ojo abierto y las venas encendidas, aguanta; cuando se lo tapa con la mano, pégale.
+- **La Arteria Carmesí:** toda ella es un torniquete, con un sombrero enorme y dos cintas que pesan y se arrastran. Con una te alcanza; con las dos te rodea y aprieta. En la subasta, chasquea los dedos y se apagan las luces.
+- **La Vena:** una corredora con cuchillas en los pies, una coleta en forma de rayo y la línea de su pulso en la máscara. Antes de aparecer a tu espalda se pone en posición de salida. Nadie le ha visto la cara; gánale y se la verás.
+- **Polo el Carmesí:** seis tubos de colores a la espalda, cada uno con su etiqueta, y un portasueros como bastón. Cada máquina que le rompes le duele, y al ganarle se le vacían los seis, uno a uno.
+- **El Forzado:** un chico con su único traje y el número de candidato todavía puesto. El aura no le cabe en el brazo y se le va en llamas. Cuando se apaga, no muere.
+- **El Miembro y el Verdugo Púrpura:** el mismo uniforme, los ojos rojos y una sonrisa de dientes. El Miembro lleva los puños vendados; el Verdugo, capucha de pico y las manos encendidas.
+
+**Los seis Guardianes de Pórpora, con su cuerpo.** Todavía no salen en el juego. Son las estatuas de la avenida del Palacio: piedra, máscara de mármol y, por las grietas, la luz de su tipo de Nen. El Centinela lleva escudo; el Alquimista, un alambique a la espalda; dentro del Espectro no hay nadie; el Conjurador carga un aro de luz; el Titiritero, un muñeco; y la Vidente ve con el ojo de su mitra.
+
+**La máquina que vigila la Caldera apagada, con su cuerpo.** Tampoco sale todavía. Una caldera de cobre con patas de hierro, el sello de la mano abierta en el pecho, un farol por cabeza y la pala del carbón en un brazo.
+
+**Los doce de la serie, con cuerpo propio.** Tampoco se ven todavía. Llevan la skin de siempre, retocada, y algo que los distingue de lejos:
+
+- **Gon y Killua son niños:** más bajos y con la cabeza grande para su cuerpo. Gon lleva la caña a la espalda; Killua, zapatillas gordas con suela, puntera y cordones.
+- **Silva lleva skin nueva,** entera: la de antes no tenía pintados ni los lados ni la espalda.
+- **Kurapika,** las cadenas en la mano; **Leorio,** el maletín y las gafas; **Netero,** el moño, la perilla y las manos a la espalda; **Biscuit,** dos coletas y la falda; **Ging,** el gorro, la bufanda y la capa; **Morel,** la pipa gigante, encendida; **Shizuku,** las gafas y la cruz; **Kortopi,** el pelo hasta los pies con un solo ojo; **Pairo,** su libro de aventuras.
+
+## [0.139.0] — 2027-01-01 — La forma de tu raza (#364)
+
+**Te conviertes en otra cosa.** Con el botón «Evolución» del menú de Hatsus (H), o manteniendo la O diez segundos. Un toque corto de la O sigue sacando a tu bestia.
+
+- **Cuatro para viajar.** El cuervo y el murciélago vuelan; la orca y el lobo llevan a otra persona encima. Duran tres minutos, no se pelea con ellas y cada una tiene su pega: la lluvia, el sol, la tierra o las puertas. Un golpe te devuelve a tu cuerpo.
+- **Dos para pelear,** Armazón y Rampage, con su propia barra. Ya funcionan, pero no se ofrecen hasta que tengan su modelo.
+- **La da el medallón de tu aldea.** De momento solo está la de los humanos, así que jugando se gana el cuervo.
+- Mientras llegan los modelos, se ven animales de Minecraft.
+- **Arreglado: quien se esconde, se esconde.** Bilina en la aldea, y el duelo de la luz de los Expedientes, se veían al empezar y cada vez que les cambiaba un efecto.
+
+## [0.138.0] — 2027-01-01 — ¿De dónde vengo? (#364)
+
+**Una misión nueva que empieza al renacer.** Algo te despierta, no recuerdas qué, y alguien de tu sangre te está buscando. De momento, para los humanos.
+
+- **Tres pistas,** una por estrella de tu segunda vida: una marca que solo se ve en el agua, una hoja que alguien escondió y alguien que te sigue de noche. Quien vaya más adelante las hace seguidas.
+- **Cruelo ya habla.** Ruxiona te contesta una pregunta por cada una que te hace, y los demás se fijan en lo que llevas puesto: si tu túnica tiene cosido a un jefe, saben a quién has vencido.
+- **El medallón.** Al ganar el torneo mandas en la aldea. Cada tres días te guardan algo para mejorar tu cuerpo, y de vez en cuando hay que decidir.
+- **Bilina** puede acabar en tu clan.
+- **En el Teléfono,** la misión dice siempre qué toca, y un botón pone la brújula.
+- Para probar: `/hxh origen <parte>`.
 
 ## [0.137.0] — 2027-01-01 — Las alfas salen de caza (#362)
 
@@ -75,7 +122,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 
 ## [0.133.0] — En preparación — Las seis alfas, con su cuerpo (#357)
 
-Cada golpe tiene su aviso, y se distingue de los demás. Se ven cazando desde la 0.134.0.
+Cada golpe tiene su aviso, y se distingue de los demás. Se ven cazando desde la 0.137.0.
 
 - **El lobo hueco:** una melena enorme y, detrás, las costillas abiertas con una luz fría dentro. Se le apaga justo antes de barrer.
 - **El tigre blanco:** hombros de oso y uñas de hielo, medio guardadas. Si las saca, va a pegar.

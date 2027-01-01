@@ -174,6 +174,18 @@ public final class ClientScreenOpener {
     }
 
     /** Abre la pantalla de una trama: la foto del archivo del Examen o el mapa a medias. */
+    /** Una escena de «¿De dónde vengo?». La visión no quita nada de lo que tenga abierto: el servidor lo vuelve a intentar. */
+    public static void openTale(String scene) {
+        Minecraft mc = Minecraft.getInstance();
+        var cap = ClientNenData.localPlayer();
+        var home = cap == null ? null : com.myhunterxh.village.Villages.of(cap.race().race());
+        if (scene.equals("people")) mc.setScreen(new com.myhunterxh.client.screen.PeopleScreen(null));
+        else if (home == null) return;
+        else if (scene.equals("mark")) mc.setScreen(new com.myhunterxh.client.screen.TaleMarkScreen(home.id()));
+        else if (scene.equals("page")) mc.setScreen(new com.myhunterxh.client.screen.TalePageScreen(home.id()));
+        else if (mc.screen == null) mc.setScreen(new com.myhunterxh.client.screen.TaleVisionScreen(home.id()));
+    }
+
     public static void openPlotPage(String plot) {
         if (openClinicPage(plot)) return;
         if (plot.equals(com.myhunterxh.plot.Plot.CAJA.id())) {

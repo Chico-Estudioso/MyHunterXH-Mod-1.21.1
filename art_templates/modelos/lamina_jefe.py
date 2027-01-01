@@ -3,7 +3,7 @@
     python lamina_jefe.py jefes/uvogin_body.json
 
 El archivo del jefe dice sus ataques (nombre y lo que dura el golpe) y los demás gestos con sus momentos. Lo que dura cada aviso y cómo se llama en pantalla salen de su kit y de los textos
-del juego, así que no pueden decir otra cosa. Los momentos de los golpes se reparten solos. Un jefe nuevo se empieza con nuevo_jefe.py.
+del juego, así que no pueden decir otra cosa. Quien no tiene kit los lleva escritos ("aviso", en tics, y "titulo"). Los momentos de los golpes se reparten solos. Un jefe nuevo se empieza con nuevo_jefe.py.
 """
 import json
 import re
@@ -16,7 +16,10 @@ MAIN = HERE.parent.parent / "src/main"
 
 def kit(name, notes=False):
     """Los ataques de un jefe, leídos de boss/fight/<Nombre>Kit.java: { id: (tics del aviso, nombre en pantalla, notas) }. Y las líneas que no ha sabido leer."""
-    code = (MAIN / f"java/com/myhunterxh/boss/fight/{name.capitalize()}Kit.java").read_text("utf8")
+    source = MAIN / f"java/com/myhunterxh/boss/fight/{name.capitalize()}Kit.java"
+    if not source.exists():  # no es un jefe con ataques propios (Corazón Carmesí, la gente del mundo): aviso y título, a mano en su archivo
+        return ({}, []) if notes else {}
+    code = source.read_text("utf8")
     words = json.loads((MAIN / "resources/assets/myhunterxh/lang/es_es.json").read_text("utf8"))
     found, odd = {}, []
     for line in code.splitlines():

@@ -18,8 +18,11 @@ Cómo se usa cada una, para poder modelarlas y programarlas. Lo que ya estaba ac
 | **Pelear** | 🟦 No se puede. 🟨 Ni pegar, ni lanzar, ni romper bloques, ni abrir cofres | Pega lo mismo que tú. 🟨 Tus Hatsus descansan: la barra cambia a la suya |
 | **Si te pegan** | 🟨 Vuelves a tu cuerpo. Si estabas en el aire, bajas despacio hasta el suelo | Aguantas, como siempre |
 
-- 🟨 **Va en la barra, como un Hatsu más.** La pulsas y te transformas; la vuelves a pulsar y vuelves. Así no hay otra tecla que aprender, y la **J** sigue siendo de tu bestia.
-- 🟨 **No se mezcla con la fusión.** Mientras dura una no se puede usar la otra.
+- 🟦 **No va en la barra ni tiene tecla nueva.** Se hace de dos maneras:
+  - **Con el botón «Evolución»**, en el menú de elegir Hatsus (la **H**). Solo le sale a quien tiene una forma, y debajo se ve cuánto falta para repetir. Son los cinco segundos quieto.
+  - **Manteniendo diez segundos la tecla de la bestia** (la **O**). Los cinco últimos son la transformación: hay que estarse quieto, y si sueltas, te mueves o te pegan, se corta sin gastar nada.
+- 🟦 **Un toque corto de la O** sigue sacando a tu bestia, pero al soltar la tecla. A quien no tiene una forma no le cambia nada. Transformado, un toque de la **O**, o el mismo botón, te devuelve a tu cuerpo.
+- 🟦 **No se mezcla con la fusión.** Mientras dura una no se puede usar la otra.
 - 🟦 **Dónde no vale:** jefes, Coliseo y guaridas. 🟨 Tampoco en el torneo de una aldea, en una tumba ni en mitad de un golpe: ahí volar se saltaría el juego.
 - 🟦 **Las dos murallas del Continente no se cruzan por arriba.**
 - 🟨 **Se guarda cómo eras.** Tu skin, tu túnica y lo que llevas vuelven iguales. Nada se cae al suelo.
@@ -34,6 +37,14 @@ Para comparar: una persona corriendo hace 5,6 bloques por segundo, y un buen cab
 | **Murciélago** (vampiros) | Vuela a 9, más a saltos. Cabe por un hueco de un bloque | **Eco:** ve a oscuras, y cada tres segundos sabe quién hay a 24 bloques, también detrás de una pared | Al sol dura la mitad |
 | **Orca** (agua) | Nada a 16 y salta fuera del agua | **Lomo:** lleva a una persona, que respira mientras va montada | En tierra se vara: a los cinco segundos vuelves a tu cuerpo |
 | **Lobo** (hombres lobo) | Corre a 13, salta tres bloques y no se hace daño al caer de hasta doce | **Lomo:** lleva a una persona. Y huele a sus presas al doble de distancia | No cabe por una puerta de un bloque |
+
+Lo que faltaba por concretar, y cómo se ha hecho (🟨 todo esto se cambia si no te gusta):
+
+- **El aura se recoge** mientras vas de viaje y vuelve con tu cuerpo. Si te pegan, vuelve justo antes del golpe: no te deja sin defensa.
+- **Graznar** es el clic derecho. El sitio se ve doce segundos, también detrás de un monte, con quién lo ha señalado y a cuántos metros está.
+- **El eco** oye cuerpos, no aura: esconderse con Zetsu no sirve.
+- **Montar** es un clic derecho sobre el lobo o la orca. Se baja agachándose, y quien lleva a alguien lo baja con su clic derecho. Quien va en el lobo tampoco se hace daño al caer de hasta doce.
+- **El lobo huele** agachándose, como un hombre lobo en su cuerpo.
 
 **Por qué no son todas iguales.** Las dos que vuelan van solas. Las dos que van por abajo llevan a alguien. Jugando en grupo, las cuatro sirven.
 
@@ -67,7 +78,14 @@ Un robot de casi tres bloques. 🟦 Nadie lo empuja, llega más lejos con los br
 
 Cada enemigo que vence le da cuatro segundos más, hasta 90 en total. Cuando se acaba, tienes hambre.
 
-**Pegan lo mismo que tú:** en 45 segundos hacen el daño que harías tú con tus Hatsus en ese tiempo. Se medirá en la CI, como se hizo con las fusiones, y los números de arriba se ajustan con eso.
+**No pegan más que tú.** La CI mide 50 segundos contra un solo enemigo, con los cinco de transformarse dentro, y los compara con lo que harías tú con tus Hatsus y tu espada (`FormTests`, líneas `FORMA`). Hoy salen así: Armazón, un 77 %, y un 105 % si abre el pecho siempre que puede; Rampage, un 75 % contra uno solo, y más cuantos más haya. Si una se queda en menos de un 65 % o pasa del 100 % (110 % con el pecho), falla.
+
+Lo que faltaba por concretar, y cómo se ha hecho (🟨 todo esto se cambia si no te gusta):
+
+- **Armazón.** Los puñetazos bajan solos hacia quien tenga delante: es tan alto que, mirando al frente, pasarían por encima. El rayo del pecho sigue a tu mirada un segundo, y los diez segundos se cobran al cerrarlo: si te quedaba menos, vuelves a tu cuerpo.
+- **Rampage.** El segundo mollogón del clic busca a otro enemigo, y si no lo hay, le dan los dos al mismo. Trepa por cualquier pared, como con los mollogones de siempre. Para engancharse por segunda vez tienes tres segundos.
+- **Agarrar** no vale para mover a jefes, instructores ni jugadores: a esos va Rampage hasta ellos.
+- **Con hambre** quiere decir tres muslos, le quedase la comida que le quedase.
 
 ## Quién la tiene
 
@@ -77,7 +95,7 @@ Cada enemigo que vence le da cuatro segundos más, hasta 90 en total. Cuando se 
 
 ## Lo que hace falta modelar
 
-Cada una es un modelo nuevo, con su textura. El código ya sabe cuándo suena cada gesto, así que **los tiempos importan**: el golpe cae en el segundo que pone.
+Cada una es un modelo nuevo, con su textura. El encargo entero, con el nombre de cada gesto y de qué se parte, está en [`blockbench/ENCARGOS.md`](blockbench/ENCARGOS.md#las-seis-formas-de-raza). El código ya sabe cuándo suena cada gesto, así que **los tiempos importan**: el golpe cae en el segundo que pone.
 
 | Modelo | Tamaño en bloques | Gestos que se repiten | Gestos de una vez |
 |---|---|---|---|
@@ -86,23 +104,25 @@ Cada una es un modelo nuevo, con su textura. El código ya sabe cuándo suena ca
 | `form_orca` | 4,2 de largo, 1,5 de alto | flotar, nadar, nadar deprisa, varada | salto (1,2 s), soplar (0,8 s) |
 | `form_wolf` | 2,6 de largo, 1,7 de alto al lomo | quieto, andar, correr, olfatear | salto (0,7 s), caer (0,4 s), aullar (1,5 s) |
 | `form_frame` | 2,8 de alto, 1,9 de ancho | quieto, andar, correr, en el aire, cerrado | puño derecho e izquierdo (cae a 0,25 s), puño suelto (sale a 0,35 s), despegar (0,3 s), caer (0,5 s), abrir el pecho (rayo de 0,6 a 1,6 s) |
-| `form_rampage` | 2,2 de alto; los mollogones llegan a 4 | quieto, andar, correr, en la pared | golpe de cada lado (cae a 0,25 s), agarrar (coge a 0,3 s, lanza a 0,9 s), engancharse (0,4 s), abanico (cae a 0,45 s), atracón (cae a 0,4 s) |
+| `form_rampage` | 2,2 de alto; los mollogones llegan a 4 | quieto, andar, correr, en la pared | golpe de los dos lados (caen a 0,25 y a 0,4 s), agarrar (coge a 0,3 s, lanza a 0,9 s), engancharse (0,4 s), abanico (cae a 0,45 s), atracón (cae a 0,4 s) |
 
 - **La orca y el lobo** llevan un hueso `seat` donde se sienta quien va montado.
 - **El cuervo** es el mismo de la Bandada, más grande y con detalle. Conviene hacerlos juntos.
 - **Rampage** son los mollogones que ya existen (`RECETA-HATSUS.md`), seis en vez de cuatro, sobre un cuerpo encorvado. La máscara cubre media cara, y el ojo del otro lado brilla.
 - **Entre una cosa y otra no hace falta modelo:** los cinco segundos de transformarse los pinta el código, con plumas, niebla, agua, pelo, vapor o mollogones.
 
-Mientras no estén, el código usa los animales de Minecraft que más se parecen (loro, murciélago, delfín y lobo), y las dos de pelea no salen.
+**Los seis cuerpos ya están hechos** (#365): [cómo son y cómo se enganchan](blockbench/FORMAS.md). Hasta que se enganchen, el código usa los animales de Minecraft que más se parecen (loro, murciélago, delfín y lobo), y las dos de pelea no salen.
 
-## Lo que te pregunto
+Para probarlas: `/hxh raza forma` te da la de tu raza, sin esperas, y `/hxh raza forma <cuál>` te cambia de raza y te transforma ya, también en Armazón y en Rampage. El hueco de cada modelo está en `client/race/form/FormBodies`.
 
-| | Pregunta | Lo que haría |
+## Lo que se decidió
+
+Contestado el 1 de enero de 2027.
+
+| | Pregunta | Respuesta |
 |---|---|---|
-| **FO1** | ¿La forma va en la barra, como un Hatsu más? | Sí. La **J** ya es de la bestia |
-| **FO2** | ¿El lobo y la orca llevan a alguien encima? | Sí, a uno |
-| **FO3** | ¿Una pega pequeña para cada una de viaje (lluvia, sol, tierra, puertas)? | Sí. Van con lo que ya es cada raza |
-| **FO4** | ¿Rampage dura más cuantos más vences, hasta 90 segundos? | Sí. Es lo que la hace distinta de Armazón |
-| **FO5** | ¿La forma se queda al renacer? | Sí |
-
-«Sí a todo» vale.
+| **FO1** | ¿La forma va en la barra, como un Hatsu más? | 🟦 No, y tampoco con una tecla nueva: con el botón «Evolución» o manteniendo la **O** |
+| **FO2** | ¿El lobo y la orca llevan a alguien encima? | 🟦 Sí, a una persona |
+| **FO3** | ¿Una pega pequeña para cada una de viaje (lluvia, sol, tierra, puertas)? | 🟦 Sí |
+| **FO4** | ¿Rampage dura más cuantos más vences, hasta 90 segundos? | 🟦 Sí |
+| **FO5** | ¿La forma se queda al renacer? | 🟦 Sí |

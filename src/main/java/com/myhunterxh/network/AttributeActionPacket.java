@@ -37,7 +37,7 @@ public record AttributeActionPacket(Action action, int value) implements CustomP
             if (!(context.player() instanceof ServerPlayer player)) return;
             INenCapability cap = NenCapabilityProvider.get(player);
             if (payload.action == Action.DODGE) {
-                AttributeBonuses.dodge(player, cap, Integer.signum(payload.value));
+                if (cap.form().worn() == null) AttributeBonuses.dodge(player, cap, Integer.signum(payload.value));
                 return;
             }
             HunterAttribute attribute = HunterAttribute.byIndex(payload.value);

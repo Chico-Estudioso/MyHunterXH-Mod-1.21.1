@@ -3,6 +3,8 @@
     python mirar.py vistas meruem_body            las vistas de Taller.around('meruem_body', …), en build/vistas.png
     python mirar.py lamina meruem_body            comprueba lo exportado, hace la lámina y la parte en trozos que se ven bien: build/lamina_1.png…
     python mirar.py momentos 8                    lo último de Taller.clip, un fotograma de cada tantos, con su nombre y su segundo: build/momentos.png
+    python mirar.py caras serie                   las caras de un grupo (Taller.faces): build/caras.png
+    python mirar.py desfile serie salida.webp     un grupo entero moviéndose a la vez (Taller.parade), en un vídeo
     python mirar.py video salida.webp             lo último de Taller.clip, en un vídeo
 """
 import json
@@ -70,4 +72,30 @@ def video(out):
     print(out, len(film), "fotogramas", Path(out).stat().st_size // 1024, "KB")
 
 
-{"vistas": views, "lamina": sheet, "momentos": moments, "video": video}[sys.argv[1]](*sys.argv[2:])
+def faces(name):
+    """Las caras de un grupo (Taller.faces): tres fotos de cada uno, dos por fila."""
+    ids = [*json.loads((Path(__file__).parent / "grupos.json").read_text("utf8"))[name]["gente"]]
+    shots = sorted((BUILD / "modelos" / f"{name}_caras").glob("*.png"))
+    grid([Image.open(p).convert("RGBA") for p in shots], 6, BUILD / "caras.png", [f"{ids[i // 3]}" if i % 3 == 0 else "" for i in range(len(shots))])
+
+
+def parade(name, out, cols=6):
+    """Todos los de un grupo moviéndose a la vez (Taller.parade), cada uno con su nombre."""
+    ids = [*json.loads((HERE / "grupos.json").read_text("utf8"))[name]["gente"]]
+    shots = [sorted((BUILD / "modelos" / f"{i}_desfile").glob("*.png")) for i in ids]
+    font, film, cols = ImageFont.truetype("segoeui.ttf", 18), [], int(cols)
+    for k in range(len(shots[0])):
+        w, h = Image.open(shots[0][0]).size
+        im = Image.new("RGB", (w * cols, h * -(-len(ids) // cols)), GREY)
+        draw = ImageDraw.Draw(im)
+        for n, files in enumerate(shots):
+            shot, at = Image.open(files[k]).convert("RGBA"), (n % cols * w, n // cols * h)
+            im.paste(shot, at, shot)
+            draw.text((at[0] + w // 2, at[1] + h - 26), ids[n].replace("_body", "").capitalize(), font=font, fill=(236, 240, 244), anchor="ma")
+        film.append(im)
+    film[0].save(out, save_all=True, append_images=film[1:], duration=1000 // 12, loop=0, quality=72, method=2)
+    film[30].save(BUILD / "desfile.png")
+    print(out, film[0].size, len(film), "fotogramas", Path(out).stat().st_size // 1024, "KB")
+
+
+{"desfile": parade, "caras": faces, "vistas": views, "lamina": sheet, "momentos": moments, "video": video}[sys.argv[1]](*sys.argv[2:])

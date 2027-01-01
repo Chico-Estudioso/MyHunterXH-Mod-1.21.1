@@ -30,6 +30,9 @@ public final class StoryPlaces {
     /** Casas de subastas (capítulos 8 y 10). */
     public static final TagKey<Structure> AUCTION = tag("auction_house");
 
+    /** La Sede de la Asociación, donde está el libro de la primera expedición. */
+    public static final TagKey<Structure> HEADQUARTERS = tag("association_hq");
+
     /** Altura habitable desde el suelo de la sala: por encima ya es el tejado. */
     private static final int INDOOR_HEIGHT = 7;
 

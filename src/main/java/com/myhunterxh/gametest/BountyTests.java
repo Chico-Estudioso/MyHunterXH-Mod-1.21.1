@@ -186,7 +186,7 @@ public final class BountyTests {
         Hunt h = new Hunt(helper, 1);
         int[] jenny = new int[1];
         Vec3[] last = new Vec3[1];
-        double[] run = new double[2];
+        double[] run = new double[3];
         List<WantedEntity> four = new ArrayList<>();
         helper.startSequence().thenWaitUntil(() -> h.until("witness/wait")).thenExecute(() -> {
             check(helper, h.now().people().size() == 1, "No hay una sola persona esperando");
@@ -217,16 +217,21 @@ public final class BountyTests {
             h.hit(h.wanted(), 1);
             check(helper, h.wanted().getHealth() < h.wanted().getMaxHealth() * NenConfig.COMMON.bountySurprise.get(), "Señalado, y los golpes no le hacen nada");
             h.wanted().setHealth(h.wanted().getMaxHealth() * 0.3F);
-        }).thenWaitUntil(() -> h.until("fire/run")).thenExecuteAfter(20, () -> last[0] = h.wanted().position()).thenExecuteFor(100, () -> {
+        }).thenWaitUntil(() -> h.until("fire/run")).thenExecute(() -> {
+            // La sala es de siete por siete y está cerrada: quien persigue se pone en el rincón que él tenga más cerca, para que siempre tenga la sala entera por delante.
+            Vec3 in = h.wanted().position().subtract(helper.absoluteVec(Vec3.ZERO));
+            h.p.setPos(helper.absoluteVec(new Vec3(in.x < 3.5 ? 1 : 6, 2, in.z < 3.5 ? 1 : 6)));
+            run[2] = h.wanted().distanceTo(h.p);
+        }).thenExecuteAfter(20, () -> last[0] = h.wanted().position()).thenExecuteFor(100, () -> {
             Vec3 pos = h.wanted().position();
             double step = pos.subtract(last[0]).horizontalDistance();
             run[0] += step;
             run[1] = Math.max(run[1], h.wanted().distanceTo(h.p));
             last[0] = pos;
         }).thenExecute(() -> {
-            MyHunterXH.LOGGER.info(String.format(Locale.ROOT, "BUSCADO huye a %.1f bloques por segundo y se aleja %.0f; quien esprinta va a %.1f", run[0] / 5, run[1], SPRINT));
+            MyHunterXH.LOGGER.info(String.format(Locale.ROOT, "BUSCADO huye a %.1f bloques por segundo y pasa de estar a %.1f a estar a %.1f; quien esprinta va a %.1f", run[0] / 5, run[2], run[1], SPRINT));
             check(helper, run[0] / 5 < SPRINT, "Corre más que quien lo persigue: " + run[0] / 5);
-            check(helper, run[1] > 6, "Dice que corre y no se aleja: " + run[1]);
+            check(helper, run[2] < 4 && run[1] > 5, "Dice que corre y no cruza la sala: de " + run[2] + " a " + run[1]);
             h.wanted().setHealth(h.wanted().getMaxHealth() * 0.05F);
         }).thenWaitUntil(() -> h.until("fire/cornered")).thenExecute(() -> {
             float life = h.wanted().getHealth();
