@@ -12,7 +12,7 @@
     "presa": { "animaciones": ["idle", "walk", "attack", "cast"] },
     "forma_cuervo": { "animaciones": ["idle", "hop", "fly", "glide", "flap", "caw", "land"] },
     "forma_armazon": { "animaciones": ["idle", "walk", "run", "air", "shut", "punch_right", "punch_left", "fist", "catch", "launch", "slam", "chest"] },
-    "forma_lobo": { "animaciones": ["idle", "walk", "run", "sniff", "leap", "land", "howl"] },
+    "forma_lobo": { "animaciones": ["idle", "walk", "run", "sniff", "sniff_walk", "leap", "land", "howl"] },
     "forma_orca": { "animaciones": ["idle", "swim", "dash", "stranded", "leap", "blow"] },
     "forma_murcielago": { "animaciones": ["idle", "fly", "echo", "land"] },
     "forma_rampage": { "animaciones": ["idle", "walk", "run", "climb", "claws", "grab", "throw", "hook", "fan", "bite"] },
