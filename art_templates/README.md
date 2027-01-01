@@ -50,4 +50,5 @@ Esta carpeta **NO se empaqueta en el mod** (está fuera de `src/`); es solo mate
 - **`documentos/`** — para los `.md` del repo. `archivar.py` mete un documento en `docs/archivados/` o lo saca, con sus enlaces; `enlaces.py` dice los que estén rotos. [Cuándo](../docs/archivados/README.md).
 - **`sounds/`** — los sonidos del mod. `python3 art_templates/sounds/generar.py` los escribe en su sitio; `--lista` dice cuánto dura y cuánto suena cada uno.
 - **`player_animations/`** — los gestos y posturas del jugador, en primera y en tercera persona. Se abren con Blockbench. `generar.py`, las posturas de carga; `aire.py`, las piernas en el aire; `shu.py`, los golpes con un arma con Shu; `ensenar.py` los dibuja sin abrir el juego. [Cómo](../docs/blockbench/LEEME.md)
+- **`balance/`** — no es arte: las cuentas de lo difíciles que son los enemigos corrientes y sus gráficas. `python3 art_templates/balance/curva.py`. Cómo se usa: [`AMPLIAR-EL-MOD.md`](../docs/AMPLIAR-EL-MOD.md#6-la-dificultad-de-los-enemigos).
 - **`hud/`** — los corazones que se tiñen según la vida.
