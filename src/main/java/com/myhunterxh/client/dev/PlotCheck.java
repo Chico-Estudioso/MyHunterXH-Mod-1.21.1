@@ -1,19 +1,25 @@
 package com.myhunterxh.client.dev;
 
 import com.myhunterxh.bounty.Bounties;
+import com.myhunterxh.client.ClientNenData;
+import com.myhunterxh.client.screen.HeistScreen;
 import com.myhunterxh.client.screen.HunterCardScreen;
 import com.myhunterxh.client.screen.LostScreen;
 import com.myhunterxh.client.screen.PlotMapScreen;
 import com.myhunterxh.client.screen.PlotPhotoScreen;
+import com.myhunterxh.client.screen.PlotPosterScreen;
 import com.myhunterxh.client.screen.StoryChoiceScreen;
 import com.myhunterxh.client.screen.WantedScreen;
 import com.myhunterxh.entity.CastEntity;
+import com.myhunterxh.heist.Chaser;
+import com.myhunterxh.heist.Signature;
 import com.myhunterxh.lost.Caller;
 import com.myhunterxh.lost.Lost;
 import com.myhunterxh.lost.LostState;
 import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.network.AlarmPacket;
 import com.myhunterxh.plot.Cast;
 import com.myhunterxh.plot.Plot;
 import com.myhunterxh.plot.Plots;
@@ -25,6 +31,7 @@ import com.myhunterxh.plot.fase.Hideout;
 import com.myhunterxh.plot.fase.LaFaseQueQuitaron;
 import com.myhunterxh.plot.fase.LastFire;
 import com.myhunterxh.plot.fase.LongNight;
+import com.myhunterxh.plot.nombre.ElNombre;
 import com.myhunterxh.plot.voz.LaVoz;
 import com.myhunterxh.plot.voz.MapSheet;
 import com.myhunterxh.plot.voz.Stare;
@@ -74,6 +81,7 @@ final class PlotCheck {
         cartel(mc);
         fase(mc);
         voz(mc);
+        nombre(mc);
         ClientCheck.then(4, () -> {
             ClientCheck.inside(mc);
             ClientCheck.server(p -> {
@@ -318,6 +326,83 @@ final class PlotCheck {
         }));
     }
 
+    private static void nombre(Minecraft mc) {
+        // I: la hoguera, el reparto, la casa de empeños con la barra de la alarma y el cartel de broma
+        at(mc, Plot.NOMBRE, 1, ElNombre.MEET, 13_200);
+        shot(mc, "loma", ElNombre.MEET, 20, 3.4, 2.1, -4.4);
+        asks(mc, "reparto", Cast.DALIA);
+        at(mc, Plot.NOMBRE, 1, ElNombre.PAWN, 13_200);
+        ClientCheck.then(1, () -> ClientCheck.server(p -> sign(p, Signature.CORONA, 0)));
+        shot(mc, "empenos", "in", 20, () -> spot.add(4.3, 2.5, -4.3), () -> spot.add(-1, 0.6, 1.4));
+        ClientCheck.then(1, () -> {
+            ClientCheck.inside(mc);
+            ClientNenData.setAlarm(new AlarmPacket(62, true, -1));
+        });
+        ClientCheck.then(6, () -> ClientCheck.photo(mc, "trama-alarma"));
+        ClientCheck.then(1, () -> ClientNenData.setAlarm(null));
+        ClientCheck.screen(mc, "trama-cartel-broma", PlotPosterScreen::new);
+        // II
+        at(mc, Plot.NOMBRE, 2, ElNombre.CHAMBER, 6_000);
+        shot(mc, "tres-candados", "told", 20, () -> spot.add(-5, 3.4, -5), () -> spot.add(1, 0.6, 1.5));
+        asks(mc, "tres-preguntas", Cast.REMEDIOS);
+        // III
+        at(mc, Plot.NOMBRE, 3, ElNombre.DOUBT, 13_200);
+        shot(mc, "nadie-mira", ElNombre.DOUBT, 20, 3.8, 2.3, -4.8);
+        at(mc, Plot.NOMBRE, 3, ElNombre.PAPERS, 18_000);
+        shot(mc, "aduana", "in", 20, () -> spot.add(0, 2.3, -7.4), () -> spot.add(0, 0.9, 0));
+        ClientCheck.then(1, () -> ClientCheck.view(mc, spot.add(2.8, 2.2, -6.6), spot.add(5.6, 0.9, -3.4)));
+        ClientCheck.then(4, () -> ClientCheck.photo(mc, "trama-aduana-sala"));
+        // IV
+        at(mc, Plot.NOMBRE, 4, ElNombre.BAIT, 13_200);
+        shot(mc, "cebo", "talks", 20, 4.4, 2.6, -10.5);
+        at(mc, Plot.NOMBRE, 4, ElNombre.NIGHT, 18_000);
+        shot(mc, "cuatro-ventanas", "waits", 20, () -> spot.add(-4, 2.5, -4), () -> spot.add(0.8, 0.8, 1));
+        // V
+        at(mc, Plot.NOMBRE, 5, ElNombre.TRUTH, 13_200);
+        shot(mc, "dalia-cara", ElNombre.TRUTH, 20, 1.6, 1.8, 0.2);
+        asks(mc, "el-nombre", Cast.DALIA_CARA);
+        at(mc, Plot.NOMBRE, 5, ElNombre.LAST, 18_000);
+        shot(mc, "tres-candados-guardia", "in", 20, () -> spot.add(-5, 3.4, -5), () -> spot.add(1, 0.6, 1.5));
+        at(mc, Plot.NOMBRE, 5, ElNombre.FIRES, 13_200);
+        shot(mc, "siete-fuegos", "run", 30, 7, 6.5, -15);
+        // Lo que queda
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            StoryDialogue.clear(p);
+            Plots.jump(p, Plot.NOMBRE, Plot.CHAPTERS);
+            Plots.rest(p, Plot.NOMBRE);
+            sign(p, Signature.CORONA, 1);
+        }));
+        ClientCheck.then(8, () -> { });
+        ClientCheck.screen(mc, "golpe", () -> new HeistScreen(null));
+        ClientCheck.then(1, () -> ClientCheck.server(Chaser::come));
+        ClientCheck.when(() -> chased().equals("asks"), WAIT, () -> ClientCheck.inside(mc), 1);
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            StoryDialogue.clear(p);
+            CastEntity who = Chaser.of(p) == null ? null : Chaser.of(p).one(Cast.PERSEGUIDOR);
+            if (who == null) ClientCheck.error("No viene nadie a por quien se quedó el nombre");
+            else Chaser.of(p).talk(p, who);
+        }));
+        ClientCheck.when(() -> mc.screen instanceof StoryChoiceScreen, WAIT, () -> { }, 60);
+        ClientCheck.then(1, () -> ClientCheck.photo(mc, "gui-trama-perseguidor"));
+        ClientCheck.then(1, () -> mc.setScreen(null));
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            Plots.jump(p, Plot.NOMBRE, 1);
+            sign(p, Signature.CORONA, 0);
+        }));
+    }
+
+    private static String chased() {
+        ClientCheck.server(p -> now = Chaser.of(p) == null ? "" : Chaser.of(p).phase());
+        return now;
+    }
+
+    private static void sign(ServerPlayer p, Signature with, int end) {
+        INenCapability cap = NenCapabilityProvider.get(p);
+        Plot.NOMBRE.state(cap).note(ElNombre.SIGN, 1 + with.ordinal());
+        Plot.NOMBRE.state(cap).note(ElNombre.END, end);
+        NenCapabilityProvider.sync(p);
+    }
+
     /** Como si hubiera acabado así. */
     private static void after(ServerPlayer p, int end) {
         Plots.jump(p, 1);
@@ -363,6 +448,21 @@ final class PlotCheck {
     private static void shot(Minecraft mc, String name, String phase, int wait, Supplier<Vec3> eye, Supplier<Vec3> to) {
         ClientCheck.when(() -> look().endsWith("/" + phase), WAIT, () -> ClientCheck.view(mc, eye.get(), to.get()), 1);
         ClientCheck.then(wait, () -> ClientCheck.photo(mc, "trama-" + name));
+    }
+
+    /** Lo mismo, a quien antes de preguntar tiene algo que contar. */
+    private static void asks(Minecraft mc, String name, Cast who) {
+        ClientCheck.then(2, () -> {
+            ClientCheck.inside(mc);
+            ClientCheck.server(p -> {
+                Scene it = Plots.of(p);
+                if (it == null || it.one(who) == null) ClientCheck.error("No está " + who + " para " + name);
+                else it.talk(p, it.one(who));
+            });
+        });
+        ClientCheck.when(() -> mc.screen instanceof StoryChoiceScreen, WAIT, () -> { }, 60);
+        ClientCheck.then(1, () -> ClientCheck.photo(mc, "gui-trama-" + name));
+        ClientCheck.then(1, () -> mc.setScreen(null));
     }
 
     private static void ask(Minecraft mc, String name, Cast who, boolean gyo) {

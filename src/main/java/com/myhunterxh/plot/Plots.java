@@ -6,6 +6,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.happening.Happenings;
+import com.myhunterxh.heist.Heists;
 import com.myhunterxh.lost.Lost;
 import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -150,6 +151,7 @@ public final class Plots {
         StoryChoices.clear(p);
         drop(p);
         if (Lost.of(cap).isOpen()) Lost.close(p);
+        if (Heists.of(cap).isOpen()) Heists.close(p, false);
         plot.state(cap).restart(chapter, cap.innate().rebirths());
         NenCapabilityProvider.sync(p);
     }

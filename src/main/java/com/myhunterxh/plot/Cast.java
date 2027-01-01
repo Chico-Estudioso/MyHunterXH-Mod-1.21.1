@@ -17,7 +17,9 @@ public enum Cast {
     /** El expediente que deja al acabar. */
     SEGUNDA,
     /** «La voz», la de Buscador, y quienes llaman a la centralita ({@link com.myhunterxh.lost.Caller}). */
-    HUGO, NORA, ELVIRA, NICO, LILA, FERMIN, CLARA, JULIO, BALTASAR;
+    HUGO, NORA, ELVIRA, NICO, LILA, FERMIN, CLARA, JULIO, BALTASAR,
+    /** «El nombre», la de Forajido: la banda, quien guarda los Tres Candados y quien les sale al paso. {@code DALIA_CARA} es ella sin sombrero ni gafas. */
+    TINO, MAGDA, OVIDIO, REMEDIOS, GUARDIA, CAPO, FUNCIONARIO, LADRON, DUENO, DALIA_CARA, PERSEGUIDOR;
 
     /** Con lo que se pide para dibujarlo: su criatura y, detrás, quién es. */
     public static final String ACTOR = "personaje#";

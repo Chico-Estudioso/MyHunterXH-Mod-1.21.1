@@ -85,6 +85,9 @@ public abstract class Band {
     /** Las zonas donde ya saben que hay alguien, y los segundos que lleva cada una sin ver a nadie. */
     private final Set<String> alarm = new HashSet<>();
     private final Map<String, Integer> quiet = new HashMap<>();
+    /** Algo que ha llamado la atención de todos, y hasta cuándo. */
+    private @Nullable Vec3 lure;
+    private long lured;
 
     Band(ServerLevel level) { this.level = level; }
 
@@ -127,8 +130,17 @@ public abstract class Band {
     /** Lo que mira quien está quieto en su sitio, o null si ahora no le toca estarse quieto. */
     public @Nullable Vec3 restsLookingAt(WorldNpcEntity npc) {
         Soldier s = of(npc);
+        if (s != null && !s.awake && npc.getTarget() == null && lure() != null) return lure();
         return s == null || !s.isStill() || s.awake || npc.getTarget() != null || npc.position().distanceToSqr(Vec3.atBottomCenterOf(s.spot)) > 2.25 ? null : s.look;
     }
+
+    /** Durante esos ticks, todos los que no sepan nada miran hacia allí. */
+    public void lure(Vec3 at, int ticks) {
+        lure = at;
+        lured = level.getGameTime() + ticks;
+    }
+
+    private @Nullable Vec3 lure() { return level.getGameTime() < lured ? lure : null; }
 
     /** ¿Sigue en pie quien manda? */
     public boolean isLed() {
@@ -236,7 +248,8 @@ public abstract class Band {
         if (far > sight) return false;
         if (alarm && !zetsu) return true;
         Vec3 to = p.getEyePosition().subtract(e.getEyePosition()).normalize();
-        return (alarm || far < 2 || to.dot(Vec3.directionFromRotation(0, e.getYHeadRot())) > 0.25) && e.hasLineOfSight(p);
+        Vec3 looks = lure() == null ? Vec3.directionFromRotation(0, e.getYHeadRot()) : lure().subtract(e.getEyePosition()).normalize();
+        return (alarm || far < 2 || to.dot(looks) > 0.25) && e.hasLineOfSight(p);
     }
 
     private void senses() {
@@ -370,7 +383,7 @@ public abstract class Band {
 
     // ── Volver a lo suyo ──────────────────────────────────────────────────────
 
-    private void rest(Soldier s) {
+    void rest(Soldier s) {
         WorldNpcEntity e = s.npc;
         if (e == null) return;
         sit(s);

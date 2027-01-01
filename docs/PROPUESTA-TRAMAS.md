@@ -1,6 +1,6 @@
 # Las tramas de las seis profesiones
 
-Pedidas por el autor el 2026-12-31 y **confirmadas todas (🟦) ese mismo día**. La de Cazarrecompensas [ya se juega](GUION-CARTEL-EN-BLANCO.md) 🔨; las otras cinco, todavía no. Al acabar cada una [se elige un premio](#el-premio-de-acabar-una-trama-). Cómo se juega cada profesión y sus grados, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md).
+Pedidas por el autor el 2026-12-31 y **confirmadas todas (🟦) ese mismo día**. Ya se juegan cuatro 🔀: [Cazarrecompensas](GUION-CARTEL-EN-BLANCO.md), [Cazador](GUION-LA-FASE-QUE-QUITARON.md), [Buscador](GUION-LA-VOZ.md) y [Forajido](GUION-EL-NOMBRE.md). Cazador de Tesoros y Médico, todavía no. Al acabar cada una [se elige un premio](#el-premio-de-acabar-una-trama-). Cómo se juega cada profesión y sus grados, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md).
 
 ## De un vistazo
 
@@ -77,6 +77,8 @@ Confirmada el 2026-12-31. Entera, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONE
 ---
 
 ## Forajido: el nombre 🟦
+
+El guion entero, escena por escena, en [`GUION-EL-NOMBRE.md`](GUION-EL-NOMBRE.md). Ya se juega 🔀.
 
 ### Cómo se juega: el golpe
 
@@ -182,7 +184,7 @@ Suena el Teléfono. Alguien se ha perdido y te cuenta lo que ve: cómo es el sue
 1. **La trama de Cazarrecompensas**. ✅ Hecha, sin probar en juego.
 2. **Cazador**, con sus expedientes. ✅ Hecha, sin probar en juego.
 3. **Buscador**, con las llamadas de quien se pierde. ✅ Hecha, sin probar en juego.
-4. **Forajido**, que usa el mundo y los sitios con guardia que ya existen.
+4. **Forajido**, con un golpe al día en los sitios con guardia. ✅ Hecha, sin probar en juego.
 5. **Cazador de Tesoros** y **Médico**: las tumbas y las consultas hay que hacerlas desde cero.
 
 ## El premio de acabar una trama 🟦

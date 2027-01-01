@@ -1,6 +1,6 @@
 # El nombre
 
-La trama de **Forajido**, escena por escena. El argumento lo confirmó el autor el 2026-12-31 (🟦). Los nombres, las frases y los detalles son propuesta mía (TR5): **lo que no guste se cambia aquí y en el juego.** Todavía no se juega: esto es el guion, y se escribe antes que el código.
+La trama de **Forajido**, escena por escena. El argumento lo confirmó el autor el 2026-12-31 (🟦). Los nombres, las frases y los detalles son propuesta mía (TR5): **lo que no guste se cambia aquí y en el juego.** Ya se juega entera 🔀: `/hxh trama 1 nombre`, y así hasta el 5.
 
 ## Quién sale
 
@@ -11,6 +11,7 @@ La trama de **Forajido**, escena por escena. El argumento lo confirmó el autor 
 | **Magda Solfa** | Distrae. Canta tan mal que la gente va a ver qué ha pasado | Vestido de gala a las cuatro de la mañana |
 | **Ovidio Trote** | Os saca de allí. Espera exactamente lo que dice, ni un segundo más | Un reloj en cada muñeca y una mula que se llama Rayo |
 | **Remedios Cepeda** | Guarda la cámara de los Tres Candados. Hasta hace poco, nadie había entrado | Tres llaves al cuello, y ahora un cuarto candado en el bolso |
+| **Perseguidor** | Viene a por quien lleva el nombre. Lleva tres años buscando a «alguien» | Gabardina, lupa y un bigote de quita y pon |
 | **Don Nadie** | El forajido más buscado del mundo. «¿Quién ha sido?» Don Nadie | No hay dos personas que lo cuenten igual |
 
 **La regla del nombre.** Es un voto de Nen: *quien lleva el nombre puede entrar en cualquier sitio, porque nadie recuerda su cara.* Nadie. Tampoco quien lo quiere.
@@ -21,12 +22,12 @@ La trama de **Forajido**, escena por escena. El argumento lo confirmó el autor 
 
 ## Lo que se juega fuera de la trama: el golpe
 
-Con el grado I, desde Misiones y desde el Ordenador se pide **un golpe**: uno al día.
+Cuando ya has dado el primero con ellos, desde Misiones y desde el Ordenador se prepara **un golpe**: uno al día.
 
-1. **El plano.** Un sitio con guardia, de los que ya hay en el mundo, y **dos de los tres**. Quien se queda fuera, se queda fuera: no hay pareja mala.
-2. **Entrar.** Mientras dura, no hay peaje ni aviso. Hay **una alarma**, que sube mientras alguien te ve y baja cuando te pierde. En Zetsu, agachado o por el camino escondido de cada sitio, no se mueve.
+1. **El plano.** Un puente, un cuartel o una fortaleza, el más cercano que aún tenga algo dentro, y **dos de los tres**. Quien se queda fuera, se queda fuera: no hay pareja mala.
+2. **Entrar.** Mientras dura, no hay peaje ni aviso. Hay **una alarma**, que sube mientras alguien te ve, el doble si lo tienes a menos de seis bloques, y baja cuando te pierde. En Zetsu, agachado o por el camino escondido de cada sitio, no se mueve. Se ve en el panel de misiones.
 3. **Si no llega arriba,** sales por la puerta con todo, y la guardia sigue mirando al frente.
-4. **Si llega,** empieza la huida: van todos, y la banda te espera en un punto, **y no para siempre**. Si llegas, cuenta. Si no, te quedas lo que lleves encima y nada más.
+4. **Si llega,** empieza la huida: van todos, y la banda te espera en un punto, **y no para siempre**. Si llegas, cuenta. Si no, te quedas lo que lleves encima y nada más. Si te cogen no mueres: te dejan en la calle.
 
 | Quién | Qué cambia si viene |
 |---|---|
@@ -34,7 +35,13 @@ Con el grado I, desde Misiones y desde el Ordenador se pide **un golpe**: uno al
 | **Magda** | La primera vez que la alarma pasa de la mitad, se pone a cantar: todos miran hacia allí, y baja |
 | **Ovidio** | En la huida, el punto está más cerca y espera el doble |
 
-**No hace falta vencer a nadie,** y si no cae ninguno pagan más. Lo que ofrecen por ti se ve en tu propio cartel.
+**No hace falta vencer a nadie,** y si no cae ninguno pagan más. Lo que ofrecen por ti se ve en la misma pantalla, y crece con cada golpe.
+
+Lo que dicen al salir depende de quién haya ido y de si ha habido ruido:
+
+> **Tino:** Ni me he enterado de que salías. Eso es bueno.
+> **Magda:** ¡Un público entregado! Nos han seguido hasta la calle.
+> **Ovidio:** Cuatro segundos. Me iba.
 
 ---
 
@@ -53,7 +60,9 @@ Con el grado I, desde Misiones y desde el Ordenador se pide **un golpe**: uno al
 > **Ovidio:** Yo me voy a las y cuarto. Con quien esté.
 > **Dalia:** Elige a dos. Quien se quede, que vigile la cena.
 
-**Se juega** el primer golpe: una casa pequeña, tres guardias y una caja. Es fácil, y sale bien.
+> **Dalia:** Uno de los guardias duerme. Los otros dos, no tanto. Entra, abre la caja del fondo y sal por donde has entrado.
+
+**Se juega** el primer golpe: una casa pequeña, tres guardias y una caja. Es fácil, y sale bien. Si Tino se ha quedado con la cena, la caja se resiste: se abre a la cuarta.
 
 **Y la firma.** Ya con el anillo en la mano, Tino saca un bote de pintura.
 
@@ -61,7 +70,9 @@ Con el grado I, desde Misiones y desde el Ordenador se pide **un golpe**: uno al
 
 Se elige **una entre cinco**: una corona, una sonrisa, una estrella, una luna o un paraguas. Queda pintada en la caja vacía.
 
-*De vuelta en la hoguera, la banda te ha hecho un cartel de broma, con tu cara.* **SE BUSCA. Recompensa: lo que haya en el sofá.**
+> **Ovidio:** Y catorce. Sobra un minuto.
+
+*En la hoguera les ha dado tiempo a hacerte un cartel de broma, con tu cara y tu firma.* **SE BUSCA. Recompensa: lo que haya en el sofá.** *Debajo, tres notas a mano:* «Abre cosas. Como yo.» «Tiene presencia.» «Puntual.»
 
 ---
 
@@ -72,7 +83,7 @@ Se elige **una entre cinco**: una corona, una sonrisa, una estrella, una luna o 
 > **Dalia:** Enhorabuena. Me lo podías haber contado.
 > **Dalia:** Lo de los Tres Candados. Está en todos los tablones, con tu firma. Y era buenísimo.
 
-**La cámara de los Tres Candados**, abierta. Hay cuatro personas dentro mirando un agujero, y se callan al verte llegar.
+**La cámara de los Tres Candados**, abierta. Hay cuatro personas dentro mirando el tragaluz, y se callan al verte llegar.
 
 > **Remedios:** Es usted. …No, no se lo lleven. Quiero que me lo cuente. Veinte años guardando esto, y quiero saber cómo.
 
@@ -84,11 +95,11 @@ Se elige **una entre cinco**: una corona, una sonrisa, una estrella, una luna o 
 | ¿Y mi guardia? | Cuatro tazas de té. Tres, vacías. La cuarta tiene una mosca dormida |
 | ¿Y por qué no se llevó el dinero? | El dinero está. En el libro de visitas falta una hoja, arrancada con mucho cuidado |
 
-Si no aciertas, se ríen todos y se vuelve a empezar: *«Muy bueno. Ahora, en serio».* Si aciertas, aplauden.
+Cada respuesta buena tiene la suya: *«El té lo hago yo. Ahora entiendo que me pidieran más».* Si no aciertas, se ríen todos y se vuelve a empezar: *«Muy bueno. Ahora, en serio».* Si aciertas, aplauden.
 
 > **Remedios:** Una hoja. Me ha robado usted **una hoja**. *(Se seca los ojos.)* Es lo más bonito que me ha pasado en este trabajo.
 
-*Al salir, dos de las familias se quitan el sombrero. Nadie se había quitado nunca el sombrero.*
+*Dos de las familias se quitan el sombrero.*
 
 | Decir que no has sido tú | Dejar que lo crean |
 |---|---|
@@ -98,7 +109,11 @@ Si no aciertas, se ríen todos y se vuelve a empezar: *«Muy bueno. Ahora, en se
 
 ## III · Alguien de dentro
 
-*Grado III.* La hoguera. Nadie mira a nadie.
+*Grado III.* Suena el Teléfono.
+
+> **Dalia:** Ven a la hoguera. Hoy no hay cena.
+
+La hoguera. Nadie mira a nadie.
 
 > **Dalia:** Tu firma la conocían tres personas. Yo no miro a nadie. Mira tú.
 
@@ -108,7 +123,7 @@ Cada cual dice dónde estaba esa noche:
 > **Magda:** En el Teatro. Lleno. Bueno, al principio.
 > **Ovidio:** Aparcado. Mal.
 
-**Se juega** comprobarlo en mitad de un golpe. **La Aduana** apunta todo lo que pasa en la ciudad de noche, y guarda los papeles en tres salas. Esta vez el botín son **tres hojas**, hay guardia en los pasillos y los tres están dentro contigo, cada uno en su sitio y sudando.
+**Se juega** comprobarlo en mitad de un golpe. **La Aduana** apunta todo lo que pasa en la ciudad de noche, y guarda los papeles en tres salas. Esta vez el botín son **tres hojas**, hay guardia en el pasillo y los tres están dentro contigo, cada uno en su sala y sudando. Lo leído, leído está, aunque te echen.
 
 - **Ayuntamiento, 3:10.** «Ruido en la caja fuerte. Un señor intentaba abrir un bote de pepinillos. Se le ofrece ayuda. Nadie ha podido.»
 - **Teatro, 3:00.** «Función suspendida por quejas de cuatro barrios. Uno de ellos, del pueblo de al lado.»
@@ -126,7 +141,9 @@ Cada cual dice dónde estaba esa noche:
 
 ## IV · Robarte a ti
 
-*Grado IV.* La idea es de Magda: si te roba la firma, que te robe a ti.
+*Grado IV.* La idea es de Magda.
+
+> **Magda:** Si te roba la firma, que te robe a ti. Ven, que tengo una idea. Y un seto.
 
 > **Magda:** Algo que solo quiera esa persona. ¿Qué quiere alguien que ve una montaña de oro y se lleva un papel?
 
@@ -134,9 +151,11 @@ Cada cual dice dónde estaba esa noche:
 
 | Cebo | Qué pasa |
 |---|---|
-| Un cofre de oro | Vienen tres ladrones malísimos, uno detrás de otro. Se van con un susto. Ella, no |
-| Una espada con nombre | Viene quien dice ser su dueño. Trae los papeles. No son suyos |
+| Un bloque de oro | Vienen tres ladrones malísimos, uno detrás de otro: uno con un cubo, otro sin el caballo y otro *con cita*. Se van con un susto |
+| Una espada con nombre | Viene quien dice ser su dueño. Trae los papeles. *«Los papeles tampoco son míos. Buenas noches.»* |
 | **El resto del libro de visitas** | *Se apaga una vela* |
+
+> **Magda:** A casa. Con el libro. Y cierra las ventanas.
 
 **Se juega guardar tu propio escondite.** Ahora la guardia eres tú. Una casa, **cuatro ventanas** y una mesa en medio. Se apagan las velas de una en una, y suena el pestillo de una ventana: hay que llegar antes de que se abra. Con el Gyo se ve un hilo de aura por debajo.
 
@@ -145,7 +164,9 @@ Cada cual dice dónde estaba esa noche:
 
 **A la cuarta, las cuatro ventanas siguen cerradas.** El libro no está. En la mesa, encima de tu firma, hay un guante.
 
-*Dentro del guante, bordados, siete nombres. Seis están tachados.*
+*Dentro del guante, bordados, siete nombres. Seis están tachados. El séptimo lo lees dos veces: en cuanto apartas la vista, ya no sabes qué ponía.*
+
+*Y una nota, según a cuántas ventanas hayas llegado. Si a las cuatro: «Cuatro de cuatro. Nadie me había hecho sudar tanto».*
 
 ---
 
@@ -162,14 +183,39 @@ Cada cual dice dónde estaba esa noche:
 
 | | **Quedarte el nombre** | **Quemarlo** |
 |---|---|---|
-| Qué haces | Te pones el guante. **Se juega** el golpe que no se puede dar: los Tres Candados, con toda la guardia dentro y Remedios en la puerta. Y se nota la regla: **te ven, gritan, te pierdes detrás de una columna, y ya no se acuerdan de por qué gritaban** | Coges la hoja y sales corriendo. **Se juega** eso: siete nombres y siete fuegos, con media ciudad detrás. En cada fuego se quema uno, y alguien, lejos, vuelve a tener cara |
+| Qué haces | Te pones el guante. **Se juega** el golpe que no se puede dar: los Tres Candados, con toda la guardia dentro y Remedios en la puerta. Hay que firmar en el libro de visitas y salir. Y se nota la regla: **te ven, gritan, te pierdes detrás de una columna, y ya no se acuerdan de por qué gritaban** | Coges la hoja y sales corriendo. **Se juega** eso: siete nombres y siete fuegos, con media ciudad detrás. En cada fuego se quema uno, y alguien, lejos, vuelve a tener cara: *un panadero se mira al espejo y se saluda; un perro reconoce a su dueña, y no para; un vecino, por fin, pide que le devuelvan la escalera* |
 | **Dalia** | *Llama a una puerta.* Hola, mamá. — «Llegas tarde. Se ha enfriado la cena.» | *Llama a una puerta. Detrás de ella hay un cartel con su cara.* Hola, mamá. — «Sales fatal en la foto. Pasa, corre.» |
 | **La banda** | Brinda por ti. Ninguno sabe decir cómo eres | **Ovidio:** Sin leyenda nos cogen en dos semanas. **Magda:** Pues que sean dos semanas buenas |
-| **Te llevas** | **La fama.** Un golpe más al día, de los imposibles. Y de vez en cuando viene alguien a por ti | **La banda entera.** En cada golpe, los tres, y no dos |
+| **Te llevas** | **La fama.** [Un golpe más al día, de los imposibles](#el-imposible), y de vez en cuando [viene alguien a por ti](#quien-viene-a-por-ti) | **La banda entera.** En cada golpe, los tres, y no dos |
 
 **Y en los dos casos, la firma:** se queda pintada en cada cofre con guardia que vacíes. Ninguna de las dos pega más fuerte.
 
 *La foto, otra vez. Ahora se le ve la cara. Tiene los ojos de alguien que está a punto de reírse.*
+
+---
+
+## Lo que deja quedarse el nombre
+
+### El imposible
+
+Uno al día, además del de la banda, en la fortaleza más cercana que tenga algo dentro. Vas solo y no espera nadie fuera. La alarma sube el doble de rápido, pero en cuanto te pierden de vista tres segundos se olvidan de ti y dejan de buscarte.
+
+> **Dalia:** No nos conocemos, ¿verdad? Me han dicho que tú entras donde quieres.
+
+*Sales por la puerta. Alguien te la sujeta.*
+
+### Quien viene a por ti
+
+Cada tres días de Minecraft, estando en la superficie, lejos de tu cama y sin nada entre manos, llega alguien por el camino. Te tiene delante y no te reconoce, así que pregunta.
+
+> **Perseguidor:** ¡Oiga! Perdone que moleste. Es por trabajo.
+> *Busco a la persona más peligrosa del mundo. Me han dado una descripción: «alguien». ¿Ha visto a alguien así?*
+
+| Se ha ido por allí | Soy yo |
+|---|---|
+| **Perseguidor:** ¿Por allí? ¡Gracias! Llevo tres años con esto, y es la primera vez que alguien me ayuda. *(Te paga la pista.)* | **Perseguidor:** Ja. Muy bueno. …Espere. Si le tengo delante, ¿por qué no consigo acordarme de su cara? *(Y pelea.)* |
+
+La pelea acaba como mande la regla. Si le ganas: *«Vale, vale, me rindo. …Perdone, ¿nos conocemos? Me duele todo».* Si te pierde de vista: *«¿Por qué estaba yo corriendo?».* Y si te gana, no pasa nada: *«¡Ya lo tengo! …¿Qué tengo?».* No hacerle caso tampoco cuesta nada.
 
 ---
 
@@ -181,14 +227,22 @@ Nadie se acuerda de ti. Lo hecho se queda, y Dalia vuelve a presentarse:
 
 ---
 
-## Cómo se va a hacer
+## Cómo está hecho
 
-| | Cómo |
+| | Dónde |
 |---|---|
-| La alarma | Una sola, que vale para los golpes del mundo y los de la trama. Quién ve a quién lo dice ya la guardia de [los sitios con guardia](DISENO-LUGARES.md) |
-| El golpe de cada día | En el puente, la fortaleza y el cuartel que haya en el mundo. Si hace falta, el Teléfono busca uno |
-| Los edificios de la trama | Cuatro pequeños, que se ponen y se recogen como los de las otras tramas |
-| La firma | Un dibujo pegado al cofre, del color de tu aura |
+| Cuándo llama cada cual y adónde se va | `plot/Plots` y `plot/Scene`, los mismos que en [«El cartel en blanco»](GUION-CARTEL-EN-BLANCO.md#cómo-está-hecho) |
+| El golpe de cada día | `heist/Heists`, sobre [los sitios con guardia](DISENO-LUGARES.md): quién ve a quién lo dice su guardia, y al que da un golpe ni le piden peaje ni le avisan. Lo que lleva cada cual, `HeistState` |
+| La alarma | `heist/Alarm`. Una sola, que vale para los golpes del mundo y los de la trama |
 | La barra de la alarma | En el panel de misiones, donde las rayas de cobertura del Buscador. Nada en el centro de arriba |
+| La banda y la firma | `heist/Crew` y `heist/Signature`. La firma es un dibujo pegado al cofre, del color de tu aura |
+| El punto donde esperan | `heist/Getaway` |
+| Quien viene a por ti | `heist/Chaser` |
+| El plano | `client/screen/HeistScreen` |
+| Los cinco capítulos | `plot/nombre/ElNombre`, que es solo el guion |
+| Las casas con guardia | `plot/nombre/Job`: pasean, miran y te echan. De ahí salen la de empeños (`PawnShop`), los Tres Candados (`ThreeLocks`, que sirve para el segundo capítulo y para el último), la Aduana (`Customs`) y las cuatro ventanas (`FourWindows`) |
+| La hoguera, el claro y los fuegos | `plot/nombre/Bonfire`, `Bait` y `SevenFires` |
 
-**Nunca se queda parada.** Si te cogen en un golpe de la trama, te echan a la calle y se vuelve a entrar. Las preguntas de Remedios se repiten las veces que haga falta. Dejar que entren por todas las ventanas no cambia el final. Y si se cierra la partida, se sigue por la misma parte.
+**Nunca se queda parada.** Si te cogen en un golpe de la trama, te echan a la calle y se vuelve a entrar. Las preguntas de Remedios se repiten las veces que haga falta. Dejar que entren por todas las ventanas no cambia el final. En los siete fuegos, quien te coge te suelta enseguida, porque ya no se acuerda de a quién buscaba. Y si se cierra la partida, se sigue por la misma parte.
+
+La CI la juega entera dos veces, una por cada final y una de ellas dejándose ver, contestando mal y sin llegar a ninguna ventana (`NombreTests`, líneas `TRAMA nombre`). Aparte juega los golpes: uno sin que griten, uno a la carrera, uno en el que lo cogen y uno imposible (`HeistTests`, líneas `GOLPE`).
