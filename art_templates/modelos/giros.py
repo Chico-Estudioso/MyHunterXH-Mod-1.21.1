@@ -72,4 +72,5 @@ def main(only):
     return bool(bad or lost)
 
 
-sys.exit(main(sys.argv[1:]))
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

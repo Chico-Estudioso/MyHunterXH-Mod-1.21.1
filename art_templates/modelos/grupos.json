@@ -61,5 +61,48 @@
       "kortopi_body": "Kortopi: bajito y tapado por su propio pelo, que solo deja ver un ojo",
       "pairo_body": "Pairo: cuerpo de niño, la casaca de su gente y el libro de aventuras atado a la espalda"
     }
-  }
+  },
+  "gente-instructores": {"titulo": "Instructores", "al_lado": 20, "cambios": {"infernal_body": {"escala": 1.08, "alto": 2.9, "centro": [0, 18, 0]}, "quilate_body": {"escala": 1.02}}, "gente": {
+    "kuin_lila_body": "Kuin Lila: ochenta años y la espalda rectísima. Moño lila con su glicina, kimono hasta los pies y kunais por todas partes",
+    "porporoncho_sharp_body": "Porporoncho Sharp: túnica negra y verde con capucha; dentro solo se ve un ojo encendido",
+    "quilate_body": "Quilate: traje de oro, pelo hacia atrás y dientes de oro. La cara, de la familia de Machi",
+    "virsical_body": "Virsical: la pala en la mano, el mandil de cuero y tierra hasta en el pelo",
+    "ronoban_body": "Ronoban: media cara negra con dientes y un ojo de cada color, con el pelo corto para que se le vea",
+    "sosta_body": "Sosta: melena rubia con su lazo, vestido verde con soles bordados, guantes negros y botas de andar",
+    "infernal_body": "Ínfernal: piedra y lava, el pelo en llamas y los puños quemados"
+  }},
+  "gente-skins": {"titulo": "Machi, Kalluto, Melody, Nobunaga y el tirador, con su skin retocada", "al_lado": 20, "cambios": {"kalluto_body": {"escala": 0.9, "centro": [0, 15.5, 0], "alto": 2.6}, "melody_body": {"escala": 0.9, "centro": [0, 14.5, 0], "alto": 2.6}, "nobunaga_body": {"alto": 3, "centro": [0, 18.5, 0]}}, "gente": {
+    "machi_body": "Machi: la coleta alta con su lazo azul, el alfiletero en la muñeca y una aguja con su hilo de aura",
+    "kalluto_body": "Kalluto: cuerpo de niño, kimono blanco y negro con motas rojas y el abanico abierto",
+    "melody_body": "Melody: bajita, el cuello de hojas y la flauta entre las manos; para lanzar, toca",
+    "nobunaga_body": "Nobunaga: el moño, el kimono morado, la katana en la mano y la vaina en la cadera",
+    "tirador_nen_body": "El tirador: gafas de tiro con una luna enorme, la cinta azul y amarilla y la capa granate"
+  }},
+  "gente-enemigos": {"titulo": "Enemigos con Nen", "al_lado": 21, "cambios": {"perseguidor_nen_body": {"alto": 3, "centro": [0, 19.5, 0]}, "veterano_mafia_body": {"escala": 1.06}, "escudo_nen_body": {"escala": 1.08, "alto": 2.9, "centro": [0, 18, 0]}}, "gente": {
+    "despierta_contigo_body": "El que despierta contigo: el pelo mitad negro y mitad morado, el fajín, una estrella ninja a la espalda y descalzo",
+    "perseguidor_nen_body": "El que te persigue: el pelo hecho de relámpagos, un ojo de cada color y los pies llenos de polvo",
+    "veterano_mafia_body": "El veterano de la mafia: boina roja, cicatriz vieja en el pecho y un fénix tatuado en la espalda",
+    "escudo_nen_body": "El del escudo: casco, hombreras y capa; pega con el escudo y para lanzar lo planta en el suelo"
+  }},
+  "gente-maestros": {"titulo": "Quienes enseñan los Hatsus de las aldeas", "al_lado": 22, "cambios": {"carmesi_maestro_body": {"alto": 3.1, "centro": [0, 19.5, 0]}, "blue_maestro_body": {"alto": 3, "centro": [0, 19, 0]}}, "gente": {
+    "blue_maestro_body": "Rebeka Blue (Blue): peluca altísima con perlas y flores, vestido de gala y vendas por debajo",
+    "grin_maestro_body": "Lepre BrisaDurmiente (Grin): orejas de punta, el trébol tatuado con su hoja negra y zapatos de punta enroscada",
+    "carmesi_maestro_body": "Ardion (Carmesí): cuernos, bigote blanco, frac granate, una mano de garras y el bastón",
+    "yevia_libro_body": "Milo Lucifer (Yevia): abrigo negro con cuello y puños de piel, la cruz en la frente y las yemas moradas"
+  }},
+  "gente-cruelo": {"titulo": "La gente de la trama: los seis de Cruelo", "al_lado": 22, "cambios": {"dalia_body": {"alto": 3.6, "centro": [0, 24, 0]}, "lazaro_body": {"alto": 2.9, "centro": [0, 18, 0]}, "osvaldo_body": {"alto": 3, "centro": [0, 19, 0]}}, "gente": {
+    "vesna_body": "Vispen: media cara negra con el ojo encendido, traje de avispa y los brazos rojos",
+    "abel_body": "Mateo: dados tatuados, un brazo gris cosido al hombro y el otro enorme, con las uñas verdes",
+    "hugo_body": "Estrada: trenzas pegadas, gafas de sol, la capa anudada al hombro y los pantalones en llamas",
+    "dalia_body": "Luna Fall: sentada en una luna que flota, con un cuerno y medio halo",
+    "osvaldo_body": "Lance, de joven: pelo rosa de punta, casaca azul, capa granate y su dragoncito al hombro",
+    "lazaro_body": "Lázaro: medio niño y medio mantis, con la mano en la barbilla"
+  }},
+  "gente-alas": {"titulo": "Pablo y Ruxiona", "al_lado": 22, "cambios": {"ala_mayor_body": {"alto": 3, "centro": [0, 19, 0]}}, "gente": {
+    "ala_huesped_body": "Pablo: sudadera morada con su robot, barba con canas y un cañón por brazo",
+    "ala_mayor_body": "Ruxiona: dos moños, flequillo y trenza lima, y el traje rojo con dos alas en el pecho"
+  }},
+  "gente-primero": {"titulo": "El Primero", "al_lado": 22, "momentos": [["idle", 0.9, -30], ["walk", 0.5, 70], ["cast", 0.28, -25], ["cast", 0.5, -20], ["palma", 0.58, 50], ["palma", 0.7, 50], ["alzarse", 0.4, -25], ["alzarse", 1.2, -25]], "centro": [0, 22, 0], "alto": 3.4, "gente": {
+    "el_primero_body": "El Primero: la capucha vacía, dos ojos encendidos y otro de oro en el pecho. No toca el suelo"
+  }}
 }

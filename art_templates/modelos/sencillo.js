@@ -11,6 +11,9 @@
 // heel y toe: lo que sobresale el pie por detrás y por delante, si lleva botas.
 // build: otras medidas. SLIM, el brazo de tres píxeles de las skins finas; KID, un niño, con la cabeza grande para su cuerpo; o { leg: 12, torso: [10, 12, 5], arm: [5, 12, 5] } para un grandullón. La skin de siempre se ajusta sola: se quitan o se repiten filas, sin estirar un píxel.
 //     spike('right_pelo_1', [3, 30, 0], 6, 3, [10, 0, -30])                                                      ← un mechón en punta: de dónde sale, largo, ancho y hacia dónde. Con right_, también el del otro lado
+// hold: los brazos que llevan algo agarrado y no se balancean al andar, como ['right_arm', 'left_arm'] con un escudo o una flauta
+// zurdo: pega con la izquierda, para quien tiene ahí el brazo bueno.
+// flota: los píxeles que va por encima del suelo, para quien no pisa. Anda deslizándose, y en las demás animaciones no se agacha ni mueve las piernas.
 // stance: cómo se planta, en grados por hueso. idle, walk, attack y cast son de aquí; las demás, de nen_npc. moves: { nombre: animación } para cambiar o añadir alguna.
 'use strict';
 const { Model, wave, round } = require('./taller'), h = require('./humano');
@@ -21,7 +24,7 @@ const parts = ({ leg, torso: [w, h, d], arm: [a, b, c] }) => [['head', [-4, leg 
     ['right_leg', [0, 0, -2], [4, leg, 4], [0, 16], 'right_pants', [0, 32], 0.25], ['left_leg', [-4, 0, -2], [4, leg, 4], [16, 48], 'left_pants', [0, 48], 0.25]];
 const RAD = Math.PI / 180, flip = v => [v[0], -v[1], -v[2]], other = n => n.replace(/(^|_)right(_|$)/, '$1left$2');
 
-module.exports = (id, { tex = [128, 64], detail = 1, over = [], speed = 0.28, scale = 1, stance = {}, stride = 38, swing = 30, lean = 5, heel = 2.2, toe = 2.2, moves = {}, build = USUAL } = {}) => {
+module.exports = (id, { tex = [128, 64], detail = 1, over = [], speed = 0.28, scale = 1, stance = {}, stride = 38, swing = 30, lean = 5, heel = 2.2, toe = 2.2, moves = {}, hold = [], flota = 0, zurdo = false, build = USUAL } = {}) => {
     const LEG = build.leg, [TW, TH, TD] = build.torso, NECK = LEG + TH, fits = s => s[1] <= 12 && s[0] <= 8 && s[2] <= (s[1] === 8 ? 8 : 4);
     const m = new Model(id, tex);
     m.detail = detail;
@@ -52,14 +55,17 @@ module.exports = (id, { tex = [128, 64], detail = 1, over = [], speed = 0.28, sc
         }
     };
 
-    // Un paño que cuelga: nombre, de qué hueso, el punto de arriba, lo ancho y el largo de cada tramo. turn: de lado. deep: lo gordo, para el pelo
-    const cloth = (name, parent, [x, y, z], wide, lengths, { turn = false, deep = 1, ...more } = {}) => {
-        const names = [], W = Array.isArray(wide) ? wide : lengths.map(() => wide), side = W[0] / 2;
+    // Un paño que cuelga: nombre, de qué hueso, el punto de arriba, lo ancho y el largo de cada tramo. turn: de lado. deep: lo gordo, para el pelo. tilt: [x, 0, z], los grados que se abre hacia fuera de pie, como una falda con vuelo
+    const cloth = (name, parent, [x, y, z], wide, lengths, { turn = false, deep = 1, tilt = null, i: fat = 0.12, muerde = 0.04, ...more } = {}) => { // muerde: lo que se mete cada tramo en el de antes; en un hilo, que se dobla mucho, más
+        const names = [], W = Array.isArray(wide) ? wide : lengths.map(() => wide), side = W[0] / 2, [tx, , tz] = (tilt || [0, 0, 0]).map(v => v * RAD), go = [Math.sin(tz), -Math.cos(tx) * Math.cos(tz), -Math.sin(tx)];
         lengths.forEach((l, i) => {
-            const b = `${name}_${i + 1}`, w = W[i];
+            // Un paño fino, encogido, dejaría hueco entre tramo y tramo: cada uno sube lo justo para morder al de antes
+            const b = `${name}_${i + 1}`, w = W[i], junta = i ? Math.max(0, muerde - 2 * fat + (2 * i - 1) * 0.05) : 0;
+            if (junta > 0.01) { x = round(x - (tilt ? go[0] : 0) * junta); y = round(y - (tilt ? go[1] : -1) * junta); z = round(z - (tilt ? go[2] : 0) * junta); }
             m.bone(b, names[i - 1] || parent, [x, y, z]);
-            m.box(b, b, turn ? [x - deep / 2, y - l - 0.2, z - w / 2] : [x - w / 2, y - l - 0.2, z - deep / 2], turn ? [deep, l, w] : [w, l, deep], 'piel', { i: 0.12 - i * 0.05 });
-            names.push(b); y -= l;
+            m.box(b, b, turn ? [x - deep / 2, y - l - 0.2, z - w / 2] : [x - w / 2, y - l - 0.2, z - deep / 2], turn ? [deep, l, w] : [w, l, deep], 'piel', { i: round(fat - i * 0.05), ...(tilt && { r: tilt, o: [x, y, z] }) });
+            names.push(b);
+            if (tilt) { x = round(x + go[0] * l); y = round(y + go[1] * l); z = round(z + go[2] * l); } else y -= l;
         });
         T.hang(names, { tip: [x, y, z], soft: 0.72, weight: 170, air: 7, wind: 12, side: turn ? [0, 0, side] : [side, 0, 0], ...more });
         return names;
@@ -75,6 +81,8 @@ module.exports = (id, { tex = [128, 64], detail = 1, over = [], speed = 0.28, sc
             out.root = { position: list.map(([t, p, e]) => { const up = p.up || [0, 0, 0]; return [t, [up[0], round(up[1] + stand(at('right_leg', p.right_leg)[0], at('left_leg', p.left_leg)[0])), up[2]], e]; }) };
             return { length: L, loop: false, bones: out };
         };
+        // Quien flota lo hace también en lo que tiene un principio y un final
+        const alza = (a, k = 0.25) => { const r = a.bones.root = a.bones.root || {}; if (flota && r.position) r.position = r.position.map(([t, p, e]) => [t, [p[0], round(flota + p[1] * k), p[2]], e]); return a; };
         // Quieto: respira, cambia el peso y mira a un lado y a otro. Cada cosa a su ritmo, para que no parezca una máquina
         const I = 4;
         A.idle = { length: I, loop: true, bones: {
@@ -94,16 +102,35 @@ module.exports = (id, { tex = [128, 64], detail = 1, over = [], speed = 0.28, sc
             head: { rotation: keys(u => at('head', [lean * 0.7 - 1.5 * Math.cos(4 * Math.PI * (u - 0.06)), 5 * wag(u, 0.05), 0], 0.5)) },
             right_arm: { rotation: keys(u => at('right_arm', [-swing * wag(u, 0.06), 0, 2], 0.6)) }, left_arm: { rotation: keys(u => at('left_arm', [swing * wag(u, 0.06), 0, -2], 0.6)) },
         } };
+        for (const b of hold) A.walk.bones[b] = { rotation: wave(W, [2.5, 0, 0], { base: at(b), turns: 2, phase: 0.1 }) };
         T.take({ air: [[0, [0, 0, 42]], [W, [0, 0, 42]]] }, { name: 'walk' });
         // De cerca: echa el hombro atrás, pega en el tic 3 con todo el cuerpo detrás, y vuelve
         A.attack = pose(0.6, [[0, {}], [0.09, { body: [3, -26, 2], head: [0, 22, 0], right_arm: [-34, 0, 20], left_arm: [44, 0, 6], right_leg: [-10, 0, 0], left_leg: [8, 0, 0] }, 'easeOutQuad'],
             [0.15, { body: [-13, 30, -3], head: [8, -24, 0], right_arm: [98, -12, -6], left_arm: [-26, 0, -14], right_leg: [-20, 0, 0], left_leg: [20, 0, 0], up: [0, 0, -1.2] }, 'easeInQuad'],
             [0.25, { body: [-15, 34, -3], head: [9, -26, 0], right_arm: [90, -14, -10], left_arm: [-30, 0, -16], right_leg: [-22, 0, 0], left_leg: [22, 0, 0], up: [0, 0, -1.5] }, 'easeOutQuad'], [0.6, {}, 'easeInOutSine']]);
+        if (zurdo) { // el mismo golpe, en el espejo, pero volviendo a su postura de siempre
+            const B = A.attack.bones, par = b => b.startsWith('left_') ? b.replace('left', 'right') : b.replace('right', 'left'), gira = ([t, p, e], b) => [t, p.map((v, i) => round(at(b)[i] + (i ? -1 : 1) * (v - at(par(b))[i]))), e];
+            A.attack.bones = Object.fromEntries(Object.keys(B).map(b => [b, b === 'root' ? B.root : { rotation: B[par(b)].rotation.map(k => gira(k, b)) }]));
+        }
         // De lejos: lo recoge en el pecho, y lo suelta en el tic 10
         A.cast = pose(1, [[0, {}], [0.28, { body: [8, -8, 0], head: [-8, 6, 0], right_arm: [58, 34, -6], left_arm: [58, -34, 6], right_leg: [-6, 0, 2], left_leg: [6, 0, -2] }, 'easeOutQuad'], [0.42, { body: [10, -9, 0], head: [-9, 7, 0], right_arm: [54, 38, -8], left_arm: [54, -38, 8], right_leg: [-7, 0, 2], left_leg: [7, 0, -2] }, 'easeInOutSine'],
             [0.5, { body: [-12, 0, 0], head: [9, 0, 0], right_arm: [98, 12, 0], left_arm: [98, -12, 0], right_leg: [-16, 0, 2], left_leg: [16, 0, -2], up: [0, 0, -0.8] }, 'easeInQuad'],
             [0.58, { body: [-5, 0, 0], head: [5, 0, 0], right_arm: [110, 14, 4], left_arm: [110, -14, -4], right_leg: [-15, 0, 2], left_leg: [15, 0, -2], up: [0, 0, -0.3] }, 'easeOutQuad'], [0.72, { body: [-8, 0, 0], head: [6, 0, 0], right_arm: [95, 12, 2], left_arm: [95, -12, -2], right_leg: [-15, 0, 2], left_leg: [15, 0, -2], up: [0, 0, -0.5] }, 'easeInOutSine'], [1, {}, 'easeInOutSine']]);
-        Object.assign(A, typeof moves === 'function' ? moves({ pose, at, wave, W }) : moves);
+        if (flota) {
+            for (const a of Object.values(A)) {
+                const r = (alza(a).bones.root), L = a.length;
+                if (a.loop || !r.position) r.position = wave(L, [0, 0.9, 0], { turns: Math.max(1, Math.round(L / 3)), base: [0, flota, 0] });
+                for (const b of ['right_leg', 'left_leg']) if (a.bones[b]) { delete a.bones[b].position; if (a.bones[b].rotation) a.bones[b].rotation = a.bones[b].rotation.map(([t, p, e]) => [t, p.map((v, i) => round(stance[b] ? stance[b][i] + (v - stance[b][i]) * 0.3 : v * 0.3)), e]); }
+            }
+            const F = 2;
+            A.walk = { length: F, loop: true, bones: {
+                root: { position: wave(F, [0, 0.7, 0], { base: [0, flota, 0] }) }, body: { rotation: wave(F, [1.2, 2, 1.4], { base: at('body', [-lean * 1.6, 0, 0]), phase: 0.1 }) }, head: { rotation: wave(F, [1, 2, 0], { base: at('head', [lean, 0, 0]), phase: 0.2 }) },
+                right_arm: { rotation: wave(F, [3, 0, 2], { base: at('right_arm', [-6, 0, 3]), phase: 0.15 }) }, left_arm: { rotation: wave(F, [3, 0, -2], { base: at('left_arm', [-6, 0, -3]), phase: 0.25 }) },
+                right_leg: { rotation: wave(F, [4, 0, 0], { base: at('right_leg', [-9, 0, 0]) }) }, left_leg: { rotation: wave(F, [4, 0, 0], { base: at('left_leg', [-9, 0, 0]), phase: 0.3 }) },
+            } };
+            T.take({ air: [[0, [0, 0, 34]], [F, [0, 0, 34]]] }, { name: 'walk' });
+        }
+        Object.assign(A, typeof moves === 'function' ? moves({ pose: (...q) => alza(pose(...q), 1), at, wave, W }) : moves);
     };
     const save = (sheets = []) => {
         m.pack([...sheets, /./]);
@@ -112,6 +139,6 @@ module.exports = (id, { tex = [128, 64], detail = 1, over = [], speed = 0.28, sc
         T.all();
         m.save(process.argv[2]);
     };
-    return { m, T, pair, cloth, spike, save };
+    return { m, T, pair, cloth, spike, save, stance, size: { LEG, TW, TH, TD, NECK, arm: build.arm } };
 };
 Object.assign(module.exports, { KID, SLIM });
