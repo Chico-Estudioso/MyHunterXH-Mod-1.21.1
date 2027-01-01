@@ -1,0 +1,228 @@
+{
+  "ficha": {
+    "titulo": "Razor",
+    "color": "FF7A2A",
+    "propio": true,
+    "centro": [
+      0,
+      38,
+      0
+    ],
+    "alto": 5.6,
+    "alto_animacion": 7.4,
+    "giro": 38,
+    "jugador": [
+      0,
+      0,
+      1.875
+    ],
+    "al_lado": 52
+  },
+  "quieto": [
+    {
+      "id": "idle",
+      "texto": "idle: con los ojos cerrados, echa el balón al aire y lo recoge sin mirar",
+      "tiempos": [
+        0,
+        1,
+        1.75,
+        1.95,
+        2.15,
+        2.35,
+        2.6,
+        2.95
+      ],
+      "giro": 30
+    },
+    {
+      "id": "walk",
+      "texto": "walk: pasos largos, con el balón saltándole en la palma",
+      "tiempos": [
+        0,
+        0.13,
+        0.26,
+        0.39,
+        0.52,
+        0.65,
+        0.78,
+        0.92
+      ],
+      "giro": 40
+    }
+  ],
+  "ataques": [
+    {
+      "nombre": "razor_shove",
+      "golpe": 0.8,
+      "nota": "un pase de pecho sin soltar el balón"
+    },
+    {
+      "nombre": "serve",
+      "aviso": 22,
+      "titulo": "Saque",
+      "golpe": 1.4,
+      "nota": "le pega en lo más alto; el balón sale en ese instante y se le vuelve a formar en la mano"
+    },
+    {
+      "nombre": "double_serve",
+      "aviso": 22,
+      "titulo": "Doble saque",
+      "golpe": 2.2,
+      "nota": "con otro balón en la zurda; en cuanto cae lo lanza, y el segundo golpe es a los 18 tics justos"
+    },
+    {
+      "nombre": "spike",
+      "golpe": 1.3,
+      "nota": "lo estrella contra el suelo; el salto de verdad lo pone el juego"
+    },
+    {
+      "nombre": "ball_rain",
+      "golpe": 2.1,
+      "nota": "uno al cielo con las dos manos y cinco más, uno cada 5 tics"
+    }
+  ],
+  "gestos": [
+    {
+      "id": "idle_rally",
+      "texto": "idle_rally y hit_return: mientras el balón va y viene, lo espera agachado; y se lo devuelve con los antebrazos",
+      "tiempos": [
+        0,
+        0.3,
+        0.6,
+        0.9
+      ],
+      "giro": 40
+    },
+    {
+      "id": "hit_return",
+      "texto": "hit_return: la recepción",
+      "tiempos": [
+        0,
+        0.05,
+        0.12,
+        0.18,
+        0.26,
+        0.4,
+        0.55,
+        0.7
+      ],
+      "giro": 40
+    },
+    {
+      "id": "attack",
+      "texto": "attack: palmada con la zurda; es también la que da cuando devuelve el balón hoy",
+      "tiempos": [
+        0,
+        0.08,
+        0.12,
+        0.15,
+        0.22,
+        0.28,
+        0.42,
+        0.55
+      ],
+      "giro": 30
+    },
+    {
+      "id": "phase2",
+      "texto": "phase2: aprieta el balón hasta que revienta en dos (0,6 s)",
+      "tiempos": [
+        0,
+        0.35,
+        0.5,
+        0.6,
+        0.7,
+        0.95,
+        1.2,
+        1.5
+      ],
+      "giro": 20
+    },
+    {
+      "id": "stagger",
+      "texto": "stagger: se le deshace el balón, hinca la rodilla, sacude la cabeza y se levanta",
+      "tiempos": [
+        0,
+        0.2,
+        0.5,
+        1,
+        1.6,
+        2,
+        2.3,
+        2.6
+      ],
+      "giro": 30
+    },
+    {
+      "id": "death",
+      "texto": "death: no muere; se queda respirando, como en kneel",
+      "tiempos": [
+        0,
+        0.3,
+        0.6,
+        0.9,
+        1.15,
+        1.3,
+        1.7,
+        2.4
+      ],
+      "giro": 30
+    },
+    {
+      "id": "greet",
+      "texto": "greet: lo hace girar en la punta del dedo",
+      "tiempos": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1,
+        1.2,
+        1.4
+      ],
+      "giro": 20
+    },
+    {
+      "id": "cast",
+      "texto": "cast: igual, pero en alto y con todo el cuerpo",
+      "tiempos": [
+        0,
+        0.2,
+        0.35,
+        0.45,
+        0.6,
+        0.75,
+        0.88,
+        1
+      ],
+      "giro": 20
+    },
+    {
+      "id": "talk_right",
+      "texto": "talk_right: se cambia el balón de mano para hablar con la derecha",
+      "tiempos": [
+        0,
+        0.2,
+        0.3,
+        0.5,
+        0.8,
+        1.05,
+        1.35,
+        1.6
+      ],
+      "giro": 20
+    },
+    {
+      "id": "sit",
+      "texto": "sit: con el balón al lado",
+      "tiempos": [
+        0,
+        1.5,
+        3,
+        4.5
+      ],
+      "giro": 40
+    }
+  ]
+}

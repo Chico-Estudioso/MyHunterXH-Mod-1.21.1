@@ -101,7 +101,7 @@ class Cosa:
         self.id, self.boxes, self.frames, self.ticks, self.blend, self.display = name, [], frames, ticks, blend, {}
 
     def box(self, name, at, size, mat, rot=None, glow=False, tone=0.0, hide=(), mats=None, around=None):
-        """Una caja: centro, tamaño y material. rot: («z», 22.5), alrededor de su centro o de «around». hide: las caras que no se ven nunca. mats: otro material en alguna cara."""
+        """Una caja: centro, tamaño y material. rot: («z», 22.5), alrededor de su centro o de «around». glow: lo que brilla, de 0 a 15 (True es 15). hide: las caras que no se ven nunca. mats: otro material en alguna cara."""
         assert name not in [b["name"] for b in self.boxes], f"{self.id}: {name} está repetido"
         self.boxes.append({"name": name, "at": at, "size": size, "mat": mat, "rot": rot, "glow": glow, "tone": tone, "hide": hide.split() if isinstance(hide, str) else hide, "mats": mats or {}, "around": around or at, "draw": {}, "live": {}})
         return self
@@ -165,7 +165,8 @@ class Cosa:
                 assert angle in ANGLES, f"{self.id}/{b['name']}: {angle}° no vale; solo {ANGLES}"
                 e["rotation"] = {"angle": angle, "axis": axis, "origin": [round(8 + v, 4) for v in b["around"]]}
             if b["glow"]:
-                e["neoforge_data"] = {"block_light": 15, "sky_light": 15}
+                shine = 15 if b["glow"] is True else b["glow"]
+                e["neoforge_data"] = {"block_light": shine, "sky_light": shine}
             e["faces"] = {f: {"uv": [round(v * 16 / side, 4) for v in (x, y, x + w, y + h)], "texture": tex} for f, (tex, x, y, w, h, side) in b.get("uv", {}).items()}
             assert all(-16 <= v <= 32 for v in e["from"] + e["to"]), f"{self.id}/{b['name']} se sale de lo que admite Minecraft"
             elements.append(e)

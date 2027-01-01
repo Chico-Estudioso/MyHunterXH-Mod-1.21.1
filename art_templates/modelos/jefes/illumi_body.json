@@ -1,0 +1,233 @@
+{
+  "ficha": {
+    "titulo": "Illumi",
+    "color": "3FA98A",
+    "propio": true,
+    "centro": [
+      0,
+      34,
+      0
+    ],
+    "alto": 5.4,
+    "alto_animacion": 5.2,
+    "giro": 32,
+    "jugador": [
+      0,
+      0,
+      1.875
+    ],
+    "al_lado": 48
+  },
+  "quieto": [
+    {
+      "id": "idle",
+      "texto": "idle: como un muñeco al que nadie mira; de pronto ladea la cabeza y le asoman las agujas entre los dedos",
+      "tiempos": [
+        0,
+        1.5,
+        2.7,
+        3,
+        3.3,
+        3.8,
+        4.5,
+        5.2
+      ],
+      "giro": 20
+    },
+    {
+      "id": "walk",
+      "texto": "walk: se desliza; ni los hombros ni la cabeza se mueven",
+      "tiempos": [
+        0,
+        0.14,
+        0.28,
+        0.41,
+        0.55,
+        0.69,
+        0.83,
+        0.96
+      ],
+      "giro": 35
+    }
+  ],
+  "ataques": [
+    {
+      "nombre": "illumi_strike",
+      "golpe": 0.75,
+      "nota": "el brazo cruzado sobre el pecho y un revés que barre de lado a lado"
+    },
+    {
+      "nombre": "needle_fan",
+      "golpe": 1.15,
+      "nota": "se arranca los botones del chaleco, que son agujas; en alto las cruza y abre los brazos"
+    },
+    {
+      "nombre": "shadow_needle",
+      "golpe": 1.6,
+      "nota": "derecha, izquierda y derecha, en los tics 1, 12 y 23, que es cuando caen"
+    },
+    {
+      "nombre": "buried_needles",
+      "golpe": 2.5,
+      "nota": "las hunde en el suelo, espera sin moverse y en el tic 40 cierra el puño: ahí saltan"
+    },
+    {
+      "nombre": "vanish",
+      "golpe": 1,
+      "nota": "Zetsu: como si lo apagaran"
+    },
+    {
+      "nombre": "puppets",
+      "golpe": 1.5,
+      "nota": "clava una a cada lado, donde salen los hombres aguja, y los levanta con unos hilos que no se ven"
+    }
+  ],
+  "gestos": [
+    {
+      "id": "walk_hidden",
+      "texto": "walk_hidden: escondido, agachado; solo se le ve con En o con Gyo",
+      "tiempos": [
+        0,
+        0.14,
+        0.28,
+        0.41,
+        0.55,
+        0.69,
+        0.83,
+        0.96
+      ],
+      "giro": 50
+    },
+    {
+      "id": "wind_behind",
+      "texto": "wind_behind: aparece a tu espalda (14 tics)",
+      "tiempos": [
+        0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.69
+      ],
+      "giro": 35
+    },
+    {
+      "id": "hit_behind",
+      "texto": "hit_behind: una vuelta entera con todas las agujas",
+      "tiempos": [
+        0,
+        0.04,
+        0.08,
+        0.12,
+        0.17,
+        0.24,
+        0.45,
+        0.7
+      ],
+      "giro": 35
+    },
+    {
+      "id": "attack",
+      "texto": "attack: una sola aguja, con un golpe de muñeca",
+      "tiempos": [
+        0,
+        0.05,
+        0.08,
+        0.12,
+        0.15,
+        0.2,
+        0.3,
+        0.45
+      ],
+      "giro": 50
+    },
+    {
+      "id": "phase2",
+      "texto": "phase2: se queda sin cuerda y revienta; el pelo se le abre en el aire (0,6 s)",
+      "tiempos": [
+        0,
+        0.3,
+        0.52,
+        0.6,
+        0.7,
+        0.95,
+        1.3,
+        1.68
+      ],
+      "giro": 20
+    },
+    {
+      "id": "stagger",
+      "texto": "stagger: hinca la rodilla, sacude la cabeza y se levanta",
+      "tiempos": [
+        0,
+        0.2,
+        0.5,
+        1,
+        1.6,
+        2,
+        2.3,
+        2.6
+      ],
+      "giro": 30
+    },
+    {
+      "id": "death",
+      "texto": "death: no muere; se queda respirando, como en kneel",
+      "tiempos": [
+        0,
+        0.3,
+        0.6,
+        0.9,
+        1.15,
+        1.3,
+        1.7,
+        2.4
+      ],
+      "giro": 30
+    },
+    {
+      "id": "cast",
+      "texto": "cast: la saca del chaleco y la lanza",
+      "tiempos": [
+        0,
+        0.15,
+        0.27,
+        0.43,
+        0.48,
+        0.52,
+        0.65,
+        0.85
+      ],
+      "giro": 40
+    },
+    {
+      "id": "greet",
+      "texto": "greet: levanta la mano, la deja ahí y ladea la cabeza; ni una sonrisa",
+      "tiempos": [
+        0,
+        0.15,
+        0.3,
+        0.6,
+        0.7,
+        0.8,
+        1.2,
+        1.5
+      ],
+      "giro": 10
+    },
+    {
+      "id": "sit",
+      "texto": "sit: de rodillas sobre los talones, recto; solo gira la cabeza",
+      "tiempos": [
+        0,
+        2.5,
+        3,
+        4.6
+      ],
+      "giro": 330
+    }
+  ]
+}

@@ -9,9 +9,9 @@
 | | |
 |---|---|
 | **Recién hecho** | [Los instructores](REVISION-INSTRUCTORES.md), sin los tropiezos del primer día (#PRIN1). Antes, [La voz](GUION-LA-VOZ.md), la trama de Buscador, y las llamadas de la gente que se pierde (#356). Antes, [La fase que quitaron](GUION-LA-FASE-QUE-QUITARON.md), la trama de Cazador, con sus siete expedientes, y «¿Qué me falta?» en la Tarjeta (#353). Antes, **[los cuerpos de Kolumflower y PilarDeath](blockbench/RENACER.md), acabados** (#352): su combate ya sale con ellos, y sus gestos nuevos esperan a la escena de la historia. Y [las piernas en el aire y los golpes con Shu](blockbench/LEEME.md#las-piernas-en-el-aire-nen_air) (#351), que el código todavía no usa. Antes, [El cartel en blanco](GUION-CARTEL-EN-BLANCO.md), la trama de Cazarrecompensas, entera (#350). Antes, [Kolumflower y PilarDeath](DISENO-GIGANTES.md) ya pelean, aún fuera de la historia (#350). Antes, [Las profesiones, y a quien se busca](DISENO-PROFESIONES.md): cinco grados cada una y los carteles de Cazarrecompensas (#350). Antes, **[Las ocho Calamidades](blockbench/CALAMIDADES.md) salen en su combate** (#347): Hellbell, Brion, Zobae, Pap y Ai, como en la serie; Tizne, Nana y Numa, nuestras. Antes, [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | [La trama del Forajido](PROPUESTA-TRAMAS.md#forajido-el-nombre-) · [el combate](PROPUESTA-COMBATE-Y-MODULOS.md#orden-que-propongo), empezando por quitar los cortes de las animaciones · en Blockbench, por orden del autor (2026-12-31), los siete jefes, empezando por Uvogin; de [los encargos](blockbench/ENCARGOS.md) solo queda el de las Esposas de Nen |
+| **Siguiente** | [La trama del Forajido](PROPUESTA-TRAMAS.md#forajido-el-nombre-) · [el combate](PROPUESTA-COMBATE-Y-MODULOS.md#orden-que-propongo), empezando por quitar los cortes de las animaciones · en Blockbench, por orden del autor (2026-12-31), [los siete jefes](blockbench/JEFES.md): Uvogin, Meruem, Neferpitou, Pouf, Razor, Hisoka e Illumi ya tienen cuerpo (#354); falta engancharlos a sus combates, cuando el autor lo diga. De [los encargos](blockbench/ENCARGOS.md) no queda ninguno: las Esposas de Nen ya tienen modelo (#355) |
 | **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · [el Palacio, con un enemigo por renacer](GUION-HISTORIA.md#arco-4--el-palacio): la flor, PilarDeath, el Primero y, al final, la voz · [las otras dos tramas](PROPUESTA-TRAMAS.md): Tesoros y Médico · las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** La que frena algo es [quién es PilarDeath](DECISIONES.md#1-kolumflower-y-pilardeath) (K6). Las bestias que hablan, en espera: las lleva él · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar las bestias y decir si se pueden elegir al renacer** · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296 y T300–T476 |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** La que frena algo es [quién es PilarDeath](DECISIONES.md#1-kolumflower-y-pilardeath) (K6). Las bestias que hablan, en espera: las lleva él · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar las bestias y decir si se pueden elegir al renacer** · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296 y T300–T476 y T530 |
 
 ## Cómo se lee
 
@@ -1036,7 +1036,8 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T458 | Preparar el sitio | #353 | 🔀 | `/hxh expediente oscos cebo`, de noche y con antorchas. ¿Se siente que está en tu terreno? |
 | T459 | Lo que cuesta cada uno | #353 | 🔀 | Los siete, a tu nivel. ¿Se nota la diferencia entre saber la regla y no saberla? |
 | T460 | «¿Qué me falta?» | #353 | 🔀 | Tarjeta, Comparar, contra quien te gane. ¿Te sirve? ¿Falta algo que mirar? |
-| T461 | Encontrar a alguien | #356 | 🔀 | `/hxh llamada lila`, y luego sin elegir quién. ¿Se llega con lo que cuentan y las rayas, o se acaba dando vueltas? |
+| T461 | Las Esposas de Nen en la mano | #355 | 🔀 | Cógelas, también con la izquierda, y de noche. ¿Se reconocen? ¿Estorban al perseguir a alguien? |
+| T530 | Encontrar a alguien | #356 | 🔀 | `/hxh llamada lila`, y luego sin elegir quién. ¿Se llega con lo que cuentan y las rayas, o se acaba dando vueltas? |
 | T462 | En qué no es de fiar | #356 | 🔀 | La Centralita, en Misiones. ¿Se adivina por cómo es cada cual qué pregunta no hacerle? |
 | T463 | Cuando se complica | #356 | 🔀 | `/hxh llamada clara lobos`, `hambre` y `bateria`. ¿Se entiende qué hay que hacer? |
 | T464 | La primera llamada | #356 | 🔀 | `/hxh trama 1 voz`. ¿Hace gracia Nico? ¿Da un poco de cosa la otra voz? |
@@ -1071,7 +1072,71 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Lo que cuentan es verdad:** sale del bioma, la altura, el agua y el rumbo del sitio que ha tocado, sin cargar el terreno. Vale con biomas de otros mods.
 - **Cambiado al construirlo:** las preguntas de Nora son qué hay al otro lado de su puerta, qué se oye y por dónde le entra la luz, que es lo que se ha visto por sus ojos. Y Elvira sale al camino y pone la mesa a medio camino: así el paseo se juega y no se hace largo.
 - **Arreglado de paso:** pasar de un capítulo a otro con `/hxh trama` dejaba la llamada anterior sonando.
-- **Sin probar en juego:** T461 a T470.
+- **Sin probar en juego:** T462 a T470 y T530.
+
+### 2027-01-01 — Las Esposas de Nen, en la mano (#355)
+
+- **Hecho:** el último encargo de Blockbench: 46 cajas, con el aura violeta dando la vuelta por dentro de cada argolla. Solo recursos, sin código. El inventario no cambia. [Cómo son](img/objeto-nen-cuffs.jpg).
+- **Para reutilizar:** los aros se pueden girar (`turn`), `hacer.py lamina <id>` saca la lámina y el vídeo de uno solo, y el brillo hace caso al número que se le pone.
+- **Encontrado de paso:** en los dieciséis objetos anteriores, todo lo que brilla lo hace al máximo, diga lo que diga la receta. **No se ha tocado**: está [preguntado al autor](DECISIONES.md#5-sueltas).
+- **Comprobado fuera del juego:** los diecisiete pasan la comprobación, y los otros dieciséis salen igual que antes, en forma y en dibujo. Compila.
+- **Permiso del autor** (2027-01-01) para juntarlas en `main` al pasar la prueba completa.
+- **Sin probar en juego:** T461.
+
+### 2027-01-01 — Illumi, el último de los siete jefes (#354)
+
+- **Hecho:** [Illumi](blockbench/JEFES.md#illumi): 42 huesos, 253 cubos y 40 animaciones, con un gesto para cada uno de sus seis ataques, cómo anda escondido y el golpe por la espalda. Con él están **los siete cuerpos**. En la rama `claude/blockbench-personas`.
+- **Para reutilizar:** `mane`, en `jefe.js`: pelo largo y liso que cae recto, se queda atrás en los giros y se levanta con el aura.
+- **Comprobado fuera del juego:** no hay piezas sueltas ni giros de más, y cada aviso acaba donde empieza su golpe. Los 85 modelos que se exportan pasan la comprobación.
+- **Por afinar al engancharlo:** en las agujas enterradas, el puño se cierra en el tic 40; con mucha Percepción saltan hasta diez tics después.
+- **Permiso del autor** (2027-01-01) para juntar los siete cuerpos en `main` al pasar la prueba completa. Siguen sin engancharse.
+- **Pendiente:** engancharlos a sus combates, cuando el autor lo diga. **Nadie los ha visto en el juego.**
+
+### 2027-01-01 — Hisoka, el sexto de los siete jefes (#354)
+
+- **Hecho:** [Hisoka](blockbench/JEFES.md#hisoka): 43 huesos, 410 cubos y 44 animaciones, con un gesto para cada uno de sus seis ataques y siete más para lo que pasa después: el puñetazo de la goma, el amago hacia atrás, la goma que pisas y los tres golpes de la serie. En la rama `claude/blockbench-personas`.
+- **Para reutilizar:** `abanico.js` lleva cartas o agujas entre los dedos, y servirá para Illumi; `cuerda.js` estira algo entre dos sitios. También hay bandas a rayas, mechones, dibujos a puntos y uñas largas.
+- **Comprobado fuera del juego:** no hay piezas sueltas ni giros de más, y cada aviso acaba donde empieza su golpe. La goma llega de un dedo a otro. Los demás modelos siguen pasando la comprobación, que se ha afinado.
+- **Juntado en `main`, con permiso del autor y la prueba completa:** los golpes con Shu y las piernas en el aire (#351), y los cuerpos de Kolumflower y PilarDeath (#352).
+- **Pendiente:** que el autor lo vea y engancharlo. **Nadie lo ha visto en el juego.** Queda Illumi.
+
+### 2027-01-01 — Razor, el quinto de los siete jefes
+
+- **Hecho:** [Razor](blockbench/JEFES.md#razor): 27 huesos, 226 cubos y 37 animaciones, con un gesto para cada uno de sus cinco ataques, el balón en la mano y dos gestos más para el peloteo. En la rama `claude/blockbench-personas`.
+- **Para reutilizar:** `suelto.js` lleva en la mano algo que se lanza y vuelve: servirá para las cartas de Hisoka. Y hay una tela en zigzag en `pintar.py`.
+- **Arreglado:** «la palma hacia arriba» estaba al revés en la pieza común. Se notaba en varios gestos de Pouf y de Meruem, que se han vuelto a sacar con sus láminas.
+- **Comprobado fuera del juego:** no hay piezas sueltas ni giros de más, nada se hunde y cada aviso acaba donde empieza su golpe.
+- **Pendiente:** que el autor lo vea y engancharlo. **Nadie lo ha visto en el juego.** Quedan Hisoka e Illumi.
+
+### 2027-01-01 — Pouf, el cuarto de los siete jefes
+
+- **Hecho:** [Pouf](blockbench/JEFES.md#pouf): 42 huesos, 226 cubos y 38 animaciones, con un gesto para cada uno de sus seis ataques. Las Escamas tienen dos: tres sacudidas, y seis para la segunda fase. En la rama `claude/blockbench-personas`.
+- **Para reutilizar:** las alas son una pieza común (`mariposa.js`): la forma va en un archivo, el dibujo en otro, y se abren y se cierran con tres números. Y `brazo.js` calcula los giros que llevan una mano a un sitio, que antes se buscaban a ojo.
+- **Comprobado fuera del juego:** no hay piezas sueltas ni giros de más, nada se hunde y cada aviso acaba donde empieza su golpe.
+- **Pendiente:** que el autor lo vea y engancharlo. **Nadie lo ha visto en el juego.** Quedan Razor, Hisoka e Illumi.
+
+### 2027-01-01 — Neferpitou, el tercero de los siete jefes
+
+- **Hecho:** [Neferpitou](blockbench/JEFES.md#neferpitou): 45 huesos, 243 cubos y 36 animaciones, con un gesto para cada uno de sus cinco ataques y una manera de estar quieto solo para la última fase. En la rama `claude/blockbench-personas`, sin PR: ya hay dos abiertos (#351 y #352).
+- **Para reutilizar:** la cola de Meruem ha pasado a `cola.js`, que vale para cualquiera, y Meruem sale igual que antes, cubo a cubo. Hay una tela a rayas nueva en `pintar.py`.
+- **Comprobado fuera del juego:** no hay piezas sueltas ni giros de más, y cada aviso acaba donde empieza su golpe.
+- **Pendiente:** que el autor lo vea. Engancharlo, como a los otros dos, y que el juego pida `idle_dance` en la última fase. **Nadie lo ha visto en el juego.**
+
+### 2026-12-31 — Meruem, y una plantilla para los jefes que quedan
+
+- **Hecho:** [Meruem](blockbench/JEFES.md#meruem), el segundo de los siete: 39 huesos, 218 cubos y 39 animaciones, con un gesto para cada uno de sus siete ataques. En la rama `claude/blockbench-personas`, sin PR: ya hay dos abiertos (#351 y #352).
+- **Pedido del autor:** reutilizar más sin perder calidad. [La plantilla de jefe](blockbench/RECETA.md#un-jefe-que-es-una-persona) trae el esqueleto con codos, rodillas y dedos, las cuentas del movimiento y los gestos comunes. `nuevo_jefe.py` empieza uno leyendo sus ataques del código, y `mirar.py` junta vistas, momentos y vídeo sin esperar a la lámina.
+- **Corregido en Uvogin:** su textura iba al doble de detalle de lo pedido (64 píxeles por bloque en vez de 32), la tela y las pieles brillaban un poco, y en la lámina el jugador salía a la mitad de su tamaño. Sus movimientos no cambian.
+- **Comprobado fuera del juego:** no hay piezas sueltas ni giros de más, y cada aviso acaba donde empieza su golpe.
+- **Pendiente:** que el autor vea a los dos. Engancharlos: dibujarlos a la mitad y buscar el gesto por el nombre del ataque. **Nadie los ha visto en el juego.**
+
+### 2026-12-31 — Uvogin, el primero de los siete jefes
+
+- **Hecho:** su cuerpo y sus 37 animaciones en Blockbench, como en la serie. Un gesto propio para cada uno de sus seis ataques, con los tics de aviso que ya tiene su combate. Está en la rama `claude/blockbench-personas`, sin PR: ya hay dos abiertos.
+- **Para los otros seis:** `lamina_jefe.py` hace la ficha de la lámina a partir de los ataques, y [`JEFES.md`](blockbench/JEFES.md#cómo-se-hace-otro) dice los pasos.
+- **Decidido al hacerlo:** el modelo se llama `uvogin_body`, porque `uvogin` ya es el nombre de su piel. Al caer no muere: se queda de rodillas, respirando.
+- **Comprobado fuera del juego:** no hay piezas sueltas ni giros de más, y cada aviso acaba donde empieza su golpe.
+- **Pendiente:** que el autor lo vea. Engancharlo: que el juego busque el gesto por el nombre del ataque. **Nadie lo ha visto en el juego.**
 
 ### 2026-12-31 — La fase que quitaron (#353)
 
