@@ -32,6 +32,7 @@ public final class ModEntityRenderers {
         event.registerEntityRenderer(ModEntities.NEN_PROJECTILE.get(), NenProjectileRenderer::new);
         event.registerEntityRenderer(ModEntities.CLAN_MEMBER.get(), ClanMemberRenderer::new);
         event.registerEntityRenderer(ModEntities.SMOKE_SOLDIER.get(), SmokeSoldierRenderer::new);
+        event.registerEntityRenderer(ModEntities.CONJURED.get(), ConjuredRenderer::new);
         event.registerEntityRenderer(ModEntities.AURA_CRYSTAL.get(), AuraCrystalRenderer::new);
         event.registerEntityRenderer(ModEntities.CARCASS.get(), CarcassRenderer::new);
         ModEntities.GIANTS.values().forEach(type -> event.registerEntityRenderer(type.get(), GiantRenderer::new));

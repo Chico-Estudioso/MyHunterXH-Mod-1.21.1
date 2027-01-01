@@ -261,7 +261,7 @@ def hatsu(who):
     keys += [f"hatsu.myhunterxh.fail.{m}" for m in re.findall(r'fail\(p, "(\w+)"', code)] + re.findall(r'translatable\("([\w.]+)"[,)]', code)
     lost = untold(*dict.fromkeys(keys))
     has(not lost, "Textos", f"{len(set(keys))} claves, en los dos idiomas", "faltan " + ", ".join(lost), texts if born else NOBODY)
-    has(re.search(rf'look\(mc, mend, home, [^,]+, "{who}"|String id = "{who}"', java("client/dev/ClientCheck.java")), "Fotos", "en ClientCheck", f'sin look(…, "{who}", …) en client/dev/ClientCheck.java')
+    has(re.search(rf'look\(mc, \w+, home, [^,]+, "{who}"|String id = "{who}"', java("client/dev/ClientCheck.java")), "Fotos", "en ClientCheck", f'sin look(…, "{who}", …) en client/dev/ClientCheck.java')
     if not born:
         has(f"`{who}`" in read(REPO / "docs/HATSU_MECHANICS.md"), "Papeles", "en HATSU_MECHANICS.md", "sin su fila en docs/HATSU_MECHANICS.md. Las cifras, de su línea HATSU en la CI")
     name = lang("es_es").get(f"hatsu.myhunterxh.{who}", who)

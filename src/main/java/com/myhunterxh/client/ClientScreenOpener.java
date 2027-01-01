@@ -234,6 +234,9 @@ public final class ClientScreenOpener {
         else if (!said.worked()) Minecraft.getInstance().setScreen(new com.myhunterxh.client.screen.PressScreen(said));
     }
 
+    /** Elegir cómo sale un Hatsu de los que tienen varias maneras. */
+    public static void openTrick(com.myhunterxh.network.OpenTrickPacket said) { Minecraft.getInstance().setScreen(new com.myhunterxh.client.screen.TrickScreen(said)); }
+
     /** La mesa de su raza. */
     public static void openRaceTable() {
         Minecraft.getInstance().setScreen(new com.myhunterxh.client.screen.PieceScreen(null, true));

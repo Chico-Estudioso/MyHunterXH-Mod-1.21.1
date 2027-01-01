@@ -582,6 +582,10 @@ public final class ModItems {
     public static final DeferredItem<com.myhunterxh.items.RavenItem> RAVEN_MEDALLION = ITEMS.registerItem("raven_medallion", props -> new com.myhunterxh.items.RavenItem(true, props),
             new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
 
+    /** El Arma con voluntad. Quién la lleva lo dirá la historia: de momento, solo con una orden o en creativo. */
+    public static final DeferredItem<com.myhunterxh.items.WillfulBladeItem> WILLFUL_BLADE = ITEMS.registerItem("willful_blade", com.myhunterxh.items.WillfulBladeItem::new,
+            new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
+
     public static final DeferredHolder<Item, com.myhunterxh.items.HuntKnifeItem> HUNTING_KNIFE = ITEMS.registerItem("hunting_knife",
             props -> new com.myhunterxh.items.HuntKnifeItem(0, () -> Ingredient.of(net.minecraft.world.item.Items.IRON_INGOT), props),
             new Item.Properties().durability(com.myhunterxh.items.HuntKnifeItem.PLAIN_USES));
@@ -701,6 +705,7 @@ public final class ModItems {
                         }
                         output.accept(NEN_IMBUED_TOKEN.get());
                         output.accept(SILVA_CARD.get());
+                        output.accept(WILLFUL_BLADE.get());
                         output.accept(JENNY.get());
                         output.accept(HUNTER_COMPUTER.get());
                         output.accept(HUNTER_PHONE.get());

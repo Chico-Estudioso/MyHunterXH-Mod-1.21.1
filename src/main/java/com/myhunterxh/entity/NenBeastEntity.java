@@ -138,9 +138,7 @@ public class NenBeastEntity extends AbstractNenNpc {
     public void tick() {
         super.tick();
         if (level().isClientSide()) {
-            pace += (Math.hypot(getX() - xo, getZ() - zo) - pace) * 0.35;
-            BeastForm form = BeastForm.of(getForm());
-            running = form != null && form.isRun(pace, running);
+            pace(Math.hypot(getX() - xo, getZ() - zo));
             return;
         }
         if (tickCount == 2 && getForm() != null) triggerAnim("cast"); // aparece envuelta en sí misma y se abre
@@ -154,6 +152,13 @@ public class NenBeastEntity extends AbstractNenNpc {
         } else if (lent > 0 && --lent == 0) {
             dissipate();
         }
+    }
+
+    /** Solo para dibujarla: lo que ha avanzado en este tick, ella o quien lleve puesto su cuerpo. */
+    void pace(double blocks) {
+        pace += (blocks - pace) * 0.35;
+        BeastForm form = BeastForm.of(getForm());
+        running = form != null && form.isRun(pace, running);
     }
 
     /** Ticks que le quedan a una bestia prestada por una carta; 0 = es la tuya y no se va sola. */

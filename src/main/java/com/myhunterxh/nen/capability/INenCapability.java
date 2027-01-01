@@ -446,6 +446,9 @@ public interface INenCapability {
     /** La forma de su raza: si la tiene, lo que le falta para repetir y la que lleva puesta. */
     com.myhunterxh.race.form.FormState form();
 
+    /** Lo que guarda de los Hatsus que engañan, invocan o piden un precio. */
+    com.myhunterxh.hatsu.trick.TrickState tricks();
+
     /** Su túnica, sus pegatinas y lo que ha decidido no enseñar. */
     com.myhunterxh.robe.RobeState robe();
 

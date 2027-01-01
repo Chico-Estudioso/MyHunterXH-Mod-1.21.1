@@ -33,6 +33,7 @@ public final class ModEntityAttributes {
         event.put(ModEntities.CLAN_MEMBER.get(), com.myhunterxh.entity.AbstractNenNpc.createBaseAttributes()
                 .add(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE, 96.0).build()); // el pueblo es grande, y de esto sale lo lejos que sabe ir
         event.put(ModEntities.SMOKE_SOLDIER.get(), com.myhunterxh.entity.SmokeSoldierEntity.createAttributes().build());
+        event.put(ModEntities.CONJURED.get(), com.myhunterxh.entity.ConjuredEntity.createAttributes().build());
         ModEntities.ALPHAS.forEach((kind, type) -> event.put(type.get(), com.myhunterxh.hunt.alpha.AlphaEntity.createAttributes(kind).build()));
         ModEntities.GIANTS.values().forEach(type -> event.put(type.get(), com.myhunterxh.giant.GiantEntity.createAttributes().build()));
         for (Supplier<EntityType<MentorEntity>> mentor : ModEntities.mentorTypes()) {

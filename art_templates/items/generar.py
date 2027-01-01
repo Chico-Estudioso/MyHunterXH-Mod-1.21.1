@@ -287,6 +287,22 @@ def nen_cuffs(i):
     for x, y in ((5.2, 6.2), (26.8, 25.8)): i.rect(x - 2.3, y - 2.3, x + 2.3, y + 2.3, dark(steel, .3), 1, bevel=.9).ell(x, y, .9, lit, 1.1, bevel=0)
 
 
+@icon(halo=(150, 84, 224))
+def willful_blade(i):
+    steel, vein, bone = (74, 66, 100), (196, 92, 255), (232, 222, 200)
+    # Una hoja oscura con las venas encendidas; en la guarda, un ojo que mira y una boca que ya ha empezado a morder.
+    i.tilt(45)
+    i.poly([(16, -4.4), (19, 0), (18.8, 16), (13.2, 16), (13, 0)], steel, bevel=1.5)
+    i.line([(16, -1.4), (15.2, 2.4), (16.7, 6.4), (15.3, 10.4), (16, 14.4)], 1.4, vein, bevel=0)
+    for y, s in ((3, 1), (7.4, -1), (11.4, 1)): i.line([(16, y), (16 + s * 2.4, y - 1.8)], .9, vein, bevel=0)
+    for k in range(4): i.poly([(10 + k * 3.2, 16.4), (12.6 + k * 3.2, 16.4), (11.3 + k * 3.2, 12.8)], bone, bevel=.4)
+    i.poly([(7.4, 15.6), (24.6, 15.6), (26, 12.8), (24.4, 20.6), (19.4, 22.2), (12.6, 22.2), (7.6, 20.6), (6, 12.8)], dark(steel, .2), bevel=1.4)
+    i.ell(16, 18.6, 4.4, bone, 2.7, bevel=.5).ell(16, 18.6, 2.3, vein, 2.4, bevel=0).ell(16, 18.6, .85, (20, 8, 30), 2, bevel=0)
+    i.rect(14.5, 22, 17.5, 30.4, (120, 66, 72), 1, bevel=1)
+    for y in (24.4, 27, 29.6): i.line([(14.5, y), (17.5, y - 1.2)], .9, (52, 26, 40), bevel=0)
+    i.ell(16, 32, 2.3, light(steel, .15), bevel=1)
+
+
 @icon()
 def scented_rag(i):
     cloth = (178, 142, 96)
