@@ -44,7 +44,7 @@ import java.util.function.Consumer;
 /**
  * El Coliseo en un mundo de verdad, cada vez con otra semilla: que se le encuentre sitio, quede como en el plano y sin escalones
  * alrededor, el viaje de ida y vuelta, y un combate en los pisos que piden las pruebas de estrella, con el nivel con el que se llega.
- * Quien pelea va en Ten, solo con la espada y sin esquivar: lo peor que se puede jugar. Parte de {@link IslandCheck}.
+ * Quien pelea va en Ten, con los Hatsus que puede tener a ese nivel y los puños, y sin esquivar nada. Parte de {@link IslandCheck}.
  */
 final class ColiseumCheck {
 
@@ -58,6 +58,7 @@ final class ColiseumCheck {
     private static BlockPos site;
     private static Vec3 home;
     private static BiConsumer<Boolean, String> expect;
+    private static Hand mine;
     private static int ticks, swings, taken, landed, onFloor;
     private static float health, blow, last, worst;
 
@@ -241,16 +242,23 @@ final class ColiseumCheck {
         p.setHealth(p.getMaxHealth());
     }
 
+    private static void putDown() {
+        if (mine != null) mine.end();
+        mine = null;
+    }
+
     private static MentorEntity rival(ServerLevel level) { return level.getEntitiesOfClass(MentorEntity.class, tower()).stream().findFirst().orElse(null); }
 
     /** Se apunta en el mostrador y sube a la pista. */
     private static void start(ServerLevel level, int floor, int at) {
         for (MentorEntity m : level.getEntitiesOfClass(MentorEntity.class, tower())) expect.accept(false, "Coliseo: queda en la torre " + m.getDisplayName().getString());
         ColiseumTravel.bring(p);
+        putDown();
         dress(at);
         cap().setArenaFloor(floor - 1);
         cap().setSparCooldownTicks(0);
         HeavensArena.requestBout(p);
+        mine = Hand.fighting(p);
         ticks = swings = taken = 0;
         health = blow = worst = 0;
         last = p.getHealth();
@@ -261,7 +269,7 @@ final class ColiseumCheck {
         blow = (float) foe.getAttributeValue(Attributes.ATTACK_DAMAGE);
     }
 
-    /** Va a por él y le da con la espada en cuanto puede. True cuando se acaba. */
+    /** Va a por él y pelea con lo que lleva. True cuando se acaba. */
     private static boolean fight(ServerLevel level) {
         MentorEntity foe = rival(level);
         if (foe == null || !Sparring.isSparring(p)) return true;
@@ -279,11 +287,7 @@ final class ColiseumCheck {
             Vec3 next = p.position().add(way.normalize().scale(step));
             p.setPos(next.x, site.getY() + ColiseumPlan.ringY(ColiseumTravel.ringOf(p)), next.z);
         }
-        if (foe.distanceTo(p) < 3.4 && p.getAttackStrengthScale(0.5F) >= 0.95F) {
-            p.attack(foe);
-            p.resetAttackStrengthTicker();
-            swings++;
-        }
+        if (mine.play(foe)) swings++;
         return false;
     }
 
@@ -300,8 +304,8 @@ final class ColiseumCheck {
         });
         steps.add(once(() -> {
             boolean won = cap().getArenaFloor() == floor;
-            MyHunterXH.LOGGER.info("COLISEO piso {} a nivel {}: {} en {} s y {} golpes, recibe {} y el mayor quita el {} %, quedan {} % de vida; rival con {} de vida y {} de golpe; paga {} Jenny", floor, at, won ? "gana" : "NO gana",
-                    ticks / 20, swings, taken, (int) (worst * 100), (int) (left[0] * 100), (int) health, (int) (blow * 10) / 10.0, cap().getJenny() - jenny[0]);
+            MyHunterXH.LOGGER.info("COLISEO piso {} a nivel {}: {} en {} s, {} golpes y {} Hatsus, recibe {} y el mayor quita el {} %, quedan {} % de vida; rival con {} de vida y {} de golpe; paga {} Jenny", floor, at, won ? "gana" : "NO gana",
+                    ticks / 20, swings, mine.casts, taken, (int) (worst * 100), (int) (left[0] * 100), (int) health, (int) (blow * 10) / 10.0, cap().getJenny() - jenny[0]);
             expect.accept(won, "Coliseo: a nivel " + at + " no se gana en el piso " + floor);
             expect.accept(ticks > 100 && ticks < 1_200, "Coliseo: el combate del piso " + floor + " dura " + ticks / 20.0 + " s");
             landed += taken;

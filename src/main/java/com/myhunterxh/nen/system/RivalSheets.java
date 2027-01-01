@@ -81,12 +81,13 @@ public final class RivalSheets {
      * @param castTicks ticks entre técnicas (0 = no usa)
      * @param senses    parte de Percepción que no depende de la distancia, 0-100
      * @param common    nivel con el que cuenta para tus reflejos ({@link Reflex}), o -1 si no es de los corrientes
+     * @param street    true si es de la calle: aunque lleve aura no la domina, y un arma le hace lo de siempre
      */
     private record Stats(double health, double maxHealth, double attack, double speed, double follow,
-                         int level, boolean aura, double maxAura, double hatsu, int castTicks, int senses, int common) {
+                         int level, boolean aura, double maxAura, double hatsu, int castTicks, int senses, int common, boolean street) {
 
         /** Como antes de que nadie le tocara. */
-        Stats fresh() { return new Stats(maxHealth, maxHealth, attack, speed, follow, level, aura, maxAura, hatsu, castTicks, senses, common); }
+        Stats fresh() { return new Stats(maxHealth, maxHealth, attack, speed, follow, level, aura, maxAura, hatsu, castTicks, senses, common, street); }
     }
 
     // ── De dónde salen los números ────────────────────────────────────────────
@@ -102,19 +103,19 @@ public final class RivalSheets {
             double strike = attack * cfg.tenOffenseMultiplier.get() * cfg.combatDamageTen.get()
                     * NenProgression.nenDamageScale(cap.getHunterLevel());
             return new Stats(e.getHealth() * m.toughness(), e.getMaxHealth() * m.toughness(), attack, speed, follow,
-                    cap.getHunterLevel(), true, cap.getMaxAura(), strike, BOSS_CAST, rankSenses(m.getMentorRank()), -1);
+                    cap.getHunterLevel(), true, cap.getMaxAura(), strike, BOSS_CAST, rankSenses(m.getMentorRank()), -1, false);
         }
         if (e instanceof NenMentor m) {
             return new Stats(e.getHealth(), e.getMaxHealth(), attack, speed, follow, 0, false, 0,
                     attack * NenConfig.COMMON.mentorHatsuDamageFactor.get(), m.hatsuIntervalTicks(),
-                    rankSenses(m.getMentorRank()), -1);
+                    rankSenses(m.getMentorRank()), -1, false);
         }
         INenCapability cap = NenCapabilityProvider.getOrNull(e);
         boolean nen = cap != null && cap.isNenUnlocked();
         int cast = e instanceof com.myhunterxh.hunt.alpha.AlphaEntity ? ALPHA_MOVE : nen && e instanceof WorldNpcEntity ? NenCombatGoal.AVERAGE_INTERVAL : 0;
         return new Stats(e.getHealth(), e.getMaxHealth(), attack, speed, follow, nen ? cap.getHunterLevel() : 0,
                 nen && (cap.isNenActivated() || e instanceof WorldNpcEntity w && w.knack() instanceof Awakening), nen ? cap.getMaxAura() : 0, 0, cast, nen ? cap.getHunterLevel() : 0,
-                e instanceof WorldNpcEntity npc && FoeGrowth.isCommon(npc) ? FoeGrowth.level(npc) : -1);
+                e instanceof WorldNpcEntity npc && FoeGrowth.isCommon(npc) ? FoeGrowth.level(npc) : -1, FoeGrowth.isStreet(e));
     }
 
     /** Su nivel de Nen, o 0 si no lo usa. */
@@ -134,14 +135,14 @@ public final class RivalSheets {
             return new Stats(s.health(), s.health(), s.attack(), s.speed(), follow, 0, false, 0,
                     s.attack() * NenConfig.COMMON.mentorHatsuDamageFactor.get(),
                     (int) (NenConfig.COMMON.mentorHatsuIntervalTicks.get() * prof.hatsuIntervalMult()),
-                    rankSenses(mentor.rank()), -1);
+                    rankSenses(mentor.rank()), -1, false);
         }
         com.myhunterxh.hunt.alpha.AlphaKind alpha = com.myhunterxh.hunt.alpha.AlphaKind.byId(entry.id());
         if (alpha != null) {
             int level = com.myhunterxh.hunt.alpha.AlphaEntity.levelAgainst(alpha, me.getHunterLevel());
             double hp = com.myhunterxh.hunt.alpha.AlphaEntity.healthAt(alpha, level);
             return new Stats(hp, hp, com.myhunterxh.hunt.alpha.AlphaEntity.attackAt(alpha, level), alpha.speed, follow, level, true,
-                    NenProgression.maxAuraForLevel(level), 0, ALPHA_MOVE, level, -1);
+                    NenProgression.maxAuraForLevel(level), 0, ALPHA_MOVE, level, -1, false);
         }
         ModWorldNpcs.NpcDef def = ModWorldNpcs.npcDef(entry.id());
         FoeGrowth.Grown now = def != null ? FoeGrowth.preview(entry.id(), def, me) : new FoeGrowth.Grown(0, false, 1.0, 1.0);
@@ -150,7 +151,7 @@ public final class RivalSheets {
         double hp = attr(base, Attributes.MAX_HEALTH) * now.health();
         return new Stats(hp, hp, attr(base, Attributes.ATTACK_DAMAGE) * now.attack(), attr(base, Attributes.MOVEMENT_SPEED), follow,
                 level, nen, nen ? NenProgression.maxAuraForLevel(level) : 0, 0,
-                nen ? NenCombatGoal.AVERAGE_INTERVAL : 0, level, FoeGrowth.isCommon(entry.id()) ? now.level() : -1);
+                nen ? NenCombatGoal.AVERAGE_INTERVAL : 0, level, FoeGrowth.isCommon(entry.id()) ? now.level() : -1, FoeGrowth.isCommon(entry.id()) && !def.hasNen());
     }
 
     /** Los mentores no llevan nivel de Nen: su rango hace de nivel (un tercio de 100 por rango). */
@@ -238,7 +239,7 @@ public final class RivalSheets {
         double foeResist = foe.aura ? NenTier.fromLevel(foe.level).tenResistance() * foeDefense : 0.0;
         double aura = cfg.tenOffenseMultiplier.get() * (foe.aura ? cfg.combatDamageTen.get() : cfg.combatDamageNoNen.get()) * NenProgression.nenDamageScale(level) * (1.0 - foeResist);
         // Un instructor lo domina tanto como quien va a por él.
-        float mastery = foe.aura || foe.hatsu > 0 ? Weight.mastery(foe.hatsu > 0 ? Math.max(foe.level, level) : foe.level) : 0;
+        float mastery = foe.street ? 0 : foe.aura || foe.hatsu > 0 ? Weight.mastery(foe.hatsu > 0 ? Math.max(foe.level, level) : foe.level) : 0;
         double arm = me.weapon * Weight.factor(me.coated ? Weight.Kind.SHU : Weight.Kind.ARM, mastery), fist = (me.bare + Weight.fist(level)) * Weight.factor(Weight.Kind.FIST, mastery);
         return Math.max(0.5, Math.min(inTime(me, foe, aura, arm, me.channel, cfg.cmpMyHits.get(), cfg.weightAuraArm.get(), opens),
                 inTime(me, foe, aura, fist, 1.0, cfg.weightCardFists.get(), 1.0, opens)));

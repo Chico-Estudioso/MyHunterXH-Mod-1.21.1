@@ -121,13 +121,6 @@ public final class FusionTests {
             return mob;
         }
 
-        /** La espada en la mano y las dos mejores técnicas, recién aprendidas. */
-        void arm() {
-            p.getInventory().setItem(p.getInventory().selected, new ItemStack(Items.DIAMOND_SWORD));
-            for (String id : BEST) cap.learnHatsu(id);
-            cap.getHatsuCooldowns().clear();
-        }
-
         void health(Mob mob, double health) {
             Objects.requireNonNull(mob.getAttribute(Attributes.MAX_HEALTH)).setBaseValue(health);
             mob.setHealth((float) health);
@@ -755,7 +748,7 @@ public final class FusionTests {
 
     private static final int WHOLE = 1_200;
 
-    /** Una fusión entera de cada pareja y, al lado, el mismo minuto sin fundirse: las dos mejores técnicas y la espada. */
+    /** Una fusión entera de cada pareja y, al lado, el mismo minuto sin fundirse: una barra entera y los puños ({@link Hand}). */
     @GameTest(template = FLOOR, batch = "fusion_entera", timeoutTicks = 30_000)
     public static void aWholeFusionKnowsItsPlace(GameTestHelper helper) {
         boolean breaks = NenConfig.COMMON.impactBlockDamage.get();
@@ -765,7 +758,8 @@ public final class FusionTests {
         List<String> wrong = new ArrayList<>();
         Map<Pair, Double> dealt = new TreeMap<>();
         Hands[] hands = {null};
-        double[] apart = new double[4];
+        Hand[] alone = {null};
+        double[] apart = {0};
         int[] now = {0, 0};
         helper.onEachTick(() -> {
             int index = now[0], t = now[1]++;
@@ -774,7 +768,7 @@ public final class FusionTests {
                 double most = apart[0];
                 dealt.forEach((pair, n) -> {
                     MyHunterXH.LOGGER.info("PAREJA {} entera: {} puntos en un minuto, {} % de lo que hace sin fundirse", pair.id, one(n), Math.round(100 * n / most));
-                    if (n > most) wrong.add(pair.id + " quita " + one(n) + ", más que las dos mejores técnicas y la espada (" + one(most) + ")");
+                    if (n > most) wrong.add(pair.id + " quita " + one(n) + ", más que con una barra entera y los puños (" + one(most) + ")");
                     if (n < most * 0.65) wrong.add(pair.id + " se queda en " + one(n) + " de " + one(most));
                 });
                 check(wrong, Fusions.failures() == failures, "alguna fusión falla, mira el registro");
@@ -784,7 +778,7 @@ public final class FusionTests {
             Pair pair = index == 0 ? null : Pair.values()[index - 1];
             if (t == 0) {
                 s.reset(pair, 100);
-                if (pair == null) s.arm();
+                if (pair == null) alone[0] = Hand.measuring(s.p, Hand.Plan.ALL);
                 hands[0] = new Hands(s.p, false);
             }
             // Siempre delante y a tres pasos, y recibiendo un golpe flojo cada dos segundos.
@@ -793,16 +787,17 @@ public final class FusionTests {
             s.a.setPos(s.at(0, 0, 3));
             s.look(s.a);
             if (t % 40 == 20) s.bite(1);
-            if (pair == null) unfused(s, apart);
+            if (pair == null) alone[0].play(s.a);
             else hands[0].play(s.p.distanceTo(s.a));
             s.p.doTick();
             s.observe();
             if (pair != null) hands[0].credit(s.lostA);
             if (t < WHOLE + 60) return;
             if (pair == null) {
+                alone[0].end();
                 apart[0] = s.lostA / unit(s);
-                MyHunterXH.LOGGER.info("PAREJA ninguna: {} puntos en un minuto con {} y la espada, {} de aura; {} de esos puntos son de la espada, en {} golpes", one(apart[0]), BEST, one(apart[1]),
-                        one(apart[2] / s.point), (int) apart[3]);
+                MyHunterXH.LOGGER.info("PAREJA ninguna: {} puntos en un minuto, con {} Hatsus y {} golpes; {} de esos puntos son de los golpes. En la barra, {}", one(apart[0]), alone[0].casts, alone[0].blows,
+                        one(alone[0].byHand / s.point), alone[0].names());
             } else {
                 dealt.put(pair, s.pointsA());
                 MyHunterXH.LOGGER.info("PAREJA {} entera, por partes: {}", pair.id, hands[0].sources());
@@ -811,25 +806,6 @@ public final class FusionTests {
             now[0]++;
             now[1] = 0;
         });
-    }
-
-    static final List<String> BEST = List.of("double_orb", "gravity_well");
-
-    /** Un tick sin fundirse: las dos mejores técnicas en cuanto se puede, y la espada. */
-    static void unfused(Stage s, double[] apart) {
-        float aura = s.cap.getCurrentAura();
-        for (String id : BEST) {
-            if (s.cap.getHatsuCooldown(id) <= 0) HatsuTests.press(s.p, Objects.requireNonNull(HatsuRegistry.get(id)), false);
-        }
-        apart[1] += Math.max(0, aura - s.cap.getCurrentAura());
-        if (s.p.getAttackStrengthScale(0.5F) >= 0.95F && s.p.distanceTo(s.a) < 3.2) {
-            s.a.invulnerableTime = 0;
-            float had = Stage.life(s.a);
-            s.p.attack(s.a);
-            s.p.resetAttackStrengthTicker();
-            apart[2] += had - Stage.life(s.a);
-            apart[3]++;
-        }
     }
 
     /** Lo que vale un punto, medido fundido con cualquiera. */

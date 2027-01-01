@@ -6,6 +6,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.common.registry.ModWorldNpcs.NpcDef;
 import com.myhunterxh.dimension.island.IslandZone;
+import com.myhunterxh.entity.SceneEntity;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.foe.Awakening;
 import com.myhunterxh.island.IslandAccess;
@@ -133,6 +134,9 @@ public final class FoeGrowth {
 
     /** De los corrientes: ni de la historia, ni de una sala, ni un eco, ni el doble de nadie. */
     public static boolean isCommon(WorldNpcEntity foe) { return grows(foe, ModWorldNpcs.npcDef(id(foe))); }
+    /** Uno de la calle: empezó sin Nen, y si se le ha despertado no lo domina. */
+    public static boolean isStreet(LivingEntity entity) { return entity instanceof WorldNpcEntity foe && !(foe instanceof SceneEntity) && isCommon(foe) && !ModWorldNpcs.npcDef(id(foe)).hasNen(); }
+
     public static boolean isCommon(String id) { return ModWorldNpcs.npcDef(id) != null && !STORY_ONLY.contains(id); }
 
     private static boolean grows(WorldNpcEntity foe, NpcDef def) {

@@ -1748,7 +1748,7 @@ public final class NenConfig {
                 + "Hatsu y se exige ser Cazador para competir (canon: 200)")
                 .defineInRange("nen_floor", 200, 1, 1000);
         arenaHpBase = b.comment("Vida de un rival del Coliseo respecto a la de un duelo de entrenamiento")
-                .defineInRange("hp_base", 2.0, 0.1, 100.0);
+                .defineInRange("hp_base", 3.4, 0.1, 100.0);
         arenaDmgBase = b.comment("Golpe de un rival del Coliseo respecto al de un duelo de entrenamiento")
                 .defineInRange("dmg_base", 0.3, 0.0, 100.0);
         arenaKnockback = b.comment("Cuanto aguanta los empujones un rival del Coliseo (0-1). Sin esto, con la espada no llega ni a acercarse")
@@ -2901,7 +2901,7 @@ public final class NenConfig {
         formWolfJump = b.comment("Lobo: bloques que salta.").defineInRange("wolf_jump", 3.0, 0.0, 32.0);
         formWolfFall = b.comment("Lobo: bloques desde los que cae sin hacerse dano.").defineInRange("wolf_fall", 12.0, 0.0, 256.0);
         formWolfSmell = b.comment("Lobo: por cuanto se multiplica la distancia a la que huele.").defineInRange("wolf_smell", 2.0, 1.0, 16.0);
-        formDamage = b.comment("Pelea: por cuanto se multiplica todo lo que pegan, antes de contar el aura y el nivel como en un Hatsu.").defineInRange("damage", 1.35, 0.0, 100.0);
+        formDamage = b.comment("Pelea: por cuanto se multiplica todo lo que pegan, antes de contar el aura y el nivel como en un Hatsu.").defineInRange("damage", 1.55, 0.0, 100.0);
         formFrameDamage = doubles(b, "frame_damage", "Armazon, lo que pega: el punetazo, el puno suelto a la ida y a la vuelta, la caida de los propulsores y cada toque del rayo (son diez)", 2.1, 4.0, 2.0, 5.0, 1.5);
         formFrameRest = doubles(b, "frame_rest", "Armazon, segundos de espera: puno suelto, propulsores, cerrarse y abrir el pecho", 7.0, 9.0, 12.0, 15.0);
         formFrameReach = b.comment("Armazon: bloques a los que llegan sus punetazos.").defineInRange("frame_reach", 5.0, 1.0, 32.0);

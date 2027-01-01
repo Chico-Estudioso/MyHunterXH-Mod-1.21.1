@@ -38,6 +38,8 @@ public final class Weight {
 
     /** Lo que se está usando para un golpe que no sale del brazo: un corte a distancia, una flecha que salta a otro. */
     private static @Nullable ItemStack using;
+    /** Lo que se está pegando sale de un cuerpo que no es el suyo, pero es un golpe y no una técnica. */
+    private static boolean bare;
 
     /** Cuándo le ha devuelto aura un golpe por última vez. Es de segundos: no se guarda. */
     private static final Map<UUID, Long> LAST = new HashMap<>();
@@ -59,7 +61,19 @@ public final class Weight {
         }
     }
 
+    /** Lo que pase ahí dentro es un puñetazo, aunque lo dé con otra forma. */
+    public static void bare(Runnable strike) {
+        boolean before = bare;
+        bare = true;
+        try {
+            strike.run();
+        } finally {
+            bare = before;
+        }
+    }
+
     public static Kind of(ServerPlayer p, DamageSource source) {
+        if (bare) return Kind.FIST;
         if (using != null) return arm(p, using);
         if (HatsuTechnique.isCasting()) return Kind.HATSU;
         if (source.getDirectEntity() instanceof AbstractArrow shot) return arm(p, shot.getWeaponItem() == null ? ItemStack.EMPTY : shot.getWeaponItem());
@@ -78,9 +92,9 @@ public final class Weight {
 
     // ── A quién ───────────────────────────────────────────────────────────────
 
-    /** Cuánto domina el Nen, de 0 a 1. Sin aura encendida, en Zetsu o con el Nen cortado, nada. */
+    /** Cuánto domina el Nen, de 0 a 1. Sin aura encendida, en Zetsu o con el Nen cortado, nada. Tampoco uno de la calle: se le despierta, pero no lo domina. */
     public static float mastery(LivingEntity who) {
-        if (NenControl.isSilenced(who)) return 0.0F;
+        if (NenControl.isSilenced(who) || FoeGrowth.isStreet(who)) return 0.0F;
         INenCapability cap = NenCapabilityProvider.getOrNull(who);
         boolean covered = cap != null && cap.isNenUnlocked() && cap.isNenActivated() && cap.getActiveTechnique() != NenTechnique.ZETSU;
         // Un instructor lo domina siempre, pelee o enseñe. Un gigante no lleva nivel: es lo que es.

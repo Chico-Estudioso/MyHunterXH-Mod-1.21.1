@@ -129,6 +129,7 @@ public final class TaleTests {
         private final Hollow home = Hollow.HUMANA;
         private int fought, since;
         private boolean beaten;
+        private Hand mine;
 
         Clues(GameTestHelper helper) { super(helper, new BlockPos(FAR, 0, FAR), 45, HunterRole.HUNTER); }
 
@@ -207,6 +208,7 @@ public final class TaleTests {
             Bout bout = behind.bout();
             if (bout == null || !bout.phase().startsWith("fight")) return;
             fought++;
+            if (mine == null) mine = Hand.aiming(p); // igual que en el torneo
             cap().setGyoActiveTicks(20);
             if (bout.field().isDanger(p.position(), REACT)) {
                 step(way(bout.field()), 0);
@@ -215,12 +217,13 @@ public final class TaleTests {
             if (bout.standing().isEmpty()) return;
             CastEntity foe = bout.standing().getFirst();
             close(bout.field(), foe.position(), 2);
-            if (ready() && foe.distanceTo(p) <= 3) swing(foe);
+            mine.play(foe);
         }
 
         private void end() {
             if (!beaten) {
                 beaten = true;
+                mine.end();
                 check(p.getInventory().contains(new ItemStack(ModItems.RAVEN_FEATHER.get())), "No le da la pluma");
                 MyHunterXH.LOGGER.info(String.format(Locale.ROOT, "ORIGEN nivel 45: quien le sigue aguanta %d s", fought / 20));
                 check(fought > 5 * 20 && fought < 90 * 20, "La pelea con quien le sigue dura " + fought / 20 + " s");
