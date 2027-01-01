@@ -11,7 +11,11 @@ const mul = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, v, k) => s + v 
 const put = (M, p, v) => M.map((r, i) => p[i] + r.reduce((s, k, j) => s + k * (v[j] - p[j]), 0)), num = v => Number.isInteger(v) ? String(v) : v + 'F', round = (v, n = 1) => Math.round(v * 10 ** n) / 10 ** n;
 for (const id of process.argv.slice(2)) {
     const geo = [ROOT + `geo/entity/${id}.geo.json`, ROOT + `geo/${id}.geo.json`].find(f => fs.existsSync(f)), clips = [ROOT + `animations/entity/${id}.animation.json`, ROOT + `animations/${id}.animation.json`].find(f => fs.existsSync(f));
-    const js = fs.readFileSync(path.join(__dirname, id + '.js'), 'utf8'), opt = (k, d) => { const g = js.match(new RegExp(`\\b${k}: ([\\d.]+)`)); return g ? +g[1] : d; }, bones = L.bones(geo), walk = L.animations(clips).walk;
+    const opt = (k, d, who = id) => { // lo que no diga una versión (version.js) lo dice el cuerpo del que sale
+        const js = fs.readFileSync(path.join(__dirname, who + '.js'), 'utf8').replace(/^\s*\/\/.*$/gm, ''), g = js.match(new RegExp(`\\b${k}: ([\\d.]+)`)), from = js.match(/'\.\/version'\)\('(\w+)'/);
+        return g ? +g[1] : from ? opt(k, d, from[1]) : d;
+    };
+    const bones = L.bones(geo), walk = L.animations(clips).walk;
     let top = 0;
     for (const b of bones.values()) for (const c of b.cubes) for (let n = 0; n < 8; n++) {
         let v = put(turn(c.rot), c.pivot, c.mid.map((m, k) => m + (n >> k & 1 ? 1 : -1) * c.half[k]));

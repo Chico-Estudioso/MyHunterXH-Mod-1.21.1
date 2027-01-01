@@ -41,6 +41,11 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.165.0] — 2027-01-01 — La misma persona, de joven y ahora (#371)
+
+- **Las otras seis caras de las tramas** salen ya de las nuevas: Vispen, Mateo y Estrada de jóvenes, Luna Fall con la cara al aire y Lance de ahora, sin gafas y con ellas. Mismos rasgos, mismos colores y misma ropa, y solo cambia lo que cuenta cada una. [Cada persona junto a sus otras versiones](docs/blockbench/GENTE.md#la-misma-persona-en-otra-versión).
+- **Con cuerpo propio,** como los demás, y con su skin normal para quien juega con los modelos 3D apagados.
+
 ## [0.163.0] — 2027-01-01 — Hatsus, puños y armas, por ese orden (#371)
 
 - **Contra quien domina el Nen,** lo que más pesa son los Hatsus. Después, los puños con una postura. Lo último, las armas: le quitan alrededor de un tercio de lo que le quitaban, con Shu algo más, y de una vez nunca más que un puñetazo.

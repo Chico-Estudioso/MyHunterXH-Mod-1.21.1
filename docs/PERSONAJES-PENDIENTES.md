@@ -202,7 +202,9 @@ Lo que yo cambiaría primero:
 | **Quien te enseña cada profesión:** Vispen, Mateo, Estrada, Luna Fall, Lance y Lázaro | Son los que más se ven | ✏️ | ⬜ |
 | **Pablo y Ruxiona** | Los dos que más pesan en Cruelo | ✏️ | ⬜ |
 
-Las de las tramas y las de Cruelo van en la carpeta `personaje/`. Hay gente con dos caras, la de ahora y la de joven: si cambias a Vispen, Mateo, Estrada o Lance, dímelo y adapto la otra.
+Las de las tramas y las de Cruelo van en la carpeta `personaje/`. Vispen, Mateo, Estrada, Luna Fall y Lance tienen más de una cara, de jóvenes o de ahora: ya están [sacadas de las que mandaste](blockbench/GENTE.md#la-misma-persona-en-otra-versión). Si algún día cambias una, dímelo y adapto las otras.
+
+![Cada persona junto a sus otras versiones. Dibujo de Blockbench, no del juego](img/caras-de-la-trama.jpg)
 
 ## 7. Las familias y el Cártel Ámbar
 
