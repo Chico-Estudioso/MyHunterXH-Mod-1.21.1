@@ -2,6 +2,7 @@ package com.myhunterxh.boss.fight;
 
 import com.myhunterxh.boss.fight.Move.Pose;
 import com.myhunterxh.common.registry.ModEntities;
+import com.myhunterxh.entity.Act;
 import com.myhunterxh.entity.MentorEntity;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -22,6 +23,8 @@ import java.util.List;
 final class PoufKit extends BossKit {
 
     private static final int DECOY_TICKS = 110;
+    /** Seis sacudidas en vez de tres: desde la segunda fase dispara el doble. */
+    private final Gesture longer = gesture("hit_scales_long", Pose.THROW.hit);
     private NenTechnique read = NenTechnique.NONE;
     private int readUntil;
     private boolean hiding;
@@ -57,7 +60,7 @@ final class PoufKit extends BossKit {
                     }
                 })
                 .active((b, t) -> t < settles + 14);
-        move("scales", 14, 18, 80).range(0, 22).back(7).pose(Pose.THROW).weight(13).clash(1.6)
+        move("scales", 14, 18, 80).range(0, 22).back(7).pose(Pose.THROW).weight(13).clash(1.6).blow(b -> b.phase() > 1 ? longer : null)
                 .cue(b -> b.mark(CueArea.cone(b.self(), b.aim(), 16, 22)))
                 .active((b, t) -> {
                     int last = b.phase() > 1 ? 31 : 13;
@@ -130,6 +133,7 @@ final class PoufKit extends BossKit {
             copy.setPos(at);
             copy.setNoAi(true);
             b.own(copy);
+            copy.act(new Act("hit_decoys", "")); // a la vez que él: si no, el que se destapa es el de verdad
         }
         b.sound("entity.illusioner.mirror_move", 1.2F, 1.0F);
     }

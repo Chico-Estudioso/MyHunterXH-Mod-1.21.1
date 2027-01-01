@@ -1,7 +1,9 @@
 package com.myhunterxh.boss.fight;
 
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.function.ToIntFunction;
 
 /**
  * Un ataque de un jefe. Todos siguen el mismo ritmo: <b>avisa</b> (la zona se pinta en el suelo y se llena), <b>cae</b>, a
@@ -9,7 +11,7 @@ import java.util.function.Predicate;
  */
 public final class Move {
 
-    /** Lo que hace el cuerpo mientras avisa. El gesto con el que lo suelta va emparejado. */
+    /** Lo que hace el cuerpo de todos mientras avisa. El gesto con el que lo suelta va emparejado. Con cuerpo propio, cada ataque tiene los suyos: {@link #wind} y {@link #hit}. */
     public enum Pose {
         JAB("wind_jab", "attack"), THROW("wind_throw", "hit_throw"), SLAM("wind_slam", "hit_slam"),
         CROUCH("wind_crouch", "hit_leap"), GATHER("wind_gather", "hit_release"), AIM("wind_aim", "hit_aim");
@@ -39,6 +41,11 @@ public final class Move {
     double clash;
     boolean clashesOn;
     Pose pose = Pose.JAB;
+    /** Cómo lo suelta, si no es siempre igual; qué tick de ese gesto cae cuándo, y con cuál acaba si se repite. */
+    Function<BossBrain, Gesture> blow;
+    int beat;
+    ToIntFunction<BossBrain> falls;
+    Gesture end;
     Consumer<BossBrain> cue = b -> {};
     Consumer<BossBrain> during = b -> {};
     Consumer<BossBrain> strike = b -> {};
@@ -102,6 +109,32 @@ public final class Move {
 
     public Move pose(Pose pose) {
         this.pose = pose;
+        return this;
+    }
+
+    /** Ticks que avisa, sin contar la prisa de la fase ni del modo. */
+    public int windup() { return windup; }
+
+    /** El aviso y el golpe de su cuerpo se llaman como el ataque. */
+    Gesture wind() { return new Gesture("wind_" + id, pose.wind); }
+    Gesture hit() { return new Gesture("hit_" + id, pose.hit); }
+
+    /** Cómo lo suelta, cuando depende de algo. Null: como siempre. */
+    Move blow(Function<BossBrain, Gesture> blow) {
+        this.blow = blow;
+        return this;
+    }
+
+    /** El tick {@code beat} de su golpe cae a los {@code falls} de soltarlo: el gesto se estira o se encoge. */
+    Move beat(int beat, ToIntFunction<BossBrain> falls) {
+        this.beat = beat;
+        this.falls = falls;
+        return this;
+    }
+
+    /** Su golpe se repite hasta que se acaba, y entonces hace esto. */
+    Move end(Gesture end) {
+        this.end = end;
         return this;
     }
 

@@ -1,6 +1,7 @@
 package com.myhunterxh.boss.fight;
 
 import com.myhunterxh.boss.fight.Move.Pose;
+import com.myhunterxh.entity.AbstractNenNpc.Posture;
 import com.myhunterxh.entity.NenProjectile;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
@@ -11,11 +12,13 @@ import net.minecraft.world.phys.Vec3;
  */
 final class RazorKit extends BossKit {
 
+    private final Gesture bump = gesture("hit_return", Pose.JAB.hit);
     private int rally, needed;
     private int balls;
 
     RazorKit() {
         super(7, 13, 0.26, 0xFF7A2A);
+        posture = Posture.RALLY;
         move("razor_shove", 14, 14, 40).range(0, 4)
                 .cue(b -> b.mark(CueArea.cone(b.self(), b.aim(), 3.9, 120)))
                 .strike(b -> {
@@ -65,7 +68,7 @@ final class RazorKit extends BossKit {
                 .active((b, t) -> {
                     if (count > 1 && t == 18) {
                         b.turn(180);
-                        b.boss.triggerAnim(Pose.THROW.hit);
+                        b.again(Pose.THROW); // los dos saques son un solo gesto
                         throwBall(b);
                     }
                     b.face(b.yawToPlayer());
@@ -107,7 +110,7 @@ final class RazorKit extends BossKit {
         if (rally <= needed) {
             // Lo devuelve, cada vez más rápido.
             b.turn(180);
-            b.boss.triggerAnim(Pose.JAB.hit);
+            b.act(bump);
             Vec3 dir = b.player().getBoundingBox().getCenter().subtract(ball.position()).normalize();
             ball.redirect(b.boss, dir.scale(0.78 + 0.10 * rally));
             b.sound("entity.breeze.deflect", 1.0F, 1.0F);
@@ -116,6 +119,10 @@ final class RazorKit extends BossKit {
         b.boss.hurt(b.player().damageSources().thrown(ball, b.player()), 20.0F);
         b.stagger(65);
     }
+
+    /** Mientras el balón va y viene lo espera agachado. */
+    @Override
+    protected boolean isPosed(BossBrain b) { return balls > 0 && b.state() == BossBrain.State.ACTIVE; }
 
     @Override
     protected void onPhase(BossBrain b, int phase) {

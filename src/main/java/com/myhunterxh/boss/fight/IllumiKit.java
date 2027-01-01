@@ -2,6 +2,7 @@ package com.myhunterxh.boss.fight;
 
 import com.myhunterxh.boss.fight.Move.Pose;
 import com.myhunterxh.common.registry.ModWorldNpcs;
+import com.myhunterxh.entity.AbstractNenNpc.Posture;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -20,12 +21,15 @@ import net.minecraft.world.phys.Vec3;
 final class IllumiKit extends BossKit {
 
     private static final int HIDDEN = 50;
+    /** Al salir, ya a tu espalda. */
+    private final Gesture cross = gesture("wind_behind", Pose.JAB.wind), spin = gesture("hit_behind", Pose.JAB.hit);
     private boolean hidden;
     /** Tick en el que saltan las agujas enterradas, desde que las pone. */
     private int spring;
 
     IllumiKit() {
         super(6, 12, 0.30, 0x9B30FF);
+        posture = Posture.HIDDEN;
         move("illumi_strike", 13, 12, 40).range(0, 3.8)
                 .cue(b -> b.mark(CueArea.cone(b.self(), b.aim(), 3.6, 100)))
                 .strike(b -> b.hitMarks(1.0, false));
@@ -44,7 +48,7 @@ final class IllumiKit extends BossKit {
             }
             return t < 42;
         });
-        move("buried_needles", 12, 22, 280).range(0, 24).pose(Pose.CROUCH).aside().when(BossBrain::canVeil)
+        move("buried_needles", 12, 22, 280).range(0, 24).pose(Pose.CROUCH).aside().when(BossBrain::canVeil).beat(40, b -> spring)
                 .strike(b -> {
                     spring = b.prick();
                     double turn = b.random().nextDouble() * 360;
@@ -91,15 +95,19 @@ final class IllumiKit extends BossKit {
                 b.boss.setPos(to);
                 reveal(b);
                 b.turn(180);
-                b.boss.triggerAnim(Pose.JAB.wind);
+                b.act(cross, 14, b.ticks(14));
                 b.blast(CueArea.circle(b.self(), 3.2), 14, 1.9, true, () -> b.push(0.9, 0.3));
             }
             return true;
         }
         int hit = HIDDEN + b.ticks(14);
-        if (t == hit) b.boss.triggerAnim(Pose.JAB.hit);
+        if (t == hit) b.act(spin);
         return t < hit + 2;
     }
+
+    /** Agachado y con las agujas fuera. */
+    @Override
+    protected boolean isPosed(BossBrain b) { return hidden; }
 
     private void reveal(BossBrain b) {
         if (!hidden) return;

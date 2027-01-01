@@ -1,6 +1,7 @@
 package com.myhunterxh.boss.fight;
 
 import com.myhunterxh.boss.fight.Move.Pose;
+import com.myhunterxh.entity.AbstractNenNpc.Posture;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.phys.Vec3;
 
@@ -12,12 +13,16 @@ final class NeferpitouKit extends BossKit {
 
     /** Parte de su vida que hay que quitarle mientras se cura para cortarlo. */
     private static final double INTERRUPT = 0.03;
+    /** Al pasar a la segunda fase, todavía por su pie; coser no avisa dos veces; y el salto encadenado. */
+    private final Gesture bristle = gesture("hit_release", Pose.GATHER.hit), sew = gesture("hit_doctor_blythe", Pose.GATHER.wind),
+            coil = gesture("wind_pounce", Pose.CROUCH.wind), spring = gesture("hit_pounce", Pose.CROUCH.hit);
     private Vec3 from, to;
     private int jumps;
     private double before;
 
     NeferpitouKit() {
         super(2, 7, 0.38, 0xFF4F9A);
+        posture = Posture.DANCE;
         move("pitou_claw", 11, 10, 25).range(0, 4)
                 .cue(b -> b.mark(CueArea.cone(b.self(), b.aim(), 3.8, 110)))
                 .strike(b -> b.hitMarks(0.9, false));
@@ -28,13 +33,13 @@ final class NeferpitouKit extends BossKit {
                     jumps = 0;
                 })
                 .active(this::pounce);
-        move("flurry", 10, 28, 110).range(0, 6).flurry().weight(14)
+        move("flurry", 10, 28, 110).range(0, 6).flurry().weight(14).end(still)
                 .cue(b -> b.mark(CueArea.cone(b.self(), b.aim(), 4.6, 90)))
                 .active((b, t) -> {
                     int hits = b.phase() > 1 ? 5 : 4;
                     int n = (t - 1) / 9;
                     if ((t - 1) % 9 == 0 && n < hits) {
-                        b.boss.triggerAnim(Pose.JAB.hit);
+                        b.again(Pose.JAB); // los zarpazos son un solo gesto, que se repite
                         b.sound("entity.player.attack.sweep", 0.9F, 1.4F);
                         b.sparks(b.boss.position().add(BossBrain.forward(b.aim()).scale(2)).add(0, 1, 0), 6, 0.6);
                         if (CueArea.cone(b.self(), b.aim(), 4.6, 90).contains(b.player().position())) b.hit(0.75, false);
@@ -52,11 +57,10 @@ final class NeferpitouKit extends BossKit {
                     b.wave(b.self(), 5.0F);
                     if (b.hitMarks(1.4, true)) b.push(1.2, 0.35);
                 });
-        move("doctor_blythe", 14, 16, 620).range(0, 40).back(8).pose(Pose.GATHER).weight(40).aside()
+        move("doctor_blythe", 14, 16, 620).range(0, 40).back(8).pose(Pose.GATHER).weight(40).aside().blow(b -> sew).end(still)
                 .when(b -> b.health() < 0.75F)
                 .strike(b -> {
                     before = b.damageTaken();
-                    b.boss.triggerAnim(Pose.GATHER.wind);
                     b.cue(CueArea.circle(b.self(), 2.6), 110, BossBrain.HEAL, true);
                     b.player().displayClientMessage(net.minecraft.network.chat.Component.translatable("boss.myhunterxh.blythe"), true);
                 })
@@ -83,12 +87,12 @@ final class NeferpitouKit extends BossKit {
         // Encadena otro salto: se vuelve a avisar, más corto.
         if (t == 9) {
             b.turn(180);
-            b.boss.triggerAnim(Pose.CROUCH.wind);
             aimJump(b);
             int wait = b.ticks(11);
+            b.act(coil, 13, wait);
             CueArea area = CueArea.circle(to, 2.7);
             b.blast(area, 11 + 5, 1.6, false, () -> b.push(0.7, 0.3));
-            b.later(wait, () -> b.boss.triggerAnim(Pose.CROUCH.hit));
+            b.later(wait, () -> b.act(spring, 7, b.ticks(16) - wait)); // avisa menos y vuela más deprisa: cae en su tick
             jumps++;
         }
         int land = 9 + b.ticks(16), leave = land - 6;
@@ -113,6 +117,13 @@ final class NeferpitouKit extends BossKit {
     public float[] phases() {
         return new float[]{0.65F, 0.3F};
     }
+
+    /** En la última lo mueve Terpsícora: unos hilos lo levantan, y ya no está quieto por su pie. */
+    @Override
+    protected Gesture shift(int phase) { return phase == 3 ? super.shift(phase) : bristle; }
+
+    @Override
+    protected boolean isPosed(BossBrain b) { return b.phase() > 2; }
 
     @Override
     protected void onPhase(BossBrain b, int phase) {

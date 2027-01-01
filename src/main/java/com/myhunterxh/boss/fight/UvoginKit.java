@@ -12,6 +12,7 @@ import net.minecraft.world.phys.Vec3;
  */
 final class UvoginKit extends BossKit {
 
+    private final Gesture brake = gesture("hit_leap", "");
     private boolean ran;
 
     UvoginKit() {
@@ -29,7 +30,7 @@ final class UvoginKit extends BossKit {
                     quake(b, new Vec3(a.x(), a.y(), a.z()), 6.5F);
                     if (b.hitMarks(2.5, true)) b.push(1.7, 0.6);
                 });
-        move("bull_charge", 22, 24, 150).range(0, 28).back(8).pose(Pose.CROUCH).weight(16).clashOn(1.9)
+        move("bull_charge", 22, 24, 150).range(0, 28).back(8).pose(Pose.CROUCH).weight(16).clashOn(1.9).end(brake)
                 .cue(b -> {
                     ran = false;
                     b.mark(CueArea.line(b.self(), b.aim(), 28, 3.2));
