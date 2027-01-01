@@ -9,7 +9,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -34,8 +33,7 @@ public final class AnvilBout extends Bout {
         she.moveTo(mid.x, mid.y, mid.z);
         she.face(p.position());
         she.alone();
-        var firm = she.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
-        if (firm != null) firm.setBaseValue(1);
+        firm(she, 1);
     }
 
     @Override

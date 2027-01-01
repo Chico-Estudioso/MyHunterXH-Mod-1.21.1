@@ -19,7 +19,7 @@ import java.util.Objects;
 
 /**
  * A ratos pelea de frente, a medias hecho plumas, y casi todo lo atraviesa. A ratos se deshace en una nube: seis iguales que dan vueltas. A cinco se les caen
- * plumas al aletear; el que no pierde ninguna es él, y darle ahí le deja sin defensa.
+ * plumas al aletear; el que no pierde ninguna es él, y darle ahí le deja sin defensa. Con dos fallos se deja caer encima.
  */
 public final class CloudBout extends Bout {
 
@@ -29,7 +29,7 @@ public final class CloudBout extends Bout {
     /** Los que dan vueltas, cada uno en su sitio. Vacío, donde ya han reventado uno. */
     private final CastEntity[] ring = new CastEntity[MANY];
     private boolean cloud;
-    private int since, open;
+    private int since, open, wrong;
     private double turned;
 
     public CloudBout(Call call) { super(call); }
@@ -55,8 +55,11 @@ public final class CloudBout extends Bout {
             return;
         }
         fly(p, he);
-        if (age - since <= CLOUD) return;
-        // No le han encontrado: cae de golpe encima y se acaba la nube.
+        if (age - since > CLOUD || wrong >= NenConfig.COMMON.tourneyWrong.get()) dive(p, he);
+    }
+
+    /** No le han encontrado: cae de golpe encima y se acaba la nube. */
+    private void dive(ServerPlayer p, CastEntity he) {
         scatter();
         land(he, p);
         he.triggerAnim("attack");
@@ -67,6 +70,7 @@ public final class CloudBout extends Bout {
     private void gather(ServerPlayer p, CastEntity he) {
         cloud = true;
         since = age;
+        wrong = 0;
         he.setTarget(null);
         he.getNavigation().stop();
         he.setNoAi(true);
@@ -136,6 +140,7 @@ public final class CloudBout extends Bout {
             sound(who.position(), SoundEvents.PARROT_FLY, 0.9F);
             hint(p, who);
             pop(who);
+            wrong++;
             return 0;
         }
         if (open > 0) return amount * NenConfig.COMMON.tourneyOpen.get().floatValue();

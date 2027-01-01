@@ -29,9 +29,6 @@ public final class TwinsBout extends Bout {
     public TwinsBout(Call call) { super(call); }
 
     @Override
-    protected void begin(ServerPlayer p) { for (int i = 0; i < 2; i++) enter(p, round.who.get(i), i * 4 - 2, NenConfig.COMMON.tourneyTwin.get()); }
-
-    @Override
     protected void turn(ServerPlayer p) {
         for (int i = 0; i < 2; i++) if (owed[i] > 0 && age >= due[i]) heal(i);
         if (age % SWAP == 0) front = 1 - front;

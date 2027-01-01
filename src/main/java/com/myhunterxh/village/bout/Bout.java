@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -63,7 +64,7 @@ public abstract class Bout extends Stage {
     // ── Lo que cambia de uno a otro ───────────────────────────────────────────
 
     /** Salen a la piedra. Por defecto, cada cual enfrente. */
-    protected void begin(ServerPlayer p) { for (int i = 0; i < round.who.size(); i++) enter(p, round.who.get(i), (i - (round.who.size() - 1) / 2.0) * 3, 1); }
+    protected void begin(ServerPlayer p) { for (int i = 0; i < round.who.size(); i++) enter(p, round.who.get(i), (i - (round.who.size() - 1) / 2.0) * 4); }
 
     protected abstract void turn(ServerPlayer p);
 
@@ -108,6 +109,7 @@ public abstract class Bout extends Stage {
         }
         turn(p);
         if (phase != Phase.FIGHT) return;
+        for (CastEntity f : foes) keepIn(f);
         double off = p.position().subtract(mid).horizontalDistance();
         if (off > RING + 2 && age % 20 == 0) p.displayClientMessage(Tourney.tr("edge"), true);
         if (!p.isAlive() || p.level() != level || off > GONE || p.getHealth() <= Sparring.koThreshold(p)) end(p, false);
@@ -155,18 +157,34 @@ public abstract class Bout extends Stage {
 
     protected final Cast cast(Kin kin) { return kin.who(home, 0); }
 
-    /** Sale enfrente de quien juega, a esos bloques del centro hacia el lado y mirándole. Aguanta eso, por lo de uno solo. */
-    protected final CastEntity enter(ServerPlayer p, Kin kin, double side, double health) {
+    /** Sale enfrente de quien juega, a esos bloques del centro hacia el lado y mirándole. */
+    protected final CastEntity enter(ServerPlayer p, Kin kin, double side) {
         Vec3 to = mid.subtract(p.position()).multiply(1, 0, 1);
         Vec3 way = to.lengthSqr() < 1 ? new Vec3(0, 0, 1) : to.normalize(), flank = new Vec3(-way.z, 0, way.x);
         CastEntity c = place(cast(kin), mid.add(way.scale(5)).add(flank.scale(side)), p.position());
         c.measure(p, round.danger, round.type, random);
         c.plain();
         c.calm();
-        c.toughen(NenConfig.COMMON.tourneyHealth.get() * health, NenConfig.COMMON.tourneyDamage.get());
+        c.toughen(NenConfig.COMMON.tourneyHealth[round.ordinal()].get(), NenConfig.COMMON.tourneyDamage.get());
+        firm(c, NenConfig.COMMON.tourneyFirm.get());
         foes.add(c);
         smoke(c.position());
         return c;
+    }
+
+    /** Lo que aguanta en su sitio cuando le empujan. */
+    protected static void firm(CastEntity c, double how) {
+        var stays = c.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
+        if (stays != null) stays.setBaseValue(how);
+    }
+
+    /** A nadie se le saca de la piedra a empujones: quien le siguiera fuera daría el combate por perdido. */
+    private void keepIn(CastEntity c) {
+        Vec3 off = c.position().subtract(mid).multiply(1, 0, 1);
+        if (off.length() <= RING - 1) return;
+        Vec3 to = mid.add(off.normalize().scale(RING - 1));
+        c.setPos(to.x, c.getY(), to.z);
+        c.setDeltaMovement(0, Math.min(0, c.getDeltaMovement().y), 0);
     }
 
     /** Va a por quien juega. */

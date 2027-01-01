@@ -183,7 +183,7 @@ public final class TourneyTests {
         }
 
         String how() {
-            StringBuilder s = new StringBuilder(swings + " espadazos, " + bout.phase());
+            StringBuilder s = new StringBuilder(swings + " espadazos, " + bout.phase() + String.format(Locale.ROOT, ", a %.1f del centro", p.position().subtract(mid).horizontalDistance()));
             for (CastEntity f : bout.foes()) s.append(String.format(Locale.ROOT, ", %s con %.0f de %.0f a %.1f bloques", f.cast(), f.getHealth(), f.getMaxHealth(), f.distanceTo(p)));
             return s.toString();
         }
