@@ -199,7 +199,7 @@ Mirado en el código y comparando los dibujos, no de memoria. Va con los dos lot
 
 ## Lo que no cuadra
 
-No lo he resuelto yo. Son las preguntas [SK1 a SK8](../DECISIONES.md#8-las-skins-que-mandaste).
+No lo he resuelto yo. Son las preguntas [SK1 a SK7](../DECISIONES.md#8-las-skins-que-mandaste).
 
 ## Cómo se ponen
 
