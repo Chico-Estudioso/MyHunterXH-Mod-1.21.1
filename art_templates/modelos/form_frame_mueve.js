@@ -2,33 +2,33 @@
 // rendija llega siempre antes que ella. Los puños se estiran por su raíl. Los tiempos de los golpes son los de race/form/kit/Armazon.
 //
 // Se dibuja a la mitad: 32 píxeles son un bloque. GAIT, los bloques que avanza en cada vuelta: a otro paso se acelera o se frena la animación, y los pies no patinan.
-// En la postura, además de los huesos: ext [puño derecho, izquierdo] lo que salen por el raíl (42 como mucho) · door [0 a 1] las compuertas · guard [derecho, izquierdo] los escudos, de 0 a 1 · fire [botas, suelas] y
+// En la postura, además de los huesos: ext [puño derecho, izquierdo] lo que salen por el raíl (42 como mucho) · door [0 a 1] las compuertas · guard [derecho, izquierdo] los escudos, de 0 a 1 · twist [derecho, izquierdo] lo que gira la muñeca · fire [botas, suelas] y
 // jet [derecho, izquierdo] las llamas, de 0 a 1 · core [lo que sale, lo que crece] · flare [0 a 1] · flap [grados] las tapas de las chimeneas · eye [hacia qué lado mira] · lid [0 a 1] la visera · sink [cuánto se hunde la cabeza]
 'use strict';
 const jefe = require('./jefe'), { at } = require('./patas'), { holder } = require('./brazo'), { more } = jefe, IO = 'easeInOutSine', OUT = 'easeOutQuad', IN = 'easeInQuad', HARD = 'easeOutCubic', BACK = 'easeOutBack';
 const GAIT = { walk: 1.6, run: 2.7 };
 const STAND = {
     root: [0, -2, 0], right: [0, 0, 2], left: [0, 0, -3], body: [-2, 0, 0], chest: [-5, 3, 0], head: [6, -3, 0],
-    right_arm: [0, 0, 4], left_arm: [6, 0, -4], right_forearm: [16, 0, -2], left_forearm: [14, 0, 2], right_hand: [0, 0, 0], left_hand: [0, 0, 0],
+    right_arm: [0, 0, 1], left_arm: [6, 0, -2], right_forearm: [16, 0, -2], left_forearm: [14, 0, 2], right_hand: [0, 0, 0], left_hand: [0, 0, 0],
 };
-const OWN = { ext: [0, 0, 0], door: [0, 0, 0], guard: [0, 0, 0], fire: [0, 0, 0], jet: [0, 0, 0], core: [0, 0, 0], flare: [0, 0, 0], flap: [0, 0, 0], eye: [0, 0, 0], lid: [0, 0, 0], sink: [0, 0, 0] };
+const OWN = { ext: [0, 0, 0], door: [0, 0, 0], guard: [0, 0, 0], twist: [0, 0, 0], fire: [0, 0, 0], jet: [0, 0, 0], core: [0, 0, 0], flare: [0, 0, 0], flap: [0, 0, 0], eye: [0, 0, 0], lid: [0, 0, 0], sink: [0, 0, 0] };
 const PLACES = ['root', 'right', 'left'], SIDES = [['right', 1, 0], ['left', -1, 1]];
 // La misma postura, del otro lado
 const flip = p => Object.fromEntries(Object.entries(p).map(([b, v]) => {
     const other = b.startsWith('right') ? b.replace('right', 'left') : b.startsWith('left') ? b.replace('left', 'right') : b;
-    return [other, ['ext', 'guard', 'jet'].includes(b) ? [v[1], v[0], v[2] || 0] : ['right', 'left', 'fire', 'core', 'door', 'flare', 'flap', 'lid', 'sink'].includes(b) ? v : b === 'root' || b === 'eye' ? [-v[0], v[1], v[2]] : [v[0], -v[1], -v[2]]];
+    return [other, ['ext', 'guard', 'jet', 'twist'].includes(b) ? [v[1], v[0], v[2] || 0] : ['right', 'left', 'fire', 'core', 'door', 'flare', 'flap', 'lid', 'sink'].includes(b) ? v : b === 'root' || b === 'eye' ? [-v[0], v[1], v[2]] : [v[0], -v[1], -v[2]]];
 }));
 
 module.exports = m => {
     // Lo que se dice en la postura, pasado a huesos
     const dress = (out, times, o) => {
-        const own = {}, turn = (b, t) => out[b] && out[b].rotation ? at(out[b].rotation, t) : [0, 0, 0], every = f => times.map(t => [t, f(t)]), tiny = v => Math.max(0.01, v);
+        const own = {}, turn = (b, t) => out[b] && out[b].rotation ? at(out[b].rotation, t) : [0, 0, 0], every = f => times.map(t => [t, f(t)]), tiny = v => Math.max(0.002, v);
         for (const b in OWN) { const track = out[b] || [[0, OWN[b]]]; own[b] = t => at(track, t); delete out[b]; }
         const flicker = (t, i) => 1 + 0.16 * Math.sin(t / o.length * 2 * Math.PI * Math.round(o.length * 9) + i * 1.9); // la llama tiembla, y el bucle casa
         for (const [n, k, i] of SIDES) {
             out[n + '_rod'] = { position: every(t => [0, -own.ext(t)[i] / 2, 0]) };
-            out[n + '_fist'] = { ...out[n + '_fist'], position: every(t => [0, -own.ext(t)[i], 0]) };
-            out[n + '_guard'] = { rotation: every(t => [0, k * 88 * own.guard(t)[i], 0]), position: every(t => [-k * 7.6 * own.guard(t)[i], 0, 10.4 * own.guard(t)[i]]) };
+            out[n + '_fist'] = { ...out[n + '_fist'], position: every(t => [0, -own.ext(t)[i], 0]), rotation: every(t => [0, k * own.twist(t)[i], 0]) };
+            out[n + '_guard'] = { rotation: every(t => [0, k * 88 * own.guard(t)[i], 0]), position: every(t => [-k * 7.6 * own.guard(t)[i], 0, 10.4 * own.guard(t)[i]]), scale: every(t => { const s = own.guard(t)[i]; return [1, 1 + 0.5 * s, 1 + 0.18 * s]; }) };
             out[n + '_door'] = { rotation: every(t => [0, -k * 116 * own.door(t)[0], 0]) };
             out[n + '_jet'] = { scale: every(t => { const s = own.jet(t)[i]; return [tiny(s), tiny(s * flicker(t, i)), tiny(s)]; }) };
             out[n + '_flame'] = { scale: every(t => { const s = own.fire(t)[0]; return [tiny(s), tiny(s * flicker(t, i)), tiny(s)]; }) };
@@ -76,13 +76,13 @@ module.exports = m => {
 
     // El puño suelto: apunta con el brazo entero, la otra mano sujeta el codo, prende y a 0,35 se va. Desde ahí right_fist está encogido: lo dibuja el juego por su cuenta. Se queda apuntando hasta que vuelva
     {
-        const AIM = put(P({ root: [0, -6, 2], left: [0, 0, -9], right: [0, 0, 9], body: [-3, 4, 0], chest: [-4, 9, 0], head: [6, -12, 0], ...arms([92, -13, 0], [0, 0, 0], [2, 0, 0], [0, 0, 0]) }), 'left', [9, 52, -24], [-16, 45, -18], [19, 56, -27]);
-        const KICK = more(AIM, { root: [0, -5, 6], body: [3, 2, 0], chest: [6, 2, 0], head: [-4, -4, 0], flap: [60, 0, 0], right_arm: [106, -4, 0], right_forearm: [16, 0, 0] }), WAIT = more(AIM, { root: [0, -5, 2], flap: [0, 0, 0], ...arms([86, -13, 0], [20, 0, -10], [6, 0, 0], [40, 0, 6]) });
+        const AIM = P({ root: [0, -7, -2], left: [0, 0, -13], right: [0, 0, 10], body: [-4, 10, 0], chest: [-6, 24, 0], head: [8, -31, 0], ...arms([88, -34, 0], [-36, 0, -14], [3, 0, 0], [84, 0, 6]) });
+        const KICK = more(AIM, { root: [0, -5, 6], body: [3, 6, 0], chest: [6, 14, 0], head: [-4, -18, 0], flap: [60, 0, 0], right_arm: [108, -20, 0], right_forearm: [18, 0, 0] }), WAIT = more(AIM, { root: [0, -5, 2], flap: [0, 0, 0], ...arms([84, -34, 0], [-22, 0, -12], [6, 0, 0], [60, 0, 6]) });
         const gone = (...k) => ({ scale: k.map(([t, v]) => [t, [v, v, v]]) });
         const act = (name, length, loop, scale, ...list) => J.act(m, name, length, loop, { ...J.tracks(list), right_fist: gone(...scale) });
-        act('fist', 0.8, 'hold', [[0, 1], [0.35, 1], [0.36, 0.01], [0.8, 0.01]], [0, {}], [0.16, AIM, HARD], [0.22, more(AIM, { ext: [-2, 0, 0], jet: [0.5, 0, 0], root: [0.3, -6.4, 2] }), OUT], [0.3, more(AIM, { ext: [-2, 0, 0], jet: [1.1, 0, 0], root: [-0.3, -6.6, 1.4] })], [0.35, more(AIM, { ext: [16, 0, 0], jet: [1.3, 0, 0], root: [0, -6.4, 2] }), IN], [0.36, more(AIM, { root: [0, -6.2, 2.4] })], [0.43, KICK, HARD], [0.62, WAIT, IO], [0.8, WAIT]);
+        act('fist', 0.8, 'hold', [[0, 1], [0.35, 1], [0.36, 0.002], [0.8, 0.002]], [0, {}], [0.16, AIM, HARD], [0.22, more(AIM, { ext: [-2, 0, 0], jet: [0.5, 0, 0], root: [0.3, -6.4, 2] }), OUT], [0.3, more(AIM, { ext: [-2, 0, 0], jet: [1.1, 0, 0], root: [-0.3, -6.6, 1.4] })], [0.35, more(AIM, { ext: [16, 0, 0], jet: [1.3, 0, 0], root: [0, -6.4, 2] }), IN], [0.36, more(AIM, { root: [0, -6.2, 2.4] })], [0.43, KICK, HARD], [0.62, WAIT, IO], [0.8, WAIT]);
         // Y cuando vuelve: encaja de golpe y le empuja el brazo hacia atrás
-        act('catch', 0.5, false, [[0, 0.01], [0.04, 0.01], [0.05, 1], [0.5, 1]], [0, WAIT], [0.05, more(WAIT, { ext: [14, 0, 0] })], [0.1, more(WAIT, { ext: [0, 0, 0] }), IN], [0.18, more(WAIT, { root: [0, -6, 6], body: [1, 0, 0], chest: [2, -8, 0], head: [2, 4, 0], flap: [40, 0, 0], ...arms([40, 0, 2], [14, 0, -9], [66, 0, -4], [36, 0, 4]) }), HARD], [0.5, {}, IO]);
+        act('catch', 0.5, false, [[0, 0.002], [0.04, 0.002], [0.05, 1], [0.5, 1]], [0, WAIT], [0.05, more(WAIT, { ext: [14, 0, 0] })], [0.1, more(WAIT, { ext: [0, 0, 0] }), IN], [0.18, more(WAIT, { root: [0, -6, 6], body: [1, 0, 0], chest: [2, -8, 0], head: [2, 4, 0], flap: [40, 0, 0], ...arms([40, 0, 2], [14, 0, -9], [66, 0, -4], [36, 0, 4]) }), HARD], [0.5, {}, IO]);
     }
 
     // Propulsores: se agacha, prende, y a 0,3 despega. En el aire, las piernas le cuelgan y los brazos hacen de alas. Al caer, clava un puño y una rodilla
@@ -92,7 +92,7 @@ module.exports = m => {
         go('launch', 0.3, 'hold', [0, {}], [0.16, LOW, HARD], [0.22, more(LOW, { fire: [0.7, 0.3, 0], root: [0.3, -15.4, 1] })], [0.3, more(OFF, { fire: [1.5, 1.3, 0] }), IN]);
         const FLY = (y, a, f) => P({ root: [0, y, 0], right: [-26, 7 + a, 7], left: [-30, 4 - a, 12], body: [-8, 0, 0], chest: [-8, 2 * a, a], head: [18, -2 * a, -a], ...arms([-30 - 2 * a, 0, 30 + a], [-30 + 2 * a, 0, -30 + a], [22, 0, -6], [22, 0, 6]), fire: [f, f * 0.9, 0], flap: [62 + 6 * a, 0, 0] });
         go('air', 0.8, true, [0, FLY(0, -1, 1.25)], [0.2, FLY(0.6, 0, 1.05), IO], [0.4, FLY(0, 1, 1.25), IO], [0.6, FLY(-0.6, 0, 1.05), IO], [0.8, FLY(0, -1, 1.25), IO]);
-        const LAND = put(P({ root: [0, -17, 3], right: [-34, 0, 17], left: [0, 0, -13], body: [-16, 8, 0], chest: [-20, 14, 0], head: [26, -18, 0], ...arms([0, 0, 0], [-50, 0, -34], [0, 0, 0], [26, 0, 6]), flap: [80, 0, 0] }), 'right', [13, 12.5, -27], [32, 34, -20], [12, 1.5, -28]);
+        const LAND = put(P({ root: [0, -17, 3], right: [-34, 0, 17], left: [0, 0, -13], body: [-16, 8, 0], chest: [-20, 14, 0], head: [26, -18, 0], ...arms([0, 0, 0], [-50, 0, -34], [0, 0, 0], [26, 0, 6]), flap: [80, 0, 0] }), 'right', [15, 10, -28], [22, 33, -27], [14, -3, -28]);
         go('slam', 0.5, false, [0, more(LAND, { root: [2, -9, -1], body: [-10, 6, 0], ...arms([70, 0, 8], [-40, 0, -34], [40, 0, 0], [26, 0, 6]), fire: [0.6, 0, 0] })], [0.06, more(LAND, { fire: [0, 0, 0] }), IN], [0.13, more(LAND, { root: [3, -18, -3] }), OUT], [0.24, more(LAND, { root: [3, -16.6, -3], flap: [10, 0, 0] }), IO], [0.5, {}, IO]);
         loose = false;
     }
@@ -100,8 +100,8 @@ module.exports = m => {
     // Cerrarse: se hunde entre los hombros, cruza los puños por delante y los dos escudos se abren en pared. En bucle, aguantando: todo él tiembla un poco
     {
         loose = true;
-        const WALL = ['right', 'left'].reduce((p, n) => { const k = n === 'right' ? 1 : -1; return put(p, n, [k * 8.4, 58, -27], [k * 15, 35, -25], [k * 8, 69, -27]); }, P({ root: [0, -12, 4], body: [-10, 0, 0], chest: [-14, 0, 0], head: [10, 0, 0], sink: [5, 0, 0], lid: [1, 0, 0], guard: [1, 1, 0] }));
-        const SHUT = (x, a) => more(WALL, { root: [x, -12 + a * 0.3, 4], chest: [-14 + a, 0, x], core: [0, 0.1 * a, 0] });
+        const WALL = ['right', 'left'].reduce((p, n) => { const k = n === 'right' ? 1 : -1; return put(p, n, [k * 10, 69, -14], [k * 18, 49, -11], [k * 10, 80, -14]); }, P({ root: [0, -12, 8], body: [-3, 0, 0], chest: [-2, 0, 0], head: [2, 0, 0], sink: [5, 0, 0], lid: [1, 0, 0], guard: [1, 1, 0], twist: [26, 26, 0] }));
+        const SHUT = (x, a) => more(WALL, { root: [x, -12 + a * 0.3, 8], chest: [-2 + a, 0, x], core: [0, 0.1 * a, 0] });
         const beat = [[0, 0], [0.1, 1], [0.2, -0.3], [0.3, 0.2], [0.5, 0], [0.6, 1], [0.7, -0.3], [0.8, 0.2], [1, 0]]; // dos latidos por vuelta
         go('shut', 1, true, ...beat.map(([t, a], i) => [t, SHUT(i % 2 ? 0.25 : 0, a), IO]));
         loose = false;
@@ -110,7 +110,7 @@ module.exports = m => {
     // Abrir el pecho: se planta, las compuertas giran, sale el núcleo, y de 0,6 a 1,6 aguanta el retroceso mientras sale el rayo. Después se cierra de un portazo
     {
         const SET = P({ root: [0, -8, 2], left: [0, 0, -6], right: [0, 0, 8], body: [-4, 0, 0], chest: [4, 0, 0], head: [2, 0, 0], ...arms([-26, 0, 32], [-26, 0, -32], [62, 0, -10], [62, 0, 10]) }), OPEN = more(SET, { chest: [-4, 0, 0], head: [6, 0, 0], door: [1, 0, 0], core: [5, 0.25, 0], flap: [70, 0, 0] });
-        const FIRE = (i, back) => more(OPEN, { root: [i % 2 ? 0.35 : -0.35, -9 + (i % 3) * 0.25, 3 + back], chest: [1 + (i % 2) * 1.2, 0, i % 2 ? 0.7 : -0.7], head: [3, 0, 0], core: [6, 0.4 + 0.12 * (i % 2), 0], flare: [1 + 0.15 * (i % 2), 90 * (i * 0.1), 0] });
+        const FIRE = (i, back) => more(OPEN, { root: [i % 2 ? 0.35 : -0.35, -9 + (i % 3) * 0.25, 3 + back], chest: [1 + (i % 2) * 1.2, 0, i % 2 ? 0.7 : -0.7], head: [3, 0, 0], core: [6, 0.4 + 0.12 * (i % 2), 0], flare: [0.62 + 0.1 * (i % 2), 90 * (i * 0.1), 0] });
         go('chest', 2, false, [0, {}], [0.22, SET, HARD], [0.3, more(SET, { door: [0.08, 0, 0] }), OUT], [0.46, OPEN, BACK], [0.56, more(OPEN, { core: [5.4, 0.3, 0], flare: [0.3, 0, 0], root: [0, -9, 0] }), IN], [0.6, FIRE(0, 0), OUT], ...Array.from({ length: 10 }, (_, i) => [+(0.7 + i * 0.1).toFixed(2), FIRE(i + 1, Math.min(4, 0.6 * (i + 1)))]),
             [1.66, more(OPEN, { root: [0, -8, 5], flare: [0, 90, 0], core: [5, 0.1, 0], chest: [-10, 0, 0], head: [10, 0, 0] }), OUT], [1.76, more(SET, { door: [1, 0, 0], core: [0, 0, 0], root: [0, -7, 4], chest: [-8, 0, 0] }), IO], [1.86, more(SET, { root: [0, -7, 3], chest: [-10, 0, 0], head: [10, 0, 0], flap: [60, 0, 0] }), IN], [2, {}, IO]);
     }

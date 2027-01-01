@@ -13,7 +13,7 @@ m.paint = {
 const HIP = [8.6, 38, 0], KNEE = [9.6, 23, -1], ANKLE = [10.2, 7, 1], SHOULDER = [18.6, 68, 0], ELBOW = [22.4, 51, 0.4], WRIST = [23, 28, -1], lit = (shade = 0) => ({ opt: { glow: true, shade } });
 m.size = { hip: HIP, knee: KNEE, ankle: ANKLE, chest: 46, shoulder: SHOULDER, elbow: ELBOW, wrist: WRIST, fingers: [22.8, 17, -1] };
 m.bone('root', null, [0, 0, 0]); m.bone('body', 'root', [0, HIP[1], 0]); m.bone('chest', 'body', [0, 46, 0]); m.bone('head', 'chest', [0, 76, -4]); m.bone('eye', 'head', [0, 82, -12]); m.bone('lid', 'head', [0, 86, -11]); m.bone('antenna', 'head', [-7.4, 84, -3]);
-m.bone('core', 'chest', [0, 61, -10]); m.bone('flare', 'core', [0, 61, -14]);
+m.bone('core', 'chest', [0, 61, -10]); m.bone('flare', 'core', [0, 61, -13]);
 // Lo redondo, de ocho lados: dos cajas cruzadas
 const drum = (bone, name, mid, long, wide, paint, axis = 0, o = tan(0)) => [0, 45].forEach(r => { const s = [wide, wide, wide], t = [0, 0, 0]; s[axis] = long; t[axis] = r; cube(bone, name, mid, s.map(Math.round), paint, t, o); });
 // Un disco de ocho lados, de frente
@@ -67,7 +67,7 @@ cube('chest', 'barrel', [0, 62, 0.6], [32, 20, 20], 'plate'); cube('chest', 'bel
 spot('chest', 'chamber', [0, 61, -9.6], [27, 19, 1], 'pit', [0, 0, 0], { opt: { shade: -0.5 } }); for (const y of [68.6, 53.4]) for (const x of [-7.5, 7.5]) spot('chest', 'coil', [x, y, -10.2], [10, 2, 1], 'glow', [0, 0, 0], lit(-0.3)); for (const x of [-11.6, 11.6]) for (const y of [57.6, 61, 64.4]) spot('chest', 'coil', [x, y, -10.2], [3, 2, 1], 'glow', [0, 0, 0], lit(-0.3));
 disc('chest', 'ring', [0, 61, -10.7], 14, 2, 'joint', { opt: { shade: 0.1, panel: 0 } }, cube);
 disc('core', 'core', [0, 61, -11.6], 10, 2, 'glow', lit(-0.22)); disc('core', 'core_in', [0, 61, -12.1], 6, 2, 'glow', lit(0.06)); disc('core', 'core_eye', [0, 61, -12.6], 3, 2, 'glow', lit(0.4)); cube('core', 'plunger', [0, 61, -8], [7, 7, 6], 'rod', [0, 0, 0], { opt: { along: 2, ring: 3 } });
-disc('flare', 'halo', [0, 61, -13.6], 16, 1, 'glow', lit(-0.16)); disc('flare', 'halo_in', [0, 61, -14.2], 9, 1, 'glow', lit(0.42)); for (const r of [22, 67, 112, 157]) { spot('flare', 'ray', [0, 61, -13.9], [22, 3, 1], 'glow', [0, 0, r], lit(0.1)); spot('flare', 'ray', [0, 61, -13.8], [32, 1, 1], 'glow', [0, 0, r], lit(-0.06)); }
+disc('flare', 'halo', [0, 61, -13.2], 16, 1, 'glow', lit(-0.16)); disc('flare', 'halo_in', [0, 61, -14.2], 9, 1, 'glow', lit(0.42)); for (const r of [22, 67, 112, 157]) { spot('flare', 'ray', [0, 61, -13.9], [22, 3, 1], 'glow', [0, 0, r], lit(0.1)); spot('flare', 'ray', [0, 61, -13.8], [32, 1, 1], 'glow', [0, 0, r], lit(-0.06)); }
 // La espalda: la mochila, entre las dos chimeneas
 cube('chest', 'pack', [0, 62, 13], [20, 20, 8], 'dark'); cube('chest', 'pack_plate', [0, 65, 17.4], [12, 12, 2], 'plate', [0, 0, 0], tan(0)); cube('chest', 'pack_vent', [0, 55.4, 17.2], [14, 5, 1], 'vent'); spot('chest', 'pack_light', [0, 65, 18.6], [2, 7, 1], 'core', [0, 0, 0], lit(-0.1));
 // La cabeza: un casco sin cuello. La luz de la rendija (eye) se mueve adonde mira, y la visera (lid) baja al cerrarse

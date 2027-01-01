@@ -789,6 +789,31 @@
       }
     ]
   },
+  "form_frame": {
+    "titulo": "form_frame: el Armazón, la forma de los autómatas",
+    "propio": true,
+    "centro": [0, 44, 0],
+    "alto": 8,
+    "al_lado": 76,
+    "jugador": [0, 0, 1.875],
+    "vistas": [[0, 3], [90, 3], [180, 8], [35, 12]],
+    "posturas": {"texto": "De cerca: el puñetazo por su raíl, el puño suelto, cerrado, el pecho abierto y cayendo", "momentos": [["punch_right", 0.25], ["fist", 0.34], ["shut", 0], ["chest", 0.9], ["slam", 0.13]], "giro": 32, "picado": 8, "centro": [0, 44, -20], "alto": 7.4},
+    "alto_animacion": 5.8,
+    "giro": 35,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: la luz mira antes que la cabeza, suelta humo y prueba la muñeca", "tiempos": [0, 0.62, 0.84, 1.9, 2.52, 3.5], "giro": 25, "alto": 6, "centro": [0, 46, 0]},
+      {"id": "walk", "texto": "walk: cada pie cae entero, el cuerpo se hunde con él y se para", "tiempos": [0, 0.07, 0.2, 0.33, 0.45, 0.65], "giro": 60, "centro": [0, 44, 0]},
+      {"id": "run", "texto": "run: echado hacia delante, a zancadas", "tiempos": [0, 0.05, 0.14, 0.23, 0.32, 0.46], "giro": 60, "centro": [0, 44, -4]},
+      {"id": "punch_right", "texto": "punch_right (y punch_left, del otro lado): recoge, y a los 0,25 s el puño sale por el raíl", "tiempos": [0, 0.13, 0.19, 0.25, 0.31, 0.4], "giro": 60, "alto": 6.8, "centro": [0, 44, -34]},
+      {"id": "fist", "texto": "fist: apunta, prende el cohete y a los 0,35 s el puño se va; el raíl se queda", "tiempos": [0, 0.16, 0.3, 0.35, 0.43, 0.7], "giro": 60, "alto": 6.4, "centro": [0, 44, -22]},
+      {"id": "catch", "texto": "catch: el puño vuelve, encaja y le empuja el brazo", "tiempos": [0, 0.05, 0.1, 0.18, 0.3, 0.45], "giro": 60, "alto": 6.4, "centro": [0, 44, -18]},
+      {"id": "launch", "texto": "launch: se agacha, se encienden las botas y a los 0,3 s despega", "tiempos": [0, 0.1, 0.16, 0.22, 0.26, 0.3], "alto": 6.6, "centro": [0, 42, 0]},
+      {"id": "air", "texto": "air: en el aire, en bucle", "tiempos": [0, 0.13, 0.27, 0.4, 0.53, 0.67], "giro": 60, "alto": 6.6, "centro": [0, 43, 0]},
+      {"id": "slam", "texto": "slam: cae con un puño por delante y se levanta", "tiempos": [0, 0.06, 0.13, 0.24, 0.36, 0.48], "alto": 6, "centro": [0, 38, -6]},
+      {"id": "shut", "texto": "shut: los escudos se abren en pared y la cabeza se hunde; en bucle, mientras aguanta", "tiempos": [0, 0.1, 0.2, 0.5, 0.6, 0.8], "giro": 25, "alto": 5.6, "centro": [0, 42, -4]},
+      {"id": "chest", "texto": "chest: abre las compuertas, y el rayo sale del núcleo de 0,6 a 1,6 s", "tiempos": [0.22, 0.4, 0.6, 1.1, 1.66, 1.86], "giro": 25, "alto": 5.8, "centro": [0, 44, -4]}
+    ]
+  },
   "form_rampage": {
     "titulo": "form_rampage: Rampage, la forma del caníbal",
     "propio": true,
