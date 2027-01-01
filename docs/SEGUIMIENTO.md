@@ -8,8 +8,8 @@
 
 | | |
 |---|---|
-| **Recién hecho** | [Golpes que tumban de una vez](DISENO-GOLPES-LETALES.md): las Calamidades, la flor, el pilar y los siete jefes fuertes, y los finales pegan un tercio más (#NUEVO). Antes, [Las 102 skins del autor](blockbench/SKINS.md), miradas y guardadas: los mercaderes y dos caníbales ya salen con la suya (#NUEVO). Antes, [Catorce personas más con su cuerpo](blockbench/GENTE.md#los-veintinueve-nuevos): los cinco enemigos, los ocho de las tramas y el Primero (#NUEVO). Antes, [las Letras de Nen](DISENO-LETRAS.md): se trazan con el ratón y van en un arma, en el suelo o en un pergamino, y los encargos de [Biscuit, Shizuku, Kortopi, Morel y Ging](GUION-INSTRUCTORES.md#cómo-han-quedado-los-cinco-últimos) (#NUEVO). Antes, [Cuatro armas y cinco venenos](DISENO-BLOQUE-GRANDE.md#cómo-han-quedado-las-armas-y-los-venenos) (#NUEVO). Antes, [Las seis formas de raza](blockbench/FORMAS.md) salen con su cuerpo, y el puño del Armazón vuela suelto (#NUEVO). Antes, [Clones](DISENO-BLOQUE-GRANDE.md#4--los-clones) que no se distinguen de ti (#NUEVO). Antes, [los instructores](GUION-INSTRUCTORES.md), a los que se conoce en persona y con misión (#NUEVO). Antes, [Los siete jefes](blockbench/JEFES.md) pelean con su cuerpo, con un gesto por ataque (#NUEVO). Antes, [El Corazón Carmesí](blockbench/CARMESI.md#cómo-están-enganchados), [los seis Guardianes](blockbench/GENTE.md#los-guardianes-de-pórpora) y la [raíz de Kolumflower](blockbench/RENACER.md#la-raíz-que-sale-debajo-de-ti) salen con su cuerpo (#NUEVO). Antes, [Veintiséis Hatsus nuevos](HATSUS-NUEVOS.md), a falta de quien los enseñe, y [renacer de otra manera](DISENO-RENACER.md): recordar un Hatsu o abrirse a un tipo vecino (#366). Antes, [lo que dicen los caníbales](GUION-ORIGEN.md#lo-que-dicen-los-caníbales-): quince frases del autor y los dos primeros con cara (#366). Antes, [Rivales que piensan](DISENO-RIVALES.md): se fijan en lo que haces, también los jefes, y a los jefes se llega progresando (#366). Antes, [Kolumflower delante del trono, PilarDeath y la voz del Palacio](GUION-HISTORIA.md#arco-4--el-palacio): los dos primeros renaceres (#366). Antes, [los doce de la serie](blockbench/GENTE.md#los-doce-de-la-serie) salen en el juego con su cuerpo (#367). Antes, el Corazón Carmesí, los Guardianes y la máquina de la Caldera tienen cuerpo, sin enganchar (#363). Antes, [¿De dónde vengo?](GUION-ORIGEN.md#en-el-juego), la misión que lleva a la aldea de Cruelo, y [la forma de tu raza](DISENO-FORMAS.md) (#364). Antes, [las seis alfas](blockbench/ALFAS.md#cómo-están-enganchadas) pelean con su cuerpo en la caza (#362). Antes, la [colección de bestias y su vínculo](DISENO-FORMA-HIBRIDA.md) (#341). Antes, [Los instructores](archivados/DISENO-INSTRUCTORES.md): qué enseña cada uno, cuánto te falta y una cuarta técnica para ocho, después de quitar los tropiezos del primer día (#361). Antes, [La misma cuenta](archivados/GUION-LA-MISMA-CUENTA.md), la trama de Médico, y una consulta al día (#360). Con ella están las seis. Antes, [Siempre llega antes](archivados/GUION-SIEMPRE-LLEGA-ANTES.md), la trama de Cazador de Tesoros, y una tumba al día (#359). Antes, [El nombre](archivados/GUION-EL-NOMBRE.md), la trama de Forajido, y un golpe al día (#358). Antes, [La voz](archivados/GUION-LA-VOZ.md), la trama de Buscador, y las llamadas de la gente que se pierde (#356). Antes, [La fase que quitaron](archivados/GUION-LA-FASE-QUE-QUITARON.md), la trama de Cazador, con sus siete expedientes, y «¿Qué me falta?» en la Tarjeta (#353). Antes, **[los cuerpos de Kolumflower y PilarDeath](blockbench/RENACER.md), acabados** (#352): su combate ya sale con ellos, y sus gestos nuevos esperan a la escena de la historia. Y [las piernas en el aire y los golpes con Shu](blockbench/LEEME.md#las-piernas-en-el-aire-nen_air) (#351), que el código todavía no usa. Antes, [El cartel en blanco](archivados/GUION-CARTEL-EN-BLANCO.md), la trama de Cazarrecompensas, entera (#350). Antes, [Kolumflower y PilarDeath](DISENO-GIGANTES.md) ya pelean, aún fuera de la historia (#350). Antes, [Las profesiones, y a quien se busca](archivados/DISENO-PROFESIONES.md): cinco grados cada una y los carteles de Cazarrecompensas (#350). Antes, **[Las ocho Calamidades](blockbench/CALAMIDADES.md) salen en su combate** (#347): Hellbell, Brion, Zobae, Pap y Ai, como en la serie; Tizne, Nana y Caribdis, nuestras. Antes, [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](archivados/DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](archivados/DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](archivados/DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](archivados/DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](archivados/DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](archivados/DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](archivados/DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](archivados/DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](archivados/DISENO-ACOMPANANTE.md) y [un mundo que se mueve](archivados/DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](archivados/DISENO-GRUPO.md) y los [elementos que se combinan](archivados/DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](archivados/DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | Por orden del autor (2027-01-01): **[el bloque grande](DISENO-BLOQUE-GRANDE.md)**, con la ficha única, los rivales que piensan, los 24 Hatsus y [el nuevo renacer](DISENO-RENACER.md) ya hechos: ahora, [los instructores](GUION-INSTRUCTORES.md), con su historia, sus encargos y sus misiones, y los nuevos · en Blockbench, por orden del autor (2026-12-31), [los siete jefes](blockbench/JEFES.md): Uvogin, Meruem, Neferpitou, Pouf, Razor, Hisoka e Illumi ya tienen cuerpo (#354) y pelean con él (#NUEVO). En [los encargos](blockbench/ENCARGOS.md) esperan los seis Hatsus de la aldea. [Las seis alfas](blockbench/ALFAS.md) ya tienen cuerpo (#357) y pelean con él en su caza (#362) |
+| **Recién hecho** | [Golpes que tumban de una vez](DISENO-GOLPES-LETALES.md): las Calamidades, la flor, el pilar y los siete jefes fuertes, y los finales pegan un tercio más (#371). Antes, [Las 102 skins del autor](blockbench/SKINS.md), miradas y guardadas: los mercaderes y dos caníbales ya salen con la suya (#371). Antes, [Catorce personas más con su cuerpo](blockbench/GENTE.md#los-veintinueve-nuevos): los cinco enemigos, los ocho de las tramas y el Primero (#371). Antes, [las Letras de Nen](DISENO-LETRAS.md): se trazan con el ratón y van en un arma, en el suelo o en un pergamino, y los encargos de [Biscuit, Shizuku, Kortopi, Morel y Ging](GUION-INSTRUCTORES.md#cómo-han-quedado-los-cinco-últimos) (#371). Antes, [Cuatro armas y cinco venenos](DISENO-BLOQUE-GRANDE.md#cómo-han-quedado-las-armas-y-los-venenos) (#371). Antes, [Las seis formas de raza](blockbench/FORMAS.md) salen con su cuerpo, y el puño del Armazón vuela suelto (#371). Antes, [Clones](DISENO-BLOQUE-GRANDE.md#4--los-clones) que no se distinguen de ti (#371). Antes, [los instructores](GUION-INSTRUCTORES.md), a los que se conoce en persona y con misión (#371). Antes, [Los siete jefes](blockbench/JEFES.md) pelean con su cuerpo, con un gesto por ataque (#371). Antes, [El Corazón Carmesí](blockbench/CARMESI.md#cómo-están-enganchados), [los seis Guardianes](blockbench/GENTE.md#los-guardianes-de-pórpora) y la [raíz de Kolumflower](blockbench/RENACER.md#la-raíz-que-sale-debajo-de-ti) salen con su cuerpo (#371). Antes, [Veintiséis Hatsus nuevos](HATSUS-NUEVOS.md), a falta de quien los enseñe, y [renacer de otra manera](DISENO-RENACER.md): recordar un Hatsu o abrirse a un tipo vecino (#366). Antes, [lo que dicen los caníbales](GUION-ORIGEN.md#lo-que-dicen-los-caníbales-): quince frases del autor y los dos primeros con cara (#366). Antes, [Rivales que piensan](DISENO-RIVALES.md): se fijan en lo que haces, también los jefes, y a los jefes se llega progresando (#366). Antes, [Kolumflower delante del trono, PilarDeath y la voz del Palacio](GUION-HISTORIA.md#arco-4--el-palacio): los dos primeros renaceres (#366). Antes, [los doce de la serie](blockbench/GENTE.md#los-doce-de-la-serie) salen en el juego con su cuerpo (#367). Antes, el Corazón Carmesí, los Guardianes y la máquina de la Caldera tienen cuerpo, sin enganchar (#363). Antes, [¿De dónde vengo?](GUION-ORIGEN.md#en-el-juego), la misión que lleva a la aldea de Cruelo, y [la forma de tu raza](DISENO-FORMAS.md) (#364). Antes, [las seis alfas](blockbench/ALFAS.md#cómo-están-enganchadas) pelean con su cuerpo en la caza (#362). Antes, la [colección de bestias y su vínculo](DISENO-FORMA-HIBRIDA.md) (#341). Antes, [Los instructores](archivados/DISENO-INSTRUCTORES.md): qué enseña cada uno, cuánto te falta y una cuarta técnica para ocho, después de quitar los tropiezos del primer día (#361). Antes, [La misma cuenta](archivados/GUION-LA-MISMA-CUENTA.md), la trama de Médico, y una consulta al día (#360). Con ella están las seis. Antes, [Siempre llega antes](archivados/GUION-SIEMPRE-LLEGA-ANTES.md), la trama de Cazador de Tesoros, y una tumba al día (#359). Antes, [El nombre](archivados/GUION-EL-NOMBRE.md), la trama de Forajido, y un golpe al día (#358). Antes, [La voz](archivados/GUION-LA-VOZ.md), la trama de Buscador, y las llamadas de la gente que se pierde (#356). Antes, [La fase que quitaron](archivados/GUION-LA-FASE-QUE-QUITARON.md), la trama de Cazador, con sus siete expedientes, y «¿Qué me falta?» en la Tarjeta (#353). Antes, **[los cuerpos de Kolumflower y PilarDeath](blockbench/RENACER.md), acabados** (#352): su combate ya sale con ellos, y sus gestos nuevos esperan a la escena de la historia. Y [las piernas en el aire y los golpes con Shu](blockbench/LEEME.md#las-piernas-en-el-aire-nen_air) (#351), que el código todavía no usa. Antes, [El cartel en blanco](archivados/GUION-CARTEL-EN-BLANCO.md), la trama de Cazarrecompensas, entera (#350). Antes, [Kolumflower y PilarDeath](DISENO-GIGANTES.md) ya pelean, aún fuera de la historia (#350). Antes, [Las profesiones, y a quien se busca](archivados/DISENO-PROFESIONES.md): cinco grados cada una y los carteles de Cazarrecompensas (#350). Antes, **[Las ocho Calamidades](blockbench/CALAMIDADES.md) salen en su combate** (#347): Hellbell, Brion, Zobae, Pap y Ai, como en la serie; Tizne, Nana y Caribdis, nuestras. Antes, [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](archivados/DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](archivados/DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](archivados/DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](archivados/DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](archivados/DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](archivados/DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](archivados/DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](archivados/DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](archivados/DISENO-ACOMPANANTE.md) y [un mundo que se mueve](archivados/DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](archivados/DISENO-GRUPO.md) y los [elementos que se combinan](archivados/DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](archivados/DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | Por orden del autor (2027-01-01): **[el bloque grande](DISENO-BLOQUE-GRANDE.md)**, con la ficha única, los rivales que piensan, los 24 Hatsus y [el nuevo renacer](DISENO-RENACER.md) ya hechos: ahora, [los instructores](GUION-INSTRUCTORES.md), con su historia, sus encargos y sus misiones, y los nuevos · en Blockbench, por orden del autor (2026-12-31), [los siete jefes](blockbench/JEFES.md): Uvogin, Meruem, Neferpitou, Pouf, Razor, Hisoka e Illumi ya tienen cuerpo (#354) y pelean con él (#371). En [los encargos](blockbench/ENCARGOS.md) esperan los seis Hatsus de la aldea. [Las seis alfas](blockbench/ALFAS.md) ya tienen cuerpo (#357) y pelean con él en su caza (#362) |
 | **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · [los tres últimos renaceres](GUION-LOS-TRES-ULTIMOS.md), con [las tres familias](PROPUESTA-FAMILIAS.md) dentro: es la siguiente fase del mod · las fases 8 a 11, después de tu origen. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · conectar la transformación al vínculo cuando se retome |
 | **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Lo primero, los nombres y la historia de los cinco enemigos nuevos (DF4) · **[los personajes que esperan nombre o skin](PERSONAJES-PENDIENTES.md)**, que va rellenando él · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar la colección y el vínculo** (TB1–TB3) · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296, T300–T494, T500–T558, T570–T606, T611–T652 y T654–T660 |
 
@@ -565,10 +565,10 @@ Fase 7 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Guion: [`GUION
 | OR4 | Los seis Hatsus de la aldea. El humano ya tiene quien lo enseñe. Falta su [aspecto](blockbench/ENCARGOS.md#los-seis-hatsus-de-la-aldea) | 🔨 | #361 |
 | OR5 | «Tu gente», la cuarta pestaña del carnet | 🔨 | #361 |
 | OR6 | La misión, los diálogos, el medallón y ser jefe | 🔨 | #364 |
-| OR7 | [La forma de cada raza](DISENO-FORMAS.md): las seis, con su código y [su cuerpo](blockbench/FORMAS.md) | 🔀 | #364, #365, #NUEVO |
+| OR7 | [La forma de cada raza](DISENO-FORMAS.md): las seis, con su código y [su cuerpo](blockbench/FORMAS.md) | 🔀 | #364, #365, #371 |
 | OR8 | Las otras cinco aldeas, cada una con su guion | ⬜ | |
 | OR9 | [Lo que dicen los caníbales](GUION-ORIGEN.md#lo-que-dicen-los-caníbales-): las quince frases del autor y dos con cara. Su aldea va en OR8 | 🔨 | #366 |
-| OR10 | [Las skins de las cinco aldeas](blockbench/SKINS.md): las cuarenta de sus papeles y quince oficios, del autor. Dos caníbales ya salen; las demás entran con OR8 | 🔨 | #NUEVO |
+| OR10 | [Las skins de las cinco aldeas](blockbench/SKINS.md): las cuarenta de sus papeles y quince oficios, del autor. Dos caníbales ya salen; las demás entran con OR8 | 🔨 | #371 |
 
 ### Bloque 41 — Las familias y los jefes que vuelven
 
@@ -589,7 +589,7 @@ Lo que pidió el autor el 2027-01-01, pasado al Nen: [`DISENO-BLOQUE-GRANDE.md`]
 | BG-0 | La ficha única de cada técnica | 🔀 | #366 |
 | BG-1 | [Rivales que piensan](DISENO-RIVALES.md), también los jefes de mafia, los instructores y los siete grandes | 🔀 | #366 |
 | BG-2 | [Veinticuatro Hatsus](HATSUS-NUEVOS.md) y sus tutores, también en las Calderas | 🔨 Los Hatsus, 🔀; los tutores, después | #366 |
-| BG-3 | [Clones](DISENO-BLOQUE-GRANDE.md#4--los-clones), [armas y venenos](DISENO-BLOQUE-GRANDE.md#cómo-han-quedado-las-armas-y-los-venenos) y [Letras de Nen](DISENO-LETRAS.md) | 🔀 | #NUEVO |
+| BG-3 | [Clones](DISENO-BLOQUE-GRANDE.md#4--los-clones), [armas y venenos](DISENO-BLOQUE-GRANDE.md#cómo-han-quedado-las-armas-y-los-venenos) y [Letras de Nen](DISENO-LETRAS.md) | 🔀 | #371 |
 | BG-4 | Emperor Time, los linajes y las otras cinco razas | 🎨 Faltan la BG3, la BG4 y los guiones | |
 | BG-5 | Tu vida de Cazador | 🎨 | |
 | BG-6 | Las tres familias, con los tres últimos renaceres | 🎨 | |
@@ -603,7 +603,7 @@ El autor la dejó a mi criterio (2027-01-01): un mod medio difícil, donde saber
 |---|---|---|---|
 | DF-1 | A los jefes se llega progresando: la carta pide ★3 o la isla ganada, y cada jefe tiene un nivel del que no baja | 🔀 | #366 |
 | DF-2 | Los enemigos que salen sueltos, más duros (la curva D), y cinco nuevos. **Pendiente: sus nombres y su lore**, que los pone el autor | 🔀 | #366 |
-| DF-3 | Los jefes finales cuestan de verdad: un golpe letal cada uno, y un tercio más de daño en las guaridas y los gigantes. [Cuáles](DISENO-GOLPES-LETALES.md) | 🔀 | #NUEVO |
+| DF-3 | Los jefes finales cuestan de verdad: un golpe letal cada uno, y un tercio más de daño en las guaridas y los gigantes. [Cuáles](DISENO-GOLPES-LETALES.md) | 🔀 | #371 |
 
 ### Bloque 44 — Renacer de otra manera
 
@@ -613,19 +613,19 @@ Pedido por el autor (2027-01-01): las habilidades natas no convencen. Diseño: [
 |---|---|---|---|
 | RE-1 | Recordar un Hatsu o abrirse a un tipo vecino, en cada renacer | 🔀 | #366 |
 | RE-2 | Señor del elemento, Pulso perfecto e Hilo de vida, [como Hatsus que se aprenden](HATSUS-NUEVOS.md) | 🔀 Sin instructor todavía | #366 |
-| RE-3 | [La historia de los instructores](GUION-INSTRUCTORES.md): quién es cada cual, cómo se cruzan y cómo se les conoce. Confirmada | 🔨 Hechos el motor, los seis primeros encargos y cómo se llega a los demás. Faltan los otros encargos, los mensajes, los ocho asuntos y los doce nuevos | #NUEVO |
-| RE-4 | Siempre hay una misión: al acabar el Examen se sabe a quién ver y cómo, y todo lo que se pueda hacer sale en la lista | 🔀 | #NUEVO |
+| RE-3 | [La historia de los instructores](GUION-INSTRUCTORES.md): quién es cada cual, cómo se cruzan y cómo se les conoce. Confirmada | 🔨 Hechos el motor, los seis primeros encargos y cómo se llega a los demás. Faltan los otros encargos, los mensajes, los ocho asuntos y los doce nuevos | #371 |
+| RE-4 | Siempre hay una misión: al acabar el Examen se sabe a quién ver y cómo, y todo lo que se pueda hacer sale en la lista | 🔀 | #371 |
 
 ### En paralelo
 
 | Código | Qué | Estado |
 |---|---|---|
-| E1 | Modelos del [Corazón Carmesí](blockbench/CARMESI.md): hechos los cuerpos del Corazón Escarlata, la Arteria, la Vena, Polo el Carmesí, el Forzado y los dos rasos (#363), [enganchados](blockbench/CARMESI.md#cómo-están-enganchados) a sus capítulos (#NUEVO), con el visto bueno del autor. Sin jugar | 🔀 |
+| E1 | Modelos del [Corazón Carmesí](blockbench/CARMESI.md): hechos los cuerpos del Corazón Escarlata, la Arteria, la Vena, Polo el Carmesí, el Forzado y los dos rasos (#363), [enganchados](blockbench/CARMESI.md#cómo-están-enganchados) a sus capítulos (#371), con el visto bueno del autor. Sin jugar | 🔀 |
 | E2 | Modelo del Primero | ⬜ Antes, bocetos: lo elige el autor |
 | E3 | 9 bestias de Nen | 🔀 Las 9, en `main`: el Pegaso (#333) y el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra, el Kraken, el Fénix y el Bloop (#344). Sin jugar todavía. No se eligen al renacer hasta que lo diga el autor |
 | E3b | Las ocho [Calamidades](blockbench/CALAMIDADES.md) | 🔀 #347. Las ocho, en su combate. Sin jugar |
-| E4 | Modelos de los [Guardianes](blockbench/GENTE.md): hechos los seis cuerpos (#363) y enganchados (#NUEVO), con el visto bueno del autor. Sin jugar | 🔀 |
-| E5 | Modelos de los [7 jefes](blockbench/JEFES.md): hechos los cuerpos (#354) y enganchados a sus combates (#NUEVO), con el visto bueno del autor. Sin jugar | 🔀 |
+| E4 | Modelos de los [Guardianes](blockbench/GENTE.md): hechos los seis cuerpos (#363) y enganchados (#371), con el visto bueno del autor. Sin jugar | 🔀 |
+| E5 | Modelos de los [7 jefes](blockbench/JEFES.md): hechos los cuerpos (#354) y enganchados a sus combates (#371), con el visto bueno del autor. Sin jugar | 🔀 |
 | E6 | [Los doce de la serie](blockbench/GENTE.md#los-doce-de-la-serie): hechos los cuerpos (#363) y enganchados (#367), con el visto bueno del autor. Sin jugar | 🔀 |
 | E9 | [La máquina que vigila la Caldera apagada](blockbench/CALDERA.md): hecho el cuerpo, sin enganchar | 🔨 |
 | E7 | Los 16 objetos que abren una interfaz o se empuñan, en 3D en la mano ([receta](blockbench/RECETA-OBJETOS.md)) | 🔀 #337, en `main` |
@@ -1211,12 +1211,12 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T557 | Volver en el aire | #364 | 🔀 | Que te peguen volando: bajas despacio, sin hacerte daño |
 | T558 | Armazón y Rampage | #364 | 🔀 | `/hxh raza forma armazon` y `rampage`. Cómo pelean |
 | T560 | Los doce de la serie, con su cuerpo | #367 | 🔀 | `/summon myhunterxh:gon` y los demás. ¿Se reconoce a cada uno de lejos? ¿Patinan al andar? ¿Killua tiene aún demasiado pelo? Una lección y un duelo con uno, y una llamada: ¿se les ve bien la cara? |
-| T561 | El cuervo, con su cuerpo | #365, #NUEVO | 🔀 | Posado, a saltitos, subiendo, planeando, graznando en el suelo y volando, y al posarse. ¿Se ve vivo? ¿Patinan los pies? |
-| T562 | Rampage, con su cuerpo | #365, #NUEVO | 🔀 | De pie, andando, corriendo, trepando, y cada golpe. ¿De lejos es una araña y de cerca un monstruo? ¿Llega la garra a quien le duele? |
-| T563 | El Armazón, con su cuerpo | #365, #NUEVO | 🔀 | Andando, corriendo, los dos puñetazos, el puño que se va y vuelve, el salto, la caída, el rayo y cerrado. ¿Pesa? ¿Sale el rayo del pecho? |
-| T564 | El lobo, con su cuerpo | #365, #NUEVO | 🔀 | Andando, corriendo, saltando, olfateando y aullando, y con alguien encima. ¿Se confunde con el lobo hueco? ¿Va cómodo quien monta? |
-| T565 | La orca, con su cuerpo | #365, #NUEVO | 🔀 | Nadando, a toda velocidad, saltando fuera del agua y en tierra, y con alguien encima. ¿Da gusto el salto? |
-| T566 | El murciélago, con su cuerpo | #365, #NUEVO | 🔀 | Colgado, volando, en el suelo y lanzando el eco. ¿Se le ve la cara de noche? ¿Estorba volando por una cueva? |
+| T561 | El cuervo, con su cuerpo | #365, #371 | 🔀 | Posado, a saltitos, subiendo, planeando, graznando en el suelo y volando, y al posarse. ¿Se ve vivo? ¿Patinan los pies? |
+| T562 | Rampage, con su cuerpo | #365, #371 | 🔀 | De pie, andando, corriendo, trepando, y cada golpe. ¿De lejos es una araña y de cerca un monstruo? ¿Llega la garra a quien le duele? |
+| T563 | El Armazón, con su cuerpo | #365, #371 | 🔀 | Andando, corriendo, los dos puñetazos, el puño que se va y vuelve, el salto, la caída, el rayo y cerrado. ¿Pesa? ¿Sale el rayo del pecho? |
+| T564 | El lobo, con su cuerpo | #365, #371 | 🔀 | Andando, corriendo, saltando, olfateando y aullando, y con alguien encima. ¿Se confunde con el lobo hueco? ¿Va cómodo quien monta? |
+| T565 | La orca, con su cuerpo | #365, #371 | 🔀 | Nadando, a toda velocidad, saltando fuera del agua y en tierra, y con alguien encima. ¿Da gusto el salto? |
+| T566 | El murciélago, con su cuerpo | #365, #371 | 🔀 | Colgado, volando, en el suelo y lanzando el eco. ¿Se le ve la cara de noche? ¿Estorba volando por una cueva? |
 | T570 | La carta de Illumi, demasiado pronto | #366 | 🔀 | Fabrícala con ★1 y mírala en el Libro: el botón dice qué falta, y la carta no se gasta |
 | T571 | Te cortan la carga | #366 | 🔀 | En supervivencia, como las cinco que siguen. Carga delante de un Matón a nivel 62, o de un Mercenario. ¿Se ve venir con tiempo? **¿Molesta o da juego?** |
 | T572 | Contestan con la suya | #366 | 🔀 | `/hxh costumbre choca` mirando a un Cazador de Élite. ¿Se entiende que puedes soltar y chocar? |
@@ -1248,68 +1248,68 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T598 | Cinco corazones | #366 | 🔀 | `five_hearts`, contra alguien con Nen de nivel 20 o más. **¿Es demasiado levantarse al morir?** |
 | T599 | Los tres que eran natas | #366 | 🔀 | `element_lord`, `perfect_pulse` y `life_thread`. ¿Se ve el latido? ¿Se nota el elemento prestado? |
 | T600 | El arma con voluntad | #366 | 🔀 | `/give @s myhunterxh:willful_blade`. ¿Dan ganas de ganártela? |
-| T601 | Los siete jefes, con su cuerpo | #NUEVO | 🔀 | `/greedisland fight <jefe>`. ¿Se reconoce a cada uno de lejos? ¿Pelean como en la serie? |
-| T602 | Leer el aviso en el cuerpo | #NUEVO | 🔀 | ¿Se sabe qué ataque viene sin mirar el suelo? ¿Alguno pega antes o después de lo que dice su gesto? |
-| T603 | Engaños y posturas | #NUEVO | 🔀 | El amago de Hisoka, Illumi escondido mirándolo con Gyo, el peloteo de Razor y Neferpitou en la última fase |
-| T604 | Vencerlos | #NUEVO | 🔀 | ¿Queda bien que hinquen la rodilla y se queden ahí? ¿Da tiempo a verlo? |
-| T605 | Los siete fuera de la arena | #NUEVO | 🔀 | Una lección, un duelo y una llamada con Hisoka o Illumi. ¿Patinan al andar? ¿Se les ve bien la cara? |
-| T606 | Con `visuals_3d` apagado | #NUEVO | 🔀 | Un combate entero: tiene que verse como antes |
-| T611 | El Corazón Escarlata con su cuerpo | #NUEVO | 🔀 | El capítulo 10. ¿Se ve de lejos si tiene los nodos abiertos o cerrados? ¿Se entiende cuándo pegarle? |
-| T612 | La Arteria y el apagón | #NUEVO | 🔀 | El capítulo 8. ¿Se la ve chasquear los dedos, o lo tapa la oscuridad? |
-| T613 | La Vena | #NUEVO | 🔀 | El capítulo 6. ¿Se nota que va a salir? Mira si patina agachada: es la decisión V1 |
-| T614 | Polo el Carmesí y el Forzado | #NUEVO | 🔀 | Los capítulos 7 y 3. ¿Se nota que le duele cada máquina? ¿Y que al Forzado le revienta el brazo? |
-| T615 | Caer de rodillas | #NUEVO | 🔀 | Vence a cualquiera de los cinco. ¿Da tiempo a su última frase? ¿Se queda demasiado? |
-| T616 | Los Guardianes y los rasos | #NUEVO | 🔀 | La avenida del Palacio, `/hxh isla palacio`, y cualquier Púrpura. ¿Impresionan? ¿El disparo sale de la mano? |
-| T617 | La raíz de Kolumflower | #NUEVO | 🔀 | `/hxh gigante kolumflower`. ¿Sale a la vez que el golpe? ¿Estorba para ver? |
-| T618 | Del Examen al primer Hatsu | #NUEVO | 🔀 | Partida nueva, sin mirar ninguna guía. **¿Sabes en todo momento qué hacer y a dónde ir?** |
-| T619 | Gon y el pez | #NUEVO | 🔀 | `/hxh instructor gon`. Agáchate a su lado. ¿El tirón aparta lo justo? |
-| T620 | Killua y la chocolatina | #NUEVO | 🔀 | `/hxh instructor killua`. ¿Se ve cuándo mira a otro lado? ¿Da tiempo? |
-| T621 | La cola de Leorio | #NUEVO | 🔀 | `/hxh instructor leorio`. Con lo que dicen los cuatro, ¿se saca quién llegó antes? |
-| T622 | El secreto de Kurapika | #NUEVO | 🔀 | `/hxh instructor kurapika`. Chívate a uno y mira qué pasa |
-| T623 | Illumi, detrás de ti | #NUEVO | 🔀 | `/hxh instructor illumi` y no le pagues. Después, `/hxh instructor deuda`. ¿Asusta? |
-| T624 | El jardín de Pairo | #NUEVO | 🔀 | `/hxh instructor pairo`, con sonido. **¿Se puede ir de oído?** |
-| T625 | Ir a ver a alguien | #NUEVO | 🔀 | Con vínculo de Trato, que alguien te hable de otra persona. La misión, ¿se entiende que es si quieres? |
-| T626 | El Doble Falso | #NUEVO | 🔀 | `fake_double`, con alguien encima. **¿Sabrías decir cuál eres desde fuera?** ¿Se nota el cambio de sitio? |
-| T627 | El Clon de Humo | #NUEVO | 🔀 | `smoke_clone`. ¿Te pierdes entre ellos? ¿Estorban para ver? |
-| T628 | Lanzar los cuatro | #NUEVO | 🔀 | Con los de humo fuera, agáchate y púlsalo; después, una Bola de Nen cargada. ¿Merece lo que cuesta? |
-| T629 | Los clones de otra persona | #NUEVO | 🔀 | En un servidor. Sin Gyo no se tiene que saber cuál es. Con Gyo, sí |
-| T630 | La guadaña de guerra | #NUEVO | 🔀 | Con Shu, a varios a la vez. ¿Se nota que sangran? ¿Es demasiado lenta? |
-| T631 | La guardia de la katana | #NUEVO | 🔀 | Clic derecho justo antes del golpe. **¿Medio segundo es justo, fácil o imposible?** |
-| T632 | El corte que vuela | #NUEVO | 🔀 | Después de parar, un golpe al aire hacia alguien lejos. ¿Se ve bien? |
-| T633 | La cadena | #NUEVO | 🔀 | Engancha a un enemigo y a un jefe. ¿Cae a una distancia buena para pegar? |
-| T634 | Desarmar | #NUEVO | 🔀 | Agachado y clic derecho, a uno con arma. ¿Merece la espera? |
-| T635 | El abanico | #NUEVO | 🔀 | Salta de una montaña con él abierto, y prueba a devolver flechas |
-| T636 | Untar un arma | #NUEVO | 🔀 | Frasco en una mano y arma en la otra, y también desde la mochila. ¿Se entiende a la primera? |
-| T637 | Los cinco venenos | #NUEVO | 🔀 | Uno a uno, con un cazador con Nen. **¿Alguno hace la pelea demasiado fácil?** |
-| T638 | El ritual, con la guadaña | #NUEVO | 🔀 | `blood_rite`. Con espada ya no tiene que valer |
-| T639 | Las armas en la mano | #NUEVO | 🔀 | La katana en guardia y el abanico abierto, por tus ojos. De momento son planas |
-| T640 | Trazar una letra | #NUEVO | 🔀 | `/hxh letra`, y clic derecho. **¿Cuánto sacas a la primera, y a la quinta?** Lo fácil que es con un ratón de verdad no se puede medir en la CI |
-| T641 | La de Técnica, con ocho trazos | #NUEVO | 🔀 | ¿Da tiempo? ¿Se entiende por dónde va cada trazo? |
-| T642 | Un talismán en el arma | #NUEVO | 🔀 | `/hxh letra todas`. ¿Se nota cada uno? ¿Se ve en la barra cuántos golpes quedan? |
-| T643 | Marcar y pegar con el puño | #NUEVO | 🔀 | Marca con la espada, guárdala y da un puñetazo cargado. ¿Apetece hacerlo, o estorba cambiar de mano? |
-| T644 | Una trampa | #NUEVO | 🔀 | `/hxh letra trampa`, y que la pise alguien. ¿Se lee la letra en el suelo? ¿Molesta con varias puestas? |
-| T645 | Una trampa con In | #NUEVO | 🔀 | `/hxh letra escondida`. En un servidor: sin Gyo la otra persona no la tiene que ver, y con Gyo sí |
-| T646 | Mover un cofre | #NUEVO | 🔀 | El pergamino de guardar, con un cofre doble lleno y con otro a medio llenar. **Cuenta lo que había antes y después** |
-| T647 | Un Hatsu escrito | #NUEVO | 🔀 | Escribe uno, dáselo a alguien y que lo lance. ¿Merece la pena? ¿Medio minuto entre uno y otro es mucho? |
-| T648 | Quién manda en el dojo | #NUEVO | 🔀 | `/hxh instructor biscuit`, o en un dojo de verdad. **¿Lo ves antes de que te lo digan?** |
-| T649 | Presentarse a Shizuku | #NUEVO | 🔀 | `/hxh instructor shizuku`, y duerme entre una y otra. ¿Hace gracia, o cansa volver? |
-| T650 | La vasija de verdad | #NUEVO | 🔀 | `/hxh instructor kortopi`, con Gyo y sin él. Sin Gyo, **¿se nota cuáles tiemblan?** |
-| T651 | La noche en el faro | #NUEVO | 🔀 | `/hxh instructor morel`, de noche. Son cinco minutos: **¿se hace largo?** Después, en un faro de verdad |
-| T652 | Las notas de Ging | #NUEVO | 🔀 | En su torre. ¿Se ve el humo desde lejos? ¿Te pierdes? |
+| T601 | Los siete jefes, con su cuerpo | #371 | 🔀 | `/greedisland fight <jefe>`. ¿Se reconoce a cada uno de lejos? ¿Pelean como en la serie? |
+| T602 | Leer el aviso en el cuerpo | #371 | 🔀 | ¿Se sabe qué ataque viene sin mirar el suelo? ¿Alguno pega antes o después de lo que dice su gesto? |
+| T603 | Engaños y posturas | #371 | 🔀 | El amago de Hisoka, Illumi escondido mirándolo con Gyo, el peloteo de Razor y Neferpitou en la última fase |
+| T604 | Vencerlos | #371 | 🔀 | ¿Queda bien que hinquen la rodilla y se queden ahí? ¿Da tiempo a verlo? |
+| T605 | Los siete fuera de la arena | #371 | 🔀 | Una lección, un duelo y una llamada con Hisoka o Illumi. ¿Patinan al andar? ¿Se les ve bien la cara? |
+| T606 | Con `visuals_3d` apagado | #371 | 🔀 | Un combate entero: tiene que verse como antes |
+| T611 | El Corazón Escarlata con su cuerpo | #371 | 🔀 | El capítulo 10. ¿Se ve de lejos si tiene los nodos abiertos o cerrados? ¿Se entiende cuándo pegarle? |
+| T612 | La Arteria y el apagón | #371 | 🔀 | El capítulo 8. ¿Se la ve chasquear los dedos, o lo tapa la oscuridad? |
+| T613 | La Vena | #371 | 🔀 | El capítulo 6. ¿Se nota que va a salir? Mira si patina agachada: es la decisión V1 |
+| T614 | Polo el Carmesí y el Forzado | #371 | 🔀 | Los capítulos 7 y 3. ¿Se nota que le duele cada máquina? ¿Y que al Forzado le revienta el brazo? |
+| T615 | Caer de rodillas | #371 | 🔀 | Vence a cualquiera de los cinco. ¿Da tiempo a su última frase? ¿Se queda demasiado? |
+| T616 | Los Guardianes y los rasos | #371 | 🔀 | La avenida del Palacio, `/hxh isla palacio`, y cualquier Púrpura. ¿Impresionan? ¿El disparo sale de la mano? |
+| T617 | La raíz de Kolumflower | #371 | 🔀 | `/hxh gigante kolumflower`. ¿Sale a la vez que el golpe? ¿Estorba para ver? |
+| T618 | Del Examen al primer Hatsu | #371 | 🔀 | Partida nueva, sin mirar ninguna guía. **¿Sabes en todo momento qué hacer y a dónde ir?** |
+| T619 | Gon y el pez | #371 | 🔀 | `/hxh instructor gon`. Agáchate a su lado. ¿El tirón aparta lo justo? |
+| T620 | Killua y la chocolatina | #371 | 🔀 | `/hxh instructor killua`. ¿Se ve cuándo mira a otro lado? ¿Da tiempo? |
+| T621 | La cola de Leorio | #371 | 🔀 | `/hxh instructor leorio`. Con lo que dicen los cuatro, ¿se saca quién llegó antes? |
+| T622 | El secreto de Kurapika | #371 | 🔀 | `/hxh instructor kurapika`. Chívate a uno y mira qué pasa |
+| T623 | Illumi, detrás de ti | #371 | 🔀 | `/hxh instructor illumi` y no le pagues. Después, `/hxh instructor deuda`. ¿Asusta? |
+| T624 | El jardín de Pairo | #371 | 🔀 | `/hxh instructor pairo`, con sonido. **¿Se puede ir de oído?** |
+| T625 | Ir a ver a alguien | #371 | 🔀 | Con vínculo de Trato, que alguien te hable de otra persona. La misión, ¿se entiende que es si quieres? |
+| T626 | El Doble Falso | #371 | 🔀 | `fake_double`, con alguien encima. **¿Sabrías decir cuál eres desde fuera?** ¿Se nota el cambio de sitio? |
+| T627 | El Clon de Humo | #371 | 🔀 | `smoke_clone`. ¿Te pierdes entre ellos? ¿Estorban para ver? |
+| T628 | Lanzar los cuatro | #371 | 🔀 | Con los de humo fuera, agáchate y púlsalo; después, una Bola de Nen cargada. ¿Merece lo que cuesta? |
+| T629 | Los clones de otra persona | #371 | 🔀 | En un servidor. Sin Gyo no se tiene que saber cuál es. Con Gyo, sí |
+| T630 | La guadaña de guerra | #371 | 🔀 | Con Shu, a varios a la vez. ¿Se nota que sangran? ¿Es demasiado lenta? |
+| T631 | La guardia de la katana | #371 | 🔀 | Clic derecho justo antes del golpe. **¿Medio segundo es justo, fácil o imposible?** |
+| T632 | El corte que vuela | #371 | 🔀 | Después de parar, un golpe al aire hacia alguien lejos. ¿Se ve bien? |
+| T633 | La cadena | #371 | 🔀 | Engancha a un enemigo y a un jefe. ¿Cae a una distancia buena para pegar? |
+| T634 | Desarmar | #371 | 🔀 | Agachado y clic derecho, a uno con arma. ¿Merece la espera? |
+| T635 | El abanico | #371 | 🔀 | Salta de una montaña con él abierto, y prueba a devolver flechas |
+| T636 | Untar un arma | #371 | 🔀 | Frasco en una mano y arma en la otra, y también desde la mochila. ¿Se entiende a la primera? |
+| T637 | Los cinco venenos | #371 | 🔀 | Uno a uno, con un cazador con Nen. **¿Alguno hace la pelea demasiado fácil?** |
+| T638 | El ritual, con la guadaña | #371 | 🔀 | `blood_rite`. Con espada ya no tiene que valer |
+| T639 | Las armas en la mano | #371 | 🔀 | La katana en guardia y el abanico abierto, por tus ojos. De momento son planas |
+| T640 | Trazar una letra | #371 | 🔀 | `/hxh letra`, y clic derecho. **¿Cuánto sacas a la primera, y a la quinta?** Lo fácil que es con un ratón de verdad no se puede medir en la CI |
+| T641 | La de Técnica, con ocho trazos | #371 | 🔀 | ¿Da tiempo? ¿Se entiende por dónde va cada trazo? |
+| T642 | Un talismán en el arma | #371 | 🔀 | `/hxh letra todas`. ¿Se nota cada uno? ¿Se ve en la barra cuántos golpes quedan? |
+| T643 | Marcar y pegar con el puño | #371 | 🔀 | Marca con la espada, guárdala y da un puñetazo cargado. ¿Apetece hacerlo, o estorba cambiar de mano? |
+| T644 | Una trampa | #371 | 🔀 | `/hxh letra trampa`, y que la pise alguien. ¿Se lee la letra en el suelo? ¿Molesta con varias puestas? |
+| T645 | Una trampa con In | #371 | 🔀 | `/hxh letra escondida`. En un servidor: sin Gyo la otra persona no la tiene que ver, y con Gyo sí |
+| T646 | Mover un cofre | #371 | 🔀 | El pergamino de guardar, con un cofre doble lleno y con otro a medio llenar. **Cuenta lo que había antes y después** |
+| T647 | Un Hatsu escrito | #371 | 🔀 | Escribe uno, dáselo a alguien y que lo lance. ¿Merece la pena? ¿Medio minuto entre uno y otro es mucho? |
+| T648 | Quién manda en el dojo | #371 | 🔀 | `/hxh instructor biscuit`, o en un dojo de verdad. **¿Lo ves antes de que te lo digan?** |
+| T649 | Presentarse a Shizuku | #371 | 🔀 | `/hxh instructor shizuku`, y duerme entre una y otra. ¿Hace gracia, o cansa volver? |
+| T650 | La vasija de verdad | #371 | 🔀 | `/hxh instructor kortopi`, con Gyo y sin él. Sin Gyo, **¿se nota cuáles tiemblan?** |
+| T651 | La noche en el faro | #371 | 🔀 | `/hxh instructor morel`, de noche. Son cinco minutos: **¿se hace largo?** Después, en un faro de verdad |
+| T652 | Las notas de Ging | #371 | 🔀 | En su torre. ¿Se ve el humo desde lejos? ¿Te pierdes? |
 | T653 | Los instructores nuevos, con su cuerpo | #368 | 🎨 | Habla con cada uno y da una lección. ¿Se les reconoce de lejos? ¿Se parecen Machi y Quilate? |
-| T654 | Yango Sergon, Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto, con su cuerpo | #NUEVO | 🔀 | Pelea con cada uno. ¿Se sabe cuál es antes de que pegue? |
-| T655 | La gente de las tramas, con su cuerpo | #NUEVO | 🔀 | Pasa por sus escenas. Los maestros de las aldeas saldrán con ellas. ¿Encajan con cómo hablan? ¿Flota bien Luna Fall? |
-| T656 | El Primero, con su cuerpo | #NUEVO | 🔀 | El Palacio de la tercera vida. ¿Impone sentado? |
-| T657 | Los mercaderes y los caníbales, con su cara | #NUEVO | 🔀 | Un Comerciante Ambulante, la plaza del Mercado de Naipe y `/hxh aldea gente canibal`. ¿Se distingue de lejos quién vende qué? ¿Te molesta que Naipe lleve la misma que la mercadera? |
-| T658 | El golpe letal de cada Calamidad | #NUEVO | 🔀 | `/hxh expedicion <distrito> guarida`. Sale a mitad y cerca del final. ¿Se entiende a la primera qué hay que hacer? ¿Da tiempo? La de Caribdis miente: ¿es justo? |
-| T659 | El de la flor y el del pilar | #NUEVO | 🔀 | `/hxh gigante kolumflower` y `pilardeath`. Justo después de rugir. ¿Te atreves a pegarle a la flor con la boca abierta? |
-| T660 | El de los siete, en Pórpora | #NUEVO | 🔀 | Desde su segunda fase, cada 35 segundos. ¿Se distingue del mismo ataque cuando no mata? ¿Razor cuesta ya como los demás? |
+| T654 | Yango Sergon, Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto, con su cuerpo | #371 | 🔀 | Pelea con cada uno. ¿Se sabe cuál es antes de que pegue? |
+| T655 | La gente de las tramas, con su cuerpo | #371 | 🔀 | Pasa por sus escenas. Los maestros de las aldeas saldrán con ellas. ¿Encajan con cómo hablan? ¿Flota bien Luna Fall? |
+| T656 | El Primero, con su cuerpo | #371 | 🔀 | El Palacio de la tercera vida. ¿Impone sentado? |
+| T657 | Los mercaderes y los caníbales, con su cara | #371 | 🔀 | Un Comerciante Ambulante, la plaza del Mercado de Naipe y `/hxh aldea gente canibal`. ¿Se distingue de lejos quién vende qué? ¿Te molesta que Naipe lleve la misma que la mercadera? |
+| T658 | El golpe letal de cada Calamidad | #371 | 🔀 | `/hxh expedicion <distrito> guarida`. Sale a mitad y cerca del final. ¿Se entiende a la primera qué hay que hacer? ¿Da tiempo? La de Caribdis miente: ¿es justo? |
+| T659 | El de la flor y el del pilar | #371 | 🔀 | `/hxh gigante kolumflower` y `pilardeath`. Justo después de rugir. ¿Te atreves a pegarle a la flor con la boca abierta? |
+| T660 | El de los siete, en Pórpora | #371 | 🔀 | Desde su segunda fase, cada 35 segundos. ¿Se distingue del mismo ataque cuando no mata? ¿Razor cuesta ya como los demás? |
 
 ---
 
 ## Diario
 
-### 2027-01-01 — Golpes que tumban de una vez (#NUEVO)
+### 2027-01-01 — Golpes que tumban de una vez (#371)
 
 - **Pedido por el autor:** que los jefes finales tengan algo que mate de un golpe, para que haya que estar atento, y que cuesten de verdad. Los de las cartas, la primera vez, un término medio.
 - **Diecisiete, y ninguno igual:** [la tabla](DISENO-GOLPES-LETALES.md). Las Calamidades, dos en cada combate y cuatro despiertas; los gigantes, al rugir y cada pocos movimientos; los siete, solo en su versión fuerte.
@@ -1317,7 +1317,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Además,** las guaridas y los gigantes quitan un tercio más, y Razor ataca más a menudo.
 - **Falta:** que lo compile y lo juegue la CI, las fotos, volver a medir las tablas de las guaridas y de los gigantes, y un gesto propio para cada Calamidad en Blockbench. Sin probar en juego: T658 a T660.
 
-### 2027-01-01 — Las skins del autor, repasadas (#NUEVO)
+### 2027-01-01 — Las skins del autor, repasadas (#371)
 
 - **Pedido por el autor:** mirar los nueve archivos que mandó, repartir lo que se pueda y decirle qué falta.
 - **Qué son:** 102 distintas. Cuarenta de las cinco aldeas, con los papeles que esperaban; quince oficios de esas aldeas; veinticuatro de las tres familias; veinte del Cártel Ámbar, y tres mercaderes. Valen todas.
@@ -1328,14 +1328,14 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Para la próxima:** `revisar.py` dice si una skin vale y quién comparte dibujo en el juego.
 - **Sin probar en juego:** T657.
 
-### 2027-01-01 — Catorce de los veintinueve, en el juego (#NUEVO)
+### 2027-01-01 — Catorce de los veintinueve, en el juego (#371)
 
 - **Salen los que ya existían:** los cinco enemigos nuevos, los ocho de las tramas y el Primero. Los once instructores y los cuatro maestros esperan a existir, y están apuntados en `esperan.json`.
 - **Dos flotan:** Luna Fall y el Primero. Lo dice `NpcBody.floats()`, y `BodyTests` no les mide el paso.
 - **Para que no se pisen:** los generadores de skins ya no escriben encima de una del autor.
 - **Falta:** las fotos `gente-enemigos-*` y `gente-trama-*`, y verlos jugando (T654 a T656). El combate del Primero, con `alzarse` y `palma`, es de la fase siguiente.
 
-### 2027-01-01 — Cinco encargos más, cada uno en su casa (#NUEVO)
+### 2027-01-01 — Cinco encargos más, cada uno en su casa (#371)
 
 - **Lo que ya decía el [guion](GUION-INSTRUCTORES.md#cómo-han-quedado-los-cinco-últimos):** Biscuit en el dojo, Shizuku en una ruina, Kortopi en la pirámide, Morel en el faro y Ging, que no está en su torre. Ya son once de dieciocho. Los otros siete piden lo de antes.
 - **Nada se queda parado:** si en Morel amanece, se acaba otra noche; lo de Shizuku no se pierde por ir a ver a otro; y a Ging, las misiones te ponen la brújula si te pierdes.
@@ -1343,7 +1343,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Detalles míos, 🟨:** en la tabla del guion. Las frases siguen siendo de relleno (IN8).
 - **Falta:** las fotos `encargo-*` y probarlos (T648 a T652). Después, los mensajes, los ocho asuntos y los doce instructores nuevos.
 
-### 2027-01-01 — Letras de Nen (#NUEVO)
+### 2027-01-01 — Letras de Nen (#371)
 
 - **Las letras del [bloque grande](DISENO-BLOQUE-GRANDE.md#5--armas-y-letras-de-nen), como las pidió el autor:** se trazan con el ratón, se aprenden una vez y después se copian. Van en un arma, en el suelo o en un pergamino. [Cómo son](DISENO-LETRAS.md).
 - **La nota la pone el servidor,** que repite el trazo como en los minijuegos de la caza.
@@ -1351,7 +1351,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Decisiones mías, por confirmar:** LE1 a LE3, en [`DECISIONES.md`](DECISIONES.md#5-sueltas). Los números salen de seguir el código; los mide `LetterTests`.
 - **Falta:** mirar las líneas `LETRA` y `PERGAMINO` y las fotos `gui-letras*` y `letras-*` de la CI, y jugarlo (T640 a T647). El pincel se ve en la mano con su dibujo plano: no tiene modelo de Blockbench.
 
-### 2027-01-01 — Cuatro armas y cinco venenos (#NUEVO)
+### 2027-01-01 — Cuatro armas y cinco venenos (#371)
 
 - **Del [bloque grande](DISENO-BLOQUE-GRANDE.md#5--armas-y-letras-de-nen), como lo pidió el autor:** cada arma hace lo suyo con el Shu puesto, y los venenos van por tipos, para añadir uno con una línea.
 - **El puño sigue mandando:** el techo de las armas es una espada de diamante, y el Ko no lleva ni sangre ni veneno. Los números, en [`BALANCE.md`](../BALANCE.md) §43.
@@ -1360,7 +1360,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Para reutilizar:** la lámina de iconos de objetos (`art_templates/items/iconos.py`) y cómo se añade un arma o un veneno ([`AMPLIAR-EL-MOD.md`](AMPLIAR-EL-MOD.md#8-un-arma-o-un-veneno)).
 - **Falta:** los cuatro modelos en la mano ([encargo](blockbench/ENCARGOS.md#las-cuatro-armas)), las fotos `armas-*` y probarlas (T630 a T639).
 
-### 2027-01-01 — Las seis formas de raza, en el juego (#NUEVO)
+### 2027-01-01 — Las seis formas de raza, en el juego (#371)
 
 - **Pedido por el autor:** enganchar ya lo que está en `main`.
 - **Hecho:** el cuervo, el murciélago, la orca, el lobo, el Armazón y Rampage llevan su cuerpo de Blockbench, con sus gestos. Fuera los animales de Minecraft prestados.
@@ -1371,7 +1371,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Jugando solo se consigue el cuervo:** el medallón lo da cada aldea, y las otras cinco esperan su guion. Con `/hxh raza forma <cuál>` salen todas.
 - **Sin probar en juego:** T561 a T566. Fotos de la CI: `forma-*`.
 
-### 2027-01-01 — Clones que no se distinguen de ti (#NUEVO)
+### 2027-01-01 — Clones que no se distinguen de ti (#371)
 
 - **El tercer paso del [bloque grande](DISENO-BLOQUE-GRANDE.md#4--los-clones), como lo pidió el autor:** copian tu gesto, llevan tu aspecto y tu aura, te cambias por uno y, en su mejor forma, lanzan todos.
 - **No tienen dibujo propio:** se dibuja otra vez a quien los hace, donde está cada uno. Lo que se le añada mañana a un jugador lo llevarán también.
@@ -1379,7 +1379,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Números míos, por ajustar jugando:** cuánto duran, cuánto aguantan, lo que cuesta que lancen todos.
 - **Falta:** las fotos `clones-*` y `red-clones*`, y probarlos (T626 a T629). Después, armas y letras.
 
-### 2027-01-01 — A los instructores se les conoce en persona (#NUEVO)
+### 2027-01-01 — A los instructores se les conoce en persona (#371)
 
 - **Del Examen al primer Hatsu, siempre hay una misión:** coge la llamada de Gon, ve a ver a quien es de tu tipo, haz lo que te pida, aprende y lánzalo.
 - **Los seis primeros encargos,** cerca de un Puesto: el pez, la chocolatina, la cola, el secreto, los Jenny y las campanillas. Fallar no cuesta nada, y cada vez es un poco más fácil.
@@ -1388,7 +1388,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Las frases son de relleno** hasta que el autor diga otra cosa (IN8).
 - **Quien ya conocía a alguien no pierde nada.**
 
-### 2027-01-01 — Los siete jefes, con su cuerpo (#NUEVO)
+### 2027-01-01 — Los siete jefes, con su cuerpo (#371)
 
 - **Pedido por el autor:** enganchar lo que faltaba de lo que ya está en `main`, con su visto bueno.
 - **Hecho:** los [siete](blockbench/JEFES.md) llevan su cuerpo en todos los sitios donde salen, y cada ataque se hace con su aviso y su golpe. Un aviso con prisa va más rápido, nunca cortado. Al perder se quedan de rodillas hasta que se sale de la arena.
@@ -1397,7 +1397,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Para reutilizar:** otro jefe se engancha con una línea en `entity/NpcBody`, y lo que tenga de suyo se declara en su kit ([cómo](blockbench/JEFES.md#cómo-piden-sus-gestos)). `BossBodyTests` dice qué gesto falta o sobra.
 - **Sin probar en juego:** T601 a T606. Las fotos de la CI, `jefes-*`, están por ver.
 
-### 2027-01-01 — El Corazón Carmesí, los Guardianes y la raíz, en el juego (#NUEVO)
+### 2027-01-01 — El Corazón Carmesí, los Guardianes y la raíz, en el juego (#371)
 
 - **Pedido por el autor:** enganchar lo que faltaba de lo que ya está en `main`, con su visto bueno.
 - **Hecho:** los seis Guardianes, los dos rasos y los cinco con nombre llevan su cuerpo en todos los sitios donde salen. Los cinco hacen en su capítulo los gestos que pedía [su documento](blockbench/CARMESI.md#cómo-están-enganchados), y vencidos se arrodillan mientras dicen su última frase. La raíz de Kolumflower sale del suelo con cada golpe suyo.

@@ -2,7 +2,7 @@
 
 El cuerpo en el que se transforma quien juega, según su raza. Lo que se pidió está en [`ENCARGOS.md`](ENCARGOS.md#las-seis-formas-de-raza) y cómo se usa cada una, en [`DISENO-FORMAS.md`](../DISENO-FORMAS.md).
 
-**Ya salen en el juego** (#NUEVO). Cómo está hecho, por si hay que tocar algo:
+**Ya salen en el juego** (#371). Cómo está hecho, por si hay que tocar algo:
 
 - **Qué gesto toca en cada momento** lo decide `client/race/form/FormBody`, por cómo se mueve quien la lleva y por lo que avisa el servidor (`FormLookPacket`).
 - **Lo que dura cada animación y lo que avanza cada paso** está en `race/form/FormClip`. Si cambia en Blockbench, se cambia ahí: `FormTests.everyFormHasItsBody` falla si no dicen lo mismo, o si falta un hueso.

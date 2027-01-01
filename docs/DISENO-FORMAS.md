@@ -111,7 +111,7 @@ Cada una es un modelo nuevo, con su textura. El encargo entero, con el nombre de
 - **Rampage** son los mollogones que ya existen (`RECETA-HATSUS.md`), seis en vez de cuatro, sobre un cuerpo encorvado. La máscara cubre media cara, y el ojo del otro lado brilla.
 - **Entre una cosa y otra no hace falta modelo:** los cinco segundos de transformarse los pinta el código, con plumas, niebla, agua, pelo, vapor o mollogones.
 
-**Los seis cuerpos ya salen en el juego** (#365 y #NUEVO): [cómo son](blockbench/FORMAS.md). Jugando solo se consigue el cuervo, porque el medallón lo da cada aldea y de momento solo está la humana.
+**Los seis cuerpos ya salen en el juego** (#365 y #371): [cómo son](blockbench/FORMAS.md). Jugando solo se consigue el cuervo, porque el medallón lo da cada aldea y de momento solo está la humana.
 
 Para probarlas: `/hxh raza forma` te da la de tu raza, sin esperas, y `/hxh raza forma <cuál>` te cambia de raza y te transforma ya.
 

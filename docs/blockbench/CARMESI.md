@@ -1,6 +1,6 @@
 # El Corazón Carmesí
 
-Aquí está cómo es cada uno del sindicato, qué gestos lleva y cuándo los hace en su capítulo. Están hechos el [Corazón Escarlata](#corazón-escarlata), la [Arteria](#la-arteria-carmesí), [La Vena](#la-vena), [Polo el Carmesí](#polo-el-carmesí), [El Forzado](#el-forzado) y los [rasos](#los-rasos), con el visto bueno del autor (2027-01-01). **Los siete salen ya en el juego** 🔀 (#NUEVO): [cómo están enganchados](#cómo-están-enganchados). Nadie los ha jugado todavía.
+Aquí está cómo es cada uno del sindicato, qué gestos lleva y cuándo los hace en su capítulo. Están hechos el [Corazón Escarlata](#corazón-escarlata), la [Arteria](#la-arteria-carmesí), [La Vena](#la-vena), [Polo el Carmesí](#polo-el-carmesí), [El Forzado](#el-forzado) y los [rasos](#los-rasos), con el visto bueno del autor (2027-01-01). **Los siete salen ya en el juego** 🔀 (#371): [cómo están enganchados](#cómo-están-enganchados). Nadie los ha jugado todavía.
 
 Son gente del mod, no de la serie. La regla es del [guion](../GUION-HISTORIA.md): **el núcleo es escarlata y los miembros, púrpura**. Nadie con nombre muere.
 

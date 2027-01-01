@@ -2,7 +2,7 @@
 
 Lo que el código necesita ahora, en orden y por separado. Cada bloque se le puede pegar tal cual a la sesión de Blockbench. Cuando uno llega a `main`, se borra de aquí.
 
-**Ahora mismo hay tres:** [los seis Hatsus de la aldea](#los-seis-hatsus-de-la-aldea), [los veintiséis Hatsus nuevos](#los-veintiséis-hatsus-nuevos) y, cuando el autor tenga las imágenes, [los personajes sencillos](#personajes-sencillos-desde-una-imagen). Las seis formas de raza ya están hechas y en el juego (#365 y #NUEVO).
+**Ahora mismo hay tres:** [los seis Hatsus de la aldea](#los-seis-hatsus-de-la-aldea), [los veintiséis Hatsus nuevos](#los-veintiséis-hatsus-nuevos) y, cuando el autor tenga las imágenes, [los personajes sencillos](#personajes-sencillos-desde-una-imagen). Las seis formas de raza ya están hechas y en el juego (#365 y #371).
 
 **Qué está hecho y nadie usa todavía** lo dice [un script](LO-QUE-YA-HAY.md#lo-que-está-hecho-y-el-juego-no-usa). Un modelo nuevo se engancha o se apunta en `art_templates/modelos/esperan.json`.
 
@@ -14,7 +14,7 @@ Lo que el código necesita ahora, en orden y por separado. Cada bloque se le pue
 
 ## Las seis formas de raza
 
-> **Hecho** (#365) y en el juego (#NUEVO). Cómo quedaron: [`FORMAS.md`](FORMAS.md).
+> **Hecho** (#365) y en el juego (#371). Cómo quedaron: [`FORMAS.md`](FORMAS.md).
 
 El cuerpo en el que se convierte quien juega. Cómo se usan: [`DISENO-FORMAS.md`](../DISENO-FORMAS.md).
 

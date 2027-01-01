@@ -32,7 +32,7 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
-## [0.160.0] — 2027-01-01 — Golpes que tumban de una vez (#NUEVO)
+## [0.160.0] — 2027-01-01 — Golpes que tumban de una vez (#371)
 
 - **Las ocho Calamidades, Kolumflower y PilarDeath** tienen un golpe que te tumba aunque estés a tope, y ninguna defensa lo para. Cada uno es distinto y se esquiva de una manera: un hueco con aire que solo se ve con Gyo, un reflejo que miente, tres martillos seguidos… [Los diecisiete](docs/DISENO-GOLPES-LETALES.md).
 - **Los siete jefes de las cartas,** solo en su versión fuerte de Pórpora. La primera vez que te enfrentas a ellos, no.
@@ -41,20 +41,20 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Razor** ataca más a menudo: era el más flojo de los siete.
 - Se apagan en `doom.enabled`.
 
-## [0.159.0] — 2027-01-01 — Los mercaderes, con su cara (#NUEVO)
+## [0.159.0] — 2027-01-01 — Los mercaderes, con su cara (#371)
 
 - **El Comerciante Ambulante, el Mercader Temático y el del Mercado Negro** dejan de ser la misma paloma: cada uno lleva su skin, las tres del autor. También se ven en la caravana, en la subasta y en tres luchadores del Coliseo.
 - **Los dos caníbales** llevan las suyas: media cara negra y un ojo rojo encendido.
 - **Las otras 97 que mandó,** de las cinco aldeas, las tres familias y el Cártel Ámbar, están guardadas hasta que tengan su historia. [Cuáles son y qué falta](docs/blockbench/SKINS.md).
 
-## [0.158.0] — 2027-01-01 — Catorce personas más, con su cuerpo (#NUEVO)
+## [0.158.0] — 2027-01-01 — Catorce personas más, con su cuerpo (#371)
 
 - **Los cinco enemigos nuevos** salen ya como en sus imágenes: Yango Sergon, Denkonito, Pirs Sitto, Sargento Escarlata y Krust Goldon.
 - **La gente de las tramas,** también: Vispen, Mateo, Estrada, Lance, Lázaro, Pablo, Ruxiona y Luna Fall, que va sentada en su luna y flota.
 - **El Primero** es una capucha vacía con dos ojos encendidos. Sentado en los escalones del Palacio, en la pantalla de Cero y en la ofrenda.
 - Con `visuals_3d` apagado, todos llevan su skin nueva con el cuerpo de siempre.
 
-## [0.157.0] — 2027-01-01 — Cinco instructores más, en su casa (#NUEVO)
+## [0.157.0] — 2027-01-01 — Cinco instructores más, en su casa (#371)
 
 - **Biscuit,** en su dojo: alguien grita, tres entrenan y alguien barre. Adivina quién manda.
 - **Shizuku,** en una ruina con un libro abierto: preséntate tres días distintos. Para ella siempre es la primera vez.
@@ -64,7 +64,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Quien ya los conocía no pierde nada:** lo que se les pedía antes también vale.
 - Para probar: `/hxh instructor <quién>`.
 
-## [0.156.0] — 2027-01-01 — Letras de Nen (#NUEVO)
+## [0.156.0] — 2027-01-01 — Letras de Nen (#371)
 
 Seis letras que se escriben con aura y hacen algo solas. [Cómo van](docs/DISENO-LETRAS.md).
 
@@ -77,14 +77,14 @@ Seis letras que se escriben con aura y hacen algo solas. [Cómo van](docs/DISENO
 - Lo que aprendas se conserva al renacer. A un jefe, frenar y cortar le hacen mucho menos.
 - Para probar: `/hxh letra [todas|trampa|escondida|olvidar]`.
 
-## [0.155.0] — 2027-01-01 — Cuatro armas y cinco venenos (#NUEVO)
+## [0.155.0] — 2027-01-01 — Cuatro armas y cinco venenos (#371)
 
 - **Guadaña, katana, cadena con peso y abanico de guerra.** Se fabrican con cristal de Nen refinado. Ninguna pega más que una espada de diamante: lo suyo lo hacen con el Shu puesto.
 - **La guadaña** deja sangrando, y es la única que vale para el Ritual de sangre. **La katana** para un golpe si levantas la guardia a tiempo, y tu siguiente corte sale volando. **La cadena** engancha y trae, o le quita a alguien lo que lleva en la mano. **El abanico** frena tu caída, devuelve lo que te tiran y aparta a los de delante.
 - **Cinco venenos** que se destilan en la Mesa de Alquimia y se untan en cualquier arma: espeso, de tinta, de silencio, de sanguijuela y lento. Ninguno hace daño: frenan, ciegan, cortan el Nen o se llevan el aura.
 - **Dos misiones nuevas,** para saber qué falta por probar.
 
-## [0.154.0] — 2027-01-01 — Las seis formas de raza, con su cuerpo (#NUEVO)
+## [0.154.0] — 2027-01-01 — Las seis formas de raza, con su cuerpo (#371)
 
 Fuera los animales de Minecraft prestados. [Cómo es cada una](docs/blockbench/FORMAS.md).
 
@@ -94,7 +94,7 @@ Fuera los animales de Minecraft prestados. [Cómo es cada una](docs/blockbench/F
 - **Quien va montado** en el lobo o en la orca se sienta en su sitio.
 - Jugando se consigue el cuervo, en la aldea humana. Las otras cinco, de momento, con `/hxh raza forma <cuál>`.
 
-## [0.153.0] — 2027-01-01 — Clones que no se distinguen de ti (#NUEVO)
+## [0.153.0] — 2027-01-01 — Clones que no se distinguen de ti (#371)
 
 - **Doble Falso y Clon de Humo, rehechos.** Los clones llevan tu cara, tu ropa, tu arma y tu aura. Andan, saltan y levantan la mano contigo, pero solo lanzas tú.
 - **El Clon de Humo saca tres,** y a ti te deja en el sitio de cualquiera. Caen de un golpe, y a quien rompe uno de cerca se le mete el humo en los ojos.
@@ -103,7 +103,7 @@ Fuera los animales de Minecraft prestados. [Cómo es cada una](docs/blockbench/F
 - **Con Gyo o con En se les nota,** también entre dos personas. A un jefe no lo engañan.
 - Su recarga empieza cuando se acaban.
 
-## [0.152.0] — 2027-01-01 — A los instructores se les conoce en persona (#NUEVO)
+## [0.152.0] — 2027-01-01 — A los instructores se les conoce en persona (#371)
 
 - **Al acabar el Examen te llama Gon** y te dice quién te puede enseñar. Está cerca de un Puesto de Cazadores, y la brújula te lleva.
 - **Cada uno te pide algo suyo:** sujetar a Gon mientras saca un pez enorme, quitarle la chocolatina a Killua, averiguar quién lleva más rato en la cola de Leorio, guardarle un secreto a Kurapika o cruzar el jardín de Pairo con los ojos cerrados. Son un par de minutos, y fallar no cuesta nada.
@@ -113,7 +113,7 @@ Fuera los animales de Minecraft prestados. [Cómo es cada una](docs/blockbench/F
 - **Si ya conocías a alguien,** lo sigues conociendo.
 - Para probar: `/hxh instructor <quién>`.
 
-## [0.151.0] — 2027-01-01 — Los siete jefes, con su cuerpo (#NUEVO)
+## [0.151.0] — 2027-01-01 — Los siete jefes, con su cuerpo (#371)
 
 - **Hisoka, Illumi, Razor, Pouf, Uvogin, Neferpitou y Meruem salen con su cuerpo,** en su combate y en todos los sitios donde salen: dando clase, en el Coliseo y en las pantallas.
 - **Cada ataque tiene su gesto.** Se ve venir en el cuerpo, además de en el suelo, y el aviso acaba justo cuando cae el golpe, también cuando van con prisa.
@@ -121,7 +121,7 @@ Fuera los animales de Minecraft prestados. [Cómo es cada una](docs/blockbench/F
 - **Al perder ya no caen muertos:** hincan la rodilla y se quedan ahí, respirando, hasta que sales de la arena.
 - El combate no cambia: ni vida, ni daño, ni tiempos, ni caja de golpes. Con `visuals_3d` apagado, todo se ve como antes.
 
-## [0.150.0] — 2027-01-01 — El Corazón Carmesí, los Guardianes y la raíz, con su cuerpo (#NUEVO)
+## [0.150.0] — 2027-01-01 — El Corazón Carmesí, los Guardianes y la raíz, con su cuerpo (#371)
 
 - **El Corazón Carmesí** lleva su cuerpo: el Corazón Escarlata, la Arteria, La Vena, Polo el Carmesí, el Forzado y los dos Púrpura. Cada uno hace sus gestos en su capítulo.
 - El Corazón Escarlata enseña en el cuerpo si tiene los nodos abiertos o cerrados.

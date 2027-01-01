@@ -165,7 +165,7 @@ El **Arma con voluntad** no la enseña nadie: se le gana a quien la lleva.
 
 Rehacen el Doble Falso y el Clon de Humo. 🟨 El daño se reparte entre los que lanzan: diez clones no pegan por diez.
 
-**Hechos** (#NUEVO), a falta de jugarlos. Los números, 🟨:
+**Hechos** (#371), a falta de jugarlos. Los números, 🟨:
 
 | | Doble Falso | Clon de Humo |
 |---|---|---|
@@ -206,7 +206,7 @@ Rehacen el Doble Falso y el Clon de Humo. 🟨 El daño se reparte entre los que
 
 ### Cómo han quedado las armas y los venenos
 
-**Hechos** (#NUEVO), a falta de jugarlos. Los números, 🟨:
+**Hechos** (#371), a falta de jugarlos. Los números, 🟨:
 
 ![Las cuatro armas y los cinco frascos](img/armas-y-venenos.png)
 

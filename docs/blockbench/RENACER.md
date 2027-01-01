@@ -61,7 +61,7 @@ Lo más ancho, 18 bloques (`death`, contando el vuelo de los brazos); de lo nuev
 
 `kolumflower_root` es un modelo aparte, de un bloque de ancho y dos y medio de alto. **Esta va a su tamaño, no al doble.** `rise` dura 6 tics (asoma en el **2** y está fuera del todo en el **6**) y se queda; `sink`, 10.
 
-**Ya sale en el combate** 🔀 (#NUEVO), en cada sitio donde `KolumflowerFight` marca una raíz, también mientras bebe. Asoma en el mismo tic en que cae el golpe, se queda 16 y se vuelve a meter. Es `giant/RootEntity`: solo se ve, no pega ni se guarda con el mundo, y si el combate se corta se mete sola. Lo que duele sigue siendo la marca del suelo. Con `visuals_3d` apagado, las partículas de antes. Foto: `gigante-kolumflower-raices`.
+**Ya sale en el combate** 🔀 (#371), en cada sitio donde `KolumflowerFight` marca una raíz, también mientras bebe. Asoma en el mismo tic en que cae el golpe, se queda 16 y se vuelve a meter. Es `giant/RootEntity`: solo se ve, no pega ni se guarda con el mundo, y si el combate se corta se mete sola. Lo que duele sigue siendo la marca del suelo. Con `visuals_3d` apagado, las partículas de antes. Foto: `gigante-kolumflower-raices`.
 
 ## PilarDeath
 

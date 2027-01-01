@@ -81,7 +81,7 @@ Salen con los renaceres tercero a quinto, que van más adelante. Sin prisa. Lo d
 
 🟨 **Estos papeles son los de Cruelo,** la aldea humana. Con el guion de cada una pueden cambiar, y antes de construirla te lo enseño. Los nombres de las aldeas también son propuesta mía: cámbialos si quieres.
 
-**Las cuarenta tienen ya su skin,** la que mandaste (#NUEVO). [Así son](blockbench/SKINS.md). Faltan los nombres, y el guion de cada aldea. Los dos vecinos de Mesa Larga ya salen con la suya.
+**Las cuarenta tienen ya su skin,** la que mandaste (#371). [Así son](blockbench/SKINS.md). Faltan los nombres, y el guion de cada aldea. Los dos vecinos de Mesa Larga ya salen con la suya.
 
 ### 🧛 La Velada, los vampiros
 
@@ -179,7 +179,7 @@ Criaturas y cuerpos que no se arreglan con una skin. **Los hace la sesión de Bl
 | Qué | Cómo está | Hecho |
 |---|---|---|
 | **El Primero** | ✏️ **Elige tú uno de [los tres bocetos](blockbench/PRIMERO.md).** Yo haría el A | ⬜ |
-| **Las seis formas de raza** | En el juego (#365 y #NUEVO). Falta verlas jugando | 🔀 |
+| **Las seis formas de raza** | En el juego (#365 y #371). Falta verlas jugando | 🔀 |
 
 **No hace falta que hagas skin** de Gon, Killua, Leorio, Kurapika, Pairo, Biscuit, Shizuku, Kortopi, Silva, Morel, Ging, Netero, los cuatro del Corazón Carmesí, el Forzado, los Púrpura ni los seis de Pórpora: ya tienen cuerpo nuevo en el PR #363.
 
