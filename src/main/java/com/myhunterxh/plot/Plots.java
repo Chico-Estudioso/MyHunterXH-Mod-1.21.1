@@ -16,6 +16,7 @@ import com.myhunterxh.profession.Professions;
 import com.myhunterxh.story.Speech;
 import com.myhunterxh.story.StoryChoices;
 import com.myhunterxh.story.StoryDialogue;
+import com.myhunterxh.tomb.Tombs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -152,6 +153,7 @@ public final class Plots {
         drop(p);
         if (Lost.of(cap).isOpen()) Lost.close(p);
         if (Heists.of(cap).isOpen()) Heists.close(p, false);
+        if (Tombs.of(cap).isOpen()) Tombs.close(p);
         plot.state(cap).restart(chapter, cap.innate().rebirths());
         NenCapabilityProvider.sync(p);
     }

@@ -19,7 +19,9 @@ public enum Cast {
     /** «La voz», la de Buscador, y quienes llaman a la centralita ({@link com.myhunterxh.lost.Caller}). */
     HUGO, NORA, ELVIRA, NICO, LILA, FERMIN, CLARA, JULIO, BALTASAR,
     /** «El nombre», la de Forajido: la banda, quien guarda los Tres Candados y quien les sale al paso. {@code DALIA_CARA} es ella sin sombrero ni gafas. */
-    TINO, MAGDA, OVIDIO, REMEDIOS, GUARDIA, CAPO, FUNCIONARIO, LADRON, DUENO, DALIA_CARA, PERSEGUIDOR;
+    TINO, MAGDA, OVIDIO, REMEDIOS, GUARDIA, CAPO, FUNCIONARIO, LADRON, DUENO, DALIA_CARA, PERSEGUIDOR,
+    /** «Siempre llega antes», la de Cazador de Tesoros. {@code OSVALDO} es él de joven, el de la foto; {@code SIMON}, quien hizo las tumbas, también de joven. */
+    OSVALDO_HOY, OSVALDO_GAFAS, TEMPRANO, SIMON;
 
     /** Con lo que se pide para dibujarlo: su criatura y, detrás, quién es. */
     public static final String ACTOR = "personaje#";
