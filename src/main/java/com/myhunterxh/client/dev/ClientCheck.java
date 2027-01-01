@@ -132,6 +132,8 @@ import com.myhunterxh.race.birth.BirthHatsu;
 import com.myhunterxh.race.birth.Births;
 import com.myhunterxh.race.form.Form;
 import com.myhunterxh.race.form.Forms;
+import com.myhunterxh.race.form.kit.Armazon;
+import com.myhunterxh.race.form.kit.Rampage;
 import com.myhunterxh.client.race.form.ClientForm;
 import com.myhunterxh.client.race.form.FormInput;
 import com.myhunterxh.network.FormActionPacket;
@@ -4055,6 +4057,18 @@ public final class ClientCheck {
                 if (form == Form.MURCIELAGO) server(p -> npc(p, ModWorldNpcs.MATON.get(), 1.5, 6, 180, AbstractNenNpc.Posture.NONE)); // a quien le llega el eco
             });
             then(form == Form.MURCIELAGO ? 70 : 20, () -> photo(mc, "forma-" + form.id + "-yo"));
+            // Quieto: posado, flotando o, el lobo, oliendo el suelo.
+            then(1, () -> {
+                mc.player.setYRot(20);
+                mc.player.setXRot(0);
+                mc.player.input.shiftKeyDown = form == Form.LOBO;
+                Vec3 at = mc.player.position();
+                view(mc, at.add(-1.0 * far, swims ? 4.4 : 0.9 * far, 1.8 * far), at.add(0, form.size().height() / 2, 0));
+            });
+            then(50, () -> {
+                photo(mc, "forma-" + form.id + "-quieto");
+                mc.player.input.shiftKeyDown = false;
+            });
             then(1, () -> server(p -> {
                 Forms.leave(p, null);
                 if (swims) pool(p, home[0], false);
@@ -4062,6 +4076,7 @@ public final class ClientCheck {
                 clear(p);
             }));
         }
+        fighters(mc, home);
         for (Form form : List.of(Form.ARMAZON, Form.RAMPAGE)) {
             then(1, () -> server(p -> {
                 p.teleportTo(home[0].x, home[0].y, home[0].z);
@@ -4085,6 +4100,55 @@ public final class ClientCheck {
             p.teleportTo(home[0].x, home[0].y, home[0].z);
         }));
         then(20, () -> { if (ClientForm.isWorn()) error("El cliente sigue con otra forma"); });
+    }
+
+    /** El Armazón y Rampage desde fuera, con cada ataque en el momento de dar. */
+    private static void fighters(Minecraft mc, Vec3[] home) {
+        fighter(mc, home, Form.ARMAZON);
+        skill(mc, Forms.STRIKE, 5, "armazon-pega", 20);
+        skill(mc, Armazon.FIST, 12, "armazon-puno", 40);
+        skill(mc, Armazon.SHUT, 14, "armazon-cerrado", 20);
+        skill(mc, Armazon.CHEST, 22, "armazon-pecho", 30);
+        skill(mc, Armazon.LEAP, 14, "armazon-salta", 50);
+        fighter(mc, home, Form.RAMPAGE);
+        skill(mc, Forms.STRIKE, 5, "rampage-zarpas", 20);
+        skill(mc, Rampage.FAN, 9, "rampage-abanico", 30);
+        then(1, () -> server(p -> npc(p, ModWorldNpcs.MATON.get(), 0, 3.5, 180, AbstractNenNpc.Posture.NONE)));
+        then(10, () -> { });
+        skill(mc, Rampage.GRAB, 14, "rampage-agarra", 30);
+        then(1, () -> server(ClientCheck::clear));
+    }
+
+    private static void fighter(Minecraft mc, Vec3[] home, Form form) {
+        then(1, () -> { inside(mc); server(p -> {
+            p.teleportTo(home[0].x, home[0].y, home[0].z);
+            Races.become(p, form.race, HunterClan.NONE);
+            Forms.become(p, form);
+        }); });
+        then(20, () -> aside(mc));
+        then(20, () -> photo(mc, "forma-" + form.id + "-quieto"));
+    }
+
+    /** Lo pulsa, le hace la foto a los {@code at} ticks y espera a que acabe. */
+    private static void skill(Minecraft mc, int what, int at, String name, int after) {
+        then(1, () -> {
+            aside(mc);
+            PacketDistributor.sendToServer(new FormActionPacket(what, true));
+        });
+        then(at, () -> {
+            aside(mc);
+            photo(mc, "forma-" + name);
+        });
+        then(4, () -> PacketDistributor.sendToServer(new FormActionPacket(what, false)));
+        then(after, () -> { });
+    }
+
+    /** De lado y un poco por delante, mirando hacia el sur: se ve lo que hace y hasta dónde llega. */
+    private static void aside(Minecraft mc) {
+        mc.player.setYRot(0);
+        mc.player.setXRot(0);
+        Vec3 at = mc.player.position();
+        view(mc, at.add(-5.5, 2.6, 5.5), at.add(0, 1.3, 1.5));
     }
 
     /** Una pecera alrededor de ese sitio, o fuera. Solo ocupa el aire que hubiera. */

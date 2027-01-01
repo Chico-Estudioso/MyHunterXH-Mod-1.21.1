@@ -43,10 +43,10 @@ public final class BodyTests {
         }
     }
 
-    private static JsonObject clips(String id) throws Exception { return read("animations/entity/" + id + ".animation.json").getAsJsonObject("animations"); }
+    static JsonObject clips(String id) throws Exception { return read("animations/entity/" + id + ".animation.json").getAsJsonObject("animations"); }
 
     /** Cada hueso de un modelo, con el punto en el que gira. */
-    private static Map<String, double[]> bones(String id) throws Exception {
+    static Map<String, double[]> bones(String id) throws Exception {
         Map<String, double[]> all = new HashMap<>();
         for (JsonElement e : read("geo/entity/" + id + ".geo.json").getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject().getAsJsonArray("bones")) {
             JsonObject bone = e.getAsJsonObject();

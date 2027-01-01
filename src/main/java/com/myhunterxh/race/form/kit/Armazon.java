@@ -5,6 +5,7 @@ import com.myhunterxh.fusion.Brawl;
 import com.myhunterxh.fusion.Job;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.NenControl;
+import com.myhunterxh.network.FormFistPacket;
 import com.myhunterxh.network.FormLookPacket.Act;
 import com.myhunterxh.race.Races;
 import com.myhunterxh.race.form.FormKit;
@@ -23,6 +24,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashSet;
@@ -87,7 +89,7 @@ public final class Armazon extends FormKit {
         ready = s.age() + GAP;
         left = !left;
         boolean hand = left;
-        s.show(Act.STRIKE);
+        s.show(hand ? Act.STRIKE : Act.OTHER);
         s.after(PUNCH_LANDS, () -> punch(hand));
     }
 
@@ -150,9 +152,11 @@ public final class Armazon extends FormKit {
 
         @Override
         public boolean tick(int t) {
-            s.glow(at, 1.1F);
             s.show(ParticleTypes.CRIT, at, 3, 0.2, 0.05);
-            return back ? home(t) : out(t);
+            boolean flies = back ? home(t) : out(t);
+            if (flies) PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new FormFistPacket(p.getId(), at));
+            else s.show(Act.CATCH);
+            return flies;
         }
 
         private boolean out(int t) {
@@ -280,7 +284,8 @@ public final class Armazon extends FormKit {
         });
     }
 
-    private Vec3 chest() { return p.position().add(0, p.getBbHeight() * 0.6, 0).add(ahead().scale(0.6)); }
+    /** Donde su modelo tiene el núcleo. */
+    private Vec3 chest() { return p.position().add(0, 1.9, 0).add(ahead().scale(0.3)); }
 
     private void beam() {
         Vec3 eye = p.getEyePosition(), end = wall(eye, eye.add(look().scale(cfg().formFrameBeam.get()))), from = chest();

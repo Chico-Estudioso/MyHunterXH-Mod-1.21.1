@@ -21,8 +21,6 @@ SKINS = "art_templates/modelos/pieles/skins"
 JAVA = "src/main/java"
 # Lo que solo mira o fotografía no cuenta como usarlo.
 NO_CUENTA = (JAVA + "/com/myhunterxh/gametest/", JAVA + "/com/myhunterxh/client/dev/")
-# De las formas de raza hay datos antes de que nadie las dibuje: solo cuenta si las dice quien las dibuja.
-DIBUJA = {"form_": JAVA + "/com/myhunterxh/client/race/form/"}
 
 
 def git(*que):
@@ -53,9 +51,6 @@ def sueltos(ref=None):
     todo = set().union(*dicho.values()) if dicho else set()
 
     def usado(carpeta, nombre):
-        for empieza, sitio in DIBUJA.items():
-            if nombre.startswith(empieza):
-                return any(nombre in d for a, d in dicho.items() if a.startswith(sitio))
         if nombre in todo or f"geo/{carpeta}/{nombre}.geo.json" in todo:
             return True
         # Los que se llaman por partes: "cerbero" y "_fusion". Los cuerpos de la gente, solo si los dice el archivo que los engancha.

@@ -84,20 +84,20 @@ public class BirthScreen extends NenScreen {
         form(g, cap, x, y, color);
         drawActs(g, mouseX, mouseY);
         super.render(g, mouseX, mouseY, partial);
-        if (Form.of(race).hasBody() && hit(mouseX, mouseY, x, y, LIST_W, LATER_H)) {
+        if (hit(mouseX, mouseY, x, y, LIST_W, LATER_H)) {
             g.renderTooltip(this.font, FormBar.tip(this.font, Form.of(race), 200), mouseX, mouseY);
         }
     }
 
-    /** La forma de su raza, en una línea. Las que aún no se pueden dibujar llegarán más adelante. */
+    /** La forma de su raza, en una línea. */
     private void form(GuiGraphics g, INenCapability cap, int x, int y, int color) {
         Form form = Form.of(cap.race().race());
         boolean has = Forms.owns(cap, form);
-        cell(g, x, y, LIST_W, LATER_H, false, false, has && form.hasBody() ? color : OFF);
-        Component name = form.hasBody() ? tr("form.named", form.label()) : tr("form");
-        Component how = !form.hasBody() ? tr("later") : has ? tr("form.how", NenKeyMappings.NEN_BEAST.getTranslatedKeyMessage()) : tr("form.none");
+        cell(g, x, y, LIST_W, LATER_H, false, false, has ? color : OFF);
+        Component name = tr("form.named", form.label());
+        Component how = has ? tr("form.how", NenKeyMappings.NEN_BEAST.getTranslatedKeyMessage()) : tr("form.none");
         int room = this.font.width(how);
-        NenUI.fitText(g, this.font, name, x + 8, y + 8, LIST_W - 24 - room, has && form.hasBody() ? GOLD : DIM);
+        NenUI.fitText(g, this.font, name, x + 8, y + 8, LIST_W - 24 - room, has ? GOLD : DIM);
         g.drawString(this.font, how, x + LIST_W - 8 - room, y + 8, has ? DIM : OFF, false);
     }
 

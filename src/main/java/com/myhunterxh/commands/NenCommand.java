@@ -313,7 +313,7 @@ public final class NenCommand {
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> robe(ctx.getSource())))
                 // /hxh raza <cuál>  → pasas a ser de esa raza y se abre su carnet; piezas <nota> → su mesa y con qué hacerse las diez; hatsu → despierta ya el suyo; aldea → le enseña el de su aldea
-                // /hxh raza forma  → te da la de tu raza, lista para usar; forma <cuál> → pasas a ser de esa raza y te transformas ya, también en las que aún no salen en el juego
+                // /hxh raza forma  → te da la de tu raza, lista para usar; forma <cuál> → pasas a ser de esa raza y te transformas ya
                 .then(Commands.literal("raza")
                         .requires(s -> s.hasPermission(2))
                         .then(Commands.literal("hatsu").executes(ctx -> birth(ctx.getSource())))
@@ -952,7 +952,7 @@ public final class NenCommand {
         return 1;
     }
 
-    /** Le da la forma de su raza sin esperas. Si dice cuál, o si la suya aún no se ofrece en el juego, se la pone ya. */
+    /** Le da la forma de su raza sin esperas. Si dice cuál, se la pone ya. */
     private static int form(CommandSourceStack source, String which) {
         ServerPlayer player = source.getPlayer();
         if (player == null) {
@@ -968,7 +968,7 @@ public final class NenCommand {
         if (!cap.race().is(form.race)) com.myhunterxh.race.Races.become(player, form.race, cap.getHunterClan());
         NenCapabilityProvider.sync(player);
         com.myhunterxh.race.form.Forms.grant(player, form);
-        if (named != null || !form.hasBody()) com.myhunterxh.race.form.Forms.become(player, form);
+        if (named != null) com.myhunterxh.race.form.Forms.become(player, form);
         else com.myhunterxh.race.form.Forms.rested(player);
         source.sendSuccess(() -> Component.translatable("form.myhunterxh.given", form.label()), true);
         return 1;

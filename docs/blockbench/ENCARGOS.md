@@ -2,7 +2,7 @@
 
 Lo que el código necesita ahora, en orden y por separado. Cada bloque se le puede pegar tal cual a la sesión de Blockbench. Cuando uno llega a `main`, se borra de aquí.
 
-**Ahora mismo hay tres:** [los seis Hatsus de la aldea](#los-seis-hatsus-de-la-aldea), [los veintiséis Hatsus nuevos](#los-veintiséis-hatsus-nuevos) y, cuando el autor tenga las imágenes, [los personajes sencillos](#personajes-sencillos-desde-una-imagen). Las seis formas de raza ya tienen cuerpo (#365): las engancha la sesión del código.
+**Ahora mismo hay tres:** [los seis Hatsus de la aldea](#los-seis-hatsus-de-la-aldea), [los veintiséis Hatsus nuevos](#los-veintiséis-hatsus-nuevos) y, cuando el autor tenga las imágenes, [los personajes sencillos](#personajes-sencillos-desde-una-imagen). Las seis formas de raza ya están hechas y en el juego (#365 y #NUEVO).
 
 **Qué está hecho y nadie usa todavía** lo dice [un script](LO-QUE-YA-HAY.md#lo-que-está-hecho-y-el-juego-no-usa). Un modelo nuevo se engancha o se apunta en `art_templates/modelos/esperan.json`.
 
@@ -14,9 +14,9 @@ Lo que el código necesita ahora, en orden y por separado. Cada bloque se le pue
 
 ## Las seis formas de raza
 
-> **Hecho** (#365), a falta de engancharlas. Cómo quedaron y qué necesita quien las enganche: [`FORMAS.md`](FORMAS.md).
+> **Hecho** (#365) y en el juego (#NUEVO). Cómo quedaron: [`FORMAS.md`](FORMAS.md).
 
-El cuerpo en el que se convierte quien juega. **El código ya está hecho** (`race/form/`) y funciona con animales de Minecraft prestados; Armazón y Rampage no se ofrecen hasta tener cuerpo. Cómo se usan: [`DISENO-FORMAS.md`](../DISENO-FORMAS.md).
+El cuerpo en el que se convierte quien juega. Cómo se usan: [`DISENO-FORMAS.md`](../DISENO-FORMAS.md).
 
 ![Las seis razas y, debajo, sus formas](../img/razas-formas.png)
 
@@ -50,7 +50,7 @@ El cuerpo en el que se convierte quien juega. **El código ya está hecho** (`ra
 
 **Pintadas a color** (`m.paint`), con los ojos y los núcleos en `_glowmask`. En primera persona no se ven: solo cuentan desde fuera. El centro del modelo va en los pies de quien juega, también en los que vuelan y en la orca.
 
-**De engancharlas se encarga la sesión del código** (`client/race/form/FormBodies`): aquí solo el modelo, sus animaciones, su textura y su lámina.
+**De engancharlas se encarga la sesión del código:** aquí solo el modelo, sus animaciones, su textura y su lámina.
 
 **Lo que se repita, como script.** Las alas del cuervo y del murciélago, el lomo con alguien encima o el puño que sale volando van a hacer falta otra vez: se dejan en `art_templates/modelos/` y se apuntan en [`RECETA.md`](RECETA.md#las-plantillas).
 

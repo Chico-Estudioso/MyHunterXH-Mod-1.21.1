@@ -457,7 +457,7 @@ Trabajo `cliente (bestias)`, menos las dos últimas, que van en `cliente (pantal
 
 ## Las formas de raza
 
-**Todavía no se pueden sacar:** antes hay que engancharlas en `client/race/form/`. Cómo es cada una: [`FORMAS.md`](blockbench/FORMAS.md).
+Se sacan con `/hxh raza forma <cuál>`, y la CI hace las suyas: `forma-*`. Cómo es cada una: [`FORMAS.md`](blockbench/FORMAS.md).
 
 | Foto | Está bien si… | |
 |---|---|---|

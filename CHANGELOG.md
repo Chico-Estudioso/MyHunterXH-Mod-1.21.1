@@ -32,6 +32,16 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.154.0] — 2027-01-01 — Las seis formas de raza, con su cuerpo (#NUEVO)
+
+Fuera los animales de Minecraft prestados. [Cómo es cada una](docs/blockbench/FORMAS.md).
+
+- **Los seis cuerpos de Blockbench,** con sus gestos: el cuervo a saltitos, planeando o graznando en pleno vuelo; la orca que salta fuera del agua; el lobo que olfatea si te agachas y aúlla al transformarte.
+- **Los pies no patinan** y la cabeza mira hacia donde miras.
+- **El Armazón** alterna los dos puños. El derecho sale volando de verdad, y mientras no vuelve le falta. El rayo sale del pecho.
+- **Quien va montado** en el lobo o en la orca se sienta en su sitio.
+- Jugando se consigue el cuervo, en la aldea humana. Las otras cinco, de momento, con `/hxh raza forma <cuál>`.
+
 ## [0.153.0] — 2027-01-01 — Clones que no se distinguen de ti (#NUEVO)
 
 - **Doble Falso y Clon de Humo, rehechos.** Los clones llevan tu cara, tu ropa, tu arma y tu aura. Andan, saltan y levantan la mano contigo, pero solo lanzas tú.

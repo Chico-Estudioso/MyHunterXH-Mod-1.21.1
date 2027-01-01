@@ -164,10 +164,7 @@ Criaturas y cuerpos que no se arreglan con una skin. **Los hace la sesión de Bl
 | Qué | Cómo está | Hecho |
 |---|---|---|
 | **El Primero** | ✏️ **Elige tú uno de [los tres bocetos](blockbench/PRIMERO.md).** Yo haría el A | ⬜ |
-| **Cuervo, Armazón y Rampage** (formas de raza) | Modelados, en el PR #365. Me falta engancharlos | 🔨 |
-| **Murciélago** (vampiros) | Encargado | ⬜ |
-| **Orca** (gente del agua) | Encargado | ⬜ |
-| **Lobo enorme** (hombres lobo) | Encargado | ⬜ |
+| **Las seis formas de raza** | En el juego (#365 y #NUEVO). Falta verlas jugando | 🔀 |
 
 **No hace falta que hagas skin** de Gon, Killua, Leorio, Kurapika, Pairo, Biscuit, Shizuku, Kortopi, Silva, Morel, Ging, Netero, los cuatro del Corazón Carmesí, el Forzado, los Púrpura ni los seis de Pórpora: ya tienen cuerpo nuevo en el PR #363.
 
