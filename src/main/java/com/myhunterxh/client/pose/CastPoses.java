@@ -156,6 +156,17 @@ public final class CastPoses {
         }
     }
 
+    /** Un gesto rápido que no manda el servidor: el de cada golpe de un Hatsu que da muchos. */
+    public static void swing(Player player, String focus, int color) {
+        if (!NenConfig.COMMON.castAnimations.get()) return;
+        State s = STATES.computeIfAbsent(player.getId(), id -> new State());
+        begin(s, Phase.RELEASE);
+        for (CastFocus f : CastFocus.values()) if (f.id.equals(focus)) s.focus = f;
+        s.type = NenCapabilityProvider.get(player).getNenType();
+        s.color = color;
+        s.start = ticks - 1;
+    }
+
     /** El propio jugador empieza a cargar: se ve al momento, sin esperar al servidor. */
     public static void startLocal(Player player, INenCapability cap, HatsuTechnique tech, Phase phase, int full) {
         if (!NenConfig.COMMON.castAnimations.get()) return;

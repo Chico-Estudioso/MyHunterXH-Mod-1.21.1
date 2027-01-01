@@ -8,7 +8,7 @@ suelo está en 24; z: delante es negativo), y de ahí salen los giros. Los archi
 import json, math, os, sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 OUT=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../src/main/resources/assets/myhunterxh/player_animations')
-from comun import mat, P, clip, unwrap
+from comun import mat, P, clip, unwrap, spin
 A={}
 def add(name,charge,release,channel=None):
     A[name+'.charge']=unwrap(charge); A[name+'.release']=unwrap(release)
@@ -112,6 +112,32 @@ c=P(waist=(16,0,0),r=(3.6,2.6,-7),l=(-3.6,3.6,-7.6),rl=(18,0,4),ll=(-20,0,-4),rp
 u=P(waist=(-8,0,0),r=(-12,6,-4.4),l=(12,6,-4.4),rl=(8,0,9),ll=(-8,0,-9),rpos=(0,-.9,0),head=(-6,0,0))
 quick('guard',(0,c,'linear'),(.14,c,'linear'),(.25,u,'easeOutBack'),(.4,u,'linear'),(.62,N,'easeInOutSine'))
 
+# barrido: coge impulso al revés, salta y da una vuelta entera con la pierna estirada; cae agachado
+c=P(waist=(18,34,0),r=(3,7,-8),l=(8,8.4,5),rl=(22,0,6),ll=(-26,0,-6),rpos=(0,-2.6,0),head=(6,0,0))
+u=P(waist=(10,-10,-24),r=(-9.6,2,6.4),l=(5,3,-10.6),rl=(-10,-10,72),ll=(-34,0,-4),rpos=(0,1.6,0))
+v=P(waist=(26,-22,-10),r=(-10,6,5),l=(6,9,-8.6),rl=(-16,0,48),ll=(-30,0,-10),rpos=(0,-3.2,0))
+quick('sweep',(0,c,'linear'),(.06,c,'linear'),(.14,u,'easeOutCubic'),(.40,u,'linear'),(.50,v,'easeOutCubic'),(.64,v,'linear'),(.86,N,'easeInOutSine'))
+spin(A['sweep.release'],(0,0,0,'linear'),(.06,20,0,'linear'),(.16,-110,1.5,'easeInQuad'),(.34,-330,2.2,'linear'),(.46,-360,0,'easeOutCubic'))
+# patada al frente: la rodilla arriba, el pie sale recto y el cuerpo se echa atrás
+c=P(waist=(14,-16,0),r=(-5.4,5,-7),l=(3.6,4,-8),rl=(-58,0,2),ll=(12,0,-3),rpos=(0,-.6,0))
+u=P(waist=(-26,22,0),r=(-9,7.4,4),l=(6.4,4.4,-7.4),rl=(-102,0,-2),ll=(20,0,-4),rpos=(0,-1,-2),head=(14,0,0))
+quick('kick',(0,c,'linear'),(.07,c,'linear'),(.15,u,'easeOutCubic'),(.36,u,'linear'),(.46,c,'easeInOutSine'),(.68,N,'easeInOutSine'))
+# remolino: se enrosca, gira dos segundos sobre un pie con los brazos abiertos, se para en seco y se tambalea
+c=P(waist=(20,46,0),r=(4,5,-7.6),l=(8.6,8,4.6),rl=(16,0,5),ll=(-18,0,-5),rpos=(0,-2,0),head=(6,0,0))
+u=P(waist=(-4,0,0),r=(-13.4,2.4,-1),l=(13.4,2.4,-1),rl=(-34,24,14),ll=(0,0,-1),rpos=(0,.4,0))
+s0=P(waist=(10,-18,0),r=(-12.6,5,-4),l=(12.6,5,-4),rl=(-10,0,20),ll=(6,0,-20),rpos=(0,-2,0),head=(-4,0,0))
+s1=P(waist=(14,6,15),r=(-12,8,-3),l=(11,4,-5),rl=(12,0,10),ll=(-16,0,-14),root=(0,0,7),rpos=(0,-1.2,0),head=(10,0,14))
+s2=P(waist=(-10,-8,-14),r=(-11,4.6,-5),l=(12,8.6,-2),rl=(-18,0,15),ll=(14,0,-9),root=(0,0,-7),rpos=(0,-1,0),head=(-10,0,-14))
+s3=P(waist=(12,2,7),r=(-9.6,9.6,-4),l=(9,8,-4),rl=(6,0,7),ll=(-8,0,-8),root=(0,0,3),rpos=(0,-.6,0),head=(12,0,6))
+quick('whirl',(0,c,'linear'),(.08,c,'linear'),(.20,u,'easeOutCubic'),(1.98,u,'linear'),(2.05,s0,'easeOutCubic'),(2.24,s0,'linear'),(2.55,s1,'easeInOutSine'),(2.95,s2,'easeInOutSine'),(3.3,s3,'easeInOutSine'),(3.7,N,'easeInOutSine'))
+spin(A['whirl.release'],(0,0,0,'linear'),(.08,26,0,'linear'),(.38,-330,0,'easeInQuad'),(2.0,-2880,0,'linear'))
+
+# ráfaga: siete palmas seguidas, una mano detrás de otra, y se queda en guardia baja
+a=P(waist=(12,-22,0),r=(-1.6,4,-13.4),l=(6.6,7.4,-1.6),rl=(24,0,5),ll=(-26,0,-5),rpos=(0,-1.8,-1),head=(4,0,0))
+b=P(waist=(12,22,0),r=(-6.6,7.4,-1.6),l=(1.6,4,-13.4),rl=(24,0,5),ll=(-26,0,-5),rpos=(0,-1.8,-1),head=(4,0,0))
+g=P(waist=(8,14,0),r=(-4,7.6,-6.4),l=(2.4,5.4,-9.4),rl=(20,0,5),ll=(-22,0,-5),rpos=(0,-1.4,0),head=(4,0,0))
+quick('flurry',*[(round(.065*i,3),a if i%2==0 else b,'easeInOutSine' if i else 'linear') for i in range(8)],(.56,g,'easeOutCubic'),(.9,g,'linear'),(1.15,N,'easeInOutSine'))
+
 # Shu: el arma en alto y la otra palma por la hoja, de la empuñadura a la punta. Aquí el brazo se dice por sus giros, porque lo
 # que importa es hacia dónde mira el arma: sale de la mano hacia delante (0, 0.17, -0.98) y su punta está a 15 píxeles.
 HILT,TIP=(-1,9,-3.2),(-1,11,-15)
@@ -213,6 +239,24 @@ fquick('guard',(0,c,'linear'),(.14,c,'linear'),(.25,u,'easeOutBack'),(.38,u,'lin
 c=H(r=(S(-11,12,-1),S(-4.6,7.4,-10.6),-20),l=(S(11,12,-1),S(4.6,7.4,-10.6),20))
 u=H(r=(S(-11,12,0),S(-12.4,3.4,-10.4),30),l=(S(11,12,0),S(12.4,3.4,-10.4),-30))
 fquick('howl',(0,c,'linear'),(.18,c,'linear'),(.3,u,'easeOutBack'),(1.3,u,'linear'),(1.55,OFF,'easeInCubic'))
+# barrido: los brazos pasan de un lado al otro, por debajo de la mira
+c=H(r=(S(-9,12,-1),S(2.4,9,-10.4),-20),l=(S(11,13,1),S(9,11,-8),0))
+u=H(r=(S(-12,11,0),S(-12.4,6.4,-9),20),l=(S(10,12,-2),S(.6,8.4,-11.4),20))
+fquick('sweep',(0,c,'linear'),(.06,c,'linear'),(.18,u,'easeOutCubic'),(.42,u,'linear'),(.66,OFF,'easeInCubic'))
+# patada: los puños, recogidos a los lados
+c=H(r=(S(-11,12,0),S(-6.4,7,-10.4),-25),l=(S(11,12,0),S(6.4,7,-10.4),25))
+u=H(r=(S(-12,13,2),S(-9.6,9.4,-8.4),-15),l=(S(11,12,0),S(8,6.4,-10.4),30))
+fquick('kick',(0,c,'linear'),(.07,c,'linear'),(.15,u,'easeOutCubic'),(.36,u,'linear'),(.6,OFF,'easeInCubic'))
+# remolino: los brazos abiertos a los lados mientras gira, y a la deriva cuando se marea
+c=H(r=(S(-10,11,-2),S(3,7.4,-10.6),-30),l=(S(11,12,-1),S(8,10,-9),0))
+u=H(r=(S(-11,12,0),S(-12.4,5.4,-10),20),l=(S(11,12,0),S(12.4,5.4,-10),-20))
+v=H(r=(S(-11,13,0),S(-9.4,8.6,-10.6),0),l=(S(11,12,0),S(11,5,-10.4),-30))
+fquick('whirl',(0,c,'linear'),(.08,c,'linear'),(.2,u,'easeOutCubic'),(2.0,u,'linear'),(2.4,v,'easeInOutSine'),(2.9,u,'easeInOutSine'),(3.3,OFF,'easeInCubic'))
+# ráfaga: las dos palmas por debajo de la mira, una detrás de otra
+a=H(r=(S(-9,10,-4),S(-3.6,5.4,-15),-50),l=(S(11,13,1),S(7.6,9.6,-8.6),40))
+b=H(r=(S(-11,13,1),S(-7.6,9.6,-8.6),-40),l=(S(9,10,-4),S(3.6,5.4,-15),50))
+g=H(r=(S(-11,12,0),S(-6.6,8,-10),-40),l=(S(10,11,-2),S(5,7,-12),40))
+fquick('flurry',*[(round(.065*i,3),a if i%2==0 else b,'easeInOutSine' if i else 'linear') for i in range(8)],(.56,g,'easeOutCubic'),(.9,g,'linear'),(1.12,OFF,'easeInCubic'))
 def fedge(rot,hand,k,l=None):
     sh,q=armed(rot,hand,k,off=(.4,.6,.6)); h=H(l=l or ((12,11,-3),q,0)); h.b['right_arm']=(rot,(sh[0],-sh[1],sh[2])); return h
 low=((9,16,3),(9,24,1),0)

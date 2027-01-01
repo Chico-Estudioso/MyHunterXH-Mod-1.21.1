@@ -62,6 +62,12 @@ def unwrap(c):
             prev=v
     return c
 
+def spin(c,*keys):
+    """las vueltas del cuerpo entero, cabeza incluida, que también se ven andando: [(t, grados, lo que sube, easing)]. Va después de unwrap: aquí 720 son dos vueltas"""
+    c['bones']['spin']={'rotation':{f'{t:.2f}':{'vector':[0,round(a,1),0],'easing':e} for t,a,_,e in keys}}
+    if any(up for _,_,up,_ in keys): c['bones']['spin']['position']={f'{t:.2f}':{'vector':[0,round(up,1),0],'easing':e} for t,_,up,e in keys}
+    return c
+
 # ── El arma en la mano derecha ──
 def mul(m,v): return [sum(m[r][c]*v[c] for c in range(3)) for r in range(3)]
 def mm(a,b): return [[sum(a[r][k]*b[k][c] for k in range(3)) for c in range(3)] for r in range(3)]

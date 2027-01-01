@@ -22,6 +22,8 @@ public final class Cast implements Cloneable {
     public int rgb, seed;
     /** Los saltos del aura, doce por segundo: lo pintado cambia a la vez que ella. */
     public int beat;
+    /** El reloj del mundo, en segundos: para lo que late a su compás. */
+    public double clock;
     /** Se ve por los ojos de quien lo lanza. */
     public boolean mine;
     /** El aura que tendría sin el Hatsu. */

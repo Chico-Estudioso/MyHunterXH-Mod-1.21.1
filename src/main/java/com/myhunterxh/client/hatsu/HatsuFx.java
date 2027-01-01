@@ -67,6 +67,18 @@ public abstract class HatsuFx {
     /** Si lo que dura es de quien lo lanza, aunque de paso le dé a alguien: que ese muera no lo acaba. */
     public boolean owns() { return false; }
 
+    /** De los que avisan varias veces y cada aviso lo dibuja todo otra vez: el de antes se quita en el momento, sin despedirse. */
+    public boolean renews() { return false; }
+
+    /** Si lleva algo puesto en los brazos mientras dura: en primera persona va encima del brazo de Minecraft, se mueva como se mueva. */
+    public boolean sleeves(Cast c) { return false; }
+
+    /** Lo que lleva puesto en un brazo. {@code arm}: su número en {@link Cast#body}; {@code m}: de los píxeles de esa pieza a su sitio. */
+    public void sleeve(Stage s, Cast c, int arm, double[] m) {}
+
+    /** El gesto que hace con cada aviso de los que vienen después del primero, por el nombre que tiene en CastFocus, si el servidor no lo manda. Null, ninguno. */
+    public String gesture(int mode) { return null; }
+
     /** Si se sigue viendo aunque quien lo lanza se haya vuelto invisible. */
     public boolean stays() { return false; }
 
