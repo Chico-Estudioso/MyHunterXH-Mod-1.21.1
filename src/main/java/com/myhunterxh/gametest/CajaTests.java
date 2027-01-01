@@ -30,6 +30,8 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Locale;
+
 /**
  * La trama del Cazador de Tesoros, jugada entera dos veces: quien anda con cuidado y da la caja, con las tumbas bajo tierra; y quien cae en todas las trampas, se
  * equivoca de letra y dice que estaba vacía, con ellas encima del suelo. Mirar las líneas {@code TRAMA caja} de la CI.
@@ -110,7 +112,15 @@ public class CajaTests {
         /** Baja hasta el fondo y se queda delante del pedestal. True cuando ya está. */
         boolean down(Crypt it) {
             if (walk == null) walk = TombWalk.in(p, it.tomb, careful);
-            return walk.tick();
+            boolean there = walk.tick();
+            clean(it);
+            return there;
+        }
+
+        /** Por el camino bueno no salta ninguna. */
+        void clean(Crypt it) {
+            Vec3 l = it.tomb.local(p.position());
+            if (careful) check(it.tomb.mistakes() == 0, String.format(Locale.ROOT, "Salta una trampa por el camino bueno en %s (%s, %s), en %.2f, %.2f", now, it.phase(), Integer.toBinaryString(it.tomb.sprung()), l.x, l.z));
         }
 
         /** Sale. True cuando ya está en la calle. */
@@ -122,12 +132,12 @@ public class CajaTests {
                 leaves = true;
             }
             if (leaves) walk.tick();
+            clean(it);
             if (leaves && !counted && it.tomb.zone(p) == TombPlan.Zone.OUT) {
                 counted = true;
                 mistakes += it.tomb.mistakes();
                 check(it.tomb.has(Tomb.STEP) != careful, careful ? "El escalón salta aunque se vaya agachado" : "El escalón no salta");
-                if (careful) check(it.tomb.mistakes() == 0, "Salta una trampa por el camino bueno en " + now);
-                else if (!(it instanceof Race)) check(it.tomb.mistakes() == it.tomb.plan.traps(), "Se libra de alguna trampa sin querer en " + now);
+                if (!careful && !(it instanceof Race)) check(it.tomb.mistakes() == it.tomb.plan.traps(), "Se libra de alguna trampa sin querer en " + now);
             }
             return out && it.zone() == TombPlan.Zone.OUT;
         }
@@ -176,6 +186,7 @@ public class CajaTests {
                 if (walk == null) walk = TombWalk.in(p, it.tomb, careful);
                 boolean waits = careful && walk.entering() >= it.room() && !it.phase().equals("reached") && !it.phase().equals("taken");
                 if (!waits) walk.tick();
+                clean(it);
                 Vec3 l = it.tomb.local(it.ahead());
                 TombPlan.Gallery g = it.tomb.plan.at(l.x, l.z);
                 check(g == null || g.under(g.c(l.x), g.r(l.z)) < 0, "Temprano pisa una trampa");

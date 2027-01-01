@@ -1104,6 +1104,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Nada hace daño:** los dardos son de goma y el foso tiene paja. Lo que se pierde es una vasija por cada trampa que salta, y la última no se rompe nunca.
 - **Concretado al construirlo:** el tercer trozo del mapa sale de los cofres con dueño, y quien no dé con la puerta lo recibe de Osvaldo. En la tercera tumba se sigue a alguien en vez de mirar. Y en el segundo final las trampas las pones tú.
 - **Comprobado fuera del juego:** 3600 tumbas andadas enteras, todas con salida. Con cuidado se tarda 25 s de media en llegar al fondo y salir, sin contar lo que se tarde en mirar.
+- **Dos fallos que cazó la CI:** caer al foso saltando quitaba medio corazón, y los personajes de las tramas empujaban: Temprano metía debajo de la bola a quien esperaba a su lado. Ya no empuja ninguno.
 - **Sin probar en juego:** T500 a T514.
 
 ### 2027-01-01 — El nombre (#358)
