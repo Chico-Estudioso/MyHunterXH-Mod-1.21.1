@@ -30,7 +30,7 @@ Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres 
 
 | | Pregunta | Lo que haría |
 |---|---|---|
-| **BG2** | La historia de los instructores, cómo se cruzan y cómo conoces a cada uno | Te la propongo entera en un documento corto, y tú corriges. Hasta entonces no se construye |
+| **BG2** | [La historia de los instructores](GUION-INSTRUCTORES.md), cómo se cruzan y cómo conoces a cada uno (IN5 a IN7) | Los ocho asuntos, un encargo de cada uno, y guardar a los Zoldyck y a los Kurta para su linaje. Hasta que digas que sí no se construye |
 | **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
 | **DF4** | Cómo se llaman los cinco enemigos nuevos, y quiénes son | Están hechos con el nombre de su papel. Te propongo nombre e historia, aparte |
 

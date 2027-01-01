@@ -134,7 +134,7 @@ Estos cuatro son los únicos de la Caldera con nombre propio. El resto de su gen
 
 ### Su historia, y cómo se cruzan
 
-🟦 **Cada instructor tiene su vida y sus líos con los demás.** Hablando con uno te habla de otro, te dice dónde encontrarlo y te pasa su contacto. Se hace en el bloque siguiente, para los nuevos y para los dieciocho de ahora: te propongo la historia de todos en un documento corto, tú corriges, y hasta entonces no se construye.
+🟦 **Cada instructor tiene su vida y sus líos con los demás.** Hablando con uno te habla de otro, te dice dónde encontrarlo y te pasa su contacto. Se hace en el bloque siguiente, para los nuevos y para los dieciocho de ahora: la propuesta está en [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md), y hasta que el autor diga que sí no se construye.
 
 🟦 **Machi y Quilate** (del autor, 2027-01-01):
 
@@ -279,7 +279,7 @@ Su dueño no la pierde. 🟦 Te quedas con esa para siempre, y **solo se cambia 
 
 | | Pregunta | Lo que haría |
 |---|---|---|
-| **BG2** | **La historia de los instructores** y cómo se conoce a cada uno, los nuevos y los dieciocho de ahora | Te traigo el documento: quién es, qué le pasa con los demás, dónde está y qué te pide |
+| **BG2** | **La historia de los instructores** y cómo se conoce a cada uno, los nuevos y los dieciocho de ahora | [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md), por confirmar |
 | **BG5** | Las tramas de las nueve familias. Son historia, así que van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
 
 **Contestadas el 2027-01-01:** las fichas (BG1), las Manos de asesino como estaban pensadas (BG3) y la hoja de la mano (BG4). Las dos últimas chocaban con dos natas que ya no existen.

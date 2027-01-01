@@ -11,7 +11,7 @@ implementación definido en el mega-prompt del Sistema de Nen.
 | **0.7.0** | 1.21.1 | El mod pasa a la 1.21.1. Desde el apartado 0.88.0 |
 | **0.7.1** | 1.21.1 | El In y el Gyo. Desde el apartado 0.90.0 |
 
-## [Documentos] — 2027-01-01 — Los acabados, archivados (#PRARCHIVO)
+## [Documentos] — 2027-01-01 — Los acabados, archivados (#366)
 
 - Los 46 documentos de lo que ya está hecho pasan a [`docs/archivados/`](docs/archivados/README.md), con una tabla que dice de qué va cada uno. Fuera quedan los 25 que se están usando o esperan una respuesta.
 - Sacar o meter uno es una orden, `archivar.py`, que arregla los enlaces sola. `enlaces.py` dice si queda alguno roto.
@@ -32,13 +32,13 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
-## [0.143.0] — 2027-01-01 — A los jefes se llega progresando (#PRRIVAL)
+## [0.143.0] — 2027-01-01 — A los jefes se llega progresando (#366)
 
 - **Las cartas de jefe contestan a quien es Cazador ★3** o ya se ha ganado la isla. Antes, con buen equipo de Minecraft se podía retar a Illumi recién aprobado el Examen, quedarse la llave de Pórpora y saltarse el arco 2. Si es pronto, la carta no se gasta y el Libro dice qué falta.
 - **Cada jefe tiene un nivel del que no baja,** de 39 (Illumi) a 50 (Meruem). Quien llega a su hora no nota nada.
 - **Los nodos no se saltan con lava ni con dinamita:** en ese capítulo, lo que no fuera un golpe tuyo les hacía todo el daño antes de usar el Ojo de Aura.
 
-## [0.142.0] — 2027-01-01 — Rivales que piensan (#PRRIVAL)
+## [0.142.0] — 2027-01-01 — Rivales que piensan (#366)
 
 - **Los rivales se fijan en lo que haces.** Hay seis costumbres: cortarte la carga, contestar con la suya, irse a curar, engañarte, esquivar lo que repites y mandar a otro. Cada uno sabe una o dos; los mejores, tres. Las llevan los enemigos corrientes, los jefes de las mafias, los instructores cuando van en serio y los siete grandes.
 - **No pegan más que antes.** Lo que hacen es en vez de pegar. Siempre tardan un poco y siempre avisan.
@@ -47,14 +47,14 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **A la cabeza duele más** lo que vuela: flechas, tridentes y Hatsus. También a ti.
 - Para probar: `/hxh costumbre <cuál>`.
 
-## [0.141.0] — 2027-01-01 — La ficha de cada Hatsu (#PRFICHA)
+## [0.141.0] — 2027-01-01 — La ficha de cada Hatsu (#366)
 
 Por dentro: jugando no cambia nada.
 
 - **Una línea por Hatsu** en `hatsu/HatsuSheets`: quién lo enseña, su gesto, su elemento, la herida que deja, con qué choca, si solo te toca a ti y si ya tiene su dibujo. Antes eran siete listas en siete archivos, y de dos de ellas nadie avisaba si te las dejabas. Las listas salen ahora de la ficha.
 - `que-falta.py` y `ficha.py` leen la ficha. Dicen de los 74 Hatsus lo mismo que decían antes.
 
-## [0.140.0] — 2027-01-01 — Delante del trono (#PRFLOR)
+## [0.140.0] — 2027-01-01 — Delante del trono (#366)
 
 - **Quien te hace renacer la primera vez es Kolumflower,** una flor más alta que una casa, delante del trono del Palacio. Se pelea de verdad y no se le puede ganar. A la tercera te coge.
 - **La segunda, PilarDeath.** Duerme contra un pilar hasta que lo tocas. Le das la ofrenda y después hay que vencerle. Si pierdes, vuelves cuando quieras sin dar otra.

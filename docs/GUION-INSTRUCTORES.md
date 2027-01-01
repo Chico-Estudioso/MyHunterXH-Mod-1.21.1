@@ -1,0 +1,156 @@
+# Guion — Los instructores 🟨
+
+**Propuesta, sin confirmar y sin construir (2027-01-01).** Cómo se conoce a cada uno, qué le pasa con los demás y qué te va contando.
+
+- 🟦 **Del autor.** Lo demás es mío, y se puede cambiar entero.
+- Los nombres, lo que enseña cada uno y lo que piden los doce nuevos están en [`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md#las-fichas).
+
+![Quién te habla de quién](img/instructores-hilos.jpg)
+
+*Esquema, con las caras del mod. Los que salen en gris son los doce nuevos, que aún no tienen cara. El color del marco es su tipo.*
+
+## Cómo se conoce a uno
+
+Hoy te dan un número de teléfono y ya está. Pasa a ser esto:
+
+1. **Alguien te habla de esa persona,** y te dice dónde encontrarla. La brújula te lleva.
+2. **Está en su sitio, haciendo lo suyo.** No te esperaba.
+3. 🟦 **Te pide algo.** Cada uno, lo suyo: ya no es una lección para todos.
+4. **Si lo haces, te enseña y te da su número.** Las lecciones siguen ahí, para entrenar y subir el vínculo.
+
+🟦 **El primero sale en un par de minutos.** Gon te llama al acabar el Examen, y quien es de tu tipo está en el Puesto más cercano. Su encargo es corto.
+
+## Los mensajes
+
+- **Te escriben ellos,** uno al día como mucho y nunca en mitad de una pelea. Se leen en su ficha del Teléfono.
+- **Cuanto más vínculo, más se les escapa.** Con Trato, hablan de lo suyo. Con Enseñanza, de la otra persona, como quien no quiere la cosa. Con Confianza, te piden un recado.
+- **Un asunto entre dos** son tres recados y una escena al final, con los dos delante. Da una pegatina para la túnica y nada que pegue más fuerte.
+- **Al renacer no te conocen,** pero lo que arreglaste sigue arreglado. Y no saben por qué.
+
+## Los ocho asuntos
+
+### 1. Machi y Quilate
+
+🟦 Son hermanos. Quilate se negó en redondo a que Machi entrara en el Genei Ryodan, y huyó de Ciudad Meteoro. Al volver se enteró de lo que había pasado con ella. Desde entonces se odian, y en los mensajes se nota que se echan de menos.
+
+- **Cada semana, alguien paga una deuda de Quilate.** Es Machi.
+- **Cada semana, en la puerta de la sastrería aparece una aguja de oro** que a la mañana siguiente ya no está. Es Quilate.
+- Ninguno sabe lo del otro. **Tú sí.**
+
+> **Machi:** Si ves a uno lleno de oro, dile que no le estoy buscando.
+>
+> **Quilate:** ¿La sastrería sigue abierta? Pregunto por preguntar.
+>
+> **Quilate:** No le digas que he preguntado. Bueno. Dile que no he preguntado.
+
+**Cómo acaba.** Quilate entra en la sastrería. No se abrazan. Deja una aguja en la mesa, y Machi le cose el abrigo sin mirarle. A la mañana siguiente, la aguja sigue ahí: **es la primera pieza suya que dura.**
+
+### 2. Nobunaga y Uvogin
+
+Uvogin le dijo «vuelvo en un rato» y se metió en un juego. Nobunaga sigue sentado en el mismo sitio, guardándole el hueco. Uvogin cree que lleva allí una tarde.
+
+> **Nobunaga:** No estoy esperando a nadie. Estoy sentado.
+>
+> **Uvogin:** ¿Que cuánto llevo? Yo qué sé. ¿Un rato?
+
+**Cómo acaba.** Nobunaga, con la consola del revés: *«¿Y esto por dónde se abre?»*. Uvogin sale antes de que lo averigüe. Se pegan tres días seguidos, y en la sala vacía ya hay dos sitios.
+
+### 3. Porporoncho Sharp y Kortopi
+
+Kortopi copió un cuadro de Porporoncho tan bien que ya nadie sabe cuál es cuál. **Por eso le tiene miedo a la hoja en blanco:** desde entonces no empieza ninguno nuevo, y pinta encima de lo que ya hay.
+
+Kortopi sí lo sabe. Porporoncho tiene colgada la copia, y le encanta.
+
+**Cómo acaba.** Tú decides si se lo dices. Da igual lo que elijas: Porporoncho le lleva a Kortopi una hoja en blanco. *«Copia esto.»* Kortopi se queda mirándola un buen rato. *«Es la primera vez que no sé.»*
+
+### 4. Leorio y Sosta
+
+Leorio lleva dos años escribiendo a quien firmó un librito de curar con lo que tengas a mano. Nunca le ha contestado. **Sosta está en una celda,** y quien la vigila le tira las cartas por la reja. Las ha leído todas.
+
+> **Leorio:** Será que tiene mucho lío. Yo también tendría mucho lío. ¿Tú crees que tiene mucho lío?
+
+**Cómo acaba.** Al liberar la Caldera, Leorio recibe cuarenta y una respuestas el mismo día. La primera dice: *«No. Eso se cose al revés.»*
+
+### 5. Meruem y Komonrra
+
+Una partida por mensaje: las jugadas las llevas tú. Komonrra no ve el tablero y gana siempre. Meruem no duerme.
+
+> **Meruem:** Dile que alfil a la cuarta. Y que no sonría.
+>
+> **Komonrra:** Dile que pierde en doce. Y que respire.
+
+**Cómo acaba.** Meruem va a la casa de baños. Se sienta, pierde en persona y pide otra. Es la primera vez que pide algo por favor.
+
+### 6. Kuin Lila y Biscuit
+
+Cincuenta años discutiendo quién enseñó a quién.
+
+> **Kuin Lila:** Dile a esa cría de sesenta que la espalda, recta.
+>
+> **Biscuit:** ¡No la conozco de nada! Y tengo veinte.
+
+**Cómo acaba.** Una carrera hasta lo alto del molino. No quieren decirte quién ganó. Luego, a solas, cada cual te cuenta que se dejó ganar.
+
+### 7. Virsical y Ronoban
+
+Vecinos de la Caldera. Virsical saca la tierra y Ronoban la vuelve a meter barriendo. Hace años que no se hablan: se dejan notas.
+
+**Cómo acaba.** La casa que enterró Virsical está **justo debajo de la puerta que barre Ronoban,** que lo sabía desde el principio. No se lo dijo porque, mientras la buscara, tendría a alguien cavando cerca.
+
+### 8. Gon y Ging
+
+Gon busca a su padre. Tú ya sabes dónde está.
+
+> **Gon:** ¡No me lo digas! Si me lo dices, no lo he encontrado yo.
+>
+> **Ging:** ¿Y pesca bien?
+
+**No acaba.** Es el único. Ging te da un anzuelo para que te lo dejes olvidado en la orilla, y Gon pesca con él sin saber de quién es. Lo demás es cosa de Gon.
+
+## Los dieciocho de ahora
+
+| | Dónde está | Qué te pide | De quién te habla |
+|---|---|---|---|
+| **Gon** | En la orilla más cercana a un Puesto, pescando | Sacar juntos el pez grande: él tira y tú no le sueltas | Killua, Ging |
+| **Killua** | En lo alto de un Puesto, con los pies colgando | Quitarle la chocolatina de la mano | Gon, Kalluto |
+| **Leorio** | En una tienda con cola, junto a un Puesto | Atender a quien lleva más rato esperando | Kurapika, Sosta |
+| **Kurapika** | En el archivo de la Sede de la Asociación | Guardarle un secreto. Ese día, tres personas te preguntan por él | Leorio, Pairo, Melody |
+| **Illumi** | No tiene sitio. Una noche está detrás de ti | 2.000 Jenny, como ahora | Hisoka, Killua |
+| **Pairo** | En un jardín lleno de campanillas colgadas | Cruzarlo con los ojos cerrados sin que suene ninguna | Kurapika, Komonrra |
+| **Biscuit** | En el dojo del bosque. Alguien barre y alguien muy serio da órdenes | Adivinar quién manda | Kuin Lila |
+| **Hisoka** | En la arena abandonada | Ganarle un duelo, como ahora | Illumi, Machi |
+| **Shizuku** | En cualquier ruina donde haya un libro abierto | Presentarte. Tres veces, en tres días: para ella siempre es la primera | Kortopi, Nobunaga |
+| **Kortopi** | En la pirámide que copió | Encontrar, entre treinta cosas iguales, la de verdad | Shizuku, Porporoncho Sharp |
+| **Silva** | En Kukuroo, con su carta | Ganarle un duelo, como ahora | Illumi, Kalluto |
+| **Morel** | En el faro | Mantener la luz encendida una noche entera | Melody, Ínfernal |
+| **Ging** | La torre está vacía. Hay tres notas | Encontrarle, y luego el duelo de ahora | Gon, Razor |
+| **Razor, Pouf, Uvogin, Neferpitou y Meruem** | En Greed Island | Vencerlos, como ahora | Ging · Melody y Meruem · Nobunaga · Meruem · Komonrra y Pouf |
+
+**Y los nuevos, de quién te hablan:** Machi, de Quilate y de Hisoka · Kalluto, de Killua y de Silva · Melody, de Kurapika y de Pouf · Nobunaga, de Uvogin y de Shizuku · Komonrra, de Pairo y de Meruem · Kuin Lila, de Biscuit y de Ínfernal · Porporoncho Sharp, de Kortopi · Quilate, de Machi y de Virsical, que le deja esconderse en sus agujeros · Virsical y Ronoban, uno del otro · Sosta, de Leorio · Ínfernal, de Kuin Lila.
+
+## Lo que se cuenta de pasada
+
+Sin recados ni escena: solo sale en los mensajes.
+
+- **Hisoka** invita a cenar a Machi todas las semanas. Ella dice que no y le cobra la consulta.
+- **Shizuku** apunta tu nombre en la libreta. Un día te enseña la primera página, y eres tú.
+- **Morel** veía desde el faro el humo de una montaña. Una noche dejó de verlo. **Así se encuentra la Caldera apagada.**
+- **Ínfernal** aprendió con Kuin Lila y dejó de escribirle cuando se apagó el horno. Le da vergüenza.
+- **Pouf** oye una flauta al otro lado del mar, y no soporta que toque mejor.
+- **Neferpitou** juega con unos papelitos que ha encontrado. Kalluto lleva una semana oyendo ronronear.
+- **Razor** se quedó en la isla porque Ging se lo pidió, y fue el primero que se fiaba de él.
+
+## Lo que se guarda para los linajes
+
+Estas dos historias son de las tramas de los linajes ([BG5](DECISIONES.md#2-el-bloque-grande)). Aquí solo asoman:
+
+- **Los Zoldyck.** Illumi, Kalluto y Silva te preguntan por Killua, cada uno a su manera. Killua solo pregunta por Kalluto.
+- **Kurapika, Pairo y Melody.** Melody toca para que Kurapika duerma. Pairo te pide que le digas que está bien.
+
+## Lo que hay que decidir
+
+| | Pregunta | Lo que haría |
+|---|---|---|
+| **IN5** | Lo que te piden la primera vez, ¿un encargo de cada uno o la lección de ahora? | Un encargo de cada uno |
+| **IN6** | ¿Qué asuntos entre dos valen, y cuáles cambias? | Los ocho |
+| **IN7** | Los Zoldyck y los Kurta, ¿aquí o en la trama de su linaje? | En la de su linaje |

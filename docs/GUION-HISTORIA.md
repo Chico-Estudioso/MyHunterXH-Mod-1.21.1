@@ -237,7 +237,7 @@ Los jefes siguen siendo 7 y en el mismo orden. Neferpitou y Meruem abren el cami
 
 - **La voz no es del Primero** (K5, la A): le vences en el tercer renacer y sigue hablando. Es Lo Olvidado, y el final de verdad es contra él, en el quinto. [Paso a paso](#de-quién-es-la-voz-).
 
-✅ **En el juego desde #PRFLOR:** los dos primeros renaceres. Del tercero en adelante sigue como estaba, salvo que las Puertas ya las abre la voz. El autor aprobó todas las frases el 2027-01-01.
+✅ **En el juego desde #366:** los dos primeros renaceres. Del tercero en adelante sigue como estaba, salvo que las Puertas ya las abre la voz. El autor aprobó todas las frases el 2027-01-01.
 
 Casi todo lo que ya se decía en los arcos 2 y 3 encaja sin tocar una palabra, porque **una planta carnívora caza con cebo**:
 
@@ -378,7 +378,7 @@ Hasta el 2027-01-01 se ganaba una habilidad nata, entre siete. No convencían, y
 
 ### Escena 8 — Volver con algo 🟨
 
-*(Hecha en #306 y repartida en #PRFLOR: el segundo renacer es de [PilarDeath](#el-segundo-renacer-pilardeath-), y el quinto, del Primero, que vuelve a su escalón.)*
+*(Hecha en #306 y repartida en #366: el segundo renacer es de [PilarDeath](#el-segundo-renacer-pilardeath-), y el quinto, del Primero, que vuelve a su escalón.)*
 
 > *(En el quinto. Está sentado en el mismo escalón. Esta vez levanta la vista antes de que llegues.)*
 >

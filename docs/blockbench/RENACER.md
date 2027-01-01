@@ -1,6 +1,6 @@
 # Quienes te hacen renacer: Kolumflower y PilarDeath
 
-Los dos cuerpos están hechos y **salen en su combate** ([`DISENO-GIGANTES.md`](../DISENO-GIGANTES.md)). Y desde #PRFLOR, **en la escena de la historia**, delante del trono, con los gestos nuevos. Los encargó el autor el 2026-12-31. Esta página es para quien la programe: cuándo pega cada gesto, dónde va cada cosa y lo que ocupa.
+Los dos cuerpos están hechos y **salen en su combate** ([`DISENO-GIGANTES.md`](../DISENO-GIGANTES.md)). Y desde #366, **en la escena de la historia**, delante del trono, con los gestos nuevos. Los encargó el autor el 2026-12-31. Esta página es para quien la programe: cuándo pega cada gesto, dónde va cada cosa y lo que ocupa.
 
 | | Modelo | Enemigo entero | Dónde sale | Lo que falta |
 |---|---|---|---|---|
