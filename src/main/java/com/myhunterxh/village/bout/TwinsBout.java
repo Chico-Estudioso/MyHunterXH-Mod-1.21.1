@@ -13,7 +13,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Lo que le haces a uno cura al otro, un momento después. Si en ese momento también le das al otro, no se cura ninguno. Quien ha caído se vuelve a levantar si su
- * gemelo le cura lo bastante, así que tienen que caer los dos.
+ * gemelo le cura lo bastante, pero solo una vez: sin saberlo cuesta el doble, y se acaba.
  */
 public final class TwinsBout extends Bout {
 
@@ -24,6 +24,8 @@ public final class TwinsBout extends Bout {
     /** Lo que le van a curar a cada uno, y cuándo. */
     private final float[] owed = new float[2], banked = new float[2];
     private final int[] due = new int[2];
+    /** Quién se ha levantado ya. */
+    private final boolean[] risen = new boolean[2];
     private int front;
 
     public TwinsBout(Call call) { super(call); }
@@ -43,7 +45,7 @@ public final class TwinsBout extends Bout {
             // El otro espera detrás, a unos pasos.
             f.setTarget(null);
             if (age % 10 != 0) continue;
-            Vec3 to = inside(p.position().add(flat(f.position().subtract(p.position())).scale(5)));
+            Vec3 to = inside(p.position().add(flat(f.position().subtract(p.position())).scale(3.5)));
             f.getNavigation().moveTo(to.x, to.y, to.z, 1);
             f.getLookControl().setLookAt(p);
         }
@@ -72,7 +74,8 @@ public final class TwinsBout extends Bout {
             return;
         }
         banked[i] += much;
-        if (banked[i] < to.getMaxHealth() * RISES) return;
+        if (risen[i] || banked[i] < to.getMaxHealth() * RISES) return;
+        risen[i] = true;
         to.setPosture(Posture.NONE);
         to.setHealth(banked[i]);
         banked[i] = 0;

@@ -19,7 +19,7 @@ import java.util.Objects;
 
 /**
  * A ratos pelea de frente, a medias hecho plumas, y casi todo lo atraviesa. A ratos se deshace en una nube: seis iguales que dan vueltas. A cinco se les caen
- * plumas al aletear; el que no pierde ninguna es él, y darle ahí le deja sin defensa. Con dos fallos se deja caer encima.
+ * plumas al aletear; el que no pierde ninguna es él, y darle ahí le deja sin defensa. Al que falla se le deja caer encima.
  */
 public final class CloudBout extends Bout {
 
