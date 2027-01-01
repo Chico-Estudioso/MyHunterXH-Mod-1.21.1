@@ -79,6 +79,9 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `tela.js` | **Lo que cuelga con peso**: cintas, faldas, cadenas, bufandas. Se dice de qué huesos está hecho, lo que pesa y qué no puede atravesar, y se calcula en todas las animaciones a la vez. Los paños de una falda se cosen entre sí (`sewn`). En una postura, `air` le da viento y cada cinta puede ser látigo o aro. Lo estrena la Arteria Carmesí |
 | `put` y `shed`, en `donde.js` | Dejar un hueso en un sitio del suelo aunque quien lo llevaba se mueva. Con `shed` se dice en la postura: el sombrero de la Arteria, la máscara de La Vena |
 | `hands`, en `jefe.js` | Las manos, ya preparadas: una (`to`), las dos en espejo (`both`) o apoyadas en el suelo con el tronco doblado (`floor`) |
+| `held`, en `jefe.js` | Un bastón, una lanza o cualquier cosa larga: se dice dónde está el palo, y la mano va con él en todo momento, sin hundirse ni patinar. También a dos manos, y se puede soltar |
+| `falda.js` | Faldas, faldones y batas: coloca los paños en campana y los deja listos para `tela.js` |
+| `glow_<algo>`, en `m.paint` | Que algo brille de su propio color, y no todo del mismo |
 | `cloak`, en `jefe.js` | Una capa entera en columnas de tres tramos, con una ola que la recorre. Se levanta y se abre. En la postura: `cape: [subida, abierta]`. La estrena el Corazón Escarlata |
 | `reach`, en `jefe.js` | Lleva una mano a un sitio sin buscar los giros: dónde, hacia dónde apuntan los dedos y adónde mira la palma. El codo sale solo |
 | `desde=`, en `brazo.js` | Busca el brazo a partir de la postura de la que viene, para que no dé un rodeo |

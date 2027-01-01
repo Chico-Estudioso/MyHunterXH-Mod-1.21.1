@@ -1,6 +1,6 @@
 # El Corazón Carmesí
 
-Aquí está cómo es cada uno del sindicato, qué gestos lleva y lo que falta para verlo en su capítulo. **Están hechos el [Corazón Escarlata](#corazón-escarlata), la [Arteria](#la-arteria-carmesí) y [La Vena](#la-vena)**, que esperan el visto bueno del autor 🟨. **No están enganchados:** en el juego siguen llevando el cuerpo de persona de siempre, con su piel.
+Aquí está cómo es cada uno del sindicato, qué gestos lleva y lo que falta para verlo en su capítulo. **Están hechos el [Corazón Escarlata](#corazón-escarlata), la [Arteria](#la-arteria-carmesí), [La Vena](#la-vena) y [El Sangrador](#el-sangrador)**, que esperan el visto bueno del autor 🟨. **No están enganchados:** en el juego siguen llevando el cuerpo de persona de siempre, con su piel.
 
 Son gente del mod, no de la serie. La regla es del [guion](../GUION-HISTORIA.md): **el núcleo es escarlata y los miembros, púrpura**. Nadie con nombre muere.
 
@@ -9,7 +9,7 @@ Son gente del mod, no de la serie. La regla es del [guion](../GUION-HISTORIA.md)
 | **Corazón Escarlata** | Dos fases. En la segunda se clava el Ojo de Aura: un rato con los nodos abiertos y otro con ellos cerrados. Desde el segundo renacer echa raíces | Que se vea de lejos si es momento de aguantar o de pegar | ✔ |
 | **Arteria Carmesí** | Segunda al mando. Frena y debilita, en la subasta | Que se note que manda sin levantar la voz | ✔ |
 | **La Vena** | Primera teniente, rapidísima. Aparece a tu espalda, y antes salta una chispa | Ligera y en tensión; el aviso tiene que verse en ella | ✔ |
-| **El Sangrador** | Dirige el taller donde se saca el aura. Mientras quede una máquina en pie, se cura | Alto y de taller, con sus frascos encima | |
+| **El Sangrador** | Dirige el taller donde se saca el aura. Mientras quede una máquina en pie, se cura | Alto y de taller, con sus frascos encima | ✔ |
 | **El Forzado** | No tenía Nen y le abrieron los nodos a la fuerza. Pega fuerte y dura poco | El cuerpo no le aguanta lo que lleva dentro | |
 | **Miembro y Verdugo Púrpura** | Rasos: uno de cerca y otro de lejos | Uniforme, para distinguirlos de un vistazo | |
 
@@ -71,6 +71,25 @@ Y los comunes: `sit`, `stagger`, `greet` y `talk_*`.
 
 Y los comunes: `sit`, `stagger`, `greet` y `talk_*`. Con `talk_right` dibuja la sangre dando la vuelta.
 
+## El Sangrador
+
+![El Sangrador desde los cuatro lados, en silueta y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-carmesi-sangrador-body.png)
+
+**«Cada frasco es una persona, y están etiquetadas.»** Por eso lleva seis tubos en abanico a la espalda, cada uno con su etiqueta y del color de un tipo de Nen. Su bastón es un portasueros, y del gancho cuelga el frasco grande: lo que le mandan las máquinas, todo junto y sin nombre. 63 huesos, 391 cubos y 26 animaciones; encorvado y todo, pasa de los 2 bloques, y el bastón llega a 2,8.
+
+En la espalda lleva el sello de quien le hizo las máquinas: la rueda dentada con una mano dentro, la misma que el capítulo nombra al acabar.
+
+| Momento | Gestos | Qué se ve |
+|---|---|---|
+| Quieto y andando | `idle`, `walk` | Mira por encima del hombro, los cuenta y le da un toque al frasco. Al andar lo lleva por delante |
+| Le rompes una máquina | `broken` | Le duele como si fuera suya, y el frasco baja |
+| Le rompes la última | `alone` | El frasco se apaga, lo sacude, da un golpe en el suelo y lo llena con lo que lleva a la espalda |
+| De cerca | `attack` (pega en el tic 3) | Con el pie del portasueros, a dos manos |
+| De lejos | `cast` (sale en el tic 10) | Lanza lo que hay en el frasco |
+| Al caer | `death` y `kneel` | No muere: se le va el bastón, cae de rodillas y los seis tubos se vacían uno a uno |
+
+Y los comunes: `sit`, `stagger`, `greet` y `talk_*`. Con `talk_left` te dice que no con el dedo: «No toques nada».
+
 ## Para engancharlos
 
 Cuando el autor los apruebe, en otro PR. **El Corazón:**
@@ -94,3 +113,10 @@ Cuando el autor los apruebe, en otro PR. **El Corazón:**
 2. En `VeinDuel`, `charge` al empezar el aviso (`DASH_WARNING`) y `dash` al aparecer. **Hoy puede andar y pegar mientras avisa:** si es así, el gesto se corta. Pararla sería cambiar el combate, y eso lo decide el autor.
 3. Al vencerla, `death` mientras habla, en vez de desaparecer.
 4. Con `visuals_3d` apagado, el cuerpo de hoy. Fotos: quieta, corriendo, a punto de salir, derrapando y sentada sin máscara.
+
+**El Sangrador:**
+
+1. `carmesi_sangrador` se dibuja con `carmesi_sangrador_body` a 0,5.
+2. En `WorkshopEncounter`, `talk_left` con su primera frase; `broken` cada vez que se rompa una máquina, y `alone` con la última.
+3. Al vencerlo, `death` mientras habla, en vez de desaparecer.
+4. Con `visuals_3d` apagado, el cuerpo de hoy. Fotos: quieto, andando, con una máquina rota, sin ninguna y de rodillas con los tubos vacíos.

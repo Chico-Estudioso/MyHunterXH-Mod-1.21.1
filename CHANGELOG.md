@@ -29,11 +29,12 @@ habilidad nata, cuando el autor apruebe las bestias jugando.
 
 ## [0.135.0] — En preparación — El Corazón Carmesí, con su cuerpo
 
-**Todavía no se ven en el juego.** Están los tres primeros.
+**Todavía no se ven en el juego.** Están los cuatro primeros.
 
 - **El Corazón Escarlata:** se toma el pulso mientras te mira, y su capa, por detrás, es un corazón. Cuando se clava el Ojo de Aura, se le ve en el pecho: con el ojo abierto y las venas encendidas, aguanta; cuando se lo tapa con la mano, pégale.
 - **La Arteria Carmesí:** toda ella es un torniquete, con un sombrero enorme y dos cintas que pesan y se arrastran. Con una te alcanza; con las dos te rodea y aprieta. En la subasta, chasquea los dedos y se apagan las luces.
 - **La Vena:** una corredora con cuchillas en los pies, una coleta en forma de rayo y la línea de su pulso en la máscara. Antes de aparecer a tu espalda se pone en posición de salida. Nadie le ha visto la cara; gánale y se la verás.
+- **El Sangrador:** seis tubos de colores a la espalda, cada uno con su etiqueta, y un portasueros como bastón. Cada máquina que le rompes le duele, y al ganarle se le vacían los seis, uno a uno.
 
 ## [0.133.0] — En preparación — Las seis alfas, con su cuerpo (#357)
 

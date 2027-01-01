@@ -243,3 +243,36 @@ module.exports.hands = (m, { split = 0.5 } = {}) => {
     };
     return { to, both, floor, once, still: p => Object.fromEntries(Object.entries(p).map(([b, v]) => [b, { rotation: once(v) }])) };
 };
+// Algo largo que lleva en la mano y apoya en el suelo: un bastón, una lanza, un remo. En la postura se dice dónde está el palo, contado desde el suelo, y la mano va con él en todo momento: ni se hunde ni patina aunque el
+// cuerpo respire, se agache o se gire.   const POLE = held(m, 'staff');   ← POLE.own va en own y POLE.dress(out, times) en dress, lo primero; POLE.all(['wind_slam', …]), para las animaciones que no pasan por dress
+// El hueso del palo cuelga de la mano, con el pivote donde lo agarra, y se dibuja tumbado: la punta de arriba hacia -z y su delante hacia -y. En la postura:
+//     pole: [x, y, z]       ← dónde lo agarra.   pole_up: hacia dónde va la punta de arriba.   pole_to: hacia dónde mira su delante, que es adonde van los nudillos
+//     pole_on: [1, 0, 0]    ← 1, la mano va al palo; 0, a donde digan right_arm y los demás (ya lo ha soltado)
+//     pole_two: [1, -14, 0] ← la otra mano también, 14 píxeles más abajo que la primera.   pole_two_to: lo mismo que pole_to, para esa mano
+module.exports.held = (m, bone, { hand = 'right', rest = [13, 44, -10], up = [0, 1, 0], to = [0.3, 0, -1], elbow = [1, -0.7, 0.5] } = {}) => {
+    const d = require('./donde'), { at: when } = require('./patas'), other = hand === 'right' ? 'left' : 'right', side = n => n === 'right' ? 1 : -1, grab = m.bones.find(b => b.name === bone).pivot;
+    const own = { pole: rest, pole_up: up, pole_to: to, pole_on: [1, 0, 0], pole_two: NONE, pole_two_to: [to[0] + side(hand) * 0.6, to[1], to[2]] };
+    const like = (r, was) => [r, [r[0] + 180, 180 - r[1], r[2] + 180]].map(v => v.map((x, i) => x - 360 * Math.round((x - was[i]) / 360))).sort((a, b) => Math.hypot(...V.less(a, was)) - Math.hypot(...V.less(b, was)))[0];
+    // Una mano en el palo: la muñeca va donde haga falta para que el puño lo rodee
+    const fist = (f, n, spot, U, face) => {
+        const k = side(n), F = V.unit(V.less(face, U.map(u => u * V.dot(U, face)))), X = V.cross(F, U), g = grab.map((v, i) => (i ? 1 : side(hand) * k) * v - (i ? 1 : k) * m.size.wrist[i]), w = spot.map((v, i) => v - X[i] * g[0] + F[i] * g[1] + U[i] * g[2]), into = v => [0, 1, 2].map(j => f.m[0][j] * v[0] + f.m[1][j] * v[1] + f.m[2][j] * v[2]);
+        return module.exports.reach(m, n, d.inside(f, w), { point: into(F), palm: into(X.map(v => -v * k)), pole: [elbow[0] * k, elbow[1], elbow[2]] });
+    };
+    const dress = (out, times) => {
+        const get = k => { const v = out[k] || [[0, own[k]]]; delete out[k]; return v; }, [P, U, T, on, two, T2] = ['pole', 'pole_up', 'pole_to', 'pole_on', 'pole_two', 'pole_two_to'].map(get), chest = { root: out.root, body: out.body, chest: out.chest };
+        for (const [n, much] of [[hand, t => when(on, t)[0]], [other, t => when(two, t)[0]]]) {
+            if (!times.some(t => much(t) > 0.001)) continue;
+            const names = ['_arm', '_forearm', '_hand'].map(b => n + b), was = names.map(b => out[b] && out[b].rotation || [[0, NONE]]), all = names.map(() => []); let last = null;
+            for (const t of times) {
+                const u = V.unit(when(U, t)), low = n === hand ? 0 : when(two, t)[1], r = fist(d.frame(m, chest, t, 'chest'), n, when(P, t).map((v, i) => v + u[i] * low), u, when(n === hand ? T : T2, t)), w = much(t);
+                last = names.map((b, i) => like(r[b], last ? last[i] : when(was[i], t)));
+                names.forEach((b, i) => { const a = when(was[i], t); all[i].push([t, a.map((v, j) => +(v + (last[i][j] - v) * w).toFixed(1))]); });
+            }
+            names.forEach((b, i) => { out[b] = { ...out[b], rotation: all[i] }; });
+        }
+    };
+    const all = names => { for (const name of names) { const a = m.animations[name], times = d.every(0, a.length, STEP); dress(a.bones, times); Object.assign(a.bones, Object.fromEntries(Object.entries(module.exports.grip(hand, 'fist')).map(([b, r]) => [b, { rotation: [[0, r]] }]))); } };
+    // Cómo queda girado el palo suelto, con la punta hacia U y su delante hacia F: para staff_turn, si se le cae (shed, en donde.js). was: el giro de antes, para que no dé la vuelta por el otro lado
+    const turn = (U, F, was = NONE) => { const u = V.unit(U), f = V.unit(V.less(F, u.map(x => x * V.dot(u, F)))), x = V.cross(f, u); return like(s.euler([0, 1, 2].map(i => [x[i], -f[i], -u[i]])), was).map(v => +v.toFixed(1)); };
+    return { own, dress, all, turn };
+};

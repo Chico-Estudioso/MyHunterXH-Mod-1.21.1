@@ -541,7 +541,7 @@ Pedido por el autor el 2026-12-31. Diseño: [`DISENO-GIGANTES.md`](DISENO-GIGANT
 
 | Código | Qué | Estado |
 |---|---|---|
-| E1 | Modelos del [Corazón Carmesí](blockbench/CARMESI.md): hechos los cuerpos del Corazón Escarlata, la Arteria y la Vena, sin enganchar. Faltan el Sangrador, el Forzado y los Púrpura | 🔨 |
+| E1 | Modelos del [Corazón Carmesí](blockbench/CARMESI.md): hechos los cuerpos del Corazón Escarlata, la Arteria, la Vena y el Sangrador, sin enganchar. Faltan el Forzado y los Púrpura | 🔨 |
 | E2 | Modelo del Primero | ⬜ Antes, bocetos: lo elige el autor |
 | E3 | 9 bestias de Nen | 🔀 Las 9, en `main`: el Pegaso (#333) y el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra, el Kraken, el Fénix y el Bloop (#344). Sin jugar todavía. No se eligen al renacer hasta que lo diga el autor |
 | E3b | Las ocho [Calamidades](blockbench/CALAMIDADES.md) | 🔀 #347. Las ocho, en su combate. Sin jugar |
@@ -1089,6 +1089,13 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ---
 
 ## Diario
+
+### 2027-01-01 — El Sangrador, con su cuerpo
+
+- **Hecho:** [el que dirige el taller](blockbench/CARMESI.md#el-sangrador): 63 huesos, 391 cubos y 26 animaciones. Un tubo por cada tipo de Nen, con su etiqueta, que se vacían al perder. Dos gestos para su combate: cuando le rompes una máquina y cuando no le queda ninguna. En la rama `claude/blockbench-carmesi`.
+- **Para reutilizar:** `held`, para quien lleve un bastón o una lanza; `falda.js`, que sale de la Arteria; y que cada cosa pueda brillar de su color. Los tres de antes salen idénticos.
+- **Comprobado fuera del juego:** nada suelto ni hundido, y la caída casa con el reposo de después.
+- **Pendiente:** el visto bueno del autor y, con él, [engancharlo](blockbench/CARMESI.md#para-engancharlos). **Nadie lo ha visto en el juego.**
 
 ### 2027-01-01 — La Vena, con su cuerpo
 

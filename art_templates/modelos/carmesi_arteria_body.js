@@ -1,7 +1,7 @@
 // La Arteria Carmesí, segunda al mando: frena y debilita. Todo en ella es un torniquete: las cintas rojas que le suben por la falda, las que lleva atadas en los brazos y las dos largas que te
 // echa encima y aprieta. En negro, un reloj de arena con un sombrero enorme ladeado. Viste para una subasta. Es original: no sale en la serie.
 'use strict';
-const { Model } = require('./taller'), { euler } = require('./serpiente');
+const { Model } = require('./taller');
 const m = new Model('carmesi_arteria_body', [256, 256]); m.detail = 1; // hecha al doble y dibujada a la mitad: 32 píxeles por bloque
 const { cube, spot, limb, lock, mark, SUITS, sides, skeleton, hand, tan, ramp } = require('./persona')(m, { gown: 'cloth', deep: 'cloth', fold: 'cloth', silk: 'cloth', glove: 'cloth', lace: 'cloth', felt: 'cloth', shoe: 'husk', glow: 'light', lip: 'light' });
 m.paint = {
@@ -23,20 +23,12 @@ sides((n, k, at) => {
 });
 
 // ── La falda: ocho paños de tres tramos, con el forro rojo asomando entre uno y otro. La mueve tela.js ──
-const RING = [[41.6, 4.8], [29, 8.6], [15, 11.8], [3.2, 15]], DEEP = 0.88, PANES = ['skirt_front', 'right_skirt_front', 'right_skirt_side', 'right_skirt_back', 'skirt_back', 'left_skirt_back', 'left_skirt_side', 'left_skirt_front'];
-const radius = y => { const i = Math.max(0, Math.min(2, RING.findIndex((r, j) => j < 3 && y >= RING[j + 1][0]))), [[a, r0], [b, r1]] = [RING[i], RING[i + 1]]; return r0 + (r1 - r0) * (a - y) / (a - b); };
-const on = (f, y, far = 0) => [Math.sin(f) * (radius(y) + far), y, -Math.cos(f) * (radius(y) * DEEP + far)]; // un punto de la campana: su rumbo (0, delante), su altura y lo que sobresale
-const pane = (bone, name, f, ya, yb, w, d, paint, { far = 0, shade = 0, roll = 0, flat = false } = {}) => { // una pieza pegada a la campana, de canto hacia fuera
-    const a = on(f, ya, far), b = on(f, yb, far), v = a.map((x, i) => x - b[i]), L = Math.hypot(...v), U = v.map(x => x / L), T = [Math.cos(f), 0, Math.sin(f)], N = [T[1] * U[2] - T[2] * U[1], T[2] * U[0] - T[0] * U[2], T[0] * U[1] - T[1] * U[0]], c = Math.cos(roll), s = Math.sin(roll);
-    const X = T.map((x, i) => x * c + U[i] * s), Y = U.map((x, i) => x * c - T[i] * s), h = flat ? L : Math.round(L * 1.05), mid = a.map((x, i) => (x + b[i]) / 2);
-    m[flat ? 'flat' : 'box'](bone, `${name}_${bone}_${Math.round(ya * 10)}`, [mid[0] - w / 2, mid[1] - h / 2, mid[2] - d / 2], [w, h, d], flat ? 'light' : 'cloth', { r: euler([0, 1, 2].map(i => [X[i], Y[i], N[i]])), o: mid, sheet: flat ? 'light' : paint, opt: { paint, shade } });
-};
-PANES.forEach((n, i) => {
-    const f = i * Math.PI / 4; let up = 'body';
-    RING.slice(0, 3).forEach(([y, r], j) => { const b = `${n}_${j + 1}`; m.bone(b, up, on(f, y)); up = b; const low = RING[j + 1][0], tone = (i % 2 ? -0.05 : 0.02) + j * 0.01;
-        pane(b, 'fold', f, y + 0.2, low - (j < 2 ? 0.6 : 0.2), [7, 11, 15][j], 1, 'fold', { far: -1.1, shade: -0.06 }); pane(b, 'pane', f, y, low - (j < 2 ? 0.3 : 0), [5, 8, 11][j], 1, 'gown', { shade: tone }); pane(b, 'crease', f, y - 0.6, low + 0.4, [1, 2, 3][j], 0.5, 'deep', { far: 0.55, shade: tone - 0.02, flat: true });
-        if (j === 0) { pane(b, 'peplum', f, 41.8, 33.8, 6, 1, 'deep', { far: 1, shade: 0.05 - (i % 2) * 0.05 }); pane(b, 'peplum_hem', f, 34.4, 33.4, 6.4, 1.3, 'gold', { far: 1.1, flat: true }); }
-        if (j === 2) pane(b, 'hem', f, 4.7, 3.2, 11.4, 1.3, 'silk', { far: 0.1, flat: true, shade: -0.1 }); });
+const PANES = ['skirt_front', 'right_skirt_front', 'right_skirt_side', 'right_skirt_back', 'skirt_back', 'left_skirt_back', 'left_skirt_side', 'left_skirt_front'], SKIRT = require('./falda')(m, { ring: [[41.6, 4.8], [29, 8.6], [15, 11.8], [3.2, 15]], names: PANES }), { pane, radius } = SKIRT;
+SKIRT.bones((b, { f, i, j, y, low }) => {
+    const tone = (i % 2 ? -0.05 : 0.02) + j * 0.01;
+    pane(b, 'fold', f, y + 0.2, low - (j < 2 ? 0.6 : 0.2), [7, 11, 15][j], 1, 'fold', { far: -1.1, shade: -0.06 }); pane(b, 'pane', f, y, low - (j < 2 ? 0.3 : 0), [5, 8, 11][j], 1, 'gown', { shade: tone }); pane(b, 'crease', f, y - 0.6, low + 0.4, [1, 2, 3][j], 0.5, 'deep', { far: 0.55, shade: tone - 0.02, flat: true });
+    if (j === 0) { pane(b, 'peplum', f, 41.8, 33.8, 6, 1, 'deep', { far: 1, shade: 0.05 - (i % 2) * 0.05 }); pane(b, 'peplum_hem', f, 34.4, 33.4, 6.4, 1.3, 'gold', { far: 1.1, flat: true }); }
+    if (j === 2) pane(b, 'hem', f, 4.7, 3.2, 11.4, 1.3, 'silk', { far: 0.1, flat: true, shade: -0.1 });
 });
 // La cinta que le sube en espiral, de los pies a la cintura: dos vueltas
 for (let q = 0; q < 17; q++) { const i = q % 8, y = 32 - q * 1.75, j = y > 29 ? 1 : y > 15 ? 2 : 3, w = 2 * radius(y) * Math.tan(Math.PI / 8) + 0.9; pane(`${PANES[i]}_${j}`, 'wind', i * Math.PI / 4, y + 1.1, y - 1.1, w, 0.8, 'silk', { far: 0.9, roll: -Math.atan2(1.75, w), flat: true, shade: 0.04 }); }
@@ -93,7 +85,7 @@ sides((n, k, at) => {
     const R = count(n + '_ribbon', 10), B = count(n + '_bow', 3); CHAINS.push([R, ribbon(R, n + '_hand', at([10.4, 31, 0]), [2.2 * k, -3, 5], 3, 0), { soft: 1, weight: 300, air: 4, wind: 80, lie: 2.4, over: 2.8, error: 1 }]);
     CHAINS.push([B, ribbon(B, 'hat', [5.6 + (k > 0 ? 0.6 : -0.6), 64, 4 + (k > 0 ? 0 : 1)], [0.6 * k, -4.4, 1.6], 2, 0.04), { soft: 1, weight: 200, air: 3.5, wind: 40, lie: 1.4, over: 2, fold: 44, error: 1 }]);
 });
-PANES.forEach((n, i) => CHAINS.push([count(n, 3), on(i * Math.PI / 4, 3.2), { soft: 0, back: 7, weight: 120, air: 4, wind: 14, level: 0.85, thick: 0.8, lie: 2.9, fold: 80, sewn: ['falda', 1.2], side: [Math.cos(i * Math.PI / 4) * 3.6, 0, Math.sin(i * Math.PI / 4) * 3.6], error: 0.7, key: n }]));
+CHAINS.push(...SKIRT.chains({ soft: 0, back: 7, weight: 120, air: 4, wind: 14, level: 0.85, thick: 0.8, lie: 2.9, fold: 80, error: 0.7 }));
 
 m.pack([/^skin$/, /^hair$/, /^gown$/, /^(deep|felt)$/, /^(fold|shoe)$/, /^(glove|lace)$/, /^silk$/, /^light$/, /./]);
 require('./carmesi_arteria_body_mueve')(m, { chains: CHAINS });
