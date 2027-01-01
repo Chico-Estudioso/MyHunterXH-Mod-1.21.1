@@ -412,6 +412,12 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue webReach, webTieDamage, webCutDamage, webCutReach, webPull, thornDamage, thornReach, thornReachMore, thornBody, thornPrick,
             branchReach, branchDamage, mistRadius, mistSight, seaWaveAura, seaRaiseAura, seaWaveDamage, seaWavePush, seaShark, ironReach, ironPress, ironSpike, ironRadius;
 
+    // --- Letras de Nen: el pincel, los talismanes, los pergaminos y las trampas ---
+    public final ModConfigSpec.IntValue letterLearn, letterPerfect, letterCopyTicks, letterCopyScrollTicks, letterPaper, letterScrollPaper, letterCharges, letterTalismanRest,
+            letterSlowTicks, letterBindTicks, letterMarkTicks, letterCutTicks, letterCutRest, letterTraps, letterTrapSeconds, letterScrollRest;
+    public final ModConfigSpec.DoubleValue letterCopyPart, letterLeast, letterAura, letterStoreAura, letterBurst, letterBurstRadius, letterBurstSplash, letterMarkFist, letterCutAura,
+            letterTrapPower;
+
     // --- Mentores (combate y recompensa) ---
     public final ModConfigSpec.DoubleValue mentorBaseMaxHealth;
     public final ModConfigSpec.DoubleValue mentorMaxHealthPerRank;
@@ -1630,6 +1636,35 @@ public final class NenConfig {
         ironShieldSeconds = b.comment("Polvo de hierro: segundos que dura el escudo").defineInRange("iron_shield_seconds", 6, 0, 600);
         ironShieldShots = b.comment("Polvo de hierro: cosas lanzadas que para el escudo antes de caerse").defineInRange("iron_shield_shots", 6, 0, 1000);
         ironJail = b.comment("Polvo de hierro: ticks que la arena sujeta. A un jefe, la parte que diga hatsu.boss_control").defineInRange("iron_jail_ticks", 60, 0, 1200);
+        b.pop();
+
+        b.comment("Letras de Nen: se trazan con el pincel y se ponen en un arma, en el suelo o en un pergamino").push("letters");
+        letterLearn = b.comment("Nota con la que una letra se aprende. Con menos no sale, y se pierde el papel").defineInRange("learn", 60, 1, 100);
+        letterPerfect = b.comment("Nota desde la que un pergamino no se gasta").defineInRange("perfect", 95, 1, 100);
+        letterCopyPart = b.comment("Parte de tu mejor nota con la que sale una copia").defineInRange("copy_part", 0.9, 0.0, 1.0);
+        letterCopyTicks = b.comment("Ticks que se tarda en copiar una de arma o de suelo").defineInRange("copy_ticks", 40, 1, 1200);
+        letterCopyScrollTicks = b.comment("Ticks que se tarda en copiar un pergamino").defineInRange("copy_scroll_ticks", 80, 1, 1200);
+        letterLeast = b.comment("Parte de su efecto con la nota mas baja que vale. Con un cien, entero").defineInRange("least", 0.4, 0.0, 1.0);
+        letterPaper = b.comment("Papeles que gasta una de arma o de suelo").defineInRange("paper", 1, 0, 64);
+        letterScrollPaper = b.comment("Papeles que gasta un pergamino").defineInRange("scroll_paper", 3, 0, 64);
+        letterAura = b.comment("Aura que cuesta una de arma o de suelo").defineInRange("aura", 25.0, 0.0, 10000.0);
+        letterStoreAura = b.comment("Aura que cuesta un pergamino de guardar. El de tecnica cuesta lo que cueste ese Hatsu").defineInRange("store_aura", 40.0, 0.0, 10000.0);
+        letterCharges = b.comment("Golpes que aguanta un talisman en el arma").defineInRange("charges", 3, 1, 100);
+        letterTalismanRest = b.comment("Ticks entre poner un talisman y poder poner otro").defineInRange("talisman_rest_ticks", 300, 0, 12000);
+        letterTrapPower = b.comment("Por cuanto se multiplica en el suelo lo que hace una letra en un golpe").defineInRange("trap_power", 2.0, 0.0, 100.0);
+        letterTraps = b.comment("Trampas puestas a la vez por persona. Al poner otra se borra la mas vieja").defineInRange("traps", 3, 1, 32);
+        letterTrapSeconds = b.comment("Segundos que aguanta una trampa con un cien").defineInRange("trap_seconds", 600, 1, 86400);
+        letterBurst = b.comment("Estallar: dano base de un golpe. Las tres cargas juntas, como una Bola de Nen").defineInRange("burst_damage", 4.5, 0.0, 1000.0);
+        letterBurstRadius = b.comment("Estallar: bloques a los que llega a los de alrededor").defineInRange("burst_radius", 2.5, 0.0, 16.0);
+        letterBurstSplash = b.comment("Estallar: parte del dano que se llevan los de alrededor").defineInRange("burst_splash", 0.5, 0.0, 1.0);
+        letterSlowTicks = b.comment("Frenar: ticks de lentitud de un golpe. A un jefe, la parte que diga hatsu.boss_control").defineInRange("slow_ticks", 60, 0, 1200);
+        letterBindTicks = b.comment("Frenar: ticks que la trampa deja clavado. A un jefe, la parte que diga hatsu.boss_control").defineInRange("bind_ticks", 40, 0, 1200);
+        letterMarkTicks = b.comment("Marcar: ticks que se le ve a traves de las paredes").defineInRange("mark_ticks", 200, 0, 12000);
+        letterMarkFist = b.comment("Marcar: lo que pega de mas tu siguiente punetazo cargado (0.35 = 35%). Con Ko no cuenta").defineInRange("mark_fist", 0.35, 0.0, 10.0);
+        letterCutTicks = b.comment("Cortar: ticks sin Nen de un golpe. A un jefe no se le corta").defineInRange("cut_ticks", 50, 0, 1200);
+        letterCutAura = b.comment("Cortar: aura que le quita. A un jefe, la parte que diga hatsu.boss_control").defineInRange("cut_aura", 15.0, 0.0, 10000.0);
+        letterCutRest = b.comment("Cortar: ticks que pasan hasta que se le puede volver a cortar a la misma persona").defineInRange("cut_rest_ticks", 200, 0, 12000);
+        letterScrollRest = b.comment("Pergamino de tecnica: ticks de recarga entre uno y otro, sean los que sean. Si su Hatsu recarga mas, lo que tarde el").defineInRange("scroll_rest_ticks", 600, 0, 72000);
         b.pop();
 
         b.push("mentor");

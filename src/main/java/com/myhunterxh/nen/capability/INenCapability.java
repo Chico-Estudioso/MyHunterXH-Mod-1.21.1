@@ -452,6 +452,9 @@ public interface INenCapability {
     /** Lo que guarda de los Hatsus que engañan, invocan o piden un precio. */
     com.myhunterxh.hatsu.trick.TrickState tricks();
 
+    /** Las letras de Nen que sabe, con su mejor nota. */
+    com.myhunterxh.letter.LetterState letters();
+
     /** Su túnica, sus pegatinas y lo que ha decidido no enseñar. */
     com.myhunterxh.robe.RobeState robe();
 

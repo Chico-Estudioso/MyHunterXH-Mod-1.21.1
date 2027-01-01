@@ -113,6 +113,18 @@ public final class NenClientModEvents {
         com.myhunterxh.common.registry.ModItems.HUNT_PARTS.values().forEach(i -> event.register(i.get(), letter));
         com.myhunterxh.common.registry.ModItems.HUNT_WEAPONS.values().forEach(i -> event.register(i.get(), letter));
         com.myhunterxh.common.registry.ModItems.HUNT_ARMOR.values().forEach(i -> event.register(i.get(), letter));
+        // El talismán pegado a un arma: su letra en la esquina, con un punto por golpe que le quede.
+        for (net.minecraft.world.item.Item item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            if (com.myhunterxh.client.letter.WeaponTag.mayWear(item)) event.register(item, com.myhunterxh.client.letter.WeaponTag::draw);
+        }
+    }
+
+    /** Cada talismán lleva el dibujo de su letra. */
+    @SubscribeEvent
+    public static void onClientSetup(final net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+        event.enqueueWork(() -> net.minecraft.client.renderer.item.ItemProperties.register(com.myhunterxh.common.registry.ModItems.LETTER_TALISMAN.get(),
+                MyHunterXH.id("letter"), (net.minecraft.client.renderer.item.ItemPropertyFunction) (stack, level, holder, seed) ->
+                        com.myhunterxh.letter.Ink.on(stack) instanceof com.myhunterxh.letter.Ink ink ? ink.glyph().ordinal() : 0));
     }
 
     @SubscribeEvent

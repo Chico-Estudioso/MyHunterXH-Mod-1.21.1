@@ -39,7 +39,7 @@ Qué pediste y qué cambió por el camino. ✅ **Visto bueno del autor el 2027-0
 | **Espejismos** | Genjutsu con profundidad y muchas opciones | Hay tres engaños | |
 | **Flauta de las tres bestias** | Tres invocaciones fuertes que diriges sin moverte. Si te mueves, solo órdenes generales | No te metes dentro de una. Las tres llevan cuerpos prestados | |
 | **Dos en uno** | Pegarte a una criatura y compartir vida | Ni jefes, ni personas, ni mascotas de otros, ni quien tenga más vida que tú | |
-| **Ritual de sangre** | Sellos en el suelo, muñeco vudú y guadaña | Con la guadaña de guerra, y solo con ella (#NUEVO2). Sin inmortalidad | |
+| **Ritual de sangre** | Sellos en el suelo, muñeco vudú y guadaña | Con la guadaña de guerra, y solo con ella (#NUEVO). Sin inmortalidad | |
 | **Cinco corazones** | Robar corazones y tener más vidas | Cada corazón se usa una vez. No se le quita a un jugador | |
 | **Señor del elemento** | No es de Naruto: era una habilidad nata | Ahora es un Hatsu de Especialista | |
 

@@ -25,6 +25,7 @@ import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.hunt.PreyBook;
 import com.myhunterxh.heist.HeistState;
 import com.myhunterxh.heist.Heists;
+import com.myhunterxh.letter.Glyph;
 import com.myhunterxh.lost.Lost;
 import com.myhunterxh.lost.LostState;
 import com.myhunterxh.mentor.Bonds;
@@ -90,7 +91,7 @@ public final class MissionLog {
     public enum Kind {
         STORY(Group.STORY), STEP(Group.STORY), AHEAD(Group.STORY),
         JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), LOST(Group.OPEN), HEIST(Group.OPEN), TOMB(Group.OPEN), CONSULT(Group.OPEN), ORIGIN(Group.OPEN), TECHNIQUE(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN), MEET(Group.OPEN), DEBT(Group.OPEN),
-        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), CONSULTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE), PEOPLE(Group.FREE), ARMS(Group.FREE), VENOMS(Group.FREE),
+        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), CONSULTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE), PEOPLE(Group.FREE), LETTERS(Group.FREE), ARMS(Group.FREE), VENOMS(Group.FREE),
         BEASTS(Group.OPEN), PAST(Group.DONE);
 
         public final Group group;
@@ -136,7 +137,7 @@ public final class MissionLog {
         public static final Live NONE = new Live(null, null, null, false, 0, CommonComponents.EMPTY, false, 0, Bond.NONE);
     }
 
-    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070, BOUNTY = 0xFFFF9A5A, HUNTER = 0xFFE8C860, LOST = 0xFF9AD8C0, HEIST = 0xFFB388FF, TOMB = 0xFFE0C48A, CLINIC = 0xFFFF9AA8, RAVEN = 0xFFB79CFF, BLADE = 0xFFC8D4E8;
+    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070, BOUNTY = 0xFFFF9A5A, HUNTER = 0xFFE8C860, LOST = 0xFF9AD8C0, HEIST = 0xFFB388FF, TOMB = 0xFFE0C48A, CLINIC = 0xFFFF9AA8, RAVEN = 0xFFB79CFF, BLADE = 0xFFC8D4E8, INK = 0xFFB48CFF;
 
     private MissionLog() {}
 
@@ -474,6 +475,10 @@ public final class MissionLog {
             out.add(line(Kind.PROFESSION, tr("profession.yours", Component.translatable(job.getTranslationKey()), Professions.roman(grade)), Component.translatable(job.getTranslationKey() + ".earns"),
                     have, need, 0xFF000000 | job.getColor(), () -> new ItemStack(ModItems.HUNTER_CARD.get())));
         } else if (over) out.add(line(Kind.PROFESSION, tr("profession"), tr("profession.text"), 0, 1, GOLD, () -> new ItemStack(ModItems.HUNTER_CARD.get())));
+        int letters = cap.letters().known();
+        if (letters < Glyph.values().length && (over || letters > 0)) {
+            out.add(line(Kind.LETTERS, tr("letters"), tr(letters == 0 ? "letters.first" : "letters.text"), letters, Glyph.values().length, INK, () -> new ItemStack(ModItems.NEN_BRUSH.get())));
+        }
         BountyState bounty = Bounties.of(cap);
         if (!bounty.isOpen() && (over || bounty.caught() > 0)) {
             int taken = (int) IntStream.range(0, Bounties.daily(cap)).filter(i -> bounty.isTaken(i, live.day)).count();

@@ -32,7 +32,30 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
-## [0.155.0] — 2027-01-01 — Cuatro armas y cinco venenos (#NUEVO2)
+## [0.157.0] — 2027-01-01 — Cinco instructores más, en su casa (#NUEVO)
+
+- **Biscuit,** en su dojo: alguien grita, tres entrenan y alguien barre. Adivina quién manda.
+- **Shizuku,** en una ruina con un libro abierto: preséntate tres días distintos. Para ella siempre es la primera vez.
+- **Kortopi,** en la pirámide que copió: entre treinta vasijas iguales, toca la de verdad.
+- **Morel,** en su faro: que la luz aguante la noche entera, con su humo viniendo a apagarla.
+- **Ging** no está en su torre. Hay tres notas, y al final un duelo.
+- **Quien ya los conocía no pierde nada:** lo que se les pedía antes también vale.
+- Para probar: `/hxh instructor <quién>`.
+
+## [0.156.0] — 2027-01-01 — Letras de Nen (#NUEVO)
+
+Seis letras que se escriben con aura y hacen algo solas. [Cómo van](docs/DISENO-LETRAS.md).
+
+- **El Pincel de Nen** abre el papel. Sigue el trazo con el ratón sin salirte: cuanto mejor sale, más hace. Una vez aprendida, la copias en un par de segundos.
+- **En un arma,** tres golpes cargados que estallan, frenan, marcan o cortan el Nen. A quien marques, tu siguiente puñetazo le entra más.
+- **En el suelo,** una trampa que salta con el primer enemigo y nunca con los tuyos. Si la escribes con In, solo se ve con Gyo o En.
+- **Pergamino de guardar:** te llevas lo que hay en un cofre y lo dejas en otro.
+- **Pergamino de técnica:** escribes uno de tus Hatsus, lo pagas, y lo lanza quien lo abra. Después hay que esperar para abrir otro.
+- **Con una letra casi perfecta el pergamino no se gasta.** Copiada no llega a tanto: hay que trazarla.
+- Lo que aprendas se conserva al renacer. A un jefe, frenar y cortar le hacen mucho menos.
+- Para probar: `/hxh letra [todas|trampa|escondida|olvidar]`.
+
+## [0.155.0] — 2027-01-01 — Cuatro armas y cinco venenos (#NUEVO)
 
 - **Guadaña, katana, cadena con peso y abanico de guerra.** Se fabrican con cristal de Nen refinado. Ninguna pega más que una espada de diamante: lo suyo lo hacen con el Shu puesto.
 - **La guadaña** deja sangrando, y es la única que vale para el Ritual de sangre. **La katana** para un golpe si levantas la guardia a tiempo, y tu siguiente corte sale volando. **La cadena** engancha y trae, o le quita a alguien lo que lleva en la mano. **El abanico** frena tu caída, devuelve lo que te tiran y aparta a los de delante.

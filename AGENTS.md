@@ -254,6 +254,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     `.shared()` en su ficha: se carga y sale de quien lo lanza hacia donde mira. **Entre todos no pegan por cuatro** (`trickClonePower`). Lo que salga de un clon lleva su número en `HatsuLook.from`. Mirar las líneas `CLONES` y las fotos `clones-*` y `red-clones*` de la CI.
 88. **Armas y venenos** (`weapon/`, [`docs/DISENO-BLOQUE-GRANDE.md`](docs/DISENO-BLOQUE-GRANDE.md#cómo-han-quedado-las-armas-y-los-venenos)): un arma es una línea en `Arm` y su clase con lo que hace; un veneno, una línea en `Venom` ([cómo](docs/AMPLIAR-EL-MOD.md#8-un-arma-o-un-veneno)). Lo suyo lo hacen solo con el Shu puesto: se pregunta con `Arm.awake`.
     **Ninguna pega más por segundo que una espada de diamante** (`ArmTests.noneHitsHarder`), **ningún veneno hace daño**, y el Ko no lleva ni lo uno ni lo otro. Lo que no sea un golpe de cerca va en `asHatsu`, o gastaría el Ko. Lo que se le quita a alguien vuelve siempre: `Disarm`. Mirar las líneas `ARMA` y `VENENO` y las fotos `armas-*` de la CI.
+89. **Letras de Nen** (`letter/`, [`docs/DISENO-LETRAS.md`](docs/DISENO-LETRAS.md)): una nueva es una entrada en `Glyph` con sus trazos, sin clases de Minecraft, y su rama en `LetterStrike`; los pasos, en [`AMPLIAR-EL-MOD.md`](docs/AMPLIAR-EL-MOD.md#9-una-letra-de-nen). **La nota la pone siempre el servidor** repitiendo el trazo
+    (`TraceGame`). Lo que lleva escrito un objeto es su `Ink`, en su propia etiqueta. **El pergamino de guardar no pierde ni duplica nada** (`LetterTests.aScrollLosesNothing`), y el de técnica no sirve para encadenar: una recarga para todos (`Written.REST`). Un Hatsu que pida un segundo toque, abra una pantalla o deje algo en la mano lleva
+    `.unwritten()` en su ficha. Mirar las líneas `LETRA` y `PERGAMINO` y las fotos `gui-letras*` y `letras-*` de la CI. Para probar: `/hxh letra [todas|trampa|escondida|olvidar]`.
 
 ## Estado del proyecto (traspaso de sesión)
 

@@ -9,6 +9,8 @@ import os, sys
 from math import cos, sin, pi
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'letras'))
+import letras
 from pincel import ICONS, WHITE, Icon, dark, icon, light, make, mix, write
 
 ROOT = 'src/main/resources/assets/myhunterxh/textures'
@@ -699,6 +701,54 @@ def _(i):
 def _(i):
     i.poly([(16, 29), (3.4, 16), (3.4, 9), (8.6, 4.4), (13.4, 5.4), (16, 9), (18.6, 5.4), (23.4, 4.4), (28.6, 9), (28.6, 16)], (236, 58, 84), bevel=2)
     i.line([(2, 22), (11, 13), (20, 18), (30, 8)], 3, (95, 224, 160), bevel=0)
+
+
+# ── Las letras de Nen ─────────────────────────────────────────────────────────
+
+def letter(i, name, x, y, size, w, color):
+    """Una letra de Nen, leída de letter/Glyph.java, con la esquina en (x, y)."""
+    for line in letras.strokes(name): i.line([(x + px * size, y + py * size) for px, py in line[::4] + [line[-1]]], w, color, bevel=0)
+
+
+@icon(halo=(150, 214, 255))
+def nen_brush(i):
+    i.tilt(44)
+    i.rect(13.9, -3.4, 18.1, 17.6, (196, 74, 52), 1.6, bevel=1.4).rect(13.7, -3.6, 18.3, .2, GOLD, 1, bevel=1).line([(15, 2), (15, 15)], .7, (240, 140, 104), bevel=0)
+    i.rect(13.2, 16.4, 18.8, 20.2, GOLD, .6, bevel=1.1)
+    i.poly([(13.2, 20), (18.8, 20), (20, 25), (18, 30), (16, 34.6), (14, 30), (12, 25)], (244, 238, 224), bevel=1.4)
+    i.poly([(12.4, 26.6), (16, 25.2), (19.6, 26.6), (18, 30), (16, 34.6), (14, 30)], (70, 180, 255), bevel=1).line([(15.2, 28), (15.6, 31)], .8, WHITE, bevel=0)
+
+
+def talisman(name):
+    def draw(i):
+        color = letras.LETTERS[name][0]
+        i.tilt(7).rect(7.2, 2, 24.8, 30, CREAM, .6, bevel=.9, down=(222, 202, 156))
+        i.rect(7.2, 2, 24.8, 5.4, color, .6, bevel=.8).rect(7.2, 26.8, 24.8, 30, color, .6, bevel=.8)
+        letter(i, name, 8.2, 8, 15.6, 2.3, mix(color, BLACK, .74))
+    return draw
+
+
+for _name in ('burst', 'slow', 'mark', 'cut'):
+    icon('letter_talisman' + ('' if _name == 'burst' else '_' + _name), halo=letras.LETTERS[_name][0])(talisman(_name))
+
+
+@icon()
+def storage_scroll(i):
+    green = letras.LETTERS['store'][0]
+    i.tilt(-10).rect(3.4, 9.4, 28.6, 22.6, (226, 200, 146), 2, bevel=2.4, down=(196, 160, 100))
+    i.line([(5, 13), (27, 13)], .8, (176, 138, 84), bevel=0).line([(5, 19.6), (27, 19.6)], .8, (176, 138, 84), bevel=0)
+    for x in (2.6, 29.4): i.rect(x - 1.9, 7.8, x + 1.9, 24.2, (122, 78, 46), 1.4, bevel=1.3)
+    i.rect(8.6, 8.8, 11.2, 23.2, green, .5, bevel=1).rect(20.8, 8.8, 23.4, 23.2, green, .5, bevel=1)
+    i.ell(16, 16, 5, dark(green, .35), bevel=1.2)
+    letter(i, 'store', 12.7, 12.7, 6.6, 1.1, (236, 255, 240))
+
+
+@icon(halo=(180, 140, 255))
+def art_scroll(i):
+    violet = letras.LETTERS['art'][0]
+    i.tilt(6).rect(7, 4, 25, 28, CREAM, bevel=.8, down=(224, 206, 170)).rect(7, 4, 9, 28, violet, bevel=.5).rect(23, 4, 25, 28, violet, bevel=.5)
+    letter(i, 'art', 9.2, 9, 13.6, 2, (64, 34, 110))
+    for y in (3.6, 28.4): i.rect(4.2, y - 2, 27.8, y + 2, (104, 62, 168), 1.8, bevel=1.5).rect(2.6, y - 1.3, 4.8, y + 1.3, GOLD, .6, bevel=.8).rect(27.2, y - 1.3, 29.4, y + 1.3, GOLD, .6, bevel=.8)
 
 
 def sheet(path, cell=128, cols=10):

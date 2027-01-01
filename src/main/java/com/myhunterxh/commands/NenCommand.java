@@ -262,6 +262,13 @@ public final class NenCommand {
                         .then(Commands.argument("como", StringArgumentType.word())
                                 .suggests((ctx, b) -> SharedSuggestionProvider.suggest(new String[] {"grande", "nota"}, b))
                                 .executes(ctx -> tomb(ctx.getSource(), StringArgumentType.getString(ctx, "como")))))
+                // /hxh letra [todas|olvidar|trampa|escondida]  → el Pincel de Nen y papel; las seis sabidas y una de cada; ninguna; o una trampa donde miras
+                .then(Commands.literal("letra")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> letter(ctx.getSource(), ""))
+                        .then(Commands.argument("como", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(new String[] {"todas", "olvidar", "trampa", "escondida"}, b))
+                                .executes(ctx -> letter(ctx.getSource(), StringArgumentType.getString(ctx, "como")))))
                 // /hxh consulta [cuaderno]  → una carpa ahí delante con tres pacientes; con el cuaderno de Lázaro, de cada uno ya se sabe algo
                 .then(Commands.literal("consulta")
                         .requires(s -> s.hasPermission(2))
@@ -653,6 +660,16 @@ public final class NenCommand {
             return 0;
         }
         source.sendSuccess(() -> Component.translatable("cmd.myhunterxh.tomb"), false);
+        return 1;
+    }
+
+    private static int letter(CommandSourceStack source, String how) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null || !com.myhunterxh.letter.Letters.demo(player, how)) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "cmd.myhunterxh.letter.none", how));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.translatable("cmd.myhunterxh.letter"), false);
         return 1;
     }
 

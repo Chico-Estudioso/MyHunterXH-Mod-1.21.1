@@ -127,6 +127,9 @@ import com.myhunterxh.network.StopCastPacket;
 import com.myhunterxh.phone.Compass;
 import com.myhunterxh.phone.PhoneLogic;
 import com.myhunterxh.plot.Cast;
+import com.myhunterxh.letter.Glyph;
+import com.myhunterxh.letter.LetterStrike;
+import com.myhunterxh.letter.Letters;
 import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.race.birth.BirthHatsu;
 import com.myhunterxh.race.birth.Births;
@@ -184,6 +187,7 @@ import com.myhunterxh.client.screen.HunterCardScreen;
 import com.myhunterxh.client.screen.HunterComputerScreen;
 import com.myhunterxh.client.screen.HunterPhoneScreen;
 import com.myhunterxh.client.screen.IslandMapScreen;
+import com.myhunterxh.client.screen.LetterScreen;
 import com.myhunterxh.client.screen.MafiaMissionScreen;
 import com.myhunterxh.client.screen.MauSelectScreen;
 import com.myhunterxh.client.screen.MissionBoardScreen;
@@ -285,7 +289,9 @@ import com.myhunterxh.hatsu.inner.LifeThread;
 import com.myhunterxh.hatsu.inner.Lord;
 import com.myhunterxh.hatsu.inner.Pulse;
 import com.myhunterxh.nen.system.RivalSheets;
+import com.myhunterxh.network.LetterResultPacket;
 import com.myhunterxh.network.OpenIslandMapPacket;
+import com.myhunterxh.network.OpenLetterPacket;
 import com.myhunterxh.network.OpenStoryChoicePacket;
 import com.myhunterxh.network.OpenTrickPacket;
 import com.myhunterxh.network.PrestigeActionPacket;
@@ -2004,6 +2010,7 @@ public final class ClientCheck {
         caldera(mc);
         births(mc);
         forms(mc);
+        letters(mc);
         // Los siete jefes en su arena, cada uno con un ataque a punto de caer.
         String[][] shots = {{"illumi", "needle_fan"}, {"illumi", "shadow_needle"}, {"hisoka", "feint"}, {"razor", "serve"},
                 {"pouf", "decoys"}, {"uvogin", "big_bang"}, {"uvogin", "bull_charge"}, {"neferpitou", "doctor_blythe"},
@@ -4104,6 +4111,81 @@ public final class ClientCheck {
             p.teleportTo(home[0].x, home[0].y, home[0].z);
         }));
         then(20, () -> { if (ClientForm.isWorn()) error("El cliente sigue con otra forma"); });
+    }
+
+    /** Las letras de Nen: la pantalla eligiendo, a medias, acabada y copiando; los objetos en la mochila; un talismán que salta; y una trampa escondida, con Gyo. */
+    private static void letters(Minecraft mc) {
+        List<String> had = new ArrayList<>();
+        then(1, () -> server(p -> {
+            clearStage(p);
+            nobody(p);
+            p.setGameMode(GameType.SURVIVAL);
+            INenCapability cap = NenCapabilityProvider.get(p);
+            had.addAll(cap.getLearnedHatsu());
+            Map.of(Glyph.BURST, 97, Glyph.SLOW, 82, Glyph.STORE, 74, Glyph.ART, 88).forEach(cap.letters()::record);
+            for (String id : List.of("nen_ball", "big_bang_impact", "rose_bomb", "frost_nova", "chain_lightning", "smoky_jail", "star_rain", "nen_roar")) cap.learnHatsu(id);
+            cap.getHatsuCooldowns().clear();
+            cap.setCurrentAura(cap.getMaxAura());
+            p.getInventory().clearContent();
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.NEN_BRUSH.get()));
+            p.getInventory().add(new ItemStack(Items.PAPER, 24));
+            Letters.samples().forEach(p.getInventory()::add);
+            p.getInventory().add(new com.myhunterxh.letter.Ink(Glyph.CUT, 91, 3).write(new ItemStack(Items.DIAMOND_SWORD)));
+            NenCapabilityProvider.sync(p);
+        }));
+        then(20, () -> { if (!NenCapabilityProvider.get(mc.player).letters().knows(Glyph.STORE)) error("El cliente no se entera de las letras que sabe"); });
+        OpenLetterPacket ground = new OpenLetterPacket(true, false);
+        screen(mc, "letras", () -> new LetterScreen(ground).at(Glyph.BURST, ""));
+        screen(mc, "letras-a-medias", () -> new LetterScreen(ground).at(Glyph.CUT, "").traced(0.62, 3));
+        screen(mc, "letras-acabada", () -> new LetterScreen(ground).at(Glyph.CUT, "").traced(1, 2).ended(new LetterResultPacket(Glyph.CUT.id, 91, 91, true, true, true, "")));
+        screen(mc, "letras-mal", () -> new LetterScreen(ground).at(Glyph.MARK, "").traced(1, 9).ended(new LetterResultPacket(Glyph.MARK.id, 47, 0, false, false, false, "")));
+        screen(mc, "letras-copiando", () -> new LetterScreen(ground).at(Glyph.STORE, "").copying(0.6F));
+        screen(mc, "letras-tecnica", () -> new LetterScreen(ground).at(Glyph.ART, "nen_ball"));
+        then(1, () -> { inside(mc); mc.setScreen(new InventoryScreen(mc.player)); });
+        then(15, () -> photo(mc, "gui-letras-mochila"));
+        // Un arma con su talismán: la letra, delante de a quien le ha dado.
+        then(1, () -> {
+            mc.setScreen(null);
+            server(p -> {
+                p.setItemInHand(InteractionHand.MAIN_HAND, new com.myhunterxh.letter.Ink(Glyph.CUT, 91, 2).write(new ItemStack(Items.DIAMOND_SWORD)));
+                npc(p, ModWorldNpcs.MATON.get(), 0, 3, 180, AbstractNenNpc.Posture.NONE);
+            });
+            mc.player.setYRot(0);
+            mc.player.setXRot(8);
+        });
+        then(20, () -> server(p -> p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(8)).forEach(foe -> LetterStrike.blow(p, Glyph.CUT, 91, foe))));
+        then(4, () -> photo(mc, "letras-talisman"));
+        // Una trampa escondida con In, tal como la ve quien lleva Gyo.
+        then(1, () -> server(p -> {
+            nobody(p);
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.NEN_BRUSH.get()));
+            INenCapability cap = NenCapabilityProvider.get(p);
+            cap.setCurrentAura(cap.getMaxAura());
+            cap.setGyoCooldownTicks(0);
+            cap.setGyoActiveTicks(600);
+            NenCapabilityProvider.sync(p);
+            BlockPos at = BlockPos.containing(p.position().add(0, 0.1, 3));
+            if (!Letters.write(p, Glyph.SLOW, Glyph.Surface.GROUND, "", 90, true, at, true).written()) error("No se puede escribir la trampa");
+        }));
+        then(1, () -> mc.player.setXRot(32));
+        then(40, () -> photo(mc, "letras-trampa-gyo"));
+        then(1, () -> view(mc, mc.player.position().add(0, 3.4, 1.0), mc.player.position().add(0, 0, 3.1)));
+        then(20, () -> photo(mc, "letras-trampa"));
+        then(1, () -> {
+            inside(mc);
+            mc.player.setXRot(0);
+            server(p -> {
+                INenCapability cap = NenCapabilityProvider.get(p);
+                Letters.demo(p, "olvidar");
+                cap.getLearnedHatsu().retainAll(had);
+                cap.setGyoActiveTicks(0);
+                cap.getHatsuCooldowns().clear();
+                NenCapabilityProvider.sync(p);
+                p.getInventory().clearContent();
+                p.setGameMode(GameType.CREATIVE);
+            });
+        });
+        then(20, () -> { });
     }
 
     /** El Armazón y Rampage desde fuera, con cada ataque en el momento de dar. */
