@@ -1,5 +1,6 @@
 package com.myhunterxh.entity;
 
+import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.foe.FoeMind;
 import com.myhunterxh.foe.Habit;
 import com.myhunterxh.foe.Twin;
@@ -40,22 +41,38 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  */
 public abstract class AbstractNenNpc extends PathfinderMob implements GeoEntity {
 
-    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
-    private static final RawAnimation WALK = RawAnimation.begin().thenLoop("walk");
     // Animaciones puntuales (one-shot) disparables desde el servidor con el sistema nativo de
     // "triggerable animations" de GeckoLib: se reproducen una vez y vuelven solas al estado neutro.
     private static final RawAnimation GREET = RawAnimation.begin().thenPlay("greet");
     private static final RawAnimation ATTACK = RawAnimation.begin().thenPlay("attack");
     private static final RawAnimation CAST = RawAnimation.begin().thenPlay("cast");
 
-    private static final RawAnimation KNEEL = RawAnimation.begin().thenLoop("kneel");
-    private static final RawAnimation SIT = RawAnimation.begin().thenLoop("sit");
+    /** La caída de quien tiene la suya ({@link NpcFeat#fall}). Se queda como acaba. */
+    private static final RawAnimation DEATH = RawAnimation.begin().thenPlayAndHold("death");
 
     private static final String[] WINDS = {"wind_jab", "wind_throw", "wind_slam", "wind_crouch", "wind_gather", "wind_aim"};
     private static final String[] HITS = {"hit_throw", "hit_slam", "hit_leap", "hit_release", "hit_aim", "stagger", "neutral"};
 
-    /** Cómo está colocado cuando no hace nada. */
-    public enum Posture { NONE, KNEEL, SIT }
+    /** Cómo está colocado cuando no hace nada, quieto y andando. Las {@code own} son de un solo cuerpo: con el de todos, de pie. */
+    public enum Posture {
+        NONE("idle", "walk", false), KNEEL("kneel", "kneel", false), SIT("sit", "sit", false),
+        /** El Corazón Escarlata con los nodos abiertos y cerrados. */
+        OPEN("idle_open", "walk_open", true), SHUT("idle_shut", "walk_shut", true),
+        /** Vencido: cae a su manera y se queda de rodillas, respirando. */
+        FALLEN("kneel", "kneel", true);
+
+        public final String idle, walk;
+        public final boolean own;
+        private final RawAnimation still, moving;
+
+        Posture(String idle, String walk, boolean own) {
+            this.idle = idle;
+            this.walk = walk;
+            this.own = own;
+            still = RawAnimation.begin().thenLoop(idle);
+            moving = RawAnimation.begin().thenLoop(walk);
+        }
+    }
 
     private static final EntityDataAccessor<Byte> DATA_POSTURE =
             SynchedEntityData.defineId(AbstractNenNpc.class, EntityDataSerializers.BYTE);
@@ -64,6 +81,8 @@ public abstract class AbstractNenNpc extends PathfinderMob implements GeoEntity 
     private final FoeMind mind = new FoeMind(this);
     /** No se le ve, y es el doble de alguien: ni pega, ni lo cuenta nadie, ni se guarda. */
     private boolean hidden, twin;
+    /** Hasta qué tick está en un gesto suyo que un golpe corriente no corta. */
+    private int busyUntil;
 
     protected AbstractNenNpc(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -145,6 +164,21 @@ public abstract class AbstractNenNpc extends PathfinderMob implements GeoEntity 
     @Nullable
     public final NpcBody body() { return NpcBody.of(getTextureLocation()); }
 
+    /** ¿Se le ve con él? Con {@code visuals_3d} apagado, todos llevan el mismo. */
+    public final boolean wearsOwn() { return body() != null && NenConfig.COMMON.enable3dModels.get(); }
+
+    /** Un gesto que solo sabe hacer su cuerpo. Solo se ve: quien lleva el de todos se queda como estaba. */
+    public final void perform(NpcFeat feat) {
+        if (!isAlive() || !wearsOwn() || !feat.body.equals(body().id()) || !feat.whole && isPerforming()) return;
+        busyUntil = feat.whole ? tickCount + feat.ticks : 0;
+        triggerAnim(feat.clip);
+    }
+
+    /** El gesto de un golpe corriente. El cuerpo de todos no lo hace. */
+    protected final void strike(String clip) { if (isAlive() && wearsOwn() && !isPerforming()) triggerAnim(clip); }
+
+    private boolean isPerforming() { return tickCount < busyUntil; }
+
     /**
      * Dispara una animacion puntual de "accion" (gesto o activacion de tecnica) que se reproduce
      * una vez. Usa el sistema nativo de animaciones disparables de GeckoLib sobre el controlador
@@ -175,16 +209,15 @@ public abstract class AbstractNenNpc extends PathfinderMob implements GeoEntity 
         // Peleas de jefe: el aviso se queda en la última postura hasta que cae el golpe.
         for (String wind : WINDS) action.triggerableAnim(wind, RawAnimation.begin().thenPlayAndHold(wind));
         for (String hit : HITS) action.triggerableAnim(hit, RawAnimation.begin().thenPlay(hit));
+        if (wearsOwn()) for (NpcFeat feat : NpcFeat.of(body().id())) action.triggerableAnim(feat.clip, RawAnimation.begin().thenPlay(feat.clip)); // las que se quedan al final lo dicen en su archivo
         controllers.add(action);
     }
 
     final PlayState move(AnimationState<AbstractNenNpc> state) {
         Posture posture = getPosture();
-        if (posture != Posture.NONE) return state.setAndContinue(posture == Posture.KNEEL ? KNEEL : SIT);
-        if (state.isMoving()) {
-            return state.setAndContinue(WALK);
-        }
-        return state.setAndContinue(IDLE);
+        if (posture.own && !wearsOwn()) posture = Posture.NONE;
+        if (posture == Posture.FALLEN && deathTime <= NpcFeat.fall(body().id()) + 5) return state.setAndContinue(DEATH); // cinco: lo que tarda en colocarse, y uno más
+        return state.setAndContinue(state.isMoving() ? posture.moving : posture.still);
     }
 
     @Override
