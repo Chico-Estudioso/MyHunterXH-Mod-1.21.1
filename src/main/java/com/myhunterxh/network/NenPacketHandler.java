@@ -326,6 +326,7 @@ public final class NenPacketHandler {
 
         registrar.playToClient(OpenPlotPagePacket.TYPE, OpenPlotPagePacket.CODEC, OpenPlotPagePacket::handleClient);
         registrar.playToClient(SignalPacket.TYPE, SignalPacket.CODEC, SignalPacket::handleClient);
+        registrar.playToClient(AlarmPacket.TYPE, AlarmPacket.CODEC, AlarmPacket::handleClient);
 
         // Preguntas de la historia (arco 2).
         registrar.playToClient(

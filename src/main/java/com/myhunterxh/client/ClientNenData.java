@@ -190,6 +190,16 @@ public final class ClientNenData {
     @Nullable
     public static com.myhunterxh.network.SignalPacket signal() { return signal; }
 
+    // --- La alarma, mientras se da un golpe ---
+    @Nullable
+    private static com.myhunterxh.network.AlarmPacket alarm;
+
+    public static void setAlarm(@Nullable com.myhunterxh.network.AlarmPacket now) { alarm = now; }
+
+    /** Cómo va, o null si no se está robando nada. */
+    @Nullable
+    public static com.myhunterxh.network.AlarmPacket alarm() { return alarm; }
+
     // --- Misiones ---
     @Nullable
     private static com.myhunterxh.story.StoryGuide.Step story;

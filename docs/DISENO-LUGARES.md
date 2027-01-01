@@ -46,6 +46,8 @@ Son estructuras, no biomas: no piden más ordenador ni chocan con otros mods. Sa
 2. **Sin que te vean.** Cada lugar tiene un camino que rodea a la guardia: la pasarela bajo el puente, el desagüe de la fortaleza, el hueco de la valla del cuartel. En Zetsu y con cuidado, se llega al cofre.
 3. **Hablando o pagando.**
 
+**Y una cuarta, si eres Forajido:** [dar un golpe](GUION-EL-NOMBRE.md#lo-que-se-juega-fuera-de-la-trama-el-golpe). Mientras dura no hay peaje ni avisos: hay una alarma, que sube mientras te ven.
+
 ## Lo escondido
 
 El cofre bueno está **escondido con In**: solo lo encuentra quien mira con el Gyo. El botín sale de la tabla de los campamentos y va con lo difícil que sea para ti. Si te dejaron pasar, el cofre escondido sigue siendo suyo: cogerlo es robarles.

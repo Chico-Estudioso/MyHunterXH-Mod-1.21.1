@@ -65,7 +65,7 @@ public final class GroundTests {
     // ── Escenario ─────────────────────────────────────────────────────────────
 
     /** Un sitio de verdad para él solo, con su jugador y los que lo guardan. */
-    private static final class Field {
+    static final class Field {
         final GameTestHelper helper;
         final ServerLevel level;
         final SitePiece piece;

@@ -27,6 +27,15 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe las bestias jugando.
 
+## [0.130.0] — 2027-01-01 — El nombre (#358)
+
+- **Forajido tiene su propia historia,** en cinco capítulos. Al elegir la profesión llama Dalia Quill, que siempre dice que es la primera vez que os veis.
+- **El golpe:** uno al día, a un puente, un cuartel o una fortaleza. Eliges a dos de una banda de tres: quien abre, quien distrae cantando fatal o quien os saca de allí en mula.
+- **Una alarma que sube mientras te ven** y baja cuando te pierden. Si llega arriba, a correr: la banda espera en un punto, y no para siempre. Si no cae nadie pagan más, y perder no cuesta nada.
+- **Tu firma,** una entre cinco, queda pintada en cada cofre que te lleves con sus dueños delante. Hasta que aparece en uno que no has vaciado tú.
+- **Contar un robo que no has hecho,** comprobar tres coartadas en mitad de otro y guardar tu propio escondite de alguien que entra mejor que tú.
+- **Dos finales,** y ninguno pega más fuerte. Con uno das cada día un golpe de los imposibles, y de vez en cuando viene alguien a por ti que no te reconoce; con el otro, van los tres a todo.
+
 ## [0.128.0] — 2027-01-01 — La voz
 
 - **Buscador tiene su propia historia,** en cinco capítulos. Al elegir la profesión llama Hugo Sanz, que lleva la centralita a la que llama la gente que se ha perdido.
