@@ -52,11 +52,12 @@ def frames():
     return [(CLIP / f"{k:04d}.png", name, t) for k, (name, t) in enumerate(clip)]
 
 
-def moments(every=8, wide=300):
+def moments(every=8, wide=300, row=8):
+    wide, row = int(wide), int(row)
     pick = [f for i, f in enumerate(frames()) if i % int(every) == 0]
     ims = [Image.open(p).convert("RGBA") for p, *_ in pick]
     ims = [im.resize((wide, im.height * wide // im.width)) for im in ims]
-    grid(ims, 8, BUILD / "momentos.png", [f"{n} {t:.2f}" for _, n, t in pick])
+    grid(ims, row, BUILD / "momentos.png", [f"{n} {t:.2f}" for _, n, t in pick])
 
 
 def video(out):

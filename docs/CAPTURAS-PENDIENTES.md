@@ -455,6 +455,43 @@ Trabajo `cliente (bestias)`, menos las dos últimas, que van en `cliente (pantal
 
 **Lo que una foto no dice:** si el aviso se lee a tiempo y si los gestos se mezclan bien. Eso es cosa de jugar: T601 a T606.
 
+## Las formas de raza
+
+**Todavía no se pueden sacar:** antes hay que engancharlas en `client/race/form/`. Cómo es cada una: [`FORMAS.md`](blockbench/FORMAS.md).
+
+| Foto | Está bien si… | |
+|---|---|---|
+| El cuervo, posado junto a un jugador | No le llega a la cintura. Plumas moradas y azules, ojos encendidos y los pies en el suelo | ⬜ |
+| El cuervo, a saltitos | Los pies no patinan y no se hunden | ⬜ |
+| El cuervo, planeando, desde atrás y arriba | Se ve un solo par de alas, con las puntas abiertas. Las plegadas no asoman | ⬜ |
+| El cuervo, graznando en el suelo y volando | Abre el pico las dos veces, y en el aire no deja de volar | ⬜ |
+| El cuervo, al posarse | Las alas pasan de abiertas a plegadas sin verse las dos a la vez | ⬜ |
+| El cuervo, de noche | Solo brillan los ojos | ⬜ |
+| Rampage, de pie junto a un jugador, de lejos y de cerca | De lejos parece una araña; de cerca se ve la media cara de hueso, el ojo y la carne agrietada | ⬜ |
+| Rampage, andando y corriendo | Ni los pies ni las garras patinan ni se hunden. Corriendo le llevan cuatro mollogones | ⬜ |
+| Rampage, trepando por una pared | Las garras tocan la pared, sin meterse en ella ni quedarse lejos | ⬜ |
+| Rampage, pegando a alguien a cuatro bloques | La garra llega hasta él cuando le duele | ⬜ |
+| Rampage, con un zombi cogido | El zombi está en la punta del primer mollogón, delante de la cara | ⬜ |
+| Rampage, el abanico en mitad de varios enemigos | Los seis, abiertos, cuando les da | ⬜ |
+| Rampage, de noche | Solo brillan el ojo y algunas grietas | ⬜ |
+| El Armazón, de pie junto a un jugador | Le saca una cabeza larga. Se lee la luz de la rendija y el núcleo del pecho | ⬜ |
+| El Armazón, andando y corriendo | Los pies caen enteros y no patinan | ⬜ |
+| El Armazón, pegando con cada puño | El puño está fuera del todo cuando duele | ⬜ |
+| El Armazón, con el puño suelto en el aire, y al volver | Mientras vuela, el brazo se queda con el raíl y sin puño. Nunca se ven dos | ⬜ |
+| El Armazón, con el rayo | Sale del pecho abierto, no de la cara ni de los pies | ⬜ |
+| El Armazón, cerrado | Los dos escudos hacen pared y no se ve la cabeza | ⬜ |
+| El lobo, junto a un jugador y junto al lobo hueco | No se confunden: rojizo, con las patas negras y solo los ojos encendidos | ⬜ |
+| El lobo, andando, corriendo y olfateando | Ninguna pata patina ni se hunde | ⬜ |
+| El lobo, con alguien encima, quieto y corriendo | Va sentado en el lomo, ni hundido ni en el aire | ⬜ |
+| El lobo, saltando y al caer | Se queda estirado hasta tocar el suelo | ⬜ |
+| La orca, nadando y a toda velocidad | La ola va de la cabeza a la cola, de arriba abajo | ⬜ |
+| La orca, con alguien encima | Va sentado detrás de la cabeza y no se le mete la aleta | ⬜ |
+| La orca, saltando fuera del agua | Sale con el morro hacia arriba y entra de cabeza | ⬜ |
+| La orca, en tierra | Con la panza en el suelo, sin hundirse | ⬜ |
+| El murciélago, volando, junto a un jugador | Pequeño y rojo oscuro. Se le ven la cara, los ojos y los colmillos | ⬜ |
+| El murciélago, en el suelo y andando | Envuelto en las alas, con los pies en el suelo | ⬜ |
+| El murciélago, lanzando el eco en vuelo | Salen los anillos de la boca y no deja de volar | ⬜ |
+
 ## Lo que ha salido mal
 
 Una línea por cosa: nombre de la foto, qué se ve y qué debería verse.
