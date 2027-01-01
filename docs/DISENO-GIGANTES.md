@@ -1,6 +1,6 @@
 # Kolumflower y PilarDeath: cómo se pelea contra ellos
 
-Pedido por el autor el 2026-12-31: **programarlos con los ataques que ya tenían animados**. Aquí está solo la pelea. Dónde salen y qué pintan en la historia espera a las [K1 a K5](DECISIONES.md#1-kolumflower-y-pilardeath); hasta entonces se prueban con `/hxh gigante kolumflower` y `/hxh gigante pilardeath`.
+Pedido por el autor el 2026-12-31: **programarlos con los ataques que ya tenían animados**. Aquí está solo la pelea. Dónde salen y qué pintan en la historia espera a las [K1 a K5](DECISIONES.md#1-kolumflower-pilardeath-y-la-voz); hasta entonces se prueban con `/hxh gigante kolumflower` y `/hxh gigante pilardeath`.
 
 ![Kolumflower y PilarDeath en pleno combate](img/gigantes.jpg)
 

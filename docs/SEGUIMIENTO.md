@@ -1246,7 +1246,7 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 
 ### 2026-12-31 — Brion, la segunda muestra (hoy, Kolumflower)
 
-- **Hecho:** [Brion modelada](blockbench/MODELOS-GUARDADOS.md#kolumflower) (84 huesos, 280 cubos, seis animaciones). Seis raíces por patas, con el altar dentro, cuatro brazos que se clavan en el suelo y una flor cerrada que se abre cuando pide Ren.
+- **Hecho:** [Brion modelada](blockbench/RENACER.md#kolumflower) (84 huesos, 280 cubos, seis animaciones). Seis raíces por patas, con el altar dentro, cuatro brazos que se clavan en el suelo y una flor cerrada que se abre cuando pide Ren.
 - **Decidido al hacerla 🟨:** no es otro capullo, porque del techo de su guarida ya cuelga uno. Es lo que hay debajo del suelo.
 - **Comprobado:** `comprobar.js`: nada suelto y nada hundido en el suelo en sus seis animaciones.
 - **Pendiente:** lo mismo que Hellbell: el visto bueno del autor y engancharla a su combate. Faltan seis.
