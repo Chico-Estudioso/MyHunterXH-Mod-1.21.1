@@ -47,7 +47,9 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Predicate;
 import com.myhunterxh.race.birth.RedMist;
 
@@ -138,9 +140,11 @@ public final class HatsuRenderer {
         Vec3 flown;
         /** Los ticks que hace que ya no está. */
         int missing;
-        /** De los que atraviesan: cuándo se ha deshecho, y a quién más le ha dado, con su momento. De los que apartan, dónde. */
+        /** De los que atraviesan: cuándo se ha deshecho, y a quién más le ha dado, con su momento. De los que apartan, dónde; y de los que pierden a alguno, dónde estaba. */
         double gone = Double.NaN;
         final List<Bite> bites = new ArrayList<>();
+        /** De esos, dónde se ha visto a cada uno por última vez. */
+        final Map<Integer, Vec3> seen = new HashMap<>();
         /** Por dónde ha pisado quien lo lanza, de ahora hacia atrás, y cuándo. */
         final java.util.ArrayDeque<Bite> trod = new java.util.ArrayDeque<>();
         /** De los que lanzan varios, cada uno. */
@@ -234,6 +238,9 @@ public final class HatsuRenderer {
 
     /** ¿Se está dibujando ahora un Hatsu suyo? Entonces ni bola en la mano ni círculo en el suelo. */
     public static boolean isShowing(Entity who) { return isOn() && of(who.getId()) != null; }
+
+    /** ¿Se ve aquí ese Hatsu suyo, ya soltado? A quien llega a mitad no se le dibuja, ni a quien no ve lo escondido. */
+    public static boolean isShowing(int who, String technique) { return isOn() && last(who, technique, Show::isFree) != null; }
 
     public static int count() { return SHOWS.size(); }
     /** Los que ya se han soltado: uno que se queda cargando no cuenta como dibujado. */
@@ -375,6 +382,11 @@ public final class HatsuRenderer {
                 repeat(s);
             }
             case OVER -> {
+                if (h.targetId() >= 0) { // se suelta uno, y los demás siguen
+                    Show it = last(p.getId(), h.stand(), h.technique(), x -> x.isFree() && !x.isOver() && x.fx.loses() && (x.prey == h.targetId() || x.others.contains(h.targetId())));
+                    if (it != null) lose(it, h.targetId(), h.at(), now);
+                    return;
+                }
                 if (h.mode() != HatsuHitPacket.ANY) { // uno en concreto
                     Show it = last(p.getId(), h.stand(), h.technique(), x -> x.isFree() && !x.channel && !x.isOver() && x.mode == h.mode() && (h.targetId() != HatsuHitPacket.WALL || x.struck != null && x.struck.distanceToSqr(h.at()) < 0.1));
                     if (it != null) it.over = now;
@@ -526,6 +538,14 @@ public final class HatsuRenderer {
             // Se ha perdido por el camino sin dar en nada. Al aviso de que ha dado se le deja un momento.
             else if (lost && ++s.missing > LATE) s.landed = now;
         }
+        if (s.fx.loses() && s.struck != null) {
+            List<Integer> all = new ArrayList<>(s.others);
+            all.add(s.prey);
+            for (int id : all) {
+                if (mc.level.getEntity(id) instanceof Entity e && e.isAlive()) s.seen.put(id, e.position());
+                else if (s.seen.get(id) instanceof Vec3 at) lose(s, id, at, now);
+            }
+        }
         if (!gone && s.fx.treads() > 0) {
             s.trod.addFirst(new Bite(who.position(), now));
             while (now - s.trod.getLast().when > 20 * s.fx.treads()) s.trod.removeLast();
@@ -556,6 +576,13 @@ public final class HatsuRenderer {
         if (gone && s.prey != HatsuHitPacket.WALL || s.prey >= 0 && (prey == null || !prey.isAlive())) s.over = now;
         // Se ha ido muy arriba o muy abajo: el suelo que cuenta es el suyo.
         else if (prey != null && Math.abs(prey.getY() - s.origin.y) > 2 && s.fx.turns()) s.origin = new Vec3(s.origin.x, prey.getY(), s.origin.z);
+    }
+
+    /** Ha perdido a uno: se ha roto, ha caído o se ha quedado atrás. */
+    private static void lose(Show s, int id, Vec3 at, double now) {
+        s.seen.remove(id);
+        s.bites.add(new Bite(at, now));
+        s.others = s.others.stream().filter(o -> o != id).toList();
     }
 
     /** Dónde está y hacia dónde mira: x, y, z, giro e inclinación. */

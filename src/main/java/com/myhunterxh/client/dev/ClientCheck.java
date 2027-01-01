@@ -385,6 +385,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.awt.Color;
@@ -1002,7 +1004,7 @@ public final class ClientCheck {
         matter(mc, mend, home);
     }
 
-    /** El noveno lote: materia, con todas sus maneras. Y la Niebla y el Mar, que aún esperan su dibujo. Lo que dura mucho, aquí dura menos. */
+    /** El noveno lote: materia, con todas sus maneras. Y la Niebla y el Mar, del décimo. Lo que dura mucho, aquí dura menos. */
     private static void matter(Minecraft mc, Runnable mend, Vec3[] home) {
         NenConfig cfg = NenConfig.COMMON;
         List<ModConfigSpec.IntValue> brief = List.of(cfg.modelSeconds, cfg.goldBlockSeconds, cfg.branchSeconds, cfg.thornSeconds, cfg.ironShieldSeconds);
@@ -1010,9 +1012,9 @@ public final class ClientCheck {
             cfg.enable3dModels.set(true);
             brief.forEach(v -> v.set(4));
             cfg.mistSeconds.set(6);
-            cfg.seaSeconds.set(8);
+            cfg.seaSeconds.set(6);
         });
-        double[] web = {-6.6, 3.0, 2.0}, webTo = {0, 1.0, 3.6}, bones = {-8.4, 4.6, 1.4}, bonesTo = {0, 0.9, 5.0}, iron = {-6.6, 2.8, 2.6}, ironTo = {0, 1.0, 4.0};
+        double[] web = {-6.6, 3.0, 2.0}, webTo = {0, 1.0, 3.6}, bones = {-8.4, 4.6, 1.4}, bonesTo = {0, 0.9, 5.0}, iron = {-6.6, 2.8, 2.6}, ironTo = {0, 1.0, 4.0}, sea = {-17, 8.0, -5.0}, seaTo = {0, 1.0, 2.0};
         for (String how : new String[] {"", "ojos-"}) {
             look(mc, mend, home, how, "aura_web", 5, new double[] {-7.4, 5.2, -0.6}, new double[] {0, 0.6, 3.8}, Shot.of("abanico", 0.06), Shot.of("corta", 0.14), Shot.of("marca", 0.3));
             look(mc, mend, home, how, "bone_thorns", 7, bones, bonesTo, Shot.of("crecen", 0.15), Shot.of("se-abren", 0.4), Shot.of("se-caen", 1.2));
@@ -1020,8 +1022,8 @@ public final class ClientCheck {
             look(mc, mend, home, how, "scale_model", 6, new double[] {-8.4, 4.4, -3.0}, new double[] {0, 1.6, 2.6}, Shot.of("plano", 0.07), Shot.of("papel", 0.17), Shot.of("muro", 0.45), Shot.of("avisa", 3.02), Shot.of("se-pliega", 4.15));
             look(mc, mend, home, how, "branches", 6, new double[] {-6.0, 2.6, 2.0}, new double[] {0, 1.1, 5.0}, Shot.of("raiz", 0.08), Shot.of("abierta", 0.25), Shot.of("agarra", 0.6), Shot.of("lanza", 1.3));
             look(mc, mend, home, how, "iron_dust", 6, iron, new double[] {0, 1.0, 5.4}, Shot.of("tiembla", 0.45), Shot.of("puas", 0.58), Shot.of("quedan", 0.9));
-            look(mc, mend, home, how, "mist_field", 6, new double[] {-15, 6.4, -3.0}, new double[] {0, 1.0, 2.0}, Shot.of("sale", 0.6), Shot.of("puesta", 2.5));
-            look(mc, mend, home, how, "open_sea", 6, new double[] {-17, 8.0, -5.0}, new double[] {0, 1.0, 2.0}, Shot.of("sube", 0.25), Shot.of("ola", 0.6), Shot.of("puesto", 3.0));
+            look(mc, mend, home, how, "mist_field", 6, new double[] {-15, 6.4, -3.0}, new double[] {0, 1.0, 2.0}, Shot.of("rueda", 0.3), Shot.of("se-amontona", 0.85), Shot.of("puesta", 2.6), Shot.of("jirones", 6.9));
+            look(mc, mend, home, how, "open_sea", 6, sea, seaTo, Shot.of("sube", 0.25), Shot.of("cuelga", 0.75), Shot.of("rompe", 1.25), Shot.of("puesto", 3.0), Shot.of("tapon", 6.9));
         }
         // Sus otras maneras: con un toque, agachado, o eligiendo otra forma.
         look(mc, mend, home, "toque-", "aura_web", 5, web, webTo, Shot.of("arana", 0.08), Shot.of("lia", 0.35), Shot.of("aprieta", 1.2), Shot.of("se-rompe", 2.7));
@@ -1037,7 +1039,11 @@ public final class ClientCheck {
         }
         look(mc, mend, home, "agachado-", "branches", 6, new double[] {-9.2, 4.2, 5.6}, new double[] {0, 3.9, 0}, Shot.of("raices", 0.12), Shot.of("sube", 0.35), Shot.of("tarima", 1.2));
         look(mc, mend, home, "nadie-", "branches", 6, new double[] {-9.4, 5.6, 2.0}, new double[] {0, 0.6, 3.0}, Shot.of("suelo", 0.5), Shot.of("sigue", 1.5));
-        // La niebla de otro: a tres bloques ya no se ve a nadie.
+        // Con el mar puesto: otra ola, lo que sube agachado y la columna, que se pide mirando arriba.
+        look(mc, mend, home, "ola-", "open_sea", 6, sea, seaTo, Shot.of("puesto", 1.8), Shot.again("nace", 0.1), Shot.again("corre", 0.4), Shot.again("rompe", 0.9));
+        look(mc, mend, home, "agachado-", "open_sea", 6, sea, seaTo, Shot.of("puesto", 1.8), Shot.again("sube", 0.25), Shot.again("llega", 0.6));
+        look(mc, mend, home, "columna-", "open_sea", 6, new double[] {-17, 7.0, -5.0}, new double[] {0, 4.0, 1.0}, Shot.of("puesto", 1.8), Shot.again("revienta", 0.15), Shot.again("arriba", 0.6), Shot.again("cae", 1.35));
+        // La niebla de otro, sin dibujo: a tres bloques ya no se ve a nadie.
         then(1, () -> {
             brief.forEach(v -> v.set(v.getDefault()));
             cfg.mistSeconds.set(cfg.mistSeconds.getDefault());
@@ -1088,14 +1094,18 @@ public final class ClientCheck {
         then(5, () -> photo(mc, "hatsu-frost-nova-sin-3d"));
     }
 
-    /** El octavo lote: golpes y cuerpo. Y el Topo, que aún espera su dibujo. */
+    /** El octavo lote: golpes y cuerpo. Y el Topo, del décimo. */
     private static void struck(Minecraft mc, Runnable mend, Vec3[] home) {
         double[] near = {-4.6, 2.3, 0.6}, nearTo = {0, 1.0, 1.4};
         Runnable gyo = () -> server(p -> {
             NenCapabilityProvider.get(p).setGyoActiveTicks(200);
             NenCapabilityProvider.sync(p);
         });
-        look(mc, mend, home, "", "mole", 3.2, near, nearTo, Shot.of("bajo", 0.3), Shot.of("surco", 0.9), Shot.again("sale", 0.1));
+        // Bajo tierra va hacia el otro: con la cámara fuera lo lleva el servidor.
+        then(1, () -> eachTick = () -> { if (mc.player.isInvisible() && mc.player.getZ() < home[0].z + 4.2) server(p -> p.connection.teleport(p.getX(), p.getY(), p.getZ() + 0.09, 0, 0)); });
+        for (String how : new String[] {"", "ojos-"}) look(mc, mend, home, how, "mole", 4.6, new double[] {-6.2, 2.7, 1.2}, new double[] {0, 0.8, 2.6}, Shot.of("se-hunde", 0.15), Shot.of("surco", 1.3), Shot.of("llega", 2.6), Shot.of("revienta", 3.2), Shot.of("cae", 3.7));
+        look(mc, mend, home, "golpe-", "mole", 4.6, new double[] {-6.2, 2.7, 1.2}, new double[] {0, 0.8, 2.6}, Shot.of("surco", 1.0), Shot.of("pincha", 1.4), Shot.of("escupe", 1.6), Shot.of("sin-nadie", 1.9));
+        then(1, () -> eachTick = null);
         for (String how : new String[] {"", "ojos-"}) {
             look(mc, mend, home, how, "whirl_kick", 2.4, new double[] {-5.6, 3.4, -2.4}, new double[] {0, 0.8, 1.0}, Shot.of("barre", 0.15), Shot.of("vuelta", 0.3), Shot.of("surco", 0.55), Shot.again("segunda", 0.15), Shot.again("revienta", 0.4));
             then(1, () -> eachTick = () -> { if (mc.player.tickCount % 12 == 0) server(ClientCheck::punch); });
@@ -1214,18 +1224,21 @@ public final class ClientCheck {
 
     private static void choose(Consumer<TrickState> what) { server(p -> what.accept(NenCapabilityProvider.get(p).tricks())); }
 
-    /** Los que engañan, invocan o piden un precio. Sin dibujo todavía: salen con cuerpos prestados y partículas. */
+    /** Los que engañan, invocan o piden un precio. Los del décimo lote, con su dibujo; los demás salen todavía con cuerpos prestados y partículas. */
     private static void tricked(Minecraft mc, Runnable mend, Vec3[] home) {
         Runnable tidy = () -> {
             server(Tricks::stop);
             mend.run();
         };
-        double[] run = {-7.0, 3.0, 1.4}, runTo = {0, 0.9, 4.0}, band = {-7.2, 3.6, 6.0}, bandTo = {0, 1.0, 1.6};
+        double[] run = {-7.0, 3.0, 1.4}, runTo = {0, 0.9, 4.0}, band = {-7.2, 3.6, 6.0}, bandTo = {0, 1.0, 1.6}, sewn = {-7.4, 2.8, -2.2}, sewnTo = {0, 1.2, 1.4};
+        NenConfig cfg = NenConfig.COMMON;
+        List<ModConfigSpec.IntValue> brief = List.of(cfg.threadTicks, cfg.lordTicks, cfg.trickMirageTicks);
+        then(1, () -> brief.forEach(v -> v.set(60)));
         for (String how : new String[] {"", "ojos-"}) {
             then(1, () -> choose(s -> s.draw(Pick.Drawn.TIGER)));
             look(mc, tidy, home, how, "living_ink", 8, run, runTo, Shot.of("sale", 0.15), Shot.of("corre", 0.6), Shot.of("zarpazo", 1.3));
             look(mc, tidy, home, how, "paper_folding", 9, run, runTo, Shot.of("vuela", 0.45), Shot.of("estalla", 1.0));
-            look(mc, tidy, home, how, "mirages", 6, new double[] {-8.0, 5.0, 2.0}, new double[] {0, 0.5, 5.4}, Shot.of("hueco", 0.3));
+            look(mc, tidy, home, how, "mirages", 6, new double[] {-8.0, 5.0, 2.0}, new double[] {0, 0.5, 5.4}, Shot.of("se-raja", 0.16), Shot.of("se-vencen", 0.5), Shot.of("hueco", 2.0), Shot.of("encaja", 3.35));
             look(mc, tidy, home, how, "three_beast_flute", 6, band, bandTo, Shot.of("salen", 0.4), Shot.again("la-primera", 0.8), Shot.again("muerde", 1.7));
         }
         then(1, () -> choose(s -> {
@@ -1235,14 +1248,20 @@ public final class ClientCheck {
             s.setMirage(Pick.Mirage.TWINS);
         }));
         for (String how : new String[] {"", "ojos-"}) {
-            look(mc, tidy, home, how, "life_thread", 4, run, runTo, Shot.of("cose", 0.15), Shot.of("atados", 1.2));
-            look(mc, tidy, home, how, "element_lord", 4, run, runTo, Shot.of("estalla", 0.1), Shot.of("arde", 0.6));
+            look(mc, tidy, home, how, "life_thread", 4.4, sewn, sewnTo, Shot.of("aguja", 0.22), Shot.of("cose", 0.5), Shot.of("atados", 2.2), Shot.of("deshace", 3.4));
+            look(mc, tidy, home, how, "element_lord", 3.2, new double[] {-8.6, 4.2, 2.6}, new double[] {0, 1.0, 0.2}, Shot.of("aprieta", 0.08), Shot.of("estalla", 0.28), Shot.of("corre", 0.55), Shot.of("queda", 1.9));
         }
         for (String how : new String[] {"", "ojos-"}) look(mc, tidy, home, how, "perfect_pulse", 6, new double[] {-4.4, 2.5, 3.0}, new double[] {0, 0.9, 0}, Shot.of("monta", 0.3), Shot.of("suben", 1.5), Shot.of("late", 2.06));
         then(1, () -> server(LivingEntity::removeAllEffects));
         look(mc, tidy, home, "dibujo-", "living_ink", 5, run, runTo, Shot.of("sale", 0.3), Shot.of("pelea", 1.6));
         look(mc, tidy, home, "rana-", "paper_folding", 7, run, runTo, Shot.of("salta", 0.4), Shot.of("veneno", 1.8));
-        look(mc, tidy, home, "iguales-", "mirages", 8, band, bandTo, Shot.of("salen", 0.3));
+        for (Shape shape : Shape.of(Lord.ID)) if (shape != Shape.FIRE) look(mc, tidy, home, shape.id() + "-", Lord.ID, 3.2, new double[] {-8.6, 4.2, 2.6}, new double[] {0, 1.0, 0.2}, Shot.of("estalla", 0.28), Shot.of("corre", 0.55), Shot.of("queda", 1.9));
+        look(mc, tidy, home, "sujeta-", "life_thread", 4.4, sewn, sewnTo, Shot.of("atados", 1.2), Shot.again("tira", 0.1), Shot.again("lo-sujeta", 0.45), Shot.again("se-deshace", 1.1));
+        look(mc, tidy, home, "iguales-", "mirages", 8, band, bandTo, Shot.of("estalla", 0.1), Shot.of("montones", 0.32), Shot.of("los-cuatro", 1.5));
+        then(6, () -> photo(mc, "hatsu-mirages-iguales-siguen")); // ya sin parar: los de verdad
+        then(1, () -> choose(s -> s.setMirage(Pick.Mirage.LIFE)));
+        look(mc, tidy, home, "muere-", "mirages", 5, run, runTo, Shot.of("empieza", 0.25), Shot.of("se-ve", 0.8), Shot.of("caido", 1.8), Shot.of("despierta", 3.1));
+        then(1, () -> brief.forEach(v -> v.set(v.getDefault())));
         // El pájaro, desde su espalda: poco rato, que se va lejos.
         then(4, () -> {
             tidy.run();
@@ -1476,14 +1495,14 @@ public final class ClientCheck {
 
     /** Los que duran, en ticks: hay que verlos acabar antes de pasar al siguiente. */
     private static final Map<String, Integer> LONG = Map.ofEntries(Map.entry("nen_barrier", 200), Map.entry("gravity_well", 170), Map.entry("terpsichora", 280), Map.entry("smoky_jail", 155), Map.entry("flame_field", 150), Map.entry("frost_nova", 150),
-            Map.entry("electric_dash", 140), Map.entry("puppeteer_dance", 150), Map.entry("scale_powder", 140), Map.entry("spore_cloud", 170), Map.entry("nen_insight", 140), Map.entry("ember_fists", 200), Map.entry("aura_whirl", 130), Map.entry("bandada", 170), Map.entry("canon_nucleo", 150), Map.entry("burbuja", 200), Map.entry("perfect_pulse", 270), Map.entry("scale_model", 150), Map.entry("branches", 190), Map.entry("iron_dust", 130), Map.entry("bone_thorns", 130), Map.entry("spider_gold", 130), Map.entry("aura_web", 110));
+            Map.entry("electric_dash", 140), Map.entry("puppeteer_dance", 150), Map.entry("scale_powder", 140), Map.entry("spore_cloud", 170), Map.entry("nen_insight", 140), Map.entry("ember_fists", 200), Map.entry("aura_whirl", 130), Map.entry("bandada", 170), Map.entry("canon_nucleo", 150), Map.entry("burbuja", 200), Map.entry("perfect_pulse", 270), Map.entry("scale_model", 150), Map.entry("branches", 190), Map.entry("iron_dust", 130), Map.entry("bone_thorns", 130), Map.entry("spider_gold", 130), Map.entry("aura_web", 110), Map.entry("mist_field", 90), Map.entry("open_sea", 140), Map.entry("element_lord", 70), Map.entry("mole", 60));
 
     /** Lanza {@code id} a alguien que está a {@code far} bloques y le hace sus fotos, parándolo en cada una. {@code how}: de lado, «ojos-» o «noche-». */
     private static void look(Minecraft mc, Runnable mend, Vec3[] home, String how, String id, double far, double[] eye, double[] to, Shot... shots) {
         HatsuTechnique tech = HatsuRegistry.get(id);
         HatsuCastMode mode = tech.castMode();
         // Los que se mueven con quien los lanza, y los que van detrás de cada proyectil, no se pueden parar.
-        boolean held = mode == HatsuCastMode.CHANNELED, live = held || Set.of("bungee_gum", "nen_volley", "brazo_cable", "mollogones", "ember_fists", "aura_whirl", "sixty_four", "bone_thorns").contains(id) || how.equals("tres-") || id.equals("iron_dust") && how.equals("agachado-");
+        boolean held = mode == HatsuCastMode.CHANNELED, live = held || Set.of("bungee_gum", "nen_volley", "brazo_cable", "mollogones", "ember_fists", "aura_whirl", "sixty_four", "bone_thorns", "open_sea", "mole").contains(id) || how.equals("tres-") || id.equals("iron_dust") && how.equals("agachado-");
         // Los que esperan su dibujo solo llevan partículas: no hay nada que parar, y las fotos van en tiempo real.
         boolean drawn = HatsuLook.has(id);
         String name = "hatsu-" + id.replace('_', '-') + "-" + how;
@@ -1507,12 +1526,14 @@ public final class ClientCheck {
                     e.setHealth(id.equals("control_sangre") ? 500 : 1000); // solo se la saca a los heridos
                 }
                 if (id.equals("medical_nen") || id.equals(LifeThread.ID)) { // no hay a quien pegar, sino a quien curar
-                    Wolf w = EntityType.WOLF.create(p.serverLevel());
-                    w.moveTo(p.getX(), p.getY(), p.getZ() + far, 90, 0);
-                    w.setNoAi(true);
-                    p.serverLevel().addFreshEntity(w);
-                    w.tame(p);
-                    w.setHealth(1);
+                    for (double[] at : id.equals(LifeThread.ID) ? new double[][] {{0, far}, {-3.0, 2.0}, {2.6, 1.6}} : new double[][] {{0, far}}) {
+                        Wolf w = EntityType.WOLF.create(p.serverLevel());
+                        w.moveTo(p.getX() + at[0], p.getY(), p.getZ() + at[1], 90, 0);
+                        w.setNoAi(true);
+                        p.serverLevel().addFreshEntity(w);
+                        w.tame(p);
+                        w.setHealth(1);
+                    }
                     return;
                 }
                 for (int k = 0; k < (how.equals("tres-") ? 3 : how.equals("nadie-") ? 0 : 1); k++) {
@@ -1543,6 +1564,7 @@ public final class ClientCheck {
             // Con la cámara fuera, el juego no manda hacia dónde se mira, y sin eso no se acierta al bloque.
             if (block) server(p -> p.setXRot(18));
             if (low) server(p -> p.setShiftKeyDown(true));
+            if (how.equals("columna-")) server(p -> p.setXRot(-75));
         });
         then(4, () -> {
             if (drawn && !live && mode != HatsuCastMode.CHARGE) HatsuRenderer.still(shots[0].at);
@@ -1563,7 +1585,7 @@ public final class ClientCheck {
         for (int i = 0; i < shots.length; i++) {
             Shot now = shots[i], next = i + 1 < shots.length ? shots[i + 1] : null, last = i == 0 ? null : shots[i - 1];
             // Lo que vuela tiene que haber llegado; lo que abre el suelo, que no lo haya abierto aún.
-            int wait = !drawn ? Math.max(1, (int) Math.round((now.at - (last == null || now.again && !last.again ? 0 : last.at)) * 20)) : live ? (int) Math.round((now.at - (last == null ? 0 : last.at)) * 20) : last == null ? Looks.of(id).flies() > 0 ? 18 : 7 : now.again && (!last.again || now.at <= last.at) ? id.equals("aura_sense") || id.equals("control_sangre") ? 16 : 8 : 5;
+            int wait = !drawn ? Math.max(1, (int) Math.round((now.at - (last == null || now.again && !last.again ? 0 : last.at)) * 20)) : live ? (int) Math.round((now.at - (last == null || now.again && !last.again ? 0 : last.at)) * 20) : last == null ? Looks.of(id).flies() > 0 ? 18 : 7 : now.again && (!last.again || now.at <= last.at) ? id.equals("aura_sense") || id.equals("control_sangre") ? 16 : 8 : 5;
             boolean shot = now.name.equals("devuelve");
             if (shot) then(wait - 3, () -> server(p -> { // una flecha, para que haya algo que devolver
                 for (WorldNpcEntity e : p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(12))) {
@@ -1574,14 +1596,23 @@ public final class ClientCheck {
                 }
             }));
             boolean struck = now.name.equals("pincha");
-            if (struck) then(wait - 2, () -> server(p -> p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(4)).stream().findFirst().ifPresent(e -> p.hurt(p.damageSources().mobAttack(e), 1))));
+            // En creativo y sin dificultad no llega ningún golpe: se avisa como si hubiera llegado. Al Topo, de los que lo sacan.
+            if (struck) then(wait - 2, () -> server(p -> p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(4)).stream().findFirst().ifPresent(e -> {
+                NeoForge.EVENT_BUS.post(new LivingIncomingDamageEvent(p, new DamageContainer(id.equals("mole") ? p.damageSources().explosion(e, e) : p.damageSources().mobAttack(e), 1)));
+                p.setLastHurtByMob(e);
+            })));
             then(shot ? 3 : struck ? 2 : wait, () -> {
                 photo(mc, name + now.name);
                 if (drawn && HatsuRenderer.loosed() == 0 && (held || !live || last == null)) error("No se dibuja " + id + " (" + name + now.name + ")");
-                if (live) return;
+                boolean second = next != null && next.again && (!now.again || next.at <= now.at);
+                if (live) {
+                    if (second) PacketDistributor.sendToServer(new ActivateHatsuPacket(id));
+                    return;
+                }
                 if (drawn) HatsuRenderer.still(next == null ? Double.NaN : next.at);
                 if (next != null && next.again && !now.again && how.equals("latigo-")) server(p -> p.setShiftKeyDown(true));
-                if (next != null && next.again && (!now.again || next.at <= now.at)) PacketDistributor.sendToServer(new ActivateHatsuPacket(id));
+                if (second && id.equals(LifeThread.ID)) server(p -> p.serverLevel().getEntitiesOfClass(Wolf.class, p.getBoundingBox().inflate(6)).stream().max(Comparator.comparingDouble(p::distanceToSqr)).ifPresent(w -> w.hurt(p.damageSources().magic(), 1000))); // no hay segundo toque: salta cuando uno va a morir
+                else if (second) PacketDistributor.sendToServer(new ActivateHatsuPacket(id));
             });
         }
         if (held) {

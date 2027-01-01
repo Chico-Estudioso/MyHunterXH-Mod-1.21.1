@@ -134,28 +134,28 @@ public final class HatsuSheets {
         waiting(is("whirl_kick", SWEEP).unwritten().again(KICK).wound(Wound.BLUNT).element(Element.GOLPE), is("ember_fists", FIST).unwritten().element(Element.FUEGO), // golpes: los de StrikeHatsu
                 is("eight_nodes", BODY).alone(), is("node_fist", PALM).wound(Wound.BLUNT).element(Element.GOLPE), is("sixty_four", PALMS).wound(Wound.BLUNT),
                 is("aura_whirl", WHIRL).wound(Wound.BLUNT).element(Element.VIENTO), is("aura_scalpel", DRAW).unwritten().wound(Wound.BLADE),
-                is("mole", GROUND).unwritten().again(LEAP).wound(Wound.BLUNT).element(Element.GOLPE).undrawn());
+                is("mole", GROUND).unwritten().again(LEAP).wound(Wound.BLUNT).element(Element.GOLPE));
         waiting( // materia: los de MatterHatsu
                 is("aura_web", THROW).wound(Wound.BLADE).clash(7),
                 is("bone_thorns", PALM).wound(Wound.POINT).clash(7),
                 is("spider_gold", CLASP).unwritten().noClash().alone(),
                 is("scale_model", PALMS).unwritten().alone(),
                 is("branches", GROUND).wound(Wound.BLUNT).element(Element.GOLPE),
-                is("mist_field", BODY).undrawn(),
-                is("open_sea", RAISE).unwritten().wound(Wound.BLUNT).element(Element.AGUA).undrawn(),
+                is("mist_field", BODY),
+                is("open_sea", RAISE).unwritten().wound(Wound.BLUNT).element(Element.AGUA),
                 is("iron_dust", STRINGS).wound(Wound.BLUNT).noClash());
         waiting( // mente: los de TrickHatsu
                 is("living_ink", DRAW).unwritten().wound(Wound.BLADE).undrawn(),
                 is("paper_folding", THROW).unwritten().undrawn(),
-                is("mirages", MIND).unwritten().undrawn(),
+                is("mirages", MIND).unwritten(),
                 is("three_beast_flute", CLASP).wound(Wound.POINT).undrawn(),
                 is("two_in_one", BODY).alone().undrawn(),
                 is("blood_rite", GROUND).undrawn(),
                 is("five_hearts", PALM).wound(Wound.POINT).noClash().undrawn());
         waiting( // dentro: los de InnerHatsu, que antes eran habilidades natas
                 is("perfect_pulse", MIND).unwritten().alone(),
-                is("life_thread", STRINGS).alone().undrawn(),
-                is("element_lord", BODY).unwritten().ownElement().undrawn()); // el que elija: hatsu/inner/Lord
+                is("life_thread", STRINGS).alone(),
+                is("element_lord", BODY).unwritten().ownElement()); // el que elija: hatsu/inner/Lord
     }
 
     private static void teaches(String mentor, String id, String display, NenType type, MentorRank rank, Sheet... sheets) {

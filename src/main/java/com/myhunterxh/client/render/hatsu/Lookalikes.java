@@ -79,7 +79,7 @@ public final class Lookalikes {
         Minecraft mc = Minecraft.getInstance();
         if (!e.isMirror() || mc.level == null || mc.player == null || mc.level.getEntity(e.getId()) != e) return false;
         double age = HatsuRenderer.age(e.age(partial)) - e.waits();
-        if (age < 0) return true;
+        if (age < 0 && (HatsuRenderer.isOn() || e.shape() != SmokeSoldierEntity.Shape.DOUBLE)) return true; // con lo 3D apagado no hay espejo del que salir
         AbstractClientPlayer p = owner(mc, e);
         if (p == null || HatsuRenderer.isOn() && (e.deathTime > 0 || age < (e.shape() == SmokeSoldierEntity.Shape.DOUBLE ? FakeDoubleFx.FILL : 0) || age > e.lasts() - e.waits() - HatsuBodies.FALL)) return false;
         Vec3 at = e.getPosition(partial), eye = mc.gameRenderer.getMainCamera().getPosition();

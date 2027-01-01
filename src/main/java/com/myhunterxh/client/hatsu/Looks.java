@@ -26,7 +26,8 @@ public final class Looks {
             Map.entry("niebla_roja", new MistFx()), Map.entry("canon_nucleo", new CannonFx()), Map.entry("burbuja", new BubbleFx()), Map.entry("desgarro", new RendFx()), Map.entry("dentellada", new BiteFx()), Map.entry("mollogones", new LimbsFx()),
             Map.entry("whirl_kick", new WhirlKickFx()), Map.entry("ember_fists", new EmberFx()), Map.entry("eight_nodes", new NodesFx()), Map.entry("node_fist", new NodeFistFx()), Map.entry("sixty_four", new SeriesFx()),
             Map.entry("aura_whirl", new WhirlFx()), Map.entry("aura_scalpel", new ScalpelFx()), Map.entry("perfect_pulse", new PulseFx()),
-            Map.entry("aura_web", new WebFx()), Map.entry("bone_thorns", new ThornsFx()), Map.entry("iron_dust", new IronFx()), Map.entry("spider_gold", new GoldFx()), Map.entry("scale_model", new ModelFx()), Map.entry("branches", new BranchesFx()));
+            Map.entry("aura_web", new WebFx()), Map.entry("bone_thorns", new ThornsFx()), Map.entry("iron_dust", new IronFx()), Map.entry("spider_gold", new GoldFx()), Map.entry("scale_model", new ModelFx()), Map.entry("branches", new BranchesFx()),
+            Map.entry("mist_field", new MistFieldFx()), Map.entry("open_sea", new OpenSeaFx()), Map.entry("element_lord", new ElementLordFx()), Map.entry("life_thread", new LifeThreadFx()), Map.entry("mole", new MoleFx()), Map.entry("mirages", new MiragesFx()));
 
     /** Null si todavía no tiene el suyo. */
     public static HatsuFx of(String technique) { return ALL.get(technique); }

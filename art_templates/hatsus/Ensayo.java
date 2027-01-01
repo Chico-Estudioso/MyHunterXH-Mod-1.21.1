@@ -61,6 +61,8 @@ public final class Ensayo {
         double[] remate;
         /** Otros que están cerca, en [x, z]. */
         double[][] otros = {};
+        /** En los que pueden perder a alguno: cuándo, y cuál de {@code otros}. */
+        double[][] pierde = {};
         /** En los que se mantienen, cada cuánto vuelve a hacer algo. */
         double pulso;
         /** Los que no se cargan pero suben mientras se mantienen: lo que tardan en llegar a lo más alto. */
@@ -163,6 +165,11 @@ public final class Ensayo {
         c.again = papel.pulso > 0 ? t < 0 || t > papel.dura ? -1 : t % papel.pulso : papel.segundo < 0 || t < papel.segundo ? -1 : t - papel.segundo;
         if (last >= 0 && !papel.otra) c.again = t - papel.avisos[last][0];
         c.others = Arrays.stream(empty ? new double[0][] : papel.otros).map(o -> new double[] {o[0], c.tall, o[1]}).toArray(double[][]::new);
+        if (!empty) for (double[] p : papel.pierde) if (t >= p[0]) { // ya no está entre los suyos, y se sabe dónde se quedó
+            double[] o = papel.otros[(int) p[1]], at = {o[0], c.tall, o[1]};
+            c.others = Arrays.stream(c.others).filter(x -> !Arrays.equals(x, at)).toArray(double[][]::new);
+            c.bites = java.util.stream.Stream.concat(Arrays.stream(c.bites), java.util.stream.Stream.of(new double[] {o[0], 0, o[1], p[0]})).toArray(double[][]::new);
+        }
         double middle = papel.propio ? 0 : (int) papel.distancia;
         c.spot = empty ? null : new double[] {0.5, 0, Math.floor(middle) + 0.5};
         for (double hit : papel.pega) if (t >= hit && t < hit + 0.5) c.hurt = t - hit;

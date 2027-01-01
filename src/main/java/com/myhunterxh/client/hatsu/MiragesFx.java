@@ -24,13 +24,16 @@ public final class MiragesFx extends HatsuFx {
     @Override public double ends(Cast c) { return c.lasts + (c.mode == TWINS ? 0.9 : c.mode == DOOM ? 1.1 : MEND + 0.35); }
     @Override public boolean busy(Cast c) { return c.t < (c.mode == TWINS ? CLEAR : 0.6); }
     @Override public boolean stays() { return true; }
+    @Override public boolean loses() { return true; }
+    /** Sale del espejo como los otros tres: hasta que están hechos los cuatro, no hay ninguno. */
+    @Override public boolean hides(Cast c) { return c.mode == TWINS && c.t < LAND; }
     @Override public List<Cue> cues() { return CUES; }
     @Override public boolean sounds(Cue cue, int mode) { return cue.at() < 0.3 || mode == 0; }
     @Override public double shock(Cast c) { return c.mode == 0 && c.t > CRACK ? 0.25 * Math.max(0, 1 - (c.t - CRACK) / 0.5) : 0; }
 
     private static final List<Cue> CUES = List.of(new Cue(When.LOOSE, 0, "block.glass.hit", 1.4F, 0.6F), new Cue(When.LOOSE, 0.12, "block.glass.break", 1.2F, 0.7F), new Cue(When.LOOSE, CRACK, "block.amethyst_block.chime", 1.4F, 0.6F), new Cue(When.LOOSE, 0.45, "block.glass.break", 0.8F, 0.5F), new Cue(When.LOOSE, 0.7, "block.portal.trigger", 0.15F, 0.6F));
 
-    @Override public Look aura(Cast c) { return c.t < 0 || c.t > 0.5 ? new Look(c.feet, c.stance, 0) : new Look(c.feet, c.stance, 0, c.focus(1, 0.25 * (1 - c.t)), c.focus(-1, 0.25 * (1 - c.t))); }
+    @Override public Look aura(Cast c) { return c.mode == TWINS ? new Look(c.feet, c.t < LAND ? AuraPainter.Shape.NONE : c.stance, 0) : c.t < 0 || c.t > 0.5 ? new Look(c.feet, c.stance, 0) : new Look(c.feet, c.stance, 0, c.focus(1, 0.25 * (1 - c.t)), c.focus(-1, 0.25 * (1 - c.t))); }
 
     @Override public void draw(Stage s, Cast c) {
         if (c.t < 0 || c.t > ends(c)) return;
@@ -156,10 +159,18 @@ public final class MiragesFx extends HatsuFx {
             }
             if (c.t > LAND && c.t < CLEAR + 0.4) { flash(s, c, add(feet, new double[] {0, 1, 0}, 1), 1.3, 0.5, 10 + f, c.t - LAND); flecks(s, c, add(feet, new double[] {0, 1, 0}, 1), 8, f * 20, (float) (1 - span(c.t, CLEAR - 0.2, CLEAR + 0.4)), 1); }
             if (!c.alive && f < four.size() - 1) FakeDoubleFx.twin(s, c, feet, 0, 1 - span(over, 0, 0.35), c.t < LAND ? 0 : 10 + c.t, 0, 0);
-            if (over > 0 && f < four.size() - 1) for (int k = 0; k < 13; k++) { // y al acabar se rompen
-                double a = k * 2.399;
-                shard(s, c, MODEL, piece(k), add(feet, new double[] {PART[k][0], PART[k][1], 0.1}, 1), new float[] {(float) Math.cos(a), 1.5F + k % 3, (float) Math.sin(a)}, 0.9, (float) over, (float) (1 - span(over, 0.4, 0.85)), glass, 0xFFFFFF);
-            }
+            if (over > 0 && !c.alive && f < four.size() - 1) shatter(s, c, feet, over, glass); // y al acabar se rompen
+        }
+        for (double[] b : c.bites) if (c.t >= b[3]) shatter(s, c, new double[] {b[0], b[1], b[2]}, c.t - b[3], glass); // en el juego, cada uno cuando le toca
+    }
+
+    /** Uno de los tres se rompe como lo que era: un espejo. */
+    private static void shatter(Stage s, Cast c, double[] feet, double ago, int glass) {
+        if (ago > 0.9) return;
+        flash(s, c, add(feet, new double[] {0, 1, 0}, 1), 1.1, 0.45, 70, ago);
+        for (int k = 0; k < 13; k++) {
+            double a = k * 2.399;
+            shard(s, c, MODEL, piece(k), add(feet, new double[] {PART[k][0], PART[k][1], 0.1}, 1), new float[] {(float) Math.cos(a), 1.5F + k % 3, (float) Math.sin(a)}, 0.9, (float) ago, (float) (1 - span(ago, 0.4, 0.85)), glass, 0xFFFFFF);
         }
     }
 

@@ -228,6 +228,11 @@ public final class HatsuLook {
         if (has(technique)) send(p, new HatsuHitPacket(p.getId(), technique, 0, When.OVER, 0, at == null ? HatsuHitPacket.NOBODY : HatsuHitPacket.WALL, at == null ? p.position() : at, List.of(), 0, p.position(), 0, 0, mode, stand));
     }
 
+    /** Uno de los que tenía se suelta y los demás siguen: se ha quedado atrás. Solo les llega a los que llevan {@code loses()}. */
+    public static void drops(ServerPlayer p, String technique, LivingEntity who) {
+        if (has(technique)) send(p, new HatsuHitPacket(p.getId(), technique, 0, When.OVER, 0, who.getId(), who.position(), List.of(), 0, p.position(), 0, 0, HatsuHitPacket.ANY, stand));
+    }
+
     private static void send(ServerPlayer p, HatsuHitPacket packet) {
         for (ServerPlayer viewer : p.serverLevel().players()) {
             if (viewer == p || viewer.distanceToSqr(p) < FAR * FAR && !Unseen.hides(viewer)) PacketDistributor.sendToPlayer(viewer, packet);

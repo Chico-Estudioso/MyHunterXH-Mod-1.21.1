@@ -17,6 +17,8 @@ public final class MoleFx extends HatsuFx {
     static final double SINK = 0.26, HEALS = 1.7, SWELL = 0.07, SETTLE = 1.5;
     /** Lo que se abre al salir. */
     private static final double WIDE = 2.2;
+    /** Lo han sacado de un golpe: el suelo lo escupe, y no levanta a nadie. */
+    private static final int DUG = 1;
 
     @Override public double ends(Cast c) { return c.again >= 0 ? c.t - c.again + SETTLE : c.lasts + HEALS; }
     @Override public boolean busy(Cast c) { return c.t < 0.5; }
@@ -26,7 +28,8 @@ public final class MoleFx extends HatsuFx {
     @Override public boolean hides(Cast c) { return c.t > SINK && (c.again < 0 ? c.t < c.lasts : c.again < SWELL); }
     @Override public double treads() { return HEALS; }
     @Override public List<Cue> cues() { return CUES; }
-    @Override public double shock(Cast c) { return c.again >= 0 ? 0.55 * Math.max(0, 1 - c.again / 0.4) : 0.22 * Math.max(0, 1 - c.t / 0.5); }
+    @Override public boolean sounds(Cue cue, int mode) { return mode != DUG || !cue.sound().endsWith("explode"); }
+    @Override public double shock(Cast c) { return c.again >= 0 ? (c.mode == DUG ? 0.3 : 0.55) * Math.max(0, 1 - c.again / 0.4) : 0.22 * Math.max(0, 1 - c.t / 0.5); }
 
     private static final List<Cue> CUES = List.of(new Cue(When.LOOSE, 0, "block.rooted_dirt.break", 1.4F, 0.6F), new Cue(When.LOOSE, 0.08, "block.gravel.break", 1.3F, 0.6F), new Cue(When.LOOSE, 0.20, "entity.warden.dig", 0.5F, 1.8F),
             new Cue(When.AGAIN, 0, "block.rooted_dirt.break", 1.5F, 0.5F), new Cue(When.AGAIN, 0.02, "entity.generic.explode", 0.6F, 0.8F), new Cue(When.AGAIN, 0.06, "block.gravel.break", 1.5F, 0.6F));
@@ -120,7 +123,8 @@ public final class MoleFx extends HatsuFx {
 
     /** Cómo sale: el suelo se hincha un instante y revienta hacia arriba. */
     private static void burst(Stage s, Cast c) {
-        double ago = c.again - SWELL, left = 1 - span(ago, 1.0, 1.4);
+        double ago = c.again - SWELL, left = 1 - span(ago, 1.0, 1.4), wide = c.mode == DUG ? WIDE * 0.62 : WIDE;
+        float much = c.mode == DUG ? 0.55F : 1;
         double[] at = {c.feet[0], ground(s, c, c.feet[0], c.feet[2]), c.feet[2]};
         if (c.trod.length > 0) { // donde salió, aunque ya se haya ido de ahí
             double[] p = c.trod[c.trod.length - 1];
@@ -130,20 +134,20 @@ public final class MoleFx extends HatsuFx {
         if (ago < 0) { for (int k = 0; k < 14; k++) { double a = k * 2.399, r = 0.15 + 0.11 * k; s.bit(new double[] {at[0] + Math.cos(a) * r, at[1] + 0.55 * (1 - r / 1.9) * (1 + ago / SWELL), at[2] + Math.sin(a) * r}, new double[] {0.3 * Math.sin(a), a, -0.3 * Math.cos(a)}, 0.55, Stage.Bit.TOP); } return; }
         // La corona: losas enteras que se levantan de canto y vuelven a caer.
         for (int k = 0; k < 9 && left > 0; k++) {
-            double a = k * 0.698 + 0.2, go = span(ago, 0, 0.16), back = smooth(span(ago, 0.55, 1.15)), r = WIDE * (0.42 + 0.44 * snap(go)), tip = 1.15 * snap(go) * (1 - 0.72 * back);
-            slab(s, new double[] {at[0] + Math.cos(a) * r, at[1] + (0.42 * snap(go) + 0.2 * Math.sin(Math.PI * go)) * (1 - back) - 0.1 * (1 - left), at[2] + Math.sin(a) * r}, new double[] {Math.sin(a) * tip, 0, -Math.cos(a) * tip}, 2, (c.mine ? 0.30 : 0.42) * (0.3 + 0.7 * left));
+            double a = k * 0.698 + 0.2, go = span(ago, 0, 0.16), back = smooth(span(ago, 0.55, 1.15)), r = wide * (0.42 + 0.44 * snap(go)), tip = 1.15 * snap(go) * (1 - 0.72 * back);
+            slab(s, new double[] {at[0] + Math.cos(a) * r, at[1] + (0.42 * snap(go) + 0.2 * Math.sin(Math.PI * go)) * (1 - back) - 0.1 * (1 - left), at[2] + Math.sin(a) * r}, new double[] {Math.sin(a) * tip, 0, -Math.cos(a) * tip}, 2, (c.mine ? 0.30 : 0.42) * (wide / WIDE) * (0.3 + 0.7 * left));
         }
         // El surtidor: una columna de tierra que sube con quien estuviera encima.
-        for (int k = 0; k < 44; k++) {
+        for (int k = 0; k < 44 * much; k++) {
             double wait = 0.10 * AuraPainter.rnd(k, 1), t = ago - wait, a = k * 2.399, out = 0.25 + 1.9 * AuraPainter.rnd(k, 2) * AuraPainter.rnd(k, 3);
             if (t < 0 || left <= 0 || c.mine && out < 0.7) continue;
-            float[] f = fall(0.2F, 6.0F + 6.0F * AuraPainter.rnd(k, 4) - (float) out * 1.3F, 0.10F, (float) t);
+            float[] f = fall(0.2F, much * (6.0F + 6.0F * AuraPainter.rnd(k, 4) - (float) out * 1.3F), 0.10F, (float) t);
             s.bit(new double[] {at[0] + Math.cos(a) * (0.2 + out * f[1]), at[1] + f[0], at[2] + Math.sin(a) * (0.2 + out * f[1])}, new double[] {f[1] * 8 + k, f[1] * 6, k}, (0.18 + 0.34 * AuraPainter.rnd(k, 5)) * left, k % 3 == 0 ? Stage.Bit.TOP : k % 7 == 0 ? Stage.Bit.STONE : Stage.Bit.UNDER);
         }
-        cracks(s, c.dyed(0x3A2716), at[0], at[2], 2 * WIDE, 5, (float) span(ago, 0, 0.12), 0, left);
+        cracks(s, c.dyed(0x3A2716), at[0], at[2], 2 * wide, 5, (float) span(ago, 0, 0.12), 0, left);
         for (int k = 0; k < 5; k++) { double u = span(ago, 0.02 * k, 0.6 + 0.05 * k); if (u > 0 && u < 1 && !c.mine) puff(s, new double[] {at[0] + 0.3 * Math.sin(k * 2), at[1] + 0.5 + 0.55 * k + 0.7 * u, at[2] + 0.3 * Math.cos(k * 2)}, 0.7 + 0.3 * u, 0x9C8466, k, (int) (u * 9)); }
-        dust(s, c, at, WIDE + 0.4, 16, 0x9C8466, ago, 0.5);
+        dust(s, c, at, wide + 0.4, 16, 0x9C8466, ago, 0.5);
         for (int k = 0; k < c.others.length; k++) flash(s, c, c.others[k], 1.0, 0.5, k, ago);
-        if (c.target != null) flash(s, c, c.chest(), 1.2, 0.5, 20, ago);
+        if (c.target != null && c.mode != DUG) flash(s, c, c.chest(), 1.2, 0.5, 20, ago);
     }
 }

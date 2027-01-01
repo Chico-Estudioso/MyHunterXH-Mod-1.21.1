@@ -2,6 +2,8 @@ package com.myhunterxh.client.matter;
 
 import com.mojang.blaze3d.shaders.FogShape;
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.client.render.hatsu.HatsuRenderer;
+import com.myhunterxh.hatsu.matter.Mist;
 import com.myhunterxh.nen.in.Unseen;
 import com.myhunterxh.network.MistPacket;
 import net.minecraft.client.Minecraft;
@@ -68,8 +70,9 @@ public final class MistVeil {
         now = Mth.clamp(now + (in != null ? 1 : -1) / EASE, 0, 1);
     }
 
-    /** Por dentro, para quien la ve de fuera. A quien la ha lanzado, solo el borde. */
+    /** Por dentro, para quien la ve de fuera. A quien la ha lanzado, solo el borde. Si se la dibuja {@code MistFieldFx}, nada. */
     private static void puff(Minecraft mc, Cloud c) {
+        if (HatsuRenderer.isShowing(c.caster, Mist.ID)) return;
         RandomSource rnd = mc.level.random;
         boolean mine = c.caster == mc.player.getId();
         for (int i = 0; i < (mine ? 3 : 14); i++) {

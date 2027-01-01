@@ -24,6 +24,7 @@ public final class LifeThreadFx extends HatsuFx {
     @Override public boolean busy(Cast c) { return c.t < 0.9; }
     @Override public boolean owns() { return true; }
     @Override public boolean gathers() { return true; }
+    @Override public boolean loses() { return true; }
     @Override public List<Cue> cues() { return CUES; }
     @Override public double shock(Cast c) { double ago = c.again - SNAP; return c.again >= 0 && ago > 0 ? 0.35 * Math.max(0, 1 - ago / 0.35) : 0; }
 
@@ -60,6 +61,7 @@ public final class LifeThreadFx extends HatsuFx {
             flash(s, c, who[k], 1.0, 0.45, 10 + k, since);
             stitch(s, c, who[k], who[0], snap(span(since, 0, 0.18)) * left * (1 + 0.16 * beat), tint);
         }
+        for (double[] b : c.bites) slip(s, c, who, b, tint);
         needle(s, c, who, go, over, steel);
         // Cosidos todos, tira del hilo: un corro de luz por el suelo hasta donde alcanza.
         double pull = c.t - HUSH - many * HOP;
@@ -75,6 +77,20 @@ public final class LifeThreadFx extends HatsuFx {
         return c.mine ? java.util.Arrays.stream(path).filter(p -> length(sub(p, s.eye())) > 1.25).toArray(double[][]::new) : path;
     }
 
+    /** Uno se ha quedado atrás: se le abre la puntada, y su cabo vuelve de un latigazo a donde está el más cercano. {@code b}: dónde estaba, y cuándo. */
+    private static void slip(Stage s, Cast c, double[][] who, double[] b, int tint) {
+        double ago = c.t - b[3];
+        if (ago < 0 || ago > 0.8) return;
+        double[] chest = {b[0], b[1] + c.tall, b[2]}, near = who[0];
+        for (double[] w : who) if (length(sub(w, chest)) < length(sub(near, chest))) near = w;
+        double back = smooth(span(ago, 0.04, 0.50)), open = span(ago, 0, 0.45);
+        double[][] path = clear(s, c, upto(rope(near, chest, -0.9 * Math.sin(Math.PI * back), 0.30 * back, c.t * 4, 22), 1 - back));
+        if (path.length > 1) cord(s, path, 0.62, tint, c.pale(), 0.9);
+        flash(s, c, chest, 0.9, 0.4, 60, ago);
+        stitch(s, c, chest, near, (1 + 0.5 * open) * (1 - open), tint);
+        for (int k = 0; k < 6; k++) { double a = k * 1.047; shard(s, c, MODEL, "cordon", chest, new float[] {(float) Math.cos(a) * 1.3F, 1.6F + k % 3, (float) Math.sin(a) * 1.3F}, 0.5, (float) ago, (float) (1 - span(ago, 0.4, 0.8)), tint, c.pale()); }
+    }
+
     private static double pulse(double clock) { double u = (clock * 1.5) % 1; return Math.exp(-u * 7) + 0.7 * (u > 0.24 ? Math.exp(-(u - 0.24) * 8) : 0); }
 
     /** Por quién pasa el hilo: su pecho, el de cada uno, y otra vez el suyo. */
@@ -82,11 +98,15 @@ public final class LifeThreadFx extends HatsuFx {
         List<double[]> out = new java.util.ArrayList<>();
         double[] mine = {c.feet[0], c.feet[1] + (c.mine ? 0.75 : HIGH), c.feet[2]};
         out.add(mine);
-        if (c.target != null) out.add(c.chest());
-        for (double[] o : c.others) if (Math.hypot(o[0] - mine[0], o[2] - mine[2]) > 0.3) out.add(o);
+        // Él también está entre los cosidos, pero por él ya pasa.
+        if (c.target != null && apart(c.chest(), mine)) out.add(c.chest());
+        for (double[] o : c.others) if (apart(o, mine)) out.add(o);
+        if (out.size() == 1) out.add(new double[] {mine[0], mine[1] + 0.05, mine[2] + 0.30}); // solo: se cose a sí mismo
         out.add(mine);
         return out.toArray(double[][]::new);
     }
+
+    private static boolean apart(double[] one, double[] mine) { return Math.hypot(one[0] - mine[0], one[2] - mine[2]) > 0.3; }
 
     /** El camino de uno al siguiente: recién cosido hace una onda alta; tenso, cuelga apenas. */
     private static double[][] seam(Stage s, Cast c, double[][] who, int k, double tight) {
@@ -136,7 +156,7 @@ public final class LifeThreadFx extends HatsuFx {
         double t = c.again, reel = smooth(span(t, 0, REEL)), lift = 0, tug = span(t, KNOT, KNOT + 0.12), broke = t - SNAP;
         double[] chest = c.chest(), mine = {c.feet[0], c.feet[1] + HIGH, c.feet[2]};
         // El hilo de todos corre hacia él.
-        List<double[]> from = new java.util.ArrayList<>(List.of(c.others));
+        List<double[]> from = new java.util.ArrayList<>(java.util.Arrays.stream(c.others).filter(o -> apart(o, mine)).toList());
         if (length(sub(mine, chest)) > 0.6) from.add(mine);
         for (int k = 0; k < from.size() && reel < 1; k++) {
             double[][] path = rope(from.get(k), chest, 0.05 - 0.5 * Math.sin(Math.PI * reel), 0.20 * (1 - reel), t * 2 + k, 20);

@@ -220,6 +220,7 @@ Cuando el autor diga que sí a uno:
 | `"camina"` `[[segundo, x, y, z], …]` | Mueve a quien lanza: el gancho, subirse al tronco |
 | `"agua"` `[[segundo, radio, alto], …]` | El agua que pone el juego, para ensayar lo que va encima. Dentro, `s.isWet(sitio)` dice que sí |
 | `"mira"` `[[segundo, giro, altura], …]` | Mueve hacia dónde mira, en radianes: las Espinas siguen la mirada. Por tus ojos, la cámara sube y baja con ella: si lo que se ve está a tus pies, que mire abajo |
+| `"pierde"` `[[segundo, cuál], …]` | Cuándo se le va uno, y cuál de `otros`: para los que llevan `loses()` |
 | `"pega"` `[segundo, …]` | Cuándo le pegan a él. Llega en `c.hurt` |
 | `"punto"` `[x, y, z]` | El sitio al que da, cuando no es a alguien |
 | `"paredes"` `[[x, y, z, ancho, alto, fondo], …]` | Ladrillo alrededor |
@@ -245,7 +246,8 @@ Cuando el autor diga que sí a uno:
 | `.opened(centro, radio)` | El agujero lo abren otros (las estrellas, al caer): solo dice cuánto, para dibujarlo |
 | `HatsuLook.sparks(…)` | Las chispas de una pieza que usan varios (una zona, una atadura): solo se quitan si el que la usa ya tiene dibujo |
 | `HatsuLook.over(p, id)` | Se acaba antes de tiempo: se pasó el segundo toque, o lo que volaba se perdió |
-| `HatsuLook.over(p, id, manera, sitio)` | Lo mismo, pero dice cuál: esa manera y, si puede haber varios, el que dio en ese sitio. **Siempre este en los que tienen varias maneras a la vez:** el otro acaba el último, sea el que sea (la trampa de la Telaraña) |
+| `HatsuLook.over(p, id, manera, sitio)` | Lo mismo, pero dice cuál: esa manera y, si puede haber varios, el que dio en ese sitio. **Siempre este en los que tienen varias maneras a la vez:** el otro acaba el último, sea el que sea (la trampa de la Telaraña). Y también en los que se quedan puestos: sin su manera, uno que ya ha dado no se entera |
+| `HatsuLook.drops(p, id, quién)` | Uno de los que tenía se suelta y los demás siguen. Solo para los que llevan `loses()` |
 
 ### Lo que dice cada uno
 
@@ -270,6 +272,7 @@ Cuando el autor diga que sí a uno:
 | `parries()` | Sigue puesto mientras pasan cosas: cada aviso que viene después es un sitio donde ha parado algo o a quien ha pinchado, y se juntan todos en `c.bites` (el Remolino, el escudo de hierro, las Espinas) | No: es otro golpe |
 | `springs(modo)` | Esa manera no se lanza: salta sola de algo que ya estaba puesto (quien cae en la trampa), o es otra orden para algo que sigue ahí (las olas y la columna del mar). Es un dibujo aparte, también si el aviso es un `.again()` | No |
 | `merges()` | A cuántos bloques un segundo golpe es el mismo que el primero | 0: son dos |
+| `loses()` | Los que tiene se le pueden ir **de uno en uno**. Al que se rompe, cae o le llega `HatsuLook.drops`, se le quita de `c.others`, y dónde estaba y cuándo queda en `c.bites` (las copias de los Espejismos, el Hilo de vida) | No: duran todos lo mismo |
 | `gathers()` | El segundo aviso es para **uno** de los que ya tenía: ese pasa a ser el objetivo y los demás siguen en `c.others` (el rescate del Hilo de vida) | No: se olvidan |
 | `treads()` | Cuántos segundos de sus pisadas hacen falta. Llegan en `c.trod`, la última primero: `x, y, z, hace cuánto` (la zanja del Topo) | 0: ninguna |
 | `hides(c)` | Que quien lo lanza no se dibuja: ni el cuerpo ni las manos. El nombre sí (la Niebla roja) | No |
@@ -300,7 +303,7 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 1. En su clase, un método público y estático que dibuja a uno solo: dónde está, lo que lleva, lo que le queda y si anda (`DeepPurpleFx.soldier`, `FakeDoubleFx.twin`, `CrystalFx.stand`). El ensayo usa el mismo.
 2. En `draw`, con `c.alive` (en el juego siempre es verdad) se dibuja solo cómo sale. El resto lo pone la criatura.
 3. Su `EntityRenderer` pregunta a `HatsuBodies.take`. Si dice que no, porque lo 3D está apagado, dibuja lo de antes.
-4. Si tarda en verse porque aún lo está enseñando el Hatsu, se dice al sacarlo: `soldier.look(forma, ticks)`.
+4. Si tarda en verse porque aún lo está enseñando el Hatsu, se dice al sacarlo: `soldier.look(forma, ticks)`. Si al soltarlo ya está hecho, que no se haga otra vez: lo mira `HatsuBodies` con `e.waits()`.
 5. Con la piel de alguien: `s.limb(pieza, dónde, tinte)`. En el juego es la de quien lo dejó, aunque ya no esté cerca.
 
 ## Fallos que ya han pasado
@@ -358,6 +361,9 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 | El veneno no se veía sobre la hierba | Verde encima de verde | Un charco morado y oscuro debajo, con el borde verde |
 | El pozo parecía un disco pintado | Un solo color que se apagaba hacia dentro | El corte del suelo por capas, hierba, tierra y piedra, **calculado desde los ojos de quien mira** (`MiragesFx.hollow`): así es hondo desde cualquier lado |
 | `chain` se paraba con un error | Busca los huesos `link` y `tip`, y el modelo no los tenía | Para un cordón sin eslabones, `grown` |
+| El hilo se le cosía a sí mismo | En el juego quien lo lanza también está entre los atados, y es el más cercano: le llega como objetivo | Quitar de la lista al que esté encima de él, y ensayarlo solo |
+| El Topo, al salir, se veía dos veces | El servidor lo daba por acabado antes de avisar de que salía | Primero el aviso y después gastarlo (`spend`) |
+| En las fotos de la nube, la púa no pinchaba a nadie | En creativo y sin dificultad no llega ningún golpe | En `ClientCheck`, una foto que se llame «pincha» avisa del golpe ella sola |
 | El hilo le tapaba la vista a quien lo lanza | El camino salía del pecho, pegado a los ojos | Por sus ojos no se dibuja lo que pase a menos de bloque y cuarto |
 
 ## Los que hay, por parecido
@@ -506,12 +512,12 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Campo de niebla (`mist_field`) | `zona` | Avanzado | Un banco de niebla con cuerpo, del que asoman las copas de unos árboles | Rueda desde los pies pegada al suelo y se amontona en el borde. Desde fuera es un sitio: hay árboles, y gente que anda, se para y mira, una con un farol. Se abre en jirones y el velo es lo último que se va |
-| Mar abierto (`open_sea`) | `onda` | Maestro | Una muralla de agua en corro, con espuma por encima | El agua corre empujando un muro, el muro se queda colgado en silencio y rompe de una punta a otra. La ola es una muralla con almenas; la columna, tres cordones trenzados con una copa arriba. Al acabar se quita el tapón: el mar se levanta en embudo, se cierra sobre ti y cae la última gota |
-| Señor del elemento (`element_lord`) | `onda` | Avanzado | Siete estallidos, cada uno con su silueta | Se aprieta en la mano y estalla a su manera: lenguas que se doblan, una corona de salpicadura, lunas de hielo quietas, goterones que reptan, zigzags que se clavan, hojas tumbadas que giran y lajas de pie. Después le quedan tres trozos dando vueltas a la cintura |
-| Hilo de vida (`life_thread`) | `hilo` | Maestro | Una aguja de coser heridas, curva y tan larga como un brazo | Callada sobre la mano; los cose a todos de un tirón, con una puntada en cruz a cada uno, y el hilo se tensa y late. Si alguien va a caer, el hilo entero corre hacia él, lo envuelve, hace un nudo, lo sostiene y se rompe. Si no, la aguja lo deshace puntada a puntada |
-| Topo (`mole`) | `zona` | Principiante | Un lomo de tierra que corre | Se hunde girando como una barrena, el lomo deja una zanja que se cierra sola y el suelo revienta en losas con quien tenga encima. Todo es suelo de verdad: no lleva modelo |
-| Espejismos (`mirages`) | `zona` | Avanzado | Un pozo con el borde de espejo roto | El suelo se raja, los trozos se vencen y caen a un pozo que no existe, hondo desde donde se mire. Las tres copias salen de un espejo que estalla, y a los cuatro sitios llega lo mismo. A quien cree que muere se le planta detrás un espejo en el que ya ha caído, y el corazón se le parte encima |
+| Campo de niebla (`mist_field`) · **en el juego** | `zona` | Avanzado | Un banco de niebla con cuerpo, como una nube posada en el suelo | Sale de ti rodando por el suelo, se amontona en el borde y se queda respirando. Dentro se mueven sombras que no son nadie. Se abre a jirones |
+| Mar abierto (`open_sea`) · **en el juego** | `onda` | Maestro | Una pared de agua en círculo que se abre desde tus pies | Un silencio, el agua sube en corro y te levanta. Las olas son murallas con cresta; la columna sube girando. Al acabar se va por el centro, como por un desagüe |
+| Señor del elemento (`element_lord`) · **en el juego** | `onda` | Avanzado | Siete coronas distintas, una por elemento | El elemento se aprieta encima de la mano y estalla a su manera: el fuego sube, el agua rompe, el hielo cruje, el veneno se arrastra, el rayo salta, el viento gira y la tierra se levanta. Luego te queda un aro pequeño suyo |
+| Hilo de vida (`life_thread`) · **en el juego** | `hilo` | Maestro | Una aguja enorme que cose el aire entre los tuyos | Da una puntada en cada uno, el hilo se tensa y late despacio. Cuando alguien va a morir, todo el hilo corre hacia él, hace un nudo, lo levanta y se rompe |
+| Topo (`mole`) · **en el juego** | `zona` | Principiante | Un montón de tierra que corre | Te hundes de un giro, el montón abre un surco y, al salir, el suelo revienta hacia arriba con quien tenga encima |
+| Espejismos (`mirages`) · **en el juego** | `zona` | Avanzado | El suelo roto como un espejo, con negro debajo | Se raja, los trozos caen y queda un agujero que no existe. Tus tres copias salen de tus propios trozos. A quien cree morirse se le parte el cuerpo en cachos y se los queda mirando |
 
 ### Lote 11
 

@@ -56,6 +56,9 @@ public abstract class HatsuFx {
     /** El segundo aviso es para uno de los que ya lo tenían: los demás siguen en {@link Cast#others} (el Hilo de vida). */
     public boolean gathers() { return false; }
 
+    /** Si los que tiene se le pueden ir uno a uno: el que se rompe, cae o se suelta sale de {@link Cast#others}, y dónde estaba y cuándo queda en {@link Cast#bites}. */
+    public boolean loses() { return false; }
+
     /** Cuántos segundos se recuerda por dónde ha pisado quien lo lanza. Llega en {@link Cast#trod}. */
     public double treads() { return 0; }
 

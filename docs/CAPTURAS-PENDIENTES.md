@@ -203,6 +203,25 @@ Rama `claude/blockbench-hatsus-9`. Van al final de **`cliente (lanzados)`**, don
 | `hatsu-scale-model-*` | Las líneas coinciden con los bloques en las seis formas: muro, `-bridge-`, `-path-`, `-stairs-`, `-tower-` y `-refuge-` | ⬜ |
 | `hatsu-branches-*` | La mano se cierra sobre el otro y lo lanza cuando sale volando de verdad. En `-agachado-`, el tronco y los bloques suben a la vez | ⬜ |
 
+## Los del lote 10
+
+Rama `claude/blockbench-hatsus-10`. La Niebla y el Mar, al final de **`cliente (lanzados)`**; el Topo, en **`cliente (cuerpo)`**; los otros tres, en **`cliente (mente)`**. De lado y por tus ojos (`-ojos-`); las otras maneras, solo de lado. Cómo tienen que verse: [la Niebla y el Mar](img/hatsu-lote10-1.jpg), [el Señor del elemento](img/hatsu-lote10-2.jpg), y [el Hilo, el Topo y los Espejismos](img/hatsu-lote10-3.jpg).
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-mist-field-*` | Por fuera es un sitio, **sin nubes sueltas de Minecraft encima**. En `-ojos-`, quien la lanza ve a través | ⬜ |
+| `hatsu-mist-field-dentro` | La de otro, sin dibujo: a tres bloques ya no se ve a nadie | ⬜ |
+| `hatsu-open-sea-*` | **La pared va justo por delante del agua de verdad** mientras sube. En `-tapon`, el agua se va por el centro a la vez que se quita | ⬜ |
+| `hatsu-open-sea-ola-*`, `-agachado-*` y `-columna-*` | Cada una sale aparte y el mar sigue debajo. La columna sale donde está el otro | ⬜ |
+| `hatsu-element-lord-*` | Se sabe cuál es sin leer el nombre: fuego, `-water-`, `-ice-`, `-bolt-`, `-earth-`, `-wind-` y `-venom-` | ⬜ |
+| `hatsu-life-thread-*` | La aguja pasa por los tres lobos y vuelve. **A quien lanza no se le clava en la cara** | ⬜ |
+| `hatsu-life-thread-sujeta-*` | El nudo sale en el lobo que iba a morir, y ese lobo sigue vivo | ⬜ |
+| `hatsu-mole-*` | El lomo avanza y deja zanja. En `-revienta`, el otro sube con la tierra | ⬜ |
+| `hatsu-mole-golpe-*` | El suelo lo escupe, más pequeño, y **no levanta a nadie** | ⬜ |
+| `hatsu-mirages-*` | El pozo se ve hondo, y al acabar el suelo encaja sin dejar marca | ⬜ |
+| `hatsu-mirages-iguales-*` | De `-los-cuatro` a `-siguen` no se nota el cambio: **los de verdad están donde los del dibujo**, y no se hacen otra vez desde cero | ⬜ |
+| `hatsu-mirages-muere-*` | El espejo se le pone delante al otro, no a ti | ⬜ |
+
 ## El aura
 
 Rama `claude/blockbench-aura`. Cómo tiene que verse: [`DISENO-AURA.md`](archivados/DISENO-AURA.md).
