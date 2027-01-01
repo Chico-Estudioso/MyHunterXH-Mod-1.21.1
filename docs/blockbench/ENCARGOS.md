@@ -48,6 +48,8 @@ El cuerpo en el que se convierte quien juega. **El código ya está hecho** (`ra
 
 **De engancharlas se encarga la sesión del código** (`client/race/form/FormBodies`): aquí solo el modelo, sus animaciones, su textura y su lámina.
 
+**Lo que se repita, como script.** Las alas del cuervo y del murciélago, el lomo con alguien encima o el puño que sale volando van a hacer falta otra vez: se dejan en `art_templates/modelos/` y se apuntan en [`RECETA.md`](RECETA.md#las-plantillas).
+
 ## Los seis Hatsus de la aldea
 
 Cada raza tiene un segundo Hatsu, que se aprende en su aldea. **Ya funcionan** (`race/birth/`), con partículas. Falta su aspecto, con [la receta de los Hatsus](RECETA-HATSUS.md): su `Fx` en `client/hatsu/`, su línea en `Looks`, quitar `.undrawn()` de su ficha en `hatsu/HatsuSheets`, y las de `hatsus.json` y `aprobados.json`. Para verlos: `/hxh raza <cuál>` y `/hxh raza aldea`.
