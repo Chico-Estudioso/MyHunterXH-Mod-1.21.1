@@ -27,6 +27,16 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.143.0] — 2027-01-01 — La gente nueva, con su cuerpo (#368)
+
+**Todavía no salen en el juego.** Son veintinueve, de los dibujos y las skins del autor:
+
+- **Once instructores:** Machi, Kalluto, Melody, Nobunaga, Kuin Lila, Porporoncho Sharp, Quilate, Virsical, Ronoban, Sosta e Ínfernal. Falta Komonrra.
+- **Los cinco enemigos con Nen, ya con su nombre:** Yango Sergon (el que despierta contigo), Sargento Escarlata (el veterano de la mafia), Krust Goldon (el del escudo), Denkonito (el que te persigue) y Pirs Sitto (el tirador).
+- **Quienes enseñan los Hatsus de las aldeas:** Rebeka Blue, Lepre BrisaDurmiente, Ardion y Milo Lucifer.
+- **La gente de la trama:** Vispen, Mateo, Estrada, Luna Fall, Lance, Lázaro, Pablo y Ruxiona.
+- **El Primero:** una capucha vacía con dos ojos encendidos y otro de oro en el pecho. Flota.
+
 ## [0.142.0] — 2027-01-01 — Las formas de raza, con su cuerpo (#365)
 
 **Todavía no se ven en el juego:** siguen saliendo los animales de Minecraft hasta que se enganchen. [Cómo son y cómo se enganchan](docs/blockbench/FORMAS.md).

@@ -65,6 +65,9 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **¿Cuánto brillan los objetos en la mano?** | Por un fallo del taller, lo que brilla en los dieciséis primeros lo hace al máximo, hasta de noche: la llave, el Cuchillo de Nen, el agua de la Copa… Yo bajaría las piedras y el agua, y dejaría al máximo las pantallas. Mientras, se quedan como están |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
 | **Las nueve bestias** | Están en el juego y nadie las ha jugado. Al probarlas, decir si se pueden elegir ya al renacer. Hasta entonces, no |
+| **¿Porporoncho Sharp o Komonrra?** | La imagen de Porporoncho es una túnica verde y negra con capucha, y así se describe a Komonrra, que no ha llegado. Se ha hecho con el nombre de Porporoncho. Si estaban cambiadas, es cambiar el nombre |
+| **El libro de Milo Lucifer** | Lleva el libro de los Yevia y en su imagen no hay ninguno. Yo se lo pondría, atado a la muñeca |
+| **Las otras caras de la trama** | Vispen, Mateo, Estrada, Luna Fall y Lance salen también de jóvenes o de ahora, con su skin de antes, que ya no se parece a la nueva. ¿Mandas imagen o las saco yo de las nuevas? |
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
 
