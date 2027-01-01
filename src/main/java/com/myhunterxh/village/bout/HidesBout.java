@@ -70,7 +70,7 @@ public final class HidesBout extends Bout {
         hidden = true;
         since = age;
         smoke(she.position());
-        she.setInvisible(true);
+        she.hide(true);
     }
 
     /** Le han dado a ciegas: se escurre hacia un lado, y hay que volver a buscarla. */
@@ -86,7 +86,7 @@ public final class HidesBout extends Bout {
     private void show(CastEntity she) {
         hidden = false;
         since = age;
-        she.setInvisible(false);
+        she.hide(false);
         burst(ParticleTypes.CRIT, she.position().add(0, 1, 0), 12, 0.3, 0.1);
     }
 

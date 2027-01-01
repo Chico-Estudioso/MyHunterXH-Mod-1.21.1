@@ -7,6 +7,8 @@ import com.myhunterxh.hunt.Prey;
 import com.myhunterxh.hunt.PreyBook;
 import com.myhunterxh.hunt.Trails;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.race.form.Form;
+import com.myhunterxh.race.form.Forms;
 import com.myhunterxh.race.piece.Change;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerPlayer;
@@ -17,7 +19,7 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * El olfato de los hombres lobo: agachado y quieto, un hilo de olor sale de sus pies hacia cada presa cercana. Dice por dónde, no dónde: para verla
+ * El olfato de los hombres lobo: agachado, un hilo de olor sale de sus pies hacia cada presa cercana. Dice por dónde, no dónde: para verla
  * a través de una pared hace falta el rastro que enseña Mauro. Solo lo ve quien huele.
  */
 public final class Scent {
@@ -31,16 +33,19 @@ public final class Scent {
     private Scent() {}
 
     static void tick(ServerPlayer p) {
-        if (!p.isCrouching() || p.tickCount % EVERY != 0) return;
+        if (!(isWolf(p) ? p.isShiftKeyDown() : p.isCrouching()) || p.tickCount % EVERY != 0) return;
         for (LivingEntity e : around(p)) {
             Prey prey = PreyBook.of(e);
             trail(p, e, Dust.of(Marks.isMine(p, e) ? MARKED : Trails.isMissing(p, prey) ? MISSING : KNOWN, 0.7F));
         }
     }
 
+    /** Con la forma de lobo huele más lejos. Con cuatro patas no se agacha: basta con la tecla. */
+    private static boolean isWolf(ServerPlayer p) { return Forms.worn(p) == Form.LOBO; }
+
     /** Las presas que huele: primero las que le faltan, y de esas, las más cercanas. */
     public static List<LivingEntity> around(ServerPlayer p) {
-        double reach = NenConfig.COMMON.raceSmell.get() * (1 + NenCapabilityProvider.get(p).race().worth(Change.OLFATO));
+        double reach = NenConfig.COMMON.raceSmell.get() * (1 + NenCapabilityProvider.get(p).race().worth(Change.OLFATO)) * (isWolf(p) ? NenConfig.COMMON.formWolfSmell.get() : 1);
         return p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(reach, reach / 2, reach),
                         e -> e != p && e.isAlive() && PreyBook.of(e) != null).stream()
                 .sorted(Comparator.comparing((LivingEntity e) -> !Trails.isMissing(p, PreyBook.of(e))).thenComparingDouble(p::distanceToSqr))

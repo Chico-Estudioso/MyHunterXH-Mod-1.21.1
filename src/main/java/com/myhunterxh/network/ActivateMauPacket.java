@@ -61,7 +61,7 @@ public record ActivateMauPacket() implements CustomPacketPayload {
     public static void fire(ServerPlayer player) {
         INenCapability cap = NenCapabilityProvider.get(player);
 
-        if (!cap.isNenUnlocked() || QuickUse.MAU.isOff(cap)) return;
+        if (!cap.isNenUnlocked() || QuickUse.MAU.isOff(cap) || cap.form().worn() != null) return;
         NenType type = cap.getNenType();
         if (type == NenType.UNKNOWN) {
             player.displayClientMessage(

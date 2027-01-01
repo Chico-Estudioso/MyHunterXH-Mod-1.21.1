@@ -11,6 +11,7 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.race.Races;
+import com.myhunterxh.village.tale.Tales;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -49,6 +50,9 @@ public final class Villages {
 
     private Villages() {}
 
+    /** Cómo se llama la aldea. */
+    public static Component label(Hollow home) { return tr(home.id()); }
+
     static Component tr(String key, Object... args) { return Component.translatable("village.myhunterxh." + key, args); }
 
     // ── Dónde ─────────────────────────────────────────────────────────────────
@@ -58,6 +62,9 @@ public final class Villages {
         for (Hollow home : Hollow.values()) if (home.name().equals(race.name())) return home;
         return null;
     }
+
+    /** De qué raza es esa aldea. */
+    public static Race race(Hollow home) { return Race.valueOf(home.name()); }
 
     /** El sitio del mundo que le toca a un punto de su plano. */
     public static BlockPos at(Hollow home, int x, int y, int z) { return new BlockPos(home.x + x, Hollow.FLOOR + y, home.z + z); }
@@ -86,6 +93,7 @@ public final class Villages {
         if (level == null || BossArena.isInFight(p.getUUID())) return;
         p.stopRiding();
         NenCapabilityProvider.get(p).village().find(home);
+        Tales.entered(p, home);
         Races.share(p);
         Landing.to(p, level, Vec3.atBottomCenterOf(at(home, ARRIVAL.getX(), ARRIVAL.getY(), ARRIVAL.getZ())), 0, 0);
         Expedition.title(p, tr(home.id()), Component.empty());
@@ -149,6 +157,18 @@ public final class Villages {
             if (it != null) it.tick(level);
         }
     }
+
+    /** Lo manda a otro sitio del plano, andando. Con {@code from}, sale de ahí. False si no está. */
+    public static boolean send(Hollow home, Kin kin, @Nullable BlockPos from, BlockPos to) {
+        Village it = OPEN.get(home);
+        return it != null && it.send(kin, from, to);
+    }
+
+    /** Los que pasean se acercan a mirar. */
+    public static void gather(Hollow home, BlockPos to) { if (OPEN.get(home) != null) OPEN.get(home).gather(to); }
+
+    /** Cada uno vuelve a lo suyo. */
+    public static void settle(Hollow home) { if (OPEN.get(home) != null) OPEN.get(home).settle(); }
 
     /** Los que hay ahora mismo en esa aldea y los que tendría que haber. */
     public static int[] headcount(Hollow home) {

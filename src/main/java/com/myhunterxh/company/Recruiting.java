@@ -67,12 +67,17 @@ public final class Recruiting {
         if (clan.jenny < price) return Clan.tr("no_money", price);
         clan.jenny -= price;
         clan.board.remove(c);
-        clan.members.add(c.who);
+        welcome(clan, c.who);
+        return null;
+    }
+
+    /** Ya es del clan. Que haya cama lo tiene que haber mirado antes quien lo llama. */
+    public static void welcome(Clan clan, Member who) {
+        clan.members.add(who);
         clan.settle();
         Staff.place(clan);
         clan.addFame(8);
-        clan.report(1, "joined", c.who.name, "@clan.myhunterxh.job." + c.who.job.id);
-        return null;
+        clan.report(1, "joined", who.name, "@clan.myhunterxh.job." + who.job.id);
     }
 
     /** Alguien que se ha cruzado con quien lo fundó por el mundo y va a ver el pueblo. False si hoy ya va alguien. */

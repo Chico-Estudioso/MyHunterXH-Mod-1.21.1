@@ -1,0 +1,272 @@
+# El bloque grande, pasado al Nen
+
+**Decidido con el autor el 2027-01-01, pregunta a pregunta. Todavía no hay nada construido.**
+
+Sale de las ideas que tenía para un mod propio de Naruto. Aquí está lo que entra, lo que no y lo que falta por hablar.
+
+- 🟦 **Decidido**: lo ha dicho el autor.
+- 🟨 **Por confirmar**: detalle mío. Se cambia sin romper nada.
+
+![Seis Hatsus del mod: así de vistoso tiene que quedar cada uno de los nuevos](img/hatsu-lote6.jpg)
+
+*Dibujos del taller de Hatsus del mod, no del juego. Es el listón para los nuevos.*
+
+## En qué orden
+
+| | Qué | Por qué ahí |
+|---|---|---|
+| **1** | [Rivales que piensan](#1--rivales-que-piensan) | 🟦 Lo primero. Sin esto, cualquier técnica nueva gana siempre |
+| **2** | [Veinticuatro Hatsus](#2--veinticuatro-hatsus) con [sus tutores](#3--los-tutores) | 🟦 Lo que más le interesa al autor |
+| **3** | [Clones](#4--los-clones), [armas y letras](#5--armas-y-letras-de-nen) | Las armas son la puerta de Nobunaga, y la guadaña, la del Ritual de sangre |
+| **4** | [Emperor Time](#6--emperor-time), [linajes](#7--los-linajes) y [razas](#8--las-otras-cinco-razas) | Van juntos, para que nadie salga perdiendo |
+| **5** | [Tu vida de Cazador](#9--tu-vida-de-cazador) | Son cosas pequeñas: entran donde quepan |
+| **6** | [Las tres familias](PROPUESTA-FAMILIAS.md), con los renaceres tercero a quinto | 🟦 Es la siguiente fase del mod |
+| **7** | [Bestias injertadas](#10--bestias-injertadas-y-cíborg) | 🟦 Lo que menos prisa tiene |
+
+Antes del paso 1 va la **ficha única por técnica**, ya aprobada en [la propuesta de combate](PROPUESTA-COMBATE-Y-MODULOS.md): hoy, añadir un Hatsu toca diecisiete sitios, y aquí vienen veinticuatro.
+
+## Lo que vale para todo
+
+- **Ninguna técnica pega más que las de su rango de hoy.** 🟦 Cuanto más rota, más espera y más precio, sin dejar inútiles a las normales.
+- 🟦 **Los enemigos tienen que seguir siendo un problema.** Se mide en la CI antes de darlo por bueno.
+- **Cada técnica, con su aspecto propio.** Lo que necesite cuerpo pasa por Blockbench.
+- **Sin teclas nuevas.** Todo va en la barra de Hatsus.
+
+---
+
+## 1 · Rivales que piensan
+
+Hoy los jefes y los expedientes leen lo que haces. Los enemigos corrientes, no: van hacia ti y sueltan su técnica cada pocos segundos.
+
+🟨 Cinco costumbres, y **cada enemigo sabe una o dos**. El más fuerte no es el que más pega, sino el que más sabe:
+
+| Costumbre | Qué hace | Cómo se le gana |
+|---|---|---|
+| **Corta** | Si te ve cargar un Hatsu, te tira algo rápido o se te echa encima | Carga a cubierto, o amaga |
+| **Choca** | Responde a tu técnica con la suya, y sale el choque que ya existe | A ritmo |
+| **Se aparta** | Con poca vida retrocede, se esconde con Zetsu y vuelve recuperado | Gyo, o no dejarle irse |
+| **Engaña** | Un golpe escondido con In, o un doble | Gyo a la punzada |
+| **Se cansa de lo mismo** | Si repites una técnica tres veces, la cuarta la esquiva | Variar |
+
+- **Nunca lee tus teclas.** Reacciona a lo que se ve, con el retraso de una persona, y avisa siempre.
+- **No pegan más que hoy.** Si alguno tarda demasiado en caer, se le quita vida.
+- 🟦 **A quien les saca mucho nivel, los enemigos corrientes casi no le tocan:** esquiva solo. Entre personas no, que ahí manda la maestría.
+- 🟦 **Lo que se lanza a la cabeza duele más,** a ellos y a ti.
+
+## 2 · Veinticuatro Hatsus
+
+🟦 Todos aceptados. Primero se montan, y después se decide dónde va cada uno.
+
+| Hatsu | Tipo y rango 🟨 | Qué hace |
+|---|---|---|
+| **Patada de remolino** | Potenciador, Principiante | Salta, gira y tumba a varios. Si acierta, encadena otra |
+| **Puños de brasa** | Potenciador, Maestro | Cada puñetazo quema más que el anterior. Si le pegas a una mena, sale el lingote |
+| **Ocho nodos** | Potenciador, Maestro | Los abres uno a uno: cada uno te hace más rápido y más fuerte, y te quita vida. El octavo te deja varios días sin Nen |
+| **Telaraña** | Transmutador, Avanzado | Hilos para engancharte, atrapar, avisar y cortar. Con In, es una trampa de verdad |
+| **Espinas** | Transmutador, Avanzado | Púas que te salen del cuerpo, se ramifican hacia donde miras o se quedan en la mano como arma |
+| **Puño de nodos** | Transmutador, Avanzado | Con el Gyo ves puntos encendidos en el rival. Si le das ahí, le quitas aura además de vida |
+| **Sesenta y cuatro golpes** | Transmutador, Maestro | Una serie a ritmo sobre los nodos. Si no fallas ninguno, el rival se queda un rato sin Nen |
+| **Remolino** | Transmutador, Maestro | Giras y tu aura aparta todo lo que llegue, por cualquier lado. Dura poco y marea |
+| **Bisturí de aura** | Emisor, Avanzado | Tres toques en el mismo cuerpo y algo se rompe por dentro. Daña hasta que alguien lo cura |
+| **Oro de araña** | Conjurador, Maestro | Oro que se endurece: armas, herramientas o un bloque, más duro cuanta más aura. Se deshace al rato |
+| **Tinta viva** | Conjurador, Avanzado | Dibujos que salen del papel: tigre, pájaro para volar, ratones que rastrean, y uno que dibujas tú |
+| **Maqueta** | Conjurador, Avanzado | Construyes de golpe: muro, puente, camino, escalera, torre o refugio |
+| **Ramas** | Conjurador, Avanzado | Madera que sale y se recoge: agarra, golpea, te sube o hace de puente por donde pase |
+| **Campo de niebla** | Conjurador, Avanzado | Nadie ve a más de tres bloques, menos tú. Con En o con Gyo se aguanta |
+| **Mar abierto** | Conjurador, Maestro | El agua sube de dos a cinco bloques. Encima corres y lanzas olas; debajo no se te ve hasta que gastas aura; los tiburones pegan más. Al acabar, todo vuelve a estar seco |
+| **Papel** | Manipulador, Avanzado | Doblas una figura y eliges qué hace: estallar, soltar veneno, rastrear, escuchar o llevar algo |
+| **Polvo de hierro** | Manipulador, Avanzado | Brazos, púas, escudo y cárcel. El hierro pesa más, y la arena atrapa |
+| **Espejismos** | Manipulador, Avanzado | El suelo que no es, tres como tú, o engañar con la vida que te queda. Se rompe con Gyo, con un segundo de Zetsu o si te hacen daño |
+| **Topo** | Manipulador, Principiante | Te metes bajo tierra, avanzas y sales donde quieras |
+| **Flauta de las tres bestias** | Manipulador, Maestro | Quieto y tocando llevas a las tres, una a una. Si te mueves, solo obedecen órdenes generales |
+| **Dos en uno** | Especialista, Avanzado | Te metes en el cuerpo de una criatura y peleas desde ella, compartiendo la vida. Es el **Especialista de Avanzado que faltaba** |
+| **Ritual de sangre** | Especialista, Maestro | Hieres con la guadaña, dibujas el círculo y entras: lo que te haces a ti se lo haces al otro. A un jefe le llega un tercio |
+| **Cinco corazones** | Especialista, Maestro | Robas el corazón de alguien fuerte: una vida de más y una técnica suya. Cada uno se gasta al usarlo |
+| **Arma con voluntad** | Cualquiera | Una espada que se come el aura. Hay que ganar a quien la lleva y alimentarla. Hasta que te acepta, te muerde a ti |
+
+🟨 La Telaraña la había puesto de Conjurador. La paso a Transmutador porque en la serie los hilos de Machi son su propia aura.
+
+## 3 · Los tutores
+
+🟦 **Cómo se conoce a uno.** Está en su sitio, haciendo lo suyo. Le haces un encargo, te ganas su confianza y entonces te enseña y te da su contacto. Te avisa si la técnica es de un tipo muy alejado del tuyo, porque no te va a hacer casi nada.
+
+🟦 **Los de ahora, igual.** Quien te los presenta te dice dónde están. El primero de la partida tiene que salir en un par de minutos.
+
+### En las Calderas
+
+🟦 Cada una a su manera:
+
+| Caldera | Quién hay |
+|---|---|
+| **La encendida** | Dos fáciles, con su puesto y su casa en el pueblo |
+| **La tomada** | Uno preso. Te enseña cuando la liberas |
+| **La apagada** | Uno muy bueno que vive solo, y no sale hasta que la vuelves a encender |
+
+### Las fichas
+
+🟨 **Borrador, para que el autor quite, cambie o añada.** No se construye ninguno hasta que diga que sí. Los de la Caldera no llevan nombre propio, como el resto de su gente.
+
+**De la serie** (🟦 elegidos):
+
+| | Dónde está | Qué te pide | Qué enseña |
+|---|---|---|---|
+| **Machi** | Una sastrería cerrada de la ciudad. Cose a quien no puede ir al hospital | Que le sujetes a alguien mientras cose, sin que te tiemble el pulso | Telaraña, Espinas |
+| **Kalluto** | Un templete con el suelo lleno de papelitos. Cada uno escucha | Que lleves encima un muñeco de papel todo un día, sin mojarlo | Papel, Espejismos |
+| **Melody** | Un claro donde no cantan los pájaros | Que te quedes a escuchar una canción entera sin moverte, pase lo que pase | Flauta de las tres bestias |
+| **Nobunaga** | Sentado en medio de una sala vacía. Nadie entra en su círculo | Que entres | Las armas y el Shu |
+
+**Propios** (🟨 me los he inventado yo):
+
+| | Cómo es | Dónde está | Qué te pide | Qué enseña |
+|---|---|---|---|---|
+| **Nadir** | No ve, y nunca ha visto. Da masajes y sabe cómo estás antes de que hables. *«Tienes el hombro izquierdo mintiendo.»* | Una casa de baños | Que le traigas a tres personas cansadas | Puño de nodos, Remolino, Sesenta y cuatro golpes |
+| **Tomasa Brinco** | Ochenta años, y no baja una escalera andando. *«¿Sentarme? Ya me sentaré cuando me muera.»* | Lo alto de un molino | Que la alcances | Patada de remolino, Ocho nodos |
+| **Ovidio Mancha** | Le tiene miedo a una hoja en blanco, y por eso pinta encima de todo. *«No la toques. Aún está pensando.»* | Una casa con las paredes dibujadas por dentro y por fuera | Encontrar un dibujo que se le ha escapado | Tinta viva, Maqueta |
+| **Quilate** | Debe dinero a todo el mundo y va lleno de oro. Ninguna pieza dura hasta mañana. *«Te lo pago ahora mismo. Cóbralo deprisa.»* | Cada semana, en un pueblo distinto, huyendo | Que cobres a alguien con oro de pega, o que no lo hagas | Oro de araña |
+| **Quien cava** | Sale del suelo donde menos lo esperas y se lleva un susto siempre | Caldera encendida, en un puesto con más agujeros que mostrador | Buscar su casa: la ha enterrado y no se acuerda de dónde | Topo, Ramas |
+| **Quien barre** | Barre las virutas de la fábrica, y las virutas le siguen | Caldera encendida, a la puerta de la fábrica | Recoger el hierro que se ha ido detrás de otra persona | Polvo de hierro |
+| **Quien está preso** | Curaba a los heridos de los dos lados, y a nadie le gustó | Caldera tomada, encerrado | Que la liberes | Bisturí de aura |
+| **La última lumbre** | Cuando se apagó la fábrica se quedó calentándola a puñetazos. No ha dado bastante | Caldera apagada, dentro del horno | Que la enciendas | Puños de brasa |
+
+**De las familias** (con sus aldeas, del tercer renacer al quinto):
+
+| | Qué enseña 🟨 |
+|---|---|
+| 🔵 **Blue** | Mar abierto, Campo de niebla |
+| 🟢 **Grin** | Dos en uno |
+| 🔴 **Corazón Carmesí** | Ritual de sangre, Cinco corazones |
+
+El **Arma con voluntad** no la enseña nadie: se le gana a quien la lleva.
+
+## 4 · Los clones
+
+🟦 Como el Bunshin no jutsu, para no saber nunca quién es quién:
+
+- **Copian tu gesto al cargar.** Todos levantan la mano a la vez, y solo uno lanza de verdad.
+- **Tu aspecto y tu aura, los mismos.** El rival solo lo sabe con Gyo, o dándole al bueno.
+- **Te cambias por uno.** El golpe se lo lleva el clon y tú apareces en su sitio.
+- **En su mejor forma, lanzan todos el mismo Hatsu,** por mucha más aura.
+
+Rehacen el Doble Falso y el Clon de Humo. 🟨 El daño se reparte entre los que lanzan: diez clones no pegan por diez.
+
+## 5 · Armas y Letras de Nen
+
+🟦 **El puño sigue siendo lo que mejor pelea.** Un arma con Shu gana por lo que hace: **el efecto de su tipo, más una letra**.
+
+| Arma | Su efecto |
+|---|---|
+| **Guadaña** | Lenta y larga. Cada corte deja sangrando, y es la que pide el Ritual de sangre |
+| **Katana** | Rápida. Si paras un golpe a tiempo, el siguiente corte sale a distancia |
+| **Cadena con peso** | Llega lejos, engancha y trae al rival, o le quita lo que lleva en la mano |
+| **Abanico de guerra** | Aparta a varios y devuelve proyectiles. Abierto, frena tu caída |
+
+**Las letras se trazan con el ratón,** 🟦 siguiendo el trazo sin salirse. Cuanto mejor sale, más dura. Cada una se aprende una vez, y luego se copia más deprisa.
+
+| Dónde se escribe | Qué hace 🟨 |
+|---|---|
+| **En un arma** | Un talismán con tres cargas: estalla, frena, marca o corta el Nen |
+| **En un pergamino** | Guarda un cofre de cosas, o un Hatsu de un solo uso. 🟦 Algunos no se gastan nunca |
+| **En el suelo** | Una trampa. Con In no se ve, y con Gyo sí |
+
+**Los venenos** van por tipos, para añadir uno con una línea: frena, ciega, corta el Nen, gasta el aura y el lento, que es el peor. 🟦 Se hacen en la Mesa de Alquimia, y el arma se impregna.
+
+## 6 · Emperor Time
+
+🟦 El Sharingan y el Mangekyo son los **Ojos Escarlata despiertos**, y son lo único **SSS** del mod.
+
+- **Qué hace:** todos los tipos de Nen como si fueran el tuyo, y ver una técnica varias veces te la enseña. Al principio cuesta más aura, hasta que la dominas.
+- **Siempre cansa.** Mucho gasto a cambio de mucha recompensa.
+
+| Si naces Kurta | Si no |
+|---|---|
+| La tienes dormida, y despertarla del todo es muy difícil | Las mafias coleccionan ojos. Consigues los dos primeros y **se los das a Kurapika**, si os lleváis bien. Él te enseña, y vas a por otros dos para ti, con un injerto |
+
+🟦 **La habilidad nata «Ojos encendidos» se quita,** porque hace lo mismo. 🟨 Quien ya la tenga elige otra, sin renacer.
+
+🟦 **El Byakugan es el Gyo dominado,** y puede llegar cualquiera: el mundo en blanco y negro, lo vivo en amarillo, cada aura con su tamaño y su color, y más lejos cuanto más te concentras.
+
+## 7 · Los linajes
+
+🟦 Cada uno despierta una habilidad **al final de una trama de su familia**. Todas buenas, y ninguna que desequilibre.
+
+| Linaje | Qué despierta |
+|---|---|
+| **Krueger (Kurta)** | [Emperor Time](#6--emperor-time) |
+| **Zoldyck** | 🟦 **Manos de asesino:** se endurecen, y agachado nadie te nota si no usa Gyo o En. Por la espalda, golpe crítico |
+| **Freecs** | 🟦 **Amigo de las bestias:** ninguna presa te ataca primero, algunas te siguen y las alfas te dejan acercarte |
+| **Nostrade** | 🟦 **El jackpot:** 5 % de que salga una ficha de la gacha, y 95 % de que salga algo malo |
+| **Lucilfer** | 🟦 **La hoja de la mano:** robas un Hatsu, y solo uno, de cualquier tipo menos Especialista |
+| **Hui Guo Rou** | 🟦 **Su bestia:** al final de la trama despierta una al azar de las nueve bestias de Nen |
+| **Netero** | 🟦 **Las cien manos:** juntas las manos y una mano enorme de aura para el golpe que venga. Si te adelantas, te quedas vendido |
+| **Pariston** | 🟦 **Nadie sabe qué tramas:** tu tipo, tu nivel y tu aura son mentira para los demás, y el Gyo tarda el triple en descubrirte |
+| **Krueger (Biscuit)** | 🟦 **Cuerpo de verdad:** por un rato eres enorme. Nadie te mueve, atraviesas paredes finas y partes la guardia. No pega más: abre |
+
+**El jackpot,** lo malo que puede salir:
+
+- **Molestias:** tu voz sale al revés en el chat, ves la pantalla del revés diez segundos, te persigue una gallina o brillas toda la noche.
+- **Perder algo pequeño:** un pellizco de dinero, media barra de hambre o una técnica que tarda en volver.
+- **Líos:** tres matones a cobrarte una deuda, o una presa enfadada justo detrás.
+- 🟦 Nada de eso es exagerado. 🟨 Y una tirada al día: sin límite, el 5 % se convierte en una máquina de fichas.
+
+**La hoja de la mano,** qué hace falta para robar:
+
+1. Haber visto la técnica.
+2. Preguntarle por ella a su dueño, y que conteste.
+3. Tocarle con la palma.
+4. 🟨 Todo en la misma hora, o se empieza de cero.
+
+Su dueño no la pierde. 🟦 Te quedas con esa para siempre, y **solo se cambia venciendo a alguien del Genei Ryodan**. 🟨 Cuentan Uvogin, Shizuku, Kortopi, Hisoka, Machi, Kalluto y Nobunaga, peleando en serio y no entrenando.
+
+**La bestia de los Hui Guo Rou.** Las nueve ya se coleccionan en la gacha, sin repetir. 🟨 La suya sale de las que te falten, y no gasta ficha.
+
+## 8 · Las otras cinco razas
+
+🟦 Una ventaja nueva, dos atributos mejores y uno peor. Ninguna pega más, como hasta ahora.
+
+| Raza | Ventaja nueva | Sube | Baja |
+|---|---|---|---|
+| **Vampiros** | **Deuda de sangre:** a quien hieres le sabes el sitio durante un día, aunque se esconda | Percepción, Agilidad | Resistencia |
+| **Autómatas** | **Un hueco más:** nueve Hatsus en la barra en vez de ocho | Resistencia, Control | Agilidad |
+| **Gente del agua** | **De charco en charco:** marcas dos sitios con agua, no muy lejos uno de otro, y viajas entre ellos. Y **caminan sobre el agua**; al agacharse, se hunden | Aura, Control | Fuerza |
+| **Hombres lobo** | **La luna manda:** cada fase da algo distinto, como aguante, velocidad, olfato o sigilo | Agilidad, Percepción | Control |
+| **Caníbales** | **Eres lo que comes:** la carne te presta unos minutos algo de quien era, como no quemarte o respirar bajo el agua | Resistencia, Agilidad | Control |
+
+## 9 · Tu vida de Cazador
+
+- 🟦 **Precio por tu cabeza.** Desde cierta estrella, para todos: cuanto más vales para tu bando, más paga el otro. Sale un cartel con tu cara, y cada varios días te esperan en un camino. Nunca en tu casa ni en mitad de la historia.
+- 🟦 **Entrenar cada día.** Tres ejercicios cortos distintos, que suben tus atributos poco a poco y con tope. Nadie tiene que hacerlo por obligación.
+- 🟨 **Huésped completo.** Una segunda transformación para quien tiene la forma de su raza, muy difícil, con su onda expansiva y un precio bastante más alto por su cabeza.
+
+## 10 · Bestias injertadas y cíborg
+
+🟦 **En vez de marionetas,** la gente a la que has vencido convertida en medio bestia, medio máquina.
+
+- **No antes del segundo renacer,** y se montan en la mesa de injertos, pieza a pieza, como si fueran otra persona.
+- **Puede salir mal.** Cuanto mejores las piezas, más fácil que salga.
+- **De otra persona, ganándole un duelo.** Ganar no asegura que suelte piezas.
+- **El final del oficio es el cíborg:** persona y máquina a la vez. Es un estado, no una raza nueva.
+
+🟨 **De alguien de la historia se usa un molde de su aura,** porque en este mod no muere nadie. Empieza en B+ y puede llegar a SS. Y hay que cuadrarlo con las nueve bestias de Nen, que aquí pueden parecer lo mismo: las de Nen se **quieren** (afecto, peticiones, vínculo) y estas se **fabrican** (piezas, averías, órdenes).
+
+---
+
+## Lo que no entra
+
+| | Por qué |
+|---|---|
+| Las naturalezas del chakra y sus combinaciones | 🟦 Tenemos el Nen, y siete elementos con sus combinaciones |
+| El Chidori | La Palma del Rayo ya hace eso |
+| Proteger tu terreno con cinco sellos | 🟦 Demasiado trabajo para lo que da. Los asaltos a casa, como estaban |
+| Crecer de niño a adulto | 🟦 Siempre eres adulto |
+| Ser inmortal de verdad | 🟨 El ritual sí. No morir nunca quita el juego |
+| El oficio de titiritero | 🟦 Pasa a ser el de las [bestias injertadas](#10--bestias-injertadas-y-cíborg) |
+
+## Lo que falta por hablar
+
+| | Pregunta | Lo que haría |
+|---|---|---|
+| **BG1** | **Las fichas de los tutores nuevos.** ¿Cuáles quitas o cambias? | Las de arriba |
+| **BG2** | **Cómo conoces a los dieciocho de ahora.** El autor pidió hablarlo | Te traigo la lista, con un sitio y un encargo para cada uno |
+| **BG3** | Las Manos de asesino de los Zoldyck y la nata **«Sangre de asesino»** hacen casi lo mismo: que no te vean y pegar más por sorpresa | Quitarle a la nata lo de desaparecer, y dejarle lo de aguantar venenos y rayos |
+| **BG4** | La hoja de la mano y la nata **«Mano ladrona»** roban técnicas las dos | Que convivan. La nata roba a un rival malherido, cambia cuantas veces quieras y cuesta más aura; la hoja es una sola, y cuesta lo normal |
+| **BG5** | Las tramas de las nueve familias. Son historia, así que van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |

@@ -564,6 +564,12 @@ public final class ModItems {
     /** La noche en que te cazan: a quien te busca, le lleva la contraria. */
     public static final DeferredItem<com.myhunterxh.items.ScentedRagItem> SCENTED_RAG = ITEMS.registerItem("scented_rag", com.myhunterxh.items.ScentedRagItem::new, new Item.Properties().stacksTo(16));
 
+    /** De la aldea de los humanos: lo que señala la entrada, y lo que dice quién manda. */
+    public static final DeferredItem<com.myhunterxh.items.RavenItem> RAVEN_FEATHER = ITEMS.registerItem("raven_feather", props -> new com.myhunterxh.items.RavenItem(false, props),
+            new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON));
+    public static final DeferredItem<com.myhunterxh.items.RavenItem> RAVEN_MEDALLION = ITEMS.registerItem("raven_medallion", props -> new com.myhunterxh.items.RavenItem(true, props),
+            new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
+
     public static final DeferredHolder<Item, com.myhunterxh.items.HuntKnifeItem> HUNTING_KNIFE = ITEMS.registerItem("hunting_knife",
             props -> new com.myhunterxh.items.HuntKnifeItem(0, () -> Ingredient.of(net.minecraft.world.item.Items.IRON_INGOT), props),
             new Item.Properties().durability(com.myhunterxh.items.HuntKnifeItem.PLAIN_USES));
@@ -790,6 +796,8 @@ public final class ModItems {
                         output.accept(PRESS_BLUEPRINT.get());
                         output.accept(NEN_CUFFS.get());
                         output.accept(SCENTED_RAG.get());
+                        output.accept(RAVEN_FEATHER.get());
+                        output.accept(RAVEN_MEDALLION.get());
                         output.accept(ModBlocks.AURA_LANTERN.get());
                         output.accept(ModBlocks.REINFORCED_MISSION_BOARD.get());
                         output.accept(ModBlocks.MEDITATION_STONE.get());

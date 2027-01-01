@@ -2,15 +2,14 @@ package com.myhunterxh.village;
 
 import com.myhunterxh.boss.BossArena;
 import com.myhunterxh.dimension.continent.Hollow;
-import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.expedition.Expedition;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.Sparring;
 import com.myhunterxh.race.Races;
-import com.myhunterxh.story.StoryChoices;
 import com.myhunterxh.story.StoryEncounters;
 import com.myhunterxh.village.bout.Bout;
+import com.myhunterxh.village.tale.Elder;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -66,21 +65,6 @@ public final class Tourney {
         return null;
     }
 
-    /** Al hablar con quien lo lleva. */
-    static void offer(ServerPlayer p, Hollow home, CastEntity who) {
-        if (StoryChoices.openTicket(p) != 0) return;
-        Component no = refusal(p, home);
-        Round next = NenCapabilityProvider.get(p).village().next(home);
-        if (no != null || next == null) {
-            p.displayClientMessage(no == null ? tr("chief") : no, true);
-            return;
-        }
-        Component text = tr("offer", next.ordinal() + 1, Round.values().length, next.label(home));
-        StoryChoices.ask(p, who.actor(), who.cast().label(), text, List.of(
-                new StoryChoices.Option("fight", tr("offer.fight"), tr("offer.fight.detail")),
-                new StoryChoices.Option("later", tr("offer.later"), Component.empty())), (q, pick) -> { if (pick.equals("fight")) start(q, home); }, null);
-    }
-
     /** Empieza el que le toca, si puede. */
     public static boolean start(ServerPlayer p, Hollow home) {
         Round next = NenCapabilityProvider.get(p).village().next(home);
@@ -120,6 +104,7 @@ public final class Tourney {
         if (won) {
             if (mine.next(bout.home) == bout.round) mine.win(bout.home);
             boolean last = mine.isChief(bout.home);
+            if (last) Elder.crown(p, bout.home);
             Expedition.title(p, tr(last ? "champion" : "won").withStyle(ChatFormatting.GOLD), last ? Component.empty() : tr("left", all - mine.wins(bout.home)));
         } else {
             mine.lose(bout.home, day(bout.level));

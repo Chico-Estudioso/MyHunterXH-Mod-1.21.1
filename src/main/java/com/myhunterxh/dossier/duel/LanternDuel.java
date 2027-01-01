@@ -27,7 +27,7 @@ public final class LanternDuel extends Duel {
         boolean now = level.getMaxLocalRawBrightness(she.blockPosition()) >= BRIGHT;
         if (now != lit || age == 1) {
             lit = now;
-            she.setInvisible(!lit); // y con ella su aura, que sigue encendida por dentro
+            she.hide(!lit); // y con ella su aura, que sigue encendida por dentro
             in.puff(lit ? ParticleTypes.CRIT : ParticleTypes.LARGE_SMOKE, she.position().add(0, 1, 0), 12, 0.3);
         }
         if (age % NenConfig.COMMON.dossierSnuff.get() == 0) snuff(she);
