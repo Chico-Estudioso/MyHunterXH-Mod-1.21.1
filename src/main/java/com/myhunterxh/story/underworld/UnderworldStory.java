@@ -6,6 +6,8 @@ import com.myhunterxh.expedition.BreathSeed;
 import com.myhunterxh.hatsu.HatsuCategory;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.Loadout;
+import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas;
 import com.myhunterxh.island.IslandAccess;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -21,6 +23,7 @@ import com.myhunterxh.story.StoryEncounters;
 import com.myhunterxh.story.StoryPlaces;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
@@ -30,8 +33,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -320,31 +325,53 @@ public final class UnderworldStory {
             options.add(new StoryChoices.Option("mau", Component.literal("Mau: ")
                     .append(Component.translatable("mau.myhunterxh." + mau)), Component.literal("Una Mau extra de tu tipo de Nen.")));
         }
-        HatsuTechnique hatsu = nextHatsu(cap);
-        if (hatsu != null) {
-            options.add(new StoryChoices.Option("hatsu", Component.literal("Hatsu: ")
-                    .append(Component.translatable(hatsu.nameKey())), Component.translatable(hatsu.descKey())));
-        }
+        List<HatsuTechnique> hatsus = veinHatsus(cap);
+        if (hatsus.size() == 1) options.add(hatsu(hatsus.getFirst()));
+        else if (!hatsus.isEmpty()) options.add(new StoryChoices.Option("hatsu", tr("hatsu", hatsus.size()), names(hatsus)));
         options.add(new StoryChoices.Option("fichas", "2 Fichas de Gacha", "Para gastarlas cuando quieras."));
+        Runnable later = () -> line(p, Voices.corredor("Piénsatelo. Cuando lo tengas claro, llámame y eliges."));
         StoryChoices.ask(p, "carmesi_vena", "La Vena", "Lo aprendí corriendo. A mí ya no me va a hacer falta.", options, (pl, id) -> {
-            INenCapability now = NenCapabilityProvider.get(pl);
-            if (!rewardPending(now)) return;
-            now.setStoryProgress(0);
-            switch (id) {
-                case "mau" -> {
-                    now.unlockMau(mau);
-                    pl.sendSystemMessage(Component.translatable("mau.myhunterxh.unlocked",
-                            Component.translatable("mau.myhunterxh." + mau)));
-                }
-                case "hatsu" -> {
-                    now.learnHatsu(hatsu.id());
-                    pl.sendSystemMessage(Component.translatable("mentor.myhunterxh.learned",
-                            Component.translatable(hatsu.nameKey())));
-                }
-                default -> give(pl, new ItemStack(ModItems.GACHA_TOKEN.get(), 2));
-            }
-            NenCapabilityProvider.sync(pl);
-        }, () -> line(p, Voices.corredor("Piénsatelo. Cuando lo tengas claro, llámame y eliges.")));
+            if (id.equals("hatsu")) askVeinHatsu(pl, hatsus, later);
+            else giveVeinReward(pl, id, mau);
+        }, later);
+    }
+
+    /** Varios Hatsus para elegir van en otra pantalla: todos juntos no caben. */
+    private static void askVeinHatsu(ServerPlayer p, List<HatsuTechnique> hatsus, Runnable later) {
+        List<StoryChoices.Option> options = new ArrayList<>();
+        for (HatsuTechnique t : hatsus) options.add(hatsu(t));
+        options.add(new StoryChoices.Option("volver", tr("back"), Component.empty()));
+        StoryChoices.ask(p, "carmesi_vena", Component.literal("La Vena"), tr("which"), options, (pl, id) -> {
+            if (id.equals("volver")) askVeinReward(pl);
+            else giveVeinReward(pl, id, null);
+        }, later);
+    }
+
+    private static StoryChoices.Option hatsu(HatsuTechnique t) {
+        return new StoryChoices.Option("hatsu:" + t.id(), Component.literal("Hatsu: ").append(Component.translatable(t.nameKey())), Component.translatable(t.descKey()));
+    }
+
+    private static Component names(List<HatsuTechnique> hatsus) {
+        MutableComponent out = Component.empty();
+        for (HatsuTechnique t : hatsus) out.append(out.getSiblings().isEmpty() ? "" : " · ").append(Component.translatable(t.nameKey()));
+        return out;
+    }
+
+    private static Component tr(String key, Object... args) { return Component.translatable("underworld.myhunterxh.vena." + key, args); }
+
+    private static void giveVeinReward(ServerPlayer p, String id, @Nullable String mau) {
+        INenCapability cap = NenCapabilityProvider.get(p);
+        HatsuTechnique hatsu = id.startsWith("hatsu:") ? HatsuRegistry.get(id.substring(6)) : null;
+        if (!rewardPending(cap)) return;
+        cap.setStoryProgress(0);
+        if (hatsu != null) {
+            Loadout.learn(cap, hatsu.id());
+            Loadout.tell(p, cap, hatsu);
+        } else if (id.equals("mau")) {
+            cap.unlockMau(mau);
+            p.sendSystemMessage(Component.translatable("mau.myhunterxh.unlocked", Component.translatable("mau.myhunterxh." + mau)));
+        } else give(p, new ItemStack(ModItems.GACHA_TOKEN.get(), 2));
+        NenCapabilityProvider.sync(p);
     }
 
     /** Una Mau extra de tu tipo que no tengas. Siempre la misma mientras no la elijas; mejor una rara que una común. */
@@ -360,15 +387,15 @@ public final class UnderworldStory {
         return best;
     }
 
-    /** Siguiente Hatsu de tu tipo que aún no sabes y que tu rango ya permite, empezando por los más avanzados. */
-    private static HatsuTechnique nextHatsu(INenCapability cap) {
-        HatsuTechnique best = null;
-        for (HatsuTechnique t : HatsuRegistry.all()) {
-            if (t.type() != cap.getNenType() || t.category() == HatsuCategory.EXTRA) continue;
-            if (cap.hasLearnedHatsu(t.id()) || !t.rank().canTrain(cap.getHunterRank())) continue;
-            if (best == null || t.rank().ordinal() > best.rank().ordinal()) best = t;
-        }
-        return best;
+    /**
+     * Los Hatsus entre los que deja elegir: los que más cuesta aprender de un instructor, de su tipo, que no sepa y que su estrella permita. Hay tipos que no
+     * tienen ninguno, y quien ya los sabe todos: entonces, otro de su tipo, el más avanzado.
+     */
+    public static List<HatsuTechnique> veinHatsus(INenCapability cap) {
+        List<HatsuTechnique> own = HatsuRegistry.all().stream().filter(t -> t.type() == cap.getNenType() && t.category() != HatsuCategory.EXTRA
+                && !cap.hasLearnedHatsu(t.id()) && t.rank().canTrain(cap.getHunterRank())).sorted(Comparator.comparing(HatsuTechnique::rank).reversed()).toList();
+        List<HatsuTechnique> rare = own.stream().filter(t -> HatsuUmbrellas.isRare(t.id())).toList();
+        return rare.isEmpty() ? own.stream().limit(1).toList() : rare;
     }
 
     // ── Final ───────────────────────────────────────────────────────────────────

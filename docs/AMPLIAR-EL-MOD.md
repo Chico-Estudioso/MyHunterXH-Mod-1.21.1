@@ -66,7 +66,7 @@ Decide cinco cosas y enséñaselas al autor:
 | # | Qué decides | Dónde | Quién avisa si falta |
 |---|---|---|---|
 | 1 | Qué hace, aura, recarga y aura de aprenderlo | `hatsu/techniques/<Rango>Hatsu.java`, dentro de `register()` | No existe |
-| 2 | Quién lo enseña | `hatsu/umbrella/HatsuUmbrellas.java`, `build()`, **y otra vez** `common/registry/ModEntities.java`, `registerMentor` | **Nadie** |
+| 2 | Quién lo enseña | `hatsu/umbrella/HatsuUmbrellas.java`, `build()` | `MentorTests.everyHatsuCanBeLearned` |
 | 3 | El gesto al lanzarlo | `hatsu/CastFocus.java`, su `put(…)` | `AttributeTests.everyTechniqueHasAPose` |
 | 4 | Con qué choca, si se carga o se conjura | `hatsu/clash/Clashing.java`: `REACH` o `NEVER` | `ClashTests.everyChargedOneIsDecided` |
 | 5 | De qué elemento es | `hatsu/element/Elements.java`: `TECHNIQUES` u `OWN` | **Nadie** |
@@ -80,7 +80,7 @@ Decide cinco cosas y enséñaselas al autor:
 | 13 | Sus fotos | `client/dev/ClientCheck.java`, una línea `look(…)` | **Nadie** |
 | 14 | Los papeles | Su fila en `HATSU_MECHANICS.md`, `CHANGELOG.md` y [`SEGUIMIENTO.md`](SEGUIMIENTO.md) | **Nadie** |
 
-**Sale solo:** equiparlo, la barra, el árbol, su página del Libro, las mejoras de la rama, la voz al lanzarlo (va por el tipo) y que su instructor lo use si pelea contigo.
+**Sale solo:** equiparlo, la barra, el árbol, su página del Libro, las mejoras de la rama y la voz al lanzarlo (va por el tipo).
 
 ### Escribirlo
 
@@ -93,17 +93,20 @@ Decide cinco cosas y enséñaselas al autor:
 
 ### Quién lo enseña
 
-Son **dos listas con lo mismo**: la del árbol (`HatsuUmbrellas.def`) y la del personaje (`registerMentor`), que es la que usa cuando pelea. Van las dos, o el instructor enseña algo que no sabe hacer. La primera de la lista es la raíz: viene al abrir la rama. Las demás piden saberse la anterior y usarla. Todo lo que se pide sale de `mentor/Learning`.
+Una sola lista: la de su rama, en `HatsuUmbrellas.def`. De ahí la sacan también el Libro, el Teléfono y quien le roba una técnica. La primera de la lista es la raíz: viene al abrir la rama. Las demás cuelgan de ella: piden usarla y vínculo, y cada una más que la de antes. Todo lo que se pide sale de `mentor/Learning`.
 
-**Hoy los 18 instructores tienen tres, y no cabe una cuarta.** `UmbrellaTreeScreen.spots` dibuja tres, y en `TrainingScreen` la cuarta empuja la última línea hasta pisar el borde del panel. Así que hay tres caminos, y elige el autor:
+**Caben cuatro, y ocho instructores ya las tienen:** Killua, Leorio, Biscuit, Hisoka, Razor, Silva, Meruem y Ging. La cuarta pide 60 usos de la raíz y vínculo 45, y es la que puede regalar La Vena (`HatsuUmbrellas.isRare`).
+Para un Hatsu nuevo hay tres caminos, y elige el autor:
 
 | Camino | Qué cuesta |
 |---|---|
-| Cambiar una de las tres que ya enseña | Decidir qué pasa con quien ya sabía la otra |
-| Hacer sitio para cuatro | Rehacer esas dos pantallas y mirar sus fotos |
+| Ser la cuarta de quien tiene tres | Su línea en `HatsuUmbrellas`, y cambiar la cuenta en `MentorTests.eightTeachersHaveAFourth` |
+| Cambiar una de las que ya enseña | Decidir qué pasa con quien ya sabía la otra |
 | Un instructor nuevo | `mentor/Teacher`, `registerMentor` y su perfil de combate en `ModEntities`, su rama, `story/Speaker`, `phone/Bestiary`, su piel, dónde vive y sus textos. Los suyos los mira `MentorTests.teachersHaveTheirWords` |
 
-Puede enseñar una de un rango por encima del suyo: Illumi enseña la Aguja Hipnótica. Al revés no hay ninguno.
+Una quinta no cabe: ni en `UmbrellaTreeScreen`, que tiene los sitios contados, ni en `TrainingScreen`.
+
+Puede enseñar una de otro rango: Illumi enseña la Aguja Hipnótica, que es avanzada, y Silva, que es maestro, la Cadena de Rayo. Lo que pide sale del rango de la técnica, no del de su instructor.
 
 ### Lo que se decide y no avisa nadie
 
@@ -166,7 +169,7 @@ Es el que trae una raza. Pide lo mismo, con estos cambios:
 |---|---|
 | **La técnica** | Su clase en `race/birth/`, que hereda de `BirthHatsu`, y su línea en `Births.register` |
 | **Los números** | En `NenConfig`, con los demás `birth…`. La recarga, en `rest()` |
-| **Quién lo enseña** | Nadie. No va en ninguna de las dos listas |
+| **Quién lo enseña** | Nadie. No va en `HatsuUmbrellas` |
 | **Textos** | Uno más: `birth.myhunterxh.<id>.price`, lo que se paga. Aquí sí avisa `BirthTests.everyRaceIsBornWithOne` |
 
 **El de la aldea** es igual, pero hereda de `VillageHatsu`, va en la segunda lista de `Births.register` y sus números están en `race.village`. No se despierta solo: lo da `Births.teach`. Lo que tiene que hacer y lo que no se prueba en `VillageTests`.

@@ -30,8 +30,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Árbol de Hatsu. Primero los maestros de tu tipo, cada uno con su paraguas; al abrir uno se ven sus tres técnicas unidas entre
- * sí y, debajo, la cadena de mejoras. Lo que pinches se explica a la derecha, con lo que te falta marcado.
+ * Árbol de Hatsu. Primero los maestros de tu tipo, cada uno con su paraguas; al abrir uno se ven sus técnicas unidas entre sí y,
+ * debajo, la cadena de mejoras. Lo que pinches se explica a la derecha, con lo que te falta marcado. Una rama cerrada también se
+ * puede abrir, para leerla antes de ir a por ella.
  */
 public class UmbrellaTreeScreen extends NenScreen {
 
@@ -58,6 +59,13 @@ public class UmbrellaTreeScreen extends NenScreen {
     public UmbrellaTreeScreen open(String mentorId) {
         open = HatsuUmbrellas.forMentor(mentorId);
         chosen = open == null ? "" : open.rootTechniqueId();
+        return this;
+    }
+
+    /** Y deja elegida una técnica suya o una mejora. */
+    public UmbrellaTreeScreen open(String mentorId, String id) {
+        open(mentorId);
+        chosen = id;
         return this;
     }
 
@@ -138,7 +146,7 @@ public class UmbrellaTreeScreen extends NenScreen {
     private void teacher(GuiGraphics g, INenCapability cap, HatsuUmbrellas.Umbrella u, int x, int y, int w, int h,
                          boolean hover, int mouseX, int mouseY) {
         boolean mine = cap.hasUnlockedUmbrella(u.id());
-        int color = mine ? color(u.type()) : OFF, tall = 112;
+        int color = mine ? color(u.type()) : OFF, tall = 100;
         g.fill(x, y, x + w, y + h, hover ? CELL_ON : CELL);
         stage(g, x, y, w, tall, color);
         mentor(g, u.mentorId(), x + 4, y + 15, x + w - 4, y + tall - 4, mouseX, mouseY);
@@ -148,7 +156,7 @@ public class UmbrellaTreeScreen extends NenScreen {
         Component rank = Component.translatable(u.rank().getTranslationKey());
         g.drawString(this.font, rank, x + 5, y + 5, mine ? color : DIM, true);
         g.pose().popPose();
-        if (hover && mine) g.renderOutline(x, y, w, h, GOLD);
+        if (hover) g.renderOutline(x, y, w, h, GOLD);
 
         NenUI.fitText(g, this.font, Component.translatable(u.nameKey()), x + 6, y + tall + 6, w - 12, mine ? color : TEXT);
         NenUI.fitText(g, this.font, ContractScreen.foe(u.mentorId()), x + 6, y + tall + 18, w - 12, DIM);
@@ -162,6 +170,7 @@ public class UmbrellaTreeScreen extends NenScreen {
             bar(g, x + 6, y + tall + 65, w - 12, 4, bought / (float) upgrades, UPGRADE);
         } else {
             lines(g, Bonds.hint(this.minecraft.player, cap, Teacher.byId(u.mentorId())), x + 6, y + tall + 32, w - 12, 5, BAD);
+            NenUI.fitText(g, this.font, tr("look"), x + 6, y + h - 9, w - 12, hover ? GOLD : EDGE);
         }
     }
 
@@ -172,22 +181,25 @@ public class UmbrellaTreeScreen extends NenScreen {
 
     private int areaW() { return W - 24 - SHEET_W; }
 
+    /** Dónde va cada técnica, en veinticuatroavos del ancho y píxeles desde arriba: la raíz, las dos de al lado y, si la hay, la cuarta al final, por encima de la tercera. */
+    private static final int[][] THREE = {{12, 40}, {4, 40}, {20, 40}}, FOUR = {{9, 40}, {3, 40}, {15, 56}, {21, 26}};
+
     /**
-     * La raíz en el centro con sus dos ramas a los lados y su mejora propia encima; debajo, la cadena de mejoras en dos filas,
-     * la segunda de vuelta. Acaba en la más grande.
+     * La raíz con sus ramas a los lados y su mejora propia encima; debajo, la cadena de mejoras en dos filas, la segunda de vuelta.
+     * Acaba en la más grande.
      */
     private List<Spot> spots() {
         List<Spot> out = new ArrayList<>();
         int l = left() + 8, t = top() + HEAD, w = areaW(), step = w / 5;
-        int[] at = {w / 2, w / 6, w * 5 / 6};
-        for (int i = 0; i < Math.min(3, open.nodes().size()); i++) {
+        int[][] at = open.nodes().size() > THREE.length ? FOUR : THREE;
+        for (int i = 0; i < Math.min(at.length, open.nodes().size()); i++) {
             HatsuUmbrellas.Node n = open.nodes().get(i);
-            out.add(new Spot(n.techniqueId(), n, null, l + at[i], t + 40, i == 0 ? 20 : 17));
+            out.add(new Spot(n.techniqueId(), n, null, l + w * at[i][0] / 24, t + at[i][1], i == 0 ? 20 : 17));
         }
         int link = 0;
         for (HatsuUpgrades.Upgrade up : HatsuUpgrades.forUmbrella(open.id())) {
             if (!up.targetTech().isEmpty()) {
-                out.add(new Spot(up.id(), null, up, l + at[0] + 34, t + 16, 9));
+                out.add(new Spot(up.id(), null, up, l + w * at[0][0] / 24 + 34, t + 16, 9));
                 continue;
             }
             int row = link / 5, col = row % 2 == 0 ? link % 5 : 4 - link % 5;
@@ -259,10 +271,11 @@ public class UmbrellaTreeScreen extends NenScreen {
             }
             if (s.r() == 9) continue; // la mejora propia de la raíz es pequeña: su nombre va en la ficha
             Component name = s.node() != null ? name(s) : Component.literal(gain(s.upgrade()));
-            int room = s.node() != null ? areaW() / 3 - 6 : areaW() / 5 - 4, w = Math.min(room, this.font.width(name));
-            NenUI.fitText(g, this.font, name, s.x() - w / 2, s.y() + s.r() + 4, room, owned ? TEXT : ready ? GOLD : DIM);
+            int room = s.node() == null ? areaW() / 5 - 4 : areaW() / Math.max(THREE.length, open.nodes().size()) - 6;
+            label(g, name.getString(), s.x(), s.y() + s.r() + 4, room, owned ? TEXT : ready ? GOLD : DIM);
         }
-        g.drawCenteredString(this.font, bonus(cap), l + 8 + areaW() / 2, t + H - 20, DIM);
+        boolean mine = cap.hasUnlockedUmbrella(open.id());
+        g.drawCenteredString(this.font, mine ? bonus(cap) : tr("closed"), l + 8 + areaW() / 2, t + H - 20, mine ? DIM : BAD);
 
         for (Spot s : spots) if (s.id().equals(chosen)) sheet(g, cap, s);
         drawActs(g, mouseX, mouseY);
@@ -272,6 +285,21 @@ public class UmbrellaTreeScreen extends NenScreen {
             g.pose().translate(0, 0, 300);
             g.renderTooltip(this.font, name(s), mouseX, mouseY);
             g.pose().popPose();
+        }
+    }
+
+    /** El nombre de un nodo, centrado debajo. Si no cabe, en dos líneas. */
+    private void label(GuiGraphics g, String name, int cx, int y, int room, int color) {
+        int cut = 0, least = this.font.width(name);
+        if (least > room) for (int i = name.indexOf(' '); i > 0; i = name.indexOf(' ', i + 1)) {
+            int wide = Math.max(this.font.width(name.substring(0, i)), this.font.width(name.substring(i + 1)));
+            if (wide >= least) continue;
+            least = wide;
+            cut = i;
+        }
+        for (String line : cut == 0 ? List.of(name) : List.of(name.substring(0, cut), name.substring(cut + 1))) {
+            NenUI.fitText(g, this.font, Component.literal(line), cx - Math.min(room, this.font.width(line)) / 2, y, room, color);
+            y += 9;
         }
     }
 
@@ -331,6 +359,9 @@ public class UmbrellaTreeScreen extends NenScreen {
         else item(g, icon(s.upgrade()), x + 7, y + 7, 32);
         lines(g, name(s), x + 46, y + 9, w - 50, 3, color);
         y += 53;
+        int limit = top() + H - 30;
+        boolean mine = cap.hasUnlockedUmbrella(open.id());
+        Teacher teacher = Teacher.byId(open.mentorId());
         if (s.upgrade() != null) {
             HatsuUpgrades.Upgrade up = s.upgrade();
             String amount = amount(up);
@@ -340,6 +371,7 @@ public class UmbrellaTreeScreen extends NenScreen {
                 default -> "whole";
             }), x, y + 2, w, 3, DIM) + 6;
             if (!owned(cap, s)) {
+                if (!mine) y = need(g, tr("need.branch", teacher.display()), "", false, x, y, w);
                 if (!HatsuUpgrades.parentMet(cap, up)) y = need(g, tr("need.previous"), "", false, x, y, w);
                 need(g, tr("need.points"), HatsuUpgrades.pointsAvailable(cap) + "/" + up.cost(), HatsuUpgrades.pointsAvailable(cap) >= up.cost(), x, y, w);
             }
@@ -347,11 +379,15 @@ public class UmbrellaTreeScreen extends NenScreen {
             HatsuTechnique tech = HatsuRegistry.get(s.id());
             if (tech == null) return;
             y = lines(g, Component.translatable(tech.descKey()), x, y, w, 6, TEXT) + 6;
-            if (!owned(cap, s)) {
-                for (Learning.Need need : Learning.needs(this.minecraft.player, cap, open, s.node())) {
-                    y = need(g, need.what(), need.amount(), need.met(), x, y, w);
-                }
+            if (owned(cap, s)) return;
+            if (!mine) { // sin la rama, las cuentas no dicen nada: qué pedirá y por dónde se empieza
+                y = need(g, tr("need.branch", teacher.display()), "", false, x, y, w) + 3;
+                y = lines(g, Learning.summary(open, s.node()), x, y, w, 4, DIM) + 5;
+                lines(g, Bonds.hint(this.minecraft.player, cap, teacher), x, y, w, Math.max(0, (limit - y) / 10), TEXT);
+                return;
             }
+            for (Learning.Need need : Learning.needs(this.minecraft.player, cap, open, s.node())) y = need(g, need.what(), need.amount(), need.met(), x, y, w);
+            if (Learning.lacksUses(cap, s.node())) lines(g, tr("need.uses.tip"), x, y + 2, w, Math.max(0, (limit - y) / 10), DIM);
         }
     }
 
@@ -404,10 +440,8 @@ public class UmbrellaTreeScreen extends NenScreen {
         List<HatsuUmbrellas.Umbrella> all = shown();
         for (int i = 0; i < all.size(); i++) {
             if (!hit(mx, my, cardX(i, all.size()), t + HEAD + 20, cardW(all.size()), H - HEAD - 28)) continue;
-            if (cap != null && cap.hasUnlockedUmbrella(all.get(i).id())) {
-                click();
-                open(all.get(i).mentorId());
-            }
+            click();
+            open(all.get(i).mentorId());
             return true;
         }
         return super.mouseClicked(mx, my, button);

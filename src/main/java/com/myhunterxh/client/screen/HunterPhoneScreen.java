@@ -12,6 +12,9 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.company.Clans;
 import com.myhunterxh.happening.HappeningKind;
+import com.myhunterxh.hatsu.HatsuRegistry;
+import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas;
 import com.myhunterxh.mentor.BondState;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Teacher;
@@ -33,11 +36,13 @@ import com.myhunterxh.story.Speaker;
 import com.myhunterxh.story.SpeechLog;
 import com.myhunterxh.story.FirstStep;
 import com.myhunterxh.story.StoryGuide;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.PlayerFaceRenderer;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -66,6 +71,7 @@ public class HunterPhoneScreen extends PickScreen {
     /** Alguien de la agenda: de la historia, un instructor, o las dos cosas (Gon). */
     private record Person(PhoneContacts.Contact contact, Teacher teacher, boolean calls, boolean known) {
         boolean open() { return calls || known; }
+        boolean is(String id) { return teacher != null && teacher.id.equals(id) || contact != null && contact.id.equals(id); }
     }
 
     /** Un destino del GPS. El de un suceso ya se sabe dónde está: ni se busca ni se espera. */
@@ -150,15 +156,18 @@ public class HunterPhoneScreen extends PickScreen {
     }
 
     /** Los contactos, con quien toca llamar ya elegido si se sabe quién es. */
-    private void openContacts() {
+    private void openContacts(String who) {
         INenCapability cap = ClientNenData.localPlayer();
         tab(Tab.CONTACTS.ordinal());
-        if (cap != null && !FirstStep.isOver(cap) && FirstStep.current(cap) == FirstStep.HATSU && FirstStep.teacher(cap) != null) show(FirstStep.teacher(cap));
+        if (!who.isEmpty()) show(who);
+        else if (cap != null && !FirstStep.isOver(cap) && FirstStep.current(cap) == FirstStep.HATSU && FirstStep.teacher(cap) != null) show(FirstStep.teacher(cap));
     }
 
     /** Deja elegido a un instructor. */
-    public HunterPhoneScreen show(Teacher t) {
-        for (int i = 0; i < people.size(); i++) if (people.get(i).teacher() == t) select(i);
+    public HunterPhoneScreen show(Teacher t) { return show(t.id); }
+
+    private HunterPhoneScreen show(String who) {
+        for (int i = 0; i < people.size(); i++) if (people.get(i).is(who)) select(i);
         return this;
     }
 
@@ -445,6 +454,19 @@ public class HunterPhoneScreen extends PickScreen {
         }
     }
 
+    /** Sus técnicas, seguidas; las que ya sabe, en verde. */
+    private static Component teaches(INenCapability cap, Teacher t) {
+        MutableComponent all = Component.empty();
+        for (HatsuUmbrellas.Node n : t.umbrella().nodes()) {
+            HatsuTechnique tech = HatsuRegistry.get(n.techniqueId());
+            if (tech == null) continue;
+            MutableComponent name = Component.translatable(tech.nameKey());
+            if (cap.hasLearnedHatsu(tech.id())) name.withStyle(ChatFormatting.GREEN);
+            all.append(all.getSiblings().isEmpty() ? "" : " · ").append(name);
+        }
+        return tr("contact.teaches", all);
+    }
+
     private void contact(GuiGraphics g, Person p, int x, int y, int w, int h, int mouseX, int mouseY) {
         Teacher t = p.teacher();
         INenCapability cap = ClientNenData.localPlayer();
@@ -462,27 +484,31 @@ public class HunterPhoneScreen extends PickScreen {
             return;
         }
         if (!p.known()) {
-            lines(g, p.open() ? tr("contact.call") : Bonds.hint(this.minecraft.player, cap, t), tx, ty + 2, tw, 9, p.open() ? TEXT : DIM);
+            ty = lines(g, p.open() ? tr("contact.call") : Bonds.hint(this.minecraft.player, cap, t), tx, ty + 2, tw, 6, p.open() ? TEXT : DIM) + 5;
+            lines(g, teaches(cap, t), tx, ty, tw, 3, TEXT); // para saber a quién merece la pena buscar
             return;
         }
-        ty = lines(g, kind(t), tx, ty, tw, 2, DIM) + 4;
+        NenUI.fitText(g, this.font, kind(t), tx, ty, tw, DIM);
+        ty += 13;
         Bonds.Level level = Bonds.level(cap, t), next = level.next();
         int points = Bonds.points(cap, t);
         g.drawString(this.font, level.label(), tx, ty, LOVE, false);
         String count = "" + points;
         g.drawString(this.font, count, tx + tw - this.font.width(count), ty, LOVE, false);
         bar(g, tx, ty + 11, tw, 4, points / (float) Bonds.MAX, LOVE);
-        ty += 20;
+        ty += 18;
         Component no = Bonds.refusal(this.minecraft.player, cap, t);
-        if (no != null) {
-            lines(g, no, tx, ty, tw, 5, BAD);
-            return;
-        }
-        if (next != null) ty = lines(g, tr("contact.next", next.need(), next.perk()), tx, ty, tw, 4, DIM) + 3;
+        boolean open = cap.hasUnlockedUmbrella(t.umbrella().id());
+        if (no != null) ty = lines(g, no, tx, ty, tw, 5, BAD) + 3;
+        // Con la rama cerrada hay más que contar: del vínculo, solo lo que da.
+        else if (next != null) ty = lines(g, tr("contact.next", next.need(), open ? next.perk() : next.gain()), tx, ty, tw, 4, DIM) + 3;
+        ty = lines(g, teaches(cap, t), tx, ty, tw, 3, TEXT) + 3;
+        if (no != null) return;
+        if (!open) ty = lines(g, Bonds.passed(cap, t) ? Bonds.hint(this.minecraft.player, cap, t) : tr("contact.asks", t.trialText()), tx, ty, tw, 3, GOLD) + 3;
         for (BondState.Daily what : BondState.Daily.values()) {
-            boolean left = Bonds.left(this.minecraft.player, cap, t, what);
+            boolean able = what != BondState.Daily.LESSON || t.lesson.isWithin(cap), left = able && Bonds.left(this.minecraft.player, cap, t, what);
             Component text = tr("contact.today." + what.name().toLowerCase(java.util.Locale.ROOT));
-            g.drawString(this.font, left ? "•" : "✔", tx, ty, left ? GOLD : GOOD, false);
+            g.drawString(this.font, !able ? "✘" : left ? "•" : "✔", tx, ty, !able ? BAD : left ? GOLD : GOOD, false);
             g.drawString(this.font, text, tx + 9, ty, left ? TEXT : DIM, false);
             tx += this.font.width(text) + 15;
         }

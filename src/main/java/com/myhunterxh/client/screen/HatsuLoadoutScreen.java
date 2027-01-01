@@ -216,7 +216,7 @@ public class HatsuLoadoutScreen extends PickScreen {
         boolean has = level >= perk;
         NenUI.fitText(g, this.font, has ? HatsuMastery.perk(perk) : Component.translatable("mastery.myhunterxh.next", perk, HatsuMastery.perk(perk)), x, my - 12, w, has ? GOOD : DIM);
         g.drawString(this.font, Component.translatable("screen.myhunterxh.hatsu_loadout.mastery", level), x, my, DIM, false);
-        String left = next < 0 ? "✔" : uses + " / " + next;
+        Component left = next < 0 ? Component.literal("✔") : Component.translatable("screen.myhunterxh.hatsu_loadout.uses", uses, next);
         g.drawString(this.font, left, x + w - this.font.width(left), my, DIM, false);
         bar(g, x, my + 11, w, 4, next < 0 ? 1 : uses / (float) next, GOLD);
     }

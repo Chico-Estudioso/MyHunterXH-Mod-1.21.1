@@ -11,6 +11,7 @@ import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.happening.Talk;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas;
 import com.myhunterxh.hatsu.umbrella.HatsuUpgrades;
 import com.myhunterxh.nen.HunterRank;
@@ -958,7 +959,7 @@ public final class NenCommand {
         for (HatsuUmbrellas.Umbrella u : HatsuUmbrellas.forType(cap.getNenType())) {
             cap.addCompletedTrust(u.mentorId()); // confianza ganada (para probar el botón del mentor)
             cap.unlockUmbrella(u.id());
-            cap.learnHatsu(u.rootTechniqueId());
+            Loadout.learn(cap, u.rootTechniqueId());
             cap.addMentorContact(u.mentorId());
             cap.addMentorLoyalty(u.mentorId(), 40);
             for (int i = 0; i < 30; i++) cap.incrementAbilityUsage(u.rootTechniqueId());
@@ -1073,7 +1074,7 @@ public final class NenCommand {
         if (player == null) return 0;
         INenCapability cap = NenCapabilityProvider.get(player);
         NenType type = cap.getNenType();
-        source.sendSuccess(() -> Component.literal("§6Paraguas de Hatsu para tu tipo (§e"
+        source.sendSuccess(() -> Component.literal("§6Ramas de Hatsu para tu tipo (§e"
                 + type.name() + "§6):"), false);
         source.sendSuccess(() -> Component.literal("§7Puntos de habilidad: §b"
                 + HatsuUpgrades.pointsAvailable(cap) + "§7/" + HatsuUpgrades.pointsTotal(cap)
@@ -1102,15 +1103,15 @@ public final class NenCommand {
         if (player == null) return 0;
         HatsuUmbrellas.Umbrella u = HatsuUmbrellas.byId(umbrellaId);
         if (u == null) {
-            source.sendFailure(Component.literal("§cParaguas desconocido: " + umbrellaId));
+            source.sendFailure(Component.literal("§cRama desconocida: " + umbrellaId));
             return 0;
         }
         INenCapability cap = NenCapabilityProvider.get(player);
         cap.unlockUmbrella(u.id());
-        cap.learnHatsu(u.rootTechniqueId());
+        Loadout.learn(cap, u.rootTechniqueId());
         cap.addMentorContact(u.mentorId());
         NenCapabilityProvider.sync(player);
-        source.sendSuccess(() -> Component.literal("§aDesbloqueado paraguas §b" + u.display()
+        source.sendSuccess(() -> Component.literal("§aRama abierta: §b" + u.display()
                 + " §a(raíz: " + u.rootTechniqueId() + ")"), true);
         return 1;
     }
@@ -1124,7 +1125,7 @@ public final class NenCommand {
             return 0;
         }
         INenCapability cap = NenCapabilityProvider.get(player);
-        cap.learnHatsu(techniqueId);
+        Loadout.learn(cap, techniqueId);
         NenCapabilityProvider.sync(player);
         source.sendSuccess(() -> Component.literal("§aAprendida (debug): §f" + techniqueId), true);
         return 1;
@@ -1162,7 +1163,7 @@ public final class NenCommand {
         for (HatsuTechnique t : HatsuRegistry.all()) {
             if (t instanceof com.myhunterxh.race.birth.BirthHatsu) continue; // ese solo lo da la raza
             if (!cap.hasLearnedHatsu(t.id())) n++;
-            cap.learnHatsu(t.id());
+            cap.learnHatsu(t.id()); // todas a la vez no caben: la barra se queda como estaba
         }
         for (HatsuUmbrellas.Umbrella u : HatsuUmbrellas.all()) {
             cap.unlockUmbrella(u.id());
@@ -1175,7 +1176,7 @@ public final class NenCommand {
         NenCapabilityProvider.sync(player);
         final int learned = n;
         source.sendSuccess(() -> Component.literal("§aAprendidas TODAS las técnicas (§f" + learned
-                + " nuevas§a) y desbloqueados todos los paraguas."), true);
+                + " nuevas§a) y abiertas todas las ramas."), true);
         return 1;
     }
 

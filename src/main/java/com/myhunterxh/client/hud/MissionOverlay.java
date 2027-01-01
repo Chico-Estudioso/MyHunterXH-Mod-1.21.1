@@ -2,15 +2,21 @@ package com.myhunterxh.client.hud;
 
 import com.myhunterxh.client.ClientMissions;
 import com.myhunterxh.client.ClientNenData;
+import com.myhunterxh.client.NenCombatBar;
 import com.myhunterxh.client.party.ClientParty;
 import com.myhunterxh.client.screen.ContractScreen;
 import com.myhunterxh.client.speech.SpeechOverlay;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.common.config.MissionSide;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.Loadout;
+import com.myhunterxh.hatsu.custom.HatsuLookup;
 import com.myhunterxh.heist.Heists;
 import com.myhunterxh.lost.Lost;
 import com.myhunterxh.lost.LostState;
+import com.myhunterxh.mentor.Learning;
+import com.myhunterxh.mentor.NextTechnique;
 import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.mission.Missions;
 import com.myhunterxh.nen.HunterRank;
@@ -159,19 +165,35 @@ public final class MissionOverlay implements LayeredDraw.Layer {
         if (first && FirstStep.current(cap) == FirstStep.EXAMINADOR) {
             for (ExamKit.Row r : ExamKit.of(mc.player)) rows.add(new Row(r.what(), r.amount(), r.isMet()));
         }
+        if (first && FirstStep.isAt(cap, FirstStep.Stage.CAST)) keys(cap, rows);
         if (job != null) rows.add(new Row(job, amount, have >= need));
         if (!first) return new View(story.color(), Component.literal(story.title()), "", null, "",
                 mc.font.getSplitter().splitLines(Component.literal(story.text()), W - 14, Style.EMPTY), rows);
         FirstStep now = FirstStep.current(cap);
-        return new View(StoryGuide.EXAM, tr("first"), now.ordinal() + 1 + "/" + FirstStep.values().length, now.title(),
-                now.need() > 1 ? now.have(cap) + "/" + now.need() : "", List.of(), rows);
+        return new View(StoryGuide.EXAM, tr("first"), now.ordinal() + 1 + "/" + FirstStep.values().length, now.title(cap),
+                now.need(cap) > 1 ? now.have(cap) + "/" + now.need(cap) : "", List.of(), rows);
     }
 
-    /** La que ha elegido: la próxima estrella, con lo que pide; de las demás, qué hay que hacer. */
+    /** Con qué teclas sale su primer Hatsu: la de la barra, que se marca al sacarla, y la de su ranura. */
+    private static void keys(INenCapability cap, List<Row> rows) {
+        String id = FirstStep.ready(cap);
+        HatsuTechnique tech = HatsuLookup.resolve(cap, id);
+        int slot = Loadout.slot(cap, id);
+        if (tech == null) return;
+        if (slot < 0) rows.add(new Row(tr("first.hatsu.key.equip"), Loadout.equipKey().getString(), false));
+        else {
+            rows.add(new Row(tr("first.hatsu.key.bar"), Loadout.barKey().getString(), NenCombatBar.isActive()));
+            rows.add(new Row(Component.translatable(tech.nameKey()), Loadout.key(slot).getString(), false));
+        }
+    }
+
+    /** La que ha elegido: la próxima estrella y la próxima técnica, con lo que piden; de las demás, qué hay que hacer. */
     private static View followed(Minecraft mc, INenCapability cap, MissionLog.Entry e, @Nullable Row job) {
         List<Row> rows = new ArrayList<>();
         HunterRank trial = e.kind() == MissionLog.Kind.STAR ? StarTrials.next(cap) : null;
         if (trial != null) for (StarTrials.Task t : StarTrials.tasks(cap, trial)) rows.add(new Row(t.goal().what(), t.goal().amount(), t.goal().met()));
+        NextTechnique goal = e.kind() == MissionLog.Kind.TECHNIQUE ? NextTechnique.of(cap) : null;
+        if (goal != null && goal.node() != null) for (Learning.Need need : Learning.needs(mc.player, cap, goal.branch(), goal.node())) rows.add(new Row(need.what(), need.amount(), need.met()));
         if (job != null) rows.add(job);
         return new View(e.color(), e.title(), e.amount(), null, "", mc.font.getSplitter().splitLines(e.text(), W - 14, Style.EMPTY), rows);
     }
@@ -180,7 +202,7 @@ public final class MissionOverlay implements LayeredDraw.Layer {
     private static void cheer(Minecraft mc, INenCapability cap) {
         FirstStep now = FirstStep.isOver(cap) ? null : FirstStep.current(cap);
         if (last != null && now != null && now.ordinal() > last.ordinal() && cap.getStoryStage() >= 1) {
-            cheered = last.title();
+            cheered = last.title(cap);
             cheeredAt = Util.getMillis();
             mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.EXPERIENCE_ORB_PICKUP, 1.2F, 0.35F));
         }
