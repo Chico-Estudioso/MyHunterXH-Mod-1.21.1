@@ -14,10 +14,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
 
 /**
  * Llamar a Netero. Primero te encarga el arco de las mafias. Después abre cada rango de instructores: te presenta al primero del
- * siguiente cuando alguno del anterior te tiene por discípulo.
+ * siguiente cuando alguno del anterior te tiene confianza. Y mientras quede alguien por conocer, cada persona nueva que te la tenga
+ * vale otro número.
  */
 public final class NeteroStory {
 
@@ -41,32 +44,47 @@ public final class NeteroStory {
             sp.sendSystemMessage(Component.translatable("phone.myhunterxh.new_contact", PhoneContacts.Contact.CORREDOR.label()));
             return;
         }
-        for (MentorRank rank : MentorRank.values()) {
-            if (Bonds.known(cap, rank).anyMatch(t -> t.gate != Teacher.Gate.BOSS)) continue; // ya tiene por dónde empezar
-            Component name = Component.translatable(rank.getTranslationKey());
-            if (!rank.canTrain(cap.getHunterRank())) {
-                say(sp, "rank", name, rank.getMinHunterRank().getDisplayName());
-                return;
-            }
-            if (rank != MentorRank.PRINCIPIANTE) {
-                MentorRank before = MentorRank.values()[rank.ordinal() - 1];
-                if (Bonds.known(cap, before).noneMatch(t -> Bonds.is(cap, t, Bonds.Level.DISCIPULO))) {
-                    int best = Bonds.known(cap, before).mapToInt(t -> Bonds.points(cap, t)).max().orElse(0);
-                    say(sp, "bond", Bonds.Level.DISCIPULO.label(), best, Bonds.Level.DISCIPULO.need());
-                    return;
-                }
-            }
-            Teacher t = Bonds.next(cap, rank);
-            if (t == null) continue;
+        introduce(sp, cap);
+    }
+
+    /** Abre el rango que toca o, si aún no se puede, da otro número por cada persona que le tenga confianza. «Ya no queda nadie» solo se dice cuando es verdad. */
+    private static void introduce(ServerPlayer sp, INenCapability cap) {
+        HunterRank star = cap.getHunterRank();
+        MentorRank closed = Arrays.stream(MentorRank.values()).filter(r -> Bonds.known(cap, r).noneMatch(t -> t.gate != Teacher.Gate.BOSS)).findFirst().orElse(null);
+        MentorRank before = closed == null || closed == MentorRank.PRINCIPIANTE ? null : MentorRank.values()[closed.ordinal() - 1];
+        if (closed != null && closed.canTrain(star) && (before == null || Bonds.known(cap, before).anyMatch(t -> Bonds.is(cap, t, Bonds.Level.DISCIPULO)))) {
+            Teacher opener = before == null ? null : Bonds.voucher(cap, before);
+            if (opener != null) cap.bonds().vouch(opener);
             // Si quien más sabe de su tipo está en la isla, que lo sepa: es la razón de que le presente a otro.
-            Arrays.stream(Teacher.values()).filter(o -> o.rank() == rank && o.type() == cap.getNenType() && o.gate == Teacher.Gate.BOSS
+            Arrays.stream(Teacher.values()).filter(o -> o.rank() == closed && o.type() == cap.getNenType() && o.gate == Teacher.Gate.BOSS
                     && !Bonds.knows(cap, o)).findFirst().ifPresent(o -> say(sp, "on_island"));
-            say(sp, "present", t.display(), t.where());
-            Bonds.meet(sp, cap, t);
-            NenCapabilityProvider.sync(sp);
+            present(sp, cap, Bonds.next(cap, closed));
             return;
         }
-        say(sp, "all");
+        Teacher voucher = Bonds.voucher(cap, null), more = voucher == null ? null : Bonds.another(cap, voucher.rank());
+        if (more != null) {
+            cap.bonds().vouch(voucher);
+            say(sp, "vouched", voucher.display());
+            present(sp, cap, more);
+            return;
+        }
+        List<Teacher> left = Bonds.strangers(cap).toList();
+        if (left.isEmpty()) {
+            say(sp, "all");
+            return;
+        }
+        if (left.stream().anyMatch(t -> t.rank().canTrain(star))) {
+            Arrays.stream(Teacher.values()).filter(t -> Bonds.knows(cap, t) && !Bonds.is(cap, t, Bonds.Level.DISCIPULO)).max(Comparator.comparingInt(t -> Bonds.points(cap, t)))
+                    .ifPresent(t -> say(sp, "bond", Bonds.Level.DISCIPULO.label(), t.display(), Bonds.points(cap, t), Bonds.Level.DISCIPULO.need()));
+        }
+        left.stream().map(Teacher::rank).filter(r -> !r.canTrain(star)).min(Comparator.naturalOrder())
+                .ifPresent(r -> say(sp, "rank", Component.translatable(r.getTranslationKey()), r.getMinHunterRank().getDisplayName()));
+    }
+
+    private static void present(ServerPlayer sp, INenCapability cap, Teacher t) {
+        say(sp, "present", t.display(), t.where());
+        Bonds.meet(sp, cap, t);
+        NenCapabilityProvider.sync(sp);
     }
 
     private static void say(ServerPlayer sp, String key, Object... args) {

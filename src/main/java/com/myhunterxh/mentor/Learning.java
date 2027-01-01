@@ -5,6 +5,7 @@ import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas;
 import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas.Node;
@@ -24,6 +25,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Lo que hace falta para aprender una técnica. Es el <b>único sitio</b> que lo dice: el servidor lo comprueba y las pantallas lo
@@ -58,7 +60,11 @@ public final class Learning {
         }
         if (node.isRoot()) return out;
         if (!cap.isHatsuTreeUnlocked()) out.add(new Need(tr("tree"), "", false));
-        if (!tech.rank().canTrain(cap.getHunterRank())) out.add(new Need(tr("rank", tech.rank().getMinHunterRank().getDisplayName()), "", false));
+        if (!tech.rank().canTrain(cap.getHunterRank())) {
+            // Una técnica puede ser más difícil que su rama: se dice, que si no parece un fallo.
+            String key = tech.rank() == u.rank() ? "rank" : "rank." + tech.rank().name().toLowerCase(Locale.ROOT);
+            out.add(new Need(tr(key, tech.rank().getMinHunterRank().getDisplayName()), "", false));
+        }
         NenConfig cfg = NenConfig.COMMON;
         HatsuTechnique before = HatsuRegistry.get(node.parentTechniqueId());
         Component name = before == null ? Component.empty() : Component.translatable(before.nameKey());
@@ -104,9 +110,11 @@ public final class Learning {
         if (!canOpen(p, cap, t)) return;
         Umbrella u = t.umbrella();
         cap.unlockUmbrella(u.id());
-        cap.learnHatsu(u.rootTechniqueId());
+        Loadout.learn(cap, u.rootTechniqueId());
         Bonds.meet(p, cap, t);
         NenCapabilityProvider.sync(p);
+        HatsuTechnique first = HatsuRegistry.get(u.rootTechniqueId());
+        if (first != null) Loadout.tell(p, cap, first);
         Tutorial.once(p, "first_hatsu", "tutorial.myhunterxh.first_hatsu");
         PacketDistributor.sendToPlayer(p, new EpicUnlockPacket(u.id(), t.type().getColor()));
     }
@@ -126,12 +134,12 @@ public final class Learning {
             if (needsStatue(cap, node)) take(p, Essences.statue(tech.type(), tech.rank()), 1);
             cap.consumeAura(tech.trainingCost(), false);
         }
-        cap.learnHatsu(techniqueId);
+        Loadout.learn(cap, techniqueId);
         Teacher t = Teacher.byId(u.mentorId());
         if (t != null) Bonds.add(p, cap, t, NenConfig.COMMON.bondBranch.get());
         NenCapabilityProvider.sync(p);
         p.level().playSound(null, p.blockPosition(), ModSounds.vanilla("item.totem.use"), SoundSource.PLAYERS, 0.7F, 1.3F);
-        p.displayClientMessage(Component.translatable("mentor.myhunterxh.learned", Component.translatable(tech.nameKey())), false);
+        Loadout.tell(p, cap, tech);
     }
 
     private static void take(ServerPlayer p, Item item, int count) {

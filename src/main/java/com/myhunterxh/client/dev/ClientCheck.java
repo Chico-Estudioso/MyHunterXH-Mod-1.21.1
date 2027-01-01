@@ -191,6 +191,7 @@ import com.myhunterxh.exam.QuestionBank;
 import com.myhunterxh.hatsu.CastFocus;
 import com.myhunterxh.hatsu.HatsuCastMode;
 import com.myhunterxh.hatsu.HatsuRegistry;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.clash.Clashes;
 import com.myhunterxh.hatsu.custom.Counterpart;
 import com.myhunterxh.hatsu.custom.CustomEffect;
@@ -3575,14 +3576,23 @@ public final class ClientCheck {
         }));
         then(6, () -> { });
         screen(mc, "examinador-listo", ExamBriefScreen::new);
-        // Ya con Nen y un encargo a medias, y después en los arcos siguientes, donde la línea es más larga.
+        // Con su primer Hatsu recién aprendido: las teclas con las que sale.
         then(1, () -> server(p -> {
             INenCapability cap = NenCapabilityProvider.get(p);
             Compass.forget(p);
             cap.setExamCompleted(true);
             cap.setNenUnlocked(true);
             cap.setNenType(NenType.EMITTER);
-            cap.learnHatsu("nen_ball");
+            Loadout.learn(cap, "nen_ball");
+            NenCapabilityProvider.sync(p);
+        }));
+        then(30, ClientSpeech::clear);
+        then(6, () -> photo(mc, "misiones-panel-hatsu"));
+        screen(mc, "misiones-hatsu", () -> phone().tab(3));
+        // Ya con un encargo a medias, y después en los arcos siguientes, donde la línea es más larga.
+        then(1, () -> server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            cap.incrementAbilityUsage("nen_ball");
             cap.setMissionsCompleted(1);
             NenProgression.recalculate(cap);
             HunterContracts.accept(p, HunterContracts.Category.MASS);

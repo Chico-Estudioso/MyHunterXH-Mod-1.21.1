@@ -1,6 +1,7 @@
 package com.myhunterxh.network;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.custom.CustomHatsuData;
 import com.myhunterxh.hatsu.custom.HatsuDraft;
 import com.myhunterxh.hatsu.custom.Craft;
@@ -49,7 +50,7 @@ public record SaveCustomHatsuPacket(int slot, String code) implements CustomPack
             }
             String id = HatsuLookup.slotId(payload.slot);
             cap.setCustomHatsu(id, data);
-            cap.learnHatsu(id);
+            Loadout.learn(cap, id);
             NenCapabilityProvider.sync(player);
             player.displayClientMessage(Component.translatable("hatsu.myhunterxh.custom.saved",
                     Component.literal(data.name())), true);

@@ -1850,11 +1850,11 @@ public final class NenConfig {
         bondGift = ints(b, "gift", "Vinculo por regalar oro, esmeralda, diamante y netherita.", 0, 100, 1, 2, 3, 6);
         bondFavourite = b.comment("Vinculo por regalarle lo que mas le gusta.").defineInRange("gift_favourite", 5, 0, 100);
         bondSilk = b.comment("Vinculo por regalarle una seda de su tipo.").defineInRange("gift_silk", 4, 0, 100);
-        bondTrial = b.comment("Vinculo por pasar su prueba.").defineInRange("trial", 10, 0, 100);
+        bondTrial = b.comment("Vinculo por pasar su prueba.").defineInRange("trial", 11, 0, 100);
         bondBranch = b.comment("Vinculo por aprender una rama suya.").defineInRange("branch", 5, 0, 100);
         branchBond = b.comment("Vinculo que pide cada rama, por su profundidad.").defineInRange("branch_need", 15, 0, 100);
         branchUses = b.comment("Usos de la tecnica anterior que pide cada rama, por su profundidad.").defineInRange("branch_uses", 20, 0, 100000);
-        trialPrice = b.comment("Jenny que cobra Illumi por su prueba.").defineInRange("trial_price", 5000, 0, 100000000);
+        trialPrice = b.comment("Jenny que cobra Illumi por su prueba.").defineInRange("trial_price", 2000, 0, 100000000);
         b.push("lesson");
         lessonSeconds = b.comment("Lo que dura una leccion.").defineInRange("seconds", 30, 5, 600);
         lessonXp = doubles(b, "xp", "Parte de la experiencia que pide tu nivel, por marca.", 0.03, 0.05, 0.08);

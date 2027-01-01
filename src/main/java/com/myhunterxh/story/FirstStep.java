@@ -2,8 +2,12 @@ package com.myhunterxh.story;
 
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.exam.ExamPhase;
+import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.MentorRank;
+import com.myhunterxh.hatsu.custom.HatsuLookup;
 import com.myhunterxh.mentor.Bonds;
+import com.myhunterxh.mentor.Learning;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.NenType;
@@ -14,6 +18,8 @@ import com.myhunterxh.story.underworld.UnderworldChapter;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Comparator;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -32,7 +38,7 @@ public enum FirstStep {
         if (cap.getNenType() == NenType.UNKNOWN) return COPA;
         // Quien ya conoce a Netero no vuelve atrás, aunque le falte algo de antes.
         if (cap.getStoryStage() >= NenConfig.COMMON.phoneNeteroStoryStage.get()) return cap.getHunterRank().ordinal() < HunterRank.STAR_1.ordinal() ? ESTRELLA : NETERO;
-        if (Births.learned(cap) == 0) return HATSU;
+        if (!hasCast(cap)) return HATSU;
         if (cap.getMissionsCompleted() == 0) return ENCARGO;
         return cap.getHunterLevel() < GonStory.neteroReadyLevel() ? NIVEL : GON;
     }
@@ -41,19 +47,91 @@ public enum FirstStep {
 
     public String id() { return name().toLowerCase(Locale.ROOT); }
 
-    public Component title() { return this == NIVEL ? tr(id(), GonStory.neteroReadyLevel()) : tr(id()); }
-
-    public Component text(INenCapability cap) {
-        Teacher t = this == HATSU ? teacher(cap) : null;
-        return t == null ? tr(id() + ".text") : tr(id() + ".teacher", t.display());
+    public Component title(INenCapability cap) {
+        if (this == NIVEL) return tr(id(), GonStory.neteroReadyLevel());
+        if (this != HATSU || isDone(cap)) return tr(id());
+        Teacher t = teacher(cap);
+        return switch (Stage.of(cap)) {
+            case CAST -> tr("hatsu.cast");
+            case SAVE -> tr("hatsu.save", t.display());
+            default -> tr(id());
+        };
     }
 
-    /** Quien puede enseñarle ya su primer Hatsu, o null si aún no conoce a nadie. */
-    public static @Nullable Teacher teacher(INenCapability cap) { return Bonds.known(cap, MentorRank.PRINCIPIANTE).findFirst().orElse(null); }
+    public Component text(INenCapability cap) {
+        if (this != HATSU || isDone(cap)) return tr(id() + ".text");
+        Teacher t = teacher(cap);
+        return switch (Stage.of(cap)) {
+            case NOBODY -> tr("hatsu.text");
+            case TRIAL -> tr("hatsu.teacher", t.display());
+            case SAVE -> tr("hatsu.save.text", t.display(), price());
+            case PAY -> tr("hatsu.pay", t.display(), price());
+            case OPEN -> tr("hatsu.open", t.display());
+            case CAST -> cast(cap);
+        };
+    }
+
+    /** Con qué teclas sale el que ya sabe, o con cuál se pone en la barra si lo ha quitado. */
+    private static Component cast(INenCapability cap) {
+        String id = ready(cap);
+        HatsuTechnique tech = HatsuLookup.resolve(cap, id);
+        Component name = tech == null ? tr("hatsu.yours") : Component.translatable(tech.nameKey());
+        int slot = Loadout.slot(cap, id);
+        return slot < 0 ? tr("hatsu.cast.equip", name, Loadout.equipKey()) : tr("hatsu.cast.text", Loadout.barKey(), Loadout.key(slot), name);
+    }
+
+    // ── El primer Hatsu ───────────────────────────────────────────────────────
+
+    /** Por dónde va el primer Hatsu: es la misión con más pasos, y cada uno dice el suyo. */
+    public enum Stage {
+        /** No conoce a nadie que enseñe. */
+        NOBODY,
+        /** Le falta la prueba. */
+        TRIAL,
+        /** Quien le ha tocado cobra, y no le llega. */
+        SAVE,
+        /** Ya tiene lo que cobra. */
+        PAY,
+        /** Prueba pasada: falta hablar otra vez para que abra la rama. */
+        OPEN,
+        /** Ya lo sabe: falta lanzarlo. */
+        CAST;
+
+        public static Stage of(INenCapability cap) {
+            if (Births.learned(cap) > 0) return CAST;
+            Teacher t = teacher(cap);
+            if (t == null) return NOBODY;
+            if (Bonds.passed(cap, t)) return OPEN;
+            return t.trial != Teacher.Trial.PAY ? TRIAL : cap.getJenny() < Bonds.price() ? SAVE : PAY;
+        }
+    }
+
+    /** ¿Ha lanzado ya algo de lo que le han enseñado? */
+    private static boolean hasCast(INenCapability cap) { return Births.taught(cap).stream().anyMatch(id -> cap.getAbilityUsage(id) > 0); }
+
+    /** El que puede lanzar: mejor uno que ya esté en la barra. */
+    public static String ready(INenCapability cap) {
+        List<String> own = Births.taught(cap);
+        return cap.getEquippedHatsus().stream().filter(own::contains).findFirst().orElse(own.isEmpty() ? "" : own.getFirst());
+    }
+
+    private static String price() { return String.format("%,d", Bonds.price()); }
+
+    /**
+     * Quien puede enseñarle ya su primer Hatsu, o null si aún no conoce a nadie: con quien ya haya pasado la prueba o, si no, el más cercano a su tipo.
+     * Quien es de su tipo opuesto no cuenta: hasta mucho más adelante no le enseña nada.
+     */
+    public static @Nullable Teacher teacher(INenCapability cap) {
+        return Bonds.known(cap, MentorRank.PRINCIPIANTE).filter(t -> !Learning.isTooFar(cap, t)).min(Comparator.comparingInt(t -> Bonds.passed(cap, t) ? -1 : cap.getNenType().hexDistance(t.type()))).orElse(null);
+    }
+
+    /** ¿Anda con su primer Hatsu y va justo por ahí? */
+    public static boolean isAt(INenCapability cap, Stage stage) { return !isOver(cap) && current(cap) == HATSU && Stage.of(cap) == stage; }
 
     /** Cuánto hace falta. Con uno, o se ha hecho o no: no se cuenta. */
-    public int need() {
+    public int need(INenCapability cap) {
         return switch (this) {
+            case HATSU -> !isDone(cap) && Stage.of(cap) == Stage.SAVE ? Bonds.price() : 1;
             case EXAMEN -> ExamPhase.FINAL.getIndex();
             case NIVEL -> GonStory.neteroReadyLevel();
             case ESTRELLA -> HunterRank.STAR_1.getXpThreshold();
@@ -62,8 +140,9 @@ public enum FirstStep {
     }
 
     public int have(INenCapability cap) {
-        if (isDone(cap)) return need();
-        return Math.min(need(), switch (this) {
+        if (isDone(cap)) return need(cap);
+        return Math.min(need(cap), switch (this) {
+            case HATSU -> Stage.of(cap) == Stage.SAVE ? cap.getJenny() : 0;
             case EXAMEN -> Math.max(0, cap.getExamPhase() - 1); // la fase en la que está todavía no la ha pasado
             case NIVEL -> cap.getHunterLevel();
             case ESTRELLA -> cap.getHunterXP();

@@ -190,6 +190,12 @@ Diseño: [`DISENO-INSTRUCTORES.md`](DISENO-INSTRUCTORES.md).
 | I4 | Seis lecciones | 🔀 | #309 |
 | I5 | Teléfono: llamadas, agenda y GPS | 🔀 | #309 |
 | I6 | Coliseo con luchadores propios | 🔀 | #309 |
+| IN-1 | El primer Hatsu, recién salido del Examen: Kurapika con aura encendida y apagada, e Illumi a 2.000 Jenny con la cuenta en la misión | 🔀 | #PRIN1 |
+| IN-2 | Lo aprendido se pone solo en la barra, y la misión acaba al lanzarlo | 🔀 | #PRIN1 |
+| IN-3 | La Vena deja elegir entre los Hatsus de tu tipo que nadie enseña | 🔀 | #PRIN1 |
+| IN-4 | Netero presenta a alguien más por cada Confianza nueva, y nadie se queda sin salida | 🔀 | #PRIN1 |
+| IN-5 | Textos: «instructor», «rama» y «Méritos» | 🔀 | #PRIN1 |
+| IN-6 | La CI juega las seis primeras lecciones con alguien de nivel 1, y mira que todo Hatsu se pueda aprender | 🔀 | #PRIN1 |
 
 ### Bloque 12 — Tu clan
 
@@ -1029,10 +1035,24 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T458 | Preparar el sitio | #353 | 🔀 | `/hxh expediente oscos cebo`, de noche y con antorchas. ¿Se siente que está en tu terreno? |
 | T459 | Lo que cuesta cada uno | #353 | 🔀 | Los siete, a tu nivel. ¿Se nota la diferencia entre saber la regla y no saberla? |
 | T460 | «¿Qué me falta?» | #353 | 🔀 | Tarjeta, Comparar, contra quien te gane. ¿Te sirve? ¿Falta algo que mirar? |
+| T471 | Kurapika el primer día | #PRIN1 | 🔀 | Conjurador recién salido del Examen. ¿Se entiende que pide encender y apagar el aura? ¿Cuesta el oro? |
+| T472 | Illumi y sus 2.000 Jenny | #PRIN1 | 🔀 | Manipulador recién salido del Examen. ¿Queda claro que hay que hacer encargos, y se hace corto? |
+| T473 | Lanzar el primero | #PRIN1 | 🔀 | Aprende uno. ¿Está en la barra? ¿Dice el panel qué teclas pulsar, también si las has cambiado? |
+| T474 | El premio de La Vena | #PRIN1 | 🔀 | Transmutador o Emisor, al acabar La Vena. ¿Se entiende lo que eliges? ¿Apetecen? |
+| T475 | Netero sigue presentando | #PRIN1 | 🔀 | Llega a Confianza con alguien y llámale. ¿Te presenta a otra persona? ¿Se entiende por qué? |
+| T476 | Méritos | #PRIN1 | 🔀 | Un encargo de élite. ¿Se distingue del Fragmento de Estrella? |
 
 ---
 
 ## Diario
+
+### 2026-12-31 — Los instructores, desde el primer día (#PRIN1)
+
+- **Pedido por el autor:** repasar cómo se aprenden los Hatsus. Leyó el [repaso](REVISION-INSTRUCTORES.md) y dijo que se arreglara todo, en dos PR. Este es el de los fallos.
+- **Hecho:** los dos tipos que tropezaban en el primer paso ya no tropiezan; lo que aprendes sale en la barra y la misión te dice qué teclas pulsar; La Vena ofrece los Hatsus que no salían nunca; y Netero no se queda sin gente mientras la haya.
+- **Por qué no se había visto:** la CI jugaba las lecciones con alguien de nivel 30 y ★3. Ahora juega las seis primeras con alguien que acaba de aprobar, y Posturas otra vez a nivel 5, 10 y 20.
+- **Decidido al construirlo:** lo de los encargos pasa a llamarse **Méritos**; el objeto se queda con «Fragmento de Estrella». Netero cuenta a cada persona una sola vez. Y si el más cercano a tu tipo vive donde aún no puedes entrar, lo deja para el final.
+- **Sin probar en juego:** T471 a T476.
 
 ### 2026-12-31 — La fase que quitaron (#353)
 

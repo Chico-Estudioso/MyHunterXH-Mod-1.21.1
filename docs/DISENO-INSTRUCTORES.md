@@ -35,7 +35,7 @@ jefes, en su arena. Ya no salen por los biomas: se les conoce en su casa, en un 
 | Rango | Instructor | Cuándo te enseña | Su prueba | Dónde vive |
 |---|---|---|---|---|
 | Principiante | Gon, Killua, Leorio, Kurapika, Pairo | Desde que tienes tipo de Nen. **Gon te pasa el de tu tipo** al llamarle | Una lección suya | Puestos y campos de entrenamiento |
-| Principiante | Illumi | Igual | Pagarle: no hace favores | Igual |
+| Principiante | Illumi | Igual | Pagarle 2.000 Jenny: no hace favores. Gon te lo avisa y la misión lleva la cuenta | Igual |
 | Avanzado | Biscuit, Shizuku, Kortopi | ★2 | Dos lecciones suyas | Biscuit, el dojo |
 | Avanzado | Hisoka | ★2 | Ganarle un duelo | La arena |
 | Avanzado | **Razor, Pouf** | Al vencerlos en Greed Island | Ya la has pasado | No salen de la isla: vienen si los llamas |
@@ -58,7 +58,7 @@ Un número de 0 a 100 por instructor, con cinco nombres.
 | 0 | Sin trato | — |
 | 10 | Trato | Te presenta a un colega de su mismo rango y un tipo vecino. Ya se sabe qué le gusta |
 | 25 | Enseñanza | Te presenta a otro |
-| 50 | Confianza | Sus técnicas te cuestan un 10 % menos de aura. Netero te abre el rango siguiente |
+| 50 | Confianza | **Netero te abre el rango siguiente o te presenta a alguien más.** Sus técnicas te cuestan un 10 % menos de aura |
 | 80 | Amistad | Sus técnicas se recargan un 10 % antes. Puede dar clase en el dojo de tu clan |
 
 | Cómo sube | Cuánto | Límite |
@@ -66,11 +66,22 @@ Un número de 0 a 100 por instructor, con cinco nombres.
 | Lección: bronce, plata, oro | 4 / 6 / 8 | Una al día con cada uno |
 | Duelo ganado o perdido | 5 / 2 | Uno al día con cada uno |
 | Regalo: oro, esmeralda, diamante, netherita | 1 / 2 / 3 / 6. Lo que más le gusta, 5 | Uno al día con cada uno |
-| Pasar su prueba | 10 | Una vez |
+| Pasar su prueba | 11 | Una vez |
 | Aprender una rama suya | 5 | — |
 
 La primera rama pide 15 y la segunda 30, más los usos y los materiales de siempre. Ahora se miran **en un solo sitio**, dé igual desde qué
 pantalla se pida.
+
+### Nadie se queda sin a quién llamar
+
+- **Netero** da un número por cada persona que llega a Confianza contigo, del mismo rango o, si no queda nadie, de otro que tu estrella ya permita. «Ya no me queda nadie» solo lo dice cuando es verdad.
+- **Un instructor sin vecinos** en su rango (Silva, por ejemplo) presenta a quien quede de ese rango.
+- **La Vena** ofrece a elegir los Hatsus de tu tipo que más cuesta aprender, si tu estrella los permite y no los sabes. Si no hay ninguno, otro de tu tipo.
+
+### Aprender y lanzar
+
+Lo que se aprende, venga de donde venga, se pone solo en la primera ranura libre de la barra (`hatsu/Loadout`). Con las ocho llenas se queda en la lista y se dice. La misión del primer Hatsu **acaba al lanzarlo**, y enseña las teclas que tenga
+puestas quien juega.
 
 ### Las lecciones
 
@@ -81,7 +92,7 @@ Medio minuto con el instructor delante. Cada uno enseña lo suyo; lo que ya hab�
 | **Golpes** | Fuerza | Acertarle con el aura encendida. Se aparta cada poco |
 | **Aguante** | Resistencia | No salir del círculo mientras te empuja |
 | **Pilla** | Agilidad | Tocarlo. Cada vez que lo consigues, aparece en otro sitio |
-| **Posturas** | Control | Poner la que pide antes de que se acabe el tiempo |
+| **Posturas** | Control | Poner la que pide antes de que se acabe el tiempo. A quien sabe pocas le pide también encender y apagar el aura, así que se puede hacer desde el primer día |
 | **Descarga** | Aura | Mirar cada marca con el aura encendida hasta que estalle |
 | **Sombras** | Percepción | Cuatro siluetas y una es él. Con Gyo o En se ve cuál |
 | **Lo que no ves** (Hisoka, #322) | Percepción | Esquivar bolas escondidas con [In](DISENO-IN-GYO.md). Con Gyo o En se ven venir |
