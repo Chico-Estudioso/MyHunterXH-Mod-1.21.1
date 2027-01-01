@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Capítulo 7: el taller donde se saca el aura. Mientras quede una máquina en pie, El Sangrador se cura y casi no
+ * Capítulo 7: el taller donde se saca el aura. Mientras quede una máquina en pie, Polo el Carmesí se cura y casi no
  * recibe daño; si se acaba el tiempo con alguna funcionando, se pierde. Cada máquina rota te devuelve aura.
  */
 final class WorkshopEncounter extends UnderworldEncounter {
@@ -48,7 +48,7 @@ final class WorkshopEncounter extends UnderworldEncounter {
             level.setBlockAndUpdate(spot, ModBlocks.AURA_EXTRACTOR.get().defaultBlockState());
             machines.add(spot);
         }
-        sangrador = foe(p, ModWorldNpcs.CARMESI_SANGRADOR.get(), center, "§5El Sangrador");
+        sangrador = foe(p, ModWorldNpcs.CARMESI_SANGRADOR.get(), center, "§5El Polo el Carmesí");
         if (sangrador == null) {
             lose(p, "");
             return;
@@ -70,7 +70,7 @@ final class WorkshopEncounter extends UnderworldEncounter {
         if (fightTicks < 0) return;
         fightTicks++;
         if (machines.isEmpty()) {
-            title("§5El Sangrador");
+            title("§5El Polo el Carmesí");
             if (!sangrador.isAlive()) win(p);
             return;
         }
@@ -98,7 +98,7 @@ final class WorkshopEncounter extends UnderworldEncounter {
                 cap.addAura(cap.getMaxAura() * AURA_BACK);
                 NenCapabilityProvider.sync(each);
                 each.displayClientMessage(Component.literal(machines.isEmpty()
-                        ? "§a¡Todas rotas! El Sangrador se ha quedado sin ayuda"
+                        ? "§a¡Todas rotas! Polo el Carmesí se ha quedado sin ayuda"
                         : "§bEl aura robada vuelve a ti §7· quedan " + machines.size()), true);
             }
         }

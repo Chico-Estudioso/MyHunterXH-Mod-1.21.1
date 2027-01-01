@@ -23,7 +23,7 @@ public enum Teaching {
     SANGRE(Realm.BLANCO),
     /** Tizne tizna lo que se repite. */
     BRASA(Realm.FRAGUAS),
-    /** De Numa se ve el reflejo, y el golpe cae al otro lado. */
+    /** De Caribdis se ve el reflejo, y el golpe cae al otro lado. */
     REFLEJO(Realm.MAR_COLGANTE),
     /** Nana canta, y hay que entrar a tiempo. */
     COMPAS(Realm.TIERRA_VIVA);

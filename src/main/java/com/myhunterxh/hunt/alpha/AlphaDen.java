@@ -130,7 +130,7 @@ public final class AlphaDen extends SavedData {
             den.back.put(alpha.kind().zone, world.getGameTime() + NenConfig.COMMON.alphaBackMinutes.get() * 1200L);
             den.setDirty();
         }
-        // En el Sin Nombre no se aprende nada: solo hay ceniza.
+        // En Lo Olvidado no se aprende nada: solo hay ceniza.
         if (com.myhunterxh.dimension.Nameless.isHere(world) || !(event.getSource().getEntity() instanceof ServerPlayer p)) return;
         INenCapability cap = NenCapabilityProvider.get(p);
         int worth = (int) Math.round(alpha.alphaLevel() * NenConfig.COMMON.alphaXpPerLevel.get()), xp = cap.addHunterXP(worth);

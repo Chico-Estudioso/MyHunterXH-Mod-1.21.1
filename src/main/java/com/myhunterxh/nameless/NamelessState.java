@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Lo que un jugador lleva hecho en el Sin Nombre. Se queda al renacer. */
+/** Lo que un jugador lleva hecho en Lo Olvidado. Se queda al renacer. */
 public final class NamelessState {
 
     /** Cada cuántas honduras hay que cerrar una grieta para que cuenten las siguientes. */

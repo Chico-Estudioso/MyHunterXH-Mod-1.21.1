@@ -14,7 +14,7 @@ public final class Alarm {
 
     /** Lo que acaba de pasar. */
     public enum Turn { NONE,
-        /** Magda se ha puesto a cantar. */
+        /** Magna se ha puesto a cantar. */
         SINGS,
         /** Ha llegado arriba. */
         FULL,
@@ -45,7 +45,7 @@ public final class Alarm {
      * Pasa un rato.
      *
      * @param near   a cuántos bloques está quien lo ve, o negativo si no lo ve nadie
-     * @param sings  si viene Magda
+     * @param sings  si viene Magna
      * @param nobody si lleva el nombre: sube el doble, pero en cuanto lo pierden se olvidan
      */
     public Turn tick(int ticks, double near, boolean sings, boolean nobody) {

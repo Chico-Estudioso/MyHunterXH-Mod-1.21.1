@@ -40,7 +40,7 @@ otro mod las recargas del Hiraishin, las tres etapas del Modo Sabio, el muñeco 
 | **Idiomas** | Quejas de textos a medias | Español e inglés completos, 4.103 textos | Nosotros |
 | **Comprobación** | Arregla lo que avisa su gente | 133 pruebas automáticas, **pero casi sin jugar** | Cada uno en lo suyo |
 
-![Lo que hay hoy en el mod: Hatsus, clan, jefes, túnica, el Continente y el Sin Nombre](img/portada.jpg)
+![Lo que hay hoy en el mod: Hatsus, clan, jefes, túnica, el Continente y Lo Olvidado](img/portada.jpg)
 
 *Fotos del juego hechas por la CI.*
 
@@ -60,7 +60,7 @@ con su camino, 25–40. **Valen para comparar tramos, no para prometer nada.**
 | Tercer acto | Seis distritos y cinco guaridas | 8–12 |
 | Cuarto acto | La Muralla, tres distritos y tres guaridas | 6–9 |
 | **La historia entera** | | **40–60** |
-| Lo demás | Clan grande, el Sin Nombre, cartas, caza completa, Shu | 20–40 |
+| Lo demás | Clan grande, Lo Olvidado, cartas, caza completa, Shu | 20–40 |
 | **Todo** | | **60–100** |
 
 NAMHS, según el informe: 5–15 h al principio, 30–60 h en medio y 180–220 h en total.

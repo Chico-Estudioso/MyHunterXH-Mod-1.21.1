@@ -194,7 +194,7 @@ public final class ModBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(-1.0F, 3600000.0F)
                     .noLootTable().sound(SoundType.AMETHYST).lightLevel(s -> 7));
 
-    /** El corazón de una grieta del Sin Nombre: al tocarla empieza su prueba. */
+    /** El corazón de una grieta de Lo Olvidado: al tocarla empieza su prueba. */
     public static final DeferredBlock<Block> ECHO_RIFT = simple("echo_rift",
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(-1.0F, 3600000.0F)
                     .noLootTable().noOcclusion().sound(SoundType.AMETHYST).lightLevel(s -> 15));

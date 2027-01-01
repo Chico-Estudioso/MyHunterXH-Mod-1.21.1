@@ -567,7 +567,7 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue gpsWaitSeconds;
     public final ModConfigSpec.IntValue gpsSearchRadiusChunks;
 
-    // --- El Sin Nombre ---
+    // --- Lo Olvidado ---
     // Fusión con una bestia de Nen
     public final ModConfigSpec.IntValue fusionSeconds;
     public final ModConfigSpec.IntValue fusionLongSeconds;
@@ -1704,9 +1704,9 @@ public final class NenConfig {
         dossierDoors = b.comment("Siete Puertas: marcas que deja.").defineInRange("doors", 6, 1, 12);
         dossierLeaving = b.comment("Siete Puertas: lo que le llega de un golpe mientras le quede una marca (0-1).").defineInRange("leaving", 0.7, 0.0, 1.0);
         dossierHop = b.comment("Siete Puertas: cada cuantos ticks sale por otra marca.").defineInRange("hop_ticks", 100, 20, 1200);
-        dossierBrothers = b.comment("Los Varela: la vida de cada uno, por la de quien viene solo.").defineInRange("brothers", 0.5, 0.05, 10.0);
-        dossierShared = b.comment("Los Varela: lo que le llega al que esta lejos de un golpe a otro (0-1).").defineInRange("shared", 0.5, 0.0, 1.0);
-        dossierApart = b.comment("Los Varela: a cuantos bloques deja de estar cerca.").defineInRange("apart", 5.0, 1.0, 32.0);
+        dossierBrothers = b.comment("Los Blue: la vida de cada uno, por la de quien viene solo.").defineInRange("brothers", 0.5, 0.05, 10.0);
+        dossierShared = b.comment("Los Blue: lo que le llega al que esta lejos de un golpe a otro (0-1).").defineInRange("shared", 0.5, 0.0, 1.0);
+        dossierApart = b.comment("Los Blue: a cuantos bloques deja de estar cerca.").defineInRange("apart", 5.0, 1.0, 32.0);
         dossierStill = b.comment("La Estatua: lo que llega de un golpe dentro de su circulo (0-1).").defineInRange("still", 0.4, 0.0, 1.0);
         dossierNudge = b.comment("La Estatua: lo que la mueve un golpe a pie, de lo que la mueve uno a la carrera (0-1).").defineInRange("nudge", 0.2, 0.0, 1.0);
         dossierPush = b.comment("La Estatua: lo que la mueve un golpe a la carrera.").defineInRange("push", 0.55, 0.0, 4.0);
@@ -1725,7 +1725,7 @@ public final class NenConfig {
         lostEvery = b.comment("Minutos entre una llamada y la siguiente, si no se pide.").defineInRange("every_minutes", 12, 0, 1440);
         lostPay = b.comment("Lo que paga encontrar a alguien, en encargos de caza.").defineInRange("pay", 0.8, 0.0, 1000.0);
         lostPayGrade = b.comment("Lo que se le suma por cada grado.").defineInRange("pay_per_grade", 0.15, 0.0, 1000.0);
-        lostAided = b.comment("Parte que se cobra si Hugo dice donde esta (0-1).").defineInRange("aided", 0.5, 0.0, 1.0);
+        lostAided = b.comment("Parte que se cobra si Estrada dice donde esta (0-1).").defineInRange("aided", 0.5, 0.0, 1.0);
         lostBattery = b.comment("Segundos que le dura la bateria a quien se queda sin ella.").defineInRange("battery_seconds", 75, 5, 3600);
         lostSee = b.comment("A cuantos bloques se pone en el mundo a quien se ha perdido.").defineInRange("see", 48.0, 8.0, 128.0);
         lostWolves = b.comment("Lobos que le rondan, y uno mas cada dos grados.").defineInRange("wolves", 2, 1, 12);
@@ -1742,11 +1742,11 @@ public final class NenConfig {
         heistRise = b.comment("Lo que sube la alarma por segundo mientras te ven (de 100).").defineInRange("rise", 20.0, 0.0, 1000.0);
         heistClose = b.comment("A menos de estos bloques sube el doble.").defineInRange("close", 6.0, 0.0, 64.0);
         heistFall = b.comment("Lo que baja por segundo cuando te pierden.").defineInRange("fall", 12.0, 0.0, 1000.0);
-        heistSong = b.comment("Magda: segundos que todos miran hacia ella.").defineInRange("song_seconds", 8, 0, 600);
-        heistSongDrop = b.comment("Magda: lo que baja la alarma por debajo de la mitad al ponerse a cantar.").defineInRange("song_drop", 35.0, 0.0, 50.0);
-        heistWait = b.comment("Segundos que espera la banda en el punto. Con Ovidio, el doble.").defineInRange("wait_seconds", 40, 5, 3600);
+        heistSong = b.comment("Magna: segundos que todos miran hacia ella.").defineInRange("song_seconds", 8, 0, 600);
+        heistSongDrop = b.comment("Magna: lo que baja la alarma por debajo de la mitad al ponerse a cantar.").defineInRange("song_drop", 35.0, 0.0, 50.0);
+        heistWait = b.comment("Segundos que espera la banda en el punto. Con Bravinio, el doble.").defineInRange("wait_seconds", 40, 5, 3600);
         heistMeet = b.comment("A cuantos bloques de la puerta esta el punto.").defineInRange("meet", 90.0, 8.0, 400.0);
-        heistMeetMule = b.comment("Lo mismo, con Ovidio.").defineInRange("meet_mule", 50.0, 8.0, 400.0);
+        heistMeetMule = b.comment("Lo mismo, con Bravinio.").defineInRange("meet_mule", 50.0, 8.0, 400.0);
         heistPay = b.comment("Lo que paga un golpe ademas de lo que haya en el cofre, en encargos de caza.").defineInRange("pay", 1.2, 0.0, 1000.0);
         heistPayGrade = b.comment("Lo que se le suma por cada grado.").defineInRange("pay_per_grade", 0.25, 0.0, 1000.0);
         heistQuiet = b.comment("Lo que se multiplica si no ha llegado a sonar la alarma.").defineInRange("quiet", 1.25, 1.0, 100.0);
@@ -2160,9 +2160,9 @@ public final class NenConfig {
                 .defineInRange("workshop_seconds", 120, 10, 3600);
         workshopMachines = b.comment("Capitulo 7: maquinas de extraccion.")
                 .defineInRange("workshop_machines", 4, 1, 8);
-        workshopHeal = b.comment("Capitulo 7: vida que recupera el Sangrador por segundo con maquinas en pie (0-1).")
+        workshopHeal = b.comment("Capitulo 7: vida que recupera Polo el Carmesi por segundo con maquinas en pie (0-1).")
                 .defineInRange("workshop_heal", 0.04, 0.0, 1.0);
-        workshopTaken = b.comment("Capitulo 7: parte del dano que recibe el Sangrador con maquinas en pie.")
+        workshopTaken = b.comment("Capitulo 7: parte del dano que recibe Polo el Carmesi con maquinas en pie.")
                 .defineInRange("workshop_damage_taken", 0.35, 0.0, 10.0);
         auctionDeposit = b.comment("Capitulo 8: fianza para pujar. A cambio, la casa pelea contigo.")
                 .defineInRange("auction_deposit", 1000, 0, 1000000);
@@ -2391,7 +2391,7 @@ public final class NenConfig {
         pressureDamage = b.comment("Vida maxima que quita la presion cada segundo cuando esta llena").defineInRange("pressure_damage", 0.04, 0.0, 1.0);
         pressureAura = b.comment("Aura maxima que quita la presion cada segundo cuando esta llena").defineInRange("pressure_aura", 0.05, 0.0, 1.0);
         sealSeconds = ints(b, "seal_seconds", "Segundos que hay que aguantar junto a un sello, del primer distrito al sexto", 1, 600, 10, 12, 14, 16, 18, 20);
-        trialSeconds = ints(b, "trial_seconds", "Segundos que dura cada guarida: Brion, Hellbell, Ai, Pap, Zobae, Tizne, Numa y Nana", 10, 900, 70, 75, 80, 85, 95, 85, 90, 100);
+        trialSeconds = ints(b, "trial_seconds", "Segundos que dura cada guarida: Brion, Hellbell, Ai, Pap, Zobae, Tizne, Caribdis y Nana", 10, 900, 70, 75, 80, 85, 95, 85, 90, 100);
         trialDamage = doubles(b, "trial_damage", "Vida maxima que quita un golpe entero de cada guarida, antes de tu defensa", 0.30, 0.34, 0.38, 0.42, 0.46, 0.44, 0.46, 0.48);
         crustSeconds = b.comment("Las Fraguas: segundos con la misma postura hasta que la ceniza se hace costra").defineInRange("crust_seconds", 14, 1, 600);
         pulseShare = b.comment("La Tierra Viva: parte de la presion que sube al moverse en un latido, y que baja al quedarse quieto").defineInRange("pulse_share", 0.34, 0.0, 1.0);
@@ -2546,7 +2546,7 @@ public final class NenConfig {
         giantSewnTicks = b.comment("PilarDeath: ticks que te deja cosido al suelo si no haces su postura").defineInRange("sewn_ticks", 30, 0, 200);
         b.pop();
 
-        b.comment("El Sin Nombre: los ecos, la ceniza y la Fila de jefes").push("nameless");
+        b.comment("Lo Olvidado: los ecos, la ceniza y la Fila de jefes").push("nameless");
         namelessRebirths = b.comment("Veces que hay que haber renacido para que el Primero de la Brujula sin Norte.").defineInRange("rebirths", 3, 0, 100);
         namelessLevel = b.comment("Nivel que hace falta para entrar.").defineInRange("min_level", 100, 1, 100);
         echoHealth = b.comment("Vida de un eco corriente en la llegada.").defineInRange("echo_health", 40.0, 1.0, 1000.0);

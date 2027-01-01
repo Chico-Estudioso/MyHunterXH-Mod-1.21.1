@@ -4,7 +4,7 @@ import com.myhunterxh.dimension.continent.ContinentShape.Slab;
 
 /**
  * Un mundo hecho con los suelos del Continente: qué región manda en cada punto, a qué altura está y qué hay encima. Lo cumplen
- * el Continente, que es siempre el mismo, y el Sin Nombre, que cambia con la semilla. Los pinceles sirven para los dos.
+ * el Continente, que es siempre el mismo, y Lo Olvidado, que cambia con la semilla. Los pinceles sirven para los dos.
  */
 public interface Terrain {
 

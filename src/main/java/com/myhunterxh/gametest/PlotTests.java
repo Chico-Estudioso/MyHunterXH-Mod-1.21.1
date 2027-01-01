@@ -137,7 +137,7 @@ public final class PlotTests {
 
         // ── El primer cartel ──────────────────────────────────────────────────
 
-        /** Con prisas, para llegar al fuego sin las tres pistas: Vesna no deja señalar y las cuenta ella. */
+        /** Con prisas, para llegar al fuego sin las tres pistas: Vispen no deja señalar y las cuenta ella. */
         void hunt() {
             Pursuit it = Pursuits.of(p);
             if (it == null) return;
@@ -149,16 +149,16 @@ public final class PlotTests {
                     StoryChoices.answer(p, StoryChoices.openTicket(p), 1);
                 }
                 case "fire/wait" -> {
-                    check(it.teacher() != null && it.teacher().cast() == Cast.VESNA, "Vesna no está junto al fuego");
+                    check(it.teacher() != null && it.teacher().cast() == Cast.VESNA, "Vispen no está junto al fuego");
                     if (b.clues() < 3 && guessed) {
                         int knew = b.clues();
                         p.interactOn(it.teacher(), InteractionHand.MAIN_HAND);
-                        check(b.clues() == knew + 1, "Vesna no cuenta lo que falta: " + b.clues());
+                        check(b.clues() == knew + 1, "Vispen no cuenta lo que falta: " + b.clues());
                         return;
                     }
                     Pursuits.talk(p, it.wanted());
                     StoryChoices.answer(p, StoryChoices.openTicket(p), 0);
-                    check(it.state().equals(guessed ? "fire/fight" : "fire/wait"), guessed ? "Con las tres pistas no se le puede señalar" : "Vesna deja señalar sin saber");
+                    check(it.state().equals(guessed ? "fire/fight" : "fire/wait"), guessed ? "Con las tres pistas no se le puede señalar" : "Vispen deja señalar sin saber");
                     guessed = true;
                 }
                 case "fire/fight", "fire/run" -> it.wanted().setHealth(1);
@@ -186,9 +186,9 @@ public final class PlotTests {
             switch (state().beat()) {
                 case CartelEnBlanco.FIRE -> {
                     stand(0, 4);
-                    check(level.getBlockState(it.mark()).is(Blocks.CAMPFIRE) && it.one(Cast.VESNA).getPosture() == Posture.SIT, "Vesna no está sentada a su fuego");
+                    check(level.getBlockState(it.mark()).is(Blocks.CAMPFIRE) && it.one(Cast.VESNA).getPosture() == Posture.SIT, "Vispen no está sentada a su fuego");
                     hit(it.one(Cast.VESNA), 5000);
-                    check(it.one(Cast.VESNA).getHealth() == it.one(Cast.VESNA).getMaxHealth(), "A Vesna se le puede hacer daño");
+                    check(it.one(Cast.VESNA).getHealth() == it.one(Cast.VESNA).getMaxHealth(), "A Vispen se le puede hacer daño");
                     say(it, Cast.VESNA);
                 }
                 case CartelEnBlanco.CROSS -> {
@@ -218,7 +218,7 @@ public final class PlotTests {
                     stand(0, 4);
                     CastEntity elio = it.one(Cast.ELIO);
                     hit(elio, 5000);
-                    check(elio.getHealth() == elio.getMaxHealth(), "A Elio se le puede pegar");
+                    check(elio.getHealth() == elio.getMaxHealth(), "A Nero se le puede pegar");
                     if (!StoryDialogue.isPlaying(p)) say(it, Cast.ELIO);
                 }
                 case CartelEnBlanco.SHELVES -> defend(it);

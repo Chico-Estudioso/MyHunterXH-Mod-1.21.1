@@ -34,6 +34,7 @@ habilidad nata, cuando el autor apruebe las bestias jugando.
 - **El torneo.** En la plaza se pelea contra cuatro rivales, uno detrás de otro. Cada uno tiene su manera de pelear y se nota mirando. No muere nadie, y quien pierde vuelve al día siguiente.
 - **Los Hatsus de la aldea.** Cada raza tiene un segundo Hatsu: Bandada (humana), Niebla roja (vampiros), Cañón del núcleo (autómatas), Burbuja (agua), Desgarro (lobo) y Dentellada (caníbales). Se enseña una vez, no se pierde al renacer y no cuenta como aprendido. El carnet enseña los dos, y el que te falta dice cómo se consigue.
 - **Tu gente**, la cuarta pestaña del carnet: si has encontrado tu aldea y cómo llevas el torneo.
+- **Nombres nuevos.** El autor ha repasado los de todo el mod y ha cambiado 35: Beyra es ahora Sergon; la Familia Sorède, el Cartel Yevia; el Corredor, el más desconocido; y el Sin Nombre, Lo Olvidado. La lista entera, con cómo se llamaban antes, en [`NOMBRES.md`](docs/NOMBRES.md#7-cómo-se-llamaban-antes). Las partidas guardadas no se enteran.
 - **Todavía no:** la historia que lleva hasta allí, quien enseña el Hatsu, la forma de cada raza y las otras cinco aldeas. Los Hatsus aún no tienen su aspecto.
 - Para probar: `/hxh aldea`, `/hxh aldea umbral`, `/hxh aldea combate <hides|twins|anvil|cloud>` y `/hxh raza aldea`.
 

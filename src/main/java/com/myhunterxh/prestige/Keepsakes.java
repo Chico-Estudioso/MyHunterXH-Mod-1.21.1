@@ -29,7 +29,7 @@ public final class Keepsakes {
         if (!list.getSiblings().isEmpty()) p.sendSystemMessage(Component.translatable("keepsake.myhunterxh.given", list));
     }
 
-    /** Se lo pone o, si ya lo lleva, se lo quita. Vale también para los títulos y auras del Sin Nombre. */
+    /** Se lo pone o, si ya lo lleva, se lo quita. Vale también para los títulos y auras de Lo Olvidado. */
     static void wear(ServerPlayer p, String id) {
         INenCapability cap = NenCapabilityProvider.get(p);
         Keepsake k = Keepsake.byId(id);

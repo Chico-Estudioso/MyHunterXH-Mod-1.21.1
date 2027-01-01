@@ -52,7 +52,7 @@ public final class Expedition {
     private static final double TOUCH = 7;
     /** Viajar también se puede desde el puerto y el santuario de la isla, y hacia el puerto. */
     public static final String HARBOUR = "puerto";
-    /** Desde donde se viaja con la cuerda de nudos de Beyra. */
+    /** Desde donde se viaja con la cuerda de nudos de Sergon. */
     private static final String CORD = "cuerda";
 
     /** Lo que solo importa mientras se está allí. */
@@ -306,7 +306,7 @@ public final class Expedition {
         return true;
     }
 
-    /** Hay una hoja en cada faro, en el campamento, en las hogueras de Beyra y en la guarida de Zobae. */
+    /** Hay una hoja en cada faro, en el campamento, en las hogueras de Sergon y en la guarida de Zobae. */
     public static boolean hasLog(ContinentSite site) {
         return site != null && (isBeacon(site)
                 || site.kind == ContinentSite.Kind.LAIR && site.realm == Realm.BLANCO);

@@ -15,19 +15,19 @@ No cambia ni una frase de la historia: cambia **cómo se cuenta**.
 
 ## Cómo se ve
 
-![Una llamada de Netero, el Corredor, el Primero, un cuaderno, lo que toca ahora y la pestaña Mensajes. Fotos del juego](img/llamadas.jpg)
+![Una llamada de Netero, el Más Desconocido, el Primero, un cuaderno, lo que toca ahora y la pestaña Mensajes. Fotos del juego](img/llamadas.jpg)
 
 - **No para el juego** y no hay que pulsar nada: sigues andando, minando o peleando.
 - **Al llamarte, suena un segundo** y sale quién es. No hace falta descolgar.
 - **Quien habla se mueve**: mira, asiente y gesticula mientras se escribe el texto. Cada voz tiene su tono.
 - **La tecla Intro** completa la frase y pasa a la siguiente. Se cambia en los controles.
 - **Con una pantalla abierta espera**: al cerrarla sigue por donde iba.
-- Quien no tiene cara no la enseña: el Corredor es una sombra, la Voz de la isla son ondas y los diarios, un cuaderno.
+- Quien no tiene cara no la enseña: el Más Desconocido es una sombra, la Voz de la isla son ondas y los diarios, un cuaderno.
 - Las acotaciones («*Se levanta.*») salen en cursiva y sin nadie al lado.
 
 ## Reglas
 
-- **Llama por Teléfono** quien tenga número (Gon, Netero, el Corredor, los Sorède, Kurapika y tus instructores), si ya tienes el Teléfono, hay cobertura y no está a menos de 24 bloques.
+- **Llama por Teléfono** quien tenga número (Gon, Netero, el Más Desconocido, los Yevia, Kurapika y tus instructores), si ya tienes el Teléfono, hay cobertura y no está a menos de 24 bloques.
 - Suena una vez por conversación, no en cada frase.
 - El Teléfono guarda las últimas 60 frases. Se conservan al renacer: son tuyas.
 - El ritmo lo sigue llevando el servidor. Pasar de frase solo adelanta la siguiente.

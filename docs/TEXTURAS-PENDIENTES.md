@@ -6,7 +6,7 @@ sustituir el PNG de la ruta indicada por otro del mismo tamaño.
 ## Corazón Carmesí (skins 64×64, provisionales: recoloreadas de otras del mod)
 - `textures/entity/forzado.png` — Forzado
 - `textures/entity/carmesi_vena.png` — La Vena
-- `textures/entity/carmesi_sangrador.png` — El Sangrador
+- `textures/entity/carmesi_sangrador.png` — Polo el Carmesí
 - `textures/entity/carmesi_arteria.png` y `carmesi_corazon.png` — Arteria y Corazón (hoy, la misma skin)
 
 ## Bloque
@@ -50,9 +50,9 @@ sustituir el PNG de la ruta indicada por otro del mismo tamaño.
 - `textures/item/calamity_breath_brion.png` — Aliento de la Calamidad Brion
 - `textures/item/calamity_breath_hellbell.png` — Aliento de la Calamidad Hellbell
 - `textures/item/calamity_breath_tizne.png` — Aliento de la Calamidad Tizne
-- `textures/item/calamity_breath_numa.png` — Aliento de la Calamidad Numa
+- `textures/item/calamity_breath_numa.png` — Aliento de la Calamidad Caribdis
 - `textures/item/calamity_breath_nana.png` — Aliento de la Calamidad Nana
-- `textures/item/knotted_cord.png` — Cuerda de nudos de Beyra
+- `textures/item/knotted_cord.png` — Cuerda de nudos de Sergon
 
 ## Estatuas de esencia (Mercader Temático) — 18 (tipo × rango)
 - `textures/item/essence_statue_enhancer.png` — Estatua de Esencia de Potenciador

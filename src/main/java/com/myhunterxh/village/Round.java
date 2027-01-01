@@ -1,11 +1,13 @@
 package com.myhunterxh.village;
 
+import com.myhunterxh.dimension.continent.Hollow;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.village.bout.AnvilBout;
 import com.myhunterxh.village.bout.Bout;
 import com.myhunterxh.village.bout.CloudBout;
 import com.myhunterxh.village.bout.HidesBout;
 import com.myhunterxh.village.bout.TwinsBout;
+import net.minecraft.network.chat.Component;
 
 import java.util.Arrays;
 import java.util.List;
@@ -39,6 +41,11 @@ public enum Round {
     public String id() { return name().toLowerCase(Locale.ROOT); }
 
     public static Round byId(String id) { return Arrays.stream(values()).filter(r -> r.id().equals(id)).findFirst().orElse(null); }
+
+    /** Cómo se llama ese combate allí: a quien va en pareja se le nombra por el apellido. */
+    public Component label(Hollow home) {
+        return who.size() > 1 ? Component.translatable("village.myhunterxh.pair." + home.id()) : who.getFirst().who(home, 0).label();
+    }
 
     Bout bout(Bout.Call call) { return make.apply(call); }
 }

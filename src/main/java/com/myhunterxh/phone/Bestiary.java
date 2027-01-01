@@ -105,7 +105,7 @@ public final class Bestiary {
                     "Le abrieron los nodos a la fuerza. Pega fuerte y se consume solo: aguanta y no lo persigas."),
             new Entry("carmesi_vena", "La Vena", Category.AMENAZA, NenType.TRANSMUTER,
                     "Teniente del Corazón Carmesí. Si chisporrotea, date la vuelta: ya la tienes detrás."),
-            new Entry("carmesi_sangrador", "El Sangrador", Category.AMENAZA, NenType.CONJURER,
+            new Entry("carmesi_sangrador", "Polo el Carmesí", Category.AMENAZA, NenType.CONJURER,
                     "Dirige el taller donde se saca el aura. Vale lo que valen sus máquinas."),
             new Entry("soldado_peligroso", "Soldado Peligroso", Category.AMENAZA, NenType.MANIPULATOR,
                     "Mercenario de campamento con instrucción de Nen. Dispara y se cubre."),

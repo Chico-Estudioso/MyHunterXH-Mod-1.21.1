@@ -223,7 +223,7 @@ public final class MissionOverlay implements LayeredDraw.Layer {
         NenUI.fitText(g, font, s.left() >= 0 ? Heists.tr("bar.left", s.left()) : Heists.tr(s.seen() ? "bar.seen" : "bar"), x + 7, y + 4, W - w - 20, color);
         g.fill(bx, y + 5, bx + w, y + 11, 0xFF2C2838);
         g.fill(bx, y + 5, bx + full, y + 11, color);
-        g.fill(bx + w / 2, y + 5, bx + w / 2 + 1, y + 11, 0x80FFFFFF); // la mitad: aquí canta Magda
+        g.fill(bx + w / 2, y + 5, bx + w / 2 + 1, y + 11, 0x80FFFFFF); // la mitad: aquí canta Magna
     }
 
     /** Lo bien que se le oye a quien se busca, y lo que ha contado. */

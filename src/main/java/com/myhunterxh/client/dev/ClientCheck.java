@@ -1376,9 +1376,9 @@ public final class ClientCheck {
             p.setGameMode(GameType.CREATIVE);
         }));
         // Quien te habla en la historia: llamando, en 3D, sin cara, una voz, un cuaderno, una acotación y lo que toca.
-        String[][] said = {{"corredor", "§8[Corredor] §fEs el §cCorazón Carmesí§f. El núcleo viste de rojo; su gente, de púrpura. No roban oro: roban §baura§f."},
+        String[][] said = {{"corredor", "§8[El más desconocido] §fEs el §cCorazón Carmesí§f. El núcleo viste de rojo; su gente, de púrpura. No roban oro: roban §baura§f."},
                 {"primero", "§5[El Primero] §fLadrones, reyes, hormigas. Todos lo usaron para ser más. Tú también. No pasa nada."},
-                {"voz", "§7[Voz de la isla] §fHas tardado."}, {"cuaderno", "§e[Cuaderno de Dorn] §rDía 1. Somos ciento cuarenta y nueve. Beyra dice que las Puertas ya estaban abiertas."},
+                {"voz", "§7[Voz de la isla] §fHas tardado."}, {"cuaderno", "§e[Cuaderno de Rimbanen] §rDía 1. Somos ciento cuarenta y nueve. Sergon dice que las Puertas ya estaban abiertas."},
                 {"acotacion", "§8§o(Se apagan las luces. Cuando vuelven, todos los guardias visten de púrpura.)"},
                 {"toca", "§8[Objetivo] §fLlama a Killua Zoldyck para que venga. Pasa su prueba y te enseñará tu primer Hatsu."},
                 {"netero", "§6[Netero] §fHola. No nos conocemos, creo. Pero esa mirada sí la he visto antes. Nadie va a acordarse de ti. Es lo más parecido a la libertad que conozco."}};
@@ -1915,7 +1915,7 @@ public final class ClientCheck {
         trial(mc, Realm.SELVA, 60);
     }
 
-    /** El cuarto acto: una puerta que enseña su serie, el mapa del otro lado, las tres guaridas de fuera, un recuerdo y la pregunta de Beyra. */
+    /** El cuarto acto: una puerta que enseña su serie, el mapa del otro lado, las tres guaridas de fuera, un recuerdo y la pregunta de Sergon. */
     private static void wall(Minecraft mc) {
         ContinentSite door = Districts.door(Realm.FRAGUAS);
         then(5, () -> server(p -> {
@@ -1959,9 +1959,9 @@ public final class ClientCheck {
         place(mc, Districts.seals(Realm.FRAGUAS).getFirst().id, new Vec3(-5, 4, 9), new Vec3(0, 2, 0));
         place(mc, Districts.seals(Realm.MAR_COLGANTE).getFirst().id, new Vec3(-34, -16, 38), new Vec3(4, -8, 0));
         then(1, () -> see(mc, 4));
-        screen(mc, "pregunta-beyra", () -> new StoryChoiceScreen(new OpenStoryChoicePacket(1, "", "Beyra", "¿Qué hago con la cuenta?",
+        screen(mc, "pregunta-beyra", () -> new StoryChoiceScreen(new OpenStoryChoicePacket(1, "", "Sergon", "¿Qué hago con la cuenta?",
                 List.of(Component.literal("Dámela. Los cuento yo"), Component.literal("Déjalos descansar"), Component.literal("Sigue tú. Vendré a verte")),
-                List.of(Component.literal("Beyra descansa. La cuenta la llevas tú."), Component.literal("Nadie vuelve a contar. Ya se sabe quiénes eran."),
+                List.of(Component.literal("Sergon descansa. La cuenta la llevas tú."), Component.literal("Nadie vuelve a contar. Ya se sabe quiénes eran."),
                         Component.literal("Ella sigue contando. Tú sabes dónde encontrarla.")))));
     }
 
@@ -2020,7 +2020,7 @@ public final class ClientCheck {
         then(1, () -> see(mc, 4));
     }
 
-    // ── El Sin Nombre ─────────────────────────────────────────────────────────
+    // ── Lo Olvidado ─────────────────────────────────────────────────────────
 
     /** El sitio, los ecos y la grieta más cercana, y después sus pantallas con algo ya ganado. */
     private static void nameless(Minecraft mc) {

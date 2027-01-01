@@ -84,7 +84,7 @@ public final class BreathEncounter extends StoryEncounter {
     private boolean seenPockets;
     // La postura que ha tiznado Tizne.
     private NenTechnique tarred = NenTechnique.NONE;
-    // Los golpes de Numa que de momento solo se ven reflejados.
+    // Los golpes de Caribdis que de momento solo se ven reflejados.
     private final List<Strike> mirrored = new ArrayList<>();
     // La estrofa de Nana: por dónde va, y la serie que está enseñando o esperando.
     private int verse;
@@ -472,7 +472,7 @@ public final class BreathEncounter extends StoryEncounter {
         }
     }
 
-    /** Un golpe de Numa: lo que se avisa es su reflejo, al otro lado del centro. */
+    /** Un golpe de Caribdis: lo que se avisa es su reflejo, al otro lado del centro. */
     private void reflect(ServerPlayer p, CueArea area, int delay, float share) {
         Strike s = new Strike(area, ticks(), ticks() + delay, share, ParticleTypes.SPLASH);
         strikes.add(s);

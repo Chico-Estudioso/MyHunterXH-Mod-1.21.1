@@ -19,7 +19,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-/** La primera consulta. Genaro miente, Tomasa se duerme y Rita no se deja: los mayores, primero. Al día siguiente, Rita ya está bien, y no ha sido nadie de aquí. */
+/** La primera consulta. Crimson miente, Tomasa se duerme y Rita no se deja: los mayores, primero. Al día siguiente, Rita ya está bien, y no ha sido nadie de aquí. */
 public final class FirstConsult extends Infirmary {
 
     static final int HOURS = 3;

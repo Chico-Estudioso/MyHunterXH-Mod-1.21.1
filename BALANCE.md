@@ -190,7 +190,7 @@ Sindicato Nen (`ModWorldNpcs`), banda de poder ★1–★3.
 | Verdugo Púrpura | Emitter | ★1 | 8 | 24 | 5 | 0.28 | 3 / 4 |
 | Forzado | Enhancer | ★1 | 5 | 18 | 7 | 0.33 | 2 / 3 |
 | La Vena | Transmuter | ★2 | 20 | 40 | 6 | 0.36 | 4 / 9 |
-| El Sangrador | Conjurer | ★2 | 22 | 44 | 6 | 0.28 | 4 / 10 |
+| Polo el Carmesí | Conjurer | ★2 | 22 | 44 | 6 | 0.28 | 4 / 10 |
 | Arteria Carmesí | Manipulator | ★2 | 23 | 48 | 7 | 0.30 | 4 / 11 |
 | Corazón Escarlata | Specialist | ★3 | 39 | 68 | 9 | 0.30 | 6 / 31 |
 
@@ -206,7 +206,7 @@ Los golpes salen de las fórmulas del código con la config por defecto, jugador
 |---|---|
 | Forzado | Pierde 1 de vida cada 1,5 s mientras pelea |
 | Caravana (5) | El carretero tiene 100 de vida, recibe el 35 % y recupera el 30 % entre oleadas |
-| El Sangrador (7) | Con máquinas en pie recibe el 35 % y cura un 4 % por segundo · 120 s para romperlas |
+| Polo el Carmesí (7) | Con máquinas en pie recibe el 35 % y cura un 4 % por segundo · 120 s para romperlas |
 | Nodos abiertos (9) | Reciben el 8 % hasta que usas el Ojo; con él, el doble. Hasta entonces no puedes morir |
 | Corazón Escarlata (10) | Al 45 % vuelve al 75 % y alterna: 10 s abierto (recibe 35 %, pega ×1,3) y 8 s cerrado (recibe 160 %) |
 
@@ -240,7 +240,7 @@ mínimo por atributo; los primeros 10 puntos (220) caben en uno.
 | Miembro Púrpura (★1) | 4,6 | 7,2 | 5,9 | 4,6 |
 | Forzado (★1) | — | 9,5 | 7,8 | 6,1 |
 | La Vena (★2) | — | 8,8 | 6,2 | 3,7 |
-| El Sangrador (★2) | — | 9,0 | 6,4 | 3,8 |
+| Polo el Carmesí (★2) | — | 9,0 | 6,4 | 3,8 |
 | Arteria Carmesí (★2) | 4,5 | 10,7 | 7,6 | 4,5 |
 | Corazón Escarlata (★3) | 2,9 | 14,4 | 8,6 | 2,9 |
 
@@ -593,7 +593,7 @@ Una presa corriente da piezas D y C: vender el tope del día deja entre 160 y 50
 
 Falta ver cómo se siente jugando.
 
-## 20. El Sin Nombre (`nameless/`, sección `nameless` en `NenConfig`)
+## 20. Lo Olvidado (`nameless/`, sección `nameless` en `NenConfig`)
 
 Pide **3 renaceres** y **nivel 100**. Nada de lo que da pega más fuerte.
 
@@ -727,7 +727,7 @@ Medido en la CI a nivel 40, cargado del todo, contra un enemigo que se lo come e
 | Guarida | Dura | Un golpe entero, antes de tu defensa |
 |---|---|---|
 | Tizne | 85 s | 44 % |
-| Numa | 90 s | 46 % |
+| Caribdis | 90 s | 46 % |
 | Nana | 100 s | 48 % |
 
 Medido en la CI a nivel 80, con alguien que ve cada aviso y tarda un tercio de segundo en moverse:
@@ -735,10 +735,10 @@ Medido en la CI a nivel 80, con alguien que ve cada aviso y tarda un tercio de s
 | Guarida | Quieto | Esquivando | Despierta, esquivando |
 |---|---|---|---|
 | Tizne | Cae en 23 s, con 9 golpes | Gana en 95 s, 0 golpes | Gana en 154 s, 0 golpes |
-| Numa | Cae en 22 s, con 7 golpes | Gana en 99 s, 0 golpes | Gana en 134 s, 0 golpes |
+| Caribdis | Cae en 22 s, con 7 golpes | Gana en 99 s, 0 golpes | Gana en 134 s, 0 golpes |
 | Nana | Cae en 59 s, con 10 golpes | Gana en 111 s, 0 golpes | Gana en 151 s, 0 golpes |
 
-Los tiempos incluyen la escena del principio. Cero golpes no quiere decir fácil: quiere decir que ningún golpe es inevitable. La primera medida de Numa daba 5 porque su mirada
+Los tiempos incluyen la escena del principio. Cero golpes no quiere decir fácil: quiere decir que ningún golpe es inevitable. La primera medida de Caribdis daba 5 porque su mirada
 no dejaba salir a tiempo desde el borde: ahora es más estrecha (90°, y 110° al final), avisa 2,5 s antes y no cae a la vez que otra tanda. Si quien esquiva recibe más de dos golpes, la CI falla.
 
 La presión, medida igual: aguantándola bien no sube en ninguno de los tres. Sin hacer caso duele a los 64 s en las Fraguas, a los 55 s en el Mar Colgante y a los 12 s en la Tierra Viva,
@@ -924,7 +924,7 @@ Diseño: [`docs/DISENO-LUGARES.md`](docs/DISENO-LUGARES.md). Los números, en `g
 | | |
 |---|---|
 | Eres de los suyos | Desde 50 de reputación con quien manda |
-| Van a por ti nada más verte | Desde −20. Con las familias se empieza en −50: van a por ti hasta que el Corredor te avale (arco 2) o te ganes la reputación |
+| Van a por ti nada más verte | Desde −20. Con las familias se empieza en −50: van a por ti hasta que el Más Desconocido te avale (arco 2) o te ganes la reputación |
 | Peaje | 0,3 veces lo que te pagan por un encargo de caza |
 | Dentro sin pagar | 6 segundos para salir |
 | Ponerlos en tu contra | −10 con ellos |
@@ -1080,17 +1080,17 @@ Al escapar va a unos 3 bloques por segundo, y quien esprinta, a 5,6: siempre se 
 
 **La trama de Cazarrecompensas** (`plot`). Entre un capítulo y el siguiente pasan diez minutos como poco, y hace falta el grado: el último pide 70 puntos. No acertar cuál es la mentira cuesta 150 Jenny. Acabarla paga diez encargos de caza si se escribe el cartel, y cuatro si uno se queda la lista. Un cuarto cartel al día es de peligro 4 o 5: 3,2 o 4 encargos y 5 o 6 puntos. Con la lista, tres de cada ocho delitos son de gente que no ha hecho nada, y soltarla se paga como entregarla, y además te debe una. **No valen lo mismo en dinero:** el cuarto cartel deja más, y hay que ganárselo cada día; la lista deja menos y ahorra trabajo.
 
-**Los expedientes del Cazador** (`dossier`). Quien viene tiene 2,6 veces la vida de alguien de un cartel igual de peligroso, pega lo mismo y no usa las técnicas corrientes de su tipo: solo su regla. Los Varela, que son tres, la mitad de vida cada uno. Paga, en encargos de caza, 1,5 y 0,75 más por punto de peligro: 3 el de peligro 2 y 5,25 el de 5; y da de 4 a 7 puntos. Volver a cazar al mismo pide tres días, y entonces es un punto más peligroso, hasta dos.
+**Los expedientes del Cazador** (`dossier`). Quien viene tiene 2,6 veces la vida de alguien de un cartel igual de peligroso, pega lo mismo y no usa las técnicas corrientes de su tipo: solo su regla. Los Blue, que son tres, la mitad de vida cada uno. Paga, en encargos de caza, 1,5 y 0,75 más por punto de peligro: 3 el de peligro 2 y 5,25 el de 5; y da de 4 a 7 puntos. Volver a cazar al mismo pide tres días, y entonces es un punto más peligroso, hasta dos.
 
 | Quién | Grado | Peligro | Lo que hace su regla |
 |---|---|---|---|
 | Dorian Pell | I | 2 | El mismo golpe dos veces seguidas no le hace nada. Lo olvida en 2 s o con otro distinto |
 | Mirta Oscos | I | 2 | A oscuras le llega el 40 % de cada golpe. Cada 8 s apaga una antorcha que tenga cerca |
-| Corvin Haze | II | 3 | Seis marcas, y sale por otra cada 5 s. Sin ninguna, le entra ×1,6 |
-| Los Varela | II | 2 | A más de 5 bloques, el golpe lo sufre otro, y le llega la mitad |
-| Ágata Roen | III | 4 | Dentro del círculo le llega el 40 % de cada golpe. Fuera, ×1,6 durante 3,5 s. Su golpe quita el 22 % de la vida |
+| Corvin Geits | II | 3 | Seis marcas, y sale por otra cada 5 s. Sin ninguna, le entra ×1,6 |
+| Los Blue | II | 2 | A más de 5 bloques, el golpe lo sufre otro, y le llega la mitad |
+| Iris Bronze | III | 4 | Dentro del círculo le llega el 40 % de cada golpe. Fuera, ×1,6 durante 3,5 s. Su golpe quita el 22 % de la vida |
 | Lucio Merk | III | 4 | Le llega el 60 % de cada golpe. El suyo quita el 12 %, y otro 12 % por cada fallo guardado, hasta cinco. Al cobrar, ×1,6 durante 3,5 s |
-| Sol Abarca | V, y la trama | 5 | Tu golpe vuelve en 0,9 s adonde estabas: quita el 14 %, y ella recupera tres cuartos de lo que le quitaste |
+| Bi Dueto | V, y la trama | 5 | Tu golpe vuelve en 0,9 s adonde estabas: quita el 14 %, y ella recupera tres cuartos de lo que le quitaste |
 
 Medido en la CI, a espada, con el equipo de cada nivel y alguien que esquiva lo que se avisa. «Vidas» es lo que le quitan en toda la pelea, contando lo que se cura:
 
@@ -1098,23 +1098,23 @@ Medido en la CI, a espada, con el equipo de cada nivel y alguien que esquiva lo 
 |---|---|---|---|
 | Dorian Pell | 25 | 57 s, 2,8 vidas | 20 s, nada |
 | Mirta Oscos | 25 | 35 s, nada | 20 s, 0,1 |
-| Corvin Haze | 40 | 49 s, 2,7 | 31 s, 0,3 |
-| Los Varela | 40 | 60 s, 1,5 | 41 s, 2,4 |
-| Ágata Roen | 60 | 98 s, 0,2 | 43 s, nada |
+| Corvin Geits | 40 | 49 s, 2,7 | 31 s, 0,3 |
+| Los Blue | 40 | 60 s, 1,5 | 41 s, 2,4 |
+| Iris Bronze | 60 | 98 s, 0,2 | 43 s, nada |
 | Lucio Merk | 60 | 61 s, nada | 34 s, 0,2 |
-| Sol Abarca | 75 | 128 s, 3,3 | 40 s, 0,3 |
+| Bi Dueto | 75 | 128 s, 3,3 | 40 s, 0,3 |
 
-Con la regla se tarda entre la mitad y dos tercios. **Los Varela son la excepción en lo que duele:** juntos se les gana antes, pero pegan los tres a la vez.
+Con la regla se tarda entre la mitad y dos tercios. **Los Blue son la excepción en lo que duele:** juntos se les gana antes, pero pegan los tres a la vez.
 
 **La trama de Cazador** (`fase`). La bestia va cuatro niveles por debajo de ti, y por debajo de nivel 30 lleva más vida, porque ahí el aura de un enemigo para mucho menos: así dura lo mismo contra cualquiera; saber de qué pata cojea le hace un 25 % más. La noche dura cuatro minutos, y aguantarla sin que te encuentre tres veces paga tres encargos. Contra el 201 no cuenta tu fuerza: tres tirones de la chapa, uno por cada golpe suyo que falle, y cada uno que acierta quita el 18 %. Por debajo del 30 % de vida, para y espera a que te repongas. Las dos maneras de acabarla pagan diez encargos y el mismo expediente. **Solo su número en la Tarjeta es para siempre, y no da fuerza.**
 
-**Las llamadas del Buscador** (`lost`). Tres al día, y entre una y otra pasan doce minutos si no se pide. Encontrar a alguien da 2 puntos y paga 0,8 encargos de caza, y 0,15 más por grado: 0,95 con el grado I y 1,55 con el V. Si Hugo triangula, la mitad. Algo se complica una de cada tres veces con el grado I, y siempre con el V. Los lobos son dos, y uno más cada dos grados, con 12 de vida y 3 de mordisco a nivel 0. La batería dura 75 segundos: luego se busca el humo. Medido en la CI, yendo derecho desde 110 bloques: unos 20 s de camino, 0 golpes sin complicación y 4 con lobos. Jugando de verdad hay que dar antes con el sitio, así que esto es solo el suelo.
+**Las llamadas del Buscador** (`lost`). Tres al día, y entre una y otra pasan doce minutos si no se pide. Encontrar a alguien da 2 puntos y paga 0,8 encargos de caza, y 0,15 más por grado: 0,95 con el grado I y 1,55 con el V. Si Estrada triangula, la mitad. Algo se complica una de cada tres veces con el grado I, y siempre con el V. Los lobos son dos, y uno más cada dos grados, con 12 de vida y 3 de mordisco a nivel 0. La batería dura 75 segundos: luego se busca el humo. Medido en la CI, yendo derecho desde 110 bloques: unos 20 s de camino, 0 golpes sin complicación y 4 con lobos. Jugando de verdad hay que dar antes con el sitio, así que esto es solo el suelo.
 
 **La trama de Buscador** (`lost`). No se pelea en ningún capítulo. Acabarla paga diez encargos, igual por los dos lados. Lo que deja es una vez al día: un sitio con guardia que nadie ha pisado, o un cofre escondido. **El mapa señala, y lo que haya allí hay que ganárselo; el cofre se abre y ya está, y por eso lleva lo de un escondrijo corriente.** Medida en la CI sin leer nada: 58 s acompañándola a casa y 77 s contando hasta cien.
 
 **Los golpes del Forajido** (`heist`). Uno al día. Además de lo que haya en el cofre, paga 1,2 encargos de caza y 0,25 más por grado: 1,45 con el grado I y 2,45 con el V. Se multiplica por 1,25 si no ha sonado la alarma y por otro 1,25 si no ha caído nadie: limpio del todo, 2,3 con el grado I y 3,8 con el V. Da 2 puntos, y el cofre otros 2, como siempre que se coge con sus dueños delante. Con Tino el cofre sale entero y no a la mitad: es lo mismo que daría vencerlos a todos antes.
 
-La alarma sube 20 por segundo mientras te ven, y 40 a menos de seis bloques: gritan a los 5 s de lejos y a los 2,5 de cerca. Baja 12 por segundo cuando llevas uno sin que te vean. Magda la baja de la mitad a 15, una vez. Si suena, el punto está a 90 bloques de la puerta y esperan 40 s; con Ovidio, a 50 y 80 s. Medido en la CI: 5 s de lejos, 2,5 de cerca, 3,5 si canta Magda y 1,3 con el nombre. Limpio paga 1,25 veces lo que paga con alarma, y perder no quita nada. **Falta por medir** cuánto tarda una persona en entrar y salir.
+La alarma sube 20 por segundo mientras te ven, y 40 a menos de seis bloques: gritan a los 5 s de lejos y a los 2,5 de cerca. Baja 12 por segundo cuando llevas uno sin que te vean. Magna la baja de la mitad a 15, una vez. Si suena, el punto está a 90 bloques de la puerta y esperan 40 s; con Bravinio, a 50 y 80 s. Medido en la CI: 5 s de lejos, 2,5 de cerca, 3,5 si canta Magna y 1,3 con el nombre. Limpio paga 1,25 veces lo que paga con alarma, y perder no quita nada. **Falta por medir** cuánto tarda una persona en entrar y salir.
 
 **La trama de Forajido** (`heist.plot_*`). No se pelea en ningún capítulo. Acabarla paga diez encargos, igual por los dos lados. Quien se queda el nombre da además un golpe de los imposibles al día: paga vez y media, va solo y la alarma sube el doble, pero se olvidan a los tres segundos de perderlo. Quien lo quema lleva a los tres, que es no tener que elegir. **Uno da un golpe más y el otro los hace más fáciles: cuál compensa está sin medir.** La trama entera, en la CI y sin leer nada: 107 s quedándoselo y 88 quemándolo. Quien viene cada tres días paga 0,25 encargos si se le manda a otro sitio y 1 si se le gana, con los números de un enemigo corriente de los tuyos.
 

@@ -158,7 +158,7 @@ public final class StoryGuide {
                     + " XP): Netero tiene otra historia que contarte.");
         }
         Realm realm = Districts.now(cap);
-        if (realm == null) return outer("cuenta", "Beyra te espera al borde de la Boca, en la Tierra Viva. Está terminando de contar.");
+        if (realm == null) return outer("cuenta", "Sergon te espera al borde de la Boca, en la Tierra Viva. Está terminando de contar.");
         String name = Component.translatable(realm.key()).getString();
         if (!s.hasDoor(realm)) {
             if (!SkillTree.KEN.isUnlocked(cap)) {

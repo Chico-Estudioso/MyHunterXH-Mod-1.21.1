@@ -108,7 +108,7 @@ public final class NenCommand {
                                         .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.List.of("guarida", "puerta", "fin"), b))
                                         .executes(ctx -> expedition(ctx.getSource(), StringArgumentType.getString(ctx, "distrito"),
                                                 StringArgumentType.getString(ctx, "sitio"))))))
-                // /hxh sinnombre [hondura]  → al Sin Nombre, con la Brújula y a nivel 100. También: grieta [prueba], fila <modo>, todo
+                // /hxh sinnombre [hondura]  → a Lo Olvidado, con la Brújula y a nivel 100. También: grieta [prueba], fila <modo>, todo
                 .then(Commands.literal("sinnombre")
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> nameless(ctx.getSource(), "ir", "0"))
@@ -447,7 +447,7 @@ public final class NenCommand {
         return 1;
     }
 
-    /** El Sin Nombre sin haber llegado hasta él. Para probar. */
+    /** Lo Olvidado sin haber llegado hasta él. Para probar. */
     private static int nameless(CommandSourceStack source, String what, String with) {
         ServerPlayer player = source.getPlayer();
         if (player == null) {

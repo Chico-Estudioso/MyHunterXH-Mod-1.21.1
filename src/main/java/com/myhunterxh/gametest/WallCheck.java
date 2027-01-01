@@ -51,7 +51,7 @@ import static com.myhunterxh.gametest.ExpeditionCheck.until;
 
 /**
  * El cuarto acto jugado en un servidor de verdad, a continuación del tercero: la Llamada de cada puerta, sus tres presiones, los recuerdos, las
- * corrientes, las tres guaridas, la pregunta de Beyra y el cuarto renacer.
+ * corrientes, las tres guaridas, la pregunta de Sergon y el cuarto renacer.
  */
 final class WallCheck {
 
@@ -271,7 +271,7 @@ final class WallCheck {
     private static void count(List<BooleanSupplier> steps) {
         steps.add(once(() -> {
             expect.accept(state().outerBreaths() == Realm.outer().length && Districts.now(cap()) == null, "Muralla: faltan Calamidades");
-            expect.accept(!ActFour.knowsName(cap()), "Muralla: se sabe el nombre sin haber hablado con Beyra");
+            expect.accept(!ActFour.knowsName(cap()), "Muralla: se sabe el nombre sin haber hablado con Sergon");
             BossCheck.dress(LEVEL, true);
             StoryDialogue.clear(p());
             // Con la cuerda se viaja desde cualquier sitio; sin ella, no.
@@ -285,10 +285,10 @@ final class WallCheck {
             ExpeditionAccess.travel(p(), mouth);
             BossCheck.settle();
         }));
-        steps.add(until("Beyra no pregunta qué hacer con la cuenta", 6_000, () -> StoryChoices.openTicket(p()) != 0));
+        steps.add(until("Sergon no pregunta qué hacer con la cuenta", 6_000, () -> StoryChoices.openTicket(p()) != 0));
         steps.add(once(() -> {
             StoryChoices.answer(p(), StoryChoices.openTicket(p()), 0);
-            expect.accept(state().tally() == Tally.MINE && cap().nameless().owns(Tally.MINE.honor.id), "Muralla: la respuesta a Beyra no da su título");
+            expect.accept(state().tally() == Tally.MINE && cap().nameless().owns(Tally.MINE.honor.id), "Muralla: la respuesta a Sergon no da su título");
             StoryDialogue.clear(p());
         }));
     }

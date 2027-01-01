@@ -69,7 +69,7 @@ public final class ActThree {
                 netero("Hace cincuenta años salió una expedición al §6Continente Oscuro§f. Eran ciento cuarenta y nueve. Volvieron tres, y uno traía una semilla en el puño."),
                 netero("En el puerto bajo hay alguien que la quiere. Llega antes."),
                 goal("Tráele al Primero los §ecinco Alientos§f de las Calamidades y podrás §erenacer por tercera vez§f. Todo lo demás es el camino."),
-                goal("Llama al §cCorredor§f: las mafias buscan una §asemilla§f, y sin su fruto no se respira allí.")));
+                goal("Llama al §cMás Desconocido§f: las mafias buscan una §asemilla§f, y sin su fruto no se respira allí.")));
     }
 
     /** Partidas de antes del tercer acto: quien ya había renacido dos veces vuelve a las mafias, ahora con la semilla. */
@@ -140,7 +140,7 @@ public final class ActThree {
             return true;
         }
         StoryDialogue.play(p, List.of(
-                first("Dorn tenía mala letra. Pero lo contó bien."),
+                first("Rimbanen tenía mala letra. Pero lo contó bien."),
                 first("Has traído lo que yo no pude. Ya no te queda nada que enseñarme, y a mí me queda una cosa."),
                 first("Detrás de la Segunda Muralla también hay alguien contando.")), ActThree::ask);
         return true;
@@ -230,7 +230,7 @@ public final class ActThree {
         ContinentSite lair = ContinentSite.of(realm, ContinentSite.Kind.LAIR);
         if (Expedition.hasLog(lair)) {
             lines.add(scene("Entre el polvo blanco hay una hoja. La última."));
-            lines.add("§e[Cuaderno de Dorn] §f«Quedamos tres. Uno lleva una semilla en el puño. A otro ya no le oigo el aura: dice que la ha soltado, que ahí fuera "
+            lines.add("§e[Cuaderno de Rimbanen] §f«Quedamos tres. Uno lleva una semilla en el puño. A otro ya no le oigo el aura: dice que la ha soltado, que ahí fuera "
                     + "hay que empezar de cero. Quiere que le llame el Primero.»");
         }
         Teaching taught = Teaching.of(realm);

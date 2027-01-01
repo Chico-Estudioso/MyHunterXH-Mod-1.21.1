@@ -90,7 +90,7 @@ final class CaravanEncounter extends UnderworldEncounter {
     @Override
     protected void tick(ServerPlayer p) {
         if (driver == null || !driver.isAlive()) {
-            lose(p, "Han matado al carretero. Los Sorède te darán otra oportunidad si vuelves a llamar.");
+            lose(p, "Han matado al carretero. Los Yevia te darán otra oportunidad si vuelves a llamar.");
             return;
         }
         if (talking || foesLeft() > 0) return;
@@ -128,7 +128,7 @@ final class CaravanEncounter extends UnderworldEncounter {
     protected void onWin(ServerPlayer p) {
         UnderworldStory.complete(p, UnderworldChapter.CARAVANA, Retold.of(p, "caravana_fin", List.of(
                 "§6[Carretero] §fNo pienso volver a quejarme de los bandidos normales.",
-                Voices.sorede("La mercancía ha llegado entera. Los Sorède no olvidan."),
+                Voices.sorede("La mercancía ha llegado entera. Los Yevia no olvidan."),
                 Voices.corredor("Has hecho ruido. Alguien del núcleo ha preguntado por ti... y corre mucho. Llámame."))));
     }
 }

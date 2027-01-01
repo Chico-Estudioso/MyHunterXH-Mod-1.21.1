@@ -173,7 +173,7 @@ Inframundo. Doc: `DISENO-GACHA.md`.
   `/hxh expedicion <distrito> [guarida|puerta|fin]`.
   - `WallCall`: la Llamada. `Chant`: una serie de técnicas que se enseña y se devuelve; la usan las puertas y Nana. `WallDoors`: las hojas.
   - `Pressure`: la presión de los nueve distritos, con la costra de las Fraguas y el latido de la Tierra Viva. `Currents`: las subidas del Mar Colgante.
-  - `ActFour`: Beyra, su pregunta (`Tally`), el nombre del Primero y el cuarto renacer. Un recuerdo es un `ContinentSite` y su texto `memory.myhunterxh.<id>`.
+  - `ActFour`: Sergon, su pregunta (`Tally`), el nombre del Primero y el cuarto renacer. Un recuerdo es un `ContinentSite` y su texto `memory.myhunterxh.<id>`.
   - `WallCheck` lo juega entero en la CI; líneas `MURALLA` y `ALIENTO`.
 - **La caza** 🟡 (`hunt/`), **sin confirmar en juego**. Diseño: `DISENO-CAZA-Y-PRESTIGIO.md`; cifras: `BALANCE.md` §15.
   - `PreyBook` lista las presas (una línea cada una) y `PartKind` qué se saca, con qué minijuego y qué lo estropea.
@@ -217,7 +217,7 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 - **Coliseo del Cielo** 🟡 (`coliseum/`): una sola torre en todo el mundo, **sin confirmar en juego**. `Coliseum` le busca sitio y la levanta poco a poco, también en mundos viejos;
   `ColiseumPlan` es su plano, `ColiseumTravel` el viaje rápido y qué arena está libre, `ColiseumCrowd` la gente. Los combates y lo que pagan siguen en `nen/system/HeavensArena`. Lo juega
   `ColiseumCheck` en la CI: líneas `COLISEO`.
-- **El Sin Nombre** 🟡 (`nameless/`, `dimension/nameless/`): la dimensión de después del final, **sin confirmar en juego**. Diseño en `DISENO-SIN-NOMBRE.md`, cifras en `BALANCE.md` §20.
+- **Lo Olvidado** 🟡 (`nameless/`, `dimension/nameless/`): la dimensión de después del final, **sin confirmar en juego**. Diseño en `DISENO-SIN-NOMBRE.md`, cifras en `BALANCE.md` §20.
   - `NamelessShape` y `NamelessPaint` son la forma y lo que se construye, sin clases de Minecraft; comparten `Terrain` con el Continente. La semilla sale de la partida.
   - `NamelessState` es lo de cada jugador (ceniza, racha, anclas, marcas, títulos) y se conserva al renacer. `NamelessTrip` lleva entrar, salir y caer; `NamelessSyncPacket` se lo cuenta al cliente.
   - `Echoes` convierte a un enemigo con Nen en un eco: no se guarda con el mundo, no crece con `FoeGrowth` y no da botín ni experiencia.

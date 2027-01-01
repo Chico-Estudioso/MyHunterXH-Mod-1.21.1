@@ -2,7 +2,7 @@ package com.myhunterxh.expedition;
 
 import com.myhunterxh.nameless.Honor;
 
-/** Qué se hizo con la cuenta de Beyra al final del cuarto acto. Ninguna respuesta es la buena: cada una deja un título y unas frases. */
+/** Qué se hizo con la cuenta de Sergon al final del cuarto acto. Ninguna respuesta es la buena: cada una deja un título y unas frases. */
 public enum Tally {
     /** Aún no se lo ha preguntado. */
     NONE(null),

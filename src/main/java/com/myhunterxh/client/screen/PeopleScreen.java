@@ -6,6 +6,7 @@ import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.dimension.continent.Hollow;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.race.Race;
+import com.myhunterxh.village.Kin;
 import com.myhunterxh.village.Round;
 import com.myhunterxh.village.VillageState;
 import com.myhunterxh.village.Villages;
@@ -82,7 +83,7 @@ public class PeopleScreen extends NenScreen {
             lines(g, tr("chief.text"), sx, sy + 12, sw, 3, TEXT);
         } else {
             g.drawString(this.font, tr("wins", wins, Round.values().length), sx, sy, GOLD, false);
-            lines(g, tr(mine.isSpent(home, day()) ? "spent" : "next"), sx, sy + 12, sw, 3, TEXT);
+            lines(g, mine.isSpent(home, day()) ? tr("spent") : tr("next", Kin.ELDER.who(home, 0).label()), sx, sy + 12, sw, 3, TEXT);
         }
 
         for (Round r : Round.values()) row(g, home, r, found, wins, l + LIST_X, rowY(r.ordinal()), shown == r, mouseX, mouseY, color);
@@ -100,14 +101,9 @@ public class PeopleScreen extends NenScreen {
         int tx = x + FACE + 14, tw = LIST_W - FACE - 20;
         Component state = tr(beaten ? "beaten" : next ? "now" : "later");
         int room = tw - this.font.width(state) - 6;
-        NenUI.fitText(g, this.font, found ? name(home, r) : Component.literal("???"), tx, y + 7, room, beaten || next ? TEXT : DIM);
+        NenUI.fitText(g, this.font, found ? r.label(home) : Component.literal("???"), tx, y + 7, room, beaten || next ? TEXT : DIM);
         g.drawString(this.font, state, tx + tw - this.font.width(state), y + 7, beaten ? GOOD : next ? GOLD : OFF, false);
         lines(g, beaten ? tr("rule." + r.id()) : tr(next ? "unknown" : found ? "wait" : "ghost"), tx, y + 19, tw, 2, DIM);
-    }
-
-    private static Component name(Hollow home, Round r) {
-        Component first = r.who.getFirst().who(home, 0).label();
-        return r.who.size() == 1 ? first : tr("both", first, r.who.get(1).who(home, 0).label());
     }
 
     /** Alguien a quien aún no se conoce. */

@@ -102,9 +102,9 @@ public final class CalamityTests {
         helper.assertTrue(g.now() == Move.ASK, "Hellbell grita mientras escucha");
         g.tick(204);
         helper.assertTrue(g.now() == Move.ROAR, "Hellbell no grita");
-        // Zobae hace la postura que pide; Numa, uno para cada cosa; Pap, siempre el mismo, y Ai no pide.
+        // Zobae hace la postura que pide; Caribdis, uno para cada cosa; Pap, siempre el mismo, y Ai no pide.
         helper.assertTrue(CalamityForm.ZOBAE.ask(Districts.Answer.KEN) == Move.ASK_KEN && CalamityForm.ZOBAE.ask(Districts.Answer.TEN) == Move.ASK_TEN, "Zobae no hace lo que pide");
-        helper.assertTrue(CalamityForm.NUMA.ask(Districts.Answer.EN) == Move.ASK_EN && CalamityForm.NUMA.ask(Districts.Answer.ZETSU) == Move.ASK_ZETSU, "Numa pide las dos cosas igual");
+        helper.assertTrue(CalamityForm.NUMA.ask(Districts.Answer.EN) == Move.ASK_EN && CalamityForm.NUMA.ask(Districts.Answer.ZETSU) == Move.ASK_ZETSU, "Caribdis pide las dos cosas igual");
         helper.assertTrue(CalamityForm.PAP.ask(Districts.Answer.KEN) == Move.ASK && CalamityForm.TIZNE.ask(Districts.Answer.CHANGE) == Move.ASK && !CalamityForm.AI.asks(), "Pide con un gesto que no es");
         // Pap tira y a la vez pega: manda lo que tira. Pero al abrazo no le gana nadie.
         g = new Gestures(CalamityForm.PAP);

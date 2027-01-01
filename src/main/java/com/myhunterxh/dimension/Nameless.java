@@ -11,7 +11,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 
 /**
- * <b>El Sin Nombre</b>, la dimensión de después del final: no se acaba y cambia con la semilla del mundo. Aquí está solo cuál es
+ * <b>Lo Olvidado</b>, la dimensión de después del final: no se acaba y cambia con la semilla del mundo. Aquí está solo cuál es
  * y qué forma tiene; quién entra y qué hace allí lo lleva el paquete {@code nameless}.
  */
 @EventBusSubscriber(modid = MyHunterXH.MOD_ID)

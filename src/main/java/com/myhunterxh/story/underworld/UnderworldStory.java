@@ -54,7 +54,7 @@ public final class UnderworldStory {
 
     // ── Consultas ───────────────────────────────────────────────────────────────
 
-    /** El Corredor te avala ante las familias durante el arco; después, solo si quedaste a buenas con ellas. */
+    /** El Más Desconocido te avala ante las familias durante el arco; después, solo si quedaste a buenas con ellas. */
     public static boolean isVouched(INenCapability cap) {
         int stage = cap.getStoryStage();
         if (stage < START_STAGE) return false;
@@ -81,7 +81,7 @@ public final class UnderworldStory {
 
     // ── Teléfono ────────────────────────────────────────────────────────────────
 
-    /** Llamar al Corredor: siempre lleva al siguiente paso. */
+    /** Llamar al Más Desconocido: siempre lleva al siguiente paso. */
     public static void call(ServerPlayer p) {
         INenCapability cap = NenCapabilityProvider.get(p);
         UnderworldChapter chapter = UnderworldChapter.of(cap);
@@ -107,7 +107,7 @@ public final class UnderworldStory {
             case CUERPO_VACIO -> travel(p, chapter, StoryPlaces.LAIR, "la guarida de la mafia",
                     Retold.text(p, "cuerpo_viaje", "En una guarida han encontrado a alguien... raro. Ve y míralo tú, porque yo no quiero."));
             case SOREDE -> askKurapika(p);
-            case CARAVANA -> line(p, Voices.corredor("La caravana es cosa de los Sorède. Llámalos a ellos."));
+            case CARAVANA -> line(p, Voices.corredor("La caravana es cosa de los Yevia. Llámalos a ellos."));
             case VENA -> StoryEncounters.start(p, new VeinDuel(p, p.blockPosition()));
             case TALLER -> {
                 if (rewardPending(cap)) askVeinReward(p);
@@ -126,7 +126,7 @@ public final class UnderworldStory {
         }
     }
 
-    /** Llamar a la Familia Sorède: la caravana y, después, lo poco que saben. */
+    /** Llamar al Cartel Yevia: la caravana y, después, lo poco que saben. */
     public static void callSorede(ServerPlayer p) {
         INenCapability cap = NenCapabilityProvider.get(p);
         if (!UnderworldChapter.reached(cap, UnderworldChapter.CARAVANA) || busy(p)) return;
@@ -252,7 +252,7 @@ public final class UnderworldStory {
     // ── Capítulo 4: Kurapika ────────────────────────────────────────────────────
 
     private static void askKurapika(ServerPlayer p) {
-        kurapika(p, Retold.text(p, "kurapika", "Trabajo para la Familia Sorède. Custodiaban lo que el Corazón Carmesí está buscando. "
+        kurapika(p, Retold.text(p, "kurapika", "Trabajo para el Cartel Yevia. Custodiaban lo que el Corazón Carmesí está buscando. "
                 + "Pregunta lo que quieras: prefiero que lo sepas antes de meterte."));
     }
 
@@ -271,7 +271,7 @@ public final class UnderworldStory {
                         + "golpes puede matarte. A él se los abrieron en un minuto.");
                 case "ojo" -> kurapika(pl, "El Ojo los abre de par en par. Un momento. Luego se cierran y te pasa la factura. "
                         + "Dáselo a un ejército y tendrás cien usuarios de Nen durante un minuto. Cien muertos, después.");
-                case "quien" -> kurapika(pl, "Nadie lo sabe. Los Sorède lo guardaban porque les daba miedo, no porque fuera suyo.");
+                case "quien" -> kurapika(pl, "Nadie lo sabe. Los Yevia lo guardaban porque les daba miedo, no porque fuera suyo.");
                 default -> helpSorede(pl);
             }
         }, null);
@@ -289,7 +289,7 @@ public final class UnderworldStory {
                         + "ahogas de pie. A él se lo trajeron en un frasco.");
                 case "semilla" -> askAboutSeed(pl, "De ella sale un árbol, y el árbol da un fruto. Quien lo come respira en los dos sitios. Es la "
                         + "única forma de entrar ahí fuera y volver.");
-                case "fuera" -> askAboutSeed(pl, "Hace cincuenta años volvieron tres de una expedición. Uno la traía en el puño. Los Sorède la guardaron "
+                case "fuera" -> askAboutSeed(pl, "Hace cincuenta años volvieron tres de una expedición. Uno la traía en el puño. Los Yevia la guardaron "
                         + "por miedo a que alguien quisiera ir otra vez.");
                 default -> helpSorede(pl);
             }
@@ -298,7 +298,7 @@ public final class UnderworldStory {
 
     private static void helpSorede(ServerPlayer p) {
         complete(p, UnderworldChapter.SOREDE, Retold.of(p, "sorede_fin", List.of(
-                Voices.kurapika("Los Sorède sacan esta semana lo que les queda. Una caravana, sin escolta: nadie quiere el trabajo."),
+                Voices.kurapika("Los Yevia sacan esta semana lo que les queda. Una caravana, sin escolta: nadie quiere el trabajo."),
                 Voices.kurapika("Te doy su número. Diles que vas de mi parte... y que me debes una."))));
     }
 
@@ -452,7 +452,7 @@ public final class UnderworldStory {
         StoryDialogue.play(p, lines);
     }
 
-    /** Con el arco cerrado, el Corredor sigue sirviendo: decide el final, repone el Ojo y abre el mercado. */
+    /** Con el arco cerrado, el Más Desconocido sigue sirviendo: decide el final, repone el Ojo y abre el mercado. */
     private static void callAfterArc(ServerPlayer p, INenCapability cap) {
         UnderworldEnding ending = UnderworldEnding.of(cap);
         if (ending == null) {

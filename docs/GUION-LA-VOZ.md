@@ -6,11 +6,11 @@ La trama de **Buscador**, escena por escena. El argumento lo confirmó el autor 
 
 | | Quién es | Cómo se le reconoce |
 |---|---|---|
-| **Hugo Sanz** | Quien te enseña. Lleva la centralita a la que llama la gente que se ha perdido. Coge siempre al primer tono | El pelo rojo ya con canas, una bufanda blanca y unos auriculares al cuello. Cuando habla contigo mira a otro lado: está escuchando |
+| **Estrada Eyeclown** | Quien te enseña. Lleva la centralita a la que llama la gente que se ha perdido. Coge siempre al primer tono | El pelo rojo ya con canas, una bufanda blanca y unos auriculares al cuello. Cuando habla contigo mira a otro lado: está escuchando |
 | **La voz** | Alguien que llama desde un sitio que no sale en ningún mapa | No se le ve hasta el final. Lo describe todo muy bien, y nunca dice «yo» |
 | **Nico** | Tu primer perdido. Tiene seis años y no lo está pasando mal | Un cubo en la cabeza. Es un casco |
-| **Elvira Ibarz** | Hace doce años que su hija salió a dibujar un mapa | Pone siempre dos platos |
-| **Nora Ibarz** | Su hija. Solo se la ve en el último capítulo | Las manos manchadas de tinta |
+| **Elvira Yostar** | Hace doce años que su hija salió a dibujar un mapa | Pone siempre dos platos |
+| **Nora Yostar** | Su hija. Solo se la ve en el último capítulo | Las manos manchadas de tinta |
 
 ![Nico esperando, la cobertura en pantalla, la Centralita, la casa de Elvira, el mapa de Nora y el cuarto del final](img/trama-voz.jpg)
 
@@ -18,15 +18,15 @@ La trama de **Buscador**, escena por escena. El argumento lo confirmó el autor 
 
 **La regla de la voz.** Es un voto de Nen: *puede ver cualquier lugar del mundo mientras nadie sepa dónde está ella.*
 
-**Hugo sale en la foto.** Es el que mira hacia otro lado, porque oyó algo justo cuando la hicieron. Aquí se cuenta qué.
+**Estrada sale en la foto.** Es el que mira hacia otro lado, porque oyó algo justo cuando la hicieron. Aquí se cuenta qué.
 
 ---
 
 ## Lo que se juega fuera de la trama: la llamada
 
-Cuando ya has encontrado a Nico, de vez en cuando suena el Teléfono: alguien se ha perdido. También se le puede pedir una llamada a Hugo desde la **Centralita**, que está en Misiones y en el Ordenador de Cazador. **Tres al día.** En la Centralita se ve también quién te ha llamado ya, cuántas veces y en qué no hay que hacerle caso.
+Cuando ya has encontrado a Nico, de vez en cuando suena el Teléfono: alguien se ha perdido. También se le puede pedir una llamada a Estrada desde la **Centralita**, que está en Misiones y en el Ordenador de Cazador. **Tres al día.** En la Centralita se ve también quién te ha llamado ya, cuántas veces y en qué no hay que hacerle caso.
 
-1. **Hugo te lo pasa.** Dice quién es, y ahí ya hay una pista: de quién te vas a poder fiar, y para qué.
+1. **Estrada te lo pasa.** Dice quién es, y ahí ya hay una pista: de quién te vas a poder fiar, y para qué.
 2. **Tres preguntas, de cinco.** Lo que contesta es verdad y es de tu mundo: por dónde salió el sol, cuánto ha andado, qué pisa, qué oye y si subió o bajó. **Cada persona contesta fatal a una de las cinco**, y se puede adivinar cuál.
 3. **Sin brújula.** Echas a andar. En pantalla solo hay cinco rayas de cobertura: cuanto más cerca, mejor se le oye. De lejos es ruido; luego, palabras sueltas; luego te dice que te ve.
 4. **Encontrarlo no siempre es el final.** A veces tiene hambre, a veces hay algo rondándole y a veces se queda sin batería y dejas de oírle.
@@ -37,15 +37,15 @@ Cuando ya has encontrado a Nico, de vez en cuando suena el Teléfono: alguien se
 | **Fermín** | Ochenta y siete años. Salió a por el pan el martes | Qué oye. «¿Cómo?» |
 | **Clara** | Lee mientras anda. Se ha caído en dos pozos y no soltó el libro en ninguno | Si subió o bajó. «Ni idea. Estaba en lo mejor del capítulo» |
 | **Julio** | Va a ver a alguien y nunca llega | Por dónde salió el sol. «No me fijé. Iba mirando a otro sitio» |
-| **Baltasar** | Lo vende todo, hasta el sitio donde se ha perdido | Qué pisa. «Terreno edificable. Con vistas» |
+| **Basaltar** | Lo vende todo, hasta el sitio donde se ha perdido | Qué pisa. «Terreno edificable. Con vistas» |
 
 | Qué se complica | Qué se hace |
 |---|---|
 | Tiene hambre | Se le da algo de comer. Si no llevas nada, hay una mata de bayas al lado |
 | Le rondan los lobos | Primero, los lobos. Más cuanto más grado tengas |
-| Se queda sin batería | Dejas de oírle, y las rayas se apagan. Hugo le dice que encienda un fuego: se busca el humo |
+| Se queda sin batería | Dejas de oírle, y las rayas se apagan. Estrada le dice que encienda un fuego: se busca el humo |
 
-**Nunca se queda parada.** Se le puede pedir a Hugo que triangule cuando se quiera: pone la brújula, y se cobra la mitad.
+**Nunca se queda parada.** Se le puede pedir a Estrada que triangule cuando se quiera: pone la brújula, y se cobra la mitad.
 
 ---
 
@@ -53,9 +53,9 @@ Cuando ya has encontrado a Nico, de vez en cuando suena el Teléfono: alguien se
 
 *Al elegir la profesión.* Suena el Teléfono.
 
-> **Hugo:** Centralita. Ah, no, que he llamado yo. Perdona. Es la costumbre.
-> **Hugo:** Soy Hugo Sanz. La gente se pierde y me llama, y yo no puedo ir a todas partes. Tú tienes piernas.
-> **Hugo:** Te paso con uno. Tiene seis años y un cubo en la cabeza. Tres preguntas, que a la cuarta se aburre.
+> **Estrada:** Centralita. Ah, no, que he llamado yo. Perdona. Es la costumbre.
+> **Estrada:** Soy Estrada Eyeclown. La gente se pierde y me llama, y yo no puedo ir a todas partes. Tú tienes piernas.
+> **Estrada:** Te paso con uno. Tiene seis años y un cubo en la cabeza. Tres preguntas, que a la cuarta se aburre.
 
 **Se juega** la primera llamada, con Nico.
 
@@ -66,13 +66,13 @@ Cuando ya has encontrado a Nico, de vez en cuando suena el Teléfono: alguien se
 > **Nico:** ¿Tú eres la señora del Teléfono?
 > **Nico:** La otra. La que me decía dónde pisar para no caerme.
 
-*Hugo sigue en la línea. Detrás de su voz se oye otra, muy limpia, sin nada de ruido.*
+*Estrada sigue en la línea. Detrás de su voz se oye otra, muy limpia, sin nada de ruido.*
 
 > **La voz:** Ese ha sido fácil. ¿Y a mí? ¿Me encontrarías?
 
-| Preguntarle a Hugo quién era | No decir nada |
+| Preguntarle a Estrada quién era | No decir nada |
 |---|---|
-| **Hugo:** ¿Quién? Se cruzan las líneas. Pasa mucho. *(Ha tardado un poco de más.)* | **Hugo:** …Buen trabajo. ¿Has oído algo raro? No. Claro que no |
+| **Estrada:** ¿Quién? Se cruzan las líneas. Pasa mucho. *(Ha tardado un poco de más.)* | **Estrada:** …Buen trabajo. ¿Has oído algo raro? No. Claro que no |
 
 ---
 
@@ -95,11 +95,11 @@ Cuando ya has encontrado a Nico, de vez en cuando suena el Teléfono: alguien se
 - **La piedra.** Once rayas. La primera casi no se ve. La última es de hoy.
 - **La zarza.** Enganchada, una hebra de lana blanca.
 
-> **Hugo** *(llama)***:** ¿Había alguien?
+> **Estrada** *(llama)***:** ¿Había alguien?
 
 | Decirle que no había nadie | Preguntarle por la bufanda |
 |---|---|
-| **Hugo:** Ya. *(Suelta el aire.)* Nunca hay nadie | **Hugo:** Es de punto. Se engancha en todo. *(Silencio.)* Una vez al año me dice un sitio. Voy corriendo. Nunca es ahí |
+| **Estrada:** Ya. *(Suelta el aire.)* Nunca hay nadie | **Estrada:** Es de punto. Se engancha en todo. *(Silencio.)* Una vez al año me dice un sitio. Voy corriendo. Nunca es ahí |
 
 ---
 
@@ -107,8 +107,8 @@ Cuando ya has encontrado a Nico, de vez en cuando suena el Teléfono: alguien se
 
 *Grado III.*
 
-> **Hugo:** Hay una señora que me llama todos los meses. Esta vez ha preguntado por ti.
-> **Hugo:** Ve tú, anda. Yo no puedo.
+> **Estrada:** Hay una señora que me llama todos los meses. Esta vez ha preguntado por ti.
+> **Estrada:** Ve tú, anda. Yo no puedo.
 
 Una casa con la mesa puesta para dos.
 
@@ -128,8 +128,8 @@ Los seis agujeros y lo que los rodea salen distintos en cada partida, de entre n
 |---|---|
 | **Elvira:** *(Quita el segundo plato, lo mira y lo vuelve a poner.)* ¿Come bien? | **Elvira:** Tiene usted la misma cara que él cuando no me dice algo |
 
-> **Hugo** *(llama)***:** Sí. Cobro. Lo guardo todo en una caja, por si un día hace falta para el viaje de vuelta.
-> **Hugo:** No se lo digo porque entonces dejaría de esperarla. O empezaría a esperarla de verdad. No sé cuál es peor.
+> **Estrada** *(llama)***:** Sí. Cobro. Lo guardo todo en una caja, por si un día hace falta para el viaje de vuelta.
+> **Estrada:** No se lo digo porque entonces dejaría de esperarla. O empezaría a esperarla de verdad. No sé cuál es peor.
 
 ---
 
@@ -181,22 +181,22 @@ En el sitio no hay nadie. Hay **un punto de aura en el aire, del tamaño de un o
 | Qué haces | Llamas a Elvira, que sale andando y pone la mesa a medio camino. **Se juega** acompañar a Nora hasta ella: lleva doce años sin salir y se para a tocarlo todo. Si te adelantas, se para a esperarte | Sales, cierras y **cuentas hasta cien** sin darte la vuelta. **Se juega** eso: ruidos detrás de ti, la puerta, pasos, y tú mirando al frente. Si te giras, se queda un rato más y vuelves a empezar |
 | **Nora** | *Con los pies en el agua.* En el mapa puse «frío». Hay que ver qué mapa más malo | *Por el Teléfono, ya lejos.* Ciento uno. Has contado muy despacio. Gracias |
 | **Elvira** | *Hay dos platos, y los dos están usados.* | Sigue poniendo dos platos. Pero ahora, los domingos, suena su Teléfono y nadie habla. Ella tampoco cuelga |
-| **Hugo** | La caja llega para el viaje y sobra. Voy para allá. …Por una vez, sé dónde es | Este año no me ha dicho ningún sitio. …No me lo cuentes. De verdad. No me lo cuentes |
+| **Estrada** | La caja llega para el viaje y sobra. Voy para allá. …Por una vez, sé dónde es | Este año no me ha dicho ningún sitio. …No me lo cuentes. De verdad. No me lo cuentes |
 | **Te llevas** | **Su mapa, sin acabar.** Una vez al día señala un sitio con guardia que no has pisado | **Sus llamadas.** Una vez al día suena el Teléfono y te cuenta un escondrijo que no conoce nadie más |
 
 Ninguna de las dos pega más fuerte.
 
-*La foto está colgada en la centralita, y Hugo dice por fin qué oyó:*
+*La foto está colgada en la centralita, y Estrada dice por fin qué oyó:*
 
-> **Hugo:** A alguien que pedía ayuda, muy lejos. Me dijeron que era el viento. Desde entonces, las cojo todas.
+> **Estrada:** A alguien que pedía ayuda, muy lejos. Me dijeron que era el viento. Desde entonces, las cojo todas.
 
 ---
 
 ## Si ya has renacido
 
-Nadie se acuerda de ti. Lo hecho se queda, y Hugo vuelve a presentarse:
+Nadie se acuerda de ti. Lo hecho se queda, y Estrada vuelve a presentarse:
 
-> **Hugo:** Centralita. …Juraría que esta respiración la conozco.
+> **Estrada:** Centralita. …Juraría que esta respiración la conozco.
 
 ---
 

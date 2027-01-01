@@ -2,12 +2,12 @@
 
 La **segunda misión principal**: buscar la aldea de tu raza, que te reconozca y ganarte su forma.
 
-🟨 **Guion, para que lo confirme el autor. Nada de lo que se dice aquí está en el juego.** Sale de su bloque del 2026-12-26 y de lo confirmado después en [`PROPUESTA-RAZAS-Y-MUNDO.md`](PROPUESTA-RAZAS-Y-MUNDO.md) y [`DISENO-RAZAS.md`](DISENO-RAZAS.md).
+✅ **Confirmado por el autor el 2027-01-01:** de la O1 a la O6, los nombres y que en la visión hable la voz. Sale de su bloque del 2026-12-26 y de lo confirmado después en [`PROPUESTA-RAZAS-Y-MUNDO.md`](PROPUESTA-RAZAS-Y-MUNDO.md) y [`DISENO-RAZAS.md`](DISENO-RAZAS.md).
 
 - 🟦 **Tuyo**: lo que pediste tú.
 - 🟨 **Mío**: cómo lo contaría. Se cambia sin romper nada.
 
-Aquí está **entera la de los humanos**. Las otras cinco se hacen con la misma plantilla, y al final está [en qué cambia cada una](#las-otras-cinco). Lo que necesito que confirmes está en [una sola tabla](#lo-que-necesito-que-confirmes).
+Aquí está **entera la de los humanos**. Las otras cinco se hacen con la misma plantilla, y al final está [en qué cambia cada una](#las-otras-cinco). Lo que se decidió está en [una sola tabla](#lo-que-se-decidió).
 
 ## De un vistazo
 
@@ -35,15 +35,15 @@ Aquí está **entera la de los humanos**. Las otras cinco se hacen con la misma 
 
 ## Quién sale
 
-Los nombres son propuesta, como los demás de [`NOMBRES.md`](NOMBRES.md).
+Los nombres los puso el autor: [`NOMBRES.md`](NOMBRES.md#6-las-aldeas-de-cada-raza).
 
 | | Quién es | Cómo se le reconoce |
 |---|---|---|
-| **Pía** | Vigila la entrada de la aldea, y se escapa de ella siempre que puede. Quiere ver el mundo del que hablan los viejos | Diecisiete años, las botas de otra persona y plumas negras en el pelo |
-| **Casilda** | La que manda mientras no manda el Huésped. Solo contesta una pregunta si le contestas otra | Muy mayor, muy recta, con el medallón al cuello. No se lo quita ni para dormir |
-| **Los Pardo** | Dos hermanos que pelean como uno. Llevan sin hablarse desde que eran pequeños, y no se les nota | La misma ropa, del revés uno del otro |
-| **Fausta** | La herrera. Nadie la ha movido nunca del sitio | Los brazos como troncos y un yunque que usa de taburete |
-| **Leandro** | **El Huésped.** Lleva cuarenta años ganando el torneo y está cansadísimo | Pelo blanco, hombros caídos y ojos de no haber dormido |
+| **Bilina** | Vigila la entrada de la aldea, y se escapa de ella siempre que puede. Quiere ver el mundo del que hablan los viejos | Diecisiete años, las botas de otra persona y plumas negras en el pelo |
+| **Ruxiona** | La que manda mientras no manda el Huésped. Solo contesta una pregunta si le contestas otra | Muy mayor, muy recta, con el medallón al cuello. No se lo quita ni para dormir |
+| **Los Grin** | Dos hermanos que pelean como uno. Llevan sin hablarse desde que eran pequeños, y no se les nota | La misma ropa, del revés uno del otro |
+| **Kibara** | La herrera. Nadie la ha movido nunca del sitio | Los brazos como troncos y un yunque que usa de taburete |
+| **Pablo** | **El Huésped.** Lleva cuarenta años ganando el torneo y está cansadísimo | Pelo blanco, hombros caídos y ojos de no haber dormido |
 
 ---
 
@@ -55,7 +55,7 @@ Los nombres son propuesta, como los demás de [`NOMBRES.md`](NOMBRES.md).
 
 > **???:** A ese no lo habéis contado.
 
-🟨 *La voz con interrogaciones es la que ya decidiste en la K3. Si prefieres que aquí no hable nadie, se queda en la imagen.*
+*La voz con interrogaciones es la de la K3.*
 
 *(Suena el Teléfono.)*
 
@@ -100,14 +100,14 @@ Los nombres son propuesta, como los demás de [`NOMBRES.md`](NOMBRES.md).
 
 **Se juega:** con el Gyo, la ves. Está a diez pasos, comiéndose una manzana tuya.
 
-> **Pía:** ¿Me ves? No me ves. Nadie me ve.
-> **Pía:** …Me estás viendo.
+> **Bilina:** ¿Me ves? No me ves. Nadie me ve.
+> **Bilina:** …Me estás viendo.
 
 *(Pelea. Cada poco vuelve a esconderse: hay que volver a mirarla con el Gyo.)*
 
-> **Pía:** Vale, vale. ¡Vale! No le digas a nadie que me has ganado. Y menos a Casilda, que no sabe que salgo.
-> **Pía:** Llevas el ala. Nosotros también. Hubo gente que se marchó de la aldea hace muchísimo, y ya nadie se acuerda de por dónde. Yo sí. Quepo.
-> **Pía:** Toma. Cuando se abra el mar, ven a donde no haya nada y levántala.
+> **Bilina:** Vale, vale. ¡Vale! No le digas a nadie que me has ganado. Y menos a Ruxiona, que no sabe que salgo.
+> **Bilina:** Llevas el ala. Nosotros también. Hubo gente que se marchó de la aldea hace muchísimo, y ya nadie se acuerda de por dónde. Yo sí. Quepo.
+> **Bilina:** Toma. Cuando se abra el mar, ven a donde no haya nada y levántala.
 
 Te da una **pluma negra**. Es lo que señala la entrada.
 
@@ -119,7 +119,7 @@ Te da una **pluma negra**. Es lo que señala la entrada.
 
 **Se juega:** la pluma señala un claro del Umbral donde no hay nada. Con el Gyo, hay una puerta. Quien no sea de tu raza no ve nada aunque esté a tu lado.
 
-### Cornejal
+### Cruelo
 
 Una hoya entre peñas, a cielo abierto, con las casas de piedra y pizarra agarradas a las paredes. Nidos en todas partes. En el centro, **la piedra**: un redondel gastado de tanto pelear encima.
 
@@ -129,55 +129,55 @@ Una hoya entre peñas, a cielo abierto, con las casas de piedra y pizarra agarra
 
 ### La puerta
 
-> **Pía:** ¡Alto! ¿Quién va? *(en voz baja)* Tú no me conoces de nada.
+> **Bilina:** ¡Alto! ¿Quién va? *(en voz baja)* Tú no me conoces de nada.
 
-Sale gente a mirar. Nadie habla. Casilda llega andando despacio.
+Sale gente a mirar. Nadie habla. Ruxiona llega andando despacio.
 
 ### Una por otra 🟦
 
-*Casilda solo contesta si contestas. Se puede elegir el orden, y lo que no preguntes lo puedes preguntar otro día.*
+*Ruxiona solo contesta si contestas. Se puede elegir el orden, y lo que no preguntes lo puedes preguntar otro día.*
 
-> **Casilda:** ¿Eres de los que se marcharon a la isla? De los colonizadores.
+> **Ruxiona:** ¿Eres de los que se marcharon a la isla? De los colonizadores.
 
 | Respuesta | Qué dice |
 |---|---|
-| En la isla no vive nadie | **Casilda:** Claro que sí. Se fue media aldea. Tenían barcos, ilusión y muy poca cabeza. |
-| No sé de quién me hablas | **Casilda:** De gente que creyó que en la isla no le iba a alcanzar. Mis abuelos los despidieron. |
+| En la isla no vive nadie | **Ruxiona:** Claro que sí. Se fue media aldea. Tenían barcos, ilusión y muy poca cabeza. |
+| No sé de quién me hablas | **Ruxiona:** De gente que creyó que en la isla no le iba a alcanzar. Mis abuelos los despidieron. |
 
 > *(Le cuentas lo que hay en Pórpora: enemigos, vecinos que repiten siempre lo mismo, y el Palacio.)*
-> **Casilda:** ¿Siempre lo mismo? …Entonces no son ellos. Son muñecos. Alguien los puso donde estaban.
+> **Ruxiona:** ¿Siempre lo mismo? …Entonces no son ellos. Son muñecos. Alguien los puso donde estaban.
 
 *(Se calla un rato. Nadie en la plaza se mueve.)*
 
-> **Casilda:** Me debes una pregunta.
+> **Ruxiona:** Me debes una pregunta.
 
 | Le preguntas | Qué dice |
 |---|---|
-| **«¿Quién hace eso?»** | **Casilda:** El que reinicia. No tiene nombre, o no lo sabemos. Cuando alguien llega muy lejos, le quita lo que era, y a los demás les quita que se acuerden. Y vuelta a empezar. Y otra. |
-| **«Vengo de un sitio donde también hay gente como yo»** | **Casilda:** Entonces alguien lo consiguió. Salieron de la vuelta y encontraron un mundo donde él no llega. De esos vienes tú. |
-| **«Entonces, ¿por qué me pasó a mí?»** | **Casilda:** Porque entraste. Allí no llega. Pero tú cruzaste, y aquí sí. |
-| **«¿Por qué vosotros os acordáis?»** | **Casilda:** Porque no nos ve. Llevamos tanto escondidos que se nos ha olvidado salir. |
+| **«¿Quién hace eso?»** | **Ruxiona:** El que reinicia. No tiene nombre, o no lo sabemos. Cuando alguien llega muy lejos, le quita lo que era, y a los demás les quita que se acuerden. Y vuelta a empezar. Y otra. |
+| **«Vengo de un sitio donde también hay gente como yo»** | **Ruxiona:** Entonces alguien lo consiguió. Salieron de la vuelta y encontraron un mundo donde él no llega. De esos vienes tú. |
+| **«Entonces, ¿por qué me pasó a mí?»** | **Ruxiona:** Porque entraste. Allí no llega. Pero tú cruzaste, y aquí sí. |
+| **«¿Por qué vosotros os acordáis?»** | **Ruxiona:** Porque no nos ve. Llevamos tanto escondidos que se nos ha olvidado salir. |
 
-> **Casilda:** Me toca. Si sabías que aquí vive él, ¿a qué has venido?
+> **Ruxiona:** Me toca. Si sabías que aquí vive él, ¿a qué has venido?
 
 | Respuesta | Qué dice |
 |---|---|
-| A por respuestas | **Casilda:** Pues ya las tienes. Y sigues aquí. Así que no era eso. |
-| Creo que ya me ha reiniciado alguna vez | **Casilda:** …Siéntate. Pía, trae algo de cenar. |
-| Me estoy haciendo fuerte | **Casilda:** Eso decían todos. Casi siempre, justo antes. |
+| A por respuestas | **Ruxiona:** Pues ya las tienes. Y sigues aquí. Así que no era eso. |
+| Creo que ya me ha reiniciado alguna vez | **Ruxiona:** …Siéntate. Bilina, trae algo de cenar. |
+| Me estoy haciendo fuerte | **Ruxiona:** Eso decían todos. Casi siempre, justo antes. |
 
 ### La ropa 🟦
 
 Se fijan en lo que llevas puesto.
 
 - **Sin la túnica de tu clan:**
-  > **Casilda:** Puedes cenar y puedes dormir. Pelear, no. Aquí no se pelea sin decir de quién eres, y tú no llevas nada que lo diga.
+  > **Ruxiona:** Puedes cenar y puedes dormir. Pelear, no. Aquí no se pelea sin decir de quién eres, y tú no llevas nada que lo diga.
 - **Con túnica, sin pegatinas de jefes:**
-  > **Fausta:** Bien cosida. ¿Y qué has hecho con ella puesta?
+  > **Kibara:** Bien cosida. ¿Y qué has hecho con ella puesta?
 - **Con pegatinas,** miran la de quien más cueste vencer y la reconocen:
-  > **Un Pardo:** Esa es la de **[el enemigo]**.
+  > **Un Grin:** Esa es la de **[el enemigo]**.
   > **El otro:** Esa no se la pone cualquiera.
-  > **Casilda:** La tela no miente. Que se prepare la piedra.
+  > **Ruxiona:** La tela no miente. Que se prepare la piedra.
 
 Esa noche te enseñan **el Hatsu de la aldea**: la Bandada.
 
@@ -187,34 +187,34 @@ Esa noche te enseñan **el Hatsu de la aldea**: la Bandada.
 
 | | Cómo pelea | Cómo se le coge el truco |
 |---|---|---|
-| **Pía** | No para quieta y se esconde a cada momento | Con el Gyo, como la primera vez. Ahora tira piedras |
-| **Los Pardo** | Lo que le haces a uno le cura al otro | Los dos a la vez, o muy seguidos |
-| **Fausta** | No se mueve. Lo que le tiras, lo devuelve | Dejar que dé ella: después de cada golpe tarda en levantar el yunque |
-| **Leandro** | Una nube de cuervos, y dentro, él. Los cuervos no hacen daño; él, sí | Solo uno de todos no aletea |
+| **Bilina** | No para quieta y se esconde a cada momento | Con el Gyo, como la primera vez. Ahora tira piedras |
+| **Los Grin** | Lo que le haces a uno le cura al otro | Los dos a la vez, o muy seguidos |
+| **Kibara** | No se mueve. Lo que le tiras, lo devuelve | Dejar que dé ella: después de cada golpe tarda en levantar el yunque |
+| **Pablo** | Una nube de cuervos, y dentro, él. Los cuervos no hacen daño; él, sí | Solo uno de todos no aletea |
 
-Antes de Leandro:
+Antes de Pablo:
 
-> **Leandro:** Cuarenta años. ¿Sabes lo que hace que no duermo en una cama? El cuervo duerme de pie.
-> **Leandro:** No voy a dejarme. Ya lo intenté una vez, y el medallón lo nota.
+> **Pablo:** Cuarenta años. ¿Sabes lo que hace que no duermo en una cama? El cuervo duerme de pie.
+> **Pablo:** No voy a dejarme. Ya lo intenté una vez, y el medallón lo nota.
 
 ## 7 · El medallón
 
-*(Casilda se quita el medallón por primera vez. Lo pone sobre el hombro de Leandro. Algo negro, con alas, pasa de él a la plata, y de la plata a ti.)*
+*(Ruxiona se quita el medallón por primera vez. Lo pone sobre el hombro de Pablo. Algo negro, con alas, pasa de él a la plata, y de la plata a ti.)*
 
-> **Leandro:** …Qué silencio.
-> **Leandro:** ¿Alguien tiene una almohada?
+> **Pablo:** …Qué silencio.
+> **Pablo:** ¿Alguien tiene una almohada?
 
-> **Casilda:** Huésped. Así se llama a quien lleva dentro a otro. Y el Huésped manda, así que ya puedes ir pensando algo.
-> **Casilda:** Tu clan es el que hiciste tú. Este es el que te hizo a ti. No tienes que elegir.
+> **Ruxiona:** Huésped. Así se llama a quien lleva dentro a otro. Y el Huésped manda, así que ya puedes ir pensando algo.
+> **Ruxiona:** Tu clan es el que hiciste tú. Este es el que te hizo a ti. No tienes que elegir.
 
-**Ganas:** el medallón, la forma del cuervo y Cornejal.
+**Ganas:** el medallón, la forma del cuervo y Cruelo.
 
 ### Ser jefe 🟨
 
-No habría que llevar dos pueblos. **Cornejal se lleva sola:**
+No habría que llevar dos pueblos. **Cruelo se lleva sola:**
 
 - **Cada tres días te guardan algo** de lo que usa tu raza para mejorarse, de buena nota. Para los humanos, partes de bestia.
-- **De vez en cuando te preguntan algo** y eliges entre dos cosas. Por ejemplo: «Pía quiere salir de verdad, por la puerta. ¿La dejamos?». Si dices que sí, puede acabar en tu clan.
+- **De vez en cuando te preguntan algo** y eliges entre dos cosas. Por ejemplo: «Bilina quiere salir de verdad, por la puerta. ¿La dejamos?». Si dices que sí, puede acabar en tu clan.
 - **Nadie ataca la aldea** y nada se pierde por no ir.
 
 La guerra entre aldeas 🟦 queda para cuando estén las seis.
@@ -227,7 +227,7 @@ La misma historia, con otra gente, otro sitio y otro torneo. Cada una lleva su p
 
 | Raza | Marca | Aldea 🟨 | Cómo es |
 |---|---|---|---|
-| **Humana** | Un ala | **Cornejal** | Una hoya entre peñas, llena de nidos |
+| **Humana** | Un ala | **Cruelo** | Una hoya entre peñas, llena de nidos |
 | **Vampiros** | Unos colmillos | **La Velada** | Una ciudad colgada del techo de una cueva. Siempre es de noche |
 | **Autómatas** | Un engranaje | **La Maestranza** | Un taller que no ha parado nunca. Las casas también se mueven |
 | **Gente del agua** | Una ola | **Bajamar** | Un lago debajo de la sal, con las casas en el fondo |
@@ -240,17 +240,17 @@ La entrada de las seis está en el mismo distrito, **el Umbral**, que es el prim
 
 Para no gastar el final: quién es el que reinicia, la voz, que el Primero se llama Iven y que no fue el primero. En la aldea solo saben que existe, no qué es.
 
-## Lo que necesito que confirmes
+## Lo que se decidió
 
-Con «sí a todo» vale. Si no, dime solo los números que cambiarías.
+Todo que sí, el 2027-01-01.
 
-| | Pregunta | Por defecto |
+| | Qué | Por qué |
 |---|---|---|
-| **O1** | Tus antepasados salieron de la vuelta y encontraron el mundo normal, donde él no llega. A ti te alcanzó **porque cruzaste a Pórpora** | Sí. Une lo que pediste con lo de que la gente recuerda auras y no caras |
-| **O2** | Los vecinos de Pórpora son **muñecos** del juego de cartas. Los colonizadores de verdad ya no están | Sí. No se dice qué fue de ellos |
-| **O3** | En la aldea lo llaman **«el que reinicia»**, sin nombre ni cara | Sí |
-| **O4** | Las tres pistas: **la marca, la hoja de más y quien te sigue** | Sí |
-| **O5** | **Pía**, que te sigue por el mundo y luego finge no conocerte | Sí. En cada raza sería alguien distinto |
-| **O6** | **Leandro**, el Huésped, tiene ganas de perder y no puede dejarse | Sí. Así quitarle la forma no es una faena |
-| **O7** | Los nombres: **Cornejal**, Pía, Casilda, los Pardo, Fausta y Leandro | Van a la lista de [`NOMBRES.md`](NOMBRES.md) |
-| **O8** | En la visión, ¿habla la voz, o nadie? | Habla: «A ese no lo habéis contado» |
+| **O1** | Tus antepasados salieron de la vuelta y encontraron el mundo normal, donde él no llega. A ti te alcanzó **porque cruzaste a Pórpora** | Une lo que pediste con lo de que la gente recuerda auras y no caras |
+| **O2** | Los vecinos de Pórpora son **muñecos** del juego de cartas. Los colonizadores de verdad ya no están | No se dice qué fue de ellos |
+| **O3** | En la aldea lo llaman **«el que reinicia»**, sin nombre ni cara | En la aldea saben que existe, no qué es |
+| **O4** | Las tres pistas: **la marca, la hoja de más y quien te sigue** | Una por estrella, sin prisa |
+| **O5** | **Bilina**, que te sigue por el mundo y luego finge no conocerte | En cada raza sería alguien distinto |
+| **O6** | **Pablo**, el Huésped, tiene ganas de perder y no puede dejarse | Así quitarle la forma no es una faena |
+| **O7** | Los nombres: **Cruelo**, Bilina, Ruxiona, los Grin, Kibara y Pablo | Los puso el autor |
+| **O8** | En la visión habla la voz | «A ese no lo habéis contado» |

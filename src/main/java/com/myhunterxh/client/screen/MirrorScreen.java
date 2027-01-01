@@ -18,7 +18,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.ArrayList;
 import java.util.List;
 
-/** El espejo: cómo se te ve. Lo que deja cada renacer y, en títulos y auras, también lo del Sin Nombre. */
+/** El espejo: cómo se te ve. Lo que deja cada renacer y, en títulos y auras, también lo de Lo Olvidado. */
 public class MirrorScreen extends PickScreen {
 
     private static final int STAGE_H = 118;
@@ -71,7 +71,7 @@ public class MirrorScreen extends PickScreen {
         return out;
     }
 
-    /** Los títulos y las auras del Sin Nombre solo salen cuando ya son tuyos: el resto se ve allí. */
+    /** Los títulos y las auras de Lo Olvidado solo salen cuando ya son tuyos: el resto se ve allí. */
     private static void add(List<Line> out, INenCapability cap, String id, Component name, int color) {
         Keepsake gift = Keepsake.byId(id);
         if (gift != null || cap.nameless().owns(id)) out.add(new Line(id, name, color, cap.nameless().owns(id), gift));

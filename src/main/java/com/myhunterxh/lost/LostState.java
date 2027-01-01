@@ -30,7 +30,7 @@ public final class LostState {
     private int asked, far = 1, heard;
     /** Desde cuándo se busca, y cuándo puede volver a sonar. */
     private long since, next;
-    /** Hugo ha dicho dónde está; todo a unos pasos, para probar. */
+    /** Estrada ha dicho dónde está; todo a unos pasos, para probar. */
     private boolean aided, close;
     /** Los de hoy, y qué día es hoy. */
     private int today;

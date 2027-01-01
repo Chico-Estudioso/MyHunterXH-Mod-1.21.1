@@ -556,7 +556,7 @@ def osvaldo_gafas(): return osvaldo('osvaldo_gafas', True, True)
 
 
 def simon(name='simon', today=False):
-    """Quien hizo las tumbas: el delantal de panadero lleno de barro. Hoy es Temprano: el mismo delantal, con harina, la gorra y la cesta al brazo."""
+    """Quien hizo las tumbas: el delantal de panadero lleno de barro. Hoy es YaporAky: el mismo delantal, con harina, la gorra y la cesta al brazo."""
     hair = ramp('3a2414 51351e 6b482a 86603a a27a4e') if not today else ramp('6a5a4a 83725f 9c8b76 b6a58e d0c0a8')
     s = someone(name, TAN, hair, (72, 96, 70), front=3)
     for x in (1, 6): s.dot(HEAD['f'], x, 5, (222, 146, 116))                              # colorado, del horno
@@ -591,7 +591,7 @@ def temprano(): return simon('temprano', True)
 
 
 def vesna_joven():
-    """Vesna hace veinte años: la misma ceja partida, la trenza todavía roja y la moneda al cinto. Sin sombrero, sin gafas y sin bufanda."""
+    """Vispen hace veinte años: la misma ceja partida, la trenza todavía roja y la moneda al cinto. Sin sombrero, sin gafas y sin bufanda."""
     s = someone('vesna_joven', TAN, RED, (70, 92, 84), True)
     s.dot(HEAD['f'], 6, 3, TAN[4]); s.dot(HEAD['f'], 6, 6, TAN[0])
     top = ramp('1e4a48 2a6260 387b78 4b9591 66aeaa')
@@ -605,7 +605,7 @@ def vesna_joven():
 
 
 def hugo_joven():
-    """Hugo hace veinte años: el pelo rojo, corto, y una bufanda. Mira a otro lado."""
+    """Estrada hace veinte años: el pelo rojo, corto, y una bufanda. Mira a otro lado."""
     s = someone('hugo_joven', TAN, RED, (90, 74, 48), front=3)
     for x in (1, 6): s.dot(HEAD['f'], x, 7, RED[2]); s.dot(HEAD['f'], x, 6, RED[1])
     coat, scarf = ramp('23324a 304360 405676 526b8e'), ramp('8a8a86 a3a39e bbbbb5 d1d1cb e4e4df')
@@ -634,7 +634,7 @@ def ines():
 
 
 def segunda():
-    """Sol Abarca: cera de vela por los hombros, y media cara tapada. Repite lo que ya ha pasado una vez."""
+    """Bi Dueto: cera de vela por los hombros, y media cara tapada. Repite lo que ya ha pasado una vez."""
     s = someone('segunda', PALE, ramp('2a1838 3a2450 4d3368 634683 7c5e9e'), (196, 150, 236), True, front=3)
     robe, wax = ramp('140f1d 1f182c 2c233e 3b3052 4d4069'), ramp('c0b48c d6cba6 e8dfc0 f5efd8')
     s.wrap(BODY, robe, low=1, high=4); s.wrap(ARM, robe, 0, 11, 1, 4)
@@ -1051,7 +1051,7 @@ def perseguidor():
 
 
 def dalia_cara():
-    """Dalia sin sombrero ni gafas, y sin el guante de una mano. Tiene los ojos de alguien que está a punto de reírse."""
+    """Luna sin sombrero ni gafas, y sin el guante de una mano. Tiene los ojos de alguien que está a punto de reírse."""
     hair = ramp('17120f 241c17 342922 463830 5a4a3f')
     s = someone('dalia_cara', PALE, hair, (74, 124, 108), True, 2)
     for x in (1, 6): s.dot(HEAD['f'], x, 5, (226, 160, 140)); s.dot(HEAD['f'], x, 3, hair[1])

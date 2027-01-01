@@ -17,7 +17,7 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 
 import java.util.Optional;
 
-/** Puertas, guaridas, sellos, maravillas y restos del Continente; del Sin Nombre, solo los restos. Y la aldea de cada hoya. Qué se construye lo dice el chunk. */
+/** Puertas, guaridas, sellos, maravillas y restos del Continente; de Lo Olvidado, solo los restos. Y la aldea de cada hoya. Qué se construye lo dice el chunk. */
 public class ContinentStructure extends Structure {
 
     public static final MapCodec<ContinentStructure> CODEC = simpleCodec(ContinentStructure::new);

@@ -9,7 +9,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
- * Servidor -> cliente: lo que lleva hecho en el Sin Nombre, la grieta más cercana y cómo va la Fila.
+ * Servidor -> cliente: lo que lleva hecho en Lo Olvidado, la grieta más cercana y cómo va la Fila.
  *
  * @param open la pantalla que hay que abrir («compass» o «favor»), o vacío
  */

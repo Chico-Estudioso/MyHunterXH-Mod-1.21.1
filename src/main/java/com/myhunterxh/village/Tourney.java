@@ -75,7 +75,7 @@ public final class Tourney {
             p.displayClientMessage(no == null ? tr("chief") : no, true);
             return;
         }
-        Component text = tr("offer", next.ordinal() + 1, Round.values().length, next.who.getFirst().who(home, 0).label());
+        Component text = tr("offer", next.ordinal() + 1, Round.values().length, next.label(home));
         StoryChoices.ask(p, who.actor(), who.cast().label(), text, List.of(
                 new StoryChoices.Option("fight", tr("offer.fight"), tr("offer.fight.detail")),
                 new StoryChoices.Option("later", tr("offer.later"), Component.empty())), (q, pick) -> { if (pick.equals("fight")) start(q, home); }, null);
@@ -97,7 +97,7 @@ public final class Tourney {
         if (old != null) old.clean();
         Bout bout = round.bout(new Bout.Call(p, round, home, level, at));
         NOW.put(p.getUUID(), bout);
-        Expedition.title(p, round.who.getFirst().who(home, 0).label(), tr("round", round.ordinal() + 1, Round.values().length));
+        Expedition.title(p, round.label(home), tr("round", round.ordinal() + 1, Round.values().length));
         return bout;
     }
 

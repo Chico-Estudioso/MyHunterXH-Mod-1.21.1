@@ -50,7 +50,7 @@ Va entre la de «Cero» y elegir la habilidad nata. Dura un minuto y medio y se 
 |---|---|
 | Meruem, sentado en su tablero | **El Primero:** Un rey se escondió en un juego para no tenerlo cerca. |
 | El Corazón Escarlata apretándolo contra el pecho | **El Primero:** Un ladrón creyó que latía por él. |
-| La casa Sorède, a oscuras | **El Primero:** Una familia lo guardó cien puertas adentro. No lo usó. Tampoco durmió. |
+| La casa Yevia, a oscuras | **El Primero:** Una familia lo guardó cien puertas adentro. No lo usó. Tampoco durmió. |
 | Una mano que se abre junto al mar | **El Primero:** Y antes de todos ellos, yo. Volví de un sitio donde lo que pesa te mata. Así que lo solté. |
 | La sala del principio, con Gon y Netero, vista desde fuera | **El Primero:** Y luego estás tú. Mira bien esa sala. |
 
@@ -79,7 +79,7 @@ Va entre la de «Cero» y elegir la habilidad nata. Dura un minuto y medio y se 
 | Unas puertas enormes en el mar | «Detrás del mar hay más mundo que mundo.» | Continente Oscuro: segundo renacer |
 | Una muralla y una voz que cuenta | «Y detrás de eso, alguien contando.» | Segunda Muralla: tercer renacer |
 | Tú, con la sombra de una bestia encima | «Y dentro de ti, algo que aún no ha salido.» | Forma híbrida: cuando tenga modelo |
-| Nada: un hueco sin estrellas | «Y luego, lo que no tiene nombre.» | El Sin Nombre: tercer renacer |
+| Nada: un hueco sin estrellas | «Y luego, lo que no tiene nombre.» | Lo Olvidado: tercer renacer |
 
 > **El Primero:** Todo eso no cabe en una vida. Por eso te regalo otra.
 >

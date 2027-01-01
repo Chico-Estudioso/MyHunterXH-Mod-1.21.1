@@ -90,7 +90,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     plano en `Plans`; un oficio, en `Job`; un encargo, en `Errand`; y sus textos. **No da fuerza a quien juega**, solo cosas que ya se consiguen jugando, más
     despacio. **Nada puede dejarlo parado**: los oficios los reparte `Staff`, lo que pide un candidato y cómo se consigue es de `Topic`, y el consejo de la Sede sale solo de `Advice`. Algo nuevo que
     haya que hacer añade ahí su consejo; `ClanTests.adviceIsEnough` juega sesenta días pulsando solo ese botón. `ClanTests.economy` juega sesenta días: mirar sus líneas `CLAN` antes de tocar un número. Para probar: `/hxh clan pueblo 2`.
-33. **El Sin Nombre** (`nameless/`): un eco se hace con `Echoes.make` y no da experiencia ni botín, solo ceniza (`Ashes`). **Nada de lo que se compra o se gana ahí pega más fuerte.** Un favor
+33. **Lo Olvidado** (`nameless/`): un eco se hace con `Echoes.make` y no da experiencia ni botín, solo ceniza (`Ashes`). **Nada de lo que se compra o se gana ahí pega más fuerte.** Un favor
     es una entrada en `Favor` y una carga, en `Burden`; lo que hacen, en `Row`. Un combate de jefe con otras reglas es un `BossTerms`, nunca un kit aparte. Un color de aura va en `Tint` y se
     pinta con `cap.auraColor()`, no con el color del tipo. `EcoCheck` lo juega en la CI: mirar sus líneas `ECO`. Para probar: `/hxh sinnombre <hondura>`.
 34. **Lo que deja cada renacer**: una entrada en `prestige/Keepsake` y sus textos; se pone en `MirrorScreen`. **Nada de eso pega más fuerte.** Lo que
@@ -104,7 +104,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     el cuello son tela, no cajas: su forma sale de `RobeCloth`, sin clases de Minecraft, y `RobeTests.clothCoversTheBody` falla si el cuerpo la atraviesa. **No da estadísticas.** Algo nuevo que se vea puesto en el
     jugador se añade a `RobeExtra`, para poder esconderlo. A la gente del clan se la pone `UniformLayer`. Si se toca el dibujo del jugador o el de la gente del clan, mirar las fotos `tunica-*` y `clan-tunica` de la CI. Para probar: `/hxh tunica`.
 
-37. **Cuarto acto**: el orden y lo que falta siguen en `expedition/Districts`; lo que dice Beyra y el cuarto renacer, en `ActFour`. Una manera nueva de aguantar un distrito es un
+37. **Cuarto acto**: el orden y lo que falta siguen en `expedition/Districts`; lo que dice Sergon y el cuarto renacer, en `ActFour`. Una manera nueva de aguantar un distrito es un
     `Answer` y su rama en `Pressure`. Lo que haya que repetir de memoria se hace con `Chant`. Un recuerdo es una línea en `ContinentSite` y su texto `memory.myhunterxh.<id>` en los dos idiomas. `WallCheck` lo juega
     en la CI: mirar sus líneas `MURALLA` y `ALIENTO`. Para probar: `/hxh expedicion <distrito> [guarida|puerta|fin]`.
 
@@ -202,7 +202,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 73. **La comparación de la Tarjeta** (`nen/system/RivalSheets`): lo que cuenta de quien mira va en `Self`, y «¿Qué me falta?» repite la cuenta cambiando una sola cosa. Algo nuevo que ayude a ganar se añade a `needs`, y si no cambia el veredicto no se dice que lo cambia. Quien no cabe en la ficha (el Primero, un gigante) sale de `beyond`. Mirar las
     líneas `COMPARAR` y las fotos `gui-comparar*` de la CI.
 74. **Las llamadas del Buscador** (`lost/`, `docs/GUION-LA-VOZ.md`): quien se pierde es una entrada en `Caller`, con la pregunta que contesta fatal, y sus textos: `line` (con su nombre delante), `card`, `about`, `again`, `hello`, `bad`, `near`, `found` y `thanks`. **Lo que cuentan es siempre verdad** y sale del
-    mundo por `Trail`, que mira el bioma por lo que es y no carga terreno. **Sin brújula, y nunca sin salida**: con las rayas basta para llegar, y Hugo triangula. Algo nuevo que se complique es una entrada en `Trouble` y su rama en `Rescue`. La pantalla no sabe dónde está quien se busca (`LostState.view`). Mirar las líneas `LLAMADA` de la CI y las fotos
+    mundo por `Trail`, que mira el bioma por lo que es y no carga terreno. **Sin brújula, y nunca sin salida**: con las rayas basta para llegar, y Estrada triangula. Algo nuevo que se complique es una entrada en `Trouble` y su rama en `Rescue`. La pantalla no sabe dónde está quien se busca (`LostState.view`). Mirar las líneas `LLAMADA` de la CI y las fotos
     `gui-centralita*` y `trama-cobertura`. Para probar: `/hxh llamada [quién] [hambre|lobos|bateria]`.
 75. **Los golpes del Forajido** (`heist/`, `docs/GUION-EL-NOMBRE.md`): las reglas viven solo en `Heists`, y cuánto sube la alarma, en `Alarm`, que es la misma para el mundo y para la trama. Van sobre los sitios con guardia: `Garrison` pregunta a `Heists` si alguien está
     dando uno ahí, y no al revés. Alguien nuevo en la banda es una entrada en `Crew` con lo que cambia; una firma, en `Signature`. Una casa con guardia de una trama hereda de `plot/nombre/Job`. **Se gana sin pelear, y perder no cuesta nada**: `HeistTests` lo juega de las cuatro maneras. Mirar las líneas `GOLPE` de la CI y

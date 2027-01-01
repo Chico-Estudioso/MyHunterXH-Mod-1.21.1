@@ -59,7 +59,7 @@ Quien ya tenía una de antes de este cambio la conserva puesta, y puede cambiarl
 | Superando una Calamidad | Brion, Hellbell, Ai, Pap y Zobae |
 | Con la historia de Pórpora | El corazón partido |
 | Con las tres primeras estrellas | La estrella, la huella y el puño vendado |
-| De otras maneras | Una alfa estudiada entera, el piso 200 del Coliseo, la hondura 5 del Sin Nombre y fundar un clan |
+| De otras maneras | Una alfa estudiada entera, el piso 200 del Coliseo, la hondura 5 de Lo Olvidado y fundar un clan |
 
 Las hazañas de antes cuentan: la primera vez que se entra, salen todas juntas.
 
