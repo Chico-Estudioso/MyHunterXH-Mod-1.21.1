@@ -32,6 +32,14 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.145.0] — 2027-01-01 — Lo que dicen los caníbales (#PRCANIBAL)
+
+- **Quince frases del autor,** guiños a *Tokyo Ghoul*. Un caníbal suelta una cuando pasas cerca, de vez en cuando, y otra cuando le hablas. Se lee en japonés y, debajo, en tu idioma.
+- **Hay frases de hombre y de mujer,** unas solo al acercarte y otras solo al hablar. No se repiten hasta haber oído las demás, y nadie las dice en mitad de una pelea ni encima de otra conversación.
+- **Los dos primeros caníbales,** un hombre y una mujer vestidos para cenar. Su aldea no está todavía: de momento se ven con un comando.
+- **Corregido de paso:** el generador de caras tenía dos lanas con el mismo nombre, y al volver a usarlo le cambiaba la bufanda a Estrada.
+- Para probar: `/hxh aldea gente canibal`.
+
 ## [0.143.0] — 2027-01-01 — A los jefes se llega progresando (#366)
 
 - **Las cartas de jefe contestan a quien es Cazador ★3** o ya se ha ganado la isla. Antes, con buen equipo de Minecraft se podía retar a Illumi recién aprobado el Examen, quedarse la llave de Pórpora y saltarse el arco 2. Si es pronto, la carta no se gasta y el Libro dice qué falta.
