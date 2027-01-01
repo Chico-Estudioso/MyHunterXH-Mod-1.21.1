@@ -1,6 +1,6 @@
 # Las seis alfas de Pórpora
 
-Aquí está cómo es cada una, qué gesto lleva cada golpe suyo y lo que falta para verlas cazando. **Las seis tienen cuerpo** y esperan el visto bueno del autor 🟨. **No están enganchadas:** en el juego siguen siendo animales de Minecraft agrandados.
+Aquí está cómo es cada una, qué gesto lleva cada golpe suyo y cómo están enganchadas a la caza. **Las seis pelean ya con su cuerpo** 🔀: falta que el autor las cace.
 
 Los golpes, los tiempos y las medidas salen de `hunt/alpha/` (`AlphaMove`, `AlphaKind`, `AlphaEntity`). No se tocan, ni la caja de golpes tampoco.
 
@@ -14,14 +14,14 @@ Los golpes, los tiempos y las medidas salen de `hunt/alpha/` (`AlphaMove`, `Alph
 
 | Alfa | Zona | Huesos | Cubos | Tamaño en el juego |
 |---|---|---|---|---|
-| [Lobo hueco](#lobo-hueco) | Bosque | 38 | 188 | ×1,2 |
-| [Tigre blanco](#tigre-blanco) | Sierra | 38 | 190 | ×1,25 |
-| [Tortuga de guerra](#tortuga-de-guerra) | Costa | 57 | 262 | ×1,33 |
-| [Cucaracha de fuego](#cucaracha-de-fuego) | Pradera | 46 | 216 | ×1,33 |
-| [Acechador](#acechador) | Pantano | 62 | 204 | ×1,33 |
-| [Gusano reptante](#gusano-reptante) | Altiplano | 42 | 209 | ×1,33 |
+| [Lobo hueco](#lobo-hueco) | Bosque | 38 | 188 | ×1,1 |
+| [Tigre blanco](#tigre-blanco) | Sierra | 38 | 190 | ×1,1 |
+| [Tortuga de guerra](#tortuga-de-guerra) | Costa | 57 | 262 | ×1,1 |
+| [Cucaracha de fuego](#cucaracha-de-fuego) | Pradera | 46 | 216 | ×1,25 |
+| [Acechador](#acechador) | Pantano | 62 | 204 | ×1,1 |
+| [Gusano reptante](#gusano-reptante) | Altiplano | 42 | 209 | ×1,25 |
 
-El tamaño es una propuesta 🟨: la caja de golpes no cambia, así que se ajusta al engancharlas.
+El tamaño está ajustado a la caja de golpes, que no cambia: el tronco, sin contar patas, antenas ni arpones, queda a su altura.
 
 ## Lobo hueco
 
@@ -107,17 +107,28 @@ Está hecho de la misma piedra que pisa, en capas, con el ámbar que se le ha id
 
 **`rage`:** abre la flor del todo y tiembla de la cola a la cabeza.
 
-## Para engancharlas
+## Cómo están enganchadas
 
-Cuando el autor lo diga:
+Desde el #362 🔀. El autor dio el visto bueno el 2027-01-01.
 
-- [ ] `AlphaEntity` con GeckoLib y `AlphaRenderer` con su modelo. Con `visuals_3d` apagado, los animales de siempre.
-- [ ] **Estirar el gesto al aviso.** `windup()` lo acorta cuando se enfada y lo cambia con la dificultad: el gesto se estira o se encoge para que el golpe caiga en su tic, como ya hace `entity/Gestures`.
-- [ ] **El gusano se esconde solo.** Hoy `AlphaRenderer` deja de dibujarlo en cuanto se entierra (`isBuried`). Con su modelo hay que dejar que se clave: desaparece a los 0,94 s y vuelve a los 1,43 s.
-- [ ] Ese golpe lo lleva de un sitio a otro (`teleportTo`): que al salir no se le vea cruzar el suelo.
-- [ ] `CarcassRenderer` la tumba. Con su modelo ya cae sola, con `death`: hay que dejar la última postura y no girarla otra vez.
-- [ ] Ajustar el tamaño de cada una a su caja de golpes.
-- [ ] Fotos de cada una en `ClientCheck`: quieta, en cada aviso y muerta. Y mirar que las líneas `ALFA` de la CI no cambien.
+| Qué | Dónde |
+|---|---|
+| Cuánto crece cada una, lo que avanza en una vuelta de sus patas y con qué huesos mira | `hunt/alpha/AlphaForm` |
+| Qué animación toca y por dónde va | `hunt/alpha/AlphaController`, con el reloj de `entity/ClockController` |
+| Lo que el servidor le cuenta al cliente: qué golpe, desde cuándo, dentro de cuánto cae y dónde | `AlphaEntity`, «Su cuerpo» |
+| El modelo, la mirada y el cuerpo tumbado | `client/entity/AlphaBody` |
+| El animal de Minecraft, con `visuals_3d` apagado | `client/entity/AlphaRenderer` |
+
+- **El gesto se ajusta al aviso,** dure lo que dure, y el golpe cae siempre en su tic. Los diez últimos del salto y los dos de la embestida no se estiran: ya va por el aire, o corriendo.
+- **Al andar no hay reloj:** la animación va por los bloques que ha andado. Si se cambia `stride` o `part` en un `_mueve.js`, hay que cambiarlo en `AlphaForm`.
+- **Un golpe se corta** si ya lo ha dado y echa a correr: mejor eso que arrastrar los pies.
+- **El gusano** se dibuja donde va a salir desde que no se le ve, así que no cruza el suelo. Mientras cava no se le puede dar, igual que antes.
+- **Un cuerpo tumbado** es el último instante de `death`. `CarcassRenderer` ya no lo gira.
+
+**Lo que se puede querer cambiar 🟨:**
+
+- **`rage` solo se ve si está quieta.** Si te persigue al llegar a media vida, sigue corriendo: pararla sería cambiar el combate.
+- **La caja de la tortuga es más baja que su caparazón:** 1,4 bloques contra 2,2. Una flecha a lo más alto pasa de largo. No se ha tocado.
 
 ## Lo que se reutiliza
 
