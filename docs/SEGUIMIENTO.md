@@ -196,6 +196,12 @@ Diseño: [`DISENO-INSTRUCTORES.md`](DISENO-INSTRUCTORES.md).
 | IN-4 | Netero presenta a alguien más por cada Confianza nueva, y nadie se queda sin salida | 🔀 | #PRIN1 |
 | IN-5 | Textos: «instructor», «rama» y «Méritos» | 🔀 | #PRIN1 |
 | IN-6 | La CI juega las seis primeras lecciones con alguien de nivel 1, y mira que todo Hatsu se pueda aprender | 🔀 | #PRIN1 |
+| IN-7 | La cuarta técnica de ocho instructores (MO3): ya no queda ningún Hatsu sin quien lo enseñe | 🔀 | #PRIN2 |
+| IN-8 | Una rama cerrada se lee, en el Árbol y hablando con el instructor | 🔀 | #PRIN2 |
+| IN-9 | La lección que no puedes hacer sale apagada, con el motivo | 🔀 | #PRIN2 |
+| IN-10 | El Teléfono dice qué enseña cada uno y qué pide | 🔀 | #PRIN2 |
+| IN-11 | La misión «Tu próxima técnica», y «Llama a Netero» al renacer | 🔀 | #PRIN2 |
+| IN-12 | Para qué sube el vínculo, y los tres tipos de usos, cada uno con su nombre | 🔀 | #PRIN2 |
 
 ### Bloque 12 — Tu clan
 
@@ -1041,10 +1047,28 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T474 | El premio de La Vena | #PRIN1 | 🔀 | Transmutador o Emisor, al acabar La Vena. ¿Se entiende lo que eliges? ¿Apetecen? |
 | T475 | Netero sigue presentando | #PRIN1 | 🔀 | Llega a Confianza con alguien y llámale. ¿Te presenta a otra persona? ¿Se entiende por qué? |
 | T476 | Méritos | #PRIN1 | 🔀 | Un encargo de élite. ¿Se distingue del Fragmento de Estrella? |
+| T477 | La cuarta técnica | #PRIN2 | 🔀 | Killua, con 60 usos de Palma de Relámpago y vínculo 45. ¿Se hace largo? ¿Apetece? |
+| T478 | La rama de cuatro | #PRIN2 | 🔀 | Killua en el Árbol y hablando con él. ¿Se lee todo? ¿Sigue claro cuál va después? |
+| T479 | Una rama cerrada | #PRIN2 | 🔀 | Alguien cuya prueba no has pasado. ¿Encuentras qué enseña? ¿Se entiende que aún no se puede aprender? |
+| T480 | La lección apagada | #PRIN2 | 🔀 | Hisoka sin Gyo. ¿Queda claro qué te falta? |
+| T481 | La ficha del Teléfono | #PRIN2 | 🔀 | Contactos, varios seguidos. ¿Te ayuda a elegir a quién llamar? ¿Hay demasiado texto? |
+| T482 | «Tu próxima técnica» | #PRIN2 | 🔀 | Con una rama abierta, y síguela en pantalla. ¿Propone la que tú querrías? |
+| T483 | Renacer y llamar a Netero | #PRIN2 | 🔀 | Recién renacido. ¿Sabes qué hacer para volver a aprender? |
+| T484 | Para qué sube el vínculo | #PRIN2 | 🔀 | Habla con alguien y pasa el ratón por su barra. ¿Dan ganas de subirlo? |
 
 ---
 
 ## Diario
+
+### 2027-01-01 — Los instructores, que se entiendan (#PRIN2)
+
+- **Pedido por el autor:** el segundo de los dos PR del [repaso](REVISION-INSTRUCTORES.md), y que los ocho Hatsus sueltos tengan quien los enseñe (MO3).
+- **Hecho:** la cuarta técnica de ocho instructores, las ramas que se leen antes de abrirlas, la lección apagada con su motivo, lo que enseña cada uno en el Teléfono y la misión «Tu próxima técnica».
+- **Por dentro:** lo que enseña cada instructor estaba escrito en dos listas. Ahora solo en `HatsuUmbrellas`; `que-falta.py` y la guía de ampliar el mod ya lo saben.
+- **Decidido al construirlo:** con la rama cerrada se dice lo que pedirá, sin cuentas: aún no cuenta nada. La misión propone la que menos te falta, y no sale con el voto hecho, porque entonces esas técnicas duermen.
+- **En la CI:** haciéndole caso siempre a la misión se llega de no conocer a nadie a saberlos todos.
+- **Falta:** cambiar la lámina de `DISENO-INSTRUCTORES.md` por fotos nuevas de la CI.
+- **Sin probar en juego:** T477 a T484.
 
 ### 2026-12-31 — Los instructores, desde el primer día (#PRIN1)
 

@@ -50,10 +50,9 @@ public final class NeteroStory {
     /** Abre el rango que toca o, si aún no se puede, da otro número por cada persona que le tenga confianza. «Ya no queda nadie» solo se dice cuando es verdad. */
     private static void introduce(ServerPlayer sp, INenCapability cap) {
         HunterRank star = cap.getHunterRank();
-        MentorRank closed = Arrays.stream(MentorRank.values()).filter(r -> Bonds.known(cap, r).noneMatch(t -> t.gate != Teacher.Gate.BOSS)).findFirst().orElse(null);
-        MentorRank before = closed == null || closed == MentorRank.PRINCIPIANTE ? null : MentorRank.values()[closed.ordinal() - 1];
-        if (closed != null && closed.canTrain(star) && (before == null || Bonds.known(cap, before).anyMatch(t -> Bonds.is(cap, t, Bonds.Level.DISCIPULO)))) {
-            Teacher opener = before == null ? null : Bonds.voucher(cap, before);
+        MentorRank closed = Bonds.opens(cap);
+        if (closed != null) {
+            Teacher opener = closed == MentorRank.PRINCIPIANTE ? null : Bonds.voucher(cap, MentorRank.values()[closed.ordinal() - 1]);
             if (opener != null) cap.bonds().vouch(opener);
             // Si quien más sabe de su tipo está en la isla, que lo sepa: es la razón de que le presente a otro.
             Arrays.stream(Teacher.values()).filter(o -> o.rank() == closed && o.type() == cap.getNenType() && o.gate == Teacher.Gate.BOSS

@@ -3,6 +3,7 @@ package com.myhunterxh.entity;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.hatsu.MentorRank;
+import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas;
 import com.myhunterxh.nen.NenType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -19,9 +20,9 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 
 /**
- * Entidad mentor generica y data-driven: su rango, tipo, textura y tecnicas las define
- * un {@link ModEntities.MentorDef} asociado a su EntityType. Asi, anadir un mentor nuevo
- * es solo registrar su EntityType + def (sin clase nueva por mentor).
+ * Entidad mentor generica y data-driven: su rango, tipo y textura los define un {@link ModEntities.MentorDef} asociado a su
+ * EntityType, y lo que ensena, su rama ({@link HatsuUmbrellas}). Asi, anadir un mentor nuevo es solo registrar su EntityType + def
+ * (sin clase nueva por mentor).
  */
 public class MentorEntity extends NenMentor {
 
@@ -72,7 +73,7 @@ public class MentorEntity extends NenMentor {
 
     @Override
     public List<String> getTaughtTechniqueIds() {
-        return def().techniqueIds();
+        return HatsuUmbrellas.forMentor(mentorName()).nodes().stream().map(HatsuUmbrellas.Node::techniqueId).toList();
     }
 
     @Override
