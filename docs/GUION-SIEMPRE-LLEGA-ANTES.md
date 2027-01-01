@@ -16,6 +16,10 @@ La trama de **Cazador de Tesoros**, escena por escena. El argumento lo confirmó
 
 ---
 
+![El campamento de Osvaldo, las losas gastadas, Temprano en la puerta, la mesa de los papeles, la panadería y la tumba que preparas tú](img/trama-caja.jpg)
+
+*Fotos del juego: el campamento de Osvaldo, las losas gastadas, Temprano en la puerta, la mesa de los papeles, la panadería y la tumba que preparas tú.*
+
 ## Lo que se juega fuera de la trama: la tumba
 
 Cuando ya has pasado la primera, desde Misiones y desde el Ordenador se le pide a Osvaldo **un mapa**: uno al día.
