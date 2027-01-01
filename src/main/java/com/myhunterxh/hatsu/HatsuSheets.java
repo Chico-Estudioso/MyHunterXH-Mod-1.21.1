@@ -132,7 +132,15 @@ public final class HatsuSheets {
 
         // ── Montados y sin sitio: funcionan, pero no salen jugando hasta que el autor diga quién los enseña
         waiting(); // golpes: los de StrikeHatsu
-        waiting(); // materia: los de MatterHatsu
+        waiting( // materia: los de MatterHatsu
+                is("aura_web", THROW).wound(Wound.BLADE).clash(7).undrawn(),
+                is("bone_thorns", PALM).wound(Wound.POINT).clash(7).undrawn(),
+                is("spider_gold", CLASP).noClash().alone().undrawn(),
+                is("scale_model", PALMS).alone().undrawn(),
+                is("branches", GROUND).wound(Wound.BLUNT).element(Element.GOLPE).undrawn(),
+                is("mist_field", BODY).undrawn(),
+                is("open_sea", RAISE).wound(Wound.BLUNT).element(Element.AGUA).undrawn(),
+                is("iron_dust", STRINGS).wound(Wound.BLUNT).noClash().undrawn());
         waiting(); // mente: los de TrickHatsu
     }
 
