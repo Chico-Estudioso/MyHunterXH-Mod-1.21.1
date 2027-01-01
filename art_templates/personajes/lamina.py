@@ -14,7 +14,9 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 PIELES = os.path.join(AQUI, '../../src/main/resources/assets/myhunterxh/textures/entity')
 GUARDADAS = os.path.join(AQUI, 'skins')
 # Las que no son de una trama y también llevan cada lado con su dibujo: las dice el juego.
-DE_LADO = re.search(r'SIDED = Set\.of\((.*?)\);', open(os.path.join(AQUI, '../../src/main/java/com/myhunterxh/entity/NpcBody.java'), encoding='utf8').read(), re.S).group(1)
+_CUERPOS = open(os.path.join(AQUI, '../../src/main/java/com/myhunterxh/entity/NpcBody.java'), encoding='utf8').read()
+DE_LADO = re.search(r'SIDED = Set\.of\((.*?)\);', _CUERPOS, re.S).group(1)
+CARPETAS = ('personaje/', *re.findall(r'"textures/entity/(.*?)"', re.search(r'SIDED_IN = List\.of\((.*?)\);', _CUERPOS, re.S).group(1)))
 K, HUECO, FILA = 5, 150, 222
 
 
@@ -32,7 +34,7 @@ def archivo(piel):
     return next(r for r in (os.path.join(d, piel + '.png') for d in (PIELES, GUARDADAS)) if os.path.exists(r))
 
 
-def cada_lado(piel): return piel.startswith('personaje/') or f'/{piel}.png"' in DE_LADO or archivo(piel).startswith(GUARDADAS)
+def cada_lado(piel): return piel.startswith(CARPETAS) or f'/{piel}.png"' in DE_LADO or archivo(piel).startswith(GUARDADAS)
 
 
 def frente(piel, cada_brazo):
