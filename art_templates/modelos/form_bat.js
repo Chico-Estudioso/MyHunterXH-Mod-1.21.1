@@ -1,0 +1,32 @@
+// La forma de los vampiros: un murciélago rojo oscuro, todo orejas. 1,5 bloques de ala a ala y 0,7 de alto como mucho, también volando: tiene que caber por un hueco. Hecho al doble.
+'use strict';
+const { Model } = require('./taller');
+const { ramp } = require('./persona');
+const m = new Model('form_bat', [128, 96]); m.detail = 1;
+m.paint = { fur: ramp('4a1620'), face: ramp('5c2028'), skin: ramp('7a1a2c'), scale: ramp('581424'), beak: ramp('3a1018'), bone: ramp('e0d6c8'), light: ramp('ff5a4a'), glow: ramp('ff5a4a') };
+m.bone('root', null, [0, 0, 0]);
+m.bone('body', 'root', [0, 7.4, 0]);
+m.box('body', 'trunk', [-3, 3.6, -2.6], [6, 7, 5], 'fur', { r: [-8, 0, 0], o: [0, 7, 0], i: 0.15, sheet: 'torso' });
+m.box('body', 'belly', [-2, 2, -1.6], [4, 3, 4], 'fur', { r: [-14, 0, 0], o: [0, 5, 0], i: 0.1, sheet: 'torso' });
+[[-1.6, 9, 4, 30], [0.4, 9.8, 4, 12]].forEach(([x, y, w, r], i) => m.box('body', `ruff_${i + 1}`, [-w / 2, y, -3.8 + i * 1.8], [w, 3, 2], 'fur', { r: [r, 0, 0], o: [0, y, -2], i: 0.5, sheet: 'torso', opt: { shade: 0.1 } }));
+m.bone('head', 'body', [0, 10.6, -1]);
+m.box('head', 'skull', [-3, 10, -4.2], [6, 5, 5], 'face', { i: 0.1 });
+m.box('head', 'snout', [-1.5, 10.2, -6], [3, 2, 2], 'face', { i: 0.1, opt: { shade: 0.08 } });
+m.box('head', 'nose', [-1, 11.9, -6.1], [2, 2, 1], 'face', { r: [-18, 0, 0], o: [0, 12, -5.6], opt: { shade: 0.14 } });
+m.bone('jaw', 'head', [0, 10.6, -3.6]);
+m.box('jaw', 'jaw', [-1, 9.5, -5.6], [2, 1, 3], 'face', { i: 0.1, opt: { shade: -0.1 } });
+// Las orejas: más altas que la cabeza, anchas abajo y en punta, con su hoja por dentro
+m.bone('right_ear', 'head', [2, 13.4, -1.4], [4, -12, -16]);
+m.plate('right_ear', 'right_ear_low', [0, 13, -1.9], [4, 4, 1], 'skin', { i: 0.05, opt: { shade: -0.04 } });
+m.plate('right_ear', 'right_ear_mid', [1, 16.6, -1.9], [3, 3, 1], 'skin', { i: 0, opt: { shade: 0 } });
+m.bone('right_ear_tip', 'right_ear', [2.8, 19, -1.4]);
+m.plate('right_ear_tip', 'right_ear_tip', [2.2, 19, -1.9], [1, 2, 1], 'skin', { i: 0.2, opt: { shade: 0.06 } });
+require('./alas_membrana')(m, 'body', [2.4, 9, -0.6], 0.68, { bite: 5 });
+m.bone('right_leg', 'body', [1.4, 3.4, 0.6]);
+m.box('right_leg', 'right_shank', [0.9, 1, 0.2], [1, 3, 1], 'beak', { r: [14, 0, 0], o: [1.4, 3.4, 0.6], i: 0.15, sheet: 'legs' });
+[-1, 0, 1].forEach(i => m.box('right_leg', `right_toe_${i + 2}`, [0.9 + i * 0.8, -0.2, 1.1], [1, 2, 1], 'beak', { r: [22, 0, i * 12], o: [1.4, 1, 1.4], i: -0.15, sheet: 'legs', opt: { shade: 0.1 } }));
+m.mirror();
+m.pack([/torso/, /wing/, /./]);
+const still = (x, y, z) => ({ rotation: [[0, [x, y, z]]] });
+m.animations.silueta = { length: 1, loop: true, bones: require('./gestos').both({ body: still(6, 0, 0), right_wing: still(66, 0, 26), right_wing_mid: still(0, -24, 0), right_wing_tip: still(0, -12, 0) }) };
+m.save(process.argv[2]);

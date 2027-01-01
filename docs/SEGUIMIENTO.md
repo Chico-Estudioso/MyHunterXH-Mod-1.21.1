@@ -1152,6 +1152,13 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 
 ## Diario
 
+### 2027-01-01 — Las seis formas de raza, en negro (a medias, sin PR)
+
+- **Pedido por el autor:** los cuerpos en los que se transforma quien juega según su raza. Primero, la silueta de los seis juntos.
+- **Hecho:** el bloque de cada uno, a su medida, y [la lámina en negro](img/formas-siluetas.png). Es un dibujo de Blockbench, no una foto del juego.
+- **Falta:** que el autor la vea. Hasta entonces no se viste ninguno: sin textura, sin lo que brilla y sin animaciones.
+- **Para quien los enganche:** el cuervo, el murciélago, el Armazón y Rampage están hechos al doble y se dibujan a 0,5; la orca y el lobo, a 1.
+
 ### 2027-01-01 — Los instructores, que se entiendan (#361)
 
 - **Pedido por el autor:** la otra mitad del [repaso](REVISION-INSTRUCTORES.md), que se entienda, y que los ocho Hatsus sueltos tengan quien los enseñe (MO3).

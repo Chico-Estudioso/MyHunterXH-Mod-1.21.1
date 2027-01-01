@@ -178,6 +178,19 @@
         return saved.length; // lo que hay que pasar en from para seguir
     };
 
+    // Un grupo en negro, antes de vestirlo: cada modelo entero a la misma escala y, de cerca, desde dos lados. Qué modelos y en qué postura, en siluetas.json; las junta siluetas.py.
+    T.blacks = (group, side = 900) => {
+        const g = JSON.parse(fs.readFileSync(REPO + 'art_templates/modelos/siluetas.json', 'utf8'))[group], dir = empty(OUT + group + '_siluetas/');
+        for (const c of g.modelos) {
+            T.open(c.id);
+            T.pose(...c.pose);
+            const k = c.doble ? 2 : 1; // hecho al doble: 32 unidades por bloque
+            T.shot(`${dir}${c.id}_escala.png`, ...(c.escala || c.vistas[0]), c.centro, g.ventana * k, side, side);
+            c.vistas.forEach(([turn, tilt, ...pose], i) => { if (pose.length) T.pose(...pose); T.shot(`${dir}${c.id}_${i}.png`, turn, tilt, c.centro, c.cerca * k, side, side); }); // una vista puede traer su postura
+        }
+        return g.modelos.length;
+    };
+
     // Todas las fotos de la lámina, según laminas.json. Las junta lamina.py.
     T.sheet = id => {
         T.open(id);
