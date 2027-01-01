@@ -207,6 +207,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 75. **Los golpes del Forajido** (`heist/`, `docs/GUION-EL-NOMBRE.md`): las reglas viven solo en `Heists`, y cuánto sube la alarma, en `Alarm`, que es la misma para el mundo y para la trama. Van sobre los sitios con guardia: `Garrison` pregunta a `Heists` si alguien está
     dando uno ahí, y no al revés. Alguien nuevo en la banda es una entrada en `Crew` con lo que cambia; una firma, en `Signature`. Una casa con guardia de una trama hereda de `plot/nombre/Job`. **Se gana sin pelear, y perder no cuesta nada**: `HeistTests` lo juega de las cuatro maneras. Mirar las líneas `GOLPE` de la CI y
     las fotos `trama-empenos`, `trama-alarma` y `gui-golpe`. Para probar: `/hxh golpe [sitio] [quién se queda fuera|imposible]` y `/hxh golpe perseguidor`.
+76. **Las tumbas del Cazador de Tesoros** (`tomb/`, `docs/GUION-SIEMPRE-LLEGA-ANTES.md`): el plano es `TombPlan`, sin clases de Minecraft ni azar fuera de su semilla, y de él sale todo: por dónde se pasa, lo que dicen las notas (`Notes`) y por dónde anda quien guía. Una galería nueva es un `Kind` con su
+    camino en `way()`, cómo se nota en `Tomb.notice` y sus textos. **Toda trampa se puede ver antes de pisarla, ninguna hace daño y nadie se queda enterrado**: quien pone una tumba la recoge con su `Host.clean`, lo de encima primero. Las de una trama heredan de `plot/caja/Crypt`. En las pruebas se andan con `TombWalk`. Mirar las
+    líneas `TUMBA` y las fotos `trama-tumba-*` y `gui-tumba*` de la CI. Para probar: `/hxh tumba [grande|nota]`.
 
 ## Estado del proyecto (traspaso de sesión)
 

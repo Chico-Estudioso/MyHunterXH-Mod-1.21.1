@@ -56,6 +56,7 @@ public final class NenClientGameEvents {
         ClientNenData.setStory(null);
         ClientNenData.setSignal(null);
         ClientNenData.setAlarm(null);
+        ClientNenData.setTomb(null);
         com.myhunterxh.client.hud.MissionOverlay.forget();
     }
 
