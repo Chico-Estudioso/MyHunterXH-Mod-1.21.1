@@ -135,11 +135,12 @@ SOMBRERO/2ª capa: (40,0) 8×8    PIERNA IZQ.(4×12×4) zona (16,48)+
 
 **Bloques (13):** todos con textura. Solo `mission_board` necesita repintado.
 
-**Entidades (39):** aldeano_cazador, asesino_sueldo, biscuit, candidate, cazador_elite,
+**Entidades (44):** aldeano_cazador, asesino_sueldo, biscuit, candidate, cazador_elite,
 cazador_experimentado, cazador_novel, cazador_renegado, comerciante_ambulante, delincuente_nen,
 estudiante_medicina, examiner, ging, gon, guardia_mafia, guardia_real, hisoka, illumi, jefe_mafioso,
 killua, kortopi, kurapika, leorio, mafioso_armado, maton_callejero, mercenario_elite, meruem, morel,
-neferpitou, nen_beast, netero, pairo, periodista, pouf, razor, shizuku, silva, soldado_peligroso, uvogin.
+neferpitou, nen_beast, netero, pairo, periodista, pouf, razor, shizuku, silva, soldado_peligroso, uvogin,
+y de `art_templates/foes`: despierta_contigo, escudo_nen, perseguidor_nen, tirador_nen, veterano_mafia.
 *(`nen_projectile` no lleva textura: se dibuja con partículas.)*
 
 **Items (29):** los listados arriba. Resto ya correctos.

@@ -1,43 +1,41 @@
-# La dificultad de los enemigos corrientes: cuatro curvas
+# La dificultad de los enemigos corrientes: la curva D
 
-**Propuesta, sin construir.** Compara cómo están hoy los enemigos que te salen por el mundo con tres maneras de endurecerlos. No toca a los jefes ni da nada nuevo a quien juega. Lo marcado con 🟨 me lo he inventado yo y lo tiene que confirmar el autor.
+**Decidido el 2027-01-01 y construido (#366), sin jugar.** El autor vio cuatro curvas y eligió la **D**, los de siempre algo más duros y gente nueva, con los **cinco** nuevos. 🔀 Faltan la medida de la CI, jugarlo, y **los nombres y la historia de los cinco**, que los pone el autor.
 
 ![Cuánta vida te cuesta un encuentro normal según tu nivel, con las cuatro curvas](img/dificultad-curvas.png)
 
 *Gráfica hecha con cuentas, no jugando. Un encuentro normal es la media de los enemigos que salen sueltos a ese nivel, contando más a los que más salen.*
 
-## Cuál elegiría
+## Qué se nota
 
-**La D: los de hoy algo más duros, y tres nuevos que crecen contigo.**
+- **Antes, del nivel 5 en adelante un encuentro normal te quitaba alrededor de un 5 % de la vida.** A nivel 58, un 3 %. Ahora, entre el 15 y el 25 % casi todo el camino hasta renacer.
+- **El principio casi no cambia.** La calle tampoco: el Matón, el Mafioso y el Guardia son los mismos y a nivel 100 caen de un golpe. Solo que cada vez salen menos, y su sitio lo ocupa quien te obliga a pelear.
+- **Solo cambian los que salen sueltos por el mundo.** Campamentos, sitios con guardia, sucesos, tramas, historia, Pórpora y jefes siguen igual.
 
-- **Hoy es demasiado fácil desde muy pronto.** Del nivel 5 en adelante, un encuentro normal te quita alrededor de un 5 % de la vida. A nivel 58, un 3 %.
-- **Lo difícil hoy está al principio y se acaba de golpe**, al aprender Ten en el nivel 5. Entonces pegas mucho más y te entra mucho menos.
-- **Por eso no vale subirlo todo por igual** (la B) **ni poner más gente** (la C): los niveles 1 a 4 se vuelven una pared y, pasado el 40, sigue siendo fácil.
-- **La D sube poco al principio y aguanta hasta renacer.** De los 58 niveles que van del 5 al 62, caen en lo que llamo medio difícil 52. Hoy, ninguno.
-- **Sigues sintiéndote fuerte.** El Matón, el Mafioso y el Guardia quedan igual: a nivel 100 caen de un golpe.
+## Los cinco nuevos
 
-## Las cuatro, comparadas
+![Los cinco, de frente y de espaldas](img/enemigos-sueltos.png)
 
-| | A. Hoy | B. Los mismos, más duros | C. Los mismos, en más cantidad | **D. Algo más duros y tres nuevos** |
+*Dibujo de sus aspectos, no una foto del juego. De izquierda a derecha, en el orden de la tabla.*
+
+🟨 **Van con el nombre de su papel.** El de verdad y su historia los decide el autor. Para cambiarlos: `entity.myhunterxh.<id>` y su huevo en `lang/`, y su ficha en `phone/Bestiary`. El aspecto también se puede repintar.
+
+| Papel (`id`) | Cuándo sale | Lo que solo sabe hacer él | Cómo se le gana | Costumbres |
 |---|---|---|---|---|
-| **Qué se nota** | A partir del nivel 5 no hace falta pensar | Lo mismo que hoy, pero aguantan y pegan más | Siempre vienen dos más | La calle sigue siendo fácil, pero cada vez más a menudo sale alguien que te obliga a pelear |
-| **Lo bueno** | No hay nada que hacer | Es lo más fácil de hacer | Peleas con más movimiento, sin cambiar a ningún enemigo | La única que se mantiene hasta renacer |
-| **Lo malo** | Pasado el nivel 5, los sueltos sobran | Del 1 al 4 te quitan entre el 61 y el 88 % de la vida. El Matón deja de caer de un golpe | Del 1 al 4, entre el 75 y el 94 %. Da entre un 30 y un 45 % más de experiencia, y a nivel 58 el doble: se sube más deprisa | A nivel 13 hay un pico: uno de cada cinco encuentros te quita más de tres cuartos de la vida. Pide tres enemigos nuevos |
-| **Niveles del 5 al 62 en su sitio** | 0 de 58 | 20 de 58 | 35 de 58 | **52 de 58** |
-| **Campamentos** | Ya son duros | Imposibles: cuestan el doble que hoy o más | Más duros todavía | Igual que hoy |
-| **Lo que cuesta hacerlo** | Nada | Un PR de números y sus pruebas | Un PR: apariciones y sitio para más gente en los planos | Dos PR: primero los números, luego los nuevos, con su aspecto y sus textos |
+| **El que despierta contigo** (`despierta_contigo`) | Con la licencia. Solo o en pareja | Lleva el Nen sin encender. Desde tu nivel 5, al verte se para algo más de un segundo y lo enciende | Pegándole mientras se para: no tiene defensa | Corta |
+| **Veterano de la mafia** (`veterano_mafia`) | ★1. Solo. Si la mafia se fía de ti, ni sale ni te ataca | Nada que no sepan otros | Quítale a la gente de alrededor antes de cargar | Manda, corta |
+| **El del escudo** (`escudo_nen`) | ★2. Solo | Levanta un escudo que para todo lo que le llega de frente. Son puntos de aura: se van perdiendo y pasan de verde a rojo | Gira despacio: por la espalda. O rompiéndolo a golpes, o de uno con un Ko. Roto, se queda parado y al descubierto | Engaña, choca |
+| **El que te persigue** (`perseguidor_nen`) | ★3. Solo | No te suelta por dejar de verte, y de lejos corre más. Se le oyen los pasos y deja polvo | De frente. O con Zetsu, lejos o a cubierto, tres segundos. Hasta tu casa no te sigue | Corta, se cansa |
+| **Tirador** (`tirador_nen`) | ★3. Solo o en pareja | Nada que no sepan otros: pelea de lejos | Encima, sin dejarle sitio | Choca, se aparta |
 
-## Qué es «medio difícil»
+La primera vez que ves lo propio de uno, un consejo te dice cómo se le gana. Las costumbres son las de [`DISENO-RIVALES.md`](DISENO-RIVALES.md).
 
-**Que un encuentro normal te cueste entre el 15 y el 40 % de la vida**, sin esquivar, sin Hatsus y sin curarte.
+## Las cuatro que se compararon
 
-No lo he puesto a ojo: es lo que tu propia Tarjeta llama **Favorable**. Una pelea justo en la raya de «Pan comido» cuesta un 16 %, y una justo en la raya de «Reñido», un 40 %. Jugando de verdad, con Hatsus y moviéndote, será menos.
-
-Por debajo del 15 % da igual pelear bien o mal. Por encima del 40 %, dos seguidos te dejan temblando.
-
-## Tramo a tramo
-
-«nv» es tu nivel. Cada estrella va en su primer nivel entero.
+| | A. Como estaba | B. Los mismos, más duros | C. Los mismos, en más cantidad | **D. La elegida** |
+|---|---|---|---|---|
+| **Niveles del 5 al 62 en «medio difícil»** | 0 de 58 | 20 de 58 | 35 de 58 | **50 de 58** |
+| **Por qué no** | Desde el nivel 5 no hace falta pensar | Del 1 al 4 te quitan entre el 61 y el 88 % de la vida, y el Matón deja de caer de un golpe | Del 1 al 4, entre el 75 y el 94 %, y se sube de nivel mucho más deprisa | |
 
 **Vida que te cuesta un encuentro normal**
 
@@ -46,105 +44,58 @@ Por debajo del 15 % da igual pelear bien o mal. Por encima del 40 %, dos seguido
 | **A** | 27 % | 7 % | 11 % | 7 % | 5 % | 3 % | 2 % |
 | **B** | 61 % | 13 % | 26 % | 15 % | 16 % | 10 % | 8 % |
 | **C** | 76 % | 18 % | 33 % | 23 % | 18 % | 12 % | 9 % |
-| **D** | 28 % | 18 % | 36 % | 20 % | 27 % | 22 % | 19 % |
+| **D** | 28 % | 18 % | 37 % | 15 % | 23 % | 21 % | 16 % |
 
-**Golpes que aguanta cada uno · parte de la vida que te quita un golpe suyo · segundos que dura la pelea**
+**Medio difícil** es que un encuentro normal te cueste entre el 15 y el 40 % de la vida, sin esquivar, sin Hatsus y sin curarte. Es lo que tu Tarjeta llama **Favorable**. Por debajo da igual pelear bien o mal; por encima, dos seguidos te dejan temblando.
 
-| | Examen | Ten | ★1 | ★2 | ★3 | Renacer | ★4 |
-|---|---|---|---|---|---|---|---|
-| **A** | 4,9 · 8 % · 6 | 2,4 · 4 % · 3 | 2,9 · 6 % · 3 | 3,4 · 3 % · 4 | 3,2 · 3 % · 4 | 2,5 · 3 % · 3 | 2,2 · 3 % · 3 |
-| **B** | 7,3 · 13 % · 9 | 3,2 · 6 % · 4 | 4,0 · 9 % · 4 | 4,8 · 5 % · 5 | 5,3 · 5 % · 6 | 5,1 · 4 % · 5 | 4,6 · 4 % · 5 |
-| **C** | 4,9 · 8 % · 13 | 2,4 · 4 % · 7 | 2,9 · 6 % · 8 | 3,4 · 3 % · 10 | 3,2 · 3 % · 9 | 2,5 · 3 % · 7 | 2,2 · 3 % · 6 |
-| **D** | 5,0 · 9 % · 6 | 2,7 · 8 % · 3 | 3,6 · 11 % · 4 | 5,0 · 7 % · 6 | 7,3 · 6 % · 9 | 6,7 · 6 % · 7 | 6,0 · 6 % · 7 |
+**La D queda un poco por debajo de la que se enseñó entre el ★2 y el ★3.** Aquellas cuentas le daban al del escudo la técnica de cualquier Conjurador, que le quita daño a todo. El escudo de verdad se puede rodear y romper, y la pelea sale más corta. Del 30 al 35 un encuentro cuesta un 12 %. Si al jugar se nota flojo, lo primero que subiría es lo que aguanta el escudo (`knacks.shield.holds`).
+
+**A nivel 13 sigue habiendo un pico:** uno de cada seis encuentros te quita más de tres cuartos de la vida, siempre una pareja. Dura dos niveles.
 
 ### Alguien experto, con netherita encantada
 
 ![Lo mismo con netherita encantada, y la experiencia por minuto](img/dificultad-experto.png)
 
-**Ninguna de las cuatro para a quien entra con netherita, Protección IV y Filo V.** Un encuentro le cuesta entre el 1 y el 8 %. Con la D, lo que más, un 6 %, hacia el nivel 50. Para frenarlo habría que hacer a los enemigos tan duros que nadie más podría con ellos. Quien tiene que pararlo es la puerta de los jefes, que va aparte.
+Un encuentro le cuesta un 5 % como mucho. **Ninguna de las cuatro lo para**, y para hacerlo habría que poner enemigos con los que nadie más podría. Quien lo para es la puerta de los jefes, que está hecha aparte.
 
-### ¿Se sube de nivel más despacio?
+### La experiencia
 
-Con la D, sí, si no se hace nada: pelear sin parar con sueltos daría entre un 10 y un 30 % menos, porque hay que curarse más. Por eso lleva un cambio más: **los enemigos dan más experiencia por su nivel**. Con él queda como hoy hasta el nivel 53, con un 10 % de diferencia arriba o abajo. Después da hasta la mitad más, porque hoy a esa altura los sueltos caen de un golpe y ya no enseñan nada. Las misiones dan lo mismo que ahora.
+Los sueltos dan el doble por cada nivel suyo, para que curarse más no frene a nadie. Hasta el nivel 53 se sube casi como antes, entre un 15 % menos y un 4 % más. Después se sube más deprisa: la mitad más al renacer y el doble a nivel 100, porque antes a esa altura los sueltos ya no enseñaban nada.
 
-### Los campamentos
+## Lo que cambia por dentro
 
-Ya están en el otro extremo: un escuadrón cuesta hoy más de una vida entera a quien acaba de llegar a ★1, y una compañía, unas tres a quien llega a ★2. Ahí hacen falta Hatsus, curarse o ir en grupo. **Por eso la D no los toca.** Con la B costarían el doble o más. Con la C, el doble los pequeños y un 20 % más los grandes. Son cuentas: entre los niveles 46 y 79 la CI no ha medido ninguno.
-
-## Los tres nuevos 🟨
-
-Solo su papel. Ni nombre, ni aspecto, ni historia: eso lo pone el autor.
-
-| Papel | Cuándo sale | Qué sabe hacer | Qué hueco tapa |
+| Qué | Antes | Ahora | Ajuste en `NenConfig` |
 |---|---|---|---|
-| **El que despierta contigo.** Empieza sin Nen y lo despierta a la vez que tú aprendes Ten | Con la licencia. Solo o en pareja | **Corta**: si te ve cargar un Hatsu, intenta pararlo | Del nivel 1 al 11 solo hay un enemigo con Nen, y el Ten lo vuelve todo fácil |
-| **El del escudo.** Conjurador: se protege y hay que romperle la defensa | ★2. Solo | **Engaña** (se parte en dos) y **choca** | Del 12 al 38 la calle cae de dos golpes. Además, fuera de Pórpora hoy no sale suelto ningún Conjurador |
-| **El que te persigue.** Potenciador de tu nivel, sin trucos sucios | ★3. Solo | **Corta** y **se cansa**: a la cuarta vez, tu técnica de siempre no le da | Del 39 a renacer no aparece nadie nuevo |
+| Niveles que suben por cada uno tuyo, los que nacen con Nen | 0,2 | **0,4** | `foe_growth.loose` |
+| Su vida y su golpe | ×1 y ×1 | **×1,1 y ×1,2** | `foe_growth.loose` |
+| Lo que se les perdona de su propio Ten | Todo | **La mitad** | `foe_growth.loose` |
+| Experiencia por cada nivel suyo | 0,5 | **1,0** | `foe_growth.loose` |
+| Matones, Mafiosos y Guardias que dejan de salir | Ninguno | **25 %** con ★1, **50 %** con ★2, **75 %** desde ★3 | `spawn.street_fade` |
+| Lo que suben los cinco | — | 0,4 el que despierta y 0,5 los demás | `foe_growth.own` |
+| Lo propio de tres de ellos | — | | `knacks` |
 
-**Dos más, si se quiere variedad** 🟨. La curva sale casi igual con ellos que sin ellos:
+| | Vida | Golpe | Nivel al salir | Peso | Cuántos |
+|---|---|---|---|---|---|
+| El que despierta contigo | 30 | 5,5 | 10, sin Nen | 8 | 1-2 |
+| Veterano de la mafia | 28 | 5 | 15 | 6 | 1 |
+| El del escudo | 44 | 10 | 23 | 10 | 1 |
+| El que te persigue | 46 | 9 | 36 | 5 | 1 |
+| Tirador | 36 | 8 | 36 | 5 | 1-2 |
 
-- **Un veterano de la mafia**, desde ★1: Transmutador, **manda** y **corta**. Sirve para que la mafia siga contando cuando el Matón ya no asusta.
-- **Un tirador**, desde ★3: Emisor que pelea de lejos, **choca** y **se aparta** a curarse.
+- **Quién sale suelto** lo apunta `FoeGrowth.appeared` al aparecer. También cuentan los huevos y `/summon`, para poder probarlos.
+- **Lo propio de cada uno** es una clase en `foe/`, que hereda de `Knack`: `Awakening`, `Bulwark` y `Pursuit`.
+- **Los aspectos** salen de `art_templates/foes/generar.py`.
+- **A nivel 100 los sueltos que nacen con Nen aguantan de 5 a 10 golpes**, como decidió el autor. Al que te persigue le salen 11 en la CI, que pega sin contar tu Fuerza; en el juego son 9.
 
-Las costumbres son las que ya existen en [`DISENO-RIVALES.md`](DISENO-RIVALES.md). No suben el daño, así que no están en las cuentas.
+## Lo que falta por medir
 
-## Para construir la D
+Todo lo de arriba son cuentas de [`art_templates/balance/curva.py`](../art_templates/balance/curva.py), que lee los números del código. Se compararon con la CI antes de construir: los golpes que aguanta cada uno salieron iguales en las 51 medidas, lo que quita un golpe se desvió un 1,2 % de media, y lo que dura un campamento, un 22 %.
 
-**Primer PR, los números.** Solo para los que salen sueltos: los que pone el juego por su cuenta (`MobSpawnType.NATURAL`, que ya mira `NenSpawnGate`). Campamentos, sitios con guardia, sucesos, tramas, historia y Pórpora se quedan como están.
+- **Una pelea suelta entera.** Hasta ahora no había ninguna medida. Las da la CI en las líneas `SUELTO`: lo que dura y lo que quita cada uno, en varios niveles.
+- **Cuántos golpes suyos llegan de verdad.** Las cuentas dicen que cuatro de cada diez, y es el único número puesto a mano. Si fueran tres, la D tendría 34 niveles en su sitio; si fueran seis, 56.
+- **Las líneas `ENEMIGO`, `ESCUDO`, `PERSIGUE`, `DESPIERTA` y `CALLE`**: que cada uno aguante, pegue y haga lo que dice este documento.
+- **El Guardia Real está justo en diez golpes.** Si la CI mide once, hay que bajarle algo la vida.
 
-| Qué | Hoy | Con la D | Dónde |
-|---|---|---|---|
-| Niveles que suben por cada uno tuyo, los que nacen con Nen | 0,2 | **0,4** | `foe_growth`, ajuste nuevo. El de la calle sigue en 0,2 |
-| Su vida | ×1 | **×1,1** | `foe_growth`, ajuste nuevo |
-| Su golpe | ×1 | **×1,2** | `foe_growth`, ajuste nuevo |
-| Lo que se les perdona de su propio Ten. Hoy, al mejorar su defensa se les quita vida para compensarla entera | Todo | **La mitad** | `FoeGrowth.grow`: lo que sale de dividir los dos `auraRelief`, elevado a 0,5 |
-| Experiencia por cada nivel suyo | 0,5 | **1,0** | `foe_growth.xp_per_level` |
-| Matones, Mafiosos y Guardias sueltos que dejan de salir | Ninguno | **25 %** con ★1, **50 %** con ★2, **75 %** desde ★3 | `NenSpawnGate`, ajuste nuevo en `spawn` |
+Después, `curva.py calibrar` con el registro de la CI. Y jugarlo: **que los números cuadren no quiere decir que sea divertido.**
 
-**Segundo PR, los nuevos.** Una línea en `ModWorldNpcs`, su aparición, sus costumbres en `Habits`, su ficha en `Bestiary`, aspecto y textos. Su crecimiento es suyo, así que `FoeGrowth` tiene que admitir uno por enemigo. También se les perdona la mitad del Ten.
-
-| Papel | Vida | Golpe | Nivel al salir | Sube por nivel tuyo | Peso | Cuántos |
-|---|---|---|---|---|---|---|
-| El que despierta contigo | 30 | 5,5 | 10, sin Nen | 0,4 | 8 | 1-2 |
-| El del escudo | 44 | 10 | 23 | 0,5 | 10 | 1 |
-| El que te persigue | 46 | 9 | 36 | 0,5 | 5 | 1 |
-| *El veterano* | 28 | 5 | 15 | 0,5 | 6 | 1 |
-| *El tirador* | 36 | 8 | 36 | 0,5 | 5 | 1-2 |
-
-El primero empieza en 10 a propósito: llega a 12, que es cuando despiertan, justo cuando tú llegas al 5.
-
-**Lo que fallará en la CI, y hay que decidirlo antes.** `FoeTests` exige que a nivel 100 los que tienen Nen caigan de pocos golpes. Con la D aguantan más, y no es un fallo sino lo que se busca:
-
-| | Lo que pide hoy | Con la D |
-|---|---|---|
-| Delincuente | 1-2 | 7 |
-| Asesino a sueldo | 1-3 | 6 |
-| Púrpura | 1-3 | 5 |
-| Renegado | 2-5 | 8 |
-| Mercenario | 2-5 | 9 |
-| Guardia Real | 4-9 | 10 |
-
-Esos topes son una decisión de diseño. No se cambian sin que el autor diga que sí.
-
-**Las otras dos, por si se eligen.** B: vida ×1,5, golpe ×1,5, despertar a nivel 8 en vez de 12 y la mitad del Ten perdonada. C: dos más en cada grupo suelto y tres más en cada campamento.
-
-## De dónde salen los números
-
-Todo sale de [`art_templates/balance/curva.py`](../art_templates/balance/curva.py), que lee los números del código y copia sus fórmulas. Lo he comparado con lo que midió la CI jugando, en el PR #364:
-
-| | Medido en la CI | Las cuentas |
-|---|---|---|
-| **Golpes que aguanta cada enemigo** | 51 medidas | Las 51, iguales |
-| **Lo que te quita un golpe** | 51 medidas | Se desvían un 1,2 % de media y un 5 % como mucho, a nivel 1 |
-| **Lo que dura un campamento** | 6 peleas | Un 22 % más largas de media |
-| **Lo que te quita un campamento** | 6 peleas | Un 3 % menos de media, pero cada una por su lado: desde un 32 % menos hasta un 53 % más. Dos de las seis se salen del margen de las cuentas |
-
-- **Hay un número ajustado a mano**: que de cada diez golpes suyos llegan cuatro. Sale de esas seis peleas, que son de grupos. **De una pelea suelta entera no hay ninguna medida.** Si llegaran tres o seis, todas las curvas bajan o suben a la vez. Con tres, la D sigue siendo la que más cerca queda (42 de 58). Con seis, las tres suben a la franja y quedan parecidas del 5 al 62, pero la pared del principio en la B y la C sería aún peor.
-- **Son supuestos**: el equipo de cada nivel (hierro, diamante desde el 23 y netherita desde el 62, sin encantar), y 45 segundos entre un encuentro y otro para la experiencia.
-- **El bajón del nivel 23** sale de ahí: es donde las cuentas cambian el hierro por diamante.
-- **Cuentan los reflejos**, que al escribir esto aún no están en `main`: con mucho más nivel que ellos, fallan solos. La medida de la CI es de antes, así que se comparó sin ellos.
-- **Están en dificultad Normal.** En Difícil, Minecraft sube un 50 % lo que te quitan.
-- **No he mirado** a los cazadores neutrales, que también se endurecen si les pegas, ni las misiones de caza, que se hacen con los sueltos.
-- **Las pruebas de la CI pegan sin el atributo Fuerza**: usan un golpe que el juego no cuenta como espadazo. En una partida los enemigos caen antes, hasta un 20 % a niveles altos. Las curvas ya lo tienen en cuenta.
-
-Después de construirla, mirar las líneas `ENEMIGO` y volver a pasar `curva.py calibrar`. Y jugarla: **que los números cuadren no quiere decir que sea divertida.**
+**Las cuentas suponen** el equipo de cada nivel, sin encantar (hierro, diamante desde el 23 y netherita desde el 62), dificultad Normal, y 45 segundos entre un encuentro y otro para la experiencia. De ahí sale el bajón del nivel 23, que es donde cambian el hierro por diamante.

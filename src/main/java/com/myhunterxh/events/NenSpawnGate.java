@@ -8,6 +8,7 @@ import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.company.Clans;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.island.IslandFoes;
+import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.story.underworld.UnderworldEnding;
@@ -33,7 +34,7 @@ import java.util.Set;
  *   <li>NPC con Nen: aparecen si el rango del jugador alcanza el requisito. Para los
  *       criminales, una reputacion muy baja (notorio) baja el requisito un tier (te
  *       buscan mas) y una reputacion alta (respetado) lo sube (te evitan).</li>
- *   <li>Mafiosos (sin Nen): no aparecen cerca de un jugador aliado de la mafia.</li>
+ *   <li>Mafiosos (sin Nen): no aparecen cerca de un jugador aliado de la mafia, y salen menos cuantas más estrellas tiene: su sitio lo ocupan otros.</li>
  *   <li>Ningún enemigo aparece junto a la cama de alguien ni en la aldea de un clan ({@link #isHome}).</li>
  * </ul>
  */
@@ -42,6 +43,8 @@ public final class NenSpawnGate {
 
     private static final Set<String> MAFIA_FACTION_IDS =
             Set.of("maton_callejero", "mafioso_armado", "guardia_mafia");
+    /** De la mafia pero con Nen: tampoco salen cerca de un aliado suyo, y como los demás con Nen, piden un rango. */
+    private static final String VETERAN = "veterano_mafia";
 
     private NenSpawnGate() {}
 
@@ -84,9 +87,15 @@ public final class NenSpawnGate {
 
         // Mafiosos (sin Nen): se retiran del territorio de un jugador aliado de la mafia.
         if (MAFIA_FACTION_IDS.contains(id)) {
-            if (cap != null && cap.getReputationMafia() >= c.spawnMafiaAllyThreshold.get()) {
+            if (cap != null && (cap.getReputationMafia() >= c.spawnMafiaAllyThreshold.get() || npc.getRandom().nextDouble() < streetFade(cap.getHunterRank()))) {
                 event.setSpawnCancelled(true);
             }
+            return;
+        }
+
+        boolean family = id.equals(VETERAN);
+        if (family && cap != null && cap.getReputationMafia() >= c.spawnMafiaAllyThreshold.get()) {
+            event.setSpawnCancelled(true);
             return;
         }
 
@@ -97,7 +106,7 @@ public final class NenSpawnGate {
         if (cap != null && cap.isNenUnlocked()) {
             int effectiveReq = def.requiredRank().ordinal();
             // Los criminales con Nen reaccionan a tu reputacion con la Asociacion.
-            if (def.hostile() && def.hasNen()) {
+            if (def.hostile() && !family) {
                 int rep = cap.getReputationAssociation();
                 // Notorio, o con el Ojo de Aura sin sellar encima: te buscan.
                 if (rep <= c.spawnNotoriousThreshold.get()
@@ -109,6 +118,13 @@ public final class NenSpawnGate {
         if (!allowed) {
             event.setSpawnCancelled(true);
         }
+    }
+
+    /** Parte de los de la calle que ya no le salen a alguien con ese rango. */
+    public static double streetFade(HunterRank rank) {
+        int stars = rank.ordinal() - HunterRank.HUNTER.ordinal();
+        var fade = NenConfig.COMMON.spawnStreetFade;
+        return stars <= 0 ? 0 : fade[Math.min(stars, fade.length) - 1].get();
     }
 
     /** ¿Está junto a la cama de alguien conectado, o en la aldea de un clan? */

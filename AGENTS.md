@@ -61,7 +61,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 23. **Cartas**: una carta nueva es una línea en `card/Cards`, su efecto en `CardEffects`, el emblema
     `textures/item/card_emblem_<id>.png`, su modelo y sus textos. `CardTests` falla si le falta algo. Si no serviría de nada, no se gasta.
 24. **Enemigos corrientes**: sus números en `ModWorldNpcs` son los que tienen a su nivel de salida; lo que crecen lo dice solo `FoeGrowth`. Al
-    tocar uno, mirar sus líneas `ENEMIGO` en la CI: los del principio caen de un golpe a nivel 100 y los fuertes no.
+    tocar uno, mirar sus líneas `ENEMIGO` y `SUELTO` en la CI: los de la calle caen de un golpe a nivel 100 y los sueltos con Nen aguantan de 5 a 10. **Los que salen sueltos crecen más** (`foe_growth.loose`) que los que pone un campamento, un suceso o
+    una trama; quien lleva su propio ritmo está en `foe_growth.own`. Lo que solo sabe hacer uno es un `foe/Knack`, y siempre se nota y tiene su manera de ganarle. Antes de tocar la curva, `curva.py` ([cómo](docs/AMPLIAR-EL-MOD.md#6-la-dificultad-de-los-enemigos)).
 25. **Cambiar un número de `NenConfig`** basta: `BalanceUpdate` lo lleva a las partidas que ya existen si nadie lo había tocado.
 26. **Puntería y control de los Hatsus**: a quién se apunta y quién es de los tuyos lo dice solo `hatsu/Aim`. Clavar y cortar el Nen,
     `NenControl`; cegar, confundir y dominar, `nen/system/MobMinds` (en Minecraft esos efectos no le hacen nada a un enemigo). El daño

@@ -110,6 +110,13 @@
       "myhunterxh:nen/en"
     ]
   },
+  "foe.chase": {
+    "category": "hostile",
+    "subtitle": "subtitles.myhunterxh.foe.chase",
+    "sounds": [
+      "myhunterxh:foe/chase"
+    ]
+  },
   "nen.collapse": {
     "category": "player",
     "subtitle": "subtitles.myhunterxh.nen.collapse",

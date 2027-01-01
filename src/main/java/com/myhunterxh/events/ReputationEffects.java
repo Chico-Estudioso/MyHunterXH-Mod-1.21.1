@@ -27,6 +27,8 @@ import java.util.Set;
 public final class ReputationEffects {
 
     private static final Set<String> MAFIOSO_BASIC_IDS = Set.of("maton_callejero", "mafioso_armado");
+    /** Los que no se fían hasta que se fía la familia. */
+    private static final Set<String> MAFIA_TRUSTED_IDS = Set.of("guardia_mafia", "veterano_mafia");
 
     private ReputationEffects() {}
 
@@ -57,7 +59,7 @@ public final class ReputationEffects {
         }
 
         // Avalado por el Más Desconocido: las familias no te atacan... mientras no les pegues tú primero.
-        if ((MAFIOSO_BASIC_IDS.contains(npcId) || "guardia_mafia".equals(npcId) || "jefe_mafioso".equals(npcId))
+        if ((MAFIOSO_BASIC_IDS.contains(npcId) || MAFIA_TRUSTED_IDS.contains(npcId) || "jefe_mafioso".equals(npcId))
                 && npc.getLastHurtByMob() != player
                 && com.myhunterxh.mission.MafiaMissions.welcomes(cap)) {
             event.setCanceled(true);
@@ -72,7 +74,7 @@ public final class ReputationEffects {
         }
 
         // Guardias de la mafia ignoran al jugador con rep mafia suficiente
-        if ("guardia_mafia".equals(npcId)
+        if (MAFIA_TRUSTED_IDS.contains(npcId)
                 && cap.getReputationMafia() > c.repMafiaIgnoreGuards.get()) {
             event.setCanceled(true);
         }

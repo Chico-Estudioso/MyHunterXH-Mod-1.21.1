@@ -100,7 +100,7 @@ public final class FoeMind {
     private boolean waits() { return foe instanceof WorldNpcEntity npc && npc.squad() != null && npc.squad().waits(npc); }
 
     /** Clavado, sin Nen o en manos de otro: no puede hacer nada de esto. */
-    private boolean isHindered() { return !foe.isAlive() || NenControl.isSilenced(foe) || MobMinds.isHeld(foe) || foe.hasEffect(ModEffects.BOUND); }
+    private boolean isHindered() { return !foe.isAlive() || Knack.holds(foe) || NenControl.isSilenced(foe) || MobMinds.isHeld(foe) || foe.hasEffect(ModEffects.BOUND); }
 
     /** Lo ha visto cargar. */
     private void react(ServerPlayer p, boolean awake) {
@@ -238,7 +238,7 @@ public final class FoeMind {
         }
 
         @Override
-        public boolean canUse() { return foe.mind().isBusy(); }
+        public boolean canUse() { return foe.mind().isBusy() || Knack.holds(foe); }
         @Override
         public boolean isInterruptable() { return false; }
     }

@@ -11,7 +11,6 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.technique.ZetsuHandler;
 import com.myhunterxh.common.registry.ModEffects;
-import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.NenControl;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -92,8 +91,7 @@ public final class CombatNenEvents {
             // El puño (mano vacía) canaliza a pleno; armas vanilla apenas canalizan.
             // Resultado: max(dañoKo·canalización, dañoArma) → el puño supera armas vanilla
             // a partir del tier Avanzado.
-            if (attackerCap != null && attackerCap.isKoArmed() && !HatsuTechnique.isCasting()
-                    && event.getSource().getDirectEntity() == attacker) {
+            if (attackerCap != null && com.myhunterxh.nen.technique.KoHandler.isBlow(attacker, event.getSource())) {
                 NenTier tier = NenTier.fromLevel(attackerCap.getHunterLevel());
                 float channeling = NenImbuedItem.channelingFactor(weapon, gameTime);
                 float koDmg = tier.koMultiplier() * channeling;
@@ -338,7 +336,7 @@ public final class CombatNenEvents {
         boolean ren = cap.getActiveTechnique() == com.myhunterxh.nen.NenTechnique.REN;
         boolean nenActive = cap.isNenActivated();
         int xp = NenProgression.xpForKill(nenActive, ren)
-                + (int) Math.round(com.myhunterxh.nen.system.FoeGrowth.level(event.getEntity()) * NenConfig.COMMON.foeXpPerLevel.get());
+                + com.myhunterxh.nen.system.FoeGrowth.xp(event.getEntity());
 
         // Un jefe da MUCHA mas XP de cazador (escala con su rango).
         if (boss != null) {

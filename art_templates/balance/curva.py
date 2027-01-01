@@ -2,14 +2,14 @@
 """La curva de dificultad de los enemigos corrientes, en cuentas: sin abrir el juego y en segundos.
 
     python3 art_templates/balance/curva.py                         las cuatro curvas de docs/PROPUESTA-DIFICULTAD.md
-    python3 art_templates/balance/curva.py calibrar <registro>     lo compara con las líneas ENEMIGO y ESCUADRON de la CI
+    python3 art_templates/balance/curva.py calibrar <registro>     lo compara con las líneas ENEMIGO, SUELTO y ESCUADRON de la CI
     python3 art_templates/balance/curva.py dibujar                 rehace las gráficas de docs/img/ (pide Pillow)
     python3 art_templates/balance/curva.py enemigo <id>            uno solo, de nivel 1 a 100
     python3 art_templates/balance/curva.py tramos                  las tablas de ese documento
     python3 art_templates/balance/curva.py franja                  de dónde sale la franja de «medio difícil»
 
 Los números salen del código (NenConfig, ModWorldNpcs y las apariciones de data/); las fórmulas están copiadas de CombatNenEvents, FoeGrowth,
-NenAttributes, NenCombatGoal, Reflex y Band. Si allí cambia una fórmula, aquí también: por eso hay que calibrar antes de fiarse.
+NenAttributes, NenCombatGoal, Reflex, Knack y Band. Si allí cambia una fórmula, aquí también: por eso hay que calibrar antes de fiarse.
 Lo que no sale del código es SUPUESTO y está junto, aquí abajo.
 """
 import functools, json, math, pathlib, random, re, sys
@@ -23,6 +23,7 @@ BLOW = 20           # ticks entre golpes de uno de cerca (MeleeAttackGoal)
 ARROW, WATCH = 30, 40  # ticks entre flechas (RangedAttackGoal), y las de quien mira desde la torre
 WALK_NEAR, WALK_FAR = 0, 15  # ticks que se tarda en llegar al siguiente: si viene él, y si dispara de lejos
 LANDS = 0.40        # parte de sus golpes que llegan (empujones, flechas que se van). Único número AJUSTADO: con las seis líneas ESCUADRON
+PACE = 0.25         # bloques por tick al acercarse: los mismos que en SquadTests
 SEARCH = 45         # segundos de un encuentro al siguiente, para la experiencia
 HEAL = 4.0          # segundos por punto de vida, comiendo lo normal (Minecraft: 1 cada 80 ticks)
 
@@ -39,6 +40,9 @@ def config():
     for m in re.finditer(r"^\s+(\w+)\s*=\s*b\b(.*?);\s*$", text, re.M | re.S):
         v = re.search(r'defineInRange\(\s*"\w+",\s*(-?[\d._]+)', m[2])
         if v: out[m[1]] = float(v[1].replace("_", ""))
+    own = re.search(r"Object\[\]\[\] own = \{(.*?)\};", text, re.S)[1]
+    out["foeOwnGrowth"] = {id: float(v) for id, v in re.findall(r'"(\w+)", ([\d.]+)', own)}
+    out["spawnStreetFade"] = [float(v) for v in re.findall(r"[\d.]+", re.search(r'doubles\(b, "street_fade",.*?((?:, [\d.]+)+)\);', text)[1])]
     return out
 
 
@@ -71,7 +75,7 @@ def foes():
         rank = next((x.split(".")[1] for x in a if x.startswith("HunterRank.")), None)
         hostile, ranged = flags[0], flags[2] if len(flags) > 2 else flags[1]
         if hostile or len(flags) > 2 and flags[1]:
-            out[m[1]] = Foe(m[1], nums[0], nums[1], int(nums[3]) if len(nums) > 3 else 1, ranged, kind, rank, hostile=hostile)
+            out[m[1]] = Foe(m[1], nums[0], nums[1], int(nums[3]) if len(nums) > 3 else 1, ranged, kind, rank, c("foeOwnGrowth").get(m[1]), hostile)
     boss = re.search(r'"jefe_mafioso", new NpcDef\(.*?([\d.]+), ([\d.]+), [\d.]+, (\d+)\)', text, re.S)
     out["jefe_mafioso"] = Foe("jefe_mafioso", float(boss[1]), float(boss[2]), int(boss[3]))
     return out
@@ -114,11 +118,12 @@ class Player:
         self.weapon, self.melee = weapon + 0.5 * t, 1 if ci else 1 + c("attrStrengthDamage") * trained
         self.guard = ten(level) * (c("attrEnduranceFloor") + (1 - c("attrEnduranceFloor")) * trained) if self.ten else 0
 
-    def hits(self, foe, weak=False):
+    def hits(self, foe, weak=False, awake=None):
         """Lo que le entra a {foe} de un golpe de espada."""
+        if awake is None: awake = foe.awake
         d = max(0, self.weapon - 4 * weak) * self.melee
-        if self.ten: d *= c("tenOffenseMultiplier") * (c("combatDamageTen") if foe.awake else c("combatDamageNoNen")) * scale(self.level)
-        return d * (1 - ten(foe.level) if foe.awake else 1)
+        if self.ten: d *= c("tenOffenseMultiplier") * (c("combatDamageTen") if awake else c("combatDamageNoNen")) * scale(self.level)
+        return d * (1 - ten(foe.level) if awake else 1)
 
     def takes(self, foe, attack, magic=False):
         """Lo que le entra a quien juega de un golpe de {attack}. Una explosión no pasa por la armadura ni lleva aura."""
@@ -136,11 +141,12 @@ class Player:
 
 class Rules:
     """Lo que cambia de una curva a otra. Sin nada, lo de hoy."""
-    def __init__(self, name, health=1.0, damage=1.0, relief=1.0, awaken=None, grows=None, street=True, fade=None, pack=0, camp=0, close=0, new=(), camps=True, xp=None):
+    def __init__(self, name, health=1.0, damage=1.0, relief=1.0, awaken=None, grows=None, street=True, fade=(), pack=0, camp=0, close=0, five=False, camps=True, xp=None):
         self.name, self.health, self.damage, self.relief, self.awaken, self.grows = name, health, damage, relief, awaken, grows
         self.street = street    # ¿también cambian los de la calle (los que empiezan sin Nen)?
-        self.fade = fade or {}  # parte de los de la calle que deja de salir, por estrellas
-        self.pack, self.camp, self.close, self.new = pack, camp, close, new
+        self.fade = fade        # parte de los de la calle que deja de salir, por estrellas
+        self.pack, self.camp, self.close = pack, camp, close
+        self.five = five        # ¿salen los cinco que crecen a su ritmo (foe_growth.own)?
         self.xp = xp            # experiencia por nivel suyo al vencerlo (foe_growth.xp_per_level)
         self.camps = camps      # ¿cambian también los de un campamento?
 
@@ -148,18 +154,13 @@ class Rules:
 TODAY = Rules("A")
 
 # ── Las cuatro curvas de docs/PROPUESTA-DIFICULTAD.md ─────────────────────────
-# Los nuevos de la D: (enemigo, peso, mínimo, máximo). Papel y función; ni nombre ni trama, que los pone el autor.
-NEW = ((Foe("nuevo_despierta", 30, 5.5, 10, False, None, "HUNTER", 0.4), 8, 1, 2),
-       (Foe("nuevo_escudo", 44, 10, 23, False, "CONJURER", "STAR_2", 0.5), 10, 1, 1),
-       (Foe("nuevo_perseguidor", 46, 9, 36, False, "ENHANCER", "STAR_3", 0.5), 5, 1, 1))
-# Dos más, para que haya variedad: la curva sale igual con ellos que sin ellos.
-SPARE = ((Foe("nuevo_veterano", 28, 5, 15, False, "TRANSMUTER", "STAR_1", 0.5), 6, 1, 1),
-         (Foe("nuevo_tirador", 36, 8, 36, True, "EMITTER", "STAR_3", 0.5), 5, 1, 2))
+# La A es como estaba antes, y como siguen los de un campamento o un suceso. La D es la que está puesta: sus números se leen del código.
 CURVES = {"A": TODAY,
           "B": Rules("B", health=1.5, damage=1.5, relief=0.5, awaken=8),
           "C": Rules("C", pack=2, camp=3),
-          "D": Rules("D", health=1.1, damage=1.2, relief=0.5, grows=0.4, street=False, fade={1: 0.25, 2: 0.5, 3: 0.75, 4: 0.75, 5: 0.75}, new=NEW, camps=False, xp=1.0)}
-TITLES = {"A": "Hoy", "B": "Los mismos, más duros", "C": "Los mismos, en más cantidad", "D": "Algo más duros y tres nuevos"}
+          "D": Rules("D", health=c("looseHealth"), damage=c("looseDamage"), relief=c("looseForgives"), grows=c("looseBornPerLevel"), street=False,
+                     fade=c("spawnStreetFade"), five=True, camps=False, xp=c("looseXpPerLevel"))}
+TITLES = {"A": "Antes", "B": "Los mismos, más duros", "C": "Los mismos, en más cantidad", "D": "Algo más duros y cinco nuevos"}
 
 
 class Met:
@@ -176,6 +177,8 @@ class Met:
         self.health *= (relief(self.level, self.awake) / relief(foe.level, foe.nen is not None)) ** (rules.relief if touched or foe.grows is not None else 1)
         bite = c("foeDamagePerLevel")
         self.attack = foe.damage * (1 + bite * (self.level - 1)) / (1 + bite * (foe.level - 1)) * damage * (rules.damage if touched else 1)
+        self.wakes = foe.id == "despierta_contigo" and self.awake     # Awakening: lo enciende al empezar
+        self.shield = c("knackGuardShare") * self.health if foe.id == "escudo_nen" else 0  # Bulwark
         if self.awake and not self.nen: self.nen = "CALLE"  # Potenciador, Transmutador o Emisor, a partes iguales
 
 
@@ -198,7 +201,11 @@ def fight(player, group, band=False, close=None, lands=None, walk=True):
     when, weak, t, swing = -99, -1, 0, 20
     ready = {id(x): 20 + 7 * i for i, x in enumerate(left)}        # cuándo pega cada uno
     tech = {id(x): 40 + 17 * i for i, x in enumerate(left)}        # cuándo usa su técnica
-    fury, shell = {}, {}
+    fury, shell, guard, reels, bare = {}, {}, {}, {}, {}
+    for x in left:
+        if x[0].wakes:                                             # se para a encenderlo sin defenderse: cuenta lo que le falte al llegar hasta él
+            bare[id(x)] = max(0, int(c("knackWakeTicks") - (c("knackWakeRange") - 2.5) / PACE))
+            ready[id(x)] += bare[id(x)]
     left.sort(key=lambda x: x[0].ranged)
     led, chief = 1.0, next((x for x in left if x[0].role == "lead"), None)
     while left and t < 12000:
@@ -217,10 +224,11 @@ def fight(player, group, band=False, close=None, lands=None, walk=True):
                 if x[2] in FURY: fury[k] = (until, 1 + c(FURY[x[2]]))
                 elif x[2] == "EMITTER": lost += player.takes(f, f.attack * led * c("foeBlast"), magic=True)
                 elif x[2] == "MANIPULATOR": weak = until
+                elif f.shield: guard[k] = [f.shield, until]
                 elif x[2] == "CONJURER":
                     shell[k] = until
                     x[1] += 4 * (1 + power)
-            if t >= ready[k]:
+            if t >= ready[k] and t >= reels.get(k, 0):
                 ready[k] = t + (ARROW if f.ranged else BLOW)
                 until, by = fury.get(k, (-1, 1))
                 d = player.takes(f, f.attack * led * (by if t < until else 1)) * lands * (1 - player.dodges(f))
@@ -229,7 +237,14 @@ def fight(player, group, band=False, close=None, lands=None, walk=True):
                 else: last = max(last, d)
         if t >= swing:
             x = (active or left)[0]
-            d = player.hits(x[0], t < weak) * (1 - 0.2 * (1 + min(1, max(0, x[0].level // 5 - 1))) if t < shell.get(id(x), -1) else 1)
+            d = player.hits(x[0], t < weak, False if t < bare.get(id(x), 0) else None) * (1 - 0.2 * (1 + min(1, max(0, x[0].level // 5 - 1))) if t < shell.get(id(x), -1) else 1)
+            if t < reels.get(id(x), -99) - c("knackGuardReel") + c("knackGuardOpen"): d *= 1.3  # al descubierto, grado 2 (FusionEvents)
+            if t < guard.get(id(x), (0, -1))[1]:                     # de frente: primero el escudo, y pasa lo que sobra
+                g = guard[id(x)]
+                d, g[0] = max(0, d - g[0]), g[0] - d
+                if g[0] <= 0:
+                    del guard[id(x)]
+                    reels[id(x)] = t + c("knackGuardReel")
             dealt += min(d, x[1])
             x[1] -= d
             swing = t + SWING
@@ -250,12 +265,13 @@ def loose(level, rules=TODAY):
     out = []
     for id, weight, least, most in spawns():
         foe = foes()[id]
-        if STARS[foe.rank] <= stars(level):
-            if foe.nen is None: weight *= 1 - rules.fade.get(stars(level) - 1, 0)
-            for n in range(least, most + 1): out.append((weight / (most - least + 1), foe, n + rules.pack))
-    for foe, weight, least, most in rules.new:
-        if STARS[foe.rank] <= stars(level):
-            for n in range(least, most + 1): out.append((weight / (most - least + 1), foe, n))
+        if STARS[foe.rank] > stars(level) or foe.grows is not None and not rules.five: continue
+        # Los de la calle se van de uno en uno (NenSpawnGate), así que un grupo puede quedarse en menos.
+        gone = rules.fade[min(stars(level) - 1, len(rules.fade)) - 1] if rules.fade and foe.rank is None and stars(level) > 1 else 0
+        for n in range(least, most + 1):
+            for k in range(1, n + 1):
+                p = math.comb(n, k) * (1 - gone) ** k * gone ** (n - k)
+                if p: out.append((p * weight / (most - least + 1), foe, k + rules.pack))
     return out
 
 
@@ -309,6 +325,8 @@ def calibrate(path):
     """Lo que dicen las cuentas contra lo que midió la CI jugándolo."""
     log = pathlib.Path(path).read_text(errors="replace")
     print("ENEMIGO   (medido → cuentas): golpes que aguanta · % de vida que quita un golpe suyo")
+    # FoeTests y la prueba de los sueltos los ponen como salen por el mundo: con la D. Un registro de antes de ella se compara con la A.
+    now = CURVES["D"] if "despierta_contigo" in log else TODAY
     hits = bites = same = near = 0
     worst = []
     for m in re.finditer(r"ENEMIGO entity\.myhunterxh\.(\w+)(.*)|ENEMIGO (\w+)( \|.*)", log):
@@ -316,7 +334,7 @@ def calibrate(path):
         if id not in foes(): continue
         cells = []
         for level, its, n, q in re.findall(r"con (\d+): nivel (\d+), (\d+) golpes, quita ([\d.]+)", rest):
-            p, f = Player(int(level), stance=True, ci=True), Met(foes()[id], int(level))
+            p, f = Player(int(level), stance=True, ci=True), Met(foes()[id], int(level), now)
             b, q2 = blows(p, f), 100 * p.takes(f, f.attack) / p.health
             hits, same, bites = hits + 1, same + (b == int(n)), bites + abs(q2 - float(q)) / float(q)
             near += abs(b - int(n)) <= 1
@@ -325,6 +343,13 @@ def calibrate(path):
         print(f"  {id:18}", " | ".join(cells))
     if hits:
         print(f"  Golpes: iguales {same} de {hits}, a uno como mucho {near}. Lo que quita: se desvía un {100 * bites / hits:.1f} % de media, y como mucho {100 * max(worst)[0]:.0f} % ({max(worst)[1]}, {max(worst)[2]}).")
+    off = []
+    for id, level, n, t, q in re.findall(r"SUELTO (\w+) nivel (\d+): son (\d+), dura ([\d.]+) s y le quita (\d+) %", log):
+        m = [Met(foes()[id], int(level), now) for _ in range(int(n))]
+        time, lost, _ = fight(Player(int(level), stance=True, ci=True), m)
+        off.append((time / float(t), max(1, 100 * lost) / max(1, int(q))))
+        print(f"  SUELTO {id:18} {level:>3}: {t} s → {time:.1f} · {q} % → {100 * lost:.0f}")
+    if off: print("  Una pelea suelta, cuentas entre medido, de media (geométrica): tiempo ×%.2f, vida ×%.2f" % tuple(math.exp(sum(math.log(o[i]) for o in off) / len(off)) for i in (0, 1)))
     with_reflex = "REFLEJOS" in log
     print(f"ESCUADRON (medido → cuentas; entre corchetes, del reparto más flojo al más duro){'' if with_reflex else '. El registro es de antes de los reflejos: aquí van apagados'}")
     if not with_reflex: config()["reflexMost"] = 0
@@ -384,16 +409,14 @@ def stages():
     table("Experiencia por minuto", lambda r, l: f"{normal(l, r)['xp_min']:.0f}")
     table("Con netherita encantada", lambda r, l: f"{100 * normal(l, r, 'experto')['lost']:.0f} %")
     for kind, (need, *_) in CAMPS.items(): table(kind.capitalize(), lambda r, l: f"{100 * camp(kind, l, r)[1]:.0f} %" if stars(l) > need else "—", "ABC")
-    five = Rules(**{**vars(CURVES["D"]), "new": NEW + SPARE})
-    table("Vida, con los dos de repuesto", lambda r, l: f"{100 * normal(l, five)['lost']:.0f} %", "D")
     print("\nNiveles del 5 al 62 que caen dentro de la franja:", ", ".join(f"{q} {sum(BAND[0] <= normal(l, r)['lost'] <= BAND[1] for l in range(5, 63))}" for q, r in CURVES.items()), "de 58")
 
 
 def one(id):
     """Uno solo a cada nivel, con las cuentas de cada curva."""
     for k, r in CURVES.items():
-        foe = foes().get(id) or next((f for f, *_ in (r.new and r.new + SPARE) if f.id == id), None)
-        if foe is None: continue
+        foe = foes()[id]
+        if foe.grows is not None and not r.five: continue
         for l in sorted({foe.start, 1, 5, 12, 23, 39, 58, 62, 100}):
             if l < foe.start: continue
             p, m = Player(l), Met(foe, l, r)

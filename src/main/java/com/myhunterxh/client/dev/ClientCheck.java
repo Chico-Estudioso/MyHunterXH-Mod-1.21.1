@@ -5,6 +5,7 @@ import com.myhunterxh.client.hud.MissionOverlay;
 import com.myhunterxh.client.screen.ExamBriefScreen;
 import com.myhunterxh.client.screen.MissionsScreen;
 import com.myhunterxh.common.config.MissionSide;
+import com.myhunterxh.foe.Bulwark;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.client.hatsu.Looks;
 import com.myhunterxh.MyHunterXH;
@@ -1615,8 +1616,41 @@ public final class ClientCheck {
         then(1, () -> server(p -> {
             InHandler.toggle(p, NenCapabilityProvider.get(p));
             NenCapabilityProvider.sync(p);
-            p.serverLevel().getEntitiesOfClass(AbstractNenNpc.class, p.getBoundingBox().inflate(12)).forEach(net.minecraft.world.entity.Entity::discard);
+            nobody(p);
         }));
+        // Los cinco que salen sueltos y crecen a su ritmo, de frente y de espaldas. Después, uno encendiendo el aura y otro con el escudo en alto.
+        for (boolean back : new boolean[] {false, true}) {
+            then(1, () -> server(p -> {
+                nobody(p);
+                double x = 3.0;
+                for (var type : List.of(ModWorldNpcs.DESPIERTA_CONTIGO, ModWorldNpcs.VETERANO_MAFIA, ModWorldNpcs.ESCUDO_NEN, ModWorldNpcs.PERSEGUIDOR_NEN, ModWorldNpcs.TIRADOR_NEN)) {
+                    npc(p, type.get(), x, 4.5, back ? 0.0F : 180.0F, AbstractNenNpc.Posture.NONE);
+                    x -= 1.5;
+                }
+            }));
+            then(24, () -> mc.options.hideGui = true);
+            then(4, () -> photo(mc, back ? "enemigos-sueltos-espalda" : "enemigos-sueltos"));
+            then(1, () -> mc.options.hideGui = false);
+        }
+        then(1, () -> server(p -> {
+            nobody(p);
+            WorldNpcEntity wakes = npc(p, ModWorldNpcs.DESPIERTA_CONTIGO.get(), 1.2, 3.5, 180.0F, AbstractNenNpc.Posture.NONE);
+            WorldNpcEntity shield = npc(p, ModWorldNpcs.ESCUDO_NEN.get(), -1.2, 3.5, 180.0F, AbstractNenNpc.Posture.NONE);
+            wakes.setTarget(p);
+            for (WorldNpcEntity e : List.of(wakes, shield)) {
+                INenCapability cap = NenCapabilityProvider.get(e);
+                cap.setNenUnlocked(true);
+                cap.setNenActivated(e == shield);
+                cap.setActiveTechnique(e == shield ? NenTechnique.TEN : NenTechnique.NONE);
+                cap.setNenType(e == shield ? NenType.CONJURER : NenType.ENHANCER);
+            }
+            ((Bulwark) shield.knack()).raise(400);
+        }));
+        for (int i = 0; i < 16; i++) { // están quietos para la foto, y quien está quieto no piensa: se les da cuerda a mano
+            then(1, () -> server(p -> p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(12), e -> e.knack() != null).forEach(e -> e.knack().tick())));
+        }
+        then(1, () -> photo(mc, "enemigos-lo-suyo"));
+        then(1, () -> server(ClientCheck::nobody));
         // El Primero sentado y dos Guardianes de rodillas, de frente y de lado.
         then(1, () -> server(p -> {
             npc(p, ModWorldNpcs.EL_PRIMERO.get(), 0.0, 4.0, 180.0F, AbstractNenNpc.Posture.SIT);
@@ -3934,7 +3968,10 @@ public final class ClientCheck {
         then(1, () -> mc.setScreen(null));
     }
 
-    private static void npc(ServerPlayer p, EntityType<WorldNpcEntity> type, double dx, double dz, float yaw, AbstractNenNpc.Posture posture) {
+    /** Quita a todos los de alrededor. */
+    private static void nobody(ServerPlayer p) { p.serverLevel().getEntitiesOfClass(AbstractNenNpc.class, p.getBoundingBox().inflate(12)).forEach(net.minecraft.world.entity.Entity::discard); }
+
+    private static WorldNpcEntity npc(ServerPlayer p, EntityType<WorldNpcEntity> type, double dx, double dz, float yaw, AbstractNenNpc.Posture posture) {
         WorldNpcEntity e = type.create(p.serverLevel());
         e.moveTo(p.getX() + dx, p.getY(), p.getZ() + dz, yaw, 0.0F);
         e.setYHeadRot(yaw);
@@ -3942,6 +3979,7 @@ public final class ClientCheck {
         e.setNoAi(true);
         e.setPosture(posture);
         p.serverLevel().addFreshEntity(e);
+        return e;
     }
 
     /** Un gesto rápido: cogiendo impulso y en su momento fuerte, desde fuera y desde los ojos. El del Shu lleva una espada. */

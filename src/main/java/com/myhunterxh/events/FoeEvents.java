@@ -2,6 +2,8 @@ package com.myhunterxh.events;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.foe.Bulwark;
+import com.myhunterxh.foe.Pursuit;
 import com.myhunterxh.nen.system.FoeGrowth;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.EventPriority;
@@ -19,7 +21,8 @@ public final class FoeEvents {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onTarget(final LivingChangeTargetEvent event) {
         if (event.getEntity() instanceof WorldNpcEntity foe && event.getNewAboutToBeSetTarget() instanceof ServerPlayer p) {
-            FoeGrowth.meet(foe, p);
+            if (foe.knack() instanceof Pursuit it && it.misses(p)) event.setCanceled(true);
+            else FoeGrowth.meet(foe, p);
         }
     }
 
@@ -29,5 +32,12 @@ public final class FoeEvents {
         if (event.getEntity() instanceof WorldNpcEntity foe && event.getSource().getEntity() instanceof ServerPlayer p) {
             FoeGrowth.meet(foe, p);
         }
+        if (event.getEntity() instanceof WorldNpcEntity foe && foe.knack() instanceof Bulwark shield) shield.braces(event.getSource());
+    }
+
+    /** Y después de todas: el escudo para lo que de verdad iba a entrar. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onLanding(final LivingIncomingDamageEvent event) {
+        if (!event.getEntity().level().isClientSide() && event.getEntity() instanceof WorldNpcEntity foe && foe.knack() instanceof Bulwark shield) shield.takes(event);
     }
 }

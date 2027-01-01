@@ -600,7 +600,7 @@ El autor la dejó a mi criterio (2027-01-01): un mod medio difícil, donde saber
 | Código | Qué | Estado | PR |
 |---|---|---|---|
 | DF-1 | A los jefes se llega progresando: la carta pide ★3 o la isla ganada, y cada jefe tiene un nivel del que no baja | 🔀 | #366 |
-| DF-2 | Los enemigos corrientes: el autor elige la curva **D**, más duros y con cinco nuevos | 🔨 | |
+| DF-2 | Los enemigos que salen sueltos, más duros (la curva D), y cinco nuevos. **Pendiente: sus nombres y su lore**, que los pone el autor | 🔀 | #366 |
 
 ### Bloque 44 — Renacer de otra manera
 
@@ -1218,10 +1218,24 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T574 | Te engañan | #366 | 🔀 | `/hxh costumbre engana` mirando a un Conjurador de Pórpora. ¿Cuál es el de verdad? |
 | T575 | Se cansan de lo mismo | #366 | 🔀 | Lanza cuatro veces lo mismo a un Mercenario. ¿Te avisa antes de la cuarta? |
 | T576 | A nivel alto | #366 | 🔀 | Métete entre Matones a nivel 90. ¿Se nota que ya no te tocan? |
+| T577 | El que despierta contigo | #366 | 🔀 | Con nivel 5 o más, `/summon myhunterxh:despierta_contigo`. ¿Se nota que está despertando? ¿Da tiempo a pegarle? |
+| T578 | El del escudo | #366 | 🔀 | `/summon myhunterxh:escudo_nen`. ¿Se ve hacia dónde lo tiene? Rodéalo, y luego rómpelo con un Ko |
+| T579 | El que te persigue | #366 | 🔀 | `/summon myhunterxh:perseguidor_nen ~30 ~ ~`. ¿Se le oye venir? Despístalo con Zetsu detrás de algo |
+| T580 | El veterano y el tirador | #366 | 🔀 | `/summon myhunterxh:veterano_mafia` y `tirador_nen`. ¿Se distinguen de los de siempre? |
+| T581 | La curva nueva | #366 | 🔀 | Juega normal en cada estrella. ¿Medio difícil, o cansa? ¿Sigues sintiéndote fuerte con la calle? |
 
 ---
 
 ## Diario
+
+### 2027-01-01 — Los enemigos del mundo, medio difíciles (#366)
+
+- **Decidido por el autor:** la curva D, los cinco enemigos nuevos, y que a nivel 100 los sueltos con Nen aguanten de 5 a 10 golpes. Los nombres y el lore de los cinco se deciden aparte.
+- **DF-2.** Los que salen sueltos llevan sus propios números. Los que pone un campamento, un suceso o una trama siguen como estaban.
+- **Los cinco**, cada uno con lo suyo: el que despierta contigo, el del escudo, el que te persigue, el veterano de la mafia y el tirador. Van con el nombre de su papel.
+- **Medida nueva en la CI:** una pelea suelta entera contra cada uno, en las líneas `SUELTO`. Con ellas hay que volver a pasar `curva.py calibrar`.
+- **Visto de paso, sin tocar:** el Zetsu no despista a los enemigos corrientes, solo a los monstruos de Minecraft. El único que te pierde el rastro es el que te persigue.
+- **Sin probar en juego:** T577 a T581.
 
 ### 2027-01-01 — A los jefes se llega progresando (#366)
 
