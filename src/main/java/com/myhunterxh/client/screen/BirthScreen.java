@@ -19,19 +19,24 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 import java.util.Locale;
 
-/** La pestaña de los Hatsus del carnet: el de nacimiento, con lo que cuesta y si ya se ha despertado, y los dos que llegarán más adelante. */
+/** La pestaña de los Hatsus del carnet: el de nacimiento y el de la aldea, uno abierto con todo lo suyo y el otro en una línea, y la forma, que llegará más adelante. */
 public class BirthScreen extends NenScreen {
 
     private static final int W = 420, H = 250;
     private static final int BODY_W = 150, BODY_H = 142;
     private static final int LIST_X = 8 + BODY_W + 10, LIST_W = W - LIST_X - 8;
-    private static final int TOP = HEAD + 22, CARD_H = 134, LATER_H = 25, EQUIP_W = 54;
+    private static final int TOP = HEAD + 22, CARD_H = 134, ROW_H = 31, LATER_H = 23, EQUIP_W = 54;
 
     private final Screen parent;
+    /** El que está abierto es el de la aldea. */
+    private boolean village;
 
-    public BirthScreen(Screen parent) {
+    public BirthScreen(Screen parent) { this(parent, false); }
+
+    public BirthScreen(Screen parent, boolean village) {
         super(Component.translatable("screen.myhunterxh.race.title"));
         this.parent = parent;
+        this.village = village;
     }
 
     private static Component tr(String key, Object... args) { return Component.translatable("birth.myhunterxh." + key, args); }
@@ -40,6 +45,10 @@ public class BirthScreen extends NenScreen {
 
     private int left() { return (this.width - W) / 2; }
     private int top() { return (this.height - H) / 2; }
+    private static BirthHatsu hatsu(Race race, boolean village) { return village ? Births.villageOf(race) : Births.of(race); }
+    private static boolean has(RaceState s, boolean village) { return village ? s.isTaught() : s.isAwake(); }
+    /** Dónde empieza cada uno: el abierto ocupa más. */
+    private int rowY(boolean second) { return top() + TOP + (second ? (village ? ROW_H : CARD_H) + 3 : 0); }
     private String back() { return parent == null ? closeLabel() : "« " + Component.translatable("gui.back").getString(); }
 
     @Override
@@ -50,45 +59,64 @@ public class BirthScreen extends NenScreen {
         if (cap == null || me == null) return;
         RaceState s = cap.race();
         Race race = s.race();
-        BirthHatsu own = Births.of(race);
         int l = left(), t = top(), y = t + TOP, color = 0xFF000000 | race.color;
         frame(g, l, t, W, H, race.card(), back(), mouseX, mouseY);
         g.fill(l, t + HEAD - 5, l + W, t + HEAD - 4, color);
         tabs(g, RaceScreen.tabs(race), 2, l + 8, t + HEAD + 2, W - 16, mouseX, mouseY);
 
         stage(g, l + 8, y, BODY_W, BODY_H, color);
-        NenUI.glow(g, l + 8 + BODY_W / 2, y + BODY_H / 2, 40, race.color, s.isAwake() ? 90 : 30, 6);
+        NenUI.glow(g, l + 8 + BODY_W / 2, y + BODY_H / 2, 40, race.color, has(s, village) ? 90 : 30, 6);
         NenUI.playerIn(g, l + 8, y + 6, l + 8 + BODY_W, y + BODY_H - 4, 60, mouseX, mouseY);
         g.fill(l + 8, y + BODY_H + 5, l + 8 + BODY_W, t + H - 8, CELL);
         g.fill(l + 8, y + BODY_H + 5, l + 10, t + H - 8, color);
         state(g, cap, s, race, l + 16, y + BODY_H + 10, BODY_W - 14);
 
         int x = l + LIST_X;
-        cell(g, x, y, LIST_W, CARD_H, s.isAwake(), false, color);
+        for (boolean each : new boolean[] {false, true}) {
+            if (each == village) card(g, cap, hatsu(race, each), has(s, each), x, rowY(each), color);
+            else row(g, hatsu(race, each), has(s, each), x, rowY(each), color, hit(mouseX, mouseY, x, rowY(each), LIST_W, ROW_H));
+        }
+        y += CARD_H + ROW_H + 6;
+        cell(g, x, y, LIST_W, LATER_H, false, false, OFF);
+        g.drawString(this.font, tr("form"), x + 8, y + 8, DIM, false);
+        Component later = tr("later");
+        g.drawString(this.font, later, x + LIST_W - 8 - this.font.width(later), y + 8, OFF, false);
+        drawActs(g, mouseX, mouseY);
+        super.render(g, mouseX, mouseY, partial);
+    }
+
+    /** El abierto: qué hace, qué cuesta y cómo se usa. */
+    private void card(GuiGraphics g, INenCapability cap, BirthHatsu own, boolean has, int x, int y, int color) {
+        cell(g, x, y, LIST_W, CARD_H, has, false, color);
         stage(g, x + 8, y + 7, 36, 36, color);
         HatsuIcons.draw(g, own, x + 10, y + 9, 32);
-        if (!s.isAwake()) g.fill(x + 10, y + 9, x + 42, y + 41, 0xA0100D17);
-        NenUI.fitText(g, this.font, Component.translatable(own.nameKey()), x + 51, y + 7, LIST_W - 51 - EQUIP_W - 10, s.isAwake() ? GOLD : TEXT);
+        if (!has) g.fill(x + 10, y + 9, x + 42, y + 41, 0xA0100D17);
+        NenUI.fitText(g, this.font, Component.translatable(own.nameKey()), x + 51, y + 7, LIST_W - 51 - EQUIP_W - 10, has ? GOLD : TEXT);
         NenUI.fitText(g, this.font, own.price(cap), x + 51, y + 19, LIST_W - 58, color);
         NenUI.fitText(g, this.font, tr("rest", Component.translatable("screen.myhunterxh.hatsu_loadout.mode." + own.castMode().name().toLowerCase(Locale.ROOT)),
                 Math.round(own.restTicks(cap) / 20.0F)), x + 51, y + 31, LIST_W - 58, DIM);
         int ty = lines(g, Component.translatable(own.descKey()), x + 8, y + 49, LIST_W - 16, 5, TEXT);
         lines(g, Component.translatable(own.descKey().replace(".desc", ".howto")), x + 8, ty + 4, LIST_W - 16, 3, DIM);
-        y += CARD_H + 3;
-        for (String each : new String[] {"second", "form"}) {
-            cell(g, x, y, LIST_W, LATER_H, false, false, OFF);
-            g.drawString(this.font, tr(each), x + 8, y + 9, DIM, false);
-            Component later = tr("later");
-            g.drawString(this.font, later, x + LIST_W - 8 - this.font.width(later), y + 9, OFF, false);
-            y += LATER_H + 3;
-        }
-        drawActs(g, mouseX, mouseY);
-        super.render(g, mouseX, mouseY, partial);
     }
 
-    /** Debajo del cuerpo: cuánto falta para que se despierte o, despierto, con qué se paga. */
+    /** El otro, en una línea: cómo se llama y lo que cuesta o, si no lo tiene, cómo se consigue. */
+    private void row(GuiGraphics g, BirthHatsu own, boolean has, int x, int y, int color, boolean hover) {
+        cell(g, x, y, LIST_W, ROW_H, false, hover, color);
+        HatsuIcons.draw(g, own, x + 8, y + 5, 20);
+        if (!has) g.fill(x + 8, y + 5, x + 28, y + 25, 0xA0100D17);
+        NenUI.fitText(g, this.font, Component.translatable(own.nameKey()), x + 35, y + 6, LIST_W - 43, hover ? GOLD : TEXT);
+        Component how = has ? own.price(ClientNenData.localPlayer()) : tr(village ? "asleep.at" : "village.how", Births.level());
+        NenUI.fitText(g, this.font, how, x + 35, y + 17, LIST_W - 43, has ? color : DIM);
+    }
+
+    /** Debajo del cuerpo: cómo se consigue el que está abierto o, si ya es suyo, con qué se paga. */
     private void state(GuiGraphics g, INenCapability cap, RaceState s, Race race, int x, int y, int w) {
-        if (!s.isAwake()) {
+        if (village && !s.isTaught()) {
+            g.drawString(this.font, tr("village"), x, y, DIM, false);
+            lines(g, tr("village.how"), x, y + 12, w, 3, TEXT);
+            return;
+        }
+        if (!village && !s.isAwake()) {
             g.drawString(this.font, tr("asleep"), x, y, DIM, false);
             Component how = tr("asleep.level", cap.getHunterLevel(), Births.level());
             g.drawString(this.font, how, x + w - this.font.width(how), y, TEXT, false);
@@ -96,13 +124,13 @@ public class BirthScreen extends NenScreen {
             lines(g, tr(cap.isNenUnlocked() ? "asleep.text" : "asleep.nen"), x, y + 21, w, 2, DIM);
             return;
         }
-        if (Vow.sleeps(cap, Births.of(race))) {
+        if (Vow.sleeps(cap, hatsu(race, village))) {
             lines(g, Component.translatable("screen.myhunterxh.hatsu_loadout.vow"), x, y, w, 4, DIM);
             return;
         }
-        if (race != Race.VAMPIRO) {
-            g.drawString(this.font, tr("awake"), x, y, GOOD, false);
-            lines(g, tr("awake.text"), x, y + 12, w, 3, DIM);
+        if (village || race != Race.VAMPIRO) {
+            g.drawString(this.font, tr(village ? "village.known" : "awake"), x, y, GOOD, false);
+            lines(g, tr(village ? "village.text" : "awake.text"), x, y + 12, w, 3, DIM);
             return;
         }
         int all = Births.vials(s);
@@ -117,8 +145,8 @@ public class BirthScreen extends NenScreen {
     @Override
     protected List<Act> acts() {
         INenCapability cap = ClientNenData.localPlayer();
-        if (cap == null || !cap.race().isAwake()) return List.of();
-        return List.of(new Act(tr("bar"), left() + LIST_X + LIST_W - EQUIP_W - 5, top() + TOP + 4, EQUIP_W, 13, true, () -> this.minecraft.setScreen(new HatsuLoadoutScreen())));
+        if (cap == null || !has(cap.race(), village)) return List.of();
+        return List.of(new Act(tr("bar"), left() + LIST_X + LIST_W - EQUIP_W - 5, rowY(village) + 4, EQUIP_W, 13, true, () -> this.minecraft.setScreen(new HatsuLoadoutScreen())));
     }
 
     @Override
@@ -131,6 +159,11 @@ public class BirthScreen extends NenScreen {
         if (at >= 0 && at != 2) {
             click();
             this.minecraft.setScreen(RaceScreen.tab(at, parent));
+            return true;
+        }
+        if (hit(mx, my, left() + LIST_X, rowY(!village), LIST_W, ROW_H)) {
+            click();
+            village = !village;
             return true;
         }
         return press(mx, my) || super.mouseClicked(mx, my, button);
