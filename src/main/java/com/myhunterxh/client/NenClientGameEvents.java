@@ -147,6 +147,11 @@ public final class NenClientGameEvents {
             String id = i < equipped.size() ? equipped.get(i) : "";
             if (id == null || id.isEmpty()) continue;
             HatsuTechnique tech = com.myhunterxh.hatsu.custom.HatsuLookup.resolve(cap, id);
+            // Agachado, el que sabe hacer varias cosas pregunta cuál: se puede elegir aunque esté en recarga.
+            if (tech != null && mc.player.isShiftKeyDown() && !com.myhunterxh.hatsu.matter.Shape.of(id).isEmpty()) {
+                mc.setScreen(new com.myhunterxh.client.screen.ShapeScreen(tech));
+                return;
+            }
             if (tech == null || cap.getHatsuCooldown(id) > 0) continue;
 
             switch (tech.castMode()) {

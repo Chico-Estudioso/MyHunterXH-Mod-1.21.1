@@ -134,6 +134,14 @@ public final class NenHudRenderer implements LayeredDraw.Layer {
             // icono + marco del color de la categoría (apagado si no se puede lanzar)
             boolean armed = NenCombatBar.isArmed(id);
             HatsuIcons.draw(g, tech, x + 2, y0 + 3);
+            com.myhunterxh.hatsu.matter.Shape shape = com.myhunterxh.hatsu.matter.Shape.chosen(cap, id);
+            if (shape != null) { // lo que lleva elegido, pequeño, en la esquina libre
+                g.pose().pushPose();
+                g.pose().translate(x + cw - 10, y0 + 1, -140);
+                g.pose().scale(0.56F, 0.56F, 1);
+                g.renderItem(shape.icon(), 0, 0);
+                g.pose().popPose();
+            }
             if (!ready && cd <= 0 && !armed) g.fill(x, y0, x + cw, y0 + chh, 0x99200008); // sin aura
             frame(g, x, y0, cw, chh, ready ? catColor : 0xFF44444E);
 
