@@ -26,4 +26,4 @@ else:
     for n in names:
         script = f"{n}.js" if (HERE / f"{n}.js").exists() else f"plantillas/{n}.js"
         run("node", script, OUT / f"{n}.json")
-        run(sys.executable, "pintar.py", OUT / f"{n}.json", OUT / f"{n}.png")
+        run(sys.executable, "piel.py" if (HERE / "pieles" / f"{n}.py").exists() else "pintar.py", OUT / f"{n}.json", OUT / f"{n}.png")

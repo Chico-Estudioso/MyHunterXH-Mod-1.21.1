@@ -703,5 +703,98 @@
         ]
       }
     ]
+  },
+  "carmesi_corazon_body": {
+    "titulo": "Corazón Escarlata, el líder del Corazón Carmesí", "color": "E0142A", "propio": true, "centro": [0, 34, 0], "alto": 5.4, "alto_animacion": 5.6, "giro": 30, "jugador": [0, 0, 1.875], "al_lado": 48,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: se toma el pulso con dos dedos; los tubos le laten al mismo compás", "tiempos": [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5], "giro": 20},
+      {"id": "walk", "texto": "walk: anda despacio, con la mano en el broche", "tiempos": [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05], "giro": 35},
+      {"id": "idle_open", "texto": "idle_open: nodos abiertos: el ojo mira y las venas se le encienden por todo el cuerpo", "tiempos": [0, 0.4, 0.8, 1.2, 1.6, 2, 2.4, 2.8], "giro": 15},
+      {"id": "walk_open", "texto": "walk_open: nodos abiertos: se te echa encima", "tiempos": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7], "giro": 40},
+      {"id": "idle_shut", "texto": "idle_shut: nodos cerrados: se tapa el ojo con la mano y se encoge", "tiempos": [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5], "giro": 25},
+      {"id": "walk_shut", "texto": "walk_shut: nodos cerrados: le cuesta dar cada paso", "tiempos": [0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4], "giro": 40},
+      {"id": "wind_roots", "texto": "wind_roots (raíces, desde el segundo renacer): el aviso, 26 tics", "tiempos": [0.0, 0.26, 0.52, 0.78, 1.04, 1.3], "giro": 40},
+      {"id": "hit_roots", "texto": "hit_roots: le salen de la espalda, se clavan y él tira hacia arriba: ahí brotan bajo tus pies", "tiempos": [0, 0.05, 0.12, 0.2, 0.48, 0.72, 0.96, 1.18], "giro": 60},
+      {"id": "attack", "texto": "attack: un tajo con la mano del guante, los dedos por delante", "tiempos": [0, 0.05, 0.08, 0.12, 0.15, 0.2, 0.33, 0.5], "giro": 50},
+      {"id": "cast", "texto": "cast: cierra el puño como quien aprieta un corazón", "tiempos": [0, 0.15, 0.3, 0.42, 0.5, 0.56, 0.7, 0.9], "giro": 15},
+      {"id": "phase2", "texto": "phase2: enseña el Ojo de Aura, se lo hunde en el pecho y se le abren los nodos", "tiempos": [0, 0.45, 0.75, 0.95, 1.06, 1.4, 1.7, 2.4], "giro": 15},
+      {"id": "shut", "texto": "shut: se le cierran los nodos", "tiempos": [0, 0.12, 0.25, 0.38, 0.5, 0.62, 0.75, 0.95], "giro": 25},
+      {"id": "open", "texto": "open: se le vuelven a abrir", "tiempos": [0, 0.1, 0.2, 0.32, 0.45, 0.58, 0.7, 0.85], "giro": 25},
+      {"id": "stagger", "texto": "stagger: cae sobre una rodilla y se levanta", "tiempos": [0, 0.2, 0.5, 1, 1.6, 2, 2.3, 2.58], "giro": 30},
+      {"id": "death", "texto": "death: no muere: cae de rodillas, el ojo se le suelta, lo mira en la mano y se ríe", "tiempos": [0, 0.4, 0.9, 1.4, 2.1, 2.5, 2.85, 3.1], "giro": 20},
+      {"id": "greet", "texto": "greet: una reverencia con la mano en el pecho", "tiempos": [0, 0.2, 0.4, 0.6, 0.8, 1, 1.3, 1.6], "giro": 10},
+      {"id": "talk_right", "texto": "talk_right: habla con la mano del guante", "tiempos": [0, 0.35, 0.9, 1.4], "giro": 10},
+      {"id": "talk_both", "texto": "talk_both: abre las dos manos", "tiempos": [0, 0.5, 1, 1.5], "giro": 350}
+    ]
+  },
+  "carmesi_arteria_body": {
+    "titulo": "La Arteria Carmesí, segunda al mando", "color": "9B30FF", "propio": true, "centro": [0, 34, 0], "alto": 5.6, "alto_animacion": 5.8, "giro": 30, "jugador": [0, 0, 1.875], "al_lado": 48,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: un codo en la otra mano; te mira de lado y por debajo del ala", "tiempos": [0, 0.6, 1.2, 1.9, 2.5, 3.1, 3.7, 4.3], "giro": 15},
+      {"id": "walk", "texto": "walk: una mano en la cintura y las cintas detrás", "tiempos": [0, 0.14, 0.28, 0.42, 0.56, 0.7, 0.84, 0.98], "giro": 40},
+      {"id": "attack", "texto": "attack: un latigazo con la cinta; pega en el tic 3", "tiempos": [0, 0.08, 0.14, 0.2, 0.28, 0.36, 0.44, 0.56], "giro": -40},
+      {"id": "cast", "texto": "cast: el torniquete: las dos cintas te rodean y tira; se cierra en el tic 10", "tiempos": [0, 0.14, 0.24, 0.34, 0.42, 0.5, 0.66, 0.84], "giro": -40},
+      {"id": "lights", "texto": "lights: levanta la mano y chasquea los dedos (0,6 s): se apagan las luces", "tiempos": [0, 0.25, 0.5, 0.6, 0.68, 1.3, 1.8, 2.2], "giro": -20},
+      {"id": "greet", "texto": "greet: dos dedos al ala", "tiempos": [0, 0.25, 0.42, 0.6, 0.8, 1, 1.2, 1.45], "giro": -20},
+      {"id": "talk_both", "texto": "talk_both", "tiempos": [0, 0.2, 0.42, 0.7, 0.95, 1.2, 1.5, 1.75], "giro": -20},
+      {"id": "talk_right", "texto": "talk_right", "tiempos": [0, 0.16, 0.32, 0.5, 0.8, 0.98, 1.25, 1.5], "giro": -20},
+      {"id": "stagger", "texto": "stagger: aturdida", "tiempos": [0, 0.15, 0.3, 0.6, 1, 1.5, 2, 2.5], "giro": -20},
+      {"id": "death", "texto": "death: se arrodilla muy derecha, se le va el sombrero y te lo tiende", "tiempos": [0, 0.16, 0.5, 0.9, 1.16, 1.3, 2.2, 3.6], "giro": -25},
+      {"id": "sit", "texto": "sit: arrodillada, con la falda alrededor", "tiempos": [0, 0.8, 1.6, 2.4, 3.1, 3.9, 4.6, 5.4], "giro": -25}
+    ]
+  },
+  "carmesi_vena_body": {
+    "titulo": "La Vena, primera teniente", "color": "5CC0FF", "propio": true, "centro": [0, 32, 0], "alto": 5.4, "alto_animacion": 5.4, "giro": 30, "jugador": [0, 0, 1.875], "al_lado": 48,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: salta de un pie a otro, al ritmo del pulso de la máscara", "tiempos": [0, 0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1], "giro": 20},
+      {"id": "walk", "texto": "walk: correr, con los brazos atrás", "tiempos": [0, 0.06, 0.12, 0.18, 0.25, 0.31, 0.37, 0.43], "giro": 60},
+      {"id": "charge", "texto": "charge: su aviso, 25 tics: a sus puestos, listos… y las chispas", "tiempos": [0, 0.12, 0.22, 0.5, 0.8, 0.95, 1.1, 1.25], "giro": 50},
+      {"id": "dash", "texto": "dash: aparece a tu espalda, derrapando", "tiempos": [0, 0.08, 0.16, 0.24, 0.3, 0.38, 0.46, 0.6], "giro": 50},
+      {"id": "attack", "texto": "attack: una patada con la cuchilla; pega en el tic 3", "tiempos": [0, 0.04, 0.07, 0.1, 0.14, 0.24, 0.35, 0.48], "giro": 50},
+      {"id": "cast", "texto": "cast: carga el antebrazo y suelta la descarga, en el tic 10", "tiempos": [0, 0.16, 0.3, 0.43, 0.46, 0.5, 0.68, 0.84], "giro": 50},
+      {"id": "death", "texto": "death: quiere volver a salir, se le cae la máscara, se sienta y se mira la mano", "tiempos": [0.14, 0.48, 0.72, 0.92, 1.42, 1.76, 2.8, 4.4], "giro": -35},
+      {"id": "sit", "texto": "sit: en cuclillas, con un pie que no para", "tiempos": [0, 0.4, 0.8, 1.2, 1.6, 2, 2.4, 2.8], "giro": -25},
+      {"id": "greet", "texto": "greet: dos dedos a la sien", "tiempos": [0, 0.1, 0.2, 0.42, 0.47, 0.52, 0.74, 0.95], "giro": -25},
+      {"id": "talk_right", "texto": "talk_right: la sangre, dando la vuelta", "tiempos": [0, 0.3, 0.5, 0.7, 0.9, 1.1, 1.24, 1.45], "giro": -25},
+      {"id": "talk_left", "texto": "talk_left: que se hace tarde", "tiempos": [0, 0.3, 0.42, 0.54, 0.66, 0.9, 1.15, 1.4], "giro": -25},
+      {"id": "talk_both", "texto": "talk_both", "tiempos": [0, 0.12, 0.22, 0.6, 0.78, 1.05, 1.25, 1.4], "giro": -25},
+      {"id": "stagger", "texto": "stagger: aturdida", "tiempos": [0, 0.15, 0.3, 0.6, 1, 1.5, 2, 2.5], "giro": -25}
+    ]
+  },
+  "carmesi_sangrador_body": {
+    "titulo": "Polo el Carmesí", "color": "C41C30", "propio": true, "centro": [0, 40, -2], "alto": 6.4, "alto_animacion": 6.6, "giro": 30, "jugador": [0, 0, 1.875], "al_lado": 56,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: cuenta los tubos por encima del hombro y le da un toque al frasco", "tiempos": [0, 1.1, 1.7, 2.1, 2.9, 3.9, 4.25, 5.1], "giro": -25},
+      {"id": "walk", "texto": "walk: deprisa, con el frasco por delante", "tiempos": [0, 0.08, 0.15, 0.23, 0.3, 0.38, 0.45, 0.53], "giro": 60},
+      {"id": "attack", "texto": "attack: con el pie del portasueros, a dos manos; pega en el tic 3", "tiempos": [0, 0.04, 0.07, 0.1, 0.14, 0.25, 0.4, 0.5], "giro": 55},
+      {"id": "cast", "texto": "cast: lanza lo que hay en el frasco, en el tic 10", "tiempos": [0, 0.2, 0.4, 0.45, 0.5, 0.66, 0.8, 0.9], "giro": 55},
+      {"id": "broken", "texto": "broken: le rompen una máquina, y le duele", "tiempos": [0, 0.05, 0.1, 0.2, 0.3, 0.45, 0.55, 0.75], "giro": -20},
+      {"id": "alone", "texto": "alone: la última. El frasco se apaga, y tira de los tubos que lleva a la espalda", "tiempos": [0, 0.25, 0.5, 0.66, 1, 1.1, 1.35, 1.6], "giro": -25},
+      {"id": "death", "texto": "death: se le va el portasueros, cae de rodillas y los tubos se vacían uno a uno", "tiempos": [0.16, 0.3, 0.46, 0.6, 0.88, 1.5, 2.3, 4.4], "giro": 15},
+      {"id": "sit", "texto": "sit: en cuclillas", "tiempos": [0, 0.8, 1.5, 2.2, 2.6, 3.4, 4.6, 5.4], "giro": -25},
+      {"id": "greet", "texto": "greet: se toca su propia etiqueta y se inclina", "tiempos": [0, 0.15, 0.3, 0.42, 0.52, 0.9, 1.15, 1.4], "giro": -25},
+      {"id": "talk_right", "texto": "talk_right: te enseña el frasco", "tiempos": [0, 0.2, 0.35, 0.75, 1.1, 1.24, 1.4, 1.6], "giro": -25},
+      {"id": "talk_left", "texto": "talk_left: no toques nada", "tiempos": [0, 0.26, 0.42, 0.58, 0.74, 0.9, 1.1, 1.35], "giro": -25},
+      {"id": "talk_both", "texto": "talk_both: cada uno de ellos es una persona", "tiempos": [0, 0.2, 0.4, 0.65, 0.85, 1.05, 1.25, 1.6], "giro": -25},
+      {"id": "stagger", "texto": "stagger: aturdido", "tiempos": [0, 0.15, 0.3, 0.6, 1, 1.5, 2, 2.5], "giro": -25}
+    ]
+  },
+  "caldera_vigia_body": {"titulo": "La máquina que vigila la Caldera apagada", "color": "B9683E", "propio": true, "centro": [0, 42, 0], "alto": 6.8, "alto_animacion": 6.6, "giro": -30, "jugador": [0, 0, 1.875], "al_lado": 52, "animaciones": [{"id": "idle", "texto": "idle: hace la ronda con el farol sin mover los pies, y resopla", "tiempos": [0, 1.0, 1.58, 1.7, 2.4, 3.0, 3.72, 4.2], "giro": -30}, {"id": "walk", "texto": "walk: cada paso cae con todo el peso", "tiempos": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7], "giro": 60}, {"id": "stop", "texto": "stop: ¡alto! Enseña la mano del sello", "tiempos": [0, 0.15, 0.3, 0.44, 0.56, 1.1, 1.3, 1.9], "giro": -30}, {"id": "attack", "texto": "attack: la pala, como quien echa carbón; pega en el tic 3", "tiempos": [0, 0.04, 0.08, 0.12, 0.15, 0.26, 0.4, 0.55], "giro": -35}, {"id": "cast", "texto": "cast: sube la aguja, abre el horno y suelta la llamarada, en el tic 10", "tiempos": [0, 0.12, 0.24, 0.36, 0.46, 0.5, 0.78, 1.0], "giro": -30}, {"id": "wake", "texto": "wake: se enciende y se levanta", "tiempos": [0, 0.5, 0.9, 1.3, 1.55, 1.75, 2.1, 2.6], "giro": -35}, {"id": "death", "texto": "death: suelta la presión y se apaga. Se puede volver a encender", "tiempos": [0, 0.16, 0.7, 1.2, 1.5, 1.75, 2.2, 3.2], "giro": -30}]},
+  "forzado_body": {
+    "titulo": "El Forzado", "color": "8A4FC8", "propio": true, "centro": [0, 32, 0], "alto": 5.6, "alto_animacion": 5.2, "giro": -30, "jugador": [0, 0, 1.875], "al_lado": 44,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: se sujeta el brazo, que cada segundo y medio le da un latigazo", "tiempos": [0, 0.14, 0.2, 0.34, 0.8, 1.3, 1.7, 2.35], "giro": -25},
+      {"id": "walk", "texto": "walk: a tropezones, con el brazo a rastras", "tiempos": [0, 0.07, 0.14, 0.21, 0.28, 0.35, 0.42, 0.49], "giro": 60},
+      {"id": "burst", "texto": "burst: cuando se suelta a pelear. No le cabe más", "tiempos": [0, 0.2, 0.3, 0.42, 0.54, 0.6, 0.84, 1.2], "giro": -30},
+      {"id": "attack", "texto": "attack: el brazo sale solo, y él va detrás; pega en el tic 3", "tiempos": [0, 0.04, 0.07, 0.1, 0.14, 0.25, 0.4, 0.5], "giro": 50},
+      {"id": "cast", "texto": "cast: lo levanta con las dos manos y se le descarga, en el tic 10", "tiempos": [0, 0.1, 0.2, 0.34, 0.5, 0.56, 0.62, 0.8], "giro": 45},
+      {"id": "death", "texto": "death: se apaga, mira el brazo y se dobla sobre él. No muere", "tiempos": [0.14, 0.5, 0.72, 1.0, 1.7, 2.5, 3.2, 4.6], "giro": -25},
+      {"id": "sit", "texto": "sit: con una mano se abraza las rodillas", "tiempos": [0, 0.2, 0.5, 1, 1.5, 1.7, 2.1, 2.6], "giro": -35},
+      {"id": "greet", "texto": "greet: levanta la mano buena, y el brazo malo le da un tirón", "tiempos": [0, 0.15, 0.3, 0.45, 0.6, 0.72, 0.95, 1.3], "giro": -20},
+      {"id": "talk_right", "texto": "talk_right: se mira lo que le han hecho", "tiempos": [0, 0.2, 0.4, 0.6, 0.8, 1.15, 1.35, 1.6], "giro": -20},
+      {"id": "talk_left", "texto": "talk_left: le duele debajo de la venda", "tiempos": [0, 0.18, 0.35, 0.65, 0.95, 1.1, 1.25, 1.5], "giro": -20},
+      {"id": "talk_both", "texto": "talk_both: una mano es la suya; la otra, ya no", "tiempos": [0, 0.2, 0.35, 0.6, 0.75, 1.05, 1.3, 1.6], "giro": -20},
+      {"id": "stagger", "texto": "stagger: aturdido", "tiempos": [0, 0.12, 0.3, 0.6, 1, 1.5, 2, 2.5], "giro": -20}
+    ]
   }
 }
