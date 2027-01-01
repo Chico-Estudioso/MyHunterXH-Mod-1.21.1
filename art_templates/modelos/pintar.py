@@ -198,6 +198,35 @@ def striped(cube, face, p):
     return False
 
 
+def zone(cube, face, p):
+    """Manchas de otro color que siguen de un cubo a otro: la panza blanca de una orca, una silla gris. Devuelve el material que da el color, o None.
+
+    zones, medidas en el modelo y no en el cubo, y manda la última que toque. rough: lo roto del borde, en unidades; sin él, limpio:
+        {"paint": "pale", "under": [[z, y], …]}                      por debajo de esa línea, que va de delante atrás
+        {"paint": "pale", "oval": [z, y, largo, alto, grados]}       un óvalo en los costados; con grados, sube hacia atrás. above: también por arriba, mirando solo lo que se aleja en z y en x
+    """
+    o, a = cube.get("origin") or [0, 0, 0], math.radians((cube.get("rot") or [0, 0, 0])[0])
+    x, y, z = (cube["from"][k] + p[k] for k in range(3))
+    dy, dz = y - o[1], z - o[2]
+    y, z = o[1] + dy * math.cos(a) - dz * math.sin(a), o[2] + dy * math.sin(a) + dz * math.cos(a)
+    rough, found = cube["opt"].get("rough", 0) * (noise("borde", int((z + 200) * 0.8), int((y + 200) * 0.8)) - 0.5), None
+    for spot in cube["opt"]["zones"]:
+        if "under" in spot:
+            line = spot["under"]
+            k = next((i for i in range(1, len(line)) if z <= line[i][0]), len(line) - 1)
+            (z0, y0), (z1, y1) = line[k - 1], line[k]
+            inside = face != "up" and y < y0 + (y1 - y0) * max(0.0, min(1.0, (z - z0) / (z1 - z0))) + rough
+        else:
+            cz, cy, rz, ry, turn = spot["oval"]
+            b = math.radians(turn)
+            u, v = (z - cz) * math.cos(b) + (y - cy) * math.sin(b), (y - cy) * math.cos(b) - (z - cz) * math.sin(b)
+            if spot.get("above") and face == "up":
+                v = abs(x) * 0.3
+            inside = face not in (("down",) if spot.get("above") else ("up", "down")) and math.hypot(u / rz, v / ry) < 1 + rough * 0.3
+        found = spot["paint"] if inside else found
+    return found
+
+
 def tone(cube, face, p, s, t):
     size, mat, opt = cube["size"], cube["mat"], cube["opt"]
     w, h, d = size
@@ -693,6 +722,8 @@ def main():
                         continue
                     if cube["mat"] == "zigzag":
                         owner[y, x] = zigzag(cube, face, p)
+                    if cube["opt"].get("zones"):
+                        owner[y, x] = zone(cube, face, p) or owner[y, x]
                     split = torn_flesh(cube, face, p)[3] if cube["mat"] == "gash" else 0
                     if split:
                         owner[y, x] = cube["opt"]["seam"]
