@@ -10,6 +10,7 @@ import com.myhunterxh.hatsu.HatsuTechnique;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -30,6 +31,9 @@ public final class StillDuel extends Duel {
     public void begin(ServerPlayer p, int danger) {
         super.begin(p, danger);
         foe().alone();
+        // El empujón de cualquier golpe la sacaría igual: a ella solo la mueve lo de abajo.
+        var firm = foe().getAttribute(Attributes.KNOCKBACK_RESISTANCE);
+        if (firm != null) firm.setBaseValue(1);
         centre = foe().position();
     }
 
@@ -76,13 +80,18 @@ public final class StillDuel extends Duel {
     public float takes(ServerPlayer p, CastEntity who, DamageSource source, float amount) {
         if (open > 0) return amount * NenConfig.COMMON.dossierOpen.get().floatValue();
         if (who.position().subtract(centre).horizontalDistance() > CIRCLE) return amount;
-        struck = age;
-        // Un golpe a la carrera la saca; uno a pie casi no la mueve. Un Hatsu o algo lanzado empuja como a la carrera
+        // Un golpe a la carrera la saca; uno a pie casi no la mueve, y vuelve a su sitio. Un Hatsu o algo lanzado empuja como a la carrera.
+        // Mientras vuelve de haberse caído no hay quien la pare: hasta que no llega, no se la puede sacar otra vez.
         boolean runs = p.isSprinting() || HatsuTechnique.isCasting() || source.getDirectEntity() != p;
-        Vec3 push = flat(who.position().subtract(p.position())).scale(NenConfig.COMMON.dossierPush.get() * (runs ? 1 : NenConfig.COMMON.dossierNudge.get()));
-        who.getNavigation().stop();
-        who.setDeltaMovement(push.x, 0.1, push.z);
-        who.hurtMarked = true;
+        if (out == 0) {
+            if (runs) {
+                struck = age;
+                who.getNavigation().stop();
+            }
+            Vec3 push = flat(who.position().subtract(p.position())).scale(NenConfig.COMMON.dossierPush.get() * (runs ? 1 : NenConfig.COMMON.dossierNudge.get()));
+            who.setDeltaMovement(push.x, runs ? 0.1 : 0, push.z);
+            who.hurtMarked = true;
+        }
         hint(p, who, "hint");
         return amount * NenConfig.COMMON.dossierStill.get().floatValue();
     }
