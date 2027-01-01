@@ -1,5 +1,6 @@
 package com.myhunterxh.hatsu;
 
+import com.myhunterxh.foe.Minds;
 import com.myhunterxh.nen.in.InHandler;
 import com.myhunterxh.nen.in.Unseen;
 import com.myhunterxh.common.config.NenConfig;
@@ -43,6 +44,7 @@ public final class HatsuCasting {
                 float cost = channelCost(cap, tech) * com.myhunterxh.nen.innate.Innate.costMult(player, cap, tech) * (hidden ? InHandler.costMult() : 1.0F);
                 if (cap.getCurrentAura() < cost) { endChannel(player, cap, tech, elapsed); return; }
                 if (cost > 0.0F) cap.consumeAura(cost, false);
+                if (elapsed == 0) Minds.launching(player, tech.id(), hidden);
                 boolean keepGoing;
                 HatsuTechnique.beginCast(HatsuTechnique.powerOf(cap, tech)
                         * com.myhunterxh.nen.innate.Innate.damageMult(player, cap, tech), tech.id()); // canalizada pega con lo mismo que las demás
@@ -102,6 +104,7 @@ public final class HatsuCasting {
 
         if (cap.getCurrentAura() >= cost) {
             BooleanSupplier land = () -> {
+                Minds.launching(player, tech.id(), hidden);
                 HatsuTechnique.beginCast(HatsuMastery.damageMult(mastery)
                         * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.damageMult(cap, tech.id())
                         * HatsuTechnique.auraScale(cap.getMaxAura()) * innate.damage(), tech.id());

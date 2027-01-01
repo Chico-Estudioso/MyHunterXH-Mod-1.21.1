@@ -185,6 +185,12 @@ public final class NenCommand {
                 .then(Commands.literal("choque")
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> clash(ctx.getSource())))
+                // /hxh costumbre <cuál>  → quien miras hace eso ya, como si te hubiera visto cargar
+                .then(Commands.literal("costumbre")
+                        .requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("cual", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.foe.Habit.values()).map(h -> h.id), b))
+                                .executes(ctx -> habit(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
                 // /hxh elemento <cuál>  → a quien miras le llega ese elemento, como si le hubieras dado con un Hatsu
                 .then(Commands.literal("elemento")
                         .requires(s -> s.hasPermission(2))
@@ -808,6 +814,21 @@ public final class NenCommand {
         com.myhunterxh.hatsu.clash.Clashes.rested(player);
         boss.clashSoon(60);
         return 1;
+    }
+
+    private static int habit(CommandSourceStack source, String id) {
+        ServerPlayer player = source.getPlayer();
+        com.myhunterxh.foe.Habit habit = com.myhunterxh.foe.Habit.byId(id);
+        var target = player == null ? null : com.myhunterxh.hatsu.Aim.target(player, 32);
+        String wrong = player == null ? "players_only" : habit == null ? "habit_none" : !(target instanceof com.myhunterxh.entity.AbstractNenNpc) ? "habit_nobody" : "";
+        if (wrong.isEmpty()) {
+            var foe = (com.myhunterxh.entity.AbstractNenNpc) target;
+            foe.setTarget(player);
+            if (foe.mind().show(habit, player)) return 1;
+            wrong = "habit_cannot";
+        }
+        source.sendFailure(Component.translatable("cmd.myhunterxh." + wrong, id));
+        return 0;
     }
 
     private static int element(CommandSourceStack source, String id) {

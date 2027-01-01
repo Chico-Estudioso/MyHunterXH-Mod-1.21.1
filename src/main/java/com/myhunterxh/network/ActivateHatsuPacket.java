@@ -1,7 +1,6 @@
 package com.myhunterxh.network;
 
 import com.myhunterxh.MyHunterXH;
-import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -65,6 +64,7 @@ public record ActivateHatsuPacket(String techniqueId) implements CustomPacketPay
             // Lanzar con el aura apagada o en Zetsu la enciende.
             com.myhunterxh.nen.technique.Stances.wake(player, cap);
             boolean executed, hidden = com.myhunterxh.nen.in.InHandler.hides(player, cap, tech, cost);
+            com.myhunterxh.foe.Minds.launching(player, payload.techniqueId, hidden);
             HatsuTechnique.beginCast(com.myhunterxh.hatsu.HatsuMastery.damageMult(mastery)
                     * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.damageMult(cap, payload.techniqueId)
                     * HatsuTechnique.auraScale(cap.getMaxAura()) * innate.damage(), payload.techniqueId);

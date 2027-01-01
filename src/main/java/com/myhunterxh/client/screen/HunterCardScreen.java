@@ -6,6 +6,7 @@ import com.myhunterxh.client.NenKeyMappings;
 import com.myhunterxh.client.ui.GuiActor;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.foe.Habit;
 import com.myhunterxh.hatsu.HatsuMastery;
 import com.myhunterxh.mission.Missions;
 import com.myhunterxh.nen.ElementAffinity;
@@ -86,6 +87,8 @@ public class HunterCardScreen extends NenScreen {
     private final GuiActor rivalActor = new GuiActor();
     /** ¿Ha preguntado qué le falta? Solo se dice a quien lo pide. */
     private boolean asks;
+    /** La costumbre del rival que se está señalando, o null. */
+    private Habit told;
 
     public HunterCardScreen() {
         super(Component.translatable("screen.myhunterxh.card.title"));
@@ -311,6 +314,7 @@ public class HunterCardScreen extends NenScreen {
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         this.renderBackground(g, mouseX, mouseY, partialTick);
         int l = left(), t = top();
+        told = null;
         g.fill(l - 1, t - 1, l + W + 1, t + H + 1, PANEL_BORDER);
         g.fill(l, t, l + W, t + H, PANEL_BG);
         g.fill(l, t, l + W, t + 19, HEADER_BG);
@@ -331,6 +335,7 @@ public class HunterCardScreen extends NenScreen {
             default -> renderComparar(g, cap, l, t, mouseX, mouseY);
         }
         super.render(g, mouseX, mouseY, partialTick);
+        if (told != null) g.renderTooltip(this.font, this.font.split(told.about(), 190), mouseX, mouseY);
     }
 
     private static int typeColor(INenCapability cap) {
@@ -621,6 +626,7 @@ public class HunterCardScreen extends NenScreen {
         center(g, (rival + 1) + "/" + rivals.size(), l + 114, t + 209, DIM);
 
         renderRival(g, foe, l + 6, t + 58, 82, 147, mouseX, mouseY);
+        renderHabits(g, foe, l + 9, t + 61, mouseX, mouseY);
 
         int cx = l + 157, cy = t + 130, r = 38;
         NenUI.radarGrid(g, cx, cy, r, 4, GRID, AXIS);
@@ -659,6 +665,15 @@ public class HunterCardScreen extends NenScreen {
                 : foe.verdict().ordinal() <= RivalSheet.Verdict.FAVORABLE.ordinal() ? tr("advice_ready") : tr("advice_level");
         box(g, x, y + 19, 122, 64, foe.verdict().getColor());
         wrapped(g, advice, x + 5, y + 23, 114, 6, TEXT);
+    }
+
+    /** Lo que sabe hacer, encima de él. Con el ratón se lee cómo se le gana. */
+    private void renderHabits(GuiGraphics g, RivalSheet foe, int x, int y, int mouseX, int mouseY) {
+        for (Habit h : Habit.read(foe.habits())) {
+            int w = this.font.width(h.title()) + 6;
+            if (chip(g, h.title().getString(), x, y, w, mouseX, mouseY)) told = h;
+            y += 17;
+        }
     }
 
     /** Cada cosa que ayudaría, por separado, y cómo saldría la pelea con ella. */

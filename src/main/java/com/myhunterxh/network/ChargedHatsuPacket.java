@@ -2,7 +2,7 @@ package com.myhunterxh.network;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
-import com.myhunterxh.hatsu.HatsuRegistry;
+import com.myhunterxh.foe.Minds;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.clash.Clashes;
 import com.myhunterxh.nen.NenType;
@@ -38,7 +38,7 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
         context.enqueueWork(() -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
             INenCapability cap = NenCapabilityProvider.get(player);
-            if (!cap.isNenUnlocked() || Clashes.holds(player)) return;
+            if (!cap.isNenUnlocked() || Clashes.holds(player) || Minds.wasCut(player)) return;
 
             // Se cierra la carga pase lo que pase: si algo de lo de abajo la rechaza, el cuerpo vuelve a su sitio.
             int charged = com.myhunterxh.hatsu.CastAnim.endCharge(player, payload.techniqueId, payload.chargeTicks);
@@ -109,6 +109,7 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
         float power = pct;
         // Lo que hace la técnica. Si choca con otra espera a ganar, así que lleva consigo todo lo que hace falta para salir más tarde.
         BooleanSupplier land = () -> {
+            Minds.launching(player, techniqueId, hidden);
             HatsuTechnique.beginCast(com.myhunterxh.hatsu.HatsuMastery.damageMult(mastery)
                     * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.damageMult(cap, techniqueId)
                     * HatsuTechnique.auraScale(cap.getMaxAura()) * innate.damage(), techniqueId);

@@ -20,9 +20,10 @@ Fuera de ese momento, tu Hatsu sale como siempre. **El aura se gasta igual**, ch
 |---|---|
 | **Los siete jefes** | En sus ataques grandes, al final del aviso. La barra del jefe lo dice: «se puede chocar» |
 | **Los instructores enfadados y los rivales con Nen del Coliseo** | Uno de cada tres Hatsus lo **cargan**: se paran casi dos segundos, marcan el suelo y pega la mitad más. Ese choca. También se puede esquivar, saliendo del círculo |
+| **Quien sabe [chocar](DISENO-RIVALES.md)** | Un Cazador de Élite, un Guardia Real, un Verdugo, el Corazón… Te ven cargar y juntan lo suyo: choca si sueltas mientras lo tienen en la mano |
 | **Otra persona** | Si los dos estáis cargando y os miráis, choca en cuanto uno suelta |
 
-Los enemigos corrientes no chocan: caen antes. Las bestias del Continente tampoco, y quien va fundido ya tiene su propio choque.
+Los demás enemigos corrientes no chocan: caen antes. Las bestias del Continente tampoco, y quien va fundido ya tiene su propio choque.
 
 ### Los ataques de jefe que chocan
 

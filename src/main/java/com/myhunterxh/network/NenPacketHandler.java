@@ -18,6 +18,7 @@ public final class NenPacketHandler {
                 SyncNenDataPacket.CODEC,
                 SyncNenDataPacket::handleClient);
 
+        registrar.playToClient(ChargeCutPacket.TYPE, ChargeCutPacket.CODEC, ChargeCutPacket::handleClient);
         registrar.playToClient(BeastViewPacket.TYPE, BeastViewPacket.CODEC, BeastViewPacket::handleClient);
         registrar.playToServer(BeastActionPacket.TYPE, BeastActionPacket.CODEC, BeastActionPacket::handleServer);
         registrar.playToClient(ClanViewPacket.TYPE, ClanViewPacket.CODEC, ClanViewPacket::handleClient);

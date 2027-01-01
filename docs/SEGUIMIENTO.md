@@ -584,7 +584,7 @@ Lo que pidió el autor el 2027-01-01, pasado al Nen: [`DISENO-BLOQUE-GRANDE.md`]
 | Código | Qué | Estado | PR |
 |---|---|---|---|
 | BG-0 | La ficha única de cada técnica | 🔀 | #PRFICHA |
-| BG-1 | Rivales que piensan | 🎨 | |
+| BG-1 | [Rivales que piensan](DISENO-RIVALES.md), también los jefes de mafia, los instructores y los siete grandes | 🔀 | #PRRIVAL |
 | BG-2 | Veinticuatro Hatsus y sus tutores, también en las Calderas | 🎨 Faltan la BG1 y la BG2 | |
 | BG-3 | Clones, armas y Letras de Nen | 🎨 | |
 | BG-4 | Emperor Time, los linajes y las otras cinco razas | 🎨 Faltan la BG3, la BG4 y los guiones | |

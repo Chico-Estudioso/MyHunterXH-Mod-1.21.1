@@ -1,0 +1,58 @@
+# Diseño — Rivales que piensan
+
+Paso 1 del [bloque grande](DISENO-BLOQUE-GRANDE.md#1--rivales-que-piensan). **Está en el juego**, sin confirmar jugando. Los números viven en `NenConfig`, secciones `minds`, `reflex` y `head`.
+
+**La idea en tres frases.** Los rivales se fijan en lo que haces. Cada uno sabe una o dos cosas, y las mejores cabezas, tres. El más difícil no es el que más pega: es el que más sabe.
+
+## Las seis costumbres
+
+| Costumbre | Qué hace | Cómo se le gana |
+|---|---|---|
+| **Corta** | Te ve cargar un Hatsu y te tira algo, o salta encima si estás cerca. Si te da, pierdes la carga. No te cuesta aura ni recarga | Carga a cubierto, quítate cuando le veas el gesto o suéltalo antes |
+| **Choca** | Te ve cargar y junta lo suyo. Si sueltas mientras lo tiene en la mano, [chocáis](DISENO-CHOQUE.md). Si no, sale en línea recta y avisa de por dónde | A ritmo, quitándote de la línea o con un buen golpe, que se lo tira |
+| **Se aparta** | Con un tercio de la vida echa a correr, se esconde en Zetsu y se cura hasta poco más de la mitad. Una vez por pelea | No dejándole irse. Escondido, con Gyo o de un golpe: en Zetsu no tiene defensa |
+| **Engaña** | De vez en cuando, en vez de su técnica, deja un golpe [escondido con In](DISENO-IN-GYO.md). Los Conjuradores se parten en dos | Gyo a la punzada, o andar. El doble no hace daño y se deshace al tocarlo |
+| **Se cansa** | Si le lanzas tres veces seguidas lo mismo, se lo aprende y avisa. La cuarta la esquiva | Cambiar de técnica: se le olvida |
+| **Manda** 🟨 | Te ve cargar y envía a uno de los suyos a cortarte | Quitarle antes a la gente de alrededor |
+
+«Manda» no estaba en la lista. Es para que un jefe de la mafia pelee como un jefe: no se mancha.
+
+**Lo que sabe cada uno se ve** en la pestaña Comparar de la Tarjeta, encima del rival, y debajo del veredicto al mirarlo con Gyo. Con el ratón encima se lee cómo se le gana.
+
+## Las reglas
+
+- **Nunca lee tus teclas.** Solo ve lo que se ve: que estás cargando, qué técnica sale. Si vas en In o hay una pared en medio, no se entera.
+- **Tarda lo que una persona:** entre 7 y 12 ticks en darse cuenta, según su nivel, y luego el gesto.
+- **No contesta siempre:** dos de cada tres veces. Después descansa seis segundos, y mientras uno contesta los demás esperan.
+- **Gasta su turno.** Lo que hace por una costumbre es en vez de pegar y en vez de su técnica. Por eso saber más no es pegar más, y la CI lo mide.
+- **Sin Nen no ve tu aura.** Los de la calle empiezan a cortar cuando despiertan. Un jefe de la mafia no lo necesita para mandar.
+
+## Quién sabe qué
+
+| | |
+|---|---|
+| **La calle** | Matón, Mafioso y Delincuente: cortan. Guardia de la mafia: se cansa |
+| **Cazadores** | Novel: se cansa. Experimentado y Mercenario: cortan y se cansan. Élite: corta y choca. Guardia Real: las tres |
+| **Los que no dan la cara** | Asesino a sueldo: engaña y se aparta. Renegado: engaña y se cansa. Soldado: corta y se aparta |
+| **Jefes de mafia** | Jefe Mafioso: manda y se cansa. La Arteria: manda, corta y se cansa. El Corazón: manda, choca y se cansa |
+| **El resto de Carmesí** | Púrpura: corta. Verdugo: choca. Vena: corta y se cansa. Sangrador: engaña y corta. El Forzado, nada: ese solo sabe ir hacia delante |
+| **Pórpora** | Centinela: choca y se cansa. Alquimista: corta y se aparta. Espectro: corta y choca. Conjurador: engaña y se aparta. Titiritero: engaña y corta. Vidente: engaña, choca y se cansa |
+| **Instructores, cuando se enfadan o en el Coliseo** | Gon y Uvogin: chocan. Killua, Silva y Neferpitou: cortan y se cansan. Kurapika y Pouf: engañan y se cansan. Illumi: corta y engaña. Razor: corta y choca. Hisoka y Ging: engañan, chocan y se cansan. Meruem: corta, choca y se cansa. Biscuit: choca y se cansa. Morel: engaña y choca. Kortopi: engaña y se aparta. Leorio: corta. Pairo y Shizuku: se cansan |
+
+**Los siete grandes** ya elegían ataques. Ahora, además, no esperan a su turno si te ven cargar: sueltan uno de los que chocan, o el más rápido que tengan. Si ese te da, te la cortan. Y se cansan de lo mismo, pero solo si los pillas entre dos ataques. **Sus aberturas siguen siendo aberturas.**
+
+**No piensan así** los de un expediente ni los del torneo de la aldea, que tienen su propia regla que descubrir. Tampoco las Calamidades ni los enormes, que son bestias. En una sala o en un combate de la historia nadie se aparta a curarse.
+
+## Dos cosas más
+
+**Reflejos.** 🟦 A quien le sacas mucho nivel casi no te toca. Empieza con 25 niveles de ventaja y llega a su tope, 85 de cada 100 golpes, con 60. Necesitas el aura encendida, y no vale en Zetsu. No cuenta con jefes, con los de la historia ni entre personas. Los monstruos de Minecraft cuentan como de nivel 5, menos los de más de 40 de vida.
+
+**A la cabeza.** 🟦 Una flecha, un tridente o un Hatsu que vuele y dé en la cabeza hace un 25 % más, a ellos y a ti. Disparar recto a alguien de tu altura da en el pecho: hay que apuntar.
+
+## Para probar
+
+`/hxh costumbre <corta|choca|se_aparta|engana|se_cansa|manda>` mirando a alguien que pelee.
+
+## Por dentro
+
+Todo está en `foe/`. `Habits` dice quién sabe qué. `FoeMind` es la cabeza, y la lleva cualquiera que herede de `AbstractNenNpc`. Cada cosa que hace es un `Move`. `Minds` es lo común: qué se ve, a quién le toca y cómo se corta una carga. Los siete grandes usan de ahí los ojos (`Watch`) y la memoria (`Memory`) dentro de `BossBrain`.

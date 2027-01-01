@@ -3,7 +3,9 @@ package com.myhunterxh.hatsu.clash;
 import com.myhunterxh.boss.fight.BossBrain;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
+import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.foe.Minds;
 import com.myhunterxh.hatsu.CastAnim;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.MentorRank;
@@ -14,6 +16,7 @@ import com.myhunterxh.network.ClashPacket;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -223,6 +226,57 @@ abstract class Side {
         void drop() {
             m.spill();
             m.removeEffect(ModEffects.BOUND);
+        }
+    }
+
+    // ── Un enemigo que sabe contestar ─────────────────────────────────────────
+
+    static final class Foe extends Side {
+        private final AbstractNenNpc foe;
+        private int score;
+
+        Foe(AbstractNenNpc foe) {
+            super(foe, Minds.color(foe));
+            this.foe = foe;
+        }
+
+        @Override
+        int score() { return score; }
+        @Override
+        boolean isFast() { return Minds.level(foe) >= 50; }
+        @Override
+        void begin(Clash clash) {
+            foe.mind().clashes();
+            NenControl.bind(foe, clash.length() + 10);
+        }
+        @Override
+        void beat(int beat, int beats) { if (Rhythm.falls(beat, Minds.level(foe) < 25 ? 2 : 3, beats)) score++; }
+
+        @Override
+        void lose(Side winner) {
+            foe.mind().stop(false);
+            NenControl.bind(foe, NenConfig.COMMON.clashStagger.get());
+        }
+
+        @Override
+        void win(Side loser) {
+            float dmg = (float) (foe.getAttributeValue(Attributes.ATTACK_DAMAGE) * NenConfig.COMMON.mindAnswerHit.get() * NenConfig.COMMON.clashLoss.get());
+            drop();
+            foe.triggerAnim("hit_release");
+            loser.body.hurt(foe.damageSources().magic(), dmg);
+            throwBack(loser.body, foe.position(), 1.1);
+        }
+
+        @Override
+        void tie(Side other) {
+            drop();
+            throwBack(foe, other.body.position(), 0.9);
+        }
+
+        @Override
+        void drop() {
+            foe.mind().stop(true);
+            foe.removeEffect(ModEffects.BOUND);
         }
     }
 }

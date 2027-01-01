@@ -38,6 +38,8 @@ Antes del paso 1 va la **ficha única por técnica**, ya aprobada en [la propues
 
 Hoy los jefes y los expedientes leen lo que haces. Los enemigos corrientes, no: van hacia ti y sueltan su técnica cada pocos segundos.
 
+**Hecho: [`DISENO-RIVALES.md`](DISENO-RIVALES.md).** 🟦 El autor pidió después que lo llevaran también los jefes de las mafias y los personajes que saben pelear. Para los jefes hay una sexta 🟨: **Manda**.
+
 🟨 Cinco costumbres, y **cada enemigo sabe una o dos**. El más fuerte no es el que más pega, sino el que más sabe:
 
 | Costumbre | Qué hace | Cómo se le gana |

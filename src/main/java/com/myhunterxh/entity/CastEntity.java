@@ -40,7 +40,6 @@ public class CastEntity extends SceneEntity {
     private static final EntityDataAccessor<Integer> WHO = SynchedEntityData.defineId(CastEntity.class, EntityDataSerializers.INT);
 
     private @Nullable Part part;
-    private boolean hidden;
 
     public CastEntity(EntityType<? extends PathfinderMob> type, Level level) { super(type, level); }
 
@@ -60,18 +59,6 @@ public class CastEntity extends SceneEntity {
     }
 
     public void setPart(@Nullable Part part) { this.part = part; }
-
-    /** Que se le vea o no. Minecraft vuelve a enseñar a cualquiera en su primer tick y cada vez que le cambia un efecto: por eso se apunta aparte. */
-    public void hide(boolean hidden) {
-        this.hidden = hidden;
-        setInvisible(hidden);
-    }
-
-    @Override
-    protected void updateInvisibilityStatus() {
-        super.updateInvisibilityStatus();
-        if (hidden) setInvisible(true);
-    }
 
     /** Lo que lleva en la mano. No lo suelta nunca. */
     public void carry(ItemStack what) {

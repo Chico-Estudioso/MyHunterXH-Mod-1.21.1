@@ -89,7 +89,7 @@ Está hecho con mi propuesta. Si alguna no te convence, se cambia.
 |---|---|---|---|
 | **I1** | ¿El In es para todos? | Sí | Solo Especialistas, como decía el árbol |
 | **I2** | ¿El Gyo, 8 y 10 segundos? | Sí | Volver a 15 y 30 |
-| **I3** | ¿Los enemigos corrientes también esconden Hatsus? | Sí, tres de ellos y uno de cada tres | Solo los jefes |
+| **I3** | ¿Los enemigos corrientes también esconden Hatsus? | Sí: los que saben [engañar](DISENO-RIVALES.md), y uno de cada tres golpes | Solo los jefes |
 | **I4** | ¿El doble, solo para Manipulador y Especialista? | Sí | Uno distinto por tipo, más adelante |
 
 ## Cómo se comprueba

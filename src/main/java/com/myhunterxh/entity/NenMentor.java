@@ -137,7 +137,7 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
         BusyGoal() { setFlags(java.util.EnumSet.of(Flag.MOVE, Flag.LOOK)); }
 
         @Override
-        public boolean canUse() { return lesson != null || isKneeling() || isCharging(); }
+        public boolean canUse() { return lesson != null || isKneeling() || isCharging() || mind().isBusy(); }
 
         @Override
         public boolean isInterruptable() { return false; }
@@ -189,6 +189,7 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
+        if (isTwin()) return super.hurt(source, amount);
         if (lesson != null && source.getEntity() == lesson.player && lesson.hasBegun()) lesson.hit(this);
         if ((lesson != null || isKneeling()) && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
         // Un golpe suelto puede ser un descuido: avisa. Con el segundo ya sabe a qué has venido.
@@ -225,10 +226,13 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
     @Override
     public void customServerAiStep() {
         super.customServerAiStep();
-        if (!(level() instanceof ServerLevel level)) return;
+        if (!(level() instanceof ServerLevel level) || isTwin()) return;
         if (!rankStatsApplied) applyStats(null, false);
         if (isBoss()) return;
-        if (isCharging() && (isKneeling() || lesson != null || !sparring && !isMentorHostile())) spill();
+        if (isKneeling() || lesson != null || !sparring && !isMentorHostile()) {
+            mind().stop(false);
+            if (isCharging()) spill();
+        }
         if (isKneeling()) {
             if (tickCount >= kneelUntil) {
                 kneelUntil = 0;
@@ -249,11 +253,16 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
         if (sparring) {
             tickSpar(level);
             // Los retadores de Nen (Coliseo 200+) lanzan Hatsu durante el duelo (no letal).
-            if (sparring && arenaUsesNen) castPeriodicHatsu(level);
+            if (sparring && arenaUsesNen) fight(level);
             return;
         }
-        if (!isMentorHostile()) return;
-        castPeriodicHatsu(level);
+        if (isMentorHostile()) fight(level);
+    }
+
+    /** Pelea con Nen: lo que sabe hacer y, cuando no está en eso, sus Hatsus. */
+    private void fight(ServerLevel level) {
+        if (!isCharging()) mind().tick();
+        if (!mind().isBusy()) castPeriodicHatsu(level);
     }
 
     /** Desata una Hatsu periodica contra el objetivo respetando la cadencia del perfil. Una de cada varias la carga. */
@@ -264,20 +273,19 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
             gather(level, target);
             return;
         }
-        if (auraBlastTimer-- > 0) return;
+        if (auraBlastTimer-- > 0 || mind().isSpent()) return;
         if (target == null || NenControl.isSilenced(this)) return;
         // Margen extra sobre el radio para que los Emisores ataquen también a media distancia.
         if (distanceTo(target) > NenConfig.COMMON.mentorHatsuRadius.get() + 6) return;
 
         auraBlastTimer = hatsuIntervalTicks();
         int radius = NenConfig.COMMON.mentorHatsuRadius.get();
-        if (target instanceof ServerPlayer p && distanceTo(p) < radius && ++casts % NenConfig.COMMON.clashRivalEvery.get() == 0) {
-            gathering = 0;
-            reach = CueArea.circle(position(), radius);
-            triggerAnim("wind_gather");
-            ModSounds.play(this, ModSounds.REN, 0.8F, 1.3F);
-            PacketDistributor.sendToPlayer(p, new BossCuePacket(reach, NenConfig.COMMON.clashRivalWindup.get(), BossBrain.DANGER, false));
-            return;
+        if (target instanceof ServerPlayer p) {
+            if (mind().tricks(p)) return;
+            if (distanceTo(p) < radius && ++casts % NenConfig.COMMON.clashRivalEvery.get() == 0) {
+                gather(p, radius);
+                return;
+            }
         }
         castHatsu(level, target, null);
     }
@@ -286,6 +294,23 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
 
     /** ¿Está cargando? Se queda quieto y avisa: se puede esquivar, y se puede chocar. */
     public boolean isCharging() { return gathering >= 0; }
+
+    /** Ve cargar a {@code p} y contesta con la suya. False si no está a tiro. */
+    public boolean answer(ServerPlayer p) {
+        int radius = NenConfig.COMMON.mentorHatsuRadius.get();
+        if (isCharging() || distanceTo(p) >= radius) return false;
+        auraBlastTimer = hatsuIntervalTicks();
+        gather(p, radius);
+        return true;
+    }
+
+    private void gather(ServerPlayer p, int radius) {
+        gathering = 0;
+        reach = CueArea.circle(position(), radius);
+        triggerAnim("wind_gather");
+        ModSounds.play(this, ModSounds.REN, 0.8F, 1.3F);
+        PacketDistributor.sendToPlayer(p, new BossCuePacket(reach, NenConfig.COMMON.clashRivalWindup.get(), BossBrain.DANGER, false));
+    }
 
     private void gather(ServerLevel level, LivingEntity target) {
         if (target == null || !target.isAlive() || NenControl.isSilenced(this)) {

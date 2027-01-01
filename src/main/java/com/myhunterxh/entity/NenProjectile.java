@@ -235,6 +235,9 @@ public class NenProjectile extends Projectile implements GeoEntity {
 
     public boolean isReturnable() { return this.entityData.get(DATA_RETURNABLE); }
 
+    /** De un jefe, o de alguien que pelea como uno: hace lo suyo y nada más. */
+    public boolean isFromBoss() { return fromBoss; }
+
     public boolean isHiddenAura() { return this.entityData.get(DATA_HIDDEN); }
     public NenProjectile setHiddenAura(boolean value) { this.entityData.set(DATA_HIDDEN, value); return this; }
 

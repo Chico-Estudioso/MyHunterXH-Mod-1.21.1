@@ -224,6 +224,8 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue reactRadius, reactBottle, reactShock, reactShockSelf, reactFreeze, reactSteam, reactFlare, reactShatter, reactBlast;
     public final ModConfigSpec.IntValue inWindowTicks, inRestTicks, inLostTicks, inPierceLevels, inPrickTicks, inPrickEarly, inTimelyTicks, inOpenTicks, inDoubleTicks;
     public final ModConfigSpec.DoubleValue inCost, inFoeChance, inFoeHit, inDoubleHealth;
+    public final ModConfigSpec.IntValue mindSlow, mindFast, mindRest, mindTurn, mindTired, mindFleeTicks, mindTwin, mindLearn, mindDodge, reflexFrom, reflexFull, reflexWild;
+    public final ModConfigSpec.DoubleValue mindChance, mindCutHit, mindAnswerHit, mindSpill, mindFleeAt, mindFleeTo, reflexMost, headFrom, headHit;
 
     // --- Mau (触, instinto innato del tipo de Nen) ---
     public final ModConfigSpec.DoubleValue mauAuraCost;     // coste base (común); menor que cualquier Hatsu
@@ -1022,6 +1024,36 @@ public final class NenConfig {
         inFoeHit = b.comment("Dano de su golpe escondido, en partes de su ataque").defineInRange("foe_hit", 1.0, 0.0, 10.0);
         inDoubleHealth = b.comment("Vida del doble que dejan Manipulador y Especialista al lanzar escondido").defineInRange("double_health", 20.0, 1.0, 100000.0);
         inDoubleTicks = b.comment("Ticks que dura el doble").defineInRange("double_ticks", 80, 1, 72000);
+        b.pop();
+
+        b.comment("Como piensan los rivales: que ven, cuanto tardan y que hacen. Saber mas no es pegar mas").push("minds");
+        mindSlow = b.comment("Ticks que tarda en darse cuenta de que cargas un Hatsu quien tiene poco nivel").defineInRange("notice_slow", 12, 0, 200);
+        mindFast = b.comment("Lo mismo, quien tiene mucho").defineInRange("notice_fast", 7, 0, 200);
+        mindChance = b.comment("Probabilidad de que conteste a una carga que ha visto").defineInRange("answer_chance", 0.65, 0.0, 1.0);
+        mindRest = b.comment("Ticks hasta que el mismo vuelve a contestar").defineInRange("rest_ticks", 120, 0, 72000);
+        mindTurn = b.comment("Ticks en los que nadie mas le contesta al mismo jugador").defineInRange("turn_ticks", 30, 0, 1200);
+        mindTired = b.comment("Ticks que espera su tecnica de siempre despues de contestar").defineInRange("tired_ticks", 60, 0, 1200);
+        mindCutHit = b.comment("Corta: dano, en partes de su ataque").defineInRange("cut_hit", 0.6, 0.0, 10.0);
+        mindAnswerHit = b.comment("Choca: dano si la suelta sin chocar, en partes de su ataque").defineInRange("clash_hit", 1.5, 0.0, 10.0);
+        mindSpill = b.comment("Parte de su vida que hay que quitarle de un golpe para que suelte lo que esta juntando").defineInRange("spill", 0.06, 0.0, 1.0);
+        mindFleeAt = b.comment("Se aparta: con que parte de su vida se va").defineInRange("retreat_below", 0.35, 0.0, 1.0);
+        mindFleeTo = b.comment("Y con cual vuelve, como mucho").defineInRange("retreat_heals_to", 0.6, 0.0, 1.0);
+        mindFleeTicks = b.comment("Ticks que aguanta escondido").defineInRange("retreat_ticks", 160, 1, 72000);
+        mindTwin = b.comment("Engana: ticks que dura su doble").defineInRange("double_ticks", 160, 1, 72000);
+        mindLearn = b.comment("Se cansa: a la cuantas veces seguidas se sabe una tecnica. La siguiente la esquiva").defineInRange("learns_after", 3, 1, 100);
+        mindDodge = b.comment("Ticks que dura el quiebro: lo que llegue de esa tecnica mientras tanto no le da").defineInRange("dodge_ticks", 28, 1, 1200);
+        b.pop();
+
+        b.comment("Reflejos: a quien saca mucho nivel a un enemigo corriente, ese casi no le toca").push("reflex");
+        reflexFrom = b.comment("Niveles de ventaja desde los que se empieza a esquivar solo").defineInRange("from_levels", 25, 0, 1000);
+        reflexFull = b.comment("Niveles de ventaja con los que se esquiva todo lo que se puede").defineInRange("full_levels", 60, 1, 1000);
+        reflexMost = b.comment("Parte de los golpes que se esquivan como mucho (0 = ninguno)").defineInRange("most", 0.85, 0.0, 1.0);
+        reflexWild = b.comment("Que nivel cuentan los monstruos de Minecraft de 40 de vida o menos").defineInRange("wild_level", 5, 0, 100);
+        b.pop();
+
+        b.comment("Lo que se lanza a la cabeza: flechas, tridentes y Hatsus, tuyos y de ellos").push("head");
+        headFrom = b.comment("Desde que altura es la cabeza (0.84 = el 16 % de arriba)").defineInRange("from_height", 0.84, 0.0, 1.0);
+        headHit = b.comment("Por cuanto se multiplica el dano (1.0 = igual que en el cuerpo)").defineInRange("damage", 1.25, 1.0, 10.0);
         b.pop();
 
         b.comment("Grupo: jugar con amigos, y el duelo entre dos personas").push("party");

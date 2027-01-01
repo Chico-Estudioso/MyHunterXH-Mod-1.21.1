@@ -6,6 +6,12 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.entity.NenProjectile;
+import com.myhunterxh.foe.Habit;
+import com.myhunterxh.foe.Habits;
+import com.myhunterxh.foe.Memory;
+import com.myhunterxh.foe.Minds;
+import com.myhunterxh.foe.Watch;
+import com.myhunterxh.hatsu.CastAnim;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.in.Prick;
@@ -14,6 +20,7 @@ import com.myhunterxh.network.BossCuePacket;
 import com.myhunterxh.particle.GlowParticleOptions;
 import com.myhunterxh.particle.SparkParticleOptions;
 import com.myhunterxh.particle.WaveParticleOptions;
+import java.util.Set;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -54,6 +61,8 @@ public final class BossBrain {
     public static final int DANGER = 0xFF4A2A, POISON = 0xC05CFF, HEAL = 0x4CE07A, FAKE = 0x9AA0AA;
 
     private static final int INTRO = 45, SHIFT = 40, NEVER = -100_000;
+    /** Ticks que le dura la idea de contestar a una carga, y lo que avisa como mucho un ataque para cortarla. */
+    private static final int REPLY = 14, QUICK = 15;
     /** Ticks de más que se da a lo pendiente después de un choque. */
     private static final int RESUME = 14;
 
@@ -90,6 +99,16 @@ public final class BossBrain {
     private double haste = 1.0;
     /** Lo deprisa que va en este combate, aparte de lo que diga su kit. */
     private double tempo = 1.0;
+    /** Lo que sabe, en qué se fija y qué le han lanzado. */
+    private final Set<Habit> habits;
+    private final Watch watch = new Watch();
+    private final Memory memory = new Memory();
+    /** Hasta cuándo contesta a lo que ha visto cargar, y si el ataque de ahora es para cortarlo. */
+    private int replies = NEVER, replied;
+    private boolean cutting;
+    /** La técnica que está esquivando, y hasta cuándo. */
+    private String dodged = "";
+    private int dodging = NEVER;
     /** Trabado en un choque, y ticks que le quedan sin sostener bien su aura. */
     private boolean locked;
     private int hushed;
@@ -117,6 +136,7 @@ public final class BossBrain {
         this.kit = kit;
         this.mode = mode;
         this.arena = arena;
+        this.habits = Habits.of(id);
         boss.setRoused(isPressing());
         guard(false);
         say("start");
@@ -148,6 +168,7 @@ public final class BossBrain {
         if (!arena.contains(boss.position())) boss.teleportTo(arena.center().x, arena.floor(), arena.center().z);
         checkPhase();
         kit.tick(this);
+        if (watch.notices(boss, player, NenCapabilityProvider.get(boss).getHunterLevel())) replies = age + REPLY;
         time++;
         switch (state) {
             case INTRO -> {
@@ -156,6 +177,7 @@ public final class BossBrain {
             }
             case IDLE -> {
                 roam();
+                if (age <= replies && reply()) return;
                 if (time >= thinkTicks()) {
                     Move next = choose();
                     if (next != null) begin(next);
@@ -202,8 +224,54 @@ public final class BossBrain {
         boss.setAuraGuard((float) guard);
     }
 
+    // ── Lo que sabe ───────────────────────────────────────────────────────────
+
+    /** Ha visto cargar al jugador: no espera a su turno. Suelta uno de los que chocan o, si no, el más rápido que tenga, para cortarlo. */
+    private boolean reply() {
+        List<Move> can = List.of();
+        boolean cuts = false;
+        if (habits.contains(Habit.CLASHES) && !CastAnim.charging(player).isEmpty()) can = usable(m -> m.clash > 0 && reaches(m));
+        if (can.isEmpty() && habits.contains(Habit.CUTS)) {
+            can = usable(m -> m.windup <= QUICK && reaches(m));
+            cuts = true;
+        }
+        if (can.isEmpty()) return false;
+        replies = NEVER;
+        watch.rest();
+        begin(can.get(random().nextInt(can.size())));
+        cutting = cuts;
+        replied++;
+        return true;
+    }
+
+    private boolean reaches(Move m) { return distance() >= m.min && distance() <= m.max; }
+
+    /** Ve cómo le lanzan eso. A la cuarta seguida se quita, si no está a medias de algo: mientras ataca o se recupera, le da igual que le den. */
+    public void watched(String techniqueId) {
+        if (!habits.contains(Habit.LEARNS) || locked) return;
+        switch (memory.sees(techniqueId)) {
+            case KNOWS -> Minds.learned(boss, player);
+            case DODGES -> {
+                if (state != State.IDLE) return;
+                memory.forget();
+                dodged = techniqueId;
+                dodging = age + NenConfig.COMMON.mindDodge.get();
+                stepBack(4);
+                Minds.sidestep(boss, player);
+            }
+            case NOTHING -> {}
+        }
+    }
+
+    /** Para probar: que conteste siempre que pueda, y cuántas veces lo ha hecho. */
+    public void attentive() { watch.wake(); }
+    public int replied() { return replied; }
+
+    public boolean dodges(String techniqueId) { return age <= dodging && dodged.equals(techniqueId); }
+
     private void begin(Move next) {
         move = next;
+        cutting = false;
         marks.clear();
         if (distance() < next.back) stepBack(next.back);
         aim = yawToPlayer();
@@ -557,6 +625,7 @@ public final class BossBrain {
                 : boss.damageSources().mobAttack(boss);
         boolean ok = player.hurt(source, damage(mult));
         if (ok) landed++;
+        if (ok && cutting) Minds.cut(player, boss);
         return ok;
     }
 

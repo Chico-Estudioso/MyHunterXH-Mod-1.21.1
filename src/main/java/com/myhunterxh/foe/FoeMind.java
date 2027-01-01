@@ -1,0 +1,229 @@
+package com.myhunterxh.foe;
+
+import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.common.registry.ModEffects;
+import com.myhunterxh.common.registry.ModSounds;
+import com.myhunterxh.entity.AbstractNenNpc;
+import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.fusion.Stillness;
+import com.myhunterxh.hatsu.NenControl;
+import com.myhunterxh.hatsu.clash.Clashes;
+import com.myhunterxh.nen.NenType;
+import com.myhunterxh.nen.in.Prick;
+import com.myhunterxh.nen.system.MobMinds;
+import com.myhunterxh.story.Tutorial;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Comparator;
+import java.util.EnumSet;
+import java.util.Set;
+
+/**
+ * La cabeza de alguien que pelea: mira qué hace quien tiene delante y, según lo que sepa ({@link Habits}), contesta. Vale para un enemigo corriente, para
+ * un jefe de la mafia y para un instructor enfadado. Los siete grandes llevan la suya ({@link com.myhunterxh.boss.fight.BossBrain}) y usan de aquí los
+ * ojos ({@link Watch}) y la memoria ({@link Memory}). Gasta el mismo turno que su técnica de siempre: saber más no es pegar más veces.
+ */
+public final class FoeMind {
+
+    private final AbstractNenNpc foe;
+    private final Watch watch = new Watch();
+    private final Memory memory = new Memory();
+    /** Para probar: lo único que sabe. */
+    private @Nullable Set<Habit> only;
+
+    private @Nullable Move move;
+    /** Ticks que le quedan para volver a usar su técnica de siempre. */
+    private int tired;
+    private boolean fled;
+    /** La técnica que está esquivando, y hasta cuándo. */
+    private String dodged = "";
+    private int dodging;
+
+    public FoeMind(AbstractNenNpc foe) { this.foe = foe; }
+
+    public Set<Habit> habits() { return only != null ? only : foe.habits(); }
+    private boolean knows(Habit habit) { return habits().contains(habit); }
+
+    /** Está en mitad de algo: ni pega ni lanza otra cosa. */
+    public boolean isBusy() { return move != null; }
+    /** Acaba de contestar, o está en ello: su técnica de siempre espera. */
+    public boolean isSpent() { return move != null || tired > 0; }
+    /** Está juntando lo suyo, y ya se puede chocar con él. */
+    public boolean isGathering() { return move instanceof Answer a && a.isGathering(); }
+    /** Escondido, curándose. */
+    public boolean isHiding() { return move instanceof Retreat r && r.isHidden(); }
+
+    // ── Cada tick ─────────────────────────────────────────────────────────────
+
+    public void tick() {
+        if (foe.isTwin()) return;
+        if (tired > 0) tired--;
+        if (dodging > 0) dodging--;
+        if (Clashes.holds(foe) || Stillness.holds(foe)) return;
+        if (isHindered()) {
+            stop(false);
+            return;
+        }
+        if (move != null) {
+            if (!move.p.isAlive() || move.p.hasDisconnected() || move.p.level() != foe.level()) stop(false);
+            else if (!move.tick()) stop(true);
+            return;
+        }
+        if (fled && foe.getHealth() >= foe.getMaxHealth()) fled = false; // otra pelea
+        if (!(foe.getTarget() instanceof ServerPlayer p) || habits().isEmpty()) return;
+        boolean awake = Minds.isAwake(foe);
+        if (awake && !fled && knows(Habit.RETREATS) && Retreat.wants(foe)) {
+            fled = true;
+            begin(new Retreat(foe, p));
+            return;
+        }
+        if (watch.notices(foe, p, Minds.level(foe))) react(p, awake);
+    }
+
+    /** Clavado, sin Nen o en manos de otro: no puede hacer nada de esto. */
+    private boolean isHindered() { return !foe.isAlive() || NenControl.isSilenced(foe) || MobMinds.isHeld(foe) || foe.hasEffect(ModEffects.BOUND); }
+
+    /** Lo ha visto cargar. Quien no tiene Nen no ve el aura y no se entera; un jefe de la mafia sí, que lleva toda la vida viendo pelear. */
+    private void react(ServerPlayer p, boolean awake) {
+        if (knows(Habit.ORDERS) && order(p)) {
+            watch.rest();
+            return;
+        }
+        if (!awake || foe instanceof WorldNpcEntity npc && npc.squad() != null && npc.squad().waits(npc)) return;
+        if (knows(Habit.CLASHES) && Minds.canClash(p, foe) && (!knows(Habit.CUTS) || foe.getRandom().nextBoolean()) && answer(p)) return;
+        if (knows(Habit.CUTS)) begin(new Cut(foe, p));
+    }
+
+    private boolean answer(ServerPlayer p) {
+        if (foe instanceof NenMentor mentor) {
+            // Un instructor ya sabe cargar: lo hace a su manera.
+            if (!mentor.answer(p)) return false;
+            spend();
+            return true;
+        }
+        begin(new Answer(foe, p));
+        return true;
+    }
+
+    /** Manda a uno de los suyos: al que esté más cerca de quien carga y no tenga nada entre manos. */
+    private boolean order(ServerPlayer p) {
+        WorldNpcEntity sent = foe.level().getEntitiesOfClass(WorldNpcEntity.class, foe.getBoundingBox().inflate(20), e -> e != foe && e.isAlive() && !e.isTwin()
+                        && !e.isNoAi() && e.getTarget() == p && !e.mind().isBusy() && !e.mind().isHindered() && !e.mind().knows(Habit.ORDERS) && e.hasLineOfSight(p))
+                .stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
+        if (sent == null) return false;
+        foe.triggerAnim("hit_aim");
+        foe.level().playSound(null, foe.blockPosition(), ModSounds.VOICE.get(), SoundSource.HOSTILE, 1.4F, 0.7F);
+        sent.mind().begin(new Cut(sent, p));
+        Tutorial.once(p, "foe_orders", "tutorial.myhunterxh.foe_orders");
+        return true;
+    }
+
+    private void begin(Move next) {
+        stop(false);
+        move = next;
+        spend();
+    }
+
+    private void spend() {
+        watch.rest();
+        tired = NenConfig.COMMON.mindTired.get();
+    }
+
+    /** Deja lo que esté haciendo. */
+    public void stop(boolean done) {
+        Move was = move;
+        move = null;
+        if (was != null) was.end(done);
+    }
+
+    /** Se ha trabado en un choque: lo que había marcado ya no va a caer. */
+    public void clashes() { if (move instanceof Answer a) a.unmark(); }
+
+    /** Le han quitado esa parte de su vida. */
+    void hurt(double share) { if (move != null && move.breaks(share)) stop(false); }
+
+    // ── Engañar ───────────────────────────────────────────────────────────────
+
+    /** Le toca usar su técnica: de vez en cuando, engaña. Solo a quien podría destaparlo. True si lo ha hecho. */
+    public boolean tricks(ServerPlayer p) {
+        NenConfig c = NenConfig.COMMON;
+        if (!knows(Habit.TRICKS) || foe.getRandom().nextDouble() >= c.inFoeChance.get() || !Prick.canAnswer(p)) return false;
+        return trick(p);
+    }
+
+    private boolean trick(ServerPlayer p) {
+        if (Minds.type(foe) == NenType.CONJURER && Twin.split(foe, p)) return true;
+        Ambush.lay(foe, p, (float) (foe.getAttributeValue(Attributes.ATTACK_DAMAGE) * NenConfig.COMMON.inFoeHit.get()));
+        return true;
+    }
+
+    // ── Cansarse de lo mismo ──────────────────────────────────────────────────
+
+    /** Ve cómo le lanzan eso, justo antes de que salga. */
+    void watched(ServerPlayer p, String techniqueId) {
+        if (foe.isTwin() || !knows(Habit.LEARNS) || !Minds.isAwake(foe)) return;
+        switch (memory.sees(techniqueId)) {
+            case KNOWS -> Minds.learned(foe, p);
+            case DODGES -> {
+                if (isHindered() || Clashes.holds(foe)) return;
+                memory.forget();
+                dodged = techniqueId;
+                dodging = NenConfig.COMMON.mindDodge.get();
+                Vec3 way = foe.position().subtract(p.position()).multiply(1, 0, 1).normalize();
+                double side = foe.getRandom().nextBoolean() ? 0.55 : -0.55;
+                foe.setDeltaMovement(way.z * side, 0.28, -way.x * side);
+                foe.hurtMarked = true;
+                Minds.sidestep(foe, p);
+            }
+            case NOTHING -> {}
+        }
+    }
+
+    /** ¿Se ha quitado de eso? */
+    boolean dodges(String techniqueId) { return dodging > 0 && dodged.equals(techniqueId); }
+
+    // ── Para probar ───────────────────────────────────────────────────────────
+
+    /** Solo sabe esto, no espera y vuelve a estar como al principio. */
+    public void only(Set<Habit> some) {
+        only = some;
+        fled = false;
+        tired = 0;
+        watch.wake();
+        memory.forget();
+    }
+
+    /** Lo hace ya, si se puede hacer sin que nadie cargue nada. */
+    public boolean show(Habit habit, ServerPlayer p) {
+        switch (habit) {
+            case CUTS -> begin(new Cut(foe, p));
+            case CLASHES -> { return answer(p); }
+            case RETREATS -> begin(new Retreat(foe, p));
+            case TRICKS -> { return trick(p); }
+            case LEARNS -> Minds.learned(foe, p);
+            case ORDERS -> { return order(p); }
+        }
+        return true;
+    }
+
+    /** Mientras hace algo de esto, ni anda ni mira a otro lado por su cuenta. */
+    public static final class Hold extends Goal {
+        private final AbstractNenNpc foe;
+
+        public Hold(AbstractNenNpc foe) {
+            this.foe = foe;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() { return foe.mind().isBusy(); }
+        @Override
+        public boolean isInterruptable() { return false; }
+    }
+}

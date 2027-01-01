@@ -2,9 +2,12 @@ package com.myhunterxh.entity;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.registry.ModEntities;
+import com.myhunterxh.foe.Habit;
+import com.myhunterxh.foe.Habits;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas;
 import com.myhunterxh.nen.NenType;
+import java.util.Set;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -55,6 +58,16 @@ public class MentorEntity extends NenMentor {
     public void disguise(String texture, Component name) {
         entityData.set(GUISE, texture);
         setCustomName(name);
+    }
+
+    /** Lo que sabe cuando va en serio. En el Coliseo no hay adónde irse. */
+    @Override
+    public Set<Habit> habits() { return isSparring() ? Habits.staying(mentorName()) : Habits.of(mentorName()); }
+
+    @Override
+    public void beTwinOf(AbstractNenNpc real) {
+        super.beTwinOf(real);
+        if (real instanceof MentorEntity m) entityData.set(GUISE, m.entityData.get(GUISE));
     }
 
     private ModEntities.MentorDef def() {

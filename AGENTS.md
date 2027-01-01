@@ -230,6 +230,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 82. **Quién espera en el Palacio** (`story/palace/`, `docs/GUION-HISTORIA.md`, arco 4): lo dice solo `PalaceStory.Host`, por las veces que se haya renacido: la flor, PilarDeath, el Primero o nadie. Uno nuevo es una entrada ahí y un `GiantFight` que empiece con quien ya duerme en la sala. **El Primero no sale ni se
     nombra hasta que se abren las Puertas.** Lo que dice la voz va en `palace.myhunterxh.*`, firmado `§f[???]`, y se dice con `Voice.say`: sale siempre por el chat, aunque las llamadas estén puestas. **El juego no dice de quién es la voz.** A quien un gigante tiene cogido no se le suelta (`GiantEvents`) hasta que se llama a `rest`.
     `IslandCheck` juega los dos renaceres: mirar sus líneas `ISLA` y las fotos `palacio-*` y `gui-ofrenda-pilar` de la CI. Para probar: `/hxh palacio <flor|pilar|puertas|primero>`.
+83. **Rivales que piensan** (`foe/`, `docs/DISENO-RIVALES.md`): qué sabe cada cual lo dice solo `Habits`. Una costumbre nueva es una entrada en `Habit`, su `Move` y sus dos textos. **Reacciona a lo que se ve, tarda lo que una persona, avisa y gasta su turno**: saber más
+    no es pegar más, y `RivalTests` lo mide. Quien ya tenga una regla propia que descubrir no sabe nada de esto. Quien lance algo por el jugador avisa antes con `Minds.launching`. Mirar las líneas `COSTUMBRE` y `REFLEJOS` de la CI. Para probar: `/hxh costumbre <cuál>`.
 
 ## Estado del proyecto (traspaso de sesión)
 

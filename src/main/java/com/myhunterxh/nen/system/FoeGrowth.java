@@ -111,8 +111,12 @@ public final class FoeGrowth {
         return IslandFoes.onIsland(foe.level()) && IslandFoes.isFoe(id(foe));
     }
 
+    /** De los corrientes: ni de la historia, ni de una sala, ni un eco, ni el doble de nadie. */
+    public static boolean isCommon(WorldNpcEntity foe) { return grows(foe, ModWorldNpcs.npcDef(id(foe))); }
+    static boolean isCommon(String id) { return ModWorldNpcs.npcDef(id) != null && !STORY_ONLY.contains(id); }
+
     private static boolean grows(WorldNpcEntity foe, NpcDef def) {
-        return def != null && (def.hostile() || def.retaliates()) && !STORY_ONLY.contains(id(foe))
+        return !foe.isTwin() && def != null && (def.hostile() || def.retaliates()) && !STORY_ONLY.contains(id(foe))
                 && foe.echo() == 0 && !StoryEncounters.belongsToStory(foe) && !ArenaGuard.inRoom(foe.level(), foe.getX(), foe.getY(), foe.getZ());
     }
 

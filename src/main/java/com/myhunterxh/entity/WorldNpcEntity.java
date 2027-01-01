@@ -1,5 +1,7 @@
 package com.myhunterxh.entity;
 
+import com.myhunterxh.boss.fight.ArenaGuard;
+import com.myhunterxh.boss.fight.BossBrain;
 import com.myhunterxh.caldera.Folk;
 import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.common.registry.ModWorldNpcs;
@@ -8,8 +10,13 @@ import com.myhunterxh.entity.ai.HeedGoal;
 import com.myhunterxh.entity.ai.NenCombatGoal;
 import com.myhunterxh.entity.ai.ReputationAllyGoal;
 import com.myhunterxh.entity.ai.SquadGoal;
+import com.myhunterxh.foe.FoeMind;
+import com.myhunterxh.foe.Habit;
+import com.myhunterxh.foe.Habits;
 import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.happening.Happenings;
+import com.myhunterxh.story.StoryEncounters;
+import java.util.Set;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -90,7 +97,21 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
         return def != null && def.hostile();
     }
 
+    /** En una sala, en un combate de la historia o si es un eco no se va a ningún sitio a curarse. Una marioneta de un jefe no piensa. */
+    @Override
+    public Set<Habit> habits() {
+        if (getPersistentData().getBoolean(BossBrain.MINION)) return Set.of();
+        return echo() > 0 || StoryEncounters.belongsToStory(this) || ArenaGuard.inRoom(level(), getX(), getY(), getZ()) ? Habits.staying(kind()) : Habits.of(kind());
+    }
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        mind().tick();
+    }
+
     /** Pelea de lejos. */
+    @Override
     public boolean shoots() {
         ModWorldNpcs.NpcDef def = def();
         return def != null && def.ranged();
@@ -159,6 +180,7 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
         }
         // Técnicas de combate por tipo cada 4-7 segundos. Quien no tiene Nen no las usa hasta que lo despierta.
         if (def.hostile() || def.retaliates()) {
+            this.goalSelector.addGoal(0, new FoeMind.Hold(this));
             this.goalSelector.addGoal(2, new NenCombatGoal(this));
             this.goalSelector.addGoal(1, new SquadGoal(this));
         }
@@ -253,6 +275,7 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
 
     @Override
     public void performRangedAttack(LivingEntity target, float velocity) {
+        if (isTwin()) return; // un doble no tiene flechas
         Arrow arrow = new Arrow(level(), this, new ItemStack(Items.ARROW), null);
         // Una flecha quita su daño por su velocidad (1,6): así pega lo mismo que su golpe, y crece con él.
         arrow.setBaseDamage(getAttributeValue(Attributes.ATTACK_DAMAGE) / 1.6);
