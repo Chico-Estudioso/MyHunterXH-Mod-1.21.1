@@ -6,15 +6,23 @@ Con cada una va lo que haré si dices que sí. Para contestar basta con «sí a 
 
 Última actualización: **2027-01-01**
 
-## 1. Kolumflower y PilarDeath
+## 1. Kolumflower, PilarDeath y la voz
 
 El autor ha decidido (2026-12-31) que quien te hace renacer la primera vez es **Kolumflower**, la flor carnívora, en Pórpora, y la segunda, **PilarDeath**. El Primero queda para más adelante. Qué cambiaría, escena por escena: **[`GUION-HISTORIA.md`](GUION-HISTORIA.md#arco-4--el-palacio)**.
 
-El 2027-01-01 contestó de la **K1** a la **K4**: la flor va **delante** del trono, el talismán es su cebo, en el Palacio habla una voz firmada con interrogaciones, y hay un enemigo por renacer: la flor, PilarDeath y el final. Y en la **K5**, la A: [la voz no era del Primero, era el Sin Nombre](GUION-HISTORIA.md#de-quién-es-la-voz-). Queda una:
+El 2027-01-01 contestó de la **K1** a la **K4**: la flor va **delante** del trono, el talismán es su cebo, en el Palacio habla una voz firmada con interrogaciones, y hay un enemigo por renacer: la flor, PilarDeath y el final. Y en la **K5**, la A: [la voz no era del Primero, era el Sin Nombre](GUION-HISTORIA.md#de-quién-es-la-voz-).
 
-| | Pregunta | Por defecto |
+Ese mismo día dijo que sí de la **K6** a la **K10**, y después pidió **parar y repasarlas con calma**, sobre todo los nombres. Así que siguen abiertas, y **el tercero, el cuarto y el quinto renacer no se empiezan hasta que dé el ok**:
+
+| | Pregunta | Dónde |
 |---|---|---|
-| **K6** | PilarDeath, ¿alguien que llegó antes que tú, no quiso perderlo todo y se quedó cosido? Te hace renacer cortando tu hilo | Sí |
+| **K6** | PilarDeath, ¿alguien que llegó antes que tú, no quiso perderlo todo y se quedó cosido? Te hace renacer cortando tu hilo | [Su escena](GUION-HISTORIA.md#arco-4--el-palacio) |
+| **K7** | La voz, ¿alguien que renació tantas veces que nadie se acuerda de quién era, ni ella? Se queda con lo que pierden los demás | [Lo que hay debajo](GUION-LOS-TRES-ULTIMOS.md#lo-que-hay-debajo) |
+| **K8** | Contra el Primero, la mano abierta: te apaga Hatsus de la barra, y se le para pegándole con el que marca | [El combate](GUION-LOS-TRES-ULTIMOS.md#el-combate-la-mano-abierta) |
+| **K9** | Contra la voz, lo que has perdido: la flor, PilarDeath, el Primero y, al final, tú en cada una de tus vidas | [El combate](GUION-LOS-TRES-ULTIMOS.md#el-combate-lo-que-has-perdido) |
+| **K10** | Tres salidas al ganarle: ponerle un nombre, que Beyra la cuente, o que te devuelva lo perdido | [Al ganar](GUION-LOS-TRES-ULTIMOS.md#al-ganar) |
+
+Y los **nombres**, que también quiere repasar: están todos, con quién es cada cual y alternativas, en **[`NOMBRES.md`](NOMBRES.md)**.
 
 ## 2. La tercera opción al acabar una trama ✅
 

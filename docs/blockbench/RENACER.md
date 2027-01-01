@@ -4,7 +4,7 @@ Los dos cuerpos están hechos y **salen en su combate** ([`DISENO-GIGANTES.md`](
 
 | | Modelo | Enemigo entero | Dónde sale | Lo que falta |
 |---|---|---|---|---|
-| **[Kolumflower](#kolumflower)** | 100 %, sin jugar 🔀 | 70 % | Sala del trono del Palacio, en Pórpora | La escena, frases, sonidos y botín. Las K1 a K3 de [`DECISIONES.md`](../DECISIONES.md#1-kolumflower-y-pilardeath) |
+| **[Kolumflower](#kolumflower)** | 100 %, sin jugar 🔀 | 70 % | Sala del trono del Palacio, en Pórpora | La escena, frases, sonidos y botín. Las K1 a K3 de [`DECISIONES.md`](../DECISIONES.md#1-kolumflower-pilardeath-y-la-voz) |
 | **[PilarDeath](#pilardeath)** | 100 %, sin jugar 🔀 | 65 % | Lo decide el autor (K4) | Lo mismo, y **el gesto con el que te hace renacer**: depende de la historia y no se ha inventado |
 
 *El porcentaje del modelo es lo que se hace en Blockbench; el del enemigo cuenta también lo que falta en el juego. Son cuentas a ojo.*

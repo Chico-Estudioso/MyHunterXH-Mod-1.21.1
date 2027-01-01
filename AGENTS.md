@@ -204,6 +204,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 74. **Las llamadas del Buscador** (`lost/`, `docs/GUION-LA-VOZ.md`): quien se pierde es una entrada en `Caller`, con la pregunta que contesta fatal, y sus textos: `line` (con su nombre delante), `card`, `about`, `again`, `hello`, `bad`, `near`, `found` y `thanks`. **Lo que cuentan es siempre verdad** y sale del
     mundo por `Trail`, que mira el bioma por lo que es y no carga terreno. **Sin brújula, y nunca sin salida**: con las rayas basta para llegar, y Hugo triangula. Algo nuevo que se complique es una entrada en `Trouble` y su rama en `Rescue`. La pantalla no sabe dónde está quien se busca (`LostState.view`). Mirar las líneas `LLAMADA` de la CI y las fotos
     `gui-centralita*` y `trama-cobertura`. Para probar: `/hxh llamada [quién] [hambre|lobos|bateria]`.
+75. **Los golpes del Forajido** (`heist/`, `docs/GUION-EL-NOMBRE.md`): las reglas viven solo en `Heists`, y cuánto sube la alarma, en `Alarm`, que es la misma para el mundo y para la trama. Van sobre los sitios con guardia: `Garrison` pregunta a `Heists` si alguien está
+    dando uno ahí, y no al revés. Alguien nuevo en la banda es una entrada en `Crew` con lo que cambia; una firma, en `Signature`. Una casa con guardia de una trama hereda de `plot/nombre/Job`. **Se gana sin pelear, y perder no cuesta nada**: `HeistTests` lo juega de las cuatro maneras. Mirar las líneas `GOLPE` de la CI y
+    las fotos `trama-empenos`, `trama-alarma` y `gui-golpe`. Para probar: `/hxh golpe [sitio] [quién se queda fuera|imposible]` y `/hxh golpe perseguidor`.
 
 ## Estado del proyecto (traspaso de sesión)
 

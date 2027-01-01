@@ -17,6 +17,8 @@ import com.myhunterxh.expedition.Districts;
 import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.hunt.PreyBook;
+import com.myhunterxh.heist.HeistState;
+import com.myhunterxh.heist.Heists;
 import com.myhunterxh.lost.Lost;
 import com.myhunterxh.lost.LostState;
 import com.myhunterxh.mentor.Bonds;
@@ -27,6 +29,7 @@ import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.system.StarTrials;
 import com.myhunterxh.plot.Plot;
 import com.myhunterxh.plot.PlotState;
+import com.myhunterxh.plot.nombre.ElNombre;
 import com.myhunterxh.plot.voz.LaVoz;
 import com.myhunterxh.profession.Professions;
 import com.myhunterxh.story.FirstStep;
@@ -60,8 +63,8 @@ public final class MissionLog {
     /** Qué es cada línea. Su nombre es el que se guarda al seguirla. */
     public enum Kind {
         STORY(Group.STORY), STEP(Group.STORY), AHEAD(Group.STORY),
-        JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), LOST(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN),
-        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE),
+        JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), LOST(Group.OPEN), HEIST(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN),
+        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE),
         PAST(Group.DONE);
 
         public final Group group;
@@ -92,7 +95,7 @@ public final class MissionLog {
         public static final Live NONE = new Live(null, null, null, false, 0, CommonComponents.EMPTY, false, 0);
     }
 
-    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070, BOUNTY = 0xFFFF9A5A, HUNTER = 0xFFE8C860, LOST = 0xFF9AD8C0;
+    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070, BOUNTY = 0xFFFF9A5A, HUNTER = 0xFFE8C860, LOST = 0xFF9AD8C0, HEIST = 0xFFB388FF;
 
     private MissionLog() {}
 
@@ -109,6 +112,7 @@ public final class MissionLog {
         plot(cap, out, past);
         dossier(cap, out);
         lost(cap, out);
+        heist(cap, out);
         bounty(cap, out);
         if (over) star(cap, out);
         if (cap.isNenUnlocked()) {
@@ -269,6 +273,12 @@ public final class MissionLog {
         out.add(line(Kind.LOST, tr("lost", s.caller().label()), text, 0, 1, LOST, () -> new ItemStack(ModItems.HUNTER_PHONE.get())));
     }
 
+    /** El golpe a medias: lo que queda por hacer. */
+    private static void heist(INenCapability cap, List<Entry> out) {
+        HeistState s = Heists.of(cap);
+        if (s.isOpen()) out.add(line(Kind.HEIST, tr("heist", s.place().label()), tr(s.is(HeistState.Step.FLEEING) ? "heist.run" : s.hasTaken() ? "heist.out" : s.isHard() ? "heist.hard" : "heist.in"), s.hasTaken() ? 1 : 0, 2, HEIST, () -> new ItemStack(Items.TRIPWIRE_HOOK)));
+    }
+
     /** El cartel que se lleva, y qué toca. */
     private static void bounty(INenCapability cap, List<Entry> out) {
         BountyState s = Bounties.of(cap);
@@ -323,6 +333,10 @@ public final class MissionLog {
         if (cap.getHunterRole() == HunterRole.SEEKER && LaVoz.hasStarted(cap) && !Lost.of(cap).isOpen()) {
             int today = Math.min(Lost.daily(), Lost.of(cap).today(live.day));
             out.add(line(Kind.CALLS, tr("calls"), tr(Lost.canGift(cap, live.day) ? LaVoz.hasMap(cap) ? "calls.map" : "calls.gift" : today < Lost.daily() ? "calls.text" : "calls.done"), today, Lost.daily(), LOST, () -> new ItemStack(ModItems.HUNTER_PHONE.get())));
+        }
+        if (cap.getHunterRole() == HunterRole.OUTLAW && ElNombre.hasCrew(cap) && !Heists.of(cap).isOpen()) {
+            int today = Math.min(Heists.daily(), Heists.of(cap).today(live.day));
+            out.add(line(Kind.HEISTS, tr("heists"), tr(Heists.canPlan(cap, live.day) ? "heists.text" : Heists.canDare(cap, live.day) ? "heists.hard" : "heists.done"), today, Heists.daily(), HEIST, () -> new ItemStack(Items.TRIPWIRE_HOOK)));
         }
         if (Arrays.stream(MentorRank.values()).anyMatch(r -> Bonds.known(cap, r).findAny().isPresent())) {
             int most = NenConfig.COMMON.lessonsWithXp.get(), given = Math.min(most, cap.bonds().lessonsOn(live.day));

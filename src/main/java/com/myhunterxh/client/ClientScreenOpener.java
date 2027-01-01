@@ -161,7 +161,8 @@ public final class ClientScreenOpener {
 
     /** Abre la pantalla de una trama: la foto del archivo del Examen o el mapa a medias. */
     public static void openPlotPage(String plot) {
-        Minecraft.getInstance().setScreen(plot.equals(com.myhunterxh.plot.Plot.VOZ.id()) ? new com.myhunterxh.client.screen.PlotMapScreen() : new com.myhunterxh.client.screen.PlotPhotoScreen());
+        Minecraft.getInstance().setScreen(plot.equals(com.myhunterxh.plot.Plot.VOZ.id()) ? new com.myhunterxh.client.screen.PlotMapScreen()
+                : plot.equals(com.myhunterxh.plot.Plot.NOMBRE.id()) ? new com.myhunterxh.client.screen.PlotPosterScreen() : new com.myhunterxh.client.screen.PlotPhotoScreen());
     }
 
     /** Abre el Libro de cartas. */

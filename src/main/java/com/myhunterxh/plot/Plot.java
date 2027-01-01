@@ -4,6 +4,7 @@ import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.plot.cartel.CartelEnBlanco;
 import com.myhunterxh.plot.fase.LaFaseQueQuitaron;
+import com.myhunterxh.plot.nombre.ElNombre;
 import com.myhunterxh.plot.voz.LaVoz;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
@@ -15,7 +16,8 @@ import java.util.Locale;
 public enum Plot {
     CARTEL(HunterRole.BOUNTY, new CartelEnBlanco()),
     FASE(HunterRole.HUNTER, new LaFaseQueQuitaron()),
-    VOZ(HunterRole.SEEKER, new LaVoz());
+    VOZ(HunterRole.SEEKER, new LaVoz()),
+    NOMBRE(HunterRole.OUTLAW, new ElNombre());
 
     public static final int CHAPTERS = 5;
 

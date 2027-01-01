@@ -692,6 +692,8 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue plotNear, plotFar, plotInkLeaves, plotPay, plotPayList;
     public final ModConfigSpec.IntValue lostDaily, lostEvery, lostBattery, lostWolves, vozCount;
     public final ModConfigSpec.DoubleValue lostPay, lostPayGrade, lostAided, lostSee, lostWolfHealth, lostWolfBite, vozEye, vozTouch, vozPay;
+    public final ModConfigSpec.IntValue heistDaily, heistChase, heistSong, heistWait, nombreWindow, nombreLatch;
+    public final ModConfigSpec.DoubleValue heistRise, heistFall, heistClose, heistSongDrop, heistMeet, heistMeetMule, heistPay, heistPayGrade, heistQuiet, heistNobody, heistHard, heistChaseTip, heistChaseWin, nombreSight, nombreZetsu, nombrePay;
     public final ModConfigSpec.IntValue faseWatch, faseMargin, faseNight, fasePulse, faseHead, faseRags, faseOpen, faseTugs, faseWait;
     public final ModConfigSpec.DoubleValue faseSmell, faseWarns, faseHurts, faseRests, faseSpeed, faseHeld, faseShare, faseSpares, fasePay;
     public final ModConfigSpec.DoubleValue bountyBeaten, bountySurprise, bountyRunsAt, bountyRun, bountyYields, bountyRises, bountyLost;
@@ -1673,6 +1675,31 @@ public final class NenConfig {
         vozTouch = b.comment("La voz: lo cerca que hay que ponerse para ver lo que ve ella.").defineInRange("eye_touch", 1.6, 0.5, 6.0);
         vozCount = b.comment("La voz: segundos que se tarda en contar hasta cien.").defineInRange("count_seconds", 30, 5, 600);
         vozPay = b.comment("La voz: lo que paga acabarla, en encargos de caza.").defineInRange("plot_pay", 10.0, 0.0, 1000.0);
+        b.pop();
+
+        b.comment("Los golpes del Forajido a los sitios con guardia, y su trama.").push("heist");
+        heistDaily = b.comment("Golpes al dia.").defineInRange("daily", 1, 0, 100);
+        heistRise = b.comment("Lo que sube la alarma por segundo mientras te ven (de 100).").defineInRange("rise", 20.0, 0.0, 1000.0);
+        heistClose = b.comment("A menos de estos bloques sube el doble.").defineInRange("close", 6.0, 0.0, 64.0);
+        heistFall = b.comment("Lo que baja por segundo cuando te pierden.").defineInRange("fall", 12.0, 0.0, 1000.0);
+        heistSong = b.comment("Magda: segundos que todos miran hacia ella.").defineInRange("song_seconds", 8, 0, 600);
+        heistSongDrop = b.comment("Magda: lo que baja la alarma por debajo de la mitad al ponerse a cantar.").defineInRange("song_drop", 35.0, 0.0, 50.0);
+        heistWait = b.comment("Segundos que espera la banda en el punto. Con Ovidio, el doble.").defineInRange("wait_seconds", 40, 5, 3600);
+        heistMeet = b.comment("A cuantos bloques de la puerta esta el punto.").defineInRange("meet", 90.0, 8.0, 400.0);
+        heistMeetMule = b.comment("Lo mismo, con Ovidio.").defineInRange("meet_mule", 50.0, 8.0, 400.0);
+        heistPay = b.comment("Lo que paga un golpe ademas de lo que haya en el cofre, en encargos de caza.").defineInRange("pay", 1.2, 0.0, 1000.0);
+        heistPayGrade = b.comment("Lo que se le suma por cada grado.").defineInRange("pay_per_grade", 0.25, 0.0, 1000.0);
+        heistQuiet = b.comment("Lo que se multiplica si no ha llegado a sonar la alarma.").defineInRange("quiet", 1.25, 1.0, 100.0);
+        heistNobody = b.comment("Lo que se multiplica si no ha caido nadie.").defineInRange("nobody", 1.25, 1.0, 100.0);
+        heistHard = b.comment("Lo que se multiplica en uno de los imposibles.").defineInRange("hard", 1.5, 1.0, 100.0);
+        nombreSight = b.comment("El nombre: a cuantos bloques ve la guardia de la trama.").defineInRange("plot_sight", 9.0, 1.0, 64.0);
+        nombreZetsu = b.comment("El nombre: lo mismo si vas en Zetsu.").defineInRange("plot_sight_zetsu", 2.5, 0.0, 64.0);
+        nombreWindow = b.comment("El nombre: ticks desde que se apaga una vela hasta que suena el pestillo.").defineInRange("plot_window", 50, 5, 1200);
+        nombreLatch = b.comment("El nombre: ticks desde que suena el pestillo hasta que se abre la ventana.").defineInRange("plot_latch", 50, 5, 1200);
+        heistChase = b.comment("Cada cuantos dias viene alguien a por quien se quedo el nombre. Con 0, nunca.").defineInRange("chase_days", 3, 0, 365);
+        heistChaseTip = b.comment("Lo que paga por decirle por donde se ha ido, en encargos de caza.").defineInRange("chase_tip", 0.25, 0.0, 1000.0);
+        heistChaseWin = b.comment("Y lo que da ganarle.").defineInRange("chase_win", 1.0, 0.0, 1000.0);
+        nombrePay = b.comment("El nombre: lo que paga acabarla, en encargos de caza.").defineInRange("plot_pay", 10.0, 0.0, 1000.0);
         b.pop();
 
         b.comment("Forajido (Outlaw): recompensa por su cabeza (bounty volatil que sube al matar y decae)")
