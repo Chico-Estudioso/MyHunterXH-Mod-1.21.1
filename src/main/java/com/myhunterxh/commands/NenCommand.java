@@ -230,6 +230,11 @@ public final class NenCommand {
                 .then(Commands.literal("instructor")
                         .requires(s -> s.hasPermission(2))
                         .then(Commands.literal("deuda").executes(ctx -> debt(ctx.getSource())))
+                        // mensaje  → alguien le escribe ya; asunto <cuál>  → el siguiente recado de ese asunto, o su escena, a unos pasos
+                        .then(Commands.literal("mensaje").executes(ctx -> post(ctx.getSource())))
+                        .then(Commands.literal("asunto").then(Commands.argument("cual", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.mentor.post.Affair.values()).map(com.myhunterxh.mentor.post.Affair::id), b))
+                                .executes(ctx -> affair(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
                         .then(Commands.argument("quien", StringArgumentType.word())
                                 .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(Teacher.values()).filter(t -> t.gate != Teacher.Gate.BOSS).map(t -> t.id), b))
                                 .executes(ctx -> instructor(ctx.getSource(), StringArgumentType.getString(ctx, "quien")))))
@@ -601,6 +606,25 @@ public final class NenCommand {
         if (meet.debt() == 0) meet.owe(com.myhunterxh.mentor.Bonds.price());
         com.myhunterxh.mentor.meet.Meetings.remind(player, player.blockPosition().relative(player.getDirection().getOpposite(), 2));
         NenCapabilityProvider.sync(player);
+        return 1;
+    }
+
+    /** El mensaje de hoy, ahora mismo. Si nadie tiene nada que decir, se dice. */
+    private static int post(CommandSourceStack source) {
+        ServerPlayer player = source.getPlayer();
+        if (player != null && com.myhunterxh.mentor.post.Post.write(player, NenCapabilityProvider.get(player))) return 1;
+        source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "cmd.myhunterxh.instructor.quiet"));
+        return 0;
+    }
+
+    private static int affair(CommandSourceStack source, String id) {
+        ServerPlayer player = source.getPlayer();
+        var which = java.util.Arrays.stream(com.myhunterxh.mentor.post.Affair.values()).filter(a -> a.id().equals(id)).findFirst();
+        if (player == null || which.isEmpty() || player.level().dimension() != net.minecraft.world.level.Level.OVERWORLD) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : which.isEmpty() ? "cmd.myhunterxh.instructor.affair" : "cmd.myhunterxh.instructor.far", id));
+            return 0;
+        }
+        com.myhunterxh.mentor.meet.Meetings.jump(player, which.get());
         return 1;
     }
 

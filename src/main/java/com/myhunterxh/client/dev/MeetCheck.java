@@ -10,6 +10,8 @@ import com.myhunterxh.mentor.meet.MeetState;
 import com.myhunterxh.mentor.meet.Meeting;
 import com.myhunterxh.mentor.meet.Meetings;
 import com.myhunterxh.mentor.meet.QuilateErrand;
+import com.myhunterxh.mentor.meet.Reunion;
+import com.myhunterxh.mentor.post.Affair;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.phone.Compass;
 import com.myhunterxh.story.StoryChoices;
@@ -25,13 +27,15 @@ import java.util.function.Consumer;
 /** Los instructores que piden algo, cada uno en su sitio. Uno nuevo es una línea en {@link #plan}. */
 final class MeetCheck {
 
-    private static final int AHEAD = 9, WAIT = 600;
+    private static final int AHEAD = 9, FAR = 16, WAIT = 600;
 
     private static GameType before;
     private static Vec3 spot;
     /** Quién está puesto y dónde, contado por el servidor. */
     private static volatile String now = "";
     private static volatile Vec3 there = Vec3.ZERO;
+    /** ¿Están ya los dos? */
+    private static volatile boolean whole;
 
     private MeetCheck() {}
 
@@ -89,10 +93,12 @@ final class MeetCheck {
         shot(mc, Teacher.RONOBAN, "", 6_000, s -> asked(s, "scraps", 8), new Vec3(3, 3.6, -3.4), new Vec3(-2, 0.4, 4), 60); // que le dé tiempo a andar
         shot(mc, Teacher.SOSTA, "", 6_000, s -> asked(s, "free", 1), new Vec3(1.8, 1.9, -4.6), new Vec3(0, 1, -1), 20);
         shot(mc, Teacher.INFERNAL, "", 18_000, s -> asked(s, "light", 3), new Vec3(3.6, 2.6, -6), new Vec3(0, 0.9, 1), 20);
+        for (Affair a : Affair.values()) scene(mc, a);
         ClientCheck.then(4, () -> {
             ClientCheck.inside(mc);
             ClientCheck.server(p -> {
                 NenCapabilityProvider.get(p).meet().clear();
+                NenCapabilityProvider.get(p).post().clear();
                 NenCapabilityProvider.sync(p);
                 Compass.forget(p);
                 StoryDialogue.clear(p);
@@ -144,6 +150,31 @@ final class MeetCheck {
         }, wait);
         ClientCheck.then(20, () -> ClientCheck.photo(mc, "encargo-" + who.id + tail));
         ClientCheck.then(1, () -> ClientCheck.inside(mc));
+    }
+
+    /** El final de un asunto, con quien tiene que estar. A Uvogin hay que esperarle a que salga de la consola. */
+    private static void scene(Minecraft mc, Affair a) {
+        ClientCheck.then(4, () -> {
+            mc.setScreen(null);
+            whole = false;
+            ClientCheck.server(p -> {
+                StoryDialogue.clear(p);
+                StoryChoices.clear(p);
+                p.serverLevel().setDayTime(6_000);
+                p.connection.teleport(spot.x, spot.y, spot.z - FAR, 0, 8); // de lejos, quien viene ya está allí
+                NenCapabilityProvider.get(p).post().go(a, Affair.TRIPS);
+                Meetings.jump(p, a);
+            });
+        });
+        ClientCheck.when(() -> look().equals(a.host.id), WAIT, () -> ClientCheck.view(mc, there.add(2.6, 1.9, -3.6), there.add(0, 1, 0)), 20);
+        ClientCheck.when(() -> isWhole(a), WAIT, () -> mc.gui.getChat().clearMessages(false), 20);
+        ClientCheck.then(1, () -> ClientCheck.photo(mc, "asunto-" + a.id()));
+        ClientCheck.then(1, () -> ClientCheck.inside(mc));
+    }
+
+    private static boolean isWhole(Affair a) {
+        ClientCheck.server(p -> whole = a.guest() == null || Meetings.of(p) instanceof Reunion it && it.guest() != null);
+        return whole;
     }
 
     /** Lo que pregunta. */

@@ -215,6 +215,7 @@ public final class TownTests {
             v.talks(Teacher.SOSTA);
             helper.assertTrue(v.cap().meet().isAsked() && !StoryDialogue.isPlaying(v.p), "Por el hueco de la reja no se habla con Sosta");
         }).thenExecute(() -> {
+            check(helper, Towns.isHeld(v.level), "Con la Caldera ocupada, las cartas de Sosta salen");
             check(helper, v.level.getBlockState(v.at(11, -9, -4)).is(Blocks.IRON_BARS) && v.cap().meet().goal().equals("free"), "La celda está abierta, o no le pide nada");
             v.stand(0, -9, -1);
             aura[0] = v.cap().getCurrentAura();
@@ -249,6 +250,7 @@ public final class TownTests {
             helper.assertTrue(v.cap().hasLearnedHatsu(Teacher.SOSTA.umbrella().rootTechniqueId()), "Sosta no le enseña lo suyo");
         }).thenWaitUntil(() -> helper.assertTrue(!Speech.isListening(v.p), "Le siguen hablando, y a quien escucha no le cuentan otra cosa")).thenExecute(() -> {
             MyHunterXH.LOGGER.info("ENCARGO sosta, en la Caldera: liberada y aprendido");
+            check(helper, !Towns.isHeld(v.level), "Con la Caldera libre, las cartas de Sosta no salen");
             check(helper, v.level.getBlockState(v.at(11, -9, -4)).isAir(), "La celda sigue cerrada");
             v.likeTheLit();
             check(helper, v.coffer() != null, "El cofre ha desaparecido");

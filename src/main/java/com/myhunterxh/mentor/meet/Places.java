@@ -4,6 +4,7 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.bounty.Bounties;
 import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Teacher;
@@ -27,8 +28,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Comparator;
 import java.util.Map;
 
 /**
@@ -56,6 +60,8 @@ final class Places {
     private static final Map<Teacher, Lodging> LODGINGS = Map.of(Teacher.VIRSICAL, new Lodging(Calderas.Kind.LIT, -21, 1, 19), Teacher.RONOBAN, new Lodging(Calderas.Kind.LIT, -3, 1, 18),
             Teacher.SOSTA, new Lodging(Calderas.Kind.TAKEN, 13, -9, -4), Teacher.INFERNAL, new Lodging(Calderas.Kind.DARK, 12, 1, -6));
 
+    /** Hasta dónde se aparta alguien de su casa paseando. */
+    private static final double AROUND = 64;
     /** Quilate: a cuántos bloques se empieza a buscar su pueblo de esta semana. */
     private static final int MOVES = 320;
     private static final int WEEK = 7;
@@ -78,6 +84,21 @@ final class Places {
     private static @Nullable BlockPos lodging(ServerLevel level, Lodging home) {
         Calderas.Spot spot = Calderas.spot(level, home.kind);
         return !Towns.isStanding(level, spot) ? null : spot.at(home.x, home.y, home.z);
+    }
+
+    /** Donde está de pie en su casa, según el plano, o null si su casa no es esa de ahí. */
+    static @Nullable BlockPos stand(ServerPlayer p, ServerLevel level, BlockPos near, Teacher t) {
+        Calderas.Spot town = town(p, level, near, t);
+        if (town != null) return town.at(LODGINGS.get(t).x, LODGINGS.get(t).y, LODGINGS.get(t).z);
+        SitePiece house = house(p, level, near, t);
+        return house == null ? null : house.drawing().people.stream().filter(who -> who.who().equals(t.id)).findFirst().map(who -> house.at(who.x(), who.y(), who.z())).orElse(null);
+    }
+
+    /** Quien vive por allí, si se le ve. La búsqueda de un edificio no da la altura: se mira a todas. */
+    static @Nullable NenMentor resident(ServerLevel level, BlockPos near, Teacher t) {
+        Vec3 from = Vec3.atBottomCenterOf(near);
+        return level.getEntitiesOfClass(NenMentor.class, new AABB(near).inflate(AROUND, level.getHeight(), AROUND), m -> m.isResident() && !m.isHidden() && Teacher.of(m) == t).stream()
+                .min(Comparator.comparingDouble(m -> m.position().subtract(from).horizontalDistance())).orElse(null);
     }
 
     /** Hacia dónde apunta la brújula: a su sitio o, si vive en una Caldera y se viene de fuera, al pie del sendero por el que se entra. */

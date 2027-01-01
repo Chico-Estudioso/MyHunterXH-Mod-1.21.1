@@ -1,12 +1,16 @@
 package com.myhunterxh.mentor.meet;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.bounty.Bounties;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Teacher;
+import com.myhunterxh.mentor.post.Affair;
+import com.myhunterxh.mentor.post.Post;
+import com.myhunterxh.mentor.post.PostState;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -76,6 +80,11 @@ public final class Meetings {
 
     private static final Map<UUID, Meeting> NOW = new HashMap<>();
     private static final List<Meeting> GOING = new ArrayList<>();
+    /** Segundos que lleva alguien en casa de quien espera un recado sin que haya nadie. */
+    private static final Map<UUID, Integer> EMPTY = new HashMap<>();
+    /** Cuántos son demasiados, y desde dónde se cuentan. */
+    private static final int PATIENCE = 8;
+    private static final double INSIDE = 24;
     /** Segundos hasta que Gon vuelva a llamar. */
     private static final Map<UUID, Integer> RINGS = new HashMap<>();
 
@@ -236,6 +245,10 @@ public final class Meetings {
         }
         if (it == null && (s.current() == null || s.spot() == null)) return;
         int see = NenConfig.COMMON.happenSee.get();
+        if (it != null && it.yields() && s.current() != null && s.spot() != null && flat(p.position(), s.spot()) <= see) {
+            drop(p);
+            it = null;
+        }
         double far = p.level().dimension() != Level.OVERWORLD || !p.isAlive() || p.isSpectator() ? Double.MAX_VALUE : flat(p.position(), it != null ? it.center() : s.spot());
         if (it != null) {
             if (far > see + LEAVE || it.isBroken()) drop(p);
@@ -269,6 +282,65 @@ public final class Meetings {
         if (p.level().dimension() != Level.OVERWORLD) return;
         if (s.is(Teacher.ILLUMI) && s.isAsked() && !NOW.containsKey(p.getUUID())) s.moveTo(p.blockPosition()); // ya ha aparecido: esté donde esté, sigue detrás
         night(p, cap, s);
+        Post.second(p, cap);
+        if (!NOW.containsKey(p.getUUID())) affair(p, cap);
+    }
+
+    // ── Los asuntos entre dos ─────────────────────────────────────────────────
+
+    /** La brújula hacia quien toca ver. Se busca la primera vez. */
+    public static void point(ServerPlayer p, Affair a) {
+        PostState s = NenCapabilityProvider.get(p).post();
+        Teacher t = a.to(s.step(a));
+        if (s.spot(a) == null) s.settle(a, Places.of(p, t, false, false));
+        if (s.spot(a) == null) return;
+        point(p, t, Places.way(p, t, s.spot(a)));
+        NenCapabilityProvider.sync(p);
+    }
+
+    /** Ya le ha visto: la brújula sobra. */
+    public static void leave(ServerPlayer p, Affair a) { arrived(p, a.to(NenCapabilityProvider.get(p).post().step(a))); }
+
+    /** Le habla en su casa a quien es de la última escena, sin haber puesto la brújula: es ahí, y la otra persona no tarda. */
+    public static boolean gather(ServerPlayer p, Teacher t, BlockPos at) {
+        PostState s = NenCapabilityProvider.get(p).post();
+        Affair a = Affair.of(t);
+        if (a == null || a.host != t || !s.isOpen(a) || s.step(a) != Affair.SCENE || s.isWaiting(a) || s.spot(a) != null || NOW.containsKey(p.getUUID())) return false;
+        s.settle(a, at);
+        NOW.put(p.getUUID(), new Reunion(p, p.serverLevel(), at, a));
+        return true;
+    }
+
+    /** Al llegar donde está quien espera un recado, o donde es la escena. Quien vive en su casa ya está allí: si no, se le pone. */
+    private static void affair(ServerPlayer p, INenCapability cap) {
+        PostState s = cap.post();
+        for (Affair a : Affair.values()) {
+            BlockPos at = s.spot(a);
+            if (!s.isOpen(a) || s.isWaiting(a) || at == null || flat(p.position(), at) > NenConfig.COMMON.happenSee.get() || !p.serverLevel().isPositionEntityTicking(at)) continue;
+            Teacher t = a.to(s.step(a));
+            if (s.step(a) == Affair.SCENE) NOW.put(p.getUUID(), new Reunion(p, p.serverLevel(), at, a));
+            else if (!Places.isHome(p, p.serverLevel(), at, t) || isEmpty(p, at, t)) NOW.put(p.getUUID(), new Handover(p, p.serverLevel(), at, a, s.step(a)));
+            return;
+        }
+    }
+
+    /** ¿Lleva un rato en su casa y no hay nadie? */
+    private static boolean isEmpty(ServerPlayer p, BlockPos at, Teacher t) {
+        int now = Places.resident(p.serverLevel(), at, t) != null || flat(p.position(), at) > INSIDE ? 0 : EMPTY.getOrDefault(p.getUUID(), 0) + 1;
+        EMPTY.put(p.getUUID(), now > PATIENCE ? 0 : now);
+        return now > PATIENCE;
+    }
+
+    /** El siguiente paso de un asunto, a unos pasos. Es lo que hace la orden de pruebas. */
+    public static void jump(ServerPlayer p, Affair a) {
+        PostState s = NenCapabilityProvider.get(p).post();
+        NenCapabilityProvider.get(p).meet().clear(); // un encargo a medias al lado se le pondría delante
+        drop(p);
+        int step = s.isMended(a) ? 0 : s.step(a);
+        if (step == 0) Arrays.stream(Affair.values()).filter(s::isOpen).forEach(o -> s.settle(o, null));
+        s.go(a, Math.min(Affair.SCENE, step + 1));
+        s.settle(a, Bounties.somewhere(p, true));
+        point(p, a);
     }
 
     static boolean isNight(Level level) {
@@ -342,6 +414,7 @@ public final class Meetings {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
         drop(p);
         RINGS.remove(p.getUUID());
+        EMPTY.remove(p.getUUID());
     }
 
     @SubscribeEvent
@@ -351,5 +424,6 @@ public final class Meetings {
         GOING.forEach(Meeting::clean);
         GOING.clear();
         RINGS.clear();
+        EMPTY.clear();
     }
 }

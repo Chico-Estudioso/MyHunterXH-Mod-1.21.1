@@ -33,6 +33,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
@@ -358,6 +359,13 @@ public final class Towns {
         int out = 0;
         for (int part = 0; part < Repair.parts(kind); part++) if (fate.has(part)) out++;
         return out;
+    }
+
+    /** ¿Hay alguien ocupando la tomada? En Pacífico, o donde no la hay, no. */
+    public static boolean isHeld(ServerLevel level) {
+        if (level.getDifficulty() == Difficulty.PEACEFUL || fixed(level, Calderas.Kind.TAKEN) >= parts(Calderas.Kind.TAKEN)) return false;
+        Calderas.Spot spot = Calderas.known(level, Calderas.Kind.TAKEN);
+        return spot != null && isStanding(level, spot);
     }
 
     /** ¿Arde ya ese horno de la apagada? */

@@ -660,7 +660,8 @@ public final class NenConfig {
 
     // --- Conocer a los instructores ---
     public final ModConfigSpec.IntValue meetFar, meetRing, meetHold, meetBite, meetRows, meetCopies, meetHour, meetHours, meetNotes;
-    public final ModConfigSpec.IntValue meetStitches, meetDoll, meetSong, meetCatches, meetTired, meetDrawing, meetDebt, meetScraps, meetSears;
+    public final ModConfigSpec.IntValue meetStitches, meetDoll, meetSong, meetCatches, meetTired, meetDrawing, meetDebt, meetScraps, meetSears, postWait;
+    public final ModConfigSpec.BooleanValue postOn;
 
     // --- XP de cazador ---
     public final ModConfigSpec.IntValue xpKillNoNen;
@@ -2360,6 +2361,8 @@ public final class NenConfig {
         meetDebt = b.comment("Quilate: Jenny que debe a quien le busca.").defineInRange("gold_debt", 600, 0, 100000);
         meetScraps = b.comment("Ronoban: virutas que se han ido detras de otra persona.").defineInRange("iron_scraps", 8, 1, 24);
         meetSears = b.comment("Infernal: segundos que aguanta encendida cada boca del horno, cuando no es el de la Caldera.").defineInRange("furnace_seconds", 20, 5, 600);
+        postOn = b.comment("Los instructores escriben al Telefono, uno al dia como mucho, y piden recados para otros.").define("messages", true);
+        postWait = b.comment("Segundos tranquilos que tarda en llegar el mensaje del dia, mas o menos.").defineInRange("message_seconds", 150, 1, 6000);
         b.pop();
 
         b.comment("Atributos del Cazador: Fuerza, Resistencia, Agilidad, Aura, Control y Percepcion.")

@@ -9,6 +9,7 @@ import com.myhunterxh.hatsu.HatsuImpact;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.hatsu.NenControl;
 import com.myhunterxh.hatsu.clash.Clashes;
+import com.myhunterxh.mentor.post.Post;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -568,6 +569,8 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
         Teacher teacher = Teacher.of(this);
         if (hand != InteractionHand.MAIN_HAND || teacher == null || shade || isTwin() || isHidden()) return InteractionResult.PASS;
         if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
+        // Si le traen un recado, lo primero es eso.
+        if (!isBusy() && !isBoss() && (Post.deliver(p, teacher) || isResident() && Meetings.gather(p, teacher, blockPosition()))) return InteractionResult.SUCCESS;
         if (meeting != null && meeting.greet(p)) return InteractionResult.SUCCESS;
         if (isBusy()) {
             p.displayClientMessage(Component.translatable("mentor.myhunterxh.busy", getDisplayName()), true);

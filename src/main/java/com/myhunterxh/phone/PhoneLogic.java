@@ -78,6 +78,8 @@ public final class PhoneLogic {
             case "clinic" -> Clinic.handle(sp, parts[1]);
             case "origin" -> Tales.handle(sp, parts[1]);
             case "meet" -> com.myhunterxh.mentor.meet.Meetings.handle(sp, parts[1]);
+            case "note" -> com.myhunterxh.mentor.post.Post.read(sp, parts[1]);
+            case "favor" -> com.myhunterxh.mentor.post.Post.point(sp, parts[1]);
             case "party" -> Parties.handle(sp, parts[1]);
             case "coliseum" -> {
                 if (parts[1].equals("fight")) HeavensArena.requestBout(sp);
