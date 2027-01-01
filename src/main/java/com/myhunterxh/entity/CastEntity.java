@@ -2,6 +2,7 @@ package com.myhunterxh.entity;
 
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.plot.Cast;
+import com.myhunterxh.village.Sayings;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -78,6 +79,12 @@ public class CastEntity extends SceneEntity {
 
     @Override
     public ResourceLocation getTextureLocation() { return cast().texture(); }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!level().isClientSide() && tickCount % Sayings.LOOK == 0) Sayings.look(this);
+    }
 
     @Override
     public boolean hurt(DamageSource source, float amount) {

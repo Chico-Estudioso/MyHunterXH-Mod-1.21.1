@@ -210,8 +210,8 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue tourneyDamage, tourneyFirm, tourneyOpen, tourneyHidden, tourneyHeal, tourneyGuard, tourneyFeathers, tourneyStone, tourneyPincer, tourneyBlow, tourneyDive;
     public final ModConfigSpec.BooleanValue taleOn;
     public final ModConfigSpec.IntValue taleRest, taleNights, taleGift, taleGiftGrade;
-    public final ModConfigSpec.DoubleValue taleRival;
-    public final ModConfigSpec.IntValue calderaSee, villageSee, tourneyWindow, tourneyOpenTicks, tourneyWrong, pressEach, pressDaily, pressCoal, pressExtra, pressSave;
+    public final ModConfigSpec.DoubleValue taleRival, sayingNear;
+    public final ModConfigSpec.IntValue calderaSee, villageSee, sayingEvery, tourneyWindow, tourneyOpenTicks, tourneyWrong, pressEach, pressDaily, pressCoal, pressExtra, pressSave;
     public final ModConfigSpec.DoubleValue calderaDrain, calderaBurst;
     public final ModConfigSpec.IntValue calderaCoal;
     public final ModConfigSpec.IntValue groundSee, groundLeash, groundFriend, groundFoe, groundGrace, groundAnger, groundFame;
@@ -1143,6 +1143,8 @@ public final class NenConfig {
         taleGift = b.comment("Mandar en la aldea: dias de Minecraft que tardan en volver a guardarte algo").defineInRange("gift_days", 3, 1, 1000);
         taleGiftGrade = b.comment("Mandar en la aldea: nota de lo que te guardan, de 0 (D) a 5 (SS)").defineInRange("gift_grade", 3, 0, 5);
         villageSee = b.comment("Bloques desde la plaza a los que hay que acercarse para que aparezca su gente").defineInRange("appear_blocks", 80, 50, 200);
+        sayingNear = b.comment("Lo que dice su gente al verte pasar: a cuantos bloques tienes que ponerte").defineInRange("saying_blocks", 5.0, 1.0, 24.0);
+        sayingEvery = b.comment("Lo que dice su gente al verte pasar: segundos hasta que alguien te vuelva a decir algo. Al hablarles contestan siempre").defineInRange("saying_rest_seconds", 90, 0, 3600);
         tourneyHealth = doubles(b, "rival_health", "Torneo: vida de cada rival, en orden, por la de alguien de un cartel igual de peligroso: quien se esconde, cada gemelo, quien no se mueve y el de las plumas", 6.0, 3.0, 6.0, 5.5);
         tourneyDamage = b.comment("Torneo: golpe de cada rival, por el de alguien de un cartel igual de peligroso").defineInRange("rival_damage", 1.0, 0.1, 100.0);
         tourneyOpen = b.comment("Torneo: lo que se multiplica el golpe a quien se ha quedado sin defensa").defineInRange("open", 1.6, 1.0, 10.0);

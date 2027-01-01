@@ -32,6 +32,14 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.145.0] — 2027-01-01 — Lo que dicen los caníbales (#366)
+
+- **Quince frases del autor,** guiños a *Tokyo Ghoul*. Un caníbal suelta una cuando pasas cerca, de vez en cuando, y otra cuando le hablas. Se lee en japonés y, debajo, en tu idioma.
+- **Hay frases de hombre y de mujer,** unas solo al acercarte y otras solo al hablar. No se repiten hasta haber oído las demás, y nadie las dice en mitad de una pelea ni encima de otra conversación.
+- **Los dos primeros caníbales,** un hombre y una mujer vestidos para cenar. Su aldea no está todavía: de momento se ven con un comando.
+- **Corregido de paso:** el generador de caras tenía dos lanas con el mismo nombre, y al volver a usarlo le cambiaba la bufanda a Estrada.
+- Para probar: `/hxh aldea gente canibal`.
+
 ## [0.144.0] — 2027-01-01 — Los enemigos del mundo, medio difíciles (#366)
 
 - **Los enemigos con Nen que salen sueltos crecen el doble de deprisa contigo,** aguantan algo más y pegan algo más. Antes, desde el nivel 5 un encuentro te quitaba alrededor de un 5 % de la vida; ahora, entre el 15 y el 25 % casi hasta renacer. Dan más experiencia. Campamentos, sucesos, tramas, Pórpora y jefes no cambian.

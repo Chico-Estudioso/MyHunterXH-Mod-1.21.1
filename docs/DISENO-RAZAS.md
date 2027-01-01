@@ -362,6 +362,8 @@ Me gusta mucho, porque cambia de verdad cómo juegas. Cuatro cosas para que no d
 
 **Los nombres.** Está inspirada en Tokyo Ghoul, pero *kagune* y *kakuja* son de esa obra. Los nuestros son los que elegiste: 🟦 **mollogones** y **Rampage**.
 
+**Lo que dicen.** Quince frases tuyas, que sueltan al pasar y al hablarles: [la tabla, con los dos que ya tienen cara](GUION-ORIGEN.md#lo-que-dicen-los-caníbales-).
+
 ## Cómo se construye
 
 | Paso | Qué | Blockbench |

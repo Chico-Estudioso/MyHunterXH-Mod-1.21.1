@@ -92,6 +92,11 @@ public final class NenCommand {
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> village(ctx.getSource(), true))
                         .then(Commands.literal("umbral").executes(ctx -> village(ctx.getSource(), false)))
+                        // gente <raza>: los que ya tienen cara y algo que decir se ponen delante, estés donde estés, y se van solos
+                        .then(Commands.literal("gente").then(Commands.argument("raza", StringArgumentType.word())
+                                .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.race.Race.values())
+                                        .filter(r -> !com.myhunterxh.village.Saying.people(r).isEmpty()).map(r -> r.id), b))
+                                .executes(ctx -> people(ctx.getSource(), StringArgumentType.getString(ctx, "raza")))))
                         // combate <cuál>: con los anteriores ganados, y a la piedra
                         .then(Commands.literal("combate").then(Commands.argument("cual", StringArgumentType.word())
                                 .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
@@ -428,6 +433,15 @@ public final class NenCommand {
         var home = com.myhunterxh.village.Villages.of(NenCapabilityProvider.get(player).race().race());
         com.myhunterxh.village.Villages.visit(player, home == null ? com.myhunterxh.dimension.continent.Hollow.HUMANA : home, inside);
         return 1;
+    }
+
+    /** Pone delante a gente de esa raza. Para probar. */
+    private static int people(CommandSourceStack source, String id) {
+        ServerPlayer player = source.getPlayer();
+        var race = com.myhunterxh.race.Race.byId(id);
+        if (player != null && race.id.equals(id) && com.myhunterxh.village.Passers.call(player, race)) return 1;
+        source.sendFailure(Component.translatable("cmd.myhunterxh.people_none", id));
+        return 0;
     }
 
     /** La misión de su gente, por esa parte. Quien sea de una raza sin aldea todavía pasa a ser de la humana. Para probar. */

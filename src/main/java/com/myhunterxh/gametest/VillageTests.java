@@ -4,10 +4,12 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.expedition.Vow;
 import com.myhunterxh.fusion.Ailment;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.custom.CustomHatsuCast;
 import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas;
 import com.myhunterxh.hunt.Grade;
 import com.myhunterxh.nen.HunterClan;
@@ -18,6 +20,8 @@ import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.innate.Rebirth;
 import com.myhunterxh.nen.system.NenAttributes;
 import com.myhunterxh.nen.system.NenProgression;
+import com.myhunterxh.plot.Cast;
+import com.myhunterxh.plot.Stage;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.race.RaceState;
 import com.myhunterxh.race.Races;
@@ -27,11 +31,19 @@ import com.myhunterxh.race.birth.VillageHatsu;
 import com.myhunterxh.race.piece.Change;
 import com.myhunterxh.race.piece.Piece;
 import com.myhunterxh.race.piece.Worn;
+import com.myhunterxh.story.Speaker;
+import com.myhunterxh.story.Speech;
+import com.myhunterxh.story.StoryDialogue;
+import com.myhunterxh.village.Passers;
+import com.myhunterxh.village.Saying;
+import com.myhunterxh.village.Sayings;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -53,12 +65,19 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.SequencedSet;
+import java.util.Set;
 import java.util.function.IntPredicate;
 
-/** Los seis Hatsus de la aldea: que se enseñan una sola vez y para siempre, y que cada uno hace lo que dice y nada más. Lo que pegan, en {@link HatsuTests}. */
+/**
+ * Los seis Hatsus de la aldea: que se enseñan una sola vez y para siempre, y que cada uno hace lo que dice y nada más. Lo que pegan, en {@link HatsuTests}. Y lo que
+ * dice su gente: quién, cuándo y sin repetirse.
+ */
 @GameTestHolder(MyHunterXH.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class VillageTests {
@@ -442,6 +461,150 @@ public final class VillageTests {
             if (fed[1] > p.getMaxHealth() * NenConfig.COMMON.villageBiteMost.get() + 0.01) helper.fail("Cura de más: " + fed[1]);
             if (fed[2] != 0) helper.fail("Cura aunque no le haga daño");
             foe.discard();
+            return true;
+        });
+    }
+
+    // ── Lo que dicen ──────────────────────────────────────────────────────────
+
+    /** Cada frase tiene sus textos en los dos idiomas, sin las notas del autor, y no sobra ninguno. Las de los caníbales son quince, con lo suyo escrito en su idioma. */
+    @GameTest(template = FLOOR)
+    public static void everySayingHasItsTexts(GameTestHelper helper) {
+        List<String> wrong = new ArrayList<>(), keys = Arrays.stream(Saying.values()).map(Saying::key).toList();
+        for (String code : List.of("es_es", "en_us")) {
+            JsonObject texts = lang(code);
+            for (String key : keys) {
+                if (!texts.has(key) || texts.get(key).getAsString().isBlank()) wrong.add(code + ": falta " + key);
+                else if (texts.get(key).getAsString().contains("(")) wrong.add(code + ": lleva una nota " + key);
+            }
+            texts.keySet().stream().filter(k -> k.startsWith("village.myhunterxh.saying.") && !keys.contains(k)).forEach(k -> wrong.add(code + ": sobra " + k));
+            for (Cast who : Saying.people(Race.CANIBAL)) {
+                if (!Speaker.isKnown(texts.get("plot.myhunterxh.cast." + who.id()).getAsString())) wrong.add(code + ": " + who + " no está en Speaker");
+            }
+        }
+        if (Saying.people(Race.CANIBAL).size() != 2 || Arrays.stream(Saying.values()).filter(s -> s.race == Race.CANIBAL && !s.original.isBlank()).count() != 15) wrong.add("No están las quince, o quien las dice");
+        if (!wrong.isEmpty()) helper.fail(String.join(" | ", wrong));
+        helper.succeed();
+    }
+
+    /** Las de hombre no las dice una mujer, ni al revés; las de acercarse no se dicen al hablar, ni al revés; y no queda ninguna que no diga nadie. */
+    @GameTest(template = FLOOR)
+    public static void eachOneSaysTheirOwn(GameTestHelper helper) {
+        List<String> wrong = new ArrayList<>();
+        for (Saying it : Saying.values()) {
+            boolean said = false;
+            for (Cast who : Saying.people(it.race)) {
+                Saying.By by = Objects.requireNonNull(Saying.voice(who)).by();
+                for (Saying.When now : List.of(Saying.When.NEAR, Saying.When.TALK)) {
+                    boolean says = Saying.of(who, now).contains(it), should = (it.by == Saying.By.ANYONE || it.by == by) && (it.when == Saying.When.ANYTIME || it.when == now);
+                    if (says != should) wrong.add(who + (says ? " dice " : " no dice ") + it + " en " + now);
+                    said |= says;
+                }
+            }
+            if (!said) wrong.add("Nadie dice " + it);
+        }
+        // Unas cuantas, una a una, por lo que pidió el autor para cada una.
+        if (Saying.of(Cast.BOCA_VECINO, Saying.When.NEAR).contains(Saying.FATHER) || !Saying.of(Cast.BOCA_VECINA, Saying.When.NEAR).contains(Saying.FATHER)) wrong.add("«Papá» es de ella, al acercarse");
+        if (Saying.of(Cast.BOCA_VECINA, Saying.When.TALK).contains(Saying.THOUSAND) || !Saying.of(Cast.BOCA_VECINO, Saying.When.TALK).contains(Saying.THOUSAND)) wrong.add("La cuenta es de él");
+        if (Saying.of(Cast.BOCA_VECINO, Saying.When.TALK).contains(Saying.GHOUL) || Saying.of(Cast.BOCA_VECINO, Saying.When.NEAR).contains(Saying.SCENT)) wrong.add("Se dicen cuando no toca");
+        if (!Saying.of(Cast.ALA_VECINO, Saying.When.NEAR).isEmpty() || !Saying.of(Cast.ALA_VECINO, Saying.When.TALK).isEmpty()) wrong.add("Un vecino de la aldea humana dice cosas de caníbal");
+        if (!wrong.isEmpty()) helper.fail(String.join(" | ", wrong));
+        helper.succeed();
+    }
+
+    /** Entre dos veces de la misma, se han oído todas las demás que podía decir quien la repite, se mezclen como se mezclen él y ella, pasar y hablar. */
+    @GameTest(template = FLOOR)
+    public static void noneIsRepeatedBeforeTheRest(GameTestHelper helper) {
+        RandomSource random = RandomSource.create(15);
+        List<Cast> people = Saying.people(Race.CANIBAL);
+        for (int turn = 0; turn < 40; turn++) {
+            SequencedSet<Saying> heard = new LinkedHashSet<>();
+            List<Saying> said = new ArrayList<>();
+            for (int i = 0; i < 200; i++) {
+                List<Saying> fit = Saying.of(people.get(random.nextInt(people.size())), random.nextBoolean() ? Saying.When.NEAR : Saying.When.TALK);
+                Saying it = Sayings.next(fit, heard, random);
+                if (!fit.contains(it)) helper.fail("Dice una que no le toca: " + it);
+                int last = said.lastIndexOf(it);
+                if (last >= 0 && !said.subList(last, said.size()).containsAll(fit)) helper.fail("Repite " + it + " sin haber dicho antes " + fit.stream().filter(s -> !said.subList(last, said.size()).contains(s)).toList());
+                said.add(it);
+            }
+            if (Set.copyOf(said).size() != 15) helper.fail("En doscientas no han salido las quince: " + Set.copyOf(said));
+        }
+        helper.succeed();
+    }
+
+    /** De lejos nadie dice nada; de cerca, tampoco en mitad de una pelea ni mientras se escucha otra cosa. En calma lo dice uno y no los dos, y al hablarle al otro contesta. */
+    @GameTest(template = FLOOR, timeoutTicks = 3600)
+    public static void onlyOneSpeaksAsYouPass(GameTestHelper helper) {
+        ServerPlayer p = player(helper, Race.CANIBAL, helper.absoluteVec(sky(7)));
+        INenCapability cap = NenCapabilityProvider.get(p);
+        Vec3 spot = p.position(), away = spot.add(0, 0, -24);
+        List<CastEntity> two = new ArrayList<>();
+        for (Cast who : Saying.people(Race.CANIBAL)) {
+            CastEntity one = Stage.stage(helper.getLevel(), who, spot.add(two.isEmpty() ? -1 : 1, 0, 2.5), spot, Sayings::talk);
+            one.setNoGravity(true);
+            two.add(one);
+        }
+        p.setPos(away);
+        int[] said = {0, 0}; // cuándo la oye, y cuándo ha dejado de escucharla
+        play(helper, p, two.getFirst(), step -> {
+            int all = Sayings.heard(p).size();
+            if (step < 45) {
+                if (all > 0) helper.fail("Le hablan desde lejos");
+                return false;
+            }
+            if (step < 90) {
+                p.setPos(spot);
+                CustomHatsuCast.markCombat(cap);
+                if (all > 0) helper.fail("Le hablan en mitad de una pelea");
+                return false;
+            }
+            if (step == 90) {
+                Speech.tell(p, "§6[Netero] §fEsto es lo que estaba escuchando cuando ha pasado por delante de los dos.");
+                cap.getHatsuCooldowns().clear(); // y la pelea se da por acabada
+            }
+            if (step < 90 + 3 * Sayings.LOOK) { // esa frase se tarda bastante más en leer
+                if (all > 0) helper.fail("Le hablan encima de otra conversación");
+                return false;
+            }
+            if (all == 0) return false;
+            if (said[0] == 0) said[0] = step;
+            if (all != 1) helper.fail("Al pasar por delante de los dos oye " + Sayings.heard(p));
+            // Los dos han vuelto a mirar, y ya ha acabado de leerla: es cuando podría colarse la segunda.
+            if (step < said[0] + 3 * Sayings.LOOK || Speech.isListening(p) || StoryDialogue.isPlaying(p)) {
+                said[1] = step;
+                return false;
+            }
+            if (step < said[1] + 3 * Sayings.LOOK) return false;
+            Saying first = Sayings.heard(p).getFirst();
+            if (first.when == Saying.When.TALK) helper.fail("Al acercarse oye una de hablar: " + first);
+            CastEntity she = two.getLast();
+            she.interact(p, InteractionHand.MAIN_HAND);
+            List<Saying> now = Sayings.heard(p);
+            if (now.size() != 2 || !Saying.of(she.cast(), Saying.When.TALK).contains(now.getLast())) helper.fail("Al hablarle contesta " + now);
+            she.interact(p, InteractionHand.MAIN_HAND);
+            if (Sayings.heard(p).size() != 2) helper.fail("Contesta otra vez sin haber acabado");
+            two.forEach(CastEntity::discard);
+            return true;
+        });
+    }
+
+    /** Los que se ponen delante para probar están los dos, y se van en cuanto se les deja atrás. */
+    @GameTest(template = FLOOR, timeoutTicks = 3600)
+    public static void passersLeaveOnTheirOwn(GameTestHelper helper) {
+        ServerPlayer p = player(helper, Race.HUMANA, helper.absoluteVec(sky(8)));
+        if (Passers.call(p, Race.LOBO) || !Passers.of(p).isEmpty()) helper.fail("Salen lobos, que aún no tienen cara");
+        if (!Passers.call(p, Race.CANIBAL)) helper.fail("No sale nadie");
+        List<CastEntity> two = Passers.of(p);
+        two.forEach(c -> c.setNoGravity(true));
+        if (!two.stream().map(CastEntity::cast).toList().equals(Saying.people(Race.CANIBAL))) helper.fail("Salen " + two);
+        play(helper, p, two.getFirst(), step -> {
+            if (step == 30) {
+                if (two.stream().anyMatch(CastEntity::isRemoved)) helper.fail("Se van teniéndolo delante");
+                p.setPos(p.position().add(0, 0, -30));
+            }
+            if (step < 60) return false;
+            if (!Passers.of(p).isEmpty() || !two.stream().allMatch(CastEntity::isRemoved)) helper.fail("No se van al quedarse atrás");
             return true;
         });
     }

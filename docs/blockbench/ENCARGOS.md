@@ -91,10 +91,10 @@ QUÉ HACER CON LA IMAGEN
 QUÉ DEJAR DE CADA UNO
 1. Su <archivo>_body: modelo, animaciones, textura y .bbmodel, con sus dos archivos cortos (<archivo>_body.js y pieles/<archivo>_body.py).
 2. Su skin normal de Minecraft, de 64×64 y con brazos de cuatro píxeles, en art_templates/modelos/pieles/skins/<archivo>.png. Es la que se ve con los modelos 3D apagados, y sirve de base para el modelo.
-3. Su sitio en grupos.json y en la lámina del grupo, como la de la serie, y su línea en docs/blockbench/GENTE.md: cómo se le reconoce, cuerpo y tamaño.
+3. Su sitio en grupos.json y en la lámina del grupo, como la de la serie, y su línea en GENTE.md, en docs/blockbench/: cómo se le reconoce, cuerpo y tamaño.
 
 CÓMO TRABAJAR
-- Antes de empezar, lee docs/blockbench/GENTE.md y «La gente sencilla» en docs/blockbench/RECETA.md. Parte de donde estén los doce: main si ya han entrado, y si no, su rama.
+- Antes de empezar, lee en docs/blockbench/ el GENTE.md entero y «La gente sencilla» de RECETA.md. Parte de donde estén los doce: main si ya han entrado, y si no, su rama.
 - Empieza por uno solo y enséñame la lámina y la cara. Con mi visto bueno, los demás de cuatro en cuatro.
 - No los enganches al juego ni toques el código Java: de eso se encarga la otra sesión.
 - Lo que valga para más de uno (unas gafas, una túnica, un bastón) va en detalles.js y en la receta, no dentro de un personaje.

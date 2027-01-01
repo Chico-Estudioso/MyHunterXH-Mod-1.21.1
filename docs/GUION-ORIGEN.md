@@ -252,6 +252,37 @@ La misma historia, con otra gente, otro sitio y otro torneo. Cada una lleva su p
 
 La entrada de las seis está en el mismo distrito, **el Umbral**, que es el primero que se abre. 🟨 Si cada una estuviera en un distrito distinto, a unas razas les tocaría esperar hasta el sexto para conocer a los suyos.
 
+### Lo que dicen los caníbales 🟦
+
+Son quince frases **del autor**, guiños a *Tokyo Ghoul*. Salen sueltas: una al pasar cerca de alguien, de vez en cuando, y otra al hablarle. No se repite ninguna hasta haber oído las demás que tocan. Se lee el japonés y, debajo y en gris, lo que quiere decir en tu idioma.
+
+![Los dos caníbales que ya tienen cara: un hombre de esmoquin verde, con un ojo ámbar, y una mujer con vestido granate, a la que le asoma un colmillo](img/canibales.jpg)
+
+*Dibujo de sus skins, no una foto del juego. El detalle de él es un ojo; el de ella, un colmillo. Los dos llevan una boca, la marca de los suyos: él, bordada en la espalda; ella, en la hebilla.*
+
+| | Quién | Cuándo | Se oye | Quiere decir |
+|---|---|---|---|---|
+| 1 | Cualquiera | Al acercarte, más grave | *Boku wa Gūru da* | Soy un Ghoul. |
+| 2 | Ella | Al acercarte | *Otōsan* | Papá. |
+| 3 | Cualquiera | Al acercarte | *Kono sekai wa machigatte iru* | El mundo está equivocado. |
+| 4 | Cualquiera | Las dos | *Hontō no jibun o mitsuketai* | Quiero encontrar mi verdadero yo. |
+| 5 | Cualquiera | Al hablarle | *Anata no kaori* | Tu aroma. |
+| 6 | Él | Las dos | *Tan'nin o kizutsukeru kurai nara, jibun ga kizutsuita hō ga ii* | Prefiero que me hagan daño a herir a los demás. |
+| 7 | Él | Al acercarte | *Kanojo wa kore ijō no itami o keiken shita* | Ella experimentó más dolor que este. |
+| 8 | Él | Las dos | *Sen kara nana o hike* | ¿Cuánto es 1000-7? |
+| 9 | Ella | Las dos | *Anata tte omoshiroi hito ne* | Eres una persona interesante… |
+| 10 | Cualquiera | Las dos | *Mō mukashi no boku janai* | Ya no soy quien era antes. |
+| 11 | Cualquiera | Las dos | *Utsukushii mono wa eien de wa nai* | Las cosas hermosas no duran para siempre. |
+| 12 | Cualquiera | Al hablarle | *Kore ga hontō no sugata da* | Esta es mi verdadera forma. |
+| 13 | Él | Al hablarle | *Nante subarashii!* | ¡Qué maravilloso! |
+| 14 | Cualquiera | Las dos | *Moshi tenshi no yō na sonzai ga ten kara orite kite, bokutachi no sekai de ikiyō to shitara, kitto sono sonzai de sae ōku no ayamachi o okasu to omoimasu* | Si un ser angelical descendiera del cielo e intentara vivir en nuestro mundo, creo que incluso él cometería muchos errores. |
+| 15 | Él | Las dos | *Machigatte iru no wa boku janai. Kono sekai no hō da* | Yo no soy el que está equivocado, el mundo es el que lo está. |
+
+- **Ya se pueden ver:** `/hxh aldea gente canibal` pone a los dos delante. Se van solos a los tres minutos, o si te alejas. No tienen nombre: son «Caníbal».
+- **No molestan:** nadie habla en mitad de una pelea, ni encima de otra conversación, ni dos a la vez. Entre una y otra pasa minuto y medio. 🟨 Se cambia en los ajustes: `saying_blocks` y `saying_rest_seconds`.
+- **Falta su aldea,** que lleva su propio guion. Cuando exista, basta con poner a los dos en ella.
+- **Para otra raza:** una línea por frase en `village/Saying`, su texto en los dos idiomas y quién las dice.
+
 ## Lo que no se cuenta
 
 Para no gastar el final: quién es el que reinicia, la voz, que el Primero se llama Iven y que no fue el primero. En la aldea solo saben que existe, no qué es.
