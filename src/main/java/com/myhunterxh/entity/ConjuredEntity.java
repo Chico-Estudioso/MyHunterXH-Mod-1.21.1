@@ -191,10 +191,10 @@ public class ConjuredEntity extends PathfinderMob implements OwnableEntity {
             return;
         }
         Kind kind = kind();
-        // La lluvia gasta la tinta al doble; el agua se la lleva, y al papel lo deshacen el agua y el fuego.
+        // Roto, se deshace en el acto: caído no puede ni pegar ni entregar nada. La lluvia gasta la tinta al doble; el agua se la lleva, y al papel lo deshacen el agua y el fuego.
         if (kind.isInk() && level().isRainingAt(blockPosition())) life--;
         boolean spoiled = kind.pair == null && isInWater() || kind.isPaper() && (isOnFire() || isInLava());
-        if (script == null || --life <= 0 || spoiled || !(getOwner() instanceof ServerPlayer p) || !p.isAlive() || !script.tick(this, p)) vanish();
+        if (script == null || --life <= 0 || spoiled || isDeadOrDying() || !(getOwner() instanceof ServerPlayer p) || !p.isAlive() || !script.tick(this, p)) vanish();
     }
 
     /** Lo que se recoge, se recoge se vaya como se vaya. */

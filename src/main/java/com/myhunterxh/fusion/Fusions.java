@@ -4,6 +4,7 @@ import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.hatsu.HatsuCasting;
 import com.myhunterxh.hatsu.TwoStep;
+import com.myhunterxh.hatsu.trick.Vessel;
 import com.myhunterxh.mentor.lesson.Lessons;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -69,7 +70,7 @@ public final class Fusions {
         if (state.pair() == null) return "pair";
         if (state.harmony() < NenConfig.COMMON.fusionHarmony.get()) return "harmony";
         if (state.waitTicks() > 0) return "wait";
-        if (!p.isAlive() || p.isSpectator() || p.isPassenger() || p.isSleeping() || Sparring.isSparring(p) || Lessons.of(p) != null || Forms.isBusy(p)) return "now";
+        if (!p.isAlive() || p.isSpectator() || p.isPassenger() || p.isSleeping() || Sparring.isSparring(p) || Lessons.of(p) != null || Forms.isBusy(p) || Vessel.isInside(p)) return "now";
         return null;
     }
 

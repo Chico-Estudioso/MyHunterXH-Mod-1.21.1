@@ -157,15 +157,18 @@ public final class BloodRite extends Ongoing {
         return true;
     }
 
-    /** El círculo y, dentro, el triángulo. */
+    /** El círculo y, dentro, dos más pequeños unidos por una línea: quien lo dibuja y el otro. Apunta hacia él. */
     private void ring(ServerLevel level) {
-        for (int i = 0; i < 28; i++) {
-            double a = Math.PI * 2 * i / 28;
-            dot(level, Math.cos(a) * RADIUS, Math.sin(a) * RADIUS);
-        }
-        for (int i = 0; i < 3; i++) {
-            double a = Math.PI * 2 * i / 3, b = Math.PI * 2 * (i + 1) / 3;
-            for (double t = 0; t < 1; t += 0.125) dot(level, (Math.cos(a) * (1 - t) + Math.cos(b) * t) * RADIUS, (Math.sin(a) * (1 - t) + Math.sin(b) * t) * RADIUS);
+        Vec3 way = other.position().subtract(center).multiply(1, 0, 1).normalize();
+        circle(level, 0, 0, RADIUS, 28);
+        for (int side = -1; side <= 1; side += 2) circle(level, way.x * side * 1.5, way.z * side * 1.5, 0.5, 8);
+        for (double t = -1; t <= 1; t += 0.25) dot(level, way.x * t, way.z * t);
+    }
+
+    private void circle(ServerLevel level, double x, double z, double radius, int dots) {
+        for (int i = 0; i < dots; i++) {
+            double a = Math.PI * 2 * i / dots;
+            dot(level, x + Math.cos(a) * radius, z + Math.sin(a) * radius);
         }
     }
 

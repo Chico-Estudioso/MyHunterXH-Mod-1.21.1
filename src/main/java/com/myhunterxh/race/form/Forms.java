@@ -11,6 +11,7 @@ import com.myhunterxh.fusion.Fusions;
 import com.myhunterxh.hatsu.HatsuCasting;
 import com.myhunterxh.hatsu.TwoStep;
 import com.myhunterxh.hatsu.clash.Clashes;
+import com.myhunterxh.hatsu.trick.Vessel;
 import com.myhunterxh.heist.Chaser;
 import com.myhunterxh.heist.HeistState;
 import com.myhunterxh.heist.Heists;
@@ -147,7 +148,7 @@ public final class Forms {
     /** Lo mismo, sin mirar si la tiene ni si ya le toca: solo lo que se lo impide ahora mismo. */
     @Nullable
     private static String hindrance(ServerPlayer p, Form form) {
-        if (!p.isAlive() || p.isSpectator() || p.isPassenger() || p.isVehicle() || p.isSleeping() || p.isFallFlying() || Fusions.of(p) != null || Clashes.holds(p)) return "now";
+        if (!p.isAlive() || p.isSpectator() || p.isPassenger() || p.isVehicle() || p.isSleeping() || p.isFallFlying() || Fusions.of(p) != null || Vessel.isInside(p) || Clashes.holds(p)) return "now";
         if (isBarred(p)) return "place";
         if (form.flies() && isWall(p)) return "wall";
         if (form == Form.ORCA && !p.isInWater()) return "water";

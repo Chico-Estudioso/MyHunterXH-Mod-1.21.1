@@ -9,6 +9,7 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.entity.EntityEvent;
 import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
@@ -47,8 +48,9 @@ public final class TrickEvents {
     @SubscribeEvent
     public static void onDamaged(final LivingDamageEvent.Post event) {
         LivingEntity hurt = event.getEntity();
-        if (event.getNewDamage() <= 0 || hurt.level().isClientSide()) return;
-        Mirages.onHurt(hurt);
+        if (hurt.level().isClientSide()) return;
+        if (event.getNewDamage() + event.getReduction(DamageContainer.Reduction.ABSORPTION) > 0) Mirages.onHurt(hurt);
+        if (event.getNewDamage() <= 0) return; // con los corazones de oro no hay sangre ni duele
         if (hurt instanceof ServerPlayer p && Ongoing.of(p, BloodRite.ID) instanceof BloodRite rite) rite.suffered(event.getNewDamage());
         if (event.getSource().getDirectEntity() instanceof ServerPlayer by && by != hurt) BloodRite.wounded(by, hurt);
     }
