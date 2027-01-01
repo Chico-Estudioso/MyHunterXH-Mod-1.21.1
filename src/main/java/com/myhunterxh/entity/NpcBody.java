@@ -35,6 +35,18 @@ public record NpcBody(String id, float size, float step, float tall) {
         add("shizuku", 1, 26.8F, 2.02F);
         add("kortopi", 0.88F, 18, 1.69F);
         add("pairo", 0.88F, 19.1F, 1.63F);
+        // Los instructores que llegaron después. A Komonrra le falta: no ha llegado su imagen.
+        add("kuin_lila", 0.95F, 19.5F, 2.25F);
+        add("porporoncho_sharp", 1.04F, 22.5F, 2.34F);
+        add("quilate", 1.02F, 26.8F, 2.17F);
+        add("virsical", 1, 26.8F, 2.14F);
+        add("ronoban", 1.02F, 28.2F, 2.2F);
+        add("sosta", 0.95F, 24, 2.03F);
+        add("infernal", 1.05F, 26.8F, 2.71F);
+        add("machi", 0.95F, 28.2F, 2.08F);
+        add("kalluto", 0.92F, 14.6F, 1.6F);
+        add("melody", 0.9F, 17, 1.49F);
+        add("nobunaga", 1, 25.4F, 2.3F);
         // Los Guardianes de Pórpora.
         add("porpora_centinela", 1.22F, 29.6F, 2.85F);
         add("porpora_alquimista", 1.12F, 29.6F, 2.26F);

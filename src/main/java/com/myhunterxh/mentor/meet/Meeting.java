@@ -141,7 +141,7 @@ public abstract class Meeting extends Stage {
     }
 
     /** Con su nombre corto delante: de ahí sale quién habla ({@code story/Speaker}). */
-    private Component line(String key) { return Component.literal("§d[" + Character.toUpperCase(teacher.id.charAt(0)) + teacher.id.substring(1) + "] §f").append(tr(key)); }
+    private Component line(String key) { return Component.literal("§d[" + teacher.shortName() + "] §f").append(tr(key)); }
 
     protected final Component tr(String key, Object... args) { return Meetings.tr(teacher.id + "." + key, args); }
 

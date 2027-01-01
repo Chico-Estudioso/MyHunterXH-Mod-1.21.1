@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** Los doce de la serie, los enemigos nuevos y la gente de las tramas con su cuerpo: de frente, de espaldas, andando, pegando y lanzando; en una pantalla; y, con los efectos en 3D apagados, con el de siempre. */
+/** Los doce de la serie, los enemigos nuevos, los instructores que llegaron después y la gente de las tramas con su cuerpo: de frente, de espaldas, andando, pegando y lanzando; en una pantalla; y, con los efectos en 3D apagados, con el de siempre. */
 final class BodyCheck {
 
     private static final String[] WHO = {"gon", "killua", "kurapika", "leorio", "netero", "biscuit", "silva", "ging", "morel", "shizuku", "kortopi", "pairo"};
@@ -26,6 +26,8 @@ final class BodyCheck {
     private static final String[] FOES = {"despierta_contigo", "perseguidor_nen", "tirador_nen", "veterano_mafia", "escudo_nen", "el_primero"};
     private static final String[] PLOTS = {"personaje#vesna", "personaje#abel", "personaje#hugo", "personaje#dalia", "personaje#osvaldo", "personaje#lazaro", "personaje#ala_huesped",
             "personaje#ala_mayor"};
+    /** Los instructores que llegaron después. Komonrra, aún con el cuerpo de todos. */
+    private static final String[] TEACHERS = {"machi", "kalluto", "melody", "nobunaga", "komonrra", "kuin_lila", "porporoncho_sharp", "quilate", "virsical", "ronoban", "sosta", "infernal"};
     private static final int ROW = 6;
     private static final List<AbstractNenNpc> HERE = new ArrayList<>();
 
@@ -34,6 +36,7 @@ final class BodyCheck {
     static void plan(Minecraft mc) {
         plan(mc, WHO, "serie");
         plan(mc, FOES, "gente-enemigos");
+        plan(mc, TEACHERS, "gente-instructores");
         plan(mc, PLOTS, "gente-trama");
     }
 

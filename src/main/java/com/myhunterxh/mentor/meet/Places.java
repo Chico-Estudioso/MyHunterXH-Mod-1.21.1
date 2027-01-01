@@ -40,8 +40,8 @@ final class Places {
     private static final int HALF = 8;
 
     /** El edificio en el que vive cada uno. Quien no sale aquí no para en ninguno. */
-    private static final Map<Teacher, Site> HOMES = Map.of(Teacher.BISCUIT, Site.DOJO, Teacher.HISOKA, Site.ARENA, Teacher.KORTOPI, Site.THRONE,
-            Teacher.SILVA, Site.KUKUROO, Teacher.MOREL, Site.FARO, Teacher.GING, Site.WIND_TOWER);
+    private static final Map<Teacher, Site> HOMES = Map.ofEntries(Map.entry(Teacher.BISCUIT, Site.DOJO), Map.entry(Teacher.HISOKA, Site.ARENA), Map.entry(Teacher.KORTOPI, Site.THRONE),
+            Map.entry(Teacher.SILVA, Site.KUKUROO), Map.entry(Teacher.MOREL, Site.FARO), Map.entry(Teacher.GING, Site.WIND_TOWER));
 
     private Places() {}
 

@@ -868,7 +868,7 @@ public final class NenConfig {
     // --- Las cuatro armas de Nen y los venenos ---
     public final ModConfigSpec.IntValue armBleedSeconds, armBleedStacks, armGuardWindow, armGuardWait, armCutLasts, armHookWait, armDisarmWait, armDisarmTicks, armFanTurns, armFanWait,
             venomHits, venomWait, venomSlow, venomBlind, venomHush;
-    public final ModConfigSpec.DoubleValue armBleedShare, armGuardBoss, armCutRange, armCutPower, armHookRange, armHookDamage, armHookPull, armDisarmWeak, armFanRange, armFanDamage, armFanPush, armFanFall,
+    public final ModConfigSpec.DoubleValue armBleedShare, armGuardBoss, armCutRange, armCutPower, armHookRange, armHookDamage, armHookPull, armDisarmWeak, armFanRange, armFanDamage, armFanPush, armFanFall, armDrillShu,
             venomLeech, venomLate, venomUsedTo;
 
     // --- Talismanes de Nen (bonus por tipo, escalado por afinidad) ---
@@ -1512,6 +1512,7 @@ public final class NenConfig {
         armFanRange = b.comment("Abanico: bloques a los que llega la rafaga").defineInRange("fan_range", 6.0, 1.0, 64.0);
         armFanDamage = b.comment("Abanico: dano de una rafaga entera").defineInRange("fan_damage", 3.0, 0.0, 1000.0);
         armFanPush = b.comment("Abanico: lo que empuja una rafaga entera").defineInRange("fan_push", 1.5, 0.0, 10.0);
+        armDrillShu = b.comment("Con lo que ensena Nobunaga: cuanto dura el Shu en una de las cuatro, en veces lo normal").defineInRange("drill_shu", 2.0, 1.0, 100.0);
         b.pop();
 
         b.comment("Los venenos con los que se impregna un arma. Ninguno quita vida").push("venoms");

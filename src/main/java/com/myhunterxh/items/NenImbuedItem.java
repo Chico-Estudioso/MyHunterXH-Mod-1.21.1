@@ -3,6 +3,7 @@ package com.myhunterxh.items;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.weapon.Drill;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.Item;
@@ -28,11 +29,11 @@ public class NenImbuedItem extends Item {
      * (no impregna si no hay suficiente). Devuelve true si tuvo exito.
      */
     public static boolean imbue(ItemStack stack, INenCapability cap, long gameTime) {
-        float cost = NenConfig.COMMON.imbueAuraCost.get().floatValue();
+        float cost = Drill.cost(cap, stack);
         if (!cap.isNenUnlocked() || !cap.isNenActivated()) return false;
         if (!cap.consumeAura(cost, false)) return false;
 
-        long expiry = gameTime + NenConfig.COMMON.imbueDurationTicks.get();
+        long expiry = gameTime + Drill.lasts(cap, stack);
         CompoundTag tag = currentTag(stack);
         tag.putString(TAG_TYPE, cap.getNenType().getSerialName());
         tag.putLong(TAG_EXPIRY, expiry);

@@ -457,6 +457,7 @@ public class HunterPhoneScreen extends PickScreen {
     /** Sus técnicas, seguidas; las que ya sabe, en verde. */
     private static Component teaches(INenCapability cap, Teacher t) {
         MutableComponent all = Component.empty();
+        if (t.umbrella().isBare()) return tr("contact.teaches", Component.translatable(t.umbrella().nameKey()).withStyle(cap.hasUnlockedUmbrella(t.umbrella().id()) ? ChatFormatting.GREEN : ChatFormatting.WHITE));
         for (HatsuUmbrellas.Node n : t.umbrella().nodes()) {
             HatsuTechnique tech = HatsuRegistry.get(n.techniqueId());
             if (tech == null) continue;

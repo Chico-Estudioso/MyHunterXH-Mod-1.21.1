@@ -206,6 +206,20 @@ public final class ModEntities {
     public static final Supplier<EntityType<MentorEntity>> GING = registerMentor(
             "ging", MentorRank.MAESTRO, NenType.SPECIALIST);
 
+    // Los doce que llegaron después
+    public static final Supplier<EntityType<MentorEntity>> MACHI = registerMentor("machi", MentorRank.AVANZADO, NenType.TRANSMUTER);
+    public static final Supplier<EntityType<MentorEntity>> KALLUTO = registerMentor("kalluto", MentorRank.AVANZADO, NenType.MANIPULATOR);
+    public static final Supplier<EntityType<MentorEntity>> MELODY = registerMentor("melody", MentorRank.MAESTRO, NenType.MANIPULATOR);
+    public static final Supplier<EntityType<MentorEntity>> NOBUNAGA = registerMentor("nobunaga", MentorRank.AVANZADO, NenType.ENHANCER);
+    public static final Supplier<EntityType<MentorEntity>> KOMONRRA = registerMentor("komonrra", MentorRank.AVANZADO, NenType.TRANSMUTER);
+    public static final Supplier<EntityType<MentorEntity>> KUIN_LILA = registerMentor("kuin_lila", MentorRank.AVANZADO, NenType.ENHANCER);
+    public static final Supplier<EntityType<MentorEntity>> PORPORONCHO_SHARP = registerMentor("porporoncho_sharp", MentorRank.AVANZADO, NenType.CONJURER);
+    public static final Supplier<EntityType<MentorEntity>> QUILATE = registerMentor("quilate", MentorRank.MAESTRO, NenType.CONJURER);
+    public static final Supplier<EntityType<MentorEntity>> VIRSICAL = registerMentor("virsical", MentorRank.AVANZADO, NenType.MANIPULATOR);
+    public static final Supplier<EntityType<MentorEntity>> RONOBAN = registerMentor("ronoban", MentorRank.AVANZADO, NenType.MANIPULATOR);
+    public static final Supplier<EntityType<MentorEntity>> SOSTA = registerMentor("sosta", MentorRank.AVANZADO, NenType.EMITTER);
+    public static final Supplier<EntityType<MentorEntity>> INFERNAL = registerMentor("infernal", MentorRank.MAESTRO, NenType.ENHANCER);
+
     public static MentorDef mentorDef(String name) {
         return MENTOR_DEFS.get(name);
     }
@@ -255,6 +269,19 @@ public final class ModEntities {
         COMBAT_PROFILES.put("neferpitou", new CombatProfile(2.3, 2.7, 2.30, 0.4, 0.55));  // ultra rapida
         COMBAT_PROFILES.put("morel",      new CombatProfile(2.2, 2.1, 1.10, 0.6, 0.70));
         COMBAT_PROFILES.put("ging",       new CombatProfile(2.4, 2.7, 1.85, 0.6, 0.70));  // todoterreno top
+        // Los doce que llegaron después
+        COMBAT_PROFILES.put("machi", new CombatProfile(1.3, 1.5, 1.35, 0.2, 0.85));
+        COMBAT_PROFILES.put("kalluto", new CombatProfile(1.1, 1.4, 1.45, 0.1, 0.8));
+        COMBAT_PROFILES.put("melody", new CombatProfile(1.2, 1.3, 1.05, 0.1, 0.9));
+        COMBAT_PROFILES.put("nobunaga", new CombatProfile(1.5, 2.1, 1.25, 0.3, 1.0));
+        COMBAT_PROFILES.put("komonrra", new CombatProfile(1.5, 1.6, 1.15, 0.3, 0.9));
+        COMBAT_PROFILES.put("kuin_lila", new CombatProfile(1.7, 2.0, 1.7, 0.3, 0.85));
+        COMBAT_PROFILES.put("porporoncho_sharp", new CombatProfile(1.2, 1.3, 1.1, 0.1, 0.9));
+        COMBAT_PROFILES.put("quilate", new CombatProfile(1.4, 1.7, 1.5, 0.2, 0.85));
+        COMBAT_PROFILES.put("virsical", new CombatProfile(1.5, 1.5, 1.1, 0.4, 0.95));
+        COMBAT_PROFILES.put("ronoban", new CombatProfile(1.4, 1.5, 1.05, 0.4, 0.95));
+        COMBAT_PROFILES.put("sosta", new CombatProfile(1.2, 1.4, 1.1, 0.1, 0.95));
+        COMBAT_PROFILES.put("infernal", new CombatProfile(2.2, 2.4, 1.15, 0.7, 0.9));
     }
 
     /** Perfil de combate hostil de un mentor (o {@link CombatProfile#DEFAULT} si no tiene). */

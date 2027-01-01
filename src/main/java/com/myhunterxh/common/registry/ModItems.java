@@ -478,6 +478,30 @@ public final class ModItems {
             ITEMS.registerItem("morel_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.MOREL, 0x2A2A2A, 0x9B30FF, props));
     public static final DeferredItem<SpawnEggItem> GING_SPAWN_EGG =
             ITEMS.registerItem("ging_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.GING, 0x4A6B2F, 0xFF69B4, props));
+    public static final DeferredItem<SpawnEggItem> MACHI_SPAWN_EGG =
+            ITEMS.registerItem("machi_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.MACHI, 0xD86A9A, 0x1E90FF, props));
+    public static final DeferredItem<SpawnEggItem> KALLUTO_SPAWN_EGG =
+            ITEMS.registerItem("kalluto_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.KALLUTO, 0x2A2038, 0x9B30FF, props));
+    public static final DeferredItem<SpawnEggItem> MELODY_SPAWN_EGG =
+            ITEMS.registerItem("melody_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.MELODY, 0xC9A46A, 0x9B30FF, props));
+    public static final DeferredItem<SpawnEggItem> NOBUNAGA_SPAWN_EGG =
+            ITEMS.registerItem("nobunaga_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.NOBUNAGA, 0x3A3A4E, 0xFFD700, props));
+    public static final DeferredItem<SpawnEggItem> KOMONRRA_SPAWN_EGG =
+            ITEMS.registerItem("komonrra_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.KOMONRRA, 0x1F3B24, 0x1E90FF, props));
+    public static final DeferredItem<SpawnEggItem> KUIN_LILA_SPAWN_EGG =
+            ITEMS.registerItem("kuin_lila_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.KUIN_LILA, 0x8E6BB8, 0xFFD700, props));
+    public static final DeferredItem<SpawnEggItem> PORPORONCHO_SHARP_SPAWN_EGG =
+            ITEMS.registerItem("porporoncho_sharp_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.PORPORONCHO_SHARP, 0x2E5A3A, 0x32CD32, props));
+    public static final DeferredItem<SpawnEggItem> QUILATE_SPAWN_EGG =
+            ITEMS.registerItem("quilate_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.QUILATE, 0xE8B82C, 0x32CD32, props));
+    public static final DeferredItem<SpawnEggItem> VIRSICAL_SPAWN_EGG =
+            ITEMS.registerItem("virsical_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.VIRSICAL, 0x6B4A2A, 0x9B30FF, props));
+    public static final DeferredItem<SpawnEggItem> RONOBAN_SPAWN_EGG =
+            ITEMS.registerItem("ronoban_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.RONOBAN, 0x8A8F98, 0x9B30FF, props));
+    public static final DeferredItem<SpawnEggItem> SOSTA_SPAWN_EGG =
+            ITEMS.registerItem("sosta_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.SOSTA, 0xB8C8C0, 0xFF2020, props));
+    public static final DeferredItem<SpawnEggItem> INFERNAL_SPAWN_EGG =
+            ITEMS.registerItem("infernal_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.INFERNAL, 0xC24A1E, 0xFFD700, props));
 
     // Spawn eggs de NPCs del mundo (para testing y modo creativo)
     public static final DeferredItem<SpawnEggItem> MERCADER_TEMATICO_EGG =
@@ -867,6 +891,18 @@ public final class ModItems {
                         output.accept(NEFERPITOU_SPAWN_EGG.get());
                         output.accept(MOREL_SPAWN_EGG.get());
                         output.accept(GING_SPAWN_EGG.get());
+                        output.accept(MACHI_SPAWN_EGG.get());
+                        output.accept(KALLUTO_SPAWN_EGG.get());
+                        output.accept(MELODY_SPAWN_EGG.get());
+                        output.accept(NOBUNAGA_SPAWN_EGG.get());
+                        output.accept(KOMONRRA_SPAWN_EGG.get());
+                        output.accept(KUIN_LILA_SPAWN_EGG.get());
+                        output.accept(PORPORONCHO_SHARP_SPAWN_EGG.get());
+                        output.accept(QUILATE_SPAWN_EGG.get());
+                        output.accept(VIRSICAL_SPAWN_EGG.get());
+                        output.accept(RONOBAN_SPAWN_EGG.get());
+                        output.accept(SOSTA_SPAWN_EGG.get());
+                        output.accept(INFERNAL_SPAWN_EGG.get());
                         // NPCs del mundo
                         output.accept(MERCADER_TEMATICO_EGG.get());
                         output.accept(MERCADO_NEGRO_EGG.get());

@@ -135,6 +135,7 @@ public final class StarTrials {
         Umbrella best = null;
         double top = 0;
         for (Umbrella u : HatsuUmbrellas.all()) {
+            if (u.nodes().size() < want) continue; // quien enseña una o dos no llegaría nunca
             double score = 0;
             for (Node n : u.nodes()) {
                 int ask = uses(n.techniqueId(), uses), have = practised(cap, n.techniqueId());
