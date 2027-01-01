@@ -528,6 +528,7 @@ final class PlotCheck {
             Plots.jump(p, Plot.CUENTA, Plot.CHAPTERS);
             Plots.rest(p, Plot.CUENTA);
             LaMismaCuenta.finished(NenCapabilityProvider.get(p));
+            Clinic.close(p);
             p.serverLevel().setDayTime(1_000);
             p.connection.teleport(spot.x, spot.y, spot.z - AHEAD, 0, 8);
         }));
@@ -589,6 +590,11 @@ final class PlotCheck {
                 StoryChoices.clear(p);
                 p.serverLevel().setDayTime(hour);
                 Plots.jump(p, plot, chapter);
+                if (plot == Plot.CAJA || plot == Plot.CUENTA) { // lo que solo pasa al empezar: quién está en las camas, y la llave de antes, fuera
+                    p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(48), e -> !(e instanceof CastEntity)).forEach(Mob::discard);
+                    plot.script.begin(p, plot.state(NenCapabilityProvider.get(p)), chapter);
+                    StoryDialogue.clear(p);
+                }
                 if (!p.blockPosition().closerThan(BlockPos.containing(spot), AHEAD + 6) || p.getZ() > spot.z - 1) p.connection.teleport(spot.x, spot.y, spot.z - AHEAD, 0, 8); // se ha quedado dentro de algo
                 if (!plot.state(NenCapabilityProvider.get(p)).is(beat)) Plots.go(p, plot, beat);
             });
