@@ -21,6 +21,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
@@ -36,6 +37,7 @@ final class HeldCheck {
     private static final List<Item> HELD = new ArrayList<>();
     private static final List<ItemStack> KEPT = new ArrayList<>();
     private static Vec3 home;
+    private static GameType mode = GameType.CREATIVE;
 
     private HeldCheck() {}
 
@@ -71,10 +73,11 @@ final class HeldCheck {
         });
         ClientCheck.then(6, () -> { ClientCheck.photo(mc, "objetos-marcos"); ClientCheck.server(p -> { gone(p); floor(p); }); });
         ClientCheck.then(20, () -> { ClientCheck.watch(mc, home, new double[] {0, 2.6, 0.6}, new double[] {0, 0.2, 3.6}); });
-        ClientCheck.then(4, () -> { ClientCheck.photo(mc, "objetos-suelo"); ClientCheck.server(p -> { gone(p); for (int i = 0; i < Math.min(27, HELD.size()); i++) p.getInventory().setItem(9 + i, new ItemStack(HELD.get(i))); }); });
+        // En creativo se abriría por otra pestaña.
+        ClientCheck.then(4, () -> { ClientCheck.photo(mc, "objetos-suelo"); ClientCheck.server(p -> { gone(p); mode = p.gameMode.getGameModeForPlayer(); p.setGameMode(GameType.SURVIVAL); for (int i = 0; i < Math.min(27, HELD.size()); i++) p.getInventory().setItem(9 + i, new ItemStack(HELD.get(i))); }); });
         ClientCheck.then(10, () -> { ClientCheck.inside(mc); mc.setScreen(new InventoryScreen(mc.player)); });
         ClientCheck.then(6, () -> { ClientCheck.photo(mc, "objetos-inventario"); mc.setScreen(null); });
-        ClientCheck.then(1, () -> ClientCheck.server(p -> { for (int i = 0; i < KEPT.size(); i++) p.getInventory().setItem(i, KEPT.get(i)); }));
+        ClientCheck.then(1, () -> ClientCheck.server(p -> { p.setGameMode(mode); for (int i = 0; i < KEPT.size(); i++) p.getInventory().setItem(i, KEPT.get(i)); }));
     }
 
     /** Los del mod que en la mano no son lo mismo que en el inventario, y que no les falte ni una cara. */

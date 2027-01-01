@@ -18,7 +18,7 @@ import static com.myhunterxh.hunt.PartKind.SHELL;
 import static com.myhunterxh.hunt.PartKind.SILK;
 
 /**
- * Las seis bestias alfa de Pórpora, una por zona. Mientras no tengan modelo propio se ven como un animal de Minecraft
+ * Las seis bestias alfa de Pórpora, una por zona. Su modelo, en {@link AlphaForm}; con {@code visuals_3d} apagado se ven como un animal de Minecraft
  * agrandado ({@code look}, {@code scale}).
  *
  * @see AlphaEntity
