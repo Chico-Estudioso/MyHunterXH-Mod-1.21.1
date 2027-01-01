@@ -203,6 +203,7 @@ def zone(cube, face, p):
 
     zones, medidas en el modelo y no en el cubo, y manda la última que toque. rough: lo roto del borde, en unidades; sin él, limpio:
         {"paint": "pale", "under": [[z, y], …]}                      por debajo de esa línea, que va de delante atrás
+        {"paint": "lining", "lining": true}                          el forro de un ala o de una capa: la cara que mira hacia dentro o hacia abajo
         {"paint": "pale", "oval": [z, y, largo, alto, grados]}       un óvalo en los costados; con grados, sube hacia atrás. above: también por arriba, mirando solo lo que se aleja en z y en x
     """
     o, a = cube.get("origin") or [0, 0, 0], math.radians((cube.get("rot") or [0, 0, 0])[0])
@@ -211,7 +212,10 @@ def zone(cube, face, p):
     y, z = o[1] + dy * math.cos(a) - dz * math.sin(a), o[2] + dy * math.sin(a) + dz * math.cos(a)
     rough, found = cube["opt"].get("rough", 0) * (noise("borde", int((z + 200) * 0.8), int((y + 200) * 0.8)) - 0.5), None
     for spot in cube["opt"]["zones"]:
-        if "under" in spot:
+        if "lining" in spot:
+            mid = [cube["from"][k] + cube["size"][k] / 2 for k in range(3)]
+            inside = {"up": False, "down": True, "east": mid[0] < 0, "west": mid[0] > 0, "north": mid[2] > 0, "south": mid[2] < 0}[face]
+        elif "under" in spot:
             line = spot["under"]
             k = next((i for i in range(1, len(line)) if z <= line[i][0]), len(line) - 1)
             (z0, y0), (z1, y1) = line[k - 1], line[k]
@@ -448,10 +452,10 @@ def tone(cube, face, p, s, t):
         if axis == 0:
             v += 0.10 * (p[1] / h - 0.5)
     elif mat == "skin":  # piel de ala: apagada, con venas que salen del hueso y se abren, y el borde de atrás más claro
-        along, side = p[2] / d, p[0]
-        vein = abs((side + 1.1 * math.sin(p[2] * 0.35 + noise(name) * 6) - p[2] * 0.16) % 3.2 - 1.6)
+        along, side = (1 - p[1] / h, p[2] if axis == 0 else p[0]) if opt.get("hangs") else (p[2] / d, p[0])  # hangs: la piel plegada, que cuelga del hombro
+        vein = abs((side + 1.1 * math.sin(p[2] * 0.35 + noise(name) * 6) - (h - p[1] if opt.get("hangs") else p[2]) * 0.16) % 3.2 - 1.6)
         v = 0.50 + opt.get("shade", 0.0) + LIGHT[face] * 0.5 + 0.12 * along + (0.13 if vein < 0.32 else 0.0) - (0.14 * (1 - along / 0.18) if along < 0.18 else 0.0)
-        if d - p[2] < 0.5:
+        if (p[1] if opt.get("hangs") else d - p[2]) < 0.5:
             v += 0.12
     elif mat == "bone":  # hueso viejo: vetas a lo largo, alguna grieta oscura y las puntas gastadas y claras
         long = max(range(3), key=lambda a: size[a])

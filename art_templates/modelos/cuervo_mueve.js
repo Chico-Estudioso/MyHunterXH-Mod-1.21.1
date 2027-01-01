@@ -7,7 +7,7 @@
 //
 // hop avanza GAIT.hop bloques por vuelta, con el pájaro dibujado a la mitad. A otro paso, se acelera o se frena la animación y los pies no patinan.
 'use strict';
-const { wave } = require('./taller'), { both, keys, fan, ramp } = require('./gestos'), { at, thin } = require('./patas'), { wings } = require('./cuervo');
+const { wave } = require('./taller'), { both, keys, ramp, wing } = require('./gestos'), { at, thin } = require('./patas'), { wings } = require('./cuervo');
 const R = v => Math.round(v * 100) / 100, DEG = 180 / Math.PI;
 const GAIT = { hop: 1.73 };
 
@@ -82,10 +82,6 @@ module.exports = m => {
     const W = (arm, mid, tip, open) => ({ arm, mid, tip, open });
     const GLIDE = W([-3, 5, 11], [0, 3, -4], [0, 4, 9], 1.04), HIGH = W([-10, -14, 58], [0, 10, 6], [0, 8, 10], 0.9), LOW = W([10, -10, -36], [0, 2, -10], [0, -2, -14], 1.08), FOLD = W([4, 22, 20], [0, -18, -46], [0, -14, -30], 0.45);
     const BRAKE = W([-34, -20, 34], [0, 8, 4], [0, 8, 10], 1.1), SHUT = W([20, -62, -14], [0, -10, -28], [0, -46, -12], 0.1);
-    const wing = (L, list, lag = 0.02) => {
-        const late = (t, d) => t === 0 || t === L ? t : R(Math.min(L - 0.01, t + d)), col = (p, d) => ({ rotation: list.map(([t, w, e]) => [late(t, d), w[p], e]) });
-        return both({ right_wing: col('arm', 0), right_wing_mid: col('mid', lag), right_wing_tip: col('tip', lag * 2), ...fan(list.map(([t, w, e]) => [late(t, lag * 2), w.open, e])) });
-    };
     const spread = (...l) => both(Object.fromEntries([1, 2, 3].map(i => [`right_tail_${i}`, { rotation: keys(...l.map(([t, k, e]) => [t, 0, 7 * i * k, 0, e])) }])));
 
     {   // Un aletazo hondo por vuelta: baja deprisa y abierta, sube doblada por la muñeca. El cuerpo sube cuando el ala baja, y la cabeza se queda quieta

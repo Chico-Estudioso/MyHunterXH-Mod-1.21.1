@@ -142,12 +142,18 @@
         hidden.forEach(o => { o.visible = true; });
         if (outline !== null) Canvas.outlines.visible = outline;
     };
-    // over: otra que se ve a la vez, debajo. Para un gesto que solo mueve una parte del cuerpo, como graznar.
+    // over: otra que se ve a la vez, debajo. Para un gesto que solo mueve una parte del cuerpo, como graznar. En el juego, lo que mueve el gesto deja de moverlo la otra; aquí se sumarían,
+    // así que a la otra se le callan esos huesos.
     T.pose = (name, t, over) => {
+        Animation.all.forEach(a => Object.values(a.animators).forEach(b => { for (const k in b.muted || {}) b.muted[k] = false; }));
         if (!name) { Modes.options.edit.select(); return; }
         if (!Modes.animate) Modes.options.animate.select();
         Animation.all.find(a => a.name === name).select();
         Animation.all.forEach(a => { a.playing = a.name === name || a.name === over; });
+        if (over) for (const [id, b] of Object.entries(Animation.all.find(a => a.name === name).animators)) {
+            const under = Animation.all.find(a => a.name === over).animators[id];
+            if (under && under.muted) for (const k of ['rotation', 'position', 'scale']) if ((b[k] || []).length) under.muted[k] = true;
+        }
         Timeline.setTime(t);
         Animator.preview();
     };
@@ -169,22 +175,23 @@
         if (face) [0, 40, 90, 160].forEach((turn, i) => T.shot(`${dir}b${i}.png`, turn, 4, face[0], face[1], 480, 480));
         return dir;
     };
-    // Un vídeo: cada animación entera a 14 fotogramas por segundo, una detrás de otra. list: ['idle', ['wind_x', 'hit_x'], …]. Lo juntan «mirar.py video» y «mirar.py momentos»
+    // Un vídeo: cada animación entera a 14 fotogramas por segundo, una detrás de otra. list: ['idle', ['wind_x', 'hit_x'], 'caw+fly', …]. Lo juntan «mirar.py video» y «mirar.py momentos»
     T.clip = (list, turn, tilt, at, size, w = 620, h = 560, from = 0) => {
         const dir = OUT + 'video/', saved = from ? JSON.parse(fs.readFileSync(dir + 'clip.json', 'utf8')).slice(0, from) : (empty(dir), []);
-        for (const name of list.flat()) {
+        for (const entry of list.flat()) { // 'echo+fly': un gesto de una sola parte, visto encima de otro
+            const [name, over] = entry.split('+');
             const a = Animation.all.find(x => x.name === name), n = Math.max(1, Math.round(a.length * 14));
-            for (let i = 0; i < n; i++) { T.pose(name, i / 14); T.shot(`${dir}${String(saved.length).padStart(4, '0')}.png`, turn, tilt, at, size, w, h); saved.push([name, i / 14]); }
+            for (let i = 0; i < n; i++) { T.pose(name, i / 14, over); T.shot(`${dir}${String(saved.length).padStart(4, '0')}.png`, turn, tilt, at, size, w, h); saved.push([name, i / 14]); }
         }
         fs.writeFileSync(dir + 'clip.json', JSON.stringify(saved));
         return saved.length; // lo que hay que pasar en from para seguir
     };
 
-    // Momentos sueltos, para mirar posturas mientras se hacen: [['idle', 0], ['claws', 0.25], …]. Los junta «mirar.py momentos 1»
+    // Momentos sueltos, para mirar posturas mientras se hacen: [['idle', 0], ['claws', 0.25], ['caw', 0.2, 'fly'], …]. Los junta «mirar.py momentos 1»
     T.few = (list, turn, tilt, at, size, w = 640, h = 480) => {
         const dir = empty(OUT + 'video/');
-        list.forEach(([name, t], i) => { T.pose(name, t); T.shot(`${dir}${String(i).padStart(4, '0')}.png`, turn, tilt, at, size, w, h); });
-        fs.writeFileSync(dir + 'clip.json', JSON.stringify(list));
+        list.forEach(([name, t, over], i) => { T.pose(name, t, over); T.shot(`${dir}${String(i).padStart(4, '0')}.png`, turn, tilt, at, size, w, h); });
+        fs.writeFileSync(dir + 'clip.json', JSON.stringify(list.map(x => x.slice(0, 2))));
         return list.length;
     };
 
