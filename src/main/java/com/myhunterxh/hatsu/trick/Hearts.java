@@ -142,11 +142,13 @@ public final class Hearts {
         Tricks.sound(p, "entity.warden.heartbeat", 1.2F, 0.5F);
     }
 
+    /** En un duelo, el Examen, el Coliseo o un entrenamiento, perder es perder: ahí no lo levanta ningún Hatsu. */
+    public static boolean mustFall(ServerPlayer p) { return Duels.isDueling(p) || ColiseumTravel.isInside(p) || HunterExam.get().isInExam(p.getUUID()) || Sparring.isSparring(p); }
+
     /** Va a morir: si puede, se gasta un corazón y se levanta. True si se ha salvado. */
     static boolean save(ServerPlayer p, DamageSource source) {
         TrickState state = NenCapabilityProvider.get(p).tricks();
-        if (state.worn() == null || state.lifeWait() > 0 || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)
-                || Duels.isDueling(p) || ColiseumTravel.isInside(p) || HunterExam.get().isInExam(p.getUUID()) || Sparring.isSparring(p)) return false;
+        if (state.worn() == null || state.lifeWait() > 0 || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || mustFall(p)) return false;
         Heart heart = state.worn();
         spend(p, state);
         state.setLifeWait(cfg().trickHeartWait.get());

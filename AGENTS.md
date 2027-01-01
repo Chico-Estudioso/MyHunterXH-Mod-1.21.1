@@ -241,6 +241,10 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     pasar por un golpe pregunta a `Minds.slips` si se ha quitado. Un ataque de jefe que no vaya a por nadie lleva `.aside()`. Mirar las líneas `COSTUMBRE` y `REFLEJOS` y las fotos `rival-*` y `gui-comparar` de la CI. Para probar: `/hxh costumbre <cuál>`.
 84. **Documentos archivados** ([`docs/archivados/`](docs/archivados/README.md)): en `docs/` solo queda lo que se está tocando o espera al autor. Lo acabado va en `archivados/`: **se saca cuando haya algo de lo suyo sin resolver y se vuelve a meter al acabar**, en el mismo PR. Nunca a mano:
     `python3 art_templates/documentos/archivar.py sacar <documento>`, o `meter`, que arregla los enlaces. Después de tocar documentos o de juntar una rama, `python3 art_templates/documentos/enlaces.py` dice los rotos, y con `arreglar` pone bien los que apunten a la otra carpeta.
+85. **Hatsus que dejan algo en marcha** ([`docs/HATSUS-NUEVOS.md`](docs/HATSUS-NUEVOS.md)): **lo que uno construye o inunda** se pone con `hatsu/matter/Loan`, nunca con `setBlock`: sabe dónde no se puede y lo recoge aunque la partida se corte. **Lo que deja en la mano**, con `items/Lent.of`.
+    El que sigue y recibe órdenes con la misma tecla hereda de `hatsu/trick/Ongoing`, y lo que invoca un rato es un `Script` de `ConjuredEntity`. **Lo que no es suyo y tiene que volver** (un objeto, una criatura) se guarda en los datos del jugador, nunca en quien lo lleva. Lo que se elige agachado es una entrada en
+    `hatsu/matter/Shape`. Los nodos son de `hatsu/strike/AuraNodes`, y algo a compás, de `Rhythm`. **Lo que deje a alguien sin Nen mucho rato** pregunta antes a `EightNodes.isSpared`, y lo que lo levante al morir, a `Hearts.mustFall`. El que sale en un latido o con un elemento prestado: `hatsu/inner/Pulse` y `Lord`.
+    Uno sin instructor va en `waiting(…)`, en `HatsuSheets`. La lámina de iconos para un documento, `art_templates/hatsu_icons/lamina.py`.
 
 ## Estado del proyecto (traspaso de sesión)
 

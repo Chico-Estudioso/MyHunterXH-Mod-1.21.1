@@ -23,7 +23,15 @@ public enum Shape {
     PATH("scale_model", Items.DIRT_PATH),
     STAIRS("scale_model", Items.BAMBOO_STAIRS),
     TOWER("scale_model", Items.LIGHTNING_ROD),
-    REFUGE("scale_model", Items.BAMBOO_DOOR);
+    REFUGE("scale_model", Items.BAMBOO_DOOR),
+
+    FIRE("element_lord", Items.BLAZE_POWDER),
+    WATER("element_lord", Items.WATER_BUCKET),
+    ICE("element_lord", Items.BLUE_ICE),
+    BOLT("element_lord", Items.LIGHTNING_ROD),
+    EARTH("element_lord", Items.ROOTED_DIRT),
+    WIND("element_lord", Items.WIND_CHARGE),
+    VENOM("element_lord", Items.SPIDER_EYE);
 
     /** El Hatsu que la sabe hacer. */
     public final String technique;

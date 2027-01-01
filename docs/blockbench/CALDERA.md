@@ -1,6 +1,6 @@
 # La máquina de la Caldera apagada
 
-Es el paso 4 de [La Caldera](../DISENO-LA-CALDERA.md#la-apagada-por-dentro): lo que sigue andando solo por la fábrica vacía. **Solo está el modelo.** No sale en el juego, y espera el visto bueno del autor 🟨.
+Es el paso 4 de [La Caldera](../DISENO-LA-CALDERA.md#la-apagada-por-dentro): lo que sigue andando solo por la fábrica vacía. **El modelo está acabado**, y para el autor también. No hay que volver a encargarlo: falta ponerla en el juego.
 
 ![La máquina desde los cuatro lados, junto a un jugador, y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-caldera-vigia-body.png)
 

@@ -53,7 +53,7 @@ public final class MatterTests {
     private static final String FLOOR = "test_floor";
 
     /** Quien los lanza, en medio del suelo de la prueba. */
-    private record Spot(GameTestHelper helper, ServerPlayer p, INenCapability cap, ServerLevel level, Vec3 home) {
+    record Spot(GameTestHelper helper, ServerPlayer p, INenCapability cap, ServerLevel level, Vec3 home) {
 
         static Spot of(GameTestHelper helper) {
             ServerPlayer p = HatsuTests.player(helper);

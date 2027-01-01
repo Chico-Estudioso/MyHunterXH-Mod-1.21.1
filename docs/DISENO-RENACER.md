@@ -40,9 +40,9 @@
 | **Mano ladrona** | [La hoja de la mano](DISENO-BLOQUE-GRANDE.md#7--los-linajes), de los Lucilfer |
 | **Sangre de asesino** | [Manos de asesino](DISENO-BLOQUE-GRANDE.md#7--los-linajes), de los Zoldyck |
 | **Devorador** | El Hatsu [Cinco corazones](DISENO-BLOQUE-GRANDE.md#2--veinticuatro-hatsus) |
-| **Señor del elemento** | Un Hatsu que se aprende. 🟨 Especialista, Avanzado |
-| **Pulso perfecto** | Un Hatsu que se aprende. 🟨 Potenciador |
-| **Hilo de vida** | Un Hatsu que se aprende. 🟨 Emisor |
+| **Señor del elemento** | Un [Hatsu que se aprende](HATSUS-NUEVOS.md#especialista), hecho. 🟨 Especialista, Avanzado |
+| **Pulso perfecto** | Un [Hatsu que se aprende](HATSUS-NUEVOS.md#potenciador), hecho. 🟨 Potenciador, Avanzado |
+| **Hilo de vida** | Un [Hatsu que se aprende](HATSUS-NUEVOS.md#emisor), hecho. 🟨 Emisor, Maestro |
 
 🟦 **La tecla J queda libre.** Solo la usará la fusión con una bestia, que aún no se ofrece.
 

@@ -74,7 +74,7 @@ Decide cinco cosas y enséñaselas al autor:
 | 6 | Cómo se ve | `client/hatsu/<Nombre>Fx.java` y su línea en `client/hatsu/Looks.java`. Al ponerlo se quita `.undrawn()` de su ficha | `ServerSmokeTests.hatsuLooksMatch`, si no dicen lo mismo |
 | 7 | La ficha y el ensayo de su dibujo | `art_templates/hatsus/hatsus.json` | `python3 art_templates/hatsus/ficha.py`, a mano |
 | 8 | Sus fotos | `client/dev/ClientCheck.java`, una línea `look(…)` | **Nadie** |
-| 9 | Los papeles | Su fila en `HATSU_MECHANICS.md`, `CHANGELOG.md` y [`SEGUIMIENTO.md`](SEGUIMIENTO.md) | **Nadie** |
+| 9 | Los papeles | Una lámina con los iconos, `hatsu_icons/lamina.py`. Su fila en `HATSU_MECHANICS.md`, `CHANGELOG.md` y [`SEGUIMIENTO.md`](SEGUIMIENTO.md) | **Nadie** |
 
 **Sale solo:** equiparlo, la barra, el árbol, su página del Libro, las mejoras de la rama y la voz al lanzarlo (va por el tipo).
 

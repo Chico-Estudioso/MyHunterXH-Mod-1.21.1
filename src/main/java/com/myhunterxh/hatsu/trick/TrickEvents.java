@@ -1,6 +1,7 @@
 package com.myhunterxh.hatsu.trick;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.hatsu.inner.LifeThread;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import net.minecraft.server.level.ServerPlayer;
@@ -65,7 +66,10 @@ public final class TrickEvents {
 
     /** Después de quien tenga algo mejor que decir: el Examen, un duelo, la historia. */
     @SubscribeEvent(priority = EventPriority.LOW)
-    public static void onDying(final LivingDeathEvent event) { if (event.getEntity() instanceof ServerPlayer p && Hearts.save(p, event.getSource())) event.setCanceled(true); }
+    public static void onDying(final LivingDeathEvent event) {
+        // El hilo primero: se ha echado a propósito y se acaba solo. El corazón espera.
+        if (LifeThread.catches(event.getEntity(), event.getSource()) || event.getEntity() instanceof ServerPlayer p && Hearts.save(p, event.getSource())) event.setCanceled(true);
+    }
 
     /** El último de la cola: ya no lo salva nadie. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -112,5 +116,6 @@ public final class TrickEvents {
         Mirages.clear();
         BloodRite.clear();
         Hearts.clear();
+        LifeThread.clear();
     }
 }

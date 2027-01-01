@@ -191,8 +191,7 @@ public final class PrincipianteHatsu {
                 LivingEntity worst = null;
                 float left = 1.0F;
                 for (LivingEntity e : p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(8.0),
-                        e -> e.isAlive() && !e.isSpectator() && (Aim.friend(p, e)
-                                || e instanceof Player && p.getLastHurtMob() != e && p.getLastHurtByMob() != e))) {
+                        e -> e.isAlive() && Aim.mends(p, e))) {
                     float share = e.getHealth() / e.getMaxHealth();
                     if (share < left) {
                         left = share;

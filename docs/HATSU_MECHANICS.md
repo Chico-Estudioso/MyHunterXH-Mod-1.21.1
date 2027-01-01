@@ -1,6 +1,6 @@
 # Sondeo de los Hatsus
 
-> Qué hace cada una de las 62 técnicas, si servía de algo y qué se ha cambiado. Sustituye a la lista de mejoras que había aquí.
+> Qué hace cada una de las 62 técnicas que se consiguen jugando, si servía de algo y qué se ha cambiado. Sustituye a la lista de mejoras que había aquí.
 > Cómo se ven no entra: se rehace con Blockbench. Eso sigue en `archivados/HATSU_DESIGN.md`.
 
 ## Resultado
@@ -128,6 +128,39 @@ nivel 40, en Ten, a puño y sin entrenar. Deja una línea `HATSU` por técnica.
 | Mano de Midas `nen_insight` | M | 39 | 20 s | 140 | 3,6 | ↻ | Volvía oro nueve bloques de terreno cada vez. Ahora baña en oro a un enemigo, o un solo bloque |
 
 Entre paréntesis, con la carga entera. Las que llevan **=** solo cambian en que ya no hieren a los tuyos ni atraviesan paredes.
+
+## Los veintiséis nuevos
+
+Qué hacen y cómo se les para, en [`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md). Todavía no los enseña nadie. **Sin medir:** el daño saldrá de sus líneas `HATSU`. El aura y la recarga son las de partida, antes de nivel y atributos.
+
+| Técnica | Tipo | | Aura | Recarga |
+|---|---|---|---|---|
+| Patada de remolino `whirl_kick` | Potenciador | P | 18 | 6 s |
+| Puños de brasa `ember_fists` | Potenciador | M | 40 | 24 s |
+| Ocho nodos `eight_nodes` | Potenciador | M | 30 el primero, 8 los demás | 30 s, y 5 más por nodo |
+| Pulso perfecto `perfect_pulse` | Potenciador | A | 30 | 60 s |
+| Puño de nodos `node_fist` | Transmutador | A | 24 | 6 s, o 3 en un nodo |
+| Sesenta y cuatro golpes `sixty_four` | Transmutador | M | 45 | 18 s |
+| Remolino `aura_whirl` | Transmutador | M | 36 | 16 s |
+| Telaraña `aura_web` | Transmutador | A | 24 | 7 s |
+| Espinas `bone_thorns` | Transmutador | A | 26 | 8 s |
+| Bisturí de aura `aura_scalpel` | Emisor | A | 28 | 10 s |
+| Hilo de vida `life_thread` | Emisor | M | 55 | 60 s, o 3 min si sujeta a alguien |
+| Oro de araña `spider_gold` | Conjurador | M | 45 | 20 s |
+| Maqueta `scale_model` | Conjurador | A | 30 | 15 s |
+| Ramas `branches` | Conjurador | A | 30 | 12 s |
+| Campo de niebla `mist_field` | Conjurador | A | 34 | 25 s |
+| Mar abierto `open_sea` | Conjurador | M | 60; cada ola, 14 | 40 s desde que se acaba |
+| Tinta viva `living_ink` | Conjurador | A | 30 | 12 s |
+| Topo `mole` | Manipulador | P | 18 | 8 s |
+| Polvo de hierro `iron_dust` | Manipulador | A | 28 | 9 s |
+| Papel `paper_folding` | Manipulador | A | 25 | 10 s |
+| Espejismos `mirages` | Manipulador | A | 32 | 16 s |
+| Flauta de las tres bestias `three_beast_flute` | Manipulador | M | 70 | 60 s desde que se acaba |
+| Dos en uno `two_in_one` | Especialista | A | 40 | 25 s desde que sales |
+| Ritual de sangre `blood_rite` | Especialista | M | 60 | 60 s desde que se acaba |
+| Cinco corazones `five_hearts` | Especialista | M | 50 | 15 s |
+| Señor del elemento `element_lord` | Especialista | A | 36 | 45 s |
 
 ## Por comprobar jugando
 

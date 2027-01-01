@@ -9,6 +9,7 @@ import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.NenControl;
 import com.myhunterxh.hatsu.custom.CustomEffect;
 import com.myhunterxh.hatsu.custom.CustomHatsuTechnique;
+import com.myhunterxh.hatsu.inner.Lord;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -59,6 +60,7 @@ public final class Elements {
     public static @Nullable Element of(String technique, @Nullable INenCapability cap) {
         HatsuSheets.Sheet sheet = HatsuSheets.get(technique);
         if (sheet == null) return null;
+        if (technique.equals(Lord.ID)) return cap == null ? null : Element.of(Lord.chosen(cap));
         return sheet.hasOwnElement() ? cap == null ? null : Element.of(cap.getElementAffinity()) : sheet.element();
     }
 

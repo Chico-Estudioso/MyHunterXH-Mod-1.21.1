@@ -32,6 +32,16 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.147.0] — 2027-01-01 — Veintiséis Hatsus nuevos (#NUEVO)
+
+- **Con el cuerpo:** Patada de remolino, Puños de brasa, Ocho nodos, Puño de nodos, Sesenta y cuatro golpes, Remolino, Bisturí de aura y Topo.
+- **Que construyen y cambian el sitio:** Telaraña, Espinas, Oro de araña, Maqueta, Ramas, Campo de niebla, Mar abierto y Polvo de hierro.
+- **Que engañan, invocan o piden un precio:** Tinta viva, Papel, Espejismos, Flauta de las tres bestias, Dos en uno, Ritual de sangre y Cinco corazones.
+- **Que antes eran habilidades natas:** Señor del elemento, Pulso perfecto e Hilo de vida.
+- **Varios saben hacer más de una cosa.** Agáchate y lánzalo para elegir. En Tinta viva dibujas tu propia criatura.
+- **El Arma con voluntad,** una espada que se come tu aura hasta que te acepta.
+- **Todavía no se consiguen jugando:** les falta quien los enseñe, y su aspecto. Para probarlos: `/hxh hatsu learn <id>`. Qué hace cada uno, en [`HATSUS-NUEVOS.md`](docs/HATSUS-NUEVOS.md).
+
 ## [0.146.0] — 2027-01-01 — Recordar o abrirse (#NUEVO)
 
 - **Renacer ya no da una habilidad nata.** Cada vez eliges una de dos cosas, y es para siempre:
@@ -39,7 +49,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
   - **Abrirte** a uno de los dos tipos vecinos del tuyo. Sus Hatsus te cuestan como los de tu tipo.
 - **Nada de esto pega más fuerte.**
 - **Si ya habías renacido,** tienes pendientes tantas elecciones como veces lo hayas hecho. Están en la Tarjeta.
-- Se van las siete habilidades natas, con sus juramentos y su tecla. Devorador vuelve como Hatsu, y las demás irán volviendo como Hatsus o con los linajes.
+- Se van las siete habilidades natas, con sus juramentos y su tecla. Cuatro vuelven como Hatsus, y las otras tres, con los linajes.
 - Para probar: `/hxh recordar`.
 
 ## [0.145.0] — 2027-01-01 — Lo que dicen los caníbales (#366)

@@ -66,6 +66,9 @@ public final class NenClientModEvents {
         // La serie a compás de Sesenta y cuatro golpes, en el mismo sitio: nunca van los dos a la vez.
         event.registerAbove(MyHunterXH.id("clash"),
                 MyHunterXH.id("series"), new com.myhunterxh.client.nodes.SeriesOverlay());
+        // Los latidos de Pulso perfecto, también en la mira: por debajo de las dos.
+        event.registerBelow(MyHunterXH.id("clash"),
+                MyHunterXH.id("pulse"), new com.myhunterxh.client.hud.PulseOverlay());
         // Quien te habla en la historia. El choque va por encima.
         event.registerAbove(VanillaGuiLayers.CHAT,
                 MyHunterXH.id("speech"), new com.myhunterxh.client.speech.SpeechOverlay());

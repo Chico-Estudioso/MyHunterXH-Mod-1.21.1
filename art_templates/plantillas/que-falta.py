@@ -195,7 +195,9 @@ def hatsu(who):
     ready = bool(sheet) and "undrawn" not in sheet
     has(fx and (JAVA / f"client/hatsu/{fx}.java").is_file(), "Aspecto", f"client/hatsu/{fx}.java", "sin su clase Fx y su línea en client/hatsu/Looks.java: no se ve", "ServerSmokeTests.hatsuLooksMatch, solo si está a medias")
     has(ready, "Aspecto, servidor", "lo dice su ficha", "su ficha dice undrawn(): quítalo al ponerlo en Looks", "ServerSmokeTests.hatsuLooksMatch, solo si está a medias")
-    tells = re.search(r"HatsuLook\.blow\(|\.drawn(As|With|Among)\(", code)
+    # Los que dejan algo en marcha avisan desde su propia clase, la que lleva su ID.
+    own = "".join(t for t in (read(f) for f in sorted((JAVA / "hatsu").glob("*/*.java"))) if re.search(rf'\bID = "{who}"', t))
+    tells = re.search(r"HatsuLook\.blow\(|\.drawn(As|With|Among)\(", code + own)
     has(tells, "Aviso del golpe", "la técnica avisa a quien la dibuja", "no llama a HatsuLook.blow(p, id())…send() ni a drawnAs: el golpe no se dibuja")
     if t["how"] == "mantenido" and tells and not re.search(r"\.(pulse|touch)\(\)", code):
         add(NO, "Aviso del golpe", "se mantiene y no manda .pulse(): su dibujo se apaga al segundo y medio")

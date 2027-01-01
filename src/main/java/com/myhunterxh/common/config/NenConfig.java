@@ -849,6 +849,8 @@ public final class NenConfig {
     // --- Los Hatsus que enganan, invocan o piden un precio, y el Arma con voluntad ---
     public final ModConfigSpec.IntValue trickInkTicks, trickInkFlight, trickPaperSenses, trickMirageTicks, trickFluteTicks, trickHostTicks,
             trickRiteSample, trickRiteTicks, trickHeartLevel, trickHeartHook, trickHeartWait, trickBladeFood, trickBladeHunger;
+    public final ModConfigSpec.DoubleValue pulseBonus, threadReach, threadHeal, threadLife, lordReach, lordBurst;
+    public final ModConfigSpec.IntValue pulseTicks, pulseEvery, pulseMargin, threadTicks, threadSpent, lordTicks, lordMark;
     public final ModConfigSpec.DoubleValue trickInkTiger, trickInkSense, trickInkSketch, trickPaperBurst, trickPaperVenom, trickPaperEar,
             trickMirageRadius, trickFluteSpecial, trickFluteBite, trickFluteHealth, trickFluteHealthLevel, trickHostShare, trickHostPrice,
             trickRiteCut, trickRitePower, trickRiteMost, trickRiteBoss, trickHeartLife, trickBladeBite, trickBladeDrain, trickBladeShare;
@@ -1461,6 +1463,22 @@ public final class NenConfig {
         trickBladeDrain = b.comment("Arma con voluntad: aura que le come al rival en cada golpe").defineInRange("blade_drain", 8.0, 0.0, 1000.0);
         trickBladeShare = b.comment("Arma con voluntad: parte de lo que come que te da a ti").defineInRange("blade_share", 0.5, 0.0, 1.0);
         trickBladeHunger = b.comment("Arma con voluntad: ticks sin comer hasta que vuelve a morderte").defineInRange("blade_hunger_ticks", 12000, 20, 7200000);
+        b.pop();
+
+        b.comment("Los tres Hatsus que antes eran habilidades natas").push("hatsu_inner");
+        pulseTicks = b.comment("Pulso perfecto: ticks que se ven los latidos").defineInRange("pulse_ticks", 240, 20, 72000);
+        pulseEvery = b.comment("Pulso perfecto: ticks entre dos latidos").defineInRange("pulse_every_ticks", 40, 10, 400);
+        pulseMargin = b.comment("Pulso perfecto: ticks que se perdonan antes y despues de cada uno").defineInRange("pulse_margin_ticks", 3, 0, 20);
+        pulseBonus = b.comment("Pulso perfecto: lo que pega de mas el Hatsu que sale en un latido, en partes").defineInRange("pulse_bonus", 0.15, 0.0, 10.0);
+        threadReach = b.comment("Hilo de vida: bloques a los que llega").defineInRange("thread_reach", 8.0, 1.0, 64.0);
+        threadHeal = b.comment("Hilo de vida: parte de la vida maxima que cura al coser").defineInRange("thread_heal", 0.2, 0.0, 1.0);
+        threadTicks = b.comment("Hilo de vida: ticks que siguen atados").defineInRange("thread_ticks", 200, 1, 72000);
+        threadLife = b.comment("Hilo de vida: parte de la vida maxima con la que se queda quien iba a morir").defineInRange("thread_life", 0.25, 0.01, 1.0);
+        threadSpent = b.comment("Hilo de vida: ticks de recarga si ha sujetado a alguien").defineInRange("thread_spent_ticks", 3600, 0, 720000);
+        lordReach = b.comment("Senor del elemento: radio del estallido").defineInRange("lord_reach", 5.0, 0.5, 32.0);
+        lordBurst = b.comment("Senor del elemento: dano base del estallido").defineInRange("lord_burst", 6.0, 0.0, 1000.0);
+        lordTicks = b.comment("Senor del elemento: ticks que tus Hatsus llevan el elemento").defineInRange("lord_ticks", 240, 1, 72000);
+        lordMark = b.comment("Senor del elemento: ticks que pesa la tierra. El rayo para la cuarta parte").defineInRange("lord_mark_ticks", 60, 0, 72000);
         b.pop();
 
         b.push("mau");

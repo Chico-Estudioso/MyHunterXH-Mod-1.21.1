@@ -489,6 +489,10 @@ public final class HatsuTests {
             s.cap.tricks().hearts().clear();
             s.cap.tricks().addHeart(new Heart("entity.minecraft.husk", "big_bang_impact"));
         }, s -> s.hits(40));
+        // Los tres que antes eran habilidades natas. Lo que hacen con los demás Hatsus, en InnerTests.
+        trial("perfect_pulse", s -> s.selfHas("perfect_pulse"));
+        trial("life_thread", hurt, s -> s.check(s.healed >= s.p.getMaxHealth() * 0.15, "cura " + s.healed) + s.selfHas("life_thread"));
+        trial("element_lord", s -> s.hitsBoth(6) + s.selfHas("element_lord"));
         matter();
     }
 

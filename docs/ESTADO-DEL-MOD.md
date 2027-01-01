@@ -86,7 +86,7 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 
 ## 2. Hatsu ✅ (+ Creador ✅)
 
-- **62 técnicas** (`techniques/`: Principiante 11, Avanzado 13, Maestro 12, Extra 26) + **19 umbrellas** (árboles por mentor).
+- **62 técnicas** que se consiguen jugando, los doce de las razas y **26 nuevas sin instructor** ([`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md): `hatsu/strike/`, `hatsu/matter/`, `hatsu/trick/` y `hatsu/inner/`) + **19 umbrellas** (árboles por mentor).
 - Modelo string-id: `HatsuRegistry`/`HatsuTechnique` (modos INSTANT/CHARGE/CHANNELED/CAST_TIME), maestría (`HatsuMastery`: no se pierde al morir, más alcance a nivel 3 y gratis de vez en cuando a nivel 5), cooldowns, `HatsuCasting`, upgrades (`umbrella/`).
 - **Dos toques** (`TwoStep`): `bungee_pull`, `dowsing_chain`, `spore_cloud`. El jugador guarda la técnica preparada y a quién enganchó; `HatsuArmedPacket` avisa al HUD.
 - **Iconos** (`client/ui/HatsuIcons`): `textures/gui/hatsu/<id>.png`, con `type_<tipo>.png` de reserva para los Hatsus creados.
@@ -94,7 +94,7 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
   (cegados, confundidos y dominados). `AuraCrystal` es el Cristal; `items/ConjuredCopy`, las copias que se deshacen.
 - **Aspecto propio de cada Hatsu** ✅ (`client/hatsu/` y `client/render/hatsu/`, sin confirmar en juego): los sesenta y ocho, en seis lotes. El dibujo no sabe nada de Minecraft; `HatsuStage` lo pone en el mundo y `HatsuRenderer` lleva la cuenta de
   quién carga y a quién ha dado. El servidor avisa con la postura (`CastPosePacket.technique`) y con `HatsuHitPacket`, que sale de `hatsu/HatsuLook.blow`. Quien tiene `visuals_3d` apagado lo dice con `PlainLooksPacket` y recibe las chispas de antes. Lo que un Hatsu deja vivo (soldados, clon, doble y Cristal) lo dibuja su criatura, con `HatsuBodies`.
-- **`HatsuTests`** lanza las 62 en la CI y falla si alguna no hace lo que dice. Lo medido, en `HATSU_MECHANICS.md`.
+- **`HatsuTests`** los lanza todos en la CI y falla si alguna no hace lo que dice. Lo medido, en `HATSU_MECHANICS.md`.
 - **Primitivas de efecto**: `NenProjectile` (GeoEntity 3D), `NenBeam`, `NenChain`, `NenZone`, `NenControl`, `NenImpact`, `NenDash`, `HatsuImpact`, `NenFlavor`.
 - **Animaciones de carga** ✅ (sin confirmar en juego): `CastFocus` dice dónde junta la energía cada técnica (y cada Mau, con sus gestos rápidos) y
   `client/pose/` la anima. `CastPoses` guarda quién está en qué postura, `PlayerPoser` mueve el cuerpo (vía `PlayerModelMixin`),
@@ -283,7 +283,7 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
 - **El aura** 🔀: `client/aura/` la pinta en otro hilo y la pone alrededor de jugadores, enemigos y jefes; en primera persona, en los bordes y las manos. Lo que se sabe de cada uno lo cuenta `nen/system/AuraLook`. Doc: `archivados/DISENO-AURA.md`. La energía al
   cargar es `client/pose/EnergyRenderer`. Se quitan o se aligeran en **`visuals_3d`**.
 - **Objetos con cuerpo** 🔀: diecisiete objetos son un modelo 3D en la mano, en un marco y en el suelo, y su dibujo en el inventario. Solo recursos, sin código. Receta: `docs/blockbench/RECETA-OBJETOS.md`.
-- **El aspecto de los Hatsus** 🔨: 36 de 68. `client/hatsu/` tiene las piezas comunes y un dibujo por técnica; `client/render/hatsu/` los pone en el juego. Receta, niveles y orden: `docs/blockbench/RECETA-HATSUS.md`.
+- **El aspecto de los Hatsus** 🔨: 68 de los 68 que se consiguen jugando. Los 26 nuevos y los seis de las aldeas salen con partículas. `client/hatsu/` tiene las piezas comunes y un dibujo por técnica; `client/render/hatsu/` los pone en el juego. Receta, niveles y orden: `docs/blockbench/RECETA-HATSUS.md`.
 - **Red**: 67 paquetes. **Config** (`NenConfig`): regen, ren, xp, meditación, ko, combate, impacto, hatsu, talismán, teléfono, clan, beast, nen_items, ore_reveal, **visuals_3d**, etc.
 - **Balance nuevo en partidas viejas**: `BalanceUpdate` compara el archivo de configuración con los valores de fábrica con los que se escribió y
   sube los que nadie haya tocado. Cambiar un número en `NenConfig` basta: no hay que apuntarlo en ningún otro sitio.
@@ -293,7 +293,7 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
 ## Pendientes / placeholders conocidos (por sistema)
 
 - **Ciencia Quimera** — `AlchemyTableBlock` abre panel sin BlockEntity.
-- **Las antiguas habilidades natas** — Devorador ya es un Hatsu. Faltan otros tres (RE-2) y las tres de los linajes, con Emperor Time.
+- **Las antiguas habilidades natas** — cuatro ya son Hatsus. Faltan las tres de los linajes, con Emperor Time.
 - **Iconos** — ninguno en negro y rosa ni compartido por dos objetos. Los de los primeros meses se rehicieron en la 0.118.0 con `art_templates/items/`. Los provisionales, en `archivados/TEXTURAS-PENDIENTES.md`.
 - **Sonidos** — 29 propios: aura, posturas, voz de cada tipo, forma híbrida, examen y Copa (`ModSounds`, `art_templates/sounds/generar.py`). Lo demás usa sonidos de Minecraft: Hatsus sueltos, jefes, Maus y distritos.
 - **Criaturas 3D** — las 9 bestias (E3), sueltas y fundidas contigo. Las hizo Blockbench y las reparte `entity/BeastForm`. Se eligen desde la colección.

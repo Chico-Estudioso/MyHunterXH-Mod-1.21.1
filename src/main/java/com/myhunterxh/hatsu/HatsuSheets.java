@@ -152,6 +152,10 @@ public final class HatsuSheets {
                 is("two_in_one", BODY).alone().undrawn(),
                 is("blood_rite", GROUND).undrawn(),
                 is("five_hearts", PALM).wound(Wound.POINT).noClash().undrawn());
+        waiting( // dentro: los de InnerHatsu, que antes eran habilidades natas
+                is("perfect_pulse", MIND).alone().undrawn(),
+                is("life_thread", STRINGS).alone().undrawn(),
+                is("element_lord", BODY).ownElement().undrawn()); // el que elija: hatsu/inner/Lord
     }
 
     private static void teaches(String mentor, String id, String display, NenType type, MentorRank rank, Sheet... sheets) {

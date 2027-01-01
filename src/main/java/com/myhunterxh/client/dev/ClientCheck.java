@@ -275,6 +275,9 @@ import com.myhunterxh.client.robe.RobeLooks;
 import com.myhunterxh.client.screen.TaleMarkScreen;
 import com.myhunterxh.client.screen.TalePageScreen;
 import com.myhunterxh.client.screen.TaleVisionScreen;
+import com.myhunterxh.hatsu.inner.LifeThread;
+import com.myhunterxh.hatsu.inner.Lord;
+import com.myhunterxh.hatsu.inner.Pulse;
 import com.myhunterxh.nen.system.RivalSheets;
 import com.myhunterxh.network.OpenIslandMapPacket;
 import com.myhunterxh.network.OpenStoryChoicePacket;
@@ -1093,6 +1096,12 @@ public final class ClientCheck {
             s.fold(Pick.Figure.FROG, Pick.Use.VENOM);
             s.setMirage(Pick.Mirage.TWINS);
         }));
+        for (String how : new String[] {"", "ojos-"}) {
+            look(mc, tidy, home, how, "life_thread", 4, run, runTo, Shot.of("cose", 0.15), Shot.of("atados", 1.2));
+            look(mc, tidy, home, how, "element_lord", 4, run, runTo, Shot.of("estalla", 0.1), Shot.of("arde", 0.6));
+        }
+        look(mc, tidy, home, "", "perfect_pulse", 6, run, runTo, Shot.of("late", 0.1));
+        then(1, () -> server(LivingEntity::removeAllEffects));
         look(mc, tidy, home, "dibujo-", "living_ink", 5, run, runTo, Shot.of("sale", 0.3), Shot.of("pelea", 1.6));
         look(mc, tidy, home, "rana-", "paper_folding", 7, run, runTo, Shot.of("salta", 0.4), Shot.of("veneno", 1.8));
         look(mc, tidy, home, "iguales-", "mirages", 8, band, bandTo, Shot.of("salen", 0.3));
@@ -1291,7 +1300,7 @@ public final class ClientCheck {
                     e.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
                     e.setHealth(id.equals("control_sangre") ? 500 : 1000); // solo se la saca a los heridos
                 }
-                if (id.equals("medical_nen")) { // no hay a quien pegar, sino a quien curar
+                if (id.equals("medical_nen") || id.equals(LifeThread.ID)) { // no hay a quien pegar, sino a quien curar
                     Wolf w = EntityType.WOLF.create(p.serverLevel());
                     w.moveTo(p.getX(), p.getY(), p.getZ() + far, 90, 0);
                     w.setNoAi(true);
@@ -1670,6 +1679,9 @@ public final class ClientCheck {
             NenCapabilityProvider.sync(p);
         }));
         then(70, () -> photo(mc, "hud-ren"));
+        then(1, () -> server(Pulse::open));
+        then(9, () -> photo(mc, "hud-pulso"));
+        then(1, () -> server(LivingEntity::removeAllEffects));
         then(1, () -> server(p -> {
             INenCapability cap = NenCapabilityProvider.get(p);
             cap.setGyoActiveTicks(0);
@@ -1904,6 +1916,7 @@ public final class ClientCheck {
         screen(mc, "mau", MauSelectScreen::new);
         screen(mc, "forma-oro", () -> new ShapeScreen(HatsuRegistry.get("spider_gold")));
         screen(mc, "forma-maqueta", () -> new ShapeScreen(HatsuRegistry.get("scale_model")));
+        screen(mc, "forma-elemento", () -> new ShapeScreen(HatsuRegistry.get(Lord.ID)));
         for (String trick : List.of(Ink.ID, Paper.ID, Mirages.ID, Hearts.ID)) screen(mc, "elegir-" + trick.replace('_', '-'), () -> new TrickScreen(new OpenTrickPacket(trick, chosen())));
         screen(mc, "elegir-sin-corazones", () -> new TrickScreen(new OpenTrickPacket(Hearts.ID, new CompoundTag())));
         screen(mc, "shu", ShuSelectScreen::new);

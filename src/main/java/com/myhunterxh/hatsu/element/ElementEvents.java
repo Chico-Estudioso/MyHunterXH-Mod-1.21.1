@@ -4,6 +4,8 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.inner.Lord;
+import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.AttributeBonuses;
 import net.minecraft.core.component.DataComponents;
@@ -34,7 +36,11 @@ public final class ElementEvents {
         // Lo que se lleva la absorción también es haberle dado: los corazones dorados no libran de mojarse.
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getNewDamage() + event.getReduction(DamageContainer.Reduction.ABSORPTION) <= 0) return;
         LivingEntity target = event.getEntity();
-        if (HatsuTechnique.isCasting()) Elements.touch(p, target, Elements.of(HatsuTechnique.casting(), NenCapabilityProvider.getOrNull(p)));
+        if (HatsuTechnique.isCasting()) {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            Element own = Elements.of(HatsuTechnique.casting(), cap);
+            Elements.touch(p, target, own != null ? own : Lord.lends(p, cap, HatsuTechnique.casting()));
+        }
         else if (AttributeBonuses.isMelee(p, target, event.getSource()) && AttributeBonuses.isCharged(p)) Elements.touch(p, target, Element.GOLPE);
     }
 

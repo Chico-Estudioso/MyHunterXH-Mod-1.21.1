@@ -5,6 +5,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.foe.Minds;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.clash.Clashes;
+import com.myhunterxh.hatsu.inner.Pulse;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -84,6 +85,9 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
                 * com.myhunterxh.nen.system.HunterAttributes.hatsuCostMult(cap)
                 * (tech.hasType() ? com.myhunterxh.quimera.Preps.costMult(cap, tech.type()) : 1.0F);
 
+        boolean onBeat = Pulse.isOnBeat(player, tech);
+        if (onBeat) cm = 0.0F;
+
         float base = tech.costFor(type) * cm;
         float aura = cap.getCurrentAura();
         if (aura < base) {
@@ -110,7 +114,7 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
             Minds.launching(player, techniqueId, hidden);
             HatsuTechnique.beginCast(com.myhunterxh.hatsu.HatsuMastery.damageMult(mastery)
                     * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.damageMult(cap, techniqueId)
-                    * HatsuTechnique.auraScale(cap.getMaxAura()), techniqueId);
+                    * HatsuTechnique.auraScale(cap.getMaxAura()) * Pulse.power(onBeat), techniqueId);
             HatsuTechnique.beginPrimeCheck(com.myhunterxh.hatsu.TwoStep.isArmed(player, cap, techniqueId));
             try {
                 return Unseen.during(hidden ? player : null, () -> tech.executeCharged(player, cap, power));
@@ -122,6 +126,7 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
         boolean clashed = !hidden && Clashes.begin(player, tech, power, land);
         if (clashed || land.getAsBoolean()) {
             cap.consumeAura(cost, false);
+            if (onBeat) Pulse.landed(player);
             // Técnicas en dos tiempos ("en espera"): el toque de armado no aplica cooldown todavía.
             boolean primed = !clashed && (HatsuTechnique.consumePrimed() || tech.isPrimedAfterCast(player, cap));
             if (primed) {
