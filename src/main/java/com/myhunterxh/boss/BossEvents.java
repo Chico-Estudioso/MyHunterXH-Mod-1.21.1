@@ -77,6 +77,14 @@ public final class BossEvents {
         }
     }
 
+    /** El último de la cola: si nadie lo ha salvado, ha perdido. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onFall(final LivingDeathEvent event) {
+        if (!(event.getEntity() instanceof NenMentor mentor) || !mentor.isBoss()) return;
+        BossBrain brain = BossArena.brainOf(mentor);
+        if (brain != null && brain.boss == mentor) brain.fall();
+    }
+
     @SubscribeEvent
     public static void onHeal(final LivingHealEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;

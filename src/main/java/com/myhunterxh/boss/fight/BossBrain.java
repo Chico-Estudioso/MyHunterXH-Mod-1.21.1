@@ -4,6 +4,7 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.boss.BossMode;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
+import com.myhunterxh.entity.Act;
 import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.entity.NenProjectile;
 import com.myhunterxh.foe.Habit;
@@ -110,7 +111,7 @@ public final class BossBrain {
     private String dodged = "";
     private int dodging = NEVER;
     /** Trabado en un choque, y ticks que le quedan sin sostener bien su aura. */
-    private boolean locked;
+    private boolean locked, loosed;
     private int hushed;
     private double damageTaken;
     private int landed;
@@ -168,6 +169,7 @@ public final class BossBrain {
         if (!arena.contains(boss.position())) boss.teleportTo(arena.center().x, arena.floor(), arena.center().z);
         checkPhase();
         kit.tick(this);
+        boss.setPosture(kit.posture(this));
         if (watch.notices(boss, player, NenCapabilityProvider.get(boss).getHunterLevel())) replies = age + REPLY;
         time++;
         switch (state) {
@@ -280,7 +282,7 @@ public final class BossBrain {
         aim = yawToPlayer();
         face(aim);
         enter(State.WINDUP);
-        boss.triggerAnim(next.pose.wind);
+        act(next.wind(), next.windup, ticks(next.windup));
         next.cue.accept(this);
         level.playSound(null, boss.blockPosition(), ModSounds.vanilla("entity.evoker.prepare_attack"),
                 SoundSource.HOSTILE, 0.7F, 1.5F);
@@ -310,14 +312,16 @@ public final class BossBrain {
     private void strike() {
         readyAt.put(move, age + move.cooldown);
         last = move;
-        boss.triggerAnim(move.pose.hit);
         move.strike.accept(this);
         if (state != State.WINDUP) return;
+        Gesture how = move.blow == null ? null : move.blow.apply(this);
+        act(how == null ? move.hit() : how, move.beat, move.beat == 0 ? 0 : move.falls.applyAsInt(this));
         if (move.active == null) recover();
         else enter(State.ACTIVE);
     }
 
     private void recover() {
+        if (move.end != null) act(move.end);
         enter(State.RECOVER);
     }
 
@@ -389,7 +393,7 @@ public final class BossBrain {
         boss.setRoused(true);
         cancelMove();
         enter(State.SHIFT);
-        boss.triggerAnim(Move.Pose.GATHER.hit);
+        act(kit.shift(phase));
         wave(boss.position(), 6.0F);
         burst(boss.getBoundingBox().getCenter(), 40, 0.8);
         sound("entity.warden.roar", 0.8F, 1.3F);
@@ -408,6 +412,8 @@ public final class BossBrain {
         if (locked == on) return;
         locked = on;
         if (on) {
+            loosed = false;
+            if (state == State.ACTIVE && move.clashesOn) act(new Gesture(move.wind().own(), "")); // iba lanzado: se planta
             boss.setDeltaMovement(Vec3.ZERO);
             PacketDistributor.sendToPlayer(player, BossCuePacket.CLEAR); // para lo demás no pasa el tiempo, y en su pantalla sí
             return;
@@ -416,7 +422,10 @@ public final class BossBrain {
             shown.removeIf(s -> marks.contains(s.area));
             threats.removeIf(t -> marks.contains(t.area));
         }
-        if (state != State.STAGGER) recover();
+        if (state != State.STAGGER) {
+            if (state == State.WINDUP && !loosed) act(kit.still);
+            recover();
+        }
         // Lo que estaba a punto de caer vuelve a avisar, con tiempo para verlo.
         age -= RESUME;
         for (Shown s : shown) {
@@ -448,7 +457,10 @@ public final class BossBrain {
     }
 
     /** Ha ganado el choque: suelta el gesto del ataque. */
-    public void letGo() { boss.triggerAnim(move.pose.hit); }
+    public void letGo() {
+        loosed = true;
+        act(move.hit());
+    }
 
     /** Ya va en serio, y ya va con todo. */
     public boolean isPressing() { return phase > 1 || mode == BossMode.EMPOWERED; }
@@ -461,6 +473,20 @@ public final class BossBrain {
         hushed = Math.max(hushed, ticks);
         guard(state == State.STAGGER);
     }
+
+    // ── El cuerpo ─────────────────────────────────────────────────────────────
+
+    /** Hace un gesto. */
+    public void act(Gesture g) { act(g, 0, 0); }
+
+    /** Lo mismo, estirado o encogido: su tick {@code beat} cae dentro de {@code when}. */
+    public void act(Gesture g, int beat, int when) { boss.act(new Act(g.own(), g.common(), beat, when)); }
+
+    /** Con el cuerpo de todos hay que repetir el golpe. El suyo no hace nada: los lleva todos en el mismo gesto. */
+    void again(Move.Pose pose) { act(new Gesture("", pose.hit)); }
+
+    /** Ha perdido. */
+    public void fall() { boss.fall(new Act(kit.fall.own(), kit.fall.common())); }
 
     // ── Lo que usan los ataques ───────────────────────────────────────────────
 
@@ -683,7 +709,7 @@ public final class BossBrain {
         cancelMove();
         staggerFor = ticks;
         enter(State.STAGGER);
-        boss.triggerAnim("stagger");
+        act(kit.dazed);
         sound("block.anvil.land", 0.7F, 0.7F);
         burst(boss.getBoundingBox().getCenter(), 24, 0.5);
         player.displayClientMessage(Component.translatable("boss.myhunterxh.stagger", boss.getDisplayName()), true);

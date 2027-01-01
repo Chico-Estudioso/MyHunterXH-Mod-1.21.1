@@ -59,7 +59,9 @@ public abstract class AbstractNenNpc extends PathfinderMob implements GeoEntity 
         /** El Corazón Escarlata con los nodos abiertos y cerrados. */
         OPEN("idle_open", "walk_open", true), SHUT("idle_shut", "walk_shut", true),
         /** Vencido: cae a su manera y se queda de rodillas, respirando. */
-        FALLEN("kneel", "kneel", true);
+        FALLEN("kneel", "kneel", true),
+        /** Neferpitou cuando lo mueve Terpsícora, Razor esperando el balón e Illumi escondido en Zetsu. */
+        DANCE("idle_dance", "walk", true), RALLY("idle_rally", "walk", true), HIDDEN("walk_hidden", "walk_hidden", true);
 
         public final String idle, walk;
         public final boolean own;
@@ -191,10 +193,18 @@ public abstract class AbstractNenNpc extends PathfinderMob implements GeoEntity 
         }
     }
 
+    /** Lo mismo, cuando su cuerpo tiene uno propio para eso. */
+    public void act(Act act) { triggerAnim(body() == null ? act.common() : act.wire()); }
+
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(body() == null ? new AnimationController<>(this, "move", 4, this::move) : new StepController(this));
-        addActions(controllers);
+        if (body() == null) {
+            controllers.add(new AnimationController<>(this, "move", 4, this::move));
+            addActions(controllers);
+            return;
+        }
+        StepController steps = new StepController(this);
+        controllers.add(steps, new ActController(this, steps));
     }
 
     /** Los gestos y los golpes, que se piden desde el servidor. */
@@ -209,7 +219,6 @@ public abstract class AbstractNenNpc extends PathfinderMob implements GeoEntity 
         // Peleas de jefe: el aviso se queda en la última postura hasta que cae el golpe.
         for (String wind : WINDS) action.triggerableAnim(wind, RawAnimation.begin().thenPlayAndHold(wind));
         for (String hit : HITS) action.triggerableAnim(hit, RawAnimation.begin().thenPlay(hit));
-        if (wearsOwn()) for (NpcFeat feat : NpcFeat.of(body().id())) action.triggerableAnim(feat.clip, RawAnimation.begin().thenPlay(feat.clip)); // las que se quedan al final lo dicen en su archivo
         controllers.add(action);
     }
 

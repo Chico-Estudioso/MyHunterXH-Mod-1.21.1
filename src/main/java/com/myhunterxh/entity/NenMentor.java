@@ -464,6 +464,26 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
         setTarget(challenger);
     }
 
+    /** Ticks que aguanta de rodillas, por si nadie lo recoge. */
+    private static final int BOWED = 200;
+    private int bowed;
+    private boolean fallen;
+
+    /** Ha perdido su combate. Con su propio cuerpo no cae muerto: hinca la rodilla y se queda respirando hasta que se recoge la arena. Con el de todos, como cualquiera. */
+    public void fall(Act how) {
+        if (!wearsOwn()) return;
+        fallen = true;
+        setPosture(Posture.KNEEL);
+        act(how);
+    }
+
+    @Override
+    protected void tickDeath() {
+        boolean kneels = level().isClientSide() ? getPosture() == Posture.KNEEL && wearsOwn() : fallen && ++bowed < BOWED;
+        if (kneels) deathTime = 0; // ni se tumba ni se pone rojo
+        else super.tickDeath();
+    }
+
     private void base(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute, double value) {
         var instance = getAttribute(attribute);
         if (instance != null) instance.setBaseValue(value);

@@ -55,7 +55,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 21. **Jefes**: un ataque nuevo es un `move(...)` en su kit de `boss/fight/`, siempre con aviso (`mark` o `cue`) y su nombre en
     `boss.myhunterxh.move.<id>`. Los jefes no llevan metas de Minecraft. Los bloques de una arena no se rompen (`ArenaGuard`):
     se construyen solo desde `ArenaPlan`. `BossCheck` juega los catorce combates en la CI: mirar sus líneas `JEFE` antes de
-    tocar un número.
+    tocar un número. Con cuerpo propio, el aviso y el golpe de un ataque se llaman `wind_<id>` y `hit_<id>` en su modelo; un gesto de más se
+    declara en su kit con `gesture(…)` ([cómo](docs/blockbench/JEFES.md#cómo-piden-sus-gestos)), y `BossBodyTests` dice si falta o sobra alguno. Lo que solo sabe hacer el cuerpo de otro, en `entity/NpcFeat`.
 22. **Piezas de pantalla**: una pantalla se monta con `NenScreen` (`frame`, `cell`, `tabs`, `Act`, `stage`, `bar`, `lines`). Lista y
     detalle: heredar de `PickScreen`. Encargos: de `ContractScreen`. No dibujar marcos ni botones a mano, y los textos van en
     `lang` en los dos idiomas. El contenido empieza en `HEAD`, y un PNJ se dibuja con `NenUI.entityModel` o `GuiActor`, nunca con

@@ -35,9 +35,9 @@ public final class BodyTests {
 
     private BodyTests() {}
 
-    private static void check(GameTestHelper helper, boolean right, String wrong) { if (!right) helper.fail(wrong); }
+    static void check(GameTestHelper helper, boolean right, String wrong) { if (!right) helper.fail(wrong); }
 
-    private static JsonObject read(String file) throws Exception {
+    static JsonObject read(String file) throws Exception {
         try (var in = BodyTests.class.getResourceAsStream("/assets/" + MyHunterXH.MOD_ID + "/" + file)) {
             return JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
         }

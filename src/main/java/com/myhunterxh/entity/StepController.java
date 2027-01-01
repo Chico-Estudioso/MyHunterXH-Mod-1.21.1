@@ -11,7 +11,13 @@ final class StepController extends ClockController<AbstractNenNpc> {
     /** Lo que estaba haciendo la última vez: al cambiar de andares se empieza a contar de nuevo. */
     private String last = "";
 
-    StepController(AbstractNenNpc it) { super(it, "move", 4); }
+    StepController(AbstractNenNpc it) { super(it, "move", ActController.BACK); }
+
+    /** Vuelve a empezar, desde como esté: lo pide {@link ActController} al acabar un gesto, para que los dos lleguen al mismo sitio a la vez. */
+    void again() {
+        from = Double.NaN;
+        forceAnimationReset();
+    }
 
     @Override
     protected PlayState choose(AnimationState<AbstractNenNpc> state, double now) { return animatable.move(state); }
