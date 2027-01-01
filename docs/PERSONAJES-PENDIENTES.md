@@ -1,6 +1,6 @@
 # Personajes que esperan nombre o cara
 
-**Para que lo vaya rellenando el autor.** Donde pone ✏️, falta algo tuyo. En «Skin o 3D» pon lo que le vayas a hacer, y en «Hecho», un ✅ cuando esté.
+**Para que lo vaya rellenando el autor.** Donde pone ✏️, falta algo tuyo. En «Skin o 3D» pon cómo lo vas a hacer (**skin**, **imagen** o **3D**), y en «Hecho», un ✅ cuando esté.
 
 | | Cuántos | Falta |
 |---|---|---|
@@ -17,10 +17,13 @@ Las tramas de los linajes traerán más gente. Cuando tengan guion, se añaden a
 
 ## Cómo me los pasas
 
+Hay tres maneras, y puedes mezclarlas:
+
+- **Imagen:** buscas o dibujas cómo tiene que ser y se la pasas a la sesión de Blockbench, con su nombre y [este encargo](blockbench/ENCARGOS.md#personajes-sencillos-desde-una-imagen). Ella hace el modelo y la textura, **sencillos, como los de Gon, Killua o Morel**. No tienes que pintar nada.
 - **Skin:** una de Minecraft normal, **64×64 y de brazos anchos** (la clásica, no la «slim»). Con la segunda capa si quieres: gorro, chaqueta y mangas.
-- **Para empezar:** un lienzo vacío, [`_blank_skin_64.png`](../art_templates/entity/_blank_skin_64.png), y una ya pintada para ver dónde cae cada parte, [`_reference_gon.png`](../art_templates/entity/_reference_gon.png).
-- **Dónde:** en `src/main/resources/assets/myhunterxh/textures/entity/`, con el nombre de la columna «Archivo». O me la mandas por el chat, diciéndome de quién es, y la pongo yo.
-- **Modelo 3D:** si a alguien le quieres hacer un cuerpo en Blockbench, como los de los jefes, pon **3D** en su fila. Su archivo se llama igual, con `_body` detrás.
+- **Si pintas tú:** aquí tienes un lienzo vacío, [`_blank_skin_64.png`](../art_templates/entity/_blank_skin_64.png), y una ya pintada para ver dónde cae cada parte, [`_reference_gon.png`](../art_templates/entity/_reference_gon.png).
+- **Dónde va la skin:** en `src/main/resources/assets/myhunterxh/textures/entity/`, con el nombre de la columna «Archivo». O me la mandas por el chat, diciéndome de quién es, y la pongo yo.
+- **3D:** un cuerpo con todo el detalle, como los de los jefes. Solo para quien de verdad lo merezca.
 - **No hace falta esperar a tenerlas todas.** Mientras no llegue una, le pongo una provisional y sigue todo en marcha.
 
 ## 1. Los doce instructores nuevos

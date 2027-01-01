@@ -2,7 +2,7 @@
 
 Lo que el código necesita ahora, en orden y por separado. Cada bloque se le puede pegar tal cual a la sesión de Blockbench. Cuando uno llega a `main`, se borra de aquí.
 
-**Ahora mismo hay dos**, en este orden: [las seis formas de raza](#las-seis-formas-de-raza) y [los seis Hatsus de la aldea](#los-seis-hatsus-de-la-aldea).
+**Ahora mismo hay tres:** [las seis formas de raza](#las-seis-formas-de-raza), [los seis Hatsus de la aldea](#los-seis-hatsus-de-la-aldea) y, cuando el autor tenga las imágenes, [los personajes sencillos](#personajes-sencillos-desde-una-imagen).
 
 **No hacen falta todavía:** las bestias que hablan, que las lleva el autor aparte; y el Primero, que espera a que se decida dónde sale.
 
@@ -66,3 +66,58 @@ Lo que mide cada uno es lo que hace de verdad: antes de dibujar, `ficha.py <id>`
 | `dentellada` (caníbales) | Una mandíbula suelta que se cierra, y un hilo rojo que vuelve | `PALM` | 4 bloques. `charge` dice lo herido que estaba el otro: cuanto más, más gordo el hilo |
 
 La bandada y [la forma del cuervo](../DISENO-FORMAS.md) son el mismo pájaro: conviene hacerlos juntos.
+
+## Personajes sencillos, desde una imagen
+
+**Decidido por el autor el 2027-01-01.** De algunos personajes no hace skin: pasa una imagen de cómo tiene que ser, y la sesión de Blockbench saca el modelo y la textura. Con el cuerpo de los doce de la serie, **no con el de los jefes**. Quiénes son y cuáles faltan, en [`PERSONAJES-PENDIENTES.md`](../PERSONAJES-PENDIENTES.md).
+
+Para pegar tal cual, con las imágenes detrás:
+
+```
+Te voy a mandar imágenes de referencia de personajes, cada una con su nombre. Haz el modelo y la textura de cada uno IGUAL QUE LOS DOCE ÚLTIMOS DE LA SERIE (Gon, Killua, Kurapika, Leorio, Morel y compañía): gente sencilla. Haz solo los que te mande.
+
+CÓMO TIENEN QUE SER
+- Con sencillo.js: el esqueleto común, el cuerpo del jugador y sus animaciones de siempre. Lo que cambia son las medidas (niño, brazos finos o grandullón), los detalles y la textura.
+- En volumen, solo lo que le distingue de lejos: el pelo, un gorro, unas gafas, algo a la espalda o en la mano, una falda o una capa.
+- Como medida, los doce: de 27 a 46 cubos, de 7 a 23 huesos y textura de 128×64, o de 128×128 si no cabe.
+- El trabajo va en la textura: pliegues, luz suave, sombra donde una parte tapa a otra, y una cara que se reconozca. Mírala siempre de cerca (Taller.faces).
+- NADA parecido a los jefes ni a los enemigos, como Hisoka, Uvogin, la Arteria o el Forzado. Esos llevan más de 200 cubos y texturas de 256 o 512. Aquí no: ni jefe_persona, ni jefe.js, ni gestos propios.
+
+QUÉ HACER CON LA IMAGEN
+- Mandan la silueta, los colores y la cara. Si tiene mucho detalle, quédate con lo que se ve a diez bloques y pinta lo demás.
+- Si solo se ve de frente, los lados y la espalda te los inventas a juego, y me dices qué te has inventado.
+- Si la imagen no pega con la lista de abajo, manda la imagen. Avísame.
+
+QUÉ DEJAR DE CADA UNO
+1. Su <archivo>_body: modelo, animaciones, textura y .bbmodel, con sus dos archivos cortos (<archivo>_body.js y pieles/<archivo>_body.py).
+2. Su skin normal de Minecraft, de 64×64 y con brazos de cuatro píxeles, en art_templates/modelos/pieles/skins/<archivo>.png. Es la que se ve con los modelos 3D apagados, y sirve de base para el modelo.
+3. Su sitio en grupos.json y en la lámina del grupo, como la de la serie, y su línea en docs/blockbench/GENTE.md: cómo se le reconoce, cuerpo y tamaño.
+
+CÓMO TRABAJAR
+- Antes de empezar, lee docs/blockbench/GENTE.md y «La gente sencilla» en docs/blockbench/RECETA.md. Parte de donde estén los doce: main si ya han entrado, y si no, su rama.
+- Empieza por uno solo y enséñame la lámina y la cara. Con mi visto bueno, los demás de cuatro en cuatro.
+- No los enganches al juego ni toques el código Java: de eso se encarga la otra sesión.
+- Lo que valga para más de uno (unas gafas, una túnica, un bastón) va en detalles.js y en la receta, no dentro de un personaje.
+
+LOS NOMBRES DE ARCHIVO
+machi               Machi: coleta alta, almohadilla de agujas en la muñeca. Hermana de Quilate
+kalluto             Kalluto: cuerpo de niño, kimono oscuro y un abanico
+melody              Melody: bajita, con una flauta
+nobunaga            Nobunaga: moño, kimono y katana
+komonrra            Komonrra: no ve. Siempre con túnica verde y negra
+kuin_lila           Kuin Lila: ochenta años y la espalda rectísima. Leyenda entre los Potenciadores
+porporoncho_sharp   Porporoncho Sharp: pinta encima de todo, también de su ropa
+quilate             Quilate: lleno de oro de los pies a la cabeza. Hermano de Machi: que se parezcan
+virsical            Virsical: cava, con tierra hasta en el pelo
+ronoban             Ronoban: barre virutas de hierro
+sosta               Sosta: cura a los heridos. Lleva tiempo en una celda
+infernal            Ínfernal: vive dentro de un horno. Puños quemados
+despierta_contigo   Alguien que acaba de despertar su Nen
+veterano_mafia      Un veterano de la mafia, con traje
+escudo_nen          El del escudo de aura verde
+perseguidor_nen     El que te persigue: ligero, con polvo en las botas
+tirador_nen         El tirador: pelea de lejos
+Si te mando a alguien que no está aquí, pregúntame cómo se llama su archivo.
+```
+
+**Al llegar,** la sesión del código copia la skin a `textures/entity/<archivo>.png`, engancha el cuerpo y marca su fila en la tabla.
