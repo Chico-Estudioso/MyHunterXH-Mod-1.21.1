@@ -47,6 +47,7 @@ Esta carpeta **NO se empaqueta en el mod** (está fuera de `src/`); es solo mate
 - **`fusion_icons/`** — iconos de la forma híbrida.
 - **`form_icons/`** — la forma de cada raza: las casillas de las dos de pelea, la señal del cuervo y el eco.
 - **`plantillas/`** — código para copiar al añadir un Hatsu, un uso de Shu o un gesto. `python3 art_templates/plantillas/que-falta.py todo` dice qué le falta a lo que hay. Cómo se usa: [`AMPLIAR-EL-MOD.md`](../docs/AMPLIAR-EL-MOD.md).
+- **`documentos/`** — para los `.md` del repo. `archivar.py` mete un documento en `docs/archivados/` o lo saca, con sus enlaces; `enlaces.py` dice los que estén rotos. [Cuándo](../docs/archivados/README.md).
 - **`sounds/`** — los sonidos del mod. `python3 art_templates/sounds/generar.py` los escribe en su sitio; `--lista` dice cuánto dura y cuánto suena cada uno.
 - **`player_animations/`** — los gestos y posturas del jugador, en primera y en tercera persona. Se abren con Blockbench. `generar.py`, las posturas de carga; `aire.py`, las piernas en el aire; `shu.py`, los golpes con un arma con Shu; `ensenar.py` los dibuja sin abrir el juego. [Cómo](../docs/blockbench/LEEME.md)
 - **`hud/`** — los corazones que se tiñen según la vida.
