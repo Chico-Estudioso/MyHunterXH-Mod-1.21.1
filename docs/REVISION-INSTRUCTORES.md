@@ -1,6 +1,6 @@
 # Revisión — Cómo se aprenden los Hatsus con los instructores
 
-Pedida por el autor el 2026-12-31. **No se ha cambiado nada todavía:** lo que propone está en el [punto 6](#6-qué-mejoraría) y espera su respuesta en [`DECISIONES.md`](DECISIONES.md).
+Pedida por el autor el 2026-12-31. Ese mismo día dijo que adelante con todo, y con la cuarta técnica de cada instructor (MO3). Lo de aquí es **cómo estaba antes de arreglarlo**.
 
 Leído en el código y en las fotos de la CI. **Nadie lo ha jugado** (en el seguimiento, I1–I6 siguen en 🔀). Cuando digo «según el código» es lo que haría el juego; «cuenta mía» es un cálculo hecho con sus números; «opinión» es opinión.
 

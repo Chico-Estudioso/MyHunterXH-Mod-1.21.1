@@ -48,7 +48,6 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 | Qué | Por qué importa |
 |---|---|
-| **MO3 · Ocho Hatsus que no enseña nadie** | Se creía que salían como premio de La Vena, y [no es así](REVISION-INSTRUCTORES.md#5-fallos-confirmados-en-el-código): seis no puede aprenderlos nadie, y dos, casi nadie. Cada instructor enseña tres y en sus pantallas no cabe una más. **Propuesta:** sitio para una cuarta, y uno a cada uno: Paso Relámpago (Killua), Cadena de Rayo (Silva), Nova de Escarcha (Hisoka), Tormenta de Golpeos (Biscuit), Campo de Llamas (Razor), Lanza de Sangre (Leorio), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging) |
 | **«No hay campana a la vista»** | Es lo que se lee al empezar su combate, y encima del altar hay una de treinta bloques. ¿Cambio el texto? Yo diría que sí |
 | **¿Se ve a las Calamidades antes de pelear?** | Hoy no: salen cuando se hunde la tarima. Podrían estar ahí dormidas al llegar. Yo las pondría dormidas |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
@@ -56,29 +55,21 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
 
-## 6. Que gane quien mejor usa el Nen
+## 6. Los instructores
 
-Cubrirse gana a pegar, el Ko gana a cubrirse y pegar gana al Ko. Todo, con cuentas, en **[`PROPUESTA-MAESTRIA.md`](PROPUESTA-MAESTRIA.md)**: basta leer los puntos 2, 4 y 7. El 2026-12-31 el autor contestó cuatro de las cinco. Falta esta.
-
-| | Pregunta | Por defecto |
-|---|---|---|
-| **ME10** | ¿Bien unas 7 u 8 horas de pelea para dominar una técnica? Es una estimación | Sí, y se ajusta al jugarlo |
-
-## 7. Los instructores
-
-El repaso entero, con sus notas, sus fallos y lo que se haría: **[`REVISION-INSTRUCTORES.md`](REVISION-INSTRUCTORES.md)**. Basta leer los puntos 1 y 6.
+Contestadas casi todas el 2026-12-31. El repaso entero, con sus notas y sus fallos: **[`REVISION-INSTRUCTORES.md`](REVISION-INSTRUCTORES.md)**. Queda una, que es historia:
 
 | | Pregunta | Por defecto |
 |---|---|---|
-| **IN1** | ¿Arreglo lo pequeño? El arranque del Conjurador y del Manipulador, el premio de La Vena, que el Hatsu aprendido se ponga solo en la barra, que Netero siga presentando gente, y los textos | Sí, en un PR |
-| **IN2** | ¿Illumi cobra 2.000 Jenny en vez de 5.000? | Sí |
-| **IN3** | ¿Ver las técnicas antes de elegir instructor, y una misión «Tu próxima técnica»? | Sí, enseñándote antes las pantallas |
-| **IN4** | El Especialista no tiene a nadie en Avanzado, y el Emisor nadie suyo entre Leorio y Greed Island. ¿Quién? | Lo dices tú, que es historia |
+| **IN4** | El Especialista no tiene a nadie en Avanzado, y el Emisor nadie suyo entre Leorio y Greed Island. ¿Quién? | Se queda como está. Al Emisor le ayuda Lanza de Sangre, que pasa a enseñarla Leorio |
 
 ## Cerradas hace poco
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
+- ✅ **ME10** (2026-12-31): dominar una técnica base cuenta los usos bien hechos, con tres grados, y son unas 7 u 8 horas buscando solo esa. Se ajusta cuando se juegue.
+- ✅ **MO3** (2026-12-31): los ocho Hatsus que no enseñaba nadie pasan a ser la cuarta técnica de un instructor: Paso Relámpago (Killua), Cadena de Rayo (Silva), Nova de Escarcha (Hisoka), Tormenta de Golpeos (Biscuit), Campo de Llamas (Razor), Lanza de Sangre (Leorio), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging).
+- ✅ **IN1 a IN3** (2026-12-31): se arregla todo lo de [`REVISION-INSTRUCTORES.md`](REVISION-INSTRUCTORES.md), en dos PR: los fallos, con Illumi a 2.000 Jenny, y que se entienda antes de elegir.
 - ✅ **ME6 a ME9** (2026-12-31): entre personas **no** hay tope de media vida, y alguien muy superior puede tumbarte de un golpe. Con el Ko cargado el cuerpo se queda sin defensa, la parada vale contra enemigos corrientes, y solo cambian de postura los rivales de la propuesta.
 - ✅ **TR7** (2026-12-31): la tercera recompensa de una trama son 5 fichas de Gacha y un Vial de Aura Máxima, y 10 de afecto con tu pareja si ya hay vínculo.
 - ✅ **AN1–AN3, SH1–SH5, MO1, MO2 y ME1–ME5:** aprobado [`PROPUESTA-COMBATE-Y-MODULOS.md`](PROPUESTA-COMBATE-Y-MODULOS.md), en su orden. Las técnicas de *My Hero Academia* siguen apartadas.
