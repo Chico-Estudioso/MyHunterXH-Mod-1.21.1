@@ -15,6 +15,7 @@ import com.myhunterxh.nen.in.InHandler;
 import com.myhunterxh.network.ChargedHatsuPacket;
 import com.myhunterxh.network.ClashPacket;
 import com.myhunterxh.party.Parties;
+import com.myhunterxh.race.form.Forms;
 import com.myhunterxh.story.Tutorial;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
@@ -130,9 +131,9 @@ public final class Clashes {
         return his != null && chargeOf(o, his) >= NenConfig.COMMON.clashCharge.get() && faces(o, p, Clashing.reach(his));
     }
 
-    /** Puede chocar: ni descansa, ni está ya trabado, ni va fundido, ni piensa esconder lo que lance. */
+    /** Puede chocar: ni descansa, ni está ya trabado, ni lleva otro cuerpo, ni piensa esconder lo que lance. */
     private static boolean isFree(ServerPlayer p) {
-        return !holds(p) && rest(p) <= 0 && Fusions.of(p) == null && !InHandler.isReady(NenCapabilityProvider.get(p));
+        return !holds(p) && rest(p) <= 0 && Fusions.of(p) == null && !Forms.isWorn(p) && !InHandler.isReady(NenCapabilityProvider.get(p));
     }
 
     private static boolean faces(ServerPlayer p, LivingEntity foe, double reach) {

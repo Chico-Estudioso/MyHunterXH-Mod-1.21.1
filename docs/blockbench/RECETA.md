@@ -28,6 +28,8 @@ Los scripts están en `art_templates/modelos/`. Se llaman desde esa carpeta.
 | 12 | **Al juego**: una línea en `entity/BeastForm` con su velocidad al paso y corriendo | Ver [Al juego](#al-juego) |
 | 13 | **Apuntar lo que hay que mirar** en [`CAPTURAS-PENDIENTES.md`](../CAPTURAS-PENDIENTES.md). El juego no se abre en el ordenador del autor: las fotos se hacen en la nube | Copiar las tablas del Pegaso |
 
+**Lo que se vaya a hacer más de una vez se deja hecho.** Antes de escribir algo, se mira si ya está en [las plantillas](#las-plantillas). Si no está y va a hacer falta otra vez (un esqueleto, un gesto, una cuenta, una comprobación), se guarda como script en `art_templates/modelos/`, por medidas y no para un solo modelo, y se apunta en esa tabla: qué es, qué se le dice y quién lo estrena. Lo que haya salido mal, en [los fallos](#fallos-que-ya-han-pasado), con su arreglo. Un modelo no está terminado sin esto.
+
 Para tener `Taller` en Blockbench hay que ejecutar una vez la línea que hay al principio de `blockbench.js`. Si se cambia ese archivo, se ejecuta otra vez.
 Un modelo nuevo se apunta en `tipos.json` (qué animaciones le tocan) y en `laminas.json` (qué se fotografía). Un jefe con los siete huesos de `nen_npc` es `jefe`; con codos, rodillas y dedos, como los siete, `jefe_grande`; y si no es una persona, `jefe_criatura`. **Quien ya tenga piel en el juego se llama `<nombre>_body`**, o al exportar se pisa su piel ([los siete jefes](JEFES.md#cómo-se-hace-otro)).
 

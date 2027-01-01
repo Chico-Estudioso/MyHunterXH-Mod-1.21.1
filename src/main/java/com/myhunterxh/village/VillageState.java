@@ -1,6 +1,7 @@
 package com.myhunterxh.village;
 
 import com.myhunterxh.dimension.continent.Hollow;
+import com.myhunterxh.village.tale.Tale;
 import net.minecraft.nbt.CompoundTag;
 
 import java.util.EnumMap;
@@ -15,6 +16,8 @@ public final class VillageState {
         long lost = -1;
         /** Ha cruzado su entrada alguna vez. */
         boolean found;
+        /** Por dónde va en «¿De dónde vengo?». */
+        final Tale tale = new Tale();
     }
 
     private final Map<Hollow, Mine> homes = new EnumMap<>(Hollow.class);
@@ -26,6 +29,8 @@ public final class VillageState {
         int wins = of(home).wins;
         return wins >= Round.values().length ? null : Round.values()[wins];
     }
+
+    public Tale tale(Hollow home) { return of(home).tale; }
 
     public boolean isFound(Hollow home) { return of(home).found; }
 
@@ -55,6 +60,7 @@ public final class VillageState {
             one.putInt("wins", mine.wins);
             one.putLong("lost", mine.lost);
             one.putBoolean("found", mine.found);
+            one.put("tale", mine.tale.save());
             tag.put(home.id(), one);
         });
         return tag;
@@ -68,6 +74,7 @@ public final class VillageState {
             set(home, one.getInt("wins"));
             of(home).lost = one.getLong("lost");
             of(home).found = one.getBoolean("found");
+            of(home).tale.load(one.getCompound("tale"));
         }
     }
 

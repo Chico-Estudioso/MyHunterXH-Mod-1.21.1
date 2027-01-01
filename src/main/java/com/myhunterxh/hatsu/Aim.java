@@ -112,6 +112,15 @@ public final class Aim {
         return inside(p.serverLevel(), p.getBoundingBox().inflate(range * HatsuMastery.reach(p)), p);
     }
 
+    /** Todos los que pilla una línea recta que sale de tus ojos y acaba en {@code end}, y que ves. {@code wide}, lo que se perdona de lado. */
+    public static List<LivingEntity> row(ServerPlayer p, Vec3 end, double wide) {
+        Vec3 eye = p.getEyePosition();
+        return inside(p.serverLevel(), new AABB(eye, end).inflate(wide + 1), p).stream().filter(t -> {
+            AABB box = t.getBoundingBox().inflate(wide);
+            return (box.contains(eye) || box.clip(eye, end).isPresent()) && p.hasLineOfSight(t);
+        }).toList();
+    }
+
     /** Todos los que hay alrededor de un punto y no están del lado de {@code caster}. */
     public static List<LivingEntity> near(ServerLevel level, Vec3 at, double radius, @Nullable Entity caster) {
         return inside(level, new AABB(at, at).inflate(radius), caster);

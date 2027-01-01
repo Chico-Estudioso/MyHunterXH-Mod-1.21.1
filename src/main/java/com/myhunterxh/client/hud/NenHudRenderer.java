@@ -56,7 +56,7 @@ public final class NenHudRenderer implements LayeredDraw.Layer {
         }
 
         // --- Barra de combate de Hatsu (modo Nen): sobre la hotbar, sin bloquear cámara ---
-        if (NenCombatBar.isActive()) {
+        if (NenCombatBar.isActive() && !com.myhunterxh.client.race.form.ClientForm.isWorn()) { // con otra forma manda la suya
             if (com.myhunterxh.client.fusion.ClientFusion.isFused()) com.myhunterxh.client.fusion.FusionBar.draw(g, font);
             else drawCombatBar(g, font, cap, type);
         }
