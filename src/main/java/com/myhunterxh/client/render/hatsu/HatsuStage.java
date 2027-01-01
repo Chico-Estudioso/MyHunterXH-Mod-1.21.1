@@ -474,6 +474,11 @@ final class HatsuStage implements Stage {
     // ── El suelo ─────────────────────────────────────────────────────────────
 
     @Override
+    public boolean isWet(double[] at) {
+        return !mc.level.getFluidState(BlockPos.containing(out(at))).isEmpty();
+    }
+
+    @Override
     public double floor(double x, double z) {
         Vec3 at = out(new double[] {x, 0, z});
         double y = top(Mth.floor(at.x), Mth.floor(at.z));

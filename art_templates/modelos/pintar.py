@@ -591,6 +591,16 @@ def tone(cube, face, p, s, t):
         v += 0.10 * (ray - 0.5) + 0.05 * (n - 0.5) - (0.10 if noise(name, axis, "mella", int(p[k[0]]), int(p[k[1]])) > 0.95 else 0.0)
     elif mat == "light":  # aura prieta y lisa: sin marcar los cantos
         v = 0.66 + opt.get("shade", 0.0) + LIGHT[face] * 1.1 + 0.10 * (p[1] / h - 0.5) + (0.07 if noise(name, "veta", int(p[0]), int(p[1] + p[2] * 0.5)) > 0.8 else 0.0)
+    elif mat == "cloud":  # nube posada: blanda y a manchas grandes, con la tapa casi blanca y la panza en sombra, sin un solo canto marcado
+        a, b = (p[2] if axis == 0 else p[0]), (p[1] if axis != 1 else p[2])
+        roll = math.sin(a * 0.42 + noise(name) * 6 + 1.1 * math.sin(b * 0.5)) * math.cos(b * 0.47 + 0.8 * math.sin(a * 0.31 + noise(name, face) * 6))
+        v = 0.84 + opt.get("shade", 0.0) + LIGHT[face] * 0.45 + (0.12 * (p[1] / h - 0.5) if axis != 1 else 0.0) + (0.035 if roll > 0.42 else 0.015 if roll > 0.05 else -0.03 if roll < -0.55 else 0.0)
+    elif mat == "mirror":  # espejo: cada cara lisa, con dos reflejos en diagonal, uno ancho y otro fino, y el canto como cristal cortado
+        u, q = (p[2] if axis == 0 else p[0]), (p[1] if axis != 1 else p[2])
+        slant = (u + q * 0.8 + noise(name) * 13) % 13
+        near = edge(p, size, axis)
+        v = 0.40 + opt.get("shade", 0.0) + LIGHT[face] * 0.5 + 0.16 * (q / max(1, (h if axis != 1 else d)) - 0.5) + (0.44 if slant < 2.6 else 0.30 if 3.8 < slant < 4.6 else 0.0)
+        v = 0.97 if near < 0.5 else v
     elif mat == "night":  # la noche: casi negra, con nubes muy apagadas y estrellas sueltas, alguna gorda. Brillan solo las estrellas
         cloud = noise(name, face, "nube", int(p[0] / 2.5), int(p[1] / 2.5), int(p[2] / 2.5))
         star = noise(name, face, "estrella", int(p[0] * SCALE), int(p[1] * SCALE), int(p[2] * SCALE))

@@ -12,6 +12,8 @@
 | **Siguiente** | Por orden del autor (2027-01-01): **[el bloque grande](DISENO-BLOQUE-GRANDE.md)**, con la ficha única, los rivales que piensan, los 24 Hatsus y [el nuevo renacer](DISENO-RENACER.md) ya hechos: ahora, [los instructores](GUION-INSTRUCTORES.md), con su historia, sus encargos y sus misiones, y los nuevos · en Blockbench, por orden del autor (2026-12-31), [los siete jefes](blockbench/JEFES.md): Uvogin, Meruem, Neferpitou, Pouf, Razor, Hisoka e Illumi ya tienen cuerpo (#354) y pelean con él (#371). En [los encargos](blockbench/ENCARGOS.md) esperan los seis Hatsus de la aldea. [Las seis alfas](blockbench/ALFAS.md) ya tienen cuerpo (#357) y pelean con él en su caza (#362) |
 | **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · [los tres últimos renaceres](GUION-LOS-TRES-ULTIMOS.md), con [las tres familias](PROPUESTA-FAMILIAS.md) dentro: es la siguiente fase del mod · las fases 8 a 11, después de tu origen. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · conectar la transformación al vínculo cuando se retome |
 | **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Lo primero, la historia de los cinco enemigos nuevos (DF4) · **[los personajes que esperan nombre o skin](PERSONAJES-PENDIENTES.md)**, que va rellenando él · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar la colección y el vínculo** (TB1–TB3) · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296, T300–T494, T500–T558, T570–T606, T611–T652 y T654–T666 |
+- 🎨 **Lote 10 de Hatsus (sitios y engaños), dibujado y esperando el visto bueno del autor**, en la rama `claude/blockbench-hatsus-10` (2027-01-01).
+  Son seis, con todas sus maneras: [Campo de niebla y Mar abierto](img/hatsu-lote10-1.jpg), [Señor del elemento](img/hatsu-lote10-2.jpg), e [Hilo de vida, Topo y Espejismos](img/hatsu-lote10-3.jpg). Son ensayos y no fotos del juego. **Todavía no están en el juego:** ahí siguen con sus partículas.
 - 🔀 **Lote 9 de Hatsus (materia), aprobado por el autor y en el juego**, en la rama `claude/blockbench-hatsus-9` (2027-01-01).
   Son seis, con todas sus maneras: [Telaraña](img/hatsu-lote9-1.jpg), [Espinas y Polvo de hierro](img/hatsu-lote9-2.jpg), [Oro de araña](img/hatsu-lote9-3.jpg), [Maqueta](img/hatsu-lote9-4.jpg) y [Ramas](img/hatsu-lote9-5.jpg). Son ensayos y no fotos del juego. Nadie los ha visto en el juego ni ha oído sus sonidos: [qué mirar](CAPTURAS-PENDIENTES.md#los-del-lote-9).
   [La Púa de hueso](img/objeto-bone-spike.jpg), la que se lleva en la mano, ya tiene modelo y dibujo de inventario (`bone_spike`). **La engancha la otra sesión**: registrar el objeto y darlo en `Thorns.draw` en vez del hueso de Minecraft.
@@ -1320,6 +1322,17 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ---
 
 ## Diario
+
+### 2027-01-01 — Sitios y engaños: el lote 10, dibujado
+
+- **Hecho:** los seis dibujos del [lote 10](blockbench/RECETA-HATSUS.md#lote-10), con cinco modelos nuevos pasados por Blockbench. El Topo no lleva modelo: todo es suelo de verdad.
+- **Comprobado:** compila, los 88 ya aprobados salen idénticos y cada técnica tiene su plantilla y su silueta.
+- **Para reutilizar:** `gathers()`, `treads()`, el agua en los ensayos, los materiales `cloud` y `mirror` y el hoyo pintado, en [la receta](blockbench/RECETA-HATSUS.md).
+- **Avisos que faltan en el servidor**, sin añadir hasta que el autor lo diga:
+  - Espejismos: cuándo alguien despierta antes de tiempo y cuándo se deshacen las tres copias.
+  - Topo: cuándo lo sacan de un golpe. Hoy el lomo de tierra se seguiría viendo hasta que le tocara acabar.
+  - Hilo de vida: cuándo alguien se queda atrás y se le suelta el hilo.
+- **Falta:** el visto bueno, y engancharlos.
 
 ### 2027-01-01 — Materia: el lote 9, en el juego
 

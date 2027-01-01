@@ -68,6 +68,8 @@ public final class Cast implements Cloneable {
     /** Segundos desde que le han pegado a quien lo lanza, o menos de cero si hace más de medio. */
     public double hurt = -1;
 
+    /** Por dónde ha pisado desde que lo soltó, de ahora hacia atrás: x, y, z y cuántos segundos hace. Vacío si no lo pide ({@link HatsuFx#treads}). */
+    public double[][] trod = {};
     /** Lo que corre quien lo lanza, en bloques por segundo: lo que lleva suelto se le queda atrás. */
     public double[] run = {0, 0, 0};
     /** De los que dan varios golpes, desde dónde ha salido cada uno y hacia dónde: x, y, z, giro e inclinación. El que aún no ha salido va con quien lo lanza. */

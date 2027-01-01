@@ -57,6 +57,9 @@ public interface Stage {
 
     double floor(double x, double z);
 
+    /** ¿Hay agua en ese punto? */
+    default boolean isWet(double[] at) { return false; }
+
     /** Hasta dónde se llega en línea recta sin dar en un bloque. */
     default double[] stop(double[] from, double[] to) { return to; }
 

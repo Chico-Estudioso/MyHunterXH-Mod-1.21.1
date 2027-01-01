@@ -141,6 +141,8 @@ public final class HatsuRenderer {
         /** De los que atraviesan: cuándo se ha deshecho, y a quién más le ha dado, con su momento. De los que apartan, dónde. */
         double gone = Double.NaN;
         final List<Bite> bites = new ArrayList<>();
+        /** Por dónde ha pisado quien lo lanza, de ahora hacia atrás, y cuándo. */
+        final java.util.ArrayDeque<Bite> trod = new java.util.ArrayDeque<>();
         /** De los que lanzan varios, cada uno. */
         final List<Flight> flights = new ArrayList<>();
         /** Hasta dónde llega, en bloques, y lo que se le queda a quien lo recibe, en segundos. */
@@ -285,7 +287,8 @@ public final class HatsuRenderer {
         if (!isOn() || mc.level == null || fx == null || !(mc.level.getEntity(h.entityId()) instanceof Player p)) return;
         double now = CastPoses.time();
         Entity from = mc.level.getEntity(h.stand()) instanceof Entity clone ? clone : p;
-        switch (h.when()) {
+        HatsuHitPacket.When when = h.when() == HatsuHitPacket.When.AGAIN && fx.springs(h.mode()) ? HatsuHitPacket.When.HIT : h.when(); // el primero sigue a lo suyo
+        switch (when) {
             case FREE -> {
                 Show s = last(p.getId(), h.stand(), h.technique(), x -> !x.isFree() || x.isLoose() && !x.flying && now - x.freed <= LATE);
                 if (s == null) s = add(p, h.stand(), h.technique(), fx, h.color());
@@ -337,7 +340,10 @@ public final class HatsuRenderer {
                     s.landed = now - 20;
                     s.lasts = 1;
                 }
+                List<Integer> had = new ArrayList<>(s.others);
+                if (s.prey >= 0) had.add(s.prey);
                 strike(mc, s, h);
+                if (fx.gathers()) s.others = had.stream().filter(id -> id != h.targetId()).toList();
                 if (h.reach() > 0) s.reach = h.reach();
                 // En uno suyo que se queda puesto, lo que dura un golpe no acorta lo que le quedaba.
                 if (h.lasts() > 0) s.lasts = Math.max(many && fx.owns() ? s.lasts : 0, h.lasts() / 20.0 + (many ? Show.since(s.freed, now) : 0));
@@ -520,6 +526,10 @@ public final class HatsuRenderer {
             // Se ha perdido por el camino sin dar en nada. Al aviso de que ha dado se le deja un momento.
             else if (lost && ++s.missing > LATE) s.landed = now;
         }
+        if (!gone && s.fx.treads() > 0) {
+            s.trod.addFirst(new Bite(who.position(), now));
+            while (now - s.trod.getLast().when > 20 * s.fx.treads()) s.trod.removeLast();
+        }
         if (!gone) {
             s.ran = s.run;
             s.run = s.run.lerp(who.position().subtract(who.xo, who.yo, who.zo).scale(20), 0.4);
@@ -699,6 +709,7 @@ public final class HatsuRenderer {
             double[] at = in(s, s.bites.get(i).at, cos, sin);
             c.bites[i] = new double[] {at[0], at[1], at[2], (s.bites.get(i).when - s.freed) / 20 + HEAD_START};
         }
+        c.trod = s.trod.stream().map(b -> { double[] at = in(s, b.at, Math.cos(s.yaw), Math.sin(s.yaw)); return new double[] {at[0], at[1], at[2], (time - b.when) / 20}; }).toArray(double[][]::new);
         List<Flight> seen = s.flights.stream().filter(f -> !f.been.isEmpty()).toList();
         c.swarm = new double[seen.size()][][];
         c.down = new double[seen.size()];

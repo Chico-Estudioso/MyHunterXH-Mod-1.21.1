@@ -11,6 +11,15 @@ implementación definido en el mega-prompt del Sistema de Nen.
 | **0.7.0** | 1.21.1 | El mod pasa a la 1.21.1. Desde el apartado 0.88.0 |
 | **0.7.1** | 1.21.1 | El In y el Gyo. Desde el apartado 0.90.0 |
 
+## [Blockbench] — 2027-01-01 — Sitios y engaños, dibujados (todavía no están en el juego)
+
+- **El Campo de niebla:** rueda desde los pies, se amontona y por fuera es un sitio, con árboles y sombras que andan.
+- **El Mar abierto:** el agua empuja un muro, que se queda colgado y rompe de una punta a otra. Olas con almenas, una columna de tres cordones y un final en embudo.
+- **El Señor del elemento:** siete estallidos, cada uno con su silueta y su manera de moverse.
+- **El Hilo de vida:** una aguja enorme cose a los tuyos. Si uno va a caer, el hilo de todos corre a hacerle un nudo y se rompe por él.
+- **El Topo:** un lomo de tierra que corre, con su zanja, y el suelo que revienta al salir.
+- **Los Espejismos:** un pozo que no existe y se ve hondo desde cualquier lado, cuatro figuras que salen del mismo espejo y un espejo en el que ya has caído.
+
 ## [Blockbench] — 2027-01-01 — Materia, en el juego
 
 - **La Telaraña:** una araña de seda lleva el hilo. Ata a quien miras, te sube a un muro, cose una trampa a ras de suelo o se abre en abanico y corta. Quien cruza la trampa se lleva el hilo enredado: la araña le sube liándolo desde los tobillos.

@@ -93,6 +93,10 @@ final class Escena implements Stage {
     @Override public double floor(double x, double z) { return ground.high((int) Math.floor(x), (int) Math.floor(z)); }
     @Override public double light() { return ambient(); }
 
+    /** Dónde hay agua, si el ensayo la pone. */
+    java.util.function.Predicate<double[]> wet = at -> false;
+    @Override public boolean isWet(double[] at) { return wet.test(at); }
+
     double ambient() { return place == Place.DAY ? 1 : 0.40; }
 
     // ── Lo que se dibuja ─────────────────────────────────────────────────────

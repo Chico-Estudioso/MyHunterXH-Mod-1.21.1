@@ -50,8 +50,14 @@ public abstract class HatsuFx {
     /** De los que siguen puestos mientras pasan cosas: cada aviso que llega después es un sitio donde ha parado algo o ha pinchado a alguien, y se juntan todos en {@link Cast#bites}. */
     public boolean parries() { return false; }
 
-    /** Si esa de sus maneras no se lanza: salta sola de algo que había dejado puesto. Así no se confunde con la que se esté cargando. */
+    /** Si esa de sus maneras no se lanza: salta sola de algo que había dejado puesto. Así no se confunde con la que se esté cargando. Con un segundo aviso, lo mismo: cada uno es un dibujo aparte y el primero sigue (las olas del Mar abierto). */
     public boolean springs(int mode) { return false; }
+
+    /** El segundo aviso es para uno de los que ya lo tenían: los demás siguen en {@link Cast#others} (el Hilo de vida). */
+    public boolean gathers() { return false; }
+
+    /** Cuántos segundos se recuerda por dónde ha pisado quien lo lanza. Llega en {@link Cast#trod}. */
+    public double treads() { return 0; }
 
     /** De los que lanzan varios que cuentan como un solo golpe: a cuántos bloques del primero puede dar el segundo sin que se dibuje otra vez. */
     public double merges() { return 0; }

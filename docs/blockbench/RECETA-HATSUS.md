@@ -112,6 +112,7 @@ Todas en `client/hatsu/Pieces`, ya colocadas y con su tiempo dentro.
 | **Lo que crece** | `grown` un modelo repetido a lo largo de un camino, más fino hacia la punta (espinazos, dedos, enredaderas) · `upto` ese camino, solo hasta donde haya llegado · `web` una tela de araña y `webbed` el sitio de uno de sus cruces |
 | **Energía** | `bolt` rayo quebrado · `wave` onda, por el suelo o de pie · `ribbon` cualquier dibujo tendido entre dos puntos |
 | **Suelo** | `cracks` grietas · `crater` el suelo que salta · `scuff` lo mismo, con cuatro terrones, para los sencillos · `quake` el suelo que se levanta al pasar algo · `slab` una losa del suelo de verdad · `zone` el borde de una zona · `ring`, `dust`, `puff` polvo |
+| **Hoyos** | En `MiragesFx`, `hollow`: un pozo pintado en el suelo que se ve hondo desde cualquier sitio, sin quitar un bloque |
 | **Trozos** | `shard` un hueso que sale volando, cae, bota y se deshace · `fall` la cuenta de esa caída |
 | **Corte** | `slash` el tajo que se queda dibujado en el aire |
 | **Hilos** | `rope` la cuerda que cuelga y culebrea · `coil` las vueltas alrededor de alguien · `join`, `steps`, `chain` los eslabones por el camino · `gum` algo que se estira y se afina · `bend` una curva |
@@ -151,6 +152,8 @@ Las pinta `pintar.py`, a 32 píxeles por bloque y en grises. El dibujo dice de q
 | `rock` | Piedra | Facetas grandes de tonos distintos, juntas oscuras, cantos mordidos y luz arriba. Las grietas brillan |
 | `core` | Aura apretada, lo de dentro | Manchas claras con hilos casi blancos. Brilla entero |
 | `aura` | Una cosa hecha de aura: cadenas, agujas, cristal | Lisa, clara por los cantos y con alguna veta. Solo brillan los cantos |
+| `cloud` | Niebla y espuma: lo blando | Casi blanca y casi sin contraste, sin juntas ni cantos. Va en pocos cubos y grandes, con `glow: 1` |
+| `mirror` | Espejo y cristal roto | Franjas en diagonal claras y oscuras, y un canto que brilla |
 
 - **Dos colores por hueso:** lo macizo, casi gris con un 14 % del color de quien lanza; lo que brilla, el color vivo tirando a blanco.
 - **Lo macizo recibe la luz del sitio y lo que brilla no.** El polvo tampoco brilla: de noche se delataba.
@@ -215,6 +218,7 @@ Cuando el autor diga que sí a uno:
 | En el ensayo | Qué hace |
 |---|---|
 | `"camina"` `[[segundo, x, y, z], …]` | Mueve a quien lanza: el gancho, subirse al tronco |
+| `"agua"` `[[segundo, radio, alto], …]` | El agua que pone el juego, para ensayar lo que va encima. Dentro, `s.isWet(sitio)` dice que sí |
 | `"mira"` `[[segundo, giro, altura], …]` | Mueve hacia dónde mira, en radianes: las Espinas siguen la mirada. Por tus ojos, la cámara sube y baja con ella: si lo que se ve está a tus pies, que mire abajo |
 | `"pega"` `[segundo, …]` | Cuándo le pegan a él. Llega en `c.hurt` |
 | `"punto"` `[x, y, z]` | El sitio al que da, cuando no es a alguien |
@@ -264,8 +268,10 @@ Cuando el autor diga que sí a uno:
 | `swarm()` | Cuántos lanza y se siguen de uno en uno. Llegan en `c.swarm` y `c.down` | 0: ninguno |
 | `pierces()` | Atraviesa a la gente: el dibujo sigue al de verdad, y cada mordisco llega en `c.bites` | No |
 | `parries()` | Sigue puesto mientras pasan cosas: cada aviso que viene después es un sitio donde ha parado algo o a quien ha pinchado, y se juntan todos en `c.bites` (el Remolino, el escudo de hierro, las Espinas) | No: es otro golpe |
-| `springs(modo)` | Esa manera no se lanza: salta sola de algo que había dejado puesto (quien cae en la trampa). Así no se queda con la que se esté cargando | No |
+| `springs(modo)` | Esa manera no se lanza: salta sola de algo que ya estaba puesto (quien cae en la trampa), o es otra orden para algo que sigue ahí (las olas y la columna del mar). Es un dibujo aparte, también si el aviso es un `.again()` | No |
 | `merges()` | A cuántos bloques un segundo golpe es el mismo que el primero | 0: son dos |
+| `gathers()` | El segundo aviso es para **uno** de los que ya tenía: ese pasa a ser el objetivo y los demás siguen en `c.others` (el rescate del Hilo de vida) | No: se olvidan |
+| `treads()` | Cuántos segundos de sus pisadas hacen falta. Llegan en `c.trod`, la última primero: `x, y, z, hace cuánto` (la zanja del Topo) | 0: ninguna |
 | `hides(c)` | Que quien lo lanza no se dibuja: ni el cuerpo ni las manos. El nombre sí (la Niebla roja) | No |
 | `swings()` | Cuándo sale cada golpe de una tanda. Luego `c.swing(k, ladeo)` da el sitio y hacia dónde miraba **en ese momento**: lo que ya ha salido no gira con quien lanza (el Desgarro) | Ninguno |
 | `follows()` | Va con quien lo lanza aunque ya lo haya soltado | No: se queda donde lo soltó |
@@ -347,6 +353,12 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 | El hueso salía gris | El tono de la pieza, por debajo de 0,3 | Entre 0,35 y 0,5: lo claro tiene que ir casi en blanco |
 | La miniatura de la torre tapaba la mira | Estaba medida por lo ancho, y la torre es alta | Ponerle tope también a lo alto |
 | El cierre de los 64 golpes parecía un barril | Las losas de fuera se ensanchan, y al cerrarse no hacen punta | Otra pieza para lo de arriba, que ocupa su sitio a media subida |
+| La niebla parecía un montón de piedras | Cubos pequeños, con sombra en las caras y las juntas a la vista | Pocos y grandes, que se iluminen solos, y **velos transparentes por delante**. Los velos llegan con lo primero y se van los últimos |
+| El fuego salía rosa por dentro | `vivid()` de un naranja tirando a rojo se va al rosa | Las llamas pintadas, desde el amarillo: `0xFFA21E` |
+| El veneno no se veía sobre la hierba | Verde encima de verde | Un charco morado y oscuro debajo, con el borde verde |
+| El pozo parecía un disco pintado | Un solo color que se apagaba hacia dentro | El corte del suelo por capas, hierba, tierra y piedra, **calculado desde los ojos de quien mira** (`MiragesFx.hollow`): así es hondo desde cualquier lado |
+| `chain` se paraba con un error | Busca los huesos `link` y `tip`, y el modelo no los tenía | Para un cordón sin eslabones, `grown` |
+| El hilo le tapaba la vista a quien lo lanza | El camino salía del pecho, pegado a los ojos | Por sus ojos no se dibuja lo que pase a menos de bloque y cuarto |
 
 ## Los que hay, por parecido
 
@@ -494,12 +506,12 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Campo de niebla (`mist_field`) | `zona` | Avanzado | Un banco de niebla con cuerpo, como una nube posada en el suelo | Sale de ti rodando por el suelo, se amontona en el borde y se queda respirando. Dentro se mueven sombras que no son nadie. Se abre a jirones |
-| Mar abierto (`open_sea`) | `onda` | Maestro | Una pared de agua en círculo que se abre desde tus pies | Un silencio, el agua sube en corro y te levanta. Las olas son murallas con cresta; la columna sube girando. Al acabar se va por el centro, como por un desagüe |
-| Señor del elemento (`element_lord`) | `onda` | Avanzado | Siete coronas distintas, una por elemento | El elemento se aprieta encima de la mano y estalla a su manera: el fuego sube, el agua rompe, el hielo cruje, el veneno se arrastra, el rayo salta, el viento gira y la tierra se levanta. Luego te queda un aro pequeño suyo |
-| Hilo de vida (`life_thread`) | `hilo` | Maestro | Una aguja enorme que cose el aire entre los tuyos | Da una puntada en cada uno, el hilo se tensa y late despacio. Cuando alguien va a morir, todo el hilo corre hacia él, hace un nudo, lo levanta y se rompe |
-| Topo (`mole`) | `zona` | Principiante | Un montón de tierra que corre | Te hundes de un giro, el montón abre un surco y, al salir, el suelo revienta hacia arriba con quien tenga encima |
-| Espejismos (`mirages`) | `zona` | Avanzado | El suelo roto como un espejo, con negro debajo | Se raja, los trozos caen y queda un agujero que no existe. Tus tres copias salen de tus propios trozos. A quien cree morirse se le parte el cuerpo en cachos y se los queda mirando |
+| Campo de niebla (`mist_field`) | `zona` | Avanzado | Un banco de niebla con cuerpo, del que asoman las copas de unos árboles | Rueda desde los pies pegada al suelo y se amontona en el borde. Desde fuera es un sitio: hay árboles, y gente que anda, se para y mira, una con un farol. Se abre en jirones y el velo es lo último que se va |
+| Mar abierto (`open_sea`) | `onda` | Maestro | Una muralla de agua en corro, con espuma por encima | El agua corre empujando un muro, el muro se queda colgado en silencio y rompe de una punta a otra. La ola es una muralla con almenas; la columna, tres cordones trenzados con una copa arriba. Al acabar se quita el tapón: el mar se levanta en embudo, se cierra sobre ti y cae la última gota |
+| Señor del elemento (`element_lord`) | `onda` | Avanzado | Siete estallidos, cada uno con su silueta | Se aprieta en la mano y estalla a su manera: lenguas que se doblan, una corona de salpicadura, lunas de hielo quietas, goterones que reptan, zigzags que se clavan, hojas tumbadas que giran y lajas de pie. Después le quedan tres trozos dando vueltas a la cintura |
+| Hilo de vida (`life_thread`) | `hilo` | Maestro | Una aguja de coser heridas, curva y tan larga como un brazo | Callada sobre la mano; los cose a todos de un tirón, con una puntada en cruz a cada uno, y el hilo se tensa y late. Si alguien va a caer, el hilo entero corre hacia él, lo envuelve, hace un nudo, lo sostiene y se rompe. Si no, la aguja lo deshace puntada a puntada |
+| Topo (`mole`) | `zona` | Principiante | Un lomo de tierra que corre | Se hunde girando como una barrena, el lomo deja una zanja que se cierra sola y el suelo revienta en losas con quien tenga encima. Todo es suelo de verdad: no lleva modelo |
+| Espejismos (`mirages`) | `zona` | Avanzado | Un pozo con el borde de espejo roto | El suelo se raja, los trozos se vencen y caen a un pozo que no existe, hondo desde donde se mire. Las tres copias salen de un espejo que estalla, y a los cuatro sitios llega lo mismo. A quien cree que muere se le planta detrás un espejo en el que ya ha caído, y el corazón se le parte encima |
 
 ### Lote 11
 

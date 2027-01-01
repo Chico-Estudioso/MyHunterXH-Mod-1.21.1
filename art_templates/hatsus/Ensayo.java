@@ -80,6 +80,9 @@ public final class Ensayo {
         double[][] camina = {};
         /** Hacia dónde mira en cada golpe de los suyos: cuándo, giro e inclinación, en radianes. Para los que siguen la mirada. */
         double[][] mira = {};
+        /** El agua que pone el juego: cuándo, hasta qué radio llega y a qué altura. Y a qué altura nadan en ella los demás. */
+        double[][] agua = {};
+        double flota;
         /** Cuándo le pegan a quien lo lanza. */
         double[] pega = {};
         /** El punto al que ha dado, si no es alguien ni un bloque de delante; y las paredes que hay, de ladrillo (x, y, z del centro, y ancho, alto y fondo). */
@@ -171,6 +174,8 @@ public final class Ensayo {
         };
         s.ground(s.ground, 0, c.crater > 8 ? (int) middle : 2, c.crater > 8 ? 30 : 22);
 
+        if (papel.agua.length > 0) pool(s, along(papel.agua, t), c.beat);
+
         // Quien lo lanza
         c.feet = new double[] {0, fallen(s.ground.high(0, 0), t - papel.rompe) + flown(t)[1], flown(t)[0]};
         c.run = scaled(sub(new double[] {0, 0, flown(t)[0]}, new double[] {0, 0, flown(t - 0.05)[0]}), 20);
@@ -178,6 +183,7 @@ public final class Ensayo {
             c.feet = along(papel.camina, t);
             c.run = scaled(sub(c.feet, along(papel.camina, t - 0.05)), 20);
         }
+        if (fx.treads() > 0) c.trod = IntStream.range(0, (int) Math.ceil(20 * Math.min(t, fx.treads()))).mapToObj(k -> { double[] at = stood(t - k / 20.0); return new double[] {at[0], at[1], at[2], k / 20.0}; }).toArray(double[][]::new);
         c.swings = Arrays.stream(fx.swings()).mapToObj(when -> {
             double[] at = papel.camina.length > 0 ? along(papel.camina, Math.min(t, when)) : c.feet, eyes = papel.mira.length > 0 ? along(papel.mira, Math.min(t, when)) : new double[2];
             return new double[] {at[0], at[1], at[2], eyes[0], eyes[1]};
@@ -217,7 +223,7 @@ public final class Ensayo {
             push = papel.remate[1] * (1 - Math.exp(-after * 2.2));
             up = papel.remate[2];
         }
-        double fz = papel.distancia + push - pull[0], fy = pull[1] + (after < 0 ? 0 : Math.max(s.floor(0, fz), Pieces.fall(0, (float) up, (float) s.floor(0, fz), (float) after)[0]));
+        double fz = papel.distancia + push - pull[0], fy = papel.flota + pull[1] + (after < 0 ? 0 : Math.max(s.floor(0, fz), Pieces.fall(0, (float) up, (float) s.floor(0, fz), (float) after)[0]));
         float[][] his = Escena.stand();
         if (after >= 0 && !papel.cura) PoseRig.solve(his, hurt(), (float) (Math.min(1, after / 0.05) * (1 - smooth((after - 0.9) / 0.5)) * (up > 0 ? 1 : 0.35)), 1, 0);
         if (papel.bloque) s.cube(new double[] {0.5, 0.5, Math.floor(papel.distancia) + 0.5}, new double[3], 1, Escena.BRICKS, 0xFFFFFF);
@@ -226,7 +232,7 @@ public final class Ensayo {
         else s.person(Escena.placed(his, 0, fy, fz, Math.PI), foe, after >= 0 && after < 0.4 && !papel.cura ? 0xFF9090 : 0xFFFFFF);
         c.target = papel.bloque ? c.struck : new double[] {0, fy, fz};
         for (double[] o : papel.otros) {
-            double run = after < 0 ? 0 : push, far = Math.hypot(o[0], o[1]), x = o[0] + o[0] / far * run, z = o[1] + o[1] / far * run, y = after < 0 ? 0 : Math.max(0, Pieces.fall(0, (float) up, 0, (float) after)[0]);
+            double run = after < 0 ? 0 : push, far = Math.hypot(o[0], o[1]), x = o[0] + o[0] / far * run, z = o[1] + o[1] / far * run, y = papel.flota + (after < 0 ? 0 : Math.max(0, Pieces.fall(0, (float) up, 0, (float) after)[0]));
             s.shadow(s.ground, x, z, 0.5);
             s.person(Escena.placed(his, x, y, z, Math.atan2(o[0], o[1]) + Math.PI), foe, after >= 0 && after < 0.4 && !papel.cura ? 0xFF9090 : 0xFFFFFF);
         }
@@ -286,6 +292,28 @@ public final class Ensayo {
         if (way == null || t < way[0]) return new double[] {0, 0};
         double u = clamp((t - way[0]) / way[1]);
         return new double[] {way[2] * (1 - Math.pow(1 - u, 1.6)), way[3] * 4 * u * (1 - u)};
+    }
+
+    /** Dónde tiene los pies, con su derecha y todo. */
+    private double[] stood(double t) { return papel.camina.length > 0 ? along(papel.camina, t) : new double[] {0, flown(t)[1], flown(t)[0]}; }
+
+    /** El agua del juego: la tapa y el canto. */
+    private static void pool(Escena s, double[] how, int beat) {
+        double r = how[0], high = how[1];
+        s.wet = at -> Math.hypot(at[0], at[2]) < r && at[1] < high;
+        if (r < 0.5 || high < 0.05) return;
+        Print print = new Print(List.of("pool", beat % FxPainter.WATER_TURN), FxPainter.WATER, FxPainter.WATER, p -> FxPainter.water(p, 0x2F66D8, beat % FxPainter.WATER_TURN, 0.5F));
+        for (int x = -(int) r - 1; x <= r; x++) for (int z = -(int) r - 1; z <= r; z++) {
+            if (Math.hypot(x + 0.5, z + 0.5) > r) continue;
+            s.glow(new double[][] {{x, high - 0.02, z}, {x + 1, high - 0.02, z}, {x + 1, high - 0.02, z + 1}, {x, high - 0.02, z + 1}}, com.myhunterxh.client.hatsu.Pieces.plain(0x2A5FC8), 0xFFFFFF, 0.45);
+            s.glow(new double[][] {{x, high, z}, {x + 1, high, z}, {x + 1, high, z + 1}, {x, high, z + 1}}, print, 0xFFFFFF, 0.6);
+            for (int k = 0; k < 4; k++) { // el canto, donde no sigue
+                int dx = k == 0 ? 1 : k == 1 ? -1 : 0, dz = k == 2 ? 1 : k == 3 ? -1 : 0;
+                if (Math.hypot(x + dx + 0.5, z + dz + 0.5) <= r) continue;
+                double a = x + 0.5 + dx * 0.5, b = z + 0.5 + dz * 0.5;
+                s.glow(new double[][] {{a - dz * 0.5, high, b - dx * 0.5}, {a + dz * 0.5, high, b + dx * 0.5}, {a + dz * 0.5, 0, b + dx * 0.5}, {a - dz * 0.5, 0, b - dx * 0.5}}, print, 0xC8D8F0, 0.75);
+            }
+        }
     }
 
     private double[] stands(double t) { return papel.camina.length > 0 ? along(papel.camina, t) : new double[] {0, flown(t)[1], flown(t)[0]}; }
