@@ -244,7 +244,7 @@ public class PieceScreen extends NenScreen {
             onClose();
             return true;
         }
-        int at = bench ? -1 : tabAt(3, l + 8, t + HEAD + 2, W - 16, mx, my);
+        int at = bench ? -1 : RaceScreen.tabAt(l + 8, t + HEAD + 2, W - 16, mx, my);
         if (at >= 0 && at != 1) {
             click();
             this.minecraft.setScreen(RaceScreen.tab(at, parent));

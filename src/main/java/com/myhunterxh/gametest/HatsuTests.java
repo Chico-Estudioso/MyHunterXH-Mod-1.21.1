@@ -166,7 +166,7 @@ public final class HatsuTests {
         void reset(HatsuTechnique next) {
             clear();
             tech = next;
-            // Cada Hatsu de nacimiento, con su raza. Los demás, con quien no tiene nada a favor ni en contra.
+            // Cada Hatsu de una raza, con la suya. Los demás, con quien no tiene nada a favor ni en contra.
             Races.become(p, next instanceof BirthHatsu birth ? birth.race : Race.HUMANA, HunterClan.NONE);
             lostA = lostB = spent = healed = hurt = fastest = pulled = 0;
             worn.clear();
@@ -385,6 +385,27 @@ public final class HatsuTests {
         trial("marea", s -> s.hitsBoth(40) + s.check(s.pulled > 0.5, "no empuja"));
         trial("aullido", s -> s.foeHas("bound") + s.selfHas("speed:2"));
         trial("mollogones", s -> s.check(s.lostA + s.lostB >= 100, "daña " + (s.lostA + s.lostB)));
+        // De la aldea
+        trial("bandada", s -> s.sees("perdido") + s.foeHas("blindness", "glowing") + s.otherHas("blindness", "glowing"));
+        TRIALS.put("niebla_roja", new Trial(1, s -> {}, (s, t) -> {
+            if (t != 10 && t != 60) return;
+            boolean landed = s.p.hurt(s.a.damageSources().mobAttack(s.a), 6);
+            if (landed == (t == 60)) s.saw.add(t == 60 ? "cuerpo" : "intocable");
+        }, s -> s.sees("intocable", "cuerpo")));
+        TRIALS.put("canon_nucleo", new Trial(1, s -> {}, (s, t) -> {
+            if (s.cap.race().isHot()) s.saw.add("caliente"); else if (s.saw.contains("caliente")) s.saw.add("frío");
+        }, s -> s.hits(100) + s.check(s.lostB == 0, "da a quien no está en la fila") + s.sees("caliente", "frío")));
+        TRIALS.put("burbuja", new Trial(1, s -> {}, (s, t) -> {
+            arrow(s, t);
+            if (t == 40) s.p.setAirSupply(20);
+            if (t == 42 && s.p.getAirSupply() == s.p.getMaxAirSupply()) s.saw.add("aire");
+        }, s -> s.check(s.hurt == 0, "la flecha llega") + s.sees("aire")));
+        trial("desgarro", s -> s.hitsBoth(100) + s.foeHas("bleeding:3") + s.otherHas("bleeding:3"));
+        trial("dentellada", s -> {
+            s.p.setHealth(6.0F);
+            s.health(s.a, 480); // a medias: cuanto más herido esté, más cura
+            s.a.setHealth(240);
+        }, s -> s.hits(80) + s.check(s.healed >= s.p.getMaxHealth() * 0.05, "cura " + s.healed));
     }
 
     /** El paquete, como si llegara de ese jugador. */

@@ -64,14 +64,14 @@ y a poder usarse. (No confundir con los 6 *Talismanes de Nen* que se fabrican y 
 
 | Personaje | Papel | ¿Existe? |
 |---|---|---|
-| **El Corredor** | Tu contacto en el puerto bajo. Vende información a todos y lealtad a nadie | ✅ Contacto del Teléfono |
-| **Kurapika** | Guardaespaldas de la Familia Sorède. Sabe lo que hace el talismán | ✅ |
-| **Familia Sorède** 🟨 | La que custodiaba el talismán. Vieja, orgullosa, en ruinas | ✅ Contacto del Teléfono |
+| **El Más Desconocido** | Tu contacto en el puerto bajo. Vende información a todos y lealtad a nadie | ✅ Contacto del Teléfono |
+| **Kurapika** | Guardaespaldas del Cartel Yevia. Sabe lo que hace el talismán | ✅ |
+| **Cartel Yevia** 🟨 | La que custodiaba el talismán. Vieja, orgullosa, en ruinas | ✅ Contacto del Teléfono |
 | **Familia Bruzzo** 🟨 | La que pagó para robarlo. Usa a su gente como ratas de laboratorio | ❌ |
 | **Miembro / Verdugo Púrpura** | Rasos del Corazón Carmesí | ✅ |
 | **Forzado** | Persona sin Nen a la que abrieron los nodos a la fuerza. Pega fuerte y dura poco | ✅ Skin provisional |
 | **La Vena** | Primera teniente. Rapidísima (Transmutadora) | ✅ Skin provisional |
-| **El Sangrador** | Dirige el taller donde se extrae el aura (Conjurador) | ✅ Skin provisional |
+| **Polo el Carmesí** | Dirige el taller donde se extrae el aura (Conjurador) | ✅ Skin provisional |
 | **Arteria Carmesí** | Segunda al mando. Frena y debilita (Manipuladora) | ✅ |
 | **Corazón Escarlata** | El líder. En su segunda fase usa el talismán (Especialista) | ✅ |
 
@@ -81,13 +81,13 @@ En el juego desde #296, sin confirmar por el autor.
 
 | # | Capítulo | Qué haces | Enemigos | Rango | Premio |
 |---|---|---|---|---|---|
-| 1 | **El encargo** | Netero te manda al puerto bajo | — | ★1 | Contacto: el Corredor |
+| 1 | **El encargo** | Netero te manda al puerto bajo | — | ★1 | Contacto: el Más Desconocido |
 | 2 | **Un nombre en el puerto** | 3 encargos cortos: para las familias o para la Asociación | Matones, Miembros Púrpura | ★1 | Jenny + reputación del bando |
 | 3 | **El cuerpo vacío** | Investigas una guarida: un usuario de Nen sin una gota de aura | 1er Forzado + 2 rasos | ★1 | Pista + ficha de bestiario |
-| 4 | **La Familia Sorède** | Kurapika te cuenta qué es el talismán | — | ★1 | Contacto: Sorède |
+| 4 | **El Cartel Yevia** | Kurapika te cuenta qué es el talismán | — | ★1 | Contacto: Yevia |
 | 5 | **La caravana** | Proteges un convoy durante 3 oleadas | Verdugos + Forzados | ★1 | Ficha de Gacha |
 | 6 | **La Vena** | Primer duelo de verdad | **La Vena** | ★2 | Hatsu o Mau a elegir |
-| 7 | **El taller** | Rompes 4 máquinas de extracción antes de que acabe el tiempo | **El Sangrador** + rasos | ★2 | Receta de Ciencia Quimera |
+| 7 | **El taller** | Rompes 4 máquinas de extracción antes de que acabe el tiempo | **Polo el Carmesí** + rasos | ★2 | Receta de Ciencia Quimera |
 | 8 | **La subasta** | El mercado negro. Pujas, y todo salta por los aires | **Arteria Carmesí** + escolta | ★2 | Acceso al mercado negro |
 | 9 | **Nodos abiertos** | Pierdes. El talismán te salva: lo usas por primera vez | Oleada imposible sin él | ★3 | Aprendes a usar el talismán |
 | 10 | **El corazón deja de latir** | Combate final en 2 fases y decisión | **Corazón Escarlata** | ★3 | Talismán + final elegido |
@@ -106,7 +106,7 @@ En el juego desde #296, sin confirmar por el autor.
 >
 > **Forzado:** Me dijeron... que no dolería...
 
-**Cap. 4 — La Familia Sorède**
+**Cap. 4 — El Cartel Yevia**
 
 > **Kurapika:** Todos nacemos con los nodos dormidos. Abrirlos despacio lleva meses. Abrirlos a golpes puede
 > matarte.
@@ -115,7 +115,7 @@ En el juego desde #296, sin confirmar por el autor.
 >
 > **Kurapika:** Dáselo a un ejército y tendrás cien usuarios de Nen durante un minuto. Cien muertos, después.
 >
-> **Jugador puede preguntar:** ¿Quién lo hizo? — **Kurapika:** Nadie lo sabe. Los Sorède lo guardaban porque
+> **Jugador puede preguntar:** ¿Quién lo hizo? — **Kurapika:** Nadie lo sabe. Los Yevia lo guardaban porque
 > les daba miedo, no porque fuera suyo.
 
 **Cap. 8 — La subasta**
@@ -235,7 +235,7 @@ Los jefes siguen siendo 7 y en el mismo orden. Neferpitou y Meruem abren el cami
 - La flor no habla, pero en el Palacio **hay una voz**: sale por el chat, firmada con interrogaciones, cada vez que entras. Es la de quien lo controla todo, el enemigo final.
 - **Un enemigo por renacer, siempre delante del mismo trono:** la flor en el primero, PilarDeath en el segundo y, en el tercero, el enemigo final.
 
-- **La voz no es del Primero** (K5, la A): le vences en el tercer renacer y sigue hablando. Es el Sin Nombre, y el final de verdad es contra él, en el quinto. [Paso a paso](#de-quién-es-la-voz-).
+- **La voz no es del Primero** (K5, la A): le vences en el tercer renacer y sigue hablando. Es Lo Olvidado, y el final de verdad es contra él, en el quinto. [Paso a paso](#de-quién-es-la-voz-).
 
 ⚠️ **El juego todavía cuenta la versión de antes,** la del Primero, que es la que sigue escrita más abajo.
 
@@ -281,12 +281,12 @@ Las dos salidas empiezan igual: la flor, PilarDeath y, en el tercero, el Primero
 |---|---|---|
 | **Las Puertas del Continente** | Las abre la voz, con la sala vacía y el mapa en el suelo | Igual |
 | **Tercer renacer** | Vences al Primero. Se calla… y la voz sigue hablando | Vences al Primero. La voz se calla para siempre |
-| **Cuarto** | Beyra te da su nombre. Se lo dices a Iven, y te cuenta que él lleva cincuenta años oyéndola | Beyra te da su nombre, y es la despedida, como hoy |
-| **Quinto** | Contra la voz: el Sin Nombre. Ese es el final de verdad | Voluntario, como hoy, sin enemigo |
-| **El Sin Nombre** | Quien mueve la mano de Iven. Es lo que se confirmó en la R3 | Solo un sitio para después del final |
+| **Cuarto** | Sergon te da su nombre. Se lo dices a Iven, y te cuenta que él lleva cincuenta años oyéndola | Sergon te da su nombre, y es la despedida, como hoy |
+| **Quinto** | Contra la voz: Lo Olvidado. Ese es el final de verdad | Voluntario, como hoy, sin enemigo |
+| **Lo Olvidado** | Quien mueve la mano de Iven. Es lo que se confirmó en la R3 | Solo un sitio para después del final |
 | **Lo que cuesta** | El combate del tercero y el último acto, que ya estaba en la lista | Solo el combate del tercero |
 
-**Por qué la A.** Guarda el golpe más fuerte para el final y no toca lo que ya dicen Beyra e Iven.
+**Por qué la A.** Guarda el golpe más fuerte para el final y no toca lo que ya dicen Sergon e Iven.
 
 **Cuidado con Brion,** que también es una planta y sale en el Continente. Su modelo ya es otro, y conviene que se cuente como parienta o que no se mencione.
 
@@ -475,9 +475,9 @@ tercera vez**, y eso se le recuerda en todo momento.
 | # | Capítulo | Qué cambia respecto al arco 2 |
 |---|---|---|
 | 1 | **El encargo** | Netero no pide el talismán. Pide la semilla |
-| 2 | **Un nombre en el puerto** | El Corredor cree que ya le debes un favor, y no sabe por qué |
+| 2 | **Un nombre en el puerto** | El Más Desconocido cree que ya le debes un favor, y no sabe por qué |
 | 3 | **El cuerpo vacío** | A este no le han quitado el aura. Respiró aire de fuera |
-| 4 | **La Familia Sorède** | Kurapika cuenta qué es la semilla y qué da |
+| 4 | **El Cartel Yevia** | Kurapika cuenta qué es la semilla y qué da |
 | 5 | **La caravana** | Es lo que va en la caja |
 | 6 | **La Vena** | Se la lleva ella |
 | 7 | **El taller** | Intentan que brote a la fuerza, con aura robada |
@@ -491,7 +491,7 @@ tercera vez**, y eso se le recuerda en todo momento.
 >
 > **Corredor:** Llevaba un frasco vacío. En la etiqueta solo ponía «fuera».
 
-**Cap. 4 — La Familia Sorède**
+**Cap. 4 — El Cartel Yevia**
 
 > **Kurapika:** El aire del Continente no está hecho para nosotros. Entras, respiras dos veces y te ahogas de pie.
 >
@@ -501,7 +501,7 @@ tercera vez**, y eso se le recuerda en todo momento.
 
 **Cap. 7 — El taller**
 
-> **El Sangrador:** Diez personas de aura le he dado. ¡Diez! Y no abre.
+> **Polo el Carmesí:** Diez personas de aura le he dado. ¡Diez! Y no abre.
 >
 > **Corredor:** *(mirando la semilla)* Claro que no. Se la has quitado a otros. Solo bebe de quien se la da.
 
@@ -556,11 +556,11 @@ Cada jefe tiene su frase al empezar el combate, y los vecinos de las poblaciones
 🟦 Seis distritos, en orden y cada vez más difíciles. Al liberar uno se pueden usar en él las cartas de Pórpora. 🟦 Las cinco calamidades del manga, más otras tres
 nuestras tras la Segunda Muralla.
 
-🟨 No hay personajes, así que la historia la cuentan los **cuadernos de la primera expedición**, uno por faro. Los escribe Dorn, el cartógrafo:
+🟨 No hay personajes, así que la historia la cuentan los **cuadernos de la primera expedición**, uno por faro. Los escribe Rimbanen, el cartógrafo:
 
 | Faro | Cuaderno |
 |---|---|
-| Campamento | «Día 1. Somos ciento cuarenta y nueve. Beyra dice que las Puertas ya estaban abiertas. Nadie pregunta quién las abrió.» |
+| Campamento | «Día 1. Somos ciento cuarenta y nueve. Sergon dice que las Puertas ya estaban abiertas. Nadie pregunta quién las abrió.» |
 | Tierra Roja | «Día 19. La planta no nos persigue. Nos espera. Hoy éramos ciento diez.» |
 | Dunas de Hueso | «Día 34. Anoche sonó la campana. Esta mañana, Ruiz enterró a su hermano y luego dijo que él no tenía hermanos.» |
 | Selva Muda | «Día 52. Aquí no se oye nada. Ni el corazón. He escrito mi nombre en el brazo por si acaso.» |
@@ -574,7 +574,7 @@ La última hoja está en la guarida de Zobae:
 
 ### Escena 12 — Cinco alientos 🟨
 
-> **El Primero:** Dorn tenía mala letra. Pero lo contó bien.
+> **El Primero:** Rimbanen tenía mala letra. Pero lo contó bien.
 >
 > **El Primero:** Has traído lo que yo no pude. Ya no te queda nada que enseñarme, y a mí me queda una cosa: detrás de la Segunda Muralla también hay alguien contando.
 >
@@ -629,13 +629,13 @@ Empieza **al renacer por tercera vez** y termina cuando se puede **renacer por c
 
 **La hoguera**
 
-> «Cuento cada noche. Si me salto a alguien, empiezo otra vez. Somos ciento cuarenta y seis. —Beyra»
+> «Cuento cada noche. Si me salto a alguien, empiezo otra vez. Somos ciento cuarenta y seis. —Sergon»
 
 **El primer recuerdo**
 
 > *(Es una chapa de latón. La ceniza se cae sola al tocarla.)*
 >
-> **Beyra:** Ahí hay alguien. No se mueren, ¿sabes? Pero se les va quedando todo por el camino. Lo primero, el nombre.
+> **Sergon:** Ahí hay alguien. No se mueren, ¿sabes? Pero se les va quedando todo por el camino. Lo primero, el nombre.
 
 **Las chapas**
 
@@ -643,7 +643,7 @@ Empieza **al renacer por tercera vez** y termina cuando se puede **renacer por c
 |---|---|
 | Mateo Ruiz | Enterró a su hermano, y al día siguiente preguntó de quién era la tumba |
 | Andrés Ruiz | El hermano. Por detrás de la chapa: «Si la encuentras, dásela a Mateo» |
-| Hale | Llevaba la sal contada para cien días. Le sobró la de diez |
+| Bronze | Llevaba la sal contada para cien días. Le sobró la de diez |
 | Osk | Venía de herrero. Fue quien oyó primero el martillo. Dijo que llevaba mal el compás |
 | Vendel | Se apuntó con el nombre de otro. El suyo no estaba en ninguna lista. Ahora sí |
 | Pell | Quien menos años tenía. Mintió con la edad y todo el mundo lo sabía |
@@ -653,19 +653,19 @@ Empieza **al renacer por tercera vez** y termina cuando se puede **renacer por c
 
 > *(El martillo no para. Nunca ha parado. Debajo del yunque hay latón fundido, y en el latón, letras.)*
 
-> **Beyra:** Ha parado. Cincuenta años, y ha parado. Ya tengo cómo llamarlos.
+> **Sergon:** Ha parado. Cincuenta años, y ha parado. Ya tengo cómo llamarlos.
 
 ### Arco 10 — Las caras (Mar Colgante)
 
 **La puerta**
 
-> **Beyra:** Los de ahí no te van a hacer daño. Solo miran. Es ella la que no deja de mirar.
+> **Sergon:** Los de ahí no te van a hacer daño. Solo miran. Es ella la que no deja de mirar.
 >
-> **Beyra:** Repite. Esta vez son cuatro.
+> **Sergon:** Repite. Esta vez son cuatro.
 
 **La hoguera**
 
-> «Tengo los nombres y no sé de quién son. Esta mañana he llamado a Hale y me ha contestado otra persona. —Beyra»
+> «Tengo los nombres y no sé de quién son. Esta mañana he llamado a Bronze y me ha contestado otra persona. —Sergon»
 
 **Los reflejos.** Charcos en los que se ve a alguien que no eres tú.
 
@@ -679,23 +679,23 @@ Empieza **al renacer por tercera vez** y termina cuando se puede **renacer por c
 | Ofelia Marr | Miraba atrás en cada loma, por si alguien se quedaba. Al final se quedó ella |
 | Tarn | Tiene los ojos cerrados. Parece que está contando |
 
-**Numa**
+**Caribdis**
 
 > *(El agua no se mueve. Tú sí te mueves, y tu reflejo llega tarde.)*
 
-> **Beyra:** Hale tiene los ojos verdes. Se me había olvidado que alguien pudiera tener los ojos verdes.
+> **Sergon:** Bronze tiene los ojos verdes. Se me había olvidado que alguien pudiera tener los ojos verdes.
 
 ### Arco 11 — Las voces (Tierra Viva)
 
 **La puerta**
 
-> **Beyra:** Esta la cerré la última. Y tardé, porque desde aquí se oye cantar.
+> **Sergon:** Esta la cerré la última. Y tardé, porque desde aquí se oye cantar.
 >
-> **Beyra:** Cinco. Y no te sientes.
+> **Sergon:** Cinco. Y no te sientes.
 
 **La hoguera**
 
-> «Los llamo por su nombre y me miran. Ya saben que soy yo. Pero no contestan. —Beyra»
+> «Los llamo por su nombre y me miran. Ya saben que soy yo. Pero no contestan. —Sergon»
 
 **Los ecos.** Pliegues del suelo que repiten lo que oyeron.
 
@@ -707,7 +707,7 @@ Empieza **al renacer por tercera vez** y termina cuando se puede **renacer por c
 | Miren | Habla con alguien. Por los silencios, se nota que le contestan |
 | El guía | Nadie le preguntó cómo se llamaba. Dice: «Por aquí. Por aquí. Por aquí» |
 | Halloran | Reza, pero solo la mitad. La otra mitad la decía otro |
-| El capitán Rhoe | «¿Estamos todos?» Y luego espera |
+| El capitán Sunna | «¿Estamos todos?» Y luego espera |
 
 **Nana**
 
@@ -717,27 +717,27 @@ Empieza **al renacer por tercera vez** y termina cuando se puede **renacer por c
 
 *(Al borde de la Boca. Ya no hay piedra en medio y, aun así, no se la ve.)*
 
-> **Rhoe:** ¿Estamos todos?
+> **Sunna:** ¿Estamos todos?
 >
-> **Beyra:** Ciento cuarenta y cuatro. Ciento cuarenta y cinco. Y yo.
+> **Sergon:** Ciento cuarenta y cuatro. Ciento cuarenta y cinco. Y yo.
 >
-> **Beyra:** Ciento cuarenta y seis. Es la primera vez que me sale.
+> **Sergon:** Ciento cuarenta y seis. Es la primera vez que me sale.
 >
-> **Beyra:** Dorn escribió que las Puertas ya estaban abiertas y que nadie preguntó quién las abrió. Las abrí yo. La otra vez.
+> **Sergon:** Rimbanen escribió que las Puertas ya estaban abiertas y que nadie preguntó quién las abrió. Las abrí yo. La otra vez.
 >
-> **Beyra:** Vine sola y perdí. Volví a empezar, sin nadie que supiera quién era, y pensé: la próxima vez traigo gente. Traje a ciento cuarenta y ocho.
+> **Sergon:** Vine sola y perdí. Volví a empezar, sin nadie que supiera quién era, y pensé: la próxima vez traigo gente. Traje a ciento cuarenta y ocho.
 >
-> **Beyra:** Por eso los cuento. Yo sé lo que es que no se acuerde nadie.
+> **Sergon:** Por eso los cuento. Yo sé lo que es que no se acuerde nadie.
 
-> **Beyra:** Al que os espera en el Palacio le gusta que lo llamen el Primero. No lo es. Fue el primero que volvió a casa.
+> **Sergon:** Al que os espera en el Palacio le gusta que lo llamen el Primero. No lo es. Fue el primero que volvió a casa.
 >
-> **Beyra:** Se llama Iven. A él se le ha olvidado. Díselo.
+> **Sergon:** Se llama Iven. A él se le ha olvidado. Díselo.
 
 **La pregunta**
 
-> **Beyra:** Cincuenta años diciendo sus nombres cada noche. Estoy cansada. ¿Qué hago con la cuenta?
+> **Sergon:** Cincuenta años diciendo sus nombres cada noche. Estoy cansada. ¿Qué hago con la cuenta?
 
-| Respuesta | Qué dice Beyra | Título |
+| Respuesta | Qué dice Sergon | Título |
 |---|---|---|
 | «Dámela. Los cuento yo» | «Despacio, entonces. Y si te saltas a alguien, vuelves a empezar» | **Quien cuenta** |
 | «Déjalos descansar» | «Sí... Sí. Que alguien apague la luz al salir» *(Las hogueras bajan. Solo un poco)* | **Quien apagó la luz** |
@@ -749,9 +749,9 @@ Empieza **al renacer por tercera vez** y termina cuando se puede **renacer por c
 |---|---|
 | Los cuento yo | *(Los cuentas en voz baja, sin prisa. Ciento cuarenta y cinco. Detrás de ti, alguien dice: y yo.)* |
 | Que descansen | *(No cuenta nadie. Se oye el viento, y ya está. Es la primera vez en cincuenta años que aquí se puede dormir.)* |
-| Vendré a verte | **Beyra:** Has vuelto. Eso lo dicen todos, pero tú has vuelto. Anda, quédate un rato. Voy por el sesenta y dos. |
+| Vendré a verte | **Sergon:** Has vuelto. Eso lo dicen todos, pero tú has vuelto. Anda, quédate un rato. Voy por el sesenta y dos. |
 
-Si ya le has dicho su nombre a Iven, Beyra pregunta primero: «¿Se lo dijiste?». Y al contárselo: «Pequeño, dice. Siempre fue de quejarse».
+Si ya le has dicho su nombre a Iven, Sergon pregunta primero: «¿Se lo dijiste?». Y al contárselo: «Pequeño, dice. Siempre fue de quejarse».
 
 ### Escena 15 — El segundo 🟦
 

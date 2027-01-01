@@ -97,7 +97,7 @@ Es la recompensa de verdad, y sirve a las seis razas.
 
 | | Qué | Respuesta |
 |---|---|---|
-| **R18** | La historia: hicieron sin saberlo las máquinas del Sangrador, y ahora hacen lo contrario | ✅ Sí |
+| **R18** | La historia: hicieron sin saberlo las máquinas de Polo el Carmesí, y ahora hacen lo contrario | ✅ Sí |
 | **R19** | El primer autómata acabó aquí, y es una de sus pistas | ✅ Sí |
 | **R20** | Tres distintas: encendida, tomada y apagada | ✅ Sí |
 | **R21** | La Prensa como recompensa, tres de una nota por una de la siguiente | ✅ Sí |

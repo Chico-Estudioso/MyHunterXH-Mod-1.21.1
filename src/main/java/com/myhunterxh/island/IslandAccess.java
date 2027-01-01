@@ -79,9 +79,15 @@ public final class IslandAccess {
         turnBack(p, lockedMessage(zone));
     }
 
+    private static boolean isAllowed(ServerPlayer p, double x, double z) {
+        return IslandShape.isNear(x, z) ? isOpen(NenCapabilityProvider.get(p), IslandShape.zoneAt(x, z)) : ExpeditionAccess.refusal(p, x, z) == null;
+    }
+
     /** Lo devuelve al último sitio donde podía estar, o al santuario si no se sabe cuál fue. */
     private static void turnBack(ServerPlayer p, Component why) {
         Vec3 back = LAST.get(p.getUUID());
+        // Lo que ayer valía puede no valer hoy: quien cambia de raza dentro de su aldea volvería siempre al mismo sitio.
+        if (back != null && !isAllowed(p, back.x, back.z)) back = null;
         wall(p, back);
         p.stopRiding();
         if (back == null) {

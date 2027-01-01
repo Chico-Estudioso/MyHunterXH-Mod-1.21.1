@@ -11,6 +11,7 @@ import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.happening.Talk;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas;
 import com.myhunterxh.hatsu.umbrella.HatsuUpgrades;
 import com.myhunterxh.nen.HunterRank;
@@ -86,6 +87,16 @@ public final class NenCommand {
                                 .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
                                         com.myhunterxh.dimension.continent.ContinentSite.all().stream().map(s -> s.id), b))
                                 .executes(ctx -> continent(ctx.getSource(), StringArgumentType.getString(ctx, "lugar")))))
+                // /hxh aldea [umbral]  → a la aldea de tu raza (o a la humana, si la tuya aún no está), o a catorce pasos de su entrada
+                .then(Commands.literal("aldea")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> village(ctx.getSource(), true))
+                        .then(Commands.literal("umbral").executes(ctx -> village(ctx.getSource(), false)))
+                        // combate <cuál>: con los anteriores ganados, y a la piedra
+                        .then(Commands.literal("combate").then(Commands.argument("cual", StringArgumentType.word())
+                                .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                        java.util.Arrays.stream(com.myhunterxh.village.Round.values()).map(com.myhunterxh.village.Round::id), b))
+                                .executes(ctx -> bout(ctx.getSource(), StringArgumentType.getString(ctx, "cual"))))))
                 // /hxh expedicion <distrito> [guarida|puerta|fin]  → con todo lo anterior hecho. «guarida», ya con los sellos o los recuerdos;
                 // «puerta», delante de una de la Segunda Muralla; «fin», con la Calamidad del distrito ya aguantada
                 .then(Commands.literal("expedicion")
@@ -98,7 +109,7 @@ public final class NenCommand {
                                         .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.List.of("guarida", "puerta", "fin"), b))
                                         .executes(ctx -> expedition(ctx.getSource(), StringArgumentType.getString(ctx, "distrito"),
                                                 StringArgumentType.getString(ctx, "sitio"))))))
-                // /hxh sinnombre [hondura]  → al Sin Nombre, con la Brújula y a nivel 100. También: grieta [prueba], fila <modo>, todo
+                // /hxh sinnombre [hondura]  → a Lo Olvidado, con la Brújula y a nivel 100. También: grieta [prueba], fila <modo>, todo
                 .then(Commands.literal("sinnombre")
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> nameless(ctx.getSource(), "ir", "0"))
@@ -266,10 +277,11 @@ public final class NenCommand {
                 .then(Commands.literal("tunica")
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> robe(ctx.getSource())))
-                // /hxh raza <cuál>  → pasas a ser de esa raza y se abre su carnet; piezas <nota> → su mesa y con qué hacerse las diez; hatsu → despierta ya el suyo
+                // /hxh raza <cuál>  → pasas a ser de esa raza y se abre su carnet; piezas <nota> → su mesa y con qué hacerse las diez; hatsu → despierta ya el suyo; aldea → le enseña el de su aldea
                 .then(Commands.literal("raza")
                         .requires(s -> s.hasPermission(2))
                         .then(Commands.literal("hatsu").executes(ctx -> birth(ctx.getSource())))
+                        .then(Commands.literal("aldea").executes(ctx -> village(ctx.getSource())))
                         .then(Commands.literal("piezas")
                                 .then(Commands.argument("nota", StringArgumentType.word())
                                         .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
@@ -382,6 +394,27 @@ public final class NenCommand {
         return 1;
     }
 
+    /** Lleva a la aldea de su raza. Para probar. */
+    private static int village(CommandSourceStack source, boolean inside) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) return 0;
+        if (!NenCapabilityProvider.get(player).isNenUnlocked()) debug(source);
+        var home = com.myhunterxh.village.Villages.of(NenCapabilityProvider.get(player).race().race());
+        com.myhunterxh.village.Villages.visit(player, home == null ? com.myhunterxh.dimension.continent.Hollow.HUMANA : home, inside);
+        return 1;
+    }
+
+    /** Ese combate del torneo de su aldea. Para probar. */
+    private static int bout(CommandSourceStack source, String id) {
+        ServerPlayer player = source.getPlayer();
+        var round = com.myhunterxh.village.Round.byId(id);
+        if (player == null || round == null || village(source, true) == 0) return 0;
+        var home = com.myhunterxh.village.Villages.where(player);
+        if (home == null) return 0;
+        NenCapabilityProvider.get(player).village().set(home, round.ordinal());
+        return com.myhunterxh.village.Tourney.start(player, home) ? 1 : 0;
+    }
+
     /** El tercer acto, o el cuarto, por el distrito que se pida. No quita nada de lo que ya se tuviera. Para probar. */
     private static int expedition(CommandSourceStack source, String id, String where) {
         ServerPlayer player = source.getPlayer();
@@ -415,7 +448,7 @@ public final class NenCommand {
         return 1;
     }
 
-    /** El Sin Nombre sin haber llegado hasta él. Para probar. */
+    /** Lo Olvidado sin haber llegado hasta él. Para probar. */
     private static int nameless(CommandSourceStack source, String what, String with) {
         ServerPlayer player = source.getPlayer();
         if (player == null) {
@@ -786,6 +819,22 @@ public final class NenCommand {
         return 1;
     }
 
+    /** Le enseña el Hatsu de la aldea de su raza y, si ya lo sabía, se lo deja listo para lanzar. */
+    private static int village(CommandSourceStack source) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            source.sendFailure(Component.translatable("cmd.myhunterxh.players_only"));
+            return 0;
+        }
+        INenCapability cap = NenCapabilityProvider.get(player);
+        com.myhunterxh.race.birth.Births.teach(player);
+        com.myhunterxh.race.birth.VillageHatsu own = com.myhunterxh.race.birth.Births.villageOf(cap.race().race());
+        cap.setHatsuCooldown(own.id(), 0);
+        NenCapabilityProvider.sync(player);
+        source.sendSuccess(() -> Component.translatable(own.nameKey()), true);
+        return 1;
+    }
+
     /** Su mesa y lo justo para hacerse todas las de su raza con esa nota. */
     private static int pieces(CommandSourceStack source, String which) {
         ServerPlayer player = source.getPlayer();
@@ -910,7 +959,7 @@ public final class NenCommand {
         for (HatsuUmbrellas.Umbrella u : HatsuUmbrellas.forType(cap.getNenType())) {
             cap.addCompletedTrust(u.mentorId()); // confianza ganada (para probar el botón del mentor)
             cap.unlockUmbrella(u.id());
-            cap.learnHatsu(u.rootTechniqueId());
+            Loadout.learn(cap, u.rootTechniqueId());
             cap.addMentorContact(u.mentorId());
             cap.addMentorLoyalty(u.mentorId(), 40);
             for (int i = 0; i < 30; i++) cap.incrementAbilityUsage(u.rootTechniqueId());
@@ -1025,7 +1074,7 @@ public final class NenCommand {
         if (player == null) return 0;
         INenCapability cap = NenCapabilityProvider.get(player);
         NenType type = cap.getNenType();
-        source.sendSuccess(() -> Component.literal("§6Paraguas de Hatsu para tu tipo (§e"
+        source.sendSuccess(() -> Component.literal("§6Ramas de Hatsu para tu tipo (§e"
                 + type.name() + "§6):"), false);
         source.sendSuccess(() -> Component.literal("§7Puntos de habilidad: §b"
                 + HatsuUpgrades.pointsAvailable(cap) + "§7/" + HatsuUpgrades.pointsTotal(cap)
@@ -1054,15 +1103,15 @@ public final class NenCommand {
         if (player == null) return 0;
         HatsuUmbrellas.Umbrella u = HatsuUmbrellas.byId(umbrellaId);
         if (u == null) {
-            source.sendFailure(Component.literal("§cParaguas desconocido: " + umbrellaId));
+            source.sendFailure(Component.literal("§cRama desconocida: " + umbrellaId));
             return 0;
         }
         INenCapability cap = NenCapabilityProvider.get(player);
         cap.unlockUmbrella(u.id());
-        cap.learnHatsu(u.rootTechniqueId());
+        Loadout.learn(cap, u.rootTechniqueId());
         cap.addMentorContact(u.mentorId());
         NenCapabilityProvider.sync(player);
-        source.sendSuccess(() -> Component.literal("§aDesbloqueado paraguas §b" + u.display()
+        source.sendSuccess(() -> Component.literal("§aRama abierta: §b" + u.display()
                 + " §a(raíz: " + u.rootTechniqueId() + ")"), true);
         return 1;
     }
@@ -1076,7 +1125,7 @@ public final class NenCommand {
             return 0;
         }
         INenCapability cap = NenCapabilityProvider.get(player);
-        cap.learnHatsu(techniqueId);
+        Loadout.learn(cap, techniqueId);
         NenCapabilityProvider.sync(player);
         source.sendSuccess(() -> Component.literal("§aAprendida (debug): §f" + techniqueId), true);
         return 1;
@@ -1114,7 +1163,7 @@ public final class NenCommand {
         for (HatsuTechnique t : HatsuRegistry.all()) {
             if (t instanceof com.myhunterxh.race.birth.BirthHatsu) continue; // ese solo lo da la raza
             if (!cap.hasLearnedHatsu(t.id())) n++;
-            cap.learnHatsu(t.id());
+            cap.learnHatsu(t.id()); // todas a la vez no caben: la barra se queda como estaba
         }
         for (HatsuUmbrellas.Umbrella u : HatsuUmbrellas.all()) {
             cap.unlockUmbrella(u.id());
@@ -1127,7 +1176,7 @@ public final class NenCommand {
         NenCapabilityProvider.sync(player);
         final int learned = n;
         source.sendSuccess(() -> Component.literal("§aAprendidas TODAS las técnicas (§f" + learned
-                + " nuevas§a) y desbloqueados todos los paraguas."), true);
+                + " nuevas§a) y abiertas todas las ramas."), true);
         return 1;
     }
 

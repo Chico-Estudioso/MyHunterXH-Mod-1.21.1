@@ -1,6 +1,6 @@
 # Guion — Los tres últimos renaceres 🟨
 
-**En repaso, sin construir.** El autor dijo que sí el 2027-01-01 y después pidió parar y repasarlo, sobre todo los nombres. Parte de la [K5](DECISIONES.md#1-kolumflower-pilardeath-y-la-voz), que el autor contestó el 2027-01-01: la voz del Palacio no es la del Primero. Es la del **Sin Nombre**, y el último combate es contra ella.
+**En repaso, sin construir.** El autor dijo que sí el 2027-01-01 y después pidió parar y repasarlo, sobre todo los nombres. Parte de la [K5](DECISIONES.md#1-kolumflower-pilardeath-y-la-voz), que el autor contestó el 2027-01-01: la voz del Palacio no es la del Primero. Es la de **Lo Olvidado**, y el último combate es contra ella.
 
 Las frases son mías y el autor puede cambiar cualquiera. Lo que hay que decidir está [al final](#lo-que-hay-que-decidir).
 
@@ -25,10 +25,10 @@ Encaja con lo que ya se ha contado:
 | Lo que ya dice el juego | Por qué |
 |---|---|
 | «Tráeme algo que no haya visto» | Es lo único que la alimenta |
-| Beyra cuenta los nombres cada noche para que no se pierdan | Hace justo lo contrario que ella |
-| El Sin Nombre, el sitio, está lleno de ecos de quien has vencido | Es donde guarda las cosas |
+| Sergon cuenta los nombres cada noche para que no se pierdan | Hace justo lo contrario que ella |
+| Lo Olvidado, el sitio, está lleno de ecos de quien has vencido | Es donde guarda las cosas |
 | La Brújula sin Norte no señala a ninguna parte | La señala a ella |
-| «Detrás de la Segunda Muralla también hay alguien contando» | El Primero sabe que Beyra resiste. No dice a qué |
+| «Detrás de la Segunda Muralla también hay alguien contando» | El Primero sabe que Sergon resiste. No dice a qué |
 
 ---
 
@@ -38,7 +38,7 @@ Encaja con lo que ya se ha contado:
 
 > *(Está sentado en los escalones. Dejas los cinco frascos en el suelo, uno al lado de otro. Los mira un rato.)*
 >
-> **El Primero:** Dorn tenía mala letra. Pero lo contó bien.
+> **El Primero:** Rimbanen tenía mala letra. Pero lo contó bien.
 >
 > **El Primero:** Has traído lo que yo no pude. Me alegro. Ponte ahí, donde te dé la luz.
 >
@@ -88,7 +88,7 @@ Lo que hace que sea suyo y no de otro: **acabas con menos de lo que traías, igu
 
 ## El cuarto renacer: Iven
 
-Lo de ahora se queda entero. Beyra te da su nombre, se lo dices y «no sabes qué descanso». Se añade lo de después:
+Lo de ahora se queda entero. Sergon te da su nombre, se lo dices y «no sabes qué descanso». Se añade lo de después:
 
 > **Iven:** Oye. Ahora que tengo nombre, te cuento una cosa.
 >
@@ -126,7 +126,7 @@ Lo de ahora se queda entero. Beyra te da su nombre, se lo dices y «no sabes qu�
 
 ### El combate: lo que has perdido
 
-**No tiene cuerpo.** Pelea con lo que se ha quedado, en sombra y con los ojos encendidos, como los ecos del Sin Nombre:
+**No tiene cuerpo.** Pelea con lo que se ha quedado, en sombra y con los ojos encendidos, como los ecos de Lo Olvidado:
 
 | Parte | Quién sale | Qué hay que recordar |
 |---|---|---|
@@ -145,7 +145,7 @@ Al principio de cada una, la voz lo presenta. En la cuarta no:
 >
 > *(Es la única vez que se calla.)*
 
-**Nadie ayuda a pegar.** Pero si hiciste caso a Beyra, en la cuarta parte se la oye contar, y si te has saltado a alguien te avisa por dónde viene.
+**Nadie ayuda a pegar.** Pero si hiciste caso a Sergon, en la cuarta parte se la oye contar, y si te has saltado a alguien te avisa por dónde viene.
 
 ### Al ganar
 
@@ -166,7 +166,7 @@ Al principio de cada una, la voz lo presenta. En la cuarta no:
 | Lo que haces | Qué pasa | Título |
 |---|---|---|
 | **Ponerle un nombre** | Escribes uno. Desde entonces firma con él, por el chat, cada vez que entras en el Palacio. Ya no pide nada | **Quien puso el nombre** |
-| **Contarla** | Se lo dices a Beyra. «Ciento cuarenta y siete», dice. Y esa noche la cuenta acaba un número más tarde | **Ciento cuarenta y siete** |
+| **Contarla** | Se lo dices a Sergon. «Ciento cuarenta y siete», dice. Y esa noche la cuenta acaba un número más tarde | **Ciento cuarenta y siete** |
 | **Que te lo devuelva** | Devuelve lo de todos. En los pueblos hay gente que te para por la calle: se acuerda de ti, de alguna de tus vidas | **Quien no se perdió** |
 
 Y después, sin que nadie te lo pida:
@@ -185,7 +185,7 @@ Todo con lo que ya existe; no hace falta ningún modelo nuevo.
 |---|---|
 | El Primero, sentado y de pie | Ya está, con sus gestos |
 | La flor y PilarDeath en sombra | Sus modelos y sus combates, con el dibujo de los ecos |
-| Tus vidas de antes | Los ecos del Sin Nombre, con tu aspecto y tu túnica. Hay que empezar a guardar la barra de cada vida: **quien ya haya renacido no la tiene**, y saldrá con Hatsus de su tipo |
+| Tus vidas de antes | Los ecos de Lo Olvidado, con tu aspecto y tu túnica. Hay que empezar a guardar la barra de cada vida: **quien ya haya renacido no la tiene**, y saldrá con Hatsus de su tipo |
 | La voz | Ya está, por el chat |
 | Los recuerdos que vuelven | Las frases de los vecinos de la isla que recuerda |
 

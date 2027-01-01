@@ -38,52 +38,52 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         person("Isaac Netero", "netero", true);
         person("Gon", "gon", true);
         person("Kurapika", "kurapika", true);
-        person("Corredor", "", true); // nadie le ha visto la cara
-        person("Familia Sorède", "jefe_mafioso", true);
+        person("El más desconocido", "", true); // nadie le ha visto la cara
+        person("Cartel Yevia", "jefe_mafioso", true);
         person("Examinador", "examiner", false);
         person("Meruem", "meruem", false);
         person("El Primero", "el_primero", false);
         person(ActFour.IVEN, "el_primero", false);
         person("Forzado", "forzado", false);
         person("La Vena", "carmesi_vena", false);
-        person("El Sangrador", "carmesi_sangrador", false);
+        person("Polo el Carmesí", "carmesi_sangrador", false);
         person("Arteria Carmesí", "carmesi_arteria", false);
         person("Corazón Escarlata", "carmesi_corazon", false);
         person("Carretero", "comerciante_ambulante", false);
         person("Subastador", "", false);
         // Los de las tramas de las profesiones (plot/Cast)
-        person("Vesna", Cast.VESNA.actor(), true);
-        person("Aldana", Cast.ALDANA.actor(), true);
-        person("Elio", Cast.ELIO.actor(), false);
-        person("Bruna", Cast.BRUNA.actor(), false);
-        person("Teo", Cast.TEO.actor(), false);
+        person("Vispen", Cast.VESNA.actor(), true);
+        person("Rusa", Cast.ALDANA.actor(), true);
+        person("Nero", Cast.ELIO.actor(), false);
+        person("Masup", Cast.BRUNA.actor(), false);
+        person("Reinycap", Cast.TEO.actor(), false);
         person("Tinta", Cast.TINTA.actor(), false);
-        person("Abel", Cast.ABEL.actor(), true);
-        person("Ruth", Cast.RUTH.actor(), false);
+        person("Mateo", Cast.ABEL.actor(), true);
+        person("Kit", Cast.RUTH.actor(), false);
         person("Kasimir", Cast.KASIMIR.actor(), false);
         person("Odile", Cast.ODILE.actor(), false);
         person("Nadir", Cast.NADIR.actor(), true);
-        person("Hugo", Cast.HUGO.actor(), true);
+        person("Estrada", Cast.HUGO.actor(), true);
         person("Nico", Cast.NICO.actor(), true);
         person("Elvira", Cast.ELVIRA.actor(), true);
         person("Nora", Cast.NORA.actor(), true);
         person("Lila", Cast.LILA.actor(), true);
         person("Clara", Cast.CLARA.actor(), true);
         person("Julio", Cast.JULIO.actor(), true);
-        person("Baltasar", Cast.BALTASAR.actor(), true);
-        person("Dalia", Cast.DALIA.actor(), true);
-        person("Dalia Quill", Cast.DALIA_CARA.actor(), false); // con la cara al aire, con su nombre entero
+        person("Basaltar", Cast.BALTASAR.actor(), true);
+        person("Luna", Cast.DALIA.actor(), true);
+        person("Luna Fall", Cast.DALIA_CARA.actor(), false); // con la cara al aire, con su nombre entero
         person("Tino", Cast.TINO.actor(), false);
-        person("Magda", Cast.MAGDA.actor(), false);
-        person("Ovidio", Cast.OVIDIO.actor(), false);
-        person("Remedios", Cast.REMEDIOS.actor(), false);
-        person("Osvaldo", Cast.OSVALDO_HOY.actor(), true);
-        person("Temprano", Cast.TEMPRANO.actor(), false);
+        person("Magna", Cast.MAGDA.actor(), false);
+        person("Bravinio", Cast.OVIDIO.actor(), false);
+        person("Kams", Cast.REMEDIOS.actor(), false);
+        person("Lance", Cast.OSVALDO_HOY.actor(), true);
+        person("YaporAky", Cast.TEMPRANO.actor(), false);
         person("Simón", Cast.TEMPRANO.actor(), false); // el mismo, con su nombre
         person("Leorio", "leorio", true);
         person("Lázaro", Cast.LAZARO.actor(), false);
         person("Mina", Cast.MINA.actor(), false);
-        person("Genaro", Cast.GENARO.actor(), false);
+        person("Crimson", Cast.GENARO.actor(), false);
         person("Tomasa", Cast.TOMASA.actor(), false);
         person("Rita", Cast.RITA.actor(), false);
         person("Celia", Cast.CELIA.actor(), false);
@@ -102,8 +102,8 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         for (String he : new String[] {"El 201", "The 201"}) person(he, Cast.NADIR.actor(), false);
         for (String alive : new String[] {"Superviviente", "Survivor"}) person(alive, Cast.TESTIGO.actor(), false);
         for (String thug : new String[] {"Matón", "Thug"}) person(thug, Cast.MATON.actor(), false);
-        for (String voice : new String[] {"Voz", "Voz de la isla", "La grieta", "Rhoe", "Beyra"}) KNOWN.put(voice, new Known("", Kind.VOICE, false));
-        for (String note : new String[] {"Cuaderno de Dorn", "Dorn's notebook", "Hoja de Beyra", "Beyra's page", "Recibo", "Receipt", "El papel", "The paper"}) KNOWN.put(note, new Known("", Kind.NOTE, false));
+        for (String voice : new String[] {"Voz", "Voz de la isla", "La grieta", "Sunna", "Sergon"}) KNOWN.put(voice, new Known("", Kind.VOICE, false));
+        for (String note : new String[] {"Cuaderno de Rimbanen", "Rimbanen's notebook", "Hoja de Sergon", "Sergon's page", "Recibo", "Receipt", "El papel", "The paper"}) KNOWN.put(note, new Known("", Kind.NOTE, false));
         for (String next : new String[] {"Objetivo", "Goal", "Objective"}) KNOWN.put(next, new Known("", Kind.NEXT, false));
         for (String tip : new String[] {"Consejo", "Tip", "Historia", "Story"}) KNOWN.put(tip, new Known("", Kind.TIP, false));
     }

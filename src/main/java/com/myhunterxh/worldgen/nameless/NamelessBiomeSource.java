@@ -19,7 +19,7 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.stream.Stream;
 
-/** Los nueve biomas del Continente, repartidos como diga la forma del Sin Nombre en esta partida. */
+/** Los nueve biomas del Continente, repartidos como diga la forma de Lo Olvidado en esta partida. */
 public class NamelessBiomeSource extends BiomeSource {
 
     public static final MapCodec<NamelessBiomeSource> CODEC = RecordCodecBuilder.mapCodec(i ->

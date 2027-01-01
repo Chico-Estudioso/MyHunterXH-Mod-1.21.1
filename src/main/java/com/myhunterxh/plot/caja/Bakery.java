@@ -28,7 +28,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 /**
- * La panadería de Temprano, con la cuarta tumba debajo del horno. No ha entrado nunca: llega al primer escalón y se acuerda de algo. Las paredes están escritas, y
+ * La panadería de YaporAky, con la cuarta tumba debajo del horno. No ha entrado nunca: llega al primer escalón y se acuerda de algo. Las paredes están escritas, y
  * quien las escribió no le hablaba a cualquiera: se hablaba a sí mismo.
  */
 public final class Bakery extends Crypt {

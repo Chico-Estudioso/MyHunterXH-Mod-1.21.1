@@ -4,7 +4,7 @@ import com.myhunterxh.dimension.continent.ContinentShape.Slab;
 
 /**
  * Un mundo hecho con los suelos del Continente: qué región manda en cada punto, a qué altura está y qué hay encima. Lo cumplen
- * el Continente, que es siempre el mismo, y el Sin Nombre, que cambia con la semilla. Los pinceles sirven para los dos.
+ * el Continente, que es siempre el mismo, y Lo Olvidado, que cambia con la semilla. Los pinceles sirven para los dos.
  */
 public interface Terrain {
 
@@ -50,7 +50,7 @@ public interface Terrain {
         @Override public double height(double x, double z) { return ContinentShape.height(x, z); }
         @Override public Slab sky(double x, double z) { return ContinentShape.sky(x, z); }
         @Override public double lava(Realm realm, double x, double z, double ground) { return ContinentShape.lava(realm, x, z, ground); }
-        @Override public boolean occupied(int x, int z, int margin) { return ContinentSite.occupied(x, z, margin); }
+        @Override public boolean occupied(int x, int z, int margin) { return ContinentSite.occupied(x, z, margin) || Hollow.isDoor(x, z, 9 + margin); }
         // Sobre lo construido no crece nada, y el Ojo no se tapa de nieve.
         @Override public boolean isBare(Realm realm, int x, int z) { return realm == Realm.BLANCO ? ContinentSite.near(x, z, 0) == null : !occupied(x, z, 0); }
         @Override public boolean holdsLandmark(int x, int z) {

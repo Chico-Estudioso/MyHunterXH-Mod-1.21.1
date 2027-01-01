@@ -12,17 +12,17 @@ import com.myhunterxh.nen.system.StarTrials;
  */
 public enum UnderworldChapter {
 
-    ENCARGO("El encargo", HunterRank.STAR_1, "Llama al Corredor desde el Teléfono."),
+    ENCARGO("El encargo", HunterRank.STAR_1, "Llama al Más Desconocido desde el Teléfono."),
     PUERTO("Un nombre en el puerto", HunterRank.STAR_1, "Cumple encargos del Jefe Mafioso o de la Asociación"),
-    CUERPO_VACIO("El cuerpo vacío", HunterRank.STAR_1, "Entra en la guarida que te marca el Corredor."),
-    SOREDE("La Familia Sorède", HunterRank.STAR_1, "Llama al Corredor: Kurapika quiere hablar contigo."),
-    CARAVANA("La caravana", HunterRank.STAR_1, "Llama a la Familia Sorède a cielo abierto y protege el convoy."),
-    VENA("La Vena", HunterRank.STAR_2, "Llama al Corredor cuando quieras un duelo."),
-    TALLER("El taller", HunterRank.STAR_2, "Entra en el taller que te marca el Corredor y rompe las máquinas."),
-    SUBASTA("La subasta", HunterRank.STAR_2, "Ve a la casa de subastas que te marca el Corredor."),
-    NODOS("Nodos abiertos", HunterRank.STAR_3, "Llama al Corredor. Ven con el aura llena y con el Ojo encima."),
+    CUERPO_VACIO("El cuerpo vacío", HunterRank.STAR_1, "Entra en la guarida que te marca el Más Desconocido."),
+    SOREDE("El Cartel Yevia", HunterRank.STAR_1, "Llama al Más Desconocido: Kurapika quiere hablar contigo."),
+    CARAVANA("La caravana", HunterRank.STAR_1, "Llama al Cartel Yevia a cielo abierto y protege el convoy."),
+    VENA("La Vena", HunterRank.STAR_2, "Llama al Más Desconocido cuando quieras un duelo."),
+    TALLER("El taller", HunterRank.STAR_2, "Entra en el taller que te marca el Más Desconocido y rompe las máquinas."),
+    SUBASTA("La subasta", HunterRank.STAR_2, "Ve a la casa de subastas que te marca el Más Desconocido."),
+    NODOS("Nodos abiertos", HunterRank.STAR_3, "Llama al Más Desconocido. Ven con el aura llena y con el Ojo encima."),
     CORAZON("El corazón deja de latir", HunterRank.STAR_3, "Vuelve a la casa de subastas y acaba con el Corazón Escarlata."),
-    FIN("Fin del arco", HunterRank.STAR_3, "Llama al Corredor y decide qué hacer con el Ojo de Aura.");
+    FIN("Fin del arco", HunterRank.STAR_3, "Llama al Más Desconocido y decide qué hacer con el Ojo de Aura.");
 
     /** Capítulos que se juegan ({@link #FIN} no cuenta). */
     public static final int COUNT = 10;
@@ -88,9 +88,9 @@ public enum UnderworldChapter {
         }
         if (Lap.of(cap) == Lap.SEED) {
             return switch (this) {
-                case TALLER -> "Entra en el taller que te marca el Corredor: tienen allí la semilla.";
-                case NODOS -> "Llama al Corredor. Ven con el aura llena y con la semilla encima.";
-                case FIN -> "Llama al Corredor y decide quién se entera de lo de la semilla.";
+                case TALLER -> "Entra en el taller que te marca el Más Desconocido: tienen allí la semilla.";
+                case NODOS -> "Llama al Más Desconocido. Ven con el aura llena y con la semilla encima.";
+                case FIN -> "Llama al Más Desconocido y decide quién se entera de lo de la semilla.";
                 default -> objective;
             };
         }

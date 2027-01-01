@@ -202,7 +202,12 @@ public final class NenConfig {
     // Un mundo que se mueve
     public final ModConfigSpec.BooleanValue squadOn, groundOn;
     // --- La Caldera ---
-    public final ModConfigSpec.IntValue calderaSee, pressEach, pressDaily, pressCoal, pressExtra, pressSave;
+    public final ModConfigSpec.DoubleValue[] tourneyHealth;
+    public final ModConfigSpec.DoubleValue tourneyDamage, tourneyFirm, tourneyOpen, tourneyHidden, tourneyHeal, tourneyGuard, tourneyFeathers, tourneyStone, tourneyPincer, tourneyBlow, tourneyDive;
+    public final ModConfigSpec.BooleanValue taleOn;
+    public final ModConfigSpec.IntValue taleRest, taleNights, taleGift, taleGiftGrade;
+    public final ModConfigSpec.DoubleValue taleRival;
+    public final ModConfigSpec.IntValue calderaSee, villageSee, tourneyWindow, tourneyOpenTicks, tourneyWrong, pressEach, pressDaily, pressCoal, pressExtra, pressSave;
     public final ModConfigSpec.DoubleValue calderaDrain, calderaBurst;
     public final ModConfigSpec.IntValue calderaCoal;
     public final ModConfigSpec.IntValue groundSee, groundLeash, groundFriend, groundFoe, groundGrace, groundAnger, groundFame;
@@ -565,7 +570,7 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue gpsWaitSeconds;
     public final ModConfigSpec.IntValue gpsSearchRadiusChunks;
 
-    // --- El Sin Nombre ---
+    // --- Lo Olvidado ---
     // Fusión con una bestia de Nen
     public final ModConfigSpec.IntValue fusionSeconds;
     public final ModConfigSpec.IntValue fusionLongSeconds;
@@ -747,6 +752,11 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue birthLastLife, birthRayLife, birthRayDamage, birthRayMore, birthRayRange, birthRayRestMore, birthBloodAura, birthBloodLife, birthBloodPull, birthBloodRange,
             birthBloodSip, birthLanceDamage, birthWhipDamage, birthWhipRange, birthCableAura, birthCableDamage, birthCableRange, birthCableSpeed, birthTideAura, birthTideWet,
             birthTideDamage, birthTideRange, birthTidePush, birthHowlAura, birthHowlRange, birthLimbsDamage, birthLimbsRange;
+    // --- Hatsus de la aldea ---
+    public final ModConfigSpec.IntValue villageFlockSeconds, villageFlockPeople, villageFlockRest, villageMistTicks, villageMistRest, villageCannonHot, villageCannonRest,
+            villageBubbleSeconds, villageBubbleRest, villageRendRest, villageBiteRest;
+    public final ModConfigSpec.DoubleValue villageFlockAura, villageFlockRange, villageMistAura, villageCannonAura, villageCannonDamage, villageCannonRange, villageCannonFar,
+            villageBubbleAura, villageBubbleRange, villageRendAura, villageRendDamage, villageRendRange, villageBiteAura, villageBiteDamage, villageBiteRange, villageBiteLeast, villageBiteMost;
     public final ModConfigSpec.DoubleValue clanHealthBonus;
     public final ModConfigSpec.DoubleValue clanSpeedBonus;
     public final ModConfigSpec.DoubleValue clanAttackBonus;
@@ -1059,6 +1069,31 @@ public final class NenConfig {
         groundBeastPart = b.comment("Bosque de bestias: vida y golpe de las corrientes, en partes de los de una presa enorme").defineInRange("beast_part", 0.35, 0.01, 10.0);
         b.pop();
 
+        b.comment("Las aldeas escondidas de cada raza").push("village");
+        taleOn = b.comment("De donde vengo: si la mision empieza sola despues de renacer. Apagada, se puede poner con /hxh origen").define("tale", true);
+        taleRest = b.comment("De donde vengo: segundos entre una parte y la llamada de la siguiente").defineInRange("tale_rest_seconds", 60, 0, 3600);
+        taleNights = b.comment("De donde vengo: noches con senales antes de que se pueda ver a quien te sigue").defineInRange("tale_nights", 2, 0, 20);
+        taleRival = b.comment("De donde vengo: vida de quien te sigue, en partes de la que tiene en el torneo").defineInRange("tale_rival", 0.6, 0.05, 10.0);
+        taleGift = b.comment("Mandar en la aldea: dias de Minecraft que tardan en volver a guardarte algo").defineInRange("gift_days", 3, 1, 1000);
+        taleGiftGrade = b.comment("Mandar en la aldea: nota de lo que te guardan, de 0 (D) a 5 (SS)").defineInRange("gift_grade", 3, 0, 5);
+        villageSee = b.comment("Bloques desde la plaza a los que hay que acercarse para que aparezca su gente").defineInRange("appear_blocks", 80, 50, 200);
+        tourneyHealth = doubles(b, "rival_health", "Torneo: vida de cada rival, en orden, por la de alguien de un cartel igual de peligroso: quien se esconde, cada gemelo, quien no se mueve y el de las plumas", 6.0, 3.0, 6.0, 5.5);
+        tourneyDamage = b.comment("Torneo: golpe de cada rival, por el de alguien de un cartel igual de peligroso").defineInRange("rival_damage", 1.0, 0.1, 100.0);
+        tourneyOpen = b.comment("Torneo: lo que se multiplica el golpe a quien se ha quedado sin defensa").defineInRange("open", 1.6, 1.0, 10.0);
+        tourneyOpenTicks = b.comment("Torneo: ticks que tarda en recomponerse").defineInRange("open_ticks", 70, 10, 1200);
+        tourneyStone = b.comment("Torneo: parte de la vida que quita un golpe avisado de los pequenos (0-1)").defineInRange("small_blow", 0.1, 0.0, 1.0);
+        tourneyHidden = b.comment("Quien se esconde: lo que le llega de un golpe a ciegas (0-1)").defineInRange("hidden", 0.2, 0.0, 1.0);
+        tourneyFirm = b.comment("Torneo: lo que aguantan en su sitio cuando se les empuja (0-1)").defineInRange("firm", 0.75, 0.0, 1.0);
+        tourneyWrong = b.comment("El de las plumas: a cuantos fallos se deja caer").defineInRange("wrong", 1, 1, 5);
+        tourneyHeal = b.comment("Los gemelos: lo que le cura al otro lo que le quitas a uno (0-1)").defineInRange("twin_heals", 0.85, 0.0, 1.0);
+        tourneyWindow = b.comment("Los gemelos: ticks que hay para darle tambien al otro").defineInRange("twin_ticks", 40, 5, 400);
+        tourneyPincer = b.comment("Los gemelos: parte de la vida que quita cada linea de su golpe a dos (0-1)").defineInRange("twin_blow", 0.12, 0.0, 1.0);
+        tourneyGuard = b.comment("Quien no se mueve: lo que le llega de un golpe mientras se cubre (0-1)").defineInRange("guard", 0.45, 0.0, 1.0);
+        tourneyBlow = b.comment("Quien no se mueve: parte de la vida que quita su golpe (0-1)").defineInRange("big_blow", 0.25, 0.0, 1.0);
+        tourneyFeathers = b.comment("El de las plumas: lo que le llega de un golpe cuando pelea de frente (0-1)").defineInRange("feathers", 0.45, 0.0, 1.0);
+        tourneyDive = b.comment("El de las plumas: parte de la vida que quita al caer, si no le encuentras (0-1)").defineInRange("dive", 0.22, 0.0, 1.0);
+        b.pop();
+
         b.comment("La Caldera: el pueblo de la montana y su Prensa").push("caldera");
         calderaSee = b.comment("Bloques desde el centro a los que hay que acercarse para que aparezca su gente").defineInRange("appear_blocks", 110, 60, 200);
         pressEach = b.comment("La Prensa: cuantas piezas iguales pide para dar una mejor").defineInRange("press_pieces", 3, 2, 64);
@@ -1174,6 +1209,36 @@ public final class NenConfig {
         birthLimbsEvery = b.comment("Mollogones: ticks entre un golpe y otro").defineInRange("limbs_every", 16, 1, 1200);
         birthLimbsParry = b.comment("Mollogones: ticks entre un golpe que paran y otro").defineInRange("limbs_parry_ticks", 80, 1, 12000);
         birthLimbsRest = b.comment("Mollogones: segundos de recarga, desde que salen").defineInRange("limbs_rest_seconds", 30, 0, 3600);
+        b.pop();
+        b.comment("El Hatsu que le ensenan a cada raza en su aldea. Renacer no lo quita").push("village");
+        villageFlockAura = b.comment("Bandada: aura que cuesta").defineInRange("flock_aura", 24.0, 0.0, 10000.0);
+        villageFlockRange = b.comment("Bandada: bloques que ocupa la nube a cada lado").defineInRange("flock_range", 9.0, 0.0, 64.0);
+        villageFlockSeconds = b.comment("Bandada: segundos que dura. Los enemigos se quedan sin ver y marcados hasta que se acaba").defineInRange("flock_seconds", 6, 0, 600);
+        villageFlockPeople = b.comment("Bandada: ticks que se queda sin ver otra persona, como mucho").defineInRange("flock_people_ticks", 60, 0, 1200);
+        villageFlockRest = b.comment("Bandada: segundos de recarga").defineInRange("flock_rest_seconds", 20, 0, 3600);
+        villageMistAura = b.comment("Niebla roja: aura que cuesta").defineInRange("mist_aura", 26.0, 0.0, 10000.0);
+        villageMistTicks = b.comment("Niebla roja: ticks que dura").defineInRange("mist_ticks", 40, 0, 1200);
+        villageMistRest = b.comment("Niebla roja: segundos de recarga").defineInRange("mist_rest_seconds", 22, 0, 3600);
+        villageCannonAura = b.comment("Canon del nucleo: aura que cuesta sin cargar").defineInRange("cannon_aura", 34.0, 0.0, 10000.0);
+        villageCannonDamage = b.comment("Canon del nucleo: dano a cada uno de la fila sin cargar").defineInRange("cannon_damage", 15.0, 0.0, 1000.0);
+        villageCannonRange = b.comment("Canon del nucleo: bloques a los que llega sin cargar").defineInRange("cannon_range", 12.0, 0.0, 64.0);
+        villageCannonFar = b.comment("Canon del nucleo: bloques de mas a plena carga").defineInRange("cannon_range_more", 8.0, 0.0, 64.0);
+        villageCannonHot = b.comment("Canon del nucleo: segundos que se queda sin lo bueno y sin lo malo de sus piezas").defineInRange("cannon_hot_seconds", 6, 0, 600);
+        villageCannonRest = b.comment("Canon del nucleo: segundos de recarga").defineInRange("cannon_rest_seconds", 14, 0, 3600);
+        villageBubbleAura = b.comment("Burbuja: aura que cuesta").defineInRange("bubble_aura", 28.0, 0.0, 10000.0);
+        villageBubbleRange = b.comment("Burbuja: bloques del centro al borde").defineInRange("bubble_range", 3.5, 0.0, 32.0);
+        villageBubbleSeconds = b.comment("Burbuja: segundos que dura").defineInRange("bubble_seconds", 8, 0, 600);
+        villageBubbleRest = b.comment("Burbuja: segundos de recarga").defineInRange("bubble_rest_seconds", 24, 0, 3600);
+        villageRendAura = b.comment("Desgarro: aura que cuesta").defineInRange("rend_aura", 28.0, 0.0, 10000.0);
+        villageRendDamage = b.comment("Desgarro: dano de cada uno de los tres zarpazos").defineInRange("rend_damage", 5.0, 0.0, 1000.0);
+        villageRendRange = b.comment("Desgarro: bloques a los que llega").defineInRange("rend_range", 4.5, 0.0, 64.0);
+        villageRendRest = b.comment("Desgarro: segundos de recarga").defineInRange("rend_rest_seconds", 9, 0, 3600);
+        villageBiteAura = b.comment("Dentellada: aura que cuesta").defineInRange("bite_aura", 26.0, 0.0, 10000.0);
+        villageBiteDamage = b.comment("Dentellada: dano").defineInRange("bite_damage", 12.0, 0.0, 1000.0);
+        villageBiteRange = b.comment("Dentellada: bloques a los que llega").defineInRange("bite_range", 4.0, 0.0, 64.0);
+        villageBiteLeast = b.comment("Dentellada: parte de su vida que se cura si el otro estaba entero").defineInRange("bite_heal_least", 0.02, 0.0, 1.0);
+        villageBiteMost = b.comment("Dentellada: parte de su vida que se cura si el otro estaba en las ultimas").defineInRange("bite_heal_most", 0.1, 0.0, 1.0);
+        villageBiteRest = b.comment("Dentellada: segundos de recarga").defineInRange("bite_rest_seconds", 10, 0, 3600);
         b.pop();
         b.pop();
 
@@ -1648,9 +1713,9 @@ public final class NenConfig {
         dossierDoors = b.comment("Siete Puertas: marcas que deja.").defineInRange("doors", 6, 1, 12);
         dossierLeaving = b.comment("Siete Puertas: lo que le llega de un golpe mientras le quede una marca (0-1).").defineInRange("leaving", 0.7, 0.0, 1.0);
         dossierHop = b.comment("Siete Puertas: cada cuantos ticks sale por otra marca.").defineInRange("hop_ticks", 100, 20, 1200);
-        dossierBrothers = b.comment("Los Varela: la vida de cada uno, por la de quien viene solo.").defineInRange("brothers", 0.5, 0.05, 10.0);
-        dossierShared = b.comment("Los Varela: lo que le llega al que esta lejos de un golpe a otro (0-1).").defineInRange("shared", 0.5, 0.0, 1.0);
-        dossierApart = b.comment("Los Varela: a cuantos bloques deja de estar cerca.").defineInRange("apart", 5.0, 1.0, 32.0);
+        dossierBrothers = b.comment("Los Blue: la vida de cada uno, por la de quien viene solo.").defineInRange("brothers", 0.5, 0.05, 10.0);
+        dossierShared = b.comment("Los Blue: lo que le llega al que esta lejos de un golpe a otro (0-1).").defineInRange("shared", 0.5, 0.0, 1.0);
+        dossierApart = b.comment("Los Blue: a cuantos bloques deja de estar cerca.").defineInRange("apart", 5.0, 1.0, 32.0);
         dossierStill = b.comment("La Estatua: lo que llega de un golpe dentro de su circulo (0-1).").defineInRange("still", 0.4, 0.0, 1.0);
         dossierNudge = b.comment("La Estatua: lo que la mueve un golpe a pie, de lo que la mueve uno a la carrera (0-1).").defineInRange("nudge", 0.2, 0.0, 1.0);
         dossierPush = b.comment("La Estatua: lo que la mueve un golpe a la carrera.").defineInRange("push", 0.55, 0.0, 4.0);
@@ -1669,7 +1734,7 @@ public final class NenConfig {
         lostEvery = b.comment("Minutos entre una llamada y la siguiente, si no se pide.").defineInRange("every_minutes", 12, 0, 1440);
         lostPay = b.comment("Lo que paga encontrar a alguien, en encargos de caza.").defineInRange("pay", 0.8, 0.0, 1000.0);
         lostPayGrade = b.comment("Lo que se le suma por cada grado.").defineInRange("pay_per_grade", 0.15, 0.0, 1000.0);
-        lostAided = b.comment("Parte que se cobra si Hugo dice donde esta (0-1).").defineInRange("aided", 0.5, 0.0, 1.0);
+        lostAided = b.comment("Parte que se cobra si Estrada dice donde esta (0-1).").defineInRange("aided", 0.5, 0.0, 1.0);
         lostBattery = b.comment("Segundos que le dura la bateria a quien se queda sin ella.").defineInRange("battery_seconds", 75, 5, 3600);
         lostSee = b.comment("A cuantos bloques se pone en el mundo a quien se ha perdido.").defineInRange("see", 48.0, 8.0, 128.0);
         lostWolves = b.comment("Lobos que le rondan, y uno mas cada dos grados.").defineInRange("wolves", 2, 1, 12);
@@ -1686,11 +1751,11 @@ public final class NenConfig {
         heistRise = b.comment("Lo que sube la alarma por segundo mientras te ven (de 100).").defineInRange("rise", 20.0, 0.0, 1000.0);
         heistClose = b.comment("A menos de estos bloques sube el doble.").defineInRange("close", 6.0, 0.0, 64.0);
         heistFall = b.comment("Lo que baja por segundo cuando te pierden.").defineInRange("fall", 12.0, 0.0, 1000.0);
-        heistSong = b.comment("Magda: segundos que todos miran hacia ella.").defineInRange("song_seconds", 8, 0, 600);
-        heistSongDrop = b.comment("Magda: lo que baja la alarma por debajo de la mitad al ponerse a cantar.").defineInRange("song_drop", 35.0, 0.0, 50.0);
-        heistWait = b.comment("Segundos que espera la banda en el punto. Con Ovidio, el doble.").defineInRange("wait_seconds", 40, 5, 3600);
+        heistSong = b.comment("Magna: segundos que todos miran hacia ella.").defineInRange("song_seconds", 8, 0, 600);
+        heistSongDrop = b.comment("Magna: lo que baja la alarma por debajo de la mitad al ponerse a cantar.").defineInRange("song_drop", 35.0, 0.0, 50.0);
+        heistWait = b.comment("Segundos que espera la banda en el punto. Con Bravinio, el doble.").defineInRange("wait_seconds", 40, 5, 3600);
         heistMeet = b.comment("A cuantos bloques de la puerta esta el punto.").defineInRange("meet", 90.0, 8.0, 400.0);
-        heistMeetMule = b.comment("Lo mismo, con Ovidio.").defineInRange("meet_mule", 50.0, 8.0, 400.0);
+        heistMeetMule = b.comment("Lo mismo, con Bravinio.").defineInRange("meet_mule", 50.0, 8.0, 400.0);
         heistPay = b.comment("Lo que paga un golpe ademas de lo que haya en el cofre, en encargos de caza.").defineInRange("pay", 1.2, 0.0, 1000.0);
         heistPayGrade = b.comment("Lo que se le suma por cada grado.").defineInRange("pay_per_grade", 0.25, 0.0, 1000.0);
         heistQuiet = b.comment("Lo que se multiplica si no ha llegado a sonar la alarma.").defineInRange("quiet", 1.25, 1.0, 100.0);
@@ -1910,11 +1975,11 @@ public final class NenConfig {
         bondGift = ints(b, "gift", "Vinculo por regalar oro, esmeralda, diamante y netherita.", 0, 100, 1, 2, 3, 6);
         bondFavourite = b.comment("Vinculo por regalarle lo que mas le gusta.").defineInRange("gift_favourite", 5, 0, 100);
         bondSilk = b.comment("Vinculo por regalarle una seda de su tipo.").defineInRange("gift_silk", 4, 0, 100);
-        bondTrial = b.comment("Vinculo por pasar su prueba.").defineInRange("trial", 10, 0, 100);
+        bondTrial = b.comment("Vinculo por pasar su prueba.").defineInRange("trial", 11, 0, 100);
         bondBranch = b.comment("Vinculo por aprender una rama suya.").defineInRange("branch", 5, 0, 100);
         branchBond = b.comment("Vinculo que pide cada rama, por su profundidad.").defineInRange("branch_need", 15, 0, 100);
         branchUses = b.comment("Usos de la tecnica anterior que pide cada rama, por su profundidad.").defineInRange("branch_uses", 20, 0, 100000);
-        trialPrice = b.comment("Jenny que cobra Illumi por su prueba.").defineInRange("trial_price", 5000, 0, 100000000);
+        trialPrice = b.comment("Jenny que cobra Illumi por su prueba.").defineInRange("trial_price", 2000, 0, 100000000);
         b.push("lesson");
         lessonSeconds = b.comment("Lo que dura una leccion.").defineInRange("seconds", 30, 5, 600);
         lessonXp = doubles(b, "xp", "Parte de la experiencia que pide tu nivel, por marca.", 0.03, 0.05, 0.08);
@@ -2104,9 +2169,9 @@ public final class NenConfig {
                 .defineInRange("workshop_seconds", 120, 10, 3600);
         workshopMachines = b.comment("Capitulo 7: maquinas de extraccion.")
                 .defineInRange("workshop_machines", 4, 1, 8);
-        workshopHeal = b.comment("Capitulo 7: vida que recupera el Sangrador por segundo con maquinas en pie (0-1).")
+        workshopHeal = b.comment("Capitulo 7: vida que recupera Polo el Carmesi por segundo con maquinas en pie (0-1).")
                 .defineInRange("workshop_heal", 0.04, 0.0, 1.0);
-        workshopTaken = b.comment("Capitulo 7: parte del dano que recibe el Sangrador con maquinas en pie.")
+        workshopTaken = b.comment("Capitulo 7: parte del dano que recibe Polo el Carmesi con maquinas en pie.")
                 .defineInRange("workshop_damage_taken", 0.35, 0.0, 10.0);
         auctionDeposit = b.comment("Capitulo 8: fianza para pujar. A cambio, la casa pelea contigo.")
                 .defineInRange("auction_deposit", 1000, 0, 1000000);
@@ -2335,7 +2400,7 @@ public final class NenConfig {
         pressureDamage = b.comment("Vida maxima que quita la presion cada segundo cuando esta llena").defineInRange("pressure_damage", 0.04, 0.0, 1.0);
         pressureAura = b.comment("Aura maxima que quita la presion cada segundo cuando esta llena").defineInRange("pressure_aura", 0.05, 0.0, 1.0);
         sealSeconds = ints(b, "seal_seconds", "Segundos que hay que aguantar junto a un sello, del primer distrito al sexto", 1, 600, 10, 12, 14, 16, 18, 20);
-        trialSeconds = ints(b, "trial_seconds", "Segundos que dura cada guarida: Brion, Hellbell, Ai, Pap, Zobae, Tizne, Numa y Nana", 10, 900, 70, 75, 80, 85, 95, 85, 90, 100);
+        trialSeconds = ints(b, "trial_seconds", "Segundos que dura cada guarida: Brion, Hellbell, Ai, Pap, Zobae, Tizne, Caribdis y Nana", 10, 900, 70, 75, 80, 85, 95, 85, 90, 100);
         trialDamage = doubles(b, "trial_damage", "Vida maxima que quita un golpe entero de cada guarida, antes de tu defensa", 0.30, 0.34, 0.38, 0.42, 0.46, 0.44, 0.46, 0.48);
         crustSeconds = b.comment("Las Fraguas: segundos con la misma postura hasta que la ceniza se hace costra").defineInRange("crust_seconds", 14, 1, 600);
         pulseShare = b.comment("La Tierra Viva: parte de la presion que sube al moverse en un latido, y que baja al quedarse quieto").defineInRange("pulse_share", 0.34, 0.0, 1.0);
@@ -2490,7 +2555,7 @@ public final class NenConfig {
         giantSewnTicks = b.comment("PilarDeath: ticks que te deja cosido al suelo si no haces su postura").defineInRange("sewn_ticks", 30, 0, 200);
         b.pop();
 
-        b.comment("El Sin Nombre: los ecos, la ceniza y la Fila de jefes").push("nameless");
+        b.comment("Lo Olvidado: los ecos, la ceniza y la Fila de jefes").push("nameless");
         namelessRebirths = b.comment("Veces que hay que haber renacido para que el Primero de la Brujula sin Norte.").defineInRange("rebirths", 3, 0, 100);
         namelessLevel = b.comment("Nivel que hace falta para entrar.").defineInRange("min_level", 100, 1, 100);
         echoHealth = b.comment("Vida de un eco corriente en la llegada.").defineInRange("echo_health", 40.0, 1.0, 1000.0);

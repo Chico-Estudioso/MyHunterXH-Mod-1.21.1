@@ -148,7 +148,7 @@ public class SitePiece extends StructurePiece implements PieceBeardifierModifier
             if (level.getBlockEntity(here) instanceof ChestBlockEntity chest) fill(chest, c.loot(), random);
         }
         // Donde hay guarnición o un pueblo, el plano solo dice dónde va cada uno: quién es se decide al acercarse alguien.
-        if (!site.isManned() && !site.isTown()) for (SiteDrawing.Person p : plan.people) {
+        if (!site.isManned() && !site.isTown() && !site.isVillage()) for (SiteDrawing.Person p : plan.people) {
             BlockPos here = at(p.x(), p.y(), p.z());
             if (!box.isInside(here)) continue;
             String[] any = p.who().split("\\|");

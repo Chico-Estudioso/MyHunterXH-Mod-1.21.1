@@ -8,6 +8,7 @@ import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.race.birth.Births;
+import com.myhunterxh.story.FirstStep;
 import com.myhunterxh.story.Speech;
 import com.myhunterxh.story.StoryGuide;
 import com.myhunterxh.story.underworld.UnderworldChapter;
@@ -67,11 +68,12 @@ public final class GonStory {
 
     /** Le pasa el número del instructor principiante que más le conviene. Con el primero basta uno; el segundo es para entrenar más. */
     private static void present(ServerPlayer sp, INenCapability cap, String key) {
-        Teacher known = Bonds.known(cap, MentorRank.PRINCIPIANTE).findFirst().orElse(null);
+        Teacher known = FirstStep.teacher(cap);
         Teacher t = key.equals("first") && known != null ? known : Bonds.next(cap, MentorRank.PRINCIPIANTE);
         if (t == null) return;
         if (t == Teacher.GON) say(sp, "myself");
         else say(sp, key, t.display(), Component.translatable(t.type().getTranslationKey()));
+        if (t.trial == Teacher.Trial.PAY && !Bonds.passed(cap, t)) say(sp, "charges", t.display(), String.format("%,d", Bonds.price()));
         Bonds.meet(sp, cap, t);
         NenCapabilityProvider.sync(sp);
     }

@@ -2,7 +2,7 @@
 
 La trama de **Cazador**, escena por escena. El argumento lo confirmó el autor el 2026-12-31 (🟦). Los nombres, las frases y los detalles son propuesta mía (TR5): **lo que no guste se cambia aquí y en el juego.** Ya se juega entera 🔀: `/hxh trama 1 fase`, y así hasta el 5.
 
-![El fuego de Corso, su bestia en el corral, el archivo de Odile, la foto, la noche en que te cazan y el duelo del 201](img/trama-cazador.jpg)
+![El fuego de Yevia, su bestia en el corral, el archivo de Odile, la foto, la noche en que te cazan y el duelo del 201](img/trama-cazador.jpg)
 
 *Fotos del juego, sacadas por la CI.*
 
@@ -10,12 +10,12 @@ La trama de **Cazador**, escena por escena. El argumento lo confirmó el autor e
 
 | | Quién es | Cómo se le reconoce |
 |---|---|---|
-| **Abel Corso** | Quien te enseña. Conoce a todas las bestias por su nombre y no te dice nunca dónde vive | Capa verde musgo, un solo guante y una ristra de cascabeles que cuelga alrededor de cada fuego. Nunca se sienta de espaldas a nada |
+| **Mateo Yevia** | Quien te enseña. Conoce a todas las bestias por su nombre y no te dice nunca dónde vive | Capa verde musgo, un solo guante y una ristra de cascabeles que cuelga alrededor de cada fuego. Nunca se sienta de espaldas a nada |
 | **El 201** | Quien caza Cazadores. Lleva veinte años haciendo el Examen | Impecable, con la ropa de aspirante de entonces y una chapa en el pecho. Pide las cosas por favor |
-| **Ruth Amber** | Se quedó sin Tarjeta. Rastreaba osos | Un prismático colgado y la costumbre de hablar bajito |
+| **Kit Amber** | Se quedó sin Tarjeta. Rastreaba osos | Un prismático colgado y la costumbre de hablar bajito |
 | **Kasimir Holt** | Se quedó sin Tarjeta. Domaba halcones | Un guante de cuero sin halcón |
-| **Lía Fontán** | Se quedó sin Tarjeta. No la habían visto venir jamás | Ropa del color de las piedras |
-| **Odile March** | Lleva el archivo del Examen | Tres pares de gafas: puestas, en el pelo y perdidas |
+| **Lía Sergon** | Se quedó sin Tarjeta. No la habían visto venir jamás | Ropa del color de las piedras |
+| **Odile Maryetto** | Lleva el archivo del Examen | Tres pares de gafas: puestas, en el pelo y perdidas |
 
 **La fase.** A cada aspirante le tocaba el número de otro. Ganaba quien volvía con las dos chapas, la suya y la que le tocó.
 
@@ -25,7 +25,7 @@ La trama de **Cazador**, escena por escena. El argumento lo confirmó el autor e
 
 ## Lo que se juega fuera de la trama: el expediente
 
-![Un expediente a medias, los Varela, la Segunda, lo que te falta contra un rival, tu número en la Tarjeta y el final](img/expedientes.jpg)
+![Un expediente a medias, los Blue, la Segunda, lo que te falta contra un rival, tu número en la Tarjeta y el final](img/expedientes.jpg)
 
 *Fotos del juego. En la del expediente, el tipo de Nen sale sin traducir: ya está arreglado (#356).*
 
@@ -40,11 +40,11 @@ Con el grado I, en el Tablón y en el Ordenador hay **expedientes**, al lado de 
 |---|---|---|---|
 | **Dorian Pell**, «Dos Veces» | Cobra por dejarse pegar, y se ha hecho rico | Lo que le das dos veces seguidas ya no le hace daño | No repetir nunca |
 | **Mirta Oscos**, «Apagón» | Un pueblo entero se despertó sin una sola vela | A oscuras nadie la ve. Con luz, es una persona normal | Llenar el sitio de antorchas antes de que llegue |
-| **Corvin Haze**, «Siete Puertas» | Lo han visto entrar en una celda. Salir, no | Aparece donde haya dejado su marca | Buscar las marcas con el Gyo y romperlas |
-| **Los Varela**, tres hermanos | Discuten hasta en mitad de un atraco | Lo que le haces a uno lo sufre el que esté más lejos | Juntarlos |
-| **Ágata Roen**, «La Estatua» | Cobra peaje en un puente. El puente no es suyo | Dentro de su círculo casi no le duele | Sacarla de ahí |
+| **Corvin Geits**, «Siete Puertas» | Lo han visto entrar en una celda. Salir, no | Aparece donde haya dejado su marca | Buscar las marcas con el Gyo y romperlas |
+| **Los Blue**, tres hermanos | Discuten hasta en mitad de un atraco | Lo que le haces a uno lo sufre el que esté más lejos | Juntarlos |
+| **Iris Bronze**, «La Estatua» | Cobra peaje en un puente. El puente no es suyo | Dentro de su círculo casi no le duele | Sacarla de ahí |
 | **Lucio Merk**, «El Usurero» | Le debes dinero. Todavía no lo sabes | Cada golpe que falla se lo guarda para el siguiente | Dejarle acertar uno pequeño |
-| **Sol Abarca**, «La Segunda» | Quedó segunda en todo lo que hizo. Un día decidió que todo pasara dos veces | Lo que le das vuelve, un momento después, al sitio desde el que se lo diste | Pegar y moverse. **Solo sale a quien ha acabado esta trama** |
+| **Bi Dueto**, «La Segunda» | Quedó segunda en todo lo que hizo. Un día decidió que todo pasara dos veces | Lo que le das vuelve, un momento después, al sitio desde el que se lo diste | Pegar y moverse. **Solo sale a quien ha acabado esta trama** |
 
 ---
 
@@ -52,24 +52,24 @@ Con el grado I, en el Tablón y en el Ordenador hay **expedientes**, al lado de 
 
 *Al elegir la profesión.* Suena el Teléfono.
 
-> **Abel:** No digas dónde estás. En serio, no se lo digas nunca a nadie que te llame.
-> **Abel:** Soy Abel Corso. Hay una bestia comiéndose un pueblo y tú querías ser Cazador. Hoy has tenido suerte. El pueblo, menos.
+> **Mateo:** No digas dónde estás. En serio, no se lo digas nunca a nadie que te llame.
+> **Mateo:** Soy Mateo Yevia. Hay una bestia comiéndose un pueblo y tú querías ser Cazador. Hoy has tenido suerte. El pueblo, menos.
 
 **En lo alto, mirando al pueblo.** Hay un corral roto, y algo grande durmiendo dentro.
 
-> **Abel:** ¿Ves la piedra? Pues siéntate. Quien pega primero acierta una vez. Quien mira primero acierta todas.
+> **Mateo:** ¿Ves la piedra? Pues siéntate. Quien pega primero acierta una vez. Quien mira primero acierta todas.
 
 **Se juega mirar.** Desde lejos, sin que te huela: **con qué ataca, de qué pata cojea y cada cuánto descansa.** Agachado o en Zetsu puedes acercarte más. Si te ve, corres, te sientas y empiezas otra vez por donde ibas.
 
-> **Abel:** Ahora ya la conoces. Ahora da pena, ¿verdad? Eso también es el oficio.
+> **Mateo:** Ahora ya la conoces. Ahora da pena, ¿verdad? Eso también es el oficio.
 
 **Se juega** la pelea contra la alfa. Lo que hayas mirado se nota: avisa de más, y le duele más la pata mala.
 
 Al cuello lleva **una chapa con un número, el 201**. Las bestias no se ponen chapas.
 
-*Abel la coge, le da la vuelta y se la guarda muy deprisa. Se le cae una foto: siete personas con una chapa en el pecho. Esa noche cambia el fuego de sitio.*
+*Mateo la coge, le da la vuelta y se la guarda muy deprisa. Se le cae una foto: siete personas con una chapa en el pecho. Esa noche cambia el fuego de sitio.*
 
-> **Abel:** Alguien la soltó aquí para ver quién venía. Y has venido tú. Vaya.
+> **Mateo:** Alguien la soltó aquí para ver quién venía. Y has venido tú. Vaya.
 
 ---
 
@@ -77,26 +77,26 @@ Al cuello lleva **una chapa con un número, el 201**. Las bestias no se ponen ch
 
 *Grado II.*
 
-> **Abel** *(llama)***:** Tres Cazadores sin Tarjeta en un mes. Vivos los tres. Y los tres dicen lo mismo: no me atacó. **Me esperó.**
+> **Mateo** *(llama)***:** Tres Cazadores sin Tarjeta en un mes. Vivos los tres. Y los tres dicen lo mismo: no me atacó. **Me esperó.**
 
 **Se juega encontrar dónde esperaba.** En cada sitio hay marcas de una pelea cortísima, y a quien la perdió. Hay que **ponerse donde estaba él**: el único lugar desde el que se ve todo y nadie te ve. Con el Gyo queda allí su huella de aura. Al pisarla, ves lo que vio.
 
-**Ruth Amber**, junto a un arroyo.
+**Kit Amber**, junto a un arroyo.
 
-> **Ruth:** Yo vigilaba al oso. Él me vigilaba a mí vigilando al oso. Es humillante contarlo en voz alta.
-> **Ruth:** Me pidió la Tarjeta. «Por favor», dijo. Le clavé el cuchillo y el cuchillo se disculpó. O lo parecía.
+> **Kit:** Yo vigilaba al oso. Él me vigilaba a mí vigilando al oso. Es humillante contarlo en voz alta.
+> **Kit:** Me pidió la Tarjeta. «Por favor», dijo. Le clavé el cuchillo y el cuchillo se disculpó. O lo parecía.
 
 **Kasimir Holt**, al pie de un risco.
 
 > **Kasimir:** Llevaba tres días ahí arriba sin moverse. Lo sé porque mi halcón le había hecho el nido encima.
 > **Kasimir:** Le di con todo, y nada. Le dije que eso era trampa. Se puso muy serio. «En el Examen no se hacen trampas.»
 
-**Lía Fontán**, entre las piedras. Cuesta encontrarla.
+**Lía Sergon**, entre las piedras. Cuesta encontrarla.
 
 > **Lía:** A mí no me ve nadie. Es lo único que sé hacer. Y me dijo: «Buenas noches».
 > **Lía:** Miró mi número y se puso triste. **«Tampoco es usted»,** dijo. Y me devolvió la chapa. La Tarjeta, no: «Eso es de aprobados».
 
-> **Abel** *(llama)***:** ¿Tampoco es usted? ¿Eso dijo?
+> **Mateo** *(llama)***:** ¿Tampoco es usted? ¿Eso dijo?
 > *Se oyen cascabeles. Cuelga.*
 
 ---
@@ -139,36 +139,36 @@ Si te encuentra, no te hace daño:
 
 **A la tercera te quita la Tarjeta**, la mira y te la devuelve: «Tampoco es usted. Perdone.» La vela se apaga igual, y el capítulo sigue. Las dos noches acaban viendo **el número que le tocó: el 118.** Quien aguanta se lleva, además, lo de tres encargos de caza.
 
-> **Abel** *(llama)***:** ¿El 118? …Me lo temía.
-> **Abel:** Ven cuando puedas. Esta vez te digo dónde estoy.
+> **Mateo** *(llama)***:** ¿El 118? …Me lo temía.
+> **Mateo:** Ven cuando puedas. Esta vez te digo dónde estoy.
 
 ---
 
 ## V · La última chapa
 
-*Grado V.* Un fuego sin cascabeles. Abel está sentado de espaldas al camino por primera vez.
+*Grado V.* Un fuego sin cascabeles. Mateo está sentado de espaldas al camino por primera vez.
 
 *Se quita el guante. En la palma tiene, apretada desde hace veinte años, **una chapa: la 118.***
 
-> **Abel:** A mí me avisaron a las cuatro de la mañana. «Se acabó, enhorabuena, eres Cazador.» Y yo pregunté: ¿y al chico que me busca, quién se lo dice?
-> **Abel:** Me dijeron que ya se cansaría.
-> **Abel:** Te he enseñado a cazar por si un día venías tú en mi lugar. No está bien. Lo sé desde el primer día.
+> **Mateo:** A mí me avisaron a las cuatro de la mañana. «Se acabó, enhorabuena, eres Cazador.» Y yo pregunté: ¿y al chico que me busca, quién se lo dice?
+> **Mateo:** Me dijeron que ya se cansaría.
+> **Mateo:** Te he enseñado a cazar por si un día venías tú en mi lugar. No está bien. Lo sé desde el primer día.
 
 | Preguntarle por qué no se la dio nunca | Decirle que lo entiendes |
 |---|---|
-| **Abel:** El primer año, por miedo. Los otros diecinueve, por vergüenza del primero. | **Abel:** Pues no deberías. |
+| **Mateo:** El primer año, por miedo. Los otros diecinueve, por vergüenza del primero. | **Mateo:** Pues no deberías. |
 
 **Llega el 201.** Se limpia las botas antes de entrar en la luz.
 
-> **El 201:** Buenas noches, señor Corso. Le ha costado a usted muchísimo. Está siendo un Examen muy bien hecho.
+> **El 201:** Buenas noches, señor Yevia. Le ha costado a usted muchísimo. Está siendo un Examen muy bien hecho.
 
 **La elección.**
 
 | | **Cazarlo** | **Terminar su Examen** |
 |---|---|---|
-| Qué haces | Nadie puede con él… mientras tenga la chapa. **Se juega** el combate más duro de las seis tramas: los golpes no le hacen nada, y solo cuando falla uno de los suyos queda la chapa al alcance de tu mano. Tres tirones, y se suelta | Le abres la mano a Abel, coges la 118 y se la das. Antes, **se juega** llegar: el 201 no se fía de nadie que no venga a quitarle algo, y hay que cruzar hasta él **sin aura y sin levantar la mano** |
+| Qué haces | Nadie puede con él… mientras tenga la chapa. **Se juega** el combate más duro de las seis tramas: los golpes no le hacen nada, y solo cuando falla uno de los suyos queda la chapa al alcance de tu mano. Tres tirones, y se suelta | Le abres la mano a Mateo, coges la 118 y se la das. Antes, **se juega** llegar: el 201 no se fía de nadie que no venga a quitarle algo, y hay que cruzar hasta él **sin aura y sin levantar la mano** |
 | **El 201** | *Mira el hueco de la chapa.* He suspendido. …Ah. ¿Y ahora qué hace uno cuando suspende? | *Las junta. Encajan.* ¿Ya está? ¿He aprobado? …Tengo que avisar en casa. |
-| **Abel** | Duerme. Yo lo cuido. Es lo menos, y llega veinte años tarde | Enhorabuena, chico. *Le tiembla la voz.* Eres Cazador |
+| **Mateo** | Duerme. Yo lo cuido. Es lo menos, y llega veinte años tarde | Enhorabuena, chico. *Le tiembla la voz.* Eres Cazador |
 | Cómo se llama | Nunca se lo preguntaste | **Me llamo Nadir.** Hacía mucho que no me hacía falta |
 | **Te llevas** | La chapa 201, y **expedientes de los que no salen a nadie más**: gente que solo se atreve con quien pudo con él | Su puesto de aspirante, y **los mismos expedientes**: Nadir los encuentra y te los pasa, con muy buena letra |
 
@@ -180,9 +180,9 @@ Si te encuentra, no te hace daño:
 
 ## Si ya has renacido
 
-Nadie se acuerda de ti. Lo hecho se queda, y Abel vuelve a presentarse:
+Nadie se acuerda de ti. Lo hecho se queda, y Mateo vuelve a presentarse:
 
-> **Abel:** No digas dónde estás. …Qué raro. Me suena haberte dicho esto ya.
+> **Mateo:** No digas dónde estás. …Qué raro. Me suena haberte dicho esto ya.
 
 ---
 

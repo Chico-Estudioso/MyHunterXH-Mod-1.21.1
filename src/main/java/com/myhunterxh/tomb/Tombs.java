@@ -55,7 +55,7 @@ public final class Tombs {
     private static final String ZONE = "tomb.myhunterxh.goal.zone", DOOR = "tomb.myhunterxh.goal.door";
     /** Lo de más que hay que alejarse para que se recoja. */
     private static final int LEAVE = 40;
-    /** Cuánto se busca la puerta por la zona antes de que Osvaldo encuentre el trozo que faltaba, en ticks, y cómo de cerca hay que estar para que cuente. */
+    /** Cuánto se busca la puerta por la zona antes de que Lance encuentre el trozo que faltaba, en ticks, y cómo de cerca hay que estar para que cuente. */
     private static final int LOOKS = 2400;
     private static final double THERE = 56;
     private static final int ASKS = 3, DONES = 3;
@@ -84,7 +84,7 @@ public final class Tombs {
 
     public static int daily() { return cfg().tombDaily.get(); }
 
-    /** ¿Le da Osvaldo un mapa? Antes tiene que haber pasado la primera, que es la de la trama. Mientras haya un capítulo a medias, van a esa. */
+    /** ¿Le da Lance un mapa? Antes tiene que haber pasado la primera, que es la de la trama. Mientras haya un capítulo a medias, van a esa. */
     public static boolean canAsk(INenCapability cap, long day) { return cap.getHunterRole() == HunterRole.TREASURE && SiempreLlegaAntes.hasKey(cap) && !SiempreLlegaAntes.isBusy(cap) && !of(cap).isOpen() && of(cap).today(day) < daily(); }
 
     private static double times(INenCapability cap, TombState s, boolean clean) {
@@ -160,7 +160,7 @@ public final class Tombs {
         NenCapabilityProvider.sync(p);
     }
 
-    /** ¿Está buscando la puerta por la zona y no da con ella? Para no dejarle dando vueltas, Osvaldo encuentra el trozo que faltaba. */
+    /** ¿Está buscando la puerta por la zona y no da con ella? Para no dejarle dando vueltas, Lance encuentra el trozo que faltaba. */
     private static void look(ServerPlayer p, TombState s) {
         if (s.isWhole() || Math.hypot(s.zone().getX() - p.getX(), s.zone().getZ() - p.getZ()) > THERE || LOOKING.merge(p.getUUID(), 1, Integer::sum) < LOOKS) return;
         LOOKING.remove(p.getUUID());

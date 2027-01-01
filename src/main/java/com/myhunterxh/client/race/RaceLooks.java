@@ -51,6 +51,7 @@ public final class RaceLooks {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || !(mc.level.getEntity(look.entityId()) instanceof Player seen)) return;
         NenCapabilityProvider.get(seen).race().load(look.look());
+        if (look.look().contains("village")) NenCapabilityProvider.get(seen).village().load(look.look().getCompound("village"));
         if (look.open() && seen == mc.player) mc.setScreen(new RaceScreen());
     }
 

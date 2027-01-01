@@ -18,7 +18,7 @@ Propuesta 11 de la [comparativa](COMPARATIVA-NAMHS.md), y la última de esa list
 
 ## Dónde va
 
-**Solo por el mundo de siempre, donde hay cobertura.** En la isla, en Greed Island, en el Continente y con el Sin Nombre te espera fuera, y vuelve contigo al salir.
+**Solo por el mundo de siempre, donde hay cobertura.** En la isla, en Greed Island, en el Continente y en Lo Olvidado te espera fuera, y vuelve contigo al salir.
 
 Tampoco entra en lo que es de una sola persona: jefes, Coliseo, examen y combates de la historia. Se aparta y vuelve al acabar.
 

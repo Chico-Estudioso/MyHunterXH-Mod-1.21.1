@@ -74,7 +74,7 @@ public final class StoryGameTests {
         helper.succeed();
     }
 
-    /** Cada lugar al que manda el Corredor existe en los datos del mod. */
+    /** Cada lugar al que manda el Más Desconocido existe en los datos del mod. */
     @GameTest(template = FLOOR)
     public static void storyPlacesExist(GameTestHelper helper) {
         var structures = helper.getLevel().registryAccess().lookupOrThrow(Registries.STRUCTURE);

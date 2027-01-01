@@ -13,7 +13,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-/** La cuerda con la que contaba Beyra: abre el mapa y, en el Continente, deja viajar desde cualquier sitio ({@code expedition/ActFour}). */
+/** La cuerda con la que contaba Sergon: abre el mapa y, en el Continente, deja viajar desde cualquier sitio ({@code expedition/ActFour}). */
 public class KnottedCordItem extends Item {
 
     public KnottedCordItem(Properties properties) {

@@ -25,7 +25,7 @@ public final class MafiaMissions {
     private MafiaMissions() {}
 
     /**
-     * ¿Aceptan las familias trabajar contigo? Por reputación, o porque <b>el Corredor te avala</b> mientras
+     * ¿Aceptan las familias trabajar contigo? Por reputación, o porque <b>el Más Desconocido te avala</b> mientras
      * dura el arco del Inframundo. Sin el aval era imposible empezar: los trabajos pedían una reputación
      * que solo se gana haciendo esos mismos trabajos.
      */

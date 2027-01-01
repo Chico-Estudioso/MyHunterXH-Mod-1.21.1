@@ -100,7 +100,7 @@ public final class Districts {
     /** Cuántos hacen falta. */
     public static int needed(Realm realm) { return isOuter(realm) ? MEMORIES : SEALS; }
 
-    /** El faro de un distrito: el del Umbral es el del campamento, y los de fuera, las hogueras de Beyra. */
+    /** El faro de un distrito: el del Umbral es el del campamento, y los de fuera, las hogueras de Sergon. */
     public static ContinentSite beacon(Realm realm) {
         return realm == Realm.UMBRAL ? ContinentSite.CAMP : ContinentSite.of(realm, isOuter(realm) ? ContinentSite.Kind.BONFIRE : ContinentSite.Kind.BEACON);
     }

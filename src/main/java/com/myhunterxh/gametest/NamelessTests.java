@@ -27,7 +27,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/** El Sin Nombre sin jugarlo: que lo suyo se guarde, que las grietas sean siempre las mismas y que no falte ningún texto. */
+/** Lo Olvidado sin jugarlo: que lo suyo se guarde, que las grietas sean siempre las mismas y que no falte ningún texto. */
 @GameTestHolder(MyHunterXH.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class NamelessTests {

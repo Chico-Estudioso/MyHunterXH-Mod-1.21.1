@@ -75,7 +75,7 @@ public final class Pursuit {
     private final RandomSource random;
 
     private @Nullable WantedEntity wanted;
-    /** Vesna, en el primero de todos. */
+    /** Vispen, en el primero de todos. */
     private @Nullable CastEntity teacher;
     private @Nullable ItemEntity left;
     private Phase phase = Phase.WAIT;
@@ -333,7 +333,7 @@ public final class Pursuit {
 
     // ── Señalar ───────────────────────────────────────────────────────────────
 
-    /** En el primero, Vesna no deja adivinar. */
+    /** En el primero, Vispen no deja adivinar. */
     private boolean isGuessing(ServerPlayer p, BountyState s) {
         if (teacher == null || s.clues() == Clue.values().length) return false;
         Plots.say(p, Plot.CARTEL, null, "1.stop");
@@ -477,7 +477,7 @@ public final class Pursuit {
         }, null);
     }
 
-    /** En el primero, Vesna viene andando detrás y dice lo suyo allí donde haya acabado. */
+    /** En el primero, Vispen viene andando detrás y dice lo suyo allí donde haya acabado. */
     private void comes(ServerPlayer p) {
         if (!poster.isLesson() || teacher != null && teacher.position().closerThan(p.position(), 6)) return;
         if (teacher != null) teacher.discard();

@@ -85,13 +85,15 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 
 31. **Instructores**: quiénes son, cuándo enseñan y dónde viven, solo en `mentor/Teacher`; lo que falta para aprender, en `mentor/Learning`; el vínculo, en
     `mentor/Bonds`. Una visita la lleva `phone/Visits`: nadie aparece de golpe ni en mitad de una pelea. Una lección nueva es un `LessonKind` y una clase que
-    hereda de `Lesson`; quien la da es un `Coach`, así que vale igual para un instructor y para alguien del clan. Mirar sus líneas `LECCION` en la CI.
+    hereda de `Lesson`; quien la da es un `Coach`, así que vale igual para un instructor y para alguien del clan. Mirar sus líneas `LECCION` en la CI. **Un Hatsu se aprende siempre
+    con `hatsu/Loadout.learn`**, que lo pone en la barra, y nunca con `learnHatsu` a secas. Todos tienen un instructor y solo uno, menos los del cuerpo (punto 58), que no llevan ninguno; y la primera lección de cada Principiante se aprueba con alguien recién salido del Examen: lo mira `MentorTests`.
+    **Lo que enseña cada uno se escribe solo en `hatsu/umbrella/HatsuUmbrellas`**, cuatro como mucho. Cuál es la próxima lo dice `mentor/NextTechnique`. Una rama cerrada también se lee, y lo que aún no se puede hacer sale apagado y dice por qué.
 32. **Tu clan** (`company/`): en el código es *company* porque `HunterClan` es el **linaje** del personaje; en pantalla, uno es *tu clan* y el otro *tu linaje*. Su
     estado vive en el mundo (`Clans`), no en el jugador, y cuenta por segundos con quien lo fundó conectado. Un edificio es una entrada en `BuildingKind` y un
     plano en `Plans`; un oficio, en `Job`; un encargo, en `Errand`; y sus textos. **No da fuerza a quien juega**, solo cosas que ya se consiguen jugando, más
     despacio. **Nada puede dejarlo parado**: los oficios los reparte `Staff`, lo que pide un candidato y cómo se consigue es de `Topic`, y el consejo de la Sede sale solo de `Advice`. Algo nuevo que
     haya que hacer añade ahí su consejo; `ClanTests.adviceIsEnough` juega sesenta días pulsando solo ese botón. `ClanTests.economy` juega sesenta días: mirar sus líneas `CLAN` antes de tocar un número. Para probar: `/hxh clan pueblo 2`.
-33. **El Sin Nombre** (`nameless/`): un eco se hace con `Echoes.make` y no da experiencia ni botín, solo ceniza (`Ashes`). **Nada de lo que se compra o se gana ahí pega más fuerte.** Un favor
+33. **Lo Olvidado** (`nameless/`): un eco se hace con `Echoes.make` y no da experiencia ni botín, solo ceniza (`Ashes`). **Nada de lo que se compra o se gana ahí pega más fuerte.** Un favor
     es una entrada en `Favor` y una carga, en `Burden`; lo que hacen, en `Row`. Un combate de jefe con otras reglas es un `BossTerms`, nunca un kit aparte. Un color de aura va en `Tint` y se
     pinta con `cap.auraColor()`, no con el color del tipo. `EcoCheck` lo juega en la CI: mirar sus líneas `ECO`. Para probar: `/hxh sinnombre <hondura>`.
 34. **Lo que deja cada renacer**: una entrada en `prestige/Keepsake` y sus textos; se pone en `MirrorScreen`. **Nada de eso pega más fuerte.** Lo que
@@ -105,7 +107,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     el cuello son tela, no cajas: su forma sale de `RobeCloth`, sin clases de Minecraft, y `RobeTests.clothCoversTheBody` falla si el cuerpo la atraviesa. **No da estadísticas.** Algo nuevo que se vea puesto en el
     jugador se añade a `RobeExtra`, para poder esconderlo. A la gente del clan se la pone `UniformLayer`. Si se toca el dibujo del jugador o el de la gente del clan, mirar las fotos `tunica-*` y `clan-tunica` de la CI. Para probar: `/hxh tunica`.
 
-37. **Cuarto acto**: el orden y lo que falta siguen en `expedition/Districts`; lo que dice Beyra y el cuarto renacer, en `ActFour`. Una manera nueva de aguantar un distrito es un
+37. **Cuarto acto**: el orden y lo que falta siguen en `expedition/Districts`; lo que dice Sergon y el cuarto renacer, en `ActFour`. Una manera nueva de aguantar un distrito es un
     `Answer` y su rama en `Pressure`. Lo que haya que repetir de memoria se hace con `Chant`. Un recuerdo es una línea en `ContinentSite` y su texto `memory.myhunterxh.<id>` en los dos idiomas. `WallCheck` lo juega
     en la CI: mirar sus líneas `MURALLA` y `ALIENTO`. Para probar: `/hxh expedicion <distrito> [guarida|puerta|fin]`.
 
@@ -203,7 +205,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 73. **La comparación de la Tarjeta** (`nen/system/RivalSheets`): lo que cuenta de quien mira va en `Self`, y «¿Qué me falta?» repite la cuenta cambiando una sola cosa. Algo nuevo que ayude a ganar se añade a `needs`, y si no cambia el veredicto no se dice que lo cambia. Quien no cabe en la ficha (el Primero, un gigante) sale de `beyond`. Mirar las
     líneas `COMPARAR` y las fotos `gui-comparar*` de la CI.
 74. **Las llamadas del Buscador** (`lost/`, `docs/GUION-LA-VOZ.md`): quien se pierde es una entrada en `Caller`, con la pregunta que contesta fatal, y sus textos: `line` (con su nombre delante), `card`, `about`, `again`, `hello`, `bad`, `near`, `found` y `thanks`. **Lo que cuentan es siempre verdad** y sale del
-    mundo por `Trail`, que mira el bioma por lo que es y no carga terreno. **Sin brújula, y nunca sin salida**: con las rayas basta para llegar, y Hugo triangula. Algo nuevo que se complique es una entrada en `Trouble` y su rama en `Rescue`. La pantalla no sabe dónde está quien se busca (`LostState.view`). Mirar las líneas `LLAMADA` de la CI y las fotos
+    mundo por `Trail`, que mira el bioma por lo que es y no carga terreno. **Sin brújula, y nunca sin salida**: con las rayas basta para llegar, y Estrada triangula. Algo nuevo que se complique es una entrada en `Trouble` y su rama en `Rescue`. La pantalla no sabe dónde está quien se busca (`LostState.view`). Mirar las líneas `LLAMADA` de la CI y las fotos
     `gui-centralita*` y `trama-cobertura`. Para probar: `/hxh llamada [quién] [hambre|lobos|bateria]`.
 75. **Los golpes del Forajido** (`heist/`, `docs/GUION-EL-NOMBRE.md`): las reglas viven solo en `Heists`, y cuánto sube la alarma, en `Alarm`, que es la misma para el mundo y para la trama. Van sobre los sitios con guardia: `Garrison` pregunta a `Heists` si alguien está
     dando uno ahí, y no al revés. Alguien nuevo en la banda es una entrada en `Crew` con lo que cambia; una firma, en `Signature`. Una casa con guardia de una trama hereda de `plot/nombre/Job`. **Se gana sin pelear, y perder no cuesta nada**: `HeistTests` lo juega de las cuatro maneras. Mirar las líneas `GOLPE` de la CI y
@@ -213,6 +215,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     líneas `TUMBA` y las fotos `trama-tumba-*` y `gui-tumba*` de la CI. Para probar: `/hxh tumba [grande|nota]`.
 77. **Las consultas del Médico** (`clinic/`, `docs/GUION-LA-MISMA-CUENTA.md`): el libro es `Ill`. Un mal nuevo es una línea ahí, con sus dos textos (`ill.<id>` y `.text`), y con los tres síntomas tiene que quedar uno solo. **Quien lee el libro cura siempre a todos** (`ClinicTests.theHoursAreEnough`), no muere nadie y la pantalla no sabe lo que
     aún no se ha mirado (`ClinicState.view`). Lo que hace cada botón es de `Ward`, igual para la de cada día y para la de un capítulo, que hereda de `plot/cuenta/Infirmary`. Un pulso es una entrada en `Pulse` y se sigue con `PulseTrack`. Mirar las líneas `CONSULTA` y las fotos `trama-consulta*` y `gui-consulta*` de la CI. Para probar: `/hxh consulta [cuaderno]`.
+78. **Aldeas de cada raza** (`village/`, `docs/GUION-ORIGEN.md`): una nueva es una entrada en `Hollow` (dónde está y cómo es el terreno) y otra en `Site`, con su plano en `worldgen/site/` y su gente en `Kin.who`. Solo entra quien es de esa raza, y la puerta solo se ve con Gyo: todo lo dice `Villages.isWelcome`. El plano se recorre a pie en
+    `SiteTests.village`, y en el mundo lo mira `VillageCheck`. Un rival del torneo es una entrada en `Round` y su clase, que hereda de `village/bout/Bout`: **tiene una sola regla, se nota mirando y se le puede ganar sin saberla**; sabiéndola tiene que costar bastante menos. **Nadie dice nada de la historia hasta que el autor confirme el guion.** Mirar las líneas `ALDEA` y `TORNEO` y las fotos
+    `aldea-*` y `gui-gente-*` de la CI. Para probar: `/hxh aldea [umbral]` y `/hxh aldea combate <cuál>`.
 
 ## Estado del proyecto (traspaso de sesión)
 

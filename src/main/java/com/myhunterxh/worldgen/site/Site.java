@@ -1,5 +1,7 @@
 package com.myhunterxh.worldgen.site;
 
+import com.myhunterxh.dimension.continent.Hollow;
+
 import java.util.function.Consumer;
 
 /**
@@ -39,7 +41,9 @@ public enum Site {
     /** El pueblo y la fábrica. La montaña de alrededor es de {@link CalderaShape}. Las otras dos son el mismo plano en otro momento. */
     CALDERA("caldera", 56, 11, 47, 0, CalderaPlans::lit),
     CALDERA_TAKEN("caldera_taken", 56, 11, 47, 0, CalderaPlans::taken),
-    CALDERA_DARK("caldera_dark", 56, 11, 47, 0, CalderaPlans::dark);
+    CALDERA_DARK("caldera_dark", 56, 11, 47, 0, CalderaPlans::dark),
+    /** Las aldeas de cada raza, en su hoya ({@link Hollow}). */
+    VILLAGE_HUMAN("village_human", 96, 8, 74, 0, HumanVillage::draw);
 
     public final String id;
     /** Hasta dónde llega desde su centro, cuánto baja y cuánto sube. */
@@ -88,11 +92,16 @@ public enum Site {
     }
 
     /** Los guarda alguien que cambia: su gente no es del edificio. */
-    public boolean isManned() { return ordinal() >= FORTRESS.ordinal() && !isTown(); }
+    public boolean isManned() { return ordinal() >= FORTRESS.ordinal() && ordinal() < CALDERA.ordinal(); }
 
     /** Un pueblo con su montaña: ni lo guarda nadie ni se busca el sitio él solo. */
-    public boolean isTown() { return ordinal() >= CALDERA.ordinal(); }
+    public boolean isTown() { return ordinal() >= CALDERA.ordinal() && !isVillage(); }
+
+    /** La aldea de una raza, al fondo de su hoya. Quién vive en ella lo dice {@code village/Kin}. */
+    public boolean isVillage() { return ordinal() >= VILLAGE_HUMAN.ordinal(); }
+
+    public static Site of(Hollow hollow) { return valueOf("VILLAGE_" + switch (hollow) { case HUMANA -> "HUMAN"; }); }
 
     /** El terreno se allana a su alrededor. Los árboles se apoyan en el que haya. */
-    public boolean isLevelled() { return !buried && this != BRIDGE && !isTown() && (!isPart() || this == BRIDGE_BANK); }
+    public boolean isLevelled() { return !buried && this != BRIDGE && !isTown() && !isVillage() && (!isPart() || this == BRIDGE_BANK); }
 }

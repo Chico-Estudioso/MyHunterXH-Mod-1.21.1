@@ -29,14 +29,14 @@ import java.util.UUID;
 import java.util.function.BiConsumer;
 
 /**
- * La historia del cuarto acto: lo que cuenta Beyra al otro lado de la Segunda Muralla, qué se hace con su cuenta, el nombre del Primero y el
+ * La historia del cuarto acto: lo que cuenta Sergon al otro lado de la Segunda Muralla, qué se hace con su cuenta, el nombre del Primero y el
  * cuarto renacer. Todo se guarda antes de hablar. A quien ya hubiera renacido cuatro veces no se le pide nada: puede hacerlo cuando quiera.
  */
 public final class ActFour {
 
     /** Cómo se llamaba el Primero. */
     public static final String IVEN = "Iven";
-    /** A cuántos bloques de la Boca habla Beyra. */
+    /** A cuántos bloques de la Boca habla Sergon. */
     private static final double EDGE = 100;
     /** Ticks que tarda en volver a preguntar si se cierra la pregunta sin contestar. */
     private static final int AGAIN = 400;
@@ -54,7 +54,7 @@ public final class ActFour {
 
     private static String netero(String line) { return "§6[Netero] §f" + line; }
     private static String voice(String line) { return "§7[Voz] §f" + line; }
-    private static String beyra(String line) { return "§e[Beyra] §f" + line; }
+    private static String beyra(String line) { return "§e[Sergon] §f" + line; }
     private static String first(String line) { return "§f[El Primero] " + line; }
     private static String scene(String line) { return "§8§o(" + line + ")"; }
     private static String goal(String line) { return "§8[Objetivo] §f" + line; }
@@ -62,7 +62,7 @@ public final class ActFour {
     /** Cómo se llama el Primero para este jugador: desde que renace sabiendo su nombre, por él. */
     public static String host(INenCapability cap) { return cap.innate().rebirths() > Districts.ACT_FOUR && knowsName(cap) ? IVEN : "El Primero"; }
 
-    /** Beyra ya le ha dicho cómo se llamaba. */
+    /** Sergon ya le ha dicho cómo se llamaba. */
     public static boolean knowsName(INenCapability cap) { return cap.expedition().tally() != Tally.NONE; }
 
     // ── El aviso ──────────────────────────────────────────────────────────────
@@ -86,7 +86,7 @@ public final class ActFour {
 
     // ── Las puertas ───────────────────────────────────────────────────────────
 
-    /** Pone la mano en una puerta que le toca. La primera vez, Beyra habla antes de empezar. */
+    /** Pone la mano en una puerta que le toca. La primera vez, Sergon habla antes de empezar. */
     static void knock(ServerPlayer p, INenCapability cap, Realm realm, BiConsumer<ServerPlayer, Realm> then) {
         int scene = ExpeditionState.SEEN_KNOCK << realm.order() - Realm.outer()[0].order();
         if (cap.expedition().hasSeen(scene)) {
@@ -152,11 +152,11 @@ public final class ActFour {
                     goal("Tienes la §ecuerda de nudos§f: úsala en el Continente para viajar a cualquier faro u hoguera, estés donde estés."));
             case MAR_COLGANTE -> List.of(
                     scene("El agua no se mueve. Tú sí te mueves, y tu reflejo, por fin, llega a la vez."),
-                    beyra("Hale tiene los ojos verdes. Se me había olvidado que alguien pudiera tener los ojos verdes."));
+                    beyra("Bronze tiene los ojos verdes. Se me había olvidado que alguien pudiera tener los ojos verdes."));
             default -> List.of(
                     scene("La que se duerme es ella. Y en el silencio empiezan a oírse voces, una a una."),
                     beyra("Ven. Al borde de la Boca. Quiero que estés cuando termine de contar."),
-                    goal("Beyra te espera al borde de §cla Boca§f, en la Tierra Viva."));
+                    goal("Sergon te espera al borde de §cla Boca§f, en la Tierra Viva."));
         });
         int have = cap.expedition().outerBreaths();
         if (!knowsName(cap)) lines.add(goal("Los que se quedaron: §e" + have + "/" + Realm.outer().length + "§f."));
@@ -208,10 +208,10 @@ public final class ActFour {
         cap.expedition().see(ExpeditionState.SEEN_COUNT);
         StoryDialogue.play(p, List.of(
                 scene("Al borde de la Boca. Ya no hay piedra en medio y, aun así, no se la ve."),
-                "§b[Rhoe] §f¿Estamos todos?",
+                "§b[Sunna] §f¿Estamos todos?",
                 beyra("Ciento cuarenta y cuatro. Ciento cuarenta y cinco. Y yo."),
                 beyra("Ciento cuarenta y seis. Es la primera vez que me sale."),
-                beyra("Dorn escribió que las Puertas ya estaban abiertas y que nadie preguntó quién las abrió. Las abrí yo. La otra vez."),
+                beyra("Rimbanen escribió que las Puertas ya estaban abiertas y que nadie preguntó quién las abrió. Las abrí yo. La otra vez."),
                 beyra("Vine sola y perdí. Volví a empezar, sin nadie que supiera quién era, y pensé: la próxima vez traigo gente. Traje a ciento cuarenta y ocho."),
                 beyra("Por eso los cuento. Yo sé lo que es que no se acuerde nadie."),
                 beyra("Al que os espera en el Palacio le gusta que lo llamen el Primero. No lo es. Fue el primero que volvió a casa."),
@@ -239,8 +239,8 @@ public final class ActFour {
 
     private static void ask(ServerPlayer p) {
         QUIET.put(p.getUUID(), p.server.getTickCount() + AGAIN);
-        StoryChoices.ask(p, "", "Beyra", "¿Qué hago con la cuenta?", List.of(
-                new StoryChoices.Option(Tally.MINE.name(), "Dámela. Los cuento yo", "Beyra descansa. La cuenta la llevas tú."),
+        StoryChoices.ask(p, "", "Sergon", "¿Qué hago con la cuenta?", List.of(
+                new StoryChoices.Option(Tally.MINE.name(), "Dámela. Los cuento yo", "Sergon descansa. La cuenta la llevas tú."),
                 new StoryChoices.Option(Tally.REST.name(), "Déjalos descansar", "Nadie vuelve a contar. Ya se sabe quiénes eran."),
                 new StoryChoices.Option(Tally.HERS.name(), "Sigue tú. Vendré a verte", "Ella sigue contando. Tú sabes dónde encontrarla.")),
                 ActFour::answered, () -> { });

@@ -8,9 +8,9 @@ public enum UnderworldEnding {
     ASOCIACION("asociacion", "Entregarlo a la Asociación", "Contárselo a Netero",
             "El Ojo vuelve sellado. Más reputación, contratos de élite siempre y más XP por contrato.",
             "Netero estudió el Ojo y te lo devolvió sellado. La Asociación te reserva sus contratos de élite."),
-    FAMILIAS("familias", "Entregarlo a las familias", "Contárselo a los Sorède",
+    FAMILIAS("familias", "Entregarlo a las familias", "Contárselo a los Yevia",
             "El Ojo vuelve sellado. El mercado negro por teléfono y más Jenny por cada trabajo.",
-            "El puerto bajo es tuyo. El Corredor te abre el mercado negro cuando lo llames."),
+            "El puerto bajo es tuyo. El Más Desconocido te abre el mercado negro cuando lo llames."),
     PROPIO("propio", "Quedármelo", "No contárselo a nadie",
             "El Ojo, sin sellar: abre más y castiga más. Los criminales con Nen te buscarán.",
             "El Ojo late sin sellar en tu bolsillo. Hay quien te busca por él.");

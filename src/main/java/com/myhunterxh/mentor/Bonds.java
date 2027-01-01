@@ -24,6 +24,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.Comparator;
@@ -49,6 +50,8 @@ public final class Bonds {
             int percent = (int) Math.round(100 * (this == COMPANERO ? NenConfig.COMMON.bondCooldown : NenConfig.COMMON.bondAura).get());
             return Component.translatable("mentor.myhunterxh.bond." + name().toLowerCase(java.util.Locale.ROOT) + ".perk", percent);
         }
+        /** Lo mismo, en tres palabras: lo que cabe debajo de la barra. */
+        public Component gain() { return Component.translatable("mentor.myhunterxh.bond." + name().toLowerCase(java.util.Locale.ROOT) + ".gain"); }
         public Level next() { return this == COMPANERO ? null : values()[ordinal() + 1]; }
     }
 
@@ -155,23 +158,55 @@ public final class Bonds {
     /** Hasta qué distancia del hexágono llega un tipo. El Especialista no tiene casi nadie cerca: llega un paso más lejos. */
     public static int reach(NenType type) { return type == NenType.SPECIALIST ? 2 : 1; }
 
-    /** Le da el número de un colega de su rango y de un tipo vecino. A los de la isla solo se les conoce venciéndolos. */
+    /** Le da el número de un colega de su rango: de un tipo vecino si lo hay y, si no, de quien quede. Con los de la isla no puede: a esos se les conoce venciéndolos. */
     private static void introduce(ServerPlayer p, INenCapability cap, Teacher from) {
-        Arrays.stream(Teacher.values())
-                .filter(t -> t != from && t.rank() == from.rank() && t.gate != Teacher.Gate.BOSS && !knows(cap, t))
-                .filter(t -> from.type().hexDistance(t.type()) <= reach(from.type()))
-                .min(Comparator.comparingInt((Teacher t) -> cap.getNenType().hexDistance(t.type())).thenComparing(Teacher::ordinal))
-                .ifPresent(t -> {
-                    say(p, from, "introduce", t.display());
-                    meet(p, cap, t);
-                });
+        Teacher t = strangers(cap).filter(o -> o.rank() == from.rank())
+                .min(Comparator.comparing((Teacher o) -> from.type().hexDistance(o.type()) > reach(from.type())).thenComparing(closest(cap))).orElse(null);
+        if (t == null) {
+            say(p, from, "introduce_all");
+            return;
+        }
+        say(p, from, "introduce", t.display());
+        meet(p, cap, t);
+    }
+
+    /** A quién se le puede presentar todavía. */
+    public static Stream<Teacher> strangers(INenCapability cap) { return Arrays.stream(Teacher.values()).filter(t -> t.gate != Teacher.Gate.BOSS && !knows(cap, t)); }
+
+    /** Lo que más le conviene, primero: alguien que ya pueda enseñarle, y luego el más cercano a su tipo. */
+    private static Comparator<Teacher> closest(INenCapability cap) {
+        return Comparator.comparing((Teacher t) -> t.gate == Teacher.Gate.ISLAND && !isIslandOpen(cap))
+                .thenComparing(t -> cap.getNenType().hexDistance(t.type())).thenComparing(Teacher::ordinal);
+    }
+
+    /** ¿Responde por él alguien a quien Netero aún no se lo ha tenido en cuenta? Cada persona que le tiene confianza vale un número, y uno solo. */
+    public static @Nullable Teacher voucher(INenCapability cap, @Nullable MentorRank rank) {
+        return Arrays.stream(Teacher.values()).filter(t -> (rank == null || t.rank() == rank) && knows(cap, t) && is(cap, t, Level.DISCIPULO) && !cap.bonds().hasVouched(t))
+                .max(Comparator.comparing(Teacher::rank)).orElse(null);
+    }
+
+    /** A quién más le presentaría Netero por quien ya le tiene confianza: del mismo rango o, si no queda nadie, de otro que su estrella ya le permita. */
+    public static @Nullable Teacher another(INenCapability cap, MentorRank rank) {
+        return strangers(cap).filter(t -> t.rank().canTrain(cap.getHunterRank()))
+                .min(Comparator.comparing((Teacher t) -> t.rank() != rank).thenComparing(closest(cap))).orElse(null);
+    }
+
+    /** El primer rango en el que no conoce a nadie, si Netero ya se lo puede abrir: el de entrada, o el que sigue a alguien que le tiene confianza. */
+    public static @Nullable MentorRank opens(INenCapability cap) {
+        // Los de la isla no cuentan: a esos no los presenta nadie.
+        MentorRank closed = Arrays.stream(MentorRank.values()).filter(r -> known(cap, r).noneMatch(t -> t.gate != Teacher.Gate.BOSS)).findFirst().orElse(null);
+        if (closed == null || !closed.canTrain(cap.getHunterRank())) return null;
+        return closed == MentorRank.PRINCIPIANTE || known(cap, MentorRank.values()[closed.ordinal() - 1]).anyMatch(t -> is(cap, t, Level.DISCIPULO)) ? closed : null;
+    }
+
+    /** ¿Tiene Netero a alguien que presentarle si le llama ahora? */
+    public static boolean canIntroduce(INenCapability cap) {
+        Teacher voucher = voucher(cap, null);
+        return opens(cap) != null || voucher != null && another(cap, voucher.rank()) != null;
     }
 
     /** A quién le presentaría Netero en un rango: el más cercano a su tipo que no esté en la isla y aún no conozca. */
-    public static Teacher next(INenCapability cap, MentorRank rank) {
-        return Arrays.stream(Teacher.values()).filter(t -> t.rank() == rank && t.gate != Teacher.Gate.BOSS && !knows(cap, t))
-                .min(Comparator.comparingInt((Teacher t) -> cap.getNenType().hexDistance(t.type())).thenComparing(Teacher::ordinal)).orElse(null);
-    }
+    public static Teacher next(INenCapability cap, MentorRank rank) { return strangers(cap).filter(t -> t.rank() == rank).min(closest(cap)).orElse(null); }
 
     public static Stream<Teacher> known(INenCapability cap, MentorRank rank) {
         return Arrays.stream(Teacher.values()).filter(t -> t.rank() == rank && knows(cap, t));

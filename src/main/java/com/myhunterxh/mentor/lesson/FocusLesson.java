@@ -48,7 +48,7 @@ public final class FocusLesson extends Lesson {
             return;
         }
         if (!auraOn()) {
-            player.displayClientMessage(Component.translatable("lesson.myhunterxh.descarga.aura"), true);
+            player.displayClientMessage(Component.translatable("lesson.myhunterxh.descarga.aura", Component.keybind("key.myhunterxh.toggle_aura")), true);
             return;
         }
         if (++held < HOLD) return;

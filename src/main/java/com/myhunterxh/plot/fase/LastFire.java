@@ -31,7 +31,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Locale;
 
 /**
- * El último fuego: Abel, el 201 y las dos chapas. O se le quita la suya en un combate que no se gana bajándole la vida, o se cruza hasta él sin aura y con la
+ * El último fuego: Mateo, el 201 y las dos chapas. O se le quita la suya en un combate que no se gana bajándole la vida, o se cruza hasta él sin aura y con la
  * mano vacía. En ninguno de los dos se muere nadie, tampoco quien juega.
  */
 public final class LastFire extends Scene {

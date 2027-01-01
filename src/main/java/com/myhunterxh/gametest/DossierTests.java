@@ -225,6 +225,8 @@ public final class DossierTests {
         boolean knows, fought, open;
         int swings, took, opens, first;
         float lost, last;
+        /** La vida de los que han venido. Cada vez son otros, con más o con menos, así que lo que se compara es lo que se tarda por punto de vida. */
+        double life, firstLife;
 
         Bout(GameTestHelper helper, Rogue who, int hunter) {
             super(helper, 1 + who.ordinal(), hunter);
@@ -287,6 +289,7 @@ public final class DossierTests {
             if (!fought) {
                 fought = true;
                 ticks = 0; // lo que tarda en llegar no cuenta
+                life = it.duel().foes().stream().mapToDouble(CastEntity::getMaxHealth).sum();
             }
             boolean now = it.duel().phase().equals("open");
             if (now && !open) opens++;
@@ -328,15 +331,16 @@ public final class DossierTests {
         }
 
         void over() {
-            MyHunterXH.LOGGER.info(String.format(Locale.ROOT, "EXPEDIENTE %s nivel %d %s: %d s, %d espadazos, le deja sin defensa %d veces, le dan %d y le quitan %.1f vidas", who.id(), hunter, knows ? "sabiendo" : "sin saber",
-                    ticks / 20, swings, opens, took, lost / p.getMaxHealth()));
+            MyHunterXH.LOGGER.info(String.format(Locale.ROOT, "EXPEDIENTE %s nivel %d %s: %d s contra %d de vida, %d espadazos, le deja sin defensa %d veces, le dan %d y le quitan %.1f vidas", who.id(), hunter, knows ? "sabiendo" : "sin saber",
+                    ticks / 20, Math.round(life), swings, opens, took, lost / p.getMaxHealth()));
             if (!knows) {
                 first = ticks;
+                firstLife = life;
                 start(true);
                 return;
             }
             level.setDayTime(was);
-            check(first > ticks * 1.3, who + ": saber cómo se le gana casi no ayuda (" + first / 20 + " s sin saber y " + ticks / 20 + " sabiendo)");
+            check(first / firstLife > ticks / life * 1.3, who + ": saber cómo se le gana casi no ayuda (" + first / 20 + " s sin saber, contra " + Math.round(firstLife) + " de vida, y " + ticks / 20 + " sabiendo, contra " + Math.round(life) + ")");
             check(ticks > 15 * 20 && ticks < 120 * 20, who + " dura " + ticks / 20 + " s");
             finish();
         }

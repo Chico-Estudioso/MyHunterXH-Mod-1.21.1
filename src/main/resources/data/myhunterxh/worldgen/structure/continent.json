@@ -11,7 +11,8 @@
     "myhunterxh:blanco_sin_fin",
     "myhunterxh:fraguas",
     "myhunterxh:mar_colgante",
-    "myhunterxh:tierra_viva"
+    "myhunterxh:tierra_viva",
+    "myhunterxh:hoya_humana"
   ],
   "step": "surface_structures",
   "spawn_overrides": {},

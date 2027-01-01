@@ -307,7 +307,7 @@ public final class BountyTests {
         }).thenSucceed();
     }
 
-    /** Con la lista de Elio en la mano, dejar ir a quien no ha hecho nada se paga igual que entregarlo. */
+    /** Con la lista de Nero en la mano, dejar ir a quien no ha hecho nada se paga igual que entregarlo. */
     @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = 1200)
     public static void theListPays(GameTestHelper helper) {
         Hunt h = new Hunt(helper, 2);

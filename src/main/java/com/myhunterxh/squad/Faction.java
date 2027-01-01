@@ -42,7 +42,7 @@ public enum Faction {
 
     public int reputation(INenCapability cap) { return this == FAMILY ? cap.getReputationMafia() : cap.getReputationAssociation(); }
 
-    /** Avalado por el Corredor: para las familias, eres de los suyos aunque no te conozcan. */
+    /** Avalado por el Más Desconocido: para las familias, eres de los suyos aunque no te conozcan. */
     boolean vouches(INenCapability cap) { return this == FAMILY && MafiaMissions.welcomes(cap); }
 
     void shift(INenCapability cap, int by) {

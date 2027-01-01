@@ -166,7 +166,7 @@ public class NombreTests {
         void pick() {
             jenny = cap().getJenny();
             switch (state().beat()) {
-                case ElNombre.MEET -> answer(keeps ? 0 : 2); // se queda Ovidio, o se queda Tino
+                case ElNombre.MEET -> answer(keeps ? 0 : 2); // se queda Bravinio, o se queda Tino
                 case ElNombre.PAWN -> answer(keeps ? Signature.LUNA.ordinal() : Signature.PARAGUAS.ordinal());
                 case ElNombre.CHAMBER -> {
                     int n = state().note(ThreeLocks.ASKED);
@@ -234,7 +234,7 @@ public class NombreTests {
                 if (in && p.position().subtract(mid).horizontalDistance() > 10) {
                     outs++;
                     in = false;
-                    check(sung, "La alarma ha llegado arriba y Magda no ha cantado");
+                    check(sung, "La alarma ha llegado arriba y Magna no ha cantado");
                     return;
                 }
                 in = true;

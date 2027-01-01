@@ -11,6 +11,7 @@ import com.myhunterxh.expedition.ActFour;
 import com.myhunterxh.expedition.Districts;
 import com.myhunterxh.expedition.ExpeditionState;
 import com.myhunterxh.hunt.Grade;
+import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -83,11 +84,7 @@ public final class StoryGuide {
         return switch (FirstStep.current(cap)) {
             case EXAMINADOR, EXAMEN -> first("examen", "Busca un Puesto del Examinador y habla con él.");
             case COPA -> first("copa", "Usa la Copa con Hoja: el agua te dirá cuál es tu tipo de Nen.");
-            case HATSU -> {
-                Teacher t = FirstStep.teacher(cap);
-                yield t == null ? first("hatsu", "Llama a Gon desde el Teléfono: conoce a alguien de tu tipo que puede enseñarte tu primer Hatsu.")
-                        : first("maestro", "Llama a " + t.display().getString() + " para que venga. Pasa su prueba y te enseñará tu primer Hatsu.");
-            }
+            case HATSU -> firstHatsu(cap);
             case ENCARGO -> first("mision", "Cumple un encargo del tablón o del Ordenador de Cazador.");
             case NIVEL -> first("nivel", "Llega al nivel " + GonStory.neteroReadyLevel() + " (tienes " + cap.getHunterLevel()
                     + "). Las lecciones de tus instructores dan experiencia: dos al día.");
@@ -95,6 +92,19 @@ public final class StoryGuide {
             case ESTRELLA -> first("estrella", "Netero espera a que seas " + HunterRank.STAR_1.getDisplayName() + ": "
                     + cap.getHunterXP() + "/" + HunterRank.STAR_1.getXpThreshold() + " XP.");
             case NETERO -> first("netero", "Llama a Netero: tiene un trabajo de verdad para ti.");
+        };
+    }
+
+    private static Step firstHatsu(INenCapability cap) {
+        Teacher t = FirstStep.teacher(cap);
+        String who = t == null ? "" : t.display().getString(), price = String.format("%,d", Bonds.price());
+        return switch (FirstStep.Stage.of(cap)) {
+            case NOBODY -> first("hatsu", "Llama a Gon desde el Teléfono: conoce a alguien de tu tipo que puede enseñarte tu primer Hatsu.");
+            case TRIAL -> first("maestro", "Llama a " + who + " para que venga. Pasa su prueba y te enseñará tu primer Hatsu.");
+            case SAVE -> first("jenny", who + " cobra " + price + " Jenny por enseñarte. Te los dan los encargos del tablón.");
+            case PAY -> first("pagar", "Ya tienes los " + price + " Jenny. Llama a " + who + " y págale: te enseñará tu primer Hatsu.");
+            case OPEN -> first("rama", "Habla otra vez con " + who + ": te abre su rama y te enseña tu primer Hatsu.");
+            case CAST -> first("lanzar", "Lanza tu primer Hatsu: saca la barra de Hatsus y pulsa el número de su ranura.");
         };
     }
 
@@ -158,7 +168,7 @@ public final class StoryGuide {
                     + " XP): Netero tiene otra historia que contarte.");
         }
         Realm realm = Districts.now(cap);
-        if (realm == null) return outer("cuenta", "Beyra te espera al borde de la Boca, en la Tierra Viva. Está terminando de contar.");
+        if (realm == null) return outer("cuenta", "Sergon te espera al borde de la Boca, en la Tierra Viva. Está terminando de contar.");
         String name = Component.translatable(realm.key()).getString();
         if (!s.hasDoor(realm)) {
             if (!SkillTree.KEN.isUnlocked(cap)) {

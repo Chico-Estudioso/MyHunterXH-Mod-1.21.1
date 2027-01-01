@@ -63,7 +63,7 @@ public final class LaVoz implements Script {
 
     // ── Lo que deja ───────────────────────────────────────────────────────────
 
-    /** Ya ha encontrado al primero: Hugo le pasa a más gente. */
+    /** Ya ha encontrado al primero: Estrada le pasa a más gente. */
     public static boolean hasStarted(INenCapability cap) { return Plot.VOZ.state(cap).chapter() > 1; }
 
     /** ¿Tiene un capítulo a medias? */

@@ -1,4 +1,4 @@
-# Más allá: el Sin Nombre
+# Más allá: Lo Olvidado
 
 Bloque 13 del [plan](PLAN-NUEVA-ERA.md). Pedido por el autor el 2026-12-25: una dimensión para después de acabarlo todo, con los biomas del
 Continente, enemigos de mucho nivel, Boss Rush «y más cosas».
@@ -93,6 +93,6 @@ Nada de esto pega más fuerte. Con la ceniza, desde la Brújula:
 
 | # | Pregunta | Por defecto |
 |---|---|---|
-| D18 | ¿El nombre? | **El Sin Nombre**, y la Brújula sin Norte |
+| D18 | ¿El nombre? | **Lo Olvidado**, y la Brújula sin Norte |
 | D19 | ¿Al perder se pierde algo? | No, solo la racha |
 | D20 | ¿Colores de aura con ceniza o ligados a cada renacer? | Con ceniza; los de renacer quedan para el bloque 14 |

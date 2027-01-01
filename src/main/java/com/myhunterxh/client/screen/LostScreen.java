@@ -24,8 +24,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * La centralita de Hugo: a la izquierda, quien llama; a la derecha, lo que se sabe de esa persona y, si es a quien se busca, lo que ha contado. Desde aquí se pide
- * una llamada, se gastan las preguntas que queden y se le pide a Hugo que diga dónde está.
+ * La centralita de Estrada: a la izquierda, quien llama; a la derecha, lo que se sabe de esa persona y, si es a quien se busca, lo que ha contado. Desde aquí se pide
+ * una llamada, se gastan las preguntas que queden y se le pide a Estrada que diga dónde está.
  */
 public class LostScreen extends PickScreen {
 

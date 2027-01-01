@@ -25,7 +25,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.List;
 
 /**
- * La quinta, y van los tres. Hablan los dos desde la entrada: Temprano acierta todo lo que dice y no sabe por qué; Osvaldo lleva gafas y está descubriendo el
+ * La quinta, y van los tres. Hablan los dos desde la entrada: YaporAky acierta todo lo que dice y no sabe por qué; Lance lleva gafas y está descubriendo el
  * mundo. Y al volver, la caja.
  */
 public final class LastTomb extends Crypt {

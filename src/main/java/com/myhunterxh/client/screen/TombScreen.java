@@ -20,7 +20,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.Random;
 
-/** El mapa de una tumba, partido en tres tiras. Con dos se ve la zona; con la tercera, la cruz. Al lado, Osvaldo, que es quien los da. */
+/** El mapa de una tumba, partido en tres tiras. Con dos se ve la zona; con la tercera, la cruz. Al lado, Lance, que es quien los da. */
 public class TombScreen extends NenScreen {
 
     private static final int W = 400, H = 246, MAP_W = 222, MAP_H = 150, TOOTH = 6, FACE_W = 64, FACE_H = 84;

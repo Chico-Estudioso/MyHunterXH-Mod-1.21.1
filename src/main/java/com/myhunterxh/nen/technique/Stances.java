@@ -8,6 +8,7 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.in.Unseen;
 import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.nen.system.HunterAttributes;
+import com.myhunterxh.race.birth.RedMist;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
@@ -46,8 +47,9 @@ public final class Stances {
         cap.setEnActive(false);
     }
 
-    /** Usar aura con el aura apagada o en Zetsu la enciende. True si estaba apagada. */
+    /** Usar aura con el aura apagada o en Zetsu la enciende, y quien sea niebla recupera el cuerpo. True si estaba apagada. */
     public static boolean wake(LivingEntity entity, INenCapability cap) {
+        RedMist.solid(entity);
         if (cap.isNenActivated()) return false;
         rest(entity, cap);
         return true;

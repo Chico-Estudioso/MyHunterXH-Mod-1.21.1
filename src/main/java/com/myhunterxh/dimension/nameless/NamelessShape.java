@@ -15,7 +15,7 @@ import static com.myhunterxh.dimension.ShapeNoise.noise;
 import static com.myhunterxh.dimension.ShapeNoise.smooth;
 
 /**
- * El Sin Nombre: los nueve suelos del Continente repartidos en comarcas, sin fin en ninguna dirección y distinto con cada
+ * Lo Olvidado: los nueve suelos del Continente repartidos en comarcas, sin fin en ninguna dirección y distinto con cada
  * semilla. Lo único fijo es el centro, donde se llega. Cada comarca tiene una grieta.
  *
  * <p>Sin clases de Minecraft. Se puede llamar desde los hilos del generador: solo guarda dónde cae cada grieta.</p>

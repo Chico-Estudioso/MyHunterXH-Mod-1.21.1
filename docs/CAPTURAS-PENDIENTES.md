@@ -418,7 +418,7 @@ Trabajo `cliente (pantallas)`. Se hacen solas: `python art_templates/hatsus/nube
 | `caza-lobo-salta`, `-cae` | En el aire y, después, con las manos en la marca | 👁️ |
 | `caza-gusano-cava`, `-sale`, `-fuera` | Clavado donde estaba; saliendo dentro de la marca; y fuera, en el mismo sitio | 👁️ |
 
-**Lo que una foto no dice:** si patinan, si el salto despega a tiempo y si se nota el corte cuando acaba un golpe y echa a correr. Eso es cosa de jugar: T532.
+**Lo que una foto no dice:** si patinan, si el salto despega a tiempo y si se nota el corte cuando acaba un golpe y echa a correr. Eso es cosa de jugar: T540.
 
 ## Lo que ha salido mal
 

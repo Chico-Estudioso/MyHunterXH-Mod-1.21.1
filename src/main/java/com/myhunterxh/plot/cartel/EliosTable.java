@@ -33,7 +33,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** La mesa de Elio: la pregunta, la defensa de la lista y la elección. */
+/** La mesa de Nero: la pregunta, la defensa de la lista y la elección. */
 final class EliosTable extends Scene {
 
     private enum Phase { CALM, STARTS, WAVE, BURNT, HELD }
@@ -55,7 +55,7 @@ final class EliosTable extends Scene {
     private static final int WAVES = 2, TORCHES = 2;
     /** Lo que tarda en volver a la estantería quien se había revuelto contra ti, lo que se tarda en empezar y lo que se tarda en volver a empezar. */
     private static final int MAD = 80, SOON = 60, AGAIN = 120;
-    /** Vesna no remata a nadie: por debajo de esta parte de la vida, es cosa tuya. */
+    /** Vispen no remata a nadie: por debajo de esta parte de la vida, es cosa tuya. */
     private static final double HERS = 0.35;
 
     private final List<Shelf> shelves = new ArrayList<>();
@@ -246,7 +246,7 @@ final class EliosTable extends Scene {
         sound(s.mid, SoundEvents.FIRE_EXTINGUISH, 0.8F);
     }
 
-    /** Vesna se queda con quien pelea; las antorchas son cosa tuya. */
+    /** Vispen se queda con quien pelea; las antorchas son cosa tuya. */
     private void help() {
         if (vesna == null || vesna.isRemoved()) return;
         CastEntity to = foes.stream().filter(f -> !torches.containsKey(f) && f != ink && f.getHealth() > f.getMaxHealth() * HERS).findFirst()

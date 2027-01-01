@@ -41,7 +41,7 @@ public final class SiempreLlegaAntes implements Script {
 
     // ── Lo que deja ───────────────────────────────────────────────────────────
 
-    /** Ya ha salido de la primera: Osvaldo le da mapas. */
+    /** Ya ha salido de la primera: Lance le da mapas. */
     public static boolean hasKey(INenCapability cap) { return Plot.CAJA.state(cap).chapter() > 1; }
 
     /** Tiene un capítulo a medias. */

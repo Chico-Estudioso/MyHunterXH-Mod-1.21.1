@@ -10,6 +10,7 @@ import com.myhunterxh.dimension.island.IslandShape;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.story.StoryEncounters;
+import com.myhunterxh.village.Villages;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -32,7 +33,7 @@ public final class ExpeditionAccess {
     /** Por qué no podría estar en ese punto, o null si podría. */
     public static Component refusal(ServerPlayer p, double x, double z) {
         double far = Math.hypot(x - IslandShape.CENTER_X, z - IslandShape.CENTER_Z);
-        if (far > ContinentShape.LIMIT) return Component.translatable("expedition.myhunterxh.edge");
+        if (far > ContinentShape.LIMIT) return Villages.holds(p, x, z) ? null : Component.translatable("expedition.myhunterxh.edge");
         INenCapability cap = NenCapabilityProvider.get(p);
         ExpeditionState state = cap.expedition();
         if (state.isGuest()) return null;
