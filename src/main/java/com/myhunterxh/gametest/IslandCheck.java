@@ -17,6 +17,7 @@ import com.myhunterxh.dimension.island.SitePlan;
 import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.NenProjectile;
 import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.expedition.Vow;
 import com.myhunterxh.giant.GiantEntity;
 import com.myhunterxh.giant.GiantFight;
 import com.myhunterxh.giant.GiantKind;
@@ -666,7 +667,13 @@ public final class IslandCheck {
         }));
         STEPS.add(() -> sleeper(island) != null && !sleeper(island).isAsleep());
         STEPS.add(() -> pause(80));
-        STEPS.add(once(() -> player.hurt(island.damageSources().magic(), 1_000_000)));
+        STEPS.add(once(() -> {
+            // Dos: con Resistencia 60, el primer golpe mortal se aguanta.
+            for (int i = 0; i < 2; i++) {
+                player.invulnerableTime = 0;
+                player.hurt(island.damageSources().magic(), 1_000_000);
+            }
+        }));
         STEPS.add(() -> pause(40));
         STEPS.add(once(() -> {
             expect(player.isAlive() && !StoryEncounters.isFighting(player) && NenCapabilityProvider.get(player).innate().rebirths() == 1, "Perder contra PilarDeath mata, o hace renacer");
@@ -691,9 +698,10 @@ public final class IslandCheck {
             NenType door = Recall.doors(cap).getFirst();
             PalaceStory.chosen(player, "", door.getSerialName());
             expect(!Recall.mustChoose(cap) && cap.innate().opened().contains(door), "No se abre al tipo que ha elegido");
-            // Lo de después se mide con un solo renacer.
+            // Lo de después se mide con un solo renacer, y sin el voto: con él duermen los Hatsus con los que se choca.
             cap.innate().setRebirths(1);
             cap.expedition().beginLap(1);
+            cap.expedition().setVow(Vow.NONE);
             player.getInventory().clearOrCountMatchingItems(s -> s.getItem() instanceof HuntPartItem, -1, player.inventoryMenu.getCraftSlots());
             expect(IslandMap.enter(player), "Después del segundo renacer no se puede volver a la isla");
         }));
