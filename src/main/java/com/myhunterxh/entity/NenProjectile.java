@@ -2,6 +2,8 @@ package com.myhunterxh.entity;
 
 import com.myhunterxh.boss.fight.BossBrain;
 import com.myhunterxh.common.registry.ModEntities;
+import com.myhunterxh.foe.HeadShot;
+import com.myhunterxh.foe.Minds;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
 import com.myhunterxh.common.config.NenConfig;
@@ -235,9 +237,6 @@ public class NenProjectile extends Projectile implements GeoEntity {
 
     public boolean isReturnable() { return this.entityData.get(DATA_RETURNABLE); }
 
-    /** De un jefe, o de alguien que pelea como uno: hace lo suyo y nada más. */
-    public boolean isFromBoss() { return fromBoss; }
-
     public boolean isHiddenAura() { return this.entityData.get(DATA_HIDDEN); }
     public NenProjectile setHiddenAura(boolean value) { this.entityData.set(DATA_HIDDEN, value); return this; }
 
@@ -374,7 +373,7 @@ public class NenProjectile extends Projectile implements GeoEntity {
     @Override
     protected boolean canHitEntity(Entity entity) {
         if (fromBoss && (entity == getOwner() || entity.getPersistentData().getBoolean(BossBrain.MINION))) return false;
-        return !harmless && super.canHitEntity(entity) && !hitEntities.contains(entity.getUUID()) && !Aim.friend(getOwner(), entity) && !RedMist.isMist(entity);
+        return !harmless && super.canHitEntity(entity) && !hitEntities.contains(entity.getUUID()) && !Minds.slips(entity, technique) && !Aim.friend(getOwner(), entity) && !RedMist.isMist(entity);
     }
 
     @Override
@@ -558,7 +557,7 @@ public class NenProjectile extends Projectile implements GeoEntity {
         }
         if (target instanceof LivingEntity living) {
             float before = living.getHealth() + living.getAbsorptionAmount();
-            strike(living, damage);
+            strike(living, fromBoss ? damage : HeadShot.on(living, this, damage)); // lo de un jefe ya trae sus cuentas
             float dealt = before - living.getHealth() - living.getAbsorptionAmount();
             // Se roba lo que de verdad se quita: ni lo que frena una armadura ni lo que sobra al rematar.
             if (lifesteal > 0.0F && dealt > 0.0F && getOwner() instanceof LivingEntity owner) owner.heal(Math.min(lifestealMost, dealt * lifesteal));

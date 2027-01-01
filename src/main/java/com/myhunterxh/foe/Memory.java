@@ -18,6 +18,9 @@ public final class Memory {
         return times == knows ? Saw.KNOWS : times > knows ? Saw.DODGES : Saw.NOTHING;
     }
 
+    /** Al final no ha llegado a salir: esa no cuenta. */
+    public void unsee(String techniqueId) { if (times > 0 && techniqueId.equals(last)) times--; }
+
     /** Ya la ha esquivado: empieza a contar otra vez. */
     public void forget() {
         last = "";

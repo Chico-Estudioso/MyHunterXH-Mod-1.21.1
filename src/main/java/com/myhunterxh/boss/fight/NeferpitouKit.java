@@ -52,7 +52,7 @@ final class NeferpitouKit extends BossKit {
                     b.wave(b.self(), 5.0F);
                     if (b.hitMarks(1.4, true)) b.push(1.2, 0.35);
                 });
-        move("doctor_blythe", 14, 16, 620).range(0, 40).back(8).pose(Pose.GATHER).weight(40)
+        move("doctor_blythe", 14, 16, 620).range(0, 40).back(8).pose(Pose.GATHER).weight(40).aside()
                 .when(b -> b.health() < 0.75F)
                 .strike(b -> {
                     before = b.damageTaken();

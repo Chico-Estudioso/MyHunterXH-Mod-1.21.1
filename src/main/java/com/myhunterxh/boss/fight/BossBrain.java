@@ -232,7 +232,7 @@ public final class BossBrain {
         boolean cuts = false;
         if (habits.contains(Habit.CLASHES) && !CastAnim.charging(player).isEmpty()) can = usable(m -> m.clash > 0 && reaches(m));
         if (can.isEmpty() && habits.contains(Habit.CUTS)) {
-            can = usable(m -> m.windup <= QUICK && reaches(m));
+            can = usable(m -> m.windup <= QUICK && !m.aside && reaches(m));
             cuts = true;
         }
         if (can.isEmpty()) return false;
@@ -262,6 +262,9 @@ public final class BossBrain {
             case NOTHING -> {}
         }
     }
+
+    /** Eso no ha llegado a salir. */
+    public void unsaw(String techniqueId) { memory.unsee(techniqueId); }
 
     /** Para probar: que conteste siempre que pueda, y cuántas veces lo ha hecho. */
     public void attentive() { watch.wake(); }

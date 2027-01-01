@@ -41,9 +41,10 @@ public final class FoeMind {
     /** Ticks que le quedan para volver a usar su técnica de siempre. */
     private int tired;
     private boolean fled;
-    /** La técnica que está esquivando, y hasta cuándo. */
+    /** La técnica que está esquivando, y hasta cuándo, en ticks suyos. */
     private String dodged = "";
-    private int dodging;
+    private int dodging = -1;
+    private boolean woken;
 
     public FoeMind(AbstractNenNpc foe) { this.foe = foe; }
 
@@ -63,8 +64,11 @@ public final class FoeMind {
 
     public void tick() {
         if (foe.isTwin()) return;
+        if (!woken) {
+            woken = true;
+            Retreat.recover(foe);
+        }
         if (tired > 0) tired--;
-        if (dodging > 0) dodging--;
         if (Clashes.holds(foe) || Stillness.holds(foe)) return;
         if (isHindered()) {
             stop(false);
@@ -83,19 +87,28 @@ public final class FoeMind {
             begin(new Retreat(foe, p));
             return;
         }
-        if (watch.notices(foe, p, Minds.level(foe))) react(p, awake);
+        // A quien no puede hacer nada no le toca: si no, le quitaría el turno a otro.
+        if (canAnswer(awake) && watch.notices(foe, p, Minds.level(foe))) react(p, awake);
     }
+
+    /** Quien no tiene Nen no ve el aura y no se entera; un jefe de la mafia sí, que lleva toda la vida viendo pelear. */
+    private boolean canAnswer(boolean awake) {
+        return knows(Habit.ORDERS) || awake && (knows(Habit.CUTS) || knows(Habit.CLASHES)) && !waits();
+    }
+
+    /** Va en grupo y aún no le toca a él. */
+    private boolean waits() { return foe instanceof WorldNpcEntity npc && npc.squad() != null && npc.squad().waits(npc); }
 
     /** Clavado, sin Nen o en manos de otro: no puede hacer nada de esto. */
     private boolean isHindered() { return !foe.isAlive() || NenControl.isSilenced(foe) || MobMinds.isHeld(foe) || foe.hasEffect(ModEffects.BOUND); }
 
-    /** Lo ha visto cargar. Quien no tiene Nen no ve el aura y no se entera; un jefe de la mafia sí, que lleva toda la vida viendo pelear. */
+    /** Lo ha visto cargar. */
     private void react(ServerPlayer p, boolean awake) {
         if (knows(Habit.ORDERS) && order(p)) {
             watch.rest();
             return;
         }
-        if (!awake || foe instanceof WorldNpcEntity npc && npc.squad() != null && npc.squad().waits(npc)) return;
+        if (!awake || waits()) return;
         if (knows(Habit.CLASHES) && Minds.canClash(p, foe) && (!knows(Habit.CUTS) || foe.getRandom().nextBoolean()) && answer(p)) return;
         if (knows(Habit.CUTS)) begin(new Cut(foe, p));
     }
@@ -111,10 +124,10 @@ public final class FoeMind {
         return true;
     }
 
-    /** Manda a uno de los suyos: al que esté más cerca de quien carga y no tenga nada entre manos. */
+    /** Manda a uno de los suyos: al que esté más cerca de quien carga, le toque pelear y no tenga nada entre manos. */
     private boolean order(ServerPlayer p) {
-        WorldNpcEntity sent = foe.level().getEntitiesOfClass(WorldNpcEntity.class, foe.getBoundingBox().inflate(20), e -> e != foe && e.isAlive() && !e.isTwin()
-                        && !e.isNoAi() && e.getTarget() == p && !e.mind().isBusy() && !e.mind().isHindered() && !e.mind().knows(Habit.ORDERS) && e.hasLineOfSight(p))
+        WorldNpcEntity sent = foe.level().getEntitiesOfClass(WorldNpcEntity.class, foe.getBoundingBox().inflate(20), e -> e != foe && e.isAlive() && !e.isTwin() && !e.habits().isEmpty()
+                        && !e.isNoAi() && e.getTarget() == p && !e.mind().isBusy() && !e.mind().waits() && !e.mind().isHindered() && !e.mind().knows(Habit.ORDERS) && e.hasLineOfSight(p))
                 .stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
         if (sent == null) return false;
         foe.triggerAnim("hit_aim");
@@ -145,8 +158,8 @@ public final class FoeMind {
     /** Se ha trabado en un choque: lo que había marcado ya no va a caer. */
     public void clashes() { if (move instanceof Answer a) a.unmark(); }
 
-    /** Le han quitado esa parte de su vida. */
-    void hurt(double share) { if (move != null && move.breaks(share)) stop(false); }
+    /** Le han quitado esa parte de su vida. Quien cae ya no llega a su siguiente tick: lo que hubiera dejado a medias se recoge aquí. */
+    void hurt(double share) { if (move != null && (foe.isDeadOrDying() || move.breaks(share))) stop(false); }
 
     // ── Engañar ───────────────────────────────────────────────────────────────
 
@@ -174,7 +187,7 @@ public final class FoeMind {
                 if (isHindered() || Clashes.holds(foe)) return;
                 memory.forget();
                 dodged = techniqueId;
-                dodging = NenConfig.COMMON.mindDodge.get();
+                dodging = foe.tickCount + NenConfig.COMMON.mindDodge.get();
                 Vec3 way = foe.position().subtract(p.position()).multiply(1, 0, 1).normalize();
                 double side = foe.getRandom().nextBoolean() ? 0.55 : -0.55;
                 foe.setDeltaMovement(way.z * side, 0.28, -way.x * side);
@@ -185,8 +198,11 @@ public final class FoeMind {
         }
     }
 
+    /** Eso no ha llegado a salir. */
+    void unsaw(String techniqueId) { memory.unsee(techniqueId); }
+
     /** ¿Se ha quitado de eso? */
-    boolean dodges(String techniqueId) { return dodging > 0 && dodged.equals(techniqueId); }
+    boolean dodges(String techniqueId) { return foe.tickCount <= dodging && dodged.equals(techniqueId); }
 
     // ── Para probar ───────────────────────────────────────────────────────────
 

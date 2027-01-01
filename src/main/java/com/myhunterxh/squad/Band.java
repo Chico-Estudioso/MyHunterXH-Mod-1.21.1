@@ -127,6 +127,12 @@ public abstract class Band {
         return s != null && !s.strikes && !s.watches() && npc.getTarget() != null && !MobMinds.isHeld(npc);
     }
 
+    /** Vigila desde arriba: pelea sin bajarse. */
+    public boolean isPosted(WorldNpcEntity npc) {
+        Soldier s = of(npc);
+        return s != null && s.watches();
+    }
+
     /** Lo que mira quien está quieto en su sitio, o null si ahora no le toca estarse quieto. */
     public @Nullable Vec3 restsLookingAt(WorldNpcEntity npc) {
         Soldier s = of(npc);

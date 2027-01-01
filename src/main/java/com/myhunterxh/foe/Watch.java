@@ -1,19 +1,31 @@
 package com.myhunterxh.foe;
 
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.hatsu.CastAnim;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+
+import java.util.UUID;
 
 /** Los ojos de quien se fija: ve que alguien carga un Hatsu, tarda lo que una persona en darse cuenta y decide una sola vez si hace algo. */
 public final class Watch {
 
     private int seen, rest;
     private boolean judged, keen;
+    /** A quién miraba, y desde cuándo cargaba: otra carga, u otra persona, es volver a empezar. */
+    private UUID whom;
+    private long began = -1;
 
     /** Un tick mirando a {@code p}. True cuando acaba de decidir que contesta a lo que está cargando. */
     public boolean notices(LivingEntity who, ServerPlayer p, int level) {
         if (rest > 0) rest--;
+        if (!p.getUUID().equals(whom) || began != CastAnim.begun(p)) {
+            whom = p.getUUID();
+            began = CastAnim.begun(p);
+            seen = 0;
+            judged = false;
+        }
         if (!Minds.isCharging(p) || !who.hasLineOfSight(p)) {
             seen = 0;
             judged = false;
@@ -27,9 +39,10 @@ public final class Watch {
     /** Acaba de contestar: la siguiente vez, dentro de un rato. */
     public void rest() { rest = NenConfig.COMMON.mindRest.get(); }
 
-    /** Para probar: contesta siempre, y ya ha descansado. */
+    /** Para probar: contesta siempre, ya ha descansado y mira como si fuera la primera vez. */
     public void wake() {
-        rest = 0;
+        rest = seen = 0;
+        judged = false;
         keen = true;
     }
 

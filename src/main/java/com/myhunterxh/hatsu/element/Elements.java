@@ -1,6 +1,7 @@
 package com.myhunterxh.hatsu.element;
 
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.foe.Minds;
 import com.myhunterxh.fusion.Ailment;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.HatsuSheets;
@@ -95,7 +96,7 @@ public final class Elements {
 
     /** A {@code e} le llega un elemento de {@code by}. Si casa con el que llevaba, combinan; si no, se queda con él. */
     public static @Nullable Reaction touch(@Nullable ServerPlayer by, LivingEntity e, @Nullable Element element) {
-        if (element == null || by == null || !e.isAlive() || Aim.friend(by, e) || e instanceof Player other && !by.canHarmPlayer(other)) return null;
+        if (element == null || by == null || !e.isAlive() || Minds.slips(e) || Aim.friend(by, e) || e instanceof Player other && !by.canHarmPlayer(other)) return null;
         Reaction r = isRested(e) ? on(e, element) : null;
         if (r != null) {
             react(by, e, r, element);

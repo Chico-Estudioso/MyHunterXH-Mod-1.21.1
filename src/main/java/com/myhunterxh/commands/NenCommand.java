@@ -820,7 +820,8 @@ public final class NenCommand {
         ServerPlayer player = source.getPlayer();
         com.myhunterxh.foe.Habit habit = com.myhunterxh.foe.Habit.byId(id);
         var target = player == null ? null : com.myhunterxh.hatsu.Aim.target(player, 32);
-        String wrong = player == null ? "players_only" : habit == null ? "habit_none" : !(target instanceof com.myhunterxh.entity.AbstractNenNpc) ? "habit_nobody" : "";
+        String wrong = player == null ? "players_only" : habit == null ? "habit_none" : !(target instanceof com.myhunterxh.entity.AbstractNenNpc)
+                || target instanceof com.myhunterxh.entity.NenMentor m && (m.isBoss() || !m.isSparring() && !m.isMentorHostile()) ? "habit_nobody" : "";
         if (wrong.isEmpty()) {
             var foe = (com.myhunterxh.entity.AbstractNenNpc) target;
             foe.setTarget(player);

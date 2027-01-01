@@ -84,7 +84,7 @@ public final class Habits {
 
     public static Set<Habit> of(String who) { return KNOWN.getOrDefault(who, Set.of()); }
 
-    /** Las mismas, para quien pelea donde no hay adónde irse: una sala, un combate de la historia o un cartel. */
+    /** Las mismas, para quien pelea donde no hay adónde irse (una sala, un combate de la historia) o tiene a los suyos al lado. */
     public static Set<Habit> staying(String who) {
         Set<Habit> known = of(who);
         if (!known.contains(RETREATS)) return known;

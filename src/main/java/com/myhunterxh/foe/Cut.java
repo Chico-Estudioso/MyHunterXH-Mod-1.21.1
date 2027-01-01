@@ -3,6 +3,7 @@ package com.myhunterxh.foe;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.NenProjectile;
+import com.myhunterxh.entity.WorldNpcEntity;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 
@@ -18,7 +19,7 @@ final class Cut extends Move {
 
     Cut(AbstractNenNpc foe, ServerPlayer p) {
         super(foe, p);
-        leaps = !foe.shoots() && foe.distanceTo(p) < LEAP;
+        leaps = !foe.shoots() && foe.distanceTo(p) < LEAP && !(foe instanceof WorldNpcEntity npc && npc.squad() != null && npc.squad().isPosted(npc));
         foe.triggerAnim(leaps ? "wind_crouch" : "wind_throw");
     }
 
@@ -52,7 +53,8 @@ final class Cut extends Move {
         Vec3 from = hand();
         NenProjectile[] shot = {null};
         shot[0] = NenProjectile.bossShot(foe, from, p.getBoundingBox().getCenter().subtract(from).normalize().scale(SPEED), damage(), Minds.color(foe)).onStrike(hit -> {
-            if (hit instanceof ServerPlayer who && who.hurt(foe.damageSources().mobProjectile(shot[0], foe), damage())) Minds.cut(who, foe);
+            // Si la pelea se ha acabado con esto en el aire (un duelo, un combate del Coliseo), ya no cuenta: podría matar a quien acaba de ganar.
+            if (foe.getTarget() != null && hit instanceof ServerPlayer who && who.hurt(foe.damageSources().mobProjectile(shot[0], foe), damage())) Minds.cut(who, foe);
         });
     }
 }

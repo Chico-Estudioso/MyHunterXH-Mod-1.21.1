@@ -626,7 +626,7 @@ public class HunterCardScreen extends NenScreen {
         center(g, (rival + 1) + "/" + rivals.size(), l + 114, t + 209, DIM);
 
         renderRival(g, foe, l + 6, t + 58, 82, 147, mouseX, mouseY);
-        renderHabits(g, foe, l + 9, t + 61, mouseX, mouseY);
+        renderHabits(g, foe, l + 47, t + 202, mouseX, mouseY);
 
         int cx = l + 157, cy = t + 130, r = 38;
         NenUI.radarGrid(g, cx, cy, r, 4, GRID, AXIS);
@@ -667,13 +667,18 @@ public class HunterCardScreen extends NenScreen {
         wrapped(g, advice, x + 5, y + 23, 114, 6, TEXT);
     }
 
-    /** Lo que sabe hacer, encima de él. Con el ratón se lee cómo se le gana. */
-    private void renderHabits(GuiGraphics g, RivalSheet foe, int x, int y, int mouseX, int mouseY) {
-        for (Habit h : Habit.read(foe.habits())) {
-            int w = this.font.width(h.title()) + 6;
-            if (chip(g, h.title().getString(), x, y, w, mouseX, mouseY)) told = h;
+    /** Lo que sabe hacer, a sus pies y por delante de él. Con el ratón se lee cómo se le gana. {@code bottom}: hasta dónde llega el último. */
+    private void renderHabits(GuiGraphics g, RivalSheet foe, int cx, int bottom, int mouseX, int mouseY) {
+        List<Habit> habits = Habit.read(foe.habits());
+        int y = bottom - 17 * habits.size() + 2;
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 200); // el rival se dibuja en 3D y, si no, los taparía
+        for (Habit h : habits) {
+            int w = this.font.width(h.title()) + 8;
+            if (chip(g, h.title().getString(), cx - w / 2, y, w, mouseX, mouseY)) told = h;
             y += 17;
         }
+        g.pose().popPose();
     }
 
     /** Cada cosa que ayudaría, por separado, y cómo saldría la pelea con ella. */

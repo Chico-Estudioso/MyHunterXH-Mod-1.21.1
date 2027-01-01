@@ -10,6 +10,7 @@ import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.hatsu.CastAnim;
 import com.myhunterxh.hatsu.HatsuCasting;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.TwoStep;
 import com.myhunterxh.hatsu.clash.Clashing;
 import com.myhunterxh.hatsu.custom.HatsuLookup;
 import com.myhunterxh.nen.NenType;
@@ -26,17 +27,21 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -95,7 +100,7 @@ public final class Minds {
 
     // ── Cortar ────────────────────────────────────────────────────────────────
 
-    /** Le ha dado mientras cargaba: lo que estaba juntando se pierde, sin gastar aura ni recarga. */
+    /** Le ha dado mientras cargaba: lo que estaba juntando se pierde, sin gastar aura ni recarga. Lo que ya estuviera soltando (un rayo que se mantiene) se acaba ahí. */
     public static boolean cut(ServerPlayer p, LivingEntity by) {
         INenCapability cap = NenCapabilityProvider.get(p);
         if (!CastAnim.charging(p).isEmpty()) CastAnim.cancelCharge(p);
@@ -114,15 +119,48 @@ public final class Minds {
 
     // ── Cansarse de lo mismo ──────────────────────────────────────────────────
 
-    /** Va a soltar eso, a la vista: se fijan quienes pelean con él. Hay que avisar justo antes de que salga, para que les dé tiempo a quitarse. */
+    /**
+     * Va a soltar eso, a la vista: se fijan quienes pelean con él. Hay que avisar justo antes de que salga, para que les dé tiempo a quitarse. Lo que uno se hace a sí
+     * mismo no se esquiva, y el segundo toque de una técnica es la misma de antes.
+     */
     public static void launching(ServerPlayer p, String techniqueId, boolean hidden) {
-        if (hidden) return;
-        for (AbstractNenNpc foe : p.serverLevel().getEntitiesOfClass(AbstractNenNpc.class, p.getBoundingBox().inflate(WATCHES), e -> e.isAlive() && e.getTarget() == p && e.hasLineOfSight(p))) {
-            BossBrain boss = BossArena.brainOf(foe);
-            if (boss != null && boss.boss == foe) boss.watched(techniqueId);
+        if (hidden || InHandler.isPlain(techniqueId) || TwoStep.isArmed(p, NenCapabilityProvider.get(p), techniqueId)) return;
+        for (AbstractNenNpc foe : watching(p)) {
+            BossBrain boss = brain(foe);
+            if (boss != null) boss.watched(techniqueId);
             else foe.mind().watched(p, techniqueId);
         }
     }
+
+    /** Al final no ha salido (no había nadie a tiro): no la han visto. */
+    public static void fizzled(ServerPlayer p, String techniqueId) {
+        if (techniqueId.isEmpty()) return;
+        for (AbstractNenNpc foe : watching(p)) {
+            BossBrain boss = brain(foe);
+            if (boss != null) boss.unsaw(techniqueId);
+            else foe.mind().unsaw(techniqueId);
+        }
+    }
+
+    private static List<AbstractNenNpc> watching(ServerPlayer p) {
+        return p.serverLevel().getEntitiesOfClass(AbstractNenNpc.class, p.getBoundingBox().inflate(WATCHES), e -> e.isAlive() && e.getTarget() == p && e.hasLineOfSight(p));
+    }
+
+    /** Quien lo mueve, si es uno de los siete grandes en su sala. */
+    private static @Nullable BossBrain brain(AbstractNenNpc foe) {
+        BossBrain boss = BossArena.brainOf(foe);
+        return boss != null && boss.boss == foe ? boss : null;
+    }
+
+    /** ¿Se ha quitado de esa técnica? No le llega nada de ella: ni el daño ni lo que deja puesto. */
+    public static boolean slips(Entity e, String techniqueId) {
+        if (techniqueId.isEmpty() || !(e instanceof AbstractNenNpc foe) || foe.level().isClientSide()) return false;
+        BossBrain boss = brain(foe);
+        return boss != null ? boss.dodges(techniqueId) : foe.mind().dodges(techniqueId);
+    }
+
+    /** Lo mismo, con la que esté haciendo algo ahora. */
+    public static boolean slips(Entity e) { return slips(e, HatsuTechnique.casting()); }
 
     /** Ya se la sabe, y se le nota. */
     public static void learned(AbstractNenNpc foe, ServerPlayer p) {
@@ -145,9 +183,12 @@ public final class Minds {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onIncoming(final LivingIncomingDamageEvent event) {
-        if (!(event.getEntity() instanceof AbstractNenNpc foe) || foe.level().isClientSide() || !HatsuTechnique.isCasting()) return;
-        BossBrain boss = BossArena.brainOf(foe);
-        if (boss != null && boss.boss == foe ? boss.dodges(HatsuTechnique.casting()) : foe.mind().dodges(HatsuTechnique.casting())) event.setCanceled(true);
+        if (slips(event.getEntity())) event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void onEffect(final MobEffectEvent.Applicable event) {
+        if (slips(event.getEntity())) event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
     }
 
     @SubscribeEvent
