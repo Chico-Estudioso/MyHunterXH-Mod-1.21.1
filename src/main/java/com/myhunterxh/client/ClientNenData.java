@@ -216,12 +216,16 @@ public final class ClientNenData {
 
     private static net.minecraft.network.chat.Component clanAdvice = net.minecraft.network.chat.CommonComponents.EMPTY;
     private static boolean caldera;
+    private static com.myhunterxh.mission.MissionLog.Bond bond = com.myhunterxh.mission.MissionLog.Bond.NONE;
+    public static com.myhunterxh.mission.MissionLog.Bond bond() { return bond; }
 
     /** Lo que cuenta el servidor para la lista de misiones. Null lo quita. */
     public static void setStory(@Nullable com.myhunterxh.network.StoryStepPacket news) {
         story = news == null ? null : com.myhunterxh.story.StoryGuide.decode(news.step());
         clanAdvice = news == null ? net.minecraft.network.chat.CommonComponents.EMPTY : news.clan();
         caldera = news != null && news.caldera();
+        bond = news == null ? com.myhunterxh.mission.MissionLog.Bond.NONE
+                : new com.myhunterxh.mission.MissionLog.Bond(news.beast(), news.affection(), news.wins());
     }
 
     /** Lo que aconseja hacer la Sede de tu clan, o nada. */

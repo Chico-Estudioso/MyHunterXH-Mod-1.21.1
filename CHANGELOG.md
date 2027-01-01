@@ -23,9 +23,9 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 - **Personalización** en la Tarjeta del Cazador. Elige entre Injertos, Túnica y Armadura sin perder la protección ni los efectos del equipo. Las opciones bloqueadas indican cómo conseguirlas.
 - **Razas y piezas** con volumen. Las cinco razas no humanas y las sesenta piezas tienen detalles de Blockbench. Puedes ajustar la altura de los ojos de tu skin en el creador y en el carnet.
+- Bestias de Nen. Tirada independiente con la ficha habitual, nueve compañeras sin repetir, colección con Ctrl + O y seguimiento en el Teléfono, peticiones al meditar y prueba de vínculo. El afecto y la elección se conservan al renacer. Las transformaciones quedan para otra entrega.
 
-Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
-habilidad nata, cuando el autor apruebe las bestias jugando.
+Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
 ## [0.134.0] — En preparación — Las alfas salen de caza (#362)
 

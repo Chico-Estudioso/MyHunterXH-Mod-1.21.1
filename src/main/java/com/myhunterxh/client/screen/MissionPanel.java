@@ -254,6 +254,7 @@ final class MissionPanel {
         else if (e.kind() == Kind.TOMB || e.kind() == Kind.TOMBS) out.add(open(mc, "open.tombs", x, y, w, new TombScreen(in)));
         else if (e.kind() == Kind.CONSULT || e.kind() == Kind.CONSULTS) out.add(open(mc, "open.clinic", x, y, w, new ClinicScreen(in, ClinicScreen.NOBODY)));
         else if (e.kind() == Kind.PLOT && e.state() == State.OPEN && Plots.canPoint(ClientNenData.localPlayer())) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, true, () -> send("plot:point")));
+        else if (e.kind() == Kind.BEASTS) out.add(open(mc, "open.beasts", x, y, w, new BeastScreen(in)));
         else if (e.kind() == Kind.CALDERA) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, signal, () -> send("gps:caldera")));
         if (doors == null || !out.isEmpty()) return;
         boolean call = now && (e.kind() == Kind.STORY || e.step() == FirstStep.HATSU || e.step() == FirstStep.GON || e.step() == FirstStep.NETERO);
