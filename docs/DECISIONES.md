@@ -78,6 +78,21 @@ Los argumentos los confirmaste tú; esto son detalles que puse yo. **Ya están e
 | **[Cazador de Tesoros](GUION-SIEMPRE-LLEGA-ANTES.md)** | Osvaldo era amigo de quien hizo las tumbas, y lo olvidó: lo que se encierra en la caja, se olvida. Se insinúa algo de renacer. El tercer trozo del mapa sale de los cofres de campamentos y sitios con guardia |
 | **[Médico](GUION-LA-MISMA-CUENTA.md)** | Lázaro era quien decía en la ventanilla que no quedaban camas. Para cerrarle la técnica, tiene que querer él. El remedio de la última página es «Quedarse». Y el Invierno: arder quema la mitad, y mojarse da hambre |
 
+## 8. ¿De dónde vengo? La misión de tu origen
+
+El guion entero de la aldea humana, con lo que dice cada uno, está en **[`GUION-ORIGEN.md`](GUION-ORIGEN.md)**. Sale de tu bloque del 2026-12-26. **Con «sí a todo» vale.** Mientras, se construye lo que no lleva historia.
+
+| | Pregunta | Por defecto |
+|---|---|---|
+| **O1** | Tus antepasados salieron de la vuelta y encontraron el mundo normal, donde quien reinicia no llega. A ti te alcanzó porque cruzaste a Pórpora | Sí |
+| **O2** | Los vecinos de Pórpora son muñecos del juego de cartas. Los colonizadores de verdad ya no están | Sí |
+| **O3** | En la aldea lo llaman «el que reinicia», sin nombre ni cara | Sí |
+| **O4** | Las tres pistas: la marca, la hoja de más y quien te sigue | Sí |
+| **O5** | Pía, que te sigue por el mundo y luego finge no conocerte | Sí |
+| **O6** | Leandro, el Huésped, tiene ganas de perder y no puede dejarse | Sí |
+| **O7** | Los nombres: Cornejal, Pía, Casilda, los Pardo, Fausta y Leandro | En [`NOMBRES.md`](NOMBRES.md#6-las-aldeas-de-cada-raza) |
+| **O8** | En la visión, ¿habla la voz, o nadie? | Habla |
+
 ## Cerradas hace poco
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**

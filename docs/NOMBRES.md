@@ -136,3 +136,21 @@ Los doce males del libro: Hervor, Modorra, Vela larga, Carbonilla, Pecho de rana
 ---
 
 **Cambiar uno cuesta poco:** son textos en los dos idiomas, su cara no cambia y las partidas guardadas no se enteran.
+
+## 6. Las aldeas de cada raza
+
+**Ninguno está en el juego todavía.** Salen del guion de la misión de tu origen: [`GUION-ORIGEN.md`](GUION-ORIGEN.md).
+
+| Propuesta | Quién o qué es | Otra opción | Y otra |
+|---|---|---|---|
+| **Cornejal** | La aldea de los humanos, llena de nidos de cuervo | Grajera | Nido Negro |
+| **La Velada** | La de los vampiros, colgada del techo de una cueva | Sombrales | Nocturna |
+| **La Maestranza** | La de los autómatas, un taller que no para | El Engranaje | Cienhornos |
+| **Bajamar** | La de la gente del agua, debajo de la sal | Pozohondo | Salmuera |
+| **Lobera** | La de los hombres lobo, en un bosque de noche | Lunaria | El Cubil |
+| **Mesa Larga** | La de los caníbales: una sola mesa para todos | Buen Provecho | Hambrienta |
+| **Pía** | Vigila la entrada de Cornejal y se escapa de ella | Graciela | Inma |
+| **Casilda** | La mayor de Cornejal. Pregunta por pregunta | Hortensia | Mencía |
+| **Los Pardo** | Dos hermanos que pelean como uno | Los Cuervo | Los Gemelos |
+| **Fausta** | La herrera. Nadie la mueve del sitio | Bernarda | Tecla |
+| **Leandro** | El Huésped de Cornejal. Cuarenta años sin dormir | Anselmo | Ramiro |
