@@ -27,6 +27,15 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe las bestias jugando.
 
+## [0.128.0] — 2027-01-01 — La voz
+
+- **Buscador tiene su propia historia,** en cinco capítulos. Al elegir la profesión llama Hugo Sanz, que lleva la centralita a la que llama la gente que se ha perdido.
+- **Encontrar a alguien solo por lo que cuenta.** Tres preguntas de cinco, ninguna brújula y cinco rayas de cobertura. Lo que te dicen es verdad y es de tu mundo.
+- **Cinco personas que se pierden siempre,** y cada una contesta fatal a una cosa. Tres llamadas al día. A veces tienen hambre, a veces les rondan los lobos y a veces se quedan sin batería.
+- **Otra voz en la línea,** que lo ve todo y no dice dónde está. Una hoguera que aún quema, un mapa al que le faltan seis trozos y alguien que pone siempre dos platos.
+- **Dos finales,** y ninguno pega más fuerte. Con uno te llevas un mapa sin acabar; con el otro, un escondrijo al día.
+- **Centralita:** en Misiones y en el Ordenador de Cazador. Quién ha llamado, cuántas veces y de qué no fiarse. Si no das con alguien, Hugo triangula y vais a medias.
+
 ## [0.127.0] — 2026-12-31 — La fase que quitaron
 
 - **Cazador tiene su propia historia,** en cinco capítulos. Al elegir la profesión llama Abel Corso, que conoce a todas las bestias por su nombre y no le dice a nadie dónde vive.

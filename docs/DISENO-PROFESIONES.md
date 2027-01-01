@@ -29,7 +29,7 @@ Cada una sube con lo suyo, y solo con lo suyo:
 | **Forajido** | Un trabajo de las mafias, 1 · llevarte un cofre con sus dueños delante, 2 · cada diez vencidos con Nen, 1 | Un 3 % más de velocidad, y las mafias te pagan un 5 % más |
 | **Cazador de Tesoros** | Abrir el cofre de un campamento o de un sitio con guardia, o el que tengan escondido, 2 | Un 6 % más en esos cofres, y ves brillar los que hay cerca sin abrir |
 | **Médico** | Un encargo de llevar algo, 1 · curar 40 de vida a tu grupo, 1 | Te curas antes, y también a tu grupo si está cerca |
-| **Buscador** | Un encargo de explorar, 1 · llegar por primera vez a un sitio con guardia o a una Caldera, 2 | Ves de noche, y el GPS del Teléfono espera menos |
+| **Buscador** | [Encontrar a alguien que se ha perdido](GUION-LA-VOZ.md#lo-que-se-juega-fuera-de-la-trama-la-llamada), 2 · un encargo de explorar, 1 · llegar por primera vez a un sitio con guardia o a una Caldera, 2 | Ves de noche, y el GPS del Teléfono espera menos |
 
 **Ninguna pega más fuerte.** El Cazador pegaba un 4 % más por punto y el Forajido, hasta 4 de daño con su recompensa. Los dos lo cambian por lo de la tabla. La armadura sin tope del Cazador de Tesoros también se va.
 
