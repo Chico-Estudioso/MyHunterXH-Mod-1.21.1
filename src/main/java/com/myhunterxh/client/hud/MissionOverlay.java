@@ -158,8 +158,8 @@ public final class MissionOverlay implements LayeredDraw.Layer {
         if (pinned != null) return followed(mc, cap, pinned, job == null || pinned.kind() == MissionLog.Kind.JOB ? null : new Row(job, amount, have >= need));
         boolean first = !FirstStep.isOver(cap);
         StoryGuide.Step story = first ? null : ClientNenData.story();
-        // Quien va por su cuenta no ve las primeras misiones aquí: las tiene en la Solicitud, por si quiere.
-        if (first ? cap.getStoryStage() < 1 : story == null) {
+        // Quien va por su cuenta no ve las primeras misiones aquí: las tiene en la Solicitud, por si quiere. Con el Examen aprobado, sí: hay que saber a quién ir a ver.
+        if (first ? cap.getStoryStage() < 1 && !cap.isNenUnlocked() : story == null) {
             return job == null ? null : new View(ContractScreen.color(cap.getMissionType()), tr("job"), "", job, amount, List.of(), rows);
         }
         if (first && FirstStep.current(cap) == FirstStep.EXAMINADOR) {

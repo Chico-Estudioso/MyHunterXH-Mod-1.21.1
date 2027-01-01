@@ -11,7 +11,6 @@ import com.myhunterxh.expedition.ActFour;
 import com.myhunterxh.expedition.Districts;
 import com.myhunterxh.expedition.ExpeditionState;
 import com.myhunterxh.hunt.Grade;
-import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -99,13 +98,12 @@ public final class StoryGuide {
 
     private static Step firstHatsu(INenCapability cap) {
         Teacher t = FirstStep.teacher(cap);
-        String who = t == null ? "" : t.display().getString(), price = String.format("%,d", Bonds.price());
+        String who = t == null ? "" : t.display().getString();
         return switch (FirstStep.Stage.of(cap)) {
-            case NOBODY -> first("hatsu", "Llama a Gon desde el Teléfono: conoce a alguien de tu tipo que puede enseñarte tu primer Hatsu.");
-            case TRIAL -> first("maestro", "Llama a " + who + " para que venga. Pasa su prueba y te enseñará tu primer Hatsu.");
-            case SAVE -> first("jenny", who + " cobra " + price + " Jenny por enseñarte. Te los dan los encargos del tablón.");
-            case PAY -> first("pagar", "Ya tienes los " + price + " Jenny. Llama a " + who + " y págale: te enseñará tu primer Hatsu.");
-            case OPEN -> first("rama", "Habla otra vez con " + who + ": te abre su rama y te enseña tu primer Hatsu.");
+            case CALL -> first("hatsu", "Coge la llamada de Gon: conoce a quien enseña a los de tu tipo. Si se corta, llámale tú desde el Teléfono.");
+            case GO -> first("maestro", "Ve a ver a " + who + ": te enseñará tu primer Hatsu. Tienes la brújula puesta.");
+            case ERRAND -> first("pedido", "Haz lo que te ha pedido " + who + ". Si sale mal, se vuelve a intentar: no cuesta nada.");
+            case OPEN -> first("rama", "Hecho. Habla otra vez con " + who + ": te abre su rama y te enseña tu primer Hatsu.");
             case CAST -> first("lanzar", "Lanza tu primer Hatsu: saca la barra de Hatsus y pulsa el número de su ranura.");
         };
     }
