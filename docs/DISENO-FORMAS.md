@@ -111,7 +111,7 @@ Cada una es un modelo nuevo, con su textura. El encargo entero, con el nombre de
 - **Rampage** son los mollogones que ya existen (`RECETA-HATSUS.md`), seis en vez de cuatro, sobre un cuerpo encorvado. La máscara cubre media cara, y el ojo del otro lado brilla.
 - **Entre una cosa y otra no hace falta modelo:** los cinco segundos de transformarse los pinta el código, con plumas, niebla, agua, pelo, vapor o mollogones.
 
-Mientras no estén, el código usa los animales de Minecraft que más se parecen (loro, murciélago, delfín y lobo), y las dos de pelea no salen.
+**Los seis cuerpos ya están hechos** (#365): [cómo son y cómo se enganchan](blockbench/FORMAS.md). Hasta que se enganchen, el código usa los animales de Minecraft que más se parecen (loro, murciélago, delfín y lobo), y las dos de pelea no salen.
 
 Para probarlas: `/hxh raza forma` te da la de tu raza, sin esperas, y `/hxh raza forma <cuál>` te cambia de raza y te transforma ya, también en Armazón y en Rampage. El hueco de cada modelo está en `client/race/form/FormBodies`.
 

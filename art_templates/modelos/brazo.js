@@ -31,7 +31,15 @@ const reach = ({ shoulder: S, elbow: E, wrist: W, fingers: F }, side, goal, elbo
     const [x, y, z, w] = best.f.map(v => Math.round(v));
     return { arm: [x, y * k, z * k], forearm: [w, 0, 0], miss: +far(end(best.f).wrist, to).toFixed(1) };
 };
-module.exports = { reach };
+// Lo mismo desde una animación, contado desde el suelo aunque el cuerpo se doble: con put = holder(m.size), put(postura, 'right', [x, y, z], [codo], [dedos]) devuelve la postura con ese brazo puesto.
+// size: { shoulder, elbow, wrist, fingers, hip, chest }, en reposo y del lado derecho. La postura lleva root (lo que se mueve) y body y chest (lo que giran)
+const holder = ({ hip, chest, ...size }) => (pose, side, ...spots) => {
+    const back = (p, v, at) => { const o = [0, at, 0], q = less(p, o), c = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map(e => turn(v, e)); return plus(o, c.map(e => e[0] * q[0] + e[1] * q[1] + e[2] * q[2])); };
+    const inside = p => p && back(back(less(p, pose.root || [0, 0, 0]), pose.body || [0, 0, 0], hip[1]), pose.chest || [0, 0, 0], chest);
+    const r = reach(size, side, ...[0, 1, 2].map(i => inside(spots[i])));
+    return { ...pose, [side + '_arm']: r.arm, [side + '_forearm']: r.forearm };
+};
+module.exports = { reach, holder };
 
 if (require.main === module) {
     const [id, side, ...spots] = process.argv.slice(2).filter(v => !v.startsWith('desde=')), near = process.argv.find(v => v.startsWith('desde=')), all = bones(path.join(__dirname, `../../src/main/resources/assets/myhunterxh/geo/entity/${id}.geo.json`)), spot = n => all.get(n).pivot;

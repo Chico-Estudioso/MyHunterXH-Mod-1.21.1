@@ -11,7 +11,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 ASSETS = [REPO / "src/main/resources/assets/myhunterxh", REPO / "build/modelos/plantillas"]  # lo que no va al juego se queda en build/
-QUERIDAS = {("kukulkan", "cast", "body"), ("kukulkan", "rush", "body"), ("kukulkan", "rush_wind", "body"), ("nen_orb", "spin", "orb"), ("tizne", "cast", "spin")}
+QUERIDAS = {("kukulkan", "cast", "body"), ("kukulkan", "rush", "body"), ("kukulkan", "rush_wind", "body"), ("nen_orb", "spin", "orb"), ("tizne", "cast", "spin"), ("alpha_worm", "charge", "drill")}
 SUELTOS = {("razor_body", "ball"), ("razor_body", "ball_2")}  # lo que rueda porque es un balón: en cualquier gesto
 STEPS = 24
 

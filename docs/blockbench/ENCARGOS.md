@@ -2,7 +2,7 @@
 
 Lo que el código necesita ahora, en orden y por separado. Cada bloque se le puede pegar tal cual a la sesión de Blockbench. Cuando uno llega a `main`, se borra de aquí.
 
-**Ahora mismo hay dos**, en este orden: [las seis formas de raza](#las-seis-formas-de-raza) y [los seis Hatsus de la aldea](#los-seis-hatsus-de-la-aldea).
+**Ahora mismo queda uno:** [los seis Hatsus de la aldea](#los-seis-hatsus-de-la-aldea). Las seis formas de raza ya tienen cuerpo (#365) y falta engancharlas: [`FORMAS.md`](FORMAS.md).
 
 **No hacen falta todavía:** las bestias que hablan, que las lleva el autor aparte; y el Primero, que espera a que se decida dónde sale.
 
@@ -11,6 +11,8 @@ Lo que el código necesita ahora, en orden y por separado. Cada bloque se le pue
 **Lo que hace el código, y no Blockbench:** que un gesto pase a otro sin cortes (AN1), cuándo sale cada uno, el daño y la primera persona de las armas.
 
 ## Las seis formas de raza
+
+> **Hecho** (#365), a falta de engancharlas. Cómo quedaron y qué necesita quien las enganche: [`FORMAS.md`](FORMAS.md).
 
 El cuerpo en el que se convierte quien juega. **El código ya está hecho** (`race/form/`) y funciona con animales de Minecraft prestados; Armazón y Rampage no se ofrecen hasta tener cuerpo. Cómo se usan: [`DISENO-FORMAS.md`](../DISENO-FORMAS.md).
 

@@ -1,0 +1,14 @@
+{
+  "formas": {
+    "titulo": "Las seis formas de raza, en negro",
+    "ventana": 5.4,
+    "modelos": [
+      {"id": "form_crow", "titulo": "Cuervo", "nota": "0,9 de largo · 1,6 de ala a ala", "doble": true, "pose": ["idle", 0], "centro": [0, 9, 0], "cerca": 1.9, "vistas": [[90, 0], [18, 58, "glide", 0]], "escala": [90, 0]},
+      {"id": "form_bat", "titulo": "Murciélago", "nota": "0,7 de alto · 1,5 de ala a ala", "doble": true, "pose": ["stand", 4.1], "centro": [0, 10, 0], "cerca": 1.9, "vistas": [[0, 0], [35, 0]]},
+      {"id": "form_frame", "titulo": "Armazón", "nota": "2,8 de alto · 1,9 de ancho", "doble": true, "pose": ["idle", 0], "centro": [0, 45, 0], "cerca": 3.3, "vistas": [[0, 0], [50, 0]]},
+      {"id": "form_rampage", "titulo": "Rampage", "nota": "2,2 de alto · los mollogones, hasta 4", "doble": true, "pose": ["idle", 0], "centro": [0, 52, 0], "cerca": 4.6, "vistas": [[0, 0], [64, 4]]},
+      {"id": "form_orca", "titulo": "Orca", "nota": "4,2 de largo · 1,5 de alto", "pose": ["idle", 0], "centro": [0, 12, 4], "cerca": 4.6, "vistas": [[90, 0], [40, 28]]},
+      {"id": "form_wolf", "titulo": "Lobo", "nota": "2,6 de largo · 1,7 al lomo", "pose": ["idle", 0], "centro": [0, 20, 0], "cerca": 3.3, "vistas": [[90, 0], [35, 0]]}
+    ]
+  }
+}

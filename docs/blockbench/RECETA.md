@@ -36,13 +36,15 @@ Un modelo nuevo se apunta en `tipos.json` (qué animaciones le tocan) y en `lami
 En `laminas.json` se puede pedir, además: `posturas`, unos momentos en grande que se repiten en silueta, para ver si se distinguen; `cogido`, una persona puesta donde diga un hueso, como cuando alguien la lleva en la mano; `suelo`, un suelo para ver lo que sale de debajo; y `al_lado`, a cuánto se pone el jugador, siempre a la derecha de la foto.
 `m.detail` en el modelo dice cuántos píxeles por píxel lleva la textura: 2, lo normal, y 1 para lo que en el juego va a su tamaño o a la mitad. **Ya dibujado, nunca más de 32 píxeles por bloque.**
 
-**Tres medidas que se hacen sin abrir nada**, desde `art_templates/modelos/`:
+**Cinco medidas que se hacen sin abrir nada**, desde `art_templates/modelos/`:
 
 | Orden | Qué dice |
 |---|---|
 | `node juntas.js pilardeath death:sleep:wake:idle` | Si el final de un gesto casa con el principio del siguiente, y qué pieza salta |
 | `node medidas.js pilardeath 2` | Alto, ancho y hasta dónde llega en cada animación, en bloques del juego. Para saber si cabe en su sala |
 | `node donde.js kolumflower catch hold 2` | Dónde está un hueso en cada tic. Para poner ahí a una persona, un golpe o un objeto |
+| `node hondo.js form_bat hang` | Lo más bajo y lo más alto que llega cada hueso, y cuándo. Para saber **qué pieza** se hunde o se pasa de alta |
+| `python iguales.py form_crow alpha_wolf` | Si, después de tocar una plantilla, esos modelos se siguen pintando igual |
 
 ## Las plantillas
 
@@ -61,7 +63,7 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `cuerpo4.js` | Esqueleto de cuatro patas **por medidas**: alto de patas, largo, ancho, grueso, cuello, cabeza, cola y pies (casco, zarpa o garra) |
 | `cuatro_patas.js` | Cómo se mueve: `walk`, `run`, `idle` y los golpes. Se le pasa solo lo que cambia |
 | `tramos.js` y `por_tramos.js` | Una fila de huesos que se dobla, la ola que la recorre, el latigazo, y sus siete animaciones |
-| `alas.js` y `alas_membrana.js` | El ala derecha, de plumas o de piel. Los huesos se llaman igual, así que se mueven igual y se abren con el mismo `fan` |
+| `alas.js` y `alas_membrana.js` | El ala derecha, de plumas o de piel. Los huesos se llaman igual, así que se mueven igual y se abren con el mismo `fan`. En la de piel, `tips` pinta la punta de cada dedo de otro color |
 | `alas_fuego.js` | El ala que arde: los huesos de `alas.js` y, además, `right_ember_1` a `_5`, las puntas sueltas de las cinco plumas largas |
 | `tentaculos.js` | Brazos en corro que cuelgan de un cuerpo. Se dice dónde apoya cada uno y salen los giros, así que no patinan (`planted`), o se les da la forma a mano (`fixed`) |
 | `brazos.js` | Un brazo con codo. Se dice dónde está la mano y hacia dónde apunta lo que lleva, contado desde el suelo, y el codo sale solo aunque el cuerpo se doble. Lo estrena Tizne con su martillo |
@@ -95,6 +97,22 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `muchas_patas.js` | Patas de bicho, las que sean: se dice la cadera y dónde pisa (`leg`), y las rodillas salen solas. `walk` las hace andar sin patinar y `solve` las lleva adonde se diga. Lo estrena la cucaracha |
 | `reptar.js` | Un cuerpo largo que va por un camino, de la cola a la cabeza: reptar, erguirse, enterrarse (`slide`). El lomo queda siempre hacia arriba. Para lo que se enrosca en el aire, `curvas.js`. Lo estrena el gusano |
 | `gestos_jefe.js` | Los gestos que piden todos, a la medida de cada cuerpo: rodilla en tierra, aturdido, vencido, cambio de fase, lanzar, golpe corto, saludar, hablar, sentarse y frenar |
+| `cuervo.js` y `cuervo_mueve.js` | Un pájaro entero, con las alas abiertas y plegadas, y cómo anda a saltitos, vuela, planea y se posa. Con `plain`, más sencillo, para dibujar muchos. Las patas se doblan solas: se dice dónde está el pie. Lo usan [la forma de cuervo](FORMAS.md) y, cuando se haga, la Bandada |
+| `plumage`, en `pintar.py` | Plumas pequeñas que se pisan. Para lo que va a un píxel por unidad, donde `scales` se queda liso |
+| `garfio.js` y `garfios_mueve.js` | Brazos de placas que salen de una espalda y acaban en garra, y cómo se mueven: cada uno a su ritmo y, cuando hace falta, con la punta justo donde se diga (`to`), aunque el cuerpo se mueva. Ninguna garra se mete en el suelo. Los estrena Rampage; valen para tentáculos con hueso, colas de escorpión y patas de araña |
+| `stance` y `handsUp`, en `jefe.js` | De pie con las piernas abiertas y cada pie plano en su sitio, y brazos tan largos que rozan el suelo sin meterse en él |
+| `gash` y `worn`, en `pintar.py` | Carne a trozos con grietas, unas apagadas y otras encendidas, y hueso viejo, picado y manchado |
+| `Taller.few`, en `blockbench.js` | Momentos sueltos de varias animaciones en una sola imagen, para mirar posturas mientras se hacen |
+| `encima_de`, en `laminas.json` | Un gesto que solo mueve una parte del cuerpo, dibujado encima de otra animación: `"encima_de": "idle"`. Con `Taller.clip('echo+fly')` y `Taller.few([['echo', 0.3, 'fly']])` se mira igual en Blockbench |
+| `gestos4.js` | Los gestos sueltos de quien anda a cuatro patas: la cara, las orejas, el pelo del lomo, la cola, quedarse plantado y echarse. Los usan las alfas y el lobo que lleva a alguien |
+| `wing`, en `gestos.js` | Un aletazo por rumbos: se dice dónde está el ala en cada momento, y el codo, la mano y los dedos llegan después. Lo usan el cuervo y el murciélago |
+| `wings`, en `cuervo.js` | Dos pares de alas en el mismo cuerpo, abiertas y plegadas: cada animación enseña las suyas |
+| `holder`, en `brazo.js` | La cuenta de `brazo.js`, pero dentro del `_mueve.js`: la mano se queda en su sitio aunque el cuerpo se mueva |
+| El puño por su raíl, en `form_frame_mueve.js` | Algo que sale disparado de un brazo y vuelve. En la postura, `ext: [derecho, izquierdo]`; para soltarlo, el hueso se encoge y el juego lo dibuja aparte |
+| El lomo con alguien encima, en `form_wolf_mueve.js` y `form_orca_mueve.js` | Un hueso `seat` donde menos se mueve el cuerpo, y el paso hecho para no sacudir a quien va ahí. Cuánto se mueve: `node donde.js form_wolf run seat 1` |
+| `hull`, `rod`, `grille` y `hazard`, en `pintar.py` | Chapa remachada con uso, barra pulida, rejilla y rayas de peligro |
+| `zones` y `paint`, en las opciones de `pintar.py` | Una zona de la pieza con otro color: el morro más claro, la pata negra por abajo. Con `lining`, solo la cara que mira hacia dentro: el forro de una capa. Con `slash`, franjas que nacen arriba, caen inclinadas y se afilan, y siguen de un cubo a otro: las de la orca |
+| `hangs`, en las opciones de `pintar.py` | Piel plegada que cuelga, con sus pliegues. Las alas cerradas del murciélago |
 
 **Se reutilizan el esqueleto y la base del movimiento. Nunca la silueta ni el golpe.** El Pegaso sale de `cuatro_patas.js` sin cambiarle nada: si se toca ese archivo, su `.json` tiene que
 seguir saliendo igual.
@@ -236,6 +254,7 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 | Sucia y con granos | Ruido en cada píxel | Trazos cortos y pocos tonos |
 | Fundido, un gólem | Piezas gordas y todo tapado | Láminas finas y los brazos al aire |
 | Puños y botas, bloques lisos | Un solo color y sin cortes | Corona, pared oscura con hendidura, herradura y cernejas |
+| Una mano da una vuelta entera al hablar o al lanzar | Lo mismo que el cuello de abajo, en un brazo llevado a un sitio con `reach` o con el palo de `held` | Lo quita solo `jefe.js` (`straight`, que llama a `unspun`, de `serpiente.js`). La pista empieza y acaba escrita como estaba, para casar con el gesto de antes y el de después. Lo mide `giros.py`: **hay que pasarlo sin nombres, a todo el mod, antes de cerrar un lote** |
 | Un cuello da una vuelta entera en dos fotogramas | Un mismo giro se puede escribir de dos maneras (355 y −5) y se pasaba de una a otra. En la lámina no se ve | Lo evita `serpiente.js`. Al acabar un modelo, `python giros.py` los repasa todos; una vuelta querida se apunta en `QUERIDAS` |
 | La cabeza, suelta del cuello | La crin hacía de puente y no se notaba | `comprobar.js` mira que cada hueso toque a aquel del que cuelga |
 | La pezuña se hundía al lanzar | Pocos fotogramas en un gesto rápido | Uno cada 0,02 s, y `thin()` quita los que sobran |
@@ -271,6 +290,11 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 | Una foto mala que ya estaba arreglada | Era de la tanda anterior, en la misma carpeta | `nube.py` vacía la carpeta antes de bajar las nuevas |
 | Fotos con el menú de pausa delante | La ventana perdió el foco | `pauseOnLostFocus = false`, y las fotos, en la nube |
 | Las fotos de Blockbench salen vacías | Se pidieron en la misma llamada que `Taller.load`, y el modelo aún no estaba | En dos llamadas distintas |
+| Una mancha que cruza varias piezas sale rota | Cada pieza está un poco más dentro o más fuera que la de al lado, y el dibujo da escalones | Una sola pieza fina, inclinada, encima de todas. El ojo blanco de la orca |
+| Una fila de la lámina sale cortada | El centro de las cuatro vistas está puesto para que quepa el jugador, y a un cuerpo pequeño no le vale | Su propio `centro` en cada animación, en `laminas.json` |
+| `Cannot read properties of undefined (reading 'select')` | Blockbench se había quedado en la pestaña de otro modelo | Elegir el proyecto por su nombre antes de pedir fotos o guardar |
+| Lo que un gesto enseña no se ve al ponerlo encima de otro | Blockbench multiplica los tamaños de las dos animaciones; GeckoLib se queda con la de arriba | `Taller.pose` calla en la de abajo lo que mueve la de arriba |
+| A un bicho pequeño no se le lee la cara | La nariz clara y grande se come los ojos | Cara oscura, nariz pequeña y los ojos encendidos, sin pupila |
 
 ## Las que siguen
 

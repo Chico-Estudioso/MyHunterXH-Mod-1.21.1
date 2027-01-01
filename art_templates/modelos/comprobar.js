@@ -2,7 +2,7 @@
 //  · que ninguna pieza se quede suelta, ni de pie ni en mitad de ninguna animación (las de fusión pueden apoyarse en el cuerpo del jugador);
 //  · que los huesos del cuerpo se llamen y estén como en nen_npc, que cada right_ tenga su left_ y que las animaciones no muevan huesos que no existen;
 //  · que estén todas las animaciones que tocan (tipos.json), que los bucles casen al repetirse y que al andar nada se hunda en el suelo;
-//  · lo que va suelto a propósito (piedras que dan vueltas, piezas que coloca el dibujo) se dice en tipos.json: «flotan» o «sueltas»; y lo que se lleva entre los dedos, «cogidas». Lo que solo está a un lado a propósito, «sin_pareja»;
+//  · lo que va suelto a propósito (piedras que dan vueltas, piezas que coloca el dibujo) se dice en tipos.json: «flotan» o «sueltas»; y lo que se lleva entre los dedos o corre por un raíl, «cogidas». Lo que solo está a un lado a propósito, «sin_pareja»;
 //  · que en la ráfaga la bestia no te tape la mira si juegas en primera persona;
 //  · que los locators de las piezas de caza se llamen como en PartKind.
 'use strict';
