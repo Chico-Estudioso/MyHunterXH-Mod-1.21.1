@@ -338,6 +338,7 @@ public final class NenPacketHandler {
         registrar.playToClient(MistPacket.TYPE, MistPacket.CODEC, MistPacket::handleClient);
         registrar.playToServer(PickShapePacket.TYPE, PickShapePacket.CODEC, PickShapePacket::handleServer);
         registrar.playToClient(HatsuHitPacket.TYPE, HatsuHitPacket.CODEC, HatsuHitPacket::handleClient);
+        registrar.playToClient(CloneSwapPacket.TYPE, CloneSwapPacket.CODEC, CloneSwapPacket::handleClient);
 
         registrar.playToClient(OpenPlotPagePacket.TYPE, OpenPlotPagePacket.CODEC, OpenPlotPagePacket::handleClient);
         registrar.playToClient(OpenTalePacket.TYPE, OpenTalePacket.CODEC, OpenTalePacket::handleClient);

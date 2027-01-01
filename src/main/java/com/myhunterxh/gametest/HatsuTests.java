@@ -30,6 +30,7 @@ import com.myhunterxh.hatsu.strike.EightNodes;
 import com.myhunterxh.hatsu.strike.Embers;
 import com.myhunterxh.hatsu.strike.Series;
 import com.myhunterxh.hatsu.trick.Heart;
+import com.myhunterxh.hatsu.trick.Tricks;
 import com.myhunterxh.hatsu.trick.Vessel;
 import com.myhunterxh.items.ConjuredCopy;
 import com.myhunterxh.nen.HunterClan;
@@ -291,6 +292,8 @@ public final class HatsuTests {
         TRIALS.put(id, new Trial(1, before, (s, t) -> {}, after));
     }
 
+    private static void dismissed(Stage s, int t) { if (t == 180) Tricks.stop(s.p); }
+
     /** Un enemigo dispara una flecha a quien lanza la técnica. */
     private static void arrow(Stage s, int tick) {
         if (tick != 20) return;
@@ -361,7 +364,8 @@ public final class HatsuTests {
             boolean wall = s.level.getBlockState(BlockPos.containing(s.at(0, 1, -2))).is(ModBlocks.NEN_WALL.get());
             if (wall) s.saw.add("muro"); else if (s.saw.contains("muro")) s.saw.add("recogido");
         }, s -> s.sees("muro", "recogido") + s.selfHas("resistance:2")));
-        trial("fake_double", s -> s.sees("perdido", "señuelo"));
+        // Los clones se recogen dentro de la prueba: su recarga empieza cuando se acaban.
+        TRIALS.put("fake_double", new Trial(1, s -> {}, HatsuTests::dismissed, s -> s.sees("señuelo")));
         trial("doctor_blythe", hurt, s -> s.check(s.healed >= 10, "cura " + s.healed) + s.selfHas("regeneration"));
         trial("terpsichora", s -> s.selfHas("speed:3", "strength:3", "haste:3"));
         trial("puppeteer_dance", s -> s.hitsBoth(12) + s.sees("peleados"));
@@ -374,7 +378,7 @@ public final class HatsuTests {
         TRIALS.put("spore_cloud", new Trial(2, s -> {}, (s, t) -> {}, s -> s.hitsBoth(30)));
         trial("deep_purple", s -> s.sees("soldados") + s.hits(20));
         trial("smoky_jail", s -> s.foeHas("bound", "forced_zetsu") + s.hits(60));
-        trial("smoke_clone", s -> s.sees("perdido", "señuelo") + s.selfHas("true_invisibility", "speed:2"));
+        TRIALS.put("smoke_clone", new Trial(1, s -> {}, HatsuTests::dismissed, s -> s.sees("señuelo") + s.selfHas("true_invisibility", "speed:2")));
         // Especialista
         trial("nen_vision", s -> s.selfHas("mineral_sense"));
         trial("nen_whisper", s -> s.hitsBoth(12));

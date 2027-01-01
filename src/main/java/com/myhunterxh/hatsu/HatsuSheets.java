@@ -41,10 +41,10 @@ public final class HatsuSheets {
                 is("electric_dash", BODY).wound(Wound.FIRE).element(Element.RAYO),
                 is("blink_step", BODY).alone());
         teaches("leorio", "leorio_medic", "Nen Médico", NenType.EMITTER, MentorRank.PRINCIPIANTE,
-                is("nen_punch_ranged", FIST).wound(Wound.BLUNT).element(Element.GOLPE).clash(24),
+                is("nen_punch_ranged", FIST).wound(Wound.BLUNT).element(Element.GOLPE).clash(24).shared(),
                 is("medical_nen", CLASP).alone(),
                 is("nen_wave", PALMS).element(Element.VIENTO),
-                is("blood_lance", THROW).wound(Wound.POINT).element(Element.FUEGO).clash(24));
+                is("blood_lance", THROW).wound(Wound.POINT).element(Element.FUEGO).clash(24).shared());
         teaches("kurapika", "kurapika_chains", "Cadenas del Clan Kurta", NenType.CONJURER, MentorRank.PRINCIPIANTE,
                 is("nen_chain", GROUND).wound(Wound.POINT),
                 is("dowsing_chain", THROW).wound(Wound.BLUNT).element(Element.GOLPE),
@@ -70,9 +70,9 @@ public final class HatsuSheets {
                 is("bungee_pull", PALM).wound(Wound.BLUNT),
                 is("frost_nova", GROUND).element(Element.HIELO));
         teaches("razor", "razor_demons", "Demonios de Razor", NenType.EMITTER, MentorRank.AVANZADO,
-                is("nen_ball", PALMS).element(Element.FUEGO).clash(24),
+                is("nen_ball", PALMS).element(Element.FUEGO).clash(24).shared(),
                 is("devils_gallery", FINGER),
-                is("nen_volley", FINGER).element(Element.FUEGO).clash(16),
+                is("nen_volley", FINGER).element(Element.FUEGO).clash(16).shared(),
                 is("flame_field", GROUND).wound(Wound.FIRE).element(Element.FUEGO).noClash());
         teaches("shizuku", "shizuku_demechan", "Deme-chan", NenType.CONJURER, MentorRank.AVANZADO,
                 is("deme_chan", CLASP).wound(Wound.BLUNT),
@@ -93,14 +93,14 @@ public final class HatsuSheets {
                 is("skin_fortification", FIST).wound(Wound.BLUNT).element(Element.GOLPE).clash(10),
                 is("nen_roar", BODY).wound(Wound.BLUNT).element(Element.VIENTO));
         teaches("silva", "silva_orbs", "Esferas de Silva", NenType.TRANSMUTER, MentorRank.MAESTRO,
-                is("double_orb", PALMS).ownElement().clash(24),
+                is("double_orb", PALMS).ownElement().clash(24).shared(),
                 is("rhythm_echo", CLASP).ownElement(),
-                is("ripper_cyclotron", FIST).wound(Wound.BLADE).ownElement().clash(24),
+                is("ripper_cyclotron", FIST).wound(Wound.BLADE).ownElement().clash(24).shared(),
                 is("chain_lightning", PALM).wound(Wound.FIRE).element(Element.RAYO));
         teaches("meruem", "meruem_king", "Aura del Rey", NenType.EMITTER, MentorRank.MAESTRO,
                 is("aura_radiation", BODY).element(Element.VENENO).clash(6.5),
                 is("nen_absorption", CLASP),
-                is("rose_bomb", THROW).wound(Wound.FIRE).element(Element.FUEGO).clash(14),
+                is("rose_bomb", THROW).wound(Wound.FIRE).element(Element.FUEGO).clash(14).shared(),
                 is("star_rain", SKY).element(Element.FUEGO));
         teaches("neferpitou", "pitou_puppets", "Marionetas de Pitou", NenType.CONJURER, MentorRank.MAESTRO,
                 is("doctor_blythe", CLASP).noClash().alone(),
@@ -184,6 +184,9 @@ public final class HatsuSheets {
     /** La ficha de una técnica, o null: las del Creador no tienen. */
     public static @Nullable Sheet get(String id) { return ALL.get(id); }
 
+    /** ¿Lo pueden lanzar también los clones? */
+    public static boolean isShared(String id) { return ALL.get(id) instanceof Sheet s && s.shared; }
+
     public static Collection<Sheet> all() { return Collections.unmodifiableCollection(ALL.values()); }
 
     public static List<Lessons> lessons() { return Collections.unmodifiableList(LESSONS); }
@@ -195,7 +198,7 @@ public final class HatsuSheets {
         private CastFocus again;
         private Wound wound = Wound.AURA;
         private @Nullable Element element;
-        private boolean own, alone, undrawn, waiting;
+        private boolean own, alone, undrawn, waiting, shared;
         private double clash = -1;
 
         private Sheet(String id, CastFocus gesture) {
@@ -223,6 +226,9 @@ public final class HatsuSheets {
 
         /** Solo te toca a ti: esconderla con In no serviría de nada. */
         private Sheet alone() { alone = true; return this; }
+
+        /** Sale de quien lo lanza hacia donde mira: con el Clon de Humo pueden soltarlo todos a la vez ({@code hatsu/trick/Clones}). */
+        private Sheet shared() { shared = true; return this; }
 
         /** Todavía no tiene su dibujo en {@code client/hatsu/Looks}. */
         private Sheet undrawn() { undrawn = true; return this; }

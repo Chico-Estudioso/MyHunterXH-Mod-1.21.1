@@ -1,5 +1,6 @@
 package com.myhunterxh.client.dev;
 
+import com.myhunterxh.client.render.hatsu.Lookalikes;
 import com.myhunterxh.client.screen.PeopleScreen;
 import com.myhunterxh.client.hud.MissionOverlay;
 import com.myhunterxh.client.screen.ExamBriefScreen;
@@ -35,6 +36,7 @@ import com.myhunterxh.client.screen.ClanScreen;
 import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.dimension.Landing;
 import com.myhunterxh.dimension.continent.Hollow;
+import com.myhunterxh.hatsu.trick.Clones;
 import com.myhunterxh.village.Passers;
 import com.myhunterxh.village.Round;
 import com.myhunterxh.village.Saying;
@@ -821,6 +823,7 @@ public final class ClientCheck {
         NenType[] type = new NenType[1];
         boolean[] breaks = {cfg.impactBlockDamage.get()};
         Runnable mend = () -> server(p -> {
+            if (Clones.of(p) != null) Tricks.stop(p); // los de la foto de antes
             clear(p);
             p.removeAllEffects();
             p.serverLevel().getEntitiesOfClass(Entity.class, p.getBoundingBox().inflate(40), e -> e instanceof SmokeSoldierEntity || e instanceof AuraCrystalEntity || e instanceof Wolf || e instanceof Projectile).forEach(Entity::discard);
@@ -884,6 +887,7 @@ public final class ClientCheck {
             look(mc, mend, home, how, "terpsichora", 6, new double[] {-8.8, 3.2, 7.0}, new double[] {0, 3.1, 0}, Shot.of("baja", 0.42), Shot.of("ata", 1.1), Shot.of("baila", 3.0));
             look(mc, mend, home, how, "smoky_jail", 7, new double[] {-9.0, 2.8, -0.2}, new double[] {0, 2.0, 5.2}, Shot.of("revienta", 0.36), Shot.of("dobla", 0.56), Shot.of("asoma", 1.5), Shot.of("aprieta", 2.06));
         }
+        clones(mc, mend, home);
         then(4, () -> server(p -> p.serverLevel().setDayTime(18_000)));
         look(mc, mend, home, "noche-", "rhythm_echo", 11, new double[] {-11, 4.6, -0.6}, new double[] {0, 3.4, 6.6}, Shot.of("vuela", 0.42), Shot.of("sube", 1.3));
         look(mc, mend, home, "noche-", "big_bang_impact", 6, new double[] {-17, 7, 15}, new double[] {0, 5.6, 0}, Shot.of("columna", 0.7));
@@ -896,6 +900,47 @@ public final class ClientCheck {
         then(1, () -> { refill("nen_barrier"); watch(mc, home[0], new double[] {-6.0, 2.8, 5.2}, new double[] {0, 1.3, -1.0}); });
         then(20, () -> PacketDistributor.sendToServer(new ActivateHatsuPacket("nen_barrier")));
         then(8, () -> photo(mc, "hatsu-nen-barrier-sin-3d"));
+    }
+
+    /** Los clones al lado de quien los hace: quietos, cargando y lanzando todos. En ninguna se tiene que poder decir cuál es. */
+    private static void clones(Minecraft mc, Runnable mend, Vec3[] home) {
+        double[] eye = {-3.6, 2.6, 7.2}, to = {0, 0.9, 0};
+        for (String id : List.of(Clones.DOUBLE, Clones.SMOKE)) {
+            String name = "clones-" + (id.equals(Clones.DOUBLE) ? "doble" : "humo");
+            int many = id.equals(Clones.DOUBLE) ? 1 : 3;
+            then(4, () -> {
+                HatsuRenderer.still(Double.NaN);
+                HatsuRenderer.forget();
+                mend.run();
+                refill(id);
+                server(p -> {
+                    Mob e = lit(p, ModWorldNpcs.CAZADOR_RENEGADO.get(), 0, 9, NenTechnique.ZETSU);
+                    e.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
+                    e.setHealth(1000);
+                });
+                watch(mc, home[0], eye, to);
+            });
+            then(20, () -> PacketDistributor.sendToServer(new ActivateHatsuPacket(id)));
+            then(50, () -> {
+                photo(mc, name);
+                if (Lookalikes.seen().size() != many) error("Se ven " + Lookalikes.seen().size() + " clones de " + id);
+                load("nen_ball");
+            });
+            then(36, () -> photo(mc, name + "-cargan"));
+            then(2, () -> watch(mc, home[0], new double[] {-7.6, 3.2, 1.6}, new double[] {0, 1.0, 2.4}));
+            if (id.equals(Clones.DOUBLE)) {
+                // Él solo hace el gesto: la bola sale de quien la lanza.
+                then(2, () -> loose("nen_ball", Double.NaN));
+                then(4, () -> photo(mc, name + "-uno-lanza"));
+            } else {
+                then(1, () -> server(p -> p.setShiftKeyDown(true)));
+                then(1, () -> PacketDistributor.sendToServer(new ActivateHatsuPacket(id)));
+                then(2, () -> { server(p -> p.setShiftKeyDown(false)); loose("nen_ball", Double.NaN); });
+                then(4, () -> photo(mc, name + "-todos-lanzan"));
+                then(3, () -> photo(mc, name + "-se-deshacen"));
+            }
+            then(60, () -> { });
+        }
     }
 
     /** El tercero: lo que se lanza. */
