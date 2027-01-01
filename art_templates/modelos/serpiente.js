@@ -47,9 +47,60 @@ const build = (m, { name, parent, from, sign, len, rest, draw }) => {
     return { end: at, last: up };
 };
 
+// Un mismo giro se puede escribir de varias maneras (355 y -5 son el mismo), y al pasar de una a otra el hueso da una vuelta entera que nadie ha pedido.
+// Esto mira cuánto separa una postura de la siguiente y cuánto recorre el hueso; si recorre de más, escribe el giro de la manera más cercana y, si no basta,
+// pone momentos en medio por el camino corto. Las pistas que ya van bien no se tocan.
+const apart = (A, B) => Math.acos(Math.max(-1, Math.min(1, (A.reduce((n, r, i) => n + r[0] * B[i][0] + r[1] * B[i][1] + r[2] * B[i][2], 0) - 1) / 2))) / RAD;
+const road = (p, q) => {
+    let n = 0, was = matrix(p);
+    for (let i = 1; i <= 16; i++) { const now = matrix(p.map((v, j) => v + (q[j] - v) * i / 16)); n += apart(was, now); was = now; }
+    return n;
+};
+const lost = (p, q) => road(p, q) > apart(matrix(p), matrix(q)) + 30;
+const nearest = (r, was) => {
+    const near = v => v.map((x, j) => x - 360 * Math.round((x - was[j]) / 360)), a = near(r), b = near([r[0] + 180, 180 - r[1], r[2] + 180]);
+    return road(was, b) < road(was, a) - 1 ? b : a;
+};
+const between = (A, B, k) => { // parte del camino corto de A a B
+    const D = under(A, B), w = apart(A, B) * RAD;
+    if (w < 1e-4) return A;
+    const u = [D[2][1] - D[1][2], D[0][2] - D[2][0], D[1][0] - D[0][1]], n = Math.hypot(...u) || 1, [x, y, z] = u.map(v => v / n), c = Math.cos(w * k), s = Math.sin(w * k), d = 1 - c;
+    const R = [[c + x * x * d, x * y * d - z * s, x * z * d + y * s], [y * x * d + z * s, c + y * y * d, y * z * d - x * s], [z * x * d - y * s, z * y * d + x * s, c + z * z * d]];
+    return A.map(r => [0, 1, 2].map(j => r[0] * R[0][j] + r[1] * R[1][j] + r[2] * R[2][j]));
+};
+const CURVES = {
+    linear: k => k, easeInQuad: k => k * k, easeOutQuad: k => k * (2 - k), easeInOutSine: k => (1 - Math.cos(Math.PI * k)) / 2, easeInOutQuad: k => k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) ** 2,
+    easeInCubic: k => k ** 3, easeOutCubic: k => 1 - (1 - k) ** 3, easeOutBack: k => 1 + 2.70158 * (k - 1) ** 3 + 1.70158 * (k - 1) ** 2,
+};
+const steady = (rotation, still) => {
+    const full = rotation.map(([t, r, e]) => [t, r.map((v, j) => v + still[j]), e]), first = full[0][1], last = full[full.length - 1][1], off = v => v.some((x, j) => Math.abs(x - still[j]) > 190);
+    if (!off(first) && !off(last) && !full.some((k, i) => i && lost(full[i - 1][1], k[1]))) return rotation;
+    const out = [];
+    let was = still;
+    full.forEach(([t, r, e], i) => {
+        const to = nearest(r, was);
+        if (i && lost(was, to)) {
+            const curve = CURVES[e || 'linear'], A = matrix(was), B = matrix(to), n = Math.ceil(apart(A, B) / 12) + 1, t0 = full[i - 1][0];
+            if (!curve) throw new Error(`serpiente: falta la curva ${e}`);
+            for (let k = 1; k < n; k++) { was = nearest(euler(between(A, B, curve(k / n))), was); out.push([t0 + (t - t0) * k / n, was]); }
+            was = nearest(r, was);
+            out.push([t, was]);
+        } else out.push([t, was = to, e]);
+    });
+    // Si acaba como empezó pero escrito de otra manera, el último momento lleva dos valores, el de llegada y el de salida: a la vista son lo mismo, y lo que
+    // venga después sale del bueno. Un momento así no admite curva: la que tuviera se reparte antes, en momentos.
+    if (apart(matrix(first), matrix(last)) < 1 && out[0][1].some((v, j) => Math.abs(v - was[j]) > 90)) {
+        const [t, r, e] = out.pop(), [t0, from] = out[out.length - 1];
+        for (let k = 1; e && k < 6; k++) out.push([t0 + (t - t0) * k / 6, from.map((v, j) => v + (r[j] - v) * CURVES[e](k / 6))]);
+        out.push([t, r], [t, out[0][1]]);
+    }
+    return out.map(([t, r, e]) => [round(t, 3), less(r, still), e]);
+};
+
 const poses = (list, sign, rest, keys, base = () => [0, 0, 0]) => {
     const still = angles(sign, rest), out = Object.fromEntries(list.map(b => [b, { rotation: [] }]));
     for (const [t, headings, curve] of keys) angles(sign, headings, base(t)).forEach((r, i) => out[list[i]].rotation.push([round(t, 3), less(r, still[i]), curve]));
+    list.forEach((b, i) => { if (still[i]) out[b].rotation = steady(out[b].rotation, still[i]); });
     return out;
 };
 

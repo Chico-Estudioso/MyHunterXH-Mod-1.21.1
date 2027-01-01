@@ -1,14 +1,17 @@
 package com.myhunterxh.client.screen;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.bounty.Bounties;
 import com.myhunterxh.card.CardUse;
 import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.ui.GuiActor;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.dossier.Dossiers;
 import com.myhunterxh.mission.MafiaMissions;
 import com.myhunterxh.mission.Missions;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.network.FusionLookPacket.Act;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -253,6 +256,9 @@ public abstract class ContractScreen extends NenScreen {
 
     // ── Botones ───────────────────────────────────────────────────────────────
 
+    /** ¿Tiene al lado los carteles de «Se busca»? */
+    protected boolean hasPosters() { return false; }
+
     /** ¿Puede cancelarse desde aquí el encargo que tienes? */
     protected boolean canCancel(String type) { return true; }
 
@@ -262,6 +268,8 @@ public abstract class ContractScreen extends NenScreen {
         if (cap == null) return List.of();
         List<Act> out = new ArrayList<>();
         int bottom = top() + H - 8;
+        if (hasPosters()) out.add(new Act(Bounties.tr("title"), left() + W - 84, top() + 4, 76, 16, true, () -> this.minecraft.setScreen(new WantedScreen(this))));
+        if (hasPosters()) out.add(new Act(Dossiers.tr("title"), left() + W - 164, top() + 4, 76, 16, true, () -> this.minecraft.setScreen(new DossierScreen(this))));
         if (cap.hasMission()) {
             String type = cap.getMissionType();
             int half = (sheetW() - 6) / 2;
@@ -303,7 +311,7 @@ public abstract class ContractScreen extends NenScreen {
     }
 
     protected static int bountyBonus(INenCapability cap) {
-        return Math.round((com.myhunterxh.nen.system.RoleAttributes.contractBonus(cap) - 1) * 100);
+        return Math.round((com.myhunterxh.profession.Professions.contracts(cap) - 1) * 100);
     }
 
     protected static Component eliteLock(INenCapability cap) {

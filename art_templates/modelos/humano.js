@@ -34,8 +34,10 @@ const body = (m, { clothes = true } = {}) => {
     }
 };
 
-const animate = (m, { boss = true } = {}) => {
+// k: cuántas veces más grande está hecho que nen_npc (2 si son 32 px por bloque). Los giros valen igual; lo que se desplaza, no
+const animate = (m, { boss = true, k: big = 1 } = {}) => {
     const npc = leer.animations(NPC);
+    if (big !== 1) for (const a of Object.values(npc)) for (const b in a.tracks) if (a.tracks[b].position) a.tracks[b].position = a.tracks[b].position.map(([t, v, e]) => [t, v.map(x => x * big), e]);
     for (const [name, a] of Object.entries(npc)) m.animations[name] = { length: a.length, loop: a.loop || (a.hold ? 'hold' : false), bones: a.tracks };
     if (!boss) return;
     const down = (bone, channel) => npc.kneel.tracks[bone][channel][0][1];

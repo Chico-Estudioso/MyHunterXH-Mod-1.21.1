@@ -6,16 +6,21 @@ import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.entity.SceneEntity;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.entity.ai.NenCombatGoal;
+import com.myhunterxh.giant.GiantEntity;
+import com.myhunterxh.giant.GiantKind;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.items.NenImbuedItem;
 import com.myhunterxh.nen.HunterAttribute;
 import com.myhunterxh.nen.NenTier;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.RivalSheet;
+import com.myhunterxh.nen.RivalSheet.Need;
 import com.myhunterxh.nen.RivalSheet.Verdict;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.capability.NenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.RivalSheetsPacket;
 import com.myhunterxh.phone.Bestiary;
@@ -31,11 +36,16 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.function.Function;
 
 /**
  * Hexágono y veredicto de un rival, sacados de <b>los mismos números con los que pelea</b>: sus atributos de
@@ -172,18 +182,37 @@ public final class RivalSheets {
         return (int) Math.round(100.0 * Math.max(0.0, Math.min(1.0, fraction)));
     }
 
+    // ── Quien mira ────────────────────────────────────────────────────────────
+
+    /** Con qué se cuenta de quien mira. Se cambia una cosa, se vuelven a echar las cuentas y así se sabe qué le falta. */
+    private record Self(INenCapability cap, double health, double weapon, double channel, double armor, double toughness, double guard) {
+
+        static Self of(Player me, INenCapability cap) {
+            ItemStack weapon = RivalSheets.weapon(me);
+            double hits = me.getAttributeValue(Attributes.ATTACK_DAMAGE) + (weapon == me.getMainHandItem() ? 0 : gives(weapon, Attributes.ATTACK_DAMAGE));
+            return new Self(cap, me.getMaxHealth() + me.getAbsorptionAmount(), hits, NenImbuedItem.channelingFactor(weapon, me.level().getGameTime()),
+                    me.getAttributeValue(Attributes.ARMOR), me.getAttributeValue(Attributes.ARMOR_TOUGHNESS), HunterAttributes.auraDefense(me, cap));
+        }
+
+        Self armed(double more, double channel) { return new Self(cap, health, weapon + more, channel, armor, toughness, guard); }
+        Self clad(double more, double tougher) { return new Self(cap, health, weapon, channel, armor + more, toughness + tougher, guard); }
+
+        /** Con otro nivel u otros atributos. */
+        Self grown(Player me, INenCapability now) {
+            double more = NenConfig.COMMON.attrEnduranceHealth.get() * (HunterAttributes.frac(now, HunterAttribute.RESISTENCIA) - HunterAttributes.frac(cap, HunterAttribute.RESISTENCIA));
+            return new Self(now, health + more, weapon, channel, armor, toughness, HunterAttributes.auraDefense(me, now));
+        }
+    }
+
     // ── Veredicto ─────────────────────────────────────────────────────────────
 
     /** Segundos en matarlo partido por segundos en que te mata. Menos de 1 = ganas tú. */
-    private static double ratio(Player me, INenCapability cap, Stats foe, float foeDefense) {
-        return toKill(me, cap, foe, foeDefense, true) * Math.max(0.01, danger(me, cap, foe)) / health(me);
-    }
-
-    private static double health(Player me) { return me.getMaxHealth() + me.getAbsorptionAmount(); }
+    private static double ratio(Self me, Stats foe, float foeDefense) { return toKill(me, foe, foeDefense, true) * Math.max(0.01, danger(me, foe)) / me.health; }
 
     /** Segundos en matarlo. {@code opens}: tienes el Ko listo para abrir. */
-    private static double toKill(Player me, INenCapability cap, Stats foe, float foeDefense, boolean opens) {
+    private static double toKill(Self me, Stats foe, float foeDefense, boolean opens) {
         NenConfig cfg = NenConfig.COMMON;
+        INenCapability cap = me.cap;
         NenTier myTier = NenTier.fromLevel(cap.getHunterLevel());
         double tenOut = cfg.tenOffenseMultiplier.get();
 
@@ -191,21 +220,18 @@ public final class RivalSheets {
         double foeResist = foe.aura ? NenTier.fromLevel(foe.level).tenResistance() * foeDefense : 0.0;
         double myMult = tenOut * HunterAttributes.meleeMult(cap)
                 * (foe.aura ? cfg.combatDamageTen.get() : cfg.combatDamageNoNen.get())
-                * NenProgression.nenDamageScale(cap.getHunterLevel())
-                * RoleAttributes.nenDamageBonus(cap) * (1.0 - foeResist);
-        double weapon = me.getAttributeValue(Attributes.ATTACK_DAMAGE);
-        double ko = Math.max(weapon, myTier.koMultiplier()
-                * NenImbuedItem.channelingFactor(me.getMainHandItem(), me.level().getGameTime())) * myMult;
+                * NenProgression.nenDamageScale(cap.getHunterLevel()) * (1.0 - foeResist);
+        double ko = Math.max(me.weapon, myTier.koMultiplier() * me.channel) * myMult;
         double koEvery = Math.max(1.0, cfg.koCooldownTicks.get() / 20.0);
-        double myDps = weapon * myMult * cfg.cmpMyHits.get() + ko / koEvery;
+        double myDps = me.weapon * myMult * cfg.cmpMyHits.get() + ko / koEvery;
         return Math.max(0.5, (foe.health - (opens ? ko : 0)) / Math.max(0.01, myDps));
     }
 
     /** Lo que te quita por segundo: golpe con tu Ten y tu armadura; el Hatsu de los mentores es magia y la ignora. */
-    private static double danger(Player me, INenCapability cap, Stats foe) {
+    private static double danger(Self me, Stats foe) {
         NenConfig cfg = NenConfig.COMMON;
         double tenOut = cfg.tenOffenseMultiplier.get();
-        double myResist = NenTier.fromLevel(cap.getHunterLevel()).tenResistance() * HunterAttributes.auraDefense(me, cap);
+        double myResist = NenTier.fromLevel(me.cap.getHunterLevel()).tenResistance() * me.guard;
         double hit = foe.attack * (foe.aura
                 ? tenOut * cfg.combatDamageTen.get() * NenProgression.nenDamageScale(foe.level) : 1.0);
         double foeDps = afterArmor(me, hit * (1.0 - myResist)) * cfg.cmpFoeHits.get();
@@ -222,13 +248,13 @@ public final class RivalSheets {
     /** Cuántas veces te matarían en lo que tardas en vencerlos a todos, sin esquivar ni curarte. {@code fresh}: como si nadie los hubiera tocado. */
     public static double groupRatio(Player me, java.util.Collection<? extends LivingEntity> foes, boolean fresh) {
         NenConfig cfg = NenConfig.COMMON;
-        INenCapability cap = NenCapabilityProvider.get(me);
+        Self self = Self.of(me, NenCapabilityProvider.get(me));
         List<double[]> each = new ArrayList<>(); // segundos en vencerlo y lo que quita por segundo
         for (LivingEntity e : foes) {
             Stats s = fresh ? ofEntity(e).fresh() : ofEntity(e);
-            each.add(new double[] {toKill(me, cap, s, 1.0F, each.isEmpty()), danger(me, cap, s)});
+            each.add(new double[] {toKill(self, s, 1.0F, each.isEmpty()), danger(self, s)});
         }
-        each.sort(java.util.Comparator.comparingDouble(e -> e[0] / Math.max(0.001, e[1]))); // primero, el que más quita por lo que cuesta
+        each.sort(Comparator.comparingDouble(e -> e[0] / Math.max(0.001, e[1]))); // primero, el que más quita por lo que cuesta
         double lost = 0;
         int most = cfg.squadClose.get() + cfg.squadRanged.get();
         for (int i = 0; i < each.size(); i++) {
@@ -238,14 +264,13 @@ public final class RivalSheets {
             if (cfg.cmpFoeHits.get() > 0) all = Math.min(all, top * Math.max(1.0, 2.0 / cfg.cmpFoeHits.get()));
             lost += each.get(i)[0] * all;
         }
-        return lost / health(me);
+        return lost / self.health;
     }
 
     /** Fórmula de armadura de Minecraft. */
-    private static double afterArmor(Player me, double damage) {
-        double armor = me.getAttributeValue(Attributes.ARMOR);
-        double f = 2.0 + me.getAttributeValue(Attributes.ARMOR_TOUGHNESS) / 4.0;
-        return damage * (1.0 - Math.max(armor * 0.2, Math.min(20.0, armor - damage / f)) / 25.0);
+    private static double afterArmor(Self me, double damage) {
+        double f = 2.0 + me.toughness / 4.0;
+        return damage * (1.0 - Math.max(me.armor * 0.2, Math.min(20.0, me.armor - damage / f)) / 25.0);
     }
 
     public static Verdict verdictFor(double ratio) {
@@ -257,10 +282,89 @@ public final class RivalSheets {
         return Verdict.HUYE;
     }
 
+    // ── Qué le falta ──────────────────────────────────────────────────────────
+
+    /** Lo que se puede conseguir de arma y de armadura, de peor a mejor. */
+    private static final List<Item> BLADES = List.of(Items.IRON_SWORD, Items.DIAMOND_SWORD, Items.NETHERITE_SWORD);
+    private static final List<Suit> SUITS = List.of(new Suit("iron", 15, 0), new Suit("diamond", 20, 8), new Suit("netherite", 20, 12));
+    /** Cuántos niveles se miran por delante, y lo que tiene que ayudar algo para nombrarlo. */
+    private static final int AHEAD = 10;
+    private static final double HELPS = 0.97;
+
+    private record Suit(String id, double armor, double toughness) {}
+
+    /** Quien mira, con una sola cosa cambiada. {@code either}: de todas las que lo llevan se cuenta solo la mejor. */
+    private record Step(Component what, Self then, boolean either) {}
+
+    private record Try(Step step, double ratio) {}
+
+    private static Component need(String key, Object... args) { return Component.translatable("screen.myhunterxh.card.need." + key, args); }
+
+    private static double gives(ItemStack stack, Holder<Attribute> what) {
+        return stack.getAttributeModifiers().modifiers().stream().filter(e -> e.attribute().value() == what.value()).mapToDouble(e -> e.modifier().amount()).sum();
+    }
+
+    /** Con lo que pega: lo que tiene en la mano o, si es la Tarjeta u otra cosa que no pega, lo mejor de su barra. */
+    private static ItemStack weapon(Player me) {
+        ItemStack best = me.getMainHandItem();
+        if (gives(best, Attributes.ATTACK_DAMAGE) > 0) return best;
+        for (int i = 0; i < 9; i++) if (gives(me.getInventory().getItem(i), Attributes.ATTACK_DAMAGE) > gives(best, Attributes.ATTACK_DAMAGE)) best = me.getInventory().getItem(i);
+        return best;
+    }
+
+    /** Lo que se puede cambiar, de una en una: la espada, la armadura, los puntos sin gastar o el nivel. */
+    private static List<Step> steps(Player me, Self now) {
+        List<Step> out = new ArrayList<>();
+        double blade = gives(weapon(me), Attributes.ATTACK_DAMAGE);
+        BLADES.stream().map(Item::getDefaultInstance).filter(s -> gives(s, Attributes.ATTACK_DAMAGE) > blade).findFirst().ifPresent(s -> out.add(new Step(s.getHoverName(),
+                now.armed(gives(s, Attributes.ATTACK_DAMAGE) - blade, NenImbuedItem.channelingFactor(s, me.level().getGameTime())), false)));
+        double armor = 0, tough = 0;
+        for (ItemStack worn : me.getArmorSlots()) {
+            armor += gives(worn, Attributes.ARMOR);
+            tough += gives(worn, Attributes.ARMOR_TOUGHNESS);
+        }
+        for (Suit suit : SUITS) {
+            if (suit.armor + suit.toughness <= armor + tough) continue;
+            out.add(new Step(need("armor." + suit.id), now.clad(suit.armor - armor, suit.toughness - tough), false));
+            break;
+        }
+        for (HunterAttribute a : new HunterAttribute[] {HunterAttribute.FUERZA, HunterAttribute.RESISTENCIA}) {
+            int points = Math.min(HunterAttributes.pointsFree(now.cap), NenConfig.COMMON.attrPointsMax.get() - now.cap.getAttributePoints(a));
+            if (points <= 0) continue;
+            INenCapability spent = copy(now.cap);
+            spent.setAttributePoints(a, spent.getAttributePoints(a) + points);
+            out.add(new Step(need("points", points, Component.translatable(a.key())), now.grown(me, spent), true));
+        }
+        int level = Math.min(100, now.cap.getHunterLevel() + AHEAD);
+        if (level > now.cap.getHunterLevel()) {
+            INenCapability later = copy(now.cap);
+            later.setHunterXP(NenProgression.xpForLevel(level));
+            NenProgression.recalculate(later);
+            out.add(new Step(need("level", level), now.grown(me, later), false));
+        }
+        return out;
+    }
+
+    /** De esas, las que ayudan contra él, de más a menos. Los rivales que crecen, crecen. */
+    private static List<Need> needs(Self now, List<Step> steps, Function<INenCapability, Stats> foe) {
+        double ratio = ratio(now, foe.apply(now.cap), 1.0F);
+        if (verdictFor(ratio).ordinal() <= Verdict.FAVORABLE.ordinal()) return List.of();
+        List<Try> all = new ArrayList<>(steps.stream().map(s -> new Try(s, ratio(s.then, foe.apply(s.then.cap), 1.0F))).filter(t -> t.ratio < ratio * HELPS)
+                .sorted(Comparator.comparingDouble(Try::ratio)).toList());
+        all.stream().filter(t -> t.step.either).findFirst().ifPresent(best -> all.removeIf(t -> t.step.either && t != best));
+        return all.stream().map(t -> new Need(t.step.what, verdictFor(t.ratio))).toList();
+    }
+
+    private static INenCapability copy(INenCapability cap) {
+        INenCapability out = new NenCapability();
+        out.copyFrom(cap);
+        return out;
+    }
+
     // ── Ficha completa ────────────────────────────────────────────────────────
 
     private static RivalSheet sheet(Player me, INenCapability cap, String entity, Component name, NenType type,
-                                    Stats foe, int[] hexagon, float foeDefense) {
+                                    Stats foe, int[] hexagon, float foeDefense, List<Need> needs) {
         int[] mine = HunterAttributes.values(cap);
         int[] seen = hide(cap, hexagon);
         int worst = -1;
@@ -273,7 +377,7 @@ public final class RivalSheets {
         }
         boolean readsHealth = HunterAttributes.has(cap, HunterAttribute.PERCEPCION, 1);
         return new RivalSheet(entity, name, type, seen, readsHealth ? (float) foe.health : -1.0F, (float) foe.maxHealth,
-                verdictFor(ratio(me, cap, foe, foeDefense)), worst);
+                verdictFor(ratio(Self.of(me, cap), foe, foeDefense)), worst, needs);
     }
 
     /** Con poca Percepción no se leen los vértices que no se ven a simple vista. */
@@ -292,43 +396,60 @@ public final class RivalSheets {
         return hexagon(ofEntity(foe));
     }
 
-    /** Lo que se lee del Primero: no tiene tipo, no cabe en la ficha y no hay nada que comparar. */
-    private static RivalSheet beyond(String entity, Component name) {
+    /** Un gigante: no cabe en la ficha, pero se sabe para qué nivel es. Quien llega a ese y juega bien, lo vence. */
+    private static RivalSheet beyond(INenCapability cap, GiantKind kind) {
+        int meant = NenConfig.COMMON.giantLevel[kind.ordinal()].get(), off = cap.getHunterLevel() - meant;
+        Verdict verdict = off >= 10 ? Verdict.FAVORABLE : off >= -5 ? Verdict.RENIDO : off >= -20 ? Verdict.PELIGROSO : Verdict.HUYE;
+        return beyond(kind.id, kind.title(), verdict, off >= 0 ? List.of() : List.of(new Need(need("level", meant), Verdict.RENIDO)));
+    }
+
+    /** Alguien que no tiene tipo ni cabe en la ficha. */
+    private static RivalSheet beyond(String entity, Component name, Verdict verdict, List<Need> needs) {
         int[] all = new int[HunterAttribute.COUNT];
         java.util.Arrays.fill(all, RivalSheet.BEYOND);
-        return new RivalSheet(entity, name, null, all, -1.0F, 1.0F, Verdict.HUYE, -1);
+        return new RivalSheet(entity, name, null, all, -1.0F, 1.0F, verdict, -1, needs);
     }
 
     /** Ficha de alguien que está delante. Otro jugador enseña sus atributos de verdad. */
     public static RivalSheet read(Player me, LivingEntity foe) {
-        if (foe.getType() == ModWorldNpcs.EL_PRIMERO.get()) return beyond("el_primero", foe.getDisplayName());
+        if (foe.getType() == ModWorldNpcs.EL_PRIMERO.get()) return beyond("el_primero", foe.getDisplayName(), Verdict.HUYE, List.of());
         INenCapability cap = NenCapabilityProvider.get(me);
+        if (foe instanceof GiantEntity giant) return beyond(cap, giant.kind);
         if (foe instanceof WorldNpcEntity npc) FoeGrowth.meet(npc, me); // se lee como va a pelear
         INenCapability foeCap = NenCapabilityProvider.getOrNull(foe);
         Stats stats = ofEntity(foe);
         boolean player = foe instanceof Player && foeCap != null;
         NenType type = foe instanceof NenMentor m ? m.getMentorType()
                 : foeCap != null && foeCap.isNenUnlocked() ? foeCap.getNenType() : null;
-        return sheet(me, cap, BuiltInRegistries.ENTITY_TYPE.getKey(foe.getType()).getPath(), foe.getDisplayName(), type, stats,
+        return sheet(me, cap, foe instanceof SceneEntity someone ? someone.actor() : BuiltInRegistries.ENTITY_TYPE.getKey(foe.getType()).getPath(), foe.getDisplayName(), type, stats,
                 player ? HunterAttributes.values(foeCap) : hexagon(stats),
                 player ? HunterAttributes.auraDefense(foe, foeCap) : foe instanceof NenMentor m && m.isBoss()
-                        ? m.getAuraGuard() / NenTier.fromLevel(stats.level).tenResistance() : 1.0F);
+                        ? m.getAuraGuard() / NenTier.fromLevel(stats.level).tenResistance() : 1.0F, List.of());
     }
 
     /** Ficha de un rival del Bestiario. */
     public static RivalSheet read(Player me, Bestiary.Entry entry) {
-        if ("el_primero".equals(entry.id())) return beyond(entry.id(), Component.literal(entry.display()));
-        INenCapability cap = NenCapabilityProvider.get(me);
+        Self self = Self.of(me, NenCapabilityProvider.get(me));
+        return read(me, entry, self, steps(me, self));
+    }
+
+    private static RivalSheet read(Player me, Bestiary.Entry entry, Self self, List<Step> steps) {
+        if ("el_primero".equals(entry.id())) return beyond(entry.id(), Component.literal(entry.display()), Verdict.HUYE, List.of());
+        INenCapability cap = self.cap;
+        GiantKind giant = GiantKind.byId(entry.id());
+        if (giant != null) return beyond(cap, giant);
         Stats stats = ofEntry(cap, entry);
-        return sheet(me, cap, entry.id(), Component.literal(entry.display()), entry.type(), stats, hexagon(stats), 1.0F);
+        return sheet(me, cap, entry.id(), Component.literal(entry.display()), entry.type(), stats, hexagon(stats), 1.0F, needs(self, steps, c -> ofEntry(c, entry)));
     }
 
     /** Todos los rivales que conoce, en el orden del Bestiario. */
     public static List<RivalSheet> book(ServerPlayer me) {
         INenCapability cap = NenCapabilityProvider.get(me);
+        Self self = Self.of(me, cap);
+        List<Step> steps = steps(me, self);
         List<RivalSheet> out = new ArrayList<>();
         for (Bestiary.Entry e : Bestiary.all()) {
-            if (cap.getBestiaryDiscovered().contains(e.id())) out.add(read(me, e));
+            if (cap.getBestiaryDiscovered().contains(e.id())) out.add(read(me, e, self, steps));
         }
         return out;
     }

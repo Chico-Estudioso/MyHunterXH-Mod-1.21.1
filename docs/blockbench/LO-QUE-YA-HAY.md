@@ -13,6 +13,7 @@
 | Qué es | Lo que hace | Cómo se ve |
 |---|---|---|
 | Una Calamidad | Su método en `expedition/BreathEncounter` | `geo/entity/<id>.geo.json` y `animations/entity/<id>.animation.json`; cuándo pega cada gesto, en `entity/CalamityForm` |
+| Un gigante | Su clase en `giant/` | Lo mismo, con su id; cuándo pega cada gesto, en `giant/GiantKind` |
 | Un jefe | Los `move(...)` de su kit, en `boss/fight/` | Lo mismo, con su id |
 | Una bestia y su forma híbrida | Su clase en `fusion/kit/` | Lo mismo, y `entity/BeastForm` |
 | Un Hatsu | `art_templates/hatsus/ficha.py <id>`, que lo cuenta todo | Su clase en `client/hatsu/` |
@@ -21,9 +22,18 @@
 
 **Mirar también los PR abiertos:** lo último de Blockbench suele estar en una rama `claude/blockbench-…` que todavía no ha llegado a `main`.
 
+## Los gigantes
+
+| | Lo que hace en su combate | Con qué gesto |
+|---|---|---|
+| **Kolumflower** | Raíces bajo los pies · radios de espinas · beber, que se contesta con Ren · se atraganta | `attack` · `cast` · `drink` · `phase2` |
+| **PilarDeath** | Hilos por el suelo · anillos alternos · las cinco posturas · se le abre el pecho | `attack` · `cast` · `ask_*` · `phase2` |
+
+Los dos duermen con `death`. Entero, en [`DISENO-GIGANTES.md`](../DISENO-GIGANTES.md).
+
 ## Las Calamidades
 
-Las ocho **ya tienen su combate programado**, desde el tercer y el cuarto acto. Cuatro tienen además cuerpo, y sus gestos van enganchados a esos ataques (#347, sin juntar todavía).
+Las ocho **ya tienen su combate programado**, desde el tercer y el cuarto acto, y las ocho tienen cuerpo, con sus gestos enganchados a esos ataques (#347).
 
 | Calamidad | Lo que hace en su combate | Cuerpo |
 |---|---|---|
@@ -31,9 +41,16 @@ Las ocho **ya tienen su combate programado**, desde el tercer y el cuarto acto. 
 | **Hellbell** | Anillos que salen del centro · un golpe bajo los pies · el tañido, ni aura ni pasos | ✅ #347 |
 | **Tizne** | Tres martillazos seguidos · chorros de metal · la postura tiznada, que hay que cambiar | ✅ #347 |
 | **Nana** | Juguetes que caen · el tiempo fuerte, sin moverse · una serie que hay que devolver | ✅ #347 |
-| **Ai** | Todo es gas menos dos o tres huecos · golpes bajo los pies al final de cada vuelta | ⬜ |
-| **Pap** | Tira de ti hacia el centro, que quema · golpes bajo los pies · un abrazo que hay que aguantar | ⬜ |
-| **Numa** | Todo se ve al revés: golpes reflejados · la mirada, un abanico desde el centro · mirarla con el En, y esconderse con el Zetsu | ⬜ |
-| **Zobae** | Un poco de todas, y cada vez pide otra técnica · te levanta cuando caes | ⬜ |
+| **Ai** | Todo es gas menos dos o tres huecos · golpes bajo los pies al final de cada vuelta | ✅ #347 |
+| **Pap** | Tira de ti hacia el centro, que quema · golpes bajo los pies · un abrazo que hay que aguantar | ✅ #347 |
+| **Numa** | Todo se ve al revés: golpes reflejados · la mirada, un abanico desde el centro · mirarla con el En, y esconderse con el Zetsu | ✅ #347 |
+| **Zobae** | Un poco de todas, y cada vez pide otra técnica · te levanta cuando caes | ✅ #347 |
 
-Las cuatro que faltan necesitan, como mínimo, un gesto para cada una de esas cosas, más el de estar quietas, el de mitad de combate y el de dormirse.
+## Quienes te hacen renacer
+
+**Tienen cuerpo, gestos y combate** ([`DISENO-GIGANTES.md`](../DISENO-GIGANTES.md)), y les falta la escena de la historia. Cuándo pega cada uno, dónde va la persona cogida y lo que ocupan, en [`RENACER.md`](RENACER.md).
+
+| | Lo que ya sabe hacer |
+|---|---|
+| **Kolumflower** | Clavar los brazos · estamparlos hacia fuera · beber · cogerte, tragarte y quedarse agotada · una raíz suelta que sale debajo de ti (`kolumflower_root`) |
+| **PilarDeath** | Clavar las manos · soltarse en redondo · pedirte una postura (Ten, Ren, Zetsu, Ken o Ryu), dos o tres seguidas · quedarse sin fuerzas si contestas bien |

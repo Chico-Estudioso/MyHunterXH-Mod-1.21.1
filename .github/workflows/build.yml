@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       que:
-        description: "todo, isla, red, o una parte de las fotos: pantallas, mundo, edificios, guaridas, hatsus, lanzados, cuerpo, mente, bestias, cierre"
+        description: "todo, isla, red, o una parte de las fotos: pantallas, mundo, edificios, guaridas, tramas, hatsus, lanzados, cuerpo, mente, bestias, calamidades, cierre"
         default: todo
 
 permissions:

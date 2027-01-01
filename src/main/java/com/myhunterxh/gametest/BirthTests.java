@@ -95,19 +95,19 @@ public final class BirthTests {
     }
 
     /**
-     * ¿Está en marcha el terreno del enemigo? Hasta entonces ni se le puede apuntar ni se mueve. Aquí el tiempo corre más deprisa que el
-     * terreno al cargar, así que las pruebas con alguien lejos lo preguntan antes de empezar.
+     * Su terreno, y el de alrededor, en marcha. Quien juega también lo pide, pero le llega cuando puede, y aquí los ticks no esperan a nadie. No se
+     * suelta después: parte es el de las pruebas de al lado, que se quedarían paradas.
      */
-    private static boolean isLive(GameTestHelper helper, ServerPlayer p, Mob foe) {
-        helper.getLevel().getChunkSource().move(p); // se carga alrededor de quien juega, y hay que decir dónde está
-        return helper.getLevel().isPositionEntityTicking(foe.blockPosition());
+    private static void hold(GameTestHelper helper, Mob foe) {
+        for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) helper.getLevel().setChunkForced((foe.getBlockX() >> 4) + x, (foe.getBlockZ() >> 4) + z, true);
     }
 
     /** En cuanto se le pueda apuntar, lo mira y sigue. */
     private static void whenLive(GameTestHelper helper, ServerPlayer p, Mob foe, Runnable then) {
         boolean[] started = {false};
+        hold(helper, foe);
         helper.onEachTick(() -> {
-            if (started[0] || !isLive(helper, p, foe)) return;
+            if (started[0] || !helper.getLevel().isPositionEntityTicking(foe.blockPosition())) return;
             started[0] = true;
             look(p, foe.getBoundingBox().getCenter());
             then.run();
@@ -234,7 +234,7 @@ public final class BirthTests {
     }
 
     /** Un golpe más cada segundo, cada uno más fuerte, y cada uno por un trozo de vida. Se para en un corazón y mientras tanto nada cura. */
-    @GameTest(template = FLOOR, timeoutTicks = 600)
+    @GameTest(template = FLOOR, timeoutTicks = 3600)
     public static void theRayBurnsItsOwner(GameTestHelper helper) {
         ServerPlayer p = player(helper, Race.HUMANA, LEVEL, sky(2));
         INenCapability cap = NenCapabilityProvider.get(p);
@@ -302,10 +302,11 @@ public final class BirthTests {
     private static void reel(GameTestHelper helper, ServerPlayer p, @Nullable Mob foe, String wrong, BooleanSupplier done, Runnable clean) {
         NenCapabilityProvider.get(p).learnHatsu(own(p).id());
         if (foe == null) use(p);
+        else hold(helper, foe);
         int[] ticks = {foe == null ? 0 : -1};
         helper.onEachTick(() -> {
             if (ticks[0] < 0) {
-                if (!isLive(helper, p, foe)) return;
+                if (!helper.getLevel().isPositionEntityTicking(foe.blockPosition())) return;
                 look(p, foe.getBoundingBox().getCenter());
                 use(p);
                 ticks[0] = 0;
@@ -329,7 +330,7 @@ public final class BirthTests {
         reel(helper, p, "No llega a la pared", () -> p.position().distanceTo(Vec3.atCenterOf(wall)) < 3.5, () -> helper.getLevel().removeBlock(wall, false));
     }
 
-    @GameTest(template = FLOOR, timeoutTicks = 600)
+    @GameTest(template = FLOOR, timeoutTicks = 3600)
     public static void theCableBringsAFoe(GameTestHelper helper) {
         ServerPlayer p = player(helper, Race.AUTOMATA, LEVEL, sky(5));
         Vec3 from = p.position();
@@ -337,7 +338,7 @@ public final class BirthTests {
         reel(helper, p, foe, "No trae al enemigo", () -> foe.distanceTo(p) < 4 && p.position().distanceTo(from) < 2, foe::discard);
     }
 
-    @GameTest(template = FLOOR, timeoutTicks = 600)
+    @GameTest(template = FLOOR, timeoutTicks = 3600)
     public static void theCableCannotMoveTheHeavy(GameTestHelper helper) {
         ServerPlayer p = player(helper, Race.AUTOMATA, LEVEL, sky(6));
         Mob foe = mob(helper, EntityType.HUSK, p.position().add(0, 0, 12), 1000, true);
@@ -403,7 +404,7 @@ public final class BirthTests {
     }
 
     /** Las cinco que tocan el Hatsu de nacimiento hacen lo que dicen, lo bueno y su pega. */
-    @GameTest(template = FLOOR, timeoutTicks = 600)
+    @GameTest(template = FLOOR, timeoutTicks = 3600)
     public static void birthPiecesHelp(GameTestHelper helper) {
         ServerPlayer p = player(helper, Race.AUTOMATA, LEVEL, sky(7));
         INenCapability cap = NenCapabilityProvider.get(p);

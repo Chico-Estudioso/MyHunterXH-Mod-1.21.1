@@ -1,0 +1,25 @@
+{
+  "ficha": {"titulo": "Meruem", "propio": true, "centro": [0, 34, 0], "alto": 5.8, "alto_animacion": 5.6, "giro": 35, "jugador": [0, 0, 1.875], "al_lado": 50},
+  "quieto": [
+    {"id": "idle", "texto": "idle: quieto, con la barbilla alta; abre y cierra una mano, y la cola va a su aire", "tiempos": [0, 0.6, 1.2, 1.7, 2.1, 2.9, 3.4, 3.9]},
+    {"id": "walk", "texto": "walk: sin prisa y casi sin mover los brazos", "tiempos": [0, 0.14, 0.28, 0.42, 0.55, 0.69, 0.83, 0.97], "giro": 70}
+  ],
+  "ataques": [
+    {"nombre": "meruem_strike", "golpe": 0.6},
+    {"nombre": "tail_sweep", "golpe": 1.1},
+    {"nombre": "royal_dash", "golpe": 0.4, "repite": true},
+    {"nombre": "aura_beam", "golpe": 1.3},
+    {"nombre": "drain", "golpe": 1.1},
+    {"nombre": "gungi", "golpe": 1.6},
+    {"nombre": "supernova", "golpe": 2}
+  ],
+  "gestos": [
+    {"id": "attack", "texto": "attack: un aguijonazo por encima del hombro", "tiempos": [0, 0.08, 0.12, 0.16, 0.22, 0.3, 0.42, 0.55], "giro": 60},
+    {"id": "stagger", "texto": "stagger: hinca la rodilla, sacude la cabeza y se levanta", "tiempos": [0, 0.2, 0.5, 1, 1.6, 2, 2.3, 2.6], "giro": 30},
+    {"id": "phase2", "texto": "phase2: se tapa la cara con la mano y la aparta de un manotazo (0,6 s)", "tiempos": [0, 0.3, 0.5, 0.62, 0.75, 0.95, 1.2, 1.5], "giro": 30},
+    {"id": "death", "texto": "death: recula, quiere volver y la rodilla no le aguanta. Se queda respirando, como en kneel", "tiempos": [0, 0.3, 0.6, 0.9, 1.15, 1.3, 1.7, 2.4], "giro": 30},
+    {"id": "cast", "texto": "cast: te señala con un dedo", "tiempos": [0, 0.2, 0.4, 0.5, 0.6, 0.7, 0.85, 1], "giro": 30},
+    {"id": "greet", "texto": "greet: no se inclina; te llama con un dedo", "tiempos": [0, 0.2, 0.35, 0.52, 0.7, 0.88, 1.1, 1.4], "giro": 30},
+    {"id": "sit", "texto": "sit: una rodilla arriba y la mano en la barbilla", "tiempos": [0, 1.5, 3, 4.5], "giro": 30}
+  ]
+}

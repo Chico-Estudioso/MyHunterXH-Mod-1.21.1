@@ -1,5 +1,7 @@
 package com.myhunterxh.mission;
 
+import com.myhunterxh.bounty.Bounties;
+import com.myhunterxh.bounty.BountyState;
 import com.myhunterxh.beast.BeastBook;
 import com.myhunterxh.fusion.Pair;
 import com.myhunterxh.boss.BossDef;
@@ -10,15 +12,22 @@ import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.company.Clans;
 import com.myhunterxh.dimension.continent.Realm;
+import com.myhunterxh.dossier.DossierState;
+import com.myhunterxh.dossier.Dossiers;
+import com.myhunterxh.dossier.Rogue;
 import com.myhunterxh.expedition.Districts;
 import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.hunt.PreyBook;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.nen.HunterRank;
+import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.system.StarTrials;
+import com.myhunterxh.plot.Plot;
+import com.myhunterxh.plot.PlotState;
+import com.myhunterxh.profession.Professions;
 import com.myhunterxh.story.FirstStep;
 import com.myhunterxh.story.StoryGuide;
 import com.myhunterxh.story.underworld.UnderworldChapter;
@@ -35,6 +44,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.Supplier;
+import java.util.stream.IntStream;
 
 /**
  * Todo lo que alguien tiene abierto, en un solo sitio: la historia, lo que lleva a medias, lo que puede hacer cuando quiera y lo que ya ha hecho. De aquí
@@ -49,8 +59,8 @@ public final class MissionLog {
     /** Qué es cada línea. Su nombre es el que se guarda al seguirla. */
     public enum Kind {
         STORY(Group.STORY), STEP(Group.STORY), AHEAD(Group.STORY),
-        JOB(Group.OPEN), NO_JOB(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN), BEASTS(Group.OPEN),
-        POINTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE),
+        JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN), BEASTS(Group.OPEN),
+        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE),
         PAST(Group.DONE);
 
         public final Group group;
@@ -93,7 +103,7 @@ public final class MissionLog {
         public static final Live NONE = new Live(null, null, null, false, 0, CommonComponents.EMPTY, false, 0, Bond.NONE);
     }
 
-    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070;
+    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070, BOUNTY = 0xFFFF9A5A, HUNTER = 0xFFE8C860;
 
     private MissionLog() {}
 
@@ -107,6 +117,9 @@ public final class MissionLog {
         if (over) story(cap, live, out, past);
         else first(cap, out, past);
         job(cap, live, out);
+        plot(cap, out, past);
+        dossier(cap, out);
+        bounty(cap, out);
         if (over) star(cap, out);
         if (cap.isNenUnlocked()) {
             clan(cap, live, out);
@@ -256,6 +269,31 @@ public final class MissionLog {
         }
     }
 
+    /** La trama de su profesión: qué toca, o cuándo sigue. */
+    private static void plot(INenCapability cap, List<Entry> out, List<Entry> past) {
+        for (Plot told : Plot.values()) if (told.state(cap).isOver()) past.add(past(told.title(), tr("past.plot")));
+        Plot plot = Plot.of(cap);
+        if (plot == null) return;
+        PlotState s = plot.state(cap);
+        if (s.isOver() || s.chapter() == 0) return;
+        int color = 0xFF000000 | plot.role.getColor();
+        Component title = tr("plot.chapter", plot.title(), Professions.roman(s.chapter()));
+        if (s.isOpen()) out.add(line(Kind.PLOT, title, plot.tr("next." + s.beat()), s.chapter() - 1, Plot.CHAPTERS, color, () -> new ItemStack(Items.WRITABLE_BOOK)));
+        else out.add(new Entry(Kind.PLOT, null, State.LATER, title, Professions.grade(cap) < s.chapter() ? tr("plot.wait", Professions.roman(s.chapter())) : tr("plot.soon"), s.chapter() - 1, Plot.CHAPTERS, GREY, false, () -> new ItemStack(Items.WRITABLE_BOOK)));
+    }
+
+    /** El expediente que se lleva, y qué toca. */
+    private static void dossier(INenCapability cap, List<Entry> out) {
+        DossierState s = Dossiers.of(cap);
+        if (s.isOpen()) out.add(line(Kind.DOSSIER, tr("dossier", Dossiers.name(cap, s.rogue())), Dossiers.tr("next." + s.step().id()), s.clues(), Rogue.Clue.values().length, HUNTER, () -> new ItemStack(Items.WRITABLE_BOOK)));
+    }
+
+    /** El cartel que se lleva, y qué toca. */
+    private static void bounty(INenCapability cap, List<Entry> out) {
+        BountyState s = Bounties.of(cap);
+        if (s.isOpen()) out.add(line(Kind.BOUNTY, tr("bounty", s.poster().name()), Bounties.tr("next." + s.step().id()), s.clues(), BountyState.Clue.values().length, BOUNTY, () -> new ItemStack(ModItems.NEN_CUFFS.get())));
+    }
+
     /** La próxima estrella: con prueba, lo que pide; sin ella, la experiencia que falta. */
     private static void star(INenCapability cap, List<Entry> out) {
         HunterRank trial = StarTrials.next(cap), now = cap.getHunterRank(), top = HunterRank.values()[HunterRank.values().length - 1];
@@ -285,6 +323,22 @@ public final class MissionLog {
     private static void free(INenCapability cap, Live live, boolean over, List<Entry> out) {
         int points = HunterAttributes.pointsFree(cap);
         if (points > 0) out.add(line(Kind.POINTS, tr("points"), tr("points.text", points), 0, 1, GOLD, () -> new ItemStack(ModItems.HUNTER_CARD.get())));
+        HunterRole job = cap.getHunterRole();
+        if (job != HunterRole.NONE) {
+            int have = cap.getActiveRolePrestige(), grade = Professions.grade(cap), need = grade == Professions.TOP ? have : Professions.pointsFor(grade + 1);
+            out.add(line(Kind.PROFESSION, tr("profession.yours", Component.translatable(job.getTranslationKey()), Professions.roman(grade)), Component.translatable(job.getTranslationKey() + ".earns"),
+                    have, need, 0xFF000000 | job.getColor(), () -> new ItemStack(ModItems.HUNTER_CARD.get())));
+        } else if (over) out.add(line(Kind.PROFESSION, tr("profession"), tr("profession.text"), 0, 1, GOLD, () -> new ItemStack(ModItems.HUNTER_CARD.get())));
+        BountyState bounty = Bounties.of(cap);
+        if (!bounty.isOpen() && (over || bounty.caught() > 0)) {
+            int taken = (int) IntStream.range(0, Bounties.daily(cap)).filter(i -> bounty.isTaken(i, live.day)).count();
+            out.add(line(Kind.POSTERS, tr("posters"), taken < Bounties.daily(cap) ? tr("posters.text", Bounties.daily(cap)) : tr("posters.done"), taken, Bounties.daily(cap), BOUNTY, () -> new ItemStack(ModItems.NEN_CUFFS.get())));
+        }
+        if (cap.getHunterRole() == HunterRole.HUNTER && !Dossiers.of(cap).isOpen()) {
+            int known = (int) Arrays.stream(Rogue.values()).filter(r -> Dossiers.of(cap).beaten(r) > 0).count();
+            boolean any = Arrays.stream(Rogue.values()).anyMatch(r -> Dossiers.refusal(cap, r, live.day) == null);
+            out.add(line(Kind.DOSSIERS, tr("dossiers"), tr(any ? "dossiers.text" : "dossiers.done"), known, Rogue.values().length, HUNTER, () -> new ItemStack(Items.WRITABLE_BOOK)));
+        }
         if (Arrays.stream(MentorRank.values()).anyMatch(r -> Bonds.known(cap, r).findAny().isPresent())) {
             int most = NenConfig.COMMON.lessonsWithXp.get(), given = Math.min(most, cap.bonds().lessonsOn(live.day));
             out.add(line(Kind.LESSONS, tr("lessons"), tr(given < most ? "lessons.text" : "lessons.done", most - given), given, most, CYAN, () -> new ItemStack(ModItems.HUNTER_PHONE.get())));

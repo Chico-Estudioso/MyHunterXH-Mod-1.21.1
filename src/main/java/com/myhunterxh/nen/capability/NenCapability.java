@@ -120,6 +120,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     private final com.myhunterxh.robe.RobeState robe = new com.myhunterxh.robe.RobeState();
     private final com.myhunterxh.race.RaceState race = new com.myhunterxh.race.RaceState();
     private final com.myhunterxh.nen.StarState stars = new com.myhunterxh.nen.StarState();
+    private final com.myhunterxh.profession.ProfessionState profession = new com.myhunterxh.profession.ProfessionState();
     private final com.myhunterxh.coliseum.ColiseumPass coliseum = new com.myhunterxh.coliseum.ColiseumPass();
     private final com.myhunterxh.happening.Talk talk = new com.myhunterxh.happening.Talk();
     private final com.myhunterxh.story.SpeechLog speech = new com.myhunterxh.story.SpeechLog();
@@ -486,6 +487,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     @Override public com.myhunterxh.robe.RobeState robe() { return robe; }
     @Override public com.myhunterxh.race.RaceState race() { return race; }
     @Override public com.myhunterxh.nen.StarState stars() { return stars; }
+    @Override public com.myhunterxh.profession.ProfessionState profession() { return profession; }
     @Override public com.myhunterxh.coliseum.ColiseumPass coliseum() { return coliseum; }
     @Override public com.myhunterxh.happening.Talk talk() { return talk; }
     @Override public com.myhunterxh.story.SpeechLog speech() { return speech; }
@@ -644,6 +646,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         this.robe.copyFrom(other.robe());
         this.race.copyFrom(other.race());
         this.stars.copyFrom(other.stars());
+        this.profession.copyFrom(other.profession());
         this.coliseum.copyFrom(other.coliseum());
         this.talk.copyFrom(other.talk());
         this.speech.copyFrom(other.speech());
@@ -828,6 +831,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         tag.put("robe", robe.save());
         tag.put("race", race.save(provider));
         tag.put("stars", stars.save());
+        tag.put("profession", profession.save());
         tag.put("coliseum", coliseum.save());
         tag.put("talk", talk.save());
         tag.put("speech", speech.save());
@@ -1030,6 +1034,9 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         robe.load(tag.getCompound("robe"));
         race.load(tag.getCompound("race"), provider);
         stars.load(tag.getCompound("stars"));
+        profession.load(tag.getCompound("profession"));
+        // Antes el Forajido ganaba un punto con cada enemigo: ahora valen diez veces más.
+        if (!tag.contains("profession")) rolePrestige.computeIfPresent(com.myhunterxh.nen.HunterRole.OUTLAW.getSerialName(), (role, points) -> points / 10);
         coliseum.load(tag.getCompound("coliseum"));
         talk.load(tag.getCompound("talk"));
         speech.load(tag.getCompound("speech"));

@@ -3,7 +3,7 @@ package com.myhunterxh.hatsu.techniques;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModCapabilities;
 import com.myhunterxh.common.registry.ModEffects;
-import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.entity.Boss;
 import com.myhunterxh.entity.SmokeSoldierEntity;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
@@ -212,7 +212,7 @@ public final class MaestroHatsu {
                 // Nunca más del 40 % de la que cabe en ti.
                 INenCapability tc = t.getData(ModCapabilities.NEN);
                 if (tc.isNenUnlocked()) {
-                    float share = t instanceof NenMentor mentor && mentor.isBoss() ? 0.1F : 0.4F;
+                    float share = Boss.is(t) ? 0.1F : 0.4F;
                     float drained = Math.min(tc.getCurrentAura() * share, cap.getMaxAura() * 0.4F);
                     tc.setCurrentAura(tc.getCurrentAura() - drained);
                     cap.addAura(drained);
@@ -242,7 +242,7 @@ public final class MaestroHatsu {
                 List<LivingEntity> healed = p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(8.0 + pct * 4.0),
                         e -> e.isAlive() && (Aim.friend(p, e) || e instanceof Player && p.getLastHurtMob() != e && p.getLastHurtByMob() != e));
                 for (LivingEntity ally : healed) {
-                    ally.heal(heal);
+                    com.myhunterxh.profession.Professions.heal(p, ally, heal);
                     ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION, regenDur, amp));
                 }
                 HatsuLook.blow(p, id()).all(healed).charge(pct).reach(8.0 + pct * 4.0).send();

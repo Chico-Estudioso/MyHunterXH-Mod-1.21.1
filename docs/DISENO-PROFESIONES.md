@@ -1,6 +1,12 @@
 # Las profesiones: cómo se construyen
 
-🟦 **Pedido por el autor el 2026-12-31**, a partir de la [propuesta](PROPUESTA-PROFESIONES.md). Se construye con las respuestas por defecto de OF1 a OF5. **La trama (OF6) espera su confirmación:** la mía está [al final](#la-trama-por-confirmar), y no hay nada de ella en el juego.
+🟦 **Pedido por el autor el 2026-12-31**, a partir de la [propuesta](PROPUESTA-PROFESIONES.md). Están hechos los grados de las seis y dos profesiones enteras: **Cazarrecompensas** y **Cazador**. Se construye con las respuestas por defecto de OF1 a OF5. Las tramas de las otras cuatro, en [`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md).
+
+Escena por escena: [**El cartel en blanco**](GUION-CARTEL-EN-BLANCO.md), la de Cazarrecompensas, y [**La fase que quitaron**](GUION-LA-FASE-QUE-QUITARON.md), la de Cazador, con sus expedientes.
+
+![El cartel recién cogido, quien lo vio, las tres pistas, señalar, las esposas y qué hacer](img/profesiones.jpg)
+
+*Fotos del juego, sacadas por la CI.*
 
 ## Los grados
 
@@ -21,7 +27,7 @@ Cada una sube con lo suyo, y solo con lo suyo:
 | **Cazador** | Estudiar especies, 1 · una alfa, 3 | Lo que sacas de una presa sale mejor |
 | **Cazarrecompensas** | Un encargo de vencer a alguien, 1 · coger vivo a alguien que se busca, de 2 a 6 | Un 5 % más en lo que pagan los encargos |
 | **Forajido** | Un trabajo de las mafias, 1 · llevarte un cofre con sus dueños delante, 2 · cada diez vencidos con Nen, 1 | Un 3 % más de velocidad, y las mafias te pagan un 5 % más |
-| **Cazador de Tesoros** | Abrir el cofre de un campamento o de un sitio con guardia, 2 | Un 6 % más en esos cofres, y ves brillar los que hay cerca sin abrir |
+| **Cazador de Tesoros** | Abrir el cofre de un campamento o de un sitio con guardia, o el que tengan escondido, 2 | Un 6 % más en esos cofres, y ves brillar los que hay cerca sin abrir |
 | **Médico** | Un encargo de llevar algo, 1 · curar 40 de vida a tu grupo, 1 | Te curas antes, y también a tu grupo si está cerca |
 | **Buscador** | Un encargo de explorar, 1 · llegar por primera vez a un sitio con guardia o a una Caldera, 2 | Ves de noche, y el GPS del Teléfono espera menos |
 
@@ -35,7 +41,11 @@ No es vencer a cinco con otro nombre. Es **encontrar a una persona, saber cuál 
 
 ### 1. El cartel
 
-En el Tablón y en el Ordenador sale una pestaña más, **Buscados**: tres carteles al día. Cada uno dice el apodo, por qué se le busca, lo peligroso que es, de una a cinco calaveras, y lo que pagan vivo y vencido. No dice qué cara tiene: nadie la sabe.
+En el Tablón, en el Ordenador y en Misiones hay un botón más, **Carteles**: tres al día. Cada uno dice el apodo, por qué se le busca, lo peligroso que es, de una a cinco estrellas, y lo que pagan. No dice qué cara tiene: nadie la sabe.
+
+**Los puede coger cualquiera con Nen**, hasta peligro 2. Cada grado de Cazarrecompensas abre uno más, y los puntos son solo para quien lo es.
+
+Con uno entre manos, el cartel **se va dibujando con lo que sabes**: primero la silueta, luego la ropa, lo que lleva en la mano y el color de su aura.
 
 ### 2. El rastro
 
@@ -59,6 +69,7 @@ De los cuatro, **cada uno de los otros tres coincide en dos pistas y falla en un
 
 - Al perder dos tercios de la vida **sale corriendo**. Si se te va, hay que buscarlo otra vez, un poco más allá. Solo lo hace una vez.
 - Con poca vida **queda acorralado** unos segundos. Ahí, las **Esposas de Nen**. Si no llegas, se rehace.
+- **Las esposas** te las dan al llegar a cada parada, si no las llevas.
 - **Un golpe de más no lo mata de primeras:** lo deja acorralado. Si sigues, ya es cosa tuya, y pagan menos de la mitad.
 
 ### 5. Entregarlo, o no
@@ -70,9 +81,22 @@ Con las esposas puestas, habla. Y eliges:
 | **Entregarlo** | Lo que pone el cartel, los puntos y la reputación de la Asociación |
 | **Dejarlo ir** | Ni Jenny ni puntos. Pero te debe una: en el próximo encargo ya empiezas con una pista |
 
-## La trama, por confirmar
+**Lo que cuenta depende de lo que hizo,** y no siempre está claro que haya que entregarlo. De eso va la elección.
 
-🟨 **Idea mía. No hay nada construido, y no se construye hasta que digas que sí.** Un capítulo por grado, con lo que ya se juega arriba. No toca a nadie de la historia principal ni muere nadie.
+### Cómo está hecho
+
+| | Dónde |
+|---|---|
+| Quién es, qué hizo y con quién se le confunde | `bounty/Poster`: todo sale de una semilla, y así la pantalla y el servidor cuentan lo mismo |
+| Qué se puede coger, lo que paga y cómo acaba | `bounty/Bounties` |
+| Por dónde va cada cual | `bounty/BountyState`, con el jugador |
+| Lo que hay en el mundo | `bounty/Pursuit`: aparece al acercarse, se recoge al irse y no se guarda |
+
+Su aura no se le manda a la pantalla de nadie: solo la sabe quien mira con el Gyo. Para probar: `/hxh buscado [peligro]`.
+
+## La trama
+
+🔨 **Confirmada por el autor el 2026-12-31, y ya se juega.** El guion, frase por frase, y cómo está hecha: [`GUION-CARTEL-EN-BLANCO.md`](GUION-CARTEL-EN-BLANCO.md). Un capítulo por grado, con lo que ya se juega arriba. No toca a nadie de la historia principal ni muere nadie.
 
 **Un cartel sin nombre, sin cara y sin delito, que lleva años en el tablón.** Cada año paga más, y quien lo acepta vuelve diciendo que no lo encontró.
 
@@ -84,4 +108,4 @@ Con las esposas puestas, habla. Y eliges:
 | IV | **Quién paga** | Sigues el dinero. El cartel lo paga la misma persona a la que buscan |
 | V | **La pregunta** | Lo encuentras. Quería a alguien que preguntara antes de pegar, para dejarle lo que guarda: la lista de la gente que fue buscada sin haber hecho nada. Tu maestra fue la primera que lo dejó ir. Lo entregas, o rompes el cartel y sigues tú con la lista |
 
-Personajes nuevos: **quien te enseña** y **quien está en el cartel**. Sin nombre hasta que los pongas tú.
+**Lo que deja,** según cómo se acabe: un cuarto cartel cada día, o la lista, con la que se ve quién no ha hecho nada y dejarlo ir se paga igual. Ninguna de las dos pega más fuerte.

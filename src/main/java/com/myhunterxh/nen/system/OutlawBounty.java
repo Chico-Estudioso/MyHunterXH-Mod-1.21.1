@@ -15,18 +15,13 @@ import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * "Recompensa por su cabeza" del Forajido (Outlaw). Es un valor volatil (calor) que sube
- * cuando el Forajido mata (jugadores valen mucho, aldeanos medio, hostiles poco) y decae
- * lentamente con el tiempo. Mientras hay recompensa, el Forajido recibe daño y velocidad
- * extra escalados; si <b>otro jugador</b> lo abate, reclama toda la recompensa como Jenny
- * y la del Forajido se reinicia.
- *
- * <p>Es independiente del prestigio del rol ({@link RoleAttributes}): la recompensa sube y
- * baja en cada partida, el prestigio es permanente. Ambos modificadores coexisten.</p>
+ * La recompensa por la cabeza de un Forajido: sube cuando vence a alguien y se enfría sola. Mientras la hay, corre más; y si otro jugador lo abate, se la
+ * queda entera en Jenny. No tiene que ver con sus grados, que son de {@link com.myhunterxh.profession.Professions} y no bajan.
  */
 public final class OutlawBounty {
 
-    private static final ResourceLocation DAMAGE_ID = MyHunterXH.id("outlaw_bounty_damage");
+    /** Antes también pegaba más: se le quita a quien lo tuviera puesto. */
+    private static final ResourceLocation OLD_DAMAGE = MyHunterXH.id("outlaw_bounty_damage");
     private static final ResourceLocation SPEED_ID  = MyHunterXH.id("outlaw_bounty_speed");
 
     private OutlawBounty() {}
@@ -84,17 +79,14 @@ public final class OutlawBounty {
         if (!isWanted(cap)) return;
         NenConfig c = NenConfig.COMMON;
         int bounty = cap.getOutlawBounty();
-        double dmg = Math.min(c.outlawBountyDamageMax.get(), bounty * c.outlawBountyDamagePerPoint.get());
         double spd = Math.min(c.outlawBountySpeedMax.get(), bounty * c.outlawBountySpeedPerPoint.get());
-        addModifier(entity, Attributes.ATTACK_DAMAGE, DAMAGE_ID, dmg,
-                AttributeModifier.Operation.ADD_VALUE);
         addModifier(entity, Attributes.MOVEMENT_SPEED, SPEED_ID, spd,
                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
     }
 
     /** Quita los modificadores de recompensa (cambio de rol, claim, respawn, logout). */
     public static void clear(LivingEntity entity) {
-        removeModifier(entity, Attributes.ATTACK_DAMAGE, DAMAGE_ID);
+        removeModifier(entity, Attributes.ATTACK_DAMAGE, OLD_DAMAGE);
         removeModifier(entity, Attributes.MOVEMENT_SPEED, SPEED_ID);
     }
 

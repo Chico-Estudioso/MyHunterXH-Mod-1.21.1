@@ -65,6 +65,11 @@ public final class ModEntities {
             () -> EntityType.Builder.<com.myhunterxh.entity.AuraCrystalEntity>of(com.myhunterxh.entity.AuraCrystalEntity::new, MobCategory.MISC).sized(2.0F, 2.0F).fireImmune().noSave().clientTrackingRange(10)
                     .updateInterval(Integer.MAX_VALUE).build(entityKey("aura_crystal")));
 
+    /** El cuerpo de una Calamidad. No se guarda ni se toca: lo pone y lo recoge {@code expedition/BreathEncounter}. */
+    public static final Supplier<EntityType<com.myhunterxh.entity.CalamityEntity>> CALAMITY = ENTITIES.register("calamity",
+            () -> EntityType.Builder.<com.myhunterxh.entity.CalamityEntity>of(com.myhunterxh.entity.CalamityEntity::new, MobCategory.MISC).sized(0.1F, 0.1F).fireImmune().noSave().noSummon()
+                    .clientTrackingRange(10).updateInterval(20).build(entityKey("calamity")));
+
     /** Alguien del clan de un jugador. No se guarda: lo pone {@code company.Townsfolk} cuando hay quien lo vea. */
     public static final Supplier<EntityType<com.myhunterxh.entity.ClanMemberEntity>> CLAN_MEMBER =
             ENTITIES.register("clan_member",
@@ -107,6 +112,19 @@ public final class ModEntities {
                 if (kind == com.myhunterxh.hunt.alpha.AlphaKind.ROACH) builder.fireImmune();
                 return builder.sized(kind.width, kind.height).clientTrackingRange(10).build(entityKey(kind.id));
             }));
+        }
+        return out;
+    }
+
+    /** Los enemigos enormes. No se guardan: los pone y los recoge su combate. */
+    public static final Map<com.myhunterxh.giant.GiantKind, Supplier<EntityType<com.myhunterxh.giant.GiantEntity>>> GIANTS = giants();
+
+    private static Map<com.myhunterxh.giant.GiantKind, Supplier<EntityType<com.myhunterxh.giant.GiantEntity>>> giants() {
+        Map<com.myhunterxh.giant.GiantKind, Supplier<EntityType<com.myhunterxh.giant.GiantEntity>>> out = new java.util.EnumMap<>(com.myhunterxh.giant.GiantKind.class);
+        for (com.myhunterxh.giant.GiantKind kind : com.myhunterxh.giant.GiantKind.values()) {
+            out.put(kind, ENTITIES.register(kind.id, () -> EntityType.Builder.<com.myhunterxh.giant.GiantEntity>of(
+                            (type, level) -> new com.myhunterxh.giant.GiantEntity(kind, type, level), MobCategory.MISC)
+                    .sized(kind.width, kind.height).fireImmune().noSave().clientTrackingRange(10).build(entityKey(kind.id))));
         }
         return out;
     }

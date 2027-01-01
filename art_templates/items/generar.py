@@ -278,6 +278,28 @@ def press_blueprint(i):
 
 
 @icon(halo=(196, 160, 255))
+def nen_cuffs(i):
+    steel, lit = (150, 158, 178), (178, 120, 255)
+    # Dos argollas y la cadena entre ellas, con el sello que no deja salir el aura.
+    i.arc(9.6, 11, 6.4, 3.4, steel, bevel=1.5).arc(22.4, 21, 6.4, 3.4, steel, bevel=1.5)
+    i.arc(9.6, 11, 6.4, .9, lit, bevel=0).arc(22.4, 21, 6.4, .9, lit, bevel=0)
+    for x, y in ((14.2, 14.6), (16, 16), (17.8, 17.4)): i.ell(x, y, 1.9, dark(steel, .15), 1.5, bevel=.6)
+    for x, y in ((5.2, 6.2), (26.8, 25.8)): i.rect(x - 2.3, y - 2.3, x + 2.3, y + 2.3, dark(steel, .3), 1, bevel=.9).ell(x, y, .9, lit, 1.1, bevel=0)
+
+
+@icon()
+def scented_rag(i):
+    cloth = (178, 142, 96)
+    # Un jirón de camisa atado por el medio, con las puntas deshilachadas, y el olor subiendo.
+    i.poly([(3, 12), (9, 10), (15.4, 15.6), (13, 20.4), (7, 24.6), (2.4, 21.4), (5, 17.6)], cloth, bevel=1.5)
+    i.poly([(16.6, 15.6), (23, 11.4), (29.4, 14), (27.4, 18.6), (30, 23), (24, 26), (18.6, 20.4)], dark(cloth, .1), bevel=1.5)
+    i.poly([(13, 20), (16, 18.6), (19.4, 20), (21.6, 28), (17.4, 26.6), (14.6, 30.4), (11, 27)], dark(cloth, .22), bevel=1.3)
+    for a, b in (((6, 13.4), (11.4, 17.2)), ((6.4, 20.6), (11, 18.6)), ((21, 15.4), (26, 15.6)), ((21.4, 19.6), (25.4, 22.4)), ((16, 22), (15.4, 27))): i.line([a, b], .9, dark(cloth, .4), bevel=0)
+    i.ell(16, 17.6, 3.8, light(cloth, .16), 3.4, bevel=1.3).line([(14.2, 15.8), (17.8, 19.4)], .9, dark(cloth, .4), bevel=0)
+    for x, h in ((10.4, 2.6), (16.4, .8), (22.4, 3.2)): i.line([(x, h + 7.4), (x + 1.7, h + 5), (x, h + 2.6), (x + 1.7, h)], 1.4, (150, 214, 132), bevel=0)
+
+
+@icon(halo=(196, 160, 255))
 def nen_bandages(i):
     cloth = (238, 230, 214)
     i.poly([(13, 22.4), (21, 24.6), (27, 23), (30, 25.4), (29, 29.4), (23, 29.2), (15, 29.8), (9, 27)], cloth, bevel=1.2)

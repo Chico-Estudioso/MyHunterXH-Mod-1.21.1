@@ -1,0 +1,30 @@
+package com.myhunterxh.plot;
+
+import com.myhunterxh.MyHunterXH;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+
+import java.util.Arrays;
+import java.util.Locale;
+
+/** Quien sale en las tramas de las profesiones. Su dibujo sale de {@code art_templates/plots/generar.py}; quién es cada cual, en el guion de su trama. */
+public enum Cast {
+    VESNA, ELIO, BRUNA, TEO, ALDANA, MENSAJERO, TINTA, IMPRESOR,
+    /** Los de los expedientes del Cazador ({@link com.myhunterxh.dossier.Rogue}), y quien sabe algo de ellos. */
+    PELL, OSCOS, HAZE, BRUNO, BLAS, BENITO, ROEN, MERK, TESTIGO, MATON,
+    /** «La fase que quitaron», la de Cazador, y los siete de su foto. */
+    ABEL, NADIR, RUTH, KASIMIR, LIA, ODILE, DALIA, OSVALDO, ABEL_JOVEN, VESNA_JOVEN, HUGO, INES,
+    /** El expediente que deja al acabar. */
+    SEGUNDA;
+
+    /** Con lo que se pide para dibujarlo: su criatura y, detrás, quién es. */
+    public static final String ACTOR = "personaje#";
+
+    public String id() { return name().toLowerCase(Locale.ROOT); }
+    public String actor() { return ACTOR + id(); }
+    public Component label() { return Component.translatable("plot.myhunterxh.cast." + id()); }
+    public ResourceLocation texture() { return MyHunterXH.id("textures/entity/personaje/" + id() + ".png"); }
+
+    /** Quien sea; si no existe, el primero. */
+    public static Cast byId(String id) { return Arrays.stream(values()).filter(c -> c.id().equals(id)).findFirst().orElse(VESNA); }
+}

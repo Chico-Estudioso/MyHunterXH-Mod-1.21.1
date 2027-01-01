@@ -377,9 +377,9 @@ public final class Expedition {
     }
 
     /** Un cartel corto: el siguiente no tarda. */
-    static void flash(ServerPlayer p, Component title, Component line) { title(p, title, line, 2, 18, 4); }
+    public static void flash(ServerPlayer p, Component title, Component line) { title(p, title, line, 2, 18, 4); }
 
-    static void title(ServerPlayer p, Component title, Component line) { title(p, title, line, 10, 60, 20); }
+    public static void title(ServerPlayer p, Component title, Component line) { title(p, title, line, 10, 60, 20); }
 
     private static void title(ServerPlayer p, Component title, Component line, int in, int stay, int out) {
         p.connection.send(new ClientboundSetTitlesAnimationPacket(in, stay, out));

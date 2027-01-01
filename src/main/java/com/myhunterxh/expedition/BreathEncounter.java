@@ -7,6 +7,9 @@ import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.dimension.continent.ContinentSite;
 import com.myhunterxh.dimension.continent.LairPlan;
 import com.myhunterxh.dimension.continent.Realm;
+import com.myhunterxh.entity.CalamityEntity;
+import com.myhunterxh.entity.CalamityForm;
+import com.myhunterxh.entity.CalamityForm.Move;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -29,6 +32,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,6 +40,7 @@ import java.util.List;
 /**
  * El Aliento de una Calamidad. No hay enemigo: se aguanta de pie, dentro del círculo de su guarida, hasta que vuelve a dormirse.
  * Cada una pide su técnica y castiga a su manera; las zonas del suelo son exactamente las que hacen daño ({@link CueArea}).
+ * Las que ya tienen cuerpo se ven en el foso ({@link CalamityEntity}): acompañan cada aviso, y ni pegan ni reciben.
  */
 public final class BreathEncounter extends StoryEncounter {
 
@@ -50,6 +55,8 @@ public final class BreathEncounter extends StoryEncounter {
     private static final double STILL = 0.4;
     /** La nana: ticks que se ve cada técnica, los que hay para devolverla y lo que dura una estrofa sin contar la serie. */
     private static final int SHOW = 22, REPLY = 56, VERSE = 290;
+    /** Lo que se adelanta a cada nota para cantarla justo cuando se ve. */
+    private static final int SING = 8;
 
     private record Strike(CueArea area, int made, int at, float share, ParticleOptions dust) {}
 
@@ -82,6 +89,10 @@ public final class BreathEncounter extends StoryEncounter {
     // La estrofa de Nana: por dónde va, y la serie que está enseñando o esperando.
     private int verse;
     private Chant chant;
+    /** Ella. Aquí se manda todo; ella solo hace el gesto. */
+    @Nullable private CalamityEntity body;
+    /** Ya ha gritado a mitad de camino. */
+    private boolean roared;
     private int chantAt;
     private int shown;
 
@@ -130,6 +141,8 @@ public final class BreathEncounter extends StoryEncounter {
         }
         Expedition.title(p, name().copy().withColor(0xFFB35C), Component.translatable(awake ? "expedition.myhunterxh.awake.tag" : key() + ".tag"));
         sound(p, "block.end_portal_frame.fill", 2.0F, 0.5F);
+        body = CalamityEntity.rise(level, CalamityForm.of(realm), middle, awake, p);
+        roared = awake; // la que ya estaba despierta grita nada más salir
         scene(p, opening(), () -> {
             began = ticks();
             StoryDialogue.play(p, List.of());
@@ -158,11 +171,15 @@ public final class BreathEncounter extends StoryEncounter {
     }
 
     @Override
-    protected void cleanup() { ground.restore(); }
+    protected void cleanup() {
+        ground.restore();
+        if (body != null) body.flee(); // si se ha ganado, onWin la deja dormirse en su sitio
+    }
 
     @Override
     protected void onWin(ServerPlayer p) {
         INenCapability cap = NenCapabilityProvider.get(p);
+        if (body != null) body.sleep();
         if (awake) {
             PacketDistributor.sendToPlayer(p, BossCuePacket.CLEAR);
             burst(ParticleTypes.END_ROD, 160, 5);
@@ -210,6 +227,7 @@ public final class BreathEncounter extends StoryEncounter {
 
     @Override
     protected void tick(ServerPlayer p) {
+        if (body != null) body.keep();
         if (fallen && !stand(p)) return;
         if (began < 0) return;
         int t = ticks() - began;
@@ -227,6 +245,10 @@ public final class BreathEncounter extends StoryEncounter {
         gas(p);
         reveal(p);
         boolean late = awake || t > goal / 2;
+        if (late && !roared && isPause(t)) {
+            roared = true;
+            if (body != null) body.roar();
+        }
         switch (realm) {
             case TIERRA_ROJA -> brion(p, t, late);
             case DUNAS -> hellbell(p, t, late);
@@ -237,6 +259,20 @@ public final class BreathEncounter extends StoryEncounter {
             case TIERRA_VIVA -> nana(p, late);
             default -> zobae(p, t, late);
         }
+    }
+
+    /** Un rato sin nada a la vista: para que el grito de mitad de camino no le pise un aviso. */
+    private boolean isPause(int t) {
+        return switch (realm) {
+            case TIERRA_ROJA -> t % 200 == 136;
+            case DUNAS -> t % 240 == 206;
+            case FRAGUAS -> t % 220 == 65;
+            case TIERRA_VIVA -> chant == null && verse % VERSE == 234;
+            case MAR_COLGANTE -> t % 260 == 246;
+            case GRIETA -> t % 36 == 34 && (t % 220 < 80 || t % 220 > 170);
+            case SELVA -> t % 300 == 296;
+            default -> t % 100 == 96;
+        };
     }
 
     /** Ha caído. Zobae lo levanta unas cuantas veces; los demás lo echan. */
@@ -264,6 +300,7 @@ public final class BreathEncounter extends StoryEncounter {
     /** Raíces bajo los pies, radios de púas y la sed: sin Ren, bebe. */
     private void brion(ServerPlayer p, int t, boolean late) {
         if (t % 44 == 10) {
+            act(Move.BLOW, 26);
             mark(p, under(p, 2.4), 26, 0.5F, ParticleTypes.CRIMSON_SPORE);
             for (int i = 0; i < (late ? 5 : 3); i++) mark(p, somewhere(2.4), 30, 0.5F, ParticleTypes.CRIMSON_SPORE);
         }
@@ -275,7 +312,10 @@ public final class BreathEncounter extends StoryEncounter {
     private void hellbell(ServerPlayer p, int t, boolean late) {
         int c = t % 240;
         if (c == 10 || late && c == 75) rings(p, c == 75);
-        if (c == 60) mark(p, under(p, 2.6), 24, 0.5F, ParticleTypes.SCULK_SOUL);
+        if (c == 60) {
+            act(Move.BLOW, 24);
+            mark(p, under(p, 2.6), 24, 0.5F, ParticleTypes.SCULK_SOUL);
+        }
         if (c == 150) ask(p, answer, 54, true);
         if (c == 150 || c == 168 || c == 186) sound(p, "block.bell.use", 3.0F, 0.5F);
     }
@@ -287,11 +327,13 @@ public final class BreathEncounter extends StoryEncounter {
             pockets.clear();
             for (int i = 0; i < (late ? 2 : 3); i++) pockets.add(somewhere(2.7));
             gasAt = ticks() + 74;
+            act(Move.SWEEP, 74);
             seenPockets = false;
             sound(p, "block.fire.extinguish", 1.2F, 0.5F);
             p.displayClientMessage(Component.translatable("expedition.myhunterxh.gas", answer.label(NenCapabilityProvider.get(p))), true);
         }
         if (c >= 205 && t % 30 == 0) {
+            act(Move.BLOW, 26);
             mark(p, under(p, 2.4), 26, 0.5F, ParticleTypes.SPORE_BLOSSOM_AIR);
             if (late) mark(p, somewhere(2.8), 26, 0.5F, ParticleTypes.SPORE_BLOSSOM_AIR);
         }
@@ -306,7 +348,9 @@ public final class BreathEncounter extends StoryEncounter {
         if (t % 100 == 0) PacketDistributor.sendToPlayer(p, new BossCuePacket(maw, 100, 0xFFB85CFF, true));
         if (t % 12 == 0 && maw.contains(p.position())) hurt(p, 0.3F);
         if (t % 3 == 0) level.sendParticles(ParticleTypes.PORTAL, middle.x, middle.y + 1, middle.z, 10, 2.4, 0.8, 2.4, 0.3);
+        if (t % 220 == 30) act(Move.SWEEP, 26); // tira todo el rato; esto es solo que se le vea
         if (t % 36 == 8) {
+            act(Move.BLOW, 26);
             mark(p, under(p, 2.3), 26, 0.5F, ParticleTypes.WITCH);
             if (late) mark(p, somewhere(2.6), 26, 0.5F, ParticleTypes.WITCH);
         }
@@ -326,6 +370,7 @@ public final class BreathEncounter extends StoryEncounter {
             case 0 -> spokes(p, late ? 6 : 4, ParticleTypes.WHITE_ASH);
             case 1 -> rings(p, random.nextBoolean());
             default -> {
+                act(Move.BLOW, 24);
                 mark(p, under(p, 2.6), 24, 0.5F, ParticleTypes.WHITE_ASH);
                 for (int i = 0; i < (late ? 6 : 4); i++) mark(p, somewhere(2.6), 28, 0.5F, ParticleTypes.WHITE_ASH);
             }
@@ -337,6 +382,7 @@ public final class BreathEncounter extends StoryEncounter {
     /** Tres martillazos seguidos, chorros de metal y, cada poco, la postura tiznada: hay que cambiarla antes de que baje. */
     private void tizne(ServerPlayer p, int t, boolean late) {
         int c = t % 110;
+        if (c == 8) act(Move.BLOW, 28); // los tres van en el mismo gesto
         if (c == 8 || c == 22 || c == 36) {
             mark(p, under(p, c == 36 ? 3.4 : 2.4), 28, 0.5F, ParticleTypes.LAVA);
             if (late) mark(p, somewhere(2.6), 30, 0.5F, ParticleTypes.LAVA);
@@ -354,11 +400,13 @@ public final class BreathEncounter extends StoryEncounter {
     private void numa(ServerPlayer p, int t, boolean late) {
         int c = t % 260;
         if (c % 52 == 8 && c != 112) { // la que caería a la vez que la mirada no sale
+            act(Move.BLOW, 38);
             reflect(p, under(p, 2.6), 38, 0.5F);
             for (int i = 0; i < (late ? 3 : 1); i++) reflect(p, somewhere(2.6), 42, 0.5F);
         }
         if (c == 30) ask(p, Districts.Answer.EN, 54, false);
         if (c == 120) {
+            act(Move.SWEEP, 50);
             float yaw = (float) Math.toDegrees(Math.atan2(-(p.getX() - middle.x), p.getZ() - middle.z));
             reflect(p, CueArea.cone(middle, yaw, LairPlan.CLEAR + 1, late ? 110 : 90), 50, 0.7F); // más ancha o más rápida, desde el borde no da tiempo a salir
             sound(p, "block.conduit.ambient", 2.0F, 0.6F);
@@ -375,6 +423,7 @@ public final class BreathEncounter extends StoryEncounter {
         int c = verse++ % VERSE;
         if (c == 24 || c == 104 || c == 184) ask(p, Districts.Answer.PULSE, 48, true);
         if (c == 0 || c == 78 || c == 158) {
+            act(Move.BLOW, 22);
             mark(p, under(p, 2.4), 22, 0.5F, ParticleTypes.NOTE);
             for (int i = 0; i < (late ? 4 : 2); i++) mark(p, somewhere(2.6), 24, 0.5F, ParticleTypes.NOTE);
         }
@@ -390,9 +439,11 @@ public final class BreathEncounter extends StoryEncounter {
         Chant.ease(cap);
         int t = ticks() - chantAt;
         if (shown <= chant.size()) {
+            if (t % SHOW == SHOW - SING && shown < chant.size()) act(Move.NOTE, SING);
             if (t % SHOW != 0) return;
             if (shown < chant.size()) chant.show(p, shown);
             else {
+                act(Move.LISTEN, 0);
                 chant.begin(cap);
                 chantAt = ticks();
                 Expedition.flash(p, Component.translatable("expedition.myhunterxh.call.you").withColor(0xFFFFFF), Component.translatable("expedition.myhunterxh.call.same"));
@@ -409,10 +460,12 @@ public final class BreathEncounter extends StoryEncounter {
             case DONE -> {
                 chant.echo(p);
                 chant = null;
+                if (body != null) body.rest();
                 right(p);
             }
             case WRONG -> {
                 chant = null;
+                if (body != null) body.rest();
                 wrong(p, Component.translatable("expedition.myhunterxh.call.lost"));
             }
             default -> { }
@@ -467,7 +520,14 @@ public final class BreathEncounter extends StoryEncounter {
         return true;
     }
 
+    /** Su cuerpo, o null si aún no ha salido. */
+    @Nullable
+    public CalamityEntity body() { return body; }
+
     // ── Herramientas ──────────────────────────────────────────────────────────
+
+    /** Que haga ese gesto, y que el golpe le caiga dentro de {@code lead} ticks. */
+    private void act(Move move, int lead) { if (body != null) body.act(move, lead); }
 
     /** Avisa de una zona que recibirá un golpe dentro de {@code delay} ticks. */
     private void mark(ServerPlayer p, CueArea area, int delay, float share, ParticleOptions dust) {
@@ -501,12 +561,14 @@ public final class BreathEncounter extends StoryEncounter {
     }
 
     private void spokes(ServerPlayer p, int count, ParticleOptions dust) {
+        act(Move.SWEEP, 34);
         float turn = random.nextFloat() * 360;
         for (int i = 0; i < count; i++) mark(p, CueArea.line(middle, turn + i * 360.0F / count, LairPlan.CLEAR + 1, 2.4), 34, 0.7F, dust);
     }
 
     /** Cuatro anillos seguidos: hay que cruzar al hueco que deja el anterior. */
     private void rings(ServerPlayer p, boolean inwards) {
+        act(Move.SWEEP, 26);
         for (int i = 0; i < 4; i++) {
             int k = inwards ? 3 - i : i;
             mark(p, CueArea.ring(middle, k * 3.6, k * 3.6 + 2.8), 26 + i * 10, 0.55F, ParticleTypes.SCULK_SOUL);
@@ -516,6 +578,7 @@ public final class BreathEncounter extends StoryEncounter {
 
     /** Pide una técnica: hay que tenerla puesta cuando se acabe el tiempo. {@code quiet}, además, sin moverse. */
     private void ask(ServerPlayer p, Districts.Answer what, int window, boolean quiet) {
+        if (body != null) act(body.form().ask(what), window);
         asked = what;
         askedAt = ticks() + window;
         still = quiet;

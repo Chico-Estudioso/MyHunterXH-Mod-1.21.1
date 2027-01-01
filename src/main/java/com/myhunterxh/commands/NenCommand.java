@@ -23,6 +23,7 @@ import com.myhunterxh.nen.system.StarTrials;
 import com.myhunterxh.story.underworld.UnderworldChapter;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -116,6 +117,13 @@ public final class NenCommand {
                         .then(Commands.argument("hondura", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 1000))
                                 .executes(ctx -> nameless(ctx.getSource(), "ir",
                                         "" + com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "hondura")))))
+                // /hxh gigante <cuál>  → sale del suelo delante de ti y empieza su combate
+                .then(Commands.literal("gigante")
+                        .requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("cual", StringArgumentType.word())
+                                .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                        java.util.Arrays.stream(com.myhunterxh.giant.GiantKind.values()).map(k -> k.id), b))
+                                .executes(ctx -> giant(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
                 // /hxh renacer  → el renacer sin pasar por el Palacio; /hxh renacer restaurar → deshace el último
                 .then(Commands.literal("renacer")
                         .requires(s -> s.hasPermission(2))
@@ -166,6 +174,28 @@ public final class NenCommand {
                         .then(Commands.argument("cual", StringArgumentType.word())
                                 .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(HappeningKind.values()).map(k -> k.id), b))
                                 .executes(ctx -> happening(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
+                // /hxh buscado [peligro]  → un cartel ya cogido, con todo a unos pasos
+                .then(Commands.literal("buscado")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> wanted(ctx.getSource(), 1))
+                        .then(Commands.argument("peligro", IntegerArgumentType.integer(1, com.myhunterxh.bounty.Poster.TOP))
+                                .executes(ctx -> wanted(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "peligro")))))
+                // /hxh expediente <quién> [cebo]  → ese expediente, con todo a unos pasos; con cebo, viene ya
+                .then(Commands.literal("expediente")
+                        .requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("quien", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.dossier.Rogue.values()).map(com.myhunterxh.dossier.Rogue::id), b))
+                                .executes(ctx -> dossier(ctx.getSource(), StringArgumentType.getString(ctx, "quien"), false))
+                                .then(Commands.literal("cebo").executes(ctx -> dossier(ctx.getSource(), StringArgumentType.getString(ctx, "quien"), true)))))
+                // /hxh trama [capítulo] [cartel|fase]  → ese capítulo de la trama de tu profesión, o de esa, sin mirar el grado y con todo a unos pasos
+                .then(Commands.literal("trama")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> plot(ctx.getSource(), 1, null))
+                        .then(Commands.argument("capitulo", IntegerArgumentType.integer(1, com.myhunterxh.plot.Plot.CHAPTERS))
+                                .executes(ctx -> plot(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "capitulo"), null))
+                                .then(Commands.argument("cual", StringArgumentType.word())
+                                        .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.plot.Plot.values()).map(com.myhunterxh.plot.Plot::id), b))
+                                        .executes(ctx -> plot(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "capitulo"), StringArgumentType.getString(ctx, "cual"))))))
                 // /hxh escuadron <tamaño>|fuera  → un campamento ahí delante; fuera → recoge los que haya cerca
                 .then(Commands.literal("escuadron")
                         .requires(s -> s.hasPermission(2))
@@ -391,6 +421,40 @@ public final class NenCommand {
         return 1;
     }
 
+    private static int wanted(CommandSourceStack source, int danger) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            source.sendFailure(Component.translatable("cmd.myhunterxh.players_only"));
+            return 0;
+        }
+        com.myhunterxh.bounty.Bounties.summon(player, danger);
+        return 1;
+    }
+
+    private static int dossier(CommandSourceStack source, String id, boolean now) {
+        ServerPlayer player = source.getPlayer();
+        com.myhunterxh.dossier.Rogue who = com.myhunterxh.dossier.Rogue.byId(id);
+        if (player == null || who == null) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "cmd.myhunterxh.dossier.unknown", id));
+            return 0;
+        }
+        com.myhunterxh.dossier.Dossiers.begin(player, who, true);
+        if (now) com.myhunterxh.dossier.Dossiers.lure(player);
+        return 1;
+    }
+    private static int plot(CommandSourceStack source, int chapter, @org.jetbrains.annotations.Nullable String which) {
+        ServerPlayer player = source.getPlayer();
+        com.myhunterxh.plot.Plot told = java.util.Arrays.stream(com.myhunterxh.plot.Plot.values()).filter(k -> k.id().equals(which)).findFirst().orElse(null);
+        if (player == null || which != null && told == null) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "cmd.myhunterxh.plot.unknown", which));
+            return 0;
+        }
+        com.myhunterxh.plot.Plots.jump(player, told, chapter);
+        com.myhunterxh.plot.Plot plot = com.myhunterxh.plot.Plot.of(NenCapabilityProvider.get(player));
+        source.sendSuccess(() -> Component.translatable("cmd.myhunterxh.plot", plot.title(), chapter), false);
+        return 1;
+    }
+
     private static int squad(CommandSourceStack source, @org.jetbrains.annotations.Nullable String size) {
         ServerPlayer player = source.getPlayer();
         com.myhunterxh.squad.SquadKind kind = size == null ? null : com.myhunterxh.squad.SquadKind.byId(size);
@@ -532,6 +596,19 @@ public final class NenCommand {
         boolean there = com.myhunterxh.coliseum.ColiseumTravel.bring(player);
         source.sendSuccess(() -> Component.translatable(there ? "coliseum.myhunterxh.name" : "coliseum.myhunterxh.not_yet"), false);
         return 1;
+    }
+
+    private static int giant(CommandSourceStack source, String id) {
+        ServerPlayer player = source.getPlayer();
+        var kind = com.myhunterxh.giant.GiantKind.byId(id);
+        if (player == null || kind == null) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "giant.myhunterxh.unknown", id));
+            return 0;
+        }
+        var ahead = net.minecraft.world.phys.Vec3.directionFromRotation(0, player.getYRot()).scale(9);
+        Component why = com.myhunterxh.giant.GiantFight.start(player, kind, player.blockPosition().offset((int) Math.round(ahead.x), 0, (int) Math.round(ahead.z)));
+        if (why != null) source.sendFailure(why);
+        return why == null ? 1 : 0;
     }
 
     private static int clash(CommandSourceStack source) {

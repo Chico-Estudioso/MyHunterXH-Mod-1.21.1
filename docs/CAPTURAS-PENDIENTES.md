@@ -379,14 +379,30 @@ Trabajo `cliente (guaridas)`. Se hacen solas: `python art_templates/hatsus/nube.
 
 | Foto | Está bien si… | Estado |
 |---|---|---|
-| `objetos-ojos-1` … `-8` | Hay uno en cada mano, se leen de frente y ninguno tapa la mira | ⬜ |
+| `objetos-ojos-1` … `-9` | Hay uno en cada mano, se leen de frente y ninguno tapa la mira. En la última, uno solo. En las Esposas de Nen se ven las dos argollas y los eslabones | ⬜ |
 | `objetos-fuera` | El jugador lleva dos, cogidos por donde toca | ⬜ |
-| `objetos-otros` | Ocho soportes con dos cada uno. Ninguno flota lejos de la mano | ⬜ |
-| `objetos-marcos` | Los dieciséis en la pared, de frente, sin meterse en ella | ⬜ |
+| `objetos-otros` | Nueve soportes con dos cada uno, menos el último. Ninguno flota lejos de la mano. Las Esposas cuelgan de los dedos | ⬜ |
+| `objetos-marcos` | Los diecisiete en la pared, de frente, sin meterse en ella | ⬜ |
 | `objetos-suelo` | Tirados en el suelo, enteros y sin hundirse | ⬜ |
 | `objetos-inventario` | Aquí **no** hay modelos: los dibujos planos de siempre | ⬜ |
 
 Las pantallas, el agua y lo demás que se mueve no se nota en una foto: lo mira el autor (T327).
+
+## Las Calamidades en su combate
+
+Trabajo `cliente (calamidades)`. Se hacen solas: `python art_templates/hatsus/nube.py <rama> calamidades calamidad-hellbell`. En vez de `hellbell`, cualquiera de las otras siete. Cada golpe sale dos veces: `-ojos`, desde quien
+aguanta, y `-fuera`.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `calamidad-*-sale` | Sale del foso, o de la campana, sin nada raro alrededor | 👁️ |
+| `calamidad-*-ojos` | Se ve qué está haciendo, y las marcas del suelo no quedan tapadas | 👁️ |
+| `calamidad-*-fuera` | Está pegando justo cuando cae la marca. El altar se ve | 👁️ |
+| `calamidad-*-mitad` | Se nota que es otra cosa que un golpe | 👁️ |
+| `calamidad-*-duerme` | Recogida, y el suelo de vuelta | 👁️ |
+| `calamidad-ai-*-ojos` | Se ven los huecos del gas: ningún Ai se mete en el círculo | 👁️ |
+| `calamidad-numa-sale` | El charco se abre y ella se descuelga de él. No atraviesa el altar | 👁️ |
+| `calamidad-*-despierta`, `-despierta-ojos` | Va teñida de su color, y se distingue de la normal | 👁️ |
 
 ## Lo que ha salido mal
 

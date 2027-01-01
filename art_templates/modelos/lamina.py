@@ -48,8 +48,8 @@ def main(name):
     folder = REPO / "build/modelos" / f"{name}_lamina"
     color = tuple(int(conf["color"][i:i + 2], 16) for i in (0, 2, 4))
     views = [Image.open(folder / f"vista_{i}.png").convert("RGBA") for i in range(4)]
-    rows = conf["animaciones"]
-    sheet = Image.new("RGBA", (W, 64 + 2 * (VH + 34) + len(rows) * (FH + 34)), BACK + (255,))
+    rows, poses = conf["animaciones"], [Image.open(f).convert("RGBA") for f in sorted(folder.glob("postura_*.png"))]
+    sheet = Image.new("RGBA", (W, 64 + (4 if poses else 2) * (VH + 34) + len(rows) * (FH + 34)), BACK + (255,))
     draw = ImageDraw.Draw(sheet)
     draw.text((20, 14), conf["titulo"], font=font(28, True), fill=INK)
     draw.text((W - 20, 24), "Dibujo de Blockbench, no es una foto del juego", font=font(18), fill=SOFT, anchor="ra")
@@ -59,18 +59,25 @@ def main(name):
         draw.rectangle((0, y, W, y + 34), fill=BAND)
         draw.text((20, y + 5), text, font=font(18), fill=INK)
 
-    band("Delante, lado, detrás y tres cuartos" + (", junto a un jugador" if not name.endswith("_fusion") else ""))
+    band(conf.get("vistas_texto", "Delante, lado, detrás y tres cuartos") + (", junto a un jugador" if not name.endswith("_fusion") else ""))
     for i, v in enumerate(views):
         sheet.alpha_composite(v, (i * 480, y + 34))
     y += VH + 34
-    band("Con el color de su aura, como la tiñe el juego, y en silueta")
-    for i, v in enumerate([tint(views[3], color), tint(views[1], color), shadow(views[1]), shadow(views[3])]):
+    own = conf.get("propio")  # va a color: no lo tiñe nadie
+    band("Y en silueta" if own else "Con el color de su aura, como la tiñe el juego, y en silueta")
+    for i, v in enumerate([shadow(views[k]) for k in (0, 1, 2, 3)] if own else [tint(views[3], color), tint(views[1], color), shadow(views[1]), shadow(views[3])]):
         sheet.alpha_composite(v, (i * 480, y + 34))
     y += VH + 34
+    for text, images in ((conf["posturas"]["texto"], poses), ("Las mismas, en silueta", [shadow(p) for p in poses])) if poses else ():
+        band(text)
+        for i, v in enumerate(images):
+            sheet.alpha_composite(v, (i * v.width, y + 34))
+        y += VH + 34
     for k, row in enumerate(rows):
         band(row["texto"])
-        for i, f in enumerate(sorted(folder.glob(f"anim_{k:02d}_*.png"))[:8]):
-            sheet.alpha_composite(Image.open(f).convert("RGBA"), (i * FW, y + 34))
+        wide = conf.get("ancho", FW)
+        for i, f in enumerate(sorted(folder.glob(f"anim_{k:02d}_*.png"))[:W // wide]):
+            sheet.alpha_composite(Image.open(f).convert("RGBA"), (i * wide, y + 34))
         y += FH + 34
     save(sheet, name)
 
@@ -98,11 +105,16 @@ def templates():
 def save(sheet, name):
     folder = REPO / ("build/modelos" if (HERE / "plantillas" / f"{name}.js").exists() else "docs/img")
     out = folder / f"modelo-{name.replace('_', '-')}.png"
-    sheet.convert("RGB").quantize(200, Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(out, optimize=True)
-    size = out.stat().st_size
+    # Con tan pocos colores, uno que salga en poco sitio (las piernas del muñeco) acababa siendo el del fondo: por eso se afinan después de elegirlos.
+    # Si pasa de 1 MB, con menos tonos: un modelo con mucho pelo o mucha venda no cabe con los 256.
+    for tones in (256, 160, 112):
+        sheet.convert("RGB").quantize(tones, Image.Quantize.MAXCOVERAGE, kmeans=4, dither=Image.Dither.NONE).save(out, optimize=True)
+        size = out.stat().st_size
+        if size <= 1_000_000:
+            break
     print(f"{out.relative_to(REPO)}: {sheet.width}x{sheet.height}, {size // 1024} KB")
     if size > 1_000_000:
-        raise SystemExit("Pasa de 1 MB: quitar fotogramas o tonos")
+        raise SystemExit("Pasa de 1 MB hasta con 112 tonos: quitar fotogramas")
 
 
 for arg in sys.argv[1:]:

@@ -4,6 +4,7 @@ import com.myhunterxh.network.OpenStoryChoicePacket;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.List;
@@ -48,6 +49,11 @@ public final class StoryChoices {
      */
     public static void ask(ServerPlayer p, String entity, String speaker, String text, List<Option> options,
                            BiConsumer<ServerPlayer, String> onPick, Runnable onClose) {
+        ask(p, entity, Component.literal(speaker), Component.literal(text), options, onPick, onClose);
+    }
+
+    public static void ask(ServerPlayer p, String entity, Component speaker, Component text, List<Option> options,
+                           BiConsumer<ServerPlayer, String> onPick, @Nullable Runnable onClose) {
         int ticket = ++tickets;
         PENDING.put(p.getUUID(), new Pending(ticket, List.copyOf(options), onPick, onClose));
         PacketDistributor.sendToPlayer(p, new OpenStoryChoicePacket(ticket, entity, speaker, text,

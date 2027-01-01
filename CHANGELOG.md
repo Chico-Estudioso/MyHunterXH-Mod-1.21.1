@@ -11,6 +11,10 @@ implementación definido en el mega-prompt del Sistema de Nen.
 | **0.7.0** | 1.21.1 | El mod pasa a la 1.21.1. Desde el apartado 0.88.0 |
 | **0.7.1** | 1.21.1 | El In y el Gyo. Desde el apartado 0.90.0 |
 
+## [Guía] — 2026-12-31 — Ampliar el mod (#350)
+
+- [`AMPLIAR-EL-MOD.md`](docs/AMPLIAR-EL-MOD.md): qué se toca para añadir un Hatsu, un uso de Shu, un gesto, una carta o un sonido, con plantillas para copiar y una orden que dice qué falta.
+
 ## [CI] — 2026-12-31 — Selección de pruebas (#349)
 
 - GitHub Actions comprueba la tabla de pruebas y ejecuta la batería completa para cambios mixtos, de red, de registros y de guardado.
@@ -21,7 +25,95 @@ implementación definido en el mega-prompt del Sistema de Nen.
 - **Razas y piezas** con volumen. Las cinco razas no humanas y las sesenta piezas tienen detalles de Blockbench. Puedes ajustar la altura de los ojos de tu skin en el creador y en el carnet.
 - Bestias de Nen. Tirada independiente con la ficha habitual, nueve compañeras sin repetir, colección con Ctrl + O y seguimiento en el Teléfono, peticiones al meditar y prueba de vínculo. El afecto y la elección se conservan al renacer. Las transformaciones quedan para otra entrega.
 
-Los sesenta y ocho Hatsus y las nueve bestias ya tienen su aspecto. Quedan las personas y las Calamidades del Continente.
+Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
+
+## [0.129.0] — En preparación — Los siete jefes, con su cuerpo (#354)
+
+**Todavía no se ven en el juego.**
+
+- **Uvogin**, el primero: el doble de ancho que nadie, con su melena, sus pieles y la araña en la espalda. Cada uno de sus seis ataques tiene su propio gesto, y también sabe estar tranquilo, sentarse y hablar.
+- **Meruem:** delgado y de tu altura, con su casco, las mangas moradas y la cola con aguijón. Casi no se mueve hasta que pega. Barre con la cola girando en el aire, y en el Gungi coge una pieza con dos dedos y la planta en el suelo.
+- **Neferpitou:** orejas de gato, pelo blanco lleno de rizos, la chaqueta azul de botones y una cola que va a su aire. Salta desde el suelo, a cuatro patas, después de menear la cadera, y barre con la cola girando. En la última fase se mueve a tirones, como colgado de unos hilos.
+- **Pouf:** camisa de volantes, media melena rubia, antenas y unas alas de mariposa que, plegadas, parecen una capa negra. Se abren enteras cuando va a soltar el polen, desde el aire, y las sacude para lanzarte las escamas. Todo lo hace como en un teatro.
+- **Razor:** espaldas enormes, pelo morado de punta y los ojos cerrados, siempre sonriendo: solo los abre cuando va a pegar. Lleva el balón bailando en la palma. Saca de verdad, con salto y remate en lo más alto; en el doble saque lleva otro balón en la zurda, y en la lluvia los lanza al cielo uno detrás de otro.
+- **Hisoka:** el pelo como una llama, la estrella y la lágrima, y una carta que no para de bailarle entre los dedos. Se tapa la sonrisa con la baraja antes de lanzarla, estira la goma entre las manos y te apunta con el dedo. Y te engaña: enseña una mano y trabaja con la otra, a su espalda. Cuando se sienta, hace un castillo de naipes.
+- **Illumi:** el pelo negro hasta los muslos y unos ojos en los que no hay nadie. Está quieto como un muñeco, y de pronto ladea la cabeza. Los botones de su chaleco son agujas: se los arranca, los cruza delante de la cara y abre los brazos. A los hombres aguja los levanta con unos hilos que no se ven, y cuando sale a tu espalda da una vuelta entera con el pelo volando.
+- **Pouf y Meruem** enseñan ya la palma de la mano hacia arriba donde tocaba: les salía al revés.
+
+## [0.128.0] — En preparación — Las Esposas de Nen, en la mano (#355)
+
+- Las **Esposas de Nen** son ya un modelo en 3D: dos argollas de metal oscuro, con el aura violeta dándoles la vuelta por dentro, y dos eslabones. Una va en tus dedos y la otra cuelga. En el inventario no cambia nada.
+
+## [0.127.0] — 2026-12-31 — La fase que quitaron
+
+- **Cazador tiene su propia historia,** en cinco capítulos. Al elegir la profesión llama Abel Corso, que conoce a todas las bestias por su nombre y no le dice a nadie dónde vive.
+- **Mirar antes de pegar:** con qué ataca, de qué pata cojea y cuánto descansa. Lo que hayas visto se nota en la pelea.
+- **Tres Cazadores sin Tarjeta,** que cuentan lo mismo: no los atacó, los esperó. Hay que encontrar desde dónde.
+- **Una noche te toca a ti.** Alguien te busca por el aura, por lo que corres y por tu olor. Zetsu, andar despacio y tres trapos para engañarlo.
+- **Dos finales,** y uno de ellos se gana sin levantar la mano. Tu número se queda en la Tarjeta para siempre.
+- **Expedientes:** siete personas a las que se les gana de una sola manera. Tres pistas te dicen cuál; luego pones un cebo donde quieras, preparas el sitio y viene. Con más profesión, más expedientes.
+- **«¿Qué me falta?»** en la comparación de la Tarjeta, contra cada rival: la espada, la armadura, los puntos sin gastar o el nivel, de lo que más ayuda a lo que menos. Solo sale si lo pides.
+- El veredicto de la comparación cuenta el arma que llevas en la barra. Antes, con la Tarjeta en la mano, te comparaba a puño limpio.
+- Kolumflower y PilarDeath entran en el Bestiario al pelear con ellos, y la Tarjeta dice para qué nivel son.
+- La brújula ya no se queda señalando el fuego después de entregar a quien buscabas.
+- Al cazar, Quiebra Montañas, Tormenta de Golpeos y Varita del Choque cuentan como golpes, y no como aura.
+
+## [0.126.0] — En preparación — Quienes te hacen renacer (#352)
+
+Su combate, que se prueba con `/hxh gigante`, ya sale con los cuerpos acabados. **Los gestos nuevos todavía no se ven**: esperan a la escena de la historia.
+
+- **Kolumflower**, la flor del primer renacer, sabe dormir en el trono, despertarse, cogerte con un brazo, tragarte y quedarse agotada con el centro a la vista. También hay una raíz que sale debajo de ti.
+- **PilarDeath**, el del segundo, está acabado. Dormido es un pilar blanco y nada más; al despertar se abre en dos hojas y dentro hay alguien vendado, cosido a la piedra. Cada postura que te pide se reconoce por los brazos y por dónde le brilla la luz.
+- Cuándo pega cada gesto y cuánto sitio pide cada uno: `docs/blockbench/RENACER.md`.
+
+## [0.125.0] — En preparación — Las Calamidades
+
+Las ocho se ven ya mientras aguantas su Aliento. Las cinco que vienen de la serie son como allí; las otras tres, nuestras. Salen cuando se hunde la tarima, te miran, y cada golpe suyo cae a la vez que su marca. **El combate es el mismo**: ni pegan más, ni se les puede dar.
+
+- **Hellbell** es la serpiente de dos colas. Cuelga de la campana de su guarida y toca la del cuello con las agujas de las colas. En el tañido da tres toques y se queda escuchando.
+- **Brion** es un cuerpo de persona con una bola de pelusa por cabeza, plantado sobre raíces. No pega él: baja la mano, tira, y el suelo obedece. La bola solo se abre cuando te pide Ren.
+- **Tizne** es un mandil, una careta y un martillo, y nadie dentro. Tres martillazos, y cuando te tizna levanta la careta y te pone la palma delante.
+- **Nana** es una cuna que se mece, dos manos enormes y una boca sin cara. En el latido se lleva un dedo a los labios; cuando te toca repetir, se pone la mano detrás de la oreja.
+- **Numa** cuelga boca abajo de un charco que se abre en el aire, con un ojo solo. Cuando pide En lo cierra, porque no está donde la ves; cuando pide Zetsu lo pasea como un faro.
+- **Zobae** está sentada en el suelo, con el pelo tapándole la cara, y se muerde el brazo. La postura que te pide la hace ella antes.
+- **Pap** es un montón de pelo con una rendija llena de ojos y los suyos atados con hilos. Pega con los bigotes, tira de ti y, cuando pide Ken, abraza.
+- **Ai** son ocho bultos negros en corro a tu alrededor. Cogen aire, se hinchan y se sueltan: del gas solo asoman los ojos.
+- A mitad de camino gritan, y al acabar se duermen y el suelo se las traga. Si las despiertas con su Aliento, salen teñidas del color que te vas a llevar.
+- Con `visuals_3d` apagado, el combate se queda como estaba.
+- Los modelos pueden llevar color propio. Hasta ahora iban en grises y los teñía el aura.
+- Dos cuerpos hechos por el camino, **Kolumflower** y **PilarDeath**, quedan guardados para ser jefes algún día.
+
+## [0.124.0] — En preparación — Un cuello que daba vueltas
+
+- En la forma híbrida de la Hidra, los cuellos ya no dan una vuelta entera de golpe. Tampoco los brazos del Kraken al unirse contigo.
+- `giros.py` mira que ningún modelo tenga giros así.
+
+Preparado y sin enganchar todavía: las piernas del jugador en el aire (cinco comunes y doce propias de los Hatsus de Maestro) y un golpe por tipo de arma cuando lleva Shu (#351).
+
+## [0.125.0] — 2026-12-31 — El cartel en blanco
+
+- **Cazarrecompensas tiene su propia historia,** en cinco capítulos, uno por grado. Al elegir la profesión suena el Teléfono: te espera Vesna Toll, que lleva veinte años encontrando gente.
+- **El primer cartel lo escoge ella,** y no te deja señalar a nadie hasta que sepas las tres cosas.
+- **Un cartel sin nombre, sin cara y sin delito,** que paga más que los otros tres juntos y que nadie quiere volver a coger.
+- **Pillar una mentira:** tres personas que volvieron con las manos vacías. Cada una te cuenta tres cosas y una es falsa. Se saca pensando, o mirando su aura con el Gyo.
+- **Seguir a alguien sin que te vea.** Ni muy cerca ni muy lejos, y quieto cuando se pare. En Zetsu te puedes arrimar más.
+- **Defender una lista** de quien quiere quemarla, con alguien peleando a tu lado.
+- **Dos finales, y ninguno es el bueno.** Cada uno te deja una cosa distinta para siempre.
+- **Tu trama sale en Misiones,** con lo que toca ahora y un botón para la brújula, y en la pantalla de profesiones se lee de qué va.
+
+## [0.124.0] — 2026-12-31 — Las profesiones, y a quien se busca
+
+- **Las seis profesiones tienen cinco grados.** Cada una sube solo con lo suyo: el Cazador estudiando presas, el Médico curando a su grupo, el Buscador llegando a sitios nuevos… Al elegir ya tienes el primero.
+- **La pantalla de profesiones es nueva:** qué hace subir a cada una, qué da y cuánto te falta.
+- **Ninguna pega más fuerte.** El Cazador y el Forajido cambian su daño de más por otras cosas: piezas de caza mejores, y velocidad y mejores tratos con las mafias.
+- **Una por vida.** Al renacer puedes cambiar, y los grados de la otra se quedan guardados.
+- **Carteles de «Se busca»,** en el Tablón de Misiones, en el Ordenador y en Misiones. Tres al día, para cualquiera con Nen; los más peligrosos, para Cazarrecompensas.
+- **Hay que encontrar a esa persona.** Alguien la vio, durmió en algún sitio y ahora está junto a un fuego, con otras tres que se le parecen. Con tres pistas (la ropa, lo que lleva en la mano y el color de su aura) se sabe quién es.
+- **Señala bien y la coges por sorpresa.** Si te equivocas, se levanta entre el humo y te espera. Y sin aura, por la espalda y con las esposas en la mano, no hace falta pelear.
+- **Se la coge viva.** Sale corriendo una vez, se queda sin fuerzas, y ahí le pones las **Esposas de Nen**. Si se te va la mano, pagan menos.
+- **Entregarla o dejarla ir.** Todas tienen algo que contar. Si la dejas marchar no cobras, pero te deberá una.
+- **Kolumflower y PilarDeath ya pelean.** Diez y veinte bloques de alto, clavados en su sitio, y con los ataques que ya tenían animados. Todavía no salen en la historia: se prueban con `/hxh gigante kolumflower` y `/hxh gigante pilardeath`.
+- **A Kolumflower se le gana dejándole beber de más:** cuando se abre, ponte en Ren. **A PilarDeath, copiándole la postura** con la que te mira.
 
 ## [0.123.0] — 2026-12-31 — Todas tus misiones, en un solo sitio
 
@@ -54,7 +146,7 @@ Los sesenta y ocho Hatsus y las nueve bestias ya tienen su aspecto. Quedan las p
 - **Se aparta solo** cuando alguien habla, cuando lees a un rival o cuando vas en grupo. En los ajustes se cambia de lado o se quita.
 - **La Solicitud del Examen**, un objeto nuevo que recibes al empezar. Con clic derecho: tus primeras misiones, la brújula hacia el Examinador y qué te espera en el Examen. Si la pierdes, papel y una pluma. Al aprobar se la queda el Examinador.
 - **Las nueve primeras misiones,** del Examinador a tus primeras estrellas, con lo que hay que hacer y por qué. Después siguen en el Teléfono, en la pestaña **Misiones**, que sustituye a la de Contratos y lleva dentro el contrato que tengas.
-- **Cómo de preparado vas.** La Solicitud y el Examinador miran tu armadura, tu arma, tu escudo y tu comida, y te dicen si vas listo, justo o verde, y qué te falta. Con hierro, además, escudo y tres manzanas doradas; con diamante no hacen falta. A un autómata, que no come, le pide hierro para repararse.
+- **Cómo de preparado vas.** La Solicitud y el Examinador miran tu armadura, tu arma, tu escudo y tu comida, y te dicen si vas listo, justo o verde, y qué te falta. Con hierro, además, escudo y tres manzanas doradas; con diamante no hacen falta. A un autómata, que no come, le pide hierro para repararse y armadura de diamante: con la de hierro aprueba una de cada dos veces.
 - **La arena del Examen es más suave.** Estaba pensada para hierro y con hierro no se aprobaba. Ahora hay diez segundos de descanso entre oleadas en vez de tres, un rival menos en cada una, y los de la última pegan 4,3 en vez de 5,5. Con cuero se sigue suspendiendo.
 - **El Examinador ya no te mete en el Examen con un clic.** Antes te enseña las cuatro pruebas y tú dices cuándo.
 - **Suspender no quita nada:** no mueres ni pierdes objetos, y ahora el juego lo dice antes de entrar.

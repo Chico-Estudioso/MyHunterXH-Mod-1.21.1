@@ -17,7 +17,6 @@ import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.story.StoryEncounters;
 import com.myhunterxh.story.Tutorial;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -106,9 +105,7 @@ public final class FoeGrowth {
 
     // ── En el mundo ───────────────────────────────────────────────────────────
 
-    private static String id(LivingEntity foe) {
-        return BuiltInRegistries.ENTITY_TYPE.getKey(foe.getType()).getPath();
-    }
+    private static String id(WorldNpcEntity foe) { return foe.kind(); }
 
     private static boolean onIsland(WorldNpcEntity foe) {
         return IslandFoes.onIsland(foe.level()) && IslandFoes.isFoe(id(foe));

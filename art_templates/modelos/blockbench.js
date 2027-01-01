@@ -61,9 +61,11 @@
         for (const bone in a.bones) {
             if (!groups[bone]) throw Error('No hay hueso ' + bone + ' en ' + name);
             const animator = anim.getBoneAnimator(groups[bone]);
-            for (const channel in a.bones[bone]) for (const [t, v, curve] of a.bones[bone][channel]) {
-                const smooth = curve === 'smooth';
-                const kf = animator.addKeyframe({ channel, time: t, interpolation: smooth ? 'catmullrom' : 'linear', data_points: [{ x: String(v[0]), y: String(v[1]), z: String(v[2]) }] });
+            for (const channel in a.bones[bone]) for (const [i, [t, v, curve]] of a.bones[bone][channel].entries()) {
+                const track = a.bones[bone][channel], point = p => ({ x: String(p[0]), y: String(p[1]), z: String(p[2]) });
+                if (i && track[i - 1][0] === t) continue; // dos momentos a la misma hora son uno con dos valores: el de llegada y el de salida
+                const smooth = curve === 'smooth', twin = track[i + 1] && track[i + 1][0] === t;
+                const kf = animator.addKeyframe({ channel, time: t, interpolation: smooth ? 'catmullrom' : 'linear', data_points: twin ? [point(v), point(track[i + 1][1])] : [point(v)] });
                 if (channel === 'scale') kf.uniform = false;
                 if (curve && !smooth && curve !== 'linear') kf.easing = curve;
             }
@@ -76,11 +78,11 @@
     // hatsu/, sin animaciones, y al juego solo cuando en hatsus.json pone que están aprobados.
     T.save = id => {
         T.open(id);
-        // Una plantilla no va al juego: su .bbmodel, a plantillas/, y lo demás a build/, para que comprobar.js lo mire.
+        // Una plantilla no va al juego: su .bbmodel, a plantillas/, y lo demás a build/, para que comprobar.js lo mire. Tampoco un modelo guardado para más adelante.
         const base = fs.existsSync(REPO + 'art_templates/modelos/plantillas/' + id + '.js');
         const kinds = JSON.parse(fs.readFileSync(REPO + 'art_templates/modelos/tipos.json', 'utf8')), dir = (kinds.tipos[kinds.modelos[id]] || {}).carpeta || 'entity', hatsu = dir === 'hatsu';
         // Un modelo puede ser de varios Hatsus: lo dice "modelo" en hatsus.json.
-        const all = hatsu ? Object.entries(JSON.parse(fs.readFileSync(REPO + 'art_templates/hatsus/hatsus.json', 'utf8')).hatsus) : [], wait = base || hatsu && !all.some(([k, v]) => (v.modelo || k) === id && ['aprobado', 'juego'].includes(v.estado));
+        const all = hatsu ? Object.entries(JSON.parse(fs.readFileSync(REPO + 'art_templates/hatsus/hatsus.json', 'utf8')).hatsus) : [], wait = base || kinds.guardados.includes(id) || hatsu && !all.some(([k, v]) => (v.modelo || k) === id && ['aprobado', 'juego'].includes(v.estado));
         const assets = wait ? OUT + 'plantillas/' : REPO + 'src/main/resources/assets/myhunterxh/', bb = REPO + 'art/blockbench/' + (base ? 'plantillas/' : '') + id + '.bbmodel';
         T.undummy();
         T.pose();
@@ -149,9 +151,31 @@
     };
 
     // Una tira de fotogramas repartidos por la animación. Deja un PNG por fotograma: <base>_00.png, _01…
-    T.strip = (base, name, times, turn, tilt, at, size, w, h) => {
-        times.forEach((t, i) => { T.pose(name, t); T.shot(base + '_' + String(i).padStart(2, '0') + '.png', turn, tilt, at, size, w, h); });
+    // hold: [hueso, escala] para que se vea a una persona donde esté ese hueso, como cuando alguien la lleva cogida.
+    T.strip = (base, name, times, turn, tilt, at, size, w, h, hold) => {
+        times.forEach((t, i) => { T.pose(name, t); if (hold) T.carry(...hold); T.shot(base + '_' + String(i).padStart(2, '0') + '.png', turn, tilt, at, size, w, h); });
         return times.length;
+    };
+
+    const empty = dir => { fs.mkdirSync(dir, { recursive: true }); fs.readdirSync(dir).forEach(f => fs.unlinkSync(dir + f)); return dir; };
+    // Mientras se hace: cuatro vistas del cuerpo y, si se dice dónde está, cuatro de la cara. Las junta «mirar.py vistas». pose: [animación, segundo]
+    T.around = (id, at, size, face, pose) => {
+        T.open(id);
+        const dir = empty(OUT + id + '_vistas/'), turns = [0, 40, 90, 180];
+        T.pose(...(pose || []));
+        turns.forEach((turn, i) => T.shot(`${dir}a${i}.png`, turn, 6, at, size, 480, 600));
+        if (face) [0, 40, 90, 160].forEach((turn, i) => T.shot(`${dir}b${i}.png`, turn, 4, face[0], face[1], 480, 480));
+        return dir;
+    };
+    // Un vídeo: cada animación entera a 14 fotogramas por segundo, una detrás de otra. list: ['idle', ['wind_x', 'hit_x'], …]. Lo juntan «mirar.py video» y «mirar.py momentos»
+    T.clip = (list, turn, tilt, at, size, w = 620, h = 560, from = 0) => {
+        const dir = OUT + 'video/', saved = from ? JSON.parse(fs.readFileSync(dir + 'clip.json', 'utf8')).slice(0, from) : (empty(dir), []);
+        for (const name of list.flat()) {
+            const a = Animation.all.find(x => x.name === name), n = Math.max(1, Math.round(a.length * 14));
+            for (let i = 0; i < n; i++) { T.pose(name, i / 14); T.shot(`${dir}${String(saved.length).padStart(4, '0')}.png`, turn, tilt, at, size, w, h); saved.push([name, i / 14]); }
+        }
+        fs.writeFileSync(dir + 'clip.json', JSON.stringify(saved));
+        return saved.length; // lo que hay que pasar en from para seguir
     };
 
     // Todas las fotos de la lámina, según laminas.json. Las junta lamina.py.
@@ -160,15 +184,24 @@
         const all = JSON.parse(fs.readFileSync(REPO + 'art_templates/modelos/laminas.json', 'utf8')), c = { ...all[''], ...all[id] }, dir = OUT + id + '_lamina/';
         fs.mkdirSync(dir, { recursive: true });
         fs.readdirSync(dir).forEach(f => fs.unlinkSync(dir + f)); // rmSync borra más tarde, aquí dentro: se llevaría las nuevas
-        const fused = id.endsWith('_fusion'), views = [[0, 6], [90, 6], [180, 8], [35, 16]];
-        if (fused) T.wear(); else T.dummy(...c.jugador);
+        const fused = id.endsWith('_fusion'), views = c.vistas || [[0, 6], [90, 6], [180, 8], [35, 16]];
+        if (fused) T.wear(); else if (!c.al_lado) T.dummy(...c.jugador);
+        if (c.suelo) T.floor(c.suelo);
         T.pose(c.pose, 0);
-        views.forEach(([turn, tilt], i) => T.shot(dir + 'vista_' + i + '.png', turn, tilt, c.centro, c.alto, 480, 440));
+        views.forEach(([turn, tilt], i) => {
+            const a = turn * Math.PI / 180, right = [-Math.cos(a), 0, -Math.sin(a)], far = c.al_lado || 0; // al_lado: el jugador, siempre a la derecha de la foto y a la misma distancia que él
+            if (far) T.dummy(right[0] * far, right[2] * far, (c.jugador || [])[2]);
+            T.shot(dir + 'vista_' + i + '.png', turn, tilt, c.centro.map((v, j) => v + right[j] * far * 0.36), c.alto, 480, 440);
+        });
         if (!fused) T.undummy();
+        if (c.suelo) T.floor(c.suelo);
+        const poses = c.posturas ? c.posturas.momentos : []; // momentos sueltos en grande, que lamina.py repite en silueta
+        poses.forEach(([name, t], i) => { T.pose(name, t); T.shot(dir + 'postura_' + i + '.png', c.posturas.giro || 0, 6, c.centro, c.alto, Math.floor(1920 / poses.length), 440); });
         for (const [k, a] of c.animaciones.entries()) {
             const length = Animation.all.find(x => x.name === a.id).length, n = 8, loop = Animation.all.find(x => x.name === a.id).loop === 'loop';
             const times = a.tiempos || Array.from({ length: n }, (_, i) => length * i / (loop ? n : n - 1));
-            T.strip(dir + 'anim_' + String(k).padStart(2, '0'), a.id, times, a.giro === undefined ? c.giro : a.giro, a.picado === undefined ? 8 : a.picado, a.centro || c.centro, a.alto || c.alto_animacion, 240, 220);
+            T.strip(dir + 'anim_' + String(k).padStart(2, '0'), a.id, times, a.giro === undefined ? c.giro : a.giro, a.picado === undefined ? 8 : a.picado, a.centro || c.centro, a.alto || c.alto_animacion, c.ancho || 240, 220, a.cogido);
+            if (a.cogido) T.undummy(); // ancho: para lo que ocupa mucho a los lados, con menos fotogramas
         }
         T.undummy();
         T.pose();
@@ -192,15 +225,23 @@
         scene.add(g);
     };
     // Al lado, para ver el tamaño.
-    T.dummy = (x, z, scale = 0.9375) => {
+    T.dummy = (x, z, scale = 0.9375, y = 0) => {
         T.undummy();
         light();
         const g = new THREE.Object3D();
         g.name = 'taller_dummy';
         for (const [color, size, at] of BODY) { const o = solid(color, size); o.position.set(...at); g.add(o); }
         g.scale.setScalar(scale);
-        g.position.set(x, 0, z);
+        g.position.set(x, y, z);
         scene.add(g);
+    };
+    // Un trozo de suelo, para lo que sale de debajo. half: lo que mide hacia cada lado.
+    T.floor = half => { let lit = false; scene.traverse(o => { lit = lit || o.name === 'taller_dummy'; }); if (!lit) light(); const o = solid(0x5E7A4A, [half * 2, 48, half * 2]); o.position.set(0, -24, 0); scene.add(o); };
+    // De pie donde esté un hueso en este momento: la persona que alguien lleva cogida.
+    T.carry = (bone, scale) => {
+        scene.updateMatrixWorld(true);
+        const p = new THREE.Vector3().setFromMatrixPosition(Group.all.find(g => g.name === bone).mesh.matrixWorld);
+        T.dummy(p.x, p.z, scale, p.y);
     };
     // Dentro de las piezas de fusión, moviéndose con ellas.
     T.wear = () => {

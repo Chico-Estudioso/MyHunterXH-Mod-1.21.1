@@ -314,16 +314,16 @@ public interface INenCapability {
     void setMissionsCompleted(int n);
     void addMissionsCompleted(int delta);
 
-    // --- Rol de cazador y prestigio (Fase 6) ---
-    /** Rol (trabajo extra) elegido tras el examen. NONE = aun no elegido. */
+    // --- Profesión: qué da y con qué sube, en profession/Professions ---
+    /** La que tiene, o NONE si todavía no ha elegido. */
     com.myhunterxh.nen.HunterRole getHunterRole();
     void setHunterRole(com.myhunterxh.nen.HunterRole role);
 
-    /** Prestigio acumulado en un rol concreto. */
+    /** Los puntos que tiene en una. */
     int getRolePrestige(com.myhunterxh.nen.HunterRole role);
     void setRolePrestige(com.myhunterxh.nen.HunterRole role, int value);
     void addRolePrestige(com.myhunterxh.nen.HunterRole role, int delta);
-    /** Prestigio del rol actualmente activo (0 si NONE). */
+    /** Los puntos en la suya, o 0 si no tiene. */
     int getActiveRolePrestige();
 
     /**
@@ -448,6 +448,9 @@ public interface INenCapability {
 
     /** Lo que lleva hecho para sus pruebas de estrella en esta vida. */
     com.myhunterxh.nen.StarState stars();
+
+    /** Lo que lleva a medias en su profesión. */
+    com.myhunterxh.profession.ProfessionState profession();
 
     /** Su sitio en el Coliseo: si ya ha estado, a dónde vuelve y cuándo puede ir otra vez. */
     com.myhunterxh.coliseum.ColiseumPass coliseum();

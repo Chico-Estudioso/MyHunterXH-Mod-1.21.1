@@ -14,6 +14,8 @@ class Model {
         this.cubes = [];
         this.locators = [];
         this.animations = {};
+        this.detail = 2; // píxeles de textura por píxel de modelo: 2, 32 por bloque. Con 1, 16: para lo que se ve al lado de algo que se dibuja al doble
+        this.paint = null; // a color: { material: ['oscuro', …, 'claro'] } y «glow» para lo que brilla. Sin esto, en grises
     }
 
     bone(name, parent, pivot, rot) {
@@ -35,6 +37,13 @@ class Model {
         return this;
     }
 
+    // Un cubo de un solo color: lo negro del fondo, un ojo pequeño. Todos los del mismo color comparten el mismo trocito de textura, así que no gastan.
+    flat(bone, name, from, size, mat, o = {}) {
+        this.box(bone, name, from, size, mat, o);
+        this.cubes[this.cubes.length - 1].kind = 'flat';
+        return this;
+    }
+
     locator(bone, name, at) { this.locators.push({ bone, name, at }); return this; }
 
     // Copia al lado izquierdo todo lo que empiece por right_ o lleve _right_.
@@ -52,15 +61,25 @@ class Model {
         return this;
     }
 
-    // Reparte la textura por hojas (cuerpo, cabeza, ala…): lo de una misma hoja queda junto.
+    // Reparte la textura por hojas (cuerpo, cabeza, ala…): lo de una misma hoja queda junto. opt.share: n, para lo que se repite mucho (tiras de pelo, dedos): de las
+    // piezas iguales de tamaño y de material solo se pintan n, y las demás van cogiendo una de esas por turno.
     pack(order) {
-        const [W, H] = this.tex, groups = new Map();
+        const [W, H] = this.tex, groups = new Map(), tone = c => [c.mat, c.opt.paint, c.opt.glow, c.opt.shade].join(), patches = new Map(), alike = new Map();
         for (const c of this.cubes) {
+            if (c.opt.share) {
+                const key = [c.kind, c.mat, c.size, c.opt.paint, c.opt.torn, c.opt.flow].join(), same = alike.get(key) || alike.set(key, { done: [], next: 0 }).get(key);
+                if (same.done.length >= c.opt.share) { c.like = same.done[same.next++ % same.done.length]; continue; }
+                same.done.push(c);
+            }
+            if (c.kind === 'flat' && patches.has(tone(c))) continue;
             const key = order.findIndex(re => re.test(c.sheet));
             if (key < 0) throw Error('Sin hoja: ' + c.sheet);
             if (!groups.has(key)) groups.set(key, []);
             const [w, h, d] = c.size;
-            if (c.kind === 'box') {
+            if (c.kind === 'flat') {
+                patches.set(tone(c), c);
+                groups.get(key).push({ c, part: 'flat', w: 2, h: 2 });
+            } else if (c.kind === 'box') {
                 if (![w, h, d].every(Number.isInteger)) throw Error('Medida con decimales: ' + c.name);
                 groups.get(key).push({ c, part: 'box', w: 2 * (w + d), h: h + d });
             } else {
@@ -90,15 +109,17 @@ class Model {
             for (const r of list) {
                 put(r);
                 if (r.part === 'box') r.c.uv = [r.x, r.y];
+                else if (r.part === 'flat') r.c.patch = [r.x, r.y, r.x + 2, r.y + 2];
                 else (r.c.rects = r.c.rects || {})[r.part] = [r.x, r.y, r.w, r.h];
             }
         }
-        for (const c of this.cubes) c.faces = c.kind === 'box' ? boxFaces(c) : plateFaces(c);
+        for (const c of this.cubes) c.faces = c.like ? null : c.kind === 'box' ? boxFaces(c) : c.kind === 'flat' ? Object.fromEntries(['north', 'south', 'east', 'west', 'up', 'down'].map(f => [f, patches.get(tone(c)).patch])) : plateFaces(c);
+        for (const c of this.cubes) if (c.like) { Object.assign(c, { faces: c.like.faces, uv: c.like.uv, like: c.like.name }); }
         return Math.max(...free);
     }
 
     save(file) {
-        fs.writeFileSync(file, JSON.stringify({ id: this.id, tex: this.tex, bones: this.bones, cubes: this.cubes, locators: this.locators, animations: this.animations }));
+        fs.writeFileSync(file, JSON.stringify({ id: this.id, tex: this.tex, bones: this.bones, cubes: this.cubes, locators: this.locators, animations: this.animations, paint: this.paint, detail: this.detail }));
     }
 }
 
