@@ -84,6 +84,13 @@ public record NpcBody(String id, float size, float step, float tall) {
         add("personaje/lazaro", 0.94F, 15.2F, 2.04F);
         add("personaje/ala_huesped", 1, 26.8F, 2.24F);
         add("personaje/ala_mayor", 1, 27.5F, 2.36F);
+        // Las mismas personas en otra versión, hechas sobre su cuerpo: de jóvenes, con la cara al aire y ahora.
+        add("personaje/vesna_joven", 0.98F, 26.8F, 2.13F);
+        add("personaje/abel_joven", 0.94F, 26.8F, 2.09F);
+        add("personaje/hugo_joven", 0.94F, 28.9F, 2.01F);
+        add("personaje/dalia_cara", 1, 21, 2.03F);
+        add("personaje/osvaldo_hoy", 1.01F, 24, 2.35F);
+        add("personaje/osvaldo_gafas", 1.01F, 24, 2.35F);
         // No pisan el suelo: lo suyo es lo que recorren mientras se mecen una vez.
         add("personaje/dalia", 1, 81.2F, 2.83F);
         add("el_primero", 1, 81.2F, 2.65F);

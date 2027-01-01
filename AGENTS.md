@@ -264,6 +264,10 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 91. **Cazadores furtivos** (`squad/Poachers`, [`docs/DISENO-FURTIVOS.md`](docs/DISENO-FURTIVOS.md)): **un tipo de enemigo por papel, no uno por cara**. Una cara es una palabra en la lista de `Poachers` y su `cartel_<nombre>.png`; un papel, su línea en `ModWorldNpcs` y su clase, que hereda de `foe/Poacher` y se apunta en `Knack.of`.
     **Hace una sola cosa, avisa y se puede evitar**: `PoacherTests` la juega con alguien que reacciona a tiempo. **Ninguno pega más que el de siempre de su nivel**, y no se cuenta nada de ellos hasta que lo diga el autor (FU1 a FU3). En las pruebas y las fotos, `id#n` pone la cara. Mirar las líneas `FURTIVO` y `ESCUADRON … de furtivos` y las fotos
     `gente-furtivos*`, `campamento-furtivos-*` y `furtivo-*` de la CI. Para probar: `/hxh furtivos <destacamento|escuadron|compania|jefa>`.
+92. **Lo que pesa cada cosa en una pelea** (`nen/system/Weight`, [`BALANCE.md`](BALANCE.md) §46): orden del autor (2027-01-01) y **regla fija: primero los Hatsus, después los puños con una postura y lo último las armas.** Contra quien domina el Nen, un arma apenas hace nada y de una vez nunca más que un puñetazo; cada golpe que llega devuelve aura.
+    Contra quien no lo usa, y contra los de la calle (`FoeGrowth.isStreet`), un arma hace lo de siempre. Solo cuenta para lo que pega quien juega. Lo que pegue un arma sin ser un golpe de cerca (un corte que vuela, una flecha que salta) va dentro de `Weight.with(arma, …)`; lo que sea un puñetazo dado con otra forma, en `Weight.bare(…)`; lo demás cuenta como Hatsu.
+    **Los números se tocan en la sección `weight`, no en el daño de un Hatsu.** Quien pelee por una persona en una prueba lo hace con `gametest/Hand`, que lanza lo que esa persona podría tener y pega entre medias, y se cierra con `end()`: `fighting`, `aiming` si el rival tiene una regla que descubrir, `measuring` para medir. Las líneas
+    `ENEMIGO`, `ALFA` y `EQUIPO` cuentan espadazos enteros: son vida, no tiempo. Mirar las líneas `PESO` de la CI.
 
 ## Estado del proyecto (traspaso de sesión)
 

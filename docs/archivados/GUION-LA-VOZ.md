@@ -6,7 +6,7 @@ La trama de **Buscador**, escena por escena. El argumento lo confirmó el autor 
 
 | | Quién es | Cómo se le reconoce |
 |---|---|---|
-| **Estrada Eyeclown** | Quien te enseña. Lleva la centralita a la que llama la gente que se ha perdido. Coge siempre al primer tono | El pelo rojo ya con canas, una bufanda blanca y unos auriculares al cuello. Cuando habla contigo mira a otro lado: está escuchando |
+| **Estrada Eyeclown** | Quien te enseña. Lleva la centralita a la que llama la gente que se ha perdido. Coge siempre al primer tono | Trenzas, gafas de sol y una capa roja. Cuando habla contigo mira a otro lado: está escuchando |
 | **La voz** | Alguien que llama desde un sitio que no sale en ningún mapa | No se le ve hasta el final. Lo describe todo muy bien, y nunca dice «yo» |
 | **Nico** | Tu primer perdido. Tiene seis años y no lo está pasando mal | Un cubo en la cabeza. Es un casco |
 | **Elvira Yostar** | Hace doce años que su hija salió a dibujar un mapa | Pone siempre dos platos |
@@ -93,13 +93,13 @@ Cuando ya has encontrado a Nico, de vez en cuando suena el Teléfono: alguien se
 - **Las cenizas.** Todavía queman: quien estuviera aquí se ha ido hace un rato.
 - **Las huellas.** Son de una sola persona. Llega, da vueltas buscando, espera y se va. **No venía a esconderse. Venía a encontrar.**
 - **La piedra.** Once rayas. La primera casi no se ve. La última es de hoy.
-- **La zarza.** Enganchada, una hebra de lana blanca.
+- **La zarza.** Enganchado, un hilo de tela roja.
 
 > **Estrada** *(llama)***:** ¿Había alguien?
 
-| Decirle que no había nadie | Preguntarle por la bufanda |
+| Decirle que no había nadie | Preguntarle por el hilo rojo |
 |---|---|
-| **Estrada:** Ya. *(Suelta el aire.)* Nunca hay nadie | **Estrada:** Es de punto. Se engancha en todo. *(Silencio.)* Una vez al año me dice un sitio. Voy corriendo. Nunca es ahí |
+| **Estrada:** Ya. *(Suelta el aire.)* Nunca hay nadie | **Estrada:** Es larga. Se engancha en todo. *(Silencio.)* Una vez al año me dice un sitio. Voy corriendo. Nunca es ahí |
 
 ---
 

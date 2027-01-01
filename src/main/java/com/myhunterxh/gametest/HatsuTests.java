@@ -41,6 +41,7 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.in.InHandler;
 import com.myhunterxh.nen.system.MobMinds;
+import com.myhunterxh.nen.system.NenAttributes;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.network.ActivateHatsuPacket;
@@ -437,6 +438,7 @@ public final class HatsuTests {
         double[] calm = new double[2];
         TRIALS.put("eight_nodes", new Trial(1, s -> {
             s.p.doTick(); // para que ya no cuente lo que llevara en la mano
+            NenAttributes.update(s.p, s.cap); // y el puño ya lleve su aura
             calm[0] = s.p.getAttributeValue(Attributes.MOVEMENT_SPEED);
             calm[1] = s.p.getAttributeValue(Attributes.ATTACK_DAMAGE);
         }, (s, t) -> {

@@ -5,6 +5,7 @@ import com.myhunterxh.boss.fight.BossBrain;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
 import com.myhunterxh.common.registry.ModWorldNpcs;
+import com.myhunterxh.entity.NpcFeat;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.foe.Habits;
 import com.myhunterxh.foe.Minds;
@@ -506,6 +507,43 @@ public final class TacticTests {
         }.run();
     }
 
+    /** Lo que pide un combate de historia: La Vena se para mientras avisa su carrera. Ni anda ni pega aunque lo tenga al lado, se le puede pegar, y después sigue. */
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = LONG)
+    public static void sheStopsToWarn(GameTestHelper helper) {
+        new Scene(helper, 8, 30) {
+            Vec3 at;
+
+            @Override
+            void play() {
+                if (t == 0) {
+                    open(ModWorldNpcs.CARMESI_VENA.get(), 8);
+                    return;
+                }
+                if (t < 20) return; // que venga corriendo
+                if (t == 20) {
+                    p.setPos(foe.position().add(0, 0, -1.5));
+                    p.setHealth(p.getMaxHealth());
+                    foe.mind().warns(p, NpcFeat.CHARGE);
+                    return;
+                }
+                int into = t - 20;
+                if (into == 4) at = foe.position(); // lo que tarda en frenar
+                if (into < NpcFeat.CHARGE.ticks) {
+                    check(foe.mind().isBusy(), "Deja de avisar a los " + into + " ticks");
+                    check(lost() == 0, "Pega mientras avisa");
+                    if (at != null) check(foe.position().distanceTo(at) < 0.3, "Anda mientras avisa");
+                    return;
+                }
+                if (into == NpcFeat.CHARGE.ticks + 1) check(!foe.mind().isBusy(), "Se queda parada para siempre");
+                check(into < 200, "Después de avisar ya no pelea");
+                if (lost() == 0) return;
+                say("La Vena avisa parada {} ticks, y después vuelve a pegar", NpcFeat.CHARGE.ticks);
+                foe.discard();
+                finish();
+            }
+        }.run();
+    }
+
     // ── El mismo enemigo, antes y ahora ───────────────────────────────────────
 
     /** Quién pelea con él. */
@@ -516,14 +554,14 @@ public final class TacticTests {
         int fights, time;
         double lost;
         final Map<Tactic, Integer> did = new EnumMap<>(Tactic.class);
-        int open;
+        int open, air;
 
         double seconds() { return time / 20.0 / Math.max(1, fights); }
         double share() { return lost / Math.max(1, fights); }
         String line() { return String.format(Locale.ROOT, "%.1f s y %d %%", seconds(), Math.round(100 * share())); }
         double per(Tactic t) { return did.getOrDefault(t, 0) / (double) Math.max(1, fights); }
         String what() {
-            return String.format(Locale.ROOT, "se cubre %.1f veces, golpes fuertes %.1f, se echa encima %.1f, salta %.1f, abierto %.1f", per(Tactic.KEN), per(Tactic.KO), per(Tactic.LUNGE), per(Tactic.STEPS), open / (double) Math.max(1, fights));
+            return String.format(Locale.ROOT, "se cubre %.1f veces, golpes fuertes %.1f, se echa encima %.1f, salta %.1f, abierto %.1f, al aire %.1f", per(Tactic.KEN), per(Tactic.KO), per(Tactic.LUNGE), per(Tactic.STEPS), open / (double) Math.max(1, fights), air / (double) Math.max(1, fights));
         }
     }
 
@@ -546,13 +584,14 @@ public final class TacticTests {
     private record Bout(Rival rival, Who who, boolean now) {}
 
     /**
-     * Una pelea detrás de otra en el mismo llano. Quien solo pega va de frente y da un espadazo cada 14 ticks, llegue o no. Quien mira pega cuando lo tiene a tiro, se
+     * Una pelea detrás de otra en el mismo llano. Los dos pelean a puño y en Ten, que es como pelea de cerca quien no lanza nada. Quien solo pega va de frente y da un puñetazo cada medio segundo, llegue o no. Quien mira pega cuando lo tiene a tiro, se
      * aparta al ver un gesto y no le pega a quien está cubierto, todo con el retraso de una persona. Ninguno lanza nada ni se cura.
      */
     private static final class Lane extends Walker {
-        static final int START = 12, MOST = 2_400, STANDS = 900;
+        static final int START = 12, MOST = 2_400, STANDS = 900, BEAT = 10;
         final Deque<Bout> todo;
         WorldNpcEntity foe;
+        Hand hand;
         Bout bout;
         Tally tally;
         int time, all, last, seen;
@@ -577,6 +616,7 @@ public final class TacticTests {
             }
             tally = bout.rival.of(bout.who, bout.now);
             FoeTests.at(p, bout.rival.hunter);
+            hand = Hand.measuring(p, Hand.Plan.FIST);
             p.removeAllEffects();
             stand(0, 0);
             foe = Objects.requireNonNull(bout.rival.type.spawn(level, BlockPos.containing(mid.add(0, 0, START)), MobSpawnType.COMMAND));
@@ -594,6 +634,7 @@ public final class TacticTests {
         }
 
         private void close() {
+            hand.end();
             foe.discard();
             tally.fights++;
             tally.time += time;
@@ -634,16 +675,17 @@ public final class TacticTests {
                 }
                 case BRUTE -> {
                     if (to.length() > 2.5) p.setPos(p.position().add(to.normalize().scale(0.25)));
-                    if (all % 14 == 0) strike(to.length());
+                    if (all - last >= BEAT) strike();
                 }
                 case LOOKER -> looks(to);
             }
         }
 
-        private void strike(double far) {
+        private void strike() {
             last = all;
+            if (hand.strike(foe)) return;
             p.swing(InteractionHand.MAIN_HAND);
-            if (far <= 3.5) hit(foe, (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE));
+            if (met) tally.air++;
         }
 
         private void looks(Vec3 to) {
@@ -658,7 +700,7 @@ public final class TacticTests {
                 return;
             }
             if (to.length() > 2.5) p.setPos(p.position().add(way.scale(0.25)));
-            if (all - last >= 14 && to.length() <= 3.4) strike(to.length());
+            if (all - last >= BEAT && to.length() <= 3.2) strike();
         }
     }
 

@@ -4,6 +4,7 @@ import com.myhunterxh.boss.fight.CueArea;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.dossier.Ambush;
 import com.myhunterxh.entity.CastEntity;
+import com.myhunterxh.nen.system.Weight;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
@@ -26,7 +27,7 @@ public final class EchoDuel extends Duel {
     public float takes(ServerPlayer p, CastEntity who, DamageSource source, float amount) {
         if (age - last < APART) return amount;
         last = age;
-        owes = amount;
+        owes = Weight.lands(p, who, source, amount); // lo que le has quitado, no lo que le habría quitado esa espada a cualquiera
         in.mark(p, CueArea.circle(p.position(), WIDE), NenConfig.COMMON.dossierEcho.get(), NenConfig.COMMON.dossierEchoShare.get());
         return amount;
     }

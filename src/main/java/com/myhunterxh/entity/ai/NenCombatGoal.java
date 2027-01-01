@@ -28,7 +28,7 @@ import java.util.List;
 
 /**
  * Meta de IA para NPCs con Nen: activa una técnica ofensiva o defensiva según
- * su tipo de Nen cada 4-7 segundos mientras tiene objetivo en combate cercano.
+ * su tipo de Nen cada 8-14 segundos mientras tiene objetivo en combate cercano.
  *
  * Técnicas por tipo:
  *  ENHANCER    – Ko: su golpe pega el doble un rato
@@ -47,10 +47,11 @@ import java.util.List;
 public class NenCombatGoal extends Goal {
 
     private static final double ACTIVATION_RANGE = 10.0;
+    /** En veces que Minecraft le pregunta si quiere usarla, que es un tick sí y otro no. */
     private static final int MIN_COOLDOWN = 80;
     private static final int COOLDOWN_JITTER = 60;
     /** Ticks que pasan de media entre dos técnicas (lo usa la comparación de la Tarjeta). */
-    public static final int AVERAGE_INTERVAL = MIN_COOLDOWN + COOLDOWN_JITTER / 2;
+    public static final int AVERAGE_INTERVAL = 2 * (MIN_COOLDOWN + COOLDOWN_JITTER / 2);
 
     private final PathfinderMob mob;
     private int cooldown = 40; // arranque diferido de 2s

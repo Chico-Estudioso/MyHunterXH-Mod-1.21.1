@@ -15,6 +15,8 @@ import com.myhunterxh.foe.Habits;
 import com.myhunterxh.foe.Reflex;
 import com.myhunterxh.giant.GiantEntity;
 import com.myhunterxh.giant.GiantKind;
+import com.myhunterxh.hatsu.HatsuSheets;
+import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.items.NenImbuedItem;
 import com.myhunterxh.nen.HunterAttribute;
@@ -56,8 +58,8 @@ import java.util.function.Function;
  * Hexágono y veredicto de un rival, sacados de <b>los mismos números con los que pelea</b>: sus atributos de
  * Minecraft, su nivel de Nen y la fórmula de los mentores. No hay valores escritos a mano por enemigo.
  *
- * <p>El veredicto compara cuánto tardarías en matarlo con cuánto tardaría él, los dos con Ten, contando tu arma y
- * tu armadura. No cuenta tus Hatsus ni las curas: es una estimación, y peca de prudente.</p>
+ * <p>El veredicto compara cuánto tardarías en matarlo con cuánto tardaría él, los dos con Ten, contando tu armadura, lo mejor entre tu
+ * arma y tus puños ({@link Weight}) y los Hatsus de tu barra, a ojo. No cuenta que esquives ni que te cures: es una estimación, y peca de prudente.</p>
  */
 public final class RivalSheets {
 
@@ -79,12 +81,13 @@ public final class RivalSheets {
      * @param castTicks ticks entre técnicas (0 = no usa)
      * @param senses    parte de Percepción que no depende de la distancia, 0-100
      * @param common    nivel con el que cuenta para tus reflejos ({@link Reflex}), o -1 si no es de los corrientes
+     * @param street    true si es de la calle: aunque lleve aura no la domina, y un arma le hace lo de siempre
      */
     private record Stats(double health, double maxHealth, double attack, double speed, double follow,
-                         int level, boolean aura, double maxAura, double hatsu, int castTicks, int senses, int common) {
+                         int level, boolean aura, double maxAura, double hatsu, int castTicks, int senses, int common, boolean street) {
 
         /** Como antes de que nadie le tocara. */
-        Stats fresh() { return new Stats(maxHealth, maxHealth, attack, speed, follow, level, aura, maxAura, hatsu, castTicks, senses, common); }
+        Stats fresh() { return new Stats(maxHealth, maxHealth, attack, speed, follow, level, aura, maxAura, hatsu, castTicks, senses, common, street); }
     }
 
     // ── De dónde salen los números ────────────────────────────────────────────
@@ -100,19 +103,19 @@ public final class RivalSheets {
             double strike = attack * cfg.tenOffenseMultiplier.get() * cfg.combatDamageTen.get()
                     * NenProgression.nenDamageScale(cap.getHunterLevel());
             return new Stats(e.getHealth() * m.toughness(), e.getMaxHealth() * m.toughness(), attack, speed, follow,
-                    cap.getHunterLevel(), true, cap.getMaxAura(), strike, BOSS_CAST, rankSenses(m.getMentorRank()), -1);
+                    cap.getHunterLevel(), true, cap.getMaxAura(), strike, BOSS_CAST, rankSenses(m.getMentorRank()), -1, false);
         }
         if (e instanceof NenMentor m) {
             return new Stats(e.getHealth(), e.getMaxHealth(), attack, speed, follow, 0, false, 0,
                     attack * NenConfig.COMMON.mentorHatsuDamageFactor.get(), m.hatsuIntervalTicks(),
-                    rankSenses(m.getMentorRank()), -1);
+                    rankSenses(m.getMentorRank()), -1, false);
         }
         INenCapability cap = NenCapabilityProvider.getOrNull(e);
         boolean nen = cap != null && cap.isNenUnlocked();
         int cast = e instanceof com.myhunterxh.hunt.alpha.AlphaEntity ? ALPHA_MOVE : nen && e instanceof WorldNpcEntity ? NenCombatGoal.AVERAGE_INTERVAL : 0;
         return new Stats(e.getHealth(), e.getMaxHealth(), attack, speed, follow, nen ? cap.getHunterLevel() : 0,
                 nen && (cap.isNenActivated() || e instanceof WorldNpcEntity w && w.knack() instanceof Awakening), nen ? cap.getMaxAura() : 0, 0, cast, nen ? cap.getHunterLevel() : 0,
-                e instanceof WorldNpcEntity npc && FoeGrowth.isCommon(npc) ? FoeGrowth.level(npc) : -1);
+                e instanceof WorldNpcEntity npc && FoeGrowth.isCommon(npc) ? FoeGrowth.level(npc) : -1, FoeGrowth.isStreet(e));
     }
 
     /** Su nivel de Nen, o 0 si no lo usa. */
@@ -132,14 +135,14 @@ public final class RivalSheets {
             return new Stats(s.health(), s.health(), s.attack(), s.speed(), follow, 0, false, 0,
                     s.attack() * NenConfig.COMMON.mentorHatsuDamageFactor.get(),
                     (int) (NenConfig.COMMON.mentorHatsuIntervalTicks.get() * prof.hatsuIntervalMult()),
-                    rankSenses(mentor.rank()), -1);
+                    rankSenses(mentor.rank()), -1, false);
         }
         com.myhunterxh.hunt.alpha.AlphaKind alpha = com.myhunterxh.hunt.alpha.AlphaKind.byId(entry.id());
         if (alpha != null) {
             int level = com.myhunterxh.hunt.alpha.AlphaEntity.levelAgainst(alpha, me.getHunterLevel());
             double hp = com.myhunterxh.hunt.alpha.AlphaEntity.healthAt(alpha, level);
             return new Stats(hp, hp, com.myhunterxh.hunt.alpha.AlphaEntity.attackAt(alpha, level), alpha.speed, follow, level, true,
-                    NenProgression.maxAuraForLevel(level), 0, ALPHA_MOVE, level, -1);
+                    NenProgression.maxAuraForLevel(level), 0, ALPHA_MOVE, level, -1, false);
         }
         ModWorldNpcs.NpcDef def = ModWorldNpcs.npcDef(entry.id());
         FoeGrowth.Grown now = def != null ? FoeGrowth.preview(entry.id(), def, me) : new FoeGrowth.Grown(0, false, 1.0, 1.0);
@@ -148,7 +151,7 @@ public final class RivalSheets {
         double hp = attr(base, Attributes.MAX_HEALTH) * now.health();
         return new Stats(hp, hp, attr(base, Attributes.ATTACK_DAMAGE) * now.attack(), attr(base, Attributes.MOVEMENT_SPEED), follow,
                 level, nen, nen ? NenProgression.maxAuraForLevel(level) : 0, 0,
-                nen ? NenCombatGoal.AVERAGE_INTERVAL : 0, level, FoeGrowth.isCommon(entry.id()) ? now.level() : -1);
+                nen ? NenCombatGoal.AVERAGE_INTERVAL : 0, level, FoeGrowth.isCommon(entry.id()) ? now.level() : -1, FoeGrowth.isCommon(entry.id()) && !def.hasNen());
     }
 
     /** Los mentores no llevan nivel de Nen: su rango hace de nivel (un tercio de 100 por rango). */
@@ -192,22 +195,30 @@ public final class RivalSheets {
     // ── Quien mira ────────────────────────────────────────────────────────────
 
     /** Con qué se cuenta de quien mira. Se cambia una cosa, se vuelven a echar las cuentas y así se sabe qué le falta. */
-    private record Self(INenCapability cap, double health, double weapon, double channel, double armor, double toughness, double guard) {
+    private record Self(INenCapability cap, double health, double bare, double weapon, double channel, boolean coated, int hatsus, double armor, double toughness, double guard) {
 
         static Self of(Player me, INenCapability cap) {
             ItemStack weapon = RivalSheets.weapon(me);
-            double hits = me.getAttributeValue(Attributes.ATTACK_DAMAGE) + (weapon == me.getMainHandItem() ? 0 : gives(weapon, Attributes.ATTACK_DAMAGE));
-            return new Self(cap, me.getMaxHealth() + me.getAbsorptionAmount(), hits, NenImbuedItem.channelingFactor(weapon, me.level().getGameTime()),
+            double bare = me.getAttributeValue(Attributes.ATTACK_DAMAGE) - gives(me.getMainHandItem(), Attributes.ATTACK_DAMAGE) - NenAttributes.fistNow(me);
+            long now = me.level().getGameTime();
+            return new Self(cap, me.getMaxHealth() + me.getAbsorptionAmount(), bare, bare + gives(weapon, Attributes.ATTACK_DAMAGE), NenImbuedItem.channelingFactor(weapon, now),
+                    NenImbuedItem.isImbued(weapon, now), hitting(cap),
                     me.getAttributeValue(Attributes.ARMOR), me.getAttributeValue(Attributes.ARMOR_TOUGHNESS), HunterAttributes.auraDefense(me, cap));
         }
 
-        Self armed(double more, double channel) { return new Self(cap, health, weapon + more, channel, armor, toughness, guard); }
-        Self clad(double more, double tougher) { return new Self(cap, health, weapon, channel, armor + more, toughness + tougher, guard); }
+        /** Los de la barra que hacen daño. Los propios, que no llevan ficha, cuentan. */
+        private static int hitting(INenCapability cap) {
+            return (int) cap.getEquippedHatsus().stream().filter(id -> !id.isEmpty() && cap.hasLearnedHatsu(id) && !(HatsuSheets.get(id) instanceof HatsuSheets.Sheet s && s.isAlone())).count();
+        }
+
+        Self armed(double more, double channel) { return new Self(cap, health, bare, weapon + more, channel, false, hatsus, armor, toughness, guard); }
+        Self clad(double more, double tougher) { return new Self(cap, health, bare, weapon, channel, coated, hatsus, armor + more, toughness + tougher, guard); }
+        Self casting(int many) { return new Self(cap, health, bare, weapon, channel, coated, many, armor, toughness, guard); }
 
         /** Con otro nivel u otros atributos. */
         Self grown(Player me, INenCapability now) {
             double more = NenConfig.COMMON.attrEnduranceHealth.get() * (HunterAttributes.frac(now, HunterAttribute.RESISTENCIA) - HunterAttributes.frac(cap, HunterAttribute.RESISTENCIA));
-            return new Self(now, health + more, weapon, channel, armor, toughness, HunterAttributes.auraDefense(me, now));
+            return new Self(now, health + more, bare, weapon, channel, coated, hatsus, armor, toughness, HunterAttributes.auraDefense(me, now));
         }
     }
 
@@ -216,22 +227,37 @@ public final class RivalSheets {
     /** Segundos en matarlo partido por segundos en que te mata. Menos de 1 = ganas tú. */
     private static double ratio(Self me, Stats foe, float foeDefense) { return toKill(me, foe, foeDefense, true) * Math.max(0.01, danger(me, foe)) / me.health; }
 
-    /** Segundos en matarlo. {@code opens}: tienes el Ko listo para abrir. */
+    /** Hatsus que hacen falta para tener siempre uno listo, y segundos en los que se gasta el aura con la que se llega. */
+    private static final int FULL_BAR = 4;
+    private static final double SPENDING = 30.0;
+
+    /** Segundos en matarlo, con lo mejor que tenga: a puño o con su arma, y el aura en Hatsus o en Ko. {@code opens}: llega con el aura y el Ko listos. */
     private static double toKill(Self me, Stats foe, float foeDefense, boolean opens) {
         NenConfig cfg = NenConfig.COMMON;
         INenCapability cap = me.cap;
-        NenTier myTier = NenTier.fromLevel(cap.getHunterLevel());
-        double tenOut = cfg.tenOffenseMultiplier.get();
-
-        // Lo que le haces tú: golpes normales y un Ko cada vez que se recarga, el primero para abrir.
+        int level = cap.getHunterLevel();
         double foeResist = foe.aura ? NenTier.fromLevel(foe.level).tenResistance() * foeDefense : 0.0;
-        double myMult = tenOut * HunterAttributes.meleeMult(cap)
-                * (foe.aura ? cfg.combatDamageTen.get() : cfg.combatDamageNoNen.get())
-                * NenProgression.nenDamageScale(cap.getHunterLevel()) * (1.0 - foeResist);
-        double ko = Math.max(me.weapon, myTier.koMultiplier() * me.channel) * myMult;
-        double koEvery = Math.max(1.0, cfg.koCooldownTicks.get() / 20.0);
-        double myDps = me.weapon * myMult * cfg.cmpMyHits.get() + ko / koEvery;
-        return Math.max(0.5, (foe.health - (opens ? ko : 0)) / Math.max(0.01, myDps));
+        double aura = cfg.tenOffenseMultiplier.get() * (foe.aura ? cfg.combatDamageTen.get() : cfg.combatDamageNoNen.get()) * NenProgression.nenDamageScale(level) * (1.0 - foeResist);
+        // Un instructor lo domina tanto como quien va a por él.
+        float mastery = foe.street ? 0 : foe.aura || foe.hatsu > 0 ? Weight.mastery(foe.hatsu > 0 ? Math.max(foe.level, level) : foe.level) : 0;
+        double punch = me.bare + Weight.fist(level), fist = punch * Weight.factor(Weight.Kind.FIST, mastery), arm = Weight.lands(me.coated ? Weight.Kind.SHU : Weight.Kind.ARM, me.weapon, punch, mastery);
+        return Math.max(0.5, Math.min(inTime(me, foe, aura, arm, me.channel, cfg.cmpMyHits.get(), cfg.weightAuraArm.get(), opens),
+                inTime(me, foe, aura, fist, 1.0, cfg.weightCardFists.get(), 1.0, opens)));
+    }
+
+    /** Lo mismo, pegando así: {@code hit} por golpe, {@code pace} golpes por segundo y {@code back}, la parte del aura que devuelve cada uno. */
+    private static double inTime(Self me, Stats foe, double aura, double hit, double channel, double pace, double back, boolean opens) {
+        NenConfig cfg = NenConfig.COMMON;
+        INenCapability cap = me.cap;
+        double melee = aura * HunterAttributes.meleeMult(cap), blows = hit * melee * pace;
+        // Con Ko: uno cada vez que se recarga, el primero para abrir.
+        double ko = Math.max(hit, NenTier.fromLevel(cap.getHunterLevel()).koMultiplier() * channel) * melee;
+        double withKo = (foe.health - (opens ? ko : 0)) / Math.max(0.01, blows + ko / Math.max(1.0, cfg.koCooldownTicks.get() / 20.0));
+        // Con Hatsus: el aura que se trae y la que va entrando.
+        double perAura = aura * cfg.weightCardHatsu.get() * HatsuTechnique.auraScale(cap.getMaxAura()) * Math.min(1.0, (double) me.hatsus / FULL_BAR);
+        double pool = opens ? cap.getMaxAura() * perAura : 0, steady = blows + perAura * (cfg.weightAura.get() * back * pace + cap.getMaxAura() / cfg.regenRefillSeconds.get());
+        double quick = foe.health / Math.max(0.01, steady + pool / SPENDING);
+        return Math.min(withKo, quick <= SPENDING ? quick : (foe.health - pool) / Math.max(0.01, steady));
     }
 
     /** Lo que te quita por segundo: golpe con tu Ten y tu armadura; el Hatsu de los mentores es magia y la ignora. */
@@ -312,7 +338,7 @@ public final class RivalSheets {
         return stack.getAttributeModifiers().modifiers().stream().filter(e -> e.attribute().value() == what.value()).mapToDouble(e -> e.modifier().amount()).sum();
     }
 
-    /** Con lo que pega: lo que tiene en la mano o, si es la Tarjeta u otra cosa que no pega, lo mejor de su barra. */
+    /** El arma con la que pega: lo que tiene en la mano o, si es la Tarjeta u otra cosa que no pega, lo mejor de su barra. */
     private static ItemStack weapon(Player me) {
         ItemStack best = me.getMainHandItem();
         if (gives(best, Attributes.ATTACK_DAMAGE) > 0) return best;
@@ -320,9 +346,10 @@ public final class RivalSheets {
         return best;
     }
 
-    /** Lo que se puede cambiar, de una en una: la espada, la armadura, los puntos sin gastar o el nivel. */
+    /** Lo que se puede cambiar, de una en una: los Hatsus de la barra, la espada, la armadura, los puntos sin gastar o el nivel. */
     private static List<Step> steps(Player me, Self now) {
         List<Step> out = new ArrayList<>();
+        if (now.hatsus < FULL_BAR) out.add(new Step(need("hatsus", FULL_BAR), now.casting(FULL_BAR), false));
         double blade = gives(weapon(me), Attributes.ATTACK_DAMAGE);
         BLADES.stream().map(Item::getDefaultInstance).filter(s -> gives(s, Attributes.ATTACK_DAMAGE) > blade).findFirst().ifPresent(s -> out.add(new Step(s.getHoverName(),
                 now.armed(gives(s, Attributes.ATTACK_DAMAGE) - blade, NenImbuedItem.channelingFactor(s, me.level().getGameTime())), false)));

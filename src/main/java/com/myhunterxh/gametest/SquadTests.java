@@ -31,7 +31,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
@@ -441,11 +440,12 @@ public final class SquadTests {
 
     // ── Medirlo ───────────────────────────────────────────────────────────────
 
-    /** Una pelea de verdad: va a por el más cercano y pega como quien sabe, sin esquivar, sin Hatsus y sin curarse. */
+    /** Una pelea de verdad: va a por el más cercano con los Hatsus que puede tener a ese nivel y los puños, sin esquivar y sin curarse. */
     private static final class Fight {
         final Field f;
         final int hunter;
         final String who;
+        Hand hand;
         Verdict verdict = Verdict.HUYE;
         double lost, ratio;
         int time, people;
@@ -467,6 +467,7 @@ public final class SquadTests {
                 ratio = RivalSheets.groupRatio(f.p, f.camp.standing(), false);
                 people = f.camp.standing().size();
                 f.show();
+                hand = Hand.fighting(f.p);
             }
             time++;
             f.p.doTick();
@@ -477,18 +478,18 @@ public final class SquadTests {
             WorldNpcEntity next = f.camp.standing().stream().min(Comparator.comparingDouble(f.p::distanceToSqr)).orElse(null);
             if (next == null || f.camp.isWon()) {
                 done = true;
+                hand.end();
                 return;
             }
             Vec3 to = next.position().subtract(f.p.position()).multiply(1, 0, 1);
             if (to.length() > 2.5) f.p.setPos(f.p.position().add(to.normalize().scale(0.25)));
-            if (time % 14 != 0 || to.length() > 3.5) return;
-            next.invulnerableTime = 0;
-            next.hurt(f.p.damageSources().playerAttack(f.p), (float) f.p.getAttributeValue(Attributes.ATTACK_DAMAGE));
+            else if (Math.abs(next.getY() - f.p.getY()) > 1.5) f.p.setPos(f.p.getX(), next.getY(), f.p.getZ()); // a quien mira desde la torre se sube
+            hand.play(next);
         }
 
         String line() {
-            return String.format(Locale.ROOT, "ESCUADRON %s%s nivel %d: son %d, %s (%.2f), dura %d s y le quitan %d %% de la vida en total",
-                    f.camp.kind().id, who, hunter, people, verdict, ratio, time / 20, Math.round(lost * 100));
+            return String.format(Locale.ROOT, "ESCUADRON %s%s nivel %d: son %d, %s (%.2f), dura %d s y le quitan %d %% de la vida en total, con %d golpes y %d Hatsus",
+                    f.camp.kind().id, who, hunter, people, verdict, ratio, time / 20, Math.round(lost * 100), hand == null ? 0 : hand.blows, hand == null ? 0 : hand.casts);
         }
     }
 

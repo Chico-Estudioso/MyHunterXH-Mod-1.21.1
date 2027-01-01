@@ -6,6 +6,7 @@ import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.AttributeBonuses;
+import com.myhunterxh.nen.system.Weight;
 import com.myhunterxh.nen.technique.KoHandler;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -60,9 +61,9 @@ public final class ArmEvents {
         Venoms.strike(p, target, held);
     }
 
-    /** El daño suelto de una ráfaga o de un tirón: no es un golpe, así que ni gasta el Ko ni deja sangrando. */
+    /** El daño suelto de una ráfaga o de un tirón: no es un golpe, así que ni gasta el Ko ni deja sangrando. Pesa como el arma. */
     static void graze(ServerPlayer p, LivingEntity e, double damage) {
-        if (damage > 0) HatsuTechnique.asHatsu(() -> e.hurt(p.damageSources().playerAttack(p), (float) damage));
+        if (damage > 0) HatsuTechnique.asHatsu(() -> Weight.with(p.getMainHandItem(), () -> e.hurt(p.damageSources().playerAttack(p), (float) damage)));
     }
 
     /** Antes de repartir lo que suelta: lo que le habían quitado de la mano es suyo. */

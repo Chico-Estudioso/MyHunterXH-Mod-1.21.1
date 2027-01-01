@@ -111,7 +111,7 @@ public final class FoeTests {
         helper.succeed();
     }
 
-    /** Golpes de espada que aguanta. */
+    /** Los espadazos enteros que aguanta, sin contar lo que pesa un arma ({@code Weight}): es una medida de su vida, no de lo que dura la pelea. */
     private static int blows(ServerPlayer p, WorldNpcEntity foe) {
         for (int n = 1; n <= 60; n++) {
             foe.invulnerableTime = 0;
@@ -132,7 +132,7 @@ public final class FoeTests {
     }
 
     /**
-     * Lo que se nota jugando, medido con golpes de verdad. Los del principio empiezan durando varios golpes y a nivel 100 caen
+     * Lo que se nota jugando, medido con espadazos enteros. Los del principio empiezan durando varios golpes y a nivel 100 caen
      * de uno; los que nacen con Nen, no. Ninguno deja de hacer daño ni mata de un par de golpes a quien lleva su nivel.
      */
     @GameTest(template = FLOOR)

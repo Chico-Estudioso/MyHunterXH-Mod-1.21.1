@@ -121,6 +121,16 @@ Las 102 están [guardadas y miradas](blockbench/SKINS.md). Veinticinco ya salen 
 
 Lo demás lo he decidido yo y [está apuntado](DISENO-FURTIVOS.md#lo-que-he-puesto-yo-). No hace falta contestar.
 
+## 10. Lo que pesa cada cosa en una pelea
+
+✅ **Decidido el 2027-01-01, y es regla fija del mod: primero los Hatsus, después los puños con una postura, y lo último las armas.** Está hecho, sin jugar: [`BALANCE.md`](../BALANCE.md) §46. De hacerlo salen tres preguntas:
+
+| | Pregunta | Lo que haría |
+|---|---|---|
+| **PE1** | Con la barra de Hatsus entera, un enemigo suelto te cuesta un 5 % de la vida, en cuentas. Ya era así: la dificultad se eligió contando solo la espada. ¿Los subo? | Nada hasta que lo juegues. Con un solo Hatsu cuesta entre el 9 y el 17 % |
+| **PE2** | Las armas de caza también pesan poco contra las alfas y las presas gigantes, que llevan aura. ¿Ahí deberían servir enteras, que para eso se hacen? | Sí: solo las de caza, y solo contra presas. Ahora no es así |
+| **PE3** | La velocidad al golpear del linaje Netero, de la reliquia de Illumi y del talismán del Transmutador no le hace nada al puño, que ya da los dos golpes por segundo que deja Minecraft. ¿La cambio a puño por otra cosa? | Que a puño devuelva más aura por golpe, en la misma parte |
+
 ## Cerradas hace poco
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**

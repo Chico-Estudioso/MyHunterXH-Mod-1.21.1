@@ -60,7 +60,7 @@ Ahora cada uno sabe lo mismo que sabría una persona de su nivel:
 
 | | Desde su nivel | Cuándo lo hace | Cómo se nota | Cómo se le gana |
 |---|---|---|---|---|
-| **Entra y sale** | 1 | A veces, después de darte. También si le caen dos golpes y no sabe cubrirse, si cargas un Hatsu o si llevas un Ko en la mano | Un salto corto, con su polvo | No persiguiéndolo a lo loco: vuelve él |
+| **Entra y sale** | 1 | A veces, después de darte. También si le caen dos golpes y no sabe cubrirse, si cargas un Hatsu o si llevas un Ko en la mano. Desde el nivel 10 te coge el ritmo: si pegas siempre igual, se quita justo antes del siguiente. Y entra otra vez de un brinco en cuanto puede pegar | Un salto corto, con su polvo | No pegando siempre al mismo compás, ni persiguiéndolo a lo loco: vuelve él |
 | **Castiga un fallo** | 5 | Das un espadazo al aire, o te pones a comer a su lado | Se agacha medio segundo | Un paso a un lado, o un golpe mientras está agachado |
 | **Guarda su técnica** | 10 | Espera hasta tres segundos a que le sirva | Tarda más, y acierta más | Alejándote, o en Ken |
 | **Aprieta en Ren** | 10 | Apagas el aura, entras en Zetsu o te queda menos de una cuarta parte | El aura se le ensancha, y suena | Volviendo a Ten. Le dura 3 s, y mientras a él también le duele más |

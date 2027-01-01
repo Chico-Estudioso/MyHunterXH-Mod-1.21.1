@@ -41,6 +41,21 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.165.0] — 2027-01-01 — La misma persona, de joven y ahora (#371)
+
+- **Las otras seis caras de las tramas** salen ya de las nuevas: Vispen, Mateo y Estrada de jóvenes, Luna Fall con la cara al aire y Lance de ahora, sin gafas y con ellas. Mismos rasgos, mismos colores y misma ropa, y solo cambia lo que cuenta cada una. [Cada persona junto a sus otras versiones](docs/blockbench/GENTE.md#la-misma-persona-en-otra-versión).
+- **Con cuerpo propio,** como los demás, y con su skin normal para quien juega con los modelos 3D apagados.
+
+## [0.163.0] — 2027-01-01 — Hatsus, puños y armas, por ese orden (#371)
+
+- **Contra quien domina el Nen,** lo que más pesa son los Hatsus. Después, los puños con una postura. Lo último, las armas: le quitan alrededor de un tercio de lo que le quitaban, con Shu algo más, y de una vez nunca más que un puñetazo.
+- **Los puños llevan aura:** con la mano vacía y en Ten, Ryu o Ren pegan bastante más, y más con cada nivel.
+- **Cada golpe que llega te devuelve aura,** y a puño tres veces más que con un arma. Pegas para cargarte y rematas con un Hatsu. De animales tranquilos y de los tuyos no vuelve nada.
+- **Crece con el nivel del otro:** nada hasta el 12, entero desde el 30. Contra animales, zombis, aspirantes del Examen y gente de la calle, un arma sirve como siempre. Entre personas vale la misma regla.
+- **Ningún Hatsu pega más que antes.**
+- **Se cuenta en el juego:** un consejo la primera vez que tu arma no le hace nada a alguien, una parte en el Libro, y «¿Qué me falta?» de la Tarjeta ya cuenta los puños y los Hatsus de tu barra.
+- **Retoques:** los rivales del Coliseo aguantan más, las formas Armazón y Rampage pegan algo más, y a la Estatua ya no la saca de su sitio un Hatsu a pie: hay que correr.
+
 ## [0.162.0] — 2027-01-01 — Los cazadores furtivos (#371)
 
 - **Una facción enemiga nueva,** con las veinte caras del autor y siete maneras de pelear: uno silba para que vengan los demás, otro pone cepos, otro te sigue las pisadas… Todo avisa y todo se puede evitar. [Quién es quién](docs/DISENO-FURTIVOS.md).
@@ -182,7 +197,7 @@ Fuera los animales de Minecraft prestados. [Cómo es cada una](docs/blockbench/F
 
 ## [0.147.0] — 2027-01-01 — Lo que dicen los caníbales (#366)
 
-- **Quince frases del autor,** guiños a *Tokyo Ghoul*. Un caníbal suelta una cuando pasas cerca, de vez en cuando, y otra cuando le hablas. Se lee en japonés y, debajo, en tu idioma.
+- **Quince frases del autor,** guiños a *Tokyo Ghoul*. Un caníbal suelta una cuando pasas cerca, de vez en cuando, y otra cuando le hablas.
 - **Hay frases de hombre y de mujer,** unas solo al acercarte y otras solo al hablar. No se repiten hasta haber oído las demás, y nadie las dice en mitad de una pelea ni encima de otra conversación.
 - **Los dos primeros caníbales,** un hombre y una mujer vestidos para cenar. Su aldea no está todavía: de momento se ven con un comando.
 - **Corregido de paso:** el generador de caras tenía dos lanas con el mismo nombre, y al volver a usarlo le cambiaba la bufanda a Estrada.

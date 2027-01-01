@@ -5,6 +5,7 @@ import com.myhunterxh.common.registry.ModEffects;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.entity.NpcFeat;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.fusion.Stillness;
 import com.myhunterxh.hatsu.NenControl;
@@ -169,6 +170,9 @@ public final class FoeMind {
         move = next;
     }
 
+    /** Lo pide su combate: se para y avisa de lo que viene, lo que dura ese gesto. Deja a medias lo que estuviera haciendo. */
+    public void warns(ServerPlayer p, NpcFeat feat) { does(new Gather(foe, p, feat)); }
+
     private void spend() {
         watch.rest();
         tired = NenConfig.COMMON.mindTired.get();
@@ -208,7 +212,7 @@ public final class FoeMind {
     // ── Su golpe y su técnica ─────────────────────────────────────────────────
 
     /** ¿Ha pasado ya lo que tiene que pasar entre un golpe y otro? */
-    public boolean mayStrike() { return tactics == null || !tactics.isOn() || move == null && tactics.mayStrike(); }
+    public boolean mayStrike() { return !(move instanceof Gather) && (tactics == null || !tactics.isOn() || move == null && tactics.mayStrike()); }
     /** Acaba de tirar uno. */
     public void strikes() { if (tactics != null) tactics.strikes(); }
     /** Y ha dado. */

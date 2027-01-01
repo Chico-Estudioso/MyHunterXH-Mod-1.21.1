@@ -88,9 +88,8 @@ public final class CombatNenEvents {
             boolean koHit = false;
 
             // Ko: concentra el aura en el golpe. Solo cuerpo a cuerpo: ni una flecha ni un proyectil lo gastan.
-            // El puño (mano vacía) canaliza a pleno; armas vanilla apenas canalizan.
-            // Resultado: max(dañoKo·canalización, dañoArma) → el puño supera armas vanilla
-            // a partir del tier Avanzado.
+            // El puño (mano vacía) canaliza a pleno; armas vanilla apenas canalizan. Es aura pura: no le quita nada lo que
+            // pesa cada cosa (Weight), que ya se ha contado en lo que trae el golpe.
             if (attackerCap != null && com.myhunterxh.nen.technique.KoHandler.isBlow(attacker, event.getSource())) {
                 NenTier tier = NenTier.fromLevel(attackerCap.getHunterLevel());
                 float channeling = NenImbuedItem.channelingFactor(weapon, gameTime);
@@ -148,10 +147,9 @@ public final class CombatNenEvents {
                         target.getX(), target.getY() + target.getBbHeight() * 0.6, target.getZ(), 8, 0.2, 0.2, 0.2, 0.1);
             }
 
-            // Shu (周): el aura recubre el arma pero NO aumenta su daño. Así un golpe de puño con
-            // Ko/Ren/Ryu sigue siendo más rentable que cualquier arma. El Shu aporta UTILIDAD, no
-            // pegada: las herramientas ganan eficiencia de minado (ver onShuBreakSpeed) y las armas
-            // del mod su utilidad propia. Dura hasta expirar (no se consume en el golpe).
+            // Shu (周): el aura recubre el arma, pero no le suma daño: aporta utilidad (minar más deprisa, ver onShuBreakSpeed, y lo de
+            // cada arma). Contra quien domina el Nen entra algo mejor que sin él, y siempre menos que un puño con aura: lo dice nen/system/Weight,
+            // que ya ha pasado por este golpe. Dura hasta que se acaba: no se gasta al pegar.
 
             // Aplicaciones de Shu para la espada (sangrado, robo de aura, perforante, estocada).
             if (attacker instanceof ServerPlayer swordUser && !weapon.isEmpty()) {
