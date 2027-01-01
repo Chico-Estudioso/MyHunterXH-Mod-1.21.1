@@ -47,14 +47,14 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | | Qué se eligió | Dónde |
 |---|---|---|
 | **D3–D8** | La habilidad nata mezcla núcleo y ajustes, los seis atributos, el nombre «el Primero», la defensa baja de quien no entrena, el Ojo de Aura es el talismán, y a las personas se las registra | [Plan](PLAN-NUEVA-ERA.md#lo-que-necesito-que-decidas) |
-| **D10–D12** | Cinco prestigios con cinco minerales y cinco regiones, lo estudiado se queda al renacer, y los nombres | [Caza y prestigio](DISENO-CAZA-Y-PRESTIGIO.md#por-confirmar) |
-| **D13–D15** | Los nombres de Tizne, Caribdis y Nana, el fruto vale para siempre, y qué técnica aguanta cada distrito | [Continente Oscuro](DISENO-CONTINENTE-OSCURO.md#por-confirmar) |
-| **D18–D20** | El nombre de Lo Olvidado, al caer solo se pierde la racha, y los colores de aura con ceniza | [Lo Olvidado](DISENO-SIN-NOMBRE.md) |
-| **D21** | Las cuatro natas nuevas y lo que deja cada renacer | [Razas y prestigio](DISENO-RAZAS-Y-PRESTIGIO.md) |
-| **D22–D23** | Una estatua ahorra los usos que falten, y un solo preparado a la vez | [Ciencia Quimera](DISENO-CIENCIA-QUIMERA.md) |
-| **D24–D27** | Sergon renació antes que el Primero, el cuarto renacer pide acabar el acto, el Primero se llama **Iven**, y contestar a Sergon solo cambia un título | [Segunda Muralla](DISENO-SEGUNDA-MURALLA.md) |
+| **D10–D12** | Cinco prestigios con cinco minerales y cinco regiones, lo estudiado se queda al renacer, y los nombres | [Caza y prestigio](archivados/DISENO-CAZA-Y-PRESTIGIO.md#por-confirmar) |
+| **D13–D15** | Los nombres de Tizne, Caribdis y Nana, el fruto vale para siempre, y qué técnica aguanta cada distrito | [Continente Oscuro](archivados/DISENO-CONTINENTE-OSCURO.md#por-confirmar) |
+| **D18–D20** | El nombre de Lo Olvidado, al caer solo se pierde la racha, y los colores de aura con ceniza | [Lo Olvidado](archivados/DISENO-SIN-NOMBRE.md) |
+| **D21** | Las cuatro natas nuevas y lo que deja cada renacer | [Razas y prestigio](archivados/DISENO-RAZAS-Y-PRESTIGIO.md) |
+| **D22–D23** | Una estatua ahorra los usos que falten, y un solo preparado a la vez | [Ciencia Quimera](archivados/DISENO-CIENCIA-QUIMERA.md) |
+| **D24–D27** | Sergon renació antes que el Primero, el cuarto renacer pide acabar el acto, el Primero se llama **Iven**, y contestar a Sergon solo cambia un título | [Segunda Muralla](archivados/DISENO-SEGUNDA-MURALLA.md) |
 | **N1** | El Hatsu de nacimiento se duerme durante el reto del tercer acto, como todos los que no elegiste al renacer | [Las razas](DISENO-RAZAS.md#los-seis-de-nacimiento-en-el-juego) |
-| **I1–I4** | El In es para todos, el Gyo dura 8 s y tarda 10, los enemigos corrientes también esconden, y el doble es de dos tipos | [In y Gyo](DISENO-IN-GYO.md) |
+| **I1–I4** | El In es para todos, el Gyo dura 8 s y tarda 10, los enemigos corrientes también esconden, y el doble es de dos tipos | [In y Gyo](archivados/DISENO-IN-GYO.md) |
 
 ## 5. Sueltas
 
@@ -70,7 +70,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 ## 6. Los instructores
 
-Contestadas todas. El repaso entero, con sus notas y sus fallos: **[`REVISION-INSTRUCTORES.md`](REVISION-INSTRUCTORES.md)**. La última, el hueco del Especialista en Avanzado (**IN4**), lo llena «Dos en uno», de [los veinticuatro Hatsus nuevos](DISENO-BLOQUE-GRANDE.md#2--veinticuatro-hatsus).
+Contestadas todas. El repaso entero, con sus notas y sus fallos: **[`REVISION-INSTRUCTORES.md`](archivados/REVISION-INSTRUCTORES.md)**. La última, el hueco del Especialista en Avanzado (**IN4**), lo llena «Dos en uno», de [los veinticuatro Hatsus nuevos](DISENO-BLOQUE-GRANDE.md#2--veinticuatro-hatsus).
 
 ## 7. Las tres últimas tramas
 
@@ -78,9 +78,9 @@ Los argumentos los confirmaste tú; esto son detalles que puse yo. **Ya están e
 
 | Trama | Qué puse yo |
 |---|---|
-| **[Forajido](GUION-EL-NOMBRE.md)** | Quedarse el nombre da un golpe más al día; quemarlo, llevar siempre a los tres. Cuál compensa más está sin medir. A quien se lo queda le persigue alguien cada tres días |
-| **[Cazador de Tesoros](GUION-SIEMPRE-LLEGA-ANTES.md)** | Lance era amigo de quien hizo las tumbas, y lo olvidó: lo que se encierra en la caja, se olvida. Se insinúa algo de renacer. El tercer trozo del mapa sale de los cofres de campamentos y sitios con guardia |
-| **[Médico](GUION-LA-MISMA-CUENTA.md)** | Lázaro era quien decía en la ventanilla que no quedaban camas. Para cerrarle la técnica, tiene que querer él. El remedio de la última página es «Quedarse». Y el Invierno: arder quema la mitad, y mojarse da hambre |
+| **[Forajido](archivados/GUION-EL-NOMBRE.md)** | Quedarse el nombre da un golpe más al día; quemarlo, llevar siempre a los tres. Cuál compensa más está sin medir. A quien se lo queda le persigue alguien cada tres días |
+| **[Cazador de Tesoros](archivados/GUION-SIEMPRE-LLEGA-ANTES.md)** | Lance era amigo de quien hizo las tumbas, y lo olvidó: lo que se encierra en la caja, se olvida. Se insinúa algo de renacer. El tercer trozo del mapa sale de los cofres de campamentos y sitios con guardia |
+| **[Médico](archivados/GUION-LA-MISMA-CUENTA.md)** | Lázaro era quien decía en la ventanilla que no quedaban camas. Para cerrarle la técnica, tiene que querer él. El remedio de la última página es «Quedarse». Y el Invierno: arder quema la mitad, y mojarse da hambre |
 
 ## Cerradas hace poco
 
@@ -92,14 +92,14 @@ El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que queda
 - ✅ **Los nombres** (2027-01-01): los 41 que cambió el autor, en [`NOMBRES.md`](NOMBRES.md).
 - ✅ **ME10** (2026-12-31): dominar una técnica base cuenta los usos bien hechos, con tres grados, y son unas 7 u 8 horas buscando solo esa. Se ajusta cuando se juegue.
 - ✅ **MO3** (2026-12-31): los ocho Hatsus que no enseñaba nadie pasan a ser la cuarta técnica de un instructor: Paso Relámpago (Killua), Cadena de Rayo (Silva), Nova de Escarcha (Hisoka), Tormenta de Golpeos (Biscuit), Campo de Llamas (Razor), Lanza de Sangre (Leorio), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging). Hecho en #361.
-- ✅ **IN1 a IN3** (2026-12-31): se arregla todo lo de [`REVISION-INSTRUCTORES.md`](REVISION-INSTRUCTORES.md): los fallos, con Illumi a 2.000 Jenny, y que se entienda antes de elegir. Hecho en #361.
+- ✅ **IN1 a IN3** (2026-12-31): se arregla todo lo de [`REVISION-INSTRUCTORES.md`](archivados/REVISION-INSTRUCTORES.md): los fallos, con Illumi a 2.000 Jenny, y que se entienda antes de elegir. Hecho en #361.
 - ✅ **ME6 a ME9** (2026-12-31): entre personas **no** hay tope de media vida, y alguien muy superior puede tumbarte de un golpe. Con el Ko cargado el cuerpo se queda sin defensa, la parada vale contra enemigos corrientes, y solo cambian de postura los rivales de la propuesta.
 - ✅ **TR7** (2026-12-31): la tercera recompensa de una trama son 5 fichas de Gacha y un Vial de Aura Máxima, y 10 de afecto con tu pareja si ya hay vínculo.
 - ✅ **AN1–AN3, SH1–SH5, MO1, MO2 y ME1–ME5:** aprobado [`PROPUESTA-COMBATE-Y-MODULOS.md`](PROPUESTA-COMBATE-Y-MODULOS.md), en su orden. Las técnicas de *My Hero Academia* siguen apartadas.
 - ✅ **R4, R9, R10 y R11:** las aldeas escondidas, una forma por persona, gente en el Continente y los asaltos solo a la casa que se registra. En [`PROPUESTA-RAZAS-Y-MUNDO.md`](PROPUESTA-RAZAS-Y-MUNDO.md).
 - ✅ **L3 a L6:** la gente recuerda auras y no caras, tu clan te reconoce por el estandarte, las siluetas de lo que viene, y Mauro, seco y con guasa. La **L2**, el cebo, se vuelve a preguntar en la K2, porque ha cambiado de dueño.
 - ✅ **N1:** el Hatsu de nacimiento se duerme durante el reto del tercer acto.
-- ✅ **OF1 a OF7:** las seis profesiones, de una en una, y la trama de Cazarrecompensas como está en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md#la-trama).
+- ✅ **OF1 a OF7:** las seis profesiones, de una en una, y la trama de Cazarrecompensas como está en [`DISENO-PROFESIONES.md`](archivados/DISENO-PROFESIONES.md#la-trama).
 - ✅ **Otra túnica:** fabricar una segunda deja empezar otro dibujo.
 - ✅ **La Bola de Nen cargada:** entre personas pegará menos. Va con la ME5, que baja también la Resistencia solo entre personas.
 - ✅ **FL1 a FL4:** ya no hacen falta. La flor no va en Greed Island.

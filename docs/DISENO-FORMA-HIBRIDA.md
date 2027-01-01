@@ -32,7 +32,7 @@ Puedes coleccionar las nueve bestias, luchar con cualquiera de ellas y ganarte s
 | Fichas | Intenta conseguir una bestia. Cuando sale, se anuncia su nombre y queda en la colección |
 | Primera bestia | Se abre la misión de ganar todo el afecto posible en la etapa actual |
 | Invocación | Solo una a la vez. Hay que despedirla antes de cambiar. Volver a llamar a la misma tarda 10 segundos y llamar a otra, 5 minutos |
-| Confianza | Cada bestia conserva su propio afecto al renacer. Luchar juntos y cumplir [sus peticiones](GUION-BESTIAS.md) lo aumenta |
+| Confianza | Cada bestia conserva su propio afecto al renacer. Luchar juntos y cumplir [sus peticiones](archivados/GUION-BESTIAS.md) lo aumenta |
 | Primer hito | Al llegar a 60 de afecto, la bestia explica qué puede llegar a hacer y qué mejoras esperan a 80 y 100 |
 | Afecto casi máximo | Se ofrece una misión para intentar acceder a la forma híbrida con esa bestia. Antes de decidir, se explica que todas son buenas y que solo podrá elegir una |
 | Elección | Conservar las demás bestias y poder seguir invocándolas. Renacer no concede otra elección |

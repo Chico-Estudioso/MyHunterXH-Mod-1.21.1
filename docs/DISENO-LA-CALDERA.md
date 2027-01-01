@@ -43,7 +43,7 @@ Es el mismo plano, pero cada una está en un momento diferente. Así, encontrar 
 
 ### La tomada, por dentro
 
-- **Veinte de una familia,** en cinco zonas: la estación, la plaza, el río, la sala de hornos y el sótano. Pelean como los de los [sitios con guardia](DISENO-LUGARES.md), pero aquí no hay peaje ni aval: solo se van si los echas.
+- **Veinte de una familia,** en cinco zonas: la estación, la plaza, el río, la sala de hornos y el sótano. Pelean como los de los [sitios con guardia](archivados/DISENO-LUGARES.md), pero aquí no hay peaje ni aval: solo se van si los echas.
 - **Dos maneras de ganarla.** Zona a zona, o yendo a por quien manda, que está en el sótano: si cae, los demás se rinden. Por el río y en Zetsu se llega hasta abajo sin que nadie te vea.
 - **Las cuatro máquinas del sótano** te quitan aura mientras estés abajo, menos en Zetsu. Al romper una recuperas parte de lo que se había llevado.
 - **La gente sigue allí,** encerrada en casa. Quien lleva las tiendas y la Prensa no puede atenderte hasta que se vayan.
@@ -83,7 +83,7 @@ Es la recompensa de verdad, y sirve a las seis razas.
 | Paso | Qué | Blockbench |
 |---|---|---|
 | **1** ✅ | La montaña, el valle, el pueblo y la fábrica, con la encendida entera y la Prensa | No |
-| **2** ✅ | La tomada, con la gente de los [sitios con guardia](DISENO-LUGARES.md), y la Prensa del clan | No |
+| **2** ✅ | La tomada, con la gente de los [sitios con guardia](archivados/DISENO-LUGARES.md), y la Prensa del clan | No |
 | **3** ✅ | La apagada, que se enciende por su orden | No |
 | **4** | La máquina que vigila la apagada | Sí, espera su modelo |
 

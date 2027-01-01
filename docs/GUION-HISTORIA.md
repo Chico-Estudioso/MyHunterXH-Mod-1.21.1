@@ -181,7 +181,7 @@ Necesita un mundo de verdad: montañas, bosques, etc.
 🟦 **Ese mundo es Pórpora**, y el Palacio del arco 4 está en el mismo sitio.
 
 **Hecho en #297, sin confirmar en juego:** la entrada, las seis zonas con sus entrenamientos, las tres poblaciones y el
-cierre. Detalle en [`DISENO-PORPORA.md`](DISENO-PORPORA.md).
+cierre. Detalle en [`DISENO-PORPORA.md`](archivados/DISENO-PORPORA.md).
 
 ### Entrada
 
@@ -196,7 +196,7 @@ cierre. Detalle en [`DISENO-PORPORA.md`](DISENO-PORPORA.md).
 
 ### Seis zonas de Pórpora, seis formas de entrenar 🟨
 
-Cada zona entrena un atributo de la ficha ([diseño](DISENO-ATRIBUTOS-FICHA.md)). Así explorar, entrenar y ganar
+Cada zona entrena un atributo de la ficha ([diseño](archivados/DISENO-ATRIBUTOS-FICHA.md)). Así explorar, entrenar y ganar
 dinero son lo mismo.
 
 | Zona | Paisaje | Atributo | Entrenamiento | Se abre con |
@@ -458,13 +458,13 @@ adelante. 🟨 Semillas para no olvidarlas:
 - 🟦 **Renacer varias veces.** Cada vez aparece un mineral nuevo. 🟨 El Primero vuelve a abrir la puerta a quien le traiga *algo que no haya
   visto*: una pieza de caza rara. Es la frase con la que te despide en el arco 4.
 - 🟦 **Pórpora crece hacia el Continente Oscuro**, muchísimo más grande. 🟨 La isla está en medio de un mar interior y el Continente lo rodea entero.
-- Detalle en [`DISENO-CAZA-Y-PRESTIGIO.md`](DISENO-CAZA-Y-PRESTIGIO.md).
+- Detalle en [`DISENO-CAZA-Y-PRESTIGIO.md`](archivados/DISENO-CAZA-Y-PRESTIGIO.md).
 
 ---
 
 ## Parte 3 — La expedición
 
-Mundo, distritos y reglas: [`DISENO-CONTINENTE-OSCURO.md`](DISENO-CONTINENTE-OSCURO.md).
+Mundo, distritos y reglas: [`DISENO-CONTINENTE-OSCURO.md`](archivados/DISENO-CONTINENTE-OSCURO.md).
 
 🟦 Empieza **al renacer por segunda vez**. Al avanzar, el jugador se entera de que la verdadera amenaza estaba por llegar. 🟦 Termina cuando puede **renacer por
 tercera vez**, y eso se le recuerda en todo momento.
@@ -612,7 +612,7 @@ Lo que hay detrás es la Parte 4.
 
 ## Parte 4 — Los que se quedaron 🟦 Hecho (#315)
 
-Reglas y lugares: [`DISENO-SEGUNDA-MURALLA.md`](DISENO-SEGUNDA-MURALLA.md). Todo es propuesta: los nombres, el giro y el final se pueden cambiar.
+Reglas y lugares: [`DISENO-SEGUNDA-MURALLA.md`](archivados/DISENO-SEGUNDA-MURALLA.md). Todo es propuesta: los nombres, el giro y el final se pueden cambiar.
 
 Empieza **al renacer por tercera vez** y termina cuando se puede **renacer por cuarta**.
 
