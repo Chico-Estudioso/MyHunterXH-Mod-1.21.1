@@ -204,7 +204,7 @@ public final class RebirthTests {
     }
 
     /** Uno de Principiante que ha usado mucho, uno de Maestro que ha usado poco y el que se hizo él. */
-    private static final String NOVICE = "nen_ball", MASTER = "big_bang_impact";
+    private static final String NOVICE = "nen_punch_ranged", MASTER = "big_bang_impact";
 
     /** Quien tenía nivel 70 y esos tres Hatsus, después de renacer tantas veces sin elegir nada. */
     private static NenCapability lived(HolderLookup.Provider registries, int rebirths) {
@@ -223,6 +223,7 @@ public final class RebirthTests {
             cap.getAbilityUsage().put(MASTER, 40);
             NenCapability after = new NenCapability();
             after.deserializeNBT(registries, Rebirth.reborn(cap.serializeNBT(registries), slot, 0.5, registries));
+            NenProgression.recalculate(after); // como al renacer en el juego
             cap = after;
         }
         return cap;
@@ -357,6 +358,9 @@ public final class RebirthTests {
     public static void rebirthsLeaveKeepsakes(GameTestHelper helper) {
         ServerPlayer p = reborn(helper, 3);
         INenCapability cap = NenCapabilityProvider.get(p);
+        Keepsakes.tickSecond(p, cap);
+        if (cap.prestige().gifts() != 0) helper.fail("Se entrega antes de haber elegido");
+        Recall.settle(cap);
         Keepsakes.tickSecond(p, cap);
         if (cap.prestige().gifts() != 3 || !cap.nameless().owns(Keepsake.VOLVIO.id) || cap.nameless().owns(Keepsake.CINCO_VIDAS.id)) helper.fail("No se entrega lo que toca");
         for (Keepsake k : Keepsake.values()) {

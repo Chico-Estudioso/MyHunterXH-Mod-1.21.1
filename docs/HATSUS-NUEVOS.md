@@ -10,6 +10,39 @@ Son 23 de [los que pidió el autor](DISENO-BLOQUE-GRANDE.md#2--veinticuatro-hats
 
 🟨 = lo he decidido yo al montarlo, y se cambia si no te convence.
 
+## Para repasarlos
+
+Qué pediste y qué cambió por el camino. **El #366 espera a tu ok.** La última columna es para ti: «sí», o lo que cambiarías.
+
+| Hatsu | Qué pediste | Qué cambié o se quedó fuera | ✏️ Tu ok |
+|---|---|---|---|
+| **Patada de remolino** | La patada especial de la Hoja | No es secreta de ninguna aldea: la aprende quien quiera | |
+| **Puños de brasa** | Quemadura que se acumula y fundir minerales | El calor tiene tope, cinco golpes. Fundir una mena gasta aura | |
+| **Ocho nodos** | Abrir puertas: poder increíble con un precio muy grande | Con los ocho, +55 % en los golpes y +24 % de velocidad. El precio, tres días sin Nen | |
+| **Pulso perfecto** | No es de Naruto: era una habilidad nata | Ahora es un Hatsu de Potenciador | |
+| **Puño de nodos** | Ver puntos del cuerpo y quitar chakra | Se ven con el Gyo, no con un ojo. Siempre son tres: no aparecen más por usarlo | |
+| **Sesenta y cuatro golpes** | Los combos de golpes | Son seis golpes a ritmo. A un jefe no le corta el Nen | |
+| **Remolino** | El giro que desvía | Al acabar te marea. A un jefe no lo mueve | |
+| **Telaraña** | Saber qué pasa donde la pongas, trampas, gancho y cortar si se endurece | Avisa cuando alguien la pisa, no todo el rato. Lo que corta es un latigazo, no los hilos ya puestos | |
+| **Espinas** | Huesos que se ramifican, dirigidos o de herramienta | La que te quedas en la mano es un arma. No pica ni tala | |
+| **Bisturí de aura** | Unos tres toques y un daño muy fuerte | Tres toques justos. Se corta con cualquier cura. No hay cirugía | |
+| **Hilo de vida** | No es de Naruto: era una habilidad nata | Ahora es un Hatsu de Emisor | |
+| **Oro de araña** | Armas y herramientas sólidas, y bloques más duros | Dura hasta 3 minutos, y no se guarda ni se vende | |
+| **Maqueta** | Construir edificios con varias opciones | Son seis y duran 25 segundos | |
+| **Ramas** | Caminos, conexiones y tentáculos | Agarra a uno solo | |
+| **Campo de niebla** | La niebla de su aldea | La aprende quien quiera. Ciega también a tu grupo | |
+| **Mar abierto** | Una zona de agua grande, con olas y columnas | El agua sube pagando aura, no por dominio. No hay tiburones propios. Los rivales no andan por encima | |
+| **Tinta viva** | Dibujos hechos y uno tuyo, y rastrear | Está todo | |
+| **Topo** | Túneles y tierra | Pasa por debajo, pero no deja el túnel hecho | |
+| **Polvo de hierro** | La arena de hierro, que te parecía un arma muy interesante | Los cuatro usos los propuse yo. No hay un sistema con varios tipos de arena | |
+| **Papel** | Animales, formas, explosiones y veneno | Cuatro figuras: grulla, avión, rana y muñeco | |
+| **Espejismos** | Genjutsu con profundidad y muchas opciones | Hay tres engaños | |
+| **Flauta de las tres bestias** | Tres invocaciones fuertes que diriges sin moverte. Si te mueves, solo órdenes generales | No te metes dentro de una. Las tres llevan cuerpos prestados | |
+| **Dos en uno** | Pegarte a una criatura y compartir vida | Ni jefes, ni personas, ni mascotas de otros, ni quien tenga más vida que tú | |
+| **Ritual de sangre** | Sellos en el suelo, muñeco vudú y guadaña | No hay guadaña: vale cualquier espada o hacha. Sin inmortalidad | |
+| **Cinco corazones** | Robar corazones y tener más vidas | Cada corazón se usa una vez. No se le quita a un jugador | |
+| **Señor del elemento** | No es de Naruto: era una habilidad nata | Ahora es un Hatsu de Especialista | |
+
 ## Cuántos hay de cada tipo
 
 | | Había | Nuevos | Total |
@@ -73,7 +106,7 @@ Aparte van los doce de las razas.
 | **Polvo de hierro** | Un brazo que aprieta, púas del suelo, un escudo que para seis disparos o arena que sujeta | Quitándose de su vista. Las púas y la arena avisan. 🟨 El escudo te frena |
 | **Papel** | Grulla, avión, rana o muñeco, y cada uno puede estallar, soltar veneno, rastrear, escuchar o llevar algo | Con un golpe, agua o fuego |
 | **Espejismos** | El suelo que se abre, tres como tú, o creer que te mueres | Con Gyo o En no se lo cree nadie. Un segundo de Zetsu o un golpe lo despiertan |
-| **Flauta de las tres bestias** | Quieto las llevas una a una, y pegan fuerte. Si te mueves, solo obedecen juntas y pegan seis veces menos | Cortándole el Nen a quien toca |
+| **Flauta de las tres bestias** | Quieto las llevas una a una, y pegan el triple que a su aire. Si te mueves, solo entienden órdenes para las tres | Cortándole el Nen a quien toca, moviéndolo del sitio de un empujón o acabando con las tres |
 
 ### Especialista
 

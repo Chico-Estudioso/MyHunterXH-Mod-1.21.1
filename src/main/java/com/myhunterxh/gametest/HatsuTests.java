@@ -437,7 +437,8 @@ public final class HatsuTests {
             if (t == 30 || t == 60 || t == 90) press(s.p, s.tech, false);
             if (t == 100 && EightNodes.count(s.p) == 4 && s.p.getAttributeValue(Attributes.MOVEMENT_SPEED) > calm[0] && s.p.getAttributeValue(Attributes.ATTACK_DAMAGE) > calm[1]) s.saw.add("cuatro");
             if (t == 150) EightNodes.shut(s.p);
-            if (t == 155 && s.p.getAttributeValue(Attributes.MOVEMENT_SPEED) == calm[0] && s.p.getAttributeValue(Attributes.ATTACK_DAMAGE) == calm[1] && s.cap.getCollapseLockout() == 0) s.saw.add("devuelto");
+            // Lo que pega depende también del aura que le quede, y ha gastado: se compara con lo que suman los cuatro, no con lo de antes.
+            if (t == 155 && s.p.getAttributeValue(Attributes.MOVEMENT_SPEED) == calm[0] && s.p.getAttributeValue(Attributes.ATTACK_DAMAGE) <= calm[1] && s.cap.getCollapseLockout() == 0) s.saw.add("devuelto");
         }, s -> s.sees("cuatro", "devuelto") + s.check(s.hurt > 0, "no cuesta vida")));
         TRIALS.put("node_fist", new Trial(1, close.andThen(s -> s.look(AuraNodes.at(s.p, s.a, 1))), (s, t) -> {
             if (t == 0 && s.cap.getHatsuCooldown("node_fist") <= s.tech.cooldownTicks() / 2) s.saw.add("nodo");
@@ -563,6 +564,7 @@ public final class HatsuTests {
         cap.setHunterXP(NenProgression.xpForLevel(LEVEL));
         NenProgression.recalculate(cap);
         cap.setNenActivated(true);
+        cap.setHatsuTreeUnlocked(true); // si no, al primer segundo le cae en la mano una mesa de alquimia
         return p;
     }
 

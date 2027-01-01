@@ -1444,7 +1444,7 @@ public final class NenConfig {
         trickMirageTicks = b.comment("Espejismos: ticks que dura un engano si nadie lo rompe").defineInRange("mirage_ticks", 100, 1, 72000);
         trickMirageRadius = b.comment("Espejismos: radio del suelo que no es").defineInRange("mirage_radius", 4.0, 1.0, 16.0);
         trickFluteTicks = b.comment("Flauta: ticks que aguantan las tres bestias").defineInRange("flute_ticks", 600, 20, 72000);
-        trickFluteSpecial = b.comment("Flauta: dano de cada golpe de una bestia que llevas tocando quieto").defineInRange("flute_special", 1.8, 0.0, 1000.0);
+        trickFluteSpecial = b.comment("Flauta: dano de cada golpe de una bestia que llevas tocando quieto").defineInRange("flute_special", 3.0, 0.0, 1000.0);
         trickFluteBite = b.comment("Flauta: dano de cada mordisco cuando van a su aire").defineInRange("flute_bite", 0.3, 0.0, 1000.0);
         trickFluteHealth = b.comment("Flauta: vida de cada bestia a nivel 0").defineInRange("flute_health", 30.0, 1.0, 10000.0);
         trickFluteHealthLevel = b.comment("Flauta: vida que gana por nivel").defineInRange("flute_health_per_level", 0.5, 0.0, 100.0);
