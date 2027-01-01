@@ -34,6 +34,7 @@ habilidad nata, cuando el autor apruebe las bestias jugando.
 - **Cinco galerías distintas:** losas que se hunden, dardos de goma, suelo que no está, puertas que son pared y una bola que salió cuadrada. Toda trampa se ve antes de pisarla, si te paras. Ninguna hace daño, pero cada una que salta rompe una vasija del tesoro.
 - **Seguir a alguien que no mira dónde pisa,** comparar letras, hacer caso a unos papeles sin saber de quién son y poner tú las trampas.
 - **Dos finales,** y ninguno pega más fuerte. Con los dos te encuentras después notas en la pared, y siempre dicen la verdad.
+- **Los personajes de las tramas ya no empujan.** Temprano, esperando a tu lado, te metía debajo de la bola.
 
 ## [0.130.0] — 2027-01-01 — El nombre (#358)
 
