@@ -327,7 +327,7 @@ soldado de humo.
 **Sobre las 9 bestias (E3).** Se hacen de nuevo; los archivos de julio ya no valen. Orden, por parecido, decidido por el autor el 2026-12-30:
 **pegaso** (la prueba) · grifo y dragón · cerbero · kukulkán, hidra y kraken · fénix y bloop. Las nueve están en `main` (#333 y #344). No se eligen al renacer hasta que el autor las juegue y lo diga.
 
-Después: Calamidades ([lo que hace cada una y de dónde partir](blockbench/CALAMIDADES.md)) · el Primero (con bocetos, lo elige él) · los siete jefes ([cuerpos hechos](blockbench/JEFES.md)) · las seis alfas ([cuerpos hechos](blockbench/ALFAS.md)) · el Corazón Carmesí ([hechos el líder y la Arteria](blockbench/CARMESI.md)) · los Guardianes · las formas de las razas · la máquina de
+Después: Calamidades ([lo que hace cada una y de dónde partir](blockbench/CALAMIDADES.md)) · el Primero (con bocetos, lo elige él) · los siete jefes ([cuerpos hechos](blockbench/JEFES.md)) · las seis alfas ([cuerpos hechos](blockbench/ALFAS.md)) · el Corazón Carmesí ([hechos el líder, la Arteria y la Vena](blockbench/CARMESI.md)) · los Guardianes · las formas de las razas · la máquina de
 la Caldera · las formas de Hatsu que faltan · instructores y aliados.
 
 ### Qué tiene que traer cada modelo

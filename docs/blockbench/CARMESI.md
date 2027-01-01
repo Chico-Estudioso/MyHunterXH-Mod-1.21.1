@@ -1,6 +1,6 @@
 # El Corazón Carmesí
 
-Aquí está cómo es cada uno del sindicato, qué gestos lleva y lo que falta para verlo en su capítulo. **Están hechos el [Corazón Escarlata](#corazón-escarlata) y la [Arteria](#la-arteria-carmesí)**, que esperan el visto bueno del autor 🟨. **No están enganchados:** en el juego siguen llevando el cuerpo de persona de siempre, con su piel.
+Aquí está cómo es cada uno del sindicato, qué gestos lleva y lo que falta para verlo en su capítulo. **Están hechos el [Corazón Escarlata](#corazón-escarlata), la [Arteria](#la-arteria-carmesí) y [La Vena](#la-vena)**, que esperan el visto bueno del autor 🟨. **No están enganchados:** en el juego siguen llevando el cuerpo de persona de siempre, con su piel.
 
 Son gente del mod, no de la serie. La regla es del [guion](../GUION-HISTORIA.md): **el núcleo es escarlata y los miembros, púrpura**. Nadie con nombre muere.
 
@@ -8,7 +8,7 @@ Son gente del mod, no de la serie. La regla es del [guion](../GUION-HISTORIA.md)
 |---|---|---|---|
 | **Corazón Escarlata** | Dos fases. En la segunda se clava el Ojo de Aura: un rato con los nodos abiertos y otro con ellos cerrados. Desde el segundo renacer echa raíces | Que se vea de lejos si es momento de aguantar o de pegar | ✔ |
 | **Arteria Carmesí** | Segunda al mando. Frena y debilita, en la subasta | Que se note que manda sin levantar la voz | ✔ |
-| **La Vena** | Primera teniente, rapidísima. Aparece a tu espalda, y antes salta una chispa | Ligera y en tensión; el aviso tiene que verse en ella | |
+| **La Vena** | Primera teniente, rapidísima. Aparece a tu espalda, y antes salta una chispa | Ligera y en tensión; el aviso tiene que verse en ella | ✔ |
 | **El Sangrador** | Dirige el taller donde se saca el aura. Mientras quede una máquina en pie, se cura | Alto y de taller, con sus frascos encima | |
 | **El Forzado** | No tenía Nen y le abrieron los nodos a la fuerza. Pega fuerte y dura poco | El cuerpo no le aguanta lo que lleva dentro | |
 | **Miembro y Verdugo Púrpura** | Rasos: uno de cerca y otro de lejos | Uniforme, para distinguirlos de un vistazo | |
@@ -52,6 +52,25 @@ Frena y debilita, así que **toda ella es un torniquete**: una cinta roja le sub
 
 Y los comunes: `sit`, `stagger`, `greet` y `talk_*`.
 
+## La Vena
+
+![La Vena desde los cuatro lados, en silueta y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-carmesi-vena-body.png)
+
+**Es una corredora.** Cuchillas de correr en los pies, una coleta que es un rayo y las venas encendidas por encima de la ropa. En la máscara lleva la línea de su pulso, que va más deprisa cuanto más cerca está de salir. 53 huesos, 360 cubos y 26 animaciones; mide 2 bloques.
+
+**Nadie le ha visto la cara,** así que la máscara tiene una debajo: joven, con ojeras y pecas.
+
+| Momento | Gestos | Qué se ve |
+|---|---|---|
+| Quieta y corriendo | `idle`, `walk` | Salta de un pie a otro, al ritmo del pulso. Andar, no anda: corre, con los brazos atrás |
+| Su aviso | `charge` (25 tics, los de ahora) | «A sus puestos»: las manos al suelo. «Listos»: sube la cadera, y las chispas se la comen |
+| A tu espalda | `dash` | Llega derrapando, con una mano en el suelo |
+| De cerca | `attack` (pega en el tic 3) | Una patada con la cuchilla |
+| De lejos | `cast` (sale en el tic 10) | Carga el antebrazo y suelta la descarga con la palma |
+| Al caer | `death` y `kneel` | No muere: quiere volver a salir y las piernas no le responden. Se le cae la máscara, se sienta y se mira la mano. «Qué raro se ve todo... más despacio...» |
+
+Y los comunes: `sit`, `stagger`, `greet` y `talk_*`. Con `talk_right` dibuja la sangre dando la vuelta.
+
 ## Para engancharlos
 
 Cuando el autor los apruebe, en otro PR. **El Corazón:**
@@ -68,3 +87,10 @@ Cuando el autor los apruebe, en otro PR. **El Corazón:**
 2. En `AuctionEncounter`, `lights` cuando se apagan las luces: el chasquido va 12 tics después de empezar.
 3. Al vencerla, `death` mientras dice su última frase, en vez de desaparecer.
 4. Con `visuals_3d` apagado, el cuerpo de hoy. Fotos: quieta, el aro cerrado, el apagón y de rodillas.
+
+**La Vena:**
+
+1. `carmesi_vena` se dibuja con `carmesi_vena_body` a 0,5.
+2. En `VeinDuel`, `charge` al empezar el aviso (`DASH_WARNING`) y `dash` al aparecer. **Hoy puede andar y pegar mientras avisa:** si es así, el gesto se corta. Pararla sería cambiar el combate, y eso lo decide el autor.
+3. Al vencerla, `death` mientras habla, en vez de desaparecer.
+4. Con `visuals_3d` apagado, el cuerpo de hoy. Fotos: quieta, corriendo, a punto de salir, derrapando y sentada sin máscara.

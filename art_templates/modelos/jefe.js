@@ -16,11 +16,11 @@ const DEG = 180 / Math.PI, STEP = 0.05, NONE = [0, 0, 0], SPOTS = ['root', 'righ
 const len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), turn = (a, b) => Math.atan2(-(b[1] - a[1]), a[0] - b[0]); // 0 si cuelga recto, + hacia delante
 const rot = (...k) => ({ rotation: keys(...k) }), pos = (...k) => keys(...k);
 
-// toe, heel: lo que hay del tobillo a la punta y al talón. rise: a qué altura está el tobillo. sway: lo que se inclinan las piernas si la cadera se va de lado
+// toe, heel: lo que hay del tobillo a la punta y al talón. heel_low: lo bajo que queda el talón, si va a levantar mucho la punta (sentarse con las piernas estiradas). rise: a qué altura está el tobillo. sway: lo que se inclinan las piernas si la cadera se va de lado
 // own: { wings: [0, 0, 0] }: algo que se dice en la postura y que dress traduce a huesos; aquí, cómo está si no se dice
 // split: { chest: 0.55 } reparte lo que se dobla el tronco entre body y chest. dress(out, times, { length, loop, name }): lo que cada uno lleva colgando y va a su aire (para eso está hang)
 // tail: { names, rest, lag, on: ['body'] }: una cola que va por rumbos; cada tramo llega un poco después que el anterior, y al acabar están todos en su sitio
-module.exports = ({ hip: HIP, knee: KNEE, ankle: ANKLE, toe: TOE = 13.5, heel: HEEL = 5, rise: RISE = 4, sway = 1.4, rest: REST = {}, split = null, dress = null, own: OWN = {}, tail: TAIL = null }) => {
+module.exports = ({ hip: HIP, knee: KNEE, ankle: ANKLE, toe: TOE = 13.5, heel: HEEL = 5, heel_low: LOW = 0, rise: RISE = 4, sway = 1.4, rest: REST = {}, split = null, dress = null, own: OWN = {}, tail: TAIL = null }) => {
     const A = len(HIP, KNEE), B = len(KNEE, ANKLE), T0 = turn(HIP, KNEE), S0 = turn(KNEE, ANKLE);
     const leg = (root, foot) => {
         const hip = [HIP[0] + root[1], HIP[1] + root[2]], ankle = [ANKLE[0] + foot[1], ANKLE[1] + foot[2]], D = Math.min(A + B - 0.02, len(hip, ankle)), aim = turn(hip, ankle);
@@ -28,7 +28,7 @@ module.exports = ({ hip: HIP, knee: KNEE, ankle: ANKLE, toe: TOE = 13.5, heel: H
         return [(t - T0) * DEG, (s - S0) * DEG - (t - T0) * DEG, -(s - S0) * DEG + (foot[0] || 0)];
     };
     // Lo que hay que subir el tobillo para que, con la punta levantada o bajada, ni el talón ni la punta entren en el suelo
-    const clear = ([a, up, back]) => [a, Math.max(up, a < 0 ? TOE * Math.sin(-a / DEG) - RISE * (1 - Math.cos(a / DEG)) : HEEL * Math.sin(a / DEG)), back];
+    const clear = ([a, up, back]) => [a, Math.max(up, a < 0 ? TOE * Math.sin(-a / DEG) - RISE * (1 - Math.cos(a / DEG)) : HEEL * Math.sin(a / DEG) - LOW * (1 - Math.cos(a / DEG))), back];
 
     // La cola: en cada momento, cada tramo está donde el de delante estaba hace un poco. Cerca del final se ponen al día
     const tailAt = (track, t) => {
@@ -229,4 +229,17 @@ const GRIP = { open: [0, 0, 0], fist: [-96, -96, -46], claw: [-34, -34, -30], po
 module.exports.grip = (n, how, palm) => {
     const k = n === 'right' ? 1 : -1, [i, f, t] = GRIP[how];
     return { [n + '_index']: [0, 0, i * k], [n + '_fingers']: [0, 0, f * k], [n + '_thumb']: [0, 0, t * k], ...(palm === 'front' ? { [n + '_hand']: [80, 0, 86 * k] } : palm === 'up' ? { [n + '_hand']: [0, -90 * k, 0] } : palm === 'down' ? { [n + '_hand']: [0, 90 * k, 0] } : {}) };
+};
+// Las dos cosas juntas, para no repetirlas en cada uno:   const { to, both, floor, still, once } = hands(m, { split: 0.5 });
+//     to('right', [5, 43, -9], 'fist', { point, palm, pole })        ← reach y grip.   both(5, 43, -9, 'open', {…})   ← las dos manos, en espejo
+//     floor({ root, body }, 'right', [6, 2, -14], 'open', {…})       ← lo mismo, pero el sitio y los rumbos se cuentan desde el suelo, con el tronco como lo ponga esa postura: para apoyar una mano, o llevársela a la rodilla
+//     still(postura), once([x, y, z])                                ← una postura entera, o un valor, sin moverse: para act
+module.exports.hands = (m, { split = 0.5 } = {}) => {
+    const d = require('./donde'), mir = v => v && [-v[0], v[1], v[2]], once = v => [[0, v]], to = (n, spot, how, o) => ({ ...module.exports.reach(m, n, spot, o), ...module.exports.grip(n, how) });
+    const both = (x, y, z, how, { point, palm, pole = [1, -0.7, 0.3] } = {}) => ({ ...to('right', [x, y, z], how, { point, palm, pole }), ...to('left', [-x, y, z], how, { point: mir(point), palm: mir(palm), pole: mir(pole) }) });
+    const floor = ({ root = NONE, body = NONE }, n, spot, how, o = {}) => {
+        const f = d.frame(m, { root: { position: once(root) }, body: { rotation: once(body.map(v => v * (1 - split))) }, chest: { rotation: once(body.map(v => v * split)) } }, 0, 'chest'), turn = v => v && [0, 1, 2].map(k => f.m[0][k] * v[0] + f.m[1][k] * v[1] + f.m[2][k] * v[2]);
+        return to(n, d.inside(f, spot), how, { point: turn(o.point), palm: turn(o.palm), pole: turn(o.pole || [n === 'right' ? 1 : -1, 0.2, 0.6]) });
+    };
+    return { to, both, floor, once, still: p => Object.fromEntries(Object.entries(p).map(([b, v]) => [b, { rotation: once(v) }])) };
 };

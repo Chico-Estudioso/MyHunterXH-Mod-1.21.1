@@ -2,7 +2,7 @@
 // Cómo se escribe una postura, en jefe.js; las manos van a su sitio con reach.
 'use strict';
 const { wave } = require('./taller'), { at } = require('./patas'), d = require('./donde');
-const { more, grip, of, reach } = require('./jefe');
+const { more, grip, of, hands } = require('./jefe');
 const IO = 'easeInOutSine', OUT = 'easeOutQuad', IN = 'easeInQuad', BACK = 'easeOutBack', NONE = [0, 0, 0];
 
 module.exports = (m, { chains }) => {
@@ -12,14 +12,8 @@ module.exports = (m, { chains }) => {
     for (const [n, k] of [['right', 1], ['left', -1]]) { T.solid(n + '_leg', [2.9 * k, 38, 0], [3.1 * k, 22, -0.4], 4, 4); T.solid(n + '_shin', [3.1 * k, 22, -0.4], [3.3 * k, 6.6, 1.2], 4, 2.8); T.solid(n + '_foot', [3.3 * k, 5.4, 2.4], [4 * k, 1.4, -8], 2.4, 1.6); }
     T.solid('chest', [0, 51, 0], [0, 43, 0], 6, 4.4);
 
-    const to = (n, spot, how, o) => ({ ...reach(m, n, spot, o), ...grip(n, how) }), still = p => Object.fromEntries(Object.entries(p).map(([b, v]) => [b, { rotation: [[0, v]] }])), once = v => [[0, v]];
-    // hat: [0 en la cabeza, 1 donde diga hat_at]. hat_turn: cómo queda allí
-    const OWN = { ...T.own, hat: NONE, hat_at: [0, 0, 0], hat_turn: NONE };
-    const dress = (out, times, info) => {
-        const hat = out.hat, spot = out.hat_at, turn = out.hat_turn; delete out.hat; delete out.hat_at; delete out.hat_turn;
-        if (hat && hat.some(k => k[1][0])) { const all = times.map(t => { const w = at(hat, t)[0], p = d.put(m, out, t, 'hat', at(spot, t), at(turn, t)); return [t, p.position.map(v => v * w), p.rotation.map(v => v * w)]; }); out.hat = { position: all.map(([t, p]) => [t, p]), rotation: all.map(([t, , r]) => [t, r]) }; }
-        T.take(out, info);
-    };
+    const { to, both, still, once } = hands(m), HAT = d.shed(m, 'hat'), OWN = { ...T.own, ...HAT.own };
+    const dress = (out, times, info) => { HAT.dress(out, times); T.take(out, info); };
 
     // ── En reposo: un codo apoyado en la otra mano, y en los dedos, la punta de una cinta ──
     const CUP = to('left', [1.4, 41.6, -7.4], 'limp', { point: [1, 0.15, -0.1], palm: [0, 0.8, 0.6], pole: [-1, -0.9, 0.2] }), CHIN = (x = 0, y = 0) => to('right', [12 + x, 47.4 + y, -10], 'pinch', { point: [-0.1, 1, -0.25], palm: [-0.9, 0, 0.5], pole: [0.7, -1, 0.1] });
@@ -45,7 +39,6 @@ module.exports = (m, { chains }) => {
         [0.25, { root: [0, -1.6, -2.6], right: [0, 0, 4], left: [0, 0, -6], body: [-11, 27, 0], head: [5, -22, 2], ...THROW, ...SWEEP, ...AIM, right_ribbon: [1, 0, 0] }], [0.37, { root: [0, -1.4, -0.6], right: [0, 0, 2], left: [0, 0, -4], body: [3, -8, 0], head: [-3, 4, 4], ...PULL, ...SWEEP, ...AIM, right_ribbon: [0, 0, 0] }, OUT], [0.6, AIM, IO]);
     // El torniquete: echa las dos cintas, que te rodean, y da un tirón con las dos manos. Se cierra a la mitad, en el tic 10
     const LOOP = { right_ribbon_to: [0, 45, -32], left_ribbon_to: [0, 45, -32] }, ring = (k, r) => ({ right_ribbon: [0, k, r], left_ribbon: [0, k, r] });
-    const both = (x, y, z, how, o = {}) => ({ ...to('right', [x, y, z], how, { point: o.point, palm: o.palm, pole: o.pole || [1, -0.7, 0.3] }), ...to('left', [-x, y, z], how, { point: o.point && [-o.point[0], ...o.point.slice(1)], palm: o.palm && [-o.palm[0], ...o.palm.slice(1)], pole: o.pole ? [-o.pole[0], ...o.pole.slice(1)] : [-1, -0.7, 0.3] }) });
     const CAST = { body: [-5, 0, 0], root: [0, -1.4, -1], right: [0, 0, 2], left: [0, 0, -4], head: [2, 0, 4] }, OFFER = both(4.6, 48, -14.6, 'open', { point: [-0.1, 0.3, -1], palm: [-0.4, -1, 0] }), YANK = both(13.4, 46, -6, 'fist', { point: [0.2, 0.1, -1], palm: [-0.2, -1, 0], pole: [1, -0.2, 0.9] });
     go('cast', 1, false, [0, { ...LOOP, ...ring(0, 8) }], [0.14, { root: [0, -0.4, 1], body: [6, 0, 0], head: [-5, 0, 2], ...both(6, 44, -5, 'fist', { point: [-0.6, 0.8, -0.3], palm: [-0.4, 0, 1] }), ...LOOP, ...ring(0, 8) }, OUT], [0.28, { ...CAST, ...OFFER, ...LOOP, ...ring(1, 10) }, IN], [0.42, { ...CAST, ...OFFER, ...LOOP, ...ring(1, 9.4) }, IO],
         [0.5, { ...CAST, root: [0, -2.6, 1.4], body: [8, 0, 0], head: [-6, 0, 4], ...YANK, ...LOOP, ...ring(1, 3.4) }, IN], [0.66, { ...CAST, root: [0, -2.6, 1.6], body: [9, 0, 0], head: [-8, 0, 6], ...YANK, ...LOOP, ...ring(1, 3) }], [0.78, { root: [0, -1.4, 0.6], body: [5, 0, 0], head: [-6, 0, 6], ...both(10, 42, -6, 'limp', { point: [0, -0.2, -1], palm: [-0.5, -1, 0] }), ...LOOP, ...ring(0, 4) }, OUT], [1, { ...LOOP, ...ring(0, 8) }, IO]);

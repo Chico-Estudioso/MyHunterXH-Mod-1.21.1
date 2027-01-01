@@ -541,7 +541,7 @@ Pedido por el autor el 2026-12-31. Diseño: [`DISENO-GIGANTES.md`](DISENO-GIGANT
 
 | Código | Qué | Estado |
 |---|---|---|
-| E1 | Modelos del [Corazón Carmesí](blockbench/CARMESI.md): hechos los cuerpos del Corazón Escarlata y de la Arteria, sin enganchar. Faltan la Vena, el Sangrador, el Forzado y los Púrpura | 🔨 |
+| E1 | Modelos del [Corazón Carmesí](blockbench/CARMESI.md): hechos los cuerpos del Corazón Escarlata, la Arteria y la Vena, sin enganchar. Faltan el Sangrador, el Forzado y los Púrpura | 🔨 |
 | E2 | Modelo del Primero | ⬜ Antes, bocetos: lo elige el autor |
 | E3 | 9 bestias de Nen | 🔀 Las 9, en `main`: el Pegaso (#333) y el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra, el Kraken, el Fénix y el Bloop (#344). Sin jugar todavía. No se eligen al renacer hasta que lo diga el autor |
 | E3b | Las ocho [Calamidades](blockbench/CALAMIDADES.md) | 🔀 #347. Las ocho, en su combate. Sin jugar |
@@ -1089,6 +1089,14 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ---
 
 ## Diario
+
+### 2027-01-01 — La Vena, con su cuerpo
+
+- **Hecho:** el cuerpo de la [primera teniente](blockbench/CARMESI.md#la-vena): 53 huesos, 360 cubos y 26 animaciones. Su aviso de 25 tics es una salida de carreras, y aparece derrapando. Vencida, se le cae la máscara y se sienta. En la rama `claude/blockbench-carmesi`.
+- **Para reutilizar:** `shed`, para lo que se le cae a alguien, y `hands`, que también apoya las manos en el suelo. La Arteria ya los usa y sale idéntica.
+- **Comprobado fuera del juego:** nada suelto ni hundido, y la caída casa con el reposo de después.
+- **Una cosa para el autor:** hoy puede moverse mientras avisa. Para que se vea su salida entera habría que pararla 25 tics, y eso cambia el combate.
+- **Pendiente:** el visto bueno del autor y, con él, [engancharla](blockbench/CARMESI.md#para-engancharlos). **Nadie la ha visto en el juego.**
 
 ### 2027-01-01 — La Arteria Carmesí, con su cuerpo
 
