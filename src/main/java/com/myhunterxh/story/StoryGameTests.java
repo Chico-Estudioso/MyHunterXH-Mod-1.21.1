@@ -207,6 +207,7 @@ public final class StoryGameTests {
             robot.finished = true;
             if (!AuraEye.carries(p)) helper.fail("Acaba el arco sin el Ojo de Aura");
             if (robot.leftovers()) helper.fail("Quedan enemigos o máquinas de la historia en el mundo");
+            if (!robot.opened) helper.fail("El Corazón Escarlata cae sin haber abierto los nodos");
             for (NpcFeat feat : NpcFeat.values()) if (feat.clip.equals("death") && !robot.fallen.contains(feat.body)) helper.fail(feat.body + " ha acabado el arco sin arrodillarse");
             remove(p);
             helper.succeed();
@@ -224,6 +225,8 @@ public final class StoryGameTests {
         private boolean finished;
         /** Quienes han caído a su manera, y el combate que se tiene que acabar con ellos aunque sigan de rodillas. */
         private final Set<String> fallen = new HashSet<>();
+        /** Ya se ha visto al Corazón con los nodos abiertos. */
+        private boolean opened;
         private StoryEncounter ending;
         private int endsBy;
 
@@ -265,15 +268,18 @@ public final class StoryGameTests {
                 openNodes();
                 return;
             }
+            boolean fell = false;
             for (WorldNpcEntity foe : List.copyOf(fight.foes())) {
                 foe.invulnerableTime = 0;
                 if (!foe.isAlive()) continue;
+                opened |= foe.getPosture() == AbstractNenNpc.Posture.OPEN;
                 foe.hurt(p.damageSources().playerAttack(p), 2000.0F);
                 if (foe.isAlive() || !foe.wearsOwn() || NpcFeat.fall(foe.body().id()) == 0) continue;
                 if (foe.getPosture() != AbstractNenNpc.Posture.FALLEN) helper.fail(foe.body().id() + " no cae a su manera en " + chapter);
                 fallen.add(foe.body().id());
+                fell = true;
             }
-            if (fight.foesLeft() > 0 || chapter != UnderworldChapter.VENA && chapter != UnderworldChapter.TALLER && chapter != UnderworldChapter.SUBASTA && chapter != UnderworldChapter.CORAZON) return;
+            if (!fell || fight.foesLeft() > 0 || chapter == UnderworldChapter.CARAVANA || chapter == UnderworldChapter.NODOS) return; // en esos dos llega más gente
             ending = fight;
             endsBy = ticks + 3;
         }
