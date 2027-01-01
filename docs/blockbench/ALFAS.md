@@ -111,6 +111,8 @@ Está hecho de la misma piedra que pisa, en capas, con el ámbar que se le ha id
 
 Desde el #362 🔀. El autor dio el visto bueno el 2027-01-01.
 
+![Las seis alfas de pie, vencidas y en mitad de sus golpes, con la marca del suelo debajo. Fotos del juego](../img/caza-alfas-juego.jpg)
+
 | Qué | Dónde |
 |---|---|
 | Cuánto crece cada una, lo que avanza en una vuelta de sus patas y con qué huesos mira | `hunt/alpha/AlphaForm` |

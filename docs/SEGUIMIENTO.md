@@ -1098,6 +1098,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **No cambia ningún número:** ni vida, ni daño, ni avisos, ni descansos, ni cajas de golpes.
 - **Para reutilizar:** `entity/ClockController` mueve un modelo con el reloj del combate. Sale del de las Calamidades, y ahora lo comparten. Sirve para los siete jefes.
 - **Dos cosas para el autor:** solo rugen a media vida si están quietas, y la caja de la tortuga es más baja que su caparazón.
+- **Visto en fotos:** las seis, de pie, echadas, pegando y vencidas, en [una lámina](img/caza-alfas-juego.jpg). Cada golpe cae en su marca. Sus líneas `ALFA` de la CI son iguales que en `main`.
 - **Sin probar en juego:** T532.
 
 ### 2027-01-01 — Las seis alfas de Pórpora, con su cuerpo (#357)

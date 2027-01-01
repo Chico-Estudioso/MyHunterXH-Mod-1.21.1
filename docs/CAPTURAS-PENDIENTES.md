@@ -406,17 +406,17 @@ aguanta, y `-fuera`.
 
 ## Las alfas en su caza
 
-Trabajo `cliente (pantallas)`. Se hacen solas: `python art_templates/hatsus/nube.py <rama> pantallas caza-`.
+Trabajo `cliente (pantallas)`. Se hacen solas: `python art_templates/hatsus/nube.py <rama> pantallas caza-`. Vistas el 2027-01-01, juntas en [esta lámina](img/caza-alfas-juego.jpg).
 
 | Foto | Está bien si… | Estado |
 |---|---|---|
-| `caza-alfas` | Las seis de pie, enteras y apoyadas en el suelo | ⬜ |
-| `caza-alfas-echadas` | Las seis descansando, sin hundirse | ⬜ |
-| `caza-alfas-cuerpos`, `caza-cuerpos` | Tumbadas como caen, sin flotar y sin luz en los ojos | ⬜ |
-| `caza-alpha-wolf` y las otras cinco | Tres a la vez, cada una en un golpe distinto y justo al pegar. El cuerpo, hacia la marca | ⬜ |
-| `caza-tigre-corre` | Corre de lado a lado, con las patas abiertas | ⬜ |
-| `caza-lobo-salta`, `-cae` | En el aire y, después, con las manos en la marca | ⬜ |
-| `caza-gusano-cava`, `-sale`, `-fuera` | Clavado donde estaba; saliendo dentro de la marca; y fuera, en el mismo sitio | ⬜ |
+| `caza-alfas` | Las seis de pie, enteras y apoyadas en el suelo | 👁️ |
+| `caza-alfas-echadas` | Las seis descansando, sin hundirse | 👁️ |
+| `caza-alfas-cuerpos`, `caza-cuerpos` | Tumbadas como caen, sin flotar y sin luz en los ojos | 👁️ |
+| `caza-alpha-wolf` y las otras cinco | Tres a la vez, cada una en un golpe distinto y justo al pegar. El cuerpo, hacia la marca | 👁️ |
+| `caza-tigre-corre` | Corre de lado a lado, con las patas abiertas | 👁️ |
+| `caza-lobo-salta`, `-cae` | En el aire y, después, con las manos en la marca | 👁️ |
+| `caza-gusano-cava`, `-sale`, `-fuera` | Clavado donde estaba; saliendo dentro de la marca; y fuera, en el mismo sitio | 👁️ |
 
 **Lo que una foto no dice:** si patinan, si el salto despega a tiempo y si se nota el corte cuando acaba un golpe y echa a correr. Eso es cosa de jugar: T532.
 
@@ -427,7 +427,7 @@ Una línea por cosa: nombre de la foto, qué se ve y qué debería verse.
 | Foto | Qué se veía | Cómo va |
 |---|---|---|
 | `bestia-hidra-delante`, `bestia-kukulkan-rafaga-…` y otras con escamas | El cielo a través de los cuellos y del morro | Arreglado con `GlowMaskLayer`, y visto en las fotos: macizos |
-| `objetos-inventario` | Se abre por la pestaña de bloques de construcción: no sale ningún objeto del mod, así que no demuestra nada | Arreglado: se abre en supervivencia. Falta ver la foto. En la barra de abajo de `objetos-ojos-*` sí se ven los dibujos planos |
+| `objetos-inventario` | Se abre por la pestaña de bloques de construcción: no sale ningún objeto del mod, así que no demuestra nada | Arreglado, y visto: se abre en supervivencia y los 17 salen con su dibujo plano |
 | `bestia-fenix-ojos-rafaga-1393` | Una cinta de la cola por delante de tus ojos | Arreglado, y visto en la tanda siguiente: en la ráfaga las tres se abren en alto y la vista queda libre |
 
 ## Cada cosa nueva
