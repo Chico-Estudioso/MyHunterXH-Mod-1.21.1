@@ -266,10 +266,11 @@ public final class NenCommand {
                 .then(Commands.literal("tunica")
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> robe(ctx.getSource())))
-                // /hxh raza <cuál>  → pasas a ser de esa raza y se abre su carnet; piezas <nota> → su mesa y con qué hacerse las diez; hatsu → despierta ya el suyo
+                // /hxh raza <cuál>  → pasas a ser de esa raza y se abre su carnet; piezas <nota> → su mesa y con qué hacerse las diez; hatsu → despierta ya el suyo; aldea → le enseña el de su aldea
                 .then(Commands.literal("raza")
                         .requires(s -> s.hasPermission(2))
                         .then(Commands.literal("hatsu").executes(ctx -> birth(ctx.getSource())))
+                        .then(Commands.literal("aldea").executes(ctx -> village(ctx.getSource())))
                         .then(Commands.literal("piezas")
                                 .then(Commands.argument("nota", StringArgumentType.word())
                                         .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
@@ -783,6 +784,22 @@ public final class NenCommand {
         com.myhunterxh.race.Races.refresh(player);
         NenCapabilityProvider.sync(player);
         source.sendSuccess(() -> Component.translatable(com.myhunterxh.race.birth.Births.of(cap.race().race()).nameKey()), true);
+        return 1;
+    }
+
+    /** Le enseña el Hatsu de la aldea de su raza y, si ya lo sabía, se lo deja listo para lanzar. */
+    private static int village(CommandSourceStack source) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            source.sendFailure(Component.translatable("cmd.myhunterxh.players_only"));
+            return 0;
+        }
+        INenCapability cap = NenCapabilityProvider.get(player);
+        com.myhunterxh.race.birth.Births.teach(player);
+        com.myhunterxh.race.birth.VillageHatsu own = com.myhunterxh.race.birth.Births.villageOf(cap.race().race());
+        cap.setHatsuCooldown(own.id(), 0);
+        NenCapabilityProvider.sync(player);
+        source.sendSuccess(() -> Component.translatable(own.nameKey()), true);
         return 1;
     }
 

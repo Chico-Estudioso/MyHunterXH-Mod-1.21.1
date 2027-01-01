@@ -20,7 +20,7 @@ public final class Clashing {
 
     private static final Map<String, Double> REACH = Map.ofEntries(
             Map.entry("jajanken_rock", 6.0), Map.entry("aura_ward", 6.0), Map.entry("aura_burst", 5.0), Map.entry("aura_radiation", 6.5),
-            Map.entry("big_bang_impact", 10.0), Map.entry("skin_fortification", 10.0), Map.entry("rose_bomb", 14.0), Map.entry("nen_volley", 16.0),
+            Map.entry("big_bang_impact", 10.0), Map.entry("skin_fortification", 10.0), Map.entry("rose_bomb", 14.0), Map.entry("canon_nucleo", 14.0), Map.entry("nen_volley", 16.0),
             Map.entry("nen_whisper", 20.0), Map.entry("nen_punch_ranged", 24.0), Map.entry("nen_ball", 24.0), Map.entry("blood_lance", 24.0),
             Map.entry("double_orb", 24.0), Map.entry("ripper_cyclotron", 24.0));
 

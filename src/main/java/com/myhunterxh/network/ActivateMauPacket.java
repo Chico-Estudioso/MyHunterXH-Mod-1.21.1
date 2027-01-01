@@ -91,6 +91,7 @@ public record ActivateMauPacket() implements CustomPacketPayload {
             return;
         }
 
+        com.myhunterxh.race.birth.RedMist.solid(player);
         if (!mau.execute(player, cap)) return;
         com.myhunterxh.hatsu.CastAnim.release(player, com.myhunterxh.hatsu.CastFocus.ofMau(equippedId, type));
 

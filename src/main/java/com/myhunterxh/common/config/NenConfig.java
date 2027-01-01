@@ -747,6 +747,11 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue birthLastLife, birthRayLife, birthRayDamage, birthRayMore, birthRayRange, birthRayRestMore, birthBloodAura, birthBloodLife, birthBloodPull, birthBloodRange,
             birthBloodSip, birthLanceDamage, birthWhipDamage, birthWhipRange, birthCableAura, birthCableDamage, birthCableRange, birthCableSpeed, birthTideAura, birthTideWet,
             birthTideDamage, birthTideRange, birthTidePush, birthHowlAura, birthHowlRange, birthLimbsDamage, birthLimbsRange;
+    // --- Hatsus de la aldea ---
+    public final ModConfigSpec.IntValue villageFlockSeconds, villageFlockPeople, villageFlockRest, villageMistTicks, villageMistRest, villageCannonHot, villageCannonRest,
+            villageBubbleSeconds, villageBubbleRest, villageRendRest, villageBiteRest;
+    public final ModConfigSpec.DoubleValue villageFlockAura, villageFlockRange, villageMistAura, villageCannonAura, villageCannonDamage, villageCannonRange, villageCannonFar,
+            villageBubbleAura, villageBubbleRange, villageRendAura, villageRendDamage, villageRendRange, villageBiteAura, villageBiteDamage, villageBiteRange, villageBiteLeast, villageBiteMost;
     public final ModConfigSpec.DoubleValue clanHealthBonus;
     public final ModConfigSpec.DoubleValue clanSpeedBonus;
     public final ModConfigSpec.DoubleValue clanAttackBonus;
@@ -1174,6 +1179,36 @@ public final class NenConfig {
         birthLimbsEvery = b.comment("Mollogones: ticks entre un golpe y otro").defineInRange("limbs_every", 16, 1, 1200);
         birthLimbsParry = b.comment("Mollogones: ticks entre un golpe que paran y otro").defineInRange("limbs_parry_ticks", 80, 1, 12000);
         birthLimbsRest = b.comment("Mollogones: segundos de recarga, desde que salen").defineInRange("limbs_rest_seconds", 30, 0, 3600);
+        b.pop();
+        b.comment("El Hatsu que le ensenan a cada raza en su aldea. Renacer no lo quita").push("village");
+        villageFlockAura = b.comment("Bandada: aura que cuesta").defineInRange("flock_aura", 24.0, 0.0, 10000.0);
+        villageFlockRange = b.comment("Bandada: bloques que ocupa la nube a cada lado").defineInRange("flock_range", 9.0, 0.0, 64.0);
+        villageFlockSeconds = b.comment("Bandada: segundos que dura. Los enemigos se quedan sin ver y marcados hasta que se acaba").defineInRange("flock_seconds", 6, 0, 600);
+        villageFlockPeople = b.comment("Bandada: ticks que se queda sin ver otra persona, como mucho").defineInRange("flock_people_ticks", 60, 0, 1200);
+        villageFlockRest = b.comment("Bandada: segundos de recarga").defineInRange("flock_rest_seconds", 20, 0, 3600);
+        villageMistAura = b.comment("Niebla roja: aura que cuesta").defineInRange("mist_aura", 26.0, 0.0, 10000.0);
+        villageMistTicks = b.comment("Niebla roja: ticks que dura").defineInRange("mist_ticks", 40, 0, 1200);
+        villageMistRest = b.comment("Niebla roja: segundos de recarga").defineInRange("mist_rest_seconds", 22, 0, 3600);
+        villageCannonAura = b.comment("Canon del nucleo: aura que cuesta sin cargar").defineInRange("cannon_aura", 34.0, 0.0, 10000.0);
+        villageCannonDamage = b.comment("Canon del nucleo: dano a cada uno de la fila sin cargar").defineInRange("cannon_damage", 15.0, 0.0, 1000.0);
+        villageCannonRange = b.comment("Canon del nucleo: bloques a los que llega sin cargar").defineInRange("cannon_range", 12.0, 0.0, 64.0);
+        villageCannonFar = b.comment("Canon del nucleo: bloques de mas a plena carga").defineInRange("cannon_range_more", 8.0, 0.0, 64.0);
+        villageCannonHot = b.comment("Canon del nucleo: segundos que se queda sin lo bueno y sin lo malo de sus piezas").defineInRange("cannon_hot_seconds", 6, 0, 600);
+        villageCannonRest = b.comment("Canon del nucleo: segundos de recarga").defineInRange("cannon_rest_seconds", 14, 0, 3600);
+        villageBubbleAura = b.comment("Burbuja: aura que cuesta").defineInRange("bubble_aura", 28.0, 0.0, 10000.0);
+        villageBubbleRange = b.comment("Burbuja: bloques del centro al borde").defineInRange("bubble_range", 3.5, 0.0, 32.0);
+        villageBubbleSeconds = b.comment("Burbuja: segundos que dura").defineInRange("bubble_seconds", 8, 0, 600);
+        villageBubbleRest = b.comment("Burbuja: segundos de recarga").defineInRange("bubble_rest_seconds", 24, 0, 3600);
+        villageRendAura = b.comment("Desgarro: aura que cuesta").defineInRange("rend_aura", 28.0, 0.0, 10000.0);
+        villageRendDamage = b.comment("Desgarro: dano de cada uno de los tres zarpazos").defineInRange("rend_damage", 5.0, 0.0, 1000.0);
+        villageRendRange = b.comment("Desgarro: bloques a los que llega").defineInRange("rend_range", 4.5, 0.0, 64.0);
+        villageRendRest = b.comment("Desgarro: segundos de recarga").defineInRange("rend_rest_seconds", 9, 0, 3600);
+        villageBiteAura = b.comment("Dentellada: aura que cuesta").defineInRange("bite_aura", 26.0, 0.0, 10000.0);
+        villageBiteDamage = b.comment("Dentellada: dano").defineInRange("bite_damage", 12.0, 0.0, 1000.0);
+        villageBiteRange = b.comment("Dentellada: bloques a los que llega").defineInRange("bite_range", 4.0, 0.0, 64.0);
+        villageBiteLeast = b.comment("Dentellada: parte de su vida que se cura si el otro estaba entero").defineInRange("bite_heal_least", 0.02, 0.0, 1.0);
+        villageBiteMost = b.comment("Dentellada: parte de su vida que se cura si el otro estaba en las ultimas").defineInRange("bite_heal_most", 0.1, 0.0, 1.0);
+        villageBiteRest = b.comment("Dentellada: segundos de recarga").defineInRange("bite_rest_seconds", 10, 0, 3600);
         b.pop();
         b.pop();
 
