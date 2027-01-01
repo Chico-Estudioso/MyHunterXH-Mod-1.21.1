@@ -195,6 +195,7 @@ import com.myhunterxh.exam.QuestionBank;
 import com.myhunterxh.hatsu.CastFocus;
 import com.myhunterxh.hatsu.HatsuCastMode;
 import com.myhunterxh.hatsu.HatsuRegistry;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.clash.Clashes;
 import com.myhunterxh.hatsu.custom.Counterpart;
 import com.myhunterxh.hatsu.custom.CustomEffect;
@@ -2368,7 +2369,12 @@ public final class ClientCheck {
         for (Teacher t : List.of(Teacher.GON, Teacher.KILLUA, Teacher.ILLUMI, Teacher.RAZOR)) {
             screen(mc, "mentor-" + t.id, () -> new TrainingScreen(t.entity().create(mc.level)));
         }
-        for (Teacher t : List.of(Teacher.GON, Teacher.KILLUA, Teacher.SHIZUKU, Teacher.MERUEM)) {
+        // La cuarta técnica, con la rama abierta y sin abrir, y las mismas dos en el Árbol.
+        screen(mc, "mentor-cuarta", () -> new TrainingScreen(Teacher.KILLUA.entity().create(mc.level)).read(3));
+        screen(mc, "mentor-leyendo", () -> new TrainingScreen(Teacher.LEORIO.entity().create(mc.level)).read(3));
+        screen(mc, "paraguas-cuarta", () -> new UmbrellaTreeScreen().open("killua", "blink_step"));
+        screen(mc, "paraguas-cerrado", () -> new UmbrellaTreeScreen().open("gon", "aura_burst"));
+        for (Teacher t : List.of(Teacher.GON, Teacher.KILLUA, Teacher.BISCUIT, Teacher.SHIZUKU, Teacher.MERUEM)) {
             screen(mc, "agenda-" + t.id, () -> phone().show(t));
         }
         clan(mc);
@@ -3607,14 +3613,33 @@ public final class ClientCheck {
         }));
         then(6, () -> { });
         screen(mc, "examinador-listo", ExamBriefScreen::new);
-        // Ya con Nen y un encargo a medias, y después en los arcos siguientes, donde la línea es más larga.
+        // Con su primer Hatsu recién aprendido: las teclas con las que sale.
         then(1, () -> server(p -> {
             INenCapability cap = NenCapabilityProvider.get(p);
             Compass.forget(p);
             cap.setExamCompleted(true);
             cap.setNenUnlocked(true);
             cap.setNenType(NenType.EMITTER);
-            cap.learnHatsu("nen_ball");
+            Loadout.learn(cap, "nen_ball");
+            NenCapabilityProvider.sync(p);
+        }));
+        then(30, ClientSpeech::clear);
+        then(6, () -> photo(mc, "misiones-panel-hatsu"));
+        screen(mc, "misiones-hatsu", () -> phone().tab(3));
+        // Con una estrella y sin Gyo: la lección de Hisoka sale apagada, y dice qué pide.
+        then(1, () -> server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            cap.setHunterXP(HunterRank.STAR_1.getXpThreshold());
+            NenProgression.recalculate(cap);
+            NenCapabilityProvider.sync(p);
+        }));
+        then(6, () -> { });
+        screen(mc, "mentor-hisoka", () -> new TrainingScreen(Teacher.HISOKA.entity().create(mc.level)));
+        then(1, () -> server(p -> NenCapabilityProvider.get(p).setHunterXP(0)));
+        // Ya con un encargo a medias, y después en los arcos siguientes, donde la línea es más larga.
+        then(1, () -> server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            cap.incrementAbilityUsage("nen_ball");
             cap.setMissionsCompleted(1);
             NenProgression.recalculate(cap);
             HunterContracts.accept(p, HunterContracts.Category.MASS);
@@ -3631,6 +3656,7 @@ public final class ClientCheck {
         }));
         then(30, ClientSpeech::clear); // lo que toca ya lo ha dicho: sin quien habla se ve el panel entero
         then(6, () -> photo(mc, "misiones-panel-historia"));
+        screen(mc, "misiones-netero", () -> phone().missions(MissionLog.Kind.TECHNIQUE)); // como al renacer: sin nadie que enseñe
         // La lista entera, con algo de cada apartado, y una elegida para la pantalla.
         then(1, () -> server(p -> {
             INenCapability cap = NenCapabilityProvider.get(p);
@@ -3646,7 +3672,7 @@ public final class ClientCheck {
         }));
         then(30, ClientSpeech::clear);
         screen(mc, "misiones-todo", () -> phone().tab(3));
-        for (MissionLog.Kind kind : List.of(MissionLog.Kind.STAR, MissionLog.Kind.LESSONS, MissionLog.Kind.HUNT, MissionLog.Kind.FOUND, MissionLog.Kind.PAST)) {
+        for (MissionLog.Kind kind : List.of(MissionLog.Kind.TECHNIQUE, MissionLog.Kind.STAR, MissionLog.Kind.LESSONS, MissionLog.Kind.HUNT, MissionLog.Kind.FOUND, MissionLog.Kind.PAST)) {
             screen(mc, "misiones-" + kind.id(), () -> phone().missions(kind));
         }
         then(1, () -> { cfg.missionPanelOn.set(false); server(p -> PhoneLogic.handle(p, "follow:star")); });
@@ -3655,6 +3681,20 @@ public final class ClientCheck {
         then(6, () -> { ClientSpeech.clear(); photo(mc, "misiones-panel-apagado"); });
         then(1, () -> cfg.missionPanelOn.set(true));
         then(6, () -> photo(mc, "misiones-panel-seguida"));
+        // Con la rama de Leorio abierta: los usos y el vínculo de la próxima, en el Teléfono y en el panel.
+        then(1, () -> server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            cap.addCompletedTrust(Teacher.LEORIO.id);
+            cap.unlockUmbrella(Teacher.LEORIO.umbrella().id());
+            Loadout.learn(cap, Teacher.LEORIO.umbrella().rootTechniqueId());
+            for (int i = 0; i < 12; i++) cap.incrementAbilityUsage(Teacher.LEORIO.umbrella().rootTechniqueId());
+            cap.addMentorLoyalty(Teacher.LEORIO.id, 14);
+            NenCapabilityProvider.sync(p);
+            PhoneLogic.handle(p, "follow:technique");
+        }));
+        then(6, ClientSpeech::clear);
+        screen(mc, "misiones-proxima", () -> phone().missions(MissionLog.Kind.TECHNIQUE));
+        then(6, () -> photo(mc, "misiones-panel-proxima"));
         then(1, () -> server(p -> {
             Compass.forget(p);
             p.getInventory().load(before.getList("bolsa", Tag.TAG_COMPOUND));

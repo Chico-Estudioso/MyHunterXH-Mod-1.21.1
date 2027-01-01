@@ -115,19 +115,19 @@ def focuses(call="put"):
 
 @lru_cache(None)
 def teachers():
-    """Las dos listas de quién enseña qué: la del árbol y la del personaje."""
+    """Quién enseña qué, del árbol, y de qué tipo y rango es cada personaje."""
     tree, person = {}, {}
     for m in re.finditer(r'def\("\w+", "[^"]*", "(\w+)", NenType\.(\w+), MentorRank\.(\w+),([^;]*)\);', java("hatsu/umbrella/HatsuUmbrellas.java")):
         tree[m[1]] = m[2], m[3], re.findall(r'"(\w+)"', m[4])
-    for m in re.finditer(r'registerMentor\(\s*"(\w+)", MentorRank\.(\w+), NenType\.(\w+),([^;]*)\);', java("common/registry/ModEntities.java")):
-        person[m[1]] = m[3], m[2], re.findall(r'"(\w+)"', m[4])
+    for m in re.finditer(r'registerMentor\(\s*"(\w+)", MentorRank\.(\w+), NenType\.(\w+)\);', java("common/registry/ModEntities.java")):
+        person[m[1]] = m[3], m[2]
     return tree, person
 
 
 def fits():
     """Cuántas técnicas caben en la pantalla de un instructor."""
-    m = re.search(r"Math\.min\((\d+), open\.nodes\(\)\.size\(\)\)", java("client/screen/UmbrellaTreeScreen.java"))
-    return int(m[1]) if m else 99
+    m = re.search(r"FOUR = \{(.*?)\};", java("client/screen/UmbrellaTreeScreen.java"))
+    return m[1].count("{") if m else 99
 
 
 def numbers(rank):
@@ -224,13 +224,11 @@ def hatsu(who):
     if born:
         add(OK, "Quién lo enseña", f"su aldea, con Births.teach: es de {t['race']}" if village else f"nadie: es de nacimiento, de {t['race']}", texts)
     else:
-        tree, person = ({m: v for m, v in side.items() if who in v[2]} for side in teachers())
-        if not tree and not person:
-            add(NO, "Quién lo enseña", "nadie: hatsu/umbrella/HatsuUmbrellas.java, build(), y common/registry/ModEntities.java, registerMentor")
-        else:
-            has(tree.keys() == person.keys(), "Quién lo enseña", ", ".join(tree), f"está en {'HatsuUmbrellas' if tree else 'ModEntities'} y no en la otra lista ({'ModEntities' if tree else 'HatsuUmbrellas'})")
+        tree = {m: v for m, v in teachers()[0].items() if who in v[2]}
+        has(tree, "Quién lo enseña", ", ".join(tree), "nadie: hatsu/umbrella/HatsuUmbrellas.java, build()", "MentorTests.everyHatsuCanBeLearned")
+        if tree:
             for m, (kind, rank, all_) in tree.items():
-                if kind != t["type"] or list(RANKS).index(rank) > list(RANKS).index(t["rank"]): # una de un rango más sí: la aguja de Illumi
+                if kind != t["type"]: # de otro rango sí: la aguja de Illumi, la cadena de Silva
                     add(ASK, "Quién lo enseña", f"{m} es {kind} {rank}, y la técnica, {t['type']} {t['rank']}")
                 if all_.index(who) >= fits():
                     add(NO, "Quién lo enseña", f"es la {all_.index(who) + 1}.ª de {m} y su pantalla dibuja {fits()}: client/screen/UmbrellaTreeScreen.java, spots()")
@@ -400,14 +398,12 @@ def lists():
     tree, person = teachers()
     for m in sorted(tree.keys() | person.keys()):
         a, b = tree.get(m), person.get(m)
-        if not a or not b or a[:2] != b[:2] or set(a[2]) != set(b[2]):
-            out.append((NO, f"{m}: HatsuUmbrellas y ModEntities no dicen lo mismo"))
-        elif a[2] != b[2]:
-            out.append((ASK, f"{m}: las mismas técnicas, en otro orden, en HatsuUmbrellas y en ModEntities"))
+        if not a or not b or a[:2] != b:
+            out.append((NO, f"{m}: HatsuUmbrellas y ModEntities no dicen lo mismo de su tipo o de su rango"))
     for where, ids in {"hatsu/CastFocus.java": focuses(), "client/hatsu/Looks.java": pairs("client/hatsu/Looks.java", "ALL ="), "hatsu/clash/Clashing.java": pairs("hatsu/clash/Clashing.java", "REACH =").keys() | listed("hatsu/clash/Clashing.java", "NEVER ="),
                        "hatsu/element/Elements.java": pairs("hatsu/element/Elements.java", "TECHNIQUES =").keys() | listed("hatsu/element/Elements.java", "OWN ="), "hunt/Wounds.java": pairs("hunt/Wounds.java", "TECHNIQUES ="),
                        "nen/in/InHandler.java": listed("nen/in/InHandler.java", "PLAIN ="), "gametest/HatsuTests.java": re.findall(r'(?:trial|TRIALS\.put)\("(\w+)"', java("gametest/HatsuTests.java")),
-                       "quien lo enseña": [i for v in (*tree.values(), *person.values()) for i in v[2]], "art_templates/hatsus/hatsus.json": data(ART / "hatsus/hatsus.json")["hatsus"]}.items():
+                       "quien lo enseña": [i for v in tree.values() for i in v[2]], "art_templates/hatsus/hatsus.json": data(ART / "hatsus/hatsus.json")["hatsus"]}.items():
         out += [(NO, f"{i} está en {where} y no es ninguna técnica") for i in sorted(set(ids) - known)]
     kinds = {k.lower() for k in re.findall(r"^    ([A-Z_]+)\(", java("shu/ShuCategory.java"), re.M)}
     used = {k.split(".")[-1] for k in lang("es_es") if k.startswith("shu.myhunterxh.category.")}
@@ -474,7 +470,7 @@ def nuevo(a):
               ("Su herida, si corta, pincha, golpea o quema, en hunt/Wounds.java", f'Map.entry("{who}", Wound.…)'),
               ("Si no toca a nadie, en nen/in/InHandler.java, PLAIN", f'"{who}"'),
               ("Su prueba, en gametest/HatsuTests.java", mine("gametest/HatsuTests.java", r'^ *trial\("ID".*;$')),
-              (f"Quién lo enseña, en hatsu/umbrella/HatsuUmbrellas.java y otra vez en common/registry/ModEntities.java. De {kind} {rank}: {', '.join(free) or 'nadie todavía'}. En su pantalla caben {fits()}", f'"{who}"'),
+              (f"Quién lo enseña, en hatsu/umbrella/HatsuUmbrellas.java. De {kind} {rank}: {', '.join(free) or 'nadie todavía'}. En su pantalla caben {fits()}", f'"{who}"'),
               ("Los textos, en lang/es_es.json y lang/en_us.json", "\n      ".join(f'"hatsu.myhunterxh.{who}{k}": "…",' for k in TEXTS)),
               ("El aspecto, por docs/blockbench/RECETA-HATSUS.md, que se enseña antes. Al aprobarse, en client/hatsu/Looks.java y en READY, de hatsu/HatsuLook.java", f'Map.entry("{who}", new {camel}Fx())   ·   "{who}"'),
               ("Sus fotos, en client/dev/ClientCheck.java", mine("client/dev/ClientCheck.java", r'look\(mc, mend, home, how, "ID".*;$')),

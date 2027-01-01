@@ -508,16 +508,24 @@ El vínculo va de 0 a 100. Todo es una vez al día con cada instructor, así que
 | Duelo ganado o perdido | 5 o 2 |
 | Regalo: oro, esmeralda, diamante, netherita | 1, 2, 3, 6 |
 | Lo que más le gusta | 5 |
-| Pasar su prueba | 10, una sola vez |
-| Aprender una rama suya | 5 |
+| Pasar su prueba | 11, una sola vez. Con una lección de bronce son 15 justos: lo que pide la segunda técnica |
+| Aprender una técnica suya | 5 |
+
+| Técnica de su rama | Usos de la primera | Vínculo |
+|---|---|---|
+| Segunda, tercera y cuarta | 20, 40 y 60 | 15, 30 y 45 |
+
+La cuarta es la de MO3, y la tienen ocho. Con 18 de vínculo al día como mucho, el 45 son unos tres días de juego con esa persona. Las gemas, los fragmentos y la estrella van por el rango de la técnica, no por el de quien la enseña.
 
 | Trato | Desde | Qué da |
 |---|---|---|
-| Conocido y Alumno | 10 y 25 | Te presenta a un colega de su rango |
-| Discípulo | 50 | Sus técnicas cuestan un 10 % menos de aura |
-| Compañero | 80 | Y se recargan un 10 % antes |
+| Trato y Enseñanza | 10 y 25 | Te presenta a un colega de su rango |
+| Confianza | 50 | Netero te abre el rango siguiente o te presenta a alguien más, y sus técnicas cuestan un 10 % menos de aura |
+| Amistad | 80 | Y se recargan un 10 % antes |
 
-Haciéndolo todo bien cada día son 18: Compañero en unos cinco días de juego con uno solo, y nadie puede tener a los dieciocho a la vez sin dedicarse a ello.
+**Lo que cobra Illumi** por su prueba: 2.000 Jenny (hasta #PRIN, 5.000). Un encargo sin estrella paga 500 y cinco monedas de 100: son dos encargos cambiando las monedas en la Cámara Acorazada, o cuatro sin cambiarlas.
+
+Haciéndolo todo bien cada día son 18: Amistad en unos cinco días de juego con uno solo, y nadie puede tener a los dieciocho a la vez sin dedicarse a ello.
 
 **Experiencia de una lección**: 3, 5 u 8 % de lo que pide tu nivel, y solo las dos primeras del día. Como mucho, un nivel cada seis o siete días: es un empujón, no la
 forma de subir. Matar a un instructor ya no existe: hinca la rodilla y no da nada.
@@ -533,6 +541,9 @@ forma de subir. Matar a un instructor ya no existe: hinca la rodilla y no da nad
 | Descarga | 9, 14, 20 | 26 | 0 |
 | Sombras | 4, 6, 8 | 7 | 0 |
 | Lo que no ves | 8, 12, 16 | 18 a 21 | 0 |
+
+**Recién salido del Examen** (nivel 1, sin ninguna postura) las seis primeras lecciones se tienen que poder aprobar. La CI las juega así y falla si alguna no llega a bronce: líneas `LECCION … novato`. En Posturas, a quien sabe pocas se le pide
+también encender y apagar el aura, y como ya sabe qué viene, el tiempo se acorta antes: 5 ticks menos cada vez, en vez de 3.
 
 Quedarse quieto no da nada en ninguna. El oro se alcanza en seis; en Sombras, quien prueba se queda en plata. Falta ver cómo le sale a una persona (T110).
 

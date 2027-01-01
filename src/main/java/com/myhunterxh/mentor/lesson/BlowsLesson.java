@@ -38,7 +38,7 @@ final class BlowsLesson extends Lesson {
     @Override
     protected void struck(AbstractNenNpc who) {
         if (!auraOn()) {
-            player.displayClientMessage(Component.translatable("lesson.myhunterxh.golpes.aura"), true);
+            player.displayClientMessage(Component.translatable("lesson.myhunterxh.golpes.aura", Component.keybind("key.myhunterxh.toggle_aura")), true);
             return;
         }
         if (ticks - last < BEAT) return;
