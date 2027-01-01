@@ -5,7 +5,7 @@
 
 Cada cara es un dibujo de 8x8 escrito con letras: la primera dice de qué es (s piel, h pelo, w y e el ojo, m la boca, f pecas, x cicatriz, y las suyas) y el
 número, lo clara que es. Los lados, la nuca y la coronilla salen de hasta dónde baja el pelo. Así la misma cara se pinta con otra piel, otro pelo y otros
-ojos cambiando solo el tono ({@code tone}). La ropa de la foto no es ninguna de las seis de generar.py: quien se busca ya se ha cambiado, y si no, sería una pista.
+ojos cambiando solo el tono ({@code tone}): los cuatro de cada una los da {@code tones}, y son los de la gente que hay junto al fuego. La ropa de la foto no es ninguna de las seis de generar.py: quien se busca ya se ha cambiado, y si no, sería una pista.
 """
 import importlib.util, os, random, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -632,6 +632,47 @@ def danger(i): return i // (len(FACES) // DANGERS) + 1
 
 
 def money(n): return '{:,}'.format(n).replace(',', '.')
+
+
+# ── Los otros tres ────────────────────────────────────────────────────────────
+
+def light(c): return .299 * c[0] + .587 * c[1] + .114 * c[2]
+
+
+def like(c, by):
+    """El color de {@code by}, igual de claro que {@code c}: en una foto en sepia salen los dos igual."""
+    want, have = light(c), max(1, light(by))
+    out = [v * want / have for v in by]
+    top = max(out)
+    if top > 255: out = [want + (v - want) * (255 - want) / (top - want) for v in out]   # no cabe: menos color y la misma luz
+    return tuple(round(v) for v in out)
+
+
+# El pelo y los ojos de los otros tres, para el pelo oscuro y para el claro. Se cambia solo el color: lo claro que es cada pelo lo enseña la foto.
+DARK_HAIR = [(112, 22, 16), (20, 56, 116), (22, 84, 44), (84, 30, 104), (96, 54, 20)]
+LIGHT_HAIR = [(244, 196, 84), (150, 196, 240), (246, 160, 186), (160, 222, 168), (200, 176, 240)]
+EYES = [(40, 124, 64), (40, 92, 170), (134, 74, 24), (116, 48, 150), (30, 128, 132), (160, 40, 40)]
+CHROMA = dict(clara='rosada dorada ceniza', rosada='clara dorada palida', palida='clara dorada rosada', dorada='clara tostada ceniza', tostada='dorada curtida ceniza',
+              curtida='dorada rosada morena', morena='curtida dorada ceniza', oscura='curtida tostada ceniza', ceniza='clara curtida dorada')
+
+
+def vivid(c, k): return [max(0, min(255, light(c) + (v - light(c)) * k)) for v in c]
+
+
+def far(c, others): return min(sum(abs(a - b) for a, b in zip(c, o)) for o in others) if others else 999
+
+
+def tones(i):
+    """Los cuatro tonos de una cara: el de la foto y otros tres igual de claros, para que la foto no descarte a nadie."""
+    own = FACES[i][2]
+    skin = next(k for k, v in SKINS.items() if v is own['skin'])
+    hair_mid, out = own['hair'][3], [own]
+    for n, other in enumerate(CHROMA[skin].split()):
+        pool = DARK_HAIR if light(hair_mid) < 150 else LIGHT_HAIR
+        hue = max(pool, key=lambda c: far(like(hair_mid, c), [o['hair'][3] for o in out]))
+        eye = max(EYES, key=lambda c: far(like(own['eye'], c), [o['eye'] for o in out]))
+        out.append(dict(skin=[like(a, vivid(b, 1.2)) for a, b in zip(own['skin'], SKINS[other])], hair=[like(c, hue) for c in own['hair']], eye=like(own['eye'], eye)))
+    return out
 
 
 def person(i, look=None):

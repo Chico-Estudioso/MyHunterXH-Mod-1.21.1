@@ -75,7 +75,8 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 - **Las tumbas del Cazador de Tesoros** 🔀 (`tomb/`): una al día. El plano, sin clases de Minecraft, `TombPlan`; puesta en el mundo, `Tomb`; la de cada mapa, `Dig`; cuándo se da uno y lo que paga, `Tombs`; lo que lleva cada cual, `TombState`; lo que dicen las notas, `Notes`. Config `tomb`.
 - **Las consultas del Médico** 🔀 (`clinic/`): una al día. El libro, `Ill`, `Pulse` y `Dose`; cada paciente, `Patient`; mirar, escuchar, preguntar y tratar, `Ward`; la carpa, `Tent`; cuándo hay y lo que paga, `Clinic`; lo que lleva cada cual, `ClinicState`; seguir un pulso, `PulseTrack`. Config `clinic`.
 - **Carteles de «Se busca»** 🔀 (`bounty/`): tres al día para cualquiera con Nen. Todo lo de un cartel sale de su semilla (`Poster`); por dónde va, en `BountyState`; lo que hay en el mundo, en `Pursuit`, que
-  lo pone al acercarse y lo recoge. Pelea como uno corriente de tu nivel, más duro según su peligro (`WantedEntity`). Config `bounty`. Trama, sin confirmar (OF6).
+  lo pone al acercarse y lo recoge. Pelea como uno corriente de tu nivel, más duro según su peligro (`WantedEntity`). Config `bounty`. Trama, sin confirmar (OF6). Los quince carteles son del autor: tres caras por peligro, y quien está junto
+  al fuego lleva la del suyo (`Look`, 15 caras × 6 ropas × 4 colores). El papel, el retrato y la cifra que se paga los dibuja `client/ui/WantedSheet`. Colgados de verdad, como cuadros, cinco en el Puesto de Cazadores y diez en la Sede. [Cómo se ven](archivados/DISENO-PROFESIONES.md#1-el-cartel).
 - **Atributos** ✅ (sin confirmar en juego): seis por jugador, de 0 a 100. Reglas en `nen/system/HunterAttributes`; mini
   bonificaciones con estado en `AttributeBonuses`. Los puntos ganados se calculan, no se suman. Config `attributes`.
 - **Comparación** ✅ (sin confirmar en juego): `RivalSheets` saca el hexágono y el veredicto de los números de combate del

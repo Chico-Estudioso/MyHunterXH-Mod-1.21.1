@@ -112,7 +112,7 @@ Mirado en el código y comparando los dibujos, no de memoria.
 | Quién | Qué pasa |
 |---|---|
 | **La Caldera** | Cuatro caras para quince oficios |
-| **Los que se buscan** | Doce caras para todos los carteles, hechas por un programa |
+| **Los que se buscan** | Quince caras, una por cada cartel del autor, con seis ropas y cuatro colores. Las hace un programa, y [los carteles](../archivados/DISENO-PROFESIONES.md#1-el-cartel) están pintados con ellas: cambiar una cara es cambiar su cartel |
 | **Las tramas, los expedientes y Cruelo** | Sesenta y cinco caras hechas por un programa. Ocho personas ya tienen la suya buena, y [las otras seis caras](GENTE.md#la-misma-persona-en-otra-versión) de cinco de ellas salen de ahí |
 | **El Coliseo** | Quince luchadores con nombre y con la cara de otro |
 | **Los Yevia** | Es la única familia sin sus ocho. Solo está Milo Lucifer |

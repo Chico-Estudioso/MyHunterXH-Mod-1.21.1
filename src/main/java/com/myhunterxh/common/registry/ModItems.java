@@ -745,6 +745,7 @@ public final class ModItems {
                         output.accept(JENNY.get());
                         output.accept(HUNTER_COMPUTER.get());
                         output.accept(HUNTER_PHONE.get());
+                        for (int face = 0; face < com.myhunterxh.bounty.Look.FACES; face++) output.accept(com.myhunterxh.bounty.Look.picture(face));
                         output.accept(ModBlocks.CLAN_BANNER.get());
                         output.accept(HUNTER_PROFILE.get());
                         output.accept(EXAM_SHEET.get());
