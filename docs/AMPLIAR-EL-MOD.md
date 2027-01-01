@@ -169,6 +169,8 @@ Es el que trae una raza. Pide lo mismo, con estos cambios:
 | **Quién lo enseña** | Nadie. No va en ninguna de las dos listas |
 | **Textos** | Uno más: `birth.myhunterxh.<id>.price`, lo que se paga. Aquí sí avisa `BirthTests.everyRaceIsBornWithOne` |
 
+**El de la aldea** es igual, pero hereda de `VillageHatsu`, va en la segunda lista de `Births.register` y sus números están en `race.village`. No se despierta solo: lo da `Births.teach`. Lo que tiene que hacer y lo que no se prueba en `VillageTests`.
+
 ### Verlo
 
 `/hxh hatsu learn <id>` lo aprende sin pedir nada. Las fotos de un borrador se piden solas con `gh workflow run build.yml --ref <rama> -f que=lanzados` (o `cuerpo`, `mente`, `hatsus`, según en qué lista de `ClientCheck` lo pongas). Si tarda más de cinco segundos y medio en acabar, va también en `LONG`: si no, la foto falla.

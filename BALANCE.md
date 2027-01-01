@@ -1130,6 +1130,29 @@ La alarma sube 20 por segundo mientras te ven, y 40 a menos de seis bloques: gri
 
 **Enemigos enormes** (`giants`). Kolumflower tiene 1200 de vida y 25 más por nivel; PilarDeath, 1400 y 20 más. Cerrados, un golpe tuyo les quita como mucho un 4 % de la vida; abiertos, un 10 %, y un 16 % si se abren del todo. Quieto se cae en 37 y 55 s, con 13 golpes; jugando bien se ganan en 54 y 70 s. La tabla, en [`DISENO-GIGANTES.md`](docs/DISENO-GIGANTES.md#lo-medido).
 
+## 38. Los Hatsus de la aldea
+
+Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#los-seis-de-la-aldea-en-el-juego). Los números, en `race.village`.
+
+| Hatsu | Aura | Recarga | Qué hace |
+|---|---|---|---|
+| Bandada | 24 | 20 s | 6 s, a 9 bloques. Deja sin ver y marcados a los enemigos; a una persona, 3 s sin ver como mucho |
+| Niebla roja | 26 | 22 s | 2 s sin que nada le haga daño |
+| Cañón del núcleo | 34, y más al cargar | 14 s | 15 de base a cada uno de la fila. Alcance de 12 a 20. Después, 6 s sin piezas |
+| Burbuja | 28 | 24 s | 8 s, 3,5 bloques de radio |
+| Desgarro | 28 | 9 s | Tres de 5 de base, a 4,5 bloques, y sangrando a nivel 3 |
+| Dentellada | 26 | 10 s | 12 de base, a 4 bloques. Cura de un 2 a un 10 % de la vida |
+
+**Lo que pegan es un cálculo, no una medida.** A nivel 40, los Hatsus ya medidos quitan unas 11,4 por cada punto de base. Con eso saldrían así, y hay que cambiarlo por lo que digan sus líneas `HATSU`:
+
+| Hatsu | Quitaría | Con qué se compara (medido) |
+|---|---|---|
+| Cañón del núcleo | 170 a cada uno, y 507 con toda la carga | Bola de Nen: 159 y 473, por 30 de aura y 5 s |
+| Desgarro | 170 a cada uno, entre los tres | Nova de Escarcha: 92 a cada uno, por 27 de aura y 7,5 s. Ciclotrón, de Maestro: 209, con 10 s |
+| Dentellada | 136, y cura | Lanza de Sangre: 105 y cura 5, por 29 de aura y 7 s |
+
+**Por qué no sustituyen a los normales:** los tres que pegan quitan parecido a uno de su nivel y tardan más en volver. El Cañón da a toda la fila, y lo paga con casi el triple de espera que la Bola y con las piezas. Los otros tres no hacen daño, y recargan al menos el triple de lo que duran.
+
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).
 - Afinar vida de Meruem: con su perfil ronda 1160 a nivel 39 (la nota anterior de ~245 no contaba el perfil).

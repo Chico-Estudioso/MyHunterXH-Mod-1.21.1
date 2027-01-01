@@ -101,7 +101,7 @@ def techniques():
             out[m[1]] = dict(type=m[2], rank=m[3], aura=float(m[4]), rest=int(m[5]) / 20, learn=float(m[6]), file=f, code=code, born=False)
     for f in sorted((JAVA / "race/birth").glob("*.java")):
         if m := re.search(r'super\("(\w+)", Race\.(\w+), NenType\.(\w+)', read(f)):
-            out[m[1]] = dict(type=m[3], rank=None, race=m[2], file=f, code=read(f), born=True)
+            out[m[1]] = dict(type=m[3], rank=None, race=m[2], village="extends VillageHatsu" in read(f), file=f, code=read(f), born=True)
     for t in out.values():
         code = t["code"]
         t["how"] = "mantenido" if "return HatsuCastMode.CHANNELED" in code else "conjurado" if "return HatsuCastMode.CAST_TIME" in code else "cargado" if "int maxChargeTicks" in code else "instantáneo"
@@ -144,7 +144,9 @@ def hatsu(who):
     out, code, born = [], t["code"], t["born"]
     add = lambda mark, what, detail, guard=NOBODY: out.append((mark, what, detail, guard))
     has = lambda ok, what, good, bad, guard=NOBODY: add(OK if ok else NO, what, good if ok else bad, guard)
-    call = "extends BirthHatsu" if born else f'new HatsuTechnique("{who}"'
+    village = born and t["village"]
+    texts = "VillageTests.everyVillageTeachesOne" if village else "BirthTests.everyRaceIsBornWithOne"
+    call = ("extends VillageHatsu" if village else "extends BirthHatsu") if born else f'new HatsuTechnique("{who}"'
 
     if born:
         cls = t["file"].stem
@@ -220,7 +222,7 @@ def hatsu(who):
     has(re.search(rf'(trial|TRIALS\.put)\("{who}"', java("gametest/HatsuTests.java")), "Prueba", "en HatsuTests", f'falta trial("{who}", …) en gametest/HatsuTests.java, TRIALS', "HatsuTests.everyTechniqueWorks")
 
     if born:
-        add(OK, "Quién lo enseña", f"nadie: es de nacimiento, de {t['race']}", "BirthTests.everyRaceIsBornWithOne")
+        add(OK, "Quién lo enseña", f"su aldea, con Births.teach: es de {t['race']}" if village else f"nadie: es de nacimiento, de {t['race']}", texts)
     else:
         tree, person = ({m: v for m, v in side.items() if who in v[2]} for side in teachers())
         if not tree and not person:
@@ -236,12 +238,12 @@ def hatsu(who):
     keys = [f"hatsu.myhunterxh.{who}{k}" for k in TEXTS] + ([f"birth.myhunterxh.{who}.price"] if born else [])
     keys += [f"hatsu.myhunterxh.fail.{m}" for m in re.findall(r'fail\(p, "(\w+)"', code)] + re.findall(r'translatable\("([\w.]+)"[,)]', code)
     lost = untold(*dict.fromkeys(keys))
-    has(not lost, "Textos", f"{len(set(keys))} claves, en los dos idiomas", "faltan " + ", ".join(lost), "BirthTests.everyRaceIsBornWithOne" if born else NOBODY)
+    has(not lost, "Textos", f"{len(set(keys))} claves, en los dos idiomas", "faltan " + ", ".join(lost), texts if born else NOBODY)
     has(re.search(rf'look\(mc, mend, home, [^,]+, "{who}"|String id = "{who}"', java("client/dev/ClientCheck.java")), "Fotos", "en ClientCheck", f'sin look(…, "{who}", …) en client/dev/ClientCheck.java')
     if not born:
         has(f"`{who}`" in read(REPO / "docs/HATSU_MECHANICS.md"), "Papeles", "en HATSU_MECHANICS.md", "sin su fila en docs/HATSU_MECHANICS.md. Las cifras, de su línea HATSU en la CI")
     name = lang("es_es").get(f"hatsu.myhunterxh.{who}", who)
-    return f"{name} ({who}) · {t['type']} · {RANKS.get(t['rank'], 'de nacimiento')} · {t['how']}", out
+    return f"{name} ({who}) · {t['type']} · {RANKS.get(t['rank'], 'de la aldea' if village else 'de nacimiento')} · {t['how']}", out
 
 
 # ── Un uso de Shu ────────────────────────────────────────────────────────────

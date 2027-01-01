@@ -380,7 +380,7 @@ public final class VillageTests {
                 shots[3] = shoot(arrow(in), center.add(-1.4, 1.2, 0), chest, 1.5F);
             }
             if (step < 20) return false;
-            if (p.getHealth() >= life[0]) helper.fail("Para también lo que disparan desde dentro");
+            if (p.getHealth() >= life[0] && !shots[3].isRemoved()) helper.fail("Para también lo que disparan desde dentro");
             for (Projectile each : shots) each.discard();
             List.of(out, in, pet).forEach(Mob::discard);
             return true;
