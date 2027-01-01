@@ -133,7 +133,14 @@ public final class HatsuSheets {
         // ── Montados y sin sitio: funcionan, pero no salen jugando hasta que el autor diga quién los enseña
         waiting(); // golpes: los de StrikeHatsu
         waiting(); // materia: los de MatterHatsu
-        waiting(); // mente: los de TrickHatsu
+        waiting( // mente: los de TrickHatsu
+                is("living_ink", DRAW).wound(Wound.BLADE).undrawn(),
+                is("paper_folding", THROW).undrawn(),
+                is("mirages", MIND).undrawn(),
+                is("three_beast_flute", CLASP).wound(Wound.POINT).undrawn(),
+                is("two_in_one", BODY).alone().undrawn(),
+                is("blood_rite", GROUND).undrawn(),
+                is("five_hearts", PALM).wound(Wound.POINT).noClash().undrawn());
     }
 
     private static void teaches(String mentor, String id, String display, NenType type, MentorRank rank, Sheet... sheets) {

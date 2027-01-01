@@ -852,6 +852,13 @@ public final class NenConfig {
     public final ModConfigSpec.BooleanValue vow;
     public final ModConfigSpec.DoubleValue vowStrength;
 
+    // --- Los Hatsus que enganan, invocan o piden un precio, y el Arma con voluntad ---
+    public final ModConfigSpec.IntValue trickInkTicks, trickInkFlight, trickPaperSenses, trickMirageTicks, trickFluteTicks, trickHostTicks,
+            trickRiteSample, trickRiteTicks, trickHeartLevel, trickHeartHook, trickHeartWait, trickBladeFood, trickBladeHunger;
+    public final ModConfigSpec.DoubleValue trickInkTiger, trickInkSense, trickInkSketch, trickPaperBurst, trickPaperVenom, trickPaperEar,
+            trickMirageRadius, trickFluteSpecial, trickFluteBite, trickFluteHealth, trickFluteHealthLevel, trickHostShare, trickHostPrice,
+            trickRiteCut, trickRitePower, trickRiteMost, trickRiteBoss, trickHeartLife, trickBladeBite, trickBladeDrain, trickBladeShare;
+
     // --- Talismanes de Nen (bonus por tipo, escalado por afinidad) ---
     public final ModConfigSpec.DoubleValue talHealth;
     public final ModConfigSpec.DoubleValue talDamage;
@@ -1313,6 +1320,43 @@ public final class NenConfig {
         reactShatter = b.comment("Quiebra: dano").defineInRange("shatter", 7.0, 0.0, 1000.0);
         reactBlast = b.comment("Estallido: dano a cada uno").defineInRange("blast", 5.0, 0.0, 1000.0);
         reactPlagueTicks = b.comment("Contagio: ticks de veneno II").defineInRange("plague_ticks", 100, 0, 72000);
+        b.pop();
+
+        b.comment("Los Hatsus que enganan, invocan o piden un precio, y el Arma con voluntad").push("hatsu_tricks");
+        trickInkTicks = b.comment("Tinta viva: ticks que dura lo que sale del papel").defineInRange("ink_ticks", 200, 1, 72000);
+        trickInkTiger = b.comment("Tinta viva: dano de cada zarpazo del tigre. Como el dano base de un Hatsu, igual que los demas de aqui").defineInRange("ink_tiger", 2.0, 0.0, 1000.0);
+        trickInkFlight = b.comment("Tinta viva: ticks que te lleva el pajaro").defineInRange("ink_flight_ticks", 160, 1, 72000);
+        trickInkSense = b.comment("Tinta viva: hasta donde huelen los ratones").defineInRange("ink_sense", 28.0, 1.0, 128.0);
+        trickInkSketch = b.comment("Tinta viva: dano de cada golpe de tu dibujo con el cuadro casi vacio. Lleno, el doble").defineInRange("ink_sketch", 1.2, 0.0, 1000.0);
+        trickPaperBurst = b.comment("Papel: dano al estallar").defineInRange("paper_burst", 8.0, 0.0, 1000.0);
+        trickPaperVenom = b.comment("Papel: dano de cada pulso de la nube de veneno").defineInRange("paper_venom", 2.0, 0.0, 1000.0);
+        trickPaperSenses = b.comment("Papel: ticks que rastrea o escucha").defineInRange("paper_senses_ticks", 1200, 20, 72000);
+        trickPaperEar = b.comment("Papel: a cuantos bloques oye el que escucha").defineInRange("paper_ear", 12.0, 1.0, 64.0);
+        trickMirageTicks = b.comment("Espejismos: ticks que dura un engano si nadie lo rompe").defineInRange("mirage_ticks", 100, 1, 72000);
+        trickMirageRadius = b.comment("Espejismos: radio del suelo que no es").defineInRange("mirage_radius", 4.0, 1.0, 16.0);
+        trickFluteTicks = b.comment("Flauta: ticks que aguantan las tres bestias").defineInRange("flute_ticks", 600, 20, 72000);
+        trickFluteSpecial = b.comment("Flauta: dano de cada golpe de una bestia que llevas tocando quieto").defineInRange("flute_special", 1.8, 0.0, 1000.0);
+        trickFluteBite = b.comment("Flauta: dano de cada mordisco cuando van a su aire").defineInRange("flute_bite", 0.3, 0.0, 1000.0);
+        trickFluteHealth = b.comment("Flauta: vida de cada bestia a nivel 0").defineInRange("flute_health", 30.0, 1.0, 10000.0);
+        trickFluteHealthLevel = b.comment("Flauta: vida que gana por nivel").defineInRange("flute_health_per_level", 0.5, 0.0, 100.0);
+        trickHostTicks = b.comment("Dos en uno: ticks que se aguanta dentro").defineInRange("host_ticks", 600, 20, 72000);
+        trickHostShare = b.comment("Dos en uno: parte de cada golpe que se lleva la criatura y no quien va dentro").defineInRange("host_share", 0.5, 0.0, 1.0);
+        trickHostPrice = b.comment("Dos en uno: parte de la vida que cuesta que la criatura muera contigo dentro").defineInRange("host_price", 0.15, 0.0, 0.9);
+        trickRiteSample = b.comment("Ritual de sangre: ticks que sirve la sangre de quien has herido").defineInRange("rite_sample_ticks", 1200, 20, 72000);
+        trickRiteTicks = b.comment("Ritual de sangre: ticks que aguanta el circulo").defineInRange("rite_ticks", 240, 20, 72000);
+        trickRiteCut = b.comment("Ritual de sangre: parte de tu vida maxima que te cuesta cada corte").defineInRange("rite_cut", 0.12, 0.01, 0.9);
+        trickRitePower = b.comment("Ritual de sangre: dano al otro por perder tu vida entera").defineInRange("rite_power", 60.0, 0.0, 1000.0);
+        trickRiteMost = b.comment("Ritual de sangre: lo mas que puede hacer un ritual entero").defineInRange("rite_most", 30.0, 0.0, 1000.0);
+        trickRiteBoss = b.comment("Ritual de sangre: parte que le llega a un jefe").defineInRange("rite_boss", 1.0 / 3.0, 0.0, 1.0);
+        trickHeartLevel = b.comment("Cinco corazones: nivel minimo de quien tiene un corazon que valga").defineInRange("heart_level", 20, 0, 1000);
+        trickHeartHook = b.comment("Cinco corazones: ticks para vencer a quien ya tienes cogido").defineInRange("heart_hook_ticks", 400, 20, 72000);
+        trickHeartLife = b.comment("Cinco corazones: parte de la vida con la que te levantas").defineInRange("heart_life", 0.35, 0.01, 1.0);
+        trickHeartWait = b.comment("Cinco corazones: ticks hasta que otro corazon puede levantarte").defineInRange("heart_wait_ticks", 6000, 0, 720000);
+        trickBladeFood = b.comment("Arma con voluntad: aura que tiene que comer para aceptarte").defineInRange("blade_food", 600, 1, 1000000);
+        trickBladeBite = b.comment("Arma con voluntad: vida que te quita en cada golpe mientras no te acepta").defineInRange("blade_bite", 2.0, 0.0, 1000.0);
+        trickBladeDrain = b.comment("Arma con voluntad: aura que le come al rival en cada golpe").defineInRange("blade_drain", 8.0, 0.0, 1000.0);
+        trickBladeShare = b.comment("Arma con voluntad: parte de lo que come que te da a ti").defineInRange("blade_share", 0.5, 0.0, 1.0);
+        trickBladeHunger = b.comment("Arma con voluntad: ticks sin comer hasta que vuelve a morderte").defineInRange("blade_hunger_ticks", 12000, 20, 7200000);
         b.pop();
 
         b.push("mau");

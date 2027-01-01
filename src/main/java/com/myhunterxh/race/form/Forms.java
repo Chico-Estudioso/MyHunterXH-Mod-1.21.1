@@ -169,7 +169,7 @@ public final class Forms {
     }
 
     /** ¿Está encima de una de las dos murallas del Continente? Volando no se cruzan. */
-    static boolean isWall(Player p) { return isWall(p, p.getX(), p.getZ()); }
+    public static boolean isWall(Player p) { return isWall(p, p.getX(), p.getZ()); }
 
     static boolean isWall(Player p, double x, double z) {
         if (p.level().dimension() != Porpora.DIM) return false;

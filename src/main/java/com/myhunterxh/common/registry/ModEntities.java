@@ -60,6 +60,11 @@ public final class ModEntities {
                             .clientTrackingRange(10)
                             .build(entityKey("smoke_soldier")));
 
+    /** Lo que alguien dibuja, pliega o llama con una flauta: pelea o hace recados por él y se deshace solo. No se guarda. */
+    public static final Supplier<EntityType<com.myhunterxh.entity.ConjuredEntity>> CONJURED = ENTITIES.register("conjured",
+            () -> EntityType.Builder.<com.myhunterxh.entity.ConjuredEntity>of(com.myhunterxh.entity.ConjuredEntity::new, MobCategory.MISC)
+                    .sized(0.9F, 0.9F).noSave().clientTrackingRange(10).updateInterval(2).build(entityKey("conjured")));
+
     /** El Cristal. No se guarda: lo lleva {@code hatsu/AuraCrystal}. */
     public static final Supplier<EntityType<com.myhunterxh.entity.AuraCrystalEntity>> AURA_CRYSTAL = ENTITIES.register("aura_crystal",
             () -> EntityType.Builder.<com.myhunterxh.entity.AuraCrystalEntity>of(com.myhunterxh.entity.AuraCrystalEntity::new, MobCategory.MISC).sized(2.0F, 2.0F).fireImmune().noSave().clientTrackingRange(10)
