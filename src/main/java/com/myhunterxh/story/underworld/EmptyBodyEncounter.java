@@ -1,6 +1,7 @@
 package com.myhunterxh.story.underworld;
 
 import com.myhunterxh.common.registry.ModWorldNpcs;
+import com.myhunterxh.entity.Citizen;
 import com.myhunterxh.entity.NpcFeat;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.story.StoryPlaces;
@@ -23,7 +24,10 @@ final class EmptyBodyEncounter extends UnderworldEncounter {
     @Override
     protected void begin(ServerPlayer p) {
         var dante = ally(p, ModWorldNpcs.ALDEANO_CAZADOR.get(), StoryPlaces.around(center, 0, ROOM), "Dante");
-        if (dante != null) freeze(dante, true);
+        if (dante != null) {
+            dante.setFace(Citizen.CANTERO.face()); // siempre la misma
+            freeze(dante, true);
+        }
         WorldNpcEntity forzado = foe(p, ModWorldNpcs.FORZADO.get(), StoryPlaces.around(center, 180, ROOM), "§5Forzado");
         if (forzado != null) freeze(forzado, true);
 

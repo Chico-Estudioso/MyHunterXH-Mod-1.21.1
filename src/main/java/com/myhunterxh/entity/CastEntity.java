@@ -78,7 +78,7 @@ public class CastEntity extends SceneEntity {
     public String actor() { return cast().actor(); }
 
     @Override
-    public ResourceLocation getTextureLocation() { return cast().texture(); }
+    public ResourceLocation getTextureLocation() { return Citizen.byFace(face()) instanceof Citizen one ? one.texture() : cast().texture(); }
 
     @Override
     public void tick() {

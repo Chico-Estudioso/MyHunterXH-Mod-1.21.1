@@ -16,7 +16,9 @@ import com.myhunterxh.boss.BossDef;
 import com.myhunterxh.boss.BossMode;
 import com.myhunterxh.boss.Bosses;
 import com.myhunterxh.boss.fight.BossBrain;
+import com.myhunterxh.caldera.Folk;
 import com.myhunterxh.caldera.Press;
+import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.client.GroundWait;
 import com.myhunterxh.client.NenCombatBar;
 import com.myhunterxh.client.clash.ClientClash;
@@ -215,6 +217,8 @@ import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.gacha.GachaPrize;
 import com.myhunterxh.mission.HunterContracts;
 import com.myhunterxh.common.registry.ModWorldNpcs;
+import com.myhunterxh.worldgen.Calderas;
+import com.myhunterxh.worldgen.SiteDrawing;
 import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.exam.QuestionBank;
@@ -3927,12 +3931,24 @@ public final class ClientCheck {
             p.setGameMode(GameType.SURVIVAL);
             p.getInventory().clearContent();
             clearStage(p);
-            p.level().setBlockAndUpdate(p.blockPosition().offset(0, 0, 3), ModBlocks.CALDERA_PRESS.get().defaultBlockState());
-            List<EntityType<WorldNpcEntity>> folk = List.of(ModWorldNpcs.CALDERA_OBRERO.get(), ModWorldNpcs.CALDERA_VECINA.get(), ModWorldNpcs.CALDERA_REMENDADA.get(), ModWorldNpcs.CALDERA_AUTOMATA.get());
-            for (int i = 0; i < folk.size(); i++) npc(p, folk.get(i), i * 1.4 - 2.1, 4.6, 180, AbstractNenNpc.Posture.NONE);
         }));
-        then(20, () -> look(mc, new Vec3(0, 2.1, 0.2), new Vec3(0, 0.95, 4)));
+        // Todos los de la encendida, cada uno con la cara que lleva allí: ocho por fila, y cada fila un escalón más arriba que la de delante.
+        then(1, () -> server(p -> {
+            List<SiteDrawing.Person> plan = SiteDrawing.of(Calderas.Kind.LIT.site(), 0, 0).people.stream().filter(who -> who.name().isEmpty()).toList();
+            for (int i = 0; i < plan.size(); i++) {
+                BlockPos at = p.blockPosition().offset(4 - i % 8, i / 8, 4 + i / 8 * 2);
+                if (i >= 8) p.level().setBlockAndUpdate(at.below(), Blocks.POLISHED_DEEPSLATE.defaultBlockState());
+                WorldNpcEntity one = Towns.place(p.serverLevel(), Folk.byId(plan.get(i).who()), at, 180, Folk.face(plan, i));
+                one.setNoAi(true);
+            }
+        }));
+        then(20, () -> look(mc, new Vec3(0, 3.2, -1.2), new Vec3(0, 1.5, 5)));
         then(12, () -> photo(mc, "caldera-gente"));
+        then(1, () -> server(p -> {
+            clearStage(p);
+            for (var e : p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(16))) e.discard();
+            p.level().setBlockAndUpdate(p.blockPosition().offset(0, 0, 3), ModBlocks.CALDERA_PRESS.get().defaultBlockState());
+        }));
         screen(mc, "prensa-vacia", () -> new PressScreen(new OpenPressPacket(5, 2, 16, false)));
         then(1, () -> { inside(mc); server(Press::stock); });
         then(12, () -> server(Press::open));

@@ -79,7 +79,7 @@ Veintinueve, de los dibujos y las skins que mandó el autor el 2027-01-01. **Hec
 | **Nobunaga** | El moño, el kimono morado, la katana en la mano y la vaina en la cadera | Normal | 1 | `nobunaga` |
 | **Pirs Sitto (el tirador)** | Gafas de tiro con una lente enorme, la cinta azul y amarilla y la capa granate | Normal | 1 | `tirador_nen` |
 
-**Falta Komonrra:** su imagen no llegó. En el juego sale con **una skin provisional** y el cuerpo de todos: túnica verde y negra, los ojos cerrados, la cabeza rapada y una toalla al hombro. La hace `art_templates/instructores/generar.py`. Cuando llegue la suya, se quita de ahí.
+**Komonrra** tiene skin del autor, pero no cuerpo: llegó después, y sale con el cuerpo de todos. Viene de rosa en vez de verde y negro, y está sin confirmar.
 
 ### Enemigos con Nen
 
@@ -156,7 +156,7 @@ Manda la imagen. Lo que el autor tiene que saber:
 | Denkonito | La lista dice «botas». En la imagen va descalzo: el polvo está en los pies |
 | Kalluto | La lista dice «kimono oscuro». El de su skin es blanco y negro |
 | Ronoban | En la imagen no lleva escoba |
-| Milo Lucifer | Lleva el libro de los Yevia, pero en la imagen no hay ningún libro |
+| Milo Lucifer | Lleva el libro de los Yevia, pero en la imagen no hay ningún libro. Después ha llegado otra skin, `yevia_libro`, que sí lo lleva, a la espalda, y que [no se le parece en nada](SKINS.md#con-skin-y-esperando-otra-cosa). El cuerpo sigue siendo el de la primera |
 | Vispen | En la trama lleva gabardina burdeos, trenza gris y una moneda. En la imagen, no |
 
 **Inventado**, porque en las imágenes no se ve: casi todos los lados y espaldas. Y son dibujos propios, para no usar los de otros: la máscara de zorro de Yango Sergon, la marca de la frente de Milo, las alas con llave de Ruxiona y el robot de la sudadera de Pablo.
@@ -185,7 +185,7 @@ Fotos: los seis en la avenida, `palacio-avenida`; y juntos, de rodillas, andando
 | Vispen, Mateo, Estrada, Luna Fall, Lance, Lázaro, Pablo y Ruxiona | 🔀 |
 | El Primero: sentado y hablando | 🔀. Levantarse y pegar (`alzarse` y `palma`), con su combate |
 | Los once instructores | 🔀 |
-| Komonrra | 🔀 Con skin provisional y el cuerpo de todos |
+| Komonrra | 🔀 Con su skin y el cuerpo de todos |
 | Los cuatro maestros de las aldeas | ⬜ Con su aldea, y cada aldea pide antes su guion |
 
 Para los que faltan, dos pasos:

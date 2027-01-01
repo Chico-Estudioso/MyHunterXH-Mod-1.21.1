@@ -192,7 +192,7 @@ final class Town {
             if (!level.isPositionEntityTicking(at)) continue;
             if (teacher != null) dig(level, teacher);
             float yaw = who.yaw() + 90.0F * spot.turn().ordinal();
-            here[i] = teacher != null ? lodge(level, teacher, at, yaw) : place(level, folk, at, yaw);
+            here[i] = teacher != null ? lodge(level, teacher, at, yaw) : place(level, folk, at, yaw, Folk.face(plan, i));
             if (!slowly) continue;
             level.sendParticles(ParticleTypes.HAPPY_VILLAGER, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 6, 0.3, 0.5, 0.3, 0);
             return;
@@ -200,7 +200,7 @@ final class Town {
         slowly = false;
     }
 
-    static WorldNpcEntity place(ServerLevel level, Folk folk, BlockPos at, float yaw) {
+    static WorldNpcEntity place(ServerLevel level, Folk folk, BlockPos at, float yaw, int face) {
         WorldNpcEntity e = folk == null ? null : folk.type().create(level);
         if (e == null) return null;
         e.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yaw, 0);
@@ -208,10 +208,11 @@ final class Town {
         e.setYHeadRot(yaw);
         e.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.EVENT, null);
         e.setFolk(folk);
+        e.setFace(face);
         e.setPersistenceRequired();
         // Nadie de esta historia muere, y menos por un golpe perdido.
         e.setInvulnerable(true);
-        e.setCustomName(folk.label());
+        e.setCustomName(folk.label(face));
         if (folk == Folk.KID && e.getAttribute(Attributes.SCALE) != null) e.getAttribute(Attributes.SCALE).setBaseValue(Folk.SMALL);
         e.restrictTo(at, folk.roams);
         e.goalSelector.addGoal(4, new MoveTowardsRestrictionGoal(e, 0.6));

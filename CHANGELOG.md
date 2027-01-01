@@ -52,6 +52,18 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Cada recado es una misión:** dice a quién, qué llevas y dónde está.
 - Para probar: `/hxh instructor <quién>`, `/hxh instructor mensaje` y `/hxh instructor asunto <cuál>`.
 
+## [0.166.0] — 2027-01-01 — Cada uno con su cara (#371)
+
+- **Los vecinos.** Los aldeanos dejan de ser todos el mismo: hay 28, cada uno con su oficio, su ropa y su nombre de oficio. Quien ya estaba en tu partida también tiene el suyo, y no cambia.
+- **El Coliseo tiene sus quince luchadores:** Pecho Palomo, Nariz Faro, Puño Sandía y los demás. Sustituyen a los nombres provisionales, y pelean igual que ellos.
+- **La Caldera** tiene quince caras nuevas. Cada oficio lleva siempre la suya, y se le llama por ella: calderero, minera, relojera.
+- **Tu clan y el público del Coliseo** salen de las mismas caras: la cabeza de un vecino y la ropa de su oficio.
+- **Ya no comparten cara** el Estudiante de Medicina, el Periodista, el Candidato al Examen, el Jefe Mafioso, el Cazador Experimentado, Naipe y quien llama del Cartel Yevia.
+- **Los matones callejeros** pueden ser también un salteador, un carterista, un contrabandista o una ladrona de tejados. Los guardias de las tramas ya no son todos el mismo.
+- **Arreglado:** en las fichas y en las llamadas, la gente de las tramas se quedaba quieta. Vuelve a hacer su gesto.
+
+Quién es cada cual, y qué falta todavía: [`SKINS.md`](docs/blockbench/SKINS.md#el-segundo-lote).
+
 ## [0.165.0] — 2027-01-01 — La misma persona, de joven y ahora (#371)
 
 - **Las otras seis caras de las tramas** salen ya de las nuevas: Vispen, Mateo y Estrada de jóvenes, Luna Fall con la cara al aire y Lance de ahora, sin gafas y con ellas. Mismos rasgos, mismos colores y misma ropa, y solo cambia lo que cuenta cada una. [Cada persona junto a sus otras versiones](docs/blockbench/GENTE.md#la-misma-persona-en-otra-versión).
