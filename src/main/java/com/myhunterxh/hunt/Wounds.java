@@ -26,6 +26,7 @@ public final class Wounds {
             Map.entry("jajanken_rock", Wound.BLUNT), Map.entry("big_bang_impact", Wound.BLUNT), Map.entry("nen_punch_ranged", Wound.BLUNT),
             Map.entry("nen_roar", Wound.BLUNT), Map.entry("deme_chan", Wound.BLUNT), Map.entry("bungee_gum", Wound.BLUNT),
             Map.entry("bungee_pull", Wound.BLUNT), Map.entry("gravity_well", Wound.BLUNT), Map.entry("terpsichora", Wound.BLUNT),
+            Map.entry("skin_fortification", Wound.BLUNT), Map.entry("aura_ward", Wound.BLUNT), Map.entry("dowsing_chain", Wound.BLUNT),
             Map.entry("jajanken_scissors", Wound.BLADE), Map.entry("ripper_cyclotron", Wound.BLADE), Map.entry("puppeteer_dance", Wound.BLADE),
             Map.entry("pin_needle", Wound.POINT), Map.entry("needle_curse", Wound.POINT), Map.entry("hypnotic_needle", Wound.POINT),
             Map.entry("blood_lance", Wound.POINT), Map.entry("nen_chain", Wound.POINT), Map.entry("judgment_chain", Wound.POINT),

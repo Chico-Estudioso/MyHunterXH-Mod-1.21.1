@@ -27,6 +27,9 @@ public interface Script {
     /** ¿Pasa esa parte en algún sitio del mundo? */
     boolean hasPlace(String beat);
 
+    /** ¿Va esa parte con quien juega, esté donde esté, en vez de quedarse en su sitio? */
+    default boolean follows(String beat) { return false; }
+
     /** Quién se presenta otra vez a quien ha renacido a mitad. */
     String again();
 }

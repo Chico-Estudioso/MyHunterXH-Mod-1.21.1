@@ -159,6 +159,9 @@ public final class Bounties {
 
     private static void point(ServerPlayer p, BountyState s) { Compass.point(p, Level.OVERWORLD, s.spot(), label(s)); }
 
+    /** Ya está con él: la brújula sobra. Se llama antes de cambiar de parada, que cada una tiene su rótulo. */
+    static void arrived(ServerPlayer p, BountyState s) { Compass.forget(p, label(s)); }
+
     private static String label(BountyState s) { return "bounty.myhunterxh.goal." + s.step().id(); }
 
     /** Sin esposas no hay manera, así que nunca faltan. Se dan al llegar a cada parada, y no antes: a quien acaba de caer se le perderían. */
@@ -208,7 +211,7 @@ public final class Bounties {
     }
 
     private static void close(ServerPlayer p, BountyState s) {
-        Compass.forget(p, label(s));
+        arrived(p, s);
         s.close();
         NenCapabilityProvider.sync(p);
     }

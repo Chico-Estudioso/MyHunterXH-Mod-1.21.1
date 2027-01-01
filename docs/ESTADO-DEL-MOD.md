@@ -58,7 +58,8 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 - **Clanes/roles/tipos** ✅: `HunterClan`+`ClanPassives`, `HunterRole`+`profession/`, `NenType` (6+UNKNOWN, hexágono).
 - **Gigantes** 🔀 (`giant/`): los combates de Kolumflower y PilarDeath, con los ataques que su modelo ya tenía animados. Aún fuera de la historia: `/hxh gigante <cuál>`. Config `giants`. Doc: `DISENO-GIGANTES.md`.
 - **Profesiones** 🔀 (`profession/`): seis, con cinco grados cada una. Con qué suben y lo que dan, solo en `Professions`; lo que lleva cada cual, en `ProfessionState`. Ninguna pega más fuerte. Config `profession`.
-- **Tramas de las profesiones** 🔀 (`plot/`): cinco capítulos, uno por grado. Hecha la de Cazarrecompensas, «El cartel en blanco»; las otras cinco, por construir. Cuándo y dónde pasa cada cosa, en `Plots`; qué pasa, en el `Script` de cada una. Config `plot`. Doc: `GUION-CARTEL-EN-BLANCO.md`.
+- **Tramas de las profesiones** 🔀 (`plot/`): cinco capítulos, uno por grado. Hechas la de Cazarrecompensas, «El cartel en blanco», y la de Cazador, «La fase que quitaron»; las otras cuatro, por construir. Cuándo y dónde pasa cada cosa, en `Plots`; qué pasa, en el `Script` de cada una. Config `plot` y `fase`. Doc: `GUION-CARTEL-EN-BLANCO.md` y `GUION-LA-FASE-QUE-QUITARON.md`.
+- **Expedientes del Cazador** 🔀 (`dossier/`): siete, cada uno con una regla. Quién es quién, en `Rogue`; por dónde va, en `DossierState`; las pistas, `Lead`; el cebo y la pelea, `Ambush` y su `Duel`. Config `dossier`.
 - **Carteles de «Se busca»** 🔀 (`bounty/`): tres al día para cualquiera con Nen. Todo lo de un cartel sale de su semilla (`Poster`); por dónde va, en `BountyState`; lo que hay en el mundo, en `Pursuit`, que
   lo pone al acercarse y lo recoge. Pelea como uno corriente de tu nivel, más duro según su peligro (`WantedEntity`). Config `bounty`. Trama, sin confirmar (OF6).
 - **Atributos** ✅ (sin confirmar en juego): seis por jugador, de 0 a 100. Reglas en `nen/system/HunterAttributes`; mini
@@ -303,7 +304,7 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 - `DISENO-SHU-APLICACIONES.md`, `DISENO-SHU-ORERUTI.md` — Shu.
 - `DISENO-AJUSTES.md` — apagar la Mau y el Shu, sus gestos, los corazones y el estandarte del clan.
 - `DISENO-LLAMADAS.md` — la historia contada en 3D y por Teléfono.
-- `DISENO-PROFESIONES.md` — los grados de las seis profesiones, los carteles de «Se busca» y la trama por confirmar.
+- `DISENO-PROFESIONES.md` — los grados de las seis profesiones, los carteles de «Se busca» y los expedientes. `GUION-CARTEL-EN-BLANCO.md` y `GUION-LA-FASE-QUE-QUITARON.md` — las dos tramas hechas.
 - `DISENO-LA-CALDERA.md` — la montaña con la fábrica dentro, sus tres versiones y la Prensa.
 - `PROPUESTA-MAESTRIA.md` — guardias, parada, Ko que parte y maestría de las técnicas base. Sin construir: espera al autor.
 - `AMPLIAR-EL-MOD.md` — cómo añadir un Hatsu, un uso de Shu, un gesto, una carta o un sonido, con plantillas.

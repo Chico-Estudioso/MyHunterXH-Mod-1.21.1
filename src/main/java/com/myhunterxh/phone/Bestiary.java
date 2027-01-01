@@ -139,7 +139,12 @@ public final class Bestiary {
             new Entry("alpha_stalker", "Acechador", Category.AMENAZA, NenType.ENHANCER,
                     "Alfa del Pantano. Primero la tela, luego el salto."),
             new Entry("alpha_worm", "Gusano Reptante", Category.AMENAZA, NenType.ENHANCER,
-                    "Alfa del Altiplano. Si desaparece, mira al suelo y corre."));
+                    "Alfa del Altiplano. Si desaparece, mira al suelo y corre."),
+            // ── Enemigos enormes ─────────────────────────────────────────────
+            new Entry("kolumflower", "Kolumflower", Category.AMENAZA, null,
+                    "Una flor cerrada sobre seis raíces. Cerrada, casi nada le entra. Se abre para beber, y es entonces cuando hay que pegarle."),
+            new Entry("pilardeath", "PilarDeath", Category.AMENAZA, null,
+                    "Alguien muy alto, cosido a un pilar. Te enseña una postura: haz la misma y se abre."));
 
     public static List<Entry> all() {
         return ENTRIES;

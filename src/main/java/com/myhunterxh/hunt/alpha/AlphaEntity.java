@@ -6,6 +6,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.hunt.PreyBook;
 import com.myhunterxh.nen.NenTechnique;
+import com.myhunterxh.nen.NenTier;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -57,6 +58,8 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
     private static final EntityDataAccessor<Integer> LEVEL = SynchedEntityData.defineId(AlphaEntity.class, EntityDataSerializers.INT);
     /** Metida bajo tierra: no se la ve ni se la puede tocar. */
     private static final EntityDataAccessor<Boolean> BURIED = SynchedEntityData.defineId(AlphaEntity.class, EntityDataSerializers.BOOLEAN);
+    /** Echada, descansando. */
+    private static final EntityDataAccessor<Boolean> RESTING = SynchedEntityData.defineId(AlphaEntity.class, EntityDataSerializers.BOOLEAN);
     private static final double BAR_RANGE = 40;
 
     private final AlphaKind kind;
@@ -68,6 +71,10 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
     private int clock;
     private int rest = 30;
     private boolean angry;
+    /** La puso una trama: hace solo lo que se le diga. */
+    private boolean staged;
+    /** Cuánto pega el golpe que está dando, y lo que cambia haberla mirado antes: lo que avisa, lo que le duele y lo que descansa. */
+    private double force = 1, warns = 1, hurts = 1, rests = 1;
 
     /** Solo en el cliente: el animal de Minecraft con el que se dibuja. */
     public LivingEntity puppet;
@@ -81,6 +88,10 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
     public AlphaKind kind() { return kind; }
     public int alphaLevel() { return Math.max(1, entityData.get(LEVEL)); }
     public boolean isBuried() { return entityData.get(BURIED); }
+    public boolean isResting() { return entityData.get(RESTING); }
+    public void setResting(boolean on) { entityData.set(RESTING, on); }
+    public boolean isStaged() { return staged; }
+    public boolean isStriking() { return move != null; }
 
     public static AttributeSupplier.Builder createAttributes(AlphaKind kind) {
         return PathfinderMob.createMobAttributes()
@@ -97,6 +108,7 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
         super.defineSynchedData(builder);
         builder.define(LEVEL, 0);
         builder.define(BURIED, false);
+        builder.define(RESTING, false);
     }
 
     @Override
@@ -128,6 +140,7 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
 
     /** Se mide con quien empieza la pelea. Con la pelea empezada ya no cambia. */
     private void meet(Player p) {
+        if (staged) return;
         int with = NenCapabilityProvider.get(p).getHunterLevel();
         if (metLevel == with || metLevel >= 0 && getHealth() < getMaxHealth()) return;
         metLevel = with;
@@ -152,6 +165,35 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
         bar.setName(getDisplayName().copy().append(" · ").append(Component.translatable("hunt.myhunterxh.level", level)));
     }
 
+    // ── La de una trama ────────────────────────────────────────
+
+    /**
+     * Ni busca pelea ni cambia de nivel, no se va en pacífico y no deja cuerpo que despiezar. Por debajo del último tramo su aura para mucho menos: lleva más vida, para
+     * que dure lo mismo contra cualquiera.
+     */
+    public void stage(int level) {
+        staged = true;
+        goalSelector.removeAllGoals(g -> !(g instanceof FloatGoal));
+        targetSelector.removeAllGoals(g -> true);
+        tune(level);
+        double lets = 1 - NenTier.fromLevel(level).tenResistance(), least = Math.max(0.05, 1 - NenTier.ELITE.tenResistance());
+        getAttribute(Attributes.MAX_HEALTH).setBaseValue(healthAt(kind, level) * Math.max(1, lets / least));
+        setHealth(getMaxHealth());
+    }
+
+    /** Lo que se ha aprendido mirándola: cuánto más avisa, cuánto más le duele y cuánto más descansa entre golpe y golpe. */
+    public void study(double warns, double hurts, double rests) {
+        this.warns = warns;
+        this.hurts = hurts;
+        this.rests = rests;
+    }
+
+    /** Da ese golpe ahí, vaya contra alguien o no, con esa parte de su fuerza. */
+    public void show(ServerLevel level, AlphaMove m, Vec3 at, double force) {
+        begin(level, m, at);
+        this.force = force;
+    }
+
     @Override
     public void setTarget(LivingEntity target) {
         super.setTarget(target);
@@ -162,7 +204,7 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
     public boolean hurt(DamageSource source, float amount) {
         if (isBuried()) return false;
         if (!level().isClientSide() && source.getEntity() instanceof Player p) meet(p);
-        return super.hurt(source, amount);
+        return super.hurt(source, (float) (amount * hurts));
     }
 
     // ── La pelea ───────────────────────────────────────────
@@ -171,12 +213,12 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (!(level() instanceof ServerLevel level)) return;
-        if (alphaLevel() <= 1) tune(levelAgainst(kind, 0));
+        if (alphaLevel() <= 1 && !staged) tune(levelAgainst(kind, 0));
         bar(level);
         LivingEntity target = getTarget();
         if (move != null) {
-            if (target == null || !target.isAlive()) stop();
-            else act(level, target);
+            if (!staged && (target == null || !target.isAlive())) stop();
+            else act(level);
             return;
         }
         if (target == null || !target.isAlive()) return;
@@ -203,11 +245,14 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
     }
 
     /** Empieza un golpe: se para, se encara y lo avisa en el suelo. */
-    public void begin(ServerLevel level, AlphaMove m, LivingEntity target) {
+    public void begin(ServerLevel level, AlphaMove m, LivingEntity target) { begin(level, m, target.position()); }
+
+    private void begin(ServerLevel level, AlphaMove m, Vec3 at) {
         move = last = m;
         clock = 0;
+        force = 1;
         getNavigation().stop();
-        Vec3 to = target.position().subtract(position());
+        Vec3 to = at.subtract(position());
         float yaw = (float) Math.toDegrees(Math.atan2(-to.x, to.z));
         setYRot(yaw);
         yBodyRot = yHeadRot = yaw;
@@ -218,7 +263,7 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
             case CHARGE -> CueArea.line(position(), yaw, 13, 2.2 + body);
             case SPIT -> CueArea.cone(position(), yaw, 9 + body, 44);
             case RING -> CueArea.ring(position(), 3.2 + body, 8 + body);
-            case LEAP, BURROW -> CueArea.circle(ground(level, target.position()), 3.0 + body / 2);
+            case LEAP, BURROW -> CueArea.circle(ground(level, at), 3.0 + body / 2);
         };
         cue(level);
         level.playSound(null, blockPosition(), ModSounds.vanilla(voice()), getSoundSource(), 1.6F, 0.6F);
@@ -234,9 +279,9 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
         for (ServerPlayer p : level.players()) if (p.distanceToSqr(this) < BAR_RANGE * BAR_RANGE) PacketDistributor.sendToPlayer(p, packet);
     }
 
-    private int windup() { return Math.round(move.windup * (angry ? 0.8F : 1.0F) * NenConfig.COMMON.bossWindup.get().floatValue()); }
+    private int windup() { return Math.round(move.windup * (angry ? 0.8F : 1.0F) * NenConfig.COMMON.bossWindup.get().floatValue() * (float) warns); }
 
-    private void act(ServerLevel level, LivingEntity target) {
+    private void act(ServerLevel level) {
         clock++;
         getNavigation().stop();
         int fall = windup();
@@ -254,7 +299,7 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
         if (clock == fall) strike(level);
         if (clock >= fall + (move == AlphaMove.CHARGE ? 8 : 4)) {
             stop();
-            rest = angry ? NenConfig.COMMON.alphaRest.get() * 2 / 3 : NenConfig.COMMON.alphaRest.get();
+            rest = (int) Math.round((angry ? NenConfig.COMMON.alphaRest.get() * 2 / 3 : NenConfig.COMMON.alphaRest.get()) * rests);
         }
     }
 
@@ -271,7 +316,7 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
             entityData.set(BURIED, false);
             dust(level, 60);
         }
-        float damage = (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * move.damage);
+        float damage = (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * move.damage * force);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(18), e -> e != this && e.isAlive()
                 && !(e instanceof AlphaEntity) && (e instanceof Player || e == getTarget()))) {
             if (!area.contains(e.position())) continue;
@@ -374,7 +419,7 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
     /** No se guarda con el mundo: si te alejas se va, y la guarida la vuelve a sacar. Así nunca hay dos. */
     @Override public boolean shouldBeSaved() { return false; }
     @Override public boolean removeWhenFarAway(double distance) { return false; }
-    @Override protected boolean shouldDespawnInPeaceful() { return true; }
+    @Override protected boolean shouldDespawnInPeaceful() { return !staged; }
 
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {

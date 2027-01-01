@@ -104,7 +104,7 @@ public final class HuntEvents {
     /** Lo que nunca deja cuerpo: las crías, la gente sin Nen, lo que es de la historia y lo que cae en una arena. */
     public static boolean leavesNothing(LivingEntity e) {
         Prey prey = PreyBook.of(e);
-        return prey == null || e.isBaby() || StoryEncounters.belongsToStory(e)
+        return prey == null || e.isBaby() || StoryEncounters.belongsToStory(e) || e instanceof AlphaEntity alpha && alpha.isStaged()
                 || e.level() instanceof ServerLevel world && ArenaGuard.inRoom(world, e.getX(), e.getY(), e.getZ())
                 || prey.kind() == Prey.Kind.PERSON && !NenCapabilityProvider.get(e).isNenUnlocked();
     }

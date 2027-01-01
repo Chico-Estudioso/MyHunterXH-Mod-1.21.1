@@ -5,6 +5,7 @@ import com.myhunterxh.bounty.Bounties;
 import com.myhunterxh.coliseum.ColiseumTravel;
 import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.dossier.Dossiers;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.mission.MissionLog;
@@ -65,6 +66,7 @@ public final class PhoneLogic {
             case "follow" -> follow(sp, parts[1]);
             case "bounty" -> Bounties.handle(sp, parts[1]);
             case "plot" -> Plots.handle(sp, parts[1]);
+            case "dossier" -> Dossiers.handle(sp, parts[1]);
             case "party" -> Parties.handle(sp, parts[1]);
             case "coliseum" -> {
                 if (parts[1].equals("fight")) HeavensArena.requestBout(sp);

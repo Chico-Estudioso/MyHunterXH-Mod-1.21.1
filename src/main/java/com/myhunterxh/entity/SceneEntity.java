@@ -3,6 +3,7 @@ package com.myhunterxh.entity;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.entity.ai.FleeGoal;
+import com.myhunterxh.entity.ai.NenCombatGoal;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenType;
@@ -34,7 +35,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public abstract class SceneEntity extends WorldNpcEntity {
 
-    private static final ResourceLocation TOUGH = MyHunterXH.id("bounty_danger"), RUN = MyHunterXH.id("bounty_run");
+    private static final ResourceLocation TOUGH = MyHunterXH.id("bounty_danger"), RUN = MyHunterXH.id("bounty_run"), NAMED = MyHunterXH.id("dossier_named");
 
     /** El enemigo corriente con cuyos números pelea; vacío mientras no pelee. */
     private String like;
@@ -52,6 +53,16 @@ public abstract class SceneEntity extends WorldNpcEntity {
 
     /** No pasea ni mira al tuntún: va solo a donde se le diga. */
     public void focus() { goalSelector.removeAllGoals(g -> g instanceof RandomStrollGoal || g instanceof RandomLookAroundGoal || g instanceof LookAtPlayerGoal); }
+
+    /** Sin las técnicas corrientes de su tipo: su Nen es otra cosa, y la cuenta su escena. */
+    public void plain() { goalSelector.removeAllGoals(g -> g instanceof NenCombatGoal); }
+
+    /** Ni pelea por su cuenta: se mueve y pega cuando se le diga. */
+    public void alone() {
+        goalSelector.removeAllGoals(g -> true);
+        targetSelector.removeAllGoals(g -> true);
+        setTarget(null);
+    }
 
     @Override
     public boolean shouldBeSaved() { return false; }
@@ -85,6 +96,18 @@ public abstract class SceneEntity extends WorldNpcEntity {
         times(Attributes.ATTACK_DAMAGE, NenConfig.COMMON.bountyDamage[danger - 1].get());
         setHealth(getMaxHealth());
         glow(aura);
+    }
+
+    /** Aguanta y pega más que uno de esos. */
+    public void toughen(double health, double damage) {
+        more(Attributes.MAX_HEALTH, health);
+        more(Attributes.ATTACK_DAMAGE, damage);
+        setHealth(getMaxHealth());
+    }
+
+    private void more(Holder<Attribute> attribute, double by) {
+        AttributeInstance at = getAttribute(attribute);
+        if (at != null) at.addOrReplacePermanentModifier(new AttributeModifier(NAMED, by - 1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
     }
 
     /** Enciende su aura, de ese color. Con null, la apaga. */
