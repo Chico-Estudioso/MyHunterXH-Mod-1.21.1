@@ -57,7 +57,7 @@ import java.util.UUID;
 /**
  * Los golpes del Forajido: uno al día, a un sitio con guardia de los que ya hay en el mundo ({@link Garrison}). Se entra sin permiso, se vacía el cofre y se
  * sale sin que nadie grite. Si gritan, hay que llegar al punto antes de que la banda se vaya. Perderlo no cuesta nada: mañana, otro. El guion de la trama, en
- * {@code docs/GUION-EL-NOMBRE.md}.
+ * {@code docs/archivados/GUION-EL-NOMBRE.md}.
  */
 @EventBusSubscriber(modid = MyHunterXH.MOD_ID)
 public final class Heists {

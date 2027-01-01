@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.BiConsumer;
 
-/** «El cartel en blanco», la trama de Cazarrecompensas. El guion, frase por frase, en {@code docs/GUION-CARTEL-EN-BLANCO.md}. */
+/** «El cartel en blanco», la trama de Cazarrecompensas. El guion, frase por frase, en {@code docs/archivados/GUION-CARTEL-EN-BLANCO.md}. */
 public final class CartelEnBlanco implements Script {
 
     /** Las partes, por orden. */

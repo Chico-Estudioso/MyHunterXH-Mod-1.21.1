@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
-/** «La fase que quitaron», la trama de Cazador. El guion, frase por frase, en {@code docs/GUION-LA-FASE-QUE-QUITARON.md}. */
+/** «La fase que quitaron», la trama de Cazador. El guion, frase por frase, en {@code docs/archivados/GUION-LA-FASE-QUE-QUITARON.md}. */
 public final class LaFaseQueQuitaron implements Script {
 
     /** Las partes, por orden. */

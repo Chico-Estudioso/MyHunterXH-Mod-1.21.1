@@ -47,7 +47,7 @@ import java.util.UUID;
 
 /**
  * Las tumbas del Cazador de Tesoros: un mapa al día, partido en tres. Con dos trozos se sabe la zona; el tercero sale de los cofres con dueño y dice dónde está
- * la puerta. Dentro, toda trampa se puede ver antes de pisarla. El guion, en {@code docs/GUION-SIEMPRE-LLEGA-ANTES.md}.
+ * la puerta. Dentro, toda trampa se puede ver antes de pisarla. El guion, en {@code docs/archivados/GUION-SIEMPRE-LLEGA-ANTES.md}.
  */
 @EventBusSubscriber(modid = MyHunterXH.MOD_ID)
 public final class Tombs {

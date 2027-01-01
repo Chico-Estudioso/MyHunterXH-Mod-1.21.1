@@ -43,7 +43,7 @@ import java.util.UUID;
 
 /**
  * Las consultas del Médico: una al día, en una carpa, con más pacientes que horas. Mirar no cuesta nada; escuchar y preguntar, una hora. El guion, en
- * {@code docs/GUION-LA-MISMA-CUENTA.md}.
+ * {@code docs/archivados/GUION-LA-MISMA-CUENTA.md}.
  */
 @EventBusSubscriber(modid = MyHunterXH.MOD_ID)
 public final class Clinic {
