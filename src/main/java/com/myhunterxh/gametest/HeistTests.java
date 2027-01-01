@@ -137,7 +137,7 @@ public class HeistTests {
 
     // ── Con la alarma ─────────────────────────────────────────────────────────
 
-    /** Lo ven. Magda canta una vez; luego gritan, y hay que llegar al punto. Con el cofre vaciado, también cuenta. */
+    /** Lo ven. Magda canta una vez; luego gritan, y hay que llegar al punto. Con el cofre vaciado, también cuenta. Sin hacerlo invulnerable: a quien lo es, en Minecraft no lo ve nadie. */
     @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = 1200)
     public static void beingSeenIsNotTheEnd(GameTestHelper helper) {
         Field f = field(helper, 11, Place.BARRACKS, Faction.SOLDIERS, 0);
@@ -145,7 +145,6 @@ public class HeistTests {
         boolean[] sung = {false};
         helper.startSequence().thenWaitUntil(() -> f.ready(f.layout.posts().size())).thenExecute(() -> {
             f.freeze();
-            f.p.setInvulnerable(true);
             had[0] = f.cap().getJenny();
             Heists.begin(f.p, f.layout, Crew.MAGDA.bit() | Crew.OVIDIO.bit(), false);
             Stances.enter(f.p, f.cap(), NenTechnique.TEN);
@@ -196,7 +195,6 @@ public class HeistTests {
         long day = Bounties.day(f.level);
         helper.startSequence().thenWaitUntil(() -> f.ready(f.layout.posts().size())).thenExecute(() -> {
             f.freeze();
-            f.p.setInvulnerable(true);
             check(helper, Heists.canDare(f.cap(), day), "Quien lleva el nombre no puede dar uno imposible");
             Heists.begin(f.p, f.layout, 0, true);
             Stances.enter(f.p, f.cap(), NenTechnique.TEN);
