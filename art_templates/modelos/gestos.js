@@ -39,6 +39,12 @@ const ripple = (names, length, amp, turns, lean = 0) => {
     return out;
 };
 
+// Las alas, de una postura a otra: [[segundo, { arm, mid, tip, open }, curva], …]. El brazo va primero, y la muñeca y los dedos detrás, lag segundos después cada uno.
+const wing = (L, list, lag = 0.02) => {
+    const late = (t, d) => t === 0 || t === L ? t : Math.round(Math.min(L - 0.01, t + d) * 100) / 100, col = (p, d) => ({ rotation: list.map(([t, w, e]) => [late(t, d), w[p], e]) });
+    return both({ right_wing: col('arm', 0), right_wing_mid: col('mid', lag), right_wing_tip: col('tip', lag * 2), ...fan(list.map(([t, w, e]) => [late(t, lag * 2), w.open, e])) });
+};
+
 const ramp = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
 
-module.exports = { both, keys, fan, chain, ripple, ramp };
+module.exports = { both, keys, fan, chain, ripple, ramp, wing };

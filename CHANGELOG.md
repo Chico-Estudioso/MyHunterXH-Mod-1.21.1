@@ -27,6 +27,18 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.142.0] — 2027-01-01 — Las formas de raza, con su cuerpo (#365)
+
+**Todavía no se ven en el juego:** siguen saliendo los animales de Minecraft hasta que se enganchen. [Cómo son y cómo se enganchan](docs/blockbench/FORMAS.md).
+
+- **El cuervo** de la raza humana: mira a golpes, anda a saltitos, vuela, planea, grazna y se posa. Plumas moradas y azules, y los ojos encendidos.
+- **El Armazón,** de los autómatas: una máquina pesada que se hunde a cada paso y que mira antes con la luz que con la cabeza. Los puños salen por un raíl; uno se va volando y vuelve. Abre el pecho y suelta el rayo del núcleo, o se cierra detrás de dos escudos.
+- **Rampage,** de los caníbales: encorvado, media cara de hueso, un ojo encendido y seis mollogones que no paran. Corriendo le llevan cuatro, como a una araña.
+- **El lobo:** rojizo, con las patas negras y mal genio. Vigila, gruñe, olfatea el suelo y aúlla. Corre con el lomo casi llano, que lleva a alguien encima.
+- **La orca:** blanca y negra, con franjas moradas por el lomo y la aleta. Nada con todo el cuerpo, salta fuera del agua y suelta el chorro. En tierra se queda varada y lo intenta.
+- **El murciélago:** rojo oscuro, con toques de azul cian que dan luz. Cuelga envuelto en sus alas como en una capa, vuela a tirones y lanza su eco en anillos, uno rojo y otro cian, también volando.
+- **Arreglado:** El Corazón Escarlata, La Arteria, La Vena, Polo y El Forzado daban una vuelta entera a la muñeca en algún gesto, al hablar, al lanzar o al caer. Ahora la mano va derecha a su sitio.
+
 ## [0.141.0] — 2027-01-01 — Los doce de la serie, en el juego (#367)
 
 - **Gon, Killua, Kurapika, Leorio, Netero, Biscuit, Silva, Ging, Morel, Shizuku, Kortopi y Pairo salen con su cuerpo,** en el mundo, en sus lecciones, en los duelos y en las pantallas.
@@ -77,7 +89,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **En el Teléfono,** la misión dice siempre qué toca, y un botón pone la brújula.
 - Para probar: `/hxh origen <parte>`.
 
-## [0.137.0] — En preparación — Las alfas salen de caza (#362)
+## [0.137.0] — 2027-01-01 — Las alfas salen de caza (#362)
 
 - **Las seis alfas de Pórpora pelean con su cuerpo.** Ya no son animales de Minecraft agrandados.
 - **Cada golpe cae cuando se llena el aviso,** también enfadadas, que avisan menos. Su vida, su daño, sus avisos y su caja de golpes no cambian.
