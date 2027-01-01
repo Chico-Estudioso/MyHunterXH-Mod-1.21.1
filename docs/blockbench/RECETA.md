@@ -2,7 +2,7 @@
 
 Lo aprendido con el Pegaso, para que los demás salgan antes y con la misma calidad. Las posturas del jugador al cargar una técnica van aparte, en [`LEEME.md`](LEEME.md).
 Los Hatsus tienen su propia receta: [`RECETA-HATSUS.md`](RECETA-HATSUS.md).
-**Antes de empezar uno desde cero**, mira [los modelos guardados](MODELOS-GUARDADOS.md): Kolumflower y PilarDeath tienen el cuerpo hecho y les falta sitio.
+**Antes de empezar uno desde cero**, mira [los modelos guardados](MODELOS-GUARDADOS.md), por si ya hay un cuerpo hecho y sin sitio.
 
 ![Las cuatro plantillas, dibujadas en Blockbench](../img/modelo-plantillas.png)
 
@@ -29,7 +29,18 @@ Los scripts están en `art_templates/modelos/`. Se llaman desde esa carpeta.
 | 13 | **Apuntar lo que hay que mirar** en [`CAPTURAS-PENDIENTES.md`](../CAPTURAS-PENDIENTES.md). El juego no se abre en el ordenador del autor: las fotos se hacen en la nube | Copiar las tablas del Pegaso |
 
 Para tener `Taller` en Blockbench hay que ejecutar una vez la línea que hay al principio de `blockbench.js`. Si se cambia ese archivo, se ejecuta otra vez.
-Un modelo nuevo se apunta en `tipos.json` (qué animaciones le tocan) y en `laminas.json` (qué se fotografía).
+Un modelo nuevo se apunta en `tipos.json` (qué animaciones le tocan) y en `laminas.json` (qué se fotografía). Un jefe que sea una persona es `jefe`; si tiene cuerpo propio, `jefe_criatura`.
+
+En `laminas.json` se puede pedir, además: `posturas`, unos momentos en grande que se repiten en silueta, para ver si se distinguen; `cogido`, una persona puesta donde diga un hueso, como cuando alguien la lleva en la mano; y `suelo`, un suelo para ver lo que sale de debajo.
+`m.detail` en el modelo dice cuántos píxeles por píxel lleva la textura: 2, lo normal, y 1 para lo pequeño que en el juego va a su tamaño.
+
+**Tres medidas que se hacen sin abrir nada**, desde `art_templates/modelos/`:
+
+| Orden | Qué dice |
+|---|---|
+| `node juntas.js pilardeath death:sleep:wake:idle` | Si el final de un gesto casa con el principio del siguiente, y qué pieza salta |
+| `node medidas.js pilardeath 2` | Alto, ancho y hasta dónde llega en cada animación, en bloques del juego. Para saber si cabe en su sala |
+| `node donde.js kolumflower catch hold 2` | Dónde está un hueso en cada tic. Para poner ahí a una persona, un golpe o un objeto |
 
 ## Las plantillas
 
@@ -51,6 +62,7 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `alas_fuego.js` | El ala que arde: los huesos de `alas.js` y, además, `right_ember_1` a `_5`, las puntas sueltas de las cinco plumas largas |
 | `tentaculos.js` | Brazos en corro que cuelgan de un cuerpo. Se dice dónde apoya cada uno y salen los giros, así que no patinan (`planted`), o se les da la forma a mano (`fixed`) |
 | `brazos.js` | Un brazo con codo. Se dice dónde está la mano y hacia dónde apunta lo que lleva, contado desde el suelo, y el codo sale solo aunque el cuerpo se doble. Lo estrena Tizne con su martillo |
+| `donde.js` | Dónde queda un punto de un hueso en un momento dado, y cómo se dobla un brazo de tramos para que la mano llegue a un sitio (`reach`). Lo estrena Kolumflower al cogerte |
 | `humano.js` | El cuerpo de persona. Las animaciones las lee de `nen_npc.animation.json`: si allí se cambia una, aquí también |
 
 **Se reutilizan el esqueleto y la base del movimiento. Nunca la silueta ni el golpe.** El Pegaso sale de `cuatro_patas.js` sin cambiarle nada: si se toca ese archivo, su `.json` tiene que

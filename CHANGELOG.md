@@ -27,7 +27,7 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe las bestias jugando.
 
-## [0.126.0] — 2026-12-31 — La fase que quitaron
+## [0.127.0] — 2026-12-31 — La fase que quitaron
 
 - **Cazador tiene su propia historia,** en cinco capítulos. Al elegir la profesión llama Abel Corso, que conoce a todas las bestias por su nombre y no le dice a nadie dónde vive.
 - **Mirar antes de pegar:** con qué ataca, de qué pata cojea y cuánto descansa. Lo que hayas visto se nota en la pelea.
@@ -40,6 +40,14 @@ habilidad nata, cuando el autor apruebe las bestias jugando.
 - Kolumflower y PilarDeath entran en el Bestiario al pelear con ellos, y la Tarjeta dice para qué nivel son.
 - La brújula ya no se queda señalando el fuego después de entregar a quien buscabas.
 - Al cazar, Quiebra Montañas, Tormenta de Golpeos y Varita del Choque cuentan como golpes, y no como aura.
+
+## [0.126.0] — En preparación — Quienes te hacen renacer (#352)
+
+Su combate, que se prueba con `/hxh gigante`, ya sale con los cuerpos acabados. **Los gestos nuevos todavía no se ven**: esperan a la escena de la historia.
+
+- **Kolumflower**, la flor del primer renacer, sabe dormir en el trono, despertarse, cogerte con un brazo, tragarte y quedarse agotada con el centro a la vista. También hay una raíz que sale debajo de ti.
+- **PilarDeath**, el del segundo, está acabado. Dormido es un pilar blanco y nada más; al despertar se abre en dos hojas y dentro hay alguien vendado, cosido a la piedra. Cada postura que te pide se reconoce por los brazos y por dónde le brilla la luz.
+- Cuándo pega cada gesto y cuánto sitio pide cada uno: `docs/blockbench/RENACER.md`.
 
 ## [0.125.0] — En preparación — Las Calamidades
 
@@ -56,7 +64,7 @@ Las ocho se ven ya mientras aguantas su Aliento. Las cinco que vienen de la seri
 - A mitad de camino gritan, y al acabar se duermen y el suelo se las traga. Si las despiertas con su Aliento, salen teñidas del color que te vas a llevar.
 - Con `visuals_3d` apagado, el combate se queda como estaba.
 - Los modelos pueden llevar color propio. Hasta ahora iban en grises y los teñía el aura.
-- Dos cuerpos hechos por el camino, **Kolumflower** y **PilarDeath**, quedan guardados para ser jefes algún día. No van dentro del juego.
+- Dos cuerpos hechos por el camino, **Kolumflower** y **PilarDeath**, quedan guardados para ser jefes algún día.
 
 ## [0.124.0] — En preparación — Un cuello que daba vueltas
 
