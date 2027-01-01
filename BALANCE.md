@@ -1249,35 +1249,37 @@ Diseño: [`docs/DISENO-RIVALES.md`](docs/DISENO-RIVALES.md). La regla es que **s
 | Se cansa | A la tercera seguida. La cuarta la esquiva durante 28 ticks |
 | A la cabeza | El 16 % de arriba. Pega ×1,25 |
 
-**Sin medir todavía.** Lo rellena la CI. Hasta entonces no hay cifras.
+Medido en la CI, de media en cuatro vueltas. El del Cazador de Élite es de una sola, con el último arreglo.
 
 | Quién, y a qué nivel juegas | Quita por segundo antes | Ahora | Cargas que corta |
 |---|---|---|---|
-| Matón, 62 | | | |
-| Mercenario de Élite, 30 | | | |
-| Cazador de Élite, 30 | | | |
-| Guardia Real, 45 | | | |
-| Asesino a Sueldo, 15 | | | |
-| La Arteria, 30 | | | |
+| Matón, 62 | 1,5 % | 1,5 % | 1 de 31 |
+| Mercenario de Élite, 30 | 6,2 % | 5,9 % | 10 de 31 |
+| Cazador de Élite, 30 | 1,7 % | 2,2 % | 9 de 31 |
+| Guardia Real, 45 | 7,7 % | 6,7 % | 9 de 31 |
+| Asesino a Sueldo, 15 | 8,2 % | 7,0 % | Ninguna |
+| La Arteria, 30 | 4,6 % | 4,4 % | 10 de 31 |
 
 Sale de las líneas `COSTUMBRE` con «antes quitaba». Cada uno se pasa 75 s delante de alguien quieto que carga sin parar, primero como eran antes y luego con lo que sabe. `RivalTests` falla si alguno quita un cuarto más que antes.
 
+**El Cazador de Élite es el único que quita algo más.** Dispara, y a esa distancia falla más de la mitad de las flechas; lo que contesta no falla nunca a quien está quieto. Por eso quien dispara contesta con la mitad.
+
 | Lo demás de las líneas `COSTUMBRE` | |
 |---|---|
-| La carga se corta, de lejos y de cerca | |
-| Lo que suelta si no chocas, quieto | |
-| Perder un choque contra él | |
-| Con cuánta vida vuelve si se le deja | |
-| El golpe escondido, quieto | |
+| La carga se corta, de lejos y de cerca | A los 29 ticks, y quita el 3 %. A los 21, y el 6 % |
+| Lo que suelta si no chocas, quieto | Del 2 al 5 %. Apartándose, nada |
+| Perder un choque contra él | El 6 %. Si lo ganas, pierdes lo mismo y él cae |
+| Con cuánta vida vuelve si se le deja | El 63 %, a los 5,5 s. Con el Gyo se le encuentra antes, con el 30 % |
+| El golpe escondido, quieto | El 3 %. Andando, nada |
 | Cuánto tarda cada uno de los siete en contestar | |
 
 **Reflejos.** Los golpes que ni te rozan van del 0 % con 25 niveles de ventaja al 85 % con 60. Lo medido, de las líneas `REFLEJOS`, a nivel 90:
 
 | Quién | Por la cuenta | Medido |
 |---|---|---|
-| Matón | 85 % | |
-| Guardia Real | 41 % | |
-| Un Matón de la historia | 0 % | |
+| Matón | 85 % | Del 82 al 85 % |
+| Guardia Real | 41 % | Del 41 al 45 % |
+| Un Matón de la historia | 0 % | 0 % |
 
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).
