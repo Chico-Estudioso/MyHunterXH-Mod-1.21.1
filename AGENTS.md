@@ -27,15 +27,17 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
    dedicado aunque en un jugador vaya bien. Desde un objeto o paquete se llama a un método de `client/`.
 10. **Icono por técnica**: cada `HatsuTechnique` nueva necesita `textures/gui/hatsu/<id>.png` o la CI falla.
 11. **Atributos del Cazador**: todas sus reglas viven en `nen/system/HunterAttributes`. Los rivales no tienen números a
-    mano: su hexágono sale de `RivalSheets`. Un enemigo nuevo se añade a `phone/Bestiary` para poder compararse con él.
+    mano: su hexágono sale de `RivalSheets`. Un enemigo nuevo se añade a `phone/Bestiary` para poder compararse con él, y su ficha va en
+    `bestiary.myhunterxh.<id>`, en los dos idiomas. Su nombre es el de su criatura.
 12. **Historia**: un combate de capítulo hereda de `story/StoryEncounter`, que crea, vigila y recoge a sus enemigos. Lo que
     se gana se guarda **antes** de hablar. Para probar un capítulo: `/hxh capitulo <n>`.
 
 13. **Isla de Pórpora**: su forma y sus planos viven en `dimension/island/`, sin clases de Minecraft. Se cambian ahí, no en el
     generador. Los habitantes de una estructura se colocan con `worldgen/StructureNpcs`, nunca con `addFreshEntity` directo.
+    Los seis Guardianes se miden en su isla, con `IslandCheck`: mirar sus líneas `ENEMIGO`.
 
 14. **Posturas de aura**: se entra y se sale solo por `nen/technique/Stances`. No llamar a `setActiveTechnique` desde otro sitio:
-    deja el Ren contando o la velocidad del Zetsu puesta.
+    deja el Ren contando o la velocidad del Zetsu puesta. **De quién esconde el Zetsu** lo dice solo `nen/technique/Hiding`: mirar sus líneas `ZETSU`.
 15. **La ficha de cada Hatsu** (`hatsu/HatsuSheets`): una línea por técnica con quién la enseña, su gesto, su elemento, la herida que deja, con qué choca, si solo te toca a ti y si ya tiene dibujo. Las listas de `CastFocus`, `Elements`, `Wounds`, `Clashing`, `InHandler`,
     `HatsuLook` y `HatsuUmbrellas` salen de ahí: **no se apunta nada en ellas**. Sin ficha, la CI falla.
 16. **Pantallas**: `renderBackground` al principio, `super.render` al final, y todo dentro de 480×270. Una pantalla nueva se añade
@@ -157,6 +159,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     `company/Flag` y lo cuelga `Works.hang`: un edificio nuevo dice en su plano de dónde, con `flag(x, y, z, cara)`, o `AdjustTests` falla.
 52. **Quién habla y cómo** (`docs/archivados/DISENO-LLAMADAS.md`): una frase de la historia se dice con `story/Speech.tell` o, si son varias, con `StoryDialogue.play`; nunca con `sendSystemMessage`. La línea empieza por su nombre, `§6[Netero] §f…`, y quien no
     esté en `story/Speaker` hace fallar a `SpeechTests`. Sin nombre es una acotación. Si después de hablar se abre una pantalla, va en el `after` de `play`: con una abierta, lo dicho espera. Los gritos de un jefe en combate siguen en el chat.
+    **Lo que se pinte en medio de la pantalla** pregunta a `client/speech/SpeechOverlay` (`left`, `center`) dónde cabe mientras alguien habla.
 53. **Edificios del mundo** (`docs/archivados/DISENO-ESTRUCTURAS.md`): uno nuevo es una línea en `worldgen/site/Site`, su plano en `*Plans` (la puerta hacia −z, el suelo en `y = 0` y con `Kit` para lo que se repite) y su JSON con `"type": "myhunterxh:site"`. `SiteTests` recorre el plano a pie y
     falla si alguien no cabe o no se llega. Donde pase un capítulo, la sala se apunta en `hall`: de ahí la saca `StoryPlaces`. Lo que se gira, siempre con `SitePiece.at`. Mirar las fotos `edificio-*` de la CI. Las texturas de los bloques salen de `art_templates/world_blocks/generar.py`.
 54. **Campamentos** (`squad/`, `docs/archivados/DISENO-ESCUADRONES.md`): un tamaño es una entrada en `SquadKind` y su plano en `CampPlans`, donde cada cosa va suelta: antes de dibujarla se dice con `Ground` en qué suelo se apoya. Quién pega y quién espera lo dice solo `Band.waits`. **A más gente,

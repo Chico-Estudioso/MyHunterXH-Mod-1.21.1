@@ -532,6 +532,18 @@ Se sacan con `/hxh raza forma <cuál>`, y la CI hace las suyas: `forma-*`. Cómo
 | El murciélago, en el suelo y andando | Envuelto en las alas, con los pies en el suelo | ⬜ |
 | El murciélago, lanzando el eco en vuelo | Salen los anillos de la boca y no deja de volar | ⬜ |
 
+## Quien habla, sin tapar nada
+
+Se hacen solas: la primera, en `cliente (guaridas)`; la del callejón, en `cliente (edificios)`; las demás, en `cliente (pantallas)`.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `rival-gyo-llamada` | El panel del Gyo, a la izquierda de la mira, y el cuadro de Gon a la derecha. Ninguno tapa al otro | ⬜ |
+| `hud-cartel-llamada` | El título y «Póntelo antes de que acabe» se leen enteros, a la izquierda del cuadro | ⬜ |
+| `forma-orca-llamada` | La ayuda de la forma, abajo y entera, con el cuadro encima | ⬜ |
+| `enemigos-lo-suyo` | Ni chat ni consejos por medio | ⬜ |
+| `aldea-humana-callejon` | El callejón entero desde encima de la plaza: el puente, los faroles y la puerta al fondo | ⬜ |
+
 ## Lo que ha salido mal
 
 Una línea por cosa: nombre de la foto, qué se ve y qué debería verse.

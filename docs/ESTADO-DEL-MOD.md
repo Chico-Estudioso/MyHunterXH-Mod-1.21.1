@@ -24,6 +24,7 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 - **Técnicas de aura** ✅ (balance nuevo sin confirmar en juego): Ten, Zetsu, Ren, Gyo, En, Ko, Ryu, Ken
   (`nen/technique/*Handler`), por nivel según `SkillTree`. Las posturas entran y salen **solo** por `Stances`, que también dice
   cuánto pega y aguanta cada una. `SkillNews` avisa de las que se abren. Números: `BALANCE.md` §1–2.
+  De quién esconde el Zetsu lo dice `Hiding` 🔀: de los monstruos, siempre; de los enemigos del mod que andan sueltos, a más de cuatro bloques o si no te ven.
 - **In y Gyo** ✅ (`nen/in/`, sin confirmar en juego): `Unseen` dice quién ve lo escondido y quién no sabe de dónde viene; `InHandler` prepara y gasta el In; `Prick` es la punzada que avisa y el Gyo a tiempo.
   Lo usan Hisoka, Illumi, Pouf y tres enemigos corrientes. Cliente: `InSight`, `PrickOverlay` y `WatcherEyes`. Doc: `archivados/DISENO-IN-GYO.md`.
 - **Choque de Hatsus** ✅ (`hatsu/clash/`, sin confirmar en juego): `Clashing` dice qué técnicas chocan y hasta dónde, `Clashes` cuándo, `Clash` lo lleva y `Rhythm` es el compás. Cada bando es un `Side`: persona,
@@ -133,7 +134,7 @@ Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistr
 
 - **Registradas**: `examiner`, `candidate`, `netero`, `nen_beast` (✅ modelo cuadrúpedo propio), `smoke_soldier`
   (✅ soldado, clon o doble, según `Shape`), `aura_crystal` (el Cristal), `nen_projectile` (✅ orbe/formas 3D) + **21 mentores** + NPCs de mundo. La mayoría de NPC
-  usan el humanoide `nen_npc` con skin. Con cuerpo propio de Blockbench (`entity/NpcBody`), los doce de la serie, los seis Guardianes y los siete del Corazón Carmesí 🔀; lo que solo sabe hacer uno,
+  usan el humanoide `nen_npc` con skin. Con cuerpo propio de Blockbench (`entity/NpcBody`), los doce de la serie, los seis Guardianes y los siete del Corazón Carmesí 🔀 (qué es un Guardián lo cuentan un consejo, su ficha y el Libro); lo que solo sabe hacer uno,
   en `entity/NpcFeat`, y caer a su manera, en `WorldNpcEntity`.
 - **La cara de la gente corriente** 🔀 (`entity/Citizen`, #371): 28 vecinos, seis de la guardia, cuatro de mala vida, Naipe y los quince de La Caldera. Cada aldeano sale con una y se queda con ella (`WorldNpcEntity.face`); quien ya estaba en la partida saca la suya de su identificador.
   Los quince del Coliseo van en `HeavensArena`, y los de La Caldera los reparte `caldera/Folk`. Lo mira `SkinTests`. Las skins, de dónde vienen y qué falta: [`SKINS.md`](blockbench/SKINS.md).
