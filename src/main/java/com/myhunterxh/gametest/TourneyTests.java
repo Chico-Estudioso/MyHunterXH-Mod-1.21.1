@@ -118,7 +118,9 @@ public final class TourneyTests {
             p.removeAllEffects();
             p.setHealth(p.getMaxHealth());
             last = p.getHealth();
+            cap().setCurrentAura(cap().getMaxAura()); // los dos combates, con las mismas fuerzas
             cap().setGyoActiveTicks(0);
+            cap().setGyoCooldownTicks(0);
             cap().village().set(Hollow.HUMANA, round.ordinal());
             stand(0, -4);
             bout = Tourney.start(p, round, Hollow.HUMANA, level, at);
