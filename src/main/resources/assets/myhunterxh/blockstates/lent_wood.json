@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "low=false": {
+      "model": "myhunterxh:block/lent_wood"
+    },
+    "low=true": {
+      "model": "myhunterxh:block/lent_wood_low"
+    }
+  }
+}

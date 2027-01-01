@@ -78,6 +78,18 @@ public final class BlockKeeper {
         restore();
     }
 
+    /** Como {@link #fade}, pero de {@code many} en {@code many} y empezando por lo último: para lo que es tan grande que no puede irse de golpe. True si queda algo. */
+    public boolean fade(int many) {
+        for (int i = 0; i < many && !kept.isEmpty(); i++) {
+            Kept k = kept.removeLast();
+            if (!level.getBlockState(k.pos).is(k.put.getBlock())) continue;
+            place(k.pos, k.state);
+            BlockEntity back = k.contents == null ? null : BlockEntity.loadStatic(k.pos, k.state, k.contents, level.registryAccess());
+            if (back != null) level.setBlockEntity(back);
+        }
+        return !kept.isEmpty();
+    }
+
     private void place(BlockPos pos, BlockState state) {
         level.removeBlockEntity(pos); // sin esto, el cofre suelta lo que lleva dentro al desaparecer
         level.setBlock(pos, state, QUIET);
