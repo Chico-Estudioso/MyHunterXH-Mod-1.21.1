@@ -131,7 +131,7 @@ public final class FormMotion {
     }
 
     /** Con qué impulso hay que salir del suelo para subir esos bloques. */
-    static double jumpFor(double blocks, double gravity) {
+    public static double jumpFor(double blocks, double gravity) {
         for (double v = 0; v < 4; v += 0.005) {
             double y = 0;
             for (double u = v; u > 0; u = (u - gravity) * DRAG) y += u;

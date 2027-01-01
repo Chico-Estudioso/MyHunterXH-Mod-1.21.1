@@ -58,6 +58,8 @@ public final class FormBar implements LayeredDraw.Layer {
         boolean ending = ClientForm.left() < 100;
         SkillCell.left(g, font, ClientForm.left(), ClientForm.leftPart(), ending && clock / 5 % 2 == 0 ? 0xFFFF5050 : color);
         if (!form.travels) bar(g, font, form, color, clock);
+        int dry = ClientForm.extra("dry") - ClientForm.since();
+        if (dry > 0) g.drawCenteredString(font, Component.translatable("form.myhunterxh.hud.dry", (dry + 19) / 20), g.guiWidth() / 2, g.guiHeight() / 2 + 34, clock / 5 % 2 == 0 ? 0xFFFF7A4A : 0xFFFFFFFF);
         if (clock < NAME_TICKS) {
             int alpha = Math.min(255, (NAME_TICKS - clock) * 12);
             if (alpha <= 8) return;

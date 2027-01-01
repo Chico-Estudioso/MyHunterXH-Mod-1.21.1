@@ -6,17 +6,17 @@ import com.myhunterxh.MyHunterXH;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 
-
 /** Criaturas que no están en el mundo y solo sirven para dibujar otra con su aspecto. */
-final class Puppets {
+public final class Puppets {
 
     private Puppets() {}
 
     /** Crea una con ese aspecto (color, pelaje, tamaño...). Null si no se puede. */
-    static LivingEntity create(EntityType<?> type, CompoundTag look) {
+    public static LivingEntity create(EntityType<?> type, CompoundTag look) {
         try {
             if (Minecraft.getInstance().level == null
                     || !(type.create(Minecraft.getInstance().level) instanceof LivingEntity living)) return null;
@@ -30,13 +30,32 @@ final class Puppets {
         }
     }
 
+    /**
+     * La pone como está {@code who} en este instante: hacia dónde mira, cómo anda y si le han dado.
+     *
+     * @param stride cuánto más largo es su paso que el de quien imita: más grande, menos zancadas
+     */
+    public static void mimic(LivingEntity who, LivingEntity puppet, float stride, float partial) {
+        puppet.yBodyRot = puppet.yBodyRotO = Mth.rotLerp(partial, who.yBodyRotO, who.yBodyRot);
+        puppet.yHeadRot = puppet.yHeadRotO = Mth.rotLerp(partial, who.yHeadRotO, who.yHeadRot);
+        puppet.setXRot(puppet.xRotO = who.getViewXRot(partial));
+        puppet.tickCount = who.tickCount;
+        puppet.hurtTime = who.hurtTime;
+        puppet.deathTime = who.deathTime;
+        // Tres avances la dejan justo en el sitio y a la velocidad que toca.
+        float to = who.walkAnimation.position(partial) / stride, speed = who.walkAnimation.speed(partial);
+        puppet.walkAnimation.update(to + speed * (1 - partial) - 2 * speed - puppet.walkAnimation.position(1), 1);
+        puppet.walkAnimation.update(speed, 1);
+        puppet.walkAnimation.update(speed, 1);
+    }
+
     /** La dibuja donde esté {@code pose}, tal y como esté ella: quien la use la coloca antes (cómo anda, hacia dónde mira...). */
-    static void draw(LivingEntity puppet, float partial, PoseStack pose, MultiBufferSource buffer, int light) {
+    public static void draw(LivingEntity puppet, float partial, PoseStack pose, MultiBufferSource buffer, int light) {
         Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(puppet).render(puppet, puppet.getYRot(), partial, pose, buffer, light);
     }
 
     /** Lo mismo, teñido de un color. */
-    static MultiBufferSource tinted(MultiBufferSource buffer, int rgb) {
+    public static MultiBufferSource tinted(MultiBufferSource buffer, int rgb) {
         return type -> new Tint(buffer.getBuffer(type), rgb >> 16 & 255, rgb >> 8 & 255, rgb & 255);
     }
 

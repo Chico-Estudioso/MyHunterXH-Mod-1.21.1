@@ -10,8 +10,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 
 /** Una alfa, mientras no tenga modelo propio: un animal de Minecraft agrandado y teñido, que se mueve como ella. */
@@ -40,29 +38,14 @@ public class AlphaRenderer extends EntityRenderer<AlphaEntity> {
             alpha.puppet = Puppets.create(BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.withDefaultNamespace(alpha.kind().look)), look);
         }
         if (alpha.puppet != null && !alpha.isBuried()) {
-            mimic(alpha, alpha.puppet, partial);
             float scale = alpha.kind().scale;
+            Puppets.mimic(alpha, alpha.puppet, scale / 1.6F, partial);
+            if (alpha.puppet instanceof TamableAnimal pet) pet.setInSittingPose(alpha.isResting());
             pose.pushPose();
             pose.scale(scale, scale, scale);
             Puppets.draw(alpha.puppet, partial, pose, Puppets.tinted(buffer, tint), light);
             pose.popPose();
         }
         super.render(alpha, yaw, partial, pose, buffer, light);
-    }
-
-    /** Pone a la marioneta como está la alfa en este instante: hacia dónde mira, cómo anda y si le han dado. */
-    private static void mimic(AlphaEntity alpha, LivingEntity puppet, float partial) {
-        puppet.yBodyRot = puppet.yBodyRotO = Mth.rotLerp(partial, alpha.yBodyRotO, alpha.yBodyRot);
-        puppet.yHeadRot = puppet.yHeadRotO = Mth.rotLerp(partial, alpha.yHeadRotO, alpha.yHeadRot);
-        puppet.setXRot(puppet.xRotO = alpha.getViewXRot(partial));
-        puppet.tickCount = alpha.tickCount;
-        puppet.hurtTime = alpha.hurtTime;
-        puppet.deathTime = alpha.deathTime;
-        if (puppet instanceof TamableAnimal pet) pet.setInSittingPose(alpha.isResting());
-        // El paso es de su tamaño: más grande, menos zancadas. Tres avances la dejan justo en el sitio y a la velocidad que toca.
-        float to = alpha.walkAnimation.position(partial) / alpha.kind().scale * 1.6F, speed = alpha.walkAnimation.speed(partial);
-        puppet.walkAnimation.update(to + speed * (1 - partial) - 2 * speed - puppet.walkAnimation.position(1), 1);
-        puppet.walkAnimation.update(speed, 1);
-        puppet.walkAnimation.update(speed, 1);
     }
 }

@@ -38,6 +38,14 @@ Para comparar: una persona corriendo hace 5,6 bloques por segundo, y un buen cab
 | **Orca** (agua) | Nada a 16 y salta fuera del agua | **Lomo:** lleva a una persona, que respira mientras va montada | En tierra se vara: a los cinco segundos vuelves a tu cuerpo |
 | **Lobo** (hombres lobo) | Corre a 13, salta tres bloques y no se hace daño al caer de hasta doce | **Lomo:** lleva a una persona. Y huele a sus presas al doble de distancia | No cabe por una puerta de un bloque |
 
+Lo que faltaba por concretar, y cómo se ha hecho (🟨 todo esto se cambia si no te gusta):
+
+- **El aura se recoge** mientras vas de viaje y vuelve con tu cuerpo. Si te pegan, vuelve justo antes del golpe: no te deja sin defensa.
+- **Graznar** es el clic derecho. El sitio se ve doce segundos, también detrás de un monte, con quién lo ha señalado y a cuántos metros está.
+- **El eco** oye cuerpos, no aura: esconderse con Zetsu no sirve.
+- **Montar** es un clic derecho sobre el lobo o la orca. Se baja agachándose, y quien lleva a alguien lo baja con su clic derecho. Quien va en el lobo tampoco se hace daño al caer de hasta doce.
+- **El lobo huele** agachándose, como un hombre lobo en su cuerpo.
+
 **Por qué no son todas iguales.** Las dos que vuelan van solas. Las dos que van por abajo llevan a alguien. Jugando en grupo, las cuatro sirven.
 
 ## Las dos de pelea

@@ -1,7 +1,11 @@
 package com.myhunterxh.race.form;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.expedition.ExpeditionEvents;
+import com.myhunterxh.race.form.kit.Carrier;
+import com.myhunterxh.race.form.kit.Lobo;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.EventPriority;
@@ -9,6 +13,7 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityEvent;
+import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
@@ -35,11 +40,19 @@ public final class FormEvents {
         if (form != null) event.setNewSize(form.size().scale(p.getScale()));
     }
 
-    /** Las caídas solo le cuentan al lobo, y desde muy alto. */
+    /** Las caídas solo le cuentan al lobo, y desde muy alto. A quien va encima le cuenta lo mismo que a él. */
     @SubscribeEvent
     public static void onFall(final LivingFallEvent event) {
-        Form form = Forms.worn(event.getEntity());
-        if (form != null && form != Form.LOBO) event.setCanceled(true);
+        Form form = Forms.worn(event.getEntity()), under = Forms.worn(event.getEntity().getVehicle());
+        if (form != null && form != Form.LOBO || under != null && under != Form.LOBO) event.setCanceled(true);
+        else if (under != null) event.setDistance((float) Math.max(0, event.getDistance() - Lobo.spares()));
+    }
+
+    /** Encima de una orca se respira. El aire del Continente es otra cosa: ese no lo arregla nadie. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onBreathe(final LivingBreatheEvent event) {
+        if (event.canBreathe() || Forms.worn(event.getEntity().getVehicle()) != Form.ORCA || event.getEntity() instanceof Player p && ExpeditionEvents.isChoking(p)) return;
+        event.setCanBreathe(true);
     }
 
     // ── Lo que no se toca ─────────────────────────────────────────────────────
@@ -67,9 +80,16 @@ public final class FormEvents {
         if (stop(event.getEntity(), event)) event.setCancellationResult(InteractionResult.FAIL);
     }
 
+    /** Con otra forma, nada. Y a quien se acerca a un lobo o a una orca, lo sube. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onEntity(final PlayerInteractEvent.EntityInteract event) {
-        if (stop(event.getEntity(), event)) event.setCancellationResult(InteractionResult.FAIL);
+        if (stop(event.getEntity(), event)) {
+            event.setCancellationResult(InteractionResult.FAIL);
+        } else if (event.getHand() == InteractionHand.MAIN_HAND && Carrier.fits(event.getEntity(), event.getTarget())) {
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            if (event.getEntity() instanceof ServerPlayer p) Carrier.mount(p, event.getTarget());
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -82,7 +102,8 @@ public final class FormEvents {
 
     // ── Los golpes ────────────────────────────────────────────────────────────
 
-    @SubscribeEvent
+    /** Antes de que se cuente el aura de cada cual: a quien va de viaje le vuelve la suya para aguantar el golpe. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onIncoming(final LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !(Forms.of(p) instanceof Shift s)) return;
         float left = s.isUntouchable() ? 0 : s.kit.takes(event.getSource(), event.getAmount());

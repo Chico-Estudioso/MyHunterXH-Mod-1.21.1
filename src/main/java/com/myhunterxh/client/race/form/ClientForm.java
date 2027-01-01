@@ -99,6 +99,10 @@ public final class ClientForm {
         return Math.min(1, (live.getInt("held_for") + since + 1) / (float) Math.max(1, FormKits.skills(form).get(slot).hold()));
     }
 
-    /** Un dato suelto de los que apunta la propia forma. */
+    /** Ticks desde lo último que mandó el servidor. */
+    static int since() { return since; }
+
+    // Datos sueltos de los que apunta la propia forma.
     static int extra(String key) { return live.getInt(key); }
+    static int[] list(String key) { return live.getIntArray(key); }
 }
