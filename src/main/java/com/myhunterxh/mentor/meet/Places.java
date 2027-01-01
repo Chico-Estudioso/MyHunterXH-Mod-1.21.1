@@ -5,6 +5,7 @@ import com.myhunterxh.bounty.Bounties;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.mentor.Teacher;
+import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.story.StoryPlaces;
 import com.myhunterxh.worldgen.SitePiece;
 import com.myhunterxh.worldgen.SiteStructure;
@@ -45,6 +46,11 @@ final class Places {
     private Places() {}
 
     static boolean hasHome(Teacher t) { return HOMES.containsKey(t); }
+
+    /** Su casa, si está ahí al lado y no se está probando a unos pasos. */
+    static @Nullable SitePiece house(ServerPlayer p, ServerLevel level, BlockPos near, Teacher t) {
+        return !HOMES.containsKey(t) || NenCapabilityProvider.get(p).meet().isClose() || Bounties.isPinned(p.getUUID()) ? null : piece(level, near, HOMES.get(t));
+    }
 
     /** Dónde hay que ir a buscarle, o null si es él quien aparece. */
     static @Nullable BlockPos of(ServerPlayer p, Teacher t, boolean close, boolean first) {

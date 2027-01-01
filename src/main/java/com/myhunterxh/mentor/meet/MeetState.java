@@ -27,9 +27,14 @@ public final class MeetState {
     private String goal = "";
     private int have, need = 1, tries, mask;
     private long seed;
+    /** El sitio donde empezó, para quien hace dar vueltas. */
+    private @Nullable BlockPos home;
     /** Lo que le debe a quien cobra, y la última noche que se lo recordó. */
     private int debt;
     private long night = -1;
+    /** Las veces que se ha presentado a quien no se acuerda de nadie, y el último día. No se pierde por irse a ver a otro. */
+    private int introduced;
+    private long introducedOn = -1;
     /** Ya le han dicho quién enseña a los de su tipo. */
     private boolean told;
     /** Con todo a unos pasos: es una prueba. */
@@ -58,7 +63,7 @@ public final class MeetState {
 
     public void clear() {
         current = null;
-        spot = null;
+        spot = home = null;
         step = Step.GO;
         goal = "";
         have = tries = mask = 0;
@@ -69,6 +74,8 @@ public final class MeetState {
     /** Dónde está. Null: no tiene sitio, y es él quien aparece. */
     public @Nullable BlockPos spot() { return spot; }
     public void moveTo(@Nullable BlockPos at) { spot = at; }
+    public @Nullable BlockPos home() { return home; }
+    public void settle(BlockPos at) { home = at.immutable(); }
 
     // ── El encargo ────────────────────────────────────────────────────────────
 
@@ -112,6 +119,20 @@ public final class MeetState {
     public long night() { return night; }
     public void remind(long on) { night = on; }
 
+    // ── Presentarse ───────────────────────────────────────────────────────────
+
+    public int introduced() { return introduced; }
+    public long introducedOn() { return introducedOn; }
+    public void introduce(long day) {
+        introduced++;
+        introducedOn = day;
+    }
+    /** Vuelta a empezar. */
+    public void stranger() {
+        introduced = 0;
+        introducedOn = -1;
+    }
+
     public boolean isTold() { return told; }
     public void tell() { told = true; }
 
@@ -125,6 +146,7 @@ public final class MeetState {
         out.put("heard", from);
         if (current != null) out.putString("current", current.id);
         if (spot != null) out.putLong("spot", spot.asLong());
+        if (home != null) out.putLong("home", home.asLong());
         out.putInt("step", step.ordinal());
         out.putString("goal", goal);
         out.putInt("have", have);
@@ -134,6 +156,8 @@ public final class MeetState {
         out.putLong("seed", seed);
         out.putInt("debt", debt);
         out.putLong("night", night);
+        out.putInt("introduced", introduced);
+        out.putLong("introducedOn", introducedOn);
         out.putBoolean("told", told);
         out.putBoolean("close", close);
         return out;
@@ -148,6 +172,7 @@ public final class MeetState {
         }
         current = Teacher.byId(tag.getString("current"));
         spot = tag.contains("spot") ? BlockPos.of(tag.getLong("spot")) : null;
+        home = tag.contains("home") ? BlockPos.of(tag.getLong("home")) : null;
         step = Step.values()[Math.floorMod(tag.getInt("step"), Step.values().length)];
         goal = tag.getString("goal");
         need = Math.max(1, tag.getInt("need"));
@@ -157,6 +182,8 @@ public final class MeetState {
         seed = tag.getLong("seed");
         debt = tag.getInt("debt");
         night = tag.contains("night") ? tag.getLong("night") : -1;
+        introduced = tag.getInt("introduced");
+        introducedOn = tag.contains("introducedOn") ? tag.getLong("introducedOn") : -1;
         told = tag.getBoolean("told");
         close = tag.getBoolean("close");
     }

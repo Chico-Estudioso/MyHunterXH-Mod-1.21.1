@@ -26,19 +26,19 @@ public enum Teacher {
     ILLUMI(Gate.OPEN, Trial.ERRAND, 1, LessonKind.AGUANTE, Items.PUFFERFISH),
     PAIRO(Gate.OPEN, Trial.ERRAND, 1, LessonKind.SOMBRAS, Items.AMETHYST_SHARD),
 
-    BISCUIT(Gate.OPEN, Trial.LESSONS, 2, LessonKind.AGUANTE, Items.EMERALD),
+    BISCUIT(Gate.OPEN, Trial.ERRAND, 1, LessonKind.AGUANTE, Items.EMERALD),
     HISOKA(Gate.OPEN, Trial.DUEL, 1, LessonKind.OCULTO, Items.SLIME_BALL),
     RAZOR(Gate.BOSS, Trial.BOSS, 1, LessonKind.AGUANTE, Items.SNOWBALL),
-    SHIZUKU(Gate.OPEN, Trial.LESSONS, 2, LessonKind.DESCARGA, Items.BOOK),
-    KORTOPI(Gate.OPEN, Trial.LESSONS, 2, LessonKind.SOMBRAS, Items.PAINTING),
+    SHIZUKU(Gate.OPEN, Trial.ERRAND, 1, LessonKind.DESCARGA, Items.BOOK),
+    KORTOPI(Gate.OPEN, Trial.ERRAND, 1, LessonKind.SOMBRAS, Items.PAINTING),
     POUF(Gate.BOSS, Trial.BOSS, 1, LessonKind.POSTURAS, Items.NOTE_BLOCK),
 
     UVOGIN(Gate.BOSS, Trial.BOSS, 1, LessonKind.GOLPES, Items.COOKED_BEEF),
     SILVA(Gate.CARD, Trial.DUEL, 1, LessonKind.PILLA, Items.BONE),
     MERUEM(Gate.BOSS, Trial.BOSS, 1, LessonKind.POSTURAS, Items.GOLDEN_CARROT),
     NEFERPITOU(Gate.BOSS, Trial.BOSS, 1, LessonKind.SOMBRAS, Items.SALMON),
-    MOREL(Gate.OPEN, Trial.LESSONS, 3, LessonKind.DESCARGA, Items.CAMPFIRE),
-    GING(Gate.ISLAND, Trial.DUEL, 1, LessonKind.SOMBRAS, Items.COMPASS);
+    MOREL(Gate.OPEN, Trial.ERRAND, 1, LessonKind.DESCARGA, Items.CAMPFIRE),
+    GING(Gate.ISLAND, Trial.ERRAND, 1, LessonKind.SOMBRAS, Items.COMPASS);
 
     /** Qué hace falta, además del rango de Cazador, para que te enseñe. */
     public enum Gate {

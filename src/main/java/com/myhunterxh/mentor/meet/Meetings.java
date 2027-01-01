@@ -54,10 +54,11 @@ import java.util.UUID;
 public final class Meetings {
 
     /** Cómo se monta el encuentro de cada uno. Quien no está aquí conserva su prueba de siempre y solo hay que encontrarle ({@link Passing}). */
-    private static final Map<Teacher, Maker> MAKERS = Map.of(
-            Teacher.GON, GonErrand::new, Teacher.KILLUA, KilluaErrand::new, Teacher.LEORIO, LeorioErrand::new,
-            Teacher.KURAPIKA, KurapikaErrand::new, Teacher.ILLUMI, IllumiErrand::new, Teacher.PAIRO, PairoErrand::new,
-            Teacher.SHIZUKU, Ruin::new);
+    private static final Map<Teacher, Maker> MAKERS = Map.ofEntries(
+            Map.entry(Teacher.GON, GonErrand::new), Map.entry(Teacher.KILLUA, KilluaErrand::new), Map.entry(Teacher.LEORIO, LeorioErrand::new),
+            Map.entry(Teacher.KURAPIKA, KurapikaErrand::new), Map.entry(Teacher.ILLUMI, IllumiErrand::new), Map.entry(Teacher.PAIRO, PairoErrand::new),
+            Map.entry(Teacher.BISCUIT, BiscuitErrand::new), Map.entry(Teacher.SHIZUKU, ShizukuErrand::new), Map.entry(Teacher.KORTOPI, KortopiErrand::new),
+            Map.entry(Teacher.MOREL, MorelErrand::new), Map.entry(Teacher.GING, GingErrand::new));
 
     @FunctionalInterface
     interface Maker { Meeting make(ServerPlayer p, ServerLevel level, BlockPos at, Teacher teacher); }
@@ -138,10 +139,12 @@ public final class Meetings {
         if (canGo(cap, t)) begin(p, cap, t, null, false);
     }
 
-    /** Lo mismo, con quien ya se tiene delante: lo suyo está ahí al lado. */
+    /** Lo mismo, con quien ya se tiene delante: si está en su casa, lo suyo es ahí mismo; si no, al lado. */
     public static void go(ServerPlayer p, Teacher t, BlockPos from) {
         INenCapability cap = NenCapabilityProvider.get(p);
-        if (canGo(cap, t)) begin(p, cap, t, t == Teacher.ILLUMI ? p.blockPosition() : from.relative(p.getDirection().getClockWise(), ASIDE), false);
+        if (!canGo(cap, t)) return;
+        boolean here = t == Teacher.ILLUMI || p.level() == p.server.overworld() && Places.house(p, p.serverLevel(), from, t) != null;
+        begin(p, cap, t, t == Teacher.ILLUMI ? p.blockPosition() : here ? from : from.relative(p.getDirection().getClockWise(), ASIDE), false);
     }
 
     /** Lo pone a unos pasos, aunque ya le conozca. Es lo que hace la orden de pruebas. */
@@ -261,11 +264,15 @@ public final class Meetings {
         night(p, cap, s);
     }
 
+    static boolean isNight(Level level) {
+        long now = level.getDayTime() % 24000L;
+        return now >= DUSK && now <= DAWN;
+    }
+
     /** Illumi no tiene sitio: una noche está detrás de ti. */
     private static void night(ServerPlayer p, INenCapability cap, MeetState s) {
-        long now = p.level().getDayTime() % 24000L;
         boolean coming = s.is(Teacher.ILLUMI) && s.spot() == null, owes = s.debt() > 0 && s.night() != Bonds.today(p) && !NOW.containsKey(p.getUUID());
-        if (!coming && !owes || now < DUSK || now > DAWN || !p.serverLevel().canSeeSky(p.blockPosition())) return;
+        if (!coming && !owes || !isNight(p.level()) || !p.serverLevel().canSeeSky(p.blockPosition())) return;
         BlockPos at = behind(p);
         if (at == null) return;
         if (coming) {
@@ -298,7 +305,13 @@ public final class Meetings {
         if (it != null) it.clean();
     }
 
-    /** ¿Es un bloque de alguno? Ni se rompen ni se tocan. */
+    /** Le ha ganado un duelo. True: era parte de lo que le pide, y ya lo apunta su encargo. */
+    public static boolean won(ServerPlayer p, Teacher t) {
+        Meeting it = NOW.get(p.getUUID());
+        return it != null && it.teacher == t && it.won(p);
+    }
+
+    /** ¿Es un bloque de alguno? Ni se rompen ni se usan: tocarlos, como mucho, es parte de lo que pide. */
     private static boolean owns(Level level, BlockPos pos) {
         return !NOW.isEmpty() && NOW.values().stream().anyMatch(m -> m.level == level && m.owns(pos)) || !GOING.isEmpty() && GOING.stream().anyMatch(m -> m.level == level && m.owns(pos));
     }
@@ -309,6 +322,7 @@ public final class Meetings {
         if (p.level().isClientSide() || event.getHand() != InteractionHand.MAIN_HAND || !owns(p.level(), event.getPos())) return;
         event.setCancellationResult(InteractionResult.SUCCESS);
         event.setCanceled(true);
+        if (p instanceof ServerPlayer who && NOW.get(p.getUUID()) instanceof Meeting it && it.level == p.level() && it.owns(event.getPos())) it.touched(who, event.getPos());
     }
 
     @SubscribeEvent

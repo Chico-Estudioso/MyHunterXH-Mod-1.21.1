@@ -365,7 +365,7 @@ public final class MeetTests {
         }
     }
 
-    /** Los que aún no tienen encargo: se les encuentra, se les saluda y queda su número. Su prueba es la de siempre. */
+    /** Los que conservan la prueba de siempre: se les encuentra, se les saluda y queda su número. Su prueba es la de siempre. */
     private static final class Rounds extends Walker {
 
         private final List<Teacher> left = new ArrayList<>(Arrays.stream(Teacher.values()).filter(t -> t.gate != Teacher.Gate.BOSS && t.trial != Teacher.Trial.ERRAND).toList());
@@ -460,11 +460,13 @@ public final class MeetTests {
         s.mark(2);
         s.setHave(1);
         s.owe(700);
+        s.introduce(3);
+        s.settle(new BlockPos(7, 71, 30));
         NenCapability back = new NenCapability();
         back.deserializeNBT(p.registryAccess(), ((NenCapability) cap(p)).serializeNBT(p.registryAccess()));
         MeetState got = back.meet();
         if (!got.save().equals(s.save())) helper.fail("Se guarda " + s.save() + " y vuelve " + got.save());
-        if (!got.is(Teacher.LEORIO) || !got.isAsked() || !got.has(2) || got.have() != 1 || got.debt() != 700 || !got.heard().equals(s.heard())) helper.fail("Vuelve otra cosa: " + got.save());
+        if (!got.is(Teacher.LEORIO) || !got.isAsked() || !got.has(2) || got.have() != 1 || got.debt() != 700 || got.introduced() != 1 || got.introducedOn() != 3 || !new BlockPos(7, 71, 30).equals(got.home()) || !got.heard().equals(s.heard())) helper.fail("Vuelve otra cosa: " + got.save());
         bye(p);
         helper.succeed();
     }

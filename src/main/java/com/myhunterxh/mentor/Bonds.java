@@ -286,7 +286,8 @@ public final class Bonds {
             add(p, cap, t, (win ? cfg.bondDuelWin : cfg.bondDuelLose).get());
         }
         if (!win) return;
-        if (t.trial == Teacher.Trial.DUEL) pass(p, cap, t);
+        // Lo del duelo de Ging es el final de su encargo; a quien ya tenía su número de antes, le basta con ganarle.
+        if (!Meetings.won(p, t) && (t.trial == Teacher.Trial.DUEL || t == Teacher.GING)) pass(p, cap, t);
         if (!cap.bonds().firstWin(day)) return;
         give(p, new ItemStack(ModItems.GACHA_TOKEN.get()));
         give(p, AuraVialItem.create(t.type(), 1));

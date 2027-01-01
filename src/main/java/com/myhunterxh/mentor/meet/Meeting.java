@@ -61,6 +61,12 @@ public abstract class Meeting extends Stage {
     @Override
     protected void spoken(ServerPlayer p, CastEntity who) {}
 
+    /** Ha tocado uno de los bloques que hay puestos. */
+    protected void touched(ServerPlayer p, BlockPos pos) {}
+
+    /** Le ha ganado un duelo. True: era lo que le pedía, y ya lo apunta él. */
+    protected boolean won(ServerPlayer p) { return false; }
+
     // ── El instructor ─────────────────────────────────────────────────────────
 
     public @Nullable NenMentor host() { return host != null && host.isAlive() ? host : null; }

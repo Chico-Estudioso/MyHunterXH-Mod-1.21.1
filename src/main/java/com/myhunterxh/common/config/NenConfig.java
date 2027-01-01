@@ -653,7 +653,7 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue[][] lessonMarks;
 
     // --- Conocer a los instructores ---
-    public final ModConfigSpec.IntValue meetFar, meetRing, meetHold, meetBite, meetRows;
+    public final ModConfigSpec.IntValue meetFar, meetRing, meetHold, meetBite, meetRows, meetCopies, meetHour, meetHours, meetNotes;
 
     // --- XP de cazador ---
     public final ModConfigSpec.IntValue xpKillNoNen;
@@ -2304,12 +2304,16 @@ public final class NenConfig {
         b.pop();
         b.pop();
 
-        b.comment("Conocer a los instructores: donde estan y lo que piden los seis primeros.").push("meet");
+        b.comment("Conocer a los instructores: donde estan y lo que piden.").push("meet");
         meetFar = b.comment("Bloques a los que puede estar el Puesto de Cazadores junto al que espera el primero. Si no hay ninguno tan cerca, espera en otro sitio.").defineInRange("post_blocks", 600, 64, 10000);
         meetRing = b.comment("Cada cuantos segundos llama Gon mientras no se le coja la primera llamada.").defineInRange("ring_seconds", 90, 10, 3600);
         meetHold = b.comment("Gon: segundos que hay que sujetarle.").defineInRange("hold_seconds", 20, 1, 600);
         meetBite = b.comment("Killua: ticks que mira para otro lado. Cada vez que falla, unos pocos mas.").defineInRange("bite_ticks", 24, 5, 200);
         meetRows = b.comment("Pairo: filas de campanillas.").defineInRange("bell_rows", 4, 1, 8);
+        meetCopies = b.comment("Kortopi: vasijas que hay, con la de verdad.").defineInRange("vases", 30, 2, 30);
+        meetHour = b.comment("Morel: segundos que dura cada hora de la noche.").defineInRange("hour_seconds", 30, 5, 600);
+        meetHours = b.comment("Morel: horas que tiene que aguantar la luz.").defineInRange("light_hours", 10, 1, 24);
+        meetNotes = b.comment("Ging: bloques que hay de una nota a la siguiente.").defineInRange("note_blocks", 80, 20, 400);
         b.pop();
 
         b.comment("Atributos del Cazador: Fuerza, Resistencia, Agilidad, Aura, Control y Percepcion.")

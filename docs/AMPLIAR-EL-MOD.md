@@ -357,15 +357,18 @@ final class MorelErrand extends Errand {
 ```
 
 - **Cuándo se llama:** `ask`, al hablarle la primera vez; `again`, al hablarle a mitad; `waiting`, antes de que te lo pida; `spoken`, al hablar con otra persona de la escena.
-- **Salir mal no cuesta nada.** `s.tries()` dice cuántas van: con cada una, que sea un poco más fácil.
+- **Salir mal no cuesta nada.** `s.tries()` dice cuántas van: con cada una, que sea un poco más fácil. Si lo que llevaba hecho tiene que valer, `slip(p)` en vez de `fail(p)`.
 - **El sitio sale de `s.seed()`,** no del azar: quien se va y vuelve lo encuentra igual.
 - **Lo que se guarda es `MeetState`** (con quién, dónde, por qué paso y la cuenta). Lo que solo sepa la clase se pierde al alejarse, así que tiene que poder rehacerse con eso.
 - **Los bloques se ponen con `blocks.set`,** que los recoge solo y devuelve lo que hubiera. Si uno se apoya en otro, `blocks.settle()` al final. Nadie puede romperlos ni llevárselos.
 
 **Cuál copiar.** `GonErrand`, algo a dos y sin soltar · `KilluaErrand`, un momento justo · `LeorioErrand`, preguntar y decidir · `KurapikaErrand`, gente que viene y te pone a prueba · `PairoErrand`, un recorrido · `IllumiErrand`, alguien
-que no tiene sitio.
+que no tiene sitio · `BiscuitErrand`, fijarse en quién manda · `ShizukuErrand`, algo que pide volver otro día · `KortopiErrand`, encontrar una cosa entre muchas · `MorelErrand`, aguantar un rato largo · `GingErrand`, varias paradas lejos unas de otras.
 
-**Quien conserva su prueba de siempre** (lecciones, duelo, jefe) no necesita clase: con el edificio en `Places` y quién habla de él en `Tells` ya se le puede ir a ver. Si solo cambia dónde está, hereda de `Passing`, como `Ruin`.
+**En su casa.** `Places.house(…)` da el edificio si está ahí, y null si se está probando a unos pasos: hay que saber montarlo de las dos maneras. Un punto del plano es `casa.at(x, y, z)`. Lo que se toca llega por `touched`, y solo si el bloque lo ha puesto el encargo.
+`HomeErrandTests` levanta la casa de verdad y lo juega dentro y fuera: uno nuevo hereda ahí de `Task`.
+
+**Quien conserva su prueba de siempre** (lecciones, duelo, jefe) no necesita clase: con el edificio en `Places` y quién habla de él en `Tells` ya se le puede ir a ver. Si solo cambia dónde está, hereda de `Passing`.
 
 **Para verlo:** `/hxh instructor <id>` lo pone a unos pasos. **Una frase que cuente algo de alguien** es historia, y espera al autor.
 

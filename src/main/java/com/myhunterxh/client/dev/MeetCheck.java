@@ -3,6 +3,7 @@ package com.myhunterxh.client.dev;
 import com.myhunterxh.bounty.Bounties;
 import com.myhunterxh.client.screen.StoryChoiceScreen;
 import com.myhunterxh.mentor.Teacher;
+import com.myhunterxh.mentor.meet.GingErrand;
 import com.myhunterxh.mentor.meet.LeorioErrand;
 import com.myhunterxh.mentor.meet.MeetState;
 import com.myhunterxh.mentor.meet.Meeting;
@@ -16,6 +17,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.function.Consumer;
 
 /** Los instructores que piden algo, cada uno en su sitio. Uno nuevo es una línea en {@link #plan}. */
 final class MeetCheck {
@@ -58,6 +61,11 @@ final class MeetCheck {
         shot(mc, Teacher.ILLUMI, 18_000, 1.6, 0.6, 5.4);
         ask(mc, Teacher.ILLUMI, () -> { }); // habla él
         shot(mc, Teacher.SHIZUKU, 13_200, 5.4, 3.4, 5.4);
+        shot(mc, Teacher.BISCUIT, "", 6_000, s -> { }, new Vec3(4, 3.2, 6.5), new Vec3(4.5, 0.8, -1), 20);
+        shot(mc, Teacher.KORTOPI, "", 6_000, s -> asked(s, "real", 1), new Vec3(4.5, 4.8, -4), new Vec3(0, 0.4, 5), 20);
+        shot(mc, Teacher.MOREL, "", 18_000, s -> asked(s, "light", 10), new Vec3(7.5, 3.4, 1), new Vec3(0, 1.3, 4.6), 130); // que les dé tiempo a salir
+        shot(mc, Teacher.GING, "-nota", 13_200, s -> { }, new Vec3(1.4, 2.2, 4.6), new Vec3(1, 0.7, 0), 20);
+        shot(mc, Teacher.GING, "", 13_200, s -> asked(s, "find", 1), new Vec3(3.2, 1.2, 5.2), new Vec3(0, 0.6, 0.6), 20);
         ClientCheck.then(4, () -> {
             ClientCheck.inside(mc);
             ClientCheck.server(p -> {
@@ -78,15 +86,24 @@ final class MeetCheck {
     private static String look() {
         ClientCheck.server(p -> {
             Meeting it = Meetings.of(p);
-            boolean here = it != null && it.host() != null;
-            if (here) there = it.host().position();
-            now = here ? it.teacher.id : "";
+            Vec3 at = it == null ? null : it.host() != null ? it.host().position() : it instanceof GingErrand camp && camp.note() != null ? Vec3.atBottomCenterOf(camp.note()) : null;
+            if (at != null) there = at;
+            now = at != null ? it.teacher.id : "";
         });
         return now;
     }
 
     /** En su sitio, desde ahí respecto a él. */
-    private static void shot(Minecraft mc, Teacher who, int hour, double x, double y, double z) {
+    private static void shot(Minecraft mc, Teacher who, int hour, double x, double y, double z) { shot(mc, who, "", hour, s -> { }, new Vec3(x, y, z), new Vec3(0, 0.9, 0), 20); }
+
+    /** Su encargo ya en marcha. */
+    private static void asked(MeetState s, String goal, int need) {
+        s.step(MeetState.Step.ASKED);
+        s.aim(goal, need);
+    }
+
+    /** Lo mismo, dejándolo antes como haga falta y mirando a otro punto. */
+    private static void shot(Minecraft mc, Teacher who, String tail, int hour, Consumer<MeetState> first, Vec3 eye, Vec3 to, int wait) {
         ClientCheck.then(4, () -> {
             mc.setScreen(null);
             ClientCheck.server(p -> {
@@ -95,13 +112,14 @@ final class MeetCheck {
                 p.serverLevel().setDayTime(hour);
                 p.connection.teleport(spot.x, spot.y, spot.z - AHEAD, 0, 8);
                 Meetings.jump(p, who);
+                first.accept(NenCapabilityProvider.get(p).meet());
             });
         });
         ClientCheck.when(() -> look().equals(who.id), WAIT, () -> {
             mc.gui.getChat().clearMessages(false);
-            ClientCheck.view(mc, there.add(x, y, z), there.add(0, 0.9, 0));
-        }, 20);
-        ClientCheck.then(20, () -> ClientCheck.photo(mc, "encargo-" + who.id));
+            ClientCheck.view(mc, there.add(eye), there.add(to));
+        }, wait);
+        ClientCheck.then(20, () -> ClientCheck.photo(mc, "encargo-" + who.id + tail));
         ClientCheck.then(1, () -> ClientCheck.inside(mc));
     }
 

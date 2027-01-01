@@ -39,11 +39,17 @@ public abstract class Errand extends Meeting {
         MeetState s = state(p);
         if (s.at(MeetState.Step.DONE)) return true; // ya le va a enseñar
         if (s.isAsked()) again(p, s);
-        else {
-            s.step(MeetState.Step.ASKED);
-            ask(p, s);
-            Meetings.arrived(p, teacher);
-        }
+        else return begin(p);
+        return true;
+    }
+
+    /** Empieza. False si aún no le enseñaría: le dice por qué, como siempre, y no le pide nada. */
+    protected final boolean begin(ServerPlayer p) {
+        INenCapability cap = NenCapabilityProvider.get(p);
+        if (Bonds.refusal(p, cap, teacher) != null) return false;
+        cap.meet().step(MeetState.Step.ASKED);
+        ask(p, cap.meet());
+        Meetings.arrived(p, teacher);
         return true;
     }
 
@@ -73,6 +79,14 @@ public abstract class Errand extends Meeting {
     /** Ha salido mal. Se empieza de nuevo, sin más. */
     protected final void fail(ServerPlayer p) {
         state(p).fail();
+        NenCapabilityProvider.sync(p);
+    }
+
+    /** Ha salido mal, pero lo que llevaba hecho vale. */
+    protected final void slip(ServerPlayer p) {
+        int have = state(p).have();
+        state(p).fail();
+        state(p).setHave(have);
         NenCapabilityProvider.sync(p);
     }
 
