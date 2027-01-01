@@ -1,0 +1,11 @@
+{
+    "structures": [
+        { "structure": "myhunterxh:empty_hall", "weight": 1 }
+    ],
+    "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 32,
+        "separation": 10,
+        "salt": 184719311
+    }
+}

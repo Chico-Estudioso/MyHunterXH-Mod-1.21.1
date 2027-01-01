@@ -41,7 +41,9 @@ final class Places {
 
     /** El edificio en el que vive cada uno. Quien no sale aquí no para en ninguno. */
     private static final Map<Teacher, Site> HOMES = Map.ofEntries(Map.entry(Teacher.BISCUIT, Site.DOJO), Map.entry(Teacher.HISOKA, Site.ARENA), Map.entry(Teacher.KORTOPI, Site.THRONE),
-            Map.entry(Teacher.SILVA, Site.KUKUROO), Map.entry(Teacher.MOREL, Site.FARO), Map.entry(Teacher.GING, Site.WIND_TOWER));
+            Map.entry(Teacher.SILVA, Site.KUKUROO), Map.entry(Teacher.MOREL, Site.FARO), Map.entry(Teacher.GING, Site.WIND_TOWER),
+            Map.entry(Teacher.MACHI, Site.TAILOR), Map.entry(Teacher.KALLUTO, Site.PAPER_SHRINE), Map.entry(Teacher.NOBUNAGA, Site.EMPTY_HALL), Map.entry(Teacher.MELODY, Site.QUIET_GLADE),
+            Map.entry(Teacher.KOMONRRA, Site.BATH_HOUSE), Map.entry(Teacher.KUIN_LILA, Site.WINDMILL), Map.entry(Teacher.PORPORONCHO_SHARP, Site.PAINTED_HOUSE));
 
     private Places() {}
 
