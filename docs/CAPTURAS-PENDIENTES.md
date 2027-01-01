@@ -165,7 +165,7 @@ Rama `claude/blockbench-hatsus-7`. Van al final de **`cliente (mente)`** (y `men
 | `hatsu-niebla-roja-*` | En `-roja` el cuerpo se pone rojo, y desde `-jirones` **no hay cuerpo**: ni brazos, ni ropa, ni lo que lleve en la mano. El nombre, sí. En `-vuelve` las tiras se le enrollan | ⬜ |
 | `hatsu-niebla-roja-cortada` | Se ha cortado antes de tiempo: se le ve entero, y las tiras cayendo | ⬜ |
 | `hatsu-canon-nucleo-*` | El pecho se abre al cargar. En `-chorro` atraviesa a los dos. En `-vapor`, los radiadores de la espalda al rojo, sin salirse del cuerpo del autómata. En `-se-cierra`, casi cerrado | ⬜ |
-| `hatsu-burbuja-*` | Cúpula entera, sin rayas entre trozos. En `-peces` hay tres. Por los ojos se ve lo de fuera a través | ⬜ |
+| `hatsu-burbuja-*` | Cúpula entera, sin rayas entre trozos. En `-peces` hay tres. En `-golpe`, la flecha rebota y el agua tiembla en corros justo ahí. Por los ojos se ve lo de fuera a través | ⬜ |
 | `hatsu-burbuja-noche-peces` | Se ve sin deslumbrar | ⬜ |
 | `hatsu-desgarro-*` | Cada zarpazo, cuatro cortes negros con el filo rojo. En `-zanjas`, las del suelo pegadas a los bloques, no flotando | ⬜ |
 | `hatsu-dentellada-*` | La mandíbula se cierra con el otro dentro, no delante. En `-tira`, el hilo llega hasta quien muerde | ⬜ |

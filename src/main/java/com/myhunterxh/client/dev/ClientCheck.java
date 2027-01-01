@@ -1287,7 +1287,7 @@ public final class ClientCheck {
             schooled(mc, mend, Race.AUTOMATA);
             look(mc, mend, home, how, "canon_nucleo", 6, new double[] {-9.8, 3.6, 0.2}, new double[] {0, 1.1, 5.6}, Shot.of("apagado", 0.06), Shot.of("chorro", 0.3), Shot.of("vapor", 1.3), Shot.of("se-cierra", 5.9));
             schooled(mc, mend, Race.AGUA);
-            look(mc, mend, home, how, "burbuja", 7.5, dome, domeTo, Shot.of("sube", 0.34), Shot.of("se-cierra", 0.58), Shot.of("peces", 1.9), Shot.of("se-cae", 8.34));
+            look(mc, mend, home, how, "burbuja", 7.5, dome, domeTo, Shot.of("sube", 0.34), Shot.of("se-cierra", 0.58), Shot.of("peces", 1.9), Shot.of("se-cae", 8.34), Shot.again("golpe", 0.14));
             schooled(mc, mend, Race.LOBO);
             look(mc, mend, home, how, "desgarro", 2.8, new double[] {-5.4, 2.9, -1.3}, new double[] {0, 1.55, 2.0}, Shot.of("derecha", 0.23), Shot.of("izquierda", 0.47), Shot.of("arriba", 0.6), Shot.of("cae", 0.76), Shot.of("zanjas", 1.0));
             schooled(mc, mend, Race.CANIBAL);
@@ -1488,9 +1488,9 @@ public final class ClientCheck {
         for (int i = 0; i < shots.length; i++) {
             Shot now = shots[i], next = i + 1 < shots.length ? shots[i + 1] : null, last = i == 0 ? null : shots[i - 1];
             // Lo que vuela tiene que haber llegado; lo que abre el suelo, que no lo haya abierto aún.
-            int wait = !drawn ? Math.max(1, (int) Math.round((now.at - (last == null || now.again && !last.again ? 0 : last.at)) * 20)) : live ? (int) Math.round((now.at - (last == null ? 0 : last.at)) * 20) : last == null ? Looks.of(id).flies() > 0 ? 18 : 7 : now.again && !last.again ? id.equals("aura_sense") || id.equals("control_sangre") ? 16 : 8 : 5;
-            boolean shot = now.name.equals("devuelve");
-            if (shot) then(wait - 3, () -> server(p -> { // una flecha, para que haya algo que devolver
+            int wait = !drawn ? Math.max(1, (int) Math.round((now.at - (last == null || now.again && !last.again ? 0 : last.at)) * 20)) : live ? (int) Math.round((now.at - (last == null ? 0 : last.at)) * 20) : last == null ? Looks.of(id).flies() > 0 ? 18 : 7 : now.again && !last.again ? id.equals("aura_sense") || id.equals("control_sangre") || id.equals("burbuja") ? 16 : 8 : 5;
+            int shot = now.name.equals("devuelve") ? 3 : id.equals("burbuja") && now.again ? 10 : 0;
+            if (shot > 0) then(wait - shot, () -> server(p -> { // una flecha, para que haya algo que devolver o que le dé a la cúpula
                 for (WorldNpcEntity e : p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(12))) {
                     Arrow arrow = new Arrow(p.serverLevel(), e, new ItemStack(Items.ARROW), null);
                     Vec3 way = p.getEyePosition().subtract(arrow.position());
@@ -1498,13 +1498,13 @@ public final class ClientCheck {
                     p.serverLevel().addFreshEntity(arrow);
                 }
             }));
-            then(shot ? 3 : wait, () -> {
+            then(shot > 0 ? shot : wait, () -> {
                 photo(mc, name + now.name);
                 if (drawn && HatsuRenderer.loosed() == 0 && (held || !live || last == null)) error("No se dibuja " + id + " (" + name + now.name + ")");
                 if (live) return;
                 if (drawn) HatsuRenderer.still(next == null ? Double.NaN : next.at);
                 if (next != null && next.again && !now.again && how.equals("latigo-")) server(p -> p.setShiftKeyDown(true));
-                if (next != null && next.again && !now.again) PacketDistributor.sendToServer(new ActivateHatsuPacket(id));
+                if (next != null && next.again && !now.again && !id.equals("burbuja")) PacketDistributor.sendToServer(new ActivateHatsuPacket(id));
             });
         }
         if (held) {
