@@ -5,6 +5,9 @@ import com.myhunterxh.bounty.BountyState;
 import com.myhunterxh.boss.BossDef;
 import com.myhunterxh.boss.Bosses;
 import com.myhunterxh.card.Cards;
+import com.myhunterxh.clinic.Clinic;
+import com.myhunterxh.clinic.ClinicState;
+import com.myhunterxh.clinic.Patient;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.common.registry.ModItems;
@@ -30,6 +33,7 @@ import com.myhunterxh.nen.system.StarTrials;
 import com.myhunterxh.plot.Plot;
 import com.myhunterxh.plot.PlotState;
 import com.myhunterxh.plot.caja.SiempreLlegaAntes;
+import com.myhunterxh.plot.cuenta.LaMismaCuenta;
 import com.myhunterxh.plot.nombre.ElNombre;
 import com.myhunterxh.plot.voz.LaVoz;
 import com.myhunterxh.profession.Professions;
@@ -66,8 +70,8 @@ public final class MissionLog {
     /** Qué es cada línea. Su nombre es el que se guarda al seguirla. */
     public enum Kind {
         STORY(Group.STORY), STEP(Group.STORY), AHEAD(Group.STORY),
-        JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), LOST(Group.OPEN), HEIST(Group.OPEN), TOMB(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN),
-        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE),
+        JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), LOST(Group.OPEN), HEIST(Group.OPEN), TOMB(Group.OPEN), CONSULT(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN),
+        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), CONSULTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE),
         PAST(Group.DONE);
 
         public final Group group;
@@ -98,7 +102,7 @@ public final class MissionLog {
         public static final Live NONE = new Live(null, null, null, false, 0, CommonComponents.EMPTY, false, 0);
     }
 
-    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070, BOUNTY = 0xFFFF9A5A, HUNTER = 0xFFE8C860, LOST = 0xFF9AD8C0, HEIST = 0xFFB388FF, TOMB = 0xFFE0C48A;
+    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070, BOUNTY = 0xFFFF9A5A, HUNTER = 0xFFE8C860, LOST = 0xFF9AD8C0, HEIST = 0xFFB388FF, TOMB = 0xFFE0C48A, CLINIC = 0xFFFF9AA8;
 
     private MissionLog() {}
 
@@ -117,6 +121,7 @@ public final class MissionLog {
         lost(cap, out);
         heist(cap, out);
         tomb(cap, out);
+        consult(cap, out);
         bounty(cap, out);
         if (over) star(cap, out);
         if (cap.isNenUnlocked()) {
@@ -289,6 +294,12 @@ public final class MissionLog {
         if (s.isOpen()) out.add(line(Kind.TOMB, tr("tomb"), tr(s.hasBeen() ? "tomb.out" : s.isWhole() ? "tomb.door" : "tomb.zone"), s.pieces(), TombState.PIECES, TOMB, () -> new ItemStack(Items.DECORATED_POT)));
     }
 
+    /** La consulta que se lleva, y las horas que quedan. */
+    private static void consult(INenCapability cap, List<Entry> out) {
+        ClinicState s = Clinic.of(cap);
+        if (s.isOpen()) out.add(line(Kind.CONSULT, tr("consult"), tr("consult.text", s.hours()), (int) s.patients().stream().filter(Patient::isDone).count(), s.size(), CLINIC, () -> new ItemStack(ModItems.NEN_BANDAGES.get())));
+    }
+
     /** El cartel que se lleva, y qué toca. */
     private static void bounty(INenCapability cap, List<Entry> out) {
         BountyState s = Bounties.of(cap);
@@ -351,6 +362,10 @@ public final class MissionLog {
         if (cap.getHunterRole() == HunterRole.TREASURE && SiempreLlegaAntes.hasKey(cap) && !SiempreLlegaAntes.isBusy(cap) && !Tombs.of(cap).isOpen()) {
             int today = Math.min(Tombs.daily(), Tombs.of(cap).today(live.day));
             out.add(line(Kind.TOMBS, tr("tombs"), tr(Tombs.canAsk(cap, live.day) ? Tombs.of(cap).spare() > 0 ? "tombs.spare" : "tombs.text" : "tombs.done"), today, Tombs.daily(), TOMB, () -> new ItemStack(Items.DECORATED_POT)));
+        }
+        if (cap.getHunterRole() == HunterRole.MEDIC && LaMismaCuenta.hasBag(cap) && !LaMismaCuenta.isBusy(cap) && !Clinic.of(cap).isOpen()) {
+            int today = Math.min(Clinic.daily(), Clinic.of(cap).today(live.day));
+            out.add(line(Kind.CONSULTS, tr("consults"), tr(Clinic.canAsk(cap, live.day) ? "consults.text" : "consults.done"), today, Clinic.daily(), CLINIC, () -> new ItemStack(ModItems.NEN_BANDAGES.get())));
         }
         if (Arrays.stream(MentorRank.values()).anyMatch(r -> Bonds.known(cap, r).findAny().isPresent())) {
             int most = NenConfig.COMMON.lessonsWithXp.get(), given = Math.min(most, cap.bonds().lessonsOn(live.day));

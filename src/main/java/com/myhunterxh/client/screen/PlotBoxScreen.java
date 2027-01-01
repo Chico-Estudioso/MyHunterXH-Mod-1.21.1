@@ -12,7 +12,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /** Lo que hay en la caja: un nombre, una foto de dos que se ríen y una carta. Al cerrarla, hay que decidir qué se le dice. */
 public class PlotBoxScreen extends NenScreen {
 
-    private static final int W = 400, H = 240, PHOTO_W = 132, PHOTO_H = 124;
+    private static final int W = 460, H = 252, PHOTO_W = 132, PHOTO_H = 124;
     private static final int WOOD = 0xFF3A2A1C, VELVET = 0xFF5A1F28, PAPER = 0xFFE9DEC4, INK = 0xFF2E2418, FADED = 0xFF7A6A50, SKY = 0xFFBFAE8A, GROUND = 0xFF6B543A, TICKET = 0xFFF3ECD8;
 
     private final GuiActor left = new GuiActor().greets("greet"), right = new GuiActor().greets("talk_left");

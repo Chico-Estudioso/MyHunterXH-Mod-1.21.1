@@ -2,6 +2,7 @@ package com.myhunterxh.phone;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.bounty.Bounties;
+import com.myhunterxh.clinic.Clinic;
 import com.myhunterxh.coliseum.ColiseumTravel;
 import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.common.config.NenConfig;
@@ -73,6 +74,7 @@ public final class PhoneLogic {
             case "lost" -> Lost.handle(sp, parts[1]);
             case "heist" -> Heists.handle(sp, parts[1]);
             case "tomb" -> Tombs.handle(sp, parts[1]);
+            case "clinic" -> Clinic.handle(sp, parts[1]);
             case "party" -> Parties.handle(sp, parts[1]);
             case "coliseum" -> {
                 if (parts[1].equals("fight")) HeavensArena.requestBout(sp);

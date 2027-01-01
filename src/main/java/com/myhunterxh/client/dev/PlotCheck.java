@@ -2,17 +2,23 @@ package com.myhunterxh.client.dev;
 
 import com.myhunterxh.bounty.Bounties;
 import com.myhunterxh.client.ClientNenData;
+import com.myhunterxh.client.screen.ClinicScreen;
 import com.myhunterxh.client.screen.HeistScreen;
 import com.myhunterxh.client.screen.HunterCardScreen;
 import com.myhunterxh.client.screen.LostScreen;
 import com.myhunterxh.client.screen.PlotBoxScreen;
+import com.myhunterxh.client.screen.PlotDosesScreen;
+import com.myhunterxh.client.screen.PlotLedgerScreen;
 import com.myhunterxh.client.screen.PlotLetterScreen;
 import com.myhunterxh.client.screen.PlotMapScreen;
 import com.myhunterxh.client.screen.PlotPhotoScreen;
 import com.myhunterxh.client.screen.PlotPosterScreen;
+import com.myhunterxh.client.screen.PlotPulseScreen;
 import com.myhunterxh.client.screen.StoryChoiceScreen;
 import com.myhunterxh.client.screen.TombScreen;
 import com.myhunterxh.client.screen.WantedScreen;
+import com.myhunterxh.clinic.Clinic;
+import com.myhunterxh.clinic.Ill;
 import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.heist.Chaser;
 import com.myhunterxh.heist.Signature;
@@ -31,6 +37,7 @@ import com.myhunterxh.plot.caja.Crypt;
 import com.myhunterxh.plot.caja.OwnTomb;
 import com.myhunterxh.plot.caja.SiempreLlegaAntes;
 import com.myhunterxh.plot.cartel.CartelEnBlanco;
+import com.myhunterxh.plot.cuenta.LaMismaCuenta;
 import com.myhunterxh.plot.fase.Archive;
 import com.myhunterxh.plot.fase.Corral;
 import com.myhunterxh.plot.fase.Hideout;
@@ -51,6 +58,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.GameType;
@@ -95,6 +103,7 @@ final class PlotCheck {
         voz(mc);
         nombre(mc);
         caja(mc);
+        cuenta(mc);
         ClientCheck.then(4, () -> {
             ClientCheck.inside(mc);
             ClientCheck.server(p -> {
@@ -469,6 +478,74 @@ final class PlotCheck {
         }));
     }
 
+    private static void cuenta(Minecraft mc) {
+        // I: la carpa, el aura atascada como la ve quien mira con el Gyo, y el libro delante de quien miente
+        at(mc, Plot.CUENTA, 1, LaMismaCuenta.FIRST, 1_000);
+        shot(mc, "consulta", "sick", 20, -2.6, 2.1, -6.2);
+        ClientCheck.screen(mc, "consulta-mira", () -> new ClinicScreen(null, 1));
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            StoryDialogue.clear(p);
+            p.connection.teleport(spot.x + 1.5, spot.y, spot.z - 1.5, 30, 8);
+            NenCapabilityProvider.get(p).setGyoActiveTicks(200);
+        }));
+        shot(mc, "consulta-gyo", "sick", 24, 0.4, 1.8, -2.4);
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            Clinic.handle(p, "hear:0");
+            Clinic.handle(p, "ask:0");
+        }));
+        ClientCheck.then(20, () -> { });
+        ClientCheck.screen(mc, "consulta-miente", () -> new ClinicScreen(null, 0).showing(Ill.CARBONILLA));
+        shot(mc, "consulta-esconde", "sick", 10, () -> spot.add(-0.9, 1.6, -1.4), () -> spot.add(-2.6, 0.4, 1.2));
+        ClientCheck.then(1, () -> ClientCheck.server(p -> p.connection.teleport(spot.x, spot.y, spot.z - AHEAD, 0, 8)));
+        // II: la fiesta, y coger una mano
+        at(mc, Plot.CUENTA, 2, LaMismaCuenta.VILLAGE, 11_000);
+        shot(mc, "fiesta", "", 20, -3.8, 2.9, -6.6);
+        ClientCheck.screen(mc, "trama-pulso", () -> new PlotPulseScreen(0));
+        // III: la libreta
+        at(mc, Plot.CUENTA, 3, LaMismaCuenta.LEDGER, 1_000);
+        ClientCheck.screen(mc, "trama-libreta", () -> new PlotLedgerScreen().picking(0));
+        // IV: la clínica cerrada, y la primera hoja de la lista
+        at(mc, Plot.CUENTA, 4, LaMismaCuenta.WAITING, 14_000);
+        shot(mc, "clinica", "", 20, -3.4, 2.4, -6.8);
+        at(mc, Plot.CUENTA, 4, LaMismaCuenta.LIST, 14_000);
+        asks(mc, "lista", Cast.LAZARO);
+        // V: los seis remedios, la niña del banco, lo que se elige y la noche
+        at(mc, Plot.CUENTA, 5, LaMismaCuenta.LAST, 14_000);
+        shot(mc, "once", LaMismaCuenta.LAST, 20, () -> spot.add(-1.8, 1.9, -4.8), () -> spot.add(0, 0.6, -1));
+        ClientCheck.screen(mc, "trama-remedios", PlotDosesScreen::new);
+        at(mc, Plot.CUENTA, 5, LaMismaCuenta.GIRL, 14_000);
+        shot(mc, "mina", LaMismaCuenta.GIRL, 20, () -> spot.add(0.6, 1.7, -7.4), () -> spot.add(2.6, 0.8, -4));
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            Plot.CUENTA.state(NenCapabilityProvider.get(p)).note(LaMismaCuenta.FELT, 1);
+            NenCapabilityProvider.sync(p);
+        }));
+        asks(mc, "lazaro", Cast.MINA);
+        at(mc, Plot.CUENTA, 5, LaMismaCuenta.NIGHT, 18_000);
+        ClientCheck.screen(mc, "trama-noche", () -> new PlotPulseScreen(0));
+        // Las de cada día, con el cuaderno de Lázaro: la carpa, su hoja en el Teléfono y alguien con prisa
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            StoryDialogue.clear(p);
+            Plots.jump(p, Plot.CUENTA, Plot.CHAPTERS);
+            Plots.rest(p, Plot.CUENTA);
+            LaMismaCuenta.finished(NenCapabilityProvider.get(p));
+            Clinic.close(p);
+            p.serverLevel().setDayTime(1_000);
+            p.connection.teleport(spot.x, spot.y, spot.z - AHEAD, 0, 8);
+        }));
+        ClientCheck.then(10, () -> ClientCheck.inside(mc));
+        ClientCheck.screen(mc, "consulta-pedir", () -> new ClinicScreen(null, ClinicScreen.NOBODY));
+        ClientCheck.then(1, () -> ClientCheck.server(p -> Clinic.begin(p, BlockPos.containing(spot), Clinic.draw(RandomSource.create(5), 3, true))));
+        ClientCheck.then(60, () -> ClientCheck.view(mc, spot.add(2.8, 2.1, -6.2), spot.add(0, 0.9, 0)));
+        ClientCheck.then(6, () -> ClientCheck.photo(mc, "trama-consulta-dia"));
+        ClientCheck.screen(mc, "consulta-cuaderno", () -> new ClinicScreen(null, 0));
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            StoryDialogue.clear(p);
+            Clinic.close(p);
+            Plots.jump(p, Plot.CUENTA, 1);
+            p.connection.teleport(spot.x, spot.y, spot.z - AHEAD, 0, 8);
+        }));
+    }
+
     /** Ese punto de la tumba que haya puesta, contado como en su plano. */
     private static Vec3 in(double x, double y, double z) { return tomb == null ? spot : tomb.world(x, y, z); }
 
@@ -513,6 +590,11 @@ final class PlotCheck {
                 StoryChoices.clear(p);
                 p.serverLevel().setDayTime(hour);
                 Plots.jump(p, plot, chapter);
+                if (plot == Plot.CAJA || plot == Plot.CUENTA) { // lo que solo pasa al empezar: quién está en las camas, y la llave de antes, fuera
+                    p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(48), e -> !(e instanceof CastEntity)).forEach(Mob::discard);
+                    plot.script.begin(p, plot.state(NenCapabilityProvider.get(p)), chapter);
+                    StoryDialogue.clear(p);
+                }
                 if (!p.blockPosition().closerThan(BlockPos.containing(spot), AHEAD + 6) || p.getZ() > spot.z - 1) p.connection.teleport(spot.x, spot.y, spot.z - AHEAD, 0, 8); // se ha quedado dentro de algo
                 if (!plot.state(NenCapabilityProvider.get(p)).is(beat)) Plots.go(p, plot, beat);
             });
@@ -529,6 +611,7 @@ final class PlotCheck {
                 now = "found/";
                 return;
             }
+            if (it != null && !it.covers(Plot.of(NenCapabilityProvider.get(p)).state(NenCapabilityProvider.get(p)).beat())) it = null; // la de antes, que aún no se ha recogido
             tomb = it instanceof Crypt c ? c.tomb : null;
             if (it instanceof LongNight n) there = n.hunter().position();
             else if (it instanceof Corral c && c.beast() != null) there = c.beast().position();

@@ -2,6 +2,7 @@ package com.myhunterxh.plot;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.bounty.Bounties;
+import com.myhunterxh.clinic.Clinic;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.happening.HappeningKind;
@@ -154,6 +155,7 @@ public final class Plots {
         if (Lost.of(cap).isOpen()) Lost.close(p);
         if (Heists.of(cap).isOpen()) Heists.close(p, false);
         if (Tombs.of(cap).isOpen()) Tombs.close(p);
+        if (Clinic.of(cap).isOpen()) Clinic.close(p);
         plot.state(cap).restart(chapter, cap.innate().rebirths());
         NenCapabilityProvider.sync(p);
     }
