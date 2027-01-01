@@ -298,6 +298,13 @@ public final class NenCommand {
                         .then(Commands.argument("cual", StringArgumentType.word())
                                 .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.squad.SquadKind.values()).map(k -> k.id), b))
                                 .executes(ctx -> squad(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
+                // /hxh furtivos <tamaño>|jefa  → uno de cazadores furtivos; jefa → el grande, mandado por ella. Se recoge con /hxh escuadron fuera
+                .then(Commands.literal("furtivos")
+                        .requires(s -> s.hasPermission(2))
+                        .then(Commands.literal("jefa").executes(ctx -> poachers(ctx.getSource(), "")))
+                        .then(Commands.argument("cual", StringArgumentType.word())
+                                .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.squad.SquadKind.values()).map(k -> k.id), b))
+                                .executes(ctx -> poachers(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
                 // /hxh lugar <puente|fortaleza|cuartel|bosque> [quién]  → te lleva al más cercano, con quien se le diga dentro
                 .then(Commands.literal("lugar")
                         .requires(s -> s.hasPermission(2))
@@ -711,6 +718,19 @@ public final class NenCommand {
         }
         if (kind == null) com.myhunterxh.squad.Camps.drop(player);
         else com.myhunterxh.squad.Camps.summon(player, kind);
+        return 1;
+    }
+
+    /** Un campamento de furtivos; sin tamaño, el de la jefa. */
+    private static int poachers(CommandSourceStack source, String size) {
+        ServerPlayer player = source.getPlayer();
+        boolean boss = size.isEmpty();
+        com.myhunterxh.squad.SquadKind kind = boss ? com.myhunterxh.squad.SquadKind.COMPANY : com.myhunterxh.squad.SquadKind.byId(size);
+        if (player == null || kind == null) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "cmd.myhunterxh.unknown_squad"));
+            return 0;
+        }
+        com.myhunterxh.squad.Camps.summon(player, kind, null, null, boss ? com.myhunterxh.squad.Camp.Guests.BOSS : com.myhunterxh.squad.Camp.Guests.POACHERS);
         return 1;
     }
 

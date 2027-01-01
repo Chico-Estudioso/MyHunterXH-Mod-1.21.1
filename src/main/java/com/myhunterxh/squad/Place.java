@@ -41,7 +41,7 @@ public enum Place {
         return switch (this) {
             case BRIDGE -> {
                 double luck = random.nextDouble();
-                yield luck < 0.45 ? Faction.BANDITS : luck < 0.75 ? Faction.FAMILY : Faction.ASSOCIATION;
+                yield luck < 0.25 ? Faction.BANDITS : luck < 0.45 ? Faction.POACHERS : luck < 0.75 ? Faction.FAMILY : Faction.ASSOCIATION;
             }
             case FORTRESS -> Faction.FAMILY;
             case BARRACKS -> Faction.SOLDIERS;

@@ -91,7 +91,7 @@ public final class MissionLog {
     public enum Kind {
         STORY(Group.STORY), STEP(Group.STORY), AHEAD(Group.STORY),
         JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), LOST(Group.OPEN), HEIST(Group.OPEN), TOMB(Group.OPEN), CONSULT(Group.OPEN), ORIGIN(Group.OPEN), TECHNIQUE(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN), MEET(Group.OPEN), DEBT(Group.OPEN),
-        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), CONSULTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE), PEOPLE(Group.FREE), LETTERS(Group.FREE), ARMS(Group.FREE), VENOMS(Group.FREE),
+        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), CONSULTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE), PEOPLE(Group.FREE), LETTERS(Group.FREE), ARMS(Group.FREE), VENOMS(Group.FREE), POACHERS(Group.FREE),
         BEASTS(Group.OPEN), PAST(Group.DONE);
 
         public final Group group;
@@ -512,6 +512,8 @@ public final class MissionLog {
         int species = cap.hunt().species(), prey = PreyBook.all().size();
         if (over || species > 0) out.add(line(Kind.HUNT, tr("hunt"), tr(species < prey ? "hunt.text" : "hunt.done"), species, prey, HUNT, () -> new ItemStack(ModItems.HUNTING_KNIFE.get())));
         arms(cap, over, out);
+        int chased = cap.hunt().driven() + cap.hunt().freed(), goal = NenConfig.COMMON.poachGoal.get();
+        if (over || chased > 0) out.add(line(Kind.POACHERS, tr("poachers"), tr(chased < goal ? "poachers.text" : "poachers.done", cap.hunt().driven(), cap.hunt().freed()), Math.min(chased, goal), goal, HUNT, () -> new ItemStack(Items.IRON_BARS)));
         int floor = cap.getArenaFloor();
         boolean been = cap.coliseum().hasVisited();
         if (over || been) out.add(line(Kind.COLISEUM, floor > 0 ? tr("coliseum.floor", floor) : tr("coliseum"), been ? tr("coliseum.text") : Component.translatable("coliseum.myhunterxh.first_walk"), 0, 1, GOLD, () -> new ItemStack(Items.GOLDEN_SWORD)));

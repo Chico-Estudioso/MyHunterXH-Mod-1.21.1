@@ -187,6 +187,30 @@ public final class ModWorldNpcs {
             "tirador_nen", MobCategory.MONSTER, true, false, true, true, NenType.EMITTER,
             HunterRank.STAR_3, 36.0, 8.0, 0.3, 36);
 
+    // Los cazadores furtivos (docs/DISENO-FURTIVOS.md): un tipo por papel, no por persona. La cara la elige cada uno entre las de su rango (squad/Poachers) y lo
+    // que solo sabe hacer él está en foe/Knack. Sueltos crecen como los demás con Nen; el médico y quien los manda solo salen con su grupo.
+    public static final Supplier<EntityType<WorldNpcEntity>> FURTIVO_NOVATO = register(
+            "furtivo_novato", MobCategory.MONSTER, true, false, false, true, NenType.ENHANCER,
+            HunterRank.HUNTER, 26.0, 3.0, 0.28, 3);
+    public static final Supplier<EntityType<WorldNpcEntity>> FURTIVO_TRAMPERO = register(
+            "furtivo_trampero", MobCategory.MONSTER, true, false, false, true, NenType.CONJURER,
+            HunterRank.STAR_1, 32.0, 4.0, 0.29, 12);
+    public static final Supplier<EntityType<WorldNpcEntity>> FURTIVO_RASTREADOR = register(
+            "furtivo_rastreador", MobCategory.MONSTER, true, false, false, true, NenType.ENHANCER,
+            HunterRank.STAR_1, 32.0, 4.0, 0.32, 12);
+    public static final Supplier<EntityType<WorldNpcEntity>> FURTIVO_TIRADOR = register(
+            "furtivo_tirador", MobCategory.MONSTER, true, false, true, true, NenType.EMITTER,
+            HunterRank.STAR_2, 32.0, 5.0, 0.3, 21);
+    public static final Supplier<EntityType<WorldNpcEntity>> FURTIVO_MEDICO = register(
+            "furtivo_medico", MobCategory.MONSTER, true, false, false, true, NenType.MANIPULATOR,
+            HunterRank.STAR_2, 34.0, 4.5, 0.3, 21);
+    public static final Supplier<EntityType<WorldNpcEntity>> FURTIVO_DUELISTA = register(
+            "furtivo_duelista", MobCategory.MONSTER, true, false, false, true, NenType.TRANSMUTER,
+            HunterRank.STAR_2, 38.0, 6.5, 0.32, 23);
+    public static final Supplier<EntityType<WorldNpcEntity>> FURTIVO_MANDO = register(
+            "furtivo_mando", MobCategory.MONSTER, true, false, false, true, NenType.CONJURER,
+            HunterRank.STAR_3, 40.0, 8.5, 0.31, 37);
+
     // ── Guardianes de Pórpora (enemigos de Nen del endgame, uno por tipo; pueblan la dimensión) ──
     public static final Supplier<EntityType<WorldNpcEntity>> PORPORA_CENTINELA = register(
             "porpora_centinela", MobCategory.MONSTER, true, false, false, true, NenType.ENHANCER,

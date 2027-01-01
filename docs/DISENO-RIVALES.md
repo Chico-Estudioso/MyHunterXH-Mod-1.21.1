@@ -42,6 +42,7 @@ Son dos cosas distintas:
 | **Los que no dan la cara** | Asesino a sueldo: engaña y se aparta. Renegado: engaña y se cansa. Soldado: corta y se aparta |
 | **Jefes de mafia** | Jefe Mafioso: manda y se cansa. La Arteria: manda, corta y se cansa. El Corazón: manda, choca y se cansa |
 | **El resto de Carmesí** | Púrpura: corta. Verdugo: choca. Vena: corta y se cansa. Sangrador: engaña y corta. El Forzado, nada: ese solo sabe ir hacia delante |
+| **Cazadores furtivos** | Trampero: engaña. Rastreador: corta. Tiradora y médico: se apartan. Duelista: choca. Quien manda, manda. El ojeador, nada: bastante tiene con silbar |
 | **Pórpora** | Centinela: choca y se cansa. Alquimista: corta y se aparta. Espectro: corta y choca. Conjurador: engaña y se aparta. Titiritero: engaña y corta. Vidente: engaña, choca y se cansa |
 | **Instructores, cuando se enfadan o en el Coliseo** | Gon y Uvogin: chocan. Killua, Silva y Neferpitou: cortan y se cansan. Kurapika y Pouf: engañan y se cansan. Illumi: corta y engaña. Razor: corta y choca. Hisoka y Ging: engañan, chocan y se cansan. Meruem: corta, choca y se cansa. Biscuit: choca y se cansa. Morel: engaña y choca. Kortopi: engaña y se aparta. Leorio: corta. Pairo y Shizuku: se cansan |
 
@@ -111,19 +112,19 @@ Quien tira de lejos no se te echa encima ni da un Ko. El del escudo no se cubre,
 
 Para que uno sepa otra cosa, se le pone **una línea** en `data/myhunterxh/data_maps/entity_type/foe_tactics.json`: qué, y desde qué nivel. `-1` es nunca. Lo que no se diga, sigue como en la tabla de arriba.
 
-Por ejemplo, una facción de cazadores furtivos, del novato a quien manda:
+Por ejemplo, [los cazadores furtivos](DISENO-FURTIVOS.md):
 
 ```json
 {
   "values": {
     "myhunterxh:furtivo_novato": { "pasos": -1, "embestida": 12 },
     "myhunterxh:furtivo_rastreador": { "gyo": 1, "zetsu": 10 },
-    "myhunterxh:furtivo_jefa": { "ken": 1, "ko": 1, "gyo": 1 }
+    "myhunterxh:furtivo_medico": { "embestida": -1, "ko": -1 }
   }
 }
 ```
 
-El novato no salta nunca, y no castiga un fallo hasta el nivel 12. Quien rastrea mira con Gyo desde el principio y descansa antes. La jefa lo sabe todo desde el primer día. *Los nombres son de ejemplo.*
+El ojeador no salta nunca, y no castiga un fallo hasta el nivel 12. Quien rastrea mira con Gyo desde el principio y descansa antes. El médico ni embiste ni aprieta el puño. Quien manda no lleva línea: sale a tanto nivel que ya lo sabe todo.
 
 - Los nombres de cada cosa: `pasos`, `embestida`, `momento`, `ren`, `gyo`, `zetsu`, `ken` y `ko`.
 - **El nivel es el suyo**, no el de quien juega. Lo que crece cada uno lo dice `FoeGrowth`.

@@ -350,7 +350,8 @@ public final class Garrison extends Band implements Ground {
             p.playNotifySound(ModSounds.vanilla("ui.toast.challenge_complete"), SoundSource.PLAYERS, 0.6F, 1.0F);
             if (own(p) != Stance.FOE) continue;
             memory.holder.beaten(NenCapabilityProvider.get(p), NenConfig.COMMON.groundFame.get());
-            Happenings.say(p, memory.holder == Faction.BANDITS || memory.holder == Faction.FAMILY ? Talk.Word.GOOD : Talk.Word.BAD);
+            if (memory.holder == Faction.POACHERS) NenCapabilityProvider.get(p).hunt().drovePoachers();
+            Happenings.say(p, memory.holder.isUnwanted() ? Talk.Word.GOOD : Talk.Word.BAD);
             NenCapabilityProvider.sync(p);
         }
         changed();

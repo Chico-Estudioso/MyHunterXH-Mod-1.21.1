@@ -1362,6 +1362,42 @@ Pedido por el autor: que los jefes finales tengan algo que tumbe de un golpe y c
 
 **Sin medir:** cuánto dura ahora cada combate y en cuántos golpes cae quien se queda quieto. Con los golpes normales un tercio más fuertes, deberían ser de 5 a 11 en vez de 7 a 16, y 20 los de Zobae.
 
+## 45. Los cazadores furtivos (`foe/Poacher`, sección `poachers` de `NenConfig`)
+
+Diseño: [`docs/DISENO-FURTIVOS.md`](docs/DISENO-FURTIVOS.md). Crecen como los demás: los sueltos, con `foe_growth.loose`; los de un campamento o del puente, un nivel por cada cinco tuyos.
+
+**Sueltos, en cuentas** (`curva.py`, igual que la tabla del §13; 🔀 sin medir en la CI): golpes de espada que aguantan · parte de tu vida que quita uno suyo.
+
+| Enemigo | Su nivel | Tú 1 | Tú 12 | Tú 23 | Tú 39 | Tú 62 | Tú 100 |
+|---|---|---|---|---|---|---|---|
+| Ojeador | 3 → 43 | 4 · 11,2 % | 5 · 11,1 % | 5 · 5,8 % | 5 · 5,2 % | 5 · 5,5 % | 6 · 5,9 % |
+| Trampero y rastreador | 12 → 47 | — | 6 · 11,0 % | 6 · 5,0 % | 5 · 4,4 % | 7 · 4,4 % | 6 · 4,4 % |
+| Tiradora | 21 → 52 | — | — | 7 · 5,4 % | 6 · 4,4 % | 7 · 4,4 % | 6 · 4,2 % |
+| Duelista | 23 → 54 | — | — | 8 · 7,3 % | 7 · 5,8 % | 9 · 5,7 % | 7 · 5,3 % |
+
+Cada uno pega un poco menos que el de siempre de su nivel: Delincuente con Nen, Asesino a Sueldo, Cazador Renegado y Mercenario de Élite.
+
+**Los dos que solo salen con su gente, también en cuentas:**
+
+| Enemigo | Su nivel | Tú 23 | Tú 39 | Tú 62 | Tú 100 |
+|---|---|---|---|---|---|
+| Médico | 21 → 36 | 7 · 4,1 % | 6 · 2,9 % | 4 · 2,4 % | 4 · 1,9 % |
+| Quien manda | 37 → 49 | — | 15 · 5,7 % | 11 · 4,6 % | 9 · 3,4 % |
+
+La jefa tiene 1,25 veces la vida de otro que mande. En una compañía se suma a lo de siempre de quien la manda: el doble de vida y un 20 % más de golpe.
+
+**Lo de cada uno** (de la configuración, sin jugar):
+
+| | Aviso | Qué hace | Descansa |
+| Silbido | 1,6 s parado | 10 s señalado. Lo oyen a 24 bloques | 15 s |
+| Cepo | 1,2 s en abrirse | 1,5 s clavado y medio golpe. Dos a la vez, 12 s cada uno | |
+| Tiro apuntado | 1,8 s, los últimos 0,7 sin seguirte | 1,5 golpes | 7 s |
+| Cura | 3 s parado | 35 % de la vida, a quien tenga menos de la mitad | Una por pelea. Si se la cortan, 8 s |
+| Guardia | 1,5 s en guardia y 0,7 para devolverla | 1,2 golpes. Si no caes, 2,5 s al descubierto | |
+| Red | 1,3 s, 3 bloques de radio | 2,5 s casi sin andar. No hace daño | |
+
+**Qué mirar en la CI:** las líneas `ENEMIGO` y `SUELTO` de los siete; `ESCUADRON … de furtivos` y `con la jefa`, que son las cifras que faltan en el §31; `LUGAR` del puente, y `FURTIVO`, que dice si cada cosa se esquiva reaccionando a tiempo.
+
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).
 - Afinar vida de Meruem: con su perfil ronda 1160 a nivel 39 (la nota anterior de ~245 no contaba el perfil).

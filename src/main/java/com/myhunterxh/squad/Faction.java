@@ -23,7 +23,9 @@ public enum Faction {
     ASSOCIATION(0xFF3FBF8F),
     SOLDIERS(0xFF7F9A4A),
     /** El bosque no es de nadie. */
-    BEASTS(0xFF8A6A3C);
+    BEASTS(0xFF8A6A3C),
+    /** Los cazadores furtivos: con ellos no se habla. */
+    POACHERS(0xFFE0A030);
 
     public final int color;
 
@@ -38,7 +40,9 @@ public enum Faction {
     }
 
     /** ¿Se puede hablar con ellos? */
-    boolean listens() { return this != BANDITS && this != BEASTS; }
+    boolean listens() { return this != BANDITS && this != BEASTS && this != POACHERS; }
+    /** Que los echen se cuenta bien por ahí. */
+    boolean isUnwanted() { return this == BANDITS || this == FAMILY || this == POACHERS; }
 
     public int reputation(INenCapability cap) { return this == FAMILY ? cap.getReputationMafia() : cap.getReputationAssociation(); }
 
@@ -52,7 +56,7 @@ public enum Faction {
 
     /** Lo que se gana echándolos: se alegra la otra parte. */
     void beaten(INenCapability cap, int fame) {
-        if (this == BANDITS || this == FAMILY) cap.addReputationAssociation(fame);
+        if (isUnwanted()) cap.addReputationAssociation(fame);
         else cap.addReputationMafia(fame);
     }
 
@@ -64,6 +68,7 @@ public enum Faction {
                     : leads || strong && tier >= 2 ? ModWorldNpcs.ASESINO_SUELDO.get()
                     : one(random, tier == 0 ? List.of(ModWorldNpcs.MATON, ModWorldNpcs.MAFIOSO_ARMADO) : List.of(ModWorldNpcs.MAFIA_GUARD, ModWorldNpcs.MAFIA_GUARD, ModWorldNpcs.MAFIOSO_ARMADO));
             case ASSOCIATION -> tier >= 2 && strong ? ModWorldNpcs.CAZADOR_ELITE.get() : tier >= 1 && strong || leads ? ModWorldNpcs.CAZADOR_EXPERIMENTADO.get() : ModWorldNpcs.CAZADOR_NOVEL.get();
+            case POACHERS -> Poachers.pick(role, tier, random);
             case SOLDIERS -> strong ? ModWorldNpcs.MERCENARIO_ELITE.get() : ModWorldNpcs.SOLDADO_PELIGROSO.get();
             default -> Happenings.foe(strong ? tier : Math.max(0, tier - 1), random);
         };

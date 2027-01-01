@@ -206,7 +206,7 @@ Las de las tramas y las de Cruelo van en la carpeta `personaje/`. Hay gente con 
 
 ## 7. Las familias y el Cártel Ámbar
 
-Las skins las mandaste tú, y están [guardadas](blockbench/SKINS.md#una-por-una). **Nada de esto sale en el juego todavía:** falta que cuentes quiénes son. Si alguien tiene nombre, ponlo donde está el lápiz.
+Las skins las mandaste tú, y están [guardadas](blockbench/SKINS.md#una-por-una). **Las familias no salen en el juego todavía:** falta que cuentes quiénes son. El Cártel Ámbar, sí: son [los cazadores furtivos](DISENO-FURTIVOS.md). Si alguien tiene nombre, ponlo donde está el lápiz.
 
 | Papel | 🔵 Blue | 🟢 Grin | 🔴 Corazón Carmesí |
 |---|---|---|---|
@@ -221,7 +221,7 @@ Las skins las mandaste tú, y están [guardadas](blockbench/SKINS.md#una-por-una
 
 Dos de esos puestos del Corazón Carmesí y los tres de maestro ya los ocupa alguien: son las preguntas [SK1 y SK2](DECISIONES.md#8-las-skins-que-mandaste).
 
-**El Cártel Ámbar**, de más a menos:
+**El Cártel Ámbar**, de más a menos. Ya pelean, y se les llama por su papel (Capitán furtivo, Trampera furtiva…) hasta que pongas algo:
 
 | Galones | Papel y nombre |
 |---|---|

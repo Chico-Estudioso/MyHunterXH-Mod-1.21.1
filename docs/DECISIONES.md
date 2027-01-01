@@ -97,23 +97,35 @@ Los argumentos los confirmaste tú; esto son detalles que puse yo. **Ya están e
 
 ## 8. Las skins que mandaste
 
-Las 102 están [guardadas y miradas](blockbench/SKINS.md). Cinco ya salen en el juego. Lo que no sé:
+Las 102 están [guardadas y miradas](blockbench/SKINS.md). Veinticinco ya salen en el juego. Lo que no sé:
 
 | | Pregunta | Lo que haría |
 |---|---|---|
 | **SK1** | El «Maestro» de los Blue, el de los Grin y el del Corazón Carmesí, ¿sustituyen a Rebeka Blue, Lepre BrisaDurmiente y Ardion, o son otra gente? Son personas distintas, y esos tres ya tienen cuerpo | Se quedan esos tres, y las nuevas son otros de la familia |
 | **SK2** | La «Cabeza de familia» y la «Mano derecha» del Corazón Carmesí, ¿quiénes son? Esos puestos ya los tienen Corazón Escarlata y Arteria Carmesí | Quienes mandan en su aldea del Continente, que no son los de la ciudad |
 | **SK3** | La ficha dice «Familia Carmín». ¿Es otro nombre del Corazón Carmesí? | Dejarlo en Corazón Carmesí |
-| **SK4** | El Cártel Ámbar: ¿quiénes son, dónde salen y tienen algo que ver con el Cartel Yevia? No están en ningún guion | Nada hasta que lo cuentes |
 | **SK5** | La ficha llama «Mercadera de telas» a quien en el juego es «Mercader Temático». Vende talismanes, sedas y estatuas. ¿Le cambio el nombre? | «Mercadera Temática» |
 | **SK6** | No ha venido gente corriente para los ciudadanos: los vecinos y los oficios son de las cinco razas, que viven escondidas. ¿Mandas seis u ocho personas normales? | Esperar a las tuyas, y no sacar a esas razas a la calle |
 | **SK7** | Ninguna de las nuevas trae nombre propio. ¿Quién lo lleva? | Al menos quien manda en cada aldea, su Huésped y las cabezas de familia. Se apuntan en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md) |
 | **SK8** | Los Yevia son la única familia sin sus ocho. ¿También los quieres? | Sí, pero no corre prisa |
 
+## 9. Los cazadores furtivos
+
+[Ya pelean](DISENO-FURTIVOS.md), con tus veinte skins y sin contar nada de ellos. De su historia me falta esto:
+
+| | Pregunta | Lo que haría |
+|---|---|---|
+| **FU1** | ¿En pantalla se llaman **Cártel Ámbar** o **cazadores furtivos**? | «Cazadores furtivos», que se entiende solo. Cártel Ámbar, si quieres que sean una banda con nombre |
+| **FU2** | ¿Tienen algo que ver con el Cartel Yevia o con alguna familia? | Nada: van por su cuenta |
+| **FU3** | ¿Quién es la jefa? ¿Tiene nombre, y lo tienen sus lugartenientes? | Se quedan con su papel, y la jefa no es nadie de la historia. Si los nombras, [aquí](PERSONAJES-PENDIENTES.md#7-las-familias-y-el-cártel-ámbar) |
+
+Lo demás lo he decidido yo y [está apuntado](DISENO-FURTIVOS.md#lo-que-he-puesto-yo-). No hace falta contestar.
+
 ## Cerradas hace poco
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
+- ✅ **SK4** (2027-01-01): los del Cártel Ámbar son **cazadores furtivos**, una facción enemiga más para subir la dificultad. Hecho: [`DISENO-FURTIVOS.md`](DISENO-FURTIVOS.md). De su historia quedan FU1 a FU3.
 - ✅ **Renacer** (2027-01-01): se acaban las habilidades natas. En cada renacer eliges entre **recordar** un Hatsu, con lo que lo tenías dominado, o **abrirte** a un tipo de Nen vecino. Las siete de antes se reparten: [`DISENO-RENACER.md`](DISENO-RENACER.md).
 - ✅ **BG1, BG3 y BG4** (2027-01-01): los instructores nuevos, con sus nombres. Las Manos de asesino y la hoja de la mano se quedan como estaban pensadas.
 - ✅ **Sin subidones de poder** (2027-01-01): el reparto de fuerza de Hunter × Hunter ya está bien, y tocarlo sería un error. No habrá potenciadores ni transformaciones sueltas, y el Ojo de Aura se queda como está.

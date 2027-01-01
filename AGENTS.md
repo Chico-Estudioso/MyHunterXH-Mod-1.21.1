@@ -261,6 +261,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     `.unwritten()` en su ficha. Mirar las líneas `LETRA` y `PERGAMINO` y las fotos `gui-letras*` y `letras-*` de la CI. Para probar: `/hxh letra [todas|trampa|escondida|olvidar]`.
 90. **Golpes letales** (`boss/fight/Doom`, [`docs/DISENO-GOLPES-LETALES.md`](docs/DISENO-GOLPES-LETALES.md)): tumban aunque se tenga toda la vida. Solo los llevan los jefes finales, y los siete de las cartas, en su versión fuerte. Uno nuevo avisa con `Doom.announce` o `.doom(ticks)`, **siempre más de dos segundos y medio** (el segundo de una tanda, más de dos), deja siempre un sitio
     donde no cae y lleva sus dos textos (`doom.myhunterxh.<id>` y `.how`, que dice cómo librarse en 36 letras). El color negro es solo suyo. Mientras viene uno en una guarida no cae nada más. Mirar las líneas `golpes letales` y las fotos `*-letal*` de la CI.
+91. **Cazadores furtivos** (`squad/Poachers`, [`docs/DISENO-FURTIVOS.md`](docs/DISENO-FURTIVOS.md)): **un tipo de enemigo por papel, no uno por cara**. Una cara es una palabra en la lista de `Poachers` y su `cartel_<nombre>.png`; un papel, su línea en `ModWorldNpcs` y su clase, que hereda de `foe/Poacher` y se apunta en `Knack.of`.
+    **Hace una sola cosa, avisa y se puede evitar**: `PoacherTests` la juega con alguien que reacciona a tiempo. **Ninguno pega más que el de siempre de su nivel**, y no se cuenta nada de ellos hasta que lo diga el autor (FU1 a FU3). En las pruebas y las fotos, `id#n` pone la cara. Mirar las líneas `FURTIVO` y `ESCUADRON … de furtivos` y las fotos
+    `gente-furtivos*`, `campamento-furtivos-*` y `furtivo-*` de la CI. Para probar: `/hxh furtivos <destacamento|escuadron|compania|jefa>`.
 
 ## Estado del proyecto (traspaso de sesión)
 

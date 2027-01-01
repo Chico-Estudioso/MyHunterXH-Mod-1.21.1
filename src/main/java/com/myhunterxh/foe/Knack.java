@@ -21,6 +21,14 @@ public abstract class Knack {
             case "despierta_contigo" -> new Awakening(foe);
             case "escudo_nen" -> new Bulwark(foe);
             case "perseguidor_nen" -> new Pursuit(foe);
+            // Los cazadores furtivos.
+            case "furtivo_novato" -> new Whistle(foe);
+            case "furtivo_trampero" -> new Snares(foe);
+            case "furtivo_rastreador" -> new Tracks(foe);
+            case "furtivo_tirador" -> new LongShot(foe);
+            case "furtivo_medico" -> new Mending(foe);
+            case "furtivo_duelista" -> new Riposte(foe);
+            case "furtivo_mando" -> new CastNet(foe);
             default -> null;
         };
     }

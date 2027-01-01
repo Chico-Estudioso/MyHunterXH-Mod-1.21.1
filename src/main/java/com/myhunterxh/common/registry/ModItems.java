@@ -517,6 +517,22 @@ public final class ModItems {
     public static final DeferredItem<SpawnEggItem> TIRADOR_NEN_EGG = ITEMS.registerItem(
             "tirador_nen_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.TIRADOR_NEN, 0x4A5232, 0xFF2020, props));
 
+    // Los cazadores furtivos.
+    public static final DeferredItem<SpawnEggItem> FURTIVO_NOVATO_EGG = ITEMS.registerItem(
+            "furtivo_novato_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.FURTIVO_NOVATO, 0x6B4A2E, 0xFFD700, props));
+    public static final DeferredItem<SpawnEggItem> FURTIVO_TRAMPERO_EGG = ITEMS.registerItem(
+            "furtivo_trampero_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.FURTIVO_TRAMPERO, 0x3E4A34, 0x32CD32, props));
+    public static final DeferredItem<SpawnEggItem> FURTIVO_RASTREADOR_EGG = ITEMS.registerItem(
+            "furtivo_rastreador_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.FURTIVO_RASTREADOR, 0x4A3A2A, 0xFFD700, props));
+    public static final DeferredItem<SpawnEggItem> FURTIVO_TIRADOR_EGG = ITEMS.registerItem(
+            "furtivo_tirador_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.FURTIVO_TIRADOR, 0x26344A, 0xFF2020, props));
+    public static final DeferredItem<SpawnEggItem> FURTIVO_MEDICO_EGG = ITEMS.registerItem(
+            "furtivo_medico_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.FURTIVO_MEDICO, 0x3A4A46, 0x9B30FF, props));
+    public static final DeferredItem<SpawnEggItem> FURTIVO_DUELISTA_EGG = ITEMS.registerItem(
+            "furtivo_duelista_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.FURTIVO_DUELISTA, 0x1E1E24, 0x1E90FF, props));
+    public static final DeferredItem<SpawnEggItem> FURTIVO_MANDO_EGG = ITEMS.registerItem(
+            "furtivo_mando_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.FURTIVO_MANDO, 0x2A2018, 0x32CD32, props));
+
     // Huevos de los Guardianes de Pórpora (enemigos de la dimensión).
     public static final DeferredItem<SpawnEggItem> PORPORA_CENTINELA_EGG = ITEMS.registerItem(
             "porpora_centinela_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.PORPORA_CENTINELA, 0x6A3AA0, 0xFFD700, props));
@@ -881,6 +897,13 @@ public final class ModItems {
                         output.accept(ESCUDO_NEN_EGG.get());
                         output.accept(PERSEGUIDOR_NEN_EGG.get());
                         output.accept(TIRADOR_NEN_EGG.get());
+                        output.accept(FURTIVO_NOVATO_EGG.get());
+                        output.accept(FURTIVO_TRAMPERO_EGG.get());
+                        output.accept(FURTIVO_RASTREADOR_EGG.get());
+                        output.accept(FURTIVO_TIRADOR_EGG.get());
+                        output.accept(FURTIVO_MEDICO_EGG.get());
+                        output.accept(FURTIVO_DUELISTA_EGG.get());
+                        output.accept(FURTIVO_MANDO_EGG.get());
                         output.accept(PORPORA_CENTINELA_EGG.get());
                         output.accept(PORPORA_ALQUIMISTA_EGG.get());
                         output.accept(PORPORA_ESPECTRO_EGG.get());

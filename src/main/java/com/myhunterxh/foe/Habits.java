@@ -44,6 +44,13 @@ public final class Habits {
         know("escudo_nen", TRICKS, CLASHES);
         know("perseguidor_nen", CUTS, LEARNS);
         know("tirador_nen", CLASHES, RETREATS);
+        // Los cazadores furtivos. El ojeador no está: silba, y es lo que sabe.
+        know("furtivo_trampero", TRICKS);
+        know("furtivo_rastreador", CUTS);
+        know("furtivo_tirador", RETREATS);
+        know("furtivo_medico", RETREATS);
+        know("furtivo_duelista", CLASHES);
+        know("furtivo_mando", ORDERS);
         // Las mafias. El Forzado no está: ese solo sabe ir hacia delante.
         know("jefe_mafioso", ORDERS, LEARNS);
         know("carmesi_purpura", CUTS);

@@ -150,7 +150,12 @@ public final class FoeTests {
                 // Los cinco, con sus propios números. Al que te persigue le salen 11: aquí se pega sin contar la Fuerza, y en el juego son 9.
                 new Row(ModWorldNpcs.DESPIERTA_CONTIGO.get(), 1, 2, 4), new Row(ModWorldNpcs.VETERANO_MAFIA.get(), 12, 5, 8),
                 new Row(ModWorldNpcs.ESCUDO_NEN.get(), 23, 7, 10), new Row(ModWorldNpcs.PERSEGUIDOR_NEN.get(), 39, 9, 12),
-                new Row(ModWorldNpcs.TIRADOR_NEN.get(), 39, 8, 10));
+                new Row(ModWorldNpcs.TIRADOR_NEN.get(), 39, 8, 10),
+                // Los cazadores furtivos.
+                new Row(ModWorldNpcs.FURTIVO_NOVATO.get(), 1, 5, 8), new Row(ModWorldNpcs.FURTIVO_TRAMPERO.get(), 12, 5, 8),
+                new Row(ModWorldNpcs.FURTIVO_RASTREADOR.get(), 12, 5, 8), new Row(ModWorldNpcs.FURTIVO_TIRADOR.get(), 23, 5, 8),
+                new Row(ModWorldNpcs.FURTIVO_MEDICO.get(), 23, 5, 9), new Row(ModWorldNpcs.FURTIVO_DUELISTA.get(), 23, 6, 9),
+                new Row(ModWorldNpcs.FURTIVO_MANDO.get(), 39, 8, 12));
         List<String> wrong = new java.util.ArrayList<>(); // se miden todos antes de quejarse
         for (Row row : rows) {
             StringBuilder line = new StringBuilder();

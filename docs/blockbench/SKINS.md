@@ -16,7 +16,7 @@ El 2027-01-01 mandó nueve archivos con skins. Aquí está qué hay, de quién e
 | **Las cinco aldeas** | 40 | Los papeles de [`PERSONAJES-PENDIENTES.md`](../PERSONAJES-PENDIENTES.md#4-las-otras-cinco-aldeas), uno por uno | Dos caníbales, 🔀 en el juego. Las otras 38 esperan el guion de su aldea |
 | **Oficios de las aldeas** | 15 | Tres por aldea. Diseñados no estaban | Esperan el guion de su aldea |
 | **Las tres familias** | 24 | Los Blue, los Grin y el Corazón Carmesí, ocho de cada una | Esperan [los renaceres tercero a quinto](../PROPUESTA-FAMILIAS.md) |
-| **El Cártel Ámbar** | 20 | No sale en ningún documento | Espera a que el autor cuente quiénes son |
+| **El Cártel Ámbar** | 20 | [Los cazadores furtivos](../DISENO-FURTIVOS.md), una facción enemiga | 🔀 En el juego |
 
 **Valen todas** para Minecraft: 64×64, brazo ancho, la primera capa sin un hueco y la segunda puesta. Lo mira `revisar.py`, y las he visto una a una dibujadas.
 
@@ -81,6 +81,8 @@ Y los oficios, que son nuevos:
 ### El Cártel Ámbar
 
 «Veinte cazadores enemigos», dice su ficha. Cuantos más galones, más mandan. Delante de todos los archivos va `cartel_`.
+
+Ya pelean, como [cazadores furtivos](../DISENO-FURTIVOS.md#quién-es-quién): qué hace cada cara está allí. En el juego se les llama por su papel, no por estos motes.
 
 | Galones | Quiénes |
 |---|---|

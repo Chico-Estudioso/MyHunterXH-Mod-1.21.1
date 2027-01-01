@@ -484,7 +484,7 @@ public final class LooseTests {
         if (all.size() < 30) helper.fail("Solo hay " + all.size() + " peleas");
         Deque<Bout> todo = new ArrayDeque<>(all);
         List<Lane> lanes = new ArrayList<>();
-        for (int i = 0; i < 8; i++) lanes.add(new Lane(helper, i, todo));
+        for (int i = 0; i < 14; i++) lanes.add(new Lane(helper, i, todo));
         lanes.forEach(Walker::run);
         helper.succeedWhen(() -> {
             helper.assertTrue(lanes.stream().allMatch(l -> l.done), "Quedan peleas");

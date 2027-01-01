@@ -5,6 +5,7 @@ import com.myhunterxh.bounty.Look;
 import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.entity.WantedEntity;
+import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.plot.Cast;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -57,7 +58,7 @@ public final class GuiActor {
         return shown != null && NenUI.entityModel(g, x1, y1, x2, y2, mouseX, mouseY, shown, spare);
     }
 
-    /** Lo que va detrás de {@code #} es cómo va vestido, en quien se busca en un cartel, o quién es, en quien sale en una trama. */
+    /** Lo que va detrás de {@code #} es cómo va vestido, en quien se busca en un cartel; quién es, en quien sale en una trama; o qué cara lleva, en un furtivo. */
     private LivingEntity get(String wanted) {
         Minecraft mc = Minecraft.getInstance();
         if (!wanted.equals(id)) {
@@ -73,6 +74,7 @@ public final class GuiActor {
                         .create(mc.level) instanceof LivingEntity living) entity = living;
                 if (entity instanceof WantedEntity someone && parts.length > 1) someone.dress(Look.unpack(Integer.parseInt(parts[1])));
                 if (entity instanceof CastEntity someone && parts.length > 1) someone.dress(Cast.byId(parts[1]));
+                if (entity instanceof WorldNpcEntity someone && parts.length > 1) someone.setFace(Integer.parseInt(parts[1]));
                 if (entity instanceof AbstractNenNpc npc) {
                     if (mc.player != null) npc.tickCount = mc.player.tickCount; // un gesto cuenta desde la edad que tenga al empezarlo
                     npc.setPosture(posture);
