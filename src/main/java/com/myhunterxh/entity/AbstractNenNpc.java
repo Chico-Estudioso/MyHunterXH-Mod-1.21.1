@@ -109,6 +109,8 @@ public abstract class AbstractNenNpc extends PathfinderMob implements GeoEntity 
         setInvisible(hidden);
     }
 
+    public final boolean isHidden() { return hidden; }
+
     @Override
     protected void updateInvisibilityStatus() {
         super.updateInvisibilityStatus();
