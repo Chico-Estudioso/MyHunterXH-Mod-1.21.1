@@ -46,8 +46,8 @@ final class BodyCheck {
         ClientCheck.then(14, () -> ClientCheck.photo(mc, "serie-anda"));
         ClientCheck.then(3, () -> ClientCheck.photo(mc, "serie-anda-2"));
         ClientCheck.then(1, () -> ClientCheck.server(p -> clear()));
-        ClientCheck.screen(mc, "serie-retratos", () -> new Wall(true));
-        ClientCheck.screen(mc, "serie-enteros", () -> new Wall(false));
+        ClientCheck.screen(mc, "serie-retratos", () -> new Wall(WHO, true));
+        ClientCheck.screen(mc, "serie-enteros", () -> new Wall(WHO, false));
     }
 
     private static void still(Minecraft mc, String name) {
@@ -76,13 +76,16 @@ final class BodyCheck {
     }
 
     /** Cómo quedan en una pantalla: el retrato de las llamadas o de cuerpo entero. */
-    private static final class Wall extends NenScreen {
+    static final class Wall extends NenScreen {
 
+        private final String[] who;
         private final boolean faces;
-        private final GuiActor[] actors = new GuiActor[WHO.length];
+        private final GuiActor[] actors;
 
-        Wall(boolean faces) {
+        Wall(String[] who, boolean faces) {
             super(Component.literal("Serie"));
+            this.who = who;
+            actors = new GuiActor[who.length];
             this.faces = faces;
             for (int i = 0; i < actors.length; i++) actors[i] = new GuiActor().greets("neutral");
         }
@@ -90,12 +93,12 @@ final class BodyCheck {
         @Override
         public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
             renderBackground(g, mouseX, mouseY, partial);
-            int w = Math.min(76, width / ROW), h = Math.min(120, height / 2 - 6), x0 = (width - w * ROW) / 2;
-            for (int i = 0; i < WHO.length; i++) {
+            int w = Math.min(76, width / ROW), h = Math.min(120, height / ((who.length + ROW - 1) / ROW) - 6), x0 = (width - w * ROW) / 2;
+            for (int i = 0; i < who.length; i++) {
                 int x = x0 + i % ROW * w, y = 4 + i / ROW * (h + 4);
                 g.fill(x + 1, y, x + w - 1, y + h, 0x40FFFFFF);
-                if (faces) actors[i].bust(g, WHO[i], x + 1, y, x + w - 1, y + h, 0, 0);
-                else actors[i].render(g, WHO[i], x + 1, y, x + w - 1, y + h, x + w / 2, y + h / 2);
+                if (faces) actors[i].bust(g, who[i], x + 1, y, x + w - 1, y + h, 0, 0);
+                else actors[i].render(g, who[i], x + 1, y, x + w - 1, y + h, x + w / 2, y + h / 2);
             }
             super.render(g, mouseX, mouseY, partial);
         }
