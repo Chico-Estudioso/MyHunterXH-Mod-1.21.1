@@ -148,7 +148,12 @@ Rasos, guardianes, instructores: el cuerpo del jugador y la skin de siempre, con
 | `pieles/uniforme_purpura.py`, `guardian.js` y `pieles/guardianes.py` | Lo que comparte un grupo. Un uniforme se escribe una vez |
 | `build`, en `sencillo.js` | Otras medidas: `SLIM`, el brazo de tres píxeles de las skins finas; `KID`, un niño; o `{ leg, torso, arm }` para un grandullón. La skin se ajusta sola, quitando o repitiendo filas, sin estirar un píxel |
 | `spike`, en `sencillo.js` | Un mechón en punta: de dónde sale, largo, ancho y hacia dónde |
-| `detalles.js` | Zapatillas, gafas, cadenas y faldas, para cualquiera. Sus dibujos, en `pieles/serie.py` |
+| `hold`, `zurdo`, `flota`, en `sencillo.js` | `hold`: los brazos que llevan algo y no se balancean. `zurdo`: pega con la izquierda. `flota`: los píxeles que va por encima del suelo; no pisa ni se agacha |
+| `detalles.js` | **Mirarlo antes de hacer una pieza:** arriba está la lista entera, con un ejemplo de cada una. Ropa (kimono, falda, capa, capucha, botas, solapas), lo que va en la mano (`empuna`, abanico, katana, kunais), pelo y cabeza (rayos, rizos, boina, cuernos, casco), y `tramo`, una pieza de un punto a otro: patas, antenas, ramas |
+| `pieles/serie.py`, `pieles/kimono.py` y `pieles/ropa.py` | Los dibujos de esas piezas. En `ropa.py`, también traje, tiras, desgarrones, lava, llamas y tatuajes |
+| `calcar.py` | La skin normal de 64 × 64, calcada del modelo. Sale sola si la piel acaba en `carita(s)` |
+| `enganchar.js` | La línea de `NpcBody` de cada uno: tamaño, paso y altura, leídos del modelo |
+| `corta.py` | Resume lo que dice `comprobar.js` cuando sale MAL: qué piezas, por su nombre, y en qué animación |
 | `pieles/retoques.py` | Retoca una skin de 64 × 64 sin pasar por el modelo: parte de `pieles/originales/` y deja `pieles/skins/`. `skins.py` las enseña por los cuatro lados y `lienzo.js` es el cuerpo donde pinta |
 | `grupos.json` | Quién sale en cada lámina |
 
@@ -159,10 +164,18 @@ node comprobar.js porpora_vidente_body
 Taller.group('guardianes-porpora')                       las fotos de todo el grupo
 python lamina.py grupo:guardianes-porpora                → docs/img/modelo-guardianes-porpora.png
 Taller.faces('serie')      python mirar.py caras serie   las caras de todos, de cerca. Lo primero que hay que mirar
+Taller.fichas(['a_body', 'b_body'])   python mirar.py vistas a_body b_body   cuerpo y cara de hasta tres, mientras se hacen
 Taller.parade('serie', 0, 4)   python mirar.py desfile serie salida.webp     todos a la vez en un vídeo (de cuatro en cuatro)
 ```
 
 Un paño que cuelga por delante se cose cerca del cinturón (`z` a −3,2 como mucho): más lejos se despega al agacharse. Si aun así se despega, `deep: 2`. El pelo no puede tapar la cara: es lo que dice quién es.
+
+**De una foto a un modelo:** la foto dice la silueta, los colores y la cara. Lo que no se ve se inventa y se le dice al autor. Si trae un dibujo de otro (una marca, una máscara, un muñeco), se hace uno propio. Lo que falla siempre:
+
+- **Guardar en Blockbench antes de `comprobar.js`:** lee lo guardado, no lo de `build/`.
+- **Una caja girada lleva siempre su `o`.** Sin él, gira sobre el centro del mundo.
+- **En la pintura, `p.left` es de cada píxel,** no de la pieza. En una que cruza el centro se mira el nombre.
+- **Un cinturón o un puño que no sale en la skin normal:** está demasiado pegado al cuerpo para `calcar.py`. Con dos décimas de `inflate` ya sale.
 
 ## Medidas
 

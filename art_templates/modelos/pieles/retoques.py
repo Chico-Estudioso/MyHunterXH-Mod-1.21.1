@@ -16,7 +16,7 @@ sys.path[:0] = [str(HERE.parent)]
 import numpy as np
 from PIL import Image
 
-from piel import SKINS, Piel, aclara, azar, mezcla, mide, rgb, suave, tela, tono, tonos
+from piel import SKIN, SKINS, Piel, aclara, azar, mezcla, mide, rgb, suave, tela, tono, tonos
 from serie import BLANCO, CUERPO, NEGRO, pelo, vida
 
 FRENTE = "north south east west"
@@ -148,7 +148,50 @@ def pairo(s):
     s.paint("*_arm", lambda p: tela(tonos("c8aa98", "ecd6c4", "fff2e2"), 72, 0.6, 0.55)(p) if p.y > 14 and p.c and min(p.c[:3]) > 150 and p.face in FRENTE.split() else None)
 
 
-TODOS = [gon, killua, kurapika, leorio, netero, biscuit, silva, ging, morel, shizuku, kortopi, pairo]
+def machi(s):
+    vida(s, CUERPO, 0.06, 81)
+
+
+def kalluto(s):
+    vida(s, CUERPO, 0.05, 82)
+
+
+def melody(s):
+    vida(s, CUERPO, 0.08, 83)
+    vida(s, "head hat", 0.04, 84)
+
+
+def nobunaga(s):
+    vida(s, CUERPO, 0.08, 85)
+
+
+def tirador_nen(s):
+    vida(s, CUERPO, 0.08, 86)
+
+
+def ancha(im):
+    """Una skin de brazos finos, pasada a brazos de cuatro píxeles, que es como las usa el juego para los NPC: se repite la columna de en medio."""
+    out = im.copy()
+    for u, v in ((40, 16), (40, 32), (32, 48), (48, 48)):
+        part = im[v:v + 16, u:u + 14].copy()
+        out[v:v + 16, u:u + 16] = 0
+        cols = lambda x: [x, x + 1, x + 1, x + 2]
+        out[v:v + 4, u + 4:u + 8], out[v:v + 4, u + 8:u + 12] = part[:4][:, cols(4)], part[:4][:, cols(7)]
+        out[v + 4:v + 16, u:u + 16] = part[4:][:, [0, 1, 2, 3, *cols(4), 7, 8, 9, 10, *cols(11)]]
+    return out
+
+
+def limpia(im):
+    """Quita lo que haya pintado fuera de las partes de la skin: firmas, pruebas de color."""
+    keep = np.zeros(im.shape[:2], bool)
+    for u, v, w, h, d in SKIN.values():
+        keep[v:v + d, u + d:u + d + 2 * w] = keep[v + d:v + d + h, u:u + 2 * (w + d)] = True
+    im[~keep] = 0
+    return im
+
+
+FINAS = {"machi", "kalluto", "nobunaga", "tirador_nen"}  # las que vienen con brazos de tres píxeles y tienen que quedar de cuatro
+TODOS = [gon, killua, kurapika, leorio, netero, biscuit, silva, ging, morel, shizuku, kortopi, pairo, machi, kalluto, melody, nobunaga, tirador_nen]
 
 if __name__ == "__main__":
     out = HERE.parents[2] / "build/modelos"
@@ -160,6 +203,8 @@ if __name__ == "__main__":
         if len(sys.argv) > 1 and f.__name__ not in sys.argv[1:]:
             continue
         im = np.array(Image.open(HERE / "originales" / f"{f.__name__}.png").convert("RGBA"))
+        if f.__name__ in FINAS:
+            im = limpia(ancha(im))
         s = Piel(models[4 if f is silva else mide(im, "right_arm")[2]])
         s.art[:] = 0 if f is silva else im
         f(s)

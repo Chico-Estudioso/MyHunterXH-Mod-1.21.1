@@ -435,6 +435,20 @@ Trabajo `cliente (bestias)`. Se hacen solas: `python art_templates/hatsus/nube.p
 
 **Lo que una foto no dice:** cómo se siente una lección o un duelo con ellos. Eso es cosa de jugar: T560.
 
+## La gente nueva
+
+**Todavía no están enganchados** (#368). Cuando lo estén, las mismas fotos que los doce de la serie, de seis en seis. Cómo tienen que verse: las láminas de [`GENTE.md`](blockbench/GENTE.md#la-gente-de-las-aldeas-de-la-trama-y-los-instructores).
+
+| Qué | Está bien si… | Estado |
+|---|---|---|
+| De frente y de espaldas | Enteros, apoyados en el suelo y cada uno de su tamaño. Ninguno con un cuadro morado | ⬜ |
+| Pegando y lanzando | Mateo pega con la izquierda, Krust Goldon planta el escudo en el suelo y Melody toca la flauta | ⬜ |
+| Andando, a tres tics una de otra | El pie que está en el suelo no se ha movido. Luna Fall y el Primero se deslizan, sin pisar | ⬜ |
+| De noche | Brillan los ojos, la lava de Ínfernal y la luna de Luna Fall, y nada más | ⬜ |
+| Sus caras en una llamada y enteros en su recuadro | Se les ve la cara. No se corta la peluca de Rebeka Blue, los cuernos de Ardion ni las llamas de Ínfernal | ⬜ |
+| El Primero: sentado, levantándose y pegando | Al levantarse no da un salto, y la palma llega cuando duele | ⬜ |
+| Con `visuals_3d` apagado | Cada uno con su skin normal, sin una raya sin pintar | ⬜ |
+
 ## Las formas de raza
 
 **Todavía no se pueden sacar:** antes hay que engancharlas en `client/race/form/`. Cómo es cada una: [`FORMAS.md`](blockbench/FORMAS.md).
