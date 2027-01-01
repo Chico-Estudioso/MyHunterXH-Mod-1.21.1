@@ -116,7 +116,6 @@ Mirado en el código y comparando los dibujos, no de memoria.
 | **Las tramas, los expedientes y Cruelo** | Sesenta y cinco caras hechas por un programa. Ocho personas ya tienen la suya buena, y [las otras seis caras](GENTE.md#la-misma-persona-en-otra-versión) de cinco de ellas salen de ahí |
 | **El Coliseo** | Quince luchadores con nombre y con la cara de otro |
 | **Los Yevia** | Es la única familia sin sus ocho. Solo está Milo Lucifer |
-| **Cazador de Élite, Delincuente con Nen y Matón Callejero** | Su skin es de brazo fino y el cuerpo es de brazo ancho: por detrás del brazo queda una raya sin pintar. Se puede arreglar sin pedir otra |
 | **Con los modelos 3D apagados** | Diez de Pórpora y del Corazón Carmesí comparten skin con otros: [cuáles](#cómo-se-ponen), con `revisar.py juego` |
 
 **Con cara y esperando otra cosa:** los once instructores y los cuatro maestros. Tienen skin y cuerpo, y esperan su código o su guion.
@@ -134,5 +133,13 @@ No lo he resuelto yo. Son las preguntas [SK1 a SK8](../DECISIONES.md#8-las-skins
 5. **La lámina:** apuntarla en `art_templates/personajes/nuevas.json` y pasar `python3 art_templates/personajes/lamina.py art_templates/personajes/nuevas.json docs/img/skins-nuevas.jpg 11`.
 
 `python3 art_templates/personajes/revisar.py juego` dice quién comparte dibujo en el juego y a quién se le ve la raya del brazo fino. De ahí sale la lista de arriba.
+
+### Si no está hecha para este cuerpo
+
+`python3 art_templates/personajes/repintar.py <skin.png>` la arregla en su sitio, sin redibujarla y solo donde hace falta: pasa a cuatro píxeles el brazo de tres y, si todo el dibujo está en la segunda capa, pinta la de debajo y las caras que nadie pintó. Con `comparar <salida.png> <skins>` hace una lámina de cómo estaba y cómo queda.
+
+![El Cazador de Élite, el Delincuente con Nen y el Matón Callejero, antes y después, por delante, de lado y por detrás. En rosa, lo que se veía sin pintar. Dibujo, no foto del juego](../img/skins-repintadas.png)
+
+Así están arregladas las tres que quedaban, y las que llevan su mismo dibujo. A los dos primeros les faltaba la última columna del brazo por detrás. Al Matón Callejero, otra cosa: su skin solo tenía la segunda capa, y por los costados se veía hueco.
 
 Fotos: `gente-skins-*`, en [capturas pendientes](../CAPTURAS-PENDIENTES.md#la-gente-nueva).
