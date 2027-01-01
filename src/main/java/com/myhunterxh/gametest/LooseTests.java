@@ -260,9 +260,12 @@ public final class LooseTests {
                         next();
                     }
                     case 4 -> {
-                        check(t > 38 || shield.isUp(), "Se le cae antes de tiempo");
-                        if (t < 45) return;
-                        check(!shield.isUp() && !foe.hasEffect(ModEffects.EXPOSED), "No se le acaba, o al acabarse queda al descubierto");
+                        if (shield.isUp()) {
+                            check(t < 45, "No se le acaba");
+                            return;
+                        }
+                        check(t > 38, "Se le cae antes de tiempo: a los " + t + " ticks");
+                        check(!foe.hasEffect(ModEffects.EXPOSED), "Al acabarse queda al descubierto");
                         next();
                     }
                     default -> {
@@ -340,6 +343,7 @@ public final class LooseTests {
 
             @Override
             void play() {
+                if (t == 0) stand(0, 0);
                 if (t < 5) return;
                 NenConfig c = NenConfig.COMMON;
                 INenCapability cap = cap();

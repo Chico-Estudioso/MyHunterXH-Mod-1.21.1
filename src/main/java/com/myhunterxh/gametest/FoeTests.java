@@ -10,6 +10,7 @@ import com.myhunterxh.mission.Missions;
 import com.myhunterxh.nen.HunterAttribute;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.NenTechnique;
+import com.myhunterxh.nen.NenTier;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.RivalSheet;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -241,9 +242,9 @@ public final class FoeTests {
             WorldNpcEntity street = spawn(helper, ModWorldNpcs.MATON.get()), guard = spawn(helper, ModWorldNpcs.MATON.get(), MobSpawnType.EVENT);
             for (WorldNpcEntity foe : List.of(loose, placed, street, guard)) FoeGrowth.meet(foe, p);
             if (!FoeGrowth.isLoose(loose) || FoeGrowth.isLoose(placed)) helper.fail("No se distingue a quien sale suelto");
-            if (FoeGrowth.level(loose) < FoeGrowth.level(placed) || loose.getMaxHealth() <= placed.getMaxHealth()
+            if (FoeGrowth.level(loose) < FoeGrowth.level(placed) || endures(loose) <= endures(placed)
                     || loose.getAttributeValue(Attributes.ATTACK_DAMAGE) <= placed.getAttributeValue(Attributes.ATTACK_DAMAGE)) {
-                helper.fail("A nivel " + level + " el suelto no es más duro: " + loose.getMaxHealth() + " y " + placed.getMaxHealth());
+                helper.fail("A nivel " + level + " el suelto no es más duro: " + endures(loose) + " y " + endures(placed));
             }
             if (street.getMaxHealth() != guard.getMaxHealth() || FoeGrowth.level(street) != FoeGrowth.level(guard)) helper.fail("Los de la calle también cambian a nivel " + level);
             if (FoeGrowth.xp(loose) <= FoeGrowth.xp(placed)) helper.fail("El suelto no da más experiencia a nivel " + level);
@@ -251,6 +252,9 @@ public final class FoeTests {
         }
         bye(helper, p);
     }
+
+    /** Lo que aguanta en Ten. Su vida sola engaña: al subir de tramo se le baja, porque para mucho más. */
+    private static double endures(WorldNpcEntity foe) { return foe.getMaxHealth() / (1 - NenTier.fromLevel(FoeGrowth.level(foe)).tenResistance()); }
 
     /** La ficha del Bestiario enseña al enemigo como es hoy, igual que si lo tuviera delante. */
     @GameTest(template = FLOOR)
