@@ -164,6 +164,24 @@ module.exports.trail = (out, times, { length, loop }, { bones, of = ['body', 'ch
     const lean = t => of.reduce((sum, b) => out[b] && out[b].rotation ? sum.map((v, j) => v + at(out[b].rotation, t)[j]) : sum, NONE), cap = v => Math.max(-max, Math.min(max, v));
     for (const b of bones) if (!out[b]) out[b] = { rotation: times.map(t => { const now = lean(t), was = lean(loop === true ? (t - lag + length) % length : Math.max(0, t - lag * Math.min(1, (length - t) / 0.3))); return [t, now.map((v, j) => cap((was[j] - v) * k))]; }) };
 };
+// Una melena larga, en cortinas de varios tramos. columns: [[arriba, en medio, punta], …]. Cae recta; si el tronco se dobla hacia delante se queda echada en la espalda en vez de atravesarla, y al girar llega tarde.
+// Con la cabeza vuelta sigue detrás del cuerpo. En la postura, hair: [lo que se levanta, lo que se abre], en grados: cuando la levanta el aura
+module.exports.mane = (out, times, { length, loop }, { columns, lag = 0.09, turn = 0.45 }) => {
+    const r = (b, t) => out[b] && out[b].rotation ? at(out[b].rotation, t) : NONE, torso = (t, j) => r('body', t)[j] + r('chest', t)[j], cap = (v, top) => Math.max(-top, Math.min(top, v));
+    const late = (t, n) => loop === true ? (t - lag * n + 2 * length) % length : Math.max(0, t - lag * n * Math.min(1, (length - t) / 0.3)), hair = out.hair || [[0, NONE]]; delete out.hair;
+    const yaw = t => torso(t, 1) + r('head', t)[1] + r('root', t)[1], fall = (t, i) => Math.min(Math.min(0, torso(late(t, i + 1), 0)) * (i < 2 ? 1 : 0.55), torso(t, 0) + 3 * i); // cuánto cae hacia atrás cada tramo, contado desde el suelo
+    for (const list of columns) {
+        const side = list[0].startsWith('right') ? 1 : list[0].startsWith('left') ? -1 : 0;
+        list.forEach((b, i) => {
+            if (out[b]) return;
+            out[b] = { rotation: times.map(t => {
+                const [up, wide] = at(hair, late(t, i * 0.6)), share = [0.6, 0.25, 0.25][i] || 0.2, gap = yaw(late(t, i + 1)) - yaw(t), sweep = cap(gap * turn, 32) * (i ? 0.3 : 1), fly = Math.min(75, Math.max(0, Math.abs(gap) - 40) * 0.8); // en una vuelta entera, se abre
+                const x = i ? fall(t, i) - fall(t, i - 1) : fall(t, 0) - torso(t, 0) - r('head', t)[0], z = i ? 0 : -cap(torso(late(t, 1), 2) + r('head', late(t, 1))[2], 30);
+                return [t, [Math.min(x, i ? 30 : 12) - (up + fly) * share, (i ? 0 : -r('head', t)[1] * 0.8) + sweep * 0.4, z + side * (wide + fly * 0.5) * share + sweep * 0.5]];
+            }) };
+        });
+    }
+};
 module.exports.more = (p, q) => ({ ...p, ...q });
 module.exports.of = (m, o = {}) => module.exports({ hip: m.size.hip.slice(1), knee: m.size.knee.slice(1), ankle: m.size.ankle.slice(1), rise: m.size.ankle[1], ...o });
 

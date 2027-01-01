@@ -37,6 +37,7 @@ habilidad nata, cuando el autor apruebe las bestias jugando.
 - **Pouf:** camisa de volantes, media melena rubia, antenas y unas alas de mariposa que, plegadas, parecen una capa negra. Se abren enteras cuando va a soltar el polen, desde el aire, y las sacude para lanzarte las escamas. Todo lo hace como en un teatro.
 - **Razor:** espaldas enormes, pelo morado de punta y los ojos cerrados, siempre sonriendo: solo los abre cuando va a pegar. Lleva el balón bailando en la palma. Saca de verdad, con salto y remate en lo más alto; en el doble saque lleva otro balón en la zurda, y en la lluvia los lanza al cielo uno detrás de otro.
 - **Hisoka:** el pelo como una llama, la estrella y la lágrima, y una carta que no para de bailarle entre los dedos. Se tapa la sonrisa con la baraja antes de lanzarla, estira la goma entre las manos y te apunta con el dedo. Y te engaña: enseña una mano y trabaja con la otra, a su espalda. Cuando se sienta, hace un castillo de naipes.
+- **Illumi:** el pelo negro hasta los muslos y unos ojos en los que no hay nadie. Está quieto como un muñeco, y de pronto ladea la cabeza. Los botones de su chaleco son agujas: se los arranca, los cruza delante de la cara y abre los brazos. A los hombres aguja los levanta con unos hilos que no se ven, y cuando sale a tu espalda da una vuelta entera con el pelo volando.
 - **Pouf y Meruem** enseñan ya la palma de la mano hacia arriba donde tocaba: les salía al revés.
 
 ## [0.126.0] — En preparación — Quienes te hacen renacer (#352)

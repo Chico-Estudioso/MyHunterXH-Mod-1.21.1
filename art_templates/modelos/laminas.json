@@ -521,5 +521,34 @@
       {"id": "greet", "texto": "greet: la mano vacía, una carta, cinco, y te ofrece una", "tiempos": [0, 0.2, 0.34, 0.45, 0.6, 0.8, 1.05, 1.4], "giro": 10},
       {"id": "sit", "texto": "sit: hace un castillo de naipes; pone la de arriba y se la vuelve a llevar", "tiempos": [0, 2.1, 2.4, 3.4], "giro": 330}
     ]
+  },
+  "illumi_body": {
+    "titulo": "Illumi", "color": "3FA98A", "propio": true, "centro": [0, 34, 0], "alto": 5.4, "alto_animacion": 5.2, "giro": 32, "jugador": [0, 0, 1.875], "al_lado": 48,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: como un muñeco al que nadie mira; de pronto ladea la cabeza y le asoman las agujas entre los dedos", "tiempos": [0, 1.5, 2.7, 3, 3.3, 3.8, 4.5, 5.2], "giro": 20},
+      {"id": "walk", "texto": "walk: se desliza; ni los hombros ni la cabeza se mueven", "tiempos": [0, 0.14, 0.28, 0.41, 0.55, 0.69, 0.83, 0.96], "giro": 35},
+      {"id": "wind_illumi_strike", "texto": "wind_illumi_strike (Golpe de mano): el aviso, 13 tics", "tiempos": [0.0, 0.13, 0.26, 0.39, 0.52, 0.65], "giro": 40},
+      {"id": "hit_illumi_strike", "texto": "hit_illumi_strike: el brazo cruzado sobre el pecho y un revés que barre de lado a lado", "tiempos": [0, 0.05, 0.12, 0.2, 0.3, 0.45, 0.6, 0.73], "giro": 60},
+      {"id": "wind_needle_fan", "texto": "wind_needle_fan (Abanico de agujas): el aviso, 18 tics", "tiempos": [0.0, 0.18, 0.36, 0.54, 0.72, 0.9], "giro": 40},
+      {"id": "hit_needle_fan", "texto": "hit_needle_fan: se arranca los botones del chaleco, que son agujas; en alto las cruza y abre los brazos", "tiempos": [0, 0.05, 0.12, 0.2, 0.46, 0.69, 0.92, 1.13], "giro": 60},
+      {"id": "wind_shadow_needle", "texto": "wind_shadow_needle (Agujas a la sombra): el aviso, 10 tics", "tiempos": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5], "giro": 40},
+      {"id": "hit_shadow_needle", "texto": "hit_shadow_needle: derecha, izquierda y derecha, en los tics 1, 12 y 23, que es cuando caen", "tiempos": [0, 0.05, 0.12, 0.2, 0.64, 0.96, 1.28, 1.57], "giro": 60},
+      {"id": "wind_buried_needles", "texto": "wind_buried_needles (Agujas enterradas): el aviso, 12 tics", "tiempos": [0.0, 0.12, 0.24, 0.36, 0.48, 0.6], "giro": 40},
+      {"id": "hit_buried_needles", "texto": "hit_buried_needles: las hunde en el suelo, espera sin moverse y en el tic 40 cierra el puño: ahí saltan", "tiempos": [0, 0.05, 0.12, 0.2, 1.0, 1.5, 2.0, 2.45], "giro": 60},
+      {"id": "wind_vanish", "texto": "wind_vanish (Zetsu): el aviso, 12 tics", "tiempos": [0.0, 0.12, 0.24, 0.36, 0.48, 0.6], "giro": 40},
+      {"id": "hit_vanish", "texto": "hit_vanish: Zetsu: como si lo apagaran", "tiempos": [0, 0.05, 0.12, 0.2, 0.4, 0.6, 0.8, 0.98], "giro": 60},
+      {"id": "wind_puppets", "texto": "wind_puppets (Hombres aguja): el aviso, 22 tics", "tiempos": [0.0, 0.22, 0.44, 0.66, 0.88, 1.1], "giro": 40},
+      {"id": "hit_puppets", "texto": "hit_puppets: clava una a cada lado, donde salen los hombres aguja, y los levanta con unos hilos que no se ven", "tiempos": [0, 0.05, 0.12, 0.2, 0.6, 0.9, 1.2, 1.47], "giro": 60},
+      {"id": "walk_hidden", "texto": "walk_hidden: escondido, agachado; solo se le ve con En o con Gyo", "tiempos": [0, 0.14, 0.28, 0.41, 0.55, 0.69, 0.83, 0.96], "giro": 50},
+      {"id": "wind_behind", "texto": "wind_behind: aparece a tu espalda (14 tics)", "tiempos": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.69], "giro": 35},
+      {"id": "hit_behind", "texto": "hit_behind: una vuelta entera con todas las agujas", "tiempos": [0, 0.04, 0.08, 0.12, 0.17, 0.24, 0.45, 0.7], "giro": 35},
+      {"id": "attack", "texto": "attack: una sola aguja, con un golpe de muñeca", "tiempos": [0, 0.05, 0.08, 0.12, 0.15, 0.2, 0.3, 0.45], "giro": 50},
+      {"id": "phase2", "texto": "phase2: se queda sin cuerda y revienta; el pelo se le abre en el aire (0,6 s)", "tiempos": [0, 0.3, 0.52, 0.6, 0.7, 0.95, 1.3, 1.68], "giro": 20},
+      {"id": "stagger", "texto": "stagger: hinca la rodilla, sacude la cabeza y se levanta", "tiempos": [0, 0.2, 0.5, 1, 1.6, 2, 2.3, 2.6], "giro": 30},
+      {"id": "death", "texto": "death: no muere; se queda respirando, como en kneel", "tiempos": [0, 0.3, 0.6, 0.9, 1.15, 1.3, 1.7, 2.4], "giro": 30},
+      {"id": "cast", "texto": "cast: la saca del chaleco y la lanza", "tiempos": [0, 0.15, 0.27, 0.43, 0.48, 0.52, 0.65, 0.85], "giro": 40},
+      {"id": "greet", "texto": "greet: levanta la mano, la deja ahí y ladea la cabeza; ni una sonrisa", "tiempos": [0, 0.15, 0.3, 0.6, 0.7, 0.8, 1.2, 1.5], "giro": 10},
+      {"id": "sit", "texto": "sit: de rodillas sobre los talones, recto; solo gira la cabeza", "tiempos": [0, 2.5, 3, 4.6], "giro": 330}
+    ]
   }
 }

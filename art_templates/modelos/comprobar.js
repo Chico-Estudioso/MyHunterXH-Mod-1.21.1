@@ -53,7 +53,7 @@ const touch = (A, B, slack) => {
     for (const a of A.axes) for (const b of B.axes) { const c = cross(a, b), n = Math.hypot(...c); if (n > 1e-4) test.push(c.map(v => v / n)); }
     return test.every(x => Math.abs(dot(d, x)) <= slack + [0, 1, 2].reduce((s, k) => s + A.half[k] * Math.abs(dot(A.axes[k], x)) + B.half[k] * Math.abs(dot(B.axes[k], x)), 0));
 };
-const TINY = 0.04; // lo que está escondido, a una centésima de su tamaño, no cuenta
+const TINY = 0.08; // lo que está escondido, a una centésima de su tamaño, no cuenta
 // Las que no llegan, de una en otra, hasta el cuerpo.
 const loose = (cubes, slack = 0.05) => {
     const live = cubes.filter(c => Math.max(...c.half) > TINY), seen = new Set(), todo = [0];

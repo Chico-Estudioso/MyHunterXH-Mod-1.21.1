@@ -1,6 +1,6 @@
 # Los siete jefes
 
-Aquí está lo que hace cada uno en su combate y lo que le pide a su cuerpo. **[Uvogin](#uvogin), [Meruem](#meruem), [Neferpitou](#neferpitou), [Pouf](#pouf), [Razor](#razor) y [Hisoka](#hisoka) están hechos** y esperan el visto bueno del autor 🟨: no están enganchados al juego. Falta Illumi ⬜.
+Aquí está lo que hace cada uno en su combate y lo que le pide a su cuerpo. **[Uvogin](#uvogin), [Meruem](#meruem), [Neferpitou](#neferpitou), [Pouf](#pouf), [Razor](#razor), [Hisoka](#hisoka) e [Illumi](#illumi) están hechos**: los siete esperan el visto bueno del autor 🟨 y no están enganchados al juego.
 
 Los números salen de sus kits, en `boss/fight/`. No se tocan.
 
@@ -174,6 +174,32 @@ Al engancharlo hay que saber cinco cosas:
 
 De sus otros gestos: en `phase2` se tapa la cara, tiembla de gusto y abre los brazos con las dos barajas (tic 12); en `greet` saca una carta de la nada, la abre en cinco y te ofrece una; en `cast` estira la goma entre los dedos; y en `sit` hace un castillo de naipes.
 
+## Illumi
+
+![Illumi desde los cuatro lados, en silueta y con sus ataques y gestos. Dibujo de Blockbench, no del juego](../img/modelo-illumi-body.png)
+
+Como en la serie: el pelo negro y liso hasta los muslos, los ojos grandes y sin brillo, el chaleco verde de cordones con las mangas abombadas, la faja, los pantalones ajustados y los zapatos planos. Los botones dorados son las cabezas de sus agujas. 42 huesos, 253 cubos y 40 animaciones. Mide 2 bloques.
+
+**Se mueve como un muñeco.** Está recto y callado, con los brazos colgando, y de pronto ladea la cabeza. El cuerpo casi no se entera de lo que hacen las manos. Lo único que va a su aire es el pelo, que se queda atrás en los giros y cae recto cuando se agacha.
+
+| Ataque | Aviso, en tics | El golpe | Qué se ve |
+|---|---|---|---|
+| `illumi_strike` | 13 | 12 | El brazo cruzado sobre el pecho, y un revés de lado a lado con las agujas entre los dedos |
+| `needle_fan` | 18 | 18 | Las dos manos a los botones del chaleco, cuatro agujas en cada una, cruzadas delante de la cara, y abre los brazos. Salen en el tic 0 |
+| `shadow_needle` | 10 | 62 | Derecha, izquierda y derecha, en los tics 1, 12 y 23. Coge cada una del chaleco |
+| `buried_needles` | 12 | 63 | Hinca la rodilla, las hunde en el suelo y espera mirándote. En el tic 40 cierra el puño |
+| `vanish` | 12 | 88 | Deja caer los hombros y la cabeza, como si lo apagaran, y se agacha |
+| `puppets` | 22 | 20 | Una aguja en cada mano; las clava a los lados, donde salen los hombres aguja, y los levanta moviendo los dedos |
+
+Al engancharlo hay que saber cuatro cosas:
+
+- **Al salir del Zetsu, `wind_behind` (14 tics) y `hit_behind`**: los dos brazos cruzados y una vuelta entera. Hoy el código pide los comunes, `JAB`.
+- **Mientras está escondido, `walk_hidden`** en vez de `walk`: agachado y con las agujas fuera. Solo lo ve quien tenga el En o el Gyo.
+- **Las tres agujas a la sombra son un solo gesto.** No hay que volver a lanzarlo en los tics 12 y 23.
+- **El puño de las agujas enterradas se cierra en el tic 40**, que es lo que tardan en saltar sin nada de Percepción. Con ella al máximo son 50: el gesto va hasta diez tics por delante. Si molesta al jugar, se estira el gesto lo que diga `prick()`.
+
+De sus otros gestos: en `phase2` se queda sin cuerda, levanta la cara y el pelo se le abre en el aire (tic 12); en `greet` levanta la mano, la deja ahí y ladea la cabeza, sin una sonrisa; y en `sit` se queda de rodillas sobre los talones y solo gira la cabeza.
+
 ## Cómo se hace otro
 
 Desde `art_templates/modelos/`:
@@ -186,6 +212,6 @@ Desde `art_templates/modelos/`:
 
 ## Por dónde seguiría
 
-Illumi, el que falta. Sus agujas van entre los dedos como las cartas de Hisoka (`abanico.js`, más separadas), y su pelo, largo y liso, cuelga con `hang`. Después, engancharlos al juego, cuando el autor los dé por buenos.
+Engancharlos al juego, cuando el autor los dé por buenos. Lo primero, que se busque el gesto con el nombre del ataque y, si no está, el común; luego, lo que pide cada uno en su apartado.
 
 [Kolumflower y PilarDeath](RENACER.md) **no valen para estos siete**, que ya tienen su aspecto en la serie. Son quienes te hacen renacer.
