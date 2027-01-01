@@ -51,7 +51,7 @@ public final class LetterStrike {
     }
 
     /** Un golpe de talismán. */
-    static void blow(ServerPlayer p, Glyph g, int note, LivingEntity t) { land(p, g, note, t, 1, false); }
+    public static void blow(ServerPlayer p, Glyph g, int note, LivingEntity t) { land(p, g, note, t, 1, false); }
 
     /** Ha pisado una trampa. Quien tiene Nen y la ve venir se lleva la mitad. */
     static void sprung(ServerPlayer p, Glyph g, int note, LivingEntity t, boolean sees) {

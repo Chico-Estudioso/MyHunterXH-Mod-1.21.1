@@ -148,7 +148,7 @@ public final class Traps extends SavedData {
 
     // ── Guardar ───────────────────────────────────────────────────────────────
 
-    private static Traps load(CompoundTag tag, HolderLookup.Provider registries) {
+    public static Traps load(CompoundTag tag, HolderLookup.Provider registries) {
         Traps out = new Traps();
         for (Tag each : tag.getList("traps", Tag.TAG_COMPOUND)) {
             CompoundTag t = (CompoundTag) each;

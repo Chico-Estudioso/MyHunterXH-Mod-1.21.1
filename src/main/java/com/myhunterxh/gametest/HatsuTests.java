@@ -33,6 +33,7 @@ import com.myhunterxh.hatsu.trick.Heart;
 import com.myhunterxh.hatsu.trick.Tricks;
 import com.myhunterxh.hatsu.trick.Vessel;
 import com.myhunterxh.items.ConjuredCopy;
+import com.myhunterxh.letter.Written;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenType;
@@ -644,6 +645,57 @@ public final class HatsuTests {
                     s.onFoe, s.onOther, s.onSelf, s.saw);
             if (!missing.isEmpty()) wrong.add(tech.id() + (run.charged ? " cargada:" : ":") + missing);
             if (tech.id().equals(s.cap.getPrimedHatsu())) TwoStep.disarm(s.p, s.cap);
+        });
+    }
+
+    /**
+     * Las que caben en un pergamino salen igual desde uno: hacen lo mismo que lanzadas, sin gastar aura de quien lo abre y sin quedarse esperando otro toque.
+     * Líneas {@code PERGAMINO}.
+     */
+    @GameTest(template = FLOOR, batch = "hatsus_pergamino", timeoutTicks = 40_000)
+    public static void everyScrollWorks(GameTestHelper helper) {
+        List<HatsuTechnique> all = HatsuRegistry.all().stream().filter(t -> Written.writable(t.id()) != null).toList();
+        List<String> wrong = new ArrayList<>();
+        for (HatsuTechnique tech : all) if (!TRIALS.containsKey(tech.id()) || TRIALS.get(tech.id()).taps != 1) wrong.add(tech.id() + " se puede escribir y es de dos toques, o no tiene prueba");
+        boolean breaks = NenConfig.COMMON.impactBlockDamage.get();
+        NenConfig.COMMON.impactBlockDamage.set(false);
+        Stage s = new Stage(helper, player(helper));
+        float aura = s.cap.getMaxAura();
+        s.cap.setHunterXP(NenProgression.xpForLevel(100)); // con rango para abrirlos todos
+        NenProgression.recalculate(s.cap);
+        int[] clock = {0};
+        helper.onEachTick(() -> {
+            int now = clock[0]++, tick = now % WINDOW, index = now / WINDOW;
+            if (index >= all.size() || !wrong.isEmpty() && index == 0) {
+                NenConfig.COMMON.impactBlockDamage.set(breaks);
+                s.clear();
+                s.p.server.getPlayerList().remove(s.p);
+                if (!wrong.isEmpty()) helper.fail(String.join(" | ", wrong));
+                helper.succeed();
+                return;
+            }
+            HatsuTechnique tech = all.get(index);
+            Trial trial = TRIALS.get(tech.id());
+            if (tick == 0) {
+                s.reset(tech);
+                trial.before.accept(s);
+                s.mark();
+                float before = s.cap.getCurrentAura();
+                // Con la fuerza de alguien de nivel 40, como en las demás líneas.
+                ItemStack scroll = Written.scroll(tech.id(), 100, HatsuTechnique.auraScale(aura), "prueba");
+                if (!Written.use(s.p, scroll)) wrong.add(tech.id() + " no sale de un pergamino");
+                if (s.cap.getCurrentAura() < before) wrong.add(tech.id() + " le gasta aura a quien lo abre: " + (before - s.cap.getCurrentAura()));
+                if (!s.cap.getPrimedHatsu().isEmpty()) wrong.add(tech.id() + " se queda esperando otro toque");
+                if (s.cap.getHatsuCooldown(tech.id()) > 0 || s.cap.getHatsuCooldown(Written.REST) < tech.cooldownTicks()) wrong.add(tech.id() + " no deja la recarga en los pergaminos");
+            }
+            trial.during.accept(s, tick);
+            s.p.doTick();
+            s.observe();
+            if (tick < WINDOW - 1) return;
+            String missing = trial.after.apply(s);
+            MyHunterXH.LOGGER.info("PERGAMINO {} | {} {} | recarga {} s | daño {} y {} | cura {} | enemigo {} | propio {}", tech.id(), tech.type(), tech.rank(),
+                    one(Math.max(NenConfig.COMMON.letterScrollRest.get(), tech.cooldownTicks()) / 20.0), one(s.lostA), one(s.lostB), one(s.healed), s.onFoe, s.onSelf);
+            if (!missing.isEmpty()) wrong.add(tech.id() + " desde un pergamino:" + missing);
         });
     }
 
