@@ -30,6 +30,7 @@ Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres 
 
 | | Pregunta | Lo que haría |
 |---|---|---|
+| **BG7** | **Repasar los [veintiséis Hatsus](HATSUS-NUEVOS.md).** El #366 no entra en `main` hasta que digas que sí, aunque salga en verde (autor, 2027-01-01) | Cambiar lo que digas de cada uno, y entonces juntarlo |
 | **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
 | **BG6** | Quién lleva el **Arma con voluntad** y cómo se consigue. Es historia | Está hecha y no sale de ningún sitio. Espera a que lo digas |
 | **DF4** | Cómo se llaman los cinco enemigos nuevos, y quiénes son | Están hechos con el nombre de su papel. Se rellenan en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md#2-los-cinco-enemigos-nuevos) |
@@ -59,6 +60,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 | Qué | Por qué importa |
 |---|---|
+| **Furnadoom**, la máquina de la Caldera apagada: ¿qué pasa al ganarle? 🟨 Lo que haría: no se rompe, se apaga. Cuando vuelves a encender la fábrica se levanta con ella, ya de tu parte, y se queda vigilándola | Tiene [nombre y cuerpo](blockbench/CALDERA.md). Es lo único que falta para ponerla |
 | **«No hay campana a la vista»** | Es lo que se lee al empezar su combate, y encima del altar hay una de treinta bloques. ¿Cambio el texto? Yo diría que sí |
 | **¿Se ve a las Calamidades antes de pelear?** | Hoy no: salen cuando se hunde la tarima. Podrían estar ahí dormidas al llegar. Yo las pondría dormidas |
 | **¿Cuánto brillan los objetos en la mano?** | Por un fallo del taller, lo que brilla en los dieciséis primeros lo hace al máximo, hasta de noche: la llave, el Cuchillo de Nen, el agua de la Copa… Yo bajaría las piedras y el agua, y dejaría al máximo las pantallas. Mientras, se quedan como están |

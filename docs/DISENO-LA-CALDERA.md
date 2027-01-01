@@ -1,6 +1,6 @@
 # La Caldera: una montaña con una fábrica dentro
 
-✅ **Confirmada entera por el autor el 2026-12-27**, historia incluida. Pedida el 2026-12-26. **Las tres están hechas:** la encendida, la tomada y la apagada. Falta jugarlas, y enganchar la máquina que vigila la apagada, que [ya tiene su modelo](blockbench/CALDERA.md).
+✅ **Confirmada entera por el autor el 2026-12-27**, historia incluida. Pedida el 2026-12-26. **Las tres están hechas:** la encendida, la tomada y la apagada. Falta jugarlas, y enganchar a **Furnadoom**, la máquina que vigila la apagada, que [ya tiene su modelo](blockbench/CALDERA.md).
 
 - 🟦 **Tuyo**: una montaña que se sube, con un valle en medio. Dentro, una aldea industrial con casas y una fábrica grande en el centro. Como mucho tres en todo el mundo.
 - 🟨 **Mío, y ya confirmado**: el nombre, la historia, qué pasa en cada una y qué da.
@@ -85,7 +85,7 @@ Es la recompensa de verdad, y sirve a las seis razas.
 | **1** ✅ | La montaña, el valle, el pueblo y la fábrica, con la encendida entera y la Prensa | No |
 | **2** ✅ | La tomada, con la gente de los [sitios con guardia](archivados/DISENO-LUGARES.md), y la Prensa del clan | No |
 | **3** ✅ | La apagada, que se enciende por su orden | No |
-| **4** 🔨 | La máquina que vigila la apagada: hecho [el modelo](blockbench/CALDERA.md), sin enganchar | Sí |
+| **4** 🔨 | **Furnadoom**, la máquina que vigila la apagada: hecho [el modelo](blockbench/CALDERA.md), sin enganchar | Sí |
 
 - **Va después de las razas**, porque la Prensa trabaja con sus piezas. Y antes de tu origen, porque es una de sus pistas.
 - Es lo más grande que genera el mod en el mundo normal. Se levanta trozo a trozo según te acercas, así que no pesa más que cualquier otro terreno.

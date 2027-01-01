@@ -1,6 +1,6 @@
 # El bloque grande, pasado al Nen
 
-**Decidido con el autor el 2027-01-01, pregunta a pregunta. Todavía no hay nada construido.**
+**Decidido con el autor el 2027-01-01, pregunta a pregunta.** Ya están construidos, sin jugar, los [rivales que piensan](DISENO-RIVALES.md), [veintiséis Hatsus](HATSUS-NUEVOS.md) y [el nuevo renacer](DISENO-RENACER.md). Los Hatsus esperan a que el autor los repase. Lo demás está sin empezar.
 
 Sale de las ideas que tenía para un mod propio de Naruto. Aquí está lo que entra, lo que no y lo que falta por hablar.
 

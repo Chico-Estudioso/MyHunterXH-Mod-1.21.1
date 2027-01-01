@@ -73,7 +73,7 @@ Aparte van los doce de las razas.
 | **Polvo de hierro** | Un brazo que aprieta, púas del suelo, un escudo que para seis disparos o arena que sujeta | Quitándose de su vista. Las púas y la arena avisan. 🟨 El escudo te frena |
 | **Papel** | Grulla, avión, rana o muñeco, y cada uno puede estallar, soltar veneno, rastrear, escuchar o llevar algo | Con un golpe, agua o fuego |
 | **Espejismos** | El suelo que se abre, tres como tú, o creer que te mueres | Con Gyo o En no se lo cree nadie. Un segundo de Zetsu o un golpe lo despiertan |
-| **Flauta de las tres bestias** | Quieto las llevas una a una, y pegan fuerte. Si te mueves, solo obedecen juntas y pegan seis veces menos | Cortándole el Nen a quien toca |
+| **Flauta de las tres bestias** | Quieto las llevas una a una, y pegan el triple que a su aire. Si te mueves, solo entienden órdenes para las tres | Cortándole el Nen a quien toca, moviéndolo del sitio de un empujón o acabando con las tres |
 
 ### Especialista
 

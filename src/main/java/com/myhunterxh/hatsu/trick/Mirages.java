@@ -121,7 +121,9 @@ public final class Mirages {
             three.add(twin);
         }
         if (three.isEmpty()) return "no_way";
-        SmokeSoldierEntity swap = three.get(p.getRandom().nextInt(three.size()));
+        // Con una pared al lado, alguno sale encima de ti: cambiar de sitio con ese no engañaría a nadie.
+        List<SmokeSoldierEntity> apart = three.stream().filter(t -> t.distanceToSqr(from) > 1).toList();
+        SmokeSoldierEntity swap = apart.isEmpty() ? three.getFirst() : apart.get(p.getRandom().nextInt(apart.size()));
         Vec3 to = swap.position();
         swap.setPos(from);
         p.teleportTo(to.x, to.y, to.z);

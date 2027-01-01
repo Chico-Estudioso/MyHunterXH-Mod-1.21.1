@@ -173,7 +173,7 @@ public final class TrickTests {
 
     // ── Tinta viva ────────────────────────────────────────────────────────────
 
-    @GameTest(template = FLOOR, batch = "trucos_tinta", timeoutTicks = 200)
+    @GameTest(template = FLOOR, batch = "trucos_tinta", skyAccess = true, timeoutTicks = 200)
     public static void inkIsOnlyInk(GameTestHelper helper) {
         ServerPlayer p = player(helper, 2.5, 2.5);
 

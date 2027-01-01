@@ -75,6 +75,7 @@ public final class StrikeTests {
             super(helper, new BlockPos(FAR, 0, FAR + APART * place), 40, HunterRole.HUNTER);
             level.getServer().setPvpAllowed(true);
             p.getInventory().clearContent();
+            cap().setHatsuTreeUnlocked(true); // si no, al primer segundo le cae en la mano una mesa de alquimia
             for (String id : List.of("whirl_kick", "ember_fists", "eight_nodes", "node_fist", "sixty_four", "aura_whirl", "aura_scalpel", "mole")) cap().learnHatsu(id);
             stand(0, 0);
         }
@@ -188,7 +189,7 @@ public final class StrikeTests {
         Mob foe = s.foe(0, 0, 2);
         int cool = NenConfig.COMMON.strikeEmberCool.get();
         s.on(20, () -> {
-            s.use("ember_fists");
+            s.check(s.use("ember_fists"), "No se encienden");
             s.look(foe);
             s.swing(foe);
             s.check(Embers.heat(s.p) == 1, "Un puñetazo no calienta");
@@ -210,7 +211,7 @@ public final class StrikeTests {
         Scene s = new Scene(helper, 3);
         BlockPos ore = s.at.offset(0, 0, 2);
         s.on(2, () -> {
-            s.use("ember_fists");
+            s.check(s.use("ember_fists"), "No se encienden");
             punch(s, ore, Blocks.IRON_ORE);
             s.check(s.level.getBlockState(ore).isAir(), "La mena de hierro no se rompe");
             int ingots = drops(s, ore, Items.IRON_INGOT), raw = drops(s, ore, Items.RAW_IRON);

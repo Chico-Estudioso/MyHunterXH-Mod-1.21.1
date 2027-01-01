@@ -8,6 +8,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
@@ -57,8 +58,11 @@ public final class StrikeEvents {
         if (more > 0) event.setAmount(event.getAmount() + more);
     }
 
+    /** Lo que se llevan los corazones dorados también es haberle dado. */
     @SubscribeEvent
-    public static void onPunched(final LivingDamageEvent.Post event) { if (event.getNewDamage() > 0) Embers.landed(event.getEntity(), event.getSource()); }
+    public static void onPunched(final LivingDamageEvent.Post event) {
+        if (event.getNewDamage() + event.getReduction(DamageContainer.Reduction.ABSORPTION) > 0) Embers.landed(event.getEntity(), event.getSource());
+    }
 
     @SubscribeEvent
     public static void onPunchBlock(final PlayerInteractEvent.LeftClickBlock event) {
