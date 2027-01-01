@@ -21,14 +21,8 @@
     "centro": [0, 19, 0],
     "alto": 3,
     "cambios": {
-      "porpora_centinela_body": {
-        "escala": 1.22
-      },
-      "porpora_vidente_body": {
-        "escala": 1.15,
-        "alto": 3.1,
-        "centro": [0, 20, 0]
-      }
+      "porpora_centinela_body": { "escala": 1.22 },
+      "porpora_vidente_body": { "escala": 1.15, "alto": 3.1, "centro": [0, 20, 0] }
     },
     "gente": {
       "porpora_centinela_body": "Centinela (Potenciador): la muralla. Yelmo con cresta, peto y escudo; pega con los puños de piedra",
@@ -37,6 +31,35 @@
       "porpora_conjurador_body": "Conjurador: un aro de losas de luz a la espalda, que se abre cuando dispara",
       "porpora_titiritero_body": "Titiritero (Manipulador): media cara ríe y la otra media llora. De la mano le cuelga un muñeco",
       "porpora_vidente_body": "Vidente (Especialista), la más dura: los ojos vendados y, en la mitra, el ojo que sí ve"
+    }
+  },
+  "serie": {
+    "titulo": "Los doce de la serie, con su skin de siempre retocada",
+    "al_lado": 20,
+    "cambios": {
+      "gon_body": { "escala": 0.92, "centro": [0, 15.5, 0], "alto": 2.6 },
+      "killua_body": { "escala": 0.92, "centro": [0, 15.5, 0], "alto": 2.6 },
+      "biscuit_body": { "escala": 0.9, "centro": [0, 15.5, 0], "alto": 2.6 },
+      "kortopi_body": { "escala": 0.88, "centro": [0, 15.5, 0], "alto": 2.6 },
+      "pairo_body": { "escala": 0.88, "centro": [0, 15.5, 0], "alto": 2.6 },
+      "silva_body": { "escala": 1.1, "alto": 2.8, "centro": [0, 17.5, 0] },
+      "morel_body": { "escala": 1.14, "alto": 3.1, "centro": [0, 19, 0] },
+      "leorio_body": { "escala": 1.06 }
+    },
+    "momentos": [["idle", 0.9, -30], ["walk", 0, 90], ["walk", 0.25, 60], ["attack", 0.09, 50], ["attack", 0.15, 50], ["cast", 0.5, 50], ["greet", 0.5, -20], ["kneel", 0, 40]],
+    "gente": {
+      "gon_body": "Gon: cuerpo de niño, el pelo de punta en volumen y la caña de pescar a la espalda",
+      "killua_body": "Killua: cuerpo de niño, el pelo revuelto y las zapatillas gordas, con suela, puntera y cordones",
+      "kurapika_body": "Kurapika: los paños de la casaca sueltos, la melena y las cadenas colgando de la mano derecha",
+      "leorio_body": "Leorio: un poco más alto, gafas redondas, la corbata suelta y el maletín de médico",
+      "netero_body": "Netero: el moño, las cejas y la perilla largas, y las manos a la espalda",
+      "biscuit_body": "Biscuit: cuerpo de niña, dos coletas con lazo y la falda con vuelo",
+      "silva_body": "Silva: skin nueva entera. Ancho de hombros, la melena de plata hasta la cintura, la faja y las garras",
+      "ging_body": "Ging: el gorro con su cola, la bufanda, la capa y la barba de tres días",
+      "morel_body": "Morel: el más grande, gafas de sol y la pipa gigante a la espalda, con la brasa encendida",
+      "shizuku_body": "Shizuku: las gafas, la melena corta y la cruz que se balancea",
+      "kortopi_body": "Kortopi: bajito y tapado por su propio pelo, que solo deja ver un ojo",
+      "pairo_body": "Pairo: cuerpo de niño, la casaca de su gente y el libro de aventuras atado a la espalda"
     }
   }
 }

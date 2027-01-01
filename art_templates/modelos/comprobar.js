@@ -111,7 +111,7 @@ for (const id of process.argv.slice(2)) {
         for (const b of HUMAN) {
             const mine = model.bones.get(b), theirs = npc.get(b);
             if (!mine) say('falta el hueso ' + b);
-            else if (mine.parent !== theirs.parent || mine.pivot.some((v, k) => v !== theirs.pivot[k])) say(`${b} no está como en nen_npc`);
+            else if (mine.parent !== theirs.parent || !need.otra_talla && mine.pivot.some((v, k) => v !== theirs.pivot[k])) say(`${b} no está como en nen_npc`);
         }
     }
     const side = n => n.replace(/(^|_)(right|left)(_|$)/, (_, a, s, z) => a + (s === 'right' ? 'left' : 'right') + z);

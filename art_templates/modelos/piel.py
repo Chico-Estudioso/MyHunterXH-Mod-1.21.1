@@ -6,6 +6,7 @@ En pieles/<id>.py, una función pinta(s):
     s.base('gon')                                          parte de una skin que ya existe
     s.paint('body', tela(MORADO))                          una pieza entera, por su nombre o con comodines: '*_arm', 'pelo_*'. Solo unas caras: faces='north south'
     s.paint('body jacket', lambda p: ROJO[2] if p.y < 14 else None)      None deja lo que hubiera. p.x, p.y, p.z: el punto en el modelo (derecha +x, delante -z); p.i, p.j: el píxel de esa cara; p.w, p.h: lo que mide
+    s.paint('body', lambda p: p.c and aclara(p.c, 0.1))    p.c: el color que ya había, o None
     s.draw('head', 'north', 3, 6, ['.XX.', 'XooX'], {'X': '200818', 'o': luz('ff3040')})      un dibujo a mano, letra a letra. luz(): además, brilla. '': lo borra
 """
 import fnmatch
@@ -21,6 +22,7 @@ import pintar
 
 HERE = Path(__file__).resolve().parent
 TEXTURES = HERE.parent.parent / "src/main/resources/assets/myhunterxh/textures/entity"
+SKINS = HERE / "pieles/skins"  # las retocadas (retoques.py), que mandan sobre las del juego
 LIGHT = {"up": 0.16, "north": 0.03, "south": -0.03, "east": -0.02, "west": -0.02, "down": -0.3}
 
 
@@ -68,6 +70,15 @@ def tono(rampa, v):
     return rampa[int(round(max(0.0, min(1.0, v)) * (len(rampa) - 1)))]
 
 
+def aclara(c, k):
+    """El mismo color con más luz (k mayor que 0) o con menos."""
+    return tuple(max(0, min(255, round(v * (1 + k)))) for v in c[:3])
+
+
+def mezcla(a, b, k):
+    return tuple(round(x + (y - x) * k) for x, y in zip(rgb(a), rgb(b)))
+
+
 def borde(p):
     return min(p.i, p.j, p.w - 1 - p.i, p.h - 1 - p.j)
 
@@ -91,8 +102,28 @@ def liso(rampa, v=0.55, grano=0.0, seed=1):
     return f
 
 
+# Dónde está cada parte en una skin de 64 × 64: esquina, ancho, alto y fondo
+SKIN = {"head": (0, 0, 8, 8, 8), "hat": (32, 0, 8, 8, 8), "body": (16, 16, 8, 12, 4), "jacket": (16, 32, 8, 12, 4), "right_arm": (40, 16, 4, 12, 4), "right_sleeve": (40, 32, 4, 12, 4),
+        "left_arm": (32, 48, 4, 12, 4), "left_sleeve": (48, 48, 4, 12, 4), "right_leg": (0, 16, 4, 12, 4), "right_pants": (0, 32, 4, 12, 4), "left_leg": (16, 48, 4, 12, 4), "left_pants": (0, 48, 4, 12, 4)}
+
+
+def mide(im, name):
+    """El sitio de una parte en esa skin. Las finas llevan el brazo de tres píxeles: se sabe porque les sobra una columna sin pintar."""
+    u, v, w, h, d = SKIN[name]
+    fina = ("arm" in name or "sleeve" in name) and not np.asarray(im)[20:32, 54:56, 3].any()
+    return u, v, 3 if fina else w, h, d
+
+
+def encaja(n, out, drop=None):
+    """Qué fila de las n de la skin va en cada una de las que hay."""
+    if out >= n:
+        return [i * n // out for i in range(out)]
+    drop = drop or range((n - (n - out)) // 2, (n - (n - out)) // 2 + n - out)
+    return [i for i in range(n) if i not in set(drop)]
+
+
 class Punto:
-    __slots__ = ("name", "face", "i", "j", "w", "h", "x", "y", "z", "y0", "y1", "left")
+    __slots__ = ("name", "face", "i", "j", "w", "h", "x", "y", "z", "y0", "y1", "left", "c")
 
 
 class Piel:
@@ -108,10 +139,22 @@ class Piel:
         x1, y1, x2, y2 = (round(v * self.scale) for v in self.cubes[name]["faces"][face])
         return min(x1, x2), min(y1, y2), abs(x2 - x1), abs(y2 - y1), x1 > x2, y1 > y2
 
-    def base(self, skin):
-        im = np.array(Image.open(TEXTURES / f"{skin}.png").convert("RGBA").resize((64 * self.scale,) * 2, Image.Resampling.NEAREST))
-        self.art[:im.shape[0], :im.shape[1]] = im
-        self.done[:im.shape[0], :im.shape[1]] = im[..., 3] > 0
+    def base(self, skin, quita=None):
+        """Una skin que ya existe. Si el cuerpo mide otra cosa, se quitan filas del medio o se repiten; quita={'leg': [4, 5, 6]} dice cuáles."""
+        im = np.array(Image.open(next(p for p in (SKINS / f"{skin}.png", TEXTURES / f"{skin}.png") if p.exists())).convert("RGBA"))
+        for name in SKIN:
+            if name not in self.cubes:
+                continue
+            u, v, w, h, d = mide(im, name)
+            drop = next((q for k, q in (quita or {}).items() if k in name or k == "leg" and "pants" in name or k == "arm" and "sleeve" in name or k == "body" and name == "jacket"), None)
+            for face, (a, b, n, k) in {"east": (u, v + d, d, h), "north": (u + d, v + d, w, h), "west": (u + d + w, v + d, d, h), "south": (u + 2 * d + w, v + d, w, h), "up": (u + d, v, w, d), "down": (u + d + w, v, w, d)}.items():
+                x0, y0, W, H, *_ = self.rect(name, face)
+                S = self.scale
+                cols, rows = encaja(n, W // S), encaja(k, H // S, drop if face not in ("up", "down") else None)
+                for j in range(H):
+                    for i in range(W):
+                        c = im[b + rows[j // S], a + cols[i // S]]
+                        self.art[y0 + j, x0 + i], self.done[y0 + j, x0 + i] = c, c[3] > 0
 
     def pick(self, names):
         for pattern in names.split():
@@ -144,6 +187,7 @@ class Piel:
                         p.name, p.face, p.i, p.j, p.w, p.h = name, face, w - 1 - i if rx else i, h - 1 - j if ry else j, w, h
                         p.x, p.y, p.z = (a + b for a, b in zip(cube["from"], q))
                         p.y0, p.y1, p.left = cube["from"][1], cube["from"][1] + cube["size"][1], p.x < 0
+                        p.c = tuple(int(v) for v in self.art[y, x]) if self.art[y, x, 3] else None
                         c = color(p) if callable(color) else color
                         if c is not None:
                             self.put(x, y, c)

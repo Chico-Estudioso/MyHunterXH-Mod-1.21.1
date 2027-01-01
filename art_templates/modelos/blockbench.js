@@ -228,6 +228,37 @@
         return `${Math.min(ids.length, from + most)} de ${ids.length}`;
     };
 
+    // Un grupo entero en movimiento, todos a la vez y cada uno a su tamaño de verdad: dan una vuelta quietos y andando, y luego pegan, lanzan y saludan.
+    // Las junta «mirar.py desfile <nombre> salida.webp». from y most: por cuál seguir y cuántos en esta llamada.
+    T.parade = (name, from = 0, most = 3, high = 3) => {
+        const all = JSON.parse(fs.readFileSync(REPO + 'art_templates/modelos/grupos.json', 'utf8')), c = { ...all[''], ...all[name] }, ids = Object.keys(c.gente), FPS = 12;
+        const acts = [['idle', 2, -25, 155], ['walk', 2, 155, 335], ['idle', 0.25, 335, 395], ['attack', 0.6, 395, 395], ['idle', 0.3, 395, 395], ['cast', 1, 395, 395], ['idle', 0.25, 395, 340], ['greet', 1.5, 340, 340]];
+        for (const id of ids.slice(from, from + most)) {
+            T.open(id);
+            const dir = empty(OUT + id + '_desfile/'), k = ({ ...c, ...(c.cambios || {})[id] }).escala, size = high / k;
+            let n = 0;
+            for (const [move, long, a, b] of acts) {
+                const L = Animation.all.find(x => x.name === move).length, N = Math.round(long * FPS);
+                for (let i = 0; i < N; i++) { T.pose(move, (i / FPS) % L); T.shot(`${dir}${String(n++).padStart(3, '0')}.png`, a + (b - a) * i / N, 8, [0, size * 8 - 3.2 / k, 0], size, 300, 330); }
+            }
+            T.pose();
+        }
+        return `${Math.min(ids.length, from + most)} de ${ids.length}`;
+    };
+
+    // Las caras de un grupo, de cerca y de frente, medio lado y espalda. Las junta «mirar.py caras <nombre>». high: a qué altura, contando desde el cuello
+    T.faces = (name, high = 4.5, size = 1.15) => {
+        const ids = Object.keys(JSON.parse(fs.readFileSync(REPO + 'art_templates/modelos/grupos.json', 'utf8'))[name].gente), dir = empty(OUT + name + '_caras/');
+        ids.forEach((id, n) => {
+            T.open(id);
+            T.pose('idle', 0);
+            const y = Group.all.find(g => g.name === 'head').origin[1] + high;
+            [0, 40, 150].forEach((turn, i) => T.shot(`${dir}${String(n).padStart(2, '0')}_${i}.png`, turn, 8, [0, y, 0], size, 300, 300));
+            T.pose();
+        });
+        return ids.length;
+    };
+
     // ── Un jugador de pega. No es parte del modelo: se quita antes de guardar ─
     // [color, tamaño, centro, hueso, pivote]
     const BODY = [

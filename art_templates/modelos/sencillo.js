@@ -9,31 +9,47 @@
 //
 // over: qué partes llevan la segunda capa de la skin (hat, jacket, sleeves, pants). speed: la del NPC en ModWorldNpcs, para que los pies no patinen. scale: a cuánto se dibujará en el juego.
 // heel y toe: lo que sobresale el pie por detrás y por delante, si lleva botas.
+// build: otras medidas. SLIM, el brazo de tres píxeles de las skins finas; KID, un niño, con la cabeza grande para su cuerpo; o { leg: 12, torso: [10, 12, 5], arm: [5, 12, 5] } para un grandullón. La skin de siempre se ajusta sola: se quitan o se repiten filas, sin estirar un píxel.
+//     spike('right_pelo_1', [3, 30, 0], 6, 3, [10, 0, -30])                                                      ← un mechón en punta: de dónde sale, largo, ancho y hacia dónde. Con right_, también el del otro lado
 // stance: cómo se planta, en grados por hueso. idle, walk, attack y cast son de aquí; las demás, de nen_npc. moves: { nombre: animación } para cambiar o añadir alguna.
 'use strict';
 const { Model, wave, round } = require('./taller'), h = require('./humano');
 // Cada parte: dónde está, lo que mide, y su sitio en la skin de siempre, por dentro y por fuera
-const PARTS = [['head', [-4, 24, -4], [8, 8, 8], [0, 0], 'hat', [32, 0], 0.5], ['body', [-4, 12, -2], [8, 12, 4], [16, 16], 'jacket', [16, 32], 0.25],
-    ['right_arm', [4, 12, -2], [4, 12, 4], [40, 16], 'right_sleeve', [40, 32], 0.25], ['left_arm', [-8, 12, -2], [4, 12, 4], [32, 48], 'left_sleeve', [48, 48], 0.25],
-    ['right_leg', [0, 0, -2], [4, 12, 4], [0, 16], 'right_pants', [0, 32], 0.25], ['left_leg', [-4, 0, -2], [4, 12, 4], [16, 48], 'left_pants', [0, 48], 0.25]];
-const LEG = 12, RAD = Math.PI / 180, flip = v => [v[0], -v[1], -v[2]], other = n => n.replace(/(^|_)right(_|$)/, '$1left$2');
+const USUAL = { leg: 12, torso: [8, 12, 4], arm: [4, 12, 4] }, SLIM = { leg: 12, torso: [8, 12, 4], arm: [3, 12, 4] }, KID = { leg: 9, torso: [8, 10, 4], arm: [3, 10, 4] };
+const parts = ({ leg, torso: [w, h, d], arm: [a, b, c] }) => [['head', [-4, leg + h, -4], [8, 8, 8], [0, 0], 'hat', [32, 0], 0.5], ['body', [-w / 2, leg, -d / 2], [w, h, d], [16, 16], 'jacket', [16, 32], 0.25],
+    ['right_arm', [w / 2, leg + h - b, -c / 2], [a, b, c], [40, 16], 'right_sleeve', [40, 32], 0.25], ['left_arm', [-w / 2 - a, leg + h - b, -c / 2], [a, b, c], [32, 48], 'left_sleeve', [48, 48], 0.25],
+    ['right_leg', [0, 0, -2], [4, leg, 4], [0, 16], 'right_pants', [0, 32], 0.25], ['left_leg', [-4, 0, -2], [4, leg, 4], [16, 48], 'left_pants', [0, 48], 0.25]];
+const RAD = Math.PI / 180, flip = v => [v[0], -v[1], -v[2]], other = n => n.replace(/(^|_)right(_|$)/, '$1left$2');
 
-module.exports = (id, { tex = [128, 64], detail = 1, over = [], speed = 0.28, scale = 1, stance = {}, stride = 38, swing = 30, lean = 5, heel = 2.2, toe = 2.2, moves = {} } = {}) => {
+module.exports = (id, { tex = [128, 64], detail = 1, over = [], speed = 0.28, scale = 1, stance = {}, stride = 38, swing = 30, lean = 5, heel = 2.2, toe = 2.2, moves = {}, build = USUAL } = {}) => {
+    const LEG = build.leg, [TW, TH, TD] = build.torso, NECK = LEG + TH, fits = s => s[1] <= 12 && s[0] <= 8 && s[2] <= (s[1] === 8 ? 8 : 4);
     const m = new Model(id, tex);
     m.detail = detail;
     h.bones(m);
-    for (const [bone, from, size, uv, name, uv2, i] of PARTS) {
-        m.box(bone, bone, from, size, 'piel', { opt: { at: uv } });
-        if (over.some(o => name.includes(o.replace(/s$/, '')))) m.box(bone, name, from, size, 'piel', { i, opt: { at: uv2 } });
+    if (build !== USUAL) for (const b of m.bones) b.pivot = { root: [0, 0, 0], body: [0, LEG, 0], head: [0, NECK, 0], right_arm: [TW / 2 + 1, NECK - 2, 0], left_arm: [-TW / 2 - 1, NECK - 2, 0], right_leg: [2, LEG, 0], left_leg: [-2, LEG, 0] }[b.name];
+    for (const [bone, from, size, uv, name, uv2, i] of parts(build)) {
+        const at = p => fits(size) ? { at: p } : {}; // si no cabe en su sitio de la skin, donde haya hueco
+        m.box(bone, bone, from, size, 'piel', { opt: at(uv) });
+        if (over.some(o => name.includes(o.replace(/s$/, '')))) m.box(bone, name, from, size, 'piel', { i, opt: at(uv2) });
     }
     const T = require('./tela').of(m, { floor: 0.25 }), hang = T.hang;
     T.hang = (names, o) => hang(names, { soft: 0.7, weight: 80, air: 3, wind: 9, thick: 0.3, error: 0.6, back: 9, ...o });
-    for (const [s, k] of [['right', 1], ['left', -1]]) T.solid(s + '_leg', [2 * k, 12, 0], [2 * k, 1, 0], 2.3);
-    T.solid('body', [0, 23, 0], [0, 13, 0], 2.4);
+    for (const [s, k] of [['right', 1], ['left', -1]]) T.solid(s + '_leg', [2 * k, LEG, 0], [2 * k, 1, 0], 2.3);
+    T.solid('body', [0, NECK - 1, 0], [0, LEG + 1, 0], TD / 2 + 0.4);
     // Una pieza y su pareja del otro lado, con su propia pintura
     const pair = (bone, name, from, size, mat = 'piel', o = {}) => {
         m.box(bone, name, from, size, mat, o);
         m.box(other(bone), other(name), [-from[0] - size[0], from[1], from[2]], size, mat, { ...o, r: o.r && flip(o.r), o: o.o && [-o.o[0], o.o[1], o.o[2]], opt: { ...o.opt, mirrored: true } });
+    };
+
+    // Un mechón en punta: se estrecha de dos en dos píxeles, así que uno de cinco lleva tres piezas
+    const spike = (name, [x, y, z], len, wide, r, { deep = wide, parent = 'head' } = {}) => {
+        const put = name.startsWith('right_') ? pair : (...a) => m.box(...a), steps = Math.max(2, Math.ceil(wide / 2)), o = { r, o: [x, y, z] };
+        for (let i = 0, from = -1; i < steps; i++) {
+            const to = Math.round(len * (steps === 2 ? [0.55, 1] : [0.45, 0.78, 1])[i]), w = Math.max(1, wide - 2 * i), d = Math.max(1, deep - 2 * i);
+            put(parent, name + ['', '_punta', '_punta_2'][i], [x - w / 2, y + from, z - d / 2], [w, to - from, d], 'piel', o);
+            from = to - 1;
+        }
     };
 
     // Un paño que cuelga: nombre, de qué hueso, el punto de arriba, lo ancho y el largo de cada tramo. turn: de lado. deep: lo gordo, para el pelo
@@ -91,10 +107,11 @@ module.exports = (id, { tex = [128, 64], detail = 1, over = [], speed = 0.28, sc
     };
     const save = (sheets = []) => {
         m.pack([...sheets, /./]);
-        h.animate(m, { boss: false });
+        h.animate(m, { boss: false, k: LEG / 12 });
         basics();
         T.all();
         m.save(process.argv[2]);
     };
-    return { m, T, pair, cloth, save };
+    return { m, T, pair, cloth, spike, save };
 };
+Object.assign(module.exports, { KID, SLIM });
