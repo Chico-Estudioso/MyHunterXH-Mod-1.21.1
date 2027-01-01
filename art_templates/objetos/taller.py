@@ -23,12 +23,12 @@ TONES = {
     "paper": "a78f60 c8b382 e1d0a3 f0e5c3 fcf7e4", "crimson": "360a15 580f1f 80172b a5263a ca4653", "violet": "190d36 2b185c 402585 5b38b0 835fdc", "wood": "432713 673f1f 8a582d ae7743 d09d66",
     "rope": "5f4121 8b6236 b48850 d5ad73 f0d5a0", "amethyst": "341458 56278f 7a40c8 a56bf0 d9b2ff", "black": "08080d 12131b 1e202b 2d303f 454960", "red": "560c15 87141f b71f2d de3b41 f8736a",
     "white": "9d94a5 c3bccb e2dde7 f4f1f7 ffffff", "leaf": "1b521f 2c782b 49a238 74c94e b0ee7a", "leather": "26170f 3e2618 583724 774f34 9b7250", "ink": "0b0a12 15131f 221f30 322d45 4a4363",
-    "blue": "143a66 1f5a96 2f82c4 59b1e8 a6dcfa", "teal": "0d4a55 13707a 1fa0a0 4fd0bd a8f3dd", "blade": "566074 8590a8 b6c0d2 dde4ee ffffff", "nen": "1b4a78 2f7fb5 5cb7e2 a3e1f6 effcff",
+    "blue": "143a66 1f5a96 2f82c4 59b1e8 a6dcfa", "teal": "0d4a55 13707a 1fa0a0 4fd0bd a8f3dd", "bone": "6a5a42 a08d69 cdbd96 ebe1c4 fffbec", "blade": "566074 8590a8 b6c0d2 dde4ee ffffff", "nen": "1b4a78 2f7fb5 5cb7e2 a3e1f6 effcff",
 }
 RAMP = {k: [tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) for c in v.split()] for k, v in TONES.items()}
 # Cómo se ve cada uno: qué dibuja encima de los tonos.
 LOOK = {"slate": "smooth", "gold": "metal", "steel": "metal", "iron": "metal", "paper": "speckle", "crimson": "leather", "violet": "leather", "wood": "grain", "rope": "twist", "amethyst": "gem", "black": "cloth", "red": "cloth",
-        "white": "smooth", "leaf": "vein", "leather": "leather", "ink": "smooth", "blue": "smooth", "teal": "gem", "blade": "blade", "nen": "blade"}
+        "white": "smooth", "leaf": "vein", "leather": "leather", "ink": "smooth", "blue": "smooth", "bone": "marrow", "teal": "gem", "blade": "blade", "nen": "blade"}
 
 
 def rnd(*key):
@@ -74,6 +74,8 @@ def paint(mat, w, h, face, name, tone=0.0):
                 k += (0.3, 0.0, -0.4, 0.1, 0.5, 0.0)[(x + int(3 * rnd(name, y // 5))) % 6] + 0.5 * (n - 0.5)
             elif look == "gem":
                 k += 1.4 * (rnd(name, face, (x + y) // 3, (x - y) // 4) - 0.45)
+            elif look == "marrow":  # hueso: vetas a lo largo, algún poro y el centro más claro
+                k += 0.5 + 0.7 * (rnd(name, face, x if h >= w else y) - 0.5) + 0.7 * math.exp(-((u - 0.4) / 0.22) ** 2) - (1.3 if n > 0.95 else 0) + 0.3 * (n - 0.5)
             elif look == "vein":
                 k += (1.0 if abs(y - h / 2) < 0.6 else 0.5 if (x + abs(int(y - h / 2)) * 1) % 4 == 0 else -0.2) + 0.3 * (n - 0.5)
             elif look == "blade":

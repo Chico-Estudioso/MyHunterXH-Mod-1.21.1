@@ -11,6 +11,16 @@ implementación definido en el mega-prompt del Sistema de Nen.
 | **0.7.0** | 1.21.1 | El mod pasa a la 1.21.1. Desde el apartado 0.88.0 |
 | **0.7.1** | 1.21.1 | El In y el Gyo. Desde el apartado 0.90.0 |
 
+## [Blockbench] — 2027-01-01 — Materia, dibujada (falta engancharla)
+
+- **La Telaraña:** una araña de seda lleva el hilo. Ata a quien miras, te sube a un muro, cose una trampa a ras de suelo o se abre en abanico y corta.
+- **Las Espinas:** tres espinazos con todas sus costillas, que siguen a donde mires. De abrigo se erizan si te pegan, y a la mano se montan hueso a hueso.
+- **El Polvo de hierro:** un brazo de limaduras que agarra y aprieta tres veces. También púas, un escudo de placas que gira y un puño de arena.
+- **El Oro de araña:** ocho patas de oro salen de la espalda y golpean a la vez para endurecer lo que has hecho. Con toda la carga, una telaraña detrás. Acaba en lluvia de oro.
+- **La Maqueta:** un lápiz dibuja las líneas, el papel sube por ellas y se vuelve de verdad. Parpadea antes de acabarse y se pliega al revés.
+- **Las Ramas:** una mano enorme sale del suelo abierta, se cierra por encima de quien pilla y lo lanza. El tronco y las tablas salen con hojas, que se caen al acabar.
+- **La Púa de hueso**, con modelo para la mano y dibujo de inventario. Todavía no está en el juego.
+
 ## [Blockbench] — 2027-01-01 — Golpes y cuerpo, en el juego
 
 - **La Patada de remolino:** salto, media luna a ras de suelo y surco en la tierra. La segunda, de pie y de frente.

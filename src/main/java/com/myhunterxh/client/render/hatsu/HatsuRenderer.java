@@ -28,6 +28,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TieredItem;
+import net.minecraft.world.item.Tiers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
@@ -632,6 +634,7 @@ public final class HatsuRenderer {
             c.side = p.getMainArm() == HumanoidArm.LEFT ? -1 : 1;
             Vec3 run = s.ran.lerp(s.run, partial);
             c.run = new double[] {run.x * Math.cos(s.yaw) + run.z * Math.sin(s.yaw), run.y, run.z * Math.cos(s.yaw) - run.x * Math.sin(s.yaw)};
+            c.hurt = p.hurtTime > 0 ? (p.hurtDuration - p.hurtTime + partial) / 20 : -1;
             c.swings = new double[s.fx.swings().length][];
             for (int k = 0; k < c.swings.length; k++) {
                 double[] w = k < s.swings.size() ? s.swings.get(k) : stands(p, partial), at = in(s, new Vec3(w[0], w[1], w[2]), Math.cos(s.yaw), Math.sin(s.yaw));
@@ -690,6 +693,9 @@ public final class HatsuRenderer {
         boolean known = s.isFree() && !Double.isNaN(s.landed);
         if (s.spot != null && (known || !s.isFree())) c.spot = in(s, s.spot, cos, sin);
         if (known) c.crater = s.crater;
+        BlockPos cell = BlockPos.containing(s.origin.add(0, 0.01, 0));
+        double[] base = in(s, Vec3.atBottomCenterOf(cell), cos, sin);
+        c.grid = Space.mul(Space.move(base), Space.turn(0, s.yaw - Math.toRadians(Math.round(Math.toDegrees(s.yaw) / 90) * 90), 0)); // hacia el lado más cercano, como lo monta el servidor
         if (s.struck == null) return c;
         if (s.prey >= 0 && mc.level.getEntity(s.prey) instanceof Entity e) s.target = e.getPosition(partial);
         c.target = in(s, s.target, cos, sin);
@@ -773,6 +779,13 @@ public final class HatsuRenderer {
     /** ¿Se ha ido con el Hatsu lo que llevaba en la mano? Mientras no vuelve, no se le ve puesto. */
     public static boolean lends(Player p) { return !SHOWS.isEmpty() && isOn() && last(p.getId(), null, HatsuRenderer::lends) != null; }
 
+    /** Lo que llevaba en la mano o, si su Hatsu deja un objeto en ella, ese. */
+    private static ItemStack made(Show s, Player who) {
+        if (s.fx.makes() == null) return s.held;
+        for (ItemStack one : new ItemStack[] {who == null ? ItemStack.EMPTY : who.getMainHandItem(), s.held}) if (one.getItem() instanceof TieredItem t && t.getTier() == Tiers.GOLD) return dull(one);
+        return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(s.fx.makes())));
+    }
+
     private static boolean lends(Show s) { return s.isFree() && s.fx.lends(cast(Minecraft.getInstance(), s, 0, false, AuraPainter.Shape.NONE)); }
 
     @SubscribeEvent
@@ -800,7 +813,7 @@ public final class HatsuRenderer {
             Cast c = cast(mc, s, partial, mine, AuraPainter.Shape.NONE);
             STAGE.set(event.getCamera(), s.origin, s.yaw, who, c.side, s.ground);
             if (who != null && (!s.isFree() || s.held.isEmpty())) s.held = dull(who.getMainHandItem());
-            STAGE.carry(s.copied, s.held);
+            STAGE.carry(s.copied, made(s, who));
             s.fx.draw(STAGE, c);
         }
         HatsuBodies.draw(mc, STAGE, event.getCamera());

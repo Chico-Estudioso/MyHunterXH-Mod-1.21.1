@@ -10,6 +10,8 @@ public final class Space {
     /** Un píxel de modelo, en bloques: lo que mide en el cuerpo de un jugador. */
     public static final double PX = 0.9375 / 16;
 
+    /** Al revés que {@link #at}: de un punto de fuera a sus medidas dentro de {@code g}, que solo gira y mueve (la rejilla de los bloques). */
+    public static double[] into(double[] g, double[] p) { double[] d = {p[0] - g[3], p[1] - g[7], p[2] - g[11]}; return new double[] {g[0] * d[0] + g[4] * d[1] + g[8] * d[2], g[1] * d[0] + g[5] * d[1] + g[9] * d[2], g[2] * d[0] + g[6] * d[1] + g[10] * d[2]}; }
     public static double[] sub(double[] a, double[] b) { return new double[] {a[0] - b[0], a[1] - b[1], a[2] - b[2]}; }
     public static double[] add(double[] a, double[] b, double k) { return new double[] {a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k}; }
     public static double[] lerp(double[] a, double[] b, double t) { return add(a, sub(b, a), t); }

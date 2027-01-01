@@ -40,6 +40,13 @@ public abstract class HatsuFx {
     /** Si lo que lanza puede atravesar a alguien y seguir: cada uno al que da está en {@link Cast#bites}, y cuándo se deshace, en {@link Cast#gone}. */
     public boolean pierces() { return false; }
 
+    /** Los bloques que pone el juego, para que el ensayo los enseñe: casilla (x, y, z), si es media losa, y cuándo sale y cuándo se va. En el juego no se pregunta. */
+    public double[][] built(Cast c) { return NO_BLOCKS; }
+    private static final double[][] NO_BLOCKS = {};
+
+    /** El objeto que deja en la mano, si es de oro: {@link Stage#item} enseña ese y, mientras no se le vea, el de este nombre. Null si no hace ninguno. */
+    public String makes() { return null; }
+
     /** De los que apartan lo que les tiran: cada aviso que llega después es un sitio donde ha apartado algo, y se juntan todos en {@link Cast#bites}. */
     public boolean parries() { return false; }
 

@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexSorting;
 import com.myhunterxh.client.hatsu.Print;
+import com.myhunterxh.client.hatsu.Space;
 import com.myhunterxh.client.hatsu.Stage;
 import com.myhunterxh.client.render.NenRenderTypes;
 import com.myhunterxh.client.render.Pixels;
@@ -477,6 +478,13 @@ final class HatsuStage implements Stage {
         Vec3 at = out(new double[] {x, 0, z});
         double y = top(Mth.floor(at.x), Mth.floor(at.z));
         return Double.isNaN(y) ? -DEEP : y - origin.y;
+    }
+
+    @Override
+    public double[] stop(double[] from, double[] to) {
+        Vec3 a = out(from), b = out(to);
+        net.minecraft.world.phys.BlockHitResult hit = mc.level.clip(new net.minecraft.world.level.ClipContext(a, b, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
+        return hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? to : Space.lerp(from, to, hit.getLocation().distanceTo(a) / Math.max(1e-6, b.distanceTo(a)));
     }
 
     /** La altura del suelo en esa columna, cerca de donde pasa todo, o NaN si no lo hay. */

@@ -63,6 +63,11 @@ public final class Cast implements Cloneable {
     public double[] spot;
     public int crater;
 
+    /** De las casillas del juego a su sitio en el dibujo, desde la que pisaba quien lo lanzó: {0, 0, 0} es el centro de su suelo, y +z, el lado al que miraba de los cuatro. Lo que se monta con bloques no gira con la mirada. */
+    public double[] grid = Space.move(0, 0, 0);
+    /** Segundos desde que le han pegado a quien lo lanza, o menos de cero si hace más de medio. */
+    public double hurt = -1;
+
     /** Lo que corre quien lo lanza, en bloques por segundo: lo que lleva suelto se le queda atrás. */
     public double[] run = {0, 0, 0};
     /** De los que dan varios golpes, desde dónde ha salido cada uno y hacia dónde: x, y, z, giro e inclinación. El que aún no ha salido va con quien lo lanza. */

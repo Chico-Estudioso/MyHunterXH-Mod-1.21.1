@@ -109,6 +109,7 @@ Todas en `client/hatsu/Pieces`, ya colocadas y con su tiempo dentro.
 | **Cargar** | `gather` rayas que acuden a la mano · `stones` piedrecitas que suben |
 | **Cielo** | `pillar` la columna · `corona` rayos que salen de una bola · `hole` el agujero negro que se lo traga todo · `curtain` la cortina de luz que corre por el suelo · `dome` la cúpula |
 | **Luz** | `flash` el fogonazo · `trail` la estela · `streak` una raya · `hoop` un aro alrededor de algo · `fleck`, `flecks` lucecitas que suben · `bulb` un punto de luz redondo, por capas (los ocho nodos) |
+| **Lo que crece** | `grown` un modelo repetido a lo largo de un camino, más fino hacia la punta (espinazos, dedos, enredaderas) · `upto` ese camino, solo hasta donde haya llegado · `web` una tela de araña y `webbed` el sitio de uno de sus cruces |
 | **Energía** | `bolt` rayo quebrado · `wave` onda, por el suelo o de pie · `ribbon` cualquier dibujo tendido entre dos puntos |
 | **Suelo** | `cracks` grietas · `crater` el suelo que salta · `scuff` lo mismo, con cuatro terrones, para los sencillos · `quake` el suelo que se levanta al pasar algo · `slab` una losa del suelo de verdad · `zone` el borde de una zona · `ring`, `dust`, `puff` polvo |
 | **Trozos** | `shard` un hueso que sale volando, cae, bota y se deshace · `fall` la cuenta de esa caída |
@@ -207,6 +208,17 @@ Cuando el autor diga que sí a uno:
 
 **Para ensayar uno que avisa varias veces**, `"avisos": [[segundo, modo], …]` en su ensayo. Con `"otra": true`, cada aviso empieza otra vez desde cero, como en los que llevan `renews()`. `"modo": 0` es que el primero no le pega a nadie. `"rebotes": [[segundo, x, y, z], …]` le tira una piedra a quien lanza, para los que llevan `parries()`. Y `"corte"` quita del vídeo un rato en el que no pasa nada.
 
+**Uno que hace varias cosas** lleva cada manera en `"otras"`, con solo lo que cambia y su nombre en `"manera"`. Se pide con una barra: `python dibujar.py prueba aura_web/gancho`. El lote las saca todas juntas, e `iguales` también las mira. Para ensayarlas:
+
+| En el ensayo | Qué hace |
+|---|---|
+| `"camina"` `[[segundo, x, y, z], …]` | Mueve a quien lanza: el gancho, subirse al tronco |
+| `"mira"` `[[segundo, giro, altura], …]` | Mueve hacia dónde mira, en radianes: las Espinas siguen la mirada. Por tus ojos, la cámara sube y baja con ella: si lo que se ve está a tus pies, que mire abajo |
+| `"pega"` `[segundo, …]` | Cuándo le pegan a él. Llega en `c.hurt` |
+| `"punto"` `[x, y, z]` | El sitio al que da, cuando no es a alguien |
+| `"paredes"` `[[x, y, z, ancho, alto, fondo], …]` | Ladrillo alrededor |
+| `"material"` | De qué son los bloques que pone el juego: `bambu`, `oro` o `tronco`. Cuáles y cuándo lo dice `built(c)` |
+
 ### Lo que avisa el servidor
 
 | | |
@@ -257,11 +269,13 @@ Cuando el autor diga que sí a uno:
 | `hands()` | Hasta cuándo ocupa las manos en primera persona | 0,5 s |
 | `lends(c)` | Lo que llevabas en la mano se ha ido con el Hatsu: mientras no vuelve, no se te ve puesto (el Lanzamiento Guiado) | No |
 | `keeps()` | Lo que llevas en la mano es parte del Hatsu: no se esconde mientras dura el gesto (Copiar Objeto) | No |
+| `makes()` | El objeto de Minecraft que va a tener en la mano, para dibujarlo antes de que le llegue (el Oro de araña) | Lo que ya lleva |
+| `built(c)` | Los bloques que pone el servidor: `x, y, z, media losa, desde, hasta`, en casillas de `c.grid`. **Solo lo usa el ensayo**: en el juego ya están puestos | Ninguno |
 | `aura(c)` | Dónde está el aura del cuerpo | En la mano, según la carga |
 | `cues()` | Lo que suena: `Cue(cuándo, segundos, sonido, volumen, tono)`. Cuándo: `CHARGE`, `LOOSE`, `HIT` o `AGAIN` | Nada |
 | `shock(c)` | Lo que tiembla la imagen, de 0 a 1 | Nada |
 
-Y lo que le llega en `Cast`: `struck` y `others`, a quién ha dado; `landed`, cuándo; `flown`, por dónde va el proyectil de verdad; `wall`, si ha dado en un bloque; `again`, los segundos desde el segundo toque o desde el último golpe; `clock`, el reloj del mundo, para lo que tiene que ir a la vez que el juego (Pulso perfecto).
+Y lo que le llega en `Cast`: `struck` y `others`, a quién ha dado; `landed`, cuándo; `flown`, por dónde va el proyectil de verdad; `wall`, si ha dado en un bloque; `again`, los segundos desde el segundo toque o desde el último golpe; `clock`, el reloj del mundo, para lo que tiene que ir a la vez que el juego (Pulso perfecto); `grid`, de las casillas de los bloques al dibujo, con el cero en el suelo que pisaba y `+z` hacia su punto cardinal; `hurt`, los segundos desde que le han pegado, o menos de cero. Y `s.stop(desde, hasta)` dice dónde se para una línea contra los bloques.
 
 **Lo que se copia es lo de verdad.** `s.item(dónde, tinte)` dibuja lo que quien lanza lleva en la mano, plano y sin el brillo de lo encantado; `s.icon()` da sus dieciséis por dieciséis puntos; y `Bit.COPY` es el bloque al que se avisó con `.at(…)`.
 
@@ -322,6 +336,11 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 | Una fila de luces parecía una espina de pescado | Ruedas más grandes que el hueco que hay entre ellas | La pieza, más pequeña que el hueco, y la luz en el centro |
 | Las aspas del Remolino parecían vías de tren | Trozos opacos uno detrás de otro, sin nada que los una | Una cinta de luz de abajo arriba, y el modelo solo en el filo |
 | La peonza del mareo no se veía | Estaba metida en la punta del aura | Medio bloque por encima: el aura acaba ahí |
+| La mano de ramas parecía una corona de flores, y después un montón de palos | Dedos que giraban alrededor, todos iguales y con demasiadas hojas | Una mano se reconoce **abierta**: que se vea un momento con los dedos separados antes de cerrarse. Dedos gordos, pocos y rectos entre nudillo y nudillo |
+| La mano de hierro pasaba de largo en vez de agarrar | Los dedos se doblaban hacia el otro lado | El primer hueso se abre y los demás se cierran: dos giros de signo contrario |
+| Lo que recoge el juego desaparecía en otro orden que el dibujo | `BlockKeeper.fade` quita primero **lo último** que se puso | Contar al revés desde el final |
+| El hueso salía gris | El tono de la pieza, por debajo de 0,3 | Entre 0,35 y 0,5: lo claro tiene que ir casi en blanco |
+| La miniatura de la torre tapaba la mira | Estaba medida por lo ancho, y la torre es alta | Ponerle tope también a lo alto |
 | El cierre de los 64 golpes parecía un barril | Las losas de fuera se ensanchan, y al cerrarse no hacen punta | Otra pieza para lo de arriba, que ocupa su sitio a media subida |
 
 ## Los que hay, por parecido
@@ -459,12 +478,12 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Telaraña (`aura_web`) | `hilo` | Avanzado | Una tela de araña entera, con sus radios | Un hilo desde la muñeca; donde toca, se abre la tela. Atado, le da dos vueltas; de gancho, se tensa y tira de ti; cortando, es un abanico de hilos tirantes |
-| Espinas (`bone_thorns`) | `proyectil` | Avanzado | Un costillar que crece hacia delante | Cada tramo sale del anterior con un chasquido y a mitad de camino se abre en tres. De abrigo, salen de la espalda y los hombros y se erizan si te pegan |
-| Polvo de hierro (`iron_dust`) | `hilo` | Avanzado | Un brazo de limaduras con una mano demasiado grande | Se alarga, agarra y aprieta tres veces, y a cada una se le clavan más. Las púas salen del suelo de fuera adentro; el escudo son placas que giran; la arena se cierra como un puño |
-| Oro de araña (`spider_gold`) | `conjuro` | Maestro | Un chorro de oro líquido que se para en el aire con la forma ya hecha | Gotea de la mano, se estira en la forma elegida y se endurece de un golpe, con un brillo que la recorre. Cuanta más carga, más capas. Con toda, una telaraña de oro detrás de ti |
-| Maqueta (`scale_model`) | `conjuro` | Avanzado | Una casita de papel entre las manos | La despliegas, la sueltas, y crece hasta su tamaño de un tirón, con sus líneas de dibujo en el aire antes de ser de verdad. Al recogerse se pliega al revés |
-| Ramas (`branches`) | `hilo` | Avanzado | Una mano hecha de ramas que sale del suelo | Trepan en espiral por quien pillan, lo levantan y lo estampan. Con las otras dos, el tronco y las tablas salen con hojas, que se caen al acabar |
+| Telaraña (`aura_web`) · *dibujado* | `hilo` | Avanzado | Una tela de araña entera, con sus radios | Un hilo desde la muñeca; donde toca, se abre la tela. Atado, le da dos vueltas; de gancho, se tensa y tira de ti; cortando, es un abanico de hilos tirantes |
+| Espinas (`bone_thorns`) · *dibujado* | `proyectil` | Avanzado | Tres espinazos con todas sus costillas, que crecen hacia delante | Salen de la palma a la vez, tramo a tramo, y siguen a donde mires mientras crecen. De abrigo, salen de la espalda y los hombros y se erizan si te pegan. A la mano, se montan hueso a hueso |
+| Polvo de hierro (`iron_dust`) · *dibujado* | `hilo` | Avanzado | Un brazo de limaduras con una mano demasiado grande | Se alarga, agarra y aprieta tres veces, y a cada una se le clavan más. Las púas salen del suelo de fuera adentro; el escudo son placas que giran; la arena se cierra como un puño |
+| Oro de araña (`spider_gold`) · *dibujado* | `conjuro` | Maestro | Ocho patas de araña de oro que te salen de la espalda | Cargando, el oro gotea y salen las patas de dos en dos; con toda la carga, una telaraña detrás. El chorro se para en el aire con la forma ya hecha, las ocho golpean a la vez y se endurece. Se abren como una corona y llueve oro. En bloques, salpica, cuaja y al final se escurre |
+| Maqueta (`scale_model`) · *dibujado* | `conjuro` | Avanzado | Un plano abierto entre las manos, con una miniatura de papel encima | Un lápiz de aura dibuja las líneas en grande, el papel sube por ellas y se vuelve de verdad. Antes de acabarse, las líneas parpadean dos veces. Al recogerse se pliega al revés y queda un rollo |
+| Ramas (`branches`) · *dibujado* | `hilo` | Avanzado | Una mano hecha de ramas que sale del suelo | Una raíz corre por debajo, la mano sale abierta detrás de quien pilla, se le cierra por encima y se vuelca hacia delante. Con las otras dos, el tronco y las tablas salen con hojas, que se caen al acabar |
 
 ### Lote 10
 

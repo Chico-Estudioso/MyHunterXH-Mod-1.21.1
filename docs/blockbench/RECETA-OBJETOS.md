@@ -1,10 +1,12 @@
 # Receta de los objetos en la mano
 
-Un objeto con cuerpo es un modelo en 3D cuando lo llevas, lo pones en un marco o lo tiras. **En el inventario sigue su dibujo plano de siempre.** Ya hay diecisiete. Lo aprendido con ellos, para que el siguiente salga en un rato.
+Un objeto con cuerpo es un modelo en 3D cuando lo llevas, lo pones en un marco o lo tiras. **En el inventario sigue su dibujo plano de siempre.** Ya hay dieciocho. Lo aprendido con ellos, para que el siguiente salga en un rato.
 
 ![Los dieciséis primeros: sueltos, en tu mano y en la de otro](../img/objetos-en-la-mano.jpg)
 
 ![Las Esposas de Nen: por delante, por detrás, en tu mano, en la de otro y en un marco](../img/objeto-nen-cuffs.jpg)
+
+![La Púa de hueso: por delante, por detrás, en tu mano, en la de otro y en un marco](../img/objeto-bone-spike.jpg)
 
 *Dibujos hechos fuera del juego, leyendo los mismos archivos que lee el juego.*
 
@@ -22,6 +24,8 @@ Todo está en `art_templates/objetos/`, y los comandos se llaman desde ahí.
 | 6 | **La lámina y el vídeo**, para enseñarlos | `python hacer.py lamina <id>`: solo la del nuevo. Sin id, la de todos |
 | 7 | **Las fotos del juego** las hace la nube, sin apuntar nada: busca sola los objetos con cuerpo | Trabajo `cliente (guaridas)`: fotos `objetos-*` y líneas `OBJETO` |
 
+**Si el objeto aún no existe en el juego**, su dibujo del inventario va en `DIBUJOS`, al final de `objetos.py`: dieciséis renglones de dieciséis letras. El script lo pinta y deja hecho `models/item/<id>.json`, así que quien lo enganche solo tiene que registrarlo. Así va la Púa de hueso (`bone_spike`), que **todavía no está enganchada**: `Thorns.draw` sigue dando un hueso de Minecraft.
+
 Para retocar uno a mano, se abre su `.bbmodel` de `art/blockbench/objetos/`, se exporta encima de `models/item/held/<id>.json` y se hace el paso 5. Si se vuelve a preparar con el script, lo retocado a mano se pierde.
 
 ## De qué forma sale
@@ -36,7 +40,7 @@ Para retocar uno a mano, se abre su `.bbmodel` de `art/blockbench/objetos/`, se 
 | `bola` | Una esfera a escalones | Ojo de Aura |
 | `mango` | Puño, guarda y pomo | Los dos cuchillos |
 | `aro` | Un anillo de ocho lados. Con `turn=22.5` sale girado, para que dos juntos no sean iguales | Las dos argollas de las Esposas de Nen |
-| `Cosa()` | A cajas, sin plantilla | Copa, portátil, llave, túnica |
+| `Cosa()` | A cajas, sin plantilla | Copa, portátil, llave, túnica, púa de hueso |
 
 ## Cómo se coge
 
@@ -58,6 +62,7 @@ Si a uno no le va bien, `held(o, "leer", first=…, third=…, fixed=…)` cambi
 - **También por detrás.** Quien te ve de frente ve el dorso.
 - **Dos píxeles por unidad** y cinco tonos por material. Con más, deja de parecer de Minecraft.
 - **Relieve de verdad** en lo que distingue al objeto. El resto, pintado.
+- **Lo que mide más de un bloque** también se ve entero en la foto suelta: la cámara se aleja sola.
 - **No tapa la mira** en primera persona: cabe en el cuarto de abajo a la derecha.
 - **Algo se mueve**, si tiene sentido: una pantalla, el agua, una aguja que duda. Es una cara con `live()`, y no cuesta nada: es una textura animada de las de siempre.
 - **Lo que brilla, poco.** `glow` va de 0 a 15. Una pantalla, 15; una piedra, entre 5 y 9. **Ojo con los dieciséis primeros:** el taller no hacía caso al número y en el juego brillan todos a 15. Ya está arreglado, así que si se vuelve a preparar uno, brillará menos. Está [preguntado](../DECISIONES.md#5-sueltas).
