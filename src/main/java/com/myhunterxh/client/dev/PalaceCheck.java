@@ -54,9 +54,9 @@ final class PalaceCheck {
         enter(mc, 0, GiantKind.KOLUMFLOWER);
         ClientCheck.then(1, () -> see(mc, 0, 5, 19, 4));
         ClientCheck.then(4, () -> ClientCheck.photo(mc, "palacio-flor-dormida"));
-        approach(mc, 10);
+        approach(mc, 8); // la flor se despierta a menos de nueve y medio
         begun(mc);
-        ClientCheck.when(() -> now.giant() != null && !now.giant().isAsleep(), WAIT, () -> { }, 6);
+        ClientCheck.when(() -> giant() != null && !giant().isAsleep(), WAIT, () -> { }, 6);
         ClientCheck.then(1, () -> ClientCheck.photo(mc, "palacio-flor-habla-ojos"));
         ClientCheck.then(1, () -> see(mc, -11, 6, 14, 4));
         ClientCheck.then(20, () -> ClientCheck.photo(mc, "palacio-flor-despierta"));
@@ -95,10 +95,10 @@ final class PalaceCheck {
             ClientCheck.server(p -> Offering.give(p, Offering.choices(p).stream().map(Offering::idOf).findFirst().orElse("")));
         });
         begun(mc);
-        ClientCheck.when(() -> now.giant() != null && !now.giant().isAsleep(), WAIT, () -> see(mc, -11, 9, 15, 8), 1);
+        ClientCheck.when(() -> giant() != null && !giant().isAsleep(), WAIT, () -> see(mc, -11, 9, 15, 8), 1);
         ClientCheck.then(30, () -> ClientCheck.photo(mc, "palacio-pilar-despierta"));
-        ClientCheck.then(70, () -> ClientCheck.server(p -> { if (now.giant() != null) now.giant().setHealth(1); }));
-        ClientCheck.when(() -> now.isWon(), WAIT, () -> { }, GiantKind.PILARDEATH.act(Gesture.SLEEP).hit() - 4);
+        ClientCheck.then(70, () -> ClientCheck.server(p -> { if (giant() != null) giant().setHealth(1); }));
+        ClientCheck.when(() -> now != null && now.isWon(), WAIT, () -> { }, GiantKind.PILARDEATH.act(Gesture.SLEEP).hit() - 4);
         ClientCheck.then(1, () -> ClientCheck.photo(mc, "palacio-pilar-hilo"));
         risen(mc, 2);
         ClientCheck.then(1, () -> {
@@ -110,6 +110,8 @@ final class PalaceCheck {
         });
         ClientCheck.then(40, () -> { });
     }
+
+    private static GiantEntity giant() { return now == null ? null : now.giant(); }
 
     // ── Lo que comparten ──────────────────────────────────────────────────────
 
@@ -147,7 +149,7 @@ final class PalaceCheck {
         ClientCheck.when(() -> {
             ClientCheck.server(p -> now = StoryEncounters.current(p) instanceof GiantFight f ? f : null);
             return now != null;
-        }, WAIT, () -> { }, 1);
+        }, WAIT, () -> { if (now == null) ClientCheck.error("No empieza el combate del Palacio"); }, 1);
     }
 
     private static void risen(Minecraft mc, int times) {
