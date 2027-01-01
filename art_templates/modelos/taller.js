@@ -14,6 +14,7 @@ class Model {
         this.cubes = [];
         this.locators = [];
         this.animations = {};
+        this.detail = 2; // píxeles de textura por píxel de modelo: 2, 32 por bloque. Con 1, 16: para lo que se ve al lado de algo que se dibuja al doble
         this.paint = null; // a color: { material: ['oscuro', …, 'claro'] } y «glow» para lo que brilla. Sin esto, en grises
     }
 
@@ -118,7 +119,7 @@ class Model {
     }
 
     save(file) {
-        fs.writeFileSync(file, JSON.stringify({ id: this.id, tex: this.tex, bones: this.bones, cubes: this.cubes, locators: this.locators, animations: this.animations, paint: this.paint }));
+        fs.writeFileSync(file, JSON.stringify({ id: this.id, tex: this.tex, bones: this.bones, cubes: this.cubes, locators: this.locators, animations: this.animations, paint: this.paint, detail: this.detail }));
     }
 }
 

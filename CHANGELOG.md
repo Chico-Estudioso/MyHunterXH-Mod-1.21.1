@@ -27,6 +27,14 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe las bestias jugando.
 
+## [0.126.0] — En preparación — Quienes te hacen renacer (#352)
+
+Su combate, que se prueba con `/hxh gigante`, ya sale con los cuerpos acabados. **Los gestos nuevos todavía no se ven**: esperan a la escena de la historia.
+
+- **Kolumflower**, la flor del primer renacer, sabe dormir en el trono, despertarse, cogerte con un brazo, tragarte y quedarse agotada con el centro a la vista. También hay una raíz que sale debajo de ti.
+- **PilarDeath**, el del segundo, está acabado. Dormido es un pilar blanco y nada más; al despertar se abre en dos hojas y dentro hay alguien vendado, cosido a la piedra. Cada postura que te pide se reconoce por los brazos y por dónde le brilla la luz.
+- Cuándo pega cada gesto y cuánto sitio pide cada uno: `docs/blockbench/RENACER.md`.
+
 ## [0.125.0] — En preparación — Las Calamidades
 
 Las ocho se ven ya mientras aguantas su Aliento. Las cinco que vienen de la serie son como allí; las otras tres, nuestras. Salen cuando se hunde la tarima, te miran, y cada golpe suyo cae a la vez que su marca. **El combate es el mismo**: ni pegan más, ni se les puede dar.
@@ -42,7 +50,7 @@ Las ocho se ven ya mientras aguantas su Aliento. Las cinco que vienen de la seri
 - A mitad de camino gritan, y al acabar se duermen y el suelo se las traga. Si las despiertas con su Aliento, salen teñidas del color que te vas a llevar.
 - Con `visuals_3d` apagado, el combate se queda como estaba.
 - Los modelos pueden llevar color propio. Hasta ahora iban en grises y los teñía el aura.
-- Dos cuerpos hechos por el camino, **Kolumflower** y **PilarDeath**, quedan guardados para ser jefes algún día. No van dentro del juego.
+- Dos cuerpos hechos por el camino, **Kolumflower** y **PilarDeath**, quedan guardados para ser jefes algún día.
 
 ## [0.124.0] — En preparación — Un cuello que daba vueltas
 

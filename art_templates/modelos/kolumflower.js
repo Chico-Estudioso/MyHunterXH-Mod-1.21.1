@@ -1,4 +1,4 @@
-// Kolumflower, un jefe sin estrenar: tiene cuerpo y animaciones, y le falta todo lo demás (docs/blockbench/MODELOS-GUARDADOS.md). Se hizo para Brion antes de copiar al de la serie. Seis raíces que salen de la
+// Kolumflower, quien te hace renacer la primera vez, en la sala del trono de Pórpora. Se hizo para Brion antes de copiar al de la serie. Seis raíces que salen de la
 // tierra como patas y se juntan en un nudo, y dentro de esa jaula queda el altar, a la vista. Encima, un tallo retorcido, y al final una flor cerrada en
 // espiral que pesa demasiado y se vence hacia delante: hacia ti. No tiene cara y no persigue. Espera, y cuando pide, se abre.
 //
@@ -8,16 +8,7 @@ const { Model } = require('./taller');
 const s = require('./serpiente');
 const m = new Model('kolumflower', [256, 352]);
 const RAD = Math.PI / 180, sin = a => Math.sin(a * RAD), cos = a => Math.cos(a * RAD);
-m.paint = {
-    bark: ['140b0e', '2a1519', '452329', '683a38', '8f5a49', 'b98a66'],
-    petal: ['160308', '2e070e', '4e0e17', '741a1f', '9c3029', 'd98249'],
-    flesh: ['2e0618', '5c102e', '93294a', 'c25c6c', 'e4a596', 'f8e2c4'],
-    leaf: ['0b120a', '172413', '273c1c', '3e5828', '61783a', '9aa45c'],
-    bone: ['2a1a14', '573a28', '8f6c44', 'c7a56c', 'efdba6'],
-    maw: ['0a0206', '1f0510', '3c0a1c', '64142a', '8e2338'],
-    light: ['7a2a08', 'c4560f', 'f59a24', 'ffd266', 'fff4c8'],
-    glow: ['7a2a08', 'c4560f', 'f59a24', 'ffd266', 'fff4c8'],
-};
+m.paint = require('./kolumflower_colores');
 m.bone('root', null, [0, 0, 0]);
 m.bone('body', 'root', [0, 34, 0]);
 
@@ -140,6 +131,11 @@ for (const [id, yaw, y] of [['a', 52, 45], ['b', 128, 42]]) {
     } });
 }
 m.mirror();
+
+// ── Dos huesos sin cubos ─────────────────────────────────────────────────────
+// hold: los pies de la persona cogida. Su pivote está en el suelo del modelo, así que su posición es, tal cual, el sitio. heart: el centro de la flor abierta.
+m.bone('hold', 'root', [0, 0, 0]);
+m.bone('heart', 'bulb', [0, NECK + 16, 0]);
 
 const used = m.pack([/^leg$/, /^stem$/, /^flower$/, /^petal$/, /arm/, /^leaf$/, /sap/, /thorn/]);
 require('./kolumflower_mueve')(m, { REST });

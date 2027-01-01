@@ -48,8 +48,8 @@ def main(name):
     folder = REPO / "build/modelos" / f"{name}_lamina"
     color = tuple(int(conf["color"][i:i + 2], 16) for i in (0, 2, 4))
     views = [Image.open(folder / f"vista_{i}.png").convert("RGBA") for i in range(4)]
-    rows = conf["animaciones"]
-    sheet = Image.new("RGBA", (W, 64 + 2 * (VH + 34) + len(rows) * (FH + 34)), BACK + (255,))
+    rows, poses = conf["animaciones"], [Image.open(f).convert("RGBA") for f in sorted(folder.glob("postura_*.png"))]
+    sheet = Image.new("RGBA", (W, 64 + (4 if poses else 2) * (VH + 34) + len(rows) * (FH + 34)), BACK + (255,))
     draw = ImageDraw.Draw(sheet)
     draw.text((20, 14), conf["titulo"], font=font(28, True), fill=INK)
     draw.text((W - 20, 24), "Dibujo de Blockbench, no es una foto del juego", font=font(18), fill=SOFT, anchor="ra")
@@ -68,6 +68,11 @@ def main(name):
     for i, v in enumerate([shadow(views[k]) for k in (0, 1, 2, 3)] if own else [tint(views[3], color), tint(views[1], color), shadow(views[1]), shadow(views[3])]):
         sheet.alpha_composite(v, (i * 480, y + 34))
     y += VH + 34
+    for text, images in ((conf["posturas"]["texto"], poses), ("Las mismas, en silueta", [shadow(p) for p in poses])) if poses else ():
+        band(text)
+        for i, v in enumerate(images):
+            sheet.alpha_composite(v, (i * v.width, y + 34))
+        y += VH + 34
     for k, row in enumerate(rows):
         band(row["texto"])
         wide = conf.get("ancho", FW)
