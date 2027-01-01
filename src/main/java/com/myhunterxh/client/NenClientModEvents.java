@@ -63,6 +63,9 @@ public final class NenClientModEvents {
         // Por encima del chat: un mensaje no puede tapar el aro.
         event.registerAbove(VanillaGuiLayers.CHAT,
                 MyHunterXH.id("clash"), new com.myhunterxh.client.clash.ClashOverlay());
+        // La serie a compás de Sesenta y cuatro golpes, en el mismo sitio: nunca van los dos a la vez.
+        event.registerAbove(MyHunterXH.id("clash"),
+                MyHunterXH.id("series"), new com.myhunterxh.client.nodes.SeriesOverlay());
         // Quien te habla en la historia. El choque va por encima.
         event.registerAbove(VanillaGuiLayers.CHAT,
                 MyHunterXH.id("speech"), new com.myhunterxh.client.speech.SpeechOverlay());

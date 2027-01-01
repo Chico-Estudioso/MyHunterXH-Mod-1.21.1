@@ -70,6 +70,9 @@ public final class ModEffects {
     public static final DeferredHolder<MobEffect, MobEffect> MELTING = ailment("melting", 0x7FC83A);
     public static final DeferredHolder<MobEffect, MobEffect> EXPOSED = ailment("exposed", 0xFF6A4A);
 
+    /** Roto por dentro, del Bisturí de aura: se desangra hasta que algo lo cure. Lo que hace está en hatsu/strike/Torn. */
+    public static final DeferredHolder<MobEffect, MobEffect> TORN = ailment("torn", 0x9E1B3C);
+
     private static DeferredHolder<MobEffect, MobEffect> ailment(String id, int color) {
         return EFFECTS.register(id, () -> new MobEffect(MobEffectCategory.HARMFUL, color) {});
     }

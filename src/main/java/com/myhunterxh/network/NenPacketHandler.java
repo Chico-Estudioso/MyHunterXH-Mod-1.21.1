@@ -75,6 +75,9 @@ public final class NenPacketHandler {
         registrar.playToClient(SpeechPacket.TYPE, SpeechPacket.CODEC, SpeechPacket::handleClient);
         registrar.playToClient(SpeechLogPacket.TYPE, SpeechLogPacket.CODEC, SpeechLogPacket::handleClient);
         registrar.playToClient(WatchersPacket.TYPE, WatchersPacket.CODEC, WatchersPacket::handleClient);
+        registrar.playToClient(NodesPacket.TYPE, NodesPacket.CODEC, NodesPacket::handleClient);
+        registrar.playToClient(SeriesPacket.TYPE, SeriesPacket.CODEC, SeriesPacket::handleClient);
+        registrar.playToServer(SeriesBeatPacket.TYPE, SeriesBeatPacket.CODEC, SeriesBeatPacket::handleServer);
         registrar.playToClient(WindPacket.TYPE, WindPacket.CODEC, WindPacket::handleClient);
         registrar.playToClient(RebornPacket.TYPE, RebornPacket.CODEC, RebornPacket::handleClient);
         registrar.playToServer(InnateChoicePacket.TYPE, InnateChoicePacket.CODEC, InnateChoicePacket::handleServer);

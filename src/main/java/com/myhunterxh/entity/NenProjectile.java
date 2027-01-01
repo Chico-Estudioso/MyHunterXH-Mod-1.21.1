@@ -37,6 +37,7 @@ import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -286,7 +287,10 @@ public class NenProjectile extends Projectile implements GeoEntity {
     }
 
     /** Una barrera se lo devuelve a quien lo lanzó. Los balones que hay que devolver a mano y las bolas de un entrenamiento, no. Dice si lo ha parado. */
-    public boolean bounce(ServerPlayer by) {
+    public boolean bounce(ServerPlayer by) { return deflect(by, null); }
+
+    /** Como {@link #bounce}, pero hacia donde diga {@code way}; con null, de vuelta. */
+    public boolean deflect(ServerPlayer by, @Nullable Vec3 way) {
         if (harmless || isReturnable()) return false;
         if (isHiddenAura() && !Unseen.looks(by)) return false; // la barrera no devuelve lo que no se ha visto venir
         if (onStrike != null || !(getOwner() instanceof LivingEntity from)) {
@@ -296,7 +300,8 @@ public class NenProjectile extends Projectile implements GeoEntity {
         fromBoss = false;
         impactCrater = false;
         craterRadius = 0;
-        redirect(by, from.getBoundingBox().getCenter().subtract(position()).normalize().scale(Math.max(0.8, getDeltaMovement().length())));
+        Vec3 to = way != null ? way : from.getBoundingBox().getCenter().subtract(position());
+        redirect(by, to.normalize().scale(Math.max(0.8, getDeltaMovement().length())));
         return true;
     }
 

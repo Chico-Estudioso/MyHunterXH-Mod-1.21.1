@@ -2,6 +2,7 @@ package com.myhunterxh.race;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.common.registry.ModEffects;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -136,7 +137,7 @@ public final class Races {
     /** ¿Le vuelve la vida sola con el estómago lleno? */
     public static boolean healsAlone(Player p) {
         Race race = of(p);
-        return race != Race.AUTOMATA && !(race == Race.VAMPIRO && isInSun(p));
+        return race != Race.AUTOMATA && !(race == Race.VAMPIRO && isInSun(p)) && !p.hasEffect(ModEffects.TORN);
     }
 
     /** ¿Le resbala ese efecto? */
