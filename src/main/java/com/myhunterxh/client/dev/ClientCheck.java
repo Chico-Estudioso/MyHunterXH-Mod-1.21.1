@@ -1679,6 +1679,11 @@ public final class ClientCheck {
             int knows = ClientNenData.reading() == null ? -1 : Habit.read(ClientNenData.reading().habits()).size();
             if (knows != Habits.of("guardia_real").size()) error("Con el Gyo se leen " + knows + " costumbres del Guardia Real");
             if (ClientNenData.reading() != null && Tactic.read(ClientNenData.reading().tactics()).isEmpty()) error("Con el Gyo no se lee qué sabe de pelear el Guardia Real");
+            server(p -> Speech.tell(p, "§a[Gon] §fMíralo con calma: el Gyo te dice cuánto le queda y qué sabe hacer."));
+        });
+        then(45, () -> {
+            photo(mc, "rival-gyo-llamada"); // el cuadro, a la izquierda: a la derecha está Gon
+            ClientSpeech.clear();
             server(p -> {
                 clear(p);
                 NenCapabilityProvider.get(p).setGyoActiveTicks(0);
@@ -1801,6 +1806,15 @@ public final class ClientCheck {
             photo(mc, "hud-cartel");
             if (TitleFit.last() >= 1.0F) error("un cartel largo no se encoge");
         });
+        // Lo que pide una Calamidad con alguien hablando: las dos cosas se leen enteras.
+        then(1, () -> { ClientSpeech.clear(); server(p -> Speech.tell(p, "§7[Voz de la isla] §fAguanta. Ya casi no le queda aire.")); });
+        then(20, () -> {
+            mc.gui.setTimes(0, 14, 0);
+            mc.gui.setSubtitle(Component.translatable("expedition.myhunterxh.ask"));
+            mc.gui.setTitle(Component.translatable(NenTechnique.ZETSU.getTranslationKey()));
+        });
+        then(8, () -> photo(mc, "hud-cartel-llamada"));
+        then(8, ClientSpeech::clear);
         then(10, () -> { });
         then(1, () -> server(p -> { // gastando, con dos cosas a la vez y un mensaje en el chat
             INenCapability cap = NenCapabilityProvider.get(p);
@@ -1981,7 +1995,9 @@ public final class ClientCheck {
         for (int i = 0; i < 16; i++) { // están quietos para la foto, y quien está quieto no piensa: se les da cuerda a mano
             then(1, () -> server(p -> p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(12), e -> e.knack() != null).forEach(e -> e.knack().tick())));
         }
+        then(0, () -> mc.options.hideGui = true); // los consejos y el chat los taparían
         then(1, () -> photo(mc, "enemigos-lo-suyo"));
+        then(1, () -> mc.options.hideGui = false);
         then(1, () -> server(ClientCheck::nobody));
         // Lo de cada furtivo que se ve: el cepo, la línea del tiro, el hilo de la cura, la guardia y la red.
         for (var type : List.of(ModWorldNpcs.FURTIVO_TRAMPERO, ModWorldNpcs.FURTIVO_TIRADOR, ModWorldNpcs.FURTIVO_MEDICO, ModWorldNpcs.FURTIVO_DUELISTA, ModWorldNpcs.FURTIVO_MANDO)) {
@@ -4224,6 +4240,11 @@ public final class ClientCheck {
                 if (form == Form.MURCIELAGO) server(p -> npc(p, ModWorldNpcs.MATON.get(), 1.5, 6, 180, AbstractNenNpc.Posture.NONE)); // a quien le llega el eco
             });
             then(form == Form.MURCIELAGO ? 70 : 20, () -> photo(mc, "forma-" + form.id + "-yo"));
+            if (form == Form.ORCA) { // la que más tiene que contar: quien habla se sube para no taparlo
+                then(1, () -> server(p -> Speech.tell(p, "§a[Gon] §f¡Qué grande eres! ¿Puedo subirme? Iré agarrado a la aleta.")));
+                then(22, () -> photo(mc, "forma-orca-llamada"));
+                then(1, ClientSpeech::clear);
+            }
             // Quieto: posado, flotando o, el lobo, oliendo el suelo.
             then(1, () -> {
                 mc.player.setYRot(20);
