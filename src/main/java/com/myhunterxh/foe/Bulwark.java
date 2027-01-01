@@ -50,7 +50,7 @@ public final class Bulwark extends Knack {
 
     @Override
     public boolean cast(int ticks) {
-        raise(ticks);
+        if (!isUp()) raise(ticks); // con él puesto no se hace otro entero: si no, no se le acabaría nunca
         return true;
     }
 
