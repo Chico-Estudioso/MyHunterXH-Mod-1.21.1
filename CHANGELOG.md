@@ -63,6 +63,104 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.160.0] — 2027-01-01 — Golpes que tumban de una vez (#371)
+
+- **Las ocho Calamidades, Kolumflower y PilarDeath** tienen un golpe que te tumba aunque estés a tope, y ninguna defensa lo para. Cada uno es distinto y se esquiva de una manera: un hueco con aire que solo se ve con Gyo, un reflejo que miente, tres martillos seguidos… [Los diecisiete](docs/DISENO-GOLPES-LETALES.md).
+- **Los siete jefes de las cartas,** solo en su versión fuerte de Pórpora. La primera vez que te enfrentas a ellos, no.
+- **Se ven venir siempre:** suelo negro con el borde rojo, campana rota, latido que se acelera y, en la pantalla, cómo librarse.
+- **Las guaridas y los dos gigantes** quitan además un tercio más con cada golpe normal.
+- **Razor** ataca más a menudo: era el más flojo de los siete.
+- Se apagan en `doom.enabled`.
+
+## [0.159.0] — 2027-01-01 — Los mercaderes, con su cara (#371)
+
+- **El Comerciante Ambulante, el Mercader Temático y el del Mercado Negro** dejan de ser la misma paloma: cada uno lleva su skin, las tres del autor. También se ven en la caravana, en la subasta y en tres luchadores del Coliseo.
+- **Los dos caníbales** llevan las suyas: media cara negra y un ojo rojo encendido.
+- **Las otras 97 que mandó,** de las cinco aldeas, las tres familias y el Cártel Ámbar, están guardadas hasta que tengan su historia. [Cuáles son y qué falta](docs/blockbench/SKINS.md).
+
+## [0.158.0] — 2027-01-01 — Catorce personas más, con su cuerpo (#371)
+
+- **Los cinco enemigos nuevos** salen ya como en sus imágenes: Yango Sergon, Denkonito, Pirs Sitto, Sargento Escarlata y Krust Goldon.
+- **La gente de las tramas,** también: Vispen, Mateo, Estrada, Lance, Lázaro, Pablo, Ruxiona y Luna Fall, que va sentada en su luna y flota.
+- **El Primero** es una capucha vacía con dos ojos encendidos. Sentado en los escalones del Palacio, en la pantalla de Cero y en la ofrenda.
+- Con `visuals_3d` apagado, todos llevan su skin nueva con el cuerpo de siempre.
+
+## [0.157.0] — 2027-01-01 — Cinco instructores más, en su casa (#371)
+
+- **Biscuit,** en su dojo: alguien grita, tres entrenan y alguien barre. Adivina quién manda.
+- **Shizuku,** en una ruina con un libro abierto: preséntate tres días distintos. Para ella siempre es la primera vez.
+- **Kortopi,** en la pirámide que copió: entre treinta vasijas iguales, toca la de verdad.
+- **Morel,** en su faro: que la luz aguante la noche entera, con su humo viniendo a apagarla.
+- **Ging** no está en su torre. Hay tres notas, y al final un duelo.
+- **Quien ya los conocía no pierde nada:** lo que se les pedía antes también vale.
+- Para probar: `/hxh instructor <quién>`.
+
+## [0.156.0] — 2027-01-01 — Letras de Nen (#371)
+
+Seis letras que se escriben con aura y hacen algo solas. [Cómo van](docs/DISENO-LETRAS.md).
+
+- **El Pincel de Nen** abre el papel. Sigue el trazo con el ratón sin salirte: cuanto mejor sale, más hace. Una vez aprendida, la copias en un par de segundos.
+- **En un arma,** tres golpes cargados que estallan, frenan, marcan o cortan el Nen. A quien marques, tu siguiente puñetazo le entra más.
+- **En el suelo,** una trampa que salta con el primer enemigo y nunca con los tuyos. Si la escribes con In, solo se ve con Gyo o En.
+- **Pergamino de guardar:** te llevas lo que hay en un cofre y lo dejas en otro.
+- **Pergamino de técnica:** escribes uno de tus Hatsus, lo pagas, y lo lanza quien lo abra. Después hay que esperar para abrir otro.
+- **Con una letra casi perfecta el pergamino no se gasta.** Copiada no llega a tanto: hay que trazarla.
+- Lo que aprendas se conserva al renacer. A un jefe, frenar y cortar le hacen mucho menos.
+- Para probar: `/hxh letra [todas|trampa|escondida|olvidar]`.
+
+## [0.155.0] — 2027-01-01 — Cuatro armas y cinco venenos (#371)
+
+- **Guadaña, katana, cadena con peso y abanico de guerra.** Se fabrican con cristal de Nen refinado. Ninguna pega más que una espada de diamante: lo suyo lo hacen con el Shu puesto.
+- **La guadaña** deja sangrando, y es la única que vale para el Ritual de sangre. **La katana** para un golpe si levantas la guardia a tiempo, y tu siguiente corte sale volando. **La cadena** engancha y trae, o le quita a alguien lo que lleva en la mano. **El abanico** frena tu caída, devuelve lo que te tiran y aparta a los de delante.
+- **Cinco venenos** que se destilan en la Mesa de Alquimia y se untan en cualquier arma: espeso, de tinta, de silencio, de sanguijuela y lento. Ninguno hace daño: frenan, ciegan, cortan el Nen o se llevan el aura.
+- **Dos misiones nuevas,** para saber qué falta por probar.
+
+## [0.154.0] — 2027-01-01 — Las seis formas de raza, con su cuerpo (#371)
+
+Fuera los animales de Minecraft prestados. [Cómo es cada una](docs/blockbench/FORMAS.md).
+
+- **Los seis cuerpos de Blockbench,** con sus gestos: el cuervo a saltitos, planeando o graznando en pleno vuelo; la orca que salta fuera del agua; el lobo que olfatea si te agachas y aúlla al transformarte.
+- **Los pies no patinan** y la cabeza mira hacia donde miras.
+- **El Armazón** alterna los dos puños. El derecho sale volando de verdad, y mientras no vuelve le falta. El rayo sale del pecho.
+- **Quien va montado** en el lobo o en la orca se sienta en su sitio.
+- Jugando se consigue el cuervo, en la aldea humana. Las otras cinco, de momento, con `/hxh raza forma <cuál>`.
+
+## [0.153.0] — 2027-01-01 — Clones que no se distinguen de ti (#371)
+
+- **Doble Falso y Clon de Humo, rehechos.** Los clones llevan tu cara, tu ropa, tu arma y tu aura. Andan, saltan y levantan la mano contigo, pero solo lanzas tú.
+- **El Clon de Humo saca tres,** y a ti te deja en el sitio de cualquiera. Caen de un golpe, y a quien rompe uno de cerca se le mete el humo en los ojos.
+- **Con la misma tecla te cambias por uno:** el golpe se lo lleva él.
+- **Agachado, los de humo lanzan contigo** el próximo Hatsu, por mucha más aura. Entre todos quitan un 30 % más que tú solo, no cuatro veces más.
+- **Con Gyo o con En se les nota,** también entre dos personas. A un jefe no lo engañan.
+- Su recarga empieza cuando se acaban.
+
+## [0.152.0] — 2027-01-01 — A los instructores se les conoce en persona (#371)
+
+- **Al acabar el Examen te llama Gon** y te dice quién te puede enseñar. Está cerca de un Puesto de Cazadores, y la brújula te lleva.
+- **Cada uno te pide algo suyo:** sujetar a Gon mientras saca un pez enorme, quitarle la chocolatina a Killua, averiguar quién lleva más rato en la cola de Leorio, guardarle un secreto a Kurapika o cruzar el jardín de Pairo con los ojos cerrados. Son un par de minutos, y fallar no cuesta nada.
+- **Illumi sigue cobrando, pero ahora fía.** Te enseña, y los 2.000 Jenny se los debes. Te los recordará una noche, por detrás.
+- **Siempre hay una misión** que dice qué toca, con lo que llevas hecho, hasta que lanzas tu primer Hatsu.
+- **Los demás instructores** ya no aparecen en la agenda sin más: cuando os lleváis bien, cada uno te habla de alguien que conoce, y decides si vas a verle.
+- **Si ya conocías a alguien,** lo sigues conociendo.
+- Para probar: `/hxh instructor <quién>`.
+
+## [0.151.0] — 2027-01-01 — Los siete jefes, con su cuerpo (#371)
+
+- **Hisoka, Illumi, Razor, Pouf, Uvogin, Neferpitou y Meruem salen con su cuerpo,** en su combate y en todos los sitios donde salen: dando clase, en el Coliseo y en las pantallas.
+- **Cada ataque tiene su gesto.** Se ve venir en el cuerpo, además de en el suelo, y el aviso acaba justo cuando cae el golpe, también cuando van con prisa.
+- **Lo que tiene cada uno de suyo:** a Neferpitou lo mueven unos hilos en la última fase, Razor te espera agachado en el peloteo y el amago de Hisoka miente con el cuerpo.
+- **Al perder ya no caen muertos:** hincan la rodilla y se quedan ahí, respirando, hasta que sales de la arena.
+- El combate no cambia: ni vida, ni daño, ni tiempos, ni caja de golpes. Con `visuals_3d` apagado, todo se ve como antes.
+
+## [0.150.0] — 2027-01-01 — El Corazón Carmesí, los Guardianes y la raíz, con su cuerpo (#371)
+
+- **El Corazón Carmesí** lleva su cuerpo: el Corazón Escarlata, la Arteria, La Vena, Polo el Carmesí, el Forzado y los dos Púrpura. Cada uno hace sus gestos en su capítulo.
+- El Corazón Escarlata enseña en el cuerpo si tiene los nodos abiertos o cerrados.
+- **Vencidos, ya no desaparecen:** se arrodillan, dicen su última frase y se van.
+- **Los seis Guardianes de Pórpora** son estatuas que se mueven, y se arrodillan con su cuerpo en la avenida del Palacio.
+- **La raíz de Kolumflower** sale del suelo donde te marca.
+- El combate no cambia. Con los efectos en 3D apagados, todo se ve como antes.
+
 ## [0.149.0] — 2027-01-01 — Veintiséis Hatsus nuevos (#366)
 
 - **Con el cuerpo:** Patada de remolino, Puños de brasa, Ocho nodos, Puño de nodos, Sesenta y cuatro golpes, Remolino, Bisturí de aura y Topo.
@@ -95,7 +193,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 
 - **Los enemigos con Nen que salen sueltos crecen el doble de deprisa contigo,** aguantan algo más y pegan algo más. Antes, desde el nivel 5 un encuentro te quitaba alrededor de un 5 % de la vida; ahora, entre el 15 y el 25 % casi hasta renacer. Dan más experiencia. Campamentos, sucesos, tramas, Pórpora y jefes no cambian.
 - **La calle deja sitio.** Matones, Mafiosos y Guardias siguen cayendo de un golpe cuando eres fuerte, y salen menos con cada estrella.
-- **Cinco enemigos nuevos:** uno que despierta el Nen delante de ti, otro con un escudo que hay que rodear o romper, otro que te sigue el rastro hasta que apagas el aura, un veterano de la mafia y un tirador. Sus nombres son provisionales.
+- **Cinco enemigos nuevos:** **Yango Sergon**, que despierta el Nen delante de ti; **Krust Goldon**, con un escudo que hay que rodear o romper; **Denkonito**, que te sigue el rastro hasta que apagas el aura; **Sargento Escarlata**, un veterano de la mafia, y **Pirs Sitto**, que dispara de lejos.
 
 ## [0.145.0] — 2027-01-01 — A los jefes se llega progresando (#366)
 

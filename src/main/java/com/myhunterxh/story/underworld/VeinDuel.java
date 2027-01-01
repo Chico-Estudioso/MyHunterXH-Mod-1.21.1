@@ -1,6 +1,7 @@
 package com.myhunterxh.story.underworld;
 
 import com.myhunterxh.common.registry.ModWorldNpcs;
+import com.myhunterxh.entity.NpcFeat;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.story.StoryPlaces;
 import net.minecraft.core.BlockPos;
@@ -53,6 +54,7 @@ final class VeinDuel extends UnderworldEncounter {
             return;
         }
         int phase = ++fightTicks % DASH_EVERY;
+        if (phase == DASH_EVERY - DASH_WARNING) vena.perform(NpcFeat.CHARGE);
         if (phase >= DASH_EVERY - DASH_WARNING) {
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, vena.getX(), vena.getY(0.5), vena.getZ(), 6, 0.4, 0.7, 0.4, 0.2);
         } else if (phase == 0) {
@@ -64,10 +66,14 @@ final class VeinDuel extends UnderworldEncounter {
         Vec3 look = Vec3.directionFromRotation(0.0F, p.getYRot());
         BlockPos wanted = BlockPos.containing(p.position().subtract(look.scale(2.0)));
         BlockPos spot = StoryPlaces.freeSpot(level, vena.getType(), wanted, null);
-        if (spot == null) return;
+        if (spot == null) {
+            vena.triggerAnim("neutral"); // no cabe detrás: se levanta y sigue
+            return;
+        }
         level.sendParticles(ParticleTypes.CLOUD, vena.getX(), vena.getY(0.5), vena.getZ(), 15, 0.3, 0.6, 0.3, 0.05);
         vena.teleportTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5);
         vena.lookAt(p, 180.0F, 180.0F);
+        vena.perform(NpcFeat.DASH);
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, vena.getX(), vena.getY(0.5), vena.getZ(), 25, 0.4, 0.8, 0.4, 0.3);
         level.playSound(null, spot, SoundEvents.TRIDENT_RIPTIDE_1.value(), SoundSource.HOSTILE, 0.8F, 1.6F);
     }

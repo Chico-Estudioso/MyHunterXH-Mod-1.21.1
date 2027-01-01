@@ -8,6 +8,7 @@ import com.myhunterxh.quimera.AlchemyRecipe;
 import com.myhunterxh.quimera.AlchemyRecipe.Group;
 import com.myhunterxh.quimera.AlchemyRecipes;
 import com.myhunterxh.quimera.Prep;
+import com.myhunterxh.weapon.VenomItem;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -53,6 +54,7 @@ public class AlchemyTableScreen extends PickScreen {
     /** Para qué sirve. Lo que sale de las vendas y los preparados ya lo dice su propio objeto. */
     private static Component text(AlchemyRecipe r) {
         Prep prep = Arrays.stream(Prep.values()).filter(p -> p.id.equals(r.id())).findFirst().orElse(null);
+        if (r.output().get().getItem() instanceof VenomItem flask) return Component.translatable("venom.myhunterxh." + flask.venom.id + ".desc");
         return prep == null ? Component.translatable("screen.myhunterxh.alchemy_table." + r.id()) : prep.text();
     }
 

@@ -4,6 +4,7 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.boss.BossMode;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
+import com.myhunterxh.entity.Act;
 import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.entity.NenProjectile;
 import com.myhunterxh.foe.Habit;
@@ -65,6 +66,9 @@ public final class BossBrain {
     private static final int REPLY = 14, QUICK = 15;
     /** Ticks de más que se da a lo pendiente después de un choque. */
     private static final int RESUME = 14;
+    /** Desde más lejos que esto no lanza uno que tumbe: no daría tiempo a llegar a donde no cae. Y lo que tarda el primero después de cambiar de fase. */
+    private static final double DOOM_REACH = 14;
+    private static final int FIRST_DOOM = 160;
 
     private record Later(int at, Runnable action) {}
 
@@ -106,11 +110,14 @@ public final class BossBrain {
     /** Hasta cuándo contesta a lo que ha visto cargar, y si el ataque de ahora es para cortarlo. */
     private int replies = NEVER, replied;
     private boolean cutting;
+    /** El ataque de ahora es de los que tumban, está cayendo en este momento, cuándo toca el siguiente, y cuántos lleva y cuántos han dado. */
+    private boolean lethal, falling;
+    private int doomAt = Integer.MAX_VALUE, doomed, downed;
     /** La técnica que está esquivando, y hasta cuándo. */
     private String dodged = "";
     private int dodging = NEVER;
     /** Trabado en un choque, y ticks que le quedan sin sostener bien su aura. */
-    private boolean locked;
+    private boolean locked, loosed;
     private int hushed;
     private double damageTaken;
     private int landed;
@@ -168,6 +175,7 @@ public final class BossBrain {
         if (!arena.contains(boss.position())) boss.teleportTo(arena.center().x, arena.floor(), arena.center().z);
         checkPhase();
         kit.tick(this);
+        boss.setPosture(kit.posture(this));
         if (watch.notices(boss, player, NenCapabilityProvider.get(boss).getHunterLevel())) replies = age + REPLY;
         time++;
         switch (state) {
@@ -179,6 +187,11 @@ public final class BossBrain {
                 roam();
                 if (age <= replies && reply()) return;
                 if (time >= thinkTicks()) {
+                    List<Move> kills = age >= doomAt ? usable(m -> m.isDoom() && reaches(m) && distance() <= DOOM_REACH) : List.of();
+                    if (!kills.isEmpty()) {
+                        begin(kills.getFirst(), true);
+                        return;
+                    }
                     Move next = choose();
                     if (next != null) begin(next);
                 }
@@ -186,7 +199,8 @@ public final class BossBrain {
             case WINDUP -> {
                 face(aim);
                 move.during.accept(this);
-                if (state == State.WINDUP && time >= ticks(move.windup)) strike();
+                if (lethal) Doom.beat(level, player.blockPosition(), left());
+                if (state == State.WINDUP && time >= windup()) strike();
             }
             case ACTIVE -> {
                 if (!move.active.run(this, time) && state == State.ACTIVE) recover();
@@ -272,15 +286,23 @@ public final class BossBrain {
 
     public boolean dodges(String techniqueId) { return age <= dodging && dodged.equals(techniqueId); }
 
-    private void begin(Move next) {
+    private void begin(Move next) { begin(next, false); }
+
+    private void begin(Move next, boolean kills) {
         move = next;
+        lethal = kills;
         cutting = false;
         marks.clear();
         if (distance() < next.back) stepBack(next.back);
         aim = yawToPlayer();
         face(aim);
         enter(State.WINDUP);
-        boss.triggerAnim(next.pose.wind);
+        act(next.wind(), next.windup, windup());
+        if (kills) {
+            doomed++;
+            doomAt = age + NenConfig.COMMON.doomSeconds.get() * 20;
+            Doom.warn(player, id);
+        }
         next.cue.accept(this);
         level.playSound(null, boss.blockPosition(), ModSounds.vanilla("entity.evoker.prepare_attack"),
                 SoundSource.HOSTILE, 0.7F, 1.5F);
@@ -310,14 +332,22 @@ public final class BossBrain {
     private void strike() {
         readyAt.put(move, age + move.cooldown);
         last = move;
-        boss.triggerAnim(move.pose.hit);
-        move.strike.accept(this);
+        falling = lethal;
+        try {
+            move.strike.accept(this);
+        } finally {
+            falling = false;
+        }
+        if (lethal) Doom.fall(level, boss.blockPosition(), marks);
         if (state != State.WINDUP) return;
+        Gesture how = move.blow == null ? null : move.blow.apply(this);
+        act(how == null ? move.hit() : how, move.beat, move.beat == 0 ? 0 : move.falls.applyAsInt(this));
         if (move.active == null) recover();
         else enter(State.ACTIVE);
     }
 
     private void recover() {
+        if (move.end != null) act(move.end);
         enter(State.RECOVER);
     }
 
@@ -331,6 +361,18 @@ public final class BossBrain {
         return (int) Math.max(7, Math.round(base * haste * tempo * NenConfig.COMMON.bossWindup.get()
                 * (mode == BossMode.EMPOWERED ? 0.85 : 1.0)));
     }
+
+    /** Lo que avisa el ataque de ahora, y lo que le falta. */
+    public int windup() { return lethal ? move.doom : ticks(move.windup); }
+    public int left() { return windup() - time; }
+
+    /** ¿El ataque de ahora tumba? Y el tamaño de lo que marca, según tumbe o no. */
+    public boolean isLethal() { return lethal; }
+    public double wide(double normal, double kills) { return lethal ? kills : normal; }
+
+    /** Cuántos ha avisado y cuántos han dado. */
+    public int doomed() { return doomed; }
+    public int downed() { return downed; }
 
     private int recoverTicks(Move m) {
         return Math.max(6, (int) Math.round(m.recover * (mode == BossMode.EMPOWERED ? 0.8 : 1.0)));
@@ -386,10 +428,11 @@ public final class BossBrain {
         float[] at = kit.phases();
         if (phase > at.length || boss.getHealth() / boss.getMaxHealth() > at[phase - 1]) return;
         phase++;
+        if (mode == BossMode.EMPOWERED && Doom.isOn()) doomAt = Math.min(doomAt, age + FIRST_DOOM);
         boss.setRoused(true);
         cancelMove();
         enter(State.SHIFT);
-        boss.triggerAnim(Move.Pose.GATHER.hit);
+        act(kit.shift(phase));
         wave(boss.position(), 6.0F);
         burst(boss.getBoundingBox().getCenter(), 40, 0.8);
         sound("entity.warden.roar", 0.8F, 1.3F);
@@ -408,6 +451,8 @@ public final class BossBrain {
         if (locked == on) return;
         locked = on;
         if (on) {
+            loosed = false;
+            if (state == State.ACTIVE && move.clashesOn) act(new Gesture(move.wind().own(), "")); // iba lanzado: se planta
             boss.setDeltaMovement(Vec3.ZERO);
             PacketDistributor.sendToPlayer(player, BossCuePacket.CLEAR); // para lo demás no pasa el tiempo, y en su pantalla sí
             return;
@@ -416,7 +461,10 @@ public final class BossBrain {
             shown.removeIf(s -> marks.contains(s.area));
             threats.removeIf(t -> marks.contains(t.area));
         }
-        if (state != State.STAGGER) recover();
+        if (state != State.STAGGER) {
+            if (state == State.WINDUP && !loosed) act(kit.still);
+            recover();
+        }
         // Lo que estaba a punto de caer vuelve a avisar, con tiempo para verlo.
         age -= RESUME;
         for (Shown s : shown) {
@@ -430,7 +478,7 @@ public final class BossBrain {
     /** ¿Está soltando algo que se puede chocar? Al final del aviso, o mientras dura si es de los que siguen. */
     public boolean canMeet() {
         if (locked || move == null || move.clash <= 0 || com.myhunterxh.fusion.Stillness.holds(boss)) return false;
-        return state == State.WINDUP ? ticks(move.windup) - time <= NenConfig.COMMON.clashWindow.get() : state == State.ACTIVE && move.clashesOn;
+        return state == State.WINDUP ? left() <= NenConfig.COMMON.clashWindow.get() : state == State.ACTIVE && move.clashesOn;
     }
 
     /** Se traba: este ataque ya no sale. Devuelve lo que pegaba. */
@@ -448,7 +496,10 @@ public final class BossBrain {
     }
 
     /** Ha ganado el choque: suelta el gesto del ataque. */
-    public void letGo() { boss.triggerAnim(move.pose.hit); }
+    public void letGo() {
+        loosed = true;
+        act(move.hit());
+    }
 
     /** Ya va en serio, y ya va con todo. */
     public boolean isPressing() { return phase > 1 || mode == BossMode.EMPOWERED; }
@@ -461,6 +512,20 @@ public final class BossBrain {
         hushed = Math.max(hushed, ticks);
         guard(state == State.STAGGER);
     }
+
+    // ── El cuerpo ─────────────────────────────────────────────────────────────
+
+    /** Hace un gesto. */
+    public void act(Gesture g) { act(g, 0, 0); }
+
+    /** Lo mismo, estirado o encogido: su tick {@code beat} cae dentro de {@code when}. */
+    public void act(Gesture g, int beat, int when) { boss.act(new Act(g.own(), g.common(), beat, when)); }
+
+    /** Con el cuerpo de todos hay que repetir el golpe. El suyo no hace nada: los lleva todos en el mismo gesto. */
+    void again(Move.Pose pose) { act(new Gesture("", pose.hit)); }
+
+    /** Ha perdido. */
+    public void fall() { boss.fall(new Act(kit.fall.own(), kit.fall.common())); }
 
     // ── Lo que usan los ataques ───────────────────────────────────────────────
 
@@ -577,7 +642,7 @@ public final class BossBrain {
     /** Marca una zona que caerá al acabar el aviso del ataque actual. */
     public void mark(CueArea area) {
         marks.add(area);
-        cue(area, ticks(move.windup), DANGER, false);
+        cue(area, windup(), lethal ? Doom.COLOR : DANGER, false);
     }
 
     /** Marca una zona que caerá dentro de {@code delay} ticks, y entonces hace {@code then} si te pilla dentro. */
@@ -604,10 +669,18 @@ public final class BossBrain {
             if (bare) color = steady ? POISON : DANGER;
             else if (revealed() || threats.stream().anyMatch(t -> t.area.equals(area))) color = Prick.SEEN;
         }
-        if (color == DANGER || color == POISON || color == Prick.SEEN) threats.add(new Threat(area, seenSince(area), age + ticks));
+        if (color == DANGER || color == POISON || color == Prick.SEEN || color == Doom.COLOR) threats.add(new Threat(area, seenSince(area), age + ticks));
         else if (color == Prick.VEIL) veiled.add(new Threat(area, age, age + ticks));
         shown.add(new Shown(area, age + ticks, color, steady));
         PacketDistributor.sendToPlayer(player, new BossCuePacket(area, ticks, color, steady));
+    }
+
+    /** Una zona que no era de verdad deja de verse, y de contar. */
+    public void unmark(CueArea area) {
+        shown.removeIf(s -> s.area.equals(area));
+        threats.removeIf(t -> t.area.equals(area));
+        PacketDistributor.sendToPlayer(player, BossCuePacket.CLEAR);
+        for (Shown s : shown) PacketDistributor.sendToPlayer(player, new BossCuePacket(s.area, s.until - age, s.color, s.steady));
     }
 
     public boolean inMarks() {
@@ -623,6 +696,12 @@ public final class BossBrain {
     }
 
     public boolean hit(double mult, boolean heavy) {
+        if (falling) {
+            downed++;
+            landed++;
+            Doom.tumble(player, new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(HEAVY), boss));
+            return true;
+        }
         DamageSource source = heavy
                 ? new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(HEAVY), boss)
                 : boss.damageSources().mobAttack(boss);
@@ -683,7 +762,7 @@ public final class BossBrain {
         cancelMove();
         staggerFor = ticks;
         enter(State.STAGGER);
-        boss.triggerAnim("stagger");
+        act(kit.dazed);
         sound("block.anvil.land", 0.7F, 0.7F);
         burst(boss.getBoundingBox().getCenter(), 24, 0.5);
         player.displayClientMessage(Component.translatable("boss.myhunterxh.stagger", boss.getDisplayName()), true);
@@ -780,8 +859,9 @@ public final class BossBrain {
     public Component title() {
         boolean busy = move != null && (state == State.WINDUP || state == State.ACTIVE);
         boolean meets = busy && move.clash > 0 && (state == State.WINDUP || move.clashesOn);
+        Component what = busy && lethal ? Component.translatable("doom.myhunterxh." + id) : Component.translatable("boss.myhunterxh.move." + (move == null ? "" : move.id));
         return busy ? Component.translatable(meets ? "boss.myhunterxh.title_clash" : "boss.myhunterxh.title", boss.getDisplayName(),
-                Component.translatable("boss.myhunterxh.move." + move.id)) : boss.getDisplayName();
+                what) : boss.getDisplayName();
     }
 
     // ── Golpes que recibe ─────────────────────────────────────────────────────
@@ -826,12 +906,20 @@ public final class BossBrain {
     }
 
     /** Lanza ya un ataque concreto (pruebas). False si no existe. */
-    public boolean force(String moveId) {
+    public boolean force(String moveId) { return force(moveId, false); }
+
+    /** El que tumba, si tiene uno. */
+    public boolean forceDoom() {
+        for (Move m : kit.moves()) if (m.isDoom()) return force(m.id, true);
+        return false;
+    }
+
+    private boolean force(String moveId, boolean kills) {
         for (Move m : kit.moves()) {
             if (!m.id.equals(moveId)) continue;
             cancelMove();
             phase = Math.max(phase, m.phase);
-            begin(m);
+            begin(m, kills);
             return true;
         }
         return false;

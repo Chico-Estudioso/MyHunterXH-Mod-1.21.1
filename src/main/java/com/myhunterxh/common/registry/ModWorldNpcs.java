@@ -169,8 +169,8 @@ public final class ModWorldNpcs {
             "guardia_real", MobCategory.MONSTER, true, false, false, true, NenType.SPECIALIST,
             HunterRank.STAR_3, 40.0, 9.0, 0.34, 38);
 
-    // Los cinco de la curva D (docs/PROPUESTA-DIFICULTAD.md): solo salen sueltos, y cada uno sube de nivel a su ritmo (foe_growth.own). Van con el
-    // nombre de su papel: el de verdad y su historia los pone el autor. Lo que tres de ellos saben hacer y nadie más, en foe/Knack.
+    // Los cinco de la curva D (docs/PROPUESTA-DIFICULTAD.md): solo salen sueltos, y cada uno sube de nivel a su ritmo (foe_growth.own). El id es
+    // su papel, y el nombre, del autor (docs/NOMBRES.md): falta su historia. Lo que tres de ellos saben hacer y nadie más, en foe/Knack.
     public static final Supplier<EntityType<WorldNpcEntity>> DESPIERTA_CONTIGO = register(
             "despierta_contigo", MobCategory.MONSTER, true, false, false, false, null,
             HunterRank.HUNTER, 30.0, 5.5, 0.28, 10);

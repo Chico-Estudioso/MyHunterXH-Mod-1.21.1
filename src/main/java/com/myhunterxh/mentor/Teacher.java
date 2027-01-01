@@ -19,26 +19,26 @@ import net.minecraft.world.item.Items;
  * cada en el mundo y no se mueren. Su rango y su tipo están en {@link ModEntities#mentorDef}; sus técnicas, en {@link HatsuUmbrellas}.
  */
 public enum Teacher {
-    GON(Gate.OPEN, Trial.LESSONS, 1, LessonKind.GOLPES, Items.COOKED_COD),
-    KILLUA(Gate.OPEN, Trial.LESSONS, 1, LessonKind.PILLA, Items.COOKIE),
-    LEORIO(Gate.OPEN, Trial.LESSONS, 1, LessonKind.DESCARGA, Items.HONEY_BOTTLE),
-    KURAPIKA(Gate.OPEN, Trial.LESSONS, 1, LessonKind.POSTURAS, Items.CHAIN),
-    ILLUMI(Gate.OPEN, Trial.PAY, 1, LessonKind.AGUANTE, Items.PUFFERFISH),
-    PAIRO(Gate.OPEN, Trial.LESSONS, 1, LessonKind.SOMBRAS, Items.AMETHYST_SHARD),
+    GON(Gate.OPEN, Trial.ERRAND, 1, LessonKind.GOLPES, Items.COOKED_COD),
+    KILLUA(Gate.OPEN, Trial.ERRAND, 1, LessonKind.PILLA, Items.COOKIE),
+    LEORIO(Gate.OPEN, Trial.ERRAND, 1, LessonKind.DESCARGA, Items.HONEY_BOTTLE),
+    KURAPIKA(Gate.OPEN, Trial.ERRAND, 1, LessonKind.POSTURAS, Items.CHAIN),
+    ILLUMI(Gate.OPEN, Trial.ERRAND, 1, LessonKind.AGUANTE, Items.PUFFERFISH),
+    PAIRO(Gate.OPEN, Trial.ERRAND, 1, LessonKind.SOMBRAS, Items.AMETHYST_SHARD),
 
-    BISCUIT(Gate.OPEN, Trial.LESSONS, 2, LessonKind.AGUANTE, Items.EMERALD),
+    BISCUIT(Gate.OPEN, Trial.ERRAND, 1, LessonKind.AGUANTE, Items.EMERALD),
     HISOKA(Gate.OPEN, Trial.DUEL, 1, LessonKind.OCULTO, Items.SLIME_BALL),
     RAZOR(Gate.BOSS, Trial.BOSS, 1, LessonKind.AGUANTE, Items.SNOWBALL),
-    SHIZUKU(Gate.OPEN, Trial.LESSONS, 2, LessonKind.DESCARGA, Items.BOOK),
-    KORTOPI(Gate.OPEN, Trial.LESSONS, 2, LessonKind.SOMBRAS, Items.PAINTING),
+    SHIZUKU(Gate.OPEN, Trial.ERRAND, 1, LessonKind.DESCARGA, Items.BOOK),
+    KORTOPI(Gate.OPEN, Trial.ERRAND, 1, LessonKind.SOMBRAS, Items.PAINTING),
     POUF(Gate.BOSS, Trial.BOSS, 1, LessonKind.POSTURAS, Items.NOTE_BLOCK),
 
     UVOGIN(Gate.BOSS, Trial.BOSS, 1, LessonKind.GOLPES, Items.COOKED_BEEF),
     SILVA(Gate.CARD, Trial.DUEL, 1, LessonKind.PILLA, Items.BONE),
     MERUEM(Gate.BOSS, Trial.BOSS, 1, LessonKind.POSTURAS, Items.GOLDEN_CARROT),
     NEFERPITOU(Gate.BOSS, Trial.BOSS, 1, LessonKind.SOMBRAS, Items.SALMON),
-    MOREL(Gate.OPEN, Trial.LESSONS, 3, LessonKind.DESCARGA, Items.CAMPFIRE),
-    GING(Gate.ISLAND, Trial.DUEL, 1, LessonKind.SOMBRAS, Items.COMPASS);
+    MOREL(Gate.OPEN, Trial.ERRAND, 1, LessonKind.DESCARGA, Items.CAMPFIRE),
+    GING(Gate.ISLAND, Trial.ERRAND, 1, LessonKind.SOMBRAS, Items.COMPASS);
 
     /** Qué hace falta, además del rango de Cazador, para que te enseñe. */
     public enum Gate {
@@ -52,7 +52,11 @@ public enum Teacher {
     }
 
     /** Lo que pide antes de abrir su rama. */
-    public enum Trial { LESSONS, DUEL, PAY, BOSS }
+    public enum Trial {
+        LESSONS, DUEL, BOSS,
+        /** Un encargo suyo ({@link com.myhunterxh.mentor.meet.Errand}): hasta que no se haga, no da ni su número. */
+        ERRAND
+    }
 
     public final String id = name().toLowerCase(java.util.Locale.ROOT);
     public final Gate gate;
@@ -92,8 +96,8 @@ public enum Teacher {
         return switch (trial) {
             case LESSONS -> Component.translatable(times == 1 ? "mentor.myhunterxh.trial.lesson" : "mentor.myhunterxh.trial.lessons", times, lesson.label());
             case DUEL -> Component.translatable("mentor.myhunterxh.trial.duel");
-            case PAY -> Component.translatable("mentor.myhunterxh.trial.pay", String.format("%,d", Bonds.price()));
             case BOSS -> Component.translatable("mentor.myhunterxh.trial.boss");
+            case ERRAND -> Component.translatable("mentor.myhunterxh.trial.errand." + id);
         };
     }
     /** Dónde vive o cómo se le conoce. */

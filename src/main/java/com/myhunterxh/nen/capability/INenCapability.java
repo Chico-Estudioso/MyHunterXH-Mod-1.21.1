@@ -207,6 +207,9 @@ public interface INenCapability {
     /** Lo hecho con cada instructor: lecciones, y qué queda hoy. Las reglas, en {@code mentor/Bonds}. */
     com.myhunterxh.mentor.BondState bonds();
 
+    /** De qué instructores le han hablado, a quién va a ver y su encargo. */
+    com.myhunterxh.mentor.meet.MeetState meet();
+
     /** Contactos de jugadores del Teléfono (UUIDs en texto). Mutable. */
     Set<String> getPhoneContacts();
     void addPhoneContact(String uuid);
@@ -449,6 +452,9 @@ public interface INenCapability {
     /** Lo que guarda de los Hatsus que engañan, invocan o piden un precio. */
     com.myhunterxh.hatsu.trick.TrickState tricks();
 
+    /** Las letras de Nen que sabe, con su mejor nota. */
+    com.myhunterxh.letter.LetterState letters();
+
     /** Su túnica, sus pegatinas y lo que ha decidido no enseñar. */
     com.myhunterxh.robe.RobeState robe();
 
@@ -473,6 +479,10 @@ public interface INenCapability {
     /** Los gestos de agachado y clic derecho que ha apagado (bits de {@link com.myhunterxh.nen.QuickUse}). */
     int getQuickOff();
     void setQuickOff(int bits);
+
+    /** Las armas y los venenos que ya ha sabido usar (un bit cada uno: {@link com.myhunterxh.weapon.Arm} y detrás {@link com.myhunterxh.weapon.Venom}). */
+    int getArmsUsed();
+    void setArmsUsed(int bits);
 
     /** Lo que ha elegido que le salga de un Hatsu que sabe hacer varias cosas ({@link com.myhunterxh.hatsu.matter.Shape}), o vacío. */
     String getShape(String technique);

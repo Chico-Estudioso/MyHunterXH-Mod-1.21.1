@@ -1,6 +1,7 @@
 package com.myhunterxh.items;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.letter.Ink;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -32,6 +33,7 @@ public final class ConjuredCopy {
         // Sin durabilidad ni se gasta ni se puede juntar con otra en la mesa para sacar una de verdad.
         copy.remove(DataComponents.DAMAGE);
         copy.remove(DataComponents.MAX_DAMAGE);
+        Ink.wipe(copy); // el talismán se queda en la de verdad
         CustomData.update(DataComponents.CUSTOM_DATA, copy, tag -> tag.putLong(UNTIL, until));
         return copy;
     }

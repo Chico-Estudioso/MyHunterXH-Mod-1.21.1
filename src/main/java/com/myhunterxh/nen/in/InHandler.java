@@ -128,6 +128,12 @@ public final class InHandler {
         leaveDouble(p, cap);
     }
 
+    /** Lo escondido no es un Hatsu, sino una letra en el suelo: lo mismo, sobre lo que cueste ella. */
+    public static void spent(ServerPlayer p, INenCapability cap, float cost) {
+        cap.consumeAura(cost * NenConfig.COMMON.inCost.get().floatValue(), false);
+        rest(p, cap);
+    }
+
     private static void rest(ServerPlayer p, INenCapability cap) {
         cap.setHatsuCooldown(WINDOW, 0);
         cap.setHatsuCooldown(REST, NenConfig.COMMON.inRestTicks.get());

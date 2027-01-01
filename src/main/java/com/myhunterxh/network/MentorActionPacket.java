@@ -17,7 +17,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 /** Cliente -> servidor: lo que se le pide a un instructor que se tiene delante. */
 public record MentorActionPacket(int mentorId, Action action) implements CustomPacketPayload {
 
-    public enum Action { LESSON, DUEL, GIFT, PAY, OPEN }
+    public enum Action { LESSON, DUEL, GIFT, PAY, OPEN, ERRAND }
 
     public static final Type<MentorActionPacket> TYPE = new Type<>(MyHunterXH.id("mentor_action"));
 
@@ -39,12 +39,17 @@ public record MentorActionPacket(int mentorId, Action action) implements CustomP
         Teacher t = Teacher.of(mentor);
         INenCapability cap = NenCapabilityProvider.get(p);
         if (t == null || mentor.isBusy() || mentor.isBoss() || Bonds.refusal(p, cap, t) != null) return;
+        // A quien pide algo antes de enseñar no se le entrena sin conocerle: primero, lo suyo.
+        if (action.ordinal() <= Action.GIFT.ordinal() && t.trial == Teacher.Trial.ERRAND && !Bonds.knows(cap, t)) return;
         switch (action) {
             case LESSON -> Lessons.start(p, mentor, t);
             case DUEL -> mentor.startDuel(p);
             case GIFT -> Bonds.gift(p, cap, t, p.getMainHandItem());
             case PAY -> Bonds.pay(p, cap, t);
             case OPEN -> Learning.open(p, cap, t);
+            case ERRAND -> {
+                if (t.trial == Teacher.Trial.ERRAND) com.myhunterxh.mentor.meet.Meetings.go(p, t, mentor.blockPosition());
+            }
         }
     }
 

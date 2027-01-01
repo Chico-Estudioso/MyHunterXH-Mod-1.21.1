@@ -6,6 +6,7 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.client.aura.AuraRenderer;
 import com.myhunterxh.client.hatsu.Looks;
 import com.myhunterxh.client.render.hatsu.HatsuRenderer;
+import com.myhunterxh.client.render.hatsu.Lookalikes;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.hatsu.CastFocus;
 import com.myhunterxh.hatsu.HatsuTechnique;
@@ -249,23 +250,27 @@ public final class CastPoses {
             mc.getSoundManager().play(s.sound);
         }
         s.sound.feed(f.energy, ticks);
-        RandomSource rnd = mc.level.random;
         if (f.energy > 0.35F && entity.onGround() && ticks % 3 == 0 && !HatsuRenderer.isShowing(entity)) {
-            BlockState under = mc.level.getBlockState(entity.getOnPos());
-            if (!under.isAir()) {
-                int n = 1 + (int) (f.energy * 3);
-                for (int i = 0; i < n; i++) {
-                    double a = rnd.nextDouble() * Math.PI * 2, r = 0.5 + rnd.nextDouble() * 0.9;
-                    mc.level.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, under),
-                            entity.getX() + Math.cos(a) * r, entity.getY() + 0.1, entity.getZ() + Math.sin(a) * r,
-                            0.0, 0.12 + rnd.nextDouble() * 0.18 * f.energy, 0.0);
-                }
-            }
+            pebbles(mc, entity, f);
+            for (Lookalikes.Copy k : Lookalikes.of(entity)) pebbles(mc, k.body, f);
         }
         if (s.phase == Phase.CHARGE && !s.announcedFull && f.energy >= 1.0F) {
             s.announcedFull = true;
             mc.level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), SoundEvents.BEACON_POWER_SELECT,
                     SoundSource.PLAYERS, 0.45F, 1.9F, false);
+        }
+    }
+
+    private static void pebbles(Minecraft mc, Entity entity, Frame f) {
+        RandomSource rnd = mc.level.random;
+        BlockState under = mc.level.getBlockState(entity.getOnPos());
+        if (under.isAir()) return;
+        int n = 1 + (int) (f.energy * 3);
+        for (int i = 0; i < n; i++) {
+            double a = rnd.nextDouble() * Math.PI * 2, r = 0.5 + rnd.nextDouble() * 0.9;
+            mc.level.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, under),
+                    entity.getX() + Math.cos(a) * r, entity.getY() + 0.1, entity.getZ() + Math.sin(a) * r,
+                    0.0, 0.12 + rnd.nextDouble() * 0.18 * f.energy, 0.0);
         }
     }
 

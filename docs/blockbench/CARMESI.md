@@ -1,6 +1,6 @@
 # El Corazón Carmesí
 
-Aquí está cómo es cada uno del sindicato, qué gestos lleva y lo que falta para verlo en su capítulo. **Están hechos el [Corazón Escarlata](#corazón-escarlata), la [Arteria](#la-arteria-carmesí), [La Vena](#la-vena), [Polo el Carmesí](#polo-el-carmesí), [El Forzado](#el-forzado) y los [rasos](#los-rasos)**, que esperan el visto bueno del autor 🟨. **No están enganchados:** en el juego siguen llevando el cuerpo de persona de siempre, con su piel.
+Aquí está cómo es cada uno del sindicato, qué gestos lleva y cuándo los hace en su capítulo. Están hechos el [Corazón Escarlata](#corazón-escarlata), la [Arteria](#la-arteria-carmesí), [La Vena](#la-vena), [Polo el Carmesí](#polo-el-carmesí), [El Forzado](#el-forzado) y los [rasos](#los-rasos), con el visto bueno del autor (2027-01-01). **Los siete salen ya en el juego** 🔀 (#371): [cómo están enganchados](#cómo-están-enganchados). Nadie los ha jugado todavía.
 
 Son gente del mod, no de la serie. La regla es del [guion](../GUION-HISTORIA.md): **el núcleo es escarlata y los miembros, púrpura**. Nadie con nombre muere.
 
@@ -119,43 +119,31 @@ Y los comunes: `sit`, `stagger`, `greet` y `talk_*`.
 
 Son **gente sencilla**: cuerpo de jugador, unas 25 piezas y las animaciones de todos, con `idle`, `walk`, `attack` y `cast` nuevos. Cómo se hacen, en la [receta](RECETA.md).
 
-## Para engancharlos
+## Cómo están enganchados
 
-Cuando el autor los apruebe, en otro PR. **El Corazón:**
+Cada uno es **una línea en `entity/NpcBody`**, como [la gente sencilla](GENTE.md#para-engancharlos). Lo que solo sabe hacer un cuerpo está en `entity/NpcFeat`, con los tics que dura, y lo pide el combate con `perform`. Ahí está también cuánto tarda en caer. `BodyTests` mira que cada gesto esté en su modelo y dure lo apuntado.
 
-1. `carmesi_corazon` se dibuja con `carmesi_corazon_body` a 0,5, por lo que diga `Attributes.SCALE`.
-2. `HeartEncounter` avisa de tres cosas que hoy solo sabe él: `phase2`, si los nodos están abiertos o cerrados, y las raíces. Son gestos: ni un número cambia.
-3. Al vencerlo, `death` en vez de desaparecer, con la frase que ya dice.
-4. Con `visuals_3d` apagado, el cuerpo de persona de hoy.
-5. Fotos en `ClientCheck`: quieto, con los nodos abiertos, cerrados y las raíces.
+**No cambia ningún número ni ninguna frase:** solo se ve.
 
-**La Arteria:**
+| Quién | Cuándo lo hace | Dónde |
+|---|---|---|
+| **Corazón** | `phase2` al clavarse el talismán. `open` y `shut` cada vez que le cambian los nodos, y mientras dura, `idle_open`, `walk_open` y los de `shut`. `wind_roots` con el aviso de las raíces y `hit_roots` cuando brotan | `HeartEncounter` |
+| **Arteria** | `lights` dos tics después de salir, que es lo que tarda en llegar a la pantalla | `AuctionEncounter` |
+| **La Vena** | `charge` en los 25 tics de su aviso y `dash` al aparecer | `VeinDuel` |
+| **Polo** | `talk_left` con su primera frase, `broken` con cada máquina y `alone` con la última | `WorkshopEncounter` |
+| **El Forzado** | `burst` al soltarlo. El fuego que se le va al perder vida es dorado | `EmptyBodyEncounter` |
 
-1. `carmesi_arteria` se dibuja con `carmesi_arteria_body` a 0,5.
-2. En `AuctionEncounter`, `lights` cuando se apagan las luces: el chasquido va 12 tics después de empezar.
-3. Al vencerla, `death` mientras dice su última frase, en vez de desaparecer.
-4. Con `visuals_3d` apagado, el cuerpo de hoy. Fotos: quieta, el aro cerrado, el apagón y de rodillas.
+**Lo común a todos,** también a los Guardianes:
 
-**La Vena:**
+- `attack` al pegar de cerca. De lejos, `cast` empieza diez tics antes del disparo, para que salga de la mano.
+- **Caen a su manera** los cinco con nombre. Para el capítulo están vencidos en ese mismo tic, así que no retrasa nada de lo que se guarda. Después se quedan de rodillas lo que tarda su última frase, y se van. Ni se llevan golpes ni se guardan con el mundo. Está en `WorldNpcEntity`.
+- Un gesto de los grandes (`phase2`, `open`, `shut`, `lights`, `broken`, `alone`, `burst`) no lo corta un golpe corriente. Los avisos sí.
+- Con `visuals_3d` apagado, el cuerpo de hoy, que desaparece como siempre y conserva el fuego azul.
 
-1. `carmesi_vena` se dibuja con `carmesi_vena_body` a 0,5.
-2. En `VeinDuel`, `charge` al empezar el aviso (`DASH_WARNING`) y `dash` al aparecer. **Hoy puede andar y pegar mientras avisa:** si es así, el gesto se corta. Pararla sería cambiar el combate, y eso lo decide el autor.
-3. Al vencerla, `death` mientras habla, en vez de desaparecer.
-4. Con `visuals_3d` apagado, el cuerpo de hoy. Fotos: quieta, corriendo, a punto de salir, derrapando y sentada sin máscara.
+**Lo que no casa del todo:**
 
-**Polo el Carmesí:**
+- **La Vena no se para mientras avisa:** si anda, patina agachada; si pega, el gesto se corta. Pararla sería cambiar el combate. Lo decide el autor: [V1](../DECISIONES.md#5-sueltas).
+- El golpe de cerca quita vida en el tic 0 y el gesto llega en el 3, como en los doce de la serie.
+- **La Arteria suelta por el mundo** se puede registrar si la has marcado. Esa cae como todos y deja cuerpo.
 
-1. `carmesi_sangrador` se dibuja con `carmesi_sangrador_body` a 0,5.
-2. En `WorkshopEncounter`, `talk_left` con su primera frase; `broken` cada vez que se rompa una máquina, y `alone` con la última.
-3. Al vencerlo, `death` mientras habla, en vez de desaparecer.
-4. Con `visuals_3d` apagado, el cuerpo de hoy. Fotos: quieto, andando, con una máquina rota, sin ninguna y de rodillas con los tubos vacíos.
-
-**El Forzado:**
-
-1. `forzado` se dibuja con `forzado_body` a 0,5, en los tres sitios donde sale: El cuerpo vacío, La caravana y Los nodos.
-2. En `EmptyBodyEncounter`, `burst` al soltarlo (`freeze(forzado, false)`).
-3. Al acabarse, `death` en vez de desaparecer de golpe.
-4. El fuego que suelta al perder vida es azul (`SOUL_FIRE_FLAME`) y el suyo es dorado: con el cuerpo nuevo, `FLAME`.
-5. Con `visuals_3d` apagado, el cuerpo de hoy. Fotos: quieto, andando, reventando y de rodillas.
-
-**Los rasos:** `carmesi_purpura` y `carmesi_verdugo` se dibujan con su `_body` a 1,1. Con `visuals_3d` apagado, el cuerpo de hoy. Fotos: quietos, andando y atacando.
+**Fotos,** en la parte `bestias` de la CI: `carmesi-delante`, `carmesi-gestos-1` y `-2`, `carmesi-raices`, `carmesi-anda`, `carmesi-caen`, `carmesi-de-rodillas`, `carmesi-corazon-nodos`, `carmesi-sin-3d`, `gui-carmesi-retratos` y `gui-carmesi-enteros`. Los rasos, en `guardianes-*`.

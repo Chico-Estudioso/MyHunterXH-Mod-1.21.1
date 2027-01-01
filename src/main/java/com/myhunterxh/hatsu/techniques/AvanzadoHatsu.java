@@ -16,12 +16,14 @@ import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.hatsu.NenBeam;
 import com.myhunterxh.hatsu.NenControl;
 import com.myhunterxh.hatsu.NenFlavor;
+import com.myhunterxh.hunt.Wound;
 import com.myhunterxh.items.ConjuredCopy;
 import com.myhunterxh.items.NenImbuedItem;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.system.MobMinds;
 import com.myhunterxh.nen.technique.KoHandler;
+import com.myhunterxh.weapon.Arm;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -417,7 +419,7 @@ public final class AvanzadoHatsu {
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 ItemStack held = p.getMainHandItem();
                 if (held.is(ItemTags.PICKAXES)) return dig(p, held);
-                if (!held.is(ItemTags.SWORDS) && !held.is(ItemTags.AXES)) return fail(p, "weapon");
+                if (!held.is(ItemTags.SWORDS) && !held.is(ItemTags.AXES) && (Arm.of(held) == null || Arm.of(held).wound != Wound.BLADE)) return fail(p, "weapon");
                 LivingEntity t = Aim.target(p, 10.0);
                 if (t == null) return fail(p, "target");
                 ServerLevel level = p.serverLevel();

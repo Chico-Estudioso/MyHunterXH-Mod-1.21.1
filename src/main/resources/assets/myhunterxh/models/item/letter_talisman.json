@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "myhunterxh:item/letter_talisman"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "myhunterxh:letter": 1
+      },
+      "model": "myhunterxh:item/letter_talisman_slow"
+    },
+    {
+      "predicate": {
+        "myhunterxh:letter": 2
+      },
+      "model": "myhunterxh:item/letter_talisman_mark"
+    },
+    {
+      "predicate": {
+        "myhunterxh:letter": 3
+      },
+      "model": "myhunterxh:item/letter_talisman_cut"
+    }
+  ]
+}

@@ -58,6 +58,7 @@ public final class ModEntities {
                     () -> EntityType.Builder.of(com.myhunterxh.entity.SmokeSoldierEntity::new, MobCategory.MISC)
                             .sized(0.7F, 2.0F)
                             .clientTrackingRange(10)
+                            .updateInterval(2) // como un jugador: si no, al que le copia se le notaría en cómo anda
                             .build(entityKey("smoke_soldier")));
 
     /** Lo que alguien dibuja, pliega o llama con una flauta: pelea o hace recados por él y se deshace solo. No se guarda. */
@@ -74,6 +75,11 @@ public final class ModEntities {
     public static final Supplier<EntityType<com.myhunterxh.entity.CalamityEntity>> CALAMITY = ENTITIES.register("calamity",
             () -> EntityType.Builder.<com.myhunterxh.entity.CalamityEntity>of(com.myhunterxh.entity.CalamityEntity::new, MobCategory.MISC).sized(0.1F, 0.1F).fireImmune().noSave().noSummon()
                     .clientTrackingRange(10).updateInterval(20).build(entityKey("calamity")));
+
+    /** La raíz de Kolumflower. Solo se ve, no se guarda y se recoge sola: la saca {@code giant/KolumflowerFight}. */
+    public static final Supplier<EntityType<com.myhunterxh.giant.RootEntity>> KOLUMFLOWER_ROOT = ENTITIES.register(com.myhunterxh.giant.RootEntity.ID,
+            () -> EntityType.Builder.<com.myhunterxh.giant.RootEntity>of(com.myhunterxh.giant.RootEntity::new, MobCategory.MISC).sized(0.1F, 0.1F).fireImmune().noSave().noSummon()
+                    .clientTrackingRange(10).updateInterval(20).build(entityKey(com.myhunterxh.giant.RootEntity.ID)));
 
     /** Alguien del clan de un jugador. No se guarda: lo pone {@code company.Townsfolk} cuando hay quien lo vea. */
     public static final Supplier<EntityType<com.myhunterxh.entity.ClanMemberEntity>> CLAN_MEMBER =
