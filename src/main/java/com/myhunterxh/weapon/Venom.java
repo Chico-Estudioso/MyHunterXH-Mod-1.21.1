@@ -88,8 +88,8 @@ public enum Venom {
 
     public Component label() { return Component.translatable("venom.myhunterxh." + id); }
 
-    /** El suyo, detrás de los de las armas. */
-    int bit() { return Arm.values().length + ordinal(); }
+    /** El suyo. Las armas tienen los dieciséis primeros. */
+    int bit() { return 16 + ordinal(); }
 
     /** ¿Se lo ha metido ya a alguien? */
     public boolean isUsed(INenCapability cap) { return (cap.getArmsUsed() & 1 << bit()) != 0; }

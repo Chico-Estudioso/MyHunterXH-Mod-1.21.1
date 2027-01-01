@@ -32,6 +32,13 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.155.0] — 2027-01-01 — Cuatro armas y cinco venenos (#NUEVO2)
+
+- **Guadaña, katana, cadena con peso y abanico de guerra.** Se fabrican con cristal de Nen refinado. Ninguna pega más que una espada de diamante: lo suyo lo hacen con el Shu puesto.
+- **La guadaña** deja sangrando, y es la única que vale para el Ritual de sangre. **La katana** para un golpe si levantas la guardia a tiempo, y tu siguiente corte sale volando. **La cadena** engancha y trae, o le quita a alguien lo que lleva en la mano. **El abanico** frena tu caída, devuelve lo que te tiran y aparta a los de delante.
+- **Cinco venenos** que se destilan en la Mesa de Alquimia y se untan en cualquier arma: espeso, de tinta, de silencio, de sanguijuela y lento. Ninguno hace daño: frenan, ciegan, cortan el Nen o se llevan el aura.
+- **Dos misiones nuevas,** para saber qué falta por probar.
+
 ## [0.154.0] — 2027-01-01 — Las seis formas de raza, con su cuerpo (#NUEVO)
 
 Fuera los animales de Minecraft prestados. [Cómo es cada una](docs/blockbench/FORMAS.md).

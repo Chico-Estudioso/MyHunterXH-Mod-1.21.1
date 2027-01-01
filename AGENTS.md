@@ -252,6 +252,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     El primero es siempre de tu tipo y está cerca. Mirar las líneas `ENCARGO` y las fotos `encargo-*` y `gui-encargo-*` de la CI. Para probar: `/hxh instructor <quién>` y `/hxh instructor deuda`.
 87. **Clones** (`hatsu/trick/Clones`, [`docs/DISENO-BLOQUE-GRANDE.md`](docs/DISENO-BLOQUE-GRANDE.md#4--los-clones)): no tienen dibujo propio; `client/render/hatsu/Lookalikes` dibuja otra vez a su dueño. Algo nuevo que se pinte alrededor de un jugador se repite en `Lookalikes.of(p)`, o se sabrá cuál es. Un Hatsu que puedan lanzar todos lleva
     `.shared()` en su ficha: se carga y sale de quien lo lanza hacia donde mira. **Entre todos no pegan por cuatro** (`trickClonePower`). Lo que salga de un clon lleva su número en `HatsuLook.from`. Mirar las líneas `CLONES` y las fotos `clones-*` y `red-clones*` de la CI.
+88. **Armas y venenos** (`weapon/`, [`docs/DISENO-BLOQUE-GRANDE.md`](docs/DISENO-BLOQUE-GRANDE.md#cómo-han-quedado-las-armas-y-los-venenos)): un arma es una línea en `Arm` y su clase con lo que hace; un veneno, una línea en `Venom` ([cómo](docs/AMPLIAR-EL-MOD.md#8-un-arma-o-un-veneno)). Lo suyo lo hacen solo con el Shu puesto: se pregunta con `Arm.awake`.
+    **Ninguna pega más por segundo que una espada de diamante** (`ArmTests.noneHitsHarder`), **ningún veneno hace daño**, y el Ko no lleva ni lo uno ni lo otro. Lo que no sea un golpe de cerca va en `asHatsu`, o gastaría el Ko. Lo que se le quita a alguien vuelve siempre: `Disarm`. Mirar las líneas `ARMA` y `VENENO` y las fotos `armas-*` de la CI.
 
 ## Estado del proyecto (traspaso de sesión)
 

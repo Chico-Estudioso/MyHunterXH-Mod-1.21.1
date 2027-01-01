@@ -202,6 +202,40 @@ Rehacen el Doble Falso y el Clon de Humo. 🟨 El daño se reparte entre los que
 
 **Los venenos** van por tipos, para añadir uno con una línea: frena, ciega, corta el Nen, gasta el aura y el lento, que es el peor. 🟦 Se hacen en la Mesa de Alquimia, y el arma se impregna.
 
+### Cómo han quedado las armas y los venenos
+
+**Hechos** (#NUEVO2), a falta de jugarlos. Los números, 🟨:
+
+![Las cuatro armas y los cinco frascos](img/armas-y-venenos.png)
+
+*Los dibujos del inventario. En la mano son planos hasta que tengan su modelo de Blockbench.*
+
+| Arma | Golpe | Con el Shu puesto |
+|---|---|---|
+| **Guadaña de guerra** | 10, casi uno por segundo. Un golpe entero siega también a los de al lado | Cada corte entero sangra un 30 % más en 4 segundos. Se suman tres cortes, como mucho |
+| **Katana** | 6, casi dos por segundo | Clic derecho, en guardia. Si la has levantado menos de medio segundo antes del golpe, no te entra. Tu siguiente corte llega a doce bloques y da a todos los que estén en fila |
+| **Cadena con peso** | 6, un bloque y medio más lejos | Clic derecho, engancha al primero a once bloques y lo trae. A quien pesa mucho, y a un jefe, te lleva a ti. Agachado, le quita lo de la mano 6 segundos |
+| **Abanico de guerra** | 5 | Mantenido, frena tu caída y, recién abierto, devuelve lo que te tiren. Al soltar, una ráfaga aparta a los de delante |
+
+- **Ninguna pega más que una espada de diamante,** ni contando lo que sangra. Para pegar fuerte está el puño con el Ko, y un Ko dado con un arma ni sangra más ni envenena.
+- **Lo que no es un golpe de cerca** (el corte que vuela, el enganche, la ráfaga) no gasta el Ko.
+- **Lo que se le quita a alguien vuelve.** A un enemigo, a los 6 segundos o al morir; a otra persona se le guarda en su mochila. A un jefe o a un instructor no se le quita nada.
+- **Un golpe de un jefe** parado con la katana entra al 40 %.
+- **El Ritual de sangre** pide ahora la guadaña. Antes valía cualquier espada o hacha.
+
+| Veneno | Qué hace | Se destila con dos ojos de araña, un frasco y |
+|---|---|---|
+| **Espeso** | Frena 4 segundos | Una bola de slime |
+| **De tinta** | Ciega 3 segundos | Un saco de tinta |
+| **De silencio** | Corta el Nen 3 segundos | Un fragmento de eco |
+| **De sanguijuela** | Cada golpe le quita un 6 % de su aura máxima | Un ojo de araña fermentado |
+| **Lento** | Nada en 10 segundos. Después, los otros cuatro a la vez y el doble de tiempo | Una patata venenosa |
+
+- **Ninguno hace daño.** 🟨 Cambian la pelea, no lo que pegas.
+- **Un frasco dura ocho golpes enteros,** y vale para cualquier arma, no solo para estas.
+- **A quien no tiene sangre, y a los muertos vivientes, no les entra,** ni se gasta. A un jefe le entra poco y no se le corta el Nen. A los Zoldyck, la mitad: han crecido tomándolo.
+- **Uno nuevo es una línea** en `Venom`: cómo se hace, en [`AMPLIAR-EL-MOD.md`](AMPLIAR-EL-MOD.md#8-un-arma-o-un-veneno).
+
 ## 6 · Emperor Time
 
 🟦 El Sharingan y el Mangekyo son los **Ojos Escarlata despiertos**, y son lo único **SSS** del mod.

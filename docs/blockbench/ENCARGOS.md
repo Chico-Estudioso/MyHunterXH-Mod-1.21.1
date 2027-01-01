@@ -153,6 +153,21 @@ Haz el modelo en la mano del Arma con voluntad (willful_blade), con docs/blockbe
 - Enséñame la lámina antes de darla por buena. Para verla: /give @s myhunterxh:willful_blade.
 ```
 
+## Las cuatro armas
+
+Ya se pueden fabricar y usar. En la mano salen planas, con su dibujo del inventario.
+
+![Las cuatro armas y los cinco frascos](../img/armas-y-venenos.png)
+
+```
+Haz el modelo en la mano de las cuatro armas: war_scythe, katana, weighted_chain y war_fan, con docs/blockbench/RECETA-OBJETOS.md. El dibujo del inventario no cambia, y cada modelo tiene que reconocerse como el suyo.
+- war_scythe: guadaña de guerra, más alta que quien la lleva. Hoja curva de acero oscuro con una piedra roja donde se une al mango, y mango envuelto en tela roja. Se coge por la mitad del mango.
+- katana: hoja fina y algo curva, guarda redonda dorada y empuñadura trenzada en blanco y negro con remate dorado. En guardia va cruzada delante de la cara: esa postura la pone el código (client/weapon/ArmGrip), así que enséñamela también ahí.
+- weighted_chain: un mango corto de madera, unos eslabones enrollados que cuelgan y el peso de hierro al final. El resto de la cadena, cuando se lanza, lo dibuja el código.
+- war_fan: abanico de varillas de hierro y papel claro con un sol rojo. Hace falta abierto. Mide como medio brazo.
+- Los frascos de veneno no llevan modelo.
+```
+
 ## Personajes sencillos, desde una imagen
 
 **Decidido por el autor el 2027-01-01.** De algunos personajes no hace skin: pasa una imagen de cómo tiene que ser, y la sesión de Blockbench saca el modelo y la textura. Con el cuerpo de los doce de la serie, **no con el de los jefes**. Quiénes son y cuáles faltan, en [`PERSONAJES-PENDIENTES.md`](../PERSONAJES-PENDIENTES.md).

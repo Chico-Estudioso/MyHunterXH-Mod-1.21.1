@@ -15,9 +15,9 @@ import org.jetbrains.annotations.Nullable;
  */
 public enum Arm {
     /** Lenta y larga: cada corte deja sangrando a todo el que pille. */
-    GUADANA("war_scythe", 10, 0.9, 1, 900, Wound.BLADE, 0x9C2A3A),
+    GUADANA("war_scythe", 10, 0.85, 1, 900, Wound.BLADE, 0x9C2A3A),
     /** Rápida. Quien para un golpe a tiempo suelta el siguiente corte a distancia. */
-    KATANA("katana", 6, 1.9, 0, 700, Wound.BLADE, 0xD8E4F4),
+    KATANA("katana", 6, 1.8, 0, 700, Wound.BLADE, 0xD8E4F4),
     /** Engancha de lejos y trae; agachado, le quita a uno lo que lleve en la mano. */
     CADENA("weighted_chain", 6, 1.2, 1.5, 800, Wound.BLUNT, 0xA8B0C4),
     /** Aparta a varios, devuelve lo que le tiran y, abierto, frena la caída. */

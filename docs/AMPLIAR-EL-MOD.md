@@ -9,6 +9,7 @@ Qué se toca para añadir algo a este mod, en qué orden y quién avisa si te de
 | Un gesto del jugador | [`Gesto.py`](../art_templates/plantillas/Gesto.py) | [3](#3-un-gesto) |
 | Una carta | Una línea y un método | [4](#4-una-carta) |
 | Un sonido | Una línea y una función | [5](#5-un-sonido) |
+| Un arma o un veneno | Una línea y lo que hace | [8](#8-un-arma-o-un-veneno) |
 | Un enemigo corriente, o cambiarle los números | Las cuentas de [`curva.py`](../art_templates/balance/curva.py) | [6](#6-la-dificultad-de-los-enemigos) |
 | Lo que pide un instructor | [`GonErrand`](../src/main/java/com/myhunterxh/mentor/meet/GonErrand.java) | [7](#7-el-encargo-de-un-instructor) |
 
@@ -367,6 +368,24 @@ que no tiene sitio.
 **Quien conserva su prueba de siempre** (lecciones, duelo, jefe) no necesita clase: con el edificio en `Places` y quién habla de él en `Tells` ya se le puede ir a ver. Si solo cambia dónde está, hereda de `Passing`, como `Ruin`.
 
 **Para verlo:** `/hxh instructor <id>` lo pone a unos pasos. **Una frase que cuente algo de alguien** es historia, y espera al autor.
+
+## 8. Un arma o un veneno
+
+Las reglas: **ninguna pega más por segundo que una espada de diamante**, lo suyo solo lo hace con el Shu puesto, y **un veneno nunca hace daño**. Si no, `ArmTests` falla.
+
+| | Un arma | Un veneno |
+|---|---|---|
+| **1** | Una línea en `weapon/Arm`: id, daño, golpes por segundo, alcance, usos, herida y color | Una línea en `weapon/Venom`: id, color, lo que tarda en poder volver a entrar y con qué se destila |
+| **2** | Su clase con lo que hace (copia `Fan`, si se mantiene, o `Hook`, si se lanza) y su rama en `ArmItem` | Al final de esa misma línea, lo que hace al entrar |
+| **3** | Sus números, en la sección `arms` de `NenConfig` | Los suyos, en `venoms` |
+| **4** | Receta en `data/myhunterxh/recipe/`, su id en la etiqueta `myhunterxh:arms` y en `Origins.CRAFTED` | Nada: la receta de la Mesa de Alquimia sale sola |
+| **5** | Dibujo en `art_templates/items/generar.py` y su modelo en `models/item/` | Igual |
+| **6** | Textos en los dos idiomas: `item.myhunterxh.<id>`, su `.desc` y `arm.myhunterxh.<id>` | `item.myhunterxh.venom_<id>`, `venom.myhunterxh.<id>` y su `.desc` |
+| **7** | Su prueba en `ArmTests` y su escena en `client/dev/ArmCheck` | Sale solo en `ArmTests.everyVenomBites`: dile ahí qué se le tiene que notar |
+
+- **Los nuevos van al final de la lista.** Lo que ya ha probado cada cual se guarda por su número.
+- **Lo que no sea un golpe de cerca** se hace con `ArmEvents.graze`, que no gasta el Ko, y a quien se le puede hacer algo lo dice `Tricks.mayTouch`.
+- **La lámina para un documento:** `python3 art_templates/items/iconos.py docs/img/x.png <ids>`.
 
 ---
 

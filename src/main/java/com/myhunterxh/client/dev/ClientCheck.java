@@ -542,6 +542,7 @@ public final class ClientCheck {
         if (does("bestias")) CarmesiCheck.plan(mc);
         if (does("bestias")) for (Pair pair : Pair.values()) if (BeastForm.of(pair) != null) beast(mc, pair);
         if (does("bestias")) BossBodyCheck.plan(mc);
+        if (does("bestias")) ArmCheck.plan(mc);
         if (does("calamidades")) LairCheck.plan(mc);
         if (does("guaridas")) {
             auras(mc);
@@ -1551,7 +1552,7 @@ public final class ClientCheck {
     }
 
     /** Alguien quieto, de cara al jugador, con el aura encendida. */
-    private static Mob lit(ServerPlayer p, EntityType<? extends Mob> type, double dx, double dz, NenTechnique t) {
+    static Mob lit(ServerPlayer p, EntityType<? extends Mob> type, double dx, double dz, NenTechnique t) {
         Mob e = type.create(p.serverLevel());
         e.moveTo(p.getX() + dx, p.getY(), p.getZ() + dz, 180, 0);
         e.setYHeadRot(180);
@@ -1984,6 +1985,7 @@ public final class ClientCheck {
         screen(mc, "alquimia-preparados", () -> new AlchemyTableScreen().at(Prep.PAN.id));
         screen(mc, "alquimia-vendas", () -> new AlchemyTableScreen().at(Prep.VENDA_TRANSMUTADOR.id));
         screen(mc, "alquimia-cebo", () -> new AlchemyTableScreen().at("beast_bait"));
+        screen(mc, "alquimia-venenos", () -> new AlchemyTableScreen().at("venom_slow"));
         then(1, () -> inside(mc));
         then(20, () -> photo(mc, "hud-preparado"));
         screen(mc, "paraguas", UmbrellaTreeScreen::new);

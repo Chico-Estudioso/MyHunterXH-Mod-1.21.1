@@ -1287,6 +1287,21 @@ Lanzar con los tres de humo cuesta 2,5 veces el Hatsu y quita 1,3 veces lo que t
 
 `CloneTests` lo comprueba con la Bola de Nen: falla si los cuatro quitan el doble que uno, o si no cuesta lo que dice. Lo medido sale en la línea `CLONES` de la CI.
 
+## 43. Armas y venenos (`weapon/`, secciones `arms` y `venoms` de `NenConfig`)
+
+La regla es del autor: el puño sigue siendo lo que mejor pelea. Por eso el techo de las armas es una espada de diamante sin encantar, 11,2 de daño por segundo:
+
+| Arma | Golpe | Por segundo | Con lo suyo |
+|---|---|---|---|
+| Guadaña | 10 | 8,5 | 11,1 con lo que sangra |
+| Katana | 6 | 10,8 | El corte que vuela pega 1,5 golpes, uno por cada golpe parado |
+| Cadena | 6 | 7,2 | El enganche, 3, cada 4 segundos |
+| Abanico | 5 | 8,5 | La ráfaga, 3, cada 2,5 segundos |
+
+Salen de multiplicar, no de una pelea. `ArmTests.noneHitsHarder` falla si una pasa de la espada de diamante, y deja una línea `ARMA` por cada una. El Ko no suma lo que sangra ni mete veneno. Se pueden encantar, como cualquier arma.
+
+Los venenos no hacen daño. El que más puede pesar es el de silencio, 3 segundos sin Nen cada varios golpes: a un jefe no se lo corta. El lento trae los otros cuatro con el doble de tiempo, pero 10 segundos tarde. **Sin medir:** cuánto acorta una pelea cada uno.
+
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).
 - Afinar vida de Meruem: con su perfil ronda 1160 a nivel 39 (la nota anterior de ~245 no contaba el perfil).
