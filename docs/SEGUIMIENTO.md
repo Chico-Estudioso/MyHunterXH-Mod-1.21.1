@@ -1316,7 +1316,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Siete papeles, no veinte enemigos:** la cara va por rango y el papel dice cómo pelea. Cada uno hace una sola cosa, avisa antes y tiene su manera de ganarle. Ninguno pega más que el de siempre de su nivel. [Quién es quién](DISENO-FURTIVOS.md#quién-es-quién).
 - **Salen** sueltos por bosques, taigas, sabanas y selvas, acampados y, a veces, en el puente. Sus campamentos tienen un animal enjaulado que se puede soltar o no.
 - **Sin historia:** solo van con el nombre de su papel. Lo que falta por saber, en [FU1 a FU3](DECISIONES.md#9-los-cazadores-furtivos). Lo que he decidido yo, 🟨, en su documento.
-- **Visto de paso:** el Zetsu no esconde de los enemigos corrientes del mod que andan sueltos, solo de los de Minecraft. Los furtivos sí te pierden. Con los demás no he tocado nada.
+- **Visto de paso:** el Zetsu no esconde de casi ningún enemigo corriente del mod que ande suelto: quien lo lleva mira solo a los monstruos de Minecraft. Los furtivos sí te pierden. Con los demás no he tocado nada.
 - **Falta:** mirar las líneas `FURTIVO`, `ENEMIGO`, `SUELTO`, `ESCUADRON` y `LUGAR` y las fotos `gente-furtivos*`, `campamento-furtivos-*` y `furtivo-*` de la CI, y jugarlo (T658 a T661). Las costumbres de [los rivales que piensan](DISENO-RIVALES.md) se las pone quien lleva esa parte.
 
 ### 2027-01-01 — Las skins del autor, repasadas (#NUEVO)
