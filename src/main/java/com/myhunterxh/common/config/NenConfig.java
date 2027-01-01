@@ -621,6 +621,21 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue rowGoldSeconds;
     public final ModConfigSpec.IntValue rowSilverSeconds;
 
+    // Lo que pesa cada cosa en un combate
+    public final ModConfigSpec.IntValue weightFrom;
+    public final ModConfigSpec.IntValue weightFull;
+    public final ModConfigSpec.DoubleValue weightArm;
+    public final ModConfigSpec.DoubleValue weightShu;
+    public final ModConfigSpec.DoubleValue weightFist;
+    public final ModConfigSpec.DoubleValue weightFistBase;
+    public final ModConfigSpec.DoubleValue weightFistLevel;
+    public final ModConfigSpec.DoubleValue weightAura;
+    public final ModConfigSpec.DoubleValue weightAuraRen;
+    public final ModConfigSpec.DoubleValue weightAuraArm;
+    public final ModConfigSpec.IntValue weightAuraTicks;
+    public final ModConfigSpec.DoubleValue weightCardFists;
+    public final ModConfigSpec.DoubleValue weightCardHatsu;
+
     // --- Tu clan ---
     public final ModConfigSpec.IntValue clanRebirths;
     public final ModConfigSpec.IntValue huntmasterDay;
@@ -2954,6 +2969,23 @@ public final class NenConfig {
         rowGoldSeconds = b.comment("Segundos para el oro.").defineInRange("gold_seconds", 480, 1, 100000);
         rowSilverSeconds = b.comment("Segundos para la plata.").defineInRange("silver_seconds", 720, 1, 100000);
         b.pop();
+        b.pop();
+
+        b.comment("Lo que pesa cada cosa contra quien domina el Nen: primero los Hatsus, despues el puno con aura y al final las armas. Contra quien no lo usa no cambia nada")
+                .push("weight");
+        weightFrom = b.comment("Nivel de Nen hasta el que las armas y los punos hacen lo de siempre.").defineInRange("from_level", 12, 0, 100);
+        weightFull = b.comment("Nivel desde el que se nota entero.").defineInRange("full_level", 30, 1, 100);
+        weightArm = b.comment("Parte del dano que le hace un arma sin Shu.").defineInRange("arm", 0.28, 0.0, 10.0);
+        weightShu = b.comment("Parte del dano que le hace un arma con Shu.").defineInRange("arm_shu", 0.33, 0.0, 10.0);
+        weightFist = b.comment("Parte del dano que le hace un puno con aura.").defineInRange("fist", 0.42, 0.0, 10.0);
+        weightFistBase = b.comment("Dano que suma el aura a un punetazo en Ten, Ryu o Ren, con la mano vacia.").defineInRange("fist_base", 3.75, 0.0, 1000.0);
+        weightFistLevel = b.comment("Y lo que suma ademas por cada nivel.").defineInRange("fist_per_level", 0.025, 0.0, 100.0);
+        weightAura = b.comment("Aura que devuelve un punetazo entero que llega, en Ten o en Ryu.").defineInRange("aura_back", 4.0, 0.0, 1000.0);
+        weightAuraRen = b.comment("Parte de eso que devuelve en Ren: con 0.5 compensa lo que gasta, y no mas.").defineInRange("aura_back_ren", 0.5, 0.0, 10.0);
+        weightAuraArm = b.comment("Parte de eso que devuelve con un arma en la mano, o en Ken.").defineInRange("aura_back_arm", 0.33, 0.0, 10.0);
+        weightAuraTicks = b.comment("Ticks entre dos golpes que devuelven aura.").defineInRange("aura_back_ticks", 10, 1, 1200);
+        weightCardFists = b.comment("Punetazos por segundo que supone la comparacion de la Tarjeta.").defineInRange("card_fists_per_second", 1.9, 0.0, 20.0);
+        weightCardHatsu = b.comment("Dano que supone la comparacion por cada punto de aura gastado en Hatsus.").defineInRange("card_damage_per_aura", 0.5, 0.0, 100.0);
         b.pop();
 
         b.comment("Efectos 3D (GeckoLib) — opcionales. Con false solo se ven las particulas vanilla (modo purista).")

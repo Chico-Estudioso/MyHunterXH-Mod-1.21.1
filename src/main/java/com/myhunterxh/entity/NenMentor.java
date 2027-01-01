@@ -394,8 +394,14 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
         applyStats(scaleWith == null ? 0 : NenCapabilityProvider.get(scaleWith).getHunterLevel(), hostile);
     }
 
+    /** El nivel para el que ha medido sus fuerzas: el de quien pelea contra él, o 0 si aún no ha peleado con nadie. */
+    private int foughtLevel;
+
+    public int foughtLevel() { return foughtLevel; }
+
     private void applyStats(int playerLevel, boolean hostile) {
         rankStatsApplied = true;
+        foughtLevel = playerLevel;
         ModEntities.CombatProfile prof = hostile ? getCombatProfile() : ModEntities.CombatProfile.DEFAULT;
         hatsuIntervalMult = prof.hatsuIntervalMult();
 

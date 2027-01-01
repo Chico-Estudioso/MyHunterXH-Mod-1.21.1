@@ -10,6 +10,7 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 
 /**
  * <b>Bonus pasivo de combate por ser usuario de Nen.</b> Por fin "ser Cazador con Nen" te hace más
@@ -20,6 +21,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
  * <ul>
  *   <li><b>Vida máxima</b>: depende SOLO del tier (estable, no oscila con el aura).</li>
  *   <li><b>Daño, armadura, dureza y resistencia a empuje</b>: escalan con tier × fracción de aura.</li>
+ *   <li><b>Puño</b>: con la mano vacía y en Ten, Ryu o Ren, lo que diga {@link Weight#fist}.</li>
  * </ul>
  *
  * <p>Se actualiza por tick (servidor) con modificadores de id estable; solo re-aplica cuando el valor
@@ -34,6 +36,8 @@ public final class NenAttributes {
     private static final ResourceLocation ARMOR_ID = MyHunterXH.id("nen_passive_armor");
     private static final ResourceLocation TOUGH_ID = MyHunterXH.id("nen_passive_toughness");
     private static final ResourceLocation KB_ID = MyHunterXH.id("nen_passive_knockback");
+    /** Lo que suma el aura al puñetazo de quien juega. */
+    private static final ResourceLocation FIST_ID = MyHunterXH.id("nen_fist");
 
     /** Recalcula y aplica el bonus pasivo (o lo quita si no hay Nen). Barato si nada cambia. */
     public static void update(LivingEntity entity, INenCapability cap) {
@@ -53,12 +57,23 @@ public final class NenAttributes {
         set(entity, Attributes.ARMOR, ARMOR_ID, tier * 1.5 * scale);
         set(entity, Attributes.ARMOR_TOUGHNESS, TOUGH_ID, tier * 1.0 * scale);
         set(entity, Attributes.KNOCKBACK_RESISTANCE, KB_ID, tier * 0.05 * scale);
+        // El puño: con la mano vacía y una postura que lleve aura al golpe.
+        if (entity instanceof Player p && p.getMainHandItem().isEmpty() && Weight.hasAuraInFists(cap)) set(entity, Attributes.ATTACK_DAMAGE, FIST_ID, Weight.fist(cap.getHunterLevel()));
+        else remove(entity, Attributes.ATTACK_DAMAGE, FIST_ID);
+    }
+
+    /** Lo que le está sumando ahora mismo el aura a sus puños: nada si lleva algo en la mano. */
+    static double fistNow(LivingEntity entity) {
+        AttributeInstance hits = entity.getAttribute(Attributes.ATTACK_DAMAGE);
+        AttributeModifier fist = hits == null ? null : hits.getModifier(FIST_ID);
+        return fist == null ? 0 : fist.amount();
     }
 
     /** Quita todos los modificadores pasivos del Nen (logout, pérdida de Nen). */
     public static void clear(LivingEntity entity) {
         remove(entity, Attributes.MAX_HEALTH, HP_ID);
         remove(entity, Attributes.ATTACK_DAMAGE, DMG_ID);
+        remove(entity, Attributes.ATTACK_DAMAGE, FIST_ID);
         remove(entity, Attributes.ARMOR, ARMOR_ID);
         remove(entity, Attributes.ARMOR_TOUGHNESS, TOUGH_ID);
         remove(entity, Attributes.KNOCKBACK_RESISTANCE, KB_ID);
