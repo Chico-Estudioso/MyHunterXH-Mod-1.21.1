@@ -848,11 +848,12 @@ public final class NenConfig {
 
     // --- Los Hatsus que enganan, invocan o piden un precio, y el Arma con voluntad ---
     public final ModConfigSpec.IntValue trickInkTicks, trickInkFlight, trickPaperSenses, trickMirageTicks, trickFluteTicks, trickHostTicks,
+            trickCloneTicks, trickCloneSwap, trickCloneKnows, trickCloneBlind,
             trickRiteSample, trickRiteTicks, trickHeartLevel, trickHeartHook, trickHeartWait, trickBladeFood, trickBladeHunger;
     public final ModConfigSpec.DoubleValue pulseBonus, threadReach, threadHeal, threadLife, lordReach, lordBurst;
     public final ModConfigSpec.IntValue pulseTicks, pulseEvery, pulseMargin, threadTicks, threadSpent, lordTicks, lordMark;
     public final ModConfigSpec.DoubleValue trickInkTiger, trickInkSense, trickInkSketch, trickPaperBurst, trickPaperVenom, trickPaperEar,
-            trickMirageRadius, trickFluteSpecial, trickFluteBite, trickFluteHealth, trickFluteHealthLevel, trickHostShare, trickHostPrice,
+            trickMirageRadius, trickCloneHealth, trickCloneHealthLevel, trickCloneAura, trickClonePower, trickFluteSpecial, trickFluteBite, trickFluteHealth, trickFluteHealthLevel, trickHostShare, trickHostPrice,
             trickRiteCut, trickRitePower, trickRiteMost, trickRiteBoss, trickHeartLife, trickBladeBite, trickBladeDrain, trickBladeShare;
 
     // --- Talismanes de Nen (bonus por tipo, escalado por afinidad) ---
@@ -1440,6 +1441,14 @@ public final class NenConfig {
         trickPaperEar = b.comment("Papel: a cuantos bloques oye el que escucha").defineInRange("paper_ear", 12.0, 1.0, 64.0);
         trickMirageTicks = b.comment("Espejismos: ticks que dura un engano si nadie lo rompe").defineInRange("mirage_ticks", 100, 1, 72000);
         trickMirageRadius = b.comment("Espejismos: radio del suelo que no es").defineInRange("mirage_radius", 4.0, 1.0, 16.0);
+        trickCloneTicks = b.comment("Clones: ticks que duran el Doble Falso y los del Clon de Humo").defineInRange("clone_ticks", 240, 20, 72000);
+        trickCloneSwap = b.comment("Clones: ticks entre un cambio de sitio y el siguiente").defineInRange("clone_swap_ticks", 30, 0, 72000);
+        trickCloneKnows = b.comment("Clones: ticks que sabe cual eres quien te da a ti").defineInRange("clone_knows_ticks", 120, 0, 72000);
+        trickCloneBlind = b.comment("Clones: ticks que ciega el humo a quien rompe uno de cerca").defineInRange("clone_blind_ticks", 40, 0, 72000);
+        trickCloneHealth = b.comment("Clones: vida del Doble Falso a nivel 0. Los de humo caen de un golpe").defineInRange("clone_health", 12.0, 1.0, 10000.0);
+        trickCloneHealthLevel = b.comment("Clones: vida del Doble Falso por nivel").defineInRange("clone_health_per_level", 0.4, 0.0, 100.0);
+        trickCloneAura = b.comment("Clones: aura de mas por cada clon que lanza contigo, en partes de lo que cuesta ese Hatsu").defineInRange("clone_aura", 0.5, 0.0, 10.0);
+        trickClonePower = b.comment("Clones: lo que pega el Hatsu entre todos los que lo lanzan, en partes de lo que pega uno solo").defineInRange("clone_power", 1.3, 0.1, 10.0);
         trickFluteTicks = b.comment("Flauta: ticks que aguantan las tres bestias").defineInRange("flute_ticks", 600, 20, 72000);
         trickFluteSpecial = b.comment("Flauta: dano de cada golpe de una bestia que llevas tocando quieto").defineInRange("flute_special", 3.0, 0.0, 1000.0);
         trickFluteBite = b.comment("Flauta: dano de cada mordisco cuando van a su aire").defineInRange("flute_bite", 0.3, 0.0, 1000.0);

@@ -58,6 +58,7 @@ public final class ModEntities {
                     () -> EntityType.Builder.of(com.myhunterxh.entity.SmokeSoldierEntity::new, MobCategory.MISC)
                             .sized(0.7F, 2.0F)
                             .clientTrackingRange(10)
+                            .updateInterval(2) // como un jugador: si no, al que le copia se le notaría en cómo anda
                             .build(entityKey("smoke_soldier")));
 
     /** Lo que alguien dibuja, pliega o llama con una flauta: pelea o hace recados por él y se deshace solo. No se guarda. */

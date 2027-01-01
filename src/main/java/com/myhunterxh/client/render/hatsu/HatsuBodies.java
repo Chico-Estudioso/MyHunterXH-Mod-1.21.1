@@ -32,7 +32,7 @@ public final class HatsuBodies {
     private HatsuBodies() {}
 
     /** Lo que duran un puñetazo de un soldado y deshacerse cuando lo vencen, en segundos. */
-    private static final double PUNCH = 0.45, FALL = 0.6;
+    static final double PUNCH = 0.45, FALL = 0.6;
 
     /** Los que tocan en esta imagen, y su parte de tick. */
     private static final Map<Entity, Float> SEEN = new HashMap<>();

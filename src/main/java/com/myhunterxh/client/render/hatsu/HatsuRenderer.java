@@ -98,6 +98,8 @@ public final class HatsuRenderer {
 
     private static final class Show {
         final int who, seed;
+        /** El clon desde el que sale, o {@link HatsuHitPacket#HIMSELF}. */
+        final int stand;
         final String technique;
         final HatsuFx fx;
         int color;
@@ -144,8 +146,9 @@ public final class HatsuRenderer {
         double bodyYaw, scale = 1;
         long heard;
 
-        Show(int who, String technique, HatsuFx fx, int color, double began, double full) {
+        Show(int who, int stand, String technique, HatsuFx fx, int color, double began, double full) {
             this.who = who;
+            this.stand = stand;
             this.seed = seed(who);
             this.technique = technique;
             this.fx = fx;
@@ -154,6 +157,7 @@ public final class HatsuRenderer {
             this.full = full;
         }
 
+        boolean isHis() { return stand == HatsuHitPacket.HIMSELF; }
         boolean isFree() { return !Double.isNaN(freed); }
         boolean isDropped() { return !Double.isNaN(dropped); }
         boolean isOver() { return !Double.isNaN(over); }
@@ -200,14 +204,16 @@ public final class HatsuRenderer {
 
     /** El último de {@code who} que le tenga ocupado, o null si no está con ninguno. */
     private static Show of(int who) {
-        for (int i = SHOWS.size() - 1; i >= 0; i--) if (SHOWS.get(i).who == who && SHOWS.get(i).busy) return SHOWS.get(i);
+        for (int i = SHOWS.size() - 1; i >= 0; i--) if (SHOWS.get(i).who == who && SHOWS.get(i).busy && SHOWS.get(i).isHis()) return SHOWS.get(i);
         return null;
     }
 
-    private static Show last(int who, String technique, Predicate<Show> which) {
+    private static Show last(int who, String technique, Predicate<Show> which) { return last(who, HatsuHitPacket.HIMSELF, technique, which); }
+
+    private static Show last(int who, int stand, String technique, Predicate<Show> which) {
         for (int i = SHOWS.size() - 1; i >= 0; i--) {
             Show s = SHOWS.get(i);
-            if (s.who == who && (technique == null || s.technique.equals(technique)) && which.test(s)) return s;
+            if (s.who == who && s.stand == stand && (technique == null || s.technique.equals(technique)) && which.test(s)) return s;
         }
         return null;
     }
@@ -226,7 +232,7 @@ public final class HatsuRenderer {
         HatsuFx fx = Looks.of(technique);
         if (fx == null || !isOn()) return;
         SHOWS.removeIf(s -> s.who == p.getId() && !s.isFree());
-        Show s = new Show(p.getId(), technique, fx, color, CastPoses.time(), Math.max(1, full));
+        Show s = new Show(p.getId(), HatsuHitPacket.HIMSELF, technique, fx, color, CastPoses.time(), Math.max(1, full));
         anchor(s, p);
         SHOWS.add(s);
     }
@@ -236,7 +242,7 @@ public final class HatsuRenderer {
         HatsuFx fx = Looks.of(technique);
         if (fx == null || !isOn() || last(p.getId(), technique, s -> s.channel && !s.isOver()) != null) return;
         SHOWS.removeIf(s -> s.who == p.getId() && !s.isFree());
-        Show s = add(p, technique, fx, color);
+        Show s = add(p, HatsuHitPacket.HIMSELF, technique, fx, color);
         s.channel = true;
         if (fx.warms() > 0) s.charge = 0;
     }
@@ -266,31 +272,32 @@ public final class HatsuRenderer {
         HatsuFx fx = Looks.of(h.technique());
         if (!isOn() || mc.level == null || fx == null || !(mc.level.getEntity(h.entityId()) instanceof Player p)) return;
         double now = CastPoses.time();
+        Entity from = mc.level.getEntity(h.stand()) instanceof Entity clone ? clone : p;
         switch (h.when()) {
             case FREE -> {
-                Show s = last(p.getId(), h.technique(), x -> !x.isFree() || x.isLoose() && !x.flying && now - x.freed <= LATE);
-                if (s == null) s = add(p, h.technique(), fx, h.color());
-                else if (!s.isFree()) free(s, p, h.charge());
+                Show s = last(p.getId(), h.stand(), h.technique(), x -> !x.isFree() || x.isLoose() && !x.flying && now - x.freed <= LATE);
+                if (s == null) s = add(p, h.stand(), h.technique(), fx, h.color());
+                else if (!s.isFree()) free(s, from, h.charge());
                 s.flying = true;
                 s.charge = h.charge();
                 s.reach = h.reach();
             }
             case HIT -> {
                 if (isMore(p.getId(), h, fx, now)) return;
-                Show s = last(p.getId(), h.technique(), x -> !x.isFree() || x.isLoose() && (x.flying || now - x.freed <= LATE));
+                Show s = last(p.getId(), h.stand(), h.technique(), x -> !x.isFree() || x.isLoose() && (x.flying || now - x.freed <= LATE));
                 boolean late = s == null && fx.flies() > 0;
-                if (s == null) s = add(p, h.technique(), fx, h.color());
-                else if (!s.isFree()) free(s, p, h.charge());
+                if (s == null) s = add(p, h.stand(), h.technique(), fx, h.color());
+                else if (!s.isFree()) free(s, from, h.charge());
                 s.dropped = Double.NaN;
                 s.charge = h.charge();
                 s.reach = h.reach();
                 s.lasts = h.lasts() / 20.0;
                 s.mode = h.mode();
                 // Otra vez lo mismo antes de que se le pase: lo nuevo quita lo de antes.
-                if (fx.follows() && s.lasts > 0) for (Show old : SHOWS) if (old != s && old.who == s.who && old.fx == fx && old.isFree() && !old.isOver()) old.over = now;
+                if (fx.follows() && s.lasts > 0) for (Show old : SHOWS) if (old != s && old.who == s.who && old.stand == s.stand && old.fx == fx && old.isFree() && !old.isOver()) old.over = now;
                 strike(mc, s, h);
                 if (h.targetId() != HatsuHitPacket.NOBODY && fx.turns()) {
-                    Vec3 way = h.at().subtract(p.position());
+                    Vec3 way = h.at().subtract(from.position());
                     if (way.horizontalDistance() > 0.3) s.yaw = Math.atan2(-way.x, way.z);
                 }
                 BlockPos hole = BlockPos.containing(h.ground().add(0, 0.05, 0));
@@ -305,9 +312,9 @@ public final class HatsuRenderer {
             }
             case AGAIN -> {
                 boolean many = fx.bites(); // se queda puesto y golpea cuando quiere
-                Show s = last(p.getId(), h.technique(), x -> x.isWaiting() || many && x.isFree() && !x.isOver());
+                Show s = last(p.getId(), h.stand(), h.technique(), x -> x.isWaiting() || many && x.isFree() && !x.isOver());
                 if (s == null) {
-                    s = add(p, h.technique(), fx, h.color());
+                    s = add(p, h.stand(), h.technique(), fx, h.color());
                     s.freed = now - 20;
                     s.landed = now - 20;
                     s.lasts = 1;
@@ -319,17 +326,17 @@ public final class HatsuRenderer {
                 s.mode = h.mode();
                 s.busy = true;
                 if (many) repeat(s);
-                else if (fx.follows()) face(s, p, 1); // vuelve a salir de él, hacia donde mira ahora
+                else if (fx.follows()) face(s, from, 1); // vuelve a salir de él, hacia donde mira ahora
                 if (fx.throwsAgain(s.mode)) {
                     s.flying = true;
                     s.landed = Double.NaN;
                 }
             }
             case PULSE -> {
-                Show s = last(p.getId(), h.technique(), x -> x.channel && (!x.isOver() || now - x.over < 2 * LATE));
+                Show s = last(p.getId(), h.stand(), h.technique(), x -> x.channel && (!x.isOver() || now - x.over < 2 * LATE));
                 if (s != null && s.isOver()) return; // el último llega cuando ya lo ha dejado
                 if (s == null) {
-                    s = add(p, h.technique(), fx, h.color());
+                    s = add(p, h.stand(), h.technique(), fx, h.color());
                     s.channel = true;
                 }
                 strike(mc, s, h);
@@ -342,7 +349,7 @@ public final class HatsuRenderer {
                 repeat(s);
             }
             case OVER -> {
-                Show s = last(p.getId(), h.technique(), x -> x.isLoose() || x.isWaiting());
+                Show s = last(p.getId(), h.stand(), h.technique(), x -> x.isLoose() || x.isWaiting());
                 if (s == null) return;
                 // El segundo toque, si lanza algo, se da por acabado al darlo: lo lanzado sigue.
                 if (s.isLoose() && now - s.again <= LATE) return;
@@ -360,14 +367,14 @@ public final class HatsuRenderer {
     /** El mismo golpe, que sigue: uno que atraviesa y le da a otro, o el segundo de dos que llegan juntos. */
     private static boolean isMore(int who, HatsuHitPacket h, HatsuFx fx, double now) {
         if (fx.pierces()) {
-            Show s = last(who, h.technique(), x -> x.flying && x.struck != null && (Double.isNaN(x.gone) || now - x.gone <= LATE));
+            Show s = last(who, h.stand(), h.technique(), x -> x.flying && x.struck != null && (Double.isNaN(x.gone) || now - x.gone <= LATE));
             if (s == null) return false;
             Vec3 at = h.at().add(0, Minecraft.getInstance().level.getEntity(h.targetId()) instanceof Entity e ? e.getBbHeight() * 0.54 : 0, 0);
             s.bites.add(new Bite(at, now));
             knock(s, at);
             return true;
         }
-        return fx.merges() > 0 && last(who, h.technique(), x -> x.flying && x.struck != null && now - x.landed < 10 && x.struck.distanceTo(h.at()) < fx.merges()) != null;
+        return fx.merges() > 0 && last(who, h.stand(), h.technique(), x -> x.flying && x.struck != null && now - x.landed < 10 && x.struck.distanceTo(h.at()) < fx.merges()) != null;
     }
 
     /** Cómo suena al dar, otra vez y en otro sitio. */
@@ -380,9 +387,9 @@ public final class HatsuRenderer {
         if (sound != null) Minecraft.getInstance().level.playLocalSound(at.x, at.y, at.z, sound, SoundSource.PLAYERS, cue.volume(), cue.pitch(), false);
     }
 
-    private static Show add(Player p, String technique, HatsuFx fx, int color) {
-        Show s = new Show(p.getId(), technique, fx, color, CastPoses.time(), 1);
-        free(s, p, 1);
+    private static Show add(Player p, int stand, String technique, HatsuFx fx, int color) {
+        Show s = new Show(p.getId(), stand, technique, fx, color, CastPoses.time(), 1);
+        free(s, p.level().getEntity(stand) instanceof Entity clone ? clone : p, 1);
         SHOWS.add(s);
         return s;
     }
@@ -400,7 +407,7 @@ public final class HatsuRenderer {
         }
     }
 
-    private static void free(Show s, Player p, float charge) {
+    private static void free(Show s, Entity p, float charge) {
         s.charge = charge;
         s.freed = CastPoses.time();
         face(s, p, 1);
@@ -408,7 +415,7 @@ public final class HatsuRenderer {
     }
 
     /** Se pone donde está él, mirando hacia donde mira. */
-    private static void face(Show s, Player p, float partial) {
+    private static void face(Show s, Entity p, float partial) {
         s.origin = s.feet = p.getPosition(partial);
         s.yaw = Math.toRadians(p.getViewYRot(partial));
         double up = Math.toRadians(-p.getViewXRot(partial));
@@ -508,7 +515,7 @@ public final class HatsuRenderer {
 
     /** ¿Es de este, y aún no lo sigue nadie? */
     private static boolean isNew(Show s, Entity e, Entity who) {
-        return e instanceof NenProjectile b && b.look().equals(s.technique) && b.getOwner() == who && SHOWS.stream().noneMatch(x -> x.bolt == b || x.flights.stream().anyMatch(f -> f.bolt == b));
+        return e instanceof NenProjectile b && b.stand() == s.stand && b.look().equals(s.technique) && b.getOwner() == who && SHOWS.stream().noneMatch(x -> x.bolt == b || x.flights.stream().anyMatch(f -> f.bolt == b));
     }
 
     /** De los que lanzan varios, cada uno por su lado: el golpe es donde se deja de ver. */
@@ -579,8 +586,14 @@ public final class HatsuRenderer {
         boolean lefty = p.getMainArm() == HumanoidArm.LEFT;
         double[][] body = {part(m.head, low), part(m.body, low), lefty ? Space.mul(left, Space.move(2, 0, 0)) : right, lefty ? Space.mul(right, Space.move(-2, 0, 0)) : left, part(m.rightLeg, low), part(m.leftLeg, low)};
         double yaw = Math.toRadians(Mth.rotLerp(event.getPartialTick(), p.yBodyRotO, p.yBodyRot));
+        Lookalikes.Copy copy = Lookalikes.now();
+        if (copy != null) {
+            copy.pose = body;
+            copy.yaw = yaw;
+        }
+        int stand = copy == null ? HatsuHitPacket.HIMSELF : copy.body.getId();
         for (Show s : SHOWS) {
-            if (s.who != p.getId()) continue;
+            if (s.who != p.getId() || s.stand != stand) continue;
             s.body = body;
             s.bodyYaw = yaw;
             s.scale = p.getScale();
@@ -593,7 +606,8 @@ public final class HatsuRenderer {
         Cast c = new Cast();
         if (mc.level.getEntity(s.who) instanceof Player p) {
             if (s.channel && !s.isOver()) face(s, p, partial); // va siempre con él
-            s.feet = p.getPosition(partial);
+            Entity body = s.isHis() ? p : mc.level.getEntity(s.stand);
+            if (body != null) s.feet = body.getPosition(partial);
             if (s.fx.follows() && s.isFree()) s.origin = s.feet;
             c.side = p.getMainArm() == HumanoidArm.LEFT ? -1 : 1;
         }
@@ -732,18 +746,12 @@ public final class HatsuRenderer {
         long from = System.nanoTime();
         HatsuPrints.collect();
         float partial = mc.getTimer().getGameTimeDeltaPartialTick(false);
-        Vec3 cam = event.getCamera().getPosition();
-        for (Show s : SHOWS) {
-            boolean mine = isMine(mc, s.who);
-            AABB room = new AABB(s.origin, s.feet).minmax(new AABB(s.origin, s.target != null ? s.target : s.origin)).minmax(new AABB(s.origin, s.flown != null ? s.flown : s.origin)).inflate(s.flights.isEmpty() ? 14 : 30).expandTowards(0, 20, 0);
-            if (!mine && (Math.min(s.origin.distanceToSqr(cam), s.feet.distanceToSqr(cam)) > HatsuLook.FAR * HatsuLook.FAR || !event.getFrustum().isVisible(room))) continue;
-            AbstractClientPlayer who = mc.level.getEntity(s.who) instanceof AbstractClientPlayer p ? p : null;
-            if (who != null && !mine && who.isInvisibleTo(mc.player) && !s.fx.stays()) continue;
-            Cast c = cast(mc, s, partial, mine, AuraPainter.Shape.NONE);
-            STAGE.set(event.getCamera(), s.origin, s.yaw, who, c.side, s.ground);
-            if (who != null && (!s.isFree() || s.held.isEmpty())) s.held = dull(who.getMainHandItem());
-            STAGE.carry(s.copied, s.held);
-            s.fx.draw(STAGE, c);
+        for (Show s : SHOWS) draw(mc, event, s, partial);
+        double now = CastPoses.time() + partial;
+        for (Lookalikes.Copy k : Lookalikes.seen()) for (Show s : List.copyOf(SHOWS)) {
+            // Lo que se está cargando lo cargan todos. Al soltarlo, a los que no lanzan se les deshace.
+            boolean just = s.isFree() && s.freed - s.began > 2 && now - s.freed < UNDO;
+            if (s.who == k.owner.getId() && s.isHis() && !s.channel && (!s.isFree() || just)) draw(mc, event, echo(s, k, partial), partial);
         }
         HatsuBodies.draw(mc, STAGE, event.getCamera());
         STAGE.finishSolid(event.getProjectionMatrix());
@@ -751,6 +759,36 @@ public final class HatsuRenderer {
         spent += took;
         frames++;
         worst = Math.max(worst, took);
+    }
+
+    /** Lo mismo que carga su dueño, en la mano de un clon. */
+    private static Show echo(Show s, Lookalikes.Copy k, float partial) {
+        Show e = new Show(s.who, k.body.getId(), s.technique, s.fx, s.color, s.began, s.full);
+        e.charge = s.charge;
+        e.dropped = s.isFree() ? s.freed : s.dropped;
+        e.ground = s.ground;
+        e.held = s.held;
+        e.scale = s.scale;
+        e.body = k.pose == null ? s.body : k.pose;
+        e.bodyYaw = k.pose == null ? s.bodyYaw : k.yaw;
+        face(e, k.body, partial);
+        e.aim = s.aim;
+        e.spot = k.body.onGround() ? e.origin : null;
+        return e;
+    }
+
+    private static void draw(Minecraft mc, RenderLevelStageEvent event, Show s, float partial) {
+        Vec3 cam = event.getCamera().getPosition();
+        boolean mine = s.isHis() && isMine(mc, s.who);
+        AABB room = new AABB(s.origin, s.feet).minmax(new AABB(s.origin, s.target != null ? s.target : s.origin)).minmax(new AABB(s.origin, s.flown != null ? s.flown : s.origin)).inflate(s.flights.isEmpty() ? 14 : 30).expandTowards(0, 20, 0);
+        if (!mine && (Math.min(s.origin.distanceToSqr(cam), s.feet.distanceToSqr(cam)) > HatsuLook.FAR * HatsuLook.FAR || !event.getFrustum().isVisible(room))) return;
+        AbstractClientPlayer who = mc.level.getEntity(s.who) instanceof AbstractClientPlayer p ? p : null;
+        if (who != null && !mine && who.isInvisibleTo(mc.player) && !s.fx.stays()) return;
+        Cast c = cast(mc, s, partial, mine, AuraPainter.Shape.NONE);
+        STAGE.set(event.getCamera(), s.origin, s.yaw, who, c.side, s.ground);
+        if (who != null && (!s.isFree() || s.held.isEmpty())) s.held = dull(who.getMainHandItem());
+        STAGE.carry(s.copied, s.held);
+        s.fx.draw(STAGE, c);
     }
 
     /** Sin el brillo de lo encantado: pide dos búferes a la vez, y el de los Hatsus lleva uno. */

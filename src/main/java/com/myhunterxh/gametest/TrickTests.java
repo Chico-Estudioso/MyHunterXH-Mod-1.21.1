@@ -81,7 +81,7 @@ public final class TrickTests {
 
     // ── La sala ───────────────────────────────────────────────────────────────
 
-    private static ServerPlayer player(GameTestHelper helper, double x, double z) {
+    static ServerPlayer player(GameTestHelper helper, double x, double z) {
         helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
         ServerPlayer p = MockPlayers.connect(helper.getLevel());
         MockPlayers.ready(p);
@@ -101,7 +101,7 @@ public final class TrickTests {
         return p;
     }
 
-    private static <T extends Mob> T mob(GameTestHelper helper, EntityType<T> type, double x, double z, double health) {
+    static <T extends Mob> T mob(GameTestHelper helper, EntityType<T> type, double x, double z, double health) {
         T mob = Objects.requireNonNull(type.create(helper.getLevel()));
         mob.setPos(helper.absoluteVec(new Vec3(x, 2, z)));
         mob.setNoAi(true);
@@ -119,7 +119,7 @@ public final class TrickTests {
     private static TrickState state(ServerPlayer p) { return cap(p).tricks(); }
 
     /** Lo lanza sin recarga ni falta de aura de por medio: de un toque, o con lo que lleve cargado. Devuelve si ha salido: si ha gastado algo. */
-    private static boolean use(ServerPlayer p, String id, boolean charged) {
+    static boolean use(ServerPlayer p, String id, boolean charged) {
         INenCapability cap = cap(p);
         cap.getHatsuCooldowns().clear();
         cap.setCurrentAura(cap.getMaxAura());
@@ -127,13 +127,13 @@ public final class TrickTests {
         return cap.getCurrentAura() < cap.getMaxAura();
     }
 
-    private static boolean use(ServerPlayer p, String id) { return use(p, id, false); }
+    static boolean use(ServerPlayer p, String id) { return use(p, id, false); }
 
-    private static void look(ServerPlayer p, Entity at) { p.lookAt(EntityAnchorArgument.Anchor.EYES, at.getBoundingBox().getCenter()); }
+    static void look(ServerPlayer p, Entity at) { p.lookAt(EntityAnchorArgument.Anchor.EYES, at.getBoundingBox().getCenter()); }
 
-    private static void must(GameTestHelper helper, boolean ok, String what) { if (!ok) helper.fail(what); }
+    static void must(GameTestHelper helper, boolean ok, String what) { if (!ok) helper.fail(what); }
 
-    private static void finish(GameTestHelper helper, ServerPlayer... players) {
+    static void finish(GameTestHelper helper, ServerPlayer... players) {
         for (ServerPlayer p : players) {
             Tricks.stop(p);
             p.getInventory().clearContent();
