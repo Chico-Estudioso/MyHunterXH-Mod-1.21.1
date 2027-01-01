@@ -372,7 +372,7 @@ final class PlotCheck {
         shot(mc, "cuatro-ventanas", "waits", 20, () -> spot.add(-4, 2.5, -4), () -> spot.add(0.8, 0.8, 1));
         // V
         at(mc, Plot.NOMBRE, 5, ElNombre.TRUTH, 13_200);
-        shot(mc, "dalia-cara", ElNombre.TRUTH, 20, 1.6, 1.8, 0.2);
+        shot(mc, "dalia-cara", ElNombre.TRUTH, 20, () -> spot.add(2, 1.7, 0.6), () -> spot.add(0.6, 1.3, 3.2));
         asks(mc, "el-nombre", Cast.DALIA_CARA);
         at(mc, Plot.NOMBRE, 5, ElNombre.LAST, 18_000);
         shot(mc, "tres-candados-guardia", "in", 20, () -> spot.add(-5, 3.4, -5), () -> spot.add(1, 0.6, 1.5));
@@ -554,7 +554,7 @@ final class PlotCheck {
                 else it.talk(p, it.one(who));
             });
         });
-        ClientCheck.when(() -> mc.screen instanceof StoryChoiceScreen, WAIT, () -> { }, 60);
+        ClientCheck.when(() -> mc.screen instanceof StoryChoiceScreen, WAIT, () -> { }, 120);
         ClientCheck.then(1, () -> ClientCheck.photo(mc, "gui-trama-" + name));
         ClientCheck.then(1, () -> mc.setScreen(null));
     }
