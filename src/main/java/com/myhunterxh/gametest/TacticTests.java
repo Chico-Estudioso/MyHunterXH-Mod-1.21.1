@@ -516,14 +516,14 @@ public final class TacticTests {
         int fights, time;
         double lost;
         final Map<Tactic, Integer> did = new EnumMap<>(Tactic.class);
-        int open;
+        int open, air;
 
         double seconds() { return time / 20.0 / Math.max(1, fights); }
         double share() { return lost / Math.max(1, fights); }
         String line() { return String.format(Locale.ROOT, "%.1f s y %d %%", seconds(), Math.round(100 * share())); }
         double per(Tactic t) { return did.getOrDefault(t, 0) / (double) Math.max(1, fights); }
         String what() {
-            return String.format(Locale.ROOT, "se cubre %.1f veces, golpes fuertes %.1f, se echa encima %.1f, salta %.1f, abierto %.1f", per(Tactic.KEN), per(Tactic.KO), per(Tactic.LUNGE), per(Tactic.STEPS), open / (double) Math.max(1, fights));
+            return String.format(Locale.ROOT, "se cubre %.1f veces, golpes fuertes %.1f, se echa encima %.1f, salta %.1f, abierto %.1f, al aire %.1f", per(Tactic.KEN), per(Tactic.KO), per(Tactic.LUNGE), per(Tactic.STEPS), open / (double) Math.max(1, fights), air / (double) Math.max(1, fights));
         }
     }
 
@@ -644,6 +644,7 @@ public final class TacticTests {
             last = all;
             p.swing(InteractionHand.MAIN_HAND);
             if (far <= 3.5) hit(foe, (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE));
+            else if (met) tally.air++;
         }
 
         private void looks(Vec3 to) {

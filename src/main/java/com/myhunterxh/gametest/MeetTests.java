@@ -148,7 +148,7 @@ public final class MeetTests {
             fails = Math.max(fails, state().tries());
             if (away >= 0 && leave()) return;
             Meeting it = Meetings.of(p);
-            if (it == null || StoryDialogue.isPlaying(p)) return;
+            if (it == null || StoryDialogue.isPlaying(p) || state().at(MeetState.Step.DONE)) return; // entre que acaba de hablar y le enseña puede pasar un tick
             if (StoryChoices.openTicket(p) != 0) pick();
             else if (!state().isAsked()) greet(it);
             else {
