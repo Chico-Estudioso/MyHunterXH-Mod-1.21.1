@@ -394,7 +394,7 @@ public final class HappeningTests {
 
     // ── Cuánto dura y cuánto pega ─────────────────────────────────────────────
 
-    /** Lo que se nota jugando, medido con golpes de verdad: la presa y a quien se busca, a cinco niveles. */
+    /** Lo que se nota jugando, medido con espadazos enteros: la presa y a quien se busca, a cinco niveles. */
     @GameTest(template = FLOOR, timeoutTicks = 400)
     public static void theyAreAMatch(GameTestHelper helper) {
         ServerPlayer p = join(helper, 1);

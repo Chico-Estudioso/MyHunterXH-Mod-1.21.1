@@ -1398,6 +1398,76 @@ La jefa tiene 1,25 veces la vida de otro que mande. En una compañía se suma a 
 
 **Qué mirar en la CI:** las líneas `ENEMIGO` y `SUELTO` de los siete; `ESCUADRON … de furtivos` y `con la jefa`, que son las cifras que faltan en el §31; `LUGAR` del puente, y `FURTIVO`, que dice si cada cosa se esquiva reaccionando a tiempo.
 
+## 46. Lo que pesa cada cosa en una pelea (`nen/system/Weight`, sección `weight` de `NenConfig`)
+
+La regla es del autor (2027-01-01): **primero los Hatsus, después los puños con una postura y lo último las armas.** Antes, a nivel 100 y en un minuto, la espada hacía el 73 % del daño (264,7 de 364 puntos, línea `PAREJA ninguna` de la CI).
+
+**Solo cambia contra quien domina el Nen.** Cuánto lo domina sale de su nivel: nada hasta el 12, entero desde el 30, y solo con el aura encendida. Contra un animal, un zombi, un aspirante del Examen o alguien de la calle, un arma quita lo de siempre.
+
+| Con qué | Lo que entra, contra quien lo domina del todo | Aura que devuelve cada golpe entero |
+|---|---|---|
+| Un Hatsu, una Mau o un Ko | Todo | — |
+| A puño, en Ten, Ryu o Ren | El 42 %, pero cada puñetazo lleva **3,75 + 0,025 por nivel** de más | 4. En Ren, 2 |
+| Un arma con Shu | El 33 % | 1,3 |
+| Un arma sin Shu, o a puño y en Ken | El 28 % | 1,3 |
+
+**Y un tope: de una vez, un arma nunca le quita más que un puñetazo tuyo con aura.** Ni con Filo V, ni la mejor arma de caza, ni cayéndole encima con una maza. Sin él, una espada de netherita con Filo V y Shu empataba con el puño a nivel 100.
+
+**Cómo se sigue por el código.** `WeightEvents` rebaja el golpe lo primero de todo. Después van el Ko, la Fuerza, la postura, el nivel y la defensa del otro, igual que antes, así que nada se cuenta dos veces. El Ko no se rebaja: compara lo suyo
+con lo que trae el golpe y se queda con lo mayor. El aura vuelve en `Weight.landed`: como mucho una vez cada medio segundo, y nunca de un animal tranquilo ni de los tuyos.
+
+**Por segundo, en Ten**, antes de multiplicar por la postura y el nivel, que valen igual para todo. Son cuentas con los daños de las líneas `HATSU`, para un Emisor. 🔀 **Sin medir:** lo dirán las líneas `PESO`.
+
+| Contra quien domina el Nen | Nivel 20 | 40 | 60 | 100 |
+|---|---|---|---|---|
+| Con todo, 15 segundos | 20 | 29 | 37 | 59 |
+| Con todo, un minuto | 15,8 | 17,8 | 21,0 | 29,2 |
+| **De eso, los Hatsus**, según el tipo: 15 s | 52 a 59 % | 76 a 81 % | 79 a 84 % | 81 a 88 % |
+| **De eso, los Hatsus**, según el tipo: un minuto | **42 a 47 %** | 64 a 69 % | 67 a 72 % | 71 a 77 % |
+| Solo Hatsus: 15 s · un minuto | 7,5 · 2,4 | 16,7 · 5,0 | 24,0 · 7,2 | 43,8 · 12,8 |
+| Solo a puño: Ten · Ren | 10,0 · 13,2 | 6,5 · 8,5 | 6,9 · 9,0 | 7,8 · 10,1 |
+| Solo arma con Shu | 8,2 | 4,6 | 4,6 | 5,1 |
+| Solo arma: Ten · Ren | 7,9 · 9,7 | 3,9 · 4,8 | 3,9 · 4,8 | 4,3 · 5,5 |
+| Solo arma, **antes** | 11,6 | 13,9 | 13,9 | 15,5 |
+
+Dos cosas que no salen como se pedía:
+
+- **A nivel 20, en un minuto, los Hatsus no llegan a la mitad.** Solo hay dos o tres de Principiante y 180 de aura. En 15 segundos sí. `WeightTests` pide ahí un tercio, y la mitad desde el 40.
+- **Lanzar sin pegar se queda seco.** Solo con Hatsus se gana a los puños en 15 segundos desde el nivel 40, y en un minuto desde el 60. Es lo que se busca: pegas para cargarte y rematas con un Hatsu.
+
+**Contra quien no usa el Nen**, el arma hace lo de siempre y los puños con aura la pasan: a nivel 100, 18,5 contra 15,5. A nivel 10 van iguales, con una espada de hierro.
+
+**Lo que cuesta un encuentro suelto** en tu vida, quieto y sin curarte (`curva.py hatsus`, 🔀 en cuentas):
+
+| | Nivel 12 | 23 | 30 | 39 | 50 | 62 | 100 |
+|---|---|---|---|---|---|---|---|
+| Con la barra entera | 5 % | 4 % | 5 % | 6 % | 4 % | 3 % | 1 % |
+| Con un solo Hatsu | 9 % | 6 % | 11 % | 15 % | 17 % | 15 % | 4 % |
+| Solo a puño | 19 % | 11 % | 20 % | 43 % | 55 % | 48 % | 18 % |
+| **Solo con la espada** | 21 % | 11 % | 37 % | 73 % | 99 % | 78 % | 42 % |
+
+Con la barra entera ya costaba lo mismo antes de esto. **Quien siga solo con la espada lo va a notar mucho desde el 30.** La curva D se hizo para quien no usa Hatsus (`PROPUESTA-DIFICULTAD.md`).
+
+**Lo que toca el arma o el puño, repasado:**
+
+| Qué | Cómo queda |
+|---|---|
+| Talismán del Potenciador, reliquias, linaje Krueger, Fuerza de las cartas y de los Hatsus | Suman lo mismo a los dos y al puño le luce más: a nivel 100, la reliquia de Meruem es un 65 % más a puño |
+| Puño certero, Puños de brasa, Jajanken y la marca de las Letras | Mejor que antes: el puño ya pega |
+| **Velocidad al golpear:** linaje Netero, reliquia de Illumi, talismán del Transmutador y Agilidad | **Corta.** A puño no hace nada: Minecraft no deja entrar más de dos golpes por segundo, y el puño ya los da. Solo le sirve al arma |
+| **Taladro en el brazo y Mandíbula ancha** | **Pasadas.** Su pega es golpear más despacio, y por lo mismo a puño no se nota |
+| **Armas de caza, su temple, Filo y la maza** | **Cortas** contra quien domina el Nen, y también contra las alfas y las presas gigantes, que llevan aura. Contra lo demás, enteras |
+| Flechas, ballesta, tridente, maza y lo propio de las cuatro armas del mod | Pesan como el arma que las lanza |
+| El Ko | Igual |
+| Lo que se hace con aura: la hoja de la mano y las espinas | Pesan como el puño |
+| El clic de las formas Armazón y Rampage | Como un puñetazo. Sus ataques, enteros. El daño de las formas sube de 1,35 a 1,55 (`FormTests` las compara con su dueño, que ahora pelea con la barra entera) |
+| Lo que pegan los enemigos | No se ha tocado, lleven lo que lleven en la mano |
+
+**El Coliseo:** la vida de los rivales pasa de ×2 a ×3,4 (`arenaHpBase`). Con Hatsus, los combates se quedaban en 3 a 10 segundos.
+
+**Medidas de este documento que son de antes**, jugadas con la espada o a puño y sin Hatsus: §6, §13, §14, §20, §25, §31, §37, §39 y §40. Las líneas `JEFE`, `GIGANTE`, `COLISEO`, `TORNEO`, `EXPEDIENTE`, `SUELTO`, `ESCUADRON`, `FUSION`, `PAREJA`, `FORMA` y
+`ORIGEN` se juegan ahora con `gametest/Hand`, que lanza los Hatsus que esa persona podría tener y pega entre medias. Las líneas `ENEMIGO`, `ALFA` y `EQUIPO` siguen contando **espadazos enteros**: dicen la vida que tienen, no lo que se tarda.
+
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).
 - Afinar vida de Meruem: con su perfil ronda 1160 a nivel 39 (la nota anterior de ~245 no contaba el perfil).

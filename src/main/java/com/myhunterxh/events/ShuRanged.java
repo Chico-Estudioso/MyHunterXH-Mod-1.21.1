@@ -1,6 +1,7 @@
 package com.myhunterxh.events;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.nen.system.Weight;
 import com.myhunterxh.shu.ShuApp;
 import com.myhunterxh.shu.ShuCategory;
 import com.myhunterxh.shu.ShuEffects;
@@ -119,7 +120,7 @@ public final class ShuRanged {
                 for (LivingEntity t : level.getEntitiesOfClass(LivingEntity.class,
                         new AABB(loc, loc).inflate(BURST_RADIUS),
                         e -> e.isAlive() && e != owner && e != primary)) {
-                    t.hurt(src, dmg);
+                    Weight.with(arrow.getWeaponItem(), () -> t.hurt(src, dmg));
                 }
                 level.sendParticles(net.minecraft.core.particles.ParticleTypes.SONIC_BOOM,
                         loc.x, loc.y, loc.z, 1, 0, 0, 0, 0);
@@ -136,7 +137,8 @@ public final class ShuRanged {
                         double d = t.distanceToSqr(struck);
                         if (d < best) { best = d; next = t; }
                     }
-                    if (next != null) next.hurt(src, dmg);
+                    LivingEntity jumped = next;
+                    if (jumped != null) Weight.with(arrow.getWeaponItem(), () -> jumped.hurt(src, dmg));
                 }
             }
             default -> { }

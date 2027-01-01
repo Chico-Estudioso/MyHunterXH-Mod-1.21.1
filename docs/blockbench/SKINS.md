@@ -106,7 +106,6 @@ Mirado en el código y comparando los dibujos, no de memoria.
 | **Gente corriente** | No ha venido ninguna. Las de vecinos y oficios son vampiros, autómatas, gente del agua, lobos y caníbales, y sus aldeas están escondidas: no pueden ir por la calle. Las familias llevan uniforme, y el Cártel son enemigos |
 | **Jefe Mafioso y Cazador Experimentado** | Llevan la misma skin. Y el Cartel Yevia, cuando llama, esa misma |
 | **Naipe** | Tiene nombre y tienda en la isla de Pórpora, y lleva la cara de la mercadera, que está en la misma plaza |
-| **Las otras caras de la trama** | No se parecen a su cuerpo nuevo: Vispen, Mateo y Estrada de jóvenes (`vesna_joven`, `abel_joven`, `hugo_joven`), Luna Fall sin sombrero (`dalia_cara`) y Lance de ahora, con gafas y sin ellas (`osvaldo_gafas`, `osvaldo_hoy`) |
 
 ### Solo si se quiere más variedad
 
@@ -114,7 +113,7 @@ Mirado en el código y comparando los dibujos, no de memoria.
 |---|---|
 | **La Caldera** | Cuatro caras para quince oficios |
 | **Los que se buscan** | Doce caras para todos los carteles, hechas por un programa |
-| **Las tramas, los expedientes y Cruelo** | Sesenta y cinco caras hechas por un programa. Ocho personas ya tienen la suya buena |
+| **Las tramas, los expedientes y Cruelo** | Sesenta y cinco caras hechas por un programa. Ocho personas ya tienen la suya buena, y [las otras seis caras](GENTE.md#la-misma-persona-en-otra-versión) de cinco de ellas salen de ahí |
 | **El Coliseo** | Quince luchadores con nombre y con la cara de otro |
 | **Los Yevia** | Es la única familia sin sus ocho. Solo está Milo Lucifer |
 | **Cazador de Élite, Delincuente con Nen y Matón Callejero** | Su skin es de brazo fino y el cuerpo es de brazo ancho: por detrás del brazo queda una raya sin pintar. Se puede arreglar sin pedir otra |

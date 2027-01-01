@@ -6,7 +6,6 @@ import com.myhunterxh.dossier.Ambush;
 import com.myhunterxh.entity.AbstractNenNpc.Posture;
 import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.hatsu.Dust;
-import com.myhunterxh.hatsu.HatsuTechnique;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
@@ -81,9 +80,10 @@ public final class StillDuel extends Duel {
     public float takes(ServerPlayer p, CastEntity who, DamageSource source, float amount) {
         if (open > 0) return amount * NenConfig.COMMON.dossierOpen.get().floatValue();
         if (who.position().subtract(centre).horizontalDistance() > CIRCLE) return amount;
-        // Un golpe a la carrera la saca; uno a pie casi no la mueve, y vuelve a su sitio. Un Hatsu o algo lanzado empuja como a la carrera.
+        // Lo que llega a la carrera la saca; a pie casi no la mueve, y vuelve a su sitio. Vale igual para un golpe, para un Hatsu y para algo lanzado: como los
+        // Hatsus son lo que más se usa, si la sacaran solos no habría nada que descubrir.
         // Mientras vuelve de haberse caído no hay quien la pare: hasta que no se planta, no se la puede sacar otra vez.
-        boolean runs = p.isSprinting() || HatsuTechnique.isCasting() || source.getDirectEntity() != p;
+        boolean runs = p.isSprinting();
         if (out == 0) {
             if (runs) {
                 struck = age;

@@ -168,7 +168,7 @@ public final class BreathEncounter extends StoryEncounter {
         return switch (realm) {
             case TIERRA_ROJA -> List.of("§8§o(El suelo se aparta. Debajo no hay tierra: hay raíces, y todas apuntan hacia ti.)",
                     "§8[Objetivo] §fSal de lo que marca el suelo y pon §cRen§f cuando te lo pida. Lo débil se lo bebe.");
-            case DUNAS -> List.of("§8§o(No hay campana a la vista. Aun así, el aire tiembla como si acabara de sonar.)",
+            case DUNAS -> List.of("§8§o(La campana no se ha movido. Aun así, el aire tiembla como si acabara de sonar.)",
                     "§8[Objetivo] §fCruza los anillos. Cuando toque, §fZetsu§f y §lquieto§r§f: oye el aura y oye los pasos.");
             case SELVA -> List.of("§8§o(Dejas de oír tu propia respiración.)",
                     "§8[Objetivo] §fEl gas lo llena todo menos unos huecos, y los huecos solo se ven con §bGyo§f.");

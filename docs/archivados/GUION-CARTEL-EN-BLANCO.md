@@ -12,7 +12,7 @@ La trama de **Cazarrecompensas**, escena por escena. El argumento lo confirmó e
 
 | | Quién es | Cómo se le reconoce |
 |---|---|---|
-| **Vispen Knownled** | Quien te enseña. Lleva veinte años cobrando por encontrar gente | Gabardina color vino, trenza gris y una moneda que lanza al aire cuando duda. Nunca mira cómo cae |
+| **Vispen Knownled** | Quien te enseña. Lleva veinte años cobrando por encontrar gente | Media cara negra con un ojo rojo, un traje de avispa y una moneda que lanza al aire cuando duda. Nunca mira cómo cae |
 | **Nero Ret** | El del cartel | Rebeca de punto, gafas y tinta en los dedos. Habla como quien lleva mucho sin visitas |
 | **Masup Pesquer** | Volvió con las manos vacías. Vende sopa junto al camino | Delantal y un cucharón que no suelta |
 | **Reinycap** | Volvió con las manos vacías. Vende paraguas | Un sombrero que ha visto mucha lluvia |

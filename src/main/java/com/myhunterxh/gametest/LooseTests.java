@@ -389,7 +389,7 @@ public final class LooseTests {
         static final int TIMES = 3;
         final String id;
         final int hunter;
-        int done, time;
+        int done, time, casts;
         double lost;
 
         Bout(String id, int hunter) {
@@ -397,15 +397,16 @@ public final class LooseTests {
             this.hunter = hunter;
         }
 
-        String line() { return String.format(Locale.ROOT, "SUELTO %s nivel %d: son 1, dura %.1f s y le quita %d %%", id, hunter, time / 20.0 / done, Math.round(100 * lost / done)); }
+        String line() { return String.format(Locale.ROOT, "SUELTO %s nivel %d: son 1, dura %.1f s y le quita %d %%, con %.1f Hatsus", id, hunter, time / 20.0 / done, Math.round(100 * lost / done), casts / (double) done); }
     }
 
-    /** Uno tras otro en el mismo llano. Quien pelea es el de {@code SquadTests}: va de frente, da un espadazo cada 14 ticks y no esquiva, ni lanza, ni se cura. */
+    /** Uno tras otro en el mismo llano. Quien pelea es el de {@code SquadTests}: va de frente con los Hatsus que puede tener y los puños ({@link Hand}), y no esquiva ni se cura. */
     private static final class Lane extends Walker {
         static final int START = 12, MOST = 2400;
         final Deque<Bout> todo;
         WorldNpcEntity foe;
         Bout bout;
+        Hand hand;
         int time, all;
         double lost;
         boolean met;
@@ -434,6 +435,8 @@ public final class LooseTests {
             foe.setPersistenceRequired();
             FoeGrowth.meet(foe, p);
             foe.setTarget(p);
+            cap().setCurrentAura(cap().getMaxAura());
+            hand = Hand.fighting(p);
             time = all = 0;
             lost = 0;
             met = false;
@@ -448,14 +451,15 @@ public final class LooseTests {
             double now = p.getLastDamageSource() != null && p.getLastDamageSource().getEntity() instanceof WorldNpcEntity ? Math.max(0, p.getMaxHealth() - p.getHealth()) / p.getMaxHealth() : 0;
             lost += now;
             p.setHealth(p.getMaxHealth());
-            cap().setCurrentAura(cap().getMaxAura());
             WorldNpcEntity next = near().stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
             Vec3 to = next == null ? Vec3.ZERO : next.position().subtract(p.position()).multiply(1, 0, 1);
-            met |= to.length() <= 3.5 || now > 0; // se cuenta desde que empieza, no lo que tarda en encontrarlo
+            met |= to.length() <= 3.5 || now > 0 || hand.casts > 0; // se cuenta desde que empieza, no lo que tarda en encontrarlo
             if (met) time++;
             if (!foe.isAlive() || ++all > MOST) {
                 near().forEach(Entity::discard);
                 foe.discard();
+                hand.end();
+                bout.casts += hand.casts;
                 bout.done++;
                 bout.time += time;
                 bout.lost += lost;
@@ -466,7 +470,7 @@ public final class LooseTests {
             }
             if (next == null) return;
             if (to.length() > 2.5) p.setPos(p.position().add(to.normalize().scale(0.25)));
-            if (all % 14 == 0 && to.length() <= 3.5) hit(next, (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE));
+            hand.play(next);
         }
     }
 

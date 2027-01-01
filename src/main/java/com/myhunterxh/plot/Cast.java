@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.Arrays;
 import java.util.Locale;
 
-/** Quien sale en las tramas de las profesiones. Su dibujo sale de {@code art_templates/plots/generar.py}; quién es cada cual, en el guion de su trama. */
+/** Quien sale en las tramas de las profesiones. Su dibujo sale de {@code art_templates/plots/generar.py}, y el de quien tiene cuerpo propio ({@link com.myhunterxh.entity.NpcBody}), de ese cuerpo; quién es cada cual, en el guion de su trama. */
 public enum Cast {
     VESNA, ELIO, BRUNA, TEO, ALDANA, MENSAJERO, TINTA, IMPRESOR,
     /** Los de los expedientes del Cazador ({@link com.myhunterxh.dossier.Rogue}), y quien sabe algo de ellos. */
@@ -18,7 +18,7 @@ public enum Cast {
     SEGUNDA,
     /** «La voz», la de Buscador, y quienes llaman a la centralita ({@link com.myhunterxh.lost.Caller}). */
     HUGO, NORA, ELVIRA, NICO, LILA, FERMIN, CLARA, JULIO, BALTASAR,
-    /** «El nombre», la de Forajido: la banda, quien guarda los Tres Candados y quien les sale al paso. {@code DALIA_CARA} es ella sin sombrero ni gafas. */
+    /** «El nombre», la de Forajido: la banda, quien guarda los Tres Candados y quien les sale al paso. {@code DALIA_CARA} es ella con la cara al aire. */
     TINO, MAGDA, OVIDIO, REMEDIOS, GUARDIA, CAPO, FUNCIONARIO, LADRON, DUENO, DALIA_CARA, PERSEGUIDOR,
     /** «Siempre llega antes», la de Cazador de Tesoros. {@code OSVALDO} es él de joven, el de la foto; {@code SIMON}, quien hizo las tumbas, también de joven. */
     OSVALDO_HOY, OSVALDO_GAFAS, TEMPRANO, SIMON,

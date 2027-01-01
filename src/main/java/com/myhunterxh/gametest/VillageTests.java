@@ -467,7 +467,7 @@ public final class VillageTests {
 
     // ── Lo que dicen ──────────────────────────────────────────────────────────
 
-    /** Cada frase tiene sus textos en los dos idiomas, sin las notas del autor, y no sobra ninguno. Las de los caníbales son quince, con lo suyo escrito en su idioma. */
+    /** Cada frase tiene sus textos en los dos idiomas, sin las notas del autor, y no sobra ninguno. Las de los caníbales son quince. */
     @GameTest(template = FLOOR)
     public static void everySayingHasItsTexts(GameTestHelper helper) {
         List<String> wrong = new ArrayList<>(), keys = Arrays.stream(Saying.values()).map(Saying::key).toList();
@@ -482,7 +482,7 @@ public final class VillageTests {
                 if (!Speaker.isKnown(texts.get("plot.myhunterxh.cast." + who.id()).getAsString())) wrong.add(code + ": " + who + " no está en Speaker");
             }
         }
-        if (Saying.people(Race.CANIBAL).size() != 2 || Arrays.stream(Saying.values()).filter(s -> s.race == Race.CANIBAL && !s.original.isBlank()).count() != 15) wrong.add("No están las quince, o quien las dice");
+        if (Saying.people(Race.CANIBAL).size() != 2 || Arrays.stream(Saying.values()).filter(s -> s.race == Race.CANIBAL).count() != 15) wrong.add("No están las quince, o quien las dice");
         if (!wrong.isEmpty()) helper.fail(String.join(" | ", wrong));
         helper.succeed();
     }

@@ -4151,7 +4151,7 @@ public final class ClientCheck {
         });
     }
 
-    /** Los dos caníbales de cerca, y la más larga de sus frases, a medias y entera: lo que quiere decir tiene que caber en el cuadro. */
+    /** Los dos caníbales de cerca, y la más larga de sus frases, a medias y entera: tiene que caber en el cuadro. */
     private static void cannibals(Minecraft mc) {
         then(1, () -> { inside(mc); server(p -> {
             clearStage(p);

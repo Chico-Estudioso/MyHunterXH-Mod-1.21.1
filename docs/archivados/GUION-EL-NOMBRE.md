@@ -6,7 +6,7 @@ La trama de **Forajido**, escena por escena. El argumento lo confirmó el autor 
 
 | | Quién es | Cómo se le reconoce |
 |---|---|---|
-| **Luna Fall** | Quien te mete en esto. Siempre dice que es la primera vez que os veis | Sombrero, gafas y guantes en las dos manos. Cada vez, otros |
+| **Luna Fall** | Quien te mete en esto. Siempre dice que es la primera vez que os veis | Sentada en una luna que flota, con un cuerno y medio halo |
 | **Tino Luky** | Abre. Cajas fuertes, puertas y cofres. Los botes de pepinillos, no | Una ganzúa detrás de la oreja y un bote que no ha conseguido abrir |
 | **Magna Cantimplora** | Distrae. Canta tan mal que la gente va a ver qué ha pasado | Vestido de gala a las cuatro de la mañana |
 | **Bravinio Trote** | Os saca de allí. Espera exactamente lo que dice, ni un segundo más | Un reloj en cada muñeca y una mula que se llama Rayo |
@@ -16,7 +16,7 @@ La trama de **Forajido**, escena por escena. El argumento lo confirmó el autor 
 
 **La regla del nombre.** Es un voto de Nen: *quien lleva el nombre puede entrar en cualquier sitio, porque nadie recuerda su cara.* Nadie. Tampoco quien lo quiere.
 
-**Luna sale en la foto.** Es la del sombrero y las gafas. En su ficha pone que aprobó sin que nadie le viera la cara. Aquí se cuenta por qué.
+**Luna sale en la foto.** Es la de la luna. En su ficha pone que aprobó sin que nadie le viera la cara. Aquí se cuenta por qué.
 
 ![La hoguera, el cartel que te hacen, la casa de empeños, el cuarto de las cuatro ventanas, la pantalla del golpe y quien viene a por ti](../img/trama-nombre.jpg)
 
@@ -139,7 +139,7 @@ Cada cual dice dónde estaba esa noche:
 
 | Decirle a Luna que no ha sido ninguno | Decirle que no lo sabes |
 |---|---|
-| **Luna:** Pues cuenta otra vez. *(Se recoloca el sombrero.)* Igual te has dejado a alguien | **Luna:** Mejor. Hay cosas que se duermen mejor sin saberlas |
+| **Luna:** Pues cuenta otra vez. *(Se recoloca el halo.)* Igual te has dejado a alguien | **Luna:** Mejor. Hay cosas que se duermen mejor sin saberlas |
 
 ---
 
@@ -176,7 +176,7 @@ Cada cual dice dónde estaba esa noche:
 
 ## V · El nombre
 
-*Grado V.* La hoguera del primer día. No está la banda. **Luna se ha quitado el sombrero y las gafas.**
+*Grado V.* La hoguera del primer día. No está la banda. **Luna se ha bajado de la luna.**
 
 > **Luna:** Mírame bien. Dentro de un rato no te vas a acordar.
 > **Luna:** Don Nadie no existe. Es un nombre, y lo han llevado siete personas. Quien lo lleva entra donde quiere, porque nadie recuerda su cara.

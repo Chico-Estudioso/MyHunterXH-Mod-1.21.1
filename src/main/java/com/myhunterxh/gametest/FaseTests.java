@@ -70,6 +70,7 @@ public final class FaseTests {
         int fought, blows, hits, warned, feints, tugs, opened;
         float lost, last;
         boolean spared, waited;
+        Hand mine;
 
         Tale(GameTestHelper helper, int place, boolean careful) {
             super(helper, FaseTests.place(place), 30, Plot.FASE, 1);
@@ -116,6 +117,7 @@ public final class FaseTests {
         // ── I ─────────────────────────────────────────────────────────────────
 
         void corral(Corral it) {
+            if (mine != null && !it.isFighting()) putDown();
             if (it.phase().equals("badge")) {
                 p.setInvulnerable(true);
                 return;
@@ -156,8 +158,14 @@ public final class FaseTests {
             }
         }
 
-        /** Sin esquivar nada: lo que dura y lo que quita así. */
+        void putDown() {
+            mine.end();
+            mine = null;
+        }
+
+        /** Sin esquivar nada, con sus Hatsus y a puño: lo que dura y lo que quita así. */
         void brawl(AlphaEntity beast) {
+            if (mine == null) mine = Hand.fighting(p);
             if (fought == 0) {
                 p.setInvulnerable(false);
                 p.setHealth(p.getMaxHealth());
@@ -168,9 +176,7 @@ public final class FaseTests {
             p.setHealth(p.getMaxHealth());
             last = p.getHealth();
             step(beast.position(), 2.2);
-            if (!ready() || beast.distanceTo(p) > 3.6) return;
-            swing(beast);
-            blows++;
+            if (mine.play(beast)) blows++;
         }
 
         /** Los golpes de verdad. Pisar la hoguera al apartarse también quema, pero eso no es de nadie. */
