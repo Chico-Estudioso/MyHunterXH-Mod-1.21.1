@@ -1,5 +1,6 @@
 package com.myhunterxh.entity;
 
+import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.foe.FoeMind;
 import com.myhunterxh.foe.Habit;
 import com.myhunterxh.foe.Twin;
@@ -40,22 +41,33 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  */
 public abstract class AbstractNenNpc extends PathfinderMob implements GeoEntity {
 
-    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
-    private static final RawAnimation WALK = RawAnimation.begin().thenLoop("walk");
     // Animaciones puntuales (one-shot) disparables desde el servidor con el sistema nativo de
     // "triggerable animations" de GeckoLib: se reproducen una vez y vuelven solas al estado neutro.
     private static final RawAnimation GREET = RawAnimation.begin().thenPlay("greet");
     private static final RawAnimation ATTACK = RawAnimation.begin().thenPlay("attack");
     private static final RawAnimation CAST = RawAnimation.begin().thenPlay("cast");
 
-    private static final RawAnimation KNEEL = RawAnimation.begin().thenLoop("kneel");
-    private static final RawAnimation SIT = RawAnimation.begin().thenLoop("sit");
-
     private static final String[] WINDS = {"wind_jab", "wind_throw", "wind_slam", "wind_crouch", "wind_gather", "wind_aim"};
     private static final String[] HITS = {"hit_throw", "hit_slam", "hit_leap", "hit_release", "hit_aim", "stagger", "neutral"};
 
-    /** Cómo está colocado cuando no hace nada. */
-    public enum Posture { NONE, KNEEL, SIT }
+    /** Cómo está colocado cuando no hace nada, quieto y andando. Las {@code own} son de un solo cuerpo: con el de todos, de pie. */
+    public enum Posture {
+        NONE("idle", "walk", false), KNEEL("kneel", "kneel", false), SIT("sit", "sit", false),
+        /** Neferpitou cuando lo mueve Terpsícora, Razor esperando el balón e Illumi escondido en Zetsu. */
+        DANCE("idle_dance", "walk", true), RALLY("idle_rally", "walk", true), HIDDEN("walk_hidden", "walk_hidden", true);
+
+        public final String idle, walk;
+        public final boolean own;
+        private final RawAnimation still, moving;
+
+        Posture(String idle, String walk, boolean own) {
+            this.idle = idle;
+            this.walk = walk;
+            this.own = own;
+            still = RawAnimation.begin().thenLoop(idle);
+            moving = RawAnimation.begin().thenLoop(walk);
+        }
+    }
 
     private static final EntityDataAccessor<Byte> DATA_POSTURE =
             SynchedEntityData.defineId(AbstractNenNpc.class, EntityDataSerializers.BYTE);
@@ -145,6 +157,9 @@ public abstract class AbstractNenNpc extends PathfinderMob implements GeoEntity 
     @Nullable
     public final NpcBody body() { return NpcBody.of(getTextureLocation()); }
 
+    /** ¿Se le ve con él? Con {@code visuals_3d} apagado, todos llevan el mismo. */
+    public final boolean wearsOwn() { return body() != null && NenConfig.COMMON.enable3dModels.get(); }
+
     /**
      * Dispara una animacion puntual de "accion" (gesto o activacion de tecnica) que se reproduce
      * una vez. Usa el sistema nativo de animaciones disparables de GeckoLib sobre el controlador
@@ -157,10 +172,18 @@ public abstract class AbstractNenNpc extends PathfinderMob implements GeoEntity 
         }
     }
 
+    /** Lo mismo, cuando su cuerpo tiene uno propio para eso. */
+    public void act(Act act) { triggerAnim(body() == null ? act.common() : act.wire()); }
+
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(body() == null ? new AnimationController<>(this, "move", 4, this::move) : new StepController(this));
-        addActions(controllers);
+        if (body() == null) {
+            controllers.add(new AnimationController<>(this, "move", 4, this::move));
+            addActions(controllers);
+            return;
+        }
+        StepController steps = new StepController(this);
+        controllers.add(steps, new ActController(this, steps));
     }
 
     /** Los gestos y los golpes, que se piden desde el servidor. */
@@ -180,11 +203,8 @@ public abstract class AbstractNenNpc extends PathfinderMob implements GeoEntity 
 
     final PlayState move(AnimationState<AbstractNenNpc> state) {
         Posture posture = getPosture();
-        if (posture != Posture.NONE) return state.setAndContinue(posture == Posture.KNEEL ? KNEEL : SIT);
-        if (state.isMoving()) {
-            return state.setAndContinue(WALK);
-        }
-        return state.setAndContinue(IDLE);
+        if (posture.own && !wearsOwn()) posture = Posture.NONE;
+        return state.setAndContinue(state.isMoving() ? posture.moving : posture.still);
     }
 
     @Override
