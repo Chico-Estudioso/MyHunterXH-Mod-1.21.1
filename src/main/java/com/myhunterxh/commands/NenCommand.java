@@ -97,6 +97,13 @@ public final class NenCommand {
                                 .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
                                         java.util.Arrays.stream(com.myhunterxh.village.Round.values()).map(com.myhunterxh.village.Round::id), b))
                                 .executes(ctx -> bout(ctx.getSource(), StringArgumentType.getString(ctx, "cual"))))))
+                // /hxh origen <parte>  → «¿De dónde vengo?» por ahí, sin esperar estrellas ni a que sea de noche. Desde «talk», ya dentro de la aldea
+                .then(Commands.literal("origen")
+                        .requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("parte", StringArgumentType.word())
+                                .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                        java.util.Arrays.stream(com.myhunterxh.village.tale.Beat.values()).map(com.myhunterxh.village.tale.Beat::id), b))
+                                .executes(ctx -> origin(ctx.getSource(), StringArgumentType.getString(ctx, "parte")))))
                 // /hxh expedicion <distrito> [guarida|puerta|fin]  → con todo lo anterior hecho. «guarida», ya con los sellos o los recuerdos;
                 // «puerta», delante de una de la Segunda Muralla; «fin», con la Calamidad del distrito ya aguantada
                 .then(Commands.literal("expedicion")
@@ -284,10 +291,17 @@ public final class NenCommand {
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> robe(ctx.getSource())))
                 // /hxh raza <cuál>  → pasas a ser de esa raza y se abre su carnet; piezas <nota> → su mesa y con qué hacerse las diez; hatsu → despierta ya el suyo; aldea → le enseña el de su aldea
+                // /hxh raza forma  → te da la de tu raza, lista para usar; forma <cuál> → pasas a ser de esa raza y te transformas ya, también en las que aún no salen en el juego
                 .then(Commands.literal("raza")
                         .requires(s -> s.hasPermission(2))
                         .then(Commands.literal("hatsu").executes(ctx -> birth(ctx.getSource())))
                         .then(Commands.literal("aldea").executes(ctx -> village(ctx.getSource())))
+                        .then(Commands.literal("forma")
+                                .executes(ctx -> form(ctx.getSource(), ""))
+                                .then(Commands.argument("forma", StringArgumentType.word())
+                                        .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                                java.util.Arrays.stream(com.myhunterxh.race.form.Form.values()).map(f -> f.id), b))
+                                        .executes(ctx -> form(ctx.getSource(), StringArgumentType.getString(ctx, "forma")))))
                         .then(Commands.literal("piezas")
                                 .then(Commands.argument("nota", StringArgumentType.word())
                                         .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
@@ -407,6 +421,18 @@ public final class NenCommand {
         if (!NenCapabilityProvider.get(player).isNenUnlocked()) debug(source);
         var home = com.myhunterxh.village.Villages.of(NenCapabilityProvider.get(player).race().race());
         com.myhunterxh.village.Villages.visit(player, home == null ? com.myhunterxh.dimension.continent.Hollow.HUMANA : home, inside);
+        return 1;
+    }
+
+    /** La misión de su gente, por esa parte. Quien sea de una raza sin aldea todavía pasa a ser de la humana. Para probar. */
+    private static int origin(CommandSourceStack source, String id) {
+        ServerPlayer player = source.getPlayer();
+        var beat = com.myhunterxh.village.tale.Beat.byId(id);
+        if (player == null || !beat.id().equals(id)) return 0;
+        var cap = NenCapabilityProvider.get(player);
+        if (!cap.isNenUnlocked()) debug(source);
+        if (com.myhunterxh.village.Villages.of(cap.race().race()) == null) com.myhunterxh.race.Races.become(player, com.myhunterxh.race.Race.HUMANA, com.myhunterxh.nen.HunterClan.NONE);
+        com.myhunterxh.village.tale.Tales.jump(player, beat);
         return 1;
     }
 
@@ -854,6 +880,28 @@ public final class NenCommand {
         cap.setHatsuCooldown(own.id(), 0);
         NenCapabilityProvider.sync(player);
         source.sendSuccess(() -> Component.translatable(own.nameKey()), true);
+        return 1;
+    }
+
+    /** Le da la forma de su raza sin esperas. Si dice cuál, o si la suya aún no se ofrece en el juego, se la pone ya. */
+    private static int form(CommandSourceStack source, String which) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            source.sendFailure(Component.translatable("cmd.myhunterxh.players_only"));
+            return 0;
+        }
+        INenCapability cap = NenCapabilityProvider.get(player);
+        com.myhunterxh.race.form.Form named = com.myhunterxh.race.form.Form.byId(which), form = named != null ? named : com.myhunterxh.race.form.Form.of(cap.race().race());
+        if (named == null && !which.isEmpty()) {
+            source.sendFailure(Component.translatable("form.myhunterxh.no.unknown", which));
+            return 0;
+        }
+        if (!cap.race().is(form.race)) com.myhunterxh.race.Races.become(player, form.race, cap.getHunterClan());
+        NenCapabilityProvider.sync(player);
+        com.myhunterxh.race.form.Forms.grant(player, form);
+        if (named != null || !form.hasBody()) com.myhunterxh.race.form.Forms.become(player, form);
+        else com.myhunterxh.race.form.Forms.rested(player);
+        source.sendSuccess(() -> Component.translatable("form.myhunterxh.given", form.label()), true);
         return 1;
     }
 

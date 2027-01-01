@@ -12,7 +12,7 @@ El autor ha decidido (2026-12-31) que quien te hace renacer la primera vez es **
 
 El 2027-01-01 contestó de la **K1** a la **K4**: la flor va **delante** del trono, el talismán es su cebo, en el Palacio habla una voz firmada con interrogaciones, y hay un enemigo por renacer: la flor, PilarDeath y el final. Y en la **K5**, la A: [la voz no era del Primero, era Lo Olvidado](GUION-HISTORIA.md#de-quién-es-la-voz-).
 
-Ese mismo día dijo que sí de la **K6** a la **K10**, pidió repasarlas con calma y, ya por la mañana, dio el ok para empezar los tres renaceres nuevos, **dejándolos para la siguiente fase del mod, después de más mafias**. Antes de empezarlos se las vuelvo a enseñar:
+Ese mismo día dijo que sí de la **K6** a la **K10**, pidió repasarlas con calma y, ya por la mañana, dio el ok para empezar los tres renaceres nuevos, **dejándolos para la siguiente fase del mod, con [las tres familias](PROPUESTA-FAMILIAS.md) dentro**: una aldea por renacer. Antes de empezarlos se las vuelvo a enseñar:
 
 | | Pregunta | Dónde |
 |---|---|---|
@@ -24,13 +24,21 @@ Ese mismo día dijo que sí de la **K6** a la **K10**, pidió repasarlas con cal
 
 Los **nombres** ya los ha repasado: [`NOMBRES.md`](NOMBRES.md).
 
-## 2. La tercera opción al acabar una trama ✅
+## 2. El bloque grande
 
-Decidida del todo (TR6 y TR7, 2026-12-31). Está en [`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md#el-premio-de-acabar-una-trama-) y se construye cuando la colección de bestias (#341) esté en el juego.
+Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres familias están decididos, y escritos en **[`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md)**. Quedan cinco cosas por hablar:
 
-## 3. Las bestias que hablan ⏸️
+| | Pregunta | Lo que haría |
+|---|---|---|
+| **BG1** | [Las fichas de los tutores nuevos](DISENO-BLOQUE-GRANDE.md#las-fichas). ¿Cuáles quitas o cambias? | Las que hay |
+| **BG2** | ¿Cómo conoces a los dieciocho instructores de ahora? | Te traigo la lista, con un sitio y un encargo para cada uno |
+| **BG3** | Las Manos de asesino de los Zoldyck y la nata «Sangre de asesino» hacen casi lo mismo | Quitarle a la nata lo de desaparecer, y dejarle lo de aguantar venenos y rayos |
+| **BG4** | La hoja de la mano y la nata «Mano ladrona» roban técnicas las dos | Que convivan: la hoja es una sola y cuesta lo normal; la nata cambia cuantas veces quieras y cuesta más aura |
+| **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
 
-**En espera, por orden del autor (2026-12-31).** Las lleva por otro lado: no se construye nada, ni hace falta contestar las B1 a B5 de [`GUION-BESTIAS.md`](GUION-BESTIAS.md).
+## 3. La tercera opción al acabar una trama ✅
+
+Decidida del todo (TR6 y TR7, 2026-12-31). Está en [`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md#el-premio-de-acabar-una-trama-) y ya se puede construir: la colección de bestias (#341) está en el juego.
 
 ## 4. Ya está en el juego así
 
@@ -60,28 +68,9 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
 
-### Más mafias: lo siguiente
-
-El autor lo quiere antes que los tres renaceres (2027-01-01). El guion está escrito y **espera que lo confirme**: **[`PROPUESTA-FAMILIAS.md`](PROPUESTA-FAMILIAS.md)**.
-
-| | Pregunta | Lo que haría |
-|---|---|---|
-| **JV1** | ¿Qué dan los jefes de la mafia la segunda vez? | El mejor cofre de un campamento, y una pegatina distinta por cada uno |
-| **JV2** | ¿Desde cuándo pueden salir? | Desde que La Vena entra en casa de los Yevia |
-| **JV3** | ¿Valen las cuatro frases que dicen al verte? | [Las del guion](PROPUESTA-FAMILIAS.md#los-jefes-que-vuelven) |
-| **JV4** | ¿El papel no se reinicia? La gente te olvida, lo escrito se queda | Sí |
-| **JV5** | ¿Los Yevia entraron detrás de ti, los Grin ya estaban y Bernarda Blue se fue lejos a propósito? | Sí |
-| **JV6** | ¿Te vale **Bernarda Blue**, el único nombre nuevo? | Sí |
-| **JV7** | ¿El Ojo de Aura estaba en depósito, y quien lo dejó es la voz? | Sí: une las mafias con los tres últimos renaceres |
-| **JV8** | ¿Aparte de la historia, o hace falta para el tercer renacer? | Aparte |
-
 ## 6. Los instructores
 
-Contestadas casi todas el 2026-12-31. El repaso entero, con sus notas y sus fallos: **[`REVISION-INSTRUCTORES.md`](REVISION-INSTRUCTORES.md)**. Queda una, que es historia:
-
-| | Pregunta | Por defecto |
-|---|---|---|
-| **IN4** | El Especialista no tiene a nadie en Avanzado, y el Emisor nadie suyo entre Leorio y Greed Island. ¿Quién? | Se queda como está. Al Emisor le ayuda Lanza de Sangre, que pasa a enseñarla Leorio |
+Contestadas todas. El repaso entero, con sus notas y sus fallos: **[`REVISION-INSTRUCTORES.md`](REVISION-INSTRUCTORES.md)**. La última, el hueco del Especialista en Avanzado (**IN4**), lo llena «Dos en uno», de [los veinticuatro Hatsus nuevos](DISENO-BLOQUE-GRANDE.md#2--veinticuatro-hatsus).
 
 ## 7. Las tres últimas tramas
 
@@ -97,6 +86,7 @@ Los argumentos los confirmaste tú; esto son detalles que puse yo. **Ya están e
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
+- ✅ **El bloque grande y JV1 a JV8** (2027-01-01): todo lo decidido está en [`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md) y en [`PROPUESTA-FAMILIAS.md`](PROPUESTA-FAMILIAS.md). Se quitan los cinco sellos que protegían el terreno y la nata «Ojos encendidos».
 - ✅ **O1 a O8** (2027-01-01): el guion de [`¿De dónde vengo?`](GUION-ORIGEN.md) vale entero, la voz habla en la visión y la aldea humana se llama **Cruelo**.
 - ✅ **FO1 a FO5** (2027-01-01): [la forma de cada raza](DISENO-FORMAS.md). **Sin tecla nueva:** un botón «Evolución» en el menú de Hatsus, o mantener diez segundos la tecla de la bestia. El lobo y la orca llevan a alguien, cada una tiene su pega, Rampage se alarga y la forma se queda al renacer.
 - ✅ **Los nombres** (2027-01-01): los 41 que cambió el autor, en [`NOMBRES.md`](NOMBRES.md).

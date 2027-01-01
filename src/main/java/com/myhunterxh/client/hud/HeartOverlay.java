@@ -72,7 +72,7 @@ public final class HeartOverlay {
             sprite(g, "container_" + hard, x0 + i * STEP, y0 - ROW);
             sprite(g, (state.equals("withered_") ? state : "absorbing_") + hard + (i * 2 + 1 == extra ? "half" : "full"), x0 + i * STEP, y0 - ROW);
         }
-        if (!ClientFusion.isFused()) number(g, mc, health, Mth.ceil(p.getMaxHealth()), extra, y0);
+        if (!ClientFusion.isFused() && !com.myhunterxh.client.race.form.ClientForm.isFighting()) number(g, mc, health, Mth.ceil(p.getMaxHealth()), extra, y0);
         RenderSystem.disableBlend();
     }
 

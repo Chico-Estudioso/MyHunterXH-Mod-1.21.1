@@ -1,6 +1,10 @@
 package com.myhunterxh.client.screen;
 
 import com.myhunterxh.client.ClientNenData;
+import com.myhunterxh.client.NenKeyMappings;
+import com.myhunterxh.client.race.form.ClientForm;
+import com.myhunterxh.client.race.form.FormBar;
+import com.myhunterxh.client.race.form.FormInput;
 import com.myhunterxh.client.ui.HatsuIcons;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.expedition.Vow;
@@ -14,9 +18,12 @@ import com.myhunterxh.hatsu.custom.HatsuLookup;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.network.SetLoadoutPacket;
 import com.myhunterxh.race.birth.BirthHatsu;
+import com.myhunterxh.race.form.Form;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
@@ -26,7 +33,8 @@ import java.util.Locale;
 
 /**
  * Tus Hatsus y las ocho ranuras de combate. Se elige una técnica en la lista, a la derecha se ve qué hace, y se equipa con el
- * botón, pinchándola otra vez o pulsando el número de la ranura. Clic derecho en una ranura la vacía. Se guarda al momento.
+ * botón, pinchándola otra vez o pulsando el número de la ranura. Clic derecho en una ranura la vacía. Se guarda al momento. Quien tiene la forma de su
+ * raza, se transforma desde aquí: arriba, junto al de cerrar.
  */
 public class HatsuLoadoutScreen extends PickScreen {
 
@@ -141,7 +149,40 @@ public class HatsuLoadoutScreen extends PickScreen {
             for (int i = 0; i < pages.size(); i++) g.fill(x + i * each, y + 13, x + (i + 1) * each - 2, y + 14, color(pages.get(i)));
         }
         for (int i = 0; i < LINKS.size(); i++) drawBackChip(g, linkX(i), top() + 3, mouseX, mouseY, link(i));
+        evolution(g, mouseX, mouseY);
         slots(g, mouseX, mouseY);
+    }
+
+    // ── La forma de su raza ───────────────────────────────────────────────────
+
+    private int evolutionX() { return left() + 10 + backChipWidth(backLabel()); }
+
+    /** Lo que pone en el botón: transformarse, lo que falta para poder, o volver. */
+    private static String evolutionText() {
+        INenCapability cap = ClientNenData.localPlayer();
+        if (ClientForm.isWorn()) return Component.translatable("form.myhunterxh.button.back").getString();
+        int wait = cap == null ? 0 : cap.form().waitTicks();
+        return (wait > 0 ? Component.translatable("form.myhunterxh.button.wait", (wait + 19) / 20) : Component.translatable("form.myhunterxh.button")).getString();
+    }
+
+    /** Solo le sale a quien tiene una forma. Lo que le falta para repetir se va llenando por debajo. */
+    private void evolution(GuiGraphics g, int mouseX, int mouseY) {
+        Form form = ClientForm.offered();
+        if (form == null) return;
+        String text = evolutionText();
+        int x = evolutionX(), y = top() + 3, w = backChipWidth(text), color = 0xFF000000 | form.race.color;
+        drawBackChip(g, x, y, mouseX, mouseY, text);
+        g.fill(x, y + 12, x + w, y + 13, 0xFF3A3448);
+        g.fill(x, y + 12, x + Math.round(w * ClientForm.waitDone(ClientNenData.localPlayer().form())), y + 13, color);
+    }
+
+    private boolean overEvolution(double mx, double my) { return ClientForm.offered() != null && inBackChip(mx, my, evolutionX(), top() + 3, evolutionText()); }
+
+    /** Se cierra para que se vea: los cinco segundos se pasan quieto y mirando. Si aún le falta, lo dice el propio botón. */
+    private void evolve() {
+        if (ClientForm.isTurning() || !ClientForm.isWorn() && ClientNenData.localPlayer().form().waitTicks() > 0) return;
+        FormInput.button();
+        onClose();
     }
 
     private static String link(int i) {
@@ -156,6 +197,11 @@ public class HatsuLoadoutScreen extends PickScreen {
 
     @Override
     protected boolean headClick(double mx, double my) {
+        if (overEvolution(mx, my)) {
+            click();
+            evolve();
+            return true;
+        }
         for (int i = 0; i < LINKS.size(); i++) {
             if (!inBackChip(mx, my, linkX(i), top() + 3, link(i))) continue;
             click();
@@ -259,6 +305,13 @@ public class HatsuLoadoutScreen extends PickScreen {
 
     @Override
     protected void late(GuiGraphics g, int over, int mouseX, int mouseY) {
+        if (overEvolution(mouseX, mouseY)) {
+            Form form = ClientForm.offered();
+            List<FormattedCharSequence> tip = new ArrayList<>(this.font.split(form.label().copy().withStyle(ChatFormatting.BOLD), 200));
+            tip.addAll(FormBar.tip(this.font, form, 200));
+            tip.addAll(this.font.split(Component.translatable("form.myhunterxh.button.how", NenKeyMappings.NEN_BEAST.getTranslatedKeyMessage()).withStyle(ChatFormatting.DARK_GRAY), 200));
+            g.renderTooltip(this.font, tip, mouseX, mouseY);
+        }
         for (int i = 0; i < SLOTS; i++) {
             if (!hit(mouseX, mouseY, slotX(i), slotY(), slotW() - 3, SLOT_H) || equipped[i].isEmpty()) continue;
             HatsuTechnique t = HatsuLookup.resolve(ClientNenData.localPlayer(), equipped[i]);

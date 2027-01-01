@@ -118,6 +118,11 @@ import com.myhunterxh.phone.PhoneLogic;
 import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.race.birth.BirthHatsu;
 import com.myhunterxh.race.birth.Births;
+import com.myhunterxh.race.form.Form;
+import com.myhunterxh.race.form.Forms;
+import com.myhunterxh.client.race.form.ClientForm;
+import com.myhunterxh.client.race.form.FormInput;
+import com.myhunterxh.network.FormActionPacket;
 import com.myhunterxh.squad.Camps;
 import com.myhunterxh.squad.Faction;
 import com.myhunterxh.squad.Place;
@@ -248,6 +253,9 @@ import com.myhunterxh.network.AppearancePacket;
 import com.myhunterxh.robe.Appearance;
 import com.myhunterxh.robe.Robes;
 import com.myhunterxh.client.robe.RobeLooks;
+import com.myhunterxh.client.screen.TaleMarkScreen;
+import com.myhunterxh.client.screen.TalePageScreen;
+import com.myhunterxh.client.screen.TaleVisionScreen;
 import com.myhunterxh.nen.system.RivalSheets;
 import com.myhunterxh.network.OpenIslandMapPacket;
 import com.myhunterxh.network.OpenStoryChoicePacket;
@@ -277,6 +285,7 @@ import com.myhunterxh.shu.ShuApp;
 import com.myhunterxh.shu.ShuCategory;
 import com.myhunterxh.story.underworld.UnderworldChapter;
 import com.myhunterxh.story.underworld.UnderworldStory;
+import com.myhunterxh.village.tale.Beat;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -303,6 +312,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
@@ -478,12 +488,14 @@ public final class ClientCheck {
         });
 
         NenConfig.COMMON.squadOn.set(false); // que ninguno salga en la foto de otra cosa
+        NenConfig.COMMON.taleOn.set(false); // ni la visión, encima de otra pantalla
         int before = STEPS.size();
         if (does("pantallas")) screens(mc);
         if (PART.equals("razas")) {
             for (Race r : Race.values()) screen(mc, "personaje-raza-" + r.id, () -> new CharacterCreationScreen().step(1, r, 0));
             races(mc);
             pieces(mc);
+            forms(mc);
         }
         if (does("mundo")) {
             coliseum(mc);
@@ -551,6 +563,33 @@ public final class ClientCheck {
                 for (CardDef c : Cards.all()) if (n++ % 3 != 2) cap.addCard(c.id(), 1 + n % 3); // un álbum con huecos
                 NenCapabilityProvider.sync(p);
             });
+        });
+    }
+
+    private static void beastScreens(Minecraft mc) {
+        screen(mc, "bestias", () -> {
+            var data = new net.minecraft.nbt.CompoundTag();
+            data.putBoolean("unlocked", true);
+            data.putInt("count", 3);
+            data.putInt("fenix", 18);
+            data.putInt("bloop", 62);
+            data.putInt("hidra", 10);
+            data.putString("selected", "bloop");
+            data.putString("asking", "bloop");
+            data.putString("request", "OFFERED");
+            data.putString("task", "task.bloop");
+            return com.myhunterxh.client.screen.BeastScreen.sample(data, false);
+        });
+        for (boolean warning : new boolean[]{false, true}) screen(mc, warning ? "bestias-aviso" : "bestias-prueba", () -> {
+            var data = new net.minecraft.nbt.CompoundTag();
+            data.putBoolean("unlocked", true);
+            data.putBoolean("reborn", true);
+            data.putInt("count", 1);
+            data.putInt("pegaso", 98);
+            data.putString("selected", "pegaso");
+            data.putString("testing", "pegaso");
+            data.putInt("wins", 3);
+            return com.myhunterxh.client.screen.BeastScreen.sample(data, warning);
         });
     }
 
@@ -1489,6 +1528,7 @@ public final class ClientCheck {
         }));
         then(6, () -> { });
         screen(mc, "gacha", GachaScreen::new);
+        beastScreens(mc);
         screen(mc, "gacha-premio", () -> {
             GachaScreen.reveal(new GachaPrize.Won(Component.translatable("item.myhunterxh.card_beast_guardian"), new ItemStack(ModItems.UTILITY_CARDS.get("beast_guardian").get()), 0xFFFFC94A));
             return new GachaScreen();
@@ -1629,6 +1669,7 @@ public final class ClientCheck {
         pieces(mc);
         caldera(mc);
         births(mc);
+        forms(mc);
         // Los siete jefes en su arena, cada uno con un ataque a punto de caer.
         String[][] shots = {{"illumi", "needle_fan"}, {"illumi", "shadow_needle"}, {"hisoka", "feint"}, {"razor", "serve"},
                 {"pouf", "decoys"}, {"uvogin", "big_bang"}, {"uvogin", "bull_charge"}, {"neferpitou", "doctor_blythe"},
@@ -2965,6 +3006,7 @@ public final class ClientCheck {
         beast.setYBodyRot(yaw);
         INenCapability cap = NenCapabilityProvider.get(p);
         beast.initFromOwner(p, cap.getHunterLevel(), cap.getNenType());
+        beast.lendFor(Integer.MAX_VALUE); // Figura de la foto, independiente de la compañera del jugador.
         p.serverLevel().addFreshEntity(beast);
         return beast;
     }
@@ -3431,6 +3473,42 @@ public final class ClientCheck {
         });
     }
 
+    /** «¿De dónde vengo?»: la visión en cuatro momentos, la marca a medio salir y entera, la hoja con lo escrito y con lo que no, y lo que sale en Misiones. */
+    private static void origin(Minecraft mc) {
+        String home = Hollow.HUMANA.id();
+        float[] moments = {1.4F, 3, 6.6F, 9.5F}; // despertar, la plaza, quien se vuelve y la voz
+        for (int i = 0; i < moments.length; i++) {
+            float at = moments[i];
+            screen(mc, "origen-vision-" + i, () -> new TaleVisionScreen(home, at));
+        }
+        screen(mc, "origen-marca-saliendo", () -> new TaleMarkScreen(home, 1.4F));
+        screen(mc, "origen-marca", () -> new TaleMarkScreen(home, 4));
+        screen(mc, "origen-hoja", () -> new TalePageScreen(home, false));
+        screen(mc, "origen-hoja-gyo", () -> new TalePageScreen(home, true));
+        for (Beat b : List.of(Beat.MARK, Beat.PAGE, Beat.TRAIL, Beat.DOOR, Beat.STONE, Beat.CHIEF)) {
+            then(1, () -> server(p -> {
+                INenCapability cap = NenCapabilityProvider.get(p);
+                cap.innate().setRebirths(1);
+                cap.setHunterRank(HunterRank.STAR_1);
+                CompoundTag all = new CompoundTag(), mine = new CompoundTag(), tale = new CompoundTag();
+                tale.putString("beat", b.id());
+                mine.put("tale", tale);
+                mine.putInt("wins", b == Beat.CHIEF ? Round.values().length : 0);
+                all.put(home, mine);
+                cap.village().load(all);
+                NenCapabilityProvider.sync(p);
+            }));
+            then(12, () -> { if (!NenCapabilityProvider.get(mc.player).village().tale(Hollow.HUMANA).is(b)) error("El cliente no se entera de que la misión va por " + b); });
+            screen(mc, "origen-mision-" + b.id(), () -> phone().missions(b == Beat.CHIEF ? MissionLog.Kind.PEOPLE : MissionLog.Kind.ORIGIN));
+        }
+        then(1, () -> server(p -> {
+            p.getInventory().add(new ItemStack(ModItems.RAVEN_FEATHER.get()));
+            p.getInventory().add(new ItemStack(ModItems.RAVEN_MEDALLION.get()));
+            p.inventoryMenu.broadcastChanges();
+            NenCapabilityProvider.get(p).innate().setRebirths(0);
+        }));
+    }
+
     /** Los seis Hatsus de nacimiento: su pestaña, dormido y despierto, la barra con lo que cuesta cada uno, y los seis en marcha. Y el de la aldea, sin aprender y aprendido. */
     private static void births(Minecraft mc) {
         List<String> had = new ArrayList<>();
@@ -3536,6 +3614,7 @@ public final class ClientCheck {
         }));
         then(12, () -> { if (NenCapabilityProvider.get(mc.player).village().wins(Hollow.HUMANA) != Round.TWINS.ordinal()) error("El cliente no se entera de cómo lleva el torneo"); });
         screen(mc, "gente-torneo", () -> new PeopleScreen(null));
+        origin(mc);
         then(1, () -> server(p -> {
             NenCapabilityProvider.get(p).village().load(new CompoundTag());
             Races.become(p, Race.HUMANA, HunterClan.NONE);
@@ -3548,6 +3627,102 @@ public final class ClientCheck {
             INenCapability cap = NenCapabilityProvider.get(mc.player);
             if (cap.hasLearnedHatsu("mollogones") || cap.hasLearnedHatsu("dentellada")) error("Al cambiar de raza se quedan los Hatsus de la otra");
         });
+    }
+
+    /** La forma de cada raza: el botón del menú, los segundos de cambiar, las cuatro de viaje por delante, por detrás y desde los ojos, y la barra de las de pelea. */
+    private static void forms(Minecraft mc) {
+        Vec3[] home = new Vec3[1];
+        then(1, () -> server(p -> {
+            clearStage(p);
+            home[0] = p.position();
+            p.setGameMode(GameType.SURVIVAL); // en creativo se vuela de otra manera
+            Races.become(p, Race.LOBO, HunterClan.NONE);
+            Forms.grant(p, Form.LOBO);
+        }));
+        then(20, () -> {
+            if (ClientForm.offered() != Form.LOBO) error("El cliente no se entera de que tiene una forma");
+            mc.getToasts().clear();
+            ClientSpeech.clear();
+        });
+        screen(mc, "evolucion", HatsuLoadoutScreen::new);
+        then(1, () -> { inside(mc); FormInput.button(); });
+        then(60, () -> photo(mc, "forma-cambiando"));
+        then(75, () -> { if (ClientForm.worn() != Form.LOBO) error("El botón no transforma"); });
+        for (Form form : Form.values()) {
+            if (!form.travels) continue;
+            boolean swims = form == Form.ORCA;
+            double far = form.flies() ? 1.0 : 2.1;
+            then(1, () -> server(p -> {
+                p.teleportTo(home[0].x, home[0].y, home[0].z);
+                if (swims) pool(p, home[0], true);
+                Races.become(p, form.race, HunterClan.NONE);
+                Forms.become(p, form);
+            }));
+            then(20, () -> { if (ClientForm.worn() != form) error("El cliente no se entera de que es " + form.id); });
+            // Yendo hacia un lado: se le empuja a mano, que con otra cámara puesta el juego no hace caso a las teclas.
+            for (int k = 0; k < (swims ? 3 : 10); k++) {
+                then(0, () -> {
+                    mc.player.setYRot(90);
+                    mc.player.setDeltaMovement(-0.3, form.flies() ? 0.3 : swims ? 0 : mc.player.getDeltaMovement().y, 0);
+                    Vec3 at = mc.player.position();
+                    view(mc, at.add(-0.9 * far, swims ? 4.4 : 1.0 * far, 1.9 * far), at.add(0, form.size().height() / 2, 0));
+                });
+            }
+            then(0, () -> photo(mc, "forma-" + form.id + "-delante"));
+            then(1, () -> {
+                Vec3 at = mc.player.position();
+                view(mc, at.add(1.3 * far, swims ? 4.4 : 0.9 * far, -1.7 * far), at.add(0, form.size().height() / 2, 0));
+            });
+            then(2, () -> photo(mc, "forma-" + form.id + "-detras"));
+            then(1, () -> {
+                inside(mc);
+                mc.player.setYRot(0);
+                mc.player.setXRot(form == Form.CUERVO ? 25 : 5);
+                if (form == Form.CUERVO) PacketDistributor.sendToServer(new FormActionPacket(Forms.USE, true)); // la señal, en el suelo
+                if (form == Form.MURCIELAGO) server(p -> npc(p, ModWorldNpcs.MATON.get(), 1.5, 6, 180, AbstractNenNpc.Posture.NONE)); // a quien le llega el eco
+            });
+            then(form == Form.MURCIELAGO ? 70 : 20, () -> photo(mc, "forma-" + form.id + "-yo"));
+            then(1, () -> server(p -> {
+                Forms.leave(p, null);
+                if (swims) pool(p, home[0], false);
+                p.removeAllEffects();
+                clear(p);
+            }));
+        }
+        for (Form form : List.of(Form.ARMAZON, Form.RAMPAGE)) {
+            then(1, () -> server(p -> {
+                p.teleportTo(home[0].x, home[0].y, home[0].z);
+                Races.become(p, form.race, HunterClan.NONE);
+                Forms.become(p, form);
+            }));
+            then(20, () -> { mc.player.setXRot(0); PacketDistributor.sendToServer(new FormActionPacket(form == Form.ARMAZON ? 0 : 2, true)); });
+            then(20, () -> { if (form == Form.ARMAZON) PacketDistributor.sendToServer(new FormActionPacket(2, true)); });
+            then(25, () -> photo(mc, "forma-" + form.id + "-barra"));
+        }
+        then(1, () -> server(p -> {
+            Forms.leave(p, null);
+            Forms.revoke(p, Form.LOBO);
+            Forms.rested(p);
+            Races.become(p, Race.HUMANA, HunterClan.NONE);
+            NenCapabilityProvider.sync(p);
+            p.removeAllEffects();
+            p.setHealth(p.getMaxHealth());
+            p.getFoodData().setFoodLevel(20);
+            p.setGameMode(GameType.CREATIVE);
+            p.teleportTo(home[0].x, home[0].y, home[0].z);
+        }));
+        then(20, () -> { if (ClientForm.isWorn()) error("El cliente sigue con otra forma"); });
+    }
+
+    /** Una pecera alrededor de ese sitio, o fuera. Solo ocupa el aire que hubiera. */
+    private static void pool(ServerPlayer p, Vec3 middle, boolean on) {
+        int far = 5;
+        BlockPos center = BlockPos.containing(middle);
+        for (BlockPos at : BlockPos.betweenClosed(center.offset(-far, 0, -far), center.offset(far, 2, far))) {
+            BlockState was = p.level().getBlockState(at);
+            boolean edge = Math.abs(at.getX() - center.getX()) == far || Math.abs(at.getZ() - center.getZ()) == far;
+            if (on ? was.isAir() : was.is(Blocks.GLASS) || was.is(Blocks.WATER)) p.level().setBlock(at.immutable(), (on ? edge ? Blocks.GLASS : Blocks.WATER : Blocks.AIR).defaultBlockState(), Block.UPDATE_CLIENTS);
+        }
     }
 
     /** Deja libre el sitio de delante. */

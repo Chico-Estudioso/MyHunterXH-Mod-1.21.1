@@ -45,7 +45,7 @@ final class DodgeInput {
 
     private static boolean canDodge() {
         INenCapability cap = ClientNenData.localPlayer();
-        return cap != null && cap.isNenActivated() && NenConfig.COMMON.attrDodgeEnabled.get()
+        return cap != null && cap.form().worn() == null && cap.isNenActivated() && NenConfig.COMMON.attrDodgeEnabled.get()
                 && HunterAttributes.has(cap, HunterAttribute.AGILIDAD, 2);
     }
 }

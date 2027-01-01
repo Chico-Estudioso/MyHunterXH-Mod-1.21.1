@@ -59,6 +59,10 @@ public record NenTechniquePacket(Action action) implements CustomPacketPayload {
             if (!(context.player() instanceof ServerPlayer player)) return;
             INenCapability cap = NenCapabilityProvider.get(player);
             if (!cap.isNenUnlocked()) return;
+            if (com.myhunterxh.race.form.Forms.isTravelling(player)) {
+                com.myhunterxh.race.form.Forms.say(player, "aura");
+                return;
+            }
 
             boolean changed = switch (payload.action) {
                 case TOGGLE_AURA -> AuraActivation.toggle(player, cap);

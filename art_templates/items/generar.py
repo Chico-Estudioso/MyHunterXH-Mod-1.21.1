@@ -299,6 +299,32 @@ def scented_rag(i):
     for x, h in ((10.4, 2.6), (16.4, .8), (22.4, 3.2)): i.line([(x, h + 7.4), (x + 1.7, h + 5), (x, h + 2.6), (x + 1.7, h)], 1.4, (150, 214, 132), bevel=0)
 
 
+@icon(halo=(150, 130, 220))
+def raven_feather(i):
+    black, blue = (52, 46, 74), (92, 104, 176)
+    # Una pluma de cuervo, con el cañón claro y el brillo azul de un lado. Un par de barbas sueltas.
+    i.tilt(38).poly([(16, .6), (19.6, 5), (21, 11), (20.4, 17.6), (18, 23.2), (16, 25.6)], blue, bevel=1.2, down=black)
+    i.poly([(16, .6), (12.8, 5.4), (11.4, 11.6), (12, 18), (14, 23), (16, 25.6)], black, bevel=1.2)
+    for y, w in ((8.6, 4.6), (13.4, 4.8), (18, 4)): i.line([(16, y + 2.4), (16 + w * .8, y - .6)], .7, dark(blue, .35), bevel=0).line([(16, y + 2.4), (16 - w * .8, y - .4)], .7, light(black, .22), bevel=0)
+    i.cut(lambda h: h.poly([(21.4, 13.4), (17.4, 16), (21.6, 15.4)], WHITE)).cut(lambda h: h.poly([(10.8, 17.2), (14.6, 20), (11.4, 19.6)], WHITE))
+    i.line([(16, 3), (16, 31)], 1.1, (222, 216, 236), bevel=0)
+
+
+@icon(halo=(150, 130, 220))
+def raven_medallion(i):
+    silver, wing = (196, 204, 222), (40, 34, 58)
+    # Plata gastada con un ala negra, y la cadena de la que no se separaba.
+    i.arc(16, 9.4, 9.6, 1.9, dark(silver, .3), 190, 350, ry=8.4, bevel=.8)
+    for a in range(200, 350, 22): i.ell(16 + 9.6 * cos(a * pi / 180), 9.4 + 8.4 * sin(a * pi / 180), 1.15, silver, bevel=.5)
+    i.ell(16, 19.4, 11.2, silver, bevel=1.8).ell(16, 19.4, 8.7, dark(silver, .22), bevel=0, down=dark(silver, .08))
+    # La misma ala de la marca (art_templates/marks), en pequeño: las plumas largas y el hueso encima.
+    for k in range(5):
+        t, a = k / 4, (176 - 72 * k / 4) * pi / 180
+        x, y, l = 15.4 + 5.8 * t, 15.8 + 6.4 * t ** 1.5, 7.6 - 2.4 * t
+        i.line([(x, y), (x + l * cos(a), y + l * sin(a))], 2.2, wing if k % 2 == 0 else light(wing, .2), bevel=0)
+    i.line([(21.8, 23.6), (20.8, 19), (18, 16), (14.6, 15)], 1.9, wing, bevel=0).spark(22.8, 12.8, 1.9)
+
+
 @icon(halo=(196, 160, 255))
 def nen_bandages(i):
     cloth = (238, 230, 214)

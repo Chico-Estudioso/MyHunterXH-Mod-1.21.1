@@ -1,5 +1,7 @@
 # Diseño del Gacha de Nen
 
+**Bestias de Nen** abre una [colección independiente](DISENO-FORMA-HIBRIDA.md#cómo-se-consigue). Cada tirada cuesta una ficha, con la misma probabilidad para cada bestia que falte. Con las nueve se desactiva el botón. Se conserva la tabla de premios de la máquina.
+
 Fuente de los **Maus extra** por tipo (1ª tanda). Decisiones confirmadas con el usuario.
 
 ![La máquina de Gacha y un premio](img/gacha.jpg)

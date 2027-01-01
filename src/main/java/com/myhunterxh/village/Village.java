@@ -2,8 +2,10 @@ package com.myhunterxh.village;
 
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.dimension.continent.Hollow;
+import com.myhunterxh.entity.AbstractNenNpc.Posture;
 import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.plot.Stage;
+import com.myhunterxh.village.tale.Elder;
 import com.myhunterxh.worldgen.site.Site;
 import com.myhunterxh.worldgen.SiteDrawing;
 import net.minecraft.core.BlockPos;
@@ -64,7 +66,7 @@ final class Village implements CastEntity.Part {
             Kin kin = Kin.byId(it.who());
             if (kin == null) continue;
             int which = met.merge(kin, 1, Integer::sum) - 1;
-            if (Tourney.isOut(home, kin)) { // está en la piedra, peleando
+            if (Tourney.isOut(home, kin) || kin == Kin.GUARD && Elder.hasLeft(level, home)) { // está en la piedra, peleando, o se ha ido a ver mundo
                 if (here[i] != null && !here[i].isRemoved()) here[i].discard();
                 here[i] = null;
                 continue;
@@ -88,6 +90,36 @@ final class Village implements CastEntity.Part {
         return who;
     }
 
+    // ── Moverlos ──────────────────────────────────────────────────────────────
+
+    /** Le cambia el sitio: va hacia allí andando y se queda. Con {@code from}, aparece antes ahí. */
+    boolean send(Kin kin, @Nullable BlockPos from, BlockPos to) {
+        CastEntity who = one(kin);
+        if (who == null) return false;
+        if (from != null) who.moveTo(from, who.getYRot(), 0);
+        who.restrictTo(to, 1);
+        return true;
+    }
+
+    /** Los que pasean se acercan a mirar. */
+    void gather(BlockPos to) {
+        for (int i = 0; i < here.length; i++) {
+            Kin kin = Kin.byId(plan.get(i).who());
+            if (kin != null && kin.roams > 1 && here[i] != null && !here[i].isRemoved()) here[i].restrictTo(to, 4);
+        }
+    }
+
+    /** Cada uno, otra vez a lo suyo. */
+    void settle() {
+        for (int i = 0; i < here.length; i++) {
+            SiteDrawing.Person it = plan.get(i);
+            Kin kin = Kin.byId(it.who());
+            if (kin == null || here[i] == null || here[i].isRemoved()) continue;
+            here[i].setPosture(Posture.NONE);
+            here[i].restrictTo(Villages.at(home, it.x(), it.y(), it.z()), kin.roams);
+        }
+    }
+
     void close() {
         open = false;
         for (int i = 0; i < here.length; i++) {
@@ -100,6 +132,6 @@ final class Village implements CastEntity.Part {
     public void talk(ServerPlayer p, CastEntity who) {
         who.getNavigation().stop();
         who.getLookControl().setLookAt(p, 60, 30);
-        if (who == one(Kin.ELDER)) Tourney.offer(p, home, who);
+        if (who == one(Kin.ELDER)) Elder.talk(p, home);
     }
 }

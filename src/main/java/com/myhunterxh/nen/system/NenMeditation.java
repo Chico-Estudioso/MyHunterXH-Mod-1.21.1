@@ -25,6 +25,7 @@ public final class NenMeditation {
         int interval = NenConfig.COMMON.meditationIntervalTicks.get();
         if (interval <= 0 || player.tickCount % interval != 0) return false;
         if (!nearMeditationStone(player)) return false;
+        com.myhunterxh.beast.BeastBonds.meditate(player, cap);
 
         // Reinicio del contador diario al cambiar de dia de juego.
         long day = player.serverLevel().getDayTime() / 24000L;

@@ -28,6 +28,10 @@ import com.myhunterxh.phone.Visits;
 import com.myhunterxh.plot.Plots;
 import com.myhunterxh.plot.cartel.CartelEnBlanco;
 import com.myhunterxh.story.FirstStep;
+import com.myhunterxh.village.Kin;
+import com.myhunterxh.village.tale.Beat;
+import com.myhunterxh.village.tale.Tale;
+import com.myhunterxh.village.tale.Tales;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -185,6 +189,7 @@ final class MissionPanel {
             case STEP -> e.hidden() ? "" : face(e.step(), cap);
             case LESSONS -> java.util.Arrays.stream(MentorRank.values()).flatMap(r -> Bonds.known(cap, r)).findFirst().map(t -> t.id).orElse("");
             case TECHNIQUE -> caller(cap);
+            case ORIGIN, PEOPLE -> kin(cap);
             default -> "";
         };
         if (!who.isEmpty() && actor.render(g, who, cx - 40, y + 3, cx + 40, y + tall - 2, mouseX, mouseY)) return;
@@ -196,6 +201,15 @@ final class MissionPanel {
     private static String caller(INenCapability cap) {
         NextTechnique goal = NextTechnique.of(cap);
         return goal == null ? "" : goal.teacher() == null ? PhoneContacts.Contact.NETERO.id : goal.teacher().id;
+    }
+
+    /** De quien se habla en «¿De dónde vengo?». A quien le sigue no se le enseña hasta que la ve. */
+    private static String kin(INenCapability cap) {
+        Tale t = Tales.of(cap);
+        if (t == null || t.is(Beat.TRAIL)) return "";
+        if (t.is(Beat.MARK)) return "gon";
+        if (t.is(Beat.PAGE)) return "netero";
+        return (t.is(Beat.DOOR) ? Kin.GUARD : Kin.ELDER).who(Tales.home(cap), 0).actor();
     }
 
     private static String face(FirstStep step, INenCapability cap) {
@@ -277,6 +291,8 @@ final class MissionPanel {
         else if (e.kind() == Kind.TOMB || e.kind() == Kind.TOMBS) out.add(open(mc, "open.tombs", x, y, w, new TombScreen(in)));
         else if (e.kind() == Kind.CONSULT || e.kind() == Kind.CONSULTS) out.add(open(mc, "open.clinic", x, y, w, new ClinicScreen(in, ClinicScreen.NOBODY)));
         else if (e.kind() == Kind.PLOT && e.state() == State.OPEN && Plots.canPoint(ClientNenData.localPlayer())) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, true, () -> send("plot:point")));
+        else if (e.kind() == Kind.ORIGIN || e.kind() == Kind.PEOPLE) origin(x, y, w, out);
+        else if (e.kind() == Kind.BEASTS) out.add(open(mc, "open.beasts", x, y, w, new BeastScreen(in)));
         else if (e.kind() == Kind.CALDERA) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, signal, () -> send("gps:caldera")));
         if (doors == null || !out.isEmpty()) return;
         if (now && isAt(e, FirstStep.Stage.CAST)) {
@@ -296,6 +312,15 @@ final class MissionPanel {
         else if (e.kind() == Kind.DOSSIER || e.kind() == Kind.DOSSIERS) out.add(open(mc, "open.dossiers", x, y, w, new DossierScreen(in)));
         else if (e.kind() == Kind.HUNT) out.add(open(mc, "open.hunt", x, y, w, new HuntBookScreen()));
         else if (e.kind() == Kind.STAR && StarTrials.next(ClientNenData.localPlayer()) != null) out.add(open(mc, "open.star", x, y, w, new StarTrialScreen(in)));
+    }
+
+    /** A la Sede, a leer la hoja o a la entrada de la aldea, según por dónde vaya. */
+    private static void origin(int x, int y, int w, List<NenScreen.Act> out) {
+        INenCapability cap = ClientNenData.localPlayer();
+        Tale t = Tales.of(cap);
+        if (t == null || Tales.missing(cap, t) != null) return;
+        if (t.is(Beat.PAGE) && t.isTold() && t.has(Tale.Once.COPY)) out.add(new NenScreen.Act(Tales.tr("mission.read"), x, y, w, 18, true, () -> send("origin:read")));
+        else if (t.is(Beat.PAGE) && t.isTold() || t.isPast(Beat.TRAIL)) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, true, () -> send("origin:point")));
     }
 
     private static boolean hangs() { return ClientNenData.localPlayer() != null && CartelEnBlanco.isHung(ClientNenData.localPlayer()); }

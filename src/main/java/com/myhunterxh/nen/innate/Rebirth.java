@@ -53,10 +53,10 @@ public final class Rebirth {
     private static final Set<String> KEPT = Set.of(
             // Quién es
             "nenType", "elementAffinity", "nenUnlocked", "examCompleted", "examPhase",
-            "race", "village", "hunterClan", "personalityLeaning", "characterCreated", "hunterRole", "rolePrestige", "profession",
+            "race", "village", "form", "hunterClan", "personalityLeaning", "characterCreated", "hunterRole", "rolePrestige", "profession",
             // Lo que ha visto y conseguido
             "bestiaryDiscovered", "completedAchievements", "renRecordTicks", "sparWins", "meditationXpTotal",
-            "arenaFloor", "missionsCompleted", "ownedCards", "phoneContacts", "islandTraining", "hunt", "prestige", "expedition", "nameless", "robe", "fusion", "coliseum", "speech",
+            "arenaFloor", "missionsCompleted", "ownedCards", "phoneContacts", "islandTraining", "hunt", "prestige", "expedition", "nameless", "robe", "fusion", "beasts", "coliseum", "speech",
             // Cómo le gusta jugar
             "quickOff", "followed");
 
@@ -138,7 +138,9 @@ public final class Rebirth {
     /** Hace renacer al jugador. Los objetos no se tocan, salvo el Ojo de Aura: ese vuelve con su dueño. */
     public static void run(ServerPlayer p, String lastUsedHatsu) {
         INenCapability cap = NenCapabilityProvider.get(p);
+        com.myhunterxh.entity.NenBeasts.dismiss(p);
         com.myhunterxh.fusion.Fusions.separate(p);
+        com.myhunterxh.race.form.Forms.leave(p, null);
         Stances.off(p, cap);
         TwoStep.disarm(p, cap);
         cap.setCastingHatsu("");
@@ -173,6 +175,7 @@ public final class Rebirth {
         com.myhunterxh.network.ExpeditionSyncPacket.send(p);
         com.myhunterxh.nameless.NamelessTrip.sync(p, "");
         com.myhunterxh.fusion.Fusions.sync(p);
+        com.myhunterxh.race.form.Forms.sync(p);
     }
 
     // ── Copia de seguridad ────────────────────────────────────────────────────

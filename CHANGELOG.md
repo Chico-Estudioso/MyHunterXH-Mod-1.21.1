@@ -23,16 +23,36 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 - **Personalización** en la Tarjeta del Cazador. Elige entre Injertos, Túnica y Armadura sin perder la protección ni los efectos del equipo. Las opciones bloqueadas indican cómo conseguirlas.
 - **Razas y piezas** con volumen. Las cinco razas no humanas y las sesenta piezas tienen detalles de Blockbench. Puedes ajustar la altura de los ojos de tu skin en el creador y en el carnet.
+- Bestias de Nen. Tirada independiente con la ficha habitual, nueve compañeras sin repetir, colección con Ctrl + O y seguimiento en el Teléfono, peticiones al meditar y prueba de vínculo. El afecto y la elección se conservan al renacer. Las transformaciones quedan para otra entrega.
 
-Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
-habilidad nata, cuando el autor apruebe las bestias jugando.
+Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
-## [0.138.0] — 2027-01-01 — Delante del trono (#PRFLOR)
+## [0.139.0] — 2027-01-01 — Delante del trono (#PRFLOR)
 
 - **Quien te hace renacer la primera vez es Kolumflower,** una flor más alta que una casa, delante del trono del Palacio. Se pelea de verdad y no se le puede ganar. A la tercera te coge.
 - **La segunda, PilarDeath.** Duerme contra un pilar hasta que lo tocas. Le das la ofrenda y después hay que vencerle. Si pierdes, vuelves cuando quieras sin dar otra.
 - **En el Palacio hay una voz.** Sale por el chat cada vez que entras, y firma «???».
 - **El Primero sale más tarde,** cuando se abren las Puertas del Continente Oscuro. Y se presenta.
+
+## [0.138.0] — 2027-01-01 — La forma de tu raza (#364)
+
+**Te conviertes en otra cosa.** Con el botón «Evolución» del menú de Hatsus (H), o manteniendo la O diez segundos. Un toque corto de la O sigue sacando a tu bestia.
+
+- **Cuatro para viajar.** El cuervo y el murciélago vuelan; la orca y el lobo llevan a otra persona encima. Duran tres minutos, no se pelea con ellas y cada una tiene su pega: la lluvia, el sol, la tierra o las puertas. Un golpe te devuelve a tu cuerpo.
+- **Dos para pelear,** Armazón y Rampage, con su propia barra. Ya funcionan, pero no se ofrecen hasta que tengan su modelo.
+- **La da el medallón de tu aldea.** De momento solo está la de los humanos, así que jugando se gana el cuervo.
+- Mientras llegan los modelos, se ven animales de Minecraft.
+
+## [0.137.0] — 2027-01-01 — ¿De dónde vengo? (#364)
+
+**Una misión nueva que empieza al renacer.** Algo te despierta, no recuerdas qué, y alguien de tu sangre te está buscando. De momento, para los humanos.
+
+- **Tres pistas,** una por estrella de tu segunda vida: una marca que solo se ve en el agua, una hoja que alguien escondió y alguien que te sigue de noche. Quien vaya más adelante las hace seguidas.
+- **Cruelo ya habla.** Ruxiona te contesta una pregunta por cada una que te hace, y los demás se fijan en lo que llevas puesto: si tu túnica tiene cosido a un jefe, saben a quién has vencido.
+- **El medallón.** Al ganar el torneo mandas en la aldea. Cada tres días te guardan algo para mejorar tu cuerpo, y de vez en cuando hay que decidir.
+- **Bilina** puede acabar en tu clan.
+- **En el Teléfono,** la misión dice siempre qué toca, y un botón pone la brújula.
+- Para probar: `/hxh origen <parte>`.
 
 ## [0.136.0] — 2027-01-01 — Los instructores, que se entiendan (#361)
 

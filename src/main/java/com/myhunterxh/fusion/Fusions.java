@@ -12,6 +12,7 @@ import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.network.FusionLookPacket;
 import com.myhunterxh.network.FusionLookPacket.Act;
 import com.myhunterxh.network.FusionSyncPacket;
+import com.myhunterxh.race.form.Forms;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -68,7 +69,7 @@ public final class Fusions {
         if (state.pair() == null) return "pair";
         if (state.harmony() < NenConfig.COMMON.fusionHarmony.get()) return "harmony";
         if (state.waitTicks() > 0) return "wait";
-        if (!p.isAlive() || p.isSpectator() || p.isPassenger() || p.isSleeping() || Sparring.isSparring(p) || Lessons.of(p) != null) return "now";
+        if (!p.isAlive() || p.isSpectator() || p.isPassenger() || p.isSleeping() || Sparring.isSparring(p) || Lessons.of(p) != null || Forms.isBusy(p)) return "now";
         return null;
     }
 

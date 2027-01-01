@@ -27,7 +27,7 @@ public record NenBeastPacket(Action action) implements CustomPacketPayload {
 
     public static void handleServer(NenBeastPacket payload, IPayloadContext context) {
         context.enqueueWork(() -> {
-            if (!(context.player() instanceof ServerPlayer player)) return;
+            if (!(context.player() instanceof ServerPlayer player) || com.myhunterxh.race.form.Forms.isBusy(player)) return;
             switch (payload.action) {
                 case TOGGLE -> NenBeasts.toggle(player);
                 case COMMAND_ATTACK -> NenBeasts.commandAttack(player);

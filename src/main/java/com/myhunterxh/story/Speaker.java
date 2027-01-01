@@ -93,6 +93,13 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         person("Bartolo", Cast.BARTOLO.actor(), false);
         person("Pura", Cast.PURA.actor(), false);
         person("Eusebio", Cast.EUSEBIO.actor(), false);
+        // Los de la aldea de los humanos (village/tale)
+        person("Bilina", Cast.ALA_GUARDIA.actor(), false);
+        person("Ruxiona", Cast.ALA_MAYOR.actor(), false);
+        person("Kibara", Cast.ALA_HERRERA.actor(), false);
+        person("Pablo", Cast.ALA_HUESPED.actor(), false);
+        for (String twin : new String[] {"Un Grin", "One Grin"}) person(twin, Cast.ALA_GEMELO.actor(), false);
+        for (String other : new String[] {"El otro", "The other"}) person(other, Cast.ALA_OTRO.actor(), false);
         for (String guard : new String[] {"Guardia", "Guard"}) person(guard, Cast.GUARDIA.actor(), false);
         for (String thief : new String[] {"Ladrón", "Thief"}) person(thief, Cast.LADRON.actor(), false);
         for (String owner : new String[] {"Su dueño", "Its owner"}) person(owner, Cast.DUENO.actor(), false);

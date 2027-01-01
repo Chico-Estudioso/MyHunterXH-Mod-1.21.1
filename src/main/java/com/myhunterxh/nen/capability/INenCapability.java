@@ -441,6 +441,10 @@ public interface INenCapability {
 
     /** Con qué bestia de Nen se funde y cómo se llevan. */
     com.myhunterxh.fusion.FusionState fusion();
+    com.myhunterxh.beast.BeastBook beasts();
+
+    /** La forma de su raza: si la tiene, lo que le falta para repetir y la que lleva puesta. */
+    com.myhunterxh.race.form.FormState form();
 
     /** Su túnica, sus pegatinas y lo que ha decidido no enseñar. */
     com.myhunterxh.robe.RobeState robe();

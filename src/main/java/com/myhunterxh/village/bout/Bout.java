@@ -6,6 +6,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.dimension.continent.Hollow;
 import com.myhunterxh.entity.AbstractNenNpc.Posture;
 import com.myhunterxh.entity.CastEntity;
+import com.myhunterxh.happening.Happening;
 import com.myhunterxh.hatsu.Dust;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.nen.system.Sparring;
@@ -26,6 +27,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.BiConsumer;
+import javax.annotation.Nullable;
 
 /**
  * Un combate del torneo, en la piedra de la plaza. No muere nadie: quien cae hinca la rodilla, y quien juega se queda con un punto de vida. Cada uno tiene una
@@ -33,8 +36,13 @@ import java.util.Locale;
  */
 public abstract class Bout extends Stage {
 
-    /** Quién lo juega, cuál es, de qué aldea son y dónde está el centro de la piedra. */
-    public record Call(ServerPlayer player, Round round, Hollow home, ServerLevel level, BlockPos at) {}
+    /**
+     * Quién lo juega, cuál es, de qué aldea son y dónde está el centro de la piedra. {@code after}: qué pasa al acabar, con si se ha ganado, si es un encuentro
+     * fuera de la aldea. Ahí no hay piedra: el suelo es el que haya, y el rival aguanta menos.
+     */
+    public record Call(ServerPlayer player, Round round, Hollow home, ServerLevel level, BlockPos at, @Nullable BiConsumer<ServerPlayer, Boolean> after) {
+        public Call(ServerPlayer player, Round round, Hollow home, ServerLevel level, BlockPos at) { this(player, round, home, level, at, null); }
+    }
 
     public enum Phase { COMING, FIGHT, WON, LOST, OVER }
 
@@ -47,6 +55,7 @@ public abstract class Bout extends Stage {
 
     public final Round round;
     public final Hollow home;
+    private final @Nullable BiConsumer<ServerPlayer, Boolean> after;
     protected final CueField field = new CueField();
     protected final List<CastEntity> foes = new ArrayList<>();
     protected int age;
@@ -57,6 +66,7 @@ public abstract class Bout extends Stage {
         super(call.player, call.level, call.at);
         round = call.round;
         home = call.home;
+        after = call.after;
         begin(call.player);
         if (phase == Phase.COMING) Sparring.add(owner);
     }
@@ -111,7 +121,7 @@ public abstract class Bout extends Stage {
         if (phase != Phase.FIGHT) return;
         for (CastEntity f : foes) keepIn(f);
         double off = p.position().subtract(mid).horizontalDistance();
-        if (off > RING + 2 && age % 20 == 0) p.displayClientMessage(Tourney.tr("edge"), true);
+        if (off > RING + 2 && age % 20 == 0) p.displayClientMessage(Tourney.tr(isOutside() ? "edge.outside" : "edge"), true);
         if (!p.isAlive() || p.level() != level || off > GONE || p.getHealth() <= Sparring.koThreshold(p)) end(p, false);
         else if (foes.stream().allMatch(f -> f.isRemoved() || isDown(f))) end(p, true);
     }
@@ -133,8 +143,12 @@ public abstract class Bout extends Stage {
         }
         if (p.isAlive()) p.setHealth(Math.max(p.getHealth(), p.getMaxHealth() * 0.5F));
         sound(mid, SoundEvents.BELL_BLOCK, won ? 1 : 0.5F);
-        Tourney.ended(p, this, won);
+        if (after != null) after.accept(p, won);
+        else Tourney.ended(p, this, won);
     }
+
+    /** ¿Es fuera de la aldea, sin piedra? */
+    protected final boolean isOutside() { return after != null; }
 
     public final boolean isOver() { return phase == Phase.OVER; }
     public final boolean isWon() { return phase == Phase.WON; }
@@ -161,11 +175,11 @@ public abstract class Bout extends Stage {
     protected final CastEntity enter(ServerPlayer p, Kin kin, double side) {
         Vec3 to = mid.subtract(p.position()).multiply(1, 0, 1);
         Vec3 way = to.lengthSqr() < 1 ? new Vec3(0, 0, 1) : to.normalize(), flank = new Vec3(-way.z, 0, way.x);
-        CastEntity c = place(cast(kin), mid.add(way.scale(5)).add(flank.scale(side)), p.position());
+        CastEntity c = place(cast(kin), onFloor(mid.add(way.scale(5)).add(flank.scale(side))), p.position());
         c.measure(p, round.danger, round.type, random);
         c.plain();
         c.calm();
-        c.toughen(NenConfig.COMMON.tourneyHealth[round.ordinal()].get(), NenConfig.COMMON.tourneyDamage.get());
+        c.toughen(NenConfig.COMMON.tourneyHealth[round.ordinal()].get() * (isOutside() ? NenConfig.COMMON.taleRival.get() : 1), NenConfig.COMMON.tourneyDamage.get());
         firm(c, NenConfig.COMMON.tourneyFirm.get());
         foes.add(c);
         smoke(c.position());
@@ -207,13 +221,16 @@ public abstract class Bout extends Stage {
     }
 
     /** Donde está quien juega, a ras de la piedra. */
-    protected final Vec3 feet(ServerPlayer p) { return new Vec3(p.getX(), mid.y, p.getZ()); }
+    protected final Vec3 feet(ServerPlayer p) { return onFloor(new Vec3(p.getX(), isOutside() ? p.getY() : mid.y, p.getZ())); }
 
     /** Ese punto, sin salirse de la piedra. */
     protected final Vec3 inside(Vec3 to) {
         Vec3 off = to.subtract(mid).multiply(1, 0, 1);
-        return off.length() <= RING - 1.5 ? new Vec3(to.x, mid.y, to.z) : mid.add(off.normalize().scale(RING - 1.5));
+        return onFloor(off.length() <= RING - 1.5 ? new Vec3(to.x, isOutside() ? to.y : mid.y, to.z) : mid.add(off.normalize().scale(RING - 1.5)));
     }
+
+    /** La piedra es llana. Fuera de ella, el suelo que haya en ese sitio. */
+    private Vec3 onFloor(Vec3 to) { return isOutside() ? Happening.ground(level, to) : to; }
 
     protected static Vec3 flat(Vec3 v) {
         Vec3 f = v.multiply(1, 0, 1);
