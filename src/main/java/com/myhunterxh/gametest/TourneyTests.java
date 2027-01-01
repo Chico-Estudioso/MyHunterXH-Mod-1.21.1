@@ -100,6 +100,8 @@ public final class TourneyTests {
         boolean knows, open;
         int swings, took, opens, first, fought;
         float lost, last;
+        /** La vida de quien ha salido: cada vez es otra, así que se compara lo que se tarda por punto de vida. */
+        double life, firstLife;
 
         Fight(GameTestHelper helper, Round round) {
             super(helper, new BlockPos(FAR, 0, FAR + (1 + round.ordinal()) * APART), HUNTER, HunterRole.HUNTER);
@@ -137,7 +139,7 @@ public final class TourneyTests {
             }
             check(!bout.phase().equals("lost"), round + ": se da por perdido sin haber caído. " + how());
             if (!bout.phase().startsWith("fight")) return;
-            fought++;
+            if (fought++ == 0) life = bout.foes().stream().mapToDouble(CastEntity::getMaxHealth).sum();
             boolean now = bout.phase().endsWith("open");
             if (now && !open) opens++;
             open = now;
@@ -187,15 +189,16 @@ public final class TourneyTests {
         }
 
         void over() {
-            MyHunterXH.LOGGER.info(String.format(Locale.ROOT, "TORNEO %s nivel %d %s: %d s, %d espadazos, le deja sin defensa %d veces, le dan %d y le quitan %.1f vidas", round.id(), HUNTER, knows ? "sabiendo" : "sin saber",
-                    fought / 20, swings, opens, took, lost / p.getMaxHealth()));
+            MyHunterXH.LOGGER.info(String.format(Locale.ROOT, "TORNEO %s nivel %d %s: %d s contra %d de vida, %d espadazos, le deja sin defensa %d veces, le dan %d y le quitan %.1f vidas", round.id(), HUNTER, knows ? "sabiendo" : "sin saber",
+                    fought / 20, Math.round(life), swings, opens, took, lost / p.getMaxHealth()));
             check(cap().village().wins(Hollow.HUMANA) == round.ordinal() + 1, round + ": ganar no le deja pasar al siguiente");
             if (!knows) {
                 first = fought;
+                firstLife = life;
                 start(true);
                 return;
             }
-            check(first > fought * 1.3, round + ": saber su regla casi no ayuda (" + first / 20 + " s sin saber y " + fought / 20 + " sabiendo)");
+            check(first / firstLife > fought / life * 1.3, round + ": saber su regla casi no ayuda (" + first / 20 + " s sin saber, contra " + Math.round(firstLife) + " de vida, y " + fought / 20 + " sabiendo, contra " + Math.round(life) + ")");
             check(fought > 15 * 20 && fought < 120 * 20, round + " dura " + fought / 20 + " s");
             finish();
         }

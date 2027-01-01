@@ -43,6 +43,7 @@ final class HumanVillage {
         stream(p);
         // El bancal de abajo.
         forge(p.turned(24, LOW, -13, 3));
+        p.post(27, -17, LOW, HIGH, "cobblestone"); // la esquina del bancal que se llevaba
         house(p, 12, LOW, -24, 2, 0);
         house(p, -12, LOW, -24, 2, 1);
         house(p, -24, LOW, -13, 1, 2);
@@ -97,17 +98,23 @@ final class HumanVillage {
         int far = 92;
         int[][] land = new int[2 * far + 1][2 * far + 1];
         for (int x = -far; x <= far; x++) for (int z = -far; z <= far; z++) land[x + far][z + far] = LAND.ground(x, z);
-        for (int x = 1 - far; x < far; x++) for (int z = 1 - far; z < far; z++) {
+        // Los pinos y los nidos van primero: así no se comen la ladera.
+        for (boolean trees : new boolean[] {true, false}) for (int x = 1 - far; x < far; x++) for (int z = 1 - far; z < far; z++) {
             if (Math.hypot(x, z) > far || LAND.level(x, z) != Hollow.WALL || z < 0 && Math.abs(x) <= 9 && z > Hollow.GATE - 6) continue;
             int y = land[x + far][z + far], steep = 0;
             for (int[] d : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) steep = Math.max(steep, Math.abs(land[x + d[0] + far][z + d[1] + far] - y));
             double luck = SitePen.chance(x, 7, z);
             if (steep > 1 || luck < 0.1) continue;
-            p.set(x, y, z, luck < 0.22 ? "moss_block" : luck < 0.28 ? "coarse_dirt" : "grass_block");
             double grows = SitePen.chance(z, 8, x);
-            if (Math.floorMod(x, 5) == 0 && Math.floorMod(z, 5) == 0 && grows < 0.16) spruce(p, x, y, z, 5 + (int) (grows * 30));
-            else if (Math.floorMod(x, 6) == 2 && Math.floorMod(z, 6) == 2 && grows < 0.14) nest(p, x, y + 1, z);
-            else if (grows < 0.2) p.set(x, y + 1, z, grows < 0.06 ? "fern" : "short_grass");
+            boolean tree = Math.floorMod(x, 5) == 0 && Math.floorMod(z, 5) == 0 && grows < 0.16;
+            boolean nest = !tree && Math.floorMod(x, 6) == 2 && Math.floorMod(z, 6) == 2 && grows < 0.14;
+            if (trees) {
+                if (tree) spruce(p, x, y, z, 5 + (int) (grows * 30));
+                else if (nest) nest(p, x, y + 1, z);
+                continue;
+            }
+            p.set(x, y, z, luck < 0.22 ? "moss_block" : luck < 0.28 ? "coarse_dirt" : "grass_block");
+            if (!tree && !nest && grows < 0.2) p.set(x, y + 1, z, grows < 0.06 ? "fern" : "short_grass");
         }
     }
 
@@ -346,11 +353,13 @@ final class HumanVillage {
         p.set(-3, 5, b - 1, "gray_bed[facing=south,part=head]");
         p.set(-3, 5, b - 2, "gray_bed[facing=south,part=foot]");
         p.set(-2, 5, b - 1, "chest[facing=north]");
-        p.box(3, 1, -1, 3, 4, -1, "ladder[facing=west]");
-        p.set(3, 5, -1, SitePen.AIR);
+        p.box(3, 1, -2, 3, 4, -2, "ladder[facing=west]");
+        p.set(3, 5, -2, SitePen.AIR);
         p.hang(0, 4, 0, 0, "lantern");
+        p.box(-w, 9, 0, w, 9, 0, s.post + "[axis=x]"); // la viga de la que cuelga el de arriba
         p.hang(0, 9, 0, 0, "lantern");
-        p.set(w, 3, n - 1, "lantern[hanging=true]");
+        p.set(w - 1, 4, n - 1, "spruce_planks");
+        p.set(w - 1, 3, n - 1, "lantern[hanging=true]");
         p.set(-w, 1, n - 1, SitePen.chance(cz, 1, cx) < 0.5 ? "potted_fern" : "composter");
     }
 
@@ -376,7 +385,9 @@ final class HumanVillage {
         p.box(-4, 1, 3, -3, 1, 3, "smithing_table");
         p.set(-4, 1, 1, "blast_furnace[facing=east,lit=true]");
         p.npc(1, 1, -3, "smith", 180);
+        p.box(-5, 5, -2, 5, 5, -2, "stripped_dark_oak_log[axis=x]");
         p.hang(0, 5, -2, 1, "lantern");
+        p.box(-4, 5, 2, 4, 5, 2, "stripped_dark_oak_log[axis=x]");
         p.hang(0, 5, 2, 0, "lantern");
     }
 
@@ -396,6 +407,7 @@ final class HumanVillage {
         for (int i = 1; i < 4; i++) p.box(-1, 1, -8 + i, 1, i, -8 + i, WALL);
         for (int[] at : new int[][] {{-2, 5, 2}, {-1, 5, 2}, {-2, 6, 2}, {2, 5, 2}, {2, 5, 1}}) p.set(at[0], at[1], at[2], "hay_block[axis=y]");
         p.set(1, 5, 2, "barrel[facing=up]");
+        p.box(-3, 8, 0, 3, 8, 0, "stripped_spruce_log[axis=x]");
         p.hang(0, 8, 0, 0, "lantern");
         // Debajo, leña.
         p.box(-2, 1, 1, 2, 1, 2, "spruce_log[axis=x]");
