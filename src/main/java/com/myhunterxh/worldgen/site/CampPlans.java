@@ -21,6 +21,9 @@ public final class CampPlans {
     /** Las familias, soldados sin bandera y salteadores. */
     public static final Cloth[] CLOTHS = {new Cloth("red_wool", "black_wool", "red"), new Cloth("green_wool", "gray_wool", "green"), new Cloth("brown_wool", "orange_wool", "orange")};
 
+    /** Los cazadores furtivos, para que se sepa de lejos quién acampa. */
+    public static final Cloth POACHERS = new Cloth("black_wool", "yellow_wool", "yellow");
+
     private CampPlans() {}
 
     // ── Los tres ──────────────────────────────────────────────────────────────
@@ -117,6 +120,48 @@ public final class CampPlans {
         // Lo que de verdad vale no está a la vista: detrás de la tienda grande.
         g.at(3, 13);
         p.chest(3, 1, 12, "south", Loot.VEILED);
+    }
+
+    // ── Lo que añaden los furtivos ────────────────────────────────────────────
+
+    /** Encima de uno de los tres: la jaula con lo que han cogido, las pieles a secar y la mesa de los cepos. {@code prey} es la presa. */
+    public static void poachers(SitePen p, Ground g, int reach) {
+        switch (reach) {
+            case 8 -> {
+                cage(p, g, 0, -6);
+                hides(p, g, -7, 5);
+            }
+            case 12 -> {
+                cage(p, g, 4, -5);
+                hides(p, g, -3, 11);
+            }
+            default -> {
+                cage(p, g, 4, -9);
+                hides(p, g, -6, -9);
+            }
+        }
+    }
+
+    /** Barrotes entre cuatro postes, con techo. La puerta da al oeste y se abre desde fuera. */
+    private static void cage(SitePen p, Ground g, int cx, int cz) {
+        g.at(cx, cz);
+        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
+            boolean corner = x != 0 && z != 0;
+            if (x != 0 || z != 0) p.post(cx + x, cz + z, 1, 2, corner ? "stripped_dark_oak_log" : "iron_bars");
+            p.set(cx + x, 3, cz + z, "dark_oak_slab");
+        }
+        p.set(cx - 1, 1, cz, "dark_oak_fence_gate[facing=west]");
+        p.npc(cx, 1, cz, "prey", 90);
+    }
+
+    /** Pieles a secar en un palo, y al lado donde arreglan los cepos. */
+    private static void hides(SitePen p, Ground g, int x, int z) {
+        g.at(x + 1, z);
+        for (int s = 0; s <= 3; s += 3) p.post(x + s, z, 1, 2, "spruce_fence");
+        p.box(x, 3, z, x + 3, 3, z, "stripped_spruce_log[axis=x]");
+        p.set(x + 1, 2, z, "brown_wool");
+        p.set(x + 2, 2, z, "white_wool");
+        p.set(x + 1, 1, z, "fletching_table");
     }
 
     // ── Piezas ────────────────────────────────────────────────────────────────

@@ -5,6 +5,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.entity.AbstractNenNpc.Posture;
 import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.foe.Poacher;
 import com.myhunterxh.nen.RivalSheet.Verdict;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -108,6 +109,9 @@ public abstract class Band {
     /** Ha caído, o se ha rendido. */
     void lost(Soldier s) { }
 
+    /** Si son furtivos, ¿los manda la jefa? */
+    boolean hasBoss(ServerPlayer near) { return false; }
+
     // ── Preguntar ─────────────────────────────────────────────────────────────
 
     public boolean isAlarmed() { return !alarm.isEmpty(); }
@@ -192,8 +196,9 @@ public abstract class Band {
         FoeGrowth.meet(e, near);
         NenConfig c = NenConfig.COMMON;
         if (s.leads()) {
-            more(e, CHIEF, c.squadChiefHealth.get(), c.squadChiefDamage.get());
-            e.setCustomName(tr("chief", e.getType().getDescription()));
+            Poachers.promote(e, near, hasBoss(near));
+            more(e, CHIEF, c.squadChiefHealth.get() * (Poachers.isBoss(e) ? c.poachBossHealth.get() : 1), c.squadChiefDamage.get());
+            e.setCustomName(tr("chief", e.getName()));
             e.setCustomNameVisible(true);
         } else if (isLed()) more(e, LED, 1.0, c.squadLedDamage.get());
         e.setHealth(e.getMaxHealth());
@@ -251,6 +256,8 @@ public abstract class Band {
         boolean zetsu = cap != null && ZetsuHandler.isSuppressed(cap);
         double sight = (zetsu ? c.squadSightZetsu.get() : c.squadSight.get()) * (alarm ? 2.0 : p.isCrouching() ? 0.6 : 1.0) * (p.isInvisible() ? 0.3 : 1.0) * Pieces.presence(p);
         double far = e.distanceTo(p);
+        // Un furtivo sabe dónde está quien han señalado, y el rastreador, quien anda cerca sin cuidado: a esos no los esconde el Zetsu.
+        if (p instanceof ServerPlayer sp && e.knack() instanceof Poacher one && one.follows(sp) && far < c.squadSight.get() * 2) return true;
         if (far > sight) return false;
         if (alarm && !zetsu) return true;
         Vec3 to = p.getEyePosition().subtract(e.getEyePosition()).normalize();

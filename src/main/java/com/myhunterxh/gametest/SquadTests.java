@@ -3,6 +3,7 @@ package com.myhunterxh.gametest;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.RivalSheet.Verdict;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -13,6 +14,7 @@ import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.network.GroupAuraPacket.Group;
 import com.myhunterxh.squad.Camp;
 import com.myhunterxh.squad.Camps;
+import com.myhunterxh.squad.Poachers;
 import com.myhunterxh.squad.Spoil;
 import com.myhunterxh.squad.Spoils;
 import com.myhunterxh.squad.SquadKind;
@@ -30,8 +32,10 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -50,6 +54,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 /** Los campamentos: que se monten y se recojan sin dejar rastro, que se pueda entrar sin que te vean, que peleen por turnos y lo que dejan. */
 @GameTestHolder(MyHunterXH.MOD_ID)
@@ -72,7 +77,9 @@ public final class SquadTests {
         final ServerPlayer p;
         final Camp camp;
 
-        Field(GameTestHelper helper, int place, int hunter, SquadKind kind) {
+        Field(GameTestHelper helper, int place, int hunter, SquadKind kind) { this(helper, place, hunter, kind, Camp.Guests.ANYONE); }
+
+        Field(GameTestHelper helper, int place, int hunter, SquadKind kind, Camp.Guests guests) {
             this.helper = helper;
             level = helper.getLevel();
             BlockPos flat = new BlockPos(FAR + place * APART, 0, FAR);
@@ -83,7 +90,7 @@ public final class SquadTests {
             NenCapabilityProvider.get(p).setExamCompleted(true);
             stand(0, -60);
             Stances.enter(p, cap(), NenTechnique.ZETSU);
-            camp = Camps.summon(p, kind, at, Rotation.values()[place % 4]); // girado de las cuatro maneras
+            camp = Camps.summon(p, kind, at, Rotation.values()[place % 4], guests); // girado de las cuatro maneras
         }
 
         INenCapability cap() { return NenCapabilityProvider.get(p); }
@@ -125,12 +132,16 @@ public final class SquadTests {
     @GameTest(template = FLOOR, timeoutTicks = 400)
     public static void campPlansAreSound(GameTestHelper helper) {
         List<String> wrong = new ArrayList<>();
-        for (SquadKind kind : SquadKind.values()) for (CampPlans.Cloth cloth : CampPlans.CLOTHS) {
+        List<CampPlans.Cloth> cloths = new ArrayList<>(List.of(CampPlans.CLOTHS));
+        cloths.add(CampPlans.POACHERS);
+        for (SquadKind kind : SquadKind.values()) for (CampPlans.Cloth cloth : cloths) {
+            boolean poachers = cloth == CampPlans.POACHERS;
+            int[][] prey = {null};
             Map<Long, String> plan = new HashMap<>();
             List<int[]> people = new ArrayList<>();
             List<String> roles = new ArrayList<>();
             int[] chests = new int[2];
-            kind.draw(new SitePen(new SitePen.Canvas() {
+            SitePen pen = new SitePen(new SitePen.Canvas() {
                 @Override
                 public void set(int x, int y, int z, String block) {
                     if (Math.abs(x) > kind.reach || Math.abs(z) > kind.reach || y < 0) wrong.add(kind.id + ": " + block + " se sale en " + x + "," + y + "," + z);
@@ -139,6 +150,10 @@ public final class SquadTests {
 
                 @Override
                 public void npc(int x, int y, int z, String entity, String name, int yaw) {
+                    if (entity.equals("prey")) {
+                        prey[0] = new int[] {x, y, z};
+                        return;
+                    }
                     people.add(new int[] {x, y, z});
                     roles.add(entity);
                 }
@@ -148,7 +163,9 @@ public final class SquadTests {
                     chests[loot == SitePen.Loot.VEILED ? 1 : 0]++;
                     set(x, y, z, "chest[facing=" + facing + "]");
                 }
-            }), (x, z) -> { }, cloth);
+            });
+            kind.draw(pen, (x, z) -> { }, cloth);
+            if (poachers) CampPlans.poachers(pen, (x, z) -> { }, kind.reach);
             plan.values().stream().distinct().forEach(block -> {
                 try {
                     IslandSitePiece.state(block);
@@ -161,6 +178,20 @@ public final class SquadTests {
             if (roles.contains("lead") != kind.isLed()) wrong.add(kind.id + ": quien manda no cuadra");
             if (chests[0] != 1 || chests[1] != (kind.isLed() ? 1 : 0)) wrong.add(kind.id + ": cofres " + chests[0] + " y escondidos " + chests[1]);
             wrong.addAll(SiteWalk.check(kind.id, kind.reach, false, null, plan, people));
+            if (!poachers) continue;
+            // La jaula: cerrada, y con la puerta al oeste y a mano.
+            if (prey[0] == null) {
+                wrong.add(kind.id + ": los furtivos no tienen jaula");
+                continue;
+            }
+            int x = prey[0][0], z = prey[0][2];
+            int far = kind.reach + 1;
+            List<int[]> edge = new ArrayList<>();
+            for (int i = -far; i <= far; i++) for (int[] c : new int[][] {{i, -far}, {i, far}, {-far, i}, {far, i}}) edge.add(new int[] {c[0], 1, c[1]});
+            plan.put(SiteWalk.key(x - 1, 1, z), "iron_bars"); // la puerta cuenta como paso: cerrada, no lo es
+            Set<Long> out = SiteWalk.reached(far, plan, edge);
+            if (out.contains(SiteWalk.key(x, 1, z))) wrong.add(kind.id + ": se sale de la jaula sin abrirla");
+            if (!out.contains(SiteWalk.key(x - 2, 1, z))) wrong.add(kind.id + ": no se llega a la puerta de la jaula");
         }
         check(helper, wrong.isEmpty(), wrong.size() + " cosas mal: " + wrong.stream().distinct().limit(12).toList());
         helper.succeed();
@@ -341,6 +372,52 @@ public final class SquadTests {
         helper.succeed();
     }
 
+    // ── Los cazadores furtivos ────────────────────────────────────────────────
+
+    /** Son todos de los suyos y manda quien tiene que mandar. Abriéndoles la jaula se escapa lo que guardan, y se sabe; echarlos, también. Y no queda nada. */
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = 1200)
+    public static void poachersKeepTheirPreyCaged(GameTestHelper helper) {
+        Field f = new Field(helper, 18, 75, SquadKind.COMPANY, Camp.Guests.BOSS), young = new Field(helper, 19, 45, SquadKind.COMPANY, Camp.Guests.POACHERS);
+        NenConfig c = NenConfig.COMMON;
+        Map<BlockPos, BlockState> before = new HashMap<>();
+        BlockPos.betweenClosed(f.at.offset(-20, -3, -20), f.at.offset(20, 10, 20)).forEach(b -> before.put(b.immutable(), f.level.getBlockState(b)));
+        int[] fame = {0};
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(f.camp.isHere() && young.camp.isHere(), "No se montan")).thenExecuteAfter(2, () -> {
+            for (Field one : List.of(f, young)) {
+                one.camp.standing().forEach(e -> e.setNoAi(true));
+                check(helper, one.camp.standing().stream().allMatch(Poachers::isOne), "Hay quien no es de los suyos: " + one.camp.standing());
+                check(helper, one.camp.prey() != null && one.camp.prey().isAlive(), "No tienen nada en la jaula");
+            }
+            check(helper, f.camp.standing().stream().filter(e -> Poachers.isBoss(e) && e.hasCustomName()).count() == 1, "No manda la jefa, o hay más de una");
+            check(helper, young.camp.standing().stream().noneMatch(Poachers::isBoss), "La jefa sale a nivel 45");
+            WorldNpcEntity boss = f.camp.standing().stream().filter(Poachers::isBoss).findFirst().orElseThrow();
+            MyHunterXH.LOGGER.info("FURTIVO compañía de la jefa a nivel 75: {}", f.camp.standing().stream().map(e -> e.getName().getString()).sorted().toList());
+            check(helper, boss.getMaxHealth() > f.camp.standing().stream().filter(e -> e != boss).map(LivingEntity::getMaxHealth).max(Float::compare).orElse(0F), "La jefa no aguanta más que los demás");
+            young.bye();
+            fame[0] = f.cap().getReputationAssociation();
+            BlockPos gate = f.camp.gate();
+            f.p.setPos(Vec3.atBottomCenterOf(gate).add(0, 2, 0));
+        }).thenExecuteAfter(20, () -> {
+            check(helper, f.cap().hunt().freed() == 0 && f.camp.prey() != null, "Se escapa sin abrirle");
+            f.level.setBlock(f.camp.gate(), f.level.getBlockState(f.camp.gate()).setValue(FenceGateBlock.OPEN, true), 3);
+        }).thenExecuteAfter(12, () -> {
+            check(helper, f.cap().hunt().freed() == 1, "Le abre y no cuenta");
+            check(helper, f.cap().getReputationAssociation() == fame[0] + c.poachPreyFame.get(), "Reputación de " + fame[0] + " a " + f.cap().getReputationAssociation());
+            List.copyOf(f.camp.standing()).forEach(f::kill);
+        }).thenExecuteAfter(3, () -> {
+            check(helper, f.camp.isWon(), "No se da por ganado");
+            check(helper, f.cap().hunt().driven() == 1, "Los echa y no cuenta");
+            check(helper, f.cap().getReputationAssociation() == fame[0] + c.poachPreyFame.get() + c.poachFame.get(), "Reputación de " + fame[0] + " a " + f.cap().getReputationAssociation());
+            check(helper, MissionLog.of(f.cap(), MissionLog.Live.NONE).stream().anyMatch(m -> m.kind() == MissionLog.Kind.POACHERS && m.have() == 2), "La misión no lo cuenta");
+        }).thenWaitUntil(() -> helper.assertTrue(f.camp.prey() == null, "La presa no se va nunca")).thenExecute(() -> f.stand(0, -200))
+                .thenWaitUntil(() -> helper.assertTrue(!f.camp.isHere(), "No se recoge")).thenExecuteAfter(1, () -> {
+            List<String> left = before.entrySet().stream().filter(e -> f.level.getBlockState(e.getKey()) != e.getValue()).map(e -> e.getKey().toShortString() + " " + f.level.getBlockState(e.getKey())).toList();
+            check(helper, left.isEmpty(), "Quedan " + left.size() + " bloques: " + left.stream().limit(6).toList());
+            check(helper, f.level.getEntitiesOfClass(Animal.class, f.room()).isEmpty(), "Queda un animal");
+            f.bye();
+        }).thenSucceed();
+    }
+
     // ── El aura del grupo ─────────────────────────────────────────────────────
 
     /** Con el Gyo, un campamento es una sola aura. Uno suelto no cuenta, y quien ya puede con todos lo ve verde. */
@@ -368,13 +445,17 @@ public final class SquadTests {
     private static final class Fight {
         final Field f;
         final int hunter;
+        final String who;
         Verdict verdict = Verdict.HUYE;
         double lost, ratio;
         int time, people;
         boolean on, done;
 
-        Fight(GameTestHelper helper, int place, int hunter, SquadKind kind) {
-            f = new Field(helper, place, hunter, kind);
+        Fight(GameTestHelper helper, int place, int hunter, SquadKind kind) { this(helper, place, hunter, kind, Camp.Guests.ANYONE); }
+
+        Fight(GameTestHelper helper, int place, int hunter, SquadKind kind, Camp.Guests guests) {
+            f = new Field(helper, place, hunter, kind, guests);
+            who = guests == Camp.Guests.ANYONE ? "" : guests == Camp.Guests.POACHERS ? " de furtivos" : " de furtivos con la jefa";
             this.hunter = hunter;
         }
 
@@ -406,19 +487,30 @@ public final class SquadTests {
         }
 
         String line() {
-            return String.format(Locale.ROOT, "ESCUADRON %s nivel %d: son %d, %s (%.2f), dura %d s y le quitan %d %% de la vida en total",
-                    f.camp.kind().id, hunter, people, verdict, ratio, time / 20, Math.round(lost * 100));
+            return String.format(Locale.ROOT, "ESCUADRON %s%s nivel %d: son %d, %s (%.2f), dura %d s y le quitan %d %% de la vida en total",
+                    f.camp.kind().id, who, hunter, people, verdict, ratio, time / 20, Math.round(lost * 100));
         }
     }
 
     /** Lo que cuesta cada tamaño a quien se lo encuentra por primera vez y a quien vuelve más fuerte. Mirar estas líneas antes de tocar un número. */
     @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = 4000)
     public static void campsAreBeatable(GameTestHelper helper) {
-        List<Fight> all = List.of(new Fight(helper, 6, 12, SquadKind.DETAIL), new Fight(helper, 7, 30, SquadKind.DETAIL), new Fight(helper, 8, 23, SquadKind.SQUAD),
-                new Fight(helper, 9, 45, SquadKind.SQUAD), new Fight(helper, 10, 39, SquadKind.COMPANY), new Fight(helper, 11, 80, SquadKind.COMPANY));
+        play(helper, List.of(new Fight(helper, 6, 12, SquadKind.DETAIL), new Fight(helper, 7, 30, SquadKind.DETAIL), new Fight(helper, 8, 23, SquadKind.SQUAD),
+                new Fight(helper, 9, 45, SquadKind.SQUAD), new Fight(helper, 10, 39, SquadKind.COMPANY), new Fight(helper, 11, 80, SquadKind.COMPANY)), 4000);
+    }
+
+    /** Lo mismo con los de los cazadores furtivos, y con la jefa. Para compararlos con los de arriba. */
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = 6000)
+    public static void poacherCampsAreBeatable(GameTestHelper helper) {
+        Camp.Guests they = Camp.Guests.POACHERS;
+        play(helper, List.of(new Fight(helper, 12, 12, SquadKind.DETAIL, they), new Fight(helper, 13, 30, SquadKind.DETAIL, they), new Fight(helper, 14, 23, SquadKind.SQUAD, they),
+                new Fight(helper, 15, 45, SquadKind.SQUAD, they), new Fight(helper, 16, 39, SquadKind.COMPANY, they), new Fight(helper, 17, 80, SquadKind.COMPANY, Camp.Guests.BOSS)), 6000);
+    }
+
+    private static void play(GameTestHelper helper, List<Fight> all, int last) {
         helper.onEachTick(() -> all.forEach(Fight::tick));
         helper.succeedWhen(() -> {
-            if (helper.getTick() > 3900) all.stream().filter(x -> !x.done).forEach(x -> MyHunterXH.LOGGER.warn("{} SIN ACABAR, quedan {}", x.line(), x.f.camp.standing().stream().map(e -> e.getType().toShortString() + " " + e.position()).toList()));
+            if (helper.getTick() > last - 100) all.stream().filter(x -> !x.done).forEach(x -> MyHunterXH.LOGGER.warn("{} SIN ACABAR, quedan {}", x.line(), x.f.camp.standing().stream().map(e -> e.getType().toShortString() + " " + e.position()).toList()));
             helper.assertTrue(all.stream().allMatch(x -> x.done), "Alguna pelea no se acaba");
             all.forEach(x -> MyHunterXH.LOGGER.info(x.line()));
             all.forEach(x -> x.f.bye());

@@ -24,7 +24,13 @@ public record NpcBody(String id, float size, float step, float tall) {
      * Las skins sin cuerpo propio que llevan cada brazo y cada pierna con su dibujo. El de todos copia los derechos en los izquierdos; el de las tramas, no. Una skin nueva se mira antes
      * con {@code art_templates/personajes/revisar.py}, que dice si va aquí.
      */
-    public static final Set<String> SIDED = Set.of("textures/entity/comerciante_ambulante.png", "textures/entity/mercader_tematico.png", "textures/entity/mercado_negro.png");
+    public static final Set<String> SIDED = Set.of("textures/entity/comerciante_ambulante.png", "textures/entity/mercader_tematico.png", "textures/entity/mercado_negro.png",
+            // Los cazadores furtivos (squad/Poachers).
+            "textures/entity/cartel_novata_correo.png", "textures/entity/cartel_novato_muelle.png", "textures/entity/cartel_novato_ojeador.png", "textures/entity/cartel_novata_guia.png",
+            "textures/entity/cartel_novato_pugil.png", "textures/entity/cartel_veterano_rastreador.png", "textures/entity/cartel_veterana_vigia.png", "textures/entity/cartel_veterano_sabueso.png",
+            "textures/entity/cartel_veterana_cobradora.png", "textures/entity/cartel_veterano_escolta.png", "textures/entity/cartel_elite_tiradora.png", "textures/entity/cartel_elite_medico.png",
+            "textures/entity/cartel_elite_duelista.png", "textures/entity/cartel_elite_sombra.png", "textures/entity/cartel_capitan_puerto.png", "textures/entity/cartel_capitana_rutas.png",
+            "textures/entity/cartel_capitan_cantera.png", "textures/entity/cartel_lugarteniente_cobros.png", "textures/entity/cartel_lugarteniente_caza.png", "textures/entity/cartel_jefa.png");
     /** Lo que avanza Illumi escondido, que va más largo que al paso. */
     private static final float HIDDEN = 31.7F;
 

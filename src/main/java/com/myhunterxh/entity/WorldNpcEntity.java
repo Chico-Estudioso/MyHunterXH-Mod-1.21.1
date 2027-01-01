@@ -19,6 +19,8 @@ import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.hunt.HuntEvents;
 import com.myhunterxh.story.StoryEncounters;
 import java.util.Set;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -26,6 +28,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import com.myhunterxh.network.OpenShopPacket;
 import com.myhunterxh.squad.Band;
+import com.myhunterxh.squad.Poachers;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -62,6 +65,8 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
 
     /** 0 = es quien parece; 1 = un eco de Lo Olvidado; 2 = un eco mayor. */
     private static final EntityDataAccessor<Byte> ECHO = SynchedEntityData.defineId(WorldNpcEntity.class, EntityDataSerializers.BYTE);
+    /** Cuál de las caras de su papel lleva. Solo la tienen los furtivos. */
+    private static final EntityDataAccessor<Byte> FACE = SynchedEntityData.defineId(WorldNpcEntity.class, EntityDataSerializers.BYTE);
 
     /** Lo que tarda en volver a lo suyo quien ha huido de una pelea. */
     private static final int ALARM_TICKS = 100;
@@ -92,15 +97,39 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(ECHO, (byte) 0);
+        builder.define(FACE, (byte) 0);
     }
 
     public int echo() { return entityData.get(ECHO); }
     public void setEcho(boolean greater) { entityData.set(ECHO, (byte) (greater ? 2 : 1)); }
+    public int face() { return entityData.get(FACE); }
+    public void setFace(int which) { entityData.set(FACE, (byte) which); }
+
+    /** A un furtivo se le llama según quién sea. */
+    @Override
+    protected Component getTypeName() {
+        Component own = Poachers.name(kind(), face());
+        return own != null ? own : super.getTypeName();
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        if (face() != 0) tag.putByte("Face", (byte) face());
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        setFace(tag.getByte("Face"));
+    }
 
     @Override
     public void beTwinOf(AbstractNenNpc real) {
         super.beTwinOf(real);
-        if (real instanceof WorldNpcEntity npc) entityData.set(ECHO, npc.entityData.get(ECHO));
+        if (!(real instanceof WorldNpcEntity npc)) return;
+        entityData.set(ECHO, npc.entityData.get(ECHO));
+        entityData.set(FACE, npc.entityData.get(FACE));
     }
 
     /** Ni los ecos ni la gente de una Caldera se guardan con el mundo: si te alejas o cierras, se van. */
@@ -255,6 +284,7 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
             net.minecraft.world.entity.SpawnGroupData data) {
         net.minecraft.world.entity.SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, data);
         ModWorldNpcs.NpcDef def = def();
+        setFace(Poachers.roll(kind(), getRandom()));
         com.myhunterxh.nen.system.FoeGrowth.appeared(this, reason);
         if (def != null && def.hasNen() && def.nenType() != null) {
             com.myhunterxh.nen.capability.INenCapability cap =
@@ -279,6 +309,7 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
     public ResourceLocation getTextureLocation() {
         ModWorldNpcs.NpcDef def = def();
         if (echo() > 0) return com.myhunterxh.MyHunterXH.id("textures/entity/echo/" + BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath() + ".png");
+        if (Poachers.face(kind(), face()) instanceof Poachers.Face one) return one.texture();
         return def != null ? def.texture() : com.myhunterxh.MyHunterXH.id("textures/entity/examiner.png");
     }
 

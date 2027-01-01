@@ -26,6 +26,8 @@ public final class HuntState {
     /** Piezas que ha vendido hoy en el pabellón, y qué día era para el clan. */
     private int sold;
     private long soldDay = -1;
+    /** Campamentos de cazadores furtivos que ha echado, y presas que les ha soltado. */
+    private int driven, freed;
     /** Aura máxima extra que da la armadura puesta. No se guarda: se mira cada medio segundo. */
     private double gearAura;
 
@@ -51,6 +53,11 @@ public final class HuntState {
 
     public int feat(Trick.Feat f) { return f == Trick.Feat.SPECIES ? best.size() : feats.getOrDefault(f, 0); }
     public void did(Trick.Feat f) { feats.merge(f, 1, Integer::sum); }
+
+    public int driven() { return driven; }
+    public int freed() { return freed; }
+    public void drovePoachers() { driven++; }
+    public void freedPrey() { freed++; }
 
     /** Especies de las que ya ha sacado algo. */
     public int species() { return best.size(); }
@@ -142,6 +149,8 @@ public final class HuntState {
         tag.put("feats", done);
         tag.putInt("sold", sold);
         tag.putLong("soldDay", soldDay);
+        tag.putInt("driven", driven);
+        tag.putInt("freed", freed);
         return tag;
     }
 
@@ -170,5 +179,7 @@ public final class HuntState {
         for (Trick.Feat f : Trick.Feat.values()) if (tag.getCompound("feats").contains(f.id())) feats.put(f, tag.getCompound("feats").getInt(f.id()));
         sold = tag.getInt("sold");
         soldDay = tag.contains("soldDay") ? tag.getLong("soldDay") : -1;
+        driven = tag.getInt("driven");
+        freed = tag.getInt("freed");
     }
 }
