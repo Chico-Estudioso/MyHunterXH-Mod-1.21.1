@@ -18,6 +18,7 @@ import java.util.function.Supplier;
  *
  * @param id          id estable del jefe (clave en la capability y las traducciones)
  * @param type        tipo de entidad mentor a invocar como jefe
+ * @param level       nivel del que no baja, aunque quien le rete tenga menos: un poco por debajo del que se suele llevar al llegar a él
  * @param hpMult      multiplicador de vida nerfeado (Greed Island)
  * @param normalAtk   daño de un golpe normal (Greed Island)
  * @param xpReward    XP de Cazador al vencerlo en normal
@@ -27,7 +28,7 @@ import java.util.function.Supplier;
  * @param empXp       XP de Cazador al vencerlo en la Pórpora
  * @param empJenny    Jenny al vencerlo en la Pórpora
  */
-public record BossDef(String id, Supplier<EntityType<MentorEntity>> type,
+public record BossDef(String id, Supplier<EntityType<MentorEntity>> type, int level,
                       double hpMult, double normalAtk, int xpReward, int jennyReward,
                       double empHpMult, double empAtk, int empXp, int empJenny) {
 

@@ -86,6 +86,8 @@ Los argumentos los confirmaste tú; esto son detalles que puse yo. **Ya están e
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
+- ✅ **Sin subidones de poder** (2027-01-01): el reparto de fuerza de Hunter × Hunter ya está bien, y tocarlo sería un error. No habrá potenciadores ni transformaciones sueltas, y el Ojo de Aura se queda como está.
+- ✅ **La dificultad, a mi criterio** (2027-01-01): que sea un mod medio difícil, donde saber mucho de Minecraft no baste para saltarse a un jefe. Lo hecho, en [`BALANCE.md`](../BALANCE.md) §6.
 - ✅ **El bloque grande y JV1 a JV8** (2027-01-01): todo lo decidido está en [`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md) y en [`PROPUESTA-FAMILIAS.md`](PROPUESTA-FAMILIAS.md). Se quitan los cinco sellos que protegían el terreno y la nata «Ojos encendidos».
 - ✅ **O1 a O8** (2027-01-01): el guion de [`¿De dónde vengo?`](GUION-ORIGEN.md) vale entero, la voz habla en la visión y la aldea humana se llama **Cruelo**.
 - ✅ **FO1 a FO5** (2027-01-01): [la forma de cada raza](DISENO-FORMAS.md). **Sin tecla nueva:** un botón «Evolución» en el menú de Hatsus, o mantener diez segundos la tecla de la bestia. El lobo y la orca llevan a alguien, cada una tiene su pega, Rampage se alarga y la forma se queda al renacer.

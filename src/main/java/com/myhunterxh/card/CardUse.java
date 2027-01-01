@@ -105,6 +105,11 @@ public final class CardUse {
             player.displayClientMessage(Component.translatable("boss.myhunterxh.locked"), true);
             return false;
         }
+        Component soon = Bosses.tooSoon(cap);
+        if (soon != null) {
+            player.displayClientMessage(soon, true);
+            return false;
+        }
         if (BossArena.isInFight(player.getUUID())) {
             player.displayClientMessage(Component.translatable("boss.myhunterxh.already"), true);
             return false;

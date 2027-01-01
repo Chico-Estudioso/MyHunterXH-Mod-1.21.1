@@ -2522,7 +2522,7 @@ public final class NenConfig {
                 .defineInRange("windup_multiplier", 1.0, 0.5, 3.0);
         bossThinkTicks = b.comment("Ticks que un jefe se lo piensa entre dos ataques (menos en fases altas y en Porpora)")
                 .defineInRange("think_ticks", 24, 4, 200);
-        bossMinLevel = b.comment("Nivel minimo de un jefe; si el tuyo es mayor, usa el tuyo")
+        bossMinLevel = b.comment("Nivel minimo de cualquier jefe; si el tuyo es mayor, usa el tuyo. Los de Greed Island tienen ademas el suyo, de 39 a 50")
                 .defineInRange("min_level", 20, 20, 100);
         bossGuard = b.comment("Parte del dano que para su aura mientras pelea")
                 .defineInRange("aura_guard", 0.80, 0.0, 0.99);

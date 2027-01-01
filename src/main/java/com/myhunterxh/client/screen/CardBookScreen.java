@@ -231,7 +231,10 @@ public class CardBookScreen extends NenScreen {
         }
         int ly = wrap(g, Component.translatable("card.desc.myhunterxh." + c.id()), x, y + 25, SIDE, 5);
         if (n == 0 && !beaten) wrap(g, tr(c.category() == CardCategory.BOSS ? "where_boss" : "where"), x, ly + 3, SIDE, 9 - (ly - y - 25) / 10);
-        if (n > 0 && !beaten) {
+        Component soon = tooSoon(c);
+        if (n > 0 && !beaten && soon != null) {
+            NenUI.button(g, this.font, soon, x, t + H - 24, SIDE, 17, false, false);
+        } else if (n > 0 && !beaten) {
             int by = t + H - 24;
             int wait = waiting(c);
             NenUI.button(g, this.font, wait > 0 ? tr("ready_in", CardUse.clock(wait)) : tr(c.category() == CardCategory.BOSS ? "challenge" : "use"),
@@ -263,6 +266,12 @@ public class CardBookScreen extends NenScreen {
     private static int waiting(CardDef c) {
         INenCapability cap = ClientNenData.localPlayer();
         return cap == null ? 0 : CardUse.recharging(cap, c);
+    }
+
+    /** Lo que le falta para que le conteste un jefe, o {@code null}. */
+    private static Component tooSoon(CardDef c) {
+        INenCapability cap = ClientNenData.localPlayer();
+        return c.category() != CardCategory.BOSS || cap == null ? null : Bosses.tooSoon(cap);
     }
 
     private static boolean beaten(CardDef c) {
@@ -298,7 +307,7 @@ public class CardBookScreen extends NenScreen {
             pick(shown.get(row * COLS + i));
             return true;
         }
-        if (picked != null && count(picked) > 0 && !beaten(picked) && waiting(picked) == 0 && in(mx, my, sideX(), top() + H - 24, SIDE, 17)) {
+        if (picked != null && count(picked) > 0 && !beaten(picked) && tooSoon(picked) == null && waiting(picked) == 0 && in(mx, my, sideX(), top() + H - 24, SIDE, 17)) {
             click();
             PacketDistributor.sendToServer(new UseCardPacket(picked.id()));
             onClose();

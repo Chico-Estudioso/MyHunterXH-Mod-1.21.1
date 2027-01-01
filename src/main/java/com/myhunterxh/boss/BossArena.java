@@ -116,7 +116,7 @@ public final class BossArena {
         // Quien ya ha renacido los ha vencido antes, y algo de eso se les queda.
         double memory = terms != null ? 1 : com.myhunterxh.island.IslandFoes.memory(player);
         boss.startBossFight(player, def.hpMult(mode) * (terms == null ? memory : terms.health()),
-                def.atk(mode) * (terms == null ? memory : terms.attack()), kit.speed(), kit.scale());
+                def.atk(mode) * (terms == null ? memory : terms.attack()), kit.speed(), kit.scale(), terms == null ? def.level() : 0);
         BossBrain brain = new BossBrain(def.id(), boss, player, kit, mode, arena);
         if (terms != null) brain.hurry(terms.tempo());
 

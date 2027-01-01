@@ -60,7 +60,7 @@ public final class FoeTests {
 
     private FoeTests() {}
 
-    private static ServerPlayer player(GameTestHelper helper) {
+    static ServerPlayer player(GameTestHelper helper) {
         helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true); // en Fácil quitarían la mitad
         ServerPlayer p = MockPlayers.connect(helper.getLevel());
         p.setPos(helper.absoluteVec(new Vec3(3.5, 2, 3.5)));
@@ -73,7 +73,7 @@ public final class FoeTests {
     }
 
     /** Como iría de verdad a ese nivel: equipo, atributos y en Ten. */
-    private static void at(ServerPlayer p, int level) {
+    static void at(ServerPlayer p, int level) {
         INenCapability cap = NenCapabilityProvider.get(p);
         Item[] gear = level >= 62 ? NETHERITE : level >= 23 ? DIAMOND : IRON;
         for (int i = 0; i < gear.length; i++) p.setItemSlot(SLOTS[i], new ItemStack(gear[i]));
