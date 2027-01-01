@@ -2,7 +2,11 @@
 
 El cuerpo en el que se transforma quien juega, según su raza. Lo que se pidió está en [`ENCARGOS.md`](ENCARGOS.md#las-seis-formas-de-raza) y cómo se usa cada una, en [`DISENO-FORMAS.md`](../DISENO-FORMAS.md).
 
-**Aquí están solo los cuerpos.** No se ven en el juego hasta que se enganchen en `client/race/form/FormBodies`, y eso es de la otra sesión.
+**Ya salen en el juego** (#NUEVO). Cómo está hecho, por si hay que tocar algo:
+
+- **Qué gesto toca en cada momento** lo decide `client/race/form/FormBody`, por cómo se mueve quien la lleva y por lo que avisa el servidor (`FormLookPacket`).
+- **Lo que dura cada animación y lo que avanza cada paso** está en `race/form/FormClip`. Si cambia en Blockbench, se cambia ahí: `FormTests.everyFormHasItsBody` falla si no dicen lo mismo, o si falta un hueso.
+- **El puño suelto del Armazón** se dibuja aparte, con los huesos `right_hand`, `right_fist`, `right_guard` y `right_jet`.
 
 ![Las seis, en negro y a su tamaño, junto a un jugador. Dibujo de Blockbench](../img/formas-siluetas.png)
 

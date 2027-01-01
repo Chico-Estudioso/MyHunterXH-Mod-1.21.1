@@ -39,7 +39,7 @@ Qué pediste y qué cambió por el camino. ✅ **Visto bueno del autor el 2027-0
 | **Espejismos** | Genjutsu con profundidad y muchas opciones | Hay tres engaños | |
 | **Flauta de las tres bestias** | Tres invocaciones fuertes que diriges sin moverte. Si te mueves, solo órdenes generales | No te metes dentro de una. Las tres llevan cuerpos prestados | |
 | **Dos en uno** | Pegarte a una criatura y compartir vida | Ni jefes, ni personas, ni mascotas de otros, ni quien tenga más vida que tú | |
-| **Ritual de sangre** | Sellos en el suelo, muñeco vudú y guadaña | No hay guadaña: vale cualquier espada o hacha. Sin inmortalidad | |
+| **Ritual de sangre** | Sellos en el suelo, muñeco vudú y guadaña | Con la guadaña de guerra, y solo con ella (#NUEVO). Sin inmortalidad | |
 | **Cinco corazones** | Robar corazones y tener más vidas | Cada corazón se usa una vez. No se le quita a un jugador | |
 | **Señor del elemento** | No es de Naruto: era una habilidad nata | Ahora es un Hatsu de Especialista | |
 
@@ -113,7 +113,7 @@ Aparte van los doce de las razas.
 | | Qué hace | Cómo se para |
 |---|---|---|
 | **Dos en uno** | Te metes en una criatura y peleas desde ella 30 s. La mitad de cada golpe se la lleva ella | Matándola: te echa y te ciega. Nunca en un jefe, una persona ni la mascota de otro |
-| **Ritual de sangre** | Hieres con un filo, dibujas el círculo y lo que te haces a ti se lo haces al otro. A un jefe le llega un tercio | Sacándolo del círculo. 🟨 De momento vale cualquier espada o hacha, hasta que haya guadaña |
+| **Ritual de sangre** | Hieres con un filo, dibujas el círculo y lo que te haces a ti se lo haces al otro. A un jefe le llega un tercio | Sacándolo del círculo. Se hiere con la guadaña de guerra, y solo con ella |
 | **Cinco corazones** | Le metes la mano en el pecho a alguien fuerte y, si cae, su corazón es tuyo: un Hatsu suyo una vez, o levantarte al morir | Sin vencer no hay corazón. 🟨 Levantarse así, cada 5 minutos |
 | **Señor del elemento** | Eliges uno de siete y estalla. Durante 12 s lo llevan tus Hatsus que no tienen ninguno | Esperando a que se acabe, o con el elemento que lo apague |
 

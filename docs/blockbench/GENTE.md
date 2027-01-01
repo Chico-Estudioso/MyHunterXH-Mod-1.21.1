@@ -2,7 +2,9 @@
 
 No todo el mundo es una estrella. Los rasos, los guardianes y los instructores llevan **el cuerpo del jugador**, unas pocas piezas en volumen y el trabajo puesto en la textura. Lo decidió el autor el 2027-01-01. Cómo se hacen, en la [receta](RECETA.md#la-gente-sencilla).
 
-**Los [doce de la serie](#los-doce-de-la-serie) ya salen en el juego** 🔀, con el visto bueno del autor (2027-01-01). [Otros veintinueve](#la-gente-de-las-aldeas-de-la-trama-y-los-instructores) tienen cuerpo y esperan a que se les enganche. Los Guardianes, también: siguen con el cuerpo de persona de siempre, mientras no se haga [lo de abajo](#para-engancharlos). Los rasos del Corazón Carmesí están en [su documento](CARMESI.md#los-rasos).
+**Los [doce de la serie](#los-doce-de-la-serie), los [seis Guardianes](#los-guardianes-de-pórpora) y catorce de [los veintinueve nuevos](#los-veintinueve-nuevos) ya salen en el juego** 🔀, con el visto bueno del autor (2027-01-01): los cinco enemigos, los ocho de las tramas y el Primero. Los otros quince salen cuando salga quien los lleva. Los rasos del Corazón Carmesí también, y están en [su documento](CARMESI.md#los-rasos).
+
+**Quien solo tiene skin,** sin cuerpo propio, está en [`SKINS.md`](SKINS.md): las 102 que mandó el autor, de quién es cada una, cómo se pone una nueva y a quién le falta todavía.
 
 ## Los Guardianes de Pórpora
 
@@ -145,17 +147,27 @@ Manda la imagen. Lo que el autor tiene que saber:
 - `StepController` lo hace andar al ritmo de lo que avanza, y `NenUI` lo encuadra en las pantallas.
 - La caja de golpes y los números no cambian. Con `visuals_3d` apagado, el cuerpo de hoy.
 
-Falta hacerlo con los seis Guardianes. Los ecos del Sin Nombre llevan su propia skin, así que se quedan como están.
+Si sabe hacer algo que no sabe nadie más, o cae a su manera, va además en `entity/NpcFeat`: un gesto, una línea. Quien lleva el combate lo pide con `perform`. Así están [los cinco del Corazón Carmesí](CARMESI.md#cómo-están-enganchados).
 
-Traen las animaciones de todos, con `idle`, `walk`, `attack` (pega en el tic 3) y `cast` (sale en el tic 10) nuevos. Al llegar al trono, los Guardianes se arrodillan: para eso está `kneel`.
+Los ecos del Sin Nombre llevan su propia skin, así que se quedan como están.
 
-Fotos que habrá que hacer: los seis en la avenida, y cada uno andando y atacando.
+Los Guardianes traen las animaciones de todos, con `idle`, `walk`, `attack` (pega en el tic 3) y `cast` (sale en el tic 10) nuevos. Cuando pasas por la avenida del Palacio con el talismán, se arrodillan con `kneel`.
+
+Fotos: los seis en la avenida, `palacio-avenida`; y juntos, de rodillas, andando y atacando, `guardianes-*`.
 
 ### Los veintinueve nuevos
 
-Lo hace la sesión del código. `python3 art_templates/modelos/sin_enganchar.py ramas` los encuentra.
+| Quiénes | En el juego |
+|---|---|
+| Yango Sergon, Denkonito, Pirs Sitto, Sargento Escarlata y Krust Goldon | 🔀 |
+| Vispen, Mateo, Estrada, Luna Fall, Lance, Lázaro, Pablo y Ruxiona | 🔀 |
+| El Primero: sentado y hablando | 🔀. Levantarse y pegar (`alzarse` y `palma`), con su combate |
+| Los once instructores | ⬜ Con su entrada en `Teacher` ([guion](../GUION-INSTRUCTORES.md)) |
+| Los cuatro maestros de las aldeas | ⬜ Con su aldea, y cada aldea pide antes su guion |
 
-1. **La skin:** copiar `art_templates/modelos/pieles/skins/<archivo>.png` a `textures/entity/`. La de los ocho de la trama (`vesna`, `abel`, `hugo`, `dalia`, `osvaldo`, `lazaro`, `ala_huesped` y `ala_mayor`), a `textures/entity/personaje/`, encima de la que hay.
+Para los que faltan, dos pasos:
+
+1. **La skin:** copiar `art_templates/modelos/pieles/skins/<archivo>.png` a `textures/entity/`. Los generadores de skins ya no pisan una que esté ahí: manda la del autor.
 2. **El cuerpo:** su línea en `NpcBody`. Las escribe `node enganchar.js <id>_body …`, leyendo los modelos:
 
 ```java
@@ -170,30 +182,16 @@ add("machi", 0.95F, 28.2F, 2.08F);
 add("kalluto", 0.92F, 14.6F, 1.6F);
 add("melody", 0.9F, 17, 1.49F);
 add("nobunaga", 1, 25.4F, 2.3F);
-add("tirador_nen", 1, 28.2F, 2.03F);
-add("despierta_contigo", 0.97F, 28.2F, 2.1F);
-add("perseguidor_nen", 0.98F, 32.1F, 2.47F);
-add("veterano_mafia", 1.03F, 26.8F, 2.24F);
-add("escudo_nen", 1.06F, 24, 2.55F);
 add("blue_maestro", 1, 16.4F, 2.48F);
 add("grin_maestro", 1, 28.2F, 2.24F);
 add("carmesi_maestro", 1.02F, 24, 2.63F);
 add("yevia_libro", 1, 25.4F, 2.18F);
-add("vesna", 1.04F, 25.4F, 2.08F);
-add("abel", 1.02F, 26.1F, 2.26F);
-add("hugo", 0.98F, 28.9F, 2.1F);
-add("dalia", 1, 81.2F, 2.83F);  // flota
-add("osvaldo", 1.03F, 27.5F, 2.45F);
-add("lazaro", 0.94F, 15.2F, 2.04F);
-add("ala_huesped", 1, 26.8F, 2.24F);
-add("ala_mayor", 1, 27.5F, 2.36F);
-add("el_primero", 1, 81.2F, 2.65F);  // flota
 ```
 
-- **Los ocho de la trama** están en `personaje/`, y `add` solo mira en `textures/entity/`: hay que decirle la carpeta.
-- **Luna Fall y el Primero flotan.** Casi no mueven las piernas, y `BodyTests` saca el paso de ellas: necesitan una excepción. Su número es lo que recorren en una vuelta de `walk`.
+- **Alguien de una trama** lleva su carpeta: `add("personaje/vesna", …)`.
+- **Luna Fall y el Primero flotan.** Casi no mueven las piernas: están en `NpcBody.floats()`, y su número es lo que recorren en una vuelta de `walk`. Otro así se añade ahí.
 - **La velocidad** con la que están hechos es `speed`, en su `_body.js`. Si en el juego llevan otra, `StepController` ya lo ajusta.
 - **Las otras caras de la trama** siguen con la skin de antes y no se parecen a la nueva: `vesna_joven`, `abel_joven`, `hugo_joven`, `dalia_cara`, `osvaldo_hoy` y `osvaldo_gafas`. Hay que adaptarlas o pedírselas al autor.
 - **Los instructores** van con su vida, su daño y su caja de golpes de siempre: el cuerpo no cambia nada de eso.
 
-Fotos que habrá que hacer, en [capturas pendientes](../CAPTURAS-PENDIENTES.md#la-gente-nueva).
+Fotos: `gente-enemigos-*` y `gente-trama-*`, en [capturas pendientes](../CAPTURAS-PENDIENTES.md#la-gente-nueva).

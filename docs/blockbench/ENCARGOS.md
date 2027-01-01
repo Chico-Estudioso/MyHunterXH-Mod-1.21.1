@@ -2,7 +2,7 @@
 
 Lo que el código necesita ahora, en orden y por separado. Cada bloque se le puede pegar tal cual a la sesión de Blockbench. Cuando uno llega a `main`, se borra de aquí.
 
-**Ahora mismo hay tres:** [los seis Hatsus de la aldea](#los-seis-hatsus-de-la-aldea), [los veintiséis Hatsus nuevos](#los-veintiséis-hatsus-nuevos) y, cuando el autor tenga las imágenes, [los personajes sencillos](#personajes-sencillos-desde-una-imagen). Las seis formas de raza ya tienen cuerpo (#365): las engancha la sesión del código.
+**Ahora mismo hay tres:** [los seis Hatsus de la aldea](#los-seis-hatsus-de-la-aldea), [los veintiséis Hatsus nuevos](#los-veintiséis-hatsus-nuevos) y, cuando el autor tenga las imágenes, [los personajes sencillos](#personajes-sencillos-desde-una-imagen). Las seis formas de raza ya están hechas y en el juego (#365 y #NUEVO).
 
 **Qué está hecho y nadie usa todavía** lo dice [un script](LO-QUE-YA-HAY.md#lo-que-está-hecho-y-el-juego-no-usa). Un modelo nuevo se engancha o se apunta en `art_templates/modelos/esperan.json`.
 
@@ -14,9 +14,9 @@ Lo que el código necesita ahora, en orden y por separado. Cada bloque se le pue
 
 ## Las seis formas de raza
 
-> **Hecho** (#365), a falta de engancharlas. Cómo quedaron y qué necesita quien las enganche: [`FORMAS.md`](FORMAS.md).
+> **Hecho** (#365) y en el juego (#NUEVO). Cómo quedaron: [`FORMAS.md`](FORMAS.md).
 
-El cuerpo en el que se convierte quien juega. **El código ya está hecho** (`race/form/`) y funciona con animales de Minecraft prestados; Armazón y Rampage no se ofrecen hasta tener cuerpo. Cómo se usan: [`DISENO-FORMAS.md`](../DISENO-FORMAS.md).
+El cuerpo en el que se convierte quien juega. Cómo se usan: [`DISENO-FORMAS.md`](../DISENO-FORMAS.md).
 
 ![Las seis razas y, debajo, sus formas](../img/razas-formas.png)
 
@@ -50,7 +50,7 @@ El cuerpo en el que se convierte quien juega. **El código ya está hecho** (`ra
 
 **Pintadas a color** (`m.paint`), con los ojos y los núcleos en `_glowmask`. En primera persona no se ven: solo cuentan desde fuera. El centro del modelo va en los pies de quien juega, también en los que vuelan y en la orca.
 
-**De engancharlas se encarga la sesión del código** (`client/race/form/FormBodies`): aquí solo el modelo, sus animaciones, su textura y su lámina.
+**De engancharlas se encarga la sesión del código:** aquí solo el modelo, sus animaciones, su textura y su lámina.
 
 **Lo que se repita, como script.** Las alas del cuervo y del murciélago, el lomo con alguien encima o el puño que sale volando van a hacer falta otra vez: se dejan en `art_templates/modelos/` y se apuntan en [`RECETA.md`](RECETA.md#las-plantillas).
 
@@ -151,6 +151,21 @@ Haz el modelo en la mano del Arma con voluntad (willful_blade), con docs/blockbe
 - Hoja casi negra con venas moradas que brillan, un ojo en la guarda y dientes a lo largo del filo. Que parezca viva aunque esté quieta.
 - El dibujo del inventario no cambia.
 - Enséñame la lámina antes de darla por buena. Para verla: /give @s myhunterxh:willful_blade.
+```
+
+## Las cuatro armas
+
+Ya se pueden fabricar y usar. En la mano salen planas, con su dibujo del inventario.
+
+![Las cuatro armas y los cinco frascos](../img/armas-y-venenos.png)
+
+```
+Haz el modelo en la mano de las cuatro armas: war_scythe, katana, weighted_chain y war_fan, con docs/blockbench/RECETA-OBJETOS.md. El dibujo del inventario no cambia, y cada modelo tiene que reconocerse como el suyo.
+- war_scythe: guadaña de guerra, más alta que quien la lleva. Hoja curva de acero oscuro con una piedra roja donde se une al mango, y mango envuelto en tela roja. Se coge por la mitad del mango.
+- katana: hoja fina y algo curva, guarda redonda dorada y empuñadura trenzada en blanco y negro con remate dorado. En guardia va cruzada delante de la cara: esa postura la pone el código (client/weapon/ArmGrip), así que enséñamela también ahí.
+- weighted_chain: un mango corto de madera, unos eslabones enrollados que cuelgan y el peso de hierro al final. El resto de la cadena, cuando se lanza, lo dibuja el código.
+- war_fan: abanico de varillas de hierro y papel claro con un sol rojo. Hace falta abierto. Mide como medio brazo.
+- Los frascos de veneno no llevan modelo.
 ```
 
 ## Personajes sencillos, desde una imagen

@@ -40,6 +40,7 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> GYO = register("nen.gyo");
     public static final DeferredHolder<SoundEvent, SoundEvent> IN_READY = register("nen.in.ready");
     public static final DeferredHolder<SoundEvent, SoundEvent> PRICK = register("nen.prick");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DOOM = register("boss.doom");
     public static final DeferredHolder<SoundEvent, SoundEvent> VEIL_BREAK = register("nen.veil.break");
     public static final DeferredHolder<SoundEvent, SoundEvent> EN = register("nen.en");
     /** Los pasos de quien te sigue el rastro. */

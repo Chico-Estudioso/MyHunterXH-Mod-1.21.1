@@ -1,14 +1,14 @@
 # El Primero
 
-**Tiene cuerpo, hecho de la imagen que mandó el autor** el 2027-01-01. Falta engancharlo: hoy sigue saliendo con su piel de persona, túnica blanca y ribetes dorados.
+**Tiene cuerpo, hecho de la imagen que mandó el autor** el 2027-01-01, y ya sale con él 🔀: en los escalones del Palacio, en la pantalla de Cero y en la ofrenda. Falta su combate, que es de la fase siguiente: ahí van `alzarse` y `palma`.
 
 ![El Primero desde los cuatro lados, junto a un jugador, y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-gente-primero.png)
 
 La capucha está vacía: dentro solo hay dos ojos encendidos. En el pecho lleva otro, de oro, con sus rayos. **No toca el suelo.** Los lados y la espalda no salen en la imagen y son inventados.
 
-## Para engancharlo
+## Cómo está enganchado
 
-Es `el_primero_body`, con 98 cubos y 25 animaciones. Su línea de `NpcBody` y lo de flotar, en [la gente sencilla](GENTE.md#los-veintinueve-nuevos).
+Es `el_primero_body`, con 98 cubos y 25 animaciones. Flota: [cómo se dice](GENTE.md#los-veintinueve-nuevos).
 
 | Animación | Cuándo |
 |---|---|

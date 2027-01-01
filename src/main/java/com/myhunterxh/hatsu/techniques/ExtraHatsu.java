@@ -2,10 +2,8 @@ package com.myhunterxh.hatsu.techniques;
 
 import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.common.config.NenConfig;
-import com.myhunterxh.common.registry.ModEffects;
 import com.myhunterxh.dimension.ArenaProtection;
 import com.myhunterxh.entity.NenProjectile;
-import com.myhunterxh.entity.SmokeSoldierEntity;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.AuraCrystal;
 import com.myhunterxh.hatsu.Dust;
@@ -19,6 +17,8 @@ import com.myhunterxh.hatsu.NenBeam;
 import com.myhunterxh.hatsu.NenControl;
 import com.myhunterxh.hatsu.NenDash;
 import com.myhunterxh.hatsu.NenFlavor;
+import com.myhunterxh.hatsu.trick.Clones;
+import com.myhunterxh.hatsu.trick.Ongoing;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.mau.MauEffects;
@@ -521,20 +521,19 @@ public final class ExtraHatsu {
             }
         });
 
-        // Kortopi (CONJURER) — Doble Falso: enemigos cercanos pierden el objetivo.
-        HatsuRegistry.register(new HatsuTechnique("fake_double", NenType.CONJURER, MentorRank.AVANZADO, 25F, 300, 75F) {
-            // Un doble que se queda donde estabas: quien iba a por ti se va a por él.
+        // Kortopi (CONJURER) — Doble Falso: uno que no se distingue de ti.
+        HatsuRegistry.register(new HatsuTechnique("fake_double", NenType.CONJURER, MentorRank.AVANZADO, 25F, 180, 75F) {
+            @Override public float costNow(INenCapability cap) { return cap.tricks().isOut(id()) ? 0 : super.costNow(cap); }
+            @Override public int restTicks(INenCapability cap) { return cap.tricks().isOut(id()) ? 0 : super.restTicks(cap); }
+            @Override public boolean isCopyable() { return false; }
+
+            // Los dos hacéis lo mismo, pero solo lanzas tú. La misma tecla os cambia de sitio.
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
-                MobMinds.shakeOff(p, 14.0);
-                SmokeSoldierEntity.dismiss(p);
-                // Un paso por detrás, para que se vea salir; si ahí no cabe, donde estás.
-                Vec3 step = Vec3.directionFromRotation(0.0F, p.getYRot()).scale(-0.8);
-                Vec3 at = p.level().noCollision(p, p.getBoundingBox().move(step)) ? p.position().add(step) : p.position();
-                SmokeSoldierEntity twin = SmokeSoldierEntity.summon(p, at, type().getColor(), 12.0 + cap.getHunterLevel() * 0.4, 0.0, 240);
-                if (twin != null) {
-                    twin.look(SmokeSoldierEntity.Shape.DOUBLE, 0);
-                    HatsuLook.blow(p, id()).on(twin).send();
+                if (Ongoing.of(p, id()) instanceof Clones clones) {
+                    clones.press();
+                    return false;
                 }
+                if (!Clones.twin(p, type().getColor())) return fail(p, "no_way");
                 HatsuLook.before(() -> {
                     cast(p, aura(0x32CD32), 5);
                     NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 1.5, ParticleTypes.LARGE_SMOKE, 14);
@@ -670,20 +669,19 @@ public final class ExtraHatsu {
             }
         });
 
-        // Morel (MANIPULATOR) — Clon de Humo: invisibilidad y velocidad para escapar.
+        // Morel (MANIPULATOR) — Clon de Humo: tres que no se distinguen de ti.
         HatsuRegistry.register(new HatsuTechnique("smoke_clone", NenType.MANIPULATOR, MentorRank.MAESTRO, 35F, 400, 120F) {
-            // Desapareces y el humo se queda en tu sitio: los enemigos pelean con él mientras tú te mueves.
+            @Override public float costNow(INenCapability cap) { return cap.tricks().isOut(id()) ? 0 : super.costNow(cap); }
+            @Override public int restTicks(INenCapability cap) { return cap.tricks().isOut(id()) ? 0 : super.restTicks(cap); }
+            @Override public boolean isCopyable() { return false; }
+
+            // Del humo salís cuatro. La misma tecla te cambia por uno y, agachado, el próximo Hatsu lo lanzáis todos.
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
-                p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 200, 0));
-                p.addEffect(new MobEffectInstance(ModEffects.TRUE_INVISIBILITY, 200, 0));
-                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 1));
-                MobMinds.shakeOff(p, 32.0);
-                SmokeSoldierEntity.dismiss(p);
-                SmokeSoldierEntity clone = SmokeSoldierEntity.summon(p, p.position(), type().getColor(), 20.0 + cap.getHunterLevel() * 0.6, 0.0, 200);
-                if (clone != null) {
-                    clone.look(SmokeSoldierEntity.Shape.CLONE, 25); // hasta entonces es el gigante: SmokeCloneFx.SMALL
-                    HatsuLook.blow(p, id()).on(clone).send();
+                if (Ongoing.of(p, id()) instanceof Clones clones) {
+                    clones.press();
+                    return false;
                 }
+                if (!Clones.smoke(p, type().getColor())) return fail(p, "no_way");
                 HatsuLook.before(() -> {
                     cast(p, ParticleTypes.LARGE_SMOKE, 8);
                     NenFlavor.ring(p.serverLevel(), p.position().add(0, 1.0, 0), 1.8, ParticleTypes.LARGE_SMOKE, 20);

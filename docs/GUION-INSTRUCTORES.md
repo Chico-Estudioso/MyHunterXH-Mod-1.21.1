@@ -1,6 +1,6 @@
 # Guion — Los instructores
 
-**Confirmado por el autor el 2027-01-01, y sin construir todavía.** Cómo se conoce a cada uno, qué le pasa con los demás y qué te va contando.
+**Confirmado por el autor el 2027-01-01.** Cómo se conoce a cada uno, qué le pasa con los demás y qué te va contando.
 
 - 🟦 **Idea del autor.** Lo demás lo propuse yo y lo ha confirmado.
 - Los nombres, lo que enseña cada uno y lo que piden los doce nuevos están en [`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md#las-fichas).
@@ -9,9 +9,40 @@
 
 *Esquema, con las caras del mod. Los que salen en gris son los doce nuevos, que aún no tienen cara. El color del marco es su tipo.*
 
+## Qué está construido
+
+**Sin confirmar en juego.** Cómo se añade lo que falta: [`AMPLIAR-EL-MOD.md`](AMPLIAR-EL-MOD.md#7-el-encargo-de-un-instructor).
+
+| Qué | Estado |
+|---|---|
+| Que alguien te hable de otra persona, y la brújula te lleve | 🔀 |
+| Los encargos de Gon, Killua, Leorio, Kurapika, Illumi y Pairo | 🔀 |
+| Los encargos de Biscuit, Shizuku, Kortopi, Morel y Ging | 🔀 |
+| La deuda con Illumi | 🔀 |
+| Las misiones, de la llamada de Gon al primer Hatsu | 🔀 |
+| Los otros siete de ahora | 🔨 Se va a verlos a su sitio y piden lo de antes: lecciones, un duelo o vencerlos en Greed Island |
+| Los mensajes y los ocho asuntos | ⬜ |
+| Los doce instructores nuevos | ⬜ |
+
+**Las frases de los once encargos son de relleno.** Este guion cuenta qué pide cada uno, no con qué palabras. Las que hay dicen qué hacer y no cuentan nada nuevo: se cambian cuando el autor quiera ([IN8](DECISIONES.md#2-el-bloque-grande)).
+
+### Cómo han quedado los cinco últimos
+
+Se hacen en su casa: el dojo, la pirámide, el faro o la torre. Los detalles que el guion no decía son míos 🟨.
+
+| Quién | Qué se hace | Mío 🟨 |
+|---|---|---|
+| **Biscuit** | Una persona grita órdenes, tres entrenan y otra barre. Hay que decirle a quien manda que manda | Se nota en que los que entrenan se mueven con el golpe de la escoba, **antes** del grito. Con cada fallo, el grito llega más tarde |
+| **Shizuku** | Presentarse tres veces, en tres días distintos | Entre medias puedes irte, también a ver a otra persona: no se pierde. El tercer día, tu nombre está escrito en su libro |
+| **Kortopi** | Treinta vasijas iguales: tocar la de verdad | Con el Gyo, las copias sueltan aura. Sin él, hay que mirarlas de cerca: tiemblan. Si fallas, las cambia de sitio y quita seis |
+| **Morel** | Que la luz aguante la noche entera, que son cinco minutos | Su humo viene a apagarla y cada soldado cae de un golpe. Si se apaga, la enciendes y solo pierdes la hora que iba. Si amanece, se acaba otra noche |
+| **Ging** | La torre está vacía. Tres notas, y la última dice que vuelvas: está al pie, junto a la hoguera. Después, un duelo | Cada nota dice hacia dónde está la siguiente y se ve una columna de humo. Sin brújula, aunque desde Misiones se puede poner |
+
+Para probarlo: `/hxh instructor <quién>` lo pone a unos pasos, y `/hxh instructor deuda` trae a Illumi a cobrar.
+
 ## Cómo se conoce a uno
 
-Hoy te dan un número de teléfono y ya está. Pasa a ser esto:
+Antes te daban un número de teléfono y ya está. Ahora es esto:
 
 1. **Alguien te habla de esa persona,** y te dice dónde encontrarla. La brújula te lleva.
 2. **Está en su sitio, haciendo lo suyo.** No te esperaba.

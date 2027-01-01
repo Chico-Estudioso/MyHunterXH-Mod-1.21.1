@@ -37,8 +37,12 @@ public final class NenPacketHandler {
         registrar.playToServer(FusionActionPacket.TYPE, FusionActionPacket.CODEC, FusionActionPacket::handleServer);
         registrar.playToClient(FormSyncPacket.TYPE, FormSyncPacket.CODEC, FormSyncPacket::handleClient);
         registrar.playToClient(FormLookPacket.TYPE, FormLookPacket.CODEC, FormLookPacket::handleClient);
+        registrar.playToClient(FormFistPacket.TYPE, FormFistPacket.CODEC, FormFistPacket::handleClient);
         registrar.playToClient(OpenTrickPacket.TYPE, OpenTrickPacket.CODEC, OpenTrickPacket::handleClient);
         registrar.playToServer(PickTrickPacket.TYPE, PickTrickPacket.CODEC, PickTrickPacket::handleServer);
+        registrar.playToClient(OpenLetterPacket.TYPE, OpenLetterPacket.CODEC, OpenLetterPacket::handleClient);
+        registrar.playToServer(WriteLetterPacket.TYPE, WriteLetterPacket.CODEC, WriteLetterPacket::handleServer);
+        registrar.playToClient(LetterResultPacket.TYPE, LetterResultPacket.CODEC, LetterResultPacket::handleClient);
         registrar.playToClient(HostLookPacket.TYPE, HostLookPacket.CODEC, HostLookPacket::handleClient);
         registrar.playToClient(FormSignPacket.TYPE, FormSignPacket.CODEC, FormSignPacket::handleClient);
         registrar.playToServer(FormActionPacket.TYPE, FormActionPacket.CODEC, FormActionPacket::handleServer);
@@ -338,6 +342,7 @@ public final class NenPacketHandler {
         registrar.playToClient(MistPacket.TYPE, MistPacket.CODEC, MistPacket::handleClient);
         registrar.playToServer(PickShapePacket.TYPE, PickShapePacket.CODEC, PickShapePacket::handleServer);
         registrar.playToClient(HatsuHitPacket.TYPE, HatsuHitPacket.CODEC, HatsuHitPacket::handleClient);
+        registrar.playToClient(CloneSwapPacket.TYPE, CloneSwapPacket.CODEC, CloneSwapPacket::handleClient);
 
         registrar.playToClient(OpenPlotPagePacket.TYPE, OpenPlotPagePacket.CODEC, OpenPlotPagePacket::handleClient);
         registrar.playToClient(OpenTalePacket.TYPE, OpenTalePacket.CODEC, OpenTalePacket::handleClient);

@@ -1,6 +1,7 @@
 package com.myhunterxh.story.underworld;
 
 import com.myhunterxh.common.registry.ModWorldNpcs;
+import com.myhunterxh.entity.NpcFeat;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.story.StoryPlaces;
 import net.minecraft.core.BlockPos;
@@ -32,7 +33,10 @@ final class EmptyBodyEncounter extends UnderworldEncounter {
                 Voices.corredor("No le han robado. Lo han §ovaciado§f."),
                 Voices.scene("Algo se mueve al fondo. Alguien tiembla, envuelto en un aura que se le escapa por todas partes."),
                 Voices.forzado("Me dijeron... que no dolería..."))), () -> {
-            if (forzado != null) freeze(forzado, false);
+            if (forzado != null) {
+                freeze(forzado, false);
+                forzado.perform(NpcFeat.BURST);
+            }
             ring(p, ModWorldNpcs.CARMESI_PURPURA.get(), center, ROOM, 60, 2);
             fighting = true;
         });
