@@ -14,7 +14,7 @@ import java.util.Comparator;
 /** Los tres hermanos: lo que le haces a uno lo sufre el que esté más lejos, y le duele la mitad. Juntos, cada cual aguanta lo suyo. Pelea uno y los otros dan vueltas. */
 public final class BrothersDuel extends Duel {
 
-    private static final double RING = 8;
+    private static final double RING = 8, STRAY = 24;
     private static final int TURN = 160;
 
     private int whose;
@@ -42,6 +42,12 @@ public final class BrothersDuel extends Duel {
             }
             f.setTarget(null);
             if (age % 10 != 0) continue;
+            if (f.distanceTo(p) > STRAY) { // se ha quedado atrás, y es quien se lleva los golpes: que se le pueda ver
+                Vec3 back = in.room(p.position(), RING);
+                f.moveTo(back.x, back.y, back.z);
+                in.cloud(back);
+                continue;
+            }
             double a = age * 0.01 + i * Math.PI * 2 / 3;
             Vec3 to = in.fits(p.position().add(Math.cos(a) * RING, 0, Math.sin(a) * RING));
             if (to != null) f.getNavigation().moveTo(to.x, to.y, to.z, 1.1);

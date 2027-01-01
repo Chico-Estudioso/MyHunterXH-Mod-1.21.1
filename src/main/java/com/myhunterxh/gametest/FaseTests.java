@@ -173,8 +173,9 @@ public final class FaseTests {
             blows++;
         }
 
+        /** Los golpes de verdad. Pisar la hoguera al apartarse también quema, pero eso no es de nadie. */
         void tally() {
-            if (p.getHealth() < last - 0.1F) {
+            if (p.getHealth() < last - p.getMaxHealth() * 0.03F) {
                 lost += last - p.getHealth();
                 hits++;
             }
@@ -229,7 +230,6 @@ public final class FaseTests {
         void night(LongNight it) {
             if (it.phase().equals("over")) return;
             CastEntity he = it.hunter();
-            if (ticks % 20 == 0) hold(p.blockPosition());
             if (part++ == 0) check(rags() == NenConfig.COMMON.faseRags.get(), "Se empieza con " + rags() + " trapos");
             if (!careful) {
                 if (found() == 0 && it.phase().equals("looks")) { // pegarle es decirle dónde se está
@@ -389,7 +389,6 @@ public final class FaseTests {
             }
             if (!(it instanceof LongNight n) || n.phase().equals("over")) return;
             cap().setActiveTechnique(NenTechnique.ZETSU);
-            if (ticks % 20 == 0) hold(p.blockPosition());
             int burnt = state().note("burnt");
             boolean beats = burnt % (NenConfig.COMMON.fasePulse.get() * 20) == 0, near = burnt % 70 == 0 && n.hunter().distanceTo(p) < 14;
             if (beats || goes == null && near) {

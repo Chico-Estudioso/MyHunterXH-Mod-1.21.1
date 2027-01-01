@@ -52,6 +52,8 @@ abstract class Walker {
         helper.onEachTick(() -> {
             if (done) return;
             ticks++;
+            // El terreno va con quien juega. Fuera de él todo se queda congelado, y a alguien congelado no le entra ningún golpe.
+            if (ticks % 20 == 0 && !p.blockPosition().closerThan(at, 24)) hold(p.blockPosition());
             p.doTick(); // sin conexión real nadie le hace avanzar
             p.getFoodData().setFoodLevel(18);
             for (EquipmentSlot slot : EquipmentSlot.values()) p.getItemBySlot(slot).setDamageValue(0);
