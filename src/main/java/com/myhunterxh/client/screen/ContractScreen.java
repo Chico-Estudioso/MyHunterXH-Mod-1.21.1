@@ -15,6 +15,7 @@ import com.myhunterxh.mission.Missions;
 import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.network.FusionLookPacket.Act;
+import com.myhunterxh.tomb.Tombs;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -274,6 +275,7 @@ public abstract class ContractScreen extends NenScreen {
         if (hasPosters()) out.add(new Act(Bounties.tr("title"), left() + W - 84, top() + 4, 76, 16, true, () -> this.minecraft.setScreen(new WantedScreen(this))));
         if (hasPosters()) out.add(new Act(Dossiers.tr("title"), left() + W - 164, top() + 4, 76, 16, true, () -> this.minecraft.setScreen(new DossierScreen(this))));
         if (hasPosters() && cap.getHunterRole() == HunterRole.OUTLAW) out.add(new Act(Heists.tr("title"), left() + W - 244, top() + 4, 76, 16, true, () -> this.minecraft.setScreen(new HeistScreen(this))));
+        if (hasPosters() && cap.getHunterRole() == HunterRole.TREASURE) out.add(new Act(Tombs.tr("title"), left() + W - 244, top() + 4, 76, 16, true, () -> this.minecraft.setScreen(new TombScreen(this))));
         if (hasPosters() && cap.getHunterRole() == HunterRole.SEEKER) out.add(new Act(Lost.tr("title"), left() + W - 244, top() + 4, 76, 16, true, () -> this.minecraft.setScreen(new LostScreen(this))));
         if (cap.hasMission()) {
             String type = cap.getMissionType();

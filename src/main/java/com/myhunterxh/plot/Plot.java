@@ -2,6 +2,7 @@ package com.myhunterxh.plot;
 
 import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.plot.caja.SiempreLlegaAntes;
 import com.myhunterxh.plot.cartel.CartelEnBlanco;
 import com.myhunterxh.plot.fase.LaFaseQueQuitaron;
 import com.myhunterxh.plot.nombre.ElNombre;
@@ -17,7 +18,8 @@ public enum Plot {
     CARTEL(HunterRole.BOUNTY, new CartelEnBlanco()),
     FASE(HunterRole.HUNTER, new LaFaseQueQuitaron()),
     VOZ(HunterRole.SEEKER, new LaVoz()),
-    NOMBRE(HunterRole.OUTLAW, new ElNombre());
+    NOMBRE(HunterRole.OUTLAW, new ElNombre()),
+    CAJA(HunterRole.TREASURE, new SiempreLlegaAntes());
 
     public static final int CHAPTERS = 5;
 

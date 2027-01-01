@@ -520,19 +520,74 @@ def dalia():
     return s
 
 
-def osvaldo():
-    """Sombrero y bufanda. Sin gafas y sin guantes."""
-    s = someone('osvaldo', TAN, ramp('3a322a 4d443a 62574b 796d60'), (84, 70, 50))
-    for x in range(2, 6): s.dot(HEAD['f'], x, 5 + (x in (2, 5)), (77, 68, 58))
+def osvaldo(name='osvaldo', old=False, glasses=False):
+    """Sombrero y bufanda. Sin gafas y sin guantes. Hoy, con canas, el bigote y los ojos entrecerrados de no ver nada; con gafas, se le abren."""
+    hair = ramp('3a322a 4d443a 62574b 796d60') if not old else GREY
+    s = someone(name, TAN, hair, (84, 70, 50))
+    if old:
+        wrinkles(s, TAN)
+        for x in range(1, 7): s.dot(HEAD['f'], x, 5 if x in (1, 6) else 6, GREY[3 + x % 2])
+        if not glasses:
+            for x in (1, 2, 5, 6): s.dot(HEAD['f'], x, 4, TAN[0])                         # entrecerrados
+    else:
+        for x in range(2, 6): s.dot(HEAD['f'], x, 5 + (x in (2, 5)), (77, 68, 58))
     hat, coat, scarf = ramp('1c2028 292f3a 38404e 4a5466 5e6a80'), ramp('4a4238 5e5548 73695a 897e6e'), ramp('6b5a14 8a761f a9922f c6ae48 dcc768')
     s.wrap(HAT, hat, 0, 2, 1, 4, 't')
     for face in SIDES: s.fill(HAT[face], SOOT, 0, 2, 99, 3, 1, 2); s.fill(HAT[face], hat, 0, 3, 99, 4, 3, 5)
+    if glasses:                                                                            # grandes, de las de antes, y prestadas
+        frame, glass = (226, 186, 84), (222, 242, 248)
+        for x in (1, 2, 5, 6): s.dot(HAT['f'], x, 3, frame); s.dot(HAT['f'], x, 5, frame); s.dot(HAT['f'], x, 4, (52, 44, 36) if x in (2, 5) else glass)
+        for x in (0, 3, 4, 7): s.dot(HAT['f'], x, 4, frame)
+        for face in 'rl': s.fill(HAT[face], ramp('b08a3a d0a850'), 0 if face == 'l' else 3, 4, 5 if face == 'l' else 8, 5, 0, 1)
     s.wrap(BODY, coat, low=1, high=3); s.wrap(ARM, coat, 0, 10, 1, 3)
     s.wrap(COAT, scarf, 0, 2, 1, 4, ''); s.fill(COAT['f'], scarf, 1, 2, 3, 7, 1, 4)
     for x in (1, 2): s.dot(COAT['f'], x, 7, scarf[0])
+    if old:                                                                                # remiendos, y los mapas en la espalda
+        for x, y in ((5, 6), (6, 6), (5, 7)): s.dot(BODY['f'], x, y, (138, 96, 70))
+        for x in (2, 4): s.fill(COAT['b'], WHITE, x, 3, x + 1, 9, 2, 5)
+        s.fill(COAT['b'], SHOE, 1, 7, 7, 8, 1, 3)
     belt(s, 9, SHOE, IRON[4])
     s.wrap(LEG, DARK, 0, 8, 1, 3); s.wrap(LEG, SHOE, 8, 12, 1, 3, 'd')
     return s
+
+
+def osvaldo_hoy(): return osvaldo('osvaldo_hoy', True)
+def osvaldo_gafas(): return osvaldo('osvaldo_gafas', True, True)
+
+
+def simon(name='simon', today=False):
+    """Quien hizo las tumbas: el delantal de panadero lleno de barro. Hoy es Temprano: el mismo delantal, con harina, la gorra y la cesta al brazo."""
+    hair = ramp('3a2414 51351e 6b482a 86603a a27a4e') if not today else ramp('6a5a4a 83725f 9c8b76 b6a58e d0c0a8')
+    s = someone(name, TAN, hair, (72, 96, 70), front=3)
+    for x in (1, 6): s.dot(HEAD['f'], x, 5, (222, 146, 116))                              # colorado, del horno
+    for x in range(2, 6): s.dot(HEAD['f'], x, 6, (150, 78, 62) if x in (3, 4) else TAN[2]) # se ríe
+    if today: s.dot(HEAD['f'], 1, 6, TAN[1]); s.dot(HEAD['f'], 6, 6, TAN[1])
+    shirt, mud = ramp('6a8296 84a0b4 a2bccc c0d6e2') if today else ramp('5e6a3a 78864c 94a364 b2c080'), ramp('3a2a1c 4f3a27 654c34')
+    s.wrap(BODY, shirt, low=1, high=3); s.wrap(ARM, shirt, 0, 5, 1, 3); s.wrap(ARM, shirt, 4, 5, 0, 1, '')
+    apron = WHITE
+    s.fill(BODY['f'], apron, 1, 2, 7, 12, 2, 5)
+    for x in (1, 6): s.fill(BODY['f'], apron, x, 0, x + 1, 2, 3, 4)
+    for face in 'rlb': s.fill(BODY[face], apron, 0, 7, 99, 8, 2, 3)
+    s.fill(COAT['b'], apron, 3, 7, 5, 11, 2, 4)
+    s.wrap(LEG, ramp('4a4038 5e5248 74665a'), 0, 9, 0, 2); s.wrap(LEG, SHOE, 9, 12, 1, 3, 'd')
+    s.fill(SKIRT['f'], apron, 0, 0, 4, 6, 2, 5)
+    for face in 'rl': s.fill(SKIRT[face], apron, 0, 0, 2, 5, 2, 4)
+    if today:
+        cap = ramp('c9c3b4 dad5c8 e9e5db f5f3ec')
+        s.wrap(HAT, cap, 0, 2, 1, 4, 't')
+        for x, y in ((2, 4), (5, 6), (3, 9), (6, 8)): s.dot(BODY['f'], x, y, (255, 255, 252))
+        for face in SIDES: s.dot(ARM[face], 1, 9, WHITE[5]); s.dot(ARM[face], 2, 7, WHITE[4])  # harina
+        wicker, bread = ramp('6a4420 85592d a0713f bb8c54'), ramp('a8652a c98238 e2a252 f0c07a')
+        one_arm(s, 'left', 'sleeve', wicker, 7, 11, 0, 4)                                  # la cesta, colgada del brazo
+        one_arm(s, 'left', 'sleeve', bread, 6, 7, 1, 4)
+    else:
+        for x, y in ((2, 6), (3, 7), (5, 9), (6, 5), (2, 10), (5, 10), (4, 8)): s.dot(BODY['f'], x, y, mud[(x + y) % 3])
+        for face in SIDES: s.dot(ARM[face], 1, 10, mud[1]); s.dot(ARM[face], 2, 11, mud[0]); s.dot(LEG[face], 1, 8, mud[1]); s.dot(LEG[face], 2, 6, mud[2])
+        s.dot(HEAD['f'], 6, 2, mud[1]); s.dot(HEAD['f'], 5, 6, TAN[2])
+    return s
+
+
+def temprano(): return simon('temprano', True)
 
 
 def vesna_joven():
@@ -1017,7 +1072,8 @@ CAST = [vesna, elio, bruna, teo, aldana, mensajero, tinta, impresor,
         pell, oscos, haze, bruno, blas, benito, roen, merk, testigo, maton,
         abel, nadir, ruth, kasimir, lia, odile, dalia, osvaldo, abel_joven, vesna_joven, hugo_joven, ines, segunda,
         hugo, nora, elvira, nico, lila, fermin, clara, julio, baltasar,
-        tino, magda, ovidio, remedios, guardia, capo, funcionario, ladron, dueno, dalia_cara, perseguidor]
+        tino, magda, ovidio, remedios, guardia, capo, funcionario, ladron, dueno, dalia_cara, perseguidor,
+        osvaldo_hoy, osvaldo_gafas, temprano, simon]
 
 if __name__ == '__main__':
     os.makedirs(TEXTURES, exist_ok=True)

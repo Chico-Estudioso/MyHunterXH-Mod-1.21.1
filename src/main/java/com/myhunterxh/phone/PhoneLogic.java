@@ -17,6 +17,7 @@ import com.myhunterxh.party.Parties;
 import com.myhunterxh.plot.Plots;
 import com.myhunterxh.story.IntroSequence;
 import com.myhunterxh.story.underworld.UnderworldStory;
+import com.myhunterxh.tomb.Tombs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -71,6 +72,7 @@ public final class PhoneLogic {
             case "dossier" -> Dossiers.handle(sp, parts[1]);
             case "lost" -> Lost.handle(sp, parts[1]);
             case "heist" -> Heists.handle(sp, parts[1]);
+            case "tomb" -> Tombs.handle(sp, parts[1]);
             case "party" -> Parties.handle(sp, parts[1]);
             case "coliseum" -> {
                 if (parts[1].equals("fight")) HeavensArena.requestBout(sp);

@@ -8,6 +8,7 @@ import com.myhunterxh.heist.HeistState;
 import com.myhunterxh.lost.LostState;
 import com.myhunterxh.plot.Plot;
 import com.myhunterxh.plot.PlotState;
+import com.myhunterxh.tomb.TombState;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.core.BlockPos;
@@ -33,6 +34,8 @@ public final class ProfessionState {
     private final LostState lost = new LostState();
     /** El golpe que lleva entre manos, si es de Forajido, y los que ha dado. */
     private final HeistState heist = new HeistState();
+    /** El mapa que lleva entre manos, si es de Tesoros, y las tumbas que ha abierto. */
+    private final TombState tomb = new TombState();
     /** Por dónde va en la trama de cada una. */
     private final Map<Plot, PlotState> plots = new EnumMap<>(Plot.class);
 
@@ -43,6 +46,7 @@ public final class ProfessionState {
     public DossierState dossier() { return dossier; }
     public LostState lost() { return lost; }
     public HeistState heist() { return heist; }
+    public TombState tomb() { return tomb; }
     public PlotState plot(Plot which) { return plots.computeIfAbsent(which, w -> new PlotState()); }
 
     /** Suma uno, y dice si con ese se completa la cuenta. */
@@ -73,6 +77,7 @@ public final class ProfessionState {
         tag.put("dossier", dossier.save());
         tag.put("lost", lost.save());
         tag.put("heist", heist.save());
+        tag.put("tomb", tomb.save());
         CompoundTag told = new CompoundTag();
         plots.forEach((plot, s) -> told.put(plot.id(), s.save()));
         tag.put("plots", told);
@@ -84,6 +89,7 @@ public final class ProfessionState {
         CompoundTag tag = save();
         tag.remove("found");
         tag.put("lost", lost.view());
+        tag.put("tomb", tomb.view());
         return tag;
     }
 
@@ -97,6 +103,7 @@ public final class ProfessionState {
         dossier.load(tag.getCompound("dossier"));
         lost.load(tag.getCompound("lost"));
         heist.load(tag.getCompound("heist"));
+        tomb.load(tag.getCompound("tomb"));
         plots.clear();
         CompoundTag told = tag.getCompound("plots");
         for (Plot plot : Plot.values()) if (told.contains(plot.id())) plot(plot).load(told.getCompound(plot.id()));
