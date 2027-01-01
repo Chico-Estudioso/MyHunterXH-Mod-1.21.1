@@ -27,7 +27,7 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
-## [0.139.0] — 2027-01-01 — Las formas de raza (en preparación)
+## [0.139.0] — En preparación — Las formas de raza (#365)
 
 - **El cuervo** de la raza humana tiene cuerpo, textura y siete animaciones: mira a golpes, anda a saltitos, vuela, planea, grazna y se posa.
 - **Rampage**, la de los caníbales: encorvado, media cara de hueso, un ojo encendido y seis mollogones que no paran. Diez animaciones, con los golpes a su tiempo. Corriendo le llevan cuatro mollogones, como a una araña.

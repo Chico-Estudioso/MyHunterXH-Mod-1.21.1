@@ -1148,14 +1148,14 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T538 | Tu gente | #361 | 🔀 | El carnet, cuarta pestaña, antes y después de entrar en la aldea |
 | T539 | Los Hatsus de la aldea | #361 | 🔀 | `/hxh raza <cuál>` y `/hxh raza aldea`. Los seis. ¿Alguno no sirve para nada? |
 | T540 | Las alfas, con su cuerpo | #362 | 🔀 | `/summon myhunterxh:alpha_wolf`, `_tiger`, `_turtle`, `_roach`, `_stalker` y `_worm`. ¿Se entiende cada golpe antes de que caiga? ¿Patinan? ¿El gusano sale donde avisa? ¿Alguna se ve grande o pequeña? |
-| T541 | El cuervo, la forma de la raza humana | Sin PR | 🔀 | Cuando se enganche: posado, a saltitos, subiendo, planeando, graznando en el suelo y volando, y al posarse. ¿Se ve vivo? ¿Patinan los pies? |
-| T542 | Rampage, la forma de los caníbales | Sin PR | 🔀 | Cuando se enganche: de pie, andando, corriendo, trepando, y cada golpe. ¿De lejos es una araña y de cerca un monstruo? ¿Llega la garra a quien le duele? |
+| T541 | El cuervo, la forma de la raza humana | #365 | 🔀 | Cuando se enganche: posado, a saltitos, subiendo, planeando, graznando en el suelo y volando, y al posarse. ¿Se ve vivo? ¿Patinan los pies? |
+| T542 | Rampage, la forma de los caníbales | #365 | 🔀 | Cuando se enganche: de pie, andando, corriendo, trepando, y cada golpe. ¿De lejos es una araña y de cerca un monstruo? ¿Llega la garra a quien le duele? |
 
 ---
 
 ## Diario
 
-### 2027-01-01 — Rampage, vestido (las formas de raza, a medias)
+### 2027-01-01 — Rampage, vestido (las formas de raza, a medias, #365)
 
 - **Aprobado por el autor:** el cuervo. Y cambia el orden: primero Rampage y después el Armazón.
 - **Hecho:** Rampage, con su textura y sus diez animaciones. [Su lámina](img/modelo-form-rampage.png) es un dibujo de Blockbench. Cada golpe cae cuando lo da el código de `race/form/kit/Rampage`.
@@ -1163,7 +1163,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Falta:** que el autor vea la lámina. Después, y de uno en uno, el Armazón, el lobo, la orca y el murciélago.
 - **Sin probar en juego:** T542.
 
-### 2027-01-01 — El cuervo, vestido (las formas de raza, a medias, sin PR)
+### 2027-01-01 — El cuervo, vestido (las formas de raza, a medias, #365)
 
 - **Aprobado por el autor:** las seis siluetas. Rampage se queda como está, aunque de lejos parezca una araña: lo suyo será una textura muy hostil, que de cerca se vea el monstruo.
 - **Hecho:** el cuervo, con su textura, los ojos encendidos y sus siete animaciones. [Su lámina](img/modelo-form-crow.png) es un dibujo de Blockbench. El morado de las plumas le ha encantado al autor: se queda.
@@ -1172,7 +1172,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Falta:** que el autor vea la lámina. Después, y de uno en uno, el Armazón, Rampage, el lobo, la orca y el murciélago.
 - **Sin probar en juego:** T541. El cuervo todavía no sale en el juego.
 
-### 2027-01-01 — Las seis formas de raza, en negro (a medias, sin PR)
+### 2027-01-01 — Las seis formas de raza, en negro (a medias, #365)
 
 - **Pedido por el autor:** los cuerpos en los que se transforma quien juega según su raza. Primero, la silueta de los seis juntos.
 - **Hecho:** el bloque de cada uno, a su medida, y [la lámina en negro](img/formas-siluetas.png). Es un dibujo de Blockbench, no una foto del juego.
