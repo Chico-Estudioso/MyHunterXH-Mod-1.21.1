@@ -534,6 +534,7 @@ public final class ClientCheck {
         if (does("cuerpo")) looks(mc, "nacimiento");
         if (does("bestias")) BodyCheck.plan(mc);
         if (does("bestias")) for (Pair pair : Pair.values()) if (BeastForm.of(pair) != null) beast(mc, pair);
+        if (does("bestias")) BossBodyCheck.plan(mc);
         if (does("calamidades")) LairCheck.plan(mc);
         if (does("guaridas")) {
             auras(mc);
@@ -1958,6 +1959,7 @@ public final class ClientCheck {
         hidden(mc, "illumi", "buried_needles");
         hidden(mc, "pouf", "hidden_pollen");
         clash(mc);
+        beaten(mc);
         then(5, () -> server(p -> {
             if (BossArena.isInFight(p.getUUID())) BossArena.forfeit(p);
         }));
@@ -2607,6 +2609,27 @@ public final class ClientCheck {
             photo(mc, "choque-gana");
         });
         then(1, () -> NenConfig.COMMON.clashWindow.set(window));
+    }
+
+    /** El del choque pierde de verdad: no cae muerto, sino que se queda de rodillas hasta que se sale de la arena. */
+    private static void beaten(Minecraft mc) {
+        then(30, () -> server(p -> {
+            BossBrain b = BossArena.brainOf(p.getUUID());
+            if (b == null) {
+                error("vencido: ya no hay combate");
+                return;
+            }
+            p.lookAt(EntityAnchorArgument.Anchor.EYES, b.boss.getEyePosition());
+            b.boss.kill();
+        }));
+        then(42, () -> {
+            mc.gui.getChat().clearMessages(false);
+            photo(mc, "jefe-uvogin-vencido");
+            boolean kneels = false;
+            for (AbstractNenNpc it : mc.level.getEntitiesOfClass(AbstractNenNpc.class, mc.player.getBoundingBox().inflate(40))) kneels |= it.isDeadOrDying() && it.getPosture() == AbstractNenNpc.Posture.KNEEL && it.deathTime == 0;
+            if (!kneels) error("vencido: el jefe no se queda de rodillas");
+        });
+        then(50, () -> { }); // que salga de la arena
     }
 
     /** Pulsa en ese compás. */
