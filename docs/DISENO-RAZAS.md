@@ -301,7 +301,7 @@ Van en la barra como cualquier otro. Los que hacen daño pegan lo mismo que un H
 
 ### Los seis de la aldea, en el juego
 
-Ya funcionan, con su icono, sus partículas y su sonido. **Les faltan dos cosas:** su aspecto de Blockbench y la aldea que los enseña. Las cifras, en [`BALANCE.md` §38](../BALANCE.md).
+Ya funcionan, con su icono, sus partículas y su sonido. El humano lo enseñan en su aldea; los otros cinco esperan a la suya. **Les falta su aspecto de Blockbench.** Las cifras, en [`BALANCE.md` §38](../BALANCE.md).
 
 - **Se enseñan una vez y son para siempre.** Renacer no los quita. Si cambias de raza se pierden, como el de nacimiento.
 - **La tercera pestaña del carnet** lleva los dos, uno debajo del otro: se pincha el que esté cerrado y se abre. Si aún no lo sabes, dice que te lo enseñan en tu aldea.
@@ -369,8 +369,8 @@ Me gusta mucho, porque cambia de verdad cómo juegas. Cuatro cosas para que no d
 | ✅ **1. Quién eres** | El paso nuevo del creador de personaje con las seis en 3D, lo que se le da mejor y peor a cada una, y el carnet | No |
 | ✅ **2. Tu cuerpo** | Las seis mesas y las sesenta piezas, con su nota y su pega, y de dónde sale cada una | No |
 | ✅ **3. El Hatsu de nacimiento** | Los seis, con sus gestos, iconos y pruebas | No |
-| **4. La aldea** (fase 7) | El segundo Hatsu (los seis ya funcionan, les falta quien los enseñe) y el torneo | Solo adornos |
-| **5. La forma** (fase 7) | Primero cómo se usan. El aspecto, cuando tengas los modelos | Sí |
+| **4. La aldea** (fase 7) | El segundo Hatsu (los seis ya funcionan; el humano ya tiene quien lo enseñe) y el torneo | Solo adornos |
+| **5. La forma** (fase 7) | [Las seis, con su código](DISENO-FORMAS.md) (#364). El aspecto, cuando lleguen los modelos | Sí |
 
 - **Cada paso es un PR y se puede jugar.** Los tres primeros forman la fase 6. 🟨 El paso 2 era la fase 8: lo adelanto, porque sin él el carnet saldría vacío.
 - **Es una plantilla.** Una raza nueva es una ficha con sus números, su mesa, sus diez piezas y sus textos. No hay que tocar nada más.

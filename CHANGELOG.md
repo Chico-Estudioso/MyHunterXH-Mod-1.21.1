@@ -27,6 +27,26 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.138.0] — 2027-01-01 — La forma de tu raza (#364)
+
+**Te conviertes en otra cosa.** Con el botón «Evolución» del menú de Hatsus (H), o manteniendo la O diez segundos. Un toque corto de la O sigue sacando a tu bestia.
+
+- **Cuatro para viajar.** El cuervo y el murciélago vuelan; la orca y el lobo llevan a otra persona encima. Duran tres minutos, no se pelea con ellas y cada una tiene su pega: la lluvia, el sol, la tierra o las puertas. Un golpe te devuelve a tu cuerpo.
+- **Dos para pelear,** Armazón y Rampage, con su propia barra. Ya funcionan, pero no se ofrecen hasta que tengan su modelo.
+- **La da el medallón de tu aldea.** De momento solo está la de los humanos, así que jugando se gana el cuervo.
+- Mientras llegan los modelos, se ven animales de Minecraft.
+
+## [0.137.0] — 2027-01-01 — ¿De dónde vengo? (#364)
+
+**Una misión nueva que empieza al renacer.** Algo te despierta, no recuerdas qué, y alguien de tu sangre te está buscando. De momento, para los humanos.
+
+- **Tres pistas,** una por estrella de tu segunda vida: una marca que solo se ve en el agua, una hoja que alguien escondió y alguien que te sigue de noche. Quien vaya más adelante las hace seguidas.
+- **Cruelo ya habla.** Ruxiona te contesta una pregunta por cada una que te hace, y los demás se fijan en lo que llevas puesto: si tu túnica tiene cosido a un jefe, saben a quién has vencido.
+- **El medallón.** Al ganar el torneo mandas en la aldea. Cada tres días te guardan algo para mejorar tu cuerpo, y de vez en cuando hay que decidir.
+- **Bilina** puede acabar en tu clan.
+- **En el Teléfono,** la misión dice siempre qué toca, y un botón pone la brújula.
+- Para probar: `/hxh origen <parte>`.
+
 ## [0.136.0] — 2027-01-01 — Los instructores, que se entiendan (#361)
 
 - **Los 62 Hatsus tienen quien los enseñe.** Ocho instructores ganan una cuarta técnica: Paso Relámpago (Killua), Lanza de Sangre (Leorio), Tormenta de Golpeos (Biscuit), Nova de Escarcha (Hisoka), Campo de Llamas (Razor), Cadena de Rayo (Silva), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging). Pide 60 usos y vínculo 45, lo que más de su rama. La Vena te deja elegir una antes.

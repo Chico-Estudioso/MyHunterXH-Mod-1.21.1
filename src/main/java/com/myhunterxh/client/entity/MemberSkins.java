@@ -6,6 +6,8 @@ import com.myhunterxh.client.render.Pixels;
 import com.myhunterxh.company.Huntmaster;
 import com.myhunterxh.company.Job;
 import com.myhunterxh.company.Look;
+import com.myhunterxh.plot.Cast;
+import com.myhunterxh.village.tale.Wanderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.ResourceLocation;

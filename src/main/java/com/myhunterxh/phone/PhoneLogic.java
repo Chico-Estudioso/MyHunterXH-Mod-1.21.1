@@ -19,6 +19,7 @@ import com.myhunterxh.plot.Plots;
 import com.myhunterxh.story.IntroSequence;
 import com.myhunterxh.story.underworld.UnderworldStory;
 import com.myhunterxh.tomb.Tombs;
+import com.myhunterxh.village.tale.Tales;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
