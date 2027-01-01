@@ -78,6 +78,15 @@ Quién es cada cual, y qué falta todavía: [`SKINS.md`](docs/blockbench/SKINS.m
 - **Las otras seis caras de las tramas** salen ya de las nuevas: Vispen, Mateo y Estrada de jóvenes, Luna Fall con la cara al aire y Lance de ahora, sin gafas y con ellas. Mismos rasgos, mismos colores y misma ropa, y solo cambia lo que cuenta cada una. [Cada persona junto a sus otras versiones](docs/blockbench/GENTE.md#la-misma-persona-en-otra-versión).
 - **Con cuerpo propio,** como los demás, y con su skin normal para quien juega con los modelos 3D apagados.
 
+## [0.164.0] — 2027-01-01 — Lo que ha decidido el autor (#371)
+
+- **Las Calamidades se ven dormidas** en su guarida, antes de pelear. Al tocar el altar despiertan donde estaban, y al acabar se vuelven a dormir.
+- **Lo que sabe de pelear cada enemigo** sale al compararte con él en la Tarjeta y al mirarlo con Gyo, con cómo se le gana.
+- **La Vena se para** mientras avisa su carrera. Es el momento de pegarle.
+- **Los objetos en la mano** brillan lo que toca: las pantallas al máximo, las piedras y el agua bastante menos.
+- **Las frases de los caníbales** se leen en tu idioma, sin el japonés.
+- **Hellbell y Tizne** empiezan con una frase que cuadra con lo que se ve.
+
 ## [0.163.0] — 2027-01-01 — Hatsus, puños y armas, por ese orden (#371)
 
 - **Contra quien domina el Nen,** lo que más pesa son los Hatsus. Después, los puños con una postura. Lo último, las armas: le quitan alrededor de un tercio de lo que le quitaban, con Shu algo más, y de una vez nunca más que un puñetazo.

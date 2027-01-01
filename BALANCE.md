@@ -1307,20 +1307,42 @@ Cualquier enemigo corriente, según su nivel: [qué hace y cómo se le gana](doc
 | Castigar un fallo | 6 |
 | A cero | 2,5 s tambaleándose con un 45 % más de daño recibido. Vuelve con 50 |
 
-**Sin medir.** La CI todavía no lo ha jugado: saldrá en las líneas `TACTICA`, y cambiarán las `SUELTO` y las `ESCUADRON`. Lo que había antes, de las líneas `SUELTO`, con alguien que va de frente y da un espadazo cada 14 ticks:
+**Medido** en la CI, líneas `TACTICA`, el 2027-01-01. ⚠️ **Son de antes de la escala** ([§46](#46-lo-que-pesa-cada-cosa-en-una-pelea-nensystemweight-sección-weight-de-nenconfig)): quien juega va con espada, y ahora `TacticTests` lo juega a puño. Hay que repetirlos.
 
-| Quién, y a qué nivel juegas | Duraba | Te quitaba |
-|---|---|---|
-| Delincuente con Nen, 13 | 4,2 s | 13 % |
-| Cazador Renegado, 24 | 5,6 s | 32 % |
-| Mercenario de Élite, 24 | 6,1 s | 36 % |
-| Mercenario de Élite, 40 | 8,0 s | 32 % |
-| Guardia Real, 40 | 10,6 s | 48 % |
-| El que te persigue, 40 | 12,0 s | 8 % |
+Quien solo pega, sin mirar nada, y quien se aparta cuando avisan. Entre «antes» y «ahora» solo cambia `minds.tactics.on`:
+
+| Quién, y a qué nivel juegas | Solo pega: te quitaba → te quita | Mirando: te quitaba → te quita | Dura: antes → ahora |
+|---|---|---|---|
+| Delincuente con Nen, 13 | 13 → 20 % | 0 → 3 % | 4,2 → 4,2 s |
+| Cazador Renegado, 24 | 35 → 17 % | 21 → 3 % | 5,6 → 5,6 s |
+| Mercenario de Élite, 24 | 35 → 9 % | 30 → 2 % | 6,0 → 5,8 s |
+| Mercenario de Élite, 45 | 32 → 44 % | 32 → 11 % | 8,1 → 8,9 s |
+| Guardia Real, 45 | 53 → 47 % | 53 → 26 % | 10,2 → 11,2 s |
+| El que te persigue, 45 | 13 → 46 % | 0 → 14 % | 11,0 → 12,2 s |
+| Guardia Real, 62 | 40 → 34 % | 39 → 13 % | 7,9 → 9,1 s |
+| **De media** | **32 → 31 %** | **25 → 10 %** | |
+
+- **A quien no mira le cuesta lo mismo que antes. A quien mira, menos de la mitad.** Es lo que se buscaba.
+- **Sube sobre todo quien te persigue,** que antes casi no quitaba nada. De nivel 24 para abajo, menos el Delincuente, baja: saltan atrás y pegan menos veces.
+- **Después de esta prueba se arregló el salto.** A veces saltaban justo cuando les tocaba pegar y perdían el turno: por eso la media de quien solo pega no llegaba a la de antes, y `TacticTests` lo daba por malo. Ahora saltan a tiempo (`Tactics.leaves`), así que pegarán algo más que aquí.
+
+Quieto y cargando sin parar, lo que te quita por segundo, en el mismo orden: 19,1 → 20,2 % · 8,2 → 8,3 · 11,2 → 11,2 · 8,7 → 7,4 · 10,4 → 8,3 · 8,8 → 5,5 · 9,2 → 6,8.
+
+| Lo que hace | Medido |
+|---|---|
+| Quedarse sin aura | 50 ticks tambaleándose. Un golpe le quita 4,12 en vez de 2,84. Vuelve con el 50 % |
+| Cubrirse | Un golpe le quita 0,26 en vez de 1,28. Lo devuelve a los 8 ticks y te quita el 5 %. Si se le deja, aguanta 40 ticks y pasa del 100 al 60 % de aura |
+| Un Ko contra su guardia | Se la rompe: 40 ticks abierto |
+| Su golpe fuerte | Cae a los 24 ticks. Quieto, te quita el 12 %. Apartándote andando, falla y se queda abierto |
+| Castigar un fallo | Quieto, el 4 %. Apartándote, o pegándole mientras se agacha, nada |
+| Descansar en Zetsu | 48 ticks, y vuelve con el 80 %. Si lo pillas, tarda 11 en ponerse en guardia |
+| Apretar en Ren | 61 ticks |
+| Cinco sueltos a la vez | Pegan 2 como mucho |
 
 **Si sale demasiado duro,** lo primero que se toca es `minds.tactics`: `levels_later` retrasa todo, y `on` lo apaga. Si alguno tarda de más en caer, se le quita vida, no se le quita lo que sabe.
 
-**Encontrado de paso:** la técnica de un enemigo sale cada 160 a 280 ticks, de 8 a 14 s. El código dice de 80 a 140, pero Minecraft solo lo pregunta un tick sí y otro no. Las cuentas de `RivalSheets` y de `curva.py` usan 110, así que le suponen el doble de técnicas de las que lanza. No se ha tocado: arreglarlo sería subirles el daño.
+**Cada cuánto lanza su técnica un enemigo:** cada 160 a 280 ticks, de 8 a 14 s. El código decía de 80 a 140, pero Minecraft solo lo pregunta un tick sí y otro no. **El autor lo deja como está** (SP3, 2027-01-01): es lo que siempre se ha jugado, y ponerlo como decía sería darles el doble de técnicas.
+Lo que se ha corregido es el texto y las cuentas: `RivalSheets` y `curva.py` usan ya el intervalo de verdad (`NenCombatGoal.AVERAGE_INTERVAL`).
 
 ## 42. Clones (`hatsu/trick/Clones`, `trickClone*` en `NenConfig`)
 
