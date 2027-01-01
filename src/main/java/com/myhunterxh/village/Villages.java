@@ -10,6 +10,7 @@ import com.myhunterxh.expedition.Expedition;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.race.Race;
+import com.myhunterxh.race.Races;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -84,6 +85,8 @@ public final class Villages {
         ServerLevel level = p.server.getLevel(Porpora.DIM);
         if (level == null || BossArena.isInFight(p.getUUID())) return;
         p.stopRiding();
+        NenCapabilityProvider.get(p).village().find(home);
+        Races.share(p);
         Landing.to(p, level, Vec3.atBottomCenterOf(at(home, ARRIVAL.getX(), ARRIVAL.getY(), ARRIVAL.getZ())), 0, 0);
         Expedition.title(p, tr(home.id()), Component.empty());
         p.playNotifySound(SoundEvents.ILLUSIONER_MIRROR_MOVE, SoundSource.AMBIENT, 1, 0.6F);

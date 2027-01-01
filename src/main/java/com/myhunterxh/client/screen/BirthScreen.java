@@ -155,7 +155,7 @@ public class BirthScreen extends NenScreen {
             onClose();
             return true;
         }
-        int at = tabAt(3, left() + 8, top() + HEAD + 2, W - 16, mx, my);
+        int at = RaceScreen.tabAt(left() + 8, top() + HEAD + 2, W - 16, mx, my);
         if (at >= 0 && at != 2) {
             click();
             this.minecraft.setScreen(RaceScreen.tab(at, parent));

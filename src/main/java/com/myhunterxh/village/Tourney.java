@@ -7,6 +7,7 @@ import com.myhunterxh.expedition.Expedition;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.Sparring;
+import com.myhunterxh.race.Races;
 import com.myhunterxh.story.StoryChoices;
 import com.myhunterxh.story.StoryEncounters;
 import com.myhunterxh.village.bout.Bout;
@@ -125,6 +126,7 @@ public final class Tourney {
             Expedition.title(p, tr("lost").withStyle(ChatFormatting.GRAY), tr("tomorrow"));
         }
         NenCapabilityProvider.sync(p);
+        Races.share(p);
     }
 
     static void forget(ServerPlayer p) {

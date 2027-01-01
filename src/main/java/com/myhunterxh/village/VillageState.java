@@ -13,6 +13,8 @@ public final class VillageState {
         /** Combates ganados y el día en que perdió el último, o -1. */
         int wins;
         long lost = -1;
+        /** Ha cruzado su entrada alguna vez. */
+        boolean found;
     }
 
     private final Map<Hollow, Mine> homes = new EnumMap<>(Hollow.class);
@@ -24,6 +26,10 @@ public final class VillageState {
         int wins = of(home).wins;
         return wins >= Round.values().length ? null : Round.values()[wins];
     }
+
+    public boolean isFound(Hollow home) { return of(home).found; }
+
+    public void find(Hollow home) { of(home).found = true; }
 
     public int wins(Hollow home) { return of(home).wins; }
 
@@ -48,6 +54,7 @@ public final class VillageState {
             CompoundTag one = new CompoundTag();
             one.putInt("wins", mine.wins);
             one.putLong("lost", mine.lost);
+            one.putBoolean("found", mine.found);
             tag.put(home.id(), one);
         });
         return tag;
@@ -60,6 +67,7 @@ public final class VillageState {
             CompoundTag one = tag.getCompound(home.id());
             set(home, one.getInt("wins"));
             of(home).lost = one.getLong("lost");
+            of(home).found = one.getBoolean("found");
         }
     }
 

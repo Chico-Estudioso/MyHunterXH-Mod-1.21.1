@@ -1,5 +1,6 @@
 package com.myhunterxh.client.dev;
 
+import com.myhunterxh.client.screen.PeopleScreen;
 import com.myhunterxh.client.hud.MissionOverlay;
 import com.myhunterxh.client.screen.ExamBriefScreen;
 import com.myhunterxh.client.screen.MissionsScreen;
@@ -31,6 +32,9 @@ import com.myhunterxh.client.screen.ClanNameScreen;
 import com.myhunterxh.client.screen.ClanScreen;
 import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.dimension.Landing;
+import com.myhunterxh.dimension.continent.Hollow;
+import com.myhunterxh.village.Round;
+import com.myhunterxh.village.VillageState;
 import net.minecraft.Util;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -3511,7 +3515,21 @@ public final class ClientCheck {
         screen(mc, "guia-nacimiento", () -> new NenGuideScreen(NenType.ENHANCER).page("mollogones"));
         screen(mc, "guia-aldea", () -> new NenGuideScreen(NenType.ENHANCER).page("dentellada"));
         screen(mc, "equipar-nacimiento", HatsuLoadoutScreen::new);
+        // Los suyos: de una raza sin aldea todavía, de la humana sin encontrarla, y a mitad del torneo.
+        screen(mc, "gente-otra-raza", () -> new PeopleScreen(null));
+        then(1, () -> server(p -> Races.become(p, Race.HUMANA, HunterClan.NONE)));
+        then(12, () -> mc.getToasts().clear());
+        screen(mc, "gente-sin-encontrar", () -> new PeopleScreen(null));
         then(1, () -> server(p -> {
+            VillageState mine = NenCapabilityProvider.get(p).village();
+            mine.find(Hollow.HUMANA);
+            mine.set(Hollow.HUMANA, Round.TWINS.ordinal());
+            Races.share(p);
+        }));
+        then(12, () -> { if (NenCapabilityProvider.get(mc.player).village().wins(Hollow.HUMANA) != Round.TWINS.ordinal()) error("El cliente no se entera de cómo lleva el torneo"); });
+        screen(mc, "gente-torneo", () -> new PeopleScreen(null));
+        then(1, () -> server(p -> {
+            NenCapabilityProvider.get(p).village().load(new CompoundTag());
             Races.become(p, Race.HUMANA, HunterClan.NONE);
             NenCapabilityProvider.get(p).setEquippedHatsus(had);
             NenCapabilityProvider.sync(p);
