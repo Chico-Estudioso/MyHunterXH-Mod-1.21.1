@@ -57,6 +57,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -111,6 +112,9 @@ public final class TrickTests {
         return mob;
     }
 
+    /** La sala y lo de alrededor. */
+    private static AABB room(GameTestHelper helper) { return new AABB(helper.absolutePos(new BlockPos(3, 2, 3))).inflate(40); }
+
     private static INenCapability cap(LivingEntity e) { return NenCapabilityProvider.get(e); }
     private static TrickState state(ServerPlayer p) { return cap(p).tricks(); }
 
@@ -135,7 +139,7 @@ public final class TrickTests {
             p.getInventory().clearContent();
             p.server.getPlayerList().remove(p);
         }
-        for (Entity e : helper.getLevel().getEntities((Entity) null, helper.getBounds().inflate(40), e -> !(e instanceof Player))) e.discard();
+        for (Entity e : helper.getLevel().getEntities((Entity) null, room(helper), e -> !(e instanceof Player))) e.discard();
         helper.succeed();
     }
 
@@ -208,6 +212,7 @@ public final class TrickTests {
         });
         helper.runAfterDelay(45, () -> {
             must(helper, p.getVehicle() != null && p.getY() > helper.absoluteVec(Vec3.ZERO).y + 6, "El pájaro no vuela: va por " + p.getY());
+            p.setOnGround(false); // quien no tiene pantalla no lo cuenta
             p.stopRiding();
         });
         helper.runAfterDelay(50, () -> {
@@ -222,7 +227,7 @@ public final class TrickTests {
     private static int diamonds(GameTestHelper helper, ServerPlayer... who) {
         int n = 0;
         for (ServerPlayer p : who) n += p.getInventory().countItem(Items.DIAMOND);
-        for (ItemEntity e : helper.getLevel().getEntitiesOfClass(ItemEntity.class, helper.getBounds().inflate(40))) if (e.getItem().is(Items.DIAMOND)) n += e.getItem().getCount();
+        for (ItemEntity e : helper.getLevel().getEntitiesOfClass(ItemEntity.class, room(helper))) if (e.getItem().is(Items.DIAMOND)) n += e.getItem().getCount();
         return n;
     }
 
@@ -406,7 +411,7 @@ public final class TrickTests {
         });
     }
 
-    private static List<Cow> herd(GameTestHelper helper) { return helper.getLevel().getEntitiesOfClass(Cow.class, helper.getBounds().inflate(30), Entity::isAlive); }
+    private static List<Cow> herd(GameTestHelper helper) { return helper.getLevel().getEntitiesOfClass(Cow.class, room(helper), Entity::isAlive); }
 
     // ── Ritual de sangre ──────────────────────────────────────────────────────
 
