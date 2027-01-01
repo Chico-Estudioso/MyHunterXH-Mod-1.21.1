@@ -523,7 +523,7 @@ La cuarta es la de MO3, y la tienen ocho. Con 18 de vínculo al día como mucho,
 | Confianza | 50 | Netero te abre el rango siguiente o te presenta a alguien más, y sus técnicas cuestan un 10 % menos de aura |
 | Amistad | 80 | Y se recargan un 10 % antes |
 
-**Lo que cobra Illumi** por su prueba: 2.000 Jenny (hasta #PRIN, 5.000). Un encargo sin estrella paga 500 y cinco monedas de 100: son dos encargos cambiando las monedas en la Cámara Acorazada, o cuatro sin cambiarlas.
+**Lo que cobra Illumi** por su prueba: 2.000 Jenny (hasta #361, 5.000). Un encargo sin estrella paga 500 y cinco monedas de 100: son dos encargos cambiando las monedas en la Cámara Acorazada, o cuatro sin cambiarlas.
 
 Haciéndolo todo bien cada día son 18: Amistad en unos cinco días de juego con uno solo, y nadie puede tener a los dieciocho a la vez sin dedicarse a ello.
 

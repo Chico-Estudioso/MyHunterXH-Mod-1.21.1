@@ -1,6 +1,6 @@
 # Revisión — Cómo se aprenden los Hatsus con los instructores
 
-Pedida por el autor el 2026-12-31. Ese mismo día dijo que adelante con todo, y con la cuarta técnica de cada instructor (MO3). Lo de aquí es **cómo estaba antes de arreglarlo**. **Está hecho y sin jugar**, en #PRIN: los fallos (F1 a F20), MO3 y la misión «Tu próxima técnica».
+Pedida por el autor el 2026-12-31. Ese mismo día dijo que adelante con todo, y con la cuarta técnica de cada instructor (MO3). Lo de aquí es **cómo estaba antes de arreglarlo**. **Está hecho y sin jugar**, en #361: los fallos (F1 a F20), MO3 y la misión «Tu próxima técnica».
 
 Leído en el código y en las fotos de la CI. **Nadie lo ha jugado** (en el seguimiento, I1–I6 siguen en 🔀). Cuando digo «según el código» es lo que haría el juego; «cuenta mía» es un cálculo hecho con sus números; «opinión» es opinión.
 
