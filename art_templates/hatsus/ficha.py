@@ -76,7 +76,9 @@ def ficha(who):
     print(f"Tipo:      {kind} · {how}" + (f" · {numbers[1]} de aura · recarga {int(numbers[2]) / 20:g} s" if numbers else ""))
     print(f"Rango:     {rank(code)[0]}, que manda en lo espectacular: {rivals(who)} (docs/blockbench/RECETA-HATSUS.md)")
     print(f"Gesto:     {focus[1].lower() if focus else 'el de su tipo'}\nElemento:  {ELEMENTS.get(element[1]) if element else 'el de quien lo lanza' if ".ownElement()" in sheet else 'ninguno'}")
-    print(f"Se ve:     {mine.get('silueta', '—')}\nSe mueve:  {mine.get('movimiento', '—')}\n\n{where}\n{code}")
+    print(f"Se ve:     {mine.get('silueta', '—')}\nSe mueve:  {mine.get('movimiento', '—')}")
+    # Solo los que aún no se han dibujado: lo que mide y lo que el servidor ya avisa (HatsuLook), para no tener que buscarlo.
+    print("".join(f"{k}{mine[v]}\n" for k, v in (("Mide:      ", "medidas"), ("Avisa:     ", "avisa")) if v in mine) + f"\n{where}\n{code}")
 
 
 def check():
