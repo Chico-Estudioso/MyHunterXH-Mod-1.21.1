@@ -14,6 +14,7 @@ import com.myhunterxh.hunt.PartKind;
 import com.myhunterxh.items.HuntPartItem;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.prestige.Offering;
+import com.myhunterxh.story.StoryDialogue;
 import com.myhunterxh.story.StoryEncounters;
 import com.myhunterxh.story.palace.PalaceStory;
 import net.minecraft.client.Minecraft;
@@ -23,7 +24,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * La sala del trono en los dos primeros renaceres, con la isla de verdad: la flor dormida, lo que dice la voz por el chat, la flor cogiendo a quien pelea y cerrándose, y
+ * La avenida de los Guardianes y la sala del trono en los dos primeros renaceres, con la isla de verdad: la flor dormida, lo que dice la voz por el chat, la flor cogiendo a quien pelea y cerrándose, y
  * PilarDeath en su pilar, su ofrenda y el hilo que corta. Va la última de la parte {@code tramas}: deja al personaje como haga falta.
  */
 final class PalaceCheck {
@@ -36,6 +37,7 @@ final class PalaceCheck {
     private PalaceCheck() {}
 
     static void plan(Minecraft mc) {
+        avenue(mc);
         flower(mc);
         pillar(mc);
     }
@@ -44,6 +46,19 @@ final class PalaceCheck {
     private static Vec3 middle() {
         IslandSite site = IslandSite.PALACIO;
         return new Vec3(site.x + 0.5, site.floor + PalacePlan.HALL_FLOOR, site.z + PalacePlan.SLEEPER_Z + 0.5);
+    }
+
+    /** Los Guardianes en sus peanas: los que tienes cerca, de rodillas; los demás, de pie. */
+    private static void avenue(Minecraft mc) {
+        IslandSite site = IslandSite.PALACIO;
+        enter(mc, 0, GiantKind.KOLUMFLOWER);
+        ClientCheck.then(1, () -> ClientCheck.server(p -> p.connection.teleport(site.x + 0.5, site.floor, site.z + 33.5, 180, 0)));
+        ClientCheck.then(60, () -> ClientCheck.view(mc, new Vec3(site.x - 1, site.floor + 3.4, site.z + 50), new Vec3(site.x + 2.5, site.floor + 1, site.z + 34)));
+        ClientCheck.then(6, () -> ClientCheck.photo(mc, "palacio-avenida"));
+        ClientCheck.then(1, () -> {
+            ClientCheck.inside(mc);
+            ClientCheck.server(StoryDialogue::clear); // ya lo han dicho: que no se mezcle con lo de la sala
+        });
     }
 
     private static void flower(Minecraft mc) {

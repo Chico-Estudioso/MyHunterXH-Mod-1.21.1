@@ -12,7 +12,8 @@ import java.util.Map;
  * quien lleva la cara de otro lleva también su cuerpo. No toca la caja de golpes.
  *
  * @param size a qué tamaño se dibuja: {@code scale} de su {@code _body.js}
- * @param step lo que avanza en una vuelta de piernas, en píxeles del modelo: cuatro veces la pierna por el seno de su {@code stride}
+ * @param step lo que avanza en una vuelta de piernas, en píxeles del modelo: cuatro veces la pierna por el seno de su {@code stride}; con rodillas, el doble de su {@code reach} entre su
+ *             {@code on}
  * @param tall hasta dónde llega, pelo incluido, en bloques y ya a su tamaño ({@code medidas.js}): para encuadrarlo en una pantalla
  */
 public record NpcBody(String id, float size, float step, float tall) {
@@ -32,6 +33,21 @@ public record NpcBody(String id, float size, float step, float tall) {
         add("shizuku", 1, 26.8F, 2.02F);
         add("kortopi", 0.88F, 18, 1.69F);
         add("pairo", 0.88F, 19.1F, 1.63F);
+        // Los Guardianes de Pórpora.
+        add("porpora_centinela", 1.22F, 29.6F, 2.85F);
+        add("porpora_alquimista", 1.12F, 29.6F, 2.26F);
+        add("porpora_espectro", 1.12F, 24, 2.54F);
+        add("porpora_conjurador", 1.12F, 29.6F, 2.5F);
+        add("porpora_titiritero", 1.12F, 29.6F, 2.64F);
+        add("porpora_vidente", 1.15F, 25.4F, 2.88F);
+        // El Corazón Carmesí. Los cinco con nombre tienen rodillas y gestos suyos: NpcFeat.
+        add("carmesi_purpura", 1.1F, 29.6F, 2.25F);
+        add("carmesi_verdugo", 1.1F, 29.6F, 2.48F);
+        add("carmesi_corazon", 0.5F, 31.7F, 2.06F);
+        add("carmesi_arteria", 0.5F, 28, 2.22F);
+        add("carmesi_vena", 0.5F, 83.3F, 2.1F);
+        add("carmesi_sangrador", 0.5F, 65.2F, 2.75F);
+        add("forzado", 0.5F, 85, 2.12F);
     }
 
     private static void add(String skin, float size, float step, float tall) { BY_SKIN.put("textures/entity/" + skin + ".png", new NpcBody(skin + "_body", size, step, tall)); }
@@ -41,6 +57,12 @@ public record NpcBody(String id, float size, float step, float tall) {
 
     public static Collection<NpcBody> all() { return BY_SKIN.values(); }
 
-    /** Lo que avanza en una vuelta de piernas, en bloques. */
-    public double stride() { return step / 16 * size; }
+    /** Lo que avanza en una vuelta de piernas con esa manera de andar, en píxeles del modelo. */
+    public float step(String clip) {
+        NpcFeat.Gait gait = NpcFeat.Gait.of(id, clip);
+        return gait == null ? step : gait.step;
+    }
+
+    /** Lo mismo, en bloques. */
+    public double stride(String clip) { return step(clip) / 16 * size; }
 }

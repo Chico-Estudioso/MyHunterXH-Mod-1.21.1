@@ -124,7 +124,8 @@ Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistr
 
 - **Registradas**: `examiner`, `candidate`, `netero`, `nen_beast` (✅ modelo cuadrúpedo propio), `smoke_soldier`
   (✅ soldado, clon o doble, según `Shape`), `aura_crystal` (el Cristal), `nen_projectile` (✅ orbe/formas 3D) + **21 mentores** + NPCs de mundo. La mayoría de NPC
-  usan el humanoide `nen_npc` con skin.
+  usan el humanoide `nen_npc` con skin. Con cuerpo propio de Blockbench (`entity/NpcBody`), los doce de la serie, los seis Guardianes y los siete del Corazón Carmesí 🔀; lo que solo sabe hacer uno,
+  en `entity/NpcFeat`, y caer a su manera, en `WorldNpcEntity`.
 - **Boss** 🔀 (`boss/`): siete jefes con sus números en `Bosses` y el combate en `BossArena`. Cada uno es un **kit** de ataques
   (`boss/fight/<Nombre>Kit`): aviso en el suelo, golpe y abertura, con distancia preferida y fases. `BossBrain` decide y lleva el
   ritmo; no usa las metas de Minecraft. Los avisos viajan en `BossCuePacket` y los pinta `client/render/BossCueRenderer`.

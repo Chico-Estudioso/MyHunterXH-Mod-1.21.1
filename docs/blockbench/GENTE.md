@@ -2,7 +2,7 @@
 
 No todo el mundo es una estrella. Los rasos, los guardianes y los instructores llevan **el cuerpo del jugador**, unas pocas piezas en volumen y el trabajo puesto en la textura. Lo decidió el autor el 2027-01-01. Cómo se hacen, en la [receta](RECETA.md#la-gente-sencilla).
 
-**Los [doce de la serie](#los-doce-de-la-serie) ya salen en el juego** 🔀, con el visto bueno del autor (2027-01-01). Los Guardianes, todavía no: siguen con el cuerpo de persona de siempre, mientras no se haga [lo de abajo](#para-engancharlos). Los rasos del Corazón Carmesí están en [su documento](CARMESI.md#los-rasos).
+**Los [doce de la serie](#los-doce-de-la-serie) y los [seis Guardianes](#los-guardianes-de-pórpora) ya salen en el juego** 🔀, con el visto bueno del autor (2027-01-01). Los rasos del Corazón Carmesí también, y están en [su documento](CARMESI.md#los-rasos).
 
 ## Los Guardianes de Pórpora
 
@@ -54,8 +54,10 @@ Llevan **la skin que dibujó el autor, retocada sin cambiar cómo son**, y una c
 - `StepController` lo hace andar al ritmo de lo que avanza, y `NenUI` lo encuadra en las pantallas.
 - La caja de golpes y los números no cambian. Con `visuals_3d` apagado, el cuerpo de hoy.
 
-Falta hacerlo con los seis Guardianes. Los ecos del Sin Nombre llevan su propia skin, así que se quedan como están.
+Si sabe hacer algo que no sabe nadie más, o cae a su manera, va además en `entity/NpcFeat`: un gesto, una línea. Quien lleva el combate lo pide con `perform`. Así están [los cinco del Corazón Carmesí](CARMESI.md#cómo-están-enganchados).
 
-Traen las animaciones de todos, con `idle`, `walk`, `attack` (pega en el tic 3) y `cast` (sale en el tic 10) nuevos. Al llegar al trono, los Guardianes se arrodillan: para eso está `kneel`.
+Los ecos del Sin Nombre llevan su propia skin, así que se quedan como están.
 
-Fotos que habrá que hacer: los seis en la avenida, y cada uno andando y atacando.
+Los Guardianes traen las animaciones de todos, con `idle`, `walk`, `attack` (pega en el tic 3) y `cast` (sale en el tic 10) nuevos. Cuando pasas por la avenida del Palacio con el talismán, se arrodillan con `kneel`.
+
+Fotos: los seis en la avenida, `palacio-avenida`; y juntos, de rodillas, andando y atacando, `guardianes-*`.

@@ -60,6 +60,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | Qué | Por qué importa |
 |---|---|
 | **«No hay campana a la vista»** | Es lo que se lee al empezar su combate, y encima del altar hay una de treinta bloques. ¿Cambio el texto? Yo diría que sí |
+| **V1 · ¿Se para La Vena mientras avisa su carrera?** | Con su cuerpo nuevo se agacha como en una salida, pero puede seguir andando y pegando: entonces patina, o el gesto se corta. Pararla esos 25 tics es un cambio del combate: se le puede pegar mientras. Yo la pararía |
 | **¿Se ve a las Calamidades antes de pelear?** | Hoy no: salen cuando se hunde la tarima. Podrían estar ahí dormidas al llegar. Yo las pondría dormidas |
 | **¿Cuánto brillan los objetos en la mano?** | Por un fallo del taller, lo que brilla en los dieciséis primeros lo hace al máximo, hasta de noche: la llave, el Cuchillo de Nen, el agua de la Copa… Yo bajaría las piedras y el agua, y dejaría al máximo las pantallas. Mientras, se quedan como están |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |

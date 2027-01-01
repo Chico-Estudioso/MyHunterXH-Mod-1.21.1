@@ -66,5 +66,5 @@ Las ocho **ya tienen su combate programado**, desde el tercer y el cuarto acto, 
 
 | | Lo que ya sabe hacer |
 |---|---|
-| **Kolumflower** | Clavar los brazos · estamparlos hacia fuera · beber · cogerte, tragarte y quedarse agotada · una raíz suelta que sale debajo de ti (`kolumflower_root`) |
+| **Kolumflower** | Clavar los brazos · estamparlos hacia fuera · beber · cogerte, tragarte y quedarse agotada · una raíz suelta que sale debajo de ti (`kolumflower_root`), ya en su combate |
 | **PilarDeath** | Clavar las manos · soltarse en redondo · pedirte una postura (Ten, Ren, Zetsu, Ken o Ryu), dos o tres seguidas · quedarse sin fuerzas si contestas bien |
