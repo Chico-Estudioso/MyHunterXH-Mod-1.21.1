@@ -1,5 +1,6 @@
 package com.myhunterxh.gametest;
 
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.myhunterxh.giant.GiantKind;
 import com.myhunterxh.hatsu.CastFocus;
@@ -47,7 +48,9 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.network.connection.ConnectionType;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 /** Pruebas de los atributos del Cazador y de la comparación con el enemigo. */
 @GameTestHolder(MyHunterXH.MOD_ID)
@@ -316,7 +319,7 @@ public final class AttributeTests {
             }
             RivalSheet s = RivalSheets.read(player, e);
             if (e.id().equals("el_primero") || GiantKind.byId(e.id()) != null) {
-                if (Arrays.stream(s.values()).anyMatch(v -> v != RivalSheet.BEYOND)) helper.fail(e.display() + " cabe en la ficha");
+                if (Arrays.stream(s.values()).anyMatch(v -> v != RivalSheet.BEYOND)) helper.fail(e.id() + " cabe en la ficha");
                 continue;
             }
             if (Arrays.stream(s.values()).anyMatch(v -> v < 0 || v > 100) || s.maxHealth() <= 0) {
@@ -333,6 +336,25 @@ public final class AttributeTests {
         if (RivalSheets.read(player, Bestiary.byId("meruem")).verdict() != RivalSheet.Verdict.HUYE) {
             helper.fail("Un novato debería huir de Meruem");
         }
+        helper.succeed();
+    }
+
+    /** Las fichas del Bestiario, en los dos idiomas: el nombre y lo que se cuenta. Lo que se quede igual en inglés es que nadie lo ha traducido. */
+    @GameTest(template = FLOOR)
+    public static void theBestiaryIsInBothLanguages(GameTestHelper helper) throws IOException {
+        List<JsonObject> texts = new ArrayList<>();
+        for (String lang : new String[] {"es_es", "en_us"}) {
+            try (var in = new InputStreamReader(AttributeTests.class.getResourceAsStream("/assets/myhunterxh/lang/" + lang + ".json"), StandardCharsets.UTF_8)) {
+                texts.add(JsonParser.parseReader(in).getAsJsonObject());
+            }
+        }
+        List<String> wrong = new ArrayList<>();
+        for (Bestiary.Entry e : Bestiary.all()) {
+            String name = "entity.myhunterxh." + e.id(), intel = "bestiary.myhunterxh." + e.id();
+            for (JsonObject lang : texts) if (!lang.has(name) || !lang.has(intel)) wrong.add(e.id() + " (sin texto)");
+            if (wrong.isEmpty() && texts.get(0).get(intel).equals(texts.get(1).get(intel))) wrong.add(e.id() + " (sin traducir)");
+        }
+        if (!wrong.isEmpty()) helper.fail("Fichas del Bestiario a medias: " + wrong);
         helper.succeed();
     }
 

@@ -347,7 +347,7 @@ public class HunterPhoneScreen extends PickScreen {
                 Bestiary.Entry e = Bestiary.all().get(i);
                 boolean seen = known.contains(e.id());
                 cell(g, x, y, w, h, on, hover, seen ? color(e.cat()) : OFF);
-                NenUI.fitText(g, this.font, Component.literal(seen ? e.display() : "???"), x + 8, ty, w - 14, seen ? on ? GOLD : TEXT : OFF);
+                NenUI.fitText(g, this.font, seen ? e.name() : Component.literal("???"), x + 8, ty, w - 14, seen ? on ? GOLD : TEXT : OFF);
             }
             case MISSIONS -> missions.row(g, i, x, y, w, h, on, hover);
             default -> { }
@@ -457,7 +457,7 @@ public class HunterPhoneScreen extends PickScreen {
                 Bestiary.Entry e = Bestiary.all().get(i);
                 boolean seen = known.contains(e.id());
                 int color = seen ? color(e.cat()) : OFF, tx = portrait(g, e.id(), seen, color, x, y, h, mouseX, mouseY), tw = x + w - tx;
-                int ty = lines(g, Component.literal(seen ? e.display() : "???"), tx, y + 4, tw, 2, color) + 2;
+                int ty = lines(g, seen ? e.name() : Component.literal("???"), tx, y + 4, tw, 2, color) + 2;
                 if (seen) {
                     g.drawString(this.font, tr("intel." + e.cat().name().toLowerCase(java.util.Locale.ROOT)), tx, ty, DIM, false);
                     ty += 11;
@@ -466,7 +466,7 @@ public class HunterPhoneScreen extends PickScreen {
                         ty += 11;
                     }
                 }
-                lines(g, seen ? Component.literal(e.intel()) : tr("intel.unknown"), tx, ty + 4, tw, 10, seen ? TEXT : DIM);
+                lines(g, seen ? e.intel() : tr("intel.unknown"), tx, ty + 4, tw, 10, seen ? TEXT : DIM);
                 Component total = tr("intel.count", known.stream().filter(id -> Bestiary.all().stream().anyMatch(b -> b.id().equals(id))).count(), Bestiary.all().size());
                 g.drawString(this.font, total, x + w - this.font.width(total), y + h - 9, DIM, false);
             }

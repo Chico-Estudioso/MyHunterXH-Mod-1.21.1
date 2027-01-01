@@ -473,12 +473,12 @@ public final class RivalSheets {
     }
 
     private static RivalSheet read(Player me, Bestiary.Entry entry, Self self, List<Step> steps) {
-        if ("el_primero".equals(entry.id())) return beyond(entry.id(), Component.literal(entry.display()), Verdict.HUYE, List.of());
+        if ("el_primero".equals(entry.id())) return beyond(entry.id(), entry.name(), Verdict.HUYE, List.of());
         INenCapability cap = self.cap;
         GiantKind giant = GiantKind.byId(entry.id());
         if (giant != null) return beyond(cap, giant);
         Stats stats = ofEntry(cap, entry);
-        return sheet(me, cap, entry.id(), Component.literal(entry.display()), entry.type(), stats, hexagon(stats), 1.0F, needs(self, steps, c -> ofEntry(c, entry)),
+        return sheet(me, cap, entry.id(), entry.name(), entry.type(), stats, hexagon(stats), 1.0F, needs(self, steps, c -> ofEntry(c, entry)),
                 Habits.shown(Habits.of(entry.id()), ModEntities.mentorDef(entry.id()) != null || stats.level > 0), tactics(entry.id(), stats));
     }
 
