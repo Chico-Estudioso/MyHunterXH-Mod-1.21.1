@@ -55,7 +55,7 @@ public final class MissionOverlay implements LayeredDraw.Layer {
     /** A la derecha, por debajo de los efectos de Minecraft; a la izquierda, por debajo del rango y del entrenamiento. */
     private static final int RIGHT_TOP = 62, LEFT_TOP = 54, MARGIN = 6;
     /** Lo que ocupan la cabecera con su primera línea, la brújula, y lo que va debajo de cada uno. */
-    private static final int HEAD = 29, NEEDLE = 17, SIGNAL = 15, LINE = 10, ROW = 11, PAD = 3, MOST_LINES = 3, MOST_NOTES = 2, WALL = 4;
+    private static final int HEAD = 29, NEEDLE = 17, SIGNAL = 15, LINE = 10, ROW = 11, PAD = 3, MOST_LINES = 3, MOST_NOTES = 2, WALL = 5;
     private static final int BACK = 0xB00C0A12, CYAN = 0xFF55CCFF, GOLD = 0xFFFFD23C, TEXT = 0xFFE4E4EE, DIM = 0xFF9A9AAC, GOOD = 0xFF8FE6A0, CALL = 0xFF9AD8C0, CALM = 0xFFB9A6D8, ALERT = 0xFFFF6B5E, STONE = 0xFFE0C48A;
     private static final double THERE = 6;
     private static final long CHEER = 3500;

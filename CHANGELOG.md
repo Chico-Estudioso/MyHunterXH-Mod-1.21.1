@@ -34,6 +34,7 @@ habilidad nata, cuando el autor apruebe las bestias jugando.
 - **Un libro con doce males** y seis remedios, los de la Mesa de Alquimia. Abrirlo antes de preguntar es lo que hace que lleguen las horas. Equivocarse no mata a nadie, pero eructan jazmín.
 - **Reconocer a alguien por el pulso,** unir una libreta que no cuadra, decidir a quién le toca lo que no quiere nadie y dar seis remedios en su orden.
 - **Dos finales,** y ninguno pega más fuerte. En uno te llevas un cuaderno con doce años de pacientes; en el otro, un frío que no se va.
+- **De la trama de Cazador de Tesoros:** la carta de la caja cabe entera, posdata incluida, y en la mesa de los papeles cada hoja se desdobla del todo.
 
 ## [0.131.0] — 2027-01-01 — Siempre llega antes
 

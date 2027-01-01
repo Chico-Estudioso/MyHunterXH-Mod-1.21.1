@@ -605,6 +605,7 @@ final class PlotCheck {
                 now = "found/";
                 return;
             }
+            if (it != null && !it.covers(Plot.of(NenCapabilityProvider.get(p)).state(NenCapabilityProvider.get(p)).beat())) it = null; // la de antes, que aún no se ha recogido
             tomb = it instanceof Crypt c ? c.tomb : null;
             if (it instanceof LongNight n) there = n.hunter().position();
             else if (it instanceof Corral c && c.beast() != null) there = c.beast().position();

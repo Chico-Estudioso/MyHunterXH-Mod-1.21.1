@@ -25,7 +25,7 @@ import java.util.List;
  */
 public class PlotLetterScreen extends NenScreen {
 
-    private static final int W = 400, H = 236, CARD_W = 118, CARD_H = 74, GAP = 9, LINE = 12;
+    private static final int W = 400, H = 246, CARD_W = 118, CARD_H = 74, GAP = 9, LINE = 12, CREASE = 42, UNFOLDS = 58;
     private static final int WOOD = 0xFF4A3524, PLANK = 0xFF57402C, PAPER = 0xFFE9DEC4, FOLD = 0xFFC8B48C, INK = 0xFF2E2418, FADED = 0xFF7A6A50;
     private static final int OPENS = 260, SHOWN = 2600, SCRAPS = 3;
     private static final float LEAN = 0.32F, HOP = 1.6F, RISE = 0.28F;
@@ -80,7 +80,7 @@ public class PlotLetterScreen extends NenScreen {
         for (int i = 0; i < hands.size(); i++) card(g, i, now, hands.get(i), hit(mouseX, mouseY, cardX(i), cardY(), CARD_W, CARD_H));
         boolean told = wrong >= 0 && Util.getMillis() - wrongAt < SHOWN;
         NenUI.fitText(g, this.font, told ? Plot.CAJA.tr("4.letters.wrong." + (1 + (now * Hand.CHOICES + wrong) % SCRAPS)) : Util.getMillis() - rightAt < SHOWN ? Plot.CAJA.tr("4.letters.right") : Plot.CAJA.tr("4.letters.tip"),
-                l + 16, cardY() + CARD_H + 14, W - 32, told ? 0xFFFFB0A0 : DIM);
+                l + 16, t + H - 20, W - 32, told ? 0xFFFFB0A0 : DIM);
         super.render(g, mouseX, mouseY, partial);
     }
 
@@ -91,15 +91,17 @@ public class PlotLetterScreen extends NenScreen {
         g.pose().translate(x + CARD_W / 2F, y + CARD_H / 2F, 0);
         g.pose().mulPose(Axis.ZP.rotationDegrees(turn));
         g.pose().translate(-CARD_W / 2F, -CARD_H / 2F, 0);
-        g.fill(2, 2, CARD_W + 2, CARD_H + 2, 0x66000000);
-        g.fill(0, 0, CARD_W, CARD_H, PAPER);
-        if (hover) g.renderOutline(0, 0, CARD_W, CARD_H, GOLD);
+        // El resto va doblado. Al señalar el que no es, se abre hacia abajo.
+        int fold = open ? Math.round(Math.min(1, (Util.getMillis() - wrongAt) / (float) OPENS) * UNFOLDS) : 0, high = Math.max(CARD_H, CREASE + fold);
+        g.fill(2, 2, CARD_W + 2, high + 2, 0x66000000);
+        g.fill(0, 0, CARD_W, high, PAPER);
+        if (hover) g.renderOutline(0, 0, CARD_W, high, GOLD);
         write(g, Plot.CAJA.tr("4.letters.line." + (1 + now * Hand.CHOICES + i)).getString(), 9, 15, CARD_W - 18, hand, INK);
-        // El resto va doblado. Al señalar el que no es, se abre.
-        int fold = open ? Math.round(Math.min(1, (Util.getMillis() - wrongAt) / (float) OPENS) * 26) : 0;
-        if (open) lines(g, Plot.CAJA.tr("4.letters.scrap." + (1 + (now * Hand.CHOICES + i) % SCRAPS)), 9, 46, CARD_W - 16, 3, FADED);
-        g.fill(0, 42 + fold, CARD_W, CARD_H, FOLD);
-        g.fill(0, 42 + fold, CARD_W, 43 + fold, 0xFFA8946C);
+        if (fold >= 14) lines(g, Plot.CAJA.tr("4.letters.scrap." + (1 + (now * Hand.CHOICES + i) % SCRAPS)), 9, CREASE + 4, CARD_W - 16, (fold - 4) / 10, FADED);
+        if (CREASE + fold < CARD_H) {
+            g.fill(0, CREASE + fold, CARD_W, CARD_H, FOLD);
+            g.fill(0, CREASE + fold, CARD_W, CREASE + fold + 1, 0xFFA8946C);
+        }
         g.pose().popPose();
     }
 

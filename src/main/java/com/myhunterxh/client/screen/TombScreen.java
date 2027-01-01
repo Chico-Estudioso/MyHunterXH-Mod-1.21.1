@@ -23,7 +23,7 @@ import java.util.Random;
 /** El mapa de una tumba, partido en tres tiras. Con dos se ve la zona; con la tercera, la cruz. Al lado, Osvaldo, que es quien los da. */
 public class TombScreen extends NenScreen {
 
-    private static final int W = 400, H = 236, MAP_W = 222, MAP_H = 150, TOOTH = 6, FACE_W = 64, FACE_H = 84;
+    private static final int W = 400, H = 246, MAP_W = 222, MAP_H = 150, TOOTH = 6, FACE_W = 64, FACE_H = 84;
     private static final int PAPER = 0xFFE9DEC4, AGED = 0xFFC8AC74, INK = 0xFF4A3520, TINT = 0xFFE0C48A, FADED = 0xFF8A765A, RED = 0xFFA32B22, DARK = 0xFF17120C, SEA = 0xFFAFC0B4;
 
     private final @Nullable Screen in;
@@ -115,7 +115,7 @@ public class TombScreen extends NenScreen {
         }
         BlockPos at = s.isWhole() ? s.door() : s.zone();
         NenUI.fitText(g, this.font, Tombs.tr("pieces", s.pieces(), TombState.PIECES, s.rooms()), mapX(), y, MAP_W, GOLD);
-        lines(g, Tombs.tr(s.hasBeen() ? "state.out" : s.isWhole() ? "state.door" : "state.zone", at.getX(), at.getZ()), mapX(), y + 12, MAP_W, 2, DIM);
+        lines(g, Tombs.tr(s.hasBeen() ? "state.out" : s.isWhole() ? "state.door" : "state.zone", at.getX(), at.getZ()), mapX(), y + 12, MAP_W, 3, DIM);
     }
 
     private void side(GuiGraphics g, INenCapability cap, TombState s, int mouseX, int mouseY) {
