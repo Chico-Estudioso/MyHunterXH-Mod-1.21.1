@@ -44,6 +44,7 @@ Esta carpeta **NO se empaqueta en el mod** (está fuera de `src/`); es solo mate
 ## Lo que se genera con código
 
 - **`items/`** — los objetos de los primeros meses, los marcos de las cartas, las reliquias y cuatro efectos. `python3 art_templates/items/generar.py` los escribe en su sitio; con un nombre de archivo detrás, hace además una lámina con todos. Si retocas uno a mano, quítalo de ahí para que no lo pise.
+- **`letras/`** — las letras de Nen, leídas de `letter/Glyph.java`. `letras.py` dibuja la lámina o una sola con sus puntos, y de ahí salen también sus iconos. [Cómo se añade una](../docs/AMPLIAR-EL-MOD.md#9-una-letra-de-nen).
 - **`fusion_icons/`** — iconos de la forma híbrida.
 - **`form_icons/`** — la forma de cada raza: las casillas de las dos de pelea, la señal del cuervo y el eco.
 - **`plantillas/`** — código para copiar al añadir un Hatsu, un uso de Shu o un gesto. `python3 art_templates/plantillas/que-falta.py todo` dice qué le falta a lo que hay. Cómo se usa: [`AMPLIAR-EL-MOD.md`](../docs/AMPLIAR-EL-MOD.md).
@@ -53,5 +54,5 @@ Esta carpeta **NO se empaqueta en el mod** (está fuera de `src/`); es solo mate
 - **`foes/`** — los enemigos corrientes que salen sueltos desde la curva D, uno por función. `python3 art_templates/foes/generar.py lamina.png` los escribe y los enseña juntos.
 - **`balance/`** — no es arte: las cuentas de lo difíciles que son los enemigos corrientes y sus gráficas. `python3 art_templates/balance/curva.py`. Cómo se usa: [`AMPLIAR-EL-MOD.md`](../docs/AMPLIAR-EL-MOD.md#6-la-dificultad-de-los-enemigos).
 - **`mapas/`** — quién conoce a quién, con las caras del mod y líneas entre ellas. `python3 art_templates/mapas/quien_con_quien.py art_templates/mapas/instructores.json salida.jpg`. Para otro mapa, otro JSON: la cabecera del script dice qué lleva.
-- **`personajes/`** — una lámina con las skins de frente, su nombre y su archivo. `python3 art_templates/personajes/lamina.py art_templates/personajes/caras.json docs/img/personajes-caras.jpg`. Hay que volver a pasarla cuando cambie una cara.
+- **`personajes/`** — una lámina con las skins de frente, su nombre y su archivo. `python3 art_templates/personajes/lamina.py art_templates/personajes/caras.json docs/img/personajes-caras.jpg`. Hay que volver a pasarla cuando cambie una cara. `revisar.py <skin o carpeta>` dice si una skin vale y dónde va, y `revisar.py juego`, quién comparte dibujo. En `skins/`, las del autor que esperan sitio, con su lámina en `nuevas.json`. [Cómo se pone una](../docs/blockbench/SKINS.md#cómo-se-ponen).
 - **`hud/`** — los corazones que se tiñen según la vida.

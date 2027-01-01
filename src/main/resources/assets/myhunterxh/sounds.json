@@ -96,6 +96,13 @@
       "myhunterxh:nen/prick"
     ]
   },
+  "boss.doom": {
+    "category": "hostile",
+    "subtitle": "subtitles.myhunterxh.boss.doom",
+    "sounds": [
+      "myhunterxh:boss/doom"
+    ]
+  },
   "nen.veil.break": {
     "category": "hostile",
     "subtitle": "subtitles.myhunterxh.nen.veil.break",

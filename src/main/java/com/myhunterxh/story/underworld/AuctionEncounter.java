@@ -2,6 +2,7 @@ package com.myhunterxh.story.underworld;
 
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModWorldNpcs;
+import com.myhunterxh.entity.NpcFeat;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -30,6 +31,9 @@ final class AuctionEncounter extends UnderworldEncounter {
 
     private final List<WorldNpcEntity> guards = new ArrayList<>();
     private boolean fighting;
+    private WorldNpcEntity arteria;
+    /** Cuándo chasquea los dedos: un instante después de salir, que es lo que tarda en llegar a la pantalla de todos. */
+    private int snapAt = -1;
 
     AuctionEncounter(ServerPlayer p, BlockPos center) {
         super(p, center, UnderworldChapter.SUBASTA, "La subasta", BossEvent.BossBarColor.YELLOW);
@@ -77,7 +81,8 @@ final class AuctionEncounter extends UnderworldEncounter {
 
         title("§5Arteria Carmesí");
         color(BossEvent.BossBarColor.PURPLE);
-        foe(p, ModWorldNpcs.CARMESI_ARTERIA.get(), center, "§5Arteria Carmesí");
+        arteria = foe(p, ModWorldNpcs.CARMESI_ARTERIA.get(), center, "§5Arteria Carmesí");
+        snapAt = ticks() + 2;
         ring(p, ModWorldNpcs.CARMESI_PURPURA.get(), center, ROOM, level.random.nextInt(360), ambush ? 3 : 2);
         if (ambush) {
             for (WorldNpcEntity foe : foes()) {
@@ -93,6 +98,7 @@ final class AuctionEncounter extends UnderworldEncounter {
     @Override
     protected void tick(ServerPlayer p) {
         if (!fighting) return;
+        if (ticks() == snapAt && arteria != null) arteria.perform(NpcFeat.LIGHTS);
         if (foesLeft() == 0) {
             win(p);
             return;

@@ -74,6 +74,7 @@ public final class GuiActor {
                 if (entity instanceof WantedEntity someone && parts.length > 1) someone.dress(Look.unpack(Integer.parseInt(parts[1])));
                 if (entity instanceof CastEntity someone && parts.length > 1) someone.dress(Cast.byId(parts[1]));
                 if (entity instanceof AbstractNenNpc npc) {
+                    if (mc.player != null) npc.tickCount = mc.player.tickCount; // un gesto cuenta desde la edad que tenga al empezarlo
                     npc.setPosture(posture);
                     if (posture == AbstractNenNpc.Posture.NONE) npc.triggerAnim(hello);
                 }

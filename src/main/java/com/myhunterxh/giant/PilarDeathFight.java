@@ -33,6 +33,8 @@ public class PilarDeathFight extends GiantFight {
     /** La rosca: lo ancha que es cada vuelta y lo que tarda la siguiente. */
     private static final double BAND = 3, INNER = 5.1;
     private static final int WAVE = 18;
+    /** La mortaja: lo que avisa, lo que tarda en volver a caer y cada cuántos movimientos la repite. */
+    private static final int SHROUD = 62, AGAIN = 46, DOOM_EVERY = 5;
     /** Entre una postura y la siguiente, cuando las pide seguidas. */
     private static final int BREATH = 14;
 
@@ -48,6 +50,10 @@ public class PilarDeathFight extends GiantFight {
 
     @Override
     protected void move(ServerPlayer p, int turn, boolean late) {
+        if (isDoomDue(late, DOOM_EVERY)) {
+            shroud(p);
+            return;
+        }
         switch (turn % 4) {
             case 0 -> sew(p, late);
             case 2 -> coil(p, late);
@@ -90,6 +96,24 @@ public class PilarDeathFight extends GiantFight {
         for (int i = odd; INNER + (i - 1) * BAND < REACH; i += 2) {
             mark(p, i == 0 ? CueArea.circle(middle, INNER) : CueArea.ring(middle, INNER + (i - 1) * BAND, INNER + i * BAND), delay, 0.55F);
         }
+    }
+
+    /** El letal: el hilo lo cubre todo menos una vuelta, y luego todo menos otra. Nunca la que ya pisas. */
+    private void shroud(ServerPlayer p) {
+        doom.announce(p, kind.id);
+        int hit = kind.act(Gesture.CAST).hit() + GiantEntity.BLEND;
+        after(SHROUD - hit, () -> act(Gesture.CAST));
+        cover(p, SHROUD, () -> cover(p, AGAIN, null));
+        for (int i = 0; i < SHROUD + AGAIN; i += 6) after(i, () -> thread(middle.add(0, 9, 0), toward(random.nextFloat() * 360, 4 + random.nextDouble() * 9), THREAD));
+        sound("item.trident.riptide_3", 2, 0.5F);
+        rest(SHROUD + AGAIN + 12);
+    }
+
+    private void cover(ServerPlayer p, int lead, @Nullable Runnable then) {
+        double far = p.position().subtract(middle).horizontalDistance();
+        int now = far < INNER ? 0 : 1 + (int) ((far - INNER) / BAND), safe;
+        do safe = 1 + random.nextInt(3); while (safe == now);
+        doom.flood(p, CueArea.circle(middle, radius()), CueArea.ring(middle, INNER + (safe - 1) * BAND, INNER + safe * BAND), lead, null, then);
     }
 
     /** Hace una postura y espera la tuya. */

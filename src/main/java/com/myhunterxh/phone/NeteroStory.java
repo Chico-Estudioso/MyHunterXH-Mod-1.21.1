@@ -4,6 +4,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Teacher;
+import com.myhunterxh.mentor.meet.Meetings;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -67,6 +68,12 @@ public final class NeteroStory {
             present(sp, cap, more);
             return;
         }
+        // Antes de hablarle de nadie más, que vaya a ver a quien ya le han dicho.
+        Teacher waits = cap.meet().heard().stream().filter(t -> Meetings.canGo(cap, t) && Bonds.shut(cap, t) == null).findFirst().orElse(null);
+        if (waits != null) {
+            say(sp, "waits", waits.display(), Meetings.where(cap, waits));
+            return;
+        }
         List<Teacher> left = Bonds.strangers(cap).toList();
         if (left.isEmpty()) {
             say(sp, "all");
@@ -81,8 +88,8 @@ public final class NeteroStory {
     }
 
     private static void present(ServerPlayer sp, INenCapability cap, Teacher t) {
-        say(sp, "present", t.display(), t.where());
-        Bonds.meet(sp, cap, t);
+        say(sp, "present", t.display(), Meetings.where(cap, t));
+        Meetings.hear(sp, cap, t, "netero");
         NenCapabilityProvider.sync(sp);
     }
 

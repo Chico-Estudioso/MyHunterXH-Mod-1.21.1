@@ -34,7 +34,7 @@ public final class BloodRite extends Ongoing {
 
     public static final String ID = "blood_rite";
 
-    /** Con qué hay que herir para quedarse con su sangre. Hoy vale cualquier filo; cuando esté la guadaña, aquí se queda sola. */
+    /** Con qué hay que herir para quedarse con su sangre. Solo la guadaña; otra que valga se apunta en la etiqueta. */
     public static final TagKey<Item> BLADES = TagKey.create(Registries.ITEM, MyHunterXH.id("blood_rite_blades"));
 
     private static final double RADIUS = 2.5, FAR = 40;

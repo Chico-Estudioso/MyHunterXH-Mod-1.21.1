@@ -41,38 +41,38 @@ public final class HatsuSheets {
                 is("electric_dash", BODY).wound(Wound.FIRE).element(Element.RAYO),
                 is("blink_step", BODY).alone());
         teaches("leorio", "leorio_medic", "Nen Médico", NenType.EMITTER, MentorRank.PRINCIPIANTE,
-                is("nen_punch_ranged", FIST).wound(Wound.BLUNT).element(Element.GOLPE).clash(24),
+                is("nen_punch_ranged", FIST).wound(Wound.BLUNT).element(Element.GOLPE).clash(24).shared(),
                 is("medical_nen", CLASP).alone(),
                 is("nen_wave", PALMS).element(Element.VIENTO),
-                is("blood_lance", THROW).wound(Wound.POINT).element(Element.FUEGO).clash(24));
+                is("blood_lance", THROW).wound(Wound.POINT).element(Element.FUEGO).clash(24).shared());
         teaches("kurapika", "kurapika_chains", "Cadenas del Clan Kurta", NenType.CONJURER, MentorRank.PRINCIPIANTE,
                 is("nen_chain", GROUND).wound(Wound.POINT),
-                is("dowsing_chain", THROW).wound(Wound.BLUNT).element(Element.GOLPE),
+                is("dowsing_chain", THROW).unwritten().wound(Wound.BLUNT).element(Element.GOLPE),
                 is("judgment_chain", THROW).wound(Wound.POINT));
         teaches("illumi", "illumi_needles", "Agujas de Illumi", NenType.MANIPULATOR, MentorRank.PRINCIPIANTE,
                 is("needle_curse", THROW).wound(Wound.POINT),
                 is("pin_needle", THROW).wound(Wound.POINT),
                 is("hypnotic_needle", THROW).wound(Wound.POINT));
         teaches("pairo", "pairo_senses", "Sentidos de Pairo", NenType.SPECIALIST, MentorRank.PRINCIPIANTE,
-                is("nen_vision", MIND).alone(),
+                is("nen_vision", MIND).unwritten().alone(),
                 is("nen_whisper", FIST).element(Element.HIELO).clash(20),
                 is("aura_sense", MIND));
 
         // ── Avanzado
         teaches("biscuit", "biscuit_training", "Entrenamiento de Bisky", NenType.ENHANCER, MentorRank.AVANZADO,
                 is("muscle_reinforce", BODY).noClash().alone(),
-                is("nen_regen_boost", CLASP).alone(),
+                is("nen_regen_boost", CLASP).unwritten().alone(),
                 is("cookie_heal", CLASP).noClash().alone(),
                 is("aura_ward", FIST).wound(Wound.BLUNT).element(Element.GOLPE).clash(6));
         teaches("hisoka", "hisoka_bungee", "Bungee Gum", NenType.TRANSMUTER, MentorRank.AVANZADO,
                 is("bungee_gum", THROW).wound(Wound.BLUNT),
                 is("texture_surprise", PALM).alone(),
-                is("bungee_pull", PALM).wound(Wound.BLUNT),
+                is("bungee_pull", PALM).unwritten().wound(Wound.BLUNT),
                 is("frost_nova", GROUND).element(Element.HIELO));
         teaches("razor", "razor_demons", "Demonios de Razor", NenType.EMITTER, MentorRank.AVANZADO,
-                is("nen_ball", PALMS).element(Element.FUEGO).clash(24),
+                is("nen_ball", PALMS).element(Element.FUEGO).clash(24).shared(),
                 is("devils_gallery", FINGER),
-                is("nen_volley", FINGER).element(Element.FUEGO).clash(16),
+                is("nen_volley", FINGER).element(Element.FUEGO).clash(16).shared(),
                 is("flame_field", GROUND).wound(Wound.FIRE).element(Element.FUEGO).noClash());
         teaches("shizuku", "shizuku_demechan", "Deme-chan", NenType.CONJURER, MentorRank.AVANZADO,
                 is("deme_chan", CLASP).wound(Wound.BLUNT),
@@ -80,12 +80,12 @@ public final class HatsuSheets {
                 is("nen_barrier", PALMS).alone());
         teaches("kortopi", "kortopi_gallery", "Galería de Kortopi", NenType.CONJURER, MentorRank.AVANZADO,
                 is("gallery_fake", CLASP).noClash().alone(),
-                is("copy_object", CLASP).noClash().alone(),
+                is("copy_object", CLASP).unwritten().noClash().alone(),
                 is("fake_double", CLASP).alone());
         teaches("pouf", "pouf_powder", "Polvo de Pouf", NenType.MANIPULATOR, MentorRank.AVANZADO,
                 is("scale_powder", PALM),
-                is("spiritual_message", MIND),
-                is("spore_cloud", GROUND).again(THROW).element(Element.VENENO));
+                is("spiritual_message", MIND).unwritten(),
+                is("spore_cloud", GROUND).unwritten().again(THROW).element(Element.VENENO));
 
         // ── Maestro
         teaches("uvogin", "uvogin_bigbang", "Big Bang", NenType.ENHANCER, MentorRank.MAESTRO,
@@ -93,14 +93,14 @@ public final class HatsuSheets {
                 is("skin_fortification", FIST).wound(Wound.BLUNT).element(Element.GOLPE).clash(10),
                 is("nen_roar", BODY).wound(Wound.BLUNT).element(Element.VIENTO));
         teaches("silva", "silva_orbs", "Esferas de Silva", NenType.TRANSMUTER, MentorRank.MAESTRO,
-                is("double_orb", PALMS).ownElement().clash(24),
+                is("double_orb", PALMS).ownElement().clash(24).shared(),
                 is("rhythm_echo", CLASP).ownElement(),
-                is("ripper_cyclotron", FIST).wound(Wound.BLADE).ownElement().clash(24),
+                is("ripper_cyclotron", FIST).wound(Wound.BLADE).ownElement().clash(24).shared(),
                 is("chain_lightning", PALM).wound(Wound.FIRE).element(Element.RAYO));
         teaches("meruem", "meruem_king", "Aura del Rey", NenType.EMITTER, MentorRank.MAESTRO,
                 is("aura_radiation", BODY).element(Element.VENENO).clash(6.5),
                 is("nen_absorption", CLASP),
-                is("rose_bomb", THROW).wound(Wound.FIRE).element(Element.FUEGO).clash(14),
+                is("rose_bomb", THROW).wound(Wound.FIRE).element(Element.FUEGO).clash(14).shared(),
                 is("star_rain", SKY).element(Element.FUEGO));
         teaches("neferpitou", "pitou_puppets", "Marionetas de Pitou", NenType.CONJURER, MentorRank.MAESTRO,
                 is("doctor_blythe", CLASP).noClash().alone(),
@@ -131,31 +131,31 @@ public final class HatsuSheets {
                 is("dentellada", PALM).wound(Wound.POINT));
 
         // ── Montados y sin sitio: funcionan, pero no salen jugando hasta que el autor diga quién los enseña
-        waiting(is("whirl_kick", SWEEP).again(KICK).wound(Wound.BLUNT).element(Element.GOLPE), is("ember_fists", FIST).element(Element.FUEGO), // golpes: los de StrikeHatsu
+        waiting(is("whirl_kick", SWEEP).unwritten().again(KICK).wound(Wound.BLUNT).element(Element.GOLPE), is("ember_fists", FIST).unwritten().element(Element.FUEGO), // golpes: los de StrikeHatsu
                 is("eight_nodes", BODY).alone(), is("node_fist", PALM).wound(Wound.BLUNT).element(Element.GOLPE), is("sixty_four", PALMS).wound(Wound.BLUNT),
-                is("aura_whirl", WHIRL).wound(Wound.BLUNT).element(Element.VIENTO), is("aura_scalpel", DRAW).wound(Wound.BLADE),
-                is("mole", GROUND).again(LEAP).wound(Wound.BLUNT).element(Element.GOLPE).undrawn());
+                is("aura_whirl", WHIRL).wound(Wound.BLUNT).element(Element.VIENTO), is("aura_scalpel", DRAW).unwritten().wound(Wound.BLADE),
+                is("mole", GROUND).unwritten().again(LEAP).wound(Wound.BLUNT).element(Element.GOLPE).undrawn());
         waiting( // materia: los de MatterHatsu
                 is("aura_web", THROW).wound(Wound.BLADE).clash(7).undrawn(),
                 is("bone_thorns", PALM).wound(Wound.POINT).clash(7).undrawn(),
-                is("spider_gold", CLASP).noClash().alone().undrawn(),
-                is("scale_model", PALMS).alone().undrawn(),
+                is("spider_gold", CLASP).unwritten().noClash().alone().undrawn(),
+                is("scale_model", PALMS).unwritten().alone().undrawn(),
                 is("branches", GROUND).wound(Wound.BLUNT).element(Element.GOLPE).undrawn(),
                 is("mist_field", BODY).undrawn(),
-                is("open_sea", RAISE).wound(Wound.BLUNT).element(Element.AGUA).undrawn(),
+                is("open_sea", RAISE).unwritten().wound(Wound.BLUNT).element(Element.AGUA).undrawn(),
                 is("iron_dust", STRINGS).wound(Wound.BLUNT).noClash().undrawn());
         waiting( // mente: los de TrickHatsu
-                is("living_ink", DRAW).wound(Wound.BLADE).undrawn(),
-                is("paper_folding", THROW).undrawn(),
-                is("mirages", MIND).undrawn(),
+                is("living_ink", DRAW).unwritten().wound(Wound.BLADE).undrawn(),
+                is("paper_folding", THROW).unwritten().undrawn(),
+                is("mirages", MIND).unwritten().undrawn(),
                 is("three_beast_flute", CLASP).wound(Wound.POINT).undrawn(),
                 is("two_in_one", BODY).alone().undrawn(),
                 is("blood_rite", GROUND).undrawn(),
                 is("five_hearts", PALM).wound(Wound.POINT).noClash().undrawn());
         waiting( // dentro: los de InnerHatsu, que antes eran habilidades natas
-                is("perfect_pulse", MIND).alone(),
+                is("perfect_pulse", MIND).unwritten().alone(),
                 is("life_thread", STRINGS).alone().undrawn(),
-                is("element_lord", BODY).ownElement().undrawn()); // el que elija: hatsu/inner/Lord
+                is("element_lord", BODY).unwritten().ownElement().undrawn()); // el que elija: hatsu/inner/Lord
     }
 
     private static void teaches(String mentor, String id, String display, NenType type, MentorRank rank, Sheet... sheets) {
@@ -184,6 +184,9 @@ public final class HatsuSheets {
     /** La ficha de una técnica, o null: las del Creador no tienen. */
     public static @Nullable Sheet get(String id) { return ALL.get(id); }
 
+    /** ¿Lo pueden lanzar también los clones? */
+    public static boolean isShared(String id) { return ALL.get(id) instanceof Sheet s && s.shared; }
+
     public static Collection<Sheet> all() { return Collections.unmodifiableCollection(ALL.values()); }
 
     public static List<Lessons> lessons() { return Collections.unmodifiableList(LESSONS); }
@@ -195,7 +198,7 @@ public final class HatsuSheets {
         private CastFocus again;
         private Wound wound = Wound.AURA;
         private @Nullable Element element;
-        private boolean own, alone, undrawn, waiting;
+        private boolean own, alone, undrawn, waiting, shared, unwritten;
         private double clash = -1;
 
         private Sheet(String id, CastFocus gesture) {
@@ -224,6 +227,12 @@ public final class HatsuSheets {
         /** Solo te toca a ti: esconderla con In no serviría de nada. */
         private Sheet alone() { alone = true; return this; }
 
+        /** Sale de quien lo lanza hacia donde mira: con el Clon de Humo pueden soltarlo todos a la vez ({@code hatsu/trick/Clones}). */
+        private Sheet shared() { shared = true; return this; }
+
+        /** No cabe en un pergamino ({@code letter/Written}): pide dos toques, algo elegido antes, más órdenes o algo en la mano de quien la lanza. */
+        private Sheet unwritten() { unwritten = true; return this; }
+
         /** Todavía no tiene su dibujo en {@code client/hatsu/Looks}. */
         private Sheet undrawn() { undrawn = true; return this; }
 
@@ -234,6 +243,8 @@ public final class HatsuSheets {
         public boolean hasOwnElement() { return own; }
         public boolean isAlone() { return alone; }
         public boolean isDrawn() { return !undrawn; }
+        /** ¿Se puede escribir en un pergamino? Las que se mantienen y las que no se copian tampoco: eso ya lo dice {@code letter/Written}. */
+        public boolean isWritable() { return !unwritten; }
         public double reach() { return Math.max(0, clash); }
         /** ¿Se ha pensado ya si choca? */
         public boolean isClashDecided() { return clash >= 0; }

@@ -82,6 +82,9 @@ public final class AttributeBonuses {
         return of(p).swingCharge > 0.8F;
     }
 
+    /** True mientras entra un golpe suyo, de los de verdad y entero: también para los de alrededor a los que alcance. */
+    public static boolean isFullSwing(ServerPlayer p) { return of(p).swingTime == now(p) && isCharged(p); }
+
     // ── Fuerza ────────────────────────────────────────────────────────────────
 
     /** Fuerza 30: los puños empujan más. */

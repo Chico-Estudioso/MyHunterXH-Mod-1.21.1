@@ -104,11 +104,11 @@ public final class Forms {
     /** ¿Puede tomar esa forma? La de su raza y ninguna más, si se la han dado: lo hace el medallón de su aldea. */
     public static boolean owns(INenCapability cap, Form form) { return cap.race().is(form.race) && cap.form().has(form); }
 
-    /** La suya, si la tiene y se puede dibujar: es lo que enseña la pantalla. */
+    /** La suya, si la tiene: es lo que enseña la pantalla. */
     @Nullable
     public static Form offered(INenCapability cap) {
         Form form = Form.of(cap.race().race());
-        return form.hasBody() && owns(cap, form) ? form : null;
+        return owns(cap, form) ? form : null;
     }
 
     // ── Quién la lleva ────────────────────────────────────────────────────────
@@ -140,7 +140,7 @@ public final class Forms {
     @Nullable
     public static String refusal(ServerPlayer p, Form form) {
         INenCapability cap = NenCapabilityProvider.get(p);
-        if (!form.hasBody() || !owns(cap, form)) return "none";
+        if (!owns(cap, form)) return "none";
         if (cap.form().waitTicks() > 0) return "wait";
         return hindrance(p, form);
     }

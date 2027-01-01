@@ -22,7 +22,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
- * El del escudo. Conjura una plancha de aura delante que para todo lo que le llegue de frente, sea una espada o un Hatsu, hasta que aguanta lo suyo. Gira
+ * Krust Goldon, el del escudo. Conjura una plancha de aura delante que para todo lo que le llegue de frente, sea una espada o un Hatsu, hasta que aguanta lo suyo. Gira
  * despacio, así que se le puede rodear; se rompe a golpes o de uno solo con un Ko, y entonces se queda parado y al descubierto. Se ve dónde está y cómo de
  * rota va: se va quedando sin puntos y pasando de verde a rojo.
  */

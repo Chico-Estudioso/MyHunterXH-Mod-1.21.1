@@ -68,6 +68,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     private final Set<String> learnedUpgrades = new HashSet<>();
     private final Set<String> completedTrust = new HashSet<>();
     private final com.myhunterxh.mentor.BondState bonds = new com.myhunterxh.mentor.BondState();
+    private final com.myhunterxh.mentor.meet.MeetState meet = new com.myhunterxh.mentor.meet.MeetState();
     private final Set<String> phoneContacts = new HashSet<>();
     private final Set<String> mentorContacts = new HashSet<>();
     private final Map<String, Integer> mentorLoyalty = new HashMap<>();
@@ -119,6 +120,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     private final com.myhunterxh.fusion.FusionState fusion = new com.myhunterxh.fusion.FusionState();
     private final com.myhunterxh.race.form.FormState form = new com.myhunterxh.race.form.FormState();
     private final com.myhunterxh.hatsu.trick.TrickState tricks = new com.myhunterxh.hatsu.trick.TrickState();
+    private final com.myhunterxh.letter.LetterState letters = new com.myhunterxh.letter.LetterState();
     private final com.myhunterxh.robe.RobeState robe = new com.myhunterxh.robe.RobeState();
     private final com.myhunterxh.race.RaceState race = new com.myhunterxh.race.RaceState();
     private final com.myhunterxh.village.VillageState village = new com.myhunterxh.village.VillageState();
@@ -128,6 +130,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     private final com.myhunterxh.happening.Talk talk = new com.myhunterxh.happening.Talk();
     private final com.myhunterxh.story.SpeechLog speech = new com.myhunterxh.story.SpeechLog();
     private int quickOff;
+    private int armsUsed;
     private String followed = "";
     private CompoundTag shapes = new CompoundTag();
     /** Lo que le falta al ritmo lento para dar otro punto de experiencia. No se guarda. */
@@ -341,6 +344,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     @Override public boolean hasCompletedTrust(String key) { return completedTrust.contains(key); }
     @Override public void addCompletedTrust(String key) { if (key != null && !key.isEmpty()) completedTrust.add(key); }
     @Override public com.myhunterxh.mentor.BondState bonds() { return bonds; }
+    @Override public com.myhunterxh.mentor.meet.MeetState meet() { return meet; }
 
     @Override public Set<String> getPhoneContacts() { return phoneContacts; }
     @Override public void addPhoneContact(String uuid) { if (uuid != null && !uuid.isEmpty()) phoneContacts.add(uuid); }
@@ -497,6 +501,8 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     @Override public com.myhunterxh.story.SpeechLog speech() { return speech; }
     @Override public int getQuickOff() { return quickOff; }
     @Override public void setQuickOff(int bits) { quickOff = bits; }
+    @Override public int getArmsUsed() { return armsUsed; }
+    @Override public void setArmsUsed(int bits) { armsUsed = bits; }
     @Override public String getFollowed() { return followed; }
     @Override public void setFollowed(String mission) { followed = mission; }
     @Override public String getShape(String technique) { return shapes.getString(technique); }
@@ -509,6 +515,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     @Override public com.myhunterxh.fusion.FusionState fusion() { return fusion; }
     @Override public com.myhunterxh.race.form.FormState form() { return form; }
     @Override public com.myhunterxh.hatsu.trick.TrickState tricks() { return tricks; }
+    @Override public com.myhunterxh.letter.LetterState letters() { return letters; }
 
     @Override public String getIslandAnswer() { return islandAnswer; }
     @Override public void setIslandAnswer(String answer) { this.islandAnswer = answer == null ? "" : answer; }
@@ -603,6 +610,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         this.completedTrust.clear();
         this.completedTrust.addAll(other.getCompletedTrust());
         this.bonds.load(other.bonds().save());
+        this.meet.load(other.meet().save());
         this.phoneContacts.clear();
         this.phoneContacts.addAll(other.getPhoneContacts());
         this.mentorContacts.clear();
@@ -656,6 +664,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         beasts.load(other.beasts().save());
         this.form.copyFrom(other.form());
         this.tricks.copyFrom(other.tricks());
+        this.letters.load(other.letters().save());
         this.robe.copyFrom(other.robe());
         this.race.copyFrom(other.race());
         this.village.copyFrom(other.village());
@@ -665,6 +674,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         this.talk.copyFrom(other.talk());
         this.speech.copyFrom(other.speech());
         this.quickOff = other.getQuickOff();
+        this.armsUsed = other.getArmsUsed();
         this.followed = other.getFollowed();
         setShapes(other.getShapes());
         for (IslandZone zone : IslandZone.sectors()) {
@@ -777,6 +787,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         }
         tag.put("completedTrust", trustDone);
         tag.put("bonds", bonds.save());
+        tag.put("meet", meet.save());
 
         ListTag contacts = new ListTag();
         for (String id : phoneContacts) {
@@ -846,6 +857,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         tag.put("beasts", beasts.save());
         tag.put("form", form.save());
         tag.put("tricks", tricks.save());
+        tag.put("letters", letters.save());
         tag.put("hearts", tricks.saveHearts());
         tag.put("robe", robe.save());
         tag.put("race", race.save(provider));
@@ -855,6 +867,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         tag.put("talk", talk.save());
         tag.put("speech", speech.save());
         tag.putInt("quickOff", quickOff);
+        tag.putInt("arms", armsUsed);
         tag.putString("followed", followed);
         tag.put("shapes", shapes.copy());
         CompoundTag training = new CompoundTag();
@@ -966,6 +979,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
             completedTrust.add(trustTag.getString(i));
         }
         bonds.load(tag.getCompound("bonds"));
+        meet.load(tag.getCompound("meet"));
 
         learnedHatsu.clear();
         ListTag hatsu = tag.getList("learnedHatsu", Tag.TAG_STRING);
@@ -1053,6 +1067,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         beasts.load(tag.getCompound("beasts"));
         form.load(tag.getCompound("form"));
         tricks.load(tag.getCompound("tricks"));
+        letters.load(tag.getCompound("letters"));
         tricks.loadHearts(tag.getCompound("hearts"));
         robe.load(tag.getCompound("robe"));
         race.load(tag.getCompound("race"), provider);
@@ -1065,6 +1080,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         talk.load(tag.getCompound("talk"));
         speech.load(tag.getCompound("speech"));
         quickOff = tag.getInt("quickOff");
+        armsUsed = tag.getInt("arms");
         followed = tag.getString("followed");
         setShapes(tag.getCompound("shapes"));
         CompoundTag training = tag.getCompound("islandTraining");

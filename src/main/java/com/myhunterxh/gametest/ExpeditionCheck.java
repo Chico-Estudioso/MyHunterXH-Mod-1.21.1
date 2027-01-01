@@ -69,11 +69,15 @@ final class ExpeditionCheck {
     /** Golpes que se le perdonan a una guarida contra quien reacciona siempre a tiempo: todo aviso se tiene que poder esquivar. */
     private static final int DODGED = 2;
     private static final double RUN = 0.25;
+    /** Lo que acaba moviendo cada tick un tirón, con lo que frena el suelo. */
+    private static final double DRIFT = 2.2;
 
     private static Supplier<ServerPlayer> who;
     static BiConsumer<Boolean, String> expect;
     static Place place;
     private static int ticks, hits;
+    /** Golpes letales que ha avisado y los que le han dado, en la partida que se juega. */
+    private static int doomed, downed;
     private static float low, last;
     /** Qué le ha dado a quien esquiva: cuándo, cuánto, quién y dónde estaba. */
     private static final StringBuilder BLOWS = new StringBuilder();
@@ -333,7 +337,7 @@ final class ExpeditionCheck {
         CalamityEntity body = trial() == null ? null : trial().body();
         shown = body == null ? null : body.gestures();
         expect.accept((body != null) == (CalamityForm.of(realm) != null) && bodies(site) == (body == null ? 0 : 1), "Expedición: en la guarida de " + realm.calamity + " hay " + bodies(site) + " cuerpos");
-        ticks = hits = 0;
+        ticks = hits = doomed = downed = 0;
         low = last = p().getMaxHealth();
         BLOWS.setLength(0);
     }
@@ -348,6 +352,9 @@ final class ExpeditionCheck {
             boolean won = awake ? cap().nameless().owns(Offering.tint(realm).id) : state().hasBreath(realm);
             MyHunterXH.LOGGER.info("ALIENTO {} {}: {} en {} s, {} golpes, llega a tener {} % de vida", realm.calamity, awake ? "despierta" : good ? "jugando" : "quieto",
                     won ? "gana" : "pierde", ticks / 20, hits, percent(low));
+            MyHunterXH.LOGGER.info("ALIENTO {} {}: {} golpes letales avisados, {} le dan", realm.calamity, awake ? "despierta" : good ? "jugando" : "quieto", doomed, downed);
+            expect.accept(!good || doomed > 0, "Expedición: " + realm.calamity + (awake ? " despierta" : "") + " no suelta ningún golpe letal");
+            expect.accept(!good || downed == 0, "Expedición: un golpe letal de " + realm.calamity + (awake ? " despierta" : "") + " le da a quien reacciona a tiempo");
             if (shown != null) {
                 MyHunterXH.LOGGER.info("ALIENTO {} gestos: {}", realm.calamity, shown);
                 expect.accept(shown.unasked() == 0, "Expedición: " + realm.calamity + " pide algo sin hacer el gesto: " + shown);
@@ -359,6 +366,8 @@ final class ExpeditionCheck {
             return true;
         }
         p.getFoodData().setFoodLevel(18);
+        doomed = b.doom().warned();
+        downed = b.doom().taken();
         float now = p.getHealth();
         if (now < last - 0.5F) {
             hits++;
@@ -408,7 +417,7 @@ final class ExpeditionCheck {
     private static void move(BreathEncounter b, Realm realm, ContinentSite site) {
         ServerPlayer p = p();
         Vec3 middle = new Vec3(site.x + 0.5, site.floor, site.z + 0.5), at = new Vec3(p.getX(), site.floor, p.getZ());
-        if (realm == Realm.GRIETA) at = at.add(middle.subtract(at).normalize().scale(0.08)); // el tirón, que en un cliente lo suma él
+        if (realm == Realm.GRIETA) at = at.add(middle.subtract(at).normalize().scale(b.pulling() * DRIFT)); // el tirón, que en un cliente lo suma él
         if (!b.wantsStillness() && b.isDanger(at, REACT)) {
             Vec3 best = null;
             for (int i = 0; i < 32; i++) {

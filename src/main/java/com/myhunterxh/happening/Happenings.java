@@ -181,11 +181,15 @@ public final class Happenings {
         for (int i = 0; i < 24; i++) {
             double a = random.nextDouble() * Math.PI * 2, d = min + random.nextDouble() * (max - min);
             BlockPos at = BlockPos.containing(from.getX() + Math.cos(a) * d, from.getY(), from.getZ() + Math.sin(a) * d);
-            Holder<Biome> biome = level.getUncachedNoiseBiome(QuartPos.fromBlock(at.getX()), QuartPos.fromBlock(level.getSeaLevel()), QuartPos.fromBlock(at.getZ()));
-            if (biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER) || !level.getWorldBorder().isWithinBounds(at) || NenSpawnGate.isHome(level, at)) continue;
-            return at;
+            if (isFree(level, at)) return at;
         }
         return null;
+    }
+
+    /** ¿Es tierra, y no vive nadie? Tampoco carga nada. */
+    public static boolean isFree(ServerLevel level, BlockPos at) {
+        Holder<Biome> biome = level.getUncachedNoiseBiome(QuartPos.fromBlock(at.getX()), QuartPos.fromBlock(level.getSeaLevel()), QuartPos.fromBlock(at.getZ()));
+        return !biome.is(BiomeTags.IS_OCEAN) && !biome.is(BiomeTags.IS_RIVER) && level.getWorldBorder().isWithinBounds(at) && !NenSpawnGate.isHome(level, at);
     }
 
     /** ¿Es buen momento? En la superficie, en paz y sin nada a medias. */

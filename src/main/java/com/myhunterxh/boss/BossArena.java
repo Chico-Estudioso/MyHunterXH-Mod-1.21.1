@@ -341,7 +341,10 @@ public final class BossArena {
 
     private static void close(BossFight fight) {
         fight.brain.close();
-        if (fight.boss.isAlive()) fight.boss.discard();
+        if (!fight.boss.isRemoved()) {
+            if (!fight.boss.isAlive()) fight.brain.level.broadcastEntityEvent(fight.boss, (byte) 60); // el que ha perdido seguía ahí de rodillas: se va como cualquiera que cae
+            fight.boss.discard();
+        }
         fight.bar.removeAllPlayers();
         ACTIVE.remove(fight.playerId);
     }

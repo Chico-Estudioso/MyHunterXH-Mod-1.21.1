@@ -9,6 +9,8 @@ import os, sys
 from math import cos, sin, pi
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'letras'))
+import letras
 from pincel import ICONS, WHITE, Icon, dark, icon, light, make, mix, write
 
 ROOT = 'src/main/resources/assets/myhunterxh/textures'
@@ -574,6 +576,90 @@ def _(i):
     i.line([(17, 3), (13, 11), (19.4, 16), (12.4, 22), (17, 30)], 2.4, (44, 8, 28), bevel=0)
 
 
+# ── Las armas de Nen y los venenos ────────────────────────────────────────────
+
+@icon(halo=(214, 60, 76))
+def war_scythe(i):
+    wood, steel, edge = (96, 62, 70), (108, 116, 146), (232, 240, 252)
+    # El mango entero de una punta a la otra, con su agarre, y arriba la hoja curva que mira hacia abajo.
+    i.line([(4, 29.6), (25.4, 7)], 2.9, wood, bevel=1)
+    for k in (.16, .24, .32, .52, .6): i.ell(4 + 21.4 * k, 29.6 - 22.6 * k, 1.7, (196, 58, 70), bevel=.5)
+    i.poly([(28.6, 9.4), (28.8, 4), (24, 2), (17, 2), (10.4, 4.4), (4.8, 9), (1.6, 15.6), (6.6, 11.4), (12.6, 8.8), (19, 8.6), (24, 10.8)], steel, bevel=1.5)
+    i.line([(2.4, 14.6), (6.6, 10.8), (12.4, 8.2), (19, 8), (23.4, 9.8)], 1.2, edge, bevel=0)
+    i.poly([(24, 3.4), (29.8, 3.2), (29.6, 9), (25.4, 11), (22, 7.6)], dark(steel, .35), bevel=1.2).ell(26.2, 6.8, 1.6, (236, 70, 84), bevel=.6)
+
+
+@icon(halo=(150, 190, 240))
+def katana(i):
+    steel, line, wrap = (206, 218, 236), (250, 253, 255), (44, 48, 84)
+    i.tilt(45)
+    # La hoja, fina y un poco curva, con la línea del temple; la guarda redonda y el mango trenzado.
+    i.poly([(18.6, -7.4), (18.6, 20), (14.6, 20), (14.2, 8), (15, -1)], steel, bevel=1.1)
+    i.line([(17.6, -4), (15.9, 2), (16.6, 6), (15.7, 10), (16.5, 14), (15.8, 19)], .9, line, bevel=0)
+    i.rect(14.4, 18.4, 18.8, 21, GOLD, .4, bevel=.7).ell(16.6, 22, 5, (58, 54, 74), 1.9, bevel=1).ell(16.6, 21.6, 3.6, GOLD, .8, bevel=0)
+    i.rect(14.8, 23.4, 18.4, 36, wrap, 1.2, bevel=1)
+    for y in (25.6, 28.8, 32): i.poly([(16.6, y - 1.5), (18, y), (16.6, y + 1.5), (15.2, y)], (226, 222, 206), bevel=0)
+    i.rect(14.6, 34.6, 18.6, 36.8, GOLD, .8, bevel=.7)
+
+
+@icon(halo=(140, 156, 190))
+def weighted_chain(i):
+    link = (150, 160, 184)
+    # Recogida en una vuelta: el asidero abajo, el peso arriba.
+    for k, (x, y, a) in enumerate(((7.4, 24, 60), (6.2, 18.4, 100), (7.8, 12.8, 130), (12.2, 9.4, 165), (17.4, 10.4, 205), (19.6, 15, 260), (17, 19.4, 320), (20.4, 22.6, 20), (25, 20.8, 320))):
+        rx, ry = (3.4, 2.2)
+        c, s = cos(a * pi / 180), sin(a * pi / 180)
+        ring = [(x + rx * cos(t * pi / 8) * c - ry * sin(t * pi / 8) * s, y + rx * cos(t * pi / 8) * s + ry * sin(t * pi / 8) * c) for t in range(17)]
+        i.line(ring, 1.7, light(link, .2) if k % 2 else dark(link, .12), bevel=.8)
+    i.poly([(22, 15.4), (21, 9.4), (23.4, 5), (28.6, 4.2), (31, 8.4), (30.4, 14), (27, 17.2)], (88, 94, 118), bevel=2).poly([(23.4, 9.4), (25, 6.6), (28, 6.2), (26.6, 9)], (176, 186, 210), bevel=0)
+    i.line([(8.4, 25.4), (4.4, 30.4)], 4.2, (112, 70, 56), bevel=1.3).line([(8.2, 28), (5.8, 26.2)], .9, (214, 170, 110), bevel=0).line([(6.6, 30), (4.2, 28.2)], .9, (214, 170, 110), bevel=0)
+
+
+@icon(halo=(255, 206, 120))
+def war_fan(i):
+    paper, rib, red = (246, 236, 212), (84, 88, 112), (210, 48, 58)
+    i.tilt(45)
+    # Abierto: siete varillas, el papel con el sol y el borde rojo.
+    fan = lambda r, a: (16 + r * .84 * sin(a * pi / 180), 29 - r * .84 * cos(a * pi / 180))
+    i.poly([fan(26, a) for a in range(-56, 57, 8)] + [fan(10, a) for a in range(56, -57, -8)], paper, bevel=1.4)
+    i.line([fan(24.8, a) for a in range(-54, 55, 6)], 2, red, bevel=0).ell(16, 14.6, 3.9, red, bevel=0)
+    for a in range(-54, 55, 18): i.line([fan(3, a), fan(25.4, a)], 1.1, rib, bevel=0)
+    for a in (-56, 56): i.line([fan(2, a), fan(26.2, a)], 2, dark(rib, .2), bevel=.8)
+    i.ell(16, 28.6, 2.6, GOLD, bevel=1).line([(16, 30.6), (16, 34)], 1.6, red, bevel=0)
+
+
+def venom(i, color, mark):
+    """Un frasco panzudo con el veneno por la mitad. {mark} dibuja dentro lo que hace."""
+    glass = (196, 214, 226)
+    i.rect(13, 1.6, 19, 6.2, (134, 92, 62), 1, bevel=1).rect(13.4, 5.6, 18.6, 11.4, glass, bevel=.8).rect(12, 9.4, 20, 11.6, (70, 62, 84), .8, bevel=.6)
+    i.ell(16, 20.6, 10, glass, 9.6, bevel=1.6).ell(16, 21.4, 8.4, color, 7.8, bevel=0).ell(16, 16.4, 7.4, light(color, .45), 1.6, bevel=0)
+    mark(i)
+    i.arc(16, 20.6, 8.6, 1.3, WHITE, 190, 240, ry=8.2, bevel=0)
+
+
+@icon()
+def venom_thick(i):
+    def drops(i):
+        for x, y, r in ((12.4, 21, 1.9), (18.8, 23.4, 2.5), (15.2, 25.8, 1.4)): i.ell(x, y, r, (232, 200, 120), bevel=0)
+    venom(i, (164, 126, 52), drops)
+
+
+@icon()
+def venom_ink(i): venom(i, (48, 42, 88), lambda i: i.poly([(9.8, 21.8), (16, 18), (22.2, 21.8), (16, 25.6)], (216, 214, 240), bevel=0).ell(16, 21.8, 2, (30, 24, 54), bevel=0).line([(11, 26.6), (21, 17)], 1.5, (240, 96, 130), bevel=0))
+
+
+@icon(halo=(190, 206, 240))
+def venom_hush(i): venom(i, (150, 172, 222), lambda i: i.arc(16, 22, 4.4, 1.5, WHITE, bevel=0).line([(12.9, 25.1), (19.1, 18.9)], 1.6, WHITE, bevel=0))
+
+
+@icon()
+def venom_leech(i): venom(i, (158, 44, 96), lambda i: i.line([(11.4, 24.4), (14, 20.4), (17, 23.6), (20.6, 19.4)], 3.2, (70, 16, 50), bevel=0).ell(20.8, 19.4, 2.1, (255, 158, 190), bevel=0).ell(20.8, 19.4, .9, (70, 16, 50), bevel=0))
+
+
+@icon(halo=(110, 210, 90))
+def venom_slow(i): venom(i, (74, 150, 56), lambda i: i.poly([(12.6, 17.8), (19.4, 17.8), (16, 22), (19.4, 26.4), (12.6, 26.4), (16, 22)], (226, 250, 190), bevel=0).poly([(13.8, 26.4), (18.2, 26.4), (16, 23.6)], (40, 84, 34), bevel=0))
+
+
 @icon('forced_zetsu', 'mob_effect', 18)
 def _(i):
     i.arc(16, 12, 7, 4, (176, 184, 206), 180, 360, ry=9, bevel=1.2).rect(4.6, 12, 27.4, 30, (124, 74, 196), 3, bevel=2)
@@ -615,6 +701,54 @@ def _(i):
 def _(i):
     i.poly([(16, 29), (3.4, 16), (3.4, 9), (8.6, 4.4), (13.4, 5.4), (16, 9), (18.6, 5.4), (23.4, 4.4), (28.6, 9), (28.6, 16)], (236, 58, 84), bevel=2)
     i.line([(2, 22), (11, 13), (20, 18), (30, 8)], 3, (95, 224, 160), bevel=0)
+
+
+# ── Las letras de Nen ─────────────────────────────────────────────────────────
+
+def letter(i, name, x, y, size, w, color):
+    """Una letra de Nen, leída de letter/Glyph.java, con la esquina en (x, y)."""
+    for line in letras.strokes(name): i.line([(x + px * size, y + py * size) for px, py in line[::4] + [line[-1]]], w, color, bevel=0)
+
+
+@icon(halo=(150, 214, 255))
+def nen_brush(i):
+    i.tilt(44)
+    i.rect(13.9, -3.4, 18.1, 17.6, (196, 74, 52), 1.6, bevel=1.4).rect(13.7, -3.6, 18.3, .2, GOLD, 1, bevel=1).line([(15, 2), (15, 15)], .7, (240, 140, 104), bevel=0)
+    i.rect(13.2, 16.4, 18.8, 20.2, GOLD, .6, bevel=1.1)
+    i.poly([(13.2, 20), (18.8, 20), (20, 25), (18, 30), (16, 34.6), (14, 30), (12, 25)], (244, 238, 224), bevel=1.4)
+    i.poly([(12.4, 26.6), (16, 25.2), (19.6, 26.6), (18, 30), (16, 34.6), (14, 30)], (70, 180, 255), bevel=1).line([(15.2, 28), (15.6, 31)], .8, WHITE, bevel=0)
+
+
+def talisman(name):
+    def draw(i):
+        color = letras.LETTERS[name][0]
+        i.tilt(7).rect(7.2, 2, 24.8, 30, CREAM, .6, bevel=.9, down=(222, 202, 156))
+        i.rect(7.2, 2, 24.8, 5.4, color, .6, bevel=.8).rect(7.2, 26.8, 24.8, 30, color, .6, bevel=.8)
+        letter(i, name, 8.2, 8, 15.6, 2.3, mix(color, BLACK, .74))
+    return draw
+
+
+for _name in ('burst', 'slow', 'mark', 'cut'):
+    icon('letter_talisman' + ('' if _name == 'burst' else '_' + _name), halo=letras.LETTERS[_name][0])(talisman(_name))
+
+
+@icon()
+def storage_scroll(i):
+    green = letras.LETTERS['store'][0]
+    i.tilt(-10).rect(3.4, 9.4, 28.6, 22.6, (226, 200, 146), 2, bevel=2.4, down=(196, 160, 100))
+    i.line([(5, 13), (27, 13)], .8, (176, 138, 84), bevel=0).line([(5, 19.6), (27, 19.6)], .8, (176, 138, 84), bevel=0)
+    for x in (2.6, 29.4): i.rect(x - 1.9, 7.8, x + 1.9, 24.2, (122, 78, 46), 1.4, bevel=1.3)
+    i.rect(8.6, 8.8, 11.2, 23.2, green, .5, bevel=1).rect(20.8, 8.8, 23.4, 23.2, green, .5, bevel=1)
+    i.ell(16, 16, 5, dark(green, .35), bevel=1.2)
+    letter(i, 'store', 12.7, 12.7, 6.6, 1.1, (236, 255, 240))
+
+
+@icon(halo=(180, 140, 255))
+def art_scroll(i):
+    violet = letras.LETTERS['art'][0]
+    i.tilt(6).rect(7, 4, 25, 28, CREAM, bevel=.8, down=(224, 206, 170)).rect(7, 4, 9, 28, violet, bevel=.5).rect(23, 4, 25, 28, violet, bevel=.5)
+    letter(i, 'art', 9.2, 9, 13.6, 2, (64, 34, 110))
+    for y in (3.6, 28.4): i.rect(4.2, y - 2, 27.8, y + 2, (104, 62, 168), 1.8, bevel=1.5).rect(2.6, y - 1.3, 4.8, y + 1.3, GOLD, .6, bevel=.8).rect(27.2, y - 1.3, 29.4, y + 1.3, GOLD, .6, bevel=.8)
 
 
 def sheet(path, cell=128, cols=10):
