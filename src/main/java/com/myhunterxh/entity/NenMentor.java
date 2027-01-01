@@ -529,7 +529,7 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         Teacher teacher = Teacher.of(this);
-        if (hand != InteractionHand.MAIN_HAND || teacher == null || shade) return InteractionResult.PASS;
+        if (hand != InteractionHand.MAIN_HAND || teacher == null || shade || isTwin()) return InteractionResult.PASS;
         if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
         if (isBusy()) {
             p.displayClientMessage(Component.translatable("mentor.myhunterxh.busy", getDisplayName()), true);

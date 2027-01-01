@@ -127,6 +127,9 @@ Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistr
   ritmo; no usa las metas de Minecraft. Los avisos viajan en `BossCuePacket` y los pinta `client/render/BossCueRenderer`.
   Las arenas salen de `ArenaPlan` y `ArenaGuard` las hace indestructibles (mixin en `Level.setBlock`). Perder no mata y devuelve la
   carta (`BossReturn`). La CI juega los catorce combates con `gametest/BossCheck`; números en `BALANCE.md` §6.
+- **Rivales que piensan** 🔀 (`foe/`): `Habits` dice qué sabe cada cual (seis costumbres, en `Habit`) y `FoeMind`, que lleva todo `AbstractNenNpc`, decide. Lo que hace es un `Move`: `Cut`, `Answer` o `Retreat`. Engañar son
+  `Twin` y `Ambush`. `Watch` son los ojos y `Memory`, lo que le han lanzado; los siete grandes usan los dos dentro de `BossBrain`. `Minds` corta la carga (`ChargeCutPacket`) y dice a quién le toca contestar y quién se ha quitado de algo. Aparte, `Reflex` (a quien saca mucho
+  nivel casi no le tocan) y `HeadShot` (lo que vuela y da en la cabeza). No se guarda nada con el mundo. Los juega `RivalTests`, y a los siete, `ClashCheck`; números en `BALANCE.md` §40. Doc: `DISENO-RIVALES.md`.
 - **3D/criaturas** 🟡: las 9 bestias tienen modelo de Blockbench, sin jugar (E3 en el seguimiento). Las ocho Calamidades salen en su combate, sin jugar: `entity/CalamityEntity`, `blockbench/CALAMIDADES.md`. Kolumflower y PilarDeath, quienes te hacen renacer, salen en su combate con su cuerpo acabado; los gestos de la escena (dormir, despertar, coger, tragar) esperan a la historia: `blockbench/RENACER.md`.
 
 ## 6. Ítems y bloques ✅
@@ -314,6 +317,7 @@ Inframundo. Doc: `DISENO-GACHA.md`.
 - `DISENO-FORMA-HIBRIDA.md` — fundirse con una bestia de Nen. Los ataques están hechos; el cuerpo, los de las nueve.
 - `blockbench/RECETA.md` — cómo se hace un modelo, de la idea al juego. `CAPTURAS-PENDIENTES.md` — las fotos y pruebas que se hacen en la nube.
 - `DISENO-SHU-APLICACIONES.md`, `DISENO-SHU-ORERUTI.md` — Shu.
+- `DISENO-RIVALES.md` — qué sabe hacer cada rival y cómo se le gana.
 - `DISENO-AJUSTES.md` — apagar la Mau y el Shu, sus gestos, los corazones y el estandarte del clan.
 - `DISENO-LLAMADAS.md` — la historia contada en 3D y por Teléfono.
 - `DISENO-PROFESIONES.md` — los grados de las seis profesiones, los carteles de «Se busca» y los expedientes. `GUION-CARTEL-EN-BLANCO.md` y `GUION-LA-FASE-QUE-QUITARON.md` — las dos tramas hechas.

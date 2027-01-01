@@ -32,7 +32,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Los rivales se fijan en lo que haces.** Hay seis costumbres: cortarte la carga, contestar con la suya, irse a curar, engañarte, esquivar lo que repites y mandar a otro. Cada uno sabe una o dos; los mejores, tres. Las llevan los enemigos corrientes, los jefes de las mafias, los instructores cuando van en serio y los siete grandes.
 - **No pegan más que antes.** Lo que hacen es en vez de pegar. Siempre tardan un poco y siempre avisan.
 - **Lo que sabe cada uno sale en su ficha** y al mirarlo con Gyo, con cómo se le gana.
-- **A quien le sacas mucho nivel casi no te toca.** Con jefes y con otras personas, no.
+- **A quien le sacas mucho nivel casi no te toca.** Con jefes, con los de la historia y con otras personas, no.
 - **A la cabeza duele más** lo que vuela: flechas, tridentes y Hatsus. También a ti.
 - Para probar: `/hxh costumbre <cuál>`.
 

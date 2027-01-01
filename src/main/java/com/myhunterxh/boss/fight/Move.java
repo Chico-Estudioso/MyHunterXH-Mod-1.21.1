@@ -34,7 +34,7 @@ public final class Move {
     int phase = 1;
     double back;
     int weight = 10;
-    boolean flurry;
+    boolean flurry, aside;
     /** Lo que pega si pierde un choque, y si choca también después de caer. */
     double clash;
     boolean clashesOn;
@@ -79,6 +79,12 @@ public final class Move {
     /** Es una ráfaga de golpes seguidos: puede chocar con la de quien va fundido. */
     public Move flurry() {
         this.flurry = true;
+        return this;
+    }
+
+    /** No va a por nadie (se cura, se esconde, deja algo puesto): no le sirve para cortar una carga. */
+    public Move aside() {
+        this.aside = true;
         return this;
     }
 

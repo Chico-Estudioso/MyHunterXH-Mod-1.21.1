@@ -87,6 +87,12 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
     public int echo() { return entityData.get(ECHO); }
     public void setEcho(boolean greater) { entityData.set(ECHO, (byte) (greater ? 2 : 1)); }
 
+    @Override
+    public void beTwinOf(AbstractNenNpc real) {
+        super.beTwinOf(real);
+        if (real instanceof WorldNpcEntity npc) entityData.set(ECHO, npc.entityData.get(ECHO));
+    }
+
     /** Ni los ecos ni la gente de una Caldera se guardan con el mundo: si te alejas o cierras, se van. */
     @Override
     public boolean shouldBeSaved() { return echo() == 0 && folk == null && super.shouldBeSaved(); }
@@ -97,11 +103,11 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
         return def != null && def.hostile();
     }
 
-    /** En una sala, en un combate de la historia o si es un eco no se va a ningún sitio a curarse. Una marioneta de un jefe no piensa. */
+    /** En una sala, en un combate de la historia, con su escuadrón o si es un eco no se va a ningún sitio a curarse. Una marioneta de un jefe no piensa. */
     @Override
     public Set<Habit> habits() {
         if (getPersistentData().getBoolean(BossBrain.MINION)) return Set.of();
-        return echo() > 0 || StoryEncounters.belongsToStory(this) || ArenaGuard.inRoom(level(), getX(), getY(), getZ()) ? Habits.staying(kind()) : Habits.of(kind());
+        return echo() > 0 || squad != null || StoryEncounters.belongsToStory(this) || ArenaGuard.inRoom(level(), getX(), getY(), getZ()) ? Habits.staying(kind()) : Habits.of(kind());
     }
 
     @Override

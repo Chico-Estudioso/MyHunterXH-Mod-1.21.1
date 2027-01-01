@@ -320,8 +320,9 @@ public final class InTests {
     @GameTest(template = FLOOR, batch = "in_enemigos", timeoutTicks = 600)
     public static void someFoesHideTheirs(GameTestHelper helper) {
         Yard y = new Yard(helper, NenType.ENHANCER);
-        double chance = NenConfig.COMMON.inFoeChance.get();
+        double chance = NenConfig.COMMON.inFoeChance.get(), reflexes = NenConfig.COMMON.reflexMost.get();
         NenConfig.COMMON.inFoeChance.set(1.0);
+        NenConfig.COMMON.reflexMost.set(0.0); // le saca niveles de sobra para quitarse solo, y aquí se mira el golpe
         y.check(Prick.canAnswer(y.p), "A nivel " + LEVEL + " no podría destaparlo");
         INenCapability young = NenCapabilityProvider.get(y.p);
         young.setHunterXP(NenProgression.xpForLevel(SkillTree.GYO.getRequiredLevel() - 1));
@@ -342,6 +343,7 @@ public final class InTests {
                 if (Prick.felt(y.p) >= 0) felt[0] = t;
                 else if (t > 500) {
                     NenConfig.COMMON.inFoeChance.set(chance);
+                    NenConfig.COMMON.reflexMost.set(reflexes);
                     helper.fail("En 25 segundos no esconde ningún golpe");
                 }
                 return;
@@ -349,6 +351,7 @@ public final class InTests {
             boolean hurt = y.p.getHealth() < y.p.getMaxHealth();
             if (!hurt && t < felt[0] + Prick.delay(y.p) + 10) return;
             NenConfig.COMMON.inFoeChance.set(chance);
+            NenConfig.COMMON.reflexMost.set(reflexes);
             y.check(hurt, "El golpe escondido no le da a quien no se mueve");
             y.check(t - felt[0] >= NenConfig.COMMON.inPrickTicks.get() - 2, "Cae a los " + (t - felt[0]) + " ticks de la punzada");
             y.done();

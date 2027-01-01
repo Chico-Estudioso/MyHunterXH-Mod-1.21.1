@@ -26,6 +26,8 @@ final class Retreat extends Move {
     /** Ticks que corre a la vista como poco y como mucho. */
     private static final int STARTS = 16, RUNS = 50;
     private static final double AWAY = 9, NEAR = 7, FAST = 1.35;
+    /** Que está escondido, apuntado en él por si el terreno se descarga. */
+    private static final String HIDING = "FoeHiding";
 
     private boolean gone;
     private int out;
@@ -51,7 +53,8 @@ final class Retreat extends Move {
     boolean tick() {
         age++;
         if (!gone) {
-            if (age % 10 == 1 && foe.getNavigation().isDone()) run();
+            // Al ponerse a ello suelta lo que tuviera entre manos, y con eso el camino: se busca otro.
+            if (age % 4 == 2 && foe.getNavigation().isDone()) run();
             if (age >= RUNS || age >= STARTS && (foe.distanceTo(p) > AWAY || !foe.hasLineOfSight(p))) vanish();
             return true;
         }
@@ -72,16 +75,24 @@ final class Retreat extends Move {
 
     private void vanish() {
         gone = true;
-        stance(NenTechnique.ZETSU);
+        foe.getPersistentData().putBoolean(HIDING, true);
+        stance(foe, NenTechnique.ZETSU);
         foe.hide(true);
         ModSounds.play(foe, ModSounds.ZETSU, 1.0F, 1.0F);
         level.sendParticles(ParticleTypes.CLOUD, foe.getX(), foe.getY(0.5), foe.getZ(), 14, 0.3, 0.5, 0.3, 0.02);
         Tutorial.once(p, "foe_retreat", "tutorial.myhunterxh.foe_retreat");
     }
 
-    private void stance(NenTechnique which) {
+    private static void stance(AbstractNenNpc foe, NenTechnique which) {
         INenCapability cap = NenCapabilityProvider.get(foe);
         if (cap.isNenUnlocked()) Stances.enter(foe, cap, which);
+    }
+
+    /** El terreno se guardó con él escondido: vuelve sin su escondite, así que también sin el Zetsu. */
+    static void recover(AbstractNenNpc foe) {
+        if (!foe.getPersistentData().contains(HIDING)) return;
+        foe.getPersistentData().remove(HIDING);
+        stance(foe, NenTechnique.TEN);
     }
 
     private void found(ServerPlayer who) {
@@ -95,8 +106,9 @@ final class Retreat extends Move {
         foe.getNavigation().stop();
         if (!gone) return;
         foe.hide(false);
+        foe.getPersistentData().remove(HIDING);
         if (!foe.isAlive()) return;
-        stance(NenTechnique.TEN);
+        stance(foe, NenTechnique.TEN);
         ModSounds.play(foe, ModSounds.TEN, 0.8F, 1.0F);
     }
 

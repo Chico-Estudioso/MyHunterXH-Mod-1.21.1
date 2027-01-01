@@ -75,7 +75,7 @@ final class Answer extends Move {
     void end(boolean done) {
         if (done) return;
         unmark();
-        foe.triggerAnim("stagger");
+        if (foe.isAlive()) foe.triggerAnim("stagger");
     }
 
     /** Un golpe de verdad se la tira: lo mismo que te hace él a ti. */

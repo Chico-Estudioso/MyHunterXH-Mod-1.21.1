@@ -318,6 +318,7 @@ seis atributos a tu nivel: hierro hasta el 12, diamante hasta el 39 y netherita 
 - **En Pórpora manda la zona** (§11): solo crecen para quien le saca más de 20 niveles.
 - No crecen los de la historia ni los de un combate de jefe.
 - Los números de partida están en `ModWorldNpcs` y son los que tiene a su nivel de salida.
+- La tabla mide los golpes que llegan. A quien les saca más de 25 niveles, además, no le llegan todos: los reflejos, en §40.
 
 ## 14. Ritmo de la progresión
 Llegar a nivel 100 pide 39.204 de experiencia; a ★1, 484.
@@ -1181,6 +1182,53 @@ Medido en la CI (líneas `TORNEO`) con alguien de nivel 90 que solo usa la espad
 
 - **Lo que quitan.** Bilina y Kibara avisan de todo en el suelo: a quien se aparta no le dan ni una vez, y quien no se aparta cae. Contra Pablo y los Grin no se puede evitar todo: quitan entre 1,2 y 2,5 vidas enteras a lo largo de la pelea, así que hay que curarse o cubrirse.
 - **Dos fallos que salieron al medirlo.** A Bilina, escondida, se le apagaba el aura, y sin aura no hay defensa: a ciegas se le hacía más daño que de frente. Y los Grin se curaban el golpe entero, antes de descontar su defensa: sin saber el truco, no se acababa nunca.
+
+## 40. Rivales que piensan (`foe/`, secciones `minds`, `reflex` y `head` en `NenConfig`)
+
+Diseño: [`docs/DISENO-RIVALES.md`](docs/DISENO-RIVALES.md). La regla es que **saber más no es pegar más**: lo que hace un rival por una costumbre es en vez de su golpe y en vez de su técnica.
+
+| | |
+|---|---|
+| Darse cuenta de que cargas | 12 ticks con poco nivel, 7 desde el 60 |
+| Contesta | El 65 % de las veces. El mismo, cada 6 s; entre todos, uno cada 1,5 s |
+| Espera después su técnica | 3 s |
+| Corta | 10 ticks de gesto. Pega ×0,6 |
+| Choca, si no chocas tú | 46 ticks, y los 14 últimos con la línea marcada. Pega ×1,5 |
+| Se le cae lo que junta | Con un golpe del 6 % de su vida |
+| Se aparta | Por debajo del 35 % de su vida. Vuelve con el 60 % o a los 8 s |
+| Su doble | 8 s |
+| Se cansa | A la tercera seguida. La cuarta la esquiva durante 28 ticks |
+| A la cabeza | El 16 % de arriba. Pega ×1,25 |
+
+**Sin medir todavía.** Lo rellena la CI. Hasta entonces no hay cifras.
+
+| Quién, y a qué nivel juegas | Quita por segundo antes | Ahora | Cargas que corta |
+|---|---|---|---|
+| Matón, 62 | | | |
+| Mercenario de Élite, 30 | | | |
+| Cazador de Élite, 30 | | | |
+| Guardia Real, 45 | | | |
+| Asesino a Sueldo, 15 | | | |
+| La Arteria, 30 | | | |
+
+Sale de las líneas `COSTUMBRE` con «antes quitaba». Cada uno se pasa 75 s delante de alguien quieto que carga sin parar, primero como eran antes y luego con lo que sabe. `RivalTests` falla si alguno quita un cuarto más que antes.
+
+| Lo demás de las líneas `COSTUMBRE` | |
+|---|---|
+| La carga se corta, de lejos y de cerca | |
+| Lo que suelta si no chocas, quieto | |
+| Perder un choque contra él | |
+| Con cuánta vida vuelve si se le deja | |
+| El golpe escondido, quieto | |
+| Cuánto tarda cada uno de los siete en contestar | |
+
+**Reflejos.** Los golpes que ni te rozan van del 0 % con 25 niveles de ventaja al 85 % con 60. Lo medido, de las líneas `REFLEJOS`, a nivel 90:
+
+| Quién | Por la cuenta | Medido |
+|---|---|---|
+| Matón | 85 % | |
+| Guardia Real | 41 % | |
+| Un Matón de la historia | 0 % | |
 
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).

@@ -150,13 +150,15 @@ final class ClashCheck {
         for (int i = 0; i <= NenConfig.COMMON.mindLearn.get(); i++) {
             boolean last = i == NenConfig.COMMON.mindLearn.get();
             if (i == 0) steps.add(BossCheck.once(() -> { if (brain() != null) brain().watched("otra"); }));
-            steps.add(calm);
-            steps.add(BossCheck.once(() -> {
+            // En el mismo tick en el que está quieto: en el siguiente ya podría haber empezado un ataque, y a medias de uno no se quita.
+            steps.add(() -> {
+                if (!calm.getAsBoolean()) return false;
                 BossBrain b = brain();
-                if (b == null) return;
+                if (b == null) return true;
                 b.watched(BALL);
                 expect.that(b.dodges(BALL) == last, def.id() + (last ? ": no se cansa de lo mismo" : ": lo esquiva antes de tiempo"));
-            }));
+                return true;
+            });
         }
     }
 

@@ -3,8 +3,12 @@ package com.myhunterxh.foe;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.entity.AbstractNenNpc;
+import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.in.Prick;
 import com.myhunterxh.nen.mau.MauEffects;
+import com.myhunterxh.nen.system.NenProgression;
+import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.particle.GlowParticleOptions;
 import com.myhunterxh.story.Tutorial;
 import net.minecraft.core.particles.ParticleTypes;
@@ -37,10 +41,18 @@ public final class Twin {
         twin.moveTo(was.x - side.x, was.y, was.z - side.z, foe.getYRot(), foe.getXRot());
         twin.finalizeSpawn(level, level.getCurrentDifficultyAt(twin.blockPosition()), MobSpawnType.EVENT, null);
         twin.beTwinOf(foe);
-        // Que la barra no lo delate.
+        // Que no lo delaten ni la barra, ni la talla, ni el aura.
         Objects.requireNonNull(twin.getAttribute(Attributes.MAX_HEALTH)).setBaseValue(foe.getMaxHealth());
         Objects.requireNonNull(twin.getAttribute(Attributes.MOVEMENT_SPEED)).setBaseValue(foe.getAttributeValue(Attributes.MOVEMENT_SPEED));
+        Objects.requireNonNull(twin.getAttribute(Attributes.SCALE)).setBaseValue(foe.getAttributeValue(Attributes.SCALE));
         twin.setHealth(foe.getHealth());
+        INenCapability his = NenCapabilityProvider.get(foe), its = NenCapabilityProvider.get(twin);
+        its.setNenUnlocked(his.isNenUnlocked());
+        its.setNenType(his.getNenType());
+        its.setHunterXP(his.getHunterXP());
+        NenProgression.recalculate(its);
+        its.setCurrentAura(his.getCurrentAura());
+        if (his.isNenActivated()) Stances.enter(twin, its, his.getActiveTechnique());
         level.addFreshEntity(twin);
         twin.setTarget(p);
         foe.teleportTo(was.x + side.x, was.y, was.z + side.z);

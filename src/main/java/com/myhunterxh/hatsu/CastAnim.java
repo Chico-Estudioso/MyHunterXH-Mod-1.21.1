@@ -52,6 +52,12 @@ public final class CastAnim {
         return c == null ? "" : c.techniqueId;
     }
 
+    /** Cuándo empezó la carga que tiene en marcha, o -1: dice si es la misma de antes. */
+    public static long begun(ServerPlayer player) {
+        Charge c = CHARGING.get(player.getUUID());
+        return c == null ? -1 : c.since;
+    }
+
     /** Ticks que lleva cargando, o 0. */
     public static int chargedFor(ServerPlayer player) {
         Charge c = CHARGING.get(player.getUUID());

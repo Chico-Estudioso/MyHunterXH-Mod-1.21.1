@@ -1,6 +1,7 @@
 package com.myhunterxh.hatsu;
 
 import com.myhunterxh.hatsu.Dust;
+import com.myhunterxh.foe.Minds;
 import com.myhunterxh.hatsu.element.Element;
 import com.myhunterxh.hatsu.element.Elements;
 import com.myhunterxh.nen.ElementAffinity;
@@ -54,7 +55,7 @@ public final class NenImpact {
         double radius = Math.min(6.0, 2.0 + power * 0.2);
         sparks(drawn, () -> burst(level, pos, color, power));
 
-        List<LivingEntity> targets = Aim.near(level, pos, radius, source);
+        List<LivingEntity> targets = Aim.near(level, pos, radius, source).stream().filter(t -> !Minds.slips(t)).toList();
         if (source != null) {
             INenCapability cap = NenCapabilityProvider.get(source);
             Element own = Elements.of(HatsuTechnique.casting(), cap), element = own != null ? own : Elements.of(type, cap);

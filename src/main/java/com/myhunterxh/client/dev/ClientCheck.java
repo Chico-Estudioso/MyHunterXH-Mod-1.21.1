@@ -72,6 +72,8 @@ import com.myhunterxh.nameless.Echoes;
 import com.myhunterxh.client.screen.NamelessScreen;
 import com.myhunterxh.client.screen.FavorScreen;
 import com.myhunterxh.client.ClientNenData;
+import com.myhunterxh.foe.Habit;
+import com.myhunterxh.foe.Habits;
 import com.myhunterxh.company.BuildingKind;
 import com.myhunterxh.company.Clan;
 import com.myhunterxh.company.ClanDebug;
@@ -512,6 +514,7 @@ public final class ClientCheck {
         if (does("calamidades")) LairCheck.plan(mc);
         if (does("guaridas")) {
             auras(mc);
+            rivals(mc);
             HeldCheck.plan(mc);
             fusion(mc);
             elements(mc);
@@ -1327,6 +1330,44 @@ public final class ClientCheck {
     }
 
     private static void clear(ServerPlayer p) { p.serverLevel().getEntitiesOfClass(AbstractNenNpc.class, p.getBoundingBox().inflate(32)).forEach(Entity::discard); }
+
+    /** Lo que sabe hacer un rival, debajo de lo que se le lee con Gyo. Y quien se esconde para curarse: a su lado hay otro a la vista, y de él no se tiene que ver ni el aura. */
+    private static void rivals(Minecraft mc) {
+        then(4, () -> {
+            inside(mc);
+            mc.player.setYRot(0);
+            mc.player.setXRot(4);
+            server(p -> {
+                NenCapabilityProvider.get(p).setGyoActiveTicks(0);
+                NenCapabilityProvider.sync(p);
+                lit(p, ModWorldNpcs.ASESINO_SUELDO.get(), -1.6, 5, NenTechnique.TEN);
+                ((AbstractNenNpc) lit(p, ModWorldNpcs.ASESINO_SUELDO.get(), 1.6, 5, NenTechnique.TEN)).hide(true);
+            });
+        });
+        then(50, () -> {
+            photo(mc, "rival-escondido");
+            List<AbstractNenNpc> both = mc.level.getEntitiesOfClass(AbstractNenNpc.class, mc.player.getBoundingBox().inflate(12), AbstractNenNpc::isNoAi);
+            long gone = both.stream().filter(Entity::isInvisible).count(), glow = both.stream().filter(e -> NenCapabilityProvider.get(e).isNenActivated()).count();
+            if (both.size() != 2 || gone != 1 || glow != 1) error("De " + both.size() + " rivales se esconde " + gone + " y se les ve el aura a " + glow);
+            server(p -> {
+                clear(p);
+                lit(p, ModWorldNpcs.GUARDIA_REAL.get(), 0, 5, NenTechnique.TEN);
+                NenCapabilityProvider.get(p).setGyoActiveTicks(400);
+                NenCapabilityProvider.sync(p);
+            });
+        });
+        when(() -> ClientNenData.reading() != null, 200, () -> {
+            photo(mc, "rival-gyo");
+            int knows = ClientNenData.reading() == null ? -1 : Habit.read(ClientNenData.reading().habits()).size();
+            if (knows != Habits.of("guardia_real").size()) error("Con el Gyo se leen " + knows + " costumbres del Guardia Real");
+            server(p -> {
+                clear(p);
+                NenCapabilityProvider.get(p).setGyoActiveTicks(0);
+                NenCapabilityProvider.sync(p);
+            });
+        });
+        then(6, () -> { });
+    }
 
     /** Las posturas, las pantallas, la túnica y los jefes en su arena. */
     private static void screens(Minecraft mc) {

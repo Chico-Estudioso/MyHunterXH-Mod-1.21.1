@@ -231,7 +231,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     nombra hasta que se abren las Puertas.** Lo que dice la voz va en `palace.myhunterxh.*`, firmado `§f[???]`, y se dice con `Voice.say`: sale siempre por el chat, aunque las llamadas estén puestas. **El juego no dice de quién es la voz.** A quien un gigante tiene cogido no se le suelta (`GiantEvents`) hasta que se llama a `rest`.
     `IslandCheck` juega los dos renaceres: mirar sus líneas `ISLA` y las fotos `palacio-*` y `gui-ofrenda-pilar` de la CI. Para probar: `/hxh palacio <flor|pilar|puertas|primero>`.
 83. **Rivales que piensan** (`foe/`, `docs/DISENO-RIVALES.md`): qué sabe cada cual lo dice solo `Habits`. Una costumbre nueva es una entrada en `Habit`, su `Move` y sus dos textos. **Reacciona a lo que se ve, tarda lo que una persona, avisa y gasta su turno**: saber más
-    no es pegar más, y `RivalTests` lo mide. Quien ya tenga una regla propia que descubrir no sabe nada de esto. Quien lance algo por el jugador avisa antes con `Minds.launching`. Mirar las líneas `COSTUMBRE` y `REFLEJOS` de la CI. Para probar: `/hxh costumbre <cuál>`.
+    no es pegar más, y `RivalTests` lo mide. Quien ya tenga una regla propia que descubrir no sabe nada de esto. Quien lance algo por el jugador avisa antes con `Minds.launching`, y lo que le haga algo a alguien sin
+    pasar por un golpe pregunta a `Minds.slips` si se ha quitado. Un ataque de jefe que no vaya a por nadie lleva `.aside()`. Mirar las líneas `COSTUMBRE` y `REFLEJOS` y las fotos `rival-*` y `gui-comparar` de la CI. Para probar: `/hxh costumbre <cuál>`.
 
 ## Estado del proyecto (traspaso de sesión)
 

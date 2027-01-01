@@ -23,7 +23,6 @@ import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.FoeGrowth;
-import com.myhunterxh.nen.system.RivalSheets;
 import com.myhunterxh.nen.system.Sparring;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
@@ -416,6 +415,8 @@ public final class RivalTests {
                     rest();
                     foe.setPos(mid.add(0, 0, 6));
                     foe.setDeltaMovement(Vec3.ZERO);
+                    foe.clearFire(); // la bola quema: si no, lo que le quita la de antes contaría como que esta le ha dado
+                    foe.removeAllEffects();
                     foe.setHealth(foe.getMaxHealth());
                     foe.invulnerableTime = 0;
                     look(foe);

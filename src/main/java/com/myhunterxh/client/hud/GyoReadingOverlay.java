@@ -8,7 +8,6 @@ import com.myhunterxh.nen.RivalSheet;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.system.HunterAttributes;
 import java.util.List;
-import java.util.stream.Collectors;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -79,7 +78,8 @@ public final class GyoReadingOverlay implements LayeredDraw.Layer {
         }
         g.drawCenteredString(font, Component.translatable(foe.verdict().key()), cx, y + H - 10, foe.verdict().getColor());
         if (habits.isEmpty()) return;
-        String all = habits.stream().map(h -> h.title().getString()).collect(Collectors.joining(" · "));
+        String all = "";
+        for (Habit h : habits) all += (all.isEmpty() ? "" : " · ") + h.title().getString();
         float fit = Math.min(1.0F, (W - 6.0F) / font.width(all));
         g.pose().pushPose();
         g.pose().translate(cx, y + H + 1, 0);
