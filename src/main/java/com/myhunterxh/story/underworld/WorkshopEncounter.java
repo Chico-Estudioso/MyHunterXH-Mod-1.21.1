@@ -4,6 +4,7 @@ import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.common.registry.ModWorldNpcs;
+import com.myhunterxh.entity.NpcFeat;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -54,10 +55,14 @@ final class WorkshopEncounter extends UnderworldEncounter {
             return;
         }
         freeze(sangrador, true);
-        scene(p, Retold.of(p, "taller", List.of(
+        List<String> lines = Retold.of(p, "taller", List.of(
                 Voices.scene("Máquinas que respiran. En cada una, un frasco lleno de algo que brilla."),
                 Voices.sangrador("No toques nada. Cada frasco es una persona, y están etiquetadas."),
-                Voices.corredor("Mientras esas máquinas funcionen, lo que le quites se lo devuelven. ¡Rómpelas!"))), () -> {
+                Voices.corredor("Mientras esas máquinas funcionen, lo que le quites se lo devuelven. ¡Rómpelas!")));
+        int his = 0;
+        while (his < lines.size() && !lines.get(his).startsWith(Voices.sangrador(""))) his++;
+        scene(p, lines.subList(0, his), () -> sangrador.triggerAnim("talk_left")); // con su primera frase dice que no con el dedo
+        scene(p, lines.subList(his, lines.size()), () -> {
             freeze(sangrador, false);
             ring(p, ModWorldNpcs.CARMESI_PURPURA.get(), center, MACHINE_DISTANCE, 0, 2);
             fightTicks = 0;
@@ -91,6 +96,7 @@ final class WorkshopEncounter extends UnderworldEncounter {
         for (BlockPos m : List.copyOf(machines)) {
             if (level.getBlockState(m).is(ModBlocks.AURA_EXTRACTOR.get())) continue;
             machines.remove(m);
+            if (sangrador != null) sangrador.perform(machines.isEmpty() ? NpcFeat.ALONE : NpcFeat.BROKEN);
             Vec3 at = Vec3.atCenterOf(m);
             level.sendParticles(ParticleTypes.SOUL, at.x, at.y, at.z, 25, 0.3, 0.4, 0.3, 0.08);
             for (ServerPlayer each : everyone(p)) {
