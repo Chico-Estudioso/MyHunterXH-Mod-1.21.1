@@ -281,7 +281,7 @@ De los dos primeros, uno es útil y el otro hace daño, como pediste. Todos son 
 | **Mollogones del hambre** (caníbales) | 🟦 Te salen **cuatro tentáculos de la espalda** que te apoyan solos durante doce segundos: pegan a quien se acerque, paran algún golpe y te dejan trepar paredes | Hambre, no aura |
 | **Dentellada** (caníbales) | Un mordisco que cura más cuanto más herido esté el otro | Aura |
 
-Van en la barra como cualquier otro. Los que hacen daño pegan lo mismo que un Hatsu normal de su nivel, y cuanto más hace uno, más tarda en volver. Las cifras medidas, en [`BALANCE.md` §35](../BALANCE.md).
+Van en la barra como cualquier otro. Los que hacen daño pegan lo mismo que un Hatsu normal de su nivel, y cuanto más hace uno, más tarda en volver. Las cifras, en [`BALANCE.md`](../BALANCE.md), §35 y §38.
 
 ### Los seis de nacimiento, en el juego
 
@@ -298,6 +298,21 @@ Van en la barra como cualquier otro. Los que hacen daño pegan lo mismo que un H
 - **Control de sangre:** la sangre es roja tengas el aura que tengas. La reserva empieza con tres viales. Es distinta de los viales de cristal que llevas encima, que son para las piezas.
 - **Brazo de cable:** al llegar a una pared da un último tirón hacia arriba, para subirte a la cornisa.
 - **Mollogones:** solo pegan a quien va a por ti. A una vaca o a un aldeano no los tocan. Si te agachas contra una pared, te quedas agarrado.
+
+### Los seis de la aldea, en el juego
+
+Ya funcionan, con su icono, sus partículas y su sonido. **Les faltan dos cosas:** su aspecto de Blockbench y la aldea que los enseña. Las cifras, en [`BALANCE.md` §38](../BALANCE.md).
+
+- **Se enseñan una vez y son para siempre.** Renacer no los quita. Si cambias de raza se pierden, como el de nacimiento.
+- **La tercera pestaña del carnet** lleva los dos, uno debajo del otro: se pincha el que esté cerrado y se abre. Si aún no lo sabes, dice que te lo enseñan en tu aldea.
+- **Lo demás, igual que los de nacimiento:** nadie te los puede copiar, no cuentan como aprendidos y duermen durante el reto del tercer acto.
+- **Las piezas que cambian el Hatsu de nacimiento** a estos no los tocan.
+- **Bandada:** la nube va contigo seis segundos, y a cada uno lo coge una sola vez. Quien tengas pegado, a menos de tres bloques, te vuelve a encontrar. A otra persona la deja sin ver tres segundos como mucho, y a un jefe lo marca pero no lo despista. La marca la ve todo el mundo, no solo tú.
+- **Niebla roja:** no entra ni el daño ni nada malo, pero lo bueno sí. Se corta si golpeas, lanzas otra cosa o enciendes el En. Caerse del mundo sigue matando.
+- **Cañón del núcleo:** atraviesa a todos los de la fila y se para en la pared. Después, seis segundos como si no llevaras piezas: se va lo bueno y también su pega. No se caen ni se pierde lo que lleves en la bodega. Sin piezas, el calor no cuesta nada.
+- **Burbuja:** se queda donde la haces. Las flechas y los tridentes rebotan y caen; lo demás se deshace. No para a la gente, ni los golpes, ni lo que dispare quien ya esté dentro.
+- **Desgarro:** cada zarpazo sube un nivel el «Desangrarse» que ya había: con uno se curan la mitad; con dos, la cuarta parte; con tres, nada. Dura ocho segundos, y a un jefe un tercio. No quita vida por sí solo.
+- **Dentellada:** cura según lo herido que lo encuentres, antes de morder. Si el mordisco no hace daño, no cura.
 
 ### El Rayo vital
 
@@ -352,7 +367,7 @@ Me gusta mucho, porque cambia de verdad cómo juegas. Cuatro cosas para que no d
 | ✅ **1. Quién eres** | El paso nuevo del creador de personaje con las seis en 3D, lo que se le da mejor y peor a cada una, y el carnet | No |
 | ✅ **2. Tu cuerpo** | Las seis mesas y las sesenta piezas, con su nota y su pega, y de dónde sale cada una | No |
 | ✅ **3. El Hatsu de nacimiento** | Los seis, con sus gestos, iconos y pruebas | No |
-| **4. La aldea** (fase 7) | El segundo Hatsu y el torneo | Solo adornos |
+| **4. La aldea** (fase 7) | El segundo Hatsu (los seis ya funcionan, les falta quien los enseñe) y el torneo | Solo adornos |
 | **5. La forma** (fase 7) | Primero cómo se usan. El aspecto, cuando tengas los modelos | Sí |
 
 - **Cada paso es un PR y se puede jugar.** Los tres primeros forman la fase 6. 🟨 El paso 2 era la fase 8: lo adelanto, porque sin él el carnet saldría vacío.
@@ -370,4 +385,4 @@ nacimiento a nivel 20, y no se pierde al renacer · **R15** las piezas, justo de
 - **Matar a un aldeano de Minecraft** ya hace que se hable mal de ti, seas de la raza que seas. Antes solo contaba la gente del mod.
 - **El olor** solo lo ve quien lo huele: es un rastro corto que sale hacia la presa, no la señala.
 - **Al carnet le falta una página:** «Tu gente», que llega con la aldea.
-- **Para probar:** `/hxh raza <humana|vampiro|automata|agua|lobo|canibal>`, `/hxh raza piezas <nota>` y `/hxh raza hatsu`, que despierta el tuyo sin esperar al nivel 20.
+- **Para probar:** `/hxh raza <humana|vampiro|automata|agua|lobo|canibal>`, `/hxh raza piezas <nota>`, `/hxh raza hatsu`, que despierta el tuyo sin esperar al nivel 20, y `/hxh raza aldea`, que te enseña el de la aldea.

@@ -3419,7 +3419,7 @@ public final class ClientCheck {
         });
     }
 
-    /** Los seis Hatsus de nacimiento: su pestaña, dormido y despierto, la barra con lo que cuesta cada uno, y los seis en marcha. */
+    /** Los seis Hatsus de nacimiento: su pestaña, dormido y despierto, la barra con lo que cuesta cada uno, y los seis en marcha. Y el de la aldea, sin aprender y aprendido. */
     private static void births(Minecraft mc) {
         List<String> had = new ArrayList<>();
         then(1, () -> server(p -> {
@@ -3434,6 +3434,7 @@ public final class ClientCheck {
         }));
         then(20, () -> { if (NenCapabilityProvider.get(mc.player).race().isAwake()) error("Un Hatsu de nacimiento se despierta a nivel 12"); });
         screen(mc, "nacimiento-dormido", () -> new BirthScreen(null));
+        screen(mc, "aldea-sin-aprender", () -> new BirthScreen(null, true));
         for (Race r : Race.values()) {
             String id = Births.of(r).id();
             then(1, () -> { inside(mc); server(p -> {
@@ -3497,8 +3498,18 @@ public final class ClientCheck {
                 then(5, () -> {});
                 screen(mc, "nacimiento-" + id + "-sin-viales", () -> new BirthScreen(null));
             }
+            String learned = Births.villageOf(r).id();
+            then(1, () -> server(Births::teach));
+            then(12, () -> {
+                INenCapability cap = NenCapabilityProvider.get(mc.player);
+                if (!cap.race().isTaught() || !cap.getEquippedHatsus().contains(learned)) error("El cliente no se entera de que le han enseñado " + learned);
+                mc.getToasts().clear();
+                ClientSpeech.clear();
+            });
+            screen(mc, "aldea-" + learned, () -> new BirthScreen(null, true));
         }
         screen(mc, "guia-nacimiento", () -> new NenGuideScreen(NenType.ENHANCER).page("mollogones"));
+        screen(mc, "guia-aldea", () -> new NenGuideScreen(NenType.ENHANCER).page("dentellada"));
         screen(mc, "equipar-nacimiento", HatsuLoadoutScreen::new);
         then(1, () -> server(p -> {
             Races.become(p, Race.HUMANA, HunterClan.NONE);
@@ -3507,7 +3518,10 @@ public final class ClientCheck {
             p.setHealth(p.getMaxHealth());
             p.setGameMode(GameType.CREATIVE);
         }));
-        then(12, () -> { if (NenCapabilityProvider.get(mc.player).hasLearnedHatsu("mollogones")) error("Al cambiar de raza se queda el Hatsu de la otra"); });
+        then(12, () -> {
+            INenCapability cap = NenCapabilityProvider.get(mc.player);
+            if (cap.hasLearnedHatsu("mollogones") || cap.hasLearnedHatsu("dentellada")) error("Al cambiar de raza se quedan los Hatsus de la otra");
+        });
     }
 
     /** Deja libre el sitio de delante. */

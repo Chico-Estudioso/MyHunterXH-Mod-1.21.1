@@ -9,6 +9,7 @@
     "HungerMixin",
     "InstantHealMixin",
     "MealMixin",
+    "MistMixin",
     "RegenerationMixin",
     "StuckMixin",
     "TidyValleyMixin",

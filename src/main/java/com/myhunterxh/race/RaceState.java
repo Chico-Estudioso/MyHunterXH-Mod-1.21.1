@@ -49,6 +49,12 @@ public final class RaceState {
     private int blood;
     /** Hasta cuándo tiene los mollogones fuera. */
     private long limbs;
+    /** Le han enseñado el Hatsu de su aldea. */
+    private boolean taught;
+    /** Hasta cuándo es niebla. */
+    private long mist;
+    /** Hasta cuándo está un autómata demasiado caliente para usar sus piezas. */
+    private long hot;
     private boolean dirty;
 
     // Lo de ahora mismo. No se guarda.
@@ -81,7 +87,7 @@ public final class RaceState {
         wet = 0;
         worn.clear();
         spare.clear();
-        awake = false;
+        awake = taught = false;
         blood = 0;
         rest();
         dirty = true;
@@ -143,8 +149,9 @@ public final class RaceState {
         return spare.remove(piece);
     }
 
-    /** Lo que vale eso con lo que lleva puesto; cero si nada se lo da. */
+    /** Lo que vale eso con lo que lleva puesto; cero si nada se lo da, o si está demasiado caliente para usarlo. */
     public double worth(Change what) {
+        if (isHot()) return 0;
         double sum = 0;
         for (Worn w : worn.values()) if (w.piece().good == what || w.piece().bad == what) sum += what.at(w.grade());
         return sum;
@@ -195,9 +202,36 @@ public final class RaceState {
         return true;
     }
 
+    // ── El Hatsu de la aldea ──────────────────────────────────────────────────
+
+    public boolean isTaught() { return taught; }
+    public void teach() { taught = dirty = true; }
+
+    public void setMist(long until) {
+        mist = until;
+        dirty = true;
+    }
+
+    public boolean isMist(long now) { return now < mist; }
+
+    /** Sus piezas no valen, ni para bien ni para mal, hasta ese momento. */
+    public void overheat(long until) {
+        hot = until;
+        dirty = true;
+    }
+
+    public boolean isHot() { return hot > 0; }
+
+    /** ¿Acaba de enfriarse? */
+    public boolean cools(long now) {
+        if (!isHot() || now < hot) return false;
+        hot = 0;
+        return dirty = true;
+    }
+
     /** Lo que estuviera en marcha se acaba: ha muerto o ha cambiado de cuerpo. */
     public void rest() {
-        limbs = drained = parryAt = 0;
+        limbs = drained = parryAt = mist = hot = 0;
         heat = 0;
         dirty = true;
     }
@@ -243,6 +277,8 @@ public final class RaceState {
         if (eyeOffset != 0) tag.putInt("eyeOffset", eyeOffset);
         tag.put("worn", list(worn));
         if (limbs > 0) tag.putLong("limbs", limbs);
+        if (mist > 0) tag.putLong("mist", mist);
+        if (hot > 0) tag.putLong("hot", hot);
         return tag;
     }
 
@@ -255,6 +291,7 @@ public final class RaceState {
         tag.put("tasted", list);
         tag.put("spare", list(spare));
         tag.putBoolean("awake", awake);
+        tag.putBoolean("taught", taught);
         tag.putInt("blood", blood);
         return tag;
     }
@@ -283,7 +320,10 @@ public final class RaceState {
         spare.clear();
         for (Worn w : read(tag, "spare")) spare.put(w.piece(), w);
         limbs = tag.getLong("limbs");
+        mist = tag.getLong("mist");
+        hot = tag.getLong("hot");
         awake = tag.getBoolean("awake");
+        taught = tag.getBoolean("taught");
         blood = tag.getInt("blood");
     }
 
