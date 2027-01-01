@@ -12,6 +12,7 @@ Lo de cada uno está en hatsus.json, en «ensayos». El modelo se prepara antes:
 """
 import hashlib
 import json
+import shutil
 import subprocess
 import sys
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
@@ -213,6 +214,18 @@ def plantillas():
     sheet("", [(f"{k}: {v['para']}", list(zip(p, (foot for _, foot in v["momentos"])))) for (k, v), p in zip(rows, photos)], REPO / "docs/img/hatsu-plantillas.jpg", 1500)
 
 
+def game_textures(models):
+    """Prepara los modelos que falten y les pone la textura que llevan en el juego: la de prueba se vuelve a pintar cada vez y cambia si mejora el taller, aunque el juego siga igual."""
+    made, saved = REPO / "build/modelos", REPO / "src/main/resources/assets/myhunterxh/textures/hatsu"
+    missing = [m for m in models if not (made / f"{m}.json").exists()]
+    with ThreadPoolExecutor(5) as pool:
+        list(pool.map(lambda i: subprocess.run([sys.executable, "hacer.py", *missing[i::5]], cwd=REPO / "art_templates/modelos", check=True, stdout=subprocess.DEVNULL) if missing[i::5] else None, range(5)))
+    for m in models:
+        for file in (f"{m}.png", f"{m}_glowmask.png"):
+            if (saved / file).exists():
+                shutil.copyfile(saved / file, made / file)
+
+
 def iguales(*save):
     """Ocho momentos de cada Hatsu aprobado, en una huella. Si una pieza común cambia, dice cuáles se ven distintos."""
     file = HERE / "aprobados.json"
@@ -220,6 +233,7 @@ def iguales(*save):
     names = [k for k, v in DATA["hatsus"].items() if v.get("estado") in ("dibujado", "aprobado", "juego")]
     if not names:
         raise SystemExit("No hay ninguno que comparar: mira los estados de hatsus.json")
+    game_textures(dict.fromkeys(m for k in names for m in PLAYS[k].get("modelos", [])))
     sets = [(k, f"{k}_i", (320, 200), "DAY", type_of(k)[1], 1, type_of(k)[2], "lado", [begins(k) + (ends(k) - begins(k)) * i / 7 for i in range(8)]) for k in names]
     now = {k: hashlib.md5(b"".join(Image.open(f).tobytes() for f in p)).hexdigest() for k, p in zip(names, shoot(sets))}
     if save:

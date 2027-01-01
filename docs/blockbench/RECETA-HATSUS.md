@@ -114,6 +114,9 @@ Todas en `client/hatsu/Pieces`, ya colocadas y con su tiempo dentro.
 | **Trozos** | `shard` un hueso que sale volando, cae, bota y se deshace · `fall` la cuenta de esa caída |
 | **Corte** | `slash` el tajo que se queda dibujado en el aire |
 | **Hilos** | `rope` la cuerda que cuelga y culebrea · `coil` las vueltas alrededor de alguien · `join`, `steps`, `chain` los eslabones por el camino · `gum` algo que se estira y se afina · `bend` una curva |
+| **Pájaros** | En `Bird`: `fly` volando, `perch` posado, `blind` tapándole los ojos a alguien y `shadow` su sombra por el suelo. Vale para cualquier pájaro con los huesos de `bandada.js` |
+
+Para mover un modelo por huesos, `Doll`: `set` lo gira, y `fold` lo cierra hacia delante, como un ala que abraza.
 
 Lo pintado a píxeles está en `FxPainter`, y las cuentas de sitio y giro, en `Space`.
 
@@ -291,6 +294,10 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 | La explosión, más pequeña que su agujero | El ensayo tenía un cráter de mentira | En `ensayos`, el `crater` de verdad: sale de la técnica |
 | Cascotes negros un par de imágenes al abrirse el suelo | El bloque roto se queda a oscuras hasta que le llega la luz | Mientras, la del hueco de encima (`HatsuStage.lightAt`) |
 | Dos dibujos «iguales» no lo eran | Retocar una pieza común cambia los que ya la usan | `dibujar.py iguales` antes de cada commit |
+| `iguales` decía que la Piedra había cambiado, y en el juego estaba igual | Comparaba con la textura de prueba, que se repinta cuando mejora el taller | Ahora usa la del juego, y prepara sola los modelos que falten |
+| Un copo de humo tapaba media pantalla | Lo que se queda flotando pasa pegado a los ojos de quien lanza | Por tus ojos, nada de humo a menos de 4,5 bloques |
+| El cuervo, encima de la cabeza y no de los ojos | Estaba posado en lo alto, y las plumas no llegaban | Agarrado a la frente, y `fold` para que las alas se crucen |
+| En la foto no se veía lo que pasaba antes de lanzar | La cámara ya se había apartado | `"aparta"` en `ensayos`: cuándo empieza a alejarse |
 
 ## Los que hay, por parecido
 

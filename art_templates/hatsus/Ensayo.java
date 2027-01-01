@@ -69,6 +69,8 @@ public final class Ensayo {
         boolean bloque;
         /** Lo que tiembla la cámara con el golpe. */
         double temblor = 0.4;
+        /** Cuándo empieza a apartarse la cámara «lado»: más tarde, si lo primero que pasa hay que verlo de cerca. */
+        double aparta = -0.45;
         /** La cámara: ojo, a dónde mira y ángulo. «lado» empieza en el primero y se aparta hasta el segundo. */
         double[][] cerca = {{-5.3, 2.0, 1.4}, {-0.2, 1.15, -0.75}, {42}}, lado = {{-6.0, 1.9, 0.6}, {0, 1.15, -0.45}, {-9.8, 3.0, 0.3}, {0, 1.15, 2.2}, {40}};
     }
@@ -213,7 +215,7 @@ public final class Ensayo {
                 s.camera(new double[] {0.06 * hit * Math.sin(t * 95), y - dip + 0.07 * hit * Math.cos(t * 83), z}, new double[] {0, y - 0.55 + 0.05 * hit * Math.sin(t * 71), z + 4.6}, 70);
             }
             default -> {
-                double k = smooth((t + 0.45) / 0.5), hit = papel.golpe >= 0 && t > papel.golpe ? papel.temblor * Math.max(0, 1 - Math.abs(t - when - 0.18) / 0.35) : 0;
+                double k = smooth((t - papel.aparta) / 0.5), hit = papel.golpe >= 0 && t > papel.golpe ? papel.temblor * Math.max(0, 1 - Math.abs(t - when - 0.18) / 0.35) : 0;
                 double[] jolt = {0, 0.14 * hit * Math.sin(t * 90), 0.10 * hit * Math.cos(t * 77)};
                 s.camera(add(lerp(papel.lado[0], papel.lado[2], k), jolt, 1), add(lerp(papel.lado[1], papel.lado[3], k), jolt, 1), papel.lado[4][0]);
             }

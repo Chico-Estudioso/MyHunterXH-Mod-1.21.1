@@ -46,6 +46,12 @@ final class Doll {
         return m;
     }
 
+    /** Un hueso que primero gira sobre sí mismo, {@code roll}, a lo largo de su brazo (+x), y después se echa a un lado, {@code yaw}: el ala que se cierra por delante con las plumas colgando. */
+    double[] fold(String bone, double[] from, String of, double yaw, double roll, double size) {
+        float[] p = pivots.get(bone), q = pivots.get(of);
+        return p == null ? from : put(bone, mul(from, mul(move(p[0] - q[0], p[1] - q[1], p[2] - q[2]), turn(0, yaw, 0))), new double[3], roll, 0, 0, size);
+    }
+
     // ── Alguien con la piel de quien lanza ───────────────────────────────────
 
     /** De pie, como PoseRig: x, y, z y tres giros de cada pieza. */
