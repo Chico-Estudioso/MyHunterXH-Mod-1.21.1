@@ -13,6 +13,7 @@ import com.myhunterxh.entity.MentorEntity;
 import com.myhunterxh.entity.NpcBody;
 import com.myhunterxh.entity.NpcFeat;
 import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.nen.system.HeavensArena;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;

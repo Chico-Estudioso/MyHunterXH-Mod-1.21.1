@@ -1,6 +1,6 @@
 # Las skins que mandó el autor
 
-El 2027-01-01 mandó nueve archivos con skins. Aquí está qué hay, de quién es cada una, cuáles están puestas y qué falta. Quien tiene cuerpo en 3D está en [`GENTE.md`](GENTE.md).
+El 2027-01-01 mandó dos lotes: [102 skins](#qué-hay) y, después de ver [lo que faltaba](#qué-falta), [otras 85](#el-segundo-lote). Aquí está de quién es cada una, cuáles están puestas y qué falta. Quien tiene cuerpo en 3D está en [`GENTE.md`](GENTE.md).
 
 ![Las 102 skins, cada una con su papel y su archivo](../img/skins-nuevas.jpg)
 
@@ -8,7 +8,7 @@ El 2027-01-01 mandó nueve archivos con skins. Aquí está qué hay, de quién e
 
 ## Qué hay
 
-**102 skins distintas.** Los nueve archivos se repiten entre sí: `personaje-102` las trae todas juntas.
+**102 skins distintas en el primer lote.** Los nueve archivos se repiten entre sí: `personaje-102` las trae todas juntas.
 
 | Grupo | Cuántas | Para quién | Cómo está |
 |---|---|---|---|
@@ -32,9 +32,9 @@ Están en `art_templates/personajes/skins/`, en una carpeta por grupo y tal como
 
 | Archivo | En la ficha | En el juego |
 |---|---|---|
-| `mercader_ambulante` | Ambulante | **Comerciante Ambulante** (`comerciante_ambulante`). También el Carretero y Sonrisas, del Coliseo |
-| `mercader_tematico` | Mercadera de telas | **Mercader Temático** (`mercader_tematico`). También Naipe y Cartera Rui, del Coliseo |
-| `mercader_mercado_negro` | Mercado negro | **Mercader del Mercado Negro** (`mercado_negro`). También el Subastador y Humo, del Coliseo |
+| `mercader_ambulante` | Ambulante | **Comerciante Ambulante** (`comerciante_ambulante`). También el Carretero |
+| `mercader_tematico` | Mercadera de telas | **Mercader Temático** (`mercader_tematico`). Naipe ya tiene [la suya](#el-segundo-lote) |
+| `mercader_mercado_negro` | Mercado negro | **Mercader del Mercado Negro** (`mercado_negro`). También el Subastador |
 
 ### Las cinco aldeas
 
@@ -93,33 +93,109 @@ Ya pelean, como [cazadores furtivos](../DISENO-FURTIVOS.md#quién-es-quién): qu
 | **Veteranos** (2) | Rastreador (`veterano_rastreador`), Vigía (`veterana_vigia`), Sabueso (`veterano_sabueso`), Cobradora (`veterana_cobradora`) y Escolta (`veterano_escolta`) |
 | **Novatos** (1) | Correo (`novata_correo`), Muelle (`novato_muelle`), Ojeador (`novato_ojeador`), Guía (`novata_guia`) y Púgil (`novato_pugil`) |
 
+## El segundo lote
+
+![Las 85 skins, cada una con su papel y su archivo](../img/skins-segundo-lote.jpg)
+
+*Dibujo de las skins, no una foto del juego.*
+
+Setenta de todo un poco y, aparte, las quince de La Caldera. **Valen las 85.**
+
+| Grupo | Cuántas | Cómo está |
+|---|---|---|
+| **Personajes que no tenían la suya** | 7 | 🔀 En el juego seis. Komonrra, puesta en su archivo: sale cuando salga su instructor |
+| **El Coliseo** | 15 | 🔀 En el juego |
+| **Los vecinos** | 28 | 🔀 En el juego |
+| **Quien vigila** | 6 | 🔀 En el juego |
+| **De mala vida** | 6 | 🔀 Cuatro en el juego. El perista y el timador esperan sitio |
+| **La Caldera** | 15 | 🔀 En el juego |
+| **Los Yevia** | 8 | 🔀 El agente, al teléfono. Los otros siete esperan [los renaceres tercero a quinto](../PROPUESTA-FAMILIAS.md) |
+
+### Personajes que no tenían la suya
+
+| Archivo | En el juego |
+|---|---|
+| `estudiante_medicina` | **Estudiante de Medicina** |
+| `periodista_medieval` | **Periodista** |
+| `candidato_a_examen` | **Candidato al Examen** |
+| `jefe_mafioso` | **Jefe Mafioso** |
+| `cazador_experimentado` | **Cazador Experimentado** |
+| `hombre_naipes` | **Naipe**, en la isla de Pórpora y en su mapa |
+| `komonra` | **Komonrra.** 🟨 Viene de rosa, y en su ficha es «siempre una túnica verde y negra»: falta que el autor diga si es así |
+| `yevia_agente` | **Quien llama del Cartel Yevia,** en las llamadas y en el Teléfono |
+
+### El Coliseo
+
+Los quince rivales con nombre pasan a ser estos, y se llaman como los llamó el autor. Los nombres de antes eran provisionales. **Ninguno pelea distinto:** cada uno hereda el puesto, el tipo y los números del que sustituye.
+
+| Tramo | Quiénes | Antes |
+|---|---|---|
+| **Primero** | Pecho Palomo, Talón de Aquiles, Bigote Manillar, Don Cejón, Don Desparejado y Trenza Kilométrica | Bruto Gandra, Zurda Mei, Doctor Filo, Guarda Tolin, Sonrisas y Novel Pim |
+| **Segundo** | Patillas de Hacha, Nariz Faro, Cresta en Llamas, Barba Escoba y Músculo y Medio | Martillo Osk, Sombra Iza, Artillera Vann, Cartera Rui y Renegado Sorn |
+| **Tercero** | Puño Sandía, Conde Dientón, Rodillas de Oro y Ojo de Plato | Muralla Dao, Condesa Velk, Leyenda Aru y Humo |
+
+### Los vecinos, quien vigila y quien anda en malos pasos
+
+| Dónde | Quién sale |
+|---|---|
+| **Aldeanos** por el mundo, en la isla y en los sucesos | Uno de los 28 vecinos, al azar. Se queda con esa cara, y se le llama por su oficio |
+| **Tu clan y los candidatos** | La cabeza de un vecino y la ropa de su oficio, las dos de las skins. No se repite nadie mientras queden cabezas |
+| **El público del Coliseo** | Los mismos, sin dos iguales seguidos |
+| **La Caldera** | El herrero, el mozo de cuadras, la pregonera, la frutera y la tabernera, donde hay más de un vecino con el mismo oficio |
+| **Dante** | El cantero |
+| **El Escribano** de la isla, que da los contratos | El escribano |
+| **Los guardias de las tramas** | El primero, el de siempre. Los demás, uno de los seis de la guardia |
+| **Matones callejeros** | El suyo, el salteador, el carterista, el contrabandista o la ladrona de tejados |
+
+### La Caldera
+
+Cada oficio lleva siempre la misma cara en las tres Calderas, y nunca salen dos iguales juntos. A cada uno se le llama por lo que es su skin; quien vende, por su tienda.
+
+| Oficio | Quién |
+|---|---|
+| **Estación** | Jefe de estación |
+| **Obreros** | Fontanero, capataz y minera |
+| **Forja** | Calderero y herrero |
+| **Calderas** | Fogonero y mozo de cuadras |
+| **Por las calles** | Terrateniente, mensajera, piloto, relojera y la vecina de antes |
+| **Quien hace autómatas** | Ingeniera jefa |
+| **Enfermería** | Médico. En una cama sigue la paciente remendada |
+| **Mercado, ultramarinos y taberna** | Administrador, frutera y tabernera |
+| **El puerto** | Capitán |
+| **Chiquillería** | Aprendiz y pregonera |
+| **Quien cuida la apagada y la Prensa** | El obrero y el autómata de antes |
+
 ## Qué falta
 
-Mirado en el código y comparando los dibujos, no de memoria.
+Mirado en el código y comparando los dibujos, no de memoria. Va con los dos lotes puestos.
 
-### Hace falta ya
+### Comparten cara sin tener por qué
+
+| Quién | Con quién |
+|---|---|
+| **Cazador Renegado** | Con Arteria Carmesí, Corazón Escarlata y el Centinela de Pórpora. Él se ve siempre; los otros tres, solo con el 3D apagado |
+| **Delincuente con Nen** | Con dos Púrpura del Corazón Carmesí. Igual: solo se nota el suyo |
+| **Cazador de Élite, Cazador Novel, Guardia de Mafia y Examinador** | Cada uno, con uno de Pórpora que ya tiene cuerpo. Igual |
+| **Carretero**, el de la caravana | Con el Comerciante Ambulante |
+| **Subastador** | Con el Mercader del Mercado Negro. 🟨 Le iría bien el `perista`, que no tiene sitio |
+
+### Con su cara, pero vieja
 
 | Quién | Qué pasa |
 |---|---|
-| **Komonrra** | Su imagen no ha llegado. Es el único de los doce instructores sin cara |
-| **Estudiante de Medicina, Periodista y Candidato al Examen** | Siguen los tres con la misma paloma |
-| **Gente corriente** | No ha venido ninguna. Las de vecinos y oficios son vampiros, autómatas, gente del agua, lobos y caníbales, y sus aldeas están escondidas: no pueden ir por la calle. Las familias llevan uniforme, y el Cártel son enemigos |
-| **Jefe Mafioso y Cazador Experimentado** | Llevan la misma skin. Y el Cartel Yevia, cuando llama, esa misma |
-| **Naipe** | Tiene nombre y tienda en la isla de Pórpora, y lleva la cara de la mercadera, que está en la misma plaza |
-
-### Solo si se quiere más variedad
-
-| Quién | Qué pasa |
-|---|---|
-| **La Caldera** | Cuatro caras para quince oficios |
+| **Cazador de Élite, Delincuente con Nen y Matón Callejero** | Su skin es de brazo fino y el cuerpo, de brazo ancho: por detrás del brazo queda una raya sin pintar |
+| **Las tramas, los expedientes y Cruelo** | Cincuenta y nueve caras hechas por un programa |
 | **Los que se buscan** | Doce caras para todos los carteles, hechas por un programa |
-| **Las tramas, los expedientes y Cruelo** | Sesenta y cinco caras hechas por un programa. Ocho personas ya tienen la suya buena, y [las otras seis caras](GENTE.md#la-misma-persona-en-otra-versión) de cinco de ellas salen de ahí |
-| **El Coliseo** | Quince luchadores con nombre y con la cara de otro |
-| **Los Yevia** | Es la única familia sin sus ocho. Solo está Milo Lucifer |
-| **Cazador de Élite, Delincuente con Nen y Matón Callejero** | Su skin es de brazo fino y el cuerpo es de brazo ancho: por detrás del brazo queda una raya sin pintar. Se puede arreglar sin pedir otra |
-| **Con los modelos 3D apagados** | Diez de Pórpora y del Corazón Carmesí comparten skin con otros: [cuáles](#cómo-se-ponen), con `revisar.py juego` |
 
-**Con cara y esperando otra cosa:** los once instructores y los cuatro maestros. Tienen skin y cuerpo, y esperan su código o su guion.
+### Con skin y esperando otra cosa
+
+| Quién | Qué espera |
+|---|---|
+| **Los doce instructores nuevos y los cuatro maestros** | Su código o su guion |
+| **Las otras cuatro aldeas y casi toda Mesa Larga** | Su guion |
+| **Las familias** | Los renaceres tercero a quinto |
+| **Milo Lucifer** | La skin `yevia_libro` no se parece a la suya: túnica gris lila cerrada, diadema y el libro a la espalda, y él lleva abrigo negro abierto con piel. Su cuerpo está hecho sobre la de antes, así que no basta con repintarlo. 🟨 Falta saber si es él o es otra persona |
+| **El timador y el perista** | Un sitio. Nadie del juego lo es todavía |
 
 ## Lo que no cuadra
 
@@ -127,12 +203,14 @@ No lo he resuelto yo. Son las preguntas [SK1 a SK8](../DECISIONES.md#8-las-skins
 
 ## Cómo se ponen
 
-1. **Mirar si vale:** `python3 art_templates/personajes/revisar.py <skin.png o carpeta>`. Dice si mide lo que tiene que medir, si le falta un trozo, si es de brazo fino, si lleva cada lado distinto y si ya la tiene alguien.
-2. **Guardarla** en `art_templates/personajes/skins/<grupo>/`. Los generadores no pisan a quien tenga ahí la suya con el mismo nombre.
-3. **Si su dueño ya existe,** copiarla a `textures/entity/` con el nombre de su archivo. Si sale en una trama o en una aldea, a `textures/entity/personaje/`.
-4. **Si lleva cada lado distinto** y su dueño no sale en una trama ni tiene cuerpo propio, su archivo va en `NpcBody.SIDED`. Sin eso, el brazo y la pierna izquierdos salen copiados de los derechos. `BodyTests` mira que estén pintados.
-5. **La lámina:** apuntarla en `art_templates/personajes/nuevas.json` y pasar `python3 art_templates/personajes/lamina.py art_templates/personajes/nuevas.json docs/img/skins-nuevas.jpg 11`.
+1. **Mirar si valen:** `python3 art_templates/personajes/revisar.py <skin.png o carpeta>`. Dice si mide lo que tiene que medir, si le falta un trozo, si es de brazo fino, si lleva cada lado distinto y si ya la tiene alguien.
+2. **Guardarlas:** `python3 art_templates/personajes/poner.py guardar <carpeta> <grupo>`. Van a `art_templates/personajes/skins/<grupo>/`, y no pisa ninguna que ya esté. Los generadores tampoco pisan a quien tenga ahí la suya.
+3. **Decir de quién es cada una,** en `art_templates/personajes/en-el-juego.json`: la skin y su archivo dentro de `textures/entity/`. Vale con un grupo entero (`"coliseo/coliseo_*": "coliseo/*"`).
+4. **Ponerlas:** `python3 art_templates/personajes/poner.py`, que las copia a su sitio. Con `mirar`, solo dice si alguna no coincide.
+5. **Si es un vecino,** una línea en `entity/Citizen` y su texto `citizen.myhunterxh.<id>` en los dos idiomas. Los de La Caldera, además, en `caldera/Folk`; un luchador del Coliseo, en `HeavensArena`, con su texto `arena.myhunterxh.fighter.<id>`.
+6. **Si lleva cada lado distinto** y su dueño no sale en una trama ni tiene cuerpo propio, su archivo va en `NpcBody.SIDED`. Las carpetas `ciudadano/`, `caldera/` y `coliseo/` ya cuentan enteras. Sin eso, el brazo y la pierna izquierdos salen copiados de los derechos.
+7. **La lámina:** apuntarlas en un archivo como `segundo_lote.json` y pasar `python3 art_templates/personajes/lamina.py art_templates/personajes/segundo_lote.json docs/img/skins-segundo-lote.jpg 11`. La del primer lote es `nuevas.json` con `skins-nuevas.jpg`.
 
-`python3 art_templates/personajes/revisar.py juego` dice quién comparte dibujo en el juego y a quién se le ve la raya del brazo fino. De ahí sale la lista de arriba.
+`python3 art_templates/personajes/revisar.py juego` dice quién comparte dibujo en el juego y a quién se le ve la raya del brazo fino. En la CI lo miran `SkinTests` (nadie con nombre lleva la cara de otro sin querer, y a nadie le falta la suya) y `BodyTests` (los dos lados, pintados).
 
-Fotos: `gente-skins-*`, en [capturas pendientes](../CAPTURAS-PENDIENTES.md#la-gente-nueva).
+Fotos: `gente-skins-*`, `gente-ciudadanos-*`, `gente-coliseo-*` y `caldera-gente`, en [capturas pendientes](../CAPTURAS-PENDIENTES.md#la-gente-nueva).

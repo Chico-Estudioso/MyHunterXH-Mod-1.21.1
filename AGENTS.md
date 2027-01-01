@@ -268,6 +268,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     Contra quien no lo usa, y contra los de la calle (`FoeGrowth.isStreet`), un arma hace lo de siempre. Solo cuenta para lo que pega quien juega. Lo que pegue un arma sin ser un golpe de cerca (un corte que vuela, una flecha que salta) va dentro de `Weight.with(arma, …)`; lo que sea un puñetazo dado con otra forma, en `Weight.bare(…)`; lo demás cuenta como Hatsu.
     **Los números se tocan en la sección `weight`, no en el daño de un Hatsu.** Quien pelee por una persona en una prueba lo hace con `gametest/Hand`, que lanza lo que esa persona podría tener y pega entre medias, y se cierra con `end()`: `fighting`, `aiming` si el rival tiene una regla que descubrir, `measuring` para medir. Las líneas
     `ENEMIGO`, `ALFA` y `EQUIPO` cuentan espadazos enteros: son vida, no tiempo. Mirar las líneas `PESO` de la CI.
+93. **Caras y skins** (`entity/Citizen`, [`docs/blockbench/SKINS.md`](docs/blockbench/SKINS.md#cómo-se-ponen)): las skins del autor se guardan y se ponen con `art_templates/personajes/poner.py`, nunca a mano. Un vecino es una línea en `Citizen` y su texto; en el juego solo es una cara, y **una cara no cambia cómo pelea nadie**. Quien tenga
+    nombre lleva la suya: si dos personas acaban con el mismo dibujo, `SkinTests` falla. En las pruebas y las fotos, `id#nombre` pone la cara. Mirar las fotos `gente-ciudadanos-*`, `gente-coliseo-*` y `caldera-gente` de la CI.
 
 ## Estado del proyecto (traspaso de sesión)
 

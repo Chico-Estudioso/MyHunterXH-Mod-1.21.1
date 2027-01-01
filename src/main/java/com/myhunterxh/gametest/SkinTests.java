@@ -141,10 +141,18 @@ public final class SkinTests {
         }
         if (seen.size() < 10) wrong.add("En cuarenta solo salen " + seen.size() + " caras");
         // En la isla manda su papel, con caras o sin ellas.
-        for (String role : new String[] {"naipe", "barquero"}) {
-            WorldNpcEntity one = appear(helper, role.equals("naipe") ? ModWorldNpcs.MERCADER_TEMATICO.get() : ModWorldNpcs.ALDEANO_CAZADOR.get());
+        for (String role : new String[] {"naipe", "contratos", "barquero"}) {
+            WorldNpcEntity one = appear(helper, switch (role) {
+                case "naipe" -> ModWorldNpcs.MERCADER_TEMATICO.get();
+                case "contratos" -> ModWorldNpcs.CAZADOR_ELITE.get();
+                default -> ModWorldNpcs.ALDEANO_CAZADOR.get();
+            });
             IslandFolk.settle(one, role, role, 0);
-            int own = role.equals("naipe") ? Citizen.NAIPE.face() : 0;
+            int own = switch (role) {
+                case "naipe" -> Citizen.NAIPE.face();
+                case "contratos" -> Citizen.ESCRIBANO.face();
+                default -> 0;
+            };
             if (one.face() != own) wrong.add(role + " sale con la cara " + one.face());
             CompoundTag saved = one.saveWithoutId(new CompoundTag());
             saved.remove("Face");

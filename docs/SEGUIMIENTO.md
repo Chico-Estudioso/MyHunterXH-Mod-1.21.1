@@ -1334,10 +1334,23 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T672 | Pegar para cargarse | #371 | 🔀 | Un jefe a tu nivel. ¿Te da el aura para ir lanzando toda la pelea, o te quedas seco? |
 | T673 | Al salir del Examen | #371 | 🔀 | Del nivel 5 al 20, con una espada de hierro. **¿Algo se vuelve un muro?** |
 | T674 | Entre personas | #371 | 🔀 | Dos con Nen: uno con netherita y Filo V, otro a puño y con Hatsus |
+| T676 | Cada uno con su cara | #371 | 🔀 | Una aldea, `/hxh coliseo` y `/hxh caldera`. ¿Se repite alguien al lado de otro? ¿Alguno no pega donde está? Mira también a tu clan, en una partida de antes: **habrá cambiado de cara** |
 
 ---
 
 ## Diario
+
+### 2027-01-01 — Cada uno con su cara (#371)
+
+- **Pedido por el autor:** repartir las setenta skins nuevas y las quince de La Caldera, y decirle cuáles faltan todavía.
+- **En el juego, 75 de las 85.** Los seis que compartían cara, los quince del Coliseo, los vecinos, la guardia, la mala vida, La Caldera y quien llama del Cartel Yevia. [Quién es cada cual](blockbench/SKINS.md#el-segundo-lote).
+- **Guardadas, diez:** siete Yevia, el perista, el timador y Komonrra, que ya está en su archivo y sale cuando salga su instructor.
+- **Los nombres del Coliseo cambian** por los del autor. Nadie pelea distinto: ni nivel, ni números, ni técnicas.
+- **Decidido por mí, 🟨:** qué vecino hace cada papel y a quién sustituye cada luchador. A los de La Caldera se les llama por su skin, así que hay jefe de estación y médico donde había jefa y médica. Lo que cuentan es lo mismo.
+- **Las partidas de antes:** los aldeanos ya guardados sacan su cara de su identificador, siempre la misma. A los del clan les cambia la suya.
+- **Preguntas para el autor:** si Komonrra va de rosa, y si `yevia_libro` es Milo Lucifer o es otra persona. Su cuerpo está hecho sobre la skin de antes y no vale con repintarlo.
+- **Para la próxima:** `poner.py` guarda un lote y lo lleva al juego. [Cómo](blockbench/SKINS.md#cómo-se-ponen).
+- **Falta:** [lo que aún no tiene su skin](blockbench/SKINS.md#qué-falta), las fotos `gente-ciudadanos-*`, `gente-coliseo-*` y `caldera-gente` de la CI, y verlo jugando (T676).
 
 ### 2027-01-01 — La misma persona, de joven y ahora (#371)
 

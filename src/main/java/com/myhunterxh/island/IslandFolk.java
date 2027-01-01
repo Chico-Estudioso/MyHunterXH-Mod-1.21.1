@@ -50,6 +50,7 @@ public final class IslandFolk {
     public static @Nullable Integer face(String role) {
         return switch (role) {
             case "naipe" -> Citizen.NAIPE.face();
+            case "contratos" -> Citizen.ESCRIBANO.face();
             case "barquero" -> 0;
             default -> null;
         };
