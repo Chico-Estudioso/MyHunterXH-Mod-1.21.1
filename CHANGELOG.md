@@ -27,6 +27,13 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe las bestias jugando.
 
+## [0.138.0] — 2027-01-01 — Delante del trono (#PRFLOR)
+
+- **Quien te hace renacer la primera vez es Kolumflower,** una flor más alta que una casa, delante del trono del Palacio. Se pelea de verdad y no se le puede ganar. A la tercera te coge.
+- **La segunda, PilarDeath.** Duerme contra un pilar hasta que lo tocas. Le das la ofrenda y después hay que vencerle. Si pierdes, vuelves cuando quieras sin dar otra.
+- **En el Palacio hay una voz.** Sale por el chat cada vez que entras, y firma «???».
+- **El Primero sale más tarde,** cuando se abren las Puertas del Continente Oscuro. Y se presenta.
+
 ## [0.136.0] — 2027-01-01 — Los instructores, que se entiendan (#361)
 
 - **Los 62 Hatsus tienen quien los enseñe.** Ocho instructores ganan una cuarta técnica: Paso Relámpago (Killua), Lanza de Sangre (Leorio), Tormenta de Golpeos (Biscuit), Nova de Escarcha (Hisoka), Campo de Llamas (Razor), Cadena de Rayo (Silva), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging). Pide 60 usos y vínculo 45, lo que más de su rama. La Vena te deja elegir una antes.

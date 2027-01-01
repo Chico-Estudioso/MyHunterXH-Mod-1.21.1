@@ -135,6 +135,12 @@ public final class NenCommand {
                                 .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
                                         java.util.Arrays.stream(com.myhunterxh.giant.GiantKind.values()).map(k -> k.id), b))
                                 .executes(ctx -> giant(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
+                // /hxh palacio <flor|pilar|puertas|primero>  → delante del trono, con lo que haga falta para ese renacer
+                .then(Commands.literal("palacio")
+                        .requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("cual", StringArgumentType.word())
+                                .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(com.myhunterxh.story.palace.PalaceStory.TRIES, b))
+                                .executes(ctx -> palace(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
                 // /hxh renacer  → el renacer sin pasar por el Palacio; /hxh renacer restaurar → deshace el último
                 .then(Commands.literal("renacer")
                         .requires(s -> s.hasPermission(2))
@@ -748,6 +754,22 @@ public final class NenCommand {
         Component why = com.myhunterxh.giant.GiantFight.start(player, kind, player.blockPosition().offset((int) Math.round(ahead.x), 0, (int) Math.round(ahead.z)));
         if (why != null) source.sendFailure(why);
         return why == null ? 1 : 0;
+    }
+
+    /** El Palacio, por el renacer que se pida. Para probar: no se guarda lo que se tuviera de los demás. */
+    private static int palace(CommandSourceStack source, String id) {
+        ServerPlayer player = source.getPlayer();
+        int lives = com.myhunterxh.story.palace.PalaceStory.TRIES.indexOf(id);
+        if (player == null || lives < 0) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "cmd.myhunterxh.palace_none", id));
+            return 0;
+        }
+        if (!NenCapabilityProvider.get(player).isNenUnlocked()) debug(source);
+        if (!com.myhunterxh.story.palace.PalaceStory.stage(player, lives)) {
+            source.sendFailure(Component.translatable("giant.myhunterxh.busy"));
+            return 0;
+        }
+        return 1;
     }
 
     private static int clash(CommandSourceStack source) {

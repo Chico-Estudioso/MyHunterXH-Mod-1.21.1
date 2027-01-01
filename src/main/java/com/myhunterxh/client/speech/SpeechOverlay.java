@@ -125,7 +125,7 @@ public final class SpeechOverlay implements LayeredDraw.Layer {
         return new ItemStack(switch (kind) {
             case TIP -> ModItems.NEN_BOOK.get();
             case NOTE -> Items.WRITABLE_BOOK;
-            case VOICE -> Items.ECHO_SHARD;
+            case VOICE, CHAT -> Items.ECHO_SHARD;
             case NEXT -> Items.COMPASS;
             default -> Items.PAPER;
         });

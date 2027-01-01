@@ -1141,6 +1141,8 @@ La alarma sube 20 por segundo mientras te ven, y 40 a menos de seis bloques: gri
 
 **Enemigos enormes** (`giants`). Kolumflower tiene 1200 de vida y 25 más por nivel; PilarDeath, 1400 y 20 más. Cerrados, un golpe tuyo les quita como mucho un 4 % de la vida; abiertos, un 10 %, y un 16 % si se abren del todo. Quieto se cae en 37 y 55 s, con 13 golpes; jugando bien se ganan en 54 y 70 s. La tabla, en [`DISENO-GIGANTES.md`](docs/DISENO-GIGANTES.md#lo-medido).
 
+**En el Palacio** (`rebirth.first_*`). A la flor del primer renacer no se le baja del 40 %, y cerrada no le entra nada. Se deja pegar 30 s, o 12 golpes si llegan antes y han pasado 10 s. Cada vez que bebe te deja como mucho con la mitad de la vida, y luego con un cuarto, y da 7 s para curarse. Si te pilla en Ren, no te quita nada. PilarDeath pelea con sus números de siempre.
+
 ## 38. Los Hatsus de la aldea
 
 Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#los-seis-de-la-aldea-en-el-juego). Los números, en `race.village`.

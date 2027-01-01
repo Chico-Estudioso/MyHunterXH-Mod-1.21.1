@@ -87,6 +87,7 @@ public final class Rebirth {
         state.setFormerLevel(Math.max(state.formerLevel(), before.getInt("hunterLevel")));
         state.setDormantHatsu("");
         state.forget(InnateState.SEEN_RETURN);
+        state.forget(InnateState.OFFERED);
 
         // La armonía con cada bestia se queda; con cuál se funde se vuelve a elegir.
         FusionState bond = new FusionState();

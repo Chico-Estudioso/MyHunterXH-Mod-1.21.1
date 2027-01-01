@@ -18,6 +18,8 @@ public final class PalacePlan {
     private static final int WALL = 17;
     /** Donde se pelea: centro del suelo despejado. */
     public static final int ARENA_Z = -14;
+    /** Donde duerme quien espera delante del trono: a diez bloques de las gradas. La bóveda deja casi treinta libres encima. */
+    public static final int SLEEPER_Z = -18;
     /** Peldaño en el que está sentado el Primero. */
     public static final int SEAT_Z = -31;
     public static final int SEAT_Y = HALL_FLOOR + 2;

@@ -21,8 +21,8 @@ import java.util.regex.Pattern;
  */
 public record Speaker(String name, int color, String face, Kind kind, boolean phone) {
 
-    /** Cómo se enseña: una persona, una voz sin cuerpo, algo escrito, lo que toca hacer, un consejo o lo que pasa sin que lo diga nadie. */
-    public enum Kind { PERSON, VOICE, NOTE, NEXT, TIP, SCENE }
+    /** Cómo se enseña: una persona, una voz sin cuerpo, algo escrito, lo que toca hacer, un consejo, lo que pasa sin que lo diga nadie o quien solo sale por el chat. */
+    public enum Kind { PERSON, VOICE, NOTE, NEXT, TIP, SCENE, CHAT }
 
     /** Lo que va delante del texto: colores, el nombre entre corchetes y más colores. */
     private static final Pattern NAMED = Pattern.compile("^((?:§.)*)\\[([^\\]]{1,40})\\] ?(?:§.)*");
@@ -30,6 +30,9 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
             0x8A8A96, 0x7C8CFF, 0x6BE07A, 0x63D8E8, 0xFF7070, 0xFF80E0, 0xFFE070, 0xFFFFFF};
 
     private record Known(String face, Kind kind, boolean phone) {}
+
+    /** Cómo firma la voz del Palacio. */
+    public static final String NOBODY = "???";
 
     private static final Map<String, Known> KNOWN = new HashMap<>();
 
@@ -103,6 +106,7 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         for (String alive : new String[] {"Superviviente", "Survivor"}) person(alive, Cast.TESTIGO.actor(), false);
         for (String thug : new String[] {"Matón", "Thug"}) person(thug, Cast.MATON.actor(), false);
         for (String voice : new String[] {"Voz", "Voz de la isla", "La grieta", "Sunna", "Sergon"}) KNOWN.put(voice, new Known("", Kind.VOICE, false));
+        KNOWN.put(NOBODY, new Known("", Kind.CHAT, false));
         for (String note : new String[] {"Cuaderno de Rimbanen", "Rimbanen's notebook", "Hoja de Sergon", "Sergon's page", "Recibo", "Receipt", "El papel", "The paper"}) KNOWN.put(note, new Known("", Kind.NOTE, false));
         for (String next : new String[] {"Objetivo", "Goal", "Objective"}) KNOWN.put(next, new Known("", Kind.NEXT, false));
         for (String tip : new String[] {"Consejo", "Tip", "Historia", "Story"}) KNOWN.put(tip, new Known("", Kind.TIP, false));

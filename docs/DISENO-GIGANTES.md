@@ -1,6 +1,6 @@
 # Kolumflower y PilarDeath: cómo se pelea contra ellos
 
-Pedido por el autor el 2026-12-31: **programarlos con los ataques que ya tenían animados**. Aquí está solo la pelea. Dónde salen y qué pintan en la historia espera a las [K1 a K5](DECISIONES.md#1-kolumflower-pilardeath-y-la-voz); hasta entonces se prueban con `/hxh gigante kolumflower` y `/hxh gigante pilardeath`.
+Pedido por el autor el 2026-12-31: **programarlos con los ataques que ya tenían animados**. Aquí está solo la pelea. En la historia son quienes te hacen renacer las dos primeras veces: [la escena](GUION-HISTORIA.md#arco-4--el-palacio). Se prueban sueltos con `/hxh gigante kolumflower` y `/hxh gigante pilardeath`, y en el Palacio, con `/hxh palacio flor` y `/hxh palacio pilar`.
 
 ![Kolumflower y PilarDeath en pleno combate](img/gigantes.jpg)
 
@@ -42,6 +42,10 @@ Siempre en este orden: puntadas, postura, rosca, postura.
 
 Si aciertas, se le abre el pecho. Si no, te pega y te deja **cosido al suelo** segundo y medio. Solo pide posturas que sepas, y nunca dos veces seguidas la misma.
 
+## Delante del trono
+
+La flor pelea igual, pero **no se le puede ganar** y no lo esconde: cerrada no le entra nada, y de un 40 % no baja. Cambia lo que pasa al beber: te deja a media vida, luego a un cuarto, y a la tercera te coge. PilarDeath pelea como siempre, y hay que vencerle. Los dos duermen hasta que llegas, y ahí se quedan si pierdes.
+
 ## Lo medido
 
 Medido en la CI con el equipo de su nivel. Quien juega ve cada aviso y tarda un tercio de segundo en moverse:
@@ -55,7 +59,7 @@ Duran algo menos que [una guarida](../BALANCE.md) y perdonan un poco más. Cero 
 
 ## Para quien programe
 
-Todo en `giant/`. `GiantKind` dice en qué tick pega cada gesto y lo que dura: `GiantTests` lo compara con la animación, así que **si en Blockbench cambia un tiempo, la CI avisa**. `GiantFight` lleva lo común (cerrado, abierto, la mitad, preguntar una postura) y cada uno su clase con sus golpes. Los números, en la sección `giants` de `NenConfig`. Los avisos del suelo son de `CueField`, que vale para cualquier combate.
+Todo en `giant/`. `GiantKind` dice en qué tick pega cada gesto y lo que dura: `GiantTests` lo compara con la animación, así que **si en Blockbench cambia un tiempo, la CI avisa**. `GiantFight` lleva lo común (cerrado, abierto, la mitad, preguntar una postura) y cada uno su clase con sus golpes. Lo del Palacio hereda de ellas: `FlowerEncounter` y `PillarEncounter`, en `story/palace/`. Los números, en la sección `giants` de `NenConfig`. Los avisos del suelo son de `CueField`, que vale para cualquier combate.
 
 `GiantTests` juega cada combate dos veces, con alguien quieto y con alguien que reacciona. Mirar sus líneas `GIGANTE` y las fotos `gigante-*` antes de tocar un número.
 

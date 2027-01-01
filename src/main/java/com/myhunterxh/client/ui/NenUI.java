@@ -383,7 +383,8 @@ public final class NenUI {
                                       float faceX, float faceY, net.minecraft.world.entity.LivingEntity entity, int spare) {
         float tall = (y2 - y1) * 0.88F / Math.max(0.5F, entity.getBbHeight());
         float wide = (x2 - x1) * 0.55F / Math.max(0.4F, entity.getBbWidth());
-        return model(g, x1, y1 - spare, x2, y2 + spare, Math.max(8, (int) Math.min(tall, wide)), faceX, faceY, entity);
+        int least = entity.getBbHeight() > 8 ? 3 : 8; // los gigantes caben enteros
+        return model(g, x1, y1 - spare, x2, y2 + spare, Math.max(least, (int) Math.min(tall, wide)), faceX, faceY, entity);
     }
 
     /** Un trozo de una imagen, ajustado a {@code w × h} y teñido de ese color. Respeta lo transparente. */

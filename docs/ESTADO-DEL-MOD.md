@@ -236,7 +236,8 @@ Inframundo. Doc: `DISENO-GACHA.md`.
     `StoryDialogue` (diálogos por chat), `StoryChoices` (preguntas con respuesta), `StoryPlaces` (lugares y GPS).
   - Arco 2 (`story/underworld/`): `UnderworldChapter` (orden y objetivos), `UnderworldStory` (el hilo, los premios y el
     final) y un `*Encounter` por combate. `Lap` dice qué vuelta es (primera, otra o la de la semilla) y `Retold`, lo que cambia en cada una.
-  - Arco 4 (`story/palace/`): `PalaceStory` (del latido al despertar) y `PrimeroEncounter` (el combate que no se gana).
+  - Arco 4 (`story/palace/`): `PalaceStory` (del latido al despertar, y quién espera en la sala en cada renacer: `Host`), `FlowerEncounter` (Kolumflower, el combate que no se gana),
+    `PillarEncounter` (PilarDeath, el del segundo renacer) y `Voice` (la voz que firma «???» por el chat).
   - **Renacer** (`nen/innate/Rebirth`): parte de un jugador nuevo y le devuelve solo lo de `KEPT`. Guarda antes una copia en
     `<mundo>/myhunterxh_renacer/`.
   - **Habilidad nata** (`nen/innate/`): `Innate` tiene todas las reglas, `InnateBuild` la cuenta de puntos, `InnateState` lo que se

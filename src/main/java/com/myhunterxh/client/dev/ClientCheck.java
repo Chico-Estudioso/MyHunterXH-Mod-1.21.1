@@ -515,6 +515,7 @@ public final class ClientCheck {
         if (does("tramas")) {
             PlotCheck.plan(mc);
             DossierCheck.plan(mc);
+            PalaceCheck.plan(mc);
         }
         if (does("edificios")) SiteCheck.plan(mc);
         if (does("cierre")) closing(mc);
@@ -1376,9 +1377,10 @@ public final class ClientCheck {
             p.setHealth(p.getMaxHealth());
             p.setGameMode(GameType.CREATIVE);
         }));
-        // Quien te habla en la historia: llamando, en 3D, sin cara, una voz, un cuaderno, una acotación y lo que toca.
+        // Quien te habla en la historia: llamando, la voz del Palacio (por el chat), en 3D, sin cara, una voz, un cuaderno, una acotación y lo que toca.
         String[][] said = {{"corredor", "§8[El más desconocido] §fEs el §cCorazón Carmesí§f. El núcleo viste de rojo; su gente, de púrpura. No roban oro: roban §baura§f."},
-                {"primero", "§5[El Primero] §fLadrones, reyes, hormigas. Todos lo usaron para ser más. Tú también. No pasa nada."},
+                {"nadie", "§f[???] Ladrones, reyes, hormigas. Todos lo usaron para ser más. Tú también. No pasa nada."},
+                {"primero", "§f[El Primero] §fRimbanen tenía mala letra. Pero lo contó bien."},
                 {"voz", "§7[Voz de la isla] §fHas tardado."}, {"cuaderno", "§e[Cuaderno de Rimbanen] §rDía 1. Somos ciento cuarenta y nueve. Sergon dice que las Puertas ya estaban abiertas."},
                 {"acotacion", "§8§o(Se apagan las luces. Cuando vuelven, todos los guardias visten de púrpura.)"},
                 {"toca", "§8[Objetivo] §fLlama a Killua Zoldyck para que venga. Pasa su prueba y te enseñará tu primer Hatsu."},

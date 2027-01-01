@@ -15,6 +15,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.neoforged.api.distmarker.Dist;
@@ -63,8 +64,10 @@ public final class ClientSpeech {
         Speaker.Kind[] kinds = Speaker.Kind.values();
         Speaker who = new Speaker(Speaker.nameIn(p.line().getString(), p.name()), p.color(), p.face(), kinds[Math.floorMod(p.kind(), kinds.length)], p.call());
         LOG.add(who, p.line(), p.call(), mc.level.registryAccess());
-        if (!NenConfig.COMMON.storyCalls.get()) {
+        boolean chat = who.kind() == Speaker.Kind.CHAT;
+        if (chat || !NenConfig.COMMON.storyCalls.get()) {
             mc.gui.getChat().addMessage(p.line());
+            if (chat) play(() -> SoundEvents.WARDEN_HEARTBEAT, 1.2F, 0.5F);
             return;
         }
         String words = Speaker.words(p.line().getString());

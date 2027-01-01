@@ -414,7 +414,8 @@ public final class RivalSheets {
     public static RivalSheet read(Player me, LivingEntity foe) {
         if (foe.getType() == ModWorldNpcs.EL_PRIMERO.get()) return beyond("el_primero", foe.getDisplayName(), Verdict.HUYE, List.of());
         INenCapability cap = NenCapabilityProvider.get(me);
-        if (foe instanceof GiantEntity giant) return beyond(cap, giant.kind);
+        // A la del primer renacer no se le puede ganar, se tenga el nivel que se tenga.
+        if (foe instanceof GiantEntity giant) return giant.isRooted() && !cap.innate().isReborn() ? beyond(giant.kind.id, giant.kind.title(), Verdict.HUYE, List.of()) : beyond(cap, giant.kind);
         if (foe instanceof WorldNpcEntity npc) FoeGrowth.meet(npc, me); // se lee como va a pelear
         INenCapability foeCap = NenCapabilityProvider.getOrNull(foe);
         Stats stats = ofEntity(foe);

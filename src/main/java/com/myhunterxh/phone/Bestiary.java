@@ -126,7 +126,7 @@ public final class Bestiary {
             new Entry("porpora_vidente", "Vidente de Pórpora", Category.AMENAZA, NenType.SPECIALIST,
                     "Sabe por dónde vas a atacar. La más fuerte de los guardianes."),
             new Entry("el_primero", "El Primero", Category.AMENAZA, null,
-                    "No tiene tipo de Nen. No cabe en ninguna ficha. El talismán era suyo."),
+                    "No tiene tipo de Nen y no cabe en ninguna ficha. Dice que fue el primero en volver."),
             // ── Bestias alfa de Pórpora ───────────────────────────────────────
             new Entry("alpha_roach", "Cucaracha de Fuego", Category.AMENAZA, NenType.ENHANCER,
                     "Alfa de la Pradera. Embiste en línea recta y escupe brasas. Si arde el suelo, ya has llegado tarde."),
@@ -142,7 +142,7 @@ public final class Bestiary {
                     "Alfa del Altiplano. Si desaparece, mira al suelo y corre."),
             // ── Enemigos enormes ─────────────────────────────────────────────
             new Entry("kolumflower", "Kolumflower", Category.AMENAZA, null,
-                    "Una flor cerrada sobre seis raíces. Cerrada, casi nada le entra. Se abre para beber, y es entonces cuando hay que pegarle."),
+                    "Una flor cerrada sobre seis raíces. El talismán era su cebo. Cerrada, casi nada le entra: se abre para beber, y es entonces cuando hay que pegarle."),
             new Entry("pilardeath", "PilarDeath", Category.AMENAZA, null,
                     "Alguien muy alto, cosido a un pilar. Te enseña una postura: haz la misma y se abre."));
 

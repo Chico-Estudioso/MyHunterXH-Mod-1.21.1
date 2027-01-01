@@ -1,17 +1,17 @@
 # Quienes te hacen renacer: Kolumflower y PilarDeath
 
-Los dos cuerpos están hechos y **salen en su combate** ([`DISENO-GIGANTES.md`](../DISENO-GIGANTES.md)). Falta la escena de la historia, que usará los gestos nuevos. Los encargó el autor el 2026-12-31. Esta página es para quien la programe: cuándo pega cada gesto, dónde va cada cosa y lo que ocupa.
+Los dos cuerpos están hechos y **salen en su combate** ([`DISENO-GIGANTES.md`](../DISENO-GIGANTES.md)). Y desde #PRFLOR, **en la escena de la historia**, delante del trono, con los gestos nuevos. Los encargó el autor el 2026-12-31. Esta página es para quien la programe: cuándo pega cada gesto, dónde va cada cosa y lo que ocupa.
 
 | | Modelo | Enemigo entero | Dónde sale | Lo que falta |
 |---|---|---|---|---|
-| **[Kolumflower](#kolumflower)** | 100 %, sin jugar 🔀 | 70 % | Sala del trono del Palacio, en Pórpora | La escena, frases, sonidos y botín. Las K1 a K3 de [`DECISIONES.md`](../DECISIONES.md#1-kolumflower-pilardeath-y-la-voz) |
-| **[PilarDeath](#pilardeath)** | 100 %, sin jugar 🔀 | 65 % | Lo decide el autor (K4) | Lo mismo, y **el gesto con el que te hace renacer**: depende de la historia y no se ha inventado |
+| **[Kolumflower](#kolumflower)** | 100 %, sin jugar 🔀 | 90 % | Delante del trono del Palacio, en Pórpora, en el primer renacer | Sonidos propios |
+| **[PilarDeath](#pilardeath)** | 100 %, sin jugar 🔀 | 85 % | El mismo sitio, en el segundo | Sonidos propios, y quién es: la [K6](../DECISIONES.md#1-kolumflower-pilardeath-y-la-voz). Te hace renacer con el gesto que ya tenía al caer: corta el hilo |
 
 *El porcentaje del modelo es lo que se hace en Blockbench; el del enemigo cuenta también lo que falta en el juego. Son cuentas a ojo.*
 
 **Los números de esta página ya van al doble**, que es como se verán. Un segundo son 20 tics. En `tipos.json` los dos son `jefe_criatura`, el tipo de los jefes con cuerpo propio (`jefe` es solo para personas).
 
-**Su combate está en `giant/`** (#350) y usa ya estos archivos: duran lo mismo que pide `GiantKind` en todos sus gestos, y pegan en el mismo tic. Lo que ese combate no usa todavía: `sleep`, `wake`, `shrug`, `catch`, `swallow` y `stagger`.
+**Su combate está en `giant/`** (#350) y usa ya estos archivos: duran lo mismo que pide `GiantKind` en todos sus gestos, y pegan en el mismo tic. Los seis nuevos los usa la escena del Palacio: `sleep` y `wake`, `shrug` cuando no le entra nada, `stagger` al atragantarse, y `catch` y `swallow` al cogerte.
 
 ## Kolumflower
 
@@ -49,9 +49,7 @@ El hueso `hold` son **los pies** de quien lleva cogido. Está vacío: solo sirve
 
 El hueso `heart` es el centro de la flor abierta, para poner ahí un objeto. En `stagger` está a unos 6 bloques de alto y 4,6 por delante.
 
-✅ **Resuelto (K1, 2027-01-01):** va delante del trono, en el suelo de la sala, así que la mano te coge a tu altura. Lo de abajo era el problema.
-
-⚠️ **El trono está en alto.** El brazo te coge al nivel de sus raíces, a 5,75 bloques por delante, y el trono de la sala va sobre cinco escalones. Quien esté abajo, en el suelo de la sala, queda más lejos y más bajo que la mano: hay que acercarlo a `hold` durante el aviso, o bajar a Kolumflower del trono para pelear.
+Va delante del trono (K1), en el suelo de la sala, así que la mano te coge a tu altura. Estés donde estés, te arrastra hasta `hold` durante el aviso. Los puntos de la tabla están en `GiantEntity` (`CAUGHT` y `SWALLOWED`), uno cada cuatro tics.
 
 ### Lo que ocupa
 
@@ -95,7 +93,7 @@ En reposo le brillan la cara y el pecho, así que apagado también se nota.
 
 ### Lo que ocupa
 
-17,3 bloques de alto y una base de 4,8 por 4,8. Con los brazos abiertos llega a **20,3 de punta a punta** (`cast`) y a 9,2 por delante (`cast` y `attack`). Su sala necesita, como poco, 18 de alto y 22 de ancho.
+17,3 bloques de alto y una base de 4,8 por 4,8. Con los brazos abiertos llega a **20,3 de punta a punta** (`cast`) y a 9,2 por delante (`cast` y `attack`). Su sala necesita, como poco, 18 de alto y 22 de ancho. La del trono los da: las paredes miden 17, pero la bóveda sube en el centro hasta casi 30.
 
 El hueso `core` es lo que guarda en el pecho. En `stagger` está a unos 8,5 bloques de alto y 4 por delante.
 

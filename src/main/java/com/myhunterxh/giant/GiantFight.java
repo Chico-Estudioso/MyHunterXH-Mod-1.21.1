@@ -90,7 +90,7 @@ public abstract class GiantFight extends StoryEncounter {
     private final List<Later> later = new ArrayList<>();
     private final double tough;
     @Nullable private GiantEntity giant;
-    private int next = FIRST, turn;
+    private int next = FIRST, turn, curtain = -1;
     private boolean late, beaten, fallen;
     // Abierto o cerrado.
     private Guard guard = Guard.SHUT;
@@ -109,6 +109,13 @@ public abstract class GiantFight extends StoryEncounter {
         this.middle = Vec3.atBottomCenterOf(center);
         this.random = level.getRandom();
         this.tough = cfg().giantHealth[kind.ordinal()].get() + cfg().giantHealthLevel[kind.ordinal()].get() * NenCapabilityProvider.get(p).getHunterLevel();
+    }
+
+    /** Contra uno que ya estaba en su sitio, dormido: no sale del suelo, y al acabar se vuelve a dormir. Lo despierta {@link #wake}. */
+    protected GiantFight(ServerPlayer p, GiantEntity asleep) {
+        this(p, asleep.kind, BlockPos.containing(asleep.position()));
+        giant = asleep;
+        next = Integer.MAX_VALUE;
     }
 
     protected static NenConfig cfg() { return NenConfig.COMMON; }
@@ -151,16 +158,8 @@ public abstract class GiantFight extends StoryEncounter {
     /** De qué está hecho lo que sale del suelo. */
     protected abstract ParticleOptions dust();
 
-    // ── Empezar y acabar ──────────────────────────────────────────────────────
-
-    @Override protected boolean takesCompany() { return false; } // lo que pide se lo pide a una sola persona
-    @Override protected double radius() { return REACH + 5; }
-    @Override protected int fleeSeconds() { return 5; }
-
-    @Override
-    protected void begin(ServerPlayer p) {
-        giant = GiantEntity.rise(level, kind, middle, p);
-        if (giant != null) adopt(giant);
+    /** Lo que se dice al empezar. */
+    protected void greet(ServerPlayer p) {
         barName(kind.title());
         Expedition.title(p, kind.title().copy().withColor(0xFFB35C), Component.translatable(kind.key() + ".tag"));
         p.sendSystemMessage(Component.translatable(kind.key() + ".goal"));
@@ -169,10 +168,33 @@ public abstract class GiantFight extends StoryEncounter {
         level.sendParticles(dust(), middle.x, middle.y + 0.3, middle.z, 200, 2.6, 0.4, 2.6, 0.2);
     }
 
-    /** Vencido, se vuelve a dormir; si no, se hunde sin más. */
+    /** ¿Ruge a media vida? */
+    protected boolean roars() { return true; }
+
+    /** La parte de su vida que no hay manera de quitarle. */
+    protected double least() { return 0; }
+
+    /** Ya está vencido: los ticks que pasan hasta darlo por ganado. */
+    protected int curtain(ServerPlayer p) { return 0; }
+
+    // ── Empezar y acabar ──────────────────────────────────────────────────────
+
+    @Override protected boolean takesCompany() { return false; } // lo que pide se lo pide a una sola persona
+    @Override protected double radius() { return REACH + 5; }
+    @Override protected int fleeSeconds() { return 5; }
+
+    @Override
+    protected void begin(ServerPlayer p) {
+        if (giant == null) giant = GiantEntity.rise(level, kind, middle, p);
+        if (giant != null) adopt(giant);
+        greet(p);
+    }
+
+    /** Vencido, se vuelve a dormir; si no, se hunde sin más. El que ya estaba ahí, ahí se queda. */
     @Override
     protected void collect(Mob ally) {
         if (ally != giant) super.collect(ally);
+        else if (giant.isRooted()) giant.rest();
         else if (beaten) giant.sleep();
         else giant.flee();
     }
@@ -206,13 +228,17 @@ public abstract class GiantFight extends StoryEncounter {
             p.sendSystemMessage(Component.translatable("giant.myhunterxh.lost", kind.title()));
             return;
         }
-        wounds(p);
+        giant.keep();
+        if (curtain < 0) wounds(p);
         if (beaten || !giant.isAlive()) {
             beaten = true;
-            win(p);
+            if (curtain < 0) {
+                clear(p);
+                curtain = ticks() + curtain(p);
+            }
+            if (ticks() >= curtain) win(p);
             return;
         }
-        giant.keep();
         INenCapability cap = NenCapabilityProvider.get(p);
         if (cap.getRenCooldownTicks() > EASE) cap.setRenCooldownTicks(EASE);
         pull = Vec3.ZERO;
@@ -224,7 +250,7 @@ public abstract class GiantFight extends StoryEncounter {
         judge(p, cap);
         if (guard != Guard.SHUT && ticks() >= shutAt) shut();
         if (ticks() < next) return;
-        if (!late && giant.getHealth() <= GiantEntity.HEALTH / 2) roar(p);
+        if (!late && roars() && giant.getHealth() <= GiantEntity.HEALTH / 2) roar(p);
         else move(p, turn++, late);
     }
 
@@ -250,7 +276,7 @@ public abstract class GiantFight extends StoryEncounter {
         return (float) Math.clamp(amount * guard.share() * GiantEntity.HEALTH / tough, 0, Math.max(0, giant.getHealth() - floor()));
     }
 
-    private float floor() { return Math.max(BEATEN, from - (float) guard.most() * GiantEntity.HEALTH); }
+    private float floor() { return Math.max(Math.max(BEATEN, (float) least() * GiantEntity.HEALTH), from - (float) guard.most() * GiantEntity.HEALTH); }
 
     private void wounds(ServerPlayer p) {
         if (giant.getHealth() <= BEATEN + 0.01F) {
@@ -260,6 +286,7 @@ public abstract class GiantFight extends StoryEncounter {
         if (struck) {
             struck = false;
             sound(guard == Guard.SHUT ? kind == GiantKind.KOLUMFLOWER ? "block.wood.hit" : "block.stone.hit" : "entity.player.attack.crit", 1.4F, guard == Guard.SHUT ? 0.5F : 0.8F);
+            if (guard == Guard.SHUT) giant.shrug();
             if (guard == Guard.SHUT && !told) {
                 told = true;
                 p.displayClientMessage(Component.translatable(kind.key() + ".shut"), true);
@@ -288,11 +315,21 @@ public abstract class GiantFight extends StoryEncounter {
         from = Math.max(from, giant.getHealth());
     }
 
-    @Override protected float progress() { return giant == null ? 1 : giant.getHealth() / GiantEntity.HEALTH; }
+    @Override protected float progress() { return giant == null ? 1 : beaten ? 0 : giant.getHealth() / GiantEntity.HEALTH; }
 
     protected final float life() { return progress(); }
 
     // ── Herramientas ──────────────────────────────────────────────────────────
+
+    /** Despierta al que estaba dormido y empieza a contar para su primer gesto. */
+    protected final void wake(ServerPlayer p) { rest(giant.wake(p)); }
+
+    /** Que no caiga nada de lo que estaba por caer, ni siga pidiendo nada. */
+    protected final void clear(ServerPlayer p) {
+        later.clear();
+        field.clear(p);
+        asked = null;
+    }
 
     /** Hace el gesto. Devuelve los ticks que faltan para su golpe. */
     protected final int act(Gesture gesture) { return giant.act(gesture); }

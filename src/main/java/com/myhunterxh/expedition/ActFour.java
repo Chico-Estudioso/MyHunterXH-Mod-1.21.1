@@ -311,7 +311,7 @@ public final class ActFour {
 
     private static boolean canReturn(ServerPlayer p) {
         INenCapability cap = NenCapabilityProvider.get(p);
-        return isAwaited(cap) && knowsName(cap) && p.isAlive() && PalaceStory.isBeforeFirst(p);
+        return isAwaited(cap) && knowsName(cap) && p.isAlive() && PalaceStory.isBeforeHost(p);
     }
 
     private static void offer(ServerPlayer p) {

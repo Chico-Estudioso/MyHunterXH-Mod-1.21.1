@@ -17,15 +17,16 @@ public enum GiantKind {
 
     /** Una flor cerrada sobre seis raíces. Se abre para beber, y es entonces cuando se le puede hacer daño. */
     KOLUMFLOWER("kolumflower", 5, 9, 11, BossBarColor.RED,
-            new Act(Gesture.ATTACK, 26, 48), new Act(Gesture.CAST, 34, 58), new Act(Gesture.DRINK, 46, 66), new Act(Gesture.BURST, 16, 52), new Act(Gesture.SLEEP, 0, 64)),
+            new Act(Gesture.ATTACK, 26, 48), new Act(Gesture.CAST, 34, 58), new Act(Gesture.DRINK, 46, 66), new Act(Gesture.BURST, 16, 52), new Act(Gesture.SLEEP, 0, 64),
+            new Act(Gesture.WAKE, 0, 50), new Act(Gesture.SHRUG, 0, 10), new Act(Gesture.STAGGER, 10, 60), new Act(Gesture.CATCH, 24, 44), new Act(Gesture.SWALLOW, 32, 64)),
     /** Alguien muy alto, cosido con vendas a un pilar. Antes de pedirte una postura la hace él. */
     PILARDEATH("pilardeath", 5, 16, 18, BossBarColor.WHITE,
-            new Act(Gesture.ATTACK, 24, 48), new Act(Gesture.CAST, 30, 54), new Act(Gesture.BURST, 18, 56), new Act(Gesture.SLEEP, 0, 88),
+            new Act(Gesture.ATTACK, 24, 48), new Act(Gesture.CAST, 30, 54), new Act(Gesture.BURST, 18, 56), new Act(Gesture.SLEEP, 28, 88), new Act(Gesture.WAKE, 52, 60),
             new Act(Gesture.ASK_TEN, 48, 62), new Act(Gesture.ASK_REN, 48, 62), new Act(Gesture.ASK_ZETSU, 48, 62), new Act(Gesture.ASK_KEN, 48, 62), new Act(Gesture.ASK_RYU, 48, 62));
 
     /** Lo que sabe hacer un cuerpo, y cómo se llama en su animación. */
     public enum Gesture {
-        ATTACK("attack"), CAST("cast"), DRINK("drink"), BURST("phase2"), SLEEP("death"),
+        ATTACK("attack"), CAST("cast"), DRINK("drink"), BURST("phase2"), SLEEP("death"), WAKE("wake"), SHRUG("shrug"), STAGGER("stagger"), CATCH("catch"), SWALLOW("swallow"),
         ASK_TEN("ask_ten"), ASK_REN("ask_ren"), ASK_ZETSU("ask_zetsu"), ASK_KEN("ask_ken"), ASK_RYU("ask_ryu");
 
         public final String clip;
@@ -34,7 +35,7 @@ public enum GiantKind {
     }
 
     /**
-     * @param hit    en qué tick de la animación cae el golpe; en {@link Gesture#BURST}, en cuál se queda abierto
+     * @param hit    en qué tick de la animación cae el golpe; en {@link Gesture#BURST} y {@link Gesture#STAGGER}, en cuál se queda abierto; en {@link Gesture#SLEEP}, en cuál corta el hilo
      * @param length lo que dura entera
      */
     public record Act(Gesture gesture, int hit, int length) {}

@@ -11,6 +11,7 @@ import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.ExpeditionSyncPacket;
+import com.myhunterxh.story.Speaker;
 import com.myhunterxh.story.StoryChoices;
 import com.myhunterxh.story.StoryDialogue;
 import com.myhunterxh.story.StoryEncounters;
@@ -27,7 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * La historia del tercer acto que no es de las mafias: el aviso de Netero, lo que el Primero dice en el Palacio, los cinco Alientos y el
+ * La historia del tercer acto que no es de las mafias: el aviso de Netero, las Puertas que abre la voz, lo que el Primero dice en el Palacio, los cinco Alientos y el
  * tercer renacer. Todo se guarda antes de hablar.
  */
 public final class ActThree {
@@ -36,6 +37,8 @@ public final class ActThree {
 
     private static String netero(String line) { return "§6[Netero] §f" + line; }
     private static String first(String line) { return "§f[El Primero] " + line; }
+    /** La del Palacio, que no se sabe de quién es. */
+    private static String voice(String line) { return "§f[" + Speaker.NOBODY + "] " + line; }
     private static String scene(String line) { return "§8§o(" + line + ")"; }
     private static String goal(String line) { return "§8[Objetivo] §f" + line; }
 
@@ -49,8 +52,8 @@ public final class ActThree {
             state.see(ExpeditionState.SEEN_VOW);
             StoryDialogue.play(p, List.of(
                     "§8§o(Buscas lo que te enseñaron. Está ahí, como una palabra en la punta de la lengua. No sale.)",
-                    first("Has vuelto a dejarlo todo. Esta vez hazlo bien: §ofuera de aquí nadie te enseñó nada§r§f."),
-                    first("Hasta que respires de otra manera, tu Nen solo reconocerá lo que hayas inventado tú. Eso es un voto. Y los votos se pagan bien."),
+                    voice("Has vuelto a dejarlo todo. Esta vez hazlo bien: §ofuera de aquí nadie te enseñó nada§r§f."),
+                    voice("Hasta que respires de otra manera, tu Nen solo reconocerá lo que hayas inventado tú. Eso es un voto. Y los votos se pagan bien."),
                     goal("Tu §evoto§f: solo tu habilidad nata, las técnicas base y §etres Hatsus del Creador§f. Pegan más fuerte mientras dure."),
                     goal("El §eCreador§f ya está abierto (H → Árbol). Se cumple al comer el §afruto§f de la semilla.")));
             return;
@@ -65,10 +68,10 @@ public final class ActThree {
         p.playNotifySound(SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 1.5F, 0.5F);
         StoryDialogue.play(p, List.of(
                 netero("Siéntate. Esta vez no tengo prisa por mandarte a ningún sitio."),
-                netero("Las mafias, las cartas, incluso ese del Palacio... Todo eso era de aquí. La verdadera amenaza aún estaba por llegar, y viene de fuera."),
+                netero("Las mafias, las cartas, incluso lo que duerme en el Palacio... Todo eso ya estaba aquí. La verdadera amenaza aún estaba por llegar, y viene de fuera."),
                 netero("Hace cincuenta años salió una expedición al §6Continente Oscuro§f. Eran ciento cuarenta y nueve. Volvieron tres, y uno traía una semilla en el puño."),
                 netero("En el puerto bajo hay alguien que la quiere. Llega antes."),
-                goal("Tráele al Primero los §ecinco Alientos§f de las Calamidades y podrás §erenacer por tercera vez§f. Todo lo demás es el camino."),
+                goal("Lleva al Palacio los §ecinco Alientos§f de las Calamidades y podrás §erenacer por tercera vez§f. Todo lo demás es el camino."),
                 goal("Llama al §cMás Desconocido§f: las mafias buscan una §asemilla§f, y sin su fruto no se respira allí.")));
     }
 
@@ -87,7 +90,7 @@ public final class ActThree {
 
     // ── El Palacio ────────────────────────────────────────────────────────────
 
-    /** ¿Lo espera el Primero por el Continente, y no por una ofrenda? */
+    /** ¿Se le espera en el Palacio por el Continente, y no por una ofrenda? */
     public static boolean isAwaited(INenCapability cap) {
         return ActFour.isAwaited(cap) || Districts.isActThree(cap) && !cap.innate().mustChoose() && Bosses.allDefeated(cap)
                 && (Districts.needsBreaths(cap) || !cap.expedition().isOpen());
@@ -98,23 +101,37 @@ public final class ActThree {
         if (ActFour.isAwaited(cap) && cap.expedition().isOpen()) return ActFour.pulse(cap);
         List<String> lines = new ArrayList<>();
         lines.add(scene("El latido otra vez. Pero hoy no viene del Palacio: viene del mar, y el Palacio le contesta."));
-        lines.add(goal("El Primero te espera en el §bPalacio§f."
-                + (cap.expedition().hasLungs() ? "" : " Cómete antes el §afruto§f del árbol: sin él no te abrirá nada.")));
+        lines.add(goal("Ve al §bPalacio§f." + (cap.expedition().hasLungs() ? "" : " Cómete antes el §afruto§f del árbol: sin él no se te abrirá nada.")));
         return lines;
     }
 
-    /** Dentro de la sala. True si el Primero lo espera por esto. */
+    /** Dentro de la sala. True si se le espera por esto. */
     public static boolean hall(ServerPlayer p, INenCapability cap) {
         if (!isAwaited(cap)) return false;
         ExpeditionState state = cap.expedition();
         if (state.isOpen() && ActFour.hall(p, cap)) return true;
         boolean ready = !state.isOpen() ? state.hasLungs() : state.breaths() >= Districts.BREATHS;
         int scene = !state.isOpen() ? ExpeditionState.SEEN_GATE : ExpeditionState.SEEN_FAREWELL;
+        if (state.isOpen() && !state.hasSeen(ExpeditionState.SEEN_FIRST)) {
+            meet(p, cap, ready);
+            return true;
+        }
         // Si no trae lo que hace falta, se lo dice una vez; y si lo trae, no hace falta ni hablarle.
         if (ready ? state.isOpen() && state.hasSeen(scene) : state.isOpen() || state.hasSeen(scene)) return true;
         state.see(scene);
         talk(p);
         return true;
+    }
+
+    /** La primera vez que se ve al Primero: hasta que se abren las Puertas, en la sala no había nadie como él. */
+    private static void meet(ServerPlayer p, INenCapability cap, boolean ready) {
+        cap.expedition().see(ExpeditionState.SEEN_FIRST);
+        cap.discoverBestiary("el_primero");
+        NenCapabilityProvider.sync(p);
+        StoryDialogue.play(p, List.of(
+                scene("En los escalones hay alguien sentado. No en el trono."),
+                first("Soy el primero que volvió de allí. Llámame así, si hace falta llamarme algo."),
+                first("Las Puertas ya están abiertas, entonces. No las he abierto yo. " + (ready ? "Y ya has vuelto." : "Trae lo que te han pedido y hablamos."))));
     }
 
     /** Hablarle al Primero. False si no tiene nada que decir de esto (entonces, la ofrenda). */
@@ -127,7 +144,7 @@ public final class ActThree {
         if (!state.isOpen()) {
             if (state.hasLungs()) openGates(p, cap);
             else StoryDialogue.play(p, List.of(
-                    first("Respiras como todos. Así no llegas ni a tocar la puerta."),
+                    voice("Respiras como todos. Así no llegas ni a tocar la puerta."),
                     goal("Cómete el §afruto§f del árbol de la semilla y vuelve.")));
             return true;
         }
@@ -152,14 +169,15 @@ public final class ActThree {
         give(p, ModItems.CONTINENT_MAP.get());
         ExpeditionSyncPacket.send(p);
         List<String> lines = new ArrayList<>(List.of(
-                first("No. Hoy no vienes a perder nada."),
-                first("El mar se ha retirado. Lo oyes, ¿verdad? Eso que respira al otro lado no soy yo. Yo solo soy el primero que volvió."),
-                scene("Te da un mapa. Casi todo está en blanco.")));
+                scene("La sala está vacía. Ni flor ni pilar. Solo las marcas que dejaron en el suelo."),
+                voice("No. Hoy no vienes a perder nada."),
+                voice("El mar se ha retirado. ¿Lo oyes? Al otro lado respira algo."),
+                scene("En el suelo, donde estaba el pilar, hay un mapa. Casi todo está en blanco.")));
         if (Districts.needsBreaths(cap)) {
-            lines.add(first("Cinco cosas matan ahí fuera. Tráeme el aliento de las cinco. Entonces hablaremos de empezar otra vez."));
+            lines.add(voice("Cinco cosas matan ahí fuera. Tráeme el aliento de las cinco. Entonces hablaremos de empezar otra vez."));
             lines.add(goal("Cruza el mar hasta las §6Puertas del Confín§f. Con los §ecinco Alientos§f renacerás por tercera vez."));
         } else {
-            lines.add(first("Ve cuando quieras. Las puertas ya saben quién eres."));
+            lines.add(voice("Ve cuando quieras. Las puertas ya saben quién eres."));
             lines.add(goal("Cruza el mar hasta las §6Puertas del Confín§f."));
         }
         StoryDialogue.play(p, lines, pl -> {
@@ -173,7 +191,7 @@ public final class ActThree {
     private static boolean canReturn(ServerPlayer p) {
         INenCapability cap = NenCapabilityProvider.get(p);
         return Districts.needsBreaths(cap) && !cap.innate().mustChoose() && cap.expedition().breaths() >= Districts.BREATHS
-                && Bosses.allDefeated(cap) && p.isAlive() && PalaceStory.isBeforeFirst(p);
+                && Bosses.allDefeated(cap) && p.isAlive() && PalaceStory.isBeforeHost(p);
     }
 
     private static void ask(ServerPlayer p) {
@@ -240,11 +258,11 @@ public final class ActThree {
         }
         if (Districts.needsBreaths(cap)) {
             if (have < Districts.BREATHS) {
-                lines.add(goal("Alientos: §e" + have + "/" + Districts.BREATHS + "§f. Con los cinco, el Primero te dejará renacer por tercera vez."));
+                lines.add(goal("Alientos: §e" + have + "/" + Districts.BREATHS + "§f. Con los cinco podrás renacer por tercera vez."));
             } else {
                 state.see(ExpeditionState.SEEN_BREATHS);
                 lines.add(scene("Los cinco Alientos laten a la vez. Al mismo ritmo que tú."));
-                lines.add(goal("Tienes los §ecinco Alientos§f. Vuelve al §bPalacio§f: el Primero te espera para §erenacer por tercera vez§f."));
+                lines.add(goal("Tienes los §ecinco Alientos§f. Vuelve al §bPalacio§f: allí te esperan para §erenacer por tercera vez§f."));
             }
         }
         ExpeditionSyncPacket.send(p);

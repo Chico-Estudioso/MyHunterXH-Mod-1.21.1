@@ -14,6 +14,8 @@ public final class InnateState {
 
     /** Escenas del Palacio que ya ha visto. */
     public static final int SEEN_PULSE = 1, SEEN_GUARDIANS = 2, SEEN_DOOR = 4, SEEN_EMPTY = 8, SEEN_RETURN = 16;
+    /** Ya ha dado la ofrenda de este renacer: si pierde el combate que va después, no se le pide otra. */
+    public static final int OFFERED = 32;
 
     private InnateBuild build;
     private int rebirths;

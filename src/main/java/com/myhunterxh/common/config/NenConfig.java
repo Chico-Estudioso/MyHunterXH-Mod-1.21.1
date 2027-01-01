@@ -2218,11 +2218,11 @@ public final class NenConfig {
         b.pop();
 
         b.comment("Arco 4: el Palacio, el renacer y las habilidades natas.").push("rebirth");
-        firstPatienceSeconds = b.comment("Segundos que el Primero se queda sentado dejandose pegar.")
+        firstPatienceSeconds = b.comment("Segundos que la flor del Palacio se queda cerrada dejandose pegar.")
                 .defineInRange("first_patience_seconds", 30, 1, 600);
-        firstPatienceHits = b.comment("Golpes con los que se levanta antes.")
+        firstPatienceHits = b.comment("Golpes con los que empieza antes a pelear.")
                 .defineInRange("first_patience_hits", 12, 1, 1000);
-        firstRestSeconds = b.comment("Segundos que te deja para curarte despues de cada golpe.")
+        firstRestSeconds = b.comment("Segundos que te deja para curarte despues de beber.")
                 .defineInRange("first_rest_seconds", 7, 0, 600);
         rebirthXp = b.comment("Multiplicador de la XP de Cazador hasta volver al nivel que tenias.")
                 .defineInRange("xp_until_former_level", 2.0, 1.0, 100.0);

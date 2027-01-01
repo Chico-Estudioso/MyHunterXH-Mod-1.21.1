@@ -1,8 +1,10 @@
 package com.myhunterxh.client.screen;
 
 import com.myhunterxh.client.ui.NenUI;
+import com.myhunterxh.expedition.Districts;
 import com.myhunterxh.nen.HunterAttribute;
 import com.myhunterxh.network.RebornPacket;
+import com.myhunterxh.story.Speaker;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -13,7 +15,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 
 /**
- * Cero: la ficha se abre sola y el hexágono se encoge, vértice a vértice, mientras habla el Primero. Después, negro, un
+ * Cero: la ficha se abre sola y el hexágono se encoge, vértice a vértice, mientras habla la voz del Palacio o el Primero. Después, negro, un
  * latido y la voz de Netero. Al acabar (o al saltarla) se elige la habilidad nata. Todo está ya guardado cuando se abre.
  */
 public class ZeroScreen extends NenScreen {
@@ -23,7 +25,7 @@ public class ZeroScreen extends NenScreen {
     private static final int GOLD = 0xFFFFD23C;
     private static final int TEXT = 0xFFE4E4EE;
     private static final int DIM = 0xFF9A9AAC;
-    /** Lo que dice el Primero cada vez que se renace. La primera la hace él; las demás se las piden. */
+    /** Lo que se oye cada vez que se renace. Las dos primeras, a la voz; las demás, al Primero. */
     private static final String[][] FIRST = {
             {"No voy a matarte. Sería desperdiciarte.",
                     "Aprendiste bien, pero aprendiste lo de otros. Los tipos, los rangos, las estrellas... Reglas de una era que se acaba esta noche.",
@@ -53,6 +55,7 @@ public class ZeroScreen extends NenScreen {
 
     private final RebornPacket lost;
     private final String[] words;
+    private final Component who;
     private final long openedAt;
     private int heartbeats;
     private boolean done;
@@ -64,6 +67,7 @@ public class ZeroScreen extends NenScreen {
         super(Component.translatable("screen.myhunterxh.zero.title"));
         this.lost = lost;
         this.words = FIRST[Mth.clamp(lost.rebirths() - 1, 0, FIRST.length - 1)];
+        this.who = lost.rebirths() <= Districts.ACT_THREE ? Component.literal(Speaker.NOBODY) : Component.translatable("entity.myhunterxh.el_primero");
         this.openedAt = Util.getMillis() - from;
     }
 
@@ -143,7 +147,7 @@ public class ZeroScreen extends NenScreen {
         g.fill(l + 10, t + 164, l + W - 10, t + 165, 0xFF46425C);
         int line = now >= SPEAK_3 ? 2 : now >= SPEAK_2 ? 1 : 0;
         int since = now - (line == 2 ? SPEAK_3 : line == 1 ? SPEAK_2 : SPEAK_1);
-        g.drawString(this.font, Component.translatable("entity.myhunterxh.el_primero"), l + 12, t + 170, 0xFFFFFFFF, false);
+        g.drawString(this.font, who, l + 12, t + 170, 0xFFFFFFFF, false);
         speech(g, words[line], since, l + 12, t + 182, W - 24, false, TEXT);
     }
 

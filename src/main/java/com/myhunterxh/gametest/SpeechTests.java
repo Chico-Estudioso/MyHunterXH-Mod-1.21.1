@@ -76,7 +76,7 @@ public final class SpeechTests {
             try (var in = new InputStreamReader(SpeechTests.class.getResourceAsStream("/assets/myhunterxh/lang/" + lang + ".json"), StandardCharsets.UTF_8)) {
                 JsonObject texts = JsonParser.parseReader(in).getAsJsonObject();
                 for (Map.Entry<String, JsonElement> e : texts.entrySet()) {
-                    if (!e.getKey().startsWith("tutorial.") && !e.getKey().startsWith("expedition.") && !e.getKey().startsWith("plot.") && !e.getKey().startsWith("lost.") && !e.getKey().startsWith("heist.") && !e.getKey().startsWith("tomb.") && !e.getKey().startsWith("clinic.")) continue;
+                    if (!e.getKey().startsWith("tutorial.") && !e.getKey().startsWith("expedition.") && !e.getKey().startsWith("plot.") && !e.getKey().startsWith("lost.") && !e.getKey().startsWith("heist.") && !e.getKey().startsWith("tomb.") && !e.getKey().startsWith("clinic.") && !e.getKey().startsWith("palace.")) continue;
                     Matcher m = NAME.matcher(e.getValue().getAsString());
                     if (m.lookingAt()) found.add(m.group(1));
                 }
@@ -104,6 +104,7 @@ public final class SpeechTests {
         if (!Speaker.words(NETERO + "Hola, §ctú§f.").equals("Hola, §ctú§f.")) helper.fail("Se pierde parte de la frase: " + Speaker.words(NETERO + "Hola, §ctú§f."));
         if (Speaker.of("§8§o(Se levanta.)").kind() != Speaker.Kind.SCENE || !Speaker.words("§8§o(Se levanta.)").equals("(Se levanta.)")) helper.fail("La acotación no se reconoce");
         if (Speaker.of("§8[Objetivo] §rVe a [algún sitio].").kind() != Speaker.Kind.NEXT) helper.fail("Lo que toca no se reconoce");
+        if (Speaker.of("§f[???] Has tardado.").kind() != Speaker.Kind.CHAT) helper.fail("La voz del Palacio no va por el chat");
         if (Speech.readingTicks("Ya.") < 30 || Speech.readingTicks("a".repeat(150)) <= Speech.readingTicks("a".repeat(60))) helper.fail("Las frases largas no tardan más en leerse");
         helper.succeed();
     }

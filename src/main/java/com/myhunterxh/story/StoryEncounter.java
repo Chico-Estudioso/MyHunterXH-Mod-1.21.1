@@ -125,9 +125,12 @@ public abstract class StoryEncounter {
     // ── Herramientas para los capítulos ─────────────────────────────────────────
 
     /** Dice unas líneas y después sigue, salvo que el combate haya terminado mientras tanto. */
-    protected final void scene(ServerPlayer p, List<String> lines, Runnable then) {
-        for (ServerPlayer guest : company()) StoryDialogue.play(guest, lines);
-        StoryDialogue.play(p, lines, pl -> { if (!over) then.run(); });
+    protected final void scene(ServerPlayer p, List<String> lines, Runnable then) { speak(p, lines.stream().<Component>map(Component::literal).toList(), then); }
+
+    /** Lo mismo con textos que están en los dos idiomas. */
+    protected final void speak(ServerPlayer p, List<Component> lines, Runnable then) {
+        for (ServerPlayer guest : company()) StoryDialogue.speak(guest, lines, null);
+        StoryDialogue.speak(p, lines, pl -> { if (!over) then.run(); });
     }
 
     /** Quien lo empezó y quienes le acompañan. */

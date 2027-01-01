@@ -1,5 +1,6 @@
 package com.myhunterxh.prestige;
 
+import com.myhunterxh.expedition.Districts;
 import com.myhunterxh.hunt.Grade;
 import com.myhunterxh.hunt.PreyBook;
 import com.myhunterxh.items.HuntGrade;
@@ -20,7 +21,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Volver a renacer. La primera vez lo hace el Primero sin preguntar; de la segunda a la quinta se le pide, y a cambio quiere una
+ * Volver a renacer. La primera vez nadie pregunta; de la segunda a la quinta hace falta una ofrenda o lo que se traiga de fuera. La ofrenda es una
  * pieza de caza de una especie que no se le haya enseñado nunca. La letra que pide sube cada vez ({@link PrestigeState#asked}).
  */
 public final class Offering {
@@ -30,8 +31,11 @@ public final class Offering {
 
     private Offering() {}
 
-    /** ¿Espera algo de este jugador? No antes de que lo haga renacer él, ni después de la quinta. */
+    /** ¿Se le pide una ofrenda? No antes del primer renacer, ni después del quinto. */
     public static boolean isWaiting(INenCapability cap) { return PrestigeState.asked(cap.innate()) != null; }
+
+    /** La del segundo renacer no es para el Primero: se le da a quien duerme en el pilar, y después hay que vencerle. */
+    public static boolean isForPillar(INenCapability cap) { return cap.innate().rebirths() < Districts.ACT_THREE; }
 
     public static boolean hasRank(INenCapability cap) { return cap.getHunterRank().ordinal() >= rank(cap).ordinal(); }
 
@@ -63,15 +67,15 @@ public final class Offering {
         if (isWaiting(NenCapabilityProvider.get(p))) PacketDistributor.sendToPlayer(p, new OpenOfferingPacket());
     }
 
-    /** Entrega esa pieza y renace. */
+    /** Entrega esa pieza. Qué pasa entonces lo dice el Palacio. */
     public static void give(ServerPlayer p, String id) {
         INenCapability cap = NenCapabilityProvider.get(p);
-        if (id.isEmpty() || !p.isAlive() || !isWaiting(cap) || !hasRank(cap) || !PalaceStory.isBeforeFirst(p)) return;
+        if (id.isEmpty() || !p.isAlive() || !isWaiting(cap) || !hasRank(cap) || !PalaceStory.isBeforeHost(p)) return;
         ItemStack given = choices(p).stream().filter(s -> idOf(s).equals(id)).findFirst().orElse(ItemStack.EMPTY);
         if (given.isEmpty()) return;
         String prey = HuntPartItem.preyOf(given);
         if (Pouch.spend(p, s -> idOf(s).equals(id), 1) > 0) return;
         cap.prestige().offer(prey);
-        PalaceStory.fall(p, "");
+        PalaceStory.offered(p);
     }
 }

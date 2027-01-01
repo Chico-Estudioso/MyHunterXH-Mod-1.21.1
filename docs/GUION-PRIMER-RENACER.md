@@ -4,7 +4,7 @@
 empezó así, y se vea lo que queda por delante.
 
 ⚠️ **Cambia de enemigo** (2026-12-31): quien te hace renacer la primera vez es **Kolumflower**, y no el Primero. El autor ha dado por buenas las L1 a L6, así que el giro sigue en pie: el talismán es un cebo, y ya habías perdido una vez. Lo que hay que reescribir es **quién habla**, porque una flor no
-habla. Se hará con las K1 a K5 de [`DECISIONES.md`](DECISIONES.md#1-kolumflower-pilardeath-y-la-voz); hasta entonces, donde aquí pone «el Primero» es la versión de antes.
+habla. Está en el juego desde #PRFLOR, con [la voz y la flor](GUION-HISTORIA.md#arco-4--el-palacio): donde aquí pone «el Primero» es la versión de antes.
 
 ## El giro, en tres frases
 
