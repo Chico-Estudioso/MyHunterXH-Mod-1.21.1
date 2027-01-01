@@ -420,6 +420,21 @@ Trabajo `cliente (pantallas)`. Se hacen solas: `python art_templates/hatsus/nube
 
 **Lo que una foto no dice:** si patinan, si el salto despega a tiempo y si se nota el corte cuando acaba un golpe y echa a correr. Eso es cosa de jugar: T540.
 
+## Los doce de la serie
+
+Trabajo `cliente (bestias)`. Se hacen solas: `python art_templates/hatsus/nube.py <rama> bestias serie-`.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `serie-delante`, `serie-detras` | Los doce enteros, apoyados en el suelo y cada uno de su tamaño. Ninguno lleva un cuadro morado ni una raya sin pintar en el brazo | ⬜ |
+| `serie-pega`, `serie-lanza` | Todos con el brazo delante, y con las dos manos delante | ⬜ |
+| `serie-anda`, `-2` | De lado a lado, a tres tics una de otra: el pie que está en el suelo no se ha movido | ⬜ |
+| `serie-sin-3d` | El cuerpo de siempre, y Silva con su skin nueva | ⬜ |
+| `gui-serie-retratos` | Se les ve la cara a los doce, también a los niños, y no se corta la cabeza de Morel | ⬜ |
+| `gui-serie-enteros` | Los doce caben en su recuadro, y los niños son más bajos | ⬜ |
+
+**Lo que una foto no dice:** cómo se siente una lección o un duelo con ellos. Eso es cosa de jugar: T560.
+
 ## Lo que ha salido mal
 
 Una línea por cosa: nombre de la foto, qué se ve y qué debería verse.
