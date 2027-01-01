@@ -62,6 +62,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **¿Cuánto brillan los objetos en la mano?** | Por un fallo del taller, lo que brilla en los dieciséis primeros lo hace al máximo, hasta de noche: la llave, el Cuchillo de Nen, el agua de la Copa… Yo bajaría las piedras y el agua, y dejaría al máximo las pantallas. Mientras, se quedan como están |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
 | **Las nueve bestias** | Están en el juego y nadie las ha jugado. Al probarlas, decir si se pueden elegir ya al renacer. Hasta entonces, no |
+| **Tres frases de los caníbales** | «Tan'nin» parece una errata de «Tanin» (他人, los demás). La de «Kono sekai wa machigatte iru» no traía traducción y he puesto «El mundo está equivocado.». Y la de los números, creo que en la serie es «Sen hiku nana wa?». El japonés está como lo escribiste. [Las quince](GUION-ORIGEN.md#lo-que-dicen-los-caníbales-) |
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
 
