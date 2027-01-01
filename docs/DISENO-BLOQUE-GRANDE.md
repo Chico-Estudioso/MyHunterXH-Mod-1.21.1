@@ -57,7 +57,7 @@ Hoy los jefes y los expedientes leen lo que haces. Los enemigos corrientes, no: 
 
 ## 2 · Veinticuatro Hatsus
 
-🟦 Todos aceptados. **Montados en #NUEVO**, a la espera de sus instructores: cómo quedaron, cómo se para cada uno y qué le falta, en [`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md).
+🟦 Todos aceptados. **Montados en #366**, a la espera de sus instructores: cómo quedaron, cómo se para cada uno y qué le falta, en [`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md).
 
 ![Los veintitrés y los tres que antes eran habilidades natas](img/hatsus-nuevos.jpg)
 

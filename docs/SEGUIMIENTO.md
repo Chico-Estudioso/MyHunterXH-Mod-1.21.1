@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| **Recién hecho** | [Veintiséis Hatsus nuevos](HATSUS-NUEVOS.md), a falta de quien los enseñe, y [renacer de otra manera](DISENO-RENACER.md): recordar un Hatsu o abrirse a un tipo vecino (#NUEVO). Antes, [lo que dicen los caníbales](GUION-ORIGEN.md#lo-que-dicen-los-caníbales-): quince frases del autor y los dos primeros con cara (#366). Antes, [Rivales que piensan](DISENO-RIVALES.md): se fijan en lo que haces, también los jefes, y a los jefes se llega progresando (#366). Antes, [Kolumflower delante del trono, PilarDeath y la voz del Palacio](GUION-HISTORIA.md#arco-4--el-palacio): los dos primeros renaceres (#366). Antes, [los doce de la serie](blockbench/GENTE.md#los-doce-de-la-serie), el Corazón Carmesí, los Guardianes y la máquina de la Caldera tienen cuerpo, sin enganchar (#363). Antes, [¿De dónde vengo?](GUION-ORIGEN.md#en-el-juego), la misión que lleva a la aldea de Cruelo, y [la forma de tu raza](DISENO-FORMAS.md) (#364). Antes, [las seis alfas](blockbench/ALFAS.md#cómo-están-enganchadas) pelean con su cuerpo en la caza (#362). Antes, la [colección de bestias y su vínculo](DISENO-FORMA-HIBRIDA.md) (#341). Antes, [Los instructores](archivados/DISENO-INSTRUCTORES.md): qué enseña cada uno, cuánto te falta y una cuarta técnica para ocho, después de quitar los tropiezos del primer día (#361). Antes, [La misma cuenta](archivados/GUION-LA-MISMA-CUENTA.md), la trama de Médico, y una consulta al día (#360). Con ella están las seis. Antes, [Siempre llega antes](archivados/GUION-SIEMPRE-LLEGA-ANTES.md), la trama de Cazador de Tesoros, y una tumba al día (#359). Antes, [El nombre](archivados/GUION-EL-NOMBRE.md), la trama de Forajido, y un golpe al día (#358). Antes, [La voz](archivados/GUION-LA-VOZ.md), la trama de Buscador, y las llamadas de la gente que se pierde (#356). Antes, [La fase que quitaron](archivados/GUION-LA-FASE-QUE-QUITARON.md), la trama de Cazador, con sus siete expedientes, y «¿Qué me falta?» en la Tarjeta (#353). Antes, **[los cuerpos de Kolumflower y PilarDeath](blockbench/RENACER.md), acabados** (#352): su combate ya sale con ellos, y sus gestos nuevos esperan a la escena de la historia. Y [las piernas en el aire y los golpes con Shu](blockbench/LEEME.md#las-piernas-en-el-aire-nen_air) (#351), que el código todavía no usa. Antes, [El cartel en blanco](archivados/GUION-CARTEL-EN-BLANCO.md), la trama de Cazarrecompensas, entera (#350). Antes, [Kolumflower y PilarDeath](DISENO-GIGANTES.md) ya pelean, aún fuera de la historia (#350). Antes, [Las profesiones, y a quien se busca](archivados/DISENO-PROFESIONES.md): cinco grados cada una y los carteles de Cazarrecompensas (#350). Antes, **[Las ocho Calamidades](blockbench/CALAMIDADES.md) salen en su combate** (#347): Hellbell, Brion, Zobae, Pap y Ai, como en la serie; Tizne, Nana y Caribdis, nuestras. Antes, [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](archivados/DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](archivados/DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](archivados/DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](archivados/DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](archivados/DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](archivados/DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](archivados/DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](archivados/DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](archivados/DISENO-ACOMPANANTE.md) y [un mundo que se mueve](archivados/DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](archivados/DISENO-GRUPO.md) y los [elementos que se combinan](archivados/DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](archivados/DISENO-CHOQUE.md) (#323) |
+| **Recién hecho** | [Veintiséis Hatsus nuevos](HATSUS-NUEVOS.md), a falta de quien los enseñe, y [renacer de otra manera](DISENO-RENACER.md): recordar un Hatsu o abrirse a un tipo vecino (#366). Antes, [lo que dicen los caníbales](GUION-ORIGEN.md#lo-que-dicen-los-caníbales-): quince frases del autor y los dos primeros con cara (#366). Antes, [Rivales que piensan](DISENO-RIVALES.md): se fijan en lo que haces, también los jefes, y a los jefes se llega progresando (#366). Antes, [Kolumflower delante del trono, PilarDeath y la voz del Palacio](GUION-HISTORIA.md#arco-4--el-palacio): los dos primeros renaceres (#366). Antes, [los doce de la serie](blockbench/GENTE.md#los-doce-de-la-serie) salen en el juego con su cuerpo (#367). Antes, el Corazón Carmesí, los Guardianes y la máquina de la Caldera tienen cuerpo, sin enganchar (#363). Antes, [¿De dónde vengo?](GUION-ORIGEN.md#en-el-juego), la misión que lleva a la aldea de Cruelo, y [la forma de tu raza](DISENO-FORMAS.md) (#364). Antes, [las seis alfas](blockbench/ALFAS.md#cómo-están-enganchadas) pelean con su cuerpo en la caza (#362). Antes, la [colección de bestias y su vínculo](DISENO-FORMA-HIBRIDA.md) (#341). Antes, [Los instructores](archivados/DISENO-INSTRUCTORES.md): qué enseña cada uno, cuánto te falta y una cuarta técnica para ocho, después de quitar los tropiezos del primer día (#361). Antes, [La misma cuenta](archivados/GUION-LA-MISMA-CUENTA.md), la trama de Médico, y una consulta al día (#360). Con ella están las seis. Antes, [Siempre llega antes](archivados/GUION-SIEMPRE-LLEGA-ANTES.md), la trama de Cazador de Tesoros, y una tumba al día (#359). Antes, [El nombre](archivados/GUION-EL-NOMBRE.md), la trama de Forajido, y un golpe al día (#358). Antes, [La voz](archivados/GUION-LA-VOZ.md), la trama de Buscador, y las llamadas de la gente que se pierde (#356). Antes, [La fase que quitaron](archivados/GUION-LA-FASE-QUE-QUITARON.md), la trama de Cazador, con sus siete expedientes, y «¿Qué me falta?» en la Tarjeta (#353). Antes, **[los cuerpos de Kolumflower y PilarDeath](blockbench/RENACER.md), acabados** (#352): su combate ya sale con ellos, y sus gestos nuevos esperan a la escena de la historia. Y [las piernas en el aire y los golpes con Shu](blockbench/LEEME.md#las-piernas-en-el-aire-nen_air) (#351), que el código todavía no usa. Antes, [El cartel en blanco](archivados/GUION-CARTEL-EN-BLANCO.md), la trama de Cazarrecompensas, entera (#350). Antes, [Kolumflower y PilarDeath](DISENO-GIGANTES.md) ya pelean, aún fuera de la historia (#350). Antes, [Las profesiones, y a quien se busca](archivados/DISENO-PROFESIONES.md): cinco grados cada una y los carteles de Cazarrecompensas (#350). Antes, **[Las ocho Calamidades](blockbench/CALAMIDADES.md) salen en su combate** (#347): Hellbell, Brion, Zobae, Pap y Ai, como en la serie; Tizne, Nana y Caribdis, nuestras. Antes, [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](archivados/DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](archivados/DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](archivados/DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](archivados/DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](archivados/DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](archivados/DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](archivados/DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](archivados/DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](archivados/DISENO-ACOMPANANTE.md) y [un mundo que se mueve](archivados/DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](archivados/DISENO-GRUPO.md) y los [elementos que se combinan](archivados/DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](archivados/DISENO-CHOQUE.md) (#323) |
 | **Siguiente** | Por orden del autor (2027-01-01): **[el bloque grande](DISENO-BLOQUE-GRANDE.md)**, con la ficha única, los rivales que piensan, los 24 Hatsus y [el nuevo renacer](DISENO-RENACER.md) ya hechos: ahora, [los instructores](GUION-INSTRUCTORES.md), con su historia, sus encargos y sus misiones, y los nuevos · en Blockbench, por orden del autor (2026-12-31), [los siete jefes](blockbench/JEFES.md): Uvogin, Meruem, Neferpitou, Pouf, Razor, Hisoka e Illumi ya tienen cuerpo (#354); falta engancharlos a sus combates, cuando el autor lo diga. En [los encargos](blockbench/ENCARGOS.md) esperan las seis formas de raza y los seis Hatsus de la aldea. [Las seis alfas](blockbench/ALFAS.md) ya tienen cuerpo (#357) y pelean con él en su caza (#362) |
 | **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · [los tres últimos renaceres](GUION-LOS-TRES-ULTIMOS.md), con [las tres familias](PROPUESTA-FAMILIAS.md) dentro: es la siguiente fase del mod · las fases 8 a 11, después de tu origen. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · conectar la transformación al vínculo cuando se retome |
 | **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Lo primero, los nombres y la historia de los cinco enemigos nuevos (DF4) · **[los personajes que esperan nombre o skin](PERSONAJES-PENDIENTES.md)**, que va rellenando él · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar la colección y el vínculo** (TB1–TB3) · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296, T300–T494, T500–T558 y T570–T600 |
@@ -106,8 +106,8 @@ Pedido por el autor antes del arco 4.
 | P1 | Palacio | 🔀 | #299 |
 | P2 | Combate contra el Primero | 🔀 | #299 |
 | P3 | Reinicio del personaje | 🔀 | #299 |
-| P4 | Creador de habilidad nata | ❌ Ahora se [recuerda o se abre](DISENO-RENACER.md) | #299, quitado en #NUEVO |
-| P5 | Primeras habilidades natas | ❌ Repartidas | #299, quitado en #NUEVO |
+| P4 | Creador de habilidad nata | ❌ Ahora se [recuerda o se abre](DISENO-RENACER.md) | #299, quitado en #366 |
+| P5 | Primeras habilidades natas | ❌ Repartidas | #299, quitado en #366 |
 | P6 | Prestigio y límite de equipo | 🔀 | #299 |
 
 ### Bloque 5 — Jefes y cartas
@@ -240,7 +240,7 @@ Diseño en [`DISENO-RAZAS-Y-PRESTIGIO.md`](archivados/DISENO-RAZAS-Y-PRESTIGIO.m
 |---|---|---|---|
 | R1 | Cambiar de raza al renacer | ⛔ Falta Blockbench | |
 | R2 | Más variedad en cada prestigio: El espejo | 🔀 | #311 |
-| R3 | Cuatro habilidades natas más | ❌ Repartidas | #311, quitado en #NUEVO |
+| R3 | Cuatro habilidades natas más | ❌ Repartidas | #311, quitado en #366 |
 
 ### Bloque 15 — Que todo lo que se vende sirva
 
@@ -587,7 +587,7 @@ Lo que pidió el autor el 2027-01-01, pasado al Nen: [`DISENO-BLOQUE-GRANDE.md`]
 |---|---|---|---|
 | BG-0 | La ficha única de cada técnica | 🔀 | #366 |
 | BG-1 | [Rivales que piensan](DISENO-RIVALES.md), también los jefes de mafia, los instructores y los siete grandes | 🔀 | #366 |
-| BG-2 | [Veinticuatro Hatsus](HATSUS-NUEVOS.md) y sus tutores, también en las Calderas | 🔨 Los Hatsus, 🔀; los tutores, después | #NUEVO |
+| BG-2 | [Veinticuatro Hatsus](HATSUS-NUEVOS.md) y sus tutores, también en las Calderas | 🔨 Los Hatsus, 🔀; los tutores, después | #366 |
 | BG-3 | Clones, armas y Letras de Nen | 🎨 | |
 | BG-4 | Emperor Time, los linajes y las otras cinco razas | 🎨 Faltan la BG3, la BG4 y los guiones | |
 | BG-5 | Tu vida de Cazador | 🎨 | |
@@ -609,8 +609,8 @@ Pedido por el autor (2027-01-01): las habilidades natas no convencen. Diseño: [
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
-| RE-1 | Recordar un Hatsu o abrirse a un tipo vecino, en cada renacer | 🔀 | #NUEVO |
-| RE-2 | Señor del elemento, Pulso perfecto e Hilo de vida, [como Hatsus que se aprenden](HATSUS-NUEVOS.md) | 🔀 Sin instructor todavía | #NUEVO |
+| RE-1 | Recordar un Hatsu o abrirse a un tipo vecino, en cada renacer | 🔀 | #366 |
+| RE-2 | Señor del elemento, Pulso perfecto e Hilo de vida, [como Hatsus que se aprenden](HATSUS-NUEVOS.md) | 🔀 Sin instructor todavía | #366 |
 | RE-3 | [La historia de los instructores](GUION-INSTRUCTORES.md): quién es cada cual, cómo se cruzan y cómo se les conoce. Confirmada | ⬜ | |
 | RE-4 | Siempre hay una misión: al acabar el Examen se sabe a quién ver y cómo, y todo lo que se pueda hacer sale en la lista | ⬜ | |
 
@@ -624,7 +624,7 @@ Pedido por el autor (2027-01-01): las habilidades natas no convencen. Diseño: [
 | E3b | Las ocho [Calamidades](blockbench/CALAMIDADES.md) | 🔀 #347. Las ocho, en su combate. Sin jugar |
 | E4 | Modelos de los [Guardianes](blockbench/GENTE.md): hechos los seis cuerpos, sin enganchar | 🔨 |
 | E5 | Modelos de los 7 jefes: cuerpos hechos, sin enganchar | 🔨 |
-| E6 | [Los doce de la serie](blockbench/GENTE.md#los-doce-de-la-serie): hechos los cuerpos y con el visto bueno del autor, sin enganchar | 🔨 #363 |
+| E6 | [Los doce de la serie](blockbench/GENTE.md#los-doce-de-la-serie): hechos los cuerpos (#363) y enganchados (#367), con el visto bueno del autor. Sin jugar | 🔀 |
 | E9 | [La máquina que vigila la Caldera apagada](blockbench/CALDERA.md): hecho el cuerpo, sin enganchar | 🔨 |
 | E7 | Los 16 objetos que abren una interfaz o se empuñan, en 3D en la mano ([receta](blockbench/RECETA-OBJETOS.md)) | 🔀 #337, en `main` |
 | U1 | Estilo común de pantallas (`NenScreen`, `PickScreen`) | 🔀 #302 |
@@ -700,7 +700,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T43 | El Palacio | #299 | 🔀 | Tras vencer a Meruem, o con `/hxh isla palacio`. ¿Impresiona al llegar? ¿Se arrodillan los Guardianes? |
 | T44 | El Primero | #299 | — | Ya no sale en el primer renacer: ahora, la T495 |
 | T45 | Renacer | #299 | 🔀 | Compara antes y después con la tabla del guion. `/hxh renacer restaurar` lo deshace |
-| T46 | Recordar o abrirse | #NUEVO | 🔀 | Renace, o `/hxh recordar`. ¿Se entiende qué da cada cosa? ¿Cuesta elegir? |
+| T46 | Recordar o abrirse | #366 | 🔀 | Renace, o `/hxh recordar`. ¿Se entiende qué da cada cosa? ¿Cuesta elegir? |
 | T48 | Volver a subir | #299 | 🔀 | ¿Se hace pesado hasta el nivel de antes? |
 | T49 | Objetos que piden rango | #299 | 🔀 | Recién renacido, con un talismán o una Esencia de Nen |
 | T50 | Creador de Hatsus nuevo | #300 | 🔀 | ¿Se entiende sin explicaciones? ¿Cabe con tu escala de GUI? ¿Se ve bien tu personaje? |
@@ -1208,6 +1208,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T556 | Llevar a alguien | #364 | 🔀 | Con otra persona, en el lobo y en la orca |
 | T557 | Volver en el aire | #364 | 🔀 | Que te peguen volando: bajas despacio, sin hacerte daño |
 | T558 | Armazón y Rampage | #364 | 🔀 | `/hxh raza forma armazon` y `rampage`. Solo cómo pelean: el cuerpo es prestado |
+| T560 | Los doce de la serie, con su cuerpo | #367 | 🔀 | `/summon myhunterxh:gon` y los demás. ¿Se reconoce a cada uno de lejos? ¿Patinan al andar? ¿Killua tiene aún demasiado pelo? Una lección y un duelo con uno, y una llamada: ¿se les ve bien la cara? |
 | T570 | La carta de Illumi, demasiado pronto | #366 | 🔀 | Fabrícala con ★1 y mírala en el Libro: el botón dice qué falta, y la carta no se gasta |
 | T571 | Te cortan la carga | #366 | 🔀 | En supervivencia, como las cinco que siguen. Carga delante de un Matón a nivel 62, o de un Mercenario. ¿Se ve venir con tiempo? **¿Molesta o da juego?** |
 | T572 | Contestan con la suya | #366 | 🔀 | `/hxh costumbre choca` mirando a un Cazador de Élite. ¿Se entiende que puedes soltar y chocar? |
@@ -1221,30 +1222,30 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T580 | El veterano y el tirador | #366 | 🔀 | `/summon myhunterxh:veterano_mafia` y `tirador_nen`. ¿Se distinguen de los de siempre? |
 | T581 | La curva nueva | #366 | 🔀 | Juega normal en cada estrella. ¿Medio difícil, o cansa? ¿Sigues sintiéndote fuerte con la calle? |
 | T582 | Lo que dicen los caníbales | #366 | 🔀 | `/hxh aldea gente canibal`. Quédate cerca y háblales varias veces. ¿Da tiempo a leerlas? ¿Hablan mucho o poco? |
-| T583 | Lo que duerme | #NUEVO | 🔀 | Recuerda un Hatsu Avanzado siendo ★0. En la barra sale apagado. ¿Avisa al despertar, con ★2? |
-| T584 | Un tipo abierto | #NUEVO | 🔀 | Ábrete a un vecino y mira el coste de sus Hatsus en la barra. ¿Se nota para qué sirve? |
-| T585 | Los de los nodos | #NUEVO | 🔀 | `/hxh hatsu learn node_fist`, y luego `sixty_four`. Con el Gyo encendido. ¿Se ven los puntos? ¿Se aciertan peleando? |
-| T586 | Ocho nodos | #NUEVO | 🔀 | `eight_nodes`. ¿Compensan siete? ¿Da respeto el octavo, o sabe a poco para tres días sin Nen? |
-| T587 | Los demás de golpes | #NUEVO | 🔀 | `whirl_kick`, `ember_fists`, `aura_whirl`, `aura_scalpel` y `mole`. ¿Cuál no usarías nunca? |
-| T588 | Telaraña y Espinas | #NUEVO | 🔀 | `aura_web` y `bone_thorns`, de pie, cargando y agachado. ¿Recuerdas cómo sale cada cosa? |
-| T589 | Oro de araña y Maqueta | #NUEVO | 🔀 | `spider_gold` y `scale_model`. Agáchate para elegir. ¿Sale donde esperas? ¿Dura bastante? |
-| T590 | Campo de niebla | #NUEVO | 🔀 | `mist_field`, mejor con otra persona. **¿Molesta que también ciegue a los tuyos?** |
-| T591 | Mar abierto | #NUEVO | 🔀 | `open_sea`, en un llano y junto a una aldea. ¿Va fluido? ¿Queda todo seco al acabar? |
-| T592 | Ramas y Polvo de hierro | #NUEVO | 🔀 | `branches` e `iron_dust`. ¿Se notan distintos? |
-| T593 | Tinta viva | #NUEVO | 🔀 | `living_ink`. Agáchate y dibuja algo. ¿Hace gracia verlo pelear? |
-| T594 | Papel y Espejismos | #NUEVO | 🔀 | `paper_folding` y `mirages`. Manda un objeto a otra persona |
-| T595 | La flauta | #NUEVO | 🔀 | `three_beast_flute`, quieto y luego andando. ¿Se entiende por qué pegan menos? |
-| T596 | Dos en uno | #NUEVO | 🔀 | `two_in_one` en una vaca y en una araña. ¿Se entiende cómo salir? |
-| T597 | Ritual de sangre | #NUEVO | 🔀 | `blood_rite`, con una espada en la mano. ¿Da miedo usarlo? |
-| T598 | Cinco corazones | #NUEVO | 🔀 | `five_hearts`, contra alguien con Nen de nivel 20 o más. **¿Es demasiado levantarse al morir?** |
-| T599 | Los tres que eran natas | #NUEVO | 🔀 | `element_lord`, `perfect_pulse` y `life_thread`. ¿Se ve el latido? ¿Se nota el elemento prestado? |
-| T600 | El arma con voluntad | #NUEVO | 🔀 | `/give @s myhunterxh:willful_blade`. ¿Dan ganas de ganártela? |
+| T583 | Lo que duerme | #366 | 🔀 | Recuerda un Hatsu Avanzado siendo ★0. En la barra sale apagado. ¿Avisa al despertar, con ★2? |
+| T584 | Un tipo abierto | #366 | 🔀 | Ábrete a un vecino y mira el coste de sus Hatsus en la barra. ¿Se nota para qué sirve? |
+| T585 | Los de los nodos | #366 | 🔀 | `/hxh hatsu learn node_fist`, y luego `sixty_four`. Con el Gyo encendido. ¿Se ven los puntos? ¿Se aciertan peleando? |
+| T586 | Ocho nodos | #366 | 🔀 | `eight_nodes`. ¿Compensan siete? ¿Da respeto el octavo, o sabe a poco para tres días sin Nen? |
+| T587 | Los demás de golpes | #366 | 🔀 | `whirl_kick`, `ember_fists`, `aura_whirl`, `aura_scalpel` y `mole`. ¿Cuál no usarías nunca? |
+| T588 | Telaraña y Espinas | #366 | 🔀 | `aura_web` y `bone_thorns`, de pie, cargando y agachado. ¿Recuerdas cómo sale cada cosa? |
+| T589 | Oro de araña y Maqueta | #366 | 🔀 | `spider_gold` y `scale_model`. Agáchate para elegir. ¿Sale donde esperas? ¿Dura bastante? |
+| T590 | Campo de niebla | #366 | 🔀 | `mist_field`, mejor con otra persona. **¿Molesta que también ciegue a los tuyos?** |
+| T591 | Mar abierto | #366 | 🔀 | `open_sea`, en un llano y junto a una aldea. ¿Va fluido? ¿Queda todo seco al acabar? |
+| T592 | Ramas y Polvo de hierro | #366 | 🔀 | `branches` e `iron_dust`. ¿Se notan distintos? |
+| T593 | Tinta viva | #366 | 🔀 | `living_ink`. Agáchate y dibuja algo. ¿Hace gracia verlo pelear? |
+| T594 | Papel y Espejismos | #366 | 🔀 | `paper_folding` y `mirages`. Manda un objeto a otra persona |
+| T595 | La flauta | #366 | 🔀 | `three_beast_flute`, quieto y luego andando. ¿Se entiende por qué pegan menos? |
+| T596 | Dos en uno | #366 | 🔀 | `two_in_one` en una vaca y en una araña. ¿Se entiende cómo salir? |
+| T597 | Ritual de sangre | #366 | 🔀 | `blood_rite`, con una espada en la mano. ¿Da miedo usarlo? |
+| T598 | Cinco corazones | #366 | 🔀 | `five_hearts`, contra alguien con Nen de nivel 20 o más. **¿Es demasiado levantarse al morir?** |
+| T599 | Los tres que eran natas | #366 | 🔀 | `element_lord`, `perfect_pulse` y `life_thread`. ¿Se ve el latido? ¿Se nota el elemento prestado? |
+| T600 | El arma con voluntad | #366 | 🔀 | `/give @s myhunterxh:willful_blade`. ¿Dan ganas de ganártela? |
 
 ---
 
 ## Diario
 
-### 2027-01-01 — Veintiséis Hatsus nuevos (#NUEVO)
+### 2027-01-01 — Veintiséis Hatsus nuevos (#366)
 
 - **Pedido por el autor:** los de su mod de Naruto pasados al Nen, y repartir las habilidades natas que se quitaron.
 - **Hecho:** 23 de los 24, con su icono, sus textos, su prueba y sus fotos; el Arma con voluntad, que es un objeto; y tres natas como Hatsus. Lo que hace cada uno y cómo se le para, en [`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md).
@@ -1253,7 +1254,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Apuntado de paso:** la máquina de la Caldera tiene el cuerpo acabado. Una línea de este documento decía que esperaba modelo.
 - **Sin probar en juego:** T585 a T600.
 
-### 2027-01-01 — Recordar o abrirse (#NUEVO)
+### 2027-01-01 — Recordar o abrirse (#366)
 
 - **Pedido por el autor:** las técnicas del renacer no convencían. Eligió él lo nuevo y dónde acaba cada una de las siete.
 - **Hecho:** en cada renacer se elige un Hatsu que ya no se olvida, con su maestría, o un tipo vecino que pasa a costar como el propio. Pantalla nueva, banda en la Tarjeta y las partidas de antes con sus elecciones pendientes.
@@ -1308,6 +1309,14 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Corregido en los documentos:** el techo de la sala no había que subirlo. La bóveda da casi treinta bloques en el centro.
 - **Las frases,** aprobadas por el autor ese mismo día. Solo cambió una: si pierdes contra PilarDeath, la voz se calla.
 - **Sin probar en juego:** T495 a T499.
+### 2027-01-01 — Los doce de la serie, en el juego (#367)
+
+- **Hecho:** los [doce](blockbench/GENTE.md#los-doce-de-la-serie) se dibujan con su cuerpo y a su tamaño en todos los sitios donde salen, también en las pantallas.
+- **No cambia ningún número:** ni vida, ni daño, ni caja de golpes. Con `visuals_3d` apagado, el cuerpo de siempre.
+- **Para reutilizar:** un personaje sencillo nuevo se engancha con una línea en `entity/NpcBody`. Sirve tal cual para los seis Guardianes y los dos rasos.
+- **Silva** lleva su skin nueva también sin 3D. La de antes está guardada en `art_templates/modelos/pieles/originales/`.
+- **Visto en las fotos de la CI:** [los doce en el juego](img/serie-en-el-juego.jpg), quietos, andando, lanzando, en las pantallas y con el 3D apagado. La del puñetazo salía antes de tiempo; se ha retrasado.
+- **Sin probar en juego:** T560.
 
 ### 2027-01-01 — Los doce de la serie, con su cuerpo (#363)
 

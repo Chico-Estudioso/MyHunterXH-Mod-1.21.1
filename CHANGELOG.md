@@ -32,7 +32,7 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
-## [0.147.0] — 2027-01-01 — Veintiséis Hatsus nuevos (#NUEVO)
+## [0.149.0] — 2027-01-01 — Veintiséis Hatsus nuevos (#366)
 
 - **Con el cuerpo:** Patada de remolino, Puños de brasa, Ocho nodos, Puño de nodos, Sesenta y cuatro golpes, Remolino, Bisturí de aura y Topo.
 - **Que construyen y cambian el sitio:** Telaraña, Espinas, Oro de araña, Maqueta, Ramas, Campo de niebla, Mar abierto y Polvo de hierro.
@@ -42,7 +42,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **El Arma con voluntad,** una espada que se come tu aura hasta que te acepta.
 - **Todavía no se consiguen jugando:** les falta quien los enseñe, y su aspecto. Para probarlos: `/hxh hatsu learn <id>`. Qué hace cada uno, en [`HATSUS-NUEVOS.md`](docs/HATSUS-NUEVOS.md).
 
-## [0.146.0] — 2027-01-01 — Recordar o abrirse (#NUEVO)
+## [0.148.0] — 2027-01-01 — Recordar o abrirse (#366)
 
 - **Renacer ya no da una habilidad nata.** Cada vez eliges una de dos cosas, y es para siempre:
   - **Recordar** un Hatsu de la vida que dejas. Vuelve con su maestría y no se te olvida nunca más. Los de Principiante responden al momento; los demás, cuando tengas su estrella.
@@ -52,7 +52,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - Se van las siete habilidades natas, con sus juramentos y su tecla. Cuatro vuelven como Hatsus, y las otras tres, con los linajes.
 - Para probar: `/hxh recordar`.
 
-## [0.145.0] — 2027-01-01 — Lo que dicen los caníbales (#366)
+## [0.147.0] — 2027-01-01 — Lo que dicen los caníbales (#366)
 
 - **Quince frases del autor,** guiños a *Tokyo Ghoul*. Un caníbal suelta una cuando pasas cerca, de vez en cuando, y otra cuando le hablas. Se lee en japonés y, debajo, en tu idioma.
 - **Hay frases de hombre y de mujer,** unas solo al acercarte y otras solo al hablar. No se repiten hasta haber oído las demás, y nadie las dice en mitad de una pelea ni encima de otra conversación.
@@ -60,19 +60,19 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Corregido de paso:** el generador de caras tenía dos lanas con el mismo nombre, y al volver a usarlo le cambiaba la bufanda a Estrada.
 - Para probar: `/hxh aldea gente canibal`.
 
-## [0.144.0] — 2027-01-01 — Los enemigos del mundo, medio difíciles (#366)
+## [0.146.0] — 2027-01-01 — Los enemigos del mundo, medio difíciles (#366)
 
 - **Los enemigos con Nen que salen sueltos crecen el doble de deprisa contigo,** aguantan algo más y pegan algo más. Antes, desde el nivel 5 un encuentro te quitaba alrededor de un 5 % de la vida; ahora, entre el 15 y el 25 % casi hasta renacer. Dan más experiencia. Campamentos, sucesos, tramas, Pórpora y jefes no cambian.
 - **La calle deja sitio.** Matones, Mafiosos y Guardias siguen cayendo de un golpe cuando eres fuerte, y salen menos con cada estrella.
 - **Cinco enemigos nuevos:** uno que despierta el Nen delante de ti, otro con un escudo que hay que rodear o romper, otro que te sigue el rastro hasta que apagas el aura, un veterano de la mafia y un tirador. Sus nombres son provisionales.
 
-## [0.143.0] — 2027-01-01 — A los jefes se llega progresando (#366)
+## [0.145.0] — 2027-01-01 — A los jefes se llega progresando (#366)
 
 - **Las cartas de jefe contestan a quien es Cazador ★3** o ya se ha ganado la isla. Antes, con buen equipo de Minecraft se podía retar a Illumi recién aprobado el Examen, quedarse la llave de Pórpora y saltarse el arco 2. Si es pronto, la carta no se gasta y el Libro dice qué falta.
 - **Cada jefe tiene un nivel del que no baja,** de 39 (Illumi) a 50 (Meruem). Quien llega a su hora no nota nada.
 - **Los nodos no se saltan con lava ni con dinamita:** en ese capítulo, lo que no fuera un golpe tuyo les hacía todo el daño antes de usar el Ojo de Aura.
 
-## [0.142.0] — 2027-01-01 — Rivales que piensan (#366)
+## [0.144.0] — 2027-01-01 — Rivales que piensan (#366)
 
 - **Los rivales se fijan en lo que haces.** Hay seis costumbres: cortarte la carga, contestar con la suya, irse a curar, engañarte, esquivar lo que repites y mandar a otro. Cada uno sabe una o dos; los mejores, tres. Las llevan los enemigos corrientes, los jefes de las mafias, los instructores cuando van en serio y los siete grandes.
 - **No pegan más que antes.** Lo que hacen es en vez de pegar. Siempre tardan un poco y siempre avisan.
@@ -81,21 +81,29 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **A la cabeza duele más** lo que vuela: flechas, tridentes y Hatsus. También a ti.
 - Para probar: `/hxh costumbre <cuál>`.
 
-## [0.141.0] — 2027-01-01 — La ficha de cada Hatsu (#366)
+## [0.143.0] — 2027-01-01 — La ficha de cada Hatsu (#366)
 
 Por dentro: jugando no cambia nada.
 
 - **Una línea por Hatsu** en `hatsu/HatsuSheets`: quién lo enseña, su gesto, su elemento, la herida que deja, con qué choca, si solo te toca a ti y si ya tiene su dibujo. Antes eran siete listas en siete archivos, y de dos de ellas nadie avisaba si te las dejabas. Las listas salen ahora de la ficha.
 - `que-falta.py` y `ficha.py` leen la ficha. Dicen de los 74 Hatsus lo mismo que decían antes.
 
-## [0.140.0] — 2027-01-01 — Delante del trono (#366)
+## [0.142.0] — 2027-01-01 — Delante del trono (#366)
 
 - **Quien te hace renacer la primera vez es Kolumflower,** una flor más alta que una casa, delante del trono del Palacio. Se pelea de verdad y no se le puede ganar. A la tercera te coge.
 - **La segunda, PilarDeath.** Duerme contra un pilar hasta que lo tocas. Le das la ofrenda y después hay que vencerle. Si pierdes, vuelves cuando quieras sin dar otra.
 - **En el Palacio hay una voz.** Sale por el chat cada vez que entras, y firma «???».
 - **El Primero sale más tarde,** cuando se abren las Puertas del Continente Oscuro. Y se presenta.
 
-## [0.139.1] — 2027-01-01 — El Corazón Carmesí, los Guardianes, la máquina de la Caldera y los doce de la serie, con su cuerpo (#363)
+## [0.141.0] — 2027-01-01 — Los doce de la serie, en el juego (#367)
+
+- **Gon, Killua, Kurapika, Leorio, Netero, Biscuit, Silva, Ging, Morel, Shizuku, Kortopi y Pairo salen con su cuerpo,** en el mundo, en sus lecciones, en los duelos y en las pantallas.
+- **Cada uno, de su tamaño:** los niños son más bajos; Silva y Morel, más grandes. Su vida, su daño y su caja de golpes no cambian.
+- **No patinan:** andan al ritmo de lo que avanzan, deprisa o despacio.
+- **En las llamadas se les ve la cara a todos,** también a los niños, y los grandes caben enteros en su recuadro.
+- **Silva estrena skin** también con `visuals_3d` apagado. Los otros once, con él apagado, siguen como siempre.
+
+## [0.140.0] — 2027-01-01 — El Corazón Carmesí, los Guardianes, la máquina de la Caldera y los doce de la serie, con su cuerpo (#363)
 
 **Todavía no se ven en el juego.** Están los siete.
 

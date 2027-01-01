@@ -2,7 +2,7 @@
 
 **Decidido con el autor el 2027-01-01.** Las habilidades natas no convencían, así que se acaban: renacer da otra cosa.
 
-- **Hecho en #NUEVO**, sin probar todavía. Lo que hubo que decidir al construirlo, [al final](#en-el-juego).
+- **Hecho en #366**, sin probar todavía. Lo que hubo que decidir al construirlo, [al final](#en-el-juego).
 - 🟦 **Decidido**: lo ha elegido el autor.
 - 🟨 **Por confirmar**: detalle mío.
 

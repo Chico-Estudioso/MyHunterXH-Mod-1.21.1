@@ -22,6 +22,7 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
@@ -140,6 +141,10 @@ public abstract class AbstractNenNpc extends PathfinderMob implements GeoEntity 
     /** Textura del NPC, resuelta por el modelo GeckoLib compartido. */
     public abstract ResourceLocation getTextureLocation();
 
+    /** Su propio cuerpo, el que va con su skin. Null: el de todos. */
+    @Nullable
+    public final NpcBody body() { return NpcBody.of(getTextureLocation()); }
+
     /**
      * Dispara una animacion puntual de "accion" (gesto o activacion de tecnica) que se reproduce
      * una vez. Usa el sistema nativo de animaciones disparables de GeckoLib sobre el controlador
@@ -154,7 +159,7 @@ public abstract class AbstractNenNpc extends PathfinderMob implements GeoEntity 
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "move", 4, this::moveController));
+        controllers.add(body() == null ? new AnimationController<>(this, "move", 4, this::move) : new StepController(this));
         addActions(controllers);
     }
 
@@ -173,7 +178,7 @@ public abstract class AbstractNenNpc extends PathfinderMob implements GeoEntity 
         controllers.add(action);
     }
 
-    private PlayState moveController(AnimationState<AbstractNenNpc> state) {
+    final PlayState move(AnimationState<AbstractNenNpc> state) {
         Posture posture = getPosture();
         if (posture != Posture.NONE) return state.setAndContinue(posture == Posture.KNEEL ? KNEEL : SIT);
         if (state.isMoving()) {
