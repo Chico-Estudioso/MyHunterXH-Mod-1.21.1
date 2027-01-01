@@ -48,7 +48,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 | Qué | Por qué importa |
 |---|---|
-| **MO3 · Ocho Hatsus que no enseña nadie** | Solo salen como premio de La Vena. Cada instructor enseña tres y en sus pantallas no cabe una más. **Propuesta:** sitio para una cuarta, y uno a cada uno: Paso Relámpago (Killua), Cadena de Rayo (Silva), Nova de Escarcha (Hisoka), Tormenta de Golpeos (Biscuit), Campo de Llamas (Razor), Lanza de Sangre (Leorio), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging) |
+| **MO3 · Ocho Hatsus que no enseña nadie** | Se creía que salían como premio de La Vena, y [no es así](REVISION-INSTRUCTORES.md#5-fallos-confirmados-en-el-código): seis no puede aprenderlos nadie, y dos, casi nadie. Cada instructor enseña tres y en sus pantallas no cabe una más. **Propuesta:** sitio para una cuarta, y uno a cada uno: Paso Relámpago (Killua), Cadena de Rayo (Silva), Nova de Escarcha (Hisoka), Tormenta de Golpeos (Biscuit), Campo de Llamas (Razor), Lanza de Sangre (Leorio), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging) |
 | **«No hay campana a la vista»** | Es lo que se lee al empezar su combate, y encima del altar hay una de treinta bloques. ¿Cambio el texto? Yo diría que sí |
 | **¿Se ve a las Calamidades antes de pelear?** | Hoy no: salen cuando se hunde la tarima. Podrían estar ahí dormidas al llegar. Yo las pondría dormidas |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
@@ -63,6 +63,17 @@ Cubrirse gana a pegar, el Ko gana a cubrirse y pegar gana al Ko. Todo, con cuent
 | | Pregunta | Por defecto |
 |---|---|---|
 | **ME10** | ¿Bien unas 7 u 8 horas de pelea para dominar una técnica? Es una estimación | Sí, y se ajusta al jugarlo |
+
+## 7. Los instructores
+
+El repaso entero, con sus notas, sus fallos y lo que se haría: **[`REVISION-INSTRUCTORES.md`](REVISION-INSTRUCTORES.md)**. Basta leer los puntos 1 y 6.
+
+| | Pregunta | Por defecto |
+|---|---|---|
+| **IN1** | ¿Arreglo lo pequeño? El arranque del Conjurador y del Manipulador, el premio de La Vena, que el Hatsu aprendido se ponga solo en la barra, que Netero siga presentando gente, y los textos | Sí, en un PR |
+| **IN2** | ¿Illumi cobra 2.000 Jenny en vez de 5.000? | Sí |
+| **IN3** | ¿Ver las técnicas antes de elegir instructor, y una misión «Tu próxima técnica»? | Sí, enseñándote antes las pantallas |
+| **IN4** | El Especialista no tiene a nadie en Avanzado, y el Emisor nadie suyo entre Leorio y Greed Island. ¿Quién? | Lo dices tú, que es historia |
 
 ## Cerradas hace poco
 
