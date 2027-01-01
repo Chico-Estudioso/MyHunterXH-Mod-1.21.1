@@ -2,7 +2,6 @@ package com.myhunterxh.race.form;
 
 import com.myhunterxh.boss.BossArena;
 import com.myhunterxh.coliseum.ColiseumTravel;
-import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.dimension.Porpora;
 import com.myhunterxh.dimension.continent.ContinentShape;
 import com.myhunterxh.dimension.continent.Hollow;
@@ -38,7 +37,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;

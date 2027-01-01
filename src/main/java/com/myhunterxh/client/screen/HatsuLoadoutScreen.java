@@ -3,6 +3,7 @@ package com.myhunterxh.client.screen;
 import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.NenKeyMappings;
 import com.myhunterxh.client.race.form.ClientForm;
+import com.myhunterxh.client.race.form.FormBar;
 import com.myhunterxh.client.race.form.FormInput;
 import com.myhunterxh.client.ui.HatsuIcons;
 import com.myhunterxh.client.ui.NenUI;
@@ -307,8 +308,8 @@ public class HatsuLoadoutScreen extends PickScreen {
         if (overEvolution(mouseX, mouseY)) {
             Form form = ClientForm.offered();
             List<FormattedCharSequence> tip = new ArrayList<>(this.font.split(form.label().copy().withStyle(ChatFormatting.BOLD), 200));
-            for (Component line : List.of(form.about(), form.cost().copy().withStyle(ChatFormatting.GRAY),
-                    Component.translatable("form.myhunterxh.button.how", NenKeyMappings.NEN_BEAST.getTranslatedKeyMessage()).withStyle(ChatFormatting.DARK_GRAY))) tip.addAll(this.font.split(line, 200));
+            tip.addAll(FormBar.tip(this.font, form, 200));
+            tip.addAll(this.font.split(Component.translatable("form.myhunterxh.button.how", NenKeyMappings.NEN_BEAST.getTranslatedKeyMessage()).withStyle(ChatFormatting.DARK_GRAY), 200));
             g.renderTooltip(this.font, tip, mouseX, mouseY);
         }
         for (int i = 0; i < SLOTS; i++) {

@@ -7,6 +7,7 @@ import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.race.form.Form;
 import com.myhunterxh.race.form.FormKits;
 import com.myhunterxh.race.form.FormSkill;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -14,7 +15,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FormattedCharSequence;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /** Lo que se ve de la forma en pantalla: lo que falta para transformarse, lo que queda y, en las de pelea, su barra de cuatro casillas. */
@@ -67,6 +70,18 @@ public final class FormBar implements LayeredDraw.Layer {
             g.drawCenteredString(font, Component.translatable("form.myhunterxh." + form.id + ".hint", NenKeyMappings.NEN_BEAST.getTranslatedKeyMessage()), g.guiWidth() / 2, g.guiHeight() - 66,
                     NenUI.withAlpha(0xD8D4E4, alpha));
         }
+    }
+
+    /** Lo que se cuenta de una forma al pasar por encima: qué hace, su pega y, si es de pelear, sus cuatro casillas. */
+    public static List<FormattedCharSequence> tip(Font font, Form form, int width) {
+        List<FormattedCharSequence> out = new ArrayList<>(font.split(form.about(), width));
+        out.addAll(font.split(form.cost().copy().withStyle(ChatFormatting.GRAY), width));
+        int i = 0;
+        for (FormSkill skill : FormKits.skills(form)) {
+            out.addAll(font.split(Component.literal(++i + " · ").append(Component.translatable(skill.key())).withStyle(ChatFormatting.GOLD)
+                    .append(Component.literal(" ")).append(Component.translatable(skill.descKey()).withStyle(ChatFormatting.WHITE)), width));
+        }
+        return out;
     }
 
     private static void bar(GuiGraphics g, Font font, Form form, int color, int clock) {

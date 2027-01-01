@@ -5,6 +5,7 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.client.entity.Puppets;
 import com.myhunterxh.race.form.Form;
 import com.myhunterxh.race.form.Forms;
+import com.myhunterxh.race.form.kit.Armazon;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -25,6 +26,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent;
+import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 
@@ -102,6 +104,10 @@ public final class FormBodies {
         Form form = Forms.worn(event.getCamera().getEntity());
         if (form != null && !form.flies()) event.setDistance(event.getDistance() * BACK);
     }
+
+    /** Encerrado en el Armazón no se anda, y Minecraft acercaría la vista como si llevara una lentitud encima. */
+    @SubscribeEvent
+    public static void onFov(final ComputeFovModifierEvent event) { if (ClientForm.worn() == Form.ARMAZON && ClientForm.held(Armazon.SHUT) > 0) event.setNewFovModifier(1.0F); }
 
     // ── Prestados ─────────────────────────────────────────────────────────────
 

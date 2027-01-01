@@ -2,14 +2,18 @@ package com.myhunterxh.fusion;
 
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
+import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.NenControl;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.FusionFxPacket;
 import com.myhunterxh.particle.GlowParticleOptions;
 import com.myhunterxh.particle.SparkParticleOptions;
 import com.myhunterxh.particle.WaveParticleOptions;
+import com.myhunterxh.race.form.Form;
+import com.myhunterxh.race.form.Forms;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
@@ -17,7 +21,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -171,9 +177,9 @@ public abstract class Brawl {
         for (LivingEntity e : near(at, radius)) hurt(e, base);
     }
 
-    /** Lo empuja con esa velocidad. A un jefe no lo mueve nadie. */
+    /** Lo empuja con esa velocidad. A un jefe no lo mueve nadie, y a un Armazón tampoco. */
     public void push(LivingEntity e, Vec3 velocity) {
-        if (Ailment.isBoss(e)) return;
+        if (Ailment.isBoss(e) || Forms.worn(e) == Form.ARMAZON) return;
         e.setDeltaMovement(velocity);
         e.hurtMarked = true;
     }
@@ -183,6 +189,53 @@ public abstract class Brawl {
         Vec3 d = e.position().subtract(from).multiply(1, 0, 1);
         d = d.lengthSqr() < 1.0E-4 ? Vec3.directionFromRotation(0, p.getYRot()) : d.normalize();
         push(e, new Vec3(d.x * strength, up, d.z * strength));
+    }
+
+    /** ¿Se le puede coger en vilo? Ni jefes, ni instructores, ni otros jugadores, ni nada más ancho que quien lo coge. */
+    public static boolean isLight(LivingEntity e) {
+        return e instanceof Mob && !(e instanceof NenMentor) && !Ailment.isBoss(e) && e.getBbWidth() <= 1.4F && e.getBbHeight() <= 2.6F && !e.isPassenger() && !e.isVehicle();
+    }
+
+    /** Lo sujeta delante sin dejarle hacer nada, un tick más. {@code t} empieza en 1. */
+    public void clutch(Entity e, int t) {
+        Vec3 at = p.getEyePosition().add(p.getLookAngle().scale(1.9 + e.getBbWidth() / 2)).add(0, -e.getBbHeight() / 2, 0);
+        if (e instanceof LivingEntity alive) {
+            if (t % 8 == 1) NenControl.stun(alive, 12);
+            e.teleportTo(at.x, at.y, at.z);
+        } else {
+            e.setPos(at.x, at.y, at.z);
+        }
+        e.setDeltaMovement(Vec3.ZERO);
+        e.hurtMarked = true;
+        e.resetFallDistance();
+        if (t % 3 == 0) line(p.getEyePosition().add(0, -0.4, 0), at.add(0, e.getBbHeight() / 2, 0), 0.2F);
+    }
+
+    /** Lo lanza: le duele al estrellarse, y también a quien pille por el camino. */
+    public void hurl(Entity e, Vec3 v, double base) {
+        e.setDeltaMovement(v);
+        e.hurtMarked = true;
+        sound("entity.player.attack.knockback", 1.0F, 0.7F);
+        run(t -> {
+            if (e.isRemoved() || t > 40) return false;
+            if (t < 6 && e instanceof LivingEntity) { // el primer empujón, sostenido: si no, el roce lo frena en seco
+                e.setDeltaMovement(v.scale(Math.pow(0.93, t)));
+                e.hurtMarked = true;
+            }
+            sparks(e.position().add(0, e.getBbHeight() / 2, 0), 2, 0.2);
+            boolean crash = t > 1 && (e.horizontalCollision || e.onGround());
+            for (LivingEntity other : near(e.getBoundingBox().getCenter(), 1.4)) {
+                if (other == e) continue;
+                hurt(other, base);
+                pushFrom(other, p.position(), 0.9, 0.35);
+                crash = true;
+            }
+            if (!crash) return true;
+            if (e instanceof LivingEntity alive) hurt(alive, base);
+            wave(e.position(), 2.5F);
+            sound("entity.generic.explode", e.position(), 0.6F, 1.4F);
+            return false;
+        });
     }
 
     /** Sale disparado. */

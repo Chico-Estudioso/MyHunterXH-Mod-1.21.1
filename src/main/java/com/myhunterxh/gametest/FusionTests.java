@@ -5,6 +5,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
 import com.myhunterxh.expedition.Vow;
 import com.myhunterxh.entity.NenProjectile;
+import com.myhunterxh.fusion.Brawl;
 import com.myhunterxh.fusion.Fusion;
 import com.myhunterxh.fusion.FusionState;
 import com.myhunterxh.fusion.Fusions;
@@ -71,7 +72,8 @@ public final class FusionTests {
 
     // ── Escenario ─────────────────────────────────────────────────────────────
 
-    private static final class Stage {
+    /** Alguien con dos enemigos delante, y la cuenta de todo lo que les pasa. Las formas de pelea se prueban en el mismo. */
+    static final class Stage {
         final ServerPlayer p;
         final INenCapability cap;
         final ServerLevel level;
@@ -106,8 +108,10 @@ public final class FusionTests {
         void look(Vec3 at) { p.lookAt(EntityAnchorArgument.Anchor.EYES, at); }
         void look(Entity e) { look(e.getBoundingBox().getCenter()); }
 
-        Mob foe(Vec3 at) {
-            Mob mob = Objects.requireNonNull(EntityType.HUSK.create(level));
+        Mob foe(Vec3 at) { return foe(EntityType.HUSK, at); }
+
+        Mob foe(EntityType<? extends Mob> type, Vec3 at) {
+            Mob mob = Objects.requireNonNull(type.create(level));
             mob.setPos(at);
             level.addFreshEntity(mob);
             mob.setNoAi(true);
@@ -116,6 +120,13 @@ public final class FusionTests {
             Objects.requireNonNull(mob.getAttribute(Attributes.ARMOR)).setBaseValue(0);
             health(mob, 1000);
             return mob;
+        }
+
+        /** La espada en la mano y las dos mejores técnicas, recién aprendidas. */
+        void arm() {
+            p.getInventory().setItem(p.getInventory().selected, new ItemStack(Items.DIAMOND_SWORD));
+            for (String id : BEST) cap.learnHatsu(id);
+            cap.getHatsuCooldowns().clear();
         }
 
         void health(Mob mob, double health) {
@@ -165,18 +176,25 @@ public final class FusionTests {
                 cap.fusion().setWait(0);
                 Fusions.toggle(p);
                 f = Fusions.of(p);
-                if (f != null) {
-                    refill(a);
-                    float had = life(a);
-                    f.hurt(a, 1);
-                    point = had - life(a);
-                }
+                if (f != null) measure(f);
             } else {
                 cap.fusion().setPair(null);
             }
+            zero();
+            return f;
+        }
+
+        /** Lo que quita ahora mismo un golpe de base 1 de los suyos. */
+        void measure(Brawl f) {
+            refill(a);
+            float had = life(a);
+            f.hurt(a, 1);
+            point = had - life(a);
+        }
+
+        void zero() {
             lostA = lostB = healed = hurt = pulled = lifted = sunk = 0;
             mark();
-            return f;
         }
 
         void mark() {
@@ -250,7 +268,7 @@ public final class FusionTests {
         }
     }
 
-    private static String one(double v) { return String.format(Locale.ROOT, "%.1f", v); }
+    static String one(double v) { return String.format(Locale.ROOT, "%.1f", v); }
 
     // ── Cada ataque ───────────────────────────────────────────────────────────
 
@@ -591,7 +609,7 @@ public final class FusionTests {
         });
     }
 
-    private static void finish(GameTestHelper helper, Stage s, List<String> wrong) {
+    static void finish(GameTestHelper helper, Stage s, List<String> wrong) {
         Fusions.separate(s.p);
         s.clear();
         s.p.server.getPlayerList().remove(s.p);
@@ -767,11 +785,7 @@ public final class FusionTests {
             Pair pair = index == 0 ? null : Pair.values()[index - 1];
             if (t == 0) {
                 s.reset(pair, 100);
-                if (pair == null) {
-                    s.p.getInventory().setItem(s.p.getInventory().selected, new ItemStack(Items.DIAMOND_SWORD));
-                    for (String id : BEST) s.cap.learnHatsu(id);
-                    s.cap.getHatsuCooldowns().clear();
-                }
+                if (pair == null) s.arm();
                 hands[0] = new Hands(s.p, false);
             }
             // Siempre delante y a tres pasos, y recibiendo un golpe flojo cada dos segundos.
@@ -800,9 +814,10 @@ public final class FusionTests {
         });
     }
 
-    private static final List<String> BEST = List.of("double_orb", "gravity_well");
+    static final List<String> BEST = List.of("double_orb", "gravity_well");
 
-    private static void unfused(Stage s, double[] apart) {
+    /** Un tick sin fundirse: las dos mejores técnicas en cuanto se puede, y la espada. */
+    static void unfused(Stage s, double[] apart) {
         float aura = s.cap.getCurrentAura();
         for (String id : BEST) {
             if (s.cap.getHatsuCooldown(id) <= 0) HatsuTests.press(s.p, Objects.requireNonNull(HatsuRegistry.get(id)), false);
@@ -870,7 +885,7 @@ public final class FusionTests {
         finish(helper, s, wrong);
     }
 
-    private static void check(List<String> wrong, boolean ok, String what) { if (!ok) wrong.add(what); }
+    static void check(List<String> wrong, boolean ok, String what) { if (!ok) wrong.add(what); }
 
     /** Todo lo que sale en la barra y en la ficha tiene su dibujo y sus textos. */
     @GameTest(template = FLOOR, batch = "fusion_reglas")

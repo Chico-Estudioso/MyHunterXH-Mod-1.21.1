@@ -7,6 +7,7 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -19,6 +20,8 @@ public final class FormMotion {
 
     /** Lo que se frena el aire en cada tick, al caer. */
     private static final double DRAG = 0.98;
+    /** Lo que se frena de lado en cada tick: en el aire, y de más en el primero, si se sale del suelo. */
+    private static final double AIR = 0.91, FLOOR = 0.6 * AIR;
     /** Bloques por tick a los que se arrastra una orca en tierra. */
     private static final double CRAWL = 0.06;
     /** Agachado, las que vuelan bajan así de más rápido. */
@@ -128,6 +131,19 @@ public final class FormMotion {
         Vec3 v = p.getDeltaMovement();
         double pull = v.y <= 0 && p.hasEffect(MobEffects.SLOW_FALLING) ? Math.min(0.01, p.getGravity()) : p.getGravity();
         p.setDeltaMovement(v.x, (v.y - pull) * DRAG, v.z);
+    }
+
+    /**
+     * Con qué velocidad hay que salir para caer en ese sitio, subiendo {@code least} bloques como poco. Cuenta el roce del aire y, si sale del
+     * suelo, el del primer paso.
+     */
+    public static Vec3 leapTo(LivingEntity e, Vec3 to, double least) {
+        double gravity = e.getGravity(), rise = to.y - e.getY(), up = jumpFor(Math.max(least, rise + 1.2), gravity);
+        int n = 0;
+        double y = 0;
+        for (double u = up; (u > 0 || y > rise) && n < 80; u = (u - gravity) * DRAG, n++) y += u;
+        double slid = e.onGround() ? 1 + FLOOR * (1 - Math.pow(AIR, n - 1)) / (1 - AIR) : (1 - Math.pow(AIR, n)) / (1 - AIR);
+        return new Vec3((to.x - e.getX()) / slid, up, (to.z - e.getZ()) / slid);
     }
 
     /** Con qué impulso hay que salir del suelo para subir esos bloques. */

@@ -745,8 +745,11 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue racePieceLow, racePieceHurt;
     // --- La forma de cada raza ---
     public final ModConfigSpec.DoubleValue formHold, formTurn, formStill, formCrowSpeed, formCrowRise, formCrowSink, formCrowRain, formBatSpeed, formBatRise, formBatSink, formBatShake, formBatSun,
-            formOrcaSpeed, formWolfSpeed, formWolfJump, formWolfFall, formWolfSmell, formCallRange, formEchoRange;
-    public final ModConfigSpec.IntValue formTravelSeconds, formTravelWait, formFightSeconds, formFightWait, formDry, formCallSeconds, formCallRest, formEchoEvery, formKill, formMost;
+            formOrcaSpeed, formWolfSpeed, formWolfJump, formWolfFall, formWolfSmell, formCallRange, formEchoRange, formDamage, formFrameReach, formFistRange, formFrameLeap, formFrameSlam, formFrameShut,
+            formFrameBeam, formRampageReach, formGrabRange, formHookRange, formFanRadius, formBiteRange, formBiteLow, formBiteHeal;
+    public final ModConfigSpec.DoubleValue[] formFrameDamage, formFrameRest, formRampageDamage, formRampageRest;
+    public final ModConfigSpec.IntValue formTravelSeconds, formTravelWait, formFightSeconds, formFightWait, formDry, formCallSeconds, formCallRest, formEchoEvery, formKill, formMost,
+            formFrameShutTicks, formFrameCost, formHookAgain, formBiteSeconds, formRampageHunger;
     // --- Hatsus de nacimiento ---
     public final ModConfigSpec.IntValue birthLevel, birthVials, birthRayRest, birthRayTop, birthRayDry, birthBloodRest, birthCableRest, birthTideRest, birthHowlRest, birthHowlBind,
             birthHowlSpeed, birthLimbsRest, birthLimbsSeconds, birthLimbsFood, birthLimbsEvery, birthLimbsParry;
@@ -2563,6 +2566,29 @@ public final class NenConfig {
         formWolfJump = b.comment("Lobo: bloques que salta.").defineInRange("wolf_jump", 3.0, 0.0, 32.0);
         formWolfFall = b.comment("Lobo: bloques desde los que cae sin hacerse dano.").defineInRange("wolf_fall", 12.0, 0.0, 256.0);
         formWolfSmell = b.comment("Lobo: por cuanto se multiplica la distancia a la que huele.").defineInRange("wolf_smell", 2.0, 1.0, 16.0);
+        formDamage = b.comment("Pelea: por cuanto se multiplica todo lo que pegan, antes de contar el aura y el nivel como en un Hatsu.").defineInRange("damage", 1.35, 0.0, 100.0);
+        formFrameDamage = doubles(b, "frame_damage", "Armazon, lo que pega: el punetazo, el puno suelto a la ida y a la vuelta, la caida de los propulsores y cada toque del rayo (son diez)", 2.4, 4.0, 2.0, 5.0, 2.0);
+        formFrameRest = doubles(b, "frame_rest", "Armazon, segundos de espera: puno suelto, propulsores, cerrarse y abrir el pecho", 7.0, 9.0, 12.0, 15.0);
+        formFrameReach = b.comment("Armazon: bloques a los que llegan sus punetazos.").defineInRange("frame_reach", 5.0, 1.0, 32.0);
+        formFistRange = b.comment("Armazon: bloques a los que llega el puno suelto.").defineInRange("frame_fist_range", 14.0, 1.0, 64.0);
+        formFrameLeap = b.comment("Armazon: bloques que salta con los propulsores.").defineInRange("frame_leap", 8.0, 0.0, 32.0);
+        formFrameSlam = b.comment("Armazon: bloques alrededor a los que alcanza al caer.").defineInRange("frame_slam", 4.0, 0.0, 32.0);
+        formFrameShut = b.comment("Armazon: parte que le entra de cada golpe mientras esta cerrado.").defineInRange("frame_shut", 0.3333, 0.0, 1.0);
+        formFrameShutTicks = b.comment("Armazon: ticks que aguanta cerrado como mucho.").defineInRange("frame_shut_ticks", 50, 1, 1200);
+        formFrameBeam = b.comment("Armazon: bloques a los que llega el rayo del pecho.").defineInRange("frame_beam_range", 16.0, 1.0, 64.0);
+        formFrameCost = b.comment("Armazon: segundos de la forma que gasta abrir el pecho.").defineInRange("frame_beam_cost", 10, 0, 3600);
+        formRampageDamage = doubles(b, "rampage_damage", "Rampage, lo que pega: cada mollogon del clic (son dos), lanzar a alguien, el abanico y el mordisco", 1.35, 4.0, 5.0, 6.0);
+        formRampageRest = doubles(b, "rampage_rest", "Rampage, segundos de espera: agarrar, engancharse, el abanico y el atracon", 7.0, 6.0, 9.0, 14.0);
+        formRampageReach = b.comment("Rampage: bloques a los que llegan los mollogones del clic.").defineInRange("rampage_reach", 4.5, 1.0, 32.0);
+        formGrabRange = b.comment("Rampage: a cuantos bloques agarra.").defineInRange("rampage_grab_range", 6.0, 1.0, 32.0);
+        formHookRange = b.comment("Rampage: a cuantos bloques se engancha.").defineInRange("rampage_hook_range", 18.0, 1.0, 64.0);
+        formHookAgain = b.comment("Rampage: segundos que tiene para engancharse la segunda vez.").defineInRange("rampage_hook_again", 3, 0, 60);
+        formFanRadius = b.comment("Rampage: bloques alrededor que barre el abanico.").defineInRange("rampage_fan_radius", 4.0, 1.0, 32.0);
+        formBiteRange = b.comment("Rampage: a cuantos bloques llega el mordisco.").defineInRange("rampage_bite_range", 3.5, 1.0, 32.0);
+        formBiteLow = b.comment("Rampage: parte de vida por debajo de la que el mordisco alimenta.").defineInRange("rampage_bite_low", 0.25, 0.0, 1.0);
+        formBiteHeal = b.comment("Rampage: parte de su vida que le cura entonces.").defineInRange("rampage_bite_heal", 0.15, 0.0, 1.0);
+        formBiteSeconds = b.comment("Rampage: segundos de mas que le da entonces.").defineInRange("rampage_bite_seconds", 8, 0, 600);
+        formRampageHunger = b.comment("Rampage: con cuanta comida se queda como mucho al acabar (20 = lleno).").defineInRange("rampage_hunger", 6, 0, 20);
         formKill = b.comment("Rampage: segundos de mas por cada enemigo que tumba.").defineInRange("rampage_kill_seconds", 4, 0, 600);
         formMost = b.comment("Rampage: segundos que puede llegar a durar en total.").defineInRange("rampage_most_seconds", 90, 1, 3600);
         b.pop();

@@ -2,6 +2,7 @@ package com.myhunterxh.client.screen;
 
 import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.NenKeyMappings;
+import com.myhunterxh.client.race.form.FormBar;
 import com.myhunterxh.client.ui.HatsuIcons;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.common.registry.ModItems;
@@ -13,15 +14,12 @@ import com.myhunterxh.race.birth.BirthHatsu;
 import com.myhunterxh.race.birth.Births;
 import com.myhunterxh.race.form.Form;
 import com.myhunterxh.race.form.Forms;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -87,9 +85,7 @@ public class BirthScreen extends NenScreen {
         drawActs(g, mouseX, mouseY);
         super.render(g, mouseX, mouseY, partial);
         if (Form.of(race).hasBody() && hit(mouseX, mouseY, x, y, LIST_W, LATER_H)) {
-            List<FormattedCharSequence> tip = new ArrayList<>(this.font.split(Form.of(race).about(), 200));
-            tip.addAll(this.font.split(Form.of(race).cost().copy().withStyle(ChatFormatting.GRAY), 200));
-            g.renderTooltip(this.font, tip, mouseX, mouseY);
+            g.renderTooltip(this.font, FormBar.tip(this.font, Form.of(race), 200), mouseX, mouseY);
         }
     }
 

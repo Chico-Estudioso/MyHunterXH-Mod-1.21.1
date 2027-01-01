@@ -1,6 +1,7 @@
 package com.myhunterxh.race.form;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.fusion.Brawl;
 import com.myhunterxh.fusion.Hush;
 import com.myhunterxh.network.FormLookPacket;
@@ -31,7 +32,7 @@ public final class Shift extends Brawl {
     }
 
     @Override
-    protected double scale() { return 1.0; }
+    protected double scale() { return NenConfig.COMMON.formDamage.get(); }
 
     @Override
     protected String source() { return SOURCE; }
