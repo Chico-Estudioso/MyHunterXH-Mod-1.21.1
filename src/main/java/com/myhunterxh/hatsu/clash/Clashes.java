@@ -10,6 +10,7 @@ import com.myhunterxh.fusion.Fusions;
 import com.myhunterxh.hatsu.CastAnim;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.custom.HatsuLookup;
+import com.myhunterxh.hatsu.strike.Series;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.in.InHandler;
 import com.myhunterxh.network.ChargedHatsuPacket;
@@ -66,8 +67,11 @@ public final class Clashes {
 
     private Clashes() {}
 
-    /** ¿Está trabado? Ni lanza, ni pega, ni le pegan. */
-    public static boolean holds(@Nullable Entity e) { return e != null && !BY.isEmpty() && BY.containsKey(e.getUUID()); }
+    /** ¿Está trabado, o en mitad de una serie a compás? Ni lanza ni pega otra cosa. */
+    public static boolean holds(@Nullable Entity e) { return isLocked(e) || Series.holds(e); }
+
+    /** ¿Está en un choque? Además, no le pegan. */
+    private static boolean isLocked(@Nullable Entity e) { return e != null && !BY.isEmpty() && BY.containsKey(e.getUUID()); }
 
     // ── Empezar ───────────────────────────────────────────────────────────────
 
@@ -212,7 +216,7 @@ public final class Clashes {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onIncoming(final LivingIncomingDamageEvent event) {
-        if (holds(event.getEntity()) && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) event.setCanceled(true);
+        if (isLocked(event.getEntity()) && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) event.setCanceled(true);
     }
 
     @SubscribeEvent

@@ -204,6 +204,7 @@ import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.exam.QuestionBank;
 import com.myhunterxh.hatsu.CastFocus;
 import com.myhunterxh.hatsu.HatsuCastMode;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.clash.Clashes;
@@ -244,6 +245,7 @@ import com.myhunterxh.robe.Sticker;
 import com.myhunterxh.client.screen.RobeScreen;
 import com.myhunterxh.hatsu.element.Elements;
 import com.myhunterxh.hatsu.element.Reaction;
+import com.myhunterxh.hatsu.strike.EightNodes;
 import com.myhunterxh.network.CastPosePacket;
 import com.myhunterxh.network.ClanActionPacket;
 import com.myhunterxh.network.ChargedHatsuPacket;
@@ -926,6 +928,7 @@ public final class ClientCheck {
             look(mc, mend, home, how, "blink_step", 14, new double[] {-6.4, 2.0, 3.0}, new double[] {0, 1.0, 3.5}, Shot.of("trazo", 0.05), Shot.of("rodajas", 0.28));
         }
         look(mc, mend, home, "solo-", "chain_lightning", 5.5, bolt, boltTo, Shot.of("otra-vez", 0.22));
+        struck(mc, mend, home);
         then(4, () -> server(p -> p.serverLevel().setDayTime(18_000)));
         look(mc, mend, home, "noche-", "skin_fortification", 9, range, rangeTo, Shot.of("cordillera", 0.62));
         look(mc, mend, home, "noche-", "nen_roar", 4.6, head, headTo, Shot.of("murallas", 0.36));
@@ -939,6 +942,29 @@ public final class ClientCheck {
         });
         then(30, () -> PacketDistributor.sendToServer(new ActivateHatsuPacket("frost_nova")));
         then(5, () -> photo(mc, "hatsu-frost-nova-sin-3d"));
+    }
+
+    /** Los de StrikeHatsu, que aún esperan su dibujo: partículas, los nodos que enseña el Gyo y el aro de la serie. */
+    private static void struck(Minecraft mc, Runnable mend, Vec3[] home) {
+        double[] near = {-4.6, 2.3, 0.6}, nearTo = {0, 1.0, 1.4};
+        Runnable gyo = () -> server(p -> {
+            NenCapabilityProvider.get(p).setGyoActiveTicks(200);
+            NenCapabilityProvider.sync(p);
+        });
+        look(mc, mend, home, "", "whirl_kick", 2.4, near, nearTo, Shot.of("primera", 0.15), Shot.again("segunda", 0.15));
+        look(mc, mend, home, "", "ember_fists", 2.4, new double[] {-2.6, 1.8, 2.2}, new double[] {0, 1.1, 0.3}, Shot.of("prende", 0.1), Shot.of("arden", 0.9));
+        look(mc, mend, home, "", "aura_scalpel", 2.8, near, nearTo, Shot.of("uno", 0.1), Shot.of("hoja", 0.7), Shot.again("dos", 0.1));
+        look(mc, mend, home, "", "mole", 3.2, near, nearTo, Shot.of("bajo", 0.3), Shot.of("surco", 0.9), Shot.again("sale", 0.1));
+        for (String how : new String[] {"", "ojos-"}) {
+            look(mc, mend, home, how, "aura_whirl", 3.0, near, nearTo, Shot.of("gira", 0.2), Shot.of("devuelve", 0.9), Shot.of("mareo", 2.4));
+            then(1, gyo);
+            look(mc, mend, home, how, "node_fist", 2.6, near, nearTo, Shot.of("golpe", 0.1), Shot.of("nodos", 0.5));
+            then(1, gyo);
+            look(mc, mend, home, how, "sixty_four", 2.6, near, nearTo, Shot.of("aro", 0.6), Shot.of("compases", 1.6));
+        }
+        // El último: dura veinte segundos, así que se cierra a mano.
+        look(mc, mend, home, "", "eight_nodes", 14, new double[] {-2.8, 1.9, 2.8}, new double[] {0, 1.1, 0}, Shot.of("uno", 0.1), Shot.of("sigue", 1.3), Shot.again("dos", 0.1));
+        then(1, () -> server(EightNodes::shut));
     }
 
     /** El quinto: las agujas, la mirada y las copias. */
@@ -1091,7 +1117,7 @@ public final class ClientCheck {
 
     /** Los que duran, en ticks: hay que verlos acabar antes de pasar al siguiente. */
     private static final Map<String, Integer> LONG = Map.ofEntries(Map.entry("nen_barrier", 200), Map.entry("gravity_well", 170), Map.entry("terpsichora", 280), Map.entry("smoky_jail", 155), Map.entry("flame_field", 150), Map.entry("frost_nova", 150),
-            Map.entry("electric_dash", 140), Map.entry("puppeteer_dance", 150), Map.entry("scale_powder", 140), Map.entry("spore_cloud", 170), Map.entry("nen_insight", 140));
+            Map.entry("electric_dash", 140), Map.entry("puppeteer_dance", 150), Map.entry("scale_powder", 140), Map.entry("spore_cloud", 170), Map.entry("nen_insight", 140), Map.entry("ember_fists", 200), Map.entry("aura_whirl", 130));
 
     /** Lanza {@code id} a alguien que está a {@code far} bloques y le hace sus fotos, parándolo en cada una. {@code how}: de lado, «ojos-» o «noche-». */
     private static void look(Minecraft mc, Runnable mend, Vec3[] home, String how, String id, double far, double[] eye, double[] to, Shot... shots) {
@@ -1099,6 +1125,8 @@ public final class ClientCheck {
         HatsuCastMode mode = tech.castMode();
         // Los que se mueven con quien los lanza, y los que van detrás de cada proyectil, no se pueden parar.
         boolean held = mode == HatsuCastMode.CHANNELED, live = held || Set.of("bungee_gum", "nen_volley", "brazo_cable", "mollogones").contains(id) || how.equals("tres-");
+        // Los que esperan su dibujo solo llevan partículas: no hay nada que parar, y las fotos van en tiempo real.
+        boolean drawn = HatsuLook.has(id);
         String name = "hatsu-" + id.replace('_', '-') + "-" + how;
         boolean block = how.equals("bloque-") || id.equals("gallery_fake"); // no van a por nadie, sino a por un bloque
         then(4, () -> {
@@ -1155,7 +1183,7 @@ public final class ClientCheck {
             if (block) server(p -> p.setXRot(18));
         });
         then(4, () -> {
-            if (!live && mode != HatsuCastMode.CHARGE) HatsuRenderer.still(shots[0].at);
+            if (drawn && !live && mode != HatsuCastMode.CHARGE) HatsuRenderer.still(shots[0].at);
             PacketDistributor.sendToServer(mode == HatsuCastMode.CHARGE ? new StartChargePacket(id) : mode == HatsuCastMode.INSTANT ? new ActivateHatsuPacket(id) : new StartCastPacket(id));
         });
         if (mode == HatsuCastMode.CHARGE) {
@@ -1172,7 +1200,7 @@ public final class ClientCheck {
         for (int i = 0; i < shots.length; i++) {
             Shot now = shots[i], next = i + 1 < shots.length ? shots[i + 1] : null, last = i == 0 ? null : shots[i - 1];
             // Lo que vuela tiene que haber llegado; lo que abre el suelo, que no lo haya abierto aún.
-            int wait = live ? (int) Math.round((now.at - (last == null ? 0 : last.at)) * 20) : last == null ? Looks.of(id).flies() > 0 ? 18 : 7 : now.again && !last.again ? id.equals("aura_sense") || id.equals("control_sangre") ? 16 : 8 : 5;
+            int wait = !drawn ? Math.max(1, (int) Math.round((now.at - (last == null || now.again && !last.again ? 0 : last.at)) * 20)) : live ? (int) Math.round((now.at - (last == null ? 0 : last.at)) * 20) : last == null ? Looks.of(id).flies() > 0 ? 18 : 7 : now.again && !last.again ? id.equals("aura_sense") || id.equals("control_sangre") ? 16 : 8 : 5;
             boolean shot = now.name.equals("devuelve");
             if (shot) then(wait - 3, () -> server(p -> { // una flecha, para que haya algo que devolver
                 for (WorldNpcEntity e : p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(12))) {
@@ -1184,9 +1212,9 @@ public final class ClientCheck {
             }));
             then(shot ? 3 : wait, () -> {
                 photo(mc, name + now.name);
-                if (HatsuRenderer.loosed() == 0 && (held || !live || last == null)) error("No se dibuja " + id + " (" + name + now.name + ")");
+                if (drawn && HatsuRenderer.loosed() == 0 && (held || !live || last == null)) error("No se dibuja " + id + " (" + name + now.name + ")");
                 if (live) return;
-                HatsuRenderer.still(next == null ? Double.NaN : next.at);
+                if (drawn) HatsuRenderer.still(next == null ? Double.NaN : next.at);
                 if (next != null && next.again && !now.again && how.equals("latigo-")) server(p -> p.setShiftKeyDown(true));
                 if (next != null && next.again && !now.again) PacketDistributor.sendToServer(new ActivateHatsuPacket(id));
             });

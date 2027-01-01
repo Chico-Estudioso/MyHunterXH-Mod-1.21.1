@@ -13,6 +13,7 @@ import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.NenControl;
 import com.myhunterxh.hatsu.TwoStep;
+import com.myhunterxh.hatsu.clash.Rhythm;
 import com.myhunterxh.hatsu.custom.Craft;
 import com.myhunterxh.hatsu.custom.CustomEffect;
 import com.myhunterxh.hatsu.custom.CustomHatsuData;
@@ -22,6 +23,11 @@ import com.myhunterxh.hatsu.custom.HatsuLookup;
 import com.myhunterxh.hatsu.custom.Teaching;
 import com.myhunterxh.hatsu.element.Element;
 import com.myhunterxh.hatsu.element.Elements;
+import com.myhunterxh.hatsu.strike.AuraNodes;
+import com.myhunterxh.hatsu.strike.Burrow;
+import com.myhunterxh.hatsu.strike.EightNodes;
+import com.myhunterxh.hatsu.strike.Embers;
+import com.myhunterxh.hatsu.strike.Series;
 import com.myhunterxh.items.ConjuredCopy;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.NenTechnique;
@@ -406,6 +412,47 @@ public final class HatsuTests {
             s.health(s.a, 480); // a medias: cuanto más herido esté, más cura
             s.a.setHealth(240);
         }, s -> s.hits(80) + s.check(s.healed >= s.p.getMaxHealth() * 0.05, "cura " + s.healed));
+        // Golpes (StrikeHatsu): cuerpo a cuerpo, así que los enemigos se acercan
+        Consumer<Stage> close = s -> {
+            s.a.setPos(s.at(0, 0, 2.5));
+            s.b.setPos(s.at(1.5, 0, 2));
+            s.look(s.a.getBoundingBox().getCenter());
+        };
+        TRIALS.put("whirl_kick", new Trial(2, close, (s, t) -> {}, s -> s.hitsBoth(30) + s.foeHas("bound") + s.otherHas("bound")
+                + s.check(s.fastest > 0.3, "no salta") + s.check(s.pulled > 0.4, "la segunda patada no aparta")));
+        TRIALS.put("ember_fists", new Trial(1, close, (s, t) -> {
+            if (s.p.getAttackStrengthScale(0.5F) >= 0.95F) s.p.attack(s.a);
+            if (Embers.heat(s.p) == NenConfig.COMMON.strikeEmberMost.get()) s.saw.add("al rojo");
+        }, s -> s.hits(20) + s.sees("al rojo")));
+        double[] calm = new double[2];
+        TRIALS.put("eight_nodes", new Trial(1, s -> {
+            s.p.doTick(); // para que ya no cuente lo que llevara en la mano
+            calm[0] = s.p.getAttributeValue(Attributes.MOVEMENT_SPEED);
+            calm[1] = s.p.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        }, (s, t) -> {
+            if (t == 30 || t == 60 || t == 90) press(s.p, s.tech, false);
+            if (t == 100 && EightNodes.count(s.p) == 4 && s.p.getAttributeValue(Attributes.MOVEMENT_SPEED) > calm[0] && s.p.getAttributeValue(Attributes.ATTACK_DAMAGE) > calm[1]) s.saw.add("cuatro");
+            if (t == 150) EightNodes.shut(s.p);
+            if (t == 155 && s.p.getAttributeValue(Attributes.MOVEMENT_SPEED) == calm[0] && s.p.getAttributeValue(Attributes.ATTACK_DAMAGE) == calm[1] && s.cap.getCollapseLockout() == 0) s.saw.add("devuelto");
+        }, s -> s.sees("cuatro", "devuelto") + s.check(s.hurt > 0, "no cuesta vida")));
+        TRIALS.put("node_fist", new Trial(1, close.andThen(s -> s.look(AuraNodes.at(s.p, s.a, 1))), (s, t) -> {
+            if (t == 0 && s.cap.getHatsuCooldown("node_fist") <= s.tech.cooldownTicks() / 2) s.saw.add("nodo");
+        }, s -> s.hits(40) + s.sees("nodo") + s.check(s.lostB == 0, "da al de al lado")));
+        TRIALS.put("sixty_four", new Trial(1, close, (s, t) -> {
+            int beat = Series.beat(s.p);
+            if (beat > 0) Series.press(s.p, Rhythm.LEAD + (beat - 1) * NenConfig.COMMON.strikeSeriesEvery.get());
+        }, s -> s.hits(90) + s.foeHas("forced_zetsu", "bound") + s.check(s.lostB == 0, "da al de al lado")));
+        TRIALS.put("aura_whirl", new Trial(1, close, HatsuTests::arrow, s -> s.hitsBoth(40) + s.selfHas("resistance:3", "nausea", "slowness:2", "weakness")
+                + s.check(s.hurt == 0, "la flecha llega")));
+        TRIALS.put("aura_scalpel", new Trial(2, close, (s, t) -> {
+            if (t == 20) press(s.p, s.tech, false);
+        }, s -> s.hits(60) + s.foeHas("torn") + s.check(s.lostB == 0 && !s.onOther.containsKey("torn"), "corta al de al lado")));
+        TRIALS.put("mole", new Trial(1, s -> {}, (s, t) -> {
+            if (t == 5 && !s.p.hurt(s.a.damageSources().mobAttack(s.a), 6)) s.saw.add("intocable");
+            if (t == 10) s.p.teleportTo(s.a.getX(), s.a.getY(), s.a.getZ());
+            if (t == 14) press(s.p, s.tech, false);
+            if (t == 15 && !Burrow.isUnder(s.p)) s.saw.add("fuera");
+        }, s -> s.hitsBoth(30) + s.selfHas("true_invisibility", "speed:3") + s.sees("intocable", "fuera")));
     }
 
     /** El paquete, como si llegara de ese jugador. */
