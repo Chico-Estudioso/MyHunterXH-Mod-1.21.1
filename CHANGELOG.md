@@ -64,7 +64,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 
 - **Los enemigos con Nen que salen sueltos crecen el doble de deprisa contigo,** aguantan algo más y pegan algo más. Antes, desde el nivel 5 un encuentro te quitaba alrededor de un 5 % de la vida; ahora, entre el 15 y el 25 % casi hasta renacer. Dan más experiencia. Campamentos, sucesos, tramas, Pórpora y jefes no cambian.
 - **La calle deja sitio.** Matones, Mafiosos y Guardias siguen cayendo de un golpe cuando eres fuerte, y salen menos con cada estrella.
-- **Cinco enemigos nuevos:** uno que despierta el Nen delante de ti, otro con un escudo que hay que rodear o romper, otro que te sigue el rastro hasta que apagas el aura, un veterano de la mafia y un tirador. Sus nombres son provisionales.
+- **Cinco enemigos nuevos:** **Yango Sergon**, que despierta el Nen delante de ti; **Krust Goldon**, con un escudo que hay que rodear o romper; **Denkonito**, que te sigue el rastro hasta que apagas el aura; **Sargento Escarlata**, un veterano de la mafia, y **Pirs Sitto**, que dispara de lejos.
 
 ## [0.145.0] — 2027-01-01 — A los jefes se llega progresando (#366)
 

@@ -22,7 +22,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.UUID;
 
 /**
- * El que te persigue. Cuando se fija en alguien no lo suelta por dejar de verlo, y de lejos corre más. A cambio se le oye y se le ve llegar: los pasos
+ * Denkonito, el que te persigue. Cuando se fija en alguien no lo suelta por dejar de verlo, y de lejos corre más. A cambio se le oye y se le ve llegar: los pasos
  * suenan desde donde está y deja un rastro de polvo. Lo pierde quien se aleja mucho, quien apaga el aura con distancia o a cubierto, y quien llega a casa.
  */
 public final class Pursuit extends Knack {

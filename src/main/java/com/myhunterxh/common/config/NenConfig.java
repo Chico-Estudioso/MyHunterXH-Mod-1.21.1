@@ -1092,18 +1092,18 @@ public final class NenConfig {
         b.pop();
 
         b.comment("Lo que solo sabe hacer uno").push("knacks");
-        b.comment("El que despierta contigo").push("wakes");
+        b.comment("Yango Sergon, el que despierta contigo").push("wakes");
         knackWakeTicks = b.comment("Ticks que tarda en encender el aura, parado y sin defensa").defineInRange("ticks", 24, 1, 1200);
         knackWakeRange = b.comment("A cuantos bloques empieza").defineInRange("range", 14.0, 1.0, 64.0);
         b.pop();
-        b.comment("El del escudo").push("shield");
+        b.comment("Krust Goldon, el del escudo").push("shield");
         knackGuardShare = b.comment("Lo que aguanta, en partes de la vida maxima de quien lo lleva").defineInRange("holds", 0.4, 0.01, 10.0);
         knackGuardArc = b.comment("Grados que cubre por delante").defineInRange("arc", 140.0, 1.0, 360.0);
         knackGuardTurn = b.comment("Grados que gira en cada tick: cuantos menos, mas facil rodearlo").defineInRange("turn", 3.0, 0.0, 180.0);
         knackGuardReel = b.comment("Ticks que se queda parado cuando se lo rompen").defineInRange("reel_ticks", 16, 0, 1200);
         knackGuardOpen = b.comment("Ticks que se queda al descubierto").defineInRange("open_ticks", 60, 0, 1200);
         b.pop();
-        b.comment("El que te persigue").push("chase");
+        b.comment("Denkonito, el que te persigue").push("chase");
         knackChaseFar = b.comment("Bloques a los que sigue un rastro, y a los que se le oye llegar").defineInRange("reach", 48.0, 8.0, 128.0);
         knackChaseNear = b.comment("Desde cuantos bloques echa a correr").defineInRange("run_from", 9.0, 1.0, 64.0);
         knackChaseSpeed = b.comment("Cuanto corre de mas mientras esta lejos").defineInRange("run_bonus", 0.35, 0.0, 5.0);

@@ -32,7 +32,7 @@ Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres 
 |---|---|---|
 | **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
 | **BG6** | Quién lleva el **Arma con voluntad** y cómo se consigue. Es historia | Está hecha y no sale de ningún sitio. Espera a que lo digas |
-| **DF4** | Cómo se llaman los cinco enemigos nuevos, y quiénes son | Están hechos con el nombre de su papel. Se rellenan en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md#2-los-cinco-enemigos-nuevos) |
+| **DF4** | La historia de Yango Sergon, Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto | Una frase de cada uno basta para lo que dicen. ¿Yango Sergon es familia de **Sergon**, quien cerró la Segunda Muralla, y de **Lía Sergon**? |
 
 ## 3. La tercera opción al acabar una trama ✅
 
@@ -89,7 +89,7 @@ El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que queda
 - ✅ **Renacer** (2027-01-01): se acaban las habilidades natas. En cada renacer eliges entre **recordar** un Hatsu, con lo que lo tenías dominado, o **abrirte** a un tipo de Nen vecino. Las siete de antes se reparten: [`DISENO-RENACER.md`](DISENO-RENACER.md).
 - ✅ **BG1, BG3 y BG4** (2027-01-01): los instructores nuevos, con sus nombres. Las Manos de asesino y la hoja de la mano se quedan como estaban pensadas.
 - ✅ **Sin subidones de poder** (2027-01-01): el reparto de fuerza de Hunter × Hunter ya está bien, y tocarlo sería un error. No habrá potenciadores ni transformaciones sueltas, y el Ojo de Aura se queda como está.
-- ✅ **DF1 a DF3** (2027-01-01): la curva D, con los cinco enemigos nuevos, y a nivel 100 los sueltos con Nen aguantan de 5 a 10 golpes. Hecho: [`PROPUESTA-DIFICULTAD.md`](PROPUESTA-DIFICULTAD.md). **Pendiente: nombres y lore de los cinco**, que el autor decide aparte. De momento llevan el de su papel.
+- ✅ **DF1 a DF3** (2027-01-01): la curva D, con los cinco enemigos nuevos, y a nivel 100 los sueltos con Nen aguantan de 5 a 10 golpes. Hecho: [`PROPUESTA-DIFICULTAD.md`](PROPUESTA-DIFICULTAD.md). Los nombres, [del autor](NOMBRES.md#3-ter-los-cinco-enemigos-con-nen). **Pendiente: la historia de los cinco.**
 - ✅ **La dificultad, a mi criterio** (2027-01-01): que sea un mod medio difícil, donde saber mucho de Minecraft no baste para saltarse a un jefe. Lo hecho, en [`BALANCE.md`](../BALANCE.md) §6.
 - ✅ **El bloque grande y JV1 a JV8** (2027-01-01): todo lo decidido está en [`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md) y en [`PROPUESTA-FAMILIAS.md`](PROPUESTA-FAMILIAS.md). Se quitan los cinco sellos que protegían el terreno.
 - ✅ **O1 a O8** (2027-01-01): el guion de [`¿De dónde vengo?`](GUION-ORIGEN.md) vale entero, la voz habla en la visión y la aldea humana se llama **Cruelo**.

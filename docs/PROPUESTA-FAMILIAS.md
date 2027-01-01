@@ -36,6 +36,17 @@ Encaja con lo que se cuenta en [tu aldea](GUION-ORIGEN.md): él llega a Pórpora
 
 Cada renacer lleva además lo suyo, [ya aprobado](GUION-LOS-TRES-ULTIMOS.md): el Primero, Iven y la voz.
 
+## Quién enseña en cada una
+
+🟦 Nombre y aspecto, del autor (2027-01-01). Su cuerpo está hecho en el #368. 🟨 Lo que dicen, con el guion de cada aldea.
+
+| | Quién | Cómo se le reconoce | Archivo |
+|---|---|---|---|
+| 🔵 **Blue** | **Rebeka Blue** | Peluca altísima con perlas y flores, vestido de gala y vendas por debajo | `blue_maestro` |
+| 🟢 **Grin** | **Lepre BrisaDurmiente** | Orejas de punta, el trébol con su hoja negra y zapatos de punta enroscada | `grin_maestro` |
+| 🔴 **Corazón Carmesí** | **Ardion** | Cuernos, bigote blanco, frac granate, una mano de garras y el bastón | `carmesi_maestro` |
+| **Los Yevia** | **Milo Lucifer**, que lleva su libro | Abrigo negro con cuello y puños de piel, y la cruz en la frente | `yevia_libro` |
+
 ## Lo que enseña cada una
 
 🟨 Las técnicas son de [los veinticuatro Hatsus nuevos](DISENO-BLOQUE-GRANDE.md#2--veinticuatro-hatsus):
@@ -72,7 +83,7 @@ Cada renacer lleva además lo suyo, [ya aprobado](GUION-LOS-TRES-ULTIMOS.md): el
 
 ## El guion de antes, aparcado
 
-🟨 Lo escribí antes de que el autor contara el lore de arriba, así que **así no se hace**. Se queda porque hay piezas que pueden servir: el libro de los Yevia, la casa con dos platos de los Grin, Bernarda Blue y la página que mancha.
+🟨 Lo escribí antes de que el autor contara el lore de arriba, así que **así no se hace**. Se queda porque hay piezas que pueden servir: el libro de los Yevia, la casa con dos platos de los Grin, Bernarda Blue y la página que mancha. Quien enseña ahora en Blue es [Rebeka](#quién-enseña-en-cada-una).
 
 ### Quién es quién
 

@@ -198,11 +198,15 @@ virsical            Virsical: cava, con tierra hasta en el pelo
 ronoban             Ronoban: barre virutas de hierro
 sosta               Sosta: cura a los heridos. Lleva tiempo en una celda
 infernal            Ínfernal: vive dentro de un horno. Puños quemados
-despierta_contigo   Alguien que acaba de despertar su Nen
-veterano_mafia      Un veterano de la mafia, con traje
-escudo_nen          El del escudo de aura verde
-perseguidor_nen     El que te persigue: ligero, con polvo en las botas
-tirador_nen         El tirador: pelea de lejos
+despierta_contigo   Yango Sergon: acaba de despertar su Nen
+veterano_mafia      Sargento Escarlata: un veterano de la mafia
+escudo_nen          Krust Goldon: el del escudo de aura verde
+perseguidor_nen     Denkonito: el que te persigue, ligero, con polvo en las botas
+tirador_nen         Pirs Sitto: el tirador, pelea de lejos
+blue_maestro        Rebeka Blue: enseña los Hatsus de los Blue
+grin_maestro        Lepre BrisaDurmiente: enseña el de los Grin
+carmesi_maestro     Ardion: enseña los del Corazón Carmesí
+yevia_libro         Milo Lucifer: lleva el libro de los Yevia
 Si te mando a alguien que no está aquí, pregúntame cómo se llama su archivo.
 ```
 
