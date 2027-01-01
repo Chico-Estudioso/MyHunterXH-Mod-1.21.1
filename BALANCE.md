@@ -1166,6 +1166,20 @@ Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#los-seis-de-la-aldea-en-e
 
 **Por qué no sustituyen a los normales:** los tres que pegan quitan parecido a uno de su nivel y tardan más en volver. El Cañón da a toda la fila, y lo paga con casi el triple de espera que la Bola y con las piezas. Los otros tres no hacen daño, y recargan al menos el triple de lo que duran.
 
+## 39. El torneo de la aldea
+
+Medido en la CI (líneas `TORNEO`) con alguien de nivel 90 que solo usa la espada y se aparta a tiempo de lo que ve venir. Cada combate se juega dos veces: sin saber la regla y sabiéndola.
+
+| | Vida | Sin saber | Sabiendo | Espadazos |
+|---|---|---|---|---|
+| **Bilina**, que se esconde | 395 | 97 s | 45 s | 162 y 74 |
+| **Los Grin**, que se curan uno al otro | 395 entre los dos | 76 s | 36 s | 136 y 64 |
+| **Kibara**, que no se mueve | 501 | 112 s | 66 s | 177 y 50 |
+| **Pablo**, entre cuervos | 459 | 78 s | 51 s | 136 y 90 |
+
+- **Lo que quitan.** Bilina y Kibara avisan de todo en el suelo: a quien se aparta no le dan ni una vez, y quien no se aparta cae. Contra Pablo y los Grin no se puede evitar todo: quitan entre 1,2 y 2,5 vidas enteras a lo largo de la pelea, así que hay que curarse o cubrirse.
+- **Dos fallos que salieron al medirlo.** A Bilina, escondida, se le apagaba el aura, y sin aura no hay defensa: a ciegas se le hacía más daño que de frente. Y los Grin se curaban el golpe entero, antes de descontar su defensa: sin saber el truco, no se acababa nunca.
+
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).
 - Afinar vida de Meruem: con su perfil ronda 1160 a nivel 39 (la nota anterior de ~245 no contaba el perfil).
