@@ -32,6 +32,15 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.150.0] — 2027-01-01 — El Corazón Carmesí, los Guardianes y la raíz, con su cuerpo (#NUEVO)
+
+- **El Corazón Carmesí** lleva su cuerpo: el Corazón Escarlata, la Arteria, La Vena, Polo el Carmesí, el Forzado y los dos Púrpura. Cada uno hace sus gestos en su capítulo.
+- El Corazón Escarlata enseña en el cuerpo si tiene los nodos abiertos o cerrados.
+- **Vencidos, ya no desaparecen:** se arrodillan, dicen su última frase y se van.
+- **Los seis Guardianes de Pórpora** son estatuas que se mueven, y se arrodillan con su cuerpo en la avenida del Palacio.
+- **La raíz de Kolumflower** sale del suelo donde te marca.
+- El combate no cambia. Con los efectos en 3D apagados, todo se ve como antes.
+
 ## [0.149.0] — 2027-01-01 — Veintiséis Hatsus nuevos (#366)
 
 - **Con el cuerpo:** Patada de remolino, Puños de brasa, Ocho nodos, Puño de nodos, Sesenta y cuatro golpes, Remolino, Bisturí de aura y Topo.
