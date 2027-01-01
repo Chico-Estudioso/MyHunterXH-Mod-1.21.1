@@ -4,6 +4,7 @@ import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
+import com.myhunterxh.entity.ConjuredEntity;
 import com.myhunterxh.entity.SmokeSoldierEntity;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.CastAnim;
@@ -22,6 +23,8 @@ import com.myhunterxh.hatsu.custom.HatsuLookup;
 import com.myhunterxh.hatsu.custom.Teaching;
 import com.myhunterxh.hatsu.element.Element;
 import com.myhunterxh.hatsu.element.Elements;
+import com.myhunterxh.hatsu.trick.Heart;
+import com.myhunterxh.hatsu.trick.Vessel;
 import com.myhunterxh.items.ConjuredCopy;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.NenTechnique;
@@ -55,6 +58,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.Item;
@@ -406,6 +410,38 @@ public final class HatsuTests {
             s.health(s.a, 480); // a medias: cuanto más herido esté, más cura
             s.a.setHealth(240);
         }, s -> s.hits(80) + s.check(s.healed >= s.p.getMaxHealth() * 0.05, "cura " + s.healed));
+        // Los que engañan, invocan o piden un precio. Los que siguen en marcha se acaban dentro de la prueba, que es cuando empieza su recarga.
+        trial("living_ink", s -> s.hits(50));
+        trial("paper_folding", s -> s.hitsBoth(40));
+        trial("mirages", s -> s.foeHas("bound") + s.otherHas("bound") + s.sees("perdido"));
+        TRIALS.put("three_beast_flute", new Trial(1, s -> {}, (s, t) -> {
+            s.p.setShiftKeyDown(t == 180);
+            if (t >= 20 && t % 20 == 0) press(s.p, s.tech, false); // quieto: cada vez, la siguiente a por quien mira
+            if (ConjuredEntity.of(s.p).size() == 3) s.saw.add("tres"); else if (s.saw.contains("tres") && ConjuredEntity.of(s.p).isEmpty()) s.saw.add("guardadas");
+        }, s -> s.hits(60) + s.sees("tres", "guardadas")));
+        TRIALS.put("two_in_one", new Trial(1, s -> s.health(s.a, 10), (s, t) -> {
+            if (t == 5 && Vessel.isInside(s.p) && !s.a.isAlive() && s.p.distanceTo(s.a) < 1) s.saw.add("dentro");
+            if (t == 20) {
+                s.b.setTarget(null);
+                s.b.setTarget(s.p);
+                if (s.b.getTarget() == null) s.saw.add("uno más");
+                s.p.hurt(s.p.damageSources().generic(), 6);
+            }
+            if (t == 60) press(s.p, s.tech, false);
+            if (t == 62 && !Vessel.isInside(s.p) && !s.level.getEntitiesOfClass(Husk.class, s.p.getBoundingBox().inflate(2), h -> h != s.b && h.getHealth() < 10).isEmpty()) s.saw.add("fuera");
+        }, s -> s.sees("dentro", "uno más", "fuera")));
+        TRIALS.put("blood_rite", new Trial(1, sword.andThen(s -> {
+            s.a.setAbsorptionAmount(0); // con corazones de oro no sangra
+            s.p.attack(s.a);
+        }), (s, t) -> {
+            if (t == 20 || t == 50 || t == 80) press(s.p, s.tech, false);
+            s.p.setShiftKeyDown(t == 150);
+            if (t == 150) press(s.p, s.tech, false);
+        }, s -> s.hits(150) + s.check(s.lostB == 0, "da a quien no es") + s.check(s.hurt >= s.p.getMaxHealth() * 0.3, "cuesta " + s.hurt)));
+        trial("five_hearts", s -> {
+            s.cap.tricks().hearts().clear();
+            s.cap.tricks().addHeart(new Heart("entity.minecraft.husk", "big_bang_impact"));
+        }, s -> s.hits(40));
     }
 
     /** El paquete, como si llegara de ese jugador. */
