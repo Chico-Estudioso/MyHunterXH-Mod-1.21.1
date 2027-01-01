@@ -25,7 +25,7 @@
   ]
  ],
  [
-  "Cinco oficios con la misma cara",
+  "Los mercaderes",
   [
    [
     "comerciante_ambulante",
@@ -38,7 +38,12 @@
    [
     "mercado_negro",
     "Mercader del Mercado Negro"
-   ],
+   ]
+  ]
+ ],
+ [
+  "Tres con la misma cara",
+  [
    [
     "estudiante_medicina",
     "Estudiante de Medicina"
@@ -46,6 +51,10 @@
    [
     "periodista",
     "Periodista"
+   ],
+   [
+    "candidate",
+    "Candidato al Examen"
    ]
   ]
  ],

@@ -7,7 +7,7 @@
 Las skins llevan el reparto del modelo nen_npc: los dos brazos comparten dibujo, y las dos piernas también. El frente de la Prensa es el norte.
 Se pueden repintar a mano: este script solo hay que pasarlo si se quiere volver a empezar.
 """
-import importlib.util, json, os, random, sys
+import glob, importlib.util, json, os, random, sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -66,8 +66,9 @@ class Skin:
         for s in 'rl': self.fill(HEAD[s], pal, y1=front + 1); self.fill(HEAD[s], pal, 0 if s == 'r' else 3, 0, 5 if s == 'r' else 8, side)
 
     def save(self):
-        """Si el autor ha dado la suya, manda esa: está en art_templates/modelos/pieles/skins."""
-        if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'modelos', 'pieles', 'skins', os.path.basename(self.name) + '.png')): return
+        """Si el autor ha dado la suya, manda esa: está en art_templates/modelos/pieles/skins o en art_templates/personajes/skins."""
+        arte, suya = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'), os.path.basename(self.name) + '.png'
+        if glob.glob(os.path.join(arte, 'modelos/pieles/skins', suya)) or glob.glob(os.path.join(arte, 'personajes/skins/*', suya)): return
         self.im.save(ASSETS + 'textures/entity/' + self.name + '.png')
 
 

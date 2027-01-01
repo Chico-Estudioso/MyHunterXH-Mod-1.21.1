@@ -4,6 +4,8 @@ No todo el mundo es una estrella. Los rasos, los guardianes y los instructores l
 
 **Los [doce de la serie](#los-doce-de-la-serie), los [seis Guardianes](#los-guardianes-de-pórpora) y catorce de [los veintinueve nuevos](#los-veintinueve-nuevos) ya salen en el juego** 🔀, con el visto bueno del autor (2027-01-01): los cinco enemigos, los ocho de las tramas y el Primero. Los otros quince salen cuando salga quien los lleva. Los rasos del Corazón Carmesí también, y están en [su documento](CARMESI.md#los-rasos).
 
+**Quien solo tiene skin,** sin cuerpo propio, está en [`SKINS.md`](SKINS.md): las 102 que mandó el autor, de quién es cada una, cómo se pone una nueva y a quién le falta todavía.
+
 ## Los Guardianes de Pórpora
 
 ![Los seis Guardianes desde los cuatro lados, junto a un jugador, y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-guardianes-porpora.png)

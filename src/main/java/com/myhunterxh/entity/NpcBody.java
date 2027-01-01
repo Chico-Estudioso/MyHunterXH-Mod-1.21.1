@@ -6,6 +6,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * El cuerpo propio de un personaje, tal como salió de Blockbench: {@code <id>_body}. Quien no está aquí lleva el de todos ({@code nen_npc}). Va con su skin, así que
@@ -19,6 +20,11 @@ import java.util.Map;
 public record NpcBody(String id, float size, float step, float tall) {
 
     private static final Map<String, NpcBody> BY_SKIN = new HashMap<>();
+    /**
+     * Las skins sin cuerpo propio que llevan cada brazo y cada pierna con su dibujo. El de todos copia los derechos en los izquierdos; el de las tramas, no. Una skin nueva se mira antes
+     * con {@code art_templates/personajes/revisar.py}, que dice si va aquí.
+     */
+    public static final Set<String> SIDED = Set.of("textures/entity/comerciante_ambulante.png", "textures/entity/mercader_tematico.png", "textures/entity/mercado_negro.png");
     /** Lo que avanza Illumi escondido, que va más largo que al paso. */
     private static final float HIDDEN = 31.7F;
 
@@ -84,6 +90,9 @@ public record NpcBody(String id, float size, float step, float tall) {
 
     @Nullable
     public static NpcBody of(ResourceLocation skin) { return BY_SKIN.get(skin.getPath()); }
+
+    /** ¿Lleva esa skin cada lado con su dibujo? Ver {@link #SIDED}. */
+    public static boolean isSided(ResourceLocation skin) { return SIDED.contains(skin.getPath()); }
 
     public static Collection<NpcBody> all() { return BY_SKIN.values(); }
 

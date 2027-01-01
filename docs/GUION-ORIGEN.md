@@ -256,9 +256,9 @@ La entrada de las seis está en el mismo distrito, **el Umbral**, que es el prim
 
 Son quince frases **del autor**, guiños a *Tokyo Ghoul*. Salen sueltas: una al pasar cerca de alguien, de vez en cuando, y otra al hablarle. No se repite ninguna hasta haber oído las demás que tocan. Se lee el japonés y, debajo y en gris, lo que quiere decir en tu idioma.
 
-![Los dos caníbales que ya tienen cara: un hombre de esmoquin verde, con un ojo ámbar, y una mujer con vestido granate, a la que le asoma un colmillo](img/canibales.jpg)
+![Los dos caníbales que ya salen, desde los cuatro lados: un vecino y una vecina con delantal, media cara negra, un ojo rojo encendido y un brazo oscuro](img/canibales.jpg)
 
-*Dibujo de sus skins, no una foto del juego. El detalle de él es un ojo; el de ella, un colmillo. Los dos llevan una boca, la marca de los suyos: él, bordada en la espalda; ella, en la hebilla.*
+*Dibujo de sus skins, no una foto del juego. Son las del autor: él, arriba; ella, debajo. [Las demás de su aldea](blockbench/SKINS.md) esperan su guion.*
 
 | | Quién | Cuándo | Se oye | Quiere decir |
 |---|---|---|---|---|

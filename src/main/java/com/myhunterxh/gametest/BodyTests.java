@@ -19,12 +19,14 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import java.awt.image.BufferedImage;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import javax.imageio.ImageIO;
 
 /** Los personajes con cuerpo propio: que estén sus archivos, que sepan hacer todo lo que se les puede pedir, que el paso apuntado sea el de sus piernas y que caigan a su manera. */
 @GameTestHolder(MyHunterXH.MOD_ID)
@@ -188,6 +190,23 @@ public final class BodyTests {
             check(helper, missing.isEmpty(), body.id() + " no tiene " + missing);
             if (!body.floats()) checkStep(helper, body.id(), "walk", body.step());
             else check(helper, step(clips.getAsJsonObject("walk"), bones) < 12, body.id() + " dice que flota, y da zancadas");
+        }
+        helper.succeed();
+    }
+
+    /** Quien lleva cada lado con su dibujo los tiene pintados los dos: si no, saldría sin brazo o sin pierna izquierda. */
+    @GameTest(template = FLOOR)
+    public static void bothSidesArePainted(GameTestHelper helper) throws Exception {
+        for (String skin : NpcBody.SIDED) {
+            check(helper, NpcBody.of(MyHunterXH.id(skin)) == null, skin + " tiene cuerpo propio: sobra en SIDED");
+            try (var in = BodyTests.class.getResourceAsStream("/assets/" + MyHunterXH.MOD_ID + "/" + skin)) {
+                check(helper, in != null, "Falta " + skin);
+                BufferedImage image = ImageIO.read(in);
+                check(helper, image.getWidth() == 64 && image.getHeight() == 64, skin + " no mide 64×64");
+                int holes = 0;
+                for (int x = 16; x < 48; x++) for (int y = 52; y < 64; y++) if (image.getRGB(x, y) >>> 24 != 255) holes++;
+                check(helper, holes == 0, skin + " tiene " + holes + " píxeles sin pintar en el lado izquierdo");
+            }
         }
         helper.succeed();
     }

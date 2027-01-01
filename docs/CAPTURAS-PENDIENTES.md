@@ -468,6 +468,7 @@ Trabajo `cliente (bestias)`. Se hacen solas: `gente-enemigos-*`, los cinco enemi
 | `-retratos`, `-enteros` | Se les ve la cara. No se corta la peluca de Rebeka Blue, los cuernos de Ardion ni las llamas de Ínfernal | ⬜ |
 | El Primero: sentado, levantándose y pegando | Al levantarse no da un salto, y la palma llega cuando duele | ⬜ |
 | `-sin-3d` | Cada uno con su skin normal, sin una raya sin pintar | ⬜ |
+| `gente-skins-delante`, `-detras`, `-retratos` | Los tres mercaderes y los dos caníbales con [su skin](blockbench/SKINS.md). El del mercado negro lleva una mano clara y otra oscura: si salen iguales, el brazo izquierdo está copiado | ⬜ |
 
 ## Las formas de raza
 

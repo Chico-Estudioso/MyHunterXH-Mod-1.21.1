@@ -90,6 +90,21 @@ Los argumentos los confirmaste tú; esto son detalles que puse yo. **Ya están e
 | **[Cazador de Tesoros](archivados/GUION-SIEMPRE-LLEGA-ANTES.md)** | Lance era amigo de quien hizo las tumbas, y lo olvidó: lo que se encierra en la caja, se olvida. Se insinúa algo de renacer. El tercer trozo del mapa sale de los cofres de campamentos y sitios con guardia |
 | **[Médico](archivados/GUION-LA-MISMA-CUENTA.md)** | Lázaro era quien decía en la ventanilla que no quedaban camas. Para cerrarle la técnica, tiene que querer él. El remedio de la última página es «Quedarse». Y el Invierno: arder quema la mitad, y mojarse da hambre |
 
+## 8. Las skins que mandaste
+
+Las 102 están [guardadas y miradas](blockbench/SKINS.md). Cinco ya salen en el juego. Lo que no sé:
+
+| | Pregunta | Lo que haría |
+|---|---|---|
+| **SK1** | El «Maestro» de los Blue, el de los Grin y el del Corazón Carmesí, ¿sustituyen a Rebeka Blue, Lepre BrisaDurmiente y Ardion, o son otra gente? Son personas distintas, y esos tres ya tienen cuerpo | Se quedan esos tres, y las nuevas son otros de la familia |
+| **SK2** | La «Cabeza de familia» y la «Mano derecha» del Corazón Carmesí, ¿quiénes son? Esos puestos ya los tienen Corazón Escarlata y Arteria Carmesí | Quienes mandan en su aldea del Continente, que no son los de la ciudad |
+| **SK3** | La ficha dice «Familia Carmín». ¿Es otro nombre del Corazón Carmesí? | Dejarlo en Corazón Carmesí |
+| **SK4** | El Cártel Ámbar: ¿quiénes son, dónde salen y tienen algo que ver con el Cartel Yevia? No están en ningún guion | Nada hasta que lo cuentes |
+| **SK5** | La ficha llama «Mercadera de telas» a quien en el juego es «Mercader Temático». Vende talismanes, sedas y estatuas. ¿Le cambio el nombre? | «Mercadera Temática» |
+| **SK6** | No ha venido gente corriente para los ciudadanos: los vecinos y los oficios son de las cinco razas, que viven escondidas. ¿Mandas seis u ocho personas normales? | Esperar a las tuyas, y no sacar a esas razas a la calle |
+| **SK7** | Ninguna de las nuevas trae nombre propio. ¿Quién lo lleva? | Al menos quien manda en cada aldea, su Huésped y las cabezas de familia. Se apuntan en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md) |
+| **SK8** | Los Yevia son la única familia sin sus ocho. ¿También los quieres? | Sí, pero no corre prisa |
+
 ## Cerradas hace poco
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
