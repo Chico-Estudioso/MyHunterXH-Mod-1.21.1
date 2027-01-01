@@ -27,6 +27,16 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe las bestias jugando.
 
+## [0.129.0] — 2027-01-01 — Los instructores, por fin desde el primer día
+
+- **El primer Hatsu, al alcance de todos.** Kurapika daba su prueba a partir de nivel 10; ahora, recién salido del Examen: a quien sabe pocas posturas le pide también encender y apagar el aura. Illumi cobra 2.000 Jenny en vez de 5.000, Gon te avisa y la misión lleva la cuenta.
+- **Lo que aprendes se pone solo en la barra,** en la primera ranura libre. La misión del primer Hatsu acaba al lanzarlo y te dice con qué teclas, las que tengas puestas.
+- **La Vena te deja elegir.** Su premio ofrece los Hatsus de tu tipo que nadie enseñaba. Antes, seis de esos ocho no salían nunca.
+- **Siempre hay a quién llamar.** Netero te da un número más por cada persona que llega a Confianza contigo, y ya no dice que no queda nadie cuando sí queda. Silva, Hisoka y Morel presentan a gente aunque sus vecinos estén en Greed Island.
+- **Méritos:** así se llama ahora lo que dan los encargos de la Asociación. El Fragmento de Estrella es solo el objeto que piden las técnicas de Maestro.
+- **Textos:** cómo se hace la carta de Silva, dónde viven de verdad Biscuit y Kortopi, y que Confianza abre el rango siguiente. Una sola palabra, «instructor», y una sola, «rama».
+- Aprobar la prueba da 11 de vínculo en vez de 10: con un bronce llegas justo a la segunda técnica.
+
 ## [0.128.0] — 2027-01-01 — La voz
 
 - **Buscador tiene su propia historia,** en cinco capítulos. Al elegir la profesión llama Hugo Sanz, que lleva la centralita a la que llama la gente que se ha perdido.

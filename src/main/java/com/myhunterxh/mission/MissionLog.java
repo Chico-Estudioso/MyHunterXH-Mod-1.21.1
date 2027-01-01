@@ -144,7 +144,7 @@ public final class MissionLog {
             State state = s.isDone(cap) ? State.DONE : s == now ? State.NOW : State.LATER;
             // A quien no ha pasado el Examen no se le cuenta lo de después.
             boolean hidden = !cap.isNenUnlocked() && s.ordinal() > FirstStep.EXAMEN.ordinal();
-            (state == State.DONE ? past : out).add(new Entry(Kind.STEP, s, state, hidden ? Component.literal("???") : s.title(), hidden ? tr("hidden") : s.text(cap), s.have(cap), s.need(),
+            (state == State.DONE ? past : out).add(new Entry(Kind.STEP, s, state, hidden ? Component.literal("???") : s.title(cap), hidden ? tr("hidden") : s.text(cap), s.have(cap), s.need(cap),
                     state == State.DONE ? GREEN : state == State.NOW ? StoryGuide.EXAM : GREY, hidden, () -> icon(s, hidden)));
         }
     }

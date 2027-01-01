@@ -191,6 +191,8 @@ final class MissionPanel {
 
     private static boolean isExaminer(Entry e) { return e.step() == FirstStep.EXAMINADOR && e.state() == State.NOW; }
 
+    private static boolean isAt(Entry e, FirstStep.Stage stage) { return e.step() == FirstStep.HATSU && FirstStep.isAt(ClientNenData.localPlayer(), stage); }
+
     private static boolean isGoing() { return ClientNenData.gpsTarget() != null; }
 
     private static void compass(GuiGraphics g, Minecraft mc, int cx, int cy, int r) {
@@ -246,13 +248,17 @@ final class MissionPanel {
                 send("gps:off");
             }));
         } else if (isExaminer(e)) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, signal, () -> send("gps:examiner")));
-        else if (e.kind() == Kind.NO_JOB || e.step() == FirstStep.ENCARGO && now) out.add(new NenScreen.Act(tr("find_board"), x, y, w, 18, signal, () -> send("gps:post")));
+        else if (e.kind() == Kind.NO_JOB || now && (e.step() == FirstStep.ENCARGO || isAt(e, FirstStep.Stage.SAVE))) out.add(new NenScreen.Act(tr("find_board"), x, y, w, 18, signal, () -> send("gps:post")));
         else if (e.kind() == Kind.HAPPENING) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, true, () -> send("gps:happening")));
         else if (e.kind() == Kind.PLOT && hangs()) out.add(open(mc, "open.posters", x, y, w, new WantedScreen(in)));
         else if (e.kind() == Kind.LOST || e.kind() == Kind.CALLS || e.kind() == Kind.PLOT && isLooking()) out.add(open(mc, "open.calls", x, y, w, new LostScreen(in)));
         else if (e.kind() == Kind.PLOT && e.state() == State.OPEN && Plots.canPoint(ClientNenData.localPlayer())) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, true, () -> send("plot:point")));
         else if (e.kind() == Kind.CALDERA) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, signal, () -> send("gps:caldera")));
         if (doors == null || !out.isEmpty()) return;
+        if (now && isAt(e, FirstStep.Stage.CAST)) {
+            out.add(open(mc, "open.hatsus", x, y, w, new HatsuLoadoutScreen()));
+            return;
+        }
         boolean call = now && (e.kind() == Kind.STORY || e.step() == FirstStep.HATSU || e.step() == FirstStep.GON || e.step() == FirstStep.NETERO);
         if (call || e.kind() == Kind.LESSONS) out.add(new NenScreen.Act(tr("contacts"), x, y, w, 18, true, doors.contacts));
         else if (e.kind() == Kind.COLISEUM) out.add(new NenScreen.Act(tr("open.coliseum"), x, y, w, 18, true, doors.coliseum));

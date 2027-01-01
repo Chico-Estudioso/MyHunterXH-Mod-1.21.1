@@ -117,6 +117,9 @@ public final class HatsuUmbrellas {
         return out;
     }
 
+    /** ¿Es de las que aún no enseña ningún instructor? Son las que puede regalar La Vena. */
+    public static boolean isRare(String techniqueId) { return !BY_TECHNIQUE.containsKey(techniqueId); }
+
     /** Busca el nodo de una técnica dentro de su paraguas (null si no pertenece a ninguno). */
     public static Node nodeOf(String techniqueId) {
         Umbrella u = BY_TECHNIQUE.get(techniqueId);

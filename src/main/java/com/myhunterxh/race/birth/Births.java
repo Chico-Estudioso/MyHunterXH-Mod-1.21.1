@@ -3,6 +3,7 @@ package com.myhunterxh.race.birth;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.hatsu.HatsuRegistry;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.NenFlavor;
 import com.myhunterxh.hatsu.TwoStep;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -16,7 +17,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 
-import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -45,9 +45,11 @@ public final class Births {
     public static int vials(RaceState state) { return NenConfig.COMMON.birthVials.get() + (int) Math.round(state.worth(Change.RESERVA)); }
 
     /** Los Hatsus que le ha enseñado alguien o que se ha hecho. El de nacimiento no cuenta: ese viene solo. */
-    public static int learned(INenCapability cap) {
-        return (int) cap.getLearnedHatsu().stream().filter(id -> !(HatsuRegistry.get(id) instanceof BirthHatsu)).count();
+    public static List<String> taught(INenCapability cap) {
+        return cap.getLearnedHatsu().stream().filter(id -> !(HatsuRegistry.get(id) instanceof BirthHatsu)).toList();
     }
+
+    public static int learned(INenCapability cap) { return taught(cap).size(); }
 
     /** Una vez por segundo: se despierta si le toca, y si ya estaba despierto y no lo tiene, es que ha renacido. */
     public static void tick(ServerPlayer p, INenCapability cap) {
@@ -56,19 +58,9 @@ public final class Births {
         boolean wakes = !state.isAwake() && cap.isNenUnlocked() && cap.getHunterLevel() >= level();
         if (wakes) state.wake(vials(state));
         if (!state.isAwake() || cap.hasLearnedHatsu(own.id())) return;
-        cap.learnHatsu(own.id());
-        equip(cap, own.id());
+        Loadout.learn(cap, own.id());
         NenCapabilityProvider.sync(p);
         if (wakes) tell(p, own);
-    }
-
-    /** En la primera ranura libre. Con las ocho llenas se queda en la lista. */
-    private static void equip(INenCapability cap, String id) {
-        List<String> on = new ArrayList<>(cap.getEquippedHatsus());
-        int free = on.indexOf("");
-        if (free < 0 || on.contains(id)) return;
-        on.set(free, id);
-        cap.setEquippedHatsus(on);
     }
 
     private static void tell(ServerPlayer p, BirthHatsu own) {

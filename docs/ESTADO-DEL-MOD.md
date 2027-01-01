@@ -195,10 +195,11 @@ Inframundo. Doc: `DISENO-GACHA.md`.
   - `ExamCheck` juega el Examen entero en la CI con cada equipo y falla si el consejo deja de ser verdad: líneas `EXAMEN`.
 - **Teléfono** 🟡: `HunterPhone` + apps (Bestiary, GPS, misiones, contactos, historias Gon/Netero). La brújula es de `phone/Compass`, que guarda el rumbo con el jugador y se lo devuelve al entrar (#346). Las visitas, en `phone/Visits`: llegan andando, avisan antes de irse y no
   vienen en mitad de una pelea. Rehecho en #309, **sin confirmar en juego**.
-- **Instructores** 🟡 (`mentor/`): rehechos en #309, **sin confirmar en juego**. Diseño en `DISENO-INSTRUCTORES.md`.
+- **Instructores** 🟡 (`mentor/`): rehechos en #309 y repasados en #PRIN1, **sin confirmar en juego**. Diseño en `DISENO-INSTRUCTORES.md`; lo que se encontró, en `REVISION-INSTRUCTORES.md`.
   - `Teacher`: los dieciocho, con su rango, dónde viven, qué enseñan, su prueba y cuándo empiezan a enseñar.
   - `Learning`: lo que falta para aprender una técnica, se mire desde donde se mire. `Bonds`: el vínculo (0 a 100) y lo que da. `BondState`, lo que se guarda.
-  - `lesson/`: siete lecciones (`Lesson` y una clase por cada una). Quien la da es un `Coach`: un instructor o alguien del clan.
+  - `lesson/`: siete lecciones (`Lesson` y una clase por cada una). Quien la da es un `Coach`: un instructor o alguien del clan. Las seis primeras las juega la CI con alguien recién salido del Examen.
+  - `hatsu/Loadout`: aprender un Hatsu y ponerlo en la barra, se aprenda como se aprenda. `story/FirstStep.Stage`: por dónde va el primero, de conocer a alguien a lanzarlo.
 - **Tu clan** 🟡 (`company/`): **sin confirmar en juego**. Diseño en `DISENO-CLAN.md`. Su estandarte es `Flag`: lo cuelga `Works.hang` donde dice cada plano, y se elige en `ClanFlagScreen`.
   - `Clans` guarda los del mundo (fichero `myhunterxh_clanes`) y cuenta los segundos; `Clan` es uno: gente, caja, Arca, edificios, encargos y libro.
   - `BuildingKind` y `Plans`: los once edificios y sus planos a tres niveles. `Plots` dice si caben y `Works` los levanta bloque a bloque y los vigila.
