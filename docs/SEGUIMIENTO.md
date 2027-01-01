@@ -615,6 +615,16 @@ Pedido por el autor (2027-01-01): las habilidades natas no convencen. Diseño: [
 | RE-3 | [La historia de los instructores](GUION-INSTRUCTORES.md): quién es cada cual, cómo se cruzan y cómo se les conoce. Confirmada | 🔨 Hechos el motor, los seis primeros encargos y cómo se llega a los demás. Faltan los otros encargos, los mensajes, los ocho asuntos y los doce nuevos | #NUEVO |
 | RE-4 | Siempre hay una misión: al acabar el Examen se sabe a quién ver y cómo, y todo lo que se pueda hacer sale en la lista | 🔀 | #NUEVO |
 
+### Bloque 45 — Lo que pesa cada cosa
+
+Pedido por el autor (2027-01-01): primero los Hatsus, después las posturas a puño y lo último las armas. Las cuentas: [`BALANCE.md`](../BALANCE.md) §44.
+
+| Código | Qué | Estado | PR |
+|---|---|---|---|
+| PE-1 | La escala, el aura que devuelve cada golpe y los puños con aura | 🔀 | #NUEVO |
+| PE-2 | El consejo, el Libro y la comparación de la Tarjeta | 🔀 | #NUEVO |
+| PE-3 | Las pruebas de combate se juegan con Hatsus y a puño (`gametest/Hand`), y `WeightTests` mide la escala | 🔀 Sin pasar por la CI | #NUEVO |
+
 ### En paralelo
 
 | Código | Qué | Estado |
@@ -1301,9 +1311,23 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T656 | El Primero, con su cuerpo | #NUEVO | 🔀 | El Palacio de la tercera vida. ¿Impone sentado? |
 | T657 | Los mercaderes y los caníbales, con su cara | #NUEVO | 🔀 | Un Comerciante Ambulante, la plaza del Mercado de Naipe y `/hxh aldea gente canibal`. ¿Se distingue de lejos quién vende qué? ¿Te molesta que Naipe lleve la misma que la mercadera? |
 
+| T670 | Un arma contra quien domina el Nen | #NUEVO | 🔀 | A nivel 40, contra un Guardia Real: primero solo con la espada, luego a puño en Ren, y luego con toda la barra. ¿Se nota el orden? ¿Sale el consejo? |
+| T671 | Pegar para cargarse | #NUEVO | 🔀 | Un jefe a tu nivel. ¿Te da el aura para ir lanzando toda la pelea, o te quedas seco? |
+| T672 | Al salir del Examen | #NUEVO | 🔀 | Del nivel 5 al 20, con una espada de hierro. **¿Algo se vuelve un muro?** |
+| T673 | Entre personas | #NUEVO | 🔀 | Dos con Nen: uno con netherita y Filo V, otro a puño y con Hatsus |
+
 ---
 
 ## Diario
+
+### 2027-01-01 — Hatsus, puños y armas, por ese orden (#NUEVO)
+
+- **Pedido por el autor:** que las espadas hagan mucho menos y que los Hatsus sean la parte principal. La escala es suya: Hatsus, posturas a puño y armas.
+- **Cómo queda, en cuentas:** a nivel 40, en un minuto y contra quien domina el Nen, los Hatsus hacen dos tercios del daño. Solo a puño se hace un 67 % más que solo con la espada, y la espada hace el 28 % de lo que hacía.
+- **Lo que no cuadra:** a nivel 20 los Hatsus se quedan por debajo de la mitad en un minuto, porque hay dos o tres y poca aura. Y quien lanza sin pegar se queda seco.
+- **Las pruebas ya no pelean solo con la espada.** Todas usan la misma mano, que lanza lo que esa persona podría tener y pega entre medias. Ninguna pide menos que antes, salvo los topes de la fusión y de las formas, que ahora se comparan con una barra entera.
+- **Preguntas para el autor:** PE1 a PE3, en [`DECISIONES.md`](DECISIONES.md#9-lo-que-pesa-cada-cosa-en-una-pelea).
+- **Falta:** todo lo medido. Mirar las líneas `PESO`, `JEFE`, `GIGANTE`, `COLISEO`, `TORNEO`, `EXPEDIENTE`, `SUELTO`, `ESCUADRON`, `ALFA JUGADA`, `PAREJA`, `FUSION` y `FORMA` de la CI, y jugarlo (T670 a T673).
 
 ### 2027-01-01 — Las skins del autor, repasadas (#NUEVO)
 

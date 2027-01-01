@@ -298,16 +298,19 @@ Antes de tocar un número de los enemigos corrientes, mira qué le pasa a la cur
 
 ```
 python3 art_templates/balance/curva.py                         cuánta vida cuesta un encuentro a cada nivel: lo que hay (D) y las otras tres
+python3 art_templates/balance/curva.py hatsus                  lo mismo según lo que lleves: la barra entera, dos, uno, solo puños o solo espada
 python3 art_templates/balance/curva.py enemigo <id>            uno solo, de nivel 1 a 100
 python3 art_templates/balance/curva.py calibrar <registro>     lo compara con lo que midió la CI
 python3 art_templates/balance/curva.py dibujar                 rehace las gráficas
 ```
 
 - **Lee los números del código** (`NenConfig`, `ModWorldNpcs` y las apariciones). Un cambio tuyo ya cuenta.
-- **Las fórmulas están copiadas.** Si cambias una de `CombatNenEvents`, `FoeGrowth`, `NenAttributes`, `NenCombatGoal`, `Reflex`, `Knack` o `Band`, cámbiala también ahí.
+- **Las fórmulas están copiadas.** Si cambias una de `CombatNenEvents`, `FoeGrowth`, `NenAttributes`, `Weight`, `NenCombatGoal`, `Reflex`, `Knack` o `Band`, cámbiala también ahí.
 - **Calibra antes de fiarte.** El registro es el del trabajo `build` de la CI: busca las líneas `ENEMIGO`, `SUELTO` y `ESCUADRON`. Las de los golpes tienen que salir iguales.
 - **Para probar una idea**, añade una línea a `CURVES`. Un enemigo nuevo se pone en `ModWorldNpcs` con su `npc_<id>.json`, y las cuentas ya lo ven.
-- **No sabe de Hatsus, de esquivar ni de costumbres**, ni de los jefes. Después manda la CI, y luego jugarlo.
+- **Pelea con los Hatsus que podría tener y a puño**, como la mano de las pruebas (`gametest/Hand`, de donde lee lo que quita cada uno). Da por hecho que aciertan y que cada uno le da a una sola persona.
+- **Las líneas `ENEMIGO` cuentan espadazos enteros**: la vida que tiene, no lo que se tarda.
+- **No sabe de esquivar ni de costumbres**, ni de los jefes. Después manda la CI, y luego jugarlo.
 
 **Un enemigo corriente nuevo**, en este orden: su línea en `ModWorldNpcs` y su huevo en `ModItems` · `neoforge/biome_modifier/npc_<id>.json` · su aspecto, una función en
 `art_templates/foes/generar.py` · `foe/Habits` · `phone/Bestiary` · `hunt/PreyBook` · `events/NpcDropEvents` · los textos · su fila en `FoeTests`. `LooseTests` juega sola la pelea de todos los que salen sueltos. Si sube a

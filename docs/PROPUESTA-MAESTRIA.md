@@ -2,6 +2,9 @@
 
 🟦 **Espera al autor. No hay nada construido.** Desarrolla el punto 4 de [`PROPUESTA-COMBATE-Y-MODULOS.md`](PROPUESTA-COMBATE-Y-MODULOS.md#4-que-gane-quien-mejor-lo-usa) con lo ya decidido (ME1 a ME5). Faltan cinco respuestas, al final.
 
+⚠️ **Las cuentas con espada son de antes de [la escala](../BALANCE.md) (§44, 2027-01-01).** Entre personas de nivel 30 o más, una espada le quita al otro el 28 % de lo que pone aquí: hacen falta unas 3,6 veces más golpes. El Ko y los Hatsus siguen igual. Los cuadros de «quién gana» y el combate del punto 4 hay que repetirlos, a puño,
+**antes de construir**. La idea no cambia.
+
 **La idea en tres frases.** Cubrirse gana a pegar. El Ko gana a cubrirse. Pegar gana al Ko. El nivel sigue contando, pero lo que da es margen para fallar.
 
 **Con leer los puntos 2, 4 y 7 basta para contestar.** El 5 y el 6 son para construirlo.
@@ -217,7 +220,7 @@ Las pruebas de la CI pelean casi siempre en Ten, con espada y sin maestría, as�
 
 Lo que pasa entre dos personas solo lo prueba el trabajo `red`. **Nada de esto dice si es divertido:** eso, jugándolo.
 
-**Ojo con el Shu.** Ya está aprobado que una espada sin Shu aproveche menos la postura. Si entra antes, estas cuentas hay que repetirlas.
+**Ojo con el Shu.** Estaba aprobado que una espada sin Shu aprovechara menos la postura. En su lugar ha entrado [la escala](../BALANCE.md) (§44): sin Shu pasa el 28 % del golpe y con él, el 33 %.
 
 ## 6. En qué orden
 

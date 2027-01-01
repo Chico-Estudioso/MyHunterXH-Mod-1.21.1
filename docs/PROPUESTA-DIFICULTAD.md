@@ -6,6 +6,8 @@
 
 *Gráfica hecha con cuentas, no jugando. Un encuentro normal es la media de los enemigos que salen sueltos a ese nivel, contando más a los que más salen.*
 
+⚠️ **Todo lo de este documento son cuentas de alguien que pelea solo con la espada, y de antes de [la escala](../BALANCE.md) (§44).** Con sus Hatsus, el mismo encuentro cuesta bastante menos; y solo con la espada, ahora, bastante más desde el nivel 30. Cuánto, con `curva.py hatsus`.
+
 ## Qué se nota
 
 - **Antes, del nivel 5 en adelante un encuentro normal te quitaba alrededor de un 5 % de la vida.** A nivel 58, un 3 %. Ahora, entre el 15 y el 25 % casi todo el camino hasta renacer.

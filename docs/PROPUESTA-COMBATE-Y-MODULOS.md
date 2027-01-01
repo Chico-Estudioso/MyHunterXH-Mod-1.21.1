@@ -69,6 +69,8 @@ De un solo golpe ganan el Ko y los Hatsus: a nivel 60, el Ko a puño quita 262 y
    | Con Shu | 99 | 112 | 124 |
 
    Los jefes están medidos con una espada sin Shu: habría que medirlos otra vez.
+
+   ✅ **Superado (2027-01-01):** ha entrado la escala del autor, [`BALANCE.md`](../BALANCE.md) §44. Contra quien domina el Nen, sin Shu pasa el 28 % del golpe y con él, el 33 %, en cualquier postura. Contra los demás, un arma sigue como en la primera fila.
 2. **Maestría de espada**, que hoy cuenta los usos y no da nada más que un Emblema. Que dé **alcance a algunos Hatsus** cuando se lleva una espada con Shu, y no daño.
 3. **De paso:** que las habilidades del arma salten solo con golpes de verdad, porque hoy saltan también con los Hatsus; un tope al robo de aura; un Sangrado que se note; y pedir el nivel 40 que dice el árbol, que hoy no lo mira nadie.
 

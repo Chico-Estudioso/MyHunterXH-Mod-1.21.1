@@ -258,6 +258,11 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     (`TraceGame`). Lo que lleva escrito un objeto es su `Ink`, en su propia etiqueta. **El pergamino de guardar no pierde ni duplica nada** (`LetterTests.aScrollLosesNothing`), y el de técnica no sirve para encadenar: una recarga para todos (`Written.REST`). Un Hatsu que pida un segundo toque, abra una pantalla o deje algo en la mano lleva
     `.unwritten()` en su ficha. Mirar las líneas `LETRA` y `PERGAMINO` y las fotos `gui-letras*` y `letras-*` de la CI. Para probar: `/hxh letra [todas|trampa|escondida|olvidar]`.
 
+91. **Lo que pesa cada cosa en una pelea** (`nen/system/Weight`, [`BALANCE.md`](BALANCE.md) §44): orden del autor (2027-01-01) y **regla fija: primero los Hatsus, después los puños con una postura y lo último las armas.** Contra quien domina el Nen, un arma apenas hace nada y de una vez nunca más que un puñetazo; cada golpe que llega devuelve aura.
+    Contra quien no lo usa, y contra los de la calle (`FoeGrowth.isStreet`), un arma hace lo de siempre. Solo cuenta para lo que pega quien juega. Lo que pegue un arma sin ser un golpe de cerca (un corte que vuela, una flecha que salta) va dentro de `Weight.with(arma, …)`; lo que sea un puñetazo dado con otra forma, en `Weight.bare(…)`; lo demás cuenta como Hatsu.
+    **Los números se tocan en la sección `weight`, no en el daño de un Hatsu.** Quien pelee por una persona en una prueba lo hace con `gametest/Hand`, que lanza lo que esa persona podría tener y pega entre medias, y se cierra con `end()`: `fighting`, `aiming` si el rival tiene una regla que descubrir, `measuring` para medir. Las líneas
+    `ENEMIGO`, `ALFA` y `EQUIPO` cuentan espadazos enteros: son vida, no tiempo. Mirar las líneas `PESO` de la CI.
+
 ## Estado del proyecto (traspaso de sesión)
 
 > **📍 Mapa maestro al día:** ver **[`docs/ESTADO-DEL-MOD.md`](docs/ESTADO-DEL-MOD.md)** — estado de TODOS los

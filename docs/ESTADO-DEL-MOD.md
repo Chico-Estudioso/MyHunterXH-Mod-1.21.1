@@ -62,6 +62,8 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
   - 🔀 **Cinco nuevos**, solo sueltos: el que despierta contigo, el veterano de la mafia, el del escudo, el que te persigue y el tirador. Lo que solo sabe hacer uno es un `foe/Knack`; config `knacks`. Medidos por `LooseTests`.
     🟨 **Nombres y lore pendientes**: van con el de su papel. Doc: `PROPUESTA-DIFICULTAD.md`.
 - **Combate** ✅: `NenCombat` (multiplicadores por cobertura + **Colapso de Aura**), `NenRegeneration`.
+  - 🔀 **Lo que pesa cada cosa** (`nen/system/Weight` y `WeightEvents`, #NUEVO): contra quien domina el Nen, primero los Hatsus, después el puño con aura y lo último las armas, y cada golpe que llega devuelve aura. El puño con aura lo pone `NenAttributes`. Config `weight`. Lo miden `WeightTests` (líneas `PESO`);
+    la mano que pelea en todas las pruebas es `gametest/Hand`. `BALANCE.md` §44.
 - **Clanes/roles/tipos** ✅: `HunterClan`+`ClanPassives`, `HunterRole`+`profession/`, `NenType` (6+UNKNOWN, hexágono).
 - **Gigantes** 🔀 (`giant/`): los combates de Kolumflower y PilarDeath, con los ataques que su modelo ya tenía animados. Aún fuera de la historia: `/hxh gigante <cuál>`. Config `giants`. Doc: `DISENO-GIGANTES.md`.
 - **Profesiones** 🔀 (`profession/`): seis, con cinco grados cada una. Con qué suben y lo que dan, solo en `Professions`; lo que lleva cada cual, en `ProfessionState`. Ninguna pega más fuerte. Config `profession`.

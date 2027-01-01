@@ -32,6 +32,16 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.160.0] — 2027-01-01 — Hatsus, puños y armas, por ese orden (#NUEVO)
+
+- **Contra quien domina el Nen,** lo que más pesa son los Hatsus. Después, los puños con una postura. Lo último, las armas: le quitan alrededor de un tercio de lo que le quitaban, con Shu algo más, y de una vez nunca más que un puñetazo.
+- **Los puños llevan aura:** con la mano vacía y en Ten, Ryu o Ren pegan bastante más, y más con cada nivel.
+- **Cada golpe que llega te devuelve aura,** y a puño tres veces más que con un arma. Pegas para cargarte y rematas con un Hatsu. De animales tranquilos y de los tuyos no vuelve nada.
+- **Crece con el nivel del otro:** nada hasta el 12, entero desde el 30. Contra animales, zombis, aspirantes del Examen y gente de la calle, un arma sirve como siempre. Entre personas vale la misma regla.
+- **Ningún Hatsu pega más que antes.**
+- **Se cuenta en el juego:** un consejo la primera vez que tu arma no le hace nada a alguien, una parte en el Libro, y «¿Qué me falta?» de la Tarjeta ya cuenta los puños y los Hatsus de tu barra.
+- **Retoques:** los rivales del Coliseo aguantan más, las formas Armazón y Rampage pegan algo más, y a la Estatua ya no la saca de su sitio un Hatsu a pie: hay que correr.
+
 ## [0.159.0] — 2027-01-01 — Los mercaderes, con su cara (#NUEVO)
 
 - **El Comerciante Ambulante, el Mercader Temático y el del Mercado Negro** dejan de ser la misma paloma: cada uno lleva su skin, las tres del autor. También se ven en la caravana, en la subasta y en tres luchadores del Coliseo.
