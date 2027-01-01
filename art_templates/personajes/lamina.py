@@ -19,7 +19,13 @@ K, HUECO, FILA = 5, 150, 222
 
 
 def letra(n, negrita=False):
-    return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if negrita else ''), n)
+    # DejaVu en la nube; en Windows, Segoe.
+    for f in ('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if negrita else ''), 'segoeuib.ttf' if negrita else 'segoeui.ttf'):
+        try:
+            return ImageFont.truetype(f, n)
+        except OSError:
+            pass
+    return ImageFont.load_default(n)
 
 
 def archivo(piel):

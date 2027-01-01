@@ -4,15 +4,15 @@
 
 | | Cuántos | Falta |
 |---|---|---|
-| [1. Instructores nuevos](#1-los-doce-instructores-nuevos) | 12 | La skin. Nombre ya tienen |
-| [2. Enemigos nuevos](#2-los-cinco-enemigos-nuevos) | 5 | El nombre. Skin tienen una provisional |
-| [3. Las tres familias](#3-las-tres-familias) | 4 | Nombre y skin |
+| [1. Instructores nuevos](#1-los-doce-instructores-nuevos) | 12 | La imagen de **Komonrra**. Los otros once tienen cuerpo (#368) y falta engancharlos |
+| [2. Enemigos nuevos](#2-los-cinco-enemigos-nuevos) | 5 | Su historia. Nombre y cuerpo ya tienen, y salen con ellos en el juego (#371) |
+| [3. Las tres familias](#3-las-tres-familias) | 4 | Nada tuyo. Nombre y cuerpo ya tienen (#368) |
 | [4. Las otras cinco aldeas](#4-las-otras-cinco-aldeas) | 55 | El nombre. Skin ya tienen. **Mejor las últimas:** aún no tienen guion |
 | [5. Lo que pide modelo 3D](#5-lo-que-pide-modelo-3d) | 4 | Lo hace la sesión de Blockbench. Tú eliges uno de los bocetos del Primero |
 | [6. Los que ya están en el juego](#6-los-que-ya-están-en-el-juego) | 82 | Nada. Solo si quieres cambiarles la cara |
 | [7. Las familias y el Cártel Ámbar](#7-las-familias-y-el-cártel-ámbar) | 44 | El nombre y quiénes son. Skin ya tienen |
 
-**Por orden:** los doce instructores son lo siguiente que se construye, así que son los que más prisa tienen. Luego, los cinco enemigos.
+**Por orden:** los doce instructores son lo siguiente que se construye, así que son los que más prisa tienen.
 
 Las tramas de los linajes traerán más gente. Cuando tengan guion, se añaden aquí.
 
@@ -35,18 +35,18 @@ Hay tres maneras, y puedes mezclarlas:
 
 | Papel o persona | Nombre | Cómo es | Archivo | Skin o 3D | Hecho |
 |---|---|---|---|---|---|
-| **Machi** | ✅ | Coleta alta, ropa de coser y una almohadilla de agujas en la muñeca. Hermana de Quilate | `machi.png` | ✏️ | ⬜ |
-| **Kalluto** | ✅ | Kimono oscuro, un abanico y papelitos pegados | `kalluto.png` | ✏️ | ⬜ |
-| **Melody** | ✅ | Bajita, con una flauta. Está siempre escuchando | `melody.png` | ✏️ | ⬜ |
-| **Nobunaga** | ✅ | Moño, kimono y una katana que no suelta | `nobunaga.png` | ✏️ | ⬜ |
+| **Machi** | ✅ | Coleta alta, ropa de coser y una almohadilla de agujas en la muñeca. Hermana de Quilate | `machi.png` | Skin, en el #368 | 🔨 |
+| **Kalluto** | ✅ | Kimono oscuro, un abanico y papelitos pegados | `kalluto.png` | Skin, en el #368 | 🔨 |
+| **Melody** | ✅ | Bajita, con una flauta. Está siempre escuchando | `melody.png` | Skin, en el #368 | 🔨 |
+| **Nobunaga** | ✅ | Moño, kimono y una katana que no suelta | `nobunaga.png` | Skin, en el #368 | 🔨 |
 | **Komonrra** | ✅ | No ve, y nunca ha visto. Siempre con una túnica **verde y negra**. Da masajes | `komonrra.png` | ✏️ | ⬜ |
-| **Kuin Lila** | ✅ | Ochenta años y una espalda rectísima. Leyenda entre los Potenciadores | `kuin_lila.png` | ✏️ | ⬜ |
-| **Porporoncho Sharp** | ✅ | Pinta encima de todo, también de su ropa | `porporoncho_sharp.png` | ✏️ | ⬜ |
-| **Quilate** | ✅ | Lleno de oro de los pies a la cabeza. Hermano de Machi: que se parezcan | `quilate.png` | ✏️ | ⬜ |
-| **Virsical** | ✅ | Cava. Tierra hasta en el pelo | `virsical.png` | ✏️ | ⬜ |
-| **Ronoban** | ✅ | Barre virutas de hierro, y las virutas le siguen | `ronoban.png` | ✏️ | ⬜ |
-| **Sosta** | ✅ | Curaba a los heridos de los dos lados. Lleva tiempo en una celda | `sosta.png` | ✏️ | ⬜ |
-| **Ínfernal** | ✅ | Vive dentro de un horno. Puños quemados | `infernal.png` | ✏️ | ⬜ |
+| **Kuin Lila** | ✅ | Ochenta años y una espalda rectísima. Leyenda entre los Potenciadores | `kuin_lila.png` | Imagen, en el #368 | 🔨 |
+| **Porporoncho Sharp** | ✅ | Pinta encima de todo, también de su ropa | `porporoncho_sharp.png` | Imagen, en el #368 | 🔨 |
+| **Quilate** | ✅ | Lleno de oro de los pies a la cabeza. Hermano de Machi: que se parezcan | `quilate.png` | Imagen, en el #368 | 🔨 |
+| **Virsical** | ✅ | Cava. Tierra hasta en el pelo | `virsical.png` | Imagen, en el #368 | 🔨 |
+| **Ronoban** | ✅ | Barre virutas de hierro, y las virutas le siguen | `ronoban.png` | Imagen, en el #368 | 🔨 |
+| **Sosta** | ✅ | Curaba a los heridos de los dos lados. Lleva tiempo en una celda | `sosta.png` | Imagen, en el #368 | 🔨 |
+| **Ínfernal** | ✅ | Vive dentro de un horno. Puños quemados | `infernal.png` | Imagen, en el #368 | 🔨 |
 
 Quiénes son y qué les pasa, en [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md). 🟨 Lo de cómo visten los cuatro primeros lo he puesto yo, por si te sirve de idea. «Ínfernal» lo tengo con esa tilde.
 
@@ -54,15 +54,15 @@ Quiénes son y qué les pasa, en [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md
 
 ![Los cinco, de frente y de espaldas](img/enemigos-sueltos.png)
 
-*Dibujo de sus skins provisionales, no una foto del juego. De izquierda a derecha, en el orden de la tabla.*
+*Dibujo de sus skins provisionales, no una foto del juego. De izquierda a derecha, en el orden de la tabla. Las de verdad salen de las imágenes del autor, y están en el #368.*
 
 | Papel o persona | Nombre | Cómo es | Archivo | Skin o 3D | Hecho |
 |---|---|---|---|---|---|
-| El que despierta contigo | ✏️ | Alguien como tú al empezar: despierta el Nen delante de ti | `despierta_contigo.png` | Provisional | ⬜ |
-| El veterano de la mafia | ✏️ | Traje de los buenos, y ya ha visto de todo. Da órdenes | `veterano_mafia.png` | Provisional | ⬜ |
-| El del escudo | ✏️ | Ancho, con un escudo de aura verde por delante | `escudo_nen.png` | Provisional | ⬜ |
-| El que te persigue | ✏️ | Ligero, polvo en las botas. No te suelta | `perseguidor_nen.png` | Provisional | ⬜ |
-| El tirador | ✏️ | Pelea de lejos. Un ojo mejor que el otro | `tirador_nen.png` | Provisional | ⬜ |
+| El que despierta contigo | **Yango Sergon** ✅ | Alguien como tú al empezar: despierta el Nen delante de ti. Medio pelo negro y medio morado | `despierta_contigo.png` | Imagen, en el juego (#371) | 🔀 |
+| El veterano de la mafia | **Sargento Escarlata** ✅ | Boina roja, sin camisa y con un fénix en la espalda. Ya ha visto de todo. Da órdenes | `veterano_mafia.png` | Imagen, en el juego (#371) | 🔀 |
+| El del escudo | **Krust Goldon** ✅ | Ancho, de casco con penacho y capa, con un escudo pintado | `escudo_nen.png` | Imagen, en el juego (#371) | 🔀 |
+| El que te persigue | **Denkonito** ✅ | Ligero, descalzo y con el pelo hecho de relámpagos. No te suelta | `perseguidor_nen.png` | Imagen, en el juego (#371) | 🔀 |
+| El tirador | **Pirs Sitto** ✅ | Pelea de lejos, con unas gafas de tiro enormes | `tirador_nen.png` | Skin, en el juego (#371) | 🔀 |
 
 Su historia también es tuya ([DF4](DECISIONES.md#2-el-bloque-grande)). Si me dejas una frase de cada uno, la uso para lo que dicen.
 
@@ -72,10 +72,10 @@ Salen con los renaceres tercero a quinto, que van más adelante. Sin prisa. Lo d
 
 | Papel o persona | Nombre | Cómo es | Archivo | Skin o 3D | Hecho |
 |---|---|---|---|---|---|
-| 🔵 Quien te enseña los Hatsus de los **Blue** | ✏️ | Mar abierto y Campo de niebla. Del guion que quedó aparcado saldría **Bernarda Blue**: sentada, con vendas limpias y llena de golpes que no le han dado | `blue_maestro.png` | ✏️ | ⬜ |
-| 🟢 Quien te enseña el de los **Grin** | ✏️ | Dos en uno. Del mismo guion: uno solo, cuando van siempre de dos en dos, y con medio lado de la ropa descosido | `grin_maestro.png` | ✏️ | ⬜ |
-| 🔴 Quien te enseña los del **Corazón Carmesí** | ✏️ | Ritual de sangre y Cinco corazones. De este no hay nada escrito | `carmesi_maestro.png` | ✏️ | ⬜ |
-| ⚪ Quien lleva el libro de los **Yevia** | ✏️ | Contable. Visera, tinta hasta el codo y el libro atado a la muñeca. Habla como un recibo | `yevia_libro.png` | ✏️ | ⬜ |
+| 🔵 Quien te enseña los Hatsus de los **Blue** | **Rebeka Blue** ✅ | Mar abierto y Campo de niebla. Peluca altísima con perlas y flores, vestido de gala y vendas por debajo | `blue_maestro.png` | Imagen, en el #368 | 🔨 |
+| 🟢 Quien te enseña el de los **Grin** | **Lepre BrisaDurmiente** ✅ | Dos en uno. Orejas de punta, el trébol con su hoja negra y zapatos de punta enroscada | `grin_maestro.png` | Imagen, en el #368 | 🔨 |
+| 🔴 Quien te enseña los del **Corazón Carmesí** | **Ardion** ✅ | Ritual de sangre y Cinco corazones. Cuernos, bigote blanco, frac granate, una mano de garras y el bastón | `carmesi_maestro.png` | Imagen, en el #368 | 🔨 |
+| ⚪ Quien lleva el libro de los **Yevia** | **Milo Lucifer** ✅ | Abrigo negro con cuello y puños de piel, la cruz en la frente y las yemas moradas | `yevia_libro.png` | Imagen, en el #368 | 🔨 |
 
 ## 4. Las otras cinco aldeas
 
