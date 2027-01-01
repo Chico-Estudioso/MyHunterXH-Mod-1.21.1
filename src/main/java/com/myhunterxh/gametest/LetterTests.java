@@ -243,8 +243,9 @@ public final class LetterTests {
         p.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
         p.setItemInHand(InteractionHand.MAIN_HAND, sword);
 
-        Mob foe = husk(s, 0, 2), near = husk(s, 1.2, 2.4), his = user(husk(s, -1.5, 2));
-        Wolf pet = s.pet(s.at(0.3, 0, 3.2));
+        // Separados lo justo: a quien esté pegado le llega además el barrido de la espada, que es de Minecraft y no mira de quién es.
+        Mob foe = husk(s, 0, 2), near = husk(s, 1.9, 2.4), his = user(husk(s, -2, 2));
+        Wolf pet = s.pet(s.at(0.3, 0, 4));
         float[] lost = new float[4], was = new float[2];
         Runnable hit = () -> {
             foe.setHealth(1000);

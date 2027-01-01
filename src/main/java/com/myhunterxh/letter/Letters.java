@@ -111,6 +111,7 @@ public final class Letters {
         if (took < (copies ? copyTicks(g) * 50L : Math.round(samples.length * Recording.STEP * 1000))) return; // ni le ha dado tiempo a hacerla
         int note = copies ? copyNote(NenCapabilityProvider.get(p).letters().best(g)) : Recording.replay(new TraceGame(g), samples);
         LetterResultPacket result = write(p, g, Surface.of(surface), technique, note, copies, desk.ground, desk.hidden);
+        if (result.written() && Surface.of(surface) == Surface.GROUND) DESKS.put(p.getUUID(), new Desk(desk.ground, false, Util.getMillis())); // el In preparado vale para una
         PacketDistributor.sendToPlayer(p, result);
     }
 
