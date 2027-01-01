@@ -51,10 +51,10 @@ final class NeferpitouKit extends BossKit {
                     }
                     return t < hits * 9;
                 });
-        move("tail", 20, 18, 90).range(0, 5).pose(Pose.GATHER)
-                .cue(b -> b.mark(CueArea.circle(b.self(), 4.7)))
+        move("tail", 20, 18, 90).range(0, 5).pose(Pose.GATHER).doom(56)
+                .cue(b -> b.mark(CueArea.circle(b.self(), b.wide(4.7, 8))))
                 .strike(b -> {
-                    b.wave(b.self(), 5.0F);
+                    b.wave(b.self(), (float) b.wide(5, 8.4));
                     if (b.hitMarks(1.4, true)) b.push(1.2, 0.35);
                 });
         move("doctor_blythe", 14, 16, 620).range(0, 40).back(8).pose(Pose.GATHER).weight(40).aside().blow(b -> sew).end(still)

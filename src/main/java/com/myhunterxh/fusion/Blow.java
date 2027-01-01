@@ -3,6 +3,7 @@ package com.myhunterxh.fusion;
 import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.nen.system.Sparring;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -26,6 +27,18 @@ public final class Blow {
         exact = gentle ? Sparring.clampNonLethal(target, amount) : amount;
         try {
             target.hurt(by.damageSources().playerAttack(by), Math.max(1, exact));
+        } finally {
+            exact = -1;
+        }
+    }
+
+    /** Lo mismo, de quien no es un jugador: entra entero, sin postura, armadura ni resistencia que valga. */
+    public static void fixed(LivingEntity target, DamageSource by, float amount) {
+        if (!target.isAlive() || amount <= 0) return;
+        target.invulnerableTime = 0;
+        exact = amount;
+        try {
+            target.hurt(by, amount);
         } finally {
             exact = -1;
         }

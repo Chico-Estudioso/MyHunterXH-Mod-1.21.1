@@ -284,6 +284,9 @@ public final class NenConfig {
 
     // Jefes de Greed Island y Pórpora
     public final ModConfigSpec.BooleanValue bossCues;
+    public final ModConfigSpec.BooleanValue doomOn;
+    public final ModConfigSpec.DoubleValue doomShare;
+    public final ModConfigSpec.IntValue doomSeconds;
     public final ModConfigSpec.DoubleValue bossWindup;
     public final ModConfigSpec.IntValue bossThinkTicks;
     public final ModConfigSpec.IntValue bossMinLevel;
@@ -2719,7 +2722,7 @@ public final class NenConfig {
         pressureAura = b.comment("Aura maxima que quita la presion cada segundo cuando esta llena").defineInRange("pressure_aura", 0.05, 0.0, 1.0);
         sealSeconds = ints(b, "seal_seconds", "Segundos que hay que aguantar junto a un sello, del primer distrito al sexto", 1, 600, 10, 12, 14, 16, 18, 20);
         trialSeconds = ints(b, "trial_seconds", "Segundos que dura cada guarida: Brion, Hellbell, Ai, Pap, Zobae, Tizne, Caribdis y Nana", 10, 900, 70, 75, 80, 85, 95, 85, 90, 100);
-        trialDamage = doubles(b, "trial_damage", "Vida maxima que quita un golpe entero de cada guarida, antes de tu defensa", 0.30, 0.34, 0.38, 0.42, 0.46, 0.44, 0.46, 0.48);
+        trialDamage = doubles(b, "trial_damage", "Vida maxima que quita un golpe entero de cada guarida, antes de tu defensa", 0.42, 0.48, 0.50, 0.56, 0.60, 0.54, 0.56, 0.62);
         crustSeconds = b.comment("Las Fraguas: segundos con la misma postura hasta que la ceniza se hace costra").defineInRange("crust_seconds", 14, 1, 600);
         pulseShare = b.comment("La Tierra Viva: parte de la presion que sube al moverse en un latido, y que baja al quedarse quieto").defineInRange("pulse_share", 0.34, 0.0, 1.0);
         callSeconds = b.comment("Puertas de la Segunda Muralla: segundos para contestar cada tecnica").defineInRange("call_seconds", 8, 1, 120);
@@ -2809,6 +2812,13 @@ public final class NenConfig {
                 .defineInRange("open_guard", 0.70, 0.0, 0.99);
         bossStaggerGuard = b.comment("Parte del dano que para aturdido")
                 .defineInRange("stagger_guard", 0.50, 0.0, 0.99);
+        b.pop();
+
+        b.comment("Los golpes letales: los de las Calamidades, los dos gigantes y los siete jefes en su version fuerte").push("doom");
+        doomOn = b.comment("Que los haya. Sin ellos, esos combates son como antes").define("enabled", true);
+        doomShare = b.comment("Parte de la vida maxima que quitan, sin que valga ninguna defensa: con 1 o mas tumban aunque se tenga la vida entera")
+                .defineInRange("share", 2.0, 0.05, 100.0);
+        doomSeconds = b.comment("Segundos entre uno y otro de los siete jefes").defineInRange("boss_seconds", 35, 5, 3600);
         b.pop();
 
         b.comment("El clan que funda quien juega (el linaje va en «clan»).").push("own_clan");
@@ -2917,7 +2927,7 @@ public final class NenConfig {
         giantLevel = ints(b, "level", "Nivel para el que estan hechos. Es lo que dice la comparacion de la Tarjeta", 1, 100, 60, 75);
         giantHealth = doubles(b, "health", "Vida, antes de contar tu nivel", 1200, 1400);
         giantHealthLevel = doubles(b, "health_per_level", "Vida de mas por cada nivel tuyo", 25, 20);
-        giantDamage = doubles(b, "damage", "Vida maxima que quita un golpe entero, antes de tu defensa", 0.65, 0.75);
+        giantDamage = doubles(b, "damage", "Vida maxima que quita un golpe entero, antes de tu defensa", 0.85, 1.0);
         giantShut = b.comment("Parte que le entra de cada golpe mientras esta cerrado").defineInRange("shut", 0.20, 0.0, 1.0);
         giantWide = b.comment("Lo mismo, abierto de par en par").defineInRange("wide", 1.5, 0.0, 10.0);
         giantShutMost = b.comment("Parte de su vida que como mucho pierde cerrado, hasta que se vuelva a abrir").defineInRange("shut_most", 0.04, 0.0, 1.0);

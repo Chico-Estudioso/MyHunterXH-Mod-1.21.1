@@ -34,6 +34,9 @@ public class KolumflowerFight extends GiantFight {
     /** Lo que tarda la segunda tanda de espinas, por los huecos de la primera. */
     private static final int WAVE = 18;
     private static final double PULL = 0.034;
+    /** Cerrarse del todo: hasta dónde muerde, lo que tira mientras tanto y lo que tarda en volver a cerrar la boca si no ha cogido a nadie. */
+    private static final double BITE = 8.5, GULP = 0.05;
+    private static final int EMPTY = 24, DOOM_EVERY = 4;
 
     /** Las raíces que tiene fuera. */
     private final List<RootEntity> out = new ArrayList<>();
@@ -47,6 +50,10 @@ public class KolumflowerFight extends GiantFight {
 
     @Override
     protected void move(ServerPlayer p, int turn, boolean late) {
+        if (isDoomDue(late, DOOM_EVERY)) {
+            swallow(p);
+            return;
+        }
         switch (turn % 3) {
             case 0 -> roots(p, late);
             case 1 -> thorns(p, late);
@@ -116,6 +123,28 @@ public class KolumflowerFight extends GiantFight {
         }
         if (late) after(6, () -> root(p, 2.2, 26));
         rest(length(Gesture.DRINK));
+    }
+
+    /** El letal: echa los brazos, abre la boca entera y se cierra con lo que haya cerca dentro. Mientras la tiene abierta le entra todo, y ahí está la gracia. */
+    private void swallow(ServerPlayer p) {
+        doom.announce(p, kind.id);
+        act(Gesture.CATCH);
+        int opens = length(Gesture.CATCH), shuts = opens + kind.act(Gesture.SWALLOW).hit() + GiantEntity.BLEND;
+        doom.kill(p, CueArea.circle(middle, BITE), shuts);
+        for (int i = 8; i < shuts; i++) {
+            boolean seen = i % 3 == 0;
+            after(i, () -> {
+                pull(p, GULP);
+                if (seen) thread(p.position().add(0, 1, 0), middle.add(0, 5, 0), ParticleTypes.CRIMSON_SPORE);
+            });
+        }
+        after(opens, () -> {
+            act(Gesture.SWALLOW);
+            open(Guard.OPEN, shuts - opens + EMPTY);
+            sound("entity.sniffer.sniffing", 3, 0.4F);
+        });
+        after(shuts, () -> sound("entity.ravager.attack", 3, 0.4F));
+        rest(opens + length(Gesture.SWALLOW));
     }
 
     @Override

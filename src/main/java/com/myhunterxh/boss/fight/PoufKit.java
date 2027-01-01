@@ -36,11 +36,11 @@ final class PoufKit extends BossKit {
         move("pouf_strike", 13, 12, 40).range(0, 3.8)
                 .cue(b -> b.mark(CueArea.cone(b.self(), b.aim(), 3.6, 110)))
                 .strike(b -> b.hitMarks(0.9, false));
-        move("pollen", 22, 28, 170).range(0, 26).pose(Pose.GATHER)
+        move("pollen", 22, 28, 170).range(0, 26).pose(Pose.GATHER).doom(62)
                 .cue(b -> {
-                    b.mark(CueArea.circle(b.feet(), 2.8));
-                    b.mark(CueArea.circle(b.around(7), 2.8));
-                    b.mark(CueArea.circle(b.around(9), 2.8));
+                    b.mark(CueArea.circle(b.feet(), b.wide(2.8, 6)));
+                    b.mark(CueArea.circle(b.around(7), b.wide(2.8, 4)));
+                    b.mark(CueArea.circle(b.around(9), b.wide(2.8, 4)));
                     b.boss.setNoGravity(true);
                     b.boss.setDeltaMovement(0, 0.16, 0);
                 })
@@ -48,7 +48,7 @@ final class PoufKit extends BossKit {
                 .strike(b -> {
                     b.boss.setNoGravity(false);
                     b.hitMarks(0.8, false);
-                    for (CueArea a : b.marks()) b.hazard(a, 120, 0.45);
+                    for (CueArea a : b.marks()) b.hazard(CueArea.circle(new Vec3(a.x(), a.y(), a.z()), 2.8), 120, 0.45);
                     b.sound("block.azalea_leaves.break", 1.4F, 0.7F);
                 });
         move("hidden_pollen", 14, 24, 300).range(0, 26).pose(Pose.GATHER).when(BossBrain::canVeil)

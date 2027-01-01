@@ -85,7 +85,7 @@ final class MeruemKit extends BossKit {
                     });
                 })
                 .active((b, t) -> t < b.ticks(19) + 1);
-        move("supernova", 42, 40, 340).from(3).range(0, 40).pose(Pose.GATHER).weight(24).clash(2.4)
+        move("supernova", 42, 40, 340).from(3).range(0, 40).pose(Pose.GATHER).weight(24).clash(2.4).doom(72)
                 .cue(b -> {
                     b.mark(CueArea.ring(b.self(), 4.2, 26));
                     b.sound("block.beacon.power_select", 1.5F, 0.6F);

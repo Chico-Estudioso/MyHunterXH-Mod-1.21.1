@@ -37,6 +37,8 @@ public final class Move {
     double back;
     int weight = 10;
     boolean flurry, aside;
+    /** Lo que avisa cuando va a matar, o 0 si este ataque nunca mata. */
+    int doom;
     /** Lo que pega si pierde un choque, y si choca también después de caer. */
     double clash;
     boolean clashesOn;
@@ -88,6 +90,15 @@ public final class Move {
         this.flurry = true;
         return this;
     }
+
+    /** En su versión fuerte, de vez en cuando este ataque tumba de un golpe: entonces avisa {@code windup} ticks, sin que ninguna prisa los acorte, y abarca más ({@link BossBrain#wide}). */
+    public Move doom(int windup) {
+        this.doom = windup;
+        return this;
+    }
+
+    public boolean isDoom() { return doom > 0; }
+    public int doom() { return doom; }
 
     /** No va a por nadie (se cura, se esconde, deja algo puesto): no le sirve para cortar una carga. */
     public Move aside() {

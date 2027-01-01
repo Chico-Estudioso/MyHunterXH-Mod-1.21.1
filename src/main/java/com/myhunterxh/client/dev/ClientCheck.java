@@ -12,6 +12,7 @@ import com.myhunterxh.client.hatsu.Looks;
 import com.myhunterxh.client.matter.MistVeil;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.boss.BossArena;
+import com.myhunterxh.boss.BossDef;
 import com.myhunterxh.boss.BossMode;
 import com.myhunterxh.boss.Bosses;
 import com.myhunterxh.boss.fight.BossBrain;
@@ -2017,6 +2018,7 @@ public final class ClientCheck {
                 {"meruem", "aura_beam"}, {"meruem", "gungi"}, {"meruem", "supernova"}};
         for (String[] shot : shots) boss(mc, shot[0], shot[1], BossMode.NORMAL);
         boss(mc, "razor", "ball_rain", BossMode.EMPOWERED);
+        for (BossDef def : Bosses.ordered()) deadly(mc, def.id());
         // Lo escondido, primero sin mirar y luego con el Gyo.
         hidden(mc, "illumi", "buried_needles");
         hidden(mc, "pouf", "hidden_pollen");
@@ -2600,6 +2602,33 @@ public final class ClientCheck {
         then(LATE.getOrDefault(move, 13), () -> photo(mc, "jefe-" + id + "-" + move + (mode == BossMode.EMPOWERED ? "-pot" : "")));
         then(1, () -> { above(mc); });
         then(2, () -> photo(mc, "jefe-" + id + "-" + move + (mode == BossMode.EMPOWERED ? "-pot" : "") + "-arriba"));
+        then(1, () -> inside(mc));
+    }
+
+    /** El golpe letal de uno en su versión fuerte, con el aviso a punto de llenarse: desde los ojos y desde arriba. */
+    private static void deadly(Minecraft mc, String id) {
+        then(5, () -> {
+            inside(mc);
+            server(p -> {
+                p.setGameMode(GameType.CREATIVE);
+                if (BossArena.isInFight(p.getUUID())) BossArena.forfeit(p);
+            });
+        });
+        then(25, () -> server(p -> {
+            if (!BossArena.start(p, Bosses.byId(id), BossMode.EMPOWERED)) error(id + ": el combate no empieza");
+        }));
+        then(70, () -> {
+            mc.setScreen(null);
+            mc.player.setYRot(180.0F);
+            mc.player.setXRot(8.0F);
+            server(p -> {
+                BossBrain b = BossArena.brainOf(p.getUUID());
+                if (b == null || !b.forceDoom()) error(id + ": no tiene golpe letal");
+            });
+        });
+        then(38, () -> photo(mc, "jefe-" + id + "-letal"));
+        then(1, () -> above(mc));
+        then(2, () -> photo(mc, "jefe-" + id + "-letal-arriba"));
         then(1, () -> inside(mc));
     }
 

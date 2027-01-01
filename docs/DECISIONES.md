@@ -62,6 +62,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 |---|---|
 | **«No hay campana a la vista»** | Es lo que se lee al empezar su combate, y encima del altar hay una de treinta bloques. ¿Cambio el texto? Yo diría que sí |
 | **V1 · ¿Se para La Vena mientras avisa su carrera?** | Con su cuerpo nuevo se agacha como en una salida, pero puede seguir andando y pegando: entonces patina, o el gesto se corta. Pararla esos 25 tics es un cambio del combate: se le puede pegar mientras. Yo la pararía |
+| **GL1 · ¿Valen los nombres de los diecisiete golpes letales?** | Están todos en [`DISENO-GOLPES-LETALES.md`](DISENO-GOLPES-LETALES.md) y son míos: «Sed de raíz», «El otro lado», «Mortaja»… Cambiar uno es cambiar un texto |
 | **¿Se ve a las Calamidades antes de pelear?** | Hoy no: salen cuando se hunde la tarima. Podrían estar ahí dormidas al llegar. Yo las pondría dormidas |
 | **LE1 · ¿Desde cuándo se pueden escribir letras?** | Ahora, en cuanto despiertas el Nen y te haces el Pincel, que pide una Gema de Nen. ¿Mejor desde un nivel, o que las enseñe alguien? Yo lo dejaría así: trazarlas bien ya cuesta |
 | **LE2 · ¿Un Hatsu escrito lo puede lanzar cualquiera?** | Cualquiera con Nen y con el rango de Cazador que pide esa técnica, aunque no sea de su tipo. Sale con la fuerza de quien lo escribió. En un servidor se podrían vender. Yo lo dejaría así |
@@ -113,6 +114,7 @@ El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que queda
 - ✅ **BG1, BG3 y BG4** (2027-01-01): los instructores nuevos, con sus nombres. Las Manos de asesino y la hoja de la mano se quedan como estaban pensadas.
 - ✅ **Sin subidones de poder** (2027-01-01): el reparto de fuerza de Hunter × Hunter ya está bien, y tocarlo sería un error. No habrá potenciadores ni transformaciones sueltas, y el Ojo de Aura se queda como está.
 - ✅ **DF1 a DF3** (2027-01-01): la curva D, con los cinco enemigos nuevos, y a nivel 100 los sueltos con Nen aguantan de 5 a 10 golpes. Hecho: [`PROPUESTA-DIFICULTAD.md`](PROPUESTA-DIFICULTAD.md). **Pendiente: nombres y lore de los cinco**, que el autor decide aparte. De momento llevan el de su papel.
+- ✅ **Golpes letales** (2027-01-01): los jefes finales tienen uno que te tumba aunque estés a tope, y los siete de las cartas, solo en su versión fuerte. La primera vez, un término medio. Hecho: [`DISENO-GOLPES-LETALES.md`](DISENO-GOLPES-LETALES.md).
 - ✅ **La dificultad, a mi criterio** (2027-01-01): que sea un mod medio difícil, donde saber mucho de Minecraft no baste para saltarse a un jefe. Lo hecho, en [`BALANCE.md`](../BALANCE.md) §6.
 - ✅ **El bloque grande y JV1 a JV8** (2027-01-01): todo lo decidido está en [`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md) y en [`PROPUESTA-FAMILIAS.md`](PROPUESTA-FAMILIAS.md). Se quitan los cinco sellos que protegían el terreno.
 - ✅ **O1 a O8** (2027-01-01): el guion de [`¿De dónde vengo?`](GUION-ORIGEN.md) vale entero, la voz habla en la visión y la aldea humana se llama **Cruelo**.

@@ -67,8 +67,13 @@ final class BossCheck {
     /** Ticks como mucho por combate: cinco minutos. */
     private static final int LIMIT = 6_000;
 
+    /** Lo que quita aquí un golpe letal, en partes de la vida: casi toda, pero no toda. */
+    private static final double SPARED = 0.9;
+
     private static Supplier<ServerPlayer> who;
     private static Expect expect;
+    /** Golpes letales avisados, los que le han dado, y los de cada jefe en todos sus combates. */
+    private static int doomed, downed;
 
     // Combate en curso
     private static Vec3 home;
@@ -201,8 +206,12 @@ final class BossCheck {
     /** Lo que ha durado el último combate, en ticks. */
     static int time() { return ticks; }
 
+    /** Un golpe letal vuelve a tumbar de verdad. */
+    static void mortal() { NenConfig.COMMON.doomShare.set(NenConfig.COMMON.doomShare.getDefault()); }
+
     /** Empieza a contar un combate que ha empezado otro. */
     static void follow(BossDef def) {
+        NenConfig.COMMON.doomShare.set(SPARED); // que uno letal se cuente y el combate siga: que tumben de verdad lo mira DoomTests
         ServerPlayer p = p();
         settle();
         p.serverLevel().getChunkSource().move(p);
@@ -213,7 +222,7 @@ final class BossCheck {
         tally.clear();
         blows.clear();
         lastSeen = null;
-        spent = frozen = looks = veils = blind = 0;
+        spent = frozen = looks = veils = blind = doomed = downed = 0;
         bossTick = -1;
         before = State.INTRO;
         BossBrain brain = brain();
@@ -382,6 +391,9 @@ final class BossCheck {
             int veiled = b == null ? 0 : b.veiledHits();
             MyHunterXH.LOGGER.info("JEFE {} {} ataques (dentro/sin salida/golpes):{}; {} s sin aura, Gyo {} veces, lo escondido le da {} ({} sin verlo)", def.id(), mode, each, spent / 20,
                     looks, veiled, blind);
+            MyHunterXH.LOGGER.info("JEFE {} {} golpes letales: {} avisados, {} le dan", def.id(), mode, doomed, downed);
+            expect.that(mode == BossMode.EMPOWERED ? doomed > 0 || ticks < 1_200 : doomed == 0, def.id() + " " + mode + ": avisa " + doomed + " golpes letales");
+            expect.that(downed <= doomed / 4, def.id() + " " + mode + ": " + downed + " de " + doomed + " golpes letales le dan a quien reacciona a tiempo");
             expect.that(veiled <= 3, def.id() + " " + mode + ": lo escondido le da " + veiled + " veces a quien enciende el Gyo a tiempo, " + blind + " sin verlo");
             StringBuilder dealt = new StringBuilder();
             blows.forEach((k, n) -> dealt.append(String.format(Locale.ROOT, " %s %d×%.1f", k, (int) n[0], n[1] / n[0])));
@@ -396,6 +408,8 @@ final class BossCheck {
             return true;
         }
         p.getFoodData().setFoodLevel(20);
+        doomed = b.doomed();
+        downed = b.downed();
         // Gasta muchas vidas en un combate y la armadura no: sin esto acabaría midiendo a alguien desnudo.
         for (EquipmentSlot slot : EquipmentSlot.values()) p.getItemBySlot(slot).setDamageValue(0);
         judge(p, b);

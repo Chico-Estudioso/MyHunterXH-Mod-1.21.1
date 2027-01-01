@@ -15,7 +15,7 @@ final class HisokaKit extends BossKit {
             turned = gesture("hit_feint_back", Pose.GATHER.hit), rake = gesture("hit_combo_1", Pose.JAB.hit), under = gesture("hit_combo_2", Pose.JAB.hit),
             kick = gesture("hit_combo_3", Pose.JAB.hit), rush = gesture("hit_combo", "");
 
-    private CueArea real;
+    private CueArea real, front;
     private boolean behind;
     private boolean caught;
     /** Tick en el que tira de la goma escondida, desde que la pone. */
@@ -52,16 +52,17 @@ final class HisokaKit extends BossKit {
                     if (t == 7 + b.ticks(13)) b.act(punch);
                     return t < 9 + b.ticks(13);
                 });
-        move("feint", 24, 20, 160).range(0, 7).pose(Pose.GATHER).weight(12).cue(this::feint).blow(b -> behind ? turned : null)
+        move("feint", 24, 20, 160).range(0, 7).pose(Pose.GATHER).weight(12).doom(66).cue(this::feint).blow(b -> behind ? turned : null)
                 .during(b -> {
                     // Sin En ni Gyo, el golpe de verdad solo se ve al final.
-                    if (!b.marks().contains(real) && left(b) <= 10) {
+                    if (!b.marks().contains(real) && left(b) <= (b.isLethal() ? 34 : 10)) {
                         b.marks().add(real);
-                        b.cue(real, left(b), BossBrain.DANGER, false);
+                        if (b.isLethal()) b.unmark(front);
+                        b.cue(real, left(b), b.isLethal() ? Doom.COLOR : BossBrain.DANGER, false);
                     }
                 })
                 .strike(b -> {
-                    b.wave(b.self(), 6.0F);
+                    b.wave(b.self(), (float) b.wide(6, 9));
                     if (real.contains(b.player().position()) && b.hit(1.6, true)) b.push(0.9, 0.3);
                 });
         move("hidden_gum", 12, 26, 260).range(0, 15).pose(Pose.AIM).when(BossBrain::canVeil).beat(40, b -> snap)
@@ -104,9 +105,11 @@ final class HisokaKit extends BossKit {
     }
 
     private void feint(BossBrain b) {
-        int ticks = b.ticks(24);
+        int ticks = b.isLethal() ? b.windup() : b.ticks(24);
+        double far = b.wide(6.5, 9);
         feintEnd = b.age() + ticks;
-        CueArea front = CueArea.cone(b.self(), b.aim(), 6.5, 180), back = CueArea.cone(b.self(), b.aim() + 180, 6.5, 180);
+        front = CueArea.cone(b.self(), b.aim(), far, 180);
+        CueArea back = CueArea.cone(b.self(), b.aim() + 180, far, 180);
         boolean trick = behind = b.random().nextInt(10) < 6;
         real = trick ? back : front;
         if (!trick) {
@@ -115,7 +118,7 @@ final class HisokaKit extends BossKit {
             b.cue(front, ticks, BossBrain.FAKE, false);
             b.mark(back);
         } else {
-            b.cue(front, ticks, BossBrain.DANGER, false);
+            b.cue(front, ticks, b.isLethal() ? Doom.COLOR : BossBrain.DANGER, false);
         }
     }
 

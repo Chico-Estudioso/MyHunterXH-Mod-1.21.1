@@ -33,10 +33,11 @@ final class IllumiKit extends BossKit {
         move("illumi_strike", 13, 12, 40).range(0, 3.8)
                 .cue(b -> b.mark(CueArea.cone(b.self(), b.aim(), 3.6, 100)))
                 .strike(b -> b.hitMarks(1.0, false));
-        move("needle_fan", 18, 18, 70).range(0, 18).back(7).pose(Pose.THROW).weight(14).clash(1.4)
-                .cue(b -> b.mark(CueArea.cone(b.self(), b.aim(), 14, 46)))
+        move("needle_fan", 18, 18, 70).range(0, 18).back(7).pose(Pose.THROW).weight(14).clash(1.4).doom(56)
+                .cue(b -> b.mark(CueArea.cone(b.self(), b.aim(), b.wide(14, 16), b.wide(46, 100))))
                 .strike(b -> {
-                    for (int i = -2; i <= 2; i++) b.shoot(b.aim() + i * 10, 1.35, 1.0, "dart", 0.9F);
+                    for (int i = -2; i <= 2; i++) b.shoot(b.aim() + i * (float) b.wide(10, 21), 1.35, 1.0, "dart", 0.9F);
+                    if (b.isLethal() && b.sees()) b.hitMarks(1.0, true); // detrás de un pilar no llegan
                     b.sound("entity.arrow.shoot", 1.0F, 1.5F);
                 });
         move("shadow_needle", 10, 20, 150).range(0, 24).back(6).pose(Pose.AIM).active((b, t) -> {

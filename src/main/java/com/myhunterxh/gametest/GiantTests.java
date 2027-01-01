@@ -213,13 +213,13 @@ public final class GiantTests {
         void walk() {
             Vec3 from = new Vec3(p.getX(), middle.y, p.getZ()), to = from;
             if (!p.hasEffect(ModEffects.BOUND)) {
-                if (fight.field().isDanger(from, REACT)) to = way(from);
+                if (fight.isDanger(from, REACT)) to = way(from);
                 else {
                     Vec3 in = middle.subtract(from);
                     double far = in.length() - 4.2;
                     if (far > 0.1) {
                         Vec3 near = from.add(in.normalize().scale(Math.min(RUN, far)));
-                        if (!fight.field().isDanger(near, REACT)) to = near;
+                        if (!fight.isDanger(near, REACT)) to = near;
                     }
                 }
             }
@@ -235,7 +235,7 @@ public final class GiantTests {
                 for (double d = 0.5; d < 12; d += 0.5) {
                     Vec3 to = from.add(step.scale(d));
                     if (to.distanceTo(middle) > GiantFight.REACH - 0.5) break;
-                    if (fight.field().isDanger(to, REACT) || !fight.field().isSafeWalk(from, step, d, RUN, REACT) || best != null && best.distanceTo(from) <= d) continue;
+                    if (fight.isDanger(to, REACT) || !fight.isSafeWalk(from, step, d, RUN, REACT) || best != null && best.distanceTo(from) <= d) continue;
                     best = to;
                     break;
                 }
@@ -269,6 +269,8 @@ public final class GiantTests {
             check(helper, won, kind.id + ": no se le gana reaccionando a tiempo (le queda un " + Math.round(life * 100) + " %)");
             check(helper, hits <= DODGED, kind.id + " da " + hits + " golpes a quien los esquiva todos:" + blows);
             check(helper, ticks / 20 >= SHORT && ticks / 20 <= LONG, kind.id + " dura " + ticks / 20 + " s");
+            MyHunterXH.LOGGER.info("GIGANTE {} golpes letales: {} avisados, {} le dan", kind.id, fight.doom().warned(), fight.doom().taken());
+            check(helper, fight.doom().warned() > 0 && fight.doom().taken() == 0, kind.id + ": " + fight.doom().taken() + " de " + fight.doom().warned() + " golpes letales le dan a quien reacciona a tiempo");
             hold(at, false);
             p.server.getPlayerList().remove(p);
             helper.succeed();

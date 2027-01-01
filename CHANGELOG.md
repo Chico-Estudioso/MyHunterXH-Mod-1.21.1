@@ -32,6 +32,15 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.160.0] — 2027-01-01 — Golpes que tumban de una vez (#NUEVO)
+
+- **Las ocho Calamidades, Kolumflower y PilarDeath** tienen un golpe que te tumba aunque estés a tope, y ninguna defensa lo para. Cada uno es distinto y se esquiva de una manera: un hueco con aire que solo se ve con Gyo, un reflejo que miente, tres martillos seguidos… [Los diecisiete](docs/DISENO-GOLPES-LETALES.md).
+- **Los siete jefes de las cartas,** solo en su versión fuerte de Pórpora. La primera vez que te enfrentas a ellos, no.
+- **Se ven venir siempre:** suelo negro con el borde rojo, campana rota, latido que se acelera y, en la pantalla, cómo librarse.
+- **Las guaridas y los dos gigantes** quitan además un tercio más con cada golpe normal.
+- **Razor** ataca más a menudo: era el más flojo de los siete.
+- Se apagan en `doom.enabled`.
+
 ## [0.159.0] — 2027-01-01 — Los mercaderes, con su cara (#NUEVO)
 
 - **El Comerciante Ambulante, el Mercader Temático y el del Mercado Negro** dejan de ser la misma paloma: cada uno lleva su skin, las tres del autor. También se ven en la caravana, en la subasta y en tres luchadores del Coliseo.

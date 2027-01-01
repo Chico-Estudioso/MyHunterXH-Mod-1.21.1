@@ -137,6 +137,7 @@ Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistr
   Las arenas salen de `ArenaPlan` y `ArenaGuard` las hace indestructibles (mixin en `Level.setBlock`). Perder no mata y devuelve la
   carta (`BossReturn`). La CI juega los catorce combates con `gametest/BossCheck`; números en `BALANCE.md` §6.
   Cada uno lleva su cuerpo de Blockbench y un gesto por ataque (`boss/fight/Gesture`, `entity/Act` y `entity/ActController`), y al perder se queda de rodillas: [`JEFES.md`](blockbench/JEFES.md).
+- **Golpes letales** 🔀 (`boss/fight/Doom`): los de las Calamidades, los dos gigantes y los siete jefes en su versión fuerte. Daño exacto, suelo negro y siempre esquivables. Los juegan `BossCheck`, `ExpeditionCheck` y `GiantTests`; que tumben, `DoomTests`. Números en `BALANCE.md` §44. Doc: `DISENO-GOLPES-LETALES.md`.
 - **Rivales que piensan** 🔀 (`foe/`): `Habits` dice qué sabe cada cual (seis costumbres, en `Habit`) y `FoeMind`, que lleva todo `AbstractNenNpc`, decide. Lo que hace es un `Move`: `Cut`, `Answer` o `Retreat`. Engañar son
   `Twin` y `Ambush`. `Watch` son los ojos y `Memory`, lo que le han lanzado; los siete grandes usan los dos dentro de `BossBrain`. `Minds` corta la carga (`ChargeCutPacket`) y dice a quién le toca contestar y quién se ha quitado de algo. Aparte, `Reflex` (a quien saca mucho
   nivel casi no le tocan) y `HeadShot` (lo que vuela y da en la cabeza). No se guarda nada con el mundo. Los juega `RivalTests`, y a los siete, `ClashCheck`; números en `BALANCE.md` §41. Doc: `DISENO-RIVALES.md`.

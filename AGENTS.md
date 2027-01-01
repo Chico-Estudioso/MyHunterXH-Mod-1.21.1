@@ -257,6 +257,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 89. **Letras de Nen** (`letter/`, [`docs/DISENO-LETRAS.md`](docs/DISENO-LETRAS.md)): una nueva es una entrada en `Glyph` con sus trazos, sin clases de Minecraft, y su rama en `LetterStrike`; los pasos, en [`AMPLIAR-EL-MOD.md`](docs/AMPLIAR-EL-MOD.md#9-una-letra-de-nen). **La nota la pone siempre el servidor** repitiendo el trazo
     (`TraceGame`). Lo que lleva escrito un objeto es su `Ink`, en su propia etiqueta. **El pergamino de guardar no pierde ni duplica nada** (`LetterTests.aScrollLosesNothing`), y el de técnica no sirve para encadenar: una recarga para todos (`Written.REST`). Un Hatsu que pida un segundo toque, abra una pantalla o deje algo en la mano lleva
     `.unwritten()` en su ficha. Mirar las líneas `LETRA` y `PERGAMINO` y las fotos `gui-letras*` y `letras-*` de la CI. Para probar: `/hxh letra [todas|trampa|escondida|olvidar]`.
+90. **Golpes letales** (`boss/fight/Doom`, [`docs/DISENO-GOLPES-LETALES.md`](docs/DISENO-GOLPES-LETALES.md)): tumban aunque se tenga toda la vida. Solo los llevan los jefes finales, y los siete de las cartas, en su versión fuerte. Uno nuevo avisa con `Doom.announce` o `.doom(ticks)`, **siempre más de dos segundos y medio** (el segundo de una tanda, más de dos), deja siempre un sitio
+    donde no cae y lleva sus dos textos (`doom.myhunterxh.<id>` y `.how`, que dice cómo librarse en 36 letras). El color negro es solo suyo. Mientras viene uno en una guarida no cae nada más. Mirar las líneas `golpes letales` y las fotos `*-letal*` de la CI.
 
 ## Estado del proyecto (traspaso de sesión)
 
