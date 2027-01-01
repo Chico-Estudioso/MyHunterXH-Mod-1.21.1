@@ -490,5 +490,36 @@
       {"id": "talk_right", "texto": "talk_right: se cambia el balón de mano para hablar con la derecha", "tiempos": [0, 0.2, 0.3, 0.5, 0.8, 1.05, 1.35, 1.6], "giro": 20},
       {"id": "sit", "texto": "sit: con el balón al lado", "tiempos": [0, 1.5, 3, 4.5], "giro": 40}
     ]
+  },
+  "hisoka_body": {
+    "titulo": "Hisoka", "color": "FF5FA8", "propio": true, "centro": [0, 35, 0], "alto": 5.4, "alto_animacion": 5.1, "giro": 32, "jugador": [0, 0, 1.875], "al_lado": 48,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: la cadera a un lado y una mano en ella; voltea la carta, la abre en abanico y la cierra", "tiempos": [0, 1.35, 1.5, 1.8, 2.9, 3.1, 3.6, 4.4], "giro": 20},
+      {"id": "walk", "texto": "walk: contoneándose, sin ninguna prisa", "tiempos": [0, 0.14, 0.29, 0.43, 0.58, 0.72, 0.86, 1.01], "giro": 35},
+      {"id": "wind_hisoka_strike", "texto": "wind_hisoka_strike (Zarpazo): el aviso, 12 tics", "tiempos": [0.0, 0.12, 0.24, 0.36, 0.48, 0.6], "giro": 40},
+      {"id": "hit_hisoka_strike", "texto": "hit_hisoka_strike: la carta atrás y en alto, y un corte de lado a lado", "tiempos": [0, 0.05, 0.12, 0.2, 0.3, 0.45, 0.6, 0.73], "giro": 60},
+      {"id": "wind_card_fan", "texto": "wind_card_fan (Baraja): el aviso, 14 tics", "tiempos": [0.0, 0.14, 0.28, 0.42, 0.56, 0.7], "giro": 40},
+      {"id": "hit_card_fan", "texto": "hit_card_fan: se tapa la sonrisa con el abanico; tres tandas, en los tics 1, 10 y 19, que es cuando salen", "tiempos": [0, 0.05, 0.12, 0.2, 0.76, 1.14, 1.52, 1.86], "giro": 60},
+      {"id": "wind_bungee_gum", "texto": "wind_bungee_gum (Bungee Gum): el aviso, 17 tics", "tiempos": [0.0, 0.17, 0.34, 0.51, 0.68, 0.85], "giro": 40},
+      {"id": "hit_bungee_gum", "texto": "hit_bungee_gum: te la enseña entre las dos manos, apunta con el dedo y tira", "tiempos": [0, 0.05, 0.12, 0.2, 0.48, 0.72, 0.96, 1.18], "giro": 60},
+      {"id": "wind_feint", "texto": "wind_feint (Amago): el aviso, 24 tics", "tiempos": [0.0, 0.24, 0.48, 0.72, 0.96, 1.2], "giro": 40},
+      {"id": "hit_feint", "texto": "hit_feint: una mano en alto para que la mires, y en la otra, a su espalda, la baraja abierta", "tiempos": [0, 0.05, 0.12, 0.2, 0.4, 0.6, 0.8, 0.98], "giro": 60},
+      {"id": "wind_hidden_gum", "texto": "wind_hidden_gum (Goma escondida): el aviso, 12 tics", "tiempos": [0.0, 0.12, 0.24, 0.36, 0.48, 0.6], "giro": 40},
+      {"id": "hit_hidden_gum", "texto": "hit_hidden_gum: la carta es para que mires ahí: la goma baja por detrás hasta el suelo", "tiempos": [0, 0.05, 0.12, 0.2, 1.16, 1.74, 2.32, 2.84], "giro": 60},
+      {"id": "wind_combo", "texto": "wind_combo (Sin prisa): el aviso, 8 tics", "tiempos": [0.0, 0.08, 0.16, 0.24, 0.32, 0.4], "giro": 40},
+      {"id": "hit_combo", "texto": "hit_combo: la embestida; cada golpe de la serie tiene su gesto, más abajo", "tiempos": [0, 0.05, 0.12, 0.2, 0.38, 0.57, 0.76, 0.93], "giro": 60},
+      {"id": "hit_gum_punch", "texto": "wind_gum_punch y hit_gum_punch: si te engancha, el puñetazo que te espera", "tiempos": [0, 0.04, 0.08, 0.12, 0.2, 0.3, 0.5, 0.7], "giro": 40},
+      {"id": "hit_feint_back", "texto": "hit_feint_back: la otra salida del amago, hacia atrás y dando la vuelta", "tiempos": [0, 0.05, 0.1, 0.15, 0.22, 0.3, 0.42, 0.6], "giro": 40},
+      {"id": "hit_snap", "texto": "hit_snap: pisas la goma escondida, encoge el dedo y vienes", "tiempos": [0, 0.04, 0.07, 0.1, 0.15, 0.2, 0.25, 0.3], "giro": 40},
+      {"id": "hit_combo_1", "texto": "hit_combo_1: un zarpazo de abajo arriba", "tiempos": [0, 0.03, 0.06, 0.1, 0.15, 0.25, 0.4, 0.55], "giro": 40},
+      {"id": "hit_combo_2", "texto": "hit_combo_2: otro con la zurda, y se para a arreglarse el pelo", "tiempos": [0, 0.05, 0.12, 0.25, 0.45, 0.65, 0.85, 1.05], "giro": 30},
+      {"id": "hit_combo_3", "texto": "hit_combo_3: la patada que remata", "tiempos": [0, 0.04, 0.08, 0.15, 0.3, 0.4, 0.55, 0.85], "giro": 40},
+      {"id": "phase2", "texto": "phase2: se tapa la cara, tiembla de gusto y abre los brazos con las dos barajas (0,6 s)", "tiempos": [0, 0.25, 0.42, 0.54, 0.62, 0.84, 1.1, 1.45], "giro": 15},
+      {"id": "stagger", "texto": "stagger: hinca la rodilla, sacude la cabeza y se levanta", "tiempos": [0, 0.2, 0.5, 1, 1.6, 2, 2.3, 2.6], "giro": 30},
+      {"id": "death", "texto": "death: no muere; se queda respirando, como en kneel", "tiempos": [0, 0.3, 0.6, 0.9, 1.15, 1.3, 1.7, 2.4], "giro": 30},
+      {"id": "cast", "texto": "cast: estira la goma entre los dedos y la suelta", "tiempos": [0, 0.18, 0.3, 0.45, 0.55, 0.68, 0.78, 0.95], "giro": 15},
+      {"id": "greet", "texto": "greet: la mano vacía, una carta, cinco, y te ofrece una", "tiempos": [0, 0.2, 0.34, 0.45, 0.6, 0.8, 1.05, 1.4], "giro": 10},
+      {"id": "sit", "texto": "sit: hace un castillo de naipes; pone la de arriba y se la vuelve a llevar", "tiempos": [0, 2.1, 2.4, 3.4], "giro": 330}
+    ]
   }
 }

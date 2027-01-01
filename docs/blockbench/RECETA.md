@@ -71,6 +71,11 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `mariposa.js`, `mariposa.py` y `mariposa.json` | Alas de mariposa que se abren y se pliegan como una capa. En la postura se dice solo `wings: [abiertas, atrás, subidas]`. La forma, las venas y los colores están en el `.json`: con otro contorno sale otra mariposa. Las estrena Pouf |
 | `brazo.js` | Qué giros llevan una mano a un sitio: `node brazo.js pouf_body right 1.5,43,-7`. Para no buscar a ojo la mano en el corazón o en la sien |
 | `suelto.js` | Algo que va en la mano, se lanza y vuelve: un balón, una carta. En la postura se dice qué mano lo lleva (`ball_in: [derecha, izquierda, tamaño]`), cuánto se separa de ella, si va suelto y por dónde, si gira en la punta del dedo y lo que rueda. Adónde está la mano en cada momento lo calcula solo. Lo estrena Razor |
+| `abanico.js` | Lo que se lleva entre los dedos y se abre en abanico: cartas, agujas. En la postura se dice cuánto se abre, de qué tamaño y cuántas (`right_cards: [17, 1, 5]`), y si dan la vuelta. Lo estrena Hisoka |
+| `cuerda.js` | Algo que se estira entre dos sitios: una goma, un hilo. Nace en la punta de un dedo y llega a la otra mano o adonde se diga, y se afina al estirarse. En la postura: `gum: [se ve, lo que cuelga, lo gorda]`. Lo estrena Hisoka |
+| `rings`, `lock`, `mark` y `claw`, en `persona.js` | Bandas a rayas en un brazo o una cintura; un mechón que acaba en punta; un dibujo a puntos sobre la ropa o la cara, con los cuatro palos de la baraja ya hechos; y uñas largas en `hand` |
+| `trail` y `drape`, en `jefe.js` | El pelo que sube y se queda atrás cuando el cuerpo se mueve; y la tela que cae por delante o por detrás de las piernas, que se aparta cuando suben |
+| `desde=`, en `brazo.js` | Busca el brazo a partir de la postura de la que viene, para que no dé un rodeo |
 | `zigzag`, en `pintar.py` | Tela con una franja en dientes de sierra y su ribete, para ropa de deporte: `opt: { band, line }` dicen de qué colores |
 | `grip(mano, cómo, 'up')` | La palma hacia arriba con el antebrazo por delante. Hasta el 2027-01-01 salía al revés. Con el brazo hacia atrás, es `'down'` |
 | `gestos_jefe.js` | Los gestos que piden todos, a la medida de cada cuerpo: rodilla en tierra, aturdido, vencido, cambio de fase, lanzar, golpe corto, saludar, hablar, sentarse y frenar |
@@ -134,6 +139,8 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 - **Materiales** que ya hay: `fur`, `face`, `muzzle`, `hoof`, `metal`, `gem`, `hair`, `scales`, `feather`. Para escamas grandes, `scale`; para membrana, `skin`; para piel mojada, `slick` y `sucker`; para piel de ballena, `whale`, con sus pliegues en `pleat`; por dentro de una boca, `maw`; para anillos de sonido, `sonar` (y `rings`, que los pinta sobre otro material). **`flame`** es una pluma que se vuelve fuego: `heat` dice lo encendida que está en la raíz y en la punta, y con `tip` acaba en llama.
 - **Los ojos** se dibujan a mano, en `<id>.detalles.json`. En negativo, además, brillan y van a `_glowmask.png`.
 - **Lo que flota de verdad** (anillos de sonido, piedras en órbita) se apunta en `flotan`, en `tipos.json`: si no, `comprobar.js` lo da por suelto, quieto o en marcha.
+- **Lo que se lleva entre los dedos** se apunta en `cogidas`: tiene que tocar algún dedo, aunque no toque la palma.
+- **Blockbench guarda los tiempos en centésimas.** Dos momentos más juntos que eso se quedan en uno: lo que cambia de golpe se separa 0,01 s.
 - **Lo que cuelga y no pisa** se apunta en `cuelgan`: puede bajar del suelo sin que `comprobar.js` se queje.
 - **El brillo se pinta encima**, con `client/render/GlowMaskLayer`, y vale brillar a medias. La capa de GeckoLib no: borra de la textura todo lo que brilla.
 - **Si se pinta a color**, el juego lo nota y deja de teñirla. El color se dice en el modelo, con `m.paint`: una lista por material, del tono más oscuro al más claro, y `glow` para lo que brilla. Se pinta igual, en grises, y al final cada píxel coge el color de su material. En `laminas.json`, `"propio": true`.

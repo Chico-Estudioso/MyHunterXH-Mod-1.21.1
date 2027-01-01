@@ -1,6 +1,6 @@
 # Los siete jefes
 
-Aquí está lo que hace cada uno en su combate y lo que le pide a su cuerpo. **[Uvogin](#uvogin), [Meruem](#meruem), [Neferpitou](#neferpitou) y [Pouf](#pouf) están hechos** y esperan el visto bueno del autor 🟨: no están enganchados al juego. Los otros tres, sin empezar ⬜.
+Aquí está lo que hace cada uno en su combate y lo que le pide a su cuerpo. **[Uvogin](#uvogin), [Meruem](#meruem), [Neferpitou](#neferpitou), [Pouf](#pouf), [Razor](#razor) y [Hisoka](#hisoka) están hechos** y esperan el visto bueno del autor 🟨: no están enganchados al juego. Falta Illumi ⬜.
 
 Los números salen de sus kits, en `boss/fight/`. No se tocan.
 
@@ -147,6 +147,33 @@ Al engancharlo hay que saber cuatro cosas:
 
 De sus otros gestos: en `phase2` aprieta el balón hasta que revienta en dos (tic 12); en `greet` lo hace girar en la punta del dedo, y en `cast`, igual, pero en alto; para hablar con la derecha se lo cambia de mano; y en `stagger` se le deshace.
 
+## Hisoka
+
+![Hisoka desde los cuatro lados, en silueta y con sus ataques y gestos. Dibujo de Blockbench, no del juego](../img/modelo-hisoka-body.png)
+
+Como en la serie: el pelo rojo hacia arriba como una llama y morado por debajo, la estrella y la lágrima en la cara, la chaquetilla celeste con los cuatro palos de la baraja, las bandas rosas, el pañuelo amarillo y los zapatos de punta vuelta. 43 huesos, 410 cubos y 44 animaciones. Mide 2,3 bloques, sin contar su `Attributes.SCALE`.
+
+**Te miente con el cuerpo.** Enseña una mano y trabaja con la otra, pero siempre se puede ver: en el amago, las cartas abiertas están a su espalda, y en la goma escondida, el hilo baja por detrás hasta el suelo. En reposo tiene una mano en la cadera y con la otra juega con una carta.
+
+| Ataque | Aviso, en tics | El golpe | Qué se ve |
+|---|---|---|---|
+| `hisoka_strike` | 12 | 15 | La carta atrás y en alto, y un corte de lado a lado |
+| `card_fan` | 14 | 38 | Se tapa la sonrisa con el abanico abierto. Tres tandas, en los tics 1, 10 y 19: derecha, izquierda y derecha |
+| `bungee_gum` | 17 | 24 | Estira la goma entre las dos manos, apunta con el dedo, sale en el tic 0 y tira de ella |
+| `feint` | 24 | 20 | Una mano en alto con su carta, para que la mires. Tiene dos golpes: `hit_feint`, delante, y `hit_feint_back`, detrás, dando la vuelta entera |
+| `hidden_gum` | 12 | 58 | La izquierda hace un truco con una carta; la derecha, a la espalda, deja caer la goma |
+| `combo` | 8 | 19 | La embestida, a ras de suelo. Cada golpe lleva su gesto |
+
+Al engancharlo hay que saber cinco cosas:
+
+- **Las tres tandas de cartas son un solo gesto.** El código no tiene que volver a lanzarlo en los tics 10 y 19. Las cartas que vuelan son las del juego: las de la mano desaparecen justo entonces.
+- **Si la goma te engancha, el puñetazo es `wind_gum_punch` (13 tics) y `hit_gum_punch`.** Hoy el código pide los comunes, `JAB`. Empiezan donde acaba el tirón.
+- **Al pisar la goma escondida, `hit_snap` (6 tics) y luego ese mismo puñetazo.** Acaba donde empieza el aviso.
+- **El amago tiene dos salidas.** Si el golpe cae detrás, hay que pedir `hit_feint_back`.
+- **En la serie «Sin prisa», al caer de cada salto: `hit_combo_1`, `hit_combo_2` y `hit_combo_3`.** El segundo acaba con él arreglándose el pelo: es la espera que lleva el ataque. El tercero es una patada.
+
+De sus otros gestos: en `phase2` se tapa la cara, tiembla de gusto y abre los brazos con las dos barajas (tic 12); en `greet` saca una carta de la nada, la abre en cinco y te ofrece una; en `cast` estira la goma entre los dedos; y en `sit` hace un castillo de naipes.
+
 ## Cómo se hace otro
 
 Desde `art_templates/modelos/`:
@@ -159,6 +186,6 @@ Desde `art_templates/modelos/`:
 
 ## Por dónde seguiría
 
-Hisoka e Illumi, los dos que faltan. Hisoka primero: sus cartas y su goma van en la mano, como el balón de Razor, y `suelto.js` ya sabe llevarlas.
+Illumi, el que falta. Sus agujas van entre los dedos como las cartas de Hisoka (`abanico.js`, más separadas), y su pelo, largo y liso, cuelga con `hang`. Después, engancharlos al juego, cuando el autor los dé por buenos.
 
 [Kolumflower y PilarDeath](RENACER.md) **no valen para estos siete**, que ya tienen su aspecto en la serie. Son quienes te hacen renacer.

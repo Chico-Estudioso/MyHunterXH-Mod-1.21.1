@@ -4,7 +4,7 @@
 const { Model } = require('./taller');
 const W = require('./mariposa');
 const m = new Model('pouf_body', [512, 512]); m.detail = 1; // hecho al doble y dibujado a la mitad: 32 píxeles por bloque
-const { cube, spot, limb, sides, skeleton, hand, tan, ramp } = require('./persona')(m, { shirt: 'cloth', frill: 'cloth', pants: 'cloth', sash: 'cloth', cape: 'cloth', shoe: 'husk', feeler: 'light' });
+const { cube, spot, limb, lock: strand, sides, skeleton, hand, tan, ramp } = require('./persona')(m, { shirt: 'cloth', frill: 'cloth', pants: 'cloth', sash: 'cloth', cape: 'cloth', shoe: 'husk', feeler: 'light' });
 m.paint = {
     skin: ramp('e9dbe0'), hair: ramp('d0c67e', { dark: 0.36, light: 1.2 }), shirt: ramp('dfe4e6', { dark: 0.46, light: 1.12 }), frill: ramp('eef1f4', { dark: 0.52, light: 1.08 }), pants: ramp('2c2a34'), sash: ramp('3a3644'), cape: ramp('221e2c'), shoe: ramp('1e1c24'),
     feeler: ['17120f', '241c18', '332822', '45372e', '5a483c'], dark: ['1a1210', '2a1e1a', '3a2a22', '4c382c', '604838'], white: ['c8ccd4', 'dfe2e8', 'f0f2f6', 'fafbfd', 'ffffff'], maw: ['2a0a14', '4a1424', '6e2236', '94384c', 'b85466'], lip: ['8a5a68', 'a87080', 'c08a98', 'd6a4b0', 'e8c0c8'],
@@ -70,7 +70,7 @@ sides((n, k, at) => {
 
 // ── El pelo: media melena lisa, con la raya en medio y todas las puntas afiladas ──
 cube('head', 'scalp', [0, 59, 0.5], [9, 3, 9], 'hair', [0, 0, 0], tan(-0.02)); cube('head', 'crown', [0, 60.6, 0.7], [7, 2, 7], 'hair', [0, 0, 0], tan(0.05)); cube('head', 'scalp_back', [0, 56, 3.9], [9, 7, 3], 'hair', [0, 0, 0], tan(-0.1));
-const lock = (bone, pts, w, shade = 0, d = 2) => pts.slice(1).forEach((b, i) => { const a = pts[i], last = i === pts.length - 2; limb(bone, 'lock', a, b.map((v, j) => v + (v - a[j]) * 0.1), last ? Math.max(1, w - 2) : i ? w - 1 : w, last ? 1 : d, 'hair', { opt: { shade: shade + i * 0.04, share: 6 } }); });
+const lock = (bone, pts, w, shade = 0, d = 2) => strand(bone, pts, w, 'hair', shade, d);
 sides((n, k, at) => {
     const L = (bone, list, w, sh, d) => lock(bone, list.map(at), w, sh, d);
     // El flequillo cae a los dos lados de la raya; un mechón fino le cruza hasta la nariz

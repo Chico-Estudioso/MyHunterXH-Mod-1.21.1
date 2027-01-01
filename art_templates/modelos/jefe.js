@@ -119,9 +119,11 @@ module.exports = ({ hip: HIP, knee: KNEE, ankle: ANKLE, toe: TOE = 13.5, heel: H
         }
     };
     // Los nombres comunes de nen_npc (wind_slam, hit_slam…), por si el código los pide sin mirar qué ataque es: los suyos, a la velocidad de siempre
+    // Lo que cambia de golpe son dos momentos muy juntos. Blockbench guarda los tiempos en centésimas: si al encoger la animación caen en la misma, se perdería uno
+    const steps = l => { const cent = t => Math.round(t * 100); for (let i = 1; i < l.length; i++) if (cent(l[i][0]) === cent(l[i - 1][0]) && (i < 2 || cent(l[i - 2][0]) < cent(l[i][0]) - 1) && l[i][0] > 0.01) l[i - 1] = [+(l[i][0] - 0.01).toFixed(4), ...l[i - 1].slice(1)]; return l; };
     const copy = (m, name, from) => {
         const a = m.animations[from], long = m.animations[name].length, k = a.loop === true ? 1 : long / a.length, bones = {};
-        for (const [b, tracks] of Object.entries(a.bones)) { bones[b] = {}; for (const [c, l] of Object.entries(tracks)) bones[b][c] = l.map(([t, v, e]) => [+(t * k).toFixed(4), v, e]); }
+        for (const [b, tracks] of Object.entries(a.bones)) { bones[b] = {}; for (const [c, l] of Object.entries(tracks)) { const near = l.map(([t, v, e]) => [+(t * k).toFixed(4), v, e]); bones[b][c] = c === 'scale' ? steps(near) : near; } }
         m.animations[name] = { length: a.length * k, loop: a.loop, bones };
     };
     // Un pie andando: de la pisada a la siguiente, W segundos. shift: medio paso para el otro. reach: hasta dónde llega; lift: lo que sube
@@ -147,6 +149,20 @@ module.exports.hang = (out, times, { length, loop }, { bones, of = ['body', 'che
             return [t, [Math.max(min, Math.min(max, -x * k * k2)), 0, Math.max(-25, Math.min(25, -z * k * k2))]];
         }) };
     });
+};
+// Lo que cuelga por delante o por detrás de las piernas (un nudo, el pico de un pañuelo, un faldón): cae recto, y si la pierna sube, lo empuja en vez de atravesarlo. Va con body
+module.exports.drape = (out, times, { length, loop }, { front = [], back = [], k = 0.8, lag = 0.08, room = 4 }) => {
+    const x = (b, t) => out[b] && out[b].rotation ? at(out[b].rotation, t)[0] : 0, late = t => loop === true ? (t - lag + length) % length : Math.max(0, t - lag * Math.min(1, (length - t) / 0.3));
+    const legs = b => b.startsWith('right') ? ['right_leg'] : b.startsWith('left') ? ['left_leg'] : ['right_leg', 'left_leg'];
+    for (const [list, side] of [[front, 1], [back, -1]]) for (const b of list) if (!out[b]) out[b] = { rotation: times.map(t => {
+        const fall = -x('body', late(t)) * k, push = legs(b).map(l => x(l, t) - x('body', t));
+        return [t, [side > 0 ? Math.max(fall, ...push.map(v => v - room)) : Math.min(fall, ...push.map(v => v + room)), 0, 0]];
+    }) };
+};
+// Lo que no cuelga pero se queda atrás: el pelo de punta, un penacho. Solo lleva el retraso
+module.exports.trail = (out, times, { length, loop }, { bones, of = ['body', 'chest', 'head'], k = 0.6, lag = 0.09, max = 22 }) => {
+    const lean = t => of.reduce((sum, b) => out[b] && out[b].rotation ? sum.map((v, j) => v + at(out[b].rotation, t)[j]) : sum, NONE), cap = v => Math.max(-max, Math.min(max, v));
+    for (const b of bones) if (!out[b]) out[b] = { rotation: times.map(t => { const now = lean(t), was = lean(loop === true ? (t - lag + length) % length : Math.max(0, t - lag * Math.min(1, (length - t) / 0.3))); return [t, now.map((v, j) => cap((was[j] - v) * k))]; }) };
 };
 module.exports.more = (p, q) => ({ ...p, ...q });
 module.exports.of = (m, o = {}) => module.exports({ hip: m.size.hip.slice(1), knee: m.size.knee.slice(1), ankle: m.size.ankle.slice(1), rise: m.size.ankle[1], ...o });
