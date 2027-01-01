@@ -127,7 +127,7 @@ public final class VozTests {
         @Override
         void begin() {
             super.begin();
-            check(!Lost.canCall(cap(), 0), "Hugo le pasa llamadas a quien todavía no ha encontrado al primero");
+            check(!Lost.canCall(cap(), 0), "Estrada le pasa llamadas a quien todavía no ha encontrado al primero");
         }
 
         /** Mientras no haya nada puesto, espera siempre en el mismo lado: las casas se abren hacia quien llega. */
@@ -196,7 +196,7 @@ public final class VozTests {
 
         void camp(ColdCamp it) {
             int read = Integer.bitCount(state().note(ColdCamp.READ));
-            if (read == ColdCamp.THINGS.size()) return; // ya llamará Hugo
+            if (read == ColdCamp.THINGS.size()) return; // ya llamará Estrada
             BlockPos thing = it.where(read);
             p.setPos(Vec3.atBottomCenterOf(thing).add(0, 1, 1.5));
             touch(thing);

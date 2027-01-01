@@ -13,6 +13,7 @@ public final class BondState {
 
     private static final class Entry {
         int lessons;
+        boolean vouched;
         final long[] days = {-1, -1, -1};
     }
 
@@ -26,6 +27,10 @@ public final class BondState {
     /** Lecciones superadas con él. */
     public int lessons(Teacher t) { return entries.containsKey(t) ? entries.get(t).lessons : 0; }
     public void addLesson(Teacher t) { of(t).lessons++; }
+
+    /** ¿Ya le ha valido un número de Netero que este instructor le tenga confianza? */
+    public boolean hasVouched(Teacher t) { return entries.containsKey(t) && entries.get(t).vouched; }
+    public void vouch(Teacher t) { of(t).vouched = true; }
 
     public boolean done(Teacher t, Daily what, long day) { return entries.containsKey(t) && entries.get(t).days[what.ordinal()] == day; }
     public void mark(Teacher t, Daily what, long day) { of(t).days[what.ordinal()] = day; }
@@ -52,6 +57,7 @@ public final class BondState {
         entries.forEach((t, e) -> {
             CompoundTag one = new CompoundTag();
             one.putInt("lessons", e.lessons);
+            one.putBoolean("vouched", e.vouched);
             one.putLongArray("days", e.days);
             out.put(t.id, one);
         });
@@ -68,6 +74,7 @@ public final class BondState {
             CompoundTag one = tag.getCompound(t.id);
             Entry e = of(t);
             e.lessons = one.getInt("lessons");
+            e.vouched = one.getBoolean("vouched");
             long[] days = one.getLongArray("days");
             System.arraycopy(days, 0, e.days, 0, Math.min(days.length, e.days.length));
         }

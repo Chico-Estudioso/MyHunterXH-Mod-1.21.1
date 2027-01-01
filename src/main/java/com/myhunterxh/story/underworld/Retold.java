@@ -41,7 +41,7 @@ final class Retold {
                     corredor("Ese es Dante. No le queda aura ni para tener frío."),
                     scene("Dante te mira. Durante un segundo parece que te reconoce."),
                     forzado("Me dijeron... que no dolería... Tú también estabas, ¿no?..."));
-            case "kurapika" -> List.of("Trabajo para la Familia Sorède. Custodiaban lo que el Corazón Carmesí está buscando. "
+            case "kurapika" -> List.of("Trabajo para el Cartel Yevia. Custodiaban lo que el Corazón Carmesí está buscando. "
                     + "¿Nos conocemos? Me miras como si ya supieras lo que voy a decir.");
             case "caravana" -> List.of(
                     sorede("Tres cajas y un carretero que no sabe callarse. Que lleguen los cuatro."),
@@ -84,16 +84,16 @@ final class Retold {
             case "cuerpo_fin" -> List.of(
                     corredor("Están probando con gente. Les dan a respirar aire de fuera y apuntan cuánto aguantan."),
                     corredor("¿Fuera de dónde? Buena pregunta. Conozco a quien lo sabe. Llámame."));
-            case "kurapika" -> List.of("La Familia Sorède guardaba una semilla. Pregunta lo que quieras, aunque hablas como si ya supieras lo que voy a decir. ¿Nos conocemos?");
+            case "kurapika" -> List.of("El Cartel Yevia guardaba una semilla. Pregunta lo que quieras, aunque hablas como si ya supieras lo que voy a decir. ¿Nos conocemos?");
             case "sorede_fin" -> List.of(
-                    kurapika("Los Sorède sacan esta semana lo que les queda. La semilla va en una de las cajas, y la caravana va sin escolta."),
+                    kurapika("Los Yevia sacan esta semana lo que les queda. La semilla va en una de las cajas, y la caravana va sin escolta."),
                     kurapika("Te doy su número. Diles que vas de mi parte... y que me debes una. O dos. No sé por qué he dicho dos."));
             case "caravana" -> List.of(
                     sorede("Tres cajas y un carretero que no sabe callarse. Que lleguen los cuatro. Sobre todo la pequeña."),
                     "§6[Carretero] §fLa caja pequeña lleva todo el camino tirando hacia el mar. ¿Las cajas hacen eso?");
             case "caravana_fin" -> List.of(
                     "§6[Carretero] §fLa caja pequeña está abierta. Eh. ¡Está abierta!",
-                    sorede("Ha sido durante la última oleada. Ni la vimos. Los Sorède no olvidan lo que ha hecho, pero la semilla ya no está."),
+                    sorede("Ha sido durante la última oleada. Ni la vimos. Los Yevia no olvidan lo que ha hecho, pero la semilla ya no está."),
                     corredor("Solo hay alguien tan rápido. Es del núcleo y quiere conocerte. Llámame."));
             case "vena" -> List.of(
                     vena("¿Buscas esto? Pesa menos que una moneda y no se está quieta."),

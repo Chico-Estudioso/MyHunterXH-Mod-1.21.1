@@ -26,7 +26,7 @@ public enum Sticker {
     ALFA(p -> cap(p).hunt().studied(true) > 0),
     /** Llegar a los pisos de Nen del Coliseo. */
     TORRE(p -> cap(p).getArenaFloor() >= 200),
-    /** Cinco honduras del Sin Nombre. */
+    /** Cinco honduras de Lo Olvidado. */
     HONDURA(p -> cap(p).nameless().best() >= 5),
     /** Fundar un clan. */
     CLAN(p -> Clans.of(p.getServer()).owned(p) != null),

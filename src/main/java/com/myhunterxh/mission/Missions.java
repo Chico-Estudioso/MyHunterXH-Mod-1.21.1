@@ -348,8 +348,8 @@ public final class Missions {
             int perStar = c.missionFragmentsPerStar.get();
             if (cap.getStarFragments() >= perStar) {
                 cap.setStarFragments(cap.getStarFragments() - perStar);
-                cap.addHunterXP(starBonus(cap));
-                player.displayClientMessage(Component.translatable("mission.myhunterxh.star_earned"), false);
+                int bonus = cap.addHunterXP(starBonus(cap));
+                player.displayClientMessage(Component.translatable("mission.myhunterxh.star_earned", perStar, bonus), false);
             } else {
                 player.displayClientMessage(Component.translatable("mission.myhunterxh.fragment",
                         cap.getStarFragments(), perStar), false);

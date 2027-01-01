@@ -79,7 +79,7 @@ public final class Lost {
 
     public static int daily() { return cfg().lostDaily.get(); }
 
-    /** ¿Le pasa Hugo a alguien? Antes tiene que haber encontrado al primero, que es el de la trama. */
+    /** ¿Le pasa Estrada a alguien? Antes tiene que haber encontrado al primero, que es el de la trama. */
     public static boolean canCall(INenCapability cap, long day) { return cap.getHunterRole() == HunterRole.SEEKER && LaVoz.hasStarted(cap) && !of(cap).isOpen() && of(cap).today(day) < daily(); }
 
     private static double times(INenCapability cap, LostState s) { return (cfg().lostPay.get() + Professions.grade(cap) * cfg().lostPayGrade.get()) * (s.isAided() ? cfg().lostAided.get() : 1); }
@@ -111,7 +111,7 @@ public final class Lost {
 
     public static void given(ServerPlayer p) { of(p).give(Bounties.day(p.server.overworld())); }
 
-    /** Hugo tiene a alguien al Teléfono. */
+    /** Estrada tiene a alguien al Teléfono. */
     private static void offer(ServerPlayer p) {
         LostState s = of(p);
         Caller who = Caller.USUAL.get(p.getRandom().nextInt(Caller.USUAL.size()));
@@ -193,7 +193,7 @@ public final class Lost {
         NenCapabilityProvider.sync(p);
     }
 
-    /** Que Hugo lo triangule: pone la brújula, y se cobra menos. A la voz no la encuentra ni él; pero si se le pregunta, se le escapa hacia dónde. */
+    /** Que Estrada lo triangule: pone la brújula, y se cobra menos. A la voz no la encuentra ni él; pero si se le pregunta, se le escapa hacia dónde. */
     private static void aid(ServerPlayer p) {
         LostState s = of(p);
         if (!s.is(Step.SEARCHING) || s.isAided()) return;

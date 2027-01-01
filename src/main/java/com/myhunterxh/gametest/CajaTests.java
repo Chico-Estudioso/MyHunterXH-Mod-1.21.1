@@ -83,7 +83,7 @@ public class CajaTests {
             p.setNoGravity(true);
             Bounties.pin(p, spot); // en lo alto hay hondura para cavar; en el llano de las pruebas, no
             away();
-            check(!Tombs.canAsk(cap(), Bounties.day(level)), "Osvaldo da mapas antes de la primera tumba");
+            check(!Tombs.canAsk(cap(), Bounties.day(level)), "Lance da mapas antes de la primera tumba");
         }
 
         /** Enfrente de la puerta, a unos pasos. */
@@ -189,7 +189,7 @@ public class CajaTests {
                 clean(it);
                 Vec3 l = it.tomb.local(it.ahead());
                 TombPlan.Gallery g = it.tomb.plan.at(l.x, l.z);
-                check(g == null || g.under(g.c(l.x), g.r(l.z)) < 0, "Temprano pisa una trampa");
+                check(g == null || g.under(g.c(l.x), g.r(l.z)) < 0, "YaporAky pisa una trampa");
             }
         }
 
@@ -214,7 +214,7 @@ public class CajaTests {
         /** Intenta cerrar el paso, no le dejan, y esconde la caja. */
         void own(OwnTomb it) {
             CastEntity who = it.one(Cast.TEMPRANO);
-            if (who != null) check(!it.isTrap(who.blockPosition().below()), "Temprano pisa una de las suyas");
+            if (who != null) check(!it.isTrap(who.blockPosition().below()), "YaporAky pisa una de las suyas");
             if (!it.phase().equals("lays")) return;
             if (!down(it) || StoryDialogue.isPlaying(p)) return;
             if (!refused) {
@@ -227,7 +227,7 @@ public class CajaTests {
                 refused = true;
             }
             TombWalk.touch(p, it.tomb.altar());
-            check(it.laid() >= OwnTomb.LEAST, "Osvaldo no pone las que faltan: " + it.laid());
+            check(it.laid() >= OwnTomb.LEAST, "Lance no pone las que faltan: " + it.laid());
         }
 
         // ── Cómo queda ────────────────────────────────────────────────────────
@@ -239,7 +239,7 @@ public class CajaTests {
         void end() {
             check(careful == (mistakes == 0) && careful != refused, "No ha pasado lo que tenía que pasar: " + summary());
             check(SiempreLlegaAntes.isOver(cap()) && SiempreLlegaAntes.isFriend(cap()) == careful, "No se recuerda lo que eligió");
-            check(Tombs.canAsk(cap(), Bounties.day(level)), "Acabada, Osvaldo no da mapas");
+            check(Tombs.canAsk(cap(), Bounties.day(level)), "Acabada, Lance no da mapas");
         }
     }
 }

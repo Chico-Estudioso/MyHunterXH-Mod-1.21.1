@@ -77,7 +77,7 @@ public final class ClientNenData {
         if (cap != null) cap.expedition().load(data);
     }
 
-    /** Lo que el servidor cuenta aparte del Sin Nombre: la grieta más cercana y cómo va la Fila. */
+    /** Lo que el servidor cuenta aparte de Lo Olvidado: la grieta más cercana y cómo va la Fila. */
     private static net.minecraft.nbt.CompoundTag nameless = new net.minecraft.nbt.CompoundTag();
 
     public static void applyNameless(net.minecraft.nbt.CompoundTag data) {

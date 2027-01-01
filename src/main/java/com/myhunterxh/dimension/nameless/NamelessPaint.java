@@ -7,7 +7,7 @@ import static com.myhunterxh.dimension.ShapeNoise.angleDist;
 import static com.myhunterxh.dimension.ShapeNoise.chance;
 
 /**
- * Lo único construido del Sin Nombre, columna a columna: el corro de piedras donde se llega, con una por cada suelo del
+ * Lo único construido de Lo Olvidado, columna a columna: el corro de piedras donde se llega, con una por cada suelo del
  * Continente, y las grietas. Nadie lo ha levantado: por eso todo está roto y ninguna piedra es igual que otra.
  */
 public final class NamelessPaint {

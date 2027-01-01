@@ -6,15 +6,17 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.entity.NenMentor;
-import com.myhunterxh.expedition.Districts;
+import com.myhunterxh.exam.HunterExam;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.hatsu.custom.CustomHatsuCast;
 import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas;
 import com.myhunterxh.mentor.BondState;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Learning;
+import com.myhunterxh.mentor.NextTechnique;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.mentor.lesson.FocusLesson;
 import com.myhunterxh.mentor.lesson.Lesson;
@@ -22,6 +24,7 @@ import com.myhunterxh.mentor.lesson.LessonKind;
 import com.myhunterxh.mentor.lesson.Lessons;
 import com.myhunterxh.mentor.lesson.StanceLesson;
 import com.myhunterxh.mentor.lesson.VeiledLesson;
+import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenType;
@@ -29,22 +32,34 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.in.Unseen;
+import com.myhunterxh.nen.skills.AuraActivation;
+import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.technique.GyoHandler;
 import com.myhunterxh.nen.technique.RenHandler;
 import com.myhunterxh.nen.technique.Stances;
+import com.myhunterxh.nen.technique.TenHandler;
 import com.myhunterxh.nen.technique.ZetsuHandler;
 import com.myhunterxh.network.MentorActionPacket;
 import com.myhunterxh.network.MentorActionPacket.Action;
+import com.myhunterxh.network.OpenStoryChoicePacket;
 import com.myhunterxh.phone.GonStory;
 import com.myhunterxh.phone.NeteroStory;
 import com.myhunterxh.phone.PhoneContacts;
 import com.myhunterxh.phone.PhoneContacts.Contact;
 import com.myhunterxh.phone.Visits;
+import com.myhunterxh.race.birth.BirthHatsu;
+import com.myhunterxh.race.birth.Births;
+import com.myhunterxh.story.FirstStep;
+import com.myhunterxh.story.StoryChoices;
+import com.myhunterxh.story.underworld.UnderworldChapter;
 import com.myhunterxh.story.underworld.UnderworldStory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
@@ -164,6 +179,232 @@ public final class MentorTests {
         helper.succeed();
     }
 
+    /** Netero no se queda sin gente mientras la haya: cada persona que le tiene confianza vale un número, y uno solo. Así se conoce a todos. */
+    @GameTest(template = FLOOR)
+    public static void nobodyIsLeftWithoutAWay(GameTestHelper helper) {
+        for (NenType type : NenType.hexagon()) {
+            ServerPlayer p = player(helper, type, 30);
+            INenCapability cap = NenCapabilityProvider.get(p);
+            cap.setHunterRank(HunterRank.STAR_3);
+            cap.setStoryStage(UnderworldStory.START_STAGE);
+            Bonds.meet(p, cap, Objects.requireNonNull(Bonds.next(cap, MentorRank.PRINCIPIANTE)));
+            while (Bonds.strangers(cap).findAny().isPresent()) {
+                long before = Bonds.strangers(cap).count();
+                NeteroStory.call(p);
+                if (Bonds.strangers(cap).count() != before) helper.fail("Netero da números sin que nadie responda por quien es " + type);
+                Teacher close = java.util.Arrays.stream(Teacher.values()).filter(t -> Bonds.knows(cap, t) && !Bonds.is(cap, t, Bonds.Level.DISCIPULO)).findFirst().orElse(null);
+                if (close == null) helper.fail("A quien es " + type + " le faltan " + Bonds.strangers(cap).toList() + " y no tiene con quién ganárselos");
+                cap.addMentorLoyalty(close.id, Bonds.Level.DISCIPULO.need());
+                NeteroStory.call(p);
+                if (Bonds.strangers(cap).count() != before - 1) helper.fail("Con la confianza de " + close + ", Netero no presenta a nadie a quien es " + type + ": faltan " + Bonds.strangers(cap).toList());
+            }
+            leave(p);
+        }
+        // Y quien no tiene vecinos en su rango presenta a quien haya.
+        ServerPlayer p = player(helper, NenType.TRANSMUTER, 30);
+        INenCapability cap = NenCapabilityProvider.get(p);
+        cap.setHunterRank(HunterRank.STAR_3);
+        Bonds.meet(p, cap, Teacher.SILVA);
+        Bonds.add(p, cap, Teacher.SILVA, Bonds.Level.ALUMNO.need());
+        if (Bonds.known(cap, MentorRank.MAESTRO).count() != 3) helper.fail("Silva presenta a " + Bonds.known(cap, MentorRank.MAESTRO).toList());
+        NenCapability loaded = new NenCapability();
+        cap.bonds().vouch(Teacher.SILVA);
+        loaded.deserializeNBT(helper.getLevel().registryAccess(), ((NenCapability) cap).serializeNBT(helper.getLevel().registryAccess()));
+        if (!loaded.bonds().hasVouched(Teacher.SILVA)) helper.fail("Al volver a entrar, Netero cuenta dos veces a la misma persona");
+        leave(p);
+        helper.succeed();
+    }
+
+    /** Todo Hatsu lo enseña alguien de su tipo, y nadie más. Los del cuerpo no: el de nacimiento viene solo y el otro lo dan en su aldea. */
+    @GameTest(template = FLOOR)
+    public static void everyHatsuCanBeLearned(GameTestHelper helper) {
+        for (HatsuTechnique t : HatsuRegistry.all()) {
+            if (t instanceof BirthHatsu) continue;
+            HatsuUmbrellas.Umbrella u = HatsuUmbrellas.forTechnique(t.id());
+            if (u == null) helper.fail("Nadie enseña " + t.id());
+            else if (u.type() != t.type()) helper.fail(t.id() + " es de " + t.type() + " y lo enseña " + u.mentorId() + ", que es de " + u.type());
+            if (HatsuUmbrellas.all().stream().filter(each -> each.nodes().stream().anyMatch(n -> n.techniqueId().equals(t.id()))).count() > 1) helper.fail(t.id() + " lo enseñan dos");
+        }
+        helper.succeed();
+    }
+
+    /** El Hatsu de su aldea se pone en la barra como los demás, pero no hace las veces del primero de un instructor ni cambia cuál toca después. */
+    @GameTest(template = FLOOR)
+    public static void theVillageHatsuIsNotALesson(GameTestHelper helper) {
+        ServerPlayer p = player(helper, NenType.TRANSMUTER, 30);
+        INenCapability cap = NenCapabilityProvider.get(p);
+        cap.setHunterRank(HunterRank.STAR_2);
+        NextTechnique before = NextTechnique.of(cap);
+        Births.teach(p);
+        if (Loadout.slot(cap, Births.villageOf(cap.race().race()).id()) != 0) helper.fail("No se pone en la barra: " + cap.getEquippedHatsus());
+        if (!FirstStep.ready(cap).isEmpty() || FirstStep.Stage.of(cap) != FirstStep.Stage.NOBODY) helper.fail("Cuenta como su primer Hatsu: " + FirstStep.Stage.of(cap));
+        if (!Objects.equals(before, NextTechnique.of(cap))) helper.fail("Tocaba " + before + " y ahora " + NextTechnique.of(cap));
+        for (NenType type : NenType.hexagon()) { // los de otras razas suenan a algún tipo: tampoco se ofrecen
+            cap.setNenType(type);
+            if (UnderworldStory.veinHatsus(cap).stream().anyMatch(BirthHatsu.class::isInstance)) helper.fail("La Vena ofrece uno del cuerpo a quien es " + type);
+        }
+        leave(p);
+        helper.succeed();
+    }
+
+    /** Ocho instructores tienen una cuarta técnica, que es lo que más cuesta de su rama: ni en el Árbol ni en su pantalla cabe una quinta. */
+    @GameTest(template = FLOOR)
+    public static void eightTeachersHaveAFourth(GameTestHelper helper) {
+        List<String> fourths = new ArrayList<>();
+        for (Teacher t : Teacher.values()) {
+            List<HatsuUmbrellas.Node> nodes = t.umbrella().nodes();
+            if (nodes.size() < 3 || nodes.size() > 4) helper.fail(t + " enseña " + nodes.size());
+            for (HatsuUmbrellas.Node n : nodes) {
+                if (HatsuUmbrellas.isRare(n.techniqueId()) != (nodes.indexOf(n) == 3)) helper.fail("La Vena se equivoca con " + n.techniqueId());
+                if (nodes.indexOf(n) == 3) fourths.add(n.techniqueId());
+            }
+        }
+        if (fourths.size() != 8) helper.fail("Las cuartas son " + fourths);
+
+        ServerPlayer p = player(helper, NenType.TRANSMUTER, 30);
+        INenCapability cap = NenCapabilityProvider.get(p);
+        HatsuUmbrellas.Umbrella u = Teacher.KILLUA.umbrella();
+        HatsuUmbrellas.Node last = u.nodes().getLast();
+        cap.setHatsuTreeUnlocked(true);
+        cap.addCompletedTrust(Teacher.KILLUA.id);
+        Learning.open(p, cap, Teacher.KILLUA);
+        int uses = NenConfig.COMMON.branchUses.get() * 3, bond = NenConfig.COMMON.branchBond.get() * 3;
+        for (int i = 1; i < uses; i++) cap.incrementAbilityUsage(u.rootTechniqueId());
+        Bonds.add(p, cap, Teacher.KILLUA, bond);
+        cap.setMaxAura(Math.max(cap.getMaxAura(), Objects.requireNonNull(HatsuRegistry.get(last.techniqueId())).trainingCost()));
+        cap.setCurrentAura(cap.getMaxAura());
+        Learning.learn(p, u.id(), last.techniqueId());
+        if (cap.hasLearnedHatsu(last.techniqueId())) helper.fail("La cuarta de Killua se aprende con " + (uses - 1) + " usos");
+        cap.incrementAbilityUsage(u.rootTechniqueId());
+        Learning.learn(p, u.id(), last.techniqueId());
+        if (!cap.hasLearnedHatsu(last.techniqueId())) helper.fail("La cuarta de Killua no se aprende: " + Learning.needs(p, cap, u, last));
+        leave(p);
+        helper.succeed();
+    }
+
+    /** Haciéndole caso siempre a «Tu próxima técnica» se pasa de no conocer a nadie a saberlo todo, y la lista de misiones la cuenta en cada paso. */
+    @GameTest(template = FLOOR)
+    public static void theNextTechniqueLeadsToAll(GameTestHelper helper) {
+        ServerPlayer p = player(helper, NenType.TRANSMUTER, 100);
+        INenCapability cap = NenCapabilityProvider.get(p);
+        cap.setHunterRank(HunterRank.STAR_3);
+        cap.setHatsuTreeUnlocked(true);
+        cap.setStoryStage(UnderworldStory.START_STAGE); // como quien acaba de renacer
+        cap.setStoryChapter(UnderworldChapter.ENCARGO.id());
+        p.getInventory().add(new ItemStack(ModItems.SILVA_CARD.get()));
+        NextTechnique first = NextTechnique.of(cap);
+        if (first == null || first.stage() != NextTechnique.Stage.CALL) helper.fail("Sin conocer a nadie, lo primero es " + first);
+        follow(helper, p, cap);
+        for (Teacher t : Teacher.values()) if (t.gate == Teacher.Gate.BOSS) cap.markBossDefeated(t.id);
+        follow(helper, p, cap);
+        for (HatsuTechnique t : HatsuRegistry.all()) if (!(t instanceof BirthHatsu) && !cap.hasLearnedHatsu(t.id())) helper.fail("Haciendo caso a la misión no se llega a " + t.id());
+        leave(p);
+        helper.succeed();
+    }
+
+    /** Hace lo que pide la misión hasta que no pide nada. */
+    private static void follow(GameTestHelper helper, ServerPlayer p, INenCapability cap) {
+        for (int i = 0; i < 300; i++) {
+            NextTechnique now = NextTechnique.of(cap);
+            MissionLog.Entry told = MissionLog.of(cap, MissionLog.Live.NONE).stream().filter(e -> e.kind() == MissionLog.Kind.TECHNIQUE).findFirst().orElse(null);
+            if ((now == null) != (told == null)) helper.fail("La lista dice " + told + " y toca " + now);
+            if (now == null) return;
+            if (told.have() > told.need()) helper.fail("Va por " + told.amount() + " en " + now);
+            switch (now.stage()) {
+                case CALL -> NeteroStory.call(p);
+                case BOND -> Bonds.add(p, cap, now.teacher(), Bonds.Level.DISCIPULO.need() - Bonds.points(cap, now.teacher()));
+                case OPEN -> {
+                    cap.addCompletedTrust(now.teacher().id);
+                    Learning.open(p, cap, now.teacher());
+                }
+                case LEARN -> {
+                    for (int k = cap.getAbilityUsage(now.node().parentTechniqueId()); k < Learning.uses(now.node()); k++) cap.incrementAbilityUsage(now.node().parentTechniqueId());
+                    Bonds.add(p, cap, now.teacher(), Math.max(0, Learning.bond(now.node()) - Bonds.points(cap, now.teacher())));
+                    p.getInventory().add(new ItemStack(ModItems.NEN_GEM.get(), 3));
+                    p.getInventory().add(new ItemStack(ModItems.STAR_FRAGMENT.get()));
+                    cap.setMaxAura(Math.max(cap.getMaxAura(), now.technique().trainingCost()));
+                    cap.setCurrentAura(cap.getMaxAura());
+                    Learning.learn(p, now.branch().id(), now.node().techniqueId());
+                }
+            }
+            if (now.equals(NextTechnique.of(cap)) && now.stage() != NextTechnique.Stage.CALL) helper.fail("Se hace lo que pide y sigue pidiendo lo mismo: " + now);
+        }
+        helper.fail("La misión da vueltas: " + NextTechnique.of(cap));
+    }
+
+    /** Solo una lección pide una técnica, y lo dice antes de empezar. */
+    @GameTest(template = FLOOR)
+    public static void lessonsSayWhatTheyAskFor(GameTestHelper helper) {
+        ServerPlayer p = player(helper, NenType.TRANSMUTER, SkillTree.GYO.getRequiredLevel() - 1);
+        INenCapability cap = NenCapabilityProvider.get(p);
+        for (LessonKind kind : LessonKind.values()) if (kind.isWithin(cap) != (kind != LessonKind.OCULTO)) helper.fail("Sin Gyo, " + kind + (kind.isWithin(cap) ? "" : " no") + " se puede hacer");
+        cap.setHunterXP(NenProgression.xpForLevel(SkillTree.GYO.getRequiredLevel()));
+        NenProgression.recalculate(cap);
+        if (!LessonKind.OCULTO.isWithin(cap)) helper.fail("Con Gyo sigue apagada");
+        leave(p);
+        helper.succeed();
+    }
+
+    /** La Vena deja elegir entre las cuartas de los instructores; a quien no le queda ninguno, le da otro. Lo elegido acaba en la barra, y solo se cobra una vez. */
+    @GameTest(template = FLOOR)
+    public static void theVeinLetsYouChoose(GameTestHelper helper) {
+        ServerPlayer p = player(helper, NenType.CONJURER, 30);
+        INenCapability cap = NenCapabilityProvider.get(p);
+        cap.setHunterRank(HunterRank.STAR_2);
+        if (UnderworldStory.veinHatsus(cap).size() != 1) helper.fail("A un Conjurador le ofrece " + UnderworldStory.veinHatsus(cap).size());
+        cap.setNenType(NenType.TRANSMUTER);
+        List<HatsuTechnique> all = UnderworldStory.veinHatsus(cap);
+        if (all.size() != 3) helper.fail("A un Transmutador le ofrece " + all.stream().map(HatsuTechnique::id).toList());
+
+        cap.setStoryStage(UnderworldStory.START_STAGE);
+        cap.setStoryChapter(UnderworldChapter.TALLER.id());
+        cap.setStoryProgress(1); // como quien cerró la pantalla sin elegir
+        UnderworldStory.call(p);
+        pick(helper, p, "underworld.myhunterxh.vena.hatsu");
+        if (cap.getStoryProgress() != 1) helper.fail("Mirar los Hatsus ya gasta el premio");
+        HatsuTechnique wanted = all.getLast();
+        pick(helper, p, wanted.nameKey());
+        if (!cap.hasLearnedHatsu(wanted.id()) || Loadout.slot(cap, wanted.id()) != 0) helper.fail("Elige " + wanted.id() + " y se queda con " + cap.getLearnedHatsu() + " y " + cap.getEquippedHatsus());
+        if (cap.getLearnedHatsu().size() != 1 || cap.getStoryProgress() != 0) helper.fail("El premio se puede cobrar otra vez");
+        leave(p);
+        helper.succeed();
+    }
+
+    /** Contesta a la última pregunta con la opción que lleve ese texto. */
+    private static void pick(GameTestHelper helper, ServerPlayer p, String key) {
+        OpenStoryChoicePacket asked = MissionTests.sent(p, OpenStoryChoicePacket.class).getLast();
+        for (int i = 0; i < asked.labels().size(); i++) {
+            if (!names(asked.labels().get(i), key)) continue;
+            StoryChoices.answer(p, asked.ticket(), i);
+            return;
+        }
+        helper.fail("No está la opción " + key + " entre " + asked.labels().stream().map(Component::getString).toList());
+    }
+
+    private static boolean names(Component c, String key) {
+        return c.getContents() instanceof TranslatableContents t && t.getKey().equals(key) || c.getSiblings().stream().anyMatch(s -> names(s, key));
+    }
+
+    /** Lo que se aprende va solo a la primera ranura libre; con las ocho llenas no echa a nadie, y a quien lo quitó no se le vuelve a poner. */
+    @GameTest(template = FLOOR)
+    public static void whatYouLearnGoesOnTheBar(GameTestHelper helper) {
+        ServerPlayer p = player(helper, NenType.EMITTER, 30);
+        INenCapability cap = NenCapabilityProvider.get(p);
+        cap.setEquippedHatsus(List.of("", "nen_ball"));
+        Loadout.learn(cap, "nen_wave");
+        Loadout.learn(cap, "nen_volley");
+        if (Loadout.slot(cap, "nen_wave") != 0 || Loadout.slot(cap, "nen_ball") != 1 || Loadout.slot(cap, "nen_volley") != 2) helper.fail("La barra queda " + cap.getEquippedHatsus());
+        cap.setEquippedHatsus(List.of());
+        Loadout.learn(cap, "nen_wave");
+        if (Loadout.slot(cap, "nen_wave") >= 0) helper.fail("Se vuelve a poner el que se quitó a mano");
+        List<String> full = List.of("a", "b", "c", "d", "e", "f", "g", "h");
+        cap.setEquippedHatsus(full);
+        Loadout.learn(cap, "medical_nen");
+        if (!cap.hasLearnedHatsu("medical_nen") || !cap.getEquippedHatsus().equals(full)) helper.fail("Con la barra llena queda " + cap.getEquippedHatsus());
+        leave(p);
+        helper.succeed();
+    }
+
     /** El vínculo sube una vez al día por cada cosa, presenta colegas, y se guarda. */
     @GameTest(template = FLOOR)
     public static void bondsGrowSlowly(GameTestHelper helper) {
@@ -266,6 +507,13 @@ public final class MentorTests {
                 keys.add("lesson.myhunterxh." + kind.id + ".how");
             }
             for (Contact c : Contact.values()) keys.add("phone.myhunterxh.contact." + c.id);
+            for (Bonds.Level l : Bonds.Level.values()) {
+                String bond = "mentor.myhunterxh.bond." + l.name().toLowerCase(java.util.Locale.ROOT);
+                keys.addAll(l == Bonds.Level.DESCONOCIDO ? List.of(bond) : List.of(bond, bond + ".perk", bond + ".gain"));
+            }
+            keys.addAll(List.of("lesson.myhunterxh.no_skill", "screen.myhunterxh.mentor.lesson.locked", "screen.myhunterxh.mentor.bond_gain", "screen.myhunterxh.mentor.technique",
+                    "screen.myhunterxh.tree.closed", "screen.myhunterxh.tree.look", "screen.myhunterxh.tree.need.uses.tip", "screen.myhunterxh.tree.need.sum", "screen.myhunterxh.tree.need.sum.item",
+                    "screen.myhunterxh.tree.need.sum.root", "screen.myhunterxh.phone.contact.teaches", "screen.myhunterxh.phone.contact.asks", "screen.myhunterxh.hatsu_loadout.uses"));
             for (String key : keys) if (!texts.has(key)) helper.fail("Falta " + key + " en " + lang);
         }
         helper.succeed();
@@ -286,11 +534,11 @@ public final class MentorTests {
         NenMentor teacher;
         Vec3 push = Vec3.ZERO, seen = Vec3.ZERO;
         int clock, since, before;
-        Districts.Answer last;
+        StanceLesson.Order last;
 
-        Yard(GameTestHelper helper) {
+        Yard(GameTestHelper helper, ServerPlayer p) {
             this.helper = helper;
-            this.p = player(helper, NenType.ENHANCER, 30);
+            this.p = p;
             this.cap = NenCapabilityProvider.get(p);
             this.level = helper.getLevel();
             BlockPos c = helper.absolutePos(new BlockPos(3, 40, 3));
@@ -298,7 +546,12 @@ public final class MentorTests {
             for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) level.setChunkForced((c.getX() >> 4) + x, (c.getZ() >> 4) + z, true);
             for (BlockPos pos : BlockPos.betweenClosed(c.offset(-22, -1, -22), c.offset(22, -1, 22))) level.setBlock(pos, Blocks.STONE.defaultBlockState(), 2);
             place(middle.add(0, 0, 4));
-            cap.setHunterRank(HunterRank.STAR_3);
+        }
+
+        void free() {
+            BlockPos c = BlockPos.containing(middle);
+            for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) level.setChunkForced((c.getX() >> 4) + x, (c.getZ() >> 4) + z, false);
+            leave(p);
         }
 
         void check(boolean ok, String text) { if (!ok) wrong.add(text); }
@@ -347,7 +600,7 @@ public final class MentorTests {
                     if (clock % 13 == 0 && far < 3.5) strike(teacher, 4);
                 }
                 case AGUANTE -> {
-                    if (cap.getActiveTechnique() != NenTechnique.TEN) Stances.enter(p, cap, NenTechnique.TEN);
+                    if (cap.getActiveTechnique() != NenTechnique.TEN) TenHandler.activate(p, cap); // quien aún no lo domina se queda sin él
                     walk(middle, 0.2);
                 }
                 case PILLA -> walk(teacher.position(), RUN);
@@ -369,14 +622,16 @@ public final class MentorTests {
                     }
                 }
                 case POSTURAS -> {
-                    Districts.Answer asked = ((StanceLesson) lesson).asking();
+                    StanceLesson.Order asked = ((StanceLesson) lesson).asking();
                     since = asked != last ? 0 : since + 1;
                     last = asked;
-                    if (asked == null || since != 12) return;
-                    switch (asked) {
+                    if (asked == null || since % 13 != 12 || asked.isHeld(cap)) return;
+                    if (asked.stance() == null) AuraActivation.toggle(p, cap);
+                    else switch (asked.stance()) {
+                        case TEN -> TenHandler.activate(p, cap);
                         case REN -> RenHandler.activate(p, cap);
                         case ZETSU -> ZetsuHandler.activate(p, cap);
-                        default -> Stances.enter(p, cap, NenTechnique.valueOf(asked.name()));
+                        default -> Stances.enter(p, cap, NenTechnique.valueOf(asked.stance().name()));
                     }
                 }
                 case DESCARGA -> { if (((FocusLesson) lesson).mark() != null) look(((FocusLesson) lesson).mark(), 9); }
@@ -423,29 +678,15 @@ public final class MentorTests {
     /** Las lecciones quieto y jugadas, los golpes de más, un duelo y una visita. */
     @GameTest(template = FLOOR, batch = "instructores", timeoutTicks = 20_000)
     public static void lessonsAndVisits(GameTestHelper helper) {
-        Yard y = new Yard(helper);
+        Yard y = new Yard(helper, player(helper, NenType.ENHANCER, 30));
+        y.cap.setHunterRank(HunterRank.STAR_3);
         List<BooleanSupplier> steps = new ArrayList<>();
         steps.add(wait(60)); // que el terreno empiece a moverse
         for (LessonKind kind : LessonKind.values()) {
             Teacher t = java.util.Arrays.stream(Teacher.values()).filter(o -> o.lesson == kind && o.gate != Teacher.Gate.BOSS).findFirst().orElseThrow();
             for (boolean plays : new boolean[] {false, true}) {
                 int[] score = {0};
-                steps.add(once(() -> y.summon(t)));
-                steps.add(wait(5));
-                steps.add(once(() -> {
-                    y.before = Bonds.points(y.cap, t);
-                    y.last = null;
-                    y.act(Action.LESSON);
-                    y.check(Lessons.of(y.p) != null, kind + ": no empieza");
-                }));
-                steps.add(until(y, kind + ": no acaba", 900, () -> {
-                    Lesson lesson = Lessons.of(y.p);
-                    if (lesson == null) return true;
-                    score[0] = lesson.score();
-                    y.shoved();
-                    if (plays && lesson.hasBegun()) y.play(lesson, kind);
-                    return false;
-                }));
+                lesson(y, steps, t, plays, score);
                 steps.add(once(() -> {
                     int bond = Bonds.points(y.cap, t) - y.before;
                     MyHunterXH.LOGGER.info("LECCION {} {} | puntos {} de {}, {} y {} | vínculo +{}", kind, plays ? "jugada" : "quieto", score[0],
@@ -530,20 +771,94 @@ public final class MentorTests {
         steps.add(until(y, "Killua no se va", 1_400, () -> y.teacher == null || y.teacher.isRemoved()));
         steps.add(once(() -> y.check(Visits.guestOf(y.p) == null, "Killua se ha ido pero sigue de visita")));
 
+        go(y, steps, () -> NenConfig.COMMON.visitSeconds.set(stay));
+    }
+
+    /** Los pasos de una lección, de llamar a su puerta a que acabe. En {@code score} queda lo que ha sacado. */
+    private static void lesson(Yard y, List<BooleanSupplier> steps, Teacher t, boolean plays, int[] score) {
+        steps.add(once(() -> y.summon(t)));
+        steps.add(wait(5));
+        steps.add(once(() -> {
+            y.before = Bonds.points(y.cap, t);
+            y.last = null;
+            y.act(Action.LESSON);
+            y.check(Lessons.of(y.p) != null, t + ": la lección no empieza");
+        }));
+        steps.add(until(y, t + ": la lección no acaba", 900, () -> {
+            Lesson lesson = Lessons.of(y.p);
+            if (lesson == null) return true;
+            score[0] = lesson.score();
+            y.shoved();
+            if (plays && lesson.hasBegun()) y.play(lesson, t.lesson);
+            return false;
+        }));
+    }
+
+    private static void go(Yard y, List<BooleanSupplier> steps, Runnable after) {
         int[] step = {0};
-        helper.onEachTick(() -> {
+        y.helper.onEachTick(() -> {
             y.clock++;
             if (step[0] < steps.size()) {
                 if (steps.get(step[0]).getAsBoolean()) step[0]++;
                 y.p.doTick(); // sin conexión real nadie le hace avanzar
                 return;
             }
-            NenConfig.COMMON.visitSeconds.set(stay);
-            BlockPos c = BlockPos.containing(y.middle);
-            for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) y.level.setChunkForced((c.getX() >> 4) + x, (c.getZ() >> 4) + z, false);
-            leave(y.p);
-            if (!y.wrong.isEmpty()) helper.fail(String.join(" | ", y.wrong));
-            helper.succeed();
+            after.run();
+            y.free();
+            if (!y.wrong.isEmpty()) y.helper.fail(String.join(" | ", y.wrong));
+            y.helper.succeed();
         });
+    }
+
+    /**
+     * Quien acaba de aprobar el Examen puede con la primera lección de los seis principiantes, con su nivel y las posturas que tiene de verdad, y sale de cada uno
+     * con su primer Hatsu en la barra. Las Posturas, además, a cada nivel en el que se aprende una.
+     */
+    @GameTest(template = FLOOR, batch = "instructores_novato", timeoutTicks = 20_000)
+    public static void newcomersPassTheirFirstLesson(GameTestHelper helper) {
+        ServerPlayer p = MockPlayers.connect(helper.getLevel());
+        p.setPos(helper.absoluteVec(new Vec3(3.5, 2, 3.5)));
+        p.setGameMode(GameType.SURVIVAL);
+        MockPlayers.ready(p);
+        HunterExam.get().completeFinal(p);
+        Yard y = new Yard(helper, p);
+        List<BooleanSupplier> steps = new ArrayList<>();
+        steps.add(wait(60));
+        steps.add(once(() -> y.check(y.cap.getHunterLevel() == 1 && y.cap.getHunterRank() == HunterRank.HUNTER, "Se aprueba con nivel " + y.cap.getHunterLevel() + " y " + y.cap.getHunterRank())));
+        for (Teacher t : Teacher.values()) {
+            if (t.rank() != MentorRank.PRINCIPIANTE) continue;
+            steps.add(once(() -> y.cap.setNenType(t.type())));
+            novice(y, steps, t);
+            steps.add(once(() -> {
+                if (t.trial == Teacher.Trial.PAY) {
+                    y.cap.addJenny(Bonds.price());
+                    y.act(Action.PAY);
+                }
+                y.check(Bonds.passed(y.cap, t), "La prueba de " + t + " no se pasa recién salido del Examen");
+                y.act(Action.OPEN);
+                String first = t.umbrella().rootTechniqueId();
+                y.check(y.cap.hasLearnedHatsu(first) && Loadout.slot(y.cap, first) >= 0, t + " no le deja " + first + " en la barra");
+            }));
+        }
+        for (SkillTree at : List.of(SkillTree.TEN, SkillTree.REN, SkillTree.ZETSU)) {
+            steps.add(once(() -> {
+                y.cap.bonds().load(new CompoundTag()); // otro día
+                y.cap.setHunterXP(NenProgression.xpForLevel(at.getRequiredLevel()));
+                NenProgression.recalculate(y.cap);
+            }));
+            novice(y, steps, Teacher.KURAPIKA);
+        }
+        go(y, steps, () -> { });
+    }
+
+    private static void novice(Yard y, List<BooleanSupplier> steps, Teacher t) {
+        int[] score = {0};
+        lesson(y, steps, t, true, score);
+        steps.add(once(() -> {
+            LessonKind kind = t.lesson;
+            MyHunterXH.LOGGER.info("LECCION {} novato, nivel {} con {} | puntos {} de {}, {} y {} | vínculo +{}", kind, y.cap.getHunterLevel(), t, score[0],
+                    kind.marks()[0].get(), kind.marks()[1].get(), kind.marks()[2].get(), Bonds.points(y.cap, t) - y.before);
+            y.check(score[0] >= kind.marks()[0].get(), t + ", a nivel " + y.cap.getHunterLevel() + ": jugando bien " + kind + " solo da " + score[0]);
+        }));
     }
 }

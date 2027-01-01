@@ -5,11 +5,14 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.dimension.Landing;
 import com.myhunterxh.dimension.Porpora;
+import com.myhunterxh.dimension.continent.Hollow;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.race.Race;
 import com.myhunterxh.squad.Garrison;
 import com.myhunterxh.squad.Ground;
 import com.myhunterxh.squad.Grounds;
 import com.myhunterxh.squad.Layout;
+import com.myhunterxh.village.Villages;
 import com.myhunterxh.worldgen.Calderas;
 import com.myhunterxh.worldgen.SitePiece;
 import com.myhunterxh.worldgen.site.BridgePlan;
@@ -29,6 +32,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
@@ -65,10 +69,11 @@ final class SiteCheck {
                 p.setGameMode(GameType.SPECTATOR);
             });
         });
-        for (Site site : Site.values()) if (!site.isPart() && !site.isTown()) visit(mc, site);
+        for (Site site : Site.values()) if (!site.isPart() && !site.isTown() && !site.isVillage()) visit(mc, site);
         town(mc);
         other(mc, Calderas.Kind.TAKEN, "tomada", "liberada");
         other(mc, Calderas.Kind.DARK, "apagada", "encendida");
+        for (Hollow home : Hollow.values()) village(mc, home);
     }
 
     // ── La Caldera ────────────────────────────────────────────────────────────
@@ -156,6 +161,63 @@ final class SiteCheck {
         });
         ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> { if (found != null) photo(mc, "edificio-caldera-" + later + "-plaza"); }, 60);
         ClientCheck.then(1, () -> ClientCheck.server(p -> p.setGameMode(GameType.SPECTATOR)));
+    }
+
+    // ── Las aldeas ────────────────────────────────────────────────────────────
+
+    /** Desde la pared del norte, desde la casa del Huésped, al entrar, y en la piedra con los suyos. */
+    private static final Map<String, Vec3[]> VILLAGE = new LinkedHashMap<>();
+    static {
+        VILLAGE.put("", new Vec3[] {new Vec3(14, 44, -62), new Vec3(0, 2, 6)});
+        VILLAGE.put("-desde-arriba", new Vec3[] {new Vec3(0, 24, 30), new Vec3(0, 3, -12)});
+        VILLAGE.put("-callejon", new Vec3[] {new Vec3(0, 2.7, -46), new Vec3(0, 6, 0)});
+        VILLAGE.put("-plaza", new Vec3[] {new Vec3(-7, 3.4, -8), new Vec3(2, 3, 12)});
+    }
+
+    private static void village(Minecraft mc, Hollow home) {
+        ClientCheck.then(1, () -> {
+            lost = false;
+            found = new SitePiece(Site.of(home), Villages.at(home, 0, 0, 0), Rotation.NONE);
+            mc.setCameraEntity(mc.player);
+            ClientCheck.see(mc, 9);
+            ClientCheck.server(p -> {
+                p.setGameMode(GameType.CREATIVE); // a quien mira de espectador no le sale nadie
+                p.server.getLevel(Porpora.DIM).setDayTime(4000);
+                NenCapabilityProvider.get(p).race().setRace(Race.valueOf(home.name()));
+                Villages.visit(p, home, true);
+            });
+        });
+        ClientCheck.when(() -> here(mc) && ClientCheck.isGroundLoaded(mc), ClientCheck.SITE_WAIT, () -> {
+            if (!here(mc) || !ClientCheck.isGroundLoaded(mc)) ClientCheck.error("No llega el terreno de la aldea " + home);
+            ClientCheck.standIn(mc);
+        });
+        VILLAGE.forEach((name, view) -> {
+            ClientCheck.then(1, () -> aim(mc, view[0], view[1]));
+            ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> photo(mc, "aldea-" + home.id() + name));
+        });
+        // La entrada, sin el Gyo y con él, desde el mismo sitio.
+        ClientCheck.then(1, () -> {
+            mc.setCameraEntity(mc.player);
+            ClientCheck.server(p -> {
+                int[] here = Villages.headcount(home);
+                MyHunterXH.LOGGER.info("ALDEA {}: viven {} de {}", home.id(), here[0], here[1]);
+                if (here[0] < here[1] || here[1] == 0) ClientCheck.error("En la aldea " + home + " falta gente: " + here[0] + " de " + here[1]);
+                Villages.visit(p, home, false);
+            });
+        });
+        ClientCheck.when(() -> Math.hypot(mc.player.getX() - home.doorX, mc.player.getZ() - home.doorZ) < 40 && ClientCheck.isGroundLoaded(mc), ClientCheck.SITE_WAIT, () -> ClientCheck.standIn(mc));
+        for (boolean gyo : new boolean[] {false, true}) {
+            ClientCheck.then(1, () -> {
+                Vec3 me = mc.player.position();
+                ClientCheck.look(mc, new Vec3(-5, 3.2, 4.5), new Vec3(home.doorX + 0.5, me.y + 2.4, home.doorZ + 0.5).subtract(me));
+                if (gyo) ClientCheck.server(p -> NenCapabilityProvider.get(p).setGyoActiveTicks(200));
+            });
+            ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> photo(mc, "aldea-" + home.id() + "-entrada" + (gyo ? "-gyo" : "")), 30);
+        }
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            if (!Villages.sees(p, home)) ClientCheck.error("Con el Gyo no se ve la entrada de la aldea " + home);
+            p.setGameMode(GameType.SPECTATOR);
+        }));
     }
 
     private static void goToTown(ServerPlayer p, Calderas.Kind kind) {

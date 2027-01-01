@@ -22,6 +22,7 @@ import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.prestige.Mineral;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.race.birth.BirthHatsu;
+import com.myhunterxh.race.birth.VillageHatsu;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphics;
@@ -251,7 +252,7 @@ public class NenGuideScreen extends PickScreen {
         if (c.tech() != null) {
             String key = "hatsu.myhunterxh." + c.id();
             MutableComponent out = c.tech() instanceof BirthHatsu birth && ClientNenData.localPlayer() != null
-                    ? tr("tech.birth", birth.race.label(), birth.price(ClientNenData.localPlayer()), birth.cooldownTicks() / 20).copy().withStyle(ChatFormatting.GRAY)
+                    ? tr(birth instanceof VillageHatsu ? "tech.village" : "tech.birth", birth.race.label(), birth.price(ClientNenData.localPlayer()), birth.cooldownTicks() / 20).copy().withStyle(ChatFormatting.GRAY)
                     : tr("tech", name(c.tech().type()), Component.translatable(c.tech().rank().getTranslationKey()),
                     Math.round(c.tech().baseNenCost()), c.tech().cooldownTicks() / 20).copy().withStyle(ChatFormatting.GRAY);
             Element element = Elements.of(c.id(), ClientNenData.localPlayer());

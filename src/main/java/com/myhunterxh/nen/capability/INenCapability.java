@@ -433,8 +433,11 @@ public interface INenCapability {
     /** El tercer acto: la expedición al Continente Oscuro. */
     com.myhunterxh.expedition.ExpeditionState expedition();
 
-    /** Lo que lleva hecho en el Sin Nombre. */
+    /** Lo que lleva hecho en Lo Olvidado. */
     com.myhunterxh.nameless.NamelessState nameless();
+
+    /** Lo que lleva hecho en la aldea de cada raza. */
+    com.myhunterxh.village.VillageState village();
 
     /** Con qué bestia de Nen se funde y cómo se llevan. */
     com.myhunterxh.fusion.FusionState fusion();

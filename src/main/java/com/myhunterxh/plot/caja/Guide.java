@@ -18,7 +18,7 @@ import java.util.Collection;
 import java.util.Deque;
 import java.util.List;
 
-/** Temprano, andando por una tumba sin mirar el suelo. Por donde pisa no pasa nada. Deja huellas de harina, y se borran enseguida. */
+/** YaporAky, andando por una tumba sin mirar el suelo. Por donde pisa no pasa nada. Deja huellas de harina, y se borran enseguida. */
 final class Guide {
 
     private record Print(Vec3 at, int born) {}

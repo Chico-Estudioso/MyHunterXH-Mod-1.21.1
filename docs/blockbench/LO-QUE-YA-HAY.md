@@ -44,7 +44,7 @@ Las ocho **ya tienen su combate programado**, desde el tercer y el cuarto acto, 
 | **Nana** | Juguetes que caen · el tiempo fuerte, sin moverse · una serie que hay que devolver | ✅ #347 |
 | **Ai** | Todo es gas menos dos o tres huecos · golpes bajo los pies al final de cada vuelta | ✅ #347 |
 | **Pap** | Tira de ti hacia el centro, que quema · golpes bajo los pies · un abrazo que hay que aguantar | ✅ #347 |
-| **Numa** | Todo se ve al revés: golpes reflejados · la mirada, un abanico desde el centro · mirarla con el En, y esconderse con el Zetsu | ✅ #347 |
+| **Caribdis** | Todo se ve al revés: golpes reflejados · la mirada, un abanico desde el centro · mirarla con el En, y esconderse con el Zetsu | ✅ #347 |
 | **Zobae** | Un poco de todas, y cada vez pide otra técnica · te levanta cuando caes | ✅ #347 |
 
 ## Quienes te hacen renacer

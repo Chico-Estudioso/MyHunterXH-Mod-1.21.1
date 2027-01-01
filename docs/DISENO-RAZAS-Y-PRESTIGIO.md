@@ -53,7 +53,7 @@ que hacer, no golpes más fuertes.
 
 *Fotos del juego, sacadas por la CI.*
 
-- Todo se pone y se quita en **El espejo**, un botón del Equipo del Cazador. De cada clase se lleva una cosa, y ahí salen también los títulos y auras del Sin Nombre.
+- Todo se pone y se quita en **El espejo**, un botón del Equipo del Cazador. De cada clase se lleva una cosa, y ahí salen también los títulos y auras de Lo Olvidado.
 - **Postura de reposo:** sale sola al quedarse quieto un momento. Cualquier cosa que hagas la quita, y no te esconde.
 - **Dos usos de Shu:** solo pico, hacha, pala, azada y caña. En las armas sigue siendo uno, para que no pegue más. Cada uso tiene su propia espera al cambiarlo.
 - **Firma:** quien te ve lanzar un Hatsu creado por ti lee su nombre sobre tu cabeza. Si vas invisible, no sale.

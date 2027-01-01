@@ -6,6 +6,8 @@ import com.myhunterxh.expedition.BreathSeed;
 import com.myhunterxh.hatsu.HatsuCategory;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.Loadout;
+import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas;
 import com.myhunterxh.island.IslandAccess;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -21,6 +23,7 @@ import com.myhunterxh.story.StoryEncounters;
 import com.myhunterxh.story.StoryPlaces;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
@@ -30,8 +33,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -54,7 +59,7 @@ public final class UnderworldStory {
 
     // ── Consultas ───────────────────────────────────────────────────────────────
 
-    /** El Corredor te avala ante las familias durante el arco; después, solo si quedaste a buenas con ellas. */
+    /** El Más Desconocido te avala ante las familias durante el arco; después, solo si quedaste a buenas con ellas. */
     public static boolean isVouched(INenCapability cap) {
         int stage = cap.getStoryStage();
         if (stage < START_STAGE) return false;
@@ -81,7 +86,7 @@ public final class UnderworldStory {
 
     // ── Teléfono ────────────────────────────────────────────────────────────────
 
-    /** Llamar al Corredor: siempre lleva al siguiente paso. */
+    /** Llamar al Más Desconocido: siempre lleva al siguiente paso. */
     public static void call(ServerPlayer p) {
         INenCapability cap = NenCapabilityProvider.get(p);
         UnderworldChapter chapter = UnderworldChapter.of(cap);
@@ -107,7 +112,7 @@ public final class UnderworldStory {
             case CUERPO_VACIO -> travel(p, chapter, StoryPlaces.LAIR, "la guarida de la mafia",
                     Retold.text(p, "cuerpo_viaje", "En una guarida han encontrado a alguien... raro. Ve y míralo tú, porque yo no quiero."));
             case SOREDE -> askKurapika(p);
-            case CARAVANA -> line(p, Voices.corredor("La caravana es cosa de los Sorède. Llámalos a ellos."));
+            case CARAVANA -> line(p, Voices.corredor("La caravana es cosa de los Yevia. Llámalos a ellos."));
             case VENA -> StoryEncounters.start(p, new VeinDuel(p, p.blockPosition()));
             case TALLER -> {
                 if (rewardPending(cap)) askVeinReward(p);
@@ -126,7 +131,7 @@ public final class UnderworldStory {
         }
     }
 
-    /** Llamar a la Familia Sorède: la caravana y, después, lo poco que saben. */
+    /** Llamar al Cartel Yevia: la caravana y, después, lo poco que saben. */
     public static void callSorede(ServerPlayer p) {
         INenCapability cap = NenCapabilityProvider.get(p);
         if (!UnderworldChapter.reached(cap, UnderworldChapter.CARAVANA) || busy(p)) return;
@@ -252,7 +257,7 @@ public final class UnderworldStory {
     // ── Capítulo 4: Kurapika ────────────────────────────────────────────────────
 
     private static void askKurapika(ServerPlayer p) {
-        kurapika(p, Retold.text(p, "kurapika", "Trabajo para la Familia Sorède. Custodiaban lo que el Corazón Carmesí está buscando. "
+        kurapika(p, Retold.text(p, "kurapika", "Trabajo para el Cartel Yevia. Custodiaban lo que el Corazón Carmesí está buscando. "
                 + "Pregunta lo que quieras: prefiero que lo sepas antes de meterte."));
     }
 
@@ -271,7 +276,7 @@ public final class UnderworldStory {
                         + "golpes puede matarte. A él se los abrieron en un minuto.");
                 case "ojo" -> kurapika(pl, "El Ojo los abre de par en par. Un momento. Luego se cierran y te pasa la factura. "
                         + "Dáselo a un ejército y tendrás cien usuarios de Nen durante un minuto. Cien muertos, después.");
-                case "quien" -> kurapika(pl, "Nadie lo sabe. Los Sorède lo guardaban porque les daba miedo, no porque fuera suyo.");
+                case "quien" -> kurapika(pl, "Nadie lo sabe. Los Yevia lo guardaban porque les daba miedo, no porque fuera suyo.");
                 default -> helpSorede(pl);
             }
         }, null);
@@ -289,7 +294,7 @@ public final class UnderworldStory {
                         + "ahogas de pie. A él se lo trajeron en un frasco.");
                 case "semilla" -> askAboutSeed(pl, "De ella sale un árbol, y el árbol da un fruto. Quien lo come respira en los dos sitios. Es la "
                         + "única forma de entrar ahí fuera y volver.");
-                case "fuera" -> askAboutSeed(pl, "Hace cincuenta años volvieron tres de una expedición. Uno la traía en el puño. Los Sorède la guardaron "
+                case "fuera" -> askAboutSeed(pl, "Hace cincuenta años volvieron tres de una expedición. Uno la traía en el puño. Los Yevia la guardaron "
                         + "por miedo a que alguien quisiera ir otra vez.");
                 default -> helpSorede(pl);
             }
@@ -298,7 +303,7 @@ public final class UnderworldStory {
 
     private static void helpSorede(ServerPlayer p) {
         complete(p, UnderworldChapter.SOREDE, Retold.of(p, "sorede_fin", List.of(
-                Voices.kurapika("Los Sorède sacan esta semana lo que les queda. Una caravana, sin escolta: nadie quiere el trabajo."),
+                Voices.kurapika("Los Yevia sacan esta semana lo que les queda. Una caravana, sin escolta: nadie quiere el trabajo."),
                 Voices.kurapika("Te doy su número. Diles que vas de mi parte... y que me debes una."))));
     }
 
@@ -320,31 +325,53 @@ public final class UnderworldStory {
             options.add(new StoryChoices.Option("mau", Component.literal("Mau: ")
                     .append(Component.translatable("mau.myhunterxh." + mau)), Component.literal("Una Mau extra de tu tipo de Nen.")));
         }
-        HatsuTechnique hatsu = nextHatsu(cap);
-        if (hatsu != null) {
-            options.add(new StoryChoices.Option("hatsu", Component.literal("Hatsu: ")
-                    .append(Component.translatable(hatsu.nameKey())), Component.translatable(hatsu.descKey())));
-        }
+        List<HatsuTechnique> hatsus = veinHatsus(cap);
+        if (hatsus.size() == 1) options.add(hatsu(hatsus.getFirst()));
+        else if (!hatsus.isEmpty()) options.add(new StoryChoices.Option("hatsu", tr("hatsu", hatsus.size()), names(hatsus)));
         options.add(new StoryChoices.Option("fichas", "2 Fichas de Gacha", "Para gastarlas cuando quieras."));
+        Runnable later = () -> line(p, Voices.corredor("Piénsatelo. Cuando lo tengas claro, llámame y eliges."));
         StoryChoices.ask(p, "carmesi_vena", "La Vena", "Lo aprendí corriendo. A mí ya no me va a hacer falta.", options, (pl, id) -> {
-            INenCapability now = NenCapabilityProvider.get(pl);
-            if (!rewardPending(now)) return;
-            now.setStoryProgress(0);
-            switch (id) {
-                case "mau" -> {
-                    now.unlockMau(mau);
-                    pl.sendSystemMessage(Component.translatable("mau.myhunterxh.unlocked",
-                            Component.translatable("mau.myhunterxh." + mau)));
-                }
-                case "hatsu" -> {
-                    now.learnHatsu(hatsu.id());
-                    pl.sendSystemMessage(Component.translatable("mentor.myhunterxh.learned",
-                            Component.translatable(hatsu.nameKey())));
-                }
-                default -> give(pl, new ItemStack(ModItems.GACHA_TOKEN.get(), 2));
-            }
-            NenCapabilityProvider.sync(pl);
-        }, () -> line(p, Voices.corredor("Piénsatelo. Cuando lo tengas claro, llámame y eliges.")));
+            if (id.equals("hatsu")) askVeinHatsu(pl, hatsus, later);
+            else giveVeinReward(pl, id, mau);
+        }, later);
+    }
+
+    /** Varios Hatsus para elegir van en otra pantalla: todos juntos no caben. */
+    private static void askVeinHatsu(ServerPlayer p, List<HatsuTechnique> hatsus, Runnable later) {
+        List<StoryChoices.Option> options = new ArrayList<>();
+        for (HatsuTechnique t : hatsus) options.add(hatsu(t));
+        options.add(new StoryChoices.Option("volver", tr("back"), Component.empty()));
+        StoryChoices.ask(p, "carmesi_vena", Component.literal("La Vena"), tr("which"), options, (pl, id) -> {
+            if (id.equals("volver")) askVeinReward(pl);
+            else giveVeinReward(pl, id, null);
+        }, later);
+    }
+
+    private static StoryChoices.Option hatsu(HatsuTechnique t) {
+        return new StoryChoices.Option("hatsu:" + t.id(), Component.literal("Hatsu: ").append(Component.translatable(t.nameKey())), Component.translatable(t.descKey()));
+    }
+
+    private static Component names(List<HatsuTechnique> hatsus) {
+        MutableComponent out = Component.empty();
+        for (HatsuTechnique t : hatsus) out.append(out.getSiblings().isEmpty() ? "" : " · ").append(Component.translatable(t.nameKey()));
+        return out;
+    }
+
+    private static Component tr(String key, Object... args) { return Component.translatable("underworld.myhunterxh.vena." + key, args); }
+
+    private static void giveVeinReward(ServerPlayer p, String id, @Nullable String mau) {
+        INenCapability cap = NenCapabilityProvider.get(p);
+        HatsuTechnique hatsu = id.startsWith("hatsu:") ? HatsuRegistry.get(id.substring(6)) : null;
+        if (!rewardPending(cap)) return;
+        cap.setStoryProgress(0);
+        if (hatsu != null) {
+            Loadout.learn(cap, hatsu.id());
+            Loadout.tell(p, cap, hatsu);
+        } else if (id.equals("mau")) {
+            cap.unlockMau(mau);
+            p.sendSystemMessage(Component.translatable("mau.myhunterxh.unlocked", Component.translatable("mau.myhunterxh." + mau)));
+        } else give(p, new ItemStack(ModItems.GACHA_TOKEN.get(), 2));
+        NenCapabilityProvider.sync(p);
     }
 
     /** Una Mau extra de tu tipo que no tengas. Siempre la misma mientras no la elijas; mejor una rara que una común. */
@@ -360,15 +387,15 @@ public final class UnderworldStory {
         return best;
     }
 
-    /** Siguiente Hatsu de tu tipo que aún no sabes y que tu rango ya permite, empezando por los más avanzados. */
-    private static HatsuTechnique nextHatsu(INenCapability cap) {
-        HatsuTechnique best = null;
-        for (HatsuTechnique t : HatsuRegistry.all()) {
-            if (t.type() != cap.getNenType() || t.category() == HatsuCategory.EXTRA) continue;
-            if (cap.hasLearnedHatsu(t.id()) || !t.rank().canTrain(cap.getHunterRank())) continue;
-            if (best == null || t.rank().ordinal() > best.rank().ordinal()) best = t;
-        }
-        return best;
+    /**
+     * Los Hatsus entre los que deja elegir: los que más cuesta aprender de un instructor, de su tipo, que no sepa y que su estrella permita. Hay tipos que no
+     * tienen ninguno, y quien ya los sabe todos: entonces, otro de su tipo, el más avanzado.
+     */
+    public static List<HatsuTechnique> veinHatsus(INenCapability cap) {
+        List<HatsuTechnique> own = HatsuRegistry.all().stream().filter(t -> t.type() == cap.getNenType() && t.category() != HatsuCategory.EXTRA
+                && !cap.hasLearnedHatsu(t.id()) && t.rank().canTrain(cap.getHunterRank())).sorted(Comparator.comparing(HatsuTechnique::rank).reversed()).toList();
+        List<HatsuTechnique> rare = own.stream().filter(t -> HatsuUmbrellas.isRare(t.id())).toList();
+        return rare.isEmpty() ? own.stream().limit(1).toList() : rare;
     }
 
     // ── Final ───────────────────────────────────────────────────────────────────
@@ -452,7 +479,7 @@ public final class UnderworldStory {
         StoryDialogue.play(p, lines);
     }
 
-    /** Con el arco cerrado, el Corredor sigue sirviendo: decide el final, repone el Ojo y abre el mercado. */
+    /** Con el arco cerrado, el Más Desconocido sigue sirviendo: decide el final, repone el Ojo y abre el mercado. */
     private static void callAfterArc(ServerPlayer p, INenCapability cap) {
         UnderworldEnding ending = UnderworldEnding.of(cap);
         if (ending == null) {

@@ -7,43 +7,68 @@ import com.myhunterxh.nen.skills.SkillTree;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/** <b>Posturas.</b> Poner la que pide antes de que se acabe el tiempo, cada vez con menos. Solo pide las que ya se dominan. */
+/**
+ * <b>Posturas.</b> Hacer lo que pide antes de que se acabe el tiempo, cada vez con menos. Solo pide las posturas que ya se dominan. Quien aún sabe pocas juega
+ * también con encender y apagar el aura, que se puede desde el primer día: así siempre hay algo que pedir, aunque el Ren esté descansando.
+ */
 public final class StanceLesson extends Lesson {
 
     private static final int ASKS = 10;
-    private Answer asked;
+    /** Ticks para la primera, y lo que se quita a cada una. Con solo dos cosas que pedir se sabe cuál viene: se aprieta más. */
+    private static final int FIRST = 56, LESS = 3, LESS_OF_TWO = 5;
+    private Order asked;
     private int until, asks;
+
+    /** Lo que puede pedir: una postura o, si no la hay, el aura encendida o apagada. */
+    public record Order(@Nullable Answer stance, boolean on) {
+        static final Order ON = new Order(null, true), OFF = new Order(null, false);
+
+        static Order of(Answer stance) { return new Order(stance, true); }
+
+        public boolean isHeld(INenCapability cap) { return stance == null ? cap.isNenActivated() == on : stance.isHeld(cap); }
+
+        Component label(INenCapability cap) {
+            return stance != null ? stance.label(cap) : Component.translatable("lesson.myhunterxh.posturas." + (on ? "on" : "off"), Component.keybind("key.myhunterxh.toggle_aura"));
+        }
+    }
 
     StanceLesson(ServerPlayer player, AbstractNenNpc teacher) { super(player, teacher, LessonKind.POSTURAS); }
 
-    /** Las posturas que ya sabe poner. */
-    static List<Answer> known(INenCapability cap) {
-        List<Answer> out = new ArrayList<>();
-        if (SkillTree.TEN.isUnlocked(cap)) out.add(Answer.TEN);
-        if (SkillTree.REN.isUnlocked(cap)) out.add(Answer.REN);
-        if (SkillTree.ZETSU.isUnlocked(cap)) out.add(Answer.ZETSU);
-        if (SkillTree.KEN.isUnlocked(cap)) out.add(Answer.KEN);
-        if (SkillTree.RYU.isUnlocked(cap)) out.add(Answer.RYU);
+    /** Todo lo que se le puede pedir. Nunca hay menos de dos cosas, sin contar el Ren. */
+    public static List<Order> orders(INenCapability cap) {
+        List<Order> out = new ArrayList<>();
+        out.add(SkillTree.TEN.isUnlocked(cap) ? Order.of(Answer.TEN) : Order.ON);
+        out.add(SkillTree.ZETSU.isUnlocked(cap) ? Order.of(Answer.ZETSU) : Order.OFF);
+        if (SkillTree.REN.isUnlocked(cap)) out.add(Order.of(Answer.REN));
+        if (SkillTree.KEN.isUnlocked(cap)) out.add(Order.of(Answer.KEN));
+        if (SkillTree.RYU.isUnlocked(cap)) out.add(Order.of(Answer.RYU));
         return out;
     }
 
     /** Lo que está pidiendo, o null. */
-    public Answer asking() { return asked; }
+    public @Nullable Order asking() { return asked; }
 
     private void ask() {
         INenCapability cap = cap();
-        List<Answer> can = new ArrayList<>(known(cap));
-        can.removeIf(a -> a.isHeld(cap) || a == Answer.REN && cap.getRenCooldownTicks() > 0);
+        List<Order> can = orders(cap);
+        int less = can.size() == 2 ? LESS_OF_TWO : LESS;
+        can.removeIf(o -> o.isHeld(cap) || o.stance == Answer.REN && cap.getRenCooldownTicks() > 0);
         if (can.isEmpty()) return;
         asked = can.get(random.nextInt(can.size()));
-        until = ticks + 56 - asks * 3;
+        until = ticks + FIRST - asks * less;
         asks++;
         teacher.triggerAnim("greet");
         sound(SoundEvents.NOTE_BLOCK_PLING.value(), 1.2F);
+        tell(cap);
+    }
+
+    private void tell(INenCapability cap) {
+        player.displayClientMessage(Component.translatable("lesson.myhunterxh.posturas.ask", asked.label(cap), "|".repeat(Math.max(1, (until - ticks) / 4))), true);
     }
 
     @Override
@@ -61,8 +86,6 @@ public final class StanceLesson extends Lesson {
         } else if (ticks >= until) {
             asked = null;
             sound(SoundEvents.VILLAGER_NO, 1.0F);
-        } else if (ticks % 4 == 0) {
-            player.displayClientMessage(Component.translatable("lesson.myhunterxh.posturas.ask", asked.label(cap), "|".repeat(Math.max(1, (until - ticks) / 4))), true);
-        }
+        } else if (ticks % 4 == 0) tell(cap);
     }
 }

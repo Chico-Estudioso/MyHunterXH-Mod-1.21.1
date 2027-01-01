@@ -82,7 +82,7 @@ public final class ColdCamp extends Scene {
         int read = s.note(READ);
         if (age % 15 == 0) for (int i = 0; i < THINGS.size(); i++) if ((read & 1 << i) == 0) burst(ParticleTypes.WAX_OFF, shines[i].add(0, 0.7, 0), 3, 0.25, 0);
         if (age % 6 == 0 && (read & 1) == 0) burst(ParticleTypes.SMOKE, mid.add(0, 0.5, 0), 1, 0.1, 0.01);
-        // Con todo mirado, Hugo llama. Y si se corta, vuelve a llamar.
+        // Con todo mirado, Estrada llama. Y si se corta, vuelve a llamar.
         quiet = read == ALL && !StoryDialogue.isPlaying(p) && StoryChoices.openTicket(p) == 0 ? quiet + 1 : 0;
         if (quiet < CALLS) return;
         quiet = 0;

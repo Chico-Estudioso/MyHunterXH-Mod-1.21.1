@@ -119,7 +119,7 @@ public class TombTests {
             Professions.looted(p, false);
             check(!Tombs.canAsk(cap(), day) && s.spare() == 0, "Hay mapas antes de la primera tumba");
             opened(this, 1);
-            check(Tombs.canAsk(cap(), day), "Osvaldo no le da un mapa");
+            check(Tombs.canAsk(cap(), day), "Lance no le da un mapa");
             StoryDialogue.clear(p);
             Tombs.handle(p, "ask");
             BlockPos shown = BlockPos.of(s.view().getLong("door"));

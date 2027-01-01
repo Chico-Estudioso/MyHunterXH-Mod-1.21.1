@@ -53,7 +53,7 @@ Del embarcadero a las Puertas hay unos 5 minutos en barca. A partir de ahí se v
 | 5 | **La Grieta** | Mesetas partidas por simas, con puentes de roca | **Pap**, la bestia | Un nido en el fondo de una sima | La Aguja |
 | 6 | **Blanco Sin Fin** | Sal hasta donde alcanza la vista | **Zobae**, la que no deja morir | Una sala sin paredes | El Ojo |
 | 7 | **Las Fraguas** | Ceniza y lagos de lava | Tizne 🟨 | Más adelante | La Cadena |
-| 8 | **Mar Colgante** | Islas que flotan sobre un mar | Numa 🟨 | Más adelante | La Ballena |
+| 8 | **Mar Colgante** | Islas que flotan sobre un mar | Caribdis 🟨 | Más adelante | La Ballena |
 | 9 | **Tierra Viva** | El suelo es carne | Nana 🟨 | Más adelante | La Boca |
 
 Entre un lugar y otro hay restos sueltos de unas 30 clases, uno cada 176 bloques más o menos.
@@ -104,6 +104,6 @@ personajes.
 
 | # | Pregunta | Por defecto |
 |---|---|---|
-| **D13** | ¿Te gustan los nombres de las tres calamidades nuevas (Tizne, Numa, Nana)? | Los de aquí |
+| **D13** | ¿Te gustan los nombres de las tres calamidades nuevas (Tizne, Caribdis, Nana)? | Los de aquí |
 | **D14** | ¿El fruto se come una vez y vale para siempre? | Sí |
 | **D15** | ¿Qué técnica aguanta cada distrito? | Las de la tabla |

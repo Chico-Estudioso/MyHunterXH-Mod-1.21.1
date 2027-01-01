@@ -38,13 +38,16 @@ public class RaceScreen extends NenScreen {
 
     private static Component tr(String key, Object... args) { return Component.translatable("screen.myhunterxh.race." + key, args); }
 
-    /** Las tres pestañas del carnet: el cuerpo, lo que lleva puesto y sus Hatsus. */
-    static List<Component> tabs(Race race) { return List.of(tr("tab"), PieceScreen.tab(race), BirthScreen.tab()); }
+    /** Las cuatro pestañas del carnet: el cuerpo, lo que lleva puesto, sus Hatsus y los suyos. */
+    static List<Component> tabs(Race race) { return List.of(tr("tab"), PieceScreen.tab(race), BirthScreen.tab(), PeopleScreen.tab()); }
+
+    static int tabAt(int x, int y, int w, double mx, double my) { return tabAt(4, x, y, w, mx, my); }
 
     static Screen tab(int i, Screen parent) {
         return switch (i) {
             case 1 -> new PieceScreen(parent, false);
             case 2 -> new BirthScreen(parent);
+            case 3 -> new PeopleScreen(parent);
             default -> new RaceScreen(parent);
         };
     }
@@ -171,7 +174,7 @@ public class RaceScreen extends NenScreen {
             onClose();
             return true;
         }
-        int at = tabAt(3, left() + 8, top() + HEAD + 2, W - 16, mx, my);
+        int at = tabAt(left() + 8, top() + HEAD + 2, W - 16, mx, my);
         if (at > 0) {
             click();
             this.minecraft.setScreen(tab(at, parent));

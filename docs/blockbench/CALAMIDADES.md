@@ -11,20 +11,20 @@ Son ocho y van después de las bestias. **Las ocho tienen modelo y salen en su c
 - **El aviso ya existe; el modelo lo cuenta.** Cada golpe se marca entre 22 y 50 tics antes (1,1 a 2,5 s) y cada petición de técnica da entre 46 y 56. Esa es la anticipación de su animación.
 - **Despiertas**, con su Aliento devuelto en el altar, pegan desde el principio como en la segunda mitad. Se tiene que notar en el cuerpo, no solo en el nombre.
 - **Cinco son de la serie y tres, nuestras.** Brion, Hellbell, Ai, Pap y Zobae se hacen **como se ven allí** (lo dice el autor, 2026-12-31). De alguna se ve muy poco: lo que falta se inventa sin perder lo que la hace reconocible, y aquí se dice
-  qué parte es de cada quién. Tizne, Numa y Nana son del proyecto entero. Los modelos se hacen desde cero, y **en el repositorio no entra ninguna imagen de la serie**.
+  qué parte es de cada quién. Tizne, Caribdis y Nana son del proyecto entero. Los modelos se hacen desde cero, y **en el repositorio no entra ninguna imagen de la serie**.
 - Con `visuals_3d` apagado no se dibujan: se queda el combate de siempre.
 
 ## Cómo están en el juego 🔀
 
 `expedition/BreathEncounter` sigue llevando el combate entero. El cuerpo es una criatura aparte (`entity/CalamityEntity`), sin caja, sin vida y sin decidir nada: **no cambia ni el daño, ni los tiempos, ni a quién apunta**.
 
-- **Sale al hundirse la tarima**, del foso; Hellbell, de dentro de la campana grande, y Numa, de un charco que se abre en el aire. Al acabar se duerme y se va por donde vino. Si te echa, se va enseguida. No se guarda con el mundo.
+- **Sale al hundirse la tarima**, del foso; Hellbell, de dentro de la campana grande, y Caribdis, de un charco que se abre en el aire. Al acabar se duerme y se va por donde vino. Si te echa, se va enseguida. No se guarda con el mundo.
 - **Se la llama con lo que va a pasar**, no con una animación: `BLOW` (lo que cae bajo tus pies), `SWEEP` (anillos, radios o lo que barre), `ASK` (lo que pide), `NOTE`, `LISTEN` y `ROAR`. Qué animación es cada uno y en qué tick pega está en
   `entity/CalamityForm`.
-- **Cada petición puede tener su gesto.** Si una pide varias técnicas, `CalamityForm.ask` busca el de esa (`ASK_TEN`, `ASK_EN`…), y si no lo hay usa `ASK`. Zobae tiene cinco y Numa, dos. Ai no pide nada.
+- **Cada petición puede tener su gesto.** Si una pide varias técnicas, `CalamityForm.ask` busca el de esa (`ASK_TEN`, `ASK_EN`…), y si no lo hay usa `ASK`. Zobae tiene cinco y Caribdis, dos. Ai no pide nada.
 - **Todas van al doble de lo que miden aquí**, menos Ai, que va a 2,6. Lo dice `CalamityForm.size`.
 - **El golpe cae siempre con su marca.** Si un gesto empieza tarde porque el anterior no había acabado, coge impulso más deprisa y pega a su hora. Quién corta a quién lo dice `entity/Gestures`: un golpe que ya cae se acaba de dar, lo que te pide se
-  ve siempre y lo que ya no cabe no se hace. A Brion, a Numa y a Pap no les caben todos los golpes: el aviso sale igual, sin que ellas se muevan.
+  ve siempre y lo que ya no cabe no se hace. A Brion, a Caribdis y a Pap no les caben todos los golpes: el aviso sale igual, sin que ellas se muevan.
 - **Te mira**, cada una a su paso. Brion no mueve las raíces: se gira por la cintura. En el tañido y en el latido se quedan quietas.
 - **A mitad de camino grita**, en un hueco en el que no hay ningún aviso.
 - **Despierta** sale teñida del color de aura que te llevas si la aguantas, un poco más grande si sale del suelo, y grita al salir.
@@ -74,7 +74,7 @@ Una nueva: su línea en `CalamityForm`, con los tics de su `_mueve.js`, y en `Br
 - **Del cinto le cuelgan chapas de latón** a medio fundir, sin nada escrito.
 - **Lo que hace dice lo que viene.** Tres martillazos, y el tercero, el ancho, con las dos manos. Para los radios da una vuelta entera antes de plantarlo.
 - **Cuando tizna levanta la careta**, no hay cara, y te pone la palma delante. Al cerrar la mano, la postura que llevabas ya no vale.
-- **Al acabar, para.** Da un golpe más, levanta otro que no llega a dar y se apoya en el martillo, que es lo que cuenta Beyra después.
+- **Al acabar, para.** Da un golpe más, levanta otro que no llega a dar y se apoya en el martillo, que es lo que cuenta Sergon después.
 
 ## Nana 🔀
 
@@ -89,9 +89,9 @@ Una nueva: su línea en `CalamityForm`, con los tics de su `_mueve.js`, y en `Br
 - **En la serie** canta una nota y la señala con la mano. Cuando te toca, se pone la mano detrás de la oreja que no tiene.
 - **A mitad de la canción** la boca se le abre hasta donde no debería. Al acabar bosteza, se arropa y la cuna se va parando sola.
 
-## Numa 🔀
+## Caribdis 🔀
 
-![Numa desde los cuatro lados, en silueta y en sus siete animaciones. Dibujo de Blockbench, no del juego](../img/modelo-numa.png)
+![Caribdis desde los cuatro lados, en silueta y en sus siete animaciones. Dibujo de Blockbench, no del juego](../img/modelo-numa.png)
 
 73 huesos y 269 cubos. Mide 7 bloques y medio aquí y 15 en el juego.
 
@@ -146,7 +146,7 @@ El combate entero está en `expedition/BreathEncounter`; las guaridas, en `dimen
 | **Pap**, la bestia | Un nido trenzado con lana, huevos y todo lo que brilla | Tira de ti hacia el centro, que quema, y de vez en cuando abraza | Ken, al abrazar | De la serie, y casi todo lo de detrás, nuestro. [Cómo es](#pap-) |
 | **Zobae**, la que no deja morir | Pilares blancos sin una marca, algunos con alguien dentro | Un poco de todas, y cada vez otra técnica. Si caes, te levanta | Una distinta cada vez | De la serie. [Cómo es](#zobae-) |
 | **Tizne**, el martillo | Un yunque por suelo, ocho hornos y un martillo como una casa, colgado de cuatro cadenas | Tres martillazos seguidos, el tercero más ancho, y tizna la postura que llevas | Cambiar de postura | Nuestra. [Cómo es](#tizne-) |
-| **Numa**, la que mira | Un lago, y arriba el mismo lago boca abajo, con su altar | Se marca el reflejo: el golpe cae al otro lado del centro | En, y a ratos Zetsu | Nuestra. [Cómo es](#numa-) |
+| **Caribdis**, la que mira | Un lago, y arriba el mismo lago boca abajo, con su altar | Se marca el reflejo: el golpe cae al otro lado del centro | En, y a ratos Zetsu | Nuestra. [Cómo es](#caribdis-) |
 | **Nana**, la que canta | Una cuna de carne y un móvil enorme con siete juguetes | Juguetes que caen, el latido, y una serie que hay que devolver | Quieto en el latido; repetir la serie | Nuestra. [Cómo es](#nana-) |
 
 Los dos cuerpos que se hicieron antes para Brion y Zobae, y que eran inventados, ya tienen sitio: [son quienes te hacen renacer](RENACER.md): **Kolumflower** y **PilarDeath**.

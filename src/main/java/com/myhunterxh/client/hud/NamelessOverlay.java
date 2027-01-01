@@ -16,7 +16,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 
-/** En el Sin Nombre: la hondura, la ceniza y hacia dónde queda la grieta más cercana. En la Fila, cuántos van y los favores. */
+/** En Lo Olvidado: la hondura, la ceniza y hacia dónde queda la grieta más cercana. En la Fila, cuántos van y los favores. */
 public final class NamelessOverlay implements LayeredDraw.Layer {
 
     private static final int X = 10, Y = 26, W = 112, BONE = 0xFFF2EAD0, ASH = 0xFFD8D2C8, VIOLET = 0xFFB95AFF, DIM = 0xFF9A9AAC, BAD = 0xFFFF7A70;

@@ -97,6 +97,13 @@ public enum CastFocus {
         put(RAISE, "marea");
         put(HOWL, "aullido");
         put(GUARD, "mollogones");
+        // Los de la aldea
+        put(GUARD, "bandada");
+        put(BODY, "niebla_roja");
+        put(CLASP, "canon_nucleo");
+        put(GROUND, "burbuja");
+        put(DRAW, "desgarro");
+        put(PALM, "dentellada");
     }
 
     /** Nombre de sus animaciones en {@code player_animations/}: {@code <id>.charge}, {@code .release} y {@code .channel}. */

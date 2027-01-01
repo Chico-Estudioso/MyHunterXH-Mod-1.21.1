@@ -44,7 +44,7 @@ public final class PrestigeState {
     };
     /** De cuántos renaceres se le ha entregado ya lo que dejan. */
     private int gifts;
-    /** Lo que lleva puesto del espejo. Los títulos y las auras van con los del Sin Nombre. */
+    /** Lo que lleva puesto del espejo. Los títulos y las auras van con los de Lo Olvidado. */
     private final Set<Keepsake> worn = EnumSet.noneOf(Keepsake.class);
     /** Lo que llevaba al morir, guardado por el Sello del alba hasta que reaparece. */
     private ListTag buried = new ListTag();

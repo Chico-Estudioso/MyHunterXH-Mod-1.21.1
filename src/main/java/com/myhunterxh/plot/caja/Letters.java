@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/** La mesa de Osvaldo, llena de papeles. Hay que decir cuáles son de la misma mano. Equivocarse no cuesta nada: era la receta de las lentejas. */
+/** La mesa de Lance, llena de papeles. Hay que decir cuáles son de la misma mano. Equivocarse no cuesta nada: era la receta de las lentejas. */
 public final class Letters extends Scene {
 
     private static final int LOCKS = 3;

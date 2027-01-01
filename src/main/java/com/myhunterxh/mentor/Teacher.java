@@ -16,7 +16,7 @@ import net.minecraft.world.item.Items;
 
 /**
  * Los dieciocho instructores: qué hace falta para que te enseñen, su prueba, la lección que dan y lo que les gusta. Hay uno de
- * cada en el mundo y no se mueren. Su rango, su tipo y sus técnicas están en {@link ModEntities#mentorDef}.
+ * cada en el mundo y no se mueren. Su rango y su tipo están en {@link ModEntities#mentorDef}; sus técnicas, en {@link HatsuUmbrellas}.
  */
 public enum Teacher {
     GON(Gate.OPEN, Trial.LESSONS, 1, LessonKind.GOLPES, Items.COOKED_COD),

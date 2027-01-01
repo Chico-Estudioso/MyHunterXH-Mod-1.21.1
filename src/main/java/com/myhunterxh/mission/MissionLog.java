@@ -27,8 +27,12 @@ import com.myhunterxh.heist.Heists;
 import com.myhunterxh.lost.Lost;
 import com.myhunterxh.lost.LostState;
 import com.myhunterxh.mentor.Bonds;
+import com.myhunterxh.mentor.Learning;
+import com.myhunterxh.mentor.NextTechnique;
+import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.HunterRole;
+import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.system.StarTrials;
@@ -39,6 +43,7 @@ import com.myhunterxh.plot.cuenta.LaMismaCuenta;
 import com.myhunterxh.plot.nombre.ElNombre;
 import com.myhunterxh.plot.voz.LaVoz;
 import com.myhunterxh.profession.Professions;
+import com.myhunterxh.race.birth.Births;
 import com.myhunterxh.story.FirstStep;
 import com.myhunterxh.story.StoryGuide;
 import com.myhunterxh.story.underworld.UnderworldChapter;
@@ -72,7 +77,7 @@ public final class MissionLog {
     /** Qué es cada línea. Su nombre es el que se guarda al seguirla. */
     public enum Kind {
         STORY(Group.STORY), STEP(Group.STORY), AHEAD(Group.STORY),
-        JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), LOST(Group.OPEN), HEIST(Group.OPEN), TOMB(Group.OPEN), CONSULT(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN),
+        JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), LOST(Group.OPEN), HEIST(Group.OPEN), TOMB(Group.OPEN), CONSULT(Group.OPEN), TECHNIQUE(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN),
         POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), CONSULTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE),
         BEASTS(Group.OPEN), PAST(Group.DONE);
 
@@ -129,6 +134,7 @@ public final class MissionLog {
         boolean over = FirstStep.isOver(cap);
         if (over) story(cap, live, out, past);
         else first(cap, out, past);
+        technique(cap, over, out);
         job(cap, live, out);
         plot(cap, out, past);
         dossier(cap, out);
@@ -189,7 +195,7 @@ public final class MissionLog {
             State state = s.isDone(cap) ? State.DONE : s == now ? State.NOW : State.LATER;
             // A quien no ha pasado el Examen no se le cuenta lo de después.
             boolean hidden = !cap.isNenUnlocked() && s.ordinal() > FirstStep.EXAMEN.ordinal();
-            (state == State.DONE ? past : out).add(new Entry(Kind.STEP, s, state, hidden ? Component.literal("???") : s.title(), hidden ? tr("hidden") : s.text(cap), s.have(cap), s.need(),
+            (state == State.DONE ? past : out).add(new Entry(Kind.STEP, s, state, hidden ? Component.literal("???") : s.title(cap), hidden ? tr("hidden") : s.text(cap), s.have(cap), s.need(cap),
                     state == State.DONE ? GREEN : state == State.NOW ? StoryGuide.EXAM : GREY, hidden, () -> icon(s, hidden)));
         }
     }
@@ -284,6 +290,31 @@ public final class MissionLog {
             HappeningKind h = live.happening;
             out.add(line(Kind.HAPPENING, h.title(), live.settled ? tr("happening.done") : tr("happening.text", h.desc(), String.format(Locale.ROOT, "%d:%02d", live.seconds / 60, live.seconds % 60)), 0, 1, h.color, h::icon));
         }
+    }
+
+    /**
+     * La próxima técnica: los usos y el vínculo que le faltan o, si no le queda ninguna, a quién llamar. Con el voto hecho no sale: lo que enseñan los
+     * instructores duerme. Mientras aprende el primer Hatsu, ya lo cuentan las primeras misiones.
+     */
+    private static void technique(INenCapability cap, boolean over, List<Entry> out) {
+        if (cap.getNenType() == NenType.UNKNOWN || !over && Births.learned(cap) == 0 || cap.expedition().vow().isSworn()) return;
+        NextTechnique goal = NextTechnique.of(cap);
+        if (goal == null || !over && goal.stage() == NextTechnique.Stage.CALL) return; // a Netero todavía no le conoce
+        Teacher t = goal.teacher();
+        Supplier<ItemStack> icon = () -> new ItemStack(goal.stage() == NextTechnique.Stage.LEARN ? ModItems.NEN_BOOK.get() : ModItems.HUNTER_PHONE.get());
+        out.add(switch (goal.stage()) {
+            case LEARN -> {
+                List<Learning.Need> path = Learning.path(cap, goal.branch(), goal.node());
+                int met = (int) path.stream().filter(Learning.Need::met).count();
+                yield line(Kind.TECHNIQUE, tr("technique"), tr(met == path.size() ? "technique.ready" : "technique.learn", Component.translatable(goal.technique().nameKey()), t.display()),
+                        met, path.size(), 0xFF000000 | goal.technique().type().getColor(), icon);
+            }
+            case OPEN -> line(Kind.TECHNIQUE, tr("technique"), tr(Bonds.passed(cap, t) ? "technique.passed" : t.gate == Teacher.Gate.CARD ? "technique.card" : "technique.open", t.display(), t.trialText()),
+                    Bonds.trialProgress(cap, t), t.times, 0xFF000000 | t.type().getColor(), icon);
+            case CALL -> line(Kind.TECHNIQUE, tr("technique.call"), tr(Arrays.stream(Teacher.values()).noneMatch(known -> Bonds.knows(cap, known)) ? "technique.call.first" : "technique.call.more"), 0, 1, GOLD, icon);
+            case BOND -> line(Kind.TECHNIQUE, tr("technique"), tr("technique.bond", Bonds.Level.DISCIPULO.label(), t.display()), Bonds.points(cap, t), Bonds.Level.DISCIPULO.need(),
+                    0xFF000000 | t.type().getColor(), icon);
+        });
     }
 
     /** La trama de su profesión: qué toca, o cuándo sigue. */

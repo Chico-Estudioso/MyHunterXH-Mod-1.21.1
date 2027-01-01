@@ -14,7 +14,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-/** La Brújula sin Norte: lleva al Sin Nombre y desde ella se hace todo lo demás. No se gasta. */
+/** La Brújula sin Norte: lleva a Lo Olvidado y desde ella se hace todo lo demás. No se gasta. */
 public class NamelessCompassItem extends Item {
 
     public NamelessCompassItem(Properties properties) {

@@ -44,7 +44,7 @@ public final class Occupation extends Band {
 
     /** Las que hay puestas ahora mismo. */
     private static final Set<Occupation> NOW = new LinkedHashSet<>();
-    /** Parte del aura máxima que recupera quien rompe una máquina. La misma que en el taller del Sangrador. */
+    /** Parte del aura máxima que recupera quien rompe una máquina. La misma que en el taller de Polo el Carmesí. */
     private static final double AURA_BACK = 0.2;
 
     private final Calderas.Spot spot;

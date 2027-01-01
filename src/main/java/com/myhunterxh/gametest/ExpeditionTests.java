@@ -309,7 +309,7 @@ public final class ExpeditionTests {
         helper.succeed();
     }
 
-    /** El mapa y la semilla no se pierden: el Primero y el Corredor los vuelven a dar, pero nunca dos. */
+    /** El mapa y la semilla no se pierden: el Primero y el Más Desconocido los vuelven a dar, pero nunca dos. */
     @GameTest(template = FLOOR)
     public static void seedIsGivenOnce(GameTestHelper helper) {
         ServerPlayer p = player(helper);
