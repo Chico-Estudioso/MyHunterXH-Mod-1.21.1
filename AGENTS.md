@@ -201,6 +201,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     sus líneas `EXPEDIENTE` antes de tocar un número. Quien los juega en la CI hereda de `Walker`. Para probar: `/hxh expediente <quién> [cebo]`.
 73. **La comparación de la Tarjeta** (`nen/system/RivalSheets`): lo que cuenta de quien mira va en `Self`, y «¿Qué me falta?» repite la cuenta cambiando una sola cosa. Algo nuevo que ayude a ganar se añade a `needs`, y si no cambia el veredicto no se dice que lo cambia. Quien no cabe en la ficha (el Primero, un gigante) sale de `beyond`. Mirar las
     líneas `COMPARAR` y las fotos `gui-comparar*` de la CI.
+74. **Las llamadas del Buscador** (`lost/`, `docs/GUION-LA-VOZ.md`): quien se pierde es una entrada en `Caller`, con la pregunta que contesta fatal, y sus textos: `line` (con su nombre delante), `card`, `about`, `again`, `hello`, `bad`, `near`, `found` y `thanks`. **Lo que cuentan es siempre verdad** y sale del
+    mundo por `Trail`, que mira el bioma por lo que es y no carga terreno. **Sin brújula, y nunca sin salida**: con las rayas basta para llegar, y Hugo triangula. Algo nuevo que se complique es una entrada en `Trouble` y su rama en `Rescue`. La pantalla no sabe dónde está quien se busca (`LostState.view`). Mirar las líneas `LLAMADA` de la CI y las fotos
+    `gui-centralita*` y `trama-cobertura`. Para probar: `/hxh llamada [quién] [hambre|lobos|bateria]`.
 
 ## Estado del proyecto (traspaso de sesión)
 
