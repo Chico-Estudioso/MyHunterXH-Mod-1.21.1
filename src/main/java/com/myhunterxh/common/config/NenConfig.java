@@ -237,7 +237,7 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue knackWakeTicks, knackGuardReel, knackGuardOpen, knackChaseLose;
     public final ModConfigSpec.DoubleValue knackWakeRange, knackGuardShare, knackGuardArc, knackGuardTurn, knackChaseFar, knackChaseNear, knackChaseSpeed;
     public final ModConfigSpec.BooleanValue tacticsOn;
-    public final ModConfigSpec.IntValue tacticLater, tacticSteps, tacticLunge, tacticTiming, tacticTurnsClose, tacticTurnsRanged, tacticAlone, tacticAdvice, tacticStrikes, tacticSpent, tacticSpentOpen, tacticOpen, tacticHop, tacticRhythm,
+    public final ModConfigSpec.IntValue tacticLater, tacticSteps, tacticLunge, tacticTiming, tacticTurnsClose, tacticTurnsRanged, tacticAlone, tacticAdvice, tacticStrikes, tacticSpent, tacticSpentOpen, tacticOpen, tacticHop, tacticAhead, tacticRhythm,
             tacticLungeRest, tacticLungeRestBest, tacticSecond, tacticKenAfter, tacticKenTicks, tacticKenRest, tacticKenOpen, tacticKoOpen, tacticRenTicks, tacticRenRest, tacticGyoTicks, tacticWait;
     public final ModConfigSpec.DoubleValue tacticBack, tacticCalm, tacticTechnique, tacticSpentBack, tacticLeaves, tacticLungeHit, tacticLungeHitBest, tacticLungeCost, tacticKenChance, tacticKenCost, tacticKenBlow, tacticKenHit,
             tacticKoChance, tacticKoCost, tacticKoMiss, tacticKoHit, tacticKoFury, tacticKoMost, tacticKoSpill, tacticKoDodge, tacticRenCost, tacticRenBelow, tacticZetsuBelow, tacticZetsuBack, tacticGyoCost;
@@ -1145,6 +1145,7 @@ public final class NenConfig {
         b.comment("Entrar y salir").push("steps");
         tacticLeaves = b.comment("Probabilidad de apartarse despues de dar").defineInRange("leaves", 0.45, 0.0, 1.0);
         tacticHop = b.comment("Ticks entre un salto y otro").defineInRange("rest_ticks", 50, 0, 72000);
+        tacticAhead = b.comment("Con cuantos ticks se adelanta a quien pega siempre al mismo ritmo").defineInRange("ahead", 6, 0, 100);
         tacticKoDodge = b.comment("Probabilidad de apartarse de quien lleva un Ko en la mano").defineInRange("ko_dodge", 0.5, 0.0, 1.0);
         b.pop();
         b.comment("Castigar un fallo").push("lunge");
