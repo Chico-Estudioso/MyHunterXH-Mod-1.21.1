@@ -81,6 +81,7 @@ public final class Origins {
         if (id.startsWith("water_")) return cap.race().is(Race.AGUA);
         if (id.startsWith("table_")) return id.equals("table_" + cap.race().race().id);
         if (id.startsWith("raven_")) return Tales.home(cap) != null;
+        if (id.equals("willful_blade")) return false; // todavía no la lleva nadie
         if (id.equals("breath_seed") || id.equals("ojo_de_aura") || id.startsWith("relic_")) return cap.innate().isReborn();
         return true;
     }
