@@ -93,7 +93,8 @@ final class Smash extends Move {
         foe.triggerAnim("neutral");
         if (landed) return;
         tactics.spend(c.tacticKoMiss.get());
-        foe.mind().does(Open.reels(foe, p, tactics, c.tacticKoOpen.get()));
+        if (tactics.isOut()) tactics.collapses(p);
+        else foe.mind().does(Open.reels(foe, p, tactics, c.tacticKoOpen.get()));
     }
 
     /** Solo un golpe de los gordos se lo tira. */

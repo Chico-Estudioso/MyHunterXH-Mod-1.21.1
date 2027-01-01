@@ -50,7 +50,7 @@ final class Open extends Move {
 
     @Override
     void end(boolean done) {
-        if (spent) tactics.gain(NenConfig.COMMON.tacticSpentBack.get());
+        if (spent) tactics.revives();
         if (foe.isAlive()) foe.triggerAnim("neutral");
     }
 }

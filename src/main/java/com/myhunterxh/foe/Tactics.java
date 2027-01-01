@@ -65,6 +65,8 @@ public final class Tactics {
     /** Golpes seguidos que le han dado, espadazos seguidos que ha visto, y lo que lleva esperando el momento. */
     private int blows, rhythm, waited;
     private boolean leaves;
+    /** Se ha quedado a cero, y aún no lo ha pagado. */
+    private boolean dry;
     /** Lo que lleva viendo cargar, o un Ko en la mano, y si ya ha decidido. */
     private int eyed, fist, blind;
     private long charge = -1;
@@ -127,7 +129,16 @@ public final class Tactics {
     }
 
     void gain(double share) { spend(-share); }
-    boolean isOut() { return left() <= 0; }
+    boolean isOut() { return dry || left() <= 0; }
+
+    /** Lo ha gastado todo: se tambalea, y todo le duele más. */
+    void collapses(ServerPlayer p) { mind.does(Open.spent(foe, p, this)); }
+
+    /** Ya ha pagado haberse quedado sin nada. */
+    void revives() {
+        dry = false;
+        gain(NenConfig.COMMON.tacticSpentBack.get());
+    }
 
     /** Cambia de postura, y se le ve. */
     void stance(NenTechnique which) {
@@ -163,11 +174,13 @@ public final class Tactics {
         hop = Math.max(0, hop - 1);
         rest = Math.max(0, rest - 1);
         if (glare > 0 && --glare % 12 == 0) eyes();
+        if (left() <= 0) dry = true; // antes de que recupere nada
         ServerPlayer p = foe.getTarget() instanceof ServerPlayer it ? it : null;
         breathe(p != null);
         if (p == null) {
             if (press > 0) calm();
             rhythm = blind = blows = 0;
+            dry = false;
             turn = true;
             return;
         }
@@ -246,7 +259,7 @@ public final class Tactics {
     void act(ServerPlayer p) {
         if (!on) return;
         if (Minds.isAwake(foe) && isOut()) {
-            mind.does(Open.spent(foe, p, this));
+            collapses(p);
             return;
         }
         if (mind.waits()) return;
