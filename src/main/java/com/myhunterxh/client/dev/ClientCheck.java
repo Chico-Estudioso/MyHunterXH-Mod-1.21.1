@@ -1376,10 +1376,10 @@ public final class ClientCheck {
     private static final Set<String> WORN = Set.of("muscle_reinforce", "cookie_heal", "speed_burst", "needle_curse", "aura_reading", "mollogones");
     /** De esos, los que de lado se esperan enteros para ver que se quitan. */
     private static final Set<String> WAITED = Set.of("speed_burst", "mollogones");
-    /** Lo que hay que llevar en la mano para lanzarlos, y lo que hay que tener delante. */
-    private static final Map<String, Item> HELD = Map.of("copy_object", Items.DIAMOND_SWORD, "spiritual_message", Items.DIAMOND_SWORD, "ember_fists", Items.AIR, // con algo en la mano no arden
-            "blood_rite", ModItems.ARMS.get(Arm.GUADANA).get());
-    private static final Set<Item> LENT = Set.of(Items.DIAMOND_SWORD, Items.DIAMOND_PICKAXE, Items.BRICKS, Items.GOLDEN_SWORD, HELD.get("blood_rite"));
+    /** Lo que hay que llevar en la mano para lanzarlos, y lo que hay que tener delante. Se pide al usarlo: esta clase se carga antes de que existan los objetos del mod. */
+    private static final Map<String, Supplier<Item>> HELD = Map.of("copy_object", () -> Items.DIAMOND_SWORD, "spiritual_message", () -> Items.DIAMOND_SWORD, "ember_fists", () -> Items.AIR, // con algo en la mano no arden
+            "blood_rite", () -> ModItems.ARMS.get(Arm.GUADANA).get());
+    private static final Set<Item> LENT = Set.of(Items.DIAMOND_SWORD, Items.DIAMOND_PICKAXE, Items.BRICKS, Items.GOLDEN_SWORD);
 
     /** Sin recarga, con toda el aura y siendo de su tipo. */
     private static void refill(String id) {
@@ -1419,8 +1419,8 @@ public final class ClientCheck {
             refill(id);
             mc.player.setDeltaMovement(Vec3.ZERO);
             server(p -> {
-                p.getInventory().clearOrCountMatchingItems(s -> LENT.contains(s.getItem()), -1, p.inventoryMenu.getCraftSlots());
-                if (HELD.containsKey(id)) p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(block && id.equals("spiritual_message") ? Items.DIAMOND_PICKAXE : HELD.get(id)));
+                p.getInventory().clearOrCountMatchingItems(s -> LENT.contains(s.getItem()) || s.is(HELD.get("blood_rite").get()), -1, p.inventoryMenu.getCraftSlots());
+                if (HELD.containsKey(id)) p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(block && id.equals("spiritual_message") ? Items.DIAMOND_PICKAXE : HELD.get(id).get()));
                 if (id.equals("nen_copy")) NenCapabilityProvider.get(p).setLastHatsu("nen_ball");
                 if (block) p.serverLevel().setBlockAndUpdate(p.blockPosition().offset(0, 0, 4), Blocks.BRICKS.defaultBlockState());
                 if (!how.equals("solo-") && !how.equals("nadie-")) for (double[] at : AROUND.getOrDefault(id, new double[0][])) {
