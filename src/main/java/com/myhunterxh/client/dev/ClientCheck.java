@@ -7,6 +7,7 @@ import com.myhunterxh.client.screen.MissionsScreen;
 import com.myhunterxh.common.config.MissionSide;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.client.hatsu.Looks;
+import com.myhunterxh.client.matter.MistVeil;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.boss.BossArena;
 import com.myhunterxh.boss.BossMode;
@@ -91,6 +92,7 @@ import com.myhunterxh.nen.StarState;
 import com.myhunterxh.nen.system.HeavensArena;
 import com.myhunterxh.network.FusionActionPacket;
 import com.myhunterxh.client.screen.GearScreen;
+import com.myhunterxh.client.screen.ShapeScreen;
 import com.myhunterxh.client.screen.MirrorScreen;
 import com.myhunterxh.client.screen.GroundScreen;
 import com.myhunterxh.client.screen.HarvestScreen;
@@ -199,6 +201,7 @@ import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.exam.QuestionBank;
 import com.myhunterxh.hatsu.CastFocus;
 import com.myhunterxh.hatsu.HatsuCastMode;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.clash.Clashes;
@@ -247,6 +250,7 @@ import com.myhunterxh.network.ClanActionPacket;
 import com.myhunterxh.network.ChargedHatsuPacket;
 import com.myhunterxh.network.ClashPacket;
 import com.myhunterxh.network.HeraldPacket;
+import com.myhunterxh.network.MistPacket;
 import com.myhunterxh.network.InnateUsePacket;
 import com.myhunterxh.network.EyeRowPacket;
 import com.myhunterxh.network.AppearancePacket;
@@ -902,6 +906,44 @@ public final class ClientCheck {
         });
         then(30, () -> PacketDistributor.sendToServer(new ActivateHatsuPacket("nen_ball")));
         then(5, () -> photo(mc, "hatsu-nen-ball-sin-3d"));
+        matter(mc, mend, home);
+    }
+
+    /** Los de materia, sin dibujo todavía: cómo se ven hoy, con sus bloques y sus chispas. Lo que dura mucho, aquí dura menos. */
+    private static void matter(Minecraft mc, Runnable mend, Vec3[] home) {
+        NenConfig cfg = NenConfig.COMMON;
+        then(1, () -> {
+            cfg.enable3dModels.set(true);
+            cfg.modelSeconds.set(6);
+            cfg.mistSeconds.set(6);
+            cfg.seaSeconds.set(8);
+        });
+        for (String how : new String[] {"", "ojos-"}) {
+            look(mc, mend, home, how, "aura_web", 5, new double[] {-6.0, 3.0, 1.0}, new double[] {0, 1.1, 3.4}, Shot.of("corta", 0.1));
+            look(mc, mend, home, how, "bone_thorns", 7, new double[] {-7.4, 3.6, 1.0}, new double[] {0, 1.0, 5.0}, Shot.of("crecen", 0.15), Shot.of("se-abren", 0.35));
+            look(mc, mend, home, how, "spider_gold", 7, new double[] {-2.4, 1.8, 2.6}, new double[] {0, 1.0, 0}, Shot.of("espada", 0.3));
+            look(mc, mend, home, how, "scale_model", 6, new double[] {-8.4, 4.4, -3.0}, new double[] {0, 1.6, 2.6}, Shot.of("sale", 0.15), Shot.of("muro", 1.0));
+            look(mc, mend, home, how, "branches", 6, new double[] {-6.0, 2.6, 2.0}, new double[] {0, 1.1, 5.0}, Shot.of("agarran", 0.6), Shot.of("estampan", 1.3));
+            look(mc, mend, home, how, "mist_field", 6, new double[] {-15, 6.4, -3.0}, new double[] {0, 1.0, 2.0}, Shot.of("sale", 0.6), Shot.of("puesta", 2.5));
+            look(mc, mend, home, how, "open_sea", 6, new double[] {-17, 8.0, -5.0}, new double[] {0, 1.0, 2.0}, Shot.of("sube", 0.25), Shot.of("ola", 0.6), Shot.of("puesto", 3.0));
+            look(mc, mend, home, how, "iron_dust", 6, new double[] {-6.4, 3.0, 2.0}, new double[] {0, 1.0, 5.4}, Shot.of("tiembla", 0.3), Shot.of("puas", 0.65));
+        }
+        // La niebla de otro: a tres bloques ya no se ve a nadie.
+        then(1, () -> {
+            cfg.modelSeconds.set(cfg.modelSeconds.getDefault());
+            cfg.mistSeconds.set(cfg.mistSeconds.getDefault());
+            cfg.seaSeconds.set(cfg.seaSeconds.getDefault());
+            mend.run();
+            inside(mc);
+            server(p -> {
+                lit(p, ModWorldNpcs.CAZADOR_RENEGADO.get(), -0.8, 2.4, NenTechnique.ZETSU);
+                lit(p, ModWorldNpcs.CAZADOR_RENEGADO.get(), 1.4, 6, NenTechnique.ZETSU);
+            });
+        });
+        then(10, () -> MistVeil.receive(new MistPacket(-1, mc.player.position(), 10, 3, 80, -1)));
+        then(30, () -> photo(mc, "hatsu-mist-field-dentro"));
+        then(1, () -> MistVeil.receive(new MistPacket(-1, mc.player.position(), 10, 3, 0, -1)));
+        then(20, mend::run);
     }
 
     /** El cuarto: el cuerpo, el hielo y el rayo. */
@@ -1065,7 +1107,7 @@ public final class ClientCheck {
     private static final Set<String> WAITED = Set.of("speed_burst", "mollogones");
     /** Lo que hay que llevar en la mano para lanzarlos, y lo que hay que tener delante. */
     private static final Map<String, Item> HELD = Map.of("copy_object", Items.DIAMOND_SWORD, "spiritual_message", Items.DIAMOND_SWORD);
-    private static final Set<Item> LENT = Set.of(Items.DIAMOND_SWORD, Items.DIAMOND_PICKAXE, Items.BRICKS);
+    private static final Set<Item> LENT = Set.of(Items.DIAMOND_SWORD, Items.DIAMOND_PICKAXE, Items.BRICKS, Items.GOLDEN_SWORD);
 
     /** Sin recarga, con toda el aura y siendo de su tipo. */
     private static void refill(String id) {
@@ -1093,7 +1135,8 @@ public final class ClientCheck {
         HatsuTechnique tech = HatsuRegistry.get(id);
         HatsuCastMode mode = tech.castMode();
         // Los que se mueven con quien los lanza, y los que van detrás de cada proyectil, no se pueden parar.
-        boolean held = mode == HatsuCastMode.CHANNELED, live = held || Set.of("bungee_gum", "nen_volley", "brazo_cable", "mollogones").contains(id) || how.equals("tres-");
+        // Ni los que aún no tienen dibujo: lo que se ve es lo que pasa de verdad.
+        boolean held = mode == HatsuCastMode.CHANNELED, drawn = HatsuLook.has(id), live = held || !drawn || Set.of("bungee_gum", "nen_volley", "brazo_cable", "mollogones").contains(id) || how.equals("tres-");
         String name = "hatsu-" + id.replace('_', '-') + "-" + how;
         boolean block = how.equals("bloque-") || id.equals("gallery_fake"); // no van a por nadie, sino a por un bloque
         then(4, () -> {
@@ -1179,7 +1222,7 @@ public final class ClientCheck {
             }));
             then(shot ? 3 : wait, () -> {
                 photo(mc, name + now.name);
-                if (HatsuRenderer.loosed() == 0 && (held || !live || last == null)) error("No se dibuja " + id + " (" + name + now.name + ")");
+                if (drawn && HatsuRenderer.loosed() == 0 && (held || !live || last == null)) error("No se dibuja " + id + " (" + name + now.name + ")");
                 if (live) return;
                 HatsuRenderer.still(next == null ? Double.NaN : next.at);
                 if (next != null && next.again && !now.again && how.equals("latigo-")) server(p -> p.setShiftKeyDown(true));
@@ -1642,6 +1685,8 @@ public final class ClientCheck {
         screen(mc, "tienda-tematica", () -> new ShopScreen("tematico").at(ModItems.ESSENCE_STATUE_EMITTER_MASTER.get()));
         screen(mc, "tienda-cartas", () -> new ShopScreen("naipe"));
         screen(mc, "mau", MauSelectScreen::new);
+        screen(mc, "forma-oro", () -> new ShapeScreen(HatsuRegistry.get("spider_gold")));
+        screen(mc, "forma-maqueta", () -> new ShapeScreen(HatsuRegistry.get("scale_model")));
         screen(mc, "shu", ShuSelectScreen::new);
         screen(mc, "alquimia", AlchemyTableScreen::new);
         then(1, () -> server(p -> {

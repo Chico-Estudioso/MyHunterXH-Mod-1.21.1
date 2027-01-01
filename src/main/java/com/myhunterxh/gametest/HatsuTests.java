@@ -406,6 +406,42 @@ public final class HatsuTests {
             s.health(s.a, 480); // a medias: cuanto más herido esté, más cura
             s.a.setHealth(240);
         }, s -> s.hits(80) + s.check(s.healed >= s.p.getMaxHealth() * 0.05, "cura " + s.healed));
+        matter();
+    }
+
+    /** Los de materia. Lo que construyen o inundan dura aquí menos, para ver también que se recoge. */
+    private static void matter() {
+        NenConfig cfg = NenConfig.COMMON;
+        // De un toque ata a uno; cargada, corta a los dos.
+        trial("aura_web", s -> s.hits(4) + s.check(s.onFoe.containsKey("bound") != (s.lostB > 0), "ni ata ni corta"));
+        trial("bone_thorns", s -> s.hits(9) + s.foeHas("bleeding"));
+        trial("spider_gold", s -> s.check(s.count(Items.GOLDEN_SWORD) == 1, "no hay espada"));
+        TRIALS.put("scale_model", new Trial(1, s -> cfg.modelSeconds.set(4), (s, t) -> {
+            if (s.level.getBlockState(BlockPos.containing(s.at(0, 1, 2))).is(ModBlocks.LENT_MODEL)) s.saw.add("muro");
+        }, s -> {
+            cfg.modelSeconds.set(cfg.modelSeconds.getDefault());
+            return s.sees("muro") + s.check(s.level.getBlockState(BlockPos.containing(s.at(0, 1, 2))).isAir(), "el muro se queda");
+        }));
+        trial("branches", s -> s.hits(14) + s.foeHas("bound"));
+        TRIALS.put("mist_field", new Trial(1, s -> cfg.mistSeconds.set(5), (s, t) -> {}, s -> {
+            cfg.mistSeconds.set(cfg.mistSeconds.getDefault());
+            return s.sees("perdido") + s.foeHas("blindness") + s.otherHas("blindness");
+        }));
+        // Se agacha para hundirse: debajo, y sin gastar aura un rato, deja de verse.
+        TRIALS.put("open_sea", new Trial(1, s -> {
+            cfg.seaSeconds.set(7);
+            cfg.seaRadius.set(6);
+        }, (s, t) -> {
+            if (t == 12) s.p.setShiftKeyDown(true);
+            if (t == 40 && s.level.getBlockState(BlockPos.containing(s.at(0, 1, 3))).is(ModBlocks.LENT_SEA)) s.saw.add("agua");
+        }, s -> {
+            cfg.seaSeconds.set(cfg.seaSeconds.getDefault());
+            cfg.seaRadius.set(cfg.seaRadius.getDefault());
+            s.p.setShiftKeyDown(false);
+            return s.hitsBoth(10) + s.sees("agua", "perdido") + s.foeHas("nausea") + s.selfHas("sea_legs", "true_invisibility")
+                    + s.check(MatterTests.isDry(s.level, BlockPos.containing(s.spot), 8), "no queda todo seco");
+        }));
+        trial("iron_dust", s -> s.hits(14));
     }
 
     /** El paquete, como si llegara de ese jugador. */
@@ -429,7 +465,7 @@ public final class HatsuTests {
         }
     }
 
-    private static ServerPlayer player(GameTestHelper helper) {
+    static ServerPlayer player(GameTestHelper helper) {
         helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
         ServerPlayer p = MockPlayers.connect(helper.getLevel());
         p.setGameMode(GameType.SURVIVAL);

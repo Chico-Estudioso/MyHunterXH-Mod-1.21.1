@@ -156,7 +156,7 @@ public final class Sea extends Work {
     /** Con el mar ya abierto. Devuelve por qué no, o null si ha salido. */
     public @Nullable String use(float wave) {
         if (p.isShiftKeyDown()) return raise() ? null : "sea_full";
-        if (p.position().subtract(feet.getCenter()).horizontalDistance() > radius + 2) return "sea_far";
+        if (p.position().subtract(Vec3.atCenterOf(feet)).horizontalDistance() > radius + 2) return "sea_far";
         if (p.getXRot() < UP) column();
         else wave(wave);
         return null;
@@ -167,7 +167,7 @@ public final class Sea extends Work {
         depth++;
         next.addAll(higher);
         higher.clear();
-        HatsuLook.blow(p, ID).at(feet.getBottomCenter()).reach(radius).mode(2).again().send();
+        HatsuLook.blow(p, ID).at(Vec3.atBottomCenterOf(feet)).reach(radius).mode(2).again().send();
         HatsuLook.sparks(ID, () -> HatsuLook.sound(level, p.position(), SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 1.0F, 0.5F));
         return true;
     }
@@ -197,7 +197,7 @@ public final class Sea extends Work {
 
     /** Lo que alcanza el agua si no se encuentra nada en medio. */
     public boolean holds(LivingEntity e) {
-        return e.level() == level && e.position().subtract(feet.getCenter()).horizontalDistance() <= radius + 1 && e.getY() <= feet.getY() + depth + 1.5 && e.getY(1) >= feet.getY() - DOWN;
+        return e.level() == level && e.position().subtract(Vec3.atCenterOf(feet)).horizontalDistance() <= radius + 1 && e.getY() <= feet.getY() + depth + 1.5 && e.getY(1) >= feet.getY() - DOWN;
     }
 
     /** ¿Hay agua de un mar donde está? */
@@ -231,7 +231,7 @@ public final class Sea extends Work {
     @Override
     boolean go() {
         age++;
-        if (!over && (age > ticks || gone() || p.position().distanceTo(feet.getCenter()) > radius + 24 || age % 20 == 0 && Forms.isBarred(p))) finish();
+        if (!over && (age > ticks || gone() || p.position().distanceTo(Vec3.atCenterOf(feet)) > radius + 24 || age % 20 == 0 && Forms.isBarred(p))) finish();
         if (over) return loan.giveBack(cfg().seaPace.get());
         fill();
         if (age % 5 == 0) for (ServerPlayer one : level.players()) if (one == p || Aim.friend(p, one)) carry(one);
@@ -283,7 +283,7 @@ public final class Sea extends Work {
         if (tech != null) HatsuTechnique.applyCooldown(cap, tech);
         if (!p.hasDisconnected()) NenCapabilityProvider.sync(p);
         HatsuLook.over(p, ID);
-        HatsuLook.sparks(ID, () -> HatsuLook.sound(level, feet.getCenter(), SoundEvents.GENERIC_SPLASH, 1.0F, 0.5F));
+        HatsuLook.sparks(ID, () -> HatsuLook.sound(level, Vec3.atCenterOf(feet), SoundEvents.GENERIC_SPLASH, 1.0F, 0.5F));
     }
 
     @Override
@@ -325,7 +325,7 @@ public final class Sea extends Work {
         boolean go() {
             at += PACE;
             Vec3 crest = from.add(way.scale(at));
-            if (gone() || over || at > radius * 2 || crest.subtract(feet.getCenter()).horizontalDistance() > radius + 1.5) return false;
+            if (gone() || over || at > radius * 2 || crest.subtract(Vec3.atCenterOf(feet)).horizontalDistance() > radius + 1.5) return false;
             for (LivingEntity t : level.getEntitiesOfClass(LivingEntity.class, new AABB(crest, crest).inflate(HALF + 1, depth + DOWN, HALF + 1), e -> e.isAlive() && !e.isSpectator() && !Aim.friend(p, e))) {
                 Vec3 to = t.position().subtract(from);
                 double ahead = to.dot(way), aside = Math.abs(to.dot(side));
