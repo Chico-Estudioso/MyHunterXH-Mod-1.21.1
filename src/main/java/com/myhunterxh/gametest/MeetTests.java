@@ -282,7 +282,7 @@ public final class MeetTests {
                     who == Teacher.GON ? ", " + pulls + " tirones" : ""));
             check(Bonds.knows(cap(), who) && Bonds.passed(cap(), who), "Le enseña y no le da su número");
             check(cap().hasLearnedHatsu(who.umbrella().rootTechniqueId()), "Aprende otra cosa");
-            check(state().current() == null && state().heard().isEmpty(), "Sigue pendiente de ir a ver a " + state().current() + state().heard());
+            check(state().current() == null && !state().hasHeard(who), "Sigue pendiente de ir a ver a " + state().current() + state().heard()); // de otros sí le habla
             check(FirstStep.isAt(cap(), FirstStep.Stage.CAST), "Con su primer Hatsu toca " + FirstStep.Stage.of(cap()));
             check(Compass.goal(p) == null, "La brújula sigue puesta");
             check(who == Teacher.ILLUMI || fails > 0 || who == Teacher.GON, "No ha salido mal ninguna vez: la prueba no prueba que se pueda repetir");
@@ -338,8 +338,10 @@ public final class MeetTests {
         @Override
         void begin() {
             cap().setExamCompleted(true);
-            cap().unlockUmbrella(Teacher.GON.umbrella().id()); // ya no empieza de cero
+            cap().unlockUmbrella(Teacher.GON.umbrella().id()); // ya no empieza de cero: le enseñó Gon
             cap().learnHatsu(Teacher.GON.umbrella().rootTechniqueId());
+            cap().addMentorContact(Teacher.GON.id);
+            cap().addCompletedTrust(Teacher.GON.id);
             p.setInvulnerable(true);
             stand(0, 0);
             level.setDayTime(was - was % 24000 + 6000);

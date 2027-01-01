@@ -107,9 +107,9 @@ public final class Meetings {
 
     // ── De quién le hablan ────────────────────────────────────────────────────
 
-    /** Le han hablado de alguien. Lo que se dice lo dice quien habla. */
+    /** Le han hablado de alguien a quien no conoce. Lo que se dice lo dice quien habla. */
     public static void hear(ServerPlayer p, INenCapability cap, Teacher t, String from) {
-        if (canGo(cap, t) && cap.meet().hear(t, from)) NenCapabilityProvider.sync(p);
+        if (canGo(cap, t) && !Bonds.knows(cap, t) && cap.meet().hear(t, from)) NenCapabilityProvider.sync(p);
     }
 
     /** Ya tiene su número, o ya le ha enseñado: deja de ser alguien a quien ir a ver. Su encargo, si lo hay, sigue hasta el final. */

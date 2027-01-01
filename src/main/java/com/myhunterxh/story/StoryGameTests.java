@@ -271,7 +271,7 @@ public final class StoryGameTests {
             boolean fell = false;
             for (WorldNpcEntity foe : List.copyOf(fight.foes())) {
                 foe.invulnerableTime = 0;
-                if (!foe.isAlive()) continue;
+                if (!foe.isAlive() || foe.isInvulnerable()) continue; // mientras se habla no se le pega: el robot va en creativo y le entraría
                 opened |= foe.getPosture() == AbstractNenNpc.Posture.OPEN;
                 foe.hurt(p.damageSources().playerAttack(p), 2000.0F);
                 if (foe.isAlive() || !foe.wearsOwn() || NpcFeat.fall(foe.body().id()) == 0) continue;

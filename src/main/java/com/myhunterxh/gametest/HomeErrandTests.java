@@ -460,8 +460,10 @@ public final class HomeErrandTests {
                 return;
             }
             Vec3 light = faro.light();
-            if (!near(light, home != null ? 2.3 : 9) || Math.abs(p.getY() - light.y) > 1) p.setPos(light.add(0, 0, 1.6)); // sube
-            check(level.noCollision(p), "Junto a la luz no se cabe");
+            if (!near(light, home != null ? 2.3 : 9) || Math.abs(p.getY() - light.y) > 1) { // sube
+                p.setPos(light.add(0, 0, 1.6));
+                check(level.noCollision(p), "Junto a la luz no se cabe");
+            }
             if (home != null && state().have() == 3 && day < 0) {
                 day = ticks;
                 hour(DAY);
@@ -518,7 +520,11 @@ public final class HomeErrandTests {
         @Override
         int most() { return 240; }
 
-        private Vec3 onGround(BlockPos to) { return new Vec3(to.getX() + 0.5, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, to.getX(), to.getZ()), to.getZ() + 0.5); }
+        /** El suelo de ahí. Junto a la torre, el de su patio: encima tiene balcones y las aspas. */
+        private Vec3 onGround(BlockPos to) {
+            boolean yard = home != null && area.isInside(to.getX(), area.minY(), to.getZ());
+            return new Vec3(to.getX() + 0.5, yard ? home.at(0, 1, 0).getY() : level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, to.getX(), to.getZ()), to.getZ() + 0.5);
+        }
 
         @Override
         void work(@Nullable Meeting it) {

@@ -73,12 +73,15 @@ public final class CloneTests {
             from[1] = twin.position();
         });
         helper.onEachTick(() -> { if (helper.getTick() > 6 && helper.getTick() <= 16) p.move(MoverType.SELF, new Vec3(0.12, 0, 0)); });
+        helper.runAtTickTime(12, () -> { // aún se está formando
+            Vec3 mine = p.position();
+            use(p, Clones.DOUBLE);
+            must(helper, p.position().distanceTo(mine) < 0.01, "se cambian antes de que se parezca a ti");
+        });
         helper.runAtTickTime(18, () -> {
             SmokeSoldierEntity twin = bodies(p).getFirst();
             double mine = p.position().distanceTo(from[0]), his = twin.position().subtract(from[1]).horizontalDistance();
             must(helper, mine > 0.5 && Math.abs(mine - his) < 0.35, "das " + mine + " bloques y él, " + his);
-            use(p, Clones.DOUBLE);
-            must(helper, p.position().distanceTo(from[0]) - mine < 0.01, "se cambian antes de que se parezca a ti");
         });
         helper.runAtTickTime(30, () -> {
             SmokeSoldierEntity twin = bodies(p).getFirst();
