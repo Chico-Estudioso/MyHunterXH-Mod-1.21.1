@@ -27,7 +27,8 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Lo que pesa cada cosa en una pelea contra quien domina el Nen: <b>primero los Hatsus, después el puño con aura y al final las armas</b>. Un arma apenas le hace
- * nada; con Shu, algo más; el puño, más que las dos, y cada golpe que llega devuelve aura para el siguiente Hatsu. Un Hatsu hace siempre lo suyo.
+ * nada; con Shu, algo más; el puño, más que las dos, y cada golpe que llega devuelve aura para el siguiente Hatsu. Un Hatsu hace siempre lo suyo. Y de una vez, un
+ * arma nunca le quita más que un puñetazo: ni con Filo V, ni cayéndole encima con una maza.
  *
  * <p>Contra quien no usa el Nen no cambia nada, y contra quien lo está aprendiendo, casi nada. Solo cuenta para lo que pega quien juega.</p>
  */
@@ -121,6 +122,18 @@ public final class Weight {
             case ARM -> cfg().weightArm.get();
         };
         return (float) (1 + (whole - 1) * mastery);
+    }
+
+    /** Lo que entra de un golpe suyo de {@code whole}. */
+    public static float lands(ServerPlayer p, LivingEntity target, DamageSource source, float whole) {
+        return (float) lands(of(p, source), whole, NenAttributes.punch(p, NenCapabilityProvider.get(p)), mastery(target));
+    }
+
+    /** {@code punch}: lo que pega quien da el golpe de un puñetazo con aura. Es el tope de un arma. */
+    public static double lands(Kind kind, double whole, double punch, float mastery) {
+        double in = whole * factor(kind, mastery);
+        if (kind == Kind.HATSU || kind == Kind.FIST) return in;
+        return Math.min(in, Math.max(punch * factor(Kind.FIST, mastery), whole * (1 - mastery)));
     }
 
     // ── El puño ───────────────────────────────────────────────────────────────

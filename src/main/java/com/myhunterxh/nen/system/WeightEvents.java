@@ -32,7 +32,7 @@ public final class WeightEvents {
         if (target instanceof WorldNpcEntity foe) FoeGrowth.meet(foe, p); // ya con el nivel con el que va a pelear
         float factor = Weight.factor(kind, target);
         if (factor == 1.0F) return;
-        event.setAmount(event.getAmount() * factor);
+        event.setAmount(Weight.lands(p, target, event.getSource(), event.getAmount()));
         if (kind != Weight.Kind.FIST && factor < BARELY && !p.getMainHandItem().isEmpty() && NenCapabilityProvider.get(p).isNenUnlocked()) Tutorial.once(p, "weight", "tutorial.myhunterxh.weight");
     }
 

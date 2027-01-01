@@ -240,7 +240,7 @@ public final class RivalSheets {
         double aura = cfg.tenOffenseMultiplier.get() * (foe.aura ? cfg.combatDamageTen.get() : cfg.combatDamageNoNen.get()) * NenProgression.nenDamageScale(level) * (1.0 - foeResist);
         // Un instructor lo domina tanto como quien va a por él.
         float mastery = foe.street ? 0 : foe.aura || foe.hatsu > 0 ? Weight.mastery(foe.hatsu > 0 ? Math.max(foe.level, level) : foe.level) : 0;
-        double arm = me.weapon * Weight.factor(me.coated ? Weight.Kind.SHU : Weight.Kind.ARM, mastery), fist = (me.bare + Weight.fist(level)) * Weight.factor(Weight.Kind.FIST, mastery);
+        double punch = me.bare + Weight.fist(level), fist = punch * Weight.factor(Weight.Kind.FIST, mastery), arm = Weight.lands(me.coated ? Weight.Kind.SHU : Weight.Kind.ARM, me.weapon, punch, mastery);
         return Math.max(0.5, Math.min(inTime(me, foe, aura, arm, me.channel, cfg.cmpMyHits.get(), cfg.weightAuraArm.get(), opens),
                 inTime(me, foe, aura, fist, 1.0, cfg.weightCardFists.get(), 1.0, opens)));
     }

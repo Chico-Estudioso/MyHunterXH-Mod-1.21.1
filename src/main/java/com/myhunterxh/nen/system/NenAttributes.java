@@ -11,6 +11,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 
 /**
  * <b>Bonus pasivo de combate por ser usuario de Nen.</b> Por fin "ser Cazador con Nen" te hace más
@@ -67,6 +68,22 @@ public final class NenAttributes {
         AttributeInstance hits = entity.getAttribute(Attributes.ATTACK_DAMAGE);
         AttributeModifier fist = hits == null ? null : hits.getModifier(FIST_ID);
         return fist == null ? 0 : fist.amount();
+    }
+
+    /** Lo que quitaría de un puñetazo entero con aura, lleve lo que lleve ahora en la mano. */
+    static double punch(Player p, INenCapability cap) {
+        AttributeInstance hits = p.getAttribute(Attributes.ATTACK_DAMAGE);
+        if (hits == null) return 0;
+        double flat = hits.getBaseValue() + Weight.fist(cap.getHunterLevel()), more = 1, whole = 1;
+        for (AttributeModifier m : hits.getModifiers()) {
+            if (m.is(Item.BASE_ATTACK_DAMAGE_ID) || m.is(FIST_ID)) continue;
+            switch (m.operation()) {
+                case ADD_VALUE -> flat += m.amount();
+                case ADD_MULTIPLIED_BASE -> more += m.amount();
+                case ADD_MULTIPLIED_TOTAL -> whole *= 1 + m.amount();
+            }
+        }
+        return flat * more * whole;
     }
 
     /** Quita todos los modificadores pasivos del Nen (logout, pérdida de Nen). */

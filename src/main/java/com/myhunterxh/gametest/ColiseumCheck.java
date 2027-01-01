@@ -131,6 +131,7 @@ final class ColiseumCheck {
         lose(steps, level);
         steps.add(once(() -> {
             hold(level, false);
+            putDown();
             server.getPlayerList().remove(p);
             join.accept(null);
         }));

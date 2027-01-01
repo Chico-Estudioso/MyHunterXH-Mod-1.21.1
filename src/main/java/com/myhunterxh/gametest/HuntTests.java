@@ -510,7 +510,7 @@ public final class HuntTests {
 
     // ── Las alfas ──────────────────────────────────────────────
 
-    /** Con golpes de verdad: duran una pelea a cualquier nivel, y ninguna mata de dos golpes ni se queda en nada. */
+    /** En espadazos enteros, que dicen la vida que tienen; jugadas de verdad están en {@link #alphasAgainstAWholeBar}. Duran una pelea a cualquier nivel, y ninguna mata de dos golpes ni se queda en nada. */
     @GameTest(template = FLOOR)
     public static void alphasHoldAFight(GameTestHelper helper) {
         ServerPlayer p = player(helper);

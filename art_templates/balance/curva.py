@@ -6,6 +6,7 @@
     python3 art_templates/balance/curva.py dibujar                 rehace las gráficas de docs/img/ (pide Pillow)
     python3 art_templates/balance/curva.py enemigo <id>            uno solo, de nivel 1 a 100
     python3 art_templates/balance/curva.py tramos                  las tablas de ese documento
+    python3 art_templates/balance/curva.py hatsus                  lo mismo según cuántos Hatsus lleves: la barra entera, dos, uno, solo puños o solo espada
     python3 art_templates/balance/curva.py franja                  de dónde sale la franja de «medio difícil»
 
 Los números salen del código (NenConfig, ModWorldNpcs y las apariciones de data/); las fórmulas están copiadas de CombatNenEvents, FoeGrowth,
@@ -142,15 +143,21 @@ def mastery(foe):
     return 0 if not foe.awake or foe.nen == "CALLE" else min(1, max(0, (foe.level - c("weightFrom")) / (c("weightFull") - c("weightFrom"))))
 
 
+def weighs(whole, punch, m, armed):
+    """Weight.lands: un arma apenas le hace nada a quien domina el Nen, y de una vez nunca más que un puñetazo."""
+    fist = 1 + (c("weightFist") - 1) * m
+    return min(whole * (1 + (c("weightArm") - 1) * m), max(punch * fist, whole * (1 - m))) if armed else whole * fist
+
+
 GEAR = {"hierro": (15, 0, 6, 0), "diamante": (20, 8, 7, 0), "netherita": (20, 12, 8, 0), "experto": (20, 12, 8 + 3, 16)}  # armadura, dureza, arma, protección
 
 
 class Player:
     """Quien juega, a un nivel y con un equipo. Sin equipo dicho, el de FoeTests. Pelea con los Hatsus que puede tener y los puños, como la mano de las
     pruebas. {ci}: como en FoeTests, que cuenta espadazos enteros dados con hurt(): no son golpes de verdad, así que ni cuentan la Fuerza ni lo que pesa un arma.
-    {sword}: y además pelea así, a espadazos, como jugaban las pruebas antes de Weight."""
-    def __init__(self, level, gear=None, stance=None, ci=False, sword=False):
-        self.level, self.sword = level, sword
+    {sword}: y además pelea así, a espadazos, como jugaban las pruebas antes de Weight. {hatsus}: cuántos lleva en la barra; -1, ninguno y con la espada en la mano."""
+    def __init__(self, level, gear=None, stance=None, ci=False, sword=False, hatsus=8):
+        self.level, self.sword, self.armed = level, sword, hatsus < 0
         armor, tough, weapon, self.prot = GEAR[gear or ("netherita" if level >= 62 else "diamante" if level >= 23 else "hierro")]
         self.ten = level >= 5 if stance is None else stance  # antes del 5 todavía no sabe Ten
         t, trained = tier(level), min(85, level) / 100
@@ -158,7 +165,7 @@ class Player:
         self.armor, self.tough = armor + 1.5 * t, tough + t
         self.aura, self.bare = max_aura(level), 1 + 0.5 * t + (c("weightFistBase") + c("weightFistLevel") * level if self.ten else 0)
         self.left = self.aura                        # con la que llega a una pelea; al acabar, la que le queda
-        self.bar = [] if level < 5 else bar(level)
+        self.bar = [] if level < 5 else bar(level)[:max(0, hatsus)]
         self.weapon, self.melee = weapon + 0.5 * t, 1 if ci else 1 + c("attrStrengthDamage") * trained
         self.guard = ten(level) * (c("attrEnduranceFloor") + (1 - c("attrEnduranceFloor")) * trained) if self.ten else 0
 
@@ -167,10 +174,10 @@ class Player:
         return self.lands(max(0, self.weapon - 4 * weak) * self.melee, foe, awake)
 
     def punches(self, foe, weak=False, awake=None):
-        """Y de un golpe de verdad: un puñetazo con aura, o el arma si aún no sabe Ten."""
+        """Y de un golpe de verdad: un puñetazo con aura, o el arma si aún no sabe Ten o no la suelta."""
         if not self.ten: return self.hits(foe, weak, awake)
-        whole = 1 if awake is False else 1 + (c("weightFist") - 1) * mastery(foe)
-        return self.lands(max(0, self.bare - 4 * weak) * self.melee * whole, foe, awake)
+        less = 4 * weak
+        return self.lands(weighs(max(0, self.weapon - less) if self.armed else max(0, self.bare - less), self.bare - less, 0 if awake is False else mastery(foe), self.armed) * self.melee, foe, awake)
 
     def lands(self, d, foe, awake=None):
         """Lo que queda de un daño suyo con la postura, el nivel y lo que se cubre el otro."""
@@ -293,8 +300,8 @@ def fight(player, group, band=False, close=None, lands=None, walk=True):
         hits = []                                                    # lo que cae en este tick, antes de lo que se cubra el otro
         if t >= swing:
             hits.append(None)
-            swing = t + (SWING if player.sword or not player.ten else FISTS)
-            if player.ten and not player.sword: aura = min(player.aura, aura + c("weightAura"))
+            swing = t + (SWING if player.sword or player.armed or not player.ten else FISTS)
+            if player.ten and not player.sword: aura = min(player.aura, aura + c("weightAura") * (c("weightAuraArm") if player.armed else 1))
         if t >= cast and not player.sword:
             best = next((h for h in player.bar if rest.get(h, 0) <= t and aura >= h[0] + SPARE), None)
             if best:
@@ -343,10 +350,10 @@ def loose(level, rules=TODAY):
     return out
 
 
-def normal(level, rules=TODAY, gear=None):
+def normal(level, rules=TODAY, gear=None, hatsus=8):
     """Un encuentro normal: la media de los sueltos, pesada por lo que sale cada uno. Da un diccionario.
     Cada uno se juega cuatro veces seguidas y cuenta la última: así se llega con el aura que da tiempo a recuperar, y no siempre con toda."""
-    p, total, out = Player(level, gear), 0, dict(time=0, lost=0, dealt=0, xp=0, people=0, blows=0, bite=0, deadly=0)
+    p, total, out = Player(level, gear, hatsus=hatsus), 0, dict(time=0, lost=0, dealt=0, xp=0, people=0, blows=0, bite=0, deadly=0)
     for weight, foe, n in loose(level, rules):
         m = Met(foe, level, rules)
         p.left = p.aura
@@ -449,8 +456,7 @@ def to_kill(p, m):
         pool, steady = p.aura * per, blow + per * (c("weightAura") * back * pace + p.aura / c("regenRefillSeconds"))
         quick = m.health / (steady + pool / 30)
         return min(with_ko, quick if quick <= 30 else (m.health - pool) / steady)
-    weight = lambda whole: 1 + (c(whole) - 1) * mastery(m)
-    return max(0.5, min(in_time(p.weapon * weight("weightArm"), 0.25, c("cmpMyHits"), c("weightAuraArm")), in_time(p.bare * weight("weightFist"), 1, c("weightCardFists"), 1)))
+    return max(0.5, min(in_time(weighs(p.weapon, p.bare, mastery(m), True), 0.25, c("cmpMyHits"), c("weightAuraArm")), in_time(weighs(p.bare, p.bare, mastery(m), False), 1, c("weightCardFists"), 1)))
 
 
 def strip():
@@ -481,6 +487,15 @@ def curves():
     for kind, (need, *_) in CAMPS.items():
         print(f"\n{kind.capitalize()}: parte de la vida (%) que cuesta\n   nivel", " ".join(f"{l:>4}" for l in levels if stars(l) > need))
         for k, r in CURVES.items(): print(f"       {k}", " ".join(f"{100 * camp(kind, l, r)[1]:4.0f}" for l in levels if stars(l) > need))
+
+
+def by_bar():
+    """La curva de ahora según lo que se lleve para pelear."""
+    levels = [5, 8, 12, 18, 23, 30, 39, 50, 58, 62, 80, 100]
+    for key, what in (("lost", "Parte de la vida (%) que cuesta un encuentro normal"), ("time", "Segundos que dura")):
+        print(f"\n{what}\n         nivel", " ".join(f"{l:>4}" for l in levels))
+        for name, many in (("barra entera", 8), ("dos Hatsus", 2), ("uno", 1), ("solo puños", 0), ("solo espada", -1)):
+            print(f"  {name:>12}", " ".join(f"{normal(l, CURVES['D'], hatsus=many)[key] * (100 if key == 'lost' else 1):4.{0 if key == 'lost' else 1}f}" for l in levels))
 
 
 def stages():
@@ -516,6 +531,7 @@ if __name__ == "__main__":
     if what == "calibrar": calibrate(sys.argv[2])
     elif what == "franja": strip()
     elif what == "tramos": stages()
+    elif what == "hatsus": by_bar()
     elif what == "enemigo": one(sys.argv[2])
     elif what == "dibujar":
         import dibujar

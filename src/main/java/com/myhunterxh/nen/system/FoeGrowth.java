@@ -134,10 +134,10 @@ public final class FoeGrowth {
 
     /** De los corrientes: ni de la historia, ni de una sala, ni un eco, ni el doble de nadie. */
     public static boolean isCommon(WorldNpcEntity foe) { return grows(foe, ModWorldNpcs.npcDef(id(foe))); }
+    public static boolean isCommon(String id) { return ModWorldNpcs.npcDef(id) != null && !STORY_ONLY.contains(id); }
+
     /** Uno de la calle: empezó sin Nen, y si se le ha despertado no lo domina. */
     public static boolean isStreet(LivingEntity entity) { return entity instanceof WorldNpcEntity foe && !(foe instanceof SceneEntity) && isCommon(foe) && !ModWorldNpcs.npcDef(id(foe)).hasNen(); }
-
-    public static boolean isCommon(String id) { return ModWorldNpcs.npcDef(id) != null && !STORY_ONLY.contains(id); }
 
     private static boolean grows(WorldNpcEntity foe, NpcDef def) {
         return !foe.isTwin() && def != null && (def.hostile() || def.retaliates()) && !STORY_ONLY.contains(id(foe))

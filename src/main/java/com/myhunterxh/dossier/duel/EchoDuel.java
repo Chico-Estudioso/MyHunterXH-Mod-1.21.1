@@ -27,7 +27,7 @@ public final class EchoDuel extends Duel {
     public float takes(ServerPlayer p, CastEntity who, DamageSource source, float amount) {
         if (age - last < APART) return amount;
         last = age;
-        owes = amount * Weight.factor(Weight.of(p, source), who); // lo que le has quitado, no lo que le habría quitado esa espada a cualquiera
+        owes = Weight.lands(p, who, source, amount); // lo que le has quitado, no lo que le habría quitado esa espada a cualquiera
         in.mark(p, CueArea.circle(p.position(), WIDE), NenConfig.COMMON.dossierEcho.get(), NenConfig.COMMON.dossierEchoShare.get());
         return amount;
     }

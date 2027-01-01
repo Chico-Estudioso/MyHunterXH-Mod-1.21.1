@@ -18,6 +18,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
@@ -29,6 +30,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -246,6 +248,19 @@ public final class WeightTests {
         return foe.getMaxHealth() - foe.getHealth();
     }
 
+    /** Lo mismo, cayéndole encima desde treinta bloques. */
+    private static float fall(ServerPlayer p, LivingEntity foe) {
+        ready(p);
+        foe.invulnerableTime = 0;
+        foe.setHealth(foe.getMaxHealth());
+        p.setOnGround(false);
+        p.fallDistance = 30;
+        p.attack(foe);
+        p.fallDistance = 0;
+        p.setOnGround(true);
+        return foe.getMaxHealth() - foe.getHealth();
+    }
+
     /** El aura que le vuelve de un golpe entero, sin contar la que entra sola. */
     private static float back(ServerPlayer p, LivingEntity foe) {
         ready(p);
@@ -284,14 +299,31 @@ public final class WeightTests {
         // Lo mismo, con la escala y sin ella: solo cambia contra quien domina el Nen.
         float[] now = {blow(p, none), blow(p, novice), blow(p, master)};
         double weight = cfg.weightArm.get();
-        cfg.weightArm.set(1.0);
+        int from = cfg.weightFrom.get(), full = cfg.weightFull.get();
+        cfg.weightFrom.set(99);
+        cfg.weightFull.set(100);
         float[] before = {blow(p, none), blow(p, novice), blow(p, master)};
-        cfg.weightArm.set(weight);
+        cfg.weightFrom.set(from);
+        cfg.weightFull.set(full);
         check(helper, now[0] > 5 && Math.abs(now[0] - before[0]) < 0.02 * before[0] && Math.abs(now[1] - before[1]) < 0.02 * before[1], "Una espada ya no le hace lo de siempre a quien no domina el Nen: " + now[0] + " y " + now[1] + ", y antes " + before[0] + " y " + before[1]);
         check(helper, Math.abs(now[2] - before[2] * weight) < 0.05 * before[2], "A quien lo domina, una espada le quita " + now[2] + ", y antes " + before[2]);
         NenCapabilityProvider.get(master).setNenActivated(false);
         check(helper, Weight.mastery(master) == 0, "Con el aura apagada le protege igual");
         NenCapabilityProvider.get(master).setNenActivated(true);
+
+        // Ni encantada ni cayendo desde lo alto: de una vez, un arma no le quita más que un puñetazo.
+        ItemStack best = new ItemStack(Items.NETHERITE_SWORD), heavy = new ItemStack(Items.MACE), held = p.getMainHandItem();
+        best.enchant(helper.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.SHARPNESS), 5);
+        hold(p, best);
+        float sharp = blow(p, master);
+        hold(p, heavy);
+        float smash = fall(p, master), anyone = fall(p, none);
+        hold(p, ItemStack.EMPTY);
+        float punch = blow(p, master);
+        check(helper, sharp > 0 && sharp <= punch * 1.02F && smash > 0 && smash <= punch * 1.02F, "De una vez, Filo V le quita " + sharp + " y una maza desde lo alto " + smash + ", y un puñetazo " + punch);
+        check(helper, anyone > 5 * smash, "Contra quien no usa el Nen, la maza desde lo alto también se queda en " + anyone);
+        hold(p, held);
+        ready(p);
 
         // Una flecha y el corte de la katana son armas. Un Hatsu, no, se lleve lo que se lleve en la mano.
         Arrow arrow = new Arrow(helper.getLevel(), p, new ItemStack(Items.ARROW), new ItemStack(Items.BOW));
