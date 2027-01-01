@@ -27,7 +27,7 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
-## [0.138.0] — En preparación — El Corazón Carmesí, los Guardianes y la máquina de la Caldera, con su cuerpo (#363)
+## [0.138.0] — En preparación — El Corazón Carmesí, los Guardianes, la máquina de la Caldera y los doce de la serie, con su cuerpo (#363)
 
 **Todavía no se ven en el juego.** Están los siete.
 
@@ -41,6 +41,21 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 **Los seis Guardianes de Pórpora, con su cuerpo.** Todavía no salen en el juego. Son las estatuas de la avenida del Palacio: piedra, máscara de mármol y, por las grietas, la luz de su tipo de Nen. El Centinela lleva escudo; el Alquimista, un alambique a la espalda; dentro del Espectro no hay nadie; el Conjurador carga un aro de luz; el Titiritero, un muñeco; y la Vidente ve con el ojo de su mitra.
 
 **La máquina que vigila la Caldera apagada, con su cuerpo.** Tampoco sale todavía. Una caldera de cobre con patas de hierro, el sello de la mano abierta en el pecho, un farol por cabeza y la pala del carbón en un brazo.
+
+**Los doce de la serie, con cuerpo propio.** Tampoco se ven todavía. Llevan la skin de siempre, retocada, y algo que los distingue de lejos:
+
+- **Gon y Killua son niños:** más bajos y con la cabeza grande para su cuerpo. Gon lleva la caña a la espalda; Killua, zapatillas gordas con suela, puntera y cordones.
+- **Silva lleva skin nueva,** entera: la de antes no tenía pintados ni los lados ni la espalda.
+- **Kurapika,** las cadenas en la mano; **Leorio,** el maletín y las gafas; **Netero,** el moño, la perilla y las manos a la espalda; **Biscuit,** dos coletas y la falda; **Ging,** el gorro, la bufanda y la capa; **Morel,** la pipa gigante, encendida; **Shizuku,** las gafas y la cruz; **Kortopi,** el pelo hasta los pies con un solo ojo; **Pairo,** su libro de aventuras.
+
+## [0.137.0] — En preparación — Las alfas salen de caza (#362)
+
+- **Las seis alfas de Pórpora pelean con su cuerpo.** Ya no son animales de Minecraft agrandados.
+- **Cada golpe cae cuando se llena el aviso,** también enfadadas, que avisan menos. Su vida, su daño, sus avisos y su caja de golpes no cambian.
+- **No patinan:** cada paso avanza lo que ha avanzado ella. Te siguen con la cabeza, menos en mitad de un golpe.
+- **El gusano cava, desaparece y sale donde avisó.** Antes se esfumaba.
+- **Al vencerlas caen solas,** y el cuerpo que despiezas se queda como cayó.
+- **Con `visuals_3d` apagado,** los animales de siempre.
 
 ## [0.136.0] — 2027-01-01 — Los instructores, que se entiendan (#361)
 
@@ -75,7 +90,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 
 ## [0.133.0] — En preparación — Las seis alfas, con su cuerpo (#357)
 
-**Todavía no se ven en el juego.** Cada golpe tiene su aviso, y se distingue de los demás.
+Cada golpe tiene su aviso, y se distingue de los demás. Se ven cazando desde la 0.134.0.
 
 - **El lobo hueco:** una melena enorme y, detrás, las costillas abiertas con una luz fría dentro. Se le apaga justo antes de barrer.
 - **El tigre blanco:** hombros de oso y uñas de hielo, medio guardadas. Si las saca, va a pegar.

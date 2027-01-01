@@ -126,6 +126,10 @@ Rasos, guardianes, instructores: el cuerpo del jugador y la skin de siempre, con
 | `<id>.js` | Sus detalles: una caja por pieza (`pair` hace también la del otro lado) y lo que le cuelga (`T.hang`) |
 | `piel.py` y `pieles/<id>.py` | La pintura. Parte de una skin que ya existe (`s.base('gon')`) o de cero, y pinta cada pieza por su nombre. Una función por punto del cuerpo: lo que da la vuelta casa solo |
 | `pieles/uniforme_purpura.py`, `guardian.js` y `pieles/guardianes.py` | Lo que comparte un grupo. Un uniforme se escribe una vez |
+| `build`, en `sencillo.js` | Otras medidas: `SLIM`, el brazo de tres píxeles de las skins finas; `KID`, un niño; o `{ leg, torso, arm }` para un grandullón. La skin se ajusta sola, quitando o repitiendo filas, sin estirar un píxel |
+| `spike`, en `sencillo.js` | Un mechón en punta: de dónde sale, largo, ancho y hacia dónde |
+| `detalles.js` | Zapatillas, gafas, cadenas y faldas, para cualquiera. Sus dibujos, en `pieles/serie.py` |
+| `pieles/retoques.py` | Retoca una skin de 64 × 64 sin pasar por el modelo: parte de `pieles/originales/` y deja `pieles/skins/`. `skins.py` las enseña por los cuatro lados y `lienzo.js` es el cuerpo donde pinta |
 | `grupos.json` | Quién sale en cada lámina |
 
 ```
@@ -134,9 +138,11 @@ Taller.load('…')   y, en otra llamada,   Taller.save('…')    en Blockbench
 node comprobar.js porpora_vidente_body
 Taller.group('guardianes-porpora')                       las fotos de todo el grupo
 python lamina.py grupo:guardianes-porpora                → docs/img/modelo-guardianes-porpora.png
+Taller.faces('serie')      python mirar.py caras serie   las caras de todos, de cerca. Lo primero que hay que mirar
+Taller.parade('serie', 0, 4)   python mirar.py desfile serie salida.webp     todos a la vez en un vídeo (de cuatro en cuatro)
 ```
 
-Un paño que cuelga por delante se cose cerca del cinturón (`z` a −3,2 como mucho): más lejos se despega al agacharse.
+Un paño que cuelga por delante se cose cerca del cinturón (`z` a −3,2 como mucho): más lejos se despega al agacharse. Si aun así se despega, `deep: 2`. El pelo no puede tapar la cara: es lo que dice quién es.
 
 ## Medidas
 
