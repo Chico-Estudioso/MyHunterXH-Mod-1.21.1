@@ -27,6 +27,10 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe las bestias jugando.
 
+## [0.128.0] — En preparación — Las Esposas de Nen, en la mano (#355)
+
+- Las **Esposas de Nen** son ya un modelo en 3D: dos argollas de metal oscuro, con el aura violeta dándoles la vuelta por dentro, y dos eslabones. Una va en tus dedos y la otra cuelga. En el inventario no cambia nada.
+
 ## [0.127.0] — 2026-12-31 — La fase que quitaron
 
 - **Cazador tiene su propia historia,** en cinco capítulos. Al elegir la profesión llama Abel Corso, que conoce a todas las bestias por su nombre y no le dice a nadie dónde vive.

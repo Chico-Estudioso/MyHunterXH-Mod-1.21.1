@@ -1,4 +1,4 @@
-"""Los dieciséis objetos que abren una interfaz. Cada uno, una función con su id: la plantilla y lo que lo hace suyo. Lo que se mueve va en live()."""
+"""Los objetos en la mano: los dieciséis que abren una interfaz y los que han venido después. Cada uno, una función con su id: la plantilla y lo que lo hace suyo. Lo que se mueve va en live()."""
 import math
 
 import numpy as np
@@ -454,4 +454,34 @@ def nen_knife():
     return o.live("aura", "south", flame).live("aura", "north", flame)
 
 
-ALL = [hunter_phone, hunter_card, silver_cup_leaf, hunter_computer, nen_book, card_book, hunter_profile, nameless_compass, continent_map, knotted_cord, porpora_key, ojo_de_aura, gacha_token, hunter_robe, hunting_knife, nen_knife]
+def nen_cuffs():
+    """Dos argollas de metal oscuro, con el aura corriendo por dentro, y dos eslabones. Una va en los dedos; la otra cuelga, girada, a un lado."""
+    o = held(Cosa("nen_cuffs", frames=16, ticks=3, blend=True), "colgar", first=((0, -24, 10), (-2.8, 5.7, 0.2), 0.48), third=((90, 0, 0), (0, -1.8, -2.0), 0.62), fixed=((0, 180, 0), (0, 0, 0), 0.9))
+    lean, r = 22.5, 3.6
+    dx, dy = math.sin(math.radians(lean)), -math.cos(math.radians(lean))  # hacia dónde cae la cadena
+    on = lambda at, far, off=0.0: (at[0] + dx * far - dy * off, at[1] + dy * far + dx * off, 0)
+    runs = lambda k: lambda px, t: light(px, 0.72 + 0.75 * max(0, math.cos(6.2832 * (t - k))) ** 6)  # una luz que da la vuelta
+    for who, far, turn, way in (("alta", -5.45, 0, 1), ("baja", 5.45, lean, -1)):
+        at = on((0, 0), far)
+        aro(o, who, r, 1.2, 2.0, "iron", at=at, turn=turn, tone=0.8)
+        aro(o, f"{who}_luz", r - 1.0, 0.75, 1.8, "amethyst", at=at, turn=turn, glow=7, tone=0.8)
+        for n in range(4):
+            for b in ("", "b"):
+                k = (n * 2 + (1 if b else 0)) / 8
+                for f in ("south", "north", "up", "down", "east", "west"):
+                    if f in ("south", "north") or f == {0: "down", 1: "west", 2: "up", 3: "east"}[n]:
+                        o.live(f"{who}_luz_{n}{b}", f, runs(k * way))
+        lock = on((0, 0), far + way * (r - 0.35))
+        o.box(f"{who}_cierre", lock, (2.8, 2.0, 2.8), "iron", rot=("z", lean), tone=1.5)
+        o.box(f"{who}_sello", lock, (1.0, 1.0, 3.2), "amethyst", rot=("z", lean), glow=9, tone=1.2)
+        hinge = on((0, 0), far - way * (r - 0.5))
+        o.box(f"{who}_bisagra", hinge, (1.6, 1.7, 2.6), "iron", rot=("z", lean), tone=1.2)
+    for n, (far, face) in enumerate(((-0.72, True), (0.72, False))):
+        for s in (-1, 1):
+            side = on((0, 0), far, s * 0.62) if face else (*on((0, 0), far)[:2], s * 0.62)
+            o.box(f"eslabon_{n}{'ab'[s > 0]}", side, (0.5, 2.1, 0.55), "iron", rot=("z", lean), tone=1.2)
+            o.box(f"eslabon_{n}{'cd'[s > 0]}", on((0, 0), far + s * 0.95), (1.75, 0.5, 0.55) if face else (0.55, 0.5, 1.75), "iron", rot=("z", lean), tone=0.6)
+    return o
+
+
+ALL = [hunter_phone, hunter_card, silver_cup_leaf, hunter_computer, nen_book, card_book, hunter_profile, nameless_compass, continent_map, knotted_cord, porpora_key, ojo_de_aura, gacha_token, hunter_robe, hunting_knife, nen_knife, nen_cuffs]
