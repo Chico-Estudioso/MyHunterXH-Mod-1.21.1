@@ -21,7 +21,7 @@ public final class ClientMissions {
         MissionLog.Job job = !cap.hasMission() ? null
                 : new MissionLog.Job(Missions.describeActive(cap), ContractScreen.progress(cap), ContractScreen.need(cap), ContractScreen.color(cap.getMissionType()));
         return new MissionLog.Live(FirstStep.isOver(cap) ? ClientNenData.story() : null, job, ClientHappening.kind(), ClientHappening.isSettled(), ClientHappening.seconds(),
-                ClientNenData.clanAdvice(), ClientNenData.knowsCaldera(), mc.level == null ? 0 : mc.level.getDayTime() / 24000L);
+                ClientNenData.clanAdvice(), ClientNenData.knowsCaldera(), mc.level == null ? 0 : mc.level.getDayTime() / 24000L, ClientNenData.bond());
     }
 
     public static List<MissionLog.Entry> all() {
