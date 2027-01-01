@@ -58,14 +58,37 @@ public record NpcBody(String id, float size, float step, float tall) {
         add("uvogin", 0.5F, 36.7F, 2.96F);
         add("neferpitou", 0.5F, 30, 2.03F);
         add("meruem", 0.5F, 28.3F, 2.01F);
+        // Los cinco enemigos nuevos.
+        add("tirador_nen", 1, 28.2F, 2.03F);
+        add("despierta_contigo", 0.97F, 28.2F, 2.1F);
+        add("perseguidor_nen", 0.98F, 32.1F, 2.47F);
+        add("veterano_mafia", 1.03F, 26.8F, 2.24F);
+        add("escudo_nen", 1.06F, 24, 2.55F);
+        // La gente de las tramas.
+        add("personaje/vesna", 1.04F, 25.4F, 2.08F);
+        add("personaje/abel", 1.02F, 26.1F, 2.26F);
+        add("personaje/hugo", 0.98F, 28.9F, 2.1F);
+        add("personaje/osvaldo", 1.03F, 27.5F, 2.45F);
+        add("personaje/lazaro", 0.94F, 15.2F, 2.04F);
+        add("personaje/ala_huesped", 1, 26.8F, 2.24F);
+        add("personaje/ala_mayor", 1, 27.5F, 2.36F);
+        // No pisan el suelo: lo suyo es lo que recorren mientras se mecen una vez.
+        add("personaje/dalia", 1, 81.2F, 2.83F);
+        add("el_primero", 1, 81.2F, 2.65F);
     }
 
-    private static void add(String skin, float size, float step, float tall) { BY_SKIN.put("textures/entity/" + skin + ".png", new NpcBody(skin + "_body", size, step, tall)); }
+    /** @param skin su archivo en {@code textures/entity}, con la carpeta si está en una */
+    private static void add(String skin, float size, float step, float tall) {
+        BY_SKIN.put("textures/entity/" + skin + ".png", new NpcBody(skin.substring(skin.lastIndexOf('/') + 1) + "_body", size, step, tall));
+    }
 
     @Nullable
     public static NpcBody of(ResourceLocation skin) { return BY_SKIN.get(skin.getPath()); }
 
     public static Collection<NpcBody> all() { return BY_SKIN.values(); }
+
+    /** No anda: flota. Casi no mueve las piernas, así que no hay paso que medirle. */
+    public boolean floats() { return id.equals("dalia_body") || id.equals("el_primero_body"); }
 
     /** Lo que avanza en una vuelta de piernas con esa manera de andar, en píxeles del modelo. */
     public float step(String clip) {

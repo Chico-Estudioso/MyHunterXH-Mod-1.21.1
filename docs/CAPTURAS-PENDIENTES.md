@@ -455,6 +455,20 @@ Trabajo `cliente (bestias)`, menos las dos últimas, que van en `cliente (pantal
 
 **Lo que una foto no dice:** si el aviso se lee a tiempo y si los gestos se mezclan bien. Eso es cosa de jugar: T601 a T606.
 
+## La gente nueva
+
+Trabajo `cliente (bestias)`. Se hacen solas: `gente-enemigos-*`, los cinco enemigos y el Primero, y `gente-trama-*`, los ocho de las tramas. Los instructores y los maestros, cuando salgan en el juego. Cómo tienen que verse: las láminas de [`GENTE.md`](blockbench/GENTE.md#la-gente-de-las-aldeas-de-la-trama-y-los-instructores).
+
+| Qué | Está bien si… | Estado |
+|---|---|---|
+| `-delante`, `-detras` | Enteros, apoyados en el suelo y cada uno de su tamaño. Ninguno con un cuadro morado | ⬜ |
+| `-pega`, `-lanza` | Mateo pega con la izquierda, Krust Goldon planta el escudo en el suelo y Melody toca la flauta | ⬜ |
+| `-anda`, `-anda-2`, a tres tics una de otra | El pie que está en el suelo no se ha movido. Luna Fall y el Primero se deslizan, sin pisar | ⬜ |
+| De noche | Brillan los ojos, la lava de Ínfernal y la luna de Luna Fall, y nada más | ⬜ |
+| `-retratos`, `-enteros` | Se les ve la cara. No se corta la peluca de Rebeka Blue, los cuernos de Ardion ni las llamas de Ínfernal | ⬜ |
+| El Primero: sentado, levantándose y pegando | Al levantarse no da un salto, y la palma llega cuando duele | ⬜ |
+| `-sin-3d` | Cada uno con su skin normal, sin una raya sin pintar | ⬜ |
+
 ## Las formas de raza
 
 Se sacan con `/hxh raza forma <cuál>`, y la CI hace las suyas: `forma-*`. Cómo es cada una: [`FORMAS.md`](blockbench/FORMAS.md).

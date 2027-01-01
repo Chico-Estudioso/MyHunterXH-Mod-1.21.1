@@ -327,8 +327,8 @@ soldado de humo.
 **Sobre las 9 bestias (E3).** Se hacen de nuevo; los archivos de julio ya no valen. Orden, por parecido, decidido por el autor el 2026-12-30:
 **pegaso** (la prueba) · grifo y dragón · cerbero · kukulkán, hidra y kraken · fénix y bloop. Las nueve están en `main` (#333 y #344). No se eligen al renacer hasta que el autor las juegue y lo diga.
 
-Después: Calamidades ([lo que hace cada una y de dónde partir](blockbench/CALAMIDADES.md)) · el Primero (con bocetos, lo elige él) · los siete jefes ([cuerpos hechos](blockbench/JEFES.md)) · las seis alfas ([en su caza](blockbench/ALFAS.md)) · el Corazón Carmesí ([en sus capítulos](blockbench/CARMESI.md#cómo-están-enganchados)) · los Guardianes ([en el juego](blockbench/GENTE.md#los-guardianes-de-pórpora)) ·
-[Furnadoom, la máquina de la Caldera](blockbench/CALDERA.md) (cuerpo hecho) · los doce de la serie ([en el juego](blockbench/GENTE.md#los-doce-de-la-serie)) · las formas de las razas ([en el juego](blockbench/FORMAS.md)). Los instructores nuevos, más adelante (autor, 2027-01-01).
+Después: Calamidades ([lo que hace cada una y de dónde partir](blockbench/CALAMIDADES.md)) · los siete jefes ([en sus combates](blockbench/JEFES.md)) · las seis alfas ([en su caza](blockbench/ALFAS.md)) · el Corazón Carmesí ([en sus capítulos](blockbench/CARMESI.md#cómo-están-enganchados)) · los Guardianes ([en el juego](blockbench/GENTE.md#los-guardianes-de-pórpora)) ·
+[Furnadoom, la máquina de la Caldera](blockbench/CALDERA.md) (cuerpo hecho) · los doce de la serie ([en el juego](blockbench/GENTE.md#los-doce-de-la-serie)) · [veintinueve personas más](blockbench/GENTE.md#la-gente-de-las-aldeas-de-la-trama-y-los-instructores), con el Primero (catorce en el juego; los demás, cuando salga quien los lleva) · las formas de las razas ([en el juego](blockbench/FORMAS.md)). Después, los [veintiséis Hatsus nuevos](blockbench/RECETA-HATSUS.md), del lote 7 al 11, y el Arma con voluntad.
 
 ### Qué tiene que traer cada modelo
 

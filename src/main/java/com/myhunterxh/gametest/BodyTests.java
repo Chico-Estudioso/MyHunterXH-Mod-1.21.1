@@ -186,7 +186,8 @@ public final class BodyTests {
             missing = new HashSet<>(joints);
             missing.removeAll(bones.keySet());
             check(helper, missing.isEmpty(), body.id() + " no tiene " + missing);
-            checkStep(helper, body.id(), "walk", body.step());
+            if (!body.floats()) checkStep(helper, body.id(), "walk", body.step());
+            else check(helper, step(clips.getAsJsonObject("walk"), bones) < 12, body.id() + " dice que flota, y da zancadas");
         }
         helper.succeed();
     }

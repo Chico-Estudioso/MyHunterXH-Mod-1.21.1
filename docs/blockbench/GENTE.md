@@ -2,7 +2,7 @@
 
 No todo el mundo es una estrella. Los rasos, los guardianes y los instructores llevan **el cuerpo del jugador**, unas pocas piezas en volumen y el trabajo puesto en la textura. Lo decidió el autor el 2027-01-01. Cómo se hacen, en la [receta](RECETA.md#la-gente-sencilla).
 
-**Los [doce de la serie](#los-doce-de-la-serie) y los [seis Guardianes](#los-guardianes-de-pórpora) ya salen en el juego** 🔀, con el visto bueno del autor (2027-01-01). Los rasos del Corazón Carmesí también, y están en [su documento](CARMESI.md#los-rasos).
+**Los [doce de la serie](#los-doce-de-la-serie), los [seis Guardianes](#los-guardianes-de-pórpora) y catorce de [los veintinueve nuevos](#los-veintinueve-nuevos) ya salen en el juego** 🔀, con el visto bueno del autor (2027-01-01): los cinco enemigos, los ocho de las tramas y el Primero. Los otros quince salen cuando salga quien los lleva. Los rasos del Corazón Carmesí también, y están en [su documento](CARMESI.md#los-rasos).
 
 ## Los Guardianes de Pórpora
 
@@ -46,6 +46,97 @@ Llevan **la skin que dibujó el autor, retocada sin cambiar cómo son**, y una c
 - **Brazos finos:** nueve de estas skins los llevan, y el cuerpo de todos los pinta anchos, así que por detrás quedaba una raya sin pintar. Con el suyo ya no.
 - **Las skins retocadas** están en `art_templates/modelos/pieles/skins/`; las del autor, tal cual, en `pieles/originales/`. De las que usa el juego con `visuals_3d` apagado solo ha cambiado la de Silva.
 
+## La gente de las aldeas, de la trama y los instructores
+
+Veintinueve, de los dibujos y las skins que mandó el autor el 2027-01-01. **Hechos y sin enganchar.** Cada uno trae su modelo, sus animaciones, su textura, la de lo que brilla y **su skin normal de 64 × 64 con brazos de cuatro píxeles**, para quien juega con `visuals_3d` apagado.
+
+- **De una foto:** modelo y textura desde cero, a 32 píxeles por bloque.
+- **Con la skin del autor** (Machi, Kalluto, Melody, Nobunaga y Pirs Sitto): la suya, retocada lo justo, a 16. La original está en `pieles/originales/`.
+
+### Instructores
+
+![Siete instructores desde los cuatro lados, junto a un jugador, y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-gente-instructores.png)
+
+| Quién | Cómo se le reconoce | Cuerpo | Tamaño | Archivo |
+|---|---|---|---|---|
+| **Kuin Lila** | Ochenta años y la espalda rectísima. Moño lila con su glicina, kimono hasta los pies y kunais por todas partes | Normal | 0,95 | `kuin_lila` |
+| **Porporoncho Sharp** | Túnica negra y verde con capucha. Dentro solo se ve un ojo encendido | Normal | 1,04 | `porporoncho_sharp` |
+| **Quilate** | Traje de oro y dientes de oro. La cara, de la familia de Machi | Normal | 1,02 | `quilate` |
+| **Virsical** | La pala en la mano, el mandil de cuero y tierra hasta en el pelo | Normal | 1 | `virsical` |
+| **Ronoban** | Media cara negra con dientes y un ojo de cada color | Normal | 1,02 | `ronoban` |
+| **Sosta** | Melena rubia con lazo, vestido verde con soles bordados y botas de andar | Fino | 0,95 | `sosta` |
+| **Ínfernal** | Piedra y lava, el pelo en llamas y los puños quemados | Ancho | 1,05 | `infernal` |
+
+![Machi, Kalluto, Melody, Nobunaga y Pirs Sitto desde los cuatro lados y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-gente-skins.png)
+
+| Quién | Cómo se le reconoce | Cuerpo | Tamaño | Archivo |
+|---|---|---|---|---|
+| **Machi** | La coleta alta con su lazo azul, el alfiletero en la muñeca y una aguja con su hilo de aura | Fino | 0,95 | `machi` |
+| **Kalluto** | El kimono blanco y negro con motas rojas y el abanico abierto | Niño | 0,92 | `kalluto` |
+| **Melody** | Bajita, con la flauta entre las manos. Para lanzar, toca | Bajo | 0,9 | `melody` |
+| **Nobunaga** | El moño, el kimono morado, la katana en la mano y la vaina en la cadera | Normal | 1 | `nobunaga` |
+| **Pirs Sitto (el tirador)** | Gafas de tiro con una lente enorme, la cinta azul y amarilla y la capa granate | Normal | 1 | `tirador_nen` |
+
+**Falta Komonrra:** su imagen no llegó.
+
+### Enemigos con Nen
+
+![Yango Sergon, Denkonito, Sargento Escarlata y Krust Goldon desde los cuatro lados, junto a un jugador, y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-gente-enemigos.png)
+
+| Quién | Cómo se le reconoce | Cuerpo | Tamaño | Archivo |
+|---|---|---|---|---|
+| **Yango Sergon (el que despierta contigo)** | El pelo mitad negro y mitad morado, una máscara de zorro azul y descalzo | Normal | 0,97 | `despierta_contigo` |
+| **Denkonito (el que te persigue)** | El pelo hecho de relámpagos, un ojo de cada color y los pies llenos de polvo | Normal | 0,98 | `perseguidor_nen` |
+| **Sargento Escarlata (el veterano de la mafia)** | Boina roja, cicatriz en el pecho y un fénix tatuado en la espalda | Ancho | 1,03 | `veterano_mafia` |
+| **Krust Goldon (el del escudo)** | Casco, hombreras y capa. Pega con el escudo, y para lanzar lo planta en el suelo | Ancho | 1,06 | `escudo_nen` |
+
+### Quienes enseñan los Hatsus de las aldeas
+
+![Los cuatro maestros desde los cuatro lados, junto a un jugador, y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-gente-maestros.png)
+
+| Quién | Cómo se le reconoce | Cuerpo | Tamaño | Archivo |
+|---|---|---|---|---|
+| **Rebeka Blue (los Blue)** | Peluca altísima con perlas y flores, vestido de gala y vendas por debajo | Fino | 1 | `blue_maestro` |
+| **Lepre BrisaDurmiente (los Grin)** | Orejas de punta, el trébol con su hoja negra y zapatos de punta enroscada | Ancho | 1 | `grin_maestro` |
+| **Ardion (el Corazón Carmesí)** | Cuernos, bigote blanco, frac granate, una mano de garras y el bastón | Normal | 1,02 | `carmesi_maestro` |
+| **Milo Lucifer (los Yevia)** | Abrigo negro con cuello y puños de piel, la cruz en la frente y las yemas moradas | Normal | 1 | `yevia_libro` |
+
+### Cruelo, Pablo y Ruxiona
+
+![Los seis de Cruelo desde los cuatro lados, junto a un jugador, y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-gente-cruelo.png)
+
+![Pablo y Ruxiona desde los cuatro lados, junto a un jugador, y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-gente-alas.png)
+
+| Quién | Cómo se le reconoce | Cuerpo | Tamaño | Archivo |
+|---|---|---|---|---|
+| **Vispen** | Media cara negra con el ojo encendido, traje de avispa y los brazos rojos | Normal | 1,04 | `vesna` |
+| **Mateo** | Dados tatuados, un brazo gris cosido y el otro enorme, con las uñas verdes. Pega con ese, el izquierdo | Normal | 1,02 | `abel` |
+| **Estrada** | Trenzas pegadas, gafas de sol, la capa anudada al hombro y los pantalones en llamas | Normal | 0,98 | `hugo` |
+| **Luna Fall** | Sentada en una luna que flota, con un cuerno y medio halo | Fino | 1 | `dalia` |
+| **Lance** | De joven: pelo rosa de punta, casaca azul y su dragoncito al hombro | Normal | 1,03 | `osvaldo` |
+| **Lázaro** | Medio niño y medio mantis, con la mano en la barbilla | Niño | 0,94 | `lazaro` |
+| **Pablo** | Sudadera morada con su robot, barba con canas y un cañón por brazo | Normal | 1 | `ala_huesped` |
+| **Ruxiona** | Dos moños y trenza lima, y el traje rojo con dos alas en el pecho | Fino | 1 | `ala_mayor` |
+
+**El Primero** está en [su documento](PRIMERO.md).
+
+### Lo que no cuadraba
+
+Manda la imagen. Lo que el autor tiene que saber:
+
+| Quién | Qué pasa |
+|---|---|
+| Porporoncho Sharp | Su imagen es una túnica verde y negra con capucha, y así se describe a **Komonrra**. Si estaban cambiadas, es solo cambiar el nombre del archivo |
+| Sargento Escarlata | La lista dice «con traje». En la imagen va sin camisa, con boina |
+| Krust Goldon | La lista dice «aura verde». En la imagen es un guerrero antiguo, con una mano de colores pintada en el escudo |
+| Denkonito | La lista dice «botas». En la imagen va descalzo: el polvo está en los pies |
+| Kalluto | La lista dice «kimono oscuro». El de su skin es blanco y negro |
+| Ronoban | En la imagen no lleva escoba |
+| Milo Lucifer | Lleva el libro de los Yevia, pero en la imagen no hay ningún libro |
+| Vispen | En la trama lleva gabardina burdeos, trenza gris y una moneda. En la imagen, no |
+
+**Inventado**, porque en las imágenes no se ve: casi todos los lados y espaldas. Y son dibujos propios, para no usar los de otros: la máscara de zorro de Yango Sergon, la marca de la frente de Milo, las alas con llave de Ruxiona y el robot de la sudadera de Pablo.
+
 ## Para engancharlos
 
 **Una línea en `entity/NpcBody`**, con su skin: el tamaño de la tabla, lo que avanza en una vuelta de piernas y hasta dónde llega. `BodyTests` mira que estén los archivos y que el paso sea el de sus piernas. Lo demás sale solo:
@@ -61,3 +152,44 @@ Los ecos del Sin Nombre llevan su propia skin, así que se quedan como están.
 Los Guardianes traen las animaciones de todos, con `idle`, `walk`, `attack` (pega en el tic 3) y `cast` (sale en el tic 10) nuevos. Cuando pasas por la avenida del Palacio con el talismán, se arrodillan con `kneel`.
 
 Fotos: los seis en la avenida, `palacio-avenida`; y juntos, de rodillas, andando y atacando, `guardianes-*`.
+
+### Los veintinueve nuevos
+
+| Quiénes | En el juego |
+|---|---|
+| Yango Sergon, Denkonito, Pirs Sitto, Sargento Escarlata y Krust Goldon | 🔀 |
+| Vispen, Mateo, Estrada, Luna Fall, Lance, Lázaro, Pablo y Ruxiona | 🔀 |
+| El Primero: sentado y hablando | 🔀. Levantarse y pegar (`alzarse` y `palma`), con su combate |
+| Los once instructores | ⬜ Con su entrada en `Teacher` ([guion](../GUION-INSTRUCTORES.md)) |
+| Los cuatro maestros de las aldeas | ⬜ Con su aldea, y cada aldea pide antes su guion |
+
+Para los que faltan, dos pasos:
+
+1. **La skin:** copiar `art_templates/modelos/pieles/skins/<archivo>.png` a `textures/entity/`. Los generadores de skins ya no pisan una que esté ahí: manda la del autor.
+2. **El cuerpo:** su línea en `NpcBody`. Las escribe `node enganchar.js <id>_body …`, leyendo los modelos:
+
+```java
+add("kuin_lila", 0.95F, 19.5F, 2.25F);
+add("porporoncho_sharp", 1.04F, 22.5F, 2.34F);
+add("quilate", 1.02F, 26.8F, 2.17F);
+add("virsical", 1, 26.8F, 2.14F);
+add("ronoban", 1.02F, 28.2F, 2.2F);
+add("sosta", 0.95F, 24, 2.03F);
+add("infernal", 1.05F, 26.8F, 2.71F);
+add("machi", 0.95F, 28.2F, 2.08F);
+add("kalluto", 0.92F, 14.6F, 1.6F);
+add("melody", 0.9F, 17, 1.49F);
+add("nobunaga", 1, 25.4F, 2.3F);
+add("blue_maestro", 1, 16.4F, 2.48F);
+add("grin_maestro", 1, 28.2F, 2.24F);
+add("carmesi_maestro", 1.02F, 24, 2.63F);
+add("yevia_libro", 1, 25.4F, 2.18F);
+```
+
+- **Alguien de una trama** lleva su carpeta: `add("personaje/vesna", …)`.
+- **Luna Fall y el Primero flotan.** Casi no mueven las piernas: están en `NpcBody.floats()`, y su número es lo que recorren en una vuelta de `walk`. Otro así se añade ahí.
+- **La velocidad** con la que están hechos es `speed`, en su `_body.js`. Si en el juego llevan otra, `StepController` ya lo ajusta.
+- **Las otras caras de la trama** siguen con la skin de antes y no se parecen a la nueva: `vesna_joven`, `abel_joven`, `hugo_joven`, `dalia_cara`, `osvaldo_hoy` y `osvaldo_gafas`. Hay que adaptarlas o pedírselas al autor.
+- **Los instructores** van con su vida, su daño y su caja de golpes de siempre: el cuerpo no cambia nada de eso.
+
+Fotos: `gente-enemigos-*` y `gente-trama-*`, en [capturas pendientes](../CAPTURAS-PENDIENTES.md#la-gente-nueva).

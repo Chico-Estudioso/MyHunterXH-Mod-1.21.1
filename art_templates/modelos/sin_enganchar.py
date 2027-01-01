@@ -56,7 +56,7 @@ def sueltos(ref=None):
         # Los que se llaman por partes: "cerbero" y "_fusion". Los cuerpos de la gente, solo si los dice el archivo que los engancha.
         base, _, cola = nombre.rpartition("_")
         quienes = [d for d in dicho.values() if "_" + cola in d] if base else []
-        return any(base in d for d in quienes) if cola == "body" else bool(quienes) and base in todo
+        return any(t.rpartition("/")[2] == base for d in quienes for t in d) if cola == "body" else bool(quienes) and base in todo
 
     modelos = [a[len(GEO) + 1:-len(".geo.json")].split("/", 1) for a in archivos(ref, GEO) if a.endswith(".geo.json")]
     faltan = [n for c, n in modelos if not usado(c, n)]

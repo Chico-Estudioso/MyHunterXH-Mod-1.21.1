@@ -32,6 +32,13 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.158.0] — 2027-01-01 — Catorce personas más, con su cuerpo (#NUEVO)
+
+- **Los cinco enemigos nuevos** salen ya como en sus imágenes: Yango Sergon, Denkonito, Pirs Sitto, Sargento Escarlata y Krust Goldon.
+- **La gente de las tramas,** también: Vispen, Mateo, Estrada, Lance, Lázaro, Pablo, Ruxiona y Luna Fall, que va sentada en su luna y flota.
+- **El Primero** es una capucha vacía con dos ojos encendidos. Sentado en los escalones del Palacio, en la pantalla de Cero y en la ofrenda.
+- Con `visuals_3d` apagado, todos llevan su skin nueva con el cuerpo de siempre.
+
 ## [0.157.0] — 2027-01-01 — Cinco instructores más, en su casa (#NUEVO)
 
 - **Biscuit,** en su dojo: alguien grita, tres entrenan y alguien barre. Adivina quién manda.
@@ -170,6 +177,16 @@ Por dentro: jugando no cambia nada.
 - **La segunda, PilarDeath.** Duerme contra un pilar hasta que lo tocas. Le das la ofrenda y después hay que vencerle. Si pierdes, vuelves cuando quieras sin dar otra.
 - **En el Palacio hay una voz.** Sale por el chat cada vez que entras, y firma «???».
 - **El Primero sale más tarde,** cuando se abren las Puertas del Continente Oscuro. Y se presenta.
+
+## [0.141.2] — 2027-01-01 — La gente nueva, con su cuerpo (#368)
+
+**Todavía no salen en el juego.** Son veintinueve, de los dibujos y las skins del autor:
+
+- **Once instructores:** Machi, Kalluto, Melody, Nobunaga, Kuin Lila, Porporoncho Sharp, Quilate, Virsical, Ronoban, Sosta e Ínfernal. Falta Komonrra.
+- **Los cinco enemigos con Nen, ya con su nombre:** Yango Sergon (el que despierta contigo), Sargento Escarlata (el veterano de la mafia), Krust Goldon (el del escudo), Denkonito (el que te persigue) y Pirs Sitto (el tirador).
+- **Quienes enseñan los Hatsus de las aldeas:** Rebeka Blue, Lepre BrisaDurmiente, Ardion y Milo Lucifer.
+- **La gente de la trama:** Vispen, Mateo, Estrada, Luna Fall, Lance, Lázaro, Pablo y Ruxiona.
+- **El Primero:** una capucha vacía con dos ojos encendidos y otro de oro en el pecho. Flota.
 
 ## [0.141.1] — 2027-01-01 — Las formas de raza, con su cuerpo (#365)
 

@@ -4,7 +4,9 @@ import com.myhunterxh.client.screen.NenScreen;
 import com.myhunterxh.client.ui.GuiActor;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.AbstractNenNpc;
+import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.plot.Cast;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,38 +18,45 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** Los doce de la serie con su cuerpo: de frente, de espaldas, andando, pegando y lanzando; en una pantalla; y, con los efectos en 3D apagados, con el de siempre. */
+/** Los doce de la serie, los enemigos nuevos y la gente de las tramas con su cuerpo: de frente, de espaldas, andando, pegando y lanzando; en una pantalla; y, con los efectos en 3D apagados, con el de siempre. */
 final class BodyCheck {
 
     private static final String[] WHO = {"gon", "killua", "kurapika", "leorio", "netero", "biscuit", "silva", "ging", "morel", "shizuku", "kortopi", "pairo"};
+    /** Con el Primero, que flota. */
+    private static final String[] FOES = {"despierta_contigo", "perseguidor_nen", "tirador_nen", "veterano_mafia", "escudo_nen", "el_primero"};
+    private static final String[] PLOTS = {"personaje#vesna", "personaje#abel", "personaje#hugo", "personaje#dalia", "personaje#osvaldo", "personaje#lazaro", "personaje#ala_huesped",
+            "personaje#ala_mayor"};
     private static final int ROW = 6;
     private static final List<AbstractNenNpc> HERE = new ArrayList<>();
 
     private BodyCheck() {}
 
     static void plan(Minecraft mc) {
-        put(mc, 180, it -> it.setNoAi(true));
-        still(mc, "serie-delante");
+        plan(mc, WHO, "serie");
+        plan(mc, FOES, "gente-enemigos");
+        plan(mc, PLOTS, "gente-trama");
+    }
+
+    private static void plan(Minecraft mc, String[] who, String name) {
+        put(mc, who, 180, it -> it.setNoAi(true));
+        still(mc, name + "-delante");
         ClientCheck.then(1, () -> ClientCheck.server(p -> HERE.forEach(it -> it.triggerAnim("attack"))));
-        ClientCheck.then(7, () -> ClientCheck.photo(mc, "serie-pega"));
+        ClientCheck.then(7, () -> ClientCheck.photo(mc, name + "-pega"));
         ClientCheck.then(20, () -> ClientCheck.server(p -> HERE.forEach(it -> it.triggerAnim("cast"))));
-        ClientCheck.then(11, () -> ClientCheck.photo(mc, "serie-lanza"));
+        ClientCheck.then(11, () -> ClientCheck.photo(mc, name + "-lanza"));
         ClientCheck.then(20, () -> NenConfig.COMMON.enable3dModels.set(false));
-        ClientCheck.then(6, () -> ClientCheck.photo(mc, "serie-sin-3d"));
+        ClientCheck.then(6, () -> ClientCheck.photo(mc, name + "-sin-3d"));
         ClientCheck.then(1, () -> NenConfig.COMMON.enable3dModels.set(true));
-        put(mc, 20, it -> it.setNoAi(true));
-        still(mc, "serie-detras");
+        put(mc, who, 20, it -> it.setNoAi(true));
+        still(mc, name + "-detras");
         // Andando de lado a lado: entre una foto y la siguiente, el pie que está en el suelo no se mueve del sitio.
-        put(mc, -90, it -> { });
-        ClientCheck.then(20, () -> ClientCheck.server(p -> HERE.forEach(it -> {
-            it.goalSelector.removeAllGoals(g -> true);
-            it.getNavigation().moveTo(it.getX() + 12, it.getY(), it.getZ(), 1);
-        })));
-        ClientCheck.then(14, () -> ClientCheck.photo(mc, "serie-anda"));
-        ClientCheck.then(3, () -> ClientCheck.photo(mc, "serie-anda-2"));
+        put(mc, who, -90, it -> { });
+        ClientCheck.then(20, () -> ClientCheck.server(p -> HERE.forEach(it -> it.getNavigation().moveTo(it.getX() + 12, it.getY(), it.getZ(), 1))));
+        ClientCheck.then(14, () -> ClientCheck.photo(mc, name + "-anda"));
+        ClientCheck.then(3, () -> ClientCheck.photo(mc, name + "-anda-2"));
         ClientCheck.then(1, () -> ClientCheck.server(p -> clear()));
-        ClientCheck.screen(mc, "serie-retratos", () -> new Wall(WHO, true));
-        ClientCheck.screen(mc, "serie-enteros", () -> new Wall(WHO, false));
+        ClientCheck.screen(mc, name + "-retratos", () -> new Wall(who, true));
+        ClientCheck.screen(mc, name + "-enteros", () -> new Wall(who, false));
     }
 
     private static void still(Minecraft mc, String name) {
@@ -55,12 +64,16 @@ final class BodyCheck {
         ClientCheck.then(10, () -> ClientCheck.photo(mc, name));
     }
 
-    /** Los doce, en dos filas: la de atrás, entre los huecos. */
-    private static void put(Minecraft mc, float yaw, Consumer<AbstractNenNpc> how) {
+    /** En filas de seis: la de atrás, entre los huecos. */
+    private static void put(Minecraft mc, String[] who, float yaw, Consumer<AbstractNenNpc> how) {
         ClientCheck.then(2, () -> ClientCheck.server(p -> {
             clear();
-            for (int i = 0; i < WHO.length; i++) {
-                if (!(BuiltInRegistries.ENTITY_TYPE.get(MyHunterXH.id(WHO[i])).create(p.serverLevel()) instanceof AbstractNenNpc it)) continue;
+            for (int i = 0; i < who.length; i++) {
+                String[] parts = who[i].split("#");
+                if (!(BuiltInRegistries.ENTITY_TYPE.get(MyHunterXH.id(parts[0])).create(p.serverLevel()) instanceof AbstractNenNpc it)) continue;
+                if (it instanceof CastEntity someone) someone.dress(Cast.byId(parts[1]));
+                it.goalSelector.removeAllGoals(g -> true); // que nadie vaya a por quien hace la foto
+                it.targetSelector.removeAllGoals(g -> true);
                 it.moveTo(p.getX() + 3.75 - i % ROW * 1.5 - i / ROW * 0.7, p.getY(), p.getZ() + 4.5 + i / ROW * 2.2, yaw, 0);
                 it.yBodyRot = it.yHeadRot = yaw;
                 how.accept(it);

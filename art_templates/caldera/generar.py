@@ -65,7 +65,10 @@ class Skin:
         self.fill(HEAD['b'], pal, y1=back)
         for s in 'rl': self.fill(HEAD[s], pal, y1=front + 1); self.fill(HEAD[s], pal, 0 if s == 'r' else 3, 0, 5 if s == 'r' else 8, side)
 
-    def save(self): self.im.save(ASSETS + 'textures/entity/' + self.name + '.png')
+    def save(self):
+        """Si el autor ha dado la suya, manda esa: está en art_templates/modelos/pieles/skins."""
+        if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'modelos', 'pieles', 'skins', os.path.basename(self.name) + '.png')): return
+        self.im.save(ASSETS + 'textures/entity/' + self.name + '.png')
 
 
 def cog(s, face, x, y, on, off):
