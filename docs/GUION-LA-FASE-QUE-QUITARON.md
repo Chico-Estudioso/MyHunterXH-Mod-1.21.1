@@ -2,6 +2,10 @@
 
 La trama de **Cazador**, escena por escena. El argumento lo confirmó el autor el 2026-12-31 (🟦). Los nombres, las frases y los detalles son propuesta mía (TR5): **lo que no guste se cambia aquí y en el juego.** Ya se juega entera 🔀: `/hxh trama 1 fase`, y así hasta el 5.
 
+![El fuego de Corso, su bestia en el corral, el archivo de Odile, la foto, la noche en que te cazan y el duelo del 201](img/trama-cazador.jpg)
+
+*Fotos del juego, sacadas por la CI.*
+
 ## Quién sale
 
 | | Quién es | Cómo se le reconoce |
@@ -20,6 +24,10 @@ La trama de **Cazador**, escena por escena. El argumento lo confirmó el autor e
 ---
 
 ## Lo que se juega fuera de la trama: el expediente
+
+![Un expediente a medias, los Varela, la Segunda, lo que te falta contra un rival, tu número en la Tarjeta y el final](img/expedientes.jpg)
+
+*Fotos del juego. En la del expediente, el tipo de Nen sale sin traducir: se arregla en el PR siguiente.*
 
 Con el grado I, en el Tablón y en el Ordenador hay **expedientes**, al lado de los carteles. En un cartel buscas a alguien. En un expediente **sabes quién es, y lo que no sabes es cómo se le gana.**
 
