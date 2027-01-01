@@ -12,7 +12,7 @@ El autor ha decidido (2026-12-31) que quien te hace renacer la primera vez es **
 
 El 2027-01-01 contestó de la **K1** a la **K4**: la flor va **delante** del trono, el talismán es su cebo, en el Palacio habla una voz firmada con interrogaciones, y hay un enemigo por renacer: la flor, PilarDeath y el final. Y en la **K5**, la A: [la voz no era del Primero, era Lo Olvidado](GUION-HISTORIA.md#de-quién-es-la-voz-).
 
-Ese mismo día dijo que sí de la **K6** a la **K10**, y después pidió **parar y repasarlas con calma**. Así que siguen abiertas, y **el tercero, el cuarto y el quinto renacer no se empiezan hasta que dé el ok**:
+Ese mismo día dijo que sí de la **K6** a la **K10**, pidió repasarlas con calma y, ya por la mañana, dio el ok para empezar los tres renaceres nuevos, **dejándolos para la siguiente fase del mod, después de más mafias**. Antes de empezarlos se las vuelvo a enseñar:
 
 | | Pregunta | Dónde |
 |---|---|---|
@@ -60,9 +60,20 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
 
-### Para más adelante
+### Más mafias: lo siguiente
 
-Apuntado, sin prisa y sin empezar: [las tres familias (Yevia, Blue y Grin) y los jefes de la mafia que vuelven](PROPUESTA-FAMILIAS.md). Las preguntas **JV1 a JV3** se contestan cuando toque.
+El autor lo quiere antes que los tres renaceres (2027-01-01). El guion está escrito y **espera que lo confirme**: **[`PROPUESTA-FAMILIAS.md`](PROPUESTA-FAMILIAS.md)**.
+
+| | Pregunta | Lo que haría |
+|---|---|---|
+| **JV1** | ¿Qué dan los jefes de la mafia la segunda vez? | El mejor cofre de un campamento, y una pegatina distinta por cada uno |
+| **JV2** | ¿Desde cuándo pueden salir? | Desde que La Vena entra en casa de los Yevia |
+| **JV3** | ¿Valen las cuatro frases que dicen al verte? | [Las del guion](PROPUESTA-FAMILIAS.md#los-jefes-que-vuelven) |
+| **JV4** | ¿El papel no se reinicia? La gente te olvida, lo escrito se queda | Sí |
+| **JV5** | ¿Los Yevia entraron detrás de ti, los Grin ya estaban y Bernarda Blue se fue lejos a propósito? | Sí |
+| **JV6** | ¿Te vale **Bernarda Blue**, el único nombre nuevo? | Sí |
+| **JV7** | ¿El Ojo de Aura estaba en depósito, y quien lo dejó es la voz? | Sí: une las mafias con los tres últimos renaceres |
+| **JV8** | ¿Aparte de la historia, o hace falta para el tercer renacer? | Aparte |
 
 ## 6. Los instructores
 

@@ -1154,13 +1154,15 @@ Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#los-seis-de-la-aldea-en-e
 | Desgarro | 28 | 9 s | Tres de 5 de base, a 4,5 bloques, y sangrando a nivel 3 |
 | Dentellada | 26 | 10 s | 12 de base, a 4 bloques. Cura de un 2 a un 10 % de la vida |
 
-**Lo que pegan es un cálculo, no una medida.** A nivel 40, los Hatsus ya medidos quitan unas 11,4 por cada punto de base. Con eso saldrían así, y hay que cambiarlo por lo que digan sus líneas `HATSU`:
+**Lo que pegan, medido en la CI** (líneas `HATSU`), con quien usa el nivel y el equipo de las demás:
 
-| Hatsu | Quitaría | Con qué se compara (medido) |
-|---|---|---|
-| Cañón del núcleo | 170 a cada uno, y 507 con toda la carga | Bola de Nen: 159 y 473, por 30 de aura y 5 s |
-| Desgarro | 170 a cada uno, entre los tres | Nova de Escarcha: 92 a cada uno, por 27 de aura y 7,5 s. Ciclotrón, de Maestro: 209, con 10 s |
-| Dentellada | 136, y cura | Lanza de Sangre: 105 y cura 5, por 29 de aura y 7 s |
+| Hatsu | Aura | Quita | Con qué se compara |
+|---|---|---|---|
+| Cañón del núcleo | 33 | 178 a cada uno | Bola de Nen: 159, con 5 s de recarga en vez de 14 |
+| Cañón, con toda la carga | 99 | 534 | Bola de Nen: 473 |
+| Desgarro | 27 | 178 a cada uno, entre los tres, y sangrando a 3 | Nova de Escarcha: 92 a cada uno, con 7,5 s. Ciclotrón, de Maestro: 210, con 10 s |
+| Dentellada | 25 | 142, y cura 1,7 | Lanza de Sangre: 105 y cura 5, con 7 s |
+| Bandada, Niebla roja y Burbuja | 23 a 27 | Nada | Ciegan, esquivan y dan aire |
 
 **Por qué no sustituyen a los normales:** los tres que pegan quitan parecido a uno de su nivel y tardan más en volver. El Cañón da a toda la fila, y lo paga con casi el triple de espera que la Bola y con las piezas. Los otros tres no hacen daño, y recargan al menos el triple de lo que duran.
 
