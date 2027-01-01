@@ -1073,11 +1073,11 @@ public final class NenConfig {
         taleOn = b.comment("De donde vengo: si la mision empieza sola despues de renacer. Apagada, se puede poner con /hxh origen").define("tale", true);
         taleRest = b.comment("De donde vengo: segundos entre una parte y la llamada de la siguiente").defineInRange("tale_rest_seconds", 60, 0, 3600);
         taleNights = b.comment("De donde vengo: noches con senales antes de que se pueda ver a quien te sigue").defineInRange("tale_nights", 2, 0, 20);
-        taleRival = b.comment("De donde vengo: vida de quien te sigue, en partes de la que tiene en el torneo").defineInRange("tale_rival", 0.35, 0.05, 10.0);
+        taleRival = b.comment("De donde vengo: vida de quien te sigue, en partes de la que tiene en el torneo").defineInRange("tale_rival", 0.6, 0.05, 10.0);
         taleGift = b.comment("Mandar en la aldea: dias de Minecraft que tardan en volver a guardarte algo").defineInRange("gift_days", 3, 1, 1000);
         taleGiftGrade = b.comment("Mandar en la aldea: nota de lo que te guardan, de 0 (D) a 5 (SS)").defineInRange("gift_grade", 3, 0, 5);
         villageSee = b.comment("Bloques desde la plaza a los que hay que acercarse para que aparezca su gente").defineInRange("appear_blocks", 80, 50, 200);
-        tourneyHealth = doubles(b, "rival_health", "Torneo: vida de cada rival, en orden, por la de alguien de un cartel igual de peligroso: quien se esconde, cada gemelo, quien no se mueve y el de las plumas", 18.0, 8.0, 6.0, 5.5);
+        tourneyHealth = doubles(b, "rival_health", "Torneo: vida de cada rival, en orden, por la de alguien de un cartel igual de peligroso: quien se esconde, cada gemelo, quien no se mueve y el de las plumas", 6.0, 3.0, 6.0, 5.5);
         tourneyDamage = b.comment("Torneo: golpe de cada rival, por el de alguien de un cartel igual de peligroso").defineInRange("rival_damage", 1.0, 0.1, 100.0);
         tourneyOpen = b.comment("Torneo: lo que se multiplica el golpe a quien se ha quedado sin defensa").defineInRange("open", 1.6, 1.0, 10.0);
         tourneyOpenTicks = b.comment("Torneo: ticks que tarda en recomponerse").defineInRange("open_ticks", 70, 10, 1200);
@@ -1085,7 +1085,7 @@ public final class NenConfig {
         tourneyHidden = b.comment("Quien se esconde: lo que le llega de un golpe a ciegas (0-1)").defineInRange("hidden", 0.2, 0.0, 1.0);
         tourneyFirm = b.comment("Torneo: lo que aguantan en su sitio cuando se les empuja (0-1)").defineInRange("firm", 0.75, 0.0, 1.0);
         tourneyWrong = b.comment("El de las plumas: a cuantos fallos se deja caer").defineInRange("wrong", 1, 1, 5);
-        tourneyHeal = b.comment("Los gemelos: lo que le cura al otro lo que le quitas a uno (0-1)").defineInRange("twin_heals", 0.75, 0.0, 1.0);
+        tourneyHeal = b.comment("Los gemelos: lo que le cura al otro lo que le quitas a uno (0-1)").defineInRange("twin_heals", 0.85, 0.0, 1.0);
         tourneyWindow = b.comment("Los gemelos: ticks que hay para darle tambien al otro").defineInRange("twin_ticks", 40, 5, 400);
         tourneyPincer = b.comment("Los gemelos: parte de la vida que quita cada linea de su golpe a dos (0-1)").defineInRange("twin_blow", 0.12, 0.0, 1.0);
         tourneyGuard = b.comment("Quien no se mueve: lo que le llega de un golpe mientras se cubre (0-1)").defineInRange("guard", 0.45, 0.0, 1.0);

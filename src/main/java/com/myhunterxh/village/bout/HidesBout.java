@@ -65,12 +65,12 @@ public final class HidesBout extends Bout {
         }
     }
 
+    /** Sin que se la vea no se le dibuja el aura, pero sigue teniéndola: apagársela la dejaría sin defensa, y a ciegas se le haría más daño que de frente. */
     private void hide(CastEntity she) {
         hidden = true;
         since = age;
         smoke(she.position());
         she.setInvisible(true);
-        she.glow(null);
     }
 
     /** Le han dado a ciegas: se escurre hacia un lado, y hay que volver a buscarla. */
@@ -87,7 +87,6 @@ public final class HidesBout extends Bout {
         hidden = false;
         since = age;
         she.setInvisible(false);
-        she.glow(round.type);
         burst(ParticleTypes.CRIT, she.position().add(0, 1, 0), 12, 0.3, 0.1);
     }
 

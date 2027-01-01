@@ -26,12 +26,15 @@ public final class TwinsBout extends Bout {
     private final int[] due = new int[2];
     /** Quién se ha levantado ya. */
     private final boolean[] risen = new boolean[2];
+    /** La vida que tenía cada uno antes del golpe de este momento, o -1 si no le han dado. */
+    private final float[] before = {-1, -1};
     private int front;
 
     public TwinsBout(Call call) { super(call); }
 
     @Override
     protected void turn(ServerPlayer p) {
+        for (int i = 0; i < 2; i++) if (before[i] >= 0) struck(p, i);
         for (int i = 0; i < 2; i++) if (owed[i] > 0 && age >= due[i]) heal(i);
         if (age % SWAP == 0) front = 1 - front;
         if (isDown(foes.get(front))) front = 1 - front;
@@ -84,15 +87,24 @@ public final class TwinsBout extends Bout {
 
     @Override
     protected float takes(ServerPlayer p, CastEntity who, DamageSource source, float amount) {
-        int me = foes.indexOf(who), other = 1 - me;
-        float real = Math.min(amount, who.getHealth());
-        if (owed[me] > 0) owed[me] = owed[other] = 0; // al otro le acaban de dar: esta vez, nadie cura a nadie
-        else {
-            if (owed[other] == 0) due[other] = age + NenConfig.COMMON.tourneyWindow.get();
-            owed[other] += real * NenConfig.COMMON.tourneyHeal.get().floatValue();
-            if (foes.get(other).getHealth() < foes.get(other).getMaxHealth()) hint(p, who);
-        }
+        int me = foes.indexOf(who);
+        if (before[me] < 0) before[me] = who.getHealth();
         return amount;
+    }
+
+    /** Lo que de verdad le han quitado, ya contada su defensa: eso es lo que le llega al otro, y no el golpe entero. */
+    private void struck(ServerPlayer p, int me) {
+        CastEntity who = foes.get(me), twin = foes.get(1 - me);
+        float lost = before[me] - who.getHealth();
+        before[me] = -1;
+        if (lost <= 0) return;
+        if (owed[me] > 0) { // al otro le acaban de dar: esta vez, nadie cura a nadie
+            owed[0] = owed[1] = 0;
+            return;
+        }
+        if (owed[1 - me] == 0) due[1 - me] = age + NenConfig.COMMON.tourneyWindow.get();
+        owed[1 - me] += lost * NenConfig.COMMON.tourneyHeal.get().floatValue();
+        if (twin.getHealth() < twin.getMaxHealth()) hint(p, who);
     }
 
     @Override
