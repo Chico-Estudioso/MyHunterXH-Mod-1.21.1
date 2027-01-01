@@ -252,6 +252,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     El primero es siempre de tu tipo y está cerca. Mirar las líneas `ENCARGO` y las fotos `encargo-*` y `gui-encargo-*` de la CI. Para probar: `/hxh instructor <quién>` y `/hxh instructor deuda`.
 87. **Clones** (`hatsu/trick/Clones`, [`docs/DISENO-BLOQUE-GRANDE.md`](docs/DISENO-BLOQUE-GRANDE.md#4--los-clones)): no tienen dibujo propio; `client/render/hatsu/Lookalikes` dibuja otra vez a su dueño. Algo nuevo que se pinte alrededor de un jugador se repite en `Lookalikes.of(p)`, o se sabrá cuál es. Un Hatsu que puedan lanzar todos lleva
     `.shared()` en su ficha: se carga y sale de quien lo lanza hacia donde mira. **Entre todos no pegan por cuatro** (`trickClonePower`). Lo que salga de un clon lleva su número en `HatsuLook.from`. Mirar las líneas `CLONES` y las fotos `clones-*` y `red-clones*` de la CI.
+89. **Letras de Nen** (`letter/`, [`docs/DISENO-LETRAS.md`](docs/DISENO-LETRAS.md)): una nueva es una entrada en `Glyph` con sus trazos, sin clases de Minecraft, y su rama en `LetterStrike`; los pasos, en [`AMPLIAR-EL-MOD.md`](docs/AMPLIAR-EL-MOD.md#8-una-letra-de-nen). **La nota la pone siempre el servidor** repitiendo el trazo
+    (`TraceGame`). Lo que lleva escrito un objeto es su `Ink`, en su propia etiqueta. **El pergamino de guardar no pierde ni duplica nada** (`LetterTests.aScrollLosesNothing`), y el de técnica no sirve para encadenar: una recarga para todos (`Written.REST`). Un Hatsu que pida un segundo toque, abra una pantalla o deje algo en la mano lleva
+    `.unwritten()` en su ficha. Mirar las líneas `LETRA` y `PERGAMINO` y las fotos `gui-letras*` y `letras-*` de la CI. Para probar: `/hxh letra [todas|trampa|escondida|olvidar]`.
 
 ## Estado del proyecto (traspaso de sesión)
 

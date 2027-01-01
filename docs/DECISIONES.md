@@ -63,6 +63,9 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **«No hay campana a la vista»** | Es lo que se lee al empezar su combate, y encima del altar hay una de treinta bloques. ¿Cambio el texto? Yo diría que sí |
 | **V1 · ¿Se para La Vena mientras avisa su carrera?** | Con su cuerpo nuevo se agacha como en una salida, pero puede seguir andando y pegando: entonces patina, o el gesto se corta. Pararla esos 25 tics es un cambio del combate: se le puede pegar mientras. Yo la pararía |
 | **¿Se ve a las Calamidades antes de pelear?** | Hoy no: salen cuando se hunde la tarima. Podrían estar ahí dormidas al llegar. Yo las pondría dormidas |
+| **LE1 · ¿Desde cuándo se pueden escribir letras?** | Ahora, en cuanto despiertas el Nen y te haces el Pincel, que pide una Gema de Nen. ¿Mejor desde un nivel, o que las enseñe alguien? Yo lo dejaría así: trazarlas bien ya cuesta |
+| **LE2 · ¿Un Hatsu escrito lo puede lanzar cualquiera?** | Cualquiera con Nen y con el rango de Cazador que pide esa técnica, aunque no sea de su tipo. Sale con la fuerza de quien lo escribió. En un servidor se podrían vender. Yo lo dejaría así |
+| **LE3 · Las seis letras** | He usado caracteres de verdad: fuego, parar, ojo, cortar, girar y el *nen* de Nen. [Míralas](DISENO-LETRAS.md). ¿Alguna la prefieres de otra forma? |
 | **¿Cuánto brillan los objetos en la mano?** | Por un fallo del taller, lo que brilla en los dieciséis primeros lo hace al máximo, hasta de noche: la llave, el Cuchillo de Nen, el agua de la Copa… Yo bajaría las piedras y el agua, y dejaría al máximo las pantallas. Mientras, se quedan como están |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
 | **Las nueve bestias** | Están en el juego y nadie las ha jugado. Al probarlas, decir si se pueden elegir ya al renacer. Hasta entonces, no |

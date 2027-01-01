@@ -111,6 +111,9 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 
 Aura sobre ítems (`shu/`): categorías espada/hacha/pala/azada/arco/tridente/maza/pesca + GraveDigger, maestría→emblemas→sellos permanentes, teleport. Selección en `ShuSelectScreen`. Docs: `archivados/DISENO-SHU-APLICACIONES.md`, `archivados/DISENO-SHU-ORERUTI.md`.
 
+**Letras de Nen** 🔀 (`letter/`, `client/letter/`, `client/screen/LetterScreen`; #NUEVO2): seis letras que se trazan con el Pincel de Nen y van en un arma (talismán de tres golpes), en el suelo (trampa, guardada con el mundo en `Traps`) o en un pergamino (`Sealing`, para mover cofres; `Written`, para un Hatsu ya pagado).
+La nota la pone el servidor repitiendo el trazo. Conviven con el Shu en la misma arma. Doc: `DISENO-LETRAS.md`.
+
 ## 4. Mau (触) ✅ 1ª tanda
 
 Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistry`, `MauEffects`, `MauRarity`,
@@ -314,6 +317,7 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
 - `DISENO-FORMA-HIBRIDA.md` — fundirse con una bestia de Nen. Los ataques están hechos; el cuerpo, los de las nueve.
 - `blockbench/RECETA.md` — cómo se hace un modelo, de la idea al juego. `CAPTURAS-PENDIENTES.md` — las fotos y pruebas que se hacen en la nube.
 - `DISENO-RIVALES.md` — qué sabe hacer cada rival y cómo se le gana.
+- `DISENO-LETRAS.md` — las seis letras de Nen: cómo se trazan, qué hace cada una y los dos pergaminos.
 - `DISENO-LA-CALDERA.md` — la montaña con la fábrica dentro, sus tres versiones y la Prensa.
 - `PROPUESTA-MAESTRIA.md` — guardias, parada, Ko que parte y maestría de las técnicas base. Sin construir: espera al autor.
 - `AMPLIAR-EL-MOD.md` — cómo añadir un Hatsu, un uso de Shu, un gesto, una carta o un sonido, con plantillas.

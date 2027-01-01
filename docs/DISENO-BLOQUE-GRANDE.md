@@ -200,6 +200,8 @@ Rehacen el Doble Falso y el Clon de Humo. 🟨 El daño se reparte entre los que
 | **En un pergamino** | Guarda un cofre de cosas, o un Hatsu de un solo uso. 🟦 Algunos no se gastan nunca |
 | **En el suelo** | Una trampa. Con In no se ve, y con Gyo sí |
 
+🔀 **Las letras ya están,** sin probar en juego: [`DISENO-LETRAS.md`](DISENO-LETRAS.md).
+
 **Los venenos** van por tipos, para añadir uno con una línea: frena, ciega, corta el Nen, gasta el aura y el lento, que es el peor. 🟦 Se hacen en la Mesa de Alquimia, y el arma se impregna.
 
 ## 6 · Emperor Time

@@ -11,6 +11,7 @@ Qué se toca para añadir algo a este mod, en qué orden y quién avisa si te de
 | Un sonido | Una línea y una función | [5](#5-un-sonido) |
 | Un enemigo corriente, o cambiarle los números | Las cuentas de [`curva.py`](../art_templates/balance/curva.py) | [6](#6-la-dificultad-de-los-enemigos) |
 | Lo que pide un instructor | [`GonErrand`](../src/main/java/com/myhunterxh/mentor/meet/GonErrand.java) | [7](#7-el-encargo-de-un-instructor) |
+| Una letra de Nen | Una entrada de [`Glyph`](../src/main/java/com/myhunterxh/letter/Glyph.java) | [8](#8-una-letra-de-nen) |
 
 ## Cómo se trabaja
 
@@ -367,6 +368,32 @@ que no tiene sitio.
 **Quien conserva su prueba de siempre** (lecciones, duelo, jefe) no necesita clase: con el edificio en `Places` y quién habla de él en `Tells` ya se le puede ir a ver. Si solo cambia dónde está, hereda de `Passing`, como `Ruin`.
 
 **Para verlo:** `/hxh instructor <id>` lo pone a unos pasos. **Una frase que cuente algo de alguien** es historia, y espera al autor.
+
+---
+
+## 8. Una letra de Nen
+
+Cómo funcionan está en [`DISENO-LETRAS.md`](DISENO-LETRAS.md). Trazarla, la nota, aprenderla, copiarla, la pantalla y la misión salen solas de su entrada.
+
+| # | Qué | Dónde |
+|---|---|---|
+| 1 | Su entrada: nombre, color, dónde se escribe y sus trazos | `letter/Glyph`. Se guarda por su nombre: una vez publicada, no se cambia. Va **al final**: el puesto es el que usa el icono del talismán |
+| 2 | Lo que hace | Su rama en `LetterStrike.land`, si va en un arma o en el suelo. Si solo le sirve contra algunos, también en `LetterStrike.works`: así no se gasta en balde |
+| 3 | Sus textos, en los dos idiomas | `letter.myhunterxh.<id>` y uno por sitio: `.weapon`, `.ground` o `.scroll` |
+| 4 | El icono de su talismán, si va en un arma | `talisman("<id>")` en `art_templates/items/generar.py`, su modelo y su `override` en `models/item/letter_talisman.json`, con su puesto en la lista, contando desde cero |
+| 5 | Sus números | `NenConfig`, sección `letters`, con el prefijo `letter` |
+| 6 | Su prueba | `gametest/LetterTests`. Las que miran la nota y los textos ya la recorren |
+
+La pantalla enseña seis a lo alto: con una séptima hay que bajar `ROW` en `LetterScreen`.
+
+**Dibujarla.** Cada trazo es una ristra de puntos de 0 a 100, separados por un espacio, en el orden en que se escribiría. El juego los une con una curva; **un punto repetido es una esquina.** Se mira sin abrir el juego:
+
+```
+python3 art_templates/letras/letras.py mirar.png <id>              una, grande y con sus puntos
+python3 art_templates/letras/letras.py docs/img/letras-de-nen.jpg  la lámina del documento
+```
+
+**Lo que pare a alguien o le corte el Nen** va con `NenControl`, y a un jefe, con `hatsuBossControl`. **Un Hatsu nuevo que pida un segundo toque,** abra una pantalla o deje algo en la mano de quien lo lanza lleva `.unwritten()` en su ficha: si no, se podría escribir en un pergamino. Mira su línea `PERGAMINO` en la CI.
 
 ---
 

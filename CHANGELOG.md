@@ -32,6 +32,19 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.156.0] — 2027-01-01 — Letras de Nen (#NUEVO2)
+
+Seis letras que se escriben con aura y hacen algo solas. [Cómo van](docs/DISENO-LETRAS.md).
+
+- **El Pincel de Nen** abre el papel. Sigue el trazo con el ratón sin salirte: cuanto mejor sale, más hace. Una vez aprendida, la copias en un par de segundos.
+- **En un arma,** tres golpes cargados que estallan, frenan, marcan o cortan el Nen. A quien marques, tu siguiente puñetazo le entra más.
+- **En el suelo,** una trampa que salta con el primer enemigo y nunca con los tuyos. Si la escribes con In, solo se ve con Gyo o En.
+- **Pergamino de guardar:** te llevas lo que hay en un cofre y lo dejas en otro.
+- **Pergamino de técnica:** escribes uno de tus Hatsus, lo pagas, y lo lanza quien lo abra. Después hay que esperar para abrir otro.
+- **Con una letra casi perfecta el pergamino no se gasta.** Copiada no llega a tanto: hay que trazarla.
+- Lo que aprendas se conserva al renacer. A un jefe, frenar y cortar le hacen mucho menos.
+- Para probar: `/hxh letra [todas|trampa|escondida|olvidar]`.
+
 ## [0.154.0] — 2027-01-01 — Las seis formas de raza, con su cuerpo (#NUEVO)
 
 Fuera los animales de Minecraft prestados. [Cómo es cada una](docs/blockbench/FORMAS.md).
