@@ -43,6 +43,8 @@ public final class ConjuredCopy {
         return tag.getLong(UNTIL);
     }
 
+    private static String key(ItemStack stack) { return "hatsu.myhunterxh." + (Lent.is(stack) ? "lent" : "copy_object"); }
+
     public static boolean isCopy(ItemStack stack) { return !stack.isEmpty() && until(stack) > 0L; }
 
     @SubscribeEvent
@@ -54,7 +56,7 @@ public final class ConjuredCopy {
             ItemStack stack = bag.getItem(i);
             long until = stack.isEmpty() ? 0L : until(stack);
             if (until == 0L || until > now) continue;
-            p.displayClientMessage(Component.translatable("hatsu.myhunterxh.copy_object.gone", stack.getHoverName()), true);
+            p.displayClientMessage(Component.translatable(key(stack) + ".gone", stack.getHoverName()), true);
             bag.setItem(i, ItemStack.EMPTY);
         }
     }
@@ -73,7 +75,7 @@ public final class ConjuredCopy {
     public static void onTooltip(final ItemTooltipEvent event) {
         if (event.getEntity() == null || !isCopy(event.getItemStack())) return;
         long left = Math.max(0L, until(event.getItemStack()) - event.getEntity().level().getGameTime()) / 20L;
-        event.getToolTip().add(1, Component.translatable("hatsu.myhunterxh.copy_object.tooltip", left / 60, String.format("%02d", left % 60))
+        event.getToolTip().add(1, Component.translatable(key(event.getItemStack()) + ".tooltip", left / 60, String.format("%02d", left % 60))
                 .withStyle(net.minecraft.ChatFormatting.GREEN));
     }
 }

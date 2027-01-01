@@ -471,6 +471,12 @@ public interface INenCapability {
     int getQuickOff();
     void setQuickOff(int bits);
 
+    /** Lo que ha elegido que le salga de un Hatsu que sabe hacer varias cosas ({@link com.myhunterxh.hatsu.matter.Shape}), o vacío. */
+    String getShape(String technique);
+    void setShape(String technique, String shape);
+    net.minecraft.nbt.CompoundTag getShapes();
+    void setShapes(net.minecraft.nbt.CompoundTag chosen);
+
     /** La misión que quiere ver en pantalla (un nombre de {@link com.myhunterxh.mission.MissionLog.Kind}), o vacío: la de la historia. */
     String getFollowed();
     void setFollowed(String mission);

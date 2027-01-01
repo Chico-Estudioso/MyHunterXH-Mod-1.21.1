@@ -135,7 +135,15 @@ public final class HatsuSheets {
                 is("eight_nodes", BODY).alone().undrawn(), is("node_fist", PALM).wound(Wound.BLUNT).element(Element.GOLPE).undrawn(), is("sixty_four", PALMS).wound(Wound.BLUNT).undrawn(),
                 is("aura_whirl", GUARD).wound(Wound.BLUNT).element(Element.VIENTO).undrawn(), is("aura_scalpel", DRAW).wound(Wound.BLADE).undrawn(),
                 is("mole", GROUND).again(LEAP).wound(Wound.BLUNT).element(Element.GOLPE).undrawn());
-        waiting(); // materia: los de MatterHatsu
+        waiting( // materia: los de MatterHatsu
+                is("aura_web", THROW).wound(Wound.BLADE).clash(7).undrawn(),
+                is("bone_thorns", PALM).wound(Wound.POINT).clash(7).undrawn(),
+                is("spider_gold", CLASP).noClash().alone().undrawn(),
+                is("scale_model", PALMS).alone().undrawn(),
+                is("branches", GROUND).wound(Wound.BLUNT).element(Element.GOLPE).undrawn(),
+                is("mist_field", BODY).undrawn(),
+                is("open_sea", RAISE).wound(Wound.BLUNT).element(Element.AGUA).undrawn(),
+                is("iron_dust", STRINGS).wound(Wound.BLUNT).noClash().undrawn());
         waiting(); // mente: los de TrickHatsu
     }
 

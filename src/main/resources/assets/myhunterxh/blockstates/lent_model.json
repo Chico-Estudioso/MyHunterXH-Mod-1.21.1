@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "low=false": {
+      "model": "myhunterxh:block/lent_model"
+    },
+    "low=true": {
+      "model": "myhunterxh:block/lent_model_low"
+    }
+  }
+}

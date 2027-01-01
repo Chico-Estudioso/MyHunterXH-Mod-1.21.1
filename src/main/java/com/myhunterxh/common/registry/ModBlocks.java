@@ -45,6 +45,18 @@ public final class ModBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.3F).sound(SoundType.GLASS).noOcclusion().noLootTable()
                     .isValidSpawn((s, l, p, t) -> false).isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false));
 
+    /** Los que ponen los Hatsus de materia y se llevan al acabar: sin objeto, sin nada que soltar y sin pistones que los muevan. */
+    public static final DeferredBlock<com.myhunterxh.block.LentBlock> LENT_MODEL = BLOCKS.registerBlock("lent_model", com.myhunterxh.block.LentBlock::new, lent(MapColor.SAND, 0.6F, SoundType.BAMBOO_WOOD));
+    public static final DeferredBlock<com.myhunterxh.block.LentBlock> LENT_WOOD = BLOCKS.registerBlock("lent_wood", com.myhunterxh.block.LentBlock::new, lent(MapColor.WOOD, 0.8F, SoundType.WOOD));
+    public static final DeferredBlock<com.myhunterxh.block.SpiderGoldBlock> SPIDER_GOLD = BLOCKS.registerBlock("spider_gold", com.myhunterxh.block.SpiderGoldBlock::new, lent(MapColor.GOLD, 2.0F, SoundType.METAL));
+    public static final DeferredBlock<com.myhunterxh.block.LentSeaBlock> LENT_SEA = BLOCKS.registerBlock("lent_sea", com.myhunterxh.block.LentSeaBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WATER).replaceable().noCollission().noLootTable().strength(100.0F).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)
+                    .liquid().sound(SoundType.EMPTY).dynamicShape());
+
+    private static BlockBehaviour.Properties lent(MapColor color, float strength, SoundType sound) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(strength).sound(sound).noLootTable().isValidSpawn((s, l, p, t) -> false).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK);
+    }
+
     /** Bloque de almacenamiento de Cristal de Nen refinado (9x). */
     public static final DeferredBlock<Block> REFINED_NEN_CRYSTAL_BLOCK = simple("refined_nen_crystal_block",
             BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).strength(3.0F, 6.0F)

@@ -64,6 +64,12 @@ public final class ModEffects {
                     .addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, MyHunterXH.id("chilled"), -0.15,
                             net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
+    /** Pie marinero: anda y corre por encima del agua de Mar abierto ({@code block/LentSeaBlock}). */
+    public static final DeferredHolder<MobEffect, MobEffect> SEA_LEGS =
+            EFFECTS.register("sea_legs", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0x2E8BFF) {}
+                    .addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, MyHunterXH.id("sea_legs"), 0.3,
+                            net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+
     // Lo que dejan los ataques de una fusión. Lo que hace cada nivel está en fusion/Ailment.
     public static final DeferredHolder<MobEffect, MobEffect> BLEEDING = ailment("bleeding", 0xB01824);
     public static final DeferredHolder<MobEffect, MobEffect> OFF_BALANCE = ailment("off_balance", 0xE0B04A);

@@ -128,6 +128,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     private final com.myhunterxh.story.SpeechLog speech = new com.myhunterxh.story.SpeechLog();
     private int quickOff;
     private String followed = "";
+    private CompoundTag shapes = new CompoundTag();
     /** Lo que le falta al ritmo lento para dar otro punto de experiencia. No se guarda. */
     private double xpRest;
     private final Map<String, Integer> trainingBest = new HashMap<>();
@@ -497,6 +498,10 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     @Override public void setQuickOff(int bits) { quickOff = bits; }
     @Override public String getFollowed() { return followed; }
     @Override public void setFollowed(String mission) { followed = mission; }
+    @Override public String getShape(String technique) { return shapes.getString(technique); }
+    @Override public void setShape(String technique, String shape) { shapes.putString(technique, shape); }
+    @Override public CompoundTag getShapes() { return shapes.copy(); }
+    @Override public void setShapes(CompoundTag chosen) { shapes = chosen == null ? new CompoundTag() : chosen.copy(); }
     @Override public com.myhunterxh.nameless.NamelessState nameless() { return nameless; }
     @Override public com.myhunterxh.village.VillageState village() { return village; }
     @Override public com.myhunterxh.beast.BeastBook beasts() { return beasts; }
@@ -658,6 +663,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         this.speech.copyFrom(other.speech());
         this.quickOff = other.getQuickOff();
         this.followed = other.getFollowed();
+        setShapes(other.getShapes());
         for (IslandZone zone : IslandZone.sectors()) {
             this.trainingBest.put(zone.id, other.getTrainingBest(zone.id));
             this.trainingDay.put(zone.id, other.getTrainingDay(zone.id));
@@ -845,6 +851,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         tag.put("speech", speech.save());
         tag.putInt("quickOff", quickOff);
         tag.putString("followed", followed);
+        tag.put("shapes", shapes.copy());
         CompoundTag training = new CompoundTag();
         for (IslandZone zone : IslandZone.sectors()) {
             if (getTrainingBest(zone.id) > 0) training.putInt(zone.id, getTrainingBest(zone.id));
@@ -1052,6 +1059,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         speech.load(tag.getCompound("speech"));
         quickOff = tag.getInt("quickOff");
         followed = tag.getString("followed");
+        setShapes(tag.getCompound("shapes"));
         CompoundTag training = tag.getCompound("islandTraining");
         trainingBest.clear();
         trainingDay.clear();

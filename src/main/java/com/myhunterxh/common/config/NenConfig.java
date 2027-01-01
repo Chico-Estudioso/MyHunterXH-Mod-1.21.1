@@ -406,6 +406,12 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue hatsuSilencedGuard;
     public final ModConfigSpec.DoubleValue hatsuAnalyzedBonus;
 
+    // --- Hatsus de materia: hilos, puas, oro, madera, hierro, niebla y agua ---
+    public final ModConfigSpec.IntValue webTie, webTraps, webTrapSeconds, thornSeconds, thornBladeSeconds, goldSeconds, goldSecondsMore, goldBlockSeconds, modelSeconds,
+            branchHold, branchHeight, branchSeconds, mistSeconds, seaRadius, seaDepth, seaMost, seaSeconds, seaPace, seaWaveRest, ironShieldSeconds, ironShieldShots, ironJail;
+    public final ModConfigSpec.DoubleValue webReach, webTieDamage, webCutDamage, webCutReach, webPull, thornDamage, thornReach, thornReachMore, thornBody, thornPrick,
+            branchReach, branchDamage, mistRadius, mistSight, seaWaveAura, seaRaiseAura, seaWaveDamage, seaWavePush, seaShark, ironReach, ironPress, ironSpike, ironRadius;
+
     // --- Mentores (combate y recompensa) ---
     public final ModConfigSpec.DoubleValue mentorBaseMaxHealth;
     public final ModConfigSpec.DoubleValue mentorMaxHealthPerRank;
@@ -1459,6 +1465,54 @@ public final class NenConfig {
                 .defineInRange("silenced_guard", 0.5, 0.0, 1.0);
         hatsuAnalyzedBonus = b.comment("Dano extra de los jugadores a quien han leido con Lectura de Aura (0.25 = 25%)")
                 .defineInRange("analyzed_bonus", 0.25, 0.0, 10.0);
+        b.pop();
+
+        b.comment("Hatsus que hacen cosas: hilos, puas, oro, madera, hierro, niebla y agua").push("hatsu_matter");
+        webReach = b.comment("Telarana: bloques a los que llega el hilo").defineInRange("web_reach", 14.0, 0.0, 64.0);
+        webTieDamage = b.comment("Telarana: dano al atar a alguien").defineInRange("web_tie_damage", 3.0, 0.0, 1000.0);
+        webTie = b.comment("Telarana: ticks que se queda atado, con el hilo o con la trampa. A un jefe, la parte que diga hatsu.boss_control").defineInRange("web_tie_ticks", 50, 0, 1200);
+        webCutDamage = b.comment("Telarana: dano del corte sin carga. Hace falta un tercio de la carga para que corte").defineInRange("web_cut_damage", 6.0, 0.0, 1000.0);
+        webCutReach = b.comment("Telarana: bloques a los que llega el corte").defineInRange("web_cut_reach", 8.0, 0.0, 64.0);
+        webPull = b.comment("Telarana: bloques por tick a los que tira de ti el gancho").defineInRange("web_pull", 1.1, 0.0, 4.0);
+        webTraps = b.comment("Telarana: hilos tendidos a la vez. Al tender otro se suelta el mas viejo").defineInRange("web_traps", 3, 0, 32);
+        webTrapSeconds = b.comment("Telarana: segundos que aguanta un hilo tendido").defineInRange("web_trap_seconds", 60, 0, 3600);
+        thornDamage = b.comment("Espinas: dano de las puas que se ramifican, sin carga").defineInRange("thorn_damage", 7.0, 0.0, 1000.0);
+        thornReach = b.comment("Espinas: bloques a los que llegan sin carga").defineInRange("thorn_reach", 7.0, 0.0, 64.0);
+        thornReachMore = b.comment("Espinas: bloques de mas a plena carga").defineInRange("thorn_reach_more", 5.0, 0.0, 64.0);
+        thornBody = b.comment("Espinas: dano a quien este pegado a ti cuando te salen del cuerpo").defineInRange("thorn_body_damage", 5.0, 0.0, 1000.0);
+        thornPrick = b.comment("Espinas: dano a quien te golpee de cerca mientras las llevas").defineInRange("thorn_prick_damage", 2.5, 0.0, 1000.0);
+        thornSeconds = b.comment("Espinas: segundos que las llevas puestas").defineInRange("thorn_seconds", 6, 0, 600);
+        thornBladeSeconds = b.comment("Espinas: segundos que dura la pua en la mano").defineInRange("thorn_blade_seconds", 45, 0, 3600);
+        goldSeconds = b.comment("Oro de arana: segundos que dura lo que haces, sin carga").defineInRange("gold_seconds", 90, 1, 3600);
+        goldSecondsMore = b.comment("Oro de arana: segundos de mas a plena carga").defineInRange("gold_seconds_more", 90, 0, 3600);
+        goldBlockSeconds = b.comment("Oro de arana: segundos que aguantan los bloques").defineInRange("gold_block_seconds", 40, 1, 3600);
+        modelSeconds = b.comment("Maqueta: segundos que aguanta lo construido").defineInRange("model_seconds", 25, 1, 600);
+        branchReach = b.comment("Ramas: bloques a los que llegan a por alguien").defineInRange("branch_reach", 12.0, 0.0, 64.0);
+        branchDamage = b.comment("Ramas: dano al agarrar, y otra vez al estampar").defineInRange("branch_damage", 5.0, 0.0, 1000.0);
+        branchHold = b.comment("Ramas: ticks que lo tienen agarrado antes de estamparlo. Si te pegan mientras, lo sueltan").defineInRange("branch_hold_ticks", 24, 1, 200);
+        branchHeight = b.comment("Ramas: bloques que te suben").defineInRange("branch_height", 7, 1, 32);
+        branchSeconds = b.comment("Ramas: segundos que te siguen por debajo o te aguantan arriba").defineInRange("branch_seconds", 10, 1, 600);
+        mistRadius = b.comment("Campo de niebla: bloques del centro al borde").defineInRange("mist_radius", 10.0, 1.0, 48.0);
+        mistSeconds = b.comment("Campo de niebla: segundos que dura").defineInRange("mist_seconds", 10, 1, 600);
+        mistSight = b.comment("Campo de niebla: bloques a los que se ve dentro").defineInRange("mist_sight", 3.0, 1.0, 32.0);
+        seaRadius = b.comment("Mar abierto: bloques del centro a la orilla").defineInRange("sea_radius", 12, 2, 24);
+        seaDepth = b.comment("Mar abierto: bloques de hondo al abrirlo").defineInRange("sea_depth", 2, 1, 8);
+        seaMost = b.comment("Mar abierto: bloques de hondo como mucho").defineInRange("sea_most_depth", 5, 1, 8);
+        seaSeconds = b.comment("Mar abierto: segundos que dura. Con mas de treinta se ahogan los zombis y se vuelven otra cosa").defineInRange("sea_seconds", 25, 1, 600);
+        seaPace = b.comment("Mar abierto: bloques que se cambian por tick al subir y al bajar").defineInRange("sea_pace", 150, 10, 4096);
+        seaWaveAura = b.comment("Mar abierto: aura de cada ola o de cada columna").defineInRange("sea_wave_aura", 14.0, 0.0, 10000.0);
+        seaRaiseAura = b.comment("Mar abierto: aura de subirlo otro bloque").defineInRange("sea_raise_aura", 24.0, 0.0, 10000.0);
+        seaWaveRest = b.comment("Mar abierto: ticks entre una ola y otra mientras dura").defineInRange("sea_wave_rest_ticks", 50, 1, 1200);
+        seaWaveDamage = b.comment("Mar abierto: dano de una ola a cada uno").defineInRange("sea_wave_damage", 8.0, 0.0, 1000.0);
+        seaWavePush = b.comment("Mar abierto: fuerza con la que arrastra una ola").defineInRange("sea_wave_push", 1.3, 0.0, 10.0);
+        seaShark = b.comment("Mar abierto: por cuanto se multiplica dentro el dano de la Marea de la raza del agua").defineInRange("sea_shark", 1.25, 1.0, 10.0);
+        ironReach = b.comment("Polvo de hierro: bloques a los que llega").defineInRange("iron_reach", 12.0, 0.0, 64.0);
+        ironPress = b.comment("Polvo de hierro: dano de cada uno de los tres apretones").defineInRange("iron_press_damage", 3.5, 0.0, 1000.0);
+        ironSpike = b.comment("Polvo de hierro: dano de las puas del suelo, sin carga").defineInRange("iron_spike_damage", 6.0, 0.0, 1000.0);
+        ironRadius = b.comment("Polvo de hierro: bloques que ocupan las puas y la arena, del centro al borde").defineInRange("iron_radius", 3.0, 0.0, 32.0);
+        ironShieldSeconds = b.comment("Polvo de hierro: segundos que dura el escudo").defineInRange("iron_shield_seconds", 6, 0, 600);
+        ironShieldShots = b.comment("Polvo de hierro: cosas lanzadas que para el escudo antes de caerse").defineInRange("iron_shield_shots", 6, 0, 1000);
+        ironJail = b.comment("Polvo de hierro: ticks que la arena sujeta. A un jefe, la parte que diga hatsu.boss_control").defineInRange("iron_jail_ticks", 60, 0, 1200);
         b.pop();
 
         b.push("mentor");
