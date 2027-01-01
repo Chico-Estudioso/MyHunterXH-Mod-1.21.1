@@ -1,6 +1,7 @@
 """Junta en una lámina las fotos que saca Taller.sheet: vistas, vistas con el color del aura, siluetas y fotogramas.
 
     python lamina.py pegaso [pegaso_fusion …]        → docs/img/modelo-pegaso.png
+    python lamina.py grupo:carmesi-rasos             → docs/img/modelo-carmesi-rasos.png, varios en una (grupos.json)
     python lamina.py plantillas                      → docs/img/modelo-plantillas.png, todas en una
 """
 import json
@@ -102,6 +103,27 @@ def templates():
     save(sheet, "plantillas")
 
 
+def group(name):
+    """La gente sencilla, varios en una lámina: de cada uno, sus cuatro vistas y ocho momentos. Lo prepara Taller.group."""
+    conf = json.loads((HERE / "grupos.json").read_text(encoding="utf8"))
+    conf = {**conf[""], **conf[name]}
+    tall = 34 + VH + FH + 8
+    sheet = Image.new("RGBA", (W, 64 + len(conf["gente"]) * tall), BACK + (255,))
+    draw = ImageDraw.Draw(sheet)
+    draw.text((20, 14), conf["titulo"], font=font(28, True), fill=INK)
+    draw.text((W - 20, 24), "Dibujo de Blockbench, no es una foto del juego", font=font(18), fill=SOFT, anchor="ra")
+    for n, (who, text) in enumerate(conf["gente"].items()):
+        y, folder = 64 + n * tall, REPO / "build/modelos" / f"{who}_lamina"
+        draw.rectangle((0, y, W, y + 34), fill=BAND)
+        draw.text((20, y + 5), text, font=font(18), fill=INK)
+        for i in range(4):
+            sheet.alpha_composite(Image.open(folder / f"vista_{i}.png").convert("RGBA"), (i * 480, y + 34))
+        for i, (move, t, _) in enumerate(conf["momentos"]):
+            sheet.alpha_composite(Image.open(folder / f"momento_{i}.png").convert("RGBA"), (i * FW, y + 34 + VH))
+            draw.text((i * FW + 8, y + 34 + VH), move, font=font(15), fill=SOFT)
+    save(sheet, name)
+
+
 def save(sheet, name):
     folder = REPO / ("build/modelos" if (HERE / "plantillas" / f"{name}.js").exists() else "docs/img")
     out = folder / f"modelo-{name.replace('_', '-')}.png"
@@ -118,4 +140,4 @@ def save(sheet, name):
 
 
 for arg in sys.argv[1:]:
-    templates() if arg == "plantillas" else main(arg)
+    templates() if arg == "plantillas" else group(arg[6:]) if arg.startswith("grupo:") else main(arg)

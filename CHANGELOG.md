@@ -27,6 +27,27 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.140.0] — En preparación — El Corazón Carmesí, los Guardianes, la máquina de la Caldera y los doce de la serie, con su cuerpo (#363)
+
+**Todavía no se ven en el juego.** Están los siete.
+
+- **El Corazón Escarlata:** se toma el pulso mientras te mira, y su capa, por detrás, es un corazón. Cuando se clava el Ojo de Aura, se le ve en el pecho: con el ojo abierto y las venas encendidas, aguanta; cuando se lo tapa con la mano, pégale.
+- **La Arteria Carmesí:** toda ella es un torniquete, con un sombrero enorme y dos cintas que pesan y se arrastran. Con una te alcanza; con las dos te rodea y aprieta. En la subasta, chasquea los dedos y se apagan las luces.
+- **La Vena:** una corredora con cuchillas en los pies, una coleta en forma de rayo y la línea de su pulso en la máscara. Antes de aparecer a tu espalda se pone en posición de salida. Nadie le ha visto la cara; gánale y se la verás.
+- **Polo el Carmesí:** seis tubos de colores a la espalda, cada uno con su etiqueta, y un portasueros como bastón. Cada máquina que le rompes le duele, y al ganarle se le vacían los seis, uno a uno.
+- **El Forzado:** un chico con su único traje y el número de candidato todavía puesto. El aura no le cabe en el brazo y se le va en llamas. Cuando se apaga, no muere.
+- **El Miembro y el Verdugo Púrpura:** el mismo uniforme, los ojos rojos y una sonrisa de dientes. El Miembro lleva los puños vendados; el Verdugo, capucha de pico y las manos encendidas.
+
+**Los seis Guardianes de Pórpora, con su cuerpo.** Todavía no salen en el juego. Son las estatuas de la avenida del Palacio: piedra, máscara de mármol y, por las grietas, la luz de su tipo de Nen. El Centinela lleva escudo; el Alquimista, un alambique a la espalda; dentro del Espectro no hay nadie; el Conjurador carga un aro de luz; el Titiritero, un muñeco; y la Vidente ve con el ojo de su mitra.
+
+**La máquina que vigila la Caldera apagada, con su cuerpo.** Tampoco sale todavía. Una caldera de cobre con patas de hierro, el sello de la mano abierta en el pecho, un farol por cabeza y la pala del carbón en un brazo.
+
+**Los doce de la serie, con cuerpo propio.** Tampoco se ven todavía. Llevan la skin de siempre, retocada, y algo que los distingue de lejos:
+
+- **Gon y Killua son niños:** más bajos y con la cabeza grande para su cuerpo. Gon lleva la caña a la espalda; Killua, zapatillas gordas con suela, puntera y cordones.
+- **Silva lleva skin nueva,** entera: la de antes no tenía pintados ni los lados ni la espalda.
+- **Kurapika,** las cadenas en la mano; **Leorio,** el maletín y las gafas; **Netero,** el moño, la perilla y las manos a la espalda; **Biscuit,** dos coletas y la falda; **Ging,** el gorro, la bufanda y la capa; **Morel,** la pipa gigante, encendida; **Shizuku,** las gafas y la cruz; **Kortopi,** el pelo hasta los pies con un solo ojo; **Pairo,** su libro de aventuras.
+
 ## [0.139.0] — 2027-01-01 — La forma de tu raza (#364)
 
 **Te conviertes en otra cosa.** Con el botón «Evolución» del menú de Hatsus (H), o manteniendo la O diez segundos. Un toque corto de la O sigue sacando a tu bestia.

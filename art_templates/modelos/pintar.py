@@ -568,7 +568,7 @@ def colour(model, art, glow, owner):
     for y, x in zip(*np.nonzero(art[..., 3])):
         art[y, x, :3] = dye(paint[owner[y, x]], int(art[y, x, 0]))
         if glow[y, x, 3]:
-            glow[y, x, :3] = dye(paint[owner[y, x] if owner[y, x].startswith("wing_") else "glow"], int(glow[y, x, 0]))  # las alas dan luz de su color
+            glow[y, x, :3] = dye(paint[owner[y, x] if owner[y, x].startswith(("wing_", "glow_")) else "glow"], int(glow[y, x, 0]))  # las alas dan luz de su color, y lo pintado con «glow_algo», del suyo
             art[y, x, :3] = glow[y, x, :3] if glow[y, x, 3] > 200 else art[y, x, :3]
 
 
@@ -676,4 +676,5 @@ def main():
     print(f"{model['id']}: {W}x{H}, ocupado el {taken.mean() * 100:.0f} %")
 
 
-main()
+if __name__ == "__main__":
+    main()

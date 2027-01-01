@@ -2,7 +2,7 @@
 //  · que ninguna pieza se quede suelta, ni de pie ni en mitad de ninguna animación (las de fusión pueden apoyarse en el cuerpo del jugador);
 //  · que los huesos del cuerpo se llamen y estén como en nen_npc, que cada right_ tenga su left_ y que las animaciones no muevan huesos que no existen;
 //  · que estén todas las animaciones que tocan (tipos.json), que los bucles casen al repetirse y que al andar nada se hunda en el suelo;
-//  · lo que va suelto a propósito (piedras que dan vueltas, piezas que coloca el dibujo) se dice en tipos.json: «flotan» o «sueltas»; y lo que se lleva entre los dedos, «cogidas»;
+//  · lo que va suelto a propósito (piedras que dan vueltas, piezas que coloca el dibujo) se dice en tipos.json: «flotan» o «sueltas»; y lo que se lleva entre los dedos, «cogidas». Lo que solo está a un lado a propósito, «sin_pareja»;
 //  · que en la ráfaga la bestia no te tape la mira si juegas en primera persona;
 //  · que los locators de las piezas de caza se llamen como en PartKind.
 'use strict';
@@ -111,12 +111,12 @@ for (const id of process.argv.slice(2)) {
         for (const b of HUMAN) {
             const mine = model.bones.get(b), theirs = npc.get(b);
             if (!mine) say('falta el hueso ' + b);
-            else if (mine.parent !== theirs.parent || mine.pivot.some((v, k) => v !== theirs.pivot[k])) say(`${b} no está como en nen_npc`);
+            else if (mine.parent !== theirs.parent || !need.otra_talla && mine.pivot.some((v, k) => v !== theirs.pivot[k])) say(`${b} no está como en nen_npc`);
         }
     }
     const side = n => n.replace(/(^|_)(right|left)(_|$)/, (_, a, s, z) => a + (s === 'right' ? 'left' : 'right') + z);
     for (const b of model.bones.keys()) {
-        if (side(b) !== b && !model.bones.has(side(b))) say(`${b} no tiene su pareja ${side(b)}`);
+        if (side(b) !== b && !model.bones.has(side(b)) && !((KINDS.sin_pareja || {})[id] || []).includes(b)) say(`${b} no tiene su pareja ${side(b)}`);
         if (/^(arm|leg|wing|ear)_(left|right)$/.test(b) || /[^a-z0-9_]/.test(b)) say(`nombre raro: ${b}`);
     }
     const kinds = [...fs.readFileSync(JAVA + 'hunt/PartKind.java', 'utf8').matchAll(/^ {4}([A-Z_]+)\(/gm)].map(x => 'parte_' + x[1].toLowerCase());

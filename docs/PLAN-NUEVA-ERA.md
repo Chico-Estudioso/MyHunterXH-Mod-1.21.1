@@ -322,13 +322,13 @@ soldado de humo.
 | **E3** | Bestias de Nen: fénix, Kukulkán, kraken, bloop, dragón, grifo, cerbero, hidra, pegaso | 9 | Bestias y *Cuerpo de quimera* |
 | **E4** | Guardianes de Pórpora | 6 | Arco 4 |
 | **E5** | Los 7 jefes de Greed Island | 7 | Arco 3 |
-| **E6** | Mentores y aliados | ~15 | Después |
+| **E6** | Los de la serie sin modelo: Gon, Killua, Kurapika, Leorio, Netero, Biscuit, Silva, Ging, Morel, Shizuku, Kortopi y Pairo | 12 | Sencillos, con su textura de siempre |
 
 **Sobre las 9 bestias (E3).** Se hacen de nuevo; los archivos de julio ya no valen. Orden, por parecido, decidido por el autor el 2026-12-30:
 **pegaso** (la prueba) · grifo y dragón · cerbero · kukulkán, hidra y kraken · fénix y bloop. Las nueve están en `main` (#333 y #344). No se eligen al renacer hasta que el autor las juegue y lo diga.
 
-Después: Calamidades ([lo que hace cada una y de dónde partir](blockbench/CALAMIDADES.md)) · el Primero (con bocetos, lo elige él) · los siete jefes ([cuerpos hechos](blockbench/JEFES.md)) · las seis alfas ([en su caza](blockbench/ALFAS.md)) · el Corazón Carmesí · los Guardianes · las formas de las razas · la máquina de
-la Caldera · las formas de Hatsu que faltan · instructores y aliados.
+Después: Calamidades ([lo que hace cada una y de dónde partir](blockbench/CALAMIDADES.md)) · el Primero (con bocetos, lo elige él) · los siete jefes ([cuerpos hechos](blockbench/JEFES.md)) · las seis alfas ([en su caza](blockbench/ALFAS.md)) · el Corazón Carmesí ([cuerpos hechos](blockbench/CARMESI.md)) · los Guardianes ([cuerpos hechos](blockbench/GENTE.md)) ·
+[la máquina de la Caldera](blockbench/CALDERA.md) (cuerpo hecho) · los doce de la serie ([cuerpos hechos](blockbench/GENTE.md#los-doce-de-la-serie)) · las formas de las razas. Los instructores nuevos, más adelante (autor, 2027-01-01).
 
 ### Qué tiene que traer cada modelo
 

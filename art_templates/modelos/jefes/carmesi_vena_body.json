@@ -1,0 +1,221 @@
+{
+  "ficha": {
+    "titulo": "La Vena, primera teniente",
+    "color": "5CC0FF",
+    "propio": true,
+    "centro": [
+      0,
+      32,
+      0
+    ],
+    "alto": 5.4,
+    "alto_animacion": 5.4,
+    "giro": 30,
+    "jugador": [
+      0,
+      0,
+      1.875
+    ],
+    "al_lado": 48
+  },
+  "quieto": [
+    {
+      "id": "idle",
+      "texto": "idle: salta de un pie a otro, al ritmo del pulso de la máscara",
+      "tiempos": [
+        0,
+        0.3,
+        0.6,
+        0.9,
+        1.2,
+        1.5,
+        1.8,
+        2.1
+      ],
+      "giro": 20
+    },
+    {
+      "id": "walk",
+      "texto": "walk: correr, con los brazos atrás",
+      "tiempos": [
+        0,
+        0.06,
+        0.12,
+        0.18,
+        0.25,
+        0.31,
+        0.37,
+        0.43
+      ],
+      "giro": 60
+    }
+  ],
+  "ataques": [],
+  "gestos": [
+    {
+      "id": "charge",
+      "texto": "charge: su aviso, 25 tics: a sus puestos, listos… y las chispas",
+      "tiempos": [
+        0,
+        0.12,
+        0.22,
+        0.5,
+        0.8,
+        0.95,
+        1.1,
+        1.25
+      ],
+      "giro": 50
+    },
+    {
+      "id": "dash",
+      "texto": "dash: aparece a tu espalda, derrapando",
+      "tiempos": [
+        0,
+        0.08,
+        0.16,
+        0.24,
+        0.3,
+        0.38,
+        0.46,
+        0.6
+      ],
+      "giro": 50
+    },
+    {
+      "id": "attack",
+      "texto": "attack: una patada con la cuchilla; pega en el tic 3",
+      "tiempos": [
+        0,
+        0.04,
+        0.07,
+        0.1,
+        0.14,
+        0.24,
+        0.35,
+        0.48
+      ],
+      "giro": 50
+    },
+    {
+      "id": "cast",
+      "texto": "cast: carga el antebrazo y suelta la descarga, en el tic 10",
+      "tiempos": [
+        0,
+        0.16,
+        0.3,
+        0.43,
+        0.46,
+        0.5,
+        0.68,
+        0.84
+      ],
+      "giro": 50
+    },
+    {
+      "id": "death",
+      "texto": "death: quiere volver a salir, se le cae la máscara, se sienta y se mira la mano",
+      "tiempos": [
+        0.14,
+        0.48,
+        0.72,
+        0.92,
+        1.42,
+        1.76,
+        2.8,
+        4.4
+      ],
+      "giro": -35
+    },
+    {
+      "id": "sit",
+      "texto": "sit: en cuclillas, con un pie que no para",
+      "tiempos": [
+        0,
+        0.4,
+        0.8,
+        1.2,
+        1.6,
+        2,
+        2.4,
+        2.8
+      ],
+      "giro": -25
+    },
+    {
+      "id": "greet",
+      "texto": "greet: dos dedos a la sien",
+      "tiempos": [
+        0,
+        0.1,
+        0.2,
+        0.42,
+        0.47,
+        0.52,
+        0.74,
+        0.95
+      ],
+      "giro": -25
+    },
+    {
+      "id": "talk_right",
+      "texto": "talk_right: la sangre, dando la vuelta",
+      "tiempos": [
+        0,
+        0.3,
+        0.5,
+        0.7,
+        0.9,
+        1.1,
+        1.24,
+        1.45
+      ],
+      "giro": -25
+    },
+    {
+      "id": "talk_left",
+      "texto": "talk_left: que se hace tarde",
+      "tiempos": [
+        0,
+        0.3,
+        0.42,
+        0.54,
+        0.66,
+        0.9,
+        1.15,
+        1.4
+      ],
+      "giro": -25
+    },
+    {
+      "id": "talk_both",
+      "texto": "talk_both",
+      "tiempos": [
+        0,
+        0.12,
+        0.22,
+        0.6,
+        0.78,
+        1.05,
+        1.25,
+        1.4
+      ],
+      "giro": -25
+    },
+    {
+      "id": "stagger",
+      "texto": "stagger: aturdida",
+      "tiempos": [
+        0,
+        0.15,
+        0.3,
+        0.6,
+        1,
+        1.5,
+        2,
+        2.5
+      ],
+      "giro": -25
+    }
+  ]
+}
