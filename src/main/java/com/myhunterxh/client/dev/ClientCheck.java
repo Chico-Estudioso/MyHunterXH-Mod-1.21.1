@@ -187,6 +187,7 @@ import com.myhunterxh.client.screen.ShopScreen;
 import com.myhunterxh.client.screen.ShuSelectScreen;
 import com.myhunterxh.client.screen.StoryChoiceScreen;
 import com.myhunterxh.client.screen.TrainingScreen;
+import com.myhunterxh.client.screen.TrickScreen;
 import com.myhunterxh.client.screen.UmbrellaTreeScreen;
 import com.myhunterxh.client.screen.ZeroScreen;
 import com.myhunterxh.common.registry.ModEntities;
@@ -199,6 +200,7 @@ import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.exam.QuestionBank;
 import com.myhunterxh.hatsu.CastFocus;
 import com.myhunterxh.hatsu.HatsuCastMode;
+import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.clash.Clashes;
@@ -242,6 +244,16 @@ import com.myhunterxh.robe.Sticker;
 import com.myhunterxh.client.screen.RobeScreen;
 import com.myhunterxh.hatsu.element.Elements;
 import com.myhunterxh.hatsu.element.Reaction;
+import com.myhunterxh.hatsu.trick.BloodRite;
+import com.myhunterxh.hatsu.trick.Heart;
+import com.myhunterxh.hatsu.trick.Hearts;
+import com.myhunterxh.hatsu.trick.Ink;
+import com.myhunterxh.hatsu.trick.Mirages;
+import com.myhunterxh.hatsu.trick.Paper;
+import com.myhunterxh.hatsu.trick.Pick;
+import com.myhunterxh.hatsu.trick.Sketch;
+import com.myhunterxh.hatsu.trick.TrickState;
+import com.myhunterxh.hatsu.trick.Tricks;
 import com.myhunterxh.network.CastPosePacket;
 import com.myhunterxh.network.ClanActionPacket;
 import com.myhunterxh.network.ChargedHatsuPacket;
@@ -259,6 +271,7 @@ import com.myhunterxh.client.screen.TaleVisionScreen;
 import com.myhunterxh.nen.system.RivalSheets;
 import com.myhunterxh.network.OpenIslandMapPacket;
 import com.myhunterxh.network.OpenStoryChoicePacket;
+import com.myhunterxh.network.OpenTrickPacket;
 import com.myhunterxh.network.PrestigeActionPacket;
 import com.myhunterxh.network.PreyMarkPacket;
 import com.myhunterxh.network.PrestigeSyncPacket;
@@ -958,6 +971,7 @@ public final class ClientCheck {
         }
         look(mc, mend, home, "bloque-", "nen_insight", 14, gold, goldTo, Shot.of("sube", 0.6), Shot.of("sol", 1.36));
         look(mc, mend, home, "bloque-", "spiritual_message", 14, sent, sentTo, Shot.of("taladra", 0.3), Shot.of("vuelve", 0.66));
+        tricked(mc, mend, home);
         then(4, () -> server(p -> p.serverLevel().setDayTime(18_000)));
         look(mc, mend, home, "noche-", "puppeteer_dance", 4.6, strings, stringsTo, Shot.of("tiron", 1.0));
         look(mc, mend, home, "noche-", "nen_insight", 5, gold, goldTo, Shot.of("sol", 1.36));
@@ -974,6 +988,96 @@ public final class ClientCheck {
         });
         then(30, () -> PacketDistributor.sendToServer(new ActivateHatsuPacket("scale_powder")));
         then(5, () -> photo(mc, "hatsu-scale-powder-sin-3d"));
+    }
+
+    /** Un gato, para Tinta viva: cada número es una tinta. */
+    private static final String CAT = "................" + "..1.........1..." + ".151.......151.." + ".1551.....1551.." + ".1555111115551.." + ".1555555555551.." + "155555555555551." + "155335555533551." + "155315555513551."
+            + "155555545555551." + ".1555541455551.." + ".1555554555551.." + "..15555555551..1" + "..15585558551.18" + "..1558555855111." + "...111...111....";
+
+    private static byte[] cat() {
+        byte[] out = new byte[Sketch.SIZE];
+        for (int i = 0; i < CAT.length(); i++) out[i] = (byte) (CAT.charAt(i) == '.' ? 0 : CAT.charAt(i) - '0');
+        return out;
+    }
+
+    private static void choose(Consumer<TrickState> what) { server(p -> what.accept(NenCapabilityProvider.get(p).tricks())); }
+
+    /** Los que engañan, invocan o piden un precio. Sin dibujo todavía: salen con cuerpos prestados y partículas. */
+    private static void tricked(Minecraft mc, Runnable mend, Vec3[] home) {
+        Runnable tidy = () -> {
+            server(Tricks::stop);
+            mend.run();
+        };
+        double[] run = {-7.0, 3.0, 1.4}, runTo = {0, 0.9, 4.0}, band = {-7.2, 3.6, 6.0}, bandTo = {0, 1.0, 1.6};
+        for (String how : new String[] {"", "ojos-"}) {
+            then(1, () -> choose(s -> s.draw(Pick.Drawn.TIGER)));
+            look(mc, tidy, home, how, "living_ink", 8, run, runTo, Shot.of("sale", 0.15), Shot.of("corre", 0.6), Shot.of("zarpazo", 1.3));
+            look(mc, tidy, home, how, "paper_folding", 9, run, runTo, Shot.of("vuela", 0.45), Shot.of("estalla", 1.0));
+            look(mc, tidy, home, how, "mirages", 6, new double[] {-8.0, 5.0, 2.0}, new double[] {0, 0.5, 5.4}, Shot.of("hueco", 0.3));
+            look(mc, tidy, home, how, "three_beast_flute", 6, band, bandTo, Shot.of("salen", 0.4), Shot.again("la-primera", 0.8), Shot.again("muerde", 1.7));
+        }
+        then(1, () -> choose(s -> {
+            s.draw(Pick.Drawn.SKETCH);
+            s.setSketch(cat());
+            s.fold(Pick.Figure.FROG, Pick.Use.VENOM);
+            s.setMirage(Pick.Mirage.TWINS);
+        }));
+        look(mc, tidy, home, "dibujo-", "living_ink", 5, run, runTo, Shot.of("sale", 0.3), Shot.of("pelea", 1.6));
+        look(mc, tidy, home, "rana-", "paper_folding", 7, run, runTo, Shot.of("salta", 0.4), Shot.of("veneno", 1.8));
+        look(mc, tidy, home, "iguales-", "mirages", 8, band, bandTo, Shot.of("salen", 0.3));
+        // El pájaro, desde su espalda: poco rato, que se va lejos.
+        then(4, () -> {
+            tidy.run();
+            refill(Ink.ID);
+            choose(s -> s.draw(Pick.Drawn.BIRD));
+            inside(mc);
+        });
+        then(10, () -> PacketDistributor.sendToServer(new ActivateHatsuPacket(Ink.ID)));
+        then(14, () -> photo(mc, "hatsu-living-ink-pajaro"));
+        // Un lobo delante, y mirándolo: en la gente del mod no se entra.
+        look(mc, () -> {
+            tidy.run();
+            server(p -> {
+                Wolf w = EntityType.WOLF.create(p.serverLevel());
+                w.moveTo(p.getX(), p.getY(), p.getZ() + 3.4, 180, 0);
+                w.setNoAi(true);
+                p.serverLevel().addFreshEntity(w);
+                p.connection.teleport(home[0].x, home[0].y, home[0].z, 0, 17);
+            });
+        }, home, "", "two_in_one", 14, new double[] {-3.6, 1.8, 5.8}, new double[] {0, 0.6, 3.4}, Shot.of("dentro", 0.5));
+        then(1, () -> inside(mc));
+        then(8, () -> photo(mc, "hatsu-two-in-one-ojos-dentro"));
+        look(mc, () -> {
+            tidy.run();
+            server(p -> {
+                Mob e = lit(p, ModWorldNpcs.CAZADOR_RENEGADO.get(), 2.2, 4.6, NenTechnique.ZETSU);
+                e.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
+                e.setHealth(1000);
+                p.setGameMode(GameType.SURVIVAL); // en creativo no duele, y no hay ritual
+                BloodRite.sample(p, e);
+            });
+        }, home, "", "blood_rite", 14, new double[] {-5.4, 4.6, -1.6}, new double[] {0.6, 0.6, 1.8}, Shot.of("circulo", 0.4), Shot.again("corte", 0.1));
+        then(1, () -> server(p -> p.setGameMode(GameType.CREATIVE)));
+        then(1, () -> choose(s -> {
+            s.hearts().clear();
+            s.addHeart(new Heart("entity.myhunterxh.cazador_renegado", "nen_ball"));
+        }));
+        look(mc, tidy, home, "", "five_hearts", 7, run, runTo, Shot.of("sale", 0.3));
+        then(4, tidy);
+    }
+
+    /** Lo que enseña la pantalla de elegir: el gato dibujado y tres corazones, uno de ellos sin Hatsu. */
+    private static CompoundTag chosen() {
+        TrickState s = new TrickState();
+        s.draw(Pick.Drawn.SKETCH);
+        s.setSketch(cat());
+        s.fold(Pick.Figure.CRANE, Pick.Use.LISTEN);
+        s.addHeart(new Heart("entity.myhunterxh.hisoka", "texture_surprise"));
+        s.addHeart(new Heart("entity.myhunterxh.cazador_renegado", "aura_sense"));
+        s.addHeart(new Heart("entity.myhunterxh.carmesi_purpura", ""));
+        CompoundTag tag = s.save();
+        tag.merge(s.saveHearts());
+        return tag;
     }
 
     /** El sexto lote: los de nacimiento. Cada uno con el cuerpo de su raza, que sin él no salen, y con el aura del color con que se enseñaron. */
@@ -1094,6 +1198,8 @@ public final class ClientCheck {
         HatsuCastMode mode = tech.castMode();
         // Los que se mueven con quien los lanza, y los que van detrás de cada proyectil, no se pueden parar.
         boolean held = mode == HatsuCastMode.CHANNELED, live = held || Set.of("bungee_gum", "nen_volley", "brazo_cable", "mollogones").contains(id) || how.equals("tres-");
+        // Los que esperan su dibujo solo llevan partículas: no hay nada que parar, y las fotos van en tiempo real.
+        boolean drawn = HatsuLook.has(id);
         String name = "hatsu-" + id.replace('_', '-') + "-" + how;
         boolean block = how.equals("bloque-") || id.equals("gallery_fake"); // no van a por nadie, sino a por un bloque
         then(4, () -> {
@@ -1150,14 +1256,14 @@ public final class ClientCheck {
             if (block) server(p -> p.setXRot(18));
         });
         then(4, () -> {
-            if (!live && mode != HatsuCastMode.CHARGE) HatsuRenderer.still(shots[0].at);
+            if (drawn && !live && mode != HatsuCastMode.CHARGE) HatsuRenderer.still(shots[0].at);
             PacketDistributor.sendToServer(mode == HatsuCastMode.CHARGE ? new StartChargePacket(id) : mode == HatsuCastMode.INSTANT ? new ActivateHatsuPacket(id) : new StartCastPacket(id));
         });
         if (mode == HatsuCastMode.CHARGE) {
             if (how.isEmpty() && !id.equals("copy_object")) then(1, () -> watch(mc, home[0], new double[] {-4.4, 2.2, 4.8}, new double[] {0, 2.5, 0.2}));
             then(18, () -> photo(mc, name + "carga"));
             then(32, () -> { photo(mc, name + "llena"); if (how.isEmpty()) watch(mc, home[0], eye, to); });
-            then(2, () -> loose(id, live ? Double.NaN : shots[0].at));
+            then(2, () -> loose(id, live || !drawn ? Double.NaN : shots[0].at));
         } else if (mode == HatsuCastMode.CAST_TIME) {
             then(tech.castTimeTicks() - 3, () -> photo(mc, name + "carga"));
             then(3, () -> { });
@@ -1167,7 +1273,7 @@ public final class ClientCheck {
         for (int i = 0; i < shots.length; i++) {
             Shot now = shots[i], next = i + 1 < shots.length ? shots[i + 1] : null, last = i == 0 ? null : shots[i - 1];
             // Lo que vuela tiene que haber llegado; lo que abre el suelo, que no lo haya abierto aún.
-            int wait = live ? (int) Math.round((now.at - (last == null ? 0 : last.at)) * 20) : last == null ? Looks.of(id).flies() > 0 ? 18 : 7 : now.again && !last.again ? id.equals("aura_sense") || id.equals("control_sangre") ? 16 : 8 : 5;
+            int wait = !drawn ? Math.max(1, (int) Math.round((now.at - (last == null || now.again && !last.again ? 0 : last.at)) * 20)) : live ? (int) Math.round((now.at - (last == null ? 0 : last.at)) * 20) : last == null ? Looks.of(id).flies() > 0 ? 18 : 7 : now.again && !last.again ? id.equals("aura_sense") || id.equals("control_sangre") ? 16 : 8 : 5;
             boolean shot = now.name.equals("devuelve");
             if (shot) then(wait - 3, () -> server(p -> { // una flecha, para que haya algo que devolver
                 for (WorldNpcEntity e : p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(12))) {
@@ -1179,9 +1285,9 @@ public final class ClientCheck {
             }));
             then(shot ? 3 : wait, () -> {
                 photo(mc, name + now.name);
-                if (HatsuRenderer.loosed() == 0 && (held || !live || last == null)) error("No se dibuja " + id + " (" + name + now.name + ")");
+                if (drawn && HatsuRenderer.loosed() == 0 && (held || !live || last == null)) error("No se dibuja " + id + " (" + name + now.name + ")");
                 if (live) return;
-                HatsuRenderer.still(next == null ? Double.NaN : next.at);
+                if (drawn) HatsuRenderer.still(next == null ? Double.NaN : next.at);
                 if (next != null && next.again && !now.again && how.equals("latigo-")) server(p -> p.setShiftKeyDown(true));
                 if (next != null && next.again && !now.again) PacketDistributor.sendToServer(new ActivateHatsuPacket(id));
             });
@@ -1642,6 +1748,8 @@ public final class ClientCheck {
         screen(mc, "tienda-tematica", () -> new ShopScreen("tematico").at(ModItems.ESSENCE_STATUE_EMITTER_MASTER.get()));
         screen(mc, "tienda-cartas", () -> new ShopScreen("naipe"));
         screen(mc, "mau", MauSelectScreen::new);
+        for (String trick : List.of(Ink.ID, Paper.ID, Mirages.ID, Hearts.ID)) screen(mc, "elegir-" + trick.replace('_', '-'), () -> new TrickScreen(new OpenTrickPacket(trick, chosen())));
+        screen(mc, "elegir-sin-corazones", () -> new TrickScreen(new OpenTrickPacket(Hearts.ID, new CompoundTag())));
         screen(mc, "shu", ShuSelectScreen::new);
         screen(mc, "alquimia", AlchemyTableScreen::new);
         then(1, () -> server(p -> {

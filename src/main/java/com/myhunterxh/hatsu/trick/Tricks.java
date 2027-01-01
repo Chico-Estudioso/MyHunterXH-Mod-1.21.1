@@ -1,6 +1,7 @@
 package com.myhunterxh.hatsu.trick;
 
 import com.myhunterxh.common.registry.ModSounds;
+import com.myhunterxh.entity.ConjuredEntity;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -108,6 +109,7 @@ public final class Tricks {
     /** Recoge todo lo que tenga en marcha: lo suyo se va y lo que no era suyo vuelve. */
     public static void stop(ServerPlayer p) {
         Ongoing.endAll(p);
+        ConjuredEntity.of(p).forEach(ConjuredEntity::vanish);
         Paper.recall(p);
         Mirages.forget(p);
     }
