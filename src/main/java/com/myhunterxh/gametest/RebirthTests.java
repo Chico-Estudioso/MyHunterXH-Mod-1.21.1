@@ -223,6 +223,7 @@ public final class RebirthTests {
             cap.getAbilityUsage().put(MASTER, 40);
             NenCapability after = new NenCapability();
             after.deserializeNBT(registries, Rebirth.reborn(cap.serializeNBT(registries), slot, 0.5, registries));
+            NenProgression.recalculate(after); // como al renacer en el juego
             cap = after;
         }
         return cap;

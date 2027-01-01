@@ -195,6 +195,7 @@ public final class StrikeTests {
             s.check(Embers.heat(s.p) == 1, "Un puñetazo no calienta");
         }).on(25 + cool, () -> {
             s.check(Embers.heat(s.p) == 0, "No se enfrían");
+            foe.hurt(s.level.damageSources().onFire(), 1.0F); // le acaba de quemar la llama: el puñetazo cuenta igual
             s.swing(foe);
             s.check(Embers.heat(s.p) == 1, "Después de enfriarse ya no calientan");
             s.level.setBlockAndUpdate(s.at, Blocks.WATER.defaultBlockState());

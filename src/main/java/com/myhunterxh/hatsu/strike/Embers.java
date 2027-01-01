@@ -49,6 +49,7 @@ public final class Embers implements MauEffects.Active {
     private final ServerLevel level;
     private final float step;
     private int age, cold, heat;
+    private int struck = -1, struckAt; // a quién le dio el último que calentó, y cuándo
 
     private Embers(ServerPlayer p, float step) {
         this.p = p;
@@ -92,17 +93,26 @@ public final class Embers implements MauEffects.Active {
     /** Lo que suma este golpe, si es un puñetazo de verdad y cargado. Cuenta como parte del golpe: lo multiplica lo mismo que a él, menos el Ko, que ya va aparte. */
     static float burn(LivingEntity target, DamageSource source) {
         Embers e = of(source.getEntity());
-        // Recién golpeado, el de ahora no le haría nada: tampoco calienta.
-        if (e == null || target.invulnerableTime > 10 || !AttributeBonuses.isMelee(e.p, target, source) || !AttributeBonuses.isCharged(e.p)) return 0;
-        e.cold = 0;
-        e.heat = Math.min(NenConfig.COMMON.strikeEmberMost.get(), e.heat + 1);
-        return e.step * e.heat;
+        return e == null || !AttributeBonuses.isMelee(e.p, target, source) || !AttributeBonuses.isCharged(e.p) ? 0 : e.step * e.heatOn(target);
     }
 
-    /** Ha dado: prende. */
+    /** El calor con el que le da: un escalón más, salvo que se le acabe de dar. Lo que mira es el puñetazo de antes, y no si le ha hecho daño otra cosa: arder no cuenta. */
+    private int heatOn(LivingEntity target) {
+        boolean again = struck == target.getId() && age - struckAt < target.invulnerableDuration / 2;
+        return Math.min(NenConfig.COMMON.strikeEmberMost.get(), again ? heat : heat + 1);
+    }
+
+    /** Ha dado: se calientan y prende. El que no llega a hacerle nada no cuenta. */
     static void landed(LivingEntity target, DamageSource source) {
         Embers e = of(source.getEntity());
         if (e == null || !AttributeBonuses.isMelee(e.p, target, source) || !AttributeBonuses.isCharged(e.p)) return;
+        int now = e.heatOn(target);
+        if (now > e.heat || e.struck != target.getId()) {
+            e.struck = target.getId();
+            e.struckAt = e.age;
+        }
+        e.cold = 0;
+        e.heat = now;
         Elements.touch(e.p, target, Element.FUEGO);
         HatsuLook.blow(e.p, "ember_fists").on(target).lasts(NenConfig.COMMON.strikeEmberTicks.get() - e.age).mode(e.heat).again().send();
         HatsuLook.sparks("ember_fists", () -> {
