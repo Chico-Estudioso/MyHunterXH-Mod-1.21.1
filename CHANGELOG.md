@@ -27,6 +27,13 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.140.0] — 2027-01-01 — La ficha de cada Hatsu (#PRFICHA)
+
+Por dentro: jugando no cambia nada.
+
+- **Una línea por Hatsu** en `hatsu/HatsuSheets`: quién lo enseña, su gesto, su elemento, la herida que deja, con qué choca, si solo te toca a ti y si ya tiene su dibujo. Antes eran siete listas en siete archivos, y de dos de ellas nadie avisaba si te las dejabas. Las listas salen ahora de la ficha.
+- `que-falta.py` y `ficha.py` leen la ficha. Dicen de los 74 Hatsus lo mismo que decían antes.
+
 ## [0.139.0] — 2027-01-01 — Delante del trono (#PRFLOR)
 
 - **Quien te hace renacer la primera vez es Kolumflower,** una flor más alta que una casa, delante del trono del Palacio. Se pelea de verdad y no se le puede ganar. A la tercera te coge.

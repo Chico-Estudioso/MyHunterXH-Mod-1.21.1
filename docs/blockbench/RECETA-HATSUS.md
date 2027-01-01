@@ -191,7 +191,7 @@ Cuando el autor diga que sí a uno:
 1. En `hatsus.json`, `"estado": "juego"`, y `python dibujar.py iguales guardar`. Desde ahí, si una pieza común cambia, avisa.
 2. Otra vez `Taller.save('<id>')`: ahora el modelo ya va a `geo/hatsu/` y `textures/hatsu/`. Antes de aprobarlo se queda en `build/`.
 3. **Si dos Hatsus llevan el mismo modelo**, cada uno lo dice en `hatsus.json` con `"modelo"` (los dos del chicle usan `bungee`).
-4. **Su línea en dos listas:** `Looks` dice quién lo dibuja y `hatsu/HatsuLook.READY`, que el servidor avise. Si no dicen lo mismo, la CI falla (`hatsuLooksMatch`).
+4. **Su línea en `Looks`**, que dice quién lo dibuja, y **quitar `.undrawn()` de su ficha** en `hatsu/HatsuSheets`, para que el servidor avise. Si no dicen lo mismo, la CI falla (`hatsuLooksMatch`).
 5. **La carga llega sola** con la postura. **El golpe se avisa** desde la técnica con `HatsuLook.blow(p, id)…send()`: [cómo](#lo-que-avisa-el-servidor). Las chispas de antes se meten en `HatsuLook.before(…)`: solo las ve quien tiene `visuals_3d` apagado.
    **Un proyectil viejo no es solo dibujo**, aunque su daño sea cero: al tocar frena, quema o moja. No se quita: se lanza con `.drawnAmong(id())`, que no se ve. Al acabar, comparar las líneas `HATSU` de la CI con las de `main`, también «al lado».
 6. **Lo lanzado con In sigue escondido** (`nen/in/Unseen`): esos dos avisos ya lo miran. Uno nuevo tiene que mirarlo también.
@@ -250,7 +250,7 @@ Y lo que le llega en `Cast`: `struck` y `others`, a quién ha dado; `landed`, cu
 
 **Lo que se copia es lo de verdad.** `s.item(dónde, tinte)` dibuja lo que quien lanza lleva en la mano, plano y sin el brillo de lo encantado; `s.icon()` da sus dieciséis por dieciséis puntos; y `Bit.COPY` es el bloque al que se avisó con `.at(…)`.
 
-**El segundo toque puede tener otro gesto:** se dice en `CastFocus.again`. Las esporas se saltan desde el suelo y se tiran con la mano. Si también dura, `.again()` lleva su `.lasts(…)`.
+**El segundo toque puede tener otro gesto:** se dice con `.again(…)` en su ficha, `hatsu/HatsuSheets`. Las esporas se saltan desde el suelo y se tiran con la mano. Si también dura, `.again()` lleva su `.lasts(…)`.
 
 **Lo que pega solo muchas veces** (los Mollogones) manda un `.again()` por golpe, con su `.mode(brazo)` y lo que le queda en `.lasts(…)`. No vuelve a empezar: el dibujo se busca solo el golpe que toca.
 

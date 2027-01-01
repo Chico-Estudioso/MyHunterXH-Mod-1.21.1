@@ -1,6 +1,7 @@
 package com.myhunterxh.hatsu.clash;
 
 import com.myhunterxh.hatsu.HatsuCastMode;
+import com.myhunterxh.hatsu.HatsuSheets;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.custom.Counterpart;
 import com.myhunterxh.hatsu.custom.CustomEffect;
@@ -9,23 +10,15 @@ import com.myhunterxh.hatsu.custom.CustomHatsuTechnique;
 
 import java.util.Collections;
 import java.util.EnumSet;
-import java.util.Map;
 import java.util.Set;
+import java.util.TreeSet;
+import java.util.stream.Collectors;
 
 /**
- * Qué Hatsus chocan y a cuántos bloques. Todos los que se cargan o se conjuran están aquí, en una lista o en la otra: si falta alguno, la CI
- * falla. La distancia es algo menos de lo que alcanzan a media carga: al ganar tienen que dar.
+ * Qué Hatsus chocan y a cuántos bloques. Los del mod lo dicen en su ficha, {@link HatsuSheets}: todos los que se cargan o se conjuran tienen que
+ * decidirlo, o la CI falla. Los del Creador, aquí.
  */
 public final class Clashing {
-
-    private static final Map<String, Double> REACH = Map.ofEntries(
-            Map.entry("jajanken_rock", 6.0), Map.entry("aura_ward", 6.0), Map.entry("aura_burst", 5.0), Map.entry("aura_radiation", 6.5),
-            Map.entry("big_bang_impact", 10.0), Map.entry("skin_fortification", 10.0), Map.entry("rose_bomb", 14.0), Map.entry("canon_nucleo", 14.0), Map.entry("nen_volley", 16.0),
-            Map.entry("nen_whisper", 20.0), Map.entry("nen_punch_ranged", 24.0), Map.entry("nen_ball", 24.0), Map.entry("blood_lance", 24.0),
-            Map.entry("double_orb", 24.0), Map.entry("ripper_cyclotron", 24.0));
-
-    /** Curan, mejoran, invocan o dejan una zona: no hay con qué chocar. */
-    private static final Set<String> NEVER = Set.of("speed_burst", "cookie_heal", "muscle_reinforce", "flame_field", "doctor_blythe", "gallery_fake", "copy_object");
 
     /** Los efectos del Creador que van de frente contra alguien. */
     private static final Set<CustomEffect> AHEAD = Collections.unmodifiableSet(EnumSet.of(CustomEffect.PROJECTILE, CustomEffect.BEAM, CustomEffect.IMPACT, CustomEffect.CHAIN));
@@ -34,7 +27,7 @@ public final class Clashing {
 
     /** A cuántos bloques choca, o 0 si no choca. */
     public static double reach(HatsuTechnique tech) {
-        return tech instanceof CustomHatsuTechnique own ? reach(own.data()) : REACH.getOrDefault(tech.id(), 0.0);
+        return tech instanceof CustomHatsuTechnique own ? reach(own.data()) : HatsuSheets.get(tech.id()) instanceof HatsuSheets.Sheet sheet ? sheet.reach() : 0.0;
     }
 
     private static double reach(CustomHatsuData data) {
@@ -46,7 +39,9 @@ public final class Clashing {
     }
 
     /** ¿Se ha pensado ya si choca? */
-    public static boolean isDecided(HatsuTechnique tech) { return REACH.containsKey(tech.id()) != NEVER.contains(tech.id()); }
+    public static boolean isDecided(HatsuTechnique tech) { return HatsuSheets.get(tech.id()) instanceof HatsuSheets.Sheet sheet && sheet.isClashDecided(); }
 
-    public static Set<String> clashing() { return REACH.keySet(); }
+    public static Set<String> clashing() {
+        return HatsuSheets.all().stream().filter(s -> s.reach() > 0).map(s -> s.id).collect(Collectors.toCollection(TreeSet::new));
+    }
 }

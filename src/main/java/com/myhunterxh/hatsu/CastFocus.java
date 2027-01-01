@@ -9,7 +9,7 @@ import java.util.Map;
 
 /**
  * Dónde concentra la energía cada técnica: decide la postura del cuerpo y el punto en el que se junta el aura.
- * Una técnica nueva que no esté en la tabla usa el punto propio de su tipo de Nen.
+ * El de cada Hatsu está en su ficha, {@link HatsuSheets}; el de cada Mau, aquí.
  */
 public enum CastFocus {
     /** El puño, atrás en la cadera. Sale en un directo. */
@@ -56,25 +56,9 @@ public enum CastFocus {
     /** Cuándo empieza la palma a recorrer el arma, en ticks. Acaba en {@code EDGE.peak}. */
     public static final float EDGE_FROM = 2.4F;
 
-    private static final Map<String, CastFocus> BY_TECHNIQUE = new HashMap<>();
     private static final Map<String, CastFocus> BY_MAU = new HashMap<>();
 
     static {
-        put(ROCK, "jajanken_rock");
-        put(SLAM, "big_bang_impact");
-        put(FIST, "nen_punch_ranged", "ripper_cyclotron", "skin_fortification", "aura_ward", "nen_whisper");
-        put(PALMS, "nen_ball", "nen_wave", "double_orb", "nen_barrier");
-        put(PALM, "lightning_palm", "chain_lightning", "texture_surprise", "bungee_pull",
-                "nen_shield", "scale_powder");
-        put(FINGER, "nen_volley", "jajanken_scissors", "puppeteer_dance", "devils_gallery");
-        put(SKY, "aura_burst", "star_rain", "gravity_well", "terpsichora");
-        put(BODY, "muscle_reinforce", "speed_burst", "electric_dash",
-                "blink_step", "nen_roar", "aura_radiation", "smoke_clone");
-        put(CLASP, "medical_nen", "nen_regen_boost", "cookie_heal", "nen_absorption", "rhythm_echo", "deme_chan",
-                "gallery_fake", "copy_object", "fake_double", "doctor_blythe", "deep_purple");
-        put(MIND, "nen_vision", "aura_sense", "nen_insight", "nen_copy", "aura_reading",
-                "spiritual_message");
-        put(GROUND, "nen_chain", "frost_nova", "flame_field", "spore_cloud", "smoky_jail");
         mau(LEAP, "enhancer", "enhancer_quimera");
         mau(BODY, "enhancer_furia", "aura_nova");
         mau(FIST, "enhancer_puno_certero");
@@ -89,21 +73,6 @@ public enum CastFocus {
         mau(STRINGS, "manipulator", "manipulator_quimera");
         mau(CLASP, "specialist", "specialist_quimera");
         mau(MIND, "specialist_campo");
-        put(THROW, "dowsing_chain", "bungee_gum", "blood_lance", "rose_bomb", "judgment_chain", "needle_curse", "hypnotic_needle",
-                "pin_needle");
-        // Los de nacimiento
-        put(PALM, "rayo_vital", "brazo_cable");
-        put(STRINGS, "control_sangre");
-        put(RAISE, "marea");
-        put(HOWL, "aullido");
-        put(GUARD, "mollogones");
-        // Los de la aldea
-        put(GUARD, "bandada");
-        put(BODY, "niebla_roja");
-        put(CLASP, "canon_nucleo");
-        put(GROUND, "burbuja");
-        put(DRAW, "desgarro");
-        put(PALM, "dentellada");
     }
 
     /** Nombre de sus animaciones en {@code player_animations/}: {@code <id>.charge}, {@code .release} y {@code .channel}. */
@@ -123,11 +92,7 @@ public enum CastFocus {
     public boolean isQuick() { return peak > 0; }
 
     /** El segundo toque, si no se hace como el primero: las esporas se saltan desde el suelo y se tiran con la mano; la sangre se llama con las dos y se lanza con una. */
-    public static CastFocus again(HatsuTechnique tech) { return tech.id().equals("spore_cloud") || tech.id().equals("control_sangre") ? THROW : of(tech); }
-
-    private static void put(CastFocus focus, String... techniques) {
-        for (String t : techniques) BY_TECHNIQUE.put(t, focus);
-    }
+    public static CastFocus again(HatsuTechnique tech) { return HatsuSheets.get(tech.id()) instanceof HatsuSheets.Sheet sheet ? sheet.gestureAgain() : of(tech); }
 
     private static void mau(CastFocus focus, String... ids) {
         for (String id : ids) BY_MAU.put(id, focus);
@@ -139,13 +104,13 @@ public enum CastFocus {
     public static boolean isMauMapped(String mau) { return BY_MAU.containsKey(mau); }
 
     /** True si la técnica tiene su punto elegido a mano. */
-    public static boolean isMapped(String techniqueId) { return BY_TECHNIQUE.containsKey(techniqueId); }
+    public static boolean isMapped(String techniqueId) { return HatsuSheets.get(techniqueId) != null; }
 
     public static CastFocus of(HatsuTechnique tech) {
         if (tech instanceof CustomHatsuTechnique custom && !custom.data().effects().isEmpty()) {
             return of(custom.data().effects().get(0));
         }
-        return BY_TECHNIQUE.getOrDefault(tech.id(), of(tech.type()));
+        return HatsuSheets.get(tech.id()) instanceof HatsuSheets.Sheet sheet ? sheet.gesture() : of(tech.type());
     }
 
     /** El punto natural de cada tipo, para lo que no tenga uno propio. */

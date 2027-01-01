@@ -25,6 +25,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 /**
  * Los Hatsus que ya tienen su propio aspecto. Lo dibuja cada cliente ({@code client/render/hatsu/HatsuRenderer}): el servidor solo le cuenta cuándo se carga y se suelta, que va
@@ -35,13 +36,6 @@ public final class HatsuLook {
 
     private HatsuLook() {}
 
-    private static final Set<String> READY = Set.of("jajanken_rock", "jajanken_scissors", "aura_burst", "big_bang_impact", "lightning_palm", "rhythm_echo",
-            "judgment_chain", "nen_chain", "dowsing_chain", "bungee_gum", "bungee_pull", "deme_chan", "deep_purple", "smoke_clone", "fake_double", "nen_barrier", "nen_shield", "aura_sense",
-            "gravity_well", "doctor_blythe", "terpsichora", "smoky_jail",
-            "nen_ball", "nen_punch_ranged", "nen_volley", "star_rain", "rose_bomb", "blood_lance", "ripper_cyclotron", "double_orb", "nen_wave", "aura_radiation", "flame_field", "nen_absorption", "medical_nen", "devils_gallery",
-            "skin_fortification", "nen_roar", "aura_ward", "chain_lightning", "frost_nova", "muscle_reinforce", "cookie_heal", "nen_regen_boost", "electric_dash", "speed_burst", "blink_step",
-            "pin_needle", "needle_curse", "hypnotic_needle", "puppeteer_dance", "spiritual_message", "spore_cloud", "scale_powder", "texture_surprise", "nen_insight", "nen_vision", "nen_whisper", "nen_copy", "aura_reading", "gallery_fake", "copy_object",
-            "rayo_vital", "control_sangre", "brazo_cable", "marea", "aullido", "mollogones");
     /** A más distancia que esta no se dibuja. */
     public static final double FAR = 96;
 
@@ -49,8 +43,8 @@ public final class HatsuLook {
     private static final Set<UUID> PLAIN = new HashSet<>();
     private static boolean onlyPlain;
 
-    public static boolean has(String technique) { return READY.contains(technique); }
-    public static Set<String> all() { return READY; }
+    public static boolean has(String technique) { return HatsuSheets.get(technique) instanceof HatsuSheets.Sheet sheet && sheet.isDrawn(); }
+    public static Set<String> all() { return HatsuSheets.all().stream().filter(HatsuSheets.Sheet::isDrawn).map(s -> s.id).collect(Collectors.toSet()); }
 
     // ── Lo de antes ───────────────────────────────────────────────────────────
 

@@ -74,7 +74,7 @@ De un solo golpe ganan el Ko y los Hatsus: a nivel 60, el Ko a puño quita 262 y
 
 ## 3. Módulos
 
-Añadir un Hatsu toca hoy **diecisiete sitios**, y lo mismo se apunta en siete u ocho listas. Un uso de Shu son cuatro o cinco, y un gesto, siete. Cuatro olvidos no los caza ninguna prueba: el elemento, la herida, quién lo enseña y los textos.
+✅ **Hecho en BG-0** (`hatsu/HatsuSheets`). Así estaba: añadir un Hatsu tocaba **diecisiete sitios**, y lo mismo se apunta en siete u ocho listas. Un uso de Shu son cuatro o cinco, y un gesto, siete. Cuatro olvidos no los caza ninguna prueba: el elemento, la herida, quién lo enseña y los textos.
 
 | Paso | Qué es |
 |---|---|

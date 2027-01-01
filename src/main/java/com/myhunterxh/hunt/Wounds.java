@@ -1,6 +1,7 @@
 package com.myhunterxh.hunt;
 
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.hatsu.HatsuSheets;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.items.HuntWeaponItem;
 import net.minecraft.nbt.CompoundTag;
@@ -13,27 +14,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MaceItem;
 import net.minecraft.world.item.TridentItem;
 
-import java.util.Map;
 import java.util.UUID;
 
 /** Con qué se le va quitando la vida a una presa. Se apunta en la propia criatura mientras dura la pelea. */
 public final class Wounds {
 
     private static final String KEY = "HuntWounds";
-
-    /** Hatsus que no hieren solo con aura. */
-    private static final Map<String, Wound> TECHNIQUES = Map.ofEntries(
-            Map.entry("jajanken_rock", Wound.BLUNT), Map.entry("big_bang_impact", Wound.BLUNT), Map.entry("nen_punch_ranged", Wound.BLUNT),
-            Map.entry("nen_roar", Wound.BLUNT), Map.entry("deme_chan", Wound.BLUNT), Map.entry("bungee_gum", Wound.BLUNT),
-            Map.entry("bungee_pull", Wound.BLUNT), Map.entry("gravity_well", Wound.BLUNT), Map.entry("terpsichora", Wound.BLUNT),
-            Map.entry("skin_fortification", Wound.BLUNT), Map.entry("aura_ward", Wound.BLUNT), Map.entry("dowsing_chain", Wound.BLUNT),
-            Map.entry("jajanken_scissors", Wound.BLADE), Map.entry("ripper_cyclotron", Wound.BLADE), Map.entry("puppeteer_dance", Wound.BLADE),
-            Map.entry("pin_needle", Wound.POINT), Map.entry("needle_curse", Wound.POINT), Map.entry("hypnotic_needle", Wound.POINT),
-            Map.entry("blood_lance", Wound.POINT), Map.entry("nen_chain", Wound.POINT), Map.entry("judgment_chain", Wound.POINT),
-            Map.entry("flame_field", Wound.FIRE), Map.entry("rose_bomb", Wound.FIRE), Map.entry("chain_lightning", Wound.FIRE),
-            Map.entry("lightning_palm", Wound.FIRE), Map.entry("electric_dash", Wound.FIRE),
-            Map.entry("control_sangre", Wound.POINT), Map.entry("brazo_cable", Wound.BLUNT), Map.entry("marea", Wound.BLUNT), Map.entry("mollogones", Wound.BLADE),
-            Map.entry("desgarro", Wound.BLADE), Map.entry("dentellada", Wound.POINT));
 
     private Wounds() {}
 
@@ -82,7 +68,7 @@ public final class Wounds {
     /** Qué clase de herida hace ese daño. */
     public static Wound kindOf(DamageSource source) {
         if (source.is(DamageTypeTags.IS_FIRE) || source.is(DamageTypeTags.IS_EXPLOSION) || source.is(DamageTypeTags.IS_LIGHTNING)) return Wound.FIRE;
-        if (HatsuTechnique.isCasting()) return TECHNIQUES.getOrDefault(HatsuTechnique.casting(), Wound.AURA);
+        if (HatsuTechnique.isCasting()) return HatsuSheets.get(HatsuTechnique.casting()) instanceof HatsuSheets.Sheet sheet ? sheet.wound() : Wound.AURA;
         if (source.is(DamageTypeTags.IS_PROJECTILE)) return Wound.POINT;
         if (source.getEntity() instanceof LivingEntity e && source.getDirectEntity() == e) {
             ItemStack held = e.getMainHandItem();

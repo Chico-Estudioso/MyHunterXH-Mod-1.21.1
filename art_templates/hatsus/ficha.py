@@ -67,16 +67,15 @@ def ficha(who):
         raise SystemExit(f"No hay ninguna técnica «{who}». ¿Quizá {', '.join(k for k in all_ if who[:4] in k) or 'ninguna parecida'}?")
     kind, where, code = all_[who]
     mine, t = DATA["hatsus"].get(who, {}), lambda k: TEXTS.get(f"hatsu.myhunterxh.{who}{k}", "—")
-    focus = re.search(r'put\((\w+),[^;]*"' + who + '"', read(JAVA / "hatsu/CastFocus.java"))
-    own = read(JAVA / "hatsu/element/Elements.java")
-    element = re.search(r'entry\("' + who + r'", Element\.(\w+)', own)
+    sheet = (re.search(r'\bis\("' + who + r'", \w+\)(\.\w+\([^()]*\))*', read(JAVA / "hatsu/HatsuSheets.java")) or [""])[0]
+    focus, element = re.search(r'", (\w+)\)', sheet), re.search(r"\(Element\.(\w+)\)", sheet)
     numbers = re.search(r'MentorRank\.\w+, ([\d.]+)F?, (\d+)', code)
     how = "se mantiene" if "CHANNELED" in code else "se conjura y sale solo" if "CAST_TIME" in code else "se carga" if "maxChargeTicks" in code else "sale al momento"
     print(f"{t('')} ({who}) · lote {mine.get('lote', '?')} · plantilla {mine.get('plantilla', '?')}: {DATA['plantillas'].get(mine.get('plantilla'), {}).get('clase', '?')}")
     print(f"Hace:      {t('.desc')}\nSe usa:    {t('.howto')}")
     print(f"Tipo:      {kind} · {how}" + (f" · {numbers[1]} de aura · recarga {int(numbers[2]) / 20:g} s" if numbers else ""))
     print(f"Rango:     {rank(code)[0]}, que manda en lo espectacular: {rivals(who)} (docs/blockbench/RECETA-HATSUS.md)")
-    print(f"Gesto:     {focus[1].lower() if focus else 'el de su tipo'}\nElemento:  {ELEMENTS.get(element[1]) if element else 'el de quien lo lanza' if re.search(r'OWN = [^;]*' + who, own) else 'ninguno'}")
+    print(f"Gesto:     {focus[1].lower() if focus else 'el de su tipo'}\nElemento:  {ELEMENTS.get(element[1]) if element else 'el de quien lo lanza' if ".ownElement()" in sheet else 'ninguno'}")
     print(f"Se ve:     {mine.get('silueta', '—')}\nSe mueve:  {mine.get('movimiento', '—')}\n\n{where}\n{code}")
 
 

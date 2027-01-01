@@ -583,7 +583,7 @@ Lo que pidió el autor el 2027-01-01, pasado al Nen: [`DISENO-BLOQUE-GRANDE.md`]
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
-| BG-0 | La ficha única de cada técnica | 🎨 | |
+| BG-0 | La ficha única de cada técnica | 🔀 | #PRFICHA |
 | BG-1 | Rivales que piensan | 🎨 | |
 | BG-2 | Veinticuatro Hatsus y sus tutores, también en las Calderas | 🎨 Faltan la BG1 y la BG2 | |
 | BG-3 | Clones, armas y Letras de Nen | 🎨 | |
@@ -1192,6 +1192,11 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ---
 
 ## Diario
+
+### 2027-01-01 — La ficha de cada Hatsu (#PRFICHA)
+
+- **BG-0.** Las siete listas de cada Hatsu salen ahora de una línea en `hatsu/HatsuSheets`. Vienen veinticuatro nuevos, y así cada uno se apunta una vez. Jugando no cambia nada.
+- Comprobado comparando lo que decía `que-falta.py` de los 74 antes y después: lo mismo.
 
 ### 2027-01-01 — La flor, el pilar y la voz (#PRFLOR)
 

@@ -35,7 +35,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 
 14. **Posturas de aura**: se entra y se sale solo por `nen/technique/Stances`. No llamar a `setActiveTechnique` desde otro sitio:
     deja el Ren contando o la velocidad del Zetsu puesta.
-15. **Postura al cargar**: cada `HatsuTechnique` nueva se añade a `hatsu/CastFocus` o la CI falla.
+15. **La ficha de cada Hatsu** (`hatsu/HatsuSheets`): una línea por técnica con quién la enseña, su gesto, su elemento, la herida que deja, con qué choca, si solo te toca a ti y si ya tiene dibujo. Las listas de `CastFocus`, `Elements`, `Wounds`, `Clashing`, `InHandler`,
+    `HatsuLook` y `HatsuUmbrellas` salen de ahí: **no se apunta nada en ellas**. Sin ficha, la CI falla.
 16. **Pantallas**: `renderBackground` al principio, `super.render` al final, y todo dentro de 480×270. Una pantalla nueva se añade
     a `client/dev/ClientCheck`, que la fotografía en la CI (trabajo `cliente`, por partes a la vez). Mirar la foto antes de darla por buena.
     Lo que cambie el estado del dibujo (ver a través de la roca) lleva su propio búfer: Iris y otros pintan el compartido más tarde (`NenOreRevealHandler`).
@@ -67,7 +68,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     que llega después de lanzar va dentro de `asHatsu`, y si no se puede usar, `return fail(p, "motivo")`. Cada técnica nueva se añade a
     `HatsuTests.TRIALS`: mirar su línea `HATSU` en la CI.
 27. **Caza**: una presa nueva es una línea en `hunt/PreyBook`; una parte nueva, en `PartKind` (minijuego y qué la estropea) con su objeto, dibujo y textos. Un
-    Hatsu que corte, pinche, golpee o queme se apunta en `Wounds.TECHNIQUES`; si no, cuenta como aura. Los minijuegos de `hunt/game/` van sin clases de
+    Hatsu que corte, pinche, golpee o queme lo dice en su ficha, `.wound(…)`; si no, cuenta como aura. Los minijuegos de `hunt/game/` van sin clases de
     Minecraft y sin azar fuera de su semilla: el servidor los repite para poner la nota. Las alfas se calibran con sus líneas `ALFA` de la CI.
     **Una presa corriente solo deja cuerpo si está marcada**: quién marca, qué hace falta marcar y lo que se gasta el cuchillo lo dice solo `hunt/Marks`. No es un efecto
     de Minecraft y solo la ve quien la puso.
@@ -86,7 +87,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     `mentor/Bonds`. Una visita la lleva `phone/Visits`: nadie aparece de golpe ni en mitad de una pelea. Una lección nueva es un `LessonKind` y una clase que
     hereda de `Lesson`; quien la da es un `Coach`, así que vale igual para un instructor y para alguien del clan. Mirar sus líneas `LECCION` en la CI. **Un Hatsu se aprende siempre
     con `hatsu/Loadout.learn`**, que lo pone en la barra, y nunca con `learnHatsu` a secas. Todos tienen un instructor y solo uno, menos los del cuerpo (punto 58), que no llevan ninguno; y la primera lección de cada Principiante se aprueba con alguien recién salido del Examen: lo mira `MentorTests`.
-    **Lo que enseña cada uno se escribe solo en `hatsu/umbrella/HatsuUmbrellas`**, cuatro como mucho. Cuál es la próxima lo dice `mentor/NextTechnique`. Una rama cerrada también se lee, y lo que aún no se puede hacer sale apagado y dice por qué.
+    **Lo que enseña cada uno se escribe solo en `hatsu/HatsuSheets`**, cuatro como mucho. Cuál es la próxima lo dice `mentor/NextTechnique`. Una rama cerrada también se lee, y lo que aún no se puede hacer sale apagado y dice por qué.
 32. **Tu clan** (`company/`): en el código es *company* porque `HunterClan` es el **linaje** del personaje; en pantalla, uno es *tu clan* y el otro *tu linaje*. Su
     estado vive en el mundo (`Clans`), no en el jugador, y cuenta por segundos con quien lo fundó conectado. Un edificio es una entrada en `BuildingKind` y un
     plano en `Plans`; un oficio, en `Job`; un encargo, en `Errand`; y sus textos. **No da fuerza a quien juega**, solo cosas que ya se consiguen jugando, más
@@ -133,12 +134,12 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     dice siempre 63, también en un mundo plano.
 44. **In y Gyo** (`nen/in/`, `docs/DISENO-IN-GYO.md`): lo que alguien hace escondido va dentro de `Unseen.by` o `Unseen.during`, y de ahí sale todo: quién ve sus partículas, quién sabe de dónde viene y
     cómo se cubre un jefe. Un ataque escondido de un jefe es un `veil(...)` con lo que devuelve `prick()`, y lleva siempre `.when(BossBrain::canVeil)`: **a quien no puede destaparlo no se le esconde nada**. Lo que ya ha visto lo sigue viendo (`Prick.SEEN`). Un Hatsu nuevo que no
-    toque a nadie se apunta en `InHandler.PLAIN`. Algo que pida mantener el Gyo tiene que contar con que se apaga solo (`Districts.Answer.rests`).
+    toque a nadie lo dice en su ficha, `.alone()`. Algo que pida mantener el Gyo tiene que contar con que se apaga solo (`Districts.Answer.rests`).
 45. **Mensajes entre el juego y el servidor**: se registran con el `Wire` de `NenPacketHandler`, que en la CI los escribe y los vuelve a leer. En una partida de un jugador Minecraft no lo hace, así que un mensaje mal escrito
     solo falla en un servidor. `WireTests` inventa datos para los campos de cada uno y mira que llegue igual: el `record` se llama como su id más `Packet`. Lo que solo pasa entre dos personas se prueba en `client/dev/ConnectedCheck` (trabajo `red` de la CI, `.github/probar-conectados.sh`): lo lleva `conectado` con órdenes de operador, y `compania` solo está.
-46. **Choque de Hatsus** (`hatsu/clash/`, `docs/DISENO-CHOQUE.md`): una técnica nueva que se cargue o se conjure se apunta en `Clashing`, con hasta dónde choca o entre las que nunca; si no, `ClashTests` falla. Un ataque de jefe que choque lleva `.clash(lo que quita)`, o `.clashOn(…)` si
+46. **Choque de Hatsus** (`hatsu/clash/`, `docs/DISENO-CHOQUE.md`): una técnica nueva que se cargue o se conjure lo dice en su ficha, `.clash(bloques)` o `.noClash()`; si no, `ClashTests` falla. Un ataque de jefe que choque lleva `.clash(lo que quita)`, o `.clashOn(…)` si
     vale también mientras dura. Quien esté en un choque no hace nada más: lo pregunta `Clashes.holds`. Los siete jefes los juega `ClashCheck`: mirar sus líneas `CHOQUE`. Para probar: `/hxh choque` en mitad de un combate de jefe.
-47. **Elementos** (`hatsu/element/`, `docs/DISENO-ELEMENTOS.md`): un Hatsu nuevo que moje, queme, hiele, envenene, sople, electrocute o golpee se apunta en `Elements`, y tiene que dejar de verdad lo que dice (`HatsuTests` lo mira). El elemento lo pone el daño que va dentro de
+47. **Elementos** (`hatsu/element/`, `docs/DISENO-ELEMENTOS.md`): un Hatsu nuevo que moje, queme, hiele, envenene, sople, electrocute o golpee lo dice en su ficha, `.element(…)`, y tiene que dejar de verdad lo que dice (`HatsuTests` lo mira). El elemento lo pone el daño que va dentro de
     `asHatsu`; quien no hace daño llama a `Elements.touch`. Una combinación es una entrada en `Reaction`, su rama en `strike`, sus números en `elements` y sus textos. **Acompaña, no sustituye:** mirar las líneas `COMBO`. Para probar: `/hxh elemento <cuál>` mirando a alguien.
 48. **Jugar con amigos** (`party/`, `docs/DISENO-GRUPO.md`): quién va con quién lo dice solo `Parties`, y si dos personas pueden hacerse daño, `Parties.canFight`. **Ir en grupo no pega más fuerte.** Lo que dé experiencia por vencer a alguien llama a `Parties.share`. En un combate de historia, lo que
     pase a quien juega se le hace a `everyone(p)`; si es cosa de una sola persona, `takesCompany()` devuelve false. Quien acompaña solo avanza si `shares` lo dice. Lo que se ve entre dos se prueba en `ConnectedCheck`.
@@ -176,7 +177,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     solo va a quien lo ha mirado con Gyo: `AuraLook.knows`). Mirar las líneas `AURA` y las fotos `aura-*` de la CI.
 61. **El aspecto de un Hatsu** (`client/hatsu/`, `docs/blockbench/RECETA-HATSUS.md`): uno por técnica, hereda de `HatsuFx`, sin clases de Minecraft y sin guardar nada. Se copia una plantilla de `art_templates/hatsus/plantillas/`, se monta con `Pieces` y se apunta en
     `art_templates/hatsus/hatsus.json`. **Se reutilizan las piezas, nunca la silueta.** Lo que se ve mide lo que hace de verdad: antes de dibujar, `ficha.py <id>`. Se enseña antes de meterlo (`dibujar.py lamina`), y al tocar una pieza común, `dibujar.py iguales`. Un proyectil suyo sale con `drawnAs`, `drawnWith` o `drawnAmong`.
-    En el juego lo dibuja `client/render/hatsu/`: la carga llega con la postura y el golpe, con `HatsuLook.blow(p, id)…send()` (los que se mantienen, un `.pulse()` por golpe). Quien esté en `Looks` está en `HatsuLook.READY`, o la CI falla. Lo que se queda vivo (un soldado, un doble, el Cristal) lo dibuja su criatura, con `HatsuBodies`. **El rango manda en lo espectacular**: Maestro, súper espectacular; Avanzado, siempre por encima de Principiante y por debajo de Maestro; y todas con su toque propio. Lo dice la ficha, y qué lleva cada uno, la receta. Mirar las líneas `ROCA` y `DIBUJO` y las fotos `hatsu-*`.
+    En el juego lo dibuja `client/render/hatsu/`: la carga llega con la postura y el golpe, con `HatsuLook.blow(p, id)…send()` (los que se mantienen, un `.pulse()` por golpe). Al entrar en `Looks` se le quita `.undrawn()` a su ficha, o la CI falla. Lo que se queda vivo (un soldado, un doble, el Cristal) lo dibuja su criatura, con `HatsuBodies`. **El rango manda en lo espectacular**: Maestro, súper espectacular; Avanzado, siempre por encima de Principiante y por debajo de Maestro; y todas con su toque propio. Lo dice la ficha, y qué lleva cada uno, la receta. Mirar las líneas `ROCA` y `DIBUJO` y las fotos `hatsu-*`.
 62. **Iconos de objetos** (`art_templates/items/`): cada objeto lleva su propio dibujo de 32×32, recortado y sin fondo; nunca el de otro. `ComfortTests.everyItemHasItsOwnIcon` lo mira. Uno nuevo sale de `generar.py`, que pone la luz, el borde y el halo iguales
     en todos, y se enseña junto a los demás antes de darlo por bueno. El marco de una carta sale de su clase: `card_frame_<clase>`, o `boss_card_frame`. Mirar la foto `gui-objetos` de la CI. En la mano, los que abren algo llevan su modelo: el punto 63.
 63. **Objetos en la mano** (`docs/blockbench/RECETA-OBJETOS.md`): uno nuevo es una función en `art_templates/objetos/objetos.py`, a partir de una forma de `formas.py`. Se prepara con `hacer.py`, se pasa por Blockbench y se engancha con `hacer.py poner`. **Sin código, y el inventario no

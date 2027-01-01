@@ -500,10 +500,10 @@ public final class HatsuTests {
             for (Element e : Elements.of(tech, s.cap)) if (e.stays && e != Element.VENENO && !s.worn.contains(e)) missing += " enseña " + e + " y no lo deja;";
             // Esconder con In uno que no toca a nadie sería gastarlo en nada.
             boolean touches = s.lostA + s.lostB > 0 || !s.onFoe.isEmpty() || !s.onOther.isEmpty();
-            if (!touches && s.pulled <= 0.5 && !InHandler.PLAIN.contains(tech.id())) missing += " no toca a nadie y no está en InHandler.PLAIN;";
+            if (!touches && s.pulled <= 0.5 && !InHandler.isPlain(tech.id())) missing += " no toca a nadie y su ficha no dice alone();";
             // Que se mueva no cuenta aquí: un doble que pasea también empuja al que se cruza.
             // Y lo que golpean los mollogones, tampoco: es a la vista y mucho después de lanzarlo.
-            if (touches && InHandler.PLAIN.contains(tech.id()) && !tech.id().equals("mollogones")) missing += " toca a alguien y está en InHandler.PLAIN;";
+            if (touches && InHandler.isPlain(tech.id()) && !tech.id().equals("mollogones")) missing += " toca a alguien y su ficha dice alone();";
             s.saw.remove("recarga");
             // Entre los dos: una salva teledirigida puede irse entera al de al lado, que está igual de cerca.
             float dealt = s.lostA + s.lostB;

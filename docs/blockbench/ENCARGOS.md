@@ -50,7 +50,7 @@ El cuerpo en el que se convierte quien juega. **El código ya está hecho** (`ra
 
 ## Los seis Hatsus de la aldea
 
-Cada raza tiene un segundo Hatsu, que se aprende en su aldea. **Ya funcionan** (`race/birth/`), con partículas. Falta su aspecto, con [la receta de los Hatsus](RECETA-HATSUS.md): su `Fx` en `client/hatsu/`, su línea en `Looks` y en `HatsuLook.READY`, y las de `hatsus.json` y `aprobados.json`. Para verlos: `/hxh raza <cuál>` y `/hxh raza aldea`.
+Cada raza tiene un segundo Hatsu, que se aprende en su aldea. **Ya funcionan** (`race/birth/`), con partículas. Falta su aspecto, con [la receta de los Hatsus](RECETA-HATSUS.md): su `Fx` en `client/hatsu/`, su línea en `Looks`, quitar `.undrawn()` de su ficha en `hatsu/HatsuSheets`, y las de `hatsus.json` y `aprobados.json`. Para verlos: `/hxh raza <cuál>` y `/hxh raza aldea`.
 
 Lo que mide cada uno es lo que hace de verdad: antes de dibujar, `ficha.py <id>`.
 

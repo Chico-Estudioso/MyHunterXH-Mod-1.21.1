@@ -65,7 +65,7 @@ Tres técnicas, y ocho de ellos cuatro. La primera viene con la rama. Las demás
 | Meruem | Lluvia de Estrellas | Maestro |
 | Ging | Pozo de Gravedad | Maestro |
 
-La lista vive solo en `hatsu/umbrella/HatsuUmbrellas`. Una quinta no cabe en sus pantallas.
+La lista vive solo en `hatsu/HatsuSheets`. Una quinta no cabe en sus pantallas.
 
 Vencer a un jefe **abre su rama de técnicas**. Es un premio que se ve venir y explica por qué te enseña alguien que quería matarte. El trono
 subterráneo sigue en el mundo, y ahora se entiende: es una copia. La hizo Kortopi, y está dentro.
