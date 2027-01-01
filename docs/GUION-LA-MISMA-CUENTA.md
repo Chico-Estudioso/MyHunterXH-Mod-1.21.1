@@ -19,6 +19,10 @@ La trama de **Médico**, escena por escena. El argumento lo confirmó el autor e
 
 **La regla de Lázaro** (confirmada): puede quitarle un mal a quien quiera, pero alguien se lo tiene que quedar. Elige él, y lleva una lista de quién se lo merece.
 
+![La primera consulta, Genaro diciendo que no ha bajado a la mina, el pueblo de fiesta, la libreta que no cuadra, la sala de espera y Mina en la puerta](img/trama-cuenta.jpg)
+
+*Fotos del juego: la primera consulta, Genaro diciendo que no ha bajado a la mina, el pueblo de fiesta, la libreta que no cuadra, la sala de espera y Mina en la puerta.*
+
 ---
 
 ## Lo que se juega fuera de la trama: la consulta

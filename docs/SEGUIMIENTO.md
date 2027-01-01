@@ -1096,6 +1096,8 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **No muere nadie:** quien se va sin curar se cura en otro sitio. En la trama no hay prisa: si se acaban las horas, Leorio paga otras dos.
 - **Concretado al construirlo:** lo que se averigua con los ojos y con los dedos se señala solo en el libro; lo que cuentan, no. A quien tiene prisa siempre le basta con una hora. Y los seis remedios del último capítulo se pueden repetir hasta dar con el orden.
 - **Comprobado fuera del juego:** 6000 consultas sorteadas. Quien lee el libro cura a todo el mundo siempre, a la primera; con tres pacientes, una de cada tres veces sin que le sobre ni una hora.
+- **Medido en la CI:** jugada entera por los dos lados, también fallando: con 26 errores se acaba igual.
+- **De paso, de Cazador de Tesoros (#359):** la carta de la caja no cabía en el papel y se perdía la posdata; dos botones tapaban un consejo en la pantalla de la tumba; y las notas largas de la pared salían cortadas.
 - **Sin probar en juego:** T515 a T529 y T531.
 
 ### 2027-01-01 — Siempre llega antes (#359)
