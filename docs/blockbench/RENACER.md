@@ -49,6 +49,8 @@ El hueso `hold` son **los pies** de quien lleva cogido. Está vacío: solo sirve
 
 El hueso `heart` es el centro de la flor abierta, para poner ahí un objeto. En `stagger` está a unos 6 bloques de alto y 4,6 por delante.
 
+✅ **Resuelto (K1, 2027-01-01):** va delante del trono, en el suelo de la sala, así que la mano te coge a tu altura. Lo de abajo era el problema.
+
 ⚠️ **El trono está en alto.** El brazo te coge al nivel de sus raíces, a 5,75 bloques por delante, y el trono de la sala va sobre cinco escalones. Quien esté abajo, en el suelo de la sala, queda más lejos y más bajo que la mano: hay que acercarlo a `hold` durante el aviso, o bajar a Kolumflower del trono para pelear.
 
 ### Lo que ocupa

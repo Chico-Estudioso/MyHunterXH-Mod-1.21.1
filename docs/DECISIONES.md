@@ -4,21 +4,18 @@
 
 Con cada una va lo que haré si dices que sí. Para contestar basta con «sí a todo el grupo 1», o con los números que cambiarías.
 
-Última actualización: **2026-12-31**
+Última actualización: **2027-01-01**
 
 ## 1. Kolumflower y PilarDeath
 
 El autor ha decidido (2026-12-31) que quien te hace renacer la primera vez es **Kolumflower**, la flor carnívora, en Pórpora, y la segunda, **PilarDeath**. El Primero queda para más adelante. Qué cambiaría, escena por escena: **[`GUION-HISTORIA.md`](GUION-HISTORIA.md#arco-4--el-palacio)**.
 
-Hoy todo eso lo cuenta el Primero, así que **no se toca ningún texto del juego hasta que el autor confirme esto**:
+El 2027-01-01 contestó de la **K1** a la **K4**: la flor va **delante** del trono, el talismán es su cebo, en el Palacio habla una voz firmada con interrogaciones, y hay un enemigo por renacer: la flor, PilarDeath y el final. Quedan dos:
 
 | | Pregunta | Por defecto |
 |---|---|---|
-| **K1** | ¿Está en la sala del trono del Palacio, en el sitio del Primero? | Sí, encima del trono |
-| **K2** | ¿El talismán es su cebo, y es ella quien se bebe todo lo que eras? | Sí |
-| **K3** | Una flor no habla. ¿Quién cuenta lo que contaba el Primero? | Nadie en la sala. Antes, Meruem; después, Netero |
-| **K4** | PilarDeath: ¿dónde está, y por qué vas a él? | Lo cuentas tú. Mientras, el segundo renacer sigue como hoy |
-| **K5** | Del tercer renacer en adelante, y las puertas del Continente, que hoy son del Primero, ¿qué hago? | Se quedan como están hasta que decidas dónde sale él |
+| **K5** | ¿De quién es la voz? **A:** parece la del Primero, le vences en el tercero y sigue hablando: era el Sin Nombre, que es el final en el quinto. **B:** era la del Primero, y el tercero es el final. [Las dos, paso a paso](GUION-HISTORIA.md#de-quién-es-la-voz-) | La A |
+| **K6** | PilarDeath, ¿alguien que llegó antes que tú, no quiso perderlo todo y se quedó cosido? Te hace renacer cortando tu hilo | Sí |
 
 ## 2. La tercera opción al acabar una trama ✅
 
