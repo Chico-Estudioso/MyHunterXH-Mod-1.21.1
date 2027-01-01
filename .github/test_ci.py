@@ -29,6 +29,11 @@ class Plan(unittest.TestCase):
         self.assertEqual(output["isla"], str(island).lower())
         self.assertEqual(output["red"], str(network).lower())
 
+    def test_no_conflict_marks(self):
+        """Una mezcla a medias no la nota ni Java ni el juego si cae en un script o en un documento."""
+        found = subprocess.run(["git", "grep", "-lE", "^(<{7}|>{7}) "], cwd=ROOT, text=True, capture_output=True).stdout
+        self.assertEqual("", found, "Quedan marcas de conflicto en:\n" + found)
+
     def test_docs(self):
         filters = [line for line in WORKFLOW.splitlines() if "paths-ignore:" in line]
         self.assertEqual(len(filters), 2)
