@@ -115,7 +115,7 @@ public final class StoryGuide {
     /** Arco 4: del latido a lo que se elige al renacer. Null si no toca: antes de Meruem, o ya renacido y elegido. */
     private static Step palace(INenCapability cap) {
         if (Recall.mustChoose(cap)) {
-            return new Step("a4_nata", PALACE, "El eco", "Queda una sola cosa dentro de ti. Elige cuál en la Tarjeta de Cazador.");
+            return new Step("a4_nata", PALACE, "El eco", "Elige qué vuelve contigo, en la Tarjeta de Cazador.");
         }
         if (cap.innate().isReborn() || !Bosses.allDefeated(cap)) return null;
         return new Step("a4_palacio", PALACE, "El Palacio",

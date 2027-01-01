@@ -316,6 +316,7 @@ import com.myhunterxh.story.underworld.UnderworldChapter;
 import com.myhunterxh.story.underworld.UnderworldStory;
 import com.myhunterxh.village.tale.Beat;
 import com.myhunterxh.village.tale.Wanderer;
+import com.myhunterxh.weapon.Arm;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -1304,8 +1305,9 @@ public final class ClientCheck {
     /** De esos, los que de lado se esperan enteros para ver que se quitan. */
     private static final Set<String> WAITED = Set.of("speed_burst", "mollogones");
     /** Lo que hay que llevar en la mano para lanzarlos, y lo que hay que tener delante. */
-    private static final Map<String, Item> HELD = Map.of("copy_object", Items.DIAMOND_SWORD, "spiritual_message", Items.DIAMOND_SWORD);
-    private static final Set<Item> LENT = Set.of(Items.DIAMOND_SWORD, Items.DIAMOND_PICKAXE, Items.BRICKS, Items.GOLDEN_SWORD);
+    private static final Map<String, Item> HELD = Map.of("copy_object", Items.DIAMOND_SWORD, "spiritual_message", Items.DIAMOND_SWORD, "ember_fists", Items.AIR, // con algo en la mano no arden
+            "blood_rite", ModItems.ARMS.get(Arm.GUADANA).get());
+    private static final Set<Item> LENT = Set.of(Items.DIAMOND_SWORD, Items.DIAMOND_PICKAXE, Items.BRICKS, Items.GOLDEN_SWORD, HELD.get("blood_rite"));
 
     /** Sin recarga, con toda el aura y siendo de su tipo. */
     private static void refill(String id) {
