@@ -32,7 +32,8 @@ Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres 
 |---|---|---|
 | **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
 | **BG6** | Quién lleva el **Arma con voluntad** y cómo se consigue. Es historia | Está hecha y no sale de ningún sitio. Espera a que lo digas |
-| **IN8** | Lo que dicen once instructores al pedirte lo suyo: los seis primeros, Biscuit, Shizuku, Kortopi, Morel y Ging. El [guion](GUION-INSTRUCTORES.md#qué-está-construido) dice qué piden, no con qué palabras. Y quién pregunta por Kurapika: ahora son tres personas sin nombre ni motivo | Dejar las frases de relleno, que solo dicen qué hacer, hasta que las cambies |
+| **IN8** | Lo que dicen los instructores: al pedirte lo suyo, en los mensajes y en los ocho asuntos. El [guion](GUION-INSTRUCTORES.md#qué-está-construido) trae algunas frases, y esas van tal cual. El resto es mío. Y quién pregunta por Kurapika: ahora son tres personas sin nombre ni motivo | Dejar las de relleno, que no cuentan historia nueva, hasta que las cambies |
+| **IN9** | Quién enseña **Hilo de vida** (Emisor), **Pulso perfecto** (Potenciador) y **Señor del elemento** (Especialista). Eran habilidades natas, y las fichas no lo dicen. Ahora no los enseña nadie | Hilo de vida, Sosta, que curaba a los heridos. Pulso perfecto, Ínfernal. Señor del elemento, que espere a alguien de los linajes |
 | **DF4** | Cómo se llaman los cinco enemigos nuevos, y quiénes son | Están hechos con el nombre de su papel. Se rellenan en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md#2-los-cinco-enemigos-nuevos) |
 
 ## 3. La tercera opción al acabar una trama ✅
@@ -70,7 +71,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
 | **Las nueve bestias** | Están en el juego y nadie las ha jugado. Al probarlas, decir si se pueden elegir ya al renacer. Hasta entonces, no |
 | **Tres frases de los caníbales** | «Tan'nin» parece una errata de «Tanin» (他人, los demás). La de «Kono sekai wa machigatte iru» no traía traducción y he puesto «El mundo está equivocado.». Y la de los números, creo que en la serie es «Sen hiku nana wa?». El japonés está como lo escribiste. [Las quince](GUION-ORIGEN.md#lo-que-dicen-los-caníbales-) |
-| **¿Porporoncho Sharp o Komonrra?** | La imagen de Porporoncho es una túnica verde y negra con capucha, y así se describe a Komonrra, que no ha llegado. Se ha hecho con el nombre de Porporoncho. Si estaban cambiadas, es cambiar el nombre |
+| **¿Porporoncho Sharp o Komonrra?** | La imagen de Porporoncho es una túnica verde y negra con capucha, y así se describe a Komonrra, que no ha llegado. Se ha hecho con el nombre de Porporoncho, y Komonrra sale con una skin provisional, sin capucha y con los ojos cerrados. Si estaban cambiadas, es cambiar el nombre. Si no, manda la de Komonrra |
 | **El libro de Milo Lucifer** | Lleva el libro de los Yevia y en su imagen no hay ninguno. Yo se lo pondría, atado a la muñeca |
 | **Las otras caras de la trama** | Vispen, Mateo, Estrada, Luna Fall y Lance salen también de jóvenes o de ahora, con su skin de antes, que ya no se parece a la nueva. ¿Mandas imagen o las saco yo de las nuevas? |
 | **Próximo ejecutable** | Espera a que lo digas |

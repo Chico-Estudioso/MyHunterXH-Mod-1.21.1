@@ -457,7 +457,7 @@ Trabajo `cliente (bestias)`, menos las dos últimas, que van en `cliente (pantal
 
 ## La gente nueva
 
-Trabajo `cliente (bestias)`. Se hacen solas: `gente-enemigos-*`, los cinco enemigos y el Primero, y `gente-trama-*`, los ocho de las tramas. Los instructores y los maestros, cuando salgan en el juego. Cómo tienen que verse: las láminas de [`GENTE.md`](blockbench/GENTE.md#la-gente-de-las-aldeas-de-la-trama-y-los-instructores).
+Trabajo `cliente (bestias)`. Se hacen solas: `gente-enemigos-*`, los cinco enemigos y el Primero; `gente-instructores-*`, los doce nuevos, con Komonrra aún provisional; y `gente-trama-*`, los ocho de las tramas. Los maestros, cuando salgan en el juego. Cómo tienen que verse: las láminas de [`GENTE.md`](blockbench/GENTE.md#la-gente-de-las-aldeas-de-la-trama-y-los-instructores).
 
 | Qué | Está bien si… | Estado |
 |---|---|---|

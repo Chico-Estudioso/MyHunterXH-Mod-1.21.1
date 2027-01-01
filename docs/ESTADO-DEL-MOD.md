@@ -86,7 +86,7 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 
 ## 2. Hatsu ✅ (+ Creador ✅)
 
-- **62 técnicas** que se consiguen jugando, los doce de las razas y **26 nuevas sin instructor** ([`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md): `hatsu/strike/`, `hatsu/matter/`, `hatsu/trick/` y `hatsu/inner/`) + **19 umbrellas** (árboles por mentor).
+- **62 técnicas** que se consiguen jugando, los doce de las razas y **26 nuevas**, 18 ya con instructor ([`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md): `hatsu/strike/`, `hatsu/matter/`, `hatsu/trick/` y `hatsu/inner/`) + **31 umbrellas** (árboles por mentor).
 - **Armas y venenos** 🔀 (`weapon/`; #NUEVO): guadaña, katana, cadena con peso y abanico de guerra, que hacen lo suyo con el Shu puesto, y cinco venenos de la Mesa de Alquimia para untar cualquier arma. En la mano, planas: esperan su modelo.
 - **Clones** 🔀 (`hatsu/trick/Clones`, `client/render/hatsu/Lookalikes`; #NUEVO): el Doble Falso y el Clon de Humo repiten a su dueño entero, con su gesto y su aura. Se cambia de sitio con ellos y, los de humo, lanzan con él.
 - Modelo string-id: `HatsuRegistry`/`HatsuTechnique` (modos INSTANT/CHARGE/CHANNELED/CAST_TIME), maestría (`HatsuMastery`: no se pierde al morir, más alcance a nivel 3 y gratis de vez en cuando a nivel 5), cooldowns, `HatsuCasting`, upgrades (`umbrella/`).
@@ -218,10 +218,12 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
 - **Teléfono** 🟡: `HunterPhone` + apps (Bestiary, GPS, misiones, contactos, historias Gon/Netero). La brújula es de `phone/Compass`, que guarda el rumbo con el jugador y se lo devuelve al entrar (#346). Las visitas, en `phone/Visits`: llegan andando, avisan antes de irse y no
   vienen en mitad de una pelea. Rehecho en #309, **sin confirmar en juego**.
 - **Instructores** 🟡 (`mentor/`): rehechos en #309 y repasados en #361, **sin confirmar en juego**. Diseño en `archivados/DISENO-INSTRUCTORES.md`; lo que se encontró, en `archivados/REVISION-INSTRUCTORES.md`.
-  - `Teacher`: los dieciocho, con su rango, dónde viven, su prueba y cuándo empiezan a enseñar. Lo que enseña cada uno, solo en `hatsu/HatsuSheets`: tres técnicas, y ocho de ellos cuatro. Ningún Hatsu se queda sin instructor.
+  - `Teacher`: los treinta, con su rango, dónde viven, su prueba y cuándo empiezan a enseñar. Lo que enseña cada uno, solo en `hatsu/HatsuSheets`: los dieciocho primeros, tres o cuatro técnicas; los doce nuevos, de una a tres, menos Nobunaga, que entrena las armas y el Shu
+    (`weapon/Drill`). Sin instructor quedan ocho: cinco esperan a su aldea y tres, al autor (IN9).
   - `Learning`: lo que falta para aprender una técnica, se mire desde donde se mire; una rama cerrada también se lee. `NextTechnique`: cuál es la próxima y de quién, para la misión «Tu próxima técnica». `Bonds`: el vínculo (0 a 100) y lo que da. `BondState`, lo que se guarda.
   - `meet/` (#NUEVO): cómo se conoce a uno. `Tells`, quién habla de quién; `Places`, dónde está; `Meetings`, a quién se va a ver y el encuentro en marcha, uno por persona; `Errand`, lo que pide, una clase por instructor. `MeetState` guarda con quién vas, por qué paso y la deuda con
-    Illumi. Están los seis Principiantes, Biscuit, Shizuku, Kortopi, Morel y Ging; los otros siete conservan su prueba de antes. Cómo se añade uno, en `AMPLIAR-EL-MOD.md`. Líneas `ENCARGO` de la CI.
+    Illumi. Están veintitrés; Hisoka, Silva y los cinco de Greed Island conservan su prueba de antes. Quien tiene casa hereda de `HomeErrand`, y quien vive en una Caldera, de `TownErrand`. Cómo se añade uno, en `AMPLIAR-EL-MOD.md`. Líneas `ENCARGO` de la CI.
+  - `post/` (#NUEVO): lo que te escriben. `Post`, quién escribe y cuándo; `Affair`, los ocho asuntos entre dos; `PostState`, lo que se guarda, y de ahí solo lo arreglado aguanta al renacer. Quien espera un recado sin casa es `meet/Handover`, y la escena final, `meet/Reunion`. Líneas `ASUNTO` de la CI.
   - `lesson/`: siete lecciones (`Lesson` y una clase por cada una). Quien la da es un `Coach`: un instructor o alguien del clan. Las seis primeras las juega la CI con alguien recién salido del Examen.
   - `hatsu/Loadout`: aprender un Hatsu y ponerlo en la barra, se aprenda como se aprenda. `story/FirstStep.Stage`: por dónde va el primero, de la llamada de Gon a lanzarlo.
 - **Tu clan** 🟡 (`company/`): **sin confirmar en juego**. Diseño en `archivados/DISENO-CLAN.md`. Su estandarte es `Flag`: lo cuelga `Works.hang` donde dice cada plano, y se elige en `ClanFlagScreen`.

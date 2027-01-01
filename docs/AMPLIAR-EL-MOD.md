@@ -327,7 +327,7 @@ guardar por dónde vas, la misión, abrir su rama y dar el número.
 | 1 | `mentor/meet/<Quién>Errand` | Una clase que hereda de `Errand`. Es lo único que se escribe de verdad |
 | 2 | `mentor/meet/Meetings` | Su línea en `MAKERS`. `Map.of` llega a diez: a partir de ahí, `Map.ofEntries` |
 | 3 | `mentor/Teacher` | Su prueba pasa a `Trial.ERRAND`, con `times` a 1. Uno nuevo, además, su entrada entera |
-| 4 | `mentor/meet/Places` | El edificio donde vive, en `HOMES`. Sin edificio, sale en un sitio cualquiera que no quede lejos |
+| 4 | `mentor/meet/Places` | El edificio donde vive, en `HOMES`, o su sitio en una Caldera, en `LODGINGS`. Sin nada, sale en un sitio cualquiera que no quede lejos |
 | 5 | `mentor/meet/Tells` | De quién habla, y quién habla de él: es la columna del guion |
 | 6 | `story/Speaker` | Quien no esté no puede hablar |
 | 7 | Los textos, en los dos idiomas | `meet.myhunterxh.<id>.ask.1`…, `.goal.<cuál>` con su `.text`, `.done.1`…, y `mentor.myhunterxh.trial.errand.<id>` |
@@ -367,11 +367,25 @@ final class MorelErrand extends Errand {
 que no tiene sitio · `BiscuitErrand`, fijarse en quién manda · `ShizukuErrand`, algo que pide volver otro día · `KortopiErrand`, encontrar una cosa entre muchas · `MorelErrand`, aguantar un rato largo · `GingErrand`, varias paradas lejos unas de otras.
 
 **En su casa.** `Places.house(…)` da el edificio si está ahí, y null si se está probando a unos pasos: hay que saber montarlo de las dos maneras. Un punto del plano es `casa.at(x, y, z)`. Lo que se toca llega por `touched`, y solo si el bloque lo ha puesto el encargo.
-`HomeErrandTests` levanta la casa de verdad y lo juega dentro y fuera: uno nuevo hereda ahí de `Task`.
+`HomeErrandTests` levanta la casa de verdad y lo juega dentro y fuera: uno nuevo hereda ahí de `Task`. Si en su encargo no hay manera de fallar, lo dice con `canFail()`.
+
+**Con casa nueva,** lo más corto es heredar de `HomeErrand`, que pide cada sitio dos veces: en el plano y en campo abierto. Quien vive en una Caldera, de `TownErrand`. La casa es una línea en `worldgen/site/Site` y su plano en `TeacherPlans`, con la persona puesta con `npc("<id>", …)`.
 
 **Quien conserva su prueba de siempre** (lecciones, duelo, jefe) no necesita clase: con el edificio en `Places` y quién habla de él en `Tells` ya se le puede ir a ver. Si solo cambia dónde está, hereda de `Passing`.
 
 **Para verlo:** `/hxh instructor <id>` lo pone a unos pasos. **Una frase que cuente algo de alguien** es historia, y espera al autor.
+
+### Lo que te escribe, y un asunto entre dos
+
+Vive en `mentor/post/`. `PostTests` falla si falta un texto o si sobra uno que no dice nadie.
+
+- **Un instructor nuevo** lleva cuatro mensajes en los dos idiomas: `note.myhunterxh.<id>.own.1` y `.2`, de lo suyo, y `.other.1` y `.2`, de la otra persona.
+- **Un asunto nuevo** es una línea en `Affair`: de quién, para quién, en casa de quién acaba, cuántas frases tiene la escena y cuántas cada respuesta. Nadie puede estar en dos.
+- **Sus textos,** con `affair.myhunterxh.<asunto>.` delante: `title` · `ask`, el mensaje que lo empieza · `after`, el de la otra vida · `1.goal` a `4.goal`, con su `.text` · `1.answer.1`…, lo que contesta quien lo recibe · `scene.1`…
+- **Lo que se ve en la escena** es una rama en `Reunion.act`, por número de frase. Sin rama, solo hablan.
+- **Su pegatina** se llama igual que el asunto: una entrada al final de `robe/Sticker` y otra en `art_templates/robe_stickers/generar.py`.
+- **Si tiene que esperar a algo,** se dice en `Post.isHeld`, y el texto de la misión mientras tanto es `<paso>.wait`.
+- **Probarlo:** su caso en `PostTests`, una línea. Las fotos `asunto-<cuál>` salen solas. En el juego, `/hxh instructor asunto <cuál>`.
 
 ## 8. Un arma o un veneno
 

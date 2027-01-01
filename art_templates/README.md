@@ -55,4 +55,6 @@ Esta carpeta **NO se empaqueta en el mod** (está fuera de `src/`); es solo mate
 - **`balance/`** — no es arte: las cuentas de lo difíciles que son los enemigos corrientes y sus gráficas. `python3 art_templates/balance/curva.py`. Cómo se usa: [`AMPLIAR-EL-MOD.md`](../docs/AMPLIAR-EL-MOD.md#6-la-dificultad-de-los-enemigos).
 - **`mapas/`** — quién conoce a quién, con las caras del mod y líneas entre ellas. `python3 art_templates/mapas/quien_con_quien.py art_templates/mapas/instructores.json salida.jpg`. Para otro mapa, otro JSON: la cabecera del script dice qué lleva.
 - **`personajes/`** — una lámina con las skins de frente, su nombre y su archivo. `python3 art_templates/personajes/lamina.py art_templates/personajes/caras.json docs/img/personajes-caras.jpg`. Hay que volver a pasarla cuando cambie una cara.
+- **`robe_stickers/`** — las pegatinas de la túnica, a partir de la número 24. `python3 art_templates/robe_stickers/generar.py` las pone en la tira, y `ver X` las deja ampliadas en X.
+- **`instructores/`** — la skin provisional de los instructores cuya imagen no ha llegado. Hoy, solo Komonrra. Cuando llegue, se quita de ahí.
 - **`hud/`** — los corazones que se tiñen según la vida.

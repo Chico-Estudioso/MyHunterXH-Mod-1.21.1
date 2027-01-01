@@ -77,7 +77,7 @@ Veintinueve, de los dibujos y las skins que mandó el autor el 2027-01-01. **Hec
 | **Nobunaga** | El moño, el kimono morado, la katana en la mano y la vaina en la cadera | Normal | 1 | `nobunaga` |
 | **Pirs Sitto (el tirador)** | Gafas de tiro con una lente enorme, la cinta azul y amarilla y la capa granate | Normal | 1 | `tirador_nen` |
 
-**Falta Komonrra:** su imagen no llegó.
+**Falta Komonrra:** su imagen no llegó. En el juego sale con **una skin provisional** y el cuerpo de todos: túnica verde y negra, los ojos cerrados, la cabeza rapada y una toalla al hombro. La hace `art_templates/instructores/generar.py`. Cuando llegue la suya, se quita de ahí.
 
 ### Enemigos con Nen
 
@@ -160,7 +160,8 @@ Fotos: los seis en la avenida, `palacio-avenida`; y juntos, de rodillas, andando
 | Yango Sergon, Denkonito, Pirs Sitto, Sargento Escarlata y Krust Goldon | 🔀 |
 | Vispen, Mateo, Estrada, Luna Fall, Lance, Lázaro, Pablo y Ruxiona | 🔀 |
 | El Primero: sentado y hablando | 🔀. Levantarse y pegar (`alzarse` y `palma`), con su combate |
-| Los once instructores | ⬜ Con su entrada en `Teacher` ([guion](../GUION-INSTRUCTORES.md)) |
+| Los once instructores | 🔀 |
+| Komonrra | 🔀 Con skin provisional y el cuerpo de todos |
 | Los cuatro maestros de las aldeas | ⬜ Con su aldea, y cada aldea pide antes su guion |
 
 Para los que faltan, dos pasos:
@@ -169,17 +170,6 @@ Para los que faltan, dos pasos:
 2. **El cuerpo:** su línea en `NpcBody`. Las escribe `node enganchar.js <id>_body …`, leyendo los modelos:
 
 ```java
-add("kuin_lila", 0.95F, 19.5F, 2.25F);
-add("porporoncho_sharp", 1.04F, 22.5F, 2.34F);
-add("quilate", 1.02F, 26.8F, 2.17F);
-add("virsical", 1, 26.8F, 2.14F);
-add("ronoban", 1.02F, 28.2F, 2.2F);
-add("sosta", 0.95F, 24, 2.03F);
-add("infernal", 1.05F, 26.8F, 2.71F);
-add("machi", 0.95F, 28.2F, 2.08F);
-add("kalluto", 0.92F, 14.6F, 1.6F);
-add("melody", 0.9F, 17, 1.49F);
-add("nobunaga", 1, 25.4F, 2.3F);
 add("blue_maestro", 1, 16.4F, 2.48F);
 add("grin_maestro", 1, 28.2F, 2.24F);
 add("carmesi_maestro", 1.02F, 24, 2.63F);
@@ -192,4 +182,4 @@ add("yevia_libro", 1, 25.4F, 2.18F);
 - **Las otras caras de la trama** siguen con la skin de antes y no se parecen a la nueva: `vesna_joven`, `abel_joven`, `hugo_joven`, `dalia_cara`, `osvaldo_hoy` y `osvaldo_gafas`. Hay que adaptarlas o pedírselas al autor.
 - **Los instructores** van con su vida, su daño y su caja de golpes de siempre: el cuerpo no cambia nada de eso.
 
-Fotos: `gente-enemigos-*` y `gente-trama-*`, en [capturas pendientes](../CAPTURAS-PENDIENTES.md#la-gente-nueva).
+Fotos: `gente-enemigos-*`, `gente-instructores-*` y `gente-trama-*`, en [capturas pendientes](../CAPTURAS-PENDIENTES.md#la-gente-nueva).

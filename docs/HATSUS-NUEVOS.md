@@ -2,7 +2,7 @@
 
 Son 23 de [los que pidió el autor](DISENO-BLOQUE-GRANDE.md#2--veinticuatro-hatsus) y tres que antes eran [habilidades natas](DISENO-RENACER.md#dónde-acaba-cada-nata). El que falta para los 24, el Arma con voluntad, es un objeto: está [al final](#arma-con-voluntad).
 
-**Funcionan, pero todavía no se consiguen jugando.** Esperan a sus instructores, que van en el paso siguiente. Para probarlos: `/hxh hatsu learn <id>`, con el nombre que lleva cada uno en [`HATSU_MECHANICS.md`](HATSU_MECHANICS.md#los-veintiséis-nuevos).
+**Dieciocho ya se consiguen jugando,** con los [doce instructores nuevos](GUION-INSTRUCTORES.md#cómo-han-quedado-los-doce). Cinco esperan a la aldea de su familia: Campo de niebla, Mar abierto, Dos en uno, Ritual de sangre y Cinco corazones. Y de tres no está dicho quién los enseña ([IN9](DECISIONES.md#2-el-bloque-grande)): Pulso perfecto, Hilo de vida y Señor del elemento. Para probarlos: `/hxh hatsu learn <id>`, con el nombre que lleva cada uno en [`HATSU_MECHANICS.md`](HATSU_MECHANICS.md#los-veintiséis-nuevos).
 
 ![Los veintiséis iconos, por tipo de Nen](img/hatsus-nuevos.jpg)
 

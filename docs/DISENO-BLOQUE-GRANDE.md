@@ -136,7 +136,7 @@ Estos cuatro son los únicos de la Caldera con nombre propio. El resto de su gen
 
 ### Su historia, y cómo se cruzan
 
-🟦 **Cada instructor tiene su vida y sus líos con los demás.** Hablando con uno te habla de otro, te dice dónde encontrarlo y te pasa su contacto. Se hace en el bloque siguiente, para los nuevos y para los dieciocho de ahora: está en [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md), y el autor la ha confirmado.
+🟦 **Cada instructor tiene su vida y sus líos con los demás.** Hablando con uno te habla de otro, te dice dónde encontrarlo y te pasa su contacto. 🔀 **Ya están,** los nuevos y los dieciocho de antes, sin probar en juego: [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md#qué-está-construido).
 
 🟦 **Machi y Quilate** (del autor, 2027-01-01):
 

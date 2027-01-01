@@ -30,22 +30,24 @@ Hay tres maneras, y puedes mezclarlas:
 
 ![Quién te habla de quién](img/instructores-hilos.jpg)
 
-*Esquema. Los que salen en gris son estos doce.*
+*Esquema, con las caras del mod.*
+
+**Ya están los doce en el juego.** Once, con la imagen que mandaste. **Falta la de Komonrra:** lleva una skin provisional, hecha con código. Si la de la túnica verde y negra era la suya y no la de Porporoncho, [dímelo](DECISIONES.md#5-sueltas) y se cambian.
 
 | Papel o persona | Nombre | Cómo es | Archivo | Skin o 3D | Hecho |
 |---|---|---|---|---|---|
-| **Machi** | ✅ | Coleta alta, ropa de coser y una almohadilla de agujas en la muñeca. Hermana de Quilate | `machi.png` | ✏️ | ⬜ |
-| **Kalluto** | ✅ | Kimono oscuro, un abanico y papelitos pegados | `kalluto.png` | ✏️ | ⬜ |
-| **Melody** | ✅ | Bajita, con una flauta. Está siempre escuchando | `melody.png` | ✏️ | ⬜ |
-| **Nobunaga** | ✅ | Moño, kimono y una katana que no suelta | `nobunaga.png` | ✏️ | ⬜ |
-| **Komonrra** | ✅ | No ve, y nunca ha visto. Siempre con una túnica **verde y negra**. Da masajes | `komonrra.png` | ✏️ | ⬜ |
-| **Kuin Lila** | ✅ | Ochenta años y una espalda rectísima. Leyenda entre los Potenciadores | `kuin_lila.png` | ✏️ | ⬜ |
-| **Porporoncho Sharp** | ✅ | Pinta encima de todo, también de su ropa | `porporoncho_sharp.png` | ✏️ | ⬜ |
-| **Quilate** | ✅ | Lleno de oro de los pies a la cabeza. Hermano de Machi: que se parezcan | `quilate.png` | ✏️ | ⬜ |
-| **Virsical** | ✅ | Cava. Tierra hasta en el pelo | `virsical.png` | ✏️ | ⬜ |
-| **Ronoban** | ✅ | Barre virutas de hierro, y las virutas le siguen | `ronoban.png` | ✏️ | ⬜ |
-| **Sosta** | ✅ | Curaba a los heridos de los dos lados. Lleva tiempo en una celda | `sosta.png` | ✏️ | ⬜ |
-| **Ínfernal** | ✅ | Vive dentro de un horno. Puños quemados | `infernal.png` | ✏️ | ⬜ |
+| **Machi** | ✅ | Coleta alta, ropa de coser y una almohadilla de agujas en la muñeca. Hermana de Quilate | `machi.png` | 3D | ✅ |
+| **Kalluto** | ✅ | Kimono oscuro, un abanico y papelitos pegados | `kalluto.png` | 3D | ✅ |
+| **Melody** | ✅ | Bajita, con una flauta. Está siempre escuchando | `melody.png` | 3D | ✅ |
+| **Nobunaga** | ✅ | Moño, kimono y una katana que no suelta | `nobunaga.png` | 3D | ✅ |
+| **Komonrra** | ✅ | No ve, y nunca ha visto. Siempre con una túnica **verde y negra**. Da masajes | `komonrra.png` | ✏️ Provisional | ⬜ |
+| **Kuin Lila** | ✅ | Ochenta años y una espalda rectísima. Leyenda entre los Potenciadores | `kuin_lila.png` | 3D | ✅ |
+| **Porporoncho Sharp** | ✅ | Pinta encima de todo, también de su ropa | `porporoncho_sharp.png` | 3D | ✅ |
+| **Quilate** | ✅ | Lleno de oro de los pies a la cabeza. Hermano de Machi: que se parezcan | `quilate.png` | 3D | ✅ |
+| **Virsical** | ✅ | Cava. Tierra hasta en el pelo | `virsical.png` | 3D | ✅ |
+| **Ronoban** | ✅ | Barre virutas de hierro, y las virutas le siguen | `ronoban.png` | 3D | ✅ |
+| **Sosta** | ✅ | Curaba a los heridos de los dos lados. Lleva tiempo en una celda | `sosta.png` | 3D | ✅ |
+| **Ínfernal** | ✅ | Vive dentro de un horno. Puños quemados | `infernal.png` | 3D | ✅ |
 
 Quiénes son y qué les pasa, en [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md). 🟨 Lo de cómo visten los cuatro primeros lo he puesto yo, por si te sirve de idea. «Ínfernal» lo tengo con esa tilde.
 

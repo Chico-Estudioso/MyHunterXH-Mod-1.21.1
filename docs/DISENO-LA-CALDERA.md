@@ -65,6 +65,19 @@ Es el mismo plano, pero cada una está en un momento diferente. Así, encontrar 
 - **El cofre del sótano** tiene un cierre de vapor. No se abre ni se rompe hasta que lo haya, y dentro están los minerales.
 - Lo que se arregla se guarda con el mundo: se puede hacer en varios días o entre varios.
 
+### Cuatro que sí tienen nombre
+
+🔀 Son [instructores](GUION-INSTRUCTORES.md#cómo-han-quedado-los-doce), y lo que cuentan no se sale de los cuatro hechos de arriba.
+
+| Quién | Dónde | Qué cambia en el plano 🟨 |
+|---|---|---|
+| **Virsical** | En la encendida, en su puesto del mercado | Agujeros en el mostrador y alrededor. Su casa está enterrada bajo la puerta de la fábrica |
+| **Ronoban** | En la encendida, a la puerta de la fábrica | Nada |
+| **Sosta** | En la tomada, abajo | Una celda en el sótano, con un hueco en la reja para hablarle. Se abre al liberar el pueblo |
+| **Ínfernal** | En la apagada, dentro del último horno | Ese horno está hueco y es su cuarto. Sale cuando se enciende |
+
+El plano sigue siendo el mismo en las tres. En la encendida y en la apagada, la celda es un cuarto abierto, con las mismas cosas dentro.
+
 ## La Prensa
 
 Es la recompensa de verdad, y sirve a las seis razas.
