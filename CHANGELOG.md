@@ -27,7 +27,15 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
-## [0.140.0] — En preparación — El Corazón Carmesí, los Guardianes, la máquina de la Caldera y los doce de la serie, con su cuerpo (#363)
+## [0.141.0] — 2027-01-01 — Los doce de la serie, en el juego (#367)
+
+- **Gon, Killua, Kurapika, Leorio, Netero, Biscuit, Silva, Ging, Morel, Shizuku, Kortopi y Pairo salen con su cuerpo,** en el mundo, en sus lecciones, en los duelos y en las pantallas.
+- **Cada uno, de su tamaño:** los niños son más bajos; Silva y Morel, más grandes. Su vida, su daño y su caja de golpes no cambian.
+- **No patinan:** andan al ritmo de lo que avanzan, deprisa o despacio.
+- **En las llamadas se les ve la cara a todos,** también a los niños, y los grandes caben enteros en su recuadro.
+- **Silva estrena skin** también con `visuals_3d` apagado. Los otros once, con él apagado, siguen como siempre.
+
+## [0.140.0] — 2027-01-01 — El Corazón Carmesí, los Guardianes, la máquina de la Caldera y los doce de la serie, con su cuerpo (#363)
 
 **Todavía no se ven en el juego.** Están los siete.
 

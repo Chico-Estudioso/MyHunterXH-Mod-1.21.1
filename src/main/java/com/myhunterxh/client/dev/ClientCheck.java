@@ -508,6 +508,7 @@ public final class ClientCheck {
         }
         for (String part : new String[] {"lanzados", "cuerpo", "mente"}) if (does(part)) looks(mc, part);
         if (does("cuerpo")) looks(mc, "nacimiento");
+        if (does("bestias")) BodyCheck.plan(mc);
         if (does("bestias")) for (Pair pair : Pair.values()) if (BeastForm.of(pair) != null) beast(mc, pair);
         if (does("calamidades")) LairCheck.plan(mc);
         if (does("guaridas")) {
