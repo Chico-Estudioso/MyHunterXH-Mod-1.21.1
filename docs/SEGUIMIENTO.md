@@ -541,13 +541,13 @@ Pedido por el autor el 2026-12-31. Diseño: [`DISENO-GIGANTES.md`](DISENO-GIGANT
 
 | Código | Qué | Estado |
 |---|---|---|
-| E1 | Modelos del [Corazón Carmesí](blockbench/CARMESI.md): hechos los cuerpos del Corazón Escarlata, la Arteria, la Vena y el Sangrador, sin enganchar. Faltan el Forzado y los Púrpura | 🔨 |
+| E1 | Modelos del [Corazón Carmesí](blockbench/CARMESI.md): hechos los cuerpos del Corazón Escarlata, la Arteria, la Vena, el Sangrador y el Forzado, sin enganchar. Faltan los Púrpura, [sencillos](PLAN-NUEVA-ERA.md#en-paralelo-entidades-en-blockbench) | 🔨 |
 | E2 | Modelo del Primero | ⬜ Antes, bocetos: lo elige el autor |
 | E3 | 9 bestias de Nen | 🔀 Las 9, en `main`: el Pegaso (#333) y el Grifo, el Dragón, el Cerbero, el Kukulkán, la Hidra, el Kraken, el Fénix y el Bloop (#344). Sin jugar todavía. No se eligen al renacer hasta que lo diga el autor |
 | E3b | Las ocho [Calamidades](blockbench/CALAMIDADES.md) | 🔀 #347. Las ocho, en su combate. Sin jugar |
-| E4 | Modelos de los Guardianes | ⬜ |
+| E4 | Modelos de los Guardianes, sencillos: cuerpo de jugador, algo más grandes, y buena textura | ⬜ |
 | E5 | Modelos de los 7 jefes: cuerpos hechos, sin enganchar | 🔨 |
-| E6 | Modelos de mentores | ⬜ |
+| E6 | Los doce de la serie que siguen sin modelo (Gon, Killua, Kurapika, Leorio, Netero, Biscuit, Silva, Ging, Morel, Shizuku, Kortopi y Pairo): sencillos, de una plantilla y con su textura de siempre | ⬜ |
 | E7 | Los 16 objetos que abren una interfaz o se empuñan, en 3D en la mano ([receta](blockbench/RECETA-OBJETOS.md)) | 🔀 #337, en `main` |
 | U1 | Estilo común de pantallas (`NenScreen`, `PickScreen`) | 🔀 #302 |
 | U2 | Pantallas de personaje | 🔀 #302 |
@@ -1089,6 +1089,15 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ---
 
 ## Diario
+
+### 2027-01-01 — El Forzado, y lo que queda, más sencillo
+
+- **Hecho:** [el Forzado](blockbench/CARMESI.md#el-forzado), con su cuerpo: 64 huesos, 343 cubos y 25 animaciones. En la rama `claude/blockbench-carmesi`.
+- **Arreglado en la plantilla:** una pieza dibujada recta hacia arriba salía colgando hacia abajo. Comprobado con los otros diez personajes: salen idénticos.
+- **Decidido por el autor:** los NPC corrientes no tienen que ser espectaculares. Los Púrpura y los guardianes van con cuerpo de jugador, algo más grandes, con algún detalle y el trabajo puesto en la textura. De los instructores y aliados, los doce que salen en la serie y no tienen modelo: sencillos, de una plantilla y con la textura que ya tienen, retocada sin cambiar cómo son. Nadie más.
+- **Fuera de la lista:** las formas de las razas y las de los Hatsus, que ya están hechas.
+- **Orden hasta el siguiente lote:** Púrpura y Verdugo · los seis guardianes · los doce de la serie · la máquina de la Caldera.
+- **Pendiente:** el visto bueno de los cinco del Corazón Carmesí y, con él, [engancharlos](blockbench/CARMESI.md#para-engancharlos). **Nadie los ha visto en el juego.**
 
 ### 2027-01-01 — El Sangrador, con su cuerpo
 

@@ -81,6 +81,8 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `hands`, en `jefe.js` | Las manos, ya preparadas: una (`to`), las dos en espejo (`both`) o apoyadas en el suelo con el tronco doblado (`floor`) |
 | `held`, en `jefe.js` | Un bastón, una lanza o cualquier cosa larga: se dice dónde está el palo, y la mano va con él en todo momento, sin hundirse ni patinar. También a dos manos, y se puede soltar |
 | `falda.js` | Faldas, faldones y batas: coloca los paños en campana y los deja listos para `tela.js` |
+| `tela.js` con `weight` negativo | Cae hacia arriba: llamas de aura que suben solas y se quedan atrás al moverse. Ejemplo, `FLAMES` en `forzado_body.js` |
+| Luces que se apagan | Lo que brilla va en su hueso `light_*`, encima de algo oscuro; al encogerlo a 0,72 se mete dentro. Sirve para parpadear |
 | `glow_<algo>`, en `m.paint` | Que algo brille de su propio color, y no todo del mismo |
 | `cloak`, en `jefe.js` | Una capa entera en columnas de tres tramos, con una ola que la recorre. Se levanta y se abre. En la postura: `cape: [subida, abierta]`. La estrena el Corazón Escarlata |
 | `reach`, en `jefe.js` | Lleva una mano a un sitio sin buscar los giros: dónde, hacia dónde apuntan los dedos y adónde mira la palma. El codo sale solo |

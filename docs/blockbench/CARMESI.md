@@ -1,6 +1,6 @@
 # El Corazón Carmesí
 
-Aquí está cómo es cada uno del sindicato, qué gestos lleva y lo que falta para verlo en su capítulo. **Están hechos el [Corazón Escarlata](#corazón-escarlata), la [Arteria](#la-arteria-carmesí), [La Vena](#la-vena) y [El Sangrador](#el-sangrador)**, que esperan el visto bueno del autor 🟨. **No están enganchados:** en el juego siguen llevando el cuerpo de persona de siempre, con su piel.
+Aquí está cómo es cada uno del sindicato, qué gestos lleva y lo que falta para verlo en su capítulo. **Están hechos el [Corazón Escarlata](#corazón-escarlata), la [Arteria](#la-arteria-carmesí), [La Vena](#la-vena), [El Sangrador](#el-sangrador) y [El Forzado](#el-forzado)**, que esperan el visto bueno del autor 🟨. **No están enganchados:** en el juego siguen llevando el cuerpo de persona de siempre, con su piel.
 
 Son gente del mod, no de la serie. La regla es del [guion](../GUION-HISTORIA.md): **el núcleo es escarlata y los miembros, púrpura**. Nadie con nombre muere.
 
@@ -10,8 +10,8 @@ Son gente del mod, no de la serie. La regla es del [guion](../GUION-HISTORIA.md)
 | **Arteria Carmesí** | Segunda al mando. Frena y debilita, en la subasta | Que se note que manda sin levantar la voz | ✔ |
 | **La Vena** | Primera teniente, rapidísima. Aparece a tu espalda, y antes salta una chispa | Ligera y en tensión; el aviso tiene que verse en ella | ✔ |
 | **El Sangrador** | Dirige el taller donde se saca el aura. Mientras quede una máquina en pie, se cura | Alto y de taller, con sus frascos encima | ✔ |
-| **El Forzado** | No tenía Nen y le abrieron los nodos a la fuerza. Pega fuerte y dura poco | El cuerpo no le aguanta lo que lleva dentro | |
-| **Miembro y Verdugo Púrpura** | Rasos: uno de cerca y otro de lejos | Uniforme, para distinguirlos de un vistazo | |
+| **El Forzado** | No tenía Nen y le abrieron los nodos a la fuerza. Pega fuerte y dura poco | El cuerpo no le aguanta lo que lleva dentro | ✔ |
+| **Miembro y Verdugo Púrpura** | Rasos: uno de cerca y otro de lejos | Uniforme, para distinguirlos de un vistazo. Sencillos: cuerpo de jugador, algo más grandes, y el trabajo en la textura | |
 
 Los números salen de `ModWorldNpcs` y `NenConfig`. No se tocan, ni la caja de golpes tampoco.
 
@@ -90,6 +90,24 @@ En la espalda lleva el sello de quien le hizo las máquinas: la rueda dentada co
 
 Y los comunes: `sit`, `stagger`, `greet` y `talk_*`. Con `talk_left` te dice que no con el dedo: «No toques nada».
 
+## El Forzado
+
+![El Forzado desde los cuatro lados, en silueta y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-forzado-body.png)
+
+**«Me dijeron... que no dolería...»** Es un chico con su único traje, el que se puso para una entrevista de trabajo, y todavía lleva el número de candidato. El aura le ha hinchado el brazo derecho hasta reventar la manga, y se le va en llamas por las grietas. En la espalda le quedan dos grifos de la máquina del Sangrador y un trozo de manguera. 64 huesos, 343 cubos y 25 animaciones; encorvado, casi 2 bloques, como un jugador.
+
+Las grietas son de luz, nunca de sangre. Nunca ataca él: el brazo sale solo, y él va detrás.
+
+| Momento | Gestos | Qué se ve |
+|---|---|---|
+| Quieto y andando | `idle`, `walk` | Se sujeta el brazo con la otra mano. Cada segundo y medio, que es cuando pierde un punto de vida, le da un latigazo |
+| Cuando se suelta a pelear | `burst` | Se abraza el brazo, no le cabe más y revienta en llamas |
+| De cerca | `attack` (pega en el tic 3) | El brazo tira de él |
+| De lejos | `cast` (sale en el tic 10) | Lo levanta con las dos manos, y la descarga lo echa atrás a él también |
+| Al caer | `death` y `kneel` | No muere: se apaga, se mira el brazo y se dobla sobre él, respirando |
+
+Y los comunes: `sit`, `stagger`, `greet` y `talk_*`.
+
 ## Para engancharlos
 
 Cuando el autor los apruebe, en otro PR. **El Corazón:**
@@ -120,3 +138,11 @@ Cuando el autor los apruebe, en otro PR. **El Corazón:**
 2. En `WorkshopEncounter`, `talk_left` con su primera frase; `broken` cada vez que se rompa una máquina, y `alone` con la última.
 3. Al vencerlo, `death` mientras habla, en vez de desaparecer.
 4. Con `visuals_3d` apagado, el cuerpo de hoy. Fotos: quieto, andando, con una máquina rota, sin ninguna y de rodillas con los tubos vacíos.
+
+**El Forzado:**
+
+1. `forzado` se dibuja con `forzado_body` a 0,5, en los tres sitios donde sale: El cuerpo vacío, La caravana y Los nodos.
+2. En `EmptyBodyEncounter`, `burst` al soltarlo (`freeze(forzado, false)`).
+3. Al acabarse, `death` en vez de desaparecer de golpe.
+4. El fuego que suelta al perder vida es azul (`SOUL_FIRE_FLAME`) y el suyo es dorado: con el cuerpo nuevo, `FLAME`.
+5. Con `visuals_3d` apagado, el cuerpo de hoy. Fotos: quieto, andando, reventando y de rodillas.

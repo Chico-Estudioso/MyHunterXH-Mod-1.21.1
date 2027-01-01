@@ -37,7 +37,7 @@ module.exports = (m, mats = {}) => {
     const cube = (bone, name, mid, size, paint, r = [0, 0, 0], o = {}) => m.box(bone, id(name), mid.map((v, i) => v - size[i] / 2), size, mat(paint, o), { r, o: mid, ...opts(paint, o) });
     const spot = (bone, name, mid, size, paint, r = [0, 0, 0], o = {}) => m.flat(bone, id(name), mid.map((v, i) => v - size[i] / 2), size, 'light', { r, o: mid, ...opts(paint, { sheet: 'light', ...o }) });
     // El giro que lleva una pieza que cuelga recta a ir de a a b, sin que se retuerza
-    const frame = (a, b) => { const v = c.less(b, a), L = c.far(v), q = v.map(x => -x / L), k = 1 / (1 + Math.max(q[1], -0.9999)), [x, , z] = q; return { L, r: s.euler([[1 - x * x * k, x, -x * z * k], [-x, q[1], -z], [-x * z * k, z, 1 - z * z * k]]) }; };
+    const frame = (a, b) => { const v = c.less(b, a), L = c.far(v), q = v.map(x => -x / L), k = 1 / (1 + Math.max(q[1], -0.9999)), [x, , z] = q; if (q[1] < -0.9999) return { L, r: [180, 0, 0] }; /* recta hacia arriba: media vuelta */ return { L, r: s.euler([[1 - x * x * k, x, -x * z * k], [-x, q[1], -z], [-x * z * k, z, 1 - z * z * k]]) }; };
     const limb = (bone, name, a, b, w, d, paint, o = {}) => {
         const f = frame(a, b), L = Math.max(1, Math.round(f.L));
         m[o.flat ? 'flat' : 'box'](bone, id(name), [a[0] - w / 2, a[1] - L, a[2] - d / 2], [w, L, d], o.flat ? 'light' : mat(paint, o), { r: f.r, o: a, ...opts(paint, o.flat ? { sheet: 'light', ...o } : o) });
