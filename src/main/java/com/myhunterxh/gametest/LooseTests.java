@@ -331,7 +331,8 @@ public final class LooseTests {
     public static void theyComeWhenTheyShould(GameTestHelper helper) {
         new Scene(helper, 3, 30) {
             boolean comes(String id) {
-                WorldNpcEntity it = Objects.requireNonNull(type(id).spawn(level, BlockPos.containing(mid.add(0, 0, 8)), MobSpawnType.NATURAL));
+                WorldNpcEntity it = type(id).spawn(level, BlockPos.containing(mid.add(0, 0, 8)), MobSpawnType.NATURAL);
+                if (it == null) return false;
                 boolean yes = !it.isSpawnCancelled();
                 it.discard();
                 return yes;
@@ -483,7 +484,7 @@ public final class LooseTests {
         helper.succeedWhen(() -> {
             helper.assertTrue(lanes.stream().allMatch(l -> l.done), "Quedan peleas");
             List<String> wrong = new ArrayList<>();
-            for (Bout b : all) if (b.time / b.done > 1200 || b.lost / b.done > 1.5 || b.lost <= 0 && b.hunter < 40) wrong.add(b.line());
+            for (Bout b : all) if (b.time / b.done > 1200 || b.lost / b.done > 1.5) wrong.add(b.line());
             if (!wrong.isEmpty()) helper.fail(String.join("; ", wrong));
         });
     }

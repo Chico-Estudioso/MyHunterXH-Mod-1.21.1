@@ -303,8 +303,34 @@ recompra las cartas a una cuarta parte, así que nunca se gana dinero comprando 
 Suben **un nivel por cada cinco tuyos** desde que empiezan a salir. Su vida crece con `nivel^0,4`: deprisa al principio y luego casi nada,
 así que tu fuerza los deja atrás. Se miden al empezar la pelea, y al renacer vuelven a empezar.
 
-**Medido en la CI** (`FoeTests`, líneas `ENEMIGO`): golpes de espada que aguantan · parte de tu vida que quita uno suyo. Tú, en Ten y con los
-seis atributos a tu nivel: hierro hasta el 12, diamante hasta el 39 y netherita después, sin encantar.
+**Los que nacen con Nen y salen sueltos van aparte** (`foe_growth.loose`, desde #PRRIVAL): **dos niveles por cada cinco tuyos**, ×1,1 de vida, ×1,2 de
+golpe y solo la mitad de su Ten perdonada. Es la curva D de [`PROPUESTA-DIFICULTAD.md`](docs/PROPUESTA-DIFICULTAD.md), la que eligió el autor. Los cinco nuevos llevan
+su propio ritmo (`foe_growth.own`): 0,4 niveles por cada uno tuyo el que despierta contigo, y 0,5 los demás.
+
+**Los que salen sueltos, en cuentas** (`curva.py`; 🔀 sin medir en la CI): golpes de espada que aguantan · parte de tu vida que quita uno suyo. Tú, en Ten y
+con los seis atributos a tu nivel: hierro hasta el 12, diamante hasta el 39 y netherita después, sin encantar.
+
+| Enemigo | Su nivel | Tú 1 | Tú 12 | Tú 23 | Tú 39 | Tú 62 | Tú 100 |
+|---|---|---|---|---|---|---|---|
+| Delincuente con Nen | 3 → 43 | 4 · 12,1 % | 6 · 12,0 % | 5 · 6,2 % | 6 · 5,5 % | 5 · 5,9 % | 7 · 6,3 % |
+| El que despierta contigo | 10 → 50 | 2 · 8,7 % | 3 · 18,6 % | 3 · 7,6 % | 3 · 6,2 % | 4 · 6,2 % | 3 · 6,1 % |
+| Asesino a Sueldo | 11 → 46 | — | 6 · 11,4 % | 6 · 5,2 % | 5 · 4,7 % | 7 · 4,7 % | 6 · 4,7 % |
+| Miembro Púrpura | 8 → 43 | — | 5 · 13,4 % | 4 · 6,1 % | 5 · 5,8 % | 4 · 6,1 % | 5 · 6,2 % |
+| Veterano de la mafia | 15 → 59 | — | 8 · 12,3 % | 6 · 5,9 % | 6 · 5,1 % | 7 · 5,3 % | 6 · 5,4 % |
+| Cazador Renegado | 21 → 52 | — | — | 8 · 6,5 % | 7 · 5,3 % | 9 · 5,3 % | 8 · 5,0 % |
+| Mercenario de Élite | 23 → 54 | — | — | 9 · 7,8 % | 8 · 6,2 % | 10 · 6,2 % | 9 · 5,7 % |
+| El del escudo, sin él | 23 → 62 | — | — | 8 · 9,3 % | 11 · 8,0 % | 9 · 8,3 % | 8 · 8,3 % |
+| Guardia Real | 38 → 62 | — | — | — | 16 · 7,4 % | 12 · 6,7 % | 10 · 5,9 % |
+| El que te persigue | 36 → 67 | — | — | — | 17 · 6,0 % | 13 · 6,0 % | 11 · 5,8 % |
+| Tirador | 36 → 67 | — | — | — | 13 · 5,3 % | 11 · 5,3 % | 9 · 5,1 % |
+
+- **El escudo** aguanta el 40 % de su vida máxima, cubre 140 grados y gira 3 por tick. Roto, 16 ticks parado y 60 al descubierto (`knacks.shield`).
+- **Despertar** son 24 ticks sin defensa (`knacks.wakes`). **El rastro** se sigue hasta 48 bloques, y se pierde con 60 ticks de Zetsu lejos o a cubierto (`knacks.chase`).
+- **Dan 1 de experiencia por nivel suyo**; los demás, 0,5.
+- **La calle se retira:** de los Matones, Mafiosos y Guardias sueltos deja de salir el 25 % con ★1, el 50 % con ★2 y el 75 % desde ★3 (`spawn.street_fade`).
+- **Una pelea entera** la mide `LooseTests` en las líneas `SUELTO`: cuánto dura y qué parte de la vida quita. Todavía no ha pasado por la CI.
+
+**Los de la calle en cualquier sitio, y los demás cuando los pone un campamento, un suceso o una trama. Medido en la CI** (líneas `ENEMIGO` de antes de #PRRIVAL), con lo mismo:
 
 | Enemigo | Su nivel | Tú 1 | Tú 12 | Tú 23 | Tú 39 | Tú 62 | Tú 100 |
 |---|---|---|---|---|---|---|---|
@@ -320,7 +346,7 @@ seis atributos a tu nivel: hierro hasta el 12, diamante hasta el 39 y netherita 
 | Guardia Real | 38 → 50 | — | — | — | 15 · 6,1 % | 11 · 4,9 % | 9 · 3,6 % |
 
 - **El Nen** lo despiertan al nivel 12 suyo (`awaken_level`): el Matón, cuando tú llegas al 54.
-- **La regla**: los del principio caen de un golpe a nivel 100; los que ya salen fuertes, no. `FoeTests` falla si se rompe.
+- **La regla**: los de la calle caen de un golpe a nivel 100, y los sueltos que nacen con Nen aguantan de 5 a 10. `FoeTests` falla si se rompe.
 - **En Pórpora manda la zona** (§11): solo crecen para quien le saca más de 20 niveles.
 - No crecen los de la historia ni los de un combate de jefe.
 - Los números de partida están en `ModWorldNpcs` y son los que tiene a su nivel de salida.

@@ -58,6 +58,9 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
   Pantalla: `StarTrialScreen`. Doc: `DISENO-RITMO.md`.
 - **Enemigos corrientes** ✅ (sin confirmar en juego): `FoeGrowth` los pone a la altura del jugador al empezar la pelea (`FoeEvents`), mucho
   más despacio que él. Partida en `ModWorldNpcs`, reglas en la sección `foe_growth`, medidos por `FoeTests`. `BALANCE.md` §13.
+  - 🔀 **Los que salen sueltos crecen más** (curva D): `FoeGrowth.appeared` apunta quién lo es. Los de un campamento, un suceso o una trama siguen como estaban.
+  - 🔀 **Cinco nuevos**, solo sueltos: el que despierta contigo, el veterano de la mafia, el del escudo, el que te persigue y el tirador. Lo que solo sabe hacer uno es un `foe/Knack`; config `knacks`. Medidos por `LooseTests`.
+    🟨 **Nombres y lore pendientes**: van con el de su papel. Doc: `PROPUESTA-DIFICULTAD.md`.
 - **Combate** ✅: `NenCombat` (multiplicadores por cobertura + **Colapso de Aura**), `NenRegeneration`.
 - **Clanes/roles/tipos** ✅: `HunterClan`+`ClanPassives`, `HunterRole`+`profession/`, `NenType` (6+UNKNOWN, hexágono).
 - **Gigantes** 🔀 (`giant/`): los combates de Kolumflower y PilarDeath, con los ataques que su modelo ya tenía animados. Aún fuera de la historia: `/hxh gigante <cuál>`. Config `giants`. Doc: `DISENO-GIGANTES.md`.

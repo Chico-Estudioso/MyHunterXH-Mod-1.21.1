@@ -599,7 +599,7 @@ El autor la dejó a mi criterio (2027-01-01): un mod medio difícil, donde saber
 | Código | Qué | Estado | PR |
 |---|---|---|---|
 | DF-1 | A los jefes se llega progresando: la carta pide ★3 o la isla ganada, y cada jefe tiene un nivel del que no baja | 🔀 | #PRRIVAL |
-| DF-2 | Los enemigos corrientes: cuatro curvas comparadas, para que elija el autor | 🎨 | |
+| DF-2 | Los enemigos que salen sueltos, más duros (la curva D), y cinco nuevos. **Pendiente: sus nombres y su lore**, que los pone el autor | 🔀 | #PRRIVAL |
 
 ### En paralelo
 
@@ -1197,11 +1197,25 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T556 | Volver en el aire | #364 | 🔀 | Que te peguen volando: bajas despacio, sin hacerte daño |
 | T557 | Armazón y Rampage | #364 | 🔀 | `/hxh raza forma armazon` y `rampage`. Solo cómo pelean: el cuerpo es prestado |
 | T570 | La carta de Illumi, demasiado pronto | #PRRIVAL | 🔀 | Fabrícala con ★1 y mírala en el Libro: el botón dice qué falta, y la carta no se gasta |
+| T571 | El que despierta contigo | #PRRIVAL | 🔀 | Con nivel 5 o más, `/summon myhunterxh:despierta_contigo`. ¿Se nota que está despertando? ¿Da tiempo a pegarle? |
+| T572 | El del escudo | #PRRIVAL | 🔀 | `/summon myhunterxh:escudo_nen`. ¿Se ve hacia dónde lo tiene? Rodéalo, y luego rómpelo con un Ko |
+| T573 | El que te persigue | #PRRIVAL | 🔀 | `/summon myhunterxh:perseguidor_nen ~30 ~ ~`. ¿Se le oye venir? Despístalo con Zetsu detrás de algo |
+| T574 | El veterano y el tirador | #PRRIVAL | 🔀 | `/summon myhunterxh:veterano_mafia` y `tirador_nen`. ¿Se distinguen de los de siempre? |
+| T575 | La curva nueva | #PRRIVAL | 🔀 | Juega normal en cada estrella. ¿Medio difícil, o cansa? ¿Sigues sintiéndote fuerte con la calle? |
 | T539 | Los Hatsus de la aldea | #361 | 🔀 | `/hxh raza <cuál>` y `/hxh raza aldea`. Los seis. ¿Alguno no sirve para nada? |
 
 ---
 
 ## Diario
+
+### 2027-01-01 — Los enemigos del mundo, medio difíciles (#PRRIVAL)
+
+- **Decidido por el autor:** la curva D, los cinco enemigos nuevos, y que a nivel 100 los sueltos con Nen aguanten de 5 a 10 golpes. Los nombres y el lore de los cinco se deciden aparte.
+- **DF-2.** Los que salen sueltos llevan sus propios números. Los que pone un campamento, un suceso o una trama siguen como estaban.
+- **Los cinco**, cada uno con lo suyo: el que despierta contigo, el del escudo, el que te persigue, el veterano de la mafia y el tirador. Van con el nombre de su papel.
+- **Medida nueva en la CI:** una pelea suelta entera contra cada uno, en las líneas `SUELTO`. Con ellas hay que volver a pasar `curva.py calibrar`.
+- **Visto de paso, sin tocar:** el Zetsu no despista a los enemigos corrientes, solo a los monstruos de Minecraft. El único que te pierde el rastro es el que te persigue.
+- **Sin probar en juego:** T571 a T575.
 
 ### 2027-01-01 — A los jefes se llega progresando (#PRRIVAL)
 

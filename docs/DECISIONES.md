@@ -82,21 +82,12 @@ Los argumentos los confirmaste tú; esto son detalles que puse yo. **Ya están e
 | **[Cazador de Tesoros](GUION-SIEMPRE-LLEGA-ANTES.md)** | Lance era amigo de quien hizo las tumbas, y lo olvidó: lo que se encierra en la caja, se olvida. Se insinúa algo de renacer. El tercer trozo del mapa sale de los cofres de campamentos y sitios con guardia |
 | **[Médico](GUION-LA-MISMA-CUENTA.md)** | Lázaro era quien decía en la ventanilla que no quedaban camas. Para cerrarle la técnica, tiene que querer él. El remedio de la última página es «Quedarse». Y el Invierno: arder quema la mitad, y mojarse da hambre |
 
-## 8. La dificultad de los enemigos
-
-Cuatro curvas comparadas, con su gráfica, en **[`PROPUESTA-DIFICULTAD.md`](PROPUESTA-DIFICULTAD.md)**. No se ha construido nada.
-
-| | Pregunta | Lo que haría |
-|---|---|---|
-| **DF1** | ¿Qué curva? **A**, como hoy · **B**, los mismos más duros · **C**, los mismos en más cantidad · **D**, algo más duros y tres nuevos | La D, en dos partes: primero los números y luego los nuevos |
-| **DF2** | A nivel 100, ¿cuánto tienen que aguantar los sueltos que nacen con Nen? **a)** De 5 a 10 golpes · **b)** De 1 a 5, y hasta 9 el Guardia Real, como ahora | La a. La calle sigue cayendo de uno. Con la b no se puede hacer la D entera |
-| **DF3** | Los nuevos, ¿**tres** o **cinco**? ¿Y quiénes son? Solo he puesto su papel | Tres. Los otros dos dan variedad, pero la curva sale casi igual |
-
 ## Cerradas hace poco
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
 - ✅ **Sin subidones de poder** (2027-01-01): el reparto de fuerza de Hunter × Hunter ya está bien, y tocarlo sería un error. No habrá potenciadores ni transformaciones sueltas, y el Ojo de Aura se queda como está.
+- ✅ **DF1 a DF3** (2027-01-01): la curva D, con los cinco enemigos nuevos, y a nivel 100 los sueltos con Nen aguantan de 5 a 10 golpes. Hecho: [`PROPUESTA-DIFICULTAD.md`](PROPUESTA-DIFICULTAD.md). **Pendiente: nombres y lore de los cinco**, que el autor decide aparte. De momento llevan el de su papel.
 - ✅ **La dificultad, a mi criterio** (2027-01-01): que sea un mod medio difícil, donde saber mucho de Minecraft no baste para saltarse a un jefe. Lo hecho, en [`BALANCE.md`](../BALANCE.md) §6.
 - ✅ **El bloque grande y JV1 a JV8** (2027-01-01): todo lo decidido está en [`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md) y en [`PROPUESTA-FAMILIAS.md`](PROPUESTA-FAMILIAS.md). Se quitan los cinco sellos que protegían el terreno y la nata «Ojos encendidos».
 - ✅ **O1 a O8** (2027-01-01): el guion de [`¿De dónde vengo?`](GUION-ORIGEN.md) vale entero, la voz habla en la visión y la aldea humana se llama **Cruelo**.

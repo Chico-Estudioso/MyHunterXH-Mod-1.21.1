@@ -294,17 +294,21 @@ Se toca con `ModSounds.play`. **Hecho desde cero y en mono**: nada de audio de o
 Antes de tocar un número de los enemigos corrientes, mira qué le pasa a la curva entera. Son segundos y no hace falta abrir el juego:
 
 ```
-python3 art_templates/balance/curva.py                         cuánta vida cuesta un encuentro a cada nivel, hoy y en cada propuesta
+python3 art_templates/balance/curva.py                         cuánta vida cuesta un encuentro a cada nivel: lo que hay (D) y las otras tres
 python3 art_templates/balance/curva.py enemigo <id>            uno solo, de nivel 1 a 100
 python3 art_templates/balance/curva.py calibrar <registro>     lo compara con lo que midió la CI
 python3 art_templates/balance/curva.py dibujar                 rehace las gráficas
 ```
 
 - **Lee los números del código** (`NenConfig`, `ModWorldNpcs` y las apariciones). Un cambio tuyo ya cuenta.
-- **Las fórmulas están copiadas.** Si cambias una de `CombatNenEvents`, `FoeGrowth`, `NenAttributes`, `NenCombatGoal`, `Reflex` o `Band`, cámbiala también ahí.
-- **Calibra antes de fiarte.** El registro es el del trabajo `build` de la CI: busca las líneas `ENEMIGO` y `ESCUADRON`. Las de los golpes tienen que salir iguales.
-- **Para probar una idea**, añade una línea a `CURVES`. Un enemigo que aún no existe es un `Foe`, como los de `NEW`.
+- **Las fórmulas están copiadas.** Si cambias una de `CombatNenEvents`, `FoeGrowth`, `NenAttributes`, `NenCombatGoal`, `Reflex`, `Knack` o `Band`, cámbiala también ahí.
+- **Calibra antes de fiarte.** El registro es el del trabajo `build` de la CI: busca las líneas `ENEMIGO`, `SUELTO` y `ESCUADRON`. Las de los golpes tienen que salir iguales.
+- **Para probar una idea**, añade una línea a `CURVES`. Un enemigo nuevo se pone en `ModWorldNpcs` con su `npc_<id>.json`, y las cuentas ya lo ven.
 - **No sabe de Hatsus, de esquivar ni de costumbres**, ni de los jefes. Después manda la CI, y luego jugarlo.
+
+**Un enemigo corriente nuevo**, en este orden: su línea en `ModWorldNpcs` y su huevo en `ModItems` · `neoforge/biome_modifier/npc_<id>.json` · su aspecto, una función en
+`art_templates/foes/generar.py` · `foe/Habits` · `phone/Bestiary` · `hunt/PreyBook` · `events/NpcDropEvents` · los textos · su fila en `FoeTests`. `LooseTests` juega sola la pelea de todos los que salen sueltos. Si sube a
+su ritmo, `foe_growth.own`; si sabe algo que nadie más, una clase que hereda de `foe/Knack` y su línea en `Knack.of`.
 
 Salió de [`PROPUESTA-DIFICULTAD.md`](PROPUESTA-DIFICULTAD.md).
 
