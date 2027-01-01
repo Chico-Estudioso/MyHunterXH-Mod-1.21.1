@@ -1,0 +1,372 @@
+{
+ "titulo": "Quién te habla de quién",
+ "gente": {
+  "razor": {
+   "nombre": "Razor",
+   "x": 1,
+   "y": 4,
+   "tipo": "EMISOR",
+   "piel": "razor.png"
+  },
+  "ging": {
+   "nombre": "Ging",
+   "x": 11,
+   "y": 4,
+   "tipo": "ESPECIALISTA",
+   "piel": "ging.png"
+  },
+  "gon": {
+   "nombre": "Gon",
+   "x": 22,
+   "y": 4,
+   "tipo": "POTENCIADOR",
+   "piel": "gon.png"
+  },
+  "killua": {
+   "nombre": "Killua",
+   "x": 33,
+   "y": 4,
+   "tipo": "TRANSMUTADOR",
+   "piel": "killua.png"
+  },
+  "kalluto": {
+   "nombre": "Kalluto",
+   "x": 45,
+   "y": 4,
+   "tipo": "MANIPULADOR"
+  },
+  "silva": {
+   "nombre": "Silva",
+   "x": 57,
+   "y": 4,
+   "tipo": "TRANSMUTADOR",
+   "piel": "silva.png"
+  },
+  "illumi": {
+   "nombre": "Illumi",
+   "x": 45,
+   "y": 27,
+   "tipo": "MANIPULADOR",
+   "piel": "illumi.png"
+  },
+  "hisoka": {
+   "nombre": "Hisoka",
+   "x": 63,
+   "y": 30,
+   "tipo": "TRANSMUTADOR",
+   "piel": "hisoka.png"
+  },
+  "leorio": {
+   "nombre": "Leorio",
+   "x": 13,
+   "y": 31,
+   "tipo": "EMISOR",
+   "piel": "leorio.png"
+  },
+  "sosta": {
+   "nombre": "Sosta",
+   "x": 1,
+   "y": 31,
+   "tipo": "EMISOR"
+  },
+  "kurapika": {
+   "nombre": "Kurapika",
+   "x": 25,
+   "y": 31,
+   "tipo": "CONJURADOR",
+   "piel": "kurapika.png"
+  },
+  "pairo": {
+   "nombre": "Pairo",
+   "x": 20,
+   "y": 55,
+   "tipo": "ESPECIALISTA",
+   "piel": "pairo.png"
+  },
+  "melody": {
+   "nombre": "Melody",
+   "x": 38,
+   "y": 44,
+   "tipo": "MANIPULADOR"
+  },
+  "pouf": {
+   "nombre": "Pouf",
+   "x": 38,
+   "y": 68,
+   "tipo": "MANIPULADOR",
+   "piel": "pouf.png"
+  },
+  "meruem": {
+   "nombre": "Meruem",
+   "x": 26,
+   "y": 80,
+   "tipo": "EMISOR",
+   "piel": "meruem.png"
+  },
+  "komonrra": {
+   "nombre": "Komonrra",
+   "x": 12,
+   "y": 80,
+   "tipo": "TRANSMUTADOR"
+  },
+  "neferpitou": {
+   "nombre": "Neferpitou",
+   "x": 26,
+   "y": 100,
+   "tipo": "CONJURADOR",
+   "piel": "neferpitou.png"
+  },
+  "morel": {
+   "nombre": "Morel",
+   "x": 52,
+   "y": 55,
+   "tipo": "MANIPULADOR",
+   "piel": "morel.png"
+  },
+  "infernal": {
+   "nombre": "Ínfernal",
+   "x": 52,
+   "y": 80,
+   "tipo": "POTENCIADOR"
+  },
+  "lila": {
+   "nombre": "Kuin Lila",
+   "x": 67,
+   "y": 80,
+   "tipo": "POTENCIADOR"
+  },
+  "biscuit": {
+   "nombre": "Biscuit",
+   "x": 82,
+   "y": 80,
+   "tipo": "POTENCIADOR",
+   "piel": "biscuit.png"
+  },
+  "machi": {
+   "nombre": "Machi",
+   "x": 83,
+   "y": 24,
+   "tipo": "TRANSMUTADOR"
+  },
+  "quilate": {
+   "nombre": "Quilate",
+   "x": 97,
+   "y": 26,
+   "tipo": "CONJURADOR"
+  },
+  "virsical": {
+   "nombre": "Virsical",
+   "x": 97,
+   "y": 50,
+   "tipo": "MANIPULADOR"
+  },
+  "ronoban": {
+   "nombre": "Ronoban",
+   "x": 97,
+   "y": 74,
+   "tipo": "MANIPULADOR"
+  },
+  "nobunaga": {
+   "nombre": "Nobunaga",
+   "x": 83,
+   "y": 50,
+   "tipo": "POTENCIADOR"
+  },
+  "uvogin": {
+   "nombre": "Uvogin",
+   "x": 68,
+   "y": 53,
+   "tipo": "POTENCIADOR",
+   "piel": "uvogin.png"
+  },
+  "shizuku": {
+   "nombre": "Shizuku",
+   "x": 71,
+   "y": 4,
+   "tipo": "CONJURADOR",
+   "piel": "shizuku.png"
+  },
+  "kortopi": {
+   "nombre": "Kortopi",
+   "x": 84,
+   "y": 4,
+   "tipo": "CONJURADOR",
+   "piel": "kortopi.png"
+  },
+  "sharp": {
+   "nombre": "Porporoncho Sharp",
+   "x": 97,
+   "y": 4,
+   "tipo": "CONJURADOR"
+  }
+ },
+ "lineas": [
+  [
+   "machi",
+   "quilate",
+   "asunto"
+  ],
+  [
+   "nobunaga",
+   "uvogin",
+   "asunto"
+  ],
+  [
+   "kortopi",
+   "sharp",
+   "asunto"
+  ],
+  [
+   "leorio",
+   "sosta",
+   "asunto"
+  ],
+  [
+   "meruem",
+   "komonrra",
+   "asunto"
+  ],
+  [
+   "lila",
+   "biscuit",
+   "asunto"
+  ],
+  [
+   "virsical",
+   "ronoban",
+   "asunto"
+  ],
+  [
+   "gon",
+   "ging",
+   "asunto"
+  ],
+  [
+   "killua",
+   "illumi",
+   "linaje"
+  ],
+  [
+   "killua",
+   "kalluto",
+   "linaje"
+  ],
+  [
+   "silva",
+   "kalluto",
+   "linaje"
+  ],
+  [
+   "silva",
+   "illumi",
+   "linaje"
+  ],
+  [
+   "kurapika",
+   "pairo",
+   "linaje"
+  ],
+  [
+   "kurapika",
+   "melody",
+   "linaje"
+  ],
+  [
+   "gon",
+   "killua",
+   "habla"
+  ],
+  [
+   "ging",
+   "razor",
+   "habla"
+  ],
+  [
+   "leorio",
+   "kurapika",
+   "habla"
+  ],
+  [
+   "hisoka",
+   "illumi",
+   "habla"
+  ],
+  [
+   "hisoka",
+   "machi",
+   "habla"
+  ],
+  [
+   "melody",
+   "pouf",
+   "habla"
+  ],
+  [
+   "pouf",
+   "meruem",
+   "habla"
+  ],
+  [
+   "neferpitou",
+   "meruem",
+   "habla"
+  ],
+  [
+   "morel",
+   "melody",
+   "habla"
+  ],
+  [
+   "morel",
+   "infernal",
+   "habla"
+  ],
+  [
+   "infernal",
+   "lila",
+   "habla"
+  ],
+  [
+   "komonrra",
+   "pairo",
+   "habla"
+  ],
+  [
+   "quilate",
+   "virsical",
+   "habla"
+  ],
+  [
+   "nobunaga",
+   "machi",
+   "habla"
+  ],
+  [
+   "nobunaga",
+   "shizuku",
+   "habla"
+  ],
+  [
+   "shizuku",
+   "kortopi",
+   "habla"
+  ]
+ ],
+ "clases": {
+  "habla": {
+   "color": "#59627a",
+   "ancho": 3,
+   "texto": "Te habla de"
+  },
+  "linaje": {
+   "color": "#b05a8c",
+   "ancho": 5,
+   "texto": "Se guarda para su linaje"
+  },
+  "asunto": {
+   "color": "#ffcf4a",
+   "ancho": 7,
+   "texto": "Un asunto entre dos"
+  }
+ }
+}
