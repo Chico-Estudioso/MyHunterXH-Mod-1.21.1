@@ -50,7 +50,7 @@ public final class Cuervo extends Traveller {
     /** El sitio que mira, o null si está demasiado lejos. No pregunta por terreno que no esté a la vista. */
     @Nullable
     public static Vec3 place(ServerPlayer p) {
-        double far = Math.min(cfg().formCallRange.get(), 16.0 * p.server.getPlayerList().getViewDistance());
+        double far = Math.min(cfg().formCallRange.get(), 16.0 * Math.max(2, p.server.getPlayerList().getViewDistance()));
         Vec3 eye = p.getEyePosition();
         BlockHitResult hit = p.level().clip(new ClipContext(eye, eye.add(p.getLookAngle().scale(far)), ClipContext.Block.OUTLINE, ClipContext.Fluid.ANY, p));
         return hit.getType() == HitResult.Type.MISS ? null : Vec3.atCenterOf(hit.getBlockPos().relative(hit.getDirection()));

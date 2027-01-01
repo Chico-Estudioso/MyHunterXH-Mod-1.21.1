@@ -96,6 +96,12 @@ public final class Forms {
         sync(p);
     }
 
+    /** Le quita la espera: la tiene lista ya. */
+    public static void rested(ServerPlayer p) {
+        NenCapabilityProvider.get(p).form().setWait(0);
+        sync(p);
+    }
+
     /** ¿Puede tomar esa forma? La de su raza y ninguna más, si se la han dado o manda en la aldea de los suyos. */
     public static boolean owns(INenCapability cap, Form form) {
         if (!cap.race().is(form.race)) return false;

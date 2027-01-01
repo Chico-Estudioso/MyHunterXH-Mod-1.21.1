@@ -78,7 +78,14 @@ Un robot de casi tres bloques. 🟦 Nadie lo empuja, llega más lejos con los br
 
 Cada enemigo que vence le da cuatro segundos más, hasta 90 en total. Cuando se acaba, tienes hambre.
 
-**Pegan lo mismo que tú:** en 45 segundos hacen el daño que harías tú con tus Hatsus en ese tiempo. Se medirá en la CI, como se hizo con las fusiones, y los números de arriba se ajustan con eso.
+**Pegan lo mismo que tú:** en 45 segundos hacen el daño que harías tú con tus Hatsus en ese tiempo. Lo mide la CI, como con las fusiones (`FormTests`, líneas `FORMA`): si una quita más que tú, o se queda en menos de dos tercios, falla. Los números de arriba se ajustan con eso.
+
+Lo que faltaba por concretar, y cómo se ha hecho (🟨 todo esto se cambia si no te gusta):
+
+- **Armazón.** Los puñetazos bajan solos hacia quien tenga delante: es tan alto que, mirando al frente, pasarían por encima. El rayo del pecho sigue a tu mirada un segundo, y los diez segundos se cobran al cerrarlo: si te quedaba menos, vuelves a tu cuerpo.
+- **Rampage.** El segundo mollogón del clic busca a otro enemigo, y si no lo hay, le dan los dos al mismo. Trepa por cualquier pared, como con los mollogones de siempre. Para engancharse por segunda vez tienes tres segundos.
+- **Agarrar** no vale para mover a jefes, instructores ni jugadores: a esos va Rampage hasta ellos.
+- **Con hambre** quiere decir tres muslos, le quedase la comida que le quedase.
 
 ## Quién la tiene
 
@@ -105,6 +112,8 @@ Cada una es un modelo nuevo, con su textura. El código ya sabe cuándo suena ca
 - **Entre una cosa y otra no hace falta modelo:** los cinco segundos de transformarse los pinta el código, con plumas, niebla, agua, pelo, vapor o mollogones.
 
 Mientras no estén, el código usa los animales de Minecraft que más se parecen (loro, murciélago, delfín y lobo), y las dos de pelea no salen.
+
+Para probarlas: `/hxh raza forma` te da la de tu raza, sin esperas, y `/hxh raza forma <cuál>` te cambia de raza y te transforma ya, también en Armazón y en Rampage. El hueco de cada modelo está en `client/race/form/FormBodies`.
 
 ## Lo que se decidió
 

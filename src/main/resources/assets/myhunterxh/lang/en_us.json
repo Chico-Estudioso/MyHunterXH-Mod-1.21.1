@@ -1262,6 +1262,8 @@
   "form.myhunterxh.no.dry": "Too long out of the water: you return to your body.",
   "form.myhunterxh.no.nobody": "There's no one within reach.",
   "form.myhunterxh.no.hook": "There's no wall or ceiling to hook there.",
+  "form.myhunterxh.given": "You now have your form: %s",
+  "form.myhunterxh.no.unknown": "There's no form called \"%s\".",
   "race.myhunterxh.humana": "Human",
   "race.myhunterxh.humana.card": "HUMAN CARD",
   "race.myhunterxh.humana.about": "Ordinary people. What they have runs in the family: they are the only ones who choose a lineage.",

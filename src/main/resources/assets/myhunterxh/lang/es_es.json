@@ -1262,6 +1262,8 @@
   "form.myhunterxh.no.dry": "Demasiado tiempo fuera del agua: vuelves a tu cuerpo.",
   "form.myhunterxh.no.nobody": "No hay nadie a tu alcance.",
   "form.myhunterxh.no.hook": "Ahí no hay pared ni techo al que engancharse.",
+  "form.myhunterxh.given": "Ya tienes tu forma: %s",
+  "form.myhunterxh.no.unknown": "No hay ninguna forma que se llame «%s».",
   "race.myhunterxh.humana": "Humana",
   "race.myhunterxh.humana.card": "CARNET HUMANO",
   "race.myhunterxh.humana.about": "La gente de siempre. Lo suyo viene de familia: es la única que elige linaje.",
