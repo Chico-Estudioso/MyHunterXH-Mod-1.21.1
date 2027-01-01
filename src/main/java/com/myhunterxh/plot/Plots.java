@@ -3,10 +3,10 @@ package com.myhunterxh.plot;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.bounty.Bounties;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.mission.MissionLog;
-import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.phone.Compass;
@@ -24,6 +24,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -75,6 +76,9 @@ public final class Plots {
         StoryDialogue.speak(p, lines, after);
     }
 
+    /** Dice esa frase, detrás de lo que ya esté sonando. */
+    public static void tell(ServerPlayer p, Component line) { StoryDialogue.speak(p, List.of(line), null); }
+
     /** Lo siguiente, en otro sitio: lo apunta, lo cuenta y pone la brújula. */
     public static void go(ServerPlayer p, Plot plot, String beat) {
         INenCapability cap = NenCapabilityProvider.get(p);
@@ -94,7 +98,7 @@ public final class Plots {
         PlotState s = plot.state(NenCapabilityProvider.get(p));
         Compass.forget(p, label(plot, s));
         s.beat(beat);
-        if (plot.script.hasPlace(beat)) point(p, plot, s);
+        if (canPoint(plot, beat)) point(p, plot, s);
         NenCapabilityProvider.sync(p);
     }
 
@@ -110,6 +114,8 @@ public final class Plots {
 
     public static void point(ServerPlayer p, Plot plot, PlotState s) { Compass.point(p, Level.OVERWORLD, s.spot(), label(plot, s)); }
 
+    private static boolean canPoint(Plot plot, String beat) { return plot.script.hasPlace(beat) && !plot.script.follows(beat); }
+
     private static String label(Plot plot, PlotState s) { return plot.key("goal." + s.beat()); }
 
     private static long now(ServerPlayer p) { return p.server.overworld().getGameTime(); }
@@ -123,14 +129,16 @@ public final class Plots {
         PlotState s = plot.state(cap);
         if (!s.isOpen()) return;
         if (!action.equals("point")) plot.script.press(p, s, action);
-        else if (plot.script.hasPlace(s.beat())) point(p, plot, s);
+        else if (canPoint(plot, s.beat())) point(p, plot, s);
     }
 
-    /** Empieza ese capítulo ahora mismo y con todo a unos pasos, sin mirar el grado. A quien no tiene profesión con trama le pone la primera. */
-    public static void jump(ServerPlayer p, int chapter) {
+    public static void jump(ServerPlayer p, int chapter) { jump(p, null, chapter); }
+
+    /** Empieza ese capítulo ahora mismo y con todo a unos pasos, sin mirar el grado. Sin decir cuál, el de su profesión; si no tiene, la primera. */
+    public static void jump(ServerPlayer p, @Nullable Plot which, int chapter) {
         INenCapability cap = NenCapabilityProvider.get(p);
-        if (Plot.of(cap) == null) Professions.choose(p, cap, HunterRole.BOUNTY);
-        Plot plot = Plot.of(cap);
+        Plot plot = which != null ? which : Plot.of(cap) != null ? Plot.of(cap) : Plot.CARTEL;
+        if (Plot.of(cap) != plot) Professions.choose(p, cap, plot.role);
         StoryDialogue.clear(p);
         StoryChoices.clear(p);
         drop(p);
@@ -171,11 +179,17 @@ public final class Plots {
         BlockPos at = it == null ? s.spot() : it.center();
         double far = p.level() == level && p.isAlive() && !p.isSpectator() ? Math.hypot(at.getX() + 0.5 - p.getX(), at.getZ() + 0.5 - p.getZ()) : Double.MAX_VALUE;
         double see = NenConfig.COMMON.happenSee.get();
+        if (it == null && far > see && far < Double.MAX_VALUE && plot.script.follows(s.beat())) {
+            at = p.blockPosition();
+            s.moveTo(at);
+            far = 0;
+        }
         if (it == null) {
             if (far > see || !level.isPositionEntityTicking(at)) return;
             // Si la anterior sigue ahí al lado, se recoge ya: no se pone una encima de otra.
+            BlockPos here = at;
             GOING.removeIf(old -> {
-                boolean near = old.owner.equals(p.getUUID()) && old.at.closerThan(at, LEAVE);
+                boolean near = old.owner.equals(p.getUUID()) && old.at.closerThan(here, LEAVE);
                 if (near) old.clean();
                 return near;
             });
@@ -241,6 +255,12 @@ public final class Plots {
     @SubscribeEvent
     public static void onBreak(final BlockEvent.BreakEvent event) {
         if (event.getPlayer() instanceof ServerPlayer p && at(p.level(), event.getPos()) != null) event.setCanceled(true);
+    }
+
+    /** Hay noches en las que nadie más se mete. */
+    @SubscribeEvent
+    public static void onTarget(final LivingChangeTargetEvent event) {
+        if (event.getNewAboutToBeSetTarget() instanceof ServerPlayer p && NOW.get(p.getUUID()) instanceof Scene it && it.isQuiet() && !(event.getEntity() instanceof CastEntity)) event.setCanceled(true);
     }
 
     // ── Al salir ──────────────────────────────────────────────────────────────

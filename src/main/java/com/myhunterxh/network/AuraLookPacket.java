@@ -47,7 +47,7 @@ public record AuraLookPacket(int entityId, boolean on, String nenType, String te
     public static AuraLookPacket of(LivingEntity p) {
         INenCapability cap = NenCapabilityProvider.get(p);
         boolean secret = p instanceof Mob;
-        return new AuraLookPacket(p.getId(), cap.isNenUnlocked() && cap.isNenActivated(), (secret ? NenType.UNKNOWN : cap.getNenType()).getSerialName(),
+        return new AuraLookPacket(p.getId(), cap.isNenUnlocked() && cap.isNenActivated() && !(secret && p.isInvisible()), (secret ? NenType.UNKNOWN : cap.getNenType()).getSerialName(),
                 AuraLook.stance(p, cap).getSerialName(), secret ? "" : cap.nameless().tint(), cap.nameless().title(),
                 worn(cap, Keepsake.Slot.REST), worn(cap, Keepsake.Slot.TRAIL), cap.getHatsuCooldown(Innate.EYES) > 0,
                 AuraLook.power(cap.getHunterLevel()), AuraLook.fill(p, cap));

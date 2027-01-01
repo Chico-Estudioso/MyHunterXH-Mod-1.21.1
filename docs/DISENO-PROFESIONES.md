@@ -1,8 +1,8 @@
 # Las profesiones: cómo se construyen
 
-🟦 **Pedido por el autor el 2026-12-31**, a partir de la [propuesta](PROPUESTA-PROFESIONES.md). Están hechos los grados de las seis y, de muestra, una entera: la de **Cazarrecompensas**. Se construye con las respuestas por defecto de OF1 a OF5. **Su trama está confirmada** desde ese mismo día: está [al final](#la-trama), y aún no hay nada de ella en el juego. Las de las otras cinco, en [`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md).
+🟦 **Pedido por el autor el 2026-12-31**, a partir de la [propuesta](PROPUESTA-PROFESIONES.md). Están hechos los grados de las seis y dos profesiones enteras: **Cazarrecompensas** y **Cazador**. Se construye con las respuestas por defecto de OF1 a OF5. Las tramas de las otras cuatro, en [`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md).
 
-La trama de Cazarrecompensas, escena por escena: [**El cartel en blanco**](GUION-CARTEL-EN-BLANCO.md).
+Escena por escena: [**El cartel en blanco**](GUION-CARTEL-EN-BLANCO.md), la de Cazarrecompensas, y [**La fase que quitaron**](GUION-LA-FASE-QUE-QUITARON.md), la de Cazador, con sus expedientes.
 
 ![El cartel recién cogido, quien lo vio, las tres pistas, señalar, las esposas y qué hacer](img/profesiones.jpg)
 

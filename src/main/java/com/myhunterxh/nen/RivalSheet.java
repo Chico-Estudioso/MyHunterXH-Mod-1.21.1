@@ -5,6 +5,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.codec.StreamCodec;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Lo que el jugador sabe de un rival: su hexágono, su vida y cómo saldría la pelea. Lo calcula siempre el servidor
  * ({@link com.myhunterxh.nen.system.RivalSheets}); el cliente solo lo dibuja.
@@ -13,9 +16,13 @@ import net.minecraft.network.codec.StreamCodec;
  * @param values    los seis atributos en el orden de {@link HunterAttribute}; -1 = no lo lees («?»)
  * @param health    vida actual, o -1 si no la lees
  * @param worst     atributo (índice) en el que más te gana de los que lees, o -1 si no te gana en ninguno
+ * @param needs     lo que más ayudaría contra él, de más a menos; vacío si no hace falta nada o si nada ayuda
  */
 public record RivalSheet(String entity, Component name, NenType type, int[] values, float health, float maxHealth,
-                         Verdict verdict, int worst) {
+                         Verdict verdict, int worst, List<Need> needs) {
+
+    /** Una sola cosa que cambiar, y cómo saldría la pelea con ella y todo lo demás igual. */
+    public record Need(Component what, Verdict then) {}
 
     /** Valor de un atributo que no cabe en la ficha: el dibujo se sale de la rejilla. */
     public static final int BEYOND = 125;
@@ -52,6 +59,11 @@ public record RivalSheet(String entity, Component name, NenType type, int[] valu
         buf.writeFloat(s.maxHealth);
         buf.writeEnum(s.verdict);
         buf.writeByte(s.worst);
+        buf.writeVarInt(s.needs.size());
+        for (Need n : s.needs) {
+            ComponentSerialization.STREAM_CODEC.encode(buf, n.what);
+            buf.writeEnum(n.then);
+        }
     }
 
     private static RivalSheet read(RegistryFriendlyByteBuf buf) {
@@ -60,7 +72,11 @@ public record RivalSheet(String entity, Component name, NenType type, int[] valu
         int t = buf.readVarInt();
         int[] values = new int[HunterAttribute.COUNT];
         for (int i = 0; i < values.length; i++) values[i] = buf.readByte();
-        return new RivalSheet(entity, name, t >= 0 && t < NenType.values().length ? NenType.values()[t] : null, values,
-                buf.readFloat(), buf.readFloat(), buf.readEnum(Verdict.class), buf.readByte());
+        float health = buf.readFloat(), maxHealth = buf.readFloat();
+        Verdict verdict = buf.readEnum(Verdict.class);
+        int worst = buf.readByte(), many = buf.readVarInt();
+        List<Need> needs = new ArrayList<>(many);
+        for (int i = 0; i < many; i++) needs.add(new Need(ComponentSerialization.STREAM_CODEC.decode(buf), buf.readEnum(Verdict.class)));
+        return new RivalSheet(entity, name, t >= 0 && t < NenType.values().length ? NenType.values()[t] : null, values, health, maxHealth, verdict, worst, needs);
     }
 }

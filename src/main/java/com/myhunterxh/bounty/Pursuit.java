@@ -454,6 +454,7 @@ public final class Pursuit {
         name(wanted);
         hold();
         step = Step.CUFFED;
+        Bounties.arrived(p, s);
         s.go(Step.CUFFED, wanted.blockPosition());
         for (Clue c : Clue.values()) s.learn(c);
         NenCapabilityProvider.sync(p);
