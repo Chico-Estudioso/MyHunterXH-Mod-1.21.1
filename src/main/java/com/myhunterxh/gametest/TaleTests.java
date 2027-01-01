@@ -94,6 +94,7 @@ public final class TaleTests {
         cap.innate().setRebirths(1);
         helper.assertTrue(Tales.of(cap) != null && origin(cap) == null, "Se cuenta la misión antes de la visión");
         cap.setHunterXP(NenProgression.xpForLevel(20));
+        NenProgression.recalculate(cap);
         cap.setHunterRank(HunterRank.HUNTER);
         for (Beat b : List.of(Beat.MARK, Beat.PAGE, Beat.TRAIL)) {
             at(cap, home, b);

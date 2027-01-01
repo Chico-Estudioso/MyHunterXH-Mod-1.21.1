@@ -137,7 +137,7 @@ public abstract class Bout extends Stage {
         for (CastEntity f : foes) {
             f.alone();
             f.getNavigation().stop();
-            f.setInvisible(false);
+            f.hide(false);
             f.setPosture(won ? Posture.KNEEL : Posture.NONE);
             f.face(p.position());
         }

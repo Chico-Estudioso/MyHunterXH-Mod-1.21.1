@@ -2576,7 +2576,7 @@ public final class NenConfig {
         formWolfFall = b.comment("Lobo: bloques desde los que cae sin hacerse dano.").defineInRange("wolf_fall", 12.0, 0.0, 256.0);
         formWolfSmell = b.comment("Lobo: por cuanto se multiplica la distancia a la que huele.").defineInRange("wolf_smell", 2.0, 1.0, 16.0);
         formDamage = b.comment("Pelea: por cuanto se multiplica todo lo que pegan, antes de contar el aura y el nivel como en un Hatsu.").defineInRange("damage", 1.35, 0.0, 100.0);
-        formFrameDamage = doubles(b, "frame_damage", "Armazon, lo que pega: el punetazo, el puno suelto a la ida y a la vuelta, la caida de los propulsores y cada toque del rayo (son diez)", 2.4, 4.0, 2.0, 5.0, 2.0);
+        formFrameDamage = doubles(b, "frame_damage", "Armazon, lo que pega: el punetazo, el puno suelto a la ida y a la vuelta, la caida de los propulsores y cada toque del rayo (son diez)", 2.1, 4.0, 2.0, 5.0, 1.5);
         formFrameRest = doubles(b, "frame_rest", "Armazon, segundos de espera: puno suelto, propulsores, cerrarse y abrir el pecho", 7.0, 9.0, 12.0, 15.0);
         formFrameReach = b.comment("Armazon: bloques a los que llegan sus punetazos.").defineInRange("frame_reach", 5.0, 1.0, 32.0);
         formFistRange = b.comment("Armazon: bloques a los que llega el puno suelto.").defineInRange("frame_fist_range", 14.0, 1.0, 64.0);

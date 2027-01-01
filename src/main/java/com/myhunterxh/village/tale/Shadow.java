@@ -45,7 +45,7 @@ public final class Shadow extends Stage {
         this.home = home;
         she = place(Kin.GUARD.who(home, 0), mid, p.position());
         she.carry(new ItemStack(Items.APPLE));
-        she.setInvisible(true);
+        she.hide(true);
         she.setCustomNameVisible(false);
     }
 
@@ -86,7 +86,7 @@ public final class Shadow extends Stage {
         }
         if (!sees(p) || she.distanceTo(p) > FIND || !p.hasLineOfSight(she)) return;
         step = Step.SPOTTED;
-        she.setInvisible(false);
+        she.hide(false);
         she.glow(Round.HIDES.type);
         burst(ParticleTypes.POOF, she.position().add(0, 1, 0), 16, 0.4, 0.03);
         sound(she.position(), SoundEvents.ILLUSIONER_MIRROR_MOVE, 1.2F);

@@ -129,6 +129,8 @@ public final class FormTests {
         s.p.setPos(s.at(0, 0.7, 2));
         s.p.doTick();
         Forms.become(s.p, Form.ORCA);
+        s.a.discard(); // los tiene tan cerca que la empujan
+        s.b.discard();
         speed(wrong, "orca", level(cruise(s, s.at(0, 0.7, 2), 100, false)).length(), cfg.formOrcaSpeed.get(), 0.05);
         check(wrong, Forms.isWorn(s.p), "la orca no aguanta en el agua");
         tank(s, corner, Blocks.AIR, Blocks.AIR);
@@ -259,6 +261,7 @@ public final class FormTests {
             check(wrong, Math.abs(s.p.getBbHeight() - tall) < 0.01, "al dejar " + form.id + " mide " + one(s.p.getBbHeight()));
         }
 
+        s.p.doTick(); // el primer tick da la Mesa de Alquimia a quien ya tiene nivel: que no caiga en mitad de la cuenta
         bare(s, Form.LOBO);
         var bag = s.p.getInventory();
         for (int i = 0; i < bag.getContainerSize(); i += 5) bag.setItem(i, new ItemStack(Items.COBBLESTONE, i + 1));
@@ -404,7 +407,7 @@ public final class FormTests {
             }
         }, s -> s.check(s.hurt > 0 && s.hurt < s.health * 0.45, "cerrado recibe " + one(s.hurt) + ", y de pie " + one(s.health)) + s.sees("quieto")
                 + s.check(rests(s, Armazon.SHUT) && s.p.getAttributeValue(Attributes.MOVEMENT_SPEED) > 0, "no se abre solo"));
-        trial(Form.ARMAZON, "abrir_pecho", 50, tap(Armazon.CHEST), s -> s.hits(18) + s.check(left(s) < Form.ARMAZON.length() - 20 * NenConfig.COMMON.formFrameCost.get() - 40, "no gasta la forma"));
+        trial(Form.ARMAZON, "abrir_pecho", 50, tap(Armazon.CHEST), s -> s.hits(13.5) + s.check(left(s) < Form.ARMAZON.length() - 20 * NenConfig.COMMON.formFrameCost.get() - 40, "no gasta la forma"));
         trial(Form.ARMAZON, "nadie lo empuja", 5, (s, t) -> {
             if (t == 2) s.p.knockback(2, 1, 0);
             if (Math.abs(s.p.getDeltaMovement().x) > 0.05) s.saw.add("se mueve");
@@ -521,16 +524,19 @@ public final class FormTests {
             new Bout(Form.ARMAZON, true, true, "con el pecho siempre que puede, y el resto en su cuerpo"),
             new Bout(Form.RAMPAGE, false, false, "sin transformarse"), new Bout(Form.RAMPAGE, true, false, "entera"));
 
-    /** Los 45 segundos de cada una y, al lado, los mismos 45 de esa persona en su cuerpo. Ni quita más, ni se queda en la mitad. */
+    /**
+     * Los 45 segundos de cada una, con los que se tarda en transformarse, y al lado los mismos de esa persona en su cuerpo. Ni quita más, ni se queda en
+     * la mitad. Contra uno solo: a dos les da a los dos, y aquí solo se cuenta lo que se lleva uno.
+     */
     @GameTest(template = FLOOR, batch = "formas_enteras", skyAccess = true, timeoutTicks = 30_000)
     public static void aFightFormHitsLikeYourself(GameTestHelper helper) {
         boolean breaks = NenConfig.COMMON.impactBlockDamage.get();
         NenConfig.COMMON.impactBlockDamage.set(false);
-        int failures = Forms.failures(), whole = Form.ARMAZON.length();
+        int failures = Forms.failures(), turn = (int) Math.round(20 * NenConfig.COMMON.formTurn.get()), whole = turn + Form.ARMAZON.length();
         Stage s = new Stage(helper);
         List<String> wrong = new ArrayList<>();
         int[] now = {0, 0};
-        double[] own = new double[1];
+        double[] own = new double[1], worn = new double[1];
         helper.onEachTick(() -> {
             if (now[0] >= BOUTS.size()) {
                 NenConfig.COMMON.impactBlockDamage.set(breaks);
@@ -541,13 +547,11 @@ public final class FormTests {
             Bout bout = BOUTS.get(now[0]);
             int t = now[1]++;
             if (t == 0) {
-                if (bout.worn) {
-                    wear(s, bout.form);
-                } else {
-                    bare(s, bout.form);
-                    s.arm();
-                }
+                bare(s, bout.form);
+                if (!bout.worn) s.arm();
             }
+            if (bout.worn && t == turn) wear(s, bout.form);
+            if (t == 0 || bout.worn && t == turn) s.b.discard();
             // Como en la prueba de las parejas: siempre a tres pasos, y con un golpe flojo cada dos segundos.
             s.p.setHealth(s.p.getMaxHealth());
             if (s.p.onGround() && Math.abs(s.p.position().distanceTo(s.a.position()) - 2.6) > 1.1) s.p.teleportTo(s.spot.x, s.spot.y, s.spot.z);
@@ -557,7 +561,8 @@ public final class FormTests {
             Shift f = Forms.of(s.p);
             if (f != null) {
                 play(s, f, t, bout.chest);
-            } else if (!bout.worn || bout.chest) {
+                worn[0] = s.lostA;
+            } else if (!bout.worn || bout.chest && t > turn) {
                 if (s.p.getMainHandItem().isEmpty()) s.arm(); // se le ha acabado a mitad: sigue en su cuerpo
                 FusionTests.unfused(s, new double[4]);
             }
@@ -566,7 +571,8 @@ public final class FormTests {
             if (t < whole) return;
             if (!bout.worn) own[0] = s.lostA;
             double part = s.lostA / own[0];
-            MyHunterXH.LOGGER.info("FORMA {} {}: {} de daño en {} s, {} % de lo que hace en su cuerpo", bout.form.id, bout.name, one(s.lostA), whole / 20, Math.round(100 * part));
+            MyHunterXH.LOGGER.info("FORMA {} {}: {} de daño en {} s, {} % de lo que hace en su cuerpo{}", bout.form.id, bout.name, one(s.lostA), whole / 20, Math.round(100 * part),
+                    bout.worn ? "; transformado, " + one(worn[0]) : "");
             // Quien abre el pecho en cuanto puede pelea casi la mitad en su cuerpo, con todo descansado: a esa manera se le perdona un poco.
             if (part > (bout.chest ? 1.1 : 1)) wrong.add(bout.form.id + " " + bout.name + " quita más que en su cuerpo: " + Math.round(100 * part) + " %");
             if (part < 0.65) wrong.add(bout.form.id + " " + bout.name + " se queda en el " + Math.round(100 * part) + " %");
