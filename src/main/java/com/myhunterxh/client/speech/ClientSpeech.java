@@ -89,7 +89,7 @@ public final class ClientSpeech {
         age++;
         if (now.said.call()) calling++;
         if (writes() && now.who.kind() == Speaker.Kind.PERSON) {
-            if (age % 3 == 1) play(ModSounds.VOICE, 0.22F, now.who.pitch() * (0.94F + mc.level.random.nextFloat() * 0.12F));
+            if (age % 3 == 1) play(ModSounds.VOICE, 0.22F, now.who.pitch() * now.said.tone() * (0.94F + mc.level.random.nextFloat() * 0.12F));
             if (age % 46 == 1) ACTOR.play(GESTURES[mc.level.random.nextInt(GESTURES.length)]);
         }
         if (age >= now.ticks && !NEXT.isEmpty()) start(NEXT.poll());

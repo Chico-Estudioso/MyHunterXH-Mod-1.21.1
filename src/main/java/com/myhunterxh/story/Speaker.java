@@ -98,6 +98,7 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         person("Ruxiona", Cast.ALA_MAYOR.actor(), false);
         person("Kibara", Cast.ALA_HERRERA.actor(), false);
         person("Pablo", Cast.ALA_HUESPED.actor(), false);
+        for (String eater : new String[] {"Caníbal", "Cannibal"}) person(eater, Cast.BOCA_VECINO.actor(), false); // y su vecina: la cara la dice quien habla (village/Sayings)
         for (String twin : new String[] {"Un Grin", "One Grin"}) person(twin, Cast.ALA_GEMELO.actor(), false);
         for (String other : new String[] {"El otro", "The other"}) person(other, Cast.ALA_OTRO.actor(), false);
         for (String guard : new String[] {"Guardia", "Guard"}) person(guard, Cast.GUARDIA.actor(), false);

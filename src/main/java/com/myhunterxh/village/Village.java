@@ -145,5 +145,6 @@ final class Village implements CastEntity.Part {
         who.getNavigation().stop();
         who.getLookControl().setLookAt(p, 60, 30);
         if (who == one(Kin.ELDER)) Elder.talk(p, home);
+        else Sayings.talk(p, who);
     }
 }

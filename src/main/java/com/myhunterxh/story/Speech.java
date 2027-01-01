@@ -46,21 +46,24 @@ public final class Speech {
     /** La línea, con el nombre delante. Devuelve lo que hay que esperar antes de decir otra. */
     public static int tell(ServerPlayer p, Component line) { return tell(p, Speaker.of(line.getString()), line); }
 
-    public static int tell(ServerPlayer p, Speaker who, Component line) { return tell(p, who, line, true); }
+    public static int tell(ServerPlayer p, Speaker who, Component line) { return tell(p, who, line, true, 1); }
 
     /** Lo que se dice de pasada, sin que sea parte de la historia: no se guarda en los mensajes del Teléfono. */
-    public static int remark(ServerPlayer p, Speaker who, Component line) { return tell(p, who, line, false); }
+    public static int remark(ServerPlayer p, Speaker who, Component line) { return remark(p, who, line, 1); }
+
+    /** Lo mismo, más grave o más agudo que su voz de siempre. Uno es como siempre. */
+    public static int remark(ServerPlayer p, Speaker who, Component line, float tone) { return tell(p, who, line, false, tone); }
 
     /** ¿Le están hablando ahora mismo? */
     public static boolean isListening(ServerPlayer p) { return UNTIL.getOrDefault(p.getUUID(), 0) > p.server.getTickCount(); }
 
-    private static int tell(ServerPlayer p, Speaker who, Component line, boolean kept) {
+    private static int tell(ServerPlayer p, Speaker who, Component line, boolean kept, float tone) {
         int now = p.server.getTickCount(), until = UNTIL.getOrDefault(p.getUUID(), 0);
         boolean call = isCall(p, who), ring = call && now > until + PAUSE;
         int wait = readingTicks(Speaker.words(line.getString())) + (ring ? RING : 0);
         UNTIL.put(p.getUUID(), Math.max(now, until) + wait);
         if (kept) NenCapabilityProvider.get(p).speech().add(who, line, call, p.registryAccess());
-        PacketDistributor.sendToPlayer(p, new SpeechPacket(who.name(), who.color(), who.face(), who.kind().ordinal(), call, ring, line));
+        PacketDistributor.sendToPlayer(p, new SpeechPacket(who.name(), who.color(), who.face(), who.kind().ordinal(), call, ring, tone, line));
         return wait;
     }
 
