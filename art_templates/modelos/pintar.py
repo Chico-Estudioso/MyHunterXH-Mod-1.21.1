@@ -84,8 +84,10 @@ def lit_crack(cube, face, p):
     """Por algunas juntas asoma la luz de dentro: 1 en el hilo y algo menos a los lados."""
     if not cube["opt"].get("vein"):
         return 0.0
-    a, b, gap = facets(cube, flat(p, face), 6.5)
-    return 0.0 if noise(cube["name"], "luz", *sorted((a, b))) < 0.45 else 1.0 if gap < 0.5 else 0.45 if gap < 1.1 else 0.0
+    wide = cube["opt"]["vein"]  # con un número, lo grandes que son los trozos; con True, los de siempre
+    a, b, gap = facets(cube, flat(p, face), 6.5 if wide is True else wide)
+    thin, halo = (0.5, 1.1) if wide is True else (0.3, 0.8)
+    return 0.0 if noise(cube["name"], "luz", *sorted((a, b))) < 0.45 else 1.0 if gap < thin else 0.45 if gap < halo else 0.0
 
 
 def burning(cube, p):
@@ -150,6 +152,38 @@ def zigzag(cube, face, p):
     return opt["band"] if off < reach - 1 else opt["line"] if off < reach else opt["paint"]
 
 
+def striped(cube, face, p):
+    """Rayas de tigre sobre el pelo: si este punto cae en una. Nacen en el lomo, bajan torciéndose y se afilan; siguen de un cubo a otro.
+
+    stripes: {"along": "z" en el tronco, "y" en las patas; "step": cada cuánto; "wide": lo ancha; "reach": hasta dónde baja (1, el cubo entero); "ring": si da la vuelta entera}
+    """
+    o, (w, h, d) = cube["opt"]["stripes"], cube["size"]
+    at, axis = [cube["from"][k] + p[k] for k in range(3)], AXIS[face]
+    if o.get("along", "z") == "z":
+        if axis == 2:
+            return False
+        along, deep, full = at[2], 0.0 if face == "up" else h - p[1], h
+        if face == "down" and not o.get("ring"):
+            return False
+    else:  # en las patas nacen por detrás y por fuera
+        if axis == 1:
+            return False
+        along, deep, full = at[1], d - p[2] if axis == 0 else 0.0, d
+        if face == "north":  # por delante solo asoman las puntas, desde fuera
+            deep, full = w - p[0] if at[0] > 0 else p[0], w * 0.7
+    step, side = o.get("step", 3.6), "mismo" if o.get("ring") else "dentro" if face in ("west", "east") and (at[0] < 0) == (face == "east") else "fuera"
+    along += 0.0 if o.get("ring") else 0.22 * deep + 0.45 * math.sin(deep * 0.9 + along * 0.4)
+    for c in (math.floor(along / step) + k for k in (-1, 0, 1)):
+        a, b = noise("raya", c, step), noise("largo", c, step)
+        long = 99 if o.get("ring") else max(1.0, full * o.get("reach", 0.8) * (0.55 + 0.6 * b) * (0.5 if side == "dentro" else 1))
+        half = o.get("wide", 1.5) / 2 * (0.75 + 0.5 * a) * (1 if o.get("ring") else max(0.0, 1 - (deep / long) ** 1.5))
+        if face == "up" and not o.get("ring") and abs(at[0]) < 0.5 and a > 0.6:
+            continue  # alguna se parte en el lomo
+        if abs(along - (c + 0.3 + 0.4 * a) * step) < half:
+            return True
+    return False
+
+
 def tone(cube, face, p, s, t):
     size, mat, opt = cube["size"], cube["mat"], cube["opt"]
     w, h, d = size
@@ -189,6 +223,8 @@ def tone(cube, face, p, s, t):
             v += 0.07 if p[1] > h - 0.5 else -0.09 if p[1] < 0.5 else -0.035
         if mat == "muzzle":
             v -= 0.14
+        if opt.get("stripes") and striped(cube, face, p):
+            v = 0.13 + 0.05 * n + LIGHT[face] * 0.5
     elif mat == "hoof":
         v += (0.27 if opt.get("cleft") else 0.42) + 0.05 * (n - 0.5)
         if opt.get("cleft"):  # el casco del puño y de la bota: pared oscura que aclara hacia abajo, con la hendidura delante
@@ -446,8 +482,24 @@ def tone(cube, face, p, s, t):
             v += 0.10 * (up - 0.5) + (0.10 if p[1] > h - 0.5 else -0.10 if p[1] < 0.5 and h > 2 else 0.0)
         if wide > 2 and 0.20 < u < 0.42 and (0.22 < up < 0.90 or h <= 3):
             v += 0.20 if 0.26 < u < 0.38 or wide < 5 else 0.10
+        lit = lit_crack(cube, face, p)
+        if lit:
+            v = 0.74 if lit == 1 else v + 0.08  # brasa, no oro: el hilo no llega al tono más claro
+    elif mat == "scute":  # placa de caparazón viejo: un anillo por cada año, del borde oscuro al centro claro y gastado, con estrías que salen del centro
+        k = [i for i in range(3) if i != axis]
+        u, c = p[k[0]] - size[k[0]] / 2, p[k[1]] - size[k[1]] / 2
+        rim = min(size[k[0]] / 2 - abs(u), size[k[1]] / 2 - abs(c))
+        ray = noise(name, axis, "estría", int((math.atan2(c, u) + math.pi) * 3.5))
+        v = 0.42 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + 0.085 * min(rim, 3.5)
+        v += -0.15 if rim < 0.5 else -0.09 if rim % 1.5 < 0.5 else 0.03
+        v += 0.10 * (ray - 0.5) + 0.05 * (n - 0.5) - (0.10 if noise(name, axis, "mella", int(p[k[0]]), int(p[k[1]])) > 0.95 else 0.0)
     elif mat == "light":  # aura prieta y lisa: sin marcar los cantos
         v = 0.66 + opt.get("shade", 0.0) + LIGHT[face] * 1.1 + 0.10 * (p[1] / h - 0.5) + (0.07 if noise(name, "veta", int(p[0]), int(p[1] + p[2] * 0.5)) > 0.8 else 0.0)
+    elif mat == "night":  # la noche: casi negra, con nubes muy apagadas y estrellas sueltas, alguna gorda. Brillan solo las estrellas
+        cloud = noise(name, face, "nube", int(p[0] / 2.5), int(p[1] / 2.5), int(p[2] / 2.5))
+        star = noise(name, face, "estrella", int(p[0] * SCALE), int(p[1] * SCALE), int(p[2] * SCALE))
+        v = 0.06 + 0.16 * cloud + 0.06 * (p[1] / h - 0.5) + opt.get("shade", 0.0)
+        v = 0.98 if star > 0.985 else 0.74 if star > 0.95 else min(v, 0.3)
     elif mat == "ice":  # hielo: caras lisas de dos tonos, cantos casi blancos y un brillo en diagonal
         cell, _, gap = facets(cube, flat(p, face), 8.0)
         near = edge(p, size, axis)
@@ -491,7 +543,7 @@ def tone(cube, face, p, s, t):
 
 
 # Lo que brilla solo cada material de aura, de 0 a 255, según lo cerca que está del filo y lo claro que es.
-GLOW = {"gold": lambda x, k: 60 + (k > 215) * 100, "page": lambda x, k: 60, "ice": lambda x, k: 70 + (k > 200) * 110, "fibre": lambda x, k: 70 + (k > 170) * 90, "gum": lambda x, k: 60, "scale": lambda x, k: 130 + (k > 175) * 100, "iron": lambda x, k: 25 + (k > 200) * 90, "edge": lambda x, k: int(60 + 190 * x ** 2), "light": lambda x, k: 120, "smoke": lambda x, k: 20 + (k > 150) * 45, "cloth": lambda x, k: 26, "bisque": lambda x, k: 40}
+GLOW = {"night": lambda x, k: (k > 190) * 255, "gold": lambda x, k: 60 + (k > 215) * 100, "page": lambda x, k: 60, "ice": lambda x, k: 70 + (k > 200) * 110, "fibre": lambda x, k: 70 + (k > 170) * 90, "gum": lambda x, k: 60, "scale": lambda x, k: 130 + (k > 175) * 100, "iron": lambda x, k: 25 + (k > 200) * 90, "edge": lambda x, k: int(60 + 190 * x ** 2), "light": lambda x, k: 120, "smoke": lambda x, k: 20 + (k > 150) * 45, "cloth": lambda x, k: 26, "bisque": lambda x, k: 40}
 
 # En un ser vivo las escamas solo sueltan un poco de luz por el canto: si no, de noche sería una lámpara. Los Hatsus, que son aura, sí lucen.
 ALIVE = {**GLOW, "scale": lambda x, k: (k > 175) * 70}
@@ -612,7 +664,7 @@ def main():
                         glow[y, x] = (k, k, k, shine[cube["mat"]](p[0] / cube["size"][0], k))
                     elif cube["mat"] == "aura":  # brilla por los cantos
                         glow[y, x] = (k, k, k, 210 if edge(p, cube["size"], AXIS[face]) < 0.5 else 70)
-                    elif cube["mat"] == "rock" and lit_crack(cube, face, p):
+                    elif cube["mat"] in ("rock", "husk") and lit_crack(cube, face, p):
                         glow[y, x] = (k, k, k, 255 if lit_crack(cube, face, p) == 1 else 110)
     if not test:
         features(model, art, glow)

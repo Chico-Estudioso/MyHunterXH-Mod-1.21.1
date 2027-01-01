@@ -79,6 +79,9 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `desde=`, en `brazo.js` | Busca el brazo a partir de la postura de la que viene, para que no dé un rodeo |
 | `zigzag`, en `pintar.py` | Tela con una franja en dientes de sierra y su ribete, para ropa de deporte: `opt: { band, line }` dicen de qué colores |
 | `grip(mano, cómo, 'up')` | La palma hacia arriba con el antebrazo por delante. Hasta el 2027-01-01 salía al revés. Con el brazo hacia atrás, es `'down'` |
+| `alfa.js` | Los gestos de [las alfas](ALFAS.md). Lee de `AlphaMove` cuándo cae cada golpe (`hit`) y avisa si falta alguno (`done`). `four` lleva la cabeza, las orejas, el pelo del lomo y la cola de las de cuatro patas; `lie` las echa |
+| `muchas_patas.js` | Patas de bicho, las que sean: se dice la cadera y dónde pisa (`leg`), y las rodillas salen solas. `walk` las hace andar sin patinar y `solve` las lleva adonde se diga. Lo estrena la cucaracha |
+| `reptar.js` | Un cuerpo largo que va por un camino, de la cola a la cabeza: reptar, erguirse, enterrarse (`slide`). El lomo queda siempre hacia arriba. Para lo que se enrosca en el aire, `curvas.js`. Lo estrena el gusano |
 | `gestos_jefe.js` | Los gestos que piden todos, a la medida de cada cuerpo: rodilla en tierra, aturdido, vencido, cambio de fase, lanzar, golpe corto, saludar, hablar, sentarse y frenar |
 
 **Se reutilizan el esqueleto y la base del movimiento. Nunca la silueta ni el golpe.** El Pegaso sale de `cuatro_patas.js` sin cambiarle nada: si se toca ese archivo, su `.json` tiene que
@@ -147,6 +150,7 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 - **Si se pinta a color**, el juego lo nota y deja de teñirla. El color se dice en el modelo, con `m.paint`: una lista por material, del tono más oscuro al más claro, y `glow` para lo que brilla. Se pinta igual, en grises, y al final cada píxel coge el color de su material. En `laminas.json`, `"propio": true`.
 - **Más materiales**: `bone`, hueso viejo con vetas y grietas; `copper`, cobre con chorretones y el canto pelado, que es su tono más claro; `bark`, corteza retorcida; `petal`, pétalo u hoja, con su nervio y sus venas. Un cubo puede usar el dibujo de un material y el color de otro: `opt: { paint: 'leaf' }`.
 - **Y para las Calamidades de la serie:** `mosaic`, retazos con venas oscuras; `wrinkle`, piel suelta y arrugada; `jet`, negro lustroso; `burr`, pelusa de planta a trazos cortos; `stalk`, carne lisa de planta, que marca el canto de cada músculo; `scorch`, piel ennegrecida, con costras y grietas.
+- **Y para las alfas:** `night`, la noche con sus estrellas, que son lo único que brilla; `scute`, placa de caparazón viejo, con un anillo por año; y dos ajustes: `stripes`, rayas de tigre que siguen de un cubo a otro, y `vein` con un número, grietas encendidas más finas, en `rock` y en `husk`.
 - **Cuando hay cientos de piezas parecidas** (pelo, hojas), `opt.share` reparte unos pocos dibujos entre todas y `flat` hace un cubo de un solo color que no gasta textura. `torn` acaba en picos una tira, por abajo (`down`) o por arriba (`up`).
 - **Las UV** las reparte `m.pack([...])` por hojas. Si dos caras se pisan, no deja seguir.
 
