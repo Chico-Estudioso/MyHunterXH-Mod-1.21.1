@@ -114,7 +114,7 @@ public final class RivalTests {
     private abstract static class Scene extends Walker {
         final HatsuTechnique ball = Objects.requireNonNull(HatsuRegistry.get(BALL));
         AbstractNenNpc foe;
-        int round, t;
+        int round, t = -1; // tick() suma antes de jugar: así la primera vuelta también pasa por t == 0, que es donde se prepara
 
         Scene(GameTestHelper helper, int place, int hunter) {
             super(helper, new BlockPos(FAR, 0, FAR + place * APART), hunter, HunterRole.HUNTER);
