@@ -21,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.ArrayList;
 import java.util.List;
 
-/** El campamento de Osvaldo. Lleva treinta años siendo provisional: la tienda tiene felpudo y buzón. */
+/** El campamento de Lance. Lleva treinta años siendo provisional: la tienda tiene felpudo y buzón. */
 final class Camp {
 
     static final int LOCKS = 5;

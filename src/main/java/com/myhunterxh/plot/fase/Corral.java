@@ -34,7 +34,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import java.util.Locale;
 
 /**
- * La primera presa: Abel en su piedra y, más abajo, la bestia en el corral. Primero se la mira, y lo que se aprende se nota al pelear. Se puede ir a por ella sin
+ * La primera presa: Mateo en su piedra y, más abajo, la bestia en el corral. Primero se la mira, y lo que se aprende se nota al pelear. Se puede ir a por ella sin
  * mirarla: es la misma, sin nada de lo que ya se sabría.
  */
 public final class Corral extends Scene {
@@ -309,7 +309,7 @@ public final class Corral extends Scene {
 
     // ── La chapa ──────────────────────────────────────────────────────────────
 
-    /** Abel ha bajado sin hacer ruido. */
+    /** Mateo ha bajado sin hacer ruido. */
     private void badge(ServerPlayer p) {
         if (abel != null) remove(abel);
         Vec3 off = last.subtract(p.position()).multiply(1, 0, 1);

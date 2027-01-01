@@ -38,7 +38,7 @@ public final class CartelEnBlanco implements Script {
 
     // ── Lo que deja ───────────────────────────────────────────────────────────
 
-    /** Escribió lo que hizo Elio: un cartel más cada día. */
+    /** Escribió lo que hizo Nero: un cartel más cada día. */
     public static boolean hasWritten(INenCapability cap) { return Plot.CARTEL.state(cap).note(END) == WRITTEN; }
 
     /** Se quedó con la lista: sabe quién no ha hecho nada. */

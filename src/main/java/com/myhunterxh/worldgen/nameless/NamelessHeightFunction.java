@@ -5,7 +5,7 @@ import com.myhunterxh.dimension.Nameless;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.levelgen.DensityFunction;
 
-/** Altura del Sin Nombre para el generador, dividida entre 64. */
+/** Altura de Lo Olvidado para el generador, dividida entre 64. */
 public record NamelessHeightFunction() implements DensityFunction.SimpleFunction {
 
     public static final MapCodec<NamelessHeightFunction> CODEC = MapCodec.unit(new NamelessHeightFunction());

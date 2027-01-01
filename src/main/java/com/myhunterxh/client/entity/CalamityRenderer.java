@@ -25,7 +25,7 @@ public class CalamityRenderer extends GeoEntityRenderer<CalamityEntity> {
 
     /** Lo que hay que bajarla para que no asome nada, en bloques, y lo que hay que subirla para meterla en la campana. */
     private static final double DEEP = 18, HIGH = 17;
-    /** A qué altura tiene Numa el agua de la que cuelga, en el taller. */
+    /** A qué altura tiene Caribdis el agua de la que cuelga, en el taller. */
     private static final double POOL = 14.5 / 2;
     /** Lo que se tiñe y lo que crece la que está despierta. */
     private static final float TINTED = 0.45F, BIGGER = 1.1F;

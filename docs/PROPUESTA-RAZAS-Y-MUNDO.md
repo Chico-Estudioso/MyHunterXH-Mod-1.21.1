@@ -29,7 +29,7 @@ Tres avisos:
 | Que en la aldea miren tu ropa y tus pegatinas | La túnica, con pegatinas que solo se ganan venciendo a cada jefe y a cada calamidad | Que la gente las lea |
 | Escuadrones por el mundo | El motor de sucesos (#325): pone enemigos al llegar tú y los recoge al irte | Grupos grandes, con sitio y con algo que guardar |
 | Ver con el Gyo lo peligroso que es un grupo | La lectura de un rival, con cinco colores de verde a rojo | Sumar el grupo y pintar el aura entera |
-| Boss Rush cada vez más difícil | La Fila, en el Sin Nombre | Los niveles que se abren con las incursiones |
+| Boss Rush cada vez más difícil | La Fila, en Lo Olvidado | Los niveles que se abren con las incursiones |
 | Mejorarse con la caza | Las partes, con su nota de D a SS | En qué gastarlas para tu cuerpo |
 | Aldeas de cada raza con una plantilla | Los planos del Continente, que ya separan la forma de los bloques | El plano de la aldea |
 | Jefe de dos sitios | Tu clan, con su gente, sus oficios y sus edificios | La aldea |
@@ -220,9 +220,9 @@ fragmentos se abre cada nivel del Boss Rush.
 🟨 Dos cosas que faltan para eso:
 
 - **Un último acto.** Hoy el del Palacio **no se vence nunca**: en el cuarto renacer recupera su nombre, Iven, y se queda en paz. Si es quien reinicia, hace falta un final donde se le gane de verdad.
-- ✅ **Quién reinicia:** lo que hay detrás de Iven. En el juego ya hay algo sin nombre detrás del mar, y se llama justo así: el Sin Nombre. Iven es la mano, y lo otro, quien la mueve.
+- ✅ **Quién reinicia:** lo que hay detrás de Iven. En el juego ya hay algo sin nombre detrás del mar, y se llama justo así: Lo Olvidado. Iven es la mano, y lo otro, quien la mueve.
 
-Las incursiones serían la puerta al Sin Nombre, no otro sistema al lado.
+Las incursiones serían la puerta a Lo Olvidado, no otro sistema al lado.
 
 ## En qué orden
 
@@ -251,7 +251,7 @@ Con un «sí a todo» vale. Si no, dime solo los números que cambiarías.
 |---|---|---|
 | ✅ **R1** | ¿Reinicia **a la gente** y no el tiempo? | **Confirmado:** se reinicia lo que piensan, no las personas |
 | ✅ **R2** | ¿Tu partida empezaba después de haber perdido ya una vez? | **Confirmado.** Es la L1 del otro borrador |
-| ✅ **R3** | ¿Quién es el último enemigo: Iven, o lo que hay detrás de él? | **Confirmado:** lo que hay detrás, el Sin Nombre |
+| ✅ **R3** | ¿Quién es el último enemigo: Iven, o lo que hay detrás de él? | **Confirmado:** lo que hay detrás, Lo Olvidado |
 | **R4** | ¿Las aldeas están escondidas y solo las ve quien es de esa raza? | Sí |
 | ✅ **R5** | ¿La raza se elige, es para todo el mundo y no se cambia al renacer? | **Confirmado** que se elige. Lo demás, como estaba |
 | ✅ **R6** | ¿El linaje pasa a ser la ventaja de los humanos? | **Confirmado.** Quien ya tenga uno lo conserva |

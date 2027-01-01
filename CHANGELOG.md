@@ -23,24 +23,55 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 - **Personalización** en la Tarjeta del Cazador. Elige entre Injertos, Túnica y Armadura sin perder la protección ni los efectos del equipo. Las opciones bloqueadas indican cómo conseguirlas.
 - **Razas y piezas** con volumen. Las cinco razas no humanas y las sesenta piezas tienen detalles de Blockbench. Puedes ajustar la altura de los ojos de tu skin en el creador y en el carnet.
+- Bestias de Nen. Tirada independiente con la ficha habitual, nueve compañeras sin repetir, colección con Ctrl + O y seguimiento en el Teléfono, peticiones al meditar y prueba de vínculo. El afecto y la elección se conservan al renacer. Las transformaciones quedan para otra entrega.
 
-Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
-habilidad nata, cuando el autor apruebe las bestias jugando.
+Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
-## [0.135.0] — En preparación — El Corazón Carmesí, con su cuerpo
+## [0.138.0] — En preparación — El Corazón Carmesí, los Guardianes y la máquina de la Caldera, con su cuerpo (#363)
 
 **Todavía no se ven en el juego.** Están los siete.
 
 - **El Corazón Escarlata:** se toma el pulso mientras te mira, y su capa, por detrás, es un corazón. Cuando se clava el Ojo de Aura, se le ve en el pecho: con el ojo abierto y las venas encendidas, aguanta; cuando se lo tapa con la mano, pégale.
 - **La Arteria Carmesí:** toda ella es un torniquete, con un sombrero enorme y dos cintas que pesan y se arrastran. Con una te alcanza; con las dos te rodea y aprieta. En la subasta, chasquea los dedos y se apagan las luces.
 - **La Vena:** una corredora con cuchillas en los pies, una coleta en forma de rayo y la línea de su pulso en la máscara. Antes de aparecer a tu espalda se pone en posición de salida. Nadie le ha visto la cara; gánale y se la verás.
-- **El Sangrador:** seis tubos de colores a la espalda, cada uno con su etiqueta, y un portasueros como bastón. Cada máquina que le rompes le duele, y al ganarle se le vacían los seis, uno a uno.
+- **Polo el Carmesí:** seis tubos de colores a la espalda, cada uno con su etiqueta, y un portasueros como bastón. Cada máquina que le rompes le duele, y al ganarle se le vacían los seis, uno a uno.
 - **El Forzado:** un chico con su único traje y el número de candidato todavía puesto. El aura no le cabe en el brazo y se le va en llamas. Cuando se apaga, no muere.
 - **El Miembro y el Verdugo Púrpura:** el mismo uniforme, los ojos rojos y una sonrisa de dientes. El Miembro lleva los puños vendados; el Verdugo, capucha de pico y las manos encendidas.
 
 **Los seis Guardianes de Pórpora, con su cuerpo.** Todavía no salen en el juego. Son las estatuas de la avenida del Palacio: piedra, máscara de mármol y, por las grietas, la luz de su tipo de Nen. El Centinela lleva escudo; el Alquimista, un alambique a la espalda; dentro del Espectro no hay nadie; el Conjurador carga un aro de luz; el Titiritero, un muñeco; y la Vidente ve con el ojo de su mitra.
 
 **La máquina que vigila la Caldera apagada, con su cuerpo.** Tampoco sale todavía. Una caldera de cobre con patas de hierro, el sello de la mano abierta en el pecho, un farol por cabeza y la pala del carbón en un brazo.
+
+## [0.136.0] — 2027-01-01 — Los instructores, que se entiendan (#361)
+
+- **Los 62 Hatsus tienen quien los enseñe.** Ocho instructores ganan una cuarta técnica: Paso Relámpago (Killua), Lanza de Sangre (Leorio), Tormenta de Golpeos (Biscuit), Nova de Escarcha (Hisoka), Campo de Llamas (Razor), Cadena de Rayo (Silva), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging). Pide 60 usos y vínculo 45, lo que más de su rama. La Vena te deja elegir una antes.
+- **«Tu próxima técnica»,** en las Misiones: cuántos usos y cuánto vínculo te faltan, y de quién es. Si no conoces a nadie, como al renacer, dice «Llama a Netero».
+- **Una rama cerrada se puede leer.** En el Árbol y hablando con el instructor ves qué hace cada técnica y qué pedirá, antes de pasar la prueba.
+- **La lección que aún no puedes hacer sale apagada,** con el motivo: «Pide saber Gyo: nivel 15».
+- **El Teléfono dice qué enseña cada instructor,** también quien no conoces todavía, y qué pide para abrirte su rama.
+- **Para qué sube el vínculo:** debajo de la barra pone qué da el siguiente nivel, y al pasar el ratón salen los cuatro. Confianza abre el rango siguiente.
+- **Los usos se distinguen:** los del Árbol cuentan siempre, las pruebas de estrella solo en combate, y la maestría los enseña como «x / y usos».
+
+## [0.135.0] — 2027-01-01 — Los instructores, por fin desde el primer día (#361)
+
+- **El primer Hatsu, al alcance de todos.** Kurapika daba su prueba a partir de nivel 10; ahora, recién salido del Examen: a quien sabe pocas posturas le pide también encender y apagar el aura. Illumi cobra 2.000 Jenny en vez de 5.000, Gon te avisa y la misión lleva la cuenta.
+- **Lo que aprendes se pone solo en la barra,** en la primera ranura libre. La misión del primer Hatsu acaba al lanzarlo y te dice con qué teclas, las que tengas puestas.
+- **La Vena te deja elegir.** Su premio ofrece los Hatsus de tu tipo que nadie enseñaba. Antes, seis de esos ocho no salían nunca.
+- **Siempre hay a quién llamar.** Netero te da un número más por cada persona que llega a Confianza contigo, y ya no dice que no queda nadie cuando sí queda. Silva, Hisoka y Morel presentan a gente aunque sus vecinos estén en Greed Island.
+- **Méritos:** así se llama ahora lo que dan los encargos de la Asociación. El Fragmento de Estrella es solo el objeto que piden las técnicas de Maestro.
+- **Textos:** cómo se hace la carta de Silva, dónde viven de verdad Biscuit y Kortopi, y que Confianza abre el rango siguiente. Una sola palabra, «instructor», y una sola, «rama».
+- Aprobar la prueba da 11 de vínculo en vez de 10: con un bronce llegas justo a la segunda técnica.
+
+## [0.134.0] — En preparación — Las aldeas de cada raza (#361)
+
+**La aldea de los humanos.** En el Continente Oscuro hay una hoya entre montañas con once casas, una fragua, una plaza de piedra y nidos por todas partes. Está escondida con In: la entrada solo la ve, con el Gyo, alguien de tu raza.
+
+- **El torneo.** En la plaza se pelea contra cuatro rivales, uno detrás de otro. Cada uno tiene su manera de pelear y se nota mirando. No muere nadie, y quien pierde vuelve al día siguiente.
+- **Los Hatsus de la aldea.** Cada raza tiene un segundo Hatsu: Bandada (humana), Niebla roja (vampiros), Cañón del núcleo (autómatas), Burbuja (agua), Desgarro (lobo) y Dentellada (caníbales). Se enseña una vez, no se pierde al renacer y no cuenta como aprendido. El carnet enseña los dos, y el que te falta dice cómo se consigue.
+- **Tu gente**, la cuarta pestaña del carnet: si has encontrado tu aldea y cómo llevas el torneo.
+- **Nombres nuevos.** El autor ha repasado los de todo el mod y ha cambiado 35: Beyra es ahora Sergon; la Familia Sorède, el Cartel Yevia; el Corredor, el más desconocido; y el Sin Nombre, Lo Olvidado. La lista entera, con cómo se llamaban antes, en [`NOMBRES.md`](docs/NOMBRES.md#7-cómo-se-llamaban-antes). Las partidas guardadas no se enteran.
+- **Todavía no:** la historia que lleva hasta allí, quien enseña el Hatsu, la forma de cada raza y las otras cinco aldeas. Los Hatsus aún no tienen su aspecto.
+- Para probar: `/hxh aldea`, `/hxh aldea umbral`, `/hxh aldea combate <hides|twins|anvil|cloud>` y `/hxh raza aldea`.
 
 ## [0.133.0] — En preparación — Las seis alfas, con su cuerpo (#357)
 

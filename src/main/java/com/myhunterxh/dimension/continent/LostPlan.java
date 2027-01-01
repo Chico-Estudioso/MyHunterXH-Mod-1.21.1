@@ -6,10 +6,10 @@ import java.util.List;
 
 import static com.myhunterxh.dimension.ShapeNoise.chance;
 
-/** Lo que hay tras la Segunda Muralla de los que se quedaron: las hogueras de Beyra, sus recuerdos y las corrientes que suben a las islas. */
+/** Lo que hay tras la Segunda Muralla de los que se quedaron: las hogueras de Sergon, sus recuerdos y las corrientes que suben a las islas. */
 public final class LostPlan {
 
-    /** Los de la primera expedición que no volvieron. Beyra enciende una vela por cada uno. */
+    /** Los de la primera expedición que no volvieron. Sergon enciende una vela por cada uno. */
     public static final int LOST = 146;
     /** Altura del recuerdo sobre el suelo, y ancho por dentro del anillo de una corriente. */
     public static final int MARK_Y = 1;

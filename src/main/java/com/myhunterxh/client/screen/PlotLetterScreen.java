@@ -47,7 +47,7 @@ public class PlotLetterScreen extends NenScreen {
 
     private static int seed() { return note("seed"); }
 
-    /** Ya están los tres: lo que sigue lo cuenta Osvaldo. */
+    /** Ya están los tres: lo que sigue lo cuenta Lance. */
     @Override
     public void tick() {
         super.tick();

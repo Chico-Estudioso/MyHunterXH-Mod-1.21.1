@@ -30,7 +30,7 @@ Blockbench. **Primero se prepara, luego se construye.**
 | **16. Detrás de la Segunda Muralla** | S1–S7 | El cuarto acto. Sin entidades, como el tercero |
 | **17. El Creador y las Calamidades** | CH1–CH4 | Le da al Creador un sitio en la segunda mitad del juego |
 | **18. La túnica del clan** | V1–V5 | Se lleva puesta, la pinta cada uno y la ven los demás |
-| **19. La forma híbrida** | Y1–Y4 | Los ataques, hechos (#317). El cuerpo y elegirla al renacer necesitan las bestias de Blockbench |
+| **19. La forma híbrida** | Y1–Y4 | Ataques hechos (#317). Colección, afecto y elección por misión implementados. Queda conectar la transformación |
 | **20. Bloque extra, modular** | J1–J2 | El otro bloque de ideas del autor, cuando lo pase |
 | **21. El ritmo** | W1–W8 | De ★1 a ★3 se iba demasiado deprisa, y la segunda vida se hacía larga |
 | **En paralelo** | E1–E6 (Blockbench) y U1–U4 (pantallas) | Avanzan a la vez que el bloque que las usa |
@@ -47,8 +47,8 @@ arco del Inframundo.
 | Código | Qué pasa | Arreglo |
 |---|---|---|
 | **F1** | Los enemigos con Nen salen **siempre a nivel 1**. `WorldNpcEntity.finalizeSpawn` pone nivel 10 y en la línea siguiente `recalculate()` lo recalcula con 0 de XP. Defensa real: 30 %, no el 55–75 % que decía `BALANCE.md` | Nivel propio por enemigo en `NpcDef`, fijado a través de la XP |
-| **F2** | **El bando mafia es inalcanzable.** La reputación empieza en −50, solo sube con trabajos del Jefe Mafioso y esos trabajos piden más de 50. El final del arco sale siempre "Asociación" | El Corredor da los primeros encargos (capítulo 2 del guion) |
-| **F3** | Llamar varias veces al Corredor genera **jefes repetidos** | Una emboscada activa por jugador |
+| **F2** | **El bando mafia es inalcanzable.** La reputación empieza en −50, solo sube con trabajos del Jefe Mafioso y esos trabajos piden más de 50. El final del arco sale siempre "Asociación" | El Más Desconocido da los primeros encargos (capítulo 2 del guion) |
+| **F3** | Llamar varias veces al Más Desconocido genera **jefes repetidos** | Una emboscada activa por jugador |
 | **F4** | **Nadie valida el terreno.** La CI solo compila Java: un JSON mal escrito en Pórpora no se detecta hasta abrir el juego | Paso de CI que arranque el servidor de pruebas (`gameTestServer`, ya definido en `build.gradle`) |
 | **F5** | El Corazón Escarlata cae de **1 golpe de Ko** a ★3 | Se resuelve con F1; comprobar en juego |
 | **F6** | El segundo toque del Bungee Gum no llega con no-muertos ni arañas, y solo hay 3 s | `TwoStep` recuerda a quién se enganchó; 10 s |
@@ -82,8 +82,8 @@ Fórmulas del código, config por defecto, jugador a su rango y con Ten, sin arm
 | Código | Qué |
 |---|---|
 | **H1** | Motor de capítulos: sustituye los números sueltos de `storyStage` y respeta las partidas ya empezadas |
-| **H2** | Capítulos 2 a 5: encargos, cuerpo vacío, Familia Sorède, caravana |
-| **H3** | Capítulos 6 y 7: la Vena y el taller del Sangrador |
+| **H2** | Capítulos 2 a 5: encargos, cuerpo vacío, Cartel Yevia, caravana |
+| **H3** | Capítulos 6 y 7: la Vena y el taller de Polo el Carmesí |
 | **H4** | El Ojo de Aura pasa de trofeo a talismán usable |
 | **H5** | Capítulos 8 a 10: subasta como lugar real, uso forzado, fase 2 del jefe |
 | **H6** | Decisión final elegida por el jugador y sus 3 consecuencias |
@@ -165,7 +165,7 @@ Todo esto espera a Blockbench.
 |---|---|
 | **X1** | Las nueve bestias de Nen, repartidas por los distritos |
 | **X2** | Las cinco calamidades con cuerpo |
-| **X3** | Detrás de la Segunda Muralla: Tizne, Numa y Nana. Próxima actualización grande |
+| **X3** | Detrás de la Segunda Muralla: Tizne, Caribdis y Nana. Próxima actualización grande |
 
 ## Bloque 11 — Instructores y teléfono
 
@@ -243,8 +243,8 @@ El cuarto acto. Diseño en [`DISENO-SEGUNDA-MURALLA.md`](DISENO-SEGUNDA-MURALLA.
 | **S2** | Tres maneras nuevas de aguantar la presión: cambiar, En y compás |
 | **S3** | Veintiún recuerdos de los que se quedaron |
 | **S4** | Corrientes para subir a las islas del Mar Colgante |
-| **S5** | Las guaridas de Tizne, Numa y Nana |
-| **S6** | Beyra, sus hojas y la decisión |
+| **S5** | Las guaridas de Tizne, Caribdis y Nana |
+| **S6** | Sergon, sus hojas y la decisión |
 | **S7** | El nombre del Primero y el cuarto renacer |
 
 ## Bloque 17 — El Creador y las Calamidades
@@ -272,13 +272,13 @@ Pedido por el autor el 2026-12-25. Un traje de cuerpo entero que represente a tu
 
 ## Bloque 19 — La forma híbrida
 
-Pedido por el autor el 2026-12-25. Los ataques están hechos (#317); **el cuerpo y elegirla al renacer esperan a las bestias de Blockbench.** Diseño: [`DISENO-FORMA-HIBRIDA.md`](DISENO-FORMA-HIBRIDA.md).
+Diseño revisado el 2026-12-31 en [La forma híbrida](DISENO-FORMA-HIBRIDA.md) y [La bestia te habla](GUION-BESTIAS.md). La transformación queda en pausa.
 
 | Código | Qué |
 |---|---|
-| **Y1** | Al renacer se puede elegir la forma híbrida con **una** de tus bestias de Nen, **en vez de** una habilidad nata |
-| **Y2** | Esa bestia deja de usar Hatsus, o usa uno solo, que tiene que ser tuyo y del Creador |
-| **Y3** | Luchando juntos sube la **armonía**. Con ella llena os fundís un rato, y en ese estado hay poderes que no existen fuera |
+| **Y1** | Conseguir bestias con fichas. La primera abre una misión de afecto. Con afecto muy alto se opta a una única pareja híbrida sin gastar la habilidad nata |
+| **Y2** | Una invocada a la vez. Volver a llamar a la misma lleva poco tiempo y cambiar de bestia lleva más. Puede acompañarte en combate |
+| **Y3** | Afecto propio de cada bestia, conservado al renacer. Sube al luchar juntos y cumplir peticiones. Las conversaciones revelan sus mejoras |
 | **Y4** | Repertorio de cada pareja: cinco golpes comunes y tres ataques propios, basados en Roundabout |
 
 ## Bloque 20 — Bloque extra, modular
@@ -317,7 +317,7 @@ soldado de humo.
 
 | Código | Grupo | Cuántos | Para |
 |---|---|---|---|
-| **E1** | Corazón Carmesí: Corazón, Arteria, Vena, Sangrador, Forzado, Púrpura | 6 | Arco 2 |
+| **E1** | Corazón Carmesí: Corazón, Arteria, Vena, Polo el Carmesí, Forzado, Púrpura | 6 | Arco 2 |
 | **E2** | El Primero | 1 | Arco 4. La pieza estrella |
 | **E3** | Bestias de Nen: fénix, Kukulkán, kraken, bloop, dragón, grifo, cerbero, hidra, pegaso | 9 | Bestias y *Cuerpo de quimera* |
 | **E4** | Guardianes de Pórpora | 6 | Arco 4 |
@@ -379,13 +379,13 @@ Con cada una va lo que haré si no dices nada.
 | **D10** | ¿Cinco prestigios, cinco minerales y cinco regiones? | Sí |
 | **D11** | ¿Lo estudiado de cada presa se queda al renacer? | Sí |
 | **D12** | ¿Valen los nombres de minerales, alfas y regiones? | Los del diseño |
-| **D18–D20** | El Sin Nombre: su nombre, si se pierde algo al caer y los colores de aura | Lo del [diseño](DISENO-SIN-NOMBRE.md) |
+| **D18–D20** | Lo Olvidado: su nombre, si se pierde algo al caer y los colores de aura | Lo del [diseño](DISENO-SIN-NOMBRE.md) |
 | **D21** | Las cuatro natas nuevas y lo que deja cada renacer | Lo del [diseño](DISENO-RAZAS-Y-PRESTIGIO.md) |
 | **D22** | ¿Vale que una estatua ahorre los usos de la técnica anterior? | Sí |
 | **D23** | ¿Un preparado o venda puesto a la vez? | Sí |
 | **D16–D17** | Razas al renacer: ¿una u otra?, ¿estas ocho? | Lo de [razas](DISENO-RAZAS-Y-PRESTIGIO.md) |
-| **D24–D27** | Cuarto acto: el giro de Beyra, si el cuarto renacer lo pide, el nombre del Primero y qué cambian las tres respuestas | Lo del [diseño](DISENO-SEGUNDA-MURALLA.md) |
+| **D24–D27** | Cuarto acto: el giro de Sergon, si el cuarto renacer lo pide, el nombre del Primero y qué cambian las tres respuestas | Lo del [diseño](DISENO-SEGUNDA-MURALLA.md) |
 | ~~D29~~ | El voto del tercer acto: ¿para todo el mundo o solo para quien lo acepte? | ✅ **Decidido: para todo el mundo**, y se puede quitar en la configuración |
-| ~~D30~~ | La forma híbrida, ¿ocupa el sitio de la habilidad nata o se suma a ella? | ✅ **Decidido: la sustituye** |
+| ~~D30~~ | ¿El vínculo ocupa el sitio de la habilidad nata? | Revisado el 2026-12-31. Se elige por misión y conserva la nata |
 | ~~D28~~ | ¿Qué mod de JoJo es el que tiene permiso de quien lo hizo? | ✅ **Roundabout**, de Hydraheads. Lo que se toma, en el [diseño](DISENO-FORMA-HIBRIDA.md#lo-que-enseña-roundabout) |
 | **D13–D15** | Calamidades nuevas, fruto permanente y técnica de cada distrito | Lo del [diseño](DISENO-CONTINENTE-OSCURO.md) |

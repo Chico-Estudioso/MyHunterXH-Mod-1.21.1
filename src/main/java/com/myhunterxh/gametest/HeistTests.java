@@ -74,12 +74,12 @@ public class HeistTests {
 
     // ── La alarma ─────────────────────────────────────────────────────────────
 
-    /** Cuánto se tarda en que griten, y en que se olviden. Con Magda, más; con el nombre, la mitad. */
+    /** Cuánto se tarda en que griten, y en que se olviden. Con Magna, más; con el nombre, la mitad. */
     @GameTest(template = FLOOR)
     public static void theAlarmIsFair(GameTestHelper helper) {
         double far = fills(NenConfig.COMMON.heistClose.get() + 2, false, false), near = fills(1, false, false), song = fills(1, true, false), nobody = fills(1, false, true);
-        MyHunterXH.LOGGER.info(String.format(Locale.ROOT, "GOLPE alarma: de lejos gritan a los %.1f s, de cerca a los %.1f, con Magda a los %.1f y con el nombre a los %.1f", far, near, song, nobody));
-        check(helper, near >= 2 && near < far && song > near && nobody < near, "De cerca " + near + " s, de lejos " + far + ", con Magda " + song + " y con el nombre " + nobody);
+        MyHunterXH.LOGGER.info(String.format(Locale.ROOT, "GOLPE alarma: de lejos gritan a los %.1f s, de cerca a los %.1f, con Magna a los %.1f y con el nombre a los %.1f", far, near, song, nobody));
+        check(helper, near >= 2 && near < far && song > near && nobody < near, "De cerca " + near + " s, de lejos " + far + ", con Magna " + song + " y con el nombre " + nobody);
         Alarm a = new Alarm();
         a.add(60);
         for (int i = 0; i < 200; i += 5) check(helper, a.tick(5, -1, true, false) == Alarm.Turn.NONE || i == 0, "Sin que nadie lo vea pasa algo");
@@ -137,7 +137,7 @@ public class HeistTests {
 
     // ── Con la alarma ─────────────────────────────────────────────────────────
 
-    /** Lo ven. Magda canta una vez; luego gritan, y hay que llegar al punto. Con el cofre vaciado, también cuenta. Sin hacerlo invulnerable: a quien lo es, en Minecraft no lo ve nadie. */
+    /** Lo ven. Magna canta una vez; luego gritan, y hay que llegar al punto. Con el cofre vaciado, también cuenta. Sin hacerlo invulnerable: a quien lo es, en Minecraft no lo ve nadie. */
     @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = 1200)
     public static void beingSeenIsNotTheEnd(GameTestHelper helper) {
         Field f = field(helper, 11, Place.BARRACKS, Faction.SOLDIERS, 0);
@@ -153,7 +153,7 @@ public class HeistTests {
             sung[0] |= state(f).alarm().hasSung();
             helper.assertTrue(state(f).is(Step.FLEEING), "Lo tienen delante y nadie grita: " + state(f).alarm().level());
         }).thenExecuteAfter(12, () -> { // lo que piensan de alguien se mira cada medio segundo
-            check(helper, sung[0], "Gritan, y Magda no ha cantado");
+            check(helper, sung[0], "Gritan, y Magna no ha cantado");
             check(helper, f.people().stance(f.p) == Stance.FOE, "Gritan, pero nadie va a por él");
             rob(f);
             check(helper, state(f).hasTaken(), "Con la alarma ya no se puede vaciar el cofre");

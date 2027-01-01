@@ -166,6 +166,7 @@ public final class PlayerNenEvents {
         // Bestia de Nen: mantenimiento de aura por segundo mientras esta activa.
         if (serverPlayer.tickCount % 20 == 0) {
             com.myhunterxh.entity.NenBeasts.upkeep(serverPlayer, cap);
+            com.myhunterxh.beast.BeastBonds.tick(serverPlayer, cap);
         }
 
         // Limpia el tinte/imbuición de la mano cuando el aura del item ha expirado.

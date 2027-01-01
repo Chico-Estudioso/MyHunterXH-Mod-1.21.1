@@ -36,8 +36,8 @@ public final class InHandler {
     public static final String WINDOW = "in_window", REST = "in_rest", HOLDING = "in_holding";
 
     /** Los que solo te tocan a ti: escondidos o a la vista, da lo mismo. {@code HatsuTests} mira que no falte ni sobre ninguno. */
-    public static final Set<String> PLAIN = Set.of("blink_step", "cookie_heal", "copy_object", "doctor_blythe", "fake_double", "gallery_fake", "medical_nen",
-            "mollogones", "muscle_reinforce", "nen_barrier", "nen_regen_boost", "nen_shield", "nen_vision", "smoke_clone", "speed_burst", "terpsichora", "texture_surprise");
+    public static final Set<String> PLAIN = Set.of("blink_step", "burbuja", "cookie_heal", "copy_object", "doctor_blythe", "fake_double", "gallery_fake", "medical_nen",
+            "mollogones", "muscle_reinforce", "nen_barrier", "nen_regen_boost", "nen_shield", "nen_vision", "niebla_roja", "smoke_clone", "speed_burst", "terpsichora", "texture_surprise");
 
     private static final int REACH = 32, HOLD = 72_000;
 

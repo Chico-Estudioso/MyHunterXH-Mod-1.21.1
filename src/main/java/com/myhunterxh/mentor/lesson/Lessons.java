@@ -10,7 +10,6 @@ import com.myhunterxh.mentor.BondState;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
-import com.myhunterxh.nen.skills.SkillTree;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -38,8 +37,7 @@ public final class Lessons {
         INenCapability cap = NenCapabilityProvider.get(p);
         Component no = Bonds.refusal(p, cap, t);
         if (no == null && !Bonds.left(p, cap, t, BondState.Daily.LESSON)) no = Component.translatable("lesson.myhunterxh.tomorrow");
-        if (no == null && t.lesson == LessonKind.POSTURAS && StanceLesson.known(cap).size() < 2) no = Component.translatable("lesson.myhunterxh.no_stances");
-        if (no == null && t.lesson == LessonKind.OCULTO && !SkillTree.GYO.isUnlocked(cap)) no = Component.translatable("lesson.myhunterxh.no_gyo", SkillTree.GYO.getRequiredLevel());
+        if (no == null && !t.lesson.isWithin(cap)) no = Component.translatable("lesson.myhunterxh.no_skill", Component.translatable(t.lesson.skill.nameKey()), t.lesson.skill.getRequiredLevel());
         if (no == null && !Lesson.hasRoom(p.serverLevel(), mentor)) no = Component.translatable("lesson.myhunterxh.no_room");
         if (no != null) {
             p.displayClientMessage(no, true);
@@ -50,11 +48,8 @@ public final class Lessons {
 
     /** Una clase que das tú a alguien del clan: la misma lección, y de cómo te salga aprende quien tienes delante. */
     public static boolean teach(ServerPlayer p, ClanMemberEntity pupil, LessonKind kind) {
-        Component no = null;
-        if (kind == LessonKind.POSTURAS && StanceLesson.known(NenCapabilityProvider.get(p)).size() < 2) no = Component.translatable("lesson.myhunterxh.no_stances");
-        else if (!Lesson.hasRoom(p.serverLevel(), pupil)) no = Component.translatable("lesson.myhunterxh.no_room");
-        if (no != null) {
-            p.displayClientMessage(no, true);
+        if (!Lesson.hasRoom(p.serverLevel(), pupil)) {
+            p.displayClientMessage(Component.translatable("lesson.myhunterxh.no_room"), true);
             return false;
         }
         return begin(p, pupil, kind);

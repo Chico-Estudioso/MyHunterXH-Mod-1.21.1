@@ -10,9 +10,9 @@ Con cada una va lo que haré si dices que sí. Para contestar basta con «sí a 
 
 El autor ha decidido (2026-12-31) que quien te hace renacer la primera vez es **Kolumflower**, la flor carnívora, en Pórpora, y la segunda, **PilarDeath**. El Primero queda para más adelante. Qué cambiaría, escena por escena: **[`GUION-HISTORIA.md`](GUION-HISTORIA.md#arco-4--el-palacio)**.
 
-El 2027-01-01 contestó de la **K1** a la **K4**: la flor va **delante** del trono, el talismán es su cebo, en el Palacio habla una voz firmada con interrogaciones, y hay un enemigo por renacer: la flor, PilarDeath y el final. Y en la **K5**, la A: [la voz no era del Primero, era el Sin Nombre](GUION-HISTORIA.md#de-quién-es-la-voz-).
+El 2027-01-01 contestó de la **K1** a la **K4**: la flor va **delante** del trono, el talismán es su cebo, en el Palacio habla una voz firmada con interrogaciones, y hay un enemigo por renacer: la flor, PilarDeath y el final. Y en la **K5**, la A: [la voz no era del Primero, era Lo Olvidado](GUION-HISTORIA.md#de-quién-es-la-voz-).
 
-Ese mismo día dijo que sí de la **K6** a la **K10**, y después pidió **parar y repasarlas con calma**, sobre todo los nombres. Así que siguen abiertas, y **el tercero, el cuarto y el quinto renacer no se empiezan hasta que dé el ok**:
+Ese mismo día dijo que sí de la **K6** a la **K10**, pidió repasarlas con calma y, ya por la mañana, dio el ok para empezar los tres renaceres nuevos, **dejándolos para la siguiente fase del mod, después de más mafias**. Antes de empezarlos se las vuelvo a enseñar:
 
 | | Pregunta | Dónde |
 |---|---|---|
@@ -20,17 +20,13 @@ Ese mismo día dijo que sí de la **K6** a la **K10**, y después pidió **parar
 | **K7** | La voz, ¿alguien que renació tantas veces que nadie se acuerda de quién era, ni ella? Se queda con lo que pierden los demás | [Lo que hay debajo](GUION-LOS-TRES-ULTIMOS.md#lo-que-hay-debajo) |
 | **K8** | Contra el Primero, la mano abierta: te apaga Hatsus de la barra, y se le para pegándole con el que marca | [El combate](GUION-LOS-TRES-ULTIMOS.md#el-combate-la-mano-abierta) |
 | **K9** | Contra la voz, lo que has perdido: la flor, PilarDeath, el Primero y, al final, tú en cada una de tus vidas | [El combate](GUION-LOS-TRES-ULTIMOS.md#el-combate-lo-que-has-perdido) |
-| **K10** | Tres salidas al ganarle: ponerle un nombre, que Beyra la cuente, o que te devuelva lo perdido | [Al ganar](GUION-LOS-TRES-ULTIMOS.md#al-ganar) |
+| **K10** | Tres salidas al ganarle: ponerle un nombre, que Sergon la cuente, o que te devuelva lo perdido | [Al ganar](GUION-LOS-TRES-ULTIMOS.md#al-ganar) |
 
-Y los **nombres**, que también quiere repasar: están todos, con quién es cada cual y alternativas, en **[`NOMBRES.md`](NOMBRES.md)**.
+Los **nombres** ya los ha repasado: [`NOMBRES.md`](NOMBRES.md).
 
 ## 2. La tercera opción al acabar una trama ✅
 
 Decidida del todo (TR6 y TR7, 2026-12-31). Está en [`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md#el-premio-de-acabar-una-trama-) y se construye cuando la colección de bestias (#341) esté en el juego.
-
-## 3. Las bestias que hablan ⏸️
-
-**En espera, por orden del autor (2026-12-31).** Las lleva por otro lado: no se construye nada, ni hace falta contestar las B1 a B5 de [`GUION-BESTIAS.md`](GUION-BESTIAS.md).
 
 ## 4. Ya está en el juego así
 
@@ -40,11 +36,11 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 |---|---|---|
 | **D3–D8** | La habilidad nata mezcla núcleo y ajustes, los seis atributos, el nombre «el Primero», la defensa baja de quien no entrena, el Ojo de Aura es el talismán, y a las personas se las registra | [Plan](PLAN-NUEVA-ERA.md#lo-que-necesito-que-decidas) |
 | **D10–D12** | Cinco prestigios con cinco minerales y cinco regiones, lo estudiado se queda al renacer, y los nombres | [Caza y prestigio](DISENO-CAZA-Y-PRESTIGIO.md#por-confirmar) |
-| **D13–D15** | Los nombres de Tizne, Numa y Nana, el fruto vale para siempre, y qué técnica aguanta cada distrito | [Continente Oscuro](DISENO-CONTINENTE-OSCURO.md#por-confirmar) |
-| **D18–D20** | El nombre del Sin Nombre, al caer solo se pierde la racha, y los colores de aura con ceniza | [El Sin Nombre](DISENO-SIN-NOMBRE.md) |
+| **D13–D15** | Los nombres de Tizne, Caribdis y Nana, el fruto vale para siempre, y qué técnica aguanta cada distrito | [Continente Oscuro](DISENO-CONTINENTE-OSCURO.md#por-confirmar) |
+| **D18–D20** | El nombre de Lo Olvidado, al caer solo se pierde la racha, y los colores de aura con ceniza | [Lo Olvidado](DISENO-SIN-NOMBRE.md) |
 | **D21** | Las cuatro natas nuevas y lo que deja cada renacer | [Razas y prestigio](DISENO-RAZAS-Y-PRESTIGIO.md) |
 | **D22–D23** | Una estatua ahorra los usos que falten, y un solo preparado a la vez | [Ciencia Quimera](DISENO-CIENCIA-QUIMERA.md) |
-| **D24–D27** | Beyra renació antes que el Primero, el cuarto renacer pide acabar el acto, el Primero se llama **Iven**, y contestar a Beyra solo cambia un título | [Segunda Muralla](DISENO-SEGUNDA-MURALLA.md) |
+| **D24–D27** | Sergon renació antes que el Primero, el cuarto renacer pide acabar el acto, el Primero se llama **Iven**, y contestar a Sergon solo cambia un título | [Segunda Muralla](DISENO-SEGUNDA-MURALLA.md) |
 | **N1** | El Hatsu de nacimiento se duerme durante el reto del tercer acto, como todos los que no elegiste al renacer | [Las razas](DISENO-RAZAS.md#los-seis-de-nacimiento-en-el-juego) |
 | **I1–I4** | El In es para todos, el Gyo dura 8 s y tarda 10, los enemigos corrientes también esconden, y el doble es de dos tipos | [In y Gyo](DISENO-IN-GYO.md) |
 
@@ -59,6 +55,21 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **Las nueve bestias** | Están en el juego y nadie las ha jugado. Al probarlas, decir si se pueden elegir ya al renacer. Hasta entonces, no |
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
+
+### Más mafias: lo siguiente
+
+El autor lo quiere antes que los tres renaceres (2027-01-01). El guion está escrito y **espera que lo confirme**: **[`PROPUESTA-FAMILIAS.md`](PROPUESTA-FAMILIAS.md)**.
+
+| | Pregunta | Lo que haría |
+|---|---|---|
+| **JV1** | ¿Qué dan los jefes de la mafia la segunda vez? | El mejor cofre de un campamento, y una pegatina distinta por cada uno |
+| **JV2** | ¿Desde cuándo pueden salir? | Desde que La Vena entra en casa de los Yevia |
+| **JV3** | ¿Valen las cuatro frases que dicen al verte? | [Las del guion](PROPUESTA-FAMILIAS.md#los-jefes-que-vuelven) |
+| **JV4** | ¿El papel no se reinicia? La gente te olvida, lo escrito se queda | Sí |
+| **JV5** | ¿Los Yevia entraron detrás de ti, los Grin ya estaban y Bernarda Blue se fue lejos a propósito? | Sí |
+| **JV6** | ¿Te vale **Bernarda Blue**, el único nombre nuevo? | Sí |
+| **JV7** | ¿El Ojo de Aura estaba en depósito, y quien lo dejó es la voz? | Sí: une las mafias con los tres últimos renaceres |
+| **JV8** | ¿Aparte de la historia, o hace falta para el tercer renacer? | Aparte |
 
 ## 6. Los instructores
 
@@ -75,16 +86,19 @@ Los argumentos los confirmaste tú; esto son detalles que puse yo. **Ya están e
 | Trama | Qué puse yo |
 |---|---|
 | **[Forajido](GUION-EL-NOMBRE.md)** | Quedarse el nombre da un golpe más al día; quemarlo, llevar siempre a los tres. Cuál compensa más está sin medir. A quien se lo queda le persigue alguien cada tres días |
-| **[Cazador de Tesoros](GUION-SIEMPRE-LLEGA-ANTES.md)** | Osvaldo era amigo de quien hizo las tumbas, y lo olvidó: lo que se encierra en la caja, se olvida. Se insinúa algo de renacer. El tercer trozo del mapa sale de los cofres de campamentos y sitios con guardia |
+| **[Cazador de Tesoros](GUION-SIEMPRE-LLEGA-ANTES.md)** | Lance era amigo de quien hizo las tumbas, y lo olvidó: lo que se encierra en la caja, se olvida. Se insinúa algo de renacer. El tercer trozo del mapa sale de los cofres de campamentos y sitios con guardia |
 | **[Médico](GUION-LA-MISMA-CUENTA.md)** | Lázaro era quien decía en la ventanilla que no quedaban camas. Para cerrarle la técnica, tiene que querer él. El remedio de la última página es «Quedarse». Y el Invierno: arder quema la mitad, y mojarse da hambre |
 
 ## Cerradas hace poco
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
+- ✅ **O1 a O8** (2027-01-01): el guion de [`¿De dónde vengo?`](GUION-ORIGEN.md) vale entero, la voz habla en la visión y la aldea humana se llama **Cruelo**.
+- ✅ **FO1 a FO5** (2027-01-01): [la forma de cada raza](DISENO-FORMAS.md). **Sin tecla nueva:** un botón «Evolución» en el menú de Hatsus, o mantener diez segundos la tecla de la bestia. El lobo y la orca llevan a alguien, cada una tiene su pega, Rampage se alarga y la forma se queda al renacer.
+- ✅ **Los nombres** (2027-01-01): los 41 que cambió el autor, en [`NOMBRES.md`](NOMBRES.md).
 - ✅ **ME10** (2026-12-31): dominar una técnica base cuenta los usos bien hechos, con tres grados, y son unas 7 u 8 horas buscando solo esa. Se ajusta cuando se juegue.
-- ✅ **MO3** (2026-12-31): los ocho Hatsus que no enseñaba nadie pasan a ser la cuarta técnica de un instructor: Paso Relámpago (Killua), Cadena de Rayo (Silva), Nova de Escarcha (Hisoka), Tormenta de Golpeos (Biscuit), Campo de Llamas (Razor), Lanza de Sangre (Leorio), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging).
-- ✅ **IN1 a IN3** (2026-12-31): se arregla todo lo de [`REVISION-INSTRUCTORES.md`](REVISION-INSTRUCTORES.md), en dos PR: los fallos, con Illumi a 2.000 Jenny, y que se entienda antes de elegir.
+- ✅ **MO3** (2026-12-31): los ocho Hatsus que no enseñaba nadie pasan a ser la cuarta técnica de un instructor: Paso Relámpago (Killua), Cadena de Rayo (Silva), Nova de Escarcha (Hisoka), Tormenta de Golpeos (Biscuit), Campo de Llamas (Razor), Lanza de Sangre (Leorio), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging). Hecho en #361.
+- ✅ **IN1 a IN3** (2026-12-31): se arregla todo lo de [`REVISION-INSTRUCTORES.md`](REVISION-INSTRUCTORES.md): los fallos, con Illumi a 2.000 Jenny, y que se entienda antes de elegir. Hecho en #361.
 - ✅ **ME6 a ME9** (2026-12-31): entre personas **no** hay tope de media vida, y alguien muy superior puede tumbarte de un golpe. Con el Ko cargado el cuerpo se queda sin defensa, la parada vale contra enemigos corrientes, y solo cambian de postura los rivales de la propuesta.
 - ✅ **TR7** (2026-12-31): la tercera recompensa de una trama son 5 fichas de Gacha y un Vial de Aura Máxima, y 10 de afecto con tu pareja si ya hay vínculo.
 - ✅ **AN1–AN3, SH1–SH5, MO1, MO2 y ME1–ME5:** aprobado [`PROPUESTA-COMBATE-Y-MODULOS.md`](PROPUESTA-COMBATE-Y-MODULOS.md), en su orden. Las técnicas de *My Hero Academia* siguen apartadas.
@@ -96,11 +110,11 @@ El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que queda
 - ✅ **La Bola de Nen cargada:** entre personas pegará menos. Va con la ME5, que baja también la Resistencia solo entre personas.
 - ✅ **FL1 a FL4:** ya no hacen falta. La flor no va en Greed Island.
 - ✅ **Las Calamidades de la serie** (2026-12-31): Brion, Hellbell, Ai, Pap y Zobae se hacen como se ven allí. De la que se vea poco, se inventa el resto sin perder lo que la hace reconocible.
-- ✅ **Los dos cuerpos que sobran** (2026-12-31): se llaman **Kolumflower** y **PilarDeath** y ya tienen sitio: son quienes te hacen renacer la primera y la segunda vez. La Hellbell inventada pasa a ser Numa.
+- ✅ **Los dos cuerpos que sobran** (2026-12-31): se llaman **Kolumflower** y **PilarDeath** y ya tienen sitio: son quienes te hacen renacer la primera y la segunda vez. La Hellbell inventada pasa a ser Caribdis.
 - ✅ **R18 a R21** (2026-12-27): La Caldera entera, como está en [`DISENO-LA-CALDERA.md`](DISENO-LA-CALDERA.md): su historia, el primer autómata, las tres distintas y la Prensa. **Es lo siguiente que se construye.**
 - ✅ **El aura nueva** (2026-12-30): entra como en los dibujos, y el cono y las partículas de antes se borran. El contorno brillante se queda como opción. Un ajuste deja elegir entre la completa, que viene de serie, y una más ligera.
 - ✅ **El aura de un enemigo** (2026-12-30): blanca hasta que lo miras con Gyo.
 - ✅ **Control de sangre** (2026-12-27): cuesta aura y un poco de sangre, no solo sangre.
 - ✅ **R6, R7, R8 y R13 a R17** (2026-12-27): todo lo de las razas, como está en [`DISENO-RAZAS.md`](DISENO-RAZAS.md), con dos cambios: los nombres son **Huésped, mollogones y Rampage**, y las formas de pelea duran 45 segundos en vez de un minuto. Ya están las tres primeras partes en el juego; faltan las aldeas y las formas.
-- ✅ **R1, R2, R3, R5 y R12** (2026-12-26): se reinicia lo que piensa la gente, alguien te ve renacer, el último enemigo es el Sin Nombre, la raza se elige, y el orden de las fases.
+- ✅ **R1, R2, R3, R5 y R12** (2026-12-26): se reinicia lo que piensa la gente, alguien te ve renacer, el último enemigo es Lo Olvidado, la raza se elige, y el orden de las fases.
 - ✅ **D16 y D17**: ya no hacen falta. La raza se elige al crear el personaje, no al renacer.

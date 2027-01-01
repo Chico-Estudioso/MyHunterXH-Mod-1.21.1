@@ -18,7 +18,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 
 
-/** Atajos para probar el Sin Nombre: {@code /hxh sinnombre}. */
+/** Atajos para probar Lo Olvidado: {@code /hxh sinnombre}. */
 public final class NamelessDebug {
 
     private NamelessDebug() {}

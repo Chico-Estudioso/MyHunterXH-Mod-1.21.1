@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import com.myhunterxh.common.registry.ModWorldgen;
 import com.myhunterxh.dimension.Nameless;
 import com.myhunterxh.dimension.continent.ContinentSite;
+import com.myhunterxh.dimension.continent.Hollow;
 import com.myhunterxh.dimension.continent.Landmark;
 import com.myhunterxh.dimension.continent.Terrain;
 import net.minecraft.core.Vec3i;
@@ -13,7 +14,7 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
 
 import java.util.Optional;
 
-/** Los lugares del Continente y lo que hay suelto por él, cada uno siempre en su chunk. */
+/** Los lugares del Continente, lo que hay suelto por él y las aldeas escondidas, cada uno siempre en su chunk. */
 public class ContinentPlacement extends StructurePlacement {
 
     public static final MapCodec<ContinentPlacement> CODEC = MapCodec.unit(ContinentPlacement::new);
@@ -30,10 +31,16 @@ public class ContinentPlacement extends StructurePlacement {
         return null;
     }
 
+    /** La hoya con la aldea cuyo centro cae en el chunk, o null. */
+    static Hollow hollowIn(int chunkX, int chunkZ) {
+        for (Hollow hollow : Hollow.values()) if (hollow.x >> 4 == chunkX && hollow.z >> 4 == chunkZ) return hollow;
+        return null;
+    }
+
     @Override
     protected boolean isPlacementChunk(ChunkGeneratorStructureState state, int x, int z) {
         // Aquí no se sabe de qué dimensión es el chunk: se dejan pasar los de las dos y decide ContinentStructure.
-        return siteIn(x, z) != null || Landmark.at(Terrain.CONTINENT, x, z) != null || Landmark.at(Nameless.shape(), x, z) != null;
+        return siteIn(x, z) != null || hollowIn(x, z) != null || Landmark.at(Terrain.CONTINENT, x, z) != null || Landmark.at(Nameless.shape(), x, z) != null;
     }
 
     @Override

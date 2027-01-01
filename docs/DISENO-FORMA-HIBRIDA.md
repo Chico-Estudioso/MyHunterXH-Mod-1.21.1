@@ -7,7 +7,7 @@ Bloque 19 del [plan](PLAN-NUEVA-ERA.md), códigos **Y1–Y4**. Pedido por el aut
 | Los ataques, el poder, el remate y el movimiento de las nueve parejas | 🔀 Hechos (#317). Lo medido, en [`BALANCE.md`](../BALANCE.md) §25 |
 | La barra, la ficha, las siluetas y los efectos de pantalla | 🔀 Hechos (#317) |
 | El cuerpo: la bestia suelta y las piezas de fusión | 🔨 El **Pegaso**, hecho y dentro del juego (#333), a falta del visto bueno del autor. El **Grifo**, también dentro ([suelto](img/modelo-grifo.png), [fundido](img/modelo-grifo-fusion.png)), el **Dragón** ([suelto](img/modelo-dragon.png), [fundido](img/modelo-dragon-fusion.png)), el **Cerbero** ([suelto](img/modelo-cerbero.png), [fundido](img/modelo-cerbero-fusion.png)), el **Kukulkán** ([suelto](img/modelo-kukulkan.png), [fundido](img/modelo-kukulkan-fusion.png)), la **Hidra** ([suelta](img/modelo-hidra.png), [fundida](img/modelo-hidra-fusion.png)), el **Kraken** ([suelto](img/modelo-kraken.png), [fundido](img/modelo-kraken-fusion.png)), el **Fénix** ([suelto](img/modelo-fenix.png), [fundido](img/modelo-fenix-fusion.png)) y el **Bloop** ([suelto](img/modelo-bloop.png), [fundido](img/modelo-bloop-fusion.png)): las nueve |
-| Elegir la pareja al renacer, sus tres ajustes y cómo sube la armonía | ⬜ Con la primera bestia aprobada |
+| Colección, invocación, afecto y misión de pareja | 🔀 Implementados. Transformaciones en pausa |
 
 Para probarlo ya: `/hxh fusion <pareja> [armonía]` y la **J**. Agachándote y pulsando la J se abre su ficha. `/hxh fusion fuera` lo quita.
 
@@ -21,48 +21,39 @@ Para probarlo ya: `/hxh fusion <pareja> [armonía]` y la **J**. Agachándote y p
 
 ## La idea
 
-Al renacer puedes elegir **fundirte con una de tus bestias de Nen**. Mientras no os fundís, luchas con ella al lado. Cuando estáis en armonía os
-fundís un rato: medio tú, medio bestia, con un poder que no tiene nadie más.
-
-Es una transformación de cuerpo como las de fruta, con un poder raro y muy concreto detrás. No hace falta que pegue más: **hace cosas que no se pueden
-hacer de otra manera**.
+Puedes coleccionar las nueve bestias, luchar con cualquiera de ellas y ganarte su confianza. Solo con **una** podrás conseguir la forma híbrida. La pareja se conserva al renacer y la habilidad nata se sigue eligiendo por separado.
 
 ## Cómo se consigue
 
-| Paso | Qué pasa |
+**Diseño aprobado el 2026-12-31.** Sustituye la elección de pareja en la pantalla de habilidades natas (D30).
+
+| Etapa | Qué vive el jugador |
 |---|---|
-| **1. Elegir** | Al renacer, la **pareja** es una habilidad nata más: se elige en vez de las otras, no encima (**D30**, decidido). Luego se escoge una bestia de las que ya tienes |
-| **2. El trato** | La bestia deja de usar Hatsus. Puede llevar **uno**, y tiene que ser tuyo, del Creador |
-| **3. Luchar juntos** | Sube la **armonía**, de 0 a 100, y se queda para siempre |
-| **4. Fundirse** | Desde 40 de armonía, con la **J**, la tecla de la habilidad nata |
+| Fichas | Intenta conseguir una bestia. Cuando sale, se anuncia su nombre y queda en la colección |
+| Primera bestia | Se abre la misión de ganar todo el afecto posible en la etapa actual |
+| Invocación | Solo una a la vez. Hay que despedirla antes de cambiar. Volver a llamar a la misma tarda 10 segundos y llamar a otra, 5 minutos |
+| Confianza | Cada bestia conserva su propio afecto al renacer. Luchar juntos y cumplir [sus peticiones](GUION-BESTIAS.md) lo aumenta |
+| Primer hito | Al llegar a 60 de afecto, la bestia explica qué puede llegar a hacer y qué mejoras esperan a 80 y 100 |
+| Afecto casi máximo | Se ofrece una misión para intentar acceder a la forma híbrida con esa bestia. Antes de decidir, se explica que todas son buenas y que solo podrá elegir una |
+| Elección | Conservar las demás bestias y poder seguir invocándolas. Renacer no concede otra elección |
 
-Como cualquier nata, tiene tres ajustes que se pagan con puntos al elegirla:
+**Propuesta de aviso en el diálogo privado**
 
-| Ajuste | Qué hace |
-|---|---|
-| **Lazo** | La armonía sube antes |
-| **Aguante** | La fusión dura más |
-| **Vuelta** | Menos espera hasta la siguiente |
-
-Durante el voto del tercer acto la pareja no duerme: es lo que has elegido al renacer. El Hatsu que lleva la bestia cuenta como uno de tus tres.
-Si en otro renacer eliges otra nata, la armonía con esa bestia se guarda por si vuelves.
+> Puedes seguir viajando con todas tus bestias, pero solo con una podrás compartir la forma híbrida. Todas tienen algo especial. Tómate tu tiempo para elegir.
 
 ### La armonía
 
-| Sube | Cuánto |
-|---|---|
-| Vencer a alguien al que habéis pegado los dos | +1, y +5 si es un jefe |
-| Que uno pare un golpe que iba para el otro | +1 |
-| Cumplir lo que le gusta (cada bestia pide una cosa) | +3 al día |
+El afecto es la armonía de cada bestia. Evitar dos contadores para la misma relación. La misión se consulta en el Teléfono y en la colección sin ocupar el encargo del tablón.
 
-No baja nunca. Con farmeo no sirve: el mismo tipo de enemigo da la mitad cada vez, hasta el día siguiente.
+**Primera versión para probar.** Se gana +1 por victoria compartida (+5 frente a un jefe), +1 por protegerse una vez al día y +3 por la petición. Repetir el mismo tipo de rival con la misma bestia reduce los puntos a la mitad, redondeando hacia abajo, hasta el día siguiente. El afecto nunca baja.
 
-| Armonía | Se abre |
-|---|---|
-| 40 | Fundirse 30 segundos, con los ataques comunes y los dos primeros de la pareja |
-| 60 | El **poder** de la pareja |
-| 80 | 60 segundos, y el tercer ataque |
-| 100 | El **remate**, uno por fusión |
+Con **90 de afecto y un renacer**, la prueba provisional pide vencer juntos a tres tipos distintos de enemigo. Ambos deben golpear en los últimos 20 segundos y uno de los dos debe rematar. Se puede abandonar sin perder afecto. Tras superarla se pide una confirmación expresa. La elección se guarda para futuras vidas y deja disponible la habilidad nata.
+
+La propuesta de que la bestia pueda llevar un único Hatsu propio del Creador queda aparte de esta primera entrega. El voto del tercer acto, la tecla de activación y los antiguos ajustes Lazo, Aguante y Vuelta se revisarán cuando se retomen las transformaciones.
+
+### Lo que existe para pruebas
+
+La versión de pruebas de #317 permite fundirse desde 40 de armonía, abre el poder a 60, el tercer ataque y la duración ampliada a 80, y el remate a 100. Estos valores describen las pruebas actuales. La misión guarda la elección. La conexión con la transformación sigue en pausa.
 
 ## Fundidos
 

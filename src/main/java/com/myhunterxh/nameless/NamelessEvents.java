@@ -23,7 +23,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
-/** Engancha el Sin Nombre al juego: los ecos, caer allí, tocar una grieta y el título junto al nombre. */
+/** Engancha Lo Olvidado al juego: los ecos, caer allí, tocar una grieta y el título junto al nombre. */
 @EventBusSubscriber(modid = MyHunterXH.MOD_ID)
 public final class NamelessEvents {
 

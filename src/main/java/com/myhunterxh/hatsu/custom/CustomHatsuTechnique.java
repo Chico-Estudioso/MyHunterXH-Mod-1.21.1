@@ -211,7 +211,7 @@ public class CustomHatsuTechnique extends HatsuTechnique {
         return did;
     }
 
-    /** El reflejo de Numa: lo mismo, como si mirara hacia atrás. A nadie le dan los dos. */
+    /** El reflejo de Caribdis: lo mismo, como si mirara hacia atrás. A nadie le dan los dos. */
     private static void behind(ServerPlayer p, Runnable shot) {
         float yaw = p.getYRot(), head = p.getYHeadRot();
         p.setYRot(yaw + 180);

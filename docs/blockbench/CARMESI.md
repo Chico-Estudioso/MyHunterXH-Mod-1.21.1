@@ -1,6 +1,6 @@
 # El Corazón Carmesí
 
-Aquí está cómo es cada uno del sindicato, qué gestos lleva y lo que falta para verlo en su capítulo. **Están hechos el [Corazón Escarlata](#corazón-escarlata), la [Arteria](#la-arteria-carmesí), [La Vena](#la-vena), [El Sangrador](#el-sangrador), [El Forzado](#el-forzado) y los [rasos](#los-rasos)**, que esperan el visto bueno del autor 🟨. **No están enganchados:** en el juego siguen llevando el cuerpo de persona de siempre, con su piel.
+Aquí está cómo es cada uno del sindicato, qué gestos lleva y lo que falta para verlo en su capítulo. **Están hechos el [Corazón Escarlata](#corazón-escarlata), la [Arteria](#la-arteria-carmesí), [La Vena](#la-vena), [Polo el Carmesí](#polo-el-carmesí), [El Forzado](#el-forzado) y los [rasos](#los-rasos)**, que esperan el visto bueno del autor 🟨. **No están enganchados:** en el juego siguen llevando el cuerpo de persona de siempre, con su piel.
 
 Son gente del mod, no de la serie. La regla es del [guion](../GUION-HISTORIA.md): **el núcleo es escarlata y los miembros, púrpura**. Nadie con nombre muere.
 
@@ -9,7 +9,7 @@ Son gente del mod, no de la serie. La regla es del [guion](../GUION-HISTORIA.md)
 | **Corazón Escarlata** | Dos fases. En la segunda se clava el Ojo de Aura: un rato con los nodos abiertos y otro con ellos cerrados. Desde el segundo renacer echa raíces | Que se vea de lejos si es momento de aguantar o de pegar | ✔ |
 | **Arteria Carmesí** | Segunda al mando. Frena y debilita, en la subasta | Que se note que manda sin levantar la voz | ✔ |
 | **La Vena** | Primera teniente, rapidísima. Aparece a tu espalda, y antes salta una chispa | Ligera y en tensión; el aviso tiene que verse en ella | ✔ |
-| **El Sangrador** | Dirige el taller donde se saca el aura. Mientras quede una máquina en pie, se cura | Alto y de taller, con sus frascos encima | ✔ |
+| **Polo el Carmesí** | Dirige el taller donde se saca el aura. Mientras quede una máquina en pie, se cura | Alto y de taller, con sus frascos encima | ✔ |
 | **El Forzado** | No tenía Nen y le abrieron los nodos a la fuerza. Pega fuerte y dura poco | El cuerpo no le aguanta lo que lleva dentro | ✔ |
 | **Miembro y Verdugo Púrpura** | Rasos: uno de cerca y otro de lejos | Uniforme, para distinguirlos de un vistazo. Sencillos: cuerpo de jugador, algo más grandes, y el trabajo en la textura | ✔ |
 
@@ -71,9 +71,9 @@ Y los comunes: `sit`, `stagger`, `greet` y `talk_*`.
 
 Y los comunes: `sit`, `stagger`, `greet` y `talk_*`. Con `talk_right` dibuja la sangre dando la vuelta.
 
-## El Sangrador
+## Polo el Carmesí
 
-![El Sangrador desde los cuatro lados, en silueta y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-carmesi-sangrador-body.png)
+![Polo el Carmesí desde los cuatro lados, en silueta y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-carmesi-sangrador-body.png)
 
 **«Cada frasco es una persona, y están etiquetadas.»** Por eso lleva seis tubos en abanico a la espalda, cada uno con su etiqueta y del color de un tipo de Nen. Su bastón es un portasueros, y del gancho cuelga el frasco grande: lo que le mandan las máquinas, todo junto y sin nombre. 63 huesos, 391 cubos y 26 animaciones; encorvado y todo, pasa de los 2 bloques, y el bastón llega a 2,8.
 
@@ -94,7 +94,7 @@ Y los comunes: `sit`, `stagger`, `greet` y `talk_*`. Con `talk_left` te dice que
 
 ![El Forzado desde los cuatro lados, en silueta y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-forzado-body.png)
 
-**«Me dijeron... que no dolería...»** Es un chico con su único traje, el que se puso para una entrevista de trabajo, y todavía lleva el número de candidato. El aura le ha hinchado el brazo derecho hasta reventar la manga, y se le va en llamas por las grietas. En la espalda le quedan dos grifos de la máquina del Sangrador y un trozo de manguera. 64 huesos, 343 cubos y 25 animaciones; encorvado, casi 2 bloques, como un jugador.
+**«Me dijeron... que no dolería...»** Es un chico con su único traje, el que se puso para una entrevista de trabajo, y todavía lleva el número de candidato. El aura le ha hinchado el brazo derecho hasta reventar la manga, y se le va en llamas por las grietas. En la espalda le quedan dos grifos de la máquina de Polo el Carmesí y un trozo de manguera. 64 huesos, 343 cubos y 25 animaciones; encorvado, casi 2 bloques, como un jugador.
 
 Las grietas son de luz, nunca de sangre. Nunca ataca él: el brazo sale solo, y él va detrás.
 
@@ -143,7 +143,7 @@ Cuando el autor los apruebe, en otro PR. **El Corazón:**
 3. Al vencerla, `death` mientras habla, en vez de desaparecer.
 4. Con `visuals_3d` apagado, el cuerpo de hoy. Fotos: quieta, corriendo, a punto de salir, derrapando y sentada sin máscara.
 
-**El Sangrador:**
+**Polo el Carmesí:**
 
 1. `carmesi_sangrador` se dibuja con `carmesi_sangrador_body` a 0,5.
 2. En `WorkshopEncounter`, `talk_left` con su primera frase; `broken` cada vez que se rompa una máquina, y `alone` con la última.

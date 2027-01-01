@@ -13,6 +13,7 @@ import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.in.Prick;
 import com.myhunterxh.nen.in.Unseen;
 import com.myhunterxh.particle.AuraParticleOptions;
+import com.myhunterxh.race.birth.RedMist;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -370,7 +371,7 @@ public class NenProjectile extends Projectile implements GeoEntity {
     @Override
     protected boolean canHitEntity(Entity entity) {
         if (fromBoss && (entity == getOwner() || entity.getPersistentData().getBoolean(BossBrain.MINION))) return false;
-        return !harmless && super.canHitEntity(entity) && !hitEntities.contains(entity.getUUID()) && !Aim.friend(getOwner(), entity);
+        return !harmless && super.canHitEntity(entity) && !hitEntities.contains(entity.getUUID()) && !Aim.friend(getOwner(), entity) && !RedMist.isMist(entity);
     }
 
     @Override

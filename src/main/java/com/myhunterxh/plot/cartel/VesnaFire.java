@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.core.Direction;
 
-/** El fuego de Vesna: lo que se sabe de alguien sin preguntarle, y el primer cartel. */
+/** El fuego de Vispen: lo que se sabe de alguien sin preguntarle, y el primer cartel. */
 final class VesnaFire extends Scene {
 
     VesnaFire(ServerPlayer p, ServerLevel level) {

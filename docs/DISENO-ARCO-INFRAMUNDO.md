@@ -31,8 +31,8 @@ multiplicaría su poder. La Asociación (Netero) manda al jugador a infiltrarse 
 **miembros visten púrpura**. Jerarquía: *Miembros Púrpura* (rasos) → *Verdugo Púrpura* (a distancia) →
 **Arteria Carmesí** (teniente que canaliza el poder del núcleo) → **Corazón Escarlata** (el líder).
 
-**Kurapika** aparece como aliado: guardaespaldas de la **Familia Sorède** (original). El guía del
-día a día es **el Corredor**, un *fixer* del bajo mundo (contacto nuevo del Teléfono).
+**Kurapika** aparece como aliado: guardaespaldas del **Cartel Yevia** (original). El guía del
+día a día es **el Más Desconocido**, un *fixer* del bajo mundo (contacto nuevo del Teléfono).
 
 ## Mecánica: elección de bando
 
@@ -48,14 +48,14 @@ vs final "de la Asociación").
 
 - Se reutiliza el campo `storyStage` de la capability con **valores ≥ 5** (el hilo de mentores solo
   exige `>= 4`, así que **no se rompe** nada y no hace falta estado nuevo ni tocar el paquete de sync).
-- Guía por el contacto **el Corredor** (`PhoneContacts.Contact.CORREDOR`, desbloqueado con
+- Guía por el contacto **el Más Desconocido** (`PhoneContacts.Contact.CORREDOR`, desbloqueado con
   `storyStage >= 5`), despachado en `PhoneLogic` → `UnderworldStory.call`.
 - **Enganche**: en la **primera llamada a Netero** con rango ≥ ★1 (su primera misión, *antes* del
-  círculo de mentores), te presenta al Corredor y fija `storyStage = 5` (`NeteroStory`).
+  círculo de mentores), te presenta al Más Desconocido y fija `storyStage = 5` (`NeteroStory`).
 
 ## Fases del arco
 
-1. **Espina narrativa (diálogo)** ✅ — `UnderworldStory` con 5 stages (5→9) guiados por el Corredor,
+1. **Espina narrativa (diálogo)** ✅ — `UnderworldStory` con 5 stages (5→9) guiados por el Más Desconocido,
    con Kurapika en diálogo y **final ramificado** (Mafia/Asociación) + recompensa (Jenny + Ficha de
    Gacha).
    - Stage 5 — *El aviso*: gánate un nombre en el bajo mundo (Mafia o Asociación).
@@ -67,7 +67,7 @@ vs final "de la Asociación").
    spawns de bioma (rasos/teniente): **Miembro Púrpura** y **Verdugo Púrpura** (rasos, ★1), **Arteria
    Carmesí** (teniente, ★2) y **Corazón Escarlata** (líder, ★3, solo por historia/huevo). Sus muertes
    **avanzan el arco** (`UnderworldEvents`): matar la Arteria abre el clímax; matar el Corazón lo cierra.
-   Los stages 7/8 **generan emboscadas** al llamar al Corredor. Balance en `BALANCE.md` §9.
+   Los stages 7/8 **generan emboscadas** al llamar al Más Desconocido. Balance en `BALANCE.md` §9.
 3. **Set-pieces + clímax** ✅ — los golpes clave dejan de ser una emboscada suelta: el stage 7 monta el
    **asalto al mercado negro** (Arteria + escolta púrpura) y el stage 8 el **clímax** (Corazón Escarlata
    + Arteria + rasos, con aviso dramático y sonido). Recompensa de bando: la reliquia única **Ojo de

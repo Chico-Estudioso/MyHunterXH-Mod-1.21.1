@@ -30,7 +30,7 @@ import java.util.Locale;
 
 /**
  * La que le haces tú a él. Hay que esconder la caja donde no la encuentre, y es el mejor del mundo encontrando cosas. Las trampas se eligen losa a losa; y entra él,
- * sin mirar el suelo, y las esquiva todas. Siempre queda un camino: lo pide Osvaldo.
+ * sin mirar el suelo, y las esquiva todas. Siempre queda un camino: lo pide Lance.
  */
 public final class OwnTomb extends Crypt {
 
@@ -111,7 +111,7 @@ public final class OwnTomb extends Crypt {
         return super.touches(p, pos);
     }
 
-    /** Esconde la caja. Si ha puesto pocas, Osvaldo pone las que faltan. */
+    /** Esconde la caja. Si ha puesto pocas, Lance pone las que faltan. */
     @Override
     public void altar(ServerPlayer p) {
         PlotState s = state(p);

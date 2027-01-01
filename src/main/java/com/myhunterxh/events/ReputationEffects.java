@@ -56,7 +56,7 @@ public final class ReputationEffects {
             return;
         }
 
-        // Avalado por el Corredor: las familias no te atacan... mientras no les pegues tú primero.
+        // Avalado por el Más Desconocido: las familias no te atacan... mientras no les pegues tú primero.
         if ((MAFIOSO_BASIC_IDS.contains(npcId) || "guardia_mafia".equals(npcId) || "jefe_mafioso".equals(npcId))
                 && npc.getLastHurtByMob() != player
                 && com.myhunterxh.mission.MafiaMissions.welcomes(cap)) {

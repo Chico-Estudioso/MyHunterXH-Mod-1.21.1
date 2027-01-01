@@ -98,7 +98,7 @@ public final class Garrison extends Band implements Ground {
         return known == Stance.STRANGER && memory.paid.contains(p.getUUID()) ? Stance.PAID : known;
     }
 
-    /** Lo que piensan de alguien antes de que haya hecho nada aquí. El aval del Corredor cuenta más que la mala fama con la que se empieza. */
+    /** Lo que piensan de alguien antes de que haya hecho nada aquí. El aval del Más Desconocido cuenta más que la mala fama con la que se empieza. */
     public static Stance opinion(Faction holder, INenCapability cap) {
         if (!holder.listens()) return Stance.FOE;
         int known = holder.reputation(cap);

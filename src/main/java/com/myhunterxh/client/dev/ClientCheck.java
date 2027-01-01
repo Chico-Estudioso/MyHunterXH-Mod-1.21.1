@@ -1,5 +1,6 @@
 package com.myhunterxh.client.dev;
 
+import com.myhunterxh.client.screen.PeopleScreen;
 import com.myhunterxh.client.hud.MissionOverlay;
 import com.myhunterxh.client.screen.ExamBriefScreen;
 import com.myhunterxh.client.screen.MissionsScreen;
@@ -31,6 +32,9 @@ import com.myhunterxh.client.screen.ClanNameScreen;
 import com.myhunterxh.client.screen.ClanScreen;
 import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.dimension.Landing;
+import com.myhunterxh.dimension.continent.Hollow;
+import com.myhunterxh.village.Round;
+import com.myhunterxh.village.VillageState;
 import net.minecraft.Util;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -191,6 +195,7 @@ import com.myhunterxh.exam.QuestionBank;
 import com.myhunterxh.hatsu.CastFocus;
 import com.myhunterxh.hatsu.HatsuCastMode;
 import com.myhunterxh.hatsu.HatsuRegistry;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.clash.Clashes;
 import com.myhunterxh.hatsu.custom.Counterpart;
 import com.myhunterxh.hatsu.custom.CustomEffect;
@@ -545,6 +550,33 @@ public final class ClientCheck {
                 for (CardDef c : Cards.all()) if (n++ % 3 != 2) cap.addCard(c.id(), 1 + n % 3); // un álbum con huecos
                 NenCapabilityProvider.sync(p);
             });
+        });
+    }
+
+    private static void beastScreens(Minecraft mc) {
+        screen(mc, "bestias", () -> {
+            var data = new net.minecraft.nbt.CompoundTag();
+            data.putBoolean("unlocked", true);
+            data.putInt("count", 3);
+            data.putInt("fenix", 18);
+            data.putInt("bloop", 62);
+            data.putInt("hidra", 10);
+            data.putString("selected", "bloop");
+            data.putString("asking", "bloop");
+            data.putString("request", "OFFERED");
+            data.putString("task", "task.bloop");
+            return com.myhunterxh.client.screen.BeastScreen.sample(data, false);
+        });
+        for (boolean warning : new boolean[]{false, true}) screen(mc, warning ? "bestias-aviso" : "bestias-prueba", () -> {
+            var data = new net.minecraft.nbt.CompoundTag();
+            data.putBoolean("unlocked", true);
+            data.putBoolean("reborn", true);
+            data.putInt("count", 1);
+            data.putInt("pegaso", 98);
+            data.putString("selected", "pegaso");
+            data.putString("testing", "pegaso");
+            data.putInt("wins", 3);
+            return com.myhunterxh.client.screen.BeastScreen.sample(data, warning);
         });
     }
 
@@ -1372,9 +1404,9 @@ public final class ClientCheck {
             p.setGameMode(GameType.CREATIVE);
         }));
         // Quien te habla en la historia: llamando, en 3D, sin cara, una voz, un cuaderno, una acotación y lo que toca.
-        String[][] said = {{"corredor", "§8[Corredor] §fEs el §cCorazón Carmesí§f. El núcleo viste de rojo; su gente, de púrpura. No roban oro: roban §baura§f."},
+        String[][] said = {{"corredor", "§8[El más desconocido] §fEs el §cCorazón Carmesí§f. El núcleo viste de rojo; su gente, de púrpura. No roban oro: roban §baura§f."},
                 {"primero", "§5[El Primero] §fLadrones, reyes, hormigas. Todos lo usaron para ser más. Tú también. No pasa nada."},
-                {"voz", "§7[Voz de la isla] §fHas tardado."}, {"cuaderno", "§e[Cuaderno de Dorn] §rDía 1. Somos ciento cuarenta y nueve. Beyra dice que las Puertas ya estaban abiertas."},
+                {"voz", "§7[Voz de la isla] §fHas tardado."}, {"cuaderno", "§e[Cuaderno de Rimbanen] §rDía 1. Somos ciento cuarenta y nueve. Sergon dice que las Puertas ya estaban abiertas."},
                 {"acotacion", "§8§o(Se apagan las luces. Cuando vuelven, todos los guardias visten de púrpura.)"},
                 {"toca", "§8[Objetivo] §fLlama a Killua Zoldyck para que venga. Pasa su prueba y te enseñará tu primer Hatsu."},
                 {"netero", "§6[Netero] §fHola. No nos conocemos, creo. Pero esa mirada sí la he visto antes. Nadie va a acordarse de ti. Es lo más parecido a la libertad que conozco."}};
@@ -1482,6 +1514,7 @@ public final class ClientCheck {
         }));
         then(6, () -> { });
         screen(mc, "gacha", GachaScreen::new);
+        beastScreens(mc);
         screen(mc, "gacha-premio", () -> {
             GachaScreen.reveal(new GachaPrize.Won(Component.translatable("item.myhunterxh.card_beast_guardian"), new ItemStack(ModItems.UTILITY_CARDS.get("beast_guardian").get()), 0xFFFFC94A));
             return new GachaScreen();
@@ -1911,7 +1944,7 @@ public final class ClientCheck {
         trial(mc, Realm.SELVA, 60);
     }
 
-    /** El cuarto acto: una puerta que enseña su serie, el mapa del otro lado, las tres guaridas de fuera, un recuerdo y la pregunta de Beyra. */
+    /** El cuarto acto: una puerta que enseña su serie, el mapa del otro lado, las tres guaridas de fuera, un recuerdo y la pregunta de Sergon. */
     private static void wall(Minecraft mc) {
         ContinentSite door = Districts.door(Realm.FRAGUAS);
         then(5, () -> server(p -> {
@@ -1955,9 +1988,9 @@ public final class ClientCheck {
         place(mc, Districts.seals(Realm.FRAGUAS).getFirst().id, new Vec3(-5, 4, 9), new Vec3(0, 2, 0));
         place(mc, Districts.seals(Realm.MAR_COLGANTE).getFirst().id, new Vec3(-34, -16, 38), new Vec3(4, -8, 0));
         then(1, () -> see(mc, 4));
-        screen(mc, "pregunta-beyra", () -> new StoryChoiceScreen(new OpenStoryChoicePacket(1, "", "Beyra", "¿Qué hago con la cuenta?",
+        screen(mc, "pregunta-beyra", () -> new StoryChoiceScreen(new OpenStoryChoicePacket(1, "", "Sergon", "¿Qué hago con la cuenta?",
                 List.of(Component.literal("Dámela. Los cuento yo"), Component.literal("Déjalos descansar"), Component.literal("Sigue tú. Vendré a verte")),
-                List.of(Component.literal("Beyra descansa. La cuenta la llevas tú."), Component.literal("Nadie vuelve a contar. Ya se sabe quiénes eran."),
+                List.of(Component.literal("Sergon descansa. La cuenta la llevas tú."), Component.literal("Nadie vuelve a contar. Ya se sabe quiénes eran."),
                         Component.literal("Ella sigue contando. Tú sabes dónde encontrarla.")))));
     }
 
@@ -2016,7 +2049,7 @@ public final class ClientCheck {
         then(1, () -> see(mc, 4));
     }
 
-    // ── El Sin Nombre ─────────────────────────────────────────────────────────
+    // ── Lo Olvidado ─────────────────────────────────────────────────────────
 
     /** El sitio, los ecos y la grieta más cercana, y después sus pantallas con algo ya ganado. */
     private static void nameless(Minecraft mc) {
@@ -2364,7 +2397,12 @@ public final class ClientCheck {
         for (Teacher t : List.of(Teacher.GON, Teacher.KILLUA, Teacher.ILLUMI, Teacher.RAZOR)) {
             screen(mc, "mentor-" + t.id, () -> new TrainingScreen(t.entity().create(mc.level)));
         }
-        for (Teacher t : List.of(Teacher.GON, Teacher.KILLUA, Teacher.SHIZUKU, Teacher.MERUEM)) {
+        // La cuarta técnica, con la rama abierta y sin abrir, y las mismas dos en el Árbol.
+        screen(mc, "mentor-cuarta", () -> new TrainingScreen(Teacher.KILLUA.entity().create(mc.level)).read(3));
+        screen(mc, "mentor-leyendo", () -> new TrainingScreen(Teacher.LEORIO.entity().create(mc.level)).read(3));
+        screen(mc, "paraguas-cuarta", () -> new UmbrellaTreeScreen().open("killua", "blink_step"));
+        screen(mc, "paraguas-cerrado", () -> new UmbrellaTreeScreen().open("gon", "aura_burst"));
+        for (Teacher t : List.of(Teacher.GON, Teacher.KILLUA, Teacher.BISCUIT, Teacher.SHIZUKU, Teacher.MERUEM)) {
             screen(mc, "agenda-" + t.id, () -> phone().show(t));
         }
         clan(mc);
@@ -2953,6 +2991,7 @@ public final class ClientCheck {
         beast.setYBodyRot(yaw);
         INenCapability cap = NenCapabilityProvider.get(p);
         beast.initFromOwner(p, cap.getHunterLevel(), cap.getNenType());
+        beast.lendFor(Integer.MAX_VALUE); // Figura de la foto, independiente de la compañera del jugador.
         p.serverLevel().addFreshEntity(beast);
         return beast;
     }
@@ -3419,7 +3458,7 @@ public final class ClientCheck {
         });
     }
 
-    /** Los seis Hatsus de nacimiento: su pestaña, dormido y despierto, la barra con lo que cuesta cada uno, y los seis en marcha. */
+    /** Los seis Hatsus de nacimiento: su pestaña, dormido y despierto, la barra con lo que cuesta cada uno, y los seis en marcha. Y el de la aldea, sin aprender y aprendido. */
     private static void births(Minecraft mc) {
         List<String> had = new ArrayList<>();
         then(1, () -> server(p -> {
@@ -3434,6 +3473,7 @@ public final class ClientCheck {
         }));
         then(20, () -> { if (NenCapabilityProvider.get(mc.player).race().isAwake()) error("Un Hatsu de nacimiento se despierta a nivel 12"); });
         screen(mc, "nacimiento-dormido", () -> new BirthScreen(null));
+        screen(mc, "aldea-sin-aprender", () -> new BirthScreen(null, true));
         for (Race r : Race.values()) {
             String id = Births.of(r).id();
             then(1, () -> { inside(mc); server(p -> {
@@ -3497,17 +3537,44 @@ public final class ClientCheck {
                 then(5, () -> {});
                 screen(mc, "nacimiento-" + id + "-sin-viales", () -> new BirthScreen(null));
             }
+            String learned = Births.villageOf(r).id();
+            then(1, () -> server(Births::teach));
+            then(12, () -> {
+                INenCapability cap = NenCapabilityProvider.get(mc.player);
+                if (!cap.race().isTaught() || !cap.getEquippedHatsus().contains(learned)) error("El cliente no se entera de que le han enseñado " + learned);
+                mc.getToasts().clear();
+                ClientSpeech.clear();
+            });
+            screen(mc, "aldea-" + learned, () -> new BirthScreen(null, true));
         }
         screen(mc, "guia-nacimiento", () -> new NenGuideScreen(NenType.ENHANCER).page("mollogones"));
+        screen(mc, "guia-aldea", () -> new NenGuideScreen(NenType.ENHANCER).page("dentellada"));
         screen(mc, "equipar-nacimiento", HatsuLoadoutScreen::new);
+        // Los suyos: de una raza sin aldea todavía, de la humana sin encontrarla, y a mitad del torneo.
+        screen(mc, "gente-otra-raza", () -> new PeopleScreen(null));
+        then(1, () -> server(p -> Races.become(p, Race.HUMANA, HunterClan.NONE)));
+        then(12, () -> mc.getToasts().clear());
+        screen(mc, "gente-sin-encontrar", () -> new PeopleScreen(null));
         then(1, () -> server(p -> {
+            VillageState mine = NenCapabilityProvider.get(p).village();
+            mine.find(Hollow.HUMANA);
+            mine.set(Hollow.HUMANA, Round.TWINS.ordinal());
+            Races.share(p);
+        }));
+        then(12, () -> { if (NenCapabilityProvider.get(mc.player).village().wins(Hollow.HUMANA) != Round.TWINS.ordinal()) error("El cliente no se entera de cómo lleva el torneo"); });
+        screen(mc, "gente-torneo", () -> new PeopleScreen(null));
+        then(1, () -> server(p -> {
+            NenCapabilityProvider.get(p).village().load(new CompoundTag());
             Races.become(p, Race.HUMANA, HunterClan.NONE);
             NenCapabilityProvider.get(p).setEquippedHatsus(had);
             NenCapabilityProvider.sync(p);
             p.setHealth(p.getMaxHealth());
             p.setGameMode(GameType.CREATIVE);
         }));
-        then(12, () -> { if (NenCapabilityProvider.get(mc.player).hasLearnedHatsu("mollogones")) error("Al cambiar de raza se queda el Hatsu de la otra"); });
+        then(12, () -> {
+            INenCapability cap = NenCapabilityProvider.get(mc.player);
+            if (cap.hasLearnedHatsu("mollogones") || cap.hasLearnedHatsu("dentellada")) error("Al cambiar de raza se quedan los Hatsus de la otra");
+        });
     }
 
     /** Deja libre el sitio de delante. */
@@ -3575,14 +3642,33 @@ public final class ClientCheck {
         }));
         then(6, () -> { });
         screen(mc, "examinador-listo", ExamBriefScreen::new);
-        // Ya con Nen y un encargo a medias, y después en los arcos siguientes, donde la línea es más larga.
+        // Con su primer Hatsu recién aprendido: las teclas con las que sale.
         then(1, () -> server(p -> {
             INenCapability cap = NenCapabilityProvider.get(p);
             Compass.forget(p);
             cap.setExamCompleted(true);
             cap.setNenUnlocked(true);
             cap.setNenType(NenType.EMITTER);
-            cap.learnHatsu("nen_ball");
+            Loadout.learn(cap, "nen_ball");
+            NenCapabilityProvider.sync(p);
+        }));
+        then(30, ClientSpeech::clear);
+        then(6, () -> photo(mc, "misiones-panel-hatsu"));
+        screen(mc, "misiones-hatsu", () -> phone().tab(3));
+        // Con una estrella y sin Gyo: la lección de Hisoka sale apagada, y dice qué pide.
+        then(1, () -> server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            cap.setHunterXP(HunterRank.STAR_1.getXpThreshold());
+            NenProgression.recalculate(cap);
+            NenCapabilityProvider.sync(p);
+        }));
+        then(6, () -> { });
+        screen(mc, "mentor-hisoka", () -> new TrainingScreen(Teacher.HISOKA.entity().create(mc.level)));
+        then(1, () -> server(p -> NenCapabilityProvider.get(p).setHunterXP(0)));
+        // Ya con un encargo a medias, y después en los arcos siguientes, donde la línea es más larga.
+        then(1, () -> server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            cap.incrementAbilityUsage("nen_ball");
             cap.setMissionsCompleted(1);
             NenProgression.recalculate(cap);
             HunterContracts.accept(p, HunterContracts.Category.MASS);
@@ -3599,6 +3685,7 @@ public final class ClientCheck {
         }));
         then(30, ClientSpeech::clear); // lo que toca ya lo ha dicho: sin quien habla se ve el panel entero
         then(6, () -> photo(mc, "misiones-panel-historia"));
+        screen(mc, "misiones-netero", () -> phone().missions(MissionLog.Kind.TECHNIQUE)); // como al renacer: sin nadie que enseñe
         // La lista entera, con algo de cada apartado, y una elegida para la pantalla.
         then(1, () -> server(p -> {
             INenCapability cap = NenCapabilityProvider.get(p);
@@ -3614,7 +3701,7 @@ public final class ClientCheck {
         }));
         then(30, ClientSpeech::clear);
         screen(mc, "misiones-todo", () -> phone().tab(3));
-        for (MissionLog.Kind kind : List.of(MissionLog.Kind.STAR, MissionLog.Kind.LESSONS, MissionLog.Kind.HUNT, MissionLog.Kind.FOUND, MissionLog.Kind.PAST)) {
+        for (MissionLog.Kind kind : List.of(MissionLog.Kind.TECHNIQUE, MissionLog.Kind.STAR, MissionLog.Kind.LESSONS, MissionLog.Kind.HUNT, MissionLog.Kind.FOUND, MissionLog.Kind.PAST)) {
             screen(mc, "misiones-" + kind.id(), () -> phone().missions(kind));
         }
         then(1, () -> { cfg.missionPanelOn.set(false); server(p -> PhoneLogic.handle(p, "follow:star")); });
@@ -3623,6 +3710,20 @@ public final class ClientCheck {
         then(6, () -> { ClientSpeech.clear(); photo(mc, "misiones-panel-apagado"); });
         then(1, () -> cfg.missionPanelOn.set(true));
         then(6, () -> photo(mc, "misiones-panel-seguida"));
+        // Con la rama de Leorio abierta: los usos y el vínculo de la próxima, en el Teléfono y en el panel.
+        then(1, () -> server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            cap.addCompletedTrust(Teacher.LEORIO.id);
+            cap.unlockUmbrella(Teacher.LEORIO.umbrella().id());
+            Loadout.learn(cap, Teacher.LEORIO.umbrella().rootTechniqueId());
+            for (int i = 0; i < 12; i++) cap.incrementAbilityUsage(Teacher.LEORIO.umbrella().rootTechniqueId());
+            cap.addMentorLoyalty(Teacher.LEORIO.id, 14);
+            NenCapabilityProvider.sync(p);
+            PhoneLogic.handle(p, "follow:technique");
+        }));
+        then(6, ClientSpeech::clear);
+        screen(mc, "misiones-proxima", () -> phone().missions(MissionLog.Kind.TECHNIQUE));
+        then(6, () -> photo(mc, "misiones-panel-proxima"));
         then(1, () -> server(p -> {
             Compass.forget(p);
             p.getInventory().load(before.getList("bolsa", Tag.TAG_COMPOUND));

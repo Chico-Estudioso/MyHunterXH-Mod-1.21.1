@@ -9,6 +9,7 @@ import com.myhunterxh.dimension.continent.ContinentSite;
 import com.myhunterxh.dimension.island.IslandSite;
 import com.myhunterxh.expedition.ExpeditionAccess;
 import com.myhunterxh.island.training.Trainings;
+import com.myhunterxh.village.Villages;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
@@ -105,7 +106,7 @@ public final class IslandEvents {
         ServerLevel island = p.server.getLevel(Porpora.DIM);
         if (island == null || event.getDimensionTransition().newLevel() == island) return;
         ContinentSite beacon = ExpeditionAccess.shelter(p);
-        Vec3 at = beacon == null ? Porpora.arrival(IslandSite.SANTUARIO) : ExpeditionAccess.spot(island, beacon);
+        Vec3 home = Villages.shelter(p), at = home != null ? home : beacon == null ? Porpora.arrival(IslandSite.SANTUARIO) : ExpeditionAccess.spot(island, beacon);
         Landing.prepare(p, island, at.x, at.z);
         event.setDimensionTransition(new DimensionTransition(island, at, Vec3.ZERO,
                 180.0F, 0.0F, DimensionTransition.DO_NOTHING));

@@ -276,7 +276,7 @@ public final class LairPlan {
         b.ball(x + dx * 6, 3, z + dz * 6, 3.4, 4, 3.4, 0, (q, w, e) -> w < 0 ? null : w < 2 ? "magma_block" : "shroomlight");
     }
 
-    // ── Numa: el lago ─────────────────────────────────────────────────────────
+    // ── Caribdis: el lago ─────────────────────────────────────────────────────────
 
     private static void mirror(Brush b) {
         b.disc(0, 0, 0, 46, -4, -1, (x, y, z) -> {
@@ -306,7 +306,7 @@ public final class LairPlan {
         altar(b, "prismarine_bricks", "sea_lantern");
     }
 
-    /** Altura del reflejo de la guarida de Numa. */
+    /** Altura del reflejo de la guarida de Caribdis. */
     private static final int SKY = 58;
 
     // ── Nana: la cuna ─────────────────────────────────────────────────────────

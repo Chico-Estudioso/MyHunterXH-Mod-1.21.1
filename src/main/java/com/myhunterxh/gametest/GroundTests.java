@@ -146,7 +146,7 @@ public final class GroundTests {
 
     // ── Lo que piensan de ti ──────────────────────────────────────────────────
 
-    /** Recién llegado, la Asociación no te conoce y las familias van a por ti; con el aval del Corredor, te abren la puerta. */
+    /** Recién llegado, la Asociación no te conoce y las familias van a por ti; con el aval del Más Desconocido, te abren la puerta. */
     @GameTest(template = FLOOR)
     public static void reputationOpensDoors(GameTestHelper helper) {
         INenCapability cap = new NenCapability();

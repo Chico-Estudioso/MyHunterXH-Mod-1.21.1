@@ -9,7 +9,7 @@ La trama de **Médico**, escena por escena. El argumento lo confirmó el autor e
 | **Leorio** | Quien te manda a tu primera consulta. Solo llama: siempre tiene otra sala llena | Protesta por lo que cuesta todo y luego lo paga |
 | **Lázaro** 🟨 | Quien cura sin cobrar. Durante doce años fue quien decía, en una ventanilla, que no quedaban camas | Abrigo gris, cara de cualquiera, manos muy frías |
 | **Mina** 🟨 | El último paciente. Una niña sentada en la puerta de una clínica cerrada | Abrigo de alguien más grande |
-| **Genaro** 🟨 | Minero. Presta dinero al cuarenta por ciento | Casco con lámpara. Niega cosas que nadie le ha preguntado |
+| **Crimson** 🟨 | Minero. Presta dinero al cuarenta por ciento | Casco con lámpara. Niega cosas que nadie le ha preguntado |
 | **Tomasa** 🟨 | Tiene una tienda. Pesa el pan con el dedo encima | Delantal y una balanza en el bolsillo |
 | **Rita** 🟨 | Los lunes se hace la enferma. Hoy es jueves | Coletas y una mochila más grande que ella |
 | **Celia** 🟨 | Pesca. Hace sopa con lo que nadie quiere comprar | Gorro de agua |
@@ -19,9 +19,9 @@ La trama de **Médico**, escena por escena. El argumento lo confirmó el autor e
 
 **La regla de Lázaro** (confirmada): puede quitarle un mal a quien quiera, pero alguien se lo tiene que quedar. Elige él, y lleva una lista de quién se lo merece.
 
-![La primera consulta, Genaro diciendo que no ha bajado a la mina, el pueblo de fiesta, la libreta que no cuadra, la sala de espera y Mina en la puerta](img/trama-cuenta.jpg)
+![La primera consulta, Crimson diciendo que no ha bajado a la mina, el pueblo de fiesta, la libreta que no cuadra, la sala de espera y Mina en la puerta](img/trama-cuenta.jpg)
 
-*Fotos del juego: la primera consulta, Genaro diciendo que no ha bajado a la mina, el pueblo de fiesta, la libreta que no cuadra, la sala de espera y Mina en la puerta.*
+*Fotos del juego: la primera consulta, Crimson diciendo que no ha bajado a la mina, el pueblo de fiesta, la libreta que no cuadra, la sala de espera y Mina en la puerta.*
 
 ---
 
@@ -72,7 +72,7 @@ La última página está desde el primer día, y nunca le toca a nadie. **Once c
 > **Leorio:** Tengo una carpa con tres pacientes y no llego. Ve tú. El libro y el maletín están dentro.
 > **Leorio:** El maletín me costó un dineral. Gástalo entero.
 
-**Una carpa blanca** con una cruz en el techo, tres camillas y una mesa con un reloj de arena. Genaro, Tomasa y Rita.
+**Una carpa blanca** con una cruz en el techo, tres camillas y una mesa con un reloj de arena. Crimson, Tomasa y Rita.
 
 > **Leorio:** *(Por el Teléfono.)* Tres cosas. Mírales con el Gyo: el aura se atasca donde duele.
 > **Leorio:** Luego les escuchas el pulso o les preguntas. No da tiempo a todo: abre el libro y piensa cuál de las dos hace falta.
@@ -82,10 +82,10 @@ La última página está desde el primer día, y nunca le toca a nadie. **Once c
 
 > **Rita:** Los mayores, primero, que se quejan más.
 
-**Genaro** se tose en negro, y dice que ha estado pescando. Con el pie, empuja un pico debajo de la camilla.
+**Crimson** se tose en negro, y dice que ha estado pescando. Con el pie, empuja un pico debajo de la camilla.
 
-> **Genaro:** A la mina no he bajado. ¿Eh? He estado pescando. Por si me lo iba a preguntar.
-> **Genaro:** *(Ya curado.)* Ya respiro. Que conste que estuve pescando. En la mina, pero pescando.
+> **Crimson:** A la mina no he bajado. ¿Eh? He estado pescando. Por si me lo iba a preguntar.
+> **Crimson:** *(Ya curado.)* Ya respiro. Que conste que estuve pescando. En la mina, pero pescando.
 
 **Tomasa** se duerme a mitad de las fra
 
@@ -138,11 +138,11 @@ Todos menos uno. Hay que encontrarlo.
 
 > **Leorio:** Doce enfermos. De golpe, esta noche, en otro pueblo. Ayer estaban bien. Corre.
 
-La carpa otra vez. **Genaro, Tomasa y Eusebio.** A Genaro y a Tomasa los curaste tú; Eusebio estaba tan tranquilo.
+La carpa otra vez. **Crimson, Tomasa y Eusebio.** A Crimson y a Tomasa los curaste tú; Eusebio estaba tan tranquilo.
 
-Aquí el libro no cuadra. Genaro tiene la tripa atascada y el pulso lento, que es una **Piedra**, y eso es de comer. Pero si le preguntas:
+Aquí el libro no cuadra. Crimson tiene la tripa atascada y el pulso lento, que es una **Piedra**, y eso es de comer. Pero si le preguntas:
 
-> **Genaro:** ¿Comer? Si no he comido en dos días. He estado en la mina. Ahora lo digo, ¿ve? Ya no miento.
+> **Crimson:** ¿Comer? Si no he comido en dos días. He estado en la mina. Ahora lo digo, ¿ve? Ya no miento.
 
 > **Tomasa:** ¿Susto, yo? Ninguno. Cené como siempre y me metí en la cama. Y ahí sigo, mirando el techo.
 > **Eusebio:** Venía de repartir, lloviendo a mares. No he probado bocado. Y me hierve la cabeza como una sopa.
@@ -150,7 +150,7 @@ Aquí el libro no cuadra. Genaro tiene la tripa atascada y el pulso lento, que e
 
 Y es verdad: **no empujan nada con el pie.** Los tres dicen la verdad, y a ninguno le pega lo que tiene. Hay que fiarse de las manos y de los dedos, no de lo que cuentan.
 
-> **Genaro:** *(Ya curado.)* Una losa, en la tripa. Y sin haber comido. Le digo que no es mía.
+> **Crimson:** *(Ya curado.)* Una losa, en la tripa. Y sin haber comido. Le digo que no es mía.
 > **Tomasa:** *(Ya curada.)* Tres horas mirando el techo. Le falta una mano de pintura.
 > **Eusebio:** *(Ya curado.)* Sabía a sopa de pescado. El dolor de cabeza, digo. ¿Eso es normal?
 
@@ -160,7 +160,7 @@ Y es verdad: **no empujan nada con el pie.** Los tres dicen la verdad, y a ningu
 **En la mesa, la libreta.** A un lado, lo que te contaron los que se curaron. Al otro, los que han caído hoy. Hay que unirlos.
 
 - «Era la sopa. Me hervía la cabeza, y el corazón a toda prisa.» *(Celia)* → Eusebio, **Hervor**
-- «Tenía la tripa como una losa, y el pulso, echándose la siesta.» *(Bartolo)* → Genaro, **Piedra**
+- «Tenía la tripa como una losa, y el pulso, echándose la siesta.» *(Bartolo)* → Crimson, **Piedra**
 - «Tres noches sin dormir, del susto. Y el corazón, a la pata coja.» *(Pura)* → Tomasa, **Vela larga**
 - «Las manos me bailaban solas. Y el corazón se saltaba uno.» *(Rita)* → el concejal, **Temblique**
 - «Soplaba y salía agua. Y el corazón, de dos en dos.» *(un pastor)* → la casera, **Pecho de rana**
@@ -203,13 +203,13 @@ No tiene una cara que se pueda reconocer: nadie la recuerda. **Pero el pulso, s�
 
 | | De la lista | De la lista | O él |
 |---|---|---|---|
-| **Un Retortijón** | Genaro, que presta al cuarenta | Tomasa, que pesa con el dedo | |
+| **Un Retortijón** | Crimson, que presta al cuarenta | Tomasa, que pesa con el dedo | |
 | **Un Nudo** | Eusebio, que abre las cartas | El casero, que sube el alquiler en Navidad | |
 | **Un Charco** | Quien me enseñó a decir que no quedaban camas | Quien me lo pidió por favor y luego no lo pagó | |
 
 A cada uno que se elige, Lázaro lee lo que viene detrás de la hoja:
 
-> **Lázaro:** Genaro. Al cuarenta, sí. Y le presta a quien no le presta nadie. Eso lo apunté después.
+> **Lázaro:** Crimson. Al cuarenta, sí. Y le presta a quien no le presta nadie. Eso lo apunté después.
 > **Lázaro:** Tomasa. El dedo, sí. Lo que saca con el dedo lo pone en la barra de la vecina. También lo apunté después.
 > **Lázaro:** Eusebio. Las abre. Y las que traen malas noticias las entrega en mano, y se queda un rato.
 > **Lázaro:** El casero. En Navidad. Tiene a su madre aquí al lado, en una cama de pago.

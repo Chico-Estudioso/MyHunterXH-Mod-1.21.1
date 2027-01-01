@@ -17,7 +17,7 @@ import net.minecraft.sounds.SoundEvents;
 
 import java.util.List;
 
-/** La primera tumba, con treinta años de campamento al lado. Osvaldo no ha pasado de la entrada, y va diciendo cosas según lo que oiga. */
+/** La primera tumba, con treinta años de campamento al lado. Lance no ha pasado de la entrada, y va diciendo cosas según lo que oiga. */
 public final class FirstTomb extends Crypt {
 
     static final List<Kind> ROOMS = List.of(Kind.SLABS, Kind.DARTS, Kind.AIR);

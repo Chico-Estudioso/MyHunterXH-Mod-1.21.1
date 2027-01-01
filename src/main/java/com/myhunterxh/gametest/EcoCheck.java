@@ -49,7 +49,7 @@ import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
 /**
- * El Sin Nombre jugado en un servidor de verdad: que el Primero dé la Brújula, entrar, los ecos a cada hondura, caer y levantarse,
+ * Lo Olvidado jugado en un servidor de verdad: que el Primero dé la Brújula, entrar, los ecos a cada hondura, caer y levantarse,
  * las cuatro pruebas de una grieta y la Fila entera. Quien juega es alguien a nivel 100 con netherita y los atributos a 70, en Ten,
  * solo con la espada y sin esquivar nada: juega lo peor que se puede. La Fila la hace además sin haber entrenado, como los
  * combates de {@link BossCheck}. Parte de {@link IslandCheck}.
@@ -81,7 +81,7 @@ final class EcoCheck {
         return () -> {
             boolean ok = done.getAsBoolean();
             if (!ok && left[0]-- > 0) return false;
-            expect.accept(ok, "Sin Nombre: " + what);
+            expect.accept(ok, "Lo Olvidado: " + what);
             return true;
         };
     }
@@ -97,7 +97,7 @@ final class EcoCheck {
         steps.add(once(EcoCheck::prepare));
         steps.add(until("el Primero no da la Brújula", 1_200, () -> state().hasCompass()));
         steps.add(once(() -> {
-            expect.accept(p().getInventory().countItem(ModItems.NAMELESS_COMPASS.get()) == 1, "Sin Nombre: la Brújula no llega a la mano");
+            expect.accept(p().getInventory().countItem(ModItems.NAMELESS_COMPASS.get()) == 1, "Lo Olvidado: la Brújula no llega a la mano");
             StoryDialogue.clear(p());
             hold(0, 0);
         }));
@@ -162,13 +162,13 @@ final class EcoCheck {
     private static void enter() {
         NamelessTrip.handle(p(), "enter");
         BossCheck.settle();
-        expect.accept(Nameless.isHere(p().level()), "Sin Nombre: la Brújula no lleva a ninguna parte");
+        expect.accept(Nameless.isHere(p().level()), "Lo Olvidado: la Brújula no lleva a ninguna parte");
         double[] at = NamelessShape.ARRIVAL;
-        expect.accept(p().position().distanceTo(new Vec3(at[0], at[1], at[2])) < 1, "Sin Nombre: se llega a " + p().position());
-        expect.accept(NamelessShape.depthAt(p().getX(), p().getZ()) == 0, "Sin Nombre: la llegada no está a hondura 0");
+        expect.accept(p().position().distanceTo(new Vec3(at[0], at[1], at[2])) < 1, "Lo Olvidado: se llega a " + p().position());
+        expect.accept(NamelessShape.depthAt(p().getX(), p().getZ()) == 0, "Lo Olvidado: la llegada no está a hondura 0");
         BlockPos feet = p().blockPosition();
-        expect.accept(land().getBlockState(feet.below()).blocksMotion() && !land().getBlockState(feet).blocksMotion(), "Sin Nombre: en la llegada no se puede estar de pie");
-        expect.accept(StoryEncounters.current(p()) == null, "Sin Nombre: hay un combate al llegar");
+        expect.accept(land().getBlockState(feet.below()).blocksMotion() && !land().getBlockState(feet).blocksMotion(), "Lo Olvidado: en la llegada no se puede estar de pie");
+        expect.accept(StoryEncounters.current(p()) == null, "Lo Olvidado: hay un combate al llegar");
     }
 
     // ── Los ecos ──────────────────────────────────────────────────────────────
@@ -186,7 +186,7 @@ final class EcoCheck {
                 for (int i = 0; i < EACH; i++) {
                     Echoes.Kind kind = Echoes.Kind.values()[(group * EACH + i) % Echoes.Kind.values().length];
                     WorldNpcEntity foe = kind.type().spawn(land(), BlockPos.containing(-6 + 6 * i, NamelessShape.ARRIVAL[1], 14), MobSpawnType.EVENT);
-                    expect.accept(foe != null, "Sin Nombre: no aparece " + kind);
+                    expect.accept(foe != null, "Lo Olvidado: no aparece " + kind);
                     if (foe == null) continue;
                     Echoes.make(foe, kind, depth, false);
                     foe.setTarget(p());
@@ -197,14 +197,14 @@ final class EcoCheck {
             steps.add(() -> {
                 if (!fight(4_000)) return false;
                 int left = foes().size();
-                expect.accept(left == 0, "Sin Nombre: a hondura " + depth + " el grupo " + group + " no cae en " + ticks / 20 + " s, quedan " + left + whereabouts());
+                expect.accept(left == 0, "Lo Olvidado: a hondura " + depth + " el grupo " + group + " no cae en " + ticks / 20 + " s, quedan " + left + whereabouts());
                 time[0] += ticks;
                 blows[0] += swings;
                 down[0] += falls;
                 took[0] += lost;
                 most[0] = Math.max(most[0], worst);
                 slow[0] = Math.max(slow[0], ticks);
-                expect.accept(state().ash() > had, "Sin Nombre: los ecos no dejan ceniza");
+                expect.accept(state().ash() > had, "Lo Olvidado: los ecos no dejan ceniza");
                 return true;
             });
         }
@@ -213,7 +213,7 @@ final class EcoCheck {
             MyHunterXH.LOGGER.info("ECO hondura {}: grupos de {} en {} s (el más largo {} s), {} golpes por eco, quitan {} vidas por grupo, el mayor golpe {} %, cae {} veces de un golpe, vida {}, golpe {}", depth, EACH,
                     time[0] / 20 / GROUPS, slow[0] / 20, one(blows[0] / (double) (GROUPS * EACH)), one(took[0] / whole / GROUPS), percent(most[0]), down[0],
                     (int) Echoes.health(Echoes.Kind.DELINCUENTE, depth, false), one(Echoes.attack(Echoes.Kind.DELINCUENTE, depth)));
-            expect.accept(most[0] < whole * 0.7F, "Sin Nombre: a hondura " + depth + " un golpe quita " + percent(most[0]) + " %");
+            expect.accept(most[0] < whole * 0.7F, "Lo Olvidado: a hondura " + depth + " un golpe quita " + percent(most[0]) + " %");
             clear();
         }));
     }
@@ -234,13 +234,13 @@ final class EcoCheck {
         steps.add(once(() -> {
             for (LivingEntity foe : foes()) {
                 WorldNpcEntity echo = (WorldNpcEntity) foe;
-                expect.accept(NenCapabilityProvider.get(echo).getHunterLevel() == 100, "Sin Nombre: un eco sale a nivel " + NenCapabilityProvider.get(echo).getHunterLevel());
-                expect.accept(!echo.shouldBeSaved(), "Sin Nombre: los ecos se guardan con el mundo");
+                expect.accept(NenCapabilityProvider.get(echo).getHunterLevel() == 100, "Lo Olvidado: un eco sale a nivel " + NenCapabilityProvider.get(echo).getHunterLevel());
+                expect.accept(!echo.shouldBeSaved(), "Lo Olvidado: los ecos se guardan con el mundo");
             }
         }));
         steps.add(until("no se llega al tope de ecos", 1_200, () -> {
             int n = foes().size(), most = NenConfig.COMMON.echoMost.get();
-            if (n > most) expect.accept(false, "Sin Nombre: hay " + n + " ecos a la vez");
+            if (n > most) expect.accept(false, "Lo Olvidado: hay " + n + " ecos a la vez");
             return n >= most - 1;
         }));
         steps.add(once(() -> {
@@ -248,19 +248,19 @@ final class EcoCheck {
             p().setInvulnerable(false);
             int ash = state().ash(), xp = cap().getHunterXP(), n = foes().size();
             for (LivingEntity foe : foes()) foe.hurt(p().damageSources().playerAttack(p()), 100_000);
-            expect.accept(state().ash() > ash && state().streak() == n, "Sin Nombre: " + n + " ecos dejan " + (state().ash() - ash) + " de ceniza y racha " + state().streak());
-            expect.accept(cap().getHunterXP() == xp, "Sin Nombre: los ecos dan experiencia");
-            expect.accept(state().best() >= 3, "Sin Nombre: la hondura no se apunta: " + state().best());
+            expect.accept(state().ash() > ash && state().streak() == n, "Lo Olvidado: " + n + " ecos dejan " + (state().ash() - ash) + " de ceniza y racha " + state().streak());
+            expect.accept(cap().getHunterXP() == xp, "Lo Olvidado: los ecos dan experiencia");
+            expect.accept(state().best() >= 3, "Lo Olvidado: la hondura no se apunta: " + state().best());
             p().getInventory().add(new net.minecraft.world.item.ItemStack(Items.DIAMOND, 7));
             for (int i = 0; i < 2; i++) { // con la Resistencia alta, el primero deja a uno de vida
                 if (state().streak() == 0) break;
                 p().invulnerableTime = 0;
                 p().hurt(p().damageSources().generic(), 100_000);
             }
-            expect.accept(p().isAlive() && p().getHealth() >= p().getMaxHealth() - 0.01F, "Sin Nombre: caer allí mata de verdad");
-            expect.accept(p().getInventory().countItem(Items.DIAMOND) == 7 && p().getItemBySlot(EquipmentSlot.CHEST).is(Items.NETHERITE_CHESTPLATE), "Sin Nombre: al caer se pierde el inventario");
-            expect.accept(state().streak() == 0, "Sin Nombre: la racha sigue tras caer");
-            expect.accept(Math.hypot(p().getX(), p().getZ()) < 20, "Sin Nombre: al caer se levanta en " + p().position());
+            expect.accept(p().isAlive() && p().getHealth() >= p().getMaxHealth() - 0.01F, "Lo Olvidado: caer allí mata de verdad");
+            expect.accept(p().getInventory().countItem(Items.DIAMOND) == 7 && p().getItemBySlot(EquipmentSlot.CHEST).is(Items.NETHERITE_CHESTPLATE), "Lo Olvidado: al caer se pierde el inventario");
+            expect.accept(state().streak() == 0, "Lo Olvidado: la racha sigue tras caer");
+            expect.accept(Math.hypot(p().getX(), p().getZ()) < 20, "Lo Olvidado: al caer se levanta en " + p().position());
             p().getInventory().clearOrCountMatchingItems(s -> s.is(Items.DIAMOND), -1, p().inventoryMenu.getCraftSlots());
         }));
     }
@@ -273,18 +273,18 @@ final class EcoCheck {
             clear();
             BossCheck.dress(100, true);
             at[0] = NamelessDebug.nearest(p());
-            expect.accept(at[0] != null, "Sin Nombre: no hay ninguna grieta cerca");
+            expect.accept(at[0] != null, "Lo Olvidado: no hay ninguna grieta cerca");
             if (at[0] != null) hold(at[0].x(), at[0].z());
         }));
         steps.add(EcoCheck::isLoaded);
         steps.add(once(() -> {
             if (at[0] == null) return;
             NamelessShape.Rift r = at[0];
-            expect.accept(land().getBlockState(new BlockPos(r.x(), r.floor(), r.z())).is(ModBlocks.ECHO_RIFT.get()), "Sin Nombre: en la grieta " + r + " no está su corazón");
+            expect.accept(land().getBlockState(new BlockPos(r.x(), r.floor(), r.z())).is(ModBlocks.ECHO_RIFT.get()), "Lo Olvidado: en la grieta " + r + " no está su corazón");
             had = state().ash();
             boolean started = NamelessDebug.rift(p(), trial.id);
             BossCheck.settle();
-            expect.accept(started, "Sin Nombre: la prueba " + trial + " no empieza");
+            expect.accept(started, "Lo Olvidado: la prueba " + trial + " no empieza");
             begin();
         }));
         steps.add(() -> {
@@ -297,9 +297,9 @@ final class EcoCheck {
         steps.add(until("la grieta " + trial + " no se cierra", 200, () -> at[0] == null || state().isClosed(at[0].id())));
         steps.add(once(() -> {
             if (at[0] == null) return;
-            expect.accept(state().anchor(at[0].id()) != null, "Sin Nombre: la grieta " + trial + " no deja ancla");
-            expect.accept(state().ash() - had >= 15 + 3 * at[0].depth(), "Sin Nombre: la grieta " + trial + " deja " + (state().ash() - had) + " de ceniza");
-            expect.accept(Nameless.isHere(p().level()), "Sin Nombre: tras la prueba " + trial + " no se vuelve");
+            expect.accept(state().anchor(at[0].id()) != null, "Lo Olvidado: la grieta " + trial + " no deja ancla");
+            expect.accept(state().ash() - had >= 15 + 3 * at[0].depth(), "Lo Olvidado: la grieta " + trial + " deja " + (state().ash() - had) + " de ceniza");
+            expect.accept(Nameless.isHere(p().level()), "Lo Olvidado: tras la prueba " + trial + " no se vuelve");
             following = null;
         }));
     }
@@ -384,7 +384,7 @@ final class EcoCheck {
         clear();
         NamelessTrip.handle(p(), "leave");
         BossCheck.settle();
-        expect.accept(!Nameless.isHere(p().level()), "Sin Nombre: no se puede salir");
+        expect.accept(!Nameless.isHere(p().level()), "Lo Olvidado: no se puede salir");
         for (int i = -3; i <= 3; i++) for (int j = -3; j <= 3; j++) land().setChunkForced(heldX + i, heldZ + j, false);
         heldX = Integer.MIN_VALUE;
     }

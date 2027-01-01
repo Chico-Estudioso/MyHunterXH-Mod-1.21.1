@@ -111,6 +111,10 @@ public final class ContinentShape {
         double far = Math.hypot(dx(x), dz(z));
         if (far < ISLAND_END) return IslandShape.height(x, z);
         double h = natural(x, z);
+        if (far > LIMIT) {
+            Hollow hollow = Hollow.at(x, z);
+            return hollow == null ? h : hollow.height(x, z, h);
+        }
         if (far < ISLAND_END + 400) h = lerp(smooth((far - ISLAND_END) / 400), SEABED, h);
         for (ContinentSite s : ContinentSite.array()) {
             double sx = x - s.x, sz = z - s.z, edge = s.radius + s.slope;

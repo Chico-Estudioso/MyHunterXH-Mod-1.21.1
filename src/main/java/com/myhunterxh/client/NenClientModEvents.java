@@ -81,7 +81,7 @@ public final class NenClientModEvents {
         // El Continente: la presión del distrito y el sello que se está encendiendo.
         event.registerAbove(MyHunterXH.id("tracker"),
                 MyHunterXH.id("pressure"), new com.myhunterxh.client.hud.PressureOverlay());
-        // El Sin Nombre: hondura, ceniza y grieta; en la Fila, cuántos van.
+        // Lo Olvidado: hondura, ceniza y grieta; en la Fila, cuántos van.
         event.registerAbove(MyHunterXH.id("pressure"),
                 MyHunterXH.id("nameless"), new com.myhunterxh.client.hud.NamelessOverlay());
         // Gyo dentro del Palacio: todo blanco.

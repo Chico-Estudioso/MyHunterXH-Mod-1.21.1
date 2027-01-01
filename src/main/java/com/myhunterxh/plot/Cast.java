@@ -23,7 +23,9 @@ public enum Cast {
     /** «Siempre llega antes», la de Cazador de Tesoros. {@code OSVALDO} es él de joven, el de la foto; {@code SIMON}, quien hizo las tumbas, también de joven. */
     OSVALDO_HOY, OSVALDO_GAFAS, TEMPRANO, SIMON,
     /** «La misma cuenta», la de Médico. Los siete primeros son también quienes vienen a la consulta cada día. */
-    GENARO, TOMASA, RITA, CELIA, BARTOLO, PURA, EUSEBIO, LAZARO, MINA;
+    GENARO, TOMASA, RITA, CELIA, BARTOLO, PURA, EUSEBIO, LAZARO, MINA,
+    /** La aldea de los humanos ({@link com.myhunterxh.village.Kin}), la que lleva un ala por marca. */
+    ALA_GUARDIA, ALA_MAYOR, ALA_GEMELO, ALA_OTRO, ALA_HERRERA, ALA_HUESPED, ALA_VECINA, ALA_VECINO, ALA_CRIO;
 
     /** Con lo que se pide para dibujarlo: su criatura y, detrás, quién es. */
     public static final String ACTOR = "personaje#";
@@ -31,7 +33,7 @@ public enum Cast {
     public String id() { return name().toLowerCase(Locale.ROOT); }
     public String actor() { return ACTOR + id(); }
     /** ¿Es una criatura? Levanta la mitad que los demás. */
-    public boolean isSmall() { return this == NICO || this == LILA || this == RITA || this == MINA; }
+    public boolean isSmall() { return this == NICO || this == LILA || this == RITA || this == MINA || this == ALA_CRIO; }
     public Component label() { return Component.translatable("plot.myhunterxh.cast." + id()); }
     public ResourceLocation texture() { return MyHunterXH.id("textures/entity/personaje/" + id() + ".png"); }
 

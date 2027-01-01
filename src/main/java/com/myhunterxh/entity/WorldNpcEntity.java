@@ -47,7 +47,7 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
     /** Cada cuántos ticks pierde un punto de vida un Forzado en combate. */
     private static final int BURNOUT_TICKS = 30;
 
-    /** 0 = es quien parece; 1 = un eco del Sin Nombre; 2 = un eco mayor. */
+    /** 0 = es quien parece; 1 = un eco de Lo Olvidado; 2 = un eco mayor. */
     private static final EntityDataAccessor<Byte> ECHO = SynchedEntityData.defineId(WorldNpcEntity.class, EntityDataSerializers.BYTE);
 
     /** Lo que tarda en volver a lo suyo quien ha huido de una pelea. */

@@ -3,12 +3,16 @@ package com.myhunterxh.client.screen;
 import com.myhunterxh.client.ClientMissions;
 import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.ui.GuiActor;
+import com.myhunterxh.client.ui.HatsuIcons;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.common.config.MissionSide;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.lost.Lost;
 import com.myhunterxh.mentor.Bonds;
+import com.myhunterxh.mentor.Learning;
+import com.myhunterxh.mentor.NextTechnique;
 import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.mission.MissionLog.Entry;
 import com.myhunterxh.mission.MissionLog.Group;
@@ -19,6 +23,7 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.system.StarTrials;
 import com.myhunterxh.network.ClanActionPacket;
 import com.myhunterxh.network.PhoneActionPacket;
+import com.myhunterxh.phone.PhoneContacts;
 import com.myhunterxh.phone.Visits;
 import com.myhunterxh.plot.Plots;
 import com.myhunterxh.plot.cartel.CartelEnBlanco;
@@ -36,12 +41,13 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 /** Cómo se ve la lista de misiones, igual en la Solicitud del Examen que en el Teléfono. Qué hay en ella lo dice {@link MissionLog}. */
 final class MissionPanel {
 
-    /** Lo que solo se puede abrir desde el Teléfono. */
-    record Doors(Runnable contacts, Runnable coliseum) {}
+    /** Lo que solo se puede abrir desde el Teléfono. A los contactos se les dice a quién se busca, o "" si lo saben ellos. */
+    record Doors(Consumer<String> contacts, Runnable coliseum) {}
 
     /** Una fila: el título de un apartado o una misión. */
     private record Line(Group group, @Nullable Entry entry) {}
@@ -139,14 +145,22 @@ final class MissionPanel {
             return;
         }
         boolean kit = isExaminer(e);
-        int tall = kit ? STAGE_LOW : e.kind() == Kind.STAR ? STAGE_STAR : STAGE_H;
+        NextTechnique goal = e.kind() == Kind.TECHNIQUE ? NextTechnique.of(cap) : null;
+        HatsuTechnique next = goal == null ? null : goal.technique();
+        int tall = kit ? STAGE_LOW : e.kind() == Kind.STAR || next != null ? STAGE_STAR : STAGE_H;
         NenScreen.stage(g, x, y, w, tall, e.color());
         int cx = kit ? x + w * 2 / 3 : x + w / 2;
-        picture(g, e, cap, cx, y, tall, mouseX, mouseY);
+        if (next != null) HatsuIcons.draw(g, next, cx - 16, y + tall / 2 - 16, 32);
+        else picture(g, e, cap, cx, y, tall, mouseX, mouseY);
         if (kit) compass(g, mc, x + w / 4, y + tall / 2, tall / 2 - 13);
-        int ty = in.lines(g, e.title(), x, y + tall + 6, w, 2, e.state() == State.LATER ? NenScreen.TEXT : NenScreen.GOLD) + 3;
+        int ty = in.lines(g, next != null ? Component.translatable(next.nameKey()) : e.title(), x, y + tall + 6, w, 2, e.state() == State.LATER ? NenScreen.TEXT : NenScreen.GOLD) + 3;
         if (e.kind() == Kind.STAR) {
             star(g, e, cap, x, ty, w);
+            return;
+        }
+        if (next != null) { // primero, lo que le falta; cómo se consigue, si cabe
+            for (Learning.Need need : Learning.needs(mc.player, cap, goal.branch(), goal.node())) ty = in.need(g, need.what(), need.amount(), need.met(), x, ty, w);
+            in.lines(g, e.text(), x, ty + 3, w, Math.max(0, (y + h - 23 - ty) / 10), NenScreen.DIM);
             return;
         }
         ty = in.lines(g, e.text(), x, ty, w, kit ? 3 : 5, NenScreen.TEXT) + 4;
@@ -170,11 +184,18 @@ final class MissionPanel {
             case JOB -> ContractScreen.targets(cap).stream().findFirst().orElse("");
             case STEP -> e.hidden() ? "" : face(e.step(), cap);
             case LESSONS -> java.util.Arrays.stream(MentorRank.values()).flatMap(r -> Bonds.known(cap, r)).findFirst().map(t -> t.id).orElse("");
+            case TECHNIQUE -> caller(cap);
             default -> "";
         };
         if (!who.isEmpty() && actor.render(g, who, cx - 40, y + 3, cx + 40, y + tall - 2, mouseX, mouseY)) return;
         ItemStack icon = e.kind() == Kind.JOB ? ContractScreen.icon(cap) : e.icon().get();
         NenScreen.showcase(g, icon, cx, y + tall / 2, Math.min(40, tall - 12), e.color());
+    }
+
+    /** A quién hay que llamar para aprender algo más. */
+    private static String caller(INenCapability cap) {
+        NextTechnique goal = NextTechnique.of(cap);
+        return goal == null ? "" : goal.teacher() == null ? PhoneContacts.Contact.NETERO.id : goal.teacher().id;
     }
 
     private static String face(FirstStep step, INenCapability cap) {
@@ -190,6 +211,8 @@ final class MissionPanel {
     // ── La brújula ────────────────────────────────────────────────────────────
 
     private static boolean isExaminer(Entry e) { return e.step() == FirstStep.EXAMINADOR && e.state() == State.NOW; }
+
+    private static boolean isAt(Entry e, FirstStep.Stage stage) { return e.step() == FirstStep.HATSU && FirstStep.isAt(ClientNenData.localPlayer(), stage); }
 
     private static boolean isGoing() { return ClientNenData.gpsTarget() != null; }
 
@@ -246,7 +269,7 @@ final class MissionPanel {
                 send("gps:off");
             }));
         } else if (isExaminer(e)) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, signal, () -> send("gps:examiner")));
-        else if (e.kind() == Kind.NO_JOB || e.step() == FirstStep.ENCARGO && now) out.add(new NenScreen.Act(tr("find_board"), x, y, w, 18, signal, () -> send("gps:post")));
+        else if (e.kind() == Kind.NO_JOB || now && (e.step() == FirstStep.ENCARGO || isAt(e, FirstStep.Stage.SAVE))) out.add(new NenScreen.Act(tr("find_board"), x, y, w, 18, signal, () -> send("gps:post")));
         else if (e.kind() == Kind.HAPPENING) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, true, () -> send("gps:happening")));
         else if (e.kind() == Kind.PLOT && hangs()) out.add(open(mc, "open.posters", x, y, w, new WantedScreen(in)));
         else if (e.kind() == Kind.LOST || e.kind() == Kind.CALLS || e.kind() == Kind.PLOT && isLooking()) out.add(open(mc, "open.calls", x, y, w, new LostScreen(in)));
@@ -254,10 +277,17 @@ final class MissionPanel {
         else if (e.kind() == Kind.TOMB || e.kind() == Kind.TOMBS) out.add(open(mc, "open.tombs", x, y, w, new TombScreen(in)));
         else if (e.kind() == Kind.CONSULT || e.kind() == Kind.CONSULTS) out.add(open(mc, "open.clinic", x, y, w, new ClinicScreen(in, ClinicScreen.NOBODY)));
         else if (e.kind() == Kind.PLOT && e.state() == State.OPEN && Plots.canPoint(ClientNenData.localPlayer())) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, true, () -> send("plot:point")));
+        else if (e.kind() == Kind.BEASTS) out.add(open(mc, "open.beasts", x, y, w, new BeastScreen(in)));
         else if (e.kind() == Kind.CALDERA) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, signal, () -> send("gps:caldera")));
         if (doors == null || !out.isEmpty()) return;
+        if (now && isAt(e, FirstStep.Stage.CAST)) {
+            out.add(open(mc, "open.hatsus", x, y, w, new HatsuLoadoutScreen()));
+            return;
+        }
         boolean call = now && (e.kind() == Kind.STORY || e.step() == FirstStep.HATSU || e.step() == FirstStep.GON || e.step() == FirstStep.NETERO);
-        if (call || e.kind() == Kind.LESSONS) out.add(new NenScreen.Act(tr("contacts"), x, y, w, 18, true, doors.contacts));
+        NextTechnique goal = e.kind() == Kind.TECHNIQUE ? NextTechnique.of(ClientNenData.localPlayer()) : null;
+        if (goal != null && goal.node() != null) out.add(open(mc, "open.tree", x, y, w, new UmbrellaTreeScreen().open(goal.teacher().id, goal.node().techniqueId())));
+        else if (call || goal != null || e.kind() == Kind.LESSONS) out.add(new NenScreen.Act(tr("contacts"), x, y, w, 18, true, () -> doors.contacts.accept(goal == null ? "" : caller(ClientNenData.localPlayer()))));
         else if (e.kind() == Kind.COLISEUM) out.add(new NenScreen.Act(tr("open.coliseum"), x, y, w, 18, true, doors.coliseum));
         else if (e.kind() == Kind.CLAN) out.add(new NenScreen.Act(Component.translatable("screen.myhunterxh.phone.card.own_clan"), x, y, w, 18, true, () -> PacketDistributor.sendToServer(new ClanActionPacket("open"))));
         else if (e.kind() == Kind.POINTS) out.add(open(mc, "open.card", x, y, w, new HunterCardScreen()));

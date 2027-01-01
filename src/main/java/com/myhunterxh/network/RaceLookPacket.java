@@ -2,6 +2,7 @@ package com.myhunterxh.network;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.client.race.RaceLooks;
+import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -30,8 +31,13 @@ public record RaceLookPacket(int entityId, CompoundTag look, boolean open) imple
     /** Lo que ven los demás. */
     public static RaceLookPacket seen(Player p) { return new RaceLookPacket(p.getId(), NenCapabilityProvider.get(p).race().look(), false); }
 
-    /** Todo lo suyo. */
-    public static RaceLookPacket own(Player p, boolean open) { return new RaceLookPacket(p.getId(), NenCapabilityProvider.get(p).race().own(), open); }
+    /** Todo lo suyo, y cómo va con los suyos. */
+    public static RaceLookPacket own(Player p, boolean open) {
+        INenCapability cap = NenCapabilityProvider.get(p);
+        CompoundTag tag = cap.race().own();
+        tag.put("village", cap.village().save());
+        return new RaceLookPacket(p.getId(), tag, open);
+    }
 
     public static void handleClient(RaceLookPacket payload, IPayloadContext context) {
         context.enqueueWork(() -> RaceLooks.receive(payload));

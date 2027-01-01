@@ -21,9 +21,9 @@ public record Poster(long seed, int danger) {
     public static final int TOP = 5;
     /** Los que hay cada día. */
     public static final int DAILY = 3;
-    /** El primero de alguien que empieza: lo escoge Vesna (plot/cartel) y tiene sus propios textos. */
+    /** El primero de alguien que empieza: lo escoge Vispen (plot/cartel) y tiene sus propios textos. */
     public static final Poster LESSON = new Poster(0x5E57A701L, 1);
-    /** De qué se acusa a quien no ha hecho nada, para quien tiene la lista de Elio. */
+    /** De qué se acusa a quien no ha hecho nada, para quien tiene la lista de Nero. */
     private static final Set<Integer> INNOCENT = Set.of(1, 3, 7);
 
     public static final int NAMES = 12, CRIMES = 8, ALIBIS = 8;

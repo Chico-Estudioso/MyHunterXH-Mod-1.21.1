@@ -2,6 +2,8 @@ package com.myhunterxh.gametest;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.caldera.Folk;
+import com.myhunterxh.dimension.continent.Hollow;
+import com.myhunterxh.village.Kin;
 import com.myhunterxh.worldgen.OldPiece;
 import com.myhunterxh.worldgen.SitePiece;
 import com.myhunterxh.worldgen.island.IslandSitePiece;
@@ -44,6 +46,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -90,7 +93,7 @@ public final class SiteTests {
                 people.add(new int[] {x, y, z});
                 if (site.isTown() && !name.isEmpty()) guards.add(entity); // con zona, de los que la ocupan; sin ella, vive allí
                 else roles.add(entity);
-                if (!site.isManned() && !site.isTown()) for (String who : entity.split("\\|")) if (!BuiltInRegistries.ENTITY_TYPE.containsKey(MyHunterXH.id(who))) wrong.add(id + ": no hay nadie que se llame " + who);
+                if (!site.isManned() && !site.isTown() && !site.isVillage()) for (String who : entity.split("\\|")) if (!BuiltInRegistries.ENTITY_TYPE.containsKey(MyHunterXH.id(who))) wrong.add(id + ": no hay nadie que se llame " + who);
             }
 
             @Override
@@ -112,7 +115,8 @@ public final class SiteTests {
             if (!holds(plan, at, block)) wrong.add(id + ": no hay nada que sujete " + block + " en " + ((at >> 40) - 512) + "," + height(at) + "," + ((at & 0xFFFFF) - 512));
         });
         if (people.isEmpty() && !site.buried && site != Site.FALLEN_TREE && site != Site.CALDERA_DARK) wrong.add(id + ": está vacío");
-        wrong.addAll(SiteWalk.check(id, Math.max(wide, deep), site.buried, site.hall, plan, people));
+        if (site.isVillage()) village(site, id, plan, people, roles, wrong);
+        else wrong.addAll(SiteWalk.check(id, Math.max(wide, deep), site.buried, site.hall, plan, people));
         if (site.isTown()) for (String role : roles) if (Folk.byId(role) == null) wrong.add(id + ": nadie sabe qué hace un " + role);
         if (site == Site.CALDERA_TAKEN && (guards.stream().filter("lead"::equals).count() != 1 || !List.of("post", "watch", "walk", "fire", "lead").containsAll(guards))) wrong.add(id + ": no se sabe quién la ocupa: " + guards);
         if (site.isTown() && site != Site.CALDERA && !chests.containsKey(SitePen.Loot.CAMP)) wrong.add(id + ": le falta el cofre");
@@ -124,6 +128,20 @@ public final class SiteTests {
         if (!chests.containsKey(SitePen.Loot.CAMP) || !chests.containsKey(SitePen.Loot.VEILED)) wrong.add(id + ": le falta un cofre");
         int[] veiled = chests.get(SitePen.Loot.VEILED);
         if (veiled != null && !SitePen.AIR.equals(plan.getOrDefault(SiteWalk.key(veiled[0], veiled[1], veiled[2]), SitePen.AIR))) wrong.add(id + ": el cofre escondido cae dentro de un bloque");
+    }
+
+    /** En una aldea no se entra por los bordes, que son roca, sino por su callejón. Y tiene que haber uno de cada. */
+    private static void village(Site site, String id, Map<Long, String> plan, List<int[]> people, List<String> roles, List<String> wrong) {
+        Hollow home = Arrays.stream(Hollow.values()).filter(h -> Site.of(h) == site).findFirst().orElseThrow();
+        Map<Long, String> whole = new HashMap<>(plan);
+        int far = Hollow.RIM + 12;
+        for (int x = -far; x <= far; x++) for (int z = -far; z <= far; z++) if (home.level(x, z) == Hollow.WALL) {
+            for (int y = 0; y <= Math.max(home.ground(x, z), 1); y++) whole.putIfAbsent(SiteWalk.key(x, y, z), "stone");
+        }
+        Set<Long> reached = SiteWalk.reached(far, whole, List.of(new int[] {0, 1, Hollow.GATE + 4}));
+        wrong.addAll(SiteWalk.check(id, reached, null, whole, people));
+        for (Kin kin : Kin.values()) if (roles.stream().noneMatch(kin.id()::equals)) wrong.add(id + ": no hay sitio para " + kin);
+        for (String role : roles) if (Kin.byId(role) == null) wrong.add(id + ": nadie sabe qué hace un " + role);
     }
 
     /** Lo que cuelga, se apoya o va pegado a una pared, ¿tiene de qué? Con las mismas cuentas que Minecraft. De lo que el plano no dice, a ras de suelo hay terreno. */
@@ -159,7 +177,7 @@ public final class SiteTests {
         BlockPos at = new BlockPos(-6000, 60, 0);
         List<String> wrong = new ArrayList<>();
         for (Site site : Site.values()) {
-            if (site.depth == 0 || site.buried || site.isTown() || site == Site.BRIDGE || site == Site.BRIDGE_BANK) continue;
+            if (site.depth == 0 || site.buried || site.isTown() || site.isVillage() || site == Site.BRIDGE || site == Site.BRIDGE_BANK) continue;
             at = at.offset(-256, 0, 0);
             SitePiece piece = new SitePiece(site, at, Rotation.NONE);
             BoundingBox box = piece.getBoundingBox();
@@ -183,7 +201,7 @@ public final class SiteTests {
     public static void everySiteIsInTheWorld(GameTestHelper helper) {
         var structures = helper.getLevel().registryAccess().registryOrThrow(Registries.STRUCTURE);
         List<String> missing = new ArrayList<>();
-        for (Site site : Site.values()) if (!site.isPart() && !structures.containsKey(MyHunterXH.id(site.id))) missing.add(site.id);
+        for (Site site : Site.values()) if (!site.isPart() && !site.isVillage() && !structures.containsKey(MyHunterXH.id(site.id))) missing.add(site.id);
         if (!missing.isEmpty()) helper.fail("Sin archivo en worldgen/structure: " + missing);
         helper.succeed();
     }

@@ -247,7 +247,7 @@ public final class PalaceStory {
         StoryDialogue.play(p, List.of(
                 "§6[Netero] §fHola. No nos conocemos, creo. Pero esa mirada sí la he visto antes.",
                 "§6[Netero] §fNadie va a acordarse de ti. Es lo más parecido a la libertad que conozco.",
-                "§8[Objetivo] §fVuelve a subir: hasta tu antiguo nivel aprendes más deprisa. Netero puede presentarte otra vez a tu mentor."));
+                "§8[Objetivo] §fVuelve a subir: hasta tu antiguo nivel aprendes más deprisa. Netero puede presentarte otra vez a alguien que te enseñe."));
     }
 
     /** Despierta en su cama (o en el inicio del mundo), si sigue en el Palacio. */

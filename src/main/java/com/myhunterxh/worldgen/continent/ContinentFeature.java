@@ -19,7 +19,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import java.util.function.IntBinaryOperator;
 
 /**
- * Pasa {@link ContinentPaint} por el chunk, en el Continente y en el Sin Nombre. Va en dos veces: primero la lava y las islas flotantes, y al final los
+ * Pasa {@link ContinentPaint} por el chunk, en el Continente y en Lo Olvidado. Va en dos veces: primero la lava y las islas flotantes, y al final los
  * bosques, cuando ya está todo construido. El JSON lo pone una vez por chunk, en cualquier punto suyo.
  */
 public class ContinentFeature extends Feature<NoneFeatureConfiguration> {
