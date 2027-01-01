@@ -132,9 +132,9 @@ public final class HatsuSheets {
 
         // ── Montados y sin sitio: funcionan, pero no salen jugando hasta que el autor diga quién los enseña
         waiting(is("whirl_kick", BODY).wound(Wound.BLUNT).element(Element.GOLPE).undrawn(), is("ember_fists", FIST).element(Element.FUEGO).undrawn(), // golpes: los de StrikeHatsu
-                is("eight_nodes", BODY).alone().undrawn(), is("node_fist", PALM).wound(Wound.BLUNT).undrawn(), is("sixty_four", PALMS).wound(Wound.BLUNT).undrawn(),
+                is("eight_nodes", BODY).alone().undrawn(), is("node_fist", PALM).wound(Wound.BLUNT).element(Element.GOLPE).undrawn(), is("sixty_four", PALMS).wound(Wound.BLUNT).undrawn(),
                 is("aura_whirl", GUARD).wound(Wound.BLUNT).element(Element.VIENTO).undrawn(), is("aura_scalpel", DRAW).wound(Wound.BLADE).undrawn(),
-                is("mole", GROUND).again(LEAP).wound(Wound.BLUNT).undrawn());
+                is("mole", GROUND).again(LEAP).wound(Wound.BLUNT).element(Element.GOLPE).undrawn());
         waiting(); // materia: los de MatterHatsu
         waiting(); // mente: los de TrickHatsu
     }
