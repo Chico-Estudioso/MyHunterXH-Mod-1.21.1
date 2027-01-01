@@ -27,7 +27,7 @@
 
 🟨 **Cómo lo haría:**
 
-- **Dónde.** En el sitio de quien manda, que ya existe: el jefe de una compañía, el de la Fortaleza y el de una Caldera tomada. No hace falta ningún edificio nuevo.
+- **Dónde.** En el sitio de quien manda, que ya existe en una compañía y en la Fortaleza. En una Caldera tomada no manda nadie: ahí se añadiría. No hace falta ningún edificio nuevo.
 - **Cuándo.** Solo los que ya hayas vencido tú, uno a la vez, y con varios días entre uno y otro. Nunca el que te toca en la historia.
 - **Cuánto crecen.** Con la misma cuenta que los corrientes, más deprisa. Los números salen de medirlo en la CI, no de aquí.
 - **Cómo pelean.** Con los ataques de sus modelos de Blockbench. Por eso va **después** de que estén los cuatro.
