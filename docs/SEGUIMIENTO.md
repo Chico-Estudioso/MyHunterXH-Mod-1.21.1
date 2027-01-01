@@ -600,7 +600,17 @@ El autor la dejó a mi criterio (2027-01-01): un mod medio difícil, donde saber
 | Código | Qué | Estado | PR |
 |---|---|---|---|
 | DF-1 | A los jefes se llega progresando: la carta pide ★3 o la isla ganada, y cada jefe tiene un nivel del que no baja | 🔀 | #PRRIVAL |
-| DF-2 | Los enemigos corrientes: cuatro curvas comparadas, para que elija el autor | 🎨 | |
+| DF-2 | Los enemigos corrientes: el autor elige la curva **D**, más duros y con cinco nuevos | 🔨 | |
+
+### Bloque 44 — Renacer de otra manera
+
+Pedido por el autor (2027-01-01): las habilidades natas no convencen. Diseño: [`DISENO-RENACER.md`](DISENO-RENACER.md).
+
+| Código | Qué | Estado | PR |
+|---|---|---|---|
+| RE-1 | Recordar un Hatsu o abrirse a un tipo vecino, en cada renacer | 🔨 | |
+| RE-2 | Señor del elemento, Pulso perfecto e Hilo de vida, como Hatsus que se aprenden | ⬜ | |
+| RE-3 | La historia de los instructores: quién es cada cual, cómo se cruzan y cómo se les conoce | 🎨 | |
 
 ### En paralelo
 

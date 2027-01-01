@@ -328,7 +328,7 @@ Tiene que parecer un combate de verdad, no una cinemática. El jugador conserva 
 >
 > **Voz de Netero:** También lo hay por debajo, justo antes de saltar.
 >
-> *(Se abre la elección de habilidad nata.)*
+> *(Se abre la elección: recordar o abrirse.)*
 
 ### El segundo renacer: PilarDeath ✅
 
@@ -372,35 +372,9 @@ Las dos salidas empiezan igual: la flor, PilarDeath y, en el tercero, el Primero
 
 ## El renacer: volver a empezar con ventaja
 
-🟦 El personaje se reinicia, pero ganas una **habilidad nata**, que funciona como modo de prestigio. Se crea en la
-línea del Creador de Hatsus. Ejemplos tuyos: absorber cuerpos y quedarte con ellos, como Meruem, o dominar un
-elemento con mucha más facilidad.
+🟦 El personaje se reinicia, pero **el mundo te olvida y tú no**. Cada vez eliges una cosa: **recordar** un Hatsu, con lo que lo tenías dominado, o **abrirte** a un tipo de Nen vecino. Cómo funciona, en [`DISENO-RENACER.md`](DISENO-RENACER.md).
 
-### Habilidades natas 🟨
-
-| Habilidad | Qué hace | Inspirada en | Ya tenemos |
-|---|---|---|---|
-| **Devorador** | Absorbes al enemigo vencido: ganas un poco de su mejor atributo y guardas una técnica suya | Meruem | — |
-| **Señor del elemento** | Eliges un elemento: tus técnicas de ese elemento cuestan menos y dejan más huella | — | Afinidad elemental del Transmutador |
-| **Ojos encendidos** | Un rato, usas los 6 tipos sin penalización. Te cuesta vida máxima ese día | Kurapika | Hexágono de tipos |
-| **Mano ladrona** | Robas un Hatsu y lo usas hasta robar otro | Chrollo | Técnica `nen_copy` de Ging |
-| **Cuerpo de quimera** | Adoptas rasgos de una bestia: alas, garras, tentáculos | Hormigas Quimera | 9 bestias diseñadas (E3) |
-| **Hilo de vida** | Curas a otros y reanimas aliados caídos | Neferpitou | Técnica `doctor_blythe` |
-| **Sangre de asesino** | Inmune a venenos y rayos; el primer golpe sin ser visto es crítico | Los Zoldyck | Pasiva del clan (solo veneno) |
-| **Pulso perfecto** | Si actúas en el momento exacto, la técnica sale gratis | Netero | — |
-
-Hechas en #299: **Devorador**, **Señor del elemento** y **Pulso perfecto**. En #311: **Ojos encendidos**, **Mano ladrona**, **Hilo de vida** y **Sangre de
-asesino**. **Cuerpo de quimera** espera a los modelos de Blockbench.
-
-Cómo han quedado las cuatro últimas:
-
-- **Ojos encendidos:** mientras arden, las técnicas de otro tipo cuestan como propias y pegan algo más. Cada vez gasta vida máxima, como mucho la mitad, y vuelve al amanecer.
-- **Mano ladrona:** roba solo a un rival de Nen malherido, y lo deja un momento sin técnicas. A los instructores no se les roba: sería aprender sin pasar por lo que piden.
-- **Hilo de vida:** cura a los tuyos y a ti. El nudo salva a quien iba a caer, y luego tarda minutos en volver. En un combate de jefe no actúa.
-- **Sangre de asesino:** ni venenos ni rayos. El golpe por sorpresa pega más; a un jefe hay que esconderse antes.
-
-Cómo se elige: **un núcleo** de esta lista + **ajuste con puntos y contrapartes**, con las mismas reglas que el
-Creador de Hatsus. Así no hay dos iguales y ninguna sale gratis.
+Hasta el 2027-01-01 se ganaba una habilidad nata, entre siete. No convencían, y se han repartido entre los linajes y los Hatsus.
 
 ### Escena 8 — Volver con algo 🟨
 

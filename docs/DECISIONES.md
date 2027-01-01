@@ -26,15 +26,13 @@ Los **nombres** ya los ha repasado: [`NOMBRES.md`](NOMBRES.md).
 
 ## 2. El bloque grande
 
-Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres familias están decididos, y escritos en **[`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md)**. Quedan cinco cosas por hablar:
+Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres familias están decididos, y escritos en **[`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md)**. Queda por hablar:
 
 | | Pregunta | Lo que haría |
 |---|---|---|
-| **BG1** | [Las fichas de los tutores nuevos](DISENO-BLOQUE-GRANDE.md#las-fichas). ¿Cuáles quitas o cambias? | Las que hay |
-| **BG2** | ¿Cómo conoces a los dieciocho instructores de ahora? | Te traigo la lista, con un sitio y un encargo para cada uno |
-| **BG3** | Las Manos de asesino de los Zoldyck y la nata «Sangre de asesino» hacen casi lo mismo | Quitarle a la nata lo de desaparecer, y dejarle lo de aguantar venenos y rayos |
-| **BG4** | La hoja de la mano y la nata «Mano ladrona» roban técnicas las dos | Que convivan: la hoja es una sola y cuesta lo normal; la nata cambia cuantas veces quieras y cuesta más aura |
+| **BG2** | La historia de los instructores, cómo se cruzan y cómo conoces a cada uno | Te la propongo entera en un documento corto, y tú corriges. Hasta entonces no se construye |
 | **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
+| **DF4** | Cómo se llaman los cinco enemigos nuevos, y quiénes son | Están hechos con el nombre de su papel. Te propongo nombre e historia, aparte |
 
 ## 3. La tercera opción al acabar una trama ✅
 
@@ -46,11 +44,11 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 | | Qué se eligió | Dónde |
 |---|---|---|
-| **D3–D8** | La habilidad nata mezcla núcleo y ajustes, los seis atributos, el nombre «el Primero», la defensa baja de quien no entrena, el Ojo de Aura es el talismán, y a las personas se las registra | [Plan](PLAN-NUEVA-ERA.md#lo-que-necesito-que-decidas) |
+| **D4–D8** | Los seis atributos, el nombre «el Primero», la defensa baja de quien no entrena, el Ojo de Aura es el talismán, y a las personas se las registra | [Plan](PLAN-NUEVA-ERA.md#lo-que-necesito-que-decidas) |
 | **D10–D12** | Cinco prestigios con cinco minerales y cinco regiones, lo estudiado se queda al renacer, y los nombres | [Caza y prestigio](archivados/DISENO-CAZA-Y-PRESTIGIO.md#por-confirmar) |
 | **D13–D15** | Los nombres de Tizne, Caribdis y Nana, el fruto vale para siempre, y qué técnica aguanta cada distrito | [Continente Oscuro](archivados/DISENO-CONTINENTE-OSCURO.md#por-confirmar) |
 | **D18–D20** | El nombre de Lo Olvidado, al caer solo se pierde la racha, y los colores de aura con ceniza | [Lo Olvidado](archivados/DISENO-SIN-NOMBRE.md) |
-| **D21** | Las cuatro natas nuevas y lo que deja cada renacer | [Razas y prestigio](archivados/DISENO-RAZAS-Y-PRESTIGIO.md) |
+| **D21** | Lo que deja cada renacer: títulos, auras, posturas y rastros | [Razas y prestigio](archivados/DISENO-RAZAS-Y-PRESTIGIO.md) |
 | **D22–D23** | Una estatua ahorra los usos que falten, y un solo preparado a la vez | [Ciencia Quimera](archivados/DISENO-CIENCIA-QUIMERA.md) |
 | **D24–D27** | Sergon renació antes que el Primero, el cuarto renacer pide acabar el acto, el Primero se llama **Iven**, y contestar a Sergon solo cambia un título | [Segunda Muralla](archivados/DISENO-SEGUNDA-MURALLA.md) |
 | **N1** | El Hatsu de nacimiento se duerme durante el reto del tercer acto, como todos los que no elegiste al renacer | [Las razas](DISENO-RAZAS.md#los-seis-de-nacimiento-en-el-juego) |
@@ -82,23 +80,16 @@ Los argumentos los confirmaste tú; esto son detalles que puse yo. **Ya están e
 | **[Cazador de Tesoros](archivados/GUION-SIEMPRE-LLEGA-ANTES.md)** | Lance era amigo de quien hizo las tumbas, y lo olvidó: lo que se encierra en la caja, se olvida. Se insinúa algo de renacer. El tercer trozo del mapa sale de los cofres de campamentos y sitios con guardia |
 | **[Médico](archivados/GUION-LA-MISMA-CUENTA.md)** | Lázaro era quien decía en la ventanilla que no quedaban camas. Para cerrarle la técnica, tiene que querer él. El remedio de la última página es «Quedarse». Y el Invierno: arder quema la mitad, y mojarse da hambre |
 
-## 8. La dificultad de los enemigos
-
-Cuatro curvas comparadas, con su gráfica, en **[`PROPUESTA-DIFICULTAD.md`](PROPUESTA-DIFICULTAD.md)**. No se ha construido nada.
-
-| | Pregunta | Lo que haría |
-|---|---|---|
-| **DF1** | ¿Qué curva? **A**, como hoy · **B**, los mismos más duros · **C**, los mismos en más cantidad · **D**, algo más duros y tres nuevos | La D, en dos partes: primero los números y luego los nuevos |
-| **DF2** | A nivel 100, ¿cuánto tienen que aguantar los sueltos que nacen con Nen? **a)** De 5 a 10 golpes · **b)** De 1 a 5, y hasta 9 el Guardia Real, como ahora | La a. La calle sigue cayendo de uno. Con la b no se puede hacer la D entera |
-| **DF3** | Los nuevos, ¿**tres** o **cinco**? ¿Y quiénes son? Solo he puesto su papel | Tres. Los otros dos dan variedad, pero la curva sale casi igual |
-
 ## Cerradas hace poco
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
+- ✅ **Renacer** (2027-01-01): se acaban las habilidades natas. En cada renacer eliges entre **recordar** un Hatsu, con lo que lo tenías dominado, o **abrirte** a un tipo de Nen vecino. Las siete de antes se reparten: [`DISENO-RENACER.md`](DISENO-RENACER.md).
+- ✅ **BG1, BG3 y BG4** (2027-01-01): los instructores nuevos, con sus nombres. Las Manos de asesino y la hoja de la mano se quedan como estaban pensadas.
+- ✅ **DF1 a DF3** (2027-01-01): la curva **D** de [`PROPUESTA-DIFICULTAD.md`](PROPUESTA-DIFICULTAD.md), con los cinco enemigos nuevos.
 - ✅ **Sin subidones de poder** (2027-01-01): el reparto de fuerza de Hunter × Hunter ya está bien, y tocarlo sería un error. No habrá potenciadores ni transformaciones sueltas, y el Ojo de Aura se queda como está.
 - ✅ **La dificultad, a mi criterio** (2027-01-01): que sea un mod medio difícil, donde saber mucho de Minecraft no baste para saltarse a un jefe. Lo hecho, en [`BALANCE.md`](../BALANCE.md) §6.
-- ✅ **El bloque grande y JV1 a JV8** (2027-01-01): todo lo decidido está en [`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md) y en [`PROPUESTA-FAMILIAS.md`](PROPUESTA-FAMILIAS.md). Se quitan los cinco sellos que protegían el terreno y la nata «Ojos encendidos».
+- ✅ **El bloque grande y JV1 a JV8** (2027-01-01): todo lo decidido está en [`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md) y en [`PROPUESTA-FAMILIAS.md`](PROPUESTA-FAMILIAS.md). Se quitan los cinco sellos que protegían el terreno.
 - ✅ **O1 a O8** (2027-01-01): el guion de [`¿De dónde vengo?`](GUION-ORIGEN.md) vale entero, la voz habla en la visión y la aldea humana se llama **Cruelo**.
 - ✅ **FO1 a FO5** (2027-01-01): [la forma de cada raza](DISENO-FORMAS.md). **Sin tecla nueva:** un botón «Evolución» en el menú de Hatsus, o mantener diez segundos la tecla de la bestia. El lobo y la orca llevan a alguien, cada una tiene su pega, Rampage se alarga y la forma se queda al renacer.
 - ✅ **Los nombres** (2027-01-01): los 41 que cambió el autor, en [`NOMBRES.md`](NOMBRES.md).
