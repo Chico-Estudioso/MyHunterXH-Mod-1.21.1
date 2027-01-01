@@ -165,12 +165,12 @@ final class SiteCheck {
 
     // ── Las aldeas ────────────────────────────────────────────────────────────
 
-    /** Desde la pared del norte, desde la casa del Huésped, al entrar, y en la piedra con los suyos. */
+    /** Desde la pared del norte, desde la casa del Huésped, al entrar (un paso por delante de quien juega, que si no se ve su cabeza por dentro), y en la piedra con los suyos. */
     private static final Map<String, Vec3[]> VILLAGE = new LinkedHashMap<>();
     static {
         VILLAGE.put("", new Vec3[] {new Vec3(14, 44, -62), new Vec3(0, 2, 6)});
         VILLAGE.put("-desde-arriba", new Vec3[] {new Vec3(0, 24, 30), new Vec3(0, 3, -12)});
-        VILLAGE.put("-callejon", new Vec3[] {new Vec3(0, 2.7, -46), new Vec3(0, 6, 0)});
+        VILLAGE.put("-callejon", new Vec3[] {new Vec3(0, 2.7, -43), new Vec3(0, 6, 0)});
         VILLAGE.put("-plaza", new Vec3[] {new Vec3(-7, 3.4, -8), new Vec3(2, 3, 12)});
     }
 

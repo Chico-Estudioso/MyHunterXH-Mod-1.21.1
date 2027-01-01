@@ -129,7 +129,7 @@ Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistr
   carta (`BossReturn`). La CI juega los catorce combates con `gametest/BossCheck`; números en `BALANCE.md` §6.
 - **Rivales que piensan** 🔀 (`foe/`): `Habits` dice qué sabe cada cual (seis costumbres, en `Habit`) y `FoeMind`, que lleva todo `AbstractNenNpc`, decide. Lo que hace es un `Move`: `Cut`, `Answer` o `Retreat`. Engañar son
   `Twin` y `Ambush`. `Watch` son los ojos y `Memory`, lo que le han lanzado; los siete grandes usan los dos dentro de `BossBrain`. `Minds` corta la carga (`ChargeCutPacket`) y dice a quién le toca contestar y quién se ha quitado de algo. Aparte, `Reflex` (a quien saca mucho
-  nivel casi no le tocan) y `HeadShot` (lo que vuela y da en la cabeza). No se guarda nada con el mundo. Los juega `RivalTests`, y a los siete, `ClashCheck`; números en `BALANCE.md` §40. Doc: `DISENO-RIVALES.md`.
+  nivel casi no le tocan) y `HeadShot` (lo que vuela y da en la cabeza). No se guarda nada con el mundo. Los juega `RivalTests`, y a los siete, `ClashCheck`; números en `BALANCE.md` §41. Doc: `DISENO-RIVALES.md`.
 - **3D/criaturas** 🟡: las 9 bestias tienen modelo de Blockbench, sin jugar (E3 en el seguimiento). Las ocho Calamidades salen en su combate, sin jugar: `entity/CalamityEntity`, `blockbench/CALAMIDADES.md`. Kolumflower y PilarDeath, quienes te hacen renacer, salen en su combate con su cuerpo acabado; los gestos de la escena (dormir, despertar, coger, tragar) esperan a la historia: `blockbench/RENACER.md`.
 
 ## 6. Ítems y bloques ✅
@@ -188,7 +188,7 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
   - `Wounds` apunta en la propia presa con qué se le va quitando la vida; al morir, `HuntEvents` deja un `CarcassEntity`.
   - `hunt/game/`: los cinco minijuegos, sin clases de Minecraft. El cliente graba el ratón (`Recording`) y `Harvest` los repite en el servidor.
   - `HuntState` (en la capability, se conserva al renacer): la mejor letra de cada parte, los estudios y los instintos puestos.
-  - `hunt/alpha/`: las seis alfas (`AlphaKind` sus datos, `AlphaEntity` cómo pelean, `AlphaDen` cuándo salen).
+  - `hunt/alpha/`: las seis alfas (`AlphaKind` sus datos, `AlphaEntity` cómo pelean, `AlphaDen` cuándo salen, `AlphaForm` y `AlphaController` su cuerpo de Blockbench y cómo se mueve). Las dibuja `client/entity/AlphaBody`.
   - `HuntForge` (recetas) y `HuntGear` (lo que da el equipo). Pantallas: `HarvestScreen`, `HuntBookScreen` y `ForgeScreen`.
 - **Los minerales del renacer** 🟡 (`prestige/`), **sin confirmar en juego**. Cifras: `BALANCE.md` §16.
   - `PrestigeState` (en la capability, se conserva al renacer): lo ofrecido, los objetos, el zurrón, las balizas, las barras y lo que guarda el Sello.

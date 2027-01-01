@@ -32,13 +32,13 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
-## [0.142.0] — 2027-01-01 — A los jefes se llega progresando (#PRRIVAL)
+## [0.143.0] — 2027-01-01 — A los jefes se llega progresando (#PRRIVAL)
 
 - **Las cartas de jefe contestan a quien es Cazador ★3** o ya se ha ganado la isla. Antes, con buen equipo de Minecraft se podía retar a Illumi recién aprobado el Examen, quedarse la llave de Pórpora y saltarse el arco 2. Si es pronto, la carta no se gasta y el Libro dice qué falta.
 - **Cada jefe tiene un nivel del que no baja,** de 39 (Illumi) a 50 (Meruem). Quien llega a su hora no nota nada.
 - **Los nodos no se saltan con lava ni con dinamita:** en ese capítulo, lo que no fuera un golpe tuyo les hacía todo el daño antes de usar el Ojo de Aura.
 
-## [0.141.0] — 2027-01-01 — Rivales que piensan (#PRRIVAL)
+## [0.142.0] — 2027-01-01 — Rivales que piensan (#PRRIVAL)
 
 - **Los rivales se fijan en lo que haces.** Hay seis costumbres: cortarte la carga, contestar con la suya, irse a curar, engañarte, esquivar lo que repites y mandar a otro. Cada uno sabe una o dos; los mejores, tres. Las llevan los enemigos corrientes, los jefes de las mafias, los instructores cuando van en serio y los siete grandes.
 - **No pegan más que antes.** Lo que hacen es en vez de pegar. Siempre tardan un poco y siempre avisan.
@@ -47,21 +47,21 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **A la cabeza duele más** lo que vuela: flechas, tridentes y Hatsus. También a ti.
 - Para probar: `/hxh costumbre <cuál>`.
 
-## [0.140.0] — 2027-01-01 — La ficha de cada Hatsu (#PRFICHA)
+## [0.141.0] — 2027-01-01 — La ficha de cada Hatsu (#PRFICHA)
 
 Por dentro: jugando no cambia nada.
 
 - **Una línea por Hatsu** en `hatsu/HatsuSheets`: quién lo enseña, su gesto, su elemento, la herida que deja, con qué choca, si solo te toca a ti y si ya tiene su dibujo. Antes eran siete listas en siete archivos, y de dos de ellas nadie avisaba si te las dejabas. Las listas salen ahora de la ficha.
 - `que-falta.py` y `ficha.py` leen la ficha. Dicen de los 74 Hatsus lo mismo que decían antes.
 
-## [0.139.0] — 2027-01-01 — Delante del trono (#PRFLOR)
+## [0.140.0] — 2027-01-01 — Delante del trono (#PRFLOR)
 
 - **Quien te hace renacer la primera vez es Kolumflower,** una flor más alta que una casa, delante del trono del Palacio. Se pelea de verdad y no se le puede ganar. A la tercera te coge.
 - **La segunda, PilarDeath.** Duerme contra un pilar hasta que lo tocas. Le das la ofrenda y después hay que vencerle. Si pierdes, vuelves cuando quieras sin dar otra.
 - **En el Palacio hay una voz.** Sale por el chat cada vez que entras, y firma «???».
 - **El Primero sale más tarde,** cuando se abren las Puertas del Continente Oscuro. Y se presenta.
 
-## [0.138.0] — 2027-01-01 — La forma de tu raza (#364)
+## [0.139.0] — 2027-01-01 — La forma de tu raza (#364)
 
 **Te conviertes en otra cosa.** Con el botón «Evolución» del menú de Hatsus (H), o manteniendo la O diez segundos. Un toque corto de la O sigue sacando a tu bestia.
 
@@ -71,7 +71,7 @@ Por dentro: jugando no cambia nada.
 - Mientras llegan los modelos, se ven animales de Minecraft.
 - **Arreglado: quien se esconde, se esconde.** Bilina en la aldea, y el duelo de la luz de los Expedientes, se veían al empezar y cada vez que les cambiaba un efecto.
 
-## [0.137.0] — 2027-01-01 — ¿De dónde vengo? (#364)
+## [0.138.0] — 2027-01-01 — ¿De dónde vengo? (#364)
 
 **Una misión nueva que empieza al renacer.** Algo te despierta, no recuerdas qué, y alguien de tu sangre te está buscando. De momento, para los humanos.
 
@@ -81,6 +81,15 @@ Por dentro: jugando no cambia nada.
 - **Bilina** puede acabar en tu clan.
 - **En el Teléfono,** la misión dice siempre qué toca, y un botón pone la brújula.
 - Para probar: `/hxh origen <parte>`.
+
+## [0.137.0] — En preparación — Las alfas salen de caza (#362)
+
+- **Las seis alfas de Pórpora pelean con su cuerpo.** Ya no son animales de Minecraft agrandados.
+- **Cada golpe cae cuando se llena el aviso,** también enfadadas, que avisan menos. Su vida, su daño, sus avisos y su caja de golpes no cambian.
+- **No patinan:** cada paso avanza lo que ha avanzado ella. Te siguen con la cabeza, menos en mitad de un golpe.
+- **El gusano cava, desaparece y sale donde avisó.** Antes se esfumaba.
+- **Al vencerlas caen solas,** y el cuerpo que despiezas se queda como cayó.
+- **Con `visuals_3d` apagado,** los animales de siempre.
 
 ## [0.136.0] — 2027-01-01 — Los instructores, que se entiendan (#361)
 
@@ -115,7 +124,7 @@ Por dentro: jugando no cambia nada.
 
 ## [0.133.0] — En preparación — Las seis alfas, con su cuerpo (#357)
 
-**Todavía no se ven en el juego.** Cada golpe tiene su aviso, y se distingue de los demás.
+Cada golpe tiene su aviso, y se distingue de los demás. Se ven cazando desde la 0.137.0.
 
 - **El lobo hueco:** una melena enorme y, detrás, las costillas abiertas con una luz fría dentro. Se le apaga justo antes de barrer.
 - **El tigre blanco:** hombros de oso y uñas de hielo, medio guardadas. Si las saca, va a pegar.

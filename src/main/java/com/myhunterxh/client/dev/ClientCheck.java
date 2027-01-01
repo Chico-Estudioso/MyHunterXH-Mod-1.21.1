@@ -82,6 +82,7 @@ import com.myhunterxh.company.Dispatch;
 import com.myhunterxh.company.Escort;
 import com.myhunterxh.company.Member;
 import com.myhunterxh.company.Mission;
+import com.myhunterxh.company.Recruiting;
 import com.myhunterxh.client.fusion.ClientFusion;
 import com.myhunterxh.client.fusion.FusionScreenFx;
 import com.myhunterxh.client.screen.ForgeScreen;
@@ -146,8 +147,6 @@ import com.myhunterxh.hunt.Marks;
 import com.myhunterxh.hunt.PartKind;
 import com.myhunterxh.hunt.Prey;
 import com.myhunterxh.hunt.PreyBook;
-import com.myhunterxh.hunt.alpha.AlphaEntity;
-import com.myhunterxh.hunt.alpha.AlphaKind;
 import com.myhunterxh.items.HuntPartItem;
 import com.myhunterxh.network.HarvestResultPacket;
 import com.myhunterxh.network.HuntSyncPacket;
@@ -288,6 +287,7 @@ import com.myhunterxh.shu.ShuCategory;
 import com.myhunterxh.story.underworld.UnderworldChapter;
 import com.myhunterxh.story.underworld.UnderworldStory;
 import com.myhunterxh.village.tale.Beat;
+import com.myhunterxh.village.tale.Wanderer;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -1727,22 +1727,13 @@ public final class ClientCheck {
         then(40, () -> { });
     }
 
-    /** La caza: las seis alfas y sus cuerpos en el mundo, el despiece con sus cinco minijuegos, el cuaderno y la forja. */
+    /** La caza: las seis alfas ({@link AlphaCheck}), unos cuerpos en el mundo, el despiece con sus cinco minijuegos, el cuaderno y la forja. */
     private static void hunt(Minecraft mc) {
         then(5, () -> server(p -> {
             p.server.setDifficulty(Difficulty.EASY, true); // en Pacífico se van solas
-            p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(40), e -> !(e instanceof ServerPlayer))
-                    .forEach(net.minecraft.world.entity.Entity::discard); // los de las fotos de antes
-            int n = 0;
-            for (AlphaKind kind : AlphaKind.values()) {
-                AlphaEntity alpha = ModEntities.ALPHAS.get(kind).get().create(p.serverLevel());
-                alpha.setNoAi(true);
-                alpha.moveTo(p.getX() - 9 + n % 3 * 5.5, p.getY(), p.getZ() + 4 + n / 3 * 6, 160, 0);
-                alpha.yBodyRot = alpha.yHeadRot = 160;
-                alpha.tune(60);
-                p.serverLevel().addFreshEntity(alpha);
-                n++;
-            }
+        }));
+        AlphaCheck.plan(mc);
+        then(5, () -> server(p -> {
             String[] dead = {"minecraft:cow", "minecraft:spider", "myhunterxh:cazador_renegado", "myhunterxh:alpha_tiger", "myhunterxh:alpha_turtle"};
             for (int i = 0; i < dead.length; i++) {
                 Prey prey = PreyBook.byId(dead[i]);
@@ -1751,9 +1742,7 @@ public final class ClientCheck {
                 }
             }
         }));
-        then(30, () -> look(mc, new Vec3(-3.5, 4.2, -2), new Vec3(-3.5, 0.8, 7)));
-        then(20, () -> photo(mc, "caza-alfas"));
-        then(1, () -> look(mc, new Vec3(9.4, 3.8, -1), new Vec3(9.4, 0.2, 5)));
+        then(30, () -> look(mc, new Vec3(9.4, 3.8, -1), new Vec3(9.4, 0.2, 5)));
         then(20, () -> photo(mc, "caza-cuerpos"));
         // La marca de caza: dos marcadas, una a medio mirar y una sin marcar.
         then(1, () -> server(p -> {
@@ -2604,6 +2593,21 @@ public final class ClientCheck {
         then(30, () -> {
             if (mc.screen instanceof ClanScreen) photo(mc, "gui-clan-contigo");
             else error("Nadie del clan ha venido: " + mc.screen);
+        });
+        // Bilina, cuando sale de la aldea y se queda en el clan: con la cara que ya tenía.
+        then(1, () -> {
+            mc.setScreen(null);
+            server(p -> {
+                Clan clan = Clans.of(p.server).owned(p);
+                if (clan == null) return;
+                Member she = Wanderer.figure(p.getUUID());
+                Recruiting.welcome(clan, she);
+                Clans.open(p, "member:" + she.id);
+            });
+        });
+        then(30, () -> {
+            if (mc.screen instanceof ClanScreen) photo(mc, "gui-clan-bilina");
+            else error("El clan no se abre con Bilina: " + mc.screen);
         });
         then(1, () -> mc.setScreen(null));
         // Colocar un edificio: se ve entero antes de pagarlo.
@@ -3517,7 +3521,7 @@ public final class ClientCheck {
     /** «¿De dónde vengo?»: la visión en cuatro momentos, la marca a medio salir y entera, la hoja con lo escrito y con lo que no, y lo que sale en Misiones. */
     private static void origin(Minecraft mc) {
         String home = Hollow.HUMANA.id();
-        float[] moments = {1.4F, 3, 6.6F, 9.5F}; // despertar, la plaza, quien se vuelve y la voz
+        float[] moments = {1.4F, 3, 6.6F, 10.5F}; // despertar, la plaza, quien se vuelve y la voz
         for (int i = 0; i < moments.length; i++) {
             float at = moments[i];
             screen(mc, "origen-vision-" + i, () -> new TaleVisionScreen(home, at));
@@ -3538,6 +3542,7 @@ public final class ClientCheck {
                 all.put(home, mine);
                 cap.village().load(all);
                 NenCapabilityProvider.sync(p);
+                Races.share(p); // por dónde va con los suyos viaja con la raza
             }));
             then(12, () -> { if (!NenCapabilityProvider.get(mc.player).village().tale(Hollow.HUMANA).is(b)) error("El cliente no se entera de que la misión va por " + b); });
             screen(mc, "origen-mision-" + b.id(), () -> phone().missions(b == Beat.CHIEF ? MissionLog.Kind.PEOPLE : MissionLog.Kind.ORIGIN));

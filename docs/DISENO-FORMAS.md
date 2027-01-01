@@ -78,7 +78,7 @@ Un robot de casi tres bloques. 🟦 Nadie lo empuja, llega más lejos con los br
 
 Cada enemigo que vence le da cuatro segundos más, hasta 90 en total. Cuando se acaba, tienes hambre.
 
-**Pegan lo mismo que tú:** en 45 segundos hacen el daño que harías tú con tus Hatsus en ese tiempo. Lo mide la CI, como con las fusiones (`FormTests`, líneas `FORMA`): si una quita más que tú, o se queda en menos de dos tercios, falla. Los números de arriba se ajustan con eso.
+**No pegan más que tú.** La CI mide 50 segundos contra un solo enemigo, con los cinco de transformarse dentro, y los compara con lo que harías tú con tus Hatsus y tu espada (`FormTests`, líneas `FORMA`). Hoy salen así: Armazón, un 77 %, y un 105 % si abre el pecho siempre que puede; Rampage, un 75 % contra uno solo, y más cuantos más haya. Si una se queda en menos de un 65 % o pasa del 100 % (110 % con el pecho), falla.
 
 Lo que faltaba por concretar, y cómo se ha hecho (🟨 todo esto se cambia si no te gusta):
 

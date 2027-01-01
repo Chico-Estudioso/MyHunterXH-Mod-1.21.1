@@ -55,10 +55,11 @@ import javax.annotation.Nullable;
 public final class Elder {
 
     /** De dónde sale quien manda y hasta dónde llega, y dónde se juntan a mirar. */
-    private static final BlockPos COMES = new BlockPos(0, 1, -24), WAITS = new BlockPos(0, 1, -40), LOOK = new BlockPos(0, 1, -34);
+    private static final BlockPos COMES = new BlockPos(0, 1, -24), WAITS = new BlockPos(0, 1, -41), LOOK = new BlockPos(0, 1, -34);
     /** Delante de la piedra, con quien ha perdido de rodillas en medio. */
     private static final BlockPos STONE = new BlockPos(1, 1, 3), BEATEN = new BlockPos(0, 1, 1);
-    private static final double NEAR = 6;
+    /** A esta distancia se para y habla. */
+    public static final double NEAR = 6;
     /** Lo que se le espera como mucho, en segundos. */
     private static final int PATIENCE = 25, CALL = 12;
     private static final int FEATHERS = 0x15151C;
@@ -84,12 +85,14 @@ public final class Elder {
         }
         if (t.is(Beat.TALK) && !t.isTold()) arrive(p, home, t);
         Integer left = WALKS.get(p.getUUID());
-        if (left != null && !StoryDialogue.isPlaying(p)) {
+        if (left != null) {
             CastEntity she = Villages.one(home, Kin.ELDER);
-            if (left <= 0 || she != null && she.distanceTo(p) < NEAR) {
-                WALKS.remove(p.getUUID());
-                talk(p, home);
-            } else WALKS.put(p.getUUID(), left - 1);
+            boolean near = she != null && she.distanceTo(p) < NEAR;
+            if (near) stand(home); // aunque aún estén hablando los demás
+            if (!StoryDialogue.isPlaying(p)) {
+                if (near || left <= 0) talk(p, home);
+                else WALKS.put(p.getUUID(), left - 1);
+            }
         }
         Integer crown = CROWNS.get(p.getUUID());
         if (crown == null || Tourney.of(p) != null || StoryDialogue.isPlaying(p)) return;
@@ -115,17 +118,28 @@ public final class Elder {
         WALKS.put(p.getUUID(), PATIENCE);
     }
 
+    /** Quien manda se para donde esté. Hasta que se acabe de hablar no vuelve a lo suyo. */
+    private static void stand(Hollow home) {
+        CastEntity she = Villages.one(home, Kin.ELDER);
+        if (she != null) Villages.send(home, Kin.ELDER, null, she.blockPosition());
+    }
+
+    /** ¿Está alguien hablando con quien manda en la aldea? */
+    public static boolean isTalking(ServerLevel level, Hollow home) {
+        return level.players().stream().anyMatch(p -> home.from(p.getX(), p.getZ()) < Hollow.REACH && (StoryChoices.openTicket(p) != 0 || StoryDialogue.isPlaying(p)));
+    }
+
     // ── Una por otra ──────────────────────────────────────────────────────────
 
     /** Lo que toque hablar con quien manda en la aldea. */
     public static void talk(ServerPlayer p, Hollow home) {
         if (StoryChoices.openTicket(p) != 0 || StoryDialogue.isPlaying(p) || Tourney.of(p) != null) return;
+        if (WALKS.remove(p.getUUID()) != null) stand(home);
         if (!isTold(p, home)) {
             stone(p, home);
             return;
         }
         Tale t = tale(p, home);
-        WALKS.remove(p.getUUID());
         if (!t.is(Beat.TALK)) stone(p, home);
         else if (!t.has(Once.MET)) who(p, home);
         else if (!t.has(Once.CAME)) {

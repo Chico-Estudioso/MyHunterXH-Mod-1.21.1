@@ -27,7 +27,9 @@ import com.myhunterxh.hunt.Wound;
 import com.myhunterxh.hunt.Wounds;
 import com.myhunterxh.hunt.alpha.AlphaDen;
 import com.myhunterxh.hunt.alpha.AlphaEntity;
+import com.myhunterxh.hunt.alpha.AlphaForm;
 import com.myhunterxh.hunt.alpha.AlphaKind;
+import com.myhunterxh.hunt.alpha.AlphaMove;
 import com.myhunterxh.hunt.game.HarvestGame;
 import com.myhunterxh.hunt.game.MiniGame;
 import com.myhunterxh.hunt.game.Recording;
@@ -545,6 +547,34 @@ public final class HuntTests {
         }
         if (!wrong.isEmpty()) helper.fail(String.join("; ", wrong));
         bye(helper, p);
+    }
+
+    /** Cada alfa tiene su modelo, los huesos con los que mira y un gesto por golpe; y el gesto pega cuando se llena el aviso, por mucho que cambie lo que avisa. */
+    @GameTest(template = FLOOR)
+    public static void alphasMoveInTime(GameTestHelper helper) {
+        List<String> wrong = new ArrayList<>();
+        for (AlphaKind kind : AlphaKind.values()) {
+            JsonObject clips = json("animations/entity/" + kind.id + ".animation.json").getAsJsonObject("animations");
+            String model = json("geo/entity/" + kind.id + ".geo.json").toString();
+            for (String clip : List.of("idle", "walk", "run", "rest", "rage", "death")) if (!clips.has(clip)) wrong.add(kind.id + " no tiene " + clip);
+            for (String bone : AlphaForm.of(kind).neck()) if (!model.contains("\"name\":\"" + bone + "\"")) wrong.add(kind.id + " no tiene el hueso " + bone);
+            for (AlphaMove m : AlphaMove.of(kind)) {
+                if (!clips.has(m.clip())) {
+                    wrong.add(kind.id + " no tiene " + m.clip());
+                    continue;
+                }
+                double length = clips.getAsJsonObject(m.clip()).get("animation_length").getAsDouble() * 20;
+                if (length <= m.windup) wrong.add(kind.id + " " + m.clip() + " acaba antes de pegar");
+                for (int lead = Math.max(6, m.windup / 3); lead <= m.windup * 3; lead++) {
+                    if (Math.abs(m.at(lead, lead) - m.windup) > 1.0E-6) wrong.add(m.clip() + " no pega a los " + lead + " ticks");
+                    for (double t = 0; t < lead + 20; t += 0.5) if (m.at(lead, t + 0.5) < m.at(lead, t)) wrong.add(m.clip() + " va hacia atrás con " + lead);
+                }
+            }
+        }
+        // El salto despega en su tick: los diez últimos no se estiran.
+        for (int lead = 16; lead <= 40; lead++) if (Math.abs(AlphaMove.LEAP.at(lead, lead - 10) - 10) > 1.0E-6) wrong.add("salta fuera de tiempo con " + lead);
+        if (!wrong.isEmpty()) helper.fail(String.join("; ", wrong));
+        helper.succeed();
     }
 
     /** Suelta de verdad: se encara, avisa y sus golpes llegan. */

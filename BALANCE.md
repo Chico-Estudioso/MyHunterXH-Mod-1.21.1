@@ -324,7 +324,7 @@ seis atributos a tu nivel: hierro hasta el 12, diamante hasta el 39 y netherita 
 - **En Pórpora manda la zona** (§11): solo crecen para quien le saca más de 20 niveles.
 - No crecen los de la historia ni los de un combate de jefe.
 - Los números de partida están en `ModWorldNpcs` y son los que tiene a su nivel de salida.
-- La tabla mide los golpes que llegan. A quien les saca más de 25 niveles, además, no le llegan todos: los reflejos, en §40.
+- La tabla mide los golpes que llegan. A quien les saca más de 25 niveles, además, no le llegan todos: los reflejos, en §41.
 
 ## 14. Ritmo de la progresión
 Llegar a nivel 100 pide 39.204 de experiencia; a ★1, 484.
@@ -1189,7 +1189,25 @@ Medido en la CI (líneas `TORNEO`) con alguien de nivel 90 que solo usa la espad
 - **Lo que quitan.** Bilina y Kibara avisan de todo en el suelo: a quien se aparta no le dan ni una vez, y quien no se aparta cae. Contra Pablo y los Grin no se puede evitar todo: quitan entre 1,2 y 2,5 vidas enteras a lo largo de la pelea, así que hay que curarse o cubrirse.
 - **Dos fallos que salieron al medirlo.** A Bilina, escondida, se le apagaba el aura, y sin aura no hay defensa: a ciegas se le hacía más daño que de frente. Y los Grin se curaban el golpe entero, antes de descontar su defensa: sin saber el truco, no se acababa nunca.
 
-## 40. Rivales que piensan (`foe/`, secciones `minds`, `reflex` y `head` en `NenConfig`)
+## 40. La forma de cada raza y «¿De dónde vengo?»
+
+Medido en la CI (líneas `FORMA` y `ORIGEN`). Las cuatro formas de viaje no pelean: se mide lo que se mueven. Las dos de pelea se comparan con la misma persona sin transformarse, con sus Hatsus y su espada, contra un solo enemigo y durante 50 segundos, que incluyen los cinco que tarda en transformarse.
+
+| | Medido | Tenía que ser |
+|---|---|---|
+| **Cuervo** | 12 bloques por segundo, 5 al subir y 1,4 al caer planeando | lo mismo |
+| **Murciélago** | 9 bloques por segundo | lo mismo |
+| **Lobo** | 13 bloques por segundo y saltos de 3 bloques | lo mismo |
+| **Orca** | 16 bloques por segundo en el agua | lo mismo |
+| **Armazón**, con el rayo del pecho al final | 77 % de lo que hace sin transformarse | entre 65 y 100 % |
+| **Armazón**, abriendo el pecho siempre que puede | 105 % | 110 % como mucho |
+| **Rampage** | 75 % | entre 65 y 100 % |
+
+- **El Armazón pegaba de más.** La primera vez, abrir el pecho en cuanto se podía y volver a su cuerpo hacía un 124 %: salía a cuenta transformarse solo para el rayo. Se han bajado sus cinco golpes.
+- **Rampage gana contra varios.** Los mollogones del clic, el abanico y agarrar dan a más de uno, y cada enemigo que cae alarga la forma. Contra uno solo, pelea peor que su dueño a propósito.
+- **Quien te sigue en la visión** aguanta 31 segundos a nivel 45. Ahí se cuenta una historia: no es un combate para perder.
+
+## 41. Rivales que piensan (`foe/`, secciones `minds`, `reflex` y `head` en `NenConfig`)
 
 Diseño: [`docs/DISENO-RIVALES.md`](docs/DISENO-RIVALES.md). La regla es que **saber más no es pegar más**: lo que hace un rival por una costumbre es en vez de su golpe y en vez de su técnica.
 
