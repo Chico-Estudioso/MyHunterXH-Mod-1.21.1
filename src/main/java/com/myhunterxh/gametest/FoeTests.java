@@ -95,8 +95,11 @@ public final class FoeTests {
         p.setHealth(p.getMaxHealth());
     }
 
-    private static WorldNpcEntity spawn(GameTestHelper helper, EntityType<? extends WorldNpcEntity> type) {
-        WorldNpcEntity foe = type.spawn(helper.getLevel(), helper.absolutePos(new BlockPos(5, 2, 5)), MobSpawnType.EVENT);
+    /** Como el que sale suelto por el mundo. */
+    private static WorldNpcEntity spawn(GameTestHelper helper, EntityType<? extends WorldNpcEntity> type) { return spawn(helper, type, MobSpawnType.COMMAND); }
+
+    private static WorldNpcEntity spawn(GameTestHelper helper, EntityType<? extends WorldNpcEntity> type, MobSpawnType how) {
+        WorldNpcEntity foe = type.spawn(helper.getLevel(), helper.absolutePos(new BlockPos(5, 2, 5)), how);
         if (foe == null) throw new IllegalStateException("No aparece " + type);
         foe.setNoAi(true);
         return foe;
@@ -129,19 +132,20 @@ public final class FoeTests {
 
     /**
      * Lo que se nota jugando, medido con golpes de verdad. Los del principio empiezan durando varios golpes y a nivel 100 caen
-     * de uno; los que ya salen fuertes, no. Ninguno deja de hacer daño ni mata de un par de golpes a quien lleva su nivel.
+     * de uno; los que nacen con Nen, no. Ninguno deja de hacer daño ni mata de un par de golpes a quien lleva su nivel.
      */
     @GameTest(template = FLOOR)
     public static void weakFoesFallAndStrongOnesHold(GameTestHelper helper) {
         ServerPlayer p = player(helper);
         int[] levels = {1, 12, 23, 39, 62, 100};
-        // En qué nivel sale cada uno, y golpes que aguanta como poco y como mucho a nivel 100.
+        // En qué nivel sale cada uno, y golpes que aguanta como poco y como mucho a nivel 100. Los que nacen con Nen, entre 5 y 10: es la curva D de
+        // docs/PROPUESTA-DIFICULTAD.md, la que eligió el autor. Antes caían de uno a nueve.
         record Row(EntityType<? extends WorldNpcEntity> type, int from, int least, int most) {}
         List<Row> rows = List.of(new Row(ModWorldNpcs.MATON.get(), 1, 1, 1), new Row(ModWorldNpcs.MAFIOSO_ARMADO.get(), 1, 1, 1),
                 new Row(ModWorldNpcs.MAFIA_GUARD.get(), 1, 1, 1), new Row(ModWorldNpcs.JEFE_MAFIOSO.get(), 1, 1, 3),
-                new Row(ModWorldNpcs.DELINCUENTE_NEN.get(), 1, 1, 2), new Row(ModWorldNpcs.ASESINO_SUELDO.get(), 12, 1, 3),
-                new Row(ModWorldNpcs.CARMESI_PURPURA.get(), 12, 1, 3), new Row(ModWorldNpcs.CAZADOR_RENEGADO.get(), 23, 2, 5),
-                new Row(ModWorldNpcs.MERCENARIO_ELITE.get(), 23, 2, 5), new Row(ModWorldNpcs.GUARDIA_REAL.get(), 39, 4, 9));
+                new Row(ModWorldNpcs.DELINCUENTE_NEN.get(), 1, 5, 8), new Row(ModWorldNpcs.ASESINO_SUELDO.get(), 12, 5, 8),
+                new Row(ModWorldNpcs.CARMESI_PURPURA.get(), 12, 5, 7), new Row(ModWorldNpcs.CAZADOR_RENEGADO.get(), 23, 6, 9),
+                new Row(ModWorldNpcs.MERCENARIO_ELITE.get(), 23, 7, 10), new Row(ModWorldNpcs.GUARDIA_REAL.get(), 39, 8, 10));
         List<String> wrong = new java.util.ArrayList<>(); // se miden todos antes de quejarse
         for (Row row : rows) {
             StringBuilder line = new StringBuilder();
@@ -219,6 +223,27 @@ public final class FoeTests {
         if (Math.abs(fury - blow * 2) > 0.01) helper.fail("La Furia de grado 10 no dobla el golpe: " + blow + " -> " + fury);
         foe.discard();
         story.discard();
+        bye(helper, p);
+    }
+
+    /** El que sale suelto crece más que el mismo puesto por un campamento o un suceso, y vencerlo enseña más. Los de la calle, igual en los dos sitios. */
+    @GameTest(template = FLOOR)
+    public static void looseOnesGrowFaster(GameTestHelper helper) {
+        ServerPlayer p = player(helper);
+        for (int level : new int[] {23, 62, 100}) {
+            at(p, level);
+            WorldNpcEntity loose = spawn(helper, ModWorldNpcs.CAZADOR_RENEGADO.get()), placed = spawn(helper, ModWorldNpcs.CAZADOR_RENEGADO.get(), MobSpawnType.EVENT);
+            WorldNpcEntity street = spawn(helper, ModWorldNpcs.MATON.get()), guard = spawn(helper, ModWorldNpcs.MATON.get(), MobSpawnType.EVENT);
+            for (WorldNpcEntity foe : List.of(loose, placed, street, guard)) FoeGrowth.meet(foe, p);
+            if (!FoeGrowth.isLoose(loose) || FoeGrowth.isLoose(placed)) helper.fail("No se distingue a quien sale suelto");
+            if (FoeGrowth.level(loose) < FoeGrowth.level(placed) || loose.getMaxHealth() <= placed.getMaxHealth()
+                    || loose.getAttributeValue(Attributes.ATTACK_DAMAGE) <= placed.getAttributeValue(Attributes.ATTACK_DAMAGE)) {
+                helper.fail("A nivel " + level + " el suelto no es más duro: " + loose.getMaxHealth() + " y " + placed.getMaxHealth());
+            }
+            if (street.getMaxHealth() != guard.getMaxHealth() || FoeGrowth.level(street) != FoeGrowth.level(guard)) helper.fail("Los de la calle también cambian a nivel " + level);
+            if (FoeGrowth.xp(loose) <= FoeGrowth.xp(placed)) helper.fail("El suelto no da más experiencia a nivel " + level);
+            List.of(loose, placed, street, guard).forEach(Entity::discard);
+        }
         bye(helper, p);
     }
 

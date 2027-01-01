@@ -338,7 +338,7 @@ public final class CombatNenEvents {
         boolean ren = cap.getActiveTechnique() == com.myhunterxh.nen.NenTechnique.REN;
         boolean nenActive = cap.isNenActivated();
         int xp = NenProgression.xpForKill(nenActive, ren)
-                + (int) Math.round(com.myhunterxh.nen.system.FoeGrowth.level(event.getEntity()) * NenConfig.COMMON.foeXpPerLevel.get());
+                + com.myhunterxh.nen.system.FoeGrowth.xp(event.getEntity());
 
         // Un jefe da MUCHA mas XP de cazador (escala con su rango).
         if (boss != null) {

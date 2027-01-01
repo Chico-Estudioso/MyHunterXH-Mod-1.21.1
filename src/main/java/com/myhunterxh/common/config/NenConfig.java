@@ -112,6 +112,8 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue foeDamagePerLevel;
     public final ModConfigSpec.IntValue foeIslandMargin;
     public final ModConfigSpec.DoubleValue foeXpPerLevel;
+    /** Los que salen sueltos por el mundo. */
+    public final ModConfigSpec.DoubleValue looseBornPerLevel, looseHealth, looseDamage, looseForgives, looseXpPerLevel;
     public final ModConfigSpec.DoubleValue foeFuryEnhancer;
     public final ModConfigSpec.DoubleValue foeFuryTransmuter;
     public final ModConfigSpec.DoubleValue foeFurySpecialist;
@@ -825,6 +827,7 @@ public final class NenConfig {
 
     // --- Spawn de NPCs (ligado a rango y reputacion) ---
     public final ModConfigSpec.IntValue spawnHomeRadius, spawnClanRadius;
+    public final ModConfigSpec.DoubleValue[] spawnStreetFade;
     public final ModConfigSpec.IntValue spawnCheckRadius;
     public final ModConfigSpec.IntValue spawnNotoriousThreshold;
     public final ModConfigSpec.IntValue spawnRespectedThreshold;
@@ -1647,6 +1650,7 @@ public final class NenConfig {
         spawnClanRadius = b.comment("Ni a menos de estos bloques del Estandarte de un clan. 0 = da igual").defineInRange("clan_radius", 64, 0, 256);
         spawnNotoriousThreshold = b.comment("Rep. Asociacion <= este valor: los criminales con Nen te buscan (spawnean a un tier por debajo de tu rango)").defineInRange("notorious_threshold", -50, -100000, 100000);
         spawnRespectedThreshold = b.comment("Rep. Asociacion >= este valor: los criminales con Nen te evitan (exigen un tier mas de tu rango)").defineInRange("respected_threshold", 75, 0, 100000);
+        spawnStreetFade = doubles(b, "street_fade", "Parte de los Matones, Mafiosos armados y Guardias que dejan de salir sueltos cuando el jugador tiene 1, 2 y 3 estrellas o mas (1 = todos)", 0.25, 0.5, 0.75);
         spawnMafiaAllyThreshold = b.comment("Rep. Mafia >= este valor: los mafiosos no aparecen cerca de ti (territorio aliado)").defineInRange("mafia_ally_threshold", 100, 0, 100000);
         b.pop();
 
@@ -2390,6 +2394,15 @@ public final class NenConfig {
                 .defineInRange("island_margin", 20, 0, 100);
         foeXpPerLevel = b.comment("XP de Cazador extra al vencer a un enemigo del mod, por cada nivel suyo")
                 .defineInRange("xp_per_level", 0.5, 0.0, 100.0);
+        b.comment("Los que salen sueltos por el mundo. Los de un campamento, un sitio con guardia, un suceso, la historia o Porpora no cuentan aqui").push("loose");
+        looseBornPerLevel = b.comment("Niveles que suben por cada nivel del jugador los que nacen con Nen. Los de la calle siguen con per_player_level")
+                .defineInRange("born_per_player_level", 0.4, 0.0, 1.0);
+        looseHealth = b.comment("Vida de los que nacen con Nen").defineInRange("health", 1.1, 0.1, 10.0);
+        looseDamage = b.comment("Golpe de los que nacen con Nen").defineInRange("damage", 1.2, 0.1, 10.0);
+        looseForgives = b.comment("Cuanto se les baja la vida para compensar que su Ten mejora (1 = todo, 0 = nada: cada vez cuesta mas vencerlos)")
+                .defineInRange("ten_forgiven", 0.5, 0.0, 1.0);
+        looseXpPerLevel = b.comment("XP de Cazador extra al vencer a cualquiera que salga suelto, por cada nivel suyo").defineInRange("xp_per_level", 1.0, 0.0, 100.0);
+        b.pop();
         b.comment("Cuanto sube su golpe cuando usan su tecnica (1.0 = el doble)").push("fury");
         foeFuryEnhancer = b.defineInRange("enhancer", 1.0, 0.0, 10.0);
         foeFuryTransmuter = b.defineInRange("transmuter", 0.8, 0.0, 10.0);

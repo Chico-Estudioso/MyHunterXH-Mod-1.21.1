@@ -8,6 +8,7 @@ import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.company.Clans;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.island.IslandFoes;
+import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.story.underworld.UnderworldEnding;
@@ -33,7 +34,7 @@ import java.util.Set;
  *   <li>NPC con Nen: aparecen si el rango del jugador alcanza el requisito. Para los
  *       criminales, una reputacion muy baja (notorio) baja el requisito un tier (te
  *       buscan mas) y una reputacion alta (respetado) lo sube (te evitan).</li>
- *   <li>Mafiosos (sin Nen): no aparecen cerca de un jugador aliado de la mafia.</li>
+ *   <li>Mafiosos (sin Nen): no aparecen cerca de un jugador aliado de la mafia, y salen menos cuantas más estrellas tiene: su sitio lo ocupan otros.</li>
  *   <li>Ningún enemigo aparece junto a la cama de alguien ni en la aldea de un clan ({@link #isHome}).</li>
  * </ul>
  */
@@ -84,7 +85,7 @@ public final class NenSpawnGate {
 
         // Mafiosos (sin Nen): se retiran del territorio de un jugador aliado de la mafia.
         if (MAFIA_FACTION_IDS.contains(id)) {
-            if (cap != null && cap.getReputationMafia() >= c.spawnMafiaAllyThreshold.get()) {
+            if (cap != null && (cap.getReputationMafia() >= c.spawnMafiaAllyThreshold.get() || npc.getRandom().nextDouble() < streetFade(cap.getHunterRank()))) {
                 event.setSpawnCancelled(true);
             }
             return;
@@ -109,6 +110,13 @@ public final class NenSpawnGate {
         if (!allowed) {
             event.setSpawnCancelled(true);
         }
+    }
+
+    /** Parte de los de la calle que ya no le salen a alguien con ese rango. */
+    public static double streetFade(HunterRank rank) {
+        int stars = rank.ordinal() - HunterRank.HUNTER.ordinal();
+        var fade = NenConfig.COMMON.spawnStreetFade;
+        return stars <= 0 ? 0 : fade[Math.min(stars, fade.length) - 1].get();
     }
 
     /** ¿Está junto a la cama de alguien conectado, o en la aldea de un clan? */

@@ -199,6 +199,7 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
             net.minecraft.world.entity.SpawnGroupData data) {
         net.minecraft.world.entity.SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, data);
         ModWorldNpcs.NpcDef def = def();
+        com.myhunterxh.nen.system.FoeGrowth.appeared(this, reason);
         if (def != null && def.hasNen() && def.nenType() != null) {
             com.myhunterxh.nen.capability.INenCapability cap =
                     this.getData(com.myhunterxh.common.registry.ModCapabilities.NEN);
