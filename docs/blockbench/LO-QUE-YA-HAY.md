@@ -14,7 +14,7 @@
 |---|---|---|
 | Una Calamidad | Su método en `expedition/BreathEncounter` | `geo/entity/<id>.geo.json` y `animations/entity/<id>.animation.json`; cuándo pega cada gesto, en `entity/CalamityForm` |
 | Un gigante | Su clase en `giant/` | Lo mismo, con su id; cuándo pega cada gesto, en `giant/GiantKind` |
-| Un jefe | Los `move(...)` de su kit, en `boss/fight/` | Lo mismo, con su id |
+| Un jefe | Los `move(...)` de su kit, en `boss/fight/` | Lo mismo, con `<id>_body`: `wind_<ataque>` avisa y `hit_<ataque>` pega. Entero, en [`JEFES.md`](JEFES.md#cómo-piden-sus-gestos) |
 | Una alfa | Sus golpes, en `hunt/alpha/AlphaMove` | Lo mismo, con su id (`alpha_wolf`); su tamaño y su zancada, en `hunt/alpha/AlphaForm`. Qué gesto es cada golpe, en [`ALFAS.md`](ALFAS.md) |
 | Una bestia y su forma híbrida | Su clase en `fusion/kit/` | Lo mismo, y `entity/BeastForm` |
 | Un Hatsu | `art_templates/hatsus/ficha.py <id>`, que lo cuenta todo | Su clase en `client/hatsu/` |

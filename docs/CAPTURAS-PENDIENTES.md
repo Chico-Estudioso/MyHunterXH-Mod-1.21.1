@@ -435,6 +435,26 @@ Trabajo `cliente (bestias)`. Se hacen solas: `python art_templates/hatsus/nube.p
 
 **Lo que una foto no dice:** cómo se siente una lección o un duelo con ellos. Eso es cosa de jugar: T560.
 
+## Los siete jefes con su cuerpo
+
+Trabajo `cliente (bestias)`, menos las dos últimas, que van en `cliente (pantallas)`. Se hacen solas: `python art_templates/hatsus/nube.py <rama> bestias jefes-`.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `jefes-delante`, `jefes-detras` | Los siete enteros, apoyados en el suelo y cada uno de su tamaño: Uvogin, el doble de ancho. Ninguno lleva un cuadro morado | ⬜ |
+| `jefes-avisan` | Cada uno a punto de pegar, con el gesto de su ataque y no todos con el mismo | ⬜ |
+| `jefes-golpean` | El golpe recién soltado. Nadie ha vuelto todavía a estar quieto | ⬜ |
+| `jefes-posturas` | Illumi agachado con las agujas, Neferpitou medio colgado y Razor esperando el balón | ⬜ |
+| `jefes-segunda-fase` | Todos con el cuerpo abierto, justo después del tirón | ⬜ |
+| `jefes-caen`, `jefes-vencidos` | Primero cayendo; después, los siete de rodillas. Ninguno tumbado ni rojo | ⬜ |
+| `jefes-andan`, `-2` | De lado a lado, a tres tics una de otra: el pie que está en el suelo no se ha movido | ⬜ |
+| `jefes-sin-3d` | El cuerpo de siempre, con los dos brazos en alto | ⬜ |
+| `gui-jefes-retratos`, `gui-jefes-enteros` | Se les ve la cara, y caben en su recuadro con el pelo y las alas | ⬜ |
+| `jefe-<quién>-<ataque>` | En su arena, con el cuerpo nuevo y el aviso a medio llenar | ⬜ |
+| `jefe-uvogin-vencido` | Después de perder de verdad: de rodillas en la arena | ⬜ |
+
+**Lo que una foto no dice:** si el aviso se lee a tiempo y si los gestos se mezclan bien. Eso es cosa de jugar: T601 a T606.
+
 ## Lo que ha salido mal
 
 Una línea por cosa: nombre de la foto, qué se ve y qué debería verse.

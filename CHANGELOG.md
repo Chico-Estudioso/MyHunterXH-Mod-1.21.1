@@ -32,6 +32,14 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.151.0] — 2027-01-01 — Los siete jefes, con su cuerpo (#NUEVO)
+
+- **Hisoka, Illumi, Razor, Pouf, Uvogin, Neferpitou y Meruem salen con su cuerpo,** en su combate y en todos los sitios donde salen: dando clase, en el Coliseo y en las pantallas.
+- **Cada ataque tiene su gesto.** Se ve venir en el cuerpo, además de en el suelo, y el aviso acaba justo cuando cae el golpe, también cuando van con prisa.
+- **Lo que tiene cada uno de suyo:** a Neferpitou lo mueven unos hilos en la última fase, Razor te espera agachado en el peloteo y el amago de Hisoka miente con el cuerpo.
+- **Al perder ya no caen muertos:** hincan la rodilla y se quedan ahí, respirando, hasta que sales de la arena.
+- El combate no cambia: ni vida, ni daño, ni tiempos, ni caja de golpes. Con `visuals_3d` apagado, todo se ve como antes.
+
 ## [0.149.0] — 2027-01-01 — Veintiséis Hatsus nuevos (#366)
 
 - **Con el cuerpo:** Patada de remolino, Puños de brasa, Ocho nodos, Puño de nodos, Sesenta y cuatro golpes, Remolino, Bisturí de aura y Topo.
