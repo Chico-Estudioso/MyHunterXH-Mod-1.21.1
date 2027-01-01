@@ -12,8 +12,8 @@ El cuerpo en el que se transforma quien juega, según su raza. Lo que se pidió 
 | El Armazón | `form_frame` | 0,5 | Aprobado por el autor (2027-01-01) 🔀 |
 | Rampage | `form_rampage` | 0,5 | Aprobado por el autor (2027-01-01) 🔀. De lejos parece una araña, y así se queda: lo que lo hace un monstruo es la textura, muy hostil |
 | El lobo | `form_wolf` | 1 | Aprobado por el autor (2027-01-01) 🔀, con sus cambios: más rojizo, más cabreado y las patas negras por abajo |
-| La orca | `form_orca` | 1 | Hecha 🔀. Le gusta al autor; con las franjas moradas que pidió, a falta de que las vea |
-| El murciélago | `form_bat` | 0,5 | Hecho 🔀. Le gusta al autor; con los toques cian que pidió, a falta de que los vea |
+| La orca | `form_orca` | 1 | Aprobada por el autor (2027-01-01) 🔀, con las franjas moradas que pidió |
+| El murciélago | `form_bat` | 0,5 | Aprobado por el autor (2027-01-01) 🔀, con los toques de azul cian que pidió |
 
 Los de 0,5 están hechos al doble, para que la textura tenga el doble de detalle. El centro de todos, en los pies de quien juega.
 

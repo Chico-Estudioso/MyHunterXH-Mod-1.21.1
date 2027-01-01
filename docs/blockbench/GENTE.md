@@ -2,7 +2,7 @@
 
 No todo el mundo es una estrella. Los rasos, los guardianes y los instructores llevan **el cuerpo del jugador**, unas pocas piezas en volumen y el trabajo puesto en la textura. Lo decidió el autor el 2027-01-01. Cómo se hacen, en la [receta](RECETA.md#la-gente-sencilla).
 
-**No están enganchados:** en el juego siguen con el cuerpo de persona de siempre, mientras no se haga [lo de abajo](#para-engancharlos). Los doce de la serie ya tienen el visto bueno del autor (2027-01-01). Los rasos del Corazón Carmesí están en [su documento](CARMESI.md#los-rasos).
+**Los [doce de la serie](#los-doce-de-la-serie) ya salen en el juego** 🔀, con el visto bueno del autor (2027-01-01). Los Guardianes, todavía no: siguen con el cuerpo de persona de siempre, mientras no se haga [lo de abajo](#para-engancharlos). Los rasos del Corazón Carmesí están en [su documento](CARMESI.md#los-rasos).
 
 ## Los Guardianes de Pórpora
 
@@ -23,6 +23,8 @@ En el Palacio están sobre peanas, a los lados de la avenida: **son estatuas que
 
 ![Los doce desde los cuatro lados, junto a un jugador, y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-serie.png)
 
+![Los doce en el juego: de frente, de espaldas, lanzando, andando y su cara en una llamada. Fotos del juego, hechas por la CI](../img/serie-en-el-juego.jpg)
+
 Llevan **la skin que dibujó el autor, retocada sin cambiar cómo son**, y una cosa que los distingue de lejos. La de Silva es nueva entera: a la de antes le faltaban por pintar los lados y la espalda.
 
 | Quién | Cómo se le reconoce | Cuerpo | Tamaño |
@@ -41,12 +43,18 @@ Llevan **la skin que dibujó el autor, retocada sin cambiar cómo son**, y una c
 | **Pairo** | La casaca de su gente y el libro de aventuras a la espalda | Niño | 0,88 |
 
 - **Los niños** miden bloque y medio, sin contar el pelo. La caja de golpes no cambia: es la de un adulto.
-- **Brazos finos:** nueve de estas skins los llevan, y el cuerpo de hoy los pinta anchos, así que por detrás queda una raya sin pintar. Con su cuerpo se arregla.
-- **Las skins retocadas** están en `art_templates/modelos/pieles/skins/`; las del autor, tal cual, en `pieles/originales/`. Las que usa el juego no se han tocado.
+- **Brazos finos:** nueve de estas skins los llevan, y el cuerpo de todos los pinta anchos, así que por detrás quedaba una raya sin pintar. Con el suyo ya no.
+- **Las skins retocadas** están en `art_templates/modelos/pieles/skins/`; las del autor, tal cual, en `pieles/originales/`. De las que usa el juego con `visuals_3d` apagado solo ha cambiado la de Silva.
 
 ## Para engancharlos
 
-Cada `<id>` se dibuja con `<id>_body`, al tamaño de la tabla. La caja de golpes y los números no cambian. Con `visuals_3d` apagado, el cuerpo de hoy.
+**Una línea en `entity/NpcBody`**, con su skin: el tamaño de la tabla, lo que avanza en una vuelta de piernas y hasta dónde llega. `BodyTests` mira que estén los archivos y que el paso sea el de sus piernas. Lo demás sale solo:
+
+- El cuerpo va con la skin. Quien lleva la cara de otro, como un luchador del Coliseo, lleva el cuerpo de todos.
+- `StepController` lo hace andar al ritmo de lo que avanza, y `NenUI` lo encuadra en las pantallas.
+- La caja de golpes y los números no cambian. Con `visuals_3d` apagado, el cuerpo de hoy.
+
+Falta hacerlo con los seis Guardianes. Los ecos del Sin Nombre llevan su propia skin, así que se quedan como están.
 
 Traen las animaciones de todos, con `idle`, `walk`, `attack` (pega en el tic 3) y `cast` (sale en el tic 10) nuevos. Al llegar al trono, los Guardianes se arrodillan: para eso está `kneel`.
 

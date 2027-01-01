@@ -305,13 +305,13 @@ public final class NenUI {
         net.minecraft.client.player.LocalPlayer player = net.minecraft.client.Minecraft.getInstance().player;
         int half = Math.max(10, (int) (scale * 0.6F));
         return player != null && model(g, cx - half, feetY - (int) (scale * 1.9F), cx + half, feetY,
-                Math.max(10, (int) (scale * 0.85F)), faceX, faceY, player);
+                Math.max(10, (int) (scale * 0.85F)), 0, faceX, faceY, player);
     }
 
     /** El propio jugador centrado en la caja (x1, y1)-(x2, y2), que recorta lo que se salga. {@code scale}: píxeles por bloque. */
     public static boolean playerIn(GuiGraphics g, int x1, int y1, int x2, int y2, int scale, float faceX, float faceY) {
         net.minecraft.client.player.LocalPlayer player = net.minecraft.client.Minecraft.getInstance().player;
-        return player != null && model(g, x1, y1, x2, y2, scale, faceX, faceY, player);
+        return player != null && model(g, x1, y1, x2, y2, scale, 0, faceX, faceY, player);
     }
 
     /** El propio jugador en la caja, girado los grados que se le digan: 0 de frente, 180 de espaldas. */
@@ -381,9 +381,13 @@ public final class NenUI {
     /** Con {@code spare} píxeles de más por arriba y por abajo antes de recortar, para lo que sobresale de su caja. */
     public static boolean entityModel(GuiGraphics g, int x1, int y1, int x2, int y2,
                                       float faceX, float faceY, net.minecraft.world.entity.LivingEntity entity, int spare) {
-        float tall = (y2 - y1) * 0.88F / Math.max(0.5F, entity.getBbHeight());
+        com.myhunterxh.entity.NpcBody own = com.myhunterxh.client.entity.NenNpcModel.body(entity);
+        // Un grandullón sobresale de su caja de golpes: se encoge lo justo y se baja, para que quepa entero. Un niño se queda más bajo que los demás.
+        float over = own == null ? 0 : Math.max(0, own.tall() * entity.getScale() - entity.getBbHeight());
+        float tall = (y2 - y1) * 0.88F / Math.max(0.5F, entity.getBbHeight() + over);
         float wide = (x2 - x1) * 0.55F / Math.max(0.4F, entity.getBbWidth());
-        return model(g, x1, y1 - spare, x2, y2 + spare, Math.max(8, (int) Math.min(tall, wide)), faceX, faceY, entity);
+        int scale = Math.max(8, (int) Math.min(tall, wide));
+        return model(g, x1, y1 - spare, x2, y2 + spare, scale, scale * over / entity.getScale() / 2, faceX, faceY, entity);
     }
 
     /** Un trozo de una imagen, ajustado a {@code w × h} y teñido de ese color. Respeta lo transparente. */
@@ -397,7 +401,7 @@ public final class NenUI {
         g.setColor(1, 1, 1, 1);
     }
 
-    private static boolean model(GuiGraphics g, int x1, int y1, int x2, int y2, int scale,
+    private static boolean model(GuiGraphics g, int x1, int y1, int x2, int y2, int scale, float lower,
                                  float faceX, float faceY, net.minecraft.world.entity.LivingEntity entity) {
         try {
             // IMPORTANTE: vaciar el lote 2D pendiente ANTES de dibujar la entidad. El helper de vanilla
@@ -405,7 +409,7 @@ public final class NenUI {
             // lo dibujado antes en el frame se recortaría a esa caja (y desaparecería).
             g.flush();
             if (entity instanceof software.bernie.geckolib.animatable.GeoEntity) {
-                puppet(g, x1, y1, x2, y2, (x1 + x2) / 2.0F, (y1 + y2) / 2.0F, scale, faceX, faceY, entity);
+                puppet(g, x1, y1, x2, y2, (x1 + x2) / 2.0F, (y1 + y2) / 2.0F + lower, scale, faceX, faceY, entity);
                 return true;
             }
             net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventoryFollowsMouse(
@@ -419,7 +423,9 @@ public final class NenUI {
     /** De cintura para arriba: la caja enseña bloque y medio, con la cabeza cerca del borde de arriba. */
     public static boolean bust(GuiGraphics g, int x1, int y1, int x2, int y2, float turn, float nod, net.minecraft.world.entity.LivingEntity e) {
         int scale = Math.round((y2 - y1) / 1.6F);
-        float cx = (x1 + x2) / 2.0F, cy = y1 + 10 + scale * e.getBbHeight() / e.getScale() / 2;
+        float cx = (x1 + x2) / 2.0F, half = scale * e.getBbHeight() / e.getScale() / 2, cy = y1 + 10 + half;
+        com.myhunterxh.entity.NpcBody own = com.myhunterxh.client.entity.NenNpcModel.body(e);
+        if (own != null) cy = y1 + 3 + scale * own.tall() - half; // la punta del pelo, arriba: la caja de golpes de un niño es la de un adulto
         if (!(e instanceof software.bernie.geckolib.animatable.GeoEntity)) return entityModel(g, x1, y1, x2, y2, cx + turn, (y1 + y2) / 2.0F + nod, e);
         try {
             g.flush();
