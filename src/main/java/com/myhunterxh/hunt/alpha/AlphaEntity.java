@@ -4,6 +4,7 @@ import com.myhunterxh.boss.fight.BossBrain;
 import com.myhunterxh.boss.fight.CueArea;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
+import com.myhunterxh.entity.Gestures;
 import com.myhunterxh.hunt.PreyBook;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenTier;
@@ -26,6 +27,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -36,6 +38,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -46,23 +49,45 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+import java.util.List;
 
 /**
  * Bestia alfa de Pórpora. Pelea con aura y con golpes que se ven venir en el suelo, y se pone casi a la altura de quien la
  * caza. Sus números salen de {@link AlphaKind} y de la configuración ({@code hunt.alphas}).
  */
-public class AlphaEntity extends PathfinderMob implements Enemy {
+public class AlphaEntity extends PathfinderMob implements Enemy, GeoEntity {
 
     private static final EntityDataAccessor<Integer> LEVEL = SynchedEntityData.defineId(AlphaEntity.class, EntityDataSerializers.INT);
     /** Metida bajo tierra: no se la ve ni se la puede tocar. */
     private static final EntityDataAccessor<Boolean> BURIED = SynchedEntityData.defineId(AlphaEntity.class, EntityDataSerializers.BOOLEAN);
     /** Echada, descansando. */
     private static final EntityDataAccessor<Boolean> RESTING = SynchedEntityData.defineId(AlphaEntity.class, EntityDataSerializers.BOOLEAN);
+    /** Lo último que ha empezado a hacer, desde cuándo, dentro de cuántos ticks cae y dónde. De aquí sale su gesto. */
+    private static final EntityDataAccessor<Integer> MOVE = SynchedEntityData.defineId(AlphaEntity.class, EntityDataSerializers.INT),
+            LEAD = SynchedEntityData.defineId(AlphaEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Long> SINCE = SynchedEntityData.defineId(AlphaEntity.class, EntityDataSerializers.LONG);
+    private static final EntityDataAccessor<Vector3f> LAND = SynchedEntityData.defineId(AlphaEntity.class, EntityDataSerializers.VECTOR3);
+    /** Está en mitad de un golpe. */
+    private static final EntityDataAccessor<Boolean> STRIKING = SynchedEntityData.defineId(AlphaEntity.class, EntityDataSerializers.BOOLEAN);
+    /** En {@code MOVE}, lo que hace al llegar a media vida. */
+    private static final int RAGE = -1;
     private static final double BAR_RANGE = 40;
+    /** Más despacio que esto está quieta; más deprisa, no anda: la han llevado de un sitio a otro. En bloques por tick. */
+    private static final double STILL = 0.012, CARRIED = 1.6;
 
     private final AlphaKind kind;
+    public final AlphaForm form;
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final ServerBossEvent bar = new ServerBossEvent(Component.empty(), BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.NOTCHED_6);
     private int metLevel = -1;
     private AlphaMove move;
@@ -76,12 +101,20 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
     /** Cuánto pega el golpe que está dando, y lo que cambia haberla mirado antes: lo que avisa, lo que le duele y lo que descansa. */
     private double force = 1, warns = 1, hurts = 1, rests = 1;
 
-    /** Solo en el cliente: el animal de Minecraft con el que se dibuja. */
+    /** Solo en el cliente: el animal de Minecraft con el que se dibuja si los modelos en 3D están apagados, y si es un cuerpo ya tumbado. */
     public LivingEntity puppet;
+    public boolean laid;
+    // También en el cliente: el gesto que hace, desde cuándo y cuánto lleva suelta después de darlo; lo que ha andado, a qué paso va y cuánto te mira.
+    @Nullable private String gesture;
+    private int begun, free;
+    private boolean landed, running;
+    private double gone, goneO, farO, pace;
+    private float gaze;
 
     public AlphaEntity(AlphaKind kind, EntityType<? extends AlphaEntity> type, Level level) {
         super(type, level);
         this.kind = kind;
+        this.form = AlphaForm.of(kind);
         this.xpReward = 40;
     }
 
@@ -109,6 +142,11 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
         builder.define(LEVEL, 0);
         builder.define(BURIED, false);
         builder.define(RESTING, false);
+        builder.define(MOVE, 0);
+        builder.define(LEAD, 0);
+        builder.define(SINCE, 0L);
+        builder.define(LAND, new Vector3f());
+        builder.define(STRIKING, false);
     }
 
     @Override
@@ -266,6 +304,9 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
             case LEAP, BURROW -> CueArea.circle(ground(level, at), 3.0 + body / 2);
         };
         cue(level);
+        entityData.set(LAND, new Vector3f((float) area.x(), (float) area.y(), (float) area.z()));
+        entityData.set(STRIKING, true);
+        gesture(level, m.ordinal(), windup());
         level.playSound(null, blockPosition(), ModSounds.vanilla(voice()), getSoundSource(), 1.6F, 0.6F);
         if (m == AlphaMove.BURROW) {
             dust(level, 40);
@@ -307,6 +348,7 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
         move = null;
         rest = Math.max(rest, 10);
         entityData.set(BURIED, false);
+        entityData.set(STRIKING, false);
     }
 
     /** Cae el golpe: da a todo el que tenga los pies en lo marcado. */
@@ -337,9 +379,106 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
     private void enrage(ServerLevel level) {
         angry = true;
         rest = 12;
+        gesture(level, RAGE, 0);
         level.playSound(null, blockPosition(), ModSounds.vanilla(voice()), getSoundSource(), 2.0F, 0.45F);
         level.sendParticles(new AuraParticleOptions(kind.color), getX(), getY() + getBbHeight() / 2, getZ(), 50, getBbWidth() / 2, 0.6, getBbWidth() / 2, 0.08);
     }
+
+    // ── Su cuerpo ────────────────────────────────────────────
+
+    private void gesture(ServerLevel level, int what, int lead) {
+        entityData.set(MOVE, what);
+        entityData.set(LEAD, lead);
+        entityData.set(SINCE, level.getGameTime());
+    }
+
+    @Override
+    public void onSyncedDataUpdated(List<SynchedEntityData.DataValue<?>> values) {
+        super.onSyncedDataUpdated(values);
+        if (!level().isClientSide()) return;
+        for (SynchedEntityData.DataValue<?> v : values) {
+            if (v.id() != SINCE.id()) continue;
+            // Quien ya estaba mirando empieza a contar ahora, igual que con la marca del suelo; quien acaba de llegar la coge por donde va.
+            begun = tickCount - (tickCount == 0 ? (int) Math.clamp(level().getGameTime() - entityData.get(SINCE), 0, 1000) : 0);
+            gesture = entityData.get(MOVE) != RAGE ? move().clip() : pace < 0.05 ? "rage" : null; // corriendo no se para a rugir
+            landed = false;
+            free = 0;
+        }
+    }
+
+    /** Lo que ha andado en este tick, si sigue con lo que hacía y si te mira. */
+    private void feel() {
+        double far = Math.hypot(getX() - xo, getZ() - zo);
+        if (far > CARRIED) far = 0;
+        goneO = gone;
+        gone += far;
+        pace += (far - pace) * 0.35;
+        running = pace > full() * (running ? 0.4 : 0.5);
+        if (gesture != null) {
+            int age = tickCount - begun, lead = entityData.get(LEAD);
+            free = entityData.get(STRIKING) ? 0 : free + 1;
+            // Suelta antes de pegar es que lo ha dejado; y si después echa a andar, no va a ir arrastrando los pies. Lo que frena tras una embestida no cuenta.
+            if (free > 0 && age < lead || free > 3 && far > 0.04 && far >= farO) gesture = null;
+            if (age >= lead && position().distanceToSqr(new Vec3(entityData.get(LAND))) < 0.3 || age > lead + 12) landed = true;
+        }
+        farO = far;
+        gaze += ((gesture == null && !isResting() && isAlive() ? 1 : 0) - gaze) * 0.2F;
+    }
+
+    /** Lo que corre detrás de alguien, en bloques por tick. */
+    private double full() { return 2.16 * Math.pow(kind.speed * 1.15, 2); }
+
+    private AlphaMove move() { return AlphaMove.values()[entityData.get(MOVE)]; }
+
+    /** La animación de lo que está haciendo. Null si anda, descansa o no hace nada. */
+    @Nullable String gesture() { return gesture; }
+    int begun() { return begun; }
+
+    /** Por qué tick de esa animación va. */
+    double at(double time) {
+        int lead = entityData.get(LEAD);
+        return entityData.get(MOVE) == RAGE ? Gestures.at(0, 0, lead, time - begun) : move().at(lead, time - begun);
+    }
+
+    /** Sin gesto: quieta, al paso o corriendo. */
+    String gait() { return pace < STILL ? "idle" : running ? "run" : "walk"; }
+
+    /** Los bloques que lleva andados. */
+    double gone(float partial) { return Mth.lerp(partial, goneO, gone); }
+
+    /** De 0 a 1, cuánto vuelve la cabeza hacia quien mira: en mitad de un gesto, nada. */
+    public float gaze() { return gaze; }
+
+    private boolean isBurrowing() { return AlphaMove.BURROW.clip().equals(gesture); }
+
+    /** Bajo tierra del todo: no se ve nada de ella. */
+    public boolean isUnder(float partial) {
+        double at = isBurrowing() ? at(tickCount + partial) : 0;
+        return at > AlphaMove.DIVES && at < AlphaMove.RISES;
+    }
+
+    /** Lo que le falta para llegar a donde va a salir. Bajo tierra se la lleva de golpe, y el cliente la ve cruzar el suelo: desde que no se la ve, se dibuja ya allí. Null si está en su sitio. */
+    @Nullable
+    public Vec3 ahead(float partial) {
+        return !isBurrowing() || landed || at(tickCount + partial) < AlphaMove.DIVES ? null : new Vec3(entityData.get(LAND)).subtract(getPosition(partial));
+    }
+
+    /** Al pegar, el cuerpo entero va hacia donde mira: Minecraft solo giraría la cabeza. */
+    @Override
+    protected BodyRotationControl createBodyControl() {
+        return new BodyRotationControl(this) {
+            @Override
+            public void clientTick() {
+                if (gesture == null) super.clientTick();
+                else yBodyRot = Mth.approachDegrees(yBodyRot, getYRot(), 30);
+            }
+        };
+    }
+
+    /** El modelo sobresale de su caja por delante y por detrás, y el que se entierra sale en otro sitio. */
+    @Override public AABB getBoundingBoxForCulling() { return super.getBoundingBoxForCulling().inflate(isBurrowing() ? 20 : 3.5); }
+    @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) { controllers.add(new AlphaController(this)); }
+    @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }
 
     // ── Lo que se ve y se oye ───────────────────────────────────────
 
@@ -389,13 +528,20 @@ public class AlphaEntity extends PathfinderMob implements Enemy {
     @Override
     public void tick() {
         super.tick();
+        if (level().isClientSide()) feel();
         if (level().isClientSide() && !isBuried() && random.nextInt(2) == 0) {
             level().addParticle(new AuraParticleOptions(kind.color), getRandomX(0.6), getRandomY(), getRandomZ(0.6), 0, 0.05, 0);
         }
         if (isBuried() && level() instanceof ServerLevel world && tickCount % 3 == 0) dust(world, 6);
     }
 
-    @Override public boolean isInvisible() { return isBuried() || super.isInvisible(); }
+    /** Con su modelo se la ve cavar y salir: solo falta mientras está debajo del todo. */
+    @Override
+    public boolean isInvisible() {
+        boolean digs = level().isClientSide() && isBurrowing() && NenConfig.COMMON.enable3dModels.get();
+        return (digs ? isUnder(1) : isBuried()) || super.isInvisible();
+    }
+
     @Override public boolean isPickable() { return !isBuried() && super.isPickable(); }
 
     private void bar(ServerLevel level) {

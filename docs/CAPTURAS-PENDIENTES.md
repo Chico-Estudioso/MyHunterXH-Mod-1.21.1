@@ -404,6 +404,22 @@ aguanta, y `-fuera`.
 | `calamidad-numa-sale` | El charco se abre y ella se descuelga de él. No atraviesa el altar | 👁️ |
 | `calamidad-*-despierta`, `-despierta-ojos` | Va teñida de su color, y se distingue de la normal | 👁️ |
 
+## Las alfas en su caza
+
+Trabajo `cliente (pantallas)`. Se hacen solas: `python art_templates/hatsus/nube.py <rama> pantallas caza-`. Vistas el 2027-01-01, juntas en [esta lámina](img/caza-alfas-juego.jpg).
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `caza-alfas` | Las seis de pie, enteras y apoyadas en el suelo | 👁️ |
+| `caza-alfas-echadas` | Las seis descansando, sin hundirse | 👁️ |
+| `caza-alfas-cuerpos`, `caza-cuerpos` | Tumbadas como caen, sin flotar y sin luz en los ojos | 👁️ |
+| `caza-alpha-wolf` y las otras cinco | Tres a la vez, cada una en un golpe distinto y justo al pegar. El cuerpo, hacia la marca | 👁️ |
+| `caza-tigre-corre` | Corre de lado a lado, con las patas abiertas | 👁️ |
+| `caza-lobo-salta`, `-cae` | En el aire y, después, con las manos en la marca | 👁️ |
+| `caza-gusano-cava`, `-sale`, `-fuera` | Clavado donde estaba; saliendo dentro de la marca; y fuera, en el mismo sitio | 👁️ |
+
+**Lo que una foto no dice:** si patinan, si el salto despega a tiempo y si se nota el corte cuando acaba un golpe y echa a correr. Eso es cosa de jugar: T540.
+
 ## Las formas de raza
 
 **Todavía no se pueden sacar:** antes hay que engancharlas en `client/race/form/`. Cómo es cada una: [`FORMAS.md`](blockbench/FORMAS.md).
@@ -416,6 +432,13 @@ aguanta, y `-fuera`.
 | El cuervo, graznando en el suelo y volando | Abre el pico las dos veces, y en el aire no deja de volar | ⬜ |
 | El cuervo, al posarse | Las alas pasan de abiertas a plegadas sin verse las dos a la vez | ⬜ |
 | El cuervo, de noche | Solo brillan los ojos | ⬜ |
+| Rampage, de pie junto a un jugador, de lejos y de cerca | De lejos parece una araña; de cerca se ve la media cara de hueso, el ojo y la carne agrietada | ⬜ |
+| Rampage, andando y corriendo | Ni los pies ni las garras patinan ni se hunden. Corriendo le llevan cuatro mollogones | ⬜ |
+| Rampage, trepando por una pared | Las garras tocan la pared, sin meterse en ella ni quedarse lejos | ⬜ |
+| Rampage, pegando a alguien a cuatro bloques | La garra llega hasta él cuando le duele | ⬜ |
+| Rampage, con un zombi cogido | El zombi está en la punta del primer mollogón, delante de la cara | ⬜ |
+| Rampage, el abanico en mitad de varios enemigos | Los seis, abiertos, cuando les da | ⬜ |
+| Rampage, de noche | Solo brillan el ojo y algunas grietas | ⬜ |
 
 ## Lo que ha salido mal
 
@@ -424,7 +447,7 @@ Una línea por cosa: nombre de la foto, qué se ve y qué debería verse.
 | Foto | Qué se veía | Cómo va |
 |---|---|---|
 | `bestia-hidra-delante`, `bestia-kukulkan-rafaga-…` y otras con escamas | El cielo a través de los cuellos y del morro | Arreglado con `GlowMaskLayer`, y visto en las fotos: macizos |
-| `objetos-inventario` | Se abre por la pestaña de bloques de construcción: no sale ningún objeto del mod, así que no demuestra nada | Por arreglar en `ClientCheck`: abrir la pestaña del mod. En la barra de abajo de `objetos-ojos-*` sí se ven los dibujos planos |
+| `objetos-inventario` | Se abre por la pestaña de bloques de construcción: no sale ningún objeto del mod, así que no demuestra nada | Arreglado, y visto: se abre en supervivencia y los 17 salen con su dibujo plano |
 | `bestia-fenix-ojos-rafaga-1393` | Una cinta de la cola por delante de tus ojos | Arreglado, y visto en la tanda siguiente: en la ráfaga las tres se abren en alto y la vista queda libre |
 
 ## Cada cosa nueva

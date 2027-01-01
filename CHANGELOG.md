@@ -29,7 +29,18 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 
 ## [0.139.0] — 2027-01-01 — Las formas de raza (en preparación)
 
-- **El cuervo** de la raza humana tiene cuerpo, textura y siete animaciones: mira a golpes, anda a saltitos, vuela, planea, grazna y se posa. Todavía no se ve en el juego. [Cómo es y cómo se engancha](docs/blockbench/FORMAS.md).
+- **El cuervo** de la raza humana tiene cuerpo, textura y siete animaciones: mira a golpes, anda a saltitos, vuela, planea, grazna y se posa.
+- **Rampage**, la de los caníbales: encorvado, media cara de hueso, un ojo encendido y seis mollogones que no paran. Diez animaciones, con los golpes a su tiempo. Corriendo le llevan cuatro mollogones, como a una araña.
+- Ninguna de las dos se ve todavía en el juego. [Cómo son y cómo se enganchan](docs/blockbench/FORMAS.md).
+
+## [0.137.0] — 2027-01-01 — Las alfas salen de caza (#362)
+
+- **Las seis alfas de Pórpora pelean con su cuerpo.** Ya no son animales de Minecraft agrandados.
+- **Cada golpe cae cuando se llena el aviso,** también enfadadas, que avisan menos. Su vida, su daño, sus avisos y su caja de golpes no cambian.
+- **No patinan:** cada paso avanza lo que ha avanzado ella. Te siguen con la cabeza, menos en mitad de un golpe.
+- **El gusano cava, desaparece y sale donde avisó.** Antes se esfumaba.
+- **Al vencerlas caen solas,** y el cuerpo que despiezas se queda como cayó.
+- **Con `visuals_3d` apagado,** los animales de siempre.
 
 ## [0.136.0] — 2027-01-01 — Los instructores, que se entiendan (#361)
 
@@ -64,7 +75,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 
 ## [0.133.0] — En preparación — Las seis alfas, con su cuerpo (#357)
 
-**Todavía no se ven en el juego.** Cada golpe tiene su aviso, y se distingue de los demás.
+Cada golpe tiene su aviso, y se distingue de los demás. Se ven cazando desde la 0.134.0.
 
 - **El lobo hueco:** una melena enorme y, detrás, las costillas abiertas con una luz fría dentro. Se le apaga justo antes de barrer.
 - **El tigre blanco:** hombros de oso y uñas de hielo, medio guardadas. Si las saca, va a pegar.

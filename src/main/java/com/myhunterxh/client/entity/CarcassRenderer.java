@@ -4,13 +4,14 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.myhunterxh.entity.CarcassEntity;
 import com.myhunterxh.hunt.Prey;
+import com.myhunterxh.hunt.alpha.AlphaEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 
-/** El cuerpo de una presa: la misma criatura, tumbada de lado. Las anchas y bajas (arañas, tortugas) quedan panza arriba. */
+/** El cuerpo de una presa: la misma criatura, tumbada de lado. Las anchas y bajas (arañas, tortugas) quedan panza arriba; las alfas, como ellas caen. */
 public class CarcassRenderer extends EntityRenderer<CarcassEntity> {
 
     /** Más ancha que esto no se dibuja: un dragón entero no cabe en el sitio de su cuerpo. */
@@ -35,6 +36,13 @@ public class CarcassRenderer extends EntityRenderer<CarcassEntity> {
         float w = p.getBbWidth(), h = p.getBbHeight(), size = Math.min(1, WIDEST / w);
         pose.pushPose();
         pose.scale(size, size, size);
+        if (p instanceof AlphaEntity alpha && AlphaBody.has(alpha)) {
+            alpha.laid = true;
+            pose.mulPose(Axis.YP.rotationDegrees(-body.getYRot()));
+            Puppets.draw(p, 1.0F, pose, buffer, light);
+            pose.popPose();
+            return;
+        }
         pose.mulPose(Axis.YP.rotationDegrees(180 - body.getYRot()));
         if (h < 0.8F * w) {
             pose.translate(0, h * 0.95F, 0);

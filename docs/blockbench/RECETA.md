@@ -85,6 +85,10 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `gestos_jefe.js` | Los gestos que piden todos, a la medida de cada cuerpo: rodilla en tierra, aturdido, vencido, cambio de fase, lanzar, golpe corto, saludar, hablar, sentarse y frenar |
 | `cuervo.js` y `cuervo_mueve.js` | Un pájaro entero, con las alas abiertas y plegadas, y cómo anda a saltitos, vuela, planea y se posa. Con `plain`, más sencillo, para dibujar muchos. Las patas se doblan solas: se dice dónde está el pie. Lo usan [la forma de cuervo](FORMAS.md) y, cuando se haga, la Bandada |
 | `plumage`, en `pintar.py` | Plumas pequeñas que se pisan. Para lo que va a un píxel por unidad, donde `scales` se queda liso |
+| `garfio.js` y `garfios_mueve.js` | Brazos de placas que salen de una espalda y acaban en garra, y cómo se mueven: cada uno a su ritmo y, cuando hace falta, con la punta justo donde se diga (`to`), aunque el cuerpo se mueva. Ninguna garra se mete en el suelo. Los estrena Rampage; valen para tentáculos con hueso, colas de escorpión y patas de araña |
+| `stance` y `handsUp`, en `jefe.js` | De pie con las piernas abiertas y cada pie plano en su sitio, y brazos tan largos que rozan el suelo sin meterse en él |
+| `gash` y `worn`, en `pintar.py` | Carne a trozos con grietas, unas apagadas y otras encendidas, y hueso viejo, picado y manchado |
+| `Taller.few`, en `blockbench.js` | Momentos sueltos de varias animaciones en una sola imagen, para mirar posturas mientras se hacen |
 | `encima_de`, en `laminas.json` | Un gesto que solo mueve una parte del cuerpo, dibujado encima de otra animación: `"encima_de": "idle"` |
 
 **Se reutilizan el esqueleto y la base del movimiento. Nunca la silueta ni el golpe.** El Pegaso sale de `cuatro_patas.js` sin cambiarle nada: si se toca ese archivo, su `.json` tiene que
