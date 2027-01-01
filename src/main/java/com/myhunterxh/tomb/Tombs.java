@@ -17,6 +17,7 @@ import com.myhunterxh.story.StoryChoices;
 import com.myhunterxh.story.StoryDialogue;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -67,7 +68,7 @@ public final class Tombs {
 
     private Tombs() {}
 
-    public static Component tr(String key, Object... args) { return Component.translatable("tomb.myhunterxh." + key, args); }
+    public static MutableComponent tr(String key, Object... args) { return Component.translatable("tomb.myhunterxh." + key, args); }
 
     public static TombState of(INenCapability cap) { return cap.profession().tomb(); }
     static TombState of(ServerPlayer p) { return of(NenCapabilityProvider.get(p)); }

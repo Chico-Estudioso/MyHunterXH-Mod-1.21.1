@@ -173,7 +173,7 @@ public final class SiempreLlegaAntes implements Script {
     /** Uno de los de la cesta. */
     public static ItemStack bun() {
         ItemStack bun = new ItemStack(Items.BREAD);
-        bun.set(DataComponents.CUSTOM_NAME, Tombs.tr("bun").copy().withStyle(st -> st.withItalic(false)));
+        bun.set(DataComponents.CUSTOM_NAME, Tombs.tr("bun").withStyle(st -> st.withItalic(false)));
         return bun;
     }
 }
