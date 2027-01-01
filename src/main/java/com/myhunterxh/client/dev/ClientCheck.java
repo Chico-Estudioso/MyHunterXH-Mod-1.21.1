@@ -222,6 +222,8 @@ import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.mentor.lesson.Lesson;
 import com.myhunterxh.mentor.lesson.Lessons;
+import com.myhunterxh.mentor.meet.MeetState;
+import com.myhunterxh.mentor.meet.Meetings;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.NenType;
@@ -552,6 +554,7 @@ public final class ClientCheck {
         }
         if (does("tramas")) {
             PlotCheck.plan(mc);
+            MeetCheck.plan(mc);
             DossierCheck.plan(mc);
             PalaceCheck.plan(mc);
         }
@@ -2659,7 +2662,7 @@ public final class ClientCheck {
 
     private static HunterPhoneScreen phone() {
         return new HunterPhoneScreen("gon,netero", "", "gon,killua,hisoka",
-                "FF6FCF6FEl Examen del Cazador\nLlama a Killua Zoldyck para que venga. Pasa su prueba y te enseñará tu primer Hatsu.", true);
+                "FF6FCF6FEl Examen del Cazador\nVe a ver a Killua Zoldyck: te enseñará tu primer Hatsu. Tienes la brújula puesta.", true);
     }
 
     /** Los instructores: sin prueba, con ella, enseñando, cerrados, y en la agenda conocidos y por conocer. */
@@ -4091,6 +4094,33 @@ public final class ClientCheck {
         }));
         then(6, () -> { });
         screen(mc, "examinador-listo", ExamBriefScreen::new);
+        // Recién aprobado: la llamada de Gon, a quién ir a ver y lo que le ha pedido.
+        then(1, () -> server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            Compass.forget(p);
+            cap.setExamCompleted(true);
+            cap.setNenUnlocked(true);
+            cap.setNenType(NenType.EMITTER);
+            NenCapabilityProvider.sync(p);
+        }));
+        then(30, ClientSpeech::clear);
+        then(6, () -> photo(mc, "misiones-panel-llamada"));
+        screen(mc, "misiones-llamada", () -> phone().tab(3));
+        then(1, () -> server(p -> Meetings.hear(p, NenCapabilityProvider.get(p), Teacher.LEORIO, Teacher.GON.id)));
+        then(1, () -> server(p -> Meetings.go(p, Teacher.LEORIO)));
+        then(30, ClientSpeech::clear);
+        then(6, () -> { mc.gui.getChat().clearMessages(false); photo(mc, "misiones-panel-ir"); });
+        then(1, () -> server(p -> {
+            MeetState s = NenCapabilityProvider.get(p).meet();
+            s.step(MeetState.Step.ASKED);
+            s.aim("ask", 4);
+            s.setHave(2);
+            NenCapabilityProvider.sync(p);
+        }));
+        then(12, () -> photo(mc, "misiones-panel-pedido"));
+        screen(mc, "misiones-pedido", () -> phone().tab(3));
+        screen(mc, "mentor-conocer", () -> new TrainingScreen(Teacher.LEORIO.entity().create(mc.level)));
+        then(1, () -> server(p -> NenCapabilityProvider.get(p).meet().clear()));
         // Con su primer Hatsu recién aprendido: las teclas con las que sale.
         then(1, () -> server(p -> {
             INenCapability cap = NenCapabilityProvider.get(p);
@@ -4146,11 +4176,13 @@ public final class ClientCheck {
             cap.setAttributePointsEarned(6);
             cap.setArenaFloor(12);
             Bonds.meet(p, cap, Teacher.LEORIO);
+            Meetings.hear(p, cap, Teacher.BISCUIT, Teacher.GON.id); // le han hablado de alguien, y debe dinero
+            cap.meet().owe(Bonds.price());
             NenCapabilityProvider.sync(p);
         }));
         then(30, ClientSpeech::clear);
         screen(mc, "misiones-todo", () -> phone().tab(3));
-        for (MissionLog.Kind kind : List.of(MissionLog.Kind.TECHNIQUE, MissionLog.Kind.STAR, MissionLog.Kind.LESSONS, MissionLog.Kind.HUNT, MissionLog.Kind.FOUND, MissionLog.Kind.PAST)) {
+        for (MissionLog.Kind kind : List.of(MissionLog.Kind.TECHNIQUE, MissionLog.Kind.MEET, MissionLog.Kind.DEBT, MissionLog.Kind.STAR, MissionLog.Kind.LESSONS, MissionLog.Kind.HUNT, MissionLog.Kind.FOUND, MissionLog.Kind.PAST)) {
             screen(mc, "misiones-" + kind.id(), () -> phone().missions(kind));
         }
         then(1, () -> { cfg.missionPanelOn.set(false); server(p -> PhoneLogic.handle(p, "follow:star")); });
