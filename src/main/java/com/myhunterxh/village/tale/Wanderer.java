@@ -16,7 +16,7 @@ public final class Wanderer {
 
     private Wanderer() {}
 
-    static Member figure(UUID owner) {
+    public static Member figure(UUID owner) {
         Member m = new Member(new UUID(owner.getMostSignificantBits() ^ SEED, owner.getLeastSignificantBits() ^ SEED), NAME, SEED);
         Arrays.fill(m.attributes, STRONG);
         m.stars = STARS;

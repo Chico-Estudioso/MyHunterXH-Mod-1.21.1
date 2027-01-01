@@ -80,6 +80,7 @@ import com.myhunterxh.company.Dispatch;
 import com.myhunterxh.company.Escort;
 import com.myhunterxh.company.Member;
 import com.myhunterxh.company.Mission;
+import com.myhunterxh.company.Recruiting;
 import com.myhunterxh.client.fusion.ClientFusion;
 import com.myhunterxh.client.fusion.FusionScreenFx;
 import com.myhunterxh.client.screen.ForgeScreen;
@@ -286,6 +287,7 @@ import com.myhunterxh.shu.ShuCategory;
 import com.myhunterxh.story.underworld.UnderworldChapter;
 import com.myhunterxh.story.underworld.UnderworldStory;
 import com.myhunterxh.village.tale.Beat;
+import com.myhunterxh.village.tale.Wanderer;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -2562,6 +2564,21 @@ public final class ClientCheck {
             if (mc.screen instanceof ClanScreen) photo(mc, "gui-clan-contigo");
             else error("Nadie del clan ha venido: " + mc.screen);
         });
+        // Bilina, cuando sale de la aldea y se queda en el clan: con la cara que ya tenía.
+        then(1, () -> {
+            mc.setScreen(null);
+            server(p -> {
+                Clan clan = Clans.of(p.server).owned(p);
+                if (clan == null) return;
+                Member she = Wanderer.figure(p.getUUID());
+                Recruiting.welcome(clan, she);
+                Clans.open(p, "member:" + she.id);
+            });
+        });
+        then(30, () -> {
+            if (mc.screen instanceof ClanScreen) photo(mc, "gui-clan-bilina");
+            else error("El clan no se abre con Bilina: " + mc.screen);
+        });
         then(1, () -> mc.setScreen(null));
         // Colocar un edificio: se ve entero antes de pagarlo.
         then(1, () -> server(p -> {
@@ -3474,7 +3491,7 @@ public final class ClientCheck {
     /** «¿De dónde vengo?»: la visión en cuatro momentos, la marca a medio salir y entera, la hoja con lo escrito y con lo que no, y lo que sale en Misiones. */
     private static void origin(Minecraft mc) {
         String home = Hollow.HUMANA.id();
-        float[] moments = {1.4F, 3, 6.6F, 9.5F}; // despertar, la plaza, quien se vuelve y la voz
+        float[] moments = {1.4F, 3, 6.6F, 10.5F}; // despertar, la plaza, quien se vuelve y la voz
         for (int i = 0; i < moments.length; i++) {
             float at = moments[i];
             screen(mc, "origen-vision-" + i, () -> new TaleVisionScreen(home, at));
@@ -3495,6 +3512,7 @@ public final class ClientCheck {
                 all.put(home, mine);
                 cap.village().load(all);
                 NenCapabilityProvider.sync(p);
+                Races.share(p); // por dónde va con los suyos viaja con la raza
             }));
             then(12, () -> { if (!NenCapabilityProvider.get(mc.player).village().tale(Hollow.HUMANA).is(b)) error("El cliente no se entera de que la misión va por " + b); });
             screen(mc, "origen-mision-" + b.id(), () -> phone().missions(b == Beat.CHIEF ? MissionLog.Kind.PEOPLE : MissionLog.Kind.ORIGIN));

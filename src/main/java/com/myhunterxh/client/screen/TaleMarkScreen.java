@@ -3,11 +3,13 @@ package com.myhunterxh.client.screen;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.village.tale.Tales;
+import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.FormattedCharSequence;
 
 /** Tu reflejo en el agua, mirado con el Gyo: en el pecho, la marca que alguien escondió. */
 public class TaleMarkScreen extends NenScreen {
@@ -50,7 +52,7 @@ public class TaleMarkScreen extends NenScreen {
 
         g.pose().pushPose();
         g.pose().translate(0, 0, 400); // por delante de la figura
-        g.fill(cx - BOX, top, cx + BOX, bottom, 0x6612435E); // se le ve a través del agua
+        g.fill(0, 0, this.width, this.height, 0x6612435E); // se le ve a través del agua, que llega a toda la pantalla
         ripples(g, t, cx, top, bottom);
         if (lit > 0) {
             int y = top + (bottom - top) * 52 / 100, size = 50 + (int) (Math.sin(t * 2.2) * 2);
@@ -58,10 +60,14 @@ public class TaleMarkScreen extends NenScreen {
             NenUI.image(g, MyHunterXH.id("textures/gui/mark/" + home + ".png"), cx - size / 2, y - size / 2, size, size, 0, 0, SIZE, SIZE, SIZE, SIZE, NenUI.withAlpha(0xFFE9DCFF, (int) (255 * lit)));
         }
         if (t >= TELLS) {
-            Component text = Tales.tr(home + ".mark.seen");
+            // En el chat es una acotación, casi negra; aquí, sobre negro, no se leería.
+            Component text = Component.literal(Tales.tr(home + ".mark.seen").getString().replaceAll("§.", "")).withStyle(ChatFormatting.ITALIC);
             int y = this.height - 46;
-            g.fill(0, y - 8, this.width, this.height, 0xA0000000);
-            lines(g, text, cx - 190, y, 380, 2, 0xFFD8D2E8);
+            g.fill(0, y - 8, this.width, this.height, 0xD8000000);
+            for (FormattedCharSequence line : this.font.split(text, 380)) {
+                g.drawCenteredString(this.font, line, cx, y, 0xFFD8D2E8);
+                y += 10;
+            }
             g.drawCenteredString(this.font, Tales.tr("screen.skip"), cx, this.height - 14, OFF);
         }
         g.pose().popPose();

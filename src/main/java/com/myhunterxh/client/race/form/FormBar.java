@@ -25,6 +25,8 @@ public final class FormBar implements LayeredDraw.Layer {
 
     /** Lo que mide la barra de transformarse, y ticks que se enseña el nombre al cambiar. */
     private static final int TURN_W = 120, NAME_TICKS = 120;
+    /** Lo que cabe entre la esfera del aura y el reloj de la derecha. */
+    private static final int HINT_W = 220;
 
     public static ResourceLocation icon(String id) { return MyHunterXH.id("textures/gui/form/" + id + ".png"); }
 
@@ -66,10 +68,25 @@ public final class FormBar implements LayeredDraw.Layer {
         if (clock < NAME_TICKS) {
             int alpha = Math.min(255, (NAME_TICKS - clock) * 12);
             if (alpha <= 8) return;
-            g.drawCenteredString(font, form.label(), g.guiWidth() / 2, g.guiHeight() - 78, NenUI.withAlpha(form.race.color, alpha));
-            g.drawCenteredString(font, Component.translatable("form.myhunterxh." + form.id + ".hint", NenKeyMappings.NEN_BEAST.getTranslatedKeyMessage()), g.guiWidth() / 2, g.guiHeight() - 66,
-                    NenUI.withAlpha(0xD8D4E4, alpha));
+            List<String> hint = hint(font, form);
+            int y = g.guiHeight() - 66 - 10 * (hint.size() - 1);
+            g.drawCenteredString(font, form.label(), g.guiWidth() / 2, y - 12, NenUI.withAlpha(form.race.color, alpha));
+            for (String line : hint) {
+                g.drawCenteredString(font, line, g.guiWidth() / 2, y, NenUI.withAlpha(0xD8D4E4, alpha));
+                y += 10;
+            }
         }
+    }
+
+    /** Lo que se puede hacer, en las líneas que hagan falta y sin partir ninguna cosa por la mitad. */
+    private static List<String> hint(Font font, Form form) {
+        List<String> out = new ArrayList<>();
+        for (String part : Component.translatable("form.myhunterxh." + form.id + ".hint", NenKeyMappings.NEN_BEAST.getTranslatedKeyMessage()).getString().split(" · ")) {
+            String longer = out.isEmpty() ? part : out.getLast() + " · " + part;
+            if (!out.isEmpty() && font.width(longer) <= HINT_W) out.set(out.size() - 1, longer);
+            else out.add(part);
+        }
+        return out;
     }
 
     /** Lo que se cuenta de una forma al pasar por encima: qué hace, su pega y, si es de pelear, sus cuatro casillas. */

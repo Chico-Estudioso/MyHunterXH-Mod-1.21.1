@@ -4,6 +4,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.dimension.continent.Hollow;
 import com.myhunterxh.entity.AbstractNenNpc.Posture;
 import com.myhunterxh.entity.CastEntity;
+import com.myhunterxh.entity.ai.PostGoal;
 import com.myhunterxh.plot.Stage;
 import com.myhunterxh.village.tale.Elder;
 import com.myhunterxh.worldgen.site.Site;
@@ -17,8 +18,10 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.Arrays;
 import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import javax.annotation.Nullable;
 
 /** La gente de una aldea mientras hay alguien cerca. Nadie se guarda con el mundo: aparecen al llegar y se van cuando se van todos. */
@@ -26,10 +29,14 @@ final class Village implements CastEntity.Part {
 
     /** Lo que hay que alejarse de más para que se recoja, y no estar entrando y saliendo. */
     private static final int LEAVE = 30;
+    /** A qué paso andan, sobre lo que corren: despacio. */
+    private static final double PACE = 0.6;
 
     final Hollow home;
     private final List<SiteDrawing.Person> plan;
     private final CastEntity[] here;
+    /** A quién se ha mandado a otro sitio. Los demás, si van al suyo, no se marchan mientras se les habla. */
+    private final Set<Kin> sent = EnumSet.noneOf(Kin.class);
     private boolean open;
 
     Village(Hollow home) {
@@ -84,9 +91,11 @@ final class Village implements CastEntity.Part {
         who.plain();
         who.targetSelector.removeAllGoals(g -> true);
         who.restrictTo(at, kin.roams);
-        // Quien tiene un sitio no se mueve de él; los demás pasean sin alejarse.
-        if (kin.roams <= 1) who.goalSelector.removeAllGoals(g -> g instanceof RandomStrollGoal);
-        who.goalSelector.addGoal(4, new MoveTowardsRestrictionGoal(who, 0.6));
+        // Quien tiene un sitio va a él y no se mueve; los demás pasean sin alejarse.
+        if (kin.roams <= 1) {
+            who.goalSelector.removeAllGoals(g -> g instanceof RandomStrollGoal);
+            who.goalSelector.addGoal(4, new PostGoal(who, PACE, () -> kin == Kin.ELDER && !sent.contains(kin) && Elder.isTalking(level, home)));
+        } else who.goalSelector.addGoal(4, new MoveTowardsRestrictionGoal(who, PACE));
         return who;
     }
 
@@ -98,6 +107,7 @@ final class Village implements CastEntity.Part {
         if (who == null) return false;
         if (from != null) who.moveTo(from, who.getYRot(), 0);
         who.restrictTo(to, 1);
+        sent.add(kin);
         return true;
     }
 
@@ -111,6 +121,7 @@ final class Village implements CastEntity.Part {
 
     /** Cada uno, otra vez a lo suyo. */
     void settle() {
+        sent.clear();
         for (int i = 0; i < here.length; i++) {
             SiteDrawing.Person it = plan.get(i);
             Kin kin = Kin.byId(it.who());
@@ -122,6 +133,7 @@ final class Village implements CastEntity.Part {
 
     void close() {
         open = false;
+        sent.clear();
         for (int i = 0; i < here.length; i++) {
             if (here[i] != null && !here[i].isRemoved()) here[i].discard();
             here[i] = null;

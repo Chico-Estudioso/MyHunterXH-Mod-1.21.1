@@ -170,6 +170,12 @@ final class VillageCheck {
         }));
     }
 
+    /** A cuánto está de quien manda en la aldea. */
+    private static double gap(Hollow home) {
+        CastEntity she = Villages.one(home, Kin.ELDER);
+        return she == null ? Double.MAX_VALUE : she.distanceTo(who.get());
+    }
+
     private static BooleanSupplier quiet(String what, BooleanSupplier done) {
         return ExpeditionCheck.until(what, 1200, () -> {
             Speech.hurry(who.get());
@@ -179,9 +185,25 @@ final class VillageCheck {
 
     private static void talk(List<BooleanSupplier> steps, Hollow home) {
         steps.add(ExpeditionCheck.until("al entrar en " + home + " no le dan el alto", 60, () -> tale(home).is(Beat.TALK) && tale(home).isTold()));
-        answer(steps, "de dónde viene", -1);
+        // Quien manda sale de lejos, llega andando y entonces habla.
+        double[] far = new double[2];
+        int[] walk = new int[1];
+        steps.add(ExpeditionCheck.once(() -> far[0] = gap(home)));
+        steps.add(ExpeditionCheck.until("no le preguntan de dónde viene", 1200, () -> {
+            Speech.hurry(who.get());
+            int ticket = StoryChoices.openTicket(who.get());
+            if (ticket == 0) {
+                walk[0]++;
+                return false;
+            }
+            far[1] = gap(home);
+            StoryChoices.answer(who.get(), ticket, -1);
+            return true;
+        }));
         steps.add(ExpeditionCheck.once(() -> {
-            expect.accept(Villages.one(home, Kin.ELDER).distanceTo(who.get()) < 12, "Quien manda en " + home + " no se acerca a hablar");
+            MyHunterXH.LOGGER.info("ALDEA {}: quien manda sale a {} bloques y habla a {}, {} ticks después", home.id(), String.format("%.1f", far[0]), String.format("%.1f", far[1]), walk[0]);
+            expect.accept(far[0] > 15 && far[1] < Elder.NEAR + 1, "Quien manda en " + home + " no se acerca a hablar: sale a " + far[0] + " y habla a " + far[1]);
+            expect.accept(walk[0] > 100, "Quien manda en " + home + " no llega andando: tarda " + walk[0] + " ticks");
             expect.accept(!tale(home).has(Tale.Once.MET), "Cerrar sin contestar cuenta como respuesta");
             Elder.talk(who.get(), home);
         }));
@@ -229,6 +251,10 @@ final class VillageCheck {
         steps.add(ExpeditionCheck.once(() -> {
             expect.accept(tale(home).has(Tale.Once.FREED), "Decir que sí no la deja salir");
             MyHunterXH.LOGGER.info("ALDEA {}: la conversación entera, hablada", home.id());
+        }));
+        steps.add(ExpeditionCheck.until("quien manda en " + home + " no vuelve a su sitio", 1600, () -> {
+            CastEntity she = Villages.one(home, Kin.ELDER);
+            return she != null && home.from(she.getX(), she.getZ()) < Hollow.PLAZA && she.blockPosition().equals(she.getRestrictCenter());
         }));
     }
 
