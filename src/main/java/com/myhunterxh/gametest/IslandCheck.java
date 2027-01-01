@@ -147,6 +147,7 @@ public final class IslandCheck {
         FusionCheck.plan(STEPS, () -> player, IslandCheck::expect);
         ClashCheck.plan(STEPS, () -> player, IslandCheck::expect);
         ExpeditionCheck.plan(STEPS, () -> player, IslandCheck::expect, IslandCheck::place);
+        VillageCheck.plan(STEPS, () -> player, IslandCheck::expect, IslandCheck::place);
         EcoCheck.plan(STEPS, () -> player, IslandCheck::expect);
         STEPS.add(once(() -> checkLeave(server)));
         ColiseumCheck.plan(STEPS, server, p -> player = p, IslandCheck::expect);

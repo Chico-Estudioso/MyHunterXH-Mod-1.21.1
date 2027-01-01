@@ -1259,13 +1259,184 @@ def mina():
     return s
 
 
+# ── La aldea de los humanos. Se llaman por lo que hacen: el nombre de cada cual va en los textos ──
+
+FEATHER, WOOL = ramp('0c0c11 16161e 22222d 32323f 484859'), ramp('3a3f46 4a5059 5c636d 727a85 8b939e a6adb7')
+
+
+def feather(s, face, x, y, tall=3):
+    """Una pluma negra, con su brillo azulado."""
+    for i in range(tall): s.dot(face, x, y + i, FEATHER[4 if i == 0 else 2]); s.dot(face, x + 1, y + i, FEATHER[1 if i < tall - 1 else 3])
+
+
+def mark(s, face, x, y, pal):
+    """El ala que llevan todos cosida en alguna parte."""
+    for dx, dy in ((0, 1), (1, 0), (2, 0), (3, 0), (1, 1), (2, 1), (2, 2)): s.dot(face, x + dx, y + dy, pal)
+
+
+def village(name, skin, hair, eye, cloth, long=False, front=2, legs=None):
+    """Lo que llevan todos: lana, un fajín oscuro y botas altas."""
+    s = someone(name, skin, hair, eye, long, front)
+    s.wrap(BODY, cloth, low=1, high=4); s.wrap(ARM, cloth, 0, 9, 1, 4)
+    belt(s, 8, FEATHER, FEATHER[4])
+    s.wrap(LEG, legs or ramp('2d2a28 3c3835 4c4743 5d5751'), 0, 7, 0, 3); s.wrap(LEG, SHOE, 7, 12, 1, 3, 'd')
+    s.wrap(SKIRT, cloth, 0, 4, 1, 4, '')
+    return s
+
+
+def ala_guardia():
+    """Diecisiete años, las botas de otra persona y plumas negras en el pelo."""
+    hair = ramp('3b1a10 54271a 6f3826 8c4c34 a86548 c28262')
+    s = village('ala_guardia', TAN, hair, (92, 132, 84), ramp('32402e 41523b 53684b 687f5e 82987a'), True, 3)
+    for x, y in ((1, 5), (2, 5), (5, 5), (6, 5)): s.dot(HEAD['f'], x, y, TAN[2])           # pecas
+    feather(s, HAT['r'], 4, 1, 4); feather(s, HAT['r'], 6, 2, 3); feather(s, HAT['l'], 1, 1, 4)
+    for x in range(8): s.dot(HAT['f'], x, 1, SHOE[3]); s.dot(HAT['b'], x, 1, SHOE[2])      # la cinta
+    for face in 'rl':
+        for x in range(8): s.dot(HAT[face], x, 1, SHOE[3]) if face == 'l' and x not in (1, 2) else None
+    s.wrap(COAT, FEATHER, 0, 3, 1, 4, '')                                                 # la capa corta, de plumas
+    for face in SIDES:
+        for x in range(0, 8, 2): s.dot(COAT[face], x, 3, FEATHER[2]); s.dot(COAT[face], x, 4, FEATHER[1])
+    mark(s, BODY['f'], 4, 5, WHITE[3])
+    big = ramp('4a2f1c 63412a 7e563a 99704f b58b69')
+    s.wrap(LEG, big, 5, 12, 1, 4, 'd'); s.wrap(SKIRT, big, 5, 7, 2, 5, '')                 # las botas, que le sobran
+    for face in SIDES: s.dot(SKIRT[face], 1, 7, big[0])
+    return s
+
+
+def ala_mayor():
+    """Muy mayor, muy recta y de gris. Al cuello, el medallón."""
+    white = ramp('9a9ca6 b2b4bd c9cad1 dcdde2 eeeef1')
+    s = village('ala_mayor', PALE, white, (108, 124, 150), WOOL, True, 1)
+    wrinkles(s, PALE)
+    for x in (2, 5): s.dot(HEAD['f'], x, 3, white[1])
+    s.fill(HAT['t'], white, 2, 2, 6, 6, 1, 4); s.fill(HAT['b'], white, 2, 0, 6, 3, 1, 4)   # el moño
+    feather(s, HAT['b'], 5, 0, 4)
+    robe = ramp('23262c 30343c 3f444e 515763 666d7b 7f8694')
+    s.wrap(BODY, robe, low=1, high=4); s.wrap(ARM, robe, 0, 11, 1, 4); s.wrap(SLEEVE, robe, 6, 11, 2, 5, '')
+    s.wrap(LEG, robe, 0, 12, 0, 3); s.wrap(SKIRT, robe, 0, 12, 1, 4, '')
+    s.wrap(COAT, WOOL, 0, 3, 2, 5, '')                                                     # el chal
+    silver = ramp('8d94a6 b4bbcb dde2ec f7f9fd')
+    for i in range(3): s.dot(COAT['f'], i, 2 + i, silver[1]); s.dot(COAT['f'], 7 - i, 2 + i, silver[1])
+    for x in range(2, 6):
+        for y in range(4, 8):
+            if (x in (2, 5)) and (y in (4, 7)): continue
+            s.dot(COAT['f'], x, y, silver[3 if y < 6 else 2])                              # el medallón
+    for x, y in ((3, 5), (4, 5), (3, 6)): s.dot(COAT['f'], x, y, FEATHER[1])
+    for y in range(12): s.dot(SKIRT['f'], 3, y, robe[0])
+    return s
+
+
+def twin(name, turned):
+    """Los dos llevan la misma ropa, del revés uno del otro: media negra y media clara."""
+    hair = ramp('15120f 221d18 322b24 453c33 5b5046')
+    s = village(name, BROWN, hair, (120, 84, 40), WOOL, front=2)
+    dark, pale = ramp('1a1c22 262932 343843 464b58 5b6170'), ramp('8d8779 a59f90 bcb6a7 d1ccbe e3dfd4')
+    for face in SIDES:
+        x, y, w, h = BODY[face]
+        half = w // 2
+        left, right = (dark, pale) if (face in 'fb') == (turned == (face == 'f')) else (pale, dark)
+        s.fill(BODY[face], left, 0, 0, half, 12, 1, 4); s.fill(BODY[face], right, half, 0, 99, 12, 1, 4)
+    belt(s, 7, SHOE, BRASS[4])
+    near, far = ('right', 'left') if turned else ('left', 'right')
+    one_arm(s, near, 'arm', dark, 0, 9, 1, 4); one_arm(s, far, 'arm', pale, 0, 9, 1, 4)
+    for limb, pal in ((near, pale), (far, dark)): one_arm(s, limb, 'skirt', pal, 0, 5, 1, 4)
+    wrap = ramp('6a5f4d 85785f 9f9176 b9ab90')
+    s.wrap(ARM, wrap, 9, 11, 0, 3, '')                                                     # las muñecas vendadas
+    x = 1 if turned else 5
+    feather(s, HAT['f'], x, 0, 3)
+    mark(s, BODY['f'], 4 if turned else 0, 3, dark[0] if not turned else pale[4])
+    return s
+
+
+def ala_gemelo(): return twin('ala_gemelo', False)
+def ala_otro(): return twin('ala_otro', True)
+
+
+def ala_herrera():
+    """Los brazos al aire, como troncos, y un mandil de cuero quemado."""
+    hair = ramp('2a0f0c 411a14 5a281f 763a2d 93503f')
+    s = village('ala_herrera', DEEP, hair, (196, 120, 50), ramp('5a2c1e 723a28 8b4b35 a45f46 ba775c'), front=1)
+    s.wrap(ARM, DEEP, 0, 12, 1, 4, 'd'); s.wrap(ARM, ramp('5a2c1e 723a28 8b4b35'), 0, 2, 1, 3)
+    for y in (4, 7): s.dot(ARM['f'], 1, y, DEEP[1]); s.dot(ARM['r'], 2, y + 1, DEEP[1])     # quemaduras
+    for face in SIDES: s.fill(SLEEVE[face], SHOE, 0, 8, 99, 11, 1, 4)                       # las muñequeras
+    for x in range(0, 4, 2): s.dot(SLEEVE['f'], x, 9, IRON[4])
+    hide = ramp('2c1f16 3d2c20 523d2e 6a523f 83694f')
+    s.fill(COAT['f'], hide, 1, 2, 7, 12, 1, 4); s.fill(SKIRT['f'], hide, 0, 0, 4, 8, 1, 4)
+    for x in (1, 6): s.fill(COAT['f'], hide, x, 0, x + 1, 2, 3, 4)
+    for x, y in ((2, 9), (5, 6), (4, 10), (3, 4)): s.dot(COAT['f'], x, y, SOOT[1])
+    mark(s, COAT['f'], 2, 5, IRON[3])
+    for face in SIDES: s.fill(HAT[face], SHOE, 0, 1, 99, 2, 2, 4)
+    for x in (1, 2, 5, 6): s.dot(HAT['f'], x, 1, IRON[4]); s.dot(HAT['f'], x, 2, SOOT[1])  # las gafas de fragua, subidas
+    s.fill(HAT['b'], hair, 3, 4, 5, 8, 1, 4)
+    return s
+
+
+def ala_huesped():
+    """Pelo blanco, la ropa buena muy usada y ojos de no haber dormido. Por los hombros le asoman plumas que no lleva cosidas."""
+    white = ramp('a9abb4 bfc0c8 d3d4da e5e5ea f5f5f7')
+    s = village('ala_huesped', PALE, white, (70, 72, 84), ramp('1b1b23 272731 353541 464654 5a5a6a'), True, 3)
+    for x in (1, 2, 5, 6): s.dot(HEAD['f'], x, 5, (134, 96, 104))                          # las ojeras
+    wrinkles(s, PALE)
+    for x in (1, 2, 5, 6): s.dot(HEAD['f'], x, 5, (134, 96, 104))
+    for x in range(2, 6): s.dot(HEAD['f'], x, 7, white[2])
+    s.wrap(COAT, FEATHER, 0, 4, 0, 4, ''); s.wrap(SLEEVE, FEATHER, 0, 5, 0, 4, '')
+    for face in SIDES:
+        for x in range(0, 8, 2): s.dot(COAT[face], x, 4, FEATHER[3]); s.dot(COAT[face], x, 5, FEATHER[1])
+        for x in range(1, 4, 2): s.dot(SLEEVE[face], x, 5, FEATHER[3]); s.dot(SLEEVE[face], x, 6, FEATHER[0])
+    for x in range(3, 5):
+        for y in range(5): s.im.putpixel((COAT['f'][0] + x, COAT['f'][1] + y), (0, 0, 0, 0)); s.dot(BODY['f'], x, y, WHITE[2 + (x + y) % 2])
+    for face in 'rl':
+        for x in range(1, 4): s.dot(ARM[face], x, 11, FEATHER[1])                          # los dedos, ya negros
+    s.wrap(ARM, FEATHER, 10, 12, 0, 2, 'd')
+    s.wrap(SKIRT, FEATHER, 0, 9, 0, 3, '')
+    return s
+
+
+def ala_vecina():
+    """Pañuelo de lana, delantal y una pluma prendida."""
+    hair = ramp('4a3520 614729 7b5c37 967348 b18d5f')
+    s = village('ala_vecina', PALE, hair, (84, 110, 90), ramp('4a2b33 613a43 7a4c56 94616b ad7a83'), True, 2)
+    s.wrap(HAT, WOOL, 0, 2, 2, 5, 't'); s.fill(HAT['b'], WOOL, 1, 2, 7, 6, 1, 4)
+    s.fill(BODY['f'], WHITE, 1, 5, 7, 12, 1, 4); s.fill(SKIRT['f'], WHITE, 0, 0, 4, 7, 1, 3)
+    s.wrap(SKIRT, ramp('4a2b33 613a43 7a4c56 94616b'), 0, 10, 1, 4, ''); s.fill(SKIRT['f'], WHITE, 0, 0, 4, 7, 1, 3)
+    feather(s, BODY['f'], 5, 1, 3)
+    return s
+
+
+def ala_vecino():
+    """Chaleco de borrego, barba y las mangas subidas."""
+    hair = ramp('2a2320 3b322d 4f443e 665952 80726a')
+    s = village('ala_vecino', TAN, hair, (72, 60, 48), ramp('5b6066 72787f 8a9098 a3a9b0 bcc1c7'), front=2)
+    for x in range(1, 7): s.dot(HEAD['f'], x, 7, hair[1 + x % 2])
+    for x in (1, 2, 5, 6): s.dot(HEAD['f'], x, 6, hair[2])
+    fleece = ramp('8f8571 a79d88 beb5a1 d3ccba e6e1d3')
+    s.wrap(COAT, fleece, 0, 8, 1, 5, '')
+    for y in range(8):
+        for x in (3, 4): s.im.putpixel((COAT['f'][0] + x, COAT['f'][1] + y), (0, 0, 0, 0))
+    s.wrap(ARM, TAN, 5, 12, 2, 4, 'd'); s.wrap(ARM, fleece, 4, 5, 2, 4, '')
+    mark(s, COAT['b'], 2, 2, FEATHER[2])
+    return s
+
+
+def ala_crio():
+    """Un jersey que le llega a las rodillas y una pluma demasiado grande en el pelo."""
+    hair = ramp('1c1512 2b211c 3c2f28 503f36 665246')
+    s = village('ala_crio', BROWN, hair, (60, 44, 32), ramp('7a5a1c 967227 b18b36 caa54e dfbe6d'), front=3)
+    for y in (3, 6): 
+        for face in SIDES: s.fill(BODY[face], WHITE, 0, y, 99, y + 1, 2, 4)
+    s.wrap(SKIRT, ramp('7a5a1c 967227 b18b36 caa54e'), 0, 7, 1, 4, '')
+    feather(s, HAT['l'], 3, 0, 5); feather(s, HAT['f'], 6, 0, 2)
+    return s
+
+
 CAST = [vesna, elio, bruna, teo, aldana, mensajero, tinta, impresor,
         pell, oscos, haze, bruno, blas, benito, roen, merk, testigo, maton,
         abel, nadir, ruth, kasimir, lia, odile, dalia, osvaldo, abel_joven, vesna_joven, hugo_joven, ines, segunda,
         hugo, nora, elvira, nico, lila, fermin, clara, julio, baltasar,
         tino, magda, ovidio, remedios, guardia, capo, funcionario, ladron, dueno, dalia_cara, perseguidor,
         osvaldo_hoy, osvaldo_gafas, temprano, simon,
-        genaro, tomasa, rita, celia, bartolo, pura, eusebio, lazaro, mina]
+        genaro, tomasa, rita, celia, bartolo, pura, eusebio, lazaro, mina,
+        ala_guardia, ala_mayor, ala_gemelo, ala_otro, ala_herrera, ala_huesped, ala_vecina, ala_vecino, ala_crio]
 
 if __name__ == '__main__':
     os.makedirs(TEXTURES, exist_ok=True)

@@ -123,6 +123,10 @@ Te da una **pluma negra**. Es lo que señala la entrada.
 
 Una hoya entre peñas, a cielo abierto, con las casas de piedra y pizarra agarradas a las paredes. Nidos en todas partes. En el centro, **la piedra**: un redondel gastado de tanto pelear encima.
 
+![La aldea de los humanos desde fuera, desde la casa del Huésped, al entrar por el callejón y desde un tejado](img/aldea-humana.jpg)
+
+*Dibujo del plano, hecho fuera del juego. Arriba, la hoya entera y vista desde la casa del Huésped; abajo, lo primero que ves al entrar y la plaza.*
+
 ### La puerta
 
 > **Pía:** ¡Alto! ¿Quién va? *(en voz baja)* Tú no me conoces de nada.

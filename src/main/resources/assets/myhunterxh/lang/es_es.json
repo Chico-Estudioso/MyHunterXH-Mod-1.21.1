@@ -3350,6 +3350,7 @@
   "biome.myhunterxh.fraguas": "Las Fraguas",
   "biome.myhunterxh.mar_colgante": "Mar Colgante",
   "biome.myhunterxh.tierra_viva": "Tierra Viva",
+  "biome.myhunterxh.hoya_humana": "La Hoya",
   "nen.myhunterxh.technique.gyo": "Gyo",
   "expedition.myhunterxh.gates_closed": "Las Puertas no se mueven. El Primero todavía no te ha dado permiso.",
   "expedition.myhunterxh.district_locked": "%s sigue cerrado. Libera antes %s.",
@@ -7209,5 +7210,16 @@
   "mission.myhunterxh.open.clinic": "Ver la consulta",
   "cmd.myhunterxh.consult": "Hay una carpa ahí delante",
   "cmd.myhunterxh.consult.none": "Aquí no se puede poner una consulta: «%s»",
-  "role.myhunterxh.medic.earns": "La consulta de cada día, encargos de llevar algo y curar a la gente de tu grupo."
+  "role.myhunterxh.medic.earns": "La consulta de cada día, encargos de llevar algo y curar a la gente de tu grupo.",
+  "village.myhunterxh.near": "Aquí hay algo escondido. Lo notas.",
+  "village.myhunterxh.humana": "La aldea",
+  "plot.myhunterxh.cast.ala_guardia": "Guardia de la puerta",
+  "plot.myhunterxh.cast.ala_mayor": "La más mayor",
+  "plot.myhunterxh.cast.ala_gemelo": "Gemelo",
+  "plot.myhunterxh.cast.ala_otro": "El otro gemelo",
+  "plot.myhunterxh.cast.ala_herrera": "Herrera",
+  "plot.myhunterxh.cast.ala_huesped": "Huésped",
+  "plot.myhunterxh.cast.ala_vecina": "Vecina",
+  "plot.myhunterxh.cast.ala_vecino": "Vecino",
+  "plot.myhunterxh.cast.ala_crio": "Crío"
 }

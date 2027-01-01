@@ -86,6 +86,11 @@ public final class NenCommand {
                                 .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
                                         com.myhunterxh.dimension.continent.ContinentSite.all().stream().map(s -> s.id), b))
                                 .executes(ctx -> continent(ctx.getSource(), StringArgumentType.getString(ctx, "lugar")))))
+                // /hxh aldea [umbral]  → a la aldea de tu raza (o a la humana, si la tuya aún no está), o a catorce pasos de su entrada
+                .then(Commands.literal("aldea")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> village(ctx.getSource(), true))
+                        .then(Commands.literal("umbral").executes(ctx -> village(ctx.getSource(), false))))
                 // /hxh expedicion <distrito> [guarida|puerta|fin]  → con todo lo anterior hecho. «guarida», ya con los sellos o los recuerdos;
                 // «puerta», delante de una de la Segunda Muralla; «fin», con la Calamidad del distrito ya aguantada
                 .then(Commands.literal("expedicion")
@@ -379,6 +384,16 @@ public final class NenCommand {
             return 0;
         }
         source.sendSuccess(() -> Component.literal(site.id + " · " + site.x + ", " + site.floor + ", " + site.z), true);
+        return 1;
+    }
+
+    /** Lleva a la aldea de su raza. Para probar. */
+    private static int village(CommandSourceStack source, boolean inside) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) return 0;
+        if (!NenCapabilityProvider.get(player).isNenUnlocked()) debug(source);
+        var home = com.myhunterxh.village.Villages.of(NenCapabilityProvider.get(player).race().race());
+        com.myhunterxh.village.Villages.visit(player, home == null ? com.myhunterxh.dimension.continent.Hollow.HUMANA : home, inside);
         return 1;
     }
 

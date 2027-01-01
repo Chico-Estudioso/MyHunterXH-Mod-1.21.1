@@ -47,11 +47,16 @@ public final class SiteWalk {
     public static Set<Long> reached(Site site, Map<Long, String> plan) { return reached(site.reach + 1, plan); }
 
     private static Set<Long> reached(int far, Map<Long, String> plan) {
+        List<int[]> edge = new ArrayList<>();
+        for (int i = -far; i <= far; i++) for (int[] c : new int[][] {{i, -far}, {i, far}, {-far, i}, {far, i}}) edge.add(new int[] {c[0], 1, c[1]});
+        return reached(far, plan, edge);
+    }
+
+    /** Saliendo de esos puntos. */
+    public static Set<Long> reached(int far, Map<Long, String> plan, List<int[]> from) {
         Set<Long> seen = new HashSet<>();
         ArrayDeque<int[]> next = new ArrayDeque<>();
-        for (int i = -far; i <= far; i++) for (int[] c : new int[][] {{i, -far}, {i, far}, {-far, i}, {far, i}}) {
-            if (seen.add(key(c[0], 1, c[1]))) next.add(new int[] {c[0], 1, c[1]});
-        }
+        for (int[] at : from) if (seen.add(key(at[0], at[1], at[2]))) next.add(at);
         while (!next.isEmpty()) {
             int[] at = next.poll();
             int x = at[0], y = at[1], z = at[2];
@@ -82,8 +87,12 @@ public final class SiteWalk {
 
     /** Lo mismo con cualquier otro plano que llegue hasta {@code reach}. */
     public static List<String> check(String id, int reach, boolean buried, int[] hall, Map<Long, String> plan, List<int[]> people) {
+        return check(id, buried ? null : reached(reach + 1, plan), hall, plan, people);
+    }
+
+    /** Lo mismo sabiendo ya hasta dónde se llega, o null si da igual. */
+    public static List<String> check(String id, Set<Long> reached, int[] hall, Map<Long, String> plan, List<int[]> people) {
         List<String> wrong = new ArrayList<>();
-        Set<Long> reached = buried ? null : reached(reach + 1, plan);
         for (int[] who : people) {
             String at = id + " " + who[0] + "," + who[1] + "," + who[2];
             if (!stands(plan, who[0], who[1], who[2])) wrong.add("Alguien no cabe o flota: " + at);

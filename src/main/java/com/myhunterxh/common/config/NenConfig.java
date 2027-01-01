@@ -202,7 +202,7 @@ public final class NenConfig {
     // Un mundo que se mueve
     public final ModConfigSpec.BooleanValue squadOn, groundOn;
     // --- La Caldera ---
-    public final ModConfigSpec.IntValue calderaSee, pressEach, pressDaily, pressCoal, pressExtra, pressSave;
+    public final ModConfigSpec.IntValue calderaSee, villageSee, pressEach, pressDaily, pressCoal, pressExtra, pressSave;
     public final ModConfigSpec.DoubleValue calderaDrain, calderaBurst;
     public final ModConfigSpec.IntValue calderaCoal;
     public final ModConfigSpec.IntValue groundSee, groundLeash, groundFriend, groundFoe, groundGrace, groundAnger, groundFame;
@@ -1057,6 +1057,10 @@ public final class NenConfig {
         groundGift = b.comment("Lo que te dan si eres de los suyos, en partes del botin de un destacamento").defineInRange("gift", 0.5, 0.0, 100.0);
         groundBeastLevel = b.comment("Bosque de bestias: nivel de las corrientes, en partes del tuyo").defineInRange("beast_level", 0.6, 0.0, 10.0);
         groundBeastPart = b.comment("Bosque de bestias: vida y golpe de las corrientes, en partes de los de una presa enorme").defineInRange("beast_part", 0.35, 0.01, 10.0);
+        b.pop();
+
+        b.comment("Las aldeas escondidas de cada raza").push("village");
+        villageSee = b.comment("Bloques desde la plaza a los que hay que acercarse para que aparezca su gente").defineInRange("appear_blocks", 80, 50, 200);
         b.pop();
 
         b.comment("La Caldera: el pueblo de la montana y su Prensa").push("caldera");

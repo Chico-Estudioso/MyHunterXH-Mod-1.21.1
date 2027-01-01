@@ -3350,6 +3350,7 @@
   "biome.myhunterxh.fraguas": "The Forges",
   "biome.myhunterxh.mar_colgante": "Hanging Sea",
   "biome.myhunterxh.tierra_viva": "Living Land",
+  "biome.myhunterxh.hoya_humana": "The Hollow",
   "nen.myhunterxh.technique.gyo": "Gyo",
   "expedition.myhunterxh.gates_closed": "The Gates do not move. The First has not given you leave yet.",
   "expedition.myhunterxh.district_locked": "%s is still closed. Free %s first.",
@@ -7209,5 +7210,16 @@
   "mission.myhunterxh.open.clinic": "See the surgery",
   "cmd.myhunterxh.consult": "There is a tent right ahead",
   "cmd.myhunterxh.consult.none": "A surgery cannot be placed here: \"%s\"",
-  "role.myhunterxh.medic.earns": "The daily surgery, delivery jobs and healing the people in your party."
+  "role.myhunterxh.medic.earns": "The daily surgery, delivery jobs and healing the people in your party.",
+  "village.myhunterxh.near": "Something is hidden here. You can feel it.",
+  "village.myhunterxh.humana": "The village",
+  "plot.myhunterxh.cast.ala_guardia": "Gatekeeper",
+  "plot.myhunterxh.cast.ala_mayor": "The eldest",
+  "plot.myhunterxh.cast.ala_gemelo": "Twin",
+  "plot.myhunterxh.cast.ala_otro": "The other twin",
+  "plot.myhunterxh.cast.ala_herrera": "Smith",
+  "plot.myhunterxh.cast.ala_huesped": "Host",
+  "plot.myhunterxh.cast.ala_vecina": "Villager",
+  "plot.myhunterxh.cast.ala_vecino": "Villager",
+  "plot.myhunterxh.cast.ala_crio": "Kid"
 }

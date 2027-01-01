@@ -48,7 +48,7 @@ public class SiteStructure extends Structure {
 
     private static DataResult<Site> read(String id) {
         Site site = Site.byId(id);
-        return site != null && !site.isPart() && !site.isTown() ? DataResult.success(site) : DataResult.error(() -> "No hay ningún edificio que se llame " + id);
+        return site != null && !site.isPart() && !site.isTown() && !site.isVillage() ? DataResult.success(site) : DataResult.error(() -> "No hay ningún edificio que se llame " + id);
     }
 
     @Override
