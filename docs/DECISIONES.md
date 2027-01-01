@@ -93,6 +93,18 @@ El guion entero de la aldea humana, con lo que dice cada uno, está en **[`GUION
 | **O7** | Los nombres: Cornejal, Pía, Casilda, los Pardo, Fausta y Leandro | En [`NOMBRES.md`](NOMBRES.md#6-las-aldeas-de-cada-raza) |
 | **O8** | En la visión, ¿habla la voz, o nadie? | Habla |
 
+## 9. La forma de tu raza
+
+Cómo se usan el cuervo, el murciélago, la orca, el lobo, Armazón y Rampage: **[`DISENO-FORMAS.md`](DISENO-FORMAS.md)**. Con esto decidido, Blockbench ya puede hacerlas. «Sí a todo» vale.
+
+| | Pregunta | Lo que haría |
+|---|---|---|
+| **FO1** | ¿La forma va en la barra, como un Hatsu más? | Sí. La **J** ya es de la bestia |
+| **FO2** | ¿El lobo y la orca llevan a alguien encima? | Sí, a uno |
+| **FO3** | ¿Una pega pequeña para cada una de viaje (lluvia, sol, tierra, puertas)? | Sí. Van con lo que ya es cada raza |
+| **FO4** | ¿Rampage dura más cuantos más vences, hasta 90 segundos? | Sí. Es lo que la hace distinta de Armazón |
+| **FO5** | ¿La forma se queda al renacer? | Sí |
+
 ## Cerradas hace poco
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**

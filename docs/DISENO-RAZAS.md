@@ -349,6 +349,8 @@ Pediste que solo se usara fuera de combate, y para un cuervo o un lobo está bie
 - **Rampage:** seis mollogones y media cara cubierta de hueso. Trepa, agarra y lanza. Cada enemigo que vence le da unos segundos más.
 - **Ninguna vale contra jefes, en el Coliseo ni en las guaridas**, que es donde se rompería todo.
 
+Cómo se usa cada una, con sus ataques y lo que hay que modelar: **[`DISENO-FORMAS.md`](DISENO-FORMAS.md)**.
+
 ## La tribu caníbal
 
 Me gusta mucho, porque cambia de verdad cómo juegas. Cuatro cosas para que no dé problemas:
@@ -384,5 +386,5 @@ nacimiento a nivel 20, y no se pierde al renacer · **R15** las piezas, justo de
 - **Elegir raza no cambia nada de pelear:** ni daño, ni velocidad de golpe, ni vida, ni armadura. Lo comprueba `RaceTests.noRaceHitsHarder`.
 - **Matar a un aldeano de Minecraft** ya hace que se hable mal de ti, seas de la raza que seas. Antes solo contaba la gente del mod.
 - **El olor** solo lo ve quien lo huele: es un rastro corto que sale hacia la presa, no la señala.
-- **Al carnet le falta una página:** «Tu gente», que llega con la aldea.
+- **La cuarta pestaña del carnet**, «Tu gente», enseña si has encontrado la aldea de tu raza y cómo llevas su torneo. De quien aún no has vencido no cuenta cómo se le gana.
 - **Para probar:** `/hxh raza <humana|vampiro|automata|agua|lobo|canibal>`, `/hxh raza piezas <nota>`, `/hxh raza hatsu`, que despierta el tuyo sin esperar al nivel 20, y `/hxh raza aldea`, que te enseña el de la aldea.
