@@ -60,6 +60,10 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
 
+### Para más adelante
+
+Apuntado, sin prisa y sin empezar: [las tres familias (Yevia, Blue y Grin) y los jefes de la mafia que vuelven](PROPUESTA-FAMILIAS.md). Las preguntas **JV1 a JV3** se contestan cuando toque.
+
 ## 6. Los instructores
 
 Contestadas casi todas el 2026-12-31. El repaso entero, con sus notas y sus fallos: **[`REVISION-INSTRUCTORES.md`](REVISION-INSTRUCTORES.md)**. Queda una, que es historia:

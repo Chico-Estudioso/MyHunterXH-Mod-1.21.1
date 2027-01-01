@@ -552,6 +552,15 @@ Fase 7 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Guion: [`GUION
 | OR7 | Las seis formas | ⛔ Espera a las [FO1 a FO5](DECISIONES.md#9-la-forma-de-tu-raza) | |
 | OR8 | Las otras cinco aldeas, cada una con su guion | ⬜ | |
 
+### Bloque 41 — Las familias y los jefes que vuelven
+
+Ideas del autor del 2027-01-01, **para más adelante**: [`PROPUESTA-FAMILIAS.md`](PROPUESTA-FAMILIAS.md). No se empieza hasta que lo diga.
+
+| | Qué | Estado | PR |
+|---|---|---|---|
+| JF1 | Yevia, Blue y Grin con algo en el Continente Oscuro, instructores y Hatsus nuevos | ⬜ | |
+| JF2 | La Vena, Polo el Carmesí, Arteria Carmesí y Corazón Escarlata vuelven a salir, muy raro, en campamentos y sitios con guardia | ⬜ Cuando estén sus cuatro modelos | |
+
 ### En paralelo
 
 | Código | Qué | Estado |
