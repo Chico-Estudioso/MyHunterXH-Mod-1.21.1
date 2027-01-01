@@ -224,6 +224,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 80. **«¿De dónde vengo?»** (`village/tale/`, `docs/GUION-ORIGEN.md`): cuándo toca cada parte lo dice solo `Tales.missing`; por dónde va cada cual, `Tale`; lo que se habla dentro de la aldea, `Elder`. **Lo que se dice es el guion, palabra por palabra**, en
     `tale.myhunterxh.<aldea>.*`. Otra aldea lleva su guion, confirmado antes, y sus textos con las mismas claves. **Nada puede dejarla parada**, y lo que se gana se guarda antes de hablar. La juega `TaleTests`, y la conversación, `VillageCheck`. Mirar la línea `ORIGEN` y las fotos `gui-origen-*` de la CI. Para
     probar: `/hxh origen <parte>`.
+81. **Lo que se vaya a hacer más de una vez se deja hecho**: un script o una plantilla en `art_templates/`, por medidas y no para un solo caso, y apuntado en su guía ([`RECETA.md`](docs/blockbench/RECETA.md), [`RECETA-HATSUS.md`](docs/blockbench/RECETA-HATSUS.md), [`RECETA-OBJETOS.md`](docs/blockbench/RECETA-OBJETOS.md) o
+    [`AMPLIAR-EL-MOD.md`](docs/AMPLIAR-EL-MOD.md)): qué es, cómo se llama y qué se le dice. Antes de escribir algo, se mira ahí si ya existe. Los fallos nuevos, en la lista de fallos de esa guía. Vale para el código y para Blockbench.
 
 ## Estado del proyecto (traspaso de sesión)
 
