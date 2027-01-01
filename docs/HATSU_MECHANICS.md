@@ -93,7 +93,7 @@ nivel 40, en Ten, a puño y sin entrenar. Deja una línea `HATSU` por técnica.
 | Cadena de Nen `nen_chain` | P | 20 | 6 s | 22 | 1,1 | ± | Frenaba, sin llegar a sujetar. Ahora clava de verdad 4 s |
 | Copiar Objeto `copy_object` | A | 29 | 20 s | — | — | ↻ | Duplicaba cualquier cosa. Ahora presta una copia de tu equipo que no se desgasta y se deshace en 3-6 min |
 | Deme-chan `deme_chan` | A | 43 | 6 s | 56 | 1,3 | ↻ | Quitaba vida también a tus aliados y mascotas, y gastaba 45 de aura por segundo. Ahora gasta 10, arrastra a los enemigos hacia ti y te saca el veneno |
-| Doble Falso `fake_double` | A | 24 | 15 s | — | — | ↻ | El doble era un muñeco de nieve y los enemigos volvían a por ti. Ahora van a por él |
+| Doble Falso `fake_double` | A | 25 | 9 s desde que se acaba | — | — | ↻ | Se quedaba quieto y se sabía cuál eras. Ahora hace lo mismo que tú, y te cambias por él ([cómo](DISENO-BLOQUE-GRANDE.md#4--los-clones)) |
 | Gallery Fake `gallery_fake` | A | 20 | 10 s | — | — | ↻ | Duplicaba bloques de diamante. Ahora copia material de obra, de 16 a 64 |
 | Barrera de Nen `nen_barrier` | A | 29 | 18 s | — | — | ↻ | El muro era de piedra de verdad y se quedaba para siempre. Ahora es más ancho y se deshace a los 8 s |
 | Escudo de Nen `nen_shield` | A | 81 | 15 s | — | — | ↻ | Hacía casi lo mismo que Galería del Diablo. Ahora para lo que venga de frente, aparta y cubre más que ninguna |
@@ -112,7 +112,7 @@ nivel 40, en Ten, a puño y sin entrenar. Deja una línea `HATSU` por técnica.
 | Lanzamiento Guiado `spiritual_message` | A | 25 | 6 s | 94 | 3,8 | ↻ | Daba igual la espada que llevaras: pegaba siempre lo mismo. Ahora cuenta la tuya, y el pico excava como si picaras tú |
 | Nube de Esporas `spore_cloud` | A | 34 | 9 s | 174 | 5,1 | ± | Cuesta menos y abarca más |
 | Deep Purple `deep_purple` | M | 69 | 45 s | 156 | 2,3 | ↻ | Eran golems de hierro, iguales a nivel 1 que a 100, y se acumulaban sin fin. Ahora crecen contigo, duran medio minuto y son siete como mucho |
-| Clon de Humo `smoke_clone` | M | 34 | 20 s | — | — | ↻ | El clon caía de un golpe y volvían a por ti. Ahora pelean con él mientras tú te vas |
+| Clon de Humo `smoke_clone` | M | 35 | 20 s desde que se acaba | — | — | ↻ | Era un solo clon que no hacía nada. Ahora son tres, hacen lo mismo que tú y pueden lanzar contigo ([cómo](DISENO-BLOQUE-GRANDE.md#4--los-clones)) |
 | Cárcel de Humo `smoky_jail` | M | 59 | 18 s | 206 | 3,5 | ↻ | Frenaba y poco más. Ahora encierra: ni se mueve ni usa Nen, y se asfixia |
 
 ## Especialista

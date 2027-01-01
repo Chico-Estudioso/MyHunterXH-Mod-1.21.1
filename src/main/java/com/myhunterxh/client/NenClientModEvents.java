@@ -39,6 +39,8 @@ public final class NenClientModEvents {
     public static void onRegisterGuiLayers(final RegisterGuiLayersEvent event) {
         // Las llamas de los bordes, por debajo de todo lo demás.
         event.registerBelowAll(MyHunterXH.id("aura_edges"), com.myhunterxh.client.aura.FirstPersonAura::edges);
+        // El jardín de Pairo se cruza con los ojos cerrados.
+        event.registerAbove(MyHunterXH.id("aura_edges"), MyHunterXH.id("eyes_shut"), new com.myhunterxh.client.hud.EyesShut());
         event.registerAbove(VanillaGuiLayers.FOOD_LEVEL,
                 MyHunterXH.id("nen_hud"), new NenHudRenderer());
         // El feedback (toasts y destellos) se dibuja por encima del HUD.
@@ -111,6 +113,18 @@ public final class NenClientModEvents {
         com.myhunterxh.common.registry.ModItems.HUNT_PARTS.values().forEach(i -> event.register(i.get(), letter));
         com.myhunterxh.common.registry.ModItems.HUNT_WEAPONS.values().forEach(i -> event.register(i.get(), letter));
         com.myhunterxh.common.registry.ModItems.HUNT_ARMOR.values().forEach(i -> event.register(i.get(), letter));
+        // El talismán pegado a un arma: su letra en la esquina, con un punto por golpe que le quede.
+        for (net.minecraft.world.item.Item item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            if (com.myhunterxh.client.letter.WeaponTag.mayWear(item)) event.register(item, com.myhunterxh.client.letter.WeaponTag::draw);
+        }
+    }
+
+    /** Cada talismán lleva el dibujo de su letra. */
+    @SubscribeEvent
+    public static void onClientSetup(final net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+        event.enqueueWork(() -> net.minecraft.client.renderer.item.ItemProperties.register(com.myhunterxh.common.registry.ModItems.LETTER_TALISMAN.get(),
+                MyHunterXH.id("letter"), (net.minecraft.client.renderer.item.ItemPropertyFunction) (stack, level, holder, seed) ->
+                        com.myhunterxh.letter.Ink.on(stack) instanceof com.myhunterxh.letter.Ink ink ? ink.glyph().ordinal() : 0));
     }
 
     @SubscribeEvent

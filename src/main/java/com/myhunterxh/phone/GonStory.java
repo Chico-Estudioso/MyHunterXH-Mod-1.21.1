@@ -4,6 +4,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Teacher;
+import com.myhunterxh.mentor.meet.Meetings;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -66,16 +67,16 @@ public final class GonStory {
         sp.sendSystemMessage(Component.translatable("phone.myhunterxh.new_contact", PhoneContacts.Contact.NETERO.label()));
     }
 
-    /** Le pasa el número del instructor principiante que más le conviene. Con el primero basta uno; el segundo es para entrenar más. */
+    /** Le habla de quien enseña a los de su tipo, y le manda con esa persona. El segundo, del tipo de al lado, es para más adelante: va cuando quiera. */
     private static void present(ServerPlayer sp, INenCapability cap, String key) {
-        Teacher known = FirstStep.teacher(cap);
-        Teacher t = key.equals("first") && known != null ? known : Bonds.next(cap, MentorRank.PRINCIPIANTE);
+        boolean first = key.equals("first");
+        Teacher known = FirstStep.teacher(cap), t = !first ? Bonds.next(cap, MentorRank.PRINCIPIANTE) : known != null ? known : Meetings.first(cap);
         if (t == null) return;
-        if (t == Teacher.GON) say(sp, "myself");
-        else say(sp, key, t.display(), Component.translatable(t.type().getTranslationKey()));
-        if (t.trial == Teacher.Trial.PAY && !Bonds.passed(cap, t)) say(sp, "charges", t.display(), String.format("%,d", Bonds.price()));
-        Bonds.meet(sp, cap, t);
-        NenCapabilityProvider.sync(sp);
+        if (t == Teacher.GON && first) say(sp, "myself", Meetings.where(cap, t));
+        else say(sp, key, t.display(), Component.translatable(t.type().getTranslationKey()), Meetings.where(cap, t));
+        if (t == Teacher.ILLUMI && !Bonds.passed(cap, t)) say(sp, "charges", t.display(), String.format("%,d", Bonds.price()));
+        Meetings.hear(sp, cap, t, Teacher.GON.id);
+        if (first) Meetings.go(sp, t);
     }
 
     /** Con Netero ya presentado, Gon sigue pendiente de ti: comenta por dónde vas y recuerda qué toca. */

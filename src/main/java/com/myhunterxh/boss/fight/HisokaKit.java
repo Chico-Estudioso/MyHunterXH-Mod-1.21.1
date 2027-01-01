@@ -10,7 +10,13 @@ import net.minecraft.world.phys.Vec3;
  */
 final class HisokaKit extends BossKit {
 
-    private CueArea real;
+    /** El puñetazo que te espera al final de la goma, el tirón de la escondida, la salida del amago que va por detrás, y cada golpe de «Sin prisa». */
+    private final Gesture load = gesture("wind_gum_punch", Pose.JAB.wind), punch = gesture("hit_gum_punch", Pose.JAB.hit), tug = gesture("hit_snap", ""),
+            turned = gesture("hit_feint_back", Pose.GATHER.hit), rake = gesture("hit_combo_1", Pose.JAB.hit), under = gesture("hit_combo_2", Pose.JAB.hit),
+            kick = gesture("hit_combo_3", Pose.JAB.hit), rush = gesture("hit_combo", "");
+
+    private CueArea real, front;
+    private boolean behind;
     private boolean caught;
     /** Tick en el que tira de la goma escondida, desde que la pone. */
     private int snap;
@@ -27,7 +33,7 @@ final class HisokaKit extends BossKit {
                 .active((b, t) -> {
                     if (t % 9 == 1 && t < 25) {
                         b.turn(35);
-                        b.boss.triggerAnim(Pose.THROW.hit);
+                        b.again(Pose.THROW); // las tres tandas son un solo gesto
                         for (int i = -1; i <= 1; i++) b.shoot(b.aim() + i * 9, 1.25, 0.8, "disc", 0.8F);
                         b.sound("item.trident.throw", 0.6F, 1.8F);
                     }
@@ -40,30 +46,32 @@ final class HisokaKit extends BossKit {
                     if (!caught) return false;
                     if (t == 7) {
                         b.turn(180);
-                        b.boss.triggerAnim(Pose.JAB.wind);
+                        b.act(load, 13, b.ticks(13));
                         b.blast(CueArea.circle(b.self(), 3.4), 13, 1.8, true, () -> b.push(1.1, 0.35));
                     }
-                    if (t == 7 + b.ticks(13)) b.boss.triggerAnim(Pose.JAB.hit);
+                    if (t == 7 + b.ticks(13)) b.act(punch);
                     return t < 9 + b.ticks(13);
                 });
-        move("feint", 24, 20, 160).range(0, 7).pose(Pose.GATHER).weight(12).cue(this::feint)
+        move("feint", 24, 20, 160).range(0, 7).pose(Pose.GATHER).weight(12).doom(66).cue(this::feint).blow(b -> behind ? turned : null)
                 .during(b -> {
                     // Sin En ni Gyo, el golpe de verdad solo se ve al final.
-                    if (!b.marks().contains(real) && left(b) <= 10) {
+                    if (!b.marks().contains(real) && left(b) <= (b.isLethal() ? 34 : 10)) {
                         b.marks().add(real);
-                        b.cue(real, left(b), BossBrain.DANGER, false);
+                        if (b.isLethal()) b.unmark(front);
+                        b.cue(real, left(b), b.isLethal() ? Doom.COLOR : BossBrain.DANGER, false);
                     }
                 })
                 .strike(b -> {
-                    b.wave(b.self(), 6.0F);
+                    b.wave(b.self(), (float) b.wide(6, 9));
                     if (real.contains(b.player().position()) && b.hit(1.6, true)) b.push(0.9, 0.3);
                 });
-        move("hidden_gum", 12, 26, 260).range(0, 15).pose(Pose.AIM).when(BossBrain::canVeil)
+        move("hidden_gum", 12, 26, 260).range(0, 15).pose(Pose.AIM).when(BossBrain::canVeil).beat(40, b -> snap)
                 .strike(b -> {
                     caught = false;
                     snap = b.prick();
                     b.veil(CueArea.circle(b.feet(), 2.4), snap, 0.4, false, () -> {
                         caught = true;
+                        b.act(tug);
                         b.shove(b.self().subtract(b.feet()).normalize(), Math.min(1.9, b.distance() * 0.21), 0.25);
                         b.sound("block.slime_block.place", 1.2F, 0.7F);
                     });
@@ -74,13 +82,13 @@ final class HisokaKit extends BossKit {
                     if (!caught) return false;
                     if (t == snap + 6) {
                         b.turn(180);
-                        b.boss.triggerAnim(Pose.JAB.wind);
+                        b.act(load, 13, b.ticks(13));
                         b.blast(CueArea.circle(b.self(), 3.4), 13, 1.5, true, () -> b.push(1.1, 0.35));
                     }
-                    if (t == snap + 6 + b.ticks(13)) b.boss.triggerAnim(Pose.JAB.hit);
+                    if (t == snap + 6 + b.ticks(13)) b.act(punch);
                     return t < snap + 8 + b.ticks(13);
                 });
-        move("combo", 8, 26, 130).range(0, 11).flurry().pose(Pose.CROUCH).active(this::combo);
+        move("combo", 8, 26, 130).range(0, 11).flurry().pose(Pose.CROUCH).beat(19, b -> b.ticks(12) + 1).active(this::combo);
     }
 
     /** Tapa sus heridas: desde la segunda fase, la barra se queda en lo último que se le vio con En o Gyo. */
@@ -97,10 +105,12 @@ final class HisokaKit extends BossKit {
     }
 
     private void feint(BossBrain b) {
-        int ticks = b.ticks(24);
+        int ticks = b.isLethal() ? b.windup() : b.ticks(24);
+        double far = b.wide(6.5, 9);
         feintEnd = b.age() + ticks;
-        CueArea front = CueArea.cone(b.self(), b.aim(), 6.5, 180), back = CueArea.cone(b.self(), b.aim() + 180, 6.5, 180);
-        boolean trick = b.random().nextInt(10) < 6;
+        front = CueArea.cone(b.self(), b.aim(), far, 180);
+        CueArea back = CueArea.cone(b.self(), b.aim() + 180, far, 180);
+        boolean trick = behind = b.random().nextInt(10) < 6;
         real = trick ? back : front;
         if (!trick) {
             b.mark(front);
@@ -108,7 +118,7 @@ final class HisokaKit extends BossKit {
             b.cue(front, ticks, BossBrain.FAKE, false);
             b.mark(back);
         } else {
-            b.cue(front, ticks, BossBrain.DANGER, false);
+            b.cue(front, ticks, b.isLethal() ? Doom.COLOR : BossBrain.DANGER, false);
         }
     }
 
@@ -137,6 +147,7 @@ final class HisokaKit extends BossKit {
             goal = b.free(b.feet().add(lead.length() > 2 ? lead.normalize().scale(2) : lead));
             boolean finisher = beat == last - 1;
             b.blast(CueArea.circle(goal, 2.5), finisher ? 19 : 12, finisher ? 1.6 : 1.0, false, null);
+            if (beat > 0) b.act(rush, 19, b.ticks(finisher ? 19 : 12)); // la primera embestida ya la ha empezado al soltar el ataque
             beat++;
         }
         int wait = b.ticks(beat == last ? 19 : 12);
@@ -145,7 +156,7 @@ final class HisokaKit extends BossKit {
             if (since > 0 && since <= wait) b.leap(start, goal, since, wait, 0.0);
             if (since == wait) {
                 b.turn(180);
-                b.boss.triggerAnim(Pose.JAB.hit);
+                b.act(beat == last ? kick : beat == 2 ? under : rake);
                 b.sparks(goal.add(0, 1, 0), 8, 0.4);
                 start = null;
             }

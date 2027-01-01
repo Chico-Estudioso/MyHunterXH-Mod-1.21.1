@@ -1,5 +1,6 @@
 package com.myhunterxh.gametest;
 
+import com.google.gson.JsonObject;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.dimension.continent.Hollow;
@@ -15,6 +16,7 @@ import com.myhunterxh.nen.system.Sparring;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.race.Races;
 import com.myhunterxh.race.form.Form;
+import com.myhunterxh.race.form.FormClip;
 import com.myhunterxh.race.form.FormKits;
 import com.myhunterxh.race.form.FormSkill;
 import com.myhunterxh.race.form.Forms;
@@ -46,6 +48,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.TreeSet;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
@@ -171,7 +174,7 @@ public final class FormTests {
         for (Form form : new Form[] {Form.ARMAZON, Form.RAMPAGE}) {
             Races.become(s.p, form.race, HunterClan.NONE);
             Forms.grant(s.p, form);
-            check(wrong, form.hasBody() || Forms.offered(s.cap) == null && "none".equals(Forms.refusal(s.p, form)), form.id + " se ofrece sin modelo");
+            check(wrong, Forms.offered(s.cap) == form, form.id + " no se le ofrece a quien la tiene");
         }
 
         // Al renacer se queda, con su espera. La que lleva puesta, no.
@@ -357,6 +360,36 @@ public final class FormTests {
         }
         for (String key : keys) if (!Language.getInstance().has(key)) missing.add(key);
         if (!missing.isEmpty()) helper.fail("Faltan: " + missing);
+        helper.succeed();
+    }
+
+    /** Su modelo está entero: las animaciones que pide quien lo dibuja, con lo que duran, y los huesos que mueve. En las de mirar, la cabeza la coloca siempre la animación. */
+    @GameTest(template = FLOOR, batch = "formas_reglas")
+    public static void everyFormHasItsBody(GameTestHelper helper) throws Exception {
+        List<String> wrong = new ArrayList<>();
+        for (Form form : Form.values()) {
+            for (String file : List.of("textures/entity/" + form.model + ".png", "textures/entity/" + form.model + "_glowmask.png")) {
+                check(wrong, FormTests.class.getResource("/assets/" + MyHunterXH.MOD_ID + "/" + file) != null, "falta " + file);
+            }
+            Set<String> bones = BodyTests.bones(form.model).keySet();
+            List<String> needs = new ArrayList<>(List.of("head"));
+            if (form == Form.ARMAZON) needs.addAll(List.of("right_fist", "right_hand", "right_guard", "right_jet", "core"));
+            if (form.carries()) needs.add("seat");
+            if (form == Form.LOBO) needs.add("neck");
+            for (String bone : needs) check(wrong, bones.contains(bone), form.id + " no tiene " + bone);
+            JsonObject clips = BodyTests.clips(form.model);
+            for (FormClip clip : FormClip.all(form)) {
+                JsonObject is = clips.getAsJsonObject(clip.name());
+                if (is == null) {
+                    wrong.add(form.id + " no tiene " + clip.name());
+                    continue;
+                }
+                double lasts = is.get("animation_length").getAsDouble();
+                check(wrong, Math.abs(lasts - clip.seconds()) < 0.011, form.id + " " + clip.name() + " dura " + lasts + " y no " + clip.seconds());
+                check(wrong, clip.loops() == (is.has("loop") && "true".equals(is.get("loop").getAsString())), form.id + " " + clip.name() + (clip.loops() ? " no va en bucle" : " va en bucle"));
+            }
+        }
+        if (!wrong.isEmpty()) helper.fail(String.join("; ", wrong));
         helper.succeed();
     }
 

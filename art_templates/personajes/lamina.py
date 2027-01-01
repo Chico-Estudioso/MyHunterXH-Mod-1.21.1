@@ -4,12 +4,17 @@
     python3 art_templates/personajes/lamina.py <lista.json> <salida.jpg> [columnas]
 
 El JSON es una lista de grupos: [["Título", [["archivo sin .png", "Nombre"], ...]], ...]. El archivo se busca dentro de textures/entity, así que
-los de las tramas van con su carpeta: "personaje/vesna". Vale para skins de 64×64 y de 128×128.
+los de las tramas van con su carpeta: "personaje/vesna". Las que aún esperan sitio, de art_templates/personajes/skins: "aldeas/ola_mayor". Vale para skins de
+64×64 y de 128×128.
 """
-import json, os, sys
+import json, os, re, sys
 from PIL import Image, ImageDraw, ImageFont
 
-PIELES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/main/resources/assets/myhunterxh/textures/entity')
+AQUI = os.path.dirname(os.path.abspath(__file__))
+PIELES = os.path.join(AQUI, '../../src/main/resources/assets/myhunterxh/textures/entity')
+GUARDADAS = os.path.join(AQUI, 'skins')
+# Las que no son de una trama y también llevan cada lado con su dibujo: las dice el juego.
+DE_LADO = re.search(r'SIDED = Set\.of\((.*?)\);', open(os.path.join(AQUI, '../../src/main/java/com/myhunterxh/entity/NpcBody.java'), encoding='utf8').read(), re.S).group(1)
 K, HUECO, FILA = 5, 150, 222
 
 
@@ -23,9 +28,16 @@ def letra(n, negrita=False):
     return ImageFont.load_default(n)
 
 
+def archivo(piel):
+    return next(r for r in (os.path.join(d, piel + '.png') for d in (PIELES, GUARDADAS)) if os.path.exists(r))
+
+
+def cada_lado(piel): return piel.startswith('personaje/') or f'/{piel}.png"' in DE_LADO or archivo(piel).startswith(GUARDADAS)
+
+
 def frente(piel, cada_brazo):
     """El cuerpo entero de frente. Quien sale en una trama lleva cada brazo y cada pierna con su dibujo; los demás, el derecho en los dos lados."""
-    s = Image.open(os.path.join(PIELES, piel + '.png')).convert('RGBA'); k = s.width // 64
+    s = Image.open(archivo(piel)).convert('RGBA'); k = s.width // 64
     out = Image.new('RGBA', (16, 32))
     izq = ((36, 52), (52, 52), (20, 52), (4, 52)) if cada_brazo else ((44, 20), (44, 36), (4, 20), (4, 36))
     for (x, y), de, encima, w, h, vuelta in (((4, 0), (8, 8), (40, 8), 8, 8, False), ((4, 8), (20, 20), (20, 36), 8, 12, False), ((0, 8), (44, 20), (44, 36), 4, 12, False),
@@ -37,7 +49,7 @@ def frente(piel, cada_brazo):
 
 
 def main(lista, salida, columnas='12'):
-    grupos, n = json.load(open(lista)), int(columnas)
+    grupos, n = json.load(open(lista, encoding='utf8')), int(columnas)
     alto = sum(46 + FILA * -(-len(g) // n) for _, g in grupos) + 20
     im = Image.new('RGB', (n * HUECO + 20, alto), '#12141c'); d = ImageDraw.Draw(im); y = 10
     for titulo, gente in grupos:
@@ -45,7 +57,7 @@ def main(lista, salida, columnas='12'):
         for i, (piel, nombre) in enumerate(gente):
             x, yy = 10 + i % n * HUECO, y + i // n * FILA
             d.rectangle([x + 3, yy, x + HUECO - 4, yy + FILA - 8], fill='#1d2130')
-            f = frente(piel, piel.startswith('personaje/')); im.paste(f, (x + (HUECO - f.width) // 2, yy + 8), f)
+            f = frente(piel, cada_lado(piel)); im.paste(f, (x + (HUECO - f.width) // 2, yy + 8), f)
             for texto, dy, t, c in ((nombre, 172, 14, '#ffffff'), (piel.split('/')[-1], 192, 11, '#9fb4d8')):
                 while d.textlength(texto, font=letra(t)) > HUECO - 12: t -= 1
                 d.text((x + (HUECO - d.textlength(texto, font=letra(t))) / 2, yy + dy), texto, font=letra(t), fill=c)

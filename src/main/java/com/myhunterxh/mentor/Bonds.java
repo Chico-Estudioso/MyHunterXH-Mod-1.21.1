@@ -7,6 +7,9 @@ import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas;
 import com.myhunterxh.items.AuraVialItem;
 import com.myhunterxh.items.Lent;
+import com.myhunterxh.mentor.meet.MeetState;
+import com.myhunterxh.mentor.meet.Meetings;
+import com.myhunterxh.mentor.meet.Tells;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -102,9 +105,15 @@ public final class Bonds {
 
     /** Lo siguiente que hay que hacer para que abra su rama. */
     public static Component hint(Player p, INenCapability cap, Teacher t) {
-        if (t.gate != Teacher.Gate.BOSS && !knows(cap, t)) return Component.translatable("mentor.myhunterxh.unknown", t.where());
+        if (t.gate != Teacher.Gate.BOSS && !knows(cap, t)) return Component.translatable(cap.meet().hasHeard(t) || cap.meet().is(t) ? "mentor.myhunterxh.heard" : "mentor.myhunterxh.unknown", Meetings.where(cap, t));
         Component no = refusal(p, cap, t);
         return no != null ? no : passed(cap, t) ? Component.translatable("mentor.myhunterxh.trial.done") : t.trialText();
+    }
+
+    /** Lo que le falta para que tenga sentido ir a verle, o null. Es lo de {@link #refusal}, sin mirar lo que se lleva encima. */
+    public static @Nullable Component shut(INenCapability cap, Teacher t) {
+        if (!t.rank().canTrain(cap.getHunterRank())) return why("rank", t.rank().getMinHunterRank().getDisplayName());
+        return t.gate == Teacher.Gate.ISLAND && !isIslandOpen(cap) ? why("island") : null;
     }
 
     private static Component why(String key, Object... args) { return Component.translatable("mentor.myhunterxh.refuse." + key, args); }
@@ -136,8 +145,10 @@ public final class Bonds {
 
     /** Apunta su número. Avisa solo si no lo tenía. */
     public static void meet(ServerPlayer p, INenCapability cap, Teacher t) {
-        if (cap.getMentorContacts().contains(t.id)) return;
-        cap.addMentorContact(t.id);
+        boolean known = cap.getMentorContacts().contains(t.id);
+        if (!known) cap.addMentorContact(t.id);
+        Meetings.met(p, cap, t);
+        if (known) return;
         Bestiary.discoverId(p, t.id);
         p.sendSystemMessage(Component.translatable("phone.myhunterxh.new_contact", t.display()));
         p.playNotifySound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 0.7F, 1.6F);
@@ -159,20 +170,33 @@ public final class Bonds {
     /** Hasta qué distancia del hexágono llega un tipo. El Especialista no tiene casi nadie cerca: llega un paso más lejos. */
     public static int reach(NenType type) { return type == NenType.SPECIALIST ? 2 : 1; }
 
-    /** Le da el número de un colega de su rango: de un tipo vecino si lo hay y, si no, de quien quede. Con los de la isla no puede: a esos se les conoce venciéndolos. */
+    /** Le habla de alguien, y le dice dónde encontrarle. */
     private static void introduce(ServerPlayer p, INenCapability cap, Teacher from) {
-        Teacher t = strangers(cap).filter(o -> o.rank() == from.rank())
-                .min(Comparator.comparing((Teacher o) -> from.type().hexDistance(o.type()) > reach(from.type())).thenComparing(closest(cap))).orElse(null);
+        Teacher t = tells(p, cap, from);
         if (t == null) {
             say(p, from, "introduce_all");
             return;
         }
-        say(p, from, "introduce", t.display());
-        meet(p, cap, t);
+        say(p, from, "introduce", t.display(), Meetings.where(cap, t));
+        Meetings.hear(p, cap, t, from.id);
     }
 
-    /** A quién se le puede presentar todavía. */
-    public static Stream<Teacher> strangers(INenCapability cap) { return Arrays.stream(Teacher.values()).filter(t -> t.gate != Teacher.Gate.BOSS && !knows(cap, t)); }
+    /**
+     * De quién le habla: de los suyos ({@link Tells}), el primero que ya pueda enseñarle; si no, de un colega de su rango, mejor de un tipo vecino; y si no queda nadie más,
+     * de uno de los suyos para más adelante. De los de la isla no: a esos se les conoce venciéndolos.
+     */
+    static @Nullable Teacher tells(Player p, INenCapability cap, Teacher from) {
+        List<Teacher> left = strangers(cap).toList(), own = Tells.of(from).stream().filter(left::contains).toList();
+        return own.stream().filter(t -> refusal(p, cap, t) == null).findFirst()
+                .or(() -> left.stream().filter(o -> o.rank() == from.rank())
+                        .min(Comparator.comparing((Teacher o) -> from.type().hexDistance(o.type()) > reach(from.type())).thenComparing(closest(cap))))
+                .or(() -> own.stream().findFirst()).orElse(null);
+    }
+
+    /** De quién no le ha hablado nadie todavía. */
+    public static Stream<Teacher> strangers(INenCapability cap) {
+        return Arrays.stream(Teacher.values()).filter(t -> t.gate != Teacher.Gate.BOSS && !knows(cap, t) && !cap.meet().hasHeard(t));
+    }
 
     /** Lo que más le conviene, primero: alguien que ya pueda enseñarle, y luego el más cercano a su tipo. */
     private static Comparator<Teacher> closest(INenCapability cap) {
@@ -195,7 +219,7 @@ public final class Bonds {
     /** El primer rango en el que no conoce a nadie, si Netero ya se lo puede abrir: el de entrada, o el que sigue a alguien que le tiene confianza. */
     public static @Nullable MentorRank opens(INenCapability cap) {
         // Los de la isla no cuentan: a esos no los presenta nadie.
-        MentorRank closed = Arrays.stream(MentorRank.values()).filter(r -> known(cap, r).noneMatch(t -> t.gate != Teacher.Gate.BOSS)).findFirst().orElse(null);
+        MentorRank closed = Arrays.stream(MentorRank.values()).filter(r -> Arrays.stream(Teacher.values()).noneMatch(t -> t.rank() == r && t.gate != Teacher.Gate.BOSS && (knows(cap, t) || cap.meet().hasHeard(t)))).findFirst().orElse(null);
         if (closed == null || !closed.canTrain(cap.getHunterRank())) return null;
         return closed == MentorRank.PRINCIPIANTE || known(cap, MentorRank.values()[closed.ordinal() - 1]).anyMatch(t -> is(cap, t, Level.DISCIPULO)) ? closed : null;
     }
@@ -214,11 +238,12 @@ public final class Bonds {
     }
 
     /** Pasa su prueba. Queda hablar con él para que abra su rama. */
-    static void pass(ServerPlayer p, INenCapability cap, Teacher t) {
+    public static void pass(ServerPlayer p, INenCapability cap, Teacher t) {
         if (cap.hasCompletedTrust(t.id)) return;
         cap.addCompletedTrust(t.id);
         meet(p, cap, t);
-        p.sendSystemMessage(Component.translatable("mentor.myhunterxh.trial_passed", t.display()));
+        // Con su encargo hecho, le enseña ahí mismo; con una prueba de las otras, hay que volver a hablarle.
+        p.sendSystemMessage(Component.translatable(cap.meet().is(t) && cap.meet().at(MeetState.Step.DONE) ? "mentor.myhunterxh.errand_passed" : "mentor.myhunterxh.trial_passed", t.display()));
         p.playNotifySound(ModSounds.vanilla("ui.toast.challenge_complete"), SoundSource.PLAYERS, 0.6F, 1.2F);
         add(p, cap, t, NenConfig.COMMON.bondTrial.get());
     }
@@ -247,7 +272,8 @@ public final class Bonds {
         p.sendSystemMessage(Component.translatable(xp > 0 ? "mentor.myhunterxh.lesson_done_xp" : "mentor.myhunterxh.lesson_done",
                 Component.translatable("training.myhunterxh.grade" + grade), Component.translatable(t.lesson.attribute.key()), xp));
         add(p, cap, t, cfg.bondLesson[grade - 1].get());
-        if (t.trial == Teacher.Trial.LESSONS && cap.bonds().lessons(t) >= t.times) pass(p, cap, t);
+        // Quien ya tenía el número de uno de los que ahora piden algo lo pasa con lo de antes: una lección.
+        if ((t.trial == Teacher.Trial.LESSONS || t.trial == Teacher.Trial.ERRAND) && cap.bonds().lessons(t) >= t.times) pass(p, cap, t);
         NenCapabilityProvider.sync(p);
     }
 
@@ -260,7 +286,8 @@ public final class Bonds {
             add(p, cap, t, (win ? cfg.bondDuelWin : cfg.bondDuelLose).get());
         }
         if (!win) return;
-        if (t.trial == Teacher.Trial.DUEL) pass(p, cap, t);
+        // Lo del duelo de Ging es el final de su encargo; a quien ya tenía su número de antes, le basta con ganarle.
+        if (!Meetings.won(p, t) && (t.trial == Teacher.Trial.DUEL || t == Teacher.GING)) pass(p, cap, t);
         if (!cap.bonds().firstWin(day)) return;
         give(p, new ItemStack(ModItems.GACHA_TOKEN.get()));
         give(p, AuraVialItem.create(t.type(), 1));
@@ -300,12 +327,15 @@ public final class Bonds {
     /** Lo que cobra quien no hace favores. */
     public static int price() { return NenConfig.COMMON.trialPrice.get(); }
 
-    public static void pay(ServerPlayer p, INenCapability cap, Teacher t) {
-        if (t.trial != Teacher.Trial.PAY || passed(cap, t) || cap.getJenny() < price()) return;
-        cap.addJenny(-price());
+    /** Paga lo que debe. False si no le llega. */
+    public static boolean pay(ServerPlayer p, INenCapability cap, Teacher t) {
+        int debt = Meetings.owes(cap, t) ? cap.meet().debt() : 0;
+        if (debt == 0 || cap.getJenny() < debt) return false;
+        cap.addJenny(-debt);
+        cap.meet().owe(0);
         say(p, t, "paid");
-        pass(p, cap, t);
         NenCapabilityProvider.sync(p);
+        return true;
     }
 
     /** Ha vencido a un jefe de Greed Island: a partir de ahora, si le llama, viene. */

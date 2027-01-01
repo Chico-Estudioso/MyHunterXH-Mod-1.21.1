@@ -52,6 +52,7 @@ public class SmokeSoldierEntity extends PathfinderMob implements GeoEntity {
     private static final EntityDataAccessor<Integer> DATA_LIFE = SynchedEntityData.defineId(SmokeSoldierEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_WAIT = SynchedEntityData.defineId(SmokeSoldierEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Long> DATA_BORN = SynchedEntityData.defineId(SmokeSoldierEntity.class, EntityDataSerializers.LONG);
+    private static final EntityDataAccessor<Boolean> DATA_MIRROR = SynchedEntityData.defineId(SmokeSoldierEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Optional<UUID>> DATA_OWNER = SynchedEntityData.defineId(SmokeSoldierEntity.class, EntityDataSerializers.OPTIONAL_UUID);
 
     /** Qué se ve: un soldado, un humo con la forma de quien lo deja, o alguien igual que él. No cambia lo que hace. */
@@ -59,6 +60,8 @@ public class SmokeSoldierEntity extends PathfinderMob implements GeoEntity {
 
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+    /** Lo que tarda en deshacerse, en ticks. */
+    public static final int FADE = 12;
     private int life = 600; // se disipa a los 30 s
     @Nullable private UUID owner;
     private boolean decoy;
@@ -104,6 +107,22 @@ public class SmokeSoldierEntity extends PathfinderMob implements GeoEntity {
         entityData.set(DATA_WAIT, wait);
     }
 
+    /** Se ve igual que su dueño y hace lo mismo que él a la vez. No piensa: lo lleva {@code hatsu/trick/Clones}. */
+    public void mirror(Player who) {
+        entityData.set(DATA_MIRROR, true);
+        decoy = false;
+        setCustomName(who.getName()); // quien pregunte cómo se llama no lo distingue
+    }
+
+    public boolean isMirror() { return entityData.get(DATA_MIRROR); }
+
+    /** Se deshace ya, con su dibujo. */
+    public void fade() {
+        life = Math.min(life, FADE);
+        entityData.set(DATA_LIFE, (int) (level().getGameTime() - entityData.get(DATA_BORN)) + life);
+        decoy = false;
+    }
+
     public Shape shape() { return Shape.values()[Math.floorMod(entityData.get(DATA_SHAPE), Shape.values().length)]; }
     @Nullable public UUID ownerId() { return entityData.get(DATA_OWNER).orElse(null); }
     /** Lo que tarda en verse, lo que dura y lo que lleva aquí, en segundos. */
@@ -135,7 +154,7 @@ public class SmokeSoldierEntity extends PathfinderMob implements GeoEntity {
     public boolean belongsTo(Entity e) { return owner != null && owner.equals(e.getUUID()); }
 
     @Nullable
-    private Player owner() { return owner == null ? null : level().getPlayerByUUID(owner); }
+    public Player owner() { return owner == null ? null : level().getPlayerByUUID(owner); }
 
     /** Con dueño pelea contra quien vaya a por él; sin dueño, contra cualquier monstruo. */
     private boolean isPrey(LivingEntity e) {
@@ -158,6 +177,7 @@ public class SmokeSoldierEntity extends PathfinderMob implements GeoEntity {
         builder.define(DATA_WAIT, 0);
         builder.define(DATA_BORN, 0L);
         builder.define(DATA_OWNER, Optional.empty());
+        builder.define(DATA_MIRROR, false);
     }
 
     public void setColor(int color) { this.entityData.set(DATA_COLOR, color); }
@@ -176,6 +196,25 @@ public class SmokeSoldierEntity extends PathfinderMob implements GeoEntity {
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, true, false,
                 this::isPrey));
     }
+
+    /** El que copia a su dueño no anda ni piensa por su cuenta. */
+    @Override
+    public boolean isEffectiveAi() { return !isMirror() && super.isEffectiveAi(); }
+
+    /** Ni empuja ni se deja empujar: si no, a su dueño lo irían apartando los suyos. */
+    @Override
+    public boolean isPushable() { return !isMirror() && super.isPushable(); }
+
+    @Override
+    protected void pushEntities() { if (!isMirror()) super.pushEntities(); }
+
+    /** Quien lo llevaba no estará cuando se vuelva a abrir la partida. */
+    @Override
+    public boolean shouldBeSaved() { return !isMirror() && super.shouldBeSaved(); }
+
+    /** Entre tantos iguales, un puñetazo de su dueño no rompe al suyo. */
+    @Override
+    public boolean skipAttackInteraction(Entity attacker) { return isMirror() && belongsTo(attacker) || super.skipAttackInteraction(attacker); }
 
     @Override
     public void tick() {

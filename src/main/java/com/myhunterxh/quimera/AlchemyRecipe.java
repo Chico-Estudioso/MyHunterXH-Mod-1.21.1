@@ -17,7 +17,7 @@ import java.util.function.Supplier;
 public record AlchemyRecipe(String id, Group group, List<Ingredient> ingredients, Supplier<ItemStack> output) {
 
     /** Las pestañas de la Mesa. */
-    public enum Group { ESENCIAS, PREPARADOS, VENDAS }
+    public enum Group { ESENCIAS, PREPARADOS, VENDAS, VENENOS }
 
 
     /** Un ingrediente temático: qué acepta, qué mostrar y cuánto hace falta. */

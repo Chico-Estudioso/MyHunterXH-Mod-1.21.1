@@ -510,11 +510,13 @@ técnica que piden; las marcas del suelo quitan la mitad.
 
 | Guarida | Dura | Un golpe entero, antes de tu defensa |
 |---|---|---|
-| Brion | 70 s | 30 % |
-| Hellbell | 75 s | 34 % |
-| Ai | 80 s | 38 % |
-| Pap | 85 s | 42 % |
-| Zobae | 95 s | 46 % |
+| Brion | 70 s | 42 % (antes, 30) |
+| Hellbell | 75 s | 48 % (34) |
+| Ai | 80 s | 50 % (38) |
+| Pap | 85 s | 56 % (42) |
+| Zobae | 95 s | 60 % (46) |
+
+Subidos el 2027-01-01 (§44). **Lo medido de aquí abajo y de §22 y §24 es de antes.**
 
 Jugadas en el servidor de pruebas (`ExpeditionCheck`), una vez sin moverse y otra reaccionando a lo que avisa:
 
@@ -768,9 +770,9 @@ Medido en la CI a nivel 40, cargado del todo, contra un enemigo que se lo come e
 
 | Guarida | Dura | Un golpe entero, antes de tu defensa |
 |---|---|---|
-| Tizne | 85 s | 44 % |
-| Caribdis | 90 s | 46 % |
-| Nana | 100 s | 48 % |
+| Tizne | 85 s | 54 % (antes, 44) |
+| Caribdis | 90 s | 56 % (46) |
+| Nana | 100 s | 62 % (48) |
 
 Medido en la CI a nivel 80, con alguien que ve cada aviso y tarda un tercio de segundo en moverse:
 
@@ -1280,6 +1282,46 @@ Sale de las líneas `COSTUMBRE` con «antes quitaba». Cada uno se pasa 75 s del
 | Matón | 85 % | Del 82 al 85 % |
 | Guardia Real | 41 % | Del 41 al 45 % |
 | Un Matón de la historia | 0 % | 0 % |
+
+## 42. Clones (`hatsu/trick/Clones`, `trickClone*` en `NenConfig`)
+
+Lanzar con los tres de humo cuesta 2,5 veces el Hatsu y quita 1,3 veces lo que tú solo, así que rinde la mitad por cada punto de aura. Lo que da es pegar más en un momento y desde cuatro sitios, no salir a cuenta. Después se deshacen y empieza su recarga.
+
+`CloneTests` lo comprueba con la Bola de Nen: falla si los cuatro quitan el doble que uno, o si no cuesta lo que dice. Lo medido sale en la línea `CLONES` de la CI.
+
+## 43. Armas y venenos (`weapon/`, secciones `arms` y `venoms` de `NenConfig`)
+
+La regla es del autor: el puño sigue siendo lo que mejor pelea. Por eso el techo de las armas es una espada de diamante sin encantar, 11,2 de daño por segundo:
+
+| Arma | Golpe | Por segundo | Con lo suyo |
+|---|---|---|---|
+| Guadaña | 10 | 8,5 | 11,1 con lo que sangra |
+| Katana | 6 | 10,8 | El corte que vuela pega 1,5 golpes, uno por cada golpe parado |
+| Cadena | 6 | 7,2 | El enganche, 3, cada 4 segundos |
+| Abanico | 5 | 8,5 | La ráfaga, 3, cada 2,5 segundos |
+
+Salen de multiplicar, no de una pelea. `ArmTests.noneHitsHarder` falla si una pasa de la espada de diamante, y deja una línea `ARMA` por cada una. El Ko no suma lo que sangra ni mete veneno. Se pueden encantar, como cualquier arma.
+
+Los venenos no hacen daño. El que más puede pesar es el de silencio, 3 segundos sin Nen cada varios golpes: a un jefe no se lo corta. El lento trae los otros cuatro con el doble de tiempo, pero 10 segundos tarde. **Sin medir:** cuánto acorta una pelea cada uno.
+
+## 44. Golpes letales (`boss/fight/Doom`, sección `doom` en `NenConfig`)
+
+Pedido por el autor: que los jefes finales tengan algo que tumbe de un golpe y cuesten de verdad. [Cuáles son y cómo se esquivan](docs/DISENO-GOLPES-LETALES.md).
+
+**Por qué es daño exacto.** Un golpe que quitara ocho vidas *antes* de la defensa no mataría a quien va en Ken con netherita a nivel 100: le entra alrededor del 3 %. Así que va por `fusion/Blow`, sin postura, armadura ni resistencia. Quita dos veces la vida máxima (`doom.share`); un Tótem sigue salvando.
+
+| | Cuántos | Avisa | Hasta ahora, quieto caía en |
+|---|---|---|---|
+| Calamidades | 2, y 4 despiertas | 3,5 a 6 s | 7 a 27 golpes |
+| Kolumflower y PilarDeath | Al rugir, y cada 4 o 5 movimientos | 4,1 s; 3,1 y 2,3 s | 13 golpes |
+| Los siete, versión fuerte | Cada 35 s desde la segunda fase | 2,7 a 3,6 s | — |
+| Los siete, la primera vez | Ninguno | — | El golpe más fuerte, un 38 % |
+
+**La distancia siempre cabe.** Quien juega en la CI tarda 7 tics en reaccionar y corre a 0,25 bloques por tic; el peor caso, cruzar la arena para pegarse a Meruem desde 14 bloques, pide 48 tics de los 72 que avisa. Contra Pap se corre contra un tirón que se come casi la mitad de la velocidad: 9,9 bloques de los 6 que hacen falta desde el sitio más cercano en el que se puede estar.
+
+**Cómo se comprueba.** `DoomTests`: tumba con Ken, netherita, Resistencia IV y absorción. `ExpeditionCheck` y `GiantTests` los juegan con su fuerza de verdad: si uno le da a quien reacciona a tiempo, la CI falla. `BossCheck` cura a quien juega cada tic, así que ahí quitan un 90 %, se cuentan, y solo se perdona uno de cada cuatro.
+
+**Sin medir:** cuánto dura ahora cada combate y en cuántos golpes cae quien se queda quieto. Con los golpes normales un tercio más fuertes, deberían ser de 5 a 11 en vez de 7 a 16, y 20 los de Zobae.
 
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).

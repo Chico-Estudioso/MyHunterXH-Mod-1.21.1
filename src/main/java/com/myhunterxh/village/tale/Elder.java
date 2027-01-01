@@ -328,7 +328,7 @@ public final class Elder {
         Tales.say(p, home, q -> {
             q.sendSystemMessage(Tales.tr("chief.now", Villages.label(home)));
             Form form = Form.of(Villages.race(home));
-            if (form.hasBody()) q.sendSystemMessage(Tales.tr("chief.form", form.label(), Component.keybind("key.myhunterxh.nen_beast"), Loadout.equipKey()));
+            q.sendSystemMessage(Tales.tr("chief.form", form.label(), Component.keybind("key.myhunterxh.nen_beast"), Loadout.equipKey()));
             Villages.settle(home);
         }, "medal.host.2", "medal.elder#2");
     }

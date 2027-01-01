@@ -1,74 +1,20 @@
 {
- "Sesión del código, en el próximo PR (docs/blockbench/FORMAS.md)": [
-  "form_crow",
-  "form_bat",
-  "form_orca",
-  "form_wolf",
-  "form_frame",
-  "form_rampage"
- ],
- "Esperan el visto bueno del autor; después, sesión del código (docs/blockbench/JEFES.md)": [
-  "uvogin_body",
-  "meruem_body",
-  "neferpitou_body",
-  "pouf_body",
-  "razor_body",
-  "hisoka_body",
-  "illumi_body"
- ],
- "Esperan el visto bueno del autor; después, sesión del código (docs/blockbench/CARMESI.md)": [
-  "carmesi_corazon_body",
-  "carmesi_arteria_body",
-  "carmesi_vena_body",
-  "carmesi_sangrador_body",
-  "forzado_body",
-  "carmesi_purpura_body",
-  "carmesi_verdugo_body"
- ],
- "Esperan el visto bueno del autor; después, sesión del código (docs/blockbench/GENTE.md)": [
-  "porpora_centinela_body",
-  "porpora_alquimista_body",
-  "porpora_espectro_body",
-  "porpora_conjurador_body",
-  "porpora_titiritero_body",
-  "porpora_vidente_body"
- ],
- "Sesión del código, con las formas de raza (docs/blockbench/RENACER.md)": [
-  "kolumflower_root"
- ],
  "Sesión del código, Furnadoom, decidido y sin prisa (docs/blockbench/CALDERA.md)": [
   "caldera_vigia_body"
  ],
- "Sesión del código, los veintinueve del #368 (docs/blockbench/GENTE.md)": [
-  "abel_body",
-  "ala_huesped_body",
-  "ala_mayor_body",
-  "blue_maestro (skin)",
-  "blue_maestro_body",
-  "carmesi_maestro (skin)",
-  "carmesi_maestro_body",
-  "dalia_body",
-  "despierta_contigo_body",
-  "el_primero_body",
-  "escudo_nen_body",
-  "grin_maestro (skin)",
-  "grin_maestro_body",
-  "hugo_body",
+ "Sesión del código, con los doce instructores nuevos (docs/GUION-INSTRUCTORES.md)": [
   "infernal (skin)",
   "infernal_body",
   "kalluto (skin)",
   "kalluto_body",
   "kuin_lila (skin)",
   "kuin_lila_body",
-  "lazaro_body",
   "machi (skin)",
   "machi_body",
   "melody (skin)",
   "melody_body",
   "nobunaga (skin)",
   "nobunaga_body",
-  "osvaldo_body",
-  "perseguidor_nen_body",
   "porporoncho_sharp (skin)",
   "porporoncho_sharp_body",
   "quilate (skin)",
@@ -77,11 +23,16 @@
   "ronoban_body",
   "sosta (skin)",
   "sosta_body",
-  "tirador_nen_body",
-  "vesna_body",
-  "veterano_mafia_body",
   "virsical (skin)",
-  "virsical_body",
+  "virsical_body"
+ ],
+ "Esperan a que su aldea tenga guion confirmado por el autor (docs/GUION-ORIGEN.md)": [
+  "blue_maestro (skin)",
+  "blue_maestro_body",
+  "carmesi_maestro (skin)",
+  "carmesi_maestro_body",
+  "grin_maestro (skin)",
+  "grin_maestro_body",
   "yevia_libro (skin)",
   "yevia_libro_body"
  ]

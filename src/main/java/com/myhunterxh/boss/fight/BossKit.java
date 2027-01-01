@@ -1,5 +1,7 @@
 package com.myhunterxh.boss.fight;
 
+import com.myhunterxh.boss.fight.Move.Pose;
+import com.myhunterxh.entity.AbstractNenNpc.Posture;
 import com.myhunterxh.nen.NenTechnique;
 
 import java.util.ArrayList;
@@ -12,6 +14,11 @@ import java.util.List;
 public abstract class BossKit {
 
     private final List<Move> moves = new ArrayList<>();
+    private final List<Gesture> gestures = new ArrayList<>();
+    /** La que tiene de suyo cuando no hace nada, y solo a ratos ({@link #isPosed}). */
+    Posture posture = Posture.NONE;
+    /** Los que tienen todos: al cambiar de fase, aturdido, vencido y dejar lo que esté haciendo. */
+    final Gesture shift = gesture("phase2", Pose.GATHER.hit), dazed = gesture("stagger", "stagger"), fall = gesture("death", ""), still = gesture("neutral", "");
     final double near, far, speed;
     final int color;
 
@@ -34,6 +41,33 @@ public abstract class BossKit {
         moves.add(m);
         return m;
     }
+
+    /** Un gesto de su cuerpo aparte del aviso y el golpe de cada ataque, y el que hace con el de todos. */
+    protected final Gesture gesture(String own, String common) {
+        Gesture g = new Gesture(own, common);
+        gestures.add(g);
+        return g;
+    }
+
+    /** Todos los que puede pedir. */
+    public final List<Gesture> gestures() {
+        List<Gesture> all = new ArrayList<>(gestures);
+        all.add(new Gesture(posture.idle, "idle"));
+        all.add(new Gesture(posture.walk, "walk"));
+        for (Move m : moves) {
+            all.add(m.wind());
+            all.add(m.hit());
+        }
+        return all;
+    }
+
+    /** Cómo entra en una fase. */
+    protected Gesture shift(int phase) { return shift; }
+
+    /** ¿Está ahora en su postura? Si no, de pie, como cualquiera. */
+    protected boolean isPosed(BossBrain b) { return false; }
+
+    final Posture posture(BossBrain b) { return isPosed(b) ? posture : Posture.NONE; }
 
     public final List<Move> moves() {
         return moves;

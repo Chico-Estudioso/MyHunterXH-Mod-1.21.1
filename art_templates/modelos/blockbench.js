@@ -175,17 +175,15 @@
         if (face) [0, 40, 90, 160].forEach((turn, i) => T.shot(`${dir}b${i}.png`, turn, 4, face[0], face[1], 480, 480));
         return dir;
     };
-<<<<<<< HEAD
+
     // Gente sencilla, varios a la vez mientras se hacen: Taller.fichas(['gon_body', 'quilate_body']) y «mirar.py vistas gon_body quilate_body», uno por fila
     T.fichas = (ids, pose = ['idle', 0]) => ids.map(id => {
         T.open(id);
         const neck = Group.all.find(g => g.name === 'head').origin[1];
         return T.around(id, [0, neck - 6, 0], 2.9, [[0, neck + 5, 0], 1.3], pose);
     }).length;
-    // Un vídeo: cada animación entera a 14 fotogramas por segundo, una detrás de otra. list: ['idle', ['wind_x', 'hit_x'], …]. Lo juntan «mirar.py video» y «mirar.py momentos»
-=======
+
     // Un vídeo: cada animación entera a 14 fotogramas por segundo, una detrás de otra. list: ['idle', ['wind_x', 'hit_x'], 'caw+fly', …]. Lo juntan «mirar.py video» y «mirar.py momentos»
->>>>>>> origin/main
     T.clip = (list, turn, tilt, at, size, w = 620, h = 560, from = 0) => {
         const dir = OUT + 'video/', saved = from ? JSON.parse(fs.readFileSync(dir + 'clip.json', 'utf8')).slice(0, from) : (empty(dir), []);
         for (const entry of list.flat()) { // 'echo+fly': un gesto de una sola parte, visto encima de otro
