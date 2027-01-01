@@ -41,6 +41,15 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.168.0] — 2027-01-01 — Los carteles de «Se busca», con cara (#NUEVO)
+
+- **Los quince carteles del autor** son ya los del juego. La pantalla los cuelga en fila: se toca uno y debajo sale quién es, qué ha hecho y lo que pagan. [Cómo se ven](docs/archivados/DISENO-PROFESIONES.md#1-el-cartel).
+- **Tres caras por cada peligro,** y nunca dos iguales el mismo día.
+- **Junto al fuego, los cuatro tienen la cara del cartel,** cada uno con su pelo, su piel y sus ojos. El retrato va en sepia y no dice cuál es: para eso están las tres pistas.
+- **La cifra que pone es la que se cobra.** Lo que pagan no cambia. En inglés, el cartel también está en inglés.
+- **El cartel en blanco** lleva el mismo papel, sin nadie.
+- **Colgados de verdad:** cinco en el Puesto de Cazadores y diez en la Sede de la Asociación, con las recompensas que les puso el autor. En mundos ya empezados, solo en los edificios que aún no se hayan visto. En creativo están en la pestaña del mod, para colgarlos donde se quiera.
+
 ## [0.167.0] — 2027-01-01 — Doce instructores nuevos, y los líos entre ellos (#NUEVO)
 
 - **Doce instructores más:** Machi, Kalluto, Melody, Nobunaga, Komonrra, Kuin Lila, Porporoncho Sharp, Quilate, Virsical, Ronoban, Sosta e Ínfernal. Cada uno está en su sitio y pide lo suyo. [Quién es quién](docs/GUION-INSTRUCTORES.md#cómo-han-quedado-los-doce).

@@ -41,11 +41,23 @@ No es vencer a cinco con otro nombre. Es **encontrar a una persona, saber cuál 
 
 ### 1. El cartel
 
-En el Tablón, en el Ordenador y en Misiones hay un botón más, **Carteles**: tres al día. Cada uno dice el apodo, por qué se le busca, lo peligroso que es, de una a cinco estrellas, y lo que pagan. No dice qué cara tiene: nadie la sabe.
+En el Tablón, en el Ordenador y en Misiones hay un botón más, **Carteles**: tres al día. Cada uno dice el apodo, por qué se le busca, lo peligroso que es, de una a cinco estrellas, y lo que pagan.
+
+![Los quince carteles del autor y las cuatro personas del fuego de cuatro de ellos](../img/carteles.jpg)
+
+*Los cuadros tal cual están en el juego, con la cifra que les puso el autor. Debajo, la gente, dibujada con sus skins.*
+
+**La cara sale de quince, tres por cada peligro.** Las cuatro personas del fuego tienen la misma, con otro pelo, otra piel y otros ojos. El retrato va en sepia, así que de eso no dice nada, y quien se busca puede ser de cualquiera de los cuatro colores: **lo que lo distingue siguen siendo las tres pistas**. Dos carteles del mismo día nunca llevan la misma cara, y quien lo vio tiene otra.
+
+**La cifra entre las estrellas es la que se cobra,** no la que les puso el autor: el juego la escribe con sus mismas letras. La suya, hasta tres millones, está en los carteles colgados: cinco en el Puesto de Cazadores y diez en la Sede.
 
 **Los puede coger cualquiera con Nen**, hasta peligro 2. Cada grado de Cazarrecompensas abre uno más, y los puntos son solo para quien lo es.
 
-Con uno entre manos, el cartel **se va dibujando con lo que sabes**: primero la silueta, luego la ropa, lo que lleva en la mano y el color de su aura.
+Con uno entre manos, el cartel **se va dibujando con lo que sabes**: primero la cara, luego la ropa, lo que lleva en la mano y el color de su aura.
+
+![La pantalla de los carteles: tres colgados y uno que aún no se puede coger, y uno ya cogido con dos pistas](../img/carteles-pantalla.jpg)
+
+*Dibujo hecho con las medidas de la pantalla, no es una foto del juego: la letra es otra.*
 
 ### 2. El rastro
 

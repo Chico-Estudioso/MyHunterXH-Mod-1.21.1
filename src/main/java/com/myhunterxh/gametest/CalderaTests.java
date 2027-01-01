@@ -170,7 +170,7 @@ public final class CalderaTests {
     public static void everybodyHasAFace(GameTestHelper helper) {
         List<String> wrong = new ArrayList<>();
         for (Calderas.Kind kind : Calderas.Kind.values()) {
-            List<SiteDrawing.Person> plan = SiteDrawing.of(kind.site(), 0, 0).people.stream().filter(p -> p.name().isEmpty()).toList();
+            List<SiteDrawing.Person> plan = SiteDrawing.of(kind.site(), 0, 0).people.stream().filter(p -> p.name().isEmpty() && Folk.byId(p.who()) != null).toList(); // sin los instructores que viven allí
             Map<ResourceLocation, String> seen = new HashMap<>();
             for (int i = 0; i < plan.size(); i++) {
                 Folk folk = Folk.byId(plan.get(i).who());

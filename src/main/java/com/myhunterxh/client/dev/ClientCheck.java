@@ -3934,7 +3934,7 @@ public final class ClientCheck {
         }));
         // Todos los de la encendida, cada uno con la cara que lleva allí: ocho por fila, y cada fila un escalón más arriba que la de delante.
         then(1, () -> server(p -> {
-            List<SiteDrawing.Person> plan = SiteDrawing.of(Calderas.Kind.LIT.site(), 0, 0).people.stream().filter(who -> who.name().isEmpty()).toList();
+            List<SiteDrawing.Person> plan = SiteDrawing.of(Calderas.Kind.LIT.site(), 0, 0).people.stream().filter(who -> who.name().isEmpty() && Folk.byId(who.who()) != null).toList();
             for (int i = 0; i < plan.size(); i++) {
                 BlockPos at = p.blockPosition().offset(4 - i % 8, i / 8, 4 + i / 8 * 2);
                 if (i >= 8) p.level().setBlockAndUpdate(at.below(), Blocks.POLISHED_DEEPSLATE.defaultBlockState());

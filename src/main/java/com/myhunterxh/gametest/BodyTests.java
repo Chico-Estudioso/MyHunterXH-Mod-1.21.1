@@ -229,7 +229,7 @@ public final class BodyTests {
             NpcBody body = who.body();
             String name = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(who.getType()).getPath();
             check(helper, body == null || body.id().equals(name + "_body"), name + " lleva el cuerpo de " + body);
-            who.disguise("buscado/gabardina_0", Component.literal("Otro"));
+            who.disguise("buscado/gabardina_0_0", Component.literal("Otro"));
             check(helper, who.body() == null, name + " con otra cara sigue con su cuerpo");
         }
         AbstractNenNpc netero = ModEntities.NETERO.get().create(helper.getLevel());

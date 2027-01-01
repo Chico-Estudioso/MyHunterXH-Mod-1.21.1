@@ -185,13 +185,13 @@ Mirado en el código y comparando los dibujos, no de memoria. Va con los dos lot
 |---|---|
 | **Cazador de Élite, Delincuente con Nen y Matón Callejero** | Su skin es de brazo fino y el cuerpo, de brazo ancho: por detrás del brazo queda una raya sin pintar |
 | **Las tramas, los expedientes y Cruelo** | Cincuenta y nueve caras hechas por un programa |
-| **Los que se buscan** | Doce caras para todos los carteles, hechas por un programa |
+| **Los que se buscan** | Quince caras, una por cada cartel del autor, con seis ropas y cuatro colores. Las hace un programa, y [los carteles](../archivados/DISENO-PROFESIONES.md#1-el-cartel) están pintados con ellas: cambiar una cara es cambiar su cartel |
 
 ### Con skin y esperando otra cosa
 
 | Quién | Qué espera |
 |---|---|
-| **Los doce instructores nuevos y los cuatro maestros** | Su código o su guion |
+| **Los cuatro maestros** | Su guion |
 | **Las otras cuatro aldeas y casi toda Mesa Larga** | Su guion |
 | **Las familias** | Los renaceres tercero a quinto |
 | **Milo Lucifer** | La skin `yevia_libro` no se parece a la suya: túnica gris lila cerrada, diadema y el libro a la espalda, y él lleva abrigo negro abierto con piel. Su cuerpo está hecho sobre la de antes, así que no basta con repintarlo. 🟨 Falta saber si es él o es otra persona |
