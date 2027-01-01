@@ -200,6 +200,12 @@ public final class NenCommand {
                         .then(Commands.argument("cual", StringArgumentType.word())
                                 .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.foe.Habit.values()).map(h -> h.id), b))
                                 .executes(ctx -> habit(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
+                // /hxh tactica <cuál>  → el enemigo corriente que miras lo hace ya: cubrirse, su golpe fuerte, echarse encima...
+                .then(Commands.literal("tactica")
+                        .requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("cual", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.foe.Tactic.values()).map(t -> t.id), b))
+                                .executes(ctx -> tactic(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
                 // /hxh elemento <cuál>  → a quien miras le llega ese elemento, como si le hubieras dado con un Hatsu
                 .then(Commands.literal("elemento")
                         .requires(s -> s.hasPermission(2))
@@ -890,6 +896,21 @@ public final class NenCommand {
             var foe = (com.myhunterxh.entity.AbstractNenNpc) target;
             foe.setTarget(player);
             if (foe.mind().show(habit, player)) return 1;
+            wrong = "habit_cannot";
+        }
+        source.sendFailure(Component.translatable("cmd.myhunterxh." + wrong, id));
+        return 0;
+    }
+
+    private static int tactic(CommandSourceStack source, String id) {
+        ServerPlayer player = source.getPlayer();
+        com.myhunterxh.foe.Tactic tactic = com.myhunterxh.foe.Tactic.byId(id);
+        var target = player == null ? null : com.myhunterxh.hatsu.Aim.target(player, 32);
+        String wrong = player == null ? "players_only" : tactic == null ? "tactic_none" : !(target instanceof com.myhunterxh.entity.WorldNpcEntity npc) || npc.isCivilian() ? "habit_nobody" : "";
+        if (wrong.isEmpty()) {
+            var foe = (com.myhunterxh.entity.WorldNpcEntity) target;
+            foe.setTarget(player);
+            if (foe.mind().show(tactic, player)) return 1;
             wrong = "habit_cannot";
         }
         source.sendFailure(Component.translatable("cmd.myhunterxh." + wrong, id));

@@ -57,7 +57,9 @@ public final class BodyTests {
         return all;
     }
 
+    /** Un fotograma: la lista a secas, dentro de {@code vector} o, si entra y sale distinto, dentro de {@code post}. Las tres las escribe Blockbench. */
     private static double[] vector(JsonElement e) {
+        if (e.isJsonObject() && !e.getAsJsonObject().has("vector")) return vector(e.getAsJsonObject().get("post"));
         JsonArray v = e.isJsonArray() ? e.getAsJsonArray() : e.getAsJsonObject().getAsJsonArray("vector");
         return new double[] {v.get(0).getAsDouble(), v.get(1).getAsDouble(), v.get(2).getAsDouble()};
     }

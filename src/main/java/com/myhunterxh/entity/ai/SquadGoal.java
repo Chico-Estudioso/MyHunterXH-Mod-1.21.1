@@ -9,7 +9,7 @@ import java.util.EnumSet;
 
 /**
  * Lo que hace alguien de un grupo cuando no está atacando: quedarse en su sitio mientras no pasa nada, y rodear a quien pelea con los suyos
- * hasta que le toca. Va por delante de las metas de atacar: mientras esta corre, aquellas no.
+ * hasta que le toca. Los sueltos que se juntan contra la misma persona también se turnan. Va por delante de las metas de atacar: mientras esta corre, aquellas no.
  */
 public class SquadGoal extends Goal {
 
@@ -23,10 +23,11 @@ public class SquadGoal extends Goal {
         setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
     }
 
-    private boolean waits() { return mob.squad() != null && mob.squad().waits(mob); }
+    /** Quieto en su sitio, mirando ahí, o null. */
+    private Vec3 rests() { return mob.squad() == null ? null : mob.squad().restsLookingAt(mob); }
 
     @Override
-    public boolean canUse() { return mob.squad() != null && (waits() || mob.squad().restsLookingAt(mob) != null); }
+    public boolean canUse() { return mob.mind().waits() || rests() != null; }
 
     @Override
     public boolean canContinueToUse() { return canUse(); }
@@ -39,8 +40,7 @@ public class SquadGoal extends Goal {
 
     @Override
     public void tick() {
-        if (mob.squad() == null) return;
-        Vec3 still = mob.squad().restsLookingAt(mob);
+        Vec3 still = rests();
         if (still != null) {
             mob.getNavigation().stop();
             mob.getLookControl().setLookAt(still.x, still.y, still.z, 10, 10);

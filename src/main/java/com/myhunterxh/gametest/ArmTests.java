@@ -4,12 +4,14 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
 import com.myhunterxh.common.registry.ModWorldNpcs;
+import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.items.NenImbuedItem;
 import com.myhunterxh.items.Origins;
 import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.system.FoeGrowth;
 import com.myhunterxh.quimera.AlchemyRecipes;
 import com.myhunterxh.weapon.Arm;
 import com.myhunterxh.weapon.Bleeding;
@@ -306,6 +308,7 @@ public final class ArmTests {
         Mob[] foes = new Mob[Venom.values().length];
         for (Venom venom : Venom.values()) helper.runAfterDelay(1 + venom.ordinal() * (READY + 5), () -> {
             foes[venom.ordinal()] = mob(helper, ModWorldNpcs.CAZADOR_RENEGADO.get(), 3.5, 2.5, 1000);
+            FoeGrowth.meet((WorldNpcEntity) foes[venom.ordinal()], p); // que se mida ya con él: si no, lo hace al primer golpe y le cambia el aura
             INenCapability theirs = NenCapabilityProvider.get(foes[venom.ordinal()]);
             theirs.setNenUnlocked(true);
             theirs.setMaxAura(500);

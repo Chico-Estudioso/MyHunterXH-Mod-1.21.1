@@ -311,9 +311,14 @@ public final class LetterTests {
         Runnable punch = () -> {
             foe.setHealth(1000);
             s.cap().setCurrentAura(s.cap().getMaxAura());
+            say("puño | cargado al {} %, postura {}, daño base {}, cae {}", one(s.p().getAttackStrengthScale(0.5F) * 100), s.cap().getActiveTechnique(), one((float) s.p().getAttributeValue(Attributes.ATTACK_DAMAGE)), one(s.p().fallDistance));
             s.p().attack(foe);
         };
-        play(helper, BLOW, () -> {}, punch,
+        play(helper, BLOW, () -> {}, punch, // el que abre la pelea no cuenta: se compara con uno de en medio
+                () -> {
+                    say("puño | el que abre la pelea {}", one(1000 - foe.getHealth()));
+                    punch.run();
+                },
                 () -> {
                     lost[0] = 1000 - foe.getHealth();
                     LetterStrike.blow(s.p(), Glyph.MARK, 100, foe);
