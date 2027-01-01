@@ -531,3 +531,22 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 | Cinco corazones (`five_hearts`) | `golpe` | Maestro | Cinco corazones flotando a la espalda, como máscaras | La mano entra en el pecho sin herida y se queda el latido. Si cae, su corazón se le va, llega a tu mano y se coloca detrás de ti. Al gastarlo se le abre una cara y se deshace; si te salva, uno se te mete en el pecho y te levanta |
 
 <!-- fin de las tablas -->
+
+### Las tres bestias de la Flauta
+
+Son tres instrumentos, y así se sabe de quién son aunque no haya nadie tocando. Ninguna tiene ojos: tienen agujeros, como los que tapa con los dedos quien toca, y se encienden
+cuando la flauta las llama.
+
+| | Bestia | Instrumento | En negro | Cómo ataca |
+|---|---|---|---|---|
+| 🎨 | La ancha de tres bocas (`flute_drum`) | Un tambor | Baja y ancha, con una corona de clavijas y una maza en la cola | Dos golpes en su propio lomo son el aviso. Muerde con la boca del medio y con dos castañuelas |
+| ⏳ | La larga que escupe | Una trompeta | Larga, con la boca en forma de campana | Coge aire, se hincha y sopla |
+| ⏳ | La que cae desde arriba | Un arpa | Dos alas con cuerdas | Salta, las cuerdas suenan y cae encima |
+
+![La ancha de tres bocas: cuatro vistas, en silueta y sus seis animaciones. Dibujo de Blockbench, no del juego](../img/modelo-flute-drum.png)
+
+- **Lo que comparten** está en `flauta.js`: los colores de la familia, los agujeros (`hole`) y la melodía con la que se encienden (`tune`). Las otras dos salen de ahí.
+- **Animaciones** (`flauta`, en `tipos.json`): `idle`, `walk`, `run`, `attack`, `born` (al llamarla) y `gone` (al irse). En `attack` las bocas se cierran a los 0,6 s, lo que ya tarda el
+  juego desde que avisa.
+- **Al engancharlas:** su propio dibujo en `ConjuredRenderer`, la luz teñida con el aura de quien toca y, con `visuals_3d` apagado, los cuerpos de hoy. El nombre de la primera,
+  «La de tres cabezas», pasa a «La de tres bocas».

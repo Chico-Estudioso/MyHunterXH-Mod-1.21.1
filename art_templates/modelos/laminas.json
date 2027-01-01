@@ -63,6 +63,14 @@
       { "id": "rush", "texto": "rush: alas abiertas y el horno a la vista mientras el Dragón muerde por delante", "giro": 30, "picado": 10, "alto": 4.4 }
     ]
   },
+  "flute_drum": {"titulo": "La ancha de tres bocas, la primera bestia de la Flauta", "propio": true, "centro": [0, 15, 0], "alto": 4.3, "al_lado": 40, "giro": 35, "alto_animacion": 3.7, "vistas": [[0, 6], [90, 4], [180, 8], [35, 24]], "animaciones": [
+    {"id": "idle", "texto": "idle: se da unos golpecitos en el lomo y las castañuelas le contestan, primero una y luego la otra", "tiempos": [0, 1.2, 2.1, 2.2, 2.86, 3.1, 3.72, 4.4]},
+    {"id": "walk", "texto": "walk: un golpe en el lomo por cada mano que pisa; los cascabeles suenan y las notas se encienden"},
+    {"id": "run", "texto": "run: un golpe por salto, con las tres bocas abiertas", "giro": 70},
+    {"id": "attack", "texto": "attack: dos golpes en el lomo, uno flojo y otro fuerte (aviso, 0,6 s). Salta y cierra las tres bocas, una detrás de otra", "tiempos": [0, 0.18, 0.3, 0.42, 0.54, 0.6, 0.66, 0.74]},
+    {"id": "born", "texto": "born: sale de un punto de un brinco, cae plantada, le brotan las clavijas en corro y estrena el parche", "tiempos": [0.06, 0.16, 0.26, 0.44, 0.6, 0.72, 0.94, 1.04], "centro": [0, 20, 0], "alto": 4.5},
+    {"id": "gone", "texto": "gone: un último golpe, se encoge y se apaga como una nota", "tiempos": [0, 0.14, 0.2, 0.36, 0.56, 0.68, 0.78, 0.86], "centro": [0, 20, 0], "alto": 4.5}
+  ]},
   "cerbero": {
     "titulo": "Cerbero, la bestia suelta", "color": "B0305A", "centro": [0, 19, 1], "alto": 4, "jugador": [-26, -20],
     "animaciones": [
