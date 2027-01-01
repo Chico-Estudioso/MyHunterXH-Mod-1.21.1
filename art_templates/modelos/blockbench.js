@@ -142,18 +142,20 @@
         hidden.forEach(o => { o.visible = true; });
         if (outline !== null) Canvas.outlines.visible = outline;
     };
-    T.pose = (name, t) => {
+    // over: otra que se ve a la vez, debajo. Para un gesto que solo mueve una parte del cuerpo, como graznar.
+    T.pose = (name, t, over) => {
         if (!name) { Modes.options.edit.select(); return; }
         if (!Modes.animate) Modes.options.animate.select();
         Animation.all.find(a => a.name === name).select();
+        Animation.all.forEach(a => { a.playing = a.name === name || a.name === over; });
         Timeline.setTime(t);
         Animator.preview();
     };
 
     // Una tira de fotogramas repartidos por la animación. Deja un PNG por fotograma: <base>_00.png, _01…
     // hold: [hueso, escala] para que se vea a una persona donde esté ese hueso, como cuando alguien la lleva cogida.
-    T.strip = (base, name, times, turn, tilt, at, size, w, h, hold) => {
-        times.forEach((t, i) => { T.pose(name, t); if (hold) T.carry(...hold); T.shot(base + '_' + String(i).padStart(2, '0') + '.png', turn, tilt, at, size, w, h); });
+    T.strip = (base, name, times, turn, tilt, at, size, w, h, hold, over) => {
+        times.forEach((t, i) => { T.pose(name, t, over); if (hold) T.carry(...hold); T.shot(base + '_' + String(i).padStart(2, '0') + '.png', turn, tilt, at, size, w, h); });
         return times.length;
     };
 
@@ -209,11 +211,11 @@
         if (!fused) T.undummy();
         if (c.suelo) T.floor(c.suelo);
         const poses = c.posturas ? c.posturas.momentos : []; // momentos sueltos en grande, que lamina.py repite en silueta
-        poses.forEach(([name, t], i) => { T.pose(name, t); T.shot(dir + 'postura_' + i + '.png', c.posturas.giro || 0, 6, c.centro, c.alto, Math.floor(1920 / poses.length), 440); });
+        poses.forEach(([name, t, over], i) => { T.pose(name, t, over); T.shot(dir + 'postura_' + i + '.png', c.posturas.giro || 0, c.posturas.picado || 6, c.posturas.centro || c.centro, c.posturas.alto || c.alto, Math.floor(1920 / poses.length), 440); });
         for (const [k, a] of c.animaciones.entries()) {
             const length = Animation.all.find(x => x.name === a.id).length, n = 8, loop = Animation.all.find(x => x.name === a.id).loop === 'loop';
             const times = a.tiempos || Array.from({ length: n }, (_, i) => length * i / (loop ? n : n - 1));
-            T.strip(dir + 'anim_' + String(k).padStart(2, '0'), a.id, times, a.giro === undefined ? c.giro : a.giro, a.picado === undefined ? 8 : a.picado, a.centro || c.centro, a.alto || c.alto_animacion, c.ancho || 240, 220, a.cogido);
+            T.strip(dir + 'anim_' + String(k).padStart(2, '0'), a.id, times, a.giro === undefined ? c.giro : a.giro, a.picado === undefined ? 8 : a.picado, a.centro || c.centro, a.alto || c.alto_animacion, c.ancho || 240, 220, a.cogido, a.encima_de);
             if (a.cogido) T.undummy(); // ancho: para lo que ocupa mucho a los lados, con menos fotogramas
         }
         T.undummy();

@@ -27,6 +27,10 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.139.0] — 2027-01-01 — Las formas de raza (en preparación)
+
+- **El cuervo** de la raza humana tiene cuerpo, textura y siete animaciones: mira a golpes, anda a saltitos, vuela, planea, grazna y se posa. Todavía no se ve en el juego. [Cómo es y cómo se engancha](docs/blockbench/FORMAS.md).
+
 ## [0.136.0] — 2027-01-01 — Los instructores, que se entiendan (#361)
 
 - **Los 62 Hatsus tienen quien los enseñe.** Ocho instructores ganan una cuarta técnica: Paso Relámpago (Killua), Lanza de Sangre (Leorio), Tormenta de Golpeos (Biscuit), Nova de Escarcha (Hisoka), Campo de Llamas (Razor), Cadena de Rayo (Silva), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging). Pide 60 usos y vínculo 45, lo que más de su rama. La Vena te deja elegir una antes.

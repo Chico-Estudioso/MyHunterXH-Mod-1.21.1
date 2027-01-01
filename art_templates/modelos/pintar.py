@@ -267,6 +267,13 @@ def tone(cube, face, p, s, t):
             v -= 0.24 * k
         if axis == 1:
             v = 0.80 + 0.05 * (noise(name, ix, iz // 3) - 0.5) + (opt.get("shade", 0.0) if opt.get("dark") else 0.0)  # dark: también por arriba
+    elif mat == "plumage":  # plumas pequeñas que se pisan hacia atrás, para lo que va a un píxel por unidad: «scales» ahí se queda liso
+        along, across = (p[2], p[1] if axis == 0 else p[0]) if axis != 2 else (h - p[1], p[0])
+        row = int(along // 3)
+        col = across + 1.5 * (row % 2)
+        down, side = along % 3, abs(col % 3 - 1.5)
+        v = LIGHT[face] * 0.6 + 0.80 + opt.get("shade", 0.0) + 0.09 * (noise(name, axis, row, int(col // 3)) - 0.5) + 0.05 * (p[1] / h - 0.5)
+        v += (0.11 if side < 0.8 else -0.17) if down > 2 else (0.02 if side < 0.8 else -0.04) - (0.09 if down < 1 else 0.0)
     elif mat == "feather":
         flow = {"z": 2, "y": 1, "down": 1}[opt.get("flow", "z")]
         wide = 0 if size[0] > 1 and axis != 0 else 1 if flow == 2 else 2

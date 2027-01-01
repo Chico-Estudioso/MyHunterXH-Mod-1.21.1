@@ -404,6 +404,19 @@ aguanta, y `-fuera`.
 | `calamidad-numa-sale` | El charco se abre y ella se descuelga de él. No atraviesa el altar | 👁️ |
 | `calamidad-*-despierta`, `-despierta-ojos` | Va teñida de su color, y se distingue de la normal | 👁️ |
 
+## Las formas de raza
+
+**Todavía no se pueden sacar:** antes hay que engancharlas en `client/race/form/`. Cómo es cada una: [`FORMAS.md`](blockbench/FORMAS.md).
+
+| Foto | Está bien si… | |
+|---|---|---|
+| El cuervo, posado junto a un jugador | No le llega a la cintura. Plumas moradas y azules, ojos encendidos y los pies en el suelo | ⬜ |
+| El cuervo, a saltitos | Los pies no patinan y no se hunden | ⬜ |
+| El cuervo, planeando, desde atrás y arriba | Se ve un solo par de alas, con las puntas abiertas. Las plegadas no asoman | ⬜ |
+| El cuervo, graznando en el suelo y volando | Abre el pico las dos veces, y en el aire no deja de volar | ⬜ |
+| El cuervo, al posarse | Las alas pasan de abiertas a plegadas sin verse las dos a la vez | ⬜ |
+| El cuervo, de noche | Solo brillan los ojos | ⬜ |
+
 ## Lo que ha salido mal
 
 Una línea por cosa: nombre de la foto, qué se ve y qué debería verse.

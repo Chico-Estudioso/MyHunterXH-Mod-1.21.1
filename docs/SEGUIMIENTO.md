@@ -1147,10 +1147,20 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T537 | La nube | #361 | 🔀 | `/hxh aldea combate cloud`. ¿Distingues al de verdad? **¿Cuál de los cuatro te gusta menos?** |
 | T538 | Tu gente | #361 | 🔀 | El carnet, cuarta pestaña, antes y después de entrar en la aldea |
 | T539 | Los Hatsus de la aldea | #361 | 🔀 | `/hxh raza <cuál>` y `/hxh raza aldea`. Los seis. ¿Alguno no sirve para nada? |
+| T541 | El cuervo, la forma de la raza humana | Sin PR | 🔀 | Cuando se enganche: posado, a saltitos, subiendo, planeando, graznando en el suelo y volando, y al posarse. ¿Se ve vivo? ¿Patinan los pies? |
 
 ---
 
 ## Diario
+
+### 2027-01-01 — El cuervo, vestido (las formas de raza, a medias, sin PR)
+
+- **Aprobado por el autor:** las seis siluetas. Rampage se queda como está, aunque de lejos parezca una araña: lo suyo será una textura muy hostil, que de cerca se vea el monstruo.
+- **Hecho:** el cuervo, con su textura, los ojos encendidos y sus siete animaciones. [Su lámina](img/modelo-form-crow.png) es un dibujo de Blockbench. El morado de las plumas le ha encantado al autor: se queda.
+- **Para reutilizar:** `cuervo.js` y `cuervo_mueve.js`, que le valen a la Bandada de la aldea, y el material `plumage`, de plumas pequeñas.
+- **Para quien lo enganche:** [`blockbench/FORMAS.md`](blockbench/FORMAS.md). Graznar va en su propio controlador.
+- **Falta:** que el autor vea la lámina. Después, y de uno en uno, el Armazón, Rampage, el lobo, la orca y el murciélago.
+- **Sin probar en juego:** T541. El cuervo todavía no sale en el juego.
 
 ### 2027-01-01 — Las seis formas de raza, en negro (a medias, sin PR)
 

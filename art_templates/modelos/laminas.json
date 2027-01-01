@@ -703,5 +703,90 @@
         ]
       }
     ]
+  },
+  "form_crow": {
+    "titulo": "form_crow: el cuervo, la forma de la raza humana",
+    "propio": true,
+    "centro": [0, 30, 0],
+    "alto": 4.7,
+    "al_lado": 30,
+    "jugador": [0, 0, 1.875],
+    "vistas": [
+      [0, 4],
+      [90, 4],
+      [180, 10],
+      [35, 14]
+    ],
+    "posturas": {
+      "texto": "De cerca: posado, torciendo la cabeza, graznando, planeando y con las alas arriba",
+      "momentos": [
+        ["idle", 0],
+        ["idle", 1.2],
+        ["caw", 0.24, "idle"],
+        ["glide", 0],
+        ["fly", 0.07]
+      ],
+      "giro": 48,
+      "picado": 10,
+      "centro": [0, 11, -1],
+      "alto": 2.9
+    },
+    "alto_animacion": 2.5,
+    "giro": 70,
+    "animaciones": [
+      {
+        "id": "idle",
+        "texto": "idle: mira a golpes, tuerce la cabeza, se agacha a ver algo del suelo y se sacude",
+        "tiempos": [0, 0.62, 1.2, 2.0, 2.45, 3.2, 4.25, 4.33],
+        "giro": 30,
+        "alto": 2,
+        "centro": [0, 9.5, -2]
+      },
+      {
+        "id": "hop",
+        "texto": "hop: a saltitos, con los dos pies a la vez",
+        "centro": [0, 12, 0]
+      },
+      {
+        "id": "fly",
+        "texto": "fly: baja el ala abierta y la sube doblada por la muñeca",
+        "alto": 3.3,
+        "giro": 30,
+        "centro": [0, 12, 0]
+      },
+      {
+        "id": "glide",
+        "texto": "glide: planea, con las puntas abiertas como dedos, y mira abajo a los dos lados",
+        "alto": 3.3,
+        "giro": 20,
+        "picado": 28,
+        "centro": [0, 10, 0]
+      },
+      {
+        "id": "flap",
+        "texto": "flap (0,4 s): las alza y las baja de un golpe. Sale de planear y vuelve a planear",
+        "tiempos": [0, 0.06, 0.12, 0.17, 0.21, 0.27, 0.33, 0.4],
+        "alto": 3.3,
+        "giro": 50,
+        "centro": [0, 12, 0]
+      },
+      {
+        "id": "caw",
+        "texto": "caw (0,6 s): encoge el cuello (aviso) y suelta el graznido. Solo mueve del cuello al pico: vale posado y volando",
+        "tiempos": [0, 0.08, 0.12, 0.17, 0.2, 0.3, 0.4, 0.5],
+        "alto": 1.9,
+        "giro": 60,
+        "centro": [0, 11, -3],
+        "encima_de": "idle"
+      },
+      {
+        "id": "land",
+        "texto": "land (0,5 s): frena con las alas, pone las patas por delante, se hunde y las recoge",
+        "tiempos": [0, 0.08, 0.16, 0.22, 0.28, 0.34, 0.38, 0.5],
+        "giro": 25,
+        "alto": 3.3,
+        "centro": [0, 12, 0]
+      }
+    ]
   }
 }

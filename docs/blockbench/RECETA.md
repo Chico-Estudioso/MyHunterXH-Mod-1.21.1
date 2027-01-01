@@ -83,6 +83,9 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `muchas_patas.js` | Patas de bicho, las que sean: se dice la cadera y dónde pisa (`leg`), y las rodillas salen solas. `walk` las hace andar sin patinar y `solve` las lleva adonde se diga. Lo estrena la cucaracha |
 | `reptar.js` | Un cuerpo largo que va por un camino, de la cola a la cabeza: reptar, erguirse, enterrarse (`slide`). El lomo queda siempre hacia arriba. Para lo que se enrosca en el aire, `curvas.js`. Lo estrena el gusano |
 | `gestos_jefe.js` | Los gestos que piden todos, a la medida de cada cuerpo: rodilla en tierra, aturdido, vencido, cambio de fase, lanzar, golpe corto, saludar, hablar, sentarse y frenar |
+| `cuervo.js` y `cuervo_mueve.js` | Un pájaro entero, con las alas abiertas y plegadas, y cómo anda a saltitos, vuela, planea y se posa. Con `plain`, más sencillo, para dibujar muchos. Las patas se doblan solas: se dice dónde está el pie. Lo usan [la forma de cuervo](FORMAS.md) y, cuando se haga, la Bandada |
+| `plumage`, en `pintar.py` | Plumas pequeñas que se pisan. Para lo que va a un píxel por unidad, donde `scales` se queda liso |
+| `encima_de`, en `laminas.json` | Un gesto que solo mueve una parte del cuerpo, dibujado encima de otra animación: `"encima_de": "idle"` |
 
 **Se reutilizan el esqueleto y la base del movimiento. Nunca la silueta ni el golpe.** El Pegaso sale de `cuatro_patas.js` sin cambiarle nada: si se toca ese archivo, su `.json` tiene que
 seguir saliendo igual.
