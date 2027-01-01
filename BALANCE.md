@@ -1244,6 +1244,7 @@ Diseño: [`docs/DISENO-RIVALES.md`](docs/DISENO-RIVALES.md). La regla es que **s
 | Espera después su técnica | 3 s |
 | Corta | 10 ticks de gesto. Pega ×0,6 |
 | Choca, si no chocas tú | 46 ticks, y los 14 últimos con la línea marcada. Pega ×1,5 |
+| Quien dispara | Lo que contesta quita la mitad |
 | Se le cae lo que junta | Con un golpe del 6 % de su vida |
 | Se aparta | Por debajo del 35 % de su vida. Vuelve con el 60 % o a los 8 s |
 | Su doble | 8 s |

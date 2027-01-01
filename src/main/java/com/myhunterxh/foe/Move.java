@@ -1,5 +1,6 @@
 package com.myhunterxh.foe;
 
+import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.AbstractNenNpc;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -34,6 +35,6 @@ abstract class Move {
     /** De donde salen las cosas que lanza. */
     final Vec3 hand() { return foe.getEyePosition().add(0, -0.3, 0).add(foe.getLookAngle().scale(0.6)); }
 
-    /** Esa parte de lo que quita su golpe de siempre. */
-    final float bite(double share) { return (float) (foe.getAttributeValue(Attributes.ATTACK_DAMAGE) * share); }
+    /** Esa parte de lo que quita su golpe de siempre. Quien tira de lejos falla más de la mitad de lo que tira, así que esto le quita menos. */
+    final float bite(double share) { return (float) (foe.getAttributeValue(Attributes.ATTACK_DAMAGE) * share * (foe.shoots() ? NenConfig.COMMON.mindArcher.get() : 1)); }
 }

@@ -1,6 +1,7 @@
 package com.myhunterxh.gametest;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.dimension.continent.Hollow;
 import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.nen.HunterRole;
@@ -102,6 +103,9 @@ public final class TourneyTests {
         float lost, last;
         /** La vida de quien ha salido: cada vez es otra, así que se compara lo que se tarda por punto de vida. */
         double life, firstLife;
+        /** Sin saber cuál de los que vuelan es, acierta las veces que tocan, ni una más: si fuera al azar, un día de suerte mediría como si lo supiera. */
+        double luck;
+        boolean flying, lucky;
 
         Fight(GameTestHelper helper, Round round) {
             super(helper, new BlockPos(FAR, 0, FAR + (1 + round.ordinal()) * APART), HUNTER, HunterRole.HUNTER);
@@ -115,6 +119,8 @@ public final class TourneyTests {
             this.knows = knows;
             ticks = swings = took = opens = fought = 0;
             lost = 0;
+            luck = 0.5;
+            flying = false;
             p.removeAllEffects();
             p.setHealth(p.getMaxHealth());
             last = p.getHealth();
@@ -178,8 +184,16 @@ public final class TourneyTests {
                 CastEntity owed = twins.owing();
                 return !knows || owed == null || !up.contains(owed) ? near : owed;
             }
-            if (bout instanceof CloudBout cloud && !cloud.flock().isEmpty()) {
-                return knows ? bout.foes().getFirst() : cloud.flock().stream().min(Comparator.comparingDouble(f -> f.distanceToSqr(p))).orElseThrow();
+            if (bout instanceof CloudBout cloud) {
+                List<CastEntity> flock = cloud.flock();
+                CastEntity he = bout.foes().getFirst();
+                if (!flying && !flock.isEmpty()) {
+                    luck += NenConfig.COMMON.tourneyWrong.get() / (double) flock.size();
+                    lucky = luck >= 1;
+                    if (lucky) luck--;
+                }
+                flying = !flock.isEmpty();
+                if (flying) return knows || lucky ? he : flock.stream().filter(f -> f != he).min(Comparator.comparingDouble(f -> f.distanceToSqr(p))).orElse(he);
             }
             return near;
         }

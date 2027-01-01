@@ -25,7 +25,7 @@ Paso 1 del [bloque grande](DISENO-BLOQUE-GRANDE.md#1--rivales-que-piensan). **Es
 - **Tarda lo que una persona:** entre 7 y 12 ticks en darse cuenta, según su nivel, y luego el gesto.
 - **No se aprende lo que no ha visto:** ni lo que te haces a ti, ni lo que no llega a salir, ni lo que va con In. Una técnica de dos toques cuenta una vez.
 - **No contesta siempre:** dos de cada tres veces. Después descansa seis segundos, y mientras uno contesta los demás esperan. En un campamento, solo contesta aquel a quien le toca pelear.
-- **Gasta su turno.** Lo que hace por una costumbre es en vez de pegar y en vez de su técnica; quien dispara tampoco suelta flechas mientras contesta ni en los tres segundos de después. Por eso saber más no es pegar más, y la CI lo mide.
+- **Gasta su turno.** Lo que hace por una costumbre es en vez de pegar y en vez de su técnica; quien dispara tampoco suelta flechas mientras contesta ni en los tres segundos de después. Y lo que contesta quien dispara quita la mitad, porque a quien está quieto no le falla y las flechas sí. Por eso saber más no es pegar más, y la CI lo mide.
 - **Sin Nen no ve tu aura.** Los de la calle empiezan a cortar cuando despiertan. Un jefe de la mafia no lo necesita para mandar.
 
 ## Quién sabe qué
