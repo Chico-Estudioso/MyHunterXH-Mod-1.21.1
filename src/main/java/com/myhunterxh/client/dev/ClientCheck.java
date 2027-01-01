@@ -33,7 +33,10 @@ import com.myhunterxh.client.screen.ClanScreen;
 import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.dimension.Landing;
 import com.myhunterxh.dimension.continent.Hollow;
+import com.myhunterxh.village.Passers;
 import com.myhunterxh.village.Round;
+import com.myhunterxh.village.Saying;
+import com.myhunterxh.village.Sayings;
 import com.myhunterxh.village.VillageState;
 import net.minecraft.Util;
 import net.minecraft.client.multiplayer.PlayerInfo;
@@ -118,6 +121,7 @@ import com.myhunterxh.network.StartCastPacket;
 import com.myhunterxh.network.StopCastPacket;
 import com.myhunterxh.phone.Compass;
 import com.myhunterxh.phone.PhoneLogic;
+import com.myhunterxh.plot.Cast;
 import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.race.birth.BirthHatsu;
 import com.myhunterxh.race.birth.Births;
@@ -3660,6 +3664,7 @@ public final class ClientCheck {
         }));
         then(12, () -> { if (NenCapabilityProvider.get(mc.player).village().wins(Hollow.HUMANA) != Round.TWINS.ordinal()) error("El cliente no se entera de cómo lleva el torneo"); });
         screen(mc, "gente-torneo", () -> new PeopleScreen(null));
+        cannibals(mc);
         origin(mc);
         then(1, () -> server(p -> {
             NenCapabilityProvider.get(p).village().load(new CompoundTag());
@@ -3673,6 +3678,21 @@ public final class ClientCheck {
             INenCapability cap = NenCapabilityProvider.get(mc.player);
             if (cap.hasLearnedHatsu("mollogones") || cap.hasLearnedHatsu("dentellada")) error("Al cambiar de raza se quedan los Hatsus de la otra");
         });
+    }
+
+    /** Los dos caníbales de cerca, y la más larga de sus frases, a medias y entera: lo que quiere decir tiene que caber en el cuadro. */
+    private static void cannibals(Minecraft mc) {
+        then(1, () -> { inside(mc); server(p -> {
+            clearStage(p);
+            p.setYRot(0); // salen delante de donde mira
+            if (!Passers.call(p, Race.CANIBAL)) error("No hay caníbales que enseñar");
+        }); });
+        then(20, () -> look(mc, new Vec3(0, 1.75, 0.4), new Vec3(0, 1.0, 3.5)));
+        then(12, () -> photo(mc, "gente-canibales"));
+        then(1, () -> { inside(mc); ClientSpeech.clear(); server(p -> Sayings.tell(p, Cast.BOCA_VECINA, Saying.ANGEL)); });
+        then(62, () -> photo(mc, "gente-canibal-habla"));
+        then(110, () -> photo(mc, "gente-canibal-habla-fin"));
+        then(1, () -> { ClientSpeech.clear(); server(Passers::forget); });
     }
 
     /** La forma de cada raza: el botón del menú, los segundos de cambiar, las cuatro de viaje por delante, por detrás y desde los ojos, y la barra de las de pelea. */
