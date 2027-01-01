@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** Los doce de la serie, los enemigos nuevos y la gente de las tramas con su cuerpo: de frente, de espaldas, andando, pegando y lanzando; en una pantalla; y, con los efectos en 3D apagados, con el de siempre. Y quien solo tiene skin, quieto: también las veinte caras de los cazadores furtivos. */
+/** Los doce de la serie, los enemigos nuevos y la gente de las tramas, también en sus otras versiones, con su cuerpo: de frente, de espaldas, andando, pegando y lanzando; en una pantalla; y, con los efectos en 3D apagados, con el de siempre. Y quien solo tiene skin, quieto: también las veinte caras de los cazadores furtivos. */
 final class BodyCheck {
 
     private static final String[] WHO = {"gon", "killua", "kurapika", "leorio", "netero", "biscuit", "silva", "ging", "morel", "shizuku", "kortopi", "pairo"};
@@ -26,6 +26,9 @@ final class BodyCheck {
     private static final String[] FOES = {"despierta_contigo", "perseguidor_nen", "tirador_nen", "veterano_mafia", "escudo_nen", "el_primero"};
     private static final String[] PLOTS = {"personaje#vesna", "personaje#abel", "personaje#hugo", "personaje#dalia", "personaje#osvaldo", "personaje#lazaro", "personaje#ala_huesped",
             "personaje#ala_mayor"};
+    /** Cada persona, al lado de sus otras versiones. */
+    private static final String[] VERSIONS = {"personaje#vesna", "personaje#vesna_joven", "personaje#abel", "personaje#abel_joven", "personaje#hugo", "personaje#hugo_joven",
+            "personaje#dalia", "personaje#dalia_cara", "personaje#osvaldo", "personaje#osvaldo_hoy", "personaje#osvaldo_gafas"};
     /** Con la skin del autor y el cuerpo de un jugador: los tres mercaderes y los dos caníbales. */
     private static final String[] SKINS = {"comerciante_ambulante", "mercader_tematico", "mercado_negro", "personaje#boca_vecino", "personaje#boca_vecina"};
     /** Las veinte de los cazadores furtivos, en dos tandas: novatos y veteranos, y élite y mandos. */
@@ -42,6 +45,7 @@ final class BodyCheck {
         plan(mc, WHO, "serie");
         plan(mc, FOES, "gente-enemigos");
         plan(mc, PLOTS, "gente-trama");
+        plan(mc, VERSIONS, "gente-trama-versiones");
         skins(mc, SKINS, "gente-skins");
         skins(mc, POACHERS, "gente-furtivos");
         skins(mc, POACHER_CHIEFS, "gente-furtivos-mandos");
