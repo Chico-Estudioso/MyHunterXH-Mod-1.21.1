@@ -43,7 +43,20 @@ public final class CalderaPlans {
     private CalderaPlans() {}
 
     /** La encendida. */
-    static void lit(SitePen p) { whole(p, "press"); }
+    static void lit(SitePen p) {
+        whole(p, "press");
+        p.npc(-21, 1, 19, "virsical", 0);
+        p.npc(-3, 1, 18, "ronoban", 0);
+    }
+
+    // ── Los instructores ──────────────────────────────────────────────────────
+
+    /** Dónde está Sosta en la celda de la tomada, y dónde Ínfernal: dentro del último horno o, con él encendido, delante. */
+    public static final int[] CELL = {13, -9, -4}, OVEN = {12, 1, -11}, FREE = {12, 1, -6};
+    /** Lo que ocupan la celda y ese horno: las de antes de que vivieran ahí no los tienen. */
+    public static final int[] CELL_BOX = {11, -10, -7, 16, -4, -1}, OVEN_BOX = {11, 1, -12, 13, 3, -8};
+    /** La casa que enterró Virsical: debajo mismo de la puerta de la fábrica. */
+    public static final int[] BURIED = {2, 1, 17};
 
     private static void whole(SitePen out, String keeper) {
         ground(out);
@@ -118,6 +131,9 @@ public final class CalderaPlans {
         p.npc(-9, -9, -4, "post", "cellar", 90);
         p.npc(4, -9, 1, "post", "cellar", 90);
         p.npc(0, -9, -4, "lead", "cellar", 90);
+        // La reja de la celda, con un hueco por el que se habla y se tiran las cartas.
+        p.box(11, -9, -5, 11, -7, -3, (x, y, z) -> y == -8 && z == -4 ? null : "iron_bars");
+        p.npc(CELL[0], CELL[1], CELL[2], "sosta", 90);
     }
 
     /** Lo que han encontrado por el pueblo, atravesado en la calle. Se pasa por un lado. */
@@ -211,6 +227,10 @@ public final class CalderaPlans {
         p.box(20, -2, BEND + WET, 20, 0, BEND + WET, "ladder[facing=north]");
         p.set(20, 1, BEND + WET + 1, SitePen.AIR);
         p.chest(0, -9, 3, "north", SitePen.Loot.CAMP);
+        // Alguien ha vaciado el último horno y se ha metido dentro. Se entra por la boca.
+        p.clear(11, 1, -12, 13, 3, -9);
+        p.clear(12, 1, MOUTH, 12, 2, MOUTH);
+        p.npc(OVEN[0], OVEN[1], OVEN[2], "infernal", 0);
     }
 
     /** Cómo está eso cuando no hay fuego, ni agua, ni nadie. */
@@ -641,6 +661,19 @@ public final class CalderaPlans {
         for (int[] web : new int[][] {{-10, -5, -11}, {10, -5, 3}, {3, -5, -11}, {-9, -5, 3}, {5, -9, -4}}) p.set(web[0], web[1], web[2], "cobweb");
         p.set(0, -9, -8, "lectern[facing=south]");
         p.set(0, -5, -4, "soul_lantern[hanging=true]");
+        cell(p);
+    }
+
+    /** Detrás de la pared del este. En la tomada es una celda; en las otras dos, un cuarto abierto con las mismas cosas. */
+    private static void cell(SitePen p) {
+        p.room(11, -10, -7, 16, -5, -1, SOOT, of("deepslate_tiles", "cracked_deepslate_tiles", "cobbled_deepslate"));
+        p.box(12, -4, -7, 16, -4, -1, "deepslate_bricks");
+        p.clear(11, -9, -5, 11, -7, -3);
+        p.box(14, -9, -6, 15, -9, -6, "hay_block");
+        p.set(15, -9, -2, "water_cauldron[level=2]");
+        p.set(14, -9, -2, "barrel[facing=up]");
+        p.set(14, -8, -2, "candle[candles=2,lit=true]");
+        p.set(15, -5, -4, "chain");
     }
 
     // ── La plaza ──────────────────────────────────────────────────────────────
@@ -651,6 +684,7 @@ public final class CalderaPlans {
         String[] cloths = {"orange", "red", "green"};
         int[] at = {9, 18, -21};
         for (int i = 0; i < 3; i++) stall(p.turned(at[i], 0, 20, 2), cloths[i]);
+        holes(p);
         p.npc(9, 1, 19, "trader", 0);
         p.npc(18, 1, 19, "grocer", 0);
         p.npc(-4, 1, 22, "walker", 90);
@@ -670,6 +704,16 @@ public final class CalderaPlans {
         p.box(-3, 4, -2, 3, 4, 2, (x, y, z) -> (x & 1) == 0 ? cloth + "_wool" : "white_wool");
         p.set(-1, 1, 1, "barrel[facing=up]");
         p.set(1, 1, 1, "composter");
+    }
+
+    /** El tercer puesto tiene más agujeros que mostrador, y los hay también por el suelo. */
+    private static void holes(SitePen p) {
+        for (int x = -22; x <= -20; x++) p.set(x, 1, 21, SitePen.AIR);
+        for (int[] at : new int[][] {{-19, 16}, {-23, 15}, {-18, 24}}) {
+            p.box(at[0] - 1, 0, at[1] - 1, at[0] + 1, 0, at[1] + 1, (x, y, z) -> SitePen.chance(x, 4, z) < 0.6 ? "coarse_dirt" : null);
+            p.set(at[0], 0, at[1], SitePen.AIR);
+            p.set(at[0], -1, at[1], "coarse_dirt");
+        }
     }
 
     /** Se oye en todo el valle. */

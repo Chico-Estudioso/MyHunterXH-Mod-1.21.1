@@ -18,6 +18,7 @@ import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas;
 import com.myhunterxh.mentor.BondState;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Teacher;
+import com.myhunterxh.mentor.post.Post;
 import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.NenType;
@@ -113,6 +114,8 @@ public class HunterPhoneScreen extends PickScreen {
     private final ColiseumPanel coliseum = new ColiseumPanel(this);
     private final MissionPanel missions = new MissionPanel(this, new MissionPanel.Doors(this::openContacts, () -> tab(Tab.COLISEUM.ordinal())));
     private Tab tab = Tab.CONTACTS;
+    /** En la ficha de un instructor, lo que ha escrito en vez de lo que enseña. */
+    private boolean notes;
 
     public HunterPhoneScreen(String unlockedCsv, String playerCsv, String bestiaryCsv, String story, boolean caldera) {
         super(Component.translatable("item.myhunterxh.hunter_phone"));
@@ -165,6 +168,23 @@ public class HunterPhoneScreen extends PickScreen {
 
     /** Deja elegido a un instructor. */
     public HunterPhoneScreen show(Teacher t) { return show(t.id); }
+
+    /** Lo mismo, con sus mensajes ya abiertos. */
+    public HunterPhoneScreen notes(Teacher t) {
+        show(t);
+        notes = true;
+        return this;
+    }
+
+    /** Al cambiar de persona se vuelve a su ficha. */
+    @Override
+    protected void select(int i) {
+        super.select(i);
+        notes = false;
+    }
+
+    @Override
+    protected void picked(int i, int button, boolean again) { if (!again) notes = false; }
 
     private HunterPhoneScreen show(String who) {
         for (int i = 0; i < people.size(); i++) if (people.get(i).is(who)) select(i);
@@ -293,7 +313,7 @@ public class HunterPhoneScreen extends PickScreen {
                 Person p = people.get(i);
                 cell(g, x, y, w, h, on, hover, color(p));
                 INenCapability cap = ClientNenData.localPlayer();
-                String note = p.known() && cap != null ? "♥ " + Bonds.points(cap, p.teacher()) : "";
+                String note = p.known() && cap != null ? (cap.post().isUnread(p.teacher()) ? "§6✉§r " : "") + "♥ " + Bonds.points(cap, p.teacher()) : "";
                 NenUI.fitText(g, this.font, name(p), x + 8, ty, w - 16 - this.font.width(note), p.open() ? on ? GOLD : TEXT : OFF);
                 g.drawString(this.font, note, x + w - 5 - this.font.width(note), ty, LOVE, false);
             }
@@ -457,6 +477,7 @@ public class HunterPhoneScreen extends PickScreen {
     /** Sus técnicas, seguidas; las que ya sabe, en verde. */
     private static Component teaches(INenCapability cap, Teacher t) {
         MutableComponent all = Component.empty();
+        if (t.umbrella().isBare()) return tr("contact.teaches", Component.translatable(t.umbrella().nameKey()).withStyle(cap.hasUnlockedUmbrella(t.umbrella().id()) ? ChatFormatting.GREEN : ChatFormatting.WHITE));
         for (HatsuUmbrellas.Node n : t.umbrella().nodes()) {
             HatsuTechnique tech = HatsuRegistry.get(n.techniqueId());
             if (tech == null) continue;
@@ -490,6 +511,16 @@ public class HunterPhoneScreen extends PickScreen {
         }
         NenUI.fitText(g, this.font, kind(t), tx, ty, tw, DIM);
         ty += 13;
+        if (notes && !cap.post().last(t).isEmpty()) {
+            for (int note : cap.post().last(t)) {
+                Component text = Post.note(t, note);
+                int from = ty + 4, rows = this.font.split(text, tw - 8).size();
+                if (note != cap.post().last(t).getFirst() && from + rows * 10 + 6 > y + h - 22) break; // los botones van debajo
+                ty = lines(g, text, tx + 6, from + 3, tw - 8, rows, TEXT) + 3;
+                g.fill(tx, from, tx + 2, ty, color(p));
+            }
+            return;
+        }
         Bonds.Level level = Bonds.level(cap, t), next = level.next();
         int points = Bonds.points(cap, t);
         g.drawString(this.font, level.label(), tx, ty, LOVE, false);
@@ -596,10 +627,17 @@ public class HunterPhoneScreen extends PickScreen {
                 if (people.isEmpty()) return out;
                 Person p = people.get(Math.min(sel, people.size() - 1));
                 int bx = x + 118, bw = w - 118;
+                INenCapability cap = ClientNenData.localPlayer();
+                if (p.known() && cap != null && !cap.post().last(p.teacher()).isEmpty()) {
+                    bw -= 26;
+                    out.add(new Act(Component.literal(notes ? "♥" : cap.post().isUnread(p.teacher()) ? "§6✉" : "✉"), bx + bw + 4, y, 22, 18, true, () -> {
+                        notes = !notes;
+                        if (notes && cap.post().read(p.teacher())) PacketDistributor.sendToServer(new PhoneActionPacket("note:" + p.teacher().id));
+                    }));
+                }
                 boolean both = p.contact() != null && p.known();
                 int half = both ? (bw - 4) / 2 : bw;
                 if (p.contact() != null) out.add(new Act(tr("contact.ring"), bx, y, half, 18, p.calls(), () -> send("call:" + p.contact().id)));
-                INenCapability cap = ClientNenData.localPlayer();
                 if (p.known() && cap != null) {
                     boolean comes = hasSignal() && Bonds.refusal(this.minecraft.player, cap, p.teacher()) == null;
                     out.add(new Act(tr(hasSignal() ? "contact.visit" : "contact.no_signal"), both ? bx + half + 4 : bx, y, half, 18, comes, () -> send("visit:" + p.teacher().id)));

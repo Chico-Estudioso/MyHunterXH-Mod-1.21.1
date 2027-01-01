@@ -41,6 +41,17 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.167.0] — 2027-01-01 — Doce instructores nuevos, y los líos entre ellos (#NUEVO)
+
+- **Doce instructores más:** Machi, Kalluto, Melody, Nobunaga, Komonrra, Kuin Lila, Porporoncho Sharp, Quilate, Virsical, Ronoban, Sosta e Ínfernal. Cada uno está en su sitio y pide lo suyo. [Quién es quién](docs/GUION-INSTRUCTORES.md#cómo-han-quedado-los-doce).
+- **Dieciocho de los Hatsus nuevos ya se consiguen jugando,** con quien los enseña. Nobunaga no enseña ninguno: entrena las armas y el Shu.
+- **Siete casas nuevas en el mundo:** una sastrería, un templete de papel, una sala vacía, un claro en silencio, una casa de baños, un molino y una casa pintada.
+- **Cuatro viven en las Calderas,** y Quilate cambia de pueblo cada semana.
+- **Te escriben al Teléfono,** uno al día como mucho. Cuanto más os lleváis, más cuentan.
+- **Ocho asuntos entre dos.** Tres recados y una escena al final. Cada uno da una pegatina para la túnica, y lo que arregles sigue arreglado al renacer.
+- **Cada recado es una misión:** dice a quién, qué llevas y dónde está.
+- Para probar: `/hxh instructor <quién>`, `/hxh instructor mensaje` y `/hxh instructor asunto <cuál>`.
+
 ## [0.165.0] — 2027-01-01 — La misma persona, de joven y ahora (#371)
 
 - **Las otras seis caras de las tramas** salen ya de las nuevas: Vispen, Mateo y Estrada de jóvenes, Luna Fall con la cara al aire y Lance de ahora, sin gafas y con ellas. Mismos rasgos, mismos colores y misma ropa, y solo cambia lo que cuenta cada una. [Cada persona junto a sus otras versiones](docs/blockbench/GENTE.md#la-misma-persona-en-otra-versión).

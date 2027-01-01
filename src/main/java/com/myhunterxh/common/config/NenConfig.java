@@ -688,6 +688,8 @@ public final class NenConfig {
 
     // --- Conocer a los instructores ---
     public final ModConfigSpec.IntValue meetFar, meetRing, meetHold, meetBite, meetRows, meetCopies, meetHour, meetHours, meetNotes;
+    public final ModConfigSpec.IntValue meetStitches, meetDoll, meetSong, meetCatches, meetTired, meetDrawing, meetDebt, meetScraps, meetSears, postWait;
+    public final ModConfigSpec.BooleanValue postOn;
 
     // --- XP de cazador ---
     public final ModConfigSpec.IntValue xpKillNoNen;
@@ -896,7 +898,7 @@ public final class NenConfig {
     // --- Las cuatro armas de Nen y los venenos ---
     public final ModConfigSpec.IntValue armBleedSeconds, armBleedStacks, armGuardWindow, armGuardWait, armCutLasts, armHookWait, armDisarmWait, armDisarmTicks, armFanTurns, armFanWait,
             venomHits, venomWait, venomSlow, venomBlind, venomHush;
-    public final ModConfigSpec.DoubleValue armBleedShare, armGuardBoss, armCutRange, armCutPower, armHookRange, armHookDamage, armHookPull, armDisarmWeak, armFanRange, armFanDamage, armFanPush, armFanFall,
+    public final ModConfigSpec.DoubleValue armBleedShare, armGuardBoss, armCutRange, armCutPower, armHookRange, armHookDamage, armHookPull, armDisarmWeak, armFanRange, armFanDamage, armFanPush, armFanFall, armDrillShu,
             venomLeech, venomLate, venomUsedTo;
 
     // --- Talismanes de Nen (bonus por tipo, escalado por afinidad) ---
@@ -1669,6 +1671,7 @@ public final class NenConfig {
         armFanRange = b.comment("Abanico: bloques a los que llega la rafaga").defineInRange("fan_range", 6.0, 1.0, 64.0);
         armFanDamage = b.comment("Abanico: dano de una rafaga entera").defineInRange("fan_damage", 3.0, 0.0, 1000.0);
         armFanPush = b.comment("Abanico: lo que empuja una rafaga entera").defineInRange("fan_push", 1.5, 0.0, 10.0);
+        armDrillShu = b.comment("Con lo que ensena Nobunaga: cuanto dura el Shu en una de las cuatro, en veces lo normal").defineInRange("drill_shu", 2.0, 1.0, 100.0);
         b.pop();
 
         b.comment("Los venenos con los que se impregna un arma. Ninguno quita vida").push("venoms");
@@ -2506,6 +2509,17 @@ public final class NenConfig {
         meetHour = b.comment("Morel: segundos que dura cada hora de la noche.").defineInRange("hour_seconds", 30, 5, 600);
         meetHours = b.comment("Morel: horas que tiene que aguantar la luz.").defineInRange("light_hours", 10, 1, 24);
         meetNotes = b.comment("Ging: bloques que hay de una nota a la siguiente.").defineInRange("note_blocks", 80, 20, 400);
+        meetStitches = b.comment("Machi: puntadas que da mientras se sujeta a quien esta en la cama.").defineInRange("stitches", 12, 1, 60);
+        meetDoll = b.comment("Kalluto: segundos que hay que llevar encima el muneco de papel. Un dia de Minecraft son 1200, y dormir tambien cuenta.").defineInRange("doll_seconds", 1200, 30, 24000);
+        meetSong = b.comment("Melody: segundos que dura la cancion.").defineInRange("song_seconds", 56, 10, 600);
+        meetCatches = b.comment("Kuin Lila: veces que hay que alcanzarle.").defineInRange("catches", 3, 1, 20);
+        meetTired = b.comment("Komonrra: personas cansadas que hay que llevarle.").defineInRange("tired_people", 3, 1, 3);
+        meetDrawing = b.comment("Porporoncho Sharp: veces que se escapa el dibujo antes de dejarse acompanar.").defineInRange("drawing_escapes", 3, 1, 10);
+        meetDebt = b.comment("Quilate: Jenny que debe a quien le busca.").defineInRange("gold_debt", 600, 0, 100000);
+        meetScraps = b.comment("Ronoban: virutas que se han ido detras de otra persona.").defineInRange("iron_scraps", 8, 1, 24);
+        meetSears = b.comment("Infernal: segundos que aguanta encendida cada boca del horno, cuando no es el de la Caldera.").defineInRange("furnace_seconds", 20, 5, 600);
+        postOn = b.comment("Los instructores escriben al Telefono, uno al dia como mucho, y piden recados para otros.").define("messages", true);
+        postWait = b.comment("Segundos tranquilos que tarda en llegar el mensaje del dia, mas o menos.").defineInRange("message_seconds", 150, 1, 6000);
         b.pop();
 
         b.comment("Atributos del Cazador: Fuerza, Resistencia, Agilidad, Aura, Control y Percepcion.")

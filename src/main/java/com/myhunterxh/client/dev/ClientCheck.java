@@ -38,6 +38,7 @@ import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.dimension.Landing;
 import com.myhunterxh.dimension.continent.Hollow;
 import com.myhunterxh.hatsu.trick.Clones;
+import com.myhunterxh.mentor.post.Affair;
 import com.myhunterxh.village.Passers;
 import com.myhunterxh.village.Round;
 import com.myhunterxh.village.Saying;
@@ -531,6 +532,7 @@ public final class ClientCheck {
 
         NenConfig.COMMON.squadOn.set(false); // que ninguno salga en la foto de otra cosa
         NenConfig.COMMON.taleOn.set(false); // ni la visión, encima de otra pantalla
+        NenConfig.COMMON.postOn.set(false); // ni el mensaje de un instructor, encima de nada
         int before = STEPS.size();
         if (does("pantallas")) screens(mc);
         if (PART.equals("razas")) {
@@ -2892,6 +2894,22 @@ public final class ClientCheck {
         for (Teacher t : List.of(Teacher.GON, Teacher.KILLUA, Teacher.BISCUIT, Teacher.SHIZUKU, Teacher.MERUEM)) {
             screen(mc, "agenda-" + t.id, () -> phone().show(t));
         }
+        // Lo que escribe, sin leer y leyéndolo; y el recado que le han pedido, entre las misiones.
+        then(1, () -> server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            for (int note = 0; note < 3; note++) cap.post().add(Teacher.KILLUA, note);
+            cap.post().go(Affair.HERMANOS, 2);
+            NenCapabilityProvider.sync(p);
+        }));
+        then(10, () -> { });
+        screen(mc, "agenda-mensaje", () -> phone().show(Teacher.KILLUA));
+        screen(mc, "agenda-leyendo", () -> phone().notes(Teacher.KILLUA));
+        screen(mc, "misiones-recado", () -> phone().missions(MissionLog.Kind.FAVOUR));
+        screen(mc, "misiones-asuntos", () -> phone().missions(MissionLog.Kind.AFFAIRS));
+        then(1, () -> server(p -> {
+            NenCapabilityProvider.get(p).post().clear();
+            NenCapabilityProvider.sync(p);
+        }));
         clan(mc);
         trips(mc);
         stars(mc);

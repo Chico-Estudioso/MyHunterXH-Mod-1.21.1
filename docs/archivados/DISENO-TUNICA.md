@@ -80,7 +80,7 @@ En «Qué se ve», quien ha fundado un clan tiene una fila más: **la gente de t
 - `Sway` dice cuánto se queda atrás la tela, con el mismo retraso que Minecraft lleva para la capa, y coloca la capa en la espalda (`CapeMixin`).
 - `UniformLayer` se la pone a la gente del clan. Su cuerpo no es el de Minecraft, pero mide lo mismo: se apunta dónde queda cada hueso y se dibujan las mismas piezas.
 - El servidor quita las pegatinas que no se han ganado y solo manda el dibujo a quien lo tiene a la vista. Un motivo ocupa unos 150 bytes, y pintado al azar no pasa de 5 KB.
-- **Pegatina nueva:** una línea al final de `Sticker`, doce píxeles más en `textures/gui/robe_stickers.png` y sus textos.
+- **Pegatina nueva:** una línea al final de `Sticker`, doce píxeles más en `textures/gui/robe_stickers.png` y sus textos. Las ocho últimas salen de `art_templates/robe_stickers/generar.py`: una más es una entrada en `DIBUJOS`.
 - **Motivo nuevo:** una entrada en `RobeMotif` y su nombre.
 - Para probar: `/hxh tunica` da la túnica y todas las pegatinas, y deja volver a pintar una ya guardada.
 

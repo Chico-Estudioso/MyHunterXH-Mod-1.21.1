@@ -85,7 +85,11 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         person("Simón", Cast.TEMPRANO.actor(), false); // el mismo, con su nombre
         person("Leorio", "leorio", true);
         // Los demás instructores, por su nombre en pantalla (mentor/meet)
-        for (String one : new String[] {"Killua", "Illumi", "Pairo", "Biscuit", "Hisoka", "Shizuku", "Kortopi", "Silva", "Morel", "Ging", "Razor", "Pouf", "Uvogin", "Neferpitou"}) person(one, one.toLowerCase(java.util.Locale.ROOT), true);
+        for (String one : new String[] {"Killua", "Illumi", "Pairo", "Biscuit", "Hisoka", "Shizuku", "Kortopi", "Silva", "Morel", "Ging", "Razor", "Pouf", "Uvogin", "Neferpitou",
+                "Machi", "Kalluto", "Melody", "Nobunaga", "Komonrra", "Quilate", "Virsical", "Ronoban", "Sosta"}) person(one, one.toLowerCase(java.util.Locale.ROOT), true);
+        person("Kuin Lila", "kuin_lila", true);
+        person("Porporoncho", "porporoncho_sharp", true);
+        person("Ínfernal", "infernal", true);
         person("Lázaro", Cast.LAZARO.actor(), false);
         person("Mina", Cast.MINA.actor(), false);
         person("Crimson", Cast.GENARO.actor(), false);

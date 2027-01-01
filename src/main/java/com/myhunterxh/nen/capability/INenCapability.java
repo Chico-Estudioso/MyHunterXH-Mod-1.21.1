@@ -455,6 +455,9 @@ public interface INenCapability {
     /** Las letras de Nen que sabe, con su mejor nota. */
     com.myhunterxh.letter.LetterState letters();
 
+    /** Lo que le escriben los instructores, y por dónde van sus asuntos. */
+    com.myhunterxh.mentor.post.PostState post();
+
     /** Su túnica, sus pegatinas y lo que ha decidido no enseñar. */
     com.myhunterxh.robe.RobeState robe();
 

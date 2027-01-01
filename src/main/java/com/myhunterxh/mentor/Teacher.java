@@ -15,7 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
 /**
- * Los dieciocho instructores: qué hace falta para que te enseñen, su prueba, la lección que dan y lo que les gusta. Hay uno de
+ * Los treinta instructores: qué hace falta para que te enseñen, su prueba, la lección que dan y lo que les gusta. Hay uno de
  * cada en el mundo y no se mueren. Su rango y su tipo están en {@link ModEntities#mentorDef}; sus técnicas, en {@link HatsuUmbrellas}.
  */
 public enum Teacher {
@@ -38,7 +38,23 @@ public enum Teacher {
     MERUEM(Gate.BOSS, Trial.BOSS, 1, LessonKind.POSTURAS, Items.GOLDEN_CARROT),
     NEFERPITOU(Gate.BOSS, Trial.BOSS, 1, LessonKind.SOMBRAS, Items.SALMON),
     MOREL(Gate.OPEN, Trial.ERRAND, 1, LessonKind.DESCARGA, Items.CAMPFIRE),
-    GING(Gate.ISLAND, Trial.ERRAND, 1, LessonKind.SOMBRAS, Items.COMPASS);
+    GING(Gate.ISLAND, Trial.ERRAND, 1, LessonKind.SOMBRAS, Items.COMPASS),
+
+    // Los doce que llegaron después. Ninguno es Principiante: el primero de cada tipo sigue siendo el suyo.
+    MACHI(Gate.OPEN, Trial.ERRAND, 1, LessonKind.PILLA, Items.STRING),
+    KALLUTO(Gate.OPEN, Trial.ERRAND, 1, LessonKind.SOMBRAS, Items.PAPER),
+    MELODY(Gate.OPEN, Trial.ERRAND, 1, LessonKind.POSTURAS, Items.GOAT_HORN),
+    /** No enseña ningún Hatsu: lo suyo son las armas y el Shu ({@link com.myhunterxh.weapon.Drill}). */
+    NOBUNAGA(Gate.OPEN, Trial.ERRAND, 1, LessonKind.GOLPES, Items.IRON_SWORD),
+    KOMONRRA(Gate.OPEN, Trial.ERRAND, 1, LessonKind.AGUANTE, Items.HONEYCOMB),
+    KUIN_LILA(Gate.OPEN, Trial.ERRAND, 1, LessonKind.PILLA, Items.BREAD),
+    PORPORONCHO_SHARP(Gate.OPEN, Trial.ERRAND, 1, LessonKind.SOMBRAS, Items.INK_SAC),
+    QUILATE(Gate.OPEN, Trial.ERRAND, 1, LessonKind.OCULTO, Items.GOLD_NUGGET),
+    /** Los cuatro de las Calderas ({@code caldera/}). */
+    VIRSICAL(Gate.OPEN, Trial.ERRAND, 1, LessonKind.PILLA, Items.IRON_SHOVEL),
+    RONOBAN(Gate.OPEN, Trial.ERRAND, 1, LessonKind.DESCARGA, Items.IRON_NUGGET),
+    SOSTA(Gate.OPEN, Trial.ERRAND, 1, LessonKind.AGUANTE, Items.SHEARS),
+    INFERNAL(Gate.OPEN, Trial.ERRAND, 1, LessonKind.GOLPES, Items.COAL);
 
     /** Qué hace falta, además del rango de Cazador, para que te enseñe. */
     public enum Gate {
@@ -89,6 +105,16 @@ public enum Teacher {
     public MentorRank rank() { return ModEntities.mentorDef(id).rank(); }
     public HatsuUmbrellas.Umbrella umbrella() { return HatsuUmbrellas.forMentor(id); }
     public Item favourite() { return favourite; }
+
+    /** El nombre corto, tal como se escribe delante de lo que dice: de ahí sale quién habla ({@code story/Speaker}). */
+    public String shortName() {
+        return switch (this) {
+            case KUIN_LILA -> "Kuin Lila";
+            case PORPORONCHO_SHARP -> "Porporoncho";
+            case INFERNAL -> "Ínfernal";
+            default -> Character.toUpperCase(id.charAt(0)) + id.substring(1);
+        };
+    }
 
     public MutableComponent display() { return Component.translatable("entity.myhunterxh." + id); }
     /** Qué pide antes de abrir su rama. */

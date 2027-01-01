@@ -50,7 +50,7 @@ public final class Guard {
     static double parried(ServerPlayer p, DamageSource source) {
         ItemStack blade = p.getMainHandItem();
         p.stopUsingItem();
-        p.getCooldowns().addCooldown(blade.getItem(), cfg().armGuardWait.get() / 2); // con el botón apretado volvería a subirla sola, y pararía sin mirar
+        Drill.rest(p, blade, cfg().armGuardWait.get() / 2); // con el botón apretado volvería a subirla sola, y pararía sin mirar
         READY.put(p.getUUID(), p.level().getGameTime() + cfg().armCutLasts.get());
         blade.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
         Vec3 at = p.getEyePosition().add(p.getLookAngle().scale(0.8)).add(0, -0.3, 0);

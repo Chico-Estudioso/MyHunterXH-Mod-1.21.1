@@ -34,6 +34,8 @@ import com.myhunterxh.mentor.NextTechnique;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.mentor.meet.MeetState;
 import com.myhunterxh.mentor.meet.Meetings;
+import com.myhunterxh.mentor.post.Affair;
+import com.myhunterxh.mentor.post.Post;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.NenType;
@@ -90,8 +92,8 @@ public final class MissionLog {
     /** Qué es cada línea. Su nombre es el que se guarda al seguirla. */
     public enum Kind {
         STORY(Group.STORY), STEP(Group.STORY), AHEAD(Group.STORY),
-        JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), LOST(Group.OPEN), HEIST(Group.OPEN), TOMB(Group.OPEN), CONSULT(Group.OPEN), ORIGIN(Group.OPEN), TECHNIQUE(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN), MEET(Group.OPEN), DEBT(Group.OPEN),
-        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), CONSULTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE), PEOPLE(Group.FREE), LETTERS(Group.FREE), ARMS(Group.FREE), VENOMS(Group.FREE), POACHERS(Group.FREE),
+        JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), LOST(Group.OPEN), HEIST(Group.OPEN), TOMB(Group.OPEN), CONSULT(Group.OPEN), ORIGIN(Group.OPEN), TECHNIQUE(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN), MEET(Group.OPEN), DEBT(Group.OPEN), FAVOUR(Group.OPEN),
+        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), CONSULTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE), PEOPLE(Group.FREE), LETTERS(Group.FREE), ARMS(Group.FREE), VENOMS(Group.FREE), POACHERS(Group.FREE), AFFAIRS(Group.FREE),
         BEASTS(Group.OPEN), PAST(Group.DONE);
 
         public final Group group;
@@ -137,7 +139,7 @@ public final class MissionLog {
         public static final Live NONE = new Live(null, null, null, false, 0, CommonComponents.EMPTY, false, 0, Bond.NONE);
     }
 
-    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070, BOUNTY = 0xFFFF9A5A, HUNTER = 0xFFE8C860, LOST = 0xFF9AD8C0, HEIST = 0xFFB388FF, TOMB = 0xFFE0C48A, CLINIC = 0xFFFF9AA8, RAVEN = 0xFFB79CFF, BLADE = 0xFFC8D4E8, INK = 0xFFB48CFF;
+    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070, BOUNTY = 0xFFFF9A5A, HUNTER = 0xFFE8C860, LOST = 0xFF9AD8C0, HEIST = 0xFFB388FF, TOMB = 0xFFE0C48A, CLINIC = 0xFFFF9AA8, RAVEN = 0xFFB79CFF, BLADE = 0xFFC8D4E8, INK = 0xFFB48CFF, LOVE = 0xFFE08CFF;
 
     private MissionLog() {}
 
@@ -152,6 +154,7 @@ public final class MissionLog {
         else first(cap, out, past);
         origin(cap, live, out, past);
         meet(cap, over, out);
+        favours(cap, out);
         technique(cap, over, out);
         job(cap, live, out);
         plot(cap, out, past);
@@ -333,6 +336,17 @@ public final class MissionLog {
         }
     }
 
+    /** Lo que lleva de un instructor a otro: a quién, qué es y dónde está. */
+    private static void favours(INenCapability cap, List<Entry> out) {
+        // Primero, los que se pueden llevar ya.
+        for (Affair a : Arrays.stream(Affair.values()).sorted(Comparator.comparing(cap.post()::isWaiting)).toList()) {
+            if (!cap.post().isOpen(a)) continue;
+            Teacher to = a.to(cap.post().step(a));
+            out.add(new Entry(Kind.FAVOUR, null, cap.post().isWaiting(a) ? State.LATER : State.OPEN, Post.goal(cap.post(), a), Post.goalText(cap, a), cap.post().step(a) - 1, Affair.SCENE, 0xFF000000 | to.type().getColor(), false,
+                    () -> new ItemStack(Items.PAPER), to.id));
+        }
+    }
+
     /**
      * La próxima técnica: los usos y el vínculo que le faltan o, si no le queda ninguna, a quién llamar. Con el voto hecho no sale: lo que enseñan los
      * instructores duerme. Mientras aprende el primer Hatsu, ya lo cuentan las primeras misiones.
@@ -475,6 +489,9 @@ public final class MissionLog {
             out.add(line(Kind.PROFESSION, tr("profession.yours", Component.translatable(job.getTranslationKey()), Professions.roman(grade)), Component.translatable(job.getTranslationKey() + ".earns"),
                     have, need, 0xFF000000 | job.getColor(), () -> new ItemStack(ModItems.HUNTER_CARD.get())));
         } else if (over) out.add(line(Kind.PROFESSION, tr("profession"), tr("profession.text"), 0, 1, GOLD, () -> new ItemStack(ModItems.HUNTER_CARD.get())));
+        if (cap.post().mended() < Affair.values().length && !cap.getMentorContacts().isEmpty()) {
+            out.add(line(Kind.AFFAIRS, tr("affairs"), tr("affairs.text"), cap.post().mended(), Affair.values().length, LOVE, () -> new ItemStack(Items.PAPER)));
+        }
         int letters = cap.letters().known();
         if (letters < Glyph.values().length && (over || letters > 0)) {
             out.add(line(Kind.LETTERS, tr("letters"), tr(letters == 0 ? "letters.first" : "letters.text"), letters, Glyph.values().length, INK, () -> new ItemStack(ModItems.NEN_BRUSH.get())));

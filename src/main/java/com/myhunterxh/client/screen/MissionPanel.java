@@ -15,6 +15,8 @@ import com.myhunterxh.mentor.Learning;
 import com.myhunterxh.mentor.NextTechnique;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.mentor.meet.MeetState;
+import com.myhunterxh.mentor.post.Affair;
+import com.myhunterxh.mentor.post.Post;
 import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.mission.MissionLog.Entry;
 import com.myhunterxh.mission.MissionLog.Group;
@@ -191,7 +193,7 @@ final class MissionPanel {
             case STEP -> e.hidden() ? "" : face(e.step(), cap);
             case LESSONS -> java.util.Arrays.stream(MentorRank.values()).flatMap(r -> Bonds.known(cap, r)).findFirst().map(t -> t.id).orElse("");
             case TECHNIQUE -> caller(cap);
-            case MEET, DEBT -> e.who();
+            case MEET, DEBT, FAVOUR -> e.who();
             case ORIGIN, PEOPLE -> kin(cap);
             default -> "";
         };
@@ -290,6 +292,7 @@ final class MissionPanel {
         else if (now && isAt(e, FirstStep.Stage.CALL)) out.add(new NenScreen.Act(tr("pick_up"), x, y, w, 18, signal, () -> send("call:gon")));
         else if (now && isAt(e, FirstStep.Stage.GO)) meet(FirstStep.teacher(ClientNenData.localPlayer()), x, y, w, out);
         else if (e.kind() == Kind.MEET && e.state() == State.OPEN) meet(Teacher.byId(e.who()), x, y, w, out);
+        else if (e.kind() == Kind.FAVOUR && e.state() == State.OPEN) favour(Affair.of(Teacher.byId(e.who())), x, y, w, out);
         else if (e.kind() == Kind.HAPPENING) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, true, () -> send("gps:happening")));
         else if (e.kind() == Kind.PLOT && hangs()) out.add(open(mc, "open.posters", x, y, w, new WantedScreen(in)));
         else if (e.kind() == Kind.LOST || e.kind() == Kind.CALLS || e.kind() == Kind.PLOT && isLooking()) out.add(open(mc, "open.calls", x, y, w, new LostScreen(in)));
@@ -308,7 +311,8 @@ final class MissionPanel {
         boolean call = now && (e.kind() == Kind.STORY || isAt(e, FirstStep.Stage.OPEN) || e.step() == FirstStep.GON || e.step() == FirstStep.NETERO);
         NextTechnique goal = e.kind() == Kind.TECHNIQUE ? NextTechnique.of(ClientNenData.localPlayer()) : null;
         if (goal != null && goal.node() != null) out.add(open(mc, "open.tree", x, y, w, new UmbrellaTreeScreen().open(goal.teacher().id, goal.node().techniqueId())));
-        else if (call || goal != null || e.kind() == Kind.LESSONS) out.add(new NenScreen.Act(tr("contacts"), x, y, w, 18, true, () -> doors.contacts.accept(goal == null ? "" : caller(ClientNenData.localPlayer()))));
+        else if (call || goal != null || e.kind() == Kind.LESSONS || e.kind() == Kind.AFFAIRS || e.kind() == Kind.FAVOUR && e.state() == State.OPEN)
+            out.add(new NenScreen.Act(tr("contacts"), x, y, w, 18, true, () -> doors.contacts.accept(goal != null ? caller(ClientNenData.localPlayer()) : e.who())));
         else if (e.kind() == Kind.COLISEUM) out.add(new NenScreen.Act(tr("open.coliseum"), x, y, w, 18, true, doors.coliseum));
         else if (e.kind() == Kind.CLAN) out.add(new NenScreen.Act(Component.translatable("screen.myhunterxh.phone.card.own_clan"), x, y, w, 18, true, () -> PacketDistributor.sendToServer(new ClanActionPacket("open"))));
         else if (e.kind() == Kind.POINTS) out.add(open(mc, "open.card", x, y, w, new HunterCardScreen()));
@@ -324,6 +328,11 @@ final class MissionPanel {
     private static void meet(Teacher t, int x, int y, int w, List<NenScreen.Act> out) {
         MeetState s = ClientNenData.localPlayer().meet();
         if (t != null && !(s.is(t) && (s.isAsked() || s.spot() == null))) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, true, () -> send("meet:" + t.id)));
+    }
+
+    /** La brújula hacia quien espera un recado. A quien solo viene llamándole se le busca en los contactos. */
+    private static void favour(Affair a, int x, int y, int w, List<NenScreen.Act> out) {
+        if (a != null && Post.hasPlace(ClientNenData.localPlayer(), a)) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, true, () -> send("favor:" + a.to(ClientNenData.localPlayer().post().step(a)).id)));
     }
 
     /** A la Sede, a leer la hoja o a la entrada de la aldea, según por dónde vaya. */

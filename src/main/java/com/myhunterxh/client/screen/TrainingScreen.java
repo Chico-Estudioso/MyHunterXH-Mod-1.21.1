@@ -17,6 +17,7 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.network.LearnUmbrellaNodePacket;
 import com.myhunterxh.network.MentorActionPacket;
 import com.myhunterxh.network.MentorActionPacket.Action;
+import com.myhunterxh.weapon.Arm;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
@@ -67,10 +68,12 @@ public class TrainingScreen extends PickScreen {
     private LocalPlayer me() { return this.minecraft.player; }
     private Component refusal(INenCapability cap) { return Bonds.refusal(me(), cap, teacher); }
     private boolean isOpen(INenCapability cap) { return cap.hasUnlockedUmbrella(umbrella.id()); }
+    /** Nobunaga no enseña ningún Hatsu: en su lista van las cuatro armas de Nen. */
+    private boolean arms() { return umbrella.isBare(); }
     private void ask(Action what) { PacketDistributor.sendToServer(new MentorActionPacket(mentor.getId(), what)); }
 
     @Override
-    protected int count() { return umbrella.nodes().size(); }
+    protected int count() { return arms() ? Arm.values().length : umbrella.nodes().size(); }
     @Override
     protected int listX() { return left() + 8 + SIDE + 6; }
     @Override
@@ -113,7 +116,7 @@ public class TrainingScreen extends PickScreen {
         NenUI.fitText(g, this.font, tr("umbrella", Component.translatable(umbrella.nameKey())), tx, y, tw, color);
         g.fill(tx, y + 12, tx + tw, y + 13, EDGE);
         if (cap != null && refusal(cap) == null) today(g, cap, tx, todayY());
-        if (cap != null && !isOpen(cap)) tabs(g, List.of(tr(refusal(cap) == null ? "trial" : "refused"), tr("technique")), reading ? 1 : 0, detailX(), listY(), detailW(), mouseX, mouseY);
+        if (cap != null && !isOpen(cap)) tabs(g, List.of(tr(refusal(cap) == null ? "trial" : "refused"), tr(arms() ? "arm" : "technique")), reading ? 1 : 0, detailX(), listY(), detailW(), mouseX, mouseY);
     }
 
     private void under(GuiGraphics g, Component text, int mid, int y, int color) {
@@ -175,6 +178,10 @@ public class TrainingScreen extends PickScreen {
     @Override
     protected void row(GuiGraphics g, int i, int x, int y, int w, int h, boolean on, boolean hover) {
         INenCapability cap = ClientNenData.localPlayer();
+        if (cap != null && arms()) {
+            arm(g, cap, Arm.values()[i], x, y, w, h, on, hover);
+            return;
+        }
         HatsuUmbrellas.Node node = umbrella.nodes().get(i);
         HatsuTechnique t = HatsuRegistry.get(node.techniqueId());
         if (cap == null || t == null) return;
@@ -183,6 +190,29 @@ public class TrainingScreen extends PickScreen {
         HatsuIcons.draw(g, t, x + 5, y + (h - 16) / 2, 16);
         NenUI.fitText(g, this.font, Component.translatable(t.nameKey()), x + 26, y + h / 2 - 4, w - (learned ? 42 : 30), learned ? GOOD : ready ? TEXT : DIM);
         if (learned) g.drawString(this.font, "✔", x + w - 12, y + h / 2 - 4, GOOD, false);
+    }
+
+    /** Una de las cuatro armas. Marcada, si ya ha sabido hacer lo suyo con ella. */
+    private void arm(GuiGraphics g, INenCapability cap, Arm arm, int x, int y, int w, int h, boolean on, boolean hover) {
+        boolean used = arm.isUsed(cap);
+        cell(g, x, y, w, h, on && (reading || isOpen(cap)), hover, used ? GOOD : 0xFF000000 | arm.color);
+        g.renderItem(new ItemStack(arm.item()), x + 5, y + (h - 16) / 2);
+        NenUI.fitText(g, this.font, arm.label(), x + 26, y + h / 2 - 4, w - (used ? 42 : 30), used ? GOOD : TEXT);
+        if (used) g.drawString(this.font, "✔", x + w - 12, y + h / 2 - 4, GOOD, false);
+    }
+
+    /** Lo que hace el arma con el Shu puesto y, debajo, lo que se gana aprendiendo con él. */
+    private void armDetail(GuiGraphics g, INenCapability cap, Arm arm, int x, int y, int w, int limit) {
+        int color = 0xFF000000 | arm.color;
+        stage(g, x, y, w, 46, color);
+        g.pose().pushPose();
+        g.pose().translate(x + 7, y + 7, 0);
+        g.pose().scale(2, 2, 1);
+        g.renderItem(new ItemStack(arm.item()), 0, 0);
+        g.pose().popPose();
+        lines(g, arm.label(), x + 46, y + 9, w - 50, 3, color);
+        y = lines(g, Component.translatable("arm.myhunterxh.with_shu", Component.translatable("arm.myhunterxh." + arm.id)), x, y + 53, w, 7, TEXT) + 6;
+        lines(g, tr(isOpen(cap) ? "arm.has" : "arm.gives"), x, y, w, Math.max(0, (limit - y) / 10), isOpen(cap) ? GOOD : DIM);
     }
 
     @Override
@@ -196,6 +226,10 @@ public class TrainingScreen extends PickScreen {
         if (!open && !reading) {
             if (no == null) trial(g, cap, x, y, w);
             else lines(g, teacher.where(), x, lines(g, no, x, y, w, 8, BAD) + 8, w, 3, DIM);
+            return;
+        }
+        if (arms()) {
+            armDetail(g, cap, Arm.values()[Math.min(i, count() - 1)], x, y, w, limit);
             return;
         }
         HatsuUmbrellas.Node node = umbrella.nodes().get(i);
@@ -253,6 +287,7 @@ public class TrainingScreen extends PickScreen {
         else out.add(new Act(tr("gift"), lx, ty + 60, lw, 18, met && left(cap, BondState.Daily.GIFT) && Bonds.giftValue(teacher, me().getMainHandItem()) > 0, () -> ask(Action.GIFT)));
 
         int x = detailX(), w = detailW(), y = top() + H - 26;
+        if (isOpen(cap) && arms()) return out; // ya lo sabe: lo demás es usarlas
         if (isOpen(cap)) {
             HatsuUmbrellas.Node node = umbrella.nodes().get(Math.min(sel, count() - 1));
             boolean known = cap.hasLearnedHatsu(node.techniqueId());
