@@ -20,6 +20,24 @@ Hoy te dan un número de teléfono y ya está. Pasa a ser esto:
 
 🟦 **El primero sale en un par de minutos.** Gon te llama al acabar el Examen, y quien es de tu tipo está en el Puesto más cercano. Su encargo es corto.
 
+### El primero, siempre de tu tipo
+
+Hay uno de rango Principiante por cada tipo, y Gon te manda con el tuyo en cuanto la Copa te dice cuál es. **Nadie empieza con un instructor de otro tipo.**
+
+| Tu tipo | Con quién empiezas | Su encargo |
+|---|---|---|
+| Potenciador | **Gon.** Te enseña él | Sacar juntos el pez grande |
+| Transmutador | **Killua** | Quitarle la chocolatina |
+| Emisor | **Leorio** | Atender a quien lleva más rato esperando |
+| Conjurador | **Kurapika** | Guardarle un secreto |
+| Manipulador | **Illumi** | 2.000 Jenny. 🟨 Ver abajo |
+| Especialista | **Pairo** | Cruzar el jardín de campanillas |
+
+- **Los seis están cerca de un Puesto de Cazadores** mientras no tengas tu primer Hatsu, aunque su sitio de siempre sea otro. 🟨 Kurapika ha ido a mirar un archivo, y Pairo cuelga sus campanillas en el jardín de al lado.
+- **Si te cruzas antes con uno de otro tipo,** te enseña si quieres, pero te dice quién es el tuyo y la misión te sigue llevando con esa persona.
+- **Illumi cobra, y es el único.** 🟨 Para que nadie de su tipo se quede atrás: la primera vez te enseña y te lo apunta. Los 2.000 Jenny se los debes, y hasta que pagues te los recuerda él, de noche, por detrás.
+- **Después, uno del tipo de al lado.** Tu instructor te habla de él cuando ya os lleváis bien.
+
 ### Siempre hay una misión
 
 🟦 Al acabar el Examen hay que saber **perfectamente** qué hacer para conocer al primero. Y vale para todo lo que venga después: **lo que se pueda ir haciendo, se pone como misión.**
