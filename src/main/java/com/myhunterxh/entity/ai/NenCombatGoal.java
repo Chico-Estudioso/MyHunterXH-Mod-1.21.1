@@ -39,6 +39,7 @@ import java.util.List;
  *  SPECIALIST  – Combo: pega más, corre más y frena al objetivo
  *
  * Quien tiene algo suyo ({@link Knack}) lo usa en lugar de la de su tipo.
+ * Quien sabe esperar elige cuándo, y desde cierto nivel cambia a veces la suya por un golpe fuerte que se ve venir ({@link com.myhunterxh.foe.Tactic}).
  * Quien sabe engañar ({@link com.myhunterxh.foe.Habit#TRICKS}) cambia de vez en cuando su técnica por un golpe escondido o un doble.
  *
  * La llevan todos los que pelean, pero solo la usa quien tiene Nen: los de la calle lo despiertan más tarde (FoeGrowth).
@@ -64,12 +65,13 @@ public class NenCombatGoal extends Goal {
         if (mob.level().isClientSide()) return false;
         if (cooldown-- > 0) return false;
         if (mob instanceof AbstractNenNpc npc && (npc.isTwin() || npc.mind().isSpent())) return false; // ya ha usado su turno en otra cosa
-        if (mob instanceof WorldNpcEntity npc && npc.squad() != null && npc.squad().waits(npc)) return false; // aún no le toca
+        if (mob instanceof AbstractNenNpc npc && npc.mind().waits()) return false; // aún no le toca
         if (Knack.holds(mob)) return false;
         INenCapability cap = mob.getData(ModCapabilities.NEN);
         if (!cap.isNenUnlocked() || !cap.isNenActivated() || NenControl.isSilenced(mob)) return false;
         LivingEntity target = mob.getTarget();
-        return target != null && target.isAlive() && mob.distanceTo(target) <= ACTIVATION_RANGE;
+        if (target == null || !target.isAlive() || mob.distanceTo(target) > ACTIVATION_RANGE) return false;
+        return !(mob instanceof AbstractNenNpc npc) || !npc.mind().bides(target, cap.getNenType()); // puede que prefiera esperar un poco
     }
 
     @Override
@@ -89,7 +91,12 @@ public class NenCombatGoal extends Goal {
 
         boolean done = mob instanceof AbstractNenNpc npc && target instanceof ServerPlayer p && npc.mind().tricks(p)
                 || mob instanceof WorldNpcEntity w && w.knack() != null && w.knack().cast(dur);
+        if (!done && mob instanceof AbstractNenNpc npc && target instanceof ServerPlayer p && npc.mind().smashes(p, cap.getNenType())) {
+            cooldown = MIN_COOLDOWN + mob.getRandom().nextInt(COOLDOWN_JITTER);
+            return;
+        }
         if (!done) activate(cap.getNenType(), power, dur, target, level);
+        if (mob instanceof AbstractNenNpc npc) npc.mind().casts();
         cooldown = MIN_COOLDOWN + mob.getRandom().nextInt(COOLDOWN_JITTER);
     }
 

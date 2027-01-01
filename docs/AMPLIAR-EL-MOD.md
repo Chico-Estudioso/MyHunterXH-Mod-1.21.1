@@ -307,11 +307,12 @@ python3 art_templates/balance/curva.py dibujar                 rehace las gráfi
 - **Las fórmulas están copiadas.** Si cambias una de `CombatNenEvents`, `FoeGrowth`, `NenAttributes`, `NenCombatGoal`, `Reflex`, `Knack` o `Band`, cámbiala también ahí.
 - **Calibra antes de fiarte.** El registro es el del trabajo `build` de la CI: busca las líneas `ENEMIGO`, `SUELTO` y `ESCUADRON`. Las de los golpes tienen que salir iguales.
 - **Para probar una idea**, añade una línea a `CURVES`. Un enemigo nuevo se pone en `ModWorldNpcs` con su `npc_<id>.json`, y las cuentas ya lo ven.
-- **No sabe de Hatsus, de esquivar ni de costumbres**, ni de los jefes. Después manda la CI, y luego jugarlo.
+- **No sabe de Hatsus, de esquivar, de costumbres ni de [saber pelear](DISENO-RIVALES.md#saber-pelear)**, ni de los jefes. Después manda la CI, y luego jugarlo.
 
 **Un enemigo corriente nuevo**, en este orden: su línea en `ModWorldNpcs` y su huevo en `ModItems` · `neoforge/biome_modifier/npc_<id>.json` · su aspecto, una función en
 `art_templates/foes/generar.py` · `foe/Habits` · `phone/Bestiary` · `hunt/PreyBook` · `events/NpcDropEvents` · los textos · su fila en `FoeTests`. `LooseTests` juega sola la pelea de todos los que salen sueltos. Si sube a
-su ritmo, `foe_growth.own`; si sabe algo que nadie más, una clase que hereda de `foe/Knack` y su línea en `Knack.of`.
+su ritmo, `foe_growth.own`; si sabe algo que nadie más, una clase que hereda de `foe/Knack` y su línea en `Knack.of`. Cubrirse, dar un Ko y lo demás que sabe cualquiera le sale solo por su nivel; para
+cambiárselo, [una línea de datos](DISENO-RIVALES.md#dárselo-a-un-enemigo-nuevo).
 
 Salió de [`PROPUESTA-DIFICULTAD.md`](PROPUESTA-DIFICULTAD.md).
 

@@ -522,7 +522,7 @@ public final class HomeErrandTests {
 
         /** El suelo de ahí. Junto a la torre, el de su patio: encima tiene balcones y las aspas. */
         private Vec3 onGround(BlockPos to) {
-            boolean yard = home != null && area.isInside(to.getX(), area.minY(), to.getZ());
+            boolean yard = home != null && area.isInside(to.atY(area.minY()));
             return new Vec3(to.getX() + 0.5, yard ? home.at(0, 1, 0).getY() : level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, to.getX(), to.getZ()), to.getZ() + 0.5);
         }
 
