@@ -10,6 +10,8 @@ import com.myhunterxh.hatsu.matter.Mist;
 import com.myhunterxh.hatsu.matter.Sea;
 import com.myhunterxh.hatsu.matter.Shape;
 import com.myhunterxh.items.Lent;
+import com.myhunterxh.mentor.Bonds;
+import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -132,6 +134,7 @@ public final class MatterTests {
                     s.check(foe.getHealth() < his, "Las púas del cuerpo no pinchan a quien está pegado");
                     s.cast("bone_thorns", true, 1);
                     s.check(Lent.is(s.p.getMainHandItem()), "Agachado y a plena carga no te quedas con una púa");
+                    s.check(Bonds.giftValue(Teacher.SILVA, s.p.getMainHandItem()) == 0, "Una púa prestada vale como regalo");
                     s.done();
                 });
             });
