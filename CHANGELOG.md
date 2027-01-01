@@ -14,7 +14,11 @@ implementación definido en el mega-prompt del Sistema de Nen.
 ## [Blockbench] — 2027-01-01 — Los Hatsus de la aldea
 
 - **La Bandada**, con cuervos de verdad: te tapan, se les encienden los ojos y revientan hacia fuera. A quien cogen, uno le tapa los ojos. Dan vueltas lo que dura y se van de uno en uno.
-- Dibujados y a falta del visto bueno: la Niebla roja, el Cañón del núcleo, la Burbuja, el Desgarro y la Dentellada.
+- **La Niebla roja:** el cuerpo revienta en tiras y no queda nadie. Si se corta antes, se le vuelve a ver en el momento.
+- **El Cañón del núcleo:** el pecho se abre por piezas, un instante apagado y un chorro que atraviesa a toda la fila. Después, echando vapor.
+- **La Burbuja:** una cúpula de agua que sube por todo el borde, con peces y luz de agua por dentro.
+- **El Desgarro:** tres zarpazos que dejan el aire abierto. El tercero sigue por el suelo.
+- **La Dentellada:** una mandíbula suelta que se cierra, tira y vuelve con la vida por un hilo.
 
 ## [Documentos] — 2027-01-01 — Los acabados, archivados (#366)
 

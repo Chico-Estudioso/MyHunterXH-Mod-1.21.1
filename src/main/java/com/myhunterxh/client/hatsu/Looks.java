@@ -22,7 +22,8 @@ public final class Looks {
             Map.entry("pin_needle", new PinFx()), Map.entry("needle_curse", new NeedleFx()), Map.entry("hypnotic_needle", new HypnoFx()), Map.entry("puppeteer_dance", new StringsFx()), Map.entry("spiritual_message", new GuidedFx()),
             Map.entry("spore_cloud", new SporeFx()), Map.entry("scale_powder", new ScaleFx()), Map.entry("texture_surprise", new VeilFx()), Map.entry("nen_insight", new MidasFx()), Map.entry("nen_vision", new VisionFx()),
             Map.entry("nen_whisper", new VoidFx()), Map.entry("nen_copy", new BookFx()), Map.entry("aura_reading", new ReadFx()), Map.entry("gallery_fake", new BlockFx()), Map.entry("copy_object", new TwinFx()),
-            Map.entry("rayo_vital", new LifeRayFx()), Map.entry("control_sangre", new BloodFx()), Map.entry("brazo_cable", new CableFx()), Map.entry("marea", new TideFx()), Map.entry("aullido", new HowlFx()), Map.entry("bandada", new FlockFx()), Map.entry("mollogones", new LimbsFx()));
+            Map.entry("rayo_vital", new LifeRayFx()), Map.entry("control_sangre", new BloodFx()), Map.entry("brazo_cable", new CableFx()), Map.entry("marea", new TideFx()), Map.entry("aullido", new HowlFx()), Map.entry("bandada", new FlockFx()),
+            Map.entry("niebla_roja", new MistFx()), Map.entry("canon_nucleo", new CannonFx()), Map.entry("burbuja", new BubbleFx()), Map.entry("desgarro", new RendFx()), Map.entry("dentellada", new BiteFx()), Map.entry("mollogones", new LimbsFx()));
 
     /** Null si todavía no tiene el suyo. */
     public static HatsuFx of(String technique) { return ALL.get(technique); }

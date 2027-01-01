@@ -128,6 +128,7 @@ import com.myhunterxh.plot.Cast;
 import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.race.birth.BirthHatsu;
 import com.myhunterxh.race.birth.Births;
+import com.myhunterxh.race.birth.RedMist;
 import com.myhunterxh.race.form.Form;
 import com.myhunterxh.race.form.Forms;
 import com.myhunterxh.client.race.form.ClientForm;
@@ -1211,12 +1212,41 @@ public final class ClientCheck {
     /** El séptimo lote: los que se aprenden en la aldea de cada raza. */
     private static void village(Minecraft mc, Runnable mend, Vec3[] home) {
         Runnable back = grown();
-        double[] ring = {-9.6, 4.6, -7.6}, ringTo = {0.4, 2.2, 1.0};
-        for (String how : new String[] {"", "ojos-", "noche-"}) {
-            if (how.equals("noche-")) then(4, () -> server(p -> p.serverLevel().setDayTime(18_000)));
+        double[] ring = {-9.6, 4.6, -7.6}, ringTo = {0.4, 2.2, 1.0}, dome = {-6.9, 3.5, 7.6}, domeTo = {0, 1.3, 0};
+        for (String how : new String[] {"", "ojos-"}) {
             schooled(mc, mend, Race.HUMANA);
-            look(mc, mend, home, how, "bandada", 5, ring, ringTo, how.equals("noche-") ? new Shot[] {Shot.of("encima", 1.0)} : new Shot[] {Shot.of("capa", 0.1), Shot.of("ojos", 0.3), Shot.of("revientan", 0.55), Shot.of("encima", 1.0), Shot.of("dan-vueltas", 3.0), Shot.of("se-van", 6.05)});
+            look(mc, mend, home, how, "bandada", 5, ring, ringTo, Shot.of("capa", 0.1), Shot.of("ojos", 0.3), Shot.of("revientan", 0.55), Shot.of("encima", 1.0), Shot.of("dan-vueltas", 3.0), Shot.of("se-van", 6.05));
+            schooled(mc, mend, Race.VAMPIRO);
+            look(mc, mend, home, how, "niebla_roja", 3.4, new double[] {-5.2, 2.2, 2.4}, new double[] {0, 1.0, 0.6}, Shot.of("roja", 0.06), Shot.of("revienta", 0.22), Shot.of("jirones", 0.6), Shot.of("vuelve", 1.9));
+            schooled(mc, mend, Race.AUTOMATA);
+            look(mc, mend, home, how, "canon_nucleo", 6, new double[] {-9.8, 3.6, 0.2}, new double[] {0, 1.1, 5.6}, Shot.of("apagado", 0.06), Shot.of("chorro", 0.3), Shot.of("vapor", 1.3), Shot.of("se-cierra", 5.9));
+            schooled(mc, mend, Race.AGUA);
+            look(mc, mend, home, how, "burbuja", 7.5, dome, domeTo, Shot.of("sube", 0.34), Shot.of("se-cierra", 0.58), Shot.of("peces", 1.9), Shot.of("se-cae", 8.34));
+            schooled(mc, mend, Race.LOBO);
+            look(mc, mend, home, how, "desgarro", 2.8, new double[] {-5.4, 2.9, -1.3}, new double[] {0, 1.55, 2.0}, Shot.of("derecha", 0.23), Shot.of("izquierda", 0.47), Shot.of("arriba", 0.6), Shot.of("cae", 0.76), Shot.of("zanjas", 1.0));
+            schooled(mc, mend, Race.CANIBAL);
+            look(mc, mend, home, how, "dentellada", 3.6, new double[] {-5.2, 2.3, 1.1}, new double[] {0, 1.25, 1.9}, Shot.of("abierta", 0.17), Shot.of("se-cierra", 0.25), Shot.of("tira", 0.5), Shot.of("vuelve", 1.1));
         }
+        // La Niebla roja se corta si golpea: tiene que volver a vérsele en el momento.
+        schooled(mc, mend, Race.VAMPIRO);
+        then(4, () -> {
+            refill("niebla_roja");
+            watch(mc, home[0], new double[] {-5.2, 2.2, 2.4}, new double[] {0, 1.0, 0.6});
+        });
+        then(10, () -> PacketDistributor.sendToServer(new ActivateHatsuPacket("niebla_roja")));
+        then(12, () -> {
+            if (!HatsuRenderer.hides(mc.player)) error("Hecho niebla se le sigue viendo el cuerpo");
+            server(RedMist::solid);
+        });
+        then(8, () -> {
+            if (HatsuRenderer.hides(mc.player)) error("Deja de ser niebla y no se le vuelve a ver");
+            photo(mc, "hatsu-niebla-roja-cortada");
+        });
+        then(4, () -> server(p -> p.serverLevel().setDayTime(18_000)));
+        schooled(mc, mend, Race.HUMANA);
+        look(mc, mend, home, "noche-", "bandada", 5, ring, ringTo, Shot.of("encima", 1.0));
+        schooled(mc, mend, Race.AGUA);
+        look(mc, mend, home, "noche-", "burbuja", 7.5, dome, domeTo, Shot.of("peces", 1.9));
         then(4, () -> server(p -> p.serverLevel().setDayTime(4_000)));
         // Y sin nadie delante: no hay a quién taparle los ojos.
         schooled(mc, mend, Race.HUMANA);
@@ -1274,13 +1304,13 @@ public final class ClientCheck {
 
     /** Con qué tipo de Nen se enseñó cada uno de los de nacimiento, que no tienen. */
     private static final Map<String, NenType> SHOWN = Map.ofEntries(Map.entry("rayo_vital", NenType.ENHANCER), Map.entry("control_sangre", NenType.EMITTER), Map.entry("brazo_cable", NenType.CONJURER), Map.entry("marea", NenType.TRANSMUTER), Map.entry("aullido", NenType.MANIPULATOR), Map.entry("mollogones", NenType.SPECIALIST),
-            Map.entry("bandada", NenType.MANIPULATOR));
+            Map.entry("bandada", NenType.MANIPULATOR), Map.entry("niebla_roja", NenType.SPECIALIST), Map.entry("canon_nucleo", NenType.EMITTER), Map.entry("burbuja", NenType.CONJURER), Map.entry("desgarro", NenType.ENHANCER), Map.entry("dentellada", NenType.TRANSMUTER));
 
     /** En los que dan a varios, dónde están los demás: a un lado y hacia delante, en bloques. */
     private static final Map<String, double[][]> AROUND = Map.ofEntries(Map.entry("skin_fortification", new double[][] {{0.3, 5.0}}), Map.entry("nen_roar", new double[][] {{-4.6, -2.0}, {4.4, 2.4}}), Map.entry("frost_nova", new double[][] {{-3.6, -1.6}, {3.4, 2.0}}),
             Map.entry("chain_lightning", new double[][] {{3.6, 7.4}, {0.6, 10.6}, {-3.4, 9.2}, {-4.4, 5.2}}), Map.entry("puppeteer_dance", new double[][] {{-4.2, 2.4}, {4.4, 1.0}, {3.0, -3.6}, {-3.4, -3.0}}),
             Map.entry("scale_powder", new double[][] {{-4.0, -2.2}, {4.4, 1.6}}), Map.entry("spore_cloud", new double[][] {{-2.6, 10.4}, {2.4, 7.6}}), Map.entry("nen_whisper", new double[][] {{1.8, 10.2}}),
-            Map.entry("control_sangre", new double[][] {{-3.0, 2.6}, {2.8, 3.6}}), Map.entry("marea", new double[][] {{-2.6, 6.2}, {3.0, 4.4}}), Map.entry("aullido", new double[][] {{-3.6, 1.6}, {4.0, 3.4}}), Map.entry("bandada", new double[][] {{-4.6, 3.0}, {3.8, -4.2}}));
+            Map.entry("control_sangre", new double[][] {{-3.0, 2.6}, {2.8, 3.6}}), Map.entry("marea", new double[][] {{-2.6, 6.2}, {3.0, 4.4}}), Map.entry("aullido", new double[][] {{-3.6, 1.6}, {4.0, 3.4}}), Map.entry("bandada", new double[][] {{-4.6, 3.0}, {3.8, -4.2}}), Map.entry("canon_nucleo", new double[][] {{0.2, 9.5}}), Map.entry("desgarro", new double[][] {{-2.2, 2.9}}));
     /** Los que se quedan puestos más de diez segundos. Solo se espera a que se quite el más corto; los demás se quitan a mano. */
     private static final Set<String> WORN = Set.of("muscle_reinforce", "cookie_heal", "speed_burst", "needle_curse", "aura_reading", "mollogones");
     /** De esos, los que de lado se esperan enteros para ver que se quitan. */
@@ -1308,7 +1338,7 @@ public final class ClientCheck {
 
     /** Los que duran, en ticks: hay que verlos acabar antes de pasar al siguiente. */
     private static final Map<String, Integer> LONG = Map.ofEntries(Map.entry("nen_barrier", 200), Map.entry("gravity_well", 170), Map.entry("terpsichora", 280), Map.entry("smoky_jail", 155), Map.entry("flame_field", 150), Map.entry("frost_nova", 150),
-            Map.entry("electric_dash", 140), Map.entry("puppeteer_dance", 150), Map.entry("scale_powder", 140), Map.entry("spore_cloud", 170), Map.entry("nen_insight", 140), Map.entry("ember_fists", 200), Map.entry("aura_whirl", 130), Map.entry("bandada", 170));
+            Map.entry("electric_dash", 140), Map.entry("puppeteer_dance", 150), Map.entry("scale_powder", 140), Map.entry("spore_cloud", 170), Map.entry("nen_insight", 140), Map.entry("ember_fists", 200), Map.entry("aura_whirl", 130), Map.entry("bandada", 170), Map.entry("canon_nucleo", 150), Map.entry("burbuja", 200));
 
     /** Lanza {@code id} a alguien que está a {@code far} bloques y le hace sus fotos, parándolo en cada una. {@code how}: de lado, «ojos-» o «noche-». */
     private static void look(Minecraft mc, Runnable mend, Vec3[] home, String how, String id, double far, double[] eye, double[] to, Shot... shots) {

@@ -1,6 +1,6 @@
 """Enseña los Hatsus fuera del juego, con el mismo dibujo, los mismos modelos y los mismos gestos que usa el mod. Todo queda en build/hatsus/.
 
-    python dibujar.py prueba jajanken_rock [lado|cerca|ojos|sola] [-1.2 0.1 0.3 …]    una hoja rápida; sin tiempos, doce repartidos
+    python dibujar.py prueba jajanken_rock [lado|cerca|ojos|nadie|sola] [-1.2 0.1 0.3 …]    una hoja rápida; sin tiempos, doce repartidos
     python dibujar.py varias burbuja:lado:0.3,0.6 desgarro:ojos:0.2,0.5 …             varias hojas rápidas a la vez, juntas en varias.png: cuatro fotos por fila, sin tiempos ocho repartidas
     python dibujar.py golpe jajanken_rock [ojos]                                      los fotogramas seguidos alrededor del golpe
     python dibujar.py lamina jajanken_rock                                            la lámina para enseñar

@@ -124,11 +124,11 @@ public final class HatsuSheets {
                 is("aullido", HOWL),
                 is("mollogones", GUARD).wound(Wound.BLADE).alone());
         birth(is("bandada", GUARD),
-                is("niebla_roja", BODY).alone().undrawn(),
-                is("canon_nucleo", CLASP).clash(14).undrawn(),
-                is("burbuja", GROUND).alone().undrawn(),
-                is("desgarro", DRAW).wound(Wound.BLADE).undrawn(),
-                is("dentellada", PALM).wound(Wound.POINT).undrawn());
+                is("niebla_roja", BODY).alone(),
+                is("canon_nucleo", CLASP).clash(14),
+                is("burbuja", GROUND).alone(),
+                is("desgarro", DRAW).wound(Wound.BLADE),
+                is("dentellada", PALM).wound(Wound.POINT));
 
         // ── Montados y sin sitio: funcionan, pero no salen jugando hasta que el autor diga quién los enseña
         waiting(is("whirl_kick", BODY).wound(Wound.BLUNT).element(Element.GOLPE).undrawn(), is("ember_fists", FIST).element(Element.FUEGO).undrawn(), // golpes: los de StrikeHatsu

@@ -464,6 +464,8 @@ public final class HatsuRenderer {
         SHOWS.removeIf(s -> {
             if (!s.isFree()) return !(mc.level.getEntity(s.who) instanceof Entity who && who.isAlive()) || s.isDropped() && now - s.dropped > UNDO;
             Cast c = cast(mc, s, 0, false, AuraPainter.Shape.NONE);
+            // Lo que va con él, sin que nadie diga cuánto dura, se va con él: si no, el Cañón del núcleo se quedaría en el aire.
+            if (s.fx.follows() && s.lasts == 0 && !s.channel && !(mc.level.getEntity(s.who) instanceof Entity who && who.isAlive())) return true;
             s.busy = s.fx.busy(c);
             return c.t > s.fx.ends(c);
         });

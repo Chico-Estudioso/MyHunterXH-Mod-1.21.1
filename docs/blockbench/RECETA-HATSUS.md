@@ -202,7 +202,7 @@ Cuando el autor diga que sí a uno:
 6. **Lo lanzado con In sigue escondido** (`nen/in/Unseen`): esos dos avisos ya lo miran. Uno nuevo tiene que mirarlo también.
 7. **Lo que rompa el suelo**, con `.crater(centro, radio, hondo, ticks)`, a la vez que se ve. El daño no espera.
 8. En su clase, lo que el juego le pregunta: [la tabla](#lo-que-dice-cada-uno).
-9. **Probarlo sin nadie delante** (`c.struck` es null), donde no se rompen bloques (`c.crater` es 0) y sin suelo debajo (`c.spot` es null).
+9. **Probarlo sin nadie delante**, con `python dibujar.py prueba <id> nadie` (`c.struck` es null), donde no se rompen bloques (`c.crater` es 0) y sin suelo debajo (`c.spot` es null).
 10. Su gesto en `CastFocus` si es nuevo, sus fotos en `ClientCheck` (una línea en `looks(…)`: a cuánto está el otro, la cámara y los momentos) y lo que haya que mirar en [`CAPTURAS-PENDIENTES.md`](../CAPTURAS-PENDIENTES.md). Las fotos de la nube se bajan con `python nube.py <rama> <trabajo> <foto>`.
 
 ### Lo que avisa el servidor
@@ -306,6 +306,8 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 | Tres tiras, una encima de otra, a cuadros | Estaban en el mismo plano y se peleaban | Cada capa, dos centésimas más cerca de quien mira |
 | La cúpula de agua parecía una red | Muchos trozos pequeños, con las rayas igual de blancas que de cerca | Trozos más grandes, más relleno y menos raya |
 | Lucecitas colgadas en el aire que no se iban | `flecks` y `shard`, con lo que les queda a cero, siguen dejando unas pocas | Dejar de llamarlos cuando se acaba |
+| Al morir quien lo lanza, su pieza se quedaba en el aire | Iba con él, pero nadie dice cuánto dura | Lo que `follows()` y no trae `.lasts(…)` se va con él (`HatsuRenderer`) |
+| El taller de Blockbench no cargaba: «Unexpected token <<» | Marcas de un conflicto sin resolver, de juntar ramas | Después de juntar, `git grep -nE "^(<<<<<<<\|>>>>>>>)"`: no puede salir nada |
 | El golpe no se veía, solo el destello | Uno de bloque y medio encima de cada golpe | Medio bloque, y que se vea lo que pega |
 
 ## Los que hay, por parecido
