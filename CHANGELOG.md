@@ -32,6 +32,12 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.159.0] — 2027-01-01 — Los mercaderes, con su cara (#NUEVO)
+
+- **El Comerciante Ambulante, el Mercader Temático y el del Mercado Negro** dejan de ser la misma paloma: cada uno lleva su skin, las tres del autor. También se ven en la caravana, en la subasta y en tres luchadores del Coliseo.
+- **Los dos caníbales** llevan las suyas: media cara negra y un ojo rojo encendido.
+- **Las otras 97 que mandó,** de las cinco aldeas, las tres familias y el Cártel Ámbar, están guardadas hasta que tengan su historia. [Cuáles son y qué falta](docs/blockbench/SKINS.md).
+
 ## [0.158.0] — 2027-01-01 — Catorce personas más, con su cuerpo (#NUEVO)
 
 - **Los cinco enemigos nuevos** salen ya como en sus imágenes: Yango Sergon, Denkonito, Pirs Sitto, Sargento Escarlata y Krust Goldon.

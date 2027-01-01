@@ -11,14 +11,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** Los doce de la serie, los enemigos nuevos y la gente de las tramas con su cuerpo: de frente, de espaldas, andando, pegando y lanzando; en una pantalla; y, con los efectos en 3D apagados, con el de siempre. */
+/** Los doce de la serie, los enemigos nuevos y la gente de las tramas con su cuerpo: de frente, de espaldas, andando, pegando y lanzando; en una pantalla; y, con los efectos en 3D apagados, con el de siempre. Y quien solo tiene skin, quieto. */
 final class BodyCheck {
 
     private static final String[] WHO = {"gon", "killua", "kurapika", "leorio", "netero", "biscuit", "silva", "ging", "morel", "shizuku", "kortopi", "pairo"};
@@ -26,6 +25,8 @@ final class BodyCheck {
     private static final String[] FOES = {"despierta_contigo", "perseguidor_nen", "tirador_nen", "veterano_mafia", "escudo_nen", "el_primero"};
     private static final String[] PLOTS = {"personaje#vesna", "personaje#abel", "personaje#hugo", "personaje#dalia", "personaje#osvaldo", "personaje#lazaro", "personaje#ala_huesped",
             "personaje#ala_mayor"};
+    /** Con la skin del autor y el cuerpo de un jugador: los tres mercaderes y los dos caníbales. */
+    private static final String[] SKINS = {"comerciante_ambulante", "mercader_tematico", "mercado_negro", "personaje#boca_vecino", "personaje#boca_vecina"};
     private static final int ROW = 6;
     private static final List<AbstractNenNpc> HERE = new ArrayList<>();
 
@@ -35,6 +36,12 @@ final class BodyCheck {
         plan(mc, WHO, "serie");
         plan(mc, FOES, "gente-enemigos");
         plan(mc, PLOTS, "gente-trama");
+        put(mc, SKINS, 180, it -> it.setNoAi(true));
+        still(mc, "gente-skins-delante");
+        put(mc, SKINS, 20, it -> it.setNoAi(true));
+        still(mc, "gente-skins-detras");
+        ClientCheck.then(1, () -> ClientCheck.server(p -> clear()));
+        ClientCheck.screen(mc, "gente-skins-retratos", () -> new Wall(SKINS, true));
     }
 
     private static void plan(Minecraft mc, String[] who, String name) {
