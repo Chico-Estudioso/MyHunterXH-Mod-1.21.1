@@ -194,7 +194,7 @@ public final class ModWorldNpcs {
             HunterRank.HUNTER, 26.0, 3.0, 0.28, 3);
     public static final Supplier<EntityType<WorldNpcEntity>> FURTIVO_TRAMPERO = register(
             "furtivo_trampero", MobCategory.MONSTER, true, false, false, true, NenType.CONJURER,
-            HunterRank.STAR_1, 32.0, 4.2, 0.29, 12);
+            HunterRank.STAR_1, 32.0, 4.0, 0.29, 12);
     public static final Supplier<EntityType<WorldNpcEntity>> FURTIVO_RASTREADOR = register(
             "furtivo_rastreador", MobCategory.MONSTER, true, false, false, true, NenType.ENHANCER,
             HunterRank.STAR_1, 32.0, 4.0, 0.32, 12);

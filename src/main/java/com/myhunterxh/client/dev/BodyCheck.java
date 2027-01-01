@@ -5,6 +5,7 @@ import com.myhunterxh.client.ui.GuiActor;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.CastEntity;
+import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.plot.Cast;
 import net.minecraft.client.Minecraft;
@@ -17,7 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** Los doce de la serie, los enemigos nuevos y la gente de las tramas con su cuerpo: de frente, de espaldas, andando, pegando y lanzando; en una pantalla; y, con los efectos en 3D apagados, con el de siempre. Y quien solo tiene skin, quieto. */
+/** Los doce de la serie, los enemigos nuevos y la gente de las tramas con su cuerpo: de frente, de espaldas, andando, pegando y lanzando; en una pantalla; y, con los efectos en 3D apagados, con el de siempre. Y quien solo tiene skin, quieto: también las veinte caras de los cazadores furtivos. */
 final class BodyCheck {
 
     private static final String[] WHO = {"gon", "killua", "kurapika", "leorio", "netero", "biscuit", "silva", "ging", "morel", "shizuku", "kortopi", "pairo"};
@@ -27,6 +28,11 @@ final class BodyCheck {
             "personaje#ala_mayor"};
     /** Con la skin del autor y el cuerpo de un jugador: los tres mercaderes y los dos caníbales. */
     private static final String[] SKINS = {"comerciante_ambulante", "mercader_tematico", "mercado_negro", "personaje#boca_vecino", "personaje#boca_vecina"};
+    /** Las veinte de los cazadores furtivos, en dos tandas: novatos y veteranos, y élite y mandos. */
+    private static final String[] POACHERS = {"furtivo_novato#0", "furtivo_novato#1", "furtivo_novato#2", "furtivo_novato#3", "furtivo_novato#4",
+            "furtivo_trampero#0", "furtivo_trampero#1", "furtivo_trampero#2", "furtivo_rastreador#0", "furtivo_rastreador#1"};
+    private static final String[] POACHER_CHIEFS = {"furtivo_tirador#0", "furtivo_medico#0", "furtivo_duelista#0", "furtivo_duelista#1",
+            "furtivo_mando#0", "furtivo_mando#1", "furtivo_mando#2", "furtivo_mando#3", "furtivo_mando#4", "furtivo_mando#5"};
     private static final int ROW = 6;
     private static final List<AbstractNenNpc> HERE = new ArrayList<>();
 
@@ -36,12 +42,18 @@ final class BodyCheck {
         plan(mc, WHO, "serie");
         plan(mc, FOES, "gente-enemigos");
         plan(mc, PLOTS, "gente-trama");
-        put(mc, SKINS, 180, it -> it.setNoAi(true));
-        still(mc, "gente-skins-delante");
-        put(mc, SKINS, 20, it -> it.setNoAi(true));
-        still(mc, "gente-skins-detras");
+        skins(mc, SKINS, "gente-skins");
+        skins(mc, POACHERS, "gente-furtivos");
+        skins(mc, POACHER_CHIEFS, "gente-furtivos-mandos");
+    }
+
+    private static void skins(Minecraft mc, String[] who, String name) {
+        put(mc, who, 180, it -> it.setNoAi(true));
+        still(mc, name + "-delante");
+        put(mc, who, 20, it -> it.setNoAi(true));
+        still(mc, name + "-detras");
         ClientCheck.then(1, () -> ClientCheck.server(p -> clear()));
-        ClientCheck.screen(mc, "gente-skins-retratos", () -> new Wall(SKINS, true));
+        ClientCheck.screen(mc, name + "-retratos", () -> new Wall(who, true));
     }
 
     private static void plan(Minecraft mc, String[] who, String name) {
@@ -79,6 +91,7 @@ final class BodyCheck {
                 String[] parts = who[i].split("#");
                 if (!(BuiltInRegistries.ENTITY_TYPE.get(MyHunterXH.id(parts[0])).create(p.serverLevel()) instanceof AbstractNenNpc it)) continue;
                 if (it instanceof CastEntity someone) someone.dress(Cast.byId(parts[1]));
+                if (it instanceof WorldNpcEntity someone && parts.length > 1) someone.setFace(Integer.parseInt(parts[1]));
                 it.goalSelector.removeAllGoals(g -> true); // que nadie vaya a por quien hace la foto
                 it.targetSelector.removeAllGoals(g -> true);
                 it.moveTo(p.getX() + 3.75 - i % ROW * 1.5 - i / ROW * 0.7, p.getY(), p.getZ() + 4.5 + i / ROW * 2.2, yaw, 0);

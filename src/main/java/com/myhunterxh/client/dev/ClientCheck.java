@@ -140,6 +140,7 @@ import com.myhunterxh.race.form.kit.Rampage;
 import com.myhunterxh.client.race.form.ClientForm;
 import com.myhunterxh.client.race.form.FormInput;
 import com.myhunterxh.network.FormActionPacket;
+import com.myhunterxh.squad.Camp;
 import com.myhunterxh.squad.Camps;
 import com.myhunterxh.squad.Faction;
 import com.myhunterxh.squad.Place;
@@ -332,6 +333,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -1910,6 +1912,27 @@ public final class ClientCheck {
         }
         then(1, () -> photo(mc, "enemigos-lo-suyo"));
         then(1, () -> server(ClientCheck::nobody));
+        // Lo de cada furtivo que se ve: el cepo, la línea del tiro, el hilo de la cura, la guardia y la red.
+        for (var type : List.of(ModWorldNpcs.FURTIVO_TRAMPERO, ModWorldNpcs.FURTIVO_TIRADOR, ModWorldNpcs.FURTIVO_MEDICO, ModWorldNpcs.FURTIVO_DUELISTA, ModWorldNpcs.FURTIVO_MANDO)) {
+            boolean medic = type == ModWorldNpcs.FURTIVO_MEDICO;
+            then(1, () -> server(p -> {
+                nobody(p);
+                NenCapabilityProvider.get(p).setGyoActiveTicks(200); // si no, el cepo se lo esconderían
+                WorldNpcEntity foe = npc(p, type.get(), medic ? 2.0 : 0.0, 6.0, 180.0F, AbstractNenNpc.Posture.NONE);
+                INenCapability cap = NenCapabilityProvider.get(foe);
+                cap.setNenUnlocked(true);
+                cap.setNenActivated(true);
+                cap.setNenType(type == ModWorldNpcs.FURTIVO_TIRADOR ? NenType.EMITTER : type == ModWorldNpcs.FURTIVO_DUELISTA ? NenType.TRANSMUTER : NenType.CONJURER);
+                foe.setTarget(p);
+                if (medic) npc(p, ModWorldNpcs.FURTIVO_RASTREADOR.get(), -2.0, 6.0, 180.0F, AbstractNenNpc.Posture.NONE).setHealth(4);
+                foe.knack().hurry();
+                foe.knack().cast(0);
+            }));
+            for (int i = 0; i < 22; i++) then(1, () -> server(p -> p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(12), e -> e.knack() != null).forEach(e -> e.knack().tick())));
+            then(1, () -> photo(mc, "furtivo-" + BuiltInRegistries.ENTITY_TYPE.getKey(type.get()).getPath().substring("furtivo_".length())));
+            then(1, () -> server(ClientCheck::nobody));
+        }
+        then(1, () -> server(p -> NenCapabilityProvider.get(p).setGyoActiveTicks(0)));
         // El Primero sentado y dos Guardianes de rodillas, de frente y de lado.
         then(1, () -> server(p -> {
             npc(p, ModWorldNpcs.EL_PRIMERO.get(), 0.0, 4.0, 180.0F, AbstractNenNpc.Posture.SIT);
@@ -3462,7 +3485,18 @@ public final class ClientCheck {
         then(10, () -> { });
     }
 
-    /** Los tres campamentos, y el aura del grupo vista con el Gyo, de día y de noche. */
+    /** Un campamento montado delante, visto desde arriba. Hay que recogerlo después. */
+    private static void camp(Minecraft mc, SquadKind kind, Camp.Guests guests, String name) {
+        int far = kind.reach + 12;
+        then(10, () -> server(p -> Camps.summon(p, kind, p.blockPosition().south(far).below(), Rotation.NONE, guests)));
+        when(() -> !mc.level.getEntitiesOfClass(WorldNpcEntity.class, mc.player.getBoundingBox().inflate(64)).isEmpty(), SITE_WAIT, () -> {
+            standIn(mc);
+            look(mc, new Vec3(-0.9 * kind.reach, 0.75 * kind.reach + 1, far - 1.15 * kind.reach), new Vec3(0, 0.5, far));
+        }, 40);
+        when(drawn(mc), DRAW_WAIT, () -> photo(mc, name));
+    }
+
+    /** Los tres campamentos, el aura del grupo vista con el Gyo, de día y de noche, y los de los cazadores furtivos. */
     private static void camps(Minecraft mc) {
         then(4, () -> {
             see(mc, 7);
@@ -3477,12 +3511,7 @@ public final class ClientCheck {
         });
         for (SquadKind kind : SquadKind.values()) {
             int far = kind.reach + 12;
-            then(10, () -> server(p -> Camps.summon(p, kind, p.blockPosition().south(far).below(), Rotation.NONE)));
-            when(() -> !mc.level.getEntitiesOfClass(WorldNpcEntity.class, mc.player.getBoundingBox().inflate(64)).isEmpty(), SITE_WAIT, () -> {
-                standIn(mc);
-                look(mc, new Vec3(-0.9 * kind.reach, 0.75 * kind.reach + 1, far - 1.15 * kind.reach), new Vec3(0, 0.5, far));
-            }, 40);
-            when(drawn(mc), DRAW_WAIT, () -> photo(mc, "campamento-" + kind.id));
+            camp(mc, kind, Camp.Guests.ANYONE, "campamento-" + kind.id);
             if (kind == SquadKind.COMPANY) {
                 then(1, () -> server(p -> {
                     NenCapabilityProvider.get(p).setGyoActiveTicks(4000);
@@ -3503,6 +3532,18 @@ public final class ClientCheck {
             }
             then(4, () -> server(Camps::drop));
             then(20, () -> { if (!mc.level.getEntitiesOfClass(WorldNpcEntity.class, mc.player.getBoundingBox().inflate(64)).isEmpty()) error("al recoger " + kind.id + " queda gente"); });
+        }
+        // Los de los cazadores furtivos: el pequeño, y el grande con la jefa y su jaula de cerca.
+        for (SquadKind kind : new SquadKind[] {SquadKind.DETAIL, SquadKind.COMPANY}) {
+            boolean big = kind == SquadKind.COMPANY;
+            int far = kind.reach + 12;
+            camp(mc, kind, big ? Camp.Guests.BOSS : Camp.Guests.POACHERS, "campamento-furtivos-" + kind.id);
+            if (big) {
+                then(1, () -> look(mc, new Vec3(-1.5, 3.2, far - 13.5), new Vec3(4, 0.8, far - 9)));
+                then(20, () -> photo(mc, "campamento-furtivos-jaula"));
+            }
+            then(4, () -> server(Camps::drop));
+            then(20, () -> { });
         }
         then(1, () -> {
             see(mc, 4);
