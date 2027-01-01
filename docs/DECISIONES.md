@@ -60,7 +60,6 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 | Qué | Por qué importa |
 |---|---|
-| **Furnadoom**, la máquina de la Caldera apagada: ¿qué pasa al ganarle? 🟨 Lo que haría: no se rompe, se apaga. Cuando vuelves a encender la fábrica se levanta con ella, ya de tu parte, y se queda vigilándola | Tiene [nombre y cuerpo](blockbench/CALDERA.md). Es lo único que falta para ponerla |
 | **«No hay campana a la vista»** | Es lo que se lee al empezar su combate, y encima del altar hay una de treinta bloques. ¿Cambio el texto? Yo diría que sí |
 | **¿Se ve a las Calamidades antes de pelear?** | Hoy no: salen cuando se hunde la tarima. Podrían estar ahí dormidas al llegar. Yo las pondría dormidas |
 | **¿Cuánto brillan los objetos en la mano?** | Por un fallo del taller, lo que brilla en los dieciséis primeros lo hace al máximo, hasta de noche: la llave, el Cuchillo de Nen, el agua de la Copa… Yo bajaría las piedras y el agua, y dejaría al máximo las pantallas. Mientras, se quedan como están |

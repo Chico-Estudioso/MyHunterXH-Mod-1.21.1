@@ -1248,7 +1248,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ### 2027-01-01 — El #366 espera al autor, y Furnadoom (#366)
 
 - **El autor repasa los veintiséis Hatsus antes de juntar nada.** Hasta que dé su ok, el #366 no entra en `main`, aunque salga en verde.
-- **La máquina de la Caldera se llama Furnadoom** (autor). Falta que diga qué pasa al ganarle.
+- **La máquina de la Caldera se llama Furnadoom** (autor). Al ganarle se vuelve un aliado, se queda donde está y te dice que pronto tendrás noticias suyas. Se construye después de lo que ya hay abierto.
 - **Primera pasada de las pruebas con todo junto:** 450 de 458. Dos fallos eran del juego. Los Puños de brasa no prendían a quien llevara corazones dorados, y los Espejismos podían dejarte en el sitio si tenías una pared al lado. Los otros seis eran de las propias pruebas.
 - **Flauta de las tres bestias:** la que llevas tú pega más. Medida, se quedaba corta para un Hatsu de Maestro, y el autor las pidió fuertes.
 

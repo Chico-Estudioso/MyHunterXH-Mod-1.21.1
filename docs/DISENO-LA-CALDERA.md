@@ -85,7 +85,7 @@ Es la recompensa de verdad, y sirve a las seis razas.
 | **1** ✅ | La montaña, el valle, el pueblo y la fábrica, con la encendida entera y la Prensa | No |
 | **2** ✅ | La tomada, con la gente de los [sitios con guardia](archivados/DISENO-LUGARES.md), y la Prensa del clan | No |
 | **3** ✅ | La apagada, que se enciende por su orden | No |
-| **4** 🔨 | **Furnadoom**, la máquina que vigila la apagada: hecho [el modelo](blockbench/CALDERA.md), sin enganchar | Sí |
+| **4** 🔨 | **Furnadoom**, la máquina que vigila la apagada: hecho [el modelo](blockbench/CALDERA.md), sin enganchar. Al ganarle se vuelve un aliado y se queda allí | Sí |
 
 - **Va después de las razas**, porque la Prensa trabaja con sus piezas. Y antes de tu origen, porque es una de sus pistas.
 - Es lo más grande que genera el mod en el mundo normal. Se levanta trozo a trozo según te acercas, así que no pesa más que cualquier otro terreno.

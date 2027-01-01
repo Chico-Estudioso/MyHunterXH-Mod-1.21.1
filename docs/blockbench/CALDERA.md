@@ -29,7 +29,9 @@ Una caldera de cobre con patas de hierro. Dentro del horno le queda fuego, y por
 
 - Se dibuja con `caldera_vigia_body`, **a la mitad de tamaño** (`0.5`), como los miembros del Corazón Carmesí.
 - El paso está hecho para una velocidad de **0,22**.
-- Se llama **Furnadoom**. Falta que el autor diga [qué pasa al ganarle](../DECISIONES.md#5-sueltas). Lo que aguanta y lo que pega lo pone la sesión del código.
+- 🟦 Se llama **Furnadoom**. **Al ganarle se vuelve un aliado**: se queda donde está, te da la enhorabuena y te dice que pronto tendrás noticias suyas (autor, 2027-01-01). Para qué servirá, más adelante.
+- 🟨 Lo que diría: «Enhorabuena. Pronto tendrás noticias mías.» Lo que aguanta y lo que pega lo pone la sesión del código.
+- Sin prisa: el autor quiere antes todo lo demás que hay abierto.
 - Fotos que habrá que hacer: apagada en la sala de hornos, levantándose y con el horno abierto.
 
 `art_templates/modelos/caldera_vigia_body.js` es el cuerpo y `caldera_vigia_body_mueve.js`, el movimiento.
