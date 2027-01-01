@@ -90,6 +90,20 @@ def lit_crack(cube, face, p):
     return 0.0 if noise(cube["name"], "luz", *sorted((a, b))) < 0.45 else 1.0 if gap < thin else 0.45 if gap < halo else 0.0
 
 
+def torn_flesh(cube, face, p):
+    """Carne de monstruo, hecha de trozos: cuál es este, cuál el de al lado, lo lejos que queda la junta y, si está abierta, cuánto: 1, abierta; 2, además encendida.
+
+    big, lo grandes que son; along, hacia dónde se alargan (0, 1 o 2; si no se dice, a lo largo de la pieza); seam, el color de las juntas abiertas; open, cuántas lo están; lit, cuántas de esas dan luz (0 a 1).
+    """
+    size, opt = cube["size"], cube["opt"]
+    long = opt.get("along", max(range(3), key=lambda a: size[a]))
+    q = [v * (0.55 if k == long else 1) for k, v in enumerate(flat(p, face))]
+    a, b, gap = facets(cube, q, opt.get("big", 4.4))
+    edge_id = sorted((a, b))
+    split = opt.get("seam") and gap < 0.62 and noise(cube["name"], "abierta", *edge_id) < opt.get("open", 0.5)
+    return a, b, gap, 0 if not split else 2 if noise(cube["name"], "encendida", *edge_id) < opt.get("lit", 0) else 1
+
+
 def burning(cube, p):
     """Una pluma que se vuelve fuego: lo encendido que está este punto (0 a 1) y si ya no hay pluma. heat: el calor en la raíz y en la punta."""
     size, opt, wide = cube["size"], cube["opt"], cube["size"].index(1)
@@ -184,6 +198,43 @@ def striped(cube, face, p):
     return False
 
 
+def zone(cube, face, p):
+    """Manchas de otro color que siguen de un cubo a otro: la panza blanca de una orca, una silla gris. Devuelve el material que da el color, o None.
+
+    zones, medidas en el modelo y no en el cubo, y manda la última que toque. rough: lo roto del borde, en unidades; sin él, limpio:
+        {"paint": "pale", "under": [[z, y], …]}                      por debajo de esa línea, que va de delante atrás
+        {"paint": "lining", "lining": true}                          el forro de un ala o de una capa: la cara que mira hacia dentro o hacia abajo
+        {"paint": "pale", "oval": [z, y, largo, alto, grados]}       un óvalo en los costados; con grados, sube hacia atrás. above: también por arriba, mirando solo lo que se aleja en z y en x
+        {"paint": "violet", "slash": [[z, arriba, abajo, ancho], …], "lean": grados}  franjas que nacen arriba, caen inclinadas hacia atrás y se afilan hasta abajo; cruzan el lomo
+    """
+    o, a = cube.get("origin") or [0, 0, 0], math.radians((cube.get("rot") or [0, 0, 0])[0])
+    x, y, z = (cube["from"][k] + p[k] for k in range(3))
+    dy, dz = y - o[1], z - o[2]
+    y, z = o[1] + dy * math.cos(a) - dz * math.sin(a), o[2] + dy * math.sin(a) + dz * math.cos(a)
+    rough, found = cube["opt"].get("rough", 0) * (noise("borde", int((z + 200) * 0.8), int((y + 200) * 0.8)) - 0.5), None
+    for spot in cube["opt"]["zones"]:
+        if "lining" in spot:
+            mid = [cube["from"][k] + cube["size"][k] / 2 for k in range(3)]
+            inside = {"up": False, "down": True, "east": mid[0] < 0, "west": mid[0] > 0, "north": mid[2] > 0, "south": mid[2] < 0}[face]
+        elif "under" in spot:
+            line = spot["under"]
+            k = next((i for i in range(1, len(line)) if z <= line[i][0]), len(line) - 1)
+            (z0, y0), (z1, y1) = line[k - 1], line[k]
+            inside = face != "up" and y < y0 + (y1 - y0) * max(0.0, min(1.0, (z - z0) / (z1 - z0))) + rough
+        elif "slash" in spot:
+            lean = math.tan(math.radians(spot.get("lean", 0)))
+            inside = face != "down" and any(y > low and abs(z - at - (top - min(y, top)) * lean) < wide / 2 * min(1.0, (y - low) / (top - low) * 1.7) for at, top, low, wide in spot["slash"])
+        else:
+            cz, cy, rz, ry, turn = spot["oval"]
+            b = math.radians(turn)
+            u, v = (z - cz) * math.cos(b) + (y - cy) * math.sin(b), (y - cy) * math.cos(b) - (z - cz) * math.sin(b)
+            if spot.get("above") and face == "up":
+                v = abs(x) * 0.3
+            inside = face not in (("down",) if spot.get("above") else ("up", "down")) and math.hypot(u / rz, v / ry) < 1 + rough * 0.3
+        found = spot["paint"] if inside else found
+    return found
+
+
 def tone(cube, face, p, s, t):
     size, mat, opt = cube["size"], cube["mat"], cube["opt"]
     w, h, d = size
@@ -243,6 +294,31 @@ def tone(cube, face, p, s, t):
             v -= 0.10 * (1 - p[1] / h if h > d else 1 - p[2] / d)
     elif mat == "metal":
         v = LIGHT[face] * 0.4 + (0.60 if p[1] > h - 0.5 else 0.46 if p[1] > 0.5 and h > 1 else 0.36)
+    elif mat == "hull":  # chapa de robot: cada cara es un panel, con su junta, sus remaches en las esquinas, el canto de arriba pelado y algún arañazo. panel: a cuánto del borde va la junta (0, sin ella)
+        a, b = [(p[i], size[i]) for i in range(3) if i != axis]
+        near, seam = edge(p, size, axis), opt.get("panel", 2)
+        big = min(a[1], b[1]) >= 9 and seam
+        v = 0.53 + opt.get("shade", 0.0) + LIGHT[face] * 1.5 + 0.13 * (p[1] / h - 0.5) * (axis != 1) + 0.05 * (noise(name, axis, "cepillado", int(p[1] if axis != 1 else p[2])) - 0.5)
+        v += (0.17 if p[1] > h - 1 else -0.15 if p[1] < 1 else 0.04 if near < 1 else 0.0) if axis != 1 and h > 2 else 0.08 if near < 1 else 0.0
+        if big:
+            v += -0.20 if seam <= near < seam + 1 else 0.07 if seam + 1 <= near < seam + 2 else 0.0
+            v += 0.24 if all(seam - 1 <= min(q, s - q) < seam for q, s in (a, b)) else 0.0
+        v += 0.20 if near < 2 and noise(name, "mella", int(p[0] / 2), int(p[1] / 2), int(p[2] / 2)) > 0.94 else 0.0
+        line = a[0] + b[0] * 0.55 + noise(name, face, "sesgo") * 31
+        v += 0.12 if line % 17 < 0.9 and noise(name, face, "arañazo", int(line / 17), int(b[0] / 5)) > 0.62 else 0.0
+        v -= 0.07 * (1 - p[1] / h) if axis != 1 and noise(name, axis, "chorreo", int(a[0] if axis == 2 else b[0])) > 0.86 else 0.0
+    elif mat == "grille":  # rejilla: ranuras oscuras de lado a lado, dentro de un marco. flow: «y», de arriba abajo
+        k = int(p[1] if opt.get("flow") != "y" else p[0] if axis != 0 else p[2])
+        v = 0.52 + opt.get("shade", 0.0) + LIGHT[face] + (0.14 if p[1] > h - 1 else 0.0) if edge(p, size, axis) < 1 or axis == 1 else 0.10 if k % 2 else 0.44 + opt.get("shade", 0.0)
+    elif mat == "rod":  # vástago de pistón: pulido, con un brillo a lo largo y un anillo cada tanto
+        long = opt.get("along", max(range(3), key=lambda i: size[i]))
+        k = [i for i in range(3) if i not in (axis, long)][0] if axis != long else (long + 1) % 3
+        side = p[k] / size[k]
+        v = 0.50 + opt.get("shade", 0.0) + LIGHT[face] + (0.34 if 0.2 < side < 0.45 else -0.16 if side > 0.8 else 0.0) - (0.22 if p[long] % opt.get("ring", 7) < 1 else 0.0)
+    elif mat == "hazard":  # franjas de aviso, en diagonal: claras y oscuras, con la pintura saltada
+        a, b = [p[i] for i in range(3) if i != axis]
+        v = (0.86 if (a + b) % 6 < 3 else 0.10) + opt.get("shade", 0.0) + LIGHT[face]
+        v = 0.40 if noise(name, face, "saltada", int(a / 1.5), int(b / 1.5)) > 0.84 else v
     elif mat == "gem":
         c = math.hypot((p[0] - w / 2) / w, (p[1] - h / 2) / h)
         v = 1.0 - 0.45 * c
@@ -267,6 +343,13 @@ def tone(cube, face, p, s, t):
             v -= 0.24 * k
         if axis == 1:
             v = 0.80 + 0.05 * (noise(name, ix, iz // 3) - 0.5) + (opt.get("shade", 0.0) if opt.get("dark") else 0.0)  # dark: también por arriba
+    elif mat == "plumage":  # plumas pequeñas que se pisan hacia atrás, para lo que va a un píxel por unidad: «scales» ahí se queda liso
+        along, across = (p[2], p[1] if axis == 0 else p[0]) if axis != 2 else (h - p[1], p[0])
+        row = int(along // 3)
+        col = across + 1.5 * (row % 2)
+        down, side = along % 3, abs(col % 3 - 1.5)
+        v = LIGHT[face] * 0.6 + 0.80 + opt.get("shade", 0.0) + 0.09 * (noise(name, axis, row, int(col // 3)) - 0.5) + 0.05 * (p[1] / h - 0.5)
+        v += (0.11 if side < 0.8 else -0.17) if down > 2 else (0.02 if side < 0.8 else -0.04) - (0.09 if down < 1 else 0.0)
     elif mat == "feather":
         flow = {"z": 2, "y": 1, "down": 1}[opt.get("flow", "z")]
         wide = 0 if size[0] > 1 and axis != 0 else 1 if flow == 2 else 2
@@ -373,10 +456,10 @@ def tone(cube, face, p, s, t):
         if axis == 0:
             v += 0.10 * (p[1] / h - 0.5)
     elif mat == "skin":  # piel de ala: apagada, con venas que salen del hueso y se abren, y el borde de atrás más claro
-        along, side = p[2] / d, p[0]
-        vein = abs((side + 1.1 * math.sin(p[2] * 0.35 + noise(name) * 6) - p[2] * 0.16) % 3.2 - 1.6)
+        along, side = (1 - p[1] / h, p[2] if axis == 0 else p[0]) if opt.get("hangs") else (p[2] / d, p[0])  # hangs: la piel plegada, que cuelga del hombro
+        vein = abs((side + 1.1 * math.sin(p[2] * 0.35 + noise(name) * 6) - (h - p[1] if opt.get("hangs") else p[2]) * 0.16) % 3.2 - 1.6)
         v = 0.50 + opt.get("shade", 0.0) + LIGHT[face] * 0.5 + 0.12 * along + (0.13 if vein < 0.32 else 0.0) - (0.14 * (1 - along / 0.18) if along < 0.18 else 0.0)
-        if d - p[2] < 0.5:
+        if (p[1] if opt.get("hangs") else d - p[2]) < 0.5:
             v += 0.12
     elif mat == "bone":  # hueso viejo: vetas a lo largo, alguna grieta oscura y las puntas gastadas y claras
         long = max(range(3), key=lambda a: size[a])
@@ -385,6 +468,10 @@ def tone(cube, face, p, s, t):
         v += 0.62 + (0.07 if noise(name, axis, across, along // 7) > 0.8 else -0.08 if noise(name, axis, across, along // 5, 'b') < 0.18 else 0.0) + (n - 0.5) * 0.04
         v -= 0.26 if noise(name, axis, 'grieta', across, along // 9) < 0.045 else 0.0
         v += 0.1 * (1 - min(1.0, edge(p, size, axis) / 1.0))
+        if opt.get("worn"):  # hueso que ha recibido lo suyo: picado, manchado y con grietas que lo cruzan
+            _, _, gap = facets(cube, flat(p, face), 4.2)
+            v -= 0.30 if gap < 0.34 else 0.0
+            v -= 0.16 if noise(name, face, "picado", int(p[0]), int(p[1]), int(p[2])) > 0.86 else 0.10 * noise(name, face, "mancha", int(p[0] / 2), int(p[1] / 2), int(p[2] / 2))
     elif mat == "copper":  # cobre viejo: chorretones de cardenillo que bajan, remaches y el canto pelado, que es lo más claro
         wide = int((p[0] if axis != 0 else p[2]) * SCALE)
         run = noise(name, axis, wide // 2)
@@ -449,6 +536,15 @@ def tone(cube, face, p, s, t):
         v = 0.58 + opt.get("shade", 0.0) * 1.3 + LIGHT[face] * opt.get("sun", 1.5) - 0.20 * side ** 4 + 0.16 * (p[1] / h - 0.5) + 0.05 * (n - 0.5) + (0.05 if noise(name, axis, "hebra", int(p[k] * SCALE), int(p[long] / 5)) > 0.8 else 0.0)
         v -= 0.15 if crust and gap > 0.8 else 0.0
         v += 0.11 if crust and 0.8 >= gap > 0.25 else -0.26 if gap < 0.5 and noise(name, "grieta", *sorted((cell, near))) > 0.66 else 0.0
+    elif mat == "gash":  # carne de monstruo: trozos duros que no casan, cada uno de un tono y con el canto de arriba claro, el surco hondo entre medias y tendones a lo largo
+        long = opt.get("along", max(range(3), key=lambda a: size[a]))
+        k = [i for i in range(3) if i not in (axis, long)][0] if long != axis else (0 if axis != 0 else 2)
+        cell, near, gap, split = torn_flesh(cube, face, p)
+        v = 0.47 + opt.get("shade", 0.0) + LIGHT[face] * 1.3 + 0.24 * (noise(name, "trozo", *cell) - 0.5) + 0.05 * (n - 0.5)
+        v += 0.10 if noise(name, axis, "tendón", int(p[k]), int((p[long] + 5 * noise(name, int(p[k]))) / 6)) > 0.74 else 0.0
+        v += -0.30 if gap < 0.75 else 0.13 if gap < 1.5 and (near[1], near[0]) > (cell[1], cell[0]) else 0.0
+        v += 0.14 if axis != 1 and p[1] > h - 1 and h > 3 else -0.12 if axis != 1 and p[1] < 1 and h > 3 else 0.0
+        v = 0.62 if split == 2 else 0.45 if split else v
     elif mat == "jet":  # negro y pulido: casi sin luz, menos un brillo cuadrado arriba y su reflejo por abajo
         up = p[1] / h if axis != 1 else 1 - p[2] / d if face == "up" else p[2] / d
         side = p[0] / w if axis != 0 else p[2] / d
@@ -634,6 +730,11 @@ def main():
                         continue
                     if cube["mat"] == "zigzag":
                         owner[y, x] = zigzag(cube, face, p)
+                    if cube["opt"].get("zones"):
+                        owner[y, x] = zone(cube, face, p) or owner[y, x]
+                    split = torn_flesh(cube, face, p)[3] if cube["mat"] == "gash" else 0
+                    if split:
+                        owner[y, x] = cube["opt"]["seam"]
                     k = quantize(tone(cube, face, p, s, t))
                     art[y, x] = (k, k, k, 255)
                     if cube["mat"] == "smoke" and edge(p, cube["size"], AXIS[face]) < 0.8 and noise(cube["name"], face, "hueco", x, y) < 0.42:
@@ -658,7 +759,9 @@ def main():
                         else:
                             glow[y, x] = (k, k, k, 255)
                         continue
-                    if cube["opt"].get("glow"):
+                    if split == 2:
+                        glow[y, x] = (k, k, k, 230)
+                    elif cube["opt"].get("glow"):
                         glow[y, x] = (k, k, k, max(110, k) if cube["mat"] == "core" else 255)
                     elif cube["mat"] in shine:
                         glow[y, x] = (k, k, k, shine[cube["mat"]](p[0] / cube["size"][0], k))

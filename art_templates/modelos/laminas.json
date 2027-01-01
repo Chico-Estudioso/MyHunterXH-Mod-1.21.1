@@ -704,6 +704,143 @@
       }
     ]
   },
+  "form_crow": {
+    "titulo": "form_crow: el cuervo, la forma de la raza humana",
+    "propio": true,
+    "centro": [0, 30, 0],
+    "alto": 4.7,
+    "al_lado": 30,
+    "jugador": [0, 0, 1.875],
+    "vistas": [
+      [0, 4],
+      [90, 4],
+      [180, 10],
+      [35, 14]
+    ],
+    "posturas": {
+      "texto": "De cerca: posado, torciendo la cabeza, graznando, planeando y con las alas arriba",
+      "momentos": [
+        ["idle", 0],
+        ["idle", 1.2],
+        ["caw", 0.24, "idle"],
+        ["glide", 0],
+        ["fly", 0.07]
+      ],
+      "giro": 48,
+      "picado": 10,
+      "centro": [0, 11, -1],
+      "alto": 2.9
+    },
+    "alto_animacion": 2.5,
+    "giro": 70,
+    "animaciones": [
+      {
+        "id": "idle",
+        "texto": "idle: mira a golpes, tuerce la cabeza, se agacha a ver algo del suelo y se sacude",
+        "tiempos": [0, 0.62, 1.2, 2.0, 2.45, 3.2, 4.25, 4.33],
+        "giro": 30,
+        "alto": 2,
+        "centro": [0, 9.5, -2]
+      },
+      {
+        "id": "hop",
+        "texto": "hop: a saltitos, con los dos pies a la vez",
+        "centro": [0, 12, 0]
+      },
+      {
+        "id": "fly",
+        "texto": "fly: baja el ala abierta y la sube doblada por la muñeca",
+        "alto": 3.3,
+        "giro": 30,
+        "centro": [0, 12, 0]
+      },
+      {
+        "id": "glide",
+        "texto": "glide: planea, con las puntas abiertas como dedos, y mira abajo a los dos lados",
+        "alto": 3.3,
+        "giro": 20,
+        "picado": 28,
+        "centro": [0, 10, 0]
+      },
+      {
+        "id": "flap",
+        "texto": "flap (0,4 s): las alza y las baja de un golpe. Sale de planear y vuelve a planear",
+        "tiempos": [0, 0.06, 0.12, 0.17, 0.21, 0.27, 0.33, 0.4],
+        "alto": 3.3,
+        "giro": 50,
+        "centro": [0, 12, 0]
+      },
+      {
+        "id": "caw",
+        "texto": "caw (0,6 s): encoge el cuello (aviso) y suelta el graznido. Solo mueve del cuello al pico: vale posado y volando",
+        "tiempos": [0, 0.08, 0.12, 0.17, 0.2, 0.3, 0.4, 0.5],
+        "alto": 1.9,
+        "giro": 60,
+        "centro": [0, 11, -3],
+        "encima_de": "idle"
+      },
+      {
+        "id": "land",
+        "texto": "land (0,5 s): frena con las alas, pone las patas por delante, se hunde y las recoge",
+        "tiempos": [0, 0.08, 0.16, 0.22, 0.28, 0.34, 0.38, 0.5],
+        "giro": 25,
+        "alto": 3.3,
+        "centro": [0, 12, 0]
+      }
+    ]
+  },
+  "form_frame": {
+    "titulo": "form_frame: el Armazón, la forma de los autómatas",
+    "propio": true,
+    "centro": [0, 44, 0],
+    "alto": 8,
+    "al_lado": 76,
+    "jugador": [0, 0, 1.875],
+    "vistas": [[0, 3], [90, 3], [180, 8], [35, 12]],
+    "posturas": {"texto": "De cerca: el puñetazo por su raíl, el puño suelto, cerrado, el pecho abierto y cayendo", "momentos": [["punch_right", 0.25], ["fist", 0.34], ["shut", 0], ["chest", 0.9], ["slam", 0.13]], "giro": 32, "picado": 8, "centro": [0, 44, -20], "alto": 7.4},
+    "alto_animacion": 5.8,
+    "giro": 35,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: la luz mira antes que la cabeza, suelta humo y prueba la muñeca", "tiempos": [0, 0.62, 0.84, 1.9, 2.52, 3.5], "giro": 25, "alto": 6, "centro": [0, 46, 0]},
+      {"id": "walk", "texto": "walk: cada pie cae entero, el cuerpo se hunde con él y se para", "tiempos": [0, 0.07, 0.2, 0.33, 0.45, 0.65], "giro": 60, "centro": [0, 44, 0]},
+      {"id": "run", "texto": "run: echado hacia delante, a zancadas", "tiempos": [0, 0.05, 0.14, 0.23, 0.32, 0.46], "giro": 60, "centro": [0, 44, -4]},
+      {"id": "punch_right", "texto": "punch_right (y punch_left, del otro lado): recoge, y a los 0,25 s el puño sale por el raíl", "tiempos": [0, 0.13, 0.19, 0.25, 0.31, 0.4], "giro": 60, "alto": 6.8, "centro": [0, 44, -34]},
+      {"id": "fist", "texto": "fist: apunta, prende el cohete y a los 0,35 s el puño se va; el raíl se queda", "tiempos": [0, 0.16, 0.3, 0.35, 0.43, 0.7], "giro": 60, "alto": 6.4, "centro": [0, 44, -22]},
+      {"id": "catch", "texto": "catch: el puño vuelve, encaja y le empuja el brazo", "tiempos": [0, 0.05, 0.1, 0.18, 0.3, 0.45], "giro": 60, "alto": 6.4, "centro": [0, 44, -18]},
+      {"id": "launch", "texto": "launch: se agacha, se encienden las botas y a los 0,3 s despega", "tiempos": [0, 0.1, 0.16, 0.22, 0.26, 0.3], "alto": 6.6, "centro": [0, 42, 0]},
+      {"id": "air", "texto": "air: en el aire, en bucle", "tiempos": [0, 0.13, 0.27, 0.4, 0.53, 0.67], "giro": 60, "alto": 6.6, "centro": [0, 43, 0]},
+      {"id": "slam", "texto": "slam: cae con un puño por delante y se levanta", "tiempos": [0, 0.06, 0.13, 0.24, 0.36, 0.48], "alto": 6, "centro": [0, 38, -6]},
+      {"id": "shut", "texto": "shut: los escudos se abren en pared y la cabeza se hunde; en bucle, mientras aguanta", "tiempos": [0, 0.1, 0.2, 0.5, 0.6, 0.8], "giro": 25, "alto": 5.6, "centro": [0, 42, -4]},
+      {"id": "chest", "texto": "chest: abre las compuertas, y el rayo sale del núcleo de 0,6 a 1,6 s", "tiempos": [0.22, 0.4, 0.6, 1.1, 1.66, 1.86], "giro": 25, "alto": 5.8, "centro": [0, 44, -4]}
+    ]
+  },
+  "form_rampage": {
+    "titulo": "form_rampage: Rampage, la forma del caníbal",
+    "propio": true,
+    "centro": [14, 46, 0],
+    "alto": 7.4,
+    "al_lado": 92,
+    "jugador": [0, 0, 1.875],
+    "vistas": [[0, 3], [90, 3], [180, 8], [35, 12]],
+    "posturas": {"texto": "De cerca: la media cara de hueso y el ojo encendido, de lejos una araña, trepando, el abanico y el mordisco", "momentos": [["idle", 0], ["idle", 2.45], ["run", 0], ["climb", 0.2], ["bite", 0.24]], "giro": 24, "picado": 6, "centro": [0, 48, -4], "alto": 6.2},
+    "alto_animacion": 5.4,
+    "giro": 60,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: respira con todo el cuerpo, la cabeza se le va de golpe y los mollogones no paran", "tiempos": [0, 1, 1.9, 2.4, 2.62, 3.05], "giro": 25, "alto": 5.6, "centro": [0, 46, 0]},
+      {"id": "walk", "texto": "walk: encorvado, con dos mollogones de muletas, cada uno con el pie contrario", "tiempos": [0, 0.12, 0.23, 0.35, 0.47, 0.58], "alto": 5.6, "centro": [0, 42, 0]},
+      {"id": "run", "texto": "run: le llevan cuatro, en diagonal, y él va colgado en medio", "tiempos": [0, 0.1, 0.2, 0.3, 0.4, 0.5], "alto": 5.8, "centro": [0, 40, -6]},
+      {"id": "climb", "texto": "climb: se agarra con dos mientras suben las otras dos", "tiempos": [0, 0.13, 0.27, 0.4, 0.53, 0.67], "giro": 110, "alto": 6.6, "centro": [0, 50, 6]},
+      {"id": "claws", "texto": "claws: uno cae a los 0,25 s y el del otro lado, a los 0,4", "tiempos": [0, 0.13, 0.2, 0.25, 0.4, 0.52], "giro": 70, "alto": 6.2, "centro": [0, 46, -34]},
+      {"id": "grab", "texto": "grab: coge a los 0,3 s, se lo trae delante de la cara y ahí lo tiene", "tiempos": [0, 0.16, 0.3, 0.45, 0.6, 1.65], "giro": 70, "alto": 6.2, "centro": [0, 50, -34]},
+      {"id": "throw", "texto": "throw: lo suelta nada más empezar, con todo el cuerpo detrás", "tiempos": [0, 0.1, 0.16, 0.22, 0.34, 0.5], "giro": 70, "alto": 6.2, "centro": [0, 50, -34]},
+      {"id": "hook", "texto": "hook: los dos de arriba salen disparados y a los 0,2 s enganchan", "tiempos": [0, 0.08, 0.14, 0.2, 0.3, 0.36], "giro": 70, "alto": 6.2, "centro": [0, 52, -30]},
+      {"id": "fan", "texto": "fan: se recoge, salta y da una vuelta entera con los seis abiertos; cae a los 0,45 s", "tiempos": [0, 0.24, 0.34, 0.45, 0.58, 0.8], "giro": 20, "picado": 14, "alto": 7, "centro": [0, 46, 0]},
+      {"id": "bite", "texto": "bite: se echa atrás con la boca abierta y a los 0,4 s muerde y sacude", "tiempos": [0, 0.14, 0.24, 0.4, 0.5, 0.75], "giro": 60, "alto": 6, "centro": [0, 44, -14]}
+    ]
+  },
+  "form_wolf": {"titulo": "form_wolf: el lobo, la forma de los hombres lobo", "propio": true, "centro": [0, 20, 0], "alto": 4.1, "al_lado": 32, "jugador": [0, 0, 0.9375], "vistas": [[0, 3], [90, 3], [180, 8], [35, 12]], "posturas": {"texto": "De cerca: la cara, vigilando a un lado, el gruñido, olfateando y el aullido", "momentos": [["idle", 0], ["idle", 1.6], ["idle", 3.9], ["sniff", 0.5], ["howl", 0.8]], "giro": 32, "picado": 6, "centro": [0, 22, -3], "alto": 3.5}, "alto_animacion": 3.5, "giro": 62, "animaciones": [{"id": "idle", "texto": "idle: vigila a un lado, se vuelve y, de vez en cuando, baja la cabeza y gruñe con el pelo de punta", "tiempos": [0, 1.2, 2.3, 3.3, 3.9, 5.1], "giro": 35}, {"id": "walk", "texto": "walk: los hombros ruedan y la cabeza apenas se mueve. 1,4 bloques por vuelta", "tiempos": [0, 0.18, 0.35, 0.52, 0.7, 0.88]}, {"id": "run", "texto": "run: al galope, con el lomo casi llano, que va alguien encima. 4,95 bloques por vuelta", "tiempos": [0, 0.08, 0.17, 0.25, 0.33, 0.42]}, {"id": "sniff", "texto": "sniff: agachado y quieto, con el morro a ras de suelo de un lado a otro", "tiempos": [0, 0.5, 0.8, 1.3, 1.8, 2.5]}, {"id": "sniff_walk", "texto": "sniff_walk: lo mismo, andando. 0,85 bloques por vuelta", "tiempos": [0, 0.22, 0.43, 0.65, 0.87, 1.08]}, {"id": "leap", "texto": "leap: se hunde, empuja con las de atrás y se estira. Acaba a punto de pisar y se queda así hasta caer", "tiempos": [0, 0.08, 0.16, 0.28, 0.46, 0.7], "alto": 4, "centro": [0, 24, 0]}, {"id": "land", "texto": "land: las manos, los pies, se hunde y sube blando. Empieza donde acaba leap", "tiempos": [0, 0.05, 0.1, 0.16, 0.26, 0.4], "alto": 4, "centro": [0, 24, 0]}, {"id": "howl", "texto": "howl: coge aire con la cabeza baja, la echa atrás y aúlla al cielo", "tiempos": [0, 0.24, 0.42, 0.6, 0.9, 1.25], "alto": 4, "centro": [0, 24, 0]}]},
+  "form_orca": {"titulo": "form_orca: la orca, la forma de la gente del agua", "propio": true, "centro": [0, 13, 4], "alto": 5.4, "al_lado": 44, "jugador": [0, 0, 0.9375], "vistas": [[0, 3], [90, 3], [180, 14], [40, 16]], "posturas": {"texto": "De cerca: la cara, los chasquidos, el salto por debajo, varada y el soplo", "momentos": [["idle", 0], ["idle", 2.88], ["leap", 0.42], ["stranded", 1.72], ["blow", 0.4]], "giro": 46, "picado": 7, "centro": [0, 15, -8], "alto": 3.5}, "alto_animacion": 3.5, "giro": 62, "animaciones": [{"id": "idle", "texto": "idle: flota, rema despacio, mira a los lados y suelta unos chasquidos", "tiempos": [0, 0.8, 1.9, 2.66, 2.88, 4.2], "giro": 45}, {"id": "swim", "texto": "swim: el cuerpo entero es una ola de arriba abajo, y el lomo, donde va quien monta, es lo que menos se mueve", "tiempos": [0, 0.17, 0.33, 0.5, 0.67, 0.83]}, {"id": "dash", "texto": "dash: los remos pegados y coletazos cortos y muy seguidos", "tiempos": [0, 0.07, 0.13, 0.2, 0.27, 0.33]}, {"id": "stranded", "texto": "stranded: en tierra, respira hondo, intenta levantarse con dos coletazos y se rinde un momento", "tiempos": [0, 0.9, 1.15, 1.4, 1.72, 2.5], "giro": 50}, {"id": "leap", "texto": "leap: se encoge, da el coletazo, sale con el morro al cielo, se arquea y entra de cabeza", "tiempos": [0.12, 0.3, 0.46, 0.66, 0.84, 1], "alto": 4.6, "centro": [0, 12, 4]}, {"id": "blow", "texto": "blow: aprieta, suelta el chorro y cae en gotas", "tiempos": [0.14, 0.24, 0.32, 0.42, 0.54, 0.66], "giro": 45, "centro": [0, 17, 0]}]},
+  "form_bat": {"titulo": "form_bat: el murciélago, la forma de los vampiros", "propio": true, "pose": "stand", "centro": [0, 30, 0], "alto": 4.7, "al_lado": 30, "jugador": [0, 0, 1.875], "vistas": [[0, 3], [90, 3], [180, 8], [35, 10]], "posturas": {"texto": "De cerca: envuelto, el eco, tapándose con la capa, colgado con un bostezo y volando", "momentos": [["stand", 0], ["echo", 0.2, "stand"], ["stand", 3.3], ["idle", 3.9], ["fly", 0.48]], "giro": 30, "picado": 4, "centro": [0, 12, 0], "alto": 1.35}, "alto_animacion": 1.55, "ancho": 320, "giro": 30, "animaciones": [{"id": "idle", "texto": "idle: colgado del techo de su hueco, a 0,7. Se mece, mira a los lados y bosteza abriendo la capa", "tiempos": [0, 1.5, 2.4, 3.6, 3.9, 4.5], "centro": [0, 11, 0]}, {"id": "fly", "texto": "fly: a tirones. Cinco aletazos por vuelta, todos distintos, y no pasa de 0,7 de alto", "tiempos": [0, 0.09, 0.24, 0.47, 0.66, 0.9], "centro": [0, 11, 0]}, {"id": "echo", "texto": "echo: cierra las orejas, grita y las vuelve hacia delante a escuchar. Solo de la cabeza: vale encima de todo lo demás", "tiempos": [0.1, 0.17, 0.22, 0.28, 0.34, 0.44], "encima_de": "fly", "centro": [0, 11, -6], "giro": 50}, {"id": "land", "texto": "land: frena con las alas de frente, toca a las 0,16 y se cierra la capa de golpe. Acaba como empieza stand", "tiempos": [0, 0.1, 0.16, 0.24, 0.3, 0.4], "centro": [0, 11, 0]}, {"id": "stand", "texto": "stand, de propina: de pie, cuando no tiene techo. Mira de reojo, se tapa con la capa y la abre", "tiempos": [0, 0.9, 1.8, 3.3, 4.1, 4.5], "centro": [0, 11, 0]}, {"id": "hop", "texto": "hop, de propina: por el suelo va a saltitos, y la capa le sostiene. 1,1 bloques por vuelta", "tiempos": [0, 0.04, 0.1, 0.18, 0.26, 0.34], "centro": [0, 11, 0]}, {"id": "hang", "texto": "hang, de propina: de volar a colgarse, con media vuelta. Acaba como empieza idle", "tiempos": [0, 0.07, 0.13, 0.18, 0.26, 0.4], "centro": [0, 11, 0]}]},
   "carmesi_corazon_body": {
     "titulo": "Corazón Escarlata, el líder del Corazón Carmesí", "color": "E0142A", "propio": true, "centro": [0, 34, 0], "alto": 5.4, "alto_animacion": 5.6, "giro": 30, "jugador": [0, 0, 1.875], "al_lado": 48,
     "animaciones": [

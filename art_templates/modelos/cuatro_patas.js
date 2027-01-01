@@ -305,5 +305,5 @@ module.exports = (m, character = {}) => {
         });
     }
     // Con lo que cada una escribe lo suyo.
-    return { legs, add, move, tail, mane, airborne };
+    return { legs, add, move, tail, mane, airborne, animations: m.animations };
 };

@@ -14,6 +14,8 @@ Lo que el código necesita ahora, en orden y por separado. Cada bloque se le pue
 
 ## Las seis formas de raza
 
+> **Hecho** (#365), a falta de engancharlas. Cómo quedaron y qué necesita quien las enganche: [`FORMAS.md`](FORMAS.md).
+
 El cuerpo en el que se convierte quien juega. **El código ya está hecho** (`race/form/`) y funciona con animales de Minecraft prestados; Armazón y Rampage no se ofrecen hasta tener cuerpo. Cómo se usan: [`DISENO-FORMAS.md`](../DISENO-FORMAS.md).
 
 ![Las seis razas y, debajo, sus formas](../img/razas-formas.png)
