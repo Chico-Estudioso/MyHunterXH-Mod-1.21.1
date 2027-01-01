@@ -64,7 +64,7 @@ Contestadas casi todas el 2026-12-31. El repaso entero, con sus notas y sus fall
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
 - ✅ **ME10** (2026-12-31): dominar una técnica base cuenta los usos bien hechos, con tres grados, y son unas 7 u 8 horas buscando solo esa. Se ajusta cuando se juegue.
-- ✅ **MO3** (2026-12-31): los ocho Hatsus que no enseñaba nadie pasan a ser la cuarta técnica de un instructor: Paso Relámpago (Killua), Cadena de Rayo (Silva), Nova de Escarcha (Hisoka), Tormenta de Golpeos (Biscuit), Campo de Llamas (Razor), Lanza de Sangre (Leorio), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging).
+- ✅ **MO3** (2026-12-31): los ocho Hatsus que no enseñaba nadie pasan a ser la cuarta técnica de un instructor: Paso Relámpago (Killua), Cadena de Rayo (Silva), Nova de Escarcha (Hisoka), Tormenta de Golpeos (Biscuit), Campo de Llamas (Razor), Lanza de Sangre (Leorio), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging). Hecho en #PRIN2.
 - ✅ **IN1 a IN3** (2026-12-31): se arregla todo lo de [`REVISION-INSTRUCTORES.md`](REVISION-INSTRUCTORES.md), en dos PR: los fallos, con Illumi a 2.000 Jenny, y que se entienda antes de elegir.
 - ✅ **ME6 a ME9** (2026-12-31): entre personas **no** hay tope de media vida, y alguien muy superior puede tumbarte de un golpe. Con el Ko cargado el cuerpo se queda sin defensa, la parada vale contra enemigos corrientes, y solo cambian de postura los rivales de la propuesta.
 - ✅ **TR7** (2026-12-31): la tercera recompensa de una trama son 5 fichas de Gacha y un Vial de Aura Máxima, y 10 de afecto con tu pareja si ya hay vínculo.

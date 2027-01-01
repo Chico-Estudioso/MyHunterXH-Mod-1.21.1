@@ -50,6 +50,8 @@ public final class Bonds {
             int percent = (int) Math.round(100 * (this == COMPANERO ? NenConfig.COMMON.bondCooldown : NenConfig.COMMON.bondAura).get());
             return Component.translatable("mentor.myhunterxh.bond." + name().toLowerCase(java.util.Locale.ROOT) + ".perk", percent);
         }
+        /** Lo mismo, en tres palabras: lo que cabe debajo de la barra. */
+        public Component gain() { return Component.translatable("mentor.myhunterxh.bond." + name().toLowerCase(java.util.Locale.ROOT) + ".gain"); }
         public Level next() { return this == COMPANERO ? null : values()[ordinal() + 1]; }
     }
 
@@ -187,6 +189,20 @@ public final class Bonds {
     public static @Nullable Teacher another(INenCapability cap, MentorRank rank) {
         return strangers(cap).filter(t -> t.rank().canTrain(cap.getHunterRank()))
                 .min(Comparator.comparing((Teacher t) -> t.rank() != rank).thenComparing(closest(cap))).orElse(null);
+    }
+
+    /** El primer rango en el que no conoce a nadie, si Netero ya se lo puede abrir: el de entrada, o el que sigue a alguien que le tiene confianza. */
+    public static @Nullable MentorRank opens(INenCapability cap) {
+        // Los de la isla no cuentan: a esos no los presenta nadie.
+        MentorRank closed = Arrays.stream(MentorRank.values()).filter(r -> known(cap, r).noneMatch(t -> t.gate != Teacher.Gate.BOSS)).findFirst().orElse(null);
+        if (closed == null || !closed.canTrain(cap.getHunterRank())) return null;
+        return closed == MentorRank.PRINCIPIANTE || known(cap, MentorRank.values()[closed.ordinal() - 1]).anyMatch(t -> is(cap, t, Level.DISCIPULO)) ? closed : null;
+    }
+
+    /** ¿Tiene Netero a alguien que presentarle si le llama ahora? */
+    public static boolean canIntroduce(INenCapability cap) {
+        Teacher voucher = voucher(cap, null);
+        return opens(cap) != null || voucher != null && another(cap, voucher.rank()) != null;
     }
 
     /** A quién le presentaría Netero en un rango: el más cercano a su tipo que no esté en la isla y aún no conozca. */

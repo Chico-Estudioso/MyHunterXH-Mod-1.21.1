@@ -44,6 +44,29 @@ jefes, en su arena. Ya no salen por los biomas: se les conoce en su casa, en un 
 | Maestro | Ging | ★3 y con Greed Island abierta | Ganarle un duelo | La torre del viento |
 | Maestro | **Uvogin, Neferpitou, Meruem** | Al vencerlos en Greed Island | Ya la has pasado | Igual que Razor |
 
+### Qué enseña cada uno
+
+Tres técnicas, y ocho de ellos cuatro. La primera viene con la rama. Las demás piden usar esa primera y vínculo:
+
+| Técnica | Usos de la primera | Vínculo | Además |
+|---|---|---|---|
+| Segunda | 20 | 15 | Según su rango. Avanzado: ★2 y 2 Gemas de Nen. Maestro: ★3, 3 gemas y 1 Fragmento de Estrella |
+| Tercera | 40 | 30 | Igual |
+| Cuarta | 60 | 45 | Igual |
+
+| Instructor | Su cuarta técnica | Rango de la técnica |
+|---|---|---|
+| Killua | Paso Relámpago | Principiante |
+| Leorio | Lanza de Sangre | Avanzado |
+| Biscuit | Tormenta de Golpeos | Avanzado |
+| Hisoka | Nova de Escarcha | Avanzado |
+| Razor | Campo de Llamas | Avanzado |
+| Silva | Cadena de Rayo | Avanzado |
+| Meruem | Lluvia de Estrellas | Maestro |
+| Ging | Pozo de Gravedad | Maestro |
+
+La lista vive solo en `hatsu/umbrella/HatsuUmbrellas`. Una quinta no cabe en sus pantallas.
+
 Vencer a un jefe **abre su rama de técnicas**. Es un premio que se ve venir y explica por qué te enseña alguien que quería matarte. El trono
 subterráneo sigue en el mundo, y ahora se entiende: es una copia. La hizo Kortopi, y está dentro.
 
@@ -69,14 +92,28 @@ Un número de 0 a 100 por instructor, con cinco nombres.
 | Pasar su prueba | 11 | Una vez |
 | Aprender una rama suya | 5 | — |
 
-La primera rama pide 15 y la segunda 30, más los usos y los materiales de siempre. Ahora se miran **en un solo sitio**, dé igual desde qué
-pantalla se pida.
+Lo que pide cada técnica se mira **en un solo sitio**, `mentor/Learning`, dé igual desde qué pantalla se pida.
+
+**Para qué sube**, a la vista: debajo de la barra pone cuánto falta para el siguiente nivel y qué da, y al pasar el ratón salen los cuatro.
+
+### Se sabe antes de empezar
+
+- **Una rama cerrada se puede leer.** En el Árbol se abre igual que las demás, y hablando con el instructor hay una pestaña «Técnica». Dice qué hace cada una y qué pedirá, sin cuentas: hasta abrirla no cuenta nada.
+- **La lección que aún no se puede hacer** sale apagada, con el motivo: la de Hisoka pide saber Gyo, a nivel 15. Lo dice también su ficha del Teléfono.
+- **«Tu próxima técnica»**, en las Misiones (`mentor/NextTechnique`): la que menos te falta de las ramas abiertas. Si no queda ninguna, la prueba de alguien a quien conoces; si tampoco, «Llama a Netero», que es por donde se empieza al renacer; y si Netero no tiene a
+  nadie que presentarte, con quién llegar a Confianza. Con el voto del tercer acto no sale: lo que enseñan los instructores duerme.
+
+| Qué usos | Cuándo cuentan | Dónde se ven |
+|---|---|---|
+| Los del Árbol, para la siguiente técnica | Siempre, aunque la lances al aire | El Árbol, el instructor y la misión |
+| Los de una prueba de estrella | Solo en combate | La pantalla de la estrella |
+| Los de la maestría | Siempre: es la misma cuenta que la del Árbol | La pantalla de Hatsus (H): «x / y usos» |
 
 ### Nadie se queda sin a quién llamar
 
 - **Netero** da un número por cada persona que llega a Confianza contigo, del mismo rango o, si no queda nadie, de otro que tu estrella ya permita. «Ya no me queda nadie» solo lo dice cuando es verdad.
 - **Un instructor sin vecinos** en su rango (Silva, por ejemplo) presenta a quien quede de ese rango.
-- **La Vena** ofrece a elegir los Hatsus de tu tipo que más cuesta aprender, si tu estrella los permite y no los sabes. Si no hay ninguno, otro de tu tipo.
+- **La Vena** ofrece a elegir las cuartas técnicas de tu tipo, que son las que más cuesta aprender, si tu estrella los permite y no los sabes. Si no hay ninguno, otro de tu tipo.
 
 ### Aprender y lanzar
 
@@ -105,7 +142,7 @@ parte de tu nivel, vale igual al principio que al final y no se puede exprimir.
 - **Llamar no es invocar.** Llega andando desde donde no lo veas, se queda cinco minutos y avisa antes de irse. No viene si estás en
   combate, en una escena o en el Continente Oscuro.
 - La agenda enseña a **los dieciocho**, también a los que no conoces: en sombra y con qué hace falta para que te los presenten.
-- Cada ficha dice el vínculo y si hoy te queda lección, duelo y regalo.
+- Cada ficha dice qué enseña (en verde, lo que ya sabes), qué pide para enseñarte, el vínculo y si hoy te queda lección, duelo y regalo.
 - El GPS: la cama, siempre. Lo demás, una vez por minuto. Fuera del mundo normal, «sin cobertura», y te remite al mapa que toque.
 
 ### El Coliseo

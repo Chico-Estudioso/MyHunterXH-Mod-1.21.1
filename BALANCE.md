@@ -509,7 +509,13 @@ El vínculo va de 0 a 100. Todo es una vez al día con cada instructor, así que
 | Regalo: oro, esmeralda, diamante, netherita | 1, 2, 3, 6 |
 | Lo que más le gusta | 5 |
 | Pasar su prueba | 11, una sola vez. Con una lección de bronce son 15 justos: lo que pide la segunda técnica |
-| Aprender una rama suya | 5 |
+| Aprender una técnica suya | 5 |
+
+| Técnica de su rama | Usos de la primera | Vínculo |
+|---|---|---|
+| Segunda, tercera y cuarta | 20, 40 y 60 | 15, 30 y 45 |
+
+La cuarta es la de MO3, y la tienen ocho. Con 18 de vínculo al día como mucho, el 45 son unos tres días de juego con esa persona. Las gemas, los fragmentos y la estrella van por el rango de la técnica, no por el de quien la enseña.
 
 | Trato | Desde | Qué da |
 |---|---|---|

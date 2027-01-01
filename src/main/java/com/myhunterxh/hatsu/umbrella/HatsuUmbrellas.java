@@ -12,10 +12,13 @@ import java.util.Map;
 /**
  * <b>Hatsus-paraguas</b> (rework del aprendizaje de Hatsus). Cada mentor tiene UN Hatsu-paraguas
  * (p. ej. Killua → "Electricidad de los Zoldyck") que agrupa sus técnicas en un pequeño <b>sub-árbol</b>
- * ramificado: una técnica raíz y varias ramas que escalan. El paraguas se desbloquea completando una
+ * ramificado: una técnica raíz y dos o tres ramas que escalan. El paraguas se desbloquea completando una
  * misión de confianza del mentor; lo que pide cada rama lo dice {@link com.myhunterxh.mentor.Learning}.
  */
 public final class HatsuUmbrellas {
+
+    /** La profundidad de la cuarta técnica. No todos los instructores tienen una. */
+    private static final int FOURTH = 3;
 
     private HatsuUmbrellas() {}
 
@@ -48,7 +51,7 @@ public final class HatsuUmbrellas {
         String root = techniqueIds[0];
         nodes.add(new Node(root, "", 0));
         for (int i = 1; i < techniqueIds.length; i++) {
-            // Por ahora todas las ramas cuelgan de la raíz; la profundidad (índice) escala sus requisitos.
+            // Todas cuelgan de la raíz; la profundidad (su sitio en la lista) es lo que hace que cada una pida más que la anterior.
             nodes.add(new Node(techniqueIds[i], root, i));
         }
         Umbrella u = new Umbrella(id, display, mentorId, type, rank, nodes);
@@ -63,9 +66,9 @@ public final class HatsuUmbrellas {
         def("gon_jajanken", "Jajanken", "gon", NenType.ENHANCER, MentorRank.PRINCIPIANTE,
                 "jajanken_rock", "aura_burst", "jajanken_scissors");
         def("killua_lightning", "Electricidad de los Zoldyck", "killua", NenType.TRANSMUTER, MentorRank.PRINCIPIANTE,
-                "lightning_palm", "speed_burst", "electric_dash");
+                "lightning_palm", "speed_burst", "electric_dash", "blink_step");
         def("leorio_medic", "Nen Médico", "leorio", NenType.EMITTER, MentorRank.PRINCIPIANTE,
-                "nen_punch_ranged", "medical_nen", "nen_wave");
+                "nen_punch_ranged", "medical_nen", "nen_wave", "blood_lance");
         def("kurapika_chains", "Cadenas del Clan Kurta", "kurapika", NenType.CONJURER, MentorRank.PRINCIPIANTE,
                 "nen_chain", "dowsing_chain", "judgment_chain");
         def("illumi_needles", "Agujas de Illumi", "illumi", NenType.MANIPULATOR, MentorRank.PRINCIPIANTE,
@@ -74,11 +77,11 @@ public final class HatsuUmbrellas {
                 "nen_vision", "nen_whisper", "aura_sense");
         // AVANZADO
         def("biscuit_training", "Entrenamiento de Bisky", "biscuit", NenType.ENHANCER, MentorRank.AVANZADO,
-                "muscle_reinforce", "nen_regen_boost", "cookie_heal");
+                "muscle_reinforce", "nen_regen_boost", "cookie_heal", "aura_ward");
         def("hisoka_bungee", "Bungee Gum", "hisoka", NenType.TRANSMUTER, MentorRank.AVANZADO,
-                "bungee_gum", "texture_surprise", "bungee_pull");
+                "bungee_gum", "texture_surprise", "bungee_pull", "frost_nova");
         def("razor_demons", "Demonios de Razor", "razor", NenType.EMITTER, MentorRank.AVANZADO,
-                "nen_ball", "devils_gallery", "nen_volley");
+                "nen_ball", "devils_gallery", "nen_volley", "flame_field");
         def("shizuku_demechan", "Deme-chan", "shizuku", NenType.CONJURER, MentorRank.AVANZADO,
                 "deme_chan", "nen_shield", "nen_barrier");
         def("kortopi_gallery", "Galería de Kortopi", "kortopi", NenType.CONJURER, MentorRank.AVANZADO,
@@ -89,15 +92,15 @@ public final class HatsuUmbrellas {
         def("uvogin_bigbang", "Big Bang", "uvogin", NenType.ENHANCER, MentorRank.MAESTRO,
                 "big_bang_impact", "skin_fortification", "nen_roar");
         def("silva_orbs", "Esferas de Silva", "silva", NenType.TRANSMUTER, MentorRank.MAESTRO,
-                "double_orb", "rhythm_echo", "ripper_cyclotron");
+                "double_orb", "rhythm_echo", "ripper_cyclotron", "chain_lightning");
         def("meruem_king", "Aura del Rey", "meruem", NenType.EMITTER, MentorRank.MAESTRO,
-                "aura_radiation", "nen_absorption", "rose_bomb");
+                "aura_radiation", "nen_absorption", "rose_bomb", "star_rain");
         def("pitou_puppets", "Marionetas de Pitou", "neferpitou", NenType.CONJURER, MentorRank.MAESTRO,
                 "doctor_blythe", "terpsichora", "puppeteer_dance");
         def("morel_smoke", "Humo de Morel", "morel", NenType.MANIPULATOR, MentorRank.MAESTRO,
                 "deep_purple", "smoky_jail", "smoke_clone");
         def("ging_nen", "Nen de Ging", "ging", NenType.SPECIALIST, MentorRank.MAESTRO,
-                "nen_copy", "aura_reading", "nen_insight");
+                "nen_copy", "aura_reading", "nen_insight", "gravity_well");
 
         // Sin injertos cruzados: cada paraguas es el árbol limpio de SU mentor (raíz + ramas). Las
         // técnicas de otros mentores se aprenden en el paraguas de su propio mentor → árbol legible.
@@ -117,8 +120,11 @@ public final class HatsuUmbrellas {
         return out;
     }
 
-    /** ¿Es de las que aún no enseña ningún instructor? Son las que puede regalar La Vena. */
-    public static boolean isRare(String techniqueId) { return !BY_TECHNIQUE.containsKey(techniqueId); }
+    /** ¿Es la cuarta de algún instructor? Son las que más cuesta aprender, y las que puede regalar La Vena. */
+    public static boolean isRare(String techniqueId) {
+        Node node = nodeOf(techniqueId);
+        return node != null && node.depth() >= FOURTH;
+    }
 
     /** Busca el nodo de una técnica dentro de su paraguas (null si no pertenece a ninguno). */
     public static Node nodeOf(String techniqueId) {

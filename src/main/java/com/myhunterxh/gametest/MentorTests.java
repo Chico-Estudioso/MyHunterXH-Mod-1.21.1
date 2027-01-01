@@ -16,6 +16,7 @@ import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas;
 import com.myhunterxh.mentor.BondState;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Learning;
+import com.myhunterxh.mentor.NextTechnique;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.mentor.lesson.FocusLesson;
 import com.myhunterxh.mentor.lesson.Lesson;
@@ -23,6 +24,7 @@ import com.myhunterxh.mentor.lesson.LessonKind;
 import com.myhunterxh.mentor.lesson.Lessons;
 import com.myhunterxh.mentor.lesson.StanceLesson;
 import com.myhunterxh.mentor.lesson.VeiledLesson;
+import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenType;
@@ -211,22 +213,117 @@ public final class MentorTests {
         helper.succeed();
     }
 
-    /** Todo Hatsu se puede aprender: lo enseña alguien o lo da La Vena. El de nacimiento viene solo. */
+    /** Todo Hatsu lo enseña alguien, y de su tipo. El de nacimiento viene solo. */
     @GameTest(template = FLOOR)
     public static void everyHatsuCanBeLearned(GameTestHelper helper) {
-        ServerPlayer p = player(helper, NenType.ENHANCER, 30);
-        INenCapability cap = NenCapabilityProvider.get(p);
-        cap.setHunterRank(HunterRank.STAR_3);
         for (HatsuTechnique t : HatsuRegistry.all()) {
             if (t instanceof BirthHatsu) continue;
-            cap.setNenType(t.type());
-            if (HatsuUmbrellas.forTechnique(t.id()) == null && !UnderworldStory.veinHatsus(cap).contains(t)) helper.fail("No hay manera de aprender " + t.id());
+            HatsuUmbrellas.Umbrella u = HatsuUmbrellas.forTechnique(t.id());
+            if (u == null) helper.fail("Nadie enseña " + t.id());
+            else if (u.type() != t.type()) helper.fail(t.id() + " es de " + t.type() + " y lo enseña " + u.mentorId() + ", que es de " + u.type());
         }
+        helper.succeed();
+    }
+
+    /** Ocho instructores tienen una cuarta técnica, que es lo que más cuesta de su rama: ni en el Árbol ni en su pantalla cabe una quinta. */
+    @GameTest(template = FLOOR)
+    public static void eightTeachersHaveAFourth(GameTestHelper helper) {
+        List<String> fourths = new ArrayList<>();
+        for (Teacher t : Teacher.values()) {
+            List<HatsuUmbrellas.Node> nodes = t.umbrella().nodes();
+            if (nodes.size() < 3 || nodes.size() > 4) helper.fail(t + " enseña " + nodes.size());
+            for (HatsuUmbrellas.Node n : nodes) {
+                if (HatsuUmbrellas.isRare(n.techniqueId()) != (nodes.indexOf(n) == 3)) helper.fail("La Vena se equivoca con " + n.techniqueId());
+                if (nodes.indexOf(n) == 3) fourths.add(n.techniqueId());
+            }
+        }
+        if (fourths.size() != 8) helper.fail("Las cuartas son " + fourths);
+
+        ServerPlayer p = player(helper, NenType.TRANSMUTER, 30);
+        INenCapability cap = NenCapabilityProvider.get(p);
+        HatsuUmbrellas.Umbrella u = Teacher.KILLUA.umbrella();
+        HatsuUmbrellas.Node last = u.nodes().getLast();
+        cap.setHatsuTreeUnlocked(true);
+        cap.addCompletedTrust(Teacher.KILLUA.id);
+        Learning.open(p, cap, Teacher.KILLUA);
+        int uses = NenConfig.COMMON.branchUses.get() * 3, bond = NenConfig.COMMON.branchBond.get() * 3;
+        for (int i = 1; i < uses; i++) cap.incrementAbilityUsage(u.rootTechniqueId());
+        Bonds.add(p, cap, Teacher.KILLUA, bond);
+        cap.setMaxAura(Math.max(cap.getMaxAura(), Objects.requireNonNull(HatsuRegistry.get(last.techniqueId())).trainingCost()));
+        cap.setCurrentAura(cap.getMaxAura());
+        Learning.learn(p, u.id(), last.techniqueId());
+        if (cap.hasLearnedHatsu(last.techniqueId())) helper.fail("La cuarta de Killua se aprende con " + (uses - 1) + " usos");
+        cap.incrementAbilityUsage(u.rootTechniqueId());
+        Learning.learn(p, u.id(), last.techniqueId());
+        if (!cap.hasLearnedHatsu(last.techniqueId())) helper.fail("La cuarta de Killua no se aprende: " + Learning.needs(p, cap, u, last));
         leave(p);
         helper.succeed();
     }
 
-    /** La Vena deja elegir entre los que nadie enseña; a quien no le queda ninguno, le da otro. Lo elegido acaba en la barra, y solo se cobra una vez. */
+    /** Haciéndole caso siempre a «Tu próxima técnica» se pasa de no conocer a nadie a saberlo todo, y la lista de misiones la cuenta en cada paso. */
+    @GameTest(template = FLOOR)
+    public static void theNextTechniqueLeadsToAll(GameTestHelper helper) {
+        ServerPlayer p = player(helper, NenType.TRANSMUTER, 100);
+        INenCapability cap = NenCapabilityProvider.get(p);
+        cap.setHunterRank(HunterRank.STAR_3);
+        cap.setHatsuTreeUnlocked(true);
+        cap.setStoryStage(UnderworldStory.START_STAGE); // como quien acaba de renacer
+        cap.setStoryChapter(UnderworldChapter.ENCARGO.id());
+        p.getInventory().add(new ItemStack(ModItems.SILVA_CARD.get()));
+        NextTechnique first = NextTechnique.of(cap);
+        if (first == null || first.stage() != NextTechnique.Stage.CALL) helper.fail("Sin conocer a nadie, lo primero es " + first);
+        follow(helper, p, cap);
+        for (Teacher t : Teacher.values()) if (t.gate == Teacher.Gate.BOSS) cap.markBossDefeated(t.id);
+        follow(helper, p, cap);
+        for (HatsuTechnique t : HatsuRegistry.all()) if (!(t instanceof BirthHatsu) && !cap.hasLearnedHatsu(t.id())) helper.fail("Haciendo caso a la misión no se llega a " + t.id());
+        leave(p);
+        helper.succeed();
+    }
+
+    /** Hace lo que pide la misión hasta que no pide nada. */
+    private static void follow(GameTestHelper helper, ServerPlayer p, INenCapability cap) {
+        for (int i = 0; i < 300; i++) {
+            NextTechnique now = NextTechnique.of(cap);
+            MissionLog.Entry told = MissionLog.of(cap, MissionLog.Live.NONE).stream().filter(e -> e.kind() == MissionLog.Kind.TECHNIQUE).findFirst().orElse(null);
+            if ((now == null) != (told == null)) helper.fail("La lista dice " + told + " y toca " + now);
+            if (now == null) return;
+            if (told.have() > told.need()) helper.fail("Va por " + told.amount() + " en " + now);
+            switch (now.stage()) {
+                case CALL -> NeteroStory.call(p);
+                case BOND -> Bonds.add(p, cap, now.teacher(), Bonds.Level.DISCIPULO.need() - Bonds.points(cap, now.teacher()));
+                case OPEN -> {
+                    cap.addCompletedTrust(now.teacher().id);
+                    Learning.open(p, cap, now.teacher());
+                }
+                case LEARN -> {
+                    for (int k = cap.getAbilityUsage(now.node().parentTechniqueId()); k < Learning.uses(now.node()); k++) cap.incrementAbilityUsage(now.node().parentTechniqueId());
+                    Bonds.add(p, cap, now.teacher(), Math.max(0, Learning.bond(now.node()) - Bonds.points(cap, now.teacher())));
+                    p.getInventory().add(new ItemStack(ModItems.NEN_GEM.get(), 3));
+                    p.getInventory().add(new ItemStack(ModItems.STAR_FRAGMENT.get()));
+                    cap.setMaxAura(Math.max(cap.getMaxAura(), now.technique().trainingCost()));
+                    cap.setCurrentAura(cap.getMaxAura());
+                    Learning.learn(p, now.branch().id(), now.node().techniqueId());
+                }
+            }
+            if (now.equals(NextTechnique.of(cap)) && now.stage() != NextTechnique.Stage.CALL) helper.fail("Se hace lo que pide y sigue pidiendo lo mismo: " + now);
+        }
+        helper.fail("La misión da vueltas: " + NextTechnique.of(cap));
+    }
+
+    /** Solo una lección pide una técnica, y lo dice antes de empezar. */
+    @GameTest(template = FLOOR)
+    public static void lessonsSayWhatTheyAskFor(GameTestHelper helper) {
+        ServerPlayer p = player(helper, NenType.TRANSMUTER, SkillTree.GYO.getRequiredLevel() - 1);
+        INenCapability cap = NenCapabilityProvider.get(p);
+        for (LessonKind kind : LessonKind.values()) if (kind.isWithin(cap) != (kind != LessonKind.OCULTO)) helper.fail("Sin Gyo, " + kind + (kind.isWithin(cap) ? "" : " no") + " se puede hacer");
+        cap.setHunterXP(NenProgression.xpForLevel(SkillTree.GYO.getRequiredLevel()));
+        NenProgression.recalculate(cap);
+        if (!LessonKind.OCULTO.isWithin(cap)) helper.fail("Con Gyo sigue apagada");
+        leave(p);
+        helper.succeed();
+    }
+
+    /** La Vena deja elegir entre las cuartas de los instructores; a quien no le queda ninguno, le da otro. Lo elegido acaba en la barra, y solo se cobra una vez. */
     @GameTest(template = FLOOR)
     public static void theVeinLetsYouChoose(GameTestHelper helper) {
         ServerPlayer p = player(helper, NenType.CONJURER, 30);
@@ -388,6 +485,13 @@ public final class MentorTests {
                 keys.add("lesson.myhunterxh." + kind.id + ".how");
             }
             for (Contact c : Contact.values()) keys.add("phone.myhunterxh.contact." + c.id);
+            for (Bonds.Level l : Bonds.Level.values()) {
+                String bond = "mentor.myhunterxh.bond." + l.name().toLowerCase(java.util.Locale.ROOT);
+                keys.addAll(l == Bonds.Level.DESCONOCIDO ? List.of(bond) : List.of(bond, bond + ".perk", bond + ".gain"));
+            }
+            keys.addAll(List.of("lesson.myhunterxh.no_skill", "screen.myhunterxh.mentor.lesson.locked", "screen.myhunterxh.mentor.bond_gain", "screen.myhunterxh.mentor.technique",
+                    "screen.myhunterxh.tree.closed", "screen.myhunterxh.tree.look", "screen.myhunterxh.tree.need.uses.tip", "screen.myhunterxh.tree.need.sum", "screen.myhunterxh.tree.need.sum.item",
+                    "screen.myhunterxh.tree.need.sum.root", "screen.myhunterxh.phone.contact.teaches", "screen.myhunterxh.phone.contact.asks", "screen.myhunterxh.hatsu_loadout.uses"));
             for (String key : keys) if (!texts.has(key)) helper.fail("Falta " + key + " en " + lang);
         }
         helper.succeed();

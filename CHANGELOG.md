@@ -27,6 +27,16 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe las bestias jugando.
 
+## [0.130.0] — 2027-01-01 — Los instructores, que se entiendan (#PRIN2)
+
+- **Los 62 Hatsus tienen quien los enseñe.** Ocho instructores ganan una cuarta técnica: Paso Relámpago (Killua), Lanza de Sangre (Leorio), Tormenta de Golpeos (Biscuit), Nova de Escarcha (Hisoka), Campo de Llamas (Razor), Cadena de Rayo (Silva), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging). Pide 60 usos y vínculo 45, lo que más de su rama. La Vena te deja elegir una antes.
+- **«Tu próxima técnica»,** en las Misiones: cuántos usos y cuánto vínculo te faltan, y de quién es. Si no conoces a nadie, como al renacer, dice «Llama a Netero».
+- **Una rama cerrada se puede leer.** En el Árbol y hablando con el instructor ves qué hace cada técnica y qué pedirá, antes de pasar la prueba.
+- **La lección que aún no puedes hacer sale apagada,** con el motivo: «Pide saber Gyo: nivel 15».
+- **El Teléfono dice qué enseña cada instructor,** también quien no conoces todavía, y qué pide para abrirte su rama.
+- **Para qué sube el vínculo:** debajo de la barra pone qué da el siguiente nivel, y al pasar el ratón salen los cuatro. Confianza abre el rango siguiente.
+- **Los usos se distinguen:** los del Árbol cuentan siempre, las pruebas de estrella solo en combate, y la maestría los enseña como «x / y usos».
+
 ## [0.129.0] — 2027-01-01 — Los instructores, por fin desde el primer día
 
 - **El primer Hatsu, al alcance de todos.** Kurapika daba su prueba a partir de nivel 10; ahora, recién salido del Examen: a quien sabe pocas posturas le pide también encender y apagar el aura. Illumi cobra 2.000 Jenny en vez de 5.000, Gon te avisa y la misión lleva la cuenta.

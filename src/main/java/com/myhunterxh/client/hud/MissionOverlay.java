@@ -14,6 +14,8 @@ import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.custom.HatsuLookup;
 import com.myhunterxh.lost.Lost;
 import com.myhunterxh.lost.LostState;
+import com.myhunterxh.mentor.Learning;
+import com.myhunterxh.mentor.NextTechnique;
 import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.mission.Missions;
 import com.myhunterxh.nen.HunterRank;
@@ -177,11 +179,13 @@ public final class MissionOverlay implements LayeredDraw.Layer {
         }
     }
 
-    /** La que ha elegido: la próxima estrella, con lo que pide; de las demás, qué hay que hacer. */
+    /** La que ha elegido: la próxima estrella y la próxima técnica, con lo que piden; de las demás, qué hay que hacer. */
     private static View followed(Minecraft mc, INenCapability cap, MissionLog.Entry e, @Nullable Row job) {
         List<Row> rows = new ArrayList<>();
         HunterRank trial = e.kind() == MissionLog.Kind.STAR ? StarTrials.next(cap) : null;
         if (trial != null) for (StarTrials.Task t : StarTrials.tasks(cap, trial)) rows.add(new Row(t.goal().what(), t.goal().amount(), t.goal().met()));
+        NextTechnique goal = e.kind() == MissionLog.Kind.TECHNIQUE ? NextTechnique.of(cap) : null;
+        if (goal != null && goal.node() != null) for (Learning.Need need : Learning.needs(mc.player, cap, goal.branch(), goal.node())) rows.add(new Row(need.what(), need.amount(), need.met()));
         if (job != null) rows.add(job);
         return new View(e.color(), e.title(), e.amount(), null, "", mc.font.getSplitter().splitLines(e.text(), W - 14, Style.EMPTY), rows);
     }
