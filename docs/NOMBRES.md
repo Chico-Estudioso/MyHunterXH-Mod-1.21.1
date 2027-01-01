@@ -51,6 +51,7 @@ Salen en la historia principal o dan nombre a algo grande. Son los primeros que 
 | **Abel Corso** | Cazador. Cascabeles alrededor del fuego | Tobías Corso | Elías Monte |
 | **Hugo Sanz** | Buscador. La centralita, la bufanda blanca | Simón Sanz | Martín Faro |
 | **Dalia Quill** | Forajido. «Es la primera vez que nos vemos» | Violeta Quill | Amanda Nones |
+| **Osvaldo Renn** | Cazador de Tesoros. Ve perfectamente, dice él. Sale también en la foto del Examen | Gregorio Renn | Evaristo Lince |
 
 ## 4. Los demás de cada trama
 
@@ -77,7 +78,7 @@ Salen en la historia principal o dan nombre a algo grande. Son los primeros que 
 | **Kasimir Holt** | Domaba halcones | Anton Holt |
 | **Lía Fontán** | No la ve venir nadie | Mina Fontán |
 | **Odile March** | El archivo del Examen. Tres pares de gafas | Berta March |
-| **Osvaldo Renn** e **Inés Vidal** | Los otros dos de la foto | Óscar Renn, Alma Vidal |
+| **Inés Vidal** | Otra de la foto del Examen | Alma Vidal |
 
 **La voz** (Buscador)
 
@@ -96,6 +97,13 @@ Salen en la historia principal o dan nombre a algo grande. Son los primeros que 
 | **Ovidio Trote** | Espera lo que dice, ni un segundo más. Su mula se llama Rayo | Anselmo Trote |
 | **Remedios Cepeda** | Guarda los Tres Candados | Dolores Cepeda |
 | **Don Nadie** | El forajido más buscado, que no existe | El Otro |
+
+**Siempre llega antes** (Cazador de Tesoros)
+
+| Hoy | Quién es | Otra opción |
+|---|---|---|
+| **Temprano** | El panadero que siempre llega antes. Es un mote: él no recuerda su nombre | Madrugón |
+| **Simón Alba** | Quien hizo las tumbas. Su apellido es la hora a la que se levanta | Lucas Alba |
 
 ## 5. Los siete expedientes
 
