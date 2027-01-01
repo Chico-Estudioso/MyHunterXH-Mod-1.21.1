@@ -22,7 +22,7 @@ Una facción enemiga más, con las veinte skins que mandó el autor para el «C�
 
 - **Un tipo de enemigo por papel, no uno por skin.** La cara la elige cada uno entre las de su rango, y cambia cómo se le llama: ojeador u ojeadora, capitán, lugarteniente, jefa.
 - **Cazan mirando.** A los que andan sueltos se les pierde con Zetsu a más de seis bloques, salvo que te hayan señalado o que el rastreador te oiga andar.
-- **No pegan más** que los de hoy de su mismo nivel, y crecen igual que ellos. Cuánto aguanta cada uno, en [`BALANCE.md`](../BALANCE.md) §44.
+- **No pegan más** que los de hoy de su mismo nivel, y crecen igual que ellos. Cuánto aguanta cada uno, en [`BALANCE.md`](../BALANCE.md) §45.
 
 ## Dónde salen
 

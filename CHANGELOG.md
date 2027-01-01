@@ -32,7 +32,7 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
-## [0.160.0] — 2027-01-01 — Los cazadores furtivos (#NUEVO)
+## [0.162.0] — 2027-01-01 — Los cazadores furtivos (#NUEVO)
 
 - **Una facción enemiga nueva,** con las veinte caras del autor y siete maneras de pelear: uno silba para que vengan los demás, otro pone cepos, otro te sigue las pisadas… Todo avisa y todo se puede evitar. [Quién es quién](docs/DISENO-FURTIVOS.md).
 - **Salen** en bosques, taigas, sabanas y selvas, desde que tienes la licencia. También acampan, y a veces se quedan con el puente.

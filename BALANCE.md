@@ -1302,7 +1302,7 @@ Salen de multiplicar, no de una pelea. `ArmTests.noneHitsHarder` falla si una pa
 
 Los venenos no hacen daño. El que más puede pesar es el de silencio, 3 segundos sin Nen cada varios golpes: a un jefe no se lo corta. El lento trae los otros cuatro con el doble de tiempo, pero 10 segundos tarde. **Sin medir:** cuánto acorta una pelea cada uno.
 
-## 44. Los cazadores furtivos (`foe/Poacher`, sección `poachers` de `NenConfig`)
+## 45. Los cazadores furtivos (`foe/Poacher`, sección `poachers` de `NenConfig`)
 
 Diseño: [`docs/DISENO-FURTIVOS.md`](docs/DISENO-FURTIVOS.md). Crecen como los demás: los sueltos, con `foe_growth.loose`; los de un campamento o del puente, un nivel por cada cinco tuyos.
 
