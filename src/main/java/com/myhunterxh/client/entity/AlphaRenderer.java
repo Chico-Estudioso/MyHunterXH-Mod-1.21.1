@@ -12,18 +12,23 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.TamableAnimal;
 
-/** Una alfa, mientras no tenga modelo propio: un animal de Minecraft agrandado y teñido, que se mueve como ella. */
+/** Una alfa: con su modelo ({@link AlphaBody}) o, con {@code visuals_3d} apagado, con un animal de Minecraft agrandado y teñido, que se mueve como ella. */
 public class AlphaRenderer extends EntityRenderer<AlphaEntity> {
 
     private static final ResourceLocation NONE = ResourceLocation.withDefaultNamespace("textures/misc/white.png");
 
     private final int tint;
+    private final AlphaBody body;
 
     public AlphaRenderer(EntityRendererProvider.Context context, AlphaKind kind) {
         super(context);
         this.shadowRadius = kind.width * 0.45F;
+        this.body = new AlphaBody(context, kind);
         this.tint = NenUI.lerp(0xFFFFFFFF, 0xFF000000 | kind.color, 0.45F);
     }
+
+    @Override
+    protected float getShadowRadius(AlphaEntity alpha) { return AlphaBody.has(alpha) && alpha.ahead(1) != null ? 0 : super.getShadowRadius(alpha); }
 
     /** La textura la pone la marioneta: esta no se llega a usar. */
     @Override
@@ -31,6 +36,10 @@ public class AlphaRenderer extends EntityRenderer<AlphaEntity> {
 
     @Override
     public void render(AlphaEntity alpha, float yaw, float partial, PoseStack pose, MultiBufferSource buffer, int light) {
+        if (AlphaBody.has(alpha)) {
+            body.render(alpha, yaw, partial, pose, buffer, light);
+            return;
+        }
         if (alpha.puppet == null) {
             CompoundTag look = new CompoundTag();
             if (!alpha.kind().fur.isEmpty()) look.putString("variant", alpha.kind().fur);

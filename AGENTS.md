@@ -69,6 +69,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 27. **Caza**: una presa nueva es una línea en `hunt/PreyBook`; una parte nueva, en `PartKind` (minijuego y qué la estropea) con su objeto, dibujo y textos. Un
     Hatsu que corte, pinche, golpee o queme se apunta en `Wounds.TECHNIQUES`; si no, cuenta como aura. Los minijuegos de `hunt/game/` van sin clases de
     Minecraft y sin azar fuera de su semilla: el servidor los repite para poner la nota. Las alfas se calibran con sus líneas `ALFA` de la CI.
+    Un golpe nuevo de una alfa necesita su animación, y lo que mide y avanza su cuerpo va en `hunt/alpha/AlphaForm`.
     **Una presa corriente solo deja cuerpo si está marcada**: quién marca, qué hace falta marcar y lo que se gasta el cuchillo lo dice solo `hunt/Marks`. No es un efecto
     de Minecraft y solo la ve quien la puso.
 28. **Minerales y Equipo del Cazador**: un objeto nuevo es una línea en `prestige/PrestigeTool` y sus textos; lo que se le pide va en `PrestigeGear.act`, y lo que
@@ -218,6 +219,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     `SiteTests.village`, y en el mundo lo mira `VillageCheck`. Un rival del torneo es una entrada en `Round` y su clase, que hereda de `village/bout/Bout`: **tiene una sola regla, se nota mirando y se le puede ganar sin saberla**; sabiéndola tiene que costar bastante menos. **Ninguna aldea cuenta nada de la historia hasta que el autor confirme su guion**; de momento, solo el de la humana. Mirar las líneas `ALDEA` y `TORNEO` y las fotos
     `aldea-*` y `gui-gente-*` de la CI. Para probar: `/hxh aldea [umbral]` y `/hxh aldea combate <cuál>`.
     A quien se esconde no se le apaga el aura, que es su defensa: se le hace invisible, y ya no se dibuja.
+    Quien tenga que ir a un sitio exacto lleva `entity/ai/PostGoal`. `MoveTowardsRestrictionGoal` prueba puntos al azar y solo vale para quien pasea.
 79. **La forma de cada raza** (`race/form/`, `docs/DISENO-FORMAS.md`): cuál es la de cada una, su tamaño y si tiene modelo (`hasBody`) lo dice `Form`; quién la tiene, dónde no vale, cambiar y volver, solo `Forms`. La da el medallón de su aldea, con `Forms.grant`. Lo que hace
     cada una es una clase en `race/form/kit/`: las de viaje heredan de `Traveller` (o `Carrier`, si llevan a alguien), y un ataque es un `FormSkill` en `FormKits`, con su icono de `art_templates/form_icons/generar.py`, sus textos y su prueba en `FormTests.TRIALS`. Lo que comparten con la fusión está en `fusion/Brawl`. **Una forma no pega más que su
     dueño**, y una sin modelo no se ofrece. El modelo se enchufa en `client/race/form/FormBodies`. Algo nuevo en lo que no se deba usar se añade a `Forms.isBarred`. Mirar las líneas `FORMA` y las fotos `forma-*` y `gui-evolucion` de la CI. Para probar: `/hxh raza forma [cuál]`.

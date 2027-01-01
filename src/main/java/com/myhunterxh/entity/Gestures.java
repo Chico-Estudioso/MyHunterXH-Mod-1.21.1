@@ -104,9 +104,14 @@ public final class Gestures {
     }
 
     /** Por qué tick de su animación va un gesto {@code elapsed} ticks después de empezar: el impulso, estirado o encogido para que el golpe caiga a los {@code lead}; el resto, a su paso. */
-    public static double at(Gesture g, int lead, double elapsed) {
+    public static double at(Gesture g, int lead, double elapsed) { return at(g.first(), 0, lead, elapsed); }
+
+    /** Lo mismo, con los últimos {@code own} ticks antes del golpe a su paso, sin estirar: los que ya va por el aire o corriendo. Si no caben, se estira entero. */
+    public static double at(int first, int own, int lead, double elapsed) {
         double t = Math.max(0, elapsed - BLEND);
         int room = lead - BLEND;
-        return g.first() <= 0 || room <= 0 ? t : t <= room ? t * g.first() / room : g.first() + t - room;
+        if (first <= 0 || room <= 0) return t;
+        if (t >= room || own > 0 && own < first && own < room && t >= room - own) return first + t - room;
+        return own > 0 && own < first && own < room ? t * (first - own) / (room - own) : t * first / room;
     }
 }

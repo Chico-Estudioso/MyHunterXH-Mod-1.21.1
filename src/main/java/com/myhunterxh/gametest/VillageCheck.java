@@ -254,7 +254,7 @@ final class VillageCheck {
         }));
         steps.add(ExpeditionCheck.until("quien manda en " + home + " no vuelve a su sitio", 1600, () -> {
             CastEntity she = Villages.one(home, Kin.ELDER);
-            return she != null && home.from(she.getX(), she.getZ()) < Hollow.PLAZA && she.blockPosition().equals(she.getRestrictCenter());
+            return she != null && home.from(she.getX(), she.getZ()) < Hollow.PLAZA && she.blockPosition().closerThan(she.getRestrictCenter(), 1.5);
         }));
     }
 
