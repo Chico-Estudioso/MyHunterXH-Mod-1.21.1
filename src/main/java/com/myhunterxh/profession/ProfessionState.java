@@ -3,6 +3,7 @@ package com.myhunterxh.profession;
 import java.util.EnumMap;
 import java.util.Map;
 import com.myhunterxh.bounty.BountyState;
+import com.myhunterxh.clinic.ClinicState;
 import com.myhunterxh.dossier.DossierState;
 import com.myhunterxh.heist.HeistState;
 import com.myhunterxh.lost.LostState;
@@ -36,6 +37,8 @@ public final class ProfessionState {
     private final HeistState heist = new HeistState();
     /** El mapa que lleva entre manos, si es de Tesoros, y las tumbas que ha abierto. */
     private final TombState tomb = new TombState();
+    /** La consulta que lleva entre manos, si es de Médico, y a cuántos ha curado. */
+    private final ClinicState clinic = new ClinicState();
     /** Por dónde va en la trama de cada una. */
     private final Map<Plot, PlotState> plots = new EnumMap<>(Plot.class);
 
@@ -47,6 +50,7 @@ public final class ProfessionState {
     public LostState lost() { return lost; }
     public HeistState heist() { return heist; }
     public TombState tomb() { return tomb; }
+    public ClinicState clinic() { return clinic; }
     public PlotState plot(Plot which) { return plots.computeIfAbsent(which, w -> new PlotState()); }
 
     /** Suma uno, y dice si con ese se completa la cuenta. */
@@ -78,6 +82,7 @@ public final class ProfessionState {
         tag.put("lost", lost.save());
         tag.put("heist", heist.save());
         tag.put("tomb", tomb.save());
+        tag.put("clinic", clinic.save());
         CompoundTag told = new CompoundTag();
         plots.forEach((plot, s) -> told.put(plot.id(), s.save()));
         tag.put("plots", told);
@@ -90,6 +95,7 @@ public final class ProfessionState {
         tag.remove("found");
         tag.put("lost", lost.view());
         tag.put("tomb", tomb.view());
+        tag.put("clinic", clinic.view());
         return tag;
     }
 
@@ -104,6 +110,7 @@ public final class ProfessionState {
         lost.load(tag.getCompound("lost"));
         heist.load(tag.getCompound("heist"));
         tomb.load(tag.getCompound("tomb"));
+        clinic.load(tag.getCompound("clinic"));
         plots.clear();
         CompoundTag told = tag.getCompound("plots");
         for (Plot plot : Plot.values()) if (told.contains(plot.id())) plot(plot).load(told.getCompound(plot.id()));

@@ -696,6 +696,8 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue heistRise, heistFall, heistClose, heistSongDrop, heistMeet, heistMeetMule, heistPay, heistPayGrade, heistQuiet, heistNobody, heistHard, heistChaseTip, heistChaseWin, nombreSight, nombreZetsu, nombrePay;
     public final ModConfigSpec.IntValue tombDaily, tombSpare, tombBigFrom;
     public final ModConfigSpec.DoubleValue tombPay, tombPayGrade, tombBig, tombClean, tombBigChance, tombZone, tombWorth, tombWorthGrade, cajaPay;
+    public final ModConfigSpec.IntValue clinicDaily, clinicThirdFrom;
+    public final ModConfigSpec.DoubleValue clinicPay, clinicPayGrade, clinicUrgent, clinicWrong, clinicOwn, clinicClean, cuentaPay, winterBurn, winterHunger;
     public final ModConfigSpec.IntValue faseWatch, faseMargin, faseNight, fasePulse, faseHead, faseRags, faseOpen, faseTugs, faseWait;
     public final ModConfigSpec.DoubleValue faseSmell, faseWarns, faseHurts, faseRests, faseSpeed, faseHeld, faseShare, faseSpares, fasePay;
     public final ModConfigSpec.DoubleValue bountyBeaten, bountySurprise, bountyRunsAt, bountyRun, bountyYields, bountyRises, bountyLost;
@@ -1717,6 +1719,20 @@ public final class NenConfig {
         tombBigChance = b.comment("Cuantas de cada una lo son.").defineInRange("big_chance", 0.4, 0.0, 1.0);
         tombBig = b.comment("Lo que se multiplica en ellas.").defineInRange("big", 1.5, 1.0, 100.0);
         cajaPay = b.comment("Siempre llega antes: lo que paga acabarla, en encargos de caza.").defineInRange("plot_pay", 10.0, 0.0, 1000.0);
+        b.pop();
+
+        b.comment("Las consultas del Medico, y su trama.").push("clinic");
+        clinicDaily = b.comment("Consultas al dia.").defineInRange("daily", 1, 0, 100);
+        clinicThirdFrom = b.comment("Desde que grado hay tres pacientes en vez de dos.").defineInRange("third_from", 3, 0, 6);
+        clinicPay = b.comment("Lo que paga cada paciente curado, en encargos de caza.").defineInRange("pay", 0.25, 0.0, 1000.0);
+        clinicPayGrade = b.comment("Lo que se le suma por cada grado.").defineInRange("pay_per_grade", 0.05, 0.0, 1000.0);
+        clinicUrgent = b.comment("Lo que se multiplica si tenia prisa.").defineInRange("urgent", 2.0, 1.0, 100.0);
+        clinicWrong = b.comment("Lo que se multiplica si se le ha dado antes otra cosa.").defineInRange("wrong", 0.5, 0.0, 1.0);
+        clinicOwn = b.comment("Lo que se multiplica si el remedio lo ha puesto quien cura.").defineInRange("own", 1.5, 1.0, 100.0);
+        clinicClean = b.comment("Lo que se multiplica todo si se cura a todos a la primera.").defineInRange("clean", 1.25, 1.0, 100.0);
+        cuentaPay = b.comment("La misma cuenta: lo que paga acabarla, en encargos de caza.").defineInRange("plot_pay", 10.0, 0.0, 1000.0);
+        winterBurn = b.comment("El Invierno: lo que queda del dano de arder.").defineInRange("winter_burn", 0.5, 0.0, 1.0);
+        winterHunger = b.comment("El Invierno: el cansancio de mas por segundo mojandose. Cuatro son un punto de hambre.").defineInRange("winter_hunger", 0.05, 0.0, 4.0);
         b.pop();
 
         b.comment("Forajido (Outlaw): recompensa por su cabeza (bounty volatil que sube al matar y decae)")
