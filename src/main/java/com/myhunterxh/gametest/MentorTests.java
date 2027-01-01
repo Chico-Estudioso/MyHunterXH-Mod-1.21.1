@@ -49,6 +49,8 @@ import com.myhunterxh.phone.PhoneContacts;
 import com.myhunterxh.phone.PhoneContacts.Contact;
 import com.myhunterxh.phone.Visits;
 import com.myhunterxh.race.birth.BirthHatsu;
+import com.myhunterxh.race.birth.Births;
+import com.myhunterxh.story.FirstStep;
 import com.myhunterxh.story.StoryChoices;
 import com.myhunterxh.story.underworld.UnderworldChapter;
 import com.myhunterxh.story.underworld.UnderworldStory;
@@ -213,7 +215,7 @@ public final class MentorTests {
         helper.succeed();
     }
 
-    /** Todo Hatsu lo enseña alguien, y de su tipo. El de nacimiento viene solo. */
+    /** Todo Hatsu lo enseña alguien de su tipo, y nadie más. Los del cuerpo no: el de nacimiento viene solo y el otro lo dan en su aldea. */
     @GameTest(template = FLOOR)
     public static void everyHatsuCanBeLearned(GameTestHelper helper) {
         for (HatsuTechnique t : HatsuRegistry.all()) {
@@ -221,7 +223,27 @@ public final class MentorTests {
             HatsuUmbrellas.Umbrella u = HatsuUmbrellas.forTechnique(t.id());
             if (u == null) helper.fail("Nadie enseña " + t.id());
             else if (u.type() != t.type()) helper.fail(t.id() + " es de " + t.type() + " y lo enseña " + u.mentorId() + ", que es de " + u.type());
+            if (HatsuUmbrellas.all().stream().filter(each -> each.nodes().stream().anyMatch(n -> n.techniqueId().equals(t.id()))).count() > 1) helper.fail(t.id() + " lo enseñan dos");
         }
+        helper.succeed();
+    }
+
+    /** El Hatsu de su aldea se pone en la barra como los demás, pero no hace las veces del primero de un instructor ni cambia cuál toca después. */
+    @GameTest(template = FLOOR)
+    public static void theVillageHatsuIsNotALesson(GameTestHelper helper) {
+        ServerPlayer p = player(helper, NenType.TRANSMUTER, 30);
+        INenCapability cap = NenCapabilityProvider.get(p);
+        cap.setHunterRank(HunterRank.STAR_2);
+        NextTechnique before = NextTechnique.of(cap);
+        Births.teach(p);
+        if (Loadout.slot(cap, Births.villageOf(cap.race().race()).id()) != 0) helper.fail("No se pone en la barra: " + cap.getEquippedHatsus());
+        if (!FirstStep.ready(cap).isEmpty() || FirstStep.Stage.of(cap) != FirstStep.Stage.NOBODY) helper.fail("Cuenta como su primer Hatsu: " + FirstStep.Stage.of(cap));
+        if (!Objects.equals(before, NextTechnique.of(cap))) helper.fail("Tocaba " + before + " y ahora " + NextTechnique.of(cap));
+        for (NenType type : NenType.hexagon()) { // los de otras razas suenan a algún tipo: tampoco se ofrecen
+            cap.setNenType(type);
+            if (UnderworldStory.veinHatsus(cap).stream().anyMatch(BirthHatsu.class::isInstance)) helper.fail("La Vena ofrece uno del cuerpo a quien es " + type);
+        }
+        leave(p);
         helper.succeed();
     }
 
