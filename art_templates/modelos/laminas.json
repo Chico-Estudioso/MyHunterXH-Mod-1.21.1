@@ -550,5 +550,158 @@
       {"id": "greet", "texto": "greet: levanta la mano, la deja ahí y ladea la cabeza; ni una sonrisa", "tiempos": [0, 0.15, 0.3, 0.6, 0.7, 0.8, 1.2, 1.5], "giro": 10},
       {"id": "sit", "texto": "sit: de rodillas sobre los talones, recto; solo gira la cabeza", "tiempos": [0, 2.5, 3, 4.6], "giro": 330}
     ]
+  },
+  "alpha_wolf": {"titulo": "El lobo hueco, la alfa del bosque (en el juego, un quinto más grande)", "propio": true, "centro": [0, 16, 0], "alto": 5.3, "alto_animacion": 4.1, "giro": 50, "animaciones": [{"id": "idle", "texto": "idle: olfatea, se queda quieto de pronto, levanta las orejas y tuerce la cabeza. La luz late", "tiempos": [0, 0.9, 1.9, 2.5, 3.1, 3.6, 4.3, 5.2]}, {"id": "walk", "texto": "walk: la cabeza no sube ni baja; son los hombros los que pasan por encima"}, {"id": "run", "texto": "run: al galope, muy estirado", "giro": 80}, {"id": "rest", "texto": "rest: echado, con el morro sobre las manos y una oreja siempre atenta", "tiempos": [0, 0.8, 1.6, 2.4, 3.2, 4, 4.8, 5.5], "centro": [0, 11, 0]}, {"id": "sweep", "texto": "sweep: se encoge hacia su derecha y se le apaga la luz (aviso). Barre de un zarpazo a los 0,6 s", "tiempos": [0, 0.2, 0.42, 0.5, 0.56, 0.6, 0.72, 0.92], "giro": 30}, {"id": "leap", "texto": "leap: medio segundo agazapado (aviso), medio en el aire, y cae con las manos y la boca en el segundo 1", "tiempos": [0, 0.3, 0.46, 0.6, 0.78, 0.92, 1, 1.14]}, {"id": "charge", "texto": "charge: escarba dos veces y baja la cabeza (aviso). Cruza de una carrera (0,9 s) y frena con las cuatro", "tiempos": [0, 0.26, 0.52, 0.74, 0.9, 1.06, 1.22, 1.42], "giro": 70}, {"id": "rage", "texto": "rage: a media vida aúlla, se le abren las costillas y la luz crece", "tiempos": [0, 0.16, 0.26, 0.35, 0.5, 0.7, 0.95, 1.1], "centro": [0, 20, 0]}, {"id": "death", "texto": "death: le fallan las manos, se vence de lado y la luz se apaga", "tiempos": [0, 0.18, 0.34, 0.5, 0.62, 0.72, 0.84, 1], "centro": [0, 10, -2]}], "al_lado": 44},
+  "alpha_tiger": {"titulo": "El tigre blanco, la alfa de la sierra (en el juego, un cuarto más grande)", "propio": true, "centro": [0, 17, 0], "alto": 5.4, "alto_animacion": 4.9, "al_lado": 46, "giro": 50, "animaciones": [{"id": "idle", "texto": "idle: mira a los lados, cierra los ojos despacio y amasa el suelo. Le da a la punta de la cola", "tiempos": [0, 0.9, 1.6, 2.35, 3.5, 4, 4.6, 5.2]}, {"id": "walk", "texto": "walk: pesa; todo sale de los hombros"}, {"id": "run", "texto": "run: a saltos largos, con las uñas a medio sacar", "giro": 80}, {"id": "rest", "texto": "rest: echado, medio dormido. La punta de la cola no para", "tiempos": [0, 0.8, 1.6, 2.4, 3.2, 4, 4.8, 5.5], "centro": [0, 11, 0]}, {"id": "sweep", "texto": "sweep: se sienta, sube la mano y le crecen las uñas (aviso). La descarga cruzada a los 0,6 s", "tiempos": [0, 0.2, 0.4, 0.52, 0.56, 0.6, 0.7, 0.95], "centro": [0, 19, 0]}, {"id": "leap", "texto": "leap: se aplasta y menea las caderas (aviso). Cae con las dos manos en el segundo 1", "tiempos": [0, 0.2, 0.36, 0.62, 0.8, 0.94, 1, 1.16], "centro": [0, 19, 0]}, {"id": "slam", "texto": "slam: se pone de pie con las manos en alto (aviso). Se deja caer entero a los 0,9 s", "tiempos": [0, 0.16, 0.4, 0.56, 0.74, 0.84, 0.9, 1.1], "centro": [0, 24, 0], "alto": 5.2}, {"id": "rage", "texto": "rage: a media vida ruge pegado al suelo, con el hielo de punta y las uñas clavadas", "tiempos": [0, 0.16, 0.26, 0.35, 0.5, 0.62, 0.85, 1.1]}, {"id": "death", "texto": "death: se le doblan los brazos, intenta levantarse y se vence de lado", "tiempos": [0, 0.18, 0.34, 0.5, 0.6, 0.7, 0.84, 1], "centro": [0, 13, 0]}]},
+  "alpha_turtle": {"titulo": "La tortuga de guerra, la alfa de la costa (en el juego, un tercio más grande)", "propio": true, "centro": [0, 15, 0], "alto": 5.4, "alto_animacion": 4.6, "al_lado": 50, "giro": 50, "animaciones": [{"id": "idle", "texto": "idle: rumia, asoma el cuello para mirar a los lados y las placas le respiran", "tiempos": [0, 0.5, 1.4, 2.3, 3.2, 4.2, 4.9, 5.5]}, {"id": "walk", "texto": "walk: sin prisa, balanceándose de lado a lado"}, {"id": "run", "texto": "run: trota con el cuello fuera y las placas repicando", "giro": 80}, {"id": "rest", "texto": "rest: el caparazón en el suelo, los ojos cerrados y las placas subiendo y bajando", "tiempos": [0, 0.8, 1.6, 2.4, 3.2, 4, 4.8, 5.5], "centro": [0, 11, 0]}, {"id": "slam", "texto": "slam: se empina sobre las patas de atrás (aviso). Se deja caer a plomo a los 0,9 s", "tiempos": [0, 0.18, 0.4, 0.56, 0.74, 0.84, 0.9, 1], "centro": [0, 20, 0]}, {"id": "ring", "texto": "ring: se encierra, levanta las placas y crece la luz de dentro (aviso). Se cierran de golpe en el segundo 1", "tiempos": [0, 0.2, 0.3, 0.5, 0.7, 0.88, 1, 1.5]}, {"id": "spit", "texto": "spit: mete la cabeza y se le hincha la garganta (aviso). La saca con el pico abierto a los 0,8 s", "tiempos": [0, 0.2, 0.4, 0.6, 0.72, 0.8, 0.94, 1.15], "giro": 70}, {"id": "rage", "texto": "rage: a media vida se estira, abre el pico y se le ponen las placas de punta", "tiempos": [0, 0.16, 0.26, 0.35, 0.5, 0.62, 0.85, 1.1]}, {"id": "death", "texto": "death: le fallan las patas y se queda con el cuello estirado en el suelo", "tiempos": [0, 0.14, 0.26, 0.4, 0.56, 0.64, 0.8, 1], "centro": [0, 13, 0]}]},
+  "alpha_roach": {"titulo": "La cucaracha de fuego, la alfa de la pradera (en el juego, un tercio más grande)", "propio": true, "centro": [0, 14, -3], "alto": 5.4, "alto_animacion": 4.8, "al_lado": 50, "giro": 50, "animaciones": [{"id": "idle", "texto": "idle: una antena explora; la otra se la limpia con la pata de delante", "tiempos": [0, 0.7, 1.5, 2.1, 2.75, 3.4, 3.9, 4.7]}, {"id": "walk", "texto": "walk: las patas van de tres en tres, como en los insectos"}, {"id": "run", "texto": "run: agachada, con las antenas echadas atrás", "giro": 80}, {"id": "rest", "texto": "rest: agazapada, con una antena de guardia", "tiempos": [0, 0.8, 1.6, 2.4, 3.2, 4, 4.8, 5.5]}, {"id": "charge", "texto": "charge: se echa atrás, escarba y prende las alas (aviso). Sale disparada a los 0,9 s", "tiempos": [0, 0.24, 0.42, 0.6, 0.78, 0.9, 1.15, 1.45], "giro": 70}, {"id": "spit", "texto": "spit: sube el vientre por encima de la cabeza (aviso). Escupe a los 0,8 s", "tiempos": [0, 0.2, 0.36, 0.5, 0.7, 0.8, 0.92, 1.3], "giro": 70, "centro": [0, 16, 0]}, {"id": "slam", "texto": "slam: se levanta sobre las dos patas de atrás (aviso). Cae con el escudo a los 0,9 s", "tiempos": [0, 0.16, 0.38, 0.56, 0.76, 0.84, 0.9, 1.1], "centro": [0, 19, -2]}, {"id": "rage", "texto": "rage: a media vida lo abre todo y las alas zumban", "tiempos": [0, 0.16, 0.26, 0.34, 0.5, 0.62, 0.85, 1.1], "centro": [0, 18, -2]}, {"id": "death", "texto": "death: salta, se da la vuelta en el aire y se queda panza arriba", "tiempos": [0, 0.12, 0.24, 0.38, 0.48, 0.56, 0.74, 1], "centro": [0, 15, -3]}]},
+  "alpha_stalker": {"titulo": "El acechador, la alfa del pantano (en el juego, un tercio más grande)", "propio": true, "centro": [0, 20, -2], "alto": 6.4, "alto_animacion": 5.6, "al_lado": 62, "giro": 46, "animaciones": [{"id": "idle", "texto": "idle: busca con los ojos y tantea el suelo con las patas largas", "tiempos": [0, 0.8, 1.3, 1.9, 2.64, 3.5, 3.8, 4.6]}, {"id": "walk", "texto": "walk: por parejas cruzadas. La cabeza no se mueve del sitio"}, {"id": "run", "texto": "run: agachado y a zancadas", "giro": 80}, {"id": "rest", "texto": "rest: un islote más. A ratos abre los ojos, mira y los vuelve a cerrar", "tiempos": [0, 0.8, 1.6, 2.4, 3.2, 3.7, 4.3, 5.5], "centro": [0, 17, -2]}, {"id": "leap", "texto": "leap: se aplasta contra el suelo (aviso) y salta a los 0,5 s. Cae en el segundo 1", "tiempos": [0, 0.24, 0.44, 0.54, 0.66, 0.84, 1, 1.24], "centro": [0, 22, -2], "giro": 60}, {"id": "sweep", "texto": "sweep: abre las dos patas de los peines (aviso). Las cierra como unas tijeras a los 0,6 s", "tiempos": [0, 0.16, 0.3, 0.48, 0.56, 0.6, 0.7, 0.95], "giro": 30}, {"id": "spit", "texto": "spit: bombea tres veces y se le enciende la garganta (aviso). Escupe a los 0,8 s", "tiempos": [0, 0.12, 0.22, 0.36, 0.56, 0.72, 0.8, 0.96], "giro": 60}, {"id": "rage", "texto": "rage: a media vida se levanta con cuatro patas en alto y se le despega el musgo", "tiempos": [0, 0.16, 0.26, 0.34, 0.48, 0.64, 0.85, 1.1], "centro": [0, 27, -2]}, {"id": "death", "texto": "death: se viene abajo y las patas se cierran alrededor, como una mano", "tiempos": [0, 0.16, 0.28, 0.4, 0.48, 0.6, 0.76, 1]}]},
+  "alpha_worm": {
+    "titulo": "El gusano reptante, la alfa del altiplano (en el juego, un tercio más grande)",
+    "propio": true,
+    "centro": [
+      0,
+      17,
+      -4
+    ],
+    "alto": 7,
+    "alto_animacion": 5.4,
+    "al_lado": 50,
+    "giro": 46,
+    "animaciones": [
+      {
+        "id": "idle",
+        "texto": "idle: olfatea a los lados y, de pronto, pega la cabeza al suelo y escucha",
+        "tiempos": [
+          0,
+          0.8,
+          1.3,
+          2.1,
+          2.9,
+          3.8,
+          4.6,
+          5.4
+        ]
+      },
+      {
+        "id": "walk",
+        "texto": "walk: el cuerpo pasa siempre por donde ha pasado la cabeza. Las costillas reman"
+      },
+      {
+        "id": "run",
+        "texto": "run: más bajo, más recto y con la boca entreabierta",
+        "giro": 80,"alto": 6.6
+      },
+      {
+        "id": "rest",
+        "texto": "rest: la cabeza en el suelo; las capas suben y bajan con el aliento",
+        "tiempos": [
+          0,
+          0.75,
+          1.5,
+          2.25,
+          3,
+          3.75,
+          4.5,
+          5.25
+        ]
+      },
+      {
+        "id": "burrow",
+        "texto": "burrow: abre la boca (aviso), se clava girando y desaparece. Sale de debajo a los 1,5 s",
+        "tiempos": [
+          0,
+          0.2,
+          0.34,
+          0.55,
+          0.75,
+          1.46,
+          1.6,
+          1.9
+        ],
+        "alto": 9,
+        "centro": [
+          0,
+          22,
+          -8
+        ]
+      },
+      {
+        "id": "slam",
+        "texto": "slam: se yergue (aviso) y cae a plomo a los 0,9 s. El golpe le recorre el cuerpo",
+        "tiempos": [
+          0,
+          0.14,
+          0.4,
+          0.6,
+          0.78,
+          0.9,
+          1,
+          1.35
+        ],
+        "alto": 7.6,
+        "centro": [
+          0,
+          27,
+          -6
+        ],
+        "giro": 70
+      },
+      {
+        "id": "charge",
+        "texto": "charge: se encoge, se cierra y empieza a girar (aviso). Sale recto a los 0,9 s",
+        "tiempos": [
+          0,
+          0.22,
+          0.5,
+          0.8,
+          0.88,
+          0.94,
+          1.2,
+          1.5
+        ],
+        "alto": 8.6,
+        "centro": [
+          0,
+          16,
+          -12
+        ],
+        "giro": 70
+      },
+      {
+        "id": "rage",
+        "texto": "rage: a media vida abre la flor del todo y tiembla de la cola a la cabeza",
+        "tiempos": [
+          0,
+          0.16,
+          0.26,
+          0.36,
+          0.52,
+          0.7,
+          0.9,
+          1.1
+        ],
+        "centro": [
+          0,
+          22,
+          -4
+        ],
+        "alto": 6
+      },
+      {
+        "id": "death",
+        "texto": "death: se levanta una última vez y se desploma de lado",
+        "tiempos": [
+          0,
+          0.18,
+          0.34,
+          0.48,
+          0.58,
+          0.66,
+          0.8,
+          1
+        ]
+      }
+    ]
   }
 }
