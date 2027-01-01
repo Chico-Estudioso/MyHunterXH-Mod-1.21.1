@@ -12,12 +12,10 @@
 | **Siguiente** | Por orden del autor (2027-01-01): **[el bloque grande](DISENO-BLOQUE-GRANDE.md)**, con la ficha única, los rivales que piensan, los 24 Hatsus y [el nuevo renacer](DISENO-RENACER.md) ya hechos: ahora, [los instructores](GUION-INSTRUCTORES.md), con su historia, sus encargos y sus misiones, y los nuevos · en Blockbench, por orden del autor (2026-12-31), [los siete jefes](blockbench/JEFES.md): Uvogin, Meruem, Neferpitou, Pouf, Razor, Hisoka e Illumi ya tienen cuerpo (#354) y pelean con él (#371). En [los encargos](blockbench/ENCARGOS.md) esperan los seis Hatsus de la aldea. [Las seis alfas](blockbench/ALFAS.md) ya tienen cuerpo (#357) y pelean con él en su caza (#362) |
 | **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · [los tres últimos renaceres](GUION-LOS-TRES-ULTIMOS.md), con [las tres familias](PROPUESTA-FAMILIAS.md) dentro: es la siguiente fase del mod · las fases 8 a 11, después de tu origen. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · conectar la transformación al vínculo cuando se retome |
 | **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Lo primero, la historia de los cinco enemigos nuevos (DF4) · **[los personajes que esperan nombre o skin](PERSONAJES-PENDIENTES.md)**, que va rellenando él · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar la colección y el vínculo** (TB1–TB3) · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296, T300–T494, T500–T558, T570–T606, T611–T652 y T654–T660 |
-- 🔀 **Lote 9 de Hatsus (materia), dibujado y esperando el visto bueno del autor**, en la rama `claude/blockbench-hatsus-9`, sin PR (2027-01-01).
-  Son seis, con todas sus maneras: [Telaraña y Espinas](img/hatsu-lote9-1.jpg), [Polvo de hierro y Oro de araña](img/hatsu-lote9-2.jpg), [Maqueta](img/hatsu-lote9-3.jpg) y [Ramas](img/hatsu-lote9-4.jpg). Son ensayos y no fotos del juego.
-  **En el juego siguen saliendo con partículas** (`.undrawn()`): se enganchan con el visto bueno. Nadie los ha visto en el juego ni ha oído sus sonidos.
+- 🔀 **Lote 9 de Hatsus (materia), aprobado por el autor y en el juego**, en la rama `claude/blockbench-hatsus-9` (2027-01-01).
+  Son seis, con todas sus maneras: [Telaraña](img/hatsu-lote9-1.jpg), [Espinas y Polvo de hierro](img/hatsu-lote9-2.jpg), [Oro de araña](img/hatsu-lote9-3.jpg), [Maqueta](img/hatsu-lote9-4.jpg) y [Ramas](img/hatsu-lote9-5.jpg). Son ensayos y no fotos del juego. Nadie los ha visto en el juego ni ha oído sus sonidos: [qué mirar](CAPTURAS-PENDIENTES.md#los-del-lote-9).
   [La Púa de hueso](img/objeto-bone-spike.jpg), la que se lleva en la mano, ya tiene modelo y dibujo de inventario (`bone_spike`). **La engancha la otra sesión**: registrar el objeto y darlo en `Thorns.draw` en vez del hueso de Minecraft.
-  **Avisos que le faltan al servidor**, si el autor los quiere: cuándo se rompe el hilo de la trampa de la Telaraña, dónde para cada disparo el escudo del Polvo de hierro, y a quién pinchan las Espinas, creciendo y de abrigo.
-- 🔀 **Lote 8 de Hatsus (golpes y cuerpo), aprobado por el autor y en el juego**, en la rama `claude/blockbench-hatsus-8` (2027-01-01). Su PR se abre cuando entre uno de los dos que hay abiertos.
+- 🔀 **Lote 8 de Hatsus (golpes y cuerpo), aprobado por el autor y en el juego**, en la rama `claude/blockbench-hatsus-8` (2027-01-01, #372).
   Son ocho: [los cuatro primeros](img/hatsu-lote8-1.jpg) y [los otros cuatro](img/hatsu-lote8-2.jpg), que son ensayos y no fotos del juego. Nadie los ha visto en el juego ni ha oído sus sonidos: [qué mirar](CAPTURAS-PENDIENTES.md#los-del-lote-8).
 
 ## Cómo se lee
@@ -1315,6 +1313,15 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ---
 
 ## Diario
+
+### 2027-01-01 — Materia: el lote 9, en el juego
+
+- **Hecho:** el [lote 9](blockbench/RECETA-HATSUS.md#lote-9) entero, seis dibujos con veintitrés maneras, aprobados por el autor y enganchados: la Telaraña, las Espinas, el Polvo de hierro, el Oro de araña, la Maqueta y las Ramas.
+- **Los tres avisos que faltaban** (orden del autor): cuándo se rompe el hilo de la trampa y quién ha caído, dónde para cada disparo el escudo de hierro, y a quién pinchan las Espinas. Solo son avisos: ni el daño ni los tiempos cambian.
+- **De paso, dos arreglos:** la trampa tendida contra una pared se dibuja centrada en el hilo de verdad, y el escudo de hierro se quita del dibujo cuando se gasta, no cuando le tocaba.
+- **Para reutilizar:** `HatsuLook.over` con su manera y su sitio, `springs()` y `python ensayos.py`, todo en [la receta](blockbench/RECETA-HATSUS.md).
+- **Falta:** registrar la Púa de hueso como objeto (la otra sesión).
+- **Sin probar en juego** 🔀: las fotos de los seis están escritas y nadie las ha visto todavía.
 
 ### 2027-01-01 — Golpes y cuerpo: el lote 8, en el juego
 

@@ -187,6 +187,22 @@ Rama `claude/blockbench-hatsus-8`. Van al final de **`cliente (cuerpo)`**, y el 
 | `hatsu-perfect-pulse-*` | El tambor, a los pies. En `-late`, las mazas caen a la vez que late el aro de la mira | ⬜ |
 | `fuera-*` y `ojos-*` de `sweep`, `kick`, `whirl` y `flurry`, en **`cliente (pantallas)`** | Ningún brazo ni pierna se separa del cuerpo | ⬜ |
 
+## Los del lote 9
+
+Rama `claude/blockbench-hatsus-9`. Van al final de **`cliente (lanzados)`**, donde estaban con partículas. De lado y por tus ojos (`-ojos-`); las otras maneras, solo de lado. Cómo tienen que verse: [la Telaraña](img/hatsu-lote9-1.jpg), [las Espinas y el Polvo de hierro](img/hatsu-lote9-2.jpg), [el Oro de araña](img/hatsu-lote9-3.jpg), [la Maqueta](img/hatsu-lote9-4.jpg) y [las Ramas](img/hatsu-lote9-5.jpg).
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-aura-web-*` | Cargada, el abanico llega hasta el otro. En `-toque-`, la araña le da dos vueltas | ⬜ |
+| `hatsu-aura-web-agachado-*` | **El hilo se rompe al pisarlo** y no se queda pintado en el suelo: la tela sale a los pies del otro y la araña sube | ⬜ |
+| `hatsu-bone-thorns-*` | Los tres espinazos llegan hasta donde llega el golpe, y **al otro le brota una corona de púas** | ⬜ |
+| `hatsu-bone-thorns-agachado-pincha` | **Una púa larga va a quien ha pegado**, no al aire | ⬜ |
+| `hatsu-iron-dust-*` | Las púas salen dentro del corro. En `-toque-`, la mano cierra alrededor del otro; en `-arena-`, el puño | ⬜ |
+| `hatsu-iron-dust-agachado-devuelve` | **Una placa está delante de la flecha**, con su fogonazo | ⬜ |
+| `hatsu-spider-gold-*` | Ocho patas a la espalda, y la espada de oro aparece al golpear. En `-bloque-`, el oro envuelve los bloques de verdad, sin huecos | ⬜ |
+| `hatsu-scale-model-*` | Las líneas coinciden con los bloques en las seis formas: muro, `-bridge-`, `-path-`, `-stairs-`, `-tower-` y `-refuge-` | ⬜ |
+| `hatsu-branches-*` | La mano se cierra sobre el otro y lo lanza cuando sale volando de verdad. En `-agachado-`, el tronco y los bloques suben a la vez | ⬜ |
+
 ## El aura
 
 Rama `claude/blockbench-aura`. Cómo tiene que verse: [`DISENO-AURA.md`](archivados/DISENO-AURA.md).

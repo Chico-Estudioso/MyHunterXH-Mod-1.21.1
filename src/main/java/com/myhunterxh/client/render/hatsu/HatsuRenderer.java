@@ -296,7 +296,7 @@ public final class HatsuRenderer {
             }
             case HIT -> {
                 if (isMore(p.getId(), h, fx, now)) return;
-                Show s = last(p.getId(), h.stand(), h.technique(), x -> !x.isFree() || x.isLoose() && (x.flying || now - x.freed <= LATE));
+                Show s = fx.springs(h.mode()) ? null : last(p.getId(), h.stand(), h.technique(), x -> !x.isFree() || x.isLoose() && (x.flying || now - x.freed <= LATE));
                 boolean late = s == null && fx.flies() > 0;
                 if (s == null) s = add(p, h.stand(), h.technique(), fx, h.color());
                 else if (!s.isFree()) free(s, from, h.charge());
@@ -325,7 +325,7 @@ public final class HatsuRenderer {
             }
             case AGAIN -> {
                 if (fx.parries()) {
-                    Show s = last(p.getId(), h.stand(), h.technique(), x -> x.isFree() && !x.isOver());
+                    Show s = last(p.getId(), h.stand(), h.technique(), x -> x.isFree() && !x.isOver() && x.mode == h.mode());
                     if (s != null) s.bites.add(new Bite(h.at(), now));
                     return;
                 }
@@ -369,6 +369,11 @@ public final class HatsuRenderer {
                 repeat(s);
             }
             case OVER -> {
+                if (h.mode() != HatsuHitPacket.ANY) { // uno en concreto
+                    Show it = last(p.getId(), h.stand(), h.technique(), x -> x.isFree() && !x.channel && !x.isOver() && x.mode == h.mode() && (h.targetId() != HatsuHitPacket.WALL || x.struck != null && x.struck.distanceToSqr(h.at()) < 0.1));
+                    if (it != null) it.over = now;
+                    return;
+                }
                 Show s = last(p.getId(), h.stand(), h.technique(), x -> x.isLoose() || x.isWaiting() || fx.bites() && x.isFree() && !x.channel && !x.isOver());
                 if (s == null) return;
                 // El segundo toque, si lanza algo, se da por acabado al darlo: lo lanzado sigue.

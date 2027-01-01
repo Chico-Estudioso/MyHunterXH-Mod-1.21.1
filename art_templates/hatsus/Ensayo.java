@@ -55,6 +55,8 @@ public final class Ensayo {
         boolean otra;
         /** Lo que le tiran y aparta: cuándo, y dónde (x, y, z). Se ve venir una piedra, y adónde se va. */
         double[][] rebotes = {};
+        /** Lo mismo, pero sin piedra: a quién ha pinchado, y dónde. */
+        double[][] pinchazos = {};
         /** Con {@code segundo}: lo que lo echa hacia atrás y lo que lo levanta el segundo golpe, y cuándo da. */
         double[] remate;
         /** Otros que están cerca, en [x, z]. */
@@ -144,7 +146,7 @@ public final class Ensayo {
         if (papel.otra && last >= 0) c.since = c.t = t - papel.avisos[last][0];
         if (last >= 0) c.mode = (int) papel.avisos[last][1];
         c.clock = t;
-        c.bites = Arrays.stream(papel.rebotes).filter(b -> t >= b[0]).map(b -> new double[] {b[1], b[2], b[3], b[0]}).toArray(double[][]::new);
+        c.bites = java.util.stream.Stream.concat(Arrays.stream(papel.rebotes), Arrays.stream(papel.pinchazos)).filter(b -> t >= b[0]).map(b -> new double[] {b[1], b[2], b[3], b[0]}).toArray(double[][]::new);
         c.lasts = papel.dura;
         c.reach = papel.alcance;
         c.rgb = rgb;

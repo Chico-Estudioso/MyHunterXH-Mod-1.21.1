@@ -17,6 +17,8 @@ public final class ThornsFx extends HatsuFx {
     private static final int COAT = 1;
     /** Lo que avanza en cada tic y lo que se abren las de los lados: como en el servidor (Thorns.Branch). */
     private static final double PACE = 1.5, SIDE = Math.toRadians(25), STAY = 0.45, FALL = 1.0;
+    /** Lo que mide una púa del modelo, en píxeles. */
+    private static final double LONG = 16;
     private static final double[] TICKS = {0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40};
     private static final int DUST = 0xE9DEC4;
 
@@ -25,6 +27,7 @@ public final class ThornsFx extends HatsuFx {
     @Override public double[] swings() { return TICKS; }
     @Override public boolean sleeves(Cast c) { return c.mode == COAT; }
     @Override public boolean owns() { return true; }
+    @Override public boolean parries() { return true; }
     @Override public List<Cue> cues() { return CUES; }
     @Override public double shock(Cast c) { return c.mode == 0 && c.t < c.lasts + 0.1 ? 0.22 : c.mode == COAT && c.t < 0.2 ? 0.3 * (1 - c.t / 0.2) : 0; }
 
@@ -130,6 +133,49 @@ public final class ThornsFx extends HatsuFx {
             }
         }
         if (c.t > c.lasts) flash(s, c, lastOf(path(s, c, 1)), 0.8, 0.2, 9, c.t - c.lasts);
+        for (int k = 0; k < c.bites.length; k++) crown(s, c, c.bites[k], k, fall);
+    }
+
+    /** A quien ha cogido de paso: le brota alrededor una corona de púas que se cierra sobre él, y se queda hasta que se viene abajo todo. */
+    private static void crown(Stage s, Cast c, double[] b, int key, double fall) {
+        double ago = c.t - b[3], left = 1 - span(fall, 0.05, 0.25);
+        if (ago < 0) return;
+        double[] at = {b[0], b[1], b[2]}, way = norm(new double[] {at[0] - c.feet[0], 0, at[2] - c.feet[2]});
+        double[][] face = sides(way);
+        flash(s, c, add(at, way, -0.35), 0.9, 0.2, 60 + key, ago);
+        if (left > 0) for (int k = 0; k < 8; k++) {
+            double a = k * 0.7854 + 0.3 * key, come = snap(span(ago, 0.012 * k, 0.012 * k + 0.10)), r = 1.05 - 0.15 * (k % 2);
+            if (come <= 0) continue;
+            double[] out = add(scaled(face[0], Math.cos(a)), face[1], Math.sin(a) * 0.9), foot = add(add(at, out, r), way, -0.30), in = norm(add(scaled(out, -1), way, 0.35));
+            s.bone(MODEL, "pua", mul(facing(foot, in, a), scale(PX * 0.95, PX * 0.95, PX * 0.95 * come * left)), bone(c), tip(c), 0.15 + 0.7 * Math.exp(-ago * 7));
+        }
+        chipped(s, c, at, way, key, ago);
+    }
+
+    /** Las esquirlas que saltan de un pinchazo. */
+    private static void chipped(Stage s, Cast c, double[] at, double[] way, int key, double ago) {
+        float left = (float) (1 - span(ago, 0.25, 0.60));
+        if (left <= 0) return;
+        for (int k = 0; k < 7; k++) {
+            float a = 6.2832F * AuraPainter.rnd(c.seed + key * 11 + k, 41), up = 1.2F + 1.6F * AuraPainter.rnd(c.seed + key * 11 + k, 42);
+            shard(s, c, MODEL, "esquirla", at, new float[] {(float) (-way[0] * 1.2 + Math.cos(a) * 1.5), up, (float) (-way[2] * 1.2 + Math.sin(a) * 1.5)}, 0.9, (float) ago, left, bone(c), tip(c));
+        }
+    }
+
+    /** Del abrigo a quien se ha pinchado: una púa larga que sale de golpe, lo toca y vuelve. */
+    private static void lunge(Stage s, Cast c, double[] b, int key) {
+        double ago = c.t - b[3], go = ago < 0 ? 0 : ago < 0.05 ? ago / 0.05 : 1 - span(ago, 0.16, 0.40);
+        if (ago < 0) return;
+        double[] at = {b[0], b[1], b[2]}, root = add(c.feet, new double[] {0, c.mine ? 0.75 : 1.05, 0}, 1), way = norm(sub(at, root));
+        double far = length(sub(at, root)), from = c.mine ? 0.9 : 0.20;
+        double[][] face = sides(way);
+        if (go > 0) for (int k = 0; k < 3; k++) { // la de en medio llega; las otras dos la acompañan
+            double a = k * 2.0944 + key, l = Math.max(0.1, (far - from) * (k == 0 ? 1.02 : 0.68)) * go, w = PX * (k == 0 ? 1.5 : 1.05);
+            double[] foot = add(add(add(root, way, from), face[0], k == 0 ? 0 : 0.16 * Math.cos(a)), face[1], k == 0 ? 0 : 0.16 * Math.sin(a));
+            s.bone(MODEL, "pua", mul(facing(foot, k == 0 ? way : norm(add(add(way, face[0], 0.14 * Math.cos(a)), face[1], 0.14 * Math.sin(a))), a), scale(w, w, l / LONG)), bone(c), tip(c), 0.2 + 0.6 * Math.exp(-ago * 8));
+        }
+        flash(s, c, add(at, way, -0.3), c.mine ? 0.45 : 0.75, 0.2, 80 + key, ago - 0.04);
+        chipped(s, c, add(at, way, -0.3), way, key + 20, ago - 0.04);
     }
 
     private static double[] lastOf(double[][] path) { return path[path.length - 1]; }
@@ -153,7 +199,8 @@ public final class ThornsFx extends HatsuFx {
             double[] m = mul(c.body[1], move(0, 1 + 3 * k, 2.4));
             s.bone(MODEL, "tramo", mul(m, mul(turn(Math.PI / 2, 0, 0), scale(0.62 * come, 0.55 * come, 0.30))), bone(c), tip(c), 0.15 + 0.4 * burst);
         }
-        double ago = c.hurt >= 0 ? c.hurt : c.t - 0.04;
+        for (int k = 0; k < c.bites.length; k++) lunge(s, c, c.bites[k], k);
+        double ago = c.t - 0.04;
         if (ago >= 0 && ago < 0.5) { // hasta donde pincha de verdad
             double u = span(ago, 0, 0.16), left = 1 - span(ago, 0.10, 0.42);
             for (int k = 0; k < 22; k++) {

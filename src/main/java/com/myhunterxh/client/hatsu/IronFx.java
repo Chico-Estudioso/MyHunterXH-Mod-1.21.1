@@ -24,6 +24,7 @@ public final class IronFx extends HatsuFx {
     @Override public double ends(Cast c) { return c.mode == ARM ? c.lasts + 0.8 : c.mode == SPIKES ? WARN + 1.5 : c.lasts + 0.9; }
     @Override public boolean busy(Cast c) { return c.t < (c.mode == ARM ? c.lasts : 0.7); }
     @Override public boolean owns() { return false; }
+    @Override public boolean parries() { return true; }
     @Override public double hands() { return 1.4; }
     @Override public List<Cue> cues() { return CUES; }
     @Override public boolean sounds(Cue cue, int mode) { return cue.at() < 0.4 || (mode == ARM) == cue.at() > 0.6; }
@@ -162,17 +163,57 @@ public final class IronFx extends HatsuFx {
             double come = snap(span(c.t, 0.06 * k, 0.06 * k + 0.25)), a = k * 6.2832 / PLATES + Math.min(c.t, c.lasts) * 1.7, r = 1.15 + 0.9 * (1 - come), h = 0.10 * Math.sin(c.t * 2.3 + k * 2) + (k % 2 == 0 ? 0.14 : -0.14);
             double[] out = {Math.sin(a), 0, Math.cos(a)}, at = add(mid, new double[] {out[0] * r, h, out[2] * r}, 1);
             if (c.mine) { double ahead = dot(out, norm(new double[] {s.ahead()[0], 0, s.ahead()[2]})); at[1] -= 0.55 * smooth((ahead - 0.1) / 0.6); } // por delante pasan por debajo de la mira
+            double jump = 0;
+            for (double[] b : c.bites) if (k == plate(c, b)) { // salta a ponerse delante de lo que viene, y vuelve
+                double ago = c.t - b[3], go = ago < 0 ? 0 : ago < 0.05 ? ago / 0.05 : Math.exp(-(ago - 0.05) * 7);
+                double[] to = sub(new double[] {b[0], b[1], b[2]}, mid);
+                if (go < 0.03) continue;
+                at = lerp(at, add(mid, norm(to), Math.min(1.9, Math.max(1.2, length(to) - 0.15))), go * (c.mine ? 0.6 : 1));
+                out = norm(lerp(out, norm(to), go));
+                jump = Math.max(jump, go);
+            }
             if (end > 0) { shard(s, c, MODEL, "placa", at, new float[] {(float) (out[0] * 4), 2.2F, (float) (out[2] * 4)}, 1.0, (float) end, (float) (1 - span(end, 0.35, 0.8)), iron(c), c.vivid()); continue; }
             if (come <= 0) continue;
-            s.bone(MODEL, "placa", mul(facing(at, out, 0.10 * Math.sin(c.t * 1.9 + k)), mul(turn(-0.12, 0, 0), scale(PX * come))), iron(c), c.vivid(), 0.08 + 0.06 * Math.sin(c.t * 5 + k));
+            s.bone(MODEL, "placa", mul(facing(at, out, 0.10 * Math.sin(c.t * 1.9 + k)), mul(turn(-0.12, 0, 0), scale(PX * come))), iron(c), c.vivid(), 0.08 + 0.06 * Math.sin(c.t * 5 + k) + 0.7 * jump);
             if (c.t < 0.06 * k + 0.5) flash(s, c, at, 0.35, 0.1, 30 + k, c.t - 0.06 * k - 0.16);
         }
+        for (int k = 0; k < c.bites.length; k++) stopped(s, c, mid, c.bites[k], k);
         double left = 1 - span(end, 0, 0.3), up = smooth(c.t / 0.35);
         if (left > 0) {
             swarm(s, c, add(mid, new double[] {0, -0.15, 0}, 1), flat, 1.15, 1.1 * up, 22, 3.2, 1.0 * left, iron(c), 21);
             swarm(s, c, add(c.feet, new double[] {0, 0.12, 0}, 1), flat, 0.9 + 0.6 * (1 - up), 0.15, 16, 5, 0.9 * left, iron(c), 31);
         }
         if (end > 0) { wave(s, c, c.feet, 2, end); rain(s, c, mid, 14, 700, end, iron(c), SOOT); }
+    }
+
+    /** La placa que estaba más cerca de donde venía el disparo. */
+    private static int plate(Cast c, double[] b) {
+        int best = 0;
+        double near = -2, turn = Math.min(b[3], c.lasts) * 1.7, to = Math.atan2(b[0] - c.feet[0], b[2] - c.feet[2]);
+        for (int k = 0; k < PLATES; k++) { double d = Math.cos(k * 6.2832 / PLATES + turn - to); if (d > near) { near = d; best = k; } }
+        return best;
+    }
+
+    /** Donde ha parado algo: una lengua de limaduras llega hasta allí, el golpe suena a chapa y las chispas caen. */
+    private static void stopped(Stage s, Cast c, double[] mid, double[] b, int key) {
+        double ago = c.t - b[3], left = 1 - span(ago, 0.16, 0.50);
+        if (ago < 0 || left <= 0) return;
+        double[] at = {b[0], b[1], b[2]}, out = norm(sub(at, mid));
+        if (c.mine && length(sub(at, s.eye())) < 1.5) at = add(at, out, 1.5);
+        double[][] face = sides(out);
+        flash(s, c, at, c.mine ? 0.32 : 0.52, 0.3, 120 + key, ago);
+        NodeFistFx.round(s, c, at, face, 0.15 + 0.45 * smooth(ago / 0.25), 0.032, left);
+        double far = Math.max(0, length(sub(at, mid)) - 1.1);
+        for (int k = 0; k < 18; k++) {
+            double u = AuraPainter.rnd(c.seed + key * 5 + k, 31), a = k * 2.4 + c.t * 8, r = (0.10 + 0.34 * u) * (1 + 1.5 * (1 - left));
+            double[] p = add(add(add(at, out, -far * (1 - u) * clamp(ago / 0.04) - 0.1), face[0], Math.cos(a) * r), face[1], Math.sin(a) * r);
+            if (!c.mine || length(sub(p, s.eye())) > 1.2) grain(s, c, p, add(out, face[0], Math.cos(a)), 1.5 * left, k % 3 == 0 ? SOOT : iron(c));
+        }
+        for (int k = 0; k < 7; k++) { // chispas de chapa contra chapa
+            double a = k * 0.8976 + key, go = 1 - Math.pow(1 - clamp(ago / 0.35), 2);
+            double[] way = norm(add(add(scaled(face[0], Math.cos(a)), face[1], Math.sin(a)), out, 0.45)), p = add(add(at, way, 0.12 + 0.75 * go), new double[] {0, -1.4 * ago * ago, 0}, 1);
+            streak(s, p, add(p, way, 0.30 * left), 0.024, k % 2 == 0 ? 0xFFFFFF : 0xFFD9A0, left);
+        }
     }
 
     /** La mano de arena: el suelo se hunde en remolino, los cinco dedos salen del borde y se cierran en un puño, y lo que hay dentro no sale. */

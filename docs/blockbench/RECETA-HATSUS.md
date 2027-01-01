@@ -206,7 +206,9 @@ Cuando el autor diga que sí a uno:
 9. **Probarlo sin nadie delante**, con `python dibujar.py prueba <id> nadie` (`c.struck` es null), donde no se rompen bloques (`c.crater` es 0) y sin suelo debajo (`c.spot` es null).
 10. Su gesto en `CastFocus` si es nuevo, sus fotos en `ClientCheck` (una línea en `looks(…)`: a cuánto está el otro, la cámara y los momentos) y lo que haya que mirar en [`CAPTURAS-PENDIENTES.md`](../CAPTURAS-PENDIENTES.md). Las fotos de la nube se bajan con `python nube.py <rama> <trabajo> <foto>`.
 
-**Para ensayar uno que avisa varias veces**, `"avisos": [[segundo, modo], …]` en su ensayo. Con `"otra": true`, cada aviso empieza otra vez desde cero, como en los que llevan `renews()`. `"modo": 0` es que el primero no le pega a nadie. `"rebotes": [[segundo, x, y, z], …]` le tira una piedra a quien lanza, para los que llevan `parries()`. Y `"corte"` quita del vídeo un rato en el que no pasa nada.
+**Para ensayar uno que avisa varias veces**, `"avisos": [[segundo, modo], …]` en su ensayo. Con `"otra": true`, cada aviso empieza otra vez desde cero, como en los que llevan `renews()`. `"modo": 0` es que el primero no le pega a nadie. `"rebotes": [[segundo, x, y, z], …]` le tira una piedra a quien lanza, para los que llevan `parries()`, y `"pinchazos"`, igual pero sin piedra. Y `"corte"` quita del vídeo un rato en el que no pasa nada.
+
+**Los ensayos se meten con un script**, no a mano: `python ensayos.py datos.py`. `datos.py` llena `E` con los del lote, y en `HAY` tiene los que ya están, para cambiar solo un trozo.
 
 **Uno que hace varias cosas** lleva cada manera en `"otras"`, con solo lo que cambia y su nombre en `"manera"`. Se pide con una barra: `python dibujar.py prueba aura_web/gancho`. El lote las saca todas juntas, e `iguales` también las mira. Para ensayarlas:
 
@@ -231,7 +233,7 @@ Cuando el autor diga que sí a uno:
 | `NenProjectile.drawnWith(id, carga, ticks)` | Sale con otro que ya ha avisado (el segundo orbe): solo dice dónde da |
 | `NenProjectile.drawnAmong(id)` | Uno de muchos (las balas, las estrellas): no dice nada. Quien mira sigue cada bala él solo, y el suelo se abre en el momento |
 | `.again()` | El segundo toque |
-| `.at(sitio).again()` | En los que apartan lo que les tiran, dónde ha sido. Van de sobra los que hagan falta: no empiezan nada (el Remolino) |
+| `.at(sitio).mode(n).again()` | En los que siguen puestos, dónde ha parado algo o a quién ha pinchado. Van de sobra los que hagan falta: no empiezan nada (el Remolino, el escudo de hierro, las Espinas). Con su manera, para que llegue a ese y no a otro |
 | `.pulse()` | **Uno por golpe en los que se mantienen.** Si pasa segundo y medio sin ninguno, el dibujo se acaba solo |
 | `.touch()` | En los que se mantienen, a quién le está dando ahora, sin que sea un golpe. Uno cada cuatro ticks, y el rayo se para en él (Rayo vital) |
 | `.mode(n)` | Cuál de sus maneras: barrena o látigo, o cuál de los cuatro brazos. Llega en `c.mode` |
@@ -239,6 +241,7 @@ Cuando el autor diga que sí a uno:
 | `.opened(centro, radio)` | El agujero lo abren otros (las estrellas, al caer): solo dice cuánto, para dibujarlo |
 | `HatsuLook.sparks(…)` | Las chispas de una pieza que usan varios (una zona, una atadura): solo se quitan si el que la usa ya tiene dibujo |
 | `HatsuLook.over(p, id)` | Se acaba antes de tiempo: se pasó el segundo toque, o lo que volaba se perdió |
+| `HatsuLook.over(p, id, manera, sitio)` | Lo mismo, pero dice cuál: esa manera y, si puede haber varios, el que dio en ese sitio. **Siempre este en los que tienen varias maneras a la vez:** el otro acaba el último, sea el que sea (la trampa de la Telaraña) |
 
 ### Lo que dice cada uno
 
@@ -260,7 +263,8 @@ Cuando el autor diga que sí a uno:
 | `late()` | Cuánto espera a apagarse desde que el servidor lo da por acabado. A quien va a rastras se le ve llegar tres tics después (Brazo de cable) | 0 |
 | `swarm()` | Cuántos lanza y se siguen de uno en uno. Llegan en `c.swarm` y `c.down` | 0: ninguno |
 | `pierces()` | Atraviesa a la gente: el dibujo sigue al de verdad, y cada mordisco llega en `c.bites` | No |
-| `parries()` | Aparta lo que le tiran: cada aviso que viene después es un sitio donde ha apartado algo, y se juntan todos en `c.bites` (el Remolino) | No: es otro golpe |
+| `parries()` | Sigue puesto mientras pasan cosas: cada aviso que viene después es un sitio donde ha parado algo o a quien ha pinchado, y se juntan todos en `c.bites` (el Remolino, el escudo de hierro, las Espinas) | No: es otro golpe |
+| `springs(modo)` | Esa manera no se lanza: salta sola de algo que había dejado puesto (quien cae en la trampa). Así no se queda con la que se esté cargando | No |
 | `merges()` | A cuántos bloques un segundo golpe es el mismo que el primero | 0: son dos |
 | `hides(c)` | Que quien lo lanza no se dibuja: ni el cuerpo ni las manos. El nombre sí (la Niebla roja) | No |
 | `swings()` | Cuándo sale cada golpe de una tanda. Luego `c.swing(k, ladeo)` da el sitio y hacia dónde miraba **en ese momento**: lo que ya ha salido no gira con quien lanza (el Desgarro) | Ninguno |
@@ -323,6 +327,7 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 | `iguales` decía que la Piedra había cambiado, y en el juego estaba igual | Comparaba con la textura de prueba, que se repinta cuando mejora el taller | Ahora usa la del juego, y prepara sola los modelos que falten |
 | Un copo de humo tapaba media pantalla | Lo que se queda flotando pasa pegado a los ojos de quien lanza | Por tus ojos, nada de humo a menos de 4,5 bloques |
 | El cuervo, encima de la cabeza y no de los ojos | Estaba posado en lo alto, y las plumas no llegaban | Agarrado a la frente, y `fold` para que las alas se crucen |
+| Un escudo que no se quitaba al gastarse | `over` a secas acaba el último que espera algo, y uno sin nadie delante no espera a nadie | `over` con su manera |
 | En la foto no se veía lo que pasaba antes de lanzar | La cámara ya se había apartado | `"aparta"` en `ensayos`: cuándo empieza a alejarse |
 | El rojo salía rosa | `tone` lleva los rojos hacia el magenta | `AuraPainter.BLOOD`, que tiene sus dos tonos puestos a mano |
 | Tres tiras, una encima de otra, a cuadros | Estaban en el mismo plano y se peleaban | Cada capa, dos centésimas más cerca de quien mira |
@@ -478,12 +483,12 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Telaraña (`aura_web`) · *dibujado* | `hilo` | Avanzado | Una tela de araña entera, con sus radios | Un hilo desde la muñeca; donde toca, se abre la tela. Atado, le da dos vueltas; de gancho, se tensa y tira de ti; cortando, es un abanico de hilos tirantes |
-| Espinas (`bone_thorns`) · *dibujado* | `proyectil` | Avanzado | Tres espinazos con todas sus costillas, que crecen hacia delante | Salen de la palma a la vez, tramo a tramo, y siguen a donde mires mientras crecen. De abrigo, salen de la espalda y los hombros y se erizan si te pegan. A la mano, se montan hueso a hueso |
-| Polvo de hierro (`iron_dust`) · *dibujado* | `hilo` | Avanzado | Un brazo de limaduras con una mano demasiado grande | Se alarga, agarra y aprieta tres veces, y a cada una se le clavan más. Las púas salen del suelo de fuera adentro; el escudo son placas que giran; la arena se cierra como un puño |
-| Oro de araña (`spider_gold`) · *dibujado* | `conjuro` | Maestro | Ocho patas de araña de oro que te salen de la espalda | Cargando, el oro gotea y salen las patas de dos en dos; con toda la carga, una telaraña detrás. El chorro se para en el aire con la forma ya hecha, las ocho golpean a la vez y se endurece. Se abren como una corona y llueve oro. En bloques, salpica, cuaja y al final se escurre |
-| Maqueta (`scale_model`) · *dibujado* | `conjuro` | Avanzado | Un plano abierto entre las manos, con una miniatura de papel encima | Un lápiz de aura dibuja las líneas en grande, el papel sube por ellas y se vuelve de verdad. Antes de acabarse, las líneas parpadean dos veces. Al recogerse se pliega al revés y queda un rollo |
-| Ramas (`branches`) · *dibujado* | `hilo` | Avanzado | Una mano hecha de ramas que sale del suelo | Una raíz corre por debajo, la mano sale abierta detrás de quien pilla, se le cierra por encima y se vuelca hacia delante. Con las otras dos, el tronco y las tablas salen con hojas, que se caen al acabar |
+| Telaraña (`aura_web`) · **en el juego** | `hilo` | Avanzado | Una tela de araña entera, con sus radios | Un hilo desde la muñeca; donde toca, se abre la tela. Atado, le da dos vueltas; de gancho, se tensa y tira de ti; cortando, es un abanico de hilos tirantes |
+| Espinas (`bone_thorns`) · **en el juego** | `proyectil` | Avanzado | Tres espinazos con todas sus costillas, que crecen hacia delante | Salen de la palma a la vez, tramo a tramo, y siguen a donde mires mientras crecen. De abrigo, salen de la espalda y los hombros y se erizan si te pegan. A la mano, se montan hueso a hueso |
+| Polvo de hierro (`iron_dust`) · **en el juego** | `hilo` | Avanzado | Un brazo de limaduras con una mano demasiado grande | Se alarga, agarra y aprieta tres veces, y a cada una se le clavan más. Las púas salen del suelo de fuera adentro; el escudo son placas que giran; la arena se cierra como un puño |
+| Oro de araña (`spider_gold`) · **en el juego** | `conjuro` | Maestro | Ocho patas de araña de oro que te salen de la espalda | Cargando, el oro gotea y salen las patas de dos en dos; con toda la carga, una telaraña detrás. El chorro se para en el aire con la forma ya hecha, las ocho golpean a la vez y se endurece. Se abren como una corona y llueve oro. En bloques, salpica, cuaja y al final se escurre |
+| Maqueta (`scale_model`) · **en el juego** | `conjuro` | Avanzado | Un plano abierto entre las manos, con una miniatura de papel encima | Un lápiz de aura dibuja las líneas en grande, el papel sube por ellas y se vuelve de verdad. Antes de acabarse, las líneas parpadean dos veces. Al recogerse se pliega al revés y queda un rollo |
+| Ramas (`branches`) · **en el juego** | `hilo` | Avanzado | Una mano hecha de ramas que sale del suelo | Una raíz corre por debajo, la mano sale abierta detrás de quien pilla, se le cierra por encima y se vuelca hacia delante. Con las otras dos, el tronco y las tablas salen con hojas, que se caen al acabar |
 
 ### Lote 10
 

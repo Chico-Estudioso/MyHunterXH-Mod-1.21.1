@@ -136,14 +136,14 @@ public final class HatsuSheets {
                 is("aura_whirl", WHIRL).wound(Wound.BLUNT).element(Element.VIENTO), is("aura_scalpel", DRAW).unwritten().wound(Wound.BLADE),
                 is("mole", GROUND).unwritten().again(LEAP).wound(Wound.BLUNT).element(Element.GOLPE).undrawn());
         waiting( // materia: los de MatterHatsu
-                is("aura_web", THROW).wound(Wound.BLADE).clash(7).undrawn(),
-                is("bone_thorns", PALM).wound(Wound.POINT).clash(7).undrawn(),
-                is("spider_gold", CLASP).unwritten().noClash().alone().undrawn(),
-                is("scale_model", PALMS).unwritten().alone().undrawn(),
-                is("branches", GROUND).wound(Wound.BLUNT).element(Element.GOLPE).undrawn(),
+                is("aura_web", THROW).wound(Wound.BLADE).clash(7),
+                is("bone_thorns", PALM).wound(Wound.POINT).clash(7),
+                is("spider_gold", CLASP).unwritten().noClash().alone(),
+                is("scale_model", PALMS).unwritten().alone(),
+                is("branches", GROUND).wound(Wound.BLUNT).element(Element.GOLPE),
                 is("mist_field", BODY).undrawn(),
                 is("open_sea", RAISE).unwritten().wound(Wound.BLUNT).element(Element.AGUA).undrawn(),
-                is("iron_dust", STRINGS).wound(Wound.BLUNT).noClash().undrawn());
+                is("iron_dust", STRINGS).wound(Wound.BLUNT).noClash());
         waiting( // mente: los de TrickHatsu
                 is("living_ink", DRAW).unwritten().wound(Wound.BLADE).undrawn(),
                 is("paper_folding", THROW).unwritten().undrawn(),

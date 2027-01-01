@@ -21,6 +21,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -219,8 +221,11 @@ public final class HatsuLook {
     private static final int MANY = 15;
 
     /** Se acaba antes de tiempo: se le pasó el segundo toque, o lo que volaba ya no es suyo. */
-    public static void over(ServerPlayer p, String technique) {
-        if (has(technique)) send(p, new HatsuHitPacket(p.getId(), technique, 0, When.OVER, 0, HatsuHitPacket.NOBODY, p.position(), List.of(), 0, p.position(), 0, 0, 0, stand));
+    public static void over(ServerPlayer p, String technique) { over(p, technique, HatsuHitPacket.ANY, null); }
+
+    /** Se acaba el que es de esa manera, aunque tenga otros puestos. {@code at}: cuál de ellos, por el sitio al que dio; null, el último. */
+    public static void over(ServerPlayer p, String technique, int mode, @Nullable Vec3 at) {
+        if (has(technique)) send(p, new HatsuHitPacket(p.getId(), technique, 0, When.OVER, 0, at == null ? HatsuHitPacket.NOBODY : HatsuHitPacket.WALL, at == null ? p.position() : at, List.of(), 0, p.position(), 0, 0, mode, stand));
     }
 
     private static void send(ServerPlayer p, HatsuHitPacket packet) {

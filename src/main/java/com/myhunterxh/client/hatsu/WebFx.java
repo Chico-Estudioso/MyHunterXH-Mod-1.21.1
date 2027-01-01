@@ -14,15 +14,16 @@ import static com.myhunterxh.client.hatsu.Space.*;
 public final class WebFx extends HatsuFx {
 
     static final String MODEL = "aura_web";
-    private static final int TIE = 0, HOOK = 1, TRAP = 2;
+    private static final int TIE = 0, HOOK = 1, TRAP = 2, CAUGHT = 4;
     /** Lo que tarda el hilo en llegar, la tela en abrirse y la araña en dar sus dos vueltas. */
     static final double FLY = 0.11, OPEN = 0.40, WRAP = 1.05;
 
-    @Override public double ends(Cast c) { return c.mode <= HOOK ? c.lasts + 0.55 : c.mode == TRAP ? c.lasts + 0.6 : 1.15; }
-    @Override public boolean busy(Cast c) { return c.t < (c.mode <= HOOK ? c.lasts : 0.6); }
+    @Override public double ends(Cast c) { return c.mode <= HOOK || c.mode == CAUGHT ? c.lasts + 0.55 : c.mode == TRAP ? c.lasts + 0.6 : 1.15; }
+    @Override public boolean springs(int mode) { return mode == CAUGHT; }
+    @Override public boolean busy(Cast c) { return c.mode != CAUGHT && c.t < (c.mode <= HOOK ? c.lasts : 0.6); }
     @Override public double hands() { return 1.2; }
     @Override public List<Cue> cues() { return CUES; }
-    @Override public boolean sounds(Cue cue, int mode) { return cue.pitch() < 1.9F || mode > HOOK; }
+    @Override public boolean sounds(Cue cue, int mode) { return mode == CAUGHT ? cue.at() > 0.1 : cue.pitch() < 1.9F || mode > HOOK; }
     @Override public double shock(Cast c) { return c.mode == HOOK && c.t > c.lasts ? 0.25 * Math.max(0, 1 - (c.t - c.lasts) / 0.25) : 0; }
 
     private static final List<Cue> CUES = List.of(new Cue(When.LOOSE, 0, "entity.snowball.throw", 0.9F, 1.5F), new Cue(When.LOOSE, 0.12, "block.cobweb.place", 1.2F, 1.1F), new Cue(When.LOOSE, 0.30, "entity.spider.step", 0.8F, 1.4F), new Cue(When.LOOSE, 0.55, "block.tripwire.attach", 1.0F, 1.95F));
@@ -30,7 +31,8 @@ public final class WebFx extends HatsuFx {
     @Override public void draw(Stage s, Cast c) {
         if (c.since < 0 || c.t > ends(c)) return;
         if (c.t < 0) { weave(s, c); return; }
-        if (c.mode > TRAP) cut(s, c);
+        if (c.mode == CAUGHT) { if (c.struck != null) caught(s, c); }
+        else if (c.mode > TRAP) cut(s, c);
         else if (c.struck != null) { if (c.mode == TIE) tie(s, c); else if (c.mode == HOOK) hook(s, c); else trap(s, c); }
     }
 
@@ -95,12 +97,43 @@ public final class WebFx extends HatsuFx {
             double[] top = go2 <= 0 ? back : add(add(add(back, xy[1], (0.15 + 0.75 * up) * 1.0), xy[0], x), way, -0.08);
             spider(s, c, end > 0 ? add(top, new double[] {0, -2.5 * end * end, 0}, 1) : top, scaled(xy[1], go2 <= 0 ? 1 : -1), scaled(way, -1), 0.62 * left, go2 <= 0 ? 0 : c.t * 6 * (up < 1 ? 6 : 1));
         }
-        if (end > 0) for (int k = 0; k < 9; k++) { // los hilos, cada uno por su lado
+        if (end > 0) torn(s, c, chest, xy, end, left);
+    }
+
+    /** Los hilos, cada uno por su lado. */
+    private static void torn(Stage s, Cast c, double[] chest, double[][] xy, double end, double left) {
+        for (int k = 0; k < 9; k++) {
             double a = k * 0.698, u = end / 0.5, l = 0.5 + 0.9 * AuraPainter.rnd(c.seed + k, 3);
             double[] out = add(scaled(xy[0], Math.cos(a)), xy[1], Math.sin(a)), p = add(add(chest, out, 0.35 + 1.5 * u), new double[] {0, -1.6 * u * u, 0}, 1);
             streak(s, p, add(p, out, l * (1 - u)), 0.030, c.pale(), left);
             if (k % 3 == 0) flecks(s, c, p, 3, 40 + k, (float) left, 1);
         }
+    }
+
+    /** Quien cruza la trampa: las dos mitades del hilo le saltan a los tobillos, la tela se abre bajo sus pies y la araña sube liándolo, de abajo arriba. */
+    private static void caught(Stage s, Cast c) {
+        double end = c.t - c.lasts, left = 1 - span(end, 0, 0.45), go = span(c.t, 0.06, 0.75), girth = c.wide + 0.15 - 0.05 * span(c.t, 0.75, 0.87) + 0.35 * smooth(end / 0.25), high = c.tall * 1.52;
+        double[] feet = c.target, chest = c.chest(), mid = {feet[0], s.floor(feet[0], feet[2]) + 0.05, feet[2]};
+        double[][] flat = {{1, 0, 0}, {0, 0, 1}};
+        double r = 1.35 * (0.4 + 0.6 * snap(span(c.t, 0, 0.22)));
+        flash(s, c, add(mid, new double[] {0, 0.25, 0}, 1), 0.9, 0.2, 5, c.t);
+        if (left > 0) web(s, c, mid, scaled(flat[0], r), scaled(flat[1], r), 12, 0, 12, 5, span(c.t, 0, 0.24), 0.020, 0.95 * left * left);
+        for (int side = -1; side <= 1; side += 2) { // el latigazo de cada mitad
+            double whip = smooth(c.t / 0.16), loose = 1 - whip;
+            double[] far = add(mid, flat[0], side * (2.6 - 1.25 * whip)), leg = add(add(mid, flat[0], side * (0.4 + 0.9 * loose)), new double[] {0, 0.22 + 0.7 * Math.sin(Math.PI * whip), 0}, 1);
+            strand(s, c, rope(far, leg, 0, 0.30 * loose, c.t * 2, 9), 0.026, left);
+        }
+        double[][] up = coil(feet, girth, high * 0.08, high, 3.1, 0.6, 40), coil = upto(up, go);
+        if (go > 0 && left > 0) {
+            strand(s, c, coil, 0.036, left);
+            for (int k = 3; k < coil.length; k += 5) strand(s, c, new double[][] {coil[k], webbed(s, c, mid, scaled(flat[0], r), scaled(flat[1], r), 12, k, 0.85)}, 0.012, 0.8 * left);
+        }
+        if (go > 0) {
+            double[] at = coil[coil.length - 1], from = coil[Math.max(0, coil.length - 2)], out = norm(new double[] {at[0] - feet[0], 0, at[2] - feet[2]});
+            double fall = Math.max(0, end);
+            spider(s, c, add(add(at, out, 0.12 + fall), new double[] {0, -2.5 * fall * fall, 0}, 1), go < 1 ? sub(at, from) : new double[] {0, -1, 0}, out, 0.60 * left, go < 1 ? c.t * 60 : c.t * 5);
+        }
+        if (end > 0) torn(s, c, chest, sides(new double[] {0, 0, 1}), end, left);
     }
 
     /** De gancho: la tela se pega donde da, el hilo se tensa y la araña lo va recogiendo a dos patas. Al llegar, la tela cede y se suelta. */
@@ -143,7 +176,11 @@ public final class WebFx extends HatsuFx {
         int many = 20;
         double[][] line = new double[many + 1][];
         for (int i = 0; i <= many; i++) { double u = (2.0 * i / many - 1) * go; line[i] = new double[] {mid[0] + u * half, mid[1] + 0.02 * Math.sin(u * 30 + c.t * 20) * Math.exp(-(c.t - FLY) * 4) - 0.03 * (1 - u * u), mid[2]}; }
-        strand(s, c, line, 0.022, 0.95 * left * calm + 0.05 * left);
+        if (end <= 0) strand(s, c, line, 0.022, 0.95 * left * calm + 0.05 * left);
+        else for (int side = -1; side <= 1; side += 2) { // se rompe por medio, y cada mitad se recoge hacia su punta
+            double back = smooth(end / 0.22);
+            strand(s, c, rope(new double[] {mid[0] + side * half, mid[1], mid[2]}, new double[] {mid[0] + side * half * (0.04 + 0.80 * back), mid[1] + 0.55 * Math.sin(Math.PI * back), mid[2]}, 0, 0.28 * (1 - back) + 0.05, c.t * 2, 10), 0.024, left);
+        }
         for (int side = -1; side <= 1; side += 2) { // en cada punta, un abanico tumbado y su nudo
             double[] tip = {mid[0] + side * half * go, mid[1], mid[2]}, foot = {tip[0], s.floor(tip[0], tip[2]) + 0.04, tip[2]};
             knot(s, c, tip, 0.5 * left, 0.4 * side);
@@ -152,7 +189,7 @@ public final class WebFx extends HatsuFx {
         }
         for (int k = 0; k < many; k++) { // del hilo al suelo, en zigzag: así se ve que no es una raya suelta
             double[] a = line[k], b = line[k + 1], low = {(a[0] + b[0]) / 2, s.floor((a[0] + b[0]) / 2, mid[2]) + 0.03, mid[2] + 0.16 * (k % 2 == 0 ? 1 : -1)};
-            strand(s, c, new double[][] {a, low, b}, 0.009, 0.75 * left * calm * span(c.t, 0.35, 0.60));
+            if (end <= 0) strand(s, c, new double[][] {a, low, b}, 0.009, 0.75 * left * calm * span(c.t, 0.35, 0.60));
         }
         for (int k = 0; k < 7; k++) { double u = -0.9 + 0.3 * k, lit = Math.pow(Math.max(0, Math.sin(c.t * 1.9 + k * 1.3)), 6); if (go >= 1) bulb(s, new double[] {mid[0] + u * half, mid[1] - 0.03, mid[2]}, 0.030 * (0.5 + lit), c.vivid(), left * (0.45 + 0.55 * lit)); } // gotas de luz
         double walk = (c.t - 0.3) * 0.55, u = Math.sin(walk) * 0.86, dir = Math.cos(walk) >= 0 ? 1 : -1;

@@ -47,8 +47,11 @@ public abstract class HatsuFx {
     /** El objeto que deja en la mano, si es de oro: {@link Stage#item} enseña ese y, mientras no se le vea, el de este nombre. Null si no hace ninguno. */
     public String makes() { return null; }
 
-    /** De los que apartan lo que les tiran: cada aviso que llega después es un sitio donde ha apartado algo, y se juntan todos en {@link Cast#bites}. */
+    /** De los que siguen puestos mientras pasan cosas: cada aviso que llega después es un sitio donde ha parado algo o ha pinchado a alguien, y se juntan todos en {@link Cast#bites}. */
     public boolean parries() { return false; }
+
+    /** Si esa de sus maneras no se lanza: salta sola de algo que había dejado puesto. Así no se confunde con la que se esté cargando. */
+    public boolean springs(int mode) { return false; }
 
     /** De los que lanzan varios que cuentan como un solo golpe: a cuántos bloques del primero puede dar el segundo sin que se dibuje otra vez. */
     public double merges() { return 0; }
