@@ -35,6 +35,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Dos para pelear,** Armazón y Rampage, con su propia barra. Ya funcionan, pero no se ofrecen hasta que tengan su modelo.
 - **La da el medallón de tu aldea.** De momento solo está la de los humanos, así que jugando se gana el cuervo.
 - Mientras llegan los modelos, se ven animales de Minecraft.
+- **Arreglado: quien se esconde, se esconde.** Bilina en la aldea, y el duelo de la luz de los Expedientes, se veían al empezar y cada vez que les cambiaba un efecto.
 
 ## [0.137.0] — 2027-01-01 — ¿De dónde vengo? (#364)
 
