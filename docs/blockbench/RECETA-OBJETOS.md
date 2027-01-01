@@ -1,8 +1,10 @@
 # Receta de los objetos en la mano
 
-Un objeto con cuerpo es un modelo en 3D cuando lo llevas, lo pones en un marco o lo tiras. **En el inventario sigue su dibujo plano de siempre.** Lo aprendido con los dieciséis primeros, para que el siguiente salga en un rato.
+Un objeto con cuerpo es un modelo en 3D cuando lo llevas, lo pones en un marco o lo tiras. **En el inventario sigue su dibujo plano de siempre.** Ya hay diecisiete. Lo aprendido con ellos, para que el siguiente salga en un rato.
 
-![Los dieciséis: sueltos, en tu mano y en la de otro](../img/objetos-en-la-mano.jpg)
+![Los dieciséis primeros: sueltos, en tu mano y en la de otro](../img/objetos-en-la-mano.jpg)
+
+![Las Esposas de Nen: por delante, por detrás, en tu mano, en la de otro y en un marco](../img/objeto-nen-cuffs.jpg)
 
 *Dibujos hechos fuera del juego, leyendo los mismos archivos que lee el juego.*
 
@@ -17,7 +19,7 @@ Todo está en `art_templates/objetos/`, y los comandos se llaman desde ahí.
 | 3 | **Prepararlo y mirarlo** por delante, por detrás, en tu mano, en la de otro y en un marco | `python hacer.py <id>` y `python hacer.py ver <id>` |
 | 4 | **Pasarlo por Blockbench** | Con `blockbench.js` cargado: `Objetos.load(['<id>'])` y, en otra llamada, `Objetos.save(['<id>'])` |
 | 5 | **Engancharlo en el juego** y comprobar que no le falta nada | `python hacer.py poner` |
-| 6 | **La lámina y el vídeo**, para enseñarlos | `python hacer.py lamina` |
+| 6 | **La lámina y el vídeo**, para enseñarlos | `python hacer.py lamina <id>`: solo la del nuevo. Sin id, la de todos |
 | 7 | **Las fotos del juego** las hace la nube, sin apuntar nada: busca sola los objetos con cuerpo | Trabajo `cliente (guaridas)`: fotos `objetos-*` y líneas `OBJETO` |
 
 Para retocar uno a mano, se abre su `.bbmodel` de `art/blockbench/objetos/`, se exporta encima de `models/item/held/<id>.json` y se hace el paso 5. Si se vuelve a preparar con el script, lo retocado a mano se pierde.
@@ -33,6 +35,7 @@ Para retocar uno a mano, se abre su `.bbmodel` de `art/blockbench/objetos/`, se 
 | `cuerda` | Tramos rectos y nudos | Cuerda de nudos |
 | `bola` | Una esfera a escalones | Ojo de Aura |
 | `mango` | Puño, guarda y pomo | Los dos cuchillos |
+| `aro` | Un anillo de ocho lados. Con `turn=22.5` sale girado, para que dos juntos no sean iguales | Las dos argollas de las Esposas de Nen |
 | `Cosa()` | A cajas, sin plantilla | Copa, portátil, llave, túnica |
 
 ## Cómo se coge
@@ -57,7 +60,7 @@ Si a uno no le va bien, `held(o, "leer", first=…, third=…, fixed=…)` cambi
 - **Relieve de verdad** en lo que distingue al objeto. El resto, pintado.
 - **No tapa la mira** en primera persona: cabe en el cuarto de abajo a la derecha.
 - **Algo se mueve**, si tiene sentido: una pantalla, el agua, una aguja que duda. Es una cara con `live()`, y no cuesta nada: es una textura animada de las de siempre.
-- **Lo que brilla, poco.** `glow` va de 0 a 15. Una pantalla, 15; una piedra, entre 5 y 9.
+- **Lo que brilla, poco.** `glow` va de 0 a 15. Una pantalla, 15; una piedra, entre 5 y 9. **Ojo con los dieciséis primeros:** el taller no hacía caso al número y en el juego brillan todos a 15. Ya está arreglado, así que si se vuelve a preparar uno, brillará menos. Está [preguntado](../DECISIONES.md#5-sueltas).
 
 ## Lo que no se puede en 1.21.1
 

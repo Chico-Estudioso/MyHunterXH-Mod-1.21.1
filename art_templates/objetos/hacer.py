@@ -3,6 +3,7 @@
     python hacer.py todos                 prepara los modelos (o: python hacer.py hunter_phone nen_book) y los deja en build/objetos/held/
     python hacer.py ver todos             la hoja rápida, en build/objetos/ver.jpg: suelto por delante y por detrás, en tu mano, en la de otro y en un marco
     python hacer.py lamina                la lámina para enseñar, en build/objetos/lamina.jpg, y el vídeo de lo que se mueve, en vivos.webp
+    python hacer.py lamina nen_cuffs      lo mismo, pero solo de ese: es lo que se enseña al añadir uno. Salen lamina_<id>.jpg y lamina_<id>.webp
     python hacer.py poner                 después de Blockbench: engancha en el juego lo que ha exportado
     python hacer.py comprobar             que a cada uno no le falte nada
 """
@@ -70,20 +71,46 @@ def ver(*who):
     print(BUILD / "ver.jpg", sheet.size)
 
 
-def lamina():
-    """Los dieciséis, tal como los ha exportado Blockbench: su dibujo del inventario, suelto, en tu mano y en la de otro."""
-    font = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf" if sys.platform == "win32" else "DejaVuSans-Bold.ttf", 17)
+def font(size): return ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf" if sys.platform == "win32" else "DejaVuSans-Bold.ttf", size)
+
+
+def icon(k, size):
+    im = Image.open(ASSETS / "textures" / (flat(k)["textures"]["layer0"].split(":")[-1] + ".png")).convert("RGBA")
+    return im.crop((0, 0, im.width, im.width)).resize((size, size), Image.NEAREST)
+
+
+def uno(k, many=48):
+    """La lámina de un objeto solo: por delante, por detrás, de lado, en tu mano, en la de otro y en un marco. Y un vídeo dando la vuelta."""
+    (w, h), top = (500, 330), 62
+    sheet = Image.new("RGB", (3 * w + 24, top + 2 * (h + 6)), "#14151a")
+    sheet.paste(icon(k, 48), (10, 7), icon(k, 48))
+    ImageDraw.Draw(sheet).text((72, 10), names()[k], "#f4e6b0", font(30))
+    for i, im in enumerate(shoot([(k, v, t) for v, t in (("-32", 0.1), ("20", 0.4), ("148", 0.7), ("ojos", 0.3), ("otro", 0.3), ("marco", 0.3))], (w, h), True)):
+        sheet.paste(im, (6 + i % 3 * (w + 6), top + i // 3 * (h + 6)))
+    sheet.save(BUILD / f"lamina_{k}.jpg", quality=90)
+    w, h, films = 420, 300, []
+    shots = shoot([s for n in range(many) for s in ((k, str(round(-32 + 360 * n / many)), 2 * n / many % 1), (k, "ojos", 2 * n / many % 1))], (w, h), True)
+    for n in range(many):
+        films.append(Image.new("RGB", (2 * w + 6, h), "#14151a"))
+        films[-1].paste(shots[2 * n], (0, 0))
+        films[-1].paste(shots[2 * n + 1], (w + 6, 0))
+    films[0].save(BUILD / f"lamina_{k}.webp", save_all=True, append_images=films[1:], duration=90, loop=0, quality=84, method=4)
+    print(BUILD / f"lamina_{k}.jpg", BUILD / f"lamina_{k}.webp")
+
+
+def lamina(*who):
+    """Todos, tal como los ha exportado Blockbench: su dibujo del inventario, suelto, en tu mano y en la de otro. Con un id, solo ese."""
+    if who:
+        return [uno(k) for k in who]
     views, (w, h) = ["-32", "ojos", "otro"], (300, 200)
     shots = shoot([(k, v, 0.3) for k in NAMES for v in views], (w, h), True)
-    big, tall = 3 * w + 18, h + 34
-    sheet = Image.new("RGB", (2 * big + 12, 8 * tall + 8), "#14151a")
+    big, tall, rows = 3 * w + 18, h + 34, -(-len(NAMES) // 2)
+    sheet = Image.new("RGB", (2 * big + 12, rows * tall + 8), "#14151a")
     pen = ImageDraw.Draw(sheet)
     for i, (k, title) in enumerate(names().items()):
-        x, y = 12 + i // 8 * big, 8 + i % 8 * tall
-        icon = Image.open(ASSETS / "textures" / (flat(k)["textures"]["layer0"].split(":")[-1] + ".png")).convert("RGBA")
-        icon = icon.crop((0, 0, icon.width, icon.width)).resize((24, 24), Image.NEAREST)
-        sheet.paste(icon, (x, y), icon)
-        pen.text((x + 32, y), title, "#f4e6b0", font)
+        x, y = 12 + i // rows * big, 8 + i % rows * tall
+        sheet.paste(icon(k, 24), (x, y), icon(k, 24))
+        pen.text((x + 32, y), title, "#f4e6b0", font(17))
         for n in range(3):
             sheet.paste(shots[i * 3 + n], (x + n * (w + 3), y + 28))
     sheet.save(BUILD / "lamina.jpg", quality=88)

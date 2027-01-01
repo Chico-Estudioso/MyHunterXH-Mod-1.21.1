@@ -86,13 +86,13 @@ def redondo(o, name, r, thick, mat, at=(0, 0, 0), rot=None, around=None, **k):
     return o
 
 
-def aro(o, name, r, wide, thick, mat, at=(0, 0, 0), **k):
-    """Un aro de ocho tramos."""
+def aro(o, name, r, wide, thick, mat, at=(0, 0, 0), turn=0, **k):
+    """Un aro de ocho tramos. turn=22.5: girado medio tramo, para que dos aros no salgan calcados."""
     long = 0.828 * r + 0.1
     for n, (x, y) in enumerate(((0, 1), (1, 0), (0, -1), (-1, 0))):
         spot, size = (at[0] + x * (r - wide / 2), at[1] + y * (r - wide / 2), at[2]), (long, wide) if y else (wide, long)
-        o.box(f"{name}_{n}", spot, (*size, thick), mat, **k)
-        o.box(f"{name}_{n}b", spot, (*size, thick - 0.08), mat, rot=("z", 45), around=at, **k)
+        o.box(f"{name}_{n}", spot, (*size, thick), mat, rot=("z", turn) if turn else None, around=at, **k)
+        o.box(f"{name}_{n}b", spot, (*size, thick - 0.08), mat, rot=("z", -turn if turn else 45), around=at, **k)
     return o
 
 
