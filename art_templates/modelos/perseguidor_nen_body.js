@@ -1,4 +1,4 @@
-// El que te persigue: el pelo hecho de relámpagos, un ojo de cada color, descalzo y con falda de tiras de cuero. Ver docs/blockbench/GENTE.md.
+// Denkonito, el que te persigue: el pelo hecho de relámpagos, un ojo de cada color, descalzo y con falda de tiras de cuero. Ver docs/blockbench/GENTE.md.
 'use strict';
 const K = require('./sencillo')('perseguidor_nen_body', { detail: 2, tex: [128, 128], speed: 0.32, scale: 0.98, lean: 9, swing: 40, stride: 42, toe: 3.6, heel: 2.2,
     stance: { body: [0, 0, 0], head: [0, 0, 0], right_arm: [0, 0, 22], left_arm: [0, 0, -22], right_leg: [-3, 0, 6], left_leg: [3, 0, -6] } }), { m, pair, save } = K, D = require('./detalles')(K);

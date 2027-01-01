@@ -1,4 +1,4 @@
-// El tirador: la cinta azul y amarilla, unas gafas de tiro enormes y una capa granate. Ver docs/blockbench/GENTE.md.
+// Pirs Sitto, el tirador: la cinta azul y amarilla, unas gafas de tiro enormes y una capa granate. Ver docs/blockbench/GENTE.md.
 'use strict';
 const K = require('./sencillo')('tirador_nen_body', { tex: [128, 128], over: ['jacket', 'sleeves', 'pants'], speed: 0.25, scale: 1, lean: 5, swing: 22, stride: 36, toe: 4.3, heel: 2.9,
     stance: { body: [-4, 10, 0], head: [-2, -10, 0], right_arm: [10, 0, 10], left_arm: [-4, 0, -9], right_leg: [8, 0, 4], left_leg: [-8, 0, -4] } }), { m, pair, cloth, spike, save } = K, D = require('./detalles')(K);

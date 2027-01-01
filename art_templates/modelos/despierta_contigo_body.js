@@ -1,4 +1,4 @@
-// El que despierta contigo: medio pelo negro y medio morado, descalzo, con fajín y una estrella de cuatro puntas a la espalda. Ver docs/blockbench/GENTE.md.
+// Yango Sergon, el que despierta contigo: medio pelo negro y medio morado, descalzo, con fajín y una estrella de cuatro puntas a la espalda. Ver docs/blockbench/GENTE.md.
 'use strict';
 const K = require('./sencillo')('despierta_contigo_body', { detail: 2, tex: [128, 128], speed: 0.27, scale: 0.97, lean: 5, swing: 26, stride: 36, toe: 3.6, heel: 2.2,
     stance: { body: [0, 0, 0], head: [2, 0, 0], right_arm: [0, 0, 7], left_arm: [3, 0, -7], right_leg: [-2, 0, 2], left_leg: [3, 0, -2] } }), { m, pair, cloth, save } = K, D = require('./detalles')(K);

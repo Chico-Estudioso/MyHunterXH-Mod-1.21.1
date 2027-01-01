@@ -442,7 +442,7 @@ Trabajo `cliente (bestias)`. Se hacen solas: `python art_templates/hatsus/nube.p
 | Qué | Está bien si… | Estado |
 |---|---|---|
 | De frente y de espaldas | Enteros, apoyados en el suelo y cada uno de su tamaño. Ninguno con un cuadro morado | ⬜ |
-| Pegando y lanzando | Mateo pega con la izquierda, el del escudo lo planta en el suelo y Melody toca la flauta | ⬜ |
+| Pegando y lanzando | Mateo pega con la izquierda, Krust Goldon planta el escudo en el suelo y Melody toca la flauta | ⬜ |
 | Andando, a tres tics una de otra | El pie que está en el suelo no se ha movido. Luna Fall y el Primero se deslizan, sin pisar | ⬜ |
 | De noche | Brillan los ojos, la lava de Ínfernal y la luna de Luna Fall, y nada más | ⬜ |
 | Sus caras en una llamada y enteros en su recuadro | Se les ve la cara. No se corta la peluca de Rebeka Blue, los cuernos de Ardion ni las llamas de Ínfernal | ⬜ |

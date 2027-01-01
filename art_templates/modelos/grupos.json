@@ -71,18 +71,18 @@
     "sosta_body": "Sosta: melena rubia con su lazo, vestido verde con soles bordados, guantes negros y botas de andar",
     "infernal_body": "Ínfernal: piedra y lava, el pelo en llamas y los puños quemados"
   }},
-  "gente-skins": {"titulo": "Machi, Kalluto, Melody, Nobunaga y el tirador, con su skin retocada", "al_lado": 20, "cambios": {"kalluto_body": {"escala": 0.9, "centro": [0, 15.5, 0], "alto": 2.6}, "melody_body": {"escala": 0.9, "centro": [0, 14.5, 0], "alto": 2.6}, "nobunaga_body": {"alto": 3, "centro": [0, 18.5, 0]}}, "gente": {
+  "gente-skins": {"titulo": "Machi, Kalluto, Melody, Nobunaga y Pirs Sitto, con su skin retocada", "al_lado": 20, "cambios": {"kalluto_body": {"escala": 0.9, "centro": [0, 15.5, 0], "alto": 2.6}, "melody_body": {"escala": 0.9, "centro": [0, 14.5, 0], "alto": 2.6}, "nobunaga_body": {"alto": 3, "centro": [0, 18.5, 0]}}, "gente": {
     "machi_body": "Machi: la coleta alta con su lazo azul, el alfiletero en la muñeca y una aguja con su hilo de aura",
     "kalluto_body": "Kalluto: cuerpo de niño, kimono blanco y negro con motas rojas y el abanico abierto",
     "melody_body": "Melody: bajita, el cuello de hojas y la flauta entre las manos; para lanzar, toca",
     "nobunaga_body": "Nobunaga: el moño, el kimono morado, la katana en la mano y la vaina en la cadera",
-    "tirador_nen_body": "El tirador: gafas de tiro con una luna enorme, la cinta azul y amarilla y la capa granate"
+    "tirador_nen_body": "Pirs Sitto, el tirador: gafas de tiro con una luna enorme, la cinta azul y amarilla y la capa granate"
   }},
   "gente-enemigos": {"titulo": "Enemigos con Nen", "al_lado": 21, "cambios": {"perseguidor_nen_body": {"alto": 3, "centro": [0, 19.5, 0]}, "veterano_mafia_body": {"escala": 1.06}, "escudo_nen_body": {"escala": 1.08, "alto": 2.9, "centro": [0, 18, 0]}}, "gente": {
-    "despierta_contigo_body": "El que despierta contigo: el pelo mitad negro y mitad morado, el fajín, una estrella ninja a la espalda y descalzo",
-    "perseguidor_nen_body": "El que te persigue: el pelo hecho de relámpagos, un ojo de cada color y los pies llenos de polvo",
-    "veterano_mafia_body": "El veterano de la mafia: boina roja, cicatriz vieja en el pecho y un fénix tatuado en la espalda",
-    "escudo_nen_body": "El del escudo: casco, hombreras y capa; pega con el escudo y para lanzar lo planta en el suelo"
+    "despierta_contigo_body": "Yango Sergon, el que despierta contigo: el pelo mitad negro y mitad morado, el fajín, una estrella ninja a la espalda y descalzo",
+    "perseguidor_nen_body": "Denkonito, el que te persigue: el pelo hecho de relámpagos, un ojo de cada color y los pies llenos de polvo",
+    "veterano_mafia_body": "Sargento Escarlata, el veterano de la mafia: boina roja, cicatriz vieja en el pecho y un fénix tatuado en la espalda",
+    "escudo_nen_body": "Krust Goldon, el del escudo: casco, hombreras y capa; pega con el escudo y para lanzar lo planta en el suelo"
   }},
   "gente-maestros": {"titulo": "Quienes enseñan los Hatsus de las aldeas", "al_lado": 22, "cambios": {"carmesi_maestro_body": {"alto": 3.1, "centro": [0, 19.5, 0]}, "blue_maestro_body": {"alto": 3, "centro": [0, 19, 0]}}, "gente": {
     "blue_maestro_body": "Rebeka Blue (Blue): peluca altísima con perlas y flores, vestido de gala y vendas por debajo",

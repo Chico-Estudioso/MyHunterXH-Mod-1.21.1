@@ -1,4 +1,4 @@
-// El veterano de la mafia: boina roja, barba cana, la cicatriz del pecho y el fénix tatuado en la espalda. Ver docs/blockbench/GENTE.md.
+// Sargento Escarlata, el veterano de la mafia: boina roja, barba cana, la cicatriz del pecho y el fénix tatuado en la espalda. Ver docs/blockbench/GENTE.md.
 'use strict';
 const K = require('./sencillo')('veterano_mafia_body', { detail: 2, tex: [128, 128], build: { leg: 12, torso: [10, 12, 5], arm: [5, 12, 5] }, speed: 0.26, scale: 1.03, lean: 3, swing: 20, stride: 34, toe: 4.3, heel: 2.9,
     stance: { body: [2, 0, 0], head: [-3, 0, 0], right_arm: [-3, 0, 10], left_arm: [-3, 0, -10], right_leg: [0, 0, 4], left_leg: [0, 0, -4] } }), { m, pair, save } = K, D = require('./detalles')(K);

@@ -32,7 +32,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 **Todavía no salen en el juego.** Son veintinueve, de los dibujos y las skins del autor:
 
 - **Once instructores:** Machi, Kalluto, Melody, Nobunaga, Kuin Lila, Porporoncho Sharp, Quilate, Virsical, Ronoban, Sosta e Ínfernal. Falta Komonrra.
-- **Los cinco enemigos con Nen:** el que despierta contigo, el veterano de la mafia, el del escudo, el que te persigue y el tirador.
+- **Los cinco enemigos con Nen, ya con su nombre:** Yango Sergon (el que despierta contigo), Sargento Escarlata (el veterano de la mafia), Krust Goldon (el del escudo), Denkonito (el que te persigue) y Pirs Sitto (el tirador).
 - **Quienes enseñan los Hatsus de las aldeas:** Rebeka Blue, Lepre BrisaDurmiente, Ardion y Milo Lucifer.
 - **La gente de la trama:** Vispen, Mateo, Estrada, Luna Fall, Lance, Lázaro, Pablo y Ruxiona.
 - **El Primero:** una capucha vacía con dos ojos encendidos y otro de oro en el pecho. Flota.

@@ -51,7 +51,7 @@ Llevan **la skin que dibujó el autor, retocada sin cambiar cómo son**, y una c
 Veintinueve, de los dibujos y las skins que mandó el autor el 2027-01-01. **Hechos y sin enganchar.** Cada uno trae su modelo, sus animaciones, su textura, la de lo que brilla y **su skin normal de 64 × 64 con brazos de cuatro píxeles**, para quien juega con `visuals_3d` apagado.
 
 - **De una foto:** modelo y textura desde cero, a 32 píxeles por bloque.
-- **Con la skin del autor** (Machi, Kalluto, Melody, Nobunaga y el tirador): la suya, retocada lo justo, a 16. La original está en `pieles/originales/`.
+- **Con la skin del autor** (Machi, Kalluto, Melody, Nobunaga y Pirs Sitto): la suya, retocada lo justo, a 16. La original está en `pieles/originales/`.
 
 ### Instructores
 
@@ -67,7 +67,7 @@ Veintinueve, de los dibujos y las skins que mandó el autor el 2027-01-01. **Hec
 | **Sosta** | Melena rubia con lazo, vestido verde con soles bordados y botas de andar | Fino | 0,95 | `sosta` |
 | **Ínfernal** | Piedra y lava, el pelo en llamas y los puños quemados | Ancho | 1,05 | `infernal` |
 
-![Machi, Kalluto, Melody, Nobunaga y el tirador desde los cuatro lados y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-gente-skins.png)
+![Machi, Kalluto, Melody, Nobunaga y Pirs Sitto desde los cuatro lados y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-gente-skins.png)
 
 | Quién | Cómo se le reconoce | Cuerpo | Tamaño | Archivo |
 |---|---|---|---|---|
@@ -75,20 +75,20 @@ Veintinueve, de los dibujos y las skins que mandó el autor el 2027-01-01. **Hec
 | **Kalluto** | El kimono blanco y negro con motas rojas y el abanico abierto | Niño | 0,92 | `kalluto` |
 | **Melody** | Bajita, con la flauta entre las manos. Para lanzar, toca | Bajo | 0,9 | `melody` |
 | **Nobunaga** | El moño, el kimono morado, la katana en la mano y la vaina en la cadera | Normal | 1 | `nobunaga` |
-| **El tirador** | Gafas de tiro con una lente enorme, la cinta azul y amarilla y la capa granate | Normal | 1 | `tirador_nen` |
+| **Pirs Sitto (el tirador)** | Gafas de tiro con una lente enorme, la cinta azul y amarilla y la capa granate | Normal | 1 | `tirador_nen` |
 
 **Falta Komonrra:** su imagen no llegó.
 
 ### Enemigos con Nen
 
-![Los cuatro enemigos desde los cuatro lados, junto a un jugador, y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-gente-enemigos.png)
+![Yango Sergon, Denkonito, Sargento Escarlata y Krust Goldon desde los cuatro lados, junto a un jugador, y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-gente-enemigos.png)
 
 | Quién | Cómo se le reconoce | Cuerpo | Tamaño | Archivo |
 |---|---|---|---|---|
-| **El que despierta contigo** | El pelo mitad negro y mitad morado, una máscara de zorro azul y descalzo | Normal | 0,97 | `despierta_contigo` |
-| **El que te persigue** | El pelo hecho de relámpagos, un ojo de cada color y los pies llenos de polvo | Normal | 0,98 | `perseguidor_nen` |
-| **El veterano de la mafia** | Boina roja, cicatriz en el pecho y un fénix tatuado en la espalda | Ancho | 1,03 | `veterano_mafia` |
-| **El del escudo** | Casco, hombreras y capa. Pega con el escudo, y para lanzar lo planta en el suelo | Ancho | 1,06 | `escudo_nen` |
+| **Yango Sergon (el que despierta contigo)** | El pelo mitad negro y mitad morado, una máscara de zorro azul y descalzo | Normal | 0,97 | `despierta_contigo` |
+| **Denkonito (el que te persigue)** | El pelo hecho de relámpagos, un ojo de cada color y los pies llenos de polvo | Normal | 0,98 | `perseguidor_nen` |
+| **Sargento Escarlata (el veterano de la mafia)** | Boina roja, cicatriz en el pecho y un fénix tatuado en la espalda | Ancho | 1,03 | `veterano_mafia` |
+| **Krust Goldon (el del escudo)** | Casco, hombreras y capa. Pega con el escudo, y para lanzar lo planta en el suelo | Ancho | 1,06 | `escudo_nen` |
 
 ### Quienes enseñan los Hatsus de las aldeas
 
@@ -127,15 +127,15 @@ Manda la imagen. Lo que el autor tiene que saber:
 | Quién | Qué pasa |
 |---|---|
 | Porporoncho Sharp | Su imagen es una túnica verde y negra con capucha, y así se describe a **Komonrra**. Si estaban cambiadas, es solo cambiar el nombre del archivo |
-| El veterano de la mafia | La lista dice «con traje». En la imagen va sin camisa, con boina |
-| El del escudo | La lista dice «aura verde». En la imagen es un guerrero antiguo, con una mano de colores pintada en el escudo |
-| El que te persigue | La lista dice «botas». En la imagen va descalzo: el polvo está en los pies |
+| Sargento Escarlata | La lista dice «con traje». En la imagen va sin camisa, con boina |
+| Krust Goldon | La lista dice «aura verde». En la imagen es un guerrero antiguo, con una mano de colores pintada en el escudo |
+| Denkonito | La lista dice «botas». En la imagen va descalzo: el polvo está en los pies |
 | Kalluto | La lista dice «kimono oscuro». El de su skin es blanco y negro |
 | Ronoban | En la imagen no lleva escoba |
 | Milo Lucifer | Lleva el libro de los Yevia, pero en la imagen no hay ningún libro |
 | Vispen | En la trama lleva gabardina burdeos, trenza gris y una moneda. En la imagen, no |
 
-**Inventado**, porque en las imágenes no se ve: casi todos los lados y espaldas. Y son dibujos propios, para no usar los de otros: la máscara de zorro del que despierta contigo, la marca de la frente de Milo, las alas con llave de Ruxiona y el robot de la sudadera de Pablo.
+**Inventado**, porque en las imágenes no se ve: casi todos los lados y espaldas. Y son dibujos propios, para no usar los de otros: la máscara de zorro de Yango Sergon, la marca de la frente de Milo, las alas con llave de Ruxiona y el robot de la sudadera de Pablo.
 
 ## Para engancharlos
 

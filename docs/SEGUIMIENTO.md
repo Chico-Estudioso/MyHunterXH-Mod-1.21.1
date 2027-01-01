@@ -1190,7 +1190,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T565 | La orca, con su cuerpo | #365 | 🔀 | Cuando se enganche: nadando, a toda velocidad, saltando fuera del agua y en tierra, y con alguien encima. ¿Da gusto el salto? |
 | T566 | El murciélago, con su cuerpo | #365 | 🔀 | Cuando se enganche: colgado, volando, en el suelo y lanzando el eco. ¿Se le ve la cara de noche? ¿Estorba volando por una cueva? |
 | T601 | Los instructores nuevos, con su cuerpo | #368 | 🔀 | Cuando se enganchen: habla con cada uno y da una lección. ¿Se les reconoce de lejos? ¿Se parecen Machi y Quilate? |
-| T602 | Los cinco enemigos nuevos, con su cuerpo | #368 | 🔀 | Cuando se enganchen: pelea con cada uno. ¿Se sabe cuál es antes de que pegue? |
+| T602 | Yango Sergon, Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto, con su cuerpo | #368 | 🔀 | Cuando se enganchen: pelea con cada uno. ¿Se sabe cuál es antes de que pegue? |
 | T603 | Los maestros de las aldeas y la gente de la trama, con su cuerpo | #368 | 🔀 | Cuando se enganchen: pasa por sus escenas. ¿Encajan con cómo hablan? ¿Flota bien Luna Fall? |
 | T604 | El Primero, con su cuerpo | #368 | 🔀 | Cuando se enganche: el Palacio entero. ¿Impone sentado? ¿Da respeto cuando se levanta? |
 
@@ -1202,6 +1202,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 
 - **Hecho:** once de los doce instructores nuevos, los cinco enemigos con Nen, quienes enseñan los Hatsus de las aldeas, seis de Cruelo, Pablo, Ruxiona y el Primero. Cada uno con su modelo, sus animaciones, su textura y su skin normal. [Siete láminas](blockbench/GENTE.md#la-gente-de-las-aldeas-de-la-trama-y-los-instructores), que son dibujos de Blockbench.
 - **Pedido por el autor:** hacerlos todos del tirón y sin tocar código Java. A Ronoban no se le veía la cara: lleva ahora el pelo corto.
+- **Con su nombre,** el que el autor puso entre paréntesis en cada imagen: los enemigos son **Yango Sergon** (el que despierta contigo), **Sargento Escarlata** (el veterano de la mafia), **Krust Goldon** (el del escudo), **Denkonito** (el que te persigue) y **Pirs Sitto** (el tirador). Los maestros, **Rebeka Blue**, **Lepre BrisaDurmiente** (Grin), **Ardion** (Corazón Carmesí) y **Milo Lucifer** (Yevia). Los archivos se siguen llamando como antes.
 - **Para quien los enganche:** [los pasos y las veintinueve líneas de `NpcBody`](blockbench/GENTE.md#los-veintinueve-nuevos). Seis caras de la trama, de jóvenes o de ahora, siguen con la skin de antes.
 - **Falta Komonrra:** su imagen no llegó. Y [ocho que no cuadran con la lista](blockbench/GENTE.md#lo-que-no-cuadraba): se ha hecho lo que dice la imagen.
 - **Para reutilizar:** piezas nuevas en `detalles.js`, sus dibujos en `pieles/ropa.py` y `pieles/kimono.py`, la skin normal calcada del modelo (`calcar.py`), quien pega con la izquierda y quien flota (`sencillo.js`), las líneas de enganche (`enganchar.js`) y el resumen de fallos (`corta.py`).

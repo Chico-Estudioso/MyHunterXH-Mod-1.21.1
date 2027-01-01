@@ -1,4 +1,4 @@
-// El del escudo: yelmo con penacho, hombrera de láminas y un escudo casi tan alto como él, con una mano pintada de todos los colores. Ver docs/blockbench/GENTE.md.
+// Krust Goldon, el del escudo: yelmo con penacho, hombrera de láminas y un escudo casi tan alto como él, con una mano pintada de todos los colores. Ver docs/blockbench/GENTE.md.
 'use strict';
 const ARMS = { right_arm: [50, 0, 3], left_arm: [50, 0, -3] };
 const K = require('./sencillo')('escudo_nen_body', { detail: 2, tex: [128, 128], build: { leg: 12, torso: [10, 12, 5], arm: [5, 12, 5] }, speed: 0.23, scale: 1.06, lean: 2, swing: 0, stride: 30, toe: 3.6, heel: 3,
