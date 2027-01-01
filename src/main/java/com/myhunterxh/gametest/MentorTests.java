@@ -107,6 +107,14 @@ public final class MentorTests {
 
     private static void leave(ServerPlayer p) { p.server.getPlayerList().remove(p); }
 
+    /** De quién sabe en un rango: a quien conoce y de quien le han hablado. */
+    private static List<Teacher> knownOf(INenCapability cap, MentorRank rank) {
+        return java.util.Arrays.stream(Teacher.values()).filter(t -> t.rank() == rank && (Bonds.knows(cap, t) || cap.meet().hasHeard(t))).toList();
+    }
+
+    /** Va a ver a todos de los que le han hablado. */
+    private static void visit(ServerPlayer p, INenCapability cap) { for (Teacher t : List.copyOf(cap.meet().heard())) Bonds.meet(p, cap, t); }
+
     // ── Reglas ────────────────────────────────────────────────────────────────
 
     /** Cada uno enseña cuando toca, y nadie que esté en la isla lo hace antes de perder. */
@@ -141,7 +149,7 @@ public final class MentorTests {
         helper.succeed();
     }
 
-    /** Gon presenta a uno de tu tipo, luego a otro; Netero abre los rangos de uno en uno y nunca a un jefe de la isla. */
+    /** Gon habla de uno de tu tipo y manda a verle, luego habla de otro; Netero abre los rangos de uno en uno y nunca a un jefe de la isla. */
     @GameTest(template = FLOOR)
     public static void everyTypeGetsTeachers(GameTestHelper helper) {
         for (NenType type : NenType.values()) {
@@ -149,14 +157,16 @@ public final class MentorTests {
             ServerPlayer p = player(helper, type, 1);
             INenCapability cap = NenCapabilityProvider.get(p);
             GonStory.call(p);
-            List<Teacher> first = Bonds.known(cap, MentorRank.PRINCIPIANTE).toList();
-            if (first.size() != 1 || first.get(0).type() != type) helper.fail("A quien es " + type + " Gon le presenta a " + first);
+            List<Teacher> first = knownOf(cap, MentorRank.PRINCIPIANTE);
+            if (first.size() != 1 || first.get(0).type() != type) helper.fail("A quien es " + type + " Gon le habla de " + first);
+            if (!cap.meet().is(first.get(0))) helper.fail("A quien es " + type + " Gon no le manda a ver a " + first + ", sino a " + cap.meet().current());
             GonStory.call(p);
-            if (Bonds.known(cap, MentorRank.PRINCIPIANTE).count() != 1) helper.fail("Gon reparte números cada vez que se le llama");
+            if (knownOf(cap, MentorRank.PRINCIPIANTE).size() != 1) helper.fail("Gon habla de alguien cada vez que se le llama");
+            Bonds.meet(p, cap, first.get(0));
             cap.learnHatsu(first.get(0).umbrella().rootTechniqueId());
             cap.addMissionsCompleted(1);
             GonStory.call(p);
-            if (Bonds.known(cap, MentorRank.PRINCIPIANTE).count() != 2) helper.fail("Gon no presenta a nadie más a quien es " + type);
+            if (knownOf(cap, MentorRank.PRINCIPIANTE).size() != 2) helper.fail("Gon no habla de nadie más a quien es " + type);
             if (PhoneContacts.unlocked(cap, Contact.NETERO)) helper.fail("Netero llega antes de tiempo");
             cap.setHunterXP(NenProgression.xpForLevel(GonStory.neteroReadyLevel()));
             NenProgression.recalculate(cap);
@@ -167,11 +177,12 @@ public final class MentorTests {
             cap.setStoryStage(UnderworldStory.START_STAGE);
             for (MentorRank rank : new MentorRank[] {MentorRank.AVANZADO, MentorRank.MAESTRO}) {
                 NeteroStory.call(p);
-                if (Bonds.known(cap, rank).findAny().isPresent()) helper.fail("Netero abre " + rank + " sin que nadie responda por quien es " + type);
+                if (!knownOf(cap, rank).isEmpty()) helper.fail("Netero abre " + rank + " sin que nadie responda por quien es " + type);
+                visit(p, cap);
                 Teacher close = Bonds.known(cap, MentorRank.values()[rank.ordinal() - 1]).findFirst().orElseThrow();
                 cap.addMentorLoyalty(close.id, Bonds.Level.DISCIPULO.need());
                 NeteroStory.call(p);
-                List<Teacher> now = Bonds.known(cap, rank).toList();
+                List<Teacher> now = knownOf(cap, rank);
                 if (now.size() != 1 || now.get(0).gate == Teacher.Gate.BOSS) helper.fail("Netero presenta en " + rank + " a " + now + " a quien es " + type);
                 if (type.hexDistance(now.get(0).type()) > Bonds.reach(type) + 1) helper.fail(now + " no le sirve de nada a quien es " + type);
             }
@@ -197,17 +208,18 @@ public final class MentorTests {
                 if (close == null) helper.fail("A quien es " + type + " le faltan " + Bonds.strangers(cap).toList() + " y no tiene con quién ganárselos");
                 cap.addMentorLoyalty(close.id, Bonds.Level.DISCIPULO.need());
                 NeteroStory.call(p);
-                if (Bonds.strangers(cap).count() != before - 1) helper.fail("Con la confianza de " + close + ", Netero no presenta a nadie a quien es " + type + ": faltan " + Bonds.strangers(cap).toList());
+                if (Bonds.strangers(cap).count() != before - 1) helper.fail("Con la confianza de " + close + ", Netero no habla de nadie a quien es " + type + ": faltan " + Bonds.strangers(cap).toList());
+                visit(p, cap);
             }
             leave(p);
         }
-        // Y quien no tiene vecinos en su rango presenta a quien haya.
+        // Y quien no tiene vecinos en su rango habla de quien haya.
         ServerPlayer p = player(helper, NenType.TRANSMUTER, 30);
         INenCapability cap = NenCapabilityProvider.get(p);
         cap.setHunterRank(HunterRank.STAR_3);
         Bonds.meet(p, cap, Teacher.SILVA);
         Bonds.add(p, cap, Teacher.SILVA, Bonds.Level.ALUMNO.need());
-        if (Bonds.known(cap, MentorRank.MAESTRO).count() != 3) helper.fail("Silva presenta a " + Bonds.known(cap, MentorRank.MAESTRO).toList());
+        if (knownOf(cap, MentorRank.MAESTRO).size() != 3) helper.fail("Silva habla de " + cap.meet().heard());
         NenCapability loaded = new NenCapability();
         cap.bonds().vouch(Teacher.SILVA);
         loaded.deserializeNBT(helper.getLevel().registryAccess(), ((NenCapability) cap).serializeNBT(helper.getLevel().registryAccess()));
@@ -242,7 +254,7 @@ public final class MentorTests {
         NextTechnique before = NextTechnique.of(cap);
         Births.teach(p);
         if (Loadout.slot(cap, Births.villageOf(cap.race().race()).id()) != 0) helper.fail("No se pone en la barra: " + cap.getEquippedHatsus());
-        if (!FirstStep.ready(cap).isEmpty() || FirstStep.Stage.of(cap) != FirstStep.Stage.NOBODY) helper.fail("Cuenta como su primer Hatsu: " + FirstStep.Stage.of(cap));
+        if (!FirstStep.ready(cap).isEmpty() || FirstStep.Stage.of(cap) != FirstStep.Stage.CALL) helper.fail("Cuenta como su primer Hatsu: " + FirstStep.Stage.of(cap));
         if (!Objects.equals(before, NextTechnique.of(cap))) helper.fail("Tocaba " + before + " y ahora " + NextTechnique.of(cap));
         for (NenType type : NenType.hexagon()) { // los de otras razas suenan a algún tipo: tampoco se ofrecen
             cap.setNenType(type);
@@ -311,12 +323,15 @@ public final class MentorTests {
     private static void follow(GameTestHelper helper, ServerPlayer p, INenCapability cap) {
         for (int i = 0; i < 300; i++) {
             NextTechnique now = NextTechnique.of(cap);
-            MissionLog.Entry told = MissionLog.of(cap, MissionLog.Live.NONE).stream().filter(e -> e.kind() == MissionLog.Kind.TECHNIQUE).findFirst().orElse(null);
+            // De quien le han hablado va en su propia misión; lo demás, en «Tu próxima técnica».
+            MissionLog.Kind where = now != null && now.stage() == NextTechnique.Stage.MEET ? MissionLog.Kind.MEET : MissionLog.Kind.TECHNIQUE;
+            MissionLog.Entry told = MissionLog.of(cap, MissionLog.Live.NONE).stream().filter(e -> e.kind() == where && (where != MissionLog.Kind.MEET || e.who().equals(now.teacher().id))).findFirst().orElse(null);
             if ((now == null) != (told == null)) helper.fail("La lista dice " + told + " y toca " + now);
             if (now == null) return;
             if (told.have() > told.need()) helper.fail("Va por " + told.amount() + " en " + now);
             switch (now.stage()) {
                 case CALL -> NeteroStory.call(p);
+                case MEET -> Bonds.meet(p, cap, now.teacher());
                 case BOND -> Bonds.add(p, cap, now.teacher(), Bonds.Level.DISCIPULO.need() - Bonds.points(cap, now.teacher()));
                 case OPEN -> {
                     cap.addCompletedTrust(now.teacher().id);
@@ -432,7 +447,7 @@ public final class MentorTests {
         int gained = cap.getHunterXP() - xp, level = NenProgression.xpForLevel(11) - NenProgression.xpForLevel(10);
         if (gained <= 0 || gained > level / 4) helper.fail("Tres lecciones de oro dan " + gained + " de los " + level + " que pide el nivel");
         if (!Bonds.passed(cap, Teacher.KILLUA)) helper.fail("Una lección no basta para la prueba de Killua");
-        if (Bonds.known(cap, MentorRank.PRINCIPIANTE).count() < 4) helper.fail("Con más trato no presenta a nadie");
+        if (knownOf(cap, MentorRank.PRINCIPIANTE).size() < 4) helper.fail("Con más trato no habla de nadie");
 
         var registries = helper.getLevel().registryAccess();
         NenCapability loaded = new NenCapability();
@@ -832,13 +847,12 @@ public final class MentorTests {
         steps.add(once(() -> y.check(y.cap.getHunterLevel() == 1 && y.cap.getHunterRank() == HunterRank.HUNTER, "Se aprueba con nivel " + y.cap.getHunterLevel() + " y " + y.cap.getHunterRank())));
         for (Teacher t : Teacher.values()) {
             if (t.rank() != MentorRank.PRINCIPIANTE) continue;
-            steps.add(once(() -> y.cap.setNenType(t.type())));
+            steps.add(once(() -> {
+                y.cap.setNenType(t.type());
+                Bonds.meet(y.p, y.cap, t); // como quien ya tenía su número de antes: le vale una lección
+            }));
             novice(y, steps, t);
             steps.add(once(() -> {
-                if (t.trial == Teacher.Trial.PAY) {
-                    y.cap.addJenny(Bonds.price());
-                    y.act(Action.PAY);
-                }
                 y.check(Bonds.passed(y.cap, t), "La prueba de " + t + " no se pasa recién salido del Examen");
                 y.act(Action.OPEN);
                 String first = t.umbrella().rootTechniqueId();
