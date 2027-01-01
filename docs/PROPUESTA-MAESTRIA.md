@@ -41,7 +41,7 @@ Lo que se ve:
 
 ## 2. Lo que propongo
 
-### Tres reglas para que se pueda pelear
+### Dos reglas para que se pueda pelear
 
 Solo entre personas:
 
@@ -49,7 +49,7 @@ Solo entre personas:
 |---|---|---|
 | **La Resistencia cuenta un tercio** (ME5) | En Ten entra del 76 % al 15 % del golpe | Del 55 % al 35 %. Con Resistencia 50, igual que hoy |
 | **Cargar un Hatsu suma la mitad** (la Bola, ya decidido) | A tope, ×3 | A tope, ×2 |
-| **Ningún golpe quita más de media vida** | Una Bola quita 53 a quien tiene 31, en Ken | Quita 15,5 |
+| ~~Ningún golpe quita más de media vida~~ | Una Bola quita 53 a quien tiene 31, en Ken | **Se queda como hoy** (ME6, 2026-12-31): alguien muy superior te puede tumbar de un golpe |
 
 ### Abrir y parar guardias
 
@@ -225,7 +225,7 @@ Cada trozo se puede mergear solo y deja el juego entero.
 
 | | Qué | Dónde |
 |---|---|---|
-| **1** | **Entre personas:** la Resistencia a un tercio, la carga a la mitad y el tope. Y el Ko enciende el aura y te saca del Ken y del Zetsu (hoy se carga con el aura apagada) | `HunterAttributes`, `Stances.defense`, `CombatNenEvents`, `HatsuTechnique`, `KoHandler`, `NenConfig` |
+| **1** | **Entre personas:** la Resistencia a un tercio, la carga a la mitad, sin tope de media vida. Y el Ko enciende el aura y te saca del Ken y del Zetsu (hoy se carga con el aura apagada) | `HunterAttributes`, `Stances.defense`, `CombatNenEvents`, `HatsuTechnique`, `KoHandler`, `NenConfig` |
 | **2** | **Las guardias:** parada, Ko que parte, cuerpo sin aura y quedar abierto, con su aviso | Nuevo `nen/guard/Guard`, que dice quién, cuándo y contra quién. `CombatNenEvents`, `Stances`, `KoHandler`, `AuraLook`, `client/aura`, `ModSounds`. Pruebas en `GuardTests` y `ConnectedCheck` |
 | **3** | **El In contra personas:** la punzada y quedar descubierto | `nen/in/Prick`, `Unseen`, `InHandler` |
 | **4** | **Los rivales y la lección** | `NenCombatGoal`, `WorldNpcEntity`, `NenMentor`, `HeavensArena`, `StanceLesson`. Líneas `GUARDIA` |
@@ -236,10 +236,12 @@ La maestría no puede ir en la lista de usos de los Hatsus: de ahí sale cuál v
 
 ## 7. Lo que necesito que decidas
 
+**El 2026-12-31 el autor contestó la ME6 a la ME9.** Los combates del punto 5 y los cuadros con tope están hechos con el de media vida: hay que repetirlos sin él antes de construir. Queda la ME10.
+
 | | Pregunta | Por defecto |
 |---|---|---|
-| **ME6** | Entre personas, ¿ningún golpe quita más de media vida? Sin ese tope, el de 30 que acierta 7 de 10 contra un 100 que se cubre baja de unos 55 a unos 20 de cada 100 | Sí |
-| **ME7** | Con el Ko cargado, ¿el cuerpo se queda sin defensa, como en la serie? | Sí, contra personas y contra los rivales del punto 3. Contra los demás, como hoy |
-| **ME8** | ¿La parada sirve también contra enemigos corrientes? Los hace algo más fáciles para quien para | Sí. Contra jefes, Examen, capítulos y expedientes, no |
-| **ME9** | ¿Son esos los rivales que cambian de postura, o quieres quitar o poner alguno? | Esos, y ningún jefe |
+| ✅ **ME6** | Entre personas, ¿ningún golpe quita más de media vida? | **No** (2026-12-31): se puede liquidar a alguien de un golpe, y quien juega en un servidor aprende a llevarlo. El de 30 que acierta 7 de 10 contra un 100 que se cubre gana unos 20 de cada 100, y no unos 55 |
+| ✅ **ME7** | Con el Ko cargado, ¿el cuerpo se queda sin defensa, como en la serie? | Sí, contra personas y contra los rivales del punto 3. Contra los demás, como hoy |
+| ✅ **ME8** | ¿La parada sirve también contra enemigos corrientes? Los hace algo más fáciles para quien para | Sí. Contra jefes, Examen, capítulos y expedientes, no |
+| ✅ **ME9** | ¿Son esos los rivales que cambian de postura, o quieres quitar o poner alguno? | Esos, y ningún jefe |
 | **ME10** | ¿Te parece bien que dominar una técnica pida unas 7 u 8 horas de pelea buscando solo esa? | Sí, y se ajusta cuando lo juegues |

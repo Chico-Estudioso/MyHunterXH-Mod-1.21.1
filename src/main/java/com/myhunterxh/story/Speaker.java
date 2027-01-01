@@ -58,6 +58,15 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         person("Bruna", Cast.BRUNA.actor(), false);
         person("Teo", Cast.TEO.actor(), false);
         person("Tinta", Cast.TINTA.actor(), false);
+        person("Abel", Cast.ABEL.actor(), true);
+        person("Ruth", Cast.RUTH.actor(), false);
+        person("Kasimir", Cast.KASIMIR.actor(), false);
+        person("Odile", Cast.ODILE.actor(), false);
+        person("Nadir", Cast.NADIR.actor(), true);
+        for (String lia : new String[] {"Lía", "Lia"}) person(lia, Cast.LIA.actor(), false);
+        for (String he : new String[] {"El 201", "The 201"}) person(he, Cast.NADIR.actor(), false);
+        for (String alive : new String[] {"Superviviente", "Survivor"}) person(alive, Cast.TESTIGO.actor(), false);
+        for (String thug : new String[] {"Matón", "Thug"}) person(thug, Cast.MATON.actor(), false);
         for (String voice : new String[] {"Voz", "Voz de la isla", "La grieta", "Rhoe", "Beyra"}) KNOWN.put(voice, new Known("", Kind.VOICE, false));
         for (String note : new String[] {"Cuaderno de Dorn", "Dorn's notebook", "Hoja de Beyra", "Beyra's page", "Recibo", "Receipt", "El papel", "The paper"}) KNOWN.put(note, new Known("", Kind.NOTE, false));
         for (String next : new String[] {"Objetivo", "Goal", "Objective"}) KNOWN.put(next, new Known("", Kind.NEXT, false));

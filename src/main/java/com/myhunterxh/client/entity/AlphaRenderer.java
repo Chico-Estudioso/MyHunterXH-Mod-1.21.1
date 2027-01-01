@@ -12,6 +12,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.TamableAnimal;
 
 /** Una alfa, mientras no tenga modelo propio: un animal de Minecraft agrandado y teñido, que se mueve como ella. */
 public class AlphaRenderer extends EntityRenderer<AlphaEntity> {
@@ -57,6 +58,7 @@ public class AlphaRenderer extends EntityRenderer<AlphaEntity> {
         puppet.tickCount = alpha.tickCount;
         puppet.hurtTime = alpha.hurtTime;
         puppet.deathTime = alpha.deathTime;
+        if (puppet instanceof TamableAnimal pet) pet.setInSittingPose(alpha.isResting());
         // El paso es de su tamaño: más grande, menos zancadas. Tres avances la dejan justo en el sitio y a la velocidad que toca.
         float to = alpha.walkAnimation.position(partial) / alpha.kind().scale * 1.6F, speed = alpha.walkAnimation.speed(partial);
         puppet.walkAnimation.update(to + speed * (1 - partial) - 2 * speed - puppet.walkAnimation.position(1), 1);

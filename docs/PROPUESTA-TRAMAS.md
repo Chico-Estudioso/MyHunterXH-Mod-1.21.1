@@ -23,7 +23,9 @@ Pedidas por el autor el 2026-12-31 y **confirmadas todas (🟦) ese mismo día**
 
 ---
 
-## Cazador: la fase que quitaron 🟦
+## Cazador: la fase que quitaron 🔀
+
+**Ya se juega entera, con sus expedientes.** El guion, frase por frase, y cómo está hecha: **[`GUION-LA-FASE-QUE-QUITARON.md`](GUION-LA-FASE-QUE-QUITARON.md)**.
 
 **Las bestias siguen, y se suman los malos.** Es la profesión de la serie, así que es la que más tiene de las dos cosas.
 
@@ -44,7 +46,7 @@ Reglas para empezar, todas con lo que el mod ya sabe hacer:
 | **La del farol** | A oscuras nadie la ve. Con luz, es una persona normal | Llenar el sitio de antorchas antes de que llegue |
 | **El de las siete puertas** | Aparece donde haya dejado su marca | Buscar las marcas con el Gyo y romperlas |
 | **Los tres hermanos** | Lo que le haces a uno lo sufre el que esté más lejos | Juntarlos |
-| **La que no se mueve** | Dentro de su círculo nadie puede con ella | Sacarla de ahí |
+| **La que no se mueve** | Dentro de su círculo casi no le duele | Sacarla de ahí |
 | **El que cobra** | Cada golpe que falla se lo guarda para el siguiente | Dejarle acertar uno pequeño |
 
 ### La trama
@@ -153,6 +155,8 @@ Leorio pasa por aquí: es quien te manda a tu primera consulta.
 
 ## Buscador: la voz 🟦
 
+El guion entero, escena por escena, en [`GUION-LA-VOZ.md`](GUION-LA-VOZ.md). Todavía no se juega.
+
 ### Cómo se juega: la llamada
 
 Suena el Teléfono. Alguien se ha perdido y te cuenta lo que ve: cómo es el suelo, qué hay cerca, por dónde le da el sol, qué se oye. **Tienes tres preguntas y ninguna brújula.** Lo que describe es un sitio de verdad de tu mundo, así que hay que fijarse. Cuanto más cerca, mejor se le oye.
@@ -175,8 +179,8 @@ Suena el Teléfono. Alguien se ha perdido y te cuenta lo que ve: cómo es el sue
 
 ## En qué orden 🟦
 
-1. **La trama de Cazarrecompensas**, que ya tiene hecho todo lo que se juega.
-2. **Cazador**, con sus expedientes. Es la que más pides y la que más aprovecha lo que hay: la caza, los campamentos y los combates.
+1. **La trama de Cazarrecompensas**. ✅ Hecha, sin probar en juego.
+2. **Cazador**, con sus expedientes. ✅ Hecha, sin probar en juego.
 3. **Buscador** y **Forajido**, que usan el mundo y los sitios con guardia que ya existen.
 4. **Cazador de Tesoros** y **Médico**: las tumbas y las consultas hay que hacerlas desde cero.
 

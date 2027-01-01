@@ -22,6 +22,7 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.RivalSheets;
 import com.myhunterxh.nen.technique.Stances;
+import com.myhunterxh.phone.Compass;
 import com.myhunterxh.plot.Plot;
 import com.myhunterxh.plot.cartel.CartelEnBlanco;
 import com.myhunterxh.prestige.Pouch;
@@ -235,6 +236,7 @@ public final class BountyTests {
             Pursuits.talk(h.p, h.wanted());
             h.until("cuffed/cuffed");
             check(helper, h.cuffs() == 0, "Las esposas no se gastan");
+            check(helper, Compass.goal(h.p) == null, "Con él esposado, la brújula sigue señalando el fuego");
             check(helper, StoryChoices.openTicket(h.p) != 0, "No pregunta qué hacer");
             int pay = Bounties.worth(h.cap(), 1).jenny();
             StoryChoices.answer(h.p, StoryChoices.openTicket(h.p), 0);
