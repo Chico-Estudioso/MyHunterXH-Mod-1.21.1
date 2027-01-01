@@ -88,7 +88,7 @@ public class DossierScreen extends PickScreen {
 
         int tx = x + FIGURE_W + 8, tw = w - FIGURE_W - 8;
         NenUI.fitText(g, this.font, Dossiers.name(cap, who), tx, y, tw, GOLD);
-        g.drawString(this.font, Component.translatable("nen.type." + who.type.name().toLowerCase(java.util.Locale.ROOT)), tx, y + 11, 0xFF000000 | who.type.getColor(), false);
+        g.drawString(this.font, Component.translatable(who.type.getTranslationKey()), tx, y + 11, 0xFF000000 | who.type.getColor(), false);
         int danger = Dossiers.danger(cap, who);
         for (int k = 0; k < 5; k++) g.drawString(this.font, k < danger ? "★" : "☆", x + w - 45 + k * 9, y + 11, k < danger ? BAD : OFF, false);
         lines(g, who.about(), tx, y + 24, tw, 7, DIM);
