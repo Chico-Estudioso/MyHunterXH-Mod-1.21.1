@@ -175,6 +175,8 @@ public final class ModItems {
             ITEMS.registerItem("nen_imbued_token", NenImbuedItem::new,
                     new Item.Properties());
 
+    public static final DeferredItem<com.myhunterxh.items.PaperDollItem> PAPER_DOLL = ITEMS.registerItem("paper_doll", com.myhunterxh.items.PaperDollItem::new, new Item.Properties().stacksTo(1));
+
     public static final DeferredHolder<Item, Item> SILVA_CARD =
             ITEMS.registerItem("silva_card", p -> new com.myhunterxh.items.DescribedItem(
                     () -> net.minecraft.network.chat.Component.translatable("item.myhunterxh.silva_card.desc"), p), new Item.Properties().stacksTo(16));
@@ -747,6 +749,7 @@ public final class ModItems {
                         }
                         output.accept(NEN_IMBUED_TOKEN.get());
                         output.accept(SILVA_CARD.get());
+                        output.accept(PAPER_DOLL.get());
                         output.accept(WILLFUL_BLADE.get());
                         ARMS.values().forEach(i -> output.accept(i.get()));
                         VENOMS.values().forEach(i -> output.accept(i.get()));

@@ -41,14 +41,14 @@ public enum Teacher {
     GING(Gate.ISLAND, Trial.ERRAND, 1, LessonKind.SOMBRAS, Items.COMPASS),
 
     // Los doce que llegaron después. Ninguno es Principiante: el primero de cada tipo sigue siendo el suyo.
-    MACHI(Gate.OPEN, Trial.LESSONS, 1, LessonKind.PILLA, Items.STRING),
-    KALLUTO(Gate.OPEN, Trial.LESSONS, 1, LessonKind.SOMBRAS, Items.PAPER),
-    MELODY(Gate.OPEN, Trial.LESSONS, 1, LessonKind.POSTURAS, Items.GOAT_HORN),
+    MACHI(Gate.OPEN, Trial.ERRAND, 1, LessonKind.PILLA, Items.STRING),
+    KALLUTO(Gate.OPEN, Trial.ERRAND, 1, LessonKind.SOMBRAS, Items.PAPER),
+    MELODY(Gate.OPEN, Trial.ERRAND, 1, LessonKind.POSTURAS, Items.GOAT_HORN),
     /** No enseña ningún Hatsu: lo suyo son las armas y el Shu ({@link com.myhunterxh.weapon.Drill}). */
-    NOBUNAGA(Gate.OPEN, Trial.LESSONS, 1, LessonKind.GOLPES, Items.IRON_SWORD),
-    KOMONRRA(Gate.OPEN, Trial.LESSONS, 1, LessonKind.AGUANTE, Items.HONEYCOMB),
-    KUIN_LILA(Gate.OPEN, Trial.LESSONS, 1, LessonKind.PILLA, Items.BREAD),
-    PORPORONCHO_SHARP(Gate.OPEN, Trial.LESSONS, 1, LessonKind.SOMBRAS, Items.INK_SAC),
+    NOBUNAGA(Gate.OPEN, Trial.ERRAND, 1, LessonKind.GOLPES, Items.IRON_SWORD),
+    KOMONRRA(Gate.OPEN, Trial.ERRAND, 1, LessonKind.AGUANTE, Items.HONEYCOMB),
+    KUIN_LILA(Gate.OPEN, Trial.ERRAND, 1, LessonKind.PILLA, Items.BREAD),
+    PORPORONCHO_SHARP(Gate.OPEN, Trial.ERRAND, 1, LessonKind.SOMBRAS, Items.INK_SAC),
     QUILATE(Gate.OPEN, Trial.LESSONS, 1, LessonKind.OCULTO, Items.GOLD_NUGGET),
     /** Los cuatro de las Calderas ({@code caldera/}). */
     VIRSICAL(Gate.OPEN, Trial.LESSONS, 1, LessonKind.PILLA, Items.IRON_SHOVEL),

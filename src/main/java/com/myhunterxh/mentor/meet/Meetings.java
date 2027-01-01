@@ -58,7 +58,9 @@ public final class Meetings {
             Map.entry(Teacher.GON, GonErrand::new), Map.entry(Teacher.KILLUA, KilluaErrand::new), Map.entry(Teacher.LEORIO, LeorioErrand::new),
             Map.entry(Teacher.KURAPIKA, KurapikaErrand::new), Map.entry(Teacher.ILLUMI, IllumiErrand::new), Map.entry(Teacher.PAIRO, PairoErrand::new),
             Map.entry(Teacher.BISCUIT, BiscuitErrand::new), Map.entry(Teacher.SHIZUKU, ShizukuErrand::new), Map.entry(Teacher.KORTOPI, KortopiErrand::new),
-            Map.entry(Teacher.MOREL, MorelErrand::new), Map.entry(Teacher.GING, GingErrand::new));
+            Map.entry(Teacher.MOREL, MorelErrand::new), Map.entry(Teacher.GING, GingErrand::new), Map.entry(Teacher.MACHI, MachiErrand::new),
+            Map.entry(Teacher.KALLUTO, KallutoErrand::new), Map.entry(Teacher.NOBUNAGA, NobunagaErrand::new), Map.entry(Teacher.MELODY, MelodyErrand::new),
+            Map.entry(Teacher.KOMONRRA, KomonrraErrand::new), Map.entry(Teacher.KUIN_LILA, KuinLilaErrand::new), Map.entry(Teacher.PORPORONCHO_SHARP, PorporonchoErrand::new));
 
     @FunctionalInterface
     interface Maker { Meeting make(ServerPlayer p, ServerLevel level, BlockPos at, Teacher teacher); }
@@ -254,6 +256,7 @@ public final class Meetings {
 
     private static void second(ServerPlayer p) {
         INenCapability cap = NenCapabilityProvider.get(p);
+        KallutoErrand.second(p, cap); // esté donde esté y haga lo que haga
         if (!cap.isExamCompleted() || !cap.isNenUnlocked() || cap.getNenType() == NenType.UNKNOWN || !Happenings.isCalm(p, cap)
                 || StoryDialogue.isPlaying(p) || Speech.isListening(p) || StoryChoices.openTicket(p) != 0) return;
         MeetState s = cap.meet();

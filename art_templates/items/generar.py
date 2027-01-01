@@ -64,6 +64,17 @@ def exam_sheet(i):
     i.ell(21.6, 25.6, 3.5, RED, bevel=1.3).poly([(21.6, 23.4), (23, 25.6), (21.6, 27.8), (20.2, 25.6)], (255, 196, 180), bevel=0)
 
 
+@icon()
+def paper_doll(i):
+    # El que da Kalluto: una hoja doblada y recortada, con los brazos abiertos y una oreja atenta.
+    paper, fold = (246, 244, 236), (206, 200, 214)
+    i.tilt(-8).poly([(13, 11), (19, 11), (20, 14), (29, 13), (28.4, 19), (20.6, 19), (24.4, 30), (17.6, 30), (16, 23), (14.4, 30), (7.6, 30), (11.4, 19), (3.6, 19), (3, 13), (12, 14)], paper, bevel=1.1)
+    i.ell(16, 7, 5.4, paper, bevel=1.2)
+    i.poly([(16, 12), (20, 14), (20.6, 19), (16, 23)], fold, bevel=0).line([(4.4, 16), (27.6, 16)], .7, fold, bevel=0)
+    i.line([(13, 7), (14.6, 7)], 1.1, (88, 58, 128), bevel=0).line([(17.4, 7), (19, 7)], 1.1, (88, 58, 128), bevel=0)
+    i.line([(13.4, 14.4), (16, 17), (18.6, 14.4)], 1.1, (150, 84, 236), bevel=0)
+
+
 @icon(halo=(255, 206, 90))
 def hunter_license_gold(i):
     i.tilt(-12).rect(7, 2.6, 25, 29.4, (250, 196, 62), 1.6, bevel=1.2)

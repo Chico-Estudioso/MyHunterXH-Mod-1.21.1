@@ -4,6 +4,7 @@ import com.myhunterxh.bounty.Bounties;
 import com.myhunterxh.client.screen.StoryChoiceScreen;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.mentor.meet.GingErrand;
+import com.myhunterxh.mentor.meet.KomonrraErrand;
 import com.myhunterxh.mentor.meet.LeorioErrand;
 import com.myhunterxh.mentor.meet.MeetState;
 import com.myhunterxh.mentor.meet.Meeting;
@@ -66,6 +67,16 @@ final class MeetCheck {
         shot(mc, Teacher.MOREL, "", 18_000, s -> asked(s, "light", 10), new Vec3(7.5, 3.4, 1), new Vec3(0, 1.3, 4.6), 130); // que les dé tiempo a salir
         shot(mc, Teacher.GING, "-nota", 13_200, s -> { }, new Vec3(1.4, 2.2, 4.6), new Vec3(1, 0.7, 0), 20);
         shot(mc, Teacher.GING, "", 13_200, s -> asked(s, "find", 1), new Vec3(3.2, 1.2, 5.2), new Vec3(0, 0.6, 0.6), 20);
+        shot(mc, Teacher.MACHI, "", 6_000, s -> asked(s, "hold", 12), new Vec3(-3.6, 2.1, -2.4), new Vec3(-0.5, 0.8, 0.1), 20);
+        shot(mc, Teacher.KALLUTO, 6_000, 1.8, 1.7, -3.4);
+        shot(mc, Teacher.NOBUNAGA, "", 6_000, s -> asked(s, "enter", 3), new Vec3(4.4, 3.4, -5), new Vec3(0, 0.3, 0), 20);
+        shot(mc, Teacher.MELODY, 13_200, 2.2, 1.2, -3.8);
+        shot(mc, Teacher.KOMONRRA, "", 6_000, s -> {
+            asked(s, "tired", 3);
+            for (int i = 0; i < 5; i++) if (KomonrraErrand.isTired(s, i)) s.mark(i);
+        }, new Vec3(0.6, 2, -4.6), new Vec3(0.9, 0.7, 0), 20);
+        shot(mc, Teacher.KUIN_LILA, 6_000, 3.4, 1.5, -4.2);
+        shot(mc, Teacher.PORPORONCHO_SHARP, 6_000, 2, 1.7, -3.6);
         ClientCheck.then(4, () -> {
             ClientCheck.inside(mc);
             ClientCheck.server(p -> {
