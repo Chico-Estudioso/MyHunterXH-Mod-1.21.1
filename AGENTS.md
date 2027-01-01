@@ -210,6 +210,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 77. **Las tumbas del Cazador de Tesoros** (`tomb/`, `docs/GUION-SIEMPRE-LLEGA-ANTES.md`): el plano es `TombPlan`, sin clases de Minecraft ni azar fuera de su semilla, y de él sale todo: por dónde se pasa, lo que dicen las notas (`Notes`) y por dónde anda quien guía. Una galería nueva es un `Kind` con su
     camino en `way()`, cómo se nota en `Tomb.notice` y sus textos. **Toda trampa se puede ver antes de pisarla, ninguna hace daño y nadie se queda enterrado**: quien pone una tumba la recoge con su `Host.clean`, lo de encima primero. Las de una trama heredan de `plot/caja/Crypt`. En las pruebas se andan con `TombWalk`. Mirar las
     líneas `TUMBA` y las fotos `trama-tumba-*` y `gui-tumba*` de la CI. Para probar: `/hxh tumba [grande|nota]`.
+78. **Las consultas del Médico** (`clinic/`, `docs/GUION-LA-MISMA-CUENTA.md`): el libro es `Ill`. Un mal nuevo es una línea ahí, con sus dos textos (`ill.<id>` y `.text`), y con los tres síntomas tiene que quedar uno solo. **Quien lee el libro cura siempre a todos** (`ClinicTests.theHoursAreEnough`), no muere nadie y la pantalla no sabe lo que
+    aún no se ha mirado (`ClinicState.view`). Lo que hace cada botón es de `Ward`, igual para la de cada día y para la de un capítulo, que hereda de `plot/cuenta/Infirmary`. Un pulso es una entrada en `Pulse` y se sigue con `PulseTrack`. Mirar las líneas `CONSULTA` y las fotos `trama-consulta*` y `gui-consulta*` de la CI. Para probar: `/hxh consulta [cuaderno]`.
 
 ## Estado del proyecto (traspaso de sesión)
 

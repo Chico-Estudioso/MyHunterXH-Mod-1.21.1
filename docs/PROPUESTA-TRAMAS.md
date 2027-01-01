@@ -1,6 +1,6 @@
 # Las tramas de las seis profesiones
 
-Pedidas por el autor el 2026-12-31 y **confirmadas todas (🟦) ese mismo día**. Ya se juegan cinco 🔀: [Cazarrecompensas](GUION-CARTEL-EN-BLANCO.md), [Cazador](GUION-LA-FASE-QUE-QUITARON.md), [Buscador](GUION-LA-VOZ.md), [Forajido](GUION-EL-NOMBRE.md) y [Cazador de Tesoros](GUION-SIEMPRE-LLEGA-ANTES.md). Médico, todavía no. Al acabar cada una [se elige un premio](#el-premio-de-acabar-una-trama-). Cómo se juega cada profesión y sus grados, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md).
+Pedidas por el autor el 2026-12-31 y **confirmadas todas (🟦) ese mismo día**. Ya se juegan las seis 🔀: [Cazarrecompensas](GUION-CARTEL-EN-BLANCO.md), [Cazador](GUION-LA-FASE-QUE-QUITARON.md), [Buscador](GUION-LA-VOZ.md), [Forajido](GUION-EL-NOMBRE.md), [Cazador de Tesoros](GUION-SIEMPRE-LLEGA-ANTES.md) y [Médico](GUION-LA-MISMA-CUENTA.md). Al acabar cada una [se elige un premio](#el-premio-de-acabar-una-trama-). Cómo se juega cada profesión y sus grados, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md).
 
 ## De un vistazo
 
@@ -135,6 +135,8 @@ Los mapas vienen partidos: con dos trozos sabes la zona y con tres, la puerta. D
 
 ## Médico: la misma cuenta 🟦
 
+El guion entero, escena por escena, en [`GUION-LA-MISMA-CUENTA.md`](GUION-LA-MISMA-CUENTA.md). Ya se juega 🔀.
+
 ### Cómo se juega: la consulta
 
 Cada paciente tiene tres síntomas, y los encuentras tú: **mirar** con el Gyo dónde se le atasca el aura, **escuchar** el pulso, que es un ritmo que hay que seguir, y **preguntar**, sabiendo que alguno miente. Luego decides qué tiene y lo tratas con lo que ya se prepara en Ciencia Quimera. Cuando hay más pacientes que tiempo, eliges a quién primero.
@@ -188,7 +190,7 @@ Suena el Teléfono. Alguien se ha perdido y te cuenta lo que ve: cómo es el sue
 3. **Buscador**, con las llamadas de quien se pierde. ✅ Hecha, sin probar en juego.
 4. **Forajido**, con un golpe al día en los sitios con guardia. ✅ Hecha, sin probar en juego.
 5. **Cazador de Tesoros**, con una tumba al día. ✅ Hecha, sin probar en juego.
-6. **Médico**: las consultas hay que hacerlas desde cero.
+6. **Médico**, con una consulta al día. ✅ Hecha, sin probar en juego.
 
 ## El premio de acabar una trama 🟦
 

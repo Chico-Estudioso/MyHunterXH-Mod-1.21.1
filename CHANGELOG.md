@@ -27,6 +27,14 @@ implementación definido en el mega-prompt del Sistema de Nen.
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas. La forma híbrida se elegirá al renacer **en vez de** una
 habilidad nata, cuando el autor apruebe las bestias jugando.
 
+## [0.134.0] — 2027-01-01 — La misma cuenta
+
+- **Médico tiene su propia historia,** en cinco capítulos. Al elegir la profesión llama Leorio, que tiene una carpa con tres pacientes y no llega. Con esta ya están las seis.
+- **Las consultas:** una al día, con dos o tres pacientes y una hora más que pacientes. Miras con el Gyo dónde se les atasca el aura, les sigues el pulso con el dedo y les preguntas qué han hecho. Alguno miente, y esconde algo debajo de la cama.
+- **Un libro con doce males** y seis remedios, los de la Mesa de Alquimia. Abrirlo antes de preguntar es lo que hace que lleguen las horas. Equivocarse no mata a nadie, pero eructan jazmín.
+- **Reconocer a alguien por el pulso,** unir una libreta que no cuadra, decidir a quién le toca lo que no quiere nadie y dar seis remedios en su orden.
+- **Dos finales,** y ninguno pega más fuerte. En uno te llevas un cuaderno con doce años de pacientes; en el otro, un frío que no se va.
+
 ## [0.133.0] — 2027-01-01 — Siempre llega antes
 
 - **Cazador de Tesoros tiene su propia historia,** en cinco capítulos. Al elegir la profesión llama Osvaldo Renn, que lleva treinta años acampado en la puerta de una tumba y ve perfectamente.
