@@ -1251,6 +1251,16 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 
 ## Diario
 
+### 2027-01-01 — Los seis Hatsus de la aldea, dibujados
+
+- **Hecho:** el [lote 7](blockbench/RECETA-HATSUS.md#lote-7) entero, seis dibujos: la Bandada, la Niebla roja, el Cañón del núcleo, la Burbuja, el Desgarro y la Dentellada.
+- **La Bandada, aprobada por el autor y ya en el juego.** Los otros cinco esperan su visto bueno: en el juego siguen con partículas.
+- **Cómo se sigue** (autor): cada lote entero del tirón, y parar al acabarlo para enseñar el vídeo.
+- **Para reutilizar:** agua y chorros que se repiten, esconder a quien lanza, golpes que se quedan donde salieron, y `dibujar.py varias`, que enseña varios a la vez. Los cinco fallos nuevos, en la receta.
+- **Falta un aviso del servidor para dos:** en la Burbuja, dónde le da cada golpe; y en el Cañón, cuánto dura el vapor. Mientras, el golpe se ve donde está quien pega, y el vapor dura seis segundos.
+- **En `main`:** la gente del mundo con su cuerpo (#368), con la prueba completa en verde.
+- **Sin probar en juego** 🔀: las fotos de la Bandada, en [lo pendiente de ver](CAPTURAS-PENDIENTES.md#los-del-lote-7).
+
 ### 2027-01-01 — Visto bueno del autor a los Hatsus, y Furnadoom (#366)
 
 - **El autor ha repasado los veintiséis Hatsus y da su visto bueno.** El #366 entra en `main` en cuanto pase la prueba completa.

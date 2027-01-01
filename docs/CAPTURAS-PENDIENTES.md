@@ -152,6 +152,17 @@ Rama `claude/blockbench-hatsus-lote6`. Cómo tienen que verse: [la lámina del l
 | `hatsu-mollogones-*` | Salen de la espalda. En `-se-estira` y `-muerde`, el brazo llega hasta el otro. **No hay ocho brazos**: los de antes no se ven | 👁️ |
 | `hatsu-mollogones-sin-3d` | Los brazos de antes, y solo esos | 👁️ |
 
+## Los del lote 7
+
+Rama `claude/blockbench-hatsus-7`. Van al final de **`cliente (mente)`** (y `mente, con mods`), cada uno con el cuerpo de su raza. De momento solo la Bandada; los otros cinco entran cuando se enganchen.
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-bandada-*` | De `-capa` a `-se-van`: los cuervos le tapan, se les encienden los ojos, revientan y dan vueltas hasta nueve bloques. A los tres de alrededor, uno les tapa los ojos. Al acabar no queda ninguno | ⬜ |
+| `hatsu-bandada-ojos-*` | Ningún cuervo ni humo delante de la mira | ⬜ |
+| `hatsu-bandada-noche-encima` | Se siguen viendo: los ojos y las puntas, encendidos | ⬜ |
+| `hatsu-bandada-nadie-encima` | Sin nadie cerca, los cuervos dan vueltas igual | ⬜ |
+
 ## El aura
 
 Rama `claude/blockbench-aura`. Cómo tiene que verse: [`DISENO-AURA.md`](archivados/DISENO-AURA.md).

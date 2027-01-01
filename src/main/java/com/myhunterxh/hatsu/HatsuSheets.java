@@ -123,7 +123,7 @@ public final class HatsuSheets {
                 is("marea", RAISE).wound(Wound.BLUNT).element(Element.AGUA),
                 is("aullido", HOWL),
                 is("mollogones", GUARD).wound(Wound.BLADE).alone());
-        birth(is("bandada", GUARD).undrawn(),
+        birth(is("bandada", GUARD),
                 is("niebla_roja", BODY).alone().undrawn(),
                 is("canon_nucleo", CLASP).clash(14).undrawn(),
                 is("burbuja", GROUND).alone().undrawn(),

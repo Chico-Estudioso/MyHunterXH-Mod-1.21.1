@@ -140,6 +140,8 @@ public final class Ensayo {
 
         // Quien lo lanza
         c.feet = new double[] {0, fallen(s.ground.high(0, 0), t - papel.rompe) + arc(papel.vuela, t)[1], arc(papel.vuela, t)[0]};
+        c.run = scaled(sub(new double[] {0, 0, arc(papel.vuela, t)[0]}, new double[] {0, 0, arc(papel.vuela, t - 0.05)[0]}), 20);
+        c.swings = Arrays.stream(fx.swings()).mapToObj(when -> new double[] {c.feet[0], c.feet[1], c.feet[2], 0, 0}).toArray(double[][]::new);
         float[][] parts = Escena.stand();
         boolean second = c.again >= 0 && papel.gesto2 != null;
         PoseClip clip = second ? clips.get(papel.gesto2 + ".release") : clips.get(papel.gesto + (t < 0 ? ".charge" : papel.mantiene && t < papel.dura ? ".channel" : ".release"));
@@ -153,7 +155,7 @@ public final class Ensayo {
             c.body = Escena.placed(walk, c.feet[0], 0, c.feet[2], gone < 1 ? Math.atan2(papel.anda[1], papel.anda[2]) * (1 - gone) : 0);
         }
         if (t < papel.lleva) s.item(held(s, c), 0xFFFFFF);
-        if (!mine && t < papel.desaparece) { s.shadow(s.ground, c.feet[0], c.feet[2], 0.5); s.person(c.body, skin, 0xFFFFFF); }
+        if (!mine && t < papel.desaparece && !fx.hides(c)) { s.shadow(s.ground, c.feet[0], c.feet[2], 0.5); s.person(c.body, skin, 0xFFFFFF); }
 
         // Quien lo recibe
         double after = papel.golpe < 0 ? -1 : t - papel.golpe, push = after < 0 ? 0 : (papel.empuje[0] + papel.empuje[1] * full) * (1 - Math.exp(-after * 4.5)), up = papel.alza[0] + papel.alza[1] * full;

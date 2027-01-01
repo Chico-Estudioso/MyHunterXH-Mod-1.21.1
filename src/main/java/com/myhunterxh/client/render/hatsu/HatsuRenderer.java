@@ -7,6 +7,7 @@ import com.myhunterxh.client.hatsu.HatsuFx;
 import com.myhunterxh.client.hatsu.Looks;
 import com.myhunterxh.client.hatsu.Space;
 import com.myhunterxh.client.pose.CastPoses;
+import com.myhunterxh.client.race.form.FormBodies;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.NenProjectile;
 import com.myhunterxh.hatsu.HatsuLook;
@@ -34,6 +35,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
@@ -44,6 +46,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
+import com.myhunterxh.race.birth.RedMist;
 
 /**
  * Los Hatsus con aspecto propio que se están viendo ahora: quién carga, a quién ha dado y por dónde va cada uno. El dibujo es de {@code client/hatsu}; aquí se le da lo que
@@ -62,6 +65,7 @@ public final class HatsuRenderer {
     private static final double STRAY = 1.2, STRAY_UP = 0.6;
     /** Uno que se mantiene avisa a cada golpe: si pasan tantos ticks sin saber nada, es que se ha acabado. */
     private static final int SILENT = 30;
+    private static final String MIST = "niebla_roja";
     /** Un sonido que llega más tarde que esto, en segundos, ya no suena. */
     private static final double DEAF = 0.3;
 
@@ -142,6 +146,9 @@ public final class HatsuRenderer {
         /** Cómo tiene el cuerpo quien lo lanza, sin girarlo ni moverlo, y hacia dónde lo tiene. */
         double[][] body = STANDING;
         double bodyYaw, scale = 1;
+        /** Lo que corre, en bloques por segundo, ahora y en el tick de antes; y desde dónde salió cada uno de sus golpes: x, y, z, giro e inclinación. */
+        Vec3 run = Vec3.ZERO, ran = Vec3.ZERO;
+        final List<double[]> swings = new ArrayList<>();
         long heard;
 
         Show(int who, String technique, HatsuFx fx, int color, double began, double full) {
@@ -486,6 +493,14 @@ public final class HatsuRenderer {
             // Se ha perdido por el camino sin dar en nada. Al aviso de que ha dado se le deja un momento.
             else if (lost && ++s.missing > LATE) s.landed = now;
         }
+        if (!gone) {
+            s.ran = s.run;
+            s.run = s.run.lerp(who.position().subtract(who.xo, who.yo, who.zo).scale(20), 0.4);
+            double[] when = s.fx.swings();
+            while (s.swings.size() < when.length && Show.since(s.freed, now) >= when[s.swings.size()] - 0.05) s.swings.add(stands(who, 1));
+            // La Niebla roja se acaba antes si golpea o lanza otra cosa, y de eso no llega aviso: se le ve a él.
+            if (s.technique.equals(MIST) && !s.isOver() && now - s.freed > LATE && !RedMist.isMist(who)) s.over = now;
+        }
         if (gone && s.lasts > 0 && (s.struck == null || s.fx.owns()) && !s.isOver()) s.over = now;
         if (!s.isWaiting() || s.fx.owns()) return;
         Entity prey = s.prey < 0 ? null : mc.level.getEntity(s.prey);
@@ -504,6 +519,12 @@ public final class HatsuRenderer {
         if (gone && s.prey != HatsuHitPacket.WALL || s.prey >= 0 && (prey == null || !prey.isAlive())) s.over = now;
         // Se ha ido muy arriba o muy abajo: el suelo que cuenta es el suyo.
         else if (prey != null && Math.abs(prey.getY() - s.origin.y) > 2 && s.fx.turns()) s.origin = new Vec3(s.origin.x, prey.getY(), s.origin.z);
+    }
+
+    /** Dónde está y hacia dónde mira: x, y, z, giro e inclinación. */
+    private static double[] stands(Entity who, float partial) {
+        Vec3 at = who.getPosition(partial);
+        return new double[] {at.x, at.y, at.z, Math.toRadians(who.getViewYRot(partial)), Math.toRadians(-who.getViewXRot(partial))};
     }
 
     /** ¿Es de este, y aún no lo sigue nadie? */
@@ -596,6 +617,13 @@ public final class HatsuRenderer {
             s.feet = p.getPosition(partial);
             if (s.fx.follows() && s.isFree()) s.origin = s.feet;
             c.side = p.getMainArm() == HumanoidArm.LEFT ? -1 : 1;
+            Vec3 run = s.ran.lerp(s.run, partial);
+            c.run = new double[] {run.x * Math.cos(s.yaw) + run.z * Math.sin(s.yaw), run.y, run.z * Math.cos(s.yaw) - run.x * Math.sin(s.yaw)};
+            c.swings = new double[s.fx.swings().length][];
+            for (int k = 0; k < c.swings.length; k++) {
+                double[] w = k < s.swings.size() ? s.swings.get(k) : stands(p, partial), at = in(s, new Vec3(w[0], w[1], w[2]), Math.cos(s.yaw), Math.sin(s.yaw));
+                c.swings[k] = new double[] {at[0], at[1], at[2], s.yaw - w[3], w[4]};
+            }
         }
         c.t = s.t(time);
         c.since = (time - s.began) / 20;
@@ -697,7 +725,7 @@ public final class HatsuRenderer {
     /** ¿Le está ocupando las manos en primera persona? */
     public static boolean hidesHands(Player p) {
         return !SHOWS.isEmpty() && isOn() && isMine(Minecraft.getInstance(), p.getId())
-                && last(p.getId(), null, s -> !s.fx.keeps() && isHanded(s) || lends(s)) != null;
+                && last(p.getId(), null, s -> !s.fx.keeps() && isHanded(s) || lends(s) || hides(s)) != null;
     }
 
     /** Si su gesto tiene que quedarse como está mientras dura, en qué momento, en segundos; si no, 0. */
@@ -706,6 +734,20 @@ public final class HatsuRenderer {
         if (s == null) return 0;
         Cast c = cast(Minecraft.getInstance(), s, 0, false, AuraPainter.Shape.NONE);
         return s.fx.busy(c) ? s.fx.holds() : 0;
+    }
+
+    /** ¿Se ha quedado sin cuerpo? Entonces no se le dibuja, ni se le ven las manos: lo que quede de él lo pone el Hatsu. */
+    public static boolean hides(Player p) { return !SHOWS.isEmpty() && isOn() && last(p.getId(), null, HatsuRenderer::hides) != null; }
+
+    private static boolean hides(Show s) { return s.isFree() && s.fx.hides(cast(Minecraft.getInstance(), s, 0, false, AuraPainter.Shape.NONE)); }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onDraw(final RenderPlayerEvent.Pre event) {
+        if (!(event.getEntity() instanceof AbstractClientPlayer p) || !hides(p)) return;
+        event.setCanceled(true);
+        // Nadie va a decir hacia dónde tiene el cuerpo si no se dibuja.
+        for (Show s : SHOWS) if (s.who == p.getId()) s.bodyYaw = Math.toRadians(Mth.rotLerp(event.getPartialTick(), p.yBodyRotO, p.yBodyRot));
+        FormBodies.name(p, event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight());
     }
 
     private static boolean isHanded(Show s) { return !s.isFree() || s.t(CastPoses.time()) < s.fx.hands(); }

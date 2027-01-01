@@ -1,6 +1,7 @@
 """Enseña los Hatsus fuera del juego, con el mismo dibujo, los mismos modelos y los mismos gestos que usa el mod. Todo queda en build/hatsus/.
 
     python dibujar.py prueba jajanken_rock [lado|cerca|ojos|sola] [-1.2 0.1 0.3 …]    una hoja rápida; sin tiempos, doce repartidos
+    python dibujar.py varias burbuja:lado:0.3,0.6 desgarro:ojos:0.2,0.5 …             varias hojas rápidas a la vez, juntas en varias.png: cuatro fotos por fila, sin tiempos ocho repartidas
     python dibujar.py golpe jajanken_rock [ojos]                                      los fotogramas seguidos alrededor del golpe
     python dibujar.py lamina jajanken_rock                                            la lámina para enseñar
     python dibujar.py video jajanken_rock                                             de lado, por sus ojos, y sin cargar y de noche
@@ -40,7 +41,8 @@ def compiled():
     classes.mkdir(parents=True, exist_ok=True)
     now = hashlib.md5(b"".join(f.read_bytes() for f in files)).hexdigest()
     if not stamp.exists() or stamp.read_text() != now:
-        subprocess.run(["javac", "-encoding", "UTF-8", "-cp", gson, "-d", classes, *files], check=True)
+        if subprocess.run(["javac", "-encoding", "UTF-8", "-cp", gson, "-d", classes, *files]).returncode:
+            sys.exit("No compila: mira el error de arriba")
         stamp.write_text(now)
     return f"{classes}{';' if sys.platform == 'win32' else ':'}{gson}"
 
@@ -132,6 +134,22 @@ def prueba(who, *rest):
     contact(photos, f"{who}_prueba.png", 4 if len(times) > 6 else 3)
 
 
+def varias(*asked):
+    """Cada petición, en su propio Java y todas a la vez: mirar cinco Hatsus cuesta lo que mirar uno."""
+    def one(job):
+        n, ask = job
+        who, camera, times = (ask.split(":") + ["lado", ""])[:3] if ask.count(":") < 2 else ask.split(":")
+        a, b = begins(who) - 0.1, ends(who)
+        times = [float(t) for t in times.split(",")] if times else [a + (b - a) * i / 7 for i in range(8)]
+        return shoot([(who, f"varias{n}", (560, 340), "DAY", type_of(who)[1], 1, type_of(who)[2], camera, times)])[0]
+    compiled()
+    with ThreadPoolExecutor(5) as pool:
+        rows = list(pool.map(one, enumerate(asked)))
+    blank = OUT / "fotos/varias_hueco.png"
+    Image.new("RGB", (560, 340), BACK).save(blank)
+    contact([f for row in rows for f in row + [blank] * (-len(row) % 4)], "varias.png", 4)
+
+
 def golpe(who, camera="lado"):
     hit = max(0, PLAYS[who].get("golpe", 0))
     _, color, skin = type_of(who)
@@ -177,11 +195,18 @@ def video(who):
         print(*pool.map(encode, jobs), sep="\n")
 
 
+def cut(who, t):
+    """«corte»: el rato en que no cambia nada y que el vídeo del lote se salta, para no estar ocho segundos mirando lo mismo."""
+    a, b = PLAYS[who].get("corte", (0, 0))
+    return a < t < b
+
+
 def lote(number):
-    """Los del lote que tengan «momentos»: cinco de lado y uno por tus ojos. Cinco Hatsus por lámina y por vídeo, todo a la vez."""
+    """Los del lote que tengan «momentos»: cinco de lado y uno por tus ojos. Hasta cinco Hatsus por lámina y por vídeo, todo a la vez."""
     names = json.loads((REPO / "src/main/resources/assets/myhunterxh/lang/es_es.json").read_text(encoding="utf-8"))
     who = [k for k, v in DATA["hatsus"].items() if str(v["lote"]) == number and "momentos" in PLAYS.get(k, {})]
-    halves = [who[i:i + 5] for i in range(0, len(who), 5)]
+    each = -(-len(who) // -(-len(who) // 5))  # seis van en dos de tres, no en una de cinco y otra de uno
+    halves = [who[i:i + each] for i in range(0, len(who), each)]
     compiled()
     with ThreadPoolExecutor(2) as pool:
         for made in pool.map(lambda job: half(number, *job, {k: names[f"hatsu.myhunterxh.{k}"] for k in who}), enumerate(halves, 1)):
@@ -196,7 +221,8 @@ def half(number, part, who, names):
     title = lambda k: f"{names[k]} · de nacimiento · {PLAYS[k]['raza']}" if "raza" in PLAYS[k] else f"{names[k]} · {type_of(k)[0]} · {codes[k]}"
     rows = [(title(k), [*zip(p, (foot for _, foot in PLAYS[k]["momentos"])), (y[0], "Por tus ojos")]) for k, p, y in zip(who, stills, stills[len(who):])]
     sheet("", rows, OUT / f"lote{number}_{part}.jpg", 2040)
-    films = shoot([(k, f"{k}_v", (640, 360), "DAY", look(k)[0], 1, look(k)[1], "lado", span(begins(k) - 0.3, ends(k) + 0.15)) for k in who])
+    with ThreadPoolExecutor(3) as pool:
+        films = list(pool.map(lambda k: shoot([(k, f"{k}_v", (640, 360), "DAY", look(k)[0], 1, look(k)[1], "lado", [t for t in span(begins(k) - 0.3, ends(k) + 0.15) if not cut(k, t)])])[0], who))
     font, frames = ImageFont.truetype("segoeuib.ttf", 20), []
     for k, film in zip(who, films):
         for f in film:
@@ -235,7 +261,11 @@ def iguales(*save):
         raise SystemExit("No hay ninguno que comparar: mira los estados de hatsus.json")
     game_textures(dict.fromkeys(m for k in names for m in PLAYS[k].get("modelos", [])))
     sets = [(k, f"{k}_i", (320, 200), "DAY", type_of(k)[1], 1, type_of(k)[2], "lado", [begins(k) + (ends(k) - begins(k)) * i / 7 for i in range(8)]) for k in names]
-    now = {k: hashlib.md5(b"".join(Image.open(f).tobytes() for f in p)).hexdigest() for k, p in zip(names, shoot(sets))}
+    compiled()
+    with ThreadPoolExecutor(4) as pool:  # en cuatro Java a la vez: tarda la tercera parte
+        parts = list(pool.map(shoot, [sets[n::4] for n in range(4)]))
+    shots = {names[n + 4 * i]: p for n, part in enumerate(parts) for i, p in enumerate(part)}
+    now = {k: hashlib.md5(b"".join(Image.open(f).tobytes() for f in shots[k])).hexdigest() for k in names}
     if save:
         file.write_text(json.dumps(now, indent=2) + "\n", encoding="utf-8")
         return print("Guardados:", *names)
@@ -245,6 +275,6 @@ def iguales(*save):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in ("prueba", "golpe", "lamina", "video", "lote", "plantillas", "iguales"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("prueba", "varias", "golpe", "lamina", "video", "lote", "plantillas", "iguales"):
         raise SystemExit(__doc__)
     globals()[sys.argv[1]](*sys.argv[2:])

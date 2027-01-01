@@ -11,6 +11,11 @@ implementación definido en el mega-prompt del Sistema de Nen.
 | **0.7.0** | 1.21.1 | El mod pasa a la 1.21.1. Desde el apartado 0.88.0 |
 | **0.7.1** | 1.21.1 | El In y el Gyo. Desde el apartado 0.90.0 |
 
+## [Blockbench] — 2027-01-01 — Los Hatsus de la aldea
+
+- **La Bandada**, con cuervos de verdad: te tapan, se les encienden los ojos y revientan hacia fuera. A quien cogen, uno le tapa los ojos. Dan vueltas lo que dura y se van de uno en uno.
+- Dibujados y a falta del visto bueno: la Niebla roja, el Cañón del núcleo, la Burbuja, el Desgarro y la Dentellada.
+
 ## [Documentos] — 2027-01-01 — Los acabados, archivados (#366)
 
 - Los 46 documentos de lo que ya está hecho pasan a [`docs/archivados/`](docs/archivados/README.md), con una tabla que dice de qué va cada uno. Fuera quedan los 25 que se están usando o esperan una respuesta.
