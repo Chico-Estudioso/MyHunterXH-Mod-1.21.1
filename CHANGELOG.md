@@ -27,7 +27,7 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
-## [0.140.0] — En preparación — Los doce de la serie, en el juego
+## [0.141.0] — En preparación — Los doce de la serie, en el juego
 
 - **Gon, Killua, Kurapika, Leorio, Netero, Biscuit, Silva, Ging, Morel, Shizuku, Kortopi y Pairo salen con su cuerpo,** en el mundo, en sus lecciones, en los duelos y en las pantallas.
 - **Cada uno, de su tamaño:** los niños son más bajos; Silva y Morel, más grandes. Su vida, su daño y su caja de golpes no cambian.
@@ -35,7 +35,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **En las llamadas se les ve la cara a todos,** también a los niños, y los grandes caben enteros en su recuadro.
 - **Silva estrena skin** también con `visuals_3d` apagado. Los otros once, con él apagado, siguen como siempre.
 
-## [0.138.0] — En preparación — El Corazón Carmesí, los Guardianes, la máquina de la Caldera y los doce de la serie, con su cuerpo (#363)
+## [0.140.0] — En preparación — El Corazón Carmesí, los Guardianes, la máquina de la Caldera y los doce de la serie, con su cuerpo (#363)
 
 **Todavía no se ven en el juego.** Están los siete.
 
@@ -55,6 +55,27 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Gon y Killua son niños:** más bajos y con la cabeza grande para su cuerpo. Gon lleva la caña a la espalda; Killua, zapatillas gordas con suela, puntera y cordones.
 - **Silva lleva skin nueva,** entera: la de antes no tenía pintados ni los lados ni la espalda.
 - **Kurapika,** las cadenas en la mano; **Leorio,** el maletín y las gafas; **Netero,** el moño, la perilla y las manos a la espalda; **Biscuit,** dos coletas y la falda; **Ging,** el gorro, la bufanda y la capa; **Morel,** la pipa gigante, encendida; **Shizuku,** las gafas y la cruz; **Kortopi,** el pelo hasta los pies con un solo ojo; **Pairo,** su libro de aventuras.
+
+## [0.139.0] — 2027-01-01 — La forma de tu raza (#364)
+
+**Te conviertes en otra cosa.** Con el botón «Evolución» del menú de Hatsus (H), o manteniendo la O diez segundos. Un toque corto de la O sigue sacando a tu bestia.
+
+- **Cuatro para viajar.** El cuervo y el murciélago vuelan; la orca y el lobo llevan a otra persona encima. Duran tres minutos, no se pelea con ellas y cada una tiene su pega: la lluvia, el sol, la tierra o las puertas. Un golpe te devuelve a tu cuerpo.
+- **Dos para pelear,** Armazón y Rampage, con su propia barra. Ya funcionan, pero no se ofrecen hasta que tengan su modelo.
+- **La da el medallón de tu aldea.** De momento solo está la de los humanos, así que jugando se gana el cuervo.
+- Mientras llegan los modelos, se ven animales de Minecraft.
+- **Arreglado: quien se esconde, se esconde.** Bilina en la aldea, y el duelo de la luz de los Expedientes, se veían al empezar y cada vez que les cambiaba un efecto.
+
+## [0.138.0] — 2027-01-01 — ¿De dónde vengo? (#364)
+
+**Una misión nueva que empieza al renacer.** Algo te despierta, no recuerdas qué, y alguien de tu sangre te está buscando. De momento, para los humanos.
+
+- **Tres pistas,** una por estrella de tu segunda vida: una marca que solo se ve en el agua, una hoja que alguien escondió y alguien que te sigue de noche. Quien vaya más adelante las hace seguidas.
+- **Cruelo ya habla.** Ruxiona te contesta una pregunta por cada una que te hace, y los demás se fijan en lo que llevas puesto: si tu túnica tiene cosido a un jefe, saben a quién has vencido.
+- **El medallón.** Al ganar el torneo mandas en la aldea. Cada tres días te guardan algo para mejorar tu cuerpo, y de vez en cuando hay que decidir.
+- **Bilina** puede acabar en tu clan.
+- **En el Teléfono,** la misión dice siempre qué toca, y un botón pone la brújula.
+- Para probar: `/hxh origen <parte>`.
 
 ## [0.137.0] — En preparación — Las alfas salen de caza (#362)
 
@@ -98,7 +119,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 
 ## [0.133.0] — En preparación — Las seis alfas, con su cuerpo (#357)
 
-Cada golpe tiene su aviso, y se distingue de los demás. Se ven cazando desde la 0.134.0.
+Cada golpe tiene su aviso, y se distingue de los demás. Se ven cazando desde la 0.137.0.
 
 - **El lobo hueco:** una melena enorme y, detrás, las costillas abiertas con una luz fría dentro. Se le apaga justo antes de barrer.
 - **El tigre blanco:** hombros de oso y uñas de hielo, medio guardadas. Si las saca, va a pegar.

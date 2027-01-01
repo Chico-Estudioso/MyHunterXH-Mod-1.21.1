@@ -16,7 +16,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
@@ -54,10 +53,7 @@ final class CoreCannon extends VillageHatsu {
         double range = (cfg().villageCannonRange.get() + pct * cfg().villageCannonFar.get()) * HatsuMastery.reach(p);
         Vec3 eye = p.getEyePosition();
         Vec3 end = level.clip(new ClipContext(eye, eye.add(p.getLookAngle().scale(range)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)).getLocation();
-        List<LivingEntity> row = Aim.near(level, eye, range + 1, p).stream().filter(t -> {
-            AABB box = t.getBoundingBox().inflate(WIDE);
-            return (box.contains(eye) || box.clip(eye, end).isPresent()) && p.hasLineOfSight(t);
-        }).toList();
+        List<LivingEntity> row = Aim.row(p, end, WIDE);
         float damage = scaledCharged(cfg().villageCannonDamage.get().floatValue(), pct);
         HatsuLook.Blow blow = HatsuLook.blow(p, id()).charge(pct).reach(eye.distanceTo(end));
         (row.isEmpty() ? blow.at(end) : blow.all(row)).send();

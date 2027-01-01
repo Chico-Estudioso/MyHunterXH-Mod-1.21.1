@@ -14,6 +14,7 @@ import com.myhunterxh.quimera.AlchemyRecipes;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.shop.ShopCatalog;
 import com.myhunterxh.shop.ShopEntry;
+import com.myhunterxh.village.tale.Tales;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -79,6 +80,7 @@ public final class Origins {
         if (id.startsWith("flesh_")) return cap.race().is(Race.CANIBAL);
         if (id.startsWith("water_")) return cap.race().is(Race.AGUA);
         if (id.startsWith("table_")) return id.equals("table_" + cap.race().race().id);
+        if (id.startsWith("raven_")) return Tales.home(cap) != null;
         if (id.equals("breath_seed") || id.equals("ojo_de_aura") || id.startsWith("relic_")) return cap.innate().isReborn();
         return true;
     }

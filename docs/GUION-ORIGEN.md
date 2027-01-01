@@ -221,6 +221,22 @@ La guerra entre aldeas 🟦 queda para cuando estén las seis.
 
 ---
 
+## En el juego
+
+Funciona entera, sin probar todavía. Lo que dice cada uno es lo de arriba, palabra por palabra. Esto es lo que hubo que decidir al construirla:
+
+- **La visión** sale al renacer, en cuanto eliges tu habilidad nata. Dura doce segundos y se puede saltar.
+- **La marca:** cualquier agua vale, mirándola de cerca con el Gyo.
+- **La hoja** está en la librería o el atril de una Sede de la Asociación, y la brújula te lleva. Si no hay ninguna cerca, te llega una copia al Teléfono.
+- **Quien te sigue** deja huellas una noche y una pluma la siguiente. La tercera ya está ahí, y hay que buscarla con el Gyo. Si pierdes, vuelve a la noche siguiente.
+- **La pluma** señala la entrada con la brújula. Antes de tenerla no se ve, ni con el Gyo.
+- **En la puerta** puedes dejar la conversación a medias: al volver a hablar con Ruxiona sigue donde estaba. Las preguntas que no hagas quedan para otro día.
+- **La ropa:** nombran al enemigo más duro que lleves cosido. Sin túnica no te dejan pelear, y te lo dicen.
+- **Si pierdes el medallón,** Ruxiona te da otro.
+- **Bilina** se apunta a tu clan en cuanto haya una cama libre.
+
+Para probar: `/hxh origen <vision|mark|page|trail|door|talk|stone|chief>`.
+
 ## Las otras cinco
 
 La misma historia, con otra gente, otro sitio y otro torneo. Cada una lleva su propio guion antes de construirse.

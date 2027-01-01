@@ -29,7 +29,7 @@ final class BodyCheck {
         put(mc, 180, it -> it.setNoAi(true));
         still(mc, "serie-delante");
         ClientCheck.then(1, () -> ClientCheck.server(p -> HERE.forEach(it -> it.triggerAnim("attack"))));
-        ClientCheck.then(4, () -> ClientCheck.photo(mc, "serie-pega"));
+        ClientCheck.then(7, () -> ClientCheck.photo(mc, "serie-pega"));
         ClientCheck.then(20, () -> ClientCheck.server(p -> HERE.forEach(it -> it.triggerAnim("cast"))));
         ClientCheck.then(11, () -> ClientCheck.photo(mc, "serie-lanza"));
         ClientCheck.then(20, () -> NenConfig.COMMON.enable3dModels.set(false));

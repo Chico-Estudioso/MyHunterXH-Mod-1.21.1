@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Recién hecho** | [Los doce de la serie](blockbench/GENTE.md#los-doce-de-la-serie), el Corazón Carmesí, los Guardianes y la máquina de la Caldera tienen cuerpo, sin enganchar (#363). Antes, la [colección de bestias y su vínculo](DISENO-FORMA-HIBRIDA.md) (#341). Antes, [Los instructores](DISENO-INSTRUCTORES.md): qué enseña cada uno, cuánto te falta y una cuarta técnica para ocho, después de quitar los tropiezos del primer día (#361). Antes, [La misma cuenta](GUION-LA-MISMA-CUENTA.md), la trama de Médico, y una consulta al día (#360). Con ella están las seis. Antes, [Siempre llega antes](GUION-SIEMPRE-LLEGA-ANTES.md), la trama de Cazador de Tesoros, y una tumba al día (#359). Antes, [El nombre](GUION-EL-NOMBRE.md), la trama de Forajido, y un golpe al día (#358). Antes, [La voz](GUION-LA-VOZ.md), la trama de Buscador, y las llamadas de la gente que se pierde (#356). Antes, [La fase que quitaron](GUION-LA-FASE-QUE-QUITARON.md), la trama de Cazador, con sus siete expedientes, y «¿Qué me falta?» en la Tarjeta (#353). Antes, **[los cuerpos de Kolumflower y PilarDeath](blockbench/RENACER.md), acabados** (#352): su combate ya sale con ellos, y sus gestos nuevos esperan a la escena de la historia. Y [las piernas en el aire y los golpes con Shu](blockbench/LEEME.md#las-piernas-en-el-aire-nen_air) (#351), que el código todavía no usa. Antes, [El cartel en blanco](GUION-CARTEL-EN-BLANCO.md), la trama de Cazarrecompensas, entera (#350). Antes, [Kolumflower y PilarDeath](DISENO-GIGANTES.md) ya pelean, aún fuera de la historia (#350). Antes, [Las profesiones, y a quien se busca](DISENO-PROFESIONES.md): cinco grados cada una y los carteles de Cazarrecompensas (#350). Antes, **[Las ocho Calamidades](blockbench/CALAMIDADES.md) salen en su combate** (#347): Hellbell, Brion, Zobae, Pap y Ai, como en la serie; Tizne, Nana y Caribdis, nuestras. Antes, [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | En marcha, por orden del autor (2027-01-01): **[tu origen y las aldeas de cada raza](GUION-ORIGEN.md)**, empezando por la humana. El guion ya está confirmado: se monta la misión, y a la vez [la forma de cada raza](DISENO-FORMAS.md) · hechos y sin juntar, esperándole: los dos primeros renaceres con la flor y PilarDeath · [el combate](PROPUESTA-COMBATE-Y-MODULOS.md#orden-que-propongo), empezando por quitar los cortes de las animaciones · en Blockbench, por orden del autor (2026-12-31), [los siete jefes](blockbench/JEFES.md): Uvogin, Meruem, Neferpitou, Pouf, Razor, Hisoka e Illumi ya tienen cuerpo (#354); falta engancharlos a sus combates, cuando el autor lo diga. De [los encargos](blockbench/ENCARGOS.md) no queda ninguno: las Esposas de Nen ya tienen modelo (#355). [Las seis alfas](blockbench/ALFAS.md) ya tienen cuerpo (#357) y pelean con él en su caza (#362). Los doce de la serie ya salen con el suyo (sin probar, T560) |
-| **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · [el Palacio, con un enemigo por renacer](GUION-HISTORIA.md#arco-4--el-palacio): la flor, PilarDeath, el Primero y, al final, la voz · las fases 8 a 11, después de tu origen. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · conectar la transformación al vínculo cuando se retome |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Lo siguiente es [más mafias](PROPUESTA-FAMILIAS.md), y su guion espera que lo confirme (JV1 a JV8). Los tres últimos renaceres van después, en la siguiente fase del mod, ya con su ok. que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar la colección y el vínculo** (TB1–TB3) · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296 y T300–T494 y T500–T540 y T560 |
+| **Recién hecho** | [Los doce de la serie](blockbench/GENTE.md#los-doce-de-la-serie), el Corazón Carmesí, los Guardianes y la máquina de la Caldera tienen cuerpo, sin enganchar (#363). Antes, [¿De dónde vengo?](GUION-ORIGEN.md#en-el-juego), la misión que lleva a la aldea de Cruelo, y [la forma de tu raza](DISENO-FORMAS.md) (#364). Antes, [las seis alfas](blockbench/ALFAS.md#cómo-están-enganchadas) pelean con su cuerpo en la caza (#362). Antes, la [colección de bestias y su vínculo](DISENO-FORMA-HIBRIDA.md) (#341). Antes, [Los instructores](DISENO-INSTRUCTORES.md): qué enseña cada uno, cuánto te falta y una cuarta técnica para ocho, después de quitar los tropiezos del primer día (#361). Antes, [La misma cuenta](GUION-LA-MISMA-CUENTA.md), la trama de Médico, y una consulta al día (#360). Con ella están las seis. Antes, [Siempre llega antes](GUION-SIEMPRE-LLEGA-ANTES.md), la trama de Cazador de Tesoros, y una tumba al día (#359). Antes, [El nombre](GUION-EL-NOMBRE.md), la trama de Forajido, y un golpe al día (#358). Antes, [La voz](GUION-LA-VOZ.md), la trama de Buscador, y las llamadas de la gente que se pierde (#356). Antes, [La fase que quitaron](GUION-LA-FASE-QUE-QUITARON.md), la trama de Cazador, con sus siete expedientes, y «¿Qué me falta?» en la Tarjeta (#353). Antes, **[los cuerpos de Kolumflower y PilarDeath](blockbench/RENACER.md), acabados** (#352): su combate ya sale con ellos, y sus gestos nuevos esperan a la escena de la historia. Y [las piernas en el aire y los golpes con Shu](blockbench/LEEME.md#las-piernas-en-el-aire-nen_air) (#351), que el código todavía no usa. Antes, [El cartel en blanco](GUION-CARTEL-EN-BLANCO.md), la trama de Cazarrecompensas, entera (#350). Antes, [Kolumflower y PilarDeath](DISENO-GIGANTES.md) ya pelean, aún fuera de la historia (#350). Antes, [Las profesiones, y a quien se busca](DISENO-PROFESIONES.md): cinco grados cada una y los carteles de Cazarrecompensas (#350). Antes, **[Las ocho Calamidades](blockbench/CALAMIDADES.md) salen en su combate** (#347): Hellbell, Brion, Zobae, Pap y Ai, como en la serie; Tizne, Nana y Caribdis, nuestras. Antes, [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | Por orden del autor (2027-01-01): los dos primeros renaceres, con [Kolumflower y PilarDeath](GUION-HISTORIA.md#arco-4--el-palacio) en el Palacio, hechos y a falta de juntarlos · **[el bloque grande](DISENO-BLOQUE-GRANDE.md)**, que empieza por la ficha única de cada técnica y por rivales que piensan · en Blockbench, por orden del autor (2026-12-31), [los siete jefes](blockbench/JEFES.md): Uvogin, Meruem, Neferpitou, Pouf, Razor, Hisoka e Illumi ya tienen cuerpo (#354); falta engancharlos a sus combates, cuando el autor lo diga. En [los encargos](blockbench/ENCARGOS.md) esperan las seis formas de raza y los seis Hatsus de la aldea. [Las seis alfas](blockbench/ALFAS.md) ya tienen cuerpo (#357) y pelean con él en su caza (#362) |
+| **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · [los tres últimos renaceres](GUION-LOS-TRES-ULTIMOS.md), con [las tres familias](PROPUESTA-FAMILIAS.md) dentro: es la siguiente fase del mod · las fases 8 a 11, después de tu origen. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · conectar la transformación al vínculo cuando se retome |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Lo primero, [las fichas de los tutores nuevos](DISENO-BLOQUE-GRANDE.md#las-fichas) (BG1) · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar la colección y el vínculo** (TB1–TB3) · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296 y T300–T494 y T500–T558 |
 
 ## Cómo se lee
 
@@ -558,21 +558,36 @@ Fase 7 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Guion: [`GUION
 | OR1 | El guion de la misión y de la aldea humana | ✅ Confirmado el 2027-01-01 | #361 |
 | OR2 | La aldea humana: la hoya, las casas, la entrada escondida con In y su gente | 🔨 | #361 |
 | OR3 | El torneo: cuatro combates, cada uno con su regla | 🔨 | #361 |
-| OR4 | Los seis Hatsus de la aldea. Falta quien los enseñe, que es cosa del guion, y su [aspecto](blockbench/ENCARGOS.md#los-seis-hatsus-de-la-aldea) | 🔨 | #361 |
+| OR4 | Los seis Hatsus de la aldea. El humano ya tiene quien lo enseñe. Falta su [aspecto](blockbench/ENCARGOS.md#los-seis-hatsus-de-la-aldea) | 🔨 | #361 |
 | OR5 | «Tu gente», la cuarta pestaña del carnet | 🔨 | #361 |
-| OR6 | La misión, los diálogos, el medallón y ser jefe | 🔨 | #361 |
-| OR7 | Las seis formas | 🔨 Confirmadas el 2027-01-01 | |
+| OR6 | La misión, los diálogos, el medallón y ser jefe | 🔨 | #364 |
+| OR7 | [La forma de cada raza](DISENO-FORMAS.md): las seis, con su código. Faltan [sus modelos](blockbench/ENCARGOS.md#las-seis-formas-de-raza) | 🔨 | #364 |
 | OR8 | Las otras cinco aldeas, cada una con su guion | ⬜ | |
 
 ### Bloque 41 — Las familias y los jefes que vuelven
 
-**Lo siguiente, antes que los tres últimos renaceres** (el autor, 2027-01-01). El guion está escrito y **espera que lo confirme**: [`PROPUESTA-FAMILIAS.md`](PROPUESTA-FAMILIAS.md).
+Decidido el 2027-01-01, y va **con los renaceres tercero, cuarto y quinto**, en la siguiente fase del mod: [`PROPUESTA-FAMILIAS.md`](PROPUESTA-FAMILIAS.md). Es el paso 6 del [bloque grande](DISENO-BLOQUE-GRANDE.md#en-qué-orden).
 
 | | Qué | Estado | PR |
 |---|---|---|---|
-| JF1 | El peaje de los Yevia, la mitad de una frase de los Grin y la otra mitad del golpe de los Blue | ⬜ Guion escrito, por confirmar | |
-| JF2 | La Vena, Polo el Carmesí, Arteria Carmesí y Corazón Escarlata vuelven a salir, muy raro, en campamentos y sitios con guardia | ⬜ Cuando estén sus cuatro modelos | |
-| JF3 | Un instructor por casa, con Hatsus nuevos | ⬜ Espera al bloque de Hatsus del autor | |
+| JF1 | Una aldea por renacer: los Blue, los Grin y el Corazón Carmesí, con los Yevia de hilo entre las tres | 🎨 Cada guion se escribe entonces | |
+| JF2 | Los jefes de la mafia vuelven a salir, muy raro, y dicen que ya los venciste | 🎨 | |
+| JF3 | Quien enseña los Hatsus de cada familia | 🎨 | |
+
+### Bloque 42 — El bloque grande
+
+Lo que pidió el autor el 2027-01-01, pasado al Nen: [`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md). Nada empezado.
+
+| Código | Qué | Estado | PR |
+|---|---|---|---|
+| BG-0 | La ficha única de cada técnica | 🎨 | |
+| BG-1 | Rivales que piensan | 🎨 | |
+| BG-2 | Veinticuatro Hatsus y sus tutores, también en las Calderas | 🎨 Faltan la BG1 y la BG2 | |
+| BG-3 | Clones, armas y Letras de Nen | 🎨 | |
+| BG-4 | Emperor Time, los linajes y las otras cinco razas | 🎨 Faltan la BG3, la BG4 y los guiones | |
+| BG-5 | Tu vida de Cazador | 🎨 | |
+| BG-6 | Las tres familias, con los tres últimos renaceres | 🎨 | |
+| BG-7 | Bestias injertadas y cíborg | 🎨 Lo último | |
 
 ### En paralelo
 
@@ -1149,6 +1164,24 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T538 | Tu gente | #361 | 🔀 | El carnet, cuarta pestaña, antes y después de entrar en la aldea |
 | T539 | Los Hatsus de la aldea | #361 | 🔀 | `/hxh raza <cuál>` y `/hxh raza aldea`. Los seis. ¿Alguno no sirve para nada? |
 | T540 | Las alfas, con su cuerpo | #362 | 🔀 | `/summon myhunterxh:alpha_wolf`, `_tiger`, `_turtle`, `_roach`, `_stalker` y `_worm`. ¿Se entiende cada golpe antes de que caiga? ¿Patinan? ¿El gusano sale donde avisa? ¿Alguna se ve grande o pequeña? |
+| T541 | La visión | #364 | 🔀 | `/hxh origen vision`. ¿Da ganas de saber más? ¿Se hace larga? |
+| T542 | La marca | #364 | 🔀 | `/hxh origen mark`. Mírate en el agua con el Gyo. ¿Se entiende qué hay que hacer? |
+| T543 | La hoja de más | #364 | 🔀 | `/hxh origen page`. ¿Caes en volver a mirarla con el Gyo? |
+| T544 | Quien te sigue | #364 | 🔀 | `/hxh origen trail`. ¿La encuentras? ¿Hace gracia lo de la manzana? |
+| T545 | La puerta | #364 | 🔀 | `/hxh origen talk`. ¿Suenan a gente de verdad? ¿Sobra alguna frase? |
+| T546 | La ropa | #364 | 🔀 | Lo mismo, sin túnica, con una sin pegatinas y con una de un jefe |
+| T547 | El medallón | #364 | 🔀 | `/hxh origen stone` y gana los cuatro. ¿Se siente como un premio? |
+| T548 | Mandar en la aldea | #364 | 🔀 | `/hxh origen chief` y habla con Ruxiona. ¿Apetece volver cada tres días? |
+| T549 | La misión en el Teléfono | #364 | 🔀 | Misiones, en cada parte. ¿Sabes siempre qué toca? |
+| T550 | Transformarte | #364 | 🔀 | `/hxh raza forma`. Con la H y «Evolución», y manteniendo la O diez segundos. ¿Cuál te sale sola? |
+| T551 | La O de siempre | #364 | 🔀 | Un toque corto sigue sacando a tu bestia. ¿Se nota el retraso? |
+| T552 | El cuervo | #364 | 🔀 | Vuela, planea y grazna con el clic derecho. ¿Da gusto? |
+| T553 | El murciélago | #364 | 🔀 | `/hxh raza forma murcielago`. De noche, por una cueva. ¿Sirve el eco? |
+| T554 | La orca | #364 | 🔀 | En el mar, y luego en tierra. ¿Salta bien? |
+| T555 | El lobo | #364 | 🔀 | Corre, salta y agáchate para oler. ¿Es más cómodo que un caballo? |
+| T556 | Llevar a alguien | #364 | 🔀 | Con otra persona, en el lobo y en la orca |
+| T557 | Volver en el aire | #364 | 🔀 | Que te peguen volando: bajas despacio, sin hacerte daño |
+| T558 | Armazón y Rampage | #364 | 🔀 | `/hxh raza forma armazon` y `rampage`. Solo cómo pelean: el cuerpo es prestado |
 | T560 | Los doce de la serie, con su cuerpo | Sin PR | 🔀 | `/summon myhunterxh:gon` y los demás. ¿Se reconoce a cada uno de lejos? ¿Patinan al andar? ¿Killua tiene aún demasiado pelo? Una lección y un duelo con uno, y una llamada: ¿se les ve bien la cara? |
 
 ---
@@ -1161,6 +1194,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **No cambia ningún número:** ni vida, ni daño, ni caja de golpes. Con `visuals_3d` apagado, el cuerpo de siempre.
 - **Para reutilizar:** un personaje sencillo nuevo se engancha con una línea en `entity/NpcBody`. Sirve tal cual para los seis Guardianes y los dos rasos.
 - **Silva** lleva su skin nueva también sin 3D. La de antes está guardada en `art_templates/modelos/pieles/originales/`.
+- **Visto en las fotos de la CI:** [los doce en el juego](img/serie-en-el-juego.jpg), quietos, andando, lanzando, en las pantallas y con el 3D apagado. La del puñetazo salía antes de tiempo; se ha retrasado.
 - **Sin probar en juego:** T560.
 
 ### 2027-01-01 — Los doce de la serie, con su cuerpo (#363)
@@ -1213,6 +1247,32 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Para reutilizar:** `cloak`, una capa entera por columnas que se mueve sola, y `reach`, que lleva la mano a un sitio, los dos en `jefe.js`. `lamina_jefe.py` vale ya para quien no es un jefe con ataques propios.
 - **Comprobado fuera del juego:** nada suelto ni separado en ninguna animación, y el aviso de las raíces acaba donde empieza el golpe.
 - **Pendiente:** el visto bueno del autor y, con él, [engancharlo](blockbench/CARMESI.md#para-engancharlos). Después, los otros cinco. **Nadie lo ha visto en el juego.**
+
+### 2027-01-01 — ¿De dónde vengo? (#364)
+
+- **Pedido por el autor:** seguir con las razas, las aldeas y la historia. Confirmó el guion entero, con los nombres puestos.
+- **Hecho:** la segunda misión principal, para los humanos: la visión al renacer, las tres pistas, la conversación en la puerta, la ropa, el medallón y mandar en la aldea.
+- **Decidido al construirlo:** [en el guion](GUION-ORIGEN.md#en-el-juego). Lo más importante es que nada la deja parada: sin Sede cerca, la hoja llega al Teléfono; quien va más adelante hace las pistas seguidas; y quien pierde el medallón recibe otro.
+- **Por dentro:** los dos combates con Bilina son el mismo, uno en la calle y otro en la piedra.
+- **Arreglado antes de juntarla:** Ruxiona no llegaba andando. Se quedaba lejos y, a los 25 segundos, hablaba desde allí. Ahora va derecha con `entity/ai/PostGoal`, se para delante y habla. La línea `ALDEA` dice de dónde sale, a cuánto habla y lo que tarda.
+- **Visto en fotos:** un recuadro en el reflejo del agua, un texto cortado en «Tu gente» y otro encima de la esfera del aura con la forma de orca. Arreglados los tres.
+- **Una prueba que salía según la suerte:** la de los carteles pedía que quien huye se alejara más de 6 bloques en una sala cerrada de 7. Dependía del rincón al que corriera. Ahora quien persigue se pone en el rincón más cercano a él, y tiene que cruzar la sala.
+- **Falta:** las otras cinco aldeas, cada una con su guion.
+- **Sin probar en juego:** T541 a T549.
+
+### 2027-01-01 — La forma de cada raza (#364)
+
+- **Pedido por el autor:** sin tecla nueva, con un botón o manteniendo la O, y que el lobo y la orca lleven a alguien.
+- **Hecho:** las seis, con su código. La del cuervo la da el medallón de Cruelo. Se compila y se prueba sola; a ojo no la ha visto nadie.
+- **Con lo de siempre:** lo que comparten con la fusión se sacó a `fusion/Brawl`, sin cambiar ningún número de la fusión.
+- **Falta:** los seis modelos, que ya tienen [su encargo](blockbench/ENCARGOS.md#las-seis-formas-de-raza), y la regla de «solo un Huésped» para servidores.
+- **Sin probar en juego:** T550 a T558.
+
+### 2027-01-01 — El bloque grande, decidido (#364)
+
+- **Pedido por el autor:** las ideas de su mod de Naruto pasadas al Nen, los linajes con su poder y las tres familias. Lo decidió todo con preguntas de elegir, una tanda detrás de otra.
+- **Hecho:** [`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md), con lo decidido, el orden y lo que queda fuera. Solo papel.
+- **Falta por hablar:** de la BG1 a la BG5, en [las decisiones](DECISIONES.md#2-el-bloque-grande).
 
 ### 2027-01-01 — Las alfas salen de caza (#362)
 

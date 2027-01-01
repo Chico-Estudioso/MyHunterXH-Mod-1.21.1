@@ -746,6 +746,13 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue[] racePieceWorst, racePieceBest;
     public final ModConfigSpec.IntValue racePieceCost, racePieceIron, racePieceCalm, racePieceMoonRest, raceWaterFar;
     public final ModConfigSpec.DoubleValue racePieceLow, racePieceHurt;
+    // --- La forma de cada raza ---
+    public final ModConfigSpec.DoubleValue formHold, formTurn, formStill, formCrowSpeed, formCrowRise, formCrowSink, formCrowRain, formBatSpeed, formBatRise, formBatSink, formBatShake, formBatSun,
+            formOrcaSpeed, formWolfSpeed, formWolfJump, formWolfFall, formWolfSmell, formCallRange, formEchoRange, formDamage, formFrameReach, formFistRange, formFrameLeap, formFrameSlam, formFrameShut,
+            formFrameBeam, formRampageReach, formGrabRange, formHookRange, formFanRadius, formBiteRange, formBiteLow, formBiteHeal;
+    public final ModConfigSpec.DoubleValue[] formFrameDamage, formFrameRest, formRampageDamage, formRampageRest;
+    public final ModConfigSpec.IntValue formTravelSeconds, formTravelWait, formFightSeconds, formFightWait, formDry, formCallSeconds, formCallRest, formEchoEvery, formKill, formMost,
+            formFrameShutTicks, formFrameCost, formHookAgain, formBiteSeconds, formRampageHunger;
     // --- Hatsus de nacimiento ---
     public final ModConfigSpec.IntValue birthLevel, birthVials, birthRayRest, birthRayTop, birthRayDry, birthBloodRest, birthCableRest, birthTideRest, birthHowlRest, birthHowlBind,
             birthHowlSpeed, birthLimbsRest, birthLimbsSeconds, birthLimbsFood, birthLimbsEvery, birthLimbsParry;
@@ -2538,6 +2545,61 @@ public final class NenConfig {
         fusionRewindTicks = b.comment("Un paso atras: ticks que se vuelve.").defineInRange("rewind_ticks", 60, 1, 600);
         fusionAilmentTicks = b.comment("Ticks que duran los estados que dejan sus ataques.").defineInRange("ailment_ticks", 160, 1, 6000);
         fusionExposed = b.comment("Al descubierto: cuanto mas duele todo por cada nivel.").defineInRange("exposed", 0.15, 0.0, 10.0);
+        b.pop();
+
+        b.comment("La forma de cada raza: el cuervo, el murcielago, la orca y el lobo para viajar; el Armazon y Rampage para pelear").push("form");
+        formHold = b.comment("Segundos que hay que mantener la tecla de la bestia antes de empezar a transformarse.").defineInRange("hold_seconds", 5.0, 0.0, 60.0);
+        formTurn = b.comment("Segundos que se tarda en transformarse, quieto.").defineInRange("turn_seconds", 5.0, 0.0, 60.0);
+        formStill = b.comment("Bloques que se puede mover alguien mientras tanto sin que se corte.").defineInRange("still_blocks", 0.5, 0.0, 16.0);
+        formTravelSeconds = b.comment("Viaje: segundos que dura.").defineInRange("travel_seconds", 180, 1, 86400);
+        formTravelWait = b.comment("Viaje: segundos de espera, desde que se vuelve.").defineInRange("travel_wait_seconds", 60, 0, 86400);
+        formFightSeconds = b.comment("Pelea: segundos que dura.").defineInRange("fight_seconds", 45, 1, 3600);
+        formFightWait = b.comment("Pelea: segundos de espera, desde que se vuelve.").defineInRange("fight_wait_seconds", 180, 0, 86400);
+        formCrowSpeed = b.comment("Cuervo: bloques por segundo.").defineInRange("crow_speed", 12.0, 0.1, 100.0);
+        formCrowRise = b.comment("Cuervo: bloques por segundo que sube al batir las alas.").defineInRange("crow_rise", 5.0, 0.0, 100.0);
+        formCrowSink = b.comment("Cuervo: bloques por segundo que baja al planear.").defineInRange("crow_sink", 1.4, 0.0, 100.0);
+        formCrowRain = b.comment("Cuervo: parte de lo que sube que le queda cuando llueve.").defineInRange("crow_rain", 0.5, 0.0, 1.0);
+        formCallRange = b.comment("Cuervo: a cuantos bloques llega el graznido.").defineInRange("crow_call_range", 128.0, 1.0, 512.0);
+        formCallSeconds = b.comment("Cuervo: segundos que se ve el sitio senalado.").defineInRange("crow_call_seconds", 12, 1, 600);
+        formCallRest = b.comment("Cuervo: segundos entre dos graznidos.").defineInRange("crow_call_rest", 4, 0, 600);
+        formBatSpeed = b.comment("Murcielago: bloques por segundo.").defineInRange("bat_speed", 9.0, 0.1, 100.0);
+        formBatRise = b.comment("Murcielago: bloques por segundo que sube.").defineInRange("bat_rise", 4.5, 0.0, 100.0);
+        formBatSink = b.comment("Murcielago: bloques por segundo que baja al planear.").defineInRange("bat_sink", 1.0, 0.0, 100.0);
+        formBatShake = b.comment("Murcielago: bloques por segundo de los bandazos que da.").defineInRange("bat_shake", 1.2, 0.0, 20.0);
+        formBatSun = b.comment("Murcielago: por cuanto se gasta mas deprisa al sol (2 = dura la mitad).").defineInRange("bat_sun", 2.0, 1.0, 100.0);
+        formEchoRange = b.comment("Murcielago: bloques que alcanza el eco.").defineInRange("bat_echo_range", 24.0, 1.0, 128.0);
+        formEchoEvery = b.comment("Murcielago: ticks entre dos ecos.").defineInRange("bat_echo_ticks", 60, 10, 1200);
+        formOrcaSpeed = b.comment("Orca: bloques por segundo nadando.").defineInRange("orca_speed", 16.0, 0.1, 100.0);
+        formDry = b.comment("Orca: segundos que aguanta fuera del agua.").defineInRange("orca_dry_seconds", 5, 0, 600);
+        formWolfSpeed = b.comment("Lobo: bloques por segundo corriendo.").defineInRange("wolf_speed", 13.0, 0.1, 100.0);
+        formWolfJump = b.comment("Lobo: bloques que salta.").defineInRange("wolf_jump", 3.0, 0.0, 32.0);
+        formWolfFall = b.comment("Lobo: bloques desde los que cae sin hacerse dano.").defineInRange("wolf_fall", 12.0, 0.0, 256.0);
+        formWolfSmell = b.comment("Lobo: por cuanto se multiplica la distancia a la que huele.").defineInRange("wolf_smell", 2.0, 1.0, 16.0);
+        formDamage = b.comment("Pelea: por cuanto se multiplica todo lo que pegan, antes de contar el aura y el nivel como en un Hatsu.").defineInRange("damage", 1.35, 0.0, 100.0);
+        formFrameDamage = doubles(b, "frame_damage", "Armazon, lo que pega: el punetazo, el puno suelto a la ida y a la vuelta, la caida de los propulsores y cada toque del rayo (son diez)", 2.1, 4.0, 2.0, 5.0, 1.5);
+        formFrameRest = doubles(b, "frame_rest", "Armazon, segundos de espera: puno suelto, propulsores, cerrarse y abrir el pecho", 7.0, 9.0, 12.0, 15.0);
+        formFrameReach = b.comment("Armazon: bloques a los que llegan sus punetazos.").defineInRange("frame_reach", 5.0, 1.0, 32.0);
+        formFistRange = b.comment("Armazon: bloques a los que llega el puno suelto.").defineInRange("frame_fist_range", 14.0, 1.0, 64.0);
+        formFrameLeap = b.comment("Armazon: bloques que salta con los propulsores.").defineInRange("frame_leap", 8.0, 0.0, 32.0);
+        formFrameSlam = b.comment("Armazon: bloques alrededor a los que alcanza al caer.").defineInRange("frame_slam", 4.0, 0.0, 32.0);
+        formFrameShut = b.comment("Armazon: parte que le entra de cada golpe mientras esta cerrado.").defineInRange("frame_shut", 0.3333, 0.0, 1.0);
+        formFrameShutTicks = b.comment("Armazon: ticks que aguanta cerrado como mucho.").defineInRange("frame_shut_ticks", 50, 1, 1200);
+        formFrameBeam = b.comment("Armazon: bloques a los que llega el rayo del pecho.").defineInRange("frame_beam_range", 16.0, 1.0, 64.0);
+        formFrameCost = b.comment("Armazon: segundos de la forma que gasta abrir el pecho.").defineInRange("frame_beam_cost", 10, 0, 3600);
+        formRampageDamage = doubles(b, "rampage_damage", "Rampage, lo que pega: cada mollogon del clic (son dos), lanzar a alguien, el abanico y el mordisco", 1.35, 4.0, 5.0, 6.0);
+        formRampageRest = doubles(b, "rampage_rest", "Rampage, segundos de espera: agarrar, engancharse, el abanico y el atracon", 7.0, 6.0, 9.0, 14.0);
+        formRampageReach = b.comment("Rampage: bloques a los que llegan los mollogones del clic.").defineInRange("rampage_reach", 4.5, 1.0, 32.0);
+        formGrabRange = b.comment("Rampage: a cuantos bloques agarra.").defineInRange("rampage_grab_range", 6.0, 1.0, 32.0);
+        formHookRange = b.comment("Rampage: a cuantos bloques se engancha.").defineInRange("rampage_hook_range", 18.0, 1.0, 64.0);
+        formHookAgain = b.comment("Rampage: segundos que tiene para engancharse la segunda vez.").defineInRange("rampage_hook_again", 3, 0, 60);
+        formFanRadius = b.comment("Rampage: bloques alrededor que barre el abanico.").defineInRange("rampage_fan_radius", 4.0, 1.0, 32.0);
+        formBiteRange = b.comment("Rampage: a cuantos bloques llega el mordisco.").defineInRange("rampage_bite_range", 3.5, 1.0, 32.0);
+        formBiteLow = b.comment("Rampage: parte de vida por debajo de la que el mordisco alimenta.").defineInRange("rampage_bite_low", 0.25, 0.0, 1.0);
+        formBiteHeal = b.comment("Rampage: parte de su vida que le cura entonces.").defineInRange("rampage_bite_heal", 0.15, 0.0, 1.0);
+        formBiteSeconds = b.comment("Rampage: segundos de mas que le da entonces.").defineInRange("rampage_bite_seconds", 8, 0, 600);
+        formRampageHunger = b.comment("Rampage: con cuanta comida se queda como mucho al acabar (20 = lleno).").defineInRange("rampage_hunger", 6, 0, 20);
+        formKill = b.comment("Rampage: segundos de mas por cada enemigo que tumba.").defineInRange("rampage_kill_seconds", 4, 0, 600);
+        formMost = b.comment("Rampage: segundos que puede llegar a durar en total.").defineInRange("rampage_most_seconds", 90, 1, 3600);
         b.pop();
 
         b.comment("Los enemigos enormes: Kolumflower y PilarDeath, por ese orden").push("giants");

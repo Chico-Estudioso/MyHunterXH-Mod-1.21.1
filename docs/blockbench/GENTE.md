@@ -23,6 +23,8 @@ En el Palacio están sobre peanas, a los lados de la avenida: **son estatuas que
 
 ![Los doce desde los cuatro lados, junto a un jugador, y con sus gestos. Dibujo de Blockbench, no del juego](../img/modelo-serie.png)
 
+![Los doce en el juego: de frente, de espaldas, lanzando, andando y su cara en una llamada. Fotos del juego, hechas por la CI](../img/serie-en-el-juego.jpg)
+
 Llevan **la skin que dibujó el autor, retocada sin cambiar cómo son**, y una cosa que los distingue de lejos. La de Silva es nueva entera: a la de antes le faltaban por pintar los lados y la espalda.
 
 | Quién | Cómo se le reconoce | Cuerpo | Tamaño |
