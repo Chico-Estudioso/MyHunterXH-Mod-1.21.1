@@ -529,6 +529,46 @@
       "raza": "Lobo", "dibujo": "RendFx", "modelos": ["desgarro"], "centro": [0, 6, -6], "lejos": 2.3, "gesto": "draw", "distancia": 2.8, "alcance": 4.5, "golpe": 0.7, "otros": [[-2.2, 2.9]], "empuje": [0.8, 0], "temblor": 0.5, "acaba": 1.75,
       "lado": [[-5.4, 2.9, -1.3], [0, 1.55, 2.0], [-5.4, 2.9, -1.3], [0, 1.55, 2.0], [54]], "tipo": 0, "momentos": [[0.23, "El primero, de derecha a izquierda"], [0.47, "El segundo, al revés"], [0.6, "Una pausa con las uñas arriba"], [0.76, "El tercero cae"], [1.0, "Y abre cuatro zanjas"]], "ojo": 0.95
     },
+    "whirl_kick": {
+      "dibujo": "WhirlKickFx", "modelos": ["whirl_kick"], "centro": [0, 8, 0], "lejos": 2.0, "gesto": "sweep", "gesto2": "kick", "segundo": 1.05, "distancia": 2.5, "alcance": 3.5, "golpe": 0.13, "otros": [[-2.4, 0.8], [2.0, -1.6]],
+      "empuje": [0.2, 0], "alza": [1.6, 0], "remate": [0.24, 1.9, 2.4], "temblor": 0.35, "acaba": 2.1, "lado": [[-5.6, 3.4, -2.4], [0, 0.6, 0.9], [-5.9, 3.5, -2.3], [0, 0.7, 1.4], [50]], "tipo": 0,
+      "momentos": [[0.15, "Salta y barre a ras de suelo"], [0.3, "La media luna da la vuelta entera"], [0.55, "Deja el surco abierto"], [1.2, "La segunda, de pie y de frente"], [1.45, "Revienta al llegar"]], "ojo": 0.3
+    },
+    "ember_fists": {
+      "dibujo": "EmberFx", "modelos": ["ember_fists"], "centro": [0, 10, 0], "lejos": 1.8, "gesto": "fist", "gesto2": "fist", "avisos": [[1.0, 1], [1.5, 2], [2.0, 3], [2.5, 4], [3.0, 5]], "dura": 4.9, "distancia": 1.9, "alcance": 3, "golpe": 0.05,
+      "empuje": [0.25, 0], "temblor": 0.3, "acaba": 6.2, "aparta": 2.7, "lado": [[-3.9, 1.8, 0.2], [0, 1.05, 0.9], [-6.2, 2.5, -0.2], [0, 1.15, 2.0], [46]], "tipo": 0,
+      "momentos": [[0.6, "El carbón se le cierra en los puños"], [1.15, "Cada golpe los enciende un grado"], [2.1, "De la brasa al blanco"], [3.15, "El quinto arde hasta el codo"], [5.6, "Se enfrían, se rajan y caen"]], "ojo": 3.1
+    },
+    "eight_nodes": {
+      "dibujo": "NodesFx", "modelos": ["eight_nodes"], "centro": [0, 8, 0], "lejos": 1.8, "gesto": "body", "avisos": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8]], "otra": true, "dura": 2.9, "distancia": 5.5, "alcance": 5, "temblor": 0.6, "acaba": 11.1,
+      "aparta": 6.95, "cerca": [[-1.3, 1.5, 2.5], [0, 1.2, 0], [50]], "lado": [[-2.5, 1.9, 4.0], [0, 1.35, 0], [-5.0, 2.6, 7.2], [0, 2.9, 0], [54]], "tipo": 0,
+      "momentos": [[0.5, "Se abre el primero, en la tripa"], [3.4, "Cada uno puede más que el anterior"], [6.5, "El séptimo ya levanta el suelo"], [8.0, "Con el octavo, revienta"], [9.9, "Y se queda con los ocho abiertos"]], "ojo": 6.4
+    },
+    "node_fist": {
+      "dibujo": "NodeFistFx", "modelos": ["node_fist"], "centro": [0, 8, 0], "lejos": 1.8, "gesto": "palm", "modo": 1, "distancia": 2.7, "alcance": 4, "golpe": 0.07, "empuje": [0.12, 0], "temblor": 0.4, "acaba": 1.6,
+      "lado": [[-4.6, 2.0, 1.2], [0, 1.25, 2.3], [-5.2, 2.2, 1.6], [0, 1.25, 2.6], [46]], "tipo": 1,
+      "momentos": [[0.05, "La palma sale sola"], [0.12, "Se posa sin empujar"], [0.3, "El punto de luz entra, y nada"], [0.5, "Le sale por la espalda"], [0.8, "Si da en un nodo, otra mayor"]], "ojo": 0.12
+    },
+    "sixty_four": {
+      "dibujo": "SeriesFx", "modelos": ["sixty_four", "node_fist"], "centro": [0, 2, -22], "lejos": 3.4, "gesto": "palms", "avisos": [[0.9, 1], [1.4, 2], [1.9, 3], [2.4, 4], [2.9, 5], [3.4, 6], [4.2, 7]], "distancia": 2.6, "alcance": 5, "golpe": 0.03,
+      "temblor": 0.3, "acaba": 6.6, "lado": [[-4.9, 3.1, -0.6], [0, 0.75, 2.0], [-5.1, 3.2, -0.6], [0, 0.85, 2.1], [52]], "tipo": 1,
+      "momentos": [[0.35, "El suelo se parte en ocho gajos"], [2.0, "Cada ráfaga dobla las palmas"], [3.45, "Y va más deprisa"], [4.8, "El círculo se cierra sobre él"], [5.5, "Como una flor"]], "ojo": 3.0
+    },
+    "aura_whirl": {
+      "dibujo": "WhirlFx", "modelos": ["aura_whirl"], "centro": [0, 0, 0], "lejos": 1.9, "gesto": "whirl", "dura": 2, "distancia": 3.0, "alcance": 3.5, "golpe": 0.5, "otros": [[-2.6, -1.0], [2.3, 1.6]], "empuje": [1.9, 0], "alza": [2.2, 0],
+      "temblor": 0.3, "acaba": 6.5, "corte": [3.3, 4.9], "lado": [[-8.6, 3.0, 1.0], [0, 2.1, 0.3], [-9.0, 3.1, 1.0], [0, 2.1, 0.3], [50]], "tipo": 1,
+      "momentos": [[0.2, "El aire se enrosca desde los pies"], [0.6, "Una peonza más alta que nadie"], [2.07, "Se para en seco"], [2.3, "Las aspas salen despedidas"], [3.3, "Y se queda mareado"]], "ojo": 1.1
+    },
+    "aura_scalpel": {
+      "dibujo": "ScalpelFx", "modelos": ["aura_scalpel"], "centro": [0, 0, 0], "lejos": 1.5, "gesto": "draw", "modo": 1, "avisos": [[0.7, 2], [1.4, 3]], "distancia": 2.5, "alcance": 4.5, "golpe": 0.04,
+      "temblor": 0.2, "acaba": 4.8, "lado": [[-3.5, 1.9, 0.2], [0, 1.1, 1.45], [-3.6, 1.95, 0.2], [0, 1.1, 1.5], [50]], "tipo": 2,
+      "momentos": [[0.08, "Un toque, y queda la raya"], [0.78, "Otro, con sus puntos"], [1.5, "Con el tercero se cierra"], [1.84, "Tres hojas a la vez"], [3.0, "Las venas se le encienden por dentro"]], "ojo": 1.84
+    },
+    "perfect_pulse": {
+      "dibujo": "PulseFx", "modelos": ["perfect_pulse"], "centro": [0, 4, 0], "lejos": 2.0, "gesto": "mind", "avisos": [[4.0, 0]], "dura": 6.3, "distancia": 5.5, "alcance": 5,
+      "temblor": 0.2, "acaba": 7.2, "aparta": 3.6, "lado": [[-3.4, 2.1, 2.3], [0, 0.9, 0], [-5.4, 2.9, 3.6], [0, 1.1, 0], [54]], "tipo": 0,
+      "momentos": [[0.3, "El tambor se monta a sus pies"], [1.5, "Las mazas suben solas"], [2.06, "Y caen en el latido"], [4.2, "Un Hatsu a tiempo: el tambor salta"], [4.4, "Y el anillo se ve desde lejos"]], "ojo": 4.15
+    },
     "dentellada": {
       "raza": "Caníbal", "dibujo": "BiteFx", "modelos": ["dentellada"], "centro": [0, 16, 0], "lejos": 2.3, "gesto": "palm", "distancia": 3.6, "alcance": 4, "golpe": 0.2, "empuje": [0.1, 0], "temblor": 0.5, "acaba": 1.55,
       "lado": [[-5.0, 2.2, 1.0], [0, 1.25, 1.9], [-5.2, 2.3, 1.1], [0, 1.25, 1.9], [48]], "tipo": 1, "momentos": [[0.07, "Le sale de la mano"], [0.17, "Abierta del todo, y quieta"], [0.25, "Se cierra"], [0.5, "Tira, y el hilo se lleva la vida"], [1.1, "Vuelve, y le cura"]], "ojo": 0.17

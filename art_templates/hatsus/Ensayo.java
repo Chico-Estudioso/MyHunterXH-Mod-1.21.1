@@ -172,7 +172,7 @@ public final class Ensayo {
         // Quien lo recibe
         if (empty) return finish(s, c, t, mine);
         double after = papel.golpe < 0 ? -1 : t - papel.golpe, push = after < 0 ? 0 : (papel.empuje[0] + papel.empuje[1] * full) * (1 - Math.exp(-after * 4.5)), up = papel.alza[0] + papel.alza[1] * full;
-        if (after >= 0 && last >= 0 && papel.golpe >= 0) after = t - papel.avisos[last][0] - papel.golpe; // cada aviso, otra sacudida
+        if (papel.avisos.length > 0 && papel.golpe >= 0 && (last >= 0 || papel.modo == 0)) after = last < 0 ? -1 : t - papel.avisos[last][0] - papel.golpe; // cada aviso, otra sacudida
         double[] pull = arc(papel.viene, t);
         if (papel.remate != null && t > papel.segundo + papel.remate[0]) { // el segundo golpe lo manda por los aires
             after = t - papel.segundo - papel.remate[0];

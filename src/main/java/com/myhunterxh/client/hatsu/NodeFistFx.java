@@ -8,7 +8,7 @@ import static com.myhunterxh.client.hatsu.Pieces.*;
 import static com.myhunterxh.client.hatsu.Space.*;
 
 /**
- * El Puño de los nodos. Una mano abierta con un punto de luz en la palma se posa en el pecho sin empujar. El punto entra y se apaga. Un momento de nada, y la mano le sale por la espalda: hecha de agujas de luz, grande,
+ * El Puño de nodos. Una mano abierta con un punto de luz en la palma se posa en el pecho sin empujar. El punto entra y se apaga. Un momento de nada, y la mano le sale por la espalda: hecha de agujas de luz, grande,
  * con las ondas abriéndose detrás. Si ha dado en un nodo, seis pétalos se cierran sobre él, y sale otra, mayor.
  */
 public final class NodeFistFx extends HatsuFx {
@@ -45,7 +45,7 @@ public final class NodeFistFx extends HatsuFx {
             double u = span(c.t, TOUCH, 0.4);
             round(s, c, add(skin, way, -0.05), xy, 0.30 + 0.30 * smooth(u), 0.018, 0.9 * (1 - u));
         }
-        out(s, c, add(chest, way, c.wide + 0.05), way, xy, c.t - OUT, 1);
+        out(s, c, add(chest, way, c.wide + 0.05), way, xy, c.t - OUT, 1, c.mode > 0 ? 1 - span(c.t, MORE - 0.06, MORE + 0.06) : 1); // si viene otra, le deja el sitio
         if (c.mode > 0) locked(s, c, skin, chest, way, xy);
     }
 
@@ -87,9 +87,9 @@ public final class NodeFistFx extends HatsuFx {
     }
 
     /** Lo que sale por la espalda: la mano de agujas y los aros que se abren. {@code big}: 1 la primera. */
-    private static void out(Stage s, Cast c, double[] back, double[] way, double[][] xy, double ago, double big) {
+    private static void out(Stage s, Cast c, double[] back, double[] way, double[][] xy, double ago, double big, double stays) {
         if (ago < 0 || ago > 0.9) return;
-        double go = 1 - Math.pow(1 - span(ago, 0, 0.26), 3), left = 1 - span(ago, 0.34, 0.80), near = c.mine ? 0.8 : 1;
+        double go = 1 - Math.pow(1 - span(ago, 0, 0.26), 3), left = (1 - span(ago, 0.34, 0.80)) * stays, near = c.mine ? 0.8 : 1;
         flash(s, c, add(back, way, 0.1), 1.15 * big, 0.2, 17 + (int) (big * 10), ago);
         for (int k = 0; k < 6; k++) {
             double born = span(ago, 0.025 * k, 0.025 * k + 0.35), r = (0.25 + 0.24 * k) * big * (0.4 + 0.6 * smooth(born * 2)), thin = 0.030 - 0.002 * k;
@@ -138,7 +138,7 @@ public final class NodeFistFx extends HatsuFx {
             double[] dir = add(scaled(xy[0], Math.cos(a) * 0.55), xy[1], Math.sin(a)), p = add(skin, dir, from), q = add(skin, dir, l), mid = add(lerp(p, q, 0.5), xy[0], 0.08 * (k % 2 == 0 ? 1 : -1));
             if (l - from > 0.05) thread(s, c, new double[][] {p, mid, q}, 0.018, lit);
         }
-        out(s, c, add(chest, way, c.wide + 0.05), way, xy, c.t - MORE, 1.45);
+        out(s, c, add(chest, way, c.wide + 0.05), way, xy, c.t - MORE, 1.45, 1);
         if (ago > 0 && gone < 1) for (int k = 0; k < 3; k++) { // el aura que le quedaba, que se escapa en un hilo y se corta
             double u = span(ago, 0.05 * k, 0.55 + 0.05 * k), a = k * 2.1 + 5 * u;
             if (u <= 0 || u >= 1) continue;

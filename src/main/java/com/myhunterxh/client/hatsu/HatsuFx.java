@@ -107,6 +107,9 @@ public abstract class HatsuFx {
 
     public java.util.List<Cue> cues() { return java.util.List.of(); }
 
+    /** De los que avisan con varias maneras y no suenan igual en todas: si ese sonido es de esa. */
+    public boolean sounds(Cue cue, int mode) { return true; }
+
     /** Si no dice otra cosa, crece con la carga y se junta en la mano. */
     public Look aura(Cast c) {
         if (c.since < 0 || c.t >= 0) return new Look(c.feet, c.stance, 0);

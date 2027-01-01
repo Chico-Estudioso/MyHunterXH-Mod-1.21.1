@@ -529,4 +529,15 @@ public final class Pieces {
         double[] p = lerp(a, b, u), q = lerp(b, c, u), r = lerp(c, d, u);
         return lerp(lerp(p, q, u), lerp(q, r, u), u);
     }
+
+    /** Un punto de luz, redondo a fuerza de cuadros: el halo, el color y el blanco de dentro, cada uno un poco más cerca de quien mira. */
+    public static void bulb(Stage s, double[] at, double r, int rgb, double alpha) {
+        if (r <= 0.004 || alpha <= 0.02) return;
+        double[] near = norm(sub(s.eye(), at));
+        double[][] sizes = {{1.9, 0.9, 0.30}, {1.15, 0.62, 0.95}, {0.62, 0.34, 1}};
+        for (int k = 0; k < 3; k++) for (int e = 0; e < 2; e++) {
+            double a = sizes[k][e] * r, b = sizes[k][1 - e] * r;
+            s.sprite(add(at, near, 0.012 * k + 0.003 * e), a, b, plain(k == 2 ? 0xFFFFFF : rgb), 0xFFFFFF, alpha * sizes[k][2]);
+        }
+    }
 }

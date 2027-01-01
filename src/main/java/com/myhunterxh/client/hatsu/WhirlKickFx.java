@@ -8,7 +8,7 @@ import static com.myhunterxh.client.hatsu.Pieces.*;
 import static com.myhunterxh.client.hatsu.Space.*;
 
 /**
- * La Patada doble. Salta, da una vuelta entera y el pie arrastra una media luna a ras de suelo que crece hasta donde alcanza y levanta un surco de tierra. La segunda es la misma media luna, de pie, empujada en línea
+ * La Patada de remolino. Salta, da una vuelta entera y el pie arrastra una media luna a ras de suelo que crece hasta donde alcanza y levanta un surco de tierra. La segunda es la misma media luna, de pie, empujada en línea
  * recta hacia donde se mira.
  */
 public final class WhirlKickFx extends HatsuFx {
@@ -52,13 +52,13 @@ public final class WhirlKickFx extends HatsuFx {
     /** La media luna: gorda en medio, en punta por los cabos, y con el cabo de delante más corto. */
     private static void moon(Stage s, Cast c, double head, double long_, double r, double y, double left, double near) {
         if (left <= 0.02) return;
-        int n = Math.max(5, (int) Math.round(long_ * r / 0.50)), tint = AuraPainter.mix(0xFFFFFF, c.vivid(), 0.34F), shine = AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.6F);
+        int n = Math.max(5, (int) Math.round(long_ * r / 0.50)), tint = AuraPainter.mix(0xFFFFFF, c.vivid(), 0.62F), shine = AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.6F);
         for (int k = 0; k < n; k++) {
             double v = (k + 0.5) / n, fat = Math.pow(Math.sin(Math.PI * Math.pow(v, 0.72)), 0.8), a = head - long_ * v;
             double[] out = {Math.sin(a), 0, Math.cos(a)}, on = {Math.cos(a), 0, -Math.sin(a)};
             String bone = fat > 0.72 ? "filo" : fat > 0.42 ? "filo_fino" : "punta";
             double in = r - 4.4 * PX * fat * near, len = long_ * r / n / (9 * PX) * 1.12;
-            s.bone(MODEL, bone, mul(rim(new double[] {out[0] * in, y + 0.05 * Math.sin(a * 2), out[2] * in}, out, on), mul(turn(0, 0, -0.16), scale(PX * (0.5 + 0.75 * fat) * left * near, PX * (0.6 + 0.8 * fat) * left * near, PX * len))), tint, shine, 0.85);
+            s.bone(MODEL, bone, mul(rim(new double[] {out[0] * in, y + 0.05 * Math.sin(a * 2), out[2] * in}, out, on), mul(turn(0, 0, -0.16), scale(PX * (0.6 + 0.95 * fat) * left * near, PX * (0.7 + 1.1 * fat) * left * near, PX * len))), tint, shine, 0.85);
         }
     }
 
@@ -104,15 +104,16 @@ public final class WhirlKickFx extends HatsuFx {
     /** La segunda: la misma media luna, de pie, que sale del pie y empuja. */
     private static void push(Stage s, Cast c, double t) {
         double[] f = norm(new double[] {c.aim[0], 0, c.aim[2]}), up = {0, 1, 0};
-        double far = Math.max(1.5, c.reach), dist = c.target == null ? far : Math.min(far, length(new double[] {c.target[0], 0, c.target[2]}) - c.wide), u = span(t, PUSH, LAND), go = u * (1.5 - 0.5 * u), gone = span(t, LAND, LAND + 0.22), r = 1.10 + 0.35 * gone, x = 0.75 + (dist - 0.75) * go;
+        double far = Math.max(1.5, c.reach), dist = c.target == null ? far : Math.min(far, length(new double[] {c.target[0], 0, c.target[2]}) - c.wide), u = span(t, PUSH, LAND), go = u * (1.5 - 0.5 * u), gone = span(t, LAND, LAND + 0.22), r = 1.28 + 0.35 * gone, x = 0.75 + (dist - 0.75) * go;
         if (t < PUSH) return;
         double[] mid = add(new double[] {0, s.floor(0, 0) + 1.02, 0}, f, x - r + 0.25 * gone);
-        int n = 9, tint = AuraPainter.mix(0xFFFFFF, c.vivid(), 0.34F), shine = AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.6F);
+        int n = 10, tint = AuraPainter.mix(0xFFFFFF, c.vivid(), 0.62F), shine = AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.6F);
         double grown = snap(span(t, PUSH, PUSH + 0.07)) * (1 - gone), near = c.mine ? 0.55 + 0.45 * go : 1;
         if (grown > 0.02) for (int k = 0; k < n; k++) {
             double v = (k + 0.5) / n, fat = Math.pow(Math.sin(Math.PI * v), 0.8), b = 1.15 - 2.3 * v, in = r - 4.4 * PX * fat;
+            if (c.mine && mid[1] + r * Math.sin(b) > s.eye()[1] - 0.62 + 0.5 * go * go) continue; // por sus ojos, la punta de arriba no le tapa la mira
             double[] out = add(scaled(f, Math.cos(b)), up, Math.sin(b)), on = add(scaled(f, -Math.sin(b)), up, Math.cos(b));
-            s.bone(MODEL, fat > 0.72 ? "filo" : fat > 0.42 ? "filo_fino" : "punta", mul(rim(add(mid, out, in * (0.4 + 0.6 * grown)), out, on), scale(PX * (0.5 + 0.8 * fat) * grown * near, PX * (0.6 + 0.9 * fat) * grown * near, PX * 2.3 * r / n / (9 * PX) * 1.12 * grown)), tint, shine, 0.9);
+            s.bone(MODEL, fat > 0.72 ? "filo" : fat > 0.42 ? "filo_fino" : "punta", mul(rim(add(mid, out, in * (0.4 + 0.6 * grown)), out, on), scale(PX * (0.6 + 1.1 * fat) * grown * near, PX * (0.7 + 1.1 * fat) * grown * near, PX * 2.3 * r / n / (9 * PX) * 1.12 * grown)), tint, shine, 0.9);
         }
         // La raya que deja, y el polvo que corre a los lados.
         double left = 1 - span(t, LAND, LAND + 0.25);

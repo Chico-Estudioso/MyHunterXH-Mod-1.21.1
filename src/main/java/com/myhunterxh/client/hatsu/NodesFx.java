@@ -35,7 +35,7 @@ public final class NodesFx extends HatsuFx {
     private static final List<Cue> CUES = List.of(new Cue(When.LOOSE, 0, "block.iron_trapdoor.open", 0.8F, 1.3F), new Cue(When.LOOSE, OPEN, "block.beacon.activate", 1.0F, 1.5F), new Cue(When.LOOSE, OPEN, "item.firecharge.use", 0.9F, 0.8F), new Cue(When.LOOSE, 0.45, "entity.warden.heartbeat", 1.4F, 1.0F));
 
     /** El color de cada uno: el suyo abajo, al rojo arriba. */
-    private static Cast dyed(Cast c, double k) { return c.dyed(AuraPainter.mix(c.rgb, HOT, (float) (0.10 + 0.085 * k))); }
+    private static Cast dyed(Cast c, double k) { return c.dyed(AuraPainter.mix(c.rgb, HOT, (float) (0.05 + 0.09 * k))); }
 
     @Override public Look aura(Cast c) {
         double end = c.t - c.lasts;
@@ -72,6 +72,7 @@ public final class NodesFx extends HatsuFx {
             node(s, c, k, in, open, ago, all && c.t > HUSH);
             if (shut > 0 && shut < 1) puff(s, at(seat(c, k, false), new double[] {0, 0, -1}), 0.22, 0xE8E0D4, k, (int) (shut * 6), 0.4);
         }
+        if (c.mine && end < 0 && !(all && c.t < HUSH)) rise(s, c, foot, now);
         if (end > 0) { ring(s, foot, 8, 0.3, 1.1, 0.26, 0xE8E0D4, 5, span(end, 0.3, 1.0)); return; }
         if (all) { last(s, c, foot); return; }
         burst(s, c, foot, now - 1, c.t - OPEN);
@@ -81,18 +82,22 @@ public final class NodesFx extends HatsuFx {
     private static void node(Stage s, Cast c, int k, double in, double open, double ago, boolean all) {
         if (in <= 0.02) return;
         Cast f = dyed(c, k);
-        double kick = ago < 0 || ago > 0.6 ? 0 : Math.exp(-(ago - OPEN) * 7) * (ago > OPEN ? 1 : 0), size = (0.27 + 0.016 * k) * in * (1 + 0.7 * kick), spin = c.t * (1.2 + 0.25 * k) * (k % 2 == 0 ? 1 : -1) + 3 * (1 - open);
-        int tint = AuraPainter.mix(0xFFFFFF, f.vivid(), 0.30F), shine = AuraPainter.mix(f.vivid(), 0xFFFFFF, 0.65F);
+        double kick = ago < 0 || ago > 0.6 ? 0 : Math.exp(-(ago - OPEN) * 7) * (ago > OPEN ? 1 : 0), size = (0.150 + 0.005 * k) * in * (1 + 1.9 * kick), spin = c.t * (1.2 + 0.25 * k) * (k % 2 == 0 ? 1 : -1) + 3 * (1 - open);
+        int tint = AuraPainter.mix(0x8A5230, f.vivid(), 0.30F), shine = AuraPainter.mix(f.vivid(), 0xFFFFFF, 0.45F);
         for (int b = 0; b < 2; b++) {
             double[] m = mul(seat(c, k, b == 1), scale(size));
             s.bone(MODEL, "rueda", mul(m, turn(0, 0, spin)), tint, shine, 0.5 + 0.5 * open);
             iris(s, m, 6.0, open, tint, shine);
             if (open > 0.05) s.bone(MODEL, "nucleo", mul(m, mul(turn(0, 0, -spin * 1.5), scale(0.75 * open))), 0xFFFFFF, shine, 1);
+            if (open <= 0.05) continue;
+            double[] spot = at(m, new double[] {0, 0, -3}); // el punto de luz, que es lo que se cuenta desde lejos
+            double beat = open * (1 + 0.14 * Math.sin(c.t * (5 + 0.7 * k) + k) + 0.8 * kick), wide = (k >= 6 ? 0.085 : 0.060) + 0.0015 * k;
+            bulb(s, spot, wide * beat, f.vivid(), 1);
         }
         if (open <= 0.05) return;
         // Las plumas: salen de detrás, se abren hacia arriba y tiemblan.
         double[] piece = c.body[k >= 6 ? 0 : 1];
-        double flick = 0.90 + 0.14 * AuraPainter.rnd(c.seed + k * 3, c.beat), l = (0.42 + 0.155 * k) * (all ? 1.45 : 1) * open * flick * (1 + 0.9 * kick), lift = 0.05 + 0.085 * k + 0.05 * Math.sin(c.t * 2.3 + k * 0.5);
+        double flick = 0.90 + 0.14 * AuraPainter.rnd(c.seed + k * 3, c.beat), l = (0.50 + 0.17 * k) * (all ? 1.45 : 1) * open * flick * (1 + 0.9 * kick), lift = 0.05 + 0.085 * k + 0.05 * Math.sin(c.t * 2.3 + k * 0.5);
         double y = k == 7 ? -6.2 : k == 6 ? -1.6 : 10.7 - 2.2 * k;
         for (int e = -1; e <= 1; e += 2) {
             double[] from = at(piece, new double[] {e * (k >= 6 ? 3.5 : 3.2), y, k >= 6 ? 4.2 : 2.6}), way = norm(way(piece, new double[] {e * Math.cos(lift), -Math.sin(lift), 0.34})), tip = add(add(from, way, l), c.run, -0.035 * (1 + 0.1 * k)), mid = add(lerp(from, tip, 0.45), new double[] {0, 1, 0}, -0.05 * l);
@@ -108,6 +113,21 @@ public final class NodesFx extends HatsuFx {
     private static void iris(Stage s, double[] m, double r, double open, int tint, int shine) {
         if (open > 0.97) return;
         for (int i = 0; i < 6; i++) s.bone(MODEL, "hoja", mul(mul(mul(m, turn(0, 0, i * Math.PI / 3)), move(r, 0, 0.3)), mul(turn(0, 0, -1.25 * open), scale(1 - 0.5 * open, 1, 1))), tint, shine, 0.3);
+    }
+
+    /** Lo que ve quien los abre: la luz que le sube por los dos lados, dos hilos más por cada nodo. La mira queda libre. */
+    private static void rise(Stage s, Cast c, double[] foot, int now) {
+        double[] look = norm(new double[] {s.ahead()[0], 0, s.ahead()[2]}), side = norm(new double[] {s.right()[0], 0, s.right()[2]});
+        boolean all = now == LAST;
+        double since = c.t - (all ? HUSH : OPEN), kick = since < 0 ? 0 : Math.exp(-since * 4), left = 1 - span(c.t, c.lasts - 0.4, c.lasts);
+        for (int k = 0; k < now * (all ? 3 : 2); k++) {
+            int e = k % 2 == 0 ? 1 : -1, n = k / 2;
+            if (!all && n == now - 1 && since < 0) continue;
+            double a = 0.50 + 0.30 * AuraPainter.rnd(c.seed + k, 1), far = 1.5 + 0.9 * AuraPainter.rnd(c.seed + k, 2), run = (c.t * (0.9 + 0.1 * now) + AuraPainter.rnd(c.seed + k, 3)) % 1, tall = (0.5 + 0.10 * now) * (1 + kick);
+            double[] p = add(add(new double[] {s.eye()[0], foot[1] + 2.9 * run, s.eye()[2]}, look, far * Math.cos(a)), side, e * far * Math.sin(a));
+            Cast f = dyed(c, Math.min(7, n));
+            streak(s, p, add(p, new double[] {0, -tall, 0}, 1), 0.012 + 0.0025 * now + 0.02 * kick, n % 3 == 1 ? 0xFFF2D0 : f.vivid(), (0.45 + 0.05 * now) * Math.sin(Math.PI * run) * left);
+        }
     }
 
     /** Lo que hace cada uno al abrirse: siempre algo más que el anterior. */
@@ -174,12 +194,6 @@ public final class NodesFx extends HatsuFx {
         if (!c.mine) {
             pillar(s, f, foot, 1.15 + 1.9 * blast, high, 7, (float) ((1 - 0.35 * calm) * left));
             if (ago < 0.5) pillar(s, c.dyed(0xFFF2D0), foot, 0.9 * blast + 0.2, high, 8, (float) (1 - ago / 0.5));
-        } else for (int k = 0; k < 16; k++) { // por sus ojos, hilos de luz a los lados: la mira, libre
-            double a = k * 6.2832 / 16 + 0.2, r = 1.7;
-            double[] p = {s.eye()[0] + Math.cos(a) * r, foot[1], s.eye()[2] + Math.sin(a) * r}, look = norm(new double[] {s.ahead()[0], 0, s.ahead()[2]});
-            if (dot(norm(new double[] {Math.cos(a), 0, Math.sin(a)}), look) > 0.80) continue;
-            double run = (ago * 1.4 + k * 0.37) % 1;
-            streak(s, add(p, new double[] {0, 4.5 * run, 0}, 1), add(p, new double[] {0, 4.5 * run - 1.6, 0}, 1), 0.035, k % 2 == 0 ? f.vivid() : 0xFFF2D0, (0.8 - 0.35 * calm) * left);
         }
         int tint = AuraPainter.mix(0xFFFFFF, f.vivid(), 0.30F), shine = AuraPainter.mix(f.vivid(), 0xFFFFFF, 0.7F);
         for (int k = 0; k < 8; k++) { // las ocho ruedas, tumbadas, subiendo por ella

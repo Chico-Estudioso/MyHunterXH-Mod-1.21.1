@@ -578,7 +578,7 @@ public final class HatsuRenderer {
             }
             if (late < 0) continue;
             s.heard |= 1L << k;
-            if (late > DEAF) continue;
+            if (late > DEAF || !s.fx.sounds(cue, s.mode)) continue;
             Vec3 at = s.target != null && (cue.when() == HatsuFx.When.HIT || cue.when() == HatsuFx.When.AGAIN) ? s.target : s.feet;
             play(cue, at.add(0, 1, 0));
         }

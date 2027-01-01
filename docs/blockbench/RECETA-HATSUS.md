@@ -108,7 +108,7 @@ Todas en `client/hatsu/Pieces`, ya colocadas y con su tiempo dentro.
 |---|---|
 | **Cargar** | `gather` rayas que acuden a la mano · `stones` piedrecitas que suben |
 | **Cielo** | `pillar` la columna · `corona` rayos que salen de una bola · `hole` el agujero negro que se lo traga todo · `curtain` la cortina de luz que corre por el suelo · `dome` la cúpula |
-| **Luz** | `flash` el fogonazo · `trail` la estela · `streak` una raya · `hoop` un aro alrededor de algo · `fleck`, `flecks` lucecitas que suben |
+| **Luz** | `flash` el fogonazo · `trail` la estela · `streak` una raya · `hoop` un aro alrededor de algo · `fleck`, `flecks` lucecitas que suben · `bulb` un punto de luz redondo, por capas (los ocho nodos) |
 | **Energía** | `bolt` rayo quebrado · `wave` onda, por el suelo o de pie · `ribbon` cualquier dibujo tendido entre dos puntos |
 | **Suelo** | `cracks` grietas · `crater` el suelo que salta · `scuff` lo mismo, con cuatro terrones, para los sencillos · `quake` el suelo que se levanta al pasar algo · `slab` una losa del suelo de verdad · `zone` el borde de una zona · `ring`, `dust`, `puff` polvo |
 | **Trozos** | `shard` un hueso que sale volando, cae, bota y se deshace · `fall` la cuenta de esa caída |
@@ -205,6 +205,8 @@ Cuando el autor diga que sí a uno:
 9. **Probarlo sin nadie delante**, con `python dibujar.py prueba <id> nadie` (`c.struck` es null), donde no se rompen bloques (`c.crater` es 0) y sin suelo debajo (`c.spot` es null).
 10. Su gesto en `CastFocus` si es nuevo, sus fotos en `ClientCheck` (una línea en `looks(…)`: a cuánto está el otro, la cámara y los momentos) y lo que haya que mirar en [`CAPTURAS-PENDIENTES.md`](../CAPTURAS-PENDIENTES.md). Las fotos de la nube se bajan con `python nube.py <rama> <trabajo> <foto>`.
 
+**Para ensayar uno que avisa varias veces**, `"avisos": [[segundo, modo], …]` en su ensayo. Con `"otra": true`, cada aviso empieza otra vez desde cero, como en los que llevan `renews()`. `"modo": 0` es que el primero no le pega a nadie. Y `"corte"` quita del vídeo un rato en el que no pasa nada.
+
 ### Lo que avisa el servidor
 
 | | |
@@ -235,6 +237,10 @@ Cuando el autor diga que sí a uno:
 | `owns()` | Lo que dura es de quien lo lanza, aunque de paso le dé a alguien: que ese muera no lo acaba (la Descarga Eléctrica) | No |
 | `busy(c)` | Hasta cuándo manda en el cuerpo y en el aura de quien lo lanza | Hasta que acaba |
 | `bites()` | De los que se mantienen: solo hace su gesto si el golpe le da a alguien | No: en todos |
+| `renews()` | Cada aviso lo dibuja todo otra vez: el de antes se quita sin despedirse (Ocho nodos) | No: conviven |
+| `gesture(modo)` | El gesto que hace con cada aviso que viene después del primero, si el servidor no lo manda (Bisturí, Puños de brasa) | Ninguno |
+| `sleeves(c)` · `sleeve(…)` | Lo que lleva puesto en los brazos: por tus ojos va encima del brazo de Minecraft, se mueva como se mueva (Puños de brasa) | No |
+| `sounds(aviso, modo)` | Si ese sonido es de esa manera: el último toque no suena como el primero (Bisturí) | Suenan todos |
 | `warms()` | De los que se mantienen: lo que crece la carga por segundo entre un golpe y otro. Empieza en frío (Rayo vital) | 0: siempre igual |
 | `throwsAgain(n)` | Con ese segundo toque sale algo volando, y el golpe lo manda después su proyectil (la barrena) | No |
 | `holds()` | En qué segundo se queda quieto el gesto mientras dura (el brazo estirado del Brazo de cable) | No se para |
@@ -253,7 +259,7 @@ Cuando el autor diga que sí a uno:
 | `cues()` | Lo que suena: `Cue(cuándo, segundos, sonido, volumen, tono)`. Cuándo: `CHARGE`, `LOOSE`, `HIT` o `AGAIN` | Nada |
 | `shock(c)` | Lo que tiembla la imagen, de 0 a 1 | Nada |
 
-Y lo que le llega en `Cast`: `struck` y `others`, a quién ha dado; `landed`, cuándo; `flown`, por dónde va el proyectil de verdad; `wall`, si ha dado en un bloque; `again`, los segundos desde el segundo toque o desde el último golpe.
+Y lo que le llega en `Cast`: `struck` y `others`, a quién ha dado; `landed`, cuándo; `flown`, por dónde va el proyectil de verdad; `wall`, si ha dado en un bloque; `again`, los segundos desde el segundo toque o desde el último golpe; `clock`, el reloj del mundo, para lo que tiene que ir a la vez que el juego (Pulso perfecto).
 
 **Lo que se copia es lo de verdad.** `s.item(dónde, tinte)` dibuja lo que quien lanza lleva en la mano, plano y sin el brillo de lo encantado; `s.icon()` da sus dieciséis por dieciséis puntos; y `Bit.COPY` es el bloque al que se avisó con `.at(…)`.
 
@@ -309,6 +315,12 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 | Al morir quien lo lanza, su pieza se quedaba en el aire | Iba con él, pero nadie dice cuánto dura | Lo que `follows()` y no trae `.lasts(…)` se va con él (`HatsuRenderer`) |
 | El taller de Blockbench no cargaba: «Unexpected token <<» | Marcas de un conflicto sin resolver, de juntar ramas | Después de juntar, `git grep -nE "^(<<<<<<<\|>>>>>>>)"`: no puede salir nada |
 | El golpe no se veía, solo el destello | Uno de bloque y medio encima de cada golpe | Medio bloque, y que se vea lo que pega |
+| Dos dibujos de luz en el mismo sitio, y solo se veía uno | Cada lámina tapa a la que tiene justo detrás | Cada capa, un poco más cerca de quien mira: así va `bulb` |
+| El naranja se iba al rosa al subir de grado | `vivid()` de un color muy cerca del rojo cambia de tono | Mezclar con rojo por debajo de 0,7 |
+| Una fila de luces parecía una espina de pescado | Ruedas más grandes que el hueco que hay entre ellas | La pieza, más pequeña que el hueco, y la luz en el centro |
+| Las aspas del Remolino parecían vías de tren | Trozos opacos uno detrás de otro, sin nada que los una | Una cinta de luz de abajo arriba, y el modelo solo en el filo |
+| La peonza del mareo no se veía | Estaba metida en la punta del aura | Medio bloque por encima: el aura acaba ahí |
+| El cierre de los 64 golpes parecía un barril | Las losas de fuera se ensanchan, y al cerrarse no hacen punta | Otra pieza para lo de arriba, que ocupa su sitio a media subida |
 
 ## Los que hay, por parecido
 
@@ -432,14 +444,14 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Patada de remolino (`whirl_kick`) | `golpe` | Principiante | Una media luna a ras de suelo y otra de pie | Salto con giro y barrido a todos; si alguno cae, la segunda sale recta hacia donde miras |
-| Puños de brasa (`ember_fists`) | `cuerpo` | Maestro | Los dos puños convertidos en brasas que gotean | Cada golpe seguido los enciende un grado más; al quinto, los antebrazos arden enteros y el suelo humea debajo. Si no pega, se apagan |
-| Ocho nodos (`eight_nodes`) | `cuerpo` | Maestro | Ocho puntos de luz en fila por el cuerpo, de la tripa a la frente | Se abren de uno en uno, de abajo arriba, y cada uno suelta un chorro. Con el octavo revienta todo y te quedas dentro de una columna |
-| Puño de nodos (`node_fist`) | `golpe` | Avanzado | Una mano abierta con un punto de luz en la palma | Entra sin empujar, el punto se apaga y una onda le sale al otro por la espalda |
-| Sesenta y cuatro golpes (`sixty_four`) | `golpe` | Maestro | Un círculo partido en ocho en el suelo, con los dos dentro | Seis ráfagas, cada una con el doble de palmas que la anterior y más seguidas. Silencio, y la última le apaga el cuerpo entero |
-| Remolino (`aura_whirl`) | `onda` | Maestro | Una peonza de aire más alta que tú | Giras sobre un pie, los anillos suben y lo que te tiran sale despedido por donde vino. Acaba en seco y te tambaleas |
-| Bisturí de aura (`aura_scalpel`) | `golpe` | Avanzado | Una hoja de luz más fina que un dedo | Tres toques que se quedan dibujados sobre el cuerpo; con el tercero se juntan, y por dentro se le encienden las venas |
-| Pulso perfecto (`perfect_pulse`) | `cuerpo` | Avanzado | Un tambor de luz en el suelo, debajo de ti | Late cada 2 s. Si un Hatsu sale en el latido, el tambor salta y el anillo se ve desde lejos. El aro de la mira ya está hecho |
+| Patada de remolino (`whirl_kick`) · dibujado | `golpe` | Principiante | Una media luna a ras de suelo y otra de pie | Salto con giro y barrido a todos; si alguno cae, la segunda sale recta hacia donde miras |
+| Puños de brasa (`ember_fists`) · dibujado | `cuerpo` | Maestro | Los dos puños convertidos en brasas que gotean | Cada golpe seguido los enciende un grado más; al quinto, los antebrazos arden enteros y el suelo humea debajo. Si no pega, se apagan |
+| Ocho nodos (`eight_nodes`) · dibujado | `cuerpo` | Maestro | Ocho puntos de luz en fila por el cuerpo, de la tripa a la frente | Se abren de uno en uno, de abajo arriba, y cada uno suelta un chorro. Con el octavo revienta todo y te quedas dentro de una columna |
+| Puño de nodos (`node_fist`) · dibujado | `golpe` | Avanzado | Una mano abierta con un punto de luz en la palma | Entra sin empujar, el punto se apaga y una onda le sale al otro por la espalda |
+| Sesenta y cuatro golpes (`sixty_four`) · dibujado | `golpe` | Maestro | Un círculo partido en ocho en el suelo, con los dos dentro | Seis ráfagas, cada una con el doble de palmas que la anterior y más seguidas. Silencio, y la última le apaga el cuerpo entero |
+| Remolino (`aura_whirl`) · dibujado | `onda` | Maestro | Una peonza de aire más alta que tú | Giras sobre un pie, los anillos suben y lo que te tiran sale despedido por donde vino. Acaba en seco y te tambaleas |
+| Bisturí de aura (`aura_scalpel`) · dibujado | `golpe` | Avanzado | Una hoja de luz más fina que un dedo | Tres toques que se quedan dibujados sobre el cuerpo; con el tercero se juntan, y por dentro se le encienden las venas |
+| Pulso perfecto (`perfect_pulse`) · dibujado | `cuerpo` | Avanzado | Un tambor de luz en el suelo, debajo de ti | Late cada 2 s. Si un Hatsu sale en el latido, el tambor salta y el anillo se ve desde lejos. El aro de la mira ya está hecho |
 
 ### Lote 9
 
