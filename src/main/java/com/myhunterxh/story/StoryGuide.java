@@ -239,7 +239,7 @@ public final class StoryGuide {
 
     /** Lo último que se le ha mandado a cada pantalla. */
     private static final Map<UUID, StoryStepPacket> SHOWN = new HashMap<>();
-    private static final StoryStepPacket NOTHING = new StoryStepPacket("", CommonComponents.EMPTY, false);
+    private static final StoryStepPacket NOTHING = new StoryStepPacket("", CommonComponents.EMPTY, false, "", 0, -1);
     /** Cada cuántos segundos se le vuelve a preguntar a la Sede: hay que mirar a toda su gente. */
     private static final int ASK_CLAN = 5;
 
@@ -249,7 +249,9 @@ public final class StoryGuide {
         Clan clan = Clans.of(p.server).owned(p);
         Component advice = clan == null ? CommonComponents.EMPTY
                 : before.clan().getString().isEmpty() || p.server.getTickCount() / 20 % ASK_CLAN == 0 ? Advice.next(clan, cap, p.getInventory()).text() : before.clan();
-        StoryStepPacket now = new StoryStepPacket(FirstStep.isOver(cap) ? encode(cap) : "", advice, Towns.isTold(p));
+        var bond = com.myhunterxh.mission.MissionLog.Bond.of(cap);
+        StoryStepPacket now = new StoryStepPacket(FirstStep.isOver(cap) ? encode(cap) : "", advice, Towns.isTold(p),
+                bond.id(), bond.affection(), bond.wins());
         if (now.equals(before)) return;
         SHOWN.put(p.getUUID(), now);
         PacketDistributor.sendToPlayer(p, now);

@@ -2,6 +2,8 @@ package com.myhunterxh.mission;
 
 import com.myhunterxh.bounty.Bounties;
 import com.myhunterxh.bounty.BountyState;
+import com.myhunterxh.beast.BeastBook;
+import com.myhunterxh.fusion.Pair;
 import com.myhunterxh.boss.BossDef;
 import com.myhunterxh.boss.Bosses;
 import com.myhunterxh.card.Cards;
@@ -83,7 +85,7 @@ public final class MissionLog {
         STORY(Group.STORY), STEP(Group.STORY), AHEAD(Group.STORY),
         JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), LOST(Group.OPEN), HEIST(Group.OPEN), TOMB(Group.OPEN), CONSULT(Group.OPEN), ORIGIN(Group.OPEN), TECHNIQUE(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN),
         POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), CONSULTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE), PEOPLE(Group.FREE),
-        PAST(Group.DONE);
+        BEASTS(Group.OPEN), PAST(Group.DONE);
 
         public final Group group;
 
@@ -108,9 +110,21 @@ public final class MissionLog {
     /** El encargo que se lleva, contado. */
     public record Job(Component what, int have, int need, int color) {}
 
+    /** Solo viaja el objetivo que se sigue, nunca la colección entera. */
+    public record Bond(String id, int affection, int wins) {
+        public static final Bond NONE = new Bond("", 0, -1);
+
+        public static Bond of(INenCapability cap) {
+            BeastBook book = cap.beasts();
+            Pair pair = book.testing() == null ? book.selected() : book.testing();
+            if (pair == null || book.pledged() != null) return NONE;
+            return new Bond(pair.id, cap.fusion().harmony(pair), book.testing() == null ? -1 : book.victories());
+        }
+    }
+
     /** Lo que cambia por momentos y cada lado mira a su manera. {@code job}, {@code story} y {@code happening} pueden faltar; {@code clan} vacío es que no hay consejo. */
-    public record Live(@Nullable StoryGuide.Step story, @Nullable Job job, @Nullable HappeningKind happening, boolean settled, int seconds, Component clan, boolean caldera, long day) {
-        public static final Live NONE = new Live(null, null, null, false, 0, CommonComponents.EMPTY, false, 0);
+    public record Live(@Nullable StoryGuide.Step story, @Nullable Job job, @Nullable HappeningKind happening, boolean settled, int seconds, Component clan, boolean caldera, long day, Bond bond) {
+        public static final Live NONE = new Live(null, null, null, false, 0, CommonComponents.EMPTY, false, 0, Bond.NONE);
     }
 
     private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070, BOUNTY = 0xFFFF9A5A, HUNTER = 0xFFE8C860, LOST = 0xFF9AD8C0, HEIST = 0xFFB388FF, TOMB = 0xFFE0C48A, CLINIC = 0xFFFF9AA8, RAVEN = 0xFFB79CFF;
@@ -139,11 +153,29 @@ public final class MissionLog {
         if (over) star(cap, out);
         if (cap.isNenUnlocked()) {
             clan(cap, live, out);
+            beast(cap, live.bond, out);
             free(cap, live, over, out);
         }
         out.addAll(past);
         out.sort(Comparator.comparing(Entry::group)); // conserva el orden dentro de cada apartado
         return out;
+    }
+
+    private static void beast(INenCapability cap, Bond bond, List<Entry> out) {
+        Pair pair = Pair.byId(bond.id);
+        if (pair == null) return;
+        int goal = bond.affection < BeastBook.INTRO ? BeastBook.INTRO : BeastBook.TRIAL;
+        String key = bond.affection < BeastBook.INTRO ? "first" : bond.affection < BeastBook.TRIAL ? "intro"
+                : cap.innate().isReborn() ? "ready" : "later";
+        Component text = Component.translatable("beasts.myhunterxh." + key, BeastBook.INTRO);
+        int have = Math.min(goal, bond.affection);
+        if (bond.wins >= 0) {
+            goal = BeastBook.GOAL;
+            have = bond.wins;
+            text = Component.translatable("beasts.myhunterxh." + (have >= goal ? "passed" : "challenge"));
+        }
+        out.add(line(Kind.BEASTS, tr("beasts", Component.translatable(pair.key())), text, have, goal,
+                0xFF000000 | pair.color, () -> new ItemStack(ModItems.GACHA_TOKEN.get())));
     }
 
     /** La que se ha elegido seguir en pantalla, si todavía está. */

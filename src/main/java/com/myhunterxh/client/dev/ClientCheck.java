@@ -558,6 +558,33 @@ public final class ClientCheck {
         });
     }
 
+    private static void beastScreens(Minecraft mc) {
+        screen(mc, "bestias", () -> {
+            var data = new net.minecraft.nbt.CompoundTag();
+            data.putBoolean("unlocked", true);
+            data.putInt("count", 3);
+            data.putInt("fenix", 18);
+            data.putInt("bloop", 62);
+            data.putInt("hidra", 10);
+            data.putString("selected", "bloop");
+            data.putString("asking", "bloop");
+            data.putString("request", "OFFERED");
+            data.putString("task", "task.bloop");
+            return com.myhunterxh.client.screen.BeastScreen.sample(data, false);
+        });
+        for (boolean warning : new boolean[]{false, true}) screen(mc, warning ? "bestias-aviso" : "bestias-prueba", () -> {
+            var data = new net.minecraft.nbt.CompoundTag();
+            data.putBoolean("unlocked", true);
+            data.putBoolean("reborn", true);
+            data.putInt("count", 1);
+            data.putInt("pegaso", 98);
+            data.putString("selected", "pegaso");
+            data.putString("testing", "pegaso");
+            data.putInt("wins", 3);
+            return com.myhunterxh.client.screen.BeastScreen.sample(data, warning);
+        });
+    }
+
     /** Las partes en que se reparten las fotos. La CI lee esta línea para saber cuáles hay (.github/que-probar.sh). */
     private static final List<String> PARTS = List.of("pantallas", "mundo", "edificios", "guaridas", "tramas", "hatsus", "lanzados", "cuerpo", "mente", "bestias", "calamidades", "cierre");
 
@@ -1492,6 +1519,7 @@ public final class ClientCheck {
         }));
         then(6, () -> { });
         screen(mc, "gacha", GachaScreen::new);
+        beastScreens(mc);
         screen(mc, "gacha-premio", () -> {
             GachaScreen.reveal(new GachaPrize.Won(Component.translatable("item.myhunterxh.card_beast_guardian"), new ItemStack(ModItems.UTILITY_CARDS.get("beast_guardian").get()), 0xFFFFC94A));
             return new GachaScreen();
@@ -2968,6 +2996,7 @@ public final class ClientCheck {
         beast.setYBodyRot(yaw);
         INenCapability cap = NenCapabilityProvider.get(p);
         beast.initFromOwner(p, cap.getHunterLevel(), cap.getNenType());
+        beast.lendFor(Integer.MAX_VALUE); // Figura de la foto, independiente de la compañera del jugador.
         p.serverLevel().addFreshEntity(beast);
         return beast;
     }

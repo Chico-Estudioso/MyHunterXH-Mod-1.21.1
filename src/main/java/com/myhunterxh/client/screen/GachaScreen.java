@@ -142,12 +142,13 @@ public class GachaScreen extends NenScreen {
     protected List<Act> acts() {
         boolean can = tokens() >= Gacha.ROLL_COST && !spinning();
         return List.of(new Act(Component.translatable("screen.myhunterxh.gacha." + (tokens() > 0 ? "roll" : "none")),
-                left() + 8, top() + H - 28, STAGE_W, 20, can, () -> {
+                left() + 8, top() + H - 28, STAGE_W / 2 - 2, 20, can, () -> {
             won = null;
             popped = false;
             rolledAt = Util.getMillis();
             PacketDistributor.sendToServer(new GachaRollPacket());
-        }));
+        }), new Act(Component.translatable("beasts.myhunterxh.title"), left() + 10 + STAGE_W / 2, top() + H - 28,
+                STAGE_W / 2 - 2, 20, !spinning(), () -> minecraft.setScreen(new BeastScreen(this))));
     }
 
     @Override

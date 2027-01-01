@@ -274,7 +274,7 @@ public final class MissionTests {
     }
 
     private static MissionLog.Live told(INenCapability cap) {
-        return new MissionLog.Live(FirstStep.isOver(cap) ? StoryGuide.current(cap) : null, null, HappeningKind.PREY, false, 75, Component.literal("Levanta la Sede"), true, 0);
+        return new MissionLog.Live(FirstStep.isOver(cap) ? StoryGuide.current(cap) : null, null, HappeningKind.PREY, false, 75, Component.literal("Levanta la Sede"), true, 0, MissionLog.Bond.of(cap));
     }
 
     private static void listed(GameTestHelper helper, INenCapability cap, String when) {
@@ -405,7 +405,7 @@ public final class MissionTests {
         for (String trial : List.of("quiz", "arena", "workshop", "netero")) keys.addAll(List.of("exam.myhunterxh." + trial, "exam.myhunterxh." + trial + ".text"));
         for (ExamKit.Verdict v : ExamKit.Verdict.values()) keys.add("exam.myhunterxh.verdict." + v.name().toLowerCase(java.util.Locale.ROOT));
         for (Group group : Group.values()) keys.add("mission.myhunterxh.group." + group.name().toLowerCase(java.util.Locale.ROOT));
-        for (String word : List.of("follow", "followed", "panel", "panel.short", "panel.on", "panel.off", "panel.tip", "side", "xp", "open.card", "open.hunt", "open.star", "open.coliseum", "open.tree", "technique", "technique.learn", "technique.ready",
+        for (String word : List.of("follow", "followed", "panel", "panel.short", "panel.on", "panel.off", "panel.tip", "side", "xp", "open.card", "open.hunt", "open.beasts", "open.star", "open.coliseum", "open.tree", "technique", "technique.learn", "technique.ready",
                 "technique.open", "technique.card", "technique.passed", "technique.call", "technique.call.first", "technique.call.more", "technique.bond")) keys.add("mission.myhunterxh." + word);
         missing(helper, keys);
         helper.succeed();
