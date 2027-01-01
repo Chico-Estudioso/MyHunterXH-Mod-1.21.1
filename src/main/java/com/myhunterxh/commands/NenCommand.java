@@ -97,6 +97,13 @@ public final class NenCommand {
                                 .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
                                         java.util.Arrays.stream(com.myhunterxh.village.Round.values()).map(com.myhunterxh.village.Round::id), b))
                                 .executes(ctx -> bout(ctx.getSource(), StringArgumentType.getString(ctx, "cual"))))))
+                // /hxh origen <parte>  → «¿De dónde vengo?» por ahí, sin esperar estrellas ni a que sea de noche. Desde «talk», ya dentro de la aldea
+                .then(Commands.literal("origen")
+                        .requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("parte", StringArgumentType.word())
+                                .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                        java.util.Arrays.stream(com.myhunterxh.village.tale.Beat.values()).map(com.myhunterxh.village.tale.Beat::id), b))
+                                .executes(ctx -> origin(ctx.getSource(), StringArgumentType.getString(ctx, "parte")))))
                 // /hxh expedicion <distrito> [guarida|puerta|fin]  → con todo lo anterior hecho. «guarida», ya con los sellos o los recuerdos;
                 // «puerta», delante de una de la Segunda Muralla; «fin», con la Calamidad del distrito ya aguantada
                 .then(Commands.literal("expedicion")
@@ -401,6 +408,18 @@ public final class NenCommand {
         if (!NenCapabilityProvider.get(player).isNenUnlocked()) debug(source);
         var home = com.myhunterxh.village.Villages.of(NenCapabilityProvider.get(player).race().race());
         com.myhunterxh.village.Villages.visit(player, home == null ? com.myhunterxh.dimension.continent.Hollow.HUMANA : home, inside);
+        return 1;
+    }
+
+    /** La misión de su gente, por esa parte. Quien sea de una raza sin aldea todavía pasa a ser de la humana. Para probar. */
+    private static int origin(CommandSourceStack source, String id) {
+        ServerPlayer player = source.getPlayer();
+        var beat = com.myhunterxh.village.tale.Beat.byId(id);
+        if (player == null || !beat.id().equals(id)) return 0;
+        var cap = NenCapabilityProvider.get(player);
+        if (!cap.isNenUnlocked()) debug(source);
+        if (com.myhunterxh.village.Villages.of(cap.race().race()) == null) com.myhunterxh.race.Races.become(player, com.myhunterxh.race.Race.HUMANA, com.myhunterxh.nen.HunterClan.NONE);
+        com.myhunterxh.village.tale.Tales.jump(player, beat);
         return 1;
     }
 

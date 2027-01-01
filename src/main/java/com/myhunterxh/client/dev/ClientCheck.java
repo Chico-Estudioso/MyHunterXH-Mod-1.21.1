@@ -248,6 +248,9 @@ import com.myhunterxh.network.AppearancePacket;
 import com.myhunterxh.robe.Appearance;
 import com.myhunterxh.robe.Robes;
 import com.myhunterxh.client.robe.RobeLooks;
+import com.myhunterxh.client.screen.TaleMarkScreen;
+import com.myhunterxh.client.screen.TalePageScreen;
+import com.myhunterxh.client.screen.TaleVisionScreen;
 import com.myhunterxh.nen.system.RivalSheets;
 import com.myhunterxh.network.OpenIslandMapPacket;
 import com.myhunterxh.network.OpenStoryChoicePacket;
@@ -277,6 +280,7 @@ import com.myhunterxh.shu.ShuApp;
 import com.myhunterxh.shu.ShuCategory;
 import com.myhunterxh.story.underworld.UnderworldChapter;
 import com.myhunterxh.story.underworld.UnderworldStory;
+import com.myhunterxh.village.tale.Beat;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -478,6 +482,7 @@ public final class ClientCheck {
         });
 
         NenConfig.COMMON.squadOn.set(false); // que ninguno salga en la foto de otra cosa
+        NenConfig.COMMON.taleOn.set(false); // ni la visión, encima de otra pantalla
         int before = STEPS.size();
         if (does("pantallas")) screens(mc);
         if (PART.equals("razas")) {
@@ -3429,6 +3434,42 @@ public final class ClientCheck {
         });
     }
 
+    /** «¿De dónde vengo?»: la visión en cuatro momentos, la marca a medio salir y entera, la hoja con lo escrito y con lo que no, y lo que sale en Misiones. */
+    private static void origin(Minecraft mc) {
+        String home = Hollow.HUMANA.id();
+        float[] moments = {1.4F, 3, 6.6F, 9.5F}; // despertar, la plaza, quien se vuelve y la voz
+        for (int i = 0; i < moments.length; i++) {
+            float at = moments[i];
+            screen(mc, "origen-vision-" + i, () -> new TaleVisionScreen(home, at));
+        }
+        screen(mc, "origen-marca-saliendo", () -> new TaleMarkScreen(home, 1.4F));
+        screen(mc, "origen-marca", () -> new TaleMarkScreen(home, 4));
+        screen(mc, "origen-hoja", () -> new TalePageScreen(home, false));
+        screen(mc, "origen-hoja-gyo", () -> new TalePageScreen(home, true));
+        for (Beat b : List.of(Beat.MARK, Beat.PAGE, Beat.TRAIL, Beat.DOOR, Beat.STONE, Beat.CHIEF)) {
+            then(1, () -> server(p -> {
+                INenCapability cap = NenCapabilityProvider.get(p);
+                cap.innate().setRebirths(1);
+                cap.setHunterRank(HunterRank.STAR_1);
+                CompoundTag all = new CompoundTag(), mine = new CompoundTag(), tale = new CompoundTag();
+                tale.putString("beat", b.id());
+                mine.put("tale", tale);
+                mine.putInt("wins", b == Beat.CHIEF ? Round.values().length : 0);
+                all.put(home, mine);
+                cap.village().load(all);
+                NenCapabilityProvider.sync(p);
+            }));
+            then(12, () -> { if (!NenCapabilityProvider.get(mc.player).village().tale(Hollow.HUMANA).is(b)) error("El cliente no se entera de que la misión va por " + b); });
+            screen(mc, "origen-mision-" + b.id(), () -> phone().missions(b == Beat.CHIEF ? MissionLog.Kind.PEOPLE : MissionLog.Kind.ORIGIN));
+        }
+        then(1, () -> server(p -> {
+            p.getInventory().add(new ItemStack(ModItems.RAVEN_FEATHER.get()));
+            p.getInventory().add(new ItemStack(ModItems.RAVEN_MEDALLION.get()));
+            p.inventoryMenu.broadcastChanges();
+            NenCapabilityProvider.get(p).innate().setRebirths(0);
+        }));
+    }
+
     /** Los seis Hatsus de nacimiento: su pestaña, dormido y despierto, la barra con lo que cuesta cada uno, y los seis en marcha. Y el de la aldea, sin aprender y aprendido. */
     private static void births(Minecraft mc) {
         List<String> had = new ArrayList<>();
@@ -3534,6 +3575,7 @@ public final class ClientCheck {
         }));
         then(12, () -> { if (NenCapabilityProvider.get(mc.player).village().wins(Hollow.HUMANA) != Round.TWINS.ordinal()) error("El cliente no se entera de cómo lleva el torneo"); });
         screen(mc, "gente-torneo", () -> new PeopleScreen(null));
+        origin(mc);
         then(1, () -> server(p -> {
             NenCapabilityProvider.get(p).village().load(new CompoundTag());
             Races.become(p, Race.HUMANA, HunterClan.NONE);

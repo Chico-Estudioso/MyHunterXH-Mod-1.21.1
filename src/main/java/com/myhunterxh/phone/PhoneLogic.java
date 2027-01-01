@@ -75,6 +75,7 @@ public final class PhoneLogic {
             case "heist" -> Heists.handle(sp, parts[1]);
             case "tomb" -> Tombs.handle(sp, parts[1]);
             case "clinic" -> Clinic.handle(sp, parts[1]);
+            case "origin" -> Tales.handle(sp, parts[1]);
             case "party" -> Parties.handle(sp, parts[1]);
             case "coliseum" -> {
                 if (parts[1].equals("fight")) HeavensArena.requestBout(sp);
