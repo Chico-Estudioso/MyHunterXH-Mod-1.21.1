@@ -139,8 +139,6 @@ import com.myhunterxh.hunt.Marks;
 import com.myhunterxh.hunt.PartKind;
 import com.myhunterxh.hunt.Prey;
 import com.myhunterxh.hunt.PreyBook;
-import com.myhunterxh.hunt.alpha.AlphaEntity;
-import com.myhunterxh.hunt.alpha.AlphaKind;
 import com.myhunterxh.items.HuntPartItem;
 import com.myhunterxh.network.HarvestResultPacket;
 import com.myhunterxh.network.HuntSyncPacket;
@@ -1671,22 +1669,13 @@ public final class ClientCheck {
         then(40, () -> { });
     }
 
-    /** La caza: las seis alfas y sus cuerpos en el mundo, el despiece con sus cinco minijuegos, el cuaderno y la forja. */
+    /** La caza: las seis alfas ({@link AlphaCheck}), unos cuerpos en el mundo, el despiece con sus cinco minijuegos, el cuaderno y la forja. */
     private static void hunt(Minecraft mc) {
         then(5, () -> server(p -> {
             p.server.setDifficulty(Difficulty.EASY, true); // en Pacífico se van solas
-            p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(40), e -> !(e instanceof ServerPlayer))
-                    .forEach(net.minecraft.world.entity.Entity::discard); // los de las fotos de antes
-            int n = 0;
-            for (AlphaKind kind : AlphaKind.values()) {
-                AlphaEntity alpha = ModEntities.ALPHAS.get(kind).get().create(p.serverLevel());
-                alpha.setNoAi(true);
-                alpha.moveTo(p.getX() - 9 + n % 3 * 5.5, p.getY(), p.getZ() + 4 + n / 3 * 6, 160, 0);
-                alpha.yBodyRot = alpha.yHeadRot = 160;
-                alpha.tune(60);
-                p.serverLevel().addFreshEntity(alpha);
-                n++;
-            }
+        }));
+        AlphaCheck.plan(mc);
+        then(5, () -> server(p -> {
             String[] dead = {"minecraft:cow", "minecraft:spider", "myhunterxh:cazador_renegado", "myhunterxh:alpha_tiger", "myhunterxh:alpha_turtle"};
             for (int i = 0; i < dead.length; i++) {
                 Prey prey = PreyBook.byId(dead[i]);
@@ -1695,9 +1684,7 @@ public final class ClientCheck {
                 }
             }
         }));
-        then(30, () -> look(mc, new Vec3(-3.5, 4.2, -2), new Vec3(-3.5, 0.8, 7)));
-        then(20, () -> photo(mc, "caza-alfas"));
-        then(1, () -> look(mc, new Vec3(9.4, 3.8, -1), new Vec3(9.4, 0.2, 5)));
+        then(30, () -> look(mc, new Vec3(9.4, 3.8, -1), new Vec3(9.4, 0.2, 5)));
         then(20, () -> photo(mc, "caza-cuerpos"));
         // La marca de caza: dos marcadas, una a medio mirar y una sin marcar.
         then(1, () -> server(p -> {

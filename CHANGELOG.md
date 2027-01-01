@@ -27,6 +27,15 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.137.0] — En preparación — Las alfas salen de caza (#362)
+
+- **Las seis alfas de Pórpora pelean con su cuerpo.** Ya no son animales de Minecraft agrandados.
+- **Cada golpe cae cuando se llena el aviso,** también enfadadas, que avisan menos. Su vida, su daño, sus avisos y su caja de golpes no cambian.
+- **No patinan:** cada paso avanza lo que ha avanzado ella. Te siguen con la cabeza, menos en mitad de un golpe.
+- **El gusano cava, desaparece y sale donde avisó.** Antes se esfumaba.
+- **Al vencerlas caen solas,** y el cuerpo que despiezas se queda como cayó.
+- **Con `visuals_3d` apagado,** los animales de siempre.
+
 ## [0.136.0] — 2027-01-01 — Los instructores, que se entiendan (#361)
 
 - **Los 62 Hatsus tienen quien los enseñe.** Ocho instructores ganan una cuarta técnica: Paso Relámpago (Killua), Lanza de Sangre (Leorio), Tormenta de Golpeos (Biscuit), Nova de Escarcha (Hisoka), Campo de Llamas (Razor), Cadena de Rayo (Silva), Lluvia de Estrellas (Meruem) y Pozo de Gravedad (Ging). Pide 60 usos y vínculo 45, lo que más de su rama. La Vena te deja elegir una antes.
@@ -60,7 +69,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 
 ## [0.133.0] — En preparación — Las seis alfas, con su cuerpo (#357)
 
-**Todavía no se ven en el juego.** Cada golpe tiene su aviso, y se distingue de los demás.
+Cada golpe tiene su aviso, y se distingue de los demás. Se ven cazando desde la 0.134.0.
 
 - **El lobo hueco:** una melena enorme y, detrás, las costillas abiertas con una luz fría dentro. Se le apaga justo antes de barrer.
 - **El tigre blanco:** hombros de oso y uñas de hielo, medio guardadas. Si las saca, va a pegar.

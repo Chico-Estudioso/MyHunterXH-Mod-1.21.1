@@ -124,7 +124,7 @@ Así elegir el Hatsu es parte de la caza: si quieres la piel, no uses fuego.
 | **Colosos** | Guardián anciano, Warden, Wither y dragón del End | 4 o 5 |
 | **Bestias de Nen** | Las nueve de Blockbench (E3) | 6 o más |
 
-**Las seis alfas no necesitan Blockbench para empezar.** Salen con modelos de Minecraft agrandados y con aura, y se cambian cuando haya modelo.
+**Las seis alfas tienen ya su [cuerpo de Blockbench](blockbench/ALFAS.md).** Con `visuals_3d` apagado salen como al principio: animales de Minecraft agrandados, con aura.
 Además dan uso a objetos que se vendían y no servían para nada. Ahora solo los vende el Mercado Negro, y caros:
 
 Cada alfa tiene su guarida: aparece por su zona, avisa al llegar y vuelve veinte minutos después de caer. Sus ataques se ven venir en el suelo, como los de los
