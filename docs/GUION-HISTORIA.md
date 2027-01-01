@@ -235,7 +235,7 @@ Los jefes siguen siendo 7 y en el mismo orden. Neferpitou y Meruem abren el cami
 - La flor no habla, pero en el Palacio **hay una voz**: sale por el chat, firmada con interrogaciones, cada vez que entras. Es la de quien lo controla todo, el enemigo final.
 - **Un enemigo por renacer, siempre delante del mismo trono:** la flor en el primero, PilarDeath en el segundo y, en el tercero, el enemigo final.
 
-Falta la K5: [de quién es la voz, y qué pasa después del tercero](#de-quién-es-la-voz-).
+- **La voz no es del Primero** (K5, la A): le vences en el tercer renacer y sigue hablando. Es el Sin Nombre, y el final de verdad es contra él, en el quinto. [Paso a paso](#de-quién-es-la-voz-).
 
 ⚠️ **El juego todavía cuenta la versión de antes,** la del Primero, que es la que sigue escrita más abajo.
 
@@ -271,11 +271,13 @@ Propuesta, con lo que su modelo ya hace:
 
 Su pilar mide 17 bloques, lo mismo que la sala: hay que subir el techo.
 
-### De quién es la voz 🟨
+### De quién es la voz 🟦
+
+**El autor ha elegido la A (2027-01-01).** La B se queda escrita para saber qué se descartó.
 
 Las dos salidas empiezan igual: la flor, PilarDeath y, en el tercero, el Primero se levanta del trono. Ahí se le puede ganar, que hoy no se puede.
 
-| | **A. La voz no era la suya** | **B. La voz era la suya** |
+| | ✅ **A. La voz no era la suya** | **B. La voz era la suya** |
 |---|---|---|
 | **Las Puertas del Continente** | Las abre la voz, con la sala vacía y el mapa en el suelo | Igual |
 | **Tercer renacer** | Vences al Primero. Se calla… y la voz sigue hablando | Vences al Primero. La voz se calla para siempre |
@@ -284,7 +286,7 @@ Las dos salidas empiezan igual: la flor, PilarDeath y, en el tercero, el Primero
 | **El Sin Nombre** | Quien mueve la mano de Iven. Es lo que se confirmó en la R3 | Solo un sitio para después del final |
 | **Lo que cuesta** | El combate del tercero y el último acto, que ya estaba en la lista | Solo el combate del tercero |
 
-🟨 **La recomendada es la A.** Guarda el golpe más fuerte para el final y no toca lo que ya dicen Beyra e Iven.
+**Por qué la A.** Guarda el golpe más fuerte para el final y no toca lo que ya dicen Beyra e Iven.
 
 **Cuidado con Brion,** que también es una planta y sale en el Continente. Su modelo ya es otro, y conviene que se cuente como parienta o que no se mencione.
 

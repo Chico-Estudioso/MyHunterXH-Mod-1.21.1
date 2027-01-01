@@ -10,11 +10,10 @@ Con cada una va lo que haré si dices que sí. Para contestar basta con «sí a 
 
 El autor ha decidido (2026-12-31) que quien te hace renacer la primera vez es **Kolumflower**, la flor carnívora, en Pórpora, y la segunda, **PilarDeath**. El Primero queda para más adelante. Qué cambiaría, escena por escena: **[`GUION-HISTORIA.md`](GUION-HISTORIA.md#arco-4--el-palacio)**.
 
-El 2027-01-01 contestó de la **K1** a la **K4**: la flor va **delante** del trono, el talismán es su cebo, en el Palacio habla una voz firmada con interrogaciones, y hay un enemigo por renacer: la flor, PilarDeath y el final. Quedan dos:
+El 2027-01-01 contestó de la **K1** a la **K4**: la flor va **delante** del trono, el talismán es su cebo, en el Palacio habla una voz firmada con interrogaciones, y hay un enemigo por renacer: la flor, PilarDeath y el final. Y en la **K5**, la A: [la voz no era del Primero, era el Sin Nombre](GUION-HISTORIA.md#de-quién-es-la-voz-). Queda una:
 
 | | Pregunta | Por defecto |
 |---|---|---|
-| **K5** | ¿De quién es la voz? **A:** parece la del Primero, le vences en el tercero y sigue hablando: era el Sin Nombre, que es el final en el quinto. **B:** era la del Primero, y el tercero es el final. [Las dos, paso a paso](GUION-HISTORIA.md#de-quién-es-la-voz-) | La A |
 | **K6** | PilarDeath, ¿alguien que llegó antes que tú, no quiso perderlo todo y se quedó cosido? Te hace renacer cortando tu hilo | Sí |
 
 ## 2. La tercera opción al acabar una trama ✅
