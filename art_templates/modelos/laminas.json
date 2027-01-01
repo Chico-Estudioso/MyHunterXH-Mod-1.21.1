@@ -788,5 +788,29 @@
         "centro": [0, 12, 0]
       }
     ]
+  },
+  "form_rampage": {
+    "titulo": "form_rampage: Rampage, la forma del caníbal",
+    "propio": true,
+    "centro": [14, 46, 0],
+    "alto": 7.4,
+    "al_lado": 92,
+    "jugador": [0, 0, 1.875],
+    "vistas": [[0, 3], [90, 3], [180, 8], [35, 12]],
+    "posturas": {"texto": "De cerca: la media cara de hueso y el ojo encendido, de lejos una araña, trepando, el abanico y el mordisco", "momentos": [["idle", 0], ["idle", 2.45], ["run", 0], ["climb", 0.2], ["bite", 0.24]], "giro": 24, "picado": 6, "centro": [0, 48, -4], "alto": 6.2},
+    "alto_animacion": 5.4,
+    "giro": 60,
+    "animaciones": [
+      {"id": "idle", "texto": "idle: respira con todo el cuerpo, la cabeza se le va de golpe y los mollogones no paran", "tiempos": [0, 1, 1.9, 2.4, 2.62, 3.05], "giro": 25, "alto": 5.6, "centro": [0, 46, 0]},
+      {"id": "walk", "texto": "walk: encorvado, con dos mollogones de muletas, cada uno con el pie contrario", "tiempos": [0, 0.12, 0.23, 0.35, 0.47, 0.58], "alto": 5.6, "centro": [0, 42, 0]},
+      {"id": "run", "texto": "run: le llevan cuatro, en diagonal, y él va colgado en medio", "tiempos": [0, 0.1, 0.2, 0.3, 0.4, 0.5], "alto": 5.8, "centro": [0, 40, -6]},
+      {"id": "climb", "texto": "climb: se agarra con dos mientras suben las otras dos", "tiempos": [0, 0.13, 0.27, 0.4, 0.53, 0.67], "giro": 110, "alto": 6.6, "centro": [0, 50, 6]},
+      {"id": "claws", "texto": "claws: uno cae a los 0,25 s y el del otro lado, a los 0,4", "tiempos": [0, 0.13, 0.2, 0.25, 0.4, 0.52], "giro": 70, "alto": 6.2, "centro": [0, 46, -34]},
+      {"id": "grab", "texto": "grab: coge a los 0,3 s, se lo trae delante de la cara y ahí lo tiene", "tiempos": [0, 0.16, 0.3, 0.45, 0.6, 1.65], "giro": 70, "alto": 6.2, "centro": [0, 50, -34]},
+      {"id": "throw", "texto": "throw: lo suelta nada más empezar, con todo el cuerpo detrás", "tiempos": [0, 0.1, 0.16, 0.22, 0.34, 0.5], "giro": 70, "alto": 6.2, "centro": [0, 50, -34]},
+      {"id": "hook", "texto": "hook: los dos de arriba salen disparados y a los 0,2 s enganchan", "tiempos": [0, 0.08, 0.14, 0.2, 0.3, 0.36], "giro": 70, "alto": 6.2, "centro": [0, 52, -30]},
+      {"id": "fan", "texto": "fan: se recoge, salta y da una vuelta entera con los seis abiertos; cae a los 0,45 s", "tiempos": [0, 0.24, 0.34, 0.45, 0.58, 0.8], "giro": 20, "picado": 14, "alto": 7, "centro": [0, 46, 0]},
+      {"id": "bite", "texto": "bite: se echa atrás con la boca abierta y a los 0,4 s muerde y sacude", "tiempos": [0, 0.14, 0.24, 0.4, 0.5, 0.75], "giro": 60, "alto": 6, "centro": [0, 44, -14]}
+    ]
   }
 }

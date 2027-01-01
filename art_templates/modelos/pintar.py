@@ -90,6 +90,20 @@ def lit_crack(cube, face, p):
     return 0.0 if noise(cube["name"], "luz", *sorted((a, b))) < 0.45 else 1.0 if gap < thin else 0.45 if gap < halo else 0.0
 
 
+def torn_flesh(cube, face, p):
+    """Carne de monstruo, hecha de trozos: cuál es este, cuál el de al lado, lo lejos que queda la junta y, si está abierta, cuánto: 1, abierta; 2, además encendida.
+
+    big, lo grandes que son; along, hacia dónde se alargan (0, 1 o 2; si no se dice, a lo largo de la pieza); seam, el color de las juntas abiertas; open, cuántas lo están; lit, cuántas de esas dan luz (0 a 1).
+    """
+    size, opt = cube["size"], cube["opt"]
+    long = opt.get("along", max(range(3), key=lambda a: size[a]))
+    q = [v * (0.55 if k == long else 1) for k, v in enumerate(flat(p, face))]
+    a, b, gap = facets(cube, q, opt.get("big", 4.4))
+    edge_id = sorted((a, b))
+    split = opt.get("seam") and gap < 0.62 and noise(cube["name"], "abierta", *edge_id) < opt.get("open", 0.5)
+    return a, b, gap, 0 if not split else 2 if noise(cube["name"], "encendida", *edge_id) < opt.get("lit", 0) else 1
+
+
 def burning(cube, p):
     """Una pluma que se vuelve fuego: lo encendido que está este punto (0 a 1) y si ya no hay pluma. heat: el calor en la raíz y en la punta."""
     size, opt, wide = cube["size"], cube["opt"], cube["size"].index(1)
@@ -392,6 +406,10 @@ def tone(cube, face, p, s, t):
         v += 0.62 + (0.07 if noise(name, axis, across, along // 7) > 0.8 else -0.08 if noise(name, axis, across, along // 5, 'b') < 0.18 else 0.0) + (n - 0.5) * 0.04
         v -= 0.26 if noise(name, axis, 'grieta', across, along // 9) < 0.045 else 0.0
         v += 0.1 * (1 - min(1.0, edge(p, size, axis) / 1.0))
+        if opt.get("worn"):  # hueso que ha recibido lo suyo: picado, manchado y con grietas que lo cruzan
+            _, _, gap = facets(cube, flat(p, face), 4.2)
+            v -= 0.30 if gap < 0.34 else 0.0
+            v -= 0.16 if noise(name, face, "picado", int(p[0]), int(p[1]), int(p[2])) > 0.86 else 0.10 * noise(name, face, "mancha", int(p[0] / 2), int(p[1] / 2), int(p[2] / 2))
     elif mat == "copper":  # cobre viejo: chorretones de cardenillo que bajan, remaches y el canto pelado, que es lo más claro
         wide = int((p[0] if axis != 0 else p[2]) * SCALE)
         run = noise(name, axis, wide // 2)
@@ -456,6 +474,15 @@ def tone(cube, face, p, s, t):
         v = 0.58 + opt.get("shade", 0.0) * 1.3 + LIGHT[face] * opt.get("sun", 1.5) - 0.20 * side ** 4 + 0.16 * (p[1] / h - 0.5) + 0.05 * (n - 0.5) + (0.05 if noise(name, axis, "hebra", int(p[k] * SCALE), int(p[long] / 5)) > 0.8 else 0.0)
         v -= 0.15 if crust and gap > 0.8 else 0.0
         v += 0.11 if crust and 0.8 >= gap > 0.25 else -0.26 if gap < 0.5 and noise(name, "grieta", *sorted((cell, near))) > 0.66 else 0.0
+    elif mat == "gash":  # carne de monstruo: trozos duros que no casan, cada uno de un tono y con el canto de arriba claro, el surco hondo entre medias y tendones a lo largo
+        long = opt.get("along", max(range(3), key=lambda a: size[a]))
+        k = [i for i in range(3) if i not in (axis, long)][0] if long != axis else (0 if axis != 0 else 2)
+        cell, near, gap, split = torn_flesh(cube, face, p)
+        v = 0.47 + opt.get("shade", 0.0) + LIGHT[face] * 1.3 + 0.24 * (noise(name, "trozo", *cell) - 0.5) + 0.05 * (n - 0.5)
+        v += 0.10 if noise(name, axis, "tendón", int(p[k]), int((p[long] + 5 * noise(name, int(p[k]))) / 6)) > 0.74 else 0.0
+        v += -0.30 if gap < 0.75 else 0.13 if gap < 1.5 and (near[1], near[0]) > (cell[1], cell[0]) else 0.0
+        v += 0.14 if axis != 1 and p[1] > h - 1 and h > 3 else -0.12 if axis != 1 and p[1] < 1 and h > 3 else 0.0
+        v = 0.62 if split == 2 else 0.45 if split else v
     elif mat == "jet":  # negro y pulido: casi sin luz, menos un brillo cuadrado arriba y su reflejo por abajo
         up = p[1] / h if axis != 1 else 1 - p[2] / d if face == "up" else p[2] / d
         side = p[0] / w if axis != 0 else p[2] / d
@@ -641,6 +668,9 @@ def main():
                         continue
                     if cube["mat"] == "zigzag":
                         owner[y, x] = zigzag(cube, face, p)
+                    split = torn_flesh(cube, face, p)[3] if cube["mat"] == "gash" else 0
+                    if split:
+                        owner[y, x] = cube["opt"]["seam"]
                     k = quantize(tone(cube, face, p, s, t))
                     art[y, x] = (k, k, k, 255)
                     if cube["mat"] == "smoke" and edge(p, cube["size"], AXIS[face]) < 0.8 and noise(cube["name"], face, "hueco", x, y) < 0.42:
@@ -665,7 +695,9 @@ def main():
                         else:
                             glow[y, x] = (k, k, k, 255)
                         continue
-                    if cube["opt"].get("glow"):
+                    if split == 2:
+                        glow[y, x] = (k, k, k, 230)
+                    elif cube["opt"].get("glow"):
                         glow[y, x] = (k, k, k, max(110, k) if cube["mat"] == "core" else 255)
                     elif cube["mat"] in shine:
                         glow[y, x] = (k, k, k, shine[cube["mat"]](p[0] / cube["size"][0], k))

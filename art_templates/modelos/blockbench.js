@@ -180,6 +180,14 @@
         return saved.length; // lo que hay que pasar en from para seguir
     };
 
+    // Momentos sueltos, para mirar posturas mientras se hacen: [['idle', 0], ['claws', 0.25], …]. Los junta «mirar.py momentos 1»
+    T.few = (list, turn, tilt, at, size, w = 640, h = 480) => {
+        const dir = empty(OUT + 'video/');
+        list.forEach(([name, t], i) => { T.pose(name, t); T.shot(`${dir}${String(i).padStart(4, '0')}.png`, turn, tilt, at, size, w, h); });
+        fs.writeFileSync(dir + 'clip.json', JSON.stringify(list));
+        return list.length;
+    };
+
     // Un grupo en negro, antes de vestirlo: cada modelo entero a la misma escala y, de cerca, desde dos lados. Qué modelos y en qué postura, en siluetas.json; las junta siluetas.py.
     T.blacks = (group, side = 900) => {
         const g = JSON.parse(fs.readFileSync(REPO + 'art_templates/modelos/siluetas.json', 'utf8'))[group], dir = empty(OUT + group + '_siluetas/');
