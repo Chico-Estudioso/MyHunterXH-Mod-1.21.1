@@ -111,7 +111,8 @@ public final class AuraNodes {
         if (sees(p)) {
             LivingEntity looked = Aim.target(p, SEEN);
             for (LivingEntity t : Aim.near(p, SEEN)) {
-                if (!Aim.hostile(t) && t != looked || !p.hasLineOfSight(t)) continue;
+                // A quien no se ve, tampoco se le ven los nodos: lo delatarían.
+                if (!Aim.hostile(t) && t != looked || t.isInvisible() || !p.hasLineOfSight(t)) continue;
                 for (Spot s : of(t)) out.add(new NodesPacket.Node(t.getId(), s.side, s.high));
             }
         }

@@ -896,16 +896,16 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue strikeSeriesEvery;
     public final ModConfigSpec.DoubleValue strikeSeriesDrain;
     public final ModConfigSpec.IntValue strikeSeriesSilence;
-    public final ModConfigSpec.IntValue strikeGateTicks;
-    public final ModConfigSpec.IntValue strikeGateLast;
-    public final ModConfigSpec.IntValue strikeGateEvery;
-    public final ModConfigSpec.DoubleValue strikeGateSpeed;
-    public final ModConfigSpec.DoubleValue strikeGateDamage;
-    public final ModConfigSpec.DoubleValue strikeGateDamageLast;
-    public final ModConfigSpec.DoubleValue strikeGateLife;
-    public final ModConfigSpec.DoubleValue strikeGateFloor;
-    public final ModConfigSpec.IntValue strikeGateRest;
-    public final ModConfigSpec.IntValue strikeGateDays;
+    public final ModConfigSpec.IntValue strikeEightTicks;
+    public final ModConfigSpec.IntValue strikeEightLast;
+    public final ModConfigSpec.IntValue strikeEightEvery;
+    public final ModConfigSpec.DoubleValue strikeEightSpeed;
+    public final ModConfigSpec.DoubleValue strikeEightDamage;
+    public final ModConfigSpec.DoubleValue strikeEightDamageLast;
+    public final ModConfigSpec.DoubleValue strikeEightLife;
+    public final ModConfigSpec.DoubleValue strikeEightFloor;
+    public final ModConfigSpec.IntValue strikeEightRest;
+    public final ModConfigSpec.IntValue strikeEightDays;
 
     private NenConfig(ModConfigSpec.Builder b) {
         b.comment("MyHunterXH - configuracion del sistema de Nen").push("regen");
@@ -1390,16 +1390,16 @@ public final class NenConfig {
         strikeSeriesEvery = b.comment("Sesenta y cuatro golpes: ticks entre dos compases").defineInRange("sixty_four_every", 10, 7, 40);
         strikeSeriesDrain = b.comment("Sesenta y cuatro golpes: parte del aura maxima que quita cada golpe en un nodo. A un jefe, un tercio").defineInRange("sixty_four_drain", 0.04, 0.0, 1.0);
         strikeSeriesSilence = b.comment("Sesenta y cuatro golpes: ticks sin Nen si no se falla ninguno").defineInRange("sixty_four_silence_ticks", 120, 0, 72000);
-        strikeGateTicks = b.comment("Ocho nodos: ticks que se quedan abiertos, desde el primero").defineInRange("eight_ticks", 400, 20, 72000);
-        strikeGateLast = b.comment("Ocho nodos: ticks que da el octavo desde que se abre").defineInRange("eight_last_ticks", 300, 20, 72000);
-        strikeGateEvery = b.comment("Ocho nodos: ticks entre abrir uno y el siguiente").defineInRange("eight_every_ticks", 20, 0, 1200);
-        strikeGateSpeed = b.comment("Ocho nodos: velocidad de mas con cada uno, en partes").defineInRange("eight_speed", 0.03, 0.0, 1.0);
-        strikeGateDamage = b.comment("Ocho nodos: dano de los golpes de mas con cada uno, en partes").defineInRange("eight_damage", 0.05, 0.0, 1.0);
-        strikeGateDamageLast = b.comment("Ocho nodos: dano de mas del octavo, encima de lo suyo").defineInRange("eight_damage_last", 0.15, 0.0, 1.0);
-        strikeGateLife = b.comment("Ocho nodos: parte de la vida maxima que quita cada uno por segundo").defineInRange("eight_life", 0.005, 0.0, 1.0);
-        strikeGateFloor = b.comment("Ocho nodos: con menos de esta parte de la vida se cierran solos").defineInRange("eight_floor", 0.15, 0.01, 1.0);
-        strikeGateRest = b.comment("Ocho nodos: ticks de recarga que suma cada uno que se abrio").defineInRange("eight_rest_ticks", 100, 0, 72000);
-        strikeGateDays = b.comment("Ocho nodos: dias de Minecraft sin Nen tras abrir el octavo. Cada noche dormida quita medio").defineInRange("eight_days", 3, 0, 1000);
+        strikeEightTicks = b.comment("Ocho nodos: ticks que se quedan abiertos, desde el primero").defineInRange("eight_ticks", 400, 20, 72000);
+        strikeEightLast = b.comment("Ocho nodos: ticks que da el octavo desde que se abre").defineInRange("eight_last_ticks", 300, 20, 72000);
+        strikeEightEvery = b.comment("Ocho nodos: ticks entre abrir uno y el siguiente").defineInRange("eight_every_ticks", 20, 0, 1200);
+        strikeEightSpeed = b.comment("Ocho nodos: velocidad de mas con cada uno, en partes").defineInRange("eight_speed", 0.03, 0.0, 1.0);
+        strikeEightDamage = b.comment("Ocho nodos: dano de los golpes de mas con cada uno, en partes").defineInRange("eight_damage", 0.05, 0.0, 1.0);
+        strikeEightDamageLast = b.comment("Ocho nodos: dano de mas del octavo, encima de lo suyo").defineInRange("eight_damage_last", 0.15, 0.0, 1.0);
+        strikeEightLife = b.comment("Ocho nodos: parte de la vida maxima que quita cada uno por segundo").defineInRange("eight_life", 0.005, 0.0, 1.0);
+        strikeEightFloor = b.comment("Ocho nodos: con menos de esta parte de la vida se cierran solos").defineInRange("eight_floor", 0.15, 0.01, 1.0);
+        strikeEightRest = b.comment("Ocho nodos: ticks de recarga que suma cada uno que se abrio").defineInRange("eight_rest_ticks", 100, 0, 72000);
+        strikeEightDays = b.comment("Ocho nodos: dias de Minecraft sin Nen tras abrir el octavo. Cada noche dormida quita medio").defineInRange("eight_days", 3, 0, 1000);
         b.pop();
 
         b.push("mau");

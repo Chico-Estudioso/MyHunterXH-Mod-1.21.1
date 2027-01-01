@@ -265,7 +265,7 @@ public final class StrikeTests {
         }).on(25, () -> {
             EightNodes.shut(s.p);
             debt[0] = EightNodes.owed(s.cap());
-            s.check(debt[0] == NenConfig.COMMON.strikeGateDays.get() * EightNodes.DAY && s.cap().getCollapseLockout() >= debt[0], "Cerrarlos no lo cobra: " + debt[0]);
+            s.check(debt[0] == NenConfig.COMMON.strikeEightDays.get() * EightNodes.DAY && s.cap().getCollapseLockout() >= debt[0], "Cerrarlos no lo cobra: " + debt[0]);
             s.check(!s.use("node_fist"), "Sin Nen sigue lanzando");
         }).on(30, () -> {
             NeoForge.EVENT_BUS.post(new PlayerWakeUpEvent(s.p, false, false));

@@ -61,7 +61,7 @@ public final class EightNodes implements MauEffects.Active {
     private EightNodes(ServerPlayer p) {
         this.p = p;
         this.level = p.serverLevel();
-        this.left = NenConfig.COMMON.strikeGateTicks.get();
+        this.left = NenConfig.COMMON.strikeEightTicks.get();
     }
 
     private static @Nullable EightNodes of(ServerPlayer p) { return BY.get(p.getUUID()); }
@@ -121,16 +121,16 @@ public final class EightNodes implements MauEffects.Active {
 
     /** El octavo: dura lo suyo, y lo que cuesta se apunta ya. */
     private void last() {
-        left = NenConfig.COMMON.strikeGateLast.get();
-        NenCapabilityProvider.get(p).setHatsuCooldown(OWED, left + NenConfig.COMMON.strikeGateDays.get() * DAY);
+        left = NenConfig.COMMON.strikeEightLast.get();
+        NenCapabilityProvider.get(p).setHatsuCooldown(OWED, left + NenConfig.COMMON.strikeEightDays.get() * DAY);
     }
 
-    private static double floor() { return NenConfig.COMMON.strikeGateFloor.get(); }
+    private static double floor() { return NenConfig.COMMON.strikeEightFloor.get(); }
 
     private void strengthen(int nodes) {
         NenConfig c = NenConfig.COMMON;
-        Races.set(p, Attributes.MOVEMENT_SPEED, SPEED, nodes * c.strikeGateSpeed.get(), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        Races.set(p, Attributes.ATTACK_DAMAGE, FORCE, nodes * c.strikeGateDamage.get() + (nodes == ALL ? c.strikeGateDamageLast.get() : 0), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        Races.set(p, Attributes.MOVEMENT_SPEED, SPEED, nodes * c.strikeEightSpeed.get(), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        Races.set(p, Attributes.ATTACK_DAMAGE, FORCE, nodes * c.strikeEightDamage.get() + (nodes == ALL ? c.strikeEightDamageLast.get() : 0), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
     }
 
     /** Su pantalla tiene que saber que están abiertos, para enseñar lo que cuesta el siguiente. */
@@ -148,7 +148,7 @@ public final class EightNodes implements MauEffects.Active {
         age++;
         if (age % 4 == 0) HatsuLook.sparks("eight_nodes", () -> level.sendParticles(Dust.of(Dust.mix(GOLD, HOT, open / (float) ALL), 0.9F + open * 0.06F), p.getX(), p.getY(0.55), p.getZ(), open, 0.3, 0.45, 0.3, 0));
         if (age % 20 != 0) return true;
-        float least = (float) (p.getMaxHealth() * floor()), now = p.getHealth() - (float) (p.getMaxHealth() * open * NenConfig.COMMON.strikeGateLife.get());
+        float least = (float) (p.getMaxHealth() * floor()), now = p.getHealth() - (float) (p.getMaxHealth() * open * NenConfig.COMMON.strikeEightLife.get());
         p.setHealth(Math.max(Math.min(p.getHealth(), least), now)); // se paga con vida, pero no mata
         if (open > 4) HatsuLook.sound(level, p.position(), SoundEvents.WARDEN_HEARTBEAT, 0.8F, 0.8F + open * 0.08F);
         if (p.getHealth() > least) return true;
@@ -172,8 +172,8 @@ public final class EightNodes implements MauEffects.Active {
         INenCapability cap = NenCapabilityProvider.get(p);
         cap.setHatsuCooldown(OPEN, 0);
         HatsuTechnique.applyCooldown(cap, HatsuRegistry.get("eight_nodes"));
-        cap.setHatsuCooldown("eight_nodes", cap.getHatsuCooldown("eight_nodes") + open * NenConfig.COMMON.strikeGateRest.get());
-        if (open == ALL) cap.setHatsuCooldown(OWED, NenConfig.COMMON.strikeGateDays.get() * DAY);
+        cap.setHatsuCooldown("eight_nodes", cap.getHatsuCooldown("eight_nodes") + open * NenConfig.COMMON.strikeEightRest.get());
+        if (open == ALL) cap.setHatsuCooldown(OWED, NenConfig.COMMON.strikeEightDays.get() * DAY);
         if (owed(cap) > 0) collect(p, cap);
         if (p.hasDisconnected()) return;
         HatsuLook.sound(level, p.position(), SoundEvents.BEACON_DEACTIVATE, 0.9F, 0.7F);

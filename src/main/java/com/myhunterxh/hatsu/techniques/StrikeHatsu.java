@@ -1,6 +1,7 @@
 package com.myhunterxh.hatsu.techniques;
 
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.entity.Boss;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
 import com.myhunterxh.hatsu.HatsuLook;
@@ -59,7 +60,7 @@ public final class StrikeHatsu {
                     if (!t.hurt(p.damageSources().playerAttack(p), dmg)) continue;
                     hit = true;
                     NenControl.bind(t, c().strikeKickDown.get());
-                    if (again) pushAway(p, t, 0.6);
+                    if (again && !Boss.is(t)) pushAway(p, t, 0.6);
                 }
                 Vec3 look = p.getLookAngle();
                 p.setDeltaMovement(again ? look.x * 0.7 : p.getDeltaMovement().x, 0.34, again ? look.z * 0.7 : p.getDeltaMovement().z);
@@ -95,12 +96,12 @@ public final class StrikeHatsu {
 
             @Override public boolean isCopyable() { return false; }
             @Override public float costNow(INenCapability cap) { return super.costNow(cap) * (EightNodes.isOpen(cap) ? NEXT : 1); }
-            @Override public int restTicks(INenCapability cap) { return EightNodes.isOpen(cap) ? c().strikeGateEvery.get() : super.restTicks(cap); }
+            @Override public int restTicks(INenCapability cap) { return EightNodes.isOpen(cap) ? c().strikeEightEvery.get() : super.restTicks(cap); }
             // Cada pulsación, un nodo. Agachado, los cierra: no cuesta, y la recarga la pone él.
             @Override public boolean execute(ServerPlayer p, INenCapability cap) {
                 if (p.isShiftKeyDown() && EightNodes.shut(p)) return false;
                 String why = EightNodes.next(p);
-                if (why != null) return fail(p, why, c().strikeGateDays.get());
+                if (why != null) return fail(p, why, c().strikeEightDays.get());
                 HatsuLook.blow(p, id()).mode(EightNodes.count(p)).send();
                 return true;
             }
