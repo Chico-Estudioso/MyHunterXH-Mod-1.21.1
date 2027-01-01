@@ -1135,8 +1135,9 @@ public final class ClientCheck {
         HatsuTechnique tech = HatsuRegistry.get(id);
         HatsuCastMode mode = tech.castMode();
         // Los que se mueven con quien los lanza, y los que van detrás de cada proyectil, no se pueden parar.
-        // Ni los que aún no tienen dibujo: lo que se ve es lo que pasa de verdad.
-        boolean held = mode == HatsuCastMode.CHANNELED, drawn = HatsuLook.has(id), live = held || !drawn || Set.of("bungee_gum", "nen_volley", "brazo_cable", "mollogones").contains(id) || how.equals("tres-");
+        boolean held = mode == HatsuCastMode.CHANNELED, live = held || Set.of("bungee_gum", "nen_volley", "brazo_cable", "mollogones").contains(id) || how.equals("tres-");
+        // Los que esperan su dibujo solo llevan partículas: no hay nada que parar, y las fotos van en tiempo real.
+        boolean drawn = HatsuLook.has(id);
         String name = "hatsu-" + id.replace('_', '-') + "-" + how;
         boolean block = how.equals("bloque-") || id.equals("gallery_fake"); // no van a por nadie, sino a por un bloque
         then(4, () -> {
@@ -1193,14 +1194,14 @@ public final class ClientCheck {
             if (block) server(p -> p.setXRot(18));
         });
         then(4, () -> {
-            if (!live && mode != HatsuCastMode.CHARGE) HatsuRenderer.still(shots[0].at);
+            if (drawn && !live && mode != HatsuCastMode.CHARGE) HatsuRenderer.still(shots[0].at);
             PacketDistributor.sendToServer(mode == HatsuCastMode.CHARGE ? new StartChargePacket(id) : mode == HatsuCastMode.INSTANT ? new ActivateHatsuPacket(id) : new StartCastPacket(id));
         });
         if (mode == HatsuCastMode.CHARGE) {
             if (how.isEmpty() && !id.equals("copy_object")) then(1, () -> watch(mc, home[0], new double[] {-4.4, 2.2, 4.8}, new double[] {0, 2.5, 0.2}));
             then(18, () -> photo(mc, name + "carga"));
             then(32, () -> { photo(mc, name + "llena"); if (how.isEmpty()) watch(mc, home[0], eye, to); });
-            then(2, () -> loose(id, live ? Double.NaN : shots[0].at));
+            then(2, () -> loose(id, live || !drawn ? Double.NaN : shots[0].at));
         } else if (mode == HatsuCastMode.CAST_TIME) {
             then(tech.castTimeTicks() - 3, () -> photo(mc, name + "carga"));
             then(3, () -> { });
@@ -1210,7 +1211,7 @@ public final class ClientCheck {
         for (int i = 0; i < shots.length; i++) {
             Shot now = shots[i], next = i + 1 < shots.length ? shots[i + 1] : null, last = i == 0 ? null : shots[i - 1];
             // Lo que vuela tiene que haber llegado; lo que abre el suelo, que no lo haya abierto aún.
-            int wait = live ? (int) Math.round((now.at - (last == null ? 0 : last.at)) * 20) : last == null ? Looks.of(id).flies() > 0 ? 18 : 7 : now.again && !last.again ? id.equals("aura_sense") || id.equals("control_sangre") ? 16 : 8 : 5;
+            int wait = !drawn ? Math.max(1, (int) Math.round((now.at - (last == null || now.again && !last.again ? 0 : last.at)) * 20)) : live ? (int) Math.round((now.at - (last == null ? 0 : last.at)) * 20) : last == null ? Looks.of(id).flies() > 0 ? 18 : 7 : now.again && !last.again ? id.equals("aura_sense") || id.equals("control_sangre") ? 16 : 8 : 5;
             boolean shot = now.name.equals("devuelve");
             if (shot) then(wait - 3, () -> server(p -> { // una flecha, para que haya algo que devolver
                 for (WorldNpcEntity e : p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(12))) {
@@ -1224,7 +1225,7 @@ public final class ClientCheck {
                 photo(mc, name + now.name);
                 if (drawn && HatsuRenderer.loosed() == 0 && (held || !live || last == null)) error("No se dibuja " + id + " (" + name + now.name + ")");
                 if (live) return;
-                HatsuRenderer.still(next == null ? Double.NaN : next.at);
+                if (drawn) HatsuRenderer.still(next == null ? Double.NaN : next.at);
                 if (next != null && next.again && !now.again && how.equals("latigo-")) server(p -> p.setShiftKeyDown(true));
                 if (next != null && next.again && !now.again) PacketDistributor.sendToServer(new ActivateHatsuPacket(id));
             });
