@@ -548,6 +548,7 @@ Pedido por el autor el 2026-12-31. Diseño: [`DISENO-GIGANTES.md`](DISENO-GIGANT
 | E4 | Modelos de los [Guardianes](blockbench/GENTE.md): hechos los seis cuerpos, sin enganchar | 🔨 |
 | E5 | Modelos de los 7 jefes: cuerpos hechos, sin enganchar | 🔨 |
 | E6 | Los doce de la serie que siguen sin modelo (Gon, Killua, Kurapika, Leorio, Netero, Biscuit, Silva, Ging, Morel, Shizuku, Kortopi y Pairo): sencillos, de una plantilla y con su textura de siempre | ⬜ |
+| E9 | [La máquina que vigila la Caldera apagada](blockbench/CALDERA.md): hecho el cuerpo, sin enganchar | 🔨 |
 | E7 | Los 16 objetos que abren una interfaz o se empuñan, en 3D en la mano ([receta](blockbench/RECETA-OBJETOS.md)) | 🔀 #337, en `main` |
 | U1 | Estilo común de pantallas (`NenScreen`, `PickScreen`) | 🔀 #302 |
 | U2 | Pantallas de personaje | 🔀 #302 |
@@ -1098,7 +1099,8 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Arreglado en la plantilla:** una pieza dibujada recta hacia arriba salía colgando hacia abajo. Comprobado con los otros diez personajes: salen idénticos.
 - **Decidido por el autor:** los NPC corrientes no tienen que ser espectaculares. Los Púrpura y los guardianes van con cuerpo de jugador, algo más grandes, con algún detalle y el trabajo puesto en la textura. De los instructores y aliados, los doce que salen en la serie y no tienen modelo: sencillos, de una plantilla y con la textura que ya tienen, retocada sin cambiar cómo son. Nadie más. Las texturas genéricas (los Púrpura, los guardianes y Silva) se hacen nuevas y no tienen que parecerse a la vieja.
 - **Fuera de la lista:** las formas de las razas y las de los Hatsus, que ya están hechas.
-- **Orden hasta el siguiente lote:** los doce de la serie · la máquina de la Caldera.
+- **Hecha también** [la máquina de la Caldera apagada](blockbench/CALDERA.md): 33 huesos, 258 cubos y 26 animaciones. Sin enganchar y sin probar en el juego.
+- **Queda de este lote:** los doce de la serie, sin hacer.
 - **Pendiente:** el visto bueno de los siete del Corazón Carmesí y los seis Guardianes y, con él, [engancharlos](blockbench/CARMESI.md#para-engancharlos). **Nadie los ha visto en el juego.**
 
 ### 2027-01-01 — El Sangrador, con su cuerpo

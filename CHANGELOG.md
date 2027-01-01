@@ -40,6 +40,8 @@ habilidad nata, cuando el autor apruebe las bestias jugando.
 
 **Los seis Guardianes de Pórpora, con su cuerpo.** Todavía no salen en el juego. Son las estatuas de la avenida del Palacio: piedra, máscara de mármol y, por las grietas, la luz de su tipo de Nen. El Centinela lleva escudo; el Alquimista, un alambique a la espalda; dentro del Espectro no hay nadie; el Conjurador carga un aro de luz; el Titiritero, un muñeco; y la Vidente ve con el ojo de su mitra.
 
+**La máquina que vigila la Caldera apagada, con su cuerpo.** Tampoco sale todavía. Una caldera de cobre con patas de hierro, el sello de la mano abierta en el pecho, un farol por cabeza y la pala del carbón en un brazo.
+
 ## [0.133.0] — En preparación — Las seis alfas, con su cuerpo (#357)
 
 **Todavía no se ven en el juego.** Cada golpe tiene su aviso, y se distingue de los demás.

@@ -4,6 +4,7 @@
 //     const { m, T, save } = require('./sencillo')('gon', { detail: 1, over: ['hat'], speed: 0.3, scale: 1, stance: { right_arm: [6, 0, 4] } });
 //     m.box('head', 'pelo_1', [-4, 31, -4], [8, 3, 3], 'piel', { r: [20, 0, 0], o: [0, 31, 0] });     ← detalles; todo lo pinta pieles/<id>.py por su nombre. Lo que lleve right_, con m.mirror() al final no: usar pair()
 //     T.hang(['capa_1', 'capa_2'], { tip: [0, 4, 3] });                                                ← lo que cuelga (tela.js), ya con las medidas de este tamaño
+//     cloth('capa', 'body', [0, 23, 2.5], 8, [6, 6]);                                                             ← un paño que cuelga: de dónde, lo ancho y el largo de cada tramo
 //     save();
 //
 // over: qué partes llevan la segunda capa de la skin (hat, jacket, sleeves, pants). speed: la del NPC en ModWorldNpcs, para que los pies no patinen. scale: a cuánto se dibujará en el juego.
@@ -23,7 +24,7 @@ module.exports = (id, { tex = [128, 64], detail = 1, over = [], speed = 0.28, sc
     h.bones(m);
     for (const [bone, from, size, uv, name, uv2, i] of PARTS) {
         m.box(bone, bone, from, size, 'piel', { opt: { at: uv } });
-        if (over.some(o => name.endsWith(o.replace(/s$/, '')) || name === o)) m.box(bone, name, from, size, 'piel', { i, opt: { at: uv2 } });
+        if (over.some(o => name.includes(o.replace(/s$/, '')))) m.box(bone, name, from, size, 'piel', { i, opt: { at: uv2 } });
     }
     const T = require('./tela').of(m, { floor: 0.25 }), hang = T.hang;
     T.hang = (names, o) => hang(names, { soft: 0.7, weight: 80, air: 3, wind: 9, thick: 0.3, error: 0.6, back: 9, ...o });
@@ -35,6 +36,18 @@ module.exports = (id, { tex = [128, 64], detail = 1, over = [], speed = 0.28, sc
         m.box(other(bone), other(name), [-from[0] - size[0], from[1], from[2]], size, mat, { ...o, r: o.r && flip(o.r), o: o.o && [-o.o[0], o.o[1], o.o[2]], opt: { ...o.opt, mirrored: true } });
     };
 
+    // Un paño que cuelga: nombre, de qué hueso, el punto de arriba, lo ancho y el largo de cada tramo. turn: de lado. deep: lo gordo, para el pelo
+    const cloth = (name, parent, [x, y, z], wide, lengths, { turn = false, deep = 1, ...more } = {}) => {
+        const names = [], W = Array.isArray(wide) ? wide : lengths.map(() => wide), side = W[0] / 2;
+        lengths.forEach((l, i) => {
+            const b = `${name}_${i + 1}`, w = W[i];
+            m.bone(b, names[i - 1] || parent, [x, y, z]);
+            m.box(b, b, turn ? [x - deep / 2, y - l - 0.2, z - w / 2] : [x - w / 2, y - l - 0.2, z - deep / 2], turn ? [deep, l, w] : [w, l, deep], 'piel', { i: 0.12 - i * 0.05 });
+            names.push(b); y -= l;
+        });
+        T.hang(names, { tip: [x, y, z], soft: 0.72, weight: 170, air: 7, wind: 12, side: turn ? [0, 0, side] : [side, 0, 0], ...more });
+        return names;
+    };
     const at = (b, v = [0, 0, 0], k = 1) => v.map((x, i) => round(x + (stance[b] || [0, 0, 0])[i] * k));
     // La cadera, a la altura justa para que el pie de apoyo toque el suelo con el talón o con la punta, según hacia dónde vaya la pierna
     const low = a => LEG * Math.cos(a * RAD) + (a > 0 ? heel : toe) * Math.sin(Math.abs(a) * RAD), stand = (...legs) => round(Math.max(...legs.map(low)) - LEG);
@@ -83,5 +96,5 @@ module.exports = (id, { tex = [128, 64], detail = 1, over = [], speed = 0.28, sc
         T.all();
         m.save(process.argv[2]);
     };
-    return { m, T, pair, save };
+    return { m, T, pair, cloth, save };
 };

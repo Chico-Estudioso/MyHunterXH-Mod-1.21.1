@@ -329,7 +329,7 @@ soldado de humo.
 
 Después: Calamidades ([lo que hace cada una y de dónde partir](blockbench/CALAMIDADES.md)) · el Primero (con bocetos, lo elige él) · los siete jefes ([cuerpos hechos](blockbench/JEFES.md)) · las seis alfas ([cuerpos hechos](blockbench/ALFAS.md)) · el Corazón Carmesí ([hecho entero](blockbench/CARMESI.md)) · los Guardianes ([hechos los seis](blockbench/GENTE.md)).
 
-**Lo que queda de este lote** (autor, 2027-01-01): los doce de la serie sin modelo · la máquina de la Caldera. Salvo la máquina, todos **sencillos**: cuerpo de jugador y el trabajo en la textura.
+**Lo que queda de este lote** (autor, 2027-01-01): los doce de la serie sin modelo. [La máquina de la Caldera](blockbench/CALDERA.md) ya está. Van **sencillos**: cuerpo de jugador y el trabajo en la textura.
 
 ### Qué tiene que traer cada modelo
 
