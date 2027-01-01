@@ -98,16 +98,15 @@ public final class Tactics {
     private void look() {
         begun = true;
         on = isMine();
-        known = EnumSet.noneOf(Tactic.class);
-        if (!on) return;
-        int level = Minds.level(foe);
-        boolean nen = Minds.isAwake(foe);
-        for (Tactic t : Tactic.values()) if (t.isKnown(foe.getType(), level, nen)) known.add(t);
-        if (foe.shoots()) { // de lejos, ni se te echa encima ni tiene con qué darte de cerca
-            known.remove(Tactic.LUNGE);
-            known.remove(Tactic.KO);
-        }
-        if (foe.squad() != null && foe.squad().isPosted(foe)) known.removeAll(EnumSet.of(Tactic.STEPS, Tactic.LUNGE, Tactic.KO, Tactic.ZETSU)); // de ahí arriba no se baja
+        known = known();
+    }
+
+    /** Lo que sabe ahora mismo, con el nivel que lleva y donde está. */
+    public Set<Tactic> known() {
+        if (!isMine()) return Set.of();
+        Set<Tactic> out = Tactic.of(foe.getType(), Minds.level(foe), Minds.isAwake(foe), foe.shoots());
+        if (foe.squad() != null && foe.squad().isPosted(foe)) out.removeAll(EnumSet.of(Tactic.STEPS, Tactic.LUNGE, Tactic.KO, Tactic.ZETSU)); // de ahí arriba no se baja
+        return out;
     }
 
     /** Para probar: que pelee así, o que no. Con null, lo que le toque. */

@@ -41,7 +41,7 @@ import java.util.List;
 /**
  * El Aliento de una Calamidad. No hay enemigo: se aguanta de pie, dentro del círculo de su guarida, hasta que vuelve a dormirse.
  * Cada una pide su técnica y castiga a su manera; las zonas del suelo son exactamente las que hacen daño ({@link CueArea}).
- * Las que ya tienen cuerpo se ven en el foso ({@link CalamityEntity}): acompañan cada aviso, y ni pegan ni reciben.
+ * Su cuerpo ({@link CalamityEntity}) despierta donde dormía y acompaña cada aviso: ni pega ni recibe.
  */
 public final class BreathEncounter extends StoryEncounter {
 
@@ -174,7 +174,7 @@ public final class BreathEncounter extends StoryEncounter {
                     "§8[Objetivo] §fEl gas lo llena todo menos unos huecos, y los huecos solo se ven con §bGyo§f.");
             case GRIETA -> List.of("§8§o(Algo muy grande se acurruca a tu alrededor. No aprieta. Todavía no.)",
                     "§8[Objetivo] §fTira de ti hacia el centro. No te dejes. Cuando te abrace, §6Ken§f.");
-            case FRAGUAS -> List.of("§8§o(El martillo no para. Nunca ha parado. Sube otra vez, y esta vez te mira a ti.)",
+            case FRAGUAS -> List.of("§8§o(El martillo se levanta del suelo. Sube otra vez, y esta vez te mira a ti.)",
                     "§8[Objetivo] §fPega de tres en tres. Y cada poco §6tizna la postura§f que llevas: §lcámbiala§r§f antes de que baje.");
             case MAR_COLGANTE -> List.of("§8§o(El agua no se mueve. Tú sí te mueves, y tu reflejo llega tarde.)",
                     "§8[Objetivo] §fLo que ves en el suelo es el §breflejo§f: el golpe cae §ljusto al otro lado§r§f del círculo. Con el §bEn§f ves también el de verdad.");
@@ -188,13 +188,12 @@ public final class BreathEncounter extends StoryEncounter {
     @Override
     protected void cleanup() {
         ground.restore();
-        if (body != null) body.flee(); // si se ha ganado, onWin la deja dormirse en su sitio
+        if (body != null) body.sleep();
     }
 
     @Override
     protected void onWin(ServerPlayer p) {
         INenCapability cap = NenCapabilityProvider.get(p);
-        if (body != null) body.sleep();
         if (awake) {
             PacketDistributor.sendToPlayer(p, BossCuePacket.CLEAR);
             burst(ParticleTypes.END_ROD, 160, 5);

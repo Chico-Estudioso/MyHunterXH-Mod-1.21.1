@@ -74,9 +74,11 @@ public final class TacticTests {
         for (Tactic t : Tactic.values()) {
             int from = t.usual();
             if (Tactic.byId(t.id) != t) wrong.add(t.id + " no se encuentra por su nombre");
+            for (String key : new String[] {"", ".text"}) if (!texts.has("tactic.myhunterxh." + t.id + key)) wrong.add("Falta tactic.myhunterxh." + t.id + key);
             if (!t.isKnown(any, from, true) || from > 0 && t.isKnown(any, from - 1, true)) wrong.add(t.id + " no se sabe desde el nivel " + from);
             if (t.isKnown(any, 100, false) == t.needsNen()) wrong.add(t.id + (t.needsNen() ? " lo sabe quien no tiene Nen" : " no lo sabe quien no tiene Nen"));
         }
+        if (!Tactic.read(Tactic.mask(Set.of(Tactic.values()))).equals(List.of(Tactic.values()))) wrong.add("No llega entero a la Tarjeta");
         Map<ResourceKey<EntityType<?>>, Map<Tactic, Integer>> own = BuiltInRegistries.ENTITY_TYPE.getDataMap(Tactic.KNOWN);
         if (own.isEmpty()) wrong.add("No se ha leído foe_tactics.json");
         own.forEach((who, levels) -> {

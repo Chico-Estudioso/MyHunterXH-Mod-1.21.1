@@ -11,6 +11,7 @@ import com.myhunterxh.entity.ai.NenCombatGoal;
 import com.myhunterxh.foe.Awakening;
 import com.myhunterxh.foe.Habit;
 import com.myhunterxh.foe.Habits;
+import com.myhunterxh.foe.Tactic;
 import com.myhunterxh.foe.Reflex;
 import com.myhunterxh.giant.GiantEntity;
 import com.myhunterxh.giant.GiantKind;
@@ -398,7 +399,7 @@ public final class RivalSheets {
     // ── Ficha completa ────────────────────────────────────────────────────────
 
     private static RivalSheet sheet(Player me, INenCapability cap, String entity, Component name, NenType type,
-                                    Stats foe, int[] hexagon, float foeDefense, List<Need> needs, Set<Habit> habits) {
+                                    Stats foe, int[] hexagon, float foeDefense, List<Need> needs, Set<Habit> habits, Set<Tactic> tactics) {
         int[] mine = HunterAttributes.values(cap);
         int[] seen = hide(cap, hexagon);
         int worst = -1;
@@ -411,7 +412,7 @@ public final class RivalSheets {
         }
         boolean readsHealth = HunterAttributes.has(cap, HunterAttribute.PERCEPCION, 1);
         return new RivalSheet(entity, name, type, seen, readsHealth ? (float) foe.health : -1.0F, (float) foe.maxHealth,
-                verdictFor(ratio(Self.of(me, cap), foe, foeDefense)), worst, needs, Habit.mask(habits));
+                verdictFor(ratio(Self.of(me, cap), foe, foeDefense)), worst, needs, Habit.mask(habits), Tactic.mask(tactics));
     }
 
     /** Con poca Percepción no se leen los vértices que no se ven a simple vista. */
@@ -441,7 +442,7 @@ public final class RivalSheets {
     private static RivalSheet beyond(String entity, Component name, Verdict verdict, List<Need> needs) {
         int[] all = new int[HunterAttribute.COUNT];
         java.util.Arrays.fill(all, RivalSheet.BEYOND);
-        return new RivalSheet(entity, name, null, all, -1.0F, 1.0F, verdict, -1, needs, 0);
+        return new RivalSheet(entity, name, null, all, -1.0F, 1.0F, verdict, -1, needs, 0, 0);
     }
 
     /** Ficha de alguien que está delante. Otro jugador enseña sus atributos de verdad. */
@@ -460,7 +461,8 @@ public final class RivalSheets {
                 player ? HunterAttributes.values(foeCap) : hexagon(stats),
                 player ? HunterAttributes.auraDefense(foe, foeCap) : foe instanceof NenMentor m && m.isBoss()
                         ? m.getAuraGuard() / NenTier.fromLevel(stats.level).tenResistance() : 1.0F, List.of(),
-                foe instanceof AbstractNenNpc npc ? Habits.shown(npc.habits(), foe instanceof NenMentor || stats.level > 0) : Set.of());
+                foe instanceof AbstractNenNpc npc ? Habits.shown(npc.habits(), foe instanceof NenMentor || stats.level > 0) : Set.of(),
+                foe instanceof WorldNpcEntity npc && npc.mind().tactics() != null ? npc.mind().tactics().known() : Set.of());
     }
 
     /** Ficha de un rival del Bestiario. */
@@ -476,7 +478,14 @@ public final class RivalSheets {
         if (giant != null) return beyond(cap, giant);
         Stats stats = ofEntry(cap, entry);
         return sheet(me, cap, entry.id(), Component.literal(entry.display()), entry.type(), stats, hexagon(stats), 1.0F, needs(self, steps, c -> ofEntry(c, entry)),
-                Habits.shown(Habits.of(entry.id()), ModEntities.mentorDef(entry.id()) != null || stats.level > 0));
+                Habits.shown(Habits.of(entry.id()), ModEntities.mentorDef(entry.id()) != null || stats.level > 0), tactics(entry.id(), stats));
+    }
+
+    /** Lo que sabrá de pelear uno de esos si te lo encuentras suelto: solo los corrientes, y según el nivel al que te sale. */
+    private static Set<Tactic> tactics(String id, Stats stats) {
+        ModWorldNpcs.NpcDef def = ModWorldNpcs.npcDef(id);
+        if (def == null || stats.common < 0 || !NenConfig.COMMON.tacticsOn.get()) return Set.of();
+        return Tactic.of(BuiltInRegistries.ENTITY_TYPE.get(MyHunterXH.id(id)), stats.common, stats.aura, def.ranged());
     }
 
     /** Todos los rivales que conoce, en el orden del Bestiario. */

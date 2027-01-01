@@ -84,6 +84,7 @@ import com.myhunterxh.client.screen.FavorScreen;
 import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.foe.Habit;
 import com.myhunterxh.foe.Habits;
+import com.myhunterxh.foe.Tactic;
 import com.myhunterxh.company.BuildingKind;
 import com.myhunterxh.company.Clan;
 import com.myhunterxh.company.ClanDebug;
@@ -1679,6 +1680,7 @@ public final class ClientCheck {
             photo(mc, "rival-gyo");
             int knows = ClientNenData.reading() == null ? -1 : Habit.read(ClientNenData.reading().habits()).size();
             if (knows != Habits.of("guardia_real").size()) error("Con el Gyo se leen " + knows + " costumbres del Guardia Real");
+            if (ClientNenData.reading() != null && Tactic.read(ClientNenData.reading().tactics()).isEmpty()) error("Con el Gyo no se lee qué sabe de pelear el Guardia Real");
             server(p -> {
                 clear(p);
                 NenCapabilityProvider.get(p).setGyoActiveTicks(0);
@@ -1846,6 +1848,7 @@ public final class ClientCheck {
         }));
         then(6, () -> { });
         screen(mc, "comparar", () -> new HunterCardScreen().against("mercenario_elite", false));
+        screen(mc, "comparar-sabe", () -> new HunterCardScreen().against("mercenario_elite", false).reading());
         for (String who : rivals) screen(mc, "comparar-falta-" + who, () -> new HunterCardScreen().against(who, true));
         then(1, () -> server(p -> {
             rivals.forEach(NenCapabilityProvider.get(p).getBestiaryDiscovered()::remove);

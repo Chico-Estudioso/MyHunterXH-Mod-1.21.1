@@ -123,8 +123,8 @@ public final class CalamityTests {
         helper.succeed();
     }
 
-    /** Sale, nadie le puede dar y, en cuanto el combate la suelta, se va sola. */
-    @GameTest(template = FLOOR, timeoutTicks = 200)
+    /** Nadie le puede dar. En cuanto el combate la suelta se duerme donde estaba, y sin nadie cerca se recoge sola. */
+    @GameTest(template = FLOOR, timeoutTicks = 260)
     public static void nobodyIsLeftBehind(GameTestHelper helper) {
         Vec3 at = helper.absoluteVec(new Vec3(3.5, 2, 3.5));
         Entity who = helper.spawnWithNoFreeWill(EntityType.PIG, 1, 2, 1);
@@ -133,10 +133,36 @@ public final class CalamityTests {
         helper.assertTrue(!body.hurt(helper.getLevel().damageSources().generic(), 1000) && body.isAlive(), "A la Calamidad se le puede hacer daño");
         helper.assertTrue(!body.getType().canSerialize(), "La Calamidad se guarda con el mundo");
         helper.assertTrue(CalamityEntity.rise(helper.getLevel(), null, at, false, who) == null, "Sale una Calamidad sin modelo");
-        helper.runAfterDelay(10, () -> helper.assertTrue(body.isAlive(), "La Calamidad se va antes de tiempo"));
-        helper.runAfterDelay(80, () -> {
-            helper.assertTrue(body.isRemoved(), "La Calamidad se queda sin combate");
+        helper.runAfterDelay(10, () -> helper.assertTrue(body.isAlive() && !body.isAsleep(), "La Calamidad se duerme antes de tiempo"));
+        helper.runAfterDelay(40, () -> helper.assertTrue(body.isAsleep() && !body.isDozing(), "La Calamidad sigue despierta sin combate"));
+        helper.runAfterDelay(125, () -> helper.assertTrue(body.isDozing(), "La Calamidad no se queda dormida"));
+        helper.runAfterDelay(220, () -> {
+            helper.assertTrue(body.isRemoved(), "Nadie recoge a la Calamidad");
             helper.assertTrue(helper.getLevel().getEntities(ModEntities.CALAMITY.get(), e -> e.distanceToSqr(at) < 64).isEmpty(), "Queda una Calamidad");
+            helper.succeed();
+        });
+    }
+
+    /** La que pelea es la misma que dormía: no sale otra, y al acabar vuelve a ser la de antes. */
+    @GameTest(template = FLOOR, timeoutTicks = 200)
+    public static void theSleeperIsTheOneWhoFights(GameTestHelper helper) {
+        Vec3 at = helper.absoluteVec(new Vec3(3.5, 2, 3.5));
+        Entity who = helper.spawnWithNoFreeWill(EntityType.PIG, 1, 2, 1);
+        CalamityEntity asleep = CalamityEntity.doze(helper.getLevel(), CalamityForm.BRION, at, at.add(0, 0, 9));
+        helper.assertTrue(asleep != null && asleep.isDozing(), "Brion no duerme");
+        helper.onEachTick(asleep::keep);
+        helper.runAfterDelay(70, () -> {
+            helper.assertTrue(asleep.isDozing(), "Brion se despierta sola, o se va con alguien cerca");
+            CalamityEntity body = CalamityEntity.rise(helper.getLevel(), CalamityForm.BRION, at, true, who);
+            helper.assertTrue(body == asleep && !body.isAsleep() && body.isAwake() && CalamityEntity.at(helper.getLevel(), at).size() == 1, "Sale otra Brion al lado de la que dormía");
+        });
+        helper.runAfterDelay(110, () -> {
+            helper.assertTrue(asleep.gestures().now() == Move.ROAR || asleep.gestures().done(Move.ROAR) > 0, "Despierta del todo y no grita");
+            asleep.sleep();
+        });
+        helper.runAfterDelay(185, () -> {
+            helper.assertTrue(asleep.isDozing() && asleep.move() == null, "Brion no se vuelve a dormir");
+            asleep.discard();
             helper.succeed();
         });
     }

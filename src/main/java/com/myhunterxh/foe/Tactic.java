@@ -6,6 +6,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.nen.skills.SkillTree;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.EntityType;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -13,7 +14,11 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Lo que sabe de pelear cualquier enemigo corriente, sin que nadie se lo apunte: a cada nivel, lo mismo que sabría quien juega con ese nivel. Cuándo lo
@@ -53,6 +58,13 @@ public enum Tactic implements StringRepresentable {
     @Override
     public String getSerializedName() { return id; }
 
+    public Component title() { return Component.translatable("tactic.myhunterxh." + id); }
+    /** Cuándo lo hace y cómo se le gana, en una línea o dos. */
+    public Component about() { return Component.translatable("tactic.myhunterxh." + id + ".text"); }
+
+    /** Postura o golpe de aura de los que se ven en mitad de la pelea. */
+    public boolean isStance() { return this == REN || this == KEN || this == KO; }
+
     public static Tactic byId(String id) {
         for (Tactic t : values()) if (t.id.equals(id)) return t;
         return null;
@@ -87,6 +99,29 @@ public enum Tactic implements StringRepresentable {
     public boolean isKnown(EntityType<?> type, int level, boolean nen) {
         int from = from(type);
         return from != NEVER && level >= from && (nen || !needsNen());
+    }
+
+    /** Lo que sabe ese tipo de enemigo a ese nivel, sin contar dónde esté ni con quién. */
+    public static Set<Tactic> of(EntityType<?> type, int level, boolean nen, boolean shoots) {
+        Set<Tactic> out = EnumSet.noneOf(Tactic.class);
+        for (Tactic t : values()) if (t.isKnown(type, level, nen)) out.add(t);
+        if (shoots) { // de lejos, ni se te echa encima ni tiene con qué darte de cerca
+            out.remove(LUNGE);
+            out.remove(KO);
+        }
+        return out;
+    }
+
+    public static int mask(Set<Tactic> some) {
+        int mask = 0;
+        for (Tactic t : some) mask |= 1 << t.ordinal();
+        return mask;
+    }
+
+    public static List<Tactic> read(int mask) {
+        List<Tactic> out = new ArrayList<>();
+        for (Tactic t : values()) if ((mask & 1 << t.ordinal()) != 0) out.add(t);
+        return out;
     }
 
     @SubscribeEvent
