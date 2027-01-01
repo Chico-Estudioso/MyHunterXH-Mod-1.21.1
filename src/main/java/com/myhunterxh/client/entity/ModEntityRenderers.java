@@ -40,7 +40,7 @@ public final class ModEntityRenderers {
         event.registerEntityRenderer(ModEntities.KOLUMFLOWER_ROOT.get(), RootRenderer::new);
         ModEntities.ALPHAS.forEach((kind, type) -> event.registerEntityRenderer(type.get(), context -> new AlphaRenderer(context, kind)));
         for (Supplier<EntityType<MentorEntity>> mentor : ModEntities.mentorTypes()) {
-            event.registerEntityRenderer(mentor.get(), NenNpcRenderer::new);
+            event.registerEntityRenderer(mentor.get(), MentorRenderer::new);
         }
         for (Supplier<EntityType<WorldNpcEntity>> npc : ModWorldNpcs.npcTypes()) {
             event.registerEntityRenderer(npc.get(), NenNpcRenderer::new);

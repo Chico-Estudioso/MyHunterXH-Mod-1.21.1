@@ -16,6 +16,7 @@ import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas;
 import com.myhunterxh.hatsu.umbrella.HatsuUpgrades;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.NenType;
+import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.innate.Recall;
@@ -61,6 +62,8 @@ public final class NenCommand {
 
         // /hxh: utilidades de testeo (op nivel 2). No afectan a los gates de produccion.
         // /suceso  → la brújula hacia lo que esté pasando cerca. Es lo que pulsa el aviso del chat
+        // /descolgar  → coge la primera llamada de Gon. Es lo que pulsa el aviso del chat
+        dispatcher.register(Commands.literal("descolgar").executes(ctx -> com.myhunterxh.mentor.meet.Meetings.answer(ctx.getSource().getPlayerOrException()) ? 1 : 0));
         dispatcher.register(Commands.literal("suceso").executes(ctx -> Happenings.guide(ctx.getSource().getPlayerOrException()) ? 1 : 0));
         dispatcher.register(Commands.literal("hxh")
                 .then(Commands.literal("debug")
@@ -223,6 +226,13 @@ public final class NenCommand {
                                 .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.dossier.Rogue.values()).map(com.myhunterxh.dossier.Rogue::id), b))
                                 .executes(ctx -> dossier(ctx.getSource(), StringArgumentType.getString(ctx, "quien"), false))
                                 .then(Commands.literal("cebo").executes(ctx -> dossier(ctx.getSource(), StringArgumentType.getString(ctx, "quien"), true)))))
+                // /hxh instructor <quién>  → su encargo, o su sitio, a unos pasos. Con «deuda», Illumi viene a cobrar
+                .then(Commands.literal("instructor")
+                        .requires(s -> s.hasPermission(2))
+                        .then(Commands.literal("deuda").executes(ctx -> debt(ctx.getSource())))
+                        .then(Commands.argument("quien", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(Teacher.values()).filter(t -> t.gate != Teacher.Gate.BOSS).map(t -> t.id), b))
+                                .executes(ctx -> instructor(ctx.getSource(), StringArgumentType.getString(ctx, "quien")))))
                 // /hxh llamada [quién] [hambre|lobos|bateria]  → alguien que se ha perdido, a unos pasos
                 .then(Commands.literal("llamada")
                         .requires(s -> s.hasPermission(2))
@@ -562,6 +572,28 @@ public final class NenCommand {
         }
         com.myhunterxh.dossier.Dossiers.begin(player, who, true);
         if (now) com.myhunterxh.dossier.Dossiers.lure(player);
+        return 1;
+    }
+
+    private static int instructor(CommandSourceStack source, String id) {
+        ServerPlayer player = source.getPlayer();
+        Teacher who = Teacher.byId(id);
+        if (player == null || who == null || who.gate == Teacher.Gate.BOSS || player.level().dimension() != net.minecraft.world.level.Level.OVERWORLD) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : who == null || who.gate == Teacher.Gate.BOSS ? "cmd.myhunterxh.instructor.unknown" : "cmd.myhunterxh.instructor.far", id));
+            return 0;
+        }
+        com.myhunterxh.mentor.meet.Meetings.jump(player, who);
+        return 1;
+    }
+
+    /** Illumi, ahora mismo, a recordar lo que se le debe. Si no se le debe nada, se le debe. */
+    private static int debt(CommandSourceStack source) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) return 0;
+        var meet = NenCapabilityProvider.get(player).meet();
+        if (meet.debt() == 0) meet.owe(com.myhunterxh.mentor.Bonds.price());
+        com.myhunterxh.mentor.meet.Meetings.remind(player, player.blockPosition().relative(player.getDirection().getOpposite(), 2));
+        NenCapabilityProvider.sync(player);
         return 1;
     }
 

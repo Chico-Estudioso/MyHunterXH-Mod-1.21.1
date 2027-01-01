@@ -32,6 +32,16 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.152.0] — 2027-01-01 — A los instructores se les conoce en persona (#NUEVO)
+
+- **Al acabar el Examen te llama Gon** y te dice quién te puede enseñar. Está cerca de un Puesto de Cazadores, y la brújula te lleva.
+- **Cada uno te pide algo suyo:** sujetar a Gon mientras saca un pez enorme, quitarle la chocolatina a Killua, averiguar quién lleva más rato en la cola de Leorio, guardarle un secreto a Kurapika o cruzar el jardín de Pairo con los ojos cerrados. Son un par de minutos, y fallar no cuesta nada.
+- **Illumi sigue cobrando, pero ahora fía.** Te enseña, y los 2.000 Jenny se los debes. Te los recordará una noche, por detrás.
+- **Siempre hay una misión** que dice qué toca, con lo que llevas hecho, hasta que lanzas tu primer Hatsu.
+- **Los demás instructores** ya no aparecen en la agenda sin más: cuando os lleváis bien, cada uno te habla de alguien que conoce, y decides si vas a verle.
+- **Si ya conocías a alguien,** lo sigues conociendo.
+- Para probar: `/hxh instructor <quién>`.
+
 ## [0.151.0] — 2027-01-01 — Los siete jefes, con su cuerpo (#NUEVO)
 
 - **Hisoka, Illumi, Razor, Pouf, Uvogin, Neferpitou y Meruem salen con su cuerpo,** en su combate y en todos los sitios donde salen: dando clase, en el Coliseo y en las pantallas.

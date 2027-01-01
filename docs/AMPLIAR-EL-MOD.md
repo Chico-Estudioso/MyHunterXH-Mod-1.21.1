@@ -10,6 +10,7 @@ Qué se toca para añadir algo a este mod, en qué orden y quién avisa si te de
 | Una carta | Una línea y un método | [4](#4-una-carta) |
 | Un sonido | Una línea y una función | [5](#5-un-sonido) |
 | Un enemigo corriente, o cambiarle los números | Las cuentas de [`curva.py`](../art_templates/balance/curva.py) | [6](#6-la-dificultad-de-los-enemigos) |
+| Lo que pide un instructor | [`GonErrand`](../src/main/java/com/myhunterxh/mentor/meet/GonErrand.java) | [7](#7-el-encargo-de-un-instructor) |
 
 ## Cómo se trabaja
 
@@ -311,6 +312,61 @@ python3 art_templates/balance/curva.py dibujar                 rehace las gráfi
 su ritmo, `foe_growth.own`; si sabe algo que nadie más, una clase que hereda de `foe/Knack` y su línea en `Knack.of`.
 
 Salió de [`PROPUESTA-DIFICULTAD.md`](PROPUESTA-DIFICULTAD.md).
+
+---
+
+## 7. El encargo de un instructor
+
+Qué pide cada uno está en [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md). Todo lo de conocerlos vive en `mentor/meet/`, y el motor hace solo lo que es igual para todos: la brújula, montarlo al acercarse, recogerlo al irse,
+guardar por dónde vas, la misión, abrir su rama y dar el número.
+
+| | Dónde | Qué |
+|---|---|---|
+| 1 | `mentor/meet/<Quién>Errand` | Una clase que hereda de `Errand`. Es lo único que se escribe de verdad |
+| 2 | `mentor/meet/Meetings` | Su línea en `MAKERS`. `Map.of` llega a diez: a partir de ahí, `Map.ofEntries` |
+| 3 | `mentor/Teacher` | Su prueba pasa a `Trial.ERRAND`, con `times` a 1. Uno nuevo, además, su entrada entera |
+| 4 | `mentor/meet/Places` | El edificio donde vive, en `HOMES`. Sin edificio, sale en un sitio cualquiera que no quede lejos |
+| 5 | `mentor/meet/Tells` | De quién habla, y quién habla de él: es la columna del guion |
+| 6 | `story/Speaker` | Quien no esté no puede hablar |
+| 7 | Los textos, en los dos idiomas | `meet.myhunterxh.<id>.ask.1`…, `.goal.<cuál>` con su `.text`, `.done.1`…, y `mentor.myhunterxh.trial.errand.<id>` |
+| 8 | `gametest/MeetTests` | Su caso en `Visit`: se juega entero, fallando una vez aposta. Deja su línea `ENCARGO` en la CI |
+| 9 | `client/dev/MeetCheck` | Su línea en `plan`: la foto |
+
+`MeetTests.everyErrandIsFinished` falla si alguien tiene `Trial.ERRAND` y le falta la clase o un texto.
+
+### La clase
+
+```java
+final class MorelErrand extends Errand {
+    MorelErrand(ServerPlayer p, ServerLevel level, BlockPos at, Teacher teacher) {
+        super(p, level, at, teacher);
+        // Monta el sitio: bring(dónde, hacia dónde mira) al instructor, blocks.set(…) los bloques y place(…) a los demás.
+    }
+
+    @Override protected void ask(ServerPlayer p, MeetState s) {
+        say(p, "ask#3");             // ask.1, ask.2 y ask.3
+        aim(p, "light", 10);         // lo que dice la misión, y de cuánto es la cuenta
+    }
+
+    @Override protected void work(ServerPlayer p, MeetState s) {
+        // Un tick, sin nadie hablando. progress(p, lo que lleva); si sale mal, fail(p); al acabar:
+        if (s.have() >= s.need()) done(p, "done.1", "done.2");
+    }
+}
+```
+
+- **Cuándo se llama:** `ask`, al hablarle la primera vez; `again`, al hablarle a mitad; `waiting`, antes de que te lo pida; `spoken`, al hablar con otra persona de la escena.
+- **Salir mal no cuesta nada.** `s.tries()` dice cuántas van: con cada una, que sea un poco más fácil.
+- **El sitio sale de `s.seed()`,** no del azar: quien se va y vuelve lo encuentra igual.
+- **Lo que se guarda es `MeetState`** (con quién, dónde, por qué paso y la cuenta). Lo que solo sepa la clase se pierde al alejarse, así que tiene que poder rehacerse con eso.
+- **Los bloques se ponen con `blocks.set`,** que los recoge solo y devuelve lo que hubiera. Si uno se apoya en otro, `blocks.settle()` al final. Nadie puede romperlos ni llevárselos.
+
+**Cuál copiar.** `GonErrand`, algo a dos y sin soltar · `KilluaErrand`, un momento justo · `LeorioErrand`, preguntar y decidir · `KurapikaErrand`, gente que viene y te pone a prueba · `PairoErrand`, un recorrido · `IllumiErrand`, alguien
+que no tiene sitio.
+
+**Quien conserva su prueba de siempre** (lecciones, duelo, jefe) no necesita clase: con el edificio en `Places` y quién habla de él en `Tells` ya se le puede ir a ver. Si solo cambia dónde está, hereda de `Passing`, como `Ruin`.
+
+**Para verlo:** `/hxh instructor <id>` lo pone a unos pasos. **Una frase que cuente algo de alguien** es historia, y espera al autor.
 
 ---
 

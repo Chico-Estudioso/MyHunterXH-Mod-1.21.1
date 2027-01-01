@@ -16,6 +16,8 @@ import com.myhunterxh.items.ExamSheetItem;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Learning;
 import com.myhunterxh.mentor.Teacher;
+import com.myhunterxh.mentor.meet.MeetState;
+import com.myhunterxh.mentor.meet.Meetings;
 import com.myhunterxh.mission.MissionLog.Entry;
 import com.myhunterxh.mission.MissionLog.Group;
 import com.myhunterxh.mission.MissionLog.Kind;
@@ -126,8 +128,15 @@ public final class MissionTests {
         at(helper, p, FirstStep.HATSU, "a1_hatsu");
         // Aprender no basta: hay que lanzarlo, y se dice con qué teclas.
         NenProgression.recalculate(cap);
-        Bonds.meet(p, cap, Teacher.LEORIO);
+        // Le dicen quién es y dónde está; va, le pide algo, y lo hace. En cada paso se sabe qué toca.
+        Meetings.hear(p, cap, Teacher.LEORIO, "gon");
         at(helper, p, FirstStep.HATSU, "a1_maestro");
+        cap.meet().begin(Teacher.LEORIO, p.blockPosition(), 1L, false);
+        at(helper, p, FirstStep.HATSU, "a1_maestro");
+        cap.meet().step(MeetState.Step.ASKED);
+        cap.meet().aim("ask", 4);
+        at(helper, p, FirstStep.HATSU, "a1_pedido");
+        helper.assertTrue(FirstStep.HATSU.need(cap) == 4 && FirstStep.HATSU.have(cap) == 0, "No se le cuenta lo que lleva del encargo");
         cap.addCompletedTrust(Teacher.LEORIO.id);
         at(helper, p, FirstStep.HATSU, "a1_rama");
         Learning.open(p, cap, Teacher.LEORIO);
@@ -151,30 +160,41 @@ public final class MissionTests {
         helper.succeed();
     }
 
-    /** A quien le toca alguien que cobra se le dice cuánto, se le lleva la cuenta, y ningún paso se queda sin escribir. */
+    /** Recién aprobado, sea del tipo que sea: desde la llamada de Gon hasta lanzarlo, ningún paso se queda sin escribir. Y a quien cobra se le puede deber. */
     @GameTest(template = FLOOR)
-    public static void whoChargesSaysSo(GameTestHelper helper) {
-        ServerPlayer p = newcomer(helper);
-        INenCapability cap = cap(p);
-        HunterExam.get().completeFinal(p);
-        cap.setNenType(Teacher.ILLUMI.type());
-        GonStory.call(p);
-        at(helper, p, FirstStep.HATSU, "a1_jenny");
-        helper.assertTrue(FirstStep.HATSU.need(cap) == Bonds.price() && FirstStep.HATSU.have(cap) == 0, "No se le cuenta lo que lleva reunido");
+    public static void everyBeginningIsWritten(GameTestHelper helper) {
         helper.assertTrue(Bonds.price() <= 2_000, "El primer Hatsu cuesta " + Bonds.price() + " Jenny");
-        written(helper, cap);
-        cap.addJenny(Bonds.price());
-        at(helper, p, FirstStep.HATSU, "a1_pagar");
-        written(helper, cap);
-        Bonds.pay(p, cap, Teacher.ILLUMI);
-        at(helper, p, FirstStep.HATSU, "a1_rama");
-        written(helper, cap);
-        Learning.open(p, cap, Teacher.ILLUMI);
-        at(helper, p, FirstStep.HATSU, "a1_lanzar");
-        written(helper, cap);
-        cap.setEquippedHatsus(List.of()); // lo ha quitado de la barra
-        written(helper, cap);
-        bye(p);
+        for (NenType type : NenType.hexagon()) {
+            ServerPlayer p = newcomer(helper);
+            INenCapability cap = cap(p);
+            HunterExam.get().completeFinal(p);
+            cap.setNenType(type);
+            written(helper, cap);
+            GonStory.call(p);
+            at(helper, p, FirstStep.HATSU, "a1_maestro");
+            written(helper, cap);
+            Teacher t = FirstStep.teacher(cap);
+            helper.assertTrue(t != null && t.type() == type && cap.meet().is(t), "A quien es " + type + " le mandan con " + t);
+            cap.meet().clear(); // ya sabe quién es, y no lleva la brújula
+            written(helper, cap);
+            Meetings.go(p, t);
+            for (String goal : t == Teacher.KURAPIKA ? List.of("secret", "back") : List.of(Map.of(Teacher.GON, "hold", Teacher.KILLUA, "grab", Teacher.LEORIO, "ask", Teacher.ILLUMI, "pay", Teacher.PAIRO, "cross").get(t))) {
+                cap.meet().step(MeetState.Step.ASKED);
+                cap.meet().aim(goal, 1);
+                at(helper, p, FirstStep.HATSU, "a1_pedido");
+                written(helper, cap);
+            }
+            if (t == Teacher.ILLUMI) cap.meet().owe(Bonds.price());
+            Bonds.pass(p, cap, t);
+            at(helper, p, FirstStep.HATSU, "a1_rama");
+            written(helper, cap);
+            Learning.open(p, cap, t);
+            at(helper, p, FirstStep.HATSU, "a1_lanzar");
+            written(helper, cap);
+            cap.setEquippedHatsus(List.of()); // lo ha quitado de la barra
+            written(helper, cap);
+            bye(p);
+        }
         helper.succeed();
     }
 
@@ -397,14 +417,14 @@ public final class MissionTests {
     /** Cada misión y cada consejo tiene sus textos en los dos idiomas. */
     @GameTest(template = FLOOR)
     public static void everyMissionHasItsWords(GameTestHelper helper) {
-        List<String> keys = new ArrayList<>(List.of("mission.myhunterxh.first.hatsu.teacher", "mission.myhunterxh.kit.ready", "exam.myhunterxh.fail"));
+        List<String> keys = new ArrayList<>(List.of("mission.myhunterxh.first.hatsu.call", "mission.myhunterxh.first.hatsu.go", "mission.myhunterxh.first.hatsu.go.text", "mission.myhunterxh.first.hatsu.go.mark", "mission.myhunterxh.kit.ready", "exam.myhunterxh.fail"));
         for (FirstStep s : FirstStep.values()) keys.addAll(List.of("mission.myhunterxh.first." + s.id(), "mission.myhunterxh.first." + s.id() + ".text"));
         for (String kit : List.of("armor", "armor.metal", "weapon", "shield", "food", "iron", "golden")) keys.addAll(List.of("mission.myhunterxh.kit." + kit, "mission.myhunterxh.kit." + kit + ".why"));
         for (String trial : List.of("quiz", "arena", "workshop", "netero")) keys.addAll(List.of("exam.myhunterxh." + trial, "exam.myhunterxh." + trial + ".text"));
         for (ExamKit.Verdict v : ExamKit.Verdict.values()) keys.add("exam.myhunterxh.verdict." + v.name().toLowerCase(java.util.Locale.ROOT));
         for (Group group : Group.values()) keys.add("mission.myhunterxh.group." + group.name().toLowerCase(java.util.Locale.ROOT));
         for (String word : List.of("follow", "followed", "panel", "panel.short", "panel.on", "panel.off", "panel.tip", "side", "xp", "open.card", "open.hunt", "open.beasts", "open.star", "open.coliseum", "open.tree", "technique", "technique.learn", "technique.ready",
-                "technique.open", "technique.card", "technique.passed", "technique.call", "technique.call.first", "technique.call.more", "technique.bond")) keys.add("mission.myhunterxh." + word);
+                "meet", "meet.text", "meet.going", "meet.later", "debt", "debt.text", "pick_up", "technique.open", "technique.card", "technique.passed", "technique.call", "technique.call.first", "technique.call.more", "technique.bond")) keys.add("mission.myhunterxh." + word);
         missing(helper, keys);
         helper.succeed();
     }

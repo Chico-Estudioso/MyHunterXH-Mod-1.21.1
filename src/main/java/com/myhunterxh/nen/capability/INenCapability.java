@@ -207,6 +207,9 @@ public interface INenCapability {
     /** Lo hecho con cada instructor: lecciones, y qué queda hoy. Las reglas, en {@code mentor/Bonds}. */
     com.myhunterxh.mentor.BondState bonds();
 
+    /** De qué instructores le han hablado, a quién va a ver y su encargo. */
+    com.myhunterxh.mentor.meet.MeetState meet();
+
     /** Contactos de jugadores del Teléfono (UUIDs en texto). Mutable. */
     Set<String> getPhoneContacts();
     void addPhoneContact(String uuid);

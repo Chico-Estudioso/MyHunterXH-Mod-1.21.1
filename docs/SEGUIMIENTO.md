@@ -611,8 +611,8 @@ Pedido por el autor (2027-01-01): las habilidades natas no convencen. Diseño: [
 |---|---|---|---|
 | RE-1 | Recordar un Hatsu o abrirse a un tipo vecino, en cada renacer | 🔀 | #366 |
 | RE-2 | Señor del elemento, Pulso perfecto e Hilo de vida, [como Hatsus que se aprenden](HATSUS-NUEVOS.md) | 🔀 Sin instructor todavía | #366 |
-| RE-3 | [La historia de los instructores](GUION-INSTRUCTORES.md): quién es cada cual, cómo se cruzan y cómo se les conoce. Confirmada | ⬜ | |
-| RE-4 | Siempre hay una misión: al acabar el Examen se sabe a quién ver y cómo, y todo lo que se pueda hacer sale en la lista | ⬜ | |
+| RE-3 | [La historia de los instructores](GUION-INSTRUCTORES.md): quién es cada cual, cómo se cruzan y cómo se les conoce. Confirmada | 🔨 Hechos el motor, los seis primeros encargos y cómo se llega a los demás. Faltan los otros encargos, los mensajes, los ocho asuntos y los doce nuevos | #NUEVO |
+| RE-4 | Siempre hay una misión: al acabar el Examen se sabe a quién ver y cómo, y todo lo que se pueda hacer sale en la lista | 🔀 | #NUEVO |
 
 ### En paralelo
 
@@ -1253,10 +1253,27 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T615 | Caer de rodillas | #NUEVO | 🔀 | Vence a cualquiera de los cinco. ¿Da tiempo a su última frase? ¿Se queda demasiado? |
 | T616 | Los Guardianes y los rasos | #NUEVO | 🔀 | La avenida del Palacio, `/hxh isla palacio`, y cualquier Púrpura. ¿Impresionan? ¿El disparo sale de la mano? |
 | T617 | La raíz de Kolumflower | #NUEVO | 🔀 | `/hxh gigante kolumflower`. ¿Sale a la vez que el golpe? ¿Estorba para ver? |
+| T618 | Del Examen al primer Hatsu | #NUEVO | 🔀 | Partida nueva, sin mirar ninguna guía. **¿Sabes en todo momento qué hacer y a dónde ir?** |
+| T619 | Gon y el pez | #NUEVO | 🔀 | `/hxh instructor gon`. Agáchate a su lado. ¿El tirón aparta lo justo? |
+| T620 | Killua y la chocolatina | #NUEVO | 🔀 | `/hxh instructor killua`. ¿Se ve cuándo mira a otro lado? ¿Da tiempo? |
+| T621 | La cola de Leorio | #NUEVO | 🔀 | `/hxh instructor leorio`. Con lo que dicen los cuatro, ¿se saca quién llegó antes? |
+| T622 | El secreto de Kurapika | #NUEVO | 🔀 | `/hxh instructor kurapika`. Chívate a uno y mira qué pasa |
+| T623 | Illumi, detrás de ti | #NUEVO | 🔀 | `/hxh instructor illumi` y no le pagues. Después, `/hxh instructor deuda`. ¿Asusta? |
+| T624 | El jardín de Pairo | #NUEVO | 🔀 | `/hxh instructor pairo`, con sonido. **¿Se puede ir de oído?** |
+| T625 | Ir a ver a alguien | #NUEVO | 🔀 | Con vínculo de Trato, que alguien te hable de otra persona. La misión, ¿se entiende que es si quieres? |
 
 ---
 
 ## Diario
+
+### 2027-01-01 — A los instructores se les conoce en persona (#NUEVO)
+
+- **Del Examen al primer Hatsu, siempre hay una misión:** coge la llamada de Gon, ve a ver a quien es de tu tipo, haz lo que te pida, aprende y lánzalo.
+- **Los seis primeros encargos,** cerca de un Puesto: el pez, la chocolatina, la cola, el secreto, los Jenny y las campanillas. Fallar no cuesta nada, y cada vez es un poco más fácil.
+- **Illumi enseña antes de cobrar.** Lo que se le debe, lo recuerda de noche.
+- **Los otros doce** ya no vienen dados por teléfono: alguien te habla de ellos y se va a verlos. Siguen pidiendo lo de antes hasta que tengan su encargo.
+- **Las frases son de relleno** hasta que el autor diga otra cosa (IN8).
+- **Quien ya conocía a alguien no pierde nada.**
 
 ### 2027-01-01 — Los siete jefes, con su cuerpo (#NUEVO)
 

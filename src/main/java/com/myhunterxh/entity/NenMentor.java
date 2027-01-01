@@ -14,6 +14,7 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Teacher;
+import com.myhunterxh.mentor.meet.Meetings;
 import com.myhunterxh.mentor.lesson.Coach;
 import com.myhunterxh.mentor.lesson.Lesson;
 import com.myhunterxh.network.BossCuePacket;
@@ -82,6 +83,8 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
     private Lesson lesson;
     /** Es una silueta de la lección de Sombras: no se guarda, no pega y desaparece con ella. */
     private boolean shade;
+    /** Está esperando a alguien en su sitio: lo que haga lo dice su encuentro. */
+    private @org.jetbrains.annotations.Nullable com.myhunterxh.mentor.meet.Meeting meeting;
     /** Tick hasta el que sigue con la rodilla en el suelo; 0 si está de pie. */
     private int kneelUntil;
     /** Quién le ha dado un golpe sin querer, y cuándo: el segundo ya va en serio. */
@@ -157,6 +160,11 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
     /** Vino por una llamada: se va solo y no se guarda. */
     public boolean isVisiting() { return getPersistentData().getBoolean(com.myhunterxh.phone.Visits.VISITOR); }
 
+    public void setMeeting(com.myhunterxh.mentor.meet.Meeting meeting) { this.meeting = meeting; }
+
+    /** Vive ahí: ni ha venido por una llamada, ni espera a nadie en concreto. */
+    public boolean isResident() { return !shade && meeting == null && !isVisiting() && !isTwin() && !isBoss(); }
+
     private boolean isKneeling() { return kneelUntil > 0; }
 
     /** Ocupado: en clase, en un duelo, enfadado o recuperando el aliento. */
@@ -164,7 +172,7 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
     public boolean isBusy() { return lesson != null || sparring || isMentorHostile() || isKneeling(); }
 
     @Override
-    public boolean shouldBeSaved() { return !shade && !isVisiting() && super.shouldBeSaved(); }
+    public boolean shouldBeSaved() { return !shade && meeting == null && !isVisiting() && super.shouldBeSaved(); }
 
     /** Se acabó la pelea: hinca la rodilla y, al poco, se levanta como si nada. Un instructor no se muere. */
     private void kneel(ServerLevel level) {
@@ -190,6 +198,7 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (isTwin()) return super.hurt(source, amount);
+        if ((isHidden() || meeting != null && isNoAi()) && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
         if (lesson != null && source.getEntity() == lesson.player && lesson.hasBegun()) lesson.hit(this);
         if ((lesson != null || isKneeling()) && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
         // Un golpe suelto puede ser un descuido: avisa. Con el segundo ya sabe a qué has venido.
@@ -552,15 +561,16 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         Teacher teacher = Teacher.of(this);
-        if (hand != InteractionHand.MAIN_HAND || teacher == null || shade || isTwin()) return InteractionResult.PASS;
+        if (hand != InteractionHand.MAIN_HAND || teacher == null || shade || isTwin() || isHidden()) return InteractionResult.PASS;
         if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
+        if (meeting != null && meeting.greet(p)) return InteractionResult.SUCCESS;
         if (isBusy()) {
             p.displayClientMessage(Component.translatable("mentor.myhunterxh.busy", getDisplayName()), true);
             return InteractionResult.SUCCESS;
         }
         INenCapability cap = NenCapabilityProvider.get(p);
         triggerAnim("greet");
-        if (Bonds.refusal(p, cap, teacher) == null) Bonds.meet(p, cap, teacher);
+        Meetings.greet(p, cap, teacher);
         // Agachado y con algo en la mano: es un regalo.
         if (p.isShiftKeyDown() && Bonds.knows(cap, teacher) && Bonds.gift(p, cap, teacher, p.getMainHandItem())) return InteractionResult.SUCCESS;
         NenCapabilityProvider.sync(p);

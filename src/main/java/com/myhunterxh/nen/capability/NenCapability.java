@@ -68,6 +68,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     private final Set<String> learnedUpgrades = new HashSet<>();
     private final Set<String> completedTrust = new HashSet<>();
     private final com.myhunterxh.mentor.BondState bonds = new com.myhunterxh.mentor.BondState();
+    private final com.myhunterxh.mentor.meet.MeetState meet = new com.myhunterxh.mentor.meet.MeetState();
     private final Set<String> phoneContacts = new HashSet<>();
     private final Set<String> mentorContacts = new HashSet<>();
     private final Map<String, Integer> mentorLoyalty = new HashMap<>();
@@ -341,6 +342,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     @Override public boolean hasCompletedTrust(String key) { return completedTrust.contains(key); }
     @Override public void addCompletedTrust(String key) { if (key != null && !key.isEmpty()) completedTrust.add(key); }
     @Override public com.myhunterxh.mentor.BondState bonds() { return bonds; }
+    @Override public com.myhunterxh.mentor.meet.MeetState meet() { return meet; }
 
     @Override public Set<String> getPhoneContacts() { return phoneContacts; }
     @Override public void addPhoneContact(String uuid) { if (uuid != null && !uuid.isEmpty()) phoneContacts.add(uuid); }
@@ -603,6 +605,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         this.completedTrust.clear();
         this.completedTrust.addAll(other.getCompletedTrust());
         this.bonds.load(other.bonds().save());
+        this.meet.load(other.meet().save());
         this.phoneContacts.clear();
         this.phoneContacts.addAll(other.getPhoneContacts());
         this.mentorContacts.clear();
@@ -777,6 +780,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         }
         tag.put("completedTrust", trustDone);
         tag.put("bonds", bonds.save());
+        tag.put("meet", meet.save());
 
         ListTag contacts = new ListTag();
         for (String id : phoneContacts) {
@@ -966,6 +970,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
             completedTrust.add(trustTag.getString(i));
         }
         bonds.load(tag.getCompound("bonds"));
+        meet.load(tag.getCompound("meet"));
 
         learnedHatsu.clear();
         ListTag hatsu = tag.getList("learnedHatsu", Tag.TAG_STRING);

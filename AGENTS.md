@@ -247,6 +247,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     El que sigue y recibe órdenes con la misma tecla hereda de `hatsu/trick/Ongoing`, y lo que invoca un rato es un `Script` de `ConjuredEntity`. **Lo que no es suyo y tiene que volver** (un objeto, una criatura) se guarda en los datos del jugador, nunca en quien lo lleva. Lo que se elige agachado es una entrada en
     `hatsu/matter/Shape`. Los nodos son de `hatsu/strike/AuraNodes`, y algo a compás, de `Rhythm`. **Lo que deje a alguien sin Nen mucho rato** pregunta antes a `EightNodes.isSpared`, y lo que lo levante al morir, a `Hearts.mustFall`. El que sale en un latido o con un elemento prestado: `hatsu/inner/Pulse` y `Lord`.
     Uno sin instructor va en `waiting(…)`, en `HatsuSheets`. La lámina de iconos para un documento, `art_templates/hatsu_icons/lamina.py`.
+86. **Conocer a un instructor** (`mentor/meet/`, [`docs/GUION-INSTRUCTORES.md`](docs/GUION-INSTRUCTORES.md)): alguien te habla de él (`Tells`), la brújula te lleva a su sitio (`Places`), te pide algo y te enseña. **Lo que pide cada uno es una clase que hereda de `Errand`**, su línea en `Meetings.MAKERS` y `Trial.ERRAND` en `Teacher`;
+    cómo se hace, en [`AMPLIAR-EL-MOD.md`](docs/AMPLIAR-EL-MOD.md#7-el-encargo-de-un-instructor). **Salir mal no cuesta nada y nunca se queda parado**: lo que haya que recordar va en `MeetState`, que sobrevive a salir y a morir. Nadie le da su número a nadie sin conocerse: para que alguien hable de otra persona, `Meetings.hear`, no `Bonds.meet`.
+    El primero es siempre de tu tipo y está cerca. Mirar las líneas `ENCARGO` y las fotos `encargo-*` y `gui-encargo-*` de la CI. Para probar: `/hxh instructor <quién>` y `/hxh instructor deuda`.
 
 ## Estado del proyecto (traspaso de sesión)
 

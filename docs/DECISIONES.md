@@ -32,6 +32,7 @@ Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres 
 |---|---|---|
 | **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
 | **BG6** | Quién lleva el **Arma con voluntad** y cómo se consigue. Es historia | Está hecha y no sale de ningún sitio. Espera a que lo digas |
+| **IN8** | Lo que dicen los seis primeros instructores al pedirte lo suyo. El [guion](GUION-INSTRUCTORES.md#qué-está-construido) dice qué piden, no con qué palabras. Y quién pregunta por Kurapika: ahora son tres personas sin nombre ni motivo | Dejar las frases de relleno, que solo dicen qué hacer, hasta que las cambies |
 | **DF4** | Cómo se llaman los cinco enemigos nuevos, y quiénes son | Están hechos con el nombre de su papel. Se rellenan en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md#2-los-cinco-enemigos-nuevos) |
 
 ## 3. La tercera opción al acabar una trama ✅
