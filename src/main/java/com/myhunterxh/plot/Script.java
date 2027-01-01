@@ -12,6 +12,9 @@ public interface Script {
     /** Empieza un capítulo: alguien llama, o hay algo nuevo. Deja puesta la primera parte. */
     void begin(ServerPlayer p, PlotState s, int chapter);
 
+    /** ¿Puede empezar ahora un capítulo? A quien está en mitad de otra cosa de lo mismo, luego. */
+    default boolean canBegin(ServerPlayer p) { return true; }
+
     /** Un segundo tranquilo en una parte que no pasa en ningún sitio: aquí se llama a quien toque, y se repite si se cortó. */
     default void idle(ServerPlayer p, PlotState s) {}
 

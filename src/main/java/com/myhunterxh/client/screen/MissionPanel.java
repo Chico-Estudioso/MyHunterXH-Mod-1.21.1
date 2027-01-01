@@ -7,6 +7,7 @@ import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.common.config.MissionSide;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.hatsu.MentorRank;
+import com.myhunterxh.lost.Lost;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.mission.MissionLog.Entry;
@@ -19,6 +20,7 @@ import com.myhunterxh.nen.system.StarTrials;
 import com.myhunterxh.network.ClanActionPacket;
 import com.myhunterxh.network.PhoneActionPacket;
 import com.myhunterxh.phone.Visits;
+import com.myhunterxh.plot.Plots;
 import com.myhunterxh.plot.cartel.CartelEnBlanco;
 import com.myhunterxh.story.FirstStep;
 import net.minecraft.Util;
@@ -247,7 +249,11 @@ final class MissionPanel {
         else if (e.kind() == Kind.NO_JOB || e.step() == FirstStep.ENCARGO && now) out.add(new NenScreen.Act(tr("find_board"), x, y, w, 18, signal, () -> send("gps:post")));
         else if (e.kind() == Kind.HAPPENING) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, true, () -> send("gps:happening")));
         else if (e.kind() == Kind.PLOT && hangs()) out.add(open(mc, "open.posters", x, y, w, new WantedScreen(in)));
-        else if (e.kind() == Kind.PLOT && e.state() == State.OPEN) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, true, () -> send("plot:point")));
+        else if (e.kind() == Kind.LOST || e.kind() == Kind.CALLS || e.kind() == Kind.PLOT && isLooking()) out.add(open(mc, "open.calls", x, y, w, new LostScreen(in)));
+        else if (e.kind() == Kind.HEIST || e.kind() == Kind.HEISTS) out.add(open(mc, "open.heists", x, y, w, new HeistScreen(in)));
+        else if (e.kind() == Kind.TOMB || e.kind() == Kind.TOMBS) out.add(open(mc, "open.tombs", x, y, w, new TombScreen(in)));
+        else if (e.kind() == Kind.CONSULT || e.kind() == Kind.CONSULTS) out.add(open(mc, "open.clinic", x, y, w, new ClinicScreen(in, ClinicScreen.NOBODY)));
+        else if (e.kind() == Kind.PLOT && e.state() == State.OPEN && Plots.canPoint(ClientNenData.localPlayer())) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, true, () -> send("plot:point")));
         else if (e.kind() == Kind.CALDERA) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, signal, () -> send("gps:caldera")));
         if (doors == null || !out.isEmpty()) return;
         boolean call = now && (e.kind() == Kind.STORY || e.step() == FirstStep.HATSU || e.step() == FirstStep.GON || e.step() == FirstStep.NETERO);
@@ -264,6 +270,9 @@ final class MissionPanel {
     }
 
     private static boolean hangs() { return ClientNenData.localPlayer() != null && CartelEnBlanco.isHung(ClientNenData.localPlayer()); }
+
+    /** ¿Está buscando a alguien que se ha perdido? */
+    private static boolean isLooking() { return ClientNenData.localPlayer() != null && Lost.of(ClientNenData.localPlayer()).isOpen(); }
 
     private static NenScreen.Act open(Minecraft mc, String key, int x, int y, int w, Screen screen) {
         return new NenScreen.Act(tr(key), x, y, w, 18, true, () -> mc.setScreen(screen));

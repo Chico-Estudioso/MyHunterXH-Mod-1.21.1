@@ -324,7 +324,10 @@ public final class NenPacketHandler {
                 CastPosePacket::handleClient);
         registrar.playToClient(HatsuHitPacket.TYPE, HatsuHitPacket.CODEC, HatsuHitPacket::handleClient);
 
-        registrar.playToClient(OpenPlotPhotoPacket.TYPE, OpenPlotPhotoPacket.CODEC, OpenPlotPhotoPacket::handleClient);
+        registrar.playToClient(OpenPlotPagePacket.TYPE, OpenPlotPagePacket.CODEC, OpenPlotPagePacket::handleClient);
+        registrar.playToClient(SignalPacket.TYPE, SignalPacket.CODEC, SignalPacket::handleClient);
+        registrar.playToClient(AlarmPacket.TYPE, AlarmPacket.CODEC, AlarmPacket::handleClient);
+        registrar.playToClient(TombPacket.TYPE, TombPacket.CODEC, TombPacket::handleClient);
 
         // Preguntas de la historia (arco 2).
         registrar.playToClient(

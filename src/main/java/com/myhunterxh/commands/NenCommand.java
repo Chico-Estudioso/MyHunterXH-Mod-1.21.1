@@ -187,7 +187,43 @@ public final class NenCommand {
                                 .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.dossier.Rogue.values()).map(com.myhunterxh.dossier.Rogue::id), b))
                                 .executes(ctx -> dossier(ctx.getSource(), StringArgumentType.getString(ctx, "quien"), false))
                                 .then(Commands.literal("cebo").executes(ctx -> dossier(ctx.getSource(), StringArgumentType.getString(ctx, "quien"), true)))))
-                // /hxh trama [capítulo] [cartel|fase]  → ese capítulo de la trama de tu profesión, o de esa, sin mirar el grado y con todo a unos pasos
+                // /hxh llamada [quién] [hambre|lobos|bateria]  → alguien que se ha perdido, a unos pasos
+                .then(Commands.literal("llamada")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> lost(ctx.getSource(), "lila", "nada"))
+                        .then(Commands.argument("quien", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(LOST_WHO, b))
+                                .executes(ctx -> lost(ctx.getSource(), StringArgumentType.getString(ctx, "quien"), "nada"))
+                                .then(Commands.argument("pega", StringArgumentType.word())
+                                        .suggests((ctx, b) -> SharedSuggestionProvider.suggest(LOST_HOW, b))
+                                        .executes(ctx -> lost(ctx.getSource(), StringArgumentType.getString(ctx, "quien"), StringArgumentType.getString(ctx, "pega"))))))
+                // /hxh golpe [sitio] [tino|magda|ovidio|imposible]  → el plano de un golpe, delante de su puerta: quién se queda fuera, o solo con el nombre
+                // /hxh golpe perseguidor  → quien viene de vez en cuando a por quien se quedó el nombre
+                .then(Commands.literal("golpe")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> heist(ctx.getSource(), "puente", "ovidio"))
+                        .then(Commands.literal("perseguidor").executes(ctx -> chase(ctx.getSource())))
+                        .then(Commands.argument("sitio", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(com.myhunterxh.heist.Heists.PLACES.stream().map(k -> k.id), b))
+                                .executes(ctx -> heist(ctx.getSource(), StringArgumentType.getString(ctx, "sitio"), "ovidio"))
+                                .then(Commands.argument("fuera", StringArgumentType.word())
+                                        .suggests((ctx, b) -> SharedSuggestionProvider.suggest(new String[] {"tino", "magda", "ovidio", "imposible"}, b))
+                                        .executes(ctx -> heist(ctx.getSource(), StringArgumentType.getString(ctx, "sitio"), StringArgumentType.getString(ctx, "fuera"))))))
+                // /hxh tumba [grande|nota]  → una tumba ahí delante con el mapa entero: de cinco galerías, o con una nota de quien pasó antes
+                .then(Commands.literal("tumba")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> tomb(ctx.getSource(), ""))
+                        .then(Commands.argument("como", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(new String[] {"grande", "nota"}, b))
+                                .executes(ctx -> tomb(ctx.getSource(), StringArgumentType.getString(ctx, "como")))))
+                // /hxh consulta [cuaderno]  → una carpa ahí delante con tres pacientes; con el cuaderno de Lázaro, de cada uno ya se sabe algo
+                .then(Commands.literal("consulta")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> consult(ctx.getSource(), ""))
+                        .then(Commands.argument("como", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(new String[] {"cuaderno"}, b))
+                                .executes(ctx -> consult(ctx.getSource(), StringArgumentType.getString(ctx, "como")))))
+                // /hxh trama [capítulo] [cartel|fase|voz|nombre|caja|cuenta]  → ese capítulo de la trama de tu profesión, o de esa, sin mirar el grado y con todo a unos pasos
                 .then(Commands.literal("trama")
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> plot(ctx.getSource(), 1, null))
@@ -442,6 +478,76 @@ public final class NenCommand {
         if (now) com.myhunterxh.dossier.Dossiers.lure(player);
         return 1;
     }
+
+    /** Quién puede perderse, y lo que se complica, en el orden de {@code LostState.Trouble}. */
+    private static final java.util.List<String> LOST_WHO = com.myhunterxh.lost.Caller.USUAL.stream().map(com.myhunterxh.lost.Caller::id).toList(), LOST_HOW = java.util.List.of("nada", "hambre", "lobos", "bateria");
+
+    private static int lost(CommandSourceStack source, String id, String how) {
+        ServerPlayer player = source.getPlayer();
+        int who = LOST_WHO.indexOf(id), trouble = LOST_HOW.indexOf(how);
+        if (player == null || who < 0 || trouble < 0) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "cmd.myhunterxh.lost.unknown", who < 0 ? id : how));
+            return 0;
+        }
+        com.myhunterxh.lost.Lost.begin(player, com.myhunterxh.lost.Caller.USUAL.get(who), com.myhunterxh.lost.LostState.Trouble.values()[trouble], true);
+        return 1;
+    }
+
+    private static int chase(CommandSourceStack source) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            source.sendFailure(Component.translatable("cmd.myhunterxh.players_only"));
+            return 0;
+        }
+        com.myhunterxh.heist.Chaser.come(player);
+        source.sendSuccess(() -> Component.translatable("cmd.myhunterxh.heist.chase"), false);
+        return 1;
+    }
+
+    /** Delante de la puerta del más cercano, con el golpe ya empezado. {@code out}: quién se queda vigilando la cena. */
+    private static int heist(CommandSourceStack source, String where, String out) {
+        ServerPlayer player = source.getPlayer();
+        com.myhunterxh.squad.Place place = com.myhunterxh.squad.Place.byId(where);
+        if (player == null || place == null || !com.myhunterxh.heist.Heists.PLACES.contains(place)) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "cmd.myhunterxh.heist.unknown", where));
+            return 0;
+        }
+        INenCapability cap = NenCapabilityProvider.get(player);
+        if (cap.getHunterRole() != com.myhunterxh.nen.HunterRole.OUTLAW) com.myhunterxh.profession.Professions.choose(player, cap, com.myhunterxh.nen.HunterRole.OUTLAW);
+        if (!com.myhunterxh.squad.Grounds.visit(player, place, null) || !(com.myhunterxh.squad.Grounds.near(player) instanceof com.myhunterxh.squad.Ground ground)) {
+            source.sendFailure(Component.translatable("cmd.myhunterxh.heist.none", place.label()));
+            return 0;
+        }
+        int crew = com.myhunterxh.heist.Crew.ALL;
+        for (com.myhunterxh.heist.Crew c : com.myhunterxh.heist.Crew.values()) if (c.id().equals(out)) crew ^= c.bit();
+        boolean hard = out.equals("imposible");
+        com.myhunterxh.squad.Grounds.drop(player.serverLevel(), ground.layout()); // que no esté ya vacío
+        com.myhunterxh.squad.Grounds.open(player.serverLevel(), ground.layout(), null, player);
+        com.myhunterxh.heist.Heists.begin(player, ground.layout(), hard ? 0 : crew, hard);
+        source.sendSuccess(() -> Component.translatable("cmd.myhunterxh.heist", place.label()), false);
+        return 1;
+    }
+
+    private static int tomb(CommandSourceStack source, String how) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null || !java.util.List.of("", "grande", "nota").contains(how) || !com.myhunterxh.tomb.Tombs.demo(player, how.equals("grande"), how.equals("nota"))) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "cmd.myhunterxh.tomb.none", how));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.translatable("cmd.myhunterxh.tomb"), false);
+        return 1;
+    }
+
+    private static int consult(CommandSourceStack source, String how) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null || !java.util.List.of("", "cuaderno").contains(how) || !com.myhunterxh.clinic.Clinic.demo(player, how.equals("cuaderno"))) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "cmd.myhunterxh.consult.none", how));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.translatable("cmd.myhunterxh.consult"), false);
+        return 1;
+    }
+
     private static int plot(CommandSourceStack source, int chapter, @org.jetbrains.annotations.Nullable String which) {
         ServerPlayer player = source.getPlayer();
         com.myhunterxh.plot.Plot told = java.util.Arrays.stream(com.myhunterxh.plot.Plot.values()).filter(k -> k.id().equals(which)).findFirst().orElse(null);

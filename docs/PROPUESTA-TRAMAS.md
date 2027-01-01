@@ -1,6 +1,6 @@
 # Las tramas de las seis profesiones
 
-Pedidas por el autor el 2026-12-31 y **confirmadas todas (🟦) ese mismo día**. La de Cazarrecompensas [ya se juega](GUION-CARTEL-EN-BLANCO.md) 🔨; las otras cinco, todavía no. Al acabar cada una [se elige un premio](#el-premio-de-acabar-una-trama-). Cómo se juega cada profesión y sus grados, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md).
+Pedidas por el autor el 2026-12-31 y **confirmadas todas (🟦) ese mismo día**. Ya se juegan las seis 🔀: [Cazarrecompensas](GUION-CARTEL-EN-BLANCO.md), [Cazador](GUION-LA-FASE-QUE-QUITARON.md), [Buscador](GUION-LA-VOZ.md), [Forajido](GUION-EL-NOMBRE.md), [Cazador de Tesoros](GUION-SIEMPRE-LLEGA-ANTES.md) y [Médico](GUION-LA-MISMA-CUENTA.md). Al acabar cada una [se elige un premio](#el-premio-de-acabar-una-trama-). Cómo se juega cada profesión y sus grados, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONES.md).
 
 ## De un vistazo
 
@@ -78,6 +78,8 @@ Confirmada el 2026-12-31. Entera, en [`DISENO-PROFESIONES.md`](DISENO-PROFESIONE
 
 ## Forajido: el nombre 🟦
 
+El guion entero, escena por escena, en [`GUION-EL-NOMBRE.md`](GUION-EL-NOMBRE.md). Ya se juega 🔀.
+
 ### Cómo se juega: el golpe
 
 Eliges un sitio con guardia, de los que ya hay en el mundo, y a **dos de tu banda**. Cada cual sabe hacer una cosa: abrir, distraer o sacaros de allí. Dentro hay una alarma que sube si te ven.
@@ -105,6 +107,8 @@ No hace falta vencer a nadie. El precio que ponen por ti se ve en tu propio cart
 
 ## Cazador de Tesoros: siempre llega antes 🟦
 
+El guion entero, escena por escena, en [`GUION-SIEMPRE-LLEGA-ANTES.md`](GUION-SIEMPRE-LLEGA-ANTES.md). Ya se juega 🔀.
+
 ### Cómo se juega: la tumba
 
 Los mapas vienen partidos: con dos trozos sabes la zona y con tres, la puerta. Dentro, **toda trampa se puede ver antes de pisarla**: un escalón gastado, un agujero en la pared, aire donde no debería. El Gyo enseña lo que dejó quien la hizo. Correr es la manera de caer.
@@ -131,6 +135,8 @@ Los mapas vienen partidos: con dos trozos sabes la zona y con tres, la puerta. D
 
 ## Médico: la misma cuenta 🟦
 
+El guion entero, escena por escena, en [`GUION-LA-MISMA-CUENTA.md`](GUION-LA-MISMA-CUENTA.md). Ya se juega 🔀.
+
 ### Cómo se juega: la consulta
 
 Cada paciente tiene tres síntomas, y los encuentras tú: **mirar** con el Gyo dónde se le atasca el aura, **escuchar** el pulso, que es un ritmo que hay que seguir, y **preguntar**, sabiendo que alguno miente. Luego decides qué tiene y lo tratas con lo que ya se prepara en Ciencia Quimera. Cuando hay más pacientes que tiempo, eliges a quién primero.
@@ -155,7 +161,7 @@ Leorio pasa por aquí: es quien te manda a tu primera consulta.
 
 ## Buscador: la voz 🟦
 
-El guion entero, escena por escena, en [`GUION-LA-VOZ.md`](GUION-LA-VOZ.md). Todavía no se juega.
+El guion entero, escena por escena, en [`GUION-LA-VOZ.md`](GUION-LA-VOZ.md). Ya se juega 🔀.
 
 ### Cómo se juega: la llamada
 
@@ -181,8 +187,10 @@ Suena el Teléfono. Alguien se ha perdido y te cuenta lo que ve: cómo es el sue
 
 1. **La trama de Cazarrecompensas**. ✅ Hecha, sin probar en juego.
 2. **Cazador**, con sus expedientes. ✅ Hecha, sin probar en juego.
-3. **Buscador** y **Forajido**, que usan el mundo y los sitios con guardia que ya existen.
-4. **Cazador de Tesoros** y **Médico**: las tumbas y las consultas hay que hacerlas desde cero.
+3. **Buscador**, con las llamadas de quien se pierde. ✅ Hecha, sin probar en juego.
+4. **Forajido**, con un golpe al día en los sitios con guardia. ✅ Hecha, sin probar en juego.
+5. **Cazador de Tesoros**, con una tumba al día. ✅ Hecha, sin probar en juego.
+6. **Médico**, con una consulta al día. ✅ Hecha, sin probar en juego.
 
 ## El premio de acabar una trama 🟦
 

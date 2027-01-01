@@ -2,10 +2,13 @@ package com.myhunterxh.phone;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.bounty.Bounties;
+import com.myhunterxh.clinic.Clinic;
 import com.myhunterxh.coliseum.ColiseumTravel;
 import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.dossier.Dossiers;
+import com.myhunterxh.heist.Heists;
+import com.myhunterxh.lost.Lost;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.mission.MissionLog;
@@ -15,6 +18,7 @@ import com.myhunterxh.party.Parties;
 import com.myhunterxh.plot.Plots;
 import com.myhunterxh.story.IntroSequence;
 import com.myhunterxh.story.underworld.UnderworldStory;
+import com.myhunterxh.tomb.Tombs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -67,6 +71,10 @@ public final class PhoneLogic {
             case "bounty" -> Bounties.handle(sp, parts[1]);
             case "plot" -> Plots.handle(sp, parts[1]);
             case "dossier" -> Dossiers.handle(sp, parts[1]);
+            case "lost" -> Lost.handle(sp, parts[1]);
+            case "heist" -> Heists.handle(sp, parts[1]);
+            case "tomb" -> Tombs.handle(sp, parts[1]);
+            case "clinic" -> Clinic.handle(sp, parts[1]);
             case "party" -> Parties.handle(sp, parts[1]);
             case "coliseum" -> {
                 if (parts[1].equals("fight")) HeavensArena.requestBout(sp);

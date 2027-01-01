@@ -1,8 +1,8 @@
 # Las profesiones: cómo se construyen
 
-🟦 **Pedido por el autor el 2026-12-31**, a partir de la [propuesta](PROPUESTA-PROFESIONES.md). Están hechos los grados de las seis y dos profesiones enteras: **Cazarrecompensas** y **Cazador**. Se construye con las respuestas por defecto de OF1 a OF5. Las tramas de las otras cuatro, en [`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md).
+🟦 **Pedido por el autor el 2026-12-31**, a partir de la [propuesta](PROPUESTA-PROFESIONES.md). Están hechos los grados de las seis y las seis profesiones enteras, cada una con lo suyo de cada día y su trama. Se construye con las respuestas por defecto de OF1 a OF5. Las seis tramas, en [`PROPUESTA-TRAMAS.md`](PROPUESTA-TRAMAS.md).
 
-Escena por escena: [**El cartel en blanco**](GUION-CARTEL-EN-BLANCO.md), la de Cazarrecompensas, y [**La fase que quitaron**](GUION-LA-FASE-QUE-QUITARON.md), la de Cazador, con sus expedientes.
+Escena por escena: [**El cartel en blanco**](GUION-CARTEL-EN-BLANCO.md), la de Cazarrecompensas; [**La fase que quitaron**](GUION-LA-FASE-QUE-QUITARON.md), la de Cazador, con sus expedientes; [**La voz**](GUION-LA-VOZ.md), la de Buscador, con sus llamadas; [**El nombre**](GUION-EL-NOMBRE.md), la de Forajido, con sus golpes; [**Siempre llega antes**](GUION-SIEMPRE-LLEGA-ANTES.md), la de Cazador de Tesoros, con sus tumbas; y [**La misma cuenta**](GUION-LA-MISMA-CUENTA.md), la de Médico, con sus consultas.
 
 ![El cartel recién cogido, quien lo vio, las tres pistas, señalar, las esposas y qué hacer](img/profesiones.jpg)
 
@@ -26,10 +26,10 @@ Cada una sube con lo suyo, y solo con lo suyo:
 |---|---|---|
 | **Cazador** | Estudiar especies, 1 · una alfa, 3 | Lo que sacas de una presa sale mejor |
 | **Cazarrecompensas** | Un encargo de vencer a alguien, 1 · coger vivo a alguien que se busca, de 2 a 6 | Un 5 % más en lo que pagan los encargos |
-| **Forajido** | Un trabajo de las mafias, 1 · llevarte un cofre con sus dueños delante, 2 · cada diez vencidos con Nen, 1 | Un 3 % más de velocidad, y las mafias te pagan un 5 % más |
-| **Cazador de Tesoros** | Abrir el cofre de un campamento o de un sitio con guardia, o el que tengan escondido, 2 | Un 6 % más en esos cofres, y ves brillar los que hay cerca sin abrir |
-| **Médico** | Un encargo de llevar algo, 1 · curar 40 de vida a tu grupo, 1 | Te curas antes, y también a tu grupo si está cerca |
-| **Buscador** | Un encargo de explorar, 1 · llegar por primera vez a un sitio con guardia o a una Caldera, 2 | Ves de noche, y el GPS del Teléfono espera menos |
+| **Forajido** | [Un golpe](GUION-EL-NOMBRE.md#lo-que-se-juega-fuera-de-la-trama-el-golpe) que sale bien, 2 · un trabajo de las mafias, 1 · llevarte un cofre con sus dueños delante, 2 · cada diez vencidos con Nen, 1 | Un 3 % más de velocidad, y las mafias te pagan un 5 % más |
+| **Cazador de Tesoros** | [Llegar al fondo de una tumba](GUION-SIEMPRE-LLEGA-ANTES.md#lo-que-se-juega-fuera-de-la-trama-la-tumba), 2 · abrir el cofre de un campamento o de un sitio con guardia, o el que tengan escondido, 2 | Un 6 % más en esos cofres, y ves brillar los que hay cerca sin abrir |
+| **Médico** | [Curar a alguien en una consulta](GUION-LA-MISMA-CUENTA.md#lo-que-se-juega-fuera-de-la-trama-la-consulta), 2 · un encargo de llevar algo, 1 · curar 40 de vida a tu grupo, 1 | Te curas antes, y también a tu grupo si está cerca |
+| **Buscador** | [Encontrar a alguien que se ha perdido](GUION-LA-VOZ.md#lo-que-se-juega-fuera-de-la-trama-la-llamada), 2 · un encargo de explorar, 1 · llegar por primera vez a un sitio con guardia o a una Caldera, 2 | Ves de noche, y el GPS del Teléfono espera menos |
 
 **Ninguna pega más fuerte.** El Cazador pegaba un 4 % más por punto y el Forajido, hasta 4 de daño con su recompensa. Los dos lo cambian por lo de la tabla. La armadura sin tope del Cazador de Tesoros también se va.
 

@@ -2,7 +2,7 @@ package com.myhunterxh.plot.fase;
 
 import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
-import com.myhunterxh.network.OpenPlotPhotoPacket;
+import com.myhunterxh.network.OpenPlotPagePacket;
 import com.myhunterxh.plot.Cast;
 import com.myhunterxh.plot.Plot;
 import com.myhunterxh.plot.PlotState;
@@ -70,7 +70,7 @@ public final class Archive extends Scene {
         else open(p);
     }
 
-    private static void open(ServerPlayer p) { if (LaFaseQueQuitaron.state(p).is(LaFaseQueQuitaron.ARCHIVE)) PacketDistributor.sendToPlayer(p, new OpenPlotPhotoPacket()); }
+    private static void open(ServerPlayer p) { if (LaFaseQueQuitaron.state(p).is(LaFaseQueQuitaron.ARCHIVE)) PacketDistributor.sendToPlayer(p, new OpenPlotPagePacket(Plot.FASE.id())); }
 
     /** Ha puesto la ficha que tocaba en esa cara. */
     void point(ServerPlayer p, PlotState s, String face) {

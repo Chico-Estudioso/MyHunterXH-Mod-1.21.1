@@ -8,10 +8,10 @@
 
 | | |
 |---|---|
-| **Recién hecho** | [La fase que quitaron](GUION-LA-FASE-QUE-QUITARON.md), la trama de Cazador, con sus siete expedientes, y «¿Qué me falta?» en la Tarjeta (#353). Antes, **[los cuerpos de Kolumflower y PilarDeath](blockbench/RENACER.md), acabados** (#352): su combate ya sale con ellos, y sus gestos nuevos esperan a la escena de la historia. Y [las piernas en el aire y los golpes con Shu](blockbench/LEEME.md#las-piernas-en-el-aire-nen_air) (#351), que el código todavía no usa. Antes, [El cartel en blanco](GUION-CARTEL-EN-BLANCO.md), la trama de Cazarrecompensas, entera (#350). Antes, [Kolumflower y PilarDeath](DISENO-GIGANTES.md) ya pelean, aún fuera de la historia (#350). Antes, [Las profesiones, y a quien se busca](DISENO-PROFESIONES.md): cinco grados cada una y los carteles de Cazarrecompensas (#350). Antes, **[Las ocho Calamidades](blockbench/CALAMIDADES.md) salen en su combate** (#347): Hellbell, Brion, Zobae, Pap y Ai, como en la serie; Tizne, Nana y Numa, nuestras. Antes, [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
-| **Siguiente** | [La trama del Buscador](GUION-LA-VOZ.md) · [el combate](PROPUESTA-COMBATE-Y-MODULOS.md#orden-que-propongo), empezando por quitar los cortes de las animaciones · en Blockbench, por orden del autor (2026-12-31), [los siete jefes](blockbench/JEFES.md): Uvogin, Meruem, Neferpitou, Pouf, Razor, Hisoka e Illumi ya tienen cuerpo (#354); falta engancharlos a sus combates, cuando el autor lo diga. De [los encargos](blockbench/ENCARGOS.md) no queda ninguno: las Esposas de Nen ya tienen modelo (#355). [Las seis alfas](blockbench/ALFAS.md) tienen cuerpo (#357) y esperan lo mismo que los jefes |
-| **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · Kolumflower y PilarDeath en la historia, con las K1 a K5 · [las otras tres tramas](PROPUESTA-TRAMAS.md): Forajido, Tesoros y Médico · las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
-| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Las que frenan algo son [Kolumflower y PilarDeath](DECISIONES.md#1-kolumflower-y-pilardeath) (K1–K5) y [que gane quien mejor usa el Nen](DECISIONES.md#6-que-gane-quien-mejor-usa-el-nen) (ME10). Las bestias que hablan, en espera: las lleva él · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar las bestias y decir si se pueden elegir al renacer** · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296 y T300–T461 |
+| **Recién hecho** | [La misma cuenta](GUION-LA-MISMA-CUENTA.md), la trama de Médico, y una consulta al día (#360). Con ella están las seis. Antes, [Siempre llega antes](GUION-SIEMPRE-LLEGA-ANTES.md), la trama de Cazador de Tesoros, y una tumba al día (#359). Antes, [El nombre](GUION-EL-NOMBRE.md), la trama de Forajido, y un golpe al día (#358). Antes, [La voz](GUION-LA-VOZ.md), la trama de Buscador, y las llamadas de la gente que se pierde (#356). Antes, [La fase que quitaron](GUION-LA-FASE-QUE-QUITARON.md), la trama de Cazador, con sus siete expedientes, y «¿Qué me falta?» en la Tarjeta (#353). Antes, **[los cuerpos de Kolumflower y PilarDeath](blockbench/RENACER.md), acabados** (#352): su combate ya sale con ellos, y sus gestos nuevos esperan a la escena de la historia. Y [las piernas en el aire y los golpes con Shu](blockbench/LEEME.md#las-piernas-en-el-aire-nen_air) (#351), que el código todavía no usa. Antes, [El cartel en blanco](GUION-CARTEL-EN-BLANCO.md), la trama de Cazarrecompensas, entera (#350). Antes, [Kolumflower y PilarDeath](DISENO-GIGANTES.md) ya pelean, aún fuera de la historia (#350). Antes, [Las profesiones, y a quien se busca](DISENO-PROFESIONES.md): cinco grados cada una y los carteles de Cazarrecompensas (#350). Antes, **[Las ocho Calamidades](blockbench/CALAMIDADES.md) salen en su combate** (#347): Hellbell, Brion, Zobae, Pap y Ai, como en la serie; Tizne, Nana y Numa, nuestras. Antes, [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](DISENO-ACOMPANANTE.md) y [un mundo que se mueve](DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](DISENO-GRUPO.md) y los [elementos que se combinan](DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](DISENO-CHOQUE.md) (#323) |
+| **Siguiente** | **Parado todo** hasta que el autor lo diga (2027-01-01) · hechos y sin juntar, esperándole: el repaso de los instructores, en dos PR, y los dos primeros renaceres con la flor y PilarDeath · [el combate](PROPUESTA-COMBATE-Y-MODULOS.md#orden-que-propongo), empezando por quitar los cortes de las animaciones · en Blockbench, por orden del autor (2026-12-31), [los siete jefes](blockbench/JEFES.md): Uvogin, Meruem, Neferpitou, Pouf, Razor, Hisoka e Illumi ya tienen cuerpo (#354); falta engancharlos a sus combates, cuando el autor lo diga. De [los encargos](blockbench/ENCARGOS.md) no queda ninguno: las Esposas de Nen ya tienen modelo (#355). [Las seis alfas](blockbench/ALFAS.md) ya tienen cuerpo (#357); el autor ha dicho de engancharlas a su caza, en otro PR |
+| **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · [el Palacio, con un enemigo por renacer](GUION-HISTORIA.md#arco-4--el-palacio): la flor, PilarDeath, el Primero y, al final, la voz · las fases 7 a 11: tu origen y lo demás. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · lo que falta de la forma híbrida (Y1 y Y2), en cuanto el autor apruebe el Pegaso |
+| **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** La que frena algo es el [repaso de la K6 a la K10](DECISIONES.md#1-kolumflower-pilardeath-y-la-voz) y [de los nombres](NOMBRES.md): los tres últimos renaceres esperan su ok. Las bestias que hablan, en espera: las lleva él · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar las bestias y decir si se pueden elegir al renacer** · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296 y T300–T470, T485–T494 y T500–T531 |
 
 ## Cómo se lee
 
@@ -521,7 +521,11 @@ Pedido por el autor el 2026-12-31. Diseño: [`DISENO-PROFESIONES.md`](DISENO-PRO
 | OF-2 | Cazarrecompensas: carteles, rastro, sospechosos y esposas | 🔨 |
 | OF-3 | [La trama de Cazarrecompensas](GUION-CARTEL-EN-BLANCO.md), con los cinco capítulos y los dos finales | 🔨 |
 | OF-4 | [La trama de Cazador](GUION-LA-FASE-QUE-QUITARON.md), con los cinco capítulos, los dos finales y siete expedientes | 🔨 #353 |
-| OF-5 | Las otras cuatro, con su mecánica y su trama | ⬜ [Confirmadas](PROPUESTA-TRAMAS.md) (2026-12-31). La siguiente, la del Buscador: [el guion](GUION-LA-VOZ.md) está escrito y falta construirla |
+| OF-5 | [La trama de Buscador](GUION-LA-VOZ.md), con los cinco capítulos y los dos finales, y tres llamadas al día | 🔨 #356 |
+| OF-6 | Las tres que faltaban, con su mecánica y su trama | 🔨 [Confirmadas](PROPUESTA-TRAMAS.md) (2026-12-31). Repartidas en OF-7, OF-8 y OF-9 |
+| OF-7 | [La trama de Forajido](GUION-EL-NOMBRE.md), con los cinco capítulos y los dos finales, y un golpe al día | 🔨 #358 |
+| OF-8 | [La trama de Cazador de Tesoros](GUION-SIEMPRE-LLEGA-ANTES.md), con los cinco capítulos y los dos finales, y una tumba al día | 🔨 #359 |
+| OF-9 | [La trama de Médico](GUION-LA-MISMA-CUENTA.md), con los cinco capítulos y los dos finales, y una consulta al día | 🔨 #360 |
 
 ### Bloque 39 — Kolumflower y PilarDeath
 
@@ -531,7 +535,7 @@ Pedido por el autor el 2026-12-31. Diseño: [`DISENO-GIGANTES.md`](DISENO-GIGANT
 |---|---|---|
 | GI-1 | Los dos modelos, en el juego | 🔨 |
 | GI-2 | Sus combates, con los ataques que ya tenían animados | 🔨 |
-| GI-3 | Su sitio en la historia | ⛔ Espera a las [K1 a K5](DECISIONES.md#1-kolumflower-y-pilardeath) |
+| GI-3 | Su sitio en la historia | ⛔ Espera a las [K1 a K5](DECISIONES.md#1-kolumflower-pilardeath-y-la-voz) |
 
 ### En paralelo
 
@@ -1030,6 +1034,57 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T459 | Lo que cuesta cada uno | #353 | 🔀 | Los siete, a tu nivel. ¿Se nota la diferencia entre saber la regla y no saberla? |
 | T460 | «¿Qué me falta?» | #353 | 🔀 | Tarjeta, Comparar, contra quien te gane. ¿Te sirve? ¿Falta algo que mirar? |
 | T461 | Las Esposas de Nen en la mano | #355 | 🔀 | Cógelas, también con la izquierda, y de noche. ¿Se reconocen? ¿Estorban al perseguir a alguien? |
+| T530 | Encontrar a alguien | #356 | 🔀 | `/hxh llamada lila`, y luego sin elegir quién. ¿Se llega con lo que cuentan y las rayas, o se acaba dando vueltas? |
+| T462 | En qué no es de fiar | #356 | 🔀 | La Centralita, en Misiones. ¿Se adivina por cómo es cada cual qué pregunta no hacerle? |
+| T463 | Cuando se complica | #356 | 🔀 | `/hxh llamada clara lobos`, `hambre` y `bateria`. ¿Se entiende qué hay que hacer? |
+| T464 | La primera llamada | #356 | 🔀 | `/hxh trama 1 voz`. ¿Hace gracia Nico? ¿Da un poco de cosa la otra voz? |
+| T465 | La hoguera caliente | #356 | 🔀 | `/hxh trama 2 voz`. ¿Se ve qué hay que mirar? ¿Se saca quién estuvo allí? |
+| T466 | El mapa | #356 | 🔀 | `/hxh trama 3 voz`. ¿Se encuentra el hueco mirando los bordes, o se acierta por probar? |
+| T467 | ¿Me ves? | #356 | 🔀 | `/hxh trama 4 voz`, con el Gyo y sin él. **¿Se entiende que hay que girarse?** |
+| T468 | Esta vez pregunta ella | #356 | 🔀 | `/hxh trama 5 voz`. ¿Te acordabas de lo que viste? |
+| T469 | Acompañarla | #356 | 🔀 | El primer final. ¿Se hace largo el paseo? ¿Se ve la mesa al llegar? |
+| T470 | Contar hasta cien | #356 | 🔀 | El segundo. ¿Dan ganas de girarse? |
+| T485 | Preparar un golpe | #358 | 🔀 | Misiones o el Ordenador, botón El golpe. ¿Se entiende el plano? ¿Dudas a quién dejar fuera? |
+| T486 | Entrar sin que te vean | #358 | 🔀 | `/hxh golpe cuartel`. ¿Da tiempo a reaccionar cuando sube la alarma? ¿Se ve bien la barra? |
+| T487 | Salir corriendo | #358 | 🔀 | Lo mismo, dejándote ver. ¿Llegas al punto? ¿Aprieta el tiempo sin ser imposible? |
+| T488 | El primer golpe | #358 | 🔀 | `/hxh trama 1 nombre`. ¿Sale bien a la primera? ¿Hace gracia el cartel? |
+| T489 | Contar un robo que no has hecho | #358 | 🔀 | `/hxh trama 2 nombre`. ¿Se saca mirando la sala, o se acierta por probar? |
+| T490 | La Aduana | #358 | 🔀 | `/hxh trama 3 nombre`. ¿Se hace largo? ¿Encuentras la cuarta hoja? |
+| T491 | Las cuatro ventanas | #358 | 🔀 | `/hxh trama 4 nombre`, con el Gyo y sin él. ¿Se sabe a cuál hay que ir? ¿Da tiempo? |
+| T492 | Quedarte el nombre | #358 | 🔀 | `/hxh trama 5 nombre`, el primer final. **¿Se nota que se olvidan de ti?** ¿Y el imposible de cada día, `/hxh golpe fortaleza imposible`? |
+| T493 | Quemarlo | #358 | 🔀 | El segundo. ¿Da sensación de huida? ¿Dudas al elegir? |
+| T494 | Quien viene a por ti | #358 | 🔀 | `/hxh golpe perseguidor`. ¿Hace gracia? ¿Molesta que venga cada tres días? |
+| T500 | Pedir un mapa | #359 | 🔀 | Misiones o el Ordenador, botón La tumba. ¿Se entiende que falta un trozo y dónde buscarlo? |
+| T501 | Ver las trampas | #359 | 🔀 | `/hxh tumba grande`. Párate en cada galería, y luego mira con el Gyo. ¿Se nota lo que hay antes de pisarlo? |
+| T502 | Caer en ellas | #359 | 🔀 | Lo mismo, corriendo. ¿Hace gracia o molesta? ¿Se oyen las vasijas? |
+| T503 | La bola cuadrada | #359 | 🔀 | En la galería de la bola. ¿Da tiempo de hueco a hueco? ¿Se ve venir? |
+| T504 | Los dardos | #359 | 🔀 | Agacharse y saltar. ¿Responde cuando toca? |
+| T505 | La primera tumba | #359 | 🔀 | `/hxh trama 1 caja`. ¿Hace gracia Osvaldo? ¿Te pilla el tercer escalón? |
+| T506 | Hacer caso a unos papeles | #359 | 🔀 | `/hxh trama 2 caja`. ¿Te fías de ellos? ¿Se leen bien en la pared? |
+| T507 | Seguir a Temprano | #359 | 🔀 | `/hxh trama 3 caja`. ¿Da tiempo a fijarse en las huellas? ¿Se hace largo cuando lo repite? |
+| T508 | Comparar letras | #359 | 🔀 | `/hxh trama 4 caja`. ¿Se saca mirando, o se acierta por probar? |
+| T509 | Debajo del horno | #359 | 🔀 | Lo que sigue a las letras. ¿Se entiende a quién le hablan las paredes? |
+| T510 | La caja | #359 | 🔀 | `/hxh trama 5 caja`. ¿Se entiende lo que ha pasado? **¿Dudas al elegir?** |
+| T511 | Una tumba para ti | #359 | 🔀 | El primer final. ¿Emociona encontrarlos al fondo? ¿Te pilla el cuarto escalón? |
+| T512 | Una tumba para él | #359 | 🔀 | El segundo. ¿Da gusto poner las trampas? ¿Se ve bien cómo las esquiva? |
+| T513 | Una nota en la pared | #359 | 🔀 | `/hxh tumba nota`. ¿Se nota que alguien ha pasado antes? |
+| T514 | Cómo queda el terreno | #359 | 🔀 | Abre una en una montaña, en la playa y junto al agua, y aléjate. ¿Queda todo como estaba? |
+| T515 | Pedir una consulta | #360 | 🔀 | Misiones o el Ordenador, botón La consulta. ¿Se encuentra la carpa? |
+| T516 | Mirar con el Gyo | #360 | 🔀 | `/hxh consulta`. Acércate a cada uno. ¿Se ve dónde se le atasca el aura? |
+| T517 | Seguir un pulso | #360 | 🔀 | El mismo sitio, Escuchar el pulso. ¿Se sigue bien con el dedo? ¿Y a saltos? |
+| T518 | El libro | #360 | 🔀 | Señala síntomas. ¿Se entiende qué hay que preguntar y qué no hace falta? **¿Da gusto acertar?** |
+| T519 | Quien miente | #360 | 🔀 | Pregunta a todos. ¿Ves lo que empujan debajo de la cama? |
+| T520 | Quien tiene prisa | #360 | 🔀 | Déjalo para el final. ¿Se nota que se va, y que es culpa tuya? |
+| T521 | Dar lo que no es | #360 | 🔀 | Dale a cada uno otro remedio. ¿Hace gracia? |
+| T522 | La primera consulta | #360 | 🔀 | `/hxh trama 1 cuenta`. ¿Basta con lo que explica Leorio? ¿Extraña lo de Rita? |
+| T523 | El pueblo de fiesta | #360 | 🔀 | `/hxh trama 2 cuenta`. ¿Se nota en los dedos que uno no late igual? |
+| T524 | La libreta | #360 | 🔀 | `/hxh trama 3 cuenta`. ¿Caes en lo que pasa antes de que lo diga Leorio? |
+| T525 | La sala de espera | #360 | 🔀 | `/hxh trama 4 cuenta`. ¿Das con él por el pulso? ¿Incomoda la lista? |
+| T526 | Once a la vez | #360 | 🔀 | `/hxh trama 5 cuenta`. ¿Se entiende la tapa del maletín? |
+| T527 | La última página | #360 | 🔀 | Lo que sigue. **¿Dudas al elegir?** |
+| T528 | Una noche | #360 | 🔀 | El primer final. ¿Se hace corta o larga? ¿Emociona? |
+| T529 | El Invierno | #360 | 🔀 | El segundo. Después, arde un poco y métete en el agua. ¿Se nota? |
+| T531 | El cuaderno de Lázaro | #360 | 🔀 | `/hxh consulta cuaderno`. ¿Ayuda sin dártelo hecho? |
 
 ---
 
@@ -1042,6 +1097,40 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Comprobado fuera del juego:** los 90 modelos que se exportan pasan la comprobación.
 - **Juntado en `main`** con permiso del autor, tras pasar la prueba completa: las Esposas de Nen (#355) y los siete cuerpos de los jefes (#354). En las fotos del juego, los diecisiete objetos en la mano se ven bien.
 - **Pendiente:** el visto bueno del autor y, con él, [engancharlas](blockbench/ALFAS.md#para-engancharlas). **Nadie las ha visto en el juego.**
+
+### 2027-01-01 — La misma cuenta (#360)
+
+- **Hecho:** las consultas del Médico, una al día, con doce males, cuatro pulsos y alguien que miente; y los cinco capítulos, del [guion](GUION-LA-MISMA-CUENTA.md) al juego, con sus dos finales. **Con esta están las seis tramas.**
+- **No muere nadie:** quien se va sin curar se cura en otro sitio. En la trama no hay prisa: si se acaban las horas, Leorio paga otras dos.
+- **Concretado al construirlo:** lo que se averigua con los ojos y con los dedos se señala solo en el libro; lo que cuentan, no. A quien tiene prisa siempre le basta con una hora. Y los seis remedios del último capítulo se pueden repetir hasta dar con el orden.
+- **Comprobado fuera del juego:** 6000 consultas sorteadas. Quien lee el libro cura a todo el mundo siempre, a la primera; con tres pacientes, una de cada tres veces sin que le sobre ni una hora.
+- **Medido en la CI:** jugada entera por los dos lados, también fallando: con 26 errores se acaba igual.
+- **De paso, de Cazador de Tesoros (#359):** la carta de la caja no cabía en el papel y se perdía la posdata; dos botones tapaban un consejo en la pantalla de la tumba; y las notas largas de la pared salían cortadas.
+- **Sin probar en juego:** T515 a T529 y T531.
+
+### 2027-01-01 — Siempre llega antes (#359)
+
+- **Hecho:** las tumbas del Cazador de Tesoros, una al día, con cinco clases de galería; y los cinco capítulos, del [guion](GUION-SIEMPRE-LLEGA-ANTES.md) al juego, con sus dos finales.
+- **Nada hace daño:** los dardos son de goma y el foso tiene paja. Lo que se pierde es una vasija por cada trampa que salta, y la última no se rompe nunca.
+- **Concretado al construirlo:** el tercer trozo del mapa sale de los cofres con dueño, y quien no dé con la puerta lo recibe de Osvaldo. En la tercera tumba se sigue a alguien en vez de mirar. Y en el segundo final las trampas las pones tú.
+- **Comprobado fuera del juego:** 3600 tumbas andadas enteras, todas con salida. Con cuidado se tarda 25 s de media en llegar al fondo y salir, sin contar lo que se tarde en mirar.
+- **Dos fallos que cazó la CI:** caer al foso saltando quitaba medio corazón, y los personajes de las tramas empujaban: Temprano metía debajo de la bola a quien esperaba a su lado. Ya no empuja ninguno.
+- **Sin probar en juego:** T500 a T514.
+
+### 2027-01-01 — El nombre (#358)
+
+- **Hecho:** los golpes del Forajido, uno al día en un puente, un cuartel o una fortaleza de los que ya hay en el mundo; y los cinco capítulos, del [guion](GUION-EL-NOMBRE.md) al juego, con sus dos finales.
+- **Robar ya no es pelear:** a quien da un golpe ni le piden peaje ni le avisan. O lo ven, y sube la alarma, o no lo ven. Sin que caiga nadie se paga más, y perderlo no cuesta nada.
+- **Concretado al construirlo:** el golpe que no se puede dar es firmar en el libro de visitas de los Tres Candados y salir. La cuarta hoja de la Aduana no hace falta para seguir. Y quien viene a por ti si te quedas el nombre te tiene delante y pregunta por ti.
+- **Sin probar en juego:** T485 a T494.
+
+### 2027-01-01 — La voz (#356)
+
+- **Hecho:** las llamadas de la gente que se pierde, con cinco personas que se pierden siempre y una cosa de la que no fiarse en cada una; y los cinco capítulos, del [guion](GUION-LA-VOZ.md) al juego, con sus dos finales.
+- **Lo que cuentan es verdad:** sale del bioma, la altura, el agua y el rumbo del sitio que ha tocado, sin cargar el terreno. Vale con biomas de otros mods.
+- **Cambiado al construirlo:** las preguntas de Nora son qué hay al otro lado de su puerta, qué se oye y por dónde le entra la luz, que es lo que se ha visto por sus ojos. Y Elvira sale al camino y pone la mesa a medio camino: así el paseo se juega y no se hace largo.
+- **Arreglado de paso:** pasar de un capítulo a otro con `/hxh trama` dejaba la llamada anterior sonando.
+- **Sin probar en juego:** T462 a T470 y T530.
 
 ### 2027-01-01 — Las Esposas de Nen, en la mano (#355)
 
@@ -1217,7 +1306,7 @@ Lo más nuevo arriba. Una entrada por sesión de trabajo.
 
 ### 2026-12-31 — Brion, la segunda muestra (hoy, Kolumflower)
 
-- **Hecho:** [Brion modelada](blockbench/MODELOS-GUARDADOS.md#kolumflower) (84 huesos, 280 cubos, seis animaciones). Seis raíces por patas, con el altar dentro, cuatro brazos que se clavan en el suelo y una flor cerrada que se abre cuando pide Ren.
+- **Hecho:** [Brion modelada](blockbench/RENACER.md#kolumflower) (84 huesos, 280 cubos, seis animaciones). Seis raíces por patas, con el altar dentro, cuatro brazos que se clavan en el suelo y una flor cerrada que se abre cuando pide Ren.
 - **Decidido al hacerla 🟨:** no es otro capullo, porque del techo de su guarida ya cuelga uno. Es lo que hay debajo del suelo.
 - **Comprobado:** `comprobar.js`: nada suelto y nada hundido en el suelo en sus seis animaciones.
 - **Pendiente:** lo mismo que Hellbell: el visto bueno del autor y engancharla a su combate. Faltan seis.
