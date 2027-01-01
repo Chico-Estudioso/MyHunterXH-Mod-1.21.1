@@ -68,6 +68,16 @@ Contestadas casi todas el 2026-12-31. El repaso entero, con sus notas y sus fall
 |---|---|---|
 | **IN4** | El Especialista no tiene a nadie en Avanzado, y el Emisor nadie suyo entre Leorio y Greed Island. ¿Quién? | Se queda como está. Al Emisor le ayuda Lanza de Sangre, que pasa a enseñarla Leorio |
 
+## 7. Las tres últimas tramas
+
+Los argumentos los confirmaste tú; esto son detalles que puse yo. **Ya están en el juego así, y no hace falta contestar**: solo dilo si quieres cambiar alguno.
+
+| Trama | Qué puse yo |
+|---|---|
+| **[Forajido](GUION-EL-NOMBRE.md)** | Quedarse el nombre da un golpe más al día; quemarlo, llevar siempre a los tres. Cuál compensa más está sin medir. A quien se lo queda le persigue alguien cada tres días |
+| **[Cazador de Tesoros](GUION-SIEMPRE-LLEGA-ANTES.md)** | Osvaldo era amigo de quien hizo las tumbas, y lo olvidó: lo que se encierra en la caja, se olvida. Se insinúa algo de renacer. El tercer trozo del mapa sale de los cofres de campamentos y sitios con guardia |
+| **[Médico](GUION-LA-MISMA-CUENTA.md)** | Lázaro era quien decía en la ventanilla que no quedaban camas. Para cerrarle la técnica, tiene que querer él. El remedio de la última página es «Quedarse». Y el Invierno: arder quema la mitad, y mojarse da hambre |
+
 ## Cerradas hace poco
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**

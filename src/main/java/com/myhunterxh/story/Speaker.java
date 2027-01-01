@@ -80,6 +80,16 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         person("Osvaldo", Cast.OSVALDO_HOY.actor(), true);
         person("Temprano", Cast.TEMPRANO.actor(), false);
         person("Simón", Cast.TEMPRANO.actor(), false); // el mismo, con su nombre
+        person("Leorio", "leorio", true);
+        person("Lázaro", Cast.LAZARO.actor(), false);
+        person("Mina", Cast.MINA.actor(), false);
+        person("Genaro", Cast.GENARO.actor(), false);
+        person("Tomasa", Cast.TOMASA.actor(), false);
+        person("Rita", Cast.RITA.actor(), false);
+        person("Celia", Cast.CELIA.actor(), false);
+        person("Bartolo", Cast.BARTOLO.actor(), false);
+        person("Pura", Cast.PURA.actor(), false);
+        person("Eusebio", Cast.EUSEBIO.actor(), false);
         for (String guard : new String[] {"Guardia", "Guard"}) person(guard, Cast.GUARDIA.actor(), false);
         for (String thief : new String[] {"Ladrón", "Thief"}) person(thief, Cast.LADRON.actor(), false);
         for (String owner : new String[] {"Su dueño", "Its owner"}) person(owner, Cast.DUENO.actor(), false);

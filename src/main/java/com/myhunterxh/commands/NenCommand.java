@@ -216,7 +216,14 @@ public final class NenCommand {
                         .then(Commands.argument("como", StringArgumentType.word())
                                 .suggests((ctx, b) -> SharedSuggestionProvider.suggest(new String[] {"grande", "nota"}, b))
                                 .executes(ctx -> tomb(ctx.getSource(), StringArgumentType.getString(ctx, "como")))))
-                // /hxh trama [capítulo] [cartel|fase|voz|nombre|caja]  → ese capítulo de la trama de tu profesión, o de esa, sin mirar el grado y con todo a unos pasos
+                // /hxh consulta [cuaderno]  → una carpa ahí delante con tres pacientes; con el cuaderno de Lázaro, de cada uno ya se sabe algo
+                .then(Commands.literal("consulta")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> consult(ctx.getSource(), ""))
+                        .then(Commands.argument("como", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(new String[] {"cuaderno"}, b))
+                                .executes(ctx -> consult(ctx.getSource(), StringArgumentType.getString(ctx, "como")))))
+                // /hxh trama [capítulo] [cartel|fase|voz|nombre|caja|cuenta]  → ese capítulo de la trama de tu profesión, o de esa, sin mirar el grado y con todo a unos pasos
                 .then(Commands.literal("trama")
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> plot(ctx.getSource(), 1, null))
@@ -528,6 +535,16 @@ public final class NenCommand {
             return 0;
         }
         source.sendSuccess(() -> Component.translatable("cmd.myhunterxh.tomb"), false);
+        return 1;
+    }
+
+    private static int consult(CommandSourceStack source, String how) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null || !java.util.List.of("", "cuaderno").contains(how) || !com.myhunterxh.clinic.Clinic.demo(player, how.equals("cuaderno"))) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "cmd.myhunterxh.consult.none", how));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.translatable("cmd.myhunterxh.consult"), false);
         return 1;
     }
 

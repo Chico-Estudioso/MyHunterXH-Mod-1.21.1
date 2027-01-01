@@ -105,6 +105,22 @@ Salen en la historia principal o dan nombre a algo grande. Son los primeros que 
 | **Temprano** | El panadero que siempre llega antes. Es un mote: él no recuerda su nombre | Madrugón |
 | **Simón Alba** | Quien hizo las tumbas. Su apellido es la hora a la que se levanta | Lucas Alba |
 
+**La misma cuenta** (Médico). Quien te manda a la primera consulta es Leorio.
+
+| Hoy | Quién es | Otra opción |
+|---|---|---|
+| **Lázaro** | Cura sin cobrar, y el mal se lo queda otro | Anselmo |
+| **Mina** | La niña sentada en la puerta de una clínica cerrada | Olivia |
+| **Genaro** | Minero. Presta dinero al cuarenta por ciento | Saturnino |
+| **Tomasa** | Tendera. Pesa el pan con el dedo encima | Jacinta |
+| **Rita** | Los lunes se hace la enferma | Lola |
+| **Celia** | Pesca, y hace sopa con lo que nadie quiere | Marina |
+| **Bartolo** | Come de todo. De todo | Ramón |
+| **Pura** | Noventa y un años, y el paraguas de su marido | Consuelo |
+| **Eusebio** | Cartero. Abre las cartas «para ver si están bien» | Casimiro |
+
+Los doce males del libro: Hervor, Modorra, Vela larga, Carbonilla, Pecho de rana, Nudo, Retortijón, Charco, Piedra, Temblique, Manos de trapo e Invierno. De los que más dudo: Vela larga podría ser **Ojo abierto**, e Invierno, **Escarcha**.
+
 ## 5. Los siete expedientes
 
 | Hoy | Su mote | Otra opción |

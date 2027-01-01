@@ -21,7 +21,9 @@ public enum Cast {
     /** «El nombre», la de Forajido: la banda, quien guarda los Tres Candados y quien les sale al paso. {@code DALIA_CARA} es ella sin sombrero ni gafas. */
     TINO, MAGDA, OVIDIO, REMEDIOS, GUARDIA, CAPO, FUNCIONARIO, LADRON, DUENO, DALIA_CARA, PERSEGUIDOR,
     /** «Siempre llega antes», la de Cazador de Tesoros. {@code OSVALDO} es él de joven, el de la foto; {@code SIMON}, quien hizo las tumbas, también de joven. */
-    OSVALDO_HOY, OSVALDO_GAFAS, TEMPRANO, SIMON;
+    OSVALDO_HOY, OSVALDO_GAFAS, TEMPRANO, SIMON,
+    /** «La misma cuenta», la de Médico. Los siete primeros son también quienes vienen a la consulta cada día. */
+    GENARO, TOMASA, RITA, CELIA, BARTOLO, PURA, EUSEBIO, LAZARO, MINA;
 
     /** Con lo que se pide para dibujarlo: su criatura y, detrás, quién es. */
     public static final String ACTOR = "personaje#";
@@ -29,7 +31,7 @@ public enum Cast {
     public String id() { return name().toLowerCase(Locale.ROOT); }
     public String actor() { return ACTOR + id(); }
     /** ¿Es una criatura? Levanta la mitad que los demás. */
-    public boolean isSmall() { return this == NICO || this == LILA; }
+    public boolean isSmall() { return this == NICO || this == LILA || this == RITA || this == MINA; }
     public Component label() { return Component.translatable("plot.myhunterxh.cast." + id()); }
     public ResourceLocation texture() { return MyHunterXH.id("textures/entity/personaje/" + id() + ".png"); }
 
