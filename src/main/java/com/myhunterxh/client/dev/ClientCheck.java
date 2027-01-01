@@ -118,6 +118,11 @@ import com.myhunterxh.phone.PhoneLogic;
 import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.race.birth.BirthHatsu;
 import com.myhunterxh.race.birth.Births;
+import com.myhunterxh.race.form.Form;
+import com.myhunterxh.race.form.Forms;
+import com.myhunterxh.client.race.form.ClientForm;
+import com.myhunterxh.client.race.form.FormInput;
+import com.myhunterxh.network.FormActionPacket;
 import com.myhunterxh.squad.Camps;
 import com.myhunterxh.squad.Faction;
 import com.myhunterxh.squad.Place;
@@ -307,6 +312,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
@@ -489,6 +495,7 @@ public final class ClientCheck {
             for (Race r : Race.values()) screen(mc, "personaje-raza-" + r.id, () -> new CharacterCreationScreen().step(1, r, 0));
             races(mc);
             pieces(mc);
+            forms(mc);
         }
         if (does("mundo")) {
             coliseum(mc);
@@ -1660,6 +1667,7 @@ public final class ClientCheck {
         pieces(mc);
         caldera(mc);
         births(mc);
+        forms(mc);
         // Los siete jefes en su arena, cada uno con un ataque a punto de caer.
         String[][] shots = {{"illumi", "needle_fan"}, {"illumi", "shadow_needle"}, {"hisoka", "feint"}, {"razor", "serve"},
                 {"pouf", "decoys"}, {"uvogin", "big_bang"}, {"uvogin", "bull_charge"}, {"neferpitou", "doctor_blythe"},
@@ -3617,6 +3625,102 @@ public final class ClientCheck {
             INenCapability cap = NenCapabilityProvider.get(mc.player);
             if (cap.hasLearnedHatsu("mollogones") || cap.hasLearnedHatsu("dentellada")) error("Al cambiar de raza se quedan los Hatsus de la otra");
         });
+    }
+
+    /** La forma de cada raza: el botón del menú, los segundos de cambiar, las cuatro de viaje por delante, por detrás y desde los ojos, y la barra de las de pelea. */
+    private static void forms(Minecraft mc) {
+        Vec3[] home = new Vec3[1];
+        then(1, () -> server(p -> {
+            clearStage(p);
+            home[0] = p.position();
+            p.setGameMode(GameType.SURVIVAL); // en creativo se vuela de otra manera
+            Races.become(p, Race.LOBO, HunterClan.NONE);
+            Forms.grant(p, Form.LOBO);
+        }));
+        then(20, () -> {
+            if (ClientForm.offered() != Form.LOBO) error("El cliente no se entera de que tiene una forma");
+            mc.getToasts().clear();
+            ClientSpeech.clear();
+        });
+        screen(mc, "evolucion", HatsuLoadoutScreen::new);
+        then(1, () -> { inside(mc); FormInput.button(); });
+        then(60, () -> photo(mc, "forma-cambiando"));
+        then(75, () -> { if (ClientForm.worn() != Form.LOBO) error("El botón no transforma"); });
+        for (Form form : Form.values()) {
+            if (!form.travels) continue;
+            boolean swims = form == Form.ORCA;
+            double far = form.flies() ? 1.0 : 2.1;
+            then(1, () -> server(p -> {
+                p.teleportTo(home[0].x, home[0].y, home[0].z);
+                if (swims) pool(p, home[0], true);
+                Races.become(p, form.race, HunterClan.NONE);
+                Forms.become(p, form);
+            }));
+            then(20, () -> { if (ClientForm.worn() != form) error("El cliente no se entera de que es " + form.id); });
+            // Yendo hacia un lado: se le empuja a mano, que con otra cámara puesta el juego no hace caso a las teclas.
+            for (int k = 0; k < (swims ? 3 : 10); k++) {
+                then(0, () -> {
+                    mc.player.setYRot(90);
+                    mc.player.setDeltaMovement(-0.3, form.flies() ? 0.3 : swims ? 0 : mc.player.getDeltaMovement().y, 0);
+                    Vec3 at = mc.player.position();
+                    view(mc, at.add(-0.9 * far, swims ? 4.4 : 1.0 * far, 1.9 * far), at.add(0, form.size().height() / 2, 0));
+                });
+            }
+            then(0, () -> photo(mc, "forma-" + form.id + "-delante"));
+            then(1, () -> {
+                Vec3 at = mc.player.position();
+                view(mc, at.add(1.3 * far, swims ? 4.4 : 0.9 * far, -1.7 * far), at.add(0, form.size().height() / 2, 0));
+            });
+            then(2, () -> photo(mc, "forma-" + form.id + "-detras"));
+            then(1, () -> {
+                inside(mc);
+                mc.player.setYRot(0);
+                mc.player.setXRot(form == Form.CUERVO ? 25 : 5);
+                if (form == Form.CUERVO) PacketDistributor.sendToServer(new FormActionPacket(Forms.USE, true)); // la señal, en el suelo
+                if (form == Form.MURCIELAGO) server(p -> npc(p, ModWorldNpcs.MATON.get(), 1.5, 6, 180, AbstractNenNpc.Posture.NONE)); // a quien le llega el eco
+            });
+            then(form == Form.MURCIELAGO ? 70 : 20, () -> photo(mc, "forma-" + form.id + "-yo"));
+            then(1, () -> server(p -> {
+                Forms.leave(p, null);
+                if (swims) pool(p, home[0], false);
+                p.removeAllEffects();
+                clear(p);
+            }));
+        }
+        for (Form form : List.of(Form.ARMAZON, Form.RAMPAGE)) {
+            then(1, () -> server(p -> {
+                p.teleportTo(home[0].x, home[0].y, home[0].z);
+                Races.become(p, form.race, HunterClan.NONE);
+                Forms.become(p, form);
+            }));
+            then(20, () -> { mc.player.setXRot(0); PacketDistributor.sendToServer(new FormActionPacket(form == Form.ARMAZON ? 0 : 2, true)); });
+            then(20, () -> { if (form == Form.ARMAZON) PacketDistributor.sendToServer(new FormActionPacket(2, true)); });
+            then(25, () -> photo(mc, "forma-" + form.id + "-barra"));
+        }
+        then(1, () -> server(p -> {
+            Forms.leave(p, null);
+            Forms.revoke(p, Form.LOBO);
+            Forms.rested(p);
+            Races.become(p, Race.HUMANA, HunterClan.NONE);
+            NenCapabilityProvider.sync(p);
+            p.removeAllEffects();
+            p.setHealth(p.getMaxHealth());
+            p.getFoodData().setFoodLevel(20);
+            p.setGameMode(GameType.CREATIVE);
+            p.teleportTo(home[0].x, home[0].y, home[0].z);
+        }));
+        then(20, () -> { if (ClientForm.isWorn()) error("El cliente sigue con otra forma"); });
+    }
+
+    /** Una pecera alrededor de ese sitio, o fuera. Solo ocupa el aire que hubiera. */
+    private static void pool(ServerPlayer p, Vec3 middle, boolean on) {
+        int far = 5;
+        BlockPos center = BlockPos.containing(middle);
+        for (BlockPos at : BlockPos.betweenClosed(center.offset(-far, 0, -far), center.offset(far, 2, far))) {
+            BlockState was = p.level().getBlockState(at);
+            boolean edge = Math.abs(at.getX() - center.getX()) == far || Math.abs(at.getZ() - center.getZ()) == far;
+            if (on ? was.isAir() : was.is(Blocks.GLASS) || was.is(Blocks.WATER)) p.level().setBlock(at.immutable(), (on ? edge ? Blocks.GLASS : Blocks.WATER : Blocks.AIR).defaultBlockState(), Block.UPDATE_CLIENTS);
+        }
     }
 
     /** Deja libre el sitio de delante. */

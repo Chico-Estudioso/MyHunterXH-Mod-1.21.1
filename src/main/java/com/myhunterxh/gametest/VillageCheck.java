@@ -7,6 +7,7 @@ import com.myhunterxh.dimension.continent.Hollow;
 import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.race.Race;
+import com.myhunterxh.race.form.Form;
 import com.myhunterxh.robe.RobeDesign;
 import com.myhunterxh.robe.RobeState;
 import com.myhunterxh.robe.Sticker;
@@ -210,6 +211,7 @@ final class VillageCheck {
             NenCapabilityProvider.get(who.get()).village().set(home, Round.values().length);
             Elder.talk(who.get(), home);
             expect.accept(tale(home).is(Beat.CHIEF) && who.get().getInventory().contains(new ItemStack(ModItems.RAVEN_MEDALLION.get())), "Al ganar el torneo no le dan el medallón");
+            expect.accept(NenCapabilityProvider.get(who.get()).form().has(Form.of(Villages.race(home))), "El medallón no le da la forma de " + home);
         }));
         steps.add(ExpeditionCheck.until("nadie le pasa el medallón", 400, () -> StoryDialogue.isPlaying(who.get())));
         steps.add(quiet("la escena del medallón no acaba", () -> true));

@@ -11,6 +11,7 @@ import com.myhunterxh.dimension.continent.Hollow;
 import com.myhunterxh.entity.AbstractNenNpc.Posture;
 import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.hatsu.Dust;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hunt.Grade;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -18,6 +19,8 @@ import com.myhunterxh.prestige.Pouch;
 import com.myhunterxh.race.birth.Births;
 import com.myhunterxh.race.piece.Piece;
 import com.myhunterxh.race.piece.Pieces;
+import com.myhunterxh.race.form.Form;
+import com.myhunterxh.race.form.Forms;
 import com.myhunterxh.robe.RobeDesign;
 import com.myhunterxh.robe.Sticker;
 import com.myhunterxh.story.StoryChoices;
@@ -290,6 +293,7 @@ public final class Elder {
         t.go(Beat.CHIEF, 0);
         t.receive(Tales.day(p));
         Tales.provide(p, ModItems.RAVEN_MEDALLION.get());
+        Forms.grant(p, Form.of(Villages.race(home)));
         CROWNS.put(p.getUUID(), CALL);
     }
 
@@ -309,6 +313,8 @@ public final class Elder {
         }, "medal.host.1");
         Tales.say(p, home, q -> {
             q.sendSystemMessage(Tales.tr("chief.now", Villages.label(home)));
+            Form form = Form.of(Villages.race(home));
+            if (form.hasBody()) q.sendSystemMessage(Tales.tr("chief.form", form.label(), Component.keybind("key.myhunterxh.nen_beast"), Loadout.equipKey()));
             Villages.settle(home);
         }, "medal.host.2", "medal.elder#2");
     }

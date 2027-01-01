@@ -63,6 +63,9 @@ public final class Villages {
         return null;
     }
 
+    /** De qué raza es esa aldea. */
+    public static Race race(Hollow home) { return Race.valueOf(home.name()); }
+
     /** El sitio del mundo que le toca a un punto de su plano. */
     public static BlockPos at(Hollow home, int x, int y, int z) { return new BlockPos(home.x + x, Hollow.FLOOR + y, home.z + z); }
 
