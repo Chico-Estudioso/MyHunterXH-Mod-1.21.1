@@ -5,6 +5,8 @@
 //     m.paint = F.paint({ wood: [...], hide: [...] });                       ← sus colores, encima de los de la familia
 //     F.hole(m, bone, 'right_hole_1', [x, y, z], 1.6);                       ← un agujero: el cerco, lo negro y la luz, que va en su propio hueso
 //     F.tune(L, ['right_hole_1', …], [[0.3, 0], [0.5, 2], …], dur)           ← una melodía: en qué momento se enciende cada uno
+//     const { P, at, limb, paw, tooth, tube } = F.kit(m);                     ← las piezas: una caja por su centro, una pata, una zarpa, un diente y un tubo de ocho caras
+//     const { sample, ease, out, shake, clean, fling } = F.moves(m, base);    ← lo que tiembla, lo que se sacude y una pista sacada de una cuenta
 //     F.rest(m)                                                              ← quita las animaciones de la plantilla que no usa ninguna de las tres
 'use strict';
 const DIM = 0.55, r3 = v => Math.round(v * 1000) / 1000;
@@ -43,4 +45,47 @@ const tune = (L, holes, notes, dur = 0.26) => Object.fromEntries(holes.map((h, i
 
 const rest = m => { for (const n of ['attack', 'cast', 'rush_wind', 'rush', 'fuse']) delete m.animations[n]; };
 
-module.exports = { paint, hole, tune, rest, DIM };
+// ── Las piezas ───────────────────────────────────────────────────────────────
+const P = (paint, shade = 0, more = {}) => ({ paint, shade, ...more });
+const kit = m => {
+    const at = (bone, name, mid, size, mat, paint, o = {}) => { const { shade, more = {}, sheet = 'small', ...rest } = o; return m.box(bone, name, mid.map((v, i) => v - size[i] / 2), size, mat, { o: mid, sheet, ...rest, opt: P(paint, shade, more) }); };
+    const limb = (bone, name, mid, size, o = {}) => at(bone, name, mid, size, 'wrinkle', 'hide', { sheet: 'limb', ...o });
+    // Una zarpa de tres uñas, con el pie en x, z
+    const paw = (bone, n, x, z, w) => {
+        limb(bone, n + '_paw', [x, 1.5, z - 0.6], [w, 3, 7], { shade: 0.02 });
+        for (let i = 0; i < 3; i++) {
+            const cx = x - w / 2 + 1.2 + i * (w - 2.4) / 2, r = [0, (i - 1) * -10, 0], o = [cx, 1, z - 3];
+            at(bone, `${n}_toe_${i + 1}`, [cx, 1.5, z - 4.4], [2, 3, 3], 'wrinkle', 'hide', { sheet: 'limb', r, o, i: 0.1, shade: 0.06, more: { share: 2 } });
+            at(bone, `${n}_claw_${i + 1}`, [cx, 1, z - 6.6], [1, 2, 3], 'beak', 'horn', { r, o, i: 0.15, shade: -0.1, more: { share: 2 } });
+        }
+    };
+    const tooth = (bone, name, [x, y, z], w, h, up, lean = 0) => {
+        const o = [x, y, z], k = up ? 1 : -1;
+        at(bone, name, [x, y + k * h / 2, z], [w, h, w], 'bone', 'horn', { r: [0, 0, lean], o, shade: -0.06, more: { share: 3 } });
+        at(bone, name + '_tip', [x, y + k * (h + 0.6), z], [1, 2, 1], 'bone', 'horn', { r: [0, 0, lean], o, i: w > 1 ? 0.1 : -0.1, shade: 0.12, more: { share: 2 } });
+    };
+    // Un tubo a lo largo de z, de ocho caras: el centro de la punta de delante, lo ancho y lo largo
+    const tube = (bone, name, [x, y, z], wide, len, mat, paint, { shade = 0, share, more = {}, ...o } = {}) => {
+        const s = Math.max(1, Math.round(wide * 0.42)), mid = [x, y, z + len / 2];
+        [[wide, s, 0], [s, wide, 0], [wide, s, 45], [s, wide, 45]].forEach(([w, h, turn], i) => at(bone, `${name}_${i + 1}`, mid, [w, h, len], mat, paint, { ...o, i: (o.i || 0) - 0.01 * i, r: [0, 0, turn], shade: shade + (turn ? -0.03 : 0.02), more: { ...more, ...(share ? { share } : {}) } }));
+    };
+    return { P, at, limb, paw, tooth, tube };
+};
+
+// ── Los movimientos ──────────────────────────────────────────────────────────
+const moves = m => {
+    const { thin } = require('./patas'), R = r3, names = new Set(m.bones.map(b => b.name));
+    // Una pista a partir de una cuenta: f(t) da los tres números. slack: lo que se puede apartar de la curva al quitar momentos
+    const sample = (L, f, slack = 0.05, step = 0.02) => { const n = Math.round(L / step); return thin(Array.from({ length: n + 1 }, (_, i) => [R(L * i / n), f(L * i / n).map(R)]), slack); };
+    const ease = k => k * k * (3 - 2 * k), out = k => 1 - (1 - k) ** 3;
+    // Lo que queda temblando de unos golpes, [[segundo, fuerza], …]. En bucle, también lo de la vuelta anterior
+    const since = (t, L, hits, loop) => hits.flatMap(([at, k]) => loop ? [[t - at, k], [t - at + L, k]] : [[t - at, k]]).filter(([d]) => d >= -1e-6).sort((a, b) => a[0] - b[0]);
+    const shake = (L, hits, loop) => (t, fast, slow) => since(t, L, hits, loop).reduce((n, [d, k]) => n + k * Math.exp(-d * slow) * Math.cos(d * fast), 0);
+    // Lo que cuelga, sacudido: list, [[hueso, cuánto, retraso], …]
+    const fling = (L, hits, list) => { const f = (t, lag) => hits.reduce((n, [at, k]) => { const d = t - at - lag; return n + (d > 0 ? k * Math.exp(-d * 6) * Math.sin(d * 22) : 0); }, 0), { ramp } = require('./gestos');
+        return Object.fromEntries(list.map(([b, amp, lag]) => [b, { rotation: sample(L, t => [amp * f(t, lag) * (1 - ramp(t, L - 0.15, L)), 0, 0], 0.4, 0.04) }])); };
+    const clean = bones => Object.fromEntries(Object.entries(bones).filter(([b]) => names.has(b)));
+    return { R, sample, ease, out, since, shake, fling, clean };
+};
+
+module.exports = { paint, hole, tune, rest, kit, moves, DIM };

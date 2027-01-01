@@ -12,7 +12,7 @@
 | **Siguiente** | Por orden del autor (2027-01-01): **[el bloque grande](DISENO-BLOQUE-GRANDE.md)**, con la ficha única, los rivales que piensan, los 24 Hatsus y [el nuevo renacer](DISENO-RENACER.md) ya hechos: ahora, [los instructores](GUION-INSTRUCTORES.md), con su historia, sus encargos y sus misiones, y los nuevos · en Blockbench, por orden del autor (2026-12-31), [los siete jefes](blockbench/JEFES.md): Uvogin, Meruem, Neferpitou, Pouf, Razor, Hisoka e Illumi ya tienen cuerpo (#354) y pelean con él (#371). En [los encargos](blockbench/ENCARGOS.md) esperan los seis Hatsus de la aldea. [Las seis alfas](blockbench/ALFAS.md) ya tienen cuerpo (#357) y pelean con él en su caza (#362) |
 | **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · [los tres últimos renaceres](GUION-LOS-TRES-ULTIMOS.md), con [las tres familias](PROPUESTA-FAMILIAS.md) dentro: es la siguiente fase del mod · las fases 8 a 11, después de tu origen. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · conectar la transformación al vínculo cuando se retome |
 | **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Lo primero, la historia de los cinco enemigos nuevos (DF4) · **[los personajes que esperan nombre o skin](PERSONAJES-PENDIENTES.md)**, que va rellenando él · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar la colección y el vínculo** (TB1–TB3) · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296, T300–T494, T500–T558, T570–T606, T611–T652 y T654–T666 |
-- 🎨 **La primera bestia de la Flauta, dibujada y a la espera del visto bueno del autor**, en la rama `claude/blockbench-hatsus-11` (2027-01-01).
+- 🎨 **Las bestias de la Flauta: la de tres bocas, aprobada por el autor; la larga que escupe, dibujada y sin enseñar**, en la rama `claude/blockbench-hatsus-11` (2027-01-01).
   Es [la ancha de tres bocas](img/modelo-flute-drum.png), un tambor que se toca a sí mismo. Aún no está en el juego. Faltan sus dos hermanas, la flauta en la mano y el gesto de tocarla: [cómo van](blockbench/RECETA-HATSUS.md#las-tres-bestias-de-la-flauta).
 - 🔀 **Lote 10 de Hatsus (sitios y engaños), aprobado por el autor y en el juego**, en la rama `claude/blockbench-hatsus-10` (2027-01-01).
   Son seis, con todas sus maneras: [Campo de niebla y Mar abierto](img/hatsu-lote10-1.jpg), [Señor del elemento](img/hatsu-lote10-2.jpg), e [Hilo de vida, Topo y Espejismos](img/hatsu-lote10-3.jpg). Son ensayos y no fotos del juego. Nadie los ha visto en el juego ni ha oído sus sonidos: [qué mirar](CAPTURAS-PENDIENTES.md#los-del-lote-10). Su PR se abre cuando se junte el #372 o el #373: el autor quiere dos abiertos como mucho.
@@ -1324,6 +1324,16 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ---
 
 ## Diario
+
+### 2027-01-01 — La segunda bestia de la Flauta: la larga que escupe
+
+- **Decidido por el autor:** la de tres bocas vale. Ahora se dibujan la trompeta, el arpa y los otros cinco Hatsus del lote 11; engancharlos, después.
+- **Hecho:** la trompeta (`flute_horn`): respira con un fuelle, toca con tres pistones y la boca es una campana que se cierra al coger aire y se abre al soplar. Siete animaciones; la
+  nueva, `nip`, es el mordisco corto, y la tiene también la de tres bocas.
+- **Hecho:** las piezas que comparten las bestias (patas, zarpas, dientes, tubos y temblores) pasan a `flauta.js`.
+- **Comprobado fuera del juego:** ninguna pieza suelta y todos los Hatsus de antes salen iguales. En el juego no está: no se ha enganchado.
+- **Sigue:** el arpa; la flauta en la mano, su gesto y su dibujo; Tinta viva, Papel, Dos en uno, Ritual de sangre y Cinco corazones. Con el lote entero, se le enseña al autor.
+- **Después, encargo nuevo del autor:** el aspecto de las veinticuatro Maus. Primero solo la Campana. Su documento y `maus.json` todavía no estaban subidos este día.
 
 ### 2027-01-01 — La primera bestia de la Flauta
 

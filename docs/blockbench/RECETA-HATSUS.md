@@ -540,13 +540,16 @@ cuando la flauta las llama.
 | | Bestia | Instrumento | En negro | Cómo ataca |
 |---|---|---|---|---|
 | 🎨 | La ancha de tres bocas (`flute_drum`) | Un tambor | Baja y ancha, con una corona de clavijas y una maza en la cola | Dos golpes en su propio lomo son el aviso. Muerde con la boca del medio y con dos castañuelas |
-| ⏳ | La larga que escupe | Una trompeta | Larga, con la boca en forma de campana | Coge aire, se hincha y sopla |
+| 🎨 | La larga que escupe (`flute_horn`) | Una trompeta | Larga, con la boca en forma de campana, un aro en la grupa y la boquilla en la punta de la cola | Coge aire pistón a pistón, con la campana cerrada y el saco hinchado. Sopla y se abre de golpe |
 | ⏳ | La que cae desde arriba | Un arpa | Dos alas con cuerdas | Salta, las cuerdas suenan y cae encima |
 
 ![La ancha de tres bocas: cuatro vistas, en silueta y sus seis animaciones. Dibujo de Blockbench, no del juego](../img/modelo-flute-drum.png)
 
-- **Lo que comparten** está en `flauta.js`: los colores de la familia, los agujeros (`hole`) y la melodía con la que se encienden (`tune`). Las otras dos salen de ahí.
-- **Animaciones** (`flauta`, en `tipos.json`): `idle`, `walk`, `run`, `attack`, `born` (al llamarla) y `gone` (al irse). En `attack` las bocas se cierran a los 0,6 s, lo que ya tarda el
+![La larga que escupe: cuatro vistas, en silueta y sus siete animaciones. Dibujo de Blockbench, no del juego](../img/modelo-flute-horn.png)
+
+- **Lo que comparten** está en `flauta.js`: los colores de la familia, los agujeros (`hole`) la melodía con la que se encienden (`tune`), las piezas (`kit`: pata, zarpa,
+  diente, tubo de ocho caras) y los movimientos que tiemblan o se sacuden (`moves`).
+- **Animaciones** (`flauta`, en `tipos.json`): `idle`, `walk`, `run`, `attack`, `nip` (el mordisco corto de cuando van a su aire), `born` (al llamarla) y `gone` (al irse). En `attack` las bocas se cierran a los 0,6 s, lo que ya tarda el
   juego desde que avisa.
 - **Al engancharlas:** su propio dibujo en `ConjuredRenderer`, la luz teñida con el aura de quien toca y, con `visuals_3d` apagado, los cuerpos de hoy. El nombre de la primera,
   «La de tres cabezas», pasa a «La de tres bocas».

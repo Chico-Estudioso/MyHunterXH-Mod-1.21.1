@@ -9,8 +9,7 @@ m.paint = F.paint({
     drum: ['54402a', '86704a', 'b49c70', 'd6c294', 'eee2be', 'fdf8e4'],
     fur: ['2c2018', '54402e', '846a4c', 'b0946c', 'd6be94', 'f4e6c4'],
 });
-const P = (paint, shade = 0, more = {}) => ({ paint, shade, ...more }), RAD = Math.PI / 180;
-const at = (bone, name, mid, size, mat, paint, o = {}) => { const { shade, more = {}, sheet = 'small', ...rest } = o; return m.box(bone, name, mid.map((v, i) => v - size[i] / 2), size, mat, { o: mid, sheet, ...rest, opt: P(paint, shade, more) }); };
+const { P, at, limb, paw, tooth } = F.kit(m), RAD = Math.PI / 180;
 
 m.bone('root', null, [0, 0, 0]);
 m.bone('body', 'root', [0, 13, 0]);
@@ -86,11 +85,6 @@ m.flat('head', 'throat_light', [-3, 9.6, -4.65], [6, 2.6, 0.4], 'light', { sheet
 at('head', 'lip', [0, 13.9, -11], [14, 3, 4], 'husk', 'wood', { sheet: 'mouth', r: [-6, 0, 0], i: 0.05, shade: 0.02 });
 at('head', 'lip_band', [0, 15.3, -11.4], [13, 1, 4], 'copper', 'brass', { sheet: 'mouth', r: [-6, 0, 0], i: 0.1, shade: 0.02 });
 at('head', 'right_lip_corner', [7.6, 13.2, -9.4], [3, 4, 5], 'husk', 'wood', { sheet: 'mouth', r: [0, -32, 10], shade: -0.06 });
-const tooth = (bone, name, [x, y, z], w, h, up, lean = 0) => {
-    const o = [x, y, z], k = up ? 1 : -1;
-    at(bone, name, [x, y + k * h / 2, z], [w, h, w], 'bone', 'horn', { r: [0, 0, lean], o, shade: -0.06, more: { share: 3 } });
-    at(bone, name + '_tip', [x, y + k * (h + 0.6), z], [1, 2, 1], 'bone', 'horn', { r: [0, 0, lean], o, i: w > 1 ? 0.1 : -0.1, shade: 0.12, more: { share: 2 } });
-};
 tooth('head', 'right_fang_1', [1.9, 12.8, -12], 2, 2, false, 3);
 tooth('head', 'right_fang_2', [7.4, 12.2, -10.4], 1, 2, false, 6);
 m.bone('jaw', 'head', [0, 8.6, -3.4]);
@@ -130,15 +124,6 @@ m.bone('right_tassel', 'right_neck', [J[0] + 3, J[1] - 2.4, J[2] + 1.4]);
 m.plate('right_tassel', 'right_tassel', [J[0] + 1.5, J[1] - 8.4, J[2] + 0.9], [3, 6, 1], 'hair', { sheet: 'small', opt: P('rope', -0.04, { flow: 'down', tip: 1, torn: 'down', whole: true }) });
 
 // ── Las patas: las de delante, dos postes con cascabeles; las de atrás, cortas ─
-const limb = (bone, name, mid, size, o = {}) => at(bone, name, mid, size, 'wrinkle', 'hide', { sheet: 'limb', ...o });
-const paw = (bone, n, x, z, w) => {
-    limb(bone, n + '_paw', [x, 1.5, z - 0.6], [w, 3, 7], { shade: 0.02 });
-    for (let i = 0; i < 3; i++) {
-        const cx = x - w / 2 + 1.2 + i * (w - 2.4) / 2, r = [0, (i - 1) * -10, 0], o = [cx, 1, z - 3];
-        at(bone, `${n}_toe_${i + 1}`, [cx, 1.5, z - 4.4], [2, 3, 3], 'wrinkle', 'hide', { sheet: 'limb', r, o, i: 0.1, shade: 0.06, more: { share: 2 } });
-        at(bone, `${n}_claw_${i + 1}`, [cx, 1, z - 6.6], [1, 2, 3], 'beak', 'horn', { r, o, i: 0.15, shade: -0.1, more: { share: 2 } });
-    }
-};
 const FX = 10.4, FZ = -5;
 m.bone('front_right_leg', 'chest', [FX - 1, 12, FZ]);
 limb('front_right_leg', 'front_right_shoulder', [FX - 0.4, 9.6, FZ], [6, 7, 7], { r: [4, 0, 7], i: 0.1, shade: -0.04 });

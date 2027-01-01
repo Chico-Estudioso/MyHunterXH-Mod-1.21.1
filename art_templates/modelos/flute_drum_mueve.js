@@ -10,19 +10,16 @@ module.exports = (m, { REST }) => {
         run: { length: 0.62, part: 0.34, stride: 12, lift: [5.2, 3.8], low: 0.2, bob: 1.5, pitch: 4, bend: 0, tail: 0, reach: -1 },
     });
     F.rest(m);
-    const { add, legs } = base, R = v => Math.round(v * 1000) / 1000;
+    const { add, legs } = base, { R, sample, ease, out, since, shake, fling: toss } = F.moves(m);
     const HOLES = ['left_hole_2', 'left_hole_1', 'middle_hole', 'right_hole_1', 'right_hole_2'], TAIL = serpiente.names('tail', 5);
     const STAVES = ['front_stave', 'back_stave', ...SIDES.flatMap(s => [1, 2, 3].map(i => `${s}_stave_${i}`))], FRINGE = ['back_fringe', ...SIDES.flatMap(s => [1, 2, 3].map(i => `${s}_fringe_${i}`))];
-    const sample = (L, f, slack = 0.05, step = 0.02) => { const n = Math.round(L / step); return thin(Array.from({ length: n + 1 }, (_, i) => [R(L * i / n), f(L * i / n).map(R)]), slack); };
-    const ease = k => k * k * (3 - 2 * k), out = k => 1 - (1 - k) ** 3;
 
     // ── Un golpe en el parche: [segundo, fuerza]. La cola sube y cae, el parche se hunde y tiembla, sale un aro de luz, las tablas se abombran y las clavijas vibran ─
     const HIGH = [[4, 0], [38, 0], [68, 0], [90, 0], [102, 0]], HIT = [[25, 0], [75, 0], [120, 0], [165, 0], [187, 0]], REST_RING = 0.42;
     const beat = (L, hits, { loop = false, side = 0 } = {}) => {
-        const since = t => hits.flatMap(([at, k]) => loop ? [[t - at, k], [t - at + L, k]] : [[t - at, k]]).filter(([d]) => d >= -1e-6).sort((a, b) => a[0] - b[0]);
-        const shake = (t, fast, slow) => since(t).reduce((n, [d, k]) => n + k * Math.exp(-d * slow) * Math.cos(d * fast), 0);
+        const now = shake(L, hits, loop);
         const ring = t => {
-            const last = since(t)[0];
+            const last = since(t, L, hits, loop)[0];
             if (!last || last[0] > 0.56) return [REST_RING, 0];
             const [d, k] = last;
             return d < 0.2 ? [0.3 + (0.75 + 0.5 * k) * out(d / 0.2), 0.7 * (d / 0.2)] : d < 0.26 ? [0.01, 0] : [0.01 + (REST_RING - 0.01) * ease((d - 0.26) / 0.3), 0];
@@ -34,14 +31,14 @@ module.exports = (m, { REST }) => {
             if (next - at > 0.34) list.push([R(at + Math.min(0.26, next - at - 0.06)), REST, 'easeInOutSine']);
         });
         if (list[list.length - 1][0] < L) list.push([L, REST, 'easeInOutSine']);
-        const puff = sample(L, t => [1, 1, 1 + 0.07 * shake(t, 34, 9)], 0.006);
+        const puff = sample(L, t => [1, 1, 1 + 0.07 * now(t, 34, 9)], 0.006);
         return {
             ...serpiente.poses(TAIL, 1, REST, list),
-            skin: { position: sample(L, t => [0, -0.9 * shake(t, 44, 10), 0]) },
+            skin: { position: sample(L, t => [0, -0.9 * now(t, 44, 10), 0]) },
             pulse: { scale: sample(L, t => { const s = ring(t)[0]; return [s, 1, s]; }, 0.02), position: sample(L, t => [0, ring(t)[1], 0]) },
             ...Object.fromEntries(STAVES.map(b => [b, { scale: puff }])),
-            ...Object.fromEntries(SIDES.flatMap((s, j) => [1, 2, 3, 4].map(i => [`${s}_peg_${i}`, { rotation: sample(L, t => [-5 * shake(t, 40 + i * 3, 8), 0, (j ? -1 : 1) * 3 * shake(t, 47 - i * 2, 8)], 0.3) }]))),
-            drop: t => -0.7 * shake(t, 26, 9), // lo que se hunde el cuerpo entero: se suma a lo que haga
+            ...Object.fromEntries(SIDES.flatMap((s, j) => [1, 2, 3, 4].map(i => [`${s}_peg_${i}`, { rotation: sample(L, t => [-5 * now(t, 40 + i * 3, 8), 0, (j ? -1 : 1) * 3 * now(t, 47 - i * 2, 8)], 0.3) }]))),
+            drop: t => -0.7 * now(t, 26, 9), // lo que se hunde el cuerpo entero: se suma a lo que haga
         };
     };
     const put = (name, parts) => { const { drop, ...bones } = parts; Object.assign(base.animations[name].bones, Object.fromEntries(Object.entries(bones).filter(([b]) => m.bones.some(x => x.name === b)))); };
@@ -58,8 +55,7 @@ module.exports = (m, { REST }) => {
         ...Object.fromEntries(SIDES.map((s, j) => [`${s}_tassel`, { rotation: wave(L, [amp, 0, amp * 0.8], { turns, phase: j * 0.4 }) }])),
         ...Object.fromEntries(FRINGE.map((b, i) => [b, { rotation: wave(L, [amp * 0.6, 0, 0], { turns, phase: i * 0.13, base: [-amp * 0.5, 0, 0] }) }])),
     });
-    const fling = (L, hits) => { const f = (t, lag) => hits.reduce((n, [at, k]) => { const d = t - at - lag; return n + (d > 0 ? k * Math.exp(-d * 6) * Math.sin(d * 22) : 0); }, 0);
-        return Object.fromEntries([...SIDES.map((s, j) => [`${s}_tassel`, 42, j]), ...FRINGE.map((b, i) => [b, -24, i])].map(([b, amp, i]) => [b, { rotation: sample(L, t => [amp * f(t, i * 0.01) * (1 - ramp(t, L - 0.15, L)), 0, 0], 0.4, 0.04) }])); };
+    const fling = (L, hits) => toss(L, hits, [...SIDES.map((s, j) => [`${s}_tassel`, 42, j * 0.01]), ...FRINGE.map((b, i) => [b, -24, i * 0.01])]);
     const bells = (L, hits) => Object.fromEntries(SIDES.map((s, j) => [`front_${s}_bells`, { rotation: sample(L, t => { const k = hits[j].flatMap(at => [t - at, t - at + L]).filter(d => d >= 0).reduce((n, d) => n + Math.exp(-d * 9) * Math.sin(d * 46), 0); return [0, 9 * k, 0]; }, 0.5) }]));
     // El cuerpo, sumando a su vaivén lo que le hace cada golpe; los pies, donde tienen que estar
     const resolve = (name, parts) => {
@@ -129,6 +125,16 @@ module.exports = (m, { REST }) => {
             ...clack('left', [0, 0], [0.18, -0.2, 'easeInOutSine'], [0.42, 0.7, 'easeInOutSine'], [T, 1.1, 'easeOutQuad'], [T + 0.06, 1.1], [T + 0.11, -0.25, 'easeInCubic'], [0.82, 0.25, 'easeOutQuad'], [0.9, -0.25, 'easeInQuad'], [1.08, 0, 'easeInOutSine'], [L, 0]),
             ...neck('right', [0, 0, 0, 0, 0], [0.42, 12, 14, 0, -0.8, 'easeInOutSine'], [T - 0.04, 16, 18, 0, -1, 'easeOutQuad'], [T + 0.05, -6, -8, 0, 4.4, 'easeInCubic'], [0.78, -4, -6, 0, 3.4, 'easeInOutSine'], [1.06, 3, 2, 0, 0, 'easeInOutSine'], [L, 0, 0, 0, 0, 'easeInOutSine']),
             ...neck('left', [0, 0, 0, 0, 0], [0.42, 12, 14, 0, -0.8, 'easeInOutSine'], [T + 0.02, 16, 18, 0, -1, 'easeOutQuad'], [T + 0.11, -6, -8, 0, 4.4, 'easeInCubic'], [0.84, -4, -6, 0, 3.4, 'easeInOutSine'], [1.1, 3, 2, 0, 0, 'easeInOutSine'], [L, 0, 0, 0, 0, 'easeInOutSine']),
+        });
+    }
+
+    // ── El mordisco corto, el que dan las tres cuando van a su aire: las tres bocas de un golpe ─
+    {
+        const L = 0.5;
+        add('nip', L, false, {
+            ...jaw([0, 0], [0.08, 20, 'easeOutQuad'], [0.16, -2, 'easeInQuad'], [0.26, 3, 'easeOutQuad'], [L, 0, 'easeInOutSine']), head: { rotation: keys([0, 0, 0, 0], [0.08, 7, 0, 0, 'easeOutQuad'], [0.16, -4, 0, 0, 'easeInQuad'], [L, 0, 0, 0, 'easeInOutSine']) },
+            ...Object.assign({}, ...SIDES.map((s, i) => ({ ...clack(s, [0, 0], [0.09 + i * 0.03, 0.9, 'easeOutQuad'], [0.17 + i * 0.03, -0.25, 'easeInQuad'], [0.34, 0, 'easeInOutSine'], [L, 0]), ...neck(s, [0, 0, 0, 0, 0], [0.09, 6, 6, 0, -0.6, 'easeOutQuad'], [0.17 + i * 0.03, -4, -6, 0, 2.6, 'easeInQuad'], [L, 0, 0, 0, 0, 'easeInOutSine']) }))),
+            ...F.tune(L, HOLES, [[0.16, 'all']], 0.16), pulse: { scale: keys([0, REST_RING, 1, REST_RING], [L, REST_RING, 1, REST_RING]) },
         });
     }
 

@@ -71,6 +71,15 @@
     {"id": "born", "texto": "born: sale de un punto de un brinco, cae plantada, le brotan las clavijas en corro y estrena el parche", "tiempos": [0.06, 0.16, 0.26, 0.44, 0.6, 0.72, 0.94, 1.04], "centro": [0, 20, 0], "alto": 4.5},
     {"id": "gone", "texto": "gone: un último golpe, se encoge y se apaga como una nota", "tiempos": [0, 0.14, 0.2, 0.36, 0.56, 0.68, 0.78, 0.86], "centro": [0, 20, 0], "alto": 4.5}
   ]},
+  "flute_horn": {"titulo": "La larga que escupe, la segunda bestia de la Flauta", "propio": true, "centro": [0, 15, 0], "alto": 4.3, "al_lado": 44, "giro": 35, "alto_animacion": 4, "vistas": [[0, 6], [90, 4], [180, 8], [35, 24]], "animaciones": [
+    {"id": "idle", "texto": "idle: respira con el fuelle y toca tres notas, una por pistón, que le suben por el cuello", "tiempos": [0, 1.2, 2.5, 2.62, 2.74, 3.07, 3.47, 4.4]},
+    {"id": "walk", "texto": "walk: un pistón por pisada y la campana por delante, buscando", "giro": 60},
+    {"id": "run", "texto": "run: el cuello estirado como una lanza y la cola recta detrás", "giro": 70},
+    {"id": "attack", "texto": "attack: se planta y se llena de aire, pistón a pistón, con la boca cerrada (aviso, 0,6 s). Lo suelta de golpe", "giro": 60, "tiempos": [0, 0.2, 0.36, 0.5, 0.56, 0.6, 0.68, 0.84]},
+    {"id": "nip", "texto": "nip: el mordisco corto, abre la flor y la cierra encima", "giro": 60},
+    {"id": "born", "texto": "born: sale hecha un ovillo, cae, se estira y da un toque", "giro": 60, "tiempos": [0.06, 0.16, 0.28, 0.44, 0.62, 0.78, 0.92, 1.06]},
+    {"id": "gone", "texto": "gone: se le escapa la última nota y se va por la boquilla de la cola", "giro": 60, "tiempos": [0, 0.16, 0.3, 0.46, 0.58, 0.68, 0.76, 0.84]}
+  ]},
   "cerbero": {
     "titulo": "Cerbero, la bestia suelta", "color": "B0305A", "centro": [0, 19, 1], "alto": 4, "jugador": [-26, -20],
     "animaciones": [
