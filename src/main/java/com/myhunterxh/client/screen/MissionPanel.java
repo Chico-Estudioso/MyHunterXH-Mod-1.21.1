@@ -13,6 +13,8 @@ import com.myhunterxh.lost.Lost;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Learning;
 import com.myhunterxh.mentor.NextTechnique;
+import com.myhunterxh.mentor.Teacher;
+import com.myhunterxh.mentor.meet.MeetState;
 import com.myhunterxh.mission.MissionLog;
 import com.myhunterxh.mission.MissionLog.Entry;
 import com.myhunterxh.mission.MissionLog.Group;
@@ -189,6 +191,7 @@ final class MissionPanel {
             case STEP -> e.hidden() ? "" : face(e.step(), cap);
             case LESSONS -> java.util.Arrays.stream(MentorRank.values()).flatMap(r -> Bonds.known(cap, r)).findFirst().map(t -> t.id).orElse("");
             case TECHNIQUE -> caller(cap);
+            case MEET, DEBT -> e.who();
             case ORIGIN, PEOPLE -> kin(cap);
             default -> "";
         };
@@ -283,7 +286,10 @@ final class MissionPanel {
                 send("gps:off");
             }));
         } else if (isExaminer(e)) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, signal, () -> send("gps:examiner")));
-        else if (e.kind() == Kind.NO_JOB || now && (e.step() == FirstStep.ENCARGO || isAt(e, FirstStep.Stage.SAVE))) out.add(new NenScreen.Act(tr("find_board"), x, y, w, 18, signal, () -> send("gps:post")));
+        else if (e.kind() == Kind.NO_JOB || now && e.step() == FirstStep.ENCARGO) out.add(new NenScreen.Act(tr("find_board"), x, y, w, 18, signal, () -> send("gps:post")));
+        else if (now && isAt(e, FirstStep.Stage.CALL)) out.add(new NenScreen.Act(tr("pick_up"), x, y, w, 18, signal, () -> send("call:gon")));
+        else if (now && isAt(e, FirstStep.Stage.GO)) meet(FirstStep.teacher(ClientNenData.localPlayer()), x, y, w, out);
+        else if (e.kind() == Kind.MEET && e.state() == State.OPEN) meet(Teacher.byId(e.who()), x, y, w, out);
         else if (e.kind() == Kind.HAPPENING) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, true, () -> send("gps:happening")));
         else if (e.kind() == Kind.PLOT && hangs()) out.add(open(mc, "open.posters", x, y, w, new WantedScreen(in)));
         else if (e.kind() == Kind.LOST || e.kind() == Kind.CALLS || e.kind() == Kind.PLOT && isLooking()) out.add(open(mc, "open.calls", x, y, w, new LostScreen(in)));
@@ -299,7 +305,7 @@ final class MissionPanel {
             out.add(open(mc, "open.hatsus", x, y, w, new HatsuLoadoutScreen()));
             return;
         }
-        boolean call = now && (e.kind() == Kind.STORY || e.step() == FirstStep.HATSU || e.step() == FirstStep.GON || e.step() == FirstStep.NETERO);
+        boolean call = now && (e.kind() == Kind.STORY || isAt(e, FirstStep.Stage.OPEN) || e.step() == FirstStep.GON || e.step() == FirstStep.NETERO);
         NextTechnique goal = e.kind() == Kind.TECHNIQUE ? NextTechnique.of(ClientNenData.localPlayer()) : null;
         if (goal != null && goal.node() != null) out.add(open(mc, "open.tree", x, y, w, new UmbrellaTreeScreen().open(goal.teacher().id, goal.node().techniqueId())));
         else if (call || goal != null || e.kind() == Kind.LESSONS) out.add(new NenScreen.Act(tr("contacts"), x, y, w, 18, true, () -> doors.contacts.accept(goal == null ? "" : caller(ClientNenData.localPlayer()))));
@@ -312,6 +318,12 @@ final class MissionPanel {
         else if (e.kind() == Kind.DOSSIER || e.kind() == Kind.DOSSIERS) out.add(open(mc, "open.dossiers", x, y, w, new DossierScreen(in)));
         else if (e.kind() == Kind.HUNT) out.add(open(mc, "open.hunt", x, y, w, new HuntBookScreen()));
         else if (e.kind() == Kind.STAR && StarTrials.next(ClientNenData.localPlayer()) != null) out.add(open(mc, "open.star", x, y, w, new StarTrialScreen(in)));
+    }
+
+    /** La brújula hacia un instructor. A quien ya le ha pedido algo, o no para en ningún sitio, no hay que buscarle. */
+    private static void meet(Teacher t, int x, int y, int w, List<NenScreen.Act> out) {
+        MeetState s = ClientNenData.localPlayer().meet();
+        if (t != null && !(s.is(t) && (s.isAsked() || s.spot() == null))) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, true, () -> send("meet:" + t.id)));
     }
 
     /** A la Sede, a leer la hoja o a la entrada de la aldea, según por dónde vaya. */

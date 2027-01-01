@@ -453,23 +453,44 @@ Trabajo `cliente (bestias)`. Se hacen solas: `python art_templates/hatsus/nube.p
 
 **Lo que una foto no dice:** cómo se siente una lección o un duelo con ellos. Eso es cosa de jugar: T560.
 
+## Los siete jefes con su cuerpo
+
+Trabajo `cliente (bestias)`, menos las dos últimas, que van en `cliente (pantallas)`. Se hacen solas: `python art_templates/hatsus/nube.py <rama> bestias jefes-`.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `jefes-delante`, `jefes-detras` | Los siete enteros, apoyados en el suelo y cada uno de su tamaño: Uvogin, el doble de ancho. Ninguno lleva un cuadro morado | ⬜ |
+| `jefes-avisan` | Cada uno a punto de pegar, con el gesto de su ataque y no todos con el mismo | ⬜ |
+| `jefes-golpean` | El golpe recién soltado. Nadie ha vuelto todavía a estar quieto | ⬜ |
+| `jefes-posturas` | Illumi agachado con las agujas, Neferpitou medio colgado y Razor esperando el balón | ⬜ |
+| `jefes-segunda-fase` | Todos con el cuerpo abierto, justo después del tirón | ⬜ |
+| `jefes-caen`, `jefes-vencidos` | Primero cayendo; después, los siete de rodillas. Ninguno tumbado ni rojo | ⬜ |
+| `jefes-andan`, `-2` | De lado a lado, a tres tics una de otra: el pie que está en el suelo no se ha movido | ⬜ |
+| `jefes-sin-3d` | El cuerpo de siempre, con los dos brazos en alto | ⬜ |
+| `gui-jefes-retratos`, `gui-jefes-enteros` | Se les ve la cara, y caben en su recuadro con el pelo y las alas | ⬜ |
+| `jefe-<quién>-<ataque>` | En su arena, con el cuerpo nuevo y el aviso a medio llenar | ⬜ |
+| `jefe-uvogin-vencido` | Después de perder de verdad: de rodillas en la arena | ⬜ |
+
+**Lo que una foto no dice:** si el aviso se lee a tiempo y si los gestos se mezclan bien. Eso es cosa de jugar: T601 a T606.
+
 ## La gente nueva
 
-**Todavía no están enganchados** (#368). Cuando lo estén, las mismas fotos que los doce de la serie, de seis en seis. Cómo tienen que verse: las láminas de [`GENTE.md`](blockbench/GENTE.md#la-gente-de-las-aldeas-de-la-trama-y-los-instructores).
+Trabajo `cliente (bestias)`. Se hacen solas: `gente-enemigos-*`, los cinco enemigos y el Primero, y `gente-trama-*`, los ocho de las tramas. Los instructores y los maestros, cuando salgan en el juego. Cómo tienen que verse: las láminas de [`GENTE.md`](blockbench/GENTE.md#la-gente-de-las-aldeas-de-la-trama-y-los-instructores).
 
 | Qué | Está bien si… | Estado |
 |---|---|---|
-| De frente y de espaldas | Enteros, apoyados en el suelo y cada uno de su tamaño. Ninguno con un cuadro morado | ⬜ |
-| Pegando y lanzando | Mateo pega con la izquierda, Krust Goldon planta el escudo en el suelo y Melody toca la flauta | ⬜ |
-| Andando, a tres tics una de otra | El pie que está en el suelo no se ha movido. Luna Fall y el Primero se deslizan, sin pisar | ⬜ |
+| `-delante`, `-detras` | Enteros, apoyados en el suelo y cada uno de su tamaño. Ninguno con un cuadro morado | ⬜ |
+| `-pega`, `-lanza` | Mateo pega con la izquierda, Krust Goldon planta el escudo en el suelo y Melody toca la flauta | ⬜ |
+| `-anda`, `-anda-2`, a tres tics una de otra | El pie que está en el suelo no se ha movido. Luna Fall y el Primero se deslizan, sin pisar | ⬜ |
 | De noche | Brillan los ojos, la lava de Ínfernal y la luna de Luna Fall, y nada más | ⬜ |
-| Sus caras en una llamada y enteros en su recuadro | Se les ve la cara. No se corta la peluca de Rebeka Blue, los cuernos de Ardion ni las llamas de Ínfernal | ⬜ |
+| `-retratos`, `-enteros` | Se les ve la cara. No se corta la peluca de Rebeka Blue, los cuernos de Ardion ni las llamas de Ínfernal | ⬜ |
 | El Primero: sentado, levantándose y pegando | Al levantarse no da un salto, y la palma llega cuando duele | ⬜ |
-| Con `visuals_3d` apagado | Cada uno con su skin normal, sin una raya sin pintar | ⬜ |
+| `-sin-3d` | Cada uno con su skin normal, sin una raya sin pintar | ⬜ |
+| `gente-skins-delante`, `-detras`, `-retratos` | Los tres mercaderes y los dos caníbales con [su skin](blockbench/SKINS.md). El del mercado negro lleva una mano clara y otra oscura: si salen iguales, el brazo izquierdo está copiado | ⬜ |
 
 ## Las formas de raza
 
-**Todavía no se pueden sacar:** antes hay que engancharlas en `client/race/form/`. Cómo es cada una: [`FORMAS.md`](blockbench/FORMAS.md).
+Se sacan con `/hxh raza forma <cuál>`, y la CI hace las suyas: `forma-*`. Cómo es cada una: [`FORMAS.md`](blockbench/FORMAS.md).
 
 | Foto | Está bien si… | |
 |---|---|---|

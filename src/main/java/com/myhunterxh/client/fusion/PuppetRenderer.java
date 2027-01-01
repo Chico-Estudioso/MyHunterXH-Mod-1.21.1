@@ -20,12 +20,16 @@ import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoObjectRenderer;
 import software.bernie.geckolib.util.Color;
 
+import java.util.List;
 import java.util.Set;
 
-/** Dibuja un {@link Puppet}: entero, como la bestia que sale a pegar, o repartido por el cuerpo de un jugador, como las piezas de la fusión. */
-final class PuppetRenderer extends GeoObjectRenderer<Puppet> {
+/**
+ * Dibuja un {@link Puppet}: entero, como la bestia que sale a pegar; repartido por el cuerpo de un jugador, como las piezas de la fusión; o solo unos
+ * huesos, como el puño que suelta el Armazón.
+ */
+public final class PuppetRenderer extends GeoObjectRenderer<Puppet> {
 
-    static final PuppetRenderer IT = new PuppetRenderer();
+    public static final PuppetRenderer IT = new PuppetRenderer();
 
     private static final Set<String> PLAYER = Set.of("root", "body", "head", "right_arm", "left_arm", "right_leg", "left_leg");
 
@@ -33,6 +37,8 @@ final class PuppetRenderer extends GeoObjectRenderer<Puppet> {
     @Nullable private PlayerModel<?> wearer;
     /** Solo ese brazo, o null si van todas. */
     @Nullable private HumanoidArm only;
+    /** Solo esos huesos, como salieron de Blockbench, o null. El primero va en el centro. */
+    @Nullable private List<String> loose;
     private int overlay = OverlayTexture.NO_OVERLAY;
 
     private PuppetRenderer() {
@@ -45,9 +51,21 @@ final class PuppetRenderer extends GeoObjectRenderer<Puppet> {
         @Override public ResourceLocation getModelResource(Puppet it) { return BeastBodies.model(it.id); }
         @Override public ResourceLocation getTextureResource(Puppet it) { return BeastBodies.texture(it.id); }
         @Override public ResourceLocation getAnimationResource(Puppet it) { return BeastBodies.animation(it.id); }
+
+        @Override public void setCustomAnimations(Puppet it, long id, AnimationState<Puppet> state) { it.pose(this); }
     }
 
-    void whole(Puppet it, PoseStack pose, MultiBufferSource buffers, int light, float partial) { draw(it, null, null, OverlayTexture.NO_OVERLAY, pose, buffers, light, partial); }
+    void whole(Puppet it, PoseStack pose, MultiBufferSource buffers, int light, float partial) { whole(it, pose, buffers, light, OverlayTexture.NO_OVERLAY, partial); }
+
+    /** {@code overlay}: el rojo de cuando le dan. */
+    public void whole(Puppet it, PoseStack pose, MultiBufferSource buffers, int light, int overlay, float partial) { draw(it, null, null, overlay, pose, buffers, light, partial); }
+
+    /** Solo esos huesos, sin los gestos que tengan ahora. El primero queda donde esté {@code pose}. */
+    public void only(Puppet it, List<String> bones, PoseStack pose, MultiBufferSource buffers, int light, float partial) {
+        loose = bones;
+        draw(it, null, null, OverlayTexture.NO_OVERLAY, pose, buffers, light, partial);
+        loose = null;
+    }
 
     /** {@code pose}: donde el juego dibuja las piezas del modelo del jugador. */
     void worn(Puppet it, PlayerModel<?> model, @Nullable HumanoidArm arm, int overlay, PoseStack pose, MultiBufferSource buffers, int light, float partial) {
@@ -82,12 +100,24 @@ final class PuppetRenderer extends GeoObjectRenderer<Puppet> {
     @Override
     public void actuallyRender(PoseStack pose, Puppet it, BakedGeoModel model, RenderType type, MultiBufferSource buffers, VertexConsumer buffer, boolean again,
                                float partial, int light, int overlay, int color) {
-        if (!again) {
+        if (!again && loose == null) {
             AnimationState<Puppet> state = new AnimationState<>(it, 0, 0, partial, false);
             state.setData(DataTickets.TICK, it.age);
             getGeoModel().handleAnimations(it, getInstanceId(it), state, partial);
         }
         if (buffer == null) return;
+        if (loose != null) {
+            pose.pushPose();
+            model.getBone(loose.getFirst()).ifPresent(b -> pose.translate(-b.getPivotX() / 16, -b.getPivotY() / 16, -b.getPivotZ() / 16));
+            for (String name : loose) model.getBone(name).ifPresent(b -> {
+                boolean hidden = b.isHidden();
+                b.setHidden(false);
+                renderCubesOfBone(pose, b, buffer, light, overlay, color);
+                b.setHidden(hidden);
+            });
+            pose.popPose();
+            return;
+        }
         if (wearer == null) {
             for (GeoBone bone : model.topLevelBones()) renderRecursively(pose, it, bone, type, buffers, buffer, again, partial, light, overlay, color);
             return;

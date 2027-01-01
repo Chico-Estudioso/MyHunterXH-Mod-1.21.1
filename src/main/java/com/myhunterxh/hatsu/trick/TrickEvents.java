@@ -51,6 +51,7 @@ public final class TrickEvents {
         LivingEntity hurt = event.getEntity();
         if (hurt.level().isClientSide()) return;
         if (event.getNewDamage() + event.getReduction(DamageContainer.Reduction.ABSORPTION) > 0) Mirages.onHurt(hurt);
+        if (hurt instanceof ServerPlayer p) Clones.onHurt(p, event.getSource().getEntity());
         if (event.getNewDamage() <= 0) return; // con los corazones de oro no hay sangre ni duele
         if (hurt instanceof ServerPlayer p && Ongoing.of(p, BloodRite.ID) instanceof BloodRite rite) rite.suffered(event.getNewDamage());
         if (event.getSource().getDirectEntity() instanceof ServerPlayer by && by != hurt) BloodRite.wounded(by, hurt);
@@ -78,6 +79,7 @@ public final class TrickEvents {
         if (who.level().isClientSide()) return;
         if (who instanceof ServerPlayer p) Tricks.stop(p);
         Mirages.onDeath(who, event.getSource().getEntity());
+        Clones.onDeath(who, event.getSource().getEntity());
         Hearts.onFall(who);
     }
 

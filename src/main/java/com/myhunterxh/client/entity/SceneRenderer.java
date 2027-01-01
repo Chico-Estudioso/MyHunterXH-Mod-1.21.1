@@ -3,6 +3,7 @@ package com.myhunterxh.client.entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.SceneEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -22,7 +23,8 @@ public class SceneRenderer<T extends SceneEntity> extends NenNpcRenderer<T> {
         addRenderLayer(new Held<>(this));
     }
 
-    private static final class Held<T extends SceneEntity> extends GeoRenderLayer<T> {
+    /** Lo que se lleva en la mano derecha. Vale para cualquiera con el cuerpo de siempre. */
+    static final class Held<T extends AbstractNenNpc> extends GeoRenderLayer<T> {
 
         Held(GeoRenderer<T> renderer) { super(renderer); }
 

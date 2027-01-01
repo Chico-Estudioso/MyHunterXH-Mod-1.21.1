@@ -4,15 +4,19 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.clash.ClientClash;
 import com.myhunterxh.client.party.ClientParty;
+import com.myhunterxh.client.render.hatsu.Lookalikes;
 import com.myhunterxh.client.screen.CharacterCreationScreen;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.MentorEntity;
 import com.myhunterxh.entity.NenProjectile;
+import com.myhunterxh.entity.SmokeSoldierEntity;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.in.Unseen;
+import com.myhunterxh.network.ActivateHatsuPacket;
 import com.myhunterxh.network.ChargedHatsuPacket;
 import com.myhunterxh.network.ClashPacket;
 import com.myhunterxh.network.NenTechniquePacket;
@@ -72,7 +76,7 @@ final class ConnectedCheck {
     private static BlockPos heading;
     /** La otra persona ya ha dicho quién es. Antes, una orden que le abra otra pantalla le taparía la pregunta. */
     private static boolean ready;
-    private static final String READY = "ya estoy", CLASH = "a cargar", CLASHING = "blood_lance";
+    private static final String READY = "ya estoy", CLASH = "a cargar", CLASHING = "blood_lance", CLONES = "haz clones", SWAP = "cambia de sitio";
     /** Ticks que lleva la compañía con lo del choque, o -1 si aún no se lo han pedido. */
     private static int asking = -1;
 
@@ -100,6 +104,7 @@ final class ConnectedCheck {
         NeoForge.EVENT_BUS.addListener((ClientChatReceivedEvent e) -> {
             ready |= e.getMessage().getString().contains(READY);
             if (e.getMessage().getString().contains(CLASH)) asking = 0;
+            if (ClientCheck.PART.equals(GUEST) && (e.getMessage().getString().contains(CLONES) || e.getMessage().getString().contains(SWAP))) send(new ActivateHatsuPacket("smoke_clone"));
         });
         until("no se le pregunta quién es", 600, () -> mc.screen instanceof CharacterCreationScreen, () -> {
             ClientCheck.photo(mc, "red-" + ClientCheck.PART + "-personaje");
@@ -168,6 +173,7 @@ final class ConnectedCheck {
         }, 0);
         until("lanzar un Hatsu no gasta aura", 60, () -> cap(mc).getCurrentAura() < before - 1, () -> { });
         clash(mc);
+        clones(mc);
         together(mc);
         // Un jefe: la arena, sus avisos en el suelo y la vuelta a casa.
         ClientCheck.then(20, () -> {
@@ -244,6 +250,25 @@ final class ConnectedCheck {
         until("lleva bien el compás y no gana", 80, () -> ClientClash.state() == ClashPacket.State.WON, () -> { });
         until("a quien pierde un choque no le llega nada", 60, () -> other(mc) != null && other(mc).getHealth() < before, () -> { });
         ClientCheck.then(1, () -> run(mc, "attribute " + GUEST_NAME + " minecraft:generic.max_health base set 20"));
+    }
+
+    /** Los clones de otra persona: sin Gyo no se sabe cuál es, con Gyo sí, y al cambiarse de sitio no se ve a nadie ir de uno a otro. */
+    private static void clones(Minecraft mc) {
+        Vec3[] stood = new Vec3[1];
+        ClientCheck.then(20, () -> {
+            beside(mc);
+            run(mc, "execute at @s run tp " + GUEST_NAME + " ~ ~ ~5 180 0");
+            run(mc, "execute as " + GUEST_NAME + " run hxh debug"); // con el aura llena
+            mc.player.connection.sendChat(CLONES);
+        });
+        until("no se ven los clones de la otra persona, o se sabe cuáles son", 300, () -> Lookalikes.seen().size() == 3, () -> {
+            ClientCheck.photo(mc, "red-clones");
+            stood[0] = other(mc) == null ? Vec3.ZERO : other(mc).position();
+            mc.player.connection.sendChat(SWAP);
+        });
+        until("se cambia por un clon y se queda donde estaba", 100, () -> other(mc) != null && other(mc).position().distanceTo(stood[0]) > 1.5, () -> send(new NenTechniquePacket(NenTechniquePacket.Action.GYO)));
+        until("con Gyo no se distinguen sus clones", 100, () -> Unseen.looks(mc.player) && any(mc, SmokeSoldierEntity.class) && Lookalikes.seen().isEmpty(), () -> ClientCheck.photo(mc, "red-clones-gyo"));
+        ClientCheck.then(1, () -> beside(mc));
     }
 
     // ── Pantallas que abre el servidor ────────────────────────────────────────

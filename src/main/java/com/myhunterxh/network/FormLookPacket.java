@@ -11,9 +11,10 @@ public record FormLookPacket(int entityId, String form, Act act) implements Cust
 
     /**
      * {@code STAY}: ya la llevaba cuando has llegado. {@code USE}: lo suyo, en las de viaje. {@code STRIKE}: el clic de las de pelea; las cuatro siguientes,
-     * sus casillas, y {@code THROW}, lo que hace después con quien ha agarrado. {@code REST}: suelta lo que mantenía.
+     * sus casillas, y {@code THROW}, lo que hace después con quien ha agarrado. {@code REST}: suelta lo que mantenía. {@code OTHER}: el clic, con la otra mano.
+     * {@code CATCH}: le vuelve el puño que había soltado.
      */
-    public enum Act { STAY, CHANGE, LEAVE, USE, STRIKE, FIRST, SECOND, THIRD, FOURTH, THROW, REST }
+    public enum Act { STAY, CHANGE, LEAVE, USE, STRIKE, FIRST, SECOND, THIRD, FOURTH, THROW, REST, OTHER, CATCH }
 
     public static final Type<FormLookPacket> TYPE = new Type<>(MyHunterXH.id("form_look"));
 

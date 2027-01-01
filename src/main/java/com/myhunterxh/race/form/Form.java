@@ -3,6 +3,8 @@ package com.myhunterxh.race.form;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.race.Race;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.EntityAttachment;
+import net.minecraft.world.entity.EntityAttachments;
 import net.minecraft.world.entity.EntityDimensions;
 import org.jetbrains.annotations.Nullable;
 
@@ -17,9 +19,9 @@ public enum Form {
     CUERVO("cuervo", Race.HUMANA, "form_crow", true, 0.6F, 0.6F),
     /** Siete décimas de alto: cabe por un hueco de un bloque. */
     MURCIELAGO("murcielago", Race.VAMPIRO, "form_bat", true, 0.6F, 0.7F),
-    ORCA("orca", Race.AGUA, "form_orca", true, 1.6F, 1.5F),
+    ORCA("orca", Race.AGUA, "form_orca", true, 1.6F, 1.5F, 0.9F, 0.6F),
     /** Más ancho que una puerta, a propósito. */
-    LOBO("lobo", Race.LOBO, "form_wolf", true, 1.3F, 1.7F),
+    LOBO("lobo", Race.LOBO, "form_wolf", true, 1.3F, 1.7F, 1.69F, 0),
     ARMAZON("armazon", Race.AUTOMATA, "form_frame", false, 1.4F, 2.8F),
     RAMPAGE("rampage", Race.CANIBAL, "form_rampage", false, 0.9F, 2.2F);
 
@@ -28,25 +30,26 @@ public enum Form {
 
     public final String id;
     public final Race race;
-    /** El nombre del modelo de Blockbench que llevará. Dónde se enchufa: {@code client/race/form/FormBodies}. */
+    /** El nombre de su modelo de Blockbench. Lo dibuja {@code client/race/form/FormBody}, con los gestos de {@link FormClip}. */
     public final String model;
     /** De viaje: no se pega, ni se lanza nada, ni se toca un bloque, y un golpe te devuelve a tu cuerpo. */
     public final boolean travels;
     private final EntityDimensions size;
 
-    Form(String id, Race race, String model, boolean travels, float width, float height) {
+    Form(String id, Race race, String model, boolean travels, float width, float height) { this(id, race, model, travels, EntityDimensions.scalable(width, height)); }
+
+    /** {@code seat} y {@code ahead}: a qué altura y cuánto por delante se sienta quien va encima, que es donde su modelo tiene el hueso {@code seat}. */
+    Form(String id, Race race, String model, boolean travels, float width, float height, float seat, float ahead) {
+        this(id, race, model, travels, EntityDimensions.scalable(width, height).withAttachments(EntityAttachments.builder().attach(EntityAttachment.PASSENGER, 0, seat, ahead)));
+    }
+
+    Form(String id, Race race, String model, boolean travels, EntityDimensions size) {
         this.id = id;
         this.race = race;
         this.model = model;
         this.travels = travels;
-        this.size = EntityDimensions.scalable(width, height);
+        this.size = size;
     }
-
-    /**
-     * ¿Hay con qué dibujarla? Sin cuerpo no se ofrece en el juego: se prueba por comando. Las de viaje ya lo tienen, prestado de un animal de
-     * Minecraft. Las de pelea, cuando llegue su modelo.
-     */
-    public boolean hasBody() { return travels; }
 
     public EntityDimensions size() { return size; }
 

@@ -27,6 +27,8 @@ Bloque 11 del [plan](../PLAN-NUEVA-ERA.md). Primero lo que estaba mal, con el c�
 
 ## Cómo queda
 
+> **Cambiado después (2027-01-01):** ya no se les conoce por teléfono. Se va a verlos, y los seis primeros piden un encargo en vez de una lección. Está en [`GUION-INSTRUCTORES.md`](../GUION-INSTRUCTORES.md). Lo demás de esta página sigue igual.
+
 **Hay uno de cada, y no se mueren.** Un instructor al que le bajas la vida del todo hinca la rodilla y se acabó la pelea. Solo mueren los
 jefes, en su arena. Ya no salen por los biomas: se les conoce en su casa, en un Puesto, o porque alguien te los presenta.
 
@@ -34,8 +36,8 @@ jefes, en su arena. Ya no salen por los biomas: se les conoce en su casa, en un 
 
 | Rango | Instructor | Cuándo te enseña | Su prueba | Dónde vive |
 |---|---|---|---|---|
-| Principiante | Gon, Killua, Leorio, Kurapika, Pairo | Desde que tienes tipo de Nen. **Gon te pasa el de tu tipo** al llamarle | Una lección suya | Puestos y campos de entrenamiento |
-| Principiante | Illumi | Igual | Pagarle 2.000 Jenny: no hace favores. Gon te lo avisa y la misión lleva la cuenta | Igual |
+| Principiante | Gon, Killua, Leorio, Kurapika, Pairo | Desde que tienes tipo de Nen. **Gon te dice quién es el de tu tipo** al llamarte | Su [encargo](../GUION-INSTRUCTORES.md#el-primero-siempre-de-tu-tipo) | Junto a un Puesto, mientras no sepas ningún Hatsu |
+| Principiante | Illumi | Igual | 2.000 Jenny. Te enseña antes, y se los debes | No tiene sitio: una noche está detrás de ti |
 | Avanzado | Biscuit, Shizuku, Kortopi | ★2 | Dos lecciones suyas | Biscuit, el dojo |
 | Avanzado | Hisoka | ★2 | Ganarle un duelo | La arena |
 | Avanzado | **Razor, Pouf** | Al vencerlos en Greed Island | Ya la has pasado | No salen de la isla: vienen si los llamas |

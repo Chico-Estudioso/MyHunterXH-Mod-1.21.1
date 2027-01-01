@@ -2,6 +2,7 @@ package com.myhunterxh.giant;
 
 import com.myhunterxh.boss.fight.CueArea;
 import com.myhunterxh.boss.fight.CueField;
+import com.myhunterxh.boss.fight.Doom;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.expedition.Districts.Answer;
@@ -87,6 +88,9 @@ public abstract class GiantFight extends StoryEncounter {
     protected final Vec3 middle;
     protected final RandomSource random;
     private final CueField field = new CueField();
+    /** Su golpe letal, y cada cuántos movimientos lo repite desde la media vida. */
+    protected final Doom doom;
+    private int since;
     private final List<Later> later = new ArrayList<>();
     private final double tough;
     @Nullable private GiantEntity giant;
@@ -108,6 +112,7 @@ public abstract class GiantFight extends StoryEncounter {
         this.kind = kind;
         this.middle = Vec3.atBottomCenterOf(center);
         this.random = level.getRandom();
+        this.doom = new Doom(level);
         this.tough = cfg().giantHealth[kind.ordinal()].get() + cfg().giantHealthLevel[kind.ordinal()].get() * NenCapabilityProvider.get(p).getHunterLevel();
     }
 
@@ -243,6 +248,7 @@ public abstract class GiantFight extends StoryEncounter {
         if (cap.getRenCooldownTicks() > EASE) cap.setRenCooldownTicks(EASE);
         pull = Vec3.ZERO;
         for (CueField.Strike s : field.tick()) land(p, s);
+        doom.tick(p);
         for (Later l : List.copyOf(later)) {
             if (l.at > ticks() || !later.remove(l)) continue;
             l.what.run();
@@ -253,6 +259,9 @@ public abstract class GiantFight extends StoryEncounter {
         if (!late && roars() && giant.getHealth() <= GiantEntity.HEALTH / 2) roar(p);
         else move(p, turn++, late);
     }
+
+    /** ¿Le toca el letal? El primero, nada más pasar de media vida; después, uno cada {@code every} movimientos. */
+    protected final boolean isDoomDue(boolean late, int every) { return late && Doom.isOn() && since++ % every == 0; }
 
     /** A media vida: se abre de golpe, y desde aquí aprieta más. */
     private void roar(ServerPlayer p) {
@@ -328,6 +337,7 @@ public abstract class GiantFight extends StoryEncounter {
     protected final void clear(ServerPlayer p) {
         later.clear();
         field.clear(p);
+        doom.clear();
         asked = null;
     }
 
@@ -420,6 +430,10 @@ public abstract class GiantFight extends StoryEncounter {
     /** Los ticks que lleva. */
     public int age() { return ticks(); }
     public CueField field() { return field; }
+    public Doom doom() { return doom; }
+    /** ¿Dolería, o tumbaría, estar ahí? ¿Y se puede ir andando sin que caiga nada encima? */
+    public boolean isDanger(Vec3 at, int react) { return field.isDanger(at, react) || doom.isDanger(at, react); }
+    public boolean isSafeWalk(Vec3 from, Vec3 step, double far, double run, int react) { return field.isSafeWalk(from, step, far, run, react) && doom.isSafeWalk(from, step, far, run, react); }
     public Guard guard() { return guard; }
     public boolean isLate() { return late; }
     /** Vencido: se está volviendo a dormir. */

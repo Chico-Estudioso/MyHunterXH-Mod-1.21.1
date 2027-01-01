@@ -11,7 +11,7 @@ Pedido por el autor el 2026-12-31: **programarlos con los ataques que ya tenían
 - **No andan.** Están clavados en su sitio y miden diez y veinte bloques. Eres tú quien se mueve.
 - **Cerrados casi no les entra nada.** Pegarles sin más se puede, pero no se acaba nunca. Lo que cuenta es **hacer que se abran**.
 - **Todo avisa en el suelo** antes de caer, y cada golpe cae cuando lo da el modelo.
-- **A media vida rugen** y sus ataques se complican.
+- **A media vida rugen** y sus ataques se complican. Lo primero que hacen después es [el golpe que tumba](DISENO-GOLPES-LETALES.md#la-flor-y-el-pilar): la flor abre la boca entera y se cierra; el pilar lo cubre todo de hilo menos un anillo.
 - **No muere nadie.** Vencidos, se vuelven a dormir y el suelo se los traga. Si pierdes tú, te quedas en pie con el 40 % de la vida.
 - **Cuentan como jefes:** ni se les domina, ni se les corta el Nen, y lo que clava dura poco. Con el Gyo sale «???»: nadie ha visto ese Nen.
 - Hace falta saber Ren y un claro llano a su alrededor.
@@ -48,7 +48,7 @@ La flor pelea igual, pero **no se le puede ganar** y no lo esconde: cerrada no l
 
 ## Lo medido
 
-Medido en la CI con el equipo de su nivel. Quien juega ve cada aviso y tarda un tercio de segundo en moverse:
+**De antes de los golpes letales y de subirles el daño un tercio** (2027-01-01): hay que volver a medirlo. Medido en la CI con el equipo de su nivel. Quien juega ve cada aviso y tarda un tercio de segundo en moverse:
 
 | | Quieto | Jugando | Se le abre |
 |---|---|---|---|

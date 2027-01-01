@@ -4,6 +4,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.hatsu.HatsuSheets;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.items.HuntWeaponItem;
+import com.myhunterxh.weapon.Arm;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
@@ -73,6 +74,7 @@ public final class Wounds {
         if (source.getEntity() instanceof LivingEntity e && source.getDirectEntity() == e) {
             ItemStack held = e.getMainHandItem();
             if (held.getItem() instanceof HuntWeaponItem w) return w.wound();
+            if (Arm.of(held) instanceof Arm arm) return arm.wound;
             if (held.getItem() instanceof MaceItem) return Wound.BLUNT;
             if (held.getItem() instanceof TridentItem) return Wound.POINT;
             return held.is(ItemTags.SWORDS) || held.is(ItemTags.AXES) ? Wound.BLADE : Wound.BLUNT;

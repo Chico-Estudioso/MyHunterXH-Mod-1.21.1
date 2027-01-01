@@ -1,6 +1,7 @@
 package com.myhunterxh.boss.fight;
 
 import com.myhunterxh.boss.fight.Move.Pose;
+import com.myhunterxh.entity.AbstractNenNpc.Posture;
 import com.myhunterxh.entity.NenProjectile;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
@@ -11,11 +12,13 @@ import net.minecraft.world.phys.Vec3;
  */
 final class RazorKit extends BossKit {
 
+    private final Gesture bump = gesture("hit_return", Pose.JAB.hit);
     private int rally, needed;
     private int balls;
 
     RazorKit() {
         super(7, 13, 0.26, 0xFF7A2A);
+        posture = Posture.RALLY;
         move("razor_shove", 14, 14, 40).range(0, 4)
                 .cue(b -> b.mark(CueArea.cone(b.self(), b.aim(), 3.9, 120)))
                 .strike(b -> {
@@ -23,20 +26,22 @@ final class RazorKit extends BossKit {
                 });
         serve("serve", 1).weight(18);
         serve("double_serve", 2).from(2).weight(14);
-        move("spike", 18, 20, 110).range(0, 24).back(5).pose(Pose.SLAM).clash(1.7)
+        move("spike", 18, 20, 80).range(0, 24).back(5).pose(Pose.SLAM).clash(1.7).doom(54)
                 .cue(b -> {
-                    b.mark(CueArea.circle(b.feet(), 3.0));
-                    b.boss.setDeltaMovement(0, 0.62, 0);
-                    b.boss.hasImpulse = true;
+                    b.mark(CueArea.circle(b.feet(), b.wide(3, 6.5)));
+                    if (!b.isLethal()) jump(b);
+                })
+                .during(b -> {
+                    if (b.isLethal() && b.left() == 18) jump(b); // salta al final, como siempre: lo de antes es coger impulso
                 })
                 .strike(b -> {
                     Vec3 at = center(b.marks().getFirst());
-                    b.wave(at, 4.0F);
+                    b.wave(at, (float) b.wide(4, 7));
                     b.sparks(at.add(0, 0.4, 0), 24, 0.8);
                     b.sound("entity.generic.explode", 0.7F, 1.4F);
                     if (b.hitMarks(1.7, true)) b.push(0.8, 0.45);
                 });
-        move("ball_rain", 14, 22, 210).range(0, 26).pose(Pose.GATHER).active((b, t) -> {
+        move("ball_rain", 14, 22, 150).range(0, 26).pose(Pose.GATHER).active((b, t) -> {
             if (t % 5 == 1 && t < 31) {
                 CueArea area = CueArea.circle(t < 8 ? b.feet() : b.around(5.0), 2.2);
                 b.blast(area, 20, 1.3, false, null);
@@ -49,12 +54,17 @@ final class RazorKit extends BossKit {
         });
     }
 
+    private static void jump(BossBrain b) {
+        b.boss.setDeltaMovement(0, 0.62, 0);
+        b.boss.hasImpulse = true;
+    }
+
     private static Vec3 center(CueArea a) {
         return new Vec3(a.x(), a.y(), a.z());
     }
 
     private Move serve(String id, int count) {
-        return move(id, 22, 22, 90).range(0, 26).back(9).pose(Pose.THROW)
+        return move(id, 22, 22, 70).range(0, 26).back(9).pose(Pose.THROW)
                 .cue(b -> b.mark(CueArea.line(b.self(), b.aim(), 27, 2.2)))
                 .strike(b -> {
                     rally = 0;
@@ -65,7 +75,7 @@ final class RazorKit extends BossKit {
                 .active((b, t) -> {
                     if (count > 1 && t == 18) {
                         b.turn(180);
-                        b.boss.triggerAnim(Pose.THROW.hit);
+                        b.again(Pose.THROW); // los dos saques son un solo gesto
                         throwBall(b);
                     }
                     b.face(b.yawToPlayer());
@@ -107,7 +117,7 @@ final class RazorKit extends BossKit {
         if (rally <= needed) {
             // Lo devuelve, cada vez más rápido.
             b.turn(180);
-            b.boss.triggerAnim(Pose.JAB.hit);
+            b.act(bump);
             Vec3 dir = b.player().getBoundingBox().getCenter().subtract(ball.position()).normalize();
             ball.redirect(b.boss, dir.scale(0.78 + 0.10 * rally));
             b.sound("entity.breeze.deflect", 1.0F, 1.0F);
@@ -116,6 +126,10 @@ final class RazorKit extends BossKit {
         b.boss.hurt(b.player().damageSources().thrown(ball, b.player()), 20.0F);
         b.stagger(65);
     }
+
+    /** Mientras el balón va y viene lo espera agachado. */
+    @Override
+    protected boolean isPosed(BossBrain b) { return balls > 0 && b.state() == BossBrain.State.ACTIVE; }
 
     @Override
     protected void onPhase(BossBrain b, int phase) {

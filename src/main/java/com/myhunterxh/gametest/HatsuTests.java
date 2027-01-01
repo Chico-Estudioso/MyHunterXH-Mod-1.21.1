@@ -30,8 +30,10 @@ import com.myhunterxh.hatsu.strike.EightNodes;
 import com.myhunterxh.hatsu.strike.Embers;
 import com.myhunterxh.hatsu.strike.Series;
 import com.myhunterxh.hatsu.trick.Heart;
+import com.myhunterxh.hatsu.trick.Tricks;
 import com.myhunterxh.hatsu.trick.Vessel;
 import com.myhunterxh.items.ConjuredCopy;
+import com.myhunterxh.letter.Written;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenType;
@@ -47,6 +49,7 @@ import com.myhunterxh.network.StartCastPacket;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.race.Races;
 import com.myhunterxh.race.birth.BirthHatsu;
+import com.myhunterxh.weapon.Arm;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -291,6 +294,8 @@ public final class HatsuTests {
         TRIALS.put(id, new Trial(1, before, (s, t) -> {}, after));
     }
 
+    private static void dismissed(Stage s, int t) { if (t == 180) Tricks.stop(s.p); }
+
     /** Un enemigo dispara una flecha a quien lanza la técnica. */
     private static void arrow(Stage s, int tick) {
         if (tick != 20) return;
@@ -361,7 +366,8 @@ public final class HatsuTests {
             boolean wall = s.level.getBlockState(BlockPos.containing(s.at(0, 1, -2))).is(ModBlocks.NEN_WALL.get());
             if (wall) s.saw.add("muro"); else if (s.saw.contains("muro")) s.saw.add("recogido");
         }, s -> s.sees("muro", "recogido") + s.selfHas("resistance:2")));
-        trial("fake_double", s -> s.sees("perdido", "señuelo"));
+        // Los clones se recogen dentro de la prueba: su recarga empieza cuando se acaban.
+        TRIALS.put("fake_double", new Trial(1, s -> {}, HatsuTests::dismissed, s -> s.sees("señuelo")));
         trial("doctor_blythe", hurt, s -> s.check(s.healed >= 10, "cura " + s.healed) + s.selfHas("regeneration"));
         trial("terpsichora", s -> s.selfHas("speed:3", "strength:3", "haste:3"));
         trial("puppeteer_dance", s -> s.hitsBoth(12) + s.sees("peleados"));
@@ -374,7 +380,7 @@ public final class HatsuTests {
         TRIALS.put("spore_cloud", new Trial(2, s -> {}, (s, t) -> {}, s -> s.hitsBoth(30)));
         trial("deep_purple", s -> s.sees("soldados") + s.hits(20));
         trial("smoky_jail", s -> s.foeHas("bound", "forced_zetsu") + s.hits(60));
-        trial("smoke_clone", s -> s.sees("perdido", "señuelo") + s.selfHas("true_invisibility", "speed:2"));
+        TRIALS.put("smoke_clone", new Trial(1, s -> {}, HatsuTests::dismissed, s -> s.sees("señuelo") + s.selfHas("true_invisibility", "speed:2")));
         // Especialista
         trial("nen_vision", s -> s.selfHas("mineral_sense"));
         trial("nen_whisper", s -> s.hitsBoth(12));
@@ -479,6 +485,8 @@ public final class HatsuTests {
             if (t == 62 && !Vessel.isInside(s.p) && !s.level.getEntitiesOfClass(Husk.class, s.p.getBoundingBox().inflate(2), h -> h != s.b && h.getHealth() < 10).isEmpty()) s.saw.add("fuera");
         }, s -> s.sees("dentro", "uno más", "fuera")));
         TRIALS.put("blood_rite", new Trial(1, sword.andThen(s -> {
+            s.p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Arm.GUADANA.item()));
+            s.p.doTick();
             s.a.setAbsorptionAmount(0); // con corazones de oro no sangra
             s.p.attack(s.a);
         }), (s, t) -> {
@@ -640,6 +648,57 @@ public final class HatsuTests {
                     s.onFoe, s.onOther, s.onSelf, s.saw);
             if (!missing.isEmpty()) wrong.add(tech.id() + (run.charged ? " cargada:" : ":") + missing);
             if (tech.id().equals(s.cap.getPrimedHatsu())) TwoStep.disarm(s.p, s.cap);
+        });
+    }
+
+    /**
+     * Las que caben en un pergamino salen igual desde uno: hacen lo mismo que lanzadas, sin gastar aura de quien lo abre y sin quedarse esperando otro toque.
+     * Líneas {@code PERGAMINO}.
+     */
+    @GameTest(template = FLOOR, batch = "hatsus_pergamino", timeoutTicks = 40_000)
+    public static void everyScrollWorks(GameTestHelper helper) {
+        List<HatsuTechnique> all = HatsuRegistry.all().stream().filter(t -> Written.writable(t.id()) != null).toList();
+        List<String> wrong = new ArrayList<>();
+        for (HatsuTechnique tech : all) if (!TRIALS.containsKey(tech.id()) || TRIALS.get(tech.id()).taps != 1) wrong.add(tech.id() + " se puede escribir y es de dos toques, o no tiene prueba");
+        boolean breaks = NenConfig.COMMON.impactBlockDamage.get();
+        NenConfig.COMMON.impactBlockDamage.set(false);
+        Stage s = new Stage(helper, player(helper));
+        float aura = s.cap.getMaxAura();
+        s.cap.setHunterXP(NenProgression.xpForLevel(100)); // con rango para abrirlos todos
+        NenProgression.recalculate(s.cap);
+        int[] clock = {0};
+        helper.onEachTick(() -> {
+            int now = clock[0]++, tick = now % WINDOW, index = now / WINDOW;
+            if (index >= all.size() || !wrong.isEmpty() && index == 0) {
+                NenConfig.COMMON.impactBlockDamage.set(breaks);
+                s.clear();
+                s.p.server.getPlayerList().remove(s.p);
+                if (!wrong.isEmpty()) helper.fail(String.join(" | ", wrong));
+                helper.succeed();
+                return;
+            }
+            HatsuTechnique tech = all.get(index);
+            Trial trial = TRIALS.get(tech.id());
+            if (tick == 0) {
+                s.reset(tech);
+                trial.before.accept(s);
+                s.mark();
+                float before = s.cap.getCurrentAura();
+                // Con la fuerza de alguien de nivel 40, como en las demás líneas.
+                ItemStack scroll = Written.scroll(tech.id(), 100, HatsuTechnique.auraScale(aura), "prueba");
+                if (!Written.use(s.p, scroll)) wrong.add(tech.id() + " no sale de un pergamino");
+                if (s.cap.getCurrentAura() < before) wrong.add(tech.id() + " le gasta aura a quien lo abre: " + (before - s.cap.getCurrentAura()));
+                if (!s.cap.getPrimedHatsu().isEmpty()) wrong.add(tech.id() + " se queda esperando otro toque");
+                if (s.cap.getHatsuCooldown(tech.id()) > 0 || s.cap.getHatsuCooldown(Written.REST) < tech.cooldownTicks()) wrong.add(tech.id() + " no deja la recarga en los pergaminos");
+            }
+            trial.during.accept(s, tick);
+            s.p.doTick();
+            s.observe();
+            if (tick < WINDOW - 1) return;
+            String missing = trial.after.apply(s);
+            MyHunterXH.LOGGER.info("PERGAMINO {} | {} {} | recarga {} s | daño {} y {} | cura {} | enemigo {} | propio {}", tech.id(), tech.type(), tech.rank(),
+                    one(Math.max(NenConfig.COMMON.letterScrollRest.get(), tech.cooldownTicks()) / 20.0), one(s.lostA), one(s.lostB), one(s.healed), s.onFoe, s.onSelf);
+            if (!missing.isEmpty()) wrong.add(tech.id() + " desde un pergamino:" + missing);
         });
     }
 

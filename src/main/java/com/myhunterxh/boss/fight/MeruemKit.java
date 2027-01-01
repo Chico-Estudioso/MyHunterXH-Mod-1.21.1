@@ -11,6 +11,7 @@ import net.minecraft.world.phys.Vec3;
  */
 final class MeruemKit extends BossKit {
 
+    private final Gesture brake = gesture("hit_leap", "");
     private int parity;
 
     MeruemKit() {
@@ -25,7 +26,7 @@ final class MeruemKit extends BossKit {
                     b.sound("entity.player.attack.sweep", 1.4F, 0.6F);
                     if (b.hitMarks(1.7, true)) b.push(1.5, 0.4);
                 });
-        move("royal_dash", 13, 16, 80).range(0, 18).back(6).pose(Pose.CROUCH)
+        move("royal_dash", 13, 16, 80).range(0, 18).back(6).pose(Pose.CROUCH).end(brake)
                 .cue(b -> b.mark(CueArea.line(b.self(), b.aim(), Math.min(18, b.distance() + 3), 2.4)))
                 .strike(b -> parity = 0)
                 .active((b, t) -> {
@@ -63,7 +64,7 @@ final class MeruemKit extends BossKit {
                     b.boss.heal(b.boss.getMaxHealth() * 0.02F);
                     b.player().displayClientMessage(net.minecraft.network.chat.Component.translatable("boss.myhunterxh.drained"), true);
                 });
-        move("gungi", 32, 24, 240).from(2).range(0, 40).pose(Pose.SLAM).weight(18)
+        move("gungi", 32, 24, 240).from(2).range(0, 40).pose(Pose.SLAM).weight(18).beat(19, b -> b.ticks(19))
                 .cue(b -> {
                     parity = b.random().nextInt(2);
                     for (CueArea a : board(b, parity)) b.mark(a);
@@ -84,7 +85,7 @@ final class MeruemKit extends BossKit {
                     });
                 })
                 .active((b, t) -> t < b.ticks(19) + 1);
-        move("supernova", 42, 40, 340).from(3).range(0, 40).pose(Pose.GATHER).weight(24).clash(2.4)
+        move("supernova", 42, 40, 340).from(3).range(0, 40).pose(Pose.GATHER).weight(24).clash(2.4).doom(72)
                 .cue(b -> {
                     b.mark(CueArea.ring(b.self(), 4.2, 26));
                     b.sound("block.beacon.power_select", 1.5F, 0.6F);

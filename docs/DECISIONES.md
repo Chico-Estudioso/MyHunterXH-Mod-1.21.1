@@ -32,6 +32,7 @@ Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres 
 |---|---|---|
 | **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
 | **BG6** | Quién lleva el **Arma con voluntad** y cómo se consigue. Es historia | Está hecha y no sale de ningún sitio. Espera a que lo digas |
+| **IN8** | Lo que dicen once instructores al pedirte lo suyo: los seis primeros, Biscuit, Shizuku, Kortopi, Morel y Ging. El [guion](GUION-INSTRUCTORES.md#qué-está-construido) dice qué piden, no con qué palabras. Y quién pregunta por Kurapika: ahora son tres personas sin nombre ni motivo | Dejar las frases de relleno, que solo dicen qué hacer, hasta que las cambies |
 | **DF4** | Cómo se llaman los cinco enemigos nuevos, y quiénes son | Están hechos con el nombre de su papel. Se rellenan en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md#2-los-cinco-enemigos-nuevos) |
 
 ## 3. La tercera opción al acabar una trama ✅
@@ -60,7 +61,12 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | Qué | Por qué importa |
 |---|---|
 | **«No hay campana a la vista»** | Es lo que se lee al empezar su combate, y encima del altar hay una de treinta bloques. ¿Cambio el texto? Yo diría que sí |
+| **V1 · ¿Se para La Vena mientras avisa su carrera?** | Con su cuerpo nuevo se agacha como en una salida, pero puede seguir andando y pegando: entonces patina, o el gesto se corta. Pararla esos 25 tics es un cambio del combate: se le puede pegar mientras. Yo la pararía |
+| **GL1 · ¿Valen los nombres de los diecisiete golpes letales?** | Están todos en [`DISENO-GOLPES-LETALES.md`](DISENO-GOLPES-LETALES.md) y son míos: «Sed de raíz», «El otro lado», «Mortaja»… Cambiar uno es cambiar un texto |
 | **¿Se ve a las Calamidades antes de pelear?** | Hoy no: salen cuando se hunde la tarima. Podrían estar ahí dormidas al llegar. Yo las pondría dormidas |
+| **LE1 · ¿Desde cuándo se pueden escribir letras?** | Ahora, en cuanto despiertas el Nen y te haces el Pincel, que pide una Gema de Nen. ¿Mejor desde un nivel, o que las enseñe alguien? Yo lo dejaría así: trazarlas bien ya cuesta |
+| **LE2 · ¿Un Hatsu escrito lo puede lanzar cualquiera?** | Cualquiera con Nen y con el rango de Cazador que pide esa técnica, aunque no sea de su tipo. Sale con la fuerza de quien lo escribió. En un servidor se podrían vender. Yo lo dejaría así |
+| **LE3 · Las seis letras** | He usado caracteres de verdad: fuego, parar, ojo, cortar, girar y el *nen* de Nen. [Míralas](DISENO-LETRAS.md). ¿Alguna la prefieres de otra forma? |
 | **¿Cuánto brillan los objetos en la mano?** | Por un fallo del taller, lo que brilla en los dieciséis primeros lo hace al máximo, hasta de noche: la llave, el Cuchillo de Nen, el agua de la Copa… Yo bajaría las piedras y el agua, y dejaría al máximo las pantallas. Mientras, se quedan como están |
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
 | **Las nueve bestias** | Están en el juego y nadie las ha jugado. Al probarlas, decir si se pueden elegir ya al renacer. Hasta entonces, no |
@@ -85,6 +91,21 @@ Los argumentos los confirmaste tú; esto son detalles que puse yo. **Ya están e
 | **[Cazador de Tesoros](archivados/GUION-SIEMPRE-LLEGA-ANTES.md)** | Lance era amigo de quien hizo las tumbas, y lo olvidó: lo que se encierra en la caja, se olvida. Se insinúa algo de renacer. El tercer trozo del mapa sale de los cofres de campamentos y sitios con guardia |
 | **[Médico](archivados/GUION-LA-MISMA-CUENTA.md)** | Lázaro era quien decía en la ventanilla que no quedaban camas. Para cerrarle la técnica, tiene que querer él. El remedio de la última página es «Quedarse». Y el Invierno: arder quema la mitad, y mojarse da hambre |
 
+## 8. Las skins que mandaste
+
+Las 102 están [guardadas y miradas](blockbench/SKINS.md). Cinco ya salen en el juego. Lo que no sé:
+
+| | Pregunta | Lo que haría |
+|---|---|---|
+| **SK1** | El «Maestro» de los Blue, el de los Grin y el del Corazón Carmesí, ¿sustituyen a Rebeka Blue, Lepre BrisaDurmiente y Ardion, o son otra gente? Son personas distintas, y esos tres ya tienen cuerpo | Se quedan esos tres, y las nuevas son otros de la familia |
+| **SK2** | La «Cabeza de familia» y la «Mano derecha» del Corazón Carmesí, ¿quiénes son? Esos puestos ya los tienen Corazón Escarlata y Arteria Carmesí | Quienes mandan en su aldea del Continente, que no son los de la ciudad |
+| **SK3** | La ficha dice «Familia Carmín». ¿Es otro nombre del Corazón Carmesí? | Dejarlo en Corazón Carmesí |
+| **SK4** | El Cártel Ámbar: ¿quiénes son, dónde salen y tienen algo que ver con el Cartel Yevia? No están en ningún guion | Nada hasta que lo cuentes |
+| **SK5** | La ficha llama «Mercadera de telas» a quien en el juego es «Mercader Temático». Vende talismanes, sedas y estatuas. ¿Le cambio el nombre? | «Mercadera Temática» |
+| **SK6** | No ha venido gente corriente para los ciudadanos: los vecinos y los oficios son de las cinco razas, que viven escondidas. ¿Mandas seis u ocho personas normales? | Esperar a las tuyas, y no sacar a esas razas a la calle |
+| **SK7** | Ninguna de las nuevas trae nombre propio. ¿Quién lo lleva? | Al menos quien manda en cada aldea, su Huésped y las cabezas de familia. Se apuntan en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md) |
+| **SK8** | Los Yevia son la única familia sin sus ocho. ¿También los quieres? | Sí, pero no corre prisa |
+
 ## Cerradas hace poco
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
@@ -93,6 +114,7 @@ El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que queda
 - ✅ **BG1, BG3 y BG4** (2027-01-01): los instructores nuevos, con sus nombres. Las Manos de asesino y la hoja de la mano se quedan como estaban pensadas.
 - ✅ **Sin subidones de poder** (2027-01-01): el reparto de fuerza de Hunter × Hunter ya está bien, y tocarlo sería un error. No habrá potenciadores ni transformaciones sueltas, y el Ojo de Aura se queda como está.
 - ✅ **DF1 a DF3** (2027-01-01): la curva D, con los cinco enemigos nuevos, y a nivel 100 los sueltos con Nen aguantan de 5 a 10 golpes. Hecho: [`PROPUESTA-DIFICULTAD.md`](PROPUESTA-DIFICULTAD.md). **Pendiente: nombres y lore de los cinco**, que el autor decide aparte. De momento llevan el de su papel.
+- ✅ **Golpes letales** (2027-01-01): los jefes finales tienen uno que te tumba aunque estés a tope, y los siete de las cartas, solo en su versión fuerte. La primera vez, un término medio. Hecho: [`DISENO-GOLPES-LETALES.md`](DISENO-GOLPES-LETALES.md).
 - ✅ **La dificultad, a mi criterio** (2027-01-01): que sea un mod medio difícil, donde saber mucho de Minecraft no baste para saltarse a un jefe. Lo hecho, en [`BALANCE.md`](../BALANCE.md) §6.
 - ✅ **El bloque grande y JV1 a JV8** (2027-01-01): todo lo decidido está en [`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md) y en [`PROPUESTA-FAMILIAS.md`](PROPUESTA-FAMILIAS.md). Se quitan los cinco sellos que protegían el terreno.
 - ✅ **O1 a O8** (2027-01-01): el guion de [`¿De dónde vengo?`](GUION-ORIGEN.md) vale entero, la voz habla en la visión y la aldea humana se llama **Cruelo**.

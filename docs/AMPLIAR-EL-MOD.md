@@ -9,7 +9,10 @@ Qué se toca para añadir algo a este mod, en qué orden y quién avisa si te de
 | Un gesto del jugador | [`Gesto.py`](../art_templates/plantillas/Gesto.py) | [3](#3-un-gesto) |
 | Una carta | Una línea y un método | [4](#4-una-carta) |
 | Un sonido | Una línea y una función | [5](#5-un-sonido) |
+| Un arma o un veneno | Una línea y lo que hace | [8](#8-un-arma-o-un-veneno) |
 | Un enemigo corriente, o cambiarle los números | Las cuentas de [`curva.py`](../art_templates/balance/curva.py) | [6](#6-la-dificultad-de-los-enemigos) |
+| Lo que pide un instructor | [`GonErrand`](../src/main/java/com/myhunterxh/mentor/meet/GonErrand.java) | [7](#7-el-encargo-de-un-instructor) |
+| Una letra de Nen | Una entrada de [`Glyph`](../src/main/java/com/myhunterxh/letter/Glyph.java) | [9](#9-una-letra-de-nen) |
 
 ## Cómo se trabaja
 
@@ -311,6 +314,108 @@ python3 art_templates/balance/curva.py dibujar                 rehace las gráfi
 su ritmo, `foe_growth.own`; si sabe algo que nadie más, una clase que hereda de `foe/Knack` y su línea en `Knack.of`.
 
 Salió de [`PROPUESTA-DIFICULTAD.md`](PROPUESTA-DIFICULTAD.md).
+
+---
+
+## 7. El encargo de un instructor
+
+Qué pide cada uno está en [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md). Todo lo de conocerlos vive en `mentor/meet/`, y el motor hace solo lo que es igual para todos: la brújula, montarlo al acercarse, recogerlo al irse,
+guardar por dónde vas, la misión, abrir su rama y dar el número.
+
+| | Dónde | Qué |
+|---|---|---|
+| 1 | `mentor/meet/<Quién>Errand` | Una clase que hereda de `Errand`. Es lo único que se escribe de verdad |
+| 2 | `mentor/meet/Meetings` | Su línea en `MAKERS`. `Map.of` llega a diez: a partir de ahí, `Map.ofEntries` |
+| 3 | `mentor/Teacher` | Su prueba pasa a `Trial.ERRAND`, con `times` a 1. Uno nuevo, además, su entrada entera |
+| 4 | `mentor/meet/Places` | El edificio donde vive, en `HOMES`. Sin edificio, sale en un sitio cualquiera que no quede lejos |
+| 5 | `mentor/meet/Tells` | De quién habla, y quién habla de él: es la columna del guion |
+| 6 | `story/Speaker` | Quien no esté no puede hablar |
+| 7 | Los textos, en los dos idiomas | `meet.myhunterxh.<id>.ask.1`…, `.goal.<cuál>` con su `.text`, `.done.1`…, y `mentor.myhunterxh.trial.errand.<id>` |
+| 8 | `gametest/MeetTests` | Su caso en `Visit`: se juega entero, fallando una vez aposta. Deja su línea `ENCARGO` en la CI |
+| 9 | `client/dev/MeetCheck` | Su línea en `plan`: la foto |
+
+`MeetTests.everyErrandIsFinished` falla si alguien tiene `Trial.ERRAND` y le falta la clase o un texto.
+
+### La clase
+
+```java
+final class MorelErrand extends Errand {
+    MorelErrand(ServerPlayer p, ServerLevel level, BlockPos at, Teacher teacher) {
+        super(p, level, at, teacher);
+        // Monta el sitio: bring(dónde, hacia dónde mira) al instructor, blocks.set(…) los bloques y place(…) a los demás.
+    }
+
+    @Override protected void ask(ServerPlayer p, MeetState s) {
+        say(p, "ask#3");             // ask.1, ask.2 y ask.3
+        aim(p, "light", 10);         // lo que dice la misión, y de cuánto es la cuenta
+    }
+
+    @Override protected void work(ServerPlayer p, MeetState s) {
+        // Un tick, sin nadie hablando. progress(p, lo que lleva); si sale mal, fail(p); al acabar:
+        if (s.have() >= s.need()) done(p, "done.1", "done.2");
+    }
+}
+```
+
+- **Cuándo se llama:** `ask`, al hablarle la primera vez; `again`, al hablarle a mitad; `waiting`, antes de que te lo pida; `spoken`, al hablar con otra persona de la escena.
+- **Salir mal no cuesta nada.** `s.tries()` dice cuántas van: con cada una, que sea un poco más fácil. Si lo que llevaba hecho tiene que valer, `slip(p)` en vez de `fail(p)`.
+- **El sitio sale de `s.seed()`,** no del azar: quien se va y vuelve lo encuentra igual.
+- **Lo que se guarda es `MeetState`** (con quién, dónde, por qué paso y la cuenta). Lo que solo sepa la clase se pierde al alejarse, así que tiene que poder rehacerse con eso.
+- **Los bloques se ponen con `blocks.set`,** que los recoge solo y devuelve lo que hubiera. Si uno se apoya en otro, `blocks.settle()` al final. Nadie puede romperlos ni llevárselos.
+
+**Cuál copiar.** `GonErrand`, algo a dos y sin soltar · `KilluaErrand`, un momento justo · `LeorioErrand`, preguntar y decidir · `KurapikaErrand`, gente que viene y te pone a prueba · `PairoErrand`, un recorrido · `IllumiErrand`, alguien
+que no tiene sitio · `BiscuitErrand`, fijarse en quién manda · `ShizukuErrand`, algo que pide volver otro día · `KortopiErrand`, encontrar una cosa entre muchas · `MorelErrand`, aguantar un rato largo · `GingErrand`, varias paradas lejos unas de otras.
+
+**En su casa.** `Places.house(…)` da el edificio si está ahí, y null si se está probando a unos pasos: hay que saber montarlo de las dos maneras. Un punto del plano es `casa.at(x, y, z)`. Lo que se toca llega por `touched`, y solo si el bloque lo ha puesto el encargo.
+`HomeErrandTests` levanta la casa de verdad y lo juega dentro y fuera: uno nuevo hereda ahí de `Task`.
+
+**Quien conserva su prueba de siempre** (lecciones, duelo, jefe) no necesita clase: con el edificio en `Places` y quién habla de él en `Tells` ya se le puede ir a ver. Si solo cambia dónde está, hereda de `Passing`.
+
+**Para verlo:** `/hxh instructor <id>` lo pone a unos pasos. **Una frase que cuente algo de alguien** es historia, y espera al autor.
+
+## 8. Un arma o un veneno
+
+Las reglas: **ninguna pega más por segundo que una espada de diamante**, lo suyo solo lo hace con el Shu puesto, y **un veneno nunca hace daño**. Si no, `ArmTests` falla.
+
+| | Un arma | Un veneno |
+|---|---|---|
+| **1** | Una línea en `weapon/Arm`: id, daño, golpes por segundo, alcance, usos, herida y color | Una línea en `weapon/Venom`: id, color, lo que tarda en poder volver a entrar y con qué se destila |
+| **2** | Su clase con lo que hace (copia `Fan`, si se mantiene, o `Hook`, si se lanza) y su rama en `ArmItem` | Al final de esa misma línea, lo que hace al entrar |
+| **3** | Sus números, en la sección `arms` de `NenConfig` | Los suyos, en `venoms` |
+| **4** | Receta en `data/myhunterxh/recipe/`, su id en la etiqueta `myhunterxh:arms` y en `Origins.CRAFTED` | Nada: la receta de la Mesa de Alquimia sale sola |
+| **5** | Dibujo en `art_templates/items/generar.py` y su modelo en `models/item/` | Igual |
+| **6** | Textos en los dos idiomas: `item.myhunterxh.<id>`, su `.desc` y `arm.myhunterxh.<id>` | `item.myhunterxh.venom_<id>`, `venom.myhunterxh.<id>` y su `.desc` |
+| **7** | Su prueba en `ArmTests` y su escena en `client/dev/ArmCheck` | Sale solo en `ArmTests.everyVenomBites`: dile ahí qué se le tiene que notar |
+
+- **Los nuevos van al final de la lista.** Lo que ya ha probado cada cual se guarda por su número.
+- **Lo que no sea un golpe de cerca** se hace con `ArmEvents.graze`, que no gasta el Ko, y a quien se le puede hacer algo lo dice `Tricks.mayTouch`.
+- **La lámina para un documento:** `python3 art_templates/items/iconos.py docs/img/x.png <ids>`.
+
+---
+
+## 9. Una letra de Nen
+
+Cómo funcionan está en [`DISENO-LETRAS.md`](DISENO-LETRAS.md). Trazarla, la nota, aprenderla, copiarla, la pantalla y la misión salen solas de su entrada.
+
+| # | Qué | Dónde |
+|---|---|---|
+| 1 | Su entrada: nombre, color, dónde se escribe y sus trazos | `letter/Glyph`. Se guarda por su nombre: una vez publicada, no se cambia. Va **al final**: el puesto es el que usa el icono del talismán |
+| 2 | Lo que hace | Su rama en `LetterStrike.land`, si va en un arma o en el suelo. Si solo le sirve contra algunos, también en `LetterStrike.works`: así no se gasta en balde |
+| 3 | Sus textos, en los dos idiomas | `letter.myhunterxh.<id>` y uno por sitio: `.weapon`, `.ground` o `.scroll` |
+| 4 | El icono de su talismán, si va en un arma | `talisman("<id>")` en `art_templates/items/generar.py`, su modelo y su `override` en `models/item/letter_talisman.json`, con su puesto en la lista, contando desde cero |
+| 5 | Sus números | `NenConfig`, sección `letters`, con el prefijo `letter` |
+| 6 | Su prueba | `gametest/LetterTests`. Las que miran la nota y los textos ya la recorren |
+
+La pantalla enseña seis a lo alto: con una séptima hay que bajar `ROW` en `LetterScreen`.
+
+**Dibujarla.** Cada trazo es una ristra de puntos de 0 a 100, separados por un espacio, en el orden en que se escribiría. El juego los une con una curva; **un punto repetido es una esquina.** Se mira sin abrir el juego:
+
+```
+python3 art_templates/letras/letras.py mirar.png <id>              una, grande y con sus puntos
+python3 art_templates/letras/letras.py docs/img/letras-de-nen.jpg  la lámina del documento
+```
+
+**Lo que pare a alguien o le corte el Nen** va con `NenControl`, y a un jefe, con `hatsuBossControl`. **Un Hatsu nuevo que pida un segundo toque,** abra una pantalla o deje algo en la mano de quien lo lanza lleva `.unwritten()` en su ficha: si no, se podría escribir en un pergamino. Mira su línea `PERGAMINO` en la CI.
 
 ---
 

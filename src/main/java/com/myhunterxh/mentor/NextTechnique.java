@@ -5,6 +5,7 @@ import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas.Node;
 import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas.Umbrella;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.mentor.meet.Meetings;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
@@ -22,6 +23,8 @@ public record NextTechnique(Stage stage, @Nullable Teacher teacher, @Nullable No
         LEARN,
         /** No le queda ninguna: la rama de alguien a quien ya conoce. */
         OPEN,
+        /** Alguien de quien le han hablado: hay que ir a verle. */
+        MEET,
         /** Que Netero le presente a alguien. Tras renacer, es por donde se empieza. */
         CALL,
         /** Que alguien le tenga confianza: entonces Netero le presentará a otro. */
@@ -36,6 +39,9 @@ public record NextTechnique(Stage stage, @Nullable Teacher teacher, @Nullable No
                 .min(Comparator.comparing((Teacher t) -> !Bonds.passed(cap, t)).thenComparing(t -> cap.getNenType().hexDistance(t.type())).thenComparing(Teacher::rank))
                 .map(t -> new NextTechnique(Stage.OPEN, t, null)).orElse(null);
         if (open != null) return open;
+        NextTechnique meet = cap.meet().heard().stream().filter(t -> Meetings.canGo(cap, t) && !isShut(cap, t)).min(Comparator.comparing((Teacher t) -> !cap.meet().is(t)).thenComparing(t -> cap.getNenType().hexDistance(t.type())))
+                .map(t -> new NextTechnique(Stage.MEET, t, null)).orElse(null);
+        if (meet != null) return meet;
         if (Bonds.canIntroduce(cap)) return new NextTechnique(Stage.CALL, null, null);
         if (learn != null) return learn;
         if (Bonds.strangers(cap).noneMatch(t -> t.rank().canTrain(cap.getHunterRank()))) return null;

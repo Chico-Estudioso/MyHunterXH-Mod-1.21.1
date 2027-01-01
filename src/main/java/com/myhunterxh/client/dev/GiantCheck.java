@@ -103,6 +103,15 @@ final class GiantCheck {
         ClientCheck.then(1, () -> ClientCheck.server(p -> { if (now.giant() != null) now.giant().setHealth(GiantEntity.HEALTH * 0.45F); }));
         ClientCheck.when(() -> now.isLate(), WAIT, () -> look(mc, kind), 1);
         ClientCheck.then(GiantEntity.BLEND + kind.act(Gesture.BURST).hit() + 6, () -> ClientCheck.photo(mc, name + "-ruge"));
+        // Lo primero que hace después de rugir es el que tumba.
+        ClientCheck.when(() -> now.doom().isComing(), WAIT, () -> look(mc, kind), 1);
+        ClientCheck.then(kind == GiantKind.KOLUMFLOWER ? 66 : 48, () -> {
+            if (!now.doom().isComing()) ClientCheck.error(kind.id + " no lanza su golpe letal");
+            ClientCheck.photo(mc, name + "-letal");
+        });
+        ClientCheck.then(1, () -> ClientCheck.inside(mc));
+        ClientCheck.then(2, () -> ClientCheck.photo(mc, name + "-letal-ojos"));
+        ClientCheck.then(1, () -> look(mc, kind));
         ClientCheck.then(1, () -> ClientCheck.server(p -> { if (now.giant() != null) now.giant().setHealth(1); }));
         ClientCheck.then(kind.act(Gesture.SLEEP).length() - 6, () -> {
             if (!now.isWon()) ClientCheck.error(kind.id + " no se da por vencido");

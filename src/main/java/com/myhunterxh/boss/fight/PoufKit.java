@@ -2,6 +2,7 @@ package com.myhunterxh.boss.fight;
 
 import com.myhunterxh.boss.fight.Move.Pose;
 import com.myhunterxh.common.registry.ModEntities;
+import com.myhunterxh.entity.Act;
 import com.myhunterxh.entity.MentorEntity;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -22,6 +23,8 @@ import java.util.List;
 final class PoufKit extends BossKit {
 
     private static final int DECOY_TICKS = 110;
+    /** Seis sacudidas en vez de tres: desde la segunda fase dispara el doble. */
+    private final Gesture longer = gesture("hit_scales_long", Pose.THROW.hit);
     private NenTechnique read = NenTechnique.NONE;
     private int readUntil;
     private boolean hiding;
@@ -33,11 +36,11 @@ final class PoufKit extends BossKit {
         move("pouf_strike", 13, 12, 40).range(0, 3.8)
                 .cue(b -> b.mark(CueArea.cone(b.self(), b.aim(), 3.6, 110)))
                 .strike(b -> b.hitMarks(0.9, false));
-        move("pollen", 22, 28, 170).range(0, 26).pose(Pose.GATHER)
+        move("pollen", 22, 28, 170).range(0, 26).pose(Pose.GATHER).doom(62)
                 .cue(b -> {
-                    b.mark(CueArea.circle(b.feet(), 2.8));
-                    b.mark(CueArea.circle(b.around(7), 2.8));
-                    b.mark(CueArea.circle(b.around(9), 2.8));
+                    b.mark(CueArea.circle(b.feet(), b.wide(2.8, 6)));
+                    b.mark(CueArea.circle(b.around(7), b.wide(2.8, 4)));
+                    b.mark(CueArea.circle(b.around(9), b.wide(2.8, 4)));
                     b.boss.setNoGravity(true);
                     b.boss.setDeltaMovement(0, 0.16, 0);
                 })
@@ -45,7 +48,7 @@ final class PoufKit extends BossKit {
                 .strike(b -> {
                     b.boss.setNoGravity(false);
                     b.hitMarks(0.8, false);
-                    for (CueArea a : b.marks()) b.hazard(a, 120, 0.45);
+                    for (CueArea a : b.marks()) b.hazard(CueArea.circle(new Vec3(a.x(), a.y(), a.z()), 2.8), 120, 0.45);
                     b.sound("block.azalea_leaves.break", 1.4F, 0.7F);
                 });
         move("hidden_pollen", 14, 24, 300).range(0, 26).pose(Pose.GATHER).when(BossBrain::canVeil)
@@ -57,7 +60,7 @@ final class PoufKit extends BossKit {
                     }
                 })
                 .active((b, t) -> t < settles + 14);
-        move("scales", 14, 18, 80).range(0, 22).back(7).pose(Pose.THROW).weight(13).clash(1.6)
+        move("scales", 14, 18, 80).range(0, 22).back(7).pose(Pose.THROW).weight(13).clash(1.6).blow(b -> b.phase() > 1 ? longer : null)
                 .cue(b -> b.mark(CueArea.cone(b.self(), b.aim(), 16, 22)))
                 .active((b, t) -> {
                     int last = b.phase() > 1 ? 31 : 13;
@@ -130,6 +133,7 @@ final class PoufKit extends BossKit {
             copy.setPos(at);
             copy.setNoAi(true);
             b.own(copy);
+            copy.act(new Act("hit_decoys", "")); // a la vez que él: si no, el que se destapa es el de verdad
         }
         b.sound("entity.illusioner.mirror_move", 1.2F, 1.0F);
     }

@@ -6,6 +6,7 @@ import com.myhunterxh.foe.Minds;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.clash.Clashes;
 import com.myhunterxh.hatsu.inner.Pulse;
+import com.myhunterxh.hatsu.trick.Clones;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -86,6 +87,7 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
                 * (tech.hasType() ? com.myhunterxh.quimera.Preps.costMult(cap, tech.type()) : 1.0F);
 
         boolean onBeat = Pulse.isOnBeat(player, tech);
+        float full = cm;
         if (onBeat) cm = 0.0F;
 
         float base = tech.costFor(type) * cm;
@@ -106,6 +108,11 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
             cost = tech.chargedCostFor(type, pct) * cm;
         }
 
+        // Con los clones avisados, lo lanzan también ellos.
+        float each = tech.chargedCostFor(type, pct) * full;
+        int many = Clones.choir(player, tech, cost, each);
+        cost += Clones.extra(many, each);
+
         com.myhunterxh.nen.technique.Stances.wake(player, cap);
         boolean hidden = com.myhunterxh.nen.in.InHandler.hides(player, cap, tech, cost);
         float power = pct;
@@ -114,10 +121,10 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
             Minds.launching(player, techniqueId, hidden);
             HatsuTechnique.beginCast(com.myhunterxh.hatsu.HatsuMastery.damageMult(mastery)
                     * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.damageMult(cap, techniqueId)
-                    * HatsuTechnique.auraScale(cap.getMaxAura()) * Pulse.power(onBeat), techniqueId);
+                    * HatsuTechnique.auraScale(cap.getMaxAura()) * Pulse.power(onBeat) * Clones.damageMult(many), techniqueId);
             HatsuTechnique.beginPrimeCheck(com.myhunterxh.hatsu.TwoStep.isArmed(player, cap, techniqueId));
             try {
-                return Unseen.during(hidden ? player : null, () -> tech.executeCharged(player, cap, power));
+                return Unseen.during(hidden ? player : null, () -> Clones.launch(player, many, () -> tech.executeCharged(player, cap, power)));
             } finally {
                 HatsuTechnique.endCast();
             }
