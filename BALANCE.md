@@ -1092,6 +1092,20 @@ Al escapar va a unos 3 bloques por segundo, y quien esprinta, a 5,6: siempre se 
 | Lucio Merk | III | 4 | Le llega el 60 % de cada golpe. El suyo quita el 12 %, y otro 12 % por cada fallo guardado, hasta cinco. Al cobrar, ×1,6 durante 3,5 s |
 | Sol Abarca | V, y la trama | 5 | Tu golpe vuelve en 0,9 s adonde estabas: quita el 14 %, y ella recupera tres cuartos de lo que le quitaste |
 
+Medido en la CI, a espada, con el equipo de cada nivel y alguien que esquiva lo que se avisa. «Vidas» es lo que le quitan en toda la pelea, contando lo que se cura:
+
+| Quién | Nivel | Sin saber la regla | Sabiéndola |
+|---|---|---|---|
+| Dorian Pell | 25 | 57 s, 2,8 vidas | 20 s, nada |
+| Mirta Oscos | 25 | 35 s, nada | 20 s, 0,1 |
+| Corvin Haze | 40 | 49 s, 2,7 | 31 s, 0,3 |
+| Los Varela | 40 | 60 s, 1,5 | 41 s, 2,4 |
+| Ágata Roen | 60 | 98 s, 0,2 | 43 s, nada |
+| Lucio Merk | 60 | 61 s, nada | 34 s, 0,2 |
+| Sol Abarca | 75 | 128 s, 3,3 | 40 s, 0,3 |
+
+Con la regla se tarda entre la mitad y dos tercios. **Los Varela son la excepción en lo que duele:** juntos se les gana antes, pero pegan los tres a la vez.
+
 **La trama de Cazador** (`fase`). La bestia va cuatro niveles por debajo de ti, y por debajo de nivel 30 lleva más vida, porque ahí el aura de un enemigo para mucho menos: así dura lo mismo contra cualquiera; saber de qué pata cojea le hace un 25 % más. La noche dura cuatro minutos, y aguantarla sin que te encuentre tres veces paga tres encargos. Contra el 201 no cuenta tu fuerza: tres tirones de la chapa, uno por cada golpe suyo que falle, y cada uno que acierta quita el 18 %. Por debajo del 30 % de vida, para y espera a que te repongas. Las dos maneras de acabarla pagan diez encargos y el mismo expediente. **Solo su número en la Tarjeta es para siempre, y no da fuerza.**
 
 **«¿Qué me falta?»** hace la misma cuenta del veredicto (§10) cambiando una sola cosa cada vez. No cuenta Hatsus ni esquivar, y lo dice. De los gigantes no hay cuenta que valga, porque mandan los reflejos: dice para qué nivel son, 60 y 75 (`giants.level`).
