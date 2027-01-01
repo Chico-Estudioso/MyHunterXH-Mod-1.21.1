@@ -5,6 +5,7 @@ import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.expedition.BreathSeed;
 import com.myhunterxh.hatsu.HatsuCategory;
 import com.myhunterxh.hatsu.HatsuRegistry;
+import com.myhunterxh.hatsu.HatsuSheets;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas;
@@ -393,7 +394,7 @@ public final class UnderworldStory {
      */
     public static List<HatsuTechnique> veinHatsus(INenCapability cap) {
         List<HatsuTechnique> own = HatsuRegistry.all().stream().filter(t -> t.type() == cap.getNenType() && t.category() != HatsuCategory.EXTRA
-                && !cap.hasLearnedHatsu(t.id()) && t.rank().canTrain(cap.getHunterRank())).sorted(Comparator.comparing(HatsuTechnique::rank).reversed()).toList();
+                && !HatsuSheets.isWaiting(t.id()) && !cap.hasLearnedHatsu(t.id()) && t.rank().canTrain(cap.getHunterRank())).sorted(Comparator.comparing(HatsuTechnique::rank).reversed()).toList();
         List<HatsuTechnique> rare = own.stream().filter(t -> HatsuUmbrellas.isRare(t.id())).toList();
         return rare.isEmpty() ? own.stream().limit(1).toList() : rare;
     }

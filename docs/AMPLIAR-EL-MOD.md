@@ -119,6 +119,8 @@ Para un Hatsu nuevo hay tres caminos, y elige el autor:
 | Cambiar una de las que ya enseña | Decidir qué pasa con quien ya sabía la otra |
 | Un instructor nuevo | `mentor/Teacher`, `registerMentor` y su perfil de combate en `ModEntities`, su rama, `story/Speaker`, `phone/Bestiary`, su piel, dónde vive y sus textos. Los suyos los mira `MentorTests.teachersHaveTheirWords` |
 
+**Si todavía no se sabe quién,** su ficha va en `waiting(…)`, al final de `HatsuSheets`: funciona y se prueba, pero jugando no sale. Se aprende con `/hxh hatsu learn <id>`.
+
 Una quinta no cabe: ni en `UmbrellaTreeScreen`, que tiene los sitios contados, ni en `TrainingScreen`.
 
 Puede enseñar una de otro rango: Illumi enseña la Aguja Hipnótica, que es avanzada, y Silva, que es maestro, la Cadena de Rayo. Lo que pide sale del rango de la técnica, no del de su instructor.

@@ -139,6 +139,12 @@ def teachers():
     return tree, person
 
 
+@lru_cache(None)
+def waiting():
+    """Los que están hechos y aún no enseña nadie."""
+    return {i for m in re.finditer(r"^        waiting\(([^;]*)\);", java(SHEETS), re.M) for i in re.findall(r'\bis\("(\w+)"', m[1])}
+
+
 def fits():
     """Cuántas técnicas caben en la pantalla de un instructor."""
     m = re.search(r"FOUR = \{(.*?)\};", java("client/screen/UmbrellaTreeScreen.java"))
@@ -240,7 +246,10 @@ def hatsu(who):
         add(OK, "Quién lo enseña", f"su aldea, con Births.teach: es de {t['race']}" if village else f"nadie: es de nacimiento, de {t['race']}", texts)
     else:
         tree = {m: v for m, v in teachers()[0].items() if who in v[2]}
-        has(tree, "Quién lo enseña", ", ".join(tree), "nadie: hatsu/umbrella/HatsuUmbrellas.java, build()", "MentorTests.everyHatsuCanBeLearned")
+        if who in waiting():
+            add(BARE, "Quién lo enseña", "espera a que el autor lo diga: su ficha está en waiting(…)")
+        else:
+            has(tree, "Quién lo enseña", ", ".join(tree), "nadie: hatsu/umbrella/HatsuUmbrellas.java, build()", "MentorTests.everyHatsuCanBeLearned")
         if tree:
             for m, (kind, rank, all_) in tree.items():
                 if kind != t["type"]: # de otro rango sí: la aguja de Illumi, la cadena de Silva

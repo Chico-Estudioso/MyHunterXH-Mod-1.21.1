@@ -129,6 +129,11 @@ public final class HatsuSheets {
                 is("burbuja", GROUND).alone().undrawn(),
                 is("desgarro", DRAW).wound(Wound.BLADE).undrawn(),
                 is("dentellada", PALM).wound(Wound.POINT).undrawn());
+
+        // ── Montados y sin sitio: funcionan, pero no salen jugando hasta que el autor diga quién los enseña
+        waiting(); // golpes: los de StrikeHatsu
+        waiting(); // materia: los de MatterHatsu
+        waiting(); // mente: los de TrickHatsu
     }
 
     private static void teaches(String mentor, String id, String display, NenType type, MentorRank rank, Sheet... sheets) {
@@ -138,6 +143,18 @@ public final class HatsuSheets {
 
     private static void birth(Sheet... sheets) {
         for (Sheet s : sheets) if (ALL.put(s.id, s) != null) throw new IllegalStateException("Dos fichas de " + s.id);
+    }
+
+    /** Hechos y probados, a la espera de quien los enseñe: entonces su ficha pasa a la de esa persona. */
+    private static void waiting(Sheet... sheets) {
+        birth(sheets);
+        for (Sheet s : sheets) s.waiting = true;
+    }
+
+    /** ¿Está hecho y todavía no lo enseña nadie? Solo se aprende con una orden. */
+    public static boolean isWaiting(String id) {
+        Sheet s = ALL.get(id);
+        return s != null && s.waiting;
     }
 
     private static Sheet is(String id, CastFocus gesture) { return new Sheet(id, gesture); }
@@ -156,7 +173,7 @@ public final class HatsuSheets {
         private CastFocus again;
         private Wound wound = Wound.AURA;
         private @Nullable Element element;
-        private boolean own, alone, undrawn;
+        private boolean own, alone, undrawn, waiting;
         private double clash = -1;
 
         private Sheet(String id, CastFocus gesture) {
