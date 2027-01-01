@@ -131,9 +131,9 @@ public final class HatsuSheets {
                 is("dentellada", PALM).wound(Wound.POINT));
 
         // ── Montados y sin sitio: funcionan, pero no salen jugando hasta que el autor diga quién los enseña
-        waiting(is("whirl_kick", BODY).wound(Wound.BLUNT).element(Element.GOLPE).undrawn(), is("ember_fists", FIST).element(Element.FUEGO).undrawn(), // golpes: los de StrikeHatsu
-                is("eight_nodes", BODY).alone().undrawn(), is("node_fist", PALM).wound(Wound.BLUNT).element(Element.GOLPE).undrawn(), is("sixty_four", PALMS).wound(Wound.BLUNT).undrawn(),
-                is("aura_whirl", GUARD).wound(Wound.BLUNT).element(Element.VIENTO).undrawn(), is("aura_scalpel", DRAW).wound(Wound.BLADE).undrawn(),
+        waiting(is("whirl_kick", SWEEP).again(KICK).wound(Wound.BLUNT).element(Element.GOLPE), is("ember_fists", FIST).element(Element.FUEGO), // golpes: los de StrikeHatsu
+                is("eight_nodes", BODY).alone(), is("node_fist", PALM).wound(Wound.BLUNT).element(Element.GOLPE), is("sixty_four", PALMS).wound(Wound.BLUNT),
+                is("aura_whirl", WHIRL).wound(Wound.BLUNT).element(Element.VIENTO), is("aura_scalpel", DRAW).wound(Wound.BLADE),
                 is("mole", GROUND).again(LEAP).wound(Wound.BLUNT).element(Element.GOLPE).undrawn());
         waiting( // materia: los de MatterHatsu
                 is("aura_web", THROW).wound(Wound.BLADE).clash(7).undrawn(),
@@ -153,7 +153,7 @@ public final class HatsuSheets {
                 is("blood_rite", GROUND).undrawn(),
                 is("five_hearts", PALM).wound(Wound.POINT).noClash().undrawn());
         waiting( // dentro: los de InnerHatsu, que antes eran habilidades natas
-                is("perfect_pulse", MIND).alone().undrawn(),
+                is("perfect_pulse", MIND).alone(),
                 is("life_thread", STRINGS).alone().undrawn(),
                 is("element_lord", BODY).ownElement().undrawn()); // el que elija: hatsu/inner/Lord
     }

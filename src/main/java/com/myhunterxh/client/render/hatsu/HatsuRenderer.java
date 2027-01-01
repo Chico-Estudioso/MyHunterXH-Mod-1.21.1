@@ -134,7 +134,7 @@ public final class HatsuRenderer {
         Vec3 flown;
         /** Los ticks que hace que ya no está. */
         int missing;
-        /** De los que atraviesan: cuándo se ha deshecho, y a quién más le ha dado, con su momento. */
+        /** De los que atraviesan: cuándo se ha deshecho, y a quién más le ha dado, con su momento. De los que apartan, dónde. */
         double gone = Double.NaN;
         final List<Bite> bites = new ArrayList<>();
         /** De los que lanzan varios, cada uno. */
@@ -315,6 +315,11 @@ public final class HatsuRenderer {
                 s.landed = now;
             }
             case AGAIN -> {
+                if (fx.parries()) {
+                    Show s = last(p.getId(), h.technique(), x -> x.isFree() && !x.isOver());
+                    if (s != null) s.bites.add(new Bite(h.at(), now));
+                    return;
+                }
                 boolean many = fx.bites(); // se queda puesto y golpea cuando quiere
                 Show s = last(p.getId(), h.technique(), x -> x.isWaiting() || many && x.isFree() && !x.isOver());
                 if (s == null) {

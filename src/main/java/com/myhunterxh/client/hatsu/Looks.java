@@ -23,7 +23,9 @@ public final class Looks {
             Map.entry("spore_cloud", new SporeFx()), Map.entry("scale_powder", new ScaleFx()), Map.entry("texture_surprise", new VeilFx()), Map.entry("nen_insight", new MidasFx()), Map.entry("nen_vision", new VisionFx()),
             Map.entry("nen_whisper", new VoidFx()), Map.entry("nen_copy", new BookFx()), Map.entry("aura_reading", new ReadFx()), Map.entry("gallery_fake", new BlockFx()), Map.entry("copy_object", new TwinFx()),
             Map.entry("rayo_vital", new LifeRayFx()), Map.entry("control_sangre", new BloodFx()), Map.entry("brazo_cable", new CableFx()), Map.entry("marea", new TideFx()), Map.entry("aullido", new HowlFx()), Map.entry("bandada", new FlockFx()),
-            Map.entry("niebla_roja", new MistFx()), Map.entry("canon_nucleo", new CannonFx()), Map.entry("burbuja", new BubbleFx()), Map.entry("desgarro", new RendFx()), Map.entry("dentellada", new BiteFx()), Map.entry("mollogones", new LimbsFx()));
+            Map.entry("niebla_roja", new MistFx()), Map.entry("canon_nucleo", new CannonFx()), Map.entry("burbuja", new BubbleFx()), Map.entry("desgarro", new RendFx()), Map.entry("dentellada", new BiteFx()), Map.entry("mollogones", new LimbsFx()),
+            Map.entry("whirl_kick", new WhirlKickFx()), Map.entry("ember_fists", new EmberFx()), Map.entry("eight_nodes", new NodesFx()), Map.entry("node_fist", new NodeFistFx()), Map.entry("sixty_four", new SeriesFx()),
+            Map.entry("aura_whirl", new WhirlFx()), Map.entry("aura_scalpel", new ScalpelFx()), Map.entry("perfect_pulse", new PulseFx()));
 
     /** Null si todavía no tiene el suyo. */
     public static HatsuFx of(String technique) { return ALL.get(technique); }

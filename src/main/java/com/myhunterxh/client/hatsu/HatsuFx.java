@@ -40,6 +40,9 @@ public abstract class HatsuFx {
     /** Si lo que lanza puede atravesar a alguien y seguir: cada uno al que da está en {@link Cast#bites}, y cuándo se deshace, en {@link Cast#gone}. */
     public boolean pierces() { return false; }
 
+    /** De los que apartan lo que les tiran: cada aviso que llega después es un sitio donde ha apartado algo, y se juntan todos en {@link Cast#bites}. */
+    public boolean parries() { return false; }
+
     /** De los que lanzan varios que cuentan como un solo golpe: a cuántos bloques del primero puede dar el segundo sin que se dibuje otra vez. */
     public double merges() { return 0; }
 

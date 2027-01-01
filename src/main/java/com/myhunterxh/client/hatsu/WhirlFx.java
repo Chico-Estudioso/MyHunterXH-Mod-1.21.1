@@ -26,6 +26,7 @@ public final class WhirlFx extends HatsuFx {
     @Override public boolean follows() { return true; }
     @Override public boolean busy(Cast c) { return c.t < c.lasts + 1.6; }
     @Override public double hands() { return 3.3; }
+    @Override public boolean parries() { return true; }
     @Override public List<Cue> cues() { return CUES; }
     @Override public double shock(Cast c) {
         double end = c.t - c.lasts - STOP;
@@ -56,6 +57,7 @@ public final class WhirlFx extends HatsuFx {
             top(s, c, foot, far, high, out);
             if (end < 0) wind(s, c, foot, far, high);
         }
+        for (int k = 0; k < c.bites.length; k++) parry(s, c, foot, c.bites[k], k);
         if (end > STOP) { // lo que empujaba sale todo de golpe
             wave(s, c, foot, far * 1.35, out);
             wave(s, c, foot, far * 0.8, out - 0.08);
@@ -134,6 +136,26 @@ public final class WhirlFx extends HatsuFx {
             double old = (c.t * 2.2 + k / 10.0) % 1, a = k * 0.628 + turn * 0.35, r = 0.5 + 1.5 * old;
             puff(s, new double[] {foot[0] + Math.sin(a) * r, foot[1] + 0.18 + 0.15 * old, foot[2] + Math.cos(a) * r}, 0.22 + 0.10 * old, 0xC9D6DC, k, (int) (old * FxPainter.PUFF_LIFE));
         }
+    }
+
+    /** Algo que venía y se va por otro lado: el aspa que lo coge, el golpe, y las rayas hacia donde lo manda, que es hacia fuera y girando con él (Whirl.turnAway). */
+    private static void parry(Stage s, Cast c, double[] foot, double[] b, int key) {
+        double ago = c.t - b[3], left = 1 - span(ago, 0.18, 0.55);
+        if (ago < 0 || left <= 0) return;
+        double[] at = {b[0], b[1], b[2]}, out = norm(sub(at, add(foot, new double[] {0, 0.9, 0}, 1))), side = cross(out, new double[] {0, 1, 0}), away = norm(add(out, side, 0.6));
+        if (c.mine && length(sub(at, s.eye())) < 1.3) at = add(at, out, 1.3);
+        flash(s, c, at, 0.95, 0.3, 90 + key, ago);
+        double go = 1 - Math.pow(1 - clamp(ago / 0.4), 2);
+        double[][] face = sides(away);
+        NodeFistFx.round(s, c, add(at, away, 0.25 + 0.5 * go), face, 0.25 + 0.75 * go, 0.030, left);
+        for (int k = 0; k < 5; k++) { // las rayas
+            double a = k * 1.2566 + key, r = 0.10 + 0.22 * AuraPainter.rnd(c.seed + key * 7 + k, 3);
+            double[] from = add(add(add(at, face[0], Math.cos(a) * r), face[1], Math.sin(a) * r), away, 2.2 * go * go);
+            streak(s, add(from, away, 1.5 * go + 0.1), from, 0.045, k % 2 == 0 ? 0xFFFFFF : c.vivid(), 0.9 * left);
+        }
+        // El aspa: grande, de canto, y sigue girando con el golpe.
+        double[] tip = norm(add(side, out, 0.25)), p = add(add(at, out, -0.20), tip, -0.7 + 1.5 * go);
+        if (!c.mine) s.bone(MODEL, "aspa", mul(rim(p, norm(sub(out, scaled(tip, dot(out, tip)))), tip), scale(PX * 1.9 * left, PX * 1.5 * left, PX * 1.9)), AuraPainter.mix(0xFFFFFF, c.vivid(), 0.25F), 0xFFFFFF, 1);
     }
 
     /** El mareo: una peonza pequeña encima de la cabeza, que cada vez da más tumbos, y al final se cae. */

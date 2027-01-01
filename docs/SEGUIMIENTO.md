@@ -12,9 +12,8 @@
 | **Siguiente** | Por orden del autor (2027-01-01): **[el bloque grande](DISENO-BLOQUE-GRANDE.md)**, con la ficha única, los rivales que piensan, los 24 Hatsus y [el nuevo renacer](DISENO-RENACER.md) ya hechos: ahora, [los instructores](GUION-INSTRUCTORES.md), con su historia, sus encargos y sus misiones, y los nuevos · en Blockbench, por orden del autor (2026-12-31), [los siete jefes](blockbench/JEFES.md): Uvogin, Meruem, Neferpitou, Pouf, Razor, Hisoka e Illumi ya tienen cuerpo (#354); falta engancharlos a sus combates, cuando el autor lo diga. En [los encargos](blockbench/ENCARGOS.md) esperan las seis formas de raza y los seis Hatsus de la aldea. [Las seis alfas](blockbench/ALFAS.md) ya tienen cuerpo (#357) y pelean con él en su caza (#362) |
 | **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · [los tres últimos renaceres](GUION-LOS-TRES-ULTIMOS.md), con [las tres familias](PROPUESTA-FAMILIAS.md) dentro: es la siguiente fase del mod · las fases 8 a 11, después de tu origen. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · conectar la transformación al vínculo cuando se retome |
 | **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** Lo primero, los nombres y la historia de los cinco enemigos nuevos (DF4) · **[los personajes que esperan nombre o skin](PERSONAJES-PENDIENTES.md)**, que va rellenando él · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar la colección y el vínculo** (TB1–TB3) · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296, T300–T494, T500–T558 y T570–T600 |
-- 🔀 **Lote 8 de Hatsus (golpes y cuerpo), dibujado y esperando el visto bueno del autor**, en la rama `claude/blockbench-hatsus-8`, sin PR (2027-01-01).
-  Están los ocho, en [lámina](blockbench/RECETA-HATSUS.md#lote-8): [los cuatro primeros](img/hatsu-lote8-1.jpg) y [los otros cuatro](img/hatsu-lote8-2.jpg), que son ensayos y no fotos del juego. Cuatro gestos nuevos: barrido, patada, torbellino y ráfaga de palmas.
-  **En el juego siguen saliendo con partículas** (`.undrawn()`): se enganchan con el visto bueno. Nadie los ha visto en el juego ni ha oído sus sonidos.
+- 🔀 **Lote 8 de Hatsus (golpes y cuerpo), aprobado por el autor y en el juego**, en la rama `claude/blockbench-hatsus-8` (2027-01-01). Su PR se abre cuando entre uno de los dos que hay abiertos.
+  Son ocho: [los cuatro primeros](img/hatsu-lote8-1.jpg) y [los otros cuatro](img/hatsu-lote8-2.jpg), que son ensayos y no fotos del juego. Nadie los ha visto en el juego ni ha oído sus sonidos: [qué mirar](CAPTURAS-PENDIENTES.md#los-del-lote-8).
 
 ## Cómo se lee
 
@@ -1257,6 +1256,15 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ---
 
 ## Diario
+
+### 2027-01-01 — Golpes y cuerpo: el lote 8, en el juego
+
+- **Hecho:** el [lote 8](blockbench/RECETA-HATSUS.md#lote-8) entero, ocho dibujos, aprobados por el autor y enganchados: la Patada de remolino, los Puños de brasa, los Ocho nodos, el Puño de nodos, los Sesenta y cuatro golpes, el Remolino, el Bisturí de aura y el Pulso perfecto.
+- **El aviso que faltaba en el Remolino** (orden del autor): el servidor dice dónde ha apartado cada cosa que le tiran, y se ve el rebote. Solo es un aviso: desvía igual que antes.
+- **Cuatro gestos nuevos:** barrido, patada, torbellino y ráfaga de palmas.
+- **Siguen sin aviso** la Burbuja (dónde le da cada golpe) y el Cañón del núcleo (cuánto dura el vapor).
+- **Para reutilizar:** `renews()`, `parries()`, `sleeves()` y `sounds()`, en [la tabla de la receta](blockbench/RECETA-HATSUS.md#lo-que-dice-cada-uno).
+- **Sin probar en juego** 🔀: las fotos de los ocho están escritas y nadie las ha visto todavía.
 
 ### 2027-01-01 — Los seis Hatsus de la aldea, dibujados y en el juego (#370)
 

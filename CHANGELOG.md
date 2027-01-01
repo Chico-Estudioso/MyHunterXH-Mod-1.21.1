@@ -11,16 +11,17 @@ implementación definido en el mega-prompt del Sistema de Nen.
 | **0.7.0** | 1.21.1 | El mod pasa a la 1.21.1. Desde el apartado 0.88.0 |
 | **0.7.1** | 1.21.1 | El In y el Gyo. Desde el apartado 0.90.0 |
 
-## [Blockbench] — 2027-01-01 — Golpes y cuerpo, dibujados (falta engancharlos)
+## [Blockbench] — 2027-01-01 — Golpes y cuerpo, en el juego
 
 - **La Patada de remolino:** salto, media luna a ras de suelo y surco en la tierra. La segunda, de pie y de frente.
 - **Los Puños de brasa:** carbón en los puños, que cada golpe enciende un grado. Al quinto arden hasta el codo.
 - **Los Ocho nodos:** ocho ruedas de luz de la tripa a la frente, cada una con más que la anterior. Con la octava, una columna.
 - **El Puño de nodos:** la palma se posa sin empujar, y la mano le sale por la espalda.
 - **Los Sesenta y cuatro golpes:** el suelo se parte en ocho, cada ráfaga dobla las palmas y al final el círculo se cierra como una flor.
-- **El Remolino:** una peonza de aire más alta que nadie, que se para en seco. Después, otra pequeña encima de la cabeza, mareada.
+- **El Remolino:** una peonza de aire más alta que nadie, que se para en seco. Después, otra pequeña encima de la cabeza, mareada. **Lo que te tiran se ve rebotar:** dónde lo coge el aire y hacia dónde lo manda.
 - **El Bisturí de aura:** tres toques que dejan un triángulo cosido, tres hojas a la vez y las venas encendidas por dentro. Sin sangre.
 - **El Pulso perfecto:** un tambor a los pies y dos mazas que caen en el latido. Un Hatsu a tiempo lo hace saltar.
+- Cuatro gestos nuevos del cuerpo entero: barrido, patada, torbellino y ráfaga de palmas. Ningún Hatsu cambia lo que hace.
 
 ## [Blockbench] — 2027-01-01 — Los Hatsus de la aldea
 

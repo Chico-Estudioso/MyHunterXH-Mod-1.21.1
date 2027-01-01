@@ -170,6 +170,23 @@ Rama `claude/blockbench-hatsus-7`. Van al final de **`cliente (mente)`** (y `men
 | `hatsu-desgarro-*` | Cada zarpazo, cuatro cortes negros con el filo rojo. En `-zanjas`, las del suelo pegadas a los bloques, no flotando | ⬜ |
 | `hatsu-dentellada-*` | La mandíbula se cierra con el otro dentro, no delante. En `-tira`, el hilo llega hasta quien muerde | ⬜ |
 
+## Los del lote 8
+
+Rama `claude/blockbench-hatsus-8`. Van al final de **`cliente (cuerpo)`**, y el Pulso perfecto en **`cliente (mente)`**, de lado y por tus ojos (`-ojos-`). Cómo tienen que verse: [la primera lámina](img/hatsu-lote8-1.jpg) y [la segunda](img/hatsu-lote8-2.jpg).
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-whirl-kick-*` | El cuerpo gira en el aire. En `-barre`, la media luna va a ras de suelo; en `-segunda`, de pie y de frente | ⬜ |
+| `hatsu-ember-fists-*` | De `-carbon` a `-arden` cada vez más encendidos, y pegados a los puños. Por los ojos, encima del brazo de Minecraft y moviéndose con él | ⬜ |
+| `hatsu-aura-whirl-*` | La peonza sube más que quien la lanza. En `-mareo`, la pequeña flota encima de la cabeza sin tocarla | ⬜ |
+| `hatsu-aura-whirl-devuelve` | **La flecha rebota:** un fogonazo y las rayas salen de donde estaba la flecha, hacia donde se va | ⬜ |
+| `hatsu-aura-scalpel-*` | Cada toque deja su línea cosida al cuerpo del otro. En `-venas`, encendidas por dentro. Sin sangre | ⬜ |
+| `hatsu-node-fist-*` | En `-espalda`, la mano de luz sale por detrás del otro | ⬜ |
+| `hatsu-sixty-four-*` | Los dos dentro del círculo. En `-flor`, los ocho gajos cerrados. Que llegue a `-flor` quiere decir que los seis compases han entrado | ⬜ |
+| `hatsu-eight-nodes-*` | De `-uno` a `-siete`, cada vez más. En `-columna`, hasta el cielo. Los ocho, en fila por el cuerpo | ⬜ |
+| `hatsu-perfect-pulse-*` | El tambor, a los pies. En `-late`, las mazas caen a la vez que late el aro de la mira | ⬜ |
+| `fuera-*` y `ojos-*` de `sweep`, `kick`, `whirl` y `flurry`, en **`cliente (pantallas)`** | Ningún brazo ni pierna se separa del cuerpo | ⬜ |
+
 ## El aura
 
 Rama `claude/blockbench-aura`. Cómo tiene que verse: [`DISENO-AURA.md`](archivados/DISENO-AURA.md).

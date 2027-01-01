@@ -53,6 +53,8 @@ public final class Ensayo {
         /** Lo que avisa el servidor después: cuándo, y con qué {@code mode}. Con {@code otra}, el primero ya va aquí y cada uno empieza el dibujo de cero. */
         double[][] avisos = {};
         boolean otra;
+        /** Lo que le tiran y aparta: cuándo, y dónde (x, y, z). Se ve venir una piedra, y adónde se va. */
+        double[][] rebotes = {};
         /** Con {@code segundo}: lo que lo echa hacia atrás y lo que lo levanta el segundo golpe, y cuándo da. */
         double[] remate;
         /** Otros que están cerca, en [x, z]. */
@@ -128,6 +130,7 @@ public final class Ensayo {
         if (papel.otra && last >= 0) c.since = c.t = t - papel.avisos[last][0];
         if (last >= 0) c.mode = (int) papel.avisos[last][1];
         c.clock = t;
+        c.bites = Arrays.stream(papel.rebotes).filter(b -> t >= b[0]).map(b -> new double[] {b[1], b[2], b[3], b[0]}).toArray(double[][]::new);
         c.lasts = papel.dura;
         c.reach = papel.alcance;
         c.rgb = rgb;
@@ -200,6 +203,12 @@ public final class Ensayo {
         HatsuFx.Look look = mine || t >= papel.desaparece ? null : fx.aura(c);
         if (look != null) s.aura(look.feet()[0], look.feet()[1], look.feet()[2], 0, look.shape(), rgb, c.seed, c.beat, look.bulk(), look.focus());
         fx.draw(s, c);
+        for (double[] b : papel.rebotes) { // llega de fuera, y se va por donde la manda
+            double ago = t - b[0];
+            if (ago < -0.45 || ago > 0.6) continue;
+            double[] at = {b[1], b[2], b[3]}, out = norm(sub(at, add(c.feet, new double[] {0, 0.9, 0}, 1))), away = norm(add(out, cross(out, new double[] {0, 1, 0}), 0.6));
+            s.bit(add(at, ago < 0 ? out : away, 14 * Math.abs(ago)), new double[] {t * 11, t * 7, 0}, 0.3, Stage.Bit.STONE);
+        }
         if (mine && fx.sleeves(c)) { // el brazo de Minecraft, que pega cuando le toca
             double hit = c.again < 0 || c.again > 0.3 ? 0 : Math.sin(Math.PI * Math.pow(c.again / 0.3, 0.6));
             s.held(true);

@@ -205,7 +205,7 @@ Cuando el autor diga que sí a uno:
 9. **Probarlo sin nadie delante**, con `python dibujar.py prueba <id> nadie` (`c.struck` es null), donde no se rompen bloques (`c.crater` es 0) y sin suelo debajo (`c.spot` es null).
 10. Su gesto en `CastFocus` si es nuevo, sus fotos en `ClientCheck` (una línea en `looks(…)`: a cuánto está el otro, la cámara y los momentos) y lo que haya que mirar en [`CAPTURAS-PENDIENTES.md`](../CAPTURAS-PENDIENTES.md). Las fotos de la nube se bajan con `python nube.py <rama> <trabajo> <foto>`.
 
-**Para ensayar uno que avisa varias veces**, `"avisos": [[segundo, modo], …]` en su ensayo. Con `"otra": true`, cada aviso empieza otra vez desde cero, como en los que llevan `renews()`. `"modo": 0` es que el primero no le pega a nadie. Y `"corte"` quita del vídeo un rato en el que no pasa nada.
+**Para ensayar uno que avisa varias veces**, `"avisos": [[segundo, modo], …]` en su ensayo. Con `"otra": true`, cada aviso empieza otra vez desde cero, como en los que llevan `renews()`. `"modo": 0` es que el primero no le pega a nadie. `"rebotes": [[segundo, x, y, z], …]` le tira una piedra a quien lanza, para los que llevan `parries()`. Y `"corte"` quita del vídeo un rato en el que no pasa nada.
 
 ### Lo que avisa el servidor
 
@@ -219,6 +219,7 @@ Cuando el autor diga que sí a uno:
 | `NenProjectile.drawnWith(id, carga, ticks)` | Sale con otro que ya ha avisado (el segundo orbe): solo dice dónde da |
 | `NenProjectile.drawnAmong(id)` | Uno de muchos (las balas, las estrellas): no dice nada. Quien mira sigue cada bala él solo, y el suelo se abre en el momento |
 | `.again()` | El segundo toque |
+| `.at(sitio).again()` | En los que apartan lo que les tiran, dónde ha sido. Van de sobra los que hagan falta: no empiezan nada (el Remolino) |
 | `.pulse()` | **Uno por golpe en los que se mantienen.** Si pasa segundo y medio sin ninguno, el dibujo se acaba solo |
 | `.touch()` | En los que se mantienen, a quién le está dando ahora, sin que sea un golpe. Uno cada cuatro ticks, y el rayo se para en él (Rayo vital) |
 | `.mode(n)` | Cuál de sus maneras: barrena o látigo, o cuál de los cuatro brazos. Llega en `c.mode` |
@@ -247,6 +248,7 @@ Cuando el autor diga que sí a uno:
 | `late()` | Cuánto espera a apagarse desde que el servidor lo da por acabado. A quien va a rastras se le ve llegar tres tics después (Brazo de cable) | 0 |
 | `swarm()` | Cuántos lanza y se siguen de uno en uno. Llegan en `c.swarm` y `c.down` | 0: ninguno |
 | `pierces()` | Atraviesa a la gente: el dibujo sigue al de verdad, y cada mordisco llega en `c.bites` | No |
+| `parries()` | Aparta lo que le tiran: cada aviso que viene después es un sitio donde ha apartado algo, y se juntan todos en `c.bites` (el Remolino) | No: es otro golpe |
 | `merges()` | A cuántos bloques un segundo golpe es el mismo que el primero | 0: son dos |
 | `hides(c)` | Que quien lo lanza no se dibuja: ni el cuerpo ni las manos. El nombre sí (la Niebla roja) | No |
 | `swings()` | Cuándo sale cada golpe de una tanda. Luego `c.swing(k, ladeo)` da el sitio y hacia dónde miraba **en ese momento**: lo que ya ha salido no gira con quien lanza (el Desgarro) | Ninguno |
@@ -324,7 +326,7 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 
 ## Los que hay, por parecido
 
-Cien: los 68 primeros están en el juego, y del lote 7 al 11 faltan por dibujar.
+Cien: los de los ocho primeros lotes están en el juego, y del 9 al 11 faltan por dibujar.
 
 En cada lote van seguidos los que comparten plantilla: el primero cuesta y los demás salen rápido. La frase es el punto de partida, no algo cerrado.
 Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py tabla`.
@@ -434,24 +436,24 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
 | Bandada (`bandada`) · **en el juego** | `conjuro` | Avanzado | Una nube de cuervos con las alas abiertas que te sale de la espalda | Dan vueltas a distintas alturas, sin tapar la mira, y se van de uno en uno |
-| Niebla roja (`niebla_roja`) | `cuerpo` | Avanzado | Jirones rojos donde estabas tú | El cuerpo se deshace en tiras y se vuelve a juntar. Mientras dura, no se ve |
-| Cañón del núcleo (`canon_nucleo`) | `rayo` | Avanzado | El pecho abierto de par en par y un rayo recto y grueso que sale de él | Se abre, se enciende el núcleo, dispara y se queda echando vapor |
-| Burbuja (`burbuja`) | `zona` | Avanzado | Una cúpula de agua quieta, con brillo | Sube del suelo, tiembla donde le dan y se cae toda a la vez. Se tiene que ver desde dentro |
-| Desgarro (`desgarro`) | `golpe` | Avanzado | Tres surcos en diagonal, más altos que una persona | Derecha, izquierda, derecha; el tercero abre el suelo |
-| Dentellada (`dentellada`) | `golpe` | Avanzado | Una mandíbula suelta, sin cabeza | Se abre, se cierra de golpe y vuelve contigo por un hilo rojo |
+| Niebla roja (`niebla_roja`) · **en el juego** | `cuerpo` | Avanzado | Jirones rojos donde estabas tú | El cuerpo se deshace en tiras y se vuelve a juntar. Mientras dura, no se ve |
+| Cañón del núcleo (`canon_nucleo`) · **en el juego** | `rayo` | Avanzado | El pecho abierto de par en par y un rayo recto y grueso que sale de él | Se abre, se enciende el núcleo, dispara y se queda echando vapor |
+| Burbuja (`burbuja`) · **en el juego** | `zona` | Avanzado | Una cúpula de agua quieta, con brillo | Sube del suelo, tiembla donde le dan y se cae toda a la vez. Se tiene que ver desde dentro |
+| Desgarro (`desgarro`) · **en el juego** | `golpe` | Avanzado | Tres surcos en diagonal, más altos que una persona | Derecha, izquierda, derecha; el tercero abre el suelo |
+| Dentellada (`dentellada`) · **en el juego** | `golpe` | Avanzado | Una mandíbula suelta, sin cabeza | Se abre, se cierra de golpe y vuelve contigo por un hilo rojo |
 
 ### Lote 8
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Patada de remolino (`whirl_kick`) · dibujado | `golpe` | Principiante | Una media luna a ras de suelo y otra de pie | Salto con giro y barrido a todos; si alguno cae, la segunda sale recta hacia donde miras |
-| Puños de brasa (`ember_fists`) · dibujado | `cuerpo` | Maestro | Los dos puños convertidos en brasas que gotean | Cada golpe seguido los enciende un grado más; al quinto, los antebrazos arden enteros y el suelo humea debajo. Si no pega, se apagan |
-| Ocho nodos (`eight_nodes`) · dibujado | `cuerpo` | Maestro | Ocho puntos de luz en fila por el cuerpo, de la tripa a la frente | Se abren de uno en uno, de abajo arriba, y cada uno suelta un chorro. Con el octavo revienta todo y te quedas dentro de una columna |
-| Puño de nodos (`node_fist`) · dibujado | `golpe` | Avanzado | Una mano abierta con un punto de luz en la palma | Entra sin empujar, el punto se apaga y una onda le sale al otro por la espalda |
-| Sesenta y cuatro golpes (`sixty_four`) · dibujado | `golpe` | Maestro | Un círculo partido en ocho en el suelo, con los dos dentro | Seis ráfagas, cada una con el doble de palmas que la anterior y más seguidas. Silencio, y la última le apaga el cuerpo entero |
-| Remolino (`aura_whirl`) · dibujado | `onda` | Maestro | Una peonza de aire más alta que tú | Giras sobre un pie, los anillos suben y lo que te tiran sale despedido por donde vino. Acaba en seco y te tambaleas |
-| Bisturí de aura (`aura_scalpel`) · dibujado | `golpe` | Avanzado | Una hoja de luz más fina que un dedo | Tres toques que se quedan dibujados sobre el cuerpo; con el tercero se juntan, y por dentro se le encienden las venas |
-| Pulso perfecto (`perfect_pulse`) · dibujado | `cuerpo` | Avanzado | Un tambor de luz en el suelo, debajo de ti | Late cada 2 s. Si un Hatsu sale en el latido, el tambor salta y el anillo se ve desde lejos. El aro de la mira ya está hecho |
+| Patada de remolino (`whirl_kick`) · **en el juego** | `golpe` | Principiante | Una media luna a ras de suelo y otra de pie | Salto con giro y barrido a todos; si alguno cae, la segunda sale recta hacia donde miras |
+| Puños de brasa (`ember_fists`) · **en el juego** | `cuerpo` | Maestro | Los dos puños convertidos en brasas que gotean | Cada golpe seguido los enciende un grado más; al quinto, los antebrazos arden enteros y el suelo humea debajo. Si no pega, se apagan |
+| Ocho nodos (`eight_nodes`) · **en el juego** | `cuerpo` | Maestro | Ocho puntos de luz en fila por el cuerpo, de la tripa a la frente | Se abren de uno en uno, de abajo arriba, y cada uno suelta un chorro. Con el octavo revienta todo y te quedas dentro de una columna |
+| Puño de nodos (`node_fist`) · **en el juego** | `golpe` | Avanzado | Una mano abierta con un punto de luz en la palma | Entra sin empujar, el punto se apaga y una onda le sale al otro por la espalda |
+| Sesenta y cuatro golpes (`sixty_four`) · **en el juego** | `golpe` | Maestro | Un círculo partido en ocho en el suelo, con los dos dentro | Seis ráfagas, cada una con el doble de palmas que la anterior y más seguidas. Silencio, y la última le apaga el cuerpo entero |
+| Remolino (`aura_whirl`) · **en el juego** | `onda` | Maestro | Una peonza de aire más alta que tú | Giras sobre un pie, los anillos suben y lo que te tiran sale despedido por donde vino. Acaba en seco y te tambaleas |
+| Bisturí de aura (`aura_scalpel`) · **en el juego** | `golpe` | Avanzado | Una hoja de luz más fina que un dedo | Tres toques que se quedan dibujados sobre el cuerpo; con el tercero se juntan, y por dentro se le encienden las venas |
+| Pulso perfecto (`perfect_pulse`) · **en el juego** | `cuerpo` | Avanzado | Un tambor de luz en el suelo, debajo de ti | Late cada 2 s. Si un Hatsu sale en el latido, el tambor salta y el anillo se ve desde lejos. El aro de la mira ya está hecho |
 
 ### Lote 9
 
