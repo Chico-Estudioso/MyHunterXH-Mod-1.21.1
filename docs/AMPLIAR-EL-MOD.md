@@ -319,6 +319,15 @@ cambiárselo, [una línea de datos](DISENO-RIVALES.md#dárselo-a-un-enemigo-nuev
 
 Salió de [`PROPUESTA-DIFICULTAD.md`](PROPUESTA-DIFICULTAD.md).
 
+**Un instructor o un rival del Coliseo** no va por esa curva. Lo que sabe es una línea en `foe/Schools` y otra en `foe/Habits`; su vida y su golpe salen del rango y del nivel de quien juega (`NenMentor`, secciones `rivals` y `arena`). `GuardTests.everyTeacherHasAWay` falla si le falta. Antes de tocar un número:
+
+```
+python3 -B art_templates/balance/maestria.py                   todo, en menos de un segundo
+python3 -B art_templates/balance/maestria.py coliseo           lo que dura y cuesta cada piso, pegando sin más y mirando
+python3 -B art_templates/balance/maestria.py instructores      los treinta, en un duelo y enfadados
+python3 -B art_templates/balance/maestria.py golpes duelos     entre personas: golpes para tumbar a alguien y quién gana
+```
+
 ---
 
 ## 7. El encargo de un instructor

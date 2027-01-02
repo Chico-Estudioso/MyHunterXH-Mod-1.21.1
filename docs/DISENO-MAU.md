@@ -2,7 +2,7 @@
 
 Una Mau es el instinto de tu tipo de Nen: rápida, barata y distinta de un Hatsu. Hasta ahora eran 26, todas con partículas y sonidos de Minecraft, y nadie las había vuelto a tocar desde julio. El autor ha decidido rehacerlas todas (2027-01-01).
 
-**Este documento es lo decidido. Todavía no hay código**: va después del [Coliseo](PROPUESTA-MAESTRIA.md). Lo que hace hoy el juego está [al final](#lo-que-hay-hoy).
+**Este documento es lo decidido. Todavía no hay código**: va después del [Coliseo](DISENO-MAESTRIA.md), que ya está. Lo que hace hoy el juego está [al final](#lo-que-hay-hoy).
 
 ![Cómo se llevan: la barra de Nen con la novena ranura](img/mau-barra.png)
 
