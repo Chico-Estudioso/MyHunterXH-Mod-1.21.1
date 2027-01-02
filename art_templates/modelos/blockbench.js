@@ -148,6 +148,7 @@
         Animation.all.forEach(a => Object.values(a.animators).forEach(b => { for (const k in b.muted || {}) b.muted[k] = false; }));
         if (!name) { Modes.options.edit.select(); return; }
         if (!Modes.animate) Modes.options.animate.select();
+        if (!Animation.all.some(a => a.name === name)) name = Animation.all[0].name; // el que no tiene reposo (un pájaro siempre vuela), con la primera que tenga
         Animation.all.find(a => a.name === name).select();
         Animation.all.forEach(a => { a.playing = a.name === name || a.name === over; });
         if (over) for (const [id, b] of Object.entries(Animation.all.find(a => a.name === name).animators)) {
@@ -173,6 +174,15 @@
         T.pose(...(pose || []));
         turns.forEach((turn, i) => T.shot(`${dir}a${i}.png`, turn, 6, at, size, 480, 600));
         if (face) [0, 40, 90, 160].forEach((turn, i) => T.shot(`${dir}b${i}.png`, turn, 4, face[0], face[1], 480, 480));
+        return dir;
+    };
+
+    // Ocho momentos de un bicho pequeño, para mirar varios juntos con «mirar.py vistas <id> <id>»: Taller.eight('paper_frog', [0, 6, 2], 2.2, [['idle', 0, 40, 20], …])
+    // Cada uno: animación, segundo, giro e inclinación. Si sobran huecos, se repite el último
+    T.eight = (id, at, size, list, w = 400, h = 360) => {
+        T.open(id);
+        const dir = empty(OUT + id + '_vistas/');
+        ['a0', 'a1', 'a2', 'a3', 'b0', 'b1', 'b2', 'b3'].forEach((f, i) => { const [name, t, turn, tilt] = list[Math.min(i, list.length - 1)]; T.pose(name, t); T.shot(`${dir}${f}.png`, turn, tilt, at, size, w, h); });
         return dir;
     };
 

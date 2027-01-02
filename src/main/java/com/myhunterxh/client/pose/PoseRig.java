@@ -44,6 +44,7 @@ public final class PoseRig {
         }
         group(parts, 0, 4, pose, PoseBone.WAIST, weight, WAIST_PIVOT);
         group(parts, 0, 6, pose, PoseBone.ROOT, weight * legs, FEET_PIVOT);
+        group(parts, 0, 6, pose, PoseBone.SPIN, weight, FEET_PIVOT);
     }
 
     /** Gira y desplaza juntas las piezas {@code from..to} alrededor de {@code pivot}. */
@@ -58,7 +59,7 @@ public final class PoseRig {
             p[0] = m[0] * dx + m[1] * dy + m[2] * dz + pivot[0] + v[3] * w;
             p[1] = m[3] * dx + m[4] * dy + m[5] * dz + pivot[1] - v[4] * w;
             p[2] = m[6] * dx + m[7] * dy + m[8] * dz + pivot[2] + v[5] * w;
-            if (i == 0) continue; // la cabeza se mueve con el cuerpo pero sigue mirando adonde mira el jugador
+            if (i == 0 && bone != PoseBone.SPIN) continue; // la cabeza se mueve con el cuerpo pero sigue mirando adonde mira el jugador
             float[] r = multiply(m, matrix(p[3], p[4], p[5]));
             float sy = Math.max(-1.0F, Math.min(1.0F, -r[6]));
             p[4] = (float) Math.asin(sy);

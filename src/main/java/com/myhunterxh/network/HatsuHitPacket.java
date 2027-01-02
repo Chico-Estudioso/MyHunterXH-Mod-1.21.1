@@ -37,6 +37,8 @@ public record HatsuHitPacket(int entityId, String technique, int color, When whe
     public static final int HIMSELF = -1;
     /** Le está dando, pero todavía no es uno de sus golpes: solo cuenta a quién. */
     public static final int TOUCH = -1;
+    /** Se ha acabado el último que tenga puesto, sea de la manera que sea. */
+    public static final int ANY = -1;
 
     public static final Type<HatsuHitPacket> TYPE = new Type<>(MyHunterXH.id("hatsu_hit"));
 

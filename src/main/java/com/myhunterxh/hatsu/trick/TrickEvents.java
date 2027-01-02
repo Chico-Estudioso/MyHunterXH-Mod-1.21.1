@@ -34,6 +34,7 @@ public final class TrickEvents {
         Ongoing.tickAll(p);
         if (state.lifeWait() > 0) state.setLifeWait(state.lifeWait() - 1);
         Ink.calm(p);
+        Hearts.show(p);
         if (p.tickCount % 20 != 0 || !p.isAlive()) return;
         // Lo que se quedara a medias (se cortó la partida, se fue el papel con su trozo de mundo) vuelve aquí.
         Paper.check(p);
@@ -93,7 +94,10 @@ public final class TrickEvents {
 
     @SubscribeEvent
     public static void onSeen(final PlayerEvent.StartTracking event) {
-        if (event.getTarget() instanceof ServerPlayer seen && event.getEntity() instanceof ServerPlayer by) Vessel.seen(seen, by);
+        if (event.getTarget() instanceof ServerPlayer seen && event.getEntity() instanceof ServerPlayer by) {
+            Vessel.seen(seen, by);
+            Hearts.seen(seen, by);
+        }
     }
 
     // ── Irse ──────────────────────────────────────────────────────────────────

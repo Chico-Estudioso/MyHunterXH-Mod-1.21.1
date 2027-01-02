@@ -95,6 +95,13 @@ public final class Mano {
         }
     }
 
+    /** De dónde a dónde llega, en unidades del modelo. */
+    private double[][] bounds() {
+        double[][] b = {{1e9, 1e9, 1e9}, {-1e9, -1e9, -1e9}};
+        for (Element e : elements) for (Face f : e.faces) for (double[] p : f.at) { double[] q = at(e.turn, p); for (int k = 0; k < 3; k++) { b[0][k] = Math.min(b[0][k], q[k]); b[1][k] = Math.max(b[1][k], q[k]); } }
+        return b;
+    }
+
     private static double[] view(Escena s) { return axes(s.right(), s.up(), s.ahead(), s.eye()); }
 
     /** Uso: repositorio, carpeta de los modelos, la de sus texturas, salida, ancho, alto, y después tandas de tres: id vista tiempo. Vistas: ojos, noche, otro, marco, y un número (los grados a los que se ve suelto). */
@@ -143,7 +150,9 @@ public final class Mano {
                     default -> {
                         double turn = Math.toRadians(Double.parseDouble(how)), tilt = Math.toRadians(18), far = 2.85;
                         s.camera(new double[] {far * Math.sin(turn) * Math.cos(tilt), far * Math.sin(tilt), far * Math.cos(turn) * Math.cos(tilt)}, new double[] {0, 0, 0}, 27);
-                        it.draw(s, scale(1), null, t);
+                        double[][] box = it.bounds();
+                        double over = Math.max(1, Math.max(box[1][1] - box[0][1], Math.hypot(box[1][0] - box[0][0], box[1][2] - box[0][2])) / 17); // lo que no cabe en un bloque se ve entero: centrado y más lejos
+                        it.draw(s, over == 1 ? scale(1) : mul(scale(1 / over), move(0.5 - (box[0][0] + box[1][0]) / 32, 0.5 - (box[0][1] + box[1][1]) / 32, 0.5 - (box[0][2] + box[1][2]) / 32)), null, t);
                     }
                 }
                 ImageIO.write(s.done(), "png", new File(out, "%s_%s_%03d.png".formatted(id, how, i)));

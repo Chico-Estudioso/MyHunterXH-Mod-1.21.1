@@ -53,6 +53,8 @@ public final class CastPoses {
     private static final Map<Integer, State> STATES = new HashMap<>();
     /** Quién lleva el Ko preparado, con su aviso (tipo y color). */
     private static final Map<Integer, CastPosePacket> ARMED = new HashMap<>();
+    /** Quién mantiene el gesto de un Hatsu que se lleva puesto, y cuál. */
+    private static final Map<Integer, Held> HELD = new HashMap<>();
     private static Map<String, PoseClip> body = Map.of(), hands = Map.of();
     private static long ticks;
 
@@ -77,6 +79,9 @@ public final class CastPoses {
         /** Suelta un Hatsu con su propio aspecto que venía cargando: pasa de una cosa a otra de golpe, como el dibujo. */
         boolean snaps;
     }
+
+    /** El gesto que mantiene, el que mantenía antes (null, ninguno) y desde qué tick. */
+    private record Held(String id, String before, long since) {}
 
     /**
      * Una foto de la animación.
@@ -157,6 +162,17 @@ public final class CastPoses {
         }
     }
 
+    /** Un gesto rápido que no manda el servidor: el de cada golpe de un Hatsu que da muchos. */
+    public static void swing(Player player, String focus, int color) {
+        if (!NenConfig.COMMON.castAnimations.get()) return;
+        State s = STATES.computeIfAbsent(player.getId(), id -> new State());
+        begin(s, Phase.RELEASE);
+        for (CastFocus f : CastFocus.values()) if (f.id.equals(focus)) s.focus = f;
+        s.type = NenCapabilityProvider.get(player).getNenType();
+        s.color = color;
+        s.start = ticks - 1;
+    }
+
     /** El propio jugador empieza a cargar: se ve al momento, sin esperar al servidor. */
     public static void startLocal(Player player, INenCapability cap, HatsuTechnique tech, Phase phase, int full) {
         if (!NenConfig.COMMON.castAnimations.get()) return;
@@ -201,6 +217,7 @@ public final class CastPoses {
         if (mc.level == null) {
             STATES.clear();
             ARMED.clear();
+            HELD.clear();
             HatsuRenderer.tick(mc);
             return;
         }
@@ -230,6 +247,12 @@ public final class CastPoses {
             if (s.phase == Phase.CHARGE || s.phase == Phase.CHANNEL) gather(mc, entity, s, f);
         }
         HatsuRenderer.tick(mc);
+        for (Player p : mc.level.players()) {
+            String id = HatsuRenderer.poses(p);
+            Held was = HELD.get(p.getId());
+            if (was == null ? id != null : !java.util.Objects.equals(id, was.id)) HELD.put(p.getId(), new Held(id, was == null ? null : was.id, ticks));
+        }
+        HELD.entrySet().removeIf(e -> mc.level.getEntity(e.getKey()) == null || e.getValue().id == null && ticks - e.getValue().since > BLEND_OUT);
     }
 
     /** Zumbido que sube, piedrecitas que se levantan y campanada al llegar al máximo. */
@@ -305,9 +328,23 @@ public final class CastPoses {
         if (posing) return posed;
         State s = STATES.get(player.getId());
         Frame f = s == null ? null : frame(s, partial);
+        if (f == null || f.bodyPose != null && f.weight < 1.0F) f = held(player, f, partial);
         if (f == null) f = koFrame(player, partial);
         if (f == null) f = com.myhunterxh.client.fusion.FusedLooks.pose(player, partial);
         return f != null ? f : RestPoses.frame(player, partial);
+    }
+
+    /** El gesto que mantiene, por debajo del que esté haciendo ({@code f}): entra cuando acaba ese y se aparta si empieza otro. */
+    private static Frame held(Player player, Frame f, float partial) {
+        Held h = HELD.get(player.getId());
+        PoseClip now = h == null || h.id == null ? null : body.get(h.id + ".channel"), before = h == null || h.before == null ? null : body.get(h.before + ".channel");
+        if (now == null && before == null) return f;
+        float age = ticks + partial, k = Mth.clamp((age - h.since) / BLEND_OUT, 0.0F, 1.0F);
+        Pose pose = (now == null ? before : now).sample(age / 20.0F);
+        if (now != null && before != null && k < 1.0F) pose = before.sample(age / 20.0F).blend(pose, k);
+        float weight = now == null ? 1.0F - k : before == null ? k : 1.0F;
+        if (f == null) return weight <= 0.0F ? null : new Frame(Phase.STOP, CastFocus.BODY, NenType.UNKNOWN, 0, pose, null, weight, 0.0F, 0.0F, -1.0F, 0.0F, age);
+        return new Frame(f.phase, f.focus, f.type, f.color, pose.blend(f.bodyPose, f.weight), f.handsPose, 1.0F - (1.0F - f.weight) * (1.0F - weight), f.energy, f.flash, f.sinceFull, f.since, f.age);
     }
 
     /** ¿Lleva el Ko preparado? Lo de los demás solo se sabe si no lo han escondido. */

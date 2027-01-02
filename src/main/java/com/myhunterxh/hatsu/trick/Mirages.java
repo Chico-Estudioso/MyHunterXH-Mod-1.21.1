@@ -48,6 +48,8 @@ public final class Mirages {
     /** Ticks de Zetsu que hacen falta para despertar, y los que se marea quien rompe a uno de los tres. */
     private static final int ZETSU = 20, DIZZY = 60;
     private static final int COLOR = 0xB48CFF;
+    /** Sus tres maneras en el dibujo, y los ticks que tardan los cuatro en salir del espejo: {@code MiragesFx}. */
+    private static final int PIT = 0, SAME = 1, DEATH = 2, BORN = 11;
 
     /** Los que están soñando. Uno a la vez por cabeza: el nuevo sustituye al de antes. */
     private static final Map<UUID, Dream> DREAMS = new HashMap<>();
@@ -67,7 +69,7 @@ public final class Mirages {
         };
         if (why == null) {
             p.displayClientMessage(what.label(), true);
-            Tricks.sound(p, "entity.illusioner.prepare_mirror", 1.0F, 1.2F);
+            HatsuLook.sparks(ID, () -> Tricks.sound(p, "entity.illusioner.prepare_mirror", 1.0F, 1.2F));
         }
         return why;
     }
@@ -87,7 +89,9 @@ public final class Mirages {
         if (fooled.isEmpty()) return "sees_through";
         HatsuLook.blow(p, ID).at(at).reach(radius).lasts(ticks).send();
         HatsuLook.sparks(ID, () -> p.serverLevel().sendParticles(Dust.of(COLOR, 1.4F), at.x, at.y + 0.1, at.z, 50, radius * 0.5, 0.05, radius * 0.5, 0));
-        for (LivingEntity e : fooled) new Pit(p, e, shorter(e, ticks), at, radius).begin();
+        List<Pit> all = new ArrayList<>();
+        for (LivingEntity e : fooled) all.add(new Pit(p, e, shorter(e, ticks), at, radius, all));
+        List.copyOf(all).forEach(Dream::begin);
         return null;
     }
 
@@ -101,7 +105,7 @@ public final class Mirages {
         LivingEntity t = Aim.target(p, RANGE);
         if (t == null) return "target";
         if (Boss.is(t) || !fools(p, t)) return "sees_through";
-        HatsuLook.blow(p, ID).on(t).lasts(ticks).mode(2).send();
+        HatsuLook.blow(p, ID).on(t).lasts(ticks).mode(DEATH).send();
         new Doom(p, t, ticks).begin();
         return null;
     }
@@ -117,7 +121,7 @@ public final class Mirages {
         for (int i = 0; i < 3; i++) {
             SmokeSoldierEntity twin = SmokeSoldierEntity.summon(p, Tricks.beside(p, 90 * (i + 1), 2.5, 0.7F, 2.0F), NenCapabilityProvider.get(p).auraColor(), 1, 0, ticks);
             if (twin == null) continue;
-            twin.look(SmokeSoldierEntity.Shape.DOUBLE, 0);
+            twin.look(SmokeSoldierEntity.Shape.DOUBLE, BORN);
             three.add(twin);
         }
         if (three.isEmpty()) return "no_way";
@@ -130,7 +134,7 @@ public final class Mirages {
         for (LivingEntity e : Aim.near(p, 14)) {
             if (e instanceof Mob mob && !Boss.is(mob) && mob.getTarget() == p && fools(p, mob)) mob.setTarget(three.get(p.getRandom().nextInt(three.size())));
         }
-        HatsuLook.blow(p, ID).out(three).lasts(ticks).mode(1).send();
+        HatsuLook.blow(p, ID).out(three).lasts(ticks).mode(SAME).send();
         TWINS.put(p.getUUID(), three);
         return null;
     }
@@ -140,9 +144,10 @@ public final class Mirages {
         if (old == null) return;
         for (SmokeSoldierEntity twin : old) {
             if (twin.isRemoved()) continue;
-            ((ServerLevel) twin.level()).sendParticles(ParticleTypes.POOF, twin.getX(), twin.getY(0.5), twin.getZ(), 12, 0.3, 0.6, 0.3, 0.02);
+            HatsuLook.sparks(ID, () -> ((ServerLevel) twin.level()).sendParticles(ParticleTypes.POOF, twin.getX(), twin.getY(0.5), twin.getZ(), 12, 0.3, 0.6, 0.3, 0.02));
             twin.discard();
         }
+        HatsuLook.over(p, ID, SAME, null);
     }
 
     // ── Lo que pasa fuera ─────────────────────────────────────────────────────
@@ -213,7 +218,7 @@ public final class Mirages {
                 return false;
             }
             dream(left);
-            if (left % 10 == 0) ((ServerLevel) who.level()).sendParticles(Dust.of(COLOR, 0.8F), who.getX(), who.getEyeY() + 0.5, who.getZ(), 3, 0.25, 0.1, 0.25, 0);
+            if (left % 10 == 0) HatsuLook.sparks(ID, () -> ((ServerLevel) who.level()).sendParticles(Dust.of(COLOR, 0.8F), who.getX(), who.getEyeY() + 0.5, who.getZ(), 3, 0.25, 0.1, 0.25, 0));
             return true;
         }
 
@@ -228,10 +233,15 @@ public final class Mirages {
 
         private final int ticks;
         private final List<BlockPos> painted = new ArrayList<>();
+        private final Vec3 at;
+        /** Los que ven el mismo pozo. Cuando despierta el último, se cierra. */
+        private final List<Pit> all;
 
-        private Pit(ServerPlayer by, LivingEntity who, int ticks, Vec3 at, double radius) {
+        private Pit(ServerPlayer by, LivingEntity who, int ticks, Vec3 at, double radius, List<Pit> all) {
             super(by, who, ticks);
             this.ticks = ticks;
+            this.at = at;
+            this.all = all;
             if (!(who instanceof ServerPlayer)) return;
             int r = (int) radius;
             for (BlockPos pos : BlockPos.betweenClosed(BlockPos.containing(at).offset(-r, -2, -r), BlockPos.containing(at).offset(r, 1, r))) {
@@ -257,6 +267,7 @@ public final class Mirages {
         @Override
         void clear() {
             who.removeEffect(ModEffects.BOUND);
+            if (all.remove(this) && all.isEmpty()) HatsuLook.over(by, ID, PIT, at);
             if (who instanceof ServerPlayer p && !p.hasDisconnected()) for (BlockPos pos : painted) p.connection.send(new ClientboundBlockUpdatePacket(p.level(), pos));
         }
     }
@@ -279,7 +290,10 @@ public final class Mirages {
         }
 
         @Override
-        void clear() { if (who instanceof ServerPlayer p && p.isAlive() && !p.hasDisconnected()) show(p, p.getHealth()); }
+        void clear() {
+            HatsuLook.over(by, ID, DEATH, null);
+            if (who instanceof ServerPlayer p && p.isAlive() && !p.hasDisconnected()) show(p, p.getHealth());
+        }
 
         private static void show(ServerPlayer p, float health) { p.connection.send(new ClientboundSetHealthPacket(health, p.getFoodData().getFoodLevel(), p.getFoodData().getSaturationLevel())); }
     }

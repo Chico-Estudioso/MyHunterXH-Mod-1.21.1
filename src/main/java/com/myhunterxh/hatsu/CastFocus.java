@@ -48,7 +48,23 @@ public enum CastFocus {
     /** Se encoge, y echa el pecho y la cabeza hacia atrás con los brazos abiertos. */
     HOWL("howl", 5),
     /** Shu: la palma recorre el arma, de la empuñadura a la punta. */
-    EDGE("edge", 8);
+    EDGE("edge", 8),
+    /** Un salto con una vuelta entera y la pierna estirada, barriendo. */
+    SWEEP("sweep", 3),
+    /** Una patada al frente, con el cuerpo echado atrás. */
+    KICK("kick", 3),
+    /** Da vueltas sobre un pie, con los brazos abiertos, y se para en seco: después se tambalea. */
+    WHIRL("whirl", 3),
+    /** Una ráfaga de palmas, una mano detrás de otra. */
+    FLURRY("flurry", 1),
+    /** Se lleva la flauta a la boca y toca: tres notas y la clave. Mientras la tenga sigue tocando, quieto o andando. */
+    FLUTE("flute", 7),
+    /** La uña de una mano cruza la muñeca de la otra, de un tirón. */
+    CUT("cut", 2),
+    /** Coge algo que le viene volando y se lo echa por encima del hombro. */
+    CATCH("catch", 22),
+    /** Se dobla, se queda sin fuerzas, y se levanta a tirones, latido a latido. */
+    REVIVE("revive", 18);
 
     /** Cuándo empieza la palma a recorrer el arma, en ticks. Acaba en {@code EDGE.peak}. */
     public static final float EDGE_FROM = 2.4F;

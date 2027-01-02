@@ -11,6 +11,49 @@ implementación definido en el mega-prompt del Sistema de Nen.
 | **0.7.0** | 1.21.1 | El mod pasa a la 1.21.1. Desde el apartado 0.88.0 |
 | **0.7.1** | 1.21.1 | El In y el Gyo. Desde el apartado 0.90.0 |
 
+## [Blockbench] — 2027-01-02 — Criaturas y rituales, en el juego
+
+- **La Tinta viva:** un trazo de pincel que se vuelve tigre, pájaro o tres ratones, y que mancha por donde pisa.
+- **El Papel:** una hoja que se dobla sola: grulla, avión, rana o muñeco. Al llegar se desdobla y se lee lo que llevaba.
+- **La Flauta de las tres bestias:** un tambor, una trompeta y un arpa, vivos, atados a la flauta con una partitura de luz.
+- **Dos en uno:** tu sombra corre por el suelo, se levanta delante de la criatura y se le mete por el pecho. Dentro, los ojos son de tu color y la sombra es de persona.
+- **El Ritual de sangre:** el círculo se dibuja solo y levanta una carpa de hilos. Con cada corte se te ve el esqueleto, y al otro le sale la misma raya. Se seca y se va en escamas.
+- **Los Cinco corazones:** los que has ganado te flotan a la espalda, cada uno con su máscara. Al gastar uno crece detrás de ti, se abre y grita. Si te salva, la raya del pulso da un salto y te crece un árbol de venas.
+- **Los corazones se pueden esconder** en el Vestuario, con una fila nueva que solo le sale a quien sabe ese Hatsu.
+- **Cuatro gestos nuevos:** tocar la flauta, quieto y andando; cortarse; coger al vuelo y revivir.
+- «La de tres cabezas» se llama ahora «La de tres bocas».
+
+## [Blockbench] — 2027-01-01 — Sitios y engaños, en el juego
+
+- **El Campo de niebla:** rueda desde los pies, se amontona y por fuera es un sitio, con árboles y sombras que andan.
+- **El Mar abierto:** el agua empuja un muro, que se queda colgado y rompe de una punta a otra. Olas con almenas, una columna de tres cordones y un final en embudo.
+- **El Señor del elemento:** siete estallidos, cada uno con su silueta y su manera de moverse.
+- **El Hilo de vida:** una aguja enorme cose a los tuyos. Si uno se aleja demasiado, se le abre la puntada y su cabo vuelve de un latigazo. Si uno va a caer, el hilo de todos corre a hacerle un nudo y se rompe por él.
+- **El Topo:** un lomo de tierra que corre, con su zanja, y el suelo que revienta al salir. Si te sacan de un golpe, te escupe.
+- **Los Espejismos:** un pozo que no existe y se ve hondo desde cualquier lado, cuatro figuras que salen del mismo espejo y se hacen añicos si las rompen, y un espejo en el que ya has caído.
+
+## [Blockbench] — 2027-01-01 — Materia, en el juego
+
+- **La Telaraña:** una araña de seda lleva el hilo. Ata a quien miras, te sube a un muro, cose una trampa a ras de suelo o se abre en abanico y corta. Quien cruza la trampa se lleva el hilo enredado: la araña le sube liándolo desde los tobillos.
+- **Las Espinas:** tres espinazos con todas sus costillas, que siguen a donde mires. A quien cogen de paso le brota una corona de púas. De abrigo, si te pegan, una sale disparada a pinchar a quien ha sido, y a la mano se montan hueso a hueso.
+- **El Polvo de hierro:** un brazo de limaduras que agarra y aprieta tres veces. También púas, un escudo de placas que gira, con una que salta a ponerse delante de cada disparo, y un puño de arena.
+- **El Oro de araña:** ocho patas de oro salen de la espalda y golpean a la vez para endurecer lo que has hecho. Con toda la carga, una telaraña detrás. Acaba en lluvia de oro.
+- **La Maqueta:** un lápiz dibuja las líneas, el papel sube por ellas y se vuelve de verdad. Parpadea antes de acabarse y se pliega al revés.
+- **Las Ramas:** una mano enorme sale del suelo abierta, se cierra por encima de quien pilla y lo lanza. El tronco y las tablas salen con hojas, que se caen al acabar.
+- **La Púa de hueso**, con modelo para la mano y dibujo de inventario. Todavía no está en el juego.
+
+## [Blockbench] — 2027-01-01 — Golpes y cuerpo, en el juego
+
+- **La Patada de remolino:** salto, media luna a ras de suelo y surco en la tierra. La segunda, de pie y de frente.
+- **Los Puños de brasa:** carbón en los puños, que cada golpe enciende un grado. Al quinto arden hasta el codo.
+- **Los Ocho nodos:** ocho ruedas de luz de la tripa a la frente, cada una con más que la anterior. Con la octava, una columna.
+- **El Puño de nodos:** la palma se posa sin empujar, y la mano le sale por la espalda.
+- **Los Sesenta y cuatro golpes:** el suelo se parte en ocho, cada ráfaga dobla las palmas y al final el círculo se cierra como una flor.
+- **El Remolino:** una peonza de aire más alta que nadie, que se para en seco. Después, otra pequeña encima de la cabeza, mareada. **Lo que te tiran se ve rebotar:** dónde lo coge el aire y hacia dónde lo manda.
+- **El Bisturí de aura:** tres toques que dejan un triángulo cosido, tres hojas a la vez y las venas encendidas por dentro. Sin sangre.
+- **El Pulso perfecto:** un tambor a los pies y dos mazas que caen en el latido. Un Hatsu a tiempo lo hace saltar.
+- Cuatro gestos nuevos del cuerpo entero: barrido, patada, torbellino y ráfaga de palmas. Ningún Hatsu cambia lo que hace.
+
 ## [Blockbench] — 2027-01-01 — Los Hatsus de la aldea
 
 - **La Bandada**, con cuervos de verdad: te tapan, se les encienden los ojos y revientan hacia fuera. A quien cogen, uno le tapa los ojos. Dan vueltas lo que dura y se van de uno en uno.

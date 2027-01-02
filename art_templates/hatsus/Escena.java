@@ -73,9 +73,16 @@ final class Escena implements Stage {
     @Override public void decal(Print p, double x, double z, double alpha) { decal(ground, x, z, new Tex(p.w(), p.h(), p.pixels()), alpha); }
     @Override public void bit(double[] at, double[] turn, double size, Bit what) { cube(at, turn, size, switch (what) { case TOP -> GRASS; case UNDER -> DIRT; case STONE -> STONE; case COPY -> BRICKS; }, 0xFFFFFF); }
     @Override public void item(double[] m, int tint) {
-        for (int i = 0; i < 256; i++) if (ICON[i] >>> 24 > 0) block(mul(m, mul(move(i % 16 - 7.5, 7.5 - i / 16, 0), scale(0.5))), Tex.flat(ICON[i]), tint);
+        int[] icon = icon();
+        for (int i = 0; i < 256; i++) if (icon[i] >>> 24 > 0) block(mul(m, mul(move(i % 16 - 7.5, 7.5 - i / 16, 0), scale(0.5))), Tex.flat(icon[i]), tint);
     }
-    @Override public int[] icon() { return ICON.clone(); }
+    /** Lo que lleva es de oro: el mismo dibujo, con otra rampa. */
+    boolean golden;
+    @Override public int[] icon() {
+        int[] out = ICON.clone();
+        if (golden) for (int i = 0; i < 256; i++) if (out[i] >>> 24 > 0) { double l = ((out[i] >> 16 & 255) + (out[i] >> 8 & 255) + (out[i] & 255)) / 765.0; out[i] = 0xFF000000 | com.myhunterxh.client.aura.AuraPainter.mix(l < 0.45 ? 0x6B3F08 : 0xE39A1E, l < 0.45 ? 0xE39A1E : 0xFFF6A8, (float) clamp(l < 0.45 ? l / 0.45 : (l - 0.45) / 0.45)); }
+        return out;
+    }
     @Override public void limb(int piece, double[] m, int tint) { limb(m, piece, skin, tint); }
     @Override public void part(Print p, double u0, double v0, double u1, double v1, double[] mid, double[] r, double[] u, double alpha) {
         double[][] uv = {{u0, v0}, {u1, v0}, {u1, v1}, {u0, v1}}, at = new double[4][];
@@ -85,6 +92,10 @@ final class Escena implements Stage {
     @Override public void arm(double[] m) { limb(m, 2, skin, 0xFFFFFF); }
     @Override public double floor(double x, double z) { return ground.high((int) Math.floor(x), (int) Math.floor(z)); }
     @Override public double light() { return ambient(); }
+
+    /** Dónde hay agua, si el ensayo la pone. */
+    java.util.function.Predicate<double[]> wet = at -> false;
+    @Override public boolean isWet(double[] at) { return wet.test(at); }
 
     double ambient() { return place == Place.DAY ? 1 : 0.40; }
 
@@ -179,6 +190,14 @@ final class Escena implements Stage {
         for (int i = 0; i < 256; i++) { double n = r.nextDouble(); p[i] = 0xFF000000 | (n < 0.45 ? a : n < 0.75 ? b : c); }
         return new Tex(16, 16, p);
     }
+    /** Lo que pone el juego en los que montan algo, a su aire: bambú, oro y tronco. */
+    static final Tex BAMBOO = planks(0xC9B458, 0xD8C56C, 0xB39C46, 0x8E7A34, 4), GOLD = planks(0xF6D24A, 0xFCE67A, 0xE0B036, 0xC28A22, 16), LOG = planks(0x6B5232, 0x7C603C, 0x574227, 0x43321D, 3);
+    private static Tex planks(int a, int b, int c, int line, int row) {
+        Random r = new Random(row);
+        int[] p = new int[256];
+        for (int i = 0; i < 256; i++) { int x = i % 16, y = i / 16, k = row == 3 ? x : y; double n = r.nextDouble(); p[i] = 0xFF000000 | (k % row == row - 1 || row == 16 && (x == 0 || y == 0 || x == 15) ? line : n < 0.6 ? a : n < 0.85 ? b : c); }
+        return new Tex(16, 16, p);
+    }
     /** El bloque que se copia en el ensayo. */
     static final Tex BRICKS = bricks();
     private static Tex bricks() {
@@ -256,7 +275,7 @@ final class Escena implements Stage {
             for (int i = 0; i < 4; i++) { double[] q = new double[3]; q[a] = s; q[b] = i == 0 || i == 3 ? -1 : 1; q[c] = i < 2 ? -1 : 1; p[i] = at(m, q); }
             double[] n = new double[3];
             n[a] = s;
-            double f = tex == BRICKS ? 1 : 0.4;
+            double f = tex == BRICKS || tex == BAMBOO || tex == GOLD || tex == LOG ? 1 : 0.4;
             solid(p, new double[][] {{0, 0}, {f, 0}, {f, f}, {0, f}}, tex, tint, lit(norm(way(m, n))));
         }
     }
@@ -374,7 +393,11 @@ final class Escena implements Stage {
 
     /** @param stone el tinte de lo macizo; @param shine el de lo que brilla, y cuánto. */
     void model(Modelo model, String bone, double[] m, int stone, int shine, double glow) {
-        double[] full = mul(m, model.posed(bone));
+        faces(model, bone, mul(m, model.posed(bone)), stone, shine, glow);
+    }
+
+    /** Las caras de un hueso. {@code full}: de los píxeles del modelo a su sitio, con sus giros ya puestos. */
+    void faces(Modelo model, String bone, double[] full, int stone, int shine, double glow) {
         for (Modelo.Cara c : model.faces.get(bone)) {
             double[][] p = new double[4][];
             for (int i = 0; i < 4; i++) p[i] = at(full, c.at[i]);

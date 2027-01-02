@@ -22,6 +22,8 @@ public final class Cast implements Cloneable {
     public int rgb, seed;
     /** Los saltos del aura, doce por segundo: lo pintado cambia a la vez que ella. */
     public int beat;
+    /** El reloj del mundo, en segundos: para lo que late a su compás. */
+    public double clock;
     /** Se ve por los ojos de quien lo lanza. */
     public boolean mine;
     /** El aura que tendría sin el Hatsu. */
@@ -43,7 +45,7 @@ public final class Cast implements Cloneable {
     /** En los que lanzan varios: por dónde va cada uno y por dónde acaba de pasar, de ahora hacia atrás, y cuándo llegó: por debajo de cero, aún no. Vacíos si no se sabe. */
     public double[][][] swarm = {};
     public double[] down = {};
-    /** En los que atraviesan: dónde ha mordido después de a quien le dio primero, y cuándo ({x, y, z, segundos}). */
+    /** En los que atraviesan, dónde ha mordido después de a quien le dio primero, en los que apartan lo que les tiran, dónde, y en los que pueden perder a alguno, dónde estaba; y cuándo ({x, y, z, segundos}). */
     public double[][] bites = {};
     /** En los que atraviesan, cuándo se ha deshecho: por debajo de cero, sigue volando. Solo cuenta si se sabe por dónde va ({@link #flown}). */
     public double gone = -1;
@@ -51,7 +53,7 @@ public final class Cast implements Cloneable {
     public boolean wall;
     /** Segundos desde el segundo toque, en los que van en dos, o desde el último golpe, en los que se mantienen: por debajo de cero, aún no. */
     public double again = -1;
-    /** El pecho de los demás a los que ha dado, si da a varios. */
+    /** El pecho de los demás a los que ha dado, si da a varios. En los que sacan criaturas, el de cada una; la que ya no está es null, salvo en los que apuntan las que pierden: ahí sale de la lista. */
     public double[][] others = {};
     /** A qué altura tiene el pecho quien lo recibe, y lo que abulta desde el centro. */
     public double tall = 1.05, wide = 0.3;
@@ -61,6 +63,22 @@ public final class Cast implements Cloneable {
     public double[] spot;
     public int crater;
 
+    /** De las casillas del juego a su sitio en el dibujo, desde la que pisaba quien lo lanzó: {0, 0, 0} es el centro de su suelo, y +z, el lado al que miraba de los cuatro. Lo que se monta con bloques no gira con la mirada. */
+    public double[] grid = Space.move(0, 0, 0);
+    /** Segundos desde que le han pegado a quien lo lanza, o menos de cero si hace más de medio. */
+    public double hurt = -1;
+
+    /** Por dónde ha pisado desde que lo soltó, de ahora hacia atrás: x, y, z y cuántos segundos hace. Vacío si no lo pide ({@link HatsuFx#treads}). */
+    public double[][] trod = {};
+    /** Por dónde han pasado las criaturas que ha sacado: x, y, z de sus pies, cuántos segundos hace y cuál es, por el orden en que salieron. De ahora hacia atrás, un punto por tic. Vacío si no se pide ({@link HatsuFx#tracks}). */
+    public double[][] tracks = {};
+    /** Los ojos del cuerpo en el que va metido, si lleva uno prestado: los dos puntos. Vacío si no se sabe dónde los tiene. */
+    public double[][] eyes = {};
+    /** Lo que lleva guardado de otras veces (los corazones), por su color, y cuál tiene delante. En un aviso, los que tenía contando el que entra o el que sale. */
+    public int[] kept = {};
+    public int front;
+    /** Lo desplegado que está lo que se lleva puesto mientras se tiene elegido: de 0, recogido, a 1. */
+    public double spread = 1;
     /** Lo que corre quien lo lanza, en bloques por segundo: lo que lleva suelto se le queda atrás. */
     public double[] run = {0, 0, 0};
     /** De los que dan varios golpes, desde dónde ha salido cada uno y hacia dónde: x, y, z, giro e inclinación. El que aún no ha salido va con quien lo lanza. */

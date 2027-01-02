@@ -108,12 +108,17 @@ Todas en `client/hatsu/Pieces`, ya colocadas y con su tiempo dentro.
 |---|---|
 | **Cargar** | `gather` rayas que acuden a la mano · `stones` piedrecitas que suben |
 | **Cielo** | `pillar` la columna · `corona` rayos que salen de una bola · `hole` el agujero negro que se lo traga todo · `curtain` la cortina de luz que corre por el suelo · `dome` la cúpula |
-| **Luz** | `flash` el fogonazo · `trail` la estela · `streak` una raya · `hoop` un aro alrededor de algo · `fleck`, `flecks` lucecitas que suben |
+| **Luz** | `flash` el fogonazo · `trail` la estela · `streak` una raya · `hoop` un aro alrededor de algo · `fleck`, `flecks` lucecitas que suben · `bulb` un punto de luz redondo, por capas (los ocho nodos) |
+| **Lo que crece** | `grown` un modelo repetido a lo largo de un camino, más fino hacia la punta (espinazos, dedos, enredaderas) · `upto` ese camino, solo hasta donde haya llegado · `web` una tela de araña y `webbed` el sitio de uno de sus cruces |
 | **Energía** | `bolt` rayo quebrado · `wave` onda, por el suelo o de pie · `ribbon` cualquier dibujo tendido entre dos puntos |
 | **Suelo** | `cracks` grietas · `crater` el suelo que salta · `scuff` lo mismo, con cuatro terrones, para los sencillos · `quake` el suelo que se levanta al pasar algo · `slab` una losa del suelo de verdad · `zone` el borde de una zona · `ring`, `dust`, `puff` polvo |
+| **Hoyos** | En `MiragesFx`, `hollow`: un pozo pintado en el suelo que se ve hondo desde cualquier sitio, sin quitar un bloque |
 | **Trozos** | `shard` un hueso que sale volando, cae, bota y se deshace · `fall` la cuenta de esa caída |
 | **Corte** | `slash` el tajo que se queda dibujado en el aire |
-| **Hilos** | `rope` la cuerda que cuelga y culebrea · `coil` las vueltas alrededor de alguien · `join`, `steps`, `chain` los eslabones por el camino · `gum` algo que se estira y se afina · `bend` una curva |
+| **Hilos** | `line` un hilo de luz lisa por un camino · `spot` un punto de ese camino · `arc` un arco en cualquier plano · `rope` la cuerda que cuelga y culebrea · `coil` las vueltas alrededor de alguien · `join`, `steps`, `chain` los eslabones por el camino · `gum` algo que se estira y se afina · `bend` una curva |
+| **El cuerpo** | `coat` el cuerpo de quien lanza, entero de un color, por encima de la ropa: la silueta negra de un instante (Ritual de sangre, Cinco corazones) |
+| **Huellas** | `was` dónde estaba una criatura hace un rato, para dejar manchas o estela (Tinta viva) |
+| **Venas** | En `FiveHeartsFx`, `vein`: una rama que se abre en otras, y esas en otras, hasta donde haya crecido |
 | **Pájaros** | En `Bird`: `fly` volando, `perch` posado, `blind` tapándole los ojos a alguien y `shadow` su sombra por el suelo. Vale para cualquier pájaro con los huesos de `bandada.js` |
 | **Agua** | En el pintor: `water` una lámina que se repite sin que se note la junta, y `caustics` la luz que echa en el suelo. Para cualquier cúpula, ola o cortina: `BubbleFx` |
 | **Chorros** | En el pintor, `jet`: un tramo de chorro que se repite. Con cuatro lados, un prisma: `CannonFx` |
@@ -150,6 +155,8 @@ Las pinta `pintar.py`, a 32 píxeles por bloque y en grises. El dibujo dice de q
 | `rock` | Piedra | Facetas grandes de tonos distintos, juntas oscuras, cantos mordidos y luz arriba. Las grietas brillan |
 | `core` | Aura apretada, lo de dentro | Manchas claras con hilos casi blancos. Brilla entero |
 | `aura` | Una cosa hecha de aura: cadenas, agujas, cristal | Lisa, clara por los cantos y con alguna veta. Solo brillan los cantos |
+| `cloud` | Niebla y espuma: lo blando | Casi blanca y casi sin contraste, sin juntas ni cantos. Va en pocos cubos y grandes, con `glow: 1` |
+| `mirror` | Espejo y cristal roto | Franjas en diagonal claras y oscuras, y un canto que brilla |
 
 - **Dos colores por hueso:** lo macizo, casi gris con un 14 % del color de quien lanza; lo que brilla, el color vivo tirando a blanco.
 - **Lo macizo recibe la luz del sitio y lo que brilla no.** El polvo tampoco brilla: de noche se delataba.
@@ -179,7 +186,7 @@ Los cuatro momentos, en segundos desde que se suelta. Los de la Roca, que son lo
 - **El peso está en la pausa.** Entre dar y reventar hay catorce centésimas en las que no se mueve nada. Es lo último que se quita.
 - **Lo pintado cambia doce veces por segundo**, a la vez que el aura. Lo que se mueve va a todos los fotogramas.
 - **El daño no se toca.** Si el juego pega al soltar y el dibujo tarda una décima, tarda el dibujo; el número sigue igual.
-- **El gesto manda.** `.charge` se queda en la última postura y `.release` empieza justo en ella. Si un Hatsu pide el suyo, se ensaya antes en `gestos.json`.
+- **El gesto manda.** `.charge` se queda en la última postura y `.release` empieza justo en ella. Si un Hatsu pide el suyo, se escribe en `gestos.py`, que llena `gestos.json`, y se ensaya antes de llevarlo al juego.
 - **Nada se corta.** Todo se cae, se deshace en lucecitas o se encoge. Lo que se queda y dura avisa antes de irse.
 
 ## Que no haya dos iguales
@@ -205,6 +212,29 @@ Cuando el autor diga que sí a uno:
 9. **Probarlo sin nadie delante**, con `python dibujar.py prueba <id> nadie` (`c.struck` es null), donde no se rompen bloques (`c.crater` es 0) y sin suelo debajo (`c.spot` es null).
 10. Su gesto en `CastFocus` si es nuevo, sus fotos en `ClientCheck` (una línea en `looks(…)`: a cuánto está el otro, la cámara y los momentos) y lo que haya que mirar en [`CAPTURAS-PENDIENTES.md`](../CAPTURAS-PENDIENTES.md). Las fotos de la nube se bajan con `python nube.py <rama> <trabajo> <foto>`.
 
+**Para ensayar uno que avisa varias veces**, `"avisos": [[segundo, modo], …]` en su ensayo. Con `"otra": true`, cada aviso empieza otra vez desde cero, como en los que llevan `renews()`. `"modo": 0` es que el primero no le pega a nadie. `"rebotes": [[segundo, x, y, z], …]` le tira una piedra a quien lanza, para los que llevan `parries()`, y `"pinchazos"`, igual pero sin piedra. Y `"corte"` quita del vídeo un rato en el que no pasa nada.
+
+**Los ensayos se meten con un script**, no a mano: `python ensayos.py datos.py`. `datos.py` llena `E` con los del lote, y en `HAY` tiene los que ya están, para cambiar solo un trozo.
+
+**Uno que hace varias cosas** lleva cada manera en `"otras"`, con solo lo que cambia y su nombre en `"manera"`. Se pide con una barra: `python dibujar.py prueba aura_web/gancho`. El lote las saca todas juntas, e `iguales` también las mira. Para ensayarlas:
+
+| En el ensayo | Qué hace |
+|---|---|
+| `"camina"` `[[segundo, x, y, z], …]` | Mueve a quien lanza: el gancho, subirse al tronco |
+| `"agua"` `[[segundo, radio, alto], …]` | El agua que pone el juego, para ensayar lo que va encima. Dentro, `s.isWet(sitio)` dice que sí |
+| `"mira"` `[[segundo, giro, altura], …]` | Mueve hacia dónde mira, en radianes: las Espinas siguen la mirada. Por tus ojos, la cámara sube y baja con ella: si lo que se ve está a tus pies, que mire abajo |
+| `"pierde"` `[[segundo, cuál], …]` | Cuándo se le va uno, y cuál de `otros`: para los que llevan `loses()` |
+| `"pega"` `[segundo, …]` | Cuándo le pegan a él. Llega en `c.hurt` |
+| `"punto"` `[x, y, z]` | El sitio al que da, cuando no es a alguien |
+| `"paredes"` `[[x, y, z, ancho, alto, fondo], …]` | Ladrillo alrededor |
+| `"criaturas"` `[{…}, …]` | Las que saca: `modelo`, `va` `[[segundo, x, y, z], …]`, `hace` `["segundo animación", …]`, `tam`, `pecho`, `mira`, `tinte`, `cae` (cuándo deja de ser de los suyos) y `hasta` (cuándo deja de verse). Las mueve `Bicho.java` |
+| `"cabeza"` y `"ojos"`, en una criatura | Su hueso de la cabeza y dónde tiene los ojos, en píxeles. Llegan en `c.eyes` (Dos en uno) |
+| `"llega"` `[x, y, z]` | El sitio del segundo aviso, si no es el del primero |
+| `"empieza"` | En qué segundo empieza el vídeo, si lo de antes ya se ha enseñado |
+| `"muere"` | Cuándo cae quien lo recibe, como caen en Minecraft |
+| `"guarda"` `["color", …]` y `"elige"` | Lo que lleva guardado de otras veces, y cuál tiene delante. Llegan en `c.kept` y `c.front` (los corazones) |
+| `"material"` | De qué son los bloques que pone el juego: `bambu`, `oro` o `tronco`. Cuáles y cuándo lo dice `built(c)` |
+
 ### Lo que avisa el servidor
 
 | | |
@@ -217,6 +247,7 @@ Cuando el autor diga que sí a uno:
 | `NenProjectile.drawnWith(id, carga, ticks)` | Sale con otro que ya ha avisado (el segundo orbe): solo dice dónde da |
 | `NenProjectile.drawnAmong(id)` | Uno de muchos (las balas, las estrellas): no dice nada. Quien mira sigue cada bala él solo, y el suelo se abre en el momento |
 | `.again()` | El segundo toque |
+| `.at(sitio).mode(n).again()` | En los que siguen puestos, dónde ha parado algo o a quién ha pinchado. Van de sobra los que hagan falta: no empiezan nada (el Remolino, el escudo de hierro, las Espinas). Con su manera, para que llegue a ese y no a otro |
 | `.pulse()` | **Uno por golpe en los que se mantienen.** Si pasa segundo y medio sin ninguno, el dibujo se acaba solo |
 | `.touch()` | En los que se mantienen, a quién le está dando ahora, sin que sea un golpe. Uno cada cuatro ticks, y el rayo se para en él (Rayo vital) |
 | `.mode(n)` | Cuál de sus maneras: barrena o látigo, o cuál de los cuatro brazos. Llega en `c.mode` |
@@ -224,6 +255,8 @@ Cuando el autor diga que sí a uno:
 | `.opened(centro, radio)` | El agujero lo abren otros (las estrellas, al caer): solo dice cuánto, para dibujarlo |
 | `HatsuLook.sparks(…)` | Las chispas de una pieza que usan varios (una zona, una atadura): solo se quitan si el que la usa ya tiene dibujo |
 | `HatsuLook.over(p, id)` | Se acaba antes de tiempo: se pasó el segundo toque, o lo que volaba se perdió |
+| `HatsuLook.over(p, id, manera, sitio)` | Lo mismo, pero dice cuál: esa manera y, si puede haber varios, el que dio en ese sitio. **Siempre este en los que tienen varias maneras a la vez:** el otro acaba el último, sea el que sea (la trampa de la Telaraña). Y también en los que se quedan puestos: sin su manera, uno que ya ha dado no se entera |
+| `HatsuLook.drops(p, id, quién)` | Uno de los que tenía se suelta y los demás siguen. Solo para los que llevan `loses()` |
 
 ### Lo que dice cada uno
 
@@ -235,13 +268,25 @@ Cuando el autor diga que sí a uno:
 | `owns()` | Lo que dura es de quien lo lanza, aunque de paso le dé a alguien: que ese muera no lo acaba (la Descarga Eléctrica) | No |
 | `busy(c)` | Hasta cuándo manda en el cuerpo y en el aura de quien lo lanza | Hasta que acaba |
 | `bites()` | De los que se mantienen: solo hace su gesto si el golpe le da a alguien | No: en todos |
+| `renews()` | Cada aviso lo dibuja todo otra vez: el de antes se quita sin despedirse (Ocho nodos) | No: conviven |
+| `gesture(modo)` | El gesto que hace con cada aviso que viene después del primero, si el servidor no lo manda (Bisturí, Puños de brasa) | Ninguno |
+| `sleeves(c)` · `sleeve(…)` | Lo que lleva puesto en los brazos: por tus ojos va encima del brazo de Minecraft, se mueva como se mueva (Puños de brasa) | No |
+| `sounds(aviso, modo)` | Si ese sonido es de esa manera: el último toque no suena como el primero (Bisturí) | Suenan todos |
 | `warms()` | De los que se mantienen: lo que crece la carga por segundo entre un golpe y otro. Empieza en frío (Rayo vital) | 0: siempre igual |
 | `throwsAgain(n)` | Con ese segundo toque sale algo volando, y el golpe lo manda después su proyectil (la barrena) | No |
 | `holds()` | En qué segundo se queda quieto el gesto mientras dura (el brazo estirado del Brazo de cable) | No se para |
 | `late()` | Cuánto espera a apagarse desde que el servidor lo da por acabado. A quien va a rastras se le ve llegar tres tics después (Brazo de cable) | 0 |
 | `swarm()` | Cuántos lanza y se siguen de uno en uno. Llegan en `c.swarm` y `c.down` | 0: ninguno |
 | `pierces()` | Atraviesa a la gente: el dibujo sigue al de verdad, y cada mordisco llega en `c.bites` | No |
+| `parries()` | Sigue puesto mientras pasan cosas: cada aviso que viene después es un sitio donde ha parado algo o a quien ha pinchado, y se juntan todos en `c.bites` (el Remolino, el escudo de hierro, las Espinas) | No: es otro golpe |
+| `springs(modo)` | Esa manera no se lanza: salta sola de algo que ya estaba puesto (quien cae en la trampa), o es otra orden para algo que sigue ahí (las olas y la columna del mar). Es un dibujo aparte, también si el aviso es un `.again()` | No |
 | `merges()` | A cuántos bloques un segundo golpe es el mismo que el primero | 0: son dos |
+| `loses()` | Los que tiene se le pueden ir **de uno en uno**. Al que se rompe, cae o le llega `HatsuLook.drops`, se le quita de `c.others`, y dónde estaba y cuándo queda en `c.bites` (las copias de los Espejismos, el Hilo de vida) | No: duran todos lo mismo |
+| `gathers()` | El segundo aviso es para **uno** de los que ya tenía: ese pasa a ser el objetivo y los demás siguen en `c.others` (el rescate del Hilo de vida) | No: se olvidan |
+| `treads()` | Cuántos segundos de sus pisadas hacen falta. Llegan en `c.trod`, la última primero: `x, y, z, hace cuánto` (la zanja del Topo) | 0: ninguna |
+| `tracks()` | Cuántos segundos hace falta recordar por dónde han pasado sus criaturas. Llega en `c.tracks`, y se lee con `was` (Tinta viva) | 0: nada |
+| `poses(c)` | El gesto que mantiene mientras lo tiene puesto, cuando acaba el de lanzarlo. Puede cambiar si anda (la Flauta) | Ninguno |
+| `carries(s, c)` | Lo que se le ve puesto **mientras lo tiene elegido**, lo lance o no: `c.kept`, `c.front` y lo desplegado que va, `c.spread` (Cinco corazones) | Nada |
 | `hides(c)` | Que quien lo lanza no se dibuja: ni el cuerpo ni las manos. El nombre sí (la Niebla roja) | No |
 | `swings()` | Cuándo sale cada golpe de una tanda. Luego `c.swing(k, ladeo)` da el sitio y hacia dónde miraba **en ese momento**: lo que ya ha salido no gira con quien lanza (el Desgarro) | Ninguno |
 | `follows()` | Va con quien lo lanza aunque ya lo haya soltado | No: se queda donde lo soltó |
@@ -249,11 +294,13 @@ Cuando el autor diga que sí a uno:
 | `hands()` | Hasta cuándo ocupa las manos en primera persona | 0,5 s |
 | `lends(c)` | Lo que llevabas en la mano se ha ido con el Hatsu: mientras no vuelve, no se te ve puesto (el Lanzamiento Guiado) | No |
 | `keeps()` | Lo que llevas en la mano es parte del Hatsu: no se esconde mientras dura el gesto (Copiar Objeto) | No |
+| `makes()` | El objeto de Minecraft que va a tener en la mano, para dibujarlo antes de que le llegue (el Oro de araña) | Lo que ya lleva |
+| `built(c)` | Los bloques que pone el servidor: `x, y, z, media losa, desde, hasta`, en casillas de `c.grid`. **Solo lo usa el ensayo**: en el juego ya están puestos | Ninguno |
 | `aura(c)` | Dónde está el aura del cuerpo | En la mano, según la carga |
 | `cues()` | Lo que suena: `Cue(cuándo, segundos, sonido, volumen, tono)`. Cuándo: `CHARGE`, `LOOSE`, `HIT` o `AGAIN` | Nada |
 | `shock(c)` | Lo que tiembla la imagen, de 0 a 1 | Nada |
 
-Y lo que le llega en `Cast`: `struck` y `others`, a quién ha dado; `landed`, cuándo; `flown`, por dónde va el proyectil de verdad; `wall`, si ha dado en un bloque; `again`, los segundos desde el segundo toque o desde el último golpe.
+Y lo que le llega en `Cast`: `struck` y `others`, a quién ha dado; `landed`, cuándo; `flown`, por dónde va el proyectil de verdad; `wall`, si ha dado en un bloque; `again`, los segundos desde el segundo toque o desde el último golpe; `clock`, el reloj del mundo, para lo que tiene que ir a la vez que el juego (Pulso perfecto); `grid`, de las casillas de los bloques al dibujo, con el cero en el suelo que pisaba y `+z` hacia su punto cardinal; `hurt`, los segundos desde que le han pegado, o menos de cero. Y `s.stop(desde, hasta)` dice dónde se para una línea contra los bloques.
 
 **Lo que se copia es lo de verdad.** `s.item(dónde, tinte)` dibuja lo que quien lanza lleva en la mano, plano y sin el brillo de lo encantado; `s.icon()` da sus dieciséis por dieciséis puntos; y `Bit.COPY` es el bloque al que se avisó con `.at(…)`.
 
@@ -268,7 +315,7 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 1. En su clase, un método público y estático que dibuja a uno solo: dónde está, lo que lleva, lo que le queda y si anda (`DeepPurpleFx.soldier`, `FakeDoubleFx.twin`, `CrystalFx.stand`). El ensayo usa el mismo.
 2. En `draw`, con `c.alive` (en el juego siempre es verdad) se dibuja solo cómo sale. El resto lo pone la criatura.
 3. Su `EntityRenderer` pregunta a `HatsuBodies.take`. Si dice que no, porque lo 3D está apagado, dibuja lo de antes.
-4. Si tarda en verse porque aún lo está enseñando el Hatsu, se dice al sacarlo: `soldier.look(forma, ticks)`.
+4. Si tarda en verse porque aún lo está enseñando el Hatsu, se dice al sacarlo: `soldier.look(forma, ticks)`. Si al soltarlo ya está hecho, que no se haga otra vez: lo mira `HatsuBodies` con `e.waits()`.
 5. Con la piel de alguien: `s.limb(pieza, dónde, tinte)`. En el juego es la de quien lo dejó, aunque ya no esté cerca.
 
 ## Fallos que ya han pasado
@@ -292,6 +339,11 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 | Al dragón se le partía el cuello al morder | La cabeza ya miraba al cielo, por donde se iba a ir | Mira hacia donde va hasta que revienta |
 | De noche, lo hecho de aura parecía de plástico | Solo brillaban los cantos | Más luz en `_glowmask`, y más todavía en lo que tiene que verse de lejos |
 | Lo enorme se veía pequeño en la foto | La cámara estaba para una persona | Su cámara en `ensayos`, a tres veces lo que alcanza |
+| Lo negro se leía como un agujero, sin forma | Casi negro puro: no se veía ni una cara | Un morado muy oscuro, que sí coge la luz (Dos en uno) |
+| Un círculo en el aire era una raya | Estaba tumbado, y la cámara a su altura | Ladeado hacia quien lo recibe y cabeceando despacio (Ritual de sangre) |
+| Por tus ojos, los hilos cruzaban la mira | Rodeaban a quien lanza, y uno caía siempre delante | Los que quedan delante se apagan (Ritual de sangre) |
+| El fogonazo tapaba la cara que tenía que verse | Iba por delante | Por detrás, y los rayos empiezan fuera de ella (Cinco corazones) |
+| `iguales` decía «distinto» de uno recién hecho | No tenía con qué compararse | Ahora sale aparte, «sin huella todavía»: se guarda con el visto bueno |
 | Un muro de cristal verde debajo de las placas | Los bloques que paran el golpe eran de cristal | Un bloque propio que no se dibuja, y el suelo del dibujo no lo cuenta |
 | La lanza, flotando encima de quien la llevaba clavada | Al abrirse el suelo, él bajaba y ella no | Desde el golpe, lo que se queda clavado va con `c.target` |
 | La figura del suelo, invisible | Los trozos de alrededor la tapaban, y el agujero se la llevaba | Flota donde estaba el suelo, y los trozos vuelan bajos |
@@ -299,8 +351,10 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 | Cascotes negros un par de imágenes al abrirse el suelo | El bloque roto se queda a oscuras hasta que le llega la luz | Mientras, la del hueco de encima (`HatsuStage.lightAt`) |
 | Dos dibujos «iguales» no lo eran | Retocar una pieza común cambia los que ya la usan | `dibujar.py iguales` antes de cada commit |
 | `iguales` decía que la Piedra había cambiado, y en el juego estaba igual | Comparaba con la textura de prueba, que se repinta cuando mejora el taller | Ahora usa la del juego, y prepara sola los modelos que falten |
+| `iguales` decía que habían cambiado setenta a la vez | Había cambiado la piel del rival (`cazador_renegado.png`), que sale en todas las láminas | Si salen casi todos, mirar antes las pieles: con la de antes tienen que salir iguales. Entonces sí, `iguales guardar` |
 | Un copo de humo tapaba media pantalla | Lo que se queda flotando pasa pegado a los ojos de quien lanza | Por tus ojos, nada de humo a menos de 4,5 bloques |
 | El cuervo, encima de la cabeza y no de los ojos | Estaba posado en lo alto, y las plumas no llegaban | Agarrado a la frente, y `fold` para que las alas se crucen |
+| Un escudo que no se quitaba al gastarse | `over` a secas acaba el último que espera algo, y uno sin nadie delante no espera a nadie | `over` con su manera |
 | En la foto no se veía lo que pasaba antes de lanzar | La cámara ya se había apartado | `"aparta"` en `ensayos`: cuándo empieza a alejarse |
 | El rojo salía rosa | `tone` lleva los rojos hacia el magenta | `AuraPainter.BLOOD`, que tiene sus dos tonos puestos a mano |
 | Tres tiras, una encima de otra, a cuadros | Estaban en el mismo plano y se peleaban | Cada capa, dos centésimas más cerca de quien mira |
@@ -309,10 +363,30 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 | Al morir quien lo lanza, su pieza se quedaba en el aire | Iba con él, pero nadie dice cuánto dura | Lo que `follows()` y no trae `.lasts(…)` se va con él (`HatsuRenderer`) |
 | El taller de Blockbench no cargaba: «Unexpected token <<» | Marcas de un conflicto sin resolver, de juntar ramas | Después de juntar, `git grep -nE "^(<<<<<<<\|>>>>>>>)"`: no puede salir nada |
 | El golpe no se veía, solo el destello | Uno de bloque y medio encima de cada golpe | Medio bloque, y que se vea lo que pega |
+| Dos dibujos de luz en el mismo sitio, y solo se veía uno | Cada lámina tapa a la que tiene justo detrás | Cada capa, un poco más cerca de quien mira: así va `bulb` |
+| El naranja se iba al rosa al subir de grado | `vivid()` de un color muy cerca del rojo cambia de tono | Mezclar con rojo por debajo de 0,7 |
+| Una fila de luces parecía una espina de pescado | Ruedas más grandes que el hueco que hay entre ellas | La pieza, más pequeña que el hueco, y la luz en el centro |
+| Las aspas del Remolino parecían vías de tren | Trozos opacos uno detrás de otro, sin nada que los una | Una cinta de luz de abajo arriba, y el modelo solo en el filo |
+| La peonza del mareo no se veía | Estaba metida en la punta del aura | Medio bloque por encima: el aura acaba ahí |
+| La mano de ramas parecía una corona de flores, y después un montón de palos | Dedos que giraban alrededor, todos iguales y con demasiadas hojas | Una mano se reconoce **abierta**: que se vea un momento con los dedos separados antes de cerrarse. Dedos gordos, pocos y rectos entre nudillo y nudillo |
+| La mano de hierro pasaba de largo en vez de agarrar | Los dedos se doblaban hacia el otro lado | El primer hueso se abre y los demás se cierran: dos giros de signo contrario |
+| Lo que recoge el juego desaparecía en otro orden que el dibujo | `BlockKeeper.fade` quita primero **lo último** que se puso | Contar al revés desde el final |
+| El hueso salía gris | El tono de la pieza, por debajo de 0,3 | Entre 0,35 y 0,5: lo claro tiene que ir casi en blanco |
+| La miniatura de la torre tapaba la mira | Estaba medida por lo ancho, y la torre es alta | Ponerle tope también a lo alto |
+| El cierre de los 64 golpes parecía un barril | Las losas de fuera se ensanchan, y al cerrarse no hacen punta | Otra pieza para lo de arriba, que ocupa su sitio a media subida |
+| La niebla parecía un montón de piedras | Cubos pequeños, con sombra en las caras y las juntas a la vista | Pocos y grandes, que se iluminen solos, y **velos transparentes por delante**. Los velos llegan con lo primero y se van los últimos |
+| El fuego salía rosa por dentro | `vivid()` de un naranja tirando a rojo se va al rosa | Las llamas pintadas, desde el amarillo: `0xFFA21E` |
+| El veneno no se veía sobre la hierba | Verde encima de verde | Un charco morado y oscuro debajo, con el borde verde |
+| El pozo parecía un disco pintado | Un solo color que se apagaba hacia dentro | El corte del suelo por capas, hierba, tierra y piedra, **calculado desde los ojos de quien mira** (`MiragesFx.hollow`): así es hondo desde cualquier lado |
+| `chain` se paraba con un error | Busca los huesos `link` y `tip`, y el modelo no los tenía | Para un cordón sin eslabones, `grown` |
+| El hilo se le cosía a sí mismo | En el juego quien lo lanza también está entre los atados, y es el más cercano: le llega como objetivo | Quitar de la lista al que esté encima de él, y ensayarlo solo |
+| El Topo, al salir, se veía dos veces | El servidor lo daba por acabado antes de avisar de que salía | Primero el aviso y después gastarlo (`spend`) |
+| En las fotos de la nube, la púa no pinchaba a nadie | En creativo y sin dificultad no llega ningún golpe | En `ClientCheck`, una foto que se llame «pincha» avisa del golpe ella sola |
+| El hilo le tapaba la vista a quien lo lanza | El camino salía del pecho, pegado a los ojos | Por sus ojos no se dibuja lo que pase a menos de bloque y cuarto |
 
 ## Los que hay, por parecido
 
-Cien: los 68 primeros están en el juego, y del lote 7 al 11 faltan por dibujar.
+Cien: los de los ocho primeros lotes están en el juego, y del 9 al 11 faltan por dibujar.
 
 En cada lote van seguidos los que comparten plantilla: el primero cuesta y los demás salen rápido. La frase es el punto de partida, no algo cerrado.
 Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py tabla`.
@@ -422,56 +496,98 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
 | Bandada (`bandada`) · **en el juego** | `conjuro` | Avanzado | Una nube de cuervos con las alas abiertas que te sale de la espalda | Dan vueltas a distintas alturas, sin tapar la mira, y se van de uno en uno |
-| Niebla roja (`niebla_roja`) | `cuerpo` | Avanzado | Jirones rojos donde estabas tú | El cuerpo se deshace en tiras y se vuelve a juntar. Mientras dura, no se ve |
-| Cañón del núcleo (`canon_nucleo`) | `rayo` | Avanzado | El pecho abierto de par en par y un rayo recto y grueso que sale de él | Se abre, se enciende el núcleo, dispara y se queda echando vapor |
-| Burbuja (`burbuja`) | `zona` | Avanzado | Una cúpula de agua quieta, con brillo | Sube del suelo, tiembla donde le dan y se cae toda a la vez. Se tiene que ver desde dentro |
-| Desgarro (`desgarro`) | `golpe` | Avanzado | Tres surcos en diagonal, más altos que una persona | Derecha, izquierda, derecha; el tercero abre el suelo |
-| Dentellada (`dentellada`) | `golpe` | Avanzado | Una mandíbula suelta, sin cabeza | Se abre, se cierra de golpe y vuelve contigo por un hilo rojo |
+| Niebla roja (`niebla_roja`) · **en el juego** | `cuerpo` | Avanzado | Jirones rojos donde estabas tú | El cuerpo se deshace en tiras y se vuelve a juntar. Mientras dura, no se ve |
+| Cañón del núcleo (`canon_nucleo`) · **en el juego** | `rayo` | Avanzado | El pecho abierto de par en par y un rayo recto y grueso que sale de él | Se abre, se enciende el núcleo, dispara y se queda echando vapor |
+| Burbuja (`burbuja`) · **en el juego** | `zona` | Avanzado | Una cúpula de agua quieta, con brillo | Sube del suelo, tiembla donde le dan y se cae toda a la vez. Se tiene que ver desde dentro |
+| Desgarro (`desgarro`) · **en el juego** | `golpe` | Avanzado | Tres surcos en diagonal, más altos que una persona | Derecha, izquierda, derecha; el tercero abre el suelo |
+| Dentellada (`dentellada`) · **en el juego** | `golpe` | Avanzado | Una mandíbula suelta, sin cabeza | Se abre, se cierra de golpe y vuelve contigo por un hilo rojo |
 
 ### Lote 8
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Patada de remolino (`whirl_kick`) | `golpe` | Principiante | Una media luna a ras de suelo y otra de pie | Salto con giro y barrido a todos; si alguno cae, la segunda sale recta hacia donde miras |
-| Puños de brasa (`ember_fists`) | `cuerpo` | Maestro | Los dos puños convertidos en brasas que gotean | Cada golpe seguido los enciende un grado más; al quinto, los antebrazos arden enteros y el suelo humea debajo. Si no pega, se apagan |
-| Ocho nodos (`eight_nodes`) | `cuerpo` | Maestro | Ocho puntos de luz en fila por el cuerpo, de la tripa a la frente | Se abren de uno en uno, de abajo arriba, y cada uno suelta un chorro. Con el octavo revienta todo y te quedas dentro de una columna |
-| Puño de nodos (`node_fist`) | `golpe` | Avanzado | Una mano abierta con un punto de luz en la palma | Entra sin empujar, el punto se apaga y una onda le sale al otro por la espalda |
-| Sesenta y cuatro golpes (`sixty_four`) | `golpe` | Maestro | Un círculo partido en ocho en el suelo, con los dos dentro | Seis ráfagas, cada una con el doble de palmas que la anterior y más seguidas. Silencio, y la última le apaga el cuerpo entero |
-| Remolino (`aura_whirl`) | `onda` | Maestro | Una peonza de aire más alta que tú | Giras sobre un pie, los anillos suben y lo que te tiran sale despedido por donde vino. Acaba en seco y te tambaleas |
-| Bisturí de aura (`aura_scalpel`) | `golpe` | Avanzado | Una hoja de luz más fina que un dedo | Tres toques que se quedan dibujados sobre el cuerpo; con el tercero se juntan, y por dentro se le encienden las venas |
-| Pulso perfecto (`perfect_pulse`) | `cuerpo` | Avanzado | Un tambor de luz en el suelo, debajo de ti | Late cada 2 s. Si un Hatsu sale en el latido, el tambor salta y el anillo se ve desde lejos. El aro de la mira ya está hecho |
+| Patada de remolino (`whirl_kick`) · **en el juego** | `golpe` | Principiante | Una media luna a ras de suelo y otra de pie | Salto con giro y barrido a todos; si alguno cae, la segunda sale recta hacia donde miras |
+| Puños de brasa (`ember_fists`) · **en el juego** | `cuerpo` | Maestro | Los dos puños convertidos en brasas que gotean | Cada golpe seguido los enciende un grado más; al quinto, los antebrazos arden enteros y el suelo humea debajo. Si no pega, se apagan |
+| Ocho nodos (`eight_nodes`) · **en el juego** | `cuerpo` | Maestro | Ocho puntos de luz en fila por el cuerpo, de la tripa a la frente | Se abren de uno en uno, de abajo arriba, y cada uno suelta un chorro. Con el octavo revienta todo y te quedas dentro de una columna |
+| Puño de nodos (`node_fist`) · **en el juego** | `golpe` | Avanzado | Una mano abierta con un punto de luz en la palma | Entra sin empujar, el punto se apaga y una onda le sale al otro por la espalda |
+| Sesenta y cuatro golpes (`sixty_four`) · **en el juego** | `golpe` | Maestro | Un círculo partido en ocho en el suelo, con los dos dentro | Seis ráfagas, cada una con el doble de palmas que la anterior y más seguidas. Silencio, y la última le apaga el cuerpo entero |
+| Remolino (`aura_whirl`) · **en el juego** | `onda` | Maestro | Una peonza de aire más alta que tú | Giras sobre un pie, los anillos suben y lo que te tiran sale despedido por donde vino. Acaba en seco y te tambaleas |
+| Bisturí de aura (`aura_scalpel`) · **en el juego** | `golpe` | Avanzado | Una hoja de luz más fina que un dedo | Tres toques que se quedan dibujados sobre el cuerpo; con el tercero se juntan, y por dentro se le encienden las venas |
+| Pulso perfecto (`perfect_pulse`) · **en el juego** | `cuerpo` | Avanzado | Un tambor de luz en el suelo, debajo de ti | Late cada 2 s. Si un Hatsu sale en el latido, el tambor salta y el anillo se ve desde lejos. El aro de la mira ya está hecho |
 
 ### Lote 9
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Telaraña (`aura_web`) | `hilo` | Avanzado | Una tela de araña entera, con sus radios | Un hilo desde la muñeca; donde toca, se abre la tela. Atado, le da dos vueltas; de gancho, se tensa y tira de ti; cortando, es un abanico de hilos tirantes |
-| Espinas (`bone_thorns`) | `proyectil` | Avanzado | Un costillar que crece hacia delante | Cada tramo sale del anterior con un chasquido y a mitad de camino se abre en tres. De abrigo, salen de la espalda y los hombros y se erizan si te pegan |
-| Polvo de hierro (`iron_dust`) | `hilo` | Avanzado | Un brazo de limaduras con una mano demasiado grande | Se alarga, agarra y aprieta tres veces, y a cada una se le clavan más. Las púas salen del suelo de fuera adentro; el escudo son placas que giran; la arena se cierra como un puño |
-| Oro de araña (`spider_gold`) | `conjuro` | Maestro | Un chorro de oro líquido que se para en el aire con la forma ya hecha | Gotea de la mano, se estira en la forma elegida y se endurece de un golpe, con un brillo que la recorre. Cuanta más carga, más capas. Con toda, una telaraña de oro detrás de ti |
-| Maqueta (`scale_model`) | `conjuro` | Avanzado | Una casita de papel entre las manos | La despliegas, la sueltas, y crece hasta su tamaño de un tirón, con sus líneas de dibujo en el aire antes de ser de verdad. Al recogerse se pliega al revés |
-| Ramas (`branches`) | `hilo` | Avanzado | Una mano hecha de ramas que sale del suelo | Trepan en espiral por quien pillan, lo levantan y lo estampan. Con las otras dos, el tronco y las tablas salen con hojas, que se caen al acabar |
+| Telaraña (`aura_web`) · **en el juego** | `hilo` | Avanzado | Una tela de araña entera, con sus radios | Un hilo desde la muñeca; donde toca, se abre la tela. Atado, le da dos vueltas; de gancho, se tensa y tira de ti; cortando, es un abanico de hilos tirantes |
+| Espinas (`bone_thorns`) · **en el juego** | `proyectil` | Avanzado | Tres espinazos con todas sus costillas, que crecen hacia delante | Salen de la palma a la vez, tramo a tramo, y siguen a donde mires mientras crecen. De abrigo, salen de la espalda y los hombros y se erizan si te pegan. A la mano, se montan hueso a hueso |
+| Polvo de hierro (`iron_dust`) · **en el juego** | `hilo` | Avanzado | Un brazo de limaduras con una mano demasiado grande | Se alarga, agarra y aprieta tres veces, y a cada una se le clavan más. Las púas salen del suelo de fuera adentro; el escudo son placas que giran; la arena se cierra como un puño |
+| Oro de araña (`spider_gold`) · **en el juego** | `conjuro` | Maestro | Ocho patas de araña de oro que te salen de la espalda | Cargando, el oro gotea y salen las patas de dos en dos; con toda la carga, una telaraña detrás. El chorro se para en el aire con la forma ya hecha, las ocho golpean a la vez y se endurece. Se abren como una corona y llueve oro. En bloques, salpica, cuaja y al final se escurre |
+| Maqueta (`scale_model`) · **en el juego** | `conjuro` | Avanzado | Un plano abierto entre las manos, con una miniatura de papel encima | Un lápiz de aura dibuja las líneas en grande, el papel sube por ellas y se vuelve de verdad. Antes de acabarse, las líneas parpadean dos veces. Al recogerse se pliega al revés y queda un rollo |
+| Ramas (`branches`) · **en el juego** | `hilo` | Avanzado | Una mano hecha de ramas que sale del suelo | Una raíz corre por debajo, la mano sale abierta detrás de quien pilla, se le cierra por encima y se vuelca hacia delante. Con las otras dos, el tronco y las tablas salen con hojas, que se caen al acabar |
 
 ### Lote 10
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Campo de niebla (`mist_field`) | `zona` | Avanzado | Un banco de niebla con cuerpo, como una nube posada en el suelo | Sale de ti rodando por el suelo, se amontona en el borde y se queda respirando. Dentro se mueven sombras que no son nadie. Se abre a jirones |
-| Mar abierto (`open_sea`) | `onda` | Maestro | Una pared de agua en círculo que se abre desde tus pies | Un silencio, el agua sube en corro y te levanta. Las olas son murallas con cresta; la columna sube girando. Al acabar se va por el centro, como por un desagüe |
-| Señor del elemento (`element_lord`) | `onda` | Avanzado | Siete coronas distintas, una por elemento | El elemento se aprieta encima de la mano y estalla a su manera: el fuego sube, el agua rompe, el hielo cruje, el veneno se arrastra, el rayo salta, el viento gira y la tierra se levanta. Luego te queda un aro pequeño suyo |
-| Hilo de vida (`life_thread`) | `hilo` | Maestro | Una aguja enorme que cose el aire entre los tuyos | Da una puntada en cada uno, el hilo se tensa y late despacio. Cuando alguien va a morir, todo el hilo corre hacia él, hace un nudo, lo levanta y se rompe |
-| Topo (`mole`) | `zona` | Principiante | Un montón de tierra que corre | Te hundes de un giro, el montón abre un surco y, al salir, el suelo revienta hacia arriba con quien tenga encima |
-| Espejismos (`mirages`) | `zona` | Avanzado | El suelo roto como un espejo, con negro debajo | Se raja, los trozos caen y queda un agujero que no existe. Tus tres copias salen de tus propios trozos. A quien cree morirse se le parte el cuerpo en cachos y se los queda mirando |
+| Campo de niebla (`mist_field`) · **en el juego** | `zona` | Avanzado | Un banco de niebla con cuerpo, como una nube posada en el suelo | Sale de ti rodando por el suelo, se amontona en el borde y se queda respirando. Dentro se mueven sombras que no son nadie. Se abre a jirones |
+| Mar abierto (`open_sea`) · **en el juego** | `onda` | Maestro | Una pared de agua en círculo que se abre desde tus pies | Un silencio, el agua sube en corro y te levanta. Las olas son murallas con cresta; la columna sube girando. Al acabar se va por el centro, como por un desagüe |
+| Señor del elemento (`element_lord`) · **en el juego** | `onda` | Avanzado | Siete coronas distintas, una por elemento | El elemento se aprieta encima de la mano y estalla a su manera: el fuego sube, el agua rompe, el hielo cruje, el veneno se arrastra, el rayo salta, el viento gira y la tierra se levanta. Luego te queda un aro pequeño suyo |
+| Hilo de vida (`life_thread`) · **en el juego** | `hilo` | Maestro | Una aguja enorme que cose el aire entre los tuyos | Da una puntada en cada uno, el hilo se tensa y late despacio. Cuando alguien va a morir, todo el hilo corre hacia él, hace un nudo, lo levanta y se rompe |
+| Topo (`mole`) · **en el juego** | `zona` | Principiante | Un montón de tierra que corre | Te hundes de un giro, el montón abre un surco y, al salir, el suelo revienta hacia arriba con quien tenga encima |
+| Espejismos (`mirages`) · **en el juego** | `zona` | Avanzado | El suelo roto como un espejo, con negro debajo | Se raja, los trozos caen y queda un agujero que no existe. Tus tres copias salen de tus propios trozos. A quien cree morirse se le parte el cuerpo en cachos y se los queda mirando |
 
 ### Lote 11
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Tinta viva (`living_ink`) | `conjuro` | Avanzado | Un trazo de pincel en el aire que se vuelve animal | Un tigre de tinta a brochazos, un pájaro con alas de pincelada y tres ratones que son una gota con patas. Andando dejan manchas, y al acabar se corren como con la lluvia |
-| Papel (`paper_folding`) | `conjuro` | Avanzado | Una hoja que se dobla sola en el aire | Cuatro dobleces secos y sale. La grulla aletea, el avión va recto, la rana salta y el muñeco se queda de pie con los brazos abiertos. Al llegar se desdobla y se ve lo que llevaba escrito |
-| Flauta de las tres bestias (`three_beast_flute`) | `conjuro` | Maestro | Tres bestias enormes agachadas detrás de quien toca, con una partitura de luz entre las cuatro | Cada nota despierta a una: la ancha de tres bocas, la larga que escupe y la que cae desde arriba. Hilos de música las unen a la flauta; si te mueves se aflojan, y las tres van a su aire |
-| Dos en uno (`two_in_one`) | `cuerpo` | Avanzado | Tu sombra metiéndose en la de otro | Te estiras, entras por su pecho y los ojos se le encienden de tu color. Al salir te despegas de su espalda; si ha muerto contigo dentro, sales despedido y a oscuras |
-| Ritual de sangre (`blood_rite`) | `zona` | Maestro | Un círculo de sangre con dos redondeles unidos por una raya | Se dibuja solo desde tus pies, apuntando siempre a tu rival. En cada corte el círculo se enciende, se te ve el hueso un instante y al otro le aparece la misma herida por un hilo. Al acabar se seca y se levanta en escamas |
-| Cinco corazones (`five_hearts`) | `golpe` | Maestro | Cinco corazones flotando a la espalda, como máscaras | La mano entra en el pecho sin herida y se queda el latido. Si cae, su corazón se le va, llega a tu mano y se coloca detrás de ti. Al gastarlo se le abre una cara y se deshace; si te salva, uno se te mete en el pecho y te levanta |
+| Tinta viva (`living_ink`) · **en el juego** | `conjuro` | Avanzado | Un trazo de pincel en el aire que se vuelve animal | Un tigre de tinta a brochazos, un pájaro con alas de pincelada y tres ratones que son una gota con patas. Andando dejan manchas, y al acabar se corren como con la lluvia |
+| Papel (`paper_folding`) · **en el juego** | `conjuro` | Avanzado | Una hoja que se dobla sola en el aire | Cuatro dobleces secos y sale. La grulla aletea, el avión va recto, la rana salta y el muñeco se queda de pie con los brazos abiertos. Al llegar se desdobla y se ve lo que llevaba escrito |
+| Flauta de las tres bestias (`three_beast_flute`) · **en el juego** | `conjuro` | Maestro | Tres bestias enormes agachadas detrás de quien toca, con una partitura de luz entre las cuatro | Cada nota despierta a una: la ancha de tres bocas, la larga que escupe y la que cae desde arriba. Hilos de música las unen a la flauta; si te mueves se aflojan, y las tres van a su aire |
+| Dos en uno (`two_in_one`) · **en el juego** | `cuerpo` | Avanzado | Tu sombra metiéndose en la de otro | Te estiras, entras por su pecho y los ojos se le encienden de tu color. Al salir te despegas de su espalda; si ha muerto contigo dentro, sales despedido y a oscuras |
+| Ritual de sangre (`blood_rite`) · **en el juego** | `zona` | Maestro | Un círculo de sangre con dos redondeles unidos por una raya | Se dibuja solo desde tus pies, apuntando siempre a tu rival. En cada corte el círculo se enciende, se te ve el hueso un instante y al otro le aparece la misma herida por un hilo. Al acabar se seca y se levanta en escamas |
+| Cinco corazones (`five_hearts`) · **en el juego** | `golpe` | Maestro | Cinco corazones flotando a la espalda, como máscaras | La mano entra en el pecho sin herida y se queda el latido. Si cae, su corazón se le va, llega a tu mano y se coloca detrás de ti. Al gastarlo se le abre una cara y se deshace; si te salva, uno se te mete en el pecho y te levanta |
 
 <!-- fin de las tablas -->
+
+### Lo que estrenó el lote 11
+
+Son cosas que puede pedir cualquier dibujo nuevo (`HatsuFx`); `HatsuRenderer` las llena:
+
+| El dibujo dice… | Y recibe… | Lo usa |
+|---|---|---|
+| `summons()` | `c.others`: las criaturas que acaba de sacar, en su orden. Si se van todas, el dibujo acaba solo | Tinta, Papel, Flauta |
+| `bites()` | `c.tracks`: por dónde va cada criatura y dónde pega | Flauta, Ritual |
+| `faces()` | El dibujo gira con quien lo lanza | Flauta |
+| `poses(c)` | El gesto que se mantiene por debajo de los demás | Flauta, andando y quieto |
+| `springs(modo)` | El gesto de ese aviso, aunque el Hatsu no se haya lanzado | Cinco corazones |
+| `carries(…)` | Se dibuja sin lanzar nada, a la espalda de quien lo lleva en la barra. Con su fila en el Vestuario para esconderlo (`RobeExtra.HEARTS`) | Cinco corazones |
+| `c.eyes` y `c.spread` | Dónde tiene los ojos y cuánto mide el cuerpo en el que vas | Dos en uno |
+| `c.kept` y `c.front` | Los corazones que tenía **antes** de gastar uno y, al ganarlo, ya con el nuevo | Cinco corazones |
+
+**Una criatura que sale de un dibujo** es un `Kind` de `ConjuredEntity` con su `Body`: modelo, escala, cuándo se la empieza a ver, cuándo acaba de formarse y cuánto tarda en deshacerse. La pinta
+`ConjuredBody`, y al irse la acaba de deshacer `ConjuredGhosts`, que ya no es una criatura: solo se ve. Con `visuals_3d` apagado salen los animales teñidos de siempre.
+
+### Las tres bestias de la Flauta
+
+Son tres instrumentos, y así se sabe de quién son aunque no haya nadie tocando. Ninguna tiene ojos: tienen agujeros, como los que tapa con los dedos quien toca, y se encienden
+cuando la flauta las llama.
+
+| | Bestia | Instrumento | En negro | Cómo ataca |
+|---|---|---|---|---|
+| 🔀 | La ancha de tres bocas (`flute_drum`) | Un tambor | Baja y ancha, con una corona de clavijas y una maza en la cola | Dos golpes en su propio lomo son el aviso. Muerde con la boca del medio y con dos castañuelas |
+| 🔀 | La larga que escupe (`flute_horn`) | Una trompeta | Larga, con la boca en forma de campana, un aro en la grupa y la boquilla en la punta de la cola | Coge aire pistón a pistón, con la campana cerrada y el saco hinchado. Sopla y se abre de golpe |
+| 🔀 | La que cae desde arriba (`flute_harp`) | Un arpa | Un ave de patas largas: cada ala es un arpa, la cola es una lira y lleva una voluta en la cabeza | Al saltar (`leap`) le suenan las cuerdas de la larga a la corta: es el aviso. Cae con las garras y de un aletazo lo levanta |
+
+![La ancha de tres bocas: cuatro vistas, en silueta y sus seis animaciones. Dibujo de Blockbench, no del juego](../img/modelo-flute-drum.png)
+
+![La larga que escupe: cuatro vistas, en silueta y sus siete animaciones. Dibujo de Blockbench, no del juego](../img/modelo-flute-horn.png)
+
+![La que cae desde arriba: cuatro vistas, en silueta y sus ocho animaciones. Dibujo de Blockbench, no del juego](../img/modelo-flute-harp.png)
+
+- **Lo que comparten** está en `flauta.js`: los colores de la familia, los agujeros (`hole`), la melodía con la que se encienden (`tune`), las piezas (`kit`: pata, zarpa,
+  diente, tubo de ocho caras) y los movimientos que tiemblan o se sacuden (`moves`).
+- **Animaciones** (`flauta`, en `tipos.json`): `idle`, `walk`, `run`, `attack`, `nip` (el mordisco corto de cuando van a su aire), `born` (al llamarla) y `gone` (al irse). En `attack` las bocas se cierran a los 0,6 s, lo que ya tarda el
+  juego desde que avisa.
+- **La del arpa lleva una más**, `leap`: se pone mientras está en el aire y aguanta hasta que cae. `attack` empieza ya con las garras encima, porque ahí pega en cuanto llega.
+- **En el juego:** la luz va teñida con el aura de quien toca. Con `visuals_3d` apagado salen los cuerpos de Cerbero, Hidra y Grifo, como antes. La primera se llama ya «La de tres bocas».

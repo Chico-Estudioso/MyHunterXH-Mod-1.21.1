@@ -515,6 +515,69 @@ public final class Pieces {
         }
     }
 
+    /**
+     * Un hueso repetido por un camino y estirado de punto a punto, para que no se vean las juntas: una rama, un espinazo, un brazo de limaduras. El hueso va hacia -z.
+     *
+     * @param px    lo que mide de largo
+     * @param wide  lo gordo que es en cada punto, 1 como en el modelo: 0 es donde empieza y 1, donde acaba
+     * @param twist lo que gira cada uno sobre sí mismo respecto al de antes
+     */
+    public static void grown(Stage s, String model, String bone, double px, double[][] path, java.util.function.DoubleUnaryOperator wide, double twist, int tint, int shine, double glow) {
+        for (int i = 0; i + 1 < path.length; i++) {
+            double[] d = sub(path[i + 1], path[i]);
+            double l = length(d), w = wide.applyAsDouble((i + 0.5) / (path.length - 1));
+            if (l < 0.001 || w <= 0.02) continue;
+            s.bone(model, bone, mul(facing(lerp(path[i], path[i + 1], 0.5), d, i * twist), scale(PX * w, PX * w, l * 1.12 / px)), tint, shine, glow);
+        }
+    }
+
+    /** Dónde estaba hace un rato una de las criaturas que ha sacado: {@code when}, en segundos desde que se suelta. El sitio más cercano que se recuerde, o null. */
+    public static double[] was(Cast c, int which, double when) {
+        double[] best = null;
+        for (double[] p : c.tracks) if ((int) p[4] == which && (best == null || Math.abs(c.t - p[3] - when) < Math.abs(c.t - best[3] - when))) best = p;
+        return best;
+    }
+
+    /** El principio de un camino, hasta {@code go} de 0 a 1. */
+    public static double[][] upto(double[][] path, double go) {
+        double far = clamp(go) * (path.length - 1);
+        int whole = (int) far;
+        if (whole >= path.length - 1) return path;
+        double[][] out = java.util.Arrays.copyOf(path, whole + 2);
+        out[whole + 1] = lerp(path[whole], path[whole + 1], far - whole);
+        return out;
+    }
+
+    /**
+     * Una telaraña: los radios, desiguales, y una sola vuelta larga de dentro afuera que cuelga un poco entre radio y radio. No se mete en el suelo.
+     *
+     * @param r    hacia dónde cae su derecha, con el largo del radio; {@code u}, lo de arriba
+     * @param grow lo que lleva tejido, de 0 a 1: primero los radios y luego la vuelta
+     * @param from el primer radio y {@code many}, cuántos se dibujan de los {@code spokes}: todos, o un abanico
+     */
+    public static void web(Stage s, Cast c, double[] mid, double[] r, double[] u, int spokes, int from, int many, int rings, double grow, double wide, double alpha) {
+        if (alpha <= 0.02 || grow <= 0) return;
+        double out = smooth(grow * 2.2), turn = clamp(grow * 1.6 - 0.5) * rings;
+        boolean whole = many >= spokes;
+        for (int i = from; i < from + many; i++) strand(s, c, new double[][] {mid, webbed(s, c, mid, r, u, spokes, i, out)}, wide * 1.25, alpha);
+        for (int j = 0; j < rings; j++) for (int i = from; i < from + many - (whole ? 0 : 1); i++) {
+            double f = (j + (i - from) / (double) many) / rings, go = whole ? turn - f * rings : turn - j;
+            if (go <= 0) continue;
+            double near = 0.14 + 0.80 * (whole ? f : j / (double) rings), next = near + (whole ? 0.80 / rings / many : 0);
+            double[] a = webbed(s, c, mid, r, u, spokes, i, near), b = webbed(s, c, mid, r, u, spokes, i + 1, next), half = lerp(lerp(a, b, 0.5), mid, 0.085);
+            strand(s, c, go >= 1 ? new double[][] {a, half, b} : new double[][] {a, lerp(a, half, go)}, wide * 0.8, alpha);
+        }
+    }
+
+    /** Un punto del radio {@code i} de una telaraña, a {@code far} del centro. */
+    public static double[] webbed(Stage s, Cast c, double[] mid, double[] r, double[] u, int spokes, int i, double far) {
+        int k = Math.floorMod(i, spokes);
+        double a = (i + 0.45 * (AuraPainter.rnd(c.seed + k, 31) - 0.5)) * 6.2832 / spokes, l = far * (0.86 + 0.28 * AuraPainter.rnd(c.seed + k, 37));
+        double[] p = add(add(mid, r, Math.cos(a) * l), u, Math.sin(a) * l);
+        double low = c.mine ? p[1] : s.floor(p[0], p[2]) + 0.03;
+        return p[1] >= low || mid[1] <= low ? p : lerp(mid, p, (mid[1] - low) / (mid[1] - p[1]));
+    }
+
     /** De los píxeles de un hueso a su sitio en el modelo entero. {@code mid}: la altura del centro del modelo; {@code out}: cuánto se separan los huesos del centro, 1 si nada. */
     public static double[] seat(float[] pivot, double mid, double out) { return move(pivot[0] * out, (pivot[1] - mid) * out, pivot[2] * out); }
 
@@ -528,5 +591,38 @@ public final class Pieces {
     public static double[] bend(double[] a, double[] b, double[] c, double[] d, double u) {
         double[] p = lerp(a, b, u), q = lerp(b, c, u), r = lerp(c, d, u);
         return lerp(lerp(p, q, u), lerp(q, r, u), u);
+    }
+
+    /** Un punto de luz, redondo a fuerza de cuadros: el halo, el color y el blanco de dentro, cada uno un poco más cerca de quien mira. */
+    public static void bulb(Stage s, double[] at, double r, int rgb, double alpha) {
+        if (r <= 0.004 || alpha <= 0.02) return;
+        double[] near = norm(sub(s.eye(), at));
+        double[][] sizes = {{1.9, 0.9, 0.30}, {1.15, 0.62, 0.95}, {0.62, 0.34, 1}};
+        for (int k = 0; k < 3; k++) for (int e = 0; e < 2; e++) {
+            double a = sizes[k][e] * r, b = sizes[k][1 - e] * r;
+            s.sprite(add(at, near, 0.012 * k + 0.003 * e), a, b, plain(k == 2 ? 0xFFFFFF : rgb), 0xFFFFFF, alpha * sizes[k][2]);
+        }
+    }
+
+    /** Un hilo de luz lisa por un camino: no cambia de grosor ni parpadea. */
+    public static void line(Stage s, double[][] path, double wide, int rgb, double alpha) { for (int i = 0; i + 1 < path.length; i++) if (length(sub(path[i + 1], path[i])) > 0.001) ribbon(s, path[i], path[i + 1], wide, plain(rgb), alpha); }
+
+    /** El punto de un camino, de 0 a 1. */
+    public static double[] spot(double[][] path, double u) { double x = u * (path.length - 1); int i = Math.min(path.length - 2, (int) x); return lerp(path[i], path[i + 1], x - i); }
+
+    /** Un arco, en el plano de {@code r} y {@code u}. De {@code a} a {@code b}, en vueltas. */
+    public static double[][] arc(double[] mid, double[] r, double[] u, double radius, double a, double b, int many) {
+        double[][] out = new double[many + 1][];
+        for (int i = 0; i <= many; i++) { double t = (a + (b - a) * i / many) * 6.2832; out[i] = add(add(mid, r, radius * Math.cos(t)), u, radius * Math.sin(t)); }
+        return out;
+    }
+
+    /** El cuerpo de quien lo lanza, de un solo color: cada pieza un poco más gorda que la suya, por encima de la ropa. */
+    public static void coat(Stage s, Cast c, int tint) {
+        for (int i = 0; i < 6; i++) {
+            double[] b = Doll.BOX[i];
+            double x = b[0] + b[3] / 2, y = b[1] + b[4] / 2, z = b[2] + b[5] / 2;
+            s.limb(i, mul(c.body[i], mul(mul(move(x, y, z), scale(1.10, 1.03, 1.16)), move(-x, -y, -z))), tint);
+        }
     }
 }

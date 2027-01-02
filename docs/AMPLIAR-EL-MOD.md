@@ -261,7 +261,7 @@ La postura de quien juega al lanzar algo. Hay dos clases: **cargado**, que se ag
 - **El último de la lista, siempre.** Por la red viaja su número de orden: en medio, movería los de detrás.
 - **Los dos `.json` los escribe el script.** Lo que se retoque en ellos a mano se pierde la próxima vez. Para verlo sin tocar el mod: `python3 art_templates/player_animations/generar.py <carpeta>`.
 - **Si lo usa un Hatsu que se mantiene, necesita `.channel`.** No lo mira ninguna prueba.
-- **El de un solo Hatsu** se ensaya con su dibujo en `art_templates/hatsus/gestos.json`, y al aprobarse se apunta en `HATSUS`, dentro del script. Así se hicieron `rock` y `howl`.
+- **El de un solo Hatsu** se ensaya con su dibujo en `art_templates/hatsus/gestos.json`, y al aprobarse se apunta en `HATSUS`, dentro del script. Así se hicieron `rock`, `howl`, `flute`, `cut`, `catch` y `revive`. Uno que se mantiene andando lleva otro `.channel` con `_walk`, como `flute_walk`.
 - **Fotos:** los cargados salen solos en `ClientCheck`. Los rápidos, donde llama a `quick(…)`.
 - Cómo retocarlo en Blockbench y qué no puede hacer el cuerpo: [`LEEME.md`](blockbench/LEEME.md).
 

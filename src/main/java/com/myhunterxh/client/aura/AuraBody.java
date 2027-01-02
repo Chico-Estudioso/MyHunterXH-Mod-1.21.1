@@ -184,7 +184,7 @@ final class AuraBody {
 
     private static Focus[] held(CastFocus at, Limbs limbs, boolean right, float size) {
         return switch (at) {
-            case BODY, HOWL -> NOWHERE;
+            case BODY, HOWL, REVIVE -> NOWHERE;
             case PALMS, CLASP -> new Focus[] {limbs.right().with(limbs.left()).sized(size)};
             case LEAP, STRINGS, RAISE, GUARD -> new Focus[] {limbs.right().sized(size * 0.8F), limbs.left().sized(size * 0.8F)};
             default -> new Focus[] {limbs.arm(right).sized(size)};

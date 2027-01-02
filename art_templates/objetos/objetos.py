@@ -484,4 +484,53 @@ def nen_cuffs():
     return o
 
 
-ALL = [hunter_phone, hunter_card, silver_cup_leaf, hunter_computer, nen_book, card_book, hunter_profile, nameless_compass, continent_map, knotted_cord, porpora_key, ojo_de_aura, gacha_token, hunter_robe, hunting_knife, nen_knife, nen_cuffs]
+def bone_spike():
+    """La Púa de hueso de las Espinas: un fémur afilado que aún lleva su vértebra por guarda y las costillas a medio abrir. Se empuña por el cuello del hueso."""
+    o = held(Cosa("bone_spike"), "empuñar", first=((-20, -74, 10), (1.0, 3.4, -0.2), 0.62), third=((18, 90, 0), (0, 6.4, 0.6), 0.86), fixed=((0, 180, 45), (0, -1.5, 0), 0.72))
+    for n, (x, z) in enumerate(((-0.95, 0.3), (0.95, 0.3), (0, -0.9))):  # los nudos de la punta de un hueso
+        o.box(f"nudo_{n}", (x, -7.5, z), (1.7, 1.8 - 0.1 * n, 1.7), "bone", rot=("y", 45), tone=0.2 - 0.2 * n)
+    o.box("cuello", (0, -6.3, 0), (1.9, 1.3, 1.7), "bone", tone=-0.3)
+    o.box("puño", (0, -3.7, 0), (1.35, 5.4, 1.3), "bone", tone=-0.7)
+    for n in range(3):  # las vértebras de la empuñadura
+        o.box(f"anillo_{n}", (0, -5.0 + 1.55 * n, 0), (1.9, 0.75, 1.85), "bone", tone=0.3)
+    o.box("vertebra", (0, -0.3, 0), (3.0, 1.9, 2.5), "bone", tone=0.1)
+    o.box("vertebra_b", (0, -0.1, 0), (2.5, 2.5, 2.0), "bone", rot=("y", 45), tone=-0.5)
+    for s, grow in ((1, 1.0), (-1, 0.78)):  # dos costillas, una más corta que la otra: suben y se cierran hacia la hoja
+        k = "ab"[s < 0]
+        o.box(f"costilla_{k}0", (s * 2.3, 0.3, 0), (2.4, 1.05, 1.1), "bone", rot=("z", 22.5 * s), tone=0.1)
+        o.box(f"costilla_{k}1", (s * 3.55, 0.9 + 1.2 * grow, 0.02), (0.95, 2.9 * grow, 0.95), "bone", rot=("z", -22.5 * s), tone=0.4)
+        o.box(f"costilla_{k}2", (s * 3.75, 1.3 + 3.3 * grow, 0), (0.7, 2.2 * grow, 0.7), "bone", rot=("z", 22.5 * s), tone=0.8)
+    for n, (x, y, w, h, d) in enumerate(((0, 3.2, 2.5, 5.2, 1.5), (0.15, 7.9, 2.0, 4.8, 1.25), (0.45, 12.1, 1.45, 4.2, 1.0), (0.85, 15.4, 0.95, 3.2, 0.75), (1.2, 17.6, 0.5, 1.9, 0.5))):  # la hoja, que se va torciendo
+        o.box(f"hoja_{n}", (x, y, 0), (w, h, d), "bone", tone=0.1 + 0.15 * n)
+        if n < 4:
+            o.box(f"filo_{n}", (x - w / 2 - 0.15, y + 0.1, 0), (0.6, h - 0.5, 0.45), "bone", tone=1.6)
+        if n < 3:
+            o.box(f"surco_{n}", (x + 0.15, y, 0), (0.45, h - 1.0, d + 0.06), "bone", tone=-1.9, hide="east west up down")
+    for n in range(4):  # las espinas del lomo, cada vez más chicas
+        x, y, k = (1.55, 1.45, 1.35, 1.35)[n], 3.4 + 3.1 * n, 1 - 0.14 * n
+        o.box(f"espina_{n}", (x, y, 0), (0.95 * k, 2.3 * k, 0.8 * k), "bone", rot=("z", -45), tone=0.3)
+        o.box(f"espina_{n}b", (x + 1.05 * k, y + 1.25 * k, 0), (0.5 * k, 1.7 * k, 0.45 * k), "bone", rot=("z", -22.5), tone=1.2)
+    return o
+
+
+ALL = [hunter_phone, hunter_card, silver_cup_leaf, hunter_computer, nen_book, card_book, hunter_profile, nameless_compass, continent_map, knotted_cord, porpora_key, ojo_de_aura, gacha_token, hunter_robe, hunting_knife, nen_knife, nen_cuffs, bone_spike]
+
+# El dibujo del inventario de los que todavía no existen como objeto, a mano y de 16 × 16.
+DIBUJOS = {"bone_spike": ("""
+..............ow
+.............owb
+...........oowbo
+...........owbdo
+.........oowbdo.
+......o..owbdoo.
+......woowbdowo.
+.......owbbdo.o.
+....oo.owbdoowo.
+....owowbbdo.o..
+.....obwbdooo...
+......obbowwwo..
+.....owdbboooo..
+..oowdoobbo.....
+.owbdo..oo......
+.obdo...........
+""", {"o": "4f4230", "d": "a08d69", "b": "d8caa4", "w": "fffbec"})}

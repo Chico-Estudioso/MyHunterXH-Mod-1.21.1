@@ -45,6 +45,10 @@ import java.util.UUID;
  */
 public final class Burrow implements MauEffects.Active {
 
+    private static final String ID = "mole";
+    /** Cómo sale si lo sacan de un golpe: el suelo lo escupe, y no levanta a nadie. */
+    public static final int DUG = 1;
+
     /** Donde no hay nada que respetar. */
     private static final Object FREE = new Object();
     /** Ticks que aguanta sin suelo debajo: lo que dura bajar un escalón. */
@@ -80,7 +84,7 @@ public final class Burrow implements MauEffects.Active {
         UNDER.put(p.getUUID(), b);
         MauEffects.add(b);
         b.hide();
-        b.sound("block.rooted_dirt.break", 0.7F);
+        HatsuLook.sparks(ID, () -> b.sound("block.rooted_dirt.break", 0.7F));
     }
 
     /** El segundo toque. */
@@ -151,7 +155,7 @@ public final class Burrow implements MauEffects.Active {
             return false;
         }
         hide();
-        if (floor != null) level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, floor), p.getX(), p.getY() + 0.1, p.getZ(), 8, 0.35, 0.05, 0.35, 0.05);
+        if (floor != null) HatsuLook.sparks(ID, () -> level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, floor), p.getX(), p.getY() + 0.1, p.getZ(), 8, 0.35, 0.05, 0.35, 0.05));
         if (age % 6 == 0) sound("block.rooted_dirt.step", 0.6F);
         return true;
     }
@@ -169,9 +173,8 @@ public final class Burrow implements MauEffects.Active {
         if (!UNDER.remove(p.getUUID(), this)) return;
         Vec3 other = chosen ? across() : null;
         if (other != null) p.teleportTo(other.x, other.y, other.z);
-        if (!chosen) spend();
         List<LivingEntity> above = Aim.near(level, p.position(), UNDER_FOOT, p);
-        HatsuTechnique.asHatsu("mole", () -> {
+        HatsuTechnique.asHatsu(ID, () -> {
             for (LivingEntity t : above) {
                 t.invulnerableTime = 0;
                 if (!t.hurt(p.damageSources().playerAttack(p), damage) || Boss.is(t)) continue;
@@ -179,11 +182,14 @@ public final class Burrow implements MauEffects.Active {
                 t.hurtMarked = true;
             }
         });
-        HatsuLook.blow(p, "mole").all(above).again().send();
+        HatsuLook.blow(p, ID).all(above).again().send();
+        if (!chosen) spend(); // después del aviso: al gastarse se da por acabado
         BlockState dirt = floor(p);
-        if (dirt != null) level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, dirt), p.getX(), p.getY() + 0.3, p.getZ(), 50, 0.6, 0.4, 0.6, 0.2);
-        sound("block.rooted_dirt.break", 0.9F);
-        HatsuLook.sound(level, p.position(), ModSounds.vanilla("entity.warden.emerge"), 0.4F, 1.8F);
+        HatsuLook.sparks(ID, () -> {
+            if (dirt != null) level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, dirt), p.getX(), p.getY() + 0.3, p.getZ(), 50, 0.6, 0.4, 0.6, 0.2);
+            sound("block.rooted_dirt.break", 0.9F);
+            sound("entity.warden.emerge", 0.4F, 1.8F);
+        });
     }
 
     /** Ha salido sin pulsar: la recarga empieza ahora, y no cuando caduque el segundo toque. */
@@ -196,7 +202,8 @@ public final class Burrow implements MauEffects.Active {
         NenCapabilityProvider.sync(p);
     }
 
-    private void sound(String what, float pitch) { HatsuLook.sound(level, p.position(), ModSounds.vanilla(what), 1.0F, pitch); }
+    private void sound(String what, float pitch) { sound(what, 1, pitch); }
+    private void sound(String what, float volume, float pitch) { HatsuLook.sound(level, p.position(), ModSounds.vanilla(what), volume, pitch); }
 
     // ── Lo que le llega ───────────────────────────────────────────────────────
 
@@ -211,13 +218,14 @@ public final class Burrow implements MauEffects.Active {
     /** Lo sacan de un golpe: sale sin dar a nadie. */
     private void dig() {
         if (!UNDER.remove(p.getUUID(), this)) return;
+        HatsuLook.blow(p, ID).mode(DUG).again().send();
         spend();
-        sound("block.rooted_dirt.break", 1.2F);
+        HatsuLook.sparks(ID, () -> sound("block.rooted_dirt.break", 1.2F));
     }
 
     /** Bajo tierra no se pelea: si algo suyo hace daño a alguien, ya está fuera. */
     static void struck(DamageSource source) {
-        if (source.getEntity() instanceof ServerPlayer by && isUnder(by) && HatsuTechnique.isCasting() && !HatsuTechnique.casting().equals("mole")) UNDER.get(by.getUUID()).dig();
+        if (source.getEntity() instanceof ServerPlayer by && isUnder(by) && HatsuTechnique.isCasting() && !HatsuTechnique.casting().equals(ID)) UNDER.get(by.getUUID()).dig();
     }
 
     static void clear() { UNDER.clear(); }

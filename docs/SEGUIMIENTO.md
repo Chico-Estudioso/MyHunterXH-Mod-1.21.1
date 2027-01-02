@@ -12,6 +12,17 @@
 | **Siguiente** | Por orden del autor (2027-01-01): **[el bloque grande](DISENO-BLOQUE-GRANDE.md)**, con la ficha única, los rivales que piensan, los 24 Hatsus y [el nuevo renacer](DISENO-RENACER.md) ya hechos: también [los instructores](GUION-INSTRUCTORES.md), viejos y nuevos, y [el Coliseo y cómo pelean](DISENO-MAESTRIA.md). **[Las Maus](DISENO-MAU.md) ya están en el código**, a falta de su dibujo. **Ahora, [las nueve familias](DISENO-LINAJES.md)** · en Blockbench, por orden del autor (2026-12-31), [los siete jefes](blockbench/JEFES.md): Uvogin, Meruem, Neferpitou, Pouf, Razor, Hisoka e Illumi ya tienen cuerpo (#354) y pelean con él (#371). En [los encargos](blockbench/ENCARGOS.md) esperan los seis Hatsus de la aldea. [Las seis alfas](blockbench/ALFAS.md) ya tienen cuerpo (#357) y pelean con él en su caza (#362) |
 | **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · [los tres últimos renaceres](GUION-LOS-TRES-ULTIMOS.md), con [las tres familias](PROPUESTA-FAMILIAS.md) dentro: es la siguiente fase del mod · las fases 8 a 11, después de tu origen. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · conectar la transformación al vínculo cuando se retome |
 | **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** No queda ninguna que frene el trabajo. Cuando quiera, **[la tabla de nombres](NOMBRES-POR-REPASAR.md)** (SK7): 78 propuestas para cambiar o dejar · **[los personajes que esperan nombre o skin](PERSONAJES-PENDIENTES.md)**, que va rellenando él · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar la colección y el vínculo** (TB1–TB3) · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296, T300–T494, T500–T558, T570–T606, T611–T652, T654–T678, T690–T742, T746–T772 y T780–T809 |
+- 🔀 **Lote 11 de Hatsus (criaturas y rituales), el último de los nuevos, aprobado por el autor y en el juego** (2027-01-02, #375): Tinta viva, Papel,
+  la Flauta con [sus](img/modelo-flute-drum.png) [tres](img/modelo-flute-horn.png) [bestias](img/modelo-flute-harp.png), Dos en uno, Ritual de sangre y Cinco corazones.
+  Ensayos, no fotos del juego: [Tinta](img/hatsu-lote11-1.jpg), [Papel](img/hatsu-lote11-2.jpg), [Flauta y Dos en uno](img/hatsu-lote11-3.jpg), y [Ritual y Corazones](img/hatsu-lote11-4.jpg).
+  **Con esto, los 100 Hatsus tienen su dibujo.** Nadie ha visto estos seis en el juego: [qué mirar](CAPTURAS-PENDIENTES.md#los-del-lote-11). Después, el modelo del Arma con voluntad y las veinticuatro Maus.
+- 🔀 **Lote 10 de Hatsus (sitios y engaños), aprobado por el autor y en el juego**, en la rama `claude/blockbench-hatsus-10` (2027-01-01).
+  Son seis, con todas sus maneras: [Campo de niebla y Mar abierto](img/hatsu-lote10-1.jpg), [Señor del elemento](img/hatsu-lote10-2.jpg), e [Hilo de vida, Topo y Espejismos](img/hatsu-lote10-3.jpg). Son ensayos y no fotos del juego. Nadie los ha visto en el juego ni ha oído sus sonidos: [qué mirar](CAPTURAS-PENDIENTES.md#los-del-lote-10). Su PR se abre cuando se junte el #372 o el #373: el autor quiere dos abiertos como mucho.
+- 🔀 **Lote 9 de Hatsus (materia), aprobado por el autor y en el juego**, en la rama `claude/blockbench-hatsus-9` (2027-01-01).
+  Son seis, con todas sus maneras: [Telaraña](img/hatsu-lote9-1.jpg), [Espinas y Polvo de hierro](img/hatsu-lote9-2.jpg), [Oro de araña](img/hatsu-lote9-3.jpg), [Maqueta](img/hatsu-lote9-4.jpg) y [Ramas](img/hatsu-lote9-5.jpg). Son ensayos y no fotos del juego. Nadie los ha visto en el juego ni ha oído sus sonidos: [qué mirar](CAPTURAS-PENDIENTES.md#los-del-lote-9).
+  [La Púa de hueso](img/objeto-bone-spike.jpg), la que se lleva en la mano, ya tiene modelo y dibujo de inventario (`bone_spike`). **La engancha la otra sesión**: registrar el objeto y darlo en `Thorns.draw` en vez del hueso de Minecraft.
+- 🔀 **Lote 8 de Hatsus (golpes y cuerpo), aprobado por el autor y en el juego**, en la rama `claude/blockbench-hatsus-8` (2027-01-01, #372).
+  Son ocho: [los cuatro primeros](img/hatsu-lote8-1.jpg) y [los otros cuatro](img/hatsu-lote8-2.jpg), que son ensayos y no fotos del juego. Nadie los ha visto en el juego ni ha oído sus sonidos: [qué mirar](CAPTURAS-PENDIENTES.md#los-del-lote-8).
 
 ## Cómo se lee
 
@@ -1639,6 +1650,102 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 
 - La ficha de Mods y el paquete de recursos llevan el nombre completo y el icono que eligió el autor. Los menús usan Nen Reborn en ambos idiomas.
 - El archivo distribuido se llama `NenReborn-<minecraft>-<versión>.jar`. Las partidas y la configuración siguen usando `myhunterxh`.
+
+### 2027-01-02 — Lo que dijo la prueba completa del lote 11 (#375)
+
+- **Hecho, un fallo de verdad:** los Ocho nodos, al cerrarse sin nadie delante, se quedaban dibujados hasta que se acababa su tiempo. Ya se quitan en cuanto se cierran (`HatsuRenderer`).
+- **Hecho, cuatro de la propia prueba:** la Niebla, los Espejismos y el muñeco de papel duran más de lo que esperaba la foto, y los enemigos de la foto en Zetsu no los huelen los ratones de la Tinta ni se quedan dentro de un Espejismo. Ahora espera lo que dura cada uno.
+- **Queda, y es de la otra sesión:** tres avisos que no salen de los dibujos. Vienen de `claude/dreamy-fermi-vBH6i`, donde aún no se habían visto porque su prueba se paraba antes de llegar a ellos. En la última en verde, la del #371, los tres pasaban:
+  - `isla`: a Neferpitou potenciada, a nivel 75, no se le gana en cinco minutos (le queda el 34 %).
+  - `isla`: fundirse contra un jefe quita de más con Fénix, Kukulkán, Dragón y Pegaso. De media, 1,31 veces lo que se hace sin fundirse.
+  - `cliente (edificios)`: en la Sede hay ocho carteles colgados y su plano tiene diez.
+
+### 2027-01-02 — El lote 11, en el juego (#375)
+
+- **Decidido por el autor:** el lote 11 vale. Se engancha, se pasa la prueba completa y se junta a la rama de la otra sesión; llega a `main` con la #371.
+- **Hecho:** los seis dibujos, con sus avisos. **Ya no queda ningún Hatsu con partículas: 100 de 100.**
+- **Hecho:** las diez criaturas de Tinta, Papel y Flauta tienen su cuerpo. Salen del dibujo que las hace, andan al paso que toca y se deshacen a su manera: la tinta se corre y el papel se hace confeti.
+- **Hecho:** cuatro gestos nuevos (tocar la flauta, quieto y andando; cortarse; coger al vuelo y revivir), por fuera y por tus ojos.
+- **Hecho:** los corazones ganados se ven a la espalda de cualquiera que lleve el Hatsu en la barra. **Se pueden esconder:** hay una fila nueva en el Vestuario, que solo le sale a quien sabe ese Hatsu.
+- **Hecho:** «La de tres cabezas» se llama ahora «La de tres bocas».
+- **Avisos nuevos del servidor, solo para que se vea; ni daño ni tiempos cambian:** si el corte del Ritual te lo has hecho tú o te lo han hecho, desde dónde entras en Dos en uno, qué corazones
+  lleva cada cual y el momento en que una bestia coge impulso.
+- **Comprobado fuera del juego:** compila, los modelos están enteros y los Hatsus de antes salen idénticos. Parecía que habían cambiado muchos: era la piel nueva del Cazador Renegado, que hace de rival en los ensayos. Con la de antes
+  salían todos iguales, y las huellas se han guardado otra vez con la nueva.
+- **Sin comprobar** 🔀: nadie los ha visto en el juego ni ha oído sus sonidos.
+- **Para la otra sesión, sin prisa:** la bestia de la trompeta sale a menos de tres bloques, justo delante: tapa la mira.
+- **Sigue:** mirar las fotos de la nube. Después, el modelo del Arma con voluntad y la Campana, la primera Mau.
+
+### 2027-01-02 — Criaturas y rituales: el lote 11, dibujado
+
+- **Aprobadas por el autor:** la trompeta de la Flauta, y seguir con el resto.
+- **Hecho:** el arpa (`flute_harp`), la flauta en la mano y su gesto, quieto y andando; Tinta viva y Papel, con sus siete criaturas pequeñas; Dos en uno; Ritual de sangre, con su gesto de cortarse; y Cinco
+  corazones, con dos gestos: coger al vuelo y revivir.
+- **Cinco corazones se ven a la espalda** mientras se tiene elegido: uno por cada corazón ganado, del color de su tipo y con su máscara.
+- **Nada de esto está en el juego** 🎨. Faltan engancharlo y las fotos en la nube. Los cinco gestos nuevos solo están en el ensayo (`gestos.json`).
+- **Comprobado fuera del juego:** compila, Blockbench abre y guarda los modelos, ninguna pieza suelta y todos los Hatsus de antes salen idénticos.
+- **Para la otra sesión, sin prisa:** en Dos en uno, el aviso de entrar llega cuando ya estás en el sitio de la criatura, así que el dibujo no sabe de dónde venías y se lo inventa: saldría mejor con `.at(…)` del sitio de antes.
+  Y la bestia de la trompeta sale a menos de tres bloques, justo delante: tapa la mira.
+- **Sigue:** el visto bueno del autor. Después, engancharlo, el modelo del Arma con voluntad y la Campana, la primera Mau.
+
+### 2027-01-01 — La segunda bestia de la Flauta: la larga que escupe
+
+- **Decidido por el autor:** la de tres bocas vale. Ahora se dibujan la trompeta, el arpa y los otros cinco Hatsus del lote 11; engancharlos, después.
+- **Hecho:** la trompeta (`flute_horn`): respira con un fuelle, toca con tres pistones y la boca es una campana que se cierra al coger aire y se abre al soplar. Siete animaciones; la
+  nueva, `nip`, es el mordisco corto, y la tiene también la de tres bocas.
+- **Hecho:** las piezas que comparten las bestias (patas, zarpas, dientes, tubos y temblores) pasan a `flauta.js`.
+- **Comprobado fuera del juego:** ninguna pieza suelta y todos los Hatsus de antes salen iguales. En el juego no está: no se ha enganchado.
+- **Sigue:** el arpa; la flauta en la mano, su gesto y su dibujo; Tinta viva, Papel, Dos en uno, Ritual de sangre y Cinco corazones. Con el lote entero, se le enseña al autor.
+- **Después, encargo nuevo del autor:** el aspecto de las veinticuatro Maus. Primero solo la Campana. Su documento y `maus.json` todavía no estaban subidos este día.
+
+### 2027-01-01 — La primera bestia de la Flauta
+
+- **Hecho:** la ancha de tres bocas, con su cuerpo, seis animaciones y [su lámina](img/modelo-flute-drum.png). Es la primera pieza del lote 11.
+- **Decidido:** las tres bestias son tres instrumentos: un tambor, una trompeta y un arpa. Así se parecen entre ellas y a ninguna otra del mod.
+- **Comprobado:** nada suelto, ningún giro de más, los bucles casan y no se hunde en el suelo. Blockbench la abre y la guarda.
+- **No está en el juego:** hoy la Flauta sigue usando el cuerpo de Cerbero para esta.
+- **Pendiente:** el visto bueno del autor. Después, las otras dos, la flauta en la mano, el gesto de tocarla y el resto del lote.
+
+### 2027-01-01 — Sitios y engaños: el lote 10, en el juego
+
+- **Hecho:** los seis, aprobados por el autor y enganchados. Con esto hay dibujo para 94 de los 100.
+- **Los tres avisos que faltaban** (orden del autor). Solo son avisos: ni el daño ni los tiempos cambian.
+  - Espejismos: el pozo se cierra cuando despierta el último, y cada copia que rompen se hace añicos donde estaba.
+  - Topo: si lo sacan de un golpe, el suelo lo escupe, más pequeño y sin levantar a nadie.
+  - Hilo de vida: a quien se queda atrás se le abre la puntada y su cabo vuelve de un latigazo.
+- **De paso:** la niebla ya no lleva encima sus nubes de antes, salvo para quien no le ve el dibujo. Y en el lote 9, la foto de la púa que pincha no habría salido: en creativo no llega ningún golpe.
+- **Para reutilizar:** `loses()`, `HatsuLook.drops` y `"pierde"` en los ensayos, todo en [la receta](blockbench/RECETA-HATSUS.md).
+- **Comprobado:** compila, los 88 de antes salen idénticos y Blockbench abre y guarda los cinco modelos.
+- **Sin probar en juego** 🔀: las fotos de los seis están escritas y nadie las ha visto todavía.
+- **Sigue:** el lote 11, por la primera bestia de la Flauta.
+
+### 2027-01-01 — Sitios y engaños: el lote 10, dibujado
+
+- **Hecho:** los seis dibujos del [lote 10](blockbench/RECETA-HATSUS.md#lote-10), con cinco modelos nuevos pasados por Blockbench. El Topo no lleva modelo: todo es suelo de verdad.
+- **Comprobado:** compila, los 88 ya aprobados salen idénticos y cada técnica tiene su plantilla y su silueta.
+- **Para reutilizar:** `gathers()`, `treads()`, el agua en los ensayos, los materiales `cloud` y `mirror` y el hoyo pintado, en [la receta](blockbench/RECETA-HATSUS.md).
+- **Avisos que faltaban en el servidor**, ya puestos:
+  - Espejismos: cuándo alguien despierta antes de tiempo y cuándo se deshacen las tres copias.
+  - Topo: cuándo lo sacan de un golpe. Se cerraba sin más.
+  - Hilo de vida: cuándo alguien se queda atrás y se le suelta el hilo.
+
+### 2027-01-01 — Materia: el lote 9, en el juego
+
+- **Hecho:** el [lote 9](blockbench/RECETA-HATSUS.md#lote-9) entero, seis dibujos con veintitrés maneras, aprobados por el autor y enganchados: la Telaraña, las Espinas, el Polvo de hierro, el Oro de araña, la Maqueta y las Ramas.
+- **Los tres avisos que faltaban** (orden del autor): cuándo se rompe el hilo de la trampa y quién ha caído, dónde para cada disparo el escudo de hierro, y a quién pinchan las Espinas. Solo son avisos: ni el daño ni los tiempos cambian.
+- **De paso, dos arreglos:** la trampa tendida contra una pared se dibuja centrada en el hilo de verdad, y el escudo de hierro se quita del dibujo cuando se gasta, no cuando le tocaba.
+- **Para reutilizar:** `HatsuLook.over` con su manera y su sitio, `springs()` y `python ensayos.py`, todo en [la receta](blockbench/RECETA-HATSUS.md).
+- **Falta:** registrar la Púa de hueso como objeto (la otra sesión).
+- **Sin probar en juego** 🔀: las fotos de los seis están escritas y nadie las ha visto todavía.
+
+### 2027-01-01 — Golpes y cuerpo: el lote 8, en el juego
+
+- **Hecho:** el [lote 8](blockbench/RECETA-HATSUS.md#lote-8) entero, ocho dibujos, aprobados por el autor y enganchados: la Patada de remolino, los Puños de brasa, los Ocho nodos, el Puño de nodos, los Sesenta y cuatro golpes, el Remolino, el Bisturí de aura y el Pulso perfecto.
+- **El aviso que faltaba en el Remolino** (orden del autor): el servidor dice dónde ha apartado cada cosa que le tiran, y se ve el rebote. Solo es un aviso: desvía igual que antes.
+- **Cuatro gestos nuevos:** barrido, patada, torbellino y ráfaga de palmas.
+- **Los avisos de** la Burbuja (dónde le da cada golpe) y el Cañón del núcleo (cuánto dura el vapor) los ha puesto la otra sesión (#376).
+- **Para reutilizar:** `renews()`, `parries()`, `sleeves()` y `sounds()`, en [la tabla de la receta](blockbench/RECETA-HATSUS.md#lo-que-dice-cada-uno).
+- **Sin probar en juego** 🔀: las fotos de los ocho están escritas y nadie las ha visto todavía.
 
 ### 2027-01-01 — Saber pelear (#371)
 

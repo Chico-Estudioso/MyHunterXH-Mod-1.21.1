@@ -74,7 +74,6 @@ public final class Flute extends Ongoing {
             Beast beast = flute.new Beast(BEASTS[i]);
             beast.body = ConjuredEntity.summon(p, BEASTS[i], Tricks.beside(p, i * 70 - 70, 2.6, 1.4F, 1.6F), health, flute.left + 20, beast);
             if (beast.body == null) continue;
-            beast.body.setColor(cap.auraColor());
             flute.beasts.add(beast);
         }
         HatsuLook.blow(p, ID).out(flute.beasts.stream().map(b -> b.body).toList()).lasts(flute.left).send();
@@ -159,6 +158,7 @@ public final class Flute extends Ongoing {
             if (rest > 0) return false;
             if (warning == 0) {
                 warning = WARNING;
+                body.windUp();
                 Tricks.sound(body, voice, 1.0F, 0.7F);
             }
             body.getNavigation().stop();
@@ -199,6 +199,7 @@ public final class Flute extends Ongoing {
                     }
                     if (rest > 0 || !body.reaches(t, 0.8)) return;
                     rest = REST;
+                    body.windUp();
                     if (body.strike(t, ID, damage) && !Boss.is(t)) {
                         t.setDeltaMovement(t.getDeltaMovement().add(0, 0.65, 0));
                         t.hurtMarked = true;

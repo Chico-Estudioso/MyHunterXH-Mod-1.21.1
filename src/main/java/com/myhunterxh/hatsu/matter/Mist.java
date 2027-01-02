@@ -78,6 +78,6 @@ public final class Mist extends Work {
     public void close() {
         if (!OPEN.remove(this)) return;
         tell(0);
-        HatsuLook.over(p, ID);
+        HatsuLook.over(p, ID, 0, center);
     }
 }

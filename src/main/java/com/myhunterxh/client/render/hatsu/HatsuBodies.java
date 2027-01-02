@@ -88,7 +88,7 @@ public final class HatsuBodies {
             }
             case DOUBLE -> {
                 stage.like(skin(mc, e.ownerId()));
-                FakeDoubleFx.twin(stage, c, here, 0, left, age, step, walk);
+                FakeDoubleFx.twin(stage, c, here, 0, left, e.waits() > 0 ? age + FakeDoubleFx.FILL : age, step, walk); // si ha esperado, ya le han hecho el cuerpo (Espejismos)
             }
         }
         stage.hurt(false);

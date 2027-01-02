@@ -1,0 +1,77 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.mist_field",
+				"texture_width": 256,
+				"texture_height": 256,
+				"visible_bounds_width": 8,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "bulto_0",
+					"parent": "root",
+					"pivot": [34, 0, 0],
+					"cubes": [
+						{"origin": [18, 0, -10], "size": [32, 18, 20], "uv": [0, 0]},
+						{"origin": [30, 15, -6.5], "size": [18, 10, 15], "uv": [0, 64]},
+						{"origin": [17, 0, -12], "size": [12, 12, 10], "uv": [208, 0]}
+					]
+				},
+				{
+					"name": "bulto_1",
+					"parent": "root",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{"origin": [-15, 0, -10], "size": [30, 16, 20], "uv": [104, 0]},
+						{"origin": [-13.5, 12.5, -7.5], "size": [15, 11, 15], "uv": [0, 38]},
+						{"origin": [2, 0, -12], "size": [14, 10, 10], "uv": [0, 89]}
+					]
+				},
+				{
+					"name": "bulto_2",
+					"parent": "root",
+					"pivot": [-34, 0, 0],
+					"cubes": [
+						{"origin": [-50, 0, -10], "size": [32, 14, 20], "uv": [104, 36]},
+						{"origin": [-42, 11, -6], "size": [20, 8, 14], "uv": [66, 70]}
+					]
+				},
+				{
+					"name": "lengua",
+					"parent": "root",
+					"pivot": [0, 0, 34],
+					"cubes": [
+						{"origin": [-12, -0.5, 27], "size": [24, 7, 14], "uv": [134, 70]},
+						{"origin": [-3.5, 5, 30.5], "size": [13, 4, 9], "uv": [210, 22]}
+					]
+				},
+				{
+					"name": "jiron_0",
+					"parent": "root",
+					"pivot": [30, 4, 36],
+					"cubes": [
+						{"origin": [17, 2, 32.5], "size": [26, 4, 7], "uv": [134, 91]},
+						{"origin": [16.5, 5.5, 34.5], "size": [13, 3, 5], "uv": [48, 92]}
+					]
+				},
+				{
+					"name": "jiron_1",
+					"parent": "root",
+					"pivot": [-30, 4, 36],
+					"cubes": [
+						{"origin": [-40, 2.5, 32], "size": [20, 3, 8], "uv": [200, 91]},
+						{"origin": [-30, 5.5, 33.5], "size": [10, 3, 5], "uv": [84, 92]}
+					]
+				}
+			]
+		}
+	]
+}

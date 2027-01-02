@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexSorting;
 import com.myhunterxh.client.hatsu.Print;
+import com.myhunterxh.client.hatsu.Space;
 import com.myhunterxh.client.hatsu.Stage;
 import com.myhunterxh.client.render.NenRenderTypes;
 import com.myhunterxh.client.render.Pixels;
@@ -170,6 +171,32 @@ final class HatsuStage implements Stage {
             });
         }
         clear();
+    }
+
+    /** Lo que se ha pedido para la mano, ya y donde toca: para cuando es Minecraft quien la está dibujando. */
+    void finishHere() {
+        inHands.forEach(Runnable::run);
+        HAND.endBatch();
+        lights.sort(Comparator.comparingDouble(Late::far).reversed());
+        for (Late l : lights) draw(l);
+        HAND.endBatch();
+        clear();
+        inHand = false;
+    }
+
+    /** De los píxeles de un brazo que está dibujando Minecraft a donde lo ve el Hatsu. {@code lefty}: es el que lanza de un zurdo, que lleva la mano en el mismo sitio que el derecho. */
+    double[] worn(Matrix4f pose, boolean right, boolean lefty) {
+        int out = right ? -1 : 1;
+        Matrix4f m = new Matrix4f(pose).translate(out * 5 / 16.0F, 2 / 16.0F, 0).rotateZ(-out * 0.1F).scale(1 / 16.0F);
+        if (lefty) m.translate(right ? -2 : 2, 0, 0);
+        double[] x = {m.m00(), m.m10(), m.m20(), m.m30() + cam.x - origin.x}, y = {m.m01(), m.m11(), m.m21(), m.m31() + cam.y - origin.y}, z = {m.m02(), m.m12(), m.m22(), m.m32() + cam.z - origin.z};
+        double[] o = new double[12];
+        for (int c = 0; c < 4; c++) {
+            o[c] = x[c] * cos + z[c] * sin;
+            o[4 + c] = y[c];
+            o[8 + c] = z[c] * cos - x[c] * sin;
+        }
+        return o;
     }
 
     /** Con la profundidad de lo que está pegado a los ojos, y el mismo ángulo se juegue con el que se juegue. */
@@ -447,10 +474,22 @@ final class HatsuStage implements Stage {
     // ── El suelo ─────────────────────────────────────────────────────────────
 
     @Override
+    public boolean isWet(double[] at) {
+        return !mc.level.getFluidState(BlockPos.containing(out(at))).isEmpty();
+    }
+
+    @Override
     public double floor(double x, double z) {
         Vec3 at = out(new double[] {x, 0, z});
         double y = top(Mth.floor(at.x), Mth.floor(at.z));
         return Double.isNaN(y) ? -DEEP : y - origin.y;
+    }
+
+    @Override
+    public double[] stop(double[] from, double[] to) {
+        Vec3 a = out(from), b = out(to);
+        net.minecraft.world.phys.BlockHitResult hit = mc.level.clip(new net.minecraft.world.level.ClipContext(a, b, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
+        return hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? to : Space.lerp(from, to, hit.getLocation().distanceTo(a) / Math.max(1e-6, b.distanceTo(a)));
     }
 
     /** La altura del suelo en esa columna, cerca de donde pasa todo, o NaN si no lo hay. */

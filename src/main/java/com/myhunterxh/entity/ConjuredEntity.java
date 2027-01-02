@@ -11,6 +11,7 @@ import com.myhunterxh.hatsu.trick.Ink;
 import com.myhunterxh.hatsu.trick.Paper;
 import com.myhunterxh.hatsu.trick.Sketch;
 import com.myhunterxh.hatsu.trick.Tricks;
+import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -35,6 +36,14 @@ import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.AnimationState;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.Comparator;
 import java.util.List;
@@ -45,27 +54,39 @@ import java.util.UUID;
  * Lo que sale de un dibujo, de un papel doblado o de una flauta. No decide nada por su cuenta: qué hace en cada momento se lo dice su {@link Script}, y
  * todo lo que pega lo pega en nombre de quien lo ha hecho. Se deshace solo al acabarse su tiempo, o si su dueño se va, muere o cambia de mundo.
  */
-public class ConjuredEntity extends PathfinderMob implements OwnableEntity {
+public class ConjuredEntity extends PathfinderMob implements OwnableEntity, GeoEntity {
+
+    /**
+     * Su modelo de Blockbench. Los tiempos, en ticks desde que sale: el dibujo de su Hatsu lo va haciendo, y hasta {@code from} no se le ve; hasta {@code set}
+     * se está formando. {@code gone}, lo que tarda en deshacerse. {@code walk} y {@code run}: lo que avanza por tick con cada paso a su velocidad; 0, no lo tiene.
+     */
+    public record Body(String model, float scale, float from, float set, int gone, float walk, float run) {}
 
     /** Qué es: lo que mide, si vuela y, en las bestias de la flauta, de quién es el cuerpo. */
     public enum Kind {
-        TIGER(0.9F, 1.1F, false), BIRD(1.1F, 1.0F, true), MOUSE(0.4F, 0.4F, false), SKETCH(0.9F, 1.2F, false),
-        CRANE(0.5F, 0.5F, true), PLANE(0.4F, 0.3F, true), FROG(0.4F, 0.4F, false), DOLL(0.4F, 0.6F, false),
-        CERBERUS(1.4F, 1.6F, Pair.CERBERO), HYDRA(1.4F, 1.6F, Pair.HIDRA), GRIFFIN(1.4F, 1.6F, Pair.GRIFO);
+        TIGER(0.9F, 1.1F, false, new Body("ink_tiger", 0.5F, 4.6F, 18, 20, 0.06F, 0.20F)), BIRD(1.1F, 1.0F, true, new Body("ink_bird", 0.5F, 3.4F, 21, 18, 0, 0)),
+        MOUSE(0.4F, 0.4F, false, new Body("ink_mouse", 0.5F, 5.8F, 18, 12, 0, 0.15F)), SKETCH(0.9F, 1.2F, false, (Body) null),
+        CRANE(0.5F, 0.5F, true, new Body("paper_crane", 0.5F, 4.4F, 14.4F, 7, 0, 0)), PLANE(0.4F, 0.3F, true, new Body("paper_plane", 0.5F, 4, 14, 7, 0, 0)),
+        FROG(0.4F, 0.4F, false, new Body("paper_frog", 0.5F, 4.4F, 15, 7, 0, 0.20F)), DOLL(0.4F, 0.6F, false, new Body("paper_doll", 0.5F, 4.4F, 15, 7, 0, 0)),
+        CERBERUS(Pair.CERBERO, new Body("flute_drum", 1, 11.4F, 37, 18, 0.087F, 0.27F)), HYDRA(Pair.HIDRA, new Body("flute_horn", 1, 15.8F, 42, 18, 0.087F, 0.25F)),
+        GRIFFIN(Pair.GRIFO, new Body("flute_harp", 1, 20.2F, 46, 18, 0.087F, 0.27F));
 
         private final EntityDimensions size;
         public final boolean flies;
-        /** Con qué bestia de Nen comparte cuerpo, o null. */
+        /** La bestia de Nen que le presta el cuerpo si los modelos están apagados, o null. */
         @Nullable public final Pair pair;
+        /** Null, el dibujo de cada cual: ese no tiene modelo, se pinta punto por punto. */
+        @Nullable public final Body body;
 
-        Kind(float width, float height, boolean flies) { this(width, height, flies, null); }
+        Kind(float width, float height, boolean flies, @Nullable Body body) { this(width, height, flies, null, body); }
 
-        Kind(float width, float height, Pair pair) { this(width, height, false, pair); }
+        Kind(Pair pair, Body body) { this(1.4F, 1.6F, false, pair, body); }
 
-        Kind(float width, float height, boolean flies, @Nullable Pair pair) {
+        Kind(float width, float height, boolean flies, @Nullable Pair pair, @Nullable Body body) {
             this.size = EntityDimensions.scalable(width, height);
             this.flies = flies;
             this.pair = pair;
+            this.body = body;
         }
 
         public boolean isInk() { return ordinal() <= SKETCH.ordinal(); }
@@ -87,10 +108,13 @@ public class ConjuredEntity extends PathfinderMob implements OwnableEntity {
     private static final EntityDataAccessor<Integer> DATA_COLOR = SynchedEntityData.defineId(ConjuredEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Optional<UUID>> DATA_OWNER = SynchedEntityData.defineId(ConjuredEntity.class, EntityDataSerializers.OPTIONAL_UUID);
     private static final EntityDataAccessor<CompoundTag> DATA_SKETCH = SynchedEntityData.defineId(ConjuredEntity.class, EntityDataSerializers.COMPOUND_TAG);
+    /** Ya lleva un rato: quien llegue ahora no la ve nacer otra vez. */
+    private static final EntityDataAccessor<Boolean> DATA_SETTLED = SynchedEntityData.defineId(ConjuredEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final int SETTLED = 60;
 
     @Nullable private Script script;
     private int life;
-    /** Con qué se dibuja mientras no tenga modelo propio. Solo donde se dibuja. */
+    /** Con qué se dibuja si los modelos están apagados. Solo donde se dibuja. */
     @Nullable public LivingEntity puppet;
 
     public ConjuredEntity(EntityType<? extends PathfinderMob> type, Level level) { super(type, level); }
@@ -107,6 +131,7 @@ public class ConjuredEntity extends PathfinderMob implements OwnableEntity {
         if (body == null) return null;
         body.entityData.set(DATA_KIND, kind.ordinal());
         body.entityData.set(DATA_OWNER, Optional.of(owner.getUUID()));
+        body.entityData.set(DATA_COLOR, NenCapabilityProvider.get(owner).auraColor());
         body.refreshDimensions();
         body.moveTo(at.x, at.y, at.z, owner.getYRot(), 0);
         body.yBodyRot = body.yHeadRot = owner.getYRot();
@@ -130,7 +155,6 @@ public class ConjuredEntity extends PathfinderMob implements OwnableEntity {
 
     public Kind kind() { return Kind.values()[Math.floorMod(entityData.get(DATA_KIND), Kind.values().length)]; }
     public int color() { return entityData.get(DATA_COLOR); }
-    public void setColor(int rgb) { entityData.set(DATA_COLOR, rgb); }
     public byte[] sketch() { return Sketch.clean(entityData.get(DATA_SKETCH).getByteArray("s")); }
     @Nullable public Script script() { return script; }
 
@@ -197,9 +221,11 @@ public class ConjuredEntity extends PathfinderMob implements OwnableEntity {
     public void tick() {
         super.tick();
         if (level().isClientSide()) {
+            pace();
             if (puppet instanceof NenBeastEntity beast) beast.pace(Math.hypot(getX() - xo, getZ() - zo));
             return;
         }
+        if (tickCount == SETTLED) entityData.set(DATA_SETTLED, true);
         Kind kind = kind();
         // Roto, se deshace en el acto: caído no puede ni pegar ni entregar nada. La lluvia gasta la tinta al doble; el agua se la lleva, y al papel lo deshacen el agua y el fuego.
         if (kind.isInk() && level().isRainingAt(blockPosition())) life--;
@@ -225,6 +251,7 @@ public class ConjuredEntity extends PathfinderMob implements OwnableEntity {
         builder.define(DATA_COLOR, 0xFFFFFF);
         builder.define(DATA_OWNER, Optional.empty());
         builder.define(DATA_SKETCH, new CompoundTag());
+        builder.define(DATA_SETTLED, false);
     }
 
     @Override
@@ -257,11 +284,92 @@ public class ConjuredEntity extends PathfinderMob implements OwnableEntity {
         return (by == null || !Aim.friend(getOwner(), by)) && super.hurt(source, amount);
     }
 
-    /** Donde se dibuja, el cuerpo prestado da el golpe a la vez. */
+    // ── Verse ─────────────────────────────────────────────────────────────────
+
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle"), WALK = RawAnimation.begin().thenLoop("walk"), RUN = RawAnimation.begin().thenLoop("run"),
+            GO = RawAnimation.begin().thenLoop("go"), FLY = RawAnimation.begin().thenLoop("fly"), GLIDE = RawAnimation.begin().thenLoop("glide"), LEAP = RawAnimation.begin().thenPlayAndHold("leap"),
+            BORN = RawAnimation.begin().thenPlayAndHold("born"), GONE = RawAnimation.begin().thenPlayAndHold("gone");
+    /** Lo que tarda el dibujo de cada cual en cuajar, y lo que dura su golpe grande: mientras, no da mordiscos sueltos. */
+    private static final float DRAWN = 5.6F;
+    private static final int BLOW = 26;
+
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    /** Lo que avanza y lo que sube por tick, suavizado; los ticks que lleva en el aire, cuándo ha empezado su golpe grande y si se está deshaciendo. */
+    private double pace, climb;
+    private int air, blow = -BLOW;
+    private boolean running, left;
+
+    private void pace() {
+        pace += (Math.hypot(getX() - xo, getZ() - zo) - pace) * 0.35;
+        climb += (getY() - yo - climb) * 0.2;
+        air = onGround() ? 0 : air + 1;
+        Body body = kind().body;
+        if (body != null && body.run > 0) running = pace > (body.walk == 0 ? 0.02 : (body.walk + body.run) / 2 * (running ? 0.8 : 1));
+    }
+
+    /** ¿Ha salido ya del dibujo que la hace? Los ratones, uno detrás de otro. */
+    public boolean isOut(float partial) {
+        if (left || entityData.get(DATA_SETTLED)) return true;
+        Body body = kind().body;
+        return tickCount + partial >= (body == null ? DRAWN : body.from + (kind() == Kind.MOUSE ? getId() % 3 : 0));
+    }
+
+    /** Ya no está en el mundo, pero se la ve deshacerse. Devuelve cuántos ticks; 0, nada que ver. */
+    public int leave() {
+        if (left || kind().body == null || !isOut(0)) return 0;
+        left = true;
+        return kind().body.gone;
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new PacedController<>(this, "move", 3, this::gait).setAnimationSpeedHandler(ConjuredEntity::cadence));
+        controllers.add(new AnimationController<>(this, "action", 2, state -> PlayState.STOP)
+                .triggerableAnim("attack", RawAnimation.begin().thenPlay("attack")).triggerableAnim("nip", RawAnimation.begin().thenPlay("nip")));
+    }
+
+    private PlayState gait(AnimationState<ConjuredEntity> state) {
+        Kind kind = kind();
+        Body body = kind.body;
+        if (body == null) return PlayState.STOP;
+        if (left) return state.setAndContinue(GONE);
+        float age = tickCount + state.getPartialTick();
+        if (!entityData.get(DATA_SETTLED) && age < body.set && !(running && age > body.from + 12)) return state.setAndContinue(BORN);
+        return state.setAndContinue(switch (kind) {
+            case BIRD -> climb < -0.04 ? GLIDE : FLY;
+            case CRANE, PLANE, FROG -> pace > 0.02 ? GO : IDLE;
+            case DOLL -> IDLE;
+            case MOUSE -> running ? RUN : IDLE;
+            default -> air > 2 && (kind == Kind.TIGER || kind == Kind.GRIFFIN) ? LEAP : pace < 0.012 ? IDLE : running ? RUN : WALK;
+        });
+    }
+
+    private double cadence() {
+        Body body = kind().body;
+        double step = body == null || left || pace < 0.02 ? 0 : running ? body.run : body.walk;
+        return step == 0 ? 1 : Math.clamp(pace / step, 0.6, 1.8);
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }
+
+    /** Empieza su golpe grande: el servidor lo dice al coger aire, antes de que caiga. */
+    public void windUp() { triggerAnim("action", "attack"); }
+
+    @Override
+    public void triggerAnim(@Nullable String controller, String clip) {
+        if (level().isClientSide() && clip.equals("attack")) blow = tickCount;
+        GeoEntity.super.triggerAnim(controller, clip);
+    }
+
+    /** Donde se dibuja: el tigre da su zarpazo y las de la flauta, un mordisco, si no están ya en mitad de su golpe. El cuerpo prestado lo da a la vez. */
     @Override
     public void swing(InteractionHand hand, boolean updateSelf) {
         super.swing(hand, updateSelf);
-        if (level().isClientSide() && puppet instanceof NenBeastEntity beast) beast.triggerAnim("attack");
+        if (!level().isClientSide()) return;
+        if (puppet instanceof NenBeastEntity beast) beast.triggerAnim("attack");
+        if (kind() == Kind.TIGER) triggerAnim("action", "attack");
+        else if (kind().pair != null && tickCount - blow >= BLOW) triggerAnim("action", "nip");
     }
 
     @Override

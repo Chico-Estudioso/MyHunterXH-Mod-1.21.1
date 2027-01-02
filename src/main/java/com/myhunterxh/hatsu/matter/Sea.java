@@ -282,7 +282,7 @@ public final class Sea extends Work {
         HatsuTechnique tech = HatsuRegistry.get(ID);
         if (tech != null) HatsuTechnique.applyCooldown(cap, tech);
         if (!p.hasDisconnected()) NenCapabilityProvider.sync(p);
-        HatsuLook.over(p, ID);
+        HatsuLook.over(p, ID, 0, null); // el mar, y no la última ola
         HatsuLook.sparks(ID, () -> HatsuLook.sound(level, Vec3.atCenterOf(feet), SoundEvents.GENERIC_SPLASH, 1.0F, 0.5F));
     }
 

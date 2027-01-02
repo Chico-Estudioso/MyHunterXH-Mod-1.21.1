@@ -23,7 +23,13 @@ public final class Looks {
             Map.entry("spore_cloud", new SporeFx()), Map.entry("scale_powder", new ScaleFx()), Map.entry("texture_surprise", new VeilFx()), Map.entry("nen_insight", new MidasFx()), Map.entry("nen_vision", new VisionFx()),
             Map.entry("nen_whisper", new VoidFx()), Map.entry("nen_copy", new BookFx()), Map.entry("aura_reading", new ReadFx()), Map.entry("gallery_fake", new BlockFx()), Map.entry("copy_object", new TwinFx()),
             Map.entry("rayo_vital", new LifeRayFx()), Map.entry("control_sangre", new BloodFx()), Map.entry("brazo_cable", new CableFx()), Map.entry("marea", new TideFx()), Map.entry("aullido", new HowlFx()), Map.entry("bandada", new FlockFx()),
-            Map.entry("niebla_roja", new MistFx()), Map.entry("canon_nucleo", new CannonFx()), Map.entry("burbuja", new BubbleFx()), Map.entry("desgarro", new RendFx()), Map.entry("dentellada", new BiteFx()), Map.entry("mollogones", new LimbsFx()));
+            Map.entry("niebla_roja", new MistFx()), Map.entry("canon_nucleo", new CannonFx()), Map.entry("burbuja", new BubbleFx()), Map.entry("desgarro", new RendFx()), Map.entry("dentellada", new BiteFx()), Map.entry("mollogones", new LimbsFx()),
+            Map.entry("whirl_kick", new WhirlKickFx()), Map.entry("ember_fists", new EmberFx()), Map.entry("eight_nodes", new NodesFx()), Map.entry("node_fist", new NodeFistFx()), Map.entry("sixty_four", new SeriesFx()),
+            Map.entry("aura_whirl", new WhirlFx()), Map.entry("aura_scalpel", new ScalpelFx()), Map.entry("perfect_pulse", new PulseFx()),
+            Map.entry("aura_web", new WebFx()), Map.entry("bone_thorns", new ThornsFx()), Map.entry("iron_dust", new IronFx()), Map.entry("spider_gold", new GoldFx()), Map.entry("scale_model", new ModelFx()), Map.entry("branches", new BranchesFx()),
+            Map.entry("mist_field", new MistFieldFx()), Map.entry("open_sea", new OpenSeaFx()), Map.entry("element_lord", new ElementLordFx()), Map.entry("life_thread", new LifeThreadFx()), Map.entry("mole", new MoleFx()), Map.entry("mirages", new MiragesFx()),
+            Map.entry("living_ink", new LivingInkFx()), Map.entry("paper_folding", new PaperFoldingFx()), Map.entry("three_beast_flute", new BeastFluteFx()),
+            Map.entry("two_in_one", new TwoInOneFx()), Map.entry("blood_rite", new BloodRiteFx()), Map.entry("five_hearts", new FiveHeartsFx()));
 
     /** Null si todavía no tiene el suyo. */
     public static HatsuFx of(String technique) { return ALL.get(technique); }

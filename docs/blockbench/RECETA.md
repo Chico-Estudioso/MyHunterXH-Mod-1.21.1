@@ -108,6 +108,12 @@ El `.bbmodel` de cada una está en `art/blockbench/plantillas/`. Salen de estos 
 | `Taller.few`, en `blockbench.js` | Momentos sueltos de varias animaciones en una sola imagen, para mirar posturas mientras se hacen |
 | `encima_de`, en `laminas.json` | Un gesto que solo mueve una parte del cuerpo, dibujado encima de otra animación: `"encima_de": "idle"`. Con `Taller.clip('echo+fly')` y `Taller.few([['echo', 0.3, 'fly']])` se mira igual en Blockbench |
 | `gestos4.js` | Los gestos sueltos de quien anda a cuatro patas: la cara, las orejas, el pelo del lomo, la cola, quedarse plantado y echarse. Los usan las alfas y el lobo que lleva a alguien |
+| `flauta.js` | La familia de las bestias de la Flauta: sus colores, los agujeros que se encienden y la melodía con la que lo hacen; en `kit`, patas, zarpas, dientes y tubos de ocho caras; en `moves`, lo que tiembla tras un golpe y lo que cuelga; `beam`, una barra de un punto a otro, para los arcos. Lo usan `flute_drum`, `flute_horn` y `flute_harp` |
+| `tinta.js` y `papel.js` | Criaturas de un solo material: la tinta, a brochazos y con gotas que cuelgan; el papel, a láminas dobladas. Con sus materiales `ink` y `paper`, que están en `pincel.py`: trazos, pliegues y letras que brillan (`fine: 2`, letra pequeña) |
+| `Taller.eight`, en `blockbench.js` | Ocho momentos de un modelo en una sola imagen, cada uno con su animación, su segundo y su giro: para mirar criaturas pequeñas deprisa |
+| `jugador`, en `laminas.json` | Lo que mide la persona que sale al lado. En un modelo hecho al doble, que el juego enseña a la mitad, `[0, 0, 1.875]` |
+| `gait`, en `cuatro_patas.js` | La pisada, suelta: vale también para andar a dos patas. Lo usa `flute_harp` |
+| `beat`, en `flute_drum_mueve.js` | Golpes con rebote: se dice cuándo y con cuánta fuerza, y de ahí salen la cola, el parche que tiembla, el aro de luz y lo que vibra alrededor. Vale en bucle |
 | `wing`, en `gestos.js` | Un aletazo por rumbos: se dice dónde está el ala en cada momento, y el codo, la mano y los dedos llegan después. Lo usan el cuervo y el murciélago |
 | `wings`, en `cuervo.js` | Dos pares de alas en el mismo cuerpo, abiertas y plegadas: cada animación enseña las suyas |
 | `holder`, en `brazo.js` | La cuenta de `brazo.js`, pero dentro del `_mueve.js`: la mano se queda en su sitio aunque el cuerpo se mueva |

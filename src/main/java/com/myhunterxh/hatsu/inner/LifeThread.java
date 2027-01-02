@@ -15,7 +15,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -67,12 +66,16 @@ public final class LifeThread implements MauEffects.Active {
         if (SEWN.get(p.getUUID()) != this) return false;
         if (!p.isAlive() || p.hasDisconnected() || p.level() != level || ++age >= cfg().threadTicks.get()) {
             cut();
+            HatsuLook.over(p, ID, 0, null);
             return false;
         }
         // El hilo da de sí, pero no tanto.
         tied.removeIf(e -> {
             boolean gone = !e.isAlive() || e.isRemoved() || e.level() != level || e.distanceTo(p) > reach * 2;
-            if (gone) e.removeEffect(ModEffects.LIFE_THREAD);
+            if (gone) {
+                e.removeEffect(ModEffects.LIFE_THREAD);
+                HatsuLook.drops(p, ID, e);
+            }
             return gone;
         });
         if (age % 6 == 1) HatsuLook.sparks(ID, () -> {
@@ -107,8 +110,10 @@ public final class LifeThread implements MauEffects.Active {
         var cap = NenCapabilityProvider.get(p);
         cap.setHatsuCooldown(ID, Math.max(cap.getHatsuCooldown(ID), cfg().threadSpent.get()));
         HatsuLook.blow(p, ID).on(who).again().send();
-        HatsuLook.sparks(ID, () -> NenFlavor.tether(level, NenFlavor.handPos(p), who.getBoundingBox().getCenter(), Dust.of(0x5FE0A0, 1.2F), 0.15));
-        level.playSound(null, who.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.7F, 1.5F);
+        HatsuLook.sparks(ID, () -> {
+            NenFlavor.tether(level, NenFlavor.handPos(p), who.getBoundingBox().getCenter(), Dust.of(0x5FE0A0, 1.2F), 0.15);
+            HatsuLook.sound(level, who.position(), SoundEvents.TOTEM_USE, 0.7F, 1.5F);
+        });
         p.displayClientMessage(who == p ? Component.translatable("hatsu.myhunterxh.life_thread.self") : Component.translatable("hatsu.myhunterxh.life_thread.held", who.getDisplayName()), false);
         if (who != p && who instanceof ServerPlayer friend) friend.displayClientMessage(Component.translatable("hatsu.myhunterxh.life_thread.by", p.getDisplayName()), false);
         NenCapabilityProvider.sync(p);

@@ -170,6 +170,83 @@ Rama `claude/blockbench-hatsus-7`. Van al final de **`cliente (mente)`** (y `men
 | `hatsu-desgarro-*` | Cada zarpazo, cuatro cortes negros con el filo rojo. En `-zanjas`, las del suelo pegadas a los bloques, no flotando | ⬜ |
 | `hatsu-dentellada-*` | La mandíbula se cierra con el otro dentro, no delante. En `-tira`, el hilo llega hasta quien muerde | ⬜ |
 
+## Los del lote 8
+
+Rama `claude/blockbench-hatsus-8`. Van al final de **`cliente (cuerpo)`**, y el Pulso perfecto en **`cliente (mente)`**, de lado y por tus ojos (`-ojos-`). Cómo tienen que verse: [la primera lámina](img/hatsu-lote8-1.jpg) y [la segunda](img/hatsu-lote8-2.jpg).
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-whirl-kick-*` | El cuerpo gira en el aire. En `-barre`, la media luna va a ras de suelo; en `-segunda`, de pie y de frente | ⬜ |
+| `hatsu-ember-fists-*` | De `-carbon` a `-arden` cada vez más encendidos, y pegados a los puños. Por los ojos, encima del brazo de Minecraft y moviéndose con él | ⬜ |
+| `hatsu-aura-whirl-*` | La peonza sube más que quien la lanza. En `-mareo`, la pequeña flota encima de la cabeza sin tocarla | ⬜ |
+| `hatsu-aura-whirl-devuelve` | **La flecha rebota:** un fogonazo y las rayas salen de donde estaba la flecha, hacia donde se va | ⬜ |
+| `hatsu-aura-scalpel-*` | Cada toque deja su línea cosida al cuerpo del otro. En `-venas`, encendidas por dentro. Sin sangre | ⬜ |
+| `hatsu-node-fist-*` | En `-espalda`, la mano de luz sale por detrás del otro | ⬜ |
+| `hatsu-sixty-four-*` | Los dos dentro del círculo. En `-flor`, los ocho gajos cerrados. Que llegue a `-flor` quiere decir que los seis compases han entrado | ⬜ |
+| `hatsu-eight-nodes-*` | De `-uno` a `-siete`, cada vez más. En `-columna`, hasta el cielo. Los ocho, en fila por el cuerpo | ⬜ |
+| `hatsu-perfect-pulse-*` | El tambor, a los pies. En `-late`, las mazas caen a la vez que late el aro de la mira | ⬜ |
+| `fuera-*` y `ojos-*` de `sweep`, `kick`, `whirl` y `flurry`, en **`cliente (pantallas)`** | Ningún brazo ni pierna se separa del cuerpo | ⬜ |
+
+## Los del lote 9
+
+Rama `claude/blockbench-hatsus-9`. Van al final de **`cliente (lanzados)`**, donde estaban con partículas. De lado y por tus ojos (`-ojos-`); las otras maneras, solo de lado. Cómo tienen que verse: [la Telaraña](img/hatsu-lote9-1.jpg), [las Espinas y el Polvo de hierro](img/hatsu-lote9-2.jpg), [el Oro de araña](img/hatsu-lote9-3.jpg), [la Maqueta](img/hatsu-lote9-4.jpg) y [las Ramas](img/hatsu-lote9-5.jpg).
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-aura-web-*` | Cargada, el abanico llega hasta el otro. En `-toque-`, la araña le da dos vueltas | ⬜ |
+| `hatsu-aura-web-agachado-*` | **El hilo se rompe al pisarlo** y no se queda pintado en el suelo: la tela sale a los pies del otro y la araña sube | ⬜ |
+| `hatsu-bone-thorns-*` | Los tres espinazos llegan hasta donde llega el golpe, y **al otro le brota una corona de púas** | ⬜ |
+| `hatsu-bone-thorns-agachado-pincha` | **Una púa larga va a quien ha pegado**, no al aire | ⬜ |
+| `hatsu-iron-dust-*` | Las púas salen dentro del corro. En `-toque-`, la mano cierra alrededor del otro; en `-arena-`, el puño | ⬜ |
+| `hatsu-iron-dust-agachado-devuelve` | **Una placa está delante de la flecha**, con su fogonazo | ⬜ |
+| `hatsu-spider-gold-*` | Ocho patas a la espalda, y la espada de oro aparece al golpear. En `-bloque-`, el oro envuelve los bloques de verdad, sin huecos | ⬜ |
+| `hatsu-scale-model-*` | Las líneas coinciden con los bloques en las seis formas: muro, `-bridge-`, `-path-`, `-stairs-`, `-tower-` y `-refuge-` | ⬜ |
+| `hatsu-branches-*` | La mano se cierra sobre el otro y lo lanza cuando sale volando de verdad. En `-agachado-`, el tronco y los bloques suben a la vez | ⬜ |
+
+## Los del lote 10
+
+Rama `claude/blockbench-hatsus-10`. La Niebla y el Mar, al final de **`cliente (lanzados)`**; el Topo, en **`cliente (cuerpo)`**; los otros tres, en **`cliente (mente)`**. De lado y por tus ojos (`-ojos-`); las otras maneras, solo de lado. Cómo tienen que verse: [la Niebla y el Mar](img/hatsu-lote10-1.jpg), [el Señor del elemento](img/hatsu-lote10-2.jpg), y [el Hilo, el Topo y los Espejismos](img/hatsu-lote10-3.jpg).
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-mist-field-*` | Por fuera es un sitio, **sin nubes sueltas de Minecraft encima**. En `-ojos-`, quien la lanza ve a través | ⬜ |
+| `hatsu-mist-field-dentro` | La de otro, sin dibujo: a tres bloques ya no se ve a nadie | ⬜ |
+| `hatsu-open-sea-*` | **La pared va justo por delante del agua de verdad** mientras sube. En `-tapon`, el agua se va por el centro a la vez que se quita | ⬜ |
+| `hatsu-open-sea-ola-*`, `-agachado-*` y `-columna-*` | Cada una sale aparte y el mar sigue debajo. La columna sale donde está el otro | ⬜ |
+| `hatsu-element-lord-*` | Se sabe cuál es sin leer el nombre: fuego, `-water-`, `-ice-`, `-bolt-`, `-earth-`, `-wind-` y `-venom-` | ⬜ |
+| `hatsu-life-thread-*` | La aguja pasa por los tres lobos y vuelve. **A quien lanza no se le clava en la cara** | ⬜ |
+| `hatsu-life-thread-sujeta-*` | El nudo sale en el lobo que iba a morir, y ese lobo sigue vivo | ⬜ |
+| `hatsu-mole-*` | El lomo avanza y deja zanja. En `-revienta`, el otro sube con la tierra | ⬜ |
+| `hatsu-mole-golpe-*` | El suelo lo escupe, más pequeño, y **no levanta a nadie** | ⬜ |
+| `hatsu-mirages-*` | El pozo se ve hondo, y al acabar el suelo encaja sin dejar marca | ⬜ |
+| `hatsu-mirages-iguales-*` | De `-los-cuatro` a `-siguen` no se nota el cambio: **los de verdad están donde los del dibujo**, y no se hacen otra vez desde cero | ⬜ |
+| `hatsu-mirages-muere-*` | El espejo se le pone delante al otro, no a ti | ⬜ |
+
+## Los del lote 11
+
+Rama `claude/blockbench-hatsus-11`, al final de **`cliente (mente)`**. De lado y por tus ojos (`-ojos-`); las otras maneras, solo de lado. Cómo tienen que verse: [la Tinta](img/hatsu-lote11-1.jpg), [el Papel](img/hatsu-lote11-2.jpg), [la Flauta y Dos en uno](img/hatsu-lote11-3.jpg), y [el Ritual y los Corazones](img/hatsu-lote11-4.jpg).
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-living-ink-*` | El tigre sale del trazo: **no se ve antes de que el trazo lo haga** ni hay dos a la vez. En `-se-corre` se deshace en manchas | ⬜ |
+| `hatsu-living-ink-pajaro-*` | Te lleva por debajo, sin taparte la vista. En `-sube`, el trazo va de ala a ala | ⬜ |
+| `hatsu-living-ink-tres-*` | Tres gotas, tres ratones | ⬜ |
+| `hatsu-living-ink-dibujo-*` | El gato cae de su hoja, con el relieve de siempre | ⬜ |
+| `hatsu-paper-folding-*` | La grulla sale de la hoja doblada y apunta adonde vuela. Al estallar, la hoja abierta con lo que llevaba escrito | ⬜ |
+| `hatsu-paper-folding-rana-*`, `-avion-*` y `-muneco-*` | Cada una con su manera de andar; el muñeco, de pie y mirando | ⬜ |
+| `hatsu-three-beast-flute-*` | **La partitura une la flauta con las tres**, y las sigue si se mueven. La flauta está en las manos, no flotando | ⬜ |
+| `hatsu-three-beast-flute-la-marca` y `-muerde` | El golpe de la bestia cae donde está la marca y a la vez que se cierra | ⬜ |
+| `hatsu-two-in-one-*` | La sombra corre hasta el lobo y se le mete por el pecho. En `-dentro`, los ojos del lobo son de tu color y **están en sus ojos** | ⬜ |
+| `hatsu-two-in-one-muere-*` | Revienta en jirones y sales a oscuras | ⬜ |
+| `hatsu-blood-rite-*` | El redondel del otro está debajo del otro. En `-corte` y `-en-el`, la misma raya en los dos. **Un corte y un hilo, sin chorros** | ⬜ |
+| `hatsu-blood-rite-golpe-*` | Igual, sin el gesto de cortarse | ⬜ |
+| `hatsu-five-hearts-a-la-espalda` y `-de-frente` | Cinco corazones, cada uno con su máscara y del color de su tipo. No atraviesan la espalda ni tapan la cara | ⬜ |
+| `hatsu-five-hearts-*` | El que se gasta viene de la espalda, crece, se abre y grita. En `-ojos-` no tapa la mira | ⬜ |
+| `hatsu-five-hearts-queda-*` y `-salva-*` | El corazón nuevo se coloca con los otros. Al salvarte, se levanta | ⬜ |
+| `fuera-*` y `ojos-*` de `flute`, `cut`, `catch` y `revive` | En la parte de pantallas. Los gestos, con las manos donde toca | ⬜ |
+
+**Para probarlo jugando:** andar tocando la flauta, ir dentro de criaturas grandes y pequeñas (un caballo, una gallina), y esconder los corazones en el Vestuario.
+
 ## El aura
 
 Rama `claude/blockbench-aura`. Cómo tiene que verse: [`DISENO-AURA.md`](archivados/DISENO-AURA.md).

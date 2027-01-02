@@ -44,6 +44,7 @@ public final class NenPacketHandler {
         registrar.playToServer(WriteLetterPacket.TYPE, WriteLetterPacket.CODEC, WriteLetterPacket::handleServer);
         registrar.playToClient(LetterResultPacket.TYPE, LetterResultPacket.CODEC, LetterResultPacket::handleClient);
         registrar.playToClient(HostLookPacket.TYPE, HostLookPacket.CODEC, HostLookPacket::handleClient);
+        registrar.playToClient(HeartsLookPacket.TYPE, HeartsLookPacket.CODEC, HeartsLookPacket::handleClient);
         registrar.playToClient(FormSignPacket.TYPE, FormSignPacket.CODEC, FormSignPacket::handleClient);
         registrar.playToServer(FormActionPacket.TYPE, FormActionPacket.CODEC, FormActionPacket::handleServer);
         registrar.playToClient(AuraLookPacket.TYPE, AuraLookPacket.CODEC, AuraLookPacket::handleClient);
