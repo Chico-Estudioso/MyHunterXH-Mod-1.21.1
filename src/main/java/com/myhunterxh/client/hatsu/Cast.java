@@ -22,6 +22,8 @@ public final class Cast implements Cloneable {
     public int rgb, seed;
     /** Los saltos del aura, doce por segundo: lo pintado cambia a la vez que ella. */
     public int beat;
+    /** El reloj del mundo, en segundos: para lo que late a su compás. */
+    public double clock;
     /** Se ve por los ojos de quien lo lanza. */
     public boolean mine;
     /** El aura que tendría sin el Hatsu. */
@@ -43,7 +45,7 @@ public final class Cast implements Cloneable {
     /** En los que lanzan varios: por dónde va cada uno y por dónde acaba de pasar, de ahora hacia atrás, y cuándo llegó: por debajo de cero, aún no. Vacíos si no se sabe. */
     public double[][][] swarm = {};
     public double[] down = {};
-    /** En los que atraviesan: dónde ha mordido después de a quien le dio primero, y cuándo ({x, y, z, segundos}). */
+    /** En los que atraviesan, dónde ha mordido después de a quien le dio primero, y en los que apartan lo que les tiran, dónde; y cuándo ({x, y, z, segundos}). */
     public double[][] bites = {};
     /** En los que atraviesan, cuándo se ha deshecho: por debajo de cero, sigue volando. Solo cuenta si se sabe por dónde va ({@link #flown}). */
     public double gone = -1;

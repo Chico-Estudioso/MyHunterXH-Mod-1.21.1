@@ -1,0 +1,56 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.perfect_pulse",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 1.5,
+				"visible_bounds_offset": [0, 0.25, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "gajo",
+					"parent": "root",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{"origin": [-5.5, 0.3, -0.8], "size": [11, 5, 2], "uv": [26, 9]},
+						{"origin": [2.2, -0.2, -1.8], "size": [1, 6, 1], "pivot": [2.7, 2.8, -1.3], "rotation": [0, 0, 42], "uv": [52, 8]},
+						{"origin": [-3.2, -0.2, -1.8], "size": [1, 6, 1], "pivot": [-2.7, 2.8, -1.3], "rotation": [0, 0, -42], "uv": [56, 8]}
+					]
+				},
+				{
+					"name": "cerco",
+					"parent": "root",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{"origin": [-5.5, 4.7, -1.7], "size": [11, 1, 3], "uv": [18, 16]},
+						{"origin": [-5.5, -0.1, -1.7], "size": [11, 1, 3], "uv": [0, 20]},
+						{"origin": [-1, 4.2, -2.5], "size": [2, 2, 1], "pivot": [0, 5.2, -2], "rotation": [0, 0, 45], "uv": [28, 20]},
+						{"origin": [4.4, -0.2, -1.8], "size": [2, 6, 2], "uv": [56, 0]}
+					]
+				},
+				{
+					"name": "maza",
+					"parent": "root",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{"origin": [-0.5, -0.5, -11.5], "size": [1, 1, 12], "uv": [0, 0]},
+						{"origin": [-1, -1, -0.2], "size": [2, 2, 2], "uv": [52, 15]},
+						{"origin": [-2, -2, -15.1], "size": [4, 4, 5], "uv": [26, 0]},
+						{"origin": [-2.5, -1.5, -14.6], "size": [5, 3, 4], "pivot": [0, 0, -12.6], "rotation": [0, 0, 45], "uv": [0, 13]},
+						{"origin": [-1.5, -2.5, -14.1], "size": [3, 5, 3], "uv": [44, 0]},
+						{"origin": [-1.5, -1.5, -10.7], "size": [3, 3, 1], "uv": [46, 19]},
+						{"origin": [-1.5, -1.5, -15.5], "size": [3, 3, 1], "uv": [54, 19]}
+					]
+				}
+			]
+		}
+	]
+}

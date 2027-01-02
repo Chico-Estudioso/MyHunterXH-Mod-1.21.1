@@ -313,7 +313,7 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
 - **El aura** 🔀: `client/aura/` la pinta en otro hilo y la pone alrededor de jugadores, enemigos y jefes; en primera persona, en los bordes y las manos. Lo que se sabe de cada uno lo cuenta `nen/system/AuraLook`. Doc: `archivados/DISENO-AURA.md`. La energía al
   cargar es `client/pose/EnergyRenderer`. Se quitan o se aligeran en **`visuals_3d`**.
 - **Objetos con cuerpo** 🔀: diecisiete objetos son un modelo 3D en la mano, en un marco y en el suelo, y su dibujo en el inventario. Solo recursos, sin código. Receta: `docs/blockbench/RECETA-OBJETOS.md`.
-- **El aspecto de los Hatsus** 🔨: 68 de los 68 que se consiguen jugando. Los 26 nuevos y los seis de las aldeas salen con partículas. `client/hatsu/` tiene las piezas comunes y un dibujo por técnica; `client/render/hatsu/` los pone en el juego. Receta, niveles y orden: `docs/blockbench/RECETA-HATSUS.md`.
+- **El aspecto de los Hatsus** 🔨: 82 de los 100: los 68 que se consiguen jugando, los seis de las aldeas y los ocho de golpes y cuerpo. Los otros 18 salen con partículas. `client/hatsu/` tiene las piezas comunes y un dibujo por técnica; `client/render/hatsu/` los pone en el juego. Receta, niveles y orden: `docs/blockbench/RECETA-HATSUS.md`.
 - **Red**: 67 paquetes. **Config** (`NenConfig`): regen, ren, xp, meditación, ko, combate, impacto, hatsu, talismán, teléfono, clan, beast, nen_items, ore_reveal, **visuals_3d**, etc.
 - **Balance nuevo en partidas viejas**: `BalanceUpdate` compara el archivo de configuración con los valores de fábrica con los que se escribió y
   sube los que nadie haya tocado. Cambiar un número en `NenConfig` basta: no hay que apuntarlo en ningún otro sitio.

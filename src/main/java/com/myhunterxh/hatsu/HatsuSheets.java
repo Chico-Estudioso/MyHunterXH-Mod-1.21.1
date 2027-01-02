@@ -125,12 +125,12 @@ public final class HatsuSheets {
                 is("mirages", MIND).unwritten().undrawn());
         teaches("nobunaga", "arms_shu", "Las armas y el Shu", NenType.ENHANCER, MentorRank.AVANZADO); // ningún Hatsu: weapon/Drill
         teaches("komonrra", "komonrra_nodes", "Nodos de Komonrra", NenType.TRANSMUTER, MentorRank.AVANZADO,
-                is("node_fist", PALM).wound(Wound.BLUNT).element(Element.GOLPE).undrawn(),
-                is("aura_whirl", GUARD).wound(Wound.BLUNT).element(Element.VIENTO).undrawn(),
-                is("sixty_four", PALMS).wound(Wound.BLUNT).undrawn());
+                is("node_fist", PALM).wound(Wound.BLUNT).element(Element.GOLPE),
+                is("aura_whirl", WHIRL).wound(Wound.BLUNT).element(Element.VIENTO),
+                is("sixty_four", PALMS).wound(Wound.BLUNT));
         teaches("kuin_lila", "kuin_lila_nodes", "Patadas de Kuin Lila", NenType.ENHANCER, MentorRank.AVANZADO,
-                is("whirl_kick", BODY).unwritten().wound(Wound.BLUNT).element(Element.GOLPE).undrawn(),
-                is("eight_nodes", BODY).alone().undrawn());
+                is("whirl_kick", SWEEP).unwritten().again(KICK).wound(Wound.BLUNT).element(Element.GOLPE),
+                is("eight_nodes", BODY).alone());
         teaches("porporoncho_sharp", "porporoncho_ink", "Tinta de Porporoncho", NenType.CONJURER, MentorRank.AVANZADO,
                 is("living_ink", DRAW).unwritten().wound(Wound.BLADE).undrawn(),
                 is("scale_model", PALMS).unwritten().alone().undrawn());
@@ -140,15 +140,15 @@ public final class HatsuSheets {
         teaches("ronoban", "ronoban_iron", "Hierro de Ronoban", NenType.MANIPULATOR, MentorRank.AVANZADO,
                 is("iron_dust", STRINGS).wound(Wound.BLUNT).noClash().undrawn());
         teaches("sosta", "sosta_scalpel", "Bisturí de Sosta", NenType.EMITTER, MentorRank.AVANZADO,
-                is("aura_scalpel", DRAW).unwritten().wound(Wound.BLADE).undrawn(),
+                is("aura_scalpel", DRAW).unwritten().wound(Wound.BLADE),
                 is("life_thread", STRINGS).alone().undrawn());
         teaches("melody", "melody_flute", "Flauta de Melody", NenType.MANIPULATOR, MentorRank.MAESTRO,
                 is("three_beast_flute", CLASP).wound(Wound.POINT).undrawn());
         teaches("quilate", "quilate_gold", "Oro de Quilate", NenType.CONJURER, MentorRank.MAESTRO,
                 is("spider_gold", CLASP).unwritten().noClash().alone().undrawn());
         teaches("infernal", "infernal_fists", "Puños de Ínfernal", NenType.ENHANCER, MentorRank.MAESTRO,
-                is("ember_fists", FIST).unwritten().element(Element.FUEGO).undrawn(),
-                is("perfect_pulse", MIND).unwritten().alone().undrawn());
+                is("ember_fists", FIST).unwritten().element(Element.FUEGO),
+                is("perfect_pulse", MIND).unwritten().alone());
 
         // ── Los del cuerpo: no los enseña ningún instructor
         birth(is("rayo_vital", PALM),

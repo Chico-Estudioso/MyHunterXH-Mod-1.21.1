@@ -38,6 +38,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RenderArmEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
@@ -71,6 +72,8 @@ public final class HatsuRenderer {
 
     private static final List<Show> SHOWS = new ArrayList<>();
     private static final HatsuStage STAGE = new HatsuStage();
+    /** Se están dibujando: un brazo que se pida ahora es de uno de ellos, no el de Minecraft. */
+    private static boolean painting;
 
     /** Para las fotos de la prueba: con algo aquí, todos los que se han soltado se quedan quietos en ese momento, en segundos. */
     private static double still = Double.NaN;
@@ -133,7 +136,7 @@ public final class HatsuRenderer {
         Vec3 flown;
         /** Los ticks que hace que ya no está. */
         int missing;
-        /** De los que atraviesan: cuándo se ha deshecho, y a quién más le ha dado, con su momento. */
+        /** De los que atraviesan: cuándo se ha deshecho, y a quién más le ha dado, con su momento. De los que apartan, dónde. */
         double gone = Double.NaN;
         final List<Bite> bites = new ArrayList<>();
         /** De los que lanzan varios, cada uno. */
@@ -301,6 +304,7 @@ public final class HatsuRenderer {
                 s.lasts = h.lasts() / 20.0;
                 s.mode = h.mode();
                 // Otra vez lo mismo antes de que se le pase: lo nuevo quita lo de antes.
+                if (fx.renews()) { Show now1 = s; SHOWS.removeIf(old -> old != now1 && old.who == now1.who && old.stand == now1.stand && old.fx == fx && old.isFree()); }
                 if (fx.follows() && s.lasts > 0) for (Show old : SHOWS) if (old != s && old.who == s.who && old.stand == s.stand && old.fx == fx && old.isFree() && !old.isOver()) old.over = now;
                 strike(mc, s, h);
                 if (h.targetId() != HatsuHitPacket.NOBODY && fx.turns()) {
@@ -318,6 +322,11 @@ public final class HatsuRenderer {
                 s.landed = now;
             }
             case AGAIN -> {
+                if (fx.parries()) {
+                    Show s = last(p.getId(), h.stand(), h.technique(), x -> x.isFree() && !x.isOver());
+                    if (s != null) s.bites.add(new Bite(h.at(), now));
+                    return;
+                }
                 boolean many = fx.bites(); // se queda puesto y golpea cuando quiere
                 Show s = last(p.getId(), h.stand(), h.technique(), x -> x.isWaiting() || many && x.isFree() && !x.isOver());
                 if (s == null && many && !fx.follows()) return; // no la ha visto abrirse, y no sabe dónde está
@@ -329,12 +338,14 @@ public final class HatsuRenderer {
                 }
                 strike(mc, s, h);
                 if (h.reach() > 0) s.reach = h.reach();
-                if (h.lasts() > 0) s.lasts = h.lasts() / 20.0 + (many ? Show.since(s.freed, now) : 0);
+                // En uno suyo que se queda puesto, lo que dura un golpe no acorta lo que le quedaba.
+                if (h.lasts() > 0) s.lasts = Math.max(many && fx.owns() ? s.lasts : 0, h.lasts() / 20.0 + (many ? Show.since(s.freed, now) : 0));
                 s.again = now;
                 s.mode = h.mode();
                 s.busy = true;
                 if (many) repeat(s);
                 else if (fx.follows()) face(s, from, 1); // vuelve a salir de él, hacia donde mira ahora
+                if (fx.gesture(s.mode) != null) CastPoses.swing(p, fx.gesture(s.mode), s.color);
                 if (fx.throwsAgain(s.mode)) {
                     s.flying = true;
                     s.landed = Double.NaN;
@@ -357,11 +368,11 @@ public final class HatsuRenderer {
                 repeat(s);
             }
             case OVER -> {
-                Show s = last(p.getId(), h.stand(), h.technique(), x -> x.isLoose() || x.isWaiting());
+                Show s = last(p.getId(), h.stand(), h.technique(), x -> x.isLoose() || x.isWaiting() || fx.bites() && x.isFree() && !x.channel && !x.isOver());
                 if (s == null) return;
                 // El segundo toque, si lanza algo, se da por acabado al darlo: lo lanzado sigue.
                 if (s.isLoose() && now - s.again <= LATE) return;
-                if (s.isLoose()) s.landed = now;
+                if (s.isLoose() && !fx.bites()) s.landed = now;
                 else s.over = now;
             }
         }
@@ -580,7 +591,7 @@ public final class HatsuRenderer {
             }
             if (late < 0) continue;
             s.heard |= 1L << k;
-            if (late > DEAF) continue;
+            if (late > DEAF || !s.fx.sounds(cue, s.mode)) continue;
             Vec3 at = s.target != null && (cue.when() == HatsuFx.When.HIT || cue.when() == HatsuFx.When.AGAIN) ? s.target : s.feet;
             play(cue, at.add(0, 1, 0));
         }
@@ -652,11 +663,13 @@ public final class HatsuRenderer {
         c.again = Double.isNaN(s.again) || Double.isNaN(still) || s.channel ? Show.since(s.again, time) : still;
         // Lo que dura cuenta desde que da, en los que vuelan, y desde que se suelta, en los demás.
         c.lasts = s.channel ? 1e6 : s.lasts;
-        if (s.isOver()) c.lasts = Math.min(c.lasts, (s.over - (s.fx.flies() > 0 ? s.landed : s.freed)) / 20 + s.fx.late());
+        // El que avisa varias veces sin decir cuánto dura solo sabe que se ha cortado por esto.
+        if (s.isOver()) c.lasts = Math.min(c.lasts == 0 && s.fx.bites() ? 1e6 : c.lasts, (s.over - (s.fx.flies() > 0 ? s.landed : s.freed)) / 20 + s.fx.late());
         c.reach = s.reach;
         c.rgb = s.color & 0xFFFFFF;
         c.seed = s.seed;
         c.beat = beat(mc, partial);
+        c.clock = Double.isNaN(still) ? (mc.level.getGameTime() % 24_000_000L + (double) partial) / 20 : c.t;
         c.alive = true;
         c.mine = mine;
         c.stance = stance;
@@ -789,6 +802,7 @@ public final class HatsuRenderer {
         Minecraft mc = Minecraft.getInstance();
         if (SHOWS.isEmpty() && HatsuBodies.isEmpty() || mc.level == null || mc.player == null || !isOn()) return;
         long from = System.nanoTime();
+        painting = true;
         HatsuPrints.collect();
         float partial = mc.getTimer().getGameTimeDeltaPartialTick(false);
         for (Show s : SHOWS) draw(mc, event, s, partial);
@@ -800,10 +814,29 @@ public final class HatsuRenderer {
         }
         HatsuBodies.draw(mc, STAGE, event.getCamera());
         STAGE.finishSolid(event.getProjectionMatrix());
+        painting = false;
         long took = System.nanoTime() - from;
         spent += took;
         frames++;
         worst = Math.max(worst, took);
+    }
+
+    /** Lo que se lleva puesto en un brazo, en primera persona: con el de Minecraft, cuando lo dibuja. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onRenderArm(final RenderArmEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (SHOWS.isEmpty() || painting || !isOn() || event.getPlayer() != mc.player || !isMine(mc, mc.player.getId()) || mc.player.isInvisible()) return;
+        float partial = mc.getTimer().getGameTimeDeltaPartialTick(false);
+        for (Show s : SHOWS) {
+            if (s.who != mc.player.getId() || !s.isHis() || !s.isFree()) continue;
+            Cast c = cast(mc, s, partial, true, AuraPainter.Shape.NONE);
+            if (!s.fx.sleeves(c)) continue;
+            STAGE.set(mc.gameRenderer.getMainCamera(), s.origin, s.yaw, mc.player, c.side, s.ground);
+            boolean right = event.getArm() == HumanoidArm.RIGHT, main = event.getArm() == mc.player.getMainArm();
+            STAGE.held(true);
+            s.fx.sleeve(STAGE, c, main ? 2 : 3, STAGE.worn(event.getPoseStack().last().pose(), right, main != right));
+            STAGE.finishHere();
+        }
     }
 
     /** Lo mismo que carga su dueño, en la mano de un clon. */

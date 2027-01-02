@@ -172,6 +172,32 @@ final class HatsuStage implements Stage {
         clear();
     }
 
+    /** Lo que se ha pedido para la mano, ya y donde toca: para cuando es Minecraft quien la está dibujando. */
+    void finishHere() {
+        inHands.forEach(Runnable::run);
+        HAND.endBatch();
+        lights.sort(Comparator.comparingDouble(Late::far).reversed());
+        for (Late l : lights) draw(l);
+        HAND.endBatch();
+        clear();
+        inHand = false;
+    }
+
+    /** De los píxeles de un brazo que está dibujando Minecraft a donde lo ve el Hatsu. {@code lefty}: es el que lanza de un zurdo, que lleva la mano en el mismo sitio que el derecho. */
+    double[] worn(Matrix4f pose, boolean right, boolean lefty) {
+        int out = right ? -1 : 1;
+        Matrix4f m = new Matrix4f(pose).translate(out * 5 / 16.0F, 2 / 16.0F, 0).rotateZ(-out * 0.1F).scale(1 / 16.0F);
+        if (lefty) m.translate(right ? -2 : 2, 0, 0);
+        double[] x = {m.m00(), m.m10(), m.m20(), m.m30() + cam.x - origin.x}, y = {m.m01(), m.m11(), m.m21(), m.m31() + cam.y - origin.y}, z = {m.m02(), m.m12(), m.m22(), m.m32() + cam.z - origin.z};
+        double[] o = new double[12];
+        for (int c = 0; c < 4; c++) {
+            o[c] = x[c] * cos + z[c] * sin;
+            o[4 + c] = y[c];
+            o[8 + c] = z[c] * cos - x[c] * sin;
+        }
+        return o;
+    }
+
     /** Con la profundidad de lo que está pegado a los ojos, y el mismo ángulo se juegue con el que se juegue. */
     private static void inHand(Matrix4f projection, Runnable draw) {
         float lens = (float) (1 / projection.m11() / HAND_ANGLE);

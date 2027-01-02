@@ -9,7 +9,9 @@ public enum PoseBone {
     RIGHT_ARM("right_arm"),
     LEFT_ARM("left_arm"),
     RIGHT_LEG("right_leg"),
-    LEFT_LEG("left_leg");
+    LEFT_LEG("left_leg"),
+    /** El cuerpo entero sobre un pie, con la cabeza, y también andando: lo que da vueltas de verdad. */
+    SPIN("spin");
 
     public final String id;
 

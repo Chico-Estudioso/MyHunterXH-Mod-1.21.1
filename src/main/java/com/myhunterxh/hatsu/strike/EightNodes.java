@@ -184,6 +184,12 @@ public final class EightNodes implements MauEffects.Active {
         NenCapabilityProvider.sync(p);
     }
 
+    /** Perdona lo que se debe por el octavo. Para las pruebas. */
+    public static void forgive(ServerPlayer p) {
+        NenCapabilityProvider.get(p).setHatsuCooldown(OWED, 0);
+        NenCapabilityProvider.sync(p);
+    }
+
     @Override
     public void close() { end(); }
 

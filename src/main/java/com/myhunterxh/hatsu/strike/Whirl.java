@@ -89,7 +89,8 @@ public final class Whirl implements MauEffects.Active {
             shot.setDeltaMovement(away);
             shot.hasImpulse = shot.hurtMarked = true;
         }
-        level.sendParticles(ParticleTypes.CRIT, shot.getX(), shot.getY(), shot.getZ(), 6, 0.1, 0.1, 0.1, 0.2);
+        HatsuLook.blow(p, "aura_whirl").at(shot.position()).again().send(); // dónde lo ha apartado, para que se vea
+        HatsuLook.sparks("aura_whirl", () -> level.sendParticles(ParticleTypes.CRIT, shot.getX(), shot.getY(), shot.getZ(), 6, 0.1, 0.1, 0.1, 0.2));
         HatsuLook.sound(level, shot.position(), SoundEvents.SHIELD_BLOCK, 0.7F, 1.5F);
     }
 

@@ -53,6 +53,9 @@ public final class Space {
         return axes(add(scaled(x, c), y, s), add(scaled(y, c), x, -s), ahead, at);
     }
 
+    /** Un trozo de algo que da vueltas: corre hacia {@code ahead} y lo que en el modelo cae en +x mira hacia {@code out}. */
+    public static double[] rim(double[] at, double[] out, double[] ahead) { return axes(out, cross(out, ahead), ahead, at); }
+
     public static double clamp(double t) { return Math.max(0, Math.min(1, t)); }
     /** De 0 a 1 sin tirones. */
     public static double smooth(double t) { t = clamp(t); return t * t * (3 - 2 * t); }
