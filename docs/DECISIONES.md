@@ -60,6 +60,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **Los Hatsus nuevos** | El octavo nodo cuesta tres días sin Nen, y la deuda espera en la historia, el Examen y los duelos. La niebla ciega también a tu grupo. La recarga de Mar abierto empieza cuando se acaba. Un corazón te levanta al morir cada cinco minutos. El Ritual vale con cualquier espada o hacha. Los tipos y rangos de los tres que eran natas | [Los veintiséis](HATSUS-NUEVOS.md) |
 | **Cómo pelea cada instructor y cada rival del Coliseo** | Qué sabe cada uno, las costumbres de los doce nuevos, quién para, que ningún golpe suyo quite más del 20 %, que avisen de todos sus Hatsus y que el Coliseo suba más despacio desde el piso 20 | [La maestría](DISENO-MAESTRIA.md#3-los-instructores) |
 | **Furnadoom** | Está en mitad de la nave de la Caldera apagada, se despierta al tocarla y solo le duele de verdad el horno, por delante y abierto. Al ganarle da 300 de XP de Cazador y nada más. Dice «Enhorabuena. Pronto tendrás noticias mías.» y, si le vuelves a hablar, «Aquí sigo. Pronto tendrás noticias mías.» | [La Caldera](DISENO-LA-CALDERA.md#furnadoom) |
+| **Las Maus** | Los números de las veinticuatro, que con la barra de Nen abierta la rueda no cambie de objeto, que dejar la Marca de vuelta y volver gasten cada una su uso, y que el golpe de otro Especialista no cuente para la Mano ajena | [Cómo han quedado](DISENO-MAU.md#cómo-han-quedado) |
 
 ## 5. Sueltas
 
@@ -93,6 +94,15 @@ Los tres lotes están [guardados y mirados](blockbench/SKINS.md): ahí dice qui�
 | **SK5** | La ficha llama «Mercadera de telas» a quien en el juego es «Mercader Temático». Vende talismanes, sedas y estatuas. ¿Le cambio el nombre? | «Mercadera Temática» |
 | **SK7** | Ninguna de las nuevas trae nombre propio. ¿Quién lo lleva? | Al menos quien manda en cada aldea, su Huésped y las cabezas de familia. Se apuntan en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md) |
 | **SK9** | De las 59 de secundarios he puesto 24. A los otros 35 no les va ninguna: el juego dice algo que se ve de ellos (el cubo de Nico, las tres llaves de Kams, la pluma negra de Cruelo) y la skin no lo lleva. [Quiénes son y qué se perdería](blockbench/SKINS.md#quién-se-queda-como-estaba). ¿Los cambio igual? | Dejarlos, y usar las que sobran para que los matones, los ladrones y los de la Imprenta no salgan todos con la misma cara |
+
+## 9. Las Maus
+
+Están hechas, sin jugar: [`DISENO-MAU.md`](DISENO-MAU.md#cómo-han-quedado).
+
+| | Pregunta | Lo que haría |
+|---|---|---|
+| **MU1** | Al renacer se pierden las Maus de la Mesa y del Gacha, y hay que volver a sacarlas. Ya era así con las viejas, y no lo he tocado. ¿Se quedan? | Que se queden: son tu instinto, y las fichas del Gacha cuestan |
+| **MU2** | La silueta que enseñan la Baliza y el Ojo suelto la ve cualquiera que esté cerca, como la del En. ¿Solo tú y tu grupo? | Dejarlo hasta que se juegue con gente |
 
 ## 10. Lo que pesa cada cosa en una pelea
 

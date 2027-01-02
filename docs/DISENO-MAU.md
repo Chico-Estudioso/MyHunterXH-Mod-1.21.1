@@ -197,6 +197,7 @@ La silueta que enseñan la Baliza y el Ojo la ve cualquiera que esté cerca, no 
 - El Especialista tiene dos de explorar: la Mesa da el Ojo suelto, y el Gacha, Dominio y la Marca de vuelta.
 - El premio del arco del Inframundo también es una del Gacha que te falte. Si tienes las dos, no sale entre las opciones.
 - Hay una misión nueva, «Las Maus de tu tipo», que dice cuál falta y de dónde sale.
+- Al renacer se pierden las de la Mesa y del Gacha, como pasaba con las viejas ([MU1](DECISIONES.md#9-las-maus)).
 - **Las partidas de antes** se pasan solas al entrar, y no se pierde ninguna. Paso de Vacío y Nova se cambian cada una por una del Gacha que te falte.
 
 Los números están en `NenConfig`, sección `mau`, y las cuentas, en [`BALANCE.md`](../BALANCE.md) §50. Cómo se añade una, en [`AMPLIAR-EL-MOD.md`](AMPLIAR-EL-MOD.md#11-una-mau).
