@@ -51,7 +51,9 @@ import com.myhunterxh.plot.cuenta.LaMismaCuenta;
 import com.myhunterxh.plot.nombre.ElNombre;
 import com.myhunterxh.plot.voz.LaVoz;
 import com.myhunterxh.profession.Professions;
+import com.myhunterxh.race.Race;
 import com.myhunterxh.race.birth.Births;
+import com.myhunterxh.race.gift.Gifts;
 import com.myhunterxh.story.FirstStep;
 import com.myhunterxh.story.StoryGuide;
 import com.myhunterxh.story.underworld.UnderworldChapter;
@@ -94,7 +96,7 @@ public final class MissionLog {
     public enum Kind {
         STORY(Group.STORY), STEP(Group.STORY), AHEAD(Group.STORY),
         JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), LOST(Group.OPEN), HEIST(Group.OPEN), TOMB(Group.OPEN), CONSULT(Group.OPEN), ORIGIN(Group.OPEN), TECHNIQUE(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN), MEET(Group.OPEN), DEBT(Group.OPEN), FAVOUR(Group.OPEN),
-        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), CONSULTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE), FURNADOOM(Group.FREE), PEOPLE(Group.FREE), LETTERS(Group.FREE), MASTERY(Group.FREE), ARMS(Group.FREE), VENOMS(Group.FREE), POACHERS(Group.FREE), AFFAIRS(Group.FREE),
+        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), CONSULTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE), FURNADOOM(Group.FREE), PEOPLE(Group.FREE), LETTERS(Group.FREE), MASTERY(Group.FREE), ARMS(Group.FREE), VENOMS(Group.FREE), POACHERS(Group.FREE), AFFAIRS(Group.FREE), GIFT(Group.FREE),
         BEASTS(Group.OPEN), PAST(Group.DONE);
 
         public final Group group;
@@ -506,6 +508,10 @@ public final class MissionLog {
         if (cap.post().mended() < Affair.values().length && !cap.getMentorContacts().isEmpty()) {
             out.add(line(Kind.AFFAIRS, tr("affairs"), tr("affairs.text"), cap.post().mended(), Affair.values().length, LOVE, () -> new ItemStack(Items.PAPER)));
         }
+        // Lo que solo tiene su raza, hasta que lo conozca entero.
+        Race race = cap.race().race();
+        int knows = Gifts.have(cap), all = Gifts.need(cap);
+        if (over && knows < all) out.add(line(Kind.GIFT, tr("gift"), tr("gift." + race.id, Math.round(NenConfig.COMMON.racePuddleFar.get())), knows, all, 0xFF000000 | race.color, race::emblem));
         int letters = cap.letters().known();
         if (letters < Glyph.values().length && (over || letters > 0)) {
             out.add(line(Kind.LETTERS, tr("letters"), tr(letters == 0 ? "letters.first" : "letters.text"), letters, Glyph.values().length, INK, () -> new ItemStack(ModItems.NEN_BRUSH.get())));
