@@ -166,7 +166,7 @@ public abstract class Brawl {
     /** Un golpe suyo, en las mismas unidades que los Hatsus: crece con el aura, la postura y el nivel igual que ellos. */
     public void hurt(LivingEntity e, double base) {
         if (!e.isAlive()) return;
-        float amount = (float) (base * scale() * NenConfig.COMMON.hatsuDamageMultiplier.get()) * HatsuTechnique.auraScale(cap.getMaxAura());
+        float amount = (float) (base * scale() * NenConfig.COMMON.hatsuDamageMultiplier.get()) * HatsuTechnique.auraScale(cap);
         e.invulnerableTime = 0;
         HatsuTechnique.asHatsu(source(), () -> e.hurt(p.damageSources().playerAttack(p), amount));
         last = e;

@@ -441,7 +441,7 @@ public class HunterCardScreen extends NenScreen {
         reborn(g, cap, l + 142, t + 41, mouseX, mouseY);
         int cx = l + 249, cy = t + 122, r = 44;
         int[] trained = new int[total.length];
-        for (HunterAttribute a : HunterAttribute.values()) trained[a.ordinal()] = HunterAttributes.trained(cap, a);
+        for (HunterAttribute a : HunterAttribute.values()) trained[a.ordinal()] = Math.min(total[a.ordinal()], HunterAttributes.trained(cap, a));
         int light = NenUI.lerp(color, 0xFFFFFFFF, 0.45F);
         NenUI.radarGrid(g, cx, cy, r, 4, GRID, AXIS);
         NenUI.radarShape(g, cx, cy, r, total, NenUI.withAlpha(light, 60), light);
@@ -517,8 +517,10 @@ public class HunterCardScreen extends NenScreen {
             int value = HunterAttributes.value(cap, a);
             int bx = l + 74, by = y + 5;
             g.fill(bx, by, bx + 200, by + 6, 0xFF1A1A33);
-            g.fill(bx, by, bx + trained * 2, by + 6, color);
-            g.fill(bx + trained * 2, by, bx + value * 2, by + 6, light);
+            g.fill(bx, by, bx + Math.min(trained, value) * 2, by + 6, color);
+            if (value > trained) g.fill(bx + trained * 2, by, bx + value * 2, by + 6, light);
+            int born = HunterAttributes.race(cap, a); // lo que da o quita la raza
+            if (born != 0) s(g, born > 0 ? "▲" : "▼", l + 66, y + 4, born > 0 ? GOOD : BAD);
             for (int tier = 1; tier <= 3; tier++) {
                 int need = HunterAttributes.tierValue(tier);
                 g.fill(bx + need * 2 - 1, by - 2, bx + need * 2, by + 8, value >= need ? GOLD : 0xFF5A566E);
@@ -547,20 +549,21 @@ public class HunterCardScreen extends NenScreen {
             s(g, String.valueOf(HunterAttributes.tierValue(tier)), l + 11, y, has ? GOLD : DIM);
             s(g, Component.translatable(a.bonusKey(tier)).getString(), l + 27, y, has ? TEXT : DIM);
         }
-        int free = HunterAttributes.pointsFree(cap);
+        int free = HunterAttributes.pointsFree(cap), given = HunterAttributes.race(cap, a);
         s(g, tr("points_free", free), l + 6, t + 212, free > 0 ? GOLD : DIM);
+        if (given != 0) center(g, tr("race", String.format("%+d", given)), l + W / 2 - 20, t + 212, given > 0 ? GOOD : BAD);
         right(g, tr("points_permanent"), l + W - 6, t + 212, DIM);
     }
 
     /** Lo que da ahora mismo, con los números de verdad. */
     private static String effect(INenCapability cap, HunterAttribute a) {
         NenConfig cfg = NenConfig.COMMON;
-        float v = HunterAttributes.value(cap, a) / 100.0F;
+        float v = HunterAttributes.value(cap, a) / 100.0F, blow = HunterAttributes.blow(cap, a) / 100.0F;
         Object[] args = switch (a) {
-            case FUERZA -> new Object[]{pct(cfg.attrStrengthDamage.get() * v)};
+            case FUERZA -> new Object[]{pct(cfg.attrStrengthDamage.get() * blow)};
             case RESISTENCIA -> new Object[]{String.format("%.1f", cfg.attrEnduranceHealth.get() * v),
                     pct(cfg.attrEnduranceFloor.get() + (1.0 - cfg.attrEnduranceFloor.get()) * v)};
-            case AGILIDAD -> new Object[]{pct(cfg.attrAgilitySpeed.get() * v), pct(cfg.attrAgilityAttackSpeed.get() * v)};
+            case AGILIDAD -> new Object[]{pct(cfg.attrAgilitySpeed.get() * v), pct(cfg.attrAgilityAttackSpeed.get() * blow)};
             case AURA -> new Object[]{pct(cfg.attrAuraMax.get() * v)};
             case CONTROL -> new Object[]{pct(cfg.attrControlCost.get() * v), pct(cfg.attrControlRegen.get() * v)};
             case PERCEPCION -> new Object[]{pct(cfg.attrPerceptionRange.get() * v)};

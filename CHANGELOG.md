@@ -42,6 +42,17 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.175.0] — 2027-01-02 — La ventaja de cada raza (#NUEVO)
+
+- **Vampiros: deuda de sangre.** A quien hieres le sabes el sitio durante un día, aunque se esconda. Agáchate y un hilo rojo te lleva hasta él. Solo lo ves tú, y a otra persona se le avisa.
+- **Gente del agua: de charco en charco.** Marca dos sitios con agua, agáchate dentro de uno y sales por el otro. Y andas por encima del agua: si te agachas, te hundes.
+- **Hombres lobo: la luna manda.** Cada luna te da una cosa: aguante, velocidad, olfato o sigilo.
+- **Caníbales: eres lo que comes.** La carne te presta unos minutos algo de quien era, como no quemarte, respirar bajo el agua o trepar. Cada trozo dice qué da.
+- **Cada raza tiene dos atributos mejores y uno peor,** diez puntos arriba o abajo. Lo que sube no hace pegar más fuerte. Se ve al crear el personaje, en el carnet y en la Tarjeta.
+- **Una misión** te dice cómo se usa la ventaja de tu raza.
+- **Al cambiar de raza**, con la orden de operador, se pierde lo de la anterior: deudas, charcos y lo prestado.
+- **Los autómatas** tienen ya sus atributos. Su ventaja espera [una decisión](docs/DECISIONES.md#los-autómatas-y-la-novena-ranura-au1).
+
 ## [0.174.0] — 2027-01-02 — Alguien que no puede soltar su espada (#NUEVO)
 
 - **Un suceso nuevo, desde el nivel 40:** alguien vaga por los caminos con una espada que no puede soltar, y la espada pelea por su cuenta. Fíjate en cuándo se queda clavada. [Cómo va](docs/HATSUS-NUEVOS.md#quién-la-lleva).

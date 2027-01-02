@@ -35,6 +35,8 @@ import com.myhunterxh.network.OpenExamBriefPacket;
 import com.myhunterxh.network.StoryStepPacket;
 import com.myhunterxh.phone.GonStory;
 import com.myhunterxh.phone.PhoneLogic;
+import com.myhunterxh.race.Race;
+import com.myhunterxh.race.gift.Gifts;
 import com.myhunterxh.story.ExamKit;
 import com.myhunterxh.story.FirstStep;
 import com.myhunterxh.story.StoryGuide;
@@ -287,6 +289,15 @@ public final class MissionTests {
             listed(helper, cap, "con " + lives + " renaceres");
             cap.innate().forgetChoices();
         }
+        // A cada raza se le cuenta lo suyo hasta que lo conoce entero, y ni a una persona ni a un autómata.
+        for (Race race : Race.values()) {
+            cap.race().setRace(race);
+            listed(helper, cap, "siendo " + race.id);
+            helper.assertTrue(kinds(cap, told(cap)).contains(Kind.GIFT) == (Gifts.need(cap) > 0), "A " + race.id + " no se le cuenta lo suyo como toca");
+        }
+        cap.race().setRace(Race.VAMPIRO);
+        cap.race().tryOut(1);
+        helper.assertTrue(!kinds(cap, told(cap)).contains(Kind.GIFT), "Después de usarlo se le sigue contando");
         bye(p);
         helper.succeed();
     }

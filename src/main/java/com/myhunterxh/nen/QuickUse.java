@@ -12,7 +12,9 @@ public enum QuickUse {
     /** Con las manos vacías. */
     MAU("mau"),
     /** Con un arma o una herramienta en la mano. */
-    SHU("shu");
+    SHU("shu"),
+    /** Con las manos vacías, la gente del agua, mirando al agua: marca un charco. */
+    PUDDLE("puddle");
 
     public final String id;
 

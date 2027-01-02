@@ -10,7 +10,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** Cliente -> servidor: enciende o apaga la Mau o el Shu al agacharse y hacer clic derecho. */
+/** Cliente -> servidor: enciende o apaga lo que hace agacharse y hacer clic derecho. */
 public record QuickUsePacket(QuickUse what, boolean off) implements CustomPacketPayload {
 
     public static final Type<QuickUsePacket> TYPE = new Type<>(MyHunterXH.id("quick_use"));

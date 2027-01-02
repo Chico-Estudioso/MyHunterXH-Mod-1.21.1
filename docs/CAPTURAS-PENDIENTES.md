@@ -572,6 +572,19 @@ Cómo van: [`DISENO-MAU.md`](DISENO-MAU.md). Se hacen solas, en `cliente (pantal
 | `mau-<tipo>` | Las cuatro, con su papel y de dónde salen. En la del Potenciador, la que falta se ve apagada y dice dónde está | ⬜ |
 | `mau-ojo` | Se mira desde el ojo, no desde los ojos del jugador. La barra sigue en su sitio | ⬜ |
 
+## La ventaja de cada raza
+
+Cómo va: [`DISENO-RAZAS.md`](DISENO-RAZAS.md#la-ventaja-de-cada-raza). Las `raza-*` salen con las demás de las razas.
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `raza-vampiro-deuda` | Detrás de la pared, una gota roja sobre uno de los dos aldeanos y nada sobre el otro. El hilo sale de los pies y abajo se lee a cuántos bloques está | ⬜ |
+| `raza-agua-encima` | De pie encima del agua, sin hundirse ni flotar | ⬜ |
+| `raza-agua-charco` | Por sus ojos, dentro del agua, con el aro del charco marcado | ⬜ |
+| `gui-personaje-raza-*` | La línea con lo que sube y lo que baja, y los rasgos enteros, sin tapar el cuerpo ni los botones | ⬜ |
+| `gui-carnet-vampiro`, `-agua`, `-lobo`, `-canibal` | Quién te debe sangre, los charcos con su botón, lo que da la luna de hoy y lo prestado con su cuenta atrás. Nada se sale | ⬜ |
+| `gui-tarjeta-raza` | Con un hombre lobo, flecha arriba en Agilidad y Percepción y abajo en Control | ⬜ |
+
 ## Quien habla, sin tapar nada
 
 Se hacen solas: la primera, en `cliente (guaridas)`; la del callejón, en `cliente (edificios)`; las demás, en `cliente (pantallas)`.

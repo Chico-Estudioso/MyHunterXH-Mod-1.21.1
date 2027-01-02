@@ -155,7 +155,7 @@ public final class AttributeBonuses {
         if (s == null || now(p) > s.dodgeUntil) return false;
         INenCapability cap = NenCapabilityProvider.get(p);
         s.dodgeUntil = 0; // una esquiva, un golpe
-        if (HunterAttributes.has(cap, HunterAttribute.AGILIDAD, 3)) {
+        if (HunterAttributes.blow(cap, HunterAttribute.AGILIDAD) >= HunterAttributes.tierValue(3)) {
             s.critUntil = now(p) + NenConfig.COMMON.attrDodgeCritTicks.get();
         }
         HunterAttributes.train(p, cap, HunterAttribute.AGILIDAD, NenConfig.COMMON.attrEffortDodge.get());

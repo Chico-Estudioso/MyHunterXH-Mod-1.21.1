@@ -107,7 +107,7 @@ public final class HatsuCasting {
                 Minds.launching(player, tech.id(), hidden);
                 HatsuTechnique.beginCast(HatsuMastery.damageMult(mastery)
                         * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.damageMult(cap, tech.id())
-                        * HatsuTechnique.auraScale(cap.getMaxAura()) * Pulse.power(onBeat), tech.id());
+                        * HatsuTechnique.auraScale(cap) * Pulse.power(onBeat), tech.id());
                 HatsuTechnique.beginPrimeCheck(com.myhunterxh.hatsu.TwoStep.isArmed(player, cap, tech.id()));
                 try {
                     return Unseen.during(hidden ? player : null, () -> tech.execute(player, cap));

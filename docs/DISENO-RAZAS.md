@@ -60,7 +60,96 @@ La hormiga quimera sigue [aparte](PROPUESTA-RAZAS-Y-MUNDO.md#la-hormiga-quimera)
 | **Hombres lobo** | Corren un 8 % más. Agachados, huelen presas a 32 bloques | Lo que no sea carne o pescado alimenta la mitad. Una noche de cada ocho no hay ni Zetsu ni In |
 | **Caníbales** | Seis de cada diez personas y monstruos que vencen les dejan carne. Llena y cura entre un 4 y un 10 % | La comida normal alimenta la cuarta parte y los deja lentos cinco segundos |
 
+Desde #NUEVO, cada una lleva además [una ventaja que no tiene nadie más y tres atributos tocados](#la-ventaja-de-cada-raza).
+
 **El sol** solo cuenta si te da: una sombra, un techo o la lluvia bastan. **La manzana dorada y los preparados** les valen igual a todos, porque son un remedio y no una comida.
+
+## La ventaja de cada raza
+
+🟦 Lo pediste en [el bloque grande](DISENO-BLOQUE-GRANDE.md#8--las-otras-cinco-razas): una ventaja nueva, dos atributos mejores y uno peor. 🟨 Los números son míos. 🔀 Está en el juego, sin jugar.
+
+| Raza | Ventaja | Sube | Baja |
+|---|---|---|---|
+| **Vampiros** | [Deuda de sangre](#deuda-de-sangre) | Percepción, Agilidad | Resistencia |
+| **Gente del agua** | [De charco en charco, y sobre el agua](#de-charco-en-charco-y-sobre-el-agua) | Aura, Control | Fuerza |
+| **Hombres lobo** | [La luna manda](#la-luna-manda) | Agilidad, Percepción | Control |
+| **Caníbales** | [Eres lo que comes](#eres-lo-que-comes) | Resistencia, Agilidad | Control |
+| **Autómatas** | ⏳ Espera a la [AU1](DECISIONES.md#los-autómatas-y-la-novena-ranura-au1) | Resistencia, Control | Agilidad |
+| **Humana** | Su linaje | — | — |
+
+### Los atributos
+
+- Lo que sube, sube **10 puntos**. Lo que baja, baja 10. El tope sigue en 100, así que al final del todo lo que sube ya no se nota y lo que baja sí.
+- **Lo que sube no hace pegar más fuerte**, y lo que baja sí quita. La Agilidad hace correr más, no golpear antes. El Aura y el Control dan para lanzar más veces, no para que cada Hatsu haga más daño.
+- La Resistencia toca un poco la vida: un punto más o uno menos, medio corazón. El resto de las cuentas, en [`BALANCE.md`](../BALANCE.md), §52.
+- Se ve en el creador, en el carnet y en la Tarjeta, con una flecha al lado de cada atributo.
+
+### Deuda de sangre
+
+Hieres a alguien, a golpes o con un Hatsu, y durante **un día** sabes dónde está, aunque se vaya, se vuelva invisible o use el Zetsu.
+
+- **Agáchate para verlo:** un hilo rojo sale hacia él y abajo pone quién es, a cuántos bloques está y cuánto queda. A menos de 48 bloques se ve además una gota encima, también detrás de una pared. Si está en otro mundo, lo dice.
+- **Solo lo ves tú.** Otro vampiro que esté a tu lado no ve nada.
+- **Caben cinco.** Con el sexto, se olvida el más viejo. Volver a herir a alguien empieza el día otra vez.
+- **Se acaba** al pasar el día, si muere, o si entra en tu grupo. Con quien va contigo no vale.
+- **A otra persona se le avisa** de que un vampiro le ha hecho sangre. Si sale de la partida, no se sabe nada hasta que vuelva.
+- **No deben sangre** los autómatas, los esqueletos, los gólems, los tuyos, la gente del mod que no pelea, la de la historia ni los ecos.
+
+### De charco en charco, y sobre el agua
+
+**Sobre el agua** se anda como en tierra, y caer encima no duele. Al agacharte te hundes, y nadando hacia arriba vuelves a salir. Andar por encima también moja el cuerpo.
+
+**Los charcos:**
+
+1. Agachado, con las manos vacías, clic derecho al agua. Ese es el primero.
+2. Otro, a 160 bloques como mucho y en el mismo mundo. Si marcas uno más lejos, el viejo se pierde.
+3. Métete en uno y quédate agachado **un segundo**. Sales por el otro, tú solo.
+
+- Cuesta un **10 % del aura**. Entre un viaje y otro, **20 segundos**.
+- **Un golpe lo corta.** Para volver a viajar hay que levantarse primero.
+- **No vale** en la historia, las pruebas y los demás sitios donde tampoco vale [cambiar de forma](DISENO-FORMAS.md), ni montado. Si al otro lado ya no hay agua, ese charco se pierde.
+- Solo tú los ves brillar. Se guardan al salir, al morir y al renacer.
+- Es el mismo gesto que la Mau. Solo se adelanta si miras agua que aún no tienes marcada, y **se apaga en el carnet**.
+
+### La luna manda
+
+Cambia al amanecer, y te lo dice. Vale todo el día, no solo de noche.
+
+| Luna | Días de cada ocho | Qué da |
+|---|---|---|
+| **Llena** | 1 | **Aguante:** los golpes te quitan un 15 % menos. Es el día que no puedes esconder el aura |
+| **Casi llena** | 2 | **Velocidad:** corres un 16 % más, en vez de un 8 % |
+| **Media** | 2 | **Olfato:** hueles a 64 bloques, en vez de a 32 |
+| **Fina o nueva** | 3 | **Sigilo:** te notan desde un 30 % más cerca |
+
+Donde no hay luna, como en el Nether o en Lo Olvidado, no manda ninguna.
+
+### Eres lo que comes
+
+Comer carne presta algo de quien era, **de dos minutos con una D a cinco con una SS**. Una cosa cada vez: la última que comas quita la anterior. Cada trozo dice en su descripción qué da y cuánto.
+
+| De quién | Qué presta |
+|---|---|
+| Piglin zombificado, zoglin, ghast y todo lo que no arde | No te quemas |
+| Ahogado, guardián | Respiras bajo el agua |
+| Araña | Trepas por las paredes |
+| Araña de cueva, bruja | El veneno no te hace nada |
+| Fantasma | Caer no te hace daño |
+| Enderman | Ves a oscuras |
+| Creeper | Las explosiones te quitan la mitad |
+| Hoglin, piglin, devastador, warden | Nadie te empuja |
+| Quien lleva Nen, sea quien sea | El aura vuelve un 25 % antes |
+| Gente corriente | Corres un 10 % más |
+| Zombis, y los monstruos de otros mods | Pasas la mitad de hambre |
+
+### Cómo se aprende
+
+La lista de misiones lleva **«La ventaja de tu raza»**, con lo que hay que hacer y cuánto falta, hasta que lo hayas probado todo: una deuda, un viaje, las cuatro lunas o las once carnes. No da premio.
+
+🟨 **Lo que he decidido yo:** los diez puntos y que no cuenten para pegar · que sean cinco deudas, que haya que agacharse para verlas y que a la otra persona se le avise · los 160 bloques, el segundo, la espera y el aura de un viaje, y que lo corte un golpe · qué da
+cada luna y que cambie al amanecer · la lista de lo que presta cada criatura, lo que dura y que sea una cosa cada vez · la misión. Todo está en `NenConfig`, sección `race`, menos la lista, que está en `race/gift/Taste`.
+
+**Para probar:** `/hxh raza ventaja` prepara la tuya. Al hombre lobo le pone la luna siguiente, al caníbal le da un trozo de cada cosa y a la gente del agua le quita la espera.
 
 ### El linaje, para que quede claro
 
@@ -87,11 +176,11 @@ Debajo del cuerpo va **lo que solo tiene tu raza**:
 | Raza | Qué se ve |
 |---|---|
 | Humana | Tu linaje |
-| Vampiros | 🟦 La reserva de sangre, vial a vial, y si ahora mismo te da el sol |
+| Vampiros | 🟦 La reserva de sangre, vial a vial, si ahora mismo te da el sol, y quién te debe sangre |
 | Autómatas | Cuánto falta por reparar y las piezas que llevas guardadas |
-| Gente del agua | Lo mojado que estás |
-| Hombres lobo | La luna de esta noche y cuánto falta para la llena |
-| Caníbales | El hambre, y a cuántas criaturas distintas has probado |
+| Gente del agua | Lo mojado que estás, los charcos que llevas y el interruptor del gesto |
+| Hombres lobo | La luna de hoy, qué da y cuánto falta para la llena |
+| Caníbales | El hambre, a cuántas criaturas distintas has probado, y qué llevas prestado |
 
 ## Personalización
 
@@ -385,7 +474,8 @@ nacimiento a nivel 20, y no se pierde al renacer · **R15** las piezas, justo de
 
 ## Lo que no se ve en las fotos
 
-- **Elegir raza no cambia nada de pelear:** ni daño, ni velocidad de golpe, ni vida, ni armadura. Lo comprueba `RaceTests.noRaceHitsHarder`.
+- **Ninguna raza pega más fuerte:** ni de un golpe, ni con un Hatsu, ni golpeando más deprisa. Con el Nen cerrado, todas son iguales también en vida y armadura (`RaceTests.noRaceHitsHarder`). Con el Nen abierto, [los atributos](#los-atributos) cambian medio corazón de
+  vida, y `GiftTests.whatTheRaceGivesHitsNoHarder` pega y lanza un Hatsu con cada una para comprobar lo demás.
 - **Matar a un aldeano de Minecraft** ya hace que se hable mal de ti, seas de la raza que seas. Antes solo contaba la gente del mod.
 - **El olor** solo lo ve quien lo huele: es un rastro corto que sale hacia la presa, no la señala.
 - **La cuarta pestaña del carnet**, «Tu gente», enseña si has encontrado la aldea de tu raza y cómo llevas su torneo. De quien aún no has vencido no cuenta cómo se le gana.

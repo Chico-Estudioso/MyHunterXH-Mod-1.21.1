@@ -3,6 +3,7 @@ package com.myhunterxh.hatsu;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.system.HunterAttributes;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -300,7 +301,7 @@ public abstract class HatsuTechnique {
     /** Lo que multiplica el daño de una técnica suya: maestría, mejoras del Árbol y cantidad de aura. */
     public static float powerOf(INenCapability cap, HatsuTechnique tech) {
         return HatsuMastery.damageMult(HatsuMastery.level(cap, tech.id()))
-                * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.damageMult(cap, tech.id()) * auraScale(cap.getMaxAura());
+                * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.damageMult(cap, tech.id()) * auraScale(cap);
     }
 
     /** Restaura el multiplicador de dano a 1.0 tras el cast (usar en finally). */
@@ -314,6 +315,8 @@ public abstract class HatsuTechnique {
      * mucho Nen canaliza mas por golpe). ~0.93 con 100 de aura, 1.2 con 300, ~1.5 con 525, cap 1.6.
      * Se multiplica dentro del {@code damageMult} de {@link #beginCast}.
      */
+    public static float auraScale(INenCapability cap) { return auraScale(HunterAttributes.blowAura(cap)); }
+
     public static float auraScale(float maxAura) {
         return Math.min(1.6F, 0.8F + 0.4F * (maxAura / 300.0F));
     }
