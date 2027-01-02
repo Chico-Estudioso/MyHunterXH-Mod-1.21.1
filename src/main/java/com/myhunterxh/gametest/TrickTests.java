@@ -32,6 +32,7 @@ import com.myhunterxh.nen.system.NenAttributes;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.technique.GyoHandler;
 import com.myhunterxh.nen.technique.Stances;
+import com.myhunterxh.network.HeartsLookPacket;
 import com.myhunterxh.network.PickTrickPacket;
 import com.myhunterxh.weapon.Arm;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
@@ -69,6 +70,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
 
 /** Los Hatsus que engañan, invocan o piden un precio, y el Arma con voluntad: lo que se pone se recoge, lo prestado vuelve, y nada de eso sale gratis. */
@@ -479,6 +481,26 @@ public final class TrickTests {
 
     // ── Cinco corazones ───────────────────────────────────────────────────────
 
+    /** Cada criatura de Tinta, Papel y Flauta tiene su modelo, lo que brilla y los movimientos que se le piden. */
+    @GameTest(template = FLOOR, batch = "trucos_cuerpos")
+    public static void everyCreatureHasItsBody(GameTestHelper helper) throws Exception {
+        for (ConjuredEntity.Kind kind : ConjuredEntity.Kind.values()) {
+            if (kind == ConjuredEntity.Kind.SKETCH) {
+                must(helper, kind.body == null, "El dibujo de cada jugador sale con relieve, no con un modelo");
+                continue;
+            }
+            String id = kind.body.model();
+            must(helper, !BodyTests.bones(id).isEmpty(), "Sin huesos " + id);
+            for (String file : new String[] {id, id + "_glowmask"}) must(helper, TrickTests.class.getResource("/assets/myhunterxh/textures/entity/" + file + ".png") != null, "Falta la textura " + file);
+            Set<String> has = BodyTests.clips(id).keySet();
+            must(helper, has.containsAll(List.of("born", "gone")) && (has.contains("idle") || has.contains("fly")), id + " no sabe salir, estarse o irse: " + has);
+            must(helper, kind.body.walk() == 0 || has.contains("walk"), id + " no sabe andar");
+            must(helper, kind.body.run() == 0 || has.contains("run") || has.contains("go"), id + " no sabe correr");
+            must(helper, !List.of(ConjuredEntity.Kind.CERBERUS, ConjuredEntity.Kind.HYDRA, ConjuredEntity.Kind.GRIFFIN).contains(kind) || has.containsAll(List.of("attack", "nip")), id + " no sabe pegar: " + has);
+        }
+        helper.succeed();
+    }
+
     /** Solo de alguien fuerte, solo si cae, uno de cada cual y cinco como mucho. Cada uno da una vida o un Hatsu, y se acaba. */
     @GameTest(template = FLOOR, batch = "trucos_corazones", timeoutTicks = 200)
     public static void everyHeartIsSpentOnce(GameTestHelper helper) {
@@ -514,6 +536,13 @@ public final class TrickTests {
         TrickState copy = new TrickState();
         copy.loadHearts(state(p).saveHearts());
         must(helper, copy.hearts().equals(state(p).hearts()), "No se guardan");
+
+        // Lo que se le ve a la espalda: los cinco, y solo con el Hatsu en la barra.
+        cap(p).setEquippedHatsus(List.of());
+        HeartsLookPacket look = HeartsLookPacket.of(p);
+        must(helper, look.colors().length == TrickState.MOST_HEARTS && !look.shown(), "Sin llevarlo en la barra, a la espalda: " + look);
+        cap(p).setEquippedHatsus(List.of(Hearts.ID));
+        must(helper, HeartsLookPacket.of(p).shown() && !HeartsLookPacket.of(p).looksLike(look), "Con él en la barra no se le ven");
 
         // Mantenerlo gasta el elegido; ir a morir, otro, pero no dos seguidos.
         state(p).wear(3);

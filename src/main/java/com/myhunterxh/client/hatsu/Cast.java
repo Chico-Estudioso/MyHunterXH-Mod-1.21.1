@@ -53,7 +53,7 @@ public final class Cast implements Cloneable {
     public boolean wall;
     /** Segundos desde el segundo toque, en los que van en dos, o desde el último golpe, en los que se mantienen: por debajo de cero, aún no. */
     public double again = -1;
-    /** El pecho de los demás a los que ha dado, si da a varios. */
+    /** El pecho de los demás a los que ha dado, si da a varios. En los que sacan criaturas, el de cada una; la que ya no está es null, salvo en los que apuntan las que pierden: ahí sale de la lista. */
     public double[][] others = {};
     /** A qué altura tiene el pecho quien lo recibe, y lo que abulta desde el centro. */
     public double tall = 1.05, wide = 0.3;

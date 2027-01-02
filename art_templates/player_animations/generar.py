@@ -159,7 +159,7 @@ quick('edge',(0,edge(hold,.02,(4,8,0),head=(8,0,0)),'linear'),(.12,edge(hold,.05
       (.38,edge(hold,1.0,(4,-10,0),head=(6,0,0)),'easeInOutSine'),(.46,edge((-58,-12,20),0,(0,-4,0),l=(9.6,2.6,-9)),'easeOutCubic'),
       (.68,edge((-6,0,2.9),0,l=(6.5,11,0)),'easeInOutSine'))
 # ── Los de un Hatsu con el suyo propio: se ensayan en hatsus/gestos.json y, cuando valen, se apuntan aquí ──
-HATSUS=('rock','howl')
+HATSUS=('rock','howl','flute','flute_walk','cut','catch','revive')
 hechos=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../hatsus/gestos.json'),encoding='utf-8'))['animations']
 for name in HATSUS:
     for part in ('charge','release','channel'):
@@ -257,6 +257,24 @@ a=H(r=(S(-9,10,-4),S(-3.6,5.4,-15),-50),l=(S(11,13,1),S(7.6,9.6,-8.6),40))
 b=H(r=(S(-11,13,1),S(-7.6,9.6,-8.6),-40),l=(S(9,10,-4),S(3.6,5.4,-15),50))
 g=H(r=(S(-11,12,0),S(-6.6,8,-10),-40),l=(S(10,11,-2),S(5,7,-12),40))
 fquick('flurry',*[(round(.065*i,3),a if i%2==0 else b,'easeInOutSine' if i else 'linear') for i in range(8)],(.56,g,'easeOutCubic'),(.9,g,'linear'),(1.12,OFF,'easeInCubic'))
+# flauta: las manos suben a la boca y se quedan ahí; con el dibujo puesto no se ven, las lleva él
+c=H(r=(S(-11,12,-1),S(-3,9,-10.4),-30),l=(S(11,12,-1),S(1.6,9.4,-11),30))
+u=H(r=(S(-10,11,-2),S(-4.6,5.2,-11.4),-40),l=(S(10,11,-2),S(.4,5.4,-12.4),40))
+fquick('flute',(0,OFF,'linear'),(.12,c,'easeOutCubic'),(.24,u,'easeOutCubic'),(1.02,u,'linear'),(1.24,c,'easeInOutSine'),(1.42,u,'easeOutCubic'),(2.6,u,'linear'),(2.9,OFF,'easeInCubic'))
+# corte: la izquierda enseña la muñeca y la derecha la cruza de un tirón
+w=S(10,11,-2),S(.6,7.6,-11.4),60
+c=H(r=(S(-9,10,-4),S(5,6,-12.4),-30),l=w)
+u=H(r=(S(-11,12,0),S(-8.6,6.4,-10.6),-10),l=w)
+fquick('cut',(0,OFF,'linear'),(.06,c,'easeOutCubic'),(.11,u,'easeOutCubic'),(.46,u,'linear'),(.68,OFF,'easeInCubic'))
+# coger: la derecha se abre al frente, se cierra con el tirón de lo que llega y se lo echa por encima del hombro
+c=H(r=(S(-10,10,-4),S(-4.6,5.4,-15),-50))
+u=H(r=(S(-11,12,0),S(-6.4,7.6,-10),-20))
+v=H(r=(S(-12,8,2),S(-11,-3,-7),30))
+fquick('catch',(0,OFF,'linear'),(.62,OFF,'linear'),(.86,c,'easeOutBack'),(1.06,c,'linear'),(1.12,u,'easeOutCubic'),(1.42,u,'linear'),(1.66,v,'easeInOutSine'),(1.84,v,'linear'),(2.15,OFF,'easeInCubic'))
+# levantarse: las manos caen sin fuerza y se abren a tirones, un latido cada vez
+c=H(r=(S(-11,14,0),S(-7,12.6,-9),0),l=(S(11,14,0),S(7,12.6,-9),0))
+def up(x,y): return H(r=(S(-11,12,0),S(-x,y,-10.4),30),l=(S(11,12,0),S(x,y,-10.4),-30))
+fquick('revive',(0,OFF,'linear'),(.1,c,'easeOutCubic'),(.76,c,'linear'),(.9,up(8.6,9.4),'easeOutBack'),(1.33,up(8.6,9.4),'linear'),(1.44,up(10.4,6.8),'easeOutBack'),(1.83,up(10.4,6.8),'linear'),(1.94,up(12.2,4),'easeOutBack'),(2.5,up(12.2,4),'linear'),(3.3,OFF,'easeInOutSine'))
 def fedge(rot,hand,k,l=None):
     sh,q=armed(rot,hand,k,off=(.4,.6,.6)); h=H(l=l or ((12,11,-3),q,0)); h.b['right_arm']=(rot,(sh[0],-sh[1],sh[2])); return h
 low=((9,16,3),(9,24,1),0)

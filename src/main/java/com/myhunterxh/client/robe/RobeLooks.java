@@ -69,7 +69,7 @@ public final class RobeLooks {
     }
 
     /** ¿Se esconde esto? Lo que haya elegido o, en el taller, todo mientras se pinta. */
-    static boolean hides(Player p, RobeExtra extra) {
+    public static boolean hides(Player p, RobeExtra extra) {
         return bare && p == Minecraft.getInstance().player || NenCapabilityProvider.get(p).robe().hides(extra);
     }
 

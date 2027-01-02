@@ -21,6 +21,7 @@ import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.FoeGrowth;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.system.Sparring;
+import com.myhunterxh.network.HeartsLookPacket;
 import com.myhunterxh.party.Duels;
 import com.myhunterxh.story.StoryEncounters;
 import net.minecraft.core.particles.ParticleTypes;
@@ -30,6 +31,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
@@ -53,6 +55,8 @@ public final class Hearts {
     private record Hook(LivingEntity from, long until) {}
 
     private static final Map<UUID, Hook> HOOKS = new HashMap<>();
+    /** Lo último que se ha dicho de los que lleva cada cual. */
+    private static final Map<UUID, HeartsLookPacket> SHOWN = new HashMap<>();
 
     private Hearts() {}
 
@@ -107,6 +111,7 @@ public final class Hearts {
     public static void keep(ServerPlayer p, LivingEntity from) {
         HatsuTechnique tech = techniqueOf(p, from);
         if (!NenCapabilityProvider.get(p).tricks().addHeart(new Heart(name(from), tech == null ? "" : tech.id()))) return;
+        show(p); // antes que el golpe: quien lo dibuja ya lo cuenta, y lo ve llegar
         HatsuLook.blow(p, ID).on(from).mode(1).send();
         Tricks.sound(p, "entity.warden.heartbeat", 1.5F, 0.7F);
         p.displayClientMessage(Component.translatable("trick.myhunterxh.say.heart_won", from.getDisplayName(), tech == null ? "—" : Component.translatable(tech.nameKey())), false);
@@ -164,6 +169,28 @@ public final class Hearts {
         return true;
     }
 
-    static void forget(ServerPlayer p) { HOOKS.remove(p.getUUID()); }
-    static void clear() { HOOKS.clear(); }
+    // ── Verse ─────────────────────────────────────────────────────────────────
+
+    /** Los que lleva a la espalda, si han cambiado. Al gastar uno se dice después del golpe: así se le ve irse. */
+    static void show(ServerPlayer p) {
+        HeartsLookPacket old = SHOWN.get(p.getUUID());
+        if (old == null && NenCapabilityProvider.get(p).tricks().hearts().isEmpty()) return;
+        HeartsLookPacket now = HeartsLookPacket.of(p);
+        if (now.looksLike(old)) return;
+        SHOWN.put(p.getUUID(), now);
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, now);
+    }
+
+    /** Alguien empieza a verlo. */
+    static void seen(ServerPlayer who, ServerPlayer by) { if (SHOWN.get(who.getUUID()) instanceof HeartsLookPacket look) PacketDistributor.sendToPlayer(by, look); }
+
+    static void forget(ServerPlayer p) {
+        HOOKS.remove(p.getUUID());
+        SHOWN.remove(p.getUUID());
+    }
+
+    static void clear() {
+        HOOKS.clear();
+        SHOWN.clear();
+    }
 }

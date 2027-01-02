@@ -92,7 +92,7 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
   rival. Lo usan la Tarjeta (`HunterCardScreen`) y Gyo (`GyoReadingOverlay`). Doc: `archivados/DISENO-ATRIBUTOS-FICHA.md`.
 - **Túnica y Vestuario** ✅ (`robe/`, `client/robe/`; sin confirmar en juego): un traje de cuerpo entero por jugador, que se pinta dentro del juego
   (`RobeScreen`) y ven los demás **solo desde que se guarda para siempre**: hasta entonces es un borrador (`RobeState`). La falda y el cuello
-  son tela (`RobeCloth`), y `Sway` lleva el aire y la capa de Minecraft. Pegatinas por hazañas (`Sticker`) y esconder la armadura sin quitarla (`RobeExtra`).
+  son tela (`RobeCloth`), y `Sway` lleva el aire y la capa de Minecraft. Pegatinas por hazañas (`Sticker`) y esconder la armadura, o los corazones de Cinco corazones, sin quitarlos (`RobeExtra`).
   La gente del clan también puede llevarla (`UniformLayer`). Doc: `archivados/DISENO-TUNICA.md`.
 - **Otros** ✅: `NenMeditation`, `NenRenTest`, `NenAchievements` (11 logros), `HeavensArena`, `Sparring`, `OutlawBounty`.
 - Sin TODOs abiertos. "Rework" en comentarios = fases ya integradas.
@@ -313,7 +313,7 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
 - **El aura** 🔀: `client/aura/` la pinta en otro hilo y la pone alrededor de jugadores, enemigos y jefes; en primera persona, en los bordes y las manos. Lo que se sabe de cada uno lo cuenta `nen/system/AuraLook`. Doc: `archivados/DISENO-AURA.md`. La energía al
   cargar es `client/pose/EnergyRenderer`. Se quitan o se aligeran en **`visuals_3d`**.
 - **Objetos con cuerpo** 🔀: diecisiete objetos son un modelo 3D en la mano, en un marco y en el suelo, y su dibujo en el inventario. Solo recursos, sin código. Receta: `docs/blockbench/RECETA-OBJETOS.md`.
-- **El aspecto de los Hatsus** 🔨: 94 de los 100: los 68 que se consiguen jugando, los seis de las aldeas, los ocho de golpes y cuerpo, los seis de materia y los seis de sitios y engaños. Los otros 6 salen con partículas. `client/hatsu/` tiene las piezas comunes y un dibujo por técnica; `client/render/hatsu/` los pone en el juego. Receta, niveles y orden: `docs/blockbench/RECETA-HATSUS.md`.
+- **El aspecto de los Hatsus** 🔀: los 100, sin confirmar en juego: los 68 que se consiguen jugando, los seis de las aldeas, los ocho de golpes y cuerpo, los seis de materia, los seis de sitios y engaños y los seis de criaturas y rituales. `client/hatsu/` tiene las piezas comunes y un dibujo por técnica; `client/render/hatsu/` los pone en el juego. Receta, niveles y orden: `docs/blockbench/RECETA-HATSUS.md`.
 - **Red**: 67 paquetes. **Config** (`NenConfig`): regen, ren, xp, meditación, ko, combate, impacto, hatsu, talismán, teléfono, clan, beast, nen_items, ore_reveal, **visuals_3d**, etc.
 - **Balance nuevo en partidas viejas**: `BalanceUpdate` compara el archivo de configuración con los valores de fábrica con los que se escribió y
   sube los que nadie haya tocado. Cambiar un número en `NenConfig` basta: no hay que apuntarlo en ningún otro sitio.

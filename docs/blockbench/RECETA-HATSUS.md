@@ -351,6 +351,7 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 | Cascotes negros un par de imágenes al abrirse el suelo | El bloque roto se queda a oscuras hasta que le llega la luz | Mientras, la del hueco de encima (`HatsuStage.lightAt`) |
 | Dos dibujos «iguales» no lo eran | Retocar una pieza común cambia los que ya la usan | `dibujar.py iguales` antes de cada commit |
 | `iguales` decía que la Piedra había cambiado, y en el juego estaba igual | Comparaba con la textura de prueba, que se repinta cuando mejora el taller | Ahora usa la del juego, y prepara sola los modelos que falten |
+| `iguales` decía que habían cambiado setenta a la vez | Había cambiado la piel del rival (`cazador_renegado.png`), que sale en todas las láminas | Si salen casi todos, mirar antes las pieles: con la de antes tienen que salir iguales. Entonces sí, `iguales guardar` |
 | Un copo de humo tapaba media pantalla | Lo que se queda flotando pasa pegado a los ojos de quien lanza | Por tus ojos, nada de humo a menos de 4,5 bloques |
 | El cuervo, encima de la cabeza y no de los ojos | Estaba posado en lo alto, y las plumas no llegaban | Agarrado a la frente, y `fold` para que las alas se crucen |
 | Un escudo que no se quitaba al gastarse | `over` a secas acaba el último que espera algo, y uno sin nadie delante no espera a nadie | `over` con su manera |
@@ -540,21 +541,32 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 
 | Hatsu | Parte de | Rango | Lo que lo distingue en negro | Cómo se mueve |
 |---|---|---|---|---|
-| Tinta viva (`living_ink`) | `conjuro` | Avanzado | Un trazo de pincel en el aire que se vuelve animal | Un tigre de tinta a brochazos, un pájaro con alas de pincelada y tres ratones que son una gota con patas. Andando dejan manchas, y al acabar se corren como con la lluvia |
-| Papel (`paper_folding`) | `conjuro` | Avanzado | Una hoja que se dobla sola en el aire | Cuatro dobleces secos y sale. La grulla aletea, el avión va recto, la rana salta y el muñeco se queda de pie con los brazos abiertos. Al llegar se desdobla y se ve lo que llevaba escrito |
-| Flauta de las tres bestias (`three_beast_flute`) | `conjuro` | Maestro | Tres bestias enormes agachadas detrás de quien toca, con una partitura de luz entre las cuatro | Cada nota despierta a una: la ancha de tres bocas, la larga que escupe y la que cae desde arriba. Hilos de música las unen a la flauta; si te mueves se aflojan, y las tres van a su aire |
-| Dos en uno (`two_in_one`) | `cuerpo` | Avanzado | Tu sombra metiéndose en la de otro | Te estiras, entras por su pecho y los ojos se le encienden de tu color. Al salir te despegas de su espalda; si ha muerto contigo dentro, sales despedido y a oscuras |
-| Ritual de sangre (`blood_rite`) | `zona` | Maestro | Un círculo de sangre con dos redondeles unidos por una raya | Se dibuja solo desde tus pies, apuntando siempre a tu rival. En cada corte el círculo se enciende, se te ve el hueso un instante y al otro le aparece la misma herida por un hilo. Al acabar se seca y se levanta en escamas |
-| Cinco corazones (`five_hearts`) | `golpe` | Maestro | Cinco corazones flotando a la espalda, como máscaras | La mano entra en el pecho sin herida y se queda el latido. Si cae, su corazón se le va, llega a tu mano y se coloca detrás de ti. Al gastarlo se le abre una cara y se deshace; si te salva, uno se te mete en el pecho y te levanta |
+| Tinta viva (`living_ink`) · **en el juego** | `conjuro` | Avanzado | Un trazo de pincel en el aire que se vuelve animal | Un tigre de tinta a brochazos, un pájaro con alas de pincelada y tres ratones que son una gota con patas. Andando dejan manchas, y al acabar se corren como con la lluvia |
+| Papel (`paper_folding`) · **en el juego** | `conjuro` | Avanzado | Una hoja que se dobla sola en el aire | Cuatro dobleces secos y sale. La grulla aletea, el avión va recto, la rana salta y el muñeco se queda de pie con los brazos abiertos. Al llegar se desdobla y se ve lo que llevaba escrito |
+| Flauta de las tres bestias (`three_beast_flute`) · **en el juego** | `conjuro` | Maestro | Tres bestias enormes agachadas detrás de quien toca, con una partitura de luz entre las cuatro | Cada nota despierta a una: la ancha de tres bocas, la larga que escupe y la que cae desde arriba. Hilos de música las unen a la flauta; si te mueves se aflojan, y las tres van a su aire |
+| Dos en uno (`two_in_one`) · **en el juego** | `cuerpo` | Avanzado | Tu sombra metiéndose en la de otro | Te estiras, entras por su pecho y los ojos se le encienden de tu color. Al salir te despegas de su espalda; si ha muerto contigo dentro, sales despedido y a oscuras |
+| Ritual de sangre (`blood_rite`) · **en el juego** | `zona` | Maestro | Un círculo de sangre con dos redondeles unidos por una raya | Se dibuja solo desde tus pies, apuntando siempre a tu rival. En cada corte el círculo se enciende, se te ve el hueso un instante y al otro le aparece la misma herida por un hilo. Al acabar se seca y se levanta en escamas |
+| Cinco corazones (`five_hearts`) · **en el juego** | `golpe` | Maestro | Cinco corazones flotando a la espalda, como máscaras | La mano entra en el pecho sin herida y se queda el latido. Si cae, su corazón se le va, llega a tu mano y se coloca detrás de ti. Al gastarlo se le abre una cara y se deshace; si te salva, uno se te mete en el pecho y te levanta |
 
 <!-- fin de las tablas -->
 
-**Lo que falta para enganchar el lote 11**, además de los pasos de siempre:
+### Lo que estrenó el lote 11
 
-- `HatsuRenderer` tiene que llenar `c.tracks`, `c.eyes`, `c.kept`, `c.front` y `c.spread`, llamar a `carries` con quien tenga los Cinco corazones elegidos y hacer caso a `poses`.
-- En `c.kept` van los corazones por el color de su tipo. Al gastar uno o salvarse, los que tenía **antes** del aviso; al ganarlo, ya con el nuevo.
-- Los gestos `flute`, `flute_walk`, `cut`, `catch` y `revive`, a `CastFocus` y a `player_animations/generar.py`.
-- Las criaturas de Tinta, Papel y Flauta, con su propio dibujo en `ConjuredRenderer`.
+Son cosas que puede pedir cualquier dibujo nuevo (`HatsuFx`); `HatsuRenderer` las llena:
+
+| El dibujo dice… | Y recibe… | Lo usa |
+|---|---|---|
+| `summons()` | `c.others`: las criaturas que acaba de sacar, en su orden. Si se van todas, el dibujo acaba solo | Tinta, Papel, Flauta |
+| `bites()` | `c.tracks`: por dónde va cada criatura y dónde pega | Flauta, Ritual |
+| `faces()` | El dibujo gira con quien lo lanza | Flauta |
+| `poses(c)` | El gesto que se mantiene por debajo de los demás | Flauta, andando y quieto |
+| `springs(modo)` | El gesto de ese aviso, aunque el Hatsu no se haya lanzado | Cinco corazones |
+| `carries(…)` | Se dibuja sin lanzar nada, a la espalda de quien lo lleva en la barra. Con su fila en el Vestuario para esconderlo (`RobeExtra.HEARTS`) | Cinco corazones |
+| `c.eyes` y `c.spread` | Dónde tiene los ojos y cuánto mide el cuerpo en el que vas | Dos en uno |
+| `c.kept` y `c.front` | Los corazones que tenía **antes** de gastar uno y, al ganarlo, ya con el nuevo | Cinco corazones |
+
+**Una criatura que sale de un dibujo** es un `Kind` de `ConjuredEntity` con su `Body`: modelo, escala, cuándo se la empieza a ver, cuándo acaba de formarse y cuánto tarda en deshacerse. La pinta
+`ConjuredBody`, y al irse la acaba de deshacer `ConjuredGhosts`, que ya no es una criatura: solo se ve. Con `visuals_3d` apagado salen los animales teñidos de siempre.
 
 ### Las tres bestias de la Flauta
 
@@ -563,9 +575,9 @@ cuando la flauta las llama.
 
 | | Bestia | Instrumento | En negro | Cómo ataca |
 |---|---|---|---|---|
-| 🎨 | La ancha de tres bocas (`flute_drum`) | Un tambor | Baja y ancha, con una corona de clavijas y una maza en la cola | Dos golpes en su propio lomo son el aviso. Muerde con la boca del medio y con dos castañuelas |
-| 🎨 | La larga que escupe (`flute_horn`) | Una trompeta | Larga, con la boca en forma de campana, un aro en la grupa y la boquilla en la punta de la cola | Coge aire pistón a pistón, con la campana cerrada y el saco hinchado. Sopla y se abre de golpe |
-| 🎨 | La que cae desde arriba (`flute_harp`) | Un arpa | Un ave de patas largas: cada ala es un arpa, la cola es una lira y lleva una voluta en la cabeza | Al saltar (`leap`) le suenan las cuerdas de la larga a la corta: es el aviso. Cae con las garras y de un aletazo lo levanta |
+| 🔀 | La ancha de tres bocas (`flute_drum`) | Un tambor | Baja y ancha, con una corona de clavijas y una maza en la cola | Dos golpes en su propio lomo son el aviso. Muerde con la boca del medio y con dos castañuelas |
+| 🔀 | La larga que escupe (`flute_horn`) | Una trompeta | Larga, con la boca en forma de campana, un aro en la grupa y la boquilla en la punta de la cola | Coge aire pistón a pistón, con la campana cerrada y el saco hinchado. Sopla y se abre de golpe |
+| 🔀 | La que cae desde arriba (`flute_harp`) | Un arpa | Un ave de patas largas: cada ala es un arpa, la cola es una lira y lleva una voluta en la cabeza | Al saltar (`leap`) le suenan las cuerdas de la larga a la corta: es el aviso. Cae con las garras y de un aletazo lo levanta |
 
 ![La ancha de tres bocas: cuatro vistas, en silueta y sus seis animaciones. Dibujo de Blockbench, no del juego](../img/modelo-flute-drum.png)
 
@@ -578,5 +590,4 @@ cuando la flauta las llama.
 - **Animaciones** (`flauta`, en `tipos.json`): `idle`, `walk`, `run`, `attack`, `nip` (el mordisco corto de cuando van a su aire), `born` (al llamarla) y `gone` (al irse). En `attack` las bocas se cierran a los 0,6 s, lo que ya tarda el
   juego desde que avisa.
 - **La del arpa lleva una más**, `leap`: se pone mientras está en el aire y aguanta hasta que cae. `attack` empieza ya con las garras encima, porque ahí pega en cuanto llega.
-- **Al engancharlas:** su propio dibujo en `ConjuredRenderer`, la luz teñida con el aura de quien toca y, con `visuals_3d` apagado, los cuerpos de hoy. El nombre de la primera,
-  «La de tres cabezas», pasa a «La de tres bocas».
+- **En el juego:** la luz va teñida con el aura de quien toca. Con `visuals_3d` apagado salen los cuerpos de Cerbero, Hidra y Grifo, como antes. La primera se llama ya «La de tres bocas».

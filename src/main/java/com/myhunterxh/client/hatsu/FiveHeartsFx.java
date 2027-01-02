@@ -35,6 +35,8 @@ public final class FiveHeartsFx extends HatsuFx {
     @Override public double ends(Cast c) { return c.mode == KEEP ? 3.3 : c.mode == SPEND ? 1.9 : c.mode == SAVE ? 3.7 : c.lasts > 0 ? c.lasts + 0.7 : 1.1; }
     @Override public boolean busy(Cast c) { return c.t <= (c.mode == KEEP ? SEATED : c.mode == SPEND ? 0.5 : c.mode == SAVE ? FALLS : 0.8); }
     @Override public boolean turns() { return true; }
+    /** Quedárselo y salvarse pasan solos: no son del que se esté cargando. Gastarlo sí. */
+    @Override public boolean springs(int mode) { return mode == KEEP || mode == SAVE; }
     @Override public String gesture(int mode) { return mode == KEEP ? "catch" : mode == SAVE ? "revive" : null; }
     @Override public List<Cue> cues() { return CUES; }
 

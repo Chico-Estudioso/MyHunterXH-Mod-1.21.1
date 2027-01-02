@@ -121,7 +121,7 @@ public final class HatsuSheets {
                 is("aura_web", THROW).wound(Wound.BLADE).clash(7),
                 is("bone_thorns", PALM).wound(Wound.POINT).clash(7));
         teaches("kalluto", "kalluto_paper", "Papeles de Kalluto", NenType.MANIPULATOR, MentorRank.AVANZADO,
-                is("paper_folding", THROW).unwritten().undrawn(),
+                is("paper_folding", THROW).unwritten(),
                 is("mirages", MIND).unwritten());
         teaches("nobunaga", "arms_shu", "Las armas y el Shu", NenType.ENHANCER, MentorRank.AVANZADO); // ningún Hatsu: weapon/Drill
         teaches("komonrra", "komonrra_nodes", "Nodos de Komonrra", NenType.TRANSMUTER, MentorRank.AVANZADO,
@@ -132,7 +132,7 @@ public final class HatsuSheets {
                 is("whirl_kick", SWEEP).unwritten().again(KICK).wound(Wound.BLUNT).element(Element.GOLPE),
                 is("eight_nodes", BODY).alone());
         teaches("porporoncho_sharp", "porporoncho_ink", "Tinta de Porporoncho", NenType.CONJURER, MentorRank.AVANZADO,
-                is("living_ink", DRAW).unwritten().wound(Wound.BLADE).undrawn(),
+                is("living_ink", DRAW).unwritten().wound(Wound.BLADE),
                 is("scale_model", PALMS).unwritten().alone());
         teaches("virsical", "virsical_ground", "Bajo tierra", NenType.MANIPULATOR, MentorRank.AVANZADO,
                 is("mole", GROUND).unwritten().again(LEAP).wound(Wound.BLUNT).element(Element.GOLPE),
@@ -143,7 +143,7 @@ public final class HatsuSheets {
                 is("aura_scalpel", DRAW).unwritten().wound(Wound.BLADE),
                 is("life_thread", STRINGS).alone());
         teaches("melody", "melody_flute", "Flauta de Melody", NenType.MANIPULATOR, MentorRank.MAESTRO,
-                is("three_beast_flute", CLASP).wound(Wound.POINT).undrawn());
+                is("three_beast_flute", FLUTE).wound(Wound.POINT));
         teaches("quilate", "quilate_gold", "Oro de Quilate", NenType.CONJURER, MentorRank.MAESTRO,
                 is("spider_gold", CLASP).unwritten().noClash().alone());
         teaches("infernal", "infernal_fists", "Puños de Ínfernal", NenType.ENHANCER, MentorRank.MAESTRO,
@@ -169,9 +169,9 @@ public final class HatsuSheets {
                 is("mist_field", BODY),
                 is("open_sea", RAISE).unwritten().wound(Wound.BLUNT).element(Element.AGUA));
         waiting( // mente: los de TrickHatsu
-                is("two_in_one", BODY).alone().undrawn(),
-                is("blood_rite", GROUND).undrawn(),
-                is("five_hearts", PALM).wound(Wound.POINT).noClash().undrawn());
+                is("two_in_one", BODY).alone(),
+                is("blood_rite", GROUND).again(CUT),
+                is("five_hearts", PALM).wound(Wound.POINT).noClash());
         waiting(is("element_lord", BODY).unwritten().ownElement()); // espera a alguien de los linajes. El que elija: hatsu/inner/Lord
     }
 

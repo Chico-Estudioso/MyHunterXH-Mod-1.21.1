@@ -2,9 +2,12 @@ package com.myhunterxh.client.screen;
 
 import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.robe.RobeLooks;
+import com.myhunterxh.client.ui.HatsuIcons;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.common.registry.ModItems;
+import com.myhunterxh.hatsu.HatsuRegistry;
+import com.myhunterxh.hatsu.trick.Hearts;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.network.SaveRobePacket;
 import com.myhunterxh.robe.RobeCut;
@@ -30,6 +33,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Locale;
@@ -52,7 +56,7 @@ public class RobeScreen extends NenScreen {
     /** En la pregunta, el texto y sus dos botones. */
     private static final int ASK_X = 232, ASK_W = 214;
     private static final int GRID = 16, GRID_COLS = 7, GRID_ROWS = Math.ceilDiv(Sticker.values().length, GRID_COLS);
-    private static final int ROW_H = 19;
+    private static final int ROW_H = 18;
     /** Cada cuánto se manda el borrador mientras se pinta, por si el juego se cierra de golpe. En ticks. */
     private static final int KEEP = 200;
 
@@ -412,16 +416,23 @@ public class RobeScreen extends NenScreen {
     /** Una fila: la túnica, lo que se puede esconder y, si hay clan, su gente. */
     private int rowY(int i) { return top() + 46 + i * ROW_H; }
 
-    private static final int CLAN_ROW = 1 + RobeExtra.values().length;
+    /** Lo que puede esconder: los corazones, solo quien sepa robarlos. */
+    private static List<RobeExtra> extras() {
+        boolean hearts = ClientNenData.localPlayer().hasLearnedHatsu(Hearts.ID);
+        return Arrays.stream(RobeExtra.values()).filter(e -> e != RobeExtra.HEARTS || hearts).toList();
+    }
 
-    private int rows() { return owned && clan ? CLAN_ROW + 1 : CLAN_ROW; }
+    private static int clanRow() { return 1 + extras().size(); }
+
+    private int rows() { return clanRow() + (owned && clan ? 1 : 0); }
 
     private static Component stateOf(boolean owned, boolean worn, boolean open) { return tr(owned ? worn ? "worn" : "stored" : open ? "unfinished" : "none"); }
 
     private void wardrobe(GuiGraphics g, INenCapability cap, Player me, int mouseX, int mouseY) {
         int x = left() + ART_X, w = SIDE_X + SIDE_W - ART_X;
         row(g, 0, new ItemStack(ModItems.HUNTER_ROBE.get()), tr("robe"), stateOf(owned, worn, open), owned && worn, owned, x, w, mouseX, mouseY);
-        for (RobeExtra e : RobeExtra.values()) {
+        List<RobeExtra> extras = extras();
+        for (RobeExtra e : extras) {
             ItemStack stack = switch (e) {
                 case HELMET -> me.getItemBySlot(EquipmentSlot.HEAD);
                 case CHEST -> me.getItemBySlot(EquipmentSlot.CHEST);
@@ -429,16 +440,19 @@ public class RobeScreen extends NenScreen {
                 case BOOTS -> me.getItemBySlot(EquipmentSlot.FEET);
                 case CAPE -> new ItemStack(Items.ELYTRA);
                 case RACE -> cap.race().race().emblem();
+                case HEARTS -> ItemStack.EMPTY; // lleva el icono del Hatsu
             };
-            boolean armor = e != RobeExtra.CAPE && e != RobeExtra.RACE;
-            boolean active = !armor || RobeLooks.appearance(me) == com.myhunterxh.robe.Appearance.ARMOR;
+            boolean active = !e.isArmor() || RobeLooks.appearance(me) == com.myhunterxh.robe.Appearance.ARMOR;
             boolean seen = active && !hidden.contains(e);
-            row(g, 1 + e.ordinal(), stack, Component.translatable(e.key()), tr(!active ? "armor_only" : seen ? "seen" : "hidden"), seen, active, x, w, mouseX, mouseY);
+            int i = 1 + extras.indexOf(e);
+            row(g, i, stack, Component.translatable(e.key()), tr(!active ? "armor_only" : seen ? "seen" : "hidden"), seen, active, x, w, mouseX, mouseY);
+            if (e == RobeExtra.HEARTS) HatsuIcons.draw(g, HatsuRegistry.get(Hearts.ID), x + 6, rowY(i));
         }
-        if (rows() > CLAN_ROW) row(g, CLAN_ROW, new ItemStack(ModBlocks.CLAN_BANNER.get()), tr("clan"), tr(shared ? "clan.on" : "clan.off"), shared, true, x, w, mouseX, mouseY);
-        int y = rowY(rows()) + 5;
+        int last = clanRow();
+        if (rows() > last) row(g, last, new ItemStack(ModBlocks.CLAN_BANNER.get()), tr("clan"), tr(shared ? "clan.on" : "clan.off"), shared, true, x, w, mouseX, mouseY);
+        int y = rowY(rows()) + 3;
         if (!owned) lines(g, tr(open ? "hint.unfinished" : "craft"), x, y, w, 4, TEXT);
-        else lines(g, tr(rows() > CLAN_ROW && hit(mouseX, mouseY, x, rowY(CLAN_ROW), w, ROW_H - 2) ? "hint.clan" : "hint.wardrobe"), x, y, w, 4, DIM);
+        else lines(g, tr(rows() > last && hit(mouseX, mouseY, x, rowY(last), w, ROW_H - 2) ? "hint.clan" : "hint.wardrobe"), x, y, w, 4, DIM);
     }
 
     private void row(GuiGraphics g, int i, ItemStack icon, Component name, Component state, boolean on, boolean live, int x, int w, int mouseX, int mouseY) {
@@ -540,11 +554,11 @@ public class RobeScreen extends NenScreen {
             if (i == 0) {
                 if (!owned) return true;
                 worn = !worn;
-            } else if (i == CLAN_ROW) {
+            } else if (i == clanRow()) {
                 shared = !shared;
             } else {
-                RobeExtra e = RobeExtra.values()[i - 1];
-                if (e != RobeExtra.CAPE && e != RobeExtra.RACE
+                RobeExtra e = extras().get(i - 1);
+                if (e.isArmor()
                         && RobeLooks.appearance(this.minecraft.player) != com.myhunterxh.robe.Appearance.ARMOR) return true;
                 if (!hidden.remove(e)) hidden.add(e);
             }

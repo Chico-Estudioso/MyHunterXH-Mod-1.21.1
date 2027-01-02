@@ -125,19 +125,20 @@ public final class BloodRite extends Ongoing {
         rest = BETWEEN;
         p.setHealth(p.getHealth() - cut);
         Tricks.sound(p, "entity.player.hurt_sweet_berry_bush", 1.0F, 0.7F);
-        reflect(cut);
+        reflect(cut, 0);
     }
 
     /** Ha perdido esa vida dentro del círculo, se la haya quitado quien se la haya quitado. */
-    void suffered(float lost) { if (p.getHealth() > 0 && isInside()) reflect(lost); }
+    void suffered(float lost) { if (p.getHealth() > 0 && isInside()) reflect(lost, 1); }
 
-    private void reflect(float lost) {
+    /** {@code how}: 0, se lo ha hecho él; 1, se lo han hecho. */
+    private void reflect(float lost, int how) {
         double base = Math.min(cfg().trickRiteMost.get() - done, lost / p.getMaxHealth() * cfg().trickRitePower.get());
         if (base <= 0) return;
         done += base;
         float damage = (float) (base * (Boss.is(other) ? cfg().trickRiteBoss.get() : 1)) * power;
         HatsuTechnique.asHatsu(ID, () -> other.hurt(p.damageSources().playerAttack(p), damage));
-        HatsuLook.blow(p, ID).on(other).reach(RADIUS).lasts(left).again().send();
+        HatsuLook.blow(p, ID).on(other).reach(RADIUS).lasts(left).mode(how).again().send();
         HatsuLook.sparks(ID, this::thread);
     }
 

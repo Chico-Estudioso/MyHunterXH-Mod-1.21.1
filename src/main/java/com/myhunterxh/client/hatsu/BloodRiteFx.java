@@ -24,6 +24,7 @@ public final class BloodRiteFx extends HatsuFx {
             new Cue(When.AGAIN, 0.0, "item.trident.throw", 0.8F, 1.6F), new Cue(When.AGAIN, CUT, "entity.player.attack.crit", 1.0F, 0.6F), new Cue(When.AGAIN, CUT + 0.02, "entity.warden.heartbeat", 1.6F, 1.1F));
 
     @Override public double ends(Cast c) { return c.lasts + LEAVES; }
+    @Override public boolean bites() { return true; }
     @Override public boolean owns() { return true; }
     @Override public boolean busy(Cast c) { return c.t <= 0.8; }
     @Override public List<Cue> cues() { return CUES; }

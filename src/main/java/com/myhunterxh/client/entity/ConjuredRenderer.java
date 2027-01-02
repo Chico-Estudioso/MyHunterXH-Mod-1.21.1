@@ -23,8 +23,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * Lo que sale de un dibujo, de un papel o de una flauta. Mientras no tengan modelo propio, son animales de Minecraft teñidos de tinta, hojas de papel y los
- * cuerpos de las bestias de Nen. El dibujo de cada cual sí es el suyo, punto por punto y con grosor.
+ * Lo que sale de un dibujo, de un papel o de una flauta, cada cosa con su modelo ({@link ConjuredBody}). Con los modelos apagados son animales de Minecraft
+ * teñidos de tinta, hojas de papel y los cuerpos de las bestias de Nen. El dibujo de cada cual no tiene modelo: es el suyo, punto por punto y con grosor.
  */
 public class ConjuredRenderer extends EntityRenderer<ConjuredEntity> {
 
@@ -35,16 +35,28 @@ public class ConjuredRenderer extends EntityRenderer<ConjuredEntity> {
 
     private static final ItemStack SHEET = new ItemStack(Items.PAPER);
 
+    private final ConjuredBody own;
+
     public ConjuredRenderer(EntityRendererProvider.Context context) {
         super(context);
         this.shadowRadius = 0.3F;
+        this.own = new ConjuredBody(context);
     }
+
+    /** Lo que aún no ha salido no tiene sombra. */
+    @Override
+    protected float getShadowRadius(ConjuredEntity body) { return body.isOut(0) ? Math.max(0.15F, body.getBbWidth() * 0.45F) : 0; }
 
     @Override
     public ResourceLocation getTextureLocation(ConjuredEntity body) { return WHITE; }
 
     @Override
     public void render(ConjuredEntity body, float yaw, float partial, PoseStack pose, MultiBufferSource buffer, int light) {
+        if (!body.isOut(partial)) return;
+        if (ConjuredBody.has(body)) {
+            own.render(body, yaw, partial, pose, buffer, light);
+            return;
+        }
         pose.pushPose();
         switch (body.kind()) {
             case TIGER -> animal(body, EntityType.OCELOT, 1.6F, INK, partial, pose, buffer, light);

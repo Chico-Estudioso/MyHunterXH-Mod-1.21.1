@@ -107,11 +107,12 @@ public final class Vessel extends Ongoing {
         state.setHost(tag);
         mob.discard();
         state.setBody(new TrickState.Body(mob.getType(), look(tag), mob.getDimensions(Pose.STANDING)));
+        Vec3 before = p.position();
         p.teleportTo(mob.getX(), mob.getY(), mob.getZ());
         reshape(p);
         v.quicken();
         v.borrow();
-        HatsuLook.blow(p, ID).at(p.position()).lasts(v.left).send();
+        HatsuLook.blow(p, ID).at(before).lasts(v.left).send();
         puff(p);
         show(p);
         Tricks.say(p, "host_in", mob.getDisplayName());

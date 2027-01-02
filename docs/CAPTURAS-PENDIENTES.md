@@ -222,6 +222,31 @@ Rama `claude/blockbench-hatsus-10`. La Niebla y el Mar, al final de **`cliente (
 | `hatsu-mirages-iguales-*` | De `-los-cuatro` a `-siguen` no se nota el cambio: **los de verdad están donde los del dibujo**, y no se hacen otra vez desde cero | ⬜ |
 | `hatsu-mirages-muere-*` | El espejo se le pone delante al otro, no a ti | ⬜ |
 
+## Los del lote 11
+
+Rama `claude/blockbench-hatsus-11`, al final de **`cliente (mente)`**. De lado y por tus ojos (`-ojos-`); las otras maneras, solo de lado. Cómo tienen que verse: [la Tinta](img/hatsu-lote11-1.jpg), [el Papel](img/hatsu-lote11-2.jpg), [la Flauta y Dos en uno](img/hatsu-lote11-3.jpg), y [el Ritual y los Corazones](img/hatsu-lote11-4.jpg).
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `hatsu-living-ink-*` | El tigre sale del trazo: **no se ve antes de que el trazo lo haga** ni hay dos a la vez. En `-se-corre` se deshace en manchas | ⬜ |
+| `hatsu-living-ink-pajaro-*` | Te lleva por debajo, sin taparte la vista. En `-sube`, el trazo va de ala a ala | ⬜ |
+| `hatsu-living-ink-tres-*` | Tres gotas, tres ratones | ⬜ |
+| `hatsu-living-ink-dibujo-*` | El gato cae de su hoja, con el relieve de siempre | ⬜ |
+| `hatsu-paper-folding-*` | La grulla sale de la hoja doblada y apunta adonde vuela. Al estallar, la hoja abierta con lo que llevaba escrito | ⬜ |
+| `hatsu-paper-folding-rana-*`, `-avion-*` y `-muneco-*` | Cada una con su manera de andar; el muñeco, de pie y mirando | ⬜ |
+| `hatsu-three-beast-flute-*` | **La partitura une la flauta con las tres**, y las sigue si se mueven. La flauta está en las manos, no flotando | ⬜ |
+| `hatsu-three-beast-flute-la-marca` y `-muerde` | El golpe de la bestia cae donde está la marca y a la vez que se cierra | ⬜ |
+| `hatsu-two-in-one-*` | La sombra corre hasta el lobo y se le mete por el pecho. En `-dentro`, los ojos del lobo son de tu color y **están en sus ojos** | ⬜ |
+| `hatsu-two-in-one-muere-*` | Revienta en jirones y sales a oscuras | ⬜ |
+| `hatsu-blood-rite-*` | El redondel del otro está debajo del otro. En `-corte` y `-en-el`, la misma raya en los dos. **Un corte y un hilo, sin chorros** | ⬜ |
+| `hatsu-blood-rite-golpe-*` | Igual, sin el gesto de cortarse | ⬜ |
+| `hatsu-five-hearts-a-la-espalda` y `-de-frente` | Cinco corazones, cada uno con su máscara y del color de su tipo. No atraviesan la espalda ni tapan la cara | ⬜ |
+| `hatsu-five-hearts-*` | El que se gasta viene de la espalda, crece, se abre y grita. En `-ojos-` no tapa la mira | ⬜ |
+| `hatsu-five-hearts-queda-*` y `-salva-*` | El corazón nuevo se coloca con los otros. Al salvarte, se levanta | ⬜ |
+| `fuera-*` y `ojos-*` de `flute`, `cut`, `catch` y `revive` | En la parte de pantallas. Los gestos, con las manos donde toca | ⬜ |
+
+**Para probarlo jugando:** andar tocando la flauta, ir dentro de criaturas grandes y pequeñas (un caballo, una gallina), y esconder los corazones en el Vestuario.
+
 ## El aura
 
 Rama `claude/blockbench-aura`. Cómo tiene que verse: [`DISENO-AURA.md`](archivados/DISENO-AURA.md).

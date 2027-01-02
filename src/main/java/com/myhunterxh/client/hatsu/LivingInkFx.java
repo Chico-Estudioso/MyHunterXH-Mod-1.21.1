@@ -26,6 +26,7 @@ public final class LivingInkFx extends HatsuFx {
             new Cue(When.LOOSE, POURS + 0.03, "entity.squid.squirt", 1.1F, 0.7F), new Cue(When.LOOSE, 0.50, "block.slime_block.fall", 1.0F, 0.6F));
 
     @Override public double ends(Cast c) { return c.lasts + RAIN; }
+    @Override public boolean summons() { return true; }
     @Override public boolean owns() { return true; }
     @Override public boolean turns() { return false; }
     @Override public boolean loses() { return true; }

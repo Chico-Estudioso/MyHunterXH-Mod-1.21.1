@@ -29,13 +29,17 @@ public final class BeastFluteFx extends HatsuFx {
             new Cue(When.AGAIN, 0.05, "block.note_block.chime", 1.0F, 1.2F), new Cue(When.AGAIN, 0.70, "block.note_block.bell", 1.0F, 1.0F));
 
     @Override public double ends(Cast c) { return c.lasts + REEL; }
+    @Override public boolean summons() { return true; }
+    @Override public boolean bites() { return true; }
+    @Override public boolean faces() { return true; }
     @Override public boolean follows() { return true; }
     @Override public boolean owns() { return true; }
     @Override public boolean turns() { return false; }
     @Override public double hands() { return 1e9; }
     @Override public List<Cue> cues() { return CUES; }
     @Override public double shock(Cast c) { return 0.5 * Math.max(0, 1 - Math.abs(c.t - CHORD - 0.65) / 0.3); }
-    @Override public String poses(Cast c) { return c.t > c.lasts + 0.9 ? null : walks(c) > 0.5 ? "flute_walk" : "flute"; }
+    /** Cuando acaba de llamarlas, sigue tocando. */
+    @Override public String poses(Cast c) { return c.t < 2.6 || c.t > c.lasts + 0.9 ? null : walks(c) > 0.5 ? "flute_walk" : "flute"; }
 
     @Override public Look aura(Cast c) {
         return c.t < 0 || c.t > c.lasts ? new Look(c.feet, c.stance, 0) : new Look(c.feet, c.stance, 0, c.focus(1, c.t < BLOWN[0] ? 0.34 * (1 - c.t / BLOWN[0]) : 0.10));

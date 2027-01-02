@@ -59,6 +59,9 @@ public abstract class HatsuFx {
     /** Si los que tiene se le pueden ir uno a uno: el que se rompe, cae o se suelta sale de {@link Cast#others}, y dónde estaba y cuándo queda en {@link Cast#bites}. */
     public boolean loses() { return false; }
 
+    /** Si lo que cuenta el primer aviso son las criaturas que ha sacado: están siempre en {@link Cast#others}, por el orden en que salieron, aunque otro aviso le dé a alguien más. */
+    public boolean summons() { return false; }
+
     /** Cuántos segundos se recuerda por dónde ha pisado quien lo lanza. Llega en {@link Cast#trod}. */
     public double treads() { return 0; }
 
@@ -85,6 +88,9 @@ public abstract class HatsuFx {
 
     /** Si va con quien lo lanza aunque ya lo haya soltado: lo que se queda a su lado. */
     public boolean follows() { return false; }
+
+    /** De los que van con él, si además se giran con él: lo que tiene a la espalda se queda a su espalda. */
+    public boolean faces() { return false; }
 
     /** Lo que espera a apagarse desde que el servidor lo da por acabado, en segundos. A quien se lleva a rastras se le ve llegar tres tics después de que haya llegado. */
     public double late() { return 0; }

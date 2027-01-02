@@ -12,10 +12,10 @@
 | **Siguiente** | Por orden del autor (2027-01-01): **[el bloque grande](DISENO-BLOQUE-GRANDE.md)**, con la ficha única, los rivales que piensan, los 24 Hatsus y [el nuevo renacer](DISENO-RENACER.md) ya hechos: también [los instructores](GUION-INSTRUCTORES.md), viejos y nuevos, y [el Coliseo y cómo pelean](DISENO-MAESTRIA.md). **[Las Maus](DISENO-MAU.md) ya están en el código**, a falta de su dibujo. **Ahora, [las nueve familias](DISENO-LINAJES.md)** · en Blockbench, por orden del autor (2026-12-31), [los siete jefes](blockbench/JEFES.md): Uvogin, Meruem, Neferpitou, Pouf, Razor, Hisoka e Illumi ya tienen cuerpo (#354) y pelean con él (#371). En [los encargos](blockbench/ENCARGOS.md) esperan los seis Hatsus de la aldea. [Las seis alfas](blockbench/ALFAS.md) ya tienen cuerpo (#357) y pelean con él en su caza (#362) |
 | **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · [los tres últimos renaceres](GUION-LOS-TRES-ULTIMOS.md), con [las tres familias](PROPUESTA-FAMILIAS.md) dentro: es la siguiente fase del mod · las fases 8 a 11, después de tu origen. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · conectar la transformación al vínculo cuando se retome |
 | **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** No queda ninguna que frene el trabajo. Cuando quiera, **[la tabla de nombres](NOMBRES-POR-REPASAR.md)** (SK7): 78 propuestas para cambiar o dejar · **[los personajes que esperan nombre o skin](PERSONAJES-PENDIENTES.md)**, que va rellenando él · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar la colección y el vínculo** (TB1–TB3) · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296, T300–T494, T500–T558, T570–T606, T611–T652, T654–T678, T690–T742, T746–T772 y T780–T809 |
-- 🎨 **El lote 11 de Hatsus, el último de los nuevos, dibujado entero y pendiente del visto bueno del autor** (2027-01-02), en la rama `claude/blockbench-hatsus-11`: Tinta viva, Papel,
+- 🔀 **Lote 11 de Hatsus (criaturas y rituales), el último de los nuevos, aprobado por el autor y en el juego** (2027-01-02, #375): Tinta viva, Papel,
   la Flauta con [sus](img/modelo-flute-drum.png) [tres](img/modelo-flute-horn.png) [bestias](img/modelo-flute-harp.png), Dos en uno, Ritual de sangre y Cinco corazones.
   Ensayos, no fotos del juego: [Tinta](img/hatsu-lote11-1.jpg), [Papel](img/hatsu-lote11-2.jpg), [Flauta y Dos en uno](img/hatsu-lote11-3.jpg), y [Ritual y Corazones](img/hatsu-lote11-4.jpg).
-  **Nada de esto está aún en el juego:** se engancha cuando diga que sí. Después, el modelo del Arma con voluntad y las veinticuatro Maus. [Cómo son](blockbench/RECETA-HATSUS.md#lote-11)
+  **Con esto, los 100 Hatsus tienen su dibujo.** Nadie ha visto estos seis en el juego: [qué mirar](CAPTURAS-PENDIENTES.md#los-del-lote-11). Después, el modelo del Arma con voluntad y las veinticuatro Maus.
 - 🔀 **Lote 10 de Hatsus (sitios y engaños), aprobado por el autor y en el juego**, en la rama `claude/blockbench-hatsus-10` (2027-01-01).
   Son seis, con todas sus maneras: [Campo de niebla y Mar abierto](img/hatsu-lote10-1.jpg), [Señor del elemento](img/hatsu-lote10-2.jpg), e [Hilo de vida, Topo y Espejismos](img/hatsu-lote10-3.jpg). Son ensayos y no fotos del juego. Nadie los ha visto en el juego ni ha oído sus sonidos: [qué mirar](CAPTURAS-PENDIENTES.md#los-del-lote-10). Su PR se abre cuando se junte el #372 o el #373: el autor quiere dos abiertos como mucho.
 - 🔀 **Lote 9 de Hatsus (materia), aprobado por el autor y en el juego**, en la rama `claude/blockbench-hatsus-9` (2027-01-01).
@@ -1650,6 +1650,22 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 
 - La ficha de Mods y el paquete de recursos llevan el nombre completo y el icono que eligió el autor. Los menús usan Nen Reborn en ambos idiomas.
 - El archivo distribuido se llama `NenReborn-<minecraft>-<versión>.jar`. Las partidas y la configuración siguen usando `myhunterxh`.
+
+### 2027-01-02 — El lote 11, en el juego (#375)
+
+- **Decidido por el autor:** el lote 11 vale. Se engancha, se pasa la prueba completa y se junta a la rama de la otra sesión; llega a `main` con la #371.
+- **Hecho:** los seis dibujos, con sus avisos. **Ya no queda ningún Hatsu con partículas: 100 de 100.**
+- **Hecho:** las diez criaturas de Tinta, Papel y Flauta tienen su cuerpo. Salen del dibujo que las hace, andan al paso que toca y se deshacen a su manera: la tinta se corre y el papel se hace confeti.
+- **Hecho:** cuatro gestos nuevos (tocar la flauta, quieto y andando; cortarse; coger al vuelo y revivir), por fuera y por tus ojos.
+- **Hecho:** los corazones ganados se ven a la espalda de cualquiera que lleve el Hatsu en la barra. **Se pueden esconder:** hay una fila nueva en el Vestuario, que solo le sale a quien sabe ese Hatsu.
+- **Hecho:** «La de tres cabezas» se llama ahora «La de tres bocas».
+- **Avisos nuevos del servidor, solo para que se vea; ni daño ni tiempos cambian:** si el corte del Ritual te lo has hecho tú o te lo han hecho, desde dónde entras en Dos en uno, qué corazones
+  lleva cada cual y el momento en que una bestia coge impulso.
+- **Comprobado fuera del juego:** compila, los modelos están enteros y los Hatsus de antes salen idénticos. Parecía que habían cambiado muchos: era la piel nueva del Cazador Renegado, que hace de rival en los ensayos. Con la de antes
+  salían todos iguales, y las huellas se han guardado otra vez con la nueva.
+- **Sin comprobar** 🔀: nadie los ha visto en el juego ni ha oído sus sonidos.
+- **Para la otra sesión, sin prisa:** la bestia de la trompeta sale a menos de tres bloques, justo delante: tapa la mira.
+- **Sigue:** mirar las fotos de la nube. Después, el modelo del Arma con voluntad y la Campana, la primera Mau.
 
 ### 2027-01-02 — Criaturas y rituales: el lote 11, dibujado
 

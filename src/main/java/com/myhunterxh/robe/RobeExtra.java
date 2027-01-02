@@ -8,7 +8,12 @@ public enum RobeExtra {
     /** La capa de la cuenta y los élitros. */
     CAPE,
     /** Lo que se le nota de su raza. */
-    RACE;
+    RACE,
+    /** Los corazones de Cinco corazones, a la espalda. */
+    HEARTS;
+
+    /** ¿Es una parte de la armadura? Solo cuenta si se ha elegido enseñarla. */
+    public boolean isArmor() { return ordinal() <= BOOTS.ordinal(); }
 
     public String key() { return "screen.myhunterxh.robe.extra." + name().toLowerCase(Locale.ROOT); }
 }

@@ -26,6 +26,7 @@ public final class PaperFoldingFx extends HatsuFx {
             new Cue(When.AGAIN, 0.10, "entity.firework_rocket.blast", 1.3F, 0.8F), new Cue(When.AGAIN, 0.12, "block.brewing_stand.brew", 1.2F, 0.7F), new Cue(When.AGAIN, 0.14, "block.beacon.power_select", 0.7F, 1.7F),
             new Cue(When.AGAIN, 0.16, "block.note_block.chime", 1.0F, 0.7F), new Cue(When.AGAIN, 0.18, "entity.player.levelup", 0.6F, 1.6F));
 
+    @Override public boolean summons() { return true; }
     @Override public double ends(Cast c) { return c.again < 0 ? c.lasts + 0.8 : c.t - c.again + (c.mode == VENOM ? POISONED + 0.4 : 1.7); }
     @Override public boolean owns() { return true; }
     @Override public boolean turns() { return false; }
