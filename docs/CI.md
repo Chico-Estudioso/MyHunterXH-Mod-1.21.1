@@ -73,6 +73,8 @@ Sirve para tener fotos de un PR que sigue en borrador sin lanzar todo lo demás.
 
 `build` pasa `python3 art_templates/modelos/sin_enganchar.py ci`. Falla si hay un modelo de Blockbench que ningún código pide y que nadie ha apuntado en `art_templates/modelos/esperan.json`. [Cómo va](blockbench/LO-QUE-YA-HAY.md#lo-que-está-hecho-y-el-juego-no-usa).
 
+También pasa `python3 .github/registro_antes.py`. Falla si una clase con `@EventBusSubscriber` pide un objeto, un bloque o una criatura del mod en un campo `static`: el juego no se abriría. El servidor no lo nota, porque no carga las clases de cliente.
+
 ## Al tocar `que-probar.sh`
 
 La tabla se comprueba con `python3 .github/test_ci.py` en cada ejecución. Para probar una lista concreta en el ordenador se usa el mismo selector de la CI.

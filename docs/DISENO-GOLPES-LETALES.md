@@ -5,7 +5,7 @@ Pedido por el autor el 2027-01-01: que los jefes finales tengan **algo que te ma
 ## Las reglas
 
 - **Te tumba aunque tengas toda la vida.** No lo paran el Ken, ni la netherita, ni la Resistencia. Un Tótem de la Inmortalidad, sí.
-- **Es el que más avisa.** El suelo se pone **negro con el borde rojo**, suena una campana rota y un latido que se acelera, y arriba sale su nombre y cómo librarse. El primero de tu vida lleva un consejo.
+- **Es el que más avisa.** El suelo se pone **negro con el borde rojo**, suena una campana rota y un latido que se acelera, y arriba sale su nombre y cómo librarse. Cuando cae el primero de tu vida, sale un consejo. El cartel va por encima del chat: a la altura de siempre, lo que se dijera tapaba justo la línea que dice cómo librarse.
 - **Siempre hay un sitio donde no llega y tiempo para llegar a él.** La CI los juega todos: si quien reacciona en un tercio de segundo se lleva uno, falla.
 - **Perder es lo de siempre:** ni se muere ni se pierde nada. Te echan de la guarida, o te quedas en pie.
 - **Los siete de las cartas, la primera vez, no tienen.** Solo en su versión fuerte, la de Pórpora, y desde que cambian de fase.

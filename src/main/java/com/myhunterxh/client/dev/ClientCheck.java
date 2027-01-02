@@ -1468,10 +1468,10 @@ public final class ClientCheck {
     private static final Set<String> WORN = Set.of("muscle_reinforce", "cookie_heal", "speed_burst", "needle_curse", "aura_reading", "mollogones");
     /** De esos, los que de lado se esperan enteros para ver que se quitan. */
     private static final Set<String> WAITED = Set.of("speed_burst", "mollogones");
-    /** Lo que hay que llevar en la mano para lanzarlos, y lo que hay que tener delante. */
-    private static final Map<String, Item> HELD = Map.of("copy_object", Items.DIAMOND_SWORD, "spiritual_message", Items.DIAMOND_SWORD, "ember_fists", Items.AIR, // con algo en la mano no arden
-            "blood_rite", ModItems.ARMS.get(Arm.GUADANA).get());
-    private static final Set<Item> LENT = Set.of(Items.DIAMOND_SWORD, Items.DIAMOND_PICKAXE, Items.BRICKS, Items.GOLDEN_SWORD, HELD.get("blood_rite"));
+    /** Lo que hay que llevar en la mano para lanzarlos, y lo que hay que tener delante. Se pide al usarlo: esta clase se carga antes de que existan los objetos del mod. */
+    private static final Map<String, Supplier<Item>> HELD = Map.of("copy_object", () -> Items.DIAMOND_SWORD, "spiritual_message", () -> Items.DIAMOND_SWORD, "ember_fists", () -> Items.AIR, // con algo en la mano no arden
+            "blood_rite", () -> ModItems.ARMS.get(Arm.GUADANA).get());
+    private static final Set<Item> LENT = Set.of(Items.DIAMOND_SWORD, Items.DIAMOND_PICKAXE, Items.BRICKS, Items.GOLDEN_SWORD);
 
     /** Sin recarga, con toda el aura y siendo de su tipo. */
     private static void refill(String id) {
@@ -1515,8 +1515,8 @@ public final class ClientCheck {
             refill(id);
             mc.player.setDeltaMovement(Vec3.ZERO);
             server(p -> {
-                p.getInventory().clearOrCountMatchingItems(s -> LENT.contains(s.getItem()), -1, p.inventoryMenu.getCraftSlots());
-                if (HELD.containsKey(id)) p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(block && id.equals("spiritual_message") ? Items.DIAMOND_PICKAXE : HELD.get(id)));
+                p.getInventory().clearOrCountMatchingItems(s -> LENT.contains(s.getItem()) || s.is(HELD.get("blood_rite").get()), -1, p.inventoryMenu.getCraftSlots());
+                if (HELD.containsKey(id)) p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(block && id.equals("spiritual_message") ? Items.DIAMOND_PICKAXE : HELD.get(id).get()));
                 if (id.equals("nen_copy")) NenCapabilityProvider.get(p).setLastHatsu("nen_ball");
                 if (!Shape.of(id).isEmpty()) NenCapabilityProvider.get(p).setShape(id, block ? Shape.GOLD.id() : how.replace("-", ""));
                 if (block) p.serverLevel().setBlockAndUpdate(p.blockPosition().offset(0, 0, 4), Blocks.BRICKS.defaultBlockState());
@@ -4227,6 +4227,7 @@ public final class ClientCheck {
         Vec3[] home = new Vec3[1];
         then(1, () -> server(p -> {
             clearStage(p);
+            level(p);
             home[0] = p.position();
             p.setGameMode(GameType.SURVIVAL); // en creativo se vuela de otra manera
             Races.become(p, Race.LOBO, HunterClan.NONE);
@@ -4280,10 +4281,12 @@ public final class ClientCheck {
                 mc.player.setYRot(20);
                 mc.player.setXRot(0);
                 mc.player.input.shiftKeyDown = form == Form.LOBO;
+            });
+            then(45, () -> { // ya posado: el cuervo viene de arriba
                 Vec3 at = mc.player.position();
                 view(mc, at.add(-1.0 * far, swims ? 4.4 : 0.9 * far, 1.8 * far), at.add(0, form.size().height() / 2, 0));
             });
-            then(50, () -> {
+            then(5, () -> {
                 photo(mc, "forma-" + form.id + "-quieto");
                 mc.player.input.shiftKeyDown = false;
             });
@@ -4325,6 +4328,7 @@ public final class ClientCheck {
         List<String> had = new ArrayList<>();
         then(1, () -> server(p -> {
             clearStage(p);
+            level(p);
             nobody(p);
             p.setGameMode(GameType.SURVIVAL);
             INenCapability cap = NenCapabilityProvider.get(p);
@@ -4458,6 +4462,16 @@ public final class ClientCheck {
     /** Deja libre el sitio de delante. */
     private static void clearStage(ServerPlayer p) {
         for (BlockPos at : BlockPos.betweenClosed(p.blockPosition().offset(-6, 0, 3), p.blockPosition().offset(6, 4, 9))) p.level().removeBlock(at, false);
+    }
+
+    /** El suelo liso otra vez: lo que han cavado las técnicas de antes, relleno, y sin el agua que se haya colado. */
+    private static void level(ServerPlayer p) {
+        for (BlockPos at : BlockPos.betweenClosed(p.blockPosition().offset(-10, -3, -10), p.blockPosition().offset(10, -1, 10))) {
+            BlockState was = p.level().getBlockState(at);
+            if (at.getY() == p.getBlockY() - 1 ? !was.is(Blocks.GRASS_BLOCK) : !was.is(Blocks.DIRT)) p.level().setBlock(at, (at.getY() == p.getBlockY() - 1 ? Blocks.GRASS_BLOCK : Blocks.DIRT).defaultBlockState(), 2);
+        }
+        for (BlockPos at : BlockPos.betweenClosed(p.blockPosition().offset(-10, 0, -10), p.blockPosition().offset(10, 1, 10))) if (p.level().getBlockState(at).is(Blocks.WATER)) p.level().setBlock(at, Blocks.AIR.defaultBlockState(), 2);
+        p.serverLevel().getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(16)).forEach(Entity::discard);
     }
 
     /** Un estandarte hecho en el telar. */
