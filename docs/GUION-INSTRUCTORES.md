@@ -252,7 +252,7 @@ Sin recados ni escena: solo sale en los mensajes.
 Estas dos historias son de las tramas de los linajes ([BG5](DECISIONES.md#2-el-bloque-grande)). Aquí solo asoman:
 
 - **Los Zoldyck.** Illumi, Kalluto y Silva te preguntan por Killua, cada uno a su manera. Killua solo pregunta por Kalluto.
-- **Kurapika, Pairo y Melody.** Melody toca para que Kurapika duerma. Pairo te pide que le digas que está bien.
+- **Kurapika, Pairo y Melody.** Melody toca para que Kurapika duerma. Pairo te pide que le digas que está bien. Su trama está [escrita](GUION-LOS-KURTA.md) y espera el visto bueno.
 
 ## Lo que se decidió
 

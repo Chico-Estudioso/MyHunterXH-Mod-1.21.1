@@ -260,7 +260,7 @@ Rehacen el Doble Falso y el Clon de Humo. 🟨 El daño se reparte entre los que
 
 | Linaje | Qué despierta |
 |---|---|
-| **Krueger (Kurta)** | [Emperor Time](#6--emperor-time) |
+| **Krueger (Kurta)** | [Emperor Time](#6--emperor-time). Su trama, 🟨 sin confirmar: [«Un queso en la puerta»](GUION-LOS-KURTA.md) |
 | **Zoldyck** | 🟦 **Manos de asesino:** se endurecen, y agachado nadie te nota si no usa Gyo o En. Por la espalda, golpe crítico |
 | **Freecs** | 🟦 **Amigo de las bestias:** ninguna presa te ataca primero, algunas te siguen y las alfas te dejan acercarte |
 | **Nostrade** | 🟦 **El jackpot:** 5 % de que salga una ficha de la gacha, y 95 % de que salga algo malo |
@@ -335,6 +335,6 @@ Su dueño no la pierde. 🟦 Te quedas con esa para siempre, y **solo se cambia 
 | | Pregunta | Lo que haría |
 |---|---|---|
 | **BG2** | **La historia de los instructores** y cómo se conoce a cada uno, los nuevos y los dieciocho de ahora | ✅ [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md), confirmado |
-| **BG5** | Las tramas de las nueve familias. Son historia, así que van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
+| **BG5** | Las tramas de las nueve familias. Son historia, así que van con guion y con tu ok | [Guion de los Kurta escrito](GUION-LOS-KURTA.md), espera tu visto bueno |
 
 **Contestadas el 2027-01-01:** las fichas (BG1), las Manos de asesino como estaban pensadas (BG3) y la hoja de la mano (BG4). Las dos últimas chocaban con dos natas que ya no existen.

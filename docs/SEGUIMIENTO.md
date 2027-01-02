@@ -1425,6 +1425,10 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 
 ## Diario
 
+### 2027-01-02 — El guion de los Kurta (#NUEVO)
+
+- **Escrito, sin confirmar:** [«Un queso en la puerta»](GUION-LOS-KURTA.md), la primera trama de un linaje (BG5). Solo documentos: no hay nada construido, y espera tus cuatro respuestas.
+
 ### 2027-01-02 — Abrir y parar guardias, los instructores y el Coliseo (#NUEVO)
 
 - **Hecho:** parar cambiando de postura a tiempo, abrir la guardia, el Ko que parte un Ken, las dos reglas entre personas, la maestría de las nueve técnicas de aura, cómo pelea cada instructor y lo que sabe cada rival del Coliseo. [Todo, en su documento](DISENO-MAESTRIA.md), que era una propuesta.

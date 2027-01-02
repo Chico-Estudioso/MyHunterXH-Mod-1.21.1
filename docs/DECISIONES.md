@@ -30,7 +30,7 @@ Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres 
 
 | | Pregunta | Lo que haría |
 |---|---|---|
-| **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
+| **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | **[Guion de los Kurta escrito](GUION-LOS-KURTA.md#preguntas-para-ti), espera tu visto bueno.** Trae cuatro preguntas, cada una con lo que haría |
 | **BG6** | Quién lleva el **Arma con voluntad** y cómo se consigue. Es historia | Está hecha y no sale de ningún sitio. Espera a que lo digas |
 | **IN8** | Lo que dicen los instructores: al pedirte lo suyo, en los mensajes y en los ocho asuntos. El [guion](GUION-INSTRUCTORES.md#qué-está-construido) trae algunas frases, y esas van tal cual. El resto es mío. Y quién pregunta por Kurapika: ahora son tres personas sin nombre ni motivo | Dejar las de relleno, que no cuentan historia nueva, hasta que las cambies |
 | **ME11** | [La maestría](DISENO-MAESTRIA.md#entre-personas-1): con nivel 30 no se le gana a un 100 ni parándolo casi todo. Sí de 45 contra 60, y de 60 contra 100 | Dejarlo así. Es lo que sale de que los Hatsus manden |

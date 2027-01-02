@@ -11,10 +11,11 @@
 | [5. Lo que pide modelo 3D](#5-lo-que-pide-modelo-3d) | 4 | Lo hace la sesión de Blockbench. Tú eliges uno de los bocetos del Primero |
 | [6. Los que ya están en el juego](#6-los-que-ya-están-en-el-juego) | 82 | Nada. Solo si quieres cambiarles la cara |
 | [7. Las familias y el Cártel Ámbar](#7-las-familias-y-el-cártel-ámbar) | 44 | El nombre y quiénes son. Skin ya tienen |
+| [8. La trama de los Kurta](#8-la-trama-de-los-kurta) | 5 | El nombre y la cara. **Espera a que confirmes el guion** |
 
 **Por orden:** los doce instructores son lo siguiente que se construye, así que son los que más prisa tienen.
 
-Las tramas de los linajes traerán más gente. Cuando tengan guion, se añaden aquí.
+Las tramas de los otros ocho linajes traerán más gente. Cuando tengan guion, se añaden aquí.
 
 ## Cómo me los pasas
 
@@ -238,3 +239,17 @@ Las skins las mandaste tú, y están [guardadas](blockbench/SKINS.md#una-por-una
 | Élite | Tiradora ✏️ · Médico ✏️ · Duelista ✏️ · Sombra ✏️ |
 | Veteranos | Rastreador ✏️ · Vigía ✏️ · Sabueso ✏️ · Cobradora ✏️ · Escolta ✏️ |
 | Novatos | Correo ✏️ · Muelle ✏️ · Ojeador ✏️ · Guía ✏️ · Púgil ✏️ |
+
+## 8. La trama de los Kurta
+
+Salen en [su guion](GUION-LOS-KURTA.md), que aún espera tu visto bueno. Si cambia, cambian. Las tres personas que compran ojos **ya salen en el encargo de Kurapika**, con caras prestadas de otras tramas.
+
+| Papel o persona | Nombre | Cómo es | Archivo | Skin o 3D | Hecho |
+|---|---|---|---|---|---|
+| Alguien que pasaba | ✏️ | Despiste total. Abrigo largo, y cada bota de un color | `kurta_paseante.png` | ✏️ | |
+| Alguien con prisa | ✏️ | Siempre a punto de irse. Lleva una bolsa de dinero | `kurta_prisa.png` | ✏️ | |
+| Alguien muy amable | ✏️ | Sonrisa enorme y unas gafas que no necesita | `kurta_amable.png` | ✏️ | |
+| La quesera | ✏️ | Delantal, y el pelo rubio de Kurapika debajo de un pañuelo | `quesera.png` | ✏️ | |
+| Quien guarda los ojos | ✏️ | La casaca granate de los Kurta y los ojos rojos. El único color de toda la habitación | `quien_guarda.png` | ✏️ | |
+
+Los tres primeros y la quesera tienen los ojos **grises**. Kurapika y Pairo necesitan además su misma cara con los ojos de otro color.
