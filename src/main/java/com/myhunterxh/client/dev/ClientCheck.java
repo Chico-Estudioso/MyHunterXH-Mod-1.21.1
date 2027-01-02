@@ -103,6 +103,7 @@ import com.myhunterxh.client.screen.ForgeScreen;
 import com.myhunterxh.client.screen.FusionScreen;
 import com.myhunterxh.fusion.Fusions;
 import com.myhunterxh.fusion.Pair;
+import com.myhunterxh.nen.HunterAttribute;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.StarState;
 import com.myhunterxh.nen.system.HeavensArena;
@@ -145,6 +146,9 @@ import com.myhunterxh.race.form.Form;
 import com.myhunterxh.race.form.Forms;
 import com.myhunterxh.race.form.kit.Armazon;
 import com.myhunterxh.race.form.kit.Rampage;
+import com.myhunterxh.race.gift.BloodDebt;
+import com.myhunterxh.race.gift.Debt;
+import com.myhunterxh.race.gift.Taste;
 import com.myhunterxh.client.race.form.ClientForm;
 import com.myhunterxh.client.race.form.FormInput;
 import com.myhunterxh.network.FormActionPacket;
@@ -343,6 +347,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.component.DataComponents;
@@ -402,7 +407,9 @@ import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -2072,8 +2079,17 @@ public final class ClientCheck {
             then(1, () -> server(p -> {
                 Races.become(p, r, HunterClan.values()[1]);
                 RaceState state = NenCapabilityProvider.get(p).race();
-                if (r == Race.AGUA) state.setWet(64);
-                if (r == Race.CANIBAL) Flesh.all().keySet().stream().limit(9).forEach(state::taste);
+                long now = p.level().getGameTime();
+                if (r == Race.AGUA) {
+                    state.setWet(64);
+                    for (int x : new int[] {12, 96}) state.addPuddle(GlobalPos.of(p.level().dimension(), p.blockPosition().offset(x, 0, 30)));
+                }
+                if (r == Race.CANIBAL) {
+                    Flesh.all().keySet().stream().limit(9).forEach(state::taste);
+                    Taste.eat(p, "minecraft:creeper", Flesh.MONSTER, Grade.A);
+                }
+                if (r == Race.VAMPIRO) for (String who : List.of("husk", "zombie_villager", "villager"))
+                    state.owe(new Debt(UUID.randomUUID(), "entity.minecraft." + who, false, p.level().dimension(), p.blockPosition(), now + 9_000L + 200 * who.length()), 5);
                 p.setHealth(p.getMaxHealth() * (r == Race.AUTOMATA ? 0.6F : 1.0F));
                 Races.showCard(p);
             }));
@@ -3219,6 +3235,12 @@ public final class ClientCheck {
         pretend(mc, "prueba-tercera", second, () -> new StarTrialScreen(null));
         pretend(mc, "prueba-segunda-vida", again, () -> new StarTrialScreen(null));
         pretend(mc, "tarjeta-prueba", first, () -> new HunterCardScreen().at(2));
+        // Con raza, lo que le da y lo que le quita a cada atributo.
+        pretend(mc, "tarjeta-raza", first.andThen(cap -> {
+            cap.race().setRace(Race.LOBO);
+            for (HunterAttribute a : HunterAttribute.values()) cap.setAttributeEffort(a, HunterAttributes.effortFor(20 + 7 * a.ordinal()));
+        }), () -> new HunterCardScreen().at(1));
+        then(1, () -> server(p -> NenCapabilityProvider.sync(p)));
         pretend(mc, "tarjeta-maestria", first.andThen(cap -> { cap.setHunterLevel(40); for (Mastery m : Mastery.values()) cap.mastery().set(m, m == Mastery.KEN ? 74 : m.needs(1 + m.ordinal() % 3) - m.ordinal() % 2); }), () -> new HunterCardScreen().at(2).reading());
         then(1, () -> new HunterCardScreen().at(0));
 
@@ -3870,6 +3892,57 @@ public final class ClientCheck {
         }));
         then(1, () -> inside(mc));
         then(12, () -> { if (!NenCapabilityProvider.get(mc.player).race().is(Race.HUMANA)) error("El cliente no se entera de que ha vuelto a ser humano"); });
+        gifts(mc);
+    }
+
+    /** Lo que solo hace una raza y se ve: quién le debe sangre a un vampiro, al otro lado de una pared, y la gente del agua de pie encima de ella y marcando un charco. */
+    private static void gifts(Minecraft mc) {
+        Vec3[] home = new Vec3[1];
+        then(1, () -> server(p -> {
+            home[0] = p.position();
+            clearStage(p);
+            Races.become(p, Race.VAMPIRO, HunterClan.NONE);
+            for (BlockPos at : BlockPos.betweenClosed(p.blockPosition().offset(-3, 0, 5), p.blockPosition().offset(3, 2, 5))) p.level().setBlockAndUpdate(at, Blocks.STONE_BRICKS.defaultBlockState());
+            for (int side = -1; side <= 1; side += 2) {
+                var v = Objects.requireNonNull(EntityType.VILLAGER.create(p.serverLevel()));
+                v.moveTo(p.getX() + side * 1.5, p.getY(), p.getZ() + 8, 180, 0);
+                v.setNoAi(true);
+                p.serverLevel().addFreshEntity(v);
+                if (side < 0) BloodDebt.wound(p, v); // solo ese
+            }
+        }));
+        then(20, () -> { inside(mc); mc.player.setXRot(0); mc.player.getInventory().selected = 8; mc.options.keyShift.setDown(true); });
+        then(24, () -> {
+            if (NenCapabilityProvider.get(mc.player).race().debts().size() != 1) error("A la pantalla del vampiro no le llega quién le debe sangre");
+            photo(mc, "raza-vampiro-deuda");
+        });
+        then(1, () -> { mc.options.keyShift.setDown(false); server(p -> {
+            clearStage(p);
+            for (var v : p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, p.getBoundingBox().inflate(16))) v.discard();
+            Races.become(p, Race.AGUA, HunterClan.NONE);
+            for (BlockPos at : BlockPos.betweenClosed(p.blockPosition().offset(-3, -1, -3), p.blockPosition().offset(3, -1, 3))) p.level().setBlock(at, Blocks.WATER.defaultBlockState(), 2);
+        }); });
+        then(25, () -> {
+            double under = mc.player.getY() - home[0].y;
+            if (under > -0.05 || under < -0.2 || mc.player.isInWater()) error("La gente del agua no se queda encima del agua en su pantalla: está a " + under);
+            outside(mc, 2.0, 1.0, 2.6);
+        });
+        then(4, () -> photo(mc, "raza-agua-encima"));
+        // Agachada se hunde, y con un clic mirando al agua la marca.
+        then(1, () -> { inside(mc); mc.player.setXRot(55); mc.options.keyShift.setDown(true); });
+        then(4, () -> mc.options.keyUse.setDown(true));
+        then(2, () -> mc.options.keyUse.setDown(false));
+        then(18, () -> {
+            if (!mc.player.isInWater()) error("Agachada, la gente del agua no se hunde en su pantalla");
+            if (NenCapabilityProvider.get(mc.player).race().puddles().size() != 1) error("Marcar un charco con el clic no llega al servidor");
+            photo(mc, "raza-agua-charco");
+        });
+        then(1, () -> { mc.options.keyShift.setDown(false); mc.player.setXRot(0); server(p -> {
+            p.connection.teleport(home[0].x, home[0].y, home[0].z, 0, 0);
+            level(p);
+            Races.become(p, Race.HUMANA, HunterClan.NONE);
+        }); });
+        then(20, () -> inside(mc));
     }
 
     /** Las piezas del cuerpo: las seis mesas, la pantalla de cada raza con cosas para hacerse alguna, cómo se ven puestas y los latidos. */

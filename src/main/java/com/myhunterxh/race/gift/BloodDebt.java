@@ -28,7 +28,9 @@ import java.util.UUID;
  */
 public final class BloodDebt {
 
-    private static final int RED = 0xE0203C, EVERY = 10;
+    /** El color del hilo. */
+    public static final int RED = 0xE0203C;
+    private static final int EVERY = 10;
 
     private BloodDebt() {}
 
