@@ -384,6 +384,13 @@ public final class MauTests {
             r.check(!CraftAlchemyPacket.craft(r.p, "quimera_mau") && r.p.getInventory().countItem(ModItems.NEN_GEM.get()) == 2, type + ": hacerla dos veces gasta lo que lleva");
             r.check(!asks(r.cap), type + ": con las cuatro sigue la misión");
         }
+        // La orden de probar: cada tipo, y cada elemento del Transmutador.
+        for (String which : MauUnlocks.demos()) {
+            r.cap.getUnlockedMaus().clear();
+            ElementAffinity element = ElementAffinity.byName(which);
+            r.check(MauUnlocks.demo(r.p, which) && MauUnlocks.owned(r.cap).size() == 4 && (element == ElementAffinity.NONE || r.cap.getElementAffinity() == element), "/hxh mau " + which + " no da las cuatro");
+        }
+        r.check(!MauUnlocks.demo(r.p, "nada"), "/hxh mau da las de un tipo que no existe");
         r.done();
     }
 

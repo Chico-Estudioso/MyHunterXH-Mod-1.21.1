@@ -1,10 +1,16 @@
 package com.myhunterxh.nen.mau;
 
+import com.myhunterxh.nen.ElementAffinity;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.system.NenAssignment;
+import com.myhunterxh.network.ActivateMauPacket;
+import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -85,6 +91,34 @@ public final class MauUnlocks {
         if (mau == null || !has(cap, mau)) return false;
         cap.setEquippedMau(mau.id());
         if (mau.role() == MauRole.EXPLORE) cap.setQuickMau(mau.id());
+        return true;
+    }
+
+    // ── Para probar ───────────────────────────────────────────────────────────
+
+    /** Lo que se le puede decir a {@code /hxh mau}: un tipo de Nen o un elemento. */
+    public static List<String> demos() {
+        List<String> out = new ArrayList<>();
+        for (NenType t : NenType.values()) if (t != NenType.UNKNOWN) out.add(t.getDisplayName().toLowerCase(Locale.ROOT));
+        for (ElementAffinity e : ElementAffinity.values()) if (e != ElementAffinity.NONE) out.add(e.getSerialName());
+        return out;
+    }
+
+    /** Le da las cuatro de su tipo, o del que se diga, sin recarga y con el aura llena. False si eso no es ningún tipo, o si aún no sabe el suyo. */
+    public static boolean demo(ServerPlayer p, String which) {
+        INenCapability cap = NenCapabilityProvider.get(p);
+        ElementAffinity element = ElementAffinity.byName(which);
+        NenType type = which.isEmpty() ? cap.getNenType() : element != ElementAffinity.NONE ? NenType.TRANSMUTER
+                : Arrays.stream(NenType.values()).filter(t -> t.getDisplayName().equalsIgnoreCase(which) || t.getSerialName().equalsIgnoreCase(which)).findFirst().orElse(NenType.UNKNOWN);
+        if (type == NenType.UNKNOWN) return false;
+        cap.setNenUnlocked(true);
+        cap.setNenType(type);
+        if (element != ElementAffinity.NONE) cap.setElementAffinity(element);
+        NenAssignment.ensureAffinity(cap, p.getRandom());
+        MauRegistry.of(type).forEach(m -> cap.unlockMau(m.id()));
+        cap.getHatsuCooldowns().remove(ActivateMauPacket.MAU_COOLDOWN_KEY);
+        cap.setCurrentAura(cap.getMaxAura());
+        NenCapabilityProvider.sync(p);
         return true;
     }
 

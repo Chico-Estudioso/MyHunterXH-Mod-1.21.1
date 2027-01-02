@@ -1550,6 +1550,41 @@ Lo que pide la prueba: que quieto se pierda; que por detrás se gane, tarde lo q
 
 **No lleva golpe letal:** no es un jefe final (§44). **No da nada que pegue más fuerte:** 300 de XP de Cazador, una vez por mundo. Hisoka, que es de ese nivel, da lo mismo.
 
+## 50. Las Maus (`nen/mau`, sección `mau` de `NenConfig`)
+
+Qué hace cada una: [`DISENO-MAU.md`](docs/DISENO-MAU.md). La regla es del autor: **nunca sustituyen a un Hatsu**, y cuanto más fuerte, más recarga.
+
+| Papel | Aura | Recarga, para todas a la vez |
+|---|---|---|
+| Ofensiva | 6 | 12 s |
+| Abre hueco | 5 | 8 s |
+| Para explorar | 4 | 6 s |
+
+**Cómo se sigue el daño.** Lo que quita una Mau es `base × hatsu.damage_multiplier × auraScale(aura máxima)` (`MauHits.worth`), lo mismo que un Hatsu sin maestría. Entra como el de un Hatsu (`asHatsu`): cuenta entero (§46), no gasta el Ko, y después pasan la postura, el nivel y la defensa de quien lo recibe.
+
+**El cambio a vida que se quita** sale de un Hatsu ya medido. Las Tijeras (`jajanken_scissors`) tienen una base de 5 y en la CI quitan 68,7 a nivel 40, en Ten: unos 13,7 por cada punto de base. Con eso 🔀 (**cuentas, sin medir**):
+
+| | Base | De una vez | Por segundo |
+|---|---|---|---|
+| Tu elemento | 3,5, y lo que deje tu elemento | 48 | 4,0 |
+| Rayo | 0,45 por toque, ocho toques | 49 | 4,1 |
+| Pistola de Nen | 0,75 por bala, cinco balas | 52 | 4,3 |
+| Marioneta | 3,5 | 48 | 4,0 |
+| Granada y Disparo de corte | 0,5 | 7 | 0,9 |
+| Manto, por cada golpe que te den | 0,5 | 7 | Lo que te peguen |
+| Terreno | 0,25 cada segundo, seis segundos | 21 | 2,6 |
+
+**Puño certero** no tiene base: multiplica por 1,5 tus puñetazos durante 3 segundos. Lo que suma se mide en la CI.
+
+**El tope.** El Hatsu de Principiante que menos pega de los que están para hacer daño es el Cristal (`aura_sense`): 7,1 por segundo sin cargar, medido en la CI. `MauTests.noneReplacesAHatsu` lanza el Cristal y todas las Maus que hacen daño en la misma sala, a nivel 40 y en Ten, y falla si alguna lo iguala. Las líneas `MAU` dicen cuánto.
+La Cadena (`nen_chain`) se queda en 3,7 y no es la referencia: está para clavar a alguien, no para pegar.
+
+**En un jefe**, lo que para, frena, ciega o ata dura un tercio (`hatsu.boss_control`), y lo que aparta empuja un tercio. Cortarle solo le baja la guardia: 30 ticks, que se quedan en 10.
+
+**Por qué el Puño certero empuja menos de lo que pone.** `fist_push` es 0,6, pero Minecraft parte por la mitad lo que alguien ya se movía cuando le da su propio empujón. Quedan unos 0,3 de más.
+
+**Si una sale floja o fuerte:** su base, en `NenConfig`; y si son todas las de un papel, su recarga. Con 12 segundos, una ofensiva llega al tope con una base de unos 6,2.
+
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).
 - Afinar vida de Meruem: con su perfil ronda 1160 a nivel 39 (la nota anterior de ~245 no contaba el perfil).

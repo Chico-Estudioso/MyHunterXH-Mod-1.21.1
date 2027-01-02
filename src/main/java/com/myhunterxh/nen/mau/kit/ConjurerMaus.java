@@ -185,7 +185,7 @@ public final class ConjurerMaus {
         }
 
         @Override
-        public void close() { SNARES.clear(); }
+        public void close() { SNARES.remove(p.getUUID(), this); }
     }
 
     // ── Peldaños ──────────────────────────────────────────────────────────────

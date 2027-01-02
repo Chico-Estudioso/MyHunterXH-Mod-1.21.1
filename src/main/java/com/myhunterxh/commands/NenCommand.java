@@ -290,6 +290,13 @@ public final class NenCommand {
                         .then(Commands.argument("como", StringArgumentType.word())
                                 .suggests((ctx, b) -> SharedSuggestionProvider.suggest(new String[] {"todas", "olvidar", "trampa", "escondida"}, b))
                                 .executes(ctx -> letter(ctx.getSource(), StringArgumentType.getString(ctx, "como")))))
+                // /hxh mau [tipo|elemento]  → las cuatro Maus de tu tipo, o de ese, sin recarga. Con un elemento, eres Transmutador y es el tuyo
+                .then(Commands.literal("mau")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> mau(ctx.getSource(), ""))
+                        .then(Commands.argument("tipo", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(com.myhunterxh.nen.mau.MauUnlocks.demos(), b))
+                                .executes(ctx -> mau(ctx.getSource(), StringArgumentType.getString(ctx, "tipo")))))
                 // /hxh consulta [cuaderno]  → una carpa ahí delante con tres pacientes; con el cuaderno de Lázaro, de cada uno ya se sabe algo
                 .then(Commands.literal("consulta")
                         .requires(s -> s.hasPermission(2))
@@ -720,6 +727,16 @@ public final class NenCommand {
             return 0;
         }
         source.sendSuccess(() -> Component.translatable("cmd.myhunterxh.letter"), false);
+        return 1;
+    }
+
+    private static int mau(CommandSourceStack source, String which) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null || !com.myhunterxh.nen.mau.MauUnlocks.demo(player, which)) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "cmd.myhunterxh.mau.none", which));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.translatable("cmd.myhunterxh.mau", Component.translatable(NenCapabilityProvider.get(player).getNenType().getTranslationKey())), false);
         return 1;
     }
 
