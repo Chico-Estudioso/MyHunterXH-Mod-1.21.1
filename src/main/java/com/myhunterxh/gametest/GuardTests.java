@@ -177,6 +177,8 @@ public final class GuardTests {
     @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = 2_000)
     public static void betweenPeople(GameTestHelper helper) {
         new Scene(helper, 0, 60) {
+            /** Lo que le pegan a quien se cubre, que va sin nada puesto: una armadura quita más cuanto más flojo es el golpe, y entonces no se mide la parada. */
+            static final float BLOW = 12, KO_BLOW = 5;
             ServerPlayer q;
             float ten, ken;
 
@@ -192,14 +194,15 @@ public final class GuardTests {
             @Override
             void begin() {
                 q = HappeningTests.join(helper, 60);
+                p.getInventory().armor.clear();
                 p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
                 q.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
                 pause(5);
                 then(() -> {
                     both();
-                    ten = takes(q, p, 40);
+                    ten = takes(q, p, BLOW);
                     Stances.enter(p, cap(), NenTechnique.KEN);
-                    ken = takes(q, p, 40);
+                    ken = takes(q, p, BLOW);
                     check(ten > 0 && ken < ten, "En Ken entra " + ken + " y en Ten " + ten);
                 });
                 then(() -> {
@@ -207,7 +210,7 @@ public final class GuardTests {
                     cap().setCurrentAura(cap().getMaxAura() * 0.5F);
                     float aura = cap().getCurrentAura();
                     NenTechniquePacket.press(p, Action.KEN);
-                    float parried = takes(q, p, 40);
+                    float parried = takes(q, p, BLOW);
                     say("parar con Ken: entra {} en vez de {}; en Ten, {}", parried, ken, ten);
                     check(near(parried, ken * 0.5, ken * 0.15), "Parado entra " + parried + " y en Ken " + ken);
                     check(Guard.isOpen(q) && q.hasEffect(ModEffects.EXPOSED), "A quien se lo han parado no se le abre la guardia");
@@ -223,7 +226,7 @@ public final class GuardTests {
                     both();
                     check(Guard.opens(q, p, NenConfig.COMMON.guardOpenTicks.get()), "No se le abre la guardia");
                     check(!Guard.opens(q, p, NenConfig.COMMON.guardOpenTicks.get()), "Se le vuelve a abrir estando abierto");
-                    check(takes(q, p, 40) < ten * 0.9, "Con la guardia rota sigue pegando con aura");
+                    check(takes(q, p, BLOW) < ten * 0.9, "Con la guardia rota sigue pegando con aura");
                 });
                 pause(1);
                 then(() -> check(his().getHatsuCooldown(Guard.SHUT) > his().getHatsuCooldown(Guard.OPEN), "Al cerrarse se le puede volver a abrir sin descanso"));
@@ -232,7 +235,7 @@ public final class GuardTests {
                     both();
                     Stances.off(p, cap());
                     NenTechniquePacket.press(p, Action.TEN);
-                    float parried = takes(q, p, 40);
+                    float parried = takes(q, p, BLOW);
                     check(near(parried, ten * 0.75, ten * 0.15), "Parado con Ten entra " + parried + " y en Ten " + ten);
                     check(!Guard.isOpen(q), "Parar con Ten también abre");
                 });
@@ -243,26 +246,26 @@ public final class GuardTests {
                 });
                 pause(NenConfig.COMMON.guardWindow.get() + NenConfig.COMMON.guardPing.get() + 2);
                 then(() -> {
-                    float late = takes(q, p, 40);
+                    float late = takes(q, p, BLOW);
                     check(near(late, ken, ken * 0.15) && !Guard.isOpen(q), "Ponerse en Ken mucho antes también para: entra " + late);
                     NenTechniquePacket.press(p, Action.TEN);
                     NenTechniquePacket.press(p, Action.KEN);
-                    check(takes(q, p, 40) > ken * 0.8, "Aporreando la tecla también se para");
+                    check(takes(q, p, BLOW) > ken * 0.8, "Aporreando la tecla también se para");
                 });
                 // El mismo rival no enseña lo mismo más de tres veces por pelea.
                 for (int i = 0; i < 5; i++) then(() -> {
                     both();
                     NenTechniquePacket.press(p, Action.KEN);
-                    takes(q, p, 40);
+                    takes(q, p, BLOW);
                 });
                 then(() -> check(cap().mastery().uses(Mastery.KEN) == NenConfig.COMMON.craftEach.get(), "El mismo rival cuenta " + cap().mastery().uses(Mastery.KEN) + " veces"));
                 // El Ko cargado: el cuerpo no tiene defensa, y a su tiempo parte un Ken.
                 then(() -> {
                     both();
                     KoHandler.arm(p, cap(), 0);
-                    float bare = takes(q, p, 20);
+                    float bare = takes(q, p, KO_BLOW);
                     cap().setKoArmed(false);
-                    float covered = takes(q, p, 20);
+                    float covered = takes(q, p, KO_BLOW);
                     say("con el Ko cargado entra {} en vez de {}", bare, covered);
                     check(bare > covered * 1.5, "Con el Ko cargado entra " + bare + " y sin él " + covered);
                 });

@@ -27,6 +27,7 @@ import com.myhunterxh.nen.system.RivalSheets;
 import com.myhunterxh.nen.technique.Hiding;
 import com.myhunterxh.nen.technique.KoHandler;
 import com.myhunterxh.nen.technique.Stances;
+import com.myhunterxh.nen.technique.ZetsuHandler;
 import com.myhunterxh.phone.Bestiary;
 import com.myhunterxh.squad.Poachers;
 import com.myhunterxh.story.Speech;
@@ -434,7 +435,7 @@ public final class LooseTests {
                     check(foe.getTarget() == p, "En Ten no va a por él");
                     if (round == 1) hit(foe, 1);
                     if (round == 2) Unseen.by(p, () -> hit(foe, 1));
-                    Stances.enter(p, cap(), NenTechnique.ZETSU);
+                    check(ZetsuHandler.activate(p, cap()), "No entra en Zetsu"); // como con la tecla: es lo que hace que lo pierdan en el acto
                 }
                 if (t <= 5) return;
                 switch (round) {
