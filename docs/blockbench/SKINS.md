@@ -274,13 +274,13 @@ Mirado en el código y comparando los dibujos, no de memoria. Va con los tres lo
 | **Los cuatro maestros** | Su guion |
 | **Las otras cuatro aldeas y casi toda Mesa Larga** | Su guion |
 | **Las familias** | Los renaceres tercero a quinto |
-| **Milo Lucifer** | La skin `yevia_libro` no se parece a la suya: túnica gris lila cerrada, diadema y el libro a la espalda, y él lleva abrigo negro abierto con piel. Su cuerpo está hecho sobre la de antes, así que no basta con repintarlo. 🟨 Falta saber si es él o es otra persona |
+| **Quien guarda el libro de los Yevia** (`yevia_libro`) | El guion de su aldea, y un nombre. No es Milo Lucifer, que se queda con la skin y el cuerpo que tenía: lo confirmó el autor el 2027-01-02 |
 | **El timador y el perista** | Un sitio. Nadie del juego lo es todavía |
 | **Treinta y cinco secundarios** | Alguien a quien le vayan |
 
 ## Lo que no cuadra
 
-No lo he resuelto yo. Son las preguntas [SK1 a SK9](../DECISIONES.md#8-las-skins-que-mandaste).
+No lo he resuelto yo. Lo que queda por decidir está en [`DECISIONES.md`](../DECISIONES.md#8-las-skins-que-mandaste).
 
 ## Cómo se ponen
 

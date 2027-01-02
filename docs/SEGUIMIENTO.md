@@ -589,7 +589,7 @@ Lo que pidió el autor el 2027-01-01, pasado al Nen: [`DISENO-BLOQUE-GRANDE.md`]
 | BG-0 | La ficha única de cada técnica | 🔀 | #366 |
 | BG-1 | [Rivales que piensan](DISENO-RIVALES.md), también los jefes de mafia, los instructores y los siete grandes | 🔀 | #366 |
 | BG-1b | [Saber pelear](DISENO-RIVALES.md#saber-pelear): posturas, distancia y aura para cualquier enemigo corriente, según su nivel | 🔀 | #371 |
-| BG-2 | [Veinticuatro Hatsus](HATSUS-NUEVOS.md) y sus tutores, también en las Calderas | 🔀 Los Hatsus, y quien enseña veinte de ellos. Los otros seis esperan: cinco a su aldea y tres al autor (IN9) | #366 y #NUEVO |
+| BG-2 | [Veinticuatro Hatsus](HATSUS-NUEVOS.md) y sus tutores, también en las Calderas | 🔀 Los Hatsus, y quien enseña veinte de ellos. Los otros seis esperan: cinco a su aldea y Señor del elemento a los linajes | #366 y #NUEVO |
 | BG-3 | [Clones](DISENO-BLOQUE-GRANDE.md#4--los-clones), [armas y venenos](DISENO-BLOQUE-GRANDE.md#cómo-han-quedado-las-armas-y-los-venenos) y [Letras de Nen](DISENO-LETRAS.md) | 🔀 | #371 |
 | BG-4 | Emperor Time, los linajes y las otras cinco razas | 🎨 Faltan la BG3, la BG4 y los guiones | |
 | BG-5 | Tu vida de Cazador | 🎨 | |
