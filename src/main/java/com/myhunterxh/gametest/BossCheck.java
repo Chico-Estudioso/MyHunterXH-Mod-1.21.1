@@ -64,6 +64,8 @@ final class BossCheck {
     /** Ticks que tarda en reaccionar a un aviso (0,35 s) y bloques por tick corriendo. */
     private static final int REACT = 7;
     private static final double RUN = 0.27;
+    /** Hasta dónde busca por dónde salir. Un golpe letal coge nueve bloques a la redonda y da tiempo a correr más de doce. */
+    private static final double FAR = 12;
     /** Ticks como mucho por combate: cinco minutos. */
     private static final int LIMIT = 6_000;
 
@@ -573,7 +575,7 @@ final class BossCheck {
         if (danger(b, at)) {
             // Elegida una salida, va a por ella: si la volviera a pensar a cada paso, entre un seto y la nube iría y vendría sin salir.
             Vec3 best = exit != null && !danger(b, exit) && clear(p, at, exit) ? exit : null;
-            for (double r = 0.5; r <= 9 && best == null; r += 0.5) {
+            for (double r = 0.5; r <= FAR && best == null; r += 0.5) {
                 for (int i = 0; i < 16; i++) {
                     double a = Math.PI / 8 * i;
                     Vec3 to = at.add(Math.cos(a) * r, 0, Math.sin(a) * r);
