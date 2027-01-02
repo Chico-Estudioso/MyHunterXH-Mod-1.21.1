@@ -679,7 +679,7 @@ Empieza **al renacer por tercera vez** y termina cuando se puede **renacer por c
 | Ofelia Marr | Miraba atrás en cada loma, por si alguien se quedaba. Al final se quedó ella |
 | Tarn | Tiene los ojos cerrados. Parece que está contando |
 
-**La silla.** Con la tercera cara, Sergon se acuerda de su casa. Es nuevo y la frase es mía 🟨; lo demás de esta escena no cambia.
+**La silla.** Con la tercera cara, Sergon se acuerda de su casa. Es nuevo, y el autor aprobó la frase (2027-01-02) 🟦; lo demás de esta escena no cambia.
 
 > **Sergon:** En mi casa yo tenía una silla junto a la ventana. Ya será de otra persona.
 

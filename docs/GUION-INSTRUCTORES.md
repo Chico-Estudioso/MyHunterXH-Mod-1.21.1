@@ -30,7 +30,7 @@
 
 🟦 **Compran ojos.** Trabajan para quien colecciona los ojos escarlata de los Kurta. Lo decidió el autor el 2027-01-02, y sirve luego para la trama de ese linaje. Nadie dice quién los colecciona, y aquí no se cuenta nada más de los Kurta.
 
-Se va notando de una en una. En negrita, lo nuevo; son frases mías 🟨, y lo demás de cada una ya estaba.
+Se va notando de una en una. En negrita, lo nuevo, aprobado por el autor (2027-01-02) 🟦; lo demás de cada una ya estaba.
 
 | Quién | Lo que dice |
 |---|---|

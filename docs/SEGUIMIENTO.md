@@ -1425,7 +1425,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T782 | La espada te elige | #NUEVO | 🔀 | Al ganar, mira la mochila. ¿Da gusto ganársela? ¿Te quedan claras las dos cosas: que muerde y que no se puede dejar tirada? |
 | T783 | En grupo | #NUEVO | 🔀 | Con alguien más. Le toca a uno solo. ¿Os parece justo que sea a quien da el último golpe? |
 | T784 | Perderla | #NUEVO | 🔀 | Pon `wanderer_lost_days` a 0 en la configuración, guarda la tuya en un cofre y gana otra. La de antes, al cogerla, tiene que quedarse en una espada corriente. ¿Son muchos o pocos diez días? |
-| T785 | Lo que dice | #NUEVO | 🔀 | Habla con esa persona al acabar. Las frases son de relleno: cambia las que quieras |
+| T785 | Lo que dice | #NUEVO | 🔀 | Habla con esa persona al acabar |
 | T786 | Quién pregunta por Kurapika | #NUEVO | 🔀 | `/hxh instructor kurapika`. ¿Se intuye qué compran antes de que él lo diga? |
 | T787 | La silla | #NUEVO | 🔀 | `/summon myhunterxh:despierta_contigo`, y que encienda su Nen. La otra mitad la dice Sergon con la tercera cara del Mar Colgante. ¿Las juntas tú solo? |
 | T788 | Ya no van iguales | #NUEVO | 🔀 | `/hxh trama 2 nombre`, `/hxh trama 4 nombre` y la pista de un expediente. ¿Queda alguien repetido al lado de otro? |
@@ -1439,7 +1439,8 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ### 2027-01-02 — Alguien errante, y tres cosas pequeñas (#NUEVO)
 
 - **Hecho:** las cuatro respuestas del autor de ese día. El Arma con voluntad ya sale: [quién la lleva y cómo se le gana](HATSUS-NUEVOS.md#quién-la-lleva). Quienes preguntan por Kurapika [compran ojos](GUION-INSTRUCTORES.md#quién-pregunta-por-kurapika). Yango y Sergon hablan de [la misma silla](GUION-HISTORIA.md#arco-10--las-caras-mar-colgante). Y las 35 skins que sobraban [dan variedad](blockbench/SKINS.md#más-caras-para-quien-sale-varias-veces).
-- **Decidido por mí, 🟨:** que sea un suceso, y no un expediente ni un cartel; la regla de la pelea y sus números; que la espada sea una por persona y se pueda volver a ganar si se pierde; todas las frases nuevas; y el reparto de las caras.
+- **Decidido por mí, 🟨:** que sea un suceso, y no un expediente ni un cartel; la regla de la pelea y sus números; que la espada sea una por persona y se pueda volver a ganar si se pierde; y el reparto de las caras.
+- **Frases aprobadas por el autor (2027-01-02):** las del Errante al acercarte y al ganar, la de Yango, la de Sergon y las tres de quienes buscan a Kurapika. Lo que grita el Errante en mitad de la pelea no se le ha enseñado: sigue siendo mío, 🟨.
 - **Para la próxima:** de quién es cada espada lo dice solo `happening/Blades`. Un objeto que tenga que ser uno por persona puede hacerse igual.
 - **Nada de esto ha pasado por la CI,** ni se ha compilado con Minecraft. **Falta:** mirar las líneas `SUCESO wanderer`, las fotos `suceso-wanderer*` y `gente-variedad-*` ([cuáles](CAPTURAS-PENDIENTES.md)), y jugarlo (T780 a T789).
 
