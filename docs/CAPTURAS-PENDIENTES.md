@@ -532,6 +532,20 @@ Se sacan con `/hxh raza forma <cuál>`, y la CI hace las suyas: `forma-*`. Cómo
 | El murciélago, en el suelo y andando | Envuelto en las alas, con los pies en el suelo | ⬜ |
 | El murciélago, lanzando el eco en vuelo | Salen los anillos de la boca y no deja de volar | ⬜ |
 
+## Furnadoom
+
+En el trabajo `cliente (edificios)`, con la Caldera apagada. Cómo es: [la lámina de Blockbench](blockbench/CALDERA.md). Menos la primera, todas llevan visión nocturna: la nave está a oscuras, y lo que hay que mirar es el cuerpo.
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `furnadoom-dormida` | Sentada en la vía, sin meterse en los raíles ni en la Prensa. **Se la tiene que ver a oscuras:** si no, hará falta una luz en la nave | ⬜ |
+| `furnadoom-se-levanta`, `-alto` | Se enciende sin dar un salto. Enseña la mano del sello | ⬜ |
+| `furnadoom-palazo`, `-llamarada` | El golpe cae cuando la pala o la puerta llegan, y lo pintado en el suelo sale de sus pies | ⬜ |
+| `furnadoom-llamarada-aviso` | El triángulo del suelo se lee, y va hacia donde mira | ⬜ |
+| `furnadoom-horno-abierto` | La puerta, abierta del todo, con fuego dentro. Se ve de un vistazo que es distinto | ⬜ |
+| `furnadoom-rodilla`, `-aliada` | En el suelo y a oscuras; después, de pie y encendida | ⬜ |
+| `edificio-caldera-apagada-prensa` | La de siempre, ahora con ella en primer plano. No tapa la Prensa | ⬜ |
+
 ## Quien habla, sin tapar nada
 
 Se hacen solas: la primera, en `cliente (guaridas)`; la del callejón, en `cliente (edificios)`; las demás, en `cliente (pantallas)`.

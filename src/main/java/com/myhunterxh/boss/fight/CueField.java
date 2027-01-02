@@ -21,9 +21,12 @@ public final class CueField {
     private int now;
 
     /** Avisa de una zona que recibirá un golpe dentro de {@code delay} ticks. */
-    public void mark(ServerPlayer p, CueArea area, int delay, float share, ParticleOptions dust) {
+    public void mark(ServerPlayer p, CueArea area, int delay, float share, ParticleOptions dust) { mark(List.of(p), area, delay, share, dust); }
+
+    /** La misma, cuando pelean varios: cae una vez y la ven todos. */
+    public void mark(List<ServerPlayer> all, CueArea area, int delay, float share, ParticleOptions dust) {
         strikes.add(new Strike(area, now, now + delay, share, dust));
-        PacketDistributor.sendToPlayer(p, new BossCuePacket(area, delay, DANGER, false));
+        for (ServerPlayer p : all) PacketDistributor.sendToPlayer(p, new BossCuePacket(area, delay, DANGER, false));
     }
 
     /** Pasa un tick. Devuelve lo que cae ahora mismo. */

@@ -1,6 +1,7 @@
 package com.myhunterxh.nen.system;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.caldera.FurnadoomEntity;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.common.registry.ModWorldNpcs;
@@ -432,10 +433,15 @@ public final class RivalSheets {
     }
 
     /** Un gigante: no cabe en la ficha, pero se sabe para qué nivel es. Quien llega a ese y juega bien, lo vence. */
-    private static RivalSheet beyond(INenCapability cap, GiantKind kind) {
-        int meant = NenConfig.COMMON.giantLevel[kind.ordinal()].get(), off = cap.getHunterLevel() - meant;
+    private static RivalSheet beyond(INenCapability cap, GiantKind kind) { return beyond(cap, kind.id, kind.title(), NenConfig.COMMON.giantLevel[kind.ordinal()].get()); }
+
+    /** Furnadoom: una máquina, sin Nen que medir. También se sabe para qué nivel es. */
+    private static RivalSheet machine(INenCapability cap) { return beyond(cap, FurnadoomEntity.ID, ModEntities.FURNADOOM.get().getDescription(), NenConfig.COMMON.furnadoomLevel.get()); }
+
+    private static RivalSheet beyond(INenCapability cap, String entity, Component name, int meant) {
+        int off = cap.getHunterLevel() - meant;
         Verdict verdict = off >= 10 ? Verdict.FAVORABLE : off >= -5 ? Verdict.RENIDO : off >= -20 ? Verdict.PELIGROSO : Verdict.HUYE;
-        return beyond(kind.id, kind.title(), verdict, off >= 0 ? List.of() : List.of(new Need(need("level", meant), Verdict.RENIDO)));
+        return beyond(entity, name, verdict, off >= 0 ? List.of() : List.of(new Need(need("level", meant), Verdict.RENIDO)));
     }
 
     /** Alguien que no tiene tipo ni cabe en la ficha. */
@@ -451,6 +457,7 @@ public final class RivalSheets {
         INenCapability cap = NenCapabilityProvider.get(me);
         // A la del primer renacer no se le puede ganar, se tenga el nivel que se tenga.
         if (foe instanceof GiantEntity giant) return giant.isRooted() && !cap.innate().isReborn() ? beyond(giant.kind.id, giant.kind.title(), Verdict.HUYE, List.of()) : beyond(cap, giant.kind);
+        if (foe instanceof FurnadoomEntity) return machine(cap);
         if (foe instanceof WorldNpcEntity npc) FoeGrowth.meet(npc, me); // se lee como va a pelear
         INenCapability foeCap = NenCapabilityProvider.getOrNull(foe);
         Stats stats = ofEntity(foe);
@@ -476,6 +483,7 @@ public final class RivalSheets {
         INenCapability cap = self.cap;
         GiantKind giant = GiantKind.byId(entry.id());
         if (giant != null) return beyond(cap, giant);
+        if (FurnadoomEntity.ID.equals(entry.id())) return machine(cap);
         Stats stats = ofEntry(cap, entry);
         return sheet(me, cap, entry.id(), entry.name(), entry.type(), stats, hexagon(stats), 1.0F, needs(self, steps, c -> ofEntry(c, entry)),
                 Habits.shown(Habits.of(entry.id()), ModEntities.mentorDef(entry.id()) != null || stats.level > 0), tactics(entry.id(), stats));
@@ -527,6 +535,6 @@ public final class RivalSheets {
     }
 
     private static boolean isRival(LivingEntity e) {
-        return e instanceof Enemy || e instanceof AbstractNenNpc || (e instanceof Player p && !p.isSpectator());
+        return e instanceof Enemy || e instanceof AbstractNenNpc || e instanceof FurnadoomEntity machine && machine.mood() != FurnadoomEntity.Mood.FRIEND || (e instanceof Player p && !p.isSpectator());
     }
 }

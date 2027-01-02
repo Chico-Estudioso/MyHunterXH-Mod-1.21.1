@@ -56,6 +56,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **N1** | El Hatsu de nacimiento se duerme durante el reto del tercer acto, como todos los que no elegiste al renacer | [Las razas](DISENO-RAZAS.md#los-seis-de-nacimiento-en-el-juego) |
 | **I1–I4** | El In es para todos, el Gyo dura 8 s y tarda 10, los enemigos corrientes también esconden, y el doble es de dos tipos | [In y Gyo](archivados/DISENO-IN-GYO.md) |
 | **Los Hatsus nuevos** | El octavo nodo cuesta tres días sin Nen, y la deuda espera en la historia, el Examen y los duelos. La niebla ciega también a tu grupo. La recarga de Mar abierto empieza cuando se acaba. Un corazón te levanta al morir cada cinco minutos. El Ritual vale con cualquier espada o hacha. Los tipos y rangos de los tres que eran natas | [Los veintiséis](HATSUS-NUEVOS.md) |
+| **Furnadoom** | Está en mitad de la nave de la Caldera apagada, se despierta al tocarla y solo le duele de verdad el horno, por delante y abierto. No da nada al ganarle. Dice «Enhorabuena. Pronto tendrás noticias mías.» y, si le vuelves a hablar, «Aquí sigo. Pronto tendrás noticias mías.» | [La Caldera](DISENO-LA-CALDERA.md#furnadoom) |
 
 ## 5. Sueltas
 

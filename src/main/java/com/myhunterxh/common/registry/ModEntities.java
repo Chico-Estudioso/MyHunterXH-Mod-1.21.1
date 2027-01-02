@@ -140,6 +140,11 @@ public final class ModEntities {
         return out;
     }
 
+    /** La máquina que vigila la Caldera apagada. No se guarda: la pone y la recoge su pueblo. */
+    public static final Supplier<EntityType<com.myhunterxh.caldera.FurnadoomEntity>> FURNADOOM = ENTITIES.register(com.myhunterxh.caldera.FurnadoomEntity.ID,
+            () -> EntityType.Builder.<com.myhunterxh.caldera.FurnadoomEntity>of(com.myhunterxh.caldera.FurnadoomEntity::new, MobCategory.MISC)
+                    .sized(1.6F, 2.6F).fireImmune().noSave().clientTrackingRange(10).build(entityKey(com.myhunterxh.caldera.FurnadoomEntity.ID)));
+
     private static String entityKey(String name) { return MyHunterXH.id(name).toString(); }
 
     // --- Mentores (data-driven) ---

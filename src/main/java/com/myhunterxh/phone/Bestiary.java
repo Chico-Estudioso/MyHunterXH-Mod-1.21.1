@@ -118,7 +118,8 @@ public final class Bestiary {
             new Entry("alpha_worm", Category.AMENAZA, NenType.ENHANCER),
             // ── Enemigos enormes ─────────────────────────────────────────────
             new Entry("kolumflower", Category.AMENAZA, null),
-            new Entry("pilardeath", Category.AMENAZA, null));
+            new Entry("pilardeath", Category.AMENAZA, null),
+            new Entry("furnadoom", Category.AMENAZA, null));
 
     public static List<Entry> all() {
         return ENTRIES;

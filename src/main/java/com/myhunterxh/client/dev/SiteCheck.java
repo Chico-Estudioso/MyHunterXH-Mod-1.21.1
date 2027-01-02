@@ -2,6 +2,8 @@ package com.myhunterxh.client.dev;
 
 import com.mojang.datafixers.util.Pair;
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.caldera.FurnadoomEntity;
+import com.myhunterxh.caldera.FurnadoomFight;
 import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.dimension.Landing;
 import com.myhunterxh.dimension.Porpora;
@@ -12,6 +14,7 @@ import com.myhunterxh.squad.Garrison;
 import com.myhunterxh.squad.Ground;
 import com.myhunterxh.squad.Grounds;
 import com.myhunterxh.squad.Layout;
+import com.myhunterxh.story.StoryEncounters;
 import com.myhunterxh.village.Villages;
 import com.myhunterxh.worldgen.Calderas;
 import com.myhunterxh.worldgen.SitePiece;
@@ -27,6 +30,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.decoration.Painting;
 import net.minecraft.world.level.ClipContext;
@@ -43,6 +49,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.function.BooleanSupplier;
 
 /**
  * Los edificios del mundo en un mundo normal, con sus montes y sus árboles: busca cada {@link Site}, va hasta él y le hace una foto por fuera
@@ -159,6 +166,7 @@ final class SiteCheck {
             ClientCheck.then(1, () -> { if (found != null) aim(mc, view[0], view[1]); });
             ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> { if (found != null) photo(mc, "edificio-caldera-" + now + name); });
         });
+        if (kind == Calderas.Kind.DARK) furnadoom(mc);
         ClientCheck.then(1, () -> {
             if (found == null) return;
             aim(mc, TOWN.get("-plaza")[0], TOWN.get("-plaza")[1]);
@@ -169,6 +177,63 @@ final class SiteCheck {
         });
         ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> { if (found != null) photo(mc, "edificio-caldera-" + later + "-plaza"); }, 60);
         ClientCheck.then(1, () -> ClientCheck.server(p -> p.setGameMode(GameType.SPECTATOR)));
+    }
+
+    /** Dónde se le pone delante quien juega, y desde dónde se la mira: de tres cuartos, a la altura de los ojos. */
+    private static final Vec3 BEFORE = new Vec3(0, 1, 8), FROM = new Vec3(5.5, 2.9, 10), ON = new Vec3(0, 1.7, 5);
+    private static volatile FurnadoomFight fight;
+
+    /**
+     * Furnadoom: dormida, levantándose, sus dos golpes en el tick en que caen, con el horno abierto, vencida y de aliada. Menos la primera, todas con visión nocturna: la nave está a
+     * oscuras y lo que hay que mirar es el cuerpo.
+     */
+    private static void furnadoom(Minecraft mc) {
+        ClientCheck.then(1, () -> {
+            fight = null;
+            if (found == null) return;
+            ClientCheck.server(p -> {
+                Towns.watch(p.serverLevel(), false);
+                Vec3 at = world(BEFORE), to = world(ON).subtract(at);
+                p.getAbilities().flying = false;
+                p.onUpdateAbilities();
+                p.connection.teleport(at.x, at.y, at.z, (float) Math.toDegrees(Math.atan2(-to.x, to.z)), 0);
+            });
+        });
+        ClientCheck.then(30, () -> { if (found != null) aim(mc, FROM, ON); });
+        ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> {
+            if (found == null) return;
+            photo(mc, "furnadoom-dormida");
+            ClientCheck.server(p -> {
+                p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 600, 0, false, false));
+                FurnadoomEntity it = Towns.furnadoom();
+                if (it != null) p.interactOn(it, InteractionHand.MAIN_HAND);
+                fight = StoryEncounters.current(p) instanceof FurnadoomFight f ? f : null;
+                if (fight == null) ClientCheck.error("Furnadoom no se despierta: " + (it == null ? "no está" : it.mood()));
+            });
+        });
+        ClientCheck.when(() -> found == null || fight != null, 100, () -> { if (found != null) aim(mc, FROM, ON); }, 1);
+        shot(mc, "se-levanta", () -> fight.age() >= 30, 1);
+        shot(mc, "alto", () -> fight.age() >= FurnadoomEntity.Act.WAKE.length + 14, 1);
+        shot(mc, "palazo", () -> fight.blows() >= 1, 19);
+        shot(mc, "llamarada-aviso", () -> fight.blows() >= 3, 14);
+        shot(mc, "llamarada", () -> fight.isOpen(), 1);
+        shot(mc, "horno-abierto", () -> fight.isOpen(), 16);
+        ClientCheck.then(1, () -> ClientCheck.server(p -> { if (fight != null) fight.machine().setHealth(1); }));
+        shot(mc, "rodilla", () -> fight.isWon(), 60);
+        shot(mc, "aliada", () -> fight.machine().mood() == FurnadoomEntity.Mood.FRIEND, 70);
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            if (found != null && !Towns.isFriend(p.serverLevel())) ClientCheck.error("Vencida, Furnadoom no se queda de aliada");
+            p.removeEffect(MobEffects.NIGHT_VISION);
+            StoryEncounters.forget(p);
+        }));
+    }
+
+    /** Una suya, cuando pase eso y unos ticks después. */
+    private static void shot(Minecraft mc, String name, BooleanSupplier ready, int after) {
+        ClientCheck.when(() -> fight == null || ready.getAsBoolean(), 1200, () -> {
+            if (fight != null && !ready.getAsBoolean()) ClientCheck.error("Furnadoom no llega a hacer lo de la foto " + name);
+        }, 1);
+        ClientCheck.then(after, () -> { if (fight != null) photo(mc, "furnadoom-" + name); });
     }
 
     // ── Las aldeas ────────────────────────────────────────────────────────────
