@@ -1494,11 +1494,12 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 
 - **Hecho:** el punto 8 del [bloque grande](DISENO-BLOQUE-GRANDE.md#8--las-otras-cinco-razas). Cuatro ventajas nuevas y los atributos de las cinco razas. [Cómo han quedado](DISENO-RAZAS.md#la-ventaja-de-cada-raza).
 - **Los autómatas, con tu respuesta a la AU1:** nueve Hatsus, la 9 para el noveno y la Mau con el gesto. Quién lleva cuántos lo dice solo `hatsu/Loadout.slots`. [Cómo ha quedado](DISENO-RAZAS.md#nueve-hatsus).
-- **Nueve contra ocho, en cuentas:** de media, un 1 % más por minuto, y como mucho un 6 %. Salía hasta un 17 % entre 50 y 59 de Control, por el premio de 60 (uno de cada cinco Hatsus a mitad de precio), que la raza adelantaba. **Ahora ese premio se gana con lo propio**, y de paso la gente del agua baja igual.
+- **Nueve contra ocho:** en cuentas, de media un 1 % más por minuto. **Medido en la CI, un 2 o un 3 %**, y el tipo que más, un 10 %. En cuentas salía hasta un 17 % entre 50 y 59 de Control, por el premio de 60 (uno de cada cinco Hatsus a mitad de precio), que la raza adelantaba. **Ahora ese premio se gana con lo propio**, y de paso la gente del agua baja igual.
 - **Nadie pega más fuerte.** Lo que da la raza no cuenta para el daño, y lo que quita sí (`HunterAttributes.blow`). Lo que sí cambia es que a la gente del agua le caben más Hatsus en una pelea larga: [las cuentas](../BALANCE.md), §52.
 - **Decidido por mí, 🟨:** todos los números, qué da cada luna, qué presta cada carne, que a otra persona se le avise de la deuda, que un golpe corte el viaje, y los dos premios que la raza no adelanta. La lista entera, [al final de su apartado](DISENO-RAZAS.md#cómo-se-aprende).
 - **Un cuidado:** andar sobre el agua es lo único que ocurre a la vez en la pantalla y en el servidor. Si se nota algún tirón, es ahí (`race/gift/WaterWalk`).
-- **Nada de esto ha pasado por la CI,** ni se ha compilado con Minecraft. **Falta:** mirar las líneas `RAZA` y las fotos ([cuáles](CAPTURAS-PENDIENTES.md#la-ventaja-de-cada-raza)), y jugarlo (T681 y T790 a T809).
+- **La primera vez en la CI (#376):** compila, y las líneas `RAZA` del agua y de los autómatas están [medidas](../BALANCE.md), §52. Fallaron tres pruebas, y las tres medían mal. En la de la luna y la de las carnes, uno llevaba ya la armadura que da el Nen y el otro no. En la del agua, la sala tenía techo y se quedaba de pie en él. En el juego no ha cambiado nada.
+- **Falta:** que esas tres pasen, mirar las fotos ([cuáles](CAPTURAS-PENDIENTES.md#la-ventaja-de-cada-raza)), y jugarlo (T681 y T790 a T809).
 
 ### 2027-01-02 — Las Maus, en el código (#NUEVO)
 

@@ -17,6 +17,7 @@ import com.myhunterxh.nen.capability.NenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.innate.Rebirth;
 import com.myhunterxh.nen.system.HunterAttributes;
+import com.myhunterxh.nen.system.NenAttributes;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.system.NenRegeneration;
 import com.myhunterxh.network.SetLoadoutPacket;
@@ -138,7 +139,12 @@ public final class GiftTests {
         return mob;
     }
 
+    /**
+     * Lo que pierde con eso. A un jugador se le quita antes la armadura que da el Nen: solo llega con su primer tick, así que de dos que se comparan podía llevarla uno solo.
+     * Y quita más parte cuanto más flojo es el golpe, con lo que un 15 % de menos parecía más.
+     */
     private static float lost(LivingEntity who, Runnable what) {
+        if (who instanceof ServerPlayer) NenAttributes.clear(who);
         who.setHealth(who.getMaxHealth());
         who.invulnerableTime = 0;
         float had = who.getHealth();
@@ -470,8 +476,8 @@ public final class GiftTests {
         p.zza = 0;
     }
 
-    /** Anda por encima del agua, se hunde si se agacha, sale si nada hacia arriba y cae encima sin hacerse daño. Los demás se hunden. */
-    @GameTest(template = FLOOR, timeoutTicks = 100)
+    /** Anda por encima del agua, se hunde si se agacha, sale si nada hacia arriba y cae encima sin hacerse daño. Los demás se hunden. Sin techo: cae desde doce bloques, y la sala lo lleva a seis. */
+    @GameTest(template = FLOOR, skyAccess = true, timeoutTicks = 100)
     public static void waterFolkWalkOnWater(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         Map<BlockPos, BlockState> floor = pool(helper, 3, 5, 1, 3);

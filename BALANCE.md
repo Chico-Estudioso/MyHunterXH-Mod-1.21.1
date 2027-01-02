@@ -1624,7 +1624,7 @@ gane en 10 a 120 segundos, con dos golpes recibidos como mucho; y que sin saberl
 
 ## 52. La ventaja de cada raza y sus atributos (`race/gift/`, sección `race` en `NenConfig`)
 
-Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#la-ventaja-de-cada-raza). Los números son míos 🟨. **Son cuentas siguiendo el código: la CI aún no los ha medido.**
+Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#la-ventaja-de-cada-raza). Los números son míos 🟨. Las cuentas siguen el código; lo medido en la CI lo dice al lado (líneas `RAZA`, #376).
 
 **Los atributos.** Lo mejor, +10 puntos (`attribute_better`); lo peor, −10 (`attribute_worse`), entre 0 y 100.
 
@@ -1639,7 +1639,7 @@ Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#la-ventaja-de-cada-raza).
 
 **Por qué nadie pega más fuerte.** El daño se calcula con `HunterAttributes.blow`, que es lo entrenado o, si la raza lo baja, lo que quede. Lo que la raza sube no entra ahí. Vale para los puños, el Ko, la velocidad de golpe y el aura máxima que escala un Hatsu. Y para dos premios de los atributos, que se ganan con lo propio: el crítico tras esquivar (Agilidad 90) y uno de cada cinco Hatsus a mitad de precio (Control 60). Los demás premios sí se adelantan.
 
-**Lo que sí cambia, y hay que vigilar:** con más Aura y Control se lanzan **más** Hatsus. En un minuto de pelea, contando el aura llena y la que vuelve, a la gente del agua le caben un **6 % más** que a una persona igual de entrenada. Con todo a 100, nada. Con el cuerpo mojado se suma lo que ya daba el agua (§33). La prueba falla si pasa del 10 %. Antes era un **17 %** entre 50 y 59 de Control, porque los diez de la raza les
+**Lo que sí cambia, y hay que vigilar:** con más Aura y Control se lanzan **más** Hatsus. En un minuto de pelea, contando el aura llena y la que vuelve, a la gente del agua le caben un **6 % más** que a una persona igual de entrenada, y a un autómata un 3 %. Con todo a 100, nada. **La CI mide lo mismo**, con 50, 85 y 100 puntos. Con el cuerpo mojado se suma lo que ya daba el agua (§33). La prueba falla si pasa del 10 %. Antes era un **17 %** entre 50 y 59 de Control, porque los diez de la raza les
 adelantaban el premio de 60: por eso ahora se gana con lo propio.
 
 **Nueve Hatsus (autómatas).** La novena ranura no sube lo que pega ninguno (`hatsu/Loadout.slots`). La cuenta juega la misma pelea con ocho y con nueve, lanzando siempre lo mejor que esté listo, a niveles de 40 a 100, con los seis tipos y nueve valores de Control: 378 parejas. Se repite con
@@ -1655,7 +1655,14 @@ adelantaban el premio de 60: por eso ahora se gana con lo propio.
 
 **Lo que he bajado** 🟨. Con el premio de 60 adelantado por la raza, un autómata con 50 a 59 de Control quitaba hasta un **17 %** más en un minuto, y un 20 % sin puños. Pasaba del 10 %, y no por la ranura sino por el premio. Ahora se abre con el Control propio. La Tarjeta lo dice al lado: «sin lo que te da tu raza».
 
-**Lo que falta por medir:** `GiftTests.nineAgainstEight` lo juega de verdad a nivel 55 y a nivel 100, un minuto cada tipo. Falla si de media pasa de ×1,10, o uno solo de ×1,15: se deja ese margen porque hay Hatsus que no quitan siempre lo mismo.
+**Medido en la CI** (`GiftTests.nineAgainstEight`, una pelea por tipo, a puños y Hatsus). Cuánto más quita un autómata que una persona igual:
+
+| | 15 segundos | Un minuto |
+|---|---|---|
+| Nivel 55 | De media, 4 %. Entre −1 % y +16 % | **De media, 3 %.** Entre −2 % y +10 % |
+| Nivel 100 | De media, 9 %. Entre −5 % y +29 % | **De media, 2 %.** Entre −5 % y +9 % |
+
+Sale algo más que en las cuentas: 2 o 3 % de media en un minuto, no 1 %, y un tipo llega al 10 %, no al 6 %. En 15 segundos el que más se escapa es el conjurador, a nivel 100. Hay azar: es una sola pelea por tipo. La prueba falla si en un minuto pasa de ×1,10 de media, o uno solo de ×1,15.
 
 **Las ventajas:**
 
