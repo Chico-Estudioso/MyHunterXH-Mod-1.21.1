@@ -66,9 +66,10 @@ class Skin:
         for s in 'rl': self.fill(HEAD[s], pal, y1=front + 1); self.fill(HEAD[s], pal, 0 if s == 'r' else 3, 0, 5 if s == 'r' else 8, side)
 
     def save(self):
-        """Si el autor ha dado la suya, manda esa: está en art_templates/modelos/pieles/skins o en art_templates/personajes/skins."""
+        """Si el autor ha dado la suya, manda esa: está en art_templates/modelos/pieles/skins, o la pone art_templates/personajes/en-el-juego.json, se llame como se llame su archivo."""
         arte, suya = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'), os.path.basename(self.name) + '.png'
         if glob.glob(os.path.join(arte, 'modelos/pieles/skins', suya)) or glob.glob(os.path.join(arte, 'personajes/skins/*', suya)): return
+        if self.name in json.load(open(os.path.join(arte, 'personajes/en-el-juego.json'), encoding='utf8')).values(): return
         self.im.save(ASSETS + 'textures/entity/' + self.name + '.png')
 
 

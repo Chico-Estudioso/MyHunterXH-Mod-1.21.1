@@ -493,7 +493,7 @@ public final class ModItems {
     public static final DeferredItem<SpawnEggItem> KUIN_LILA_SPAWN_EGG =
             ITEMS.registerItem("kuin_lila_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.KUIN_LILA, 0x8E6BB8, 0xFFD700, props));
     public static final DeferredItem<SpawnEggItem> PORPORONCHO_SHARP_SPAWN_EGG =
-            ITEMS.registerItem("porporoncho_sharp_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.PORPORONCHO_SHARP, 0x2E5A3A, 0x32CD32, props));
+            ITEMS.registerItem("porporoncho_sharp_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.PORPORONCHO_SHARP, 0xE85A9B, 0x32CD32, props));
     public static final DeferredItem<SpawnEggItem> QUILATE_SPAWN_EGG =
             ITEMS.registerItem("quilate_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.QUILATE, 0xE8B82C, 0x32CD32, props));
     public static final DeferredItem<SpawnEggItem> VIRSICAL_SPAWN_EGG =

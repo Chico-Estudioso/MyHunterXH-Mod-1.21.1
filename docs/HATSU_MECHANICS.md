@@ -131,7 +131,7 @@ Entre paréntesis, con la carga entera. Las que llevan **=** solo cambian en que
 
 ## Los veintiséis nuevos
 
-Qué hacen y cómo se les para, en [`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md). Todavía no los enseña nadie. **Sin medir:** el daño saldrá de sus líneas `HATSU`. El aura y la recarga son las de partida, antes de nivel y atributos.
+Qué hacen y cómo se les para, en [`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md). **Sin medir:** el daño saldrá de sus líneas `HATSU`. El aura y la recarga son las de partida, antes de nivel y atributos.
 
 | Técnica | Tipo | | Aura | Recarga |
 |---|---|---|---|---|

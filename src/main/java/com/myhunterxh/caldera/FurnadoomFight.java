@@ -4,10 +4,13 @@ import com.myhunterxh.boss.fight.CueArea;
 import com.myhunterxh.boss.fight.CueField;
 import com.myhunterxh.caldera.FurnadoomEntity.Act;
 import com.myhunterxh.caldera.FurnadoomEntity.Mood;
+import com.myhunterxh.card.CardEvents;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.expedition.Expedition;
+import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.phone.Bestiary;
 import com.myhunterxh.squad.Occupation;
 import com.myhunterxh.story.Speaker;
@@ -82,7 +85,7 @@ public final class FurnadoomFight extends StoryEncounter {
     private final CueField field = new CueField();
     private final double tough;
     private List<ServerPlayer> team = List.of();
-    private int until = FIRST, turn, patience, openUntil, opened, curtain;
+    private int until = FIRST, turn, patience, openUntil, opened, curtain, paid;
     private boolean late, won, fallen, told;
     /** La vida a la que, si llega con el horno abierto, lo cierra de golpe. */
     private float enough;
@@ -325,8 +328,18 @@ public final class FurnadoomFight extends StoryEncounter {
         it.fall();
         Fates.of(level.getServer(), Calderas.Kind.DARK).friend = true;
         Fates.of(level.getServer()).setDirty();
+        team.forEach(this::pay);
         sound("block.beacon.deactivate", 2, 0.6F);
         level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, it.getX(), it.getY() + 2.4, it.getZ(), 14, 0.4, 0.3, 0.4, 0.02);
+    }
+
+    /** Solo experiencia: para qué servirá de aliada, más adelante. */
+    private void pay(ServerPlayer one) {
+        INenCapability cap = NenCapabilityProvider.get(one);
+        paid = cap.addHunterXP(CardEvents.lesson(one, cfg().furnadoomXp.get()));
+        NenProgression.recalculate(cap);
+        NenCapabilityProvider.sync(one);
+        one.sendSystemMessage(Towns.tr("furnadoom.xp", paid));
     }
 
     @Override protected float progress() { return won ? 0 : it.getHealth() / it.getMaxHealth(); }
@@ -348,4 +361,6 @@ public final class FurnadoomFight extends StoryEncounter {
     public int opened() { return opened; }
     public int blows() { return turn; }
     public int age() { return ticks(); }
+    /** La experiencia que ha dado a quien haya cobrado el último. */
+    public int paid() { return paid; }
 }

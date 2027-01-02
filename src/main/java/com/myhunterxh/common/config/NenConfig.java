@@ -216,7 +216,7 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue calderaCoal;
     // Furnadoom
     public final ModConfigSpec.DoubleValue furnadoomHealth, furnadoomHealthLevel, furnadoomShut, furnadoomWide, furnadoomMost, furnadoomShovel, furnadoomBlaze;
-    public final ModConfigSpec.IntValue furnadoomOpen, furnadoomLevel;
+    public final ModConfigSpec.IntValue furnadoomOpen, furnadoomLevel, furnadoomXp;
     public final ModConfigSpec.IntValue groundSee, groundLeash, groundFriend, groundFoe, groundGrace, groundAnger, groundFame;
     public final ModConfigSpec.DoubleValue groundToll, groundGift, groundBeastLevel, groundBeastPart;
     public final ModConfigSpec.IntValue squadCell, squadDays, squadSee, squadSlope, squadSight, squadSightZetsu, squadLeash, squadShout, squadClose, squadRanged, squadStay, auraGroupSee, auraGroupLeast;
@@ -1411,6 +1411,7 @@ public final class NenConfig {
         furnadoomShovel = b.comment("Furnadoom: parte de la vida maxima que quita su pala, antes de tu defensa").defineInRange("watch_shovel", 0.22, 0.0, 1.0);
         furnadoomBlaze = b.comment("Furnadoom: lo mismo, su llamarada").defineInRange("watch_blaze", 0.34, 0.0, 1.0);
         furnadoomLevel = b.comment("Furnadoom: para que nivel dice la Tarjeta que es").defineInRange("watch_level", 40, 1, 200);
+        furnadoomXp = b.comment("Furnadoom: XP de Cazador al ganarle, a cada uno de los que pelean. Solo se le gana una vez por mundo").defineInRange("watch_xp", 300, 0, 1_000_000);
         b.pop();
 
         b.comment("Un mundo que se mueve: sucesos cerca de ti, lo que se dice de ti y la gente que huye de las peleas").push("happenings");

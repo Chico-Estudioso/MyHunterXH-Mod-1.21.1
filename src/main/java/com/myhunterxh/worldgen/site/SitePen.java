@@ -15,7 +15,7 @@ public final class SitePen {
     public interface Canvas {
         void set(int x, int y, int z, String block);
 
-        /** {@code entity}: su nombre de registro, o varios separados por «|» para que salga uno al azar. */
+        /** {@code entity}: su nombre de registro, o varios separados por «|» para que salga uno al azar. Detrás de «#», la cara que lleva, si tiene la suya ({@code Citizen}). */
         void npc(int x, int y, int z, String entity, String name, int yaw);
 
         void chest(int x, int y, int z, String facing, Loot loot);

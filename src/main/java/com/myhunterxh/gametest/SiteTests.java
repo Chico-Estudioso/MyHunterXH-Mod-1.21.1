@@ -4,6 +4,7 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.bounty.Look;
 import com.myhunterxh.caldera.Folk;
 import com.myhunterxh.dimension.continent.Hollow;
+import com.myhunterxh.entity.Citizen;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.village.Kin;
 import com.myhunterxh.worldgen.OldPiece;
@@ -100,7 +101,7 @@ public final class SiteTests {
                 people.add(new int[] {x, y, z});
                 if (site.isTown() && !name.isEmpty()) guards.add(entity); // con zona, de los que la ocupan; sin ella, vive allí
                 else roles.add(entity);
-                if (!site.isManned() && !site.isTown() && !site.isVillage()) for (String who : entity.split("\\|")) if (!BuiltInRegistries.ENTITY_TYPE.containsKey(MyHunterXH.id(who))) wrong.add(id + ": no hay nadie que se llame " + who);
+                if (!site.isManned() && !site.isTown() && !site.isVillage()) for (String who : entity.split("\\|")) if (!BuiltInRegistries.ENTITY_TYPE.containsKey(MyHunterXH.id(who.split("#")[0])) || who.contains("#") && Citizen.byId(who.split("#")[1]) == null) wrong.add(id + ": no hay nadie que se llame " + who);
             }
 
             @Override

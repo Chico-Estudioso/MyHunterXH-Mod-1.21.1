@@ -4,7 +4,7 @@
 
 | | Cuántos | Falta |
 |---|---|---|
-| [1. Instructores nuevos](#1-los-doce-instructores-nuevos) | 12 | Decirme si la skin rosa de **Komonrra** es la suya. Los otros once tienen cuerpo (#368) y falta engancharlos |
+| [1. Instructores nuevos](#1-los-doce-instructores-nuevos) | 12 | Nada. A **Porporoncho Sharp** le falta el cuerpo, que ya está pedido |
 | [2. Enemigos nuevos](#2-los-cinco-enemigos-nuevos) | 5 | Su historia. Nombre y cuerpo ya tienen, y salen con ellos en el juego (#371) |
 | [3. Las tres familias](#3-las-tres-familias) | 4 | Nada tuyo. Nombre y cuerpo ya tienen (#368) |
 | [4. Las otras cinco aldeas](#4-las-otras-cinco-aldeas) | 55 | El nombre. Skin ya tienen. **Mejor las últimas:** aún no tienen guion |
@@ -33,7 +33,7 @@ Hay tres maneras, y puedes mezclarlas:
 
 *Esquema, con las caras del mod.*
 
-**Ya están los doce en el juego,** con las imágenes que mandaste. Once tienen cuerpo propio; Komonrra, que llegó después, lleva su skin y el cuerpo de todos. Lo único pendiente es el color de su túnica, en su fila.
+**Ya están los doce en el juego,** con las imágenes que mandaste. Once tienen cuerpo propio. Solo le falta a Porporoncho Sharp: su skin y la de Komonrra llegaron con el nombre cambiado, y el cuerpo que había era el de Komonrra.
 
 | Papel o persona | Nombre | Cómo es | Archivo | Skin o 3D | Hecho |
 |---|---|---|---|---|---|
@@ -41,9 +41,9 @@ Hay tres maneras, y puedes mezclarlas:
 | **Kalluto** | ✅ | Kimono oscuro, un abanico y papelitos pegados | `kalluto.png` | 3D | ✅ |
 | **Melody** | ✅ | Bajita, con una flauta. Está siempre escuchando | `melody.png` | 3D | ✅ |
 | **Nobunaga** | ✅ | Moño, kimono y una katana que no suelta | `nobunaga.png` | 3D | ✅ |
-| **Komonrra** | ✅ | No ve, y nunca ha visto. Da masajes. ✏️ La skin que mandaste va **de rosa**, y su ficha dice «siempre una túnica verde y negra»: ¿es así, o sigue siendo verde y negra? | `komonrra.png` | Skin | ✅ |
+| **Komonrra** | ✅ | No ve, y nunca ha visto. Da masajes. Siempre con su túnica verde y negra | `komonrra.png` | 3D | ✅ |
 | **Kuin Lila** | ✅ | Ochenta años y una espalda rectísima. Leyenda entre los Potenciadores | `kuin_lila.png` | 3D | ✅ |
-| **Porporoncho Sharp** | ✅ | Pinta encima de todo, también de su ropa | `porporoncho_sharp.png` | 3D | ✅ |
+| **Porporoncho Sharp** | ✅ | Pinta encima de todo, también de su ropa. Va de rosa | `porporoncho_sharp.png` | Skin. El 3D, [pedido](blockbench/ENCARGOS.md#porporoncho-sharp-otra-vez) | ✅ |
 | **Quilate** | ✅ | Lleno de oro de los pies a la cabeza. Hermano de Machi: que se parezcan | `quilate.png` | 3D | ✅ |
 | **Virsical** | ✅ | Cava. Tierra hasta en el pelo | `virsical.png` | 3D | ✅ |
 | **Ronoban** | ✅ | Barre virutas de hierro, y las virutas le siguen | `ronoban.png` | 3D | ✅ |
@@ -77,7 +77,7 @@ Salen con los renaceres tercero a quinto, que van más adelante. Sin prisa. Lo d
 | 🔵 Quien te enseña los Hatsus de los **Blue** | **Rebeka Blue** ✅ | Mar abierto y Campo de niebla. Peluca altísima con perlas y flores, vestido de gala y vendas por debajo | `blue_maestro.png` | Imagen, en el #368 | 🔨 |
 | 🟢 Quien te enseña el de los **Grin** | **Lepre BrisaDurmiente** ✅ | Dos en uno. Orejas de punta, el trébol con su hoja negra y zapatos de punta enroscada | `grin_maestro.png` | Imagen, en el #368 | 🔨 |
 | 🔴 Quien te enseña los del **Corazón Carmesí** | **Ardion** ✅ | Ritual de sangre y Cinco corazones. Cuernos, bigote blanco, frac granate, una mano de garras y el bastón | `carmesi_maestro.png` | Imagen, en el #368 | 🔨 |
-| ⚪ Quien lleva el libro de los **Yevia** | **Milo Lucifer** ✅ | Abrigo negro con cuello y puños de piel, la cruz en la frente y las yemas moradas | `yevia_libro.png` | Imagen, en el #368. ✏️ Después mandaste otra que no se le parece: ¿es él, con otra ropa, o es otra persona? | 🔨 |
+| ⚪ Quien lleva el libro de los **Yevia** | **Milo Lucifer** ✅ | Abrigo negro con cuello y puños de piel, la cruz en la frente y las yemas moradas | `yevia_libro.png` | Imagen, en el #368. La otra que mandaste con ese nombre es de otra persona: quien guarda el libro en la aldea | 🔨 |
 
 ## 4. Las otras cinco aldeas
 
@@ -187,7 +187,7 @@ Criaturas y cuerpos que no se arreglan con una skin. **Los hace la sesión de Bl
 
 ## 6. Los que ya están en el juego
 
-Tienen nombre y cara. **Las caras las dibuja un programa,** así que puedes cambiar cualquiera: el archivo es lo que pone debajo, en azul.
+Tienen nombre y cara. Puedes cambiar cualquiera: el archivo es lo que pone debajo, en azul.
 
 ![Las caras de ahora, con su archivo debajo](img/personajes-caras.jpg)
 
@@ -201,9 +201,10 @@ Lo que yo cambiaría primero:
 | **La Caldera** | Las quince que mandaste, una por oficio | Skin, en el juego (#371) | 🔀 |
 | **Los quince del Coliseo y los vecinos** | Llevaban la cara de otro | Skin, en el juego (#371) | 🔀 |
 | **Quien te enseña cada profesión, Pablo y Ruxiona** | Ya llevan la que mandaste, con cuerpo | Imagen, en el juego (#371) | 🔀 |
-| **Cazador Renegado** y **Delincuente con Nen** | Llevan la cara de dos del Corazón Carmesí | ✏️ | ⬜ |
-| **Carretero** y **Subastador** | Llevan la cara de dos mercaderes. Al Subastador le pondría el `perista` que mandaste, que no tiene sitio | ✏️ | ⬜ |
-| **Las otras 59 de las tramas** | Siguen siendo las del programa | ✏️ | ⬜ |
+| **Cazador Renegado, Delincuente con Nen, Cazador de Élite, Cazador Novel, Guardia de Mafia y Examinador** | Compartían cara. Ya tienen [la que mandaste](blockbench/SKINS.md#el-tercer-lote) | Skin, en el juego (#NUEVO) | 🔀 |
+| **Carretero** y **Subastador** | Llevaban la de dos mercaderes. Ya tienen la suya | Skin, en el juego (#NUEVO) | 🔀 |
+| **Veinticuatro de las tramas y los expedientes** | Llevan [la que mandaste que mejor les va](blockbench/SKINS.md#los-secundarios-uno-por-uno) | Skin, en el juego (#NUEVO) | 🔀 |
+| **Las otras treinta y cinco** | Siguen siendo las del programa: [el juego cuenta algo de ellas que ninguna de las que sobran lleva](blockbench/SKINS.md#quién-se-queda-como-estaba). Si las quieres cambiar, hazlas con eso puesto | ✏️ | ⬜ |
 
 Las de las tramas y las de Cruelo van en la carpeta `personaje/`. Vispen, Mateo, Estrada, Luna Fall y Lance tienen más de una cara, de jóvenes o de ahora: ya están [sacadas de las que mandaste](blockbench/GENTE.md#la-misma-persona-en-otra-versión). Si algún día cambias una, dímelo y adapto las otras.
 
@@ -223,9 +224,9 @@ Las skins las mandaste tú, y están [guardadas](blockbench/SKINS.md#una-por-una
 | Escolta | ✏️ | ✏️ | ✏️ | ✏️ |
 | Agente | ✏️ | ✏️ | ✏️ | ✏️ Ya sale: es quien llama por teléfono |
 | Aspirante | ✏️ | ✏️ | ✏️ | ✏️ |
-| Quien lleva el libro | | | | [¿Milo Lucifer?](#3-las-tres-familias) |
+| Quien guarda el libro, en la aldea | | | | ✏️ |
 
-Dos de esos puestos del Corazón Carmesí y los tres de maestro ya los ocupa alguien: son las preguntas [SK1 y SK2](DECISIONES.md#8-las-skins-que-mandaste).
+**Lo que decidió el autor el 2027-01-02:** los tres «Maestros» son más gente de cada familia, y no quitan el sitio a Rebeka Blue, Lepre BrisaDurmiente y Ardion. La «Cabeza de familia» y la «Mano derecha» del Corazón Carmesí mandan en la aldea del Continente; en la ciudad siguen Corazón Escarlata y Arteria Carmesí. Quien lleva el libro guarda el de los Yevia en su aldea, y no es Milo Lucifer.
 
 **El Cártel Ámbar**, de más a menos. Ya pelean, y se les llama por su papel (Capitán furtivo, Trampera furtiva…) hasta que pongas algo:
 

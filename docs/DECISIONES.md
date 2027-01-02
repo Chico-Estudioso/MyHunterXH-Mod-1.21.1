@@ -33,7 +33,6 @@ Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres 
 | **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
 | **BG6** | Quién lleva el **Arma con voluntad** y cómo se consigue. Es historia | Está hecha y no sale de ningún sitio. Espera a que lo digas |
 | **IN8** | Lo que dicen los instructores: al pedirte lo suyo, en los mensajes y en los ocho asuntos. El [guion](GUION-INSTRUCTORES.md#qué-está-construido) trae algunas frases, y esas van tal cual. El resto es mío. Y quién pregunta por Kurapika: ahora son tres personas sin nombre ni motivo | Dejar las de relleno, que no cuentan historia nueva, hasta que las cambies |
-| **IN9** | Quién enseña **Hilo de vida** (Emisor), **Pulso perfecto** (Potenciador) y **Señor del elemento** (Especialista). Eran habilidades natas, y las fichas no lo dicen. Ahora no los enseña nadie | Hilo de vida, Sosta, que curaba a los heridos. Pulso perfecto, Ínfernal. Señor del elemento, que espere a alguien de los linajes |
 | **DF4** | La historia de Yango Sergon, Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto | Una frase de cada uno basta para lo que dicen. ¿Yango Sergon es familia de **Sergon**, quien cerró la Segunda Muralla, y de **Lía Sergon**? |
 
 ## 3. La tercera opción al acabar una trama ✅
@@ -56,7 +55,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **N1** | El Hatsu de nacimiento se duerme durante el reto del tercer acto, como todos los que no elegiste al renacer | [Las razas](DISENO-RAZAS.md#los-seis-de-nacimiento-en-el-juego) |
 | **I1–I4** | El In es para todos, el Gyo dura 8 s y tarda 10, los enemigos corrientes también esconden, y el doble es de dos tipos | [In y Gyo](archivados/DISENO-IN-GYO.md) |
 | **Los Hatsus nuevos** | El octavo nodo cuesta tres días sin Nen, y la deuda espera en la historia, el Examen y los duelos. La niebla ciega también a tu grupo. La recarga de Mar abierto empieza cuando se acaba. Un corazón te levanta al morir cada cinco minutos. El Ritual vale con cualquier espada o hacha. Los tipos y rangos de los tres que eran natas | [Los veintiséis](HATSUS-NUEVOS.md) |
-| **Furnadoom** | Está en mitad de la nave de la Caldera apagada, se despierta al tocarla y solo le duele de verdad el horno, por delante y abierto. No da nada al ganarle. Dice «Enhorabuena. Pronto tendrás noticias mías.» y, si le vuelves a hablar, «Aquí sigo. Pronto tendrás noticias mías.» | [La Caldera](DISENO-LA-CALDERA.md#furnadoom) |
+| **Furnadoom** | Está en mitad de la nave de la Caldera apagada, se despierta al tocarla y solo le duele de verdad el horno, por delante y abierto. Al ganarle da 300 de XP de Cazador y nada más. Dice «Enhorabuena. Pronto tendrás noticias mías.» y, si le vuelves a hablar, «Aquí sigo. Pronto tendrás noticias mías.» | [La Caldera](DISENO-LA-CALDERA.md#furnadoom) |
 
 ## 5. Sueltas
 
@@ -64,8 +63,6 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 |---|---|
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
 | **Las nueve bestias** | Están en el juego y nadie las ha jugado. Al probarlas, decir si se pueden elegir ya al renacer. Hasta entonces, no |
-| **Komonrra, ¿de rosa?** | Ya lleva la skin que mandaste, y va de rosa. Su ficha dice «siempre una túnica verde y negra». Yo dejaría tu imagen y cambiaría la ficha. Si sigue siendo verde y negra, es repintar la túnica |
-| **El libro de Milo Lucifer** | Lleva el libro de los Yevia y en su imagen no hay ninguno. Yo se lo pondría, atado a la muñeca. Y ha llegado otra skin, `yevia_libro`, que sí lo lleva, dibujado en la espalda: túnica gris lila cerrada y diadema, mientras que él va con abrigo negro abierto y pelo. ¿Es él con otra ropa, o es otra persona? Está guardada: si es él, hay que rehacerle el cuerpo |
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
 
@@ -85,15 +82,13 @@ Los argumentos los confirmaste tú; esto son detalles que puse yo. **Ya están e
 
 ## 8. Las skins que mandaste
 
-Las 102 están [guardadas y miradas](blockbench/SKINS.md). Veinticinco ya salen en el juego. Lo que no sé:
+Los tres lotes están [guardados y mirados](blockbench/SKINS.md): ahí dice quién lleva cada una. Lo que no sé:
 
 | | Pregunta | Lo que haría |
 |---|---|---|
-| **SK1** | El «Maestro» de los Blue, el de los Grin y el del Corazón Carmesí, ¿sustituyen a Rebeka Blue, Lepre BrisaDurmiente y Ardion, o son otra gente? Son personas distintas, y esos tres ya tienen cuerpo | Se quedan esos tres, y las nuevas son otros de la familia |
-| **SK2** | La «Cabeza de familia» y la «Mano derecha» del Corazón Carmesí, ¿quiénes son? Esos puestos ya los tienen Corazón Escarlata y Arteria Carmesí | Quienes mandan en su aldea del Continente, que no son los de la ciudad |
-| **SK3** | La ficha dice «Familia Carmín». ¿Es otro nombre del Corazón Carmesí? | Dejarlo en Corazón Carmesí |
 | **SK5** | La ficha llama «Mercadera de telas» a quien en el juego es «Mercader Temático». Vende talismanes, sedas y estatuas. ¿Le cambio el nombre? | «Mercadera Temática» |
 | **SK7** | Ninguna de las nuevas trae nombre propio. ¿Quién lo lleva? | Al menos quien manda en cada aldea, su Huésped y las cabezas de familia. Se apuntan en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md) |
+| **SK9** | De las 59 de secundarios he puesto 24. A los otros 35 no les va ninguna: el juego dice algo que se ve de ellos (el cubo de Nico, las tres llaves de Kams, la pluma negra de Cruelo) y la skin no lo lleva. [Quiénes son y qué se perdería](blockbench/SKINS.md#quién-se-queda-como-estaba). ¿Los cambio igual? | Dejarlos, y usar las que sobran para que los matones, los ladrones y los de la Imprenta no salgan todos con la misma cara |
 
 ## 10. Lo que pesa cada cosa en una pelea
 
@@ -118,7 +113,10 @@ El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que queda
 - ✅ **Las Calamidades** (2027-01-01): se las ve dormidas en su guarida antes de pelear, y el texto de la campana ya no dice que no haya ninguna. Hecho: [`CALAMIDADES.md`](blockbench/CALAMIDADES.md#cómo-están-en-el-juego-).
 - ✅ **El brillo de los objetos en la mano** (2027-01-01): bajan las piedras y el agua, y las pantallas se quedan al máximo. Hecho.
 - ✅ **Las frases de los caníbales** (2027-01-01): en el juego se leen en español, o en inglés si juegas en inglés. Hecho: [las quince](GUION-ORIGEN.md#lo-que-dicen-los-caníbales-).
-- ✅ **Porporoncho Sharp y Komonrra** (2027-01-01): no estaban cambiados. Cada uno lleva ya su skin.
+- ✅ **Porporoncho Sharp y Komonrra** (2027-01-02): sí estaban cambiados. Komonrra lleva la túnica verde y negra con su cuerpo, y Porporoncho Sharp, la rosa. Hecho. [El cuerpo que falta](blockbench/ENCARGOS.md#porporoncho-sharp-otra-vez).
+- ✅ **IN9** (2027-01-02): Hilo de vida lo enseña Sosta, y Pulso perfecto, Ínfernal. Hecho. Señor del elemento espera a alguien de los linajes.
+- ✅ **Furnadoom** (2027-01-02): sus dos frases se quedan y ganarle da experiencia de Cazador. Hecho. Para qué sirve de aliada, más adelante.
+- ✅ **SK1, SK2, SK3 y el libro de los Yevia** (2027-01-02): los «Maestros» nuevos son más gente de su familia, y siguen Rebeka Blue, Lepre BrisaDurmiente y Ardion. La Cabeza de familia y la Mano derecha del Corazón Carmesí mandan en su aldea del Continente. La «Familia Carmín» es el Corazón Carmesí y se queda con ese nombre. `yevia_libro` es otra persona, que guarda el libro en la aldea; Milo Lucifer se queda como está.
 - ✅ **Vispen, Mateo, Estrada, Luna Fall y Lance** (2027-01-01): las skins que mandó el autor son las definitivas, y [sus otras versiones](blockbench/GENTE.md#la-misma-persona-en-otra-versión) salen de ellas. Hecho.
 - ✅ **SK6 y SK8** (2027-01-01): han llegado los vecinos, los oficios y los ocho Yevia, en [el segundo lote](blockbench/SKINS.md#el-segundo-lote).
 - ✅ **SK4** (2027-01-01): los del Cártel Ámbar son **cazadores furtivos**, una facción enemiga más para subir la dificultad. Hecho: [`DISENO-FURTIVOS.md`](DISENO-FURTIVOS.md). Su historia, en FU1 a FU3, aquí arriba.

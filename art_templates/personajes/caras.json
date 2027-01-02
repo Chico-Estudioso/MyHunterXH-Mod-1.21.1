@@ -71,6 +71,38 @@
    [
     "personaje/yevia_agente",
     "Cartel Yevia, al teléfono"
+   ],
+   [
+    "cazador_renegado",
+    "Cazador Renegado"
+   ],
+   [
+    "delincuente_nen",
+    "Delincuente con Nen"
+   ],
+   [
+    "cazador_elite",
+    "Cazador de Élite"
+   ],
+   [
+    "cazador_novel",
+    "Cazador Novel"
+   ],
+   [
+    "guardia_mafia",
+    "Guardia de Mafia"
+   ],
+   [
+    "examiner",
+    "Examinador"
+   ],
+   [
+    "carretero",
+    "Carretero"
+   ],
+   [
+    "subastador",
+    "Subastador"
    ]
   ]
  ],

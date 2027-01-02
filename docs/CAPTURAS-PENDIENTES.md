@@ -491,6 +491,9 @@ Trabajo `cliente (bestias)`. Se hacen solas: `gente-enemigos-*`, los cinco enemi
 | `campamento-furtivos-destacamento`, `-compania` y `-jaula` (trabajo `cliente (guaridas)`) | Telas negras y amarillas, las pieles a secar y el animal dentro de la jaula, sin atravesar los barrotes | ⬜ |
 | `furtivo-trampero`, `-tirador`, `-medico`, `-duelista` y `-mando` | Se ve qué hace cada uno: el cepo, la línea, el hilo, la guardia y el círculo | ⬜ |
 | `gente-skins-delante`, `-detras`, `-retratos` | Los tres mercaderes y los dos caníbales con [su skin](blockbench/SKINS.md). El del mercado negro lleva una mano clara y otra oscura: si salen iguales, el brazo izquierdo está copiado | ⬜ |
+| `gente-con-la-suya-delante`, `-detras`, `-retratos` | Las ocho [del tercer lote](blockbench/SKINS.md#quienes-compartían-cara), del Cazador Renegado al Subastador. Al Renegado no se le repite el brazo | ⬜ |
+| `gente-secundarios-1`, `-2` y `gui-gente-secundarios` | Los 24 de las tramas y los expedientes con [su skin nueva](blockbench/SKINS.md#los-secundarios-uno-por-uno). Se les reconoce por lo que dice la tabla, también de lejos | ⬜ |
+| Las láminas `expedientes.jpg`, `trama-voz.jpg` y `trama-nombre.jpg`, de `docs/img/` | Enseñan todavía la cara de antes: los Blue y Corvin Geits; Elvira y Nora; Bravinio y los guardias. Rehacerlas con las fotos `expediente-*`, `gui-expedientes*` y `trama-*` de la CI | ⬜ |
 | `gente-ciudadanos-1` a `-4` y `gui-gente-ciudadanos` | Los 39 [vecinos, guardias y gente de mala vida](blockbench/SKINS.md#el-segundo-lote), cada uno con su ropa y sin dos iguales | ⬜ |
 | `gente-coliseo-delante`, `-detras`, `-retratos` | Los quince luchadores. Lo que les da el mote se ve de lejos: la nariz, las rodillas, el puño | ⬜ |
 | `caldera-gente` | Los 23 de la Caldera encendida, en tres filas. Cada oficio con su cara y nadie repetido al lado | ⬜ |

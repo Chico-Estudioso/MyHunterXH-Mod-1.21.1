@@ -2,6 +2,7 @@ package com.myhunterxh.story.underworld;
 
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModWorldNpcs;
+import com.myhunterxh.entity.Citizen;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.story.StoryPlaces;
 import net.minecraft.core.BlockPos;
@@ -23,7 +24,7 @@ final class CaravanEncounter extends UnderworldEncounter {
     private static final int WAVES = 3;
     private static final double SPAWN_DISTANCE = 14.0;
 
-    private Mob driver;
+    private WorldNpcEntity driver;
     private int wave;
     /** Tick en el que llega la siguiente oleada; -1 = no hay ninguna en camino. */
     private int nextWaveAt = -1;
@@ -40,6 +41,7 @@ final class CaravanEncounter extends UnderworldEncounter {
             lose(p, "La caravana no ha podido llegar hasta aquí. Llama desde un sitio más despejado.");
             return;
         }
+        driver.setFace(Citizen.CARRETERO.face());
         driver.setNoAi(true);
         var health = driver.getAttribute(Attributes.MAX_HEALTH);
         if (health != null) health.setBaseValue(NenConfig.COMMON.caravanHealth.get());

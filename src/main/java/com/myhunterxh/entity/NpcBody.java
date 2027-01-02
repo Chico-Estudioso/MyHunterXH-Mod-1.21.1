@@ -27,7 +27,8 @@ public record NpcBody(String id, float size, float step, float tall) {
      */
     public static final Set<String> SIDED = Set.of("textures/entity/comerciante_ambulante.png", "textures/entity/mercader_tematico.png", "textures/entity/mercado_negro.png",
             "textures/entity/candidate.png", "textures/entity/cazador_experimentado.png", "textures/entity/estudiante_medicina.png", "textures/entity/jefe_mafioso.png",
-            "textures/entity/periodista.png", "textures/entity/naipe.png", "textures/entity/komonrra.png",
+            "textures/entity/periodista.png", "textures/entity/naipe.png", "textures/entity/porporoncho_sharp.png", "textures/entity/cazador_renegado.png", "textures/entity/echo/cazador_renegado.png",
+            "textures/entity/carretero.png", "textures/entity/subastador.png",
             // Los cazadores furtivos (squad/Poachers).
             "textures/entity/cartel_novata_correo.png", "textures/entity/cartel_novato_muelle.png", "textures/entity/cartel_novato_ojeador.png", "textures/entity/cartel_novata_guia.png",
             "textures/entity/cartel_novato_pugil.png", "textures/entity/cartel_veterano_rastreador.png", "textures/entity/cartel_veterana_vigia.png", "textures/entity/cartel_veterano_sabueso.png",
@@ -54,7 +55,7 @@ public record NpcBody(String id, float size, float step, float tall) {
         add("pairo", 0.88F, 19.1F, 1.63F);
         // Los instructores que llegaron después. Komonrra solo tiene skin, sin cuerpo: está en SIDED.
         add("kuin_lila", 0.95F, 19.5F, 2.25F);
-        add("porporoncho_sharp", 1.04F, 22.5F, 2.34F);
+        add("komonrra", 1.04F, 22.5F, 2.34F);
         add("quilate", 1.02F, 26.8F, 2.17F);
         add("virsical", 1, 26.8F, 2.14F);
         add("ronoban", 1.02F, 28.2F, 2.2F);

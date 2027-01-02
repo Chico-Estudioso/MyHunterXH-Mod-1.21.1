@@ -85,7 +85,7 @@ Es el mismo plano, pero cada una está en un momento diferente. Así, encontrar 
 - **Nadie muere.** Si caes, te deja en paz, vuelve andando a su sitio y se sienta. Se puede volver a intentar en el momento.
 - **Al vencerla hinca la rodilla** y dice «Enhorabuena. Pronto tendrás noticias mías.» 🟨 Se levanta y se queda ahí, encendida y paseando por la nave. Es de todo el mundo y para siempre: se guarda con lo demás de esa Caldera.
 - **De aliada** no ataca a nadie ni se le puede hacer daño. Si le hablas: «Aquí sigo. Pronto tendrás noticias mías.» 🟨
-- **No da nada más**, de momento. Para qué servirá lo dirá el autor.
+- **Da 300 de XP de Cazador** a cada persona que pelea, como un jefe de su nivel, y nada más (`caldera.watch_xp`). Para qué servirá de aliada lo dirá el autor.
 - **En grupo** avisa y pega a todos, y aguanta un 60 % más por cada persona de más.
 - **Su misión** sale al pisar la apagada, con un botón que te lleva al pie del sendero.
 

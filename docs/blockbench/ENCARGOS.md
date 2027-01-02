@@ -267,3 +267,14 @@ Si te mando a alguien que no está aquí, pregúntame cómo se llama su archivo.
 ```
 
 **Al llegar,** la sesión del código copia la skin a `textures/entity/<archivo>.png`, engancha el cuerpo y marca su fila en la tabla.
+
+## Porporoncho Sharp, otra vez
+
+Su skin y la de Komonrra llegaron con el nombre cambiado. El cuerpo de la túnica verde y negra ya es de **Komonrra** (`komonrra_body`), sin tocar nada. **Porporoncho Sharp se ha quedado sin el suyo.** Para la sesión de Blockbench, tal cual:
+
+```
+Falta un personaje sencillo: Porporoncho Sharp. Su skin es art_templates/personajes/skins/personajes/porporoncho_sharp.png, de 64×64: pelo negro con mechas rosas y ropa rosa.
+Pinta encima de todo, también de su ropa: que lleve salpicaduras de tinta y un pincel a mano.
+Hazlo como a Machi, Kalluto, Melody y Nobunaga, que también salieron de una skin del autor: la suya, retocada lo justo, a 16 píxeles por bloque. Lee antes «La gente sencilla» de RECETA.md y GENTE.md, en docs/blockbench/.
+Deja porporoncho_sharp_body: modelo, animaciones, textura y .bbmodel, su línea en GENTE.md y su sitio en la lámina. No toques komonrra_body, que es el de la túnica verde y negra, ni el código Java.
+```
