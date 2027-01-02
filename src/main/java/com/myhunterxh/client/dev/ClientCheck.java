@@ -529,6 +529,11 @@ public final class ClientCheck {
         NenConfig.COMMON.squadOn.set(false); // que ninguno salga en la foto de otra cosa
         NenConfig.COMMON.taleOn.set(false); // ni la visión, encima de otra pantalla
         int before = STEPS.size();
+        if (PART.startsWith("album-")) {
+            album(mc);
+            then(10, () -> finish(mc));
+            return;
+        }
         if (does("pantallas")) screens(mc);
         if (PART.equals("razas")) {
             for (Race r : Race.values()) screen(mc, "personaje-raza-" + r.id, () -> new CharacterCreationScreen().step(1, r, 0));
@@ -2444,6 +2449,91 @@ public final class ClientCheck {
     }
 
     /** El Continente Oscuro tal como lo dibuja el juego, desde lejos: hace falta más distancia de visión que en el resto. */
+    // Solo en esta rama fotográfica. La cámara no modifica el terreno.
+    private static void album(Minecraft mc) {
+        then(5, () -> {
+            mc.options.cloudStatus().set(net.minecraft.client.CloudStatus.OFF);
+            see(mc, 16);
+        });
+        if (PART.equals("album-puertas")) {
+            arrive(mc, "puertas");
+            frames(mc, "umbral", 0, 27, -153, 0, 51, -5, 65, 23100, 4300, 12350, 18000);
+            frames(mc, "guardianes", -52, 34, -144, 4, 38, -20, 72, 0, 4000, 12800, 17500);
+            frames(mc, "canal", 22, 5, -168, 0, 48, -9, 60, 23500, 6000, 12250, 14500);
+            frames(mc, "vigilia", 94, 64, -132, 0, 46, -28, 72, 600, 11800, 13200);
+            frames(mc, "proa", -93, 18, -124, -13, 49, -30, 78, 23200, 1500, 12500);
+        } else if (PART.equals("album-selva")) {
+            arrive(mc, "maravilla_selva_muda");
+            frames(mc, "madre", -60, 40, 136, 0, 75, 0, 74, 23300, 4000, 12500, 18000);
+            frames(mc, "dosel", 0, 75, 170, -62, 78, 0, 66, 0, 6000, 12800, 17500);
+            frames(mc, "raices", -54, 18, 83, 24, 46, 0, 79, 2000, 12000, 16000);
+            frames(mc, "alba", -141, 47, 90, 0, 79, 50, 68, 22950, 23850, 950, 12700);
+            frames(mc, "lianas", 134, 60, 88, 0, 75, -16, 69, 11800, 12550, 18500);
+        } else {
+            arrive(mc, "faro_grieta");
+            frames(mc, "faro", -17, 50, 36, 0, 6, -10, 71, 0, 4500, 16500);
+            frames(mc, "barranco", -20, 26, 44, 8, 12, -9, 62, 12200, 18000);
+            arrive(mc, "guarida_dunas_hueso");
+            frames(mc, "dunas", -52, 26, 44, 0, 24, -10, 74, 23400, 5000, 12800);
+            frames(mc, "arcos", 64, 12, 72, 0, 22, 0, 68, 12150, 17800);
+            arrive(mc, "maravilla_tierra_roja");
+            frames(mc, "tierra", -74, 40, 110, 0, 40, 0, 69, 23500, 11800, 15500);
+        }
+    }
+
+    private static void arrive(Minecraft mc, String id) {
+        ContinentSite site = ContinentSite.byId(id);
+        then(5, () -> server(p -> {
+            p.setGameMode(GameType.CREATIVE);
+            if (!ExpeditionAccess.visit(p, site)) error("No se puede ir a " + id);
+            p.getAbilities().flying = true;
+            p.onUpdateAbilities();
+            p.setInvisible(true);
+        }));
+        when(() -> hasGround(mc, site), SITE_WAIT, () -> {
+            if (!hasGround(mc, site)) error("Falta terreno en " + id);
+            mc.setScreen(null);
+            standIn(mc);
+            MyHunterXH.LOGGER.info("SITIO {} {} {} {} jugador {}", id, site.x, site.floor, site.z, mc.player.position());
+        });
+    }
+
+    private static void frames(Minecraft mc, String name, int x, int y, int z, int tx, int ty, int tz, int fov, int... hours) {
+        then(2, () -> {
+            mc.options.fov().set(fov);
+            // Las coordenadas de las puertas y del árbol se dan respecto al centro de la construcción.
+            Vec3 at = mc.player.position();
+            if (PART.equals("album-puertas") || PART.equals("album-selva")) {
+                ContinentSite site = ContinentSite.byId(PART.equals("album-puertas") ? "puertas" : "maravilla_selva_muda");
+                at = new Vec3(site.x + 0.5, site.floor, site.z + 0.5);
+            }
+            view(mc, at.add(x, y, z), at.add(tx, ty, tz));
+            MyHunterXH.LOGGER.info("CAMARA {} {} hacia {} FOV {}", name, at.add(x,y,z), at.add(tx,ty,tz), fov);
+        });
+        when(drawn(mc), DRAW_WAIT, () -> {});
+        for (int time : hours) {
+            then(1, () -> {
+                server(p -> p.server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withSuppressedOutput(), "time set " + time));
+                mc.level.setDayTime(-Math.max(1, time));
+                mc.getToasts().clear();
+            });
+            when(() -> Math.abs(mc.level.getDayTime() - time) <= 1, 120, () -> {
+                String key = name + "-" + time;
+                File folder = new File(mc.gameDirectory, "album");
+                folder.mkdirs();
+                try (var img = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+                    if (img.getWidth() != 3840 || img.getHeight() != 2160 || mc.screen != null || !mc.options.hideGui)
+                        throw new IllegalStateException("Formato " + img.getWidth() + "x" + img.getHeight() + ", pantalla " + mc.screen);
+                    img.writeToFile(new File(folder, key + ".png"));
+                    MyHunterXH.LOGGER.info("FOTO4K {} hora {} secciones {}", key, mc.level.getDayTime(), mc.levelRenderer.countRenderedSections());
+                } catch (Exception ex) {
+                    error(key + " " + ex);
+                }
+            }, 32);
+        }
+        then(1, () -> inside(mc));
+    }
+
     private static void continent(Minecraft mc) {
         then(5, () -> server(p -> {
             if (BossArena.isInFight(p.getUUID())) BossArena.forfeit(p);

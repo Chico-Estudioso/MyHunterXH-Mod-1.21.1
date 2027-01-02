@@ -48,7 +48,7 @@ neoForge {
         clientCheck {
             client()
             gameDirectory = project.file('run-client')
-            programArguments.addAll '--width', '960', '--height', '540', '--username', 'Prueba'
+            programArguments.addAll '--width', '3840', '--height', '2160', '--username', 'Prueba'
             systemProperty 'myhunterxh.clientCheck', project.findProperty('fotos') ?: 'todo'
             systemProperty 'myhunterxh.wire', 'true' // cada mensaje se escribe y se vuelve a leer, como en red
         }
