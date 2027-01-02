@@ -25,8 +25,8 @@ public record SelectMauPacket(String mauId) implements CustomPacketPayload {
         context.enqueueWork(() -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
             INenCapability cap = NenCapabilityProvider.get(player);
-            MauUnlocks.choose(cap, MauRegistry.byId(payload.mauId));
-            NenCapabilityProvider.sync(player); // también si no vale: así su pantalla vuelve a decir la verdad
+            // Su pantalla ya la ha cambiado: contestar que sí haría que, al girar deprisa, volviera atrás un momento. Si no vale, se le dice cuál lleva.
+            if (!MauUnlocks.choose(cap, MauRegistry.byId(payload.mauId))) NenCapabilityProvider.sync(player);
         });
     }
 

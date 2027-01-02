@@ -16,6 +16,7 @@ import com.myhunterxh.nen.mau.MauMarks;
 import com.myhunterxh.nen.mau.MauRegistry;
 import com.myhunterxh.nen.mau.MauTechnique;
 import com.myhunterxh.nen.mau.MauUnlocks;
+import com.myhunterxh.nen.mau.kit.LooseEye;
 import com.myhunterxh.nen.system.NenCombat;
 import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.race.form.Forms;
@@ -58,6 +59,10 @@ public record ActivateMauPacket(String mau, boolean gesture) implements CustomPa
     /** Lanza esa Mau, si la tiene y puede. */
     public static MauTechnique.Result fire(ServerPlayer player, @Nullable MauTechnique mau, boolean gesture) {
         INenCapability cap = NenCapabilityProvider.get(player);
+        if (LooseEye.isOut(player)) { // con el ojo fuera, cualquiera de las dos lo trae de vuelta
+            LooseEye.back(player);
+            return MauTechnique.Result.HALF;
+        }
         if (!cap.isNenUnlocked() || gesture && QuickUse.MAU.isOff(cap) || isBusy(player)) return MauTechnique.Result.NO;
         if (cap.getNenType() == NenType.UNKNOWN) return says(player, Component.translatable("mau.myhunterxh.no_type"));
         if (mau == null || !MauUnlocks.has(cap, mau) || cap.getHatsuCooldown(MAU_COOLDOWN_KEY) > 0) return MauTechnique.Result.NO;
@@ -66,11 +71,13 @@ public record ActivateMauPacket(String mau, boolean gesture) implements CustomPa
 
         // Lanzar con el aura apagada o en Zetsu la enciende, como un Hatsu.
         Stances.wake(player, cap);
+        // Hay que avisar antes de que salga: quien aprende de lo que ve se puede quitar.
+        if (mau.isAimed()) Minds.launching(player, mau.id(), false);
         MauTechnique.Result[] out = {MauTechnique.Result.NO};
         // Así su daño es el de un Hatsu: no gasta el Ko, pesa entero y quien aprende se puede quitar.
         HatsuTechnique.asHatsu(mau.id(), () -> out[0] = mau.cast().cast(player, cap));
         if (out[0] == MauTechnique.Result.NO) {
-            Minds.fizzled(player, mau.id());
+            if (mau.isAimed()) Minds.fizzled(player, mau.id());
             NenCapabilityProvider.sync(player);
             return out[0];
         }

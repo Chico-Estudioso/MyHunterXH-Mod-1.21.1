@@ -27,23 +27,23 @@ public final class MauRegistry {
         add("brace", NenType.ENHANCER, MauRole.GAP, CastFocus.GUARD, EnhancerMaus::brace);
         add("great_leap", NenType.ENHANCER, MauRole.EXPLORE, CastFocus.LEAP, EnhancerMaus::greatLeap);
 
-        add("own_element", NenType.TRANSMUTER, MauRole.OFFENSE, CastFocus.PALM, TransmuterMaus::ownElement);
+        aim("own_element", NenType.TRANSMUTER, MauRole.OFFENSE, CastFocus.PALM, TransmuterMaus::ownElement);
         add("element_mantle", NenType.TRANSMUTER, MauRole.GAP, CastFocus.GUARD, TransmuterMaus::mantle);
-        add("element_ground", NenType.TRANSMUTER, MauRole.GAP, CastFocus.GROUND, TransmuterMaus::ground);
+        aim("element_ground", NenType.TRANSMUTER, MauRole.GAP, CastFocus.GROUND, TransmuterMaus::ground);
         add("element_stride", NenType.TRANSMUTER, MauRole.EXPLORE, CastFocus.BODY, TransmuterMaus::stride);
 
-        add("aura_ray", NenType.EMITTER, MauRole.OFFENSE, CastFocus.PALMS, EmitterMaus::ray);
-        add("aura_grenade", NenType.EMITTER, MauRole.GAP, CastFocus.THROW, EmitterMaus::grenade);
-        add("cut_shot", NenType.EMITTER, MauRole.GAP, CastFocus.FINGER, EmitterMaus::cutShot);
+        aim("aura_ray", NenType.EMITTER, MauRole.OFFENSE, CastFocus.PALMS, EmitterMaus::ray);
+        aim("aura_grenade", NenType.EMITTER, MauRole.GAP, CastFocus.THROW, EmitterMaus::grenade);
+        aim("cut_shot", NenType.EMITTER, MauRole.GAP, CastFocus.FINGER, EmitterMaus::cutShot);
         add("beacon", NenType.EMITTER, MauRole.EXPLORE, CastFocus.THROW, EmitterMaus::beacon);
 
         add("nen_pistol", NenType.CONJURER, MauRole.OFFENSE, CastFocus.DRAW, ConjurerMaus::pistol);
-        add("bell", NenType.CONJURER, MauRole.GAP, CastFocus.SKY, ConjurerMaus::bell);
+        aim("bell", NenType.CONJURER, MauRole.GAP, CastFocus.SKY, ConjurerMaus::bell);
         add("snare", NenType.CONJURER, MauRole.GAP, CastFocus.GROUND, ConjurerMaus::snare);
         add("footholds", NenType.CONJURER, MauRole.EXPLORE, CastFocus.RAISE, ConjurerMaus::footholds);
 
-        add("marionette", NenType.MANIPULATOR, MauRole.OFFENSE, CastFocus.STRINGS, ManipulatorMaus::marionette);
-        add("stray_needle", NenType.MANIPULATOR, MauRole.GAP, CastFocus.FINGER, ManipulatorMaus::needle);
+        aim("marionette", NenType.MANIPULATOR, MauRole.OFFENSE, CastFocus.STRINGS, ManipulatorMaus::marionette);
+        aim("stray_needle", NenType.MANIPULATOR, MauRole.GAP, CastFocus.FINGER, ManipulatorMaus::needle);
         add("catch_strings", NenType.MANIPULATOR, MauRole.GAP, CastFocus.STRINGS, ManipulatorMaus::threads);
         add("long_hand", NenType.MANIPULATOR, MauRole.EXPLORE, CastFocus.PALM, ManipulatorMaus::longHand);
 
@@ -55,7 +55,9 @@ public final class MauRegistry {
 
     private MauRegistry() {}
 
-    private static void add(String id, NenType type, MauRole role, CastFocus gesture, MauTechnique.Cast cast) { ALL.put(id, new MauTechnique(id, type, role, gesture, cast)); }
+    private static void add(String id, NenType type, MauRole role, CastFocus gesture, MauTechnique.Cast cast) { ALL.put(id, new MauTechnique(id, type, role, gesture, false, cast)); }
+    /** La que se le lanza a alguien. */
+    private static void aim(String id, NenType type, MauRole role, CastFocus gesture, MauTechnique.Cast cast) { ALL.put(id, new MauTechnique(id, type, role, gesture, true, cast)); }
 
     public static @Nullable MauTechnique byId(@Nullable String id) { return id == null ? null : ALL.get(id); }
     public static boolean exists(@Nullable String id) { return byId(id) != null; }

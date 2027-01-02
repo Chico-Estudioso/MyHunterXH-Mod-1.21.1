@@ -259,7 +259,7 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue mauPistolHit, mauPistolRange, mauBellRange, mauSnareRange;
     public final ModConfigSpec.IntValue mauPuppetTicks, mauNeedleTicks, mauThreadTicks;
     public final ModConfigSpec.DoubleValue mauPuppetRange, mauPuppetHit, mauPuppetThrow, mauNeedleRange, mauNeedleReach, mauThreadReach, mauHandRange;
-    public final ModConfigSpec.IntValue mauDominionTicks, mauEyeTicks, mauMarkTicks;
+    public final ModConfigSpec.IntValue mauDominionTicks, mauDominionMost, mauEyeTicks, mauMarkTicks;
     public final ModConfigSpec.DoubleValue mauDominionReach, mauDominionHeal, mauEyeRange, mauEyeReach, mauMarkRange;
 
     // --- Impacto destructivo de Hatsus (efectos ambientales, NO tocan el dano) ---
@@ -1793,6 +1793,7 @@ public final class NenConfig {
         mauDominionReach = b.comment("Dominio: radio").defineInRange("dominion_reach", 6.0, 0.0, 32.0);
         mauDominionTicks = b.comment("Dominio: ticks que dura").defineInRange("dominion_ticks", 120, 0, 72000);
         mauDominionHeal = b.comment("Dominio: vida que te da cada uno, cada segundo").defineInRange("dominion_heal", 0.5, 0.0, 100.0);
+        mauDominionMost = b.comment("Dominio: por cuantos te cura, como mucho").defineInRange("dominion_most", 5, 0, 64);
         mauEyeRange = b.comment("Ojo suelto: hasta donde llega").defineInRange("eye_range", 24.0, 1.0, 64.0);
         mauEyeTicks = b.comment("Ojo suelto: ticks que miras desde el").defineInRange("eye_ticks", 120, 0, 72000);
         mauEyeReach = b.comment("Ojo suelto: a que distancia del ojo se ve a la gente a traves de la pared").defineInRange("eye_reach", 16.0, 1.0, 64.0);

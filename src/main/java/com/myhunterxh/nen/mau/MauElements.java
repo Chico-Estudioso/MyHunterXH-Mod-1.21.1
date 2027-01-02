@@ -8,6 +8,7 @@ import com.myhunterxh.hatsu.element.Element;
 import com.myhunterxh.hatsu.element.Elements;
 import com.myhunterxh.nen.ElementAffinity;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.mau.kit.SpecialistMaus;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -22,10 +23,12 @@ public final class MauElements {
 
     private MauElements() {}
 
-    /** El suyo. A quien no tiene (un Especialista con la mano de otro), uno cualquiera cada vez. */
+    /** El suyo. Un Especialista no tiene: con la mano de otro, el de ese otro, o uno cualquiera. */
     public static ElementAffinity of(ServerPlayer p, INenCapability cap) {
         ElementAffinity own = cap.getElementAffinity();
-        return own == null || own == ElementAffinity.NONE ? ElementAffinity.rollReal(p.getRandom()) : own;
+        if (own != null && own != ElementAffinity.NONE) return own;
+        ElementAffinity his = SpecialistMaus.lastElement(p);
+        return his == ElementAffinity.NONE ? ElementAffinity.rollReal(p.getRandom()) : his;
     }
 
     /**

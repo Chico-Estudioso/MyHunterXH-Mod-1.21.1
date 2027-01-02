@@ -12,8 +12,9 @@ import net.minecraft.server.level.ServerPlayer;
  * recarga es {@link com.myhunterxh.network.ActivateMauPacket}.
  *
  * @param gesture con qué movimiento sale
+ * @param isAimed va a por alguien: quien aprende de lo que ve se la acaba sabiendo y se quita ({@link com.myhunterxh.foe.Minds})
  */
-public record MauTechnique(String id, NenType type, MauRole role, CastFocus gesture, Cast cast) {
+public record MauTechnique(String id, NenType type, MauRole role, CastFocus gesture, boolean isAimed, Cast cast) {
 
     /** Qué ha pasado al lanzarla. */
     public enum Result {
