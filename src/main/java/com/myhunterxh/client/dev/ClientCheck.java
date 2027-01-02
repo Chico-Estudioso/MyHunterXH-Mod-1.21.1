@@ -438,6 +438,25 @@ public final class ClientCheck {
         MyHunterXH.LOGGER.error("CLIENTE ERROR: {}", text);
     }
 
+    private static boolean coverShot, menuShot;
+    private static int titleFrames;
+
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
+    public static void cover(net.neoforged.neoforge.client.event.RenderFrameEvent.Post event) {
+        if (!(PART.equals("portada") || PART.equals("pantallas") || ALL) || menuShot) return;
+        var mc = Minecraft.getInstance();
+        if (mc.level != null) return;
+        if (!coverShot && mc.getOverlay() instanceof net.minecraft.client.gui.screens.LoadingOverlay overlay
+                && ((com.myhunterxh.client.mixin.LoadAccess) overlay).myhunterxh$reload().isDone()) {
+            photo(mc, "portada-carga");
+            coverShot = true;
+        }
+        if (mc.getOverlay() == null && mc.screen instanceof com.myhunterxh.client.screen.title.RebornTitle && ++titleFrames >= 4) {
+            photo(mc, "portada-menu");
+            menuShot = true;
+        }
+    }
+
     @SubscribeEvent
     public static void onTick(final ClientTickEvent.Post event) {
         if (!ON || leaving) return;
@@ -452,6 +471,26 @@ public final class ClientCheck {
         if (mc.level == null || mc.player == null) {
             if (ConnectedCheck.isOn()) ConnectedCheck.outside(mc);
             else if (!creating && mc.getOverlay() == null && mc.screen != null && total > 40) {
+                if (PART.equals("portada") || PART.equals("pantallas") || ALL) {
+                    if (!menuShot && total < 160) return;
+                    if (!coverShot) error("Falta la foto de carga");
+                    if (!menuShot) error("Falta la foto del menú");
+                    if (PART.equals("portada")) {
+                        if (menuShot && titleFrames > 0) {
+                            var screen = mc.screen;
+                            float scale = Math.min(screen.width / 480f, screen.height / 270f);
+                            for (int x : new int[]{40, 40, 107, 107}) {
+                                if (!screen.mouseClicked(x * scale, 238 * scale, 0)) error("Control de música sin respuesta");
+                                screen.mouseReleased(x * scale, 238 * scale, 0);
+                            }
+                            if (!screen.mouseClicked(56 * scale, 190 * scale, 0)
+                                    || !(mc.screen instanceof net.minecraft.client.gui.screens.options.OptionsScreen))
+                                error("No abre Opciones");
+                        }
+                        finish(mc);
+                        return;
+                    }
+                }
                 creating = true;
                 createWorld(mc);
             }

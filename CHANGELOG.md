@@ -11,6 +11,11 @@ implementación definido en el mega-prompt del Sistema de Nen.
 | **0.7.0** | 1.21.1 | El mod pasa a la 1.21.1. Desde el apartado 0.88.0 |
 | **0.7.1** | 1.21.1 | El In y el Gyo. Desde el apartado 0.90.0 |
 
+## [Portada] — 2027-01-02 — La Selva Muda y las Puertas
+
+- El menú lleva el emblema NR, la Selva Muda al atardecer y controles de música. El volumen empieza al 35 % y se guarda al cambiarlo.
+- Las Puertas del Continente Oscuro acompañan la carga de recursos de Minecraft con su porcentaje real.
+
 ## [Blockbench] — 2027-01-01 — Los Hatsus de la aldea
 
 - **La Bandada**, con cuervos de verdad: te tapan, se les encienden los ojos y revientan hacia fuera. A quien cogen, uno le tapa los ojos. Dan vueltas lo que dura y se van de uno en uno.

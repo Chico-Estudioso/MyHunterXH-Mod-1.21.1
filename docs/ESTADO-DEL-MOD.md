@@ -8,6 +8,8 @@ Leyenda: ✅ implementado · 🟡 parcial / en curso · 🎨 diseñado (sin cabl
 
 La ficha de Mods usa **Hunter x Hunter – Nen Reborn** y el [icono NR](../src/main/resources/pack.png). Los menús muestran **Nen Reborn**. El identificador técnico sigue siendo `myhunterxh`.
 
+**Portada (G5, #377).** En `client/screen/title/`, `RebornTitle` coloca las acciones sobre S06. `Cover` dibuja P12 durante la carga de recursos sin mundo abierto, después de la ventana del lanzador. `MenuMusic` reproduce la pista local `nenreborn_menu:title` si está disponible y, en su ausencia, la música de menú de Minecraft. El control arranca al 35 % y se guarda en `config/nenreborn-menu-volume.txt`. También se aplican los niveles de música y volumen general del juego. La pista se detiene al salir del título. Las fotos de `ClientCheck` se llaman `portada-carga` y `portada-menu`.
+
 ## Estructura (paquetes, aprox.)
 
 `nen`(47) · `network`(46) · `hatsu`(36) · `items`(26/114 ítems) · `events`(20) · `worldgen`(18) ·
