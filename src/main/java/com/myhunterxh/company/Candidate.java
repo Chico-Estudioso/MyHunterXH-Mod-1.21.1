@@ -27,7 +27,7 @@ public final class Candidate {
         Collections.shuffle(topics, new Random(random.nextLong()));
         int wants = easy ? 0 : Math.min(topics.size(), clan.level() >= 3 && random.nextBoolean() ? 2 : 1);
         List<Topic> asks = wants == 0 ? List.of(Topic.CASA) : topics.subList(0, wants).stream().sorted().toList();
-        return new Candidate(Member.fresh(Names.free(clan, random), clan.level() + 3 * wants, random), asks);
+        return new Candidate(Member.fresh(clan, Names.free(clan, random), clan.level() + 3 * wants, random), asks);
     }
 
     /** Lo que pide y el clan aún no tiene. La cama va aparte: sin ella no hay nada que hablar. */

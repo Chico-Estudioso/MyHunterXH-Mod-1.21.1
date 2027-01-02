@@ -174,7 +174,7 @@ public final class Clans extends SavedData {
 
     static void settlers(Clan clan, RandomSource random) {
         for (Job job : new Job[] {Job.CONSTRUCTOR, Job.NINGUNO}) {
-            Member m = Member.fresh(Names.free(clan, random), 3, random);
+            Member m = Member.fresh(clan, Names.free(clan, random), 3, random);
             m.job = job;
             clan.members.add(m);
         }

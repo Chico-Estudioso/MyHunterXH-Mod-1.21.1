@@ -18,11 +18,12 @@ public final class CannonFx extends HatsuFx {
     static final double FIRE = 0.10, ARRIVE = 0.16, WANE = 0.62, CUT = 0.86, HOT = 6, HALF = 0.6;
     private static final int CORE = 0xFF9A2E, METAL = 0xC9CDD6, EMBER = 0xFF5A1E, STEAM = 0xDDE2E8;
 
-    /** Lo que tarda en enfriarse: el aviso no lo dice. */
+    /** Lo que tarda en enfriarse: lo dice el aviso. */
     private static double hot(Cast c) { return c.lasts > 0 ? c.lasts : HOT; }
 
     @Override public double ends(Cast c) { return hot(c) + 0.4; }
     @Override public boolean follows() { return true; }
+    @Override public boolean owns() { return true; } // el calor es suyo: que caiga a quien le ha dado no lo enfría
     @Override public boolean busy(Cast c) { return c.t < CUT + 0.1; }
     @Override public double hands() { return 0.9; }
     @Override public double shock(Cast c) { return c.t < FIRE || c.t > CUT ? 0 : (0.25 + 0.45 * c.charge) * (c.t < ARRIVE + 0.1 ? 1 : 0.5); }

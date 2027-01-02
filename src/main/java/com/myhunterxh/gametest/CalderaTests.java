@@ -12,6 +12,7 @@ import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.company.Clans;
 import com.myhunterxh.company.Huntmaster;
+import com.myhunterxh.entity.Citizen;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hunt.Grade;
@@ -51,7 +52,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /** La Caldera: que su montaña se pueda subir, que a su gente no le pase nada y que la Prensa haga lo que dice. */
 @GameTestHolder(MyHunterXH.MOD_ID)
@@ -144,7 +147,7 @@ public final class CalderaTests {
         ServerPlayer p = player(helper);
         List<String> wrong = new ArrayList<>();
         for (Folk folk : Folk.values()) {
-            WorldNpcEntity who = Towns.place(helper.getLevel(), folk, helper.absolutePos(new BlockPos(3, 2, 3)), 0);
+            WorldNpcEntity who = Towns.place(helper.getLevel(), folk, helper.absolutePos(new BlockPos(3, 2, 3)), 0, 0);
             if (who == null) {
                 wrong.add(folk.id() + " no existe");
                 continue;
@@ -160,6 +163,26 @@ public final class CalderaTests {
         }
         if (!wrong.isEmpty()) helper.fail(String.join(" | ", wrong));
         bye(helper, p);
+    }
+
+    /** En ninguna de las tres hay dos con la misma cara, y las quince de allí se ven ya en la encendida. */
+    @GameTest(template = FLOOR)
+    public static void everybodyHasAFace(GameTestHelper helper) {
+        List<String> wrong = new ArrayList<>();
+        for (Calderas.Kind kind : Calderas.Kind.values()) {
+            List<SiteDrawing.Person> plan = SiteDrawing.of(kind.site(), 0, 0).people.stream().filter(p -> p.name().isEmpty() && Folk.byId(p.who()) != null).toList(); // sin los instructores que viven allí
+            Map<ResourceLocation, String> seen = new HashMap<>();
+            for (int i = 0; i < plan.size(); i++) {
+                Folk folk = Folk.byId(plan.get(i).who());
+                WorldNpcEntity who = Towns.place(helper.getLevel(), folk, helper.absolutePos(new BlockPos(3, 2, 3)), 0, Folk.face(plan, i));
+                if (seen.put(who.getTextureLocation(), folk.id()) instanceof String other) wrong.add(kind.id + ": " + folk.id() + " lleva la cara de " + other);
+                if (who.getCustomName() == null || !who.getCustomName().equals(folk.label(who.face()))) wrong.add(kind.id + ": " + folk.id() + " no tiene su nombre");
+                who.discard();
+            }
+            if (kind == Calderas.Kind.LIT) for (Citizen one : Citizen.values()) if (one.isSteam() && !seen.containsKey(one.texture())) wrong.add("En la encendida no sale " + one.id());
+        }
+        if (!wrong.isEmpty()) helper.fail(String.join(" | ", wrong.subList(0, Math.min(8, wrong.size()))));
+        helper.succeed();
     }
 
     /** Todo lo que pueden decir está escrito en los dos idiomas, y a quien es un autómata se le dice algo más. */

@@ -9,6 +9,7 @@ import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.system.NenRegeneration;
 import com.myhunterxh.nen.technique.EnHandler;
 import com.myhunterxh.nen.technique.GyoHandler;
+import com.myhunterxh.nen.technique.Hiding;
 import com.myhunterxh.nen.technique.KoHandler;
 import com.myhunterxh.nen.technique.RenHandler;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -49,6 +50,9 @@ public final class PlayerNenEvents {
 
         // Duracion/cooldown de Gyo.
         changed |= GyoHandler.tick(cap);
+
+        // Zetsu: quien lo iba siguiendo lo pierde.
+        Hiding.tick(serverPlayer);
 
         // Ojo de Aura: latido y cierre de los nodos (antes de que bajen las recargas).
         changed |= com.myhunterxh.nen.system.AuraEye.tick(serverPlayer, cap);

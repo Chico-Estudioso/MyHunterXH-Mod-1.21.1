@@ -41,6 +41,24 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.171.0] — 2027-01-01 — Cosas pequeñas que faltaban (#NUEVO)
+
+- **El Zetsu te esconde de verdad.** Antes, casi ningún enemigo del mod te perdía. Ahora los que andan sueltos dejan de verte si estás a más de cuatro bloques o detrás de algo, y no se fijan en ti al pasar. Si les pegas, te encuentran. Los grupos, los furtivos, los jefes y la gente de la historia siguen como estaban.
+- **Los seis Guardianes de Pórpora, explicados.** La primera vez que uno va a por ti, un consejo dice qué son. En su ficha pone cómo pelea cada uno y dónde está, y el Libro los cuenta en el capítulo de la isla.
+- **El Bestiario, también en inglés.** Las setenta y cinco fichas solo estaban en español. El Candidato al Examen y Shizuku Murasaki se llaman ya igual en la ficha que en el mundo.
+- **Quien habla ya no tapa lo que tienes que leer:** ni lo que dice el Gyo, ni la orden de una Calamidad, ni la ayuda de tu forma.
+- **El Cazador de Élite, el Delincuente con Nen y el Matón Callejero** ya no tienen trozos del cuerpo sin pintar. [Antes y después](docs/blockbench/SKINS.md#si-no-está-hecha-para-este-cuerpo).
+- **La Burbuja tiembla donde le da cada flecha,** y el vapor del Cañón del núcleo dura lo que dura el calor.
+
+## [0.168.0] — 2027-01-01 — Los carteles de «Se busca», con cara (#NUEVO)
+
+- **Los quince carteles del autor** son ya los del juego. La pantalla los cuelga en fila: se toca uno y debajo sale quién es, qué ha hecho y lo que pagan. [Cómo se ven](docs/archivados/DISENO-PROFESIONES.md#1-el-cartel).
+- **Tres caras por cada peligro,** y nunca dos iguales el mismo día.
+- **Junto al fuego, los cuatro tienen la cara del cartel,** cada uno con su pelo, su piel y sus ojos. El retrato va en sepia y no dice cuál es: para eso están las tres pistas.
+- **La cifra que pone es la que se cobra.** Lo que pagan no cambia. En inglés, el cartel también está en inglés.
+- **El cartel en blanco** lleva el mismo papel, sin nadie.
+- **Colgados de verdad:** cinco en el Puesto de Cazadores y diez en la Sede de la Asociación, con las recompensas que les puso el autor. En mundos ya empezados, solo en los edificios que aún no se hayan visto. En creativo están en la pestaña del mod, para colgarlos donde se quiera.
+
 ## [0.167.0] — 2027-01-01 — Doce instructores nuevos, y los líos entre ellos (#NUEVO)
 
 - **Doce instructores más:** Machi, Kalluto, Melody, Nobunaga, Komonrra, Kuin Lila, Porporoncho Sharp, Quilate, Virsical, Ronoban, Sosta e Ínfernal. Cada uno está en su sitio y pide lo suyo. [Quién es quién](docs/GUION-INSTRUCTORES.md#cómo-han-quedado-los-doce).
@@ -52,10 +70,31 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Cada recado es una misión:** dice a quién, qué llevas y dónde está.
 - Para probar: `/hxh instructor <quién>`, `/hxh instructor mensaje` y `/hxh instructor asunto <cuál>`.
 
+## [0.166.0] — 2027-01-01 — Cada uno con su cara (#371)
+
+- **Los vecinos.** Los aldeanos dejan de ser todos el mismo: hay 28, cada uno con su oficio, su ropa y su nombre de oficio. Quien ya estaba en tu partida también tiene el suyo, y no cambia.
+- **El Coliseo tiene sus quince luchadores:** Pecho Palomo, Nariz Faro, Puño Sandía y los demás. Sustituyen a los nombres provisionales, y pelean igual que ellos.
+- **La Caldera** tiene quince caras nuevas. Cada oficio lleva siempre la suya, y se le llama por ella: calderero, minera, relojera.
+- **Tu clan y el público del Coliseo** salen de las mismas caras: la cabeza de un vecino y la ropa de su oficio.
+- **Ya no comparten cara** el Estudiante de Medicina, el Periodista, el Candidato al Examen, el Jefe Mafioso, el Cazador Experimentado, Naipe y quien llama del Cartel Yevia.
+- **Los matones callejeros** pueden ser también un salteador, un carterista, un contrabandista o una ladrona de tejados. Los guardias de las tramas ya no son todos el mismo.
+- **Arreglado:** en las fichas y en las llamadas, la gente de las tramas se quedaba quieta. Vuelve a hacer su gesto.
+
+Quién es cada cual, y qué falta todavía: [`SKINS.md`](docs/blockbench/SKINS.md#el-segundo-lote).
+
 ## [0.165.0] — 2027-01-01 — La misma persona, de joven y ahora (#371)
 
 - **Las otras seis caras de las tramas** salen ya de las nuevas: Vispen, Mateo y Estrada de jóvenes, Luna Fall con la cara al aire y Lance de ahora, sin gafas y con ellas. Mismos rasgos, mismos colores y misma ropa, y solo cambia lo que cuenta cada una. [Cada persona junto a sus otras versiones](docs/blockbench/GENTE.md#la-misma-persona-en-otra-versión).
 - **Con cuerpo propio,** como los demás, y con su skin normal para quien juega con los modelos 3D apagados.
+
+## [0.164.0] — 2027-01-01 — Lo que ha decidido el autor (#371)
+
+- **Las Calamidades se ven dormidas** en su guarida, antes de pelear. Al tocar el altar despiertan donde estaban, y al acabar se vuelven a dormir.
+- **Lo que sabe de pelear cada enemigo** sale al compararte con él en la Tarjeta y al mirarlo con Gyo, con cómo se le gana.
+- **La Vena se para** mientras avisa su carrera. Es el momento de pegarle.
+- **Los objetos en la mano** brillan lo que toca: las pantallas al máximo, las piedras y el agua bastante menos.
+- **Las frases de los caníbales** se leen en tu idioma, sin el japonés.
+- **Hellbell y Tizne** empiezan con una frase que cuadra con lo que se ve.
 
 ## [0.163.0] — 2027-01-01 — Hatsus, puños y armas, por ese orden (#371)
 
@@ -1889,7 +1928,7 @@ Los **"default mejorado"** de cada tipo (rareza 🔵 rara), reutilizando los efe
 
 ## [0.49.8] — 2026-07-09 — Mau (1ª tanda · A): infraestructura de rareza + UI de colección
 
-Primer paso de la ampliación de Maus (plan completo en `docs/archivados/DISENO-MAU.md`).
+Primer paso de la ampliación de Maus (plan completo en `docs/DISENO-MAU.md`).
 
 - **Enum `MauRarity`** (común 🟢 / rara 🔵 / épica 🟣) y registro con rareza en `MauRegistry`
   (`register(..., rarity, ...)` + `rarityOf(id)`), retrocompatible con lo existente.

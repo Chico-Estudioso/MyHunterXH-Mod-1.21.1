@@ -113,11 +113,14 @@ final class Bubble extends VillageHatsu {
 
         /** Una flecha o un tridente rebota y cae: pueden ser de alguien. Lo demás se deshace. */
         private void stop(Projectile shot, Vec3 at) {
-            if (heard.add(shot.getId())) HatsuLook.sparks("burbuja", () -> {
-                level.sendParticles(ParticleTypes.SPLASH, at.x, at.y, at.z, 12, 0.2, 0.2, 0.2, 0.1);
-                level.sendParticles(Dust.of(SHINE, 1.4F), at.x, at.y, at.z, 6, 0.25, 0.25, 0.25, 0);
-                HatsuLook.sound(level, at, SoundEvents.SLIME_ATTACK, 0.6F, 1.6F);
-            });
+            if (heard.add(shot.getId())) {
+                HatsuLook.blow(p, "burbuja").at(at).again().send(); // para que tiemble ahí
+                HatsuLook.sparks("burbuja", () -> {
+                    level.sendParticles(ParticleTypes.SPLASH, at.x, at.y, at.z, 12, 0.2, 0.2, 0.2, 0.1);
+                    level.sendParticles(Dust.of(SHINE, 1.4F), at.x, at.y, at.z, 6, 0.25, 0.25, 0.25, 0);
+                    HatsuLook.sound(level, at, SoundEvents.SLIME_ATTACK, 0.6F, 1.6F);
+                });
+            }
             if (!(shot instanceof AbstractArrow)) {
                 shot.discard();
                 return;

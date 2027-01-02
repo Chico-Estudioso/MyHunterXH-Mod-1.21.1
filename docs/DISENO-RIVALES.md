@@ -52,7 +52,11 @@ Son dos cosas distintas:
 
 ## Saber pelear
 
-**Sin medir todavía:** está construido, con sus pruebas, pero la CI no lo ha jugado.
+**Medido en la CI y sin confirmar jugando.** De media, a quien solo pega le cuesta lo mismo que antes, un 31 % de la vida por pelea. A quien mira y se aparta, un 10 %, y antes un 25 %. Son números de antes de [la escala de las armas](../BALANCE.md): hay que repetirlos. Enemigo por enemigo, en [`BALANCE.md`](../BALANCE.md), «Saber pelear».
+
+**Es para todos,** según su nivel: lo confirma el autor (2027-01-01).
+
+**Se ve** en la pestaña Comparar de la Tarjeta, a los pies del rival: un botón dice cuántas cosas sabe, y con el ratón encima se lee cuáles y cómo se le gana a cada una. También sale al mirarlo con Gyo. No cambia el veredicto.
 
 Antes, un enemigo corriente se ponía en Ten al salir y no lo tocaba más. Corría hacia ti, pegaba y cada rato soltaba su técnica, sirviera o no. Su aura no se gastaba nunca. Le daba igual que te cubrieras, que dieras al aire o que te quedaras seco.
 
@@ -87,7 +91,7 @@ Se le ve venir: el aura se le encoge y parpadea cuando le queda menos de una cua
 
 ### Quién se queda fuera
 
-Los que ya tienen su propia regla, o que van con la historia: los siete jefes, los enormes, las Calamidades, los expedientes, los rivales del torneo, la gente de las tramas, los buscados, el Examen, los capítulos, las salas, los ecos y los soldados que llama un jefe. **Los instructores enfadados y el Coliseo tampoco,** de momento: eso es lo de la [maestría](PROPUESTA-MAESTRIA.md#3-los-rivales-que-también-saben).
+Los que ya tienen su propia regla, o que van con la historia: los siete jefes, los enormes, las Calamidades, los expedientes, los rivales del torneo, la gente de las tramas, los buscados, el Examen, los capítulos, las salas, los ecos y los soldados que llama un jefe. **Los instructores enfadados y el Coliseo tampoco,** de momento: les toca con el bloque del Coliseo, que trae lo de la [maestría](PROPUESTA-MAESTRIA.md#3-los-rivales-que-también-saben). Es solo cómo pelean: su historia, sus encargos y sus misiones van aparte y se quedan.
 
 Quien tira de lejos no se te echa encima ni da un Ko. El del escudo no se cubre, que ya tiene el escudo. Quien te persigue no descansa: a ese se le pierde, no se le espera.
 

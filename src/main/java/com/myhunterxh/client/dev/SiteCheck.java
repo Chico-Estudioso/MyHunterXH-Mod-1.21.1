@@ -34,6 +34,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.decoration.Painting;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
@@ -237,12 +238,12 @@ final class SiteCheck {
 
     // ── Las aldeas ────────────────────────────────────────────────────────────
 
-    /** Desde la pared del norte, desde la casa del Huésped, al entrar (un paso por delante de quien juega, que si no se ve su cabeza por dentro), y en la piedra con los suyos. */
+    /** Desde la pared del norte, desde la casa del Huésped, el callejón desde encima de la plaza (desde dentro, el puente lo tapa), y en la piedra con los suyos. */
     private static final Map<String, Vec3[]> VILLAGE = new LinkedHashMap<>();
     static {
         VILLAGE.put("", new Vec3[] {new Vec3(14, 44, -62), new Vec3(0, 2, 6)});
         VILLAGE.put("-desde-arriba", new Vec3[] {new Vec3(0, 24, 30), new Vec3(0, 3, -12)});
-        VILLAGE.put("-callejon", new Vec3[] {new Vec3(0, 2.7, -43), new Vec3(0, 6, 0)});
+        VILLAGE.put("-callejon", new Vec3[] {new Vec3(1.5, 14.5, -9), new Vec3(0, 4, -44)});
         VILLAGE.put("-plaza", new Vec3[] {new Vec3(-7, 3.4, -8), new Vec3(2, 3, 12)});
     }
 
@@ -329,6 +330,7 @@ final class SiteCheck {
             photo(mc, "edificio-" + site.id);
             ClientCheck.server(p -> people(p, site));
         });
+        posters(mc, site);
         if (site == Site.BRIDGE || site == Site.FORTRESS || site == Site.BARRACKS || site == Site.BEAST_FOREST) inside(mc, site);
         if (site.hall == null) return;
         ClientCheck.then(1, () -> {
@@ -338,6 +340,30 @@ final class SiteCheck {
             aim(mc, new Vec3(h[0] + 2, y + 4.5, h[2] + 2), new Vec3(x + 2, y + 0.5, (h[2] + h[5]) / 2.0 + 2));
         });
         ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> { if (found != null) photo(mc, "edificio-" + site.id + "-sala"); });
+    }
+
+    /** Los carteles de «Se busca» que hay colgados, de cerca: en el porche y dentro del Puesto, y a los dos lados de la Sede. */
+    private static void posters(Minecraft mc, Site site) {
+        if (site == Site.HUNTER_POST) {
+            wall(mc, "cartel-puesto-porche", new Vec3(-0.5, 4.2, -7), new Vec3(-0.5, 4.3, -2));
+            wall(mc, "cartel-puesto", new Vec3(-0.5, 4.6, 3.4), new Vec3(-1.5, 4.3, 0));
+        } else if (site == Site.ASSOCIATION_HQ) {
+            wall(mc, "cartel-sede", new Vec3(0, 5, -2), new Vec3(0, 5, 10));
+            wall(mc, "cartel-sede-entrada", new Vec3(0, 5, 7), new Vec3(-5, 5, -7));
+        }
+    }
+
+    private static void wall(Minecraft mc, String name, Vec3 from, Vec3 to) {
+        ClientCheck.then(1, () -> { if (found != null) aim(mc, from, to); });
+        ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> {
+            if (found == null) return;
+            SitePiece here = found;
+            ClientCheck.server(p -> {
+                int hung = p.serverLevel().getEntitiesOfClass(Painting.class, AABB.of(here.getBoundingBox())).size(), plan = here.drawing().pictures.size();
+                if (hung != plan) ClientCheck.error(name + ": hay " + hung + " carteles colgados y el plano tiene " + plan);
+            });
+            photo(mc, name);
+        });
     }
 
     private static void photo(Minecraft mc, String name) {

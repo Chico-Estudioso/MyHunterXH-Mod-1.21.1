@@ -138,10 +138,11 @@ public final class MissionOverlay implements LayeredDraw.Layer {
 
     /** Hasta dónde puede bajar sin tapar a nadie. */
     private static int floor(Minecraft mc, GuiGraphics g, DeltaTracker delta, int x) {
-        if (onLeft) return ClientParty.others().isEmpty() ? g.guiHeight() - 104 : LEFT_TOP + HEAD + NEEDLE + PAD; // el medallón, o el grupo
-        int floor = g.guiHeight() - 62, speech = SpeechOverlay.top(mc, g.guiHeight(), delta.getGameTimeDeltaPartialTick(false));
-        if (TrackerOverlay.isShown(mc)) floor = speech < floor ? RIGHT_TOP : RIGHT_TOP + HEAD + NEEDLE + PAD;
-        if (GyoReadingOverlay.isShown(mc) && GyoReadingOverlay.right(g) > x) floor = Math.min(floor, GyoReadingOverlay.top(g) - 2);
+        float partial = delta.getGameTimeDeltaPartialTick(false);
+        int gyo = GyoReadingOverlay.isOver(mc, g, x, x + W, partial) ? GyoReadingOverlay.top(g) - 2 : g.guiHeight();
+        if (onLeft) return Math.min(gyo, ClientParty.others().isEmpty() ? g.guiHeight() - 104 : LEFT_TOP + HEAD + NEEDLE + PAD); // el medallón, o el grupo
+        int floor = Math.min(gyo, g.guiHeight() - 62), speech = SpeechOverlay.top(mc, g.guiHeight(), partial);
+        if (TrackerOverlay.isShown(mc)) floor = Math.min(gyo, speech < floor ? RIGHT_TOP : RIGHT_TOP + HEAD + NEEDLE + PAD);
         return Math.min(floor, speech - 2);
     }
 

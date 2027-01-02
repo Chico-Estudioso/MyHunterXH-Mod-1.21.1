@@ -27,15 +27,17 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
    dedicado aunque en un jugador vaya bien. Desde un objeto o paquete se llama a un método de `client/`.
 10. **Icono por técnica**: cada `HatsuTechnique` nueva necesita `textures/gui/hatsu/<id>.png` o la CI falla.
 11. **Atributos del Cazador**: todas sus reglas viven en `nen/system/HunterAttributes`. Los rivales no tienen números a
-    mano: su hexágono sale de `RivalSheets`. Un enemigo nuevo se añade a `phone/Bestiary` para poder compararse con él.
+    mano: su hexágono sale de `RivalSheets`. Un enemigo nuevo se añade a `phone/Bestiary` para poder compararse con él, y su ficha va en
+    `bestiary.myhunterxh.<id>`, en los dos idiomas. Su nombre es el de su criatura.
 12. **Historia**: un combate de capítulo hereda de `story/StoryEncounter`, que crea, vigila y recoge a sus enemigos. Lo que
     se gana se guarda **antes** de hablar. Para probar un capítulo: `/hxh capitulo <n>`.
 
 13. **Isla de Pórpora**: su forma y sus planos viven en `dimension/island/`, sin clases de Minecraft. Se cambian ahí, no en el
     generador. Los habitantes de una estructura se colocan con `worldgen/StructureNpcs`, nunca con `addFreshEntity` directo.
+    Los seis Guardianes se miden en su isla, con `IslandCheck`: mirar sus líneas `ENEMIGO`.
 
 14. **Posturas de aura**: se entra y se sale solo por `nen/technique/Stances`. No llamar a `setActiveTechnique` desde otro sitio:
-    deja el Ren contando o la velocidad del Zetsu puesta.
+    deja el Ren contando o la velocidad del Zetsu puesta. **De quién esconde el Zetsu** lo dice solo `nen/technique/Hiding`: mirar sus líneas `ZETSU`.
 15. **La ficha de cada Hatsu** (`hatsu/HatsuSheets`): una línea por técnica con quién la enseña, su gesto, su elemento, la herida que deja, con qué choca, si solo te toca a ti y si ya tiene dibujo. Las listas de `CastFocus`, `Elements`, `Wounds`, `Clashing`, `InHandler`,
     `HatsuLook` y `HatsuUmbrellas` salen de ahí: **no se apunta nada en ellas**. Sin ficha, la CI falla.
 16. **Pantallas**: `renderBackground` al principio, `super.render` al final, y todo dentro de 480×270. Una pantalla nueva se añade
@@ -157,6 +159,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     `company/Flag` y lo cuelga `Works.hang`: un edificio nuevo dice en su plano de dónde, con `flag(x, y, z, cara)`, o `AdjustTests` falla.
 52. **Quién habla y cómo** (`docs/archivados/DISENO-LLAMADAS.md`): una frase de la historia se dice con `story/Speech.tell` o, si son varias, con `StoryDialogue.play`; nunca con `sendSystemMessage`. La línea empieza por su nombre, `§6[Netero] §f…`, y quien no
     esté en `story/Speaker` hace fallar a `SpeechTests`. Sin nombre es una acotación. Si después de hablar se abre una pantalla, va en el `after` de `play`: con una abierta, lo dicho espera. Los gritos de un jefe en combate siguen en el chat.
+    **Lo que se pinte en medio de la pantalla** pregunta a `client/speech/SpeechOverlay` (`left`, `center`) dónde cabe mientras alguien habla.
 53. **Edificios del mundo** (`docs/archivados/DISENO-ESTRUCTURAS.md`): uno nuevo es una línea en `worldgen/site/Site`, su plano en `*Plans` (la puerta hacia −z, el suelo en `y = 0` y con `Kit` para lo que se repite) y su JSON con `"type": "myhunterxh:site"`. `SiteTests` recorre el plano a pie y
     falla si alguien no cabe o no se llega. Donde pase un capítulo, la sala se apunta en `hall`: de ahí la saca `StoryPlaces`. Lo que se gira, siempre con `SitePiece.at`. Mirar las fotos `edificio-*` de la CI. Las texturas de los bloques salen de `art_templates/world_blocks/generar.py`.
 54. **Campamentos** (`squad/`, `docs/archivados/DISENO-ESCUADRONES.md`): un tamaño es una entrada en `SquadKind` y su plano en `CampPlans`, donde cada cosa va suelta: antes de dibujarla se dice con `Ground` en qué suelo se apoya. Quién pega y quién espera lo dice solo `Band.waits`. **A más gente,
@@ -197,8 +200,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 66. **Antes de programar algo, mirar si ya está modelado; antes de modelarlo, si ya está programado** (`docs/blockbench/LO-QUE-YA-HAY.md`): los ataques salen de las animaciones que haya, y las animaciones, de los ataques que haya, con sus tiempos. Mirar también las ramas `claude/blockbench-…` sin juntar. **Qué está modelado y nadie usa lo dice
     `python3 art_templates/modelos/sin_enganchar.py ramas`**, también de lo que traen los PR abiertos de Blockbench: la sesión del código lo pasa al empezar cada bloque y cuando entra uno. Un modelo nuevo se engancha o se apunta en `esperan.json`, o la CI falla. Un personaje con cuerpo propio es una línea en `entity/NpcBody` (`docs/blockbench/GENTE.md`): mirar las fotos `serie-*` de la CI.
 67. **Profesiones** (`profession/`, `docs/archivados/DISENO-PROFESIONES.md`): con qué sube cada una y lo que da cada grado lo dice solo `Professions`; quien lo aplica pregunta ahí, y quien da puntos llama a `earn`. **Ninguna pega más fuerte** (`ProfessionTests.noneHitsHarder`). Las tramas esperan al autor (OF6).
-68. **Carteles de «Se busca»** (`bounty/`): todo lo de un cartel sale de su semilla (`Poster`), sin azar fuera de ella. Una ropa nueva es una entrada en `Look.Outfit` y sus skins, de `art_templates/bounty/generar.py`; un apodo, un delito o una excusa, sus textos y su número en `Poster`. **Con las tres pistas tiene que quedar
-    una sola persona** (`BountyTests.threeCluesAreEnough`), y su aura no se manda a la pantalla. Lo que hay en el mundo lo pone y lo recoge `Pursuit`. Mirar las líneas `BUSCADO` y las fotos `cartel*` de la CI. Para probar: `/hxh buscado [peligro]`.
+68. **Carteles de «Se busca»** (`bounty/`): todo lo de un cartel sale de su semilla (`Poster`), sin azar fuera de ella. Una ropa nueva es una entrada en `Look.Outfit` y sus skins, de `art_templates/bounty/generar.py`; el papel, los retratos y los cuadros, de `carteles.py`; un apodo, un delito o una excusa, sus textos y su número en `Poster`. **Con las tres pistas tiene que quedar
+    una sola persona** (`BountyTests.threeCluesAreEnough`), y su aura no se manda a la pantalla. Lo que hay en el mundo lo pone y lo recoge `Pursuit`. Mirar las líneas `BUSCADO` y las fotos `cartel*` de la CI. Las cuatro personas del fuego llevan **la cara del cartel, cada una de otro color, y el color nunca es una pista**:
+    el retrato va en sepia. La cifra la escribe `client/ui/WantedSheet`, y es la que se cobra. Un cuadro en un edificio se pone en su plano, con `painting(…)`. Para probar: `/hxh buscado [peligro]`.
 69. **Enemigos enormes** (`giant/`, `docs/DISENO-GIGANTES.md`): uno nuevo es una entrada en `GiantKind` con los tiempos de su animación, su clase que hereda de `GiantFight` y sus textos. **Cada golpe es un gesto que su modelo ya tiene** y cae cuando él lo da (`GiantTests.gesturesMatchTheModel`). Qué es un jefe se
     pregunta con `entity/Boss.is`, nunca con `NenMentor`. Los avisos del suelo son de `CueField`. Mirar las líneas `GIGANTE` y las fotos `gigante-*` de la CI. En la historia salen dormidos (`GiantEntity.asleep`), delante del trono: ver el punto 76. Para probar: `/hxh gigante <cuál>`.
 70. **Tramas de las profesiones** (`plot/`, `docs/PROPUESTA-TRAMAS.md`): cuándo llama alguien y dónde pasa cada parte lo dice solo `Plots`; qué pasa, el `Script` de cada una, y lo que hay en el mundo, sus `Scene`. Una parte nueva es un nombre en `beats()` con sus dos textos (`goal.` y `next.`); un personaje, una
@@ -271,6 +275,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     Contra quien no lo usa, y contra los de la calle (`FoeGrowth.isStreet`), un arma hace lo de siempre. Solo cuenta para lo que pega quien juega. Lo que pegue un arma sin ser un golpe de cerca (un corte que vuela, una flecha que salta) va dentro de `Weight.with(arma, …)`; lo que sea un puñetazo dado con otra forma, en `Weight.bare(…)`; lo demás cuenta como Hatsu.
     **Los números se tocan en la sección `weight`, no en el daño de un Hatsu.** Quien pelee por una persona en una prueba lo hace con `gametest/Hand`, que lanza lo que esa persona podría tener y pega entre medias, y se cierra con `end()`: `fighting`, `aiming` si el rival tiene una regla que descubrir, `measuring` para medir. Las líneas
     `ENEMIGO`, `ALFA` y `EQUIPO` cuentan espadazos enteros: son vida, no tiempo. Mirar las líneas `PESO` de la CI.
+93. **Caras y skins** (`entity/Citizen`, [`docs/blockbench/SKINS.md`](docs/blockbench/SKINS.md#cómo-se-ponen)): las skins del autor se guardan y se ponen con `art_templates/personajes/poner.py`, nunca a mano. Un vecino es una línea en `Citizen` y su texto; en el juego solo es una cara, y **una cara no cambia cómo pelea nadie**. Quien tenga
+    nombre lleva la suya: si dos personas acaban con el mismo dibujo, `SkinTests` falla. En las pruebas y las fotos, `id#nombre` pone la cara. Mirar las fotos `gente-ciudadanos-*`, `gente-coliseo-*` y `caldera-gente` de la CI.
 
 ## Estado del proyecto (traspaso de sesión)
 

@@ -7,7 +7,6 @@ import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.NenMentor;
-import com.myhunterxh.entity.SceneEntity;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.entity.ai.NenCombatGoal;
 import com.myhunterxh.foe.Awakening;
@@ -465,7 +464,7 @@ public final class RivalSheets {
         boolean player = foe instanceof Player && foeCap != null;
         NenType type = foe instanceof NenMentor m ? m.getMentorType()
                 : foeCap != null && foeCap.isNenUnlocked() ? foeCap.getNenType() : null;
-        return sheet(me, cap, foe instanceof SceneEntity someone ? someone.actor() : BuiltInRegistries.ENTITY_TYPE.getKey(foe.getType()).getPath(), foe.getDisplayName(), type, stats,
+        return sheet(me, cap, foe instanceof WorldNpcEntity someone ? someone.actor() : BuiltInRegistries.ENTITY_TYPE.getKey(foe.getType()).getPath(), foe.getDisplayName(), type, stats,
                 player ? HunterAttributes.values(foeCap) : hexagon(stats),
                 player ? HunterAttributes.auraDefense(foe, foeCap) : foe instanceof NenMentor m && m.isBoss()
                         ? m.getAuraGuard() / NenTier.fromLevel(stats.level).tenResistance() : 1.0F, List.of(),
@@ -480,13 +479,13 @@ public final class RivalSheets {
     }
 
     private static RivalSheet read(Player me, Bestiary.Entry entry, Self self, List<Step> steps) {
-        if ("el_primero".equals(entry.id())) return beyond(entry.id(), Component.literal(entry.display()), Verdict.HUYE, List.of());
+        if ("el_primero".equals(entry.id())) return beyond(entry.id(), entry.name(), Verdict.HUYE, List.of());
         INenCapability cap = self.cap;
         GiantKind giant = GiantKind.byId(entry.id());
         if (giant != null) return beyond(cap, giant);
         if (FurnadoomEntity.ID.equals(entry.id())) return machine(cap);
         Stats stats = ofEntry(cap, entry);
-        return sheet(me, cap, entry.id(), Component.literal(entry.display()), entry.type(), stats, hexagon(stats), 1.0F, needs(self, steps, c -> ofEntry(c, entry)),
+        return sheet(me, cap, entry.id(), entry.name(), entry.type(), stats, hexagon(stats), 1.0F, needs(self, steps, c -> ofEntry(c, entry)),
                 Habits.shown(Habits.of(entry.id()), ModEntities.mentorDef(entry.id()) != null || stats.level > 0), tactics(entry.id(), stats));
     }
 

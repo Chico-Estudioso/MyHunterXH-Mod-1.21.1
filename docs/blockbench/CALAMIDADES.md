@@ -5,7 +5,7 @@ Son ocho y van después de las bestias. **Las ocho tienen modelo y salen en su c
 ## Lo que vale para todas
 
 - **No son enemigos.** Se aguanta de pie hasta que vuelven a dormirse. No tienen vida, no se las pega y no persiguen. Un modelo no cambia nada de eso: ni daño, ni tiempos, ni a quién dan.
-- **Dónde caben.** Un círculo de 13 bloques de radio, despejado. Al empezar, la tarima del centro se hunde (6 bloques de radio) y el altar se queda flotando a 2 de altura. Ese foso es su sitio.
+- **Dónde caben.** Un círculo de 13 bloques de radio, despejado. En el centro hay una tarima de 6 bloques de radio, con el altar encima. Ahí duermen. Al empezar, la tarima se hunde y el altar se queda flotando a 2 de altura: ese foso es su sitio.
 - **Cada guarida ya tiene su pieza grande** hecha de bloques, y la criatura encaja con ella; no la repite.
 - **No pueden estorbar.** Ni tapar el suelo marcado, que es exactamente lo que hace daño, ni la mira. Sin caja de golpes: no empujan ni paran nada.
 - **El aviso ya existe; el modelo lo cuenta.** Cada golpe se marca entre 22 y 50 tics antes (1,1 a 2,5 s) y cada petición de técnica da entre 46 y 56. Esa es la anticipación de su animación.
@@ -18,7 +18,10 @@ Son ocho y van después de las bestias. **Las ocho tienen modelo y salen en su c
 
 `expedition/BreathEncounter` sigue llevando el combate entero. El cuerpo es una criatura aparte (`entity/CalamityEntity`), sin caja, sin vida y sin decidir nada: **no cambia ni el daño, ni los tiempos, ni a quién apunta**.
 
-- **Sale al hundirse la tarima**, del foso; Hellbell, de dentro de la campana grande, y Caribdis, de un charco que se abre en el aire. Al acabar se duerme y se va por donde vino. Si te echa, se va enseguida. No se guarda con el mundo.
+- **Se la ve dormida desde que llegas**, en la postura del final de su `death` (`expedition/Sleepers`). Lo pidió el autor el 2027-01-01. Hay una por guarida, para todo el mundo, mientras haya alguien a menos de 150 bloques. No se guarda con el mundo.
+- **Es la misma que pelea.** Al tocar el altar despierta donde estaba: hace su `death` al revés, a cámara rápida, y se gira hacia ti. Ganes o pierdas, al acabar se vuelve a dormir ahí.
+- **A varias no se les ve el altar,** porque duermen encima. Por eso vale tocar cualquier parte de la tarima con la mano vacía, o con su Aliento.
+- 🟨 **Dormida se la puede atravesar andando,** como cuando pelea: sigue sin tener caja.
 - **Se la llama con lo que va a pasar**, no con una animación: `BLOW` (lo que cae bajo tus pies), `SWEEP` (anillos, radios o lo que barre), `ASK` (lo que pide), `NOTE`, `LISTEN` y `ROAR`. Qué animación es cada uno y en qué tick pega está en
   `entity/CalamityForm`.
 - **Cada petición puede tener su gesto.** Si una pide varias técnicas, `CalamityForm.ask` busca el de esa (`ASK_TEN`, `ASK_EN`…), y si no lo hay usa `ASK`. Zobae tiene cinco y Caribdis, dos. Ai no pide nada.
@@ -28,7 +31,7 @@ Son ocho y van después de las bestias. **Las ocho tienen modelo y salen en su c
 - **Te mira**, cada una a su paso. Brion no mueve las raíces: se gira por la cintura. En el tañido y en el latido se quedan quietas.
 - **A mitad de camino grita**, en un hueco en el que no hay ningún aviso.
 - **El golpe que tumba** ([cuáles son](../DISENO-GOLPES-LETALES.md)) usa su `SWEEP`, y Tizne y el segundo de Hellbell, su `BLOW`, con el impulso estirado hasta 3 o 6 segundos. Un gesto propio para cada uno quedaría mucho mejor: está por pedir.
-- **Despierta** sale teñida del color de aura que te llevas si la aguantas, un poco más grande si sale del suelo, y grita al salir.
+- **Con su Aliento devuelto** sale teñida del color de aura que te llevas si la aguantas, un poco más grande si sale del suelo, y grita nada más despertar.
 
 Una nueva: su línea en `CalamityForm`, con los tics de su `_mueve.js`, y en `BreathEncounter`, `act(…)` donde avise de algo que no sean radios, anillos o una petición, que ya avisan solos. `CalamityTests` mira que las animaciones y los tics cuadren, y
 `ExpeditionCheck`, que en su combate no se quede ninguna petición sin gesto. Las fotos salen solas: parte `calamidades` ([CI.md](../CI.md)).
@@ -152,7 +155,13 @@ El combate entero está en `expedition/BreathEncounter`; las guaridas, en `dimen
 
 Los dos cuerpos que se hicieron antes para Brion y Zobae, y que eran inventados, ya tienen sitio: [son quienes te hacen renacer](RENACER.md): **Kolumflower** y **PilarDeath**.
 
-## Lo que falta por saber
+## Lo que se dice al empezar
 
-- Al empezar el combate de Hellbell se lee «No hay campana a la vista», y encima del altar hay una de treinta bloques. Una de las dos cosas sobra: lo dice el autor.
-- Si se las ve **antes** de empezar, dormidas en el foso. Hoy salen cuando se hunde la tarima: el juego dice que en las guaridas no se ve a la dueña.
+Dos frases de apertura contaban otra cosa que lo que se ve, y han cambiado con el sí del autor a la primera (2027-01-01):
+
+| | Antes | Ahora |
+|---|---|---|
+| **Hellbell** | «No hay campana a la vista. Aun así, el aire tiembla…» | «La campana no se ha movido. Aun así, el aire tiembla como si acabara de sonar.» |
+| **Tizne** 🟨 | «El martillo no para. Nunca ha parado. Sube otra vez…» | «El martillo se levanta del suelo. Sube otra vez, y esta vez te mira a ti.» |
+
+La de Tizne la he cambiado yo, porque ahora se la ve dormida y con el martillo apoyado. Si la de antes te gusta más, se vuelve a poner.

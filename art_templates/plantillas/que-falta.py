@@ -132,8 +132,8 @@ def focuses(): return {i: x["gesture"] for i, x in sheets().items()}
 def teachers():
     """Quién enseña qué, del árbol, y de qué tipo y rango es cada personaje."""
     tree, person = {}, {}
-    for m in re.finditer(r'teaches\("(\w+)", "\w+", "[^"]*", NenType\.(\w+), MentorRank\.(\w+),([^;]*)\);', java(SHEETS)):
-        tree[m[1]] = m[2], m[3], re.findall(r'\bis\("(\w+)"', m[4])
+    for m in re.finditer(r'teaches\("(\w+)", "\w+", "[^"]*", NenType\.(\w+), MentorRank\.(\w+)(?:,([^;]*))?\);', java(SHEETS)): # Nobunaga no enseña ningún Hatsu
+        tree[m[1]] = m[2], m[3], re.findall(r'\bis\("(\w+)"', m[4] or "")
     for m in re.finditer(r'registerMentor\(\s*"(\w+)", MentorRank\.(\w+), NenType\.(\w+)\);', java("common/registry/ModEntities.java")):
         person[m[1]] = m[3], m[2]
     return tree, person
@@ -481,7 +481,7 @@ def nuevo(a):
     code = re.sub(r'new HatsuTechnique\("mi_hatsu", NenType\.\w+, MentorRank\.\w+, [\d.]+F, \d+, [\d.]+F', head, code)
     lack = [i for i in re.findall(r"^import .*;", text, re.M) if i not in read(dest)]
     mine = lambda path, rule: next((m[0].strip().replace(f'"{source}"', f'"{who}"') for m in re.finditer(rule.replace("ID", source), java(path), re.M)), None)
-    free = [f"{m} ({len(v[2])})" for m, v in teachers()[0].items() if v[:2] == (kind, rank)]
+    free = [f"{m} ({len(v[2])})" for m, v in teachers()[0].items() if v[2] and v[:2] == (kind, rank)]
     camel = "".join(p.capitalize() for p in who.split("_"))
     print(f"Esto no escribe nada: es para copiarlo. Sale de {source}, y los números son los de en medio de su rango. Guía: docs/AMPLIAR-EL-MOD.md\n")
     print(f"1 · La técnica, en {dest.relative_to(REPO).as_posix()}, dentro de register():\n\n{code}")

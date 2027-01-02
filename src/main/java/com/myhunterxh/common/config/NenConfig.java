@@ -124,7 +124,7 @@ public final class NenConfig {
     // --- Regeneracion ---
     public final ModConfigSpec.IntValue regenRefillSeconds;
     public final ModConfigSpec.DoubleValue regenOutOfCombat;
-    public final ModConfigSpec.DoubleValue regenZetsu;
+    public final ModConfigSpec.DoubleValue regenZetsu, zetsuNotice;
     public final ModConfigSpec.DoubleValue regenAuraOff;
 
     // --- Ren (estado sostenido) ---
@@ -967,6 +967,8 @@ public final class NenConfig {
                 .defineInRange("out_of_combat", 3.0, 0.0, 100.0);
         regenZetsu = b.comment("Cuanto mas rapido vuelve el aura en Zetsu")
                 .defineInRange("zetsu", 2.0, 0.0, 100.0);
+        zetsuNotice = b.comment("En Zetsu, a cuantos bloques te sigue notando un enemigo corriente de los que van sueltos, si te tiene a la vista")
+                .defineInRange("zetsu_notice", 4.0, 0.0, 64.0);
         regenAuraOff = b.comment("Parte de la regeneracion que conservas con el aura apagada")
                 .defineInRange("aura_off", 0.5, 0.0, 10.0);
         b.pop();

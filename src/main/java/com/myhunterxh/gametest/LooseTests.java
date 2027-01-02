@@ -3,6 +3,7 @@ package com.myhunterxh.gametest;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
+import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.common.registry.ModWorldNpcs.NpcDef;
 import com.myhunterxh.entity.WorldNpcEntity;
@@ -19,11 +20,14 @@ import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.RivalSheet.Verdict;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.in.Unseen;
 import com.myhunterxh.nen.system.FoeGrowth;
 import com.myhunterxh.nen.system.RivalSheets;
+import com.myhunterxh.nen.technique.Hiding;
 import com.myhunterxh.nen.technique.KoHandler;
 import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.phone.Bestiary;
+import com.myhunterxh.squad.Poachers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -31,6 +35,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.locale.Language;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
@@ -324,6 +329,90 @@ public final class LooseTests {
                         finish();
                     }
                 }
+            }
+        }.run();
+    }
+
+    /** El Zetsu esconde de los que van sueltos: te pierden y no se fijan, salvo encima, recién pegados o mirando con Gyo. Los que tienen su manera, o son de otra cosa, no cambian. */
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = LONG)
+    public static void zetsuHidesYouFromLooseFoes(GameTestHelper helper) {
+        new Scene(helper, 4, 45) {
+            static final double AWAY = 12;
+            int held;
+
+            private void pin() {
+                foe.setPos(mid);
+                foe.setDeltaMovement(Vec3.ZERO);
+            }
+
+            @Override
+            void play() {
+                double near = NenConfig.COMMON.zetsuNotice.get();
+                if (t == 0) {
+                    if (round == 0) whoIsFooled();
+                    stand(0, AWAY);
+                    Stances.enter(p, cap(), NenTechnique.TEN);
+                    bring("mercenario_elite", 0);
+                    if (round == 2) foe.mind().only(null); // que pelee como todos: solo así enciende el Gyo
+                    held = 0;
+                    return;
+                }
+                pin();
+                if (t == 5) {
+                    check(foe.getTarget() == p, "En Ten no va a por él");
+                    if (round == 1) hit(foe, 1);
+                    if (round == 2) Unseen.by(p, () -> hit(foe, 1));
+                    Stances.enter(p, cap(), NenTechnique.ZETSU);
+                }
+                if (t <= 5) return;
+                switch (round) {
+                    case 0 -> { // lo pierde, no lo vuelve a ver de lejos y de cerca sí
+                        if (t < 80) check(foe.getTarget() == null, "En Zetsu a " + AWAY + " bloques lo sigue viendo a los " + (t - 5) + " ticks");
+                        if (t < 80) return;
+                        if (t == 80) stand(0, near - 1.5);
+                        check(t < 180, "En Zetsu y encima no lo ve");
+                        if (foe.getTarget() != p) return;
+                        MyHunterXH.LOGGER.info("ZETSU a {} bloques lo pierde en el acto; encima, lo nota a los {} ticks", AWAY, t - 80);
+                        next();
+                    }
+                    case 1, 2 -> { // recién pegado, no se despista; con Gyo, hasta que se le pasa
+                        if (foe.getTarget() == p) held++;
+                        if (t == 60) check(foe.getTarget() == p, round == 1 ? "Le acaba de pegar y lo pierde igual" : "Mira con Gyo y lo pierde igual");
+                        int most = round == 1 ? 100 : Math.max(100, NenConfig.COMMON.tacticGyoTicks.get());
+                        if (round == 2 && t == most) check(foe.getTarget() == p, "Lo pierde antes de que se le pase el Gyo");
+                        if (t < most + 30) return;
+                        check(foe.getTarget() == null, "Pasado el rato, lo sigue viendo");
+                        MyHunterXH.LOGGER.info("ZETSU después de {}: tarda {} ticks en perderlo", round == 1 ? "pegarle" : "darle con algo escondido", held);
+                        if (round == 1) next();
+                        else {
+                            foe.discard();
+                            finish();
+                        }
+                    }
+                    default -> { }
+                }
+            }
+
+            /** Quién es de los que se engañan así, por su nombre. */
+            private void whoIsFooled() {
+                List<String> wrong = new ArrayList<>();
+                for (var type : ModWorldNpcs.npcTypes()) {
+                    String id = BuiltInRegistries.ENTITY_TYPE.getKey(type.get()).getPath();
+                    WorldNpcEntity one = Objects.requireNonNull(type.get().create(level));
+                    one.setPos(mid);
+                    NpcDef def = ModWorldNpcs.npcDef(id);
+                    boolean own = Poachers.kinds().contains(id) || id.equals("perseguidor_nen"), fights = def.hostile() || def.retaliates();
+                    if (Hiding.isLoose(one) != (fights && FoeGrowth.isCommon(id) && !own)) wrong.add(id);
+                    one.getPersistentData().putString("StoryOwner", p.getUUID().toString());
+                    if (Hiding.isLoose(one)) wrong.add(id + ", de la historia");
+                    one.discard();
+                }
+                for (EntityType<?> type : List.of(ModWorldNpcs.JEFE_MAFIOSO.get(), ModWorldNpcs.BUSCADO.get(), ModWorldNpcs.PERSONAJE.get(), ModEntities.CANDIDATE.get(), ModEntities.NETERO.get(), ModEntities.HISOKA.get())) {
+                    Entity one = Objects.requireNonNull(type.create(level));
+                    if (Hiding.isLoose((LivingEntity) one)) wrong.add(type.toShortString());
+                    one.discard();
+                }
+                check(wrong.isEmpty(), "No tocaba con " + wrong);
             }
         }.run();
     }

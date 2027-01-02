@@ -165,7 +165,7 @@ Rama `claude/blockbench-hatsus-7`. Van al final de **`cliente (mente)`** (y `men
 | `hatsu-niebla-roja-*` | En `-roja` el cuerpo se pone rojo, y desde `-jirones` **no hay cuerpo**: ni brazos, ni ropa, ni lo que lleve en la mano. El nombre, sí. En `-vuelve` las tiras se le enrollan | ⬜ |
 | `hatsu-niebla-roja-cortada` | Se ha cortado antes de tiempo: se le ve entero, y las tiras cayendo | ⬜ |
 | `hatsu-canon-nucleo-*` | El pecho se abre al cargar. En `-chorro` atraviesa a los dos. En `-vapor`, los radiadores de la espalda al rojo, sin salirse del cuerpo del autómata. En `-se-cierra`, casi cerrado | ⬜ |
-| `hatsu-burbuja-*` | Cúpula entera, sin rayas entre trozos. En `-peces` hay tres. Por los ojos se ve lo de fuera a través | ⬜ |
+| `hatsu-burbuja-*` | Cúpula entera, sin rayas entre trozos. En `-peces` hay tres. En `-golpe`, la flecha rebota y el agua tiembla en corros justo ahí. Por los ojos se ve lo de fuera a través | ⬜ |
 | `hatsu-burbuja-noche-peces` | Se ve sin deslumbrar | ⬜ |
 | `hatsu-desgarro-*` | Cada zarpazo, cuatro cortes negros con el filo rojo. En `-zanjas`, las del suelo pegadas a los bloques, no flotando | ⬜ |
 | `hatsu-dentellada-*` | La mandíbula se cierra con el otro dentro, no delante. En `-tira`, el hilo llega hasta quien muerde | ⬜ |
@@ -491,6 +491,9 @@ Trabajo `cliente (bestias)`. Se hacen solas: `gente-enemigos-*`, los cinco enemi
 | `campamento-furtivos-destacamento`, `-compania` y `-jaula` (trabajo `cliente (guaridas)`) | Telas negras y amarillas, las pieles a secar y el animal dentro de la jaula, sin atravesar los barrotes | ⬜ |
 | `furtivo-trampero`, `-tirador`, `-medico`, `-duelista` y `-mando` | Se ve qué hace cada uno: el cepo, la línea, el hilo, la guardia y el círculo | ⬜ |
 | `gente-skins-delante`, `-detras`, `-retratos` | Los tres mercaderes y los dos caníbales con [su skin](blockbench/SKINS.md). El del mercado negro lleva una mano clara y otra oscura: si salen iguales, el brazo izquierdo está copiado | ⬜ |
+| `gente-ciudadanos-1` a `-4` y `gui-gente-ciudadanos` | Los 39 [vecinos, guardias y gente de mala vida](blockbench/SKINS.md#el-segundo-lote), cada uno con su ropa y sin dos iguales | ⬜ |
+| `gente-coliseo-delante`, `-detras`, `-retratos` | Los quince luchadores. Lo que les da el mote se ve de lejos: la nariz, las rodillas, el puño | ⬜ |
+| `caldera-gente` | Los 23 de la Caldera encendida, en tres filas. Cada oficio con su cara y nadie repetido al lado | ⬜ |
 
 ## Las formas de raza
 
@@ -528,6 +531,18 @@ Se sacan con `/hxh raza forma <cuál>`, y la CI hace las suyas: `forma-*`. Cómo
 | El murciélago, volando, junto a un jugador | Pequeño y rojo oscuro. Se le ven la cara, los ojos y los colmillos | ⬜ |
 | El murciélago, en el suelo y andando | Envuelto en las alas, con los pies en el suelo | ⬜ |
 | El murciélago, lanzando el eco en vuelo | Salen los anillos de la boca y no deja de volar | ⬜ |
+
+## Quien habla, sin tapar nada
+
+Se hacen solas: la primera, en `cliente (guaridas)`; la del callejón, en `cliente (edificios)`; las demás, en `cliente (pantallas)`.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `rival-gyo-llamada` | El panel del Gyo, a la izquierda de la mira, y el cuadro de Gon a la derecha. Ninguno tapa al otro | ⬜ |
+| `hud-cartel-llamada` | El título y «Póntelo antes de que acabe» se leen enteros, a la izquierda del cuadro | ⬜ |
+| `forma-orca-llamada` | La ayuda de la forma, abajo y entera, con el cuadro encima | ⬜ |
+| `enemigos-lo-suyo` | Ni chat ni consejos por medio | ⬜ |
+| `aldea-humana-callejon` | El callejón entero desde encima de la plaza: el puente, los faroles y la puerta al fondo | ⬜ |
 
 ## Lo que ha salido mal
 
