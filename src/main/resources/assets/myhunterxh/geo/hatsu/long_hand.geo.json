@@ -1,0 +1,56 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.long_hand",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 2.5,
+				"visible_bounds_offset": [0, 0.75, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "palm",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-3, 14, -1.5], "size": [6, 4, 3], "uv": [32, 8]},
+						{"origin": [-2, 13, -1.5], "size": [4, 6, 3], "uv": [18, 0]},
+						{"origin": [-2.5, 13.5, -2], "size": [5, 5, 4], "pivot": [0, 16, 0], "rotation": [0, 0, 45], "uv": [0, 0]},
+						{"origin": [-1.5, 14.5, 1.1], "size": [3, 3, 3], "uv": [50, 7]}
+					]
+				},
+				{
+					"name": "finger_1",
+					"parent": "root",
+					"pivot": [-10, 16, 0],
+					"cubes": [
+						{"origin": [-11, 15, -5.5], "size": [2, 2, 6], "uv": [32, 0]}
+					]
+				},
+				{
+					"name": "finger_2",
+					"parent": "root",
+					"pivot": [-14, 16, 0],
+					"cubes": [
+						{"origin": [-15, 15, -4.5], "size": [2, 2, 5], "uv": [50, 0]}
+					]
+				},
+				{
+					"name": "rim_tip",
+					"parent": "root",
+					"pivot": [-14, 16, 0],
+					"cubes": [
+						{"origin": [-14.5, 15.5, -6.9], "size": [1, 1, 3], "uv": [0, 9]}
+					]
+				}
+			]
+		}
+	]
+}

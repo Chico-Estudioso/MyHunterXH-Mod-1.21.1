@@ -52,10 +52,10 @@ public final class Ensayo {
         double[] vuela, viene;
         /** Un segundo salto, como {@code vuela}. */
         double[] vuela2;
-        /** Lo que avisa el servidor después: cuándo, y con qué {@code mode}. Con {@code otra}, el primero ya va aquí y cada uno empieza el dibujo de cero. */
+        /** Lo que avisa el servidor después: cuándo, y con qué {@code mode}. Con {@code otra}, el primero ya va aquí y cada uno empieza el dibujo de cero. Con {@code punto}, si cada uno es en un sitio, también x, y, z. */
         double[][] avisos = {};
         boolean otra;
-        /** Lo que le tiran y aparta: cuándo, y dónde (x, y, z). Se ve venir una piedra, y adónde se va. */
+        /** Lo que le tiran y aparta: cuándo, dónde (x, y, z) y, si lo para, cuánto lo aguanta. Se ve venir una piedra, y adónde se va. */
         double[][] rebotes = {};
         /** Lo mismo, pero sin piedra: a quién ha pinchado, y dónde. */
         double[][] pinchazos = {};
@@ -96,7 +96,7 @@ public final class Ensayo {
         double flota;
         /** Cuándo le pegan a quien lo lanza. */
         double[] pega = {};
-        /** El punto al que ha dado, si no es alguien ni un bloque de delante; y las paredes que hay, de ladrillo (x, y, z del centro, y ancho, alto y fondo). */
+        /** El punto al que ha dado, si no es alguien ni un bloque de delante; y las paredes que hay, de ladrillo (x, y, z del centro, ancho, alto y fondo, y si no están siempre, desde cuándo y hasta cuándo). */
         double[] punto;
         /** Con {@code segundo}: dónde llega lo que ha soltado, si no es a los pies de quien lo recibe. */
         double[] llega;
@@ -107,6 +107,10 @@ public final class Ensayo {
         double[][] sueltos = {};
         /** Quien lo recibe llega andando: cuándo echa a andar, lo que tarda y cuántos bloques. */
         double[] pasea;
+        /** Quien lo recibe se queda colgado: cuándo empieza a subir, lo que tarda, los bloques y cuándo cae. */
+        double[] cuelga;
+        /** Cuándo intenta pegar quien lo recibe, y adónde se le va el brazo, en radianes. */
+        double[] ataca;
         /** Lo que tiembla la cámara con el golpe. */
         double temblor = 0.4;
         /** Cuándo empieza a apartarse la cámara «lado»: más tarde, si lo primero que pasa hay que verlo de cerca. */
@@ -265,7 +269,8 @@ public final class Ensayo {
         String each = c.again < 0 ? papel.otra && last > 0 ? fx.gesture(c.mode) : null : fx.gesture(c.mode) != null ? fx.gesture(c.mode) : papel.gesto2;
         boolean second = each != null;
         PoseClip clip = second ? clips.get(each + ".release") : clips.get(papel.gesto + (t < 0 ? ".charge" : papel.mantiene && t < papel.dura ? ".channel" : ".release"));
-        if (clip != null && c.since >= 0) PoseRig.solve(parts, clip.sample((float) (second ? papel.otra ? c.t : c.again : t < 0 ? c.since : papel.mantiene && t >= papel.dura ? t - papel.dura : papel.otra ? c.t : t)), papel.mantiene && t < papel.dura ? (float) smooth(t / 0.12) : 1, 1, 0);
+        double stays = fx.holds(), paused = stays > 0 && !papel.mantiene && t > stays ? fx.busy(c) ? stays : Math.max(stays, t - c.lasts + stays) : t; // el gesto se queda quieto mientras dura, como en el juego
+        if (clip != null && c.since >= 0) PoseRig.solve(parts, clip.sample((float) (!second && paused != t ? paused : second ? papel.otra ? c.t : c.again : t < 0 ? c.since : papel.mantiene && t >= papel.dura ? t - papel.dura : papel.otra ? c.t : t)), papel.mantiene && t < papel.dura ? (float) smooth(t / 0.12) : 1, 1, 0);
         double pace = Math.hypot(c.run[0], c.run[2]);
         String kept = fx.poses(c); // el que mantiene mientras lo tenga puesto, cuando acaba el de lanzarlo
         if (kept != null && !second && clip != null && t > clip.length() - 0.12) {
@@ -283,7 +288,7 @@ public final class Ensayo {
         }
         if (!empty) for (Criatura b : papel.criaturas) b.draw(s, bichos.get(b.modelo), t, AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.25F));
         for (Criatura b : papel.criaturas) if (b.cabeza != null && t <= b.hasta) c.eyes = Arrays.stream(b.ojos).map(p -> at(bichos.get(b.modelo).placed.get().get(b.cabeza), p)).toArray(double[][]::new);
-        for (double[] b : papel.paredes) s.block(mul(move(b[0], b[1], b[2]), scale(b[3] / 2, b[4] / 2, b[5] / 2)), Escena.BRICKS, 0xFFFFFF);
+        for (double[] b : papel.paredes) if (b.length < 8 || t >= b[6] && t < b[7]) s.block(mul(move(b[0], b[1], b[2]), scale(b[3] / 2, b[4] / 2, b[5] / 2)), Escena.BRICKS, 0xFFFFFF);
         for (double[] b : fx.built(c)) if (t >= b[4] && t < b[5]) s.block(mul(mul(c.grid, move(b[0], b[1] + (b[3] > 0 ? 0.25 : 0.5), b[2])), scale(0.5, b[3] > 0 ? 0.25 : 0.5, 0.5)), switch (papel.material) { case "oro" -> Escena.GOLD; case "tronco" -> Escena.LOG; default -> Escena.BAMBOO; }, 0xFFFFFF);
         if (t < papel.lleva && !fx.lends(c) && (fx.makes() == null || t >= 0)) s.item(held(s, c), 0xFFFFFF);
         if (!mine && t < papel.desaparece && !fx.hides(c)) { s.shadow(s.ground, c.feet[0], c.feet[2], 0.5); s.person(c.body, skin, 0xFFFFFF); }
@@ -292,8 +297,8 @@ public final class Ensayo {
         if (empty) return finish(s, c, t, mine);
         if (papel.punto != null) {
             c.wall = true;
-            c.target = papel.punto;
-            if (papel.llega == null || c.again < 0) c.struck = papel.punto;
+            c.target = last >= 0 && papel.avisos[last].length > 2 ? Arrays.copyOfRange(papel.avisos[last], 2, 5) : papel.punto;
+            if (papel.llega == null || c.again < 0) c.struck = c.target;
             return finish(s, c, t, mine);
         }
         double after = papel.golpe < 0 ? -1 : t - papel.golpe, push = after < 0 ? 0 : (papel.empuje[0] + papel.empuje[1] * full) * (1 - Math.exp(-after * 4.5)), up = papel.alza[0] + papel.alza[1] * full;
@@ -306,6 +311,17 @@ public final class Ensayo {
         }
         double fz = papel.distancia + push - pull[0], fy = papel.flota + pull[1] + (after < 0 ? 0 : Math.max(s.floor(0, fz), Pieces.fall(0, (float) up, (float) s.floor(0, fz), (float) after)[0]));
         float[][] his = Escena.stand();
+        if (papel.cuelga != null) {
+            double[] sube = papel.cuelga;
+            fy += t < sube[3] ? sube[2] * smooth((t - sube[0]) / sube[1]) : Math.max(0, sube[2] - 15 * (t - sube[3]) * (t - sube[3]));
+            double hung = span(t, sube[0], sube[0] + 0.15) * (1 - span(t, sube[3], sube[3] + 0.2)), sway = Math.sin((t - sube[0]) * 7.5);
+            for (int k = 0; k < 2; k++) { his[2 + k][5] += (float) ((k == 0 ? 1 : -1) * (0.75 + (k == 0 ? 0.35 : -0.35) * sway) * hung); his[4 + k][3] += (float) ((k == 0 ? 0.45 : -0.45) * sway * hung); }
+        }
+        if (papel.ataca != null && t > papel.ataca[0] - 0.35) {
+            double wind = smooth((t - papel.ataca[0] + 0.35) / 0.25), swing = smooth((t - papel.ataca[0]) / 0.12), rest = 1 - smooth((t - papel.ataca[0] - 0.5) / 0.3);
+            his[2][3] += (float) ((-2.3 * wind + 0.8 * swing) * rest);
+            his[2][4] += (float) (papel.ataca[1] * swing * rest);
+        }
         if (papel.pasea != null) {
             double left = 1 - span(t, papel.pasea[0], papel.pasea[0] + papel.pasea[1]);
             fz += papel.pasea[2] * left;
@@ -349,6 +365,7 @@ public final class Ensayo {
         }
         for (double[] b : papel.rebotes) { // llega de fuera, y se va por donde la manda
             double ago = t - b[0];
+            if (b.length > 4 && ago > 0) ago = Math.max(0.0001, ago - b[4]); // se queda parada un momento
             if (ago < -0.45 || ago > 0.6) continue;
             double[] at = {b[1], b[2], b[3]}, out = norm(sub(at, add(c.feet, new double[] {0, 0.9, 0}, 1))), away = norm(add(out, cross(out, new double[] {0, 1, 0}), 0.6));
             s.bit(add(at, ago < 0 ? out : away, 14 * Math.abs(ago)), new double[] {t * 11, t * 7, 0}, 0.3, Stage.Bit.STONE);

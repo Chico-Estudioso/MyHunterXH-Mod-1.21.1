@@ -399,19 +399,31 @@ Se hacen con los mismos pasos. Cambia esto:
 | **Cuánto espectáculo** | Según su rango | Menos que un Principiante: una forma, un golpe con su pausa y se va. Entre medio segundo y uno de dibujo |
 | **Lámina** | Con los seis colores | Sin ellos, porque cada una es de un solo tipo. En su lugar, `noche` |
 
-**Cada tipo tiene su material, en una clase que comparten sus cuatro.** La del Conjurador es `Forged`: hierro que sale encandecido, se enfría mientras hace lo suyo y se vuelve a encender al irse.
+**Cada tipo tiene su material, en una clase que comparten sus cuatro.**
+
+La del Conjurador es `Forged`: hierro que sale encandecido, se enfría mientras hace lo suyo y se vuelve a encender al irse.
 - `Forged.heat(edad, lo que queda)` dice cuánto quema. `Forged.bone` dibuja un hueso con ese calor, y `Forged.sparks`, las chispas del martillo.
 - En el modelo, el hierro va con `glow` entero y su luz la pone el calor. Lo que brilla siempre, en huesos aparte que empiezan por `rim_`.
 
+La del Manipulador es `Braid`: hilo trenzado que no cuelga, vibra al tirar de él y lleva un latido de luz por dentro.
+- `Braid.taut(de, a, gordo, vibra, tiempo)` da el camino y `Braid.cord` lo dibuja. Su último número, lo que no adelgaza cerca de los ojos. `Braid.hum` es lo que le queda de vibrar; `Braid.knot`, un nudo que se aprieta; `Braid.wisps`, las hilachas que saltan.
+- En los modelos, el material `twine`: `along` dice hacia dónde va la trenza.
+
+**Si se queda con las manos puestas**, `holds()` dice en qué segundo se para su gesto mientras dura, y el ensayo también lo hace.
+
 **Lo que pasa después va en otro dibujo.** El Cepo que se cierra o el peldaño que sale son el mismo `HatsuFx` con `mode` 1, su propio reloj y su sitio en `struck`: por eso dicen `springs(1)`. En el ensayo, `avisos` u `otra` si sustituye al primero, y `sueltos` si van a la vez.
+
+**Lo que puede hacer el otro en el ensayo:** llegar andando (`pasea`: cuándo, cuánto tarda y cuántos bloques), quedarse colgado (`cuelga`: cuándo, lo que tarda en subir, cuánto sube y cuándo cae) y dar un golpe (`ataca`: cuándo y hacia dónde se le va el brazo). Un aviso con `punto` puede llevar su propio sitio, y una pared, desde cuándo y hasta cuándo está.
 
 **Al acabar un tipo:** `python ensayos.py estado dibujado <ids>`, guardar sus modelos otra vez desde Blockbench (van a su sitio, y quedan apuntados en `esperan.json`) y `python dibujar.py lote <Tipo>`.
 
 ![las cuatro del Conjurador, en ensayo](../img/maus-conjurador.jpg)
 
+![las cuatro del Manipulador, en ensayo](../img/maus-manipulador.jpg)
+
 ## Los que hay, por parecido
 
-Cien: los de los ocho primeros lotes están en el juego, y del 9 al 11 faltan por dibujar.
+Cien, todos dibujados y enganchados al juego.
 
 En cada lote van seguidos los que comparten plantilla: el primero cuesta y los demás salen rápido. La frase es el punto de partida, no algo cerrado.
 Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py tabla`.

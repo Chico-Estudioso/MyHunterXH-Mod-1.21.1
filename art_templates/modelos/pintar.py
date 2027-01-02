@@ -519,6 +519,20 @@ def tone(cube, face, p, s, t):
                 q, r = (long[0] - long[1] / 2 + opt["rivets"] * 50.5) % opt["rivets"] - opt["rivets"] / 2, wide[0] - wide[1] / 2
                 up, side = (q, r) if long is a else (r, q)
                 v = (0.92 if up > 0 else 0.70) if max(abs(up), abs(side)) < 0.5 else 0.12 if -1.0 < up < 0 and abs(side) < 0.5 or 0.5 < side < 1.0 and abs(up) < 0.5 else v
+    elif mat == "twine":  # hilo trenzado: dos cabos gordos que dan la vuelta y casan de una cara a otra, con el surco oscuro. along: hacia dónde va, si no es lo más largo
+        long = opt.get("along", max(range(3), key=lambda k: size[k]))
+        a, b = [k for k in range(3) if k != long]
+        sa, sb = size[a], size[b]
+        if axis == long:  # por la punta se ven los cabos cortados
+            turn = math.atan2(p[b] - sb / 2, p[a] - sa / 2) / math.tau * 2 % 1
+            v = 0.46 + 0.20 * math.sin(math.pi * turn) + LIGHT[face]
+        else:
+            plus = face in ("east", "up", "south")
+            way = (p[b] if plus else sa + sb + sb - p[b]) if axis == a else (sb + sa - p[a] if plus else 2 * sb + sa + p[a])
+            turn = (p[long] / 3 + 2 * way / (2 * (sa + sb))) % 2
+            at = turn % 1
+            v = 0.34 + 0.34 * math.sin(math.pi * at) + LIGHT[face] * 1.1 + (0.20 if 0.38 < at < 0.62 else 0.0) + (0.05 if turn < 1 else -0.03) - (0.16 if at < 0.17 else 0.0) + 0.04 * (n - 0.5)
+        v += opt.get("shade", 0.0)
     elif mat == "edge":  # una hoja de aura: el lomo apagado y el filo, en +x, casi blanco, con vetas a lo largo
         near = p[0] / w if axis != 0 else (1.0 if face == "east" else 0.0)
         v = 0.40 + opt.get("shade", 0.0) + 0.48 * near ** 1.6 + LIGHT[face] * 0.8 + (0.09 if noise(name, "veta", int(p[0] * SCALE), int((p[2] + p[0]) / 5)) > 0.74 else 0.0)

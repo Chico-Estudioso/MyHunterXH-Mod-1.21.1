@@ -1,0 +1,71 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.marionette",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 2.5,
+				"visible_bounds_offset": [0, 0.75, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "stick_x",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-13, 14.5, -1.5], "size": [26, 3, 3], "uv": [50, 16]},
+						{"origin": [9.5, 14, -2], "size": [3, 4, 4], "uv": [94, 0]},
+						{"origin": [4.5, 14, -2], "size": [2, 4, 4], "uv": [50, 8]},
+						{"origin": [-12.5, 14, -2], "size": [3, 4, 4], "uv": [108, 0]},
+						{"origin": [-6.5, 14, -2], "size": [2, 4, 4], "uv": [62, 8]}
+					]
+				},
+				{
+					"name": "stick_z",
+					"parent": "root",
+					"pivot": [0, 17.5, 0],
+					"cubes": [
+						{"origin": [-1.5, 16, -11], "size": [3, 3, 22], "uv": [0, 0]},
+						{"origin": [-2, 15.5, -10.5], "size": [4, 4, 3], "uv": [74, 8]},
+						{"origin": [-2, 15.5, 7.5], "size": [4, 4, 3], "uv": [88, 8]}
+					]
+				},
+				{
+					"name": "rim_x",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [12.5, 15, -1], "size": [2, 2, 2], "uv": [116, 8]},
+						{"origin": [-14.5, 15, -1], "size": [2, 2, 2], "uv": [116, 12]}
+					]
+				},
+				{
+					"name": "rim_z",
+					"parent": "root",
+					"pivot": [0, 17.5, 0],
+					"cubes": [
+						{"origin": [-1, 16.5, -12.5], "size": [2, 2, 2], "uv": [108, 13]},
+						{"origin": [-1, 16.5, 10.5], "size": [2, 2, 2], "uv": [116, 16]}
+					]
+				},
+				{
+					"name": "lash",
+					"parent": "root",
+					"pivot": [0, 16.8, 0],
+					"cubes": [
+						{"origin": [-4, 14.3, -1.5], "size": [8, 5, 3], "pivot": [0, 16.8, 0], "rotation": [0, -45, 0], "uv": [50, 0]},
+						{"origin": [-4, 14.3, -1.5], "size": [8, 5, 3], "pivot": [0, 16.8, 0], "rotation": [0, 45, 0], "uv": [72, 0]},
+						{"origin": [-1, 18.3, -1], "size": [2, 3, 2], "uv": [108, 8]}
+					]
+				}
+			]
+		}
+	]
+}

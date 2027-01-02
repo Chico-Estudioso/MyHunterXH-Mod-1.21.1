@@ -18,6 +18,11 @@ implementación definido en el mega-prompt del Sistema de Nen.
   - **Campana:** sale encandecida, cae encima del otro, retumba y se levanta ella sola.
   - **Cepo:** espera abierto y se cierra de golpe, con la cadena tensa.
   - **Peldaños:** encajan en el aire con un golpe y caen a trozos al dejarlos.
+- **Manipulador, hilo morado trenzado, siempre tenso.**
+  - **Marioneta:** una cruz de la que cuelga el otro: lo levanta, lo hace andar en el aire y lo lanza.
+  - **Aguja:** se ata a la muñeca del otro y, cuando va a pegar, gira y le lleva el brazo a otro lado.
+  - **Hilos:** una cuna de gato entre tus manos que atrapa lo que llega y lo devuelve.
+  - **Mano larga:** una mano de hilo que tira de lo que está lejos y ata un bloque como un paquete.
 
 ## [Blockbench] — 2027-01-02 — El Arma con voluntad, en la mano
 

@@ -46,12 +46,18 @@ def literales(ref):
 
 
 def sin_registrar(ref):
-    """Los dibujos (client/hatsu/…Fx.java) que ninguna otra clase nombra: están hechos, pero el juego no los enseña, así que lo que piden no cuenta como usado."""
-    nombra = {}
-    for linea in git("grep", "--no-line-number", "-o", "-w", "-E", *(["-e", "[A-Z][A-Za-z]+Fx", ref] if ref else ["--untracked", "-e", "[A-Z][A-Za-z]+Fx"]), "--", JAVA).splitlines():
+    """Las clases de client/hatsu que el juego no llega a usar: los dibujos que nadie nombra y lo que solo comparten ellos. Están hechos, pero no se ven, así que lo que piden no cuenta como usado."""
+    todas = git(*(["ls-tree", "-r", "--name-only", ref] if ref else ["ls-files", "-co", "--exclude-standard"]), "--", JAVA).splitlines()
+    clases = {a.rsplit("/", 1)[1][:-5]: a for a in todas if "/client/hatsu/" in a and a.endswith(".java")}
+    patron, nombra = "|".join(sorted(clases, key=len, reverse=True)), {}
+    for linea in git("grep", "--no-line-number", "-o", "-w", "-E", *([] if ref else ["--untracked"]), "-e", patron, *([ref] if ref else []), "--", JAVA).splitlines() if clases else []:
         archivo, _, clase = (linea[len(ref) + 1:] if ref else linea).partition(":")
         nombra.setdefault(clase, set()).add(archivo)
-    return [a for clase, donde in nombra.items() for a in donde if len(donde) == 1 and a.endswith(f"/client/hatsu/{clase}.java")]
+    dormidas, antes = set(), -1
+    while len(dormidas) != antes:
+        antes = len(dormidas)
+        dormidas |= {a for clase, a in clases.items() if nombra.get(clase, set()) - {a} <= dormidas}
+    return dormidas
 
 
 def sueltos(ref=None):

@@ -82,8 +82,8 @@
         const base = fs.existsSync(REPO + 'art_templates/modelos/plantillas/' + id + '.js');
         const kinds = JSON.parse(fs.readFileSync(REPO + 'art_templates/modelos/tipos.json', 'utf8')), dir = (kinds.tipos[kinds.modelos[id]] || {}).carpeta || 'entity', hatsu = dir === 'hatsu';
         // Un modelo puede ser de varios Hatsus: lo dice "modelo" en hatsus.json.
-        // Los de las Maus van a su sitio en cuanto están dibujados: los engancha otra sesión, y los lista esperan.json.
-        const list = n => hatsu ? JSON.parse(fs.readFileSync(REPO + `art_templates/hatsus/${n}.json`, 'utf8'))[n] : {}, maus = list('maus'), all = Object.entries({ ...list('hatsus'), ...maus }), wait = base || kinds.guardados.includes(id) || hatsu && !all.some(([k, v]) => (v.modelo || k) === id && (k in maus ? v.estado : ['aprobado', 'juego'].includes(v.estado)));
+        // Los de las Maus van a su sitio en cuanto están dibujados: los engancha otra sesión, y los lista esperan.json. Vale también el que comparten varias: sale de «modelos», en su ensayo.
+        const list = (n, what = n) => hatsu ? JSON.parse(fs.readFileSync(REPO + `art_templates/hatsus/${n}.json`, 'utf8'))[what] : {}, maus = list('maus'), uses = list('maus', 'ensayos'), all = Object.entries({ ...list('hatsus'), ...maus }), wait = base || kinds.guardados.includes(id) || hatsu && !all.some(([k, v]) => ((v.modelo || k) === id || k in maus && uses[k]?.modelos?.includes(id)) && (k in maus ? v.estado : ['aprobado', 'juego'].includes(v.estado)));
         const assets = wait ? OUT + 'plantillas/' : REPO + 'src/main/resources/assets/myhunterxh/', bb = REPO + 'art/blockbench/' + (base ? 'plantillas/' : '') + id + '.bbmodel';
         T.undummy();
         T.pose();
