@@ -41,6 +41,15 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.174.0] — 2027-01-02 — Alguien que no puede soltar su espada (#NUEVO)
+
+- **Un suceso nuevo, desde el nivel 40:** alguien vaga por los caminos con una espada que no puede soltar, y la espada pelea por su cuenta. Fíjate en cuándo se queda clavada. [Cómo va](docs/HATSUS-NUEVOS.md#quién-la-lleva).
+- **Si ganas, el Arma con voluntad te elige a ti.** Hay una para cada persona. Si la pierdes, unos días después puedes volver a ganarla.
+- **Quienes preguntan por Kurapika** dejan ver un poco más qué andan buscando.
+- **Yango Sergon tiene algo que decir** cuando enciende su Nen. Solo lo dice una vez.
+- **Matones, ladrones y la gente de la Imprenta ya no van todos iguales:** hay 34 caras nuevas del autor, también en campamentos y familias. En una partida empezada, quien ya estaba no cambia.
+- Para probar: `/hxh suceso wanderer`.
+
 ## [0.172.0] — 2027-01-02 — Cada uno con su cara, hasta el carretero (#NUEVO)
 
 - **Ya nadie comparte cara sin querer.** El Cazador Renegado, el Delincuente con Nen, el Cazador de Élite, el Cazador Novel, el Guardia de Mafia y el Examinador llevan la que ha dibujado el autor para cada uno. [Cómo son](docs/blockbench/SKINS.md#el-tercer-lote).

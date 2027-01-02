@@ -142,7 +142,7 @@ Lo cuenta quien la lleva: al acercarte, que no pelea ella sino la espada; y si t
 ### Una para cada persona 🟨
 
 - Mientras la lleves encima no vuelve a salir nadie con otra. Renacer no cambia nada: la espada se queda contigo, como todo lo que llevas.
-- **Si la pierdes, no es para siempre.** A los diez días de Minecraft sin llevarla encima, vuelve a salir alguien con ella y la puedes ganar otra vez.
+- **Si la pierdes, no es para siempre.** A los diez días de Minecraft sin llevarla encima (tres horas y veinte jugando; dormir no los acorta), vuelve a salir alguien con ella y la puedes ganar otra vez.
 - Si entonces aparece la vieja, en un cofre o en otra mano, se queda en una espada de diamante corriente, con sus encantamientos. Nunca hay dos.
 - En grupo elige a una sola persona: a quien le da el último golpe o, si esa ya tiene la suya, a quien esté más cerca sin ella. Todos cobran.
 
