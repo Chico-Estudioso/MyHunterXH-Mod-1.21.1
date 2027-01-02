@@ -642,6 +642,8 @@ public final class HomeErrandTests {
                 click(note);
                 check(state().isAsked() && (state().goal().equals("find") ? read == GingErrand.NOTES - 1 && state().spot().equals(state().home()) : state().have() == read + 1 && !state().spot().equals(was)),
                         "Tras la nota " + read + " toca " + state().goal() + " " + state().have() + ", en " + state().spot());
+                BlockPos next = state().spot(), first = state().home();
+                check(state().goal().equals("find") || Math.hypot(next.getX() - first.getX(), next.getZ() - first.getZ()) > 10, "La nota " + (read + 1) + " vuelve a donde estaba la primera: " + next);
                 return;
             }
             NenMentor host = camp.host();

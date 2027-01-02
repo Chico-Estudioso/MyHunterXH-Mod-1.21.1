@@ -210,6 +210,9 @@ public final class HatsuRenderer {
         /** Se le ha quedado puesto a alguien, y no se ha dado el segundo toque. */
         boolean isWaiting() { return isFree() && !channel && lasts > 0 && struck != null && Double.isNaN(again) && !isOver(); }
 
+        /** Lo lleva puesto él y no le ha dado a nadie, así que solo se sabe que sigue por lo que dura. */
+        boolean isWorn() { return isFree() && !channel && lasts > 0 && struck == null && Double.isNaN(again) && !isOver(); }
+
         float chargeAt(double time) {
             if (isFree()) return charge;
             if (isDropped()) return (float) Math.max(0, charge * (1 - (time - dropped) / UNDO));
@@ -425,7 +428,7 @@ public final class HatsuRenderer {
                     if (it != null) it.over = now;
                     return;
                 }
-                Show s = last(p.getId(), h.stand(), h.technique(), x -> x.isLoose() || x.isWaiting() || fx.bites() && x.isFree() && !x.channel && !x.isOver());
+                Show s = last(p.getId(), h.stand(), h.technique(), x -> x.isLoose() || x.isWaiting() || fx.owns() && x.isWorn() || fx.bites() && x.isFree() && !x.channel && !x.isOver());
                 if (s == null) return;
                 // El segundo toque, si lanza algo, se da por acabado al darlo: lo lanzado sigue.
                 if (s.isLoose() && now - s.again <= LATE) return;

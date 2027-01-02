@@ -1702,6 +1702,15 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Comprobado fuera del juego:** los 19 objetos tienen todo lo suyo. Nadie la ha visto jugando.
 - **Sigue:** el visto bueno del autor. Después, la Campana, la primera Mau.
 
+### 2027-01-02 — Lo que dijo la prueba completa del lote 11 (#375)
+
+- **Hecho, un fallo de verdad:** los Ocho nodos, al cerrarse sin nadie delante, se quedaban dibujados hasta que se acababa su tiempo. Ya se quitan en cuanto se cierran (`HatsuRenderer`).
+- **Hecho, cuatro de la propia prueba:** la Niebla, los Espejismos y el muñeco de papel duran más de lo que esperaba la foto, y los enemigos de la foto en Zetsu no los huelen los ratones de la Tinta ni se quedan dentro de un Espejismo. Ahora espera lo que dura cada uno.
+- **Queda, y es de la otra sesión:** tres avisos que no salen de los dibujos. Vienen de `claude/dreamy-fermi-vBH6i`, donde aún no se habían visto porque su prueba se paraba antes de llegar a ellos. En la última en verde, la del #371, los tres pasaban:
+  - `isla`: a Neferpitou potenciada, a nivel 75, no se le gana en cinco minutos (le queda el 34 %).
+  - `isla`: fundirse contra un jefe quita de más con Fénix, Kukulkán, Dragón y Pegaso. De media, 1,31 veces lo que se hace sin fundirse.
+  - `cliente (edificios)`: en la Sede hay ocho carteles colgados y su plano tiene diez.
+
 ### 2027-01-02 — El lote 11, en el juego (#375)
 
 - **Decidido por el autor:** el lote 11 vale. Se engancha, se pasa la prueba completa y se junta a la rama de la otra sesión; llega a `main` con la #371.
@@ -1820,6 +1829,8 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - En la segunda pasada quedaban cinco de las 26, y dos eran del juego: a **Los Blue**, encerrarlos en un cuarto pequeño no siempre les servía de «juntos», y a las **alfas**, a nivel 100, un arma de caza las tumbaba
   a la vez que la barra entera. Otras dos le volvían a hablar a un instructor sin parar, y la de «Saber pelear» era un cara o cruz ([`BALANCE.md`](../BALANCE.md)). Las pruebas del servidor tienen ahora 20 minutos en vez de 12: con una máquina lenta se cortaban a medias.
 - En la tercera se jugaron ya las 651 y fallaron tres, las tres de la prueba: dos le preguntaban a Sosta y a Ínfernal por un encargo ya acabado, y en el salto del Potenciador quien saltaba volvía a despegar.
+- En la cuarta, una: a **Dorian Pell**, saber su regla le servía por los pelos. Tarda el doble en olvidar un golpe.
+- En la quinta, otra, y era un fallo del juego: las notas de **Ging** van cada una a 80 bloques de la anterior, y si la tercera tiraba justo al revés que la segunda acababa encima de la torre, donde no se llega. Ahora nunca vuelve a donde estaba la primera.
 
 ### 2027-01-01 — Las skins del autor, repasadas (#371)
 

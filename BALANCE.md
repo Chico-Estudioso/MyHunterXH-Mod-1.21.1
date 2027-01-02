@@ -1128,7 +1128,7 @@ Al escapar va a unos 3 bloques por segundo, y quien esprinta, a 5,6: siempre se 
 
 | Quién | Grado | Peligro | Lo que hace su regla |
 |---|---|---|---|
-| Dorian Pell | I | 2 | El mismo golpe dos veces seguidas no le hace nada. Lo olvida en 2 s o con otro distinto |
+| Dorian Pell | I | 2 | El mismo golpe dos veces seguidas no le hace nada. Lo olvida en 4 s o con otro distinto |
 | Mirta Oscos | I | 2 | A oscuras le llega el 40 % de cada golpe. Cada 8 s apaga una antorcha que tenga cerca |
 | Corvin Geits | II | 3 | Seis marcas, y sale por otra cada 5 s. Sin ninguna, le entra ×1,6 |
 | Los Blue | II | 2 | A más de 6 bloques y medio, el golpe lo sufre otro, y le llega la mitad |
@@ -1487,7 +1487,7 @@ Entre todos los Hatsus le quitan ahora, como mucho, **un 10 % de su vida por seg
 
 | Quién | Sin saber la regla | Sabiéndola | |
 |---|---|---|---|
-| Dorian Pell | 21 s, 143 de vida | 19 s, 191 | Bien |
+| Dorian Pell | 27 s, 143 de vida | 22 s, 181 | Bien. **Antes fallaba una de cada tres veces:** los Hatsus nunca se repiten, así que con la escala la regla solo tocaba a los puños, y a los dos segundos ya se le había olvidado. Ahora tarda cuatro |
 | Mirta Oscos | 36 s, 151 | 24 s, 191 | Bien |
 | Corvin Geits | 58 s, 198 | 33 s, 263 | Bien |
 | Los Blue | 91 s, 150 | 32 s, 189 | **Fallaba:** 130 s contra 159. Encerrados en un cuarto de cinco por cinco, de esquina a esquina hay casi seis bloques, y a más de cinco ya contaban como separados: saber la regla servía según dónde cayera cada uno. Ahora son seis y medio. Y con menos vida (de 0,5 a 0,4 de la de quien viene solo), que con la escala se hacía eterno |
