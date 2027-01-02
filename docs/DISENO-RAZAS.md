@@ -93,7 +93,7 @@ Hieres a alguien, a golpes o con un Hatsu, y durante **un día** sabes dónde es
 - **Caben cinco.** Con el sexto, se olvida el más viejo. Volver a herir a alguien empieza el día otra vez.
 - **Se acaba** al pasar el día, si muere, o si entra en tu grupo. Con quien va contigo no vale.
 - **A otra persona se le avisa** de que un vampiro le ha hecho sangre. Si sale de la partida, no se sabe nada hasta que vuelva.
-- **No deben sangre** los autómatas, los esqueletos, los gólems, la gente de la historia ni los ecos.
+- **No deben sangre** los autómatas, los esqueletos, los gólems, los tuyos, la gente del mod que no pelea, la de la historia ni los ecos.
 
 ### De charco en charco, y sobre el agua
 
