@@ -53,7 +53,7 @@ Son dos cosas distintas:
 
 ## Saber pelear
 
-**Medido en la CI y sin confirmar jugando.** De media, a quien solo pega le cuesta lo mismo que antes, un 31 % de la vida por pelea. A quien mira y se aparta, un 10 %, y antes un 25 %. Son números de antes de [la escala de las armas](../BALANCE.md): hay que repetirlos. Enemigo por enemigo, en [`BALANCE.md`](../BALANCE.md), «Saber pelear».
+**Medido en la CI y sin confirmar jugando.** De media, a quien solo pega le cuesta lo mismo que antes, entre un 24 y un 35 % de la vida por pelea. A quien mira y se aparta, entre un 10 y un 16 %. Repetido a puño, con [la escala de las armas](../BALANCE.md) puesta. Enemigo por enemigo, en [`BALANCE.md`](../BALANCE.md), «Saber pelear».
 
 **Es para todos,** según su nivel: lo confirma el autor (2027-01-01).
 
@@ -206,4 +206,4 @@ Todo está en `foe/`. `Habits` dice quién sabe qué. `FoeMind` es la cabeza, y 
 
 Lo de saber pelear es `Tactic`, qué hay y desde qué nivel, y `Tactics`, cuándo. Son otros `Move`: `Cover` (Ken), `Smash` (Ko), `Lunge`, `Skip`, `Breather` (Zetsu) y `Open`, que es quedarse abierto. El golpe de siempre lo da `FoeMeleeGoal`, que guarda el segundo entre uno y otro. Un `Move` de estos no gasta el turno de las costumbres. `Parry` es la parada, y qué sabe cada instructor y cada rival del Coliseo, `Schools`.
 
-`TacticTests` prueba cada cosa por separado, y juega siete peleas de tres maneras, antes y ahora: quien solo pega, quien mira y quien se queda quieto. Son las líneas `TACTICA`. Falla si a quien solo pega le da igual que sepan, si mirar no compensa o si alguno le quita a quien está quieto un cuarto más que antes.
+`TacticTests` prueba cada cosa por separado, y juega siete peleas de tres maneras, antes y ahora: quien solo pega, quien mira y quien se queda quieto. Son las líneas `TACTICA`. Falla si a quien solo pega le sale más barato que sepan, si mirar no compensa o si alguno le quita a quien está quieto un cuarto más que antes.

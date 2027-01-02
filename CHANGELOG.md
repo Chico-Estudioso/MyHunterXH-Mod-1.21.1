@@ -224,7 +224,8 @@ Quién es cada cual, y qué falta todavía: [`SKINS.md`](docs/blockbench/SKINS.m
 - **Se cuenta en el juego:** un consejo la primera vez que tu arma no le hace nada a alguien, una parte en el Libro, y «¿Qué me falta?» de la Tarjeta ya cuenta los puños y los Hatsus de tu barra.
 - **Retoques:** los rivales del Coliseo aguantan más, las formas Armazón y Rampage pegan algo más, y a la Estatua ya no la saca de su sitio un Hatsu ni un puñetazo a pie: hay que correr.
 - **La Segunda** recupera lo que le quitó cada golpe que te encuentra, también si fue un Hatsu, y ya no se la aparta a empujones.
-- **Las seis alfas ya no caen en dos segundos:** entre todos tus Hatsus les quitan, como mucho, un 8 % de su vida por segundo. Los puños, el Ko y las armas de caza entran como siempre.
+- **Las seis alfas ya no caen en dos segundos:** entre todos tus Hatsus les quitan, como mucho, un 10 % de su vida por segundo. Los puños, el Ko y las armas de caza entran como siempre.
+- **Los Blue** cuentan como juntos hasta los seis bloques y medio, no cinco: encerrarlos en un cuarto pequeño sirve siempre. Y tienen algo menos de vida.
 
 ## [0.162.0] — 2027-01-01 — Los cazadores furtivos (#376)
 

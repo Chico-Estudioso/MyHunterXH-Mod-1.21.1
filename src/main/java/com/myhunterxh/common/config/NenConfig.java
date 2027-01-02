@@ -2380,9 +2380,9 @@ public final class NenConfig {
         dossierDoors = b.comment("Siete Puertas: marcas que deja.").defineInRange("doors", 6, 1, 12);
         dossierLeaving = b.comment("Siete Puertas: lo que le llega de un golpe mientras le quede una marca (0-1).").defineInRange("leaving", 0.7, 0.0, 1.0);
         dossierHop = b.comment("Siete Puertas: cada cuantos ticks sale por otra marca.").defineInRange("hop_ticks", 100, 20, 1200);
-        dossierBrothers = b.comment("Los Blue: la vida de cada uno, por la de quien viene solo.").defineInRange("brothers", 0.5, 0.05, 10.0);
+        dossierBrothers = b.comment("Los Blue: la vida de cada uno, por la de quien viene solo.").defineInRange("brothers", 0.4, 0.05, 10.0);
         dossierShared = b.comment("Los Blue: lo que le llega al que esta lejos de un golpe a otro (0-1).").defineInRange("shared", 0.5, 0.0, 1.0);
-        dossierApart = b.comment("Los Blue: a cuantos bloques deja de estar cerca.").defineInRange("apart", 5.0, 1.0, 32.0);
+        dossierApart = b.comment("Los Blue: a cuantos bloques deja de estar cerca. De esquina a esquina de un cuarto de cinco por cinco hay 6.").defineInRange("apart", 6.5, 1.0, 32.0);
         dossierStill = b.comment("La Estatua: lo que llega de un golpe dentro de su circulo (0-1).").defineInRange("still", 0.4, 0.0, 1.0);
         dossierNudge = b.comment("La Estatua: lo que la mueve un golpe a pie, de lo que la mueve uno a la carrera (0-1).").defineInRange("nudge", 0.2, 0.0, 1.0);
         dossierPush = b.comment("La Estatua: lo que la mueve un golpe a la carrera.").defineInRange("push", 0.55, 0.0, 4.0);
@@ -3111,7 +3111,7 @@ public final class NenConfig {
         alphaRest = b.comment("Ticks entre dos golpes (dos tercios por debajo de media vida)").defineInRange("rest_ticks", 26, 4, 400);
         alphaBackMinutes = b.comment("Minutos de juego hasta que vuelve una alfa vencida").defineInRange("back_minutes", 20, 0, 10000);
         alphaXpPerLevel = b.comment("XP de Cazador al vencer a una, por nivel suyo").defineInRange("xp_per_level", 1.5, 0.0, 1000.0);
-        alphaHatsuMost = b.comment("Parte de su vida que le quitan como mucho entre todos los Hatsus en un segundo (1: sin tope)").defineInRange("hatsu_per_second", 0.08, 0.01, 1.0);
+        alphaHatsuMost = b.comment("Parte de su vida que le quitan como mucho entre todos los Hatsus en un segundo (1: sin tope)").defineInRange("hatsu_per_second", 0.1, 0.01, 1.0);
         b.pop();
         b.comment("Lo que da cada armadura de caza entera, con las cuatro piezas en SS").push("gear");
         huntBeastDamage = b.comment("Fiera: dano de los golpes").defineInRange("beast_damage", 0.16, 0.0, 5.0);
