@@ -1,5 +1,6 @@
 package com.myhunterxh.nen.system;
 
+import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.Boss;
 import com.myhunterxh.entity.NenMentor;
@@ -7,6 +8,9 @@ import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.NenControl;
 import com.myhunterxh.hatsu.custom.CustomHatsuCast;
+import com.myhunterxh.hunt.Prey;
+import com.myhunterxh.hunt.PreyBook;
+import com.myhunterxh.items.HuntWeaponItem;
 import com.myhunterxh.items.Lent;
 import com.myhunterxh.items.NenImbuedItem;
 import com.myhunterxh.nen.NenTechnique;
@@ -21,6 +25,9 @@ import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
@@ -30,7 +37,8 @@ import org.jetbrains.annotations.Nullable;
  * nada; con Shu, algo más; el puño, más que las dos, y cada golpe que llega devuelve aura para el siguiente Hatsu. Un Hatsu hace siempre lo suyo. Y de una vez, un
  * arma nunca le quita más que un puñetazo: ni con Filo V, ni cayéndole encima con una maza.
  *
- * <p>Contra quien no usa el Nen no cambia nada, y contra quien lo está aprendiendo, casi nada. Solo cuenta para lo que pega quien juega.</p>
+ * <p>Contra quien no usa el Nen no cambia nada, y contra quien lo está aprendiendo, casi nada. Un arma de caza, contra lo que se caza, entra entera: para eso se hace.
+ * Solo cuenta para lo que pega quien juega.</p>
  */
 public final class Weight {
 
@@ -104,6 +112,11 @@ public final class Weight {
         return cap == null && Boss.is(who) ? 1.0F : 0.0F;
     }
 
+    /** ¿Va a pegarle a una presa con un arma de caza? Las alfas y las presas gigantes llevan aura, pero para ellas se hizo. Las personas no son presas. */
+    public static boolean isHunting(ServerPlayer p, LivingEntity target) {
+        return (using == null ? p.getMainHandItem() : using).getItem() instanceof HuntWeaponItem && PreyBook.of(target) instanceof Prey prey && prey.kind() != Prey.Kind.PERSON;
+    }
+
     public static float mastery(int level) {
         float from = cfg().weightFrom.get(), full = Math.max(from + 1, cfg().weightFull.get());
         return Math.max(0.0F, Math.min(1.0F, (level - from) / (full - from)));
@@ -113,6 +126,12 @@ public final class Weight {
 
     /** Por cuánto se multiplica un golpe. */
     public static float factor(Kind kind, LivingEntity target) { return factor(kind, mastery(target)); }
+
+    /** Lo mismo, con lo que lleva ahora en la mano. */
+    public static float factorNow(ServerPlayer p, LivingEntity target) {
+        Kind with = inHand(p);
+        return with != Kind.FIST && isHunting(p, target) ? 1.0F : factor(with, target);
+    }
 
     public static float factor(Kind kind, float mastery) {
         double whole = switch (kind) {
@@ -126,7 +145,9 @@ public final class Weight {
 
     /** Lo que entra de un golpe suyo de {@code whole}. */
     public static float lands(ServerPlayer p, LivingEntity target, DamageSource source, float whole) {
-        return (float) lands(of(p, source), whole, NenAttributes.punch(p, NenCapabilityProvider.get(p)), mastery(target));
+        Kind with = of(p, source);
+        if ((with == Kind.SHU || with == Kind.ARM) && !(source.getDirectEntity() instanceof AbstractArrow) && isHunting(p, target)) return whole;
+        return (float) lands(with, whole, NenAttributes.punch(p, NenCapabilityProvider.get(p)), mastery(target));
     }
 
     /** {@code punch}: lo que pega quien da el golpe de un puñetazo con aura. Es el tope de un arma. */
@@ -144,11 +165,22 @@ public final class Weight {
     /** Lo que suma el aura a un puñetazo a ese nivel. */
     public static double fist(int level) { return cfg().weightFistBase.get() + cfg().weightFistLevel.get() * level; }
 
+    /**
+     * Lo rápido que golpea por su linaje, su reliquia, su talismán, su Agilidad o una pieza: 1 es lo normal. A un arma le da más golpes. A puño no cabe ninguno más, que
+     * Minecraft no deja entrar más de dos por segundo y ya los da: ahí es aura, más o menos en cada uno.
+     */
+    public static double pace(LivingEntity who) {
+        AttributeInstance speed = who.getAttribute(Attributes.ATTACK_SPEED);
+        double pace = 1;
+        if (speed != null) for (AttributeModifier m : speed.getModifiers()) if (m.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_BASE && m.id().getNamespace().equals(MyHunterXH.MOD_ID)) pace += m.amount();
+        return Math.max(0, pace);
+    }
+
     /** El aura que devuelve un golpe suyo que llega, con lo que lleve en la mano y en la postura en la que esté. */
     public static float auraBack(ServerPlayer p, INenCapability cap) {
         // Mientras percibe con En no recupera, y ni el ayuno ni los nodos cerrados dejan entrar nada.
         if (!cap.isNenActivated() || cap.getActiveTechnique() == NenTechnique.ZETSU || cap.isEnActive() || CustomHatsuCast.isNenFast(cap) || AuraEye.isClosed(cap)) return 0.0F;
-        double part = inHand(p) != Kind.FIST ? cfg().weightAuraArm.get() : cap.getActiveTechnique() == NenTechnique.REN ? cfg().weightAuraRen.get() : 1;
+        double part = inHand(p) != Kind.FIST ? cfg().weightAuraArm.get() : pace(p) * (cap.getActiveTechnique() == NenTechnique.REN ? cfg().weightAuraRen.get() : 1);
         return (float) (cfg().weightAura.get() * part) * Races.auraFactor(p, cap);
     }
 

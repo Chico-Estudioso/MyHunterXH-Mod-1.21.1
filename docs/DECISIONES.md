@@ -96,13 +96,11 @@ Los tres lotes están [guardados y mirados](blockbench/SKINS.md): ahí dice qui�
 
 ## 10. Lo que pesa cada cosa en una pelea
 
-✅ **Decidido el 2027-01-01, y es regla fija del mod: primero los Hatsus, después los puños con una postura, y lo último las armas.** Está hecho, sin jugar: [`BALANCE.md`](../BALANCE.md) §46. De hacerlo salen tres preguntas:
+✅ **Decidido el 2027-01-01, y es regla fija del mod: primero los Hatsus, después los puños con una postura, y lo último las armas.** Está hecho, sin jugar: [`BALANCE.md`](../BALANCE.md) §46. De hacerlo queda una pregunta:
 
 | | Pregunta | Lo que haría |
 |---|---|---|
 | **PE1** | Con la barra de Hatsus entera, un enemigo suelto te cuesta un 5 % de la vida, en cuentas. Ya era así: la dificultad se eligió contando solo la espada. ¿Los subo? | Nada hasta que lo juegues. Con un solo Hatsu cuesta entre el 9 y el 17 % |
-| **PE2** | Las armas de caza también pesan poco contra las alfas y las presas gigantes, que llevan aura. ¿Ahí deberían servir enteras, que para eso se hacen? | Sí: solo las de caza, y solo contra presas. Ahora no es así |
-| **PE3** | La velocidad al golpear del linaje Netero, de la reliquia de Illumi y del talismán del Transmutador no le hace nada al puño, que ya da los dos golpes por segundo que deja Minecraft. ¿La cambio a puño por otra cosa? | Que a puño devuelva más aura por golpe, en la misma parte |
 
 ## Cerradas hace poco
 
@@ -111,6 +109,8 @@ El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que queda
 - ✅ **Las Maus** (2027-01-01): 24, cuatro por tipo; se llevan todas, se eligen con la rueda y se lanzan con la 9; una recarga para todas; un material por tipo; y se quitan las dos que podía llevar cualquiera. Los números son propuesta mía y se afinan jugando: [`DISENO-MAU.md`](DISENO-MAU.md). Sin hacer.
 - ✅ **FU1 a FU3** (2027-01-02): la gente los llama cazadores furtivos y, al vencer a la jefa, descubres que son el **Cártel Ámbar**. Van por su cuenta: cazan bestias y Cazadores por dinero, y no le deben nada a nadie. Ella es solo «la jefa», y los suyos se quedan con su papel hasta que les pongas nombre. Hecho: [`DISENO-FURTIVOS.md`](DISENO-FURTIVOS.md#quiénes-son).
 - ✅ **La pista de Luna Fall** (2027-01-02): «Aprobó, y nadie recuerda su cara.» Hecho.
+- ✅ **PE2 y PE3** (2027-01-02): las armas de caza entran enteras contra lo que se caza, aunque lleve aura, y contra personas y jefes pesan como las demás. Lo que te hace golpear más rápido, a puño te devuelve más aura por golpe. Hecho: [`BALANCE.md`](../BALANCE.md) §46.
+- ✅ **La #374, «Nen Reborn»** (2027-01-02): entra detrás de la #371.
 - ✅ **SP1 a SP4** (2027-01-01): [saber pelear](DISENO-RIVALES.md#saber-pelear) es para todos los enemigos corrientes, según su nivel. Los instructores y el Coliseo también, [cada uno con lo suyo](DISENO-MAESTRIA.md#3-los-instructores); la historia de los instructores y sus misiones se quedan pase lo que pase. Su técnica sigue saliendo cada 8 a 14 segundos, y lo corregido es el texto. Y lo que sabe cada uno se ve en la Tarjeta y con el Gyo. Hecho.
 - ✅ **V1** (2027-01-01): La Vena se para mientras avisa su carrera, y se le puede pegar. Hecho.
 - ✅ **GL1 y LE1 a LE3** (2027-01-01): los nombres de los golpes letales, desde cuándo se escriben letras, quién puede lanzar un Hatsu escrito y las seis letras se quedan como están.

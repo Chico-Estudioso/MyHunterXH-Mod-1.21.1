@@ -328,7 +328,7 @@ public final class Escort {
     /** Un golpe: la parte que le toca de lo que has pegado tú, y nunca el último. */
     private void strike(ServerPlayer p, LivingEntity e, boolean ranged) {
         // Si no has pegado desde el último, lo que pegarías a mano: nunca más de su parte.
-        float amount = (float) Math.max(owed, share(who) * p.getAttributeValue(Attributes.ATTACK_DAMAGE) * Weight.factor(Weight.inHand(p), e));
+        float amount = (float) Math.max(owed, share(who) * p.getAttributeValue(Attributes.ATTACK_DAMAGE) * Weight.factorNow(p, e));
         owed = 0;
         body.triggerAnim(ranged ? "cast" : "attack");
         if (ranged) line(e);

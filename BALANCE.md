@@ -1478,9 +1478,10 @@ Con la barra entera ya costaba lo mismo antes de esto. **Quien siga solo con la 
 |---|---|
 | Talismán del Potenciador, reliquias, linaje Krueger, Fuerza de las cartas y de los Hatsus | Suman lo mismo a los dos y al puño le luce más: a nivel 100, la reliquia de Meruem es un 65 % más a puño |
 | Puño certero, Puños de brasa, Jajanken y la marca de las Letras | Mejor que antes: el puño ya pega |
-| **Velocidad al golpear:** linaje Netero, reliquia de Illumi, talismán del Transmutador y Agilidad | **Corta.** A puño no hace nada: Minecraft no deja entrar más de dos golpes por segundo, y el puño ya los da. Solo le sirve al arma |
-| **Taladro en el brazo y Mandíbula ancha** | **Pasadas.** Su pega es golpear más despacio, y por lo mismo a puño no se nota |
-| **Armas de caza, su temple, Filo y la maza** | **Cortas** contra quien domina el Nen, y también contra las alfas y las presas gigantes, que llevan aura. Contra lo demás, enteras |
+| **Velocidad al golpear:** linaje Netero, reliquias de Illumi y de Neferpitou, talismán del Transmutador y Agilidad | A un arma, más golpes. **A puño, más aura por golpe**, en la misma parte: Minecraft no deja entrar más de dos por segundo y ya los da. Con el linaje Netero, un puñetazo devuelve 5 de aura en vez de 4 (decidido por el autor, PE3) |
+| **Taladro en el brazo y Mandíbula ancha** | Su pega es golpear más despacio. A puño se paga igual: cada golpe devuelve esa parte menos de aura |
+| **Armas de caza y su temple** | **Enteras contra lo que se caza**, también contra las alfas y las presas gigantes, que llevan aura (decidido por el autor, PE2). Contra personas y jefes, como cualquier arma |
+| Filo y la maza | Cortas contra quien domina el Nen. Contra lo demás, enteras |
 | Flechas, ballesta, tridente, maza y lo propio de las cuatro armas del mod | Pesan como el arma que las lanza |
 | El Ko | Igual |
 | Lo que se hace con aura: la hoja de la mano y las espinas | Pesan como el puño |

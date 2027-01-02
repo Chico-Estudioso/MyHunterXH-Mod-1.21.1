@@ -1412,6 +1412,8 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T740 | La jefa de los furtivos | #NUEVO | 🔀 | `/hxh furtivos jefa` y gánale. ¿Se entiende que son el Cártel Ámbar? ¿Cambia el nombre de la misión? ¿Te gusta la frase de la lista de encargos? |
 | T741 | Komonrra y Porporoncho Sharp | #NUEVO | 🔀 | `/hxh instructor komonrra` y `/hxh instructor porporoncho_sharp`. Ahora cada skin va con su nombre: ¿pegan con su casa y con lo que dicen? |
 | T742 | Hilo de vida y Pulso perfecto | #NUEVO | 🔀 | Con Sosta y con Ínfernal, su segunda técnica. ¿Pega que la enseñe cada cual? |
+| T743 | Cazar con un arma de caza | #NUEVO | 🔀 | Una alfa, solo con tu arma de caza, y luego otra con la barra de Hatsus. ¿Sirve el arma sin dejar de lado los Hatsus? |
+| T744 | Golpear rápido, a puño | #NUEVO | 🔀 | Con el linaje Netero o la reliquia de Illumi, pelea a puño. ¿Se nota que recuperas más aura? |
 | T746 | Los ocho con cara nueva | #NUEVO | 🔀 | Con sus huevos, en creativo. ¿Se distinguen de lejos? ¿Se ve a la primera quién es enemigo? |
 | T747 | El carretero y el subastador | #NUEVO | 🔀 | `/hxh capitulo 5` y `/hxh capitulo 8`. ¿Se nota que no son un mercader más? En una casa de subastas que ya hubieras visto, ¿cambia? |
 | T748 | Los de las tramas | #NUEVO | 🔀 | Con la [lámina](blockbench/SKINS.md#el-tercer-lote) delante, ¿le va a cada uno la que le he puesto? ¿Alguno pierde algo que te gustaba? |
@@ -1551,7 +1553,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Cómo queda, en cuentas:** a nivel 40, en un minuto y contra quien domina el Nen, los Hatsus hacen dos tercios del daño. Solo a puño se hace un 67 % más que solo con la espada, y la espada hace el 28 % de lo que hacía.
 - **Lo que no cuadra:** a nivel 20 los Hatsus se quedan por debajo de la mitad en un minuto, porque hay dos o tres y poca aura. Y quien lanza sin pegar se queda seco.
 - **Las pruebas ya no pelean solo con la espada.** Todas usan la misma mano, que lanza lo que esa persona podría tener y pega entre medias. Ninguna pide menos que antes, salvo los topes de la fusión y de las formas, que ahora se comparan con una barra entera.
-- **Preguntas para el autor:** PE1 a PE3, en [`DECISIONES.md`](DECISIONES.md#10-lo-que-pesa-cada-cosa-en-una-pelea).
+- **Pregunta para el autor:** PE1, en [`DECISIONES.md`](DECISIONES.md#10-lo-que-pesa-cada-cosa-en-una-pelea).
 - **Falta:** todo lo medido. Mirar las líneas `PESO`, `JEFE`, `GIGANTE`, `COLISEO`, `TORNEO`, `EXPEDIENTE`, `SUELTO`, `ESCUADRON`, `ALFA JUGADA`, `PAREJA`, `FUSION` y `FORMA` de la CI, y jugarlo (T671 a T674).
 
 ### 2027-01-01 — Las skins del autor, repasadas (#371)

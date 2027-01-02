@@ -20,6 +20,9 @@ import com.myhunterxh.giant.GiantKind;
 import com.myhunterxh.hatsu.HatsuSheets;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.MentorRank;
+import com.myhunterxh.hunt.Prey;
+import com.myhunterxh.hunt.PreyBook;
+import com.myhunterxh.items.HuntWeaponItem;
 import com.myhunterxh.items.NenImbuedItem;
 import com.myhunterxh.nen.HunterAttribute;
 import com.myhunterxh.nen.NenTier;
@@ -50,6 +53,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -84,12 +88,13 @@ public final class RivalSheets {
      * @param senses    parte de Percepción que no depende de la distancia, 0-100
      * @param common    nivel con el que cuenta para tus reflejos ({@link Reflex}), o -1 si no es de los corrientes
      * @param street    true si es de la calle: aunque lleve aura no la domina, y un arma le hace lo de siempre
+     * @param prey      true si se caza: un arma de caza le hace lo de siempre
      */
     private record Stats(double health, double maxHealth, double attack, double speed, double follow,
-                         int level, boolean aura, double maxAura, double hatsu, int castTicks, int senses, int common, boolean street) {
+                         int level, boolean aura, double maxAura, double hatsu, int castTicks, int senses, int common, boolean street, boolean prey) {
 
         /** Como antes de que nadie le tocara. */
-        Stats fresh() { return new Stats(maxHealth, maxHealth, attack, speed, follow, level, aura, maxAura, hatsu, castTicks, senses, common, street); }
+        Stats fresh() { return new Stats(maxHealth, maxHealth, attack, speed, follow, level, aura, maxAura, hatsu, castTicks, senses, common, street, prey); }
     }
 
     // ── De dónde salen los números ────────────────────────────────────────────
@@ -105,20 +110,22 @@ public final class RivalSheets {
             double strike = attack * cfg.tenOffenseMultiplier.get() * cfg.combatDamageTen.get()
                     * NenProgression.nenDamageScale(cap.getHunterLevel());
             return new Stats(e.getHealth() * m.toughness(), e.getMaxHealth() * m.toughness(), attack, speed, follow,
-                    cap.getHunterLevel(), true, cap.getMaxAura(), strike, BOSS_CAST, rankSenses(m.getMentorRank()), -1, false);
+                    cap.getHunterLevel(), true, cap.getMaxAura(), strike, BOSS_CAST, rankSenses(m.getMentorRank()), -1, false, false);
         }
         if (e instanceof NenMentor m) {
             return new Stats(e.getHealth() * m.toughness(), e.getMaxHealth() * m.toughness(), attack, speed, follow, 0, false, 0,
                     attack * NenConfig.COMMON.mentorHatsuDamageFactor.get(), m.hatsuIntervalTicks(),
-                    rankSenses(m.getMentorRank()), -1, false);
+                    rankSenses(m.getMentorRank()), -1, false, false);
         }
         INenCapability cap = NenCapabilityProvider.getOrNull(e);
         boolean nen = cap != null && cap.isNenUnlocked();
         int cast = e instanceof com.myhunterxh.hunt.alpha.AlphaEntity ? ALPHA_MOVE : nen && e instanceof WorldNpcEntity ? NenCombatGoal.AVERAGE_INTERVAL : 0;
         return new Stats(e.getHealth(), e.getMaxHealth(), attack, speed, follow, nen ? cap.getHunterLevel() : 0,
                 nen && (cap.isNenActivated() || e instanceof WorldNpcEntity w && w.knack() instanceof Awakening), nen ? cap.getMaxAura() : 0, 0, cast, nen ? cap.getHunterLevel() : 0,
-                e instanceof WorldNpcEntity npc && FoeGrowth.isCommon(npc) ? FoeGrowth.level(npc) : -1, FoeGrowth.isStreet(e));
+                e instanceof WorldNpcEntity npc && FoeGrowth.isCommon(npc) ? FoeGrowth.level(npc) : -1, FoeGrowth.isStreet(e), isPrey(PreyBook.of(e)));
     }
+
+    private static boolean isPrey(@Nullable Prey prey) { return prey != null && prey.kind() != Prey.Kind.PERSON; }
 
     /** Su nivel de Nen, o 0 si no lo usa. */
     public static int levelOf(LivingEntity e) { return ofEntity(e).level; }
@@ -137,14 +144,14 @@ public final class RivalSheets {
             return new Stats(s.health(), s.health(), s.attack(), s.speed(), follow, 0, false, 0,
                     s.attack() * NenConfig.COMMON.mentorHatsuDamageFactor.get(),
                     (int) (NenConfig.COMMON.mentorHatsuIntervalTicks.get() * prof.hatsuIntervalMult() * NenConfig.COMMON.rivalPace.get()),
-                    rankSenses(mentor.rank()), -1, false);
+                    rankSenses(mentor.rank()), -1, false, false);
         }
         com.myhunterxh.hunt.alpha.AlphaKind alpha = com.myhunterxh.hunt.alpha.AlphaKind.byId(entry.id());
         if (alpha != null) {
             int level = com.myhunterxh.hunt.alpha.AlphaEntity.levelAgainst(alpha, me.getHunterLevel());
             double hp = com.myhunterxh.hunt.alpha.AlphaEntity.healthAt(alpha, level);
             return new Stats(hp, hp, com.myhunterxh.hunt.alpha.AlphaEntity.attackAt(alpha, level), alpha.speed, follow, level, true,
-                    NenProgression.maxAuraForLevel(level), 0, ALPHA_MOVE, level, -1, false);
+                    NenProgression.maxAuraForLevel(level), 0, ALPHA_MOVE, level, -1, false, true);
         }
         ModWorldNpcs.NpcDef def = ModWorldNpcs.npcDef(entry.id());
         FoeGrowth.Grown now = def != null ? FoeGrowth.preview(entry.id(), def, me) : new FoeGrowth.Grown(0, false, 1.0, 1.0);
@@ -153,7 +160,7 @@ public final class RivalSheets {
         double hp = attr(base, Attributes.MAX_HEALTH) * now.health();
         return new Stats(hp, hp, attr(base, Attributes.ATTACK_DAMAGE) * now.attack(), attr(base, Attributes.MOVEMENT_SPEED), follow,
                 level, nen, nen ? NenProgression.maxAuraForLevel(level) : 0, 0,
-                nen ? NenCombatGoal.AVERAGE_INTERVAL : 0, level, FoeGrowth.isCommon(entry.id()) ? now.level() : -1, FoeGrowth.isCommon(entry.id()) && !def.hasNen());
+                nen ? NenCombatGoal.AVERAGE_INTERVAL : 0, level, FoeGrowth.isCommon(entry.id()) ? now.level() : -1, FoeGrowth.isCommon(entry.id()) && !def.hasNen(), isPrey(PreyBook.of(type)));
     }
 
     /** Los mentores no llevan nivel de Nen: su rango hace de nivel (un tercio de 100 por rango). */
@@ -197,14 +204,14 @@ public final class RivalSheets {
     // ── Quien mira ────────────────────────────────────────────────────────────
 
     /** Con qué se cuenta de quien mira. Se cambia una cosa, se vuelven a echar las cuentas y así se sabe qué le falta. */
-    private record Self(INenCapability cap, double health, double bare, double weapon, double channel, boolean coated, int hatsus, double armor, double toughness, double guard) {
+    private record Self(INenCapability cap, double health, double bare, double weapon, double channel, boolean coated, boolean hunting, int hatsus, double armor, double toughness, double guard) {
 
         static Self of(Player me, INenCapability cap) {
             ItemStack weapon = RivalSheets.weapon(me);
             double bare = me.getAttributeValue(Attributes.ATTACK_DAMAGE) - gives(me.getMainHandItem(), Attributes.ATTACK_DAMAGE) - NenAttributes.fistNow(me);
             long now = me.level().getGameTime();
             return new Self(cap, me.getMaxHealth() + me.getAbsorptionAmount(), bare, bare + gives(weapon, Attributes.ATTACK_DAMAGE), NenImbuedItem.channelingFactor(weapon, now),
-                    NenImbuedItem.isImbued(weapon, now), hitting(cap),
+                    NenImbuedItem.isImbued(weapon, now), weapon.getItem() instanceof HuntWeaponItem, hitting(cap),
                     me.getAttributeValue(Attributes.ARMOR), me.getAttributeValue(Attributes.ARMOR_TOUGHNESS), HunterAttributes.auraDefense(me, cap));
         }
 
@@ -213,14 +220,14 @@ public final class RivalSheets {
             return (int) cap.getEquippedHatsus().stream().filter(id -> !id.isEmpty() && cap.hasLearnedHatsu(id) && !(HatsuSheets.get(id) instanceof HatsuSheets.Sheet s && s.isAlone())).count();
         }
 
-        Self armed(double more, double channel) { return new Self(cap, health, bare, weapon + more, channel, false, hatsus, armor, toughness, guard); }
-        Self clad(double more, double tougher) { return new Self(cap, health, bare, weapon, channel, coated, hatsus, armor + more, toughness + tougher, guard); }
-        Self casting(int many) { return new Self(cap, health, bare, weapon, channel, coated, many, armor, toughness, guard); }
+        Self armed(double more, double channel) { return new Self(cap, health, bare, weapon + more, channel, false, false, hatsus, armor, toughness, guard); }
+        Self clad(double more, double tougher) { return new Self(cap, health, bare, weapon, channel, coated, hunting, hatsus, armor + more, toughness + tougher, guard); }
+        Self casting(int many) { return new Self(cap, health, bare, weapon, channel, coated, hunting, many, armor, toughness, guard); }
 
         /** Con otro nivel u otros atributos. */
         Self grown(Player me, INenCapability now) {
             double more = NenConfig.COMMON.attrEnduranceHealth.get() * (HunterAttributes.frac(now, HunterAttribute.RESISTENCIA) - HunterAttributes.frac(cap, HunterAttribute.RESISTENCIA));
-            return new Self(now, health + more, bare, weapon, channel, coated, hatsus, armor, toughness, HunterAttributes.auraDefense(me, now));
+            return new Self(now, health + more, bare, weapon, channel, coated, hunting, hatsus, armor, toughness, HunterAttributes.auraDefense(me, now));
         }
     }
 
@@ -242,7 +249,8 @@ public final class RivalSheets {
         double aura = cfg.tenOffenseMultiplier.get() * (foe.aura ? cfg.combatDamageTen.get() : cfg.combatDamageNoNen.get()) * NenProgression.nenDamageScale(level) * (1.0 - foeResist);
         // Un instructor lo domina tanto como quien va a por él.
         float mastery = foe.street ? 0 : foe.aura || foe.hatsu > 0 ? Weight.mastery(foe.hatsu > 0 ? Math.max(foe.level, level) : foe.level) : 0;
-        double punch = me.bare + Weight.fist(level), fist = punch * Weight.factor(Weight.Kind.FIST, mastery), arm = Weight.lands(me.coated ? Weight.Kind.SHU : Weight.Kind.ARM, me.weapon, punch, mastery);
+        double punch = me.bare + Weight.fist(level), fist = punch * Weight.factor(Weight.Kind.FIST, mastery), arm = me.hunting && foe.prey ? me.weapon
+                : Weight.lands(me.coated ? Weight.Kind.SHU : Weight.Kind.ARM, me.weapon, punch, mastery);
         return Math.max(0.5, Math.min(inTime(me, foe, aura, arm, me.channel, cfg.cmpMyHits.get(), cfg.weightAuraArm.get(), opens),
                 inTime(me, foe, aura, fist, 1.0, cfg.weightCardFists.get(), 1.0, opens)));
     }

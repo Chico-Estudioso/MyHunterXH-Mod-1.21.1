@@ -61,6 +61,8 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Dos Hatsus más se pueden aprender:** Hilo de vida, con Sosta, y Pulso perfecto, con Ínfernal.
 - **Ganar a Furnadoom da experiencia:** 300 de XP de Cazador, una vez por mundo.
 - **La pista de Luna Fall** en la foto del Examen dice ahora «Aprobó, y nadie recuerda su cara.»
+- **Las armas de caza sirven para cazar:** les entran enteras a las alfas y a las presas gigantes, que llevan aura. Contra personas y jefes siguen pesando poco.
+- **Golpear más rápido también sirve a puño:** el linaje Netero, las reliquias de Illumi y Neferpitou, el talismán del Transmutador y la Agilidad hacen que cada puñetazo devuelva más aura. Las dos piezas que te hacen golpear más despacio, menos.
 - **La Burbuja tiembla donde le da cada flecha,** y el vapor del Cañón del núcleo dura lo que dura el calor.
 
 ## [0.170.0] — 2027-01-01 — Furnadoom, la máquina de la Caldera apagada (#NUEVO)

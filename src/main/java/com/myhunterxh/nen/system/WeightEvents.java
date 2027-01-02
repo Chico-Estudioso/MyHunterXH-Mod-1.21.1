@@ -30,10 +30,10 @@ public final class WeightEvents {
         Weight.Kind kind = Weight.of(p, event.getSource());
         if (kind == Weight.Kind.HATSU) return;
         if (target instanceof WorldNpcEntity foe) FoeGrowth.meet(foe, p); // ya con el nivel con el que va a pelear
-        float factor = Weight.factor(kind, target);
-        if (factor == 1.0F) return;
-        event.setAmount(Weight.lands(p, target, event.getSource(), event.getAmount()));
-        if (kind != Weight.Kind.FIST && factor < BARELY && !p.getMainHandItem().isEmpty() && NenCapabilityProvider.get(p).isNenUnlocked()) Tutorial.once(p, "weight", "tutorial.myhunterxh.weight");
+        float whole = event.getAmount(), lands = Weight.lands(p, target, event.getSource(), whole);
+        if (lands == whole) return;
+        event.setAmount(lands);
+        if (kind != Weight.Kind.FIST && lands < BARELY * whole && !p.getMainHandItem().isEmpty() && NenCapabilityProvider.get(p).isNenUnlocked()) Tutorial.once(p, "weight", "tutorial.myhunterxh.weight");
     }
 
     @SubscribeEvent

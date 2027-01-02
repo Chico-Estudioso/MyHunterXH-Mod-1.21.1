@@ -3,8 +3,14 @@ package com.myhunterxh.gametest;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
+import com.myhunterxh.common.registry.ModEntities;
+import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.gametest.Hand.Plan;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hunt.Grade;
+import com.myhunterxh.hunt.HuntForge;
+import com.myhunterxh.hunt.alpha.AlphaEntity;
+import com.myhunterxh.hunt.alpha.AlphaKind;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -23,9 +29,12 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.ItemStack;
@@ -344,6 +353,33 @@ public final class WeightTests {
         helper.succeed();
     }
 
+    /** Un arma de caza entra entera contra lo que se caza, lleve el aura que lleve. Contra una persona o un jefe pesa como cualquier otra, y una espada no caza. */
+    @GameTest(template = FLOOR, batch = "peso_reglas", timeoutTicks = 200)
+    public static void huntingWeaponsAreForHunting(GameTestHelper helper) {
+        ServerPlayer p = HappeningTests.join(helper, 60);
+        Mob master = dummy(helper.getLevel(), p.position().add(0, 0, 2), 60);
+        AlphaEntity alpha = Objects.requireNonNull(ModEntities.ALPHAS.get(AlphaKind.WOLF).get().create(helper.getLevel()));
+        alpha.setPos(p.position().add(3, 0, 2));
+        alpha.setNoAi(true);
+        helper.getLevel().addFreshEntity(alpha);
+        alpha.setTarget(p);
+        Stances.enter(p, NenCapabilityProvider.get(p), NenTechnique.TEN);
+        check(helper, Weight.mastery(alpha) == 1, "La alfa no domina el Nen: " + Weight.mastery(alpha));
+        for (boolean hunting : new boolean[] {true, false}) {
+            hold(p, hunting ? HuntForge.finish(new ItemStack(ModItems.HUNT_WEAPONS.get("claw_blade").get()), Grade.SS) : new ItemStack(Items.DIAMOND_SWORD));
+            ready(p);
+            DamageSource blow = p.damageSources().playerAttack(p);
+            float prey = Weight.factorNow(p, alpha), person = Weight.factorNow(p, master);
+            check(helper, person == Weight.factor(Weight.Kind.ARM, 1.0F), "Contra quien domina el Nen no pesa como un arma: " + person);
+            check(helper, prey == (hunting ? 1.0F : person), (hunting ? "El arma de caza" : "La espada") + " le entra a la alfa en un " + Math.round(100 * prey) + " %");
+            Weight.with(p.getMainHandItem(), () -> check(helper, hunting == (Weight.lands(p, alpha, blow, 1_000) == 1_000), "De mil, a la alfa le entran " + Weight.lands(p, alpha, blow, 1_000)));
+        }
+        alpha.discard();
+        master.discard();
+        p.server.getPlayerList().remove(p);
+        helper.succeed();
+    }
+
     /** Cada golpe que llega devuelve aura: más a puño que con un arma, una vez cada medio segundo, y nunca de quien no pelea. */
     @GameTest(template = FLOOR, batch = "peso_reglas", timeoutTicks = 400)
     public static void blowsGiveAuraBack(GameTestHelper helper) {
@@ -360,7 +396,7 @@ public final class WeightTests {
         helper.startSequence()
                 .thenExecute(() -> {
                     fist[0] = back(p, master);
-                    check(helper, Math.abs(fist[0] - whole) < 0.1, "Un puñetazo devuelve " + fist[0] + " de aura");
+                    check(helper, Math.abs(fist[0] - whole * Weight.pace(p)) < 0.1, "Un puñetazo devuelve " + fist[0] + " de aura");
                     float again = back(p, master);
                     check(helper, again == 0, "Dos golpes seguidos devuelven aura los dos: " + again);
                 })
@@ -374,7 +410,16 @@ public final class WeightTests {
                 })
                 .thenIdle(20)
                 .thenExecute(() -> {
+                    // Más rápido por su linaje o su reliquia: a puño, la misma parte más de aura. Y más despacio, menos.
                     Stances.enter(p, cap, NenTechnique.TEN);
+                    AttributeInstance speed = Objects.requireNonNull(p.getAttribute(Attributes.ATTACK_SPEED));
+                    double was = Weight.pace(p);
+                    for (double more : new double[] {0.25, -0.13}) {
+                        speed.addTransientModifier(new AttributeModifier(MyHunterXH.id("test_pace"), more, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+                        float auras = Weight.auraBack(p, cap);
+                        speed.removeModifier(MyHunterXH.id("test_pace"));
+                        check(helper, Math.abs(auras - whole * (was + more)) < 0.1, "Con " + more + " de velocidad, un puñetazo devuelve " + auras + " de aura, y sin ella " + whole * was);
+                    }
                     hold(p, new ItemStack(Items.DIAMOND_SWORD));
                     float cut = back(p, master);
                     check(helper, cut > 0 && cut < fist[0] / 2, "Un espadazo devuelve " + cut + " de aura, y un puñetazo " + fist[0]);
