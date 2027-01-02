@@ -225,7 +225,7 @@ public final class FoeMind {
     /** Está dando su golpe fuerte ahora mismo. */
     boolean isSmashing() { return move instanceof Smash it && it.isLanding(); }
     /** Ve también lo que se carga con In. */
-    boolean sees() { return tactics.sees(); }
+    public boolean sees() { return tactics.sees(); }
 
     // ── Su golpe y su técnica ─────────────────────────────────────────────────
 

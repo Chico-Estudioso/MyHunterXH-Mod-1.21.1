@@ -8,9 +8,7 @@ import com.myhunterxh.entity.SceneEntity;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.foe.Poacher;
 import com.myhunterxh.foe.Pursuit;
-import com.myhunterxh.foe.Tactic;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
-import com.myhunterxh.nen.in.Unseen;
 import com.myhunterxh.nen.system.FoeGrowth;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,7 +18,6 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 import java.util.List;
 
@@ -35,8 +32,6 @@ public final class Hiding {
     /** Hasta dónde llega lo de perderte, y cada cuánto se mira. */
     private static final double RANGE = 32.0;
     private static final int EVERY = 10;
-    /** En los datos del enemigo: hasta qué tick del mundo mira con Gyo. */
-    private static final String LOOKS = "ZetsuLooks";
 
     private Hiding() {}
 
@@ -51,7 +46,7 @@ public final class Hiding {
     public static boolean misses(LivingEntity who, ServerPlayer p) {
         if (!ZetsuHandler.isSuppressed(NenCapabilityProvider.get(p))) return false;
         if (who instanceof Enemy) return true;
-        return isLoose(who) && who.getLastHurtByMob() != p && who.getPersistentData().getLong(LOOKS) < who.level().getGameTime()
+        return isLoose(who) && who.getLastHurtByMob() != p && !((WorldNpcEntity) who).mind().sees()
                 && (who.distanceTo(p) > NenConfig.COMMON.zetsuNotice.get() || !who.hasLineOfSight(p));
     }
 
@@ -80,13 +75,5 @@ public final class Hiding {
     @SubscribeEvent
     public static void onChangeTarget(final LivingChangeTargetEvent event) {
         if (event.getNewAboutToBeSetTarget() instanceof ServerPlayer p && misses(event.getEntity(), p)) event.setCanceled(true);
-    }
-
-    /** A quien sabe usar el Gyo y le dan con algo escondido, mira un rato: así no se le despista nadie. */
-    @SubscribeEvent
-    public static void onHurt(final LivingDamageEvent.Post event) {
-        if (event.getEntity() instanceof WorldNpcEntity foe && !foe.level().isClientSide() && event.getSource().getEntity() instanceof ServerPlayer && Unseen.surprises(foe)
-                && foe.mind().tactics() != null && foe.mind().tactics().known().contains(Tactic.GYO))
-            foe.getPersistentData().putLong(LOOKS, foe.level().getGameTime() + NenConfig.COMMON.tacticGyoTicks.get());
     }
 }
