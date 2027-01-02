@@ -115,7 +115,10 @@ Todas en `client/hatsu/Pieces`, ya colocadas y con su tiempo dentro.
 | **Hoyos** | En `MiragesFx`, `hollow`: un pozo pintado en el suelo que se ve hondo desde cualquier sitio, sin quitar un bloque |
 | **Trozos** | `shard` un hueso que sale volando, cae, bota y se deshace · `fall` la cuenta de esa caída |
 | **Corte** | `slash` el tajo que se queda dibujado en el aire |
-| **Hilos** | `rope` la cuerda que cuelga y culebrea · `coil` las vueltas alrededor de alguien · `join`, `steps`, `chain` los eslabones por el camino · `gum` algo que se estira y se afina · `bend` una curva |
+| **Hilos** | `line` un hilo de luz lisa por un camino · `spot` un punto de ese camino · `arc` un arco en cualquier plano · `rope` la cuerda que cuelga y culebrea · `coil` las vueltas alrededor de alguien · `join`, `steps`, `chain` los eslabones por el camino · `gum` algo que se estira y se afina · `bend` una curva |
+| **El cuerpo** | `coat` el cuerpo de quien lanza, entero de un color, por encima de la ropa: la silueta negra de un instante (Ritual de sangre, Cinco corazones) |
+| **Huellas** | `was` dónde estaba una criatura hace un rato, para dejar manchas o estela (Tinta viva) |
+| **Venas** | En `FiveHeartsFx`, `vein`: una rama que se abre en otras, y esas en otras, hasta donde haya crecido |
 | **Pájaros** | En `Bird`: `fly` volando, `perch` posado, `blind` tapándole los ojos a alguien y `shadow` su sombra por el suelo. Vale para cualquier pájaro con los huesos de `bandada.js` |
 | **Agua** | En el pintor: `water` una lámina que se repite sin que se note la junta, y `caustics` la luz que echa en el suelo. Para cualquier cúpula, ola o cortina: `BubbleFx` |
 | **Chorros** | En el pintor, `jet`: un tramo de chorro que se repite. Con cuatro lados, un prisma: `CannonFx` |
@@ -183,7 +186,7 @@ Los cuatro momentos, en segundos desde que se suelta. Los de la Roca, que son lo
 - **El peso está en la pausa.** Entre dar y reventar hay catorce centésimas en las que no se mueve nada. Es lo último que se quita.
 - **Lo pintado cambia doce veces por segundo**, a la vez que el aura. Lo que se mueve va a todos los fotogramas.
 - **El daño no se toca.** Si el juego pega al soltar y el dibujo tarda una décima, tarda el dibujo; el número sigue igual.
-- **El gesto manda.** `.charge` se queda en la última postura y `.release` empieza justo en ella. Si un Hatsu pide el suyo, se ensaya antes en `gestos.json`.
+- **El gesto manda.** `.charge` se queda en la última postura y `.release` empieza justo en ella. Si un Hatsu pide el suyo, se escribe en `gestos.py`, que llena `gestos.json`, y se ensaya antes de llevarlo al juego.
 - **Nada se corta.** Todo se cae, se deshace en lucecitas o se encoge. Lo que se queda y dura avisa antes de irse.
 
 ## Que no haya dos iguales
@@ -224,6 +227,12 @@ Cuando el autor diga que sí a uno:
 | `"pega"` `[segundo, …]` | Cuándo le pegan a él. Llega en `c.hurt` |
 | `"punto"` `[x, y, z]` | El sitio al que da, cuando no es a alguien |
 | `"paredes"` `[[x, y, z, ancho, alto, fondo], …]` | Ladrillo alrededor |
+| `"criaturas"` `[{…}, …]` | Las que saca: `modelo`, `va` `[[segundo, x, y, z], …]`, `hace` `["segundo animación", …]`, `tam`, `pecho`, `mira`, `tinte`, `cae` (cuándo deja de ser de los suyos) y `hasta` (cuándo deja de verse). Las mueve `Bicho.java` |
+| `"cabeza"` y `"ojos"`, en una criatura | Su hueso de la cabeza y dónde tiene los ojos, en píxeles. Llegan en `c.eyes` (Dos en uno) |
+| `"llega"` `[x, y, z]` | El sitio del segundo aviso, si no es el del primero |
+| `"empieza"` | En qué segundo empieza el vídeo, si lo de antes ya se ha enseñado |
+| `"muere"` | Cuándo cae quien lo recibe, como caen en Minecraft |
+| `"guarda"` `["color", …]` y `"elige"` | Lo que lleva guardado de otras veces, y cuál tiene delante. Llegan en `c.kept` y `c.front` (los corazones) |
 | `"material"` | De qué son los bloques que pone el juego: `bambu`, `oro` o `tronco`. Cuáles y cuándo lo dice `built(c)` |
 
 ### Lo que avisa el servidor
@@ -275,6 +284,9 @@ Cuando el autor diga que sí a uno:
 | `loses()` | Los que tiene se le pueden ir **de uno en uno**. Al que se rompe, cae o le llega `HatsuLook.drops`, se le quita de `c.others`, y dónde estaba y cuándo queda en `c.bites` (las copias de los Espejismos, el Hilo de vida) | No: duran todos lo mismo |
 | `gathers()` | El segundo aviso es para **uno** de los que ya tenía: ese pasa a ser el objetivo y los demás siguen en `c.others` (el rescate del Hilo de vida) | No: se olvidan |
 | `treads()` | Cuántos segundos de sus pisadas hacen falta. Llegan en `c.trod`, la última primero: `x, y, z, hace cuánto` (la zanja del Topo) | 0: ninguna |
+| `tracks()` | Cuántos segundos hace falta recordar por dónde han pasado sus criaturas. Llega en `c.tracks`, y se lee con `was` (Tinta viva) | 0: nada |
+| `poses(c)` | El gesto que mantiene mientras lo tiene puesto, cuando acaba el de lanzarlo. Puede cambiar si anda (la Flauta) | Ninguno |
+| `carries(s, c)` | Lo que se le ve puesto **mientras lo tiene elegido**, lo lance o no: `c.kept`, `c.front` y lo desplegado que va, `c.spread` (Cinco corazones) | Nada |
 | `hides(c)` | Que quien lo lanza no se dibuja: ni el cuerpo ni las manos. El nombre sí (la Niebla roja) | No |
 | `swings()` | Cuándo sale cada golpe de una tanda. Luego `c.swing(k, ladeo)` da el sitio y hacia dónde miraba **en ese momento**: lo que ya ha salido no gira con quien lanza (el Desgarro) | Ninguno |
 | `follows()` | Va con quien lo lanza aunque ya lo haya soltado | No: se queda donde lo soltó |
@@ -327,6 +339,11 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 | Al dragón se le partía el cuello al morder | La cabeza ya miraba al cielo, por donde se iba a ir | Mira hacia donde va hasta que revienta |
 | De noche, lo hecho de aura parecía de plástico | Solo brillaban los cantos | Más luz en `_glowmask`, y más todavía en lo que tiene que verse de lejos |
 | Lo enorme se veía pequeño en la foto | La cámara estaba para una persona | Su cámara en `ensayos`, a tres veces lo que alcanza |
+| Lo negro se leía como un agujero, sin forma | Casi negro puro: no se veía ni una cara | Un morado muy oscuro, que sí coge la luz (Dos en uno) |
+| Un círculo en el aire era una raya | Estaba tumbado, y la cámara a su altura | Ladeado hacia quien lo recibe y cabeceando despacio (Ritual de sangre) |
+| Por tus ojos, los hilos cruzaban la mira | Rodeaban a quien lanza, y uno caía siempre delante | Los que quedan delante se apagan (Ritual de sangre) |
+| El fogonazo tapaba la cara que tenía que verse | Iba por delante | Por detrás, y los rayos empiezan fuera de ella (Cinco corazones) |
+| `iguales` decía «distinto» de uno recién hecho | No tenía con qué compararse | Ahora sale aparte, «sin huella todavía»: se guarda con el visto bueno |
 | Un muro de cristal verde debajo de las placas | Los bloques que paran el golpe eran de cristal | Un bloque propio que no se dibuja, y el suelo del dibujo no lo cuenta |
 | La lanza, flotando encima de quien la llevaba clavada | Al abrirse el suelo, él bajaba y ella no | Desde el golpe, lo que se queda clavado va con `c.target` |
 | La figura del suelo, invisible | Los trozos de alrededor la tapaban, y el agujero se la llevaba | Flota donde estaba el suelo, y los trozos vuelan bajos |
@@ -531,6 +548,13 @@ Las tablas salen de `hatsus.json`: se cambia allí y se llama a `python ficha.py
 | Cinco corazones (`five_hearts`) | `golpe` | Maestro | Cinco corazones flotando a la espalda, como máscaras | La mano entra en el pecho sin herida y se queda el latido. Si cae, su corazón se le va, llega a tu mano y se coloca detrás de ti. Al gastarlo se le abre una cara y se deshace; si te salva, uno se te mete en el pecho y te levanta |
 
 <!-- fin de las tablas -->
+
+**Lo que falta para enganchar el lote 11**, además de los pasos de siempre:
+
+- `HatsuRenderer` tiene que llenar `c.tracks`, `c.eyes`, `c.kept`, `c.front` y `c.spread`, llamar a `carries` con quien tenga los Cinco corazones elegidos y hacer caso a `poses`.
+- En `c.kept` van los corazones por el color de su tipo. Al gastar uno o salvarse, los que tenía **antes** del aviso; al ganarlo, ya con el nuevo.
+- Los gestos `flute`, `flute_walk`, `cut`, `catch` y `revive`, a `CastFocus` y a `player_animations/generar.py`.
+- Las criaturas de Tinta, Papel y Flauta, con su propio dibujo en `ConjuredRenderer`.
 
 ### Las tres bestias de la Flauta
 

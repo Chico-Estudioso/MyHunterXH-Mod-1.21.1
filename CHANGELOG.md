@@ -11,6 +11,15 @@ implementación definido en el mega-prompt del Sistema de Nen.
 | **0.7.0** | 1.21.1 | El mod pasa a la 1.21.1. Desde el apartado 0.88.0 |
 | **0.7.1** | 1.21.1 | El In y el Gyo. Desde el apartado 0.90.0 |
 
+## [Blockbench] — 2027-01-02 — Criaturas y rituales, dibujados (todavía no en el juego)
+
+- **La Tinta viva:** un trazo de pincel que se vuelve tigre, pájaro o tres ratones, y que mancha por donde pisa.
+- **El Papel:** una hoja que se dobla sola: grulla, avión, rana o muñeco. Al llegar se desdobla y se lee lo que llevaba.
+- **La Flauta de las tres bestias:** un tambor, una trompeta y un arpa, vivos, atados a la flauta con una partitura de luz.
+- **Dos en uno:** tu sombra corre por el suelo, se levanta delante de la criatura y se le mete por el pecho. Dentro, los ojos son de tu color y la sombra es de persona.
+- **El Ritual de sangre:** el círculo se dibuja solo y levanta una carpa de hilos. Con cada corte se te ve el esqueleto, y al otro le sale la misma raya. Se seca y se va en escamas.
+- **Los Cinco corazones:** los que has ganado te flotan a la espalda, cada uno con su máscara. Al gastar uno crece detrás de ti, se abre y grita. Si te salva, la raya del pulso da un salto y te crece un árbol de venas.
+
 ## [Blockbench] — 2027-01-01 — Sitios y engaños, en el juego
 
 - **El Campo de niebla:** rueda desde los pies, se amontona y por fuera es un sitio, con árboles y sombras que andan.
