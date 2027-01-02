@@ -1,11 +1,13 @@
 package com.myhunterxh.block;
 
 import com.myhunterxh.common.registry.ModEffects;
+import com.myhunterxh.race.gift.WaterWalk;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -20,7 +22,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * El agua de Mar abierto. Moja, se nada y se ve como la de siempre, pero no corre ni cabe en un cubo: es un bloque quieto y no es una fuente. Quien
- * lleva {@link ModEffects#SEA_LEGS} anda por encima, y si se agacha se hunde.
+ * lleva {@link ModEffects#SEA_LEGS} anda por encima, igual que la gente del agua, y si se agacha se hunde.
  */
 public class LentSeaBlock extends Block {
 
@@ -48,7 +50,7 @@ public class LentSeaBlock extends Block {
 
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return context instanceof EntityCollisionContext who && who.getEntity() instanceof LivingEntity e && e.hasEffect(ModEffects.SEA_LEGS)
+        return context instanceof EntityCollisionContext who && who.getEntity() instanceof LivingEntity e && (e.hasEffect(ModEffects.SEA_LEGS) || e instanceof Player p && WaterWalk.walks(p))
                 && !context.isDescending() && context.isAbove(TOP, pos, true) && !level.getBlockState(pos.above()).is(this) ? TOP : Shapes.empty();
     }
 

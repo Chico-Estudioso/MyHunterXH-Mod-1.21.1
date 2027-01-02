@@ -14,6 +14,7 @@ import com.myhunterxh.race.RaceState;
 import com.myhunterxh.race.Races;
 import com.myhunterxh.race.form.Form;
 import com.myhunterxh.race.form.Forms;
+import com.myhunterxh.race.gift.Taste;
 import com.myhunterxh.race.piece.Change;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -132,7 +133,7 @@ public final class HungerLimbs extends BirthHatsu {
 
     /** Contra una pared, sube; agachado, se queda agarrado. Con la forma de Rampage, siempre. En su cliente es lo que lo mueve; en el servidor, lo que hace que no se caiga. */
     static void climb(Player p, RaceState s) {
-        if (s.limbsLeft(p.level().getGameTime()) <= 0 && Forms.worn(p) != Form.RAMPAGE || !p.horizontalCollision || p.getAbilities().flying || p.isPassenger() || p.isInWater()) return;
+        if (s.limbsLeft(p.level().getGameTime()) <= 0 && Forms.worn(p) != Form.RAMPAGE && !Taste.TREPAR.isOn(p) || !p.horizontalCollision || p.getAbilities().flying || p.isPassenger() || p.isInWater()) return;
         Vec3 v = p.getDeltaMovement();
         p.setDeltaMovement(v.x, p.isShiftKeyDown() ? 0 : Math.max(v.y, CLIMB), v.z);
         p.fallDistance = 0;

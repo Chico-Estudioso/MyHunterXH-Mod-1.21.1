@@ -13,6 +13,8 @@ import com.myhunterxh.prestige.Pouch;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.race.RaceState;
 import com.myhunterxh.race.Races;
+import com.myhunterxh.race.gift.Moon;
+import com.myhunterxh.race.gift.Taste;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
@@ -230,16 +232,17 @@ public final class Pieces {
     public static double presence(Player p) {
         INenCapability cap = NenCapabilityProvider.getOrNull(p);
         if (cap == null) return 1;
-        return (1 - cap.race().worth(Change.SIGILO)) * (ZetsuHandler.isSuppressed(cap) ? 1 : 1 + cap.race().worth(Change.AURA_LEJOS));
+        return Moon.presence(p) * (1 - cap.race().worth(Change.SIGILO)) * (ZetsuHandler.isSuppressed(cap) ? 1 : 1 + cap.race().worth(Change.AURA_LEJOS));
     }
 
     /** Por cuánto se multiplica el hambre que le da cualquier esfuerzo. */
     public static float hunger(Player p) {
         RaceState s = NenCapabilityProvider.get(p).race();
-        if (s.worn().isEmpty() || !(p instanceof ServerPlayer sp)) return 1;
+        double less = Taste.HAMBRE.isOn(p) ? NenConfig.COMMON.raceMealHunger.get() : 1;
+        if (s.worn().isEmpty() || !(p instanceof ServerPlayer sp)) return (float) less;
         double f = 1 + s.worth(Change.HAMBRE) + (s.wet() <= 0 ? s.worth(Change.SECO_HAMBRE) : 0);
         if (s.worth(Change.MANADA) > 0) f *= Parties.near(sp, NenConfig.COMMON.partyReach.get()).isEmpty() ? 1 + s.worth(Change.SOLO) : 1 - s.worth(Change.MANADA);
-        return (float) f;
+        return (float) (f * less);
     }
 
     /** Parte de la vida que le vuelve sola ahora mismo, cada dos segundos. */

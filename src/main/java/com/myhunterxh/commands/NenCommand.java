@@ -356,6 +356,7 @@ public final class NenCommand {
                         .requires(s -> s.hasPermission(2))
                         .then(Commands.literal("hatsu").executes(ctx -> birth(ctx.getSource())))
                         .then(Commands.literal("aldea").executes(ctx -> village(ctx.getSource())))
+                        .then(Commands.literal("ventaja").executes(ctx -> gift(ctx.getSource())))
                         .then(Commands.literal("forma")
                                 .executes(ctx -> form(ctx.getSource(), ""))
                                 .then(Commands.argument("forma", StringArgumentType.word())
@@ -1025,6 +1026,33 @@ public final class NenCommand {
         NenCapabilityProvider.sync(player);
         source.sendSuccess(() -> Component.translatable("cmd.myhunterxh.race", race.label()), true);
         com.myhunterxh.race.Races.showCard(player);
+        return 1;
+    }
+
+    /** Lo que hace falta para probar la ventaja de su raza: la luna siguiente, un trozo de cada carne, o sin esperar entre charcos. */
+    private static int gift(CommandSourceStack source) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            source.sendFailure(Component.translatable("cmd.myhunterxh.players_only"));
+            return 0;
+        }
+        INenCapability cap = NenCapabilityProvider.get(player);
+        com.myhunterxh.race.Race race = cap.race().race();
+        if (com.myhunterxh.race.gift.Gifts.need(cap) == 0) {
+            source.sendFailure(Component.translatable("cmd.myhunterxh.race.no_gift", race.label()));
+            return 0;
+        }
+        cap.setCurrentAura(cap.getMaxAura());
+        switch (race) {
+            case AGUA -> cap.race().restPuddles(0);
+            case LOBO -> player.serverLevel().setDayTime(player.serverLevel().getDayTime() + 24000);
+            case CANIBAL -> {
+                for (com.myhunterxh.race.gift.Taste t : com.myhunterxh.race.gift.Taste.values()) player.getInventory().placeItemBackInInventory(t.sample(com.myhunterxh.hunt.Grade.S));
+            }
+            default -> {}
+        }
+        NenCapabilityProvider.sync(player);
+        source.sendSuccess(() -> Component.translatable("mission.myhunterxh.gift." + race.id, Math.round(com.myhunterxh.common.config.NenConfig.COMMON.racePuddleFar.get())), true);
         return 1;
     }
 

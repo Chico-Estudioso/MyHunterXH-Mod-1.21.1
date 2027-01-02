@@ -163,6 +163,7 @@ public final class NenPacketHandler {
                 SelectMauPacket::handleServer);
         registrar.playToServer(SpeechNextPacket.TYPE, SpeechNextPacket.CODEC, SpeechNextPacket::handleServer);
         registrar.playToServer(QuickUsePacket.TYPE, QuickUsePacket.CODEC, QuickUsePacket::handleServer);
+        registrar.playToServer(PuddlePacket.TYPE, PuddlePacket.CODEC, PuddlePacket::handleServer);
 
         registrar.playToServer(
                 CraftAlchemyPacket.TYPE,
