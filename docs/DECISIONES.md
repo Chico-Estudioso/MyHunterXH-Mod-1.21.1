@@ -81,7 +81,7 @@ Los tres lotes están [guardados y mirados](blockbench/SKINS.md): ahí dice qui�
 
 | | Pregunta | Lo que haría |
 |---|---|---|
-| **SK7** | Ninguna de las nuevas trae nombre propio, y a las tramas de las familias les faltan los suyos | Te paso una tabla con un nombre propuesto para cada uno, y cambias los que quieras: ya lo has decidido así. Va cuando estén todas las caras apuntadas |
+| **SK7** | Ninguna de las nuevas trae nombre propio, y a las tramas de las familias les faltan los suyos | **[La tabla](NOMBRES-POR-REPASAR.md), con 78 propuestas.** Cambia las que quieras; las demás se ponen tal cual cuando digas que ya está |
 
 ## Cerradas hace poco
 

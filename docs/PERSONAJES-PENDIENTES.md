@@ -15,7 +15,7 @@
 
 **Por orden:** los doce instructores son lo siguiente que se construye, así que son los que más prisa tienen.
 
-Las tramas de los otros ocho linajes traerán más gente. Cuando tengan guion, se añaden aquí.
+**Los nombres que faltan** ya tienen una propuesta cada uno, en una sola tabla: [`NOMBRES-POR-REPASAR.md`](NOMBRES-POR-REPASAR.md). Los de las tramas de los otros ocho linajes también. Sus caras se añaden aquí cuando entren.
 
 ## Cómo me los pasas
 
