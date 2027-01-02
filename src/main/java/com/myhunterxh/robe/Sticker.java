@@ -2,6 +2,7 @@ package com.myhunterxh.robe;
 
 import com.myhunterxh.company.Clans;
 import com.myhunterxh.dimension.continent.Realm;
+import com.myhunterxh.mentor.post.Affair;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -32,7 +33,10 @@ public enum Sticker {
     CLAN(p -> Clans.of(p.getServer()).owned(p) != null),
     TIZNE(calamity(Realm.FRAGUAS)), NUMA(calamity(Realm.MAR_COLGANTE)), NANA(calamity(Realm.TIERRA_VIVA)),
     /** Las tres primeras estrellas. */
-    ESTRELLA(star(HunterRank.STAR_1)), HUELLA(star(HunterRank.STAR_2)), PUNO(star(HunterRank.STAR_3));
+    ESTRELLA(star(HunterRank.STAR_1)), HUELLA(star(HunterRank.STAR_2)), PUNO(star(HunterRank.STAR_3)),
+    /** Los asuntos entre instructores, cuando se arreglan. */
+    HERMANOS(affair(Affair.HERMANOS)), ESPERA(affair(Affair.ESPERA)), COPIA(affair(Affair.COPIA)), CARTAS(affair(Affair.CARTAS)), PARTIDA(affair(Affair.PARTIDA)),
+    MAESTRAS(affair(Affair.MAESTRAS)), VECINOS(affair(Affair.VECINOS)), PADRE(affair(Affair.PADRE));
 
     /** Lado de una pegatina, en píxeles del patrón, y cuántas caben en una túnica. */
     public static final int SIZE = 12, MAX = 3;
@@ -44,6 +48,7 @@ public enum Sticker {
     private static Predicate<ServerPlayer> boss(String id) { return p -> cap(p).hasDefeatedBoss(id); }
     private static Predicate<ServerPlayer> calamity(Realm realm) { return p -> cap(p).expedition().hasBreath(realm); }
     private static Predicate<ServerPlayer> star(HunterRank rank) { return p -> cap(p).getHunterRank().ordinal() >= rank.ordinal(); }
+    private static Predicate<ServerPlayer> affair(Affair a) { return p -> cap(p).post().isMended(a); }
     private static INenCapability cap(ServerPlayer p) { return NenCapabilityProvider.get(p); }
 
     public boolean isWonBy(ServerPlayer p) { return won.test(p); }

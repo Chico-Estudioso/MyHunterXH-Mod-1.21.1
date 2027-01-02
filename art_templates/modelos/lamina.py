@@ -2,6 +2,7 @@
 
     python lamina.py pegaso [pegaso_fusion …]        → docs/img/modelo-pegaso.png
     python lamina.py grupo:carmesi-rasos             → docs/img/modelo-carmesi-rasos.png, varios en una (grupos.json)
+    python lamina.py versiones:caras-de-la-trama     → docs/img/caras-de-la-trama.jpg, cada persona junto a sus otras versiones (grupos.json, «filas»). Antes, Taller.fichas de todas
     python lamina.py plantillas                      → docs/img/modelo-plantillas.png, todas en una
 """
 import json
@@ -124,6 +125,36 @@ def group(name):
     save(sheet, name)
 
 
+def versions(name):
+    """La misma persona en cada versión: entera y de cara, una al lado de otra. Lo prepara Taller.fichas."""
+    conf = json.loads((HERE / "grupos.json").read_text(encoding="utf8"))[name]
+    wide, tall, gap = 470, 372, 20
+    lengths = [sum(len(v) for v in row.values()) * wide + (len(row) - 1) * gap for row in conf["filas"]]
+    full = max(lengths) + 2 * gap
+    sheet = Image.new("RGB", (full, 64 + len(lengths) * (tall + 68 + gap)), BACK)
+    draw = ImageDraw.Draw(sheet)
+    draw.text((gap, 14), conf["titulo"], font=font(28, True), fill=INK)
+    draw.text((full - gap, 24), "Dibujo de Blockbench, no es una foto del juego", font=font(18), fill=SOFT, anchor="ra")
+    for n, row in enumerate(conf["filas"]):
+        x, y = (full - lengths[n]) // 2, 64 + n * (tall + 68 + gap)
+        for who, looks in row.items():
+            draw.rectangle((x, y, x + len(looks) * wide, y + 34), fill=BAND)
+            draw.text((x + 12, y + 5), who, font=font(19, True), fill=INK)
+            for id, text in looks.items():
+                folder = REPO / "build/modelos" / f"{id}_vistas"
+                body, face = (Image.open(folder / f).convert("RGBA") for f in ("a1.png", "b0.png"))
+                body, face = body.resize((tall * body.width // body.height, tall)), face.resize((tall * face.width // face.height, tall))
+                for im, at, room in ((body, x, 224), (face, x + 226, 240)):
+                    im = im.crop(((im.width - room) // 2, 0, (im.width + room) // 2, tall))
+                    sheet.paste(im, (at, y + 68), im)
+                draw.text((x + 12, y + 40), text[0].upper() + text[1:], font=font(17), fill=SOFT)
+                x += wide
+            x += gap
+    out = REPO / "docs/img" / f"{name}.jpg"
+    sheet.save(out, quality=88, optimize=True)
+    print(f"{out.relative_to(REPO)}: {sheet.width}x{sheet.height}, {out.stat().st_size // 1024} KB")
+
+
 def save(sheet, name):
     folder = REPO / ("build/modelos" if (HERE / "plantillas" / f"{name}.js").exists() else "docs/img")
     out = folder / f"modelo-{name.replace('_', '-')}.png"
@@ -140,4 +171,4 @@ def save(sheet, name):
 
 
 for arg in sys.argv[1:]:
-    templates() if arg == "plantillas" else group(arg[6:]) if arg.startswith("grupo:") else main(arg)
+    templates() if arg == "plantillas" else group(arg[6:]) if arg.startswith("grupo:") else versions(arg[10:]) if arg.startswith("versiones:") else main(arg)

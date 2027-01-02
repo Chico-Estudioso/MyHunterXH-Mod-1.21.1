@@ -12,6 +12,8 @@ En pieles/<id>.py, una función pinta(s):
 Y, si la tiene, otra función skin(s), con las mismas herramientas: pinta su skin normal de 64 × 64 (la de quien juega sin modelos 3D) y la deja en pieles/skins/<id sin _body>.png, antes que el cuerpo,
 que así puede partir de ella con s.base(). Empieza de la del autor, si está en pieles/originales/, y si no, en blanco. Con brazos de cuatro píxeles, que es lo que pide el juego.
 
+    s.como('vesna_body', ROJO=COBRE)                       la misma persona en otra versión (version.js): pinta lo de la otra, sin lo que esta no lleve y con los colores o las funciones que se cambien. Lo suyo, después
+
 Si el personaje es nuevo de arriba abajo, no hace falta: con una función carita(s), la skin normal se calca sola del cuerpo ya pintado (calcar.py) y ahí solo se vuelve a dibujar la cara, a 8 × 8.
 """
 import fnmatch
@@ -139,6 +141,17 @@ class Piel:
         self.art, self.glow = np.zeros((H, W, 4), np.uint8), np.zeros((H, W, 4), np.uint8)
         self.done = np.zeros((H, W), bool)
         self.cubes = {c["name"]: c for c in model["cubes"]}
+        self.faltan = False  # si puede pedirse una pieza que no está: solo mientras pinta la otra versión
+
+    def como(self, otra, **cambios):
+        """Pinta lo mismo que pieles/<otra>.py. Lo que esta versión no lleva, se lo salta. cambios: lo que allí se llama así, una rampa o una función, aquí es otra cosa."""
+        who = importlib.import_module(otra)
+        antes = {k: getattr(who, k) for k in cambios}
+        faltaban, self.faltan = self.faltan, True
+        vars(who).update(cambios)
+        who.pinta(self)
+        vars(who).update(antes)
+        self.faltan = faltaban
 
     def rect(self, name, face):
         """La cara en píxeles, como se ve desde fuera: esquina, medidas y si va del revés a lo ancho o a lo alto."""
@@ -165,7 +178,7 @@ class Piel:
     def pick(self, names):
         for pattern in names.split():
             found = fnmatch.filter(self.cubes, pattern)
-            if not found:
+            if not found and not self.faltan:
                 raise SystemExit(f"No hay ninguna pieza {pattern}")
             yield from found
 
@@ -199,6 +212,8 @@ class Piel:
                             self.put(x, y, c)
 
     def draw(self, name, face, x, y, rows, ink, flip=False):
+        if self.faltan and name not in self.cubes:
+            return
         x0, y0, w, h, rx, ry = self.rect(name, face)
         for j, row in enumerate(rows):
             for i, ch in enumerate(row[::-1] if flip else row):

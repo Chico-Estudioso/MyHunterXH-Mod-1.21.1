@@ -36,6 +36,7 @@ public final class ModEntityAttributes {
         event.put(ModEntities.CONJURED.get(), com.myhunterxh.entity.ConjuredEntity.createAttributes().build());
         ModEntities.ALPHAS.forEach((kind, type) -> event.put(type.get(), com.myhunterxh.hunt.alpha.AlphaEntity.createAttributes(kind).build()));
         ModEntities.GIANTS.values().forEach(type -> event.put(type.get(), com.myhunterxh.giant.GiantEntity.createAttributes().build()));
+        event.put(ModEntities.FURNADOOM.get(), com.myhunterxh.caldera.FurnadoomEntity.createAttributes().build());
         for (Supplier<EntityType<MentorEntity>> mentor : ModEntities.mentorTypes()) {
             event.put(mentor.get(), MentorEntity.createAttributes().build());
         }

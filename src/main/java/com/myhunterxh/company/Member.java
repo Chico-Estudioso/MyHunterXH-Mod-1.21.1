@@ -59,9 +59,9 @@ public final class Member {
         this.nature = Nature.of(seed);
     }
 
-    /** Alguien nuevo: flojo en todo, con algo que se le da bien. Cuanto más nombre tiene el clan, mejor gente viene. */
-    static Member fresh(String name, int clanLevel, RandomSource random) {
-        Member m = new Member(new UUID(random.nextLong(), random.nextLong()), name, random.nextLong());
+    /** Alguien nuevo: flojo en todo, con algo que se le da bien. Cuanto más nombre tiene el clan, mejor gente viene. Con una cara que no lleve ya nadie de allí. */
+    static Member fresh(Clan clan, String name, int clanLevel, RandomSource random) {
+        Member m = new Member(new UUID(random.nextLong(), random.nextLong()), name, Look.free(clan, random.nextLong()));
         for (int i = 0; i < m.attributes.length; i++) m.attributes[i] = 5 + random.nextInt(10) + clanLevel;
         m.grow(m.nature.gift, 10);
         m.grow((m.nature.gift + 3) % HunterAttribute.COUNT, m.nature.flaw);

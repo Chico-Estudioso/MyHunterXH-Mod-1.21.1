@@ -1,0 +1,14 @@
+{
+  "type": "myhunterxh:site",
+  "site": "paper_shrine",
+  "biomes": [
+    "minecraft:dark_forest",
+    "minecraft:taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:cherry_grove"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

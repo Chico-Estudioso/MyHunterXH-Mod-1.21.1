@@ -21,7 +21,7 @@ public enum NpcFeat {
     /** Chasquea los dedos en el 12. */
     LIGHTS("carmesi_arteria", "lights", 48, true),
     ARTERY_FALLS("carmesi_arteria", "death", 80, true),
-    /** El aviso de su carrera. Si pega mientras tanto, se corta: pararla sería cambiar el combate. */
+    /** El aviso de su carrera. Lo que dura se queda parada y se le puede pegar ({@link com.myhunterxh.foe.FoeMind#warns}). */
     CHARGE("carmesi_vena", "charge", 25, false),
     DASH("carmesi_vena", "dash", 14, false),
     VEIN_FALLS("carmesi_vena", "death", 88, true),

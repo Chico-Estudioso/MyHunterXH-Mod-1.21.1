@@ -66,11 +66,11 @@ public final class CardTests {
             boolean boss = c.category() == CardCategory.BOSS;
             String art = boss ? "boss_emblem_" + c.id().substring(5) : "card_emblem_" + c.id();
             if (Cards.displayItem(c.id()) == null) missing.add(c.id() + " (objeto)");
-            else if (!es.has(Cards.displayItem(c.id()).getDescriptionId())) missing.add(c.id() + " (nombre)");
             if (CardTests.class.getResource("/assets/" + MyHunterXH.MOD_ID + "/textures/item/" + art + ".png") == null) missing.add(c.id() + " (dibujo)");
             if (json("models/item/" + (boss ? "boss_card_" + c.id().substring(5) : "card_" + c.id()) + ".json") == null) missing.add(c.id() + " (modelo)");
             for (JsonObject lang : new JsonObject[] {es, en}) {
                 if (!lang.has("card.desc.myhunterxh." + c.id())) missing.add(c.id() + " (texto)");
+                if (Cards.displayItem(c.id()) != null && !lang.has(Cards.displayItem(c.id()).getDescriptionId())) missing.add(c.id() + (lang == es ? " (nombre)" : " (nombre en inglés)"));
             }
             if (!boss && c.effect() == null) missing.add(c.id() + " (efecto)");
         }

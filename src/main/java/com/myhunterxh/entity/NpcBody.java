@@ -5,6 +5,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -24,7 +25,18 @@ public record NpcBody(String id, float size, float step, float tall) {
      * Las skins sin cuerpo propio que llevan cada brazo y cada pierna con su dibujo. El de todos copia los derechos en los izquierdos; el de las tramas, no. Una skin nueva se mira antes
      * con {@code art_templates/personajes/revisar.py}, que dice si va aquí.
      */
-    public static final Set<String> SIDED = Set.of("textures/entity/comerciante_ambulante.png", "textures/entity/mercader_tematico.png", "textures/entity/mercado_negro.png");
+    public static final Set<String> SIDED = Set.of("textures/entity/comerciante_ambulante.png", "textures/entity/mercader_tematico.png", "textures/entity/mercado_negro.png",
+            "textures/entity/candidate.png", "textures/entity/cazador_experimentado.png", "textures/entity/estudiante_medicina.png", "textures/entity/jefe_mafioso.png",
+            "textures/entity/periodista.png", "textures/entity/naipe.png", "textures/entity/porporoncho_sharp.png", "textures/entity/cazador_renegado.png", "textures/entity/echo/cazador_renegado.png",
+            "textures/entity/carretero.png", "textures/entity/subastador.png",
+            // Los cazadores furtivos (squad/Poachers).
+            "textures/entity/cartel_novata_correo.png", "textures/entity/cartel_novato_muelle.png", "textures/entity/cartel_novato_ojeador.png", "textures/entity/cartel_novata_guia.png",
+            "textures/entity/cartel_novato_pugil.png", "textures/entity/cartel_veterano_rastreador.png", "textures/entity/cartel_veterana_vigia.png", "textures/entity/cartel_veterano_sabueso.png",
+            "textures/entity/cartel_veterana_cobradora.png", "textures/entity/cartel_veterano_escolta.png", "textures/entity/cartel_elite_tiradora.png", "textures/entity/cartel_elite_medico.png",
+            "textures/entity/cartel_elite_duelista.png", "textures/entity/cartel_elite_sombra.png", "textures/entity/cartel_capitan_puerto.png", "textures/entity/cartel_capitana_rutas.png",
+            "textures/entity/cartel_capitan_cantera.png", "textures/entity/cartel_lugarteniente_cobros.png", "textures/entity/cartel_lugarteniente_caza.png", "textures/entity/cartel_jefa.png");
+    /** Y las carpetas en las que todas van así. */
+    public static final List<String> SIDED_IN = List.of("textures/entity/ciudadano/", "textures/entity/caldera/", "textures/entity/coliseo/", "textures/entity/secundario/");
     /** Lo que avanza Illumi escondido, que va más largo que al paso. */
     private static final float HIDDEN = 31.7F;
 
@@ -41,6 +53,18 @@ public record NpcBody(String id, float size, float step, float tall) {
         add("shizuku", 1, 26.8F, 2.02F);
         add("kortopi", 0.88F, 18, 1.69F);
         add("pairo", 0.88F, 19.1F, 1.63F);
+        // Los instructores que llegaron después. Komonrra solo tiene skin, sin cuerpo: está en SIDED.
+        add("kuin_lila", 0.95F, 19.5F, 2.25F);
+        add("komonrra", 1.04F, 22.5F, 2.34F);
+        add("quilate", 1.02F, 26.8F, 2.17F);
+        add("virsical", 1, 26.8F, 2.14F);
+        add("ronoban", 1.02F, 28.2F, 2.2F);
+        add("sosta", 0.95F, 24, 2.03F);
+        add("infernal", 1.05F, 26.8F, 2.71F);
+        add("machi", 0.95F, 28.2F, 2.08F);
+        add("kalluto", 0.92F, 14.6F, 1.6F);
+        add("melody", 0.9F, 17, 1.49F);
+        add("nobunaga", 1, 25.4F, 2.3F);
         // Los Guardianes de Pórpora.
         add("porpora_centinela", 1.22F, 29.6F, 2.85F);
         add("porpora_alquimista", 1.12F, 29.6F, 2.26F);
@@ -78,6 +102,13 @@ public record NpcBody(String id, float size, float step, float tall) {
         add("personaje/lazaro", 0.94F, 15.2F, 2.04F);
         add("personaje/ala_huesped", 1, 26.8F, 2.24F);
         add("personaje/ala_mayor", 1, 27.5F, 2.36F);
+        // Las mismas personas en otra versión, hechas sobre su cuerpo: de jóvenes, con la cara al aire y ahora.
+        add("personaje/vesna_joven", 0.98F, 26.8F, 2.13F);
+        add("personaje/abel_joven", 0.94F, 26.8F, 2.09F);
+        add("personaje/hugo_joven", 0.94F, 28.9F, 2.01F);
+        add("personaje/dalia_cara", 1, 21, 2.03F);
+        add("personaje/osvaldo_hoy", 1.01F, 24, 2.35F);
+        add("personaje/osvaldo_gafas", 1.01F, 24, 2.35F);
         // No pisan el suelo: lo suyo es lo que recorren mientras se mecen una vez.
         add("personaje/dalia", 1, 81.2F, 2.83F);
         add("el_primero", 1, 81.2F, 2.65F);
@@ -92,7 +123,7 @@ public record NpcBody(String id, float size, float step, float tall) {
     public static NpcBody of(ResourceLocation skin) { return BY_SKIN.get(skin.getPath()); }
 
     /** ¿Lleva esa skin cada lado con su dibujo? Ver {@link #SIDED}. */
-    public static boolean isSided(ResourceLocation skin) { return SIDED.contains(skin.getPath()); }
+    public static boolean isSided(ResourceLocation skin) { return SIDED.contains(skin.getPath()) || SIDED_IN.stream().anyMatch(skin.getPath()::startsWith); }
 
     public static Collection<NpcBody> all() { return BY_SKIN.values(); }
 

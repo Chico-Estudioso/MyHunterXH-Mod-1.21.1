@@ -116,6 +116,40 @@ public final class HatsuSheets {
                 is("nen_insight", MIND),
                 is("gravity_well", SKY).wound(Wound.BLUNT));
 
+        // ── Los doce que llegaron después: de uno a tres cada uno
+        teaches("machi", "machi_threads", "Hilos de Machi", NenType.TRANSMUTER, MentorRank.AVANZADO,
+                is("aura_web", THROW).wound(Wound.BLADE).clash(7).undrawn(),
+                is("bone_thorns", PALM).wound(Wound.POINT).clash(7).undrawn());
+        teaches("kalluto", "kalluto_paper", "Papeles de Kalluto", NenType.MANIPULATOR, MentorRank.AVANZADO,
+                is("paper_folding", THROW).unwritten().undrawn(),
+                is("mirages", MIND).unwritten().undrawn());
+        teaches("nobunaga", "arms_shu", "Las armas y el Shu", NenType.ENHANCER, MentorRank.AVANZADO); // ningún Hatsu: weapon/Drill
+        teaches("komonrra", "komonrra_nodes", "Nodos de Komonrra", NenType.TRANSMUTER, MentorRank.AVANZADO,
+                is("node_fist", PALM).wound(Wound.BLUNT).element(Element.GOLPE).undrawn(),
+                is("aura_whirl", GUARD).wound(Wound.BLUNT).element(Element.VIENTO).undrawn(),
+                is("sixty_four", PALMS).wound(Wound.BLUNT).undrawn());
+        teaches("kuin_lila", "kuin_lila_nodes", "Patadas de Kuin Lila", NenType.ENHANCER, MentorRank.AVANZADO,
+                is("whirl_kick", BODY).unwritten().wound(Wound.BLUNT).element(Element.GOLPE).undrawn(),
+                is("eight_nodes", BODY).alone().undrawn());
+        teaches("porporoncho_sharp", "porporoncho_ink", "Tinta de Porporoncho", NenType.CONJURER, MentorRank.AVANZADO,
+                is("living_ink", DRAW).unwritten().wound(Wound.BLADE).undrawn(),
+                is("scale_model", PALMS).unwritten().alone().undrawn());
+        teaches("virsical", "virsical_ground", "Bajo tierra", NenType.MANIPULATOR, MentorRank.AVANZADO,
+                is("mole", GROUND).unwritten().again(LEAP).wound(Wound.BLUNT).element(Element.GOLPE).undrawn(),
+                is("branches", GROUND).wound(Wound.BLUNT).element(Element.GOLPE).undrawn()); // de Conjurador, el tipo de al lado: así está en su ficha
+        teaches("ronoban", "ronoban_iron", "Hierro de Ronoban", NenType.MANIPULATOR, MentorRank.AVANZADO,
+                is("iron_dust", STRINGS).wound(Wound.BLUNT).noClash().undrawn());
+        teaches("sosta", "sosta_scalpel", "Bisturí de Sosta", NenType.EMITTER, MentorRank.AVANZADO,
+                is("aura_scalpel", DRAW).unwritten().wound(Wound.BLADE).undrawn(),
+                is("life_thread", STRINGS).alone().undrawn());
+        teaches("melody", "melody_flute", "Flauta de Melody", NenType.MANIPULATOR, MentorRank.MAESTRO,
+                is("three_beast_flute", CLASP).wound(Wound.POINT).undrawn());
+        teaches("quilate", "quilate_gold", "Oro de Quilate", NenType.CONJURER, MentorRank.MAESTRO,
+                is("spider_gold", CLASP).unwritten().noClash().alone().undrawn());
+        teaches("infernal", "infernal_fists", "Puños de Ínfernal", NenType.ENHANCER, MentorRank.MAESTRO,
+                is("ember_fists", FIST).unwritten().element(Element.FUEGO).undrawn(),
+                is("perfect_pulse", MIND).unwritten().alone().undrawn());
+
         // ── Los del cuerpo: no los enseña ningún instructor
         birth(is("rayo_vital", PALM),
                 is("control_sangre", STRINGS).again(THROW).wound(Wound.POINT),
@@ -131,31 +165,14 @@ public final class HatsuSheets {
                 is("dentellada", PALM).wound(Wound.POINT));
 
         // ── Montados y sin sitio: funcionan, pero no salen jugando hasta que el autor diga quién los enseña
-        waiting(is("whirl_kick", BODY).unwritten().wound(Wound.BLUNT).element(Element.GOLPE).undrawn(), is("ember_fists", FIST).unwritten().element(Element.FUEGO).undrawn(), // golpes: los de StrikeHatsu
-                is("eight_nodes", BODY).alone().undrawn(), is("node_fist", PALM).wound(Wound.BLUNT).element(Element.GOLPE).undrawn(), is("sixty_four", PALMS).wound(Wound.BLUNT).undrawn(),
-                is("aura_whirl", GUARD).wound(Wound.BLUNT).element(Element.VIENTO).undrawn(), is("aura_scalpel", DRAW).unwritten().wound(Wound.BLADE).undrawn(),
-                is("mole", GROUND).unwritten().again(LEAP).wound(Wound.BLUNT).element(Element.GOLPE).undrawn());
         waiting( // materia: los de MatterHatsu
-                is("aura_web", THROW).wound(Wound.BLADE).clash(7).undrawn(),
-                is("bone_thorns", PALM).wound(Wound.POINT).clash(7).undrawn(),
-                is("spider_gold", CLASP).unwritten().noClash().alone().undrawn(),
-                is("scale_model", PALMS).unwritten().alone().undrawn(),
-                is("branches", GROUND).wound(Wound.BLUNT).element(Element.GOLPE).undrawn(),
                 is("mist_field", BODY).undrawn(),
-                is("open_sea", RAISE).unwritten().wound(Wound.BLUNT).element(Element.AGUA).undrawn(),
-                is("iron_dust", STRINGS).wound(Wound.BLUNT).noClash().undrawn());
+                is("open_sea", RAISE).unwritten().wound(Wound.BLUNT).element(Element.AGUA).undrawn());
         waiting( // mente: los de TrickHatsu
-                is("living_ink", DRAW).unwritten().wound(Wound.BLADE).undrawn(),
-                is("paper_folding", THROW).unwritten().undrawn(),
-                is("mirages", MIND).unwritten().undrawn(),
-                is("three_beast_flute", CLASP).wound(Wound.POINT).undrawn(),
                 is("two_in_one", BODY).alone().undrawn(),
                 is("blood_rite", GROUND).undrawn(),
                 is("five_hearts", PALM).wound(Wound.POINT).noClash().undrawn());
-        waiting( // dentro: los de InnerHatsu, que antes eran habilidades natas
-                is("perfect_pulse", MIND).unwritten().alone().undrawn(),
-                is("life_thread", STRINGS).alone().undrawn(),
-                is("element_lord", BODY).unwritten().ownElement().undrawn()); // el que elija: hatsu/inner/Lord
+        waiting(is("element_lord", BODY).unwritten().ownElement().undrawn()); // espera a alguien de los linajes. El que elija: hatsu/inner/Lord
     }
 
     private static void teaches(String mentor, String id, String display, NenType type, MentorRank rank, Sheet... sheets) {

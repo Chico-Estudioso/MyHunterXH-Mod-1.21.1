@@ -5,7 +5,7 @@ import net.minecraft.util.RandomSource;
 /**
  * Afinidad elemental del Transmutador (inspirada en Killua y su afinidad al rayo).
  * Al revelar su tipo, el Transmutador recibe una de estas afinidades de forma
- * aleatoria; determina el efecto de su tecnica Mau. {@link #NONE} es el valor por
+ * aleatoria; es lo que hacen sus Maus. {@link #NONE} es el valor por
  * defecto para el resto de tipos (no tienen afinidad).
  */
 public enum ElementAffinity {

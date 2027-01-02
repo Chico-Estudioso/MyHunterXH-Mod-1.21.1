@@ -192,6 +192,12 @@ Los doce males del libro: Hervor, Modorra, Vela larga, Carbonilla, Pecho de rana
 | **Lobera** | Los hombres lobo, en un bosque de noche | Lunaria | El Cubil |
 | **Mesa Larga** | Los caníbales: una sola mesa para todos | Buen Provecho | Hambrienta |
 
+## 6 bis. Los quince del Coliseo
+
+Vienen en las skins que mandó el autor. Quién sustituye a quién, en [`SKINS.md`](blockbench/SKINS.md#el-coliseo).
+
+Pecho Palomo, Talón de Aquiles, Bigote Manillar, Don Cejón, Don Desparejado, Trenza Kilométrica, Patillas de Hacha, Nariz Faro, Cresta en Llamas, Barba Escoba, Músculo y Medio, Puño Sandía, Conde Dientón, Rodillas de Oro y Ojo de Plato.
+
 ## 7. Cómo se llamaban antes
 
 Por si aparecen en una foto antigua, en el diario o en el historial. En el código, los identificadores siguen siendo los de siempre (`BEYRA`, `SOREDE`, `VESNA`…).

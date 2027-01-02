@@ -5,6 +5,8 @@ import com.myhunterxh.coliseum.ColiseumPass;
 import com.myhunterxh.coliseum.ColiseumPlan;
 import com.myhunterxh.coliseum.ColiseumTravel;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.entity.MentorEntity;
+import com.myhunterxh.entity.NpcBody;
 import com.myhunterxh.nen.system.HeavensArena;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,6 +21,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.ArrayDeque;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
@@ -109,10 +113,18 @@ public final class ColiseumTests {
         for (int floor = 1; floor <= NenConfig.COMMON.arenaMaxFloor.get(); floor++) {
             HeavensArena.Rival rival = HeavensArena.rival(who, floor);
             if (rival.face().equals(last)) helper.fail("En el piso " + floor + " repite " + last);
-            if (!BuiltInRegistries.ENTITY_TYPE.containsKey(MyHunterXH.id(rival.face()))) helper.fail("No existe " + rival.face());
+            if (!BuiltInRegistries.ENTITY_TYPE.containsKey(MyHunterXH.id(rival.face().split("#")[0]))) helper.fail("No existe " + rival.face());
             if (!rival.name().equals(HeavensArena.rival(who, floor).name())) helper.fail("El rival del piso " + floor + " cambia");
             last = rival.face();
         }
+        // Los quince, cada uno con su nombre y su skin: que esté el archivo lo mira SkinTests.
+        List<HeavensArena.Rival> all = HeavensArena.fighters();
+        for (HeavensArena.Rival rival : all) {
+            MentorEntity one = Objects.requireNonNull((MentorEntity) BuiltInRegistries.ENTITY_TYPE.get(MyHunterXH.id(rival.face().split("#")[0])).create(helper.getLevel()));
+            one.disguise(rival.face().split("#")[1], rival.name());
+            if (!NpcBody.isSided(one.getTextureLocation()) || one.body() != null) helper.fail(rival.face() + " no sale con su skin");
+        }
+        if (all.size() != 15 || all.stream().map(HeavensArena.Rival::name).distinct().count() != 15 || all.stream().map(r -> r.face().split("#")[1]).distinct().count() != 15) helper.fail("No son quince distintos: " + all);
         helper.succeed();
     }
 }

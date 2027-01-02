@@ -10,7 +10,7 @@ Propuesta 10 de la [comparativa](COMPARATIVA-NAMHS.md). Lo de que nadie aparezca
 
 ## Los sucesos
 
-Cada 40 minutos de juego, si estás en la superficie y sin nada entre manos, pasa **uno** de estos cuatro. Te avisa el Teléfono: qué es, hacia dónde y a cuántos bloques. **Dura 15 minutos y se puede ignorar sin perder nada.**
+Cada 40 minutos de juego, si estás en la superficie y sin nada entre manos, pasa **uno** de estos. Te avisa el Teléfono: qué es, hacia dónde y a cuántos bloques. **Dura 15 minutos y se puede ignorar sin perder nada.**
 
 | Suceso | Qué pasa | Qué ganas |
 |---|---|---|
@@ -18,6 +18,7 @@ Cada 40 minutos de juego, si estás en la superficie y sin nada entre manos, pas
 | **Caravana en apuros** | Asaltan a un comerciante. No empieza hasta que llegas, y aguanta 40 golpes. A por ti solo van si les pegas | Jenny, reputación, y te vende **a mitad de precio** mientras esté |
 | **Se busca** | Una persona con Nen, más dura que las demás, con precio por su cabeza | Lo de un encargo y medio |
 | **Ha caído algo del cielo** | Una roca con mena de Nen, a la vista. Sin pelea | La mena que saques antes de que se deshaga |
+| **Alguien errante** | Desde el nivel 40. Una persona que no puede soltar su espada, y la espada pelea por ella. [Cómo se le gana](../HATSUS-NUEVOS.md#quién-la-lleva) | El Arma con voluntad, una para cada persona |
 
 - Los rivales tienen **tu altura**: son los enemigos de siempre, que crecen contigo.
 - Nunca salen junto a tu cama ni en la aldea de un clan, ni en mitad de un combate de jefe o de historia.

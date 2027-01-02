@@ -15,6 +15,7 @@ import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.network.EpicUnlockPacket;
 import com.myhunterxh.quimera.Essences;
 import com.myhunterxh.story.Tutorial;
+import com.myhunterxh.weapon.Drill;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
@@ -131,17 +132,19 @@ public final class Learning {
         return cap.getNenType().isOpposite(t.type()) && cap.getHunterLevel() < HatsuTechnique.OPPOSITE_TYPE_MIN_LEVEL;
     }
 
-    /** Abre la rama y enseña su primera técnica. */
+    /** Abre la rama y enseña su primera técnica. Nobunaga no tiene ninguna: enseña a llevar un arma. */
     public static void open(ServerPlayer p, INenCapability cap, Teacher t) {
         if (!canOpen(p, cap, t)) return;
         Umbrella u = t.umbrella();
         cap.unlockUmbrella(u.id());
-        Loadout.learn(cap, u.rootTechniqueId());
+        if (!u.isBare()) Loadout.learn(cap, u.rootTechniqueId());
         Bonds.meet(p, cap, t);
         NenCapabilityProvider.sync(p);
         HatsuTechnique first = HatsuRegistry.get(u.rootTechniqueId());
-        if (first != null) Loadout.tell(p, cap, first);
-        Tutorial.once(p, "first_hatsu", "tutorial.myhunterxh.first_hatsu");
+        if (first != null) {
+            Loadout.tell(p, cap, first);
+            Tutorial.once(p, "first_hatsu", "tutorial.myhunterxh.first_hatsu");
+        } else Drill.begin(p);
         PacketDistributor.sendToPlayer(p, new EpicUnlockPacket(u.id(), t.type().getColor()));
     }
 

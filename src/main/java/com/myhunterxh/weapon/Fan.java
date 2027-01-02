@@ -50,7 +50,7 @@ final class Fan {
     static void gust(ServerPlayer p, ItemStack fan, int held) {
         float power = Math.min(1, (held + 3F) / FULL);
         double range = cfg().armFanRange.get();
-        p.getCooldowns().addCooldown(fan.getItem(), cfg().armFanWait.get());
+        Drill.rest(p, fan, cfg().armFanWait.get());
         fan.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
         CastAnim.release(p, CastFocus.DRAW);
         boolean any = false;

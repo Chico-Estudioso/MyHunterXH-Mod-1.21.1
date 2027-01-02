@@ -6,10 +6,12 @@ import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.entity.MentorEntity;
 import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.foe.Schools;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,6 +22,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 /**
  * Coliseo del Cielo (Heavens Arena): combates por pisos contra retadores generados.
@@ -30,27 +33,33 @@ public final class HeavensArena {
 
     private HeavensArena() {}
 
-    /** Un luchador del Coliseo: su cara, su nombre (en lang) y de quién toma el tipo y el rango. */
-    private record Fighter(String name, String face, Supplier<EntityType<MentorEntity>> like) {}
+    /** Un luchador del Coliseo: quién es y de quién toma el tipo, el rango y la manera de pelear. Su nombre está en {@code arena.myhunterxh.fighter.<id>} y su skin, en {@code coliseo/<id>.png}. */
+    private record Fighter(String id, Supplier<EntityType<MentorEntity>> like) {
+        String skin() { return SKINS + id; }
+        Component name() { return Component.translatable("arena.myhunterxh.fighter." + id); }
+    }
+
+    /** Dónde están sus skins, dentro de {@code textures/entity}. */
+    public static final String SKINS = "coliseo/";
 
     private static final List<Fighter> TIER1 = List.of(
-            new Fighter("bruto", "maton_callejero", ModEntities.GON),
-            new Fighter("zurda", "delincuente_nen", ModEntities.KILLUA),
-            new Fighter("doctor", "estudiante_medicina", ModEntities.LEORIO),
-            new Fighter("guarda", "guardia_mafia", ModEntities.KURAPIKA),
-            new Fighter("sonrisas", "comerciante_ambulante", ModEntities.ILLUMI),
-            new Fighter("novel", "candidate", ModEntities.PAIRO));
+            new Fighter("pecho_palomo", ModEntities.GON),
+            new Fighter("talon_de_aquiles", ModEntities.KILLUA),
+            new Fighter("bigote_manillar", ModEntities.LEORIO),
+            new Fighter("don_cejon", ModEntities.KURAPIKA),
+            new Fighter("don_desparejado", ModEntities.ILLUMI),
+            new Fighter("trenza_kilometrica", ModEntities.PAIRO));
     private static final List<Fighter> TIER2 = List.of(
-            new Fighter("martillo", "mafioso_armado", ModEntities.BISCUIT),
-            new Fighter("sombra", "asesino_sueldo", ModEntities.HISOKA),
-            new Fighter("artillera", "soldado_peligroso", ModEntities.RAZOR),
-            new Fighter("cartera", "mercader_tematico", ModEntities.SHIZUKU),
-            new Fighter("renegado", "cazador_renegado", ModEntities.POUF));
+            new Fighter("patillas_de_hacha", ModEntities.BISCUIT),
+            new Fighter("nariz_faro", ModEntities.HISOKA),
+            new Fighter("cresta_en_llamas", ModEntities.RAZOR),
+            new Fighter("barba_escoba", ModEntities.SHIZUKU),
+            new Fighter("musculo_y_medio", ModEntities.POUF));
     private static final List<Fighter> TIER3 = List.of(
-            new Fighter("muralla", "mercenario_elite", ModEntities.UVOGIN),
-            new Fighter("condesa", "cazador_elite", ModEntities.SILVA),
-            new Fighter("leyenda", "guardia_real", ModEntities.MOREL),
-            new Fighter("humo", "mercado_negro", ModEntities.NEFERPITOU));
+            new Fighter("puno_sandia", ModEntities.UVOGIN),
+            new Fighter("conde_dienton", ModEntities.SILVA),
+            new Fighter("rodillas_de_oro", ModEntities.MOREL),
+            new Fighter("ojo_de_plato", ModEntities.NEFERPITOU));
 
     /** Contra quién toca en ese piso: siempre el mismo para cada cual, y nunca dos veces seguidas. Null es Hisoka, en persona. */
     private static Fighter pickOpponent(UUID who, int floor) {
@@ -60,17 +69,40 @@ public final class HeavensArena {
         return tier.get(Math.floorMod(who.hashCode() + floor, tier.size()));
     }
 
-    /** La cara de quien espera en ese piso (id de la entidad) y su nombre. */
+    /** Quien espera en un piso: cómo se pide para dibujarlo en una pantalla ({@code GuiActor}) y su nombre. */
     public record Rival(String face, Component name) {}
+
+    /** Los quince, para las fotos y las pruebas. */
+    public static List<Rival> fighters() { return Stream.of(TIER1, TIER2, TIER3).flatMap(List::stream).map(HeavensArena::shown).toList(); }
+
+    private static Rival shown(Fighter f) { return new Rival(BuiltInRegistries.ENTITY_TYPE.getKey(f.like.get()).getPath() + "#" + f.skin(), f.name()); }
 
     public static Rival rival(UUID who, int floor) {
         Fighter f = pickOpponent(who, floor);
-        return f == null ? new Rival("hisoka", ModEntities.HISOKA.get().getDescription()) : new Rival(f.face, Component.translatable("arena.myhunterxh.fighter." + f.name));
+        return f == null ? new Rival("hisoka", ModEntities.HISOKA.get().getDescription()) : shown(f);
     }
 
     /** Lo que paga ese piso: Jenny y experiencia. */
     public static int jenny(int floor) { return NenConfig.COMMON.arenaJennyBase.get() + floor * NenConfig.COMMON.arenaJennyPerFloor.get(); }
     public static int xp(int floor) { return NenConfig.COMMON.arenaXpBase.get() + floor * NenConfig.COMMON.arenaXpPerFloor.get(); }
+
+    /** Lo que cuenta un piso: hasta {@code late_from} uno cada uno, y a partir de ahí, una parte. Si subiera siempre igual, arriba no habría quien aguantara un golpe. */
+    private static double climb(int floor) {
+        int from = NenConfig.COMMON.arenaLateFrom.get();
+        return Math.min(floor, from) + Math.max(0, floor - from) * NenConfig.COMMON.arenaLate.get();
+    }
+
+    /** Por cuánto se multiplican la vida y el golpe de quien espera en ese piso. */
+    public static double health(int floor) { return healthFor(climb(floor)); }
+    public static double blow(int floor) { return blowFor(climb(floor)); }
+
+    private static double healthFor(double steps) { return NenConfig.COMMON.arenaHpBase.get() * (1.0 + steps * NenConfig.COMMON.arenaHpPerFloor.get()); }
+    private static double blowFor(double steps) { return NenConfig.COMMON.arenaDmgBase.get() * (1.0 + steps * NenConfig.COMMON.arenaDmgPerFloor.get()); }
+
+    /** Lo mismo para un duelo con un instructor: lo que pediría el Coliseo a alguien de ese nivel. */
+    public static double healthAt(int level) { return healthFor(steps(level)); }
+    public static double blowAt(int level) { return blowFor(steps(level)); }
+    private static double steps(int level) { return Math.max(0, level - NenConfig.COMMON.rivalFrom.get()) * NenConfig.COMMON.rivalStep.get(); }
 
     /** Piso que el jugador disputaria en el proximo combate (el siguiente al superado). */
     public static int nextFloor(INenCapability cap) {
@@ -122,14 +154,13 @@ public final class HeavensArena {
         // Al llegar a los pisos de Nen espera Hisoka, en persona. Los demás son luchadores de la casa.
         Fighter fighter = pickOpponent(player.getUUID(), floor);
         MentorEntity opp = (fighter == null ? ModEntities.HISOKA : fighter.like).get().spawn(level, pos, MobSpawnType.EVENT);
-        if (opp != null && fighter != null) opp.disguise(fighter.face, Component.translatable("arena.myhunterxh.fighter." + fighter.name));
+        if (opp != null && fighter != null) opp.disguise(fighter.skin(), fighter.name());
         if (opp == null) {
             player.displayClientMessage(Component.translatable("arena.myhunterxh.no_space"), true);
             return;
         }
-        double hpMult = cfg.arenaHpBase.get() * (1.0 + floor * cfg.arenaHpPerFloor.get());
-        double dmgMult = cfg.arenaDmgBase.get() * (1.0 + floor * cfg.arenaDmgPerFloor.get());
-        if (!opp.startArenaBout(player, hpMult, dmgMult, useNen)) {
+        opp.school(Schools.floor(floor, fighter == null ? null : fighter.id()), fighter == null ? null : Schools.habits(fighter.id()));
+        if (!opp.startArenaBout(player, health(floor), blow(floor), useNen)) {
             opp.discard();
             return;
         }

@@ -1,0 +1,15 @@
+{
+  "type": "myhunterxh:site",
+  "site": "empty_hall",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:meadow",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:windswept_forest",
+    "minecraft:forest"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

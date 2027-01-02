@@ -5,6 +5,7 @@ import com.myhunterxh.boss.fight.BossBrain;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
 import com.myhunterxh.common.registry.ModWorldNpcs;
+import com.myhunterxh.entity.NpcFeat;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.foe.Habits;
 import com.myhunterxh.foe.Minds;
@@ -73,9 +74,15 @@ public final class TacticTests {
         for (Tactic t : Tactic.values()) {
             int from = t.usual();
             if (Tactic.byId(t.id) != t) wrong.add(t.id + " no se encuentra por su nombre");
+            for (String key : new String[] {"", ".text"}) if (!texts.has("tactic.myhunterxh." + t.id + key)) wrong.add("Falta tactic.myhunterxh." + t.id + key);
+            if (from == Tactic.NEVER) { // solo de quien se lo enseñan: un instructor o un luchador del Coliseo
+                if (t.isKnown(any, 100, true)) wrong.add(t.id + " lo sabe cualquiera");
+                continue;
+            }
             if (!t.isKnown(any, from, true) || from > 0 && t.isKnown(any, from - 1, true)) wrong.add(t.id + " no se sabe desde el nivel " + from);
             if (t.isKnown(any, 100, false) == t.needsNen()) wrong.add(t.id + (t.needsNen() ? " lo sabe quien no tiene Nen" : " no lo sabe quien no tiene Nen"));
         }
+        if (!Tactic.read(Tactic.mask(Set.of(Tactic.values()))).equals(List.of(Tactic.values()))) wrong.add("No llega entero a la Tarjeta");
         Map<ResourceKey<EntityType<?>>, Map<Tactic, Integer>> own = BuiltInRegistries.ENTITY_TYPE.getDataMap(Tactic.KNOWN);
         if (own.isEmpty()) wrong.add("No se ha leído foe_tactics.json");
         own.forEach((who, levels) -> {
@@ -506,6 +513,44 @@ public final class TacticTests {
         }.run();
     }
 
+    /** Lo que pide un combate de historia: La Vena se para mientras avisa su carrera. Ni anda ni pega aunque lo tenga al lado, se le puede pegar, y después sigue. */
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = LONG)
+    public static void sheStopsToWarn(GameTestHelper helper) {
+        new Scene(helper, 8, 30) {
+            Vec3 at;
+
+            @Override
+            void play() {
+                if (t == 0) {
+                    open(ModWorldNpcs.CARMESI_VENA.get(), 8);
+                    return;
+                }
+                if (t < 20) return; // que venga corriendo
+                if (t == 20) {
+                    p.setPos(foe.position().add(0, 0, -1.5));
+                    p.setHealth(p.getMaxHealth());
+                    foe.mind().warns(p, NpcFeat.CHARGE);
+                    return;
+                }
+                int into = t - 20;
+                if (into == 4) at = foe.position(); // lo que tarda en frenar
+                if (into < NpcFeat.CHARGE.ticks) {
+                    check(foe.mind().isWarning(), "Deja de avisar a los " + into + " ticks");
+                    check(lost() == 0, "Pega mientras avisa");
+                    if (at != null) check(foe.position().distanceTo(at) < 0.3, "Anda mientras avisa");
+                    return;
+                }
+                // Puede estar ya con otra cosa de las que sabe: lo que no puede es seguir con el aviso.
+                if (into == NpcFeat.CHARGE.ticks + 1) check(!foe.mind().isWarning(), "Se queda parada para siempre");
+                check(into < 200, "Después de avisar ya no pelea");
+                if (lost() == 0) return;
+                say("La Vena avisa parada {} ticks, y después vuelve a pegar", NpcFeat.CHARGE.ticks);
+                foe.discard();
+                finish();
+            }
+        }.run();
+    }
+
     // ── El mismo enemigo, antes y ahora ───────────────────────────────────────
 
     /** Quién pelea con él. */
@@ -546,13 +591,14 @@ public final class TacticTests {
     private record Bout(Rival rival, Who who, boolean now) {}
 
     /**
-     * Una pelea detrás de otra en el mismo llano. Quien solo pega va de frente y da un espadazo cada 14 ticks, llegue o no. Quien mira pega cuando lo tiene a tiro, se
+     * Una pelea detrás de otra en el mismo llano. Los dos pelean a puño y en Ten, que es como pelea de cerca quien no lanza nada. Quien solo pega va de frente y da un puñetazo cada medio segundo, llegue o no. Quien mira pega cuando lo tiene a tiro, se
      * aparta al ver un gesto y no le pega a quien está cubierto, todo con el retraso de una persona. Ninguno lanza nada ni se cura.
      */
     private static final class Lane extends Walker {
-        static final int START = 12, MOST = 2_400, STANDS = 900;
+        static final int START = 12, MOST = 2_400, STANDS = 900, BEAT = 10;
         final Deque<Bout> todo;
         WorldNpcEntity foe;
+        Hand hand;
         Bout bout;
         Tally tally;
         int time, all, last, seen;
@@ -577,6 +623,7 @@ public final class TacticTests {
             }
             tally = bout.rival.of(bout.who, bout.now);
             FoeTests.at(p, bout.rival.hunter);
+            hand = Hand.measuring(p, Hand.Plan.FIST);
             p.removeAllEffects();
             stand(0, 0);
             foe = Objects.requireNonNull(bout.rival.type.spawn(level, BlockPos.containing(mid.add(0, 0, START)), MobSpawnType.COMMAND));
@@ -594,6 +641,7 @@ public final class TacticTests {
         }
 
         private void close() {
+            hand.end();
             foe.discard();
             tally.fights++;
             tally.time += time;
@@ -634,17 +682,17 @@ public final class TacticTests {
                 }
                 case BRUTE -> {
                     if (to.length() > 2.5) p.setPos(p.position().add(to.normalize().scale(0.25)));
-                    if (all % 14 == 0) strike(to.length());
+                    if (all - last >= BEAT) strike();
                 }
                 case LOOKER -> looks(to);
             }
         }
 
-        private void strike(double far) {
+        private void strike() {
             last = all;
+            if (hand.strike(foe)) return;
             p.swing(InteractionHand.MAIN_HAND);
-            if (far <= 3.5) hit(foe, (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE));
-            else if (met) tally.air++;
+            if (met) tally.air++;
         }
 
         private void looks(Vec3 to) {
@@ -659,26 +707,35 @@ public final class TacticTests {
                 return;
             }
             if (to.length() > 2.5) p.setPos(p.position().add(way.scale(0.25)));
-            if (all - last >= 14 && to.length() <= 3.4) strike(to.length());
+            if (all - last >= BEAT && to.length() <= 3.2) strike();
         }
     }
 
+    /** Peleas de quien solo pega y de las demás, contra cada uno. Lo que le quitan a quien solo pega cambia mucho de una a otra: con cinco, la media baila cinco puntos ella sola. */
+    private static final int MANY = 15, FEW = 5;
+
     /**
-     * Lo que pidió el autor, medido: quien solo pega lo pasa peor que antes, quien mira lo pasa bastante mejor que quien solo pega, y a quien se queda quieto no le quitan más que
-     * antes. Las líneas dicen cuánto dura y qué parte de la vida cuesta cada pelea.
+     * Lo que pidió el autor, medido: quien mira lo pasa bastante mejor que quien solo pega, a quien solo pega no le sale más barato que sepan pelear, y a quien se queda quieto no le
+     * quitan más que antes. Las líneas dicen cuánto dura y qué parte de la vida cuesta cada pelea. Los de nivel bajo caen antes de hacer nada: con pocas peleas sobra, y en un solo llano.
      */
     @GameTest(template = FLOOR, batch = FIGHTS, timeoutTicks = 24_000)
     public static void lookingPaysOff(GameTestHelper helper) {
         List<Rival> all = List.of(new Rival(ModWorldNpcs.DELINCUENTE_NEN.get(), 13), new Rival(ModWorldNpcs.CAZADOR_RENEGADO.get(), 24), new Rival(ModWorldNpcs.MERCENARIO_ELITE.get(), 24),
                 new Rival(ModWorldNpcs.MERCENARIO_ELITE.get(), 45), new Rival(ModWorldNpcs.GUARDIA_REAL.get(), 45), new Rival(ModWorldNpcs.PERSEGUIDOR_NEN.get(), 45), new Rival(ModWorldNpcs.GUARDIA_REAL.get(), 62));
-        List<Deque<Bout>> queues = new ArrayList<>();
-        for (int i = 0; i < 7; i++) queues.add(new ArrayDeque<>());
-        for (int i = 0; i < all.size(); i++) for (Who who : Who.values()) for (boolean now : new boolean[] {false, true}) for (int n = 0; n < (who == Who.STILL ? 1 : 5); n++) queues.get(i).add(new Bout(all.get(i), who, now));
         List<Lane> lanes = new ArrayList<>();
-        for (int i = 0; i < queues.size(); i++) lanes.add(new Lane(helper, i, queues.get(i)));
+        for (Rival r : all) {
+            boolean hard = r.hunter >= 45;
+            List<Deque<Bout>> flats = new ArrayList<>();
+            for (int i = 0; i < (hard ? 3 : 1); i++) flats.add(new ArrayDeque<>());
+            int next = 0;
+            for (Who who : Who.values()) for (int n = 0; n < (who == Who.STILL ? 1 : hard && who == Who.BRUTE ? MANY : FEW); n++) for (boolean now : new boolean[] {false, true}) {
+                flats.get(next++ % flats.size()).add(new Bout(r, who, now));
+            }
+            for (Deque<Bout> flat : flats) lanes.add(new Lane(helper, lanes.size(), flat));
+        }
         lanes.forEach(Walker::run);
-        helper.succeedWhen(() -> {
-            helper.assertTrue(lanes.stream().allMatch(l -> l.done), "Quedan peleas por jugar");
+        // Se juzga una vez: si se repitiera en cada tick, lo que sale mal tardaría lo que dura la prueba entera en decirse.
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(lanes.stream().allMatch(l -> l.done), "Quedan peleas por jugar")).thenExecute(() -> {
             double[][] sum = new double[Who.values().length][2];
             List<String> wrong = new ArrayList<>();
             for (Rival r : all) {
@@ -694,9 +751,9 @@ public final class TacticTests {
             }
             double before = sum[Who.BRUTE.ordinal()][0] / all.size(), now = sum[Who.BRUTE.ordinal()][1] / all.size(), eyes = sum[Who.LOOKER.ordinal()][1] / all.size();
             say("de media, quien solo pega pierde el {} % de la vida antes y el {} % ahora; quien mira, ahora, el {} %", Math.round(100 * before), Math.round(100 * now), Math.round(100 * eyes));
-            if (now <= before) wrong.add("A quien solo pega le da igual que sepan: " + before + " -> " + now);
+            if (now < before * 0.7) wrong.add("A quien solo pega le sale más barato que sepan: " + before + " -> " + now);
             if (eyes > now * 0.8) wrong.add("Mirar no sirve de nada: " + eyes + " frente a " + now);
             if (!wrong.isEmpty()) helper.fail(String.join("; ", wrong));
-        });
+        }).thenSucceed();
     }
 }

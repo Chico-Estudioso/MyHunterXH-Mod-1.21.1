@@ -9,6 +9,7 @@ import com.myhunterxh.hunt.Trails;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.race.form.Form;
 import com.myhunterxh.race.form.Forms;
+import com.myhunterxh.race.gift.Moon;
 import com.myhunterxh.race.piece.Change;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerPlayer;
@@ -36,7 +37,7 @@ public final class Scent {
         if (!(isWolf(p) ? p.isShiftKeyDown() : p.isCrouching()) || p.tickCount % EVERY != 0) return;
         for (LivingEntity e : around(p)) {
             Prey prey = PreyBook.of(e);
-            trail(p, e, Dust.of(Marks.isMine(p, e) ? MARKED : Trails.isMissing(p, prey) ? MISSING : KNOWN, 0.7F));
+            trail(p, e.position(), Dust.of(Marks.isMine(p, e) ? MARKED : Trails.isMissing(p, prey) ? MISSING : KNOWN, 0.7F));
         }
     }
 
@@ -45,15 +46,16 @@ public final class Scent {
 
     /** Las presas que huele: primero las que le faltan, y de esas, las más cercanas. */
     public static List<LivingEntity> around(ServerPlayer p) {
-        double reach = NenConfig.COMMON.raceSmell.get() * (1 + NenCapabilityProvider.get(p).race().worth(Change.OLFATO)) * (isWolf(p) ? NenConfig.COMMON.formWolfSmell.get() : 1);
+        double reach = NenConfig.COMMON.raceSmell.get() * Moon.smell(p) * (1 + NenCapabilityProvider.get(p).race().worth(Change.OLFATO)) * (isWolf(p) ? NenConfig.COMMON.formWolfSmell.get() : 1);
         return p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(reach, reach / 2, reach),
                         e -> e != p && e.isAlive() && PreyBook.of(e) != null).stream()
                 .sorted(Comparator.comparing((LivingEntity e) -> !Trails.isMissing(p, PreyBook.of(e))).thenComparingDouble(p::distanceToSqr))
                 .limit(MOST).toList();
     }
 
-    private static void trail(ServerPlayer p, LivingEntity to, ParticleOptions dust) {
-        Vec3 from = p.position().add(0, 0.25, 0), way = to.position().subtract(p.position());
+    /** Un hilo desde sus pies hacia allí. Solo lo ve él. */
+    public static void trail(ServerPlayer p, Vec3 to, ParticleOptions dust) {
+        Vec3 from = p.position().add(0, 0.25, 0), way = to.subtract(p.position());
         double far = way.length();
         if (far < FROM) return;
         way = way.scale(1 / far);

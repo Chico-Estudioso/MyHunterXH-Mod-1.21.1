@@ -37,6 +37,7 @@ import com.myhunterxh.story.StoryDialogue;
 import com.myhunterxh.story.StoryEncounters;
 import com.myhunterxh.story.palace.PalaceStory;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
@@ -44,6 +45,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
@@ -275,7 +277,8 @@ final class ExpeditionCheck {
         }));
         steps.add(until("no se genera la guarida de " + realm.id, 2_000, () -> p().serverLevel().getBlockState(new BlockPos(site.x, site.floor + LairPlan.ALTAR_Y, site.z))
                 .is(ContinentBlocks.CALAMITY_ALTAR.get())));
-        steps.add(once(() -> start(realm, site)));
+        steps.add(until("no se ve dormida a " + realm.calamity, 100, () -> dozes(site)));
+        steps.add(once(() -> start(realm, site, () -> ExpeditionEvents.challenge(p(), site))));
         steps.add(() -> play(realm, site, false));
         steps.add(once(() -> {
             expect.accept(!state().hasBreath(realm), "Expedición: a " + realm.calamity + " se le gana sin moverse");
@@ -284,10 +287,10 @@ final class ExpeditionCheck {
         }));
         steps.add(wait(45));
         steps.add(once(() -> {
-            expect.accept(bodies(site) == 0, "Expedición: " + realm.calamity + " se queda en la guarida después de echarte");
+            expect.accept(bodies(site).size() == 1 && bodies(site).getFirst().isAsleep(), "Expedición: " + realm.calamity + " no se vuelve a dormir después de echarte");
             BossCheck.dress(LEVEL, true);
             stand(site, 0, 9);
-            start(realm, site);
+            start(realm, site, () -> ExpeditionEvents.challenge(p(), site));
         }));
         steps.add(() -> play(realm, site, true));
         steps.add(once(() -> {
@@ -299,13 +302,16 @@ final class ExpeditionCheck {
         // Y otra vez, despierta: se le devuelve el Aliento en su altar.
         String tint = Offering.tint(realm).id;
         steps.add(wait(45));
+        steps.add(until(realm.calamity + " no se queda dormida donde estaba", 100, () -> dozes(site)));
         steps.add(once(() -> {
             BossCheck.dress(LEVEL, true);
             stand(site, 0, 9);
             ExpeditionEvents.challenge(p(), site);
             expect.accept(trial() == null, "Expedición: " + realm.calamity + " despierta sin su Aliento");
             p().setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BreathEncounter.breath(realm)));
-            start(realm, site);
+            // El altar lo tapa quien duerme encima: esta vez se toca la tarima.
+            start(realm, site, () -> p().gameMode.useItemOn(p(), p().serverLevel(), p().getMainHandItem(), InteractionHand.MAIN_HAND,
+                    new BlockHitResult(Vec3.atCenterOf(platform), Direction.UP, platform, false)));
             expect.accept(p().getMainHandItem().isEmpty(), "Expedición: despertar a " + realm.calamity + " no gasta su Aliento");
             awake = true;
         }));
@@ -320,9 +326,12 @@ final class ExpeditionCheck {
     }
 
     /** Cuerpos de Calamidad que hay en esa guarida. */
-    private static int bodies(ContinentSite site) {
-        return p().serverLevel().getEntities(ModEntities.CALAMITY.get(), e -> e.distanceToSqr(site.x + 0.5, site.floor, site.z + 0.5) < 900).size();
+    private static List<? extends CalamityEntity> bodies(ContinentSite site) {
+        return p().serverLevel().getEntities(ModEntities.CALAMITY.get(), e -> e.distanceToSqr(site.x + 0.5, site.floor, site.z + 0.5) < 900);
     }
+
+    /** Hay una, y dormida del todo. */
+    private static boolean dozes(ContinentSite site) { return bodies(site).size() == 1 && bodies(site).getFirst().isDozing(); }
 
     /** Lo que ha hecho su cuerpo en esta partida, o null si no tiene. */
     private static Gestures shown;
@@ -330,13 +339,13 @@ final class ExpeditionCheck {
     /** Se está jugando contra una despierta. */
     private static boolean awake;
 
-    private static void start(Realm realm, ContinentSite site) {
+    private static void start(Realm realm, ContinentSite site, Runnable touch) {
         BossCheck.settle();
-        ExpeditionEvents.challenge(p(), site);
+        touch.run();
         expect.accept(trial() != null, "Expedición: el altar de " + realm.id + " no responde");
         CalamityEntity body = trial() == null ? null : trial().body();
         shown = body == null ? null : body.gestures();
-        expect.accept((body != null) == (CalamityForm.of(realm) != null) && bodies(site) == (body == null ? 0 : 1), "Expedición: en la guarida de " + realm.calamity + " hay " + bodies(site) + " cuerpos");
+        expect.accept((body != null) == (CalamityForm.of(realm) != null) && bodies(site).size() == (body == null ? 0 : 1), "Expedición: en la guarida de " + realm.calamity + " hay " + bodies(site).size() + " cuerpos");
         ticks = hits = doomed = downed = 0;
         low = last = p().getMaxHealth();
         BLOWS.setLength(0);

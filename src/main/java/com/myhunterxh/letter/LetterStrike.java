@@ -67,7 +67,7 @@ public final class LetterStrike {
         show(level, g, p, t, mine.auraColor());
         switch (g) {
             case BURST -> {
-                float damage = cfg.letterBurst.get().floatValue() * cfg.hatsuDamageMultiplier.get().floatValue() * HatsuTechnique.auraScale(mine.getMaxAura()) * much;
+                float damage = cfg.letterBurst.get().floatValue() * cfg.hatsuDamageMultiplier.get().floatValue() * HatsuTechnique.auraScale(mine) * much;
                 float splash = damage * cfg.letterBurstSplash.get().floatValue();
                 level.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 1, 0, 0, 0, 0);
                 HatsuLook.sound(level, at, SoundEvents.GENERIC_EXPLODE.value(), 0.6F, 1.5F);

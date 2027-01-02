@@ -2,11 +2,14 @@ package com.myhunterxh.squad;
 
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
+import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.events.NenSpawnGate;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.happening.Talk;
+import com.myhunterxh.hunt.HuntState;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.network.HuntSyncPacket;
 import com.myhunterxh.story.BlockKeeper;
 import com.myhunterxh.story.Tutorial;
 import com.myhunterxh.worldgen.island.IslandSitePiece;
@@ -23,6 +26,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.Rotation;
@@ -48,8 +52,15 @@ public final class Camp extends Band {
 
     enum Stage { FAR, HERE, WON }
 
+    /** Quién acampa: los de siempre, cazadores furtivos, o furtivos con la jefa, para probarla sin esperar a que toque. */
+    public enum Guests { ANYONE, POACHERS, BOSS }
+
+    /** De cada cuántas compañías de furtivos manda la jefa en una. */
+    private static final int BOSS_IN = 3;
+
     final long key, turn;
     final SquadKind kind;
+    private final Guests guests;
     private final CampPlans.Cloth cloth;
     private final Rotation facing;
     /** El suelo bajo la hoguera. Hasta que se mira el terreno, solo vale para medir distancias. */
@@ -64,15 +75,18 @@ public final class Camp extends Band {
     private final List<BlockPos> lawn = new ArrayList<>();
     /** Lo que vale el botín según lo difícil que era al llegar. Negativo: aún no se ha montado nunca. */
     private double worth = -1;
+    /** La presa que tienen cogida, si son furtivos. */
+    private @Nullable Cage cage;
 
-    Camp(long key, long turn, SquadKind kind, ServerLevel level, BlockPos at, RandomSource random, @Nullable Rotation facing) {
+    Camp(long key, long turn, SquadKind kind, ServerLevel level, BlockPos at, RandomSource random, @Nullable Rotation facing, Guests guests) {
         super(level);
         stash = new Stash(level);
         this.key = key;
         this.turn = turn;
         this.kind = kind;
         this.at = at;
-        cloth = CampPlans.CLOTHS[random.nextInt(CampPlans.CLOTHS.length)];
+        this.guests = guests;
+        cloth = isPoachers() ? CampPlans.POACHERS : CampPlans.CLOTHS[random.nextInt(CampPlans.CLOTHS.length)];
         this.facing = facing != null ? facing : Rotation.getRandom(random);
     }
 
@@ -81,10 +95,14 @@ public final class Camp extends Band {
     @Override public BlockPos at() { return at; }
     @Override boolean isInReach(Soldier s, Entity e) { return farFrom(e) < NenConfig.COMMON.squadLeash.get(); }
     public SquadKind kind() { return kind; }
+    public boolean isPoachers() { return guests != Guests.ANYONE; }
     public boolean isHere() { return stage != Stage.FAR; }
     public boolean isWon() { return stage == Stage.WON; }
     public @Nullable BlockPos chest() { return stash.chest; }
     public @Nullable BlockPos veiled() { return stash.veiled; }
+    /** La puerta de la jaula, y lo que hay dentro; null si no tienen o ya no está. */
+    public @Nullable BlockPos gate() { return cage == null ? null : cage.gate(); }
+    public @Nullable Animal prey() { return cage == null ? null : cage.prey(); }
     boolean isTouched() { return stash.taken || soldiers.stream().anyMatch(s -> s.down); }
 
     // ── El sitio ──────────────────────────────────────────────────────────────
@@ -155,7 +173,7 @@ public final class Camp extends Band {
         Map<BlockPos, BlockState> plan = new LinkedHashMap<>();
         List<Soldier> posts = new ArrayList<>();
         int[] base = {at.getY()};
-        kind.draw(new SitePen(new SitePen.Canvas() {
+        SitePen.Canvas canvas = new SitePen.Canvas() {
             private int own(int x, int z) { return floors.get(BlockPos.asLong(x, 0, z)); }
 
             @Override
@@ -166,8 +184,12 @@ public final class Camp extends Band {
 
             @Override
             public void npc(int x, int y, int z, String entity, String name, int yaw) {
-                if (!soldiers.isEmpty()) return;
                 BlockPos spot = turned(x, z).atY(own(x, z) + y);
+                if (entity.equals("prey")) {
+                    if (cage == null) cage = new Cage(level, spot, turned(x - 1, z).atY(spot.getY()), at);
+                    return;
+                }
+                if (!soldiers.isEmpty()) return;
                 Vec3 to = entity.equals("fire") ? new Vec3(at.getX() + 0.5, at.getY() + 1.4, at.getZ() + 0.5)
                         : Vec3.atCenterOf(spot).add(Vec3.directionFromRotation(0, yaw + 90.0F * facing.ordinal()).scale(8)).add(0, 0.6, 0);
                 posts.add(new Soldier(entity, "", spot, pick(entity, near), to));
@@ -183,7 +205,10 @@ public final class Camp extends Band {
                 stash.chest = p;
                 plan.put(p, IslandSitePiece.state("chest[facing=" + side + "]").rotate(facing));
             }
-        }), (x, z) -> base[0] = floors.get(BlockPos.asLong(x, 0, z)), cloth);
+        };
+        CampPlans.Ground lies = (x, z) -> base[0] = floors.get(BlockPos.asLong(x, 0, z));
+        kind.draw(new SitePen(canvas), lies, cloth);
+        if (isPoachers()) CampPlans.poachers(new SitePen(canvas), lies, kind.reach);
 
         // Un camino con algo encima se vuelve tierra él solo, y entonces ya no se sabría que lo hemos puesto nosotros.
         plan.replaceAll((p, state) -> state.is(Blocks.DIRT_PATH) && plan.containsKey(p.above()) ? Blocks.COARSE_DIRT.defaultBlockState() : state);
@@ -209,6 +234,7 @@ public final class Camp extends Band {
             soldiers.addAll(posts);
         }
         for (Soldier s : soldiers) if (!s.down) spawn(s, near, kind.id);
+        if (cage != null) cage.fill();
         if (worth < 0) worth = worth(verdict(near));
         calm();
         stage = Stage.HERE;
@@ -241,8 +267,16 @@ public final class Camp extends Band {
     /** Quién sale: casi todos del tramo anterior al de quien llega, y alguno del suyo. */
     private EntityType<WorldNpcEntity> pick(String role, ServerPlayer near) {
         int tier = Happenings.tier(NenCapabilityProvider.get(near));
+        if (isPoachers()) return role.equals("lead") && hasBoss(near) ? ModWorldNpcs.FURTIVO_MANDO.get() : Poachers.pick(role, tier, level.random);
         boolean strong = role.equals("lead") || kind != SquadKind.DETAIL && role.equals("post") && level.random.nextInt(2) == 0;
         return Happenings.foe(strong ? tier : Math.max(0, tier - 1), level.random);
+    }
+
+    /** Solo en lo más grande, a nivel alto y no siempre: el mismo campamento contesta siempre lo mismo. */
+    @Override
+    boolean hasBoss(ServerPlayer near) {
+        return guests == Guests.BOSS || guests == Guests.POACHERS && kind == SquadKind.COMPANY
+                && NenCapabilityProvider.get(near).getHunterLevel() >= NenConfig.COMMON.poachBossLevel.get() && Math.floorMod(key * 31 + turn, BOSS_IN) == 0;
     }
 
     // ── Un tick ───────────────────────────────────────────────────────────────
@@ -259,6 +293,7 @@ public final class Camp extends Band {
             if (stage == Stage.WON && (left -= 20) <= 0) return pack();
         }
         leave();
+        if (cage != null) cage.tick();
         if (time % 10 == 0 && keeper != null) stash.shimmer(keeper::set, p -> worthFor(p, worth));
         if (stage == Stage.WON) return true;
         fight(time);
@@ -298,9 +333,15 @@ public final class Camp extends Band {
         if (chest != null) level.sendParticles(ParticleTypes.HAPPY_VILLAGER, chest.getX() + 0.5, chest.getY() + 1, chest.getZ() + 0.5, 12, 0.4, 0.3, 0.4, 0);
         for (ServerPlayer p : level.players()) {
             if (farFrom(p) > 64) continue;
-            p.sendSystemMessage(tr("won", tr(kind.id)));
+            HuntState hunt = NenCapabilityProvider.get(p).hunt();
+            p.sendSystemMessage(tr("won", tr(isPoachers() ? kind.id + (hunt.knowsAmber() ? ".amber" : ".poachers") : kind.id)));
             p.playNotifySound(ModSounds.vanilla("ui.toast.challenge_complete"), SoundSource.PLAYERS, 0.5F, 1.2F);
             if (kind == SquadKind.COMPANY) Happenings.say(p, Talk.Word.GOOD);
+            if (!isPoachers()) continue;
+            hunt.drovePoachers();
+            NenCapabilityProvider.get(p).addReputationAssociation(NenConfig.COMMON.poachFame.get());
+            NenCapabilityProvider.sync(p);
+            HuntSyncPacket.send(p);
         }
         Camps.of(level.getServer()).finish(this);
     }
@@ -324,6 +365,7 @@ public final class Camp extends Band {
 
     void clean() {
         dismiss();
+        if (cage != null) cage.clean();
         if (keeper == null) return;
         // Un cofre con algo dentro se queda: lo que has ganado, o lo que hayas guardado, no se pierde.
         for (BlockPos p : new BlockPos[] {stash.chest, stash.veiled}) if (p != null && level.getBlockEntity(p) instanceof ChestBlockEntity box && !box.isEmpty()) keeper.forget(p);

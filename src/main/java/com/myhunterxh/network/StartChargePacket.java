@@ -34,6 +34,7 @@ public record StartChargePacket(String techniqueId) implements CustomPacketPaylo
             if (tech == null || tech.castMode() != HatsuCastMode.CHARGE || !cap.hasLearnedHatsu(payload.techniqueId)
                     || cap.getHatsuCooldown(payload.techniqueId) > 0) return;
             CastAnim.beginCharge(player, tech);
+            com.myhunterxh.nen.in.Prick.charges(player, cap);
         });
     }
 

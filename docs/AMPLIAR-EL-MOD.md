@@ -13,6 +13,7 @@ Qué se toca para añadir algo a este mod, en qué orden y quién avisa si te de
 | Un enemigo corriente, o cambiarle los números | Las cuentas de [`curva.py`](../art_templates/balance/curva.py) | [6](#6-la-dificultad-de-los-enemigos) |
 | Lo que pide un instructor | [`GonErrand`](../src/main/java/com/myhunterxh/mentor/meet/GonErrand.java) | [7](#7-el-encargo-de-un-instructor) |
 | Una letra de Nen | Una entrada de [`Glyph`](../src/main/java/com/myhunterxh/letter/Glyph.java) | [9](#9-una-letra-de-nen) |
+| Una Mau, o cambiar una | Una línea de [`MauRegistry`](../src/main/java/com/myhunterxh/nen/mau/MauRegistry.java) y su método | [11](#11-una-mau) |
 
 ## Cómo se trabaja
 
@@ -21,12 +22,20 @@ Qué se toca para añadir algo a este mod, en qué orden y quién avisa si te de
 3. **Pregunta qué falta**, las veces que haga falta. No escribe nada y tarda menos de un segundo:
 
 ```
-python3 art_templates/plantillas/que-falta.py hatsu <id>        también shu, gesto, carta y sonido
+python3 art_templates/plantillas/que-falta.py hatsu <id>        también shu, gesto, carta, sonido y mau
 python3 art_templates/plantillas/que-falta.py todo              todo el mod, y enseña solo lo que falta
 python3 art_templates/plantillas/que-falta.py nuevo hatsu <id> --tipo EMITTER --rango AVANZADO --como proyectil
 ```
 
 La última enseña la plantilla con el nombre puesto y la línea de cada lista, para copiarlas. `--como` puede ser `instantaneo`, `cargado`, `proyectil` o `mantenido`.
+
+**Antes de subir,** lo que la CI tardaría diez minutos en decir, en dos segundos:
+
+```
+python3 art_templates/codigo/imports.py      clases usadas sin importar, en lo que has cambiado
+python3 art_templates/codigo/llamadas.py     llamadas a métodos que no existen o con otros datos
+python3 .github/registro_antes.py            lo que tumbaría el juego al arrancar
+```
 
 4. **Sube el PR en borrador.** Aquí no se puede compilar: lo hace la CI, que además pasa las pruebas ([`CI.md`](CI.md)).
 
@@ -244,7 +253,7 @@ La postura de quien juega al lanzar algo. Hay dos clases: **cargado**, que se ag
 | 1 | El nombre, y si es rápido, su tick | `hatsu/CastFocus.java`, **el último** | No existe. Que vaya el último, **nadie** |
 | 2 | Cómo se mueve el cuerpo | `art_templates/player_animations/generar.py`: `add` o `quick` | `AttributeTests.everyTechniqueHasAPose` |
 | 3 | Cómo se mueven los brazos en primera persona | El mismo archivo: `fadd` o `fquick` | La misma |
-| 4 | Quién lo usa | Una ficha de `HatsuSheets`, o `mau` en `CastFocus`; o `CastAnim.release` desde donde se lance | **Nadie** |
+| 4 | Quién lo usa | Una ficha de `HatsuSheets`, una línea de `MauRegistry`; o `CastAnim.release` desde donde se lance | **Nadie** |
 | 5 | Si sigue la mirada | `client/pose/PlayerPoser.java`. Por defecto, sí | **Nadie** |
 | 6 | Dónde se junta la energía | `client/pose/CastEnergyLayer.java` y `FirstPersonCast.java`. Por defecto, en la mano principal | **Nadie** |
 | 7 | Dónde se hincha el aura | `client/aura/AuraBody.java`, `held`, y `FirstPersonAura.java`, `size`. Por defecto, igual | **Nadie** |
@@ -298,16 +307,20 @@ Antes de tocar un número de los enemigos corrientes, mira qué le pasa a la cur
 
 ```
 python3 art_templates/balance/curva.py                         cuánta vida cuesta un encuentro a cada nivel: lo que hay (D) y las otras tres
+python3 art_templates/balance/curva.py hatsus                  lo mismo según lo que lleves: la barra entera, dos, uno, solo puños o solo espada
 python3 art_templates/balance/curva.py enemigo <id>            uno solo, de nivel 1 a 100
+python3 art_templates/balance/curva.py ranuras                 nueve Hatsus en la barra contra ocho: cuánto más quita un autómata
 python3 art_templates/balance/curva.py calibrar <registro>     lo compara con lo que midió la CI
 python3 art_templates/balance/curva.py dibujar                 rehace las gráficas
 ```
 
 - **Lee los números del código** (`NenConfig`, `ModWorldNpcs` y las apariciones). Un cambio tuyo ya cuenta.
-- **Las fórmulas están copiadas.** Si cambias una de `CombatNenEvents`, `FoeGrowth`, `NenAttributes`, `NenCombatGoal`, `Reflex`, `Knack` o `Band`, cámbiala también ahí.
+- **Las fórmulas están copiadas.** Si cambias una de `CombatNenEvents`, `FoeGrowth`, `NenAttributes`, `Weight`, `NenCombatGoal`, `Reflex`, `Knack` o `Band`, cámbiala también ahí.
 - **Calibra antes de fiarte.** El registro es el del trabajo `build` de la CI: busca las líneas `ENEMIGO`, `SUELTO` y `ESCUADRON`. Las de los golpes tienen que salir iguales.
 - **Para probar una idea**, añade una línea a `CURVES`. Un enemigo nuevo se pone en `ModWorldNpcs` con su `npc_<id>.json`, y las cuentas ya lo ven.
-- **No sabe de Hatsus, de esquivar, de costumbres ni de [saber pelear](DISENO-RIVALES.md#saber-pelear)**, ni de los jefes. Después manda la CI, y luego jugarlo.
+- **Pelea con los Hatsus que podría tener y a puño**, como la mano de las pruebas (`gametest/Hand`, de donde lee lo que quita cada uno). Da por hecho que aciertan y que cada uno le da a una sola persona.
+- **Las líneas `ENEMIGO` cuentan espadazos enteros**: la vida que tiene, no lo que se tarda.
+- **No sabe de esquivar, de costumbres ni de [saber pelear](DISENO-RIVALES.md#saber-pelear)**, ni de los jefes. Después manda la CI, y luego jugarlo.
 
 **Un enemigo corriente nuevo**, en este orden: su línea en `ModWorldNpcs` y su huevo en `ModItems` · `neoforge/biome_modifier/npc_<id>.json` · su aspecto, una función en
 `art_templates/foes/generar.py` · `foe/Habits` · `phone/Bestiary` · `hunt/PreyBook` · `events/NpcDropEvents` · los textos · su fila en `FoeTests`. `LooseTests` juega sola la pelea de todos los que salen sueltos. Si sube a
@@ -315,6 +328,15 @@ su ritmo, `foe_growth.own`; si sabe algo que nadie más, una clase que hereda de
 cambiárselo, [una línea de datos](DISENO-RIVALES.md#dárselo-a-un-enemigo-nuevo).
 
 Salió de [`PROPUESTA-DIFICULTAD.md`](PROPUESTA-DIFICULTAD.md).
+
+**Un instructor o un rival del Coliseo** no va por esa curva. Lo que sabe es una línea en `foe/Schools` y otra en `foe/Habits`; su vida y su golpe salen del rango y del nivel de quien juega (`NenMentor`, secciones `rivals` y `arena`). `GuardTests.everyTeacherHasAWay` falla si le falta. Antes de tocar un número:
+
+```
+python3 -B art_templates/balance/maestria.py                   todo, en menos de un segundo
+python3 -B art_templates/balance/maestria.py coliseo           lo que dura y cuesta cada piso, pegando sin más y mirando
+python3 -B art_templates/balance/maestria.py instructores      los treinta, en un duelo y enfadados
+python3 -B art_templates/balance/maestria.py golpes duelos     entre personas: golpes para tumbar a alguien y quién gana
+```
 
 ---
 
@@ -328,7 +350,7 @@ guardar por dónde vas, la misión, abrir su rama y dar el número.
 | 1 | `mentor/meet/<Quién>Errand` | Una clase que hereda de `Errand`. Es lo único que se escribe de verdad |
 | 2 | `mentor/meet/Meetings` | Su línea en `MAKERS`. `Map.of` llega a diez: a partir de ahí, `Map.ofEntries` |
 | 3 | `mentor/Teacher` | Su prueba pasa a `Trial.ERRAND`, con `times` a 1. Uno nuevo, además, su entrada entera |
-| 4 | `mentor/meet/Places` | El edificio donde vive, en `HOMES`. Sin edificio, sale en un sitio cualquiera que no quede lejos |
+| 4 | `mentor/meet/Places` | El edificio donde vive, en `HOMES`, o su sitio en una Caldera, en `LODGINGS`. Sin nada, sale en un sitio cualquiera que no quede lejos |
 | 5 | `mentor/meet/Tells` | De quién habla, y quién habla de él: es la columna del guion |
 | 6 | `story/Speaker` | Quien no esté no puede hablar |
 | 7 | Los textos, en los dos idiomas | `meet.myhunterxh.<id>.ask.1`…, `.goal.<cuál>` con su `.text`, `.done.1`…, y `mentor.myhunterxh.trial.errand.<id>` |
@@ -368,11 +390,25 @@ final class MorelErrand extends Errand {
 que no tiene sitio · `BiscuitErrand`, fijarse en quién manda · `ShizukuErrand`, algo que pide volver otro día · `KortopiErrand`, encontrar una cosa entre muchas · `MorelErrand`, aguantar un rato largo · `GingErrand`, varias paradas lejos unas de otras.
 
 **En su casa.** `Places.house(…)` da el edificio si está ahí, y null si se está probando a unos pasos: hay que saber montarlo de las dos maneras. Un punto del plano es `casa.at(x, y, z)`. Lo que se toca llega por `touched`, y solo si el bloque lo ha puesto el encargo.
-`HomeErrandTests` levanta la casa de verdad y lo juega dentro y fuera: uno nuevo hereda ahí de `Task`.
+`HomeErrandTests` levanta la casa de verdad y lo juega dentro y fuera: uno nuevo hereda ahí de `Task`. Si en su encargo no hay manera de fallar, lo dice con `canFail()`.
+
+**Con casa nueva,** lo más corto es heredar de `HomeErrand`, que pide cada sitio dos veces: en el plano y en campo abierto. Quien vive en una Caldera, de `TownErrand`. La casa es una línea en `worldgen/site/Site` y su plano en `TeacherPlans`, con la persona puesta con `npc("<id>", …)`.
 
 **Quien conserva su prueba de siempre** (lecciones, duelo, jefe) no necesita clase: con el edificio en `Places` y quién habla de él en `Tells` ya se le puede ir a ver. Si solo cambia dónde está, hereda de `Passing`.
 
 **Para verlo:** `/hxh instructor <id>` lo pone a unos pasos. **Una frase que cuente algo de alguien** es historia, y espera al autor.
+
+### Lo que te escribe, y un asunto entre dos
+
+Vive en `mentor/post/`. `PostTests` falla si falta un texto o si sobra uno que no dice nadie.
+
+- **Un instructor nuevo** lleva cuatro mensajes en los dos idiomas: `note.myhunterxh.<id>.own.1` y `.2`, de lo suyo, y `.other.1` y `.2`, de la otra persona.
+- **Un asunto nuevo** es una línea en `Affair`: de quién, para quién, en casa de quién acaba, cuántas frases tiene la escena y cuántas cada respuesta. Nadie puede estar en dos.
+- **Sus textos,** con `affair.myhunterxh.<asunto>.` delante: `title` · `ask`, el mensaje que lo empieza · `after`, el de la otra vida · `1.goal` a `4.goal`, con su `.text` · `1.answer.1`…, lo que contesta quien lo recibe · `scene.1`…
+- **Lo que se ve en la escena** es una rama en `Reunion.act`, por número de frase. Sin rama, solo hablan.
+- **Su pegatina** se llama igual que el asunto: una entrada al final de `robe/Sticker` y otra en `art_templates/robe_stickers/generar.py`.
+- **Si tiene que esperar a algo,** se dice en `Post.isHeld`, y el texto de la misión mientras tanto es `<paso>.wait`.
+- **Probarlo:** su caso en `PostTests`, una línea. Las fotos `asunto-<cuál>` salen solas. En el juego, `/hxh instructor asunto <cuál>`.
 
 ## 8. Un arma o un veneno
 
@@ -417,6 +453,47 @@ python3 art_templates/letras/letras.py docs/img/letras-de-nen.jpg  la lámina de
 ```
 
 **Lo que pare a alguien o le corte el Nen** va con `NenControl`, y a un jefe, con `hatsuBossControl`. **Un Hatsu nuevo que pida un segundo toque,** abra una pantalla o deje algo en la mano de quien lo lanza lleva `.unwritten()` en su ficha: si no, se podría escribir en un pergamino. Mira su línea `PERGAMINO` en la CI.
+
+
+---
+
+## 10. Un cartel de «Se busca», o un cuadro
+
+Los carteles son quince, tres por cada peligro, y las imágenes grandes no están en el repositorio. Para cambiar una cara o rehacerlos:
+
+| # | Qué | Dónde |
+|---|---|---|
+| 1 | La cara y sus cuatro colores | `art_templates/bounty/caras.py`. Los cuatro, igual de claros: el cartel va en sepia y no puede descartar a nadie |
+| 2 | Las skins de la gente del fuego | `python3 art_templates/bounty/generar.py [lámina.png]` |
+| 3 | El papel, los retratos, las cifras y los cuadros | `python3 -I art_templates/bounty/carteles.py <sin la cifra> <con la cifra>`: dos carpetas con los quince PNG de 1024×1536. Se para si alguno no lleva el mismo papel que los demás |
+| 4 | Las láminas del documento | `python3 art_templates/bounty/lamina.py` |
+| 5 | Su prueba | `BountyTests.theFaceSaysNothing` |
+
+**Un cuadro en la pared de un edificio:** su `.json` en `data/myhunterxh/painting_variant/`, su imagen en `textures/painting/`, su título y su autor en los dos idiomas (`painting.myhunterxh.<id>.title` y `.author`) y una línea en el plano, `p.painting(x, y, z, "hacia dónde mira", "<id>")`.
+Los de los carteles miden dos por tres: el sitio que se dice es el de la fila de en medio, a la izquierda de quien lo mira. `SiteTests` falla si le falta pared o algo lo tapa; con otra medida hay que enseñárselo.
+
+---
+
+## 11. Una Mau
+
+Cómo funcionan está en [`DISENO-MAU.md`](DISENO-MAU.md). Son veinticuatro, cuatro por tipo, y las decidió el autor: **una nueva no se añade sin que lo diga**. El aura, la recarga, la barra, la pantalla y el gesto salen solos de su línea.
+
+| # | Qué | Dónde |
+|---|---|---|
+| 1 | Su línea: tipo, papel, gesto y qué hace. Con `aim` si va a por alguien, para que quien aprende se la pueda saber; con `add`, si no | `nen/mau/MauRegistry`. El orden es el de la barra. Se guarda por su nombre: una vez publicada, no se cambia |
+| 2 | Lo que hace | Un método en el `kit/` de su tipo. Devuelve `NO` si no ha salido (ni gasta ni deja recarga), `DONE`, o `HALF` si falta otro toque |
+| 3 | Lo que dura un rato | `MauEffects.add`. Su `close()` recoge lo que haya puesto. Si dura más que la recarga, la segunda sustituye a la primera |
+| 4 | Lo que cambia un golpe (pararlo, desviarlo) | Una marca en `MauMarks` y su rama en `MauEvents` |
+| 5 | Sus números | `NenConfig`, sección `mau`, con el prefijo `mau` |
+| 6 | Sus textos, en los dos idiomas | `mau.myhunterxh.<id>` y `.desc` |
+| 7 | Su icono | Una función en `art_templates/maus/iconos.py`, con `@mau` y el id. Sale en `textures/gui/mau/` |
+| 8 | De dónde sale | La ofensiva, con el tipo; la primera de explorar, en la Mesa; las demás, en el Gacha. Lo dice `MauUnlocks.sourceOf`, por su papel |
+| 9 | Su prueba | `gametest/MauTests`. Si hace daño, también en la lista de `noneReplacesAHatsu`: mira su línea `MAU` en la CI |
+| 10 | Su dibujo | `art_templates/hatsus/maus.json`. Lo hace Blockbench. Mientras, partículas con `MauSparks` y el material de su tipo |
+
+**A quién le da y qué le hace** sale siempre de `MauHits`: `target`, `near`, `hit`, `cut`, `push`, `open`. Ahí está quién no se toca y lo que aguanta un jefe. Los bloques, con `hatsu/matter/Loan`; lo que deja en la mano, con `items/Lent`.
+
+Para probarla, `/hxh mau <tipo>`. Para saber qué falta, `python3 art_templates/plantillas/que-falta.py mau <id>`.
 
 ---
 

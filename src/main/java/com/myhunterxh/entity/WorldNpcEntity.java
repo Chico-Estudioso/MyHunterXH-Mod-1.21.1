@@ -15,11 +15,14 @@ import com.myhunterxh.foe.FoeMind;
 import com.myhunterxh.foe.Habit;
 import com.myhunterxh.foe.Habits;
 import com.myhunterxh.foe.Knack;
+import com.myhunterxh.foe.Words;
 import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.hunt.HuntEvents;
 import com.myhunterxh.story.StoryEncounters;
 import java.util.Set;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -27,6 +30,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import com.myhunterxh.network.OpenShopPacket;
 import com.myhunterxh.squad.Band;
+import com.myhunterxh.squad.Poachers;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -62,6 +66,8 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
 
     /** 0 = es quien parece; 1 = un eco de Lo Olvidado; 2 = un eco mayor. */
     private static final EntityDataAccessor<Byte> ECHO = SynchedEntityData.defineId(WorldNpcEntity.class, EntityDataSerializers.BYTE);
+    /** Qué cara lleva: en un furtivo, cuál de las de su papel ({@link Poachers}); en los demás, 0 la de su tipo y las otras, las de la gente corriente ({@link Citizen}). */
+    private static final EntityDataAccessor<Byte> FACE = SynchedEntityData.defineId(WorldNpcEntity.class, EntityDataSerializers.BYTE);
 
     /** Lo que tarda en volver a lo suyo quien ha huido de una pelea. */
     private static final int ALARM_TICKS = 100;
@@ -92,15 +98,48 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(ECHO, (byte) 0);
+        builder.define(FACE, (byte) 0);
     }
 
     public int echo() { return entityData.get(ECHO); }
     public void setEcho(boolean greater) { entityData.set(ECHO, (byte) (greater ? 2 : 1)); }
+    public int face() { return entityData.get(FACE); }
+    public void setFace(int which) { entityData.set(FACE, (byte) which); }
+
+    /** La cara por escrito, que es como la pide una pantalla: el número de un furtivo o el nombre de un {@link Citizen}. */
+    public void dress(String face) { setFace(Citizen.byId(face) instanceof Citizen one ? one.face() : Integer.parseInt(face)); }
+
+    /** Quién es, para enseñarlo en una pantalla con la cara que lleva. */
+    public String actor() { return !isPoacher() && Citizen.byFace(face()) instanceof Citizen one ? kind() + "#" + one.id() : kind(); }
+
+    private boolean isPoacher() { return !Poachers.faces(kind()).isEmpty(); }
+
+    /** A un furtivo se le llama según quién sea, y a un aldeano, por su oficio. */
+    @Override
+    protected Component getTypeName() {
+        Component own = isPoacher() ? Poachers.name(kind(), face()) : Citizen.name(kind(), face());
+        return own != null ? own : super.getTypeName();
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putByte("Face", (byte) face());
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        int saved = tag.contains("Face") ? tag.getByte("Face") : Citizen.before(kind(), getUUID(), tag);
+        setFace(saved == 0 ? Citizen.known(kind(), getCustomName()) : saved);
+    }
 
     @Override
     public void beTwinOf(AbstractNenNpc real) {
         super.beTwinOf(real);
-        if (real instanceof WorldNpcEntity npc) entityData.set(ECHO, npc.entityData.get(ECHO));
+        if (!(real instanceof WorldNpcEntity npc)) return;
+        entityData.set(ECHO, npc.entityData.get(ECHO));
+        entityData.set(FACE, npc.entityData.get(FACE));
     }
 
     /** Ni los ecos ni la gente de una Caldera se guardan con el mundo: si te alejas o cierras, se van. */
@@ -124,6 +163,7 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (knack() instanceof Knack own) own.tick();
+        Words.tick(this);
         mind().tick();
         if (tickCount == shotAt + shotEvery - LEAVES_HAND && getTarget() != null) aim();
     }
@@ -238,7 +278,7 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
         if (def.hostile()) {
             this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
         }
-        // Técnicas de combate por tipo cada 4-7 segundos. Quien no tiene Nen no las usa hasta que lo despierta.
+        // Técnicas de combate por tipo cada 8-14 segundos. Quien no tiene Nen no las usa hasta que lo despierta.
         if (def.hostile() || def.retaliates()) {
             this.goalSelector.addGoal(0, new FoeMind.Hold(this));
             this.goalSelector.addGoal(2, new NenCombatGoal(this));
@@ -259,6 +299,7 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
             net.minecraft.world.entity.SpawnGroupData data) {
         net.minecraft.world.entity.SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, data);
         ModWorldNpcs.NpcDef def = def();
+        setFace(isPoacher() ? Poachers.roll(kind(), getRandom()) : Citizen.roll(kind(), getRandom()));
         com.myhunterxh.nen.system.FoeGrowth.appeared(this, reason);
         if (def != null && def.hasNen() && def.nenType() != null) {
             com.myhunterxh.nen.capability.INenCapability cap =
@@ -283,6 +324,8 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
     public ResourceLocation getTextureLocation() {
         ModWorldNpcs.NpcDef def = def();
         if (echo() > 0) return com.myhunterxh.MyHunterXH.id("textures/entity/echo/" + BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath() + ".png");
+        if (Poachers.face(kind(), face()) instanceof Poachers.Face one) return one.texture();
+        if (Citizen.byFace(face()) instanceof Citizen one) return one.texture();
         return def != null ? def.texture() : com.myhunterxh.MyHunterXH.id("textures/entity/examiner.png");
     }
 

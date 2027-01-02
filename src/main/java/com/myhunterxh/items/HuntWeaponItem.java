@@ -47,6 +47,6 @@ public class HuntWeaponItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tooltip, TooltipFlag flag) {
         HuntGrade.line(stack, tooltip);
-        tooltip.add(Component.translatable("hunt.myhunterxh.weapon_clean").withStyle(ChatFormatting.GRAY));
+        Lore.add(tooltip, Component.translatable("hunt.myhunterxh.weapon_clean").withStyle(ChatFormatting.GRAY));
     }
 }

@@ -7,8 +7,10 @@ import com.myhunterxh.dimension.Landing;
 import com.myhunterxh.dimension.Porpora;
 import com.myhunterxh.dimension.continent.ContinentSite;
 import com.myhunterxh.dimension.island.IslandSite;
+import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.expedition.ExpeditionAccess;
 import com.myhunterxh.island.training.Trainings;
+import com.myhunterxh.story.Tutorial;
 import com.myhunterxh.village.Villages;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,6 +21,7 @@ import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -94,6 +97,13 @@ public final class IslandEvents {
     @SubscribeEvent
     public static void onHurt(final LivingIncomingDamageEvent event) {
         if (IslandFolk.isResident(event.getEntity())) event.setCanceled(true);
+    }
+
+    /** El primero que va a por ti: quiénes son, cuántos hay y para qué sirven. */
+    @SubscribeEvent
+    public static void onNoticed(final LivingChangeTargetEvent event) {
+        if (event.getNewAboutToBeSetTarget() instanceof ServerPlayer p && event.getEntity() instanceof WorldNpcEntity foe && IslandFoes.onIsland(foe.level())
+                && IslandFoes.isFoe(foe.getType().toShortString())) Tutorial.once(p, "guardians", "tutorial.myhunterxh.guardians");
     }
 
     // ── Entrar, morir y salir ─────────────────────────────────────────────────

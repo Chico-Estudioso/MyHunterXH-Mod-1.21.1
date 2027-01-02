@@ -175,6 +175,8 @@ public final class ModItems {
             ITEMS.registerItem("nen_imbued_token", NenImbuedItem::new,
                     new Item.Properties());
 
+    public static final DeferredItem<com.myhunterxh.items.PaperDollItem> PAPER_DOLL = ITEMS.registerItem("paper_doll", com.myhunterxh.items.PaperDollItem::new, new Item.Properties().stacksTo(1));
+
     public static final DeferredHolder<Item, Item> SILVA_CARD =
             ITEMS.registerItem("silva_card", p -> new com.myhunterxh.items.DescribedItem(
                     () -> net.minecraft.network.chat.Component.translatable("item.myhunterxh.silva_card.desc"), p), new Item.Properties().stacksTo(16));
@@ -478,6 +480,30 @@ public final class ModItems {
             ITEMS.registerItem("morel_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.MOREL, 0x2A2A2A, 0x9B30FF, props));
     public static final DeferredItem<SpawnEggItem> GING_SPAWN_EGG =
             ITEMS.registerItem("ging_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.GING, 0x4A6B2F, 0xFF69B4, props));
+    public static final DeferredItem<SpawnEggItem> MACHI_SPAWN_EGG =
+            ITEMS.registerItem("machi_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.MACHI, 0xD86A9A, 0x1E90FF, props));
+    public static final DeferredItem<SpawnEggItem> KALLUTO_SPAWN_EGG =
+            ITEMS.registerItem("kalluto_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.KALLUTO, 0x2A2038, 0x9B30FF, props));
+    public static final DeferredItem<SpawnEggItem> MELODY_SPAWN_EGG =
+            ITEMS.registerItem("melody_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.MELODY, 0xC9A46A, 0x9B30FF, props));
+    public static final DeferredItem<SpawnEggItem> NOBUNAGA_SPAWN_EGG =
+            ITEMS.registerItem("nobunaga_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.NOBUNAGA, 0x3A3A4E, 0xFFD700, props));
+    public static final DeferredItem<SpawnEggItem> KOMONRRA_SPAWN_EGG =
+            ITEMS.registerItem("komonrra_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.KOMONRRA, 0x1F3B24, 0x1E90FF, props));
+    public static final DeferredItem<SpawnEggItem> KUIN_LILA_SPAWN_EGG =
+            ITEMS.registerItem("kuin_lila_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.KUIN_LILA, 0x8E6BB8, 0xFFD700, props));
+    public static final DeferredItem<SpawnEggItem> PORPORONCHO_SHARP_SPAWN_EGG =
+            ITEMS.registerItem("porporoncho_sharp_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.PORPORONCHO_SHARP, 0xE85A9B, 0x32CD32, props));
+    public static final DeferredItem<SpawnEggItem> QUILATE_SPAWN_EGG =
+            ITEMS.registerItem("quilate_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.QUILATE, 0xE8B82C, 0x32CD32, props));
+    public static final DeferredItem<SpawnEggItem> VIRSICAL_SPAWN_EGG =
+            ITEMS.registerItem("virsical_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.VIRSICAL, 0x6B4A2A, 0x9B30FF, props));
+    public static final DeferredItem<SpawnEggItem> RONOBAN_SPAWN_EGG =
+            ITEMS.registerItem("ronoban_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.RONOBAN, 0x8A8F98, 0x9B30FF, props));
+    public static final DeferredItem<SpawnEggItem> SOSTA_SPAWN_EGG =
+            ITEMS.registerItem("sosta_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.SOSTA, 0xB8C8C0, 0xFF2020, props));
+    public static final DeferredItem<SpawnEggItem> INFERNAL_SPAWN_EGG =
+            ITEMS.registerItem("infernal_spawn_egg", props -> new DeferredSpawnEggItem(ModEntities.INFERNAL, 0xC24A1E, 0xFFD700, props));
 
     // Spawn eggs de NPCs del mundo (para testing y modo creativo)
     public static final DeferredItem<SpawnEggItem> MERCADER_TEMATICO_EGG =
@@ -516,6 +542,22 @@ public final class ModItems {
             "perseguidor_nen_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.PERSEGUIDOR_NEN, 0x5C2A1C, 0xFFD700, props));
     public static final DeferredItem<SpawnEggItem> TIRADOR_NEN_EGG = ITEMS.registerItem(
             "tirador_nen_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.TIRADOR_NEN, 0x4A5232, 0xFF2020, props));
+
+    // Los cazadores furtivos.
+    public static final DeferredItem<SpawnEggItem> FURTIVO_NOVATO_EGG = ITEMS.registerItem(
+            "furtivo_novato_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.FURTIVO_NOVATO, 0x6B4A2E, 0xFFD700, props));
+    public static final DeferredItem<SpawnEggItem> FURTIVO_TRAMPERO_EGG = ITEMS.registerItem(
+            "furtivo_trampero_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.FURTIVO_TRAMPERO, 0x3E4A34, 0x32CD32, props));
+    public static final DeferredItem<SpawnEggItem> FURTIVO_RASTREADOR_EGG = ITEMS.registerItem(
+            "furtivo_rastreador_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.FURTIVO_RASTREADOR, 0x4A3A2A, 0xFFD700, props));
+    public static final DeferredItem<SpawnEggItem> FURTIVO_TIRADOR_EGG = ITEMS.registerItem(
+            "furtivo_tirador_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.FURTIVO_TIRADOR, 0x26344A, 0xFF2020, props));
+    public static final DeferredItem<SpawnEggItem> FURTIVO_MEDICO_EGG = ITEMS.registerItem(
+            "furtivo_medico_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.FURTIVO_MEDICO, 0x3A4A46, 0x9B30FF, props));
+    public static final DeferredItem<SpawnEggItem> FURTIVO_DUELISTA_EGG = ITEMS.registerItem(
+            "furtivo_duelista_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.FURTIVO_DUELISTA, 0x1E1E24, 0x1E90FF, props));
+    public static final DeferredItem<SpawnEggItem> FURTIVO_MANDO_EGG = ITEMS.registerItem(
+            "furtivo_mando_spawn_egg", props -> new DeferredSpawnEggItem(ModWorldNpcs.FURTIVO_MANDO, 0x2A2018, 0x32CD32, props));
 
     // Huevos de los Guardianes de Pórpora (enemigos de la dimensión).
     public static final DeferredItem<SpawnEggItem> PORPORA_CENTINELA_EGG = ITEMS.registerItem(
@@ -592,7 +634,7 @@ public final class ModItems {
     public static final DeferredItem<com.myhunterxh.items.RavenItem> RAVEN_MEDALLION = ITEMS.registerItem("raven_medallion", props -> new com.myhunterxh.items.RavenItem(true, props),
             new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
 
-    /** El Arma con voluntad. Quién la lleva lo dirá la historia: de momento, solo con una orden o en creativo. */
+    /** El Arma con voluntad. La lleva alguien que vaga por los caminos (happening/Wanderer), y se le gana. */
     public static final DeferredItem<com.myhunterxh.items.WillfulBladeItem> WILLFUL_BLADE = ITEMS.registerItem("willful_blade", com.myhunterxh.items.WillfulBladeItem::new,
             new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
 
@@ -723,12 +765,14 @@ public final class ModItems {
                         }
                         output.accept(NEN_IMBUED_TOKEN.get());
                         output.accept(SILVA_CARD.get());
+                        output.accept(PAPER_DOLL.get());
                         output.accept(WILLFUL_BLADE.get());
                         ARMS.values().forEach(i -> output.accept(i.get()));
                         VENOMS.values().forEach(i -> output.accept(i.get()));
                         output.accept(JENNY.get());
                         output.accept(HUNTER_COMPUTER.get());
                         output.accept(HUNTER_PHONE.get());
+                        for (int face = 0; face < com.myhunterxh.bounty.Look.FACES; face++) output.accept(com.myhunterxh.bounty.Look.picture(face));
                         output.accept(ModBlocks.CLAN_BANNER.get());
                         output.accept(HUNTER_PROFILE.get());
                         output.accept(EXAM_SHEET.get());
@@ -867,6 +911,18 @@ public final class ModItems {
                         output.accept(NEFERPITOU_SPAWN_EGG.get());
                         output.accept(MOREL_SPAWN_EGG.get());
                         output.accept(GING_SPAWN_EGG.get());
+                        output.accept(MACHI_SPAWN_EGG.get());
+                        output.accept(KALLUTO_SPAWN_EGG.get());
+                        output.accept(MELODY_SPAWN_EGG.get());
+                        output.accept(NOBUNAGA_SPAWN_EGG.get());
+                        output.accept(KOMONRRA_SPAWN_EGG.get());
+                        output.accept(KUIN_LILA_SPAWN_EGG.get());
+                        output.accept(PORPORONCHO_SHARP_SPAWN_EGG.get());
+                        output.accept(QUILATE_SPAWN_EGG.get());
+                        output.accept(VIRSICAL_SPAWN_EGG.get());
+                        output.accept(RONOBAN_SPAWN_EGG.get());
+                        output.accept(SOSTA_SPAWN_EGG.get());
+                        output.accept(INFERNAL_SPAWN_EGG.get());
                         // NPCs del mundo
                         output.accept(MERCADER_TEMATICO_EGG.get());
                         output.accept(MERCADO_NEGRO_EGG.get());
@@ -881,6 +937,13 @@ public final class ModItems {
                         output.accept(ESCUDO_NEN_EGG.get());
                         output.accept(PERSEGUIDOR_NEN_EGG.get());
                         output.accept(TIRADOR_NEN_EGG.get());
+                        output.accept(FURTIVO_NOVATO_EGG.get());
+                        output.accept(FURTIVO_TRAMPERO_EGG.get());
+                        output.accept(FURTIVO_RASTREADOR_EGG.get());
+                        output.accept(FURTIVO_TIRADOR_EGG.get());
+                        output.accept(FURTIVO_MEDICO_EGG.get());
+                        output.accept(FURTIVO_DUELISTA_EGG.get());
+                        output.accept(FURTIVO_MANDO_EGG.get());
                         output.accept(PORPORA_CENTINELA_EGG.get());
                         output.accept(PORPORA_ALQUIMISTA_EGG.get());
                         output.accept(PORPORA_ESPECTRO_EGG.get());

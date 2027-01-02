@@ -5,7 +5,8 @@
     python hacer.py lamina                la lámina para enseñar, en build/objetos/lamina.jpg, y el vídeo de lo que se mueve, en vivos.webp
     python hacer.py lamina nen_cuffs      lo mismo, pero solo de ese: es lo que se enseña al añadir uno. Salen lamina_<id>.jpg y lamina_<id>.webp
     python hacer.py poner                 después de Blockbench: engancha en el juego lo que ha exportado
-    python hacer.py comprobar             que a cada uno no le falte nada
+    python hacer.py brillo                lo que brilla cada pieza, como lo dice objetos.py, en los que ya están en el juego. No toca nada más
+    python hacer.py comprobar             que a cada uno no le falte nada, y que brille lo que dice objetos.py
 """
 import hashlib
 import json
@@ -158,6 +159,38 @@ def poner():
     comprobar()
 
 
+def shines(name):
+    """Cuánto brilla cada pieza de ese, según objetos.py."""
+    return {b["name"]: 15 if b["glow"] is True else int(b["glow"] or 0) for b in getattr(objetos, name)().boxes}
+
+
+def brillo():
+    """Cambiar cuánto brilla algo no pide volver a pasar por Blockbench: se cambia el glow en objetos.py y esto lo lleva al juego y al .bbmodel."""
+    for name in NAMES:
+        want, moved = shines(name), {}
+        file, source = HELD / f"{name}.json", REPO / f"art/blockbench/objetos/{name}.bbmodel"
+        lines = file.read_text(encoding="utf-8").split("\n")
+        for i, line in enumerate(lines):
+            if not line.startswith('    {"name": '):
+                continue
+            e = json.loads(line.rstrip(","))
+            had, now = e.pop("neoforge_data", {}).get("block_light", 0), want[e["name"]]
+            if had == now:
+                continue
+            if now:
+                e["neoforge_data"] = {"block_light": now, "sky_light": now}
+            moved[e["name"]] = (had, now)
+            lines[i] = "    " + json.dumps(e, ensure_ascii=False) + ("," if line.endswith(",") else "")
+        file.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+        model = json.loads(source.read_text(encoding="utf-8"))
+        for e in model["elements"]:
+            e["light_emission"] = want[e["name"]]
+        source.write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
+        if moved:
+            print(name, ", ".join(f"{k} {a} → {b}" for k, (a, b) in moved.items()))
+    comprobar()
+
+
 def comprobar():
     bad = []
     for name in NAMES:
@@ -179,8 +212,10 @@ def comprobar():
                 bad.append(f"{name}: la textura {t} mide {w}×{h}")
         if any(not t.startswith("myhunterxh:") for t in model["textures"].values()):
             bad.append(f"{name}: una textura sin «myhunterxh:» delante")
-        clear = False
+        clear, want = False, shines(name)
         for e in model["elements"]:
+            if e.get("neoforge_data", {}).get("block_light", 0) != want.get(e["name"], 0):
+                bad.append(f"{name}/{e['name']}: no brilla lo que dice objetos.py. python hacer.py brillo")
             if "light_emission" in e:
                 bad.append(f"{name}/{e['name']}: «light_emission» no existe en 1.21.1")
             if e.get("rotation", {}).get("angle", 0) not in ANGLES or not all(-16 <= v <= 32 for v in e["from"] + e["to"]):
@@ -200,7 +235,7 @@ def comprobar():
 
 if __name__ == "__main__":
     verb, rest = (sys.argv[1], sys.argv[2:]) if len(sys.argv) > 1 else ("ayuda", [])
-    if verb in ("ver", "lamina", "poner", "comprobar"):
+    if verb in ("ver", "lamina", "poner", "brillo", "comprobar"):
         globals()[verb](*rest)
     elif verb == "ayuda":
         print(__doc__)

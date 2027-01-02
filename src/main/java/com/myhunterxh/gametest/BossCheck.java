@@ -50,7 +50,7 @@ import java.util.function.Supplier;
 
 /**
  * Pelea de verdad con los siete jefes. Primero se queda quieto delante de cada ataque para medir cuánto quita; después juega
- * el combate entero como una persona: tarda en reaccionar, corre lo que corre un jugador y pega con espada en Ten. Así se ve
+ * el combate entero como una persona: tarda en reaccionar, corre lo que corre un jugador y pelea en Ten con {@link Hand}. Así se ve
  * si se puede ganar, cuánto dura y qué sale en {@code BALANCE.md} §6.
  */
 final class BossCheck {
@@ -97,8 +97,10 @@ final class BossCheck {
     private static List<Move> moves = List.of();
     /** Por ataque: veces que lo pilla dentro, veces que no había tiempo de salir y golpes que da. */
     private static final Map<String, int[]> tally = new java.util.TreeMap<>();
-    /** Lo que ha quitado la espada por tick en cada combate jugado, en partes de la vida del jefe. */
-    private static final Map<String, Double> SWORD = new HashMap<>();
+    /** Lo que ha quitado por tick en cada combate jugado, en partes de la vida del jefe. */
+    private static final Map<String, Double> PACE = new HashMap<>();
+    /** Con lo que pega: los Hatsus que puede llevar a ese nivel y los puños. */
+    private static Hand mine;
     private static BossBrain.Threat lastSeen;
     private static int spent;
     /** Veces que ha encendido el Gyo al notar que le escondían algo. */
@@ -190,8 +192,8 @@ final class BossCheck {
     /** Nivel con el que se llega a ese combate. */
     static int level(BossDef def, BossMode mode) { return (mode == BossMode.NORMAL ? LEVELS : EMPOWERED_LEVELS)[Bosses.ordered().indexOf(def)]; }
 
-    /** Lo que quita solo la espada en ese rato, de media en todo el combate. Cuenta también lo que el jefe se cura y hay que volver a quitarle, como Neferpitou. */
-    static double sword(BossDef def, BossMode mode, int time) { return time * SWORD.getOrDefault(def.id() + mode, 1.0 / LIMIT); }
+    /** Lo que quita en ese rato sin fundirse, de media en todo el combate. Cuenta también lo que el jefe se cura y hay que volver a quitarle, como Neferpitou. */
+    static double unfused(BossDef def, BossMode mode, int time) { return time * PACE.getOrDefault(def.id() + mode, 1.0 / LIMIT); }
 
     static void begin(BossDef def, BossMode mode) {
         ServerPlayer p = p();
@@ -219,6 +221,8 @@ final class BossCheck {
         p.serverLevel().getChunkSource().move(p);
         knock = Vec3.ZERO;
         exit = null;
+        if (mine != null) mine.end();
+        mine = null;
         ticks = moveAt = moveTicks = tries = hits = swings = staggers = knownFor = 0;
         lost = worst = total = 0;
         tally.clear();
@@ -381,10 +385,10 @@ final class BossCheck {
         if (b == null || !b.boss.isAlive() || ticks >= LIMIT) {
             expect.that(strangers.isEmpty(), def.id() + " " + mode + ": se cuelan en la arena " + strangers);
             strangers.clear();
-            SWORD.putIfAbsent(def.id() + mode, (b == null ? 1 : b.damageTaken()) / ticks);
+            PACE.putIfAbsent(def.id() + mode, (b == null ? 1 : b.damageTaken()) / ticks);
             expect.that(frozen == 0, def.id() + " " + mode + ": pelea " + frozen + " ticks sin que Minecraft lo mueva");
-            MyHunterXH.LOGGER.info("JEFE {} {} jugado a nivel {}: {} s, {} golpes suyos, {} recibidos, el mayor {} %, vidas {}, aturdido {} veces, {}",
-                    def.id(), mode, NenCapabilityProvider.get(p).getHunterLevel(), ticks / 20, swings, hits, percent(worst),
+            MyHunterXH.LOGGER.info("JEFE {} {} jugado a nivel {}: {} s, {} golpes y {} Hatsus suyos, {} recibidos, el mayor {} %, vidas {}, aturdido {} veces, {}",
+                    def.id(), mode, NenCapabilityProvider.get(p).getHunterLevel(), ticks / 20, swings, mine == null ? 0 : mine.casts, hits, percent(worst),
                     String.format(Locale.ROOT, "%.2f", total / p.getMaxHealth()), staggers,
                     b == null ? "PERDIDO" : "le queda " + (int) (b.health() * 100) + " %, fase " + b.phase());
             StringBuilder each = new StringBuilder();
@@ -407,6 +411,8 @@ final class BossCheck {
             expect.that(b != null, def.id() + " " + mode + ": mata de un solo golpe");
             expect.that(ticks < LIMIT, def.id() + " " + mode + ": no se le gana en cinco minutos");
             if (b != null && b.boss.isAlive()) b.boss.kill();
+            if (mine != null) mine.end();
+            mine = null;
             return true;
         }
         p.getFoodData().setFoodLevel(20);
@@ -658,22 +664,21 @@ final class BossCheck {
                 return;
             }
         }
-        if (p.getAttackStrengthScale(0.5F) < 0.95F) return;
-        Entity target = b.distance() < 3.2 ? b.boss : null;
+        if (mine == null) mine = Hand.fighting(p);
+        Entity target = b.distance() < 3.4 ? b.boss : null;
         for (Entity e : List.copyOf(b.spawned())) {
             if (target == null && !(e instanceof NenProjectile) && e.distanceTo(p) < 3.2) target = e;
         }
-        if (target == null) return;
         double had = b.damageTaken();
         String when = (int) Math.round(b.boss.getAuraGuard() * 100) + "%" + NenCapabilityProvider.get(p).getActiveTechnique().name().charAt(0)
                 + (p.fallDistance > 0 && !p.onGround() ? "c" : "") + (p.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS) ? "d" : "");
-        p.attack(target);
-        p.resetAttackStrengthTicker();
-        if (target != b.boss) return;
-        swings++;
-        double did = (b.damageTaken() - had) * b.boss.getMaxHealth();
-        double[] sum = blows.computeIfAbsent(did <= 0 ? when + "-nada" : when, k -> new double[2]);
-        sum[0]++;
-        sum[1] += did;
+        if (target != null && mine.strike(target) && target == b.boss) {
+            swings++;
+            double did = (b.damageTaken() - had) * b.boss.getMaxHealth();
+            double[] sum = blows.computeIfAbsent(did <= 0 ? when + "-nada" : when, k -> new double[2]);
+            sum[0]++;
+            sum[1] += did;
+        }
+        mine.shoot(b.boss);
     }
 }

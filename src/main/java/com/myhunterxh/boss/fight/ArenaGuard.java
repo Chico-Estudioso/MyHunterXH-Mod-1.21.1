@@ -18,7 +18,7 @@ import java.util.Map;
 /**
  * Hace indestructibles los bloques de una arena, para que nada acabe en el vacío. Lo pregunta {@code mixin/ArenaBlocksMixin}
  * cada vez que algo va a cambiar un bloque, así que da igual de dónde venga: un pico, una explosión, el fuego, un Hatsu o
- * un Mau. Lo que un jugador ponga en el aire (un muro, un puente) sí se puede quitar.
+ * una Mau. Lo que un jugador ponga en el aire (un muro, un puente) sí se puede quitar.
  */
 public final class ArenaGuard {
 

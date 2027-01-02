@@ -10,6 +10,7 @@ import com.myhunterxh.expedition.Districts;
 import com.myhunterxh.expedition.ExpeditionState;
 import com.myhunterxh.fusion.FusionState;
 import com.myhunterxh.expedition.Vow;
+import com.myhunterxh.mentor.post.PostState;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.story.underworld.UnderworldChapter;
 import com.myhunterxh.story.underworld.UnderworldStory;
@@ -61,11 +62,13 @@ public final class Rebirth {
             "race", "village", "form", "hunterClan", "personalityLeaning", "characterCreated", "hunterRole", "rolePrestige", "profession",
             // Lo que ha visto y conseguido
             "bestiaryDiscovered", "completedAchievements", "renRecordTicks", "sparWins", "meditationXpTotal",
-            "arenaFloor", "missionsCompleted", "ownedCards", "phoneContacts", "islandTraining", "hunt", "prestige", "expedition", "nameless", "robe", "fusion", "beasts", "coliseum", "speech", "arms",
+            "arenaFloor", "missionsCompleted", "ownedCards", "phoneContacts", "islandTraining", "hunt", "prestige", "expedition", "nameless", "robe", "fusion", "beasts", "coliseum", "speech", "arms", "post",
             // Cómo le gusta jugar
             "quickOff", "followed", "shapes", "tricks",
             // Lo que ha aprendido con la mano
-            "letters");
+            "letters",
+            // Su instinto: las Maus que tenga, la elegida y la del gesto
+            "unlockedMaus", "equippedMau", "quickMau");
 
     private static final String FOLDER = "myhunterxh_renacer";
     /** En la copia: si llevaba el Ojo de Aura, que es un objeto y no está en sus datos. */
@@ -99,6 +102,11 @@ public final class Rebirth {
         bond.setPair(null);
         bond.setWait(0);
         after.put("fusion", bond.save());
+
+        // De los instructores solo queda lo que se arregló entre ellos.
+        PostState post = new PostState();
+        post.load(before.getCompound("post"));
+        after.put("post", post.nextLife());
 
         StarState stars = new StarState();
         stars.load(before.getCompound("stars"));

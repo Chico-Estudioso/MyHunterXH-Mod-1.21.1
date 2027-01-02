@@ -24,6 +24,9 @@ public final class SiteDrawing {
 
     public record Chest(int x, int y, int z, String facing, SitePen.Loot loot) {}
 
+    /** Un cuadro: dónde dice el plano, hacia dónde mira y cuál es. */
+    public record Picture(int x, int y, int z, String facing, String id) {}
+
     /** Un bloque del plano, sin girar. */
     public interface Visit { void at(int x, int y, int z, BlockState state); }
 
@@ -37,6 +40,7 @@ public final class SiteDrawing {
     final BlockState[] states;
     public final List<Person> people = new ArrayList<>();
     public final List<Chest> chests = new ArrayList<>();
+    public final List<Picture> pictures = new ArrayList<>();
 
     private SiteDrawing(Key key) {
         Map<Long, BlockState> plan = new LinkedHashMap<>();
@@ -49,6 +53,9 @@ public final class SiteDrawing {
 
             @Override
             public void chest(int x, int y, int z, String facing, SitePen.Loot loot) { chests.add(new Chest(x, y, z, facing, loot)); }
+
+            @Override
+            public void painting(int x, int y, int z, String facing, String id) { pictures.add(new Picture(x, y, z, facing, id)); }
         }), key.half, key.water);
         at = new int[plan.size() * 3];
         states = new BlockState[plan.size()];

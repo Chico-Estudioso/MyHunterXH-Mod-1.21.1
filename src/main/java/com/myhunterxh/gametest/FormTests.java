@@ -570,6 +570,7 @@ public final class FormTests {
         List<String> wrong = new ArrayList<>();
         int[] now = {0, 0};
         double[] own = new double[1], worn = new double[1];
+        Hand[] mine = {null};
         helper.onEachTick(() -> {
             if (now[0] >= BOUTS.size()) {
                 NenConfig.COMMON.impactBlockDamage.set(breaks);
@@ -581,7 +582,7 @@ public final class FormTests {
             int t = now[1]++;
             if (t == 0) {
                 bare(s, bout.form);
-                if (!bout.worn) s.arm();
+                if (!bout.worn) mine[0] = Hand.measuring(s.p, Hand.Plan.ALL);
             }
             if (bout.worn && t == turn) wear(s, bout.form);
             if (t == 0 || bout.worn && t == turn) s.b.discard();
@@ -596,12 +597,14 @@ public final class FormTests {
                 play(s, f, t, bout.chest);
                 worn[0] = s.lostA;
             } else if (!bout.worn || bout.chest && t > turn) {
-                if (s.p.getMainHandItem().isEmpty()) s.arm(); // se le ha acabado a mitad: sigue en su cuerpo
-                FusionTests.unfused(s, new double[4]);
+                if (mine[0] == null) mine[0] = Hand.measuring(s.p, Hand.Plan.ALL); // se le ha acabado a mitad: sigue en su cuerpo
+                mine[0].play(s.a);
             }
             s.p.doTick();
             s.observe();
             if (t < whole) return;
+            if (mine[0] != null) mine[0].end();
+            mine[0] = null;
             if (!bout.worn) own[0] = s.lostA;
             double part = s.lostA / own[0];
             MyHunterXH.LOGGER.info("FORMA {} {}: {} de daño en {} s, {} % de lo que hace en su cuerpo{}", bout.form.id, bout.name, one(s.lostA), whole / 20, Math.round(100 * part),

@@ -88,7 +88,7 @@ public class ArmItem extends Item implements ShuUtility {
     public void releaseUsing(ItemStack stack, Level level, LivingEntity user, int left) {
         if (!(user instanceof ServerPlayer p)) return;
         if (arm == Arm.ABANICO) Fan.gust(p, stack, HOLD - left);
-        if (arm == Arm.KATANA) p.getCooldowns().addCooldown(this, NenConfig.COMMON.armGuardWait.get()); // bajarla sin parar nada se paga: no vale abrirla y cerrarla sin parar
+        if (arm == Arm.KATANA) Drill.rest(p, stack, NenConfig.COMMON.armGuardWait.get()); // bajarla sin parar nada se paga: no vale abrirla y cerrarla sin parar
     }
 
     @Override

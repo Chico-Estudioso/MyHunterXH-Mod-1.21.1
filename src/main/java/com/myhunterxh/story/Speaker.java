@@ -42,18 +42,24 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         person("Gon", "gon", true);
         person("Kurapika", "kurapika", true);
         person("El más desconocido", "", true); // nadie le ha visto la cara
-        person("Cartel Yevia", "jefe_mafioso", true);
+        person("Cartel Yevia", Cast.YEVIA_AGENTE.actor(), true);
         person("Examinador", "examiner", false);
         person("Meruem", "meruem", false);
+        person("Yango Sergon", "despierta_contigo", false);
+        person("Sargento Escarlata", "veterano_mafia", false);
+        person("Krust Goldon", "escudo_nen", false);
+        person("Denkonito", "perseguidor_nen", false);
+        person("Pirs Sitto", "tirador_nen", false);
         person("El Primero", "el_primero", false);
         person(ActFour.IVEN, "el_primero", false);
         person("Forzado", "forzado", false);
+        person("Furnadoom", "furnadoom", false);
         person("La Vena", "carmesi_vena", false);
         person("Polo el Carmesí", "carmesi_sangrador", false);
         person("Arteria Carmesí", "carmesi_arteria", false);
         person("Corazón Escarlata", "carmesi_corazon", false);
-        person("Carretero", "comerciante_ambulante", false);
-        person("Subastador", "", false);
+        person("Carretero", "comerciante_ambulante#carretero", false);
+        person("Subastador", "mercado_negro#subastador", false);
         // Los de las tramas de las profesiones (plot/Cast)
         person("Vispen", Cast.VESNA.actor(), true);
         person("Rusa", Cast.ALDANA.actor(), true);
@@ -85,7 +91,11 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         person("Simón", Cast.TEMPRANO.actor(), false); // el mismo, con su nombre
         person("Leorio", "leorio", true);
         // Los demás instructores, por su nombre en pantalla (mentor/meet)
-        for (String one : new String[] {"Killua", "Illumi", "Pairo", "Biscuit", "Hisoka", "Shizuku", "Kortopi", "Silva", "Morel", "Ging", "Razor", "Pouf", "Uvogin", "Neferpitou"}) person(one, one.toLowerCase(java.util.Locale.ROOT), true);
+        for (String one : new String[] {"Killua", "Illumi", "Pairo", "Biscuit", "Hisoka", "Shizuku", "Kortopi", "Silva", "Morel", "Ging", "Razor", "Pouf", "Uvogin", "Neferpitou",
+                "Machi", "Kalluto", "Melody", "Nobunaga", "Komonrra", "Quilate", "Virsical", "Ronoban", "Sosta"}) person(one, one.toLowerCase(java.util.Locale.ROOT), true);
+        person("Kuin Lila", "kuin_lila", true);
+        person("Porporoncho", "porporoncho_sharp", true);
+        person("Ínfernal", "infernal", true);
         person("Lázaro", Cast.LAZARO.actor(), false);
         person("Mina", Cast.MINA.actor(), false);
         person("Crimson", Cast.GENARO.actor(), false);
@@ -107,6 +117,7 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         for (String thief : new String[] {"Ladrón", "Thief"}) person(thief, Cast.LADRON.actor(), false);
         for (String owner : new String[] {"Su dueño", "Its owner"}) person(owner, Cast.DUENO.actor(), false);
         for (String chaser : new String[] {"Perseguidor", "Pursuer"}) person(chaser, Cast.PERSEGUIDOR.actor(), false);
+        for (String lost : new String[] {"Errante", "Wanderer"}) person(lost, Cast.ERRANTE.actor(), false); // happening/Wanderer
         for (String clerk : new String[] {"Funcionario", "Clerk"}) person(clerk, Cast.FUNCIONARIO.actor(), false);
         for (String door : new String[] {"Su madre", "Her mother"}) KNOWN.put(door, new Known("", Kind.VOICE, false)); // habla desde el otro lado de la puerta
         for (String fermin : new String[] {"Fermín", "Fermin"}) person(fermin, Cast.FERMIN.actor(), true);

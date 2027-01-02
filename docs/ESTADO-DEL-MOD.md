@@ -26,8 +26,11 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 - **Técnicas de aura** ✅ (balance nuevo sin confirmar en juego): Ten, Zetsu, Ren, Gyo, En, Ko, Ryu, Ken
   (`nen/technique/*Handler`), por nivel según `SkillTree`. Las posturas entran y salen **solo** por `Stances`, que también dice
   cuánto pega y aguanta cada una. `SkillNews` avisa de las que se abren. Números: `BALANCE.md` §1–2.
+  De quién esconde el Zetsu lo dice `Hiding` 🔀: de los monstruos, siempre; de los enemigos del mod que andan sueltos, a más de cuatro bloques o si no te ven.
 - **In y Gyo** ✅ (`nen/in/`, sin confirmar en juego): `Unseen` dice quién ve lo escondido y quién no sabe de dónde viene; `InHandler` prepara y gasta el In; `Prick` es la punzada que avisa y el Gyo a tiempo.
   Lo usan Hisoka, Illumi, Pouf y tres enemigos corrientes. Cliente: `InSight`, `PrickOverlay` y `WatcherEyes`. Doc: `archivados/DISENO-IN-GYO.md`.
+- **Guardias y maestría** 🔀 (`nen/guard/`, `nen/technique/Mastery`, sin confirmar en juego): `Guard` dice contra quién vale parar y abrir, y lo hace; `Mastery`, los tres grados de las nueve técnicas, cuándo cuenta un uso y qué da. Se guarda en `MasteryState` y se pierde al renacer. Lo juega
+  `GuardTests`: líneas `MAESTRIA`. Números: `BALANCE.md` §48. Doc: `DISENO-MAESTRIA.md`.
 - **Choque de Hatsus** ✅ (`hatsu/clash/`, sin confirmar en juego): `Clashing` dice qué técnicas chocan y hasta dónde, `Clashes` cuándo, `Clash` lo lleva y `Rhythm` es el compás. Cada bando es un `Side`: persona,
   jefe o rival. Cliente: `client/clash/`. Doc: `archivados/DISENO-CHOQUE.md`.
 - **Elementos** ✅ (`hatsu/element/`, sin confirmar en juego): `Elements` dice de qué está hecho cada Hatsu y qué pasa al tocar a alguien; `Reaction`, qué casa con qué; `ElementEvents`, de dónde más sale un
@@ -36,7 +39,11 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
   En la historia, `StoryEncounter` admite compañía. Cliente: `client/party/` y la pestaña *Jugadores* del Teléfono. Doc: `archivados/DISENO-GRUPO.md`.
 - **Un mundo que se mueve** ✅ (`happening/`, sin confirmar en juego): `Happenings` dice cuándo y dónde pasa algo, y a quién le toca; cada suceso hereda de `Happening`, que lo saca al acercarse y lo recoge
   al irse. `Talk` es lo que se dice de alguien y a cuánto le venden. `FleeGoal` y `HeedGoal` son cómo reacciona la gente. Cliente: `client/happening/` y el GPS del Teléfono. Doc: `archivados/DISENO-MUNDO-VIVO.md`.
+- **Alguien errante y el Arma con voluntad** 🔀 (`happening/Wanderer`, #376): el quinto suceso, desde el nivel 40. Pelea la espada y no la persona, y se queda abierta cuando se lanza y se clava. De quién es cada espada lo dice solo `happening/Blades`, guardado con el mundo: una por persona, y la perdida se
+  puede volver a ganar. La juega `WandererTests`: líneas `SUCESO wanderer`. Números: `BALANCE.md` §51. Doc: [`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md#quién-la-lleva).
 - **Razas y aspecto** 🔀 (`race/`, #345). Las seis razas se eligen al crear el personaje y se quedan al renacer. Las reglas viven en `Races`, los efectos en `RaceEvents` y los mixins. `RaceState` conserva también la altura de los ojos. `RaceLayer` y `RaceDetails` dibujan las razas y las 60 piezas sobre la skin. Ver [diseño](DISENO-RAZAS.md) y [receta de Blockbench](blockbench/LEEME.md#razas-e-injertos).
+- **La ventaja de cada raza** 🔀 (`race/gift/`, #376): `BloodDebt` (vampiros), `WaterWalk` y `Puddles` (gente del agua), `Moon` (hombres lobo), `Taste` (caníbales) y los nueve Hatsus de los autómatas, que son de `hatsu/Loadout.slots`. Se guarda en `RaceState` y solo se manda a su dueño; dónde se nota, en `GiftEvents`, `Races` y `mixin/WaterWalkMixin`.
+  Cuánto conoce cada cual de la suya, para la misión, en `Gifts`. Cliente: `client/race/DebtMarks` y `PuddleInput`. Los atributos mejores y peores están en `Race`, y `HunterAttributes.blow` es lo que cuenta para pegar. Ver [diseño](DISENO-RAZAS.md#la-ventaja-de-cada-raza).
 - **Personalización** 🔀 (#345). En `HunterCardScreen` se elige un modo de `Appearance`. `RobeState` lo guarda y lo comparte. `RobeLooks`, `RaceLooks` y `Veil` consultan la misma elección para poner a la vista solo injertos, túnica o armadura.
 - **Piezas del cuerpo** ✅ (`race/piece/`, sin confirmar en juego): sesenta, dos por sitio y por raza. Cada una es una línea de `Piece` con dos `Change` (lo bueno y la pega) y un `Need` (de qué se hace). Ponérselas y lo que cambian, en `Pieces`; dónde se notan, en `PieceEvents` y dos mixins (hambre, telarañas). Se hacen en `RaceTableBlock` y se ven con `PieceScreen` y `RaceLayer`. Las aguas, en `Water`; la nota de la sangre y la carne, en `Blood`.
 - **Hatsus de nacimiento** ✅ (`race/birth/`, sin confirmar en juego): uno por raza, cada uno en su clase, que hereda de `BirthHatsu`. Cuándo se despiertan, quién lo tiene y la reserva de sangre, en `Births`; lo que hacen cuando no se está lanzando nada (trepar, parar golpes, no curarse), en `BirthEvents`. Su aspecto es de `client/hatsu/`, como el de los demás; `client/race/LimbLayer` solo dibuja los brazos con lo 3D apagado. La pestaña del carnet es `BirthScreen`. `DISENO-RAZAS.md`.
@@ -44,10 +51,11 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 - **Aldeas de cada raza** 🔀 (`village/`, #361): de momento, la humana. `dimension/continent/Hollow` es la hoya, sin clases de Minecraft, y `worldgen/site/HumanVillage`, el plano. `Threshold` es la entrada escondida con In; `Villages`, quién puede estar dentro; `Village`, su gente mientras hay alguien cerca; `Kin`, lo que hace cada uno. El torneo: `Round` son los cuatro combates, cada uno en `village/bout/`, y `Tourney` lleva el que esté en marcha. Lo que ha hecho cada cual se guarda en `VillageState`, que no se pierde al renacer. Se ve en `PeopleScreen`. Lo que suelta la gente de una raza al pasar o al hablarle está en `Saying`, y cuándo sale, en `Sayings`; `Passers` los pone delante sin su aldea. De momento, las quince de los caníbales (#366).
 - **«¿De dónde vengo?»** 🔀 (`village/tale/`, #364): la misión que lleva hasta la aldea. `Beat` son sus ocho partes y `Tale`, lo que se guarda de cada cual, por aldea. `Tales` dice cuándo toca cada una y lleva lo de fuera: la visión, la marca, la hoja y la brújula; `Signs` y `Shadow`, a quien te sigue; `Elder`, todo lo que se habla dentro, la ropa, el medallón y lo que se decide mandando. `Wanderer` es Bilina en tu clan. Las pantallas: `TaleVisionScreen`, `TaleMarkScreen` y `TalePageScreen`. `GUION-ORIGEN.md`.
 - **La forma de cada raza** 🔀 (`race/form/`, #364): `Form` es la lista, `Forms` las reglas, `Shift` lo que dura y `Turning` los cinco segundos de antes. Las seis llevan ya su cuerpo de Blockbench (#365 y #371, `blockbench/FORMAS.md`): qué gesto toca, `client/race/form/FormBody`; lo que dura cada uno, `race/form/FormClip`. Jugando solo se consigue el cuervo, hasta que haya más aldeas. En la pantalla, `BirthScreen` y `FormBar`. Lo que comparte con la fusión está en `fusion/Brawl`. `DISENO-FORMAS.md`.
-- **La Caldera** ✅ (`caldera/`, sin confirmar en juego): una montaña con un pueblo dentro. `worldgen/Calderas` calcula de la semilla dónde va cada una de las tres y cuida de que nada les pise el sitio; `CalderaShape` es la montaña y `CalderaPlans`, el pueblo; `CalderaPiece` los levanta trozo a trozo, y `mixin/TidyValleyMixin` quita los árboles y la nieve que saldrían encima. `Towns` lleva quién está en el pueblo y lo que dice; `Folk`, los oficios; `Press` y `PressLog`, la Prensa. Las otras dos: `squad/Occupation` es la familia que ocupa la tomada y `Relight`, encender la apagada por su orden; `Fates` guarda con el mundo lo que se ha hecho en cada una, y `Repair` cambia los bloques, trozo a trozo, hasta dejarla como la encendida. Falta la máquina que vigila la apagada, que espera su modelo. `DISENO-LA-CALDERA.md`.
+- **La Caldera** ✅ (`caldera/`, sin confirmar en juego): una montaña con un pueblo dentro. `worldgen/Calderas` calcula de la semilla dónde va cada una de las tres y cuida de que nada les pise el sitio; `CalderaShape` es la montaña y `CalderaPlans`, el pueblo; `CalderaPiece` los levanta trozo a trozo, y `mixin/TidyValleyMixin` quita los árboles y la nieve que saldrían encima. `Towns` lleva quién está en el pueblo y lo que dice; `Folk`, los oficios; `Press` y `PressLog`, la Prensa. Las otras dos: `squad/Occupation` es la familia que ocupa la tomada y `Relight`, encender la apagada por su orden; `Fates` guarda con el mundo lo que se ha hecho en cada una, y `Repair` cambia los bloques, trozo a trozo, hasta dejarla como la encendida. En la apagada espera **Furnadoom** 🔀: `FurnadoomEntity` es la misma dormida, peleando y de aliada, `FurnadoomFight` su combate, y `Fates` guarda que ya le han ganado. `DISENO-LA-CALDERA.md`.
 - **Sitios con guardia** ✅ (`squad/Grounds`, sin confirmar en juego): el puente, la fortaleza, el cuartel y el bosque de bestias. `Grounds` busca los que haya cerca y guarda de quién es cada uno y quién ha pagado; `Garrison` lleva a su gente y lo que piensa de cada cual; `Herd`, a las bestias. Comparte con los campamentos la pelea (`Band`) y el botín (`Stash`). `archivados/DISENO-LUGARES.md`.
 - **Campamentos** ✅ (`squad/`, sin confirmar en juego): `Camps` dice en qué cuadros del mundo hay uno y guarda cuáles se han ganado; `Camp` lo monta, lleva a su gente (dar la voz, turnos, rendirse) y lo
   recoge; `Spoils` es el botín. Los planos, en `worldgen/site/CampPlans`. `SquadGoal` es estarse quieto y rodear. El aura de un grupo es `nen/system/GroupAuras` y la pinta `client/render/GroupAuraRenderer`. Doc: `archivados/DISENO-ESCUADRONES.md`.
+- **Cazadores furtivos** 🔀 (`squad/Poachers`, #376): una facción con siete papeles y veinte caras. Quiénes son, sus caras y quién sale en cada puesto, en `Poachers`; lo que tienen en común, en `foe/Poacher`, y lo de cada uno, en una clase que hereda de ella; lo que pasa fuera de ellos (soltar la presa, abrir la jaula), en `events/PoacherEvents` y `squad/Cage`. Acampan con `Camp.Guests` y ocupan el puente con `Faction.POACHERS`. Config `poachers`. Los mide `PoacherTests`. Doc: `DISENO-FURTIVOS.md`.
 - **Alguien de tu clan va contigo** ✅ (`company/Escort`, sin confirmar en juego): sigue, pelea, hace lo suyo según su tipo y aprende. Es la misma figura del pueblo (`ClanMemberEntity`), que mientras tanto deja de
   hacer caso a `Townsfolk`. La mochila la guarda `Clans`. Se pide y se despide en la ficha de `ClanScreen`. Doc: `archivados/DISENO-ACOMPANANTE.md`.
 - **Interruptores y corazones** ✅ (sin confirmar en juego): `nen/QuickUse` dice si la Mau y el Shu están apagados y `shu/ShuTouch` qué se puede recubrir. `nen/system/HeartRow` reparte la vida en una fila de colores
@@ -64,6 +72,8 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
   - 🔀 **Cinco nuevos**, solo sueltos: Yango Sergon (el que despierta contigo), Sargento Escarlata (el veterano de la mafia), Krust Goldon (el del escudo), Denkonito (el que te persigue) y Pirs Sitto (el tirador). Lo que solo sabe hacer uno es un `foe/Knack`; config `knacks`. Medidos por `LooseTests`.
     🟨 **Nombres y lore pendientes**: van con el de su papel. Doc: `PROPUESTA-DIFICULTAD.md`.
 - **Combate** ✅: `NenCombat` (multiplicadores por cobertura + **Colapso de Aura**), `NenRegeneration`.
+  - 🔀 **Lo que pesa cada cosa** (`nen/system/Weight` y `WeightEvents`, #376): contra quien domina el Nen, primero los Hatsus, después el puño con aura y lo último las armas, y cada golpe que llega devuelve aura. El puño con aura lo pone `NenAttributes`. Config `weight`. Lo miden `WeightTests` (líneas `PESO`);
+    la mano que pelea en todas las pruebas es `gametest/Hand`. `BALANCE.md` §46.
 - **Clanes/roles/tipos** ✅: `HunterClan`+`ClanPassives`, `HunterRole`+`profession/`, `NenType` (6+UNKNOWN, hexágono).
 - **Gigantes** 🔀 (`giant/`): los combates de Kolumflower y PilarDeath, con los ataques que su modelo ya tenía animados. Aún fuera de la historia: `/hxh gigante <cuál>`. Config `giants`. Doc: `DISENO-GIGANTES.md`.
 - **Profesiones** 🔀 (`profession/`): seis, con cinco grados cada una. Con qué suben y lo que dan, solo en `Professions`; lo que lleva cada cual, en `ProfessionState`. Ninguna pega más fuerte. Config `profession`.
@@ -74,7 +84,8 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 - **Las tumbas del Cazador de Tesoros** 🔀 (`tomb/`): una al día. El plano, sin clases de Minecraft, `TombPlan`; puesta en el mundo, `Tomb`; la de cada mapa, `Dig`; cuándo se da uno y lo que paga, `Tombs`; lo que lleva cada cual, `TombState`; lo que dicen las notas, `Notes`. Config `tomb`.
 - **Las consultas del Médico** 🔀 (`clinic/`): una al día. El libro, `Ill`, `Pulse` y `Dose`; cada paciente, `Patient`; mirar, escuchar, preguntar y tratar, `Ward`; la carpa, `Tent`; cuándo hay y lo que paga, `Clinic`; lo que lleva cada cual, `ClinicState`; seguir un pulso, `PulseTrack`. Config `clinic`.
 - **Carteles de «Se busca»** 🔀 (`bounty/`): tres al día para cualquiera con Nen. Todo lo de un cartel sale de su semilla (`Poster`); por dónde va, en `BountyState`; lo que hay en el mundo, en `Pursuit`, que
-  lo pone al acercarse y lo recoge. Pelea como uno corriente de tu nivel, más duro según su peligro (`WantedEntity`). Config `bounty`. Trama, sin confirmar (OF6).
+  lo pone al acercarse y lo recoge. Pelea como uno corriente de tu nivel, más duro según su peligro (`WantedEntity`). Config `bounty`. Trama, sin confirmar (OF6). Los quince carteles son del autor: tres caras por peligro, y quien está junto
+  al fuego lleva la del suyo (`Look`, 15 caras × 6 ropas × 4 colores). El papel, el retrato y la cifra que se paga los dibuja `client/ui/WantedSheet`. Colgados de verdad, como cuadros, cinco en el Puesto de Cazadores y diez en la Sede. [Cómo se ven](archivados/DISENO-PROFESIONES.md#1-el-cartel).
 - **Atributos** ✅ (sin confirmar en juego): seis por jugador, de 0 a 100. Reglas en `nen/system/HunterAttributes`; mini
   bonificaciones con estado en `AttributeBonuses`. Los puntos ganados se calculan, no se suman. Config `attributes`.
 - **Comparación** ✅ (sin confirmar en juego): `RivalSheets` saca el hexágono y el veredicto de los números de combate del
@@ -88,7 +99,7 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 
 ## 2. Hatsu ✅ (+ Creador ✅)
 
-- **62 técnicas** que se consiguen jugando, los doce de las razas y **26 nuevas sin instructor** ([`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md): `hatsu/strike/`, `hatsu/matter/`, `hatsu/trick/` y `hatsu/inner/`) + **19 umbrellas** (árboles por mentor).
+- **62 técnicas** que se consiguen jugando, los doce de las razas y **26 nuevas**, 18 ya con instructor ([`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md): `hatsu/strike/`, `hatsu/matter/`, `hatsu/trick/` y `hatsu/inner/`) + **31 umbrellas** (árboles por mentor).
 - **Armas y venenos** 🔀 (`weapon/`; #371): guadaña, katana, cadena con peso y abanico de guerra, que hacen lo suyo con el Shu puesto, y cinco venenos de la Mesa de Alquimia para untar cualquier arma. En la mano, planas: esperan su modelo.
 - **Clones** 🔀 (`hatsu/trick/Clones`, `client/render/hatsu/Lookalikes`; #371): el Doble Falso y el Clon de Humo repiten a su dueño entero, con su gesto y su aura. Se cambia de sitio con ellos y, los de humo, lanzan con él.
 - Modelo string-id: `HatsuRegistry`/`HatsuTechnique` (modos INSTANT/CHARGE/CHANNELED/CAST_TIME), maestría (`HatsuMastery`: no se pierde al morir, más alcance a nivel 3 y gratis de vez en cuando a nivel 5), cooldowns, `HatsuCasting`, upgrades (`umbrella/`).
@@ -117,22 +128,24 @@ Aura sobre ítems (`shu/`): categorías espada/hacha/pala/azada/arco/tridente/ma
 **Letras de Nen** 🔀 (`letter/`, `client/letter/`, `client/screen/LetterScreen`; #371): seis letras que se trazan con el Pincel de Nen y van en un arma (talismán de tres golpes), en el suelo (trampa, guardada con el mundo en `Traps`) o en un pergamino (`Sealing`, para mover cofres; `Written`, para un Hatsu ya pagado).
 La nota la pone el servidor repitiendo el trazo. Conviven con el Shu en la misma arma. Doc: `DISENO-LETRAS.md`.
 
-## 4. Mau (触) ✅ 1ª tanda
+## 4. Mau (触) 🔀 Rehechas enteras (#376)
 
-Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistry`, `MauEffects`, `MauRarity`,
-`MauUnlocks`, `MauSelectScreen` (desde el Loadout, «Mau »»).
-- **26 Maus**: 6 base + 6 Quimera + 12 extra (2 por tipo) + 2 universales (`vacuum_step`, `aura_nova`).
-- **Rareza** (común / rara / épica) con coste y recarga según rareza. Solo se equipan los de tu tipo.
-- **Se consiguen** con Ciencia Quimera (los Quimera) y Gacha (los extra). Los 2 universales siguen con desbloqueo
-  provisional (`EXAMPLE_MAUS`).
-- **Falta**: probar y afinar números en juego. Doc: `archivados/DISENO-MAU.md`.
+Veinticuatro técnicas cortas, cuatro por tipo de Nen: una ofensiva, las que abren hueco y una para explorar (dos, el Especialista). Doc: `DISENO-MAU.md`; números: `BALANCE.md` §50.
+- **Cómo se llevan:** todas a la vez, en la novena ranura de la barra de Nen. La rueda elige (`client/mau/MauWheel`) y la 9 lanza. Con la barra cerrada, el gesto saca la de explorar (`client/MauInput`). Un autómata tiene ahí su noveno Hatsu: la Mau le sale solo con el gesto (`Loadout.hasNinth`).
+- **Quién es cada una:** `nen/mau/MauRegistry`. Lo que hace, `nen/mau/kit/`, una clase por tipo. A quién puede y cuánto le quita, `MauHits`; lo que dura, `MauEffects`; lo que cambia un golpe, `MauMarks` y `MauEvents`.
+- **Quién la lanza:** `ActivateMauPacket.fire`, que mira si se puede, gasta el aura y pone la recarga, una para todas.
+- **De dónde salen:** `MauUnlocks`: la ofensiva, con el tipo; la de explorar, en la Mesa de Alquimia; las demás, en el Gacha. También pasa las de las partidas de antes.
+- **Ojo suelto:** el servidor dice dónde está (`kit/LooseEye`) y la pantalla mueve la cámara (`client/mau/EyeCamera`).
+- **Falta:** pasar la CI, jugarlas (T750 a T769) y su dibujo, que lo hace Blockbench. Hoy son partículas.
 
 ## 5. Entidades / Boss 🟡
 
 - **Registradas**: `examiner`, `candidate`, `netero`, `nen_beast` (✅ modelo cuadrúpedo propio), `smoke_soldier`
   (✅ soldado, clon o doble, según `Shape`), `aura_crystal` (el Cristal), `nen_projectile` (✅ orbe/formas 3D) + **21 mentores** + NPCs de mundo. La mayoría de NPC
-  usan el humanoide `nen_npc` con skin. Con cuerpo propio de Blockbench (`entity/NpcBody`), los doce de la serie, los seis Guardianes y los siete del Corazón Carmesí 🔀; lo que solo sabe hacer uno,
+  usan el humanoide `nen_npc` con skin. Con cuerpo propio de Blockbench (`entity/NpcBody`), los doce de la serie, los seis Guardianes y los siete del Corazón Carmesí 🔀 (qué es un Guardián lo cuentan un consejo, su ficha y el Libro); lo que solo sabe hacer uno,
   en `entity/NpcFeat`, y caer a su manera, en `WorldNpcEntity`.
+- **La cara de la gente corriente** 🔀 (`entity/Citizen`, #371): 28 vecinos, seis de la guardia, cuatro de mala vida, Naipe, el carretero, el subastador y los quince de La Caldera. Cada aldeano sale con una y se queda con ella (`WorldNpcEntity.face`); quien ya estaba en la partida saca la suya de su identificador. Matones, ladrones, la gente de la Imprenta, las cabezas de familia y los delincuentes tienen 34 más (#376): en una trama las reparte `Stage.place` por orden y son siempre las mismas; por el mundo salen al azar y se guardan.
+  Los quince del Coliseo van en `HeavensArena`, y los de La Caldera los reparte `caldera/Folk`. Lo mira `SkinTests`. Las skins, de dónde vienen y qué falta: [`SKINS.md`](blockbench/SKINS.md).
 - **Boss** 🔀 (`boss/`): siete jefes con sus números en `Bosses` y el combate en `BossArena`. Cada uno es un **kit** de ataques
   (`boss/fight/<Nombre>Kit`): aviso en el suelo, golpe y abertura, con distancia preferida y fases. `BossBrain` decide y lleva el
   ritmo; no usa las metas de Minecraft. Los avisos viajan en `BossCuePacket` y los pinta `client/render/BossCueRenderer`.
@@ -143,9 +156,9 @@ Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistr
 - **Rivales que piensan** 🔀 (`foe/`): `Habits` dice qué sabe cada cual (seis costumbres, en `Habit`) y `FoeMind`, que lleva todo `AbstractNenNpc`, decide. Lo que hace es un `Move`: `Cut`, `Answer` o `Retreat`. Engañar son
   `Twin` y `Ambush`. `Watch` son los ojos y `Memory`, lo que le han lanzado; los siete grandes usan los dos dentro de `BossBrain`. `Minds` corta la carga (`ChargeCutPacket`) y dice a quién le toca contestar y quién se ha quitado de algo. Aparte, `Reflex` (a quien saca mucho
   nivel casi no le tocan) y `HeadShot` (lo que vuela y da en la cabeza). No se guarda nada con el mundo. Los juega `RivalTests`, y a los siete, `ClashCheck`; números en `BALANCE.md` §41. Doc: `DISENO-RIVALES.md`.
-- **Saber pelear** 🔀 (`foe/Tactic` y `Tactics`): lo que sabe cualquier enemigo corriente según su nivel, del salto atrás al Ko, y su aura, que se gasta. Se cambia por tipo en `data_maps/entity_type/foe_tactics.json`. Fuera: escenas, historia, salas, ecos, Examen, jefes e instructores. Lo juega
-  `TacticTests`, sin pasar aún por la CI. Doc: `DISENO-RIVALES.md`.
-- **3D/criaturas** 🟡: las 9 bestias tienen modelo de Blockbench, sin jugar (E3 en el seguimiento). Las ocho Calamidades salen en su combate, sin jugar: `entity/CalamityEntity`, `blockbench/CALAMIDADES.md`. Kolumflower y PilarDeath, quienes te hacen renacer, salen en su combate con su cuerpo acabado; los gestos de la escena (dormir, despertar, coger, tragar) esperan a la historia: `blockbench/RENACER.md`.
+- **Saber pelear** 🔀 (`foe/Tactic` y `Tactics`): lo que sabe cualquier enemigo corriente según su nivel, del salto atrás al Ko, y su aura, que se gasta. Se cambia por tipo en `data_maps/entity_type/foe_tactics.json`. Fuera: escenas, historia, salas, ecos, Examen y jefes. Los instructores y el Coliseo lo llevan aparte, cada uno con lo suyo (`foe/Schools`), y la parada (`Parry`) es solo de ellos. Se ve en la Tarjeta y con el Gyo. Lo juega
+  `TacticTests`; números en `BALANCE.md` §41, de antes de la escala. Doc: `DISENO-RIVALES.md`.
+- **3D/criaturas** 🟡: las 9 bestias tienen modelo de Blockbench, sin jugar (E3 en el seguimiento). Las ocho Calamidades duermen en su guarida y despiertan para su combate, sin jugar: `expedition/Sleepers`, `entity/CalamityEntity`, `blockbench/CALAMIDADES.md`. Kolumflower y PilarDeath, quienes te hacen renacer, salen en su combate con su cuerpo acabado; los gestos de la escena (dormir, despertar, coger, tragar) esperan a la historia: `blockbench/RENACER.md`.
 
 ## 6. Ítems y bloques ✅
 
@@ -162,7 +175,7 @@ Las sedas y las estatuas, en `Essences`. Devolver un Aliento, en `expedition/Off
 
 **Bestias de Nen** 🔨 · En el Gacha o con Ctrl + la tecla de bestia. `beast/BeastBook` guarda la colección, la invocación, las peticiones y el vínculo. `BeastBonds` valida las acciones de `BeastScreen` y `BeastEvents` reconoce el combate compartido. El afecto se lee de `FusionState`. La elección permanente queda separada de la transformación y de lo que se elige al renacer. [Reglas](DISENO-FORMA-HIBRIDA.md#cómo-se-consigue).
 
-`gacha/`: gastas una Ficha y sale un premio de `GachaPrize`. El gordo es un Mau extra de tu tipo; el resto, Jenny,
+`gacha/`: gastas una Ficha y sale un premio de `GachaPrize`. El gordo es una de las dos Maus de tu tipo que solo salen ahí; el resto, Jenny,
 fichas, viales, Manzana de Nen y cartas. Siempre da algo. Las fichas las sueltan los mentores y el arco del
 Inframundo. Doc: `archivados/DISENO-GACHA.md`.
 
@@ -215,7 +228,7 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
 - **Examen de Cazador** ✅: `HunterExam`, `ExamPhase`, `ExamArena`, `PersonalityTest`, `QuestionBank`.
 - **Misiones en pantalla y consejos del Examen** 🟡 (#346), **sin confirmar en juego**:
   - `story/FirstStep`: las nueve primeras misiones, en orden, con lo que llevas de cada una. `StoryGuide` las usa para el primer arco.
-  - `mission/MissionLog`: la lista entera, de la historia a lo que se hace cuando se quiere, y qué se puede seguir. La pantalla la monta con `client/ClientMissions`; lo que solo sabe el servidor (la historia, el clan y si te han hablado de la Caldera) llega por `StoryStepPacket`.
+  - `mission/MissionLog`: la lista entera, de la historia a lo que se hace cuando se quiere, y qué se puede seguir. La pantalla la monta con `client/ClientMissions`; lo que solo sabe el servidor (la historia, el clan, si te han hablado de la Caldera y si Furnadoom sigue esperando) llega por `StoryStepPacket`.
   - `client/hud/MissionOverlay`: el panel, con la brújula dentro. Enseña la historia, o la misión que se haya elegido. Se aparta de los otros paneles. Se enciende y se cambia de lado en la pestaña Misiones del Teléfono, o con `visuals_3d.mission_panel_on` y `visuals_3d.mission_panel`.
   - `items/ExamSheetItem`: la Solicitud del Examen. Abre `MissionsScreen`, que comparte lista y botones con el Teléfono (`MissionPanel`).
   - `story/ExamKit`: qué equipo se recomienda y cómo de preparado vas. Lo enseñan la Solicitud y el Examinador (`ExamBriefScreen`).
@@ -223,11 +236,14 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
 - **Teléfono** 🟡: `HunterPhone` + apps (Bestiary, GPS, misiones, contactos, historias Gon/Netero). La brújula es de `phone/Compass`, que guarda el rumbo con el jugador y se lo devuelve al entrar (#346). Las visitas, en `phone/Visits`: llegan andando, avisan antes de irse y no
   vienen en mitad de una pelea. Rehecho en #309, **sin confirmar en juego**.
 - **Instructores** 🟡 (`mentor/`): rehechos en #309 y repasados en #361, **sin confirmar en juego**. Diseño en `archivados/DISENO-INSTRUCTORES.md`; lo que se encontró, en `archivados/REVISION-INSTRUCTORES.md`.
-  - `Teacher`: los dieciocho, con su rango, dónde viven, su prueba y cuándo empiezan a enseñar. Lo que enseña cada uno, solo en `hatsu/HatsuSheets`: tres técnicas, y ocho de ellos cuatro. Ningún Hatsu se queda sin instructor.
+  - `Teacher`: los treinta, con su rango, dónde viven, su prueba y cuándo empiezan a enseñar. Lo que enseña cada uno, solo en `hatsu/HatsuSheets`: los dieciocho primeros, tres o cuatro técnicas; los doce nuevos, de una a tres, menos Nobunaga, que entrena las armas y el Shu
+    (`weapon/Drill`). Sin instructor quedan seis: cinco esperan a su aldea y Señor del elemento, a Chrollo, en la trama de los Lucilfer.
   - `Learning`: lo que falta para aprender una técnica, se mire desde donde se mire; una rama cerrada también se lee. `NextTechnique`: cuál es la próxima y de quién, para la misión «Tu próxima técnica». `Bonds`: el vínculo (0 a 100) y lo que da. `BondState`, lo que se guarda.
   - `meet/` (#371): cómo se conoce a uno. `Tells`, quién habla de quién; `Places`, dónde está; `Meetings`, a quién se va a ver y el encuentro en marcha, uno por persona; `Errand`, lo que pide, una clase por instructor. `MeetState` guarda con quién vas, por qué paso y la deuda con
-    Illumi. Están los seis Principiantes, Biscuit, Shizuku, Kortopi, Morel y Ging; los otros siete conservan su prueba de antes. Cómo se añade uno, en `AMPLIAR-EL-MOD.md`. Líneas `ENCARGO` de la CI.
+    Illumi. Están veintitrés; Hisoka, Silva y los cinco de Greed Island conservan su prueba de antes. Quien tiene casa hereda de `HomeErrand`, y quien vive en una Caldera, de `TownErrand`. Cómo se añade uno, en `AMPLIAR-EL-MOD.md`. Líneas `ENCARGO` de la CI.
+  - `post/` (#376): lo que te escriben. `Post`, quién escribe y cuándo; `Affair`, los ocho asuntos entre dos; `PostState`, lo que se guarda, y de ahí solo lo arreglado aguanta al renacer. Quien espera un recado sin casa es `meet/Handover`, y la escena final, `meet/Reunion`. Líneas `ASUNTO` de la CI.
   - `lesson/`: siete lecciones (`Lesson` y una clase por cada una). Quien la da es un `Coach`: un instructor o alguien del clan. Las seis primeras las juega la CI con alguien recién salido del Examen.
+  - Cómo pelean en un duelo, en el Coliseo o enfadados 🔀: `foe/Schools`, lo que sabe cada uno, y `foe/Habits`, sus costumbres. Su vida y su golpe, en `NenMentor`; los números, en la sección `rivals`.
   - `hatsu/Loadout`: aprender un Hatsu y ponerlo en la barra, se aprenda como se aprenda. `story/FirstStep.Stage`: por dónde va el primero, de la llamada de Gon a lanzarlo.
 - **Tu clan** 🟡 (`company/`): **sin confirmar en juego**. Diseño en `archivados/DISENO-CLAN.md`. Su estandarte es `Flag`: lo cuelga `Works.hang` donde dice cada plano, y se elige en `ClanFlagScreen`.
   - `Clans` guarda los del mundo (fichero `myhunterxh_clanes`) y cuenta los segundos; `Clan` es uno: gente, caja, Arca, edificios, encargos y libro.
@@ -235,13 +251,13 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
   - `Job`, `Goods`, `Dojo`, `Errand` y `Dispatch`: oficios, lo que producen, las clases y exámenes, y los encargos.
   - `Topic`, `Candidate` y `Recruiting`: qué pide cada persona, cómo se consigue y cómo entra. `Staff` reparte los oficios. `Advice` es la guía de la Sede.
   - `Roads`: los caminos entre edificios. La hoguera la enciende `Works`.
-  - `Townsfolk` pone en el mundo a la gente (`ClanMemberEntity`, no se guarda) y decide qué hace cada uno según la hora. La cara la pinta `client/entity/MemberSkins`.
+  - `Townsfolk` pone en el mundo a la gente (`ClanMemberEntity`, no se guarda) y decide qué hace cada uno según la hora. Qué cara y qué ropa le toca a cada uno lo dice `company/Look`, con las de los vecinos, y las cose `client/entity/MemberSkins`.
   - `Huntmaster`: Mauro, el maestro de bestias. No está en la lista de miembros: no cobra, no ocupa cama y no se le despide. Sus trucos son `hunt/Trick`; el rastro, `hunt/Trails`. Pantalla:
     `HuntmasterScreen`.
   - Lo que pide el cliente llega siempre por `ClanActions`. Pantallas: `ClanScreen`, `ClanNameScreen` y `PlotPlacer`, que enseña el edificio en su sitio.
 - **Coliseo del Cielo** 🟡 (`coliseum/`): una sola torre en todo el mundo, **sin confirmar en juego**. `Coliseum` le busca sitio y la levanta poco a poco, también en mundos viejos;
-  `ColiseumPlan` es su plano, `ColiseumTravel` el viaje rápido y qué arena está libre, `ColiseumCrowd` la gente. Los combates y lo que pagan siguen en `nen/system/HeavensArena`. Lo juega
-  `ColiseumCheck` en la CI: líneas `COLISEO`.
+  `ColiseumPlan` es su plano, `ColiseumTravel` el viaje rápido y qué arena está libre, `ColiseumCrowd` la gente. Los combates y lo que pagan siguen en `nen/system/HeavensArena`, y lo que sabe cada rival, en `foe/Schools`. Lo juega
+  `ColiseumCheck` en la CI, hasta el piso 251: líneas `COLISEO`.
 - **Lo Olvidado** 🟡 (`nameless/`, `dimension/nameless/`): la dimensión de después del final, **sin confirmar en juego**. Diseño en `archivados/DISENO-SIN-NOMBRE.md`, cifras en `BALANCE.md` §20.
   - `NamelessShape` y `NamelessPaint` son la forma y lo que se construye, sin clases de Minecraft; comparten `Terrain` con el Continente. La semilla sale de la partida.
   - `NamelessState` es lo de cada jugador (ceniza, racha, anclas, marcas, títulos) y se conserva al renacer. `NamelessTrip` lleva entrar, salir y caer; `NamelessSyncPacket` se lo cuenta al cliente.
@@ -311,7 +327,6 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
 - **Iconos** — ninguno en negro y rosa ni compartido por dos objetos. Los de los primeros meses se rehicieron en la 0.118.0 con `art_templates/items/`. Los provisionales, en `archivados/TEXTURAS-PENDIENTES.md`.
 - **Sonidos** — 29 propios: aura, posturas, voz de cada tipo, forma híbrida, examen y Copa (`ModSounds`, `art_templates/sounds/generar.py`). Lo demás usa sonidos de Minecraft: Hatsus sueltos, jefes, Maus y distritos.
 - **Criaturas 3D** — las 9 bestias (E3), sueltas y fundidas contigo. Las hizo Blockbench y las reparte `entity/BeastForm`. Se eligen desde la colección.
-- **Enganche** — `PlayerNenEvents.java:106` desbloqueo de Maus/entrega de mesa por afinar.
 
 ## Docs de seguimiento (índice)
 
@@ -325,7 +340,7 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
 - `DISENO-RIVALES.md` — qué sabe hacer cada rival y cómo se le gana.
 - `DISENO-LETRAS.md` — las seis letras de Nen: cómo se trazan, qué hace cada una y los dos pergaminos.
 - `DISENO-LA-CALDERA.md` — la montaña con la fábrica dentro, sus tres versiones y la Prensa.
-- `PROPUESTA-MAESTRIA.md` — guardias, parada, Ko que parte y maestría de las técnicas base. Sin construir: espera al autor.
+- `DISENO-MAESTRIA.md` — abrir y parar guardias, la maestría de las técnicas base, y cómo pelean los instructores y el Coliseo.
 - `AMPLIAR-EL-MOD.md` — cómo añadir un Hatsu, un uso de Shu, un gesto, una carta o un sonido, con plantillas.
 - `HATSU_MECHANICS.md` — qué hace, cuánto cuesta y cuánto daña cada Hatsu, medido.
 - `archivados/README.md` — los de lo que ya está acabado, cada uno con de qué va. Se sacan cuando hay algo sin resolver y se vuelven a meter al acabar, con `art_templates/documentos/archivar.py`.

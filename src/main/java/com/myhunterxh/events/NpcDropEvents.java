@@ -64,7 +64,9 @@ public final class NpcDropEvents {
             case "maton_callejero", "mafioso_armado", "guardia_mafia" -> 1 + rng.nextInt(5); // 1-5
             case "delincuente_nen", "asesino_sueldo", "cazador_renegado",
                  "soldado_peligroso", "mercenario_elite", "guardia_real",
-                 "despierta_contigo", "veterano_mafia", "escudo_nen", "perseguidor_nen", "tirador_nen" -> 2 + rng.nextInt(5); // 2-6
+                 "despierta_contigo", "veterano_mafia", "escudo_nen", "perseguidor_nen", "tirador_nen",
+                 "furtivo_novato", "furtivo_trampero", "furtivo_rastreador", "furtivo_tirador", "furtivo_medico", "furtivo_duelista" -> 2 + rng.nextInt(5); // 2-6
+            case "furtivo_mando" -> 4 + rng.nextInt(5);          // 4-8
             case "jefe_mafioso" -> 10 + rng.nextInt(11);         // 10-20
             default -> 0;
         };
@@ -83,7 +85,7 @@ public final class NpcDropEvents {
             case "cazador_renegado" -> {
                 if (rng.nextFloat() < 0.40f) drop(ent, level, ModItems.CHAIN_JAIL_LINK, 1 + rng.nextInt(2));
             }
-            case "mercenario_elite", "guardia_real", "escudo_nen", "perseguidor_nen", "tirador_nen" -> {
+            case "mercenario_elite", "guardia_real", "escudo_nen", "perseguidor_nen", "tirador_nen", "furtivo_tirador", "furtivo_medico", "furtivo_duelista", "furtivo_mando" -> {
                 if (rng.nextFloat() < 0.20f) drop(ent, level, ModItems.STAR_FRAGMENT, 1);
             }
             default -> { }

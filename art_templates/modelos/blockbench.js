@@ -176,11 +176,11 @@
         return dir;
     };
 
-    // Gente sencilla, varios a la vez mientras se hacen: Taller.fichas(['gon_body', 'quilate_body']) y «mirar.py vistas gon_body quilate_body», uno por fila
-    T.fichas = (ids, pose = ['idle', 0]) => ids.map(id => {
+    // Gente sencilla, varios a la vez mientras se hacen: Taller.fichas(['gon_body', 'quilate_body']) y «mirar.py vistas gon_body quilate_body», uno por fila. tall: con cuánto sitio, en bloques; más, para quien lleve algo grande encima
+    T.fichas = (ids, pose = ['idle', 0], tall = 2.9) => ids.map(id => {
         T.open(id);
         const neck = Group.all.find(g => g.name === 'head').origin[1];
-        return T.around(id, [0, neck - 6, 0], 2.9, [[0, neck + 5, 0], 1.3], pose);
+        return T.around(id, [0, neck - 6, 0], tall, [[0, neck + 5, 0], 1.3], pose);
     }).length;
 
     // Un vídeo: cada animación entera a 14 fotogramas por segundo, una detrás de otra. list: ['idle', ['wind_x', 'hit_x'], 'caw+fly', …]. Lo juntan «mirar.py video» y «mirar.py momentos»

@@ -254,22 +254,22 @@ La entrada de las seis está en el mismo distrito, **el Umbral**, que es el prim
 
 ### Lo que dicen los caníbales 🟦
 
-Son quince frases **del autor**, guiños a *Tokyo Ghoul*. Salen sueltas: una al pasar cerca de alguien, de vez en cuando, y otra al hablarle. No se repite ninguna hasta haber oído las demás que tocan. Se lee el japonés y, debajo y en gris, lo que quiere decir en tu idioma.
+Son quince frases **del autor**, guiños a *Tokyo Ghoul*. Salen sueltas: una al pasar cerca de alguien, de vez en cuando, y otra al hablarle. No se repite ninguna hasta haber oído las demás que tocan. **En el juego se leen en español**, o en inglés si juegas en inglés. El japonés de la tabla es solo de donde salen.
 
 ![Los dos caníbales que ya salen, desde los cuatro lados: un vecino y una vecina con delantal, media cara negra, un ojo rojo encendido y un brazo oscuro](img/canibales.jpg)
 
 *Dibujo de sus skins, no una foto del juego. Son las del autor: él, arriba; ella, debajo. [Las demás de su aldea](blockbench/SKINS.md) esperan su guion.*
 
-| | Quién | Cuándo | Se oye | Quiere decir |
+| | Quién | Cuándo | De dónde sale | Lo que se lee |
 |---|---|---|---|---|
 | 1 | Cualquiera | Al acercarte, más grave | *Boku wa Gūru da* | Soy un Ghoul. |
 | 2 | Ella | Al acercarte | *Otōsan* | Papá. |
 | 3 | Cualquiera | Al acercarte | *Kono sekai wa machigatte iru* | El mundo está equivocado. |
 | 4 | Cualquiera | Las dos | *Hontō no jibun o mitsuketai* | Quiero encontrar mi verdadero yo. |
 | 5 | Cualquiera | Al hablarle | *Anata no kaori* | Tu aroma. |
-| 6 | Él | Las dos | *Tan'nin o kizutsukeru kurai nara, jibun ga kizutsuita hō ga ii* | Prefiero que me hagan daño a herir a los demás. |
+| 6 | Él | Las dos | *Tanin o kizutsukeru kurai nara, jibun ga kizutsuita hō ga ii* | Prefiero que me hagan daño a herir a los demás. |
 | 7 | Él | Al acercarte | *Kanojo wa kore ijō no itami o keiken shita* | Ella experimentó más dolor que este. |
-| 8 | Él | Las dos | *Sen kara nana o hike* | ¿Cuánto es 1000-7? |
+| 8 | Él | Las dos | *Sen hiku nana wa?* | ¿Cuánto es 1000-7? |
 | 9 | Ella | Las dos | *Anata tte omoshiroi hito ne* | Eres una persona interesante… |
 | 10 | Cualquiera | Las dos | *Mō mukashi no boku janai* | Ya no soy quien era antes. |
 | 11 | Cualquiera | Las dos | *Utsukushii mono wa eien de wa nai* | Las cosas hermosas no duran para siempre. |

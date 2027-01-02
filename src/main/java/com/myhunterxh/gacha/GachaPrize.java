@@ -6,8 +6,7 @@ import com.myhunterxh.card.Cards;
 import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
-import com.myhunterxh.nen.mau.MauRarity;
-import com.myhunterxh.nen.mau.MauRegistry;
+import com.myhunterxh.nen.mau.MauTechnique;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -17,10 +16,9 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * Tabla de premios del Gacha. Una tirada ya no da <b>solo</b> Maus: el Mau extra de tu tipo sigue
- * siendo el premio gordo, pero hay una variedad de recompensas (Jenny, viales, fichas extra, Manzana
- * de Nen y cartas) para que la tirada <b>siempre</b> dé algo, incluso cuando ya tienes todos los Maus
- * de tu tipo. Todo se aplica en servidor; devuelve una etiqueta ya formateada para la pantalla.
+ * Tabla de premios del Gacha. El premio gordo es una Mau de tu tipo que aún no tengas; lo demás (Jenny, viales, fichas, Manzana
+ * de Nen y cartas) está para que la tirada <b>siempre</b> dé algo, también cuando ya las tienes todas.
+ * Todo se aplica en servidor; devuelve una etiqueta ya formateada para la pantalla.
  */
 public final class GachaPrize {
 
@@ -50,7 +48,7 @@ public final class GachaPrize {
     /** Lo que ha salido, para enseñarlo. */
     public record Won(Component label, ItemStack icon, int color) {}
 
-    /** Los premios que pueden tocarle ahora a este jugador. Los Maus extra dejan de salir cuando ya los tiene todos. */
+    /** Los premios que pueden tocarle ahora a este jugador. Las Maus dejan de salir cuando ya las tiene todas. */
     public static List<Prize> table(INenCapability cap) {
         List<Prize> out = new ArrayList<>();
         if (Gacha.roll(cap) != null) out.add(new Prize("mau", 1, 10, PURPLE));
@@ -82,13 +80,11 @@ public final class GachaPrize {
     private static Won give(ServerPlayer player, INenCapability cap, Prize p) {
         switch (p.id()) {
             case "mau" -> {
-                String id = Gacha.roll(cap);
-                cap.unlockMau(id);
+                MauTechnique mau = Gacha.roll(cap);
+                cap.unlockMau(mau.id());
                 NenCapabilityProvider.sync(player);
-                MauRarity rarity = MauRegistry.rarityOf(id);
-                Component name = Component.translatable("mau.myhunterxh." + id);
-                player.displayClientMessage(Component.translatable("mau.myhunterxh.unlocked", name), false);
-                return new Won(Component.translatable("gacha.myhunterxh.won_mau", name, rarity.display()), p.icon(), rarity.color());
+                player.displayClientMessage(Component.translatable("mau.myhunterxh.unlocked", mau.title()), false);
+                return new Won(Component.translatable("gacha.myhunterxh.won_mau", mau.title(), mau.role().title()), p.icon(), 0xFF000000 | mau.type().getColor());
             }
             case "jenny" -> {
                 cap.addJenny(p.amount());

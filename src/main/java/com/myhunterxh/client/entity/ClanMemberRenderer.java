@@ -19,6 +19,9 @@ public class ClanMemberRenderer extends GeoEntityRenderer<ClanMemberEntity> {
         super(context, new NenNpcModel<>() {
             @Override
             public ResourceLocation getTextureResource(ClanMemberEntity e) { return MemberSkins.texture(e.seed(), e.job()); }
+
+            @Override
+            public ResourceLocation getModelResource(ClanMemberEntity e) { return CAST; } // las skins de los vecinos llevan cada lado con su dibujo
         });
         this.shadowRadius = 0.4F;
         addRenderLayer(new UniformLayer(this));

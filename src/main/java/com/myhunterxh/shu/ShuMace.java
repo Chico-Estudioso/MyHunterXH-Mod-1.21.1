@@ -1,5 +1,6 @@
 package com.myhunterxh.shu;
 
+import com.myhunterxh.nen.system.Weight;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -47,7 +48,9 @@ public final class ShuMace {
                 float fall = Math.max(0.0F, player.fallDistance);
                 double radius = 3.0 + Math.min(fall, 8.0) * 0.35;
                 DamageSource src = player.damageSources().playerAttack(player);
-                float dmg = amount * 0.5F + fall * 0.5F;
+                // La onda sale del golpe entero, y a cada uno le pesa luego lo suyo: si no, contaría dos veces.
+                float whole = Weight.factor(Weight.of(player, src), target);
+                float dmg = (whole > 0 ? amount / whole : amount) * 0.5F + fall * 0.5F;
                 for (LivingEntity t : nearby(level, center, radius, player, target)) {
                     t.hurt(src, dmg);
                     Vec3 push = t.position().subtract(center);

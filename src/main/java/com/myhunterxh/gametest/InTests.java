@@ -189,10 +189,11 @@ public final class InTests {
         Yard y = new Yard(helper, NenType.EMITTER);
         ServerPlayer other = y.join(y.spot.add(1, 0, 1));
         int open = reached(y), hidden = reached(y, y.p);
-        y.check(open >= 2 && hidden == open - 1, "Lo ven " + hidden + " de " + open + ", y solo no debería verlo uno");
+        // De otra prueba que haya fallado a medias puede quedar alguien por ahí: tampoco lo ve.
+        y.check(open >= 2 && hidden == 1, "Lo ven " + hidden + " de " + open + ", y solo debería verlo quien lo esconde");
         y.check(!Unseen.pierces(other, y.p), "Sin Gyo ve lo escondido");
         GyoHandler.activate(other, NenCapabilityProvider.get(other));
-        y.check(reached(y, y.p) == open && Unseen.pierces(other, y.p), "Con Gyo no lo ve");
+        y.check(reached(y, y.p) == 2 && Unseen.pierces(other, y.p), "Con Gyo no lo ve");
         y.done(other);
     }
 

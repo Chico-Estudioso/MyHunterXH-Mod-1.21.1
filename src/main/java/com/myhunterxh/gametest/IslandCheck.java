@@ -39,6 +39,7 @@ import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.innate.InnateState;
 import com.myhunterxh.nen.innate.Rebirth;
 import com.myhunterxh.nen.innate.Recall;
+import com.myhunterxh.nen.system.FoeGrowth;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.system.RivalSheets;
 import com.myhunterxh.nen.technique.GyoHandler;
@@ -58,9 +59,13 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -80,6 +85,7 @@ import java.util.ArrayList;
 import java.util.Base64;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.function.BooleanSupplier;
 
@@ -152,6 +158,7 @@ public final class IslandCheck {
         for (IslandTraining training : IslandTraining.values()) addTraining(training);
         STEPS.add(once(() -> checkDeathAndReturn(server)));
         addFoes(island);
+        STEPS.add(once(() -> measureGuardians(island, wild)));
         addPalace(island);
         BossCheck.plan(STEPS, () -> player, IslandCheck::expect);
         FusionCheck.plan(STEPS, () -> player, IslandCheck::expect);
@@ -554,6 +561,57 @@ public final class IslandCheck {
                 expect(IslandSite.near(foe.getX(), foe.getZ(), 0) == null, "Enemigo dentro de " + IslandSite.near(foe.getX(), foe.getZ(), 0));
             }
         }));
+    }
+
+    /**
+     * Los seis Guardianes, cada uno en las zonas donde sale, contra quien tiene el nivel de la zona y contra quien vuelve mucho después. Las mismas cuentas que las
+     * líneas {@code ENEMIGO} de {@link FoeTests}, que no llegan a la isla: allí no existe, y de estos enemigos manda la zona.
+     */
+    private static void measureGuardians(ServerLevel island, List<BlockPos> wild) {
+        ServerPlayer p = MockPlayers.connect(island);
+        Difficulty before = island.getDifficulty();
+        island.getServer().setDifficulty(Difficulty.NORMAL, true); // en Fácil quitarían la mitad
+        NenCapabilityProvider.get(p).setNenUnlocked(true);
+        NenCapabilityProvider.get(p).setNenType(NenType.ENHANCER);
+        Set<String> seen = new HashSet<>();
+        Set<IslandZone> done = new HashSet<>();
+        for (BlockPos spot : wild) {
+            IslandZone zone = IslandShape.zoneAt(spot.getX(), spot.getZ());
+            if (!done.add(zone)) continue;
+            Landing.to(p, island, spot.getX() + 2.5, spot.getY() + 1, spot.getZ() + 0.5, 0, 0);
+            p.hasChangedDimension();
+            p.setGameMode(GameType.SURVIVAL);
+            MockPlayers.ready(p);
+            int own = NenConfig.COMMON.islandFoeLevel[zone.ordinal()].get();
+            for (var lives : island.getBiome(spot).value().getMobSettings().getMobs(MobCategory.MONSTER).unwrap()) {
+                String id = lives.type.toShortString();
+                if (!IslandFoes.isFoe(id)) continue;
+                seen.add(id);
+                StringBuilder line = new StringBuilder();
+                for (int level : new int[] {own, 62, 100}) {
+                    FoeTests.at(p, level);
+                    if (!(lives.type.spawn(island, spot.above(), MobSpawnType.COMMAND) instanceof WorldNpcEntity foe)) {
+                        error("No aparece " + id + " en " + zone);
+                        break;
+                    }
+                    foe.setNoAi(true);
+                    FoeGrowth.meet(foe, p);
+                    foe.setTarget(p);
+                    double bite = FoeTests.bite(p, foe);
+                    int with = FoeGrowth.level(foe), blows = FoeTests.blows(p, foe);
+                    foe.discard();
+                    line.append(String.format(Locale.ROOT, " | con %d: nivel %d, %d golpes, quita %.1f %%", level, with, blows, 100 * bite));
+                    if (level == own) expect(blows > 1 && blows < 99, id + " en " + zone + " aguanta " + blows + " golpes a quien lleva su nivel");
+                    if (level == own) expect(bite > 0.005, id + " en " + zone + " no se nota: " + bite);
+                    expect(bite < 0.5, id + " en " + zone + " pega demasiado con nivel " + level + ": " + bite);
+                }
+                MyHunterXH.LOGGER.info("ENEMIGO {} en {}{}", id, zone, line);
+            }
+        }
+        expect(seen.size() == 6, "No se encuentran los seis Guardianes: " + seen);
+        expect(p.getPersistentData().getCompound(ServerPlayer.PERSISTED_NBT_TAG).getBoolean("myhunterxh_tutorial_guardians"), "Nadie dice quiénes son los Guardianes");
+        island.getServer().setDifficulty(before, true);
+        island.getServer().getPlayerList().remove(p);
     }
 
     /**

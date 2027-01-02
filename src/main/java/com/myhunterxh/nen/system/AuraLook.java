@@ -3,10 +3,12 @@ package com.myhunterxh.nen.system;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.foe.Minds;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.guard.Guard;
 import com.myhunterxh.nen.technique.GyoHandler;
 import com.myhunterxh.network.AuraLookPacket;
 import com.myhunterxh.network.AuraTypePacket;
@@ -50,17 +52,25 @@ public final class AuraLook {
 
     private AuraLook() {}
 
+    /** Ha cambiado de postura, o se le ha roto la guardia: se cuenta ya, sin esperar a la vuelta siguiente. */
+    public static void now(ServerPlayer p) {
+        AuraLookPacket now = AuraLookPacket.of(p);
+        if (!now.equals(LAST.put(p.getUUID(), now))) PacketDistributor.sendToPlayersTrackingEntity(p, now);
+    }
+
+    /** ¿Se le ve el aura? Un instructor no la lleva encendida por dentro: se le ve cuando se pone en guardia o junta un golpe. */
+    public static boolean isLit(LivingEntity e, INenCapability cap) {
+        return cap.isNenUnlocked() && cap.isNenActivated() || e instanceof NenMentor mentor && !mentor.isBoss() && mentor.posture() != NenTechnique.NONE;
+    }
+
     @SubscribeEvent
     public static void onServerTick(final ServerTickEvent.Post event) {
         if (event.getServer().getTickCount() % EVERY != 0) return;
-        for (ServerPlayer p : event.getServer().getPlayerList().getPlayers()) {
-            AuraLookPacket now = AuraLookPacket.of(p);
-            if (!now.equals(LAST.put(p.getUUID(), now))) PacketDistributor.sendToPlayersTrackingEntity(p, now);
-        }
+        event.getServer().getPlayerList().getPlayers().forEach(AuraLook::now);
         MOBS.keySet().removeIf(Entity::isRemoved);
         MOBS.forEach((mob, shown) -> {
             INenCapability cap = NenCapabilityProvider.getOrNull(mob);
-            if (cap == null || shown.last == null && !cap.isNenActivated()) return;
+            if (cap == null || shown.last == null && !isLit(mob, cap)) return;
             AuraLookPacket now = AuraLookPacket.of(mob);
             if (!now.equals(shown.last)) PacketDistributor.sendToPlayersTrackingEntity(mob, now);
             shown.last = now;
@@ -93,9 +103,13 @@ public final class AuraLook {
      * como en Ken, y en cuanto se pone serio, en Ren.
      */
     public static NenTechnique stance(LivingEntity e, INenCapability cap) {
+        if (e instanceof NenMentor mentor && !mentor.isBoss() && mentor.posture() != NenTechnique.NONE) return mentor.posture();
         if (cap.getActiveTechnique() != NenTechnique.TEN || !(e instanceof NenMentor boss) || !boss.isBoss()) return cap.getActiveTechnique();
         return boss.isRoused() ? NenTechnique.REN : NenTechnique.KEN;
     }
+
+    /** El de un instructor es el de su rango. */
+    public static int power(LivingEntity e, INenCapability cap) { return power(e instanceof NenMentor mentor && !mentor.isBoss() ? Minds.level(mentor) : cap.getHunterLevel()); }
 
     /** Lo grande que se le ve por su nivel, de 0 a 10. */
     public static int power(int level) { return Math.clamp(level / 10, 0, 10); }
@@ -103,8 +117,12 @@ public final class AuraLook {
     /** La que le queda, de 0 a {@link #PLENTY}. A un jefe aturdido se le va; los demás la gastan. */
     public static int fill(LivingEntity e, INenCapability cap) {
         if (e instanceof NenMentor boss && boss.isBoss()) return boss.getAuraGuard() <= NenConfig.COMMON.bossStaggerGuard.get().floatValue() ? 1 : PLENTY;
-        return cap.getMaxAura() <= 0 ? PLENTY : Math.clamp((int) Math.ceil(cap.getCurrentAura() / cap.getMaxAura() / SCARCE * PLENTY), 0, PLENTY);
+        if (Guard.isOpen(e)) return 1;
+        if (e instanceof NenMentor mentor) return mentor.mind().fightsBack() ? share(mentor.mind().left()) : PLENTY;
+        return cap.getMaxAura() <= 0 ? PLENTY : share(cap.getCurrentAura() / cap.getMaxAura());
     }
+
+    private static int share(double left) { return Math.clamp((int) Math.ceil(left / SCARCE * PLENTY), 0, PLENTY); }
 
     @SubscribeEvent
     public static void onSeen(final PlayerEvent.StartTracking event) {

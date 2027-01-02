@@ -6,10 +6,12 @@
     python3 art_templates/balance/curva.py dibujar                 rehace las gráficas de docs/img/ (pide Pillow)
     python3 art_templates/balance/curva.py enemigo <id>            uno solo, de nivel 1 a 100
     python3 art_templates/balance/curva.py tramos                  las tablas de ese documento
+    python3 art_templates/balance/curva.py hatsus                  lo mismo según cuántos Hatsus lleves: la barra entera, dos, uno, solo puños o solo espada
+    python3 art_templates/balance/curva.py ranuras                 un autómata con nueve Hatsus contra una persona con ocho, peleando igual (BALANCE.md, 52)
     python3 art_templates/balance/curva.py franja                  de dónde sale la franja de «medio difícil»
 
 Los números salen del código (NenConfig, ModWorldNpcs y las apariciones de data/); las fórmulas están copiadas de CombatNenEvents, FoeGrowth,
-NenAttributes, NenCombatGoal, Reflex, Knack y Band. Si allí cambia una fórmula, aquí también: por eso hay que calibrar antes de fiarse.
+NenAttributes, Weight, NenCombatGoal, Reflex, Knack y Band. Si allí cambia una fórmula, aquí también: por eso hay que calibrar antes de fiarse.
 Lo que no sale del código es SUPUESTO y está junto, aquí abajo.
 """
 import functools, json, math, pathlib, random, re, sys
@@ -18,13 +20,16 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 JAVA = ROOT / "src/main/java/com/myhunterxh"
 
 # ── Lo que es un supuesto ─────────────────────────────────────────────────────
-SWING = 14          # ticks entre golpes de espada: los mismos que en SquadTests
+SWING = 14          # ticks entre golpes de espada, como jugaban las pruebas antes de la escala de Weight. Solo para leer un registro de entonces
+FISTS, CAST = 10, 11  # ticks entre dos puñetazos y entre dos Hatsus: los de gametest/Hand
+SPARE = 6           # aura que no se gasta, también de ahí
 BLOW = 20           # ticks entre golpes de uno de cerca (MeleeAttackGoal)
 ARROW, WATCH = 30, 40  # ticks entre flechas (RangedAttackGoal), y las de quien mira desde la torre
 WALK_NEAR, WALK_FAR = 0, 15  # ticks que se tarda en llegar al siguiente: si viene él, y si dispara de lejos
 LANDS = 0.40        # parte de sus golpes que llegan (empujones, flechas que se van). Único número AJUSTADO: con las seis líneas ESCUADRON
 PACE = 0.25         # bloques por tick al acercarse: los mismos que en SquadTests
-SEARCH = 45         # segundos de un encuentro al siguiente, para la experiencia
+SEARCH = 45         # segundos de un encuentro al siguiente, para la experiencia y el aura
+CALM = 10           # de esos, los que aún cuentan como pelea (CustomHatsuCast.isInCombat)
 HEAL = 4.0          # segundos por punto de vida, comiendo lo normal (Minecraft: 1 cada 80 ticks)
 
 LEVELS = {"Examen": 1, "★1": 12, "★2": 23, "★3": 39, "Renacer": 58, "★4": 62}
@@ -102,26 +107,82 @@ def ten(level): return c("tenResist" + ("Principiante", "Avanzado", "Experto", "
 def stars(level): return sum(xp_for(level) >= x for x in STAR_XP[1:])
 
 
+HEX = ["ENHANCER", "TRANSMUTER", "EMITTER", "SPECIALIST", "MANIPULATOR", "CONJURER"]  # NenType.HEXAGON
+APART = [1, 1.5, 2, 2.5]                                                               # NenType.costMultiplier
+LEARNS = {"PRINCIPIANTE": "HUNTER", "AVANZADO": "STAR_2", "MAESTRO": "STAR_3"}         # MentorRank
+
+
+@functools.cache
+def techniques():
+    """Los Hatsus que lleva la mano de las pruebas (gametest/Hand) sin dejar al otro sin pelear: (id, tipo, rango, aura, recarga, lo que quita por punto de aura)."""
+    known = re.findall(r'new Entry\("(\w+)", ([\d.]+), [\d.]+, Use\.(\w+)\)', (JAVA / "gametest/Hand.java").read_text())
+    code = "\n".join(f.read_text() for f in sorted((JAVA / "hatsu").rglob("*.java")))
+    out = []
+    for id, worth, use in known:
+        m = re.search(r'"%s",\s*NenType\.(\w+),\s*MentorRank\.(\w+),\s*([\d.]+)F?,\s*(\d+)' % id, code)
+        if use != "TIES": out.append((id, m[1], m[2], float(m[3]), int(m[4]), float(worth)))
+    return out
+
+
+def bar(level, kind="ENHANCER", slots=8):
+    """Los mejores que puede llevar alguien de ese tipo a ese nivel: (lo que cuesta, lo que quita, cada cuántos ticks), de mejor a peor por lo que cuesta."""
+    out = []
+    for id, type, rank, cost, wait, worth in techniques():
+        far = abs(HEX.index(type) - HEX.index(kind))
+        far = min(far, 6 - far)
+        if far > 1 or xp_for(level) < STAR_XP[STARS[LEARNS[rank]]]: continue
+        out.append((cost * APART[far], cost * worth * aura_scale(level), wait))
+    return sorted(out, key=lambda h: -h[1] / h[0])[:slots]
+
+
+def max_aura(level): return 100 + 4.3 * (level - 1)  # NenProgression
+def aura_scale(level): return min(1.6, 0.8 + 0.4 * max_aura(level) / 300)  # HatsuTechnique
+
+
+def mastery(foe):
+    """Cuánto domina el Nen (Weight). A uno de la calle se le despierta, pero no lo domina."""
+    return 0 if not foe.awake or foe.nen == "CALLE" else min(1, max(0, (foe.level - c("weightFrom")) / (c("weightFull") - c("weightFrom"))))
+
+
+def weighs(whole, punch, m, armed):
+    """Weight.lands: un arma (aquí, siempre sin Shu) apenas le hace nada a quien domina el Nen, y de una vez nunca más que un puñetazo."""
+    fist, arm, shu = (1 + (c(name) - 1) * m for name in ("weightFist", "weightArm", "weightShu"))
+    return min(whole * arm, max(punch * fist * min(1, arm / shu), whole * (1 - m))) if armed else whole * fist
+
+
 GEAR = {"hierro": (15, 0, 6, 0), "diamante": (20, 8, 7, 0), "netherita": (20, 12, 8, 0), "experto": (20, 12, 8 + 3, 16)}  # armadura, dureza, arma, protección
 
 
 class Player:
-    """Quien juega, a un nivel y con un equipo. Sin equipo dicho, el de FoeTests. {ci}: como en las pruebas, que pegan con hurt() y no con una
-    espadada de verdad, así que AttributeBonuses.isMelee dice que no y no cuentan el atributo Fuerza. En el juego sí cuenta."""
-    def __init__(self, level, gear=None, stance=None, ci=False):
-        self.level = level
+    """Quien juega, a un nivel y con un equipo. Sin equipo dicho, el de FoeTests. Pelea con los Hatsus que puede tener y los puños, como la mano de las
+    pruebas. {ci}: como en FoeTests, que cuenta espadazos enteros dados con hurt(): no son golpes de verdad, así que ni cuentan la Fuerza ni lo que pesa un arma.
+    {sword}: y además pelea así, a espadazos, como jugaban las pruebas antes de Weight. {hatsus}: cuántos lleva en la barra; -1, ninguno y con la espada en la mano."""
+    def __init__(self, level, gear=None, stance=None, ci=False, sword=False, hatsus=8):
+        self.level, self.sword, self.armed = level, sword, hatsus < 0
         armor, tough, weapon, self.prot = GEAR[gear or ("netherita" if level >= 62 else "diamante" if level >= 23 else "hierro")]
         self.ten = level >= 5 if stance is None else stance  # antes del 5 todavía no sabe Ten
         t, trained = tier(level), min(85, level) / 100
         self.health = 20 + 2 * t + c("attrEnduranceHealth") * trained
         self.armor, self.tough = armor + 1.5 * t, tough + t
+        self.aura, self.bare = max_aura(level), 1 + 0.5 * t + (c("weightFistBase") + c("weightFistLevel") * level if self.ten else 0)
+        self.left = self.aura                        # con la que llega a una pelea; al acabar, la que le queda
+        self.bar = [] if level < 5 else bar(level)[:max(0, hatsus)]
         self.weapon, self.melee = weapon + 0.5 * t, 1 if ci else 1 + c("attrStrengthDamage") * trained
         self.guard = ten(level) * (c("attrEnduranceFloor") + (1 - c("attrEnduranceFloor")) * trained) if self.ten else 0
 
     def hits(self, foe, weak=False, awake=None):
-        """Lo que le entra a {foe} de un golpe de espada."""
+        """Lo que le entra a {foe} de un espadazo entero, sin contar lo que pesa un arma."""
+        return self.lands(max(0, self.weapon - 4 * weak) * self.melee, foe, awake)
+
+    def punches(self, foe, weak=False, awake=None):
+        """Y de un golpe de verdad: un puñetazo con aura, o el arma si aún no sabe Ten o no la suelta."""
+        if not self.ten: return self.hits(foe, weak, awake)
+        less = 4 * weak
+        return self.lands(weighs(max(0, self.weapon - less) if self.armed else max(0, self.bare - less), self.bare - less, 0 if awake is False else mastery(foe), self.armed) * self.melee, foe, awake)
+
+    def lands(self, d, foe, awake=None):
+        """Lo que queda de un daño suyo con la postura, el nivel y lo que se cubre el otro."""
         if awake is None: awake = foe.awake
-        d = max(0, self.weapon - 4 * weak) * self.melee
         if self.ten: d *= c("tenOffenseMultiplier") * (c("combatDamageTen") if awake else c("combatDamageNoNen")) * scale(self.level)
         return d * (1 - ten(foe.level) if awake else 1)
 
@@ -184,7 +245,7 @@ class Met:
 
 # ── Una pelea ─────────────────────────────────────────────────────────────────
 
-TECH = 110  # NenCombatGoal.AVERAGE_INTERVAL
+TECH = 220  # NenCombatGoal.AVERAGE_INTERVAL
 FURY = {"ENHANCER": "foeFuryEnhancer", "TRANSMUTER": "foeFuryTransmuter", "SPECIALIST": "foeFurySpecialist"}
 
 
@@ -192,13 +253,14 @@ def blows(player, foe): return math.ceil(foe.health / player.hits(foe) - 1e-6)
 
 
 def fight(player, group, band=False, close=None, lands=None, walk=True):
-    """A espadazos y en Ten, sin esquivar, sin Hatsus y sin curarse. Devuelve (segundos, parte de la vida que cuesta, daño hecho)."""
+    """Con sus Hatsus y a puño (o a espadazos, si es {sword}), en Ten, sin esquivar y sin curarse. Los Hatsus que dan a varios aquí solo le dan a uno.
+    Devuelve (segundos, parte de la vida que cuesta, daño hecho)."""
     lands = LANDS if lands is None else lands
     close, far = close or int(c("squadClose")), int(c("squadRanged"))
     street = ("ENHANCER", "TRANSMUTER", "EMITTER")
     left = [[f, f.health, street[i % 3] if f.nen == "CALLE" else f.nen] for i, f in enumerate(group)]
     lost = last = dealt = 0.0
-    when, weak, t, swing = -99, -1, 0, 20
+    when, weak, t, swing, cast, aura, rest = -99, -1, 0, 20, 20, player.left, {}
     ready = {id(x): 20 + 7 * i for i, x in enumerate(left)}        # cuándo pega cada uno
     tech = {id(x): 40 + 17 * i for i, x in enumerate(left)}        # cuándo usa su técnica
     fury, shell, guard, reels, bare = {}, {}, {}, {}, {}
@@ -235,9 +297,23 @@ def fight(player, group, band=False, close=None, lands=None, walk=True):
                 lost += max(0, d - last) if t - when < 10 else d
                 if t - when >= 10: when, last = t, d
                 else: last = max(last, d)
+        aura = min(player.aura, aura + player.aura / (20 * c("regenRefillSeconds")))
+        hits = []                                                    # lo que cae en este tick, antes de lo que se cubra el otro
         if t >= swing:
-            x = (active or left)[0]
-            d = player.hits(x[0], t < weak, False if t < bare.get(id(x), 0) else None) * (1 - 0.2 * (1 + min(1, max(0, x[0].level // 5 - 1))) if t < shell.get(id(x), -1) else 1)
+            hits.append(None)
+            swing = t + (SWING if player.sword or player.armed or not player.ten else FISTS)
+            if player.ten and not player.sword: aura = min(player.aura, aura + c("weightAura") * (c("weightAuraArm") if player.armed else 1))
+        if t >= cast and not player.sword:
+            best = next((h for h in player.bar if rest.get(h, 0) <= t and aura >= h[0] + SPARE), None)
+            if best:
+                aura, cast, rest[best] = aura - best[0], t + CAST, t + best[2]
+                hits.append(best[1])
+        for hatsu in hits:
+            if not left: break
+            x = next((y for y in active if y in left), left[0])
+            open = False if t < bare.get(id(x), 0) else None
+            d = player.lands(hatsu, x[0], open) if hatsu is not None else player.hits(x[0], t < weak, open) if player.sword else player.punches(x[0], t < weak, open)
+            d *= (1 - 0.2 * (1 + min(1, max(0, x[0].level // 5 - 1))) if t < shell.get(id(x), -1) else 1)
             if t < reels.get(id(x), -99) - c("knackGuardReel") + c("knackGuardOpen"): d *= 1.3  # al descubierto, grado 2 (FusionEvents)
             if t < guard.get(id(x), (0, -1))[1]:                     # de frente: primero el escudo, y pasa lo que sobra
                 g = guard[id(x)]
@@ -247,7 +323,6 @@ def fight(player, group, band=False, close=None, lands=None, walk=True):
                     reels[id(x)] = t + c("knackGuardReel")
             dealt += min(d, x[1])
             x[1] -= d
-            swing = t + SWING
             # Sin quien los mande, quien va por debajo de media vida suelta las armas (Band.yields).
             gone = [y for y in left if y[1] <= 1e-6 or chief and chief[1] <= 1e-6 and y[1] < c("squadYield") * y[0].health]
             if gone:
@@ -255,6 +330,7 @@ def fight(player, group, band=False, close=None, lands=None, walk=True):
                 if chief in gone: led = 1 / c("squadLedDamage")
                 if left and walk: swing += WALK_FAR if (active[1:] or left)[0][0].ranged else WALK_NEAR
         t += 1
+    player.left = aura
     return t / 20, lost / player.health, dealt
 
 
@@ -275,12 +351,16 @@ def loose(level, rules=TODAY):
     return out
 
 
-def normal(level, rules=TODAY, gear=None):
-    """Un encuentro normal: la media de los sueltos, pesada por lo que sale cada uno. Da un diccionario."""
-    p, total, out = Player(level, gear), 0, dict(time=0, lost=0, dealt=0, xp=0, people=0, blows=0, bite=0, deadly=0)
+def normal(level, rules=TODAY, gear=None, hatsus=8):
+    """Un encuentro normal: la media de los sueltos, pesada por lo que sale cada uno. Da un diccionario.
+    Cada uno se juega cuatro veces seguidas y cuenta la última: así se llega con el aura que da tiempo a recuperar, y no siempre con toda."""
+    p, total, out = Player(level, gear, hatsus=hatsus), 0, dict(time=0, lost=0, dealt=0, xp=0, people=0, blows=0, bite=0, deadly=0)
     for weight, foe, n in loose(level, rules):
         m = Met(foe, level, rules)
-        time, lost, dealt = fight(p, [m] * n if n == 1 else [Met(foe, level, rules) for _ in range(n)])
+        p.left = p.aura
+        for _ in range(4):
+            time, lost, dealt = fight(p, [Met(foe, level, rules) for _ in range(n)])
+            p.left = min(p.aura, p.left + p.aura * (CALM + (SEARCH - CALM) * c("regenOutOfCombat")) / c("regenRefillSeconds"))
         kill = (c("xpKillNen") if p.ten else c("xpKillNoNen")) + math.floor(m.level * (rules.xp or c("foeXpPerLevel")) + 0.5)
         total += weight
         for k, v in dict(time=time, lost=lost, dealt=dealt, xp=n * kill, people=n, blows=blows(p, m), bite=p.takes(m, m.attack) / p.health, deadly=lost >= 0.75).items(): out[k] += weight * v
@@ -297,11 +377,11 @@ CAMPS = {"destacamento": (0, 3, 4, "fire fire walk walk"), "escuadron": (1, 6, 8
          "compania": (2, 10, 12, "lead fire fire fire post post watch post walk walk walk walk")}  # SquadKind y CampPlans
 
 
-def camp(kind, level, rules=TODAY, gear=None, people=None, rolls=40, seed=7, ci=False):
+def camp(kind, level, rules=TODAY, gear=None, people=None, rolls=40, seed=7, sword=False):
     """Un campamento, de media en {rolls} repartos: (segundos, parte de la vida, gente)."""
     need, least, most, roles = CAMPS[kind]
     if not rules.camps: rules = TODAY
-    roles, rng, p = roles.split(), random.Random(seed), Player(level, gear, ci=ci)
+    roles, rng, p = roles.split(), random.Random(seed), Player(level, gear, ci=sword, sword=sword)
     top = min(4, max(1, stars(level)))
     time = lost = count = 0
     for _ in range(rolls):
@@ -314,6 +394,7 @@ def camp(kind, level, rules=TODAY, gear=None, people=None, rolls=40, seed=7, ci=
             group.append(Met(rng.choice(pool), level, rules, c("squadChiefHealth") if role == "lead" else 1,
                              c("squadChiefDamage") if role == "lead" else c("squadLedDamage") if lead else 1))
             group[-1].role = role
+        p.left = p.aura
         t, l, _ = fight(p, group, band=True, close=rules.close or None)
         time, lost, count = time + t, lost + l, count + len(group)
     return time / rolls, lost / rolls, count / rolls
@@ -343,10 +424,10 @@ def calibrate(path):
         print(f"  {id:18}", " | ".join(cells))
     if hits:
         print(f"  Golpes: iguales {same} de {hits}, a uno como mucho {near}. Lo que quita: se desvía un {100 * bites / hits:.1f} % de media, y como mucho {100 * max(worst)[0]:.0f} % ({max(worst)[1]}, {max(worst)[2]}).")
-    off = []
+    off, old = [], not re.search(r"SUELTO .* Hatsus", log)  # antes de Weight se jugaban a espadazos
     for id, level, n, t, q in re.findall(r"SUELTO (\w+) nivel (\d+): son (\d+), dura ([\d.]+) s y le quita (\d+) %", log):
         m = [Met(foes()[id], int(level), now) for _ in range(int(n))]
-        time, lost, _ = fight(Player(int(level), stance=True, ci=True), m)
+        time, lost, _ = fight(Player(int(level), stance=True, ci=old, sword=old), m)
         off.append((time / float(t), max(1, 100 * lost) / max(1, int(q))))
         print(f"  SUELTO {id:18} {level:>3}: {t} s → {time:.1f} · {q} % → {100 * lost:.0f}")
     if off: print("  Una pelea suelta, cuentas entre medido, de media (geométrica): tiempo ×%.2f, vida ×%.2f" % tuple(math.exp(sum(math.log(o[i]) for o in off) / len(off)) for i in (0, 1)))
@@ -355,7 +436,7 @@ def calibrate(path):
     if not with_reflex: config()["reflexMost"] = 0
     off = []
     for kind, level, n, t, q in re.findall(r"ESCUADRON (\w+) nivel (\d+): son (\d+), .*?dura (\d+) s y le quitan (\d+) %", log):
-        runs = [camp(kind, int(level), people=int(n), seed=i, rolls=1, ci=True) for i in range(60)]
+        runs = [camp(kind, int(level), people=int(n), seed=i, rolls=1, sword=old) for i in range(60)]
         time, lost = (sorted(r[i] for r in runs) for i in (0, 1))
         mt, ml = sum(time) / 60, 100 * sum(lost) / 60
         off.append((mt / int(t), ml / int(q)))
@@ -366,6 +447,19 @@ def calibrate(path):
 
 # ── Enseñarlo ─────────────────────────────────────────────────────────────────
 
+def to_kill(p, m):
+    """Lo que calcula la Tarjeta que se tarda en vencerlo (RivalSheets.toKill): a puño o con el arma, y el aura en un Ko o en Hatsus."""
+    aura, melee = p.lands(1, m), p.lands(1, m) * p.melee
+    def in_time(hit, channel, pace, back):
+        blow, ko = hit * melee * pace, max(hit, c("koTier" + ("Principiante", "Avanzado", "Experto", "Elite")[tier(p.level) - 1]) * channel) * melee
+        with_ko = (m.health - ko) / (blow + ko / max(1, c("koCooldownTicks") / 20))
+        per = aura * c("weightCardHatsu") * aura_scale(p.level) * min(1, len(p.bar) / 4)
+        pool, steady = p.aura * per, blow + per * (c("weightAura") * back * pace + p.aura / c("regenRefillSeconds"))
+        quick = m.health / (steady + pool / 30)
+        return min(with_ko, quick if quick <= 30 else (m.health - pool) / steady)
+    return max(0.5, min(in_time(weighs(p.weapon, p.bare, mastery(m), True), 0.25, c("cmpMyHits"), c("weightAuraArm")), in_time(weighs(p.bare, p.bare, mastery(m), False), 1, c("weightCardFists"), 1)))
+
+
 def strip():
     """De dónde sale la franja: lo que cuesta de verdad una pelea que la Tarjeta llama Favorable (entre cmpEasy y cmpGood)."""
     seen = []
@@ -375,7 +469,7 @@ def strip():
             for n in (1, 2, 3):
                 p, m = Player(level), Met(foe, level)
                 if p.dodges(m): continue
-                kill = max(0.5, m.health / p.hits(m) / c("cmpMyHits"))
+                kill = to_kill(p, m)
                 ratio = sum(kill * (i + 1) for i in range(n)) * c("cmpFoeHits") * p.takes(m, m.attack) / p.health
                 seen.append((ratio, fight(p, [Met(foe, level) for _ in range(n)])[1]))
     for name in ("cmpEasy", "cmpGood"):
@@ -396,6 +490,15 @@ def curves():
         for k, r in CURVES.items(): print(f"       {k}", " ".join(f"{100 * camp(kind, l, r)[1]:4.0f}" for l in levels if stars(l) > need))
 
 
+def by_bar():
+    """La curva de ahora según lo que se lleve para pelear."""
+    levels = [5, 8, 12, 18, 23, 30, 39, 50, 58, 62, 80, 100]
+    for key, what in (("lost", "Parte de la vida (%) que cuesta un encuentro normal"), ("time", "Segundos que dura")):
+        print(f"\n{what}\n         nivel", " ".join(f"{l:>4}" for l in levels))
+        for name, many in (("barra entera", 8), ("dos Hatsus", 2), ("uno", 1), ("solo puños", 0), ("solo espada", -1)):
+            print(f"  {name:>12}", " ".join(f"{normal(l, CURVES['D'], hatsus=many)[key] * (100 if key == 'lost' else 1):4.{0 if key == 'lost' else 1}f}" for l in levels))
+
+
 def stages():
     """Las tablas del documento, ya en Markdown: cada tramo, en su primer nivel entero."""
     at = {"Examen": 1, "Ten": 5, "★1": 13, "★2": 24, "★3": 40, "Renacer": 58, "★4": 63}
@@ -410,6 +513,41 @@ def stages():
     table("Con netherita encantada", lambda r, l: f"{100 * normal(l, r, 'experto')['lost']:.0f} %")
     for kind, (need, *_) in CAMPS.items(): table(kind.capitalize(), lambda r, l: f"{100 * camp(kind, l, r)[1]:.0f} %" if stars(l) > need else "—", "ABC")
     print("\nNiveles del 5 al 62 que caen dentro de la franja:", ", ".join(f"{q} {sum(BAND[0] <= normal(l, r)['lost'] <= BAND[1] for l in range(5, 63))}" for q, r in CURVES.items()), "de 58")
+
+
+def spend(level, kind, slots, own, race, secs, fists=True, mastered=False):
+    """Lo que quita en {secs} segundos alguien que lanza lo mejor que tenga listo, sin repetir, como gametest/Hand. {own}: su Control; {race}: el que le da la raza."""
+    hatsus, full, aura = bar(level, kind, slots), max_aura(level), max_aura(level)
+    control = min(100, own + race)
+    cost = (1 - c("attrControlCost") * control / 100) * (0.8 if mastered else 1)
+    back = (1 + c("attrControlRegen") * control / 100) * full / (20 * c("regenRefillSeconds"))
+    p, foe = Player(level), Foe("", 1, 1, level)
+    foe.awake, foe.nen = True, "ENHANCER"
+    punch, ready, cast, swing, casts, last, total = p.punches(foe), {}, 0, 0, 0, None, 0
+    for t in range(secs * 20):
+        aura = min(full, aura + back)
+        if fists and t >= swing:
+            total, swing, aura = total + punch, t + FISTS, min(full, aura + c("weightAura"))
+        if t < cast: continue
+        half = own >= c("attrTier2") and casts % int(c("attrCheapEvery")) == int(c("attrCheapEvery")) - 1  # el premio de 60 se gana con lo suyo (HunterAttributes.has)
+        now = cost * (c("attrCheapFactor") if half else 1)
+        can = [h for h in hatsus if ready.get(h, 0) <= t and aura >= h[0] * now + SPARE]
+        if not can: continue
+        last = next((h for h in can if h != last), can[0])
+        aura -= last[0] * now
+        ready[last], cast, casts = t + last[2] * (0.7 if mastered else 1), t + CAST, casts + 1
+        total += p.lands(last[1], foe)
+    return total
+
+
+def ninth():
+    """Lo que cambia la novena ranura: sola, y con los diez de Control de la raza."""
+    who = [(l, kind, own) for l in (40, 50, 60, 70, 80, 90, 100) for kind in HEX for own in (30, 45, 50, 55, 59, 60, 70, 85, 100)]
+    for what, race in (("solo la ranura", 0), ("la raza entera", int(c("raceBetter")))):
+        for how, kw in (("con puños", {}), ("con puños, Hatsus dominados", {"mastered": True}), ("sin puños", {"fists": False})):
+            for secs in (15, 60, 180):
+                r = sorted((spend(l, kind, 9, own, race, secs, **kw) / spend(l, kind, 8, own, 0, secs, **kw), l, kind, own) for l, kind, own in who)
+                print(f"  {what}, {how}, {secs:>3} s: de media x{sum(x[0] for x in r) / len(r):.3f}; como mucho x{r[-1][0]:.3f}, nivel {r[-1][1]}, {r[-1][2]}, {r[-1][3]} de Control; por encima de 1,10, {sum(x[0] > 1.10 for x in r)} de {len(r)}")
 
 
 def one(id):
@@ -429,6 +567,8 @@ if __name__ == "__main__":
     if what == "calibrar": calibrate(sys.argv[2])
     elif what == "franja": strip()
     elif what == "tramos": stages()
+    elif what == "hatsus": by_bar()
+    elif what == "ranuras": ninth()
     elif what == "enemigo": one(sys.argv[2])
     elif what == "dibujar":
         import dibujar

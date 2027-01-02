@@ -11,14 +11,25 @@ import com.myhunterxh.company.BuildingKind;
 import com.myhunterxh.company.Clan;
 import com.myhunterxh.company.ClanActions;
 import com.myhunterxh.company.ClanDebug;
+import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.mentor.Bonds;
+import com.myhunterxh.mentor.Teacher;
+import com.myhunterxh.mentor.meet.Meeting;
+import com.myhunterxh.mentor.meet.Meetings;
+import com.myhunterxh.mentor.meet.RonobanErrand;
+import com.myhunterxh.mentor.meet.VirsicalErrand;
+import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.system.NenProgression;
+import com.myhunterxh.nen.system.StarTrials;
 import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.prestige.Pouch;
 import com.myhunterxh.squad.Occupation;
 import com.myhunterxh.story.Speech;
+import com.myhunterxh.story.StoryDialogue;
 import com.myhunterxh.worldgen.Calderas;
 import com.myhunterxh.worldgen.site.CalderaPlans;
 import com.myhunterxh.worldgen.site.CalderaShape;
@@ -26,12 +37,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -56,7 +69,7 @@ public final class TownTests {
     private static void check(GameTestHelper helper, boolean right, String wrong) { if (!right) helper.fail(wrong); }
 
     /** Una de verdad, puesta donde le toca, con alguien delante de la fábrica. */
-    private static final class Visit {
+    static final class Visit {
         final GameTestHelper helper;
         final ServerLevel level;
         final Calderas.Spot spot;
@@ -92,6 +105,35 @@ public final class TownTests {
             p.gameMode.useItemOn(p, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
         }
 
+        /** Va a ver a quien vive ahí. */
+        void goes(Teacher who, int... xyz) {
+            cap().setNenType(who.type());
+            // Con las pruebas de estrella encendidas, la estrella se vuelve a contar en cuanto gana algo: hay que tenerlas pasadas.
+            StarTrials.grant(cap(), HunterRank.STAR_3);
+            NenProgression.recalculate(cap());
+            cap().markBossDefeated("meruem");
+            cap().unlockUmbrella(Teacher.GON.umbrella().id());
+            cap().learnHatsu(Teacher.GON.umbrella().rootTechniqueId());
+            BlockPos seat = at(xyz);
+            Meetings.go(p, who, seat);
+            check(helper, cap().meet().is(who) && seat.equals(cap().meet().spot()), "No sabe que " + who + " vive ahí: le espera en " + cap().meet().spot());
+        }
+
+        /** ¿Le ha enseñado ya lo suyo? */
+        boolean knows(Teacher who) { return cap().hasLearnedHatsu(who.umbrella().rootTechniqueId()); }
+
+        /** Por qué no le quiere enseñar, si es por algo. */
+        String refusal(Teacher who) { return Bonds.refusal(p, cap(), who) instanceof Component why ? ": " + why.getString() : ""; }
+
+        /** Le habla, si está ahí y no están hablando ya. */
+        void talks(Teacher who) {
+            Meeting it = Meetings.of(p);
+            if (it != null && it.teacher == who && it.host() != null && !StoryDialogue.isPlaying(p) && p.distanceTo(it.host()) < 4) p.interactOn(it.host(), InteractionHand.MAIN_HAND);
+        }
+
+        /** Le habla hasta que le pide lo suyo, y ni una vez más: al acabar de hablar le contestaría otra cosa, y luego otra, sin dejar nunca de hablar. */
+        void asks(Teacher who) { if (!cap().meet().isAsked()) talks(who); }
+
         void hold(boolean on) {
             for (int x = -WIDE; x <= WIDE; x++) for (int z = -WIDE; z <= WIDE; z++) level.setChunkForced((spot.center().getX() >> 4) + x, (spot.center().getZ() >> 4) + z, on);
         }
@@ -111,13 +153,57 @@ public final class TownTests {
         }
     }
 
+    // ── La encendida ──────────────────────────────────────────────────────────
+
+    /** Con todos en su sitio: la casa de Virsical está debajo de la puerta que barre Ronoban, y las virutas andan por la plaza. Cada uno enseña lo suyo. */
+    @GameTest(template = FLOOR, batch = BATCH + "_lit", timeoutTicks = 6000)
+    public static void theNeighboursAsk(GameTestHelper helper) {
+        Visit v = new Visit(helper, Calderas.Kind.LIT, 40);
+        helper.startSequence().thenWaitUntil(() -> {
+            int[] here = Towns.headcount(Calderas.Kind.LIT);
+            helper.assertTrue(here[1] > 0 && here[0] == here[1], "En la encendida hay " + here[0] + " de " + here[1]);
+        }).thenExecute(() -> {
+            List<NenMentor> all = v.level.getEntitiesOfClass(NenMentor.class, new AABB(v.spot.center()).inflate(70));
+            check(helper, all.size() == 2 && all.stream().noneMatch(NenMentor::shouldBeSaved), "Hay " + all.size() + " instructores, o se guardan con el mundo");
+            v.stand(-21, 1, 22);
+            v.goes(Teacher.VIRSICAL, -21, 1, 19);
+        }).thenWaitUntil(() -> {
+            v.asks(Teacher.VIRSICAL);
+            helper.assertTrue(v.cap().meet().isAsked() && !StoryDialogue.isPlaying(v.p), "Con Virsical no se habla" + v.refusal(Teacher.VIRSICAL));
+        }).thenWaitUntil(() -> {
+            if (Meetings.of(v.p) instanceof VirsicalErrand dig && !StoryDialogue.isPlaying(v.p)) {
+                check(helper, dig.house().equals(Vec3.atBottomCenterOf(v.at(CalderaPlans.BURIED))), "La casa no está debajo de la puerta");
+                HomeErrandTests.listen(v.p, dig);
+            }
+            helper.assertTrue(v.knows(Teacher.VIRSICAL), "Virsical no le enseña lo suyo");
+        }).thenExecute(() -> {
+            v.p.setShiftKeyDown(false);
+            v.stand(-3, 1, 21);
+            v.goes(Teacher.RONOBAN, -3, 1, 18);
+        }).thenWaitUntil(() -> {
+            v.asks(Teacher.RONOBAN);
+            helper.assertTrue(v.cap().meet().isAsked() && !StoryDialogue.isPlaying(v.p), "Con Ronoban no se habla" + v.refusal(Teacher.RONOBAN));
+        }).thenWaitUntil(() -> {
+            if (Meetings.of(v.p) instanceof RonobanErrand sweep && !StoryDialogue.isPlaying(v.p)) {
+                if (v.cap().meet().goal().equals("back")) {
+                    v.stand(-3, 1, 21);
+                    v.talks(Teacher.RONOBAN);
+                } else HomeErrandTests.gather(v.p, sweep, v.cap().meet(), true);
+            }
+            helper.assertTrue(v.knows(Teacher.RONOBAN), "Ronoban no le enseña lo suyo: va por " + v.cap().meet().goal() + ", " + v.cap().meet().have());
+        }).thenExecute(() -> {
+            MyHunterXH.LOGGER.info("ENCARGO virsical y ronoban, en la Caldera: hechos");
+            v.bye();
+        }).thenSucceed();
+    }
+
     // ── La tomada ─────────────────────────────────────────────────────────────
 
     /**
      * Las máquinas quitan aura, menos en Zetsu, y la devuelven al romperlas. Al caer quien manda se van los demás, vuelve todo a su sitio y a su
      * gente, y quien lleva la Prensa da el plano, uno por persona.
      */
-    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = 4000)
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = 6000)
     public static void theTakenIsFreed(GameTestHelper helper) {
         Visit v = new Visit(helper, Calderas.Kind.TAKEN, 40);
         float[] aura = new float[1];
@@ -138,6 +224,14 @@ public final class TownTests {
             check(helper, Press.piles(v.p).stream().noneMatch(pile -> Press.press(v.p, pile.id())), "La Prensa va con el pueblo ocupado");
             v.p.getInventory().clearContent();
             v.p.setInvulnerable(true);
+            v.stand(10, -9, -4); // delante de la reja
+            v.goes(Teacher.SOSTA, CalderaPlans.CELL);
+        }).thenWaitUntil(() -> {
+            v.asks(Teacher.SOSTA);
+            helper.assertTrue(v.cap().meet().isAsked() && !StoryDialogue.isPlaying(v.p), "Por el hueco de la reja no se habla con Sosta" + v.refusal(Teacher.SOSTA));
+        }).thenExecute(() -> {
+            check(helper, Towns.isHeld(v.level), "Con la Caldera ocupada, las cartas de Sosta salen");
+            check(helper, v.level.getBlockState(v.at(11, -9, -4)).is(Blocks.IRON_BARS) && v.cap().meet().goal().equals("free"), "La celda está abierta, o no le pide nada");
             v.stand(0, -9, -1);
             aura[0] = v.cap().getCurrentAura();
         }).thenIdle(45).thenExecute(() -> {
@@ -164,7 +258,16 @@ public final class TownTests {
             helper.assertTrue(Towns.isSettled(v.level, Calderas.Kind.TAKEN), "No acaba de cambiar");
             int[] here = Towns.headcount(Calderas.Kind.TAKEN);
             helper.assertTrue(here[0] == here[1], "Han vuelto " + here[0] + " de " + here[1]);
+        }).thenWaitUntil(() -> {
+            if (v.knows(Teacher.SOSTA)) return; // al enseñarle lo suyo se acaba el encargo, y ya no va por ninguna parte
+            v.stand(10, -9, -4);
+            helper.assertTrue(v.cap().meet().goal().equals("tell"), "Liberada la Caldera, el encargo de Sosta va por " + v.cap().meet().goal());
+            v.talks(Teacher.SOSTA);
+            helper.assertTrue(v.knows(Teacher.SOSTA), "Sosta no le enseña lo suyo");
         }).thenWaitUntil(() -> helper.assertTrue(!Speech.isListening(v.p), "Le siguen hablando, y a quien escucha no le cuentan otra cosa")).thenExecute(() -> {
+            MyHunterXH.LOGGER.info("ENCARGO sosta, en la Caldera: liberada y aprendido");
+            check(helper, !Towns.isHeld(v.level), "Con la Caldera libre, las cartas de Sosta no salen");
+            check(helper, v.level.getBlockState(v.at(11, -9, -4)).isAir(), "La celda sigue cerrada");
             v.likeTheLit();
             check(helper, v.coffer() != null, "El cofre ha desaparecido");
             WorldNpcEntity keeper = folk(v, Folk.KEEPER);
@@ -186,14 +289,20 @@ public final class TownTests {
     // ── La apagada ────────────────────────────────────────────────────────────
 
     /** El agua, los cuatro hornos y las llaves, con la de la Prensa la última. Saltarse el orden no enciende nada, y hasta que no hay vapor el cofre no se abre. */
-    @GameTest(template = FLOOR, batch = BATCH + "_dark", timeoutTicks = 4000)
+    @GameTest(template = FLOOR, batch = BATCH + "_dark", timeoutTicks = 6000)
     public static void theDarkWakesInOrder(GameTestHelper helper) {
         Visit v = new Visit(helper, Calderas.Kind.DARK, 40);
         int coal = NenConfig.COMMON.calderaCoal.get(), all = coal * CalderaPlans.FURNACES.length;
         int[][] mouths = new int[CalderaPlans.FURNACES.length][];
         for (int i = 0; i < mouths.length; i++) mouths[i] = new int[] {CalderaPlans.FURNACES[i], 1, CalderaPlans.MOUTH};
         helper.startSequence().thenWaitUntil(() -> helper.assertTrue(v.state().equals("apagada: 000000"), "Aún no se ha enterado de que hay alguien: " + v.state())).thenIdle(25).thenExecute(() -> {
-            check(helper, Towns.headcount(Calderas.Kind.DARK)[1] == 0, "En la apagada vive alguien");
+            check(helper, Towns.headcount(Calderas.Kind.DARK)[1] == 1, "En la apagada vive alguien más que Ínfernal");
+            v.goes(Teacher.INFERNAL, CalderaPlans.FREE);
+        }).thenWaitUntil(() -> {
+            v.stand(12, 1, -8); // en la boca del horno
+            v.asks(Teacher.INFERNAL);
+            helper.assertTrue(v.cap().meet().isAsked() && !StoryDialogue.isPlaying(v.p), "Con Ínfernal no se habla dentro del horno" + v.refusal(Teacher.INFERNAL));
+        }).thenExecute(() -> {
             Pouch.give(v.p, new ItemStack(Items.COAL, 64));
             for (int left = all - 64; left > 0; left -= 64) Pouch.give(v.p, new ItemStack(Items.COAL, Math.min(64, left)));
             v.click(mouths[0]);
@@ -214,7 +323,15 @@ public final class TownTests {
             check(helper, v.p.getHealth() < v.p.getMaxHealth() && v.p.isAlive() && v.state().equals("apagada: 111110"), "Saltarse una llave no revienta el vapor");
             for (int[] valve : CalderaPlans.VALVES) v.click(valve);
             check(helper, v.state().equals("arreglada"), "Con las tres llaves abiertas no arranca: " + v.state());
-        }).thenWaitUntil(() -> helper.assertTrue(Towns.isSettled(v.level, Calderas.Kind.DARK), "No acaba de encenderse")).thenExecute(() -> {
+        }).thenWaitUntil(() -> {
+            if (v.knows(Teacher.INFERNAL)) return;
+            helper.assertTrue(v.cap().meet().goal().equals("tell"), "Encendida, el encargo de Ínfernal va por " + v.cap().meet().goal() + ", " + v.cap().meet().have() + " de " + v.cap().meet().need());
+            BlockPos out = v.at(CalderaPlans.FREE);
+            check(helper, Meetings.of(v.p).host().blockPosition().distManhattan(out) <= 1, "Ínfernal se queda dentro del horno encendido: " + v.spot.plan(Meetings.of(v.p).host().blockPosition()).toShortString());
+            v.stand(12, 1, -4);
+            v.talks(Teacher.INFERNAL);
+            helper.assertTrue(v.knows(Teacher.INFERNAL), "Ínfernal no le enseña lo suyo");
+        }).thenExecute(() -> MyHunterXH.LOGGER.info("ENCARGO infernal, en la Caldera: encendida y aprendido")).thenWaitUntil(() -> helper.assertTrue(Towns.isSettled(v.level, Calderas.Kind.DARK), "No acaba de encenderse")).thenExecute(() -> {
             v.likeTheLit();
             v.click(0, -9, 3);
             check(helper, !v.coffer().isEmpty(), "El cofre está vacío");

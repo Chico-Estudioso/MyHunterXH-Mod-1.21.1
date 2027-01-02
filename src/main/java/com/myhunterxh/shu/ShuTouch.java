@@ -9,6 +9,7 @@ import com.myhunterxh.items.ShuUtility;
 import com.myhunterxh.nen.QuickUse;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.weapon.Drill;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -33,7 +34,7 @@ public final class ShuTouch {
         if (!player.isShiftKeyDown() || !suits(stack)) return false;
         INenCapability cap = NenCapabilityProvider.get(player);
         return cap.isNenUnlocked() && cap.isNenActivated() && !QuickUse.SHU.isOff(cap)
-                && cap.getCurrentAura() >= NenConfig.COMMON.imbueAuraCost.get()
+                && cap.getCurrentAura() >= Drill.cost(cap, stack)
                 && NenImbuedItem.remainingTicks(stack, player.level().getGameTime()) <= NenConfig.COMMON.imbueRenewTicks.get();
     }
 

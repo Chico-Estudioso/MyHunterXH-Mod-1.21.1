@@ -4,6 +4,7 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hunt.Grade;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.mau.kit.LongHand;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.race.RaceState;
 import com.myhunterxh.race.Races;
@@ -131,7 +132,7 @@ public final class PieceEvents {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onBreak(final BlockEvent.BreakEvent event) {
-        if (!(event.getPlayer() instanceof ServerPlayer p) || p.isCreative()) return;
+        if (!(event.getPlayer() instanceof ServerPlayer p) || p.isCreative() || LongHand.isMoving()) return;
         ItemStack tool = p.getMainHandItem();
         if (tool.isDamageableItem() && p.getRandom().nextDouble() < worth(p, Change.HERRAMIENTAS)) tool.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
     }

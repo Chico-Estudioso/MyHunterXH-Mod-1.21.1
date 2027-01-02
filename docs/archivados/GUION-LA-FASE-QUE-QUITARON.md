@@ -10,7 +10,7 @@ La trama de **Cazador**, escena por escena. El argumento lo confirmó el autor e
 
 | | Quién es | Cómo se le reconoce |
 |---|---|---|
-| **Mateo Yevia** | Quien te enseña. Conoce a todas las bestias por su nombre y no te dice nunca dónde vive | Capa verde musgo, un solo guante y una ristra de cascabeles que cuelga alrededor de cada fuego. Nunca se sienta de espaldas a nada |
+| **Mateo Yevia** | Quien te enseña. Conoce a todas las bestias por su nombre y no te dice nunca dónde vive | Los brazos tatuados, uno de ellos gris, y una ristra de cascabeles que cuelga alrededor de cada fuego. Nunca se sienta de espaldas a nada |
 | **El 201** | Quien caza Cazadores. Lleva veinte años haciendo el Examen | Impecable, con la ropa de aspirante de entonces y una chapa en el pecho. Pide las cosas por favor |
 | **Kit Amber** | Se quedó sin Tarjeta. Rastreaba osos | Un prismático colgado y la costumbre de hablar bajito |
 | **Kasimir Holt** | Se quedó sin Tarjeta. Domaba halcones | Un guante de cuero sin halcón |
@@ -95,6 +95,9 @@ Al cuello lleva **una chapa con un número, el 201**. Las bestias no se ponen ch
 
 > **Lía:** A mí no me ve nadie. Es lo único que sé hacer. Y me dijo: «Buenas noches».
 > **Lía:** Miró mi número y se puso triste. **«Tampoco es usted»,** dijo. Y me devolvió la chapa. La Tarjeta, no: «Eso es de aprobados».
+> **Lía:** En mi casa hay una silla que no se toca. Estuve un año sentada en ella. Siguen diciendo que está vacía.
+
+*La tercera frase es de 2027-01-02: Lía es de la familia de Yango y de Sergon, y nadie lo dice claro.*
 
 > **Mateo** *(llama)***:** ¿Tampoco es usted? ¿Eso dijo?
 > *Se oyen cascabeles. Cuelga.*
@@ -148,7 +151,7 @@ Si te encuentra, no te hace daño:
 
 *Grado V.* Un fuego sin cascabeles. Mateo está sentado de espaldas al camino por primera vez.
 
-*Se quita el guante. En la palma tiene, apretada desde hace veinte años, **una chapa: la 118.***
+*Abre la mano gris. En la palma tiene, apretada desde hace veinte años, **una chapa: la 118.***
 
 > **Mateo:** A mí me avisaron a las cuatro de la mañana. «Se acabó, enhorabuena, eres Cazador.» Y yo pregunté: ¿y al chico que me busca, quién se lo dice?
 > **Mateo:** Me dijeron que ya se cansaría.

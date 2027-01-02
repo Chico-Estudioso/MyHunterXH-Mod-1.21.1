@@ -413,7 +413,7 @@ public class LetterScreen extends NenScreen {
         int paper = Letters.paper(glyph), have = Letters.papers(this.minecraft.player);
         ny = need(g, tr("paper"), Math.min(have, 99) + "/" + paper, have >= paper, x, ny, SIDE_W);
         if (glyph == Glyph.ART && tech == null) return;
-        float aura = Letters.aura(cap(), glyph, tech) * (data.hidden() && where() == Surface.GROUND ? InHandler.costMult() : 1);
+        float aura = Letters.aura(cap(), glyph, tech) * (data.hidden() && where() == Surface.GROUND ? InHandler.costMult(cap()) : 1);
         ny = need(g, tr("aura"), String.valueOf(Math.round(aura)), cap().getCurrentAura() >= aura, x, ny, SIDE_W);
         int best = cap().letters().best(glyph);
         if (best > 0) lines(g, tr("copies_at", Letters.copyNote(best)), x, ny + 3, SIDE_W, 2, DIM);

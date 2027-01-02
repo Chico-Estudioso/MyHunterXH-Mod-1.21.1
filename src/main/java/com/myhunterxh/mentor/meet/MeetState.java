@@ -35,6 +35,11 @@ public final class MeetState {
     /** Las veces que se ha presentado a quien no se acuerda de nadie, y el último día. No se pierde por irse a ver a otro. */
     private int introduced;
     private long introducedOn = -1;
+    /** Los segundos que lleva encima el muñeco de Kalluto, o -1 si no lo tiene, y las veces que se le ha mojado. Tampoco se pierde por irse a ver a otro. */
+    private int doll = -1, soaked;
+    /** Los segundos seguidos que lleva mojándose o sin él, y qué hora era. No se guarda. */
+    int adrift;
+    long clock = -1;
     /** Ya le han dicho quién enseña a los de su tipo. */
     private boolean told;
     /** Con todo a unos pasos: es una prueba. */
@@ -103,6 +108,8 @@ public final class MeetState {
         tries++;
         have = mask = 0;
     }
+    /** Ha salido mal, pero lo que llevaba hecho vale. */
+    public void slip() { tries++; }
 
     public long seed() { return seed; }
     public void reseed(long to) { seed = to; }
@@ -133,6 +140,22 @@ public final class MeetState {
         introducedOn = -1;
     }
 
+    // ── El muñeco de papel ────────────────────────────────────────────────────
+
+    public int doll() { return doll; }
+    public int soaked() { return soaked; }
+    public void carry(int seconds) { doll = seconds; }
+    /** Se ha deshecho: el siguiente empieza de cero. */
+    void soak() {
+        soaked++;
+        doll = 0;
+    }
+    void unload() {
+        doll = -1;
+        soaked = adrift = 0;
+        clock = -1;
+    }
+
     public boolean isTold() { return told; }
     public void tell() { told = true; }
 
@@ -158,6 +181,8 @@ public final class MeetState {
         out.putLong("night", night);
         out.putInt("introduced", introduced);
         out.putLong("introducedOn", introducedOn);
+        out.putInt("doll", doll);
+        out.putInt("soaked", soaked);
         out.putBoolean("told", told);
         out.putBoolean("close", close);
         return out;
@@ -184,6 +209,8 @@ public final class MeetState {
         night = tag.contains("night") ? tag.getLong("night") : -1;
         introduced = tag.getInt("introduced");
         introducedOn = tag.contains("introducedOn") ? tag.getLong("introducedOn") : -1;
+        doll = tag.contains("doll") ? tag.getInt("doll") : -1;
+        soaked = tag.getInt("soaked");
         told = tag.getBoolean("told");
         close = tag.getBoolean("close");
     }

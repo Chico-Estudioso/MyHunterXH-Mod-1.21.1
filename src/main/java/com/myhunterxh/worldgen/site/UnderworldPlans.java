@@ -260,6 +260,6 @@ final class UnderworldPlans {
         p.both(() -> p.set(3, 3, 10, "lantern"));
         p.box(9, 3, 11, 11, 3, 11, "barrel[facing=north]");
         p.chest(-10, 3, 11, "north", Loot.AUCTION);
-        p.npc(-2, 3, 10, "mercado_negro", "Subastador", 180);
+        p.npc(-2, 3, 10, "mercado_negro#subastador", "Subastador", 180);
     }
 }
