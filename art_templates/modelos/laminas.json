@@ -80,6 +80,16 @@
     {"id": "born", "texto": "born: sale hecha un ovillo, cae, se estira y da un toque", "giro": 60, "tiempos": [0.06, 0.16, 0.28, 0.44, 0.62, 0.78, 0.92, 1.06]},
     {"id": "gone", "texto": "gone: se le escapa la última nota y se va por la boquilla de la cola", "giro": 60, "tiempos": [0, 0.16, 0.3, 0.46, 0.58, 0.68, 0.76, 0.84]}
   ]},
+  "flute_harp": {"titulo": "La que cae desde arriba, la tercera bestia de la Flauta", "propio": true, "centro": [0, 17, 0], "alto": 4.6, "al_lado": 42, "giro": 40, "alto_animacion": 4.2, "vistas": [[0, 6], [90, 4], [180, 8], [35, 24]], "animaciones": [
+    {"id": "idle", "texto": "idle: vuelve la cabeza y se pasa el pico por las cuerdas de un ala; la lira de la cola le contesta", "tiempos": [0, 0.8, 1.6, 2.2, 2.5, 2.85, 4.66, 5]},
+    {"id": "walk", "texto": "walk: la cabeza se queda quieta en el aire y luego se adelanta, como una garza", "giro": 70},
+    {"id": "run", "texto": "run: el cuello por delante y las alas medio abiertas", "giro": 70},
+    {"id": "leap", "texto": "leap: un aletazo, le suenan las cuerdas de la larga a la corta y se queda en el aire con las garras por delante (es su aviso)", "giro": 50, "centro": [0, 20, 0], "alto": 4.8, "tiempos": [0, 0.07, 0.14, 0.2, 0.3, 0.42, 0.5, 0.68]},
+    {"id": "attack", "texto": "attack: clava las garras, da el aletazo que lo levanta del suelo y se posa", "giro": 50, "centro": [0, 20, 0], "alto": 4.8, "tiempos": [0, 0.08, 0.18, 0.28, 0.42, 0.56, 0.66, 0.84]},
+    {"id": "nip", "texto": "nip: el mordisco corto, un picotazo que hace sonar una cuerda", "giro": 70},
+    {"id": "born", "texto": "born: cae de punta con las alas juntas en alto y se abre de golpe con un arpegio", "centro": [0, 22, 0], "alto": 5.2, "tiempos": [0.06, 0.16, 0.28, 0.42, 0.6, 0.7, 0.9, 1.1]},
+    {"id": "gone", "texto": "gone: el último acorde; junta las alas y se estira, fina como una cuerda", "centro": [0, 22, 0], "alto": 5.2, "tiempos": [0, 0.15, 0.3, 0.46, 0.58, 0.68, 0.76, 0.84]}
+  ]},
   "cerbero": {
     "titulo": "Cerbero, la bestia suelta", "color": "B0305A", "centro": [0, 19, 1], "alto": 4, "jugador": [-26, -20],
     "animaciones": [

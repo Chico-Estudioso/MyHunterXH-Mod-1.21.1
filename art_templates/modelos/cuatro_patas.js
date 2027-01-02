@@ -307,3 +307,4 @@ module.exports = (m, character = {}) => {
     // Con lo que cada una escribe lo suyo.
     return { legs, add, move, tail, mane, airborne, animations: m.animations };
 };
+module.exports.gait = gait; // la pisada, suelta: también anda con ella lo que va a dos patas

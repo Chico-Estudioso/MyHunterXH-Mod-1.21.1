@@ -33,13 +33,14 @@ const hole = (m, bone, name, [x, y, z], size = 1.6, { r, o, sheet = 'light' } = 
 };
 
 // notes: [[segundo, cuál], …], en orden. Los que no suenan se quedan a media luz, encogidos.
-const tune = (L, holes, notes, dur = 0.26) => Object.fromEntries(holes.map((h, i) => {
-    const mine = notes.filter(n => n[1] === i || n[1] === 'all').map(n => n[0]), keys = [[0, [DIM, DIM, 1]]];
+// long: el eje a lo largo del que no encoge, por si lo que se enciende es una cuerda de pie.
+const tune = (L, holes, notes, dur = 0.26, long = 2) => Object.fromEntries(holes.map((h, i) => {
+    const mine = notes.filter(n => n[1] === i || n[1] === 'all').map(n => n[0]), big = k => [0, 1, 2].map(a => a === long ? 1 : k), low = big(DIM), keys = [[0, low]];
     for (const t of mine) {
         const a = Math.max(keys[keys.length - 1][0] + 0.01, t - 0.04);
-        keys.push([r3(a), [DIM, DIM, 1]], [r3(t + 0.02), [1.25, 1.25, 1], 'easeOutQuad'], [r3(Math.min(L - 0.02, t + dur)), [DIM, DIM, 1], 'easeInOutSine']);
+        keys.push([r3(a), low], [r3(t + 0.02), big(1.25), 'easeOutQuad'], [r3(Math.min(L - 0.02, t + dur)), low, 'easeInOutSine']);
     }
-    keys.push([L, [DIM, DIM, 1]]);
+    keys.push([L, low]);
     return [h, { scale: keys }];
 }));
 
@@ -72,6 +73,14 @@ const kit = m => {
     return { P, at, limb, paw, tooth, tube };
 };
 
+// Una barra de un punto a otro, para los arcos: se dice en qué plano va ('xz', 'yz' o 'xy') y los dos puntos en ese plano; still, lo que vale el eje que falta.
+const beam = kit => (bone, name, plane, still, a, b, [wide, thick], mat, paint, { more = 1, ...o } = {}) => {
+    const [d0, d1] = [b[0] - a[0], b[1] - a[1]], len = Math.max(1, Math.round(Math.hypot(d0, d1) + more)), c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], deg = (p, q) => r3(Math.atan2(p, q) * 180 / Math.PI);
+    if (plane === 'xz') return kit.at(bone, name, [c[0], still, c[1]], [wide, thick, len], mat, paint, { r: [0, deg(d0, d1), 0], ...o });
+    if (plane === 'yz') return kit.at(bone, name, [still, c[0], c[1]], [thick, wide, len], mat, paint, { r: [deg(-d0, d1), 0, 0], ...o });
+    return kit.at(bone, name, [c[0], c[1], still], [wide, len, thick], mat, paint, { r: [0, 0, deg(-d0, d1)], ...o });
+};
+
 // ── Los movimientos ──────────────────────────────────────────────────────────
 const moves = m => {
     const { thin } = require('./patas'), R = r3, names = new Set(m.bones.map(b => b.name));
@@ -88,4 +97,4 @@ const moves = m => {
     return { R, sample, ease, out, since, shake, fling, clean };
 };
 
-module.exports = { paint, hole, tune, rest, kit, moves, DIM };
+module.exports = { paint, hole, tune, rest, kit, beam, moves, DIM };

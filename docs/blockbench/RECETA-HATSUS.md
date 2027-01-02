@@ -541,15 +541,18 @@ cuando la flauta las llama.
 |---|---|---|---|---|
 | 🎨 | La ancha de tres bocas (`flute_drum`) | Un tambor | Baja y ancha, con una corona de clavijas y una maza en la cola | Dos golpes en su propio lomo son el aviso. Muerde con la boca del medio y con dos castañuelas |
 | 🎨 | La larga que escupe (`flute_horn`) | Una trompeta | Larga, con la boca en forma de campana, un aro en la grupa y la boquilla en la punta de la cola | Coge aire pistón a pistón, con la campana cerrada y el saco hinchado. Sopla y se abre de golpe |
-| ⏳ | La que cae desde arriba | Un arpa | Dos alas con cuerdas | Salta, las cuerdas suenan y cae encima |
+| 🎨 | La que cae desde arriba (`flute_harp`) | Un arpa | Un ave de patas largas: cada ala es un arpa, la cola es una lira y lleva una voluta en la cabeza | Al saltar (`leap`) le suenan las cuerdas de la larga a la corta: es el aviso. Cae con las garras y de un aletazo lo levanta |
 
 ![La ancha de tres bocas: cuatro vistas, en silueta y sus seis animaciones. Dibujo de Blockbench, no del juego](../img/modelo-flute-drum.png)
 
 ![La larga que escupe: cuatro vistas, en silueta y sus siete animaciones. Dibujo de Blockbench, no del juego](../img/modelo-flute-horn.png)
 
-- **Lo que comparten** está en `flauta.js`: los colores de la familia, los agujeros (`hole`) la melodía con la que se encienden (`tune`), las piezas (`kit`: pata, zarpa,
+![La que cae desde arriba: cuatro vistas, en silueta y sus ocho animaciones. Dibujo de Blockbench, no del juego](../img/modelo-flute-harp.png)
+
+- **Lo que comparten** está en `flauta.js`: los colores de la familia, los agujeros (`hole`), la melodía con la que se encienden (`tune`), las piezas (`kit`: pata, zarpa,
   diente, tubo de ocho caras) y los movimientos que tiemblan o se sacuden (`moves`).
 - **Animaciones** (`flauta`, en `tipos.json`): `idle`, `walk`, `run`, `attack`, `nip` (el mordisco corto de cuando van a su aire), `born` (al llamarla) y `gone` (al irse). En `attack` las bocas se cierran a los 0,6 s, lo que ya tarda el
   juego desde que avisa.
+- **La del arpa lleva una más**, `leap`: se pone mientras está en el aire y aguanta hasta que cae. `attack` empieza ya con las garras encima, porque ahí pega en cuanto llega.
 - **Al engancharlas:** su propio dibujo en `ConjuredRenderer`, la luz teñida con el aura de quien toca y, con `visuals_3d` apagado, los cuerpos de hoy. El nombre de la primera,
   «La de tres cabezas», pasa a «La de tres bocas».
