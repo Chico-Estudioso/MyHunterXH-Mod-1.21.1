@@ -60,7 +60,7 @@ La hormiga quimera sigue [aparte](PROPUESTA-RAZAS-Y-MUNDO.md#la-hormiga-quimera)
 | **Hombres lobo** | Corren un 8 % más. Agachados, huelen presas a 32 bloques | Lo que no sea carne o pescado alimenta la mitad. Una noche de cada ocho no hay ni Zetsu ni In |
 | **Caníbales** | Seis de cada diez personas y monstruos que vencen les dejan carne. Llena y cura entre un 4 y un 10 % | La comida normal alimenta la cuarta parte y los deja lentos cinco segundos |
 
-Desde #NUEVO, cada una lleva además [una ventaja que no tiene nadie más y tres atributos tocados](#la-ventaja-de-cada-raza).
+Desde #376, cada una lleva además [una ventaja que no tiene nadie más y tres atributos tocados](#la-ventaja-de-cada-raza).
 
 **El sol** solo cuenta si te da: una sombra, un techo o la lluvia bastan. **La manzana dorada y los preparados** les valen igual a todos, porque son un remedio y no una comida.
 

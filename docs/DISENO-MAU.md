@@ -2,7 +2,7 @@
 
 Una Mau es el instinto de tu tipo de Nen: rápida, barata y distinta de un Hatsu. Antes eran 26, todas con partículas y sonidos de Minecraft, y nadie las había vuelto a tocar desde julio. El autor decidió rehacerlas todas (2027-01-01).
 
-🔀 **Están hechas las veinticuatro, sin jugar y sin pasar por la CI** (#NUEVO). Lo que se ha afinado al programarlas está en [cómo han quedado](#cómo-han-quedado). Falta su dibujo, que es [un encargo para Blockbench](blockbench/ENCARGOS.md#las-veinticuatro-maus): mientras, son partículas del mod, con el material de cada tipo.
+🔀 **Están hechas las veinticuatro, sin jugar y sin pasar por la CI** (#376). Lo que se ha afinado al programarlas está en [cómo han quedado](#cómo-han-quedado). Falta su dibujo, que es [un encargo para Blockbench](blockbench/ENCARGOS.md#las-veinticuatro-maus): mientras, son partículas del mod, con el material de cada tipo.
 
 ![Cómo se llevan: la barra de Nen con la novena ranura](img/mau-barra.png)
 

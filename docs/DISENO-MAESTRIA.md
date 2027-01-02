@@ -1,6 +1,6 @@
 # Diseño — Que gane quien mejor usa el Nen
 
-**Construido, sin pasar por la CI y sin jugar** (#NUEVO). Es el punto 4 de [`PROPUESTA-COMBATE-Y-MODULOS.md`](PROPUESTA-COMBATE-Y-MODULOS.md#4-que-gane-quien-mejor-lo-usa), con lo que decidió el autor (de ME1 a ME10 y SP2), más el Coliseo y cómo pelean los instructores. Los números viven en `NenConfig`, secciones `guard`, `stance_mastery`, `rivals` y `arena`.
+**Construido, sin pasar por la CI y sin jugar** (#376). Es el punto 4 de [`PROPUESTA-COMBATE-Y-MODULOS.md`](PROPUESTA-COMBATE-Y-MODULOS.md#4-que-gane-quien-mejor-lo-usa), con lo que decidió el autor (de ME1 a ME10 y SP2), más el Coliseo y cómo pelean los instructores. Los números viven en `NenConfig`, secciones `guard`, `stance_mastery`, `rivals` y `arena`.
 
 **La idea en tres frases.** Cubrirse gana a pegar. El Ko gana a cubrirse. Pegar gana al Ko.
 

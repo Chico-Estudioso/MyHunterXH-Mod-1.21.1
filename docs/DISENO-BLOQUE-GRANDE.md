@@ -302,7 +302,7 @@ Su dueño no la pierde. 🟦 Te quedas con esa para siempre, y **solo se cambia 
 
 🟦 Una ventaja nueva, dos atributos mejores y uno peor. Ninguna pega más, como hasta ahora.
 
-🔀 **En el juego, sin jugar** (#NUEVO): las cinco ventajas y los atributos. [Cómo han quedado](DISENO-RAZAS.md#la-ventaja-de-cada-raza). En los autómatas, la 9 es de su noveno Hatsu y [la Mau](DISENO-MAU.md#cómo-se-llevan) sale con el gesto.
+🔀 **En el juego, sin jugar** (#376): las cinco ventajas y los atributos. [Cómo han quedado](DISENO-RAZAS.md#la-ventaja-de-cada-raza). En los autómatas, la 9 es de su noveno Hatsu y [la Mau](DISENO-MAU.md#cómo-se-llevan) sale con el gesto.
 
 | Raza | Ventaja nueva | Sube | Baja |
 |---|---|---|---|

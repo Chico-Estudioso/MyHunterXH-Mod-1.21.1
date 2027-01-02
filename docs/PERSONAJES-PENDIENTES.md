@@ -209,13 +209,13 @@ Lo que yo cambiaría primero:
 | Quién | Por qué | Skin o 3D | Hecho |
 |---|---|---|---|
 | **La persona errante** | La que vaga con [el Arma con voluntad](HATSUS-NUEVOS.md#quién-la-lleva). No tiene nombre: pone «Errante». ✏️ Si quieres ponérselo | Skin, la de Teo | 🔀 |
-| **Estudiante de Medicina, Periodista, Candidato al Examen, Jefe Mafioso, Cazador Experimentado y Naipe** | Compartían cara. Ya tienen la que mandaste | Skin, en el juego (#371) | 🔀 |
-| **La Caldera** | Las quince que mandaste, una por oficio | Skin, en el juego (#371) | 🔀 |
-| **Los quince del Coliseo y los vecinos** | Llevaban la cara de otro | Skin, en el juego (#371) | 🔀 |
-| **Quien te enseña cada profesión, Pablo y Ruxiona** | Ya llevan la que mandaste, con cuerpo | Imagen, en el juego (#371) | 🔀 |
-| **Cazador Renegado, Delincuente con Nen, Cazador de Élite, Cazador Novel, Guardia de Mafia y Examinador** | Compartían cara. Ya tienen [la que mandaste](blockbench/SKINS.md#el-tercer-lote) | Skin, en el juego (#NUEVO) | 🔀 |
-| **Carretero** y **Subastador** | Llevaban la de dos mercaderes. Ya tienen la suya | Skin, en el juego (#NUEVO) | 🔀 |
-| **Veinticuatro de las tramas y los expedientes** | Llevan [la que mandaste que mejor les va](blockbench/SKINS.md#los-secundarios-uno-por-uno) | Skin, en el juego (#NUEVO) | 🔀 |
+| **Estudiante de Medicina, Periodista, Candidato al Examen, Jefe Mafioso, Cazador Experimentado y Naipe** | Compartían cara. Ya tienen la que mandaste | Skin, en el juego (#376) | 🔀 |
+| **La Caldera** | Las quince que mandaste, una por oficio | Skin, en el juego (#376) | 🔀 |
+| **Los quince del Coliseo y los vecinos** | Llevaban la cara de otro | Skin, en el juego (#376) | 🔀 |
+| **Quien te enseña cada profesión, Pablo y Ruxiona** | Ya llevan la que mandaste, con cuerpo | Imagen, en el juego (#376) | 🔀 |
+| **Cazador Renegado, Delincuente con Nen, Cazador de Élite, Cazador Novel, Guardia de Mafia y Examinador** | Compartían cara. Ya tienen [la que mandaste](blockbench/SKINS.md#el-tercer-lote) | Skin, en el juego (#376) | 🔀 |
+| **Carretero** y **Subastador** | Llevaban la de dos mercaderes. Ya tienen la suya | Skin, en el juego (#376) | 🔀 |
+| **Veinticuatro de las tramas y los expedientes** | Llevan [la que mandaste que mejor les va](blockbench/SKINS.md#los-secundarios-uno-por-uno) | Skin, en el juego (#376) | 🔀 |
 | **Las otras treinta y cinco** | Siguen siendo las del programa: [el juego cuenta algo de ellas que ninguna de las que sobran lleva](blockbench/SKINS.md#quién-se-queda-como-estaba). Si las quieres cambiar, hazlas con eso puesto | ✏️ | ⬜ |
 
 Las de las tramas y las de Cruelo van en la carpeta `personaje/`. Vispen, Mateo, Estrada, Luna Fall y Lance tienen más de una cara, de jóvenes o de ahora: ya están [sacadas de las que mandaste](blockbench/GENTE.md#la-misma-persona-en-otra-versión). Si algún día cambias una, dímelo y adapto las otras.

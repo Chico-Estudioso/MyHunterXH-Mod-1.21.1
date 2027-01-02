@@ -42,7 +42,7 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
-## [0.175.1] — 2027-01-02 — Las dudas, contestadas (#NUEVO)
+## [0.175.1] — 2027-01-02 — Las dudas, contestadas (#376)
 
 - **Las Maus se quedan al renacer,** con la que tengas elegida y la del gesto.
 - **Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto hablan.** Una frase cada uno, la primera vez que peleas con ellos.
@@ -51,7 +51,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - En los linajes, la rama de Kurapika es **Kurta**, y la de Biscuit, **Krueger**.
 - **Licencia:** todos los derechos reservados, y se puede meter en paquetes de mods citando el original.
 
-## [0.175.0] — 2027-01-02 — La ventaja de cada raza (#NUEVO)
+## [0.175.0] — 2027-01-02 — La ventaja de cada raza (#376)
 
 - **Vampiros: deuda de sangre.** A quien hieres le sabes el sitio durante un día, aunque se esconda. Agáchate y un hilo rojo te lleva hasta él. Solo lo ves tú, y a otra persona se le avisa.
 - **Gente del agua: de charco en charco.** Marca dos sitios con agua, agáchate dentro de uno y sales por el otro. Y andas por encima del agua: si te agachas, te hundes.
@@ -62,7 +62,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Una misión** te dice cómo se usa la ventaja de tu raza.
 - **Al cambiar de raza**, con la orden de operador, se pierde lo de la anterior: deudas, charcos, lo prestado y la novena ranura. El Hatsu que hubiera ahí lo sigues sabiendo.
 
-## [0.174.0] — 2027-01-02 — Alguien que no puede soltar su espada (#NUEVO)
+## [0.174.0] — 2027-01-02 — Alguien que no puede soltar su espada (#376)
 
 - **Un suceso nuevo, desde el nivel 40:** alguien vaga por los caminos con una espada que no puede soltar, y la espada pelea por su cuenta. Fíjate en cuándo se queda clavada. [Cómo va](docs/HATSUS-NUEVOS.md#quién-la-lleva).
 - **Si ganas, el Arma con voluntad te elige a ti.** Hay una para cada persona. Si la pierdes, unos días después puedes volver a ganarla.
@@ -71,7 +71,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Matones, ladrones y la gente de la Imprenta ya no van todos iguales:** hay 34 caras nuevas del autor, también en campamentos y familias. En una partida empezada, quien ya estaba no cambia.
 - Para probar: `/hxh suceso wanderer`.
 
-## [0.173.0] — 2027-01-02 — Las Maus, otra vez (#NUEVO)
+## [0.173.0] — 2027-01-02 — Las Maus, otra vez (#376)
 
 - **Veinticuatro Maus, cuatro por tipo de Nen:** una ofensiva, las que abren hueco y una para explorar. Trece son nuevas y las otras once, rehechas. [Qué hace cada una](docs/DISENO-MAU.md#las-veinticuatro).
 - **Las llevas todas.** Con la barra de Nen abierta, la rueda del ratón pasa de una a otra y la tecla 9 la lanza. Con la barra cerrada, agachado y clic derecho sale la de explorar.
@@ -81,14 +81,14 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Ya no les hacen nada** a la gente de los pueblos, a tu grupo ni a tu clan, un jefe las aguanta mejor y no dejan bloques puestos.
 - Para probar: `/hxh mau`, `/hxh mau <tipo>` y `/hxh mau <elemento>`.
 
-## [0.172.0] — 2027-01-02 — Cada uno con su cara, hasta el carretero (#NUEVO)
+## [0.172.0] — 2027-01-02 — Cada uno con su cara, hasta el carretero (#376)
 
 - **Ya nadie comparte cara sin querer.** El Cazador Renegado, el Delincuente con Nen, el Cazador de Élite, el Cazador Novel, el Guardia de Mafia y el Examinador llevan la que ha dibujado el autor para cada uno. [Cómo son](docs/blockbench/SKINS.md#el-tercer-lote).
 - **El carretero de la caravana y el subastador** dejan de ser dos mercaderes vestidos igual. Al subastador se le ve también cuando pregunta quién puja, y en mundos ya empezados cambia solo.
 - **Veinticuatro personajes de las tramas y los expedientes** estrenan skin del autor: los Yostar, Fermín, los hermanos Blue, Dorian Pell o Rusa Norton, entre otros. Se llaman igual y dicen lo mismo.
 - **Los ecos** del Cazador Renegado y del Delincuente con Nen, en Lo Olvidado, se parecen a los nuevos.
 
-## [0.171.0] — 2027-01-01 — Cosas pequeñas que faltaban (#NUEVO)
+## [0.171.0] — 2027-01-01 — Cosas pequeñas que faltaban (#376)
 
 - **El Zetsu te esconde de verdad.** Antes, casi ningún enemigo del mod te perdía. Ahora los que andan sueltos dejan de verte si estás a más de cuatro bloques o detrás de algo, y no se fijan en ti al pasar. Si les pegas, te encuentran. Los grupos, los furtivos, los jefes y la gente de la historia siguen como estaban.
 - **Los seis Guardianes de Pórpora, explicados.** La primera vez que uno va a por ti, un consejo dice qué son. En su ficha pone cómo pelea cada uno y dónde está, y el Libro los cuenta en el capítulo de la isla.
@@ -105,7 +105,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Golpear más rápido también sirve a puño:** el linaje Netero, las reliquias de Illumi y Neferpitou, el talismán del Transmutador y la Agilidad hacen que cada puñetazo devuelva más aura. Las dos piezas que te hacen golpear más despacio, menos.
 - **La Burbuja tiembla donde le da cada flecha,** y el vapor del Cañón del núcleo dura lo que dura el calor.
 
-## [0.170.0] — 2027-01-01 — Furnadoom, la máquina de la Caldera apagada (#NUEVO)
+## [0.170.0] — 2027-01-01 — Furnadoom, la máquina de la Caldera apagada (#376)
 
 - **Ahora hay alguien en la Caldera apagada.** Una máquina enorme sentada a oscuras en mitad de la fábrica, delante de la Prensa. Tócala y se levantará. [Cómo es](docs/DISENO-LA-CALDERA.md#furnadoom).
 - **Es hierro macizo,** y casi nada le entra. Pero tiene una costumbre: fíjate en su horno.
@@ -114,7 +114,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Con su misión,** que te lleva hasta la montaña, su ficha en el Bestiario y su comparación en la Tarjeta.
 - Para probar: `/hxh caldera vigia`, y `/hxh caldera vigia aliada`.
 
-## [0.169.0] — 2027-01-02 — Abrir y parar guardias, y el Coliseo de verdad (#NUEVO)
+## [0.169.0] — 2027-01-02 — Abrir y parar guardias, y el Coliseo de verdad (#376)
 
 - **Ahora se puede parar.** Ponte en Ken o en Ryu justo antes de un golpe: solo entra la mitad y te vuelve algo de aura. Si te lo daban de cerca, quien lo daba puede quedarse abierto, y todo le duele más. Con Ten también se para, pero menos. [Cómo va](docs/DISENO-MAESTRIA.md).
 - **Un Ko a tiempo parte un Ken.** El puño da un destello cuando ya puede. Pero ojo: con el Ko cargado, entre personas y contra quien sabe, tu cuerpo se queda sin defensa.
@@ -125,7 +125,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Un golpe enorme ya acaba el combate** contra un instructor o un rival con más vida de la que cabe en su barra. Antes lo dejaba casi entero.
 - Para probar: `/hxh maestria`, `/hxh coliseo 200` y, mirando a un instructor en un duelo, `/hxh tactica parada`.
 
-## [0.168.0] — 2027-01-01 — Los carteles de «Se busca», con cara (#NUEVO)
+## [0.168.0] — 2027-01-01 — Los carteles de «Se busca», con cara (#376)
 
 - **Los quince carteles del autor** son ya los del juego. La pantalla los cuelga en fila: se toca uno y debajo sale quién es, qué ha hecho y lo que pagan. [Cómo se ven](docs/archivados/DISENO-PROFESIONES.md#1-el-cartel).
 - **Tres caras por cada peligro,** y nunca dos iguales el mismo día.
@@ -134,7 +134,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **El cartel en blanco** lleva el mismo papel, sin nadie.
 - **Colgados de verdad:** cinco en el Puesto de Cazadores y diez en la Sede de la Asociación, con las recompensas que les puso el autor. En mundos ya empezados, solo en los edificios que aún no se hayan visto. En creativo están en la pestaña del mod, para colgarlos donde se quiera.
 
-## [0.167.0] — 2027-01-01 — Doce instructores nuevos, y los líos entre ellos (#NUEVO)
+## [0.167.0] — 2027-01-01 — Doce instructores nuevos, y los líos entre ellos (#376)
 
 - **Doce instructores más:** Machi, Kalluto, Melody, Nobunaga, Komonrra, Kuin Lila, Porporoncho Sharp, Quilate, Virsical, Ronoban, Sosta e Ínfernal. Cada uno está en su sitio y pide lo suyo. [Quién es quién](docs/GUION-INSTRUCTORES.md#cómo-han-quedado-los-doce).
 - **Dieciocho de los Hatsus nuevos ya se consiguen jugando,** con quien los enseña. Nobunaga no enseña ninguno: entrena las armas y el Shu.
@@ -145,7 +145,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Cada recado es una misión:** dice a quién, qué llevas y dónde está.
 - Para probar: `/hxh instructor <quién>`, `/hxh instructor mensaje` y `/hxh instructor asunto <cuál>`.
 
-## [0.166.0] — 2027-01-01 — Cada uno con su cara (#371)
+## [0.166.0] — 2027-01-01 — Cada uno con su cara (#376)
 
 - **Los vecinos.** Los aldeanos dejan de ser todos el mismo: hay 28, cada uno con su oficio, su ropa y su nombre de oficio. Quien ya estaba en tu partida también tiene el suyo, y no cambia.
 - **El Coliseo tiene sus quince luchadores:** Pecho Palomo, Nariz Faro, Puño Sandía y los demás. Sustituyen a los nombres provisionales, y pelean igual que ellos.
@@ -157,12 +157,12 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 
 Quién es cada cual, y qué falta todavía: [`SKINS.md`](docs/blockbench/SKINS.md#el-segundo-lote).
 
-## [0.165.0] — 2027-01-01 — La misma persona, de joven y ahora (#371)
+## [0.165.0] — 2027-01-01 — La misma persona, de joven y ahora (#376)
 
 - **Las otras seis caras de las tramas** salen ya de las nuevas: Vispen, Mateo y Estrada de jóvenes, Luna Fall con la cara al aire y Lance de ahora, sin gafas y con ellas. Mismos rasgos, mismos colores y misma ropa, y solo cambia lo que cuenta cada una. [Cada persona junto a sus otras versiones](docs/blockbench/GENTE.md#la-misma-persona-en-otra-versión).
 - **Con cuerpo propio,** como los demás, y con su skin normal para quien juega con los modelos 3D apagados.
 
-## [0.164.0] — 2027-01-01 — Lo que ha decidido el autor (#371)
+## [0.164.0] — 2027-01-01 — Lo que ha decidido el autor (#376)
 
 - **Las Calamidades se ven dormidas** en su guarida, antes de pelear. Al tocar el altar despiertan donde estaban, y al acabar se vuelven a dormir.
 - **Lo que sabe de pelear cada enemigo** sale al compararte con él en la Tarjeta y al mirarlo con Gyo, con cómo se le gana.
@@ -171,7 +171,7 @@ Quién es cada cual, y qué falta todavía: [`SKINS.md`](docs/blockbench/SKINS.m
 - **Las frases de los caníbales** se leen en tu idioma, sin el japonés.
 - **Hellbell y Tizne** empiezan con una frase que cuadra con lo que se ve.
 
-## [0.163.0] — 2027-01-01 — Hatsus, puños y armas, por ese orden (#371)
+## [0.163.0] — 2027-01-01 — Hatsus, puños y armas, por ese orden (#376)
 
 - **Contra quien domina el Nen,** lo que más pesa son los Hatsus. Después, los puños con una postura. Lo último, las armas: le quitan alrededor de un tercio de lo que le quitaban, con Shu algo más, y de una vez nunca más que un puñetazo.
 - **Los puños llevan aura:** con la mano vacía y en Ten, Ryu o Ren pegan bastante más, y más con cada nivel.
@@ -181,7 +181,7 @@ Quién es cada cual, y qué falta todavía: [`SKINS.md`](docs/blockbench/SKINS.m
 - **Se cuenta en el juego:** un consejo la primera vez que tu arma no le hace nada a alguien, una parte en el Libro, y «¿Qué me falta?» de la Tarjeta ya cuenta los puños y los Hatsus de tu barra.
 - **Retoques:** los rivales del Coliseo aguantan más, las formas Armazón y Rampage pegan algo más, y a la Estatua ya no la saca de su sitio un Hatsu a pie: hay que correr.
 
-## [0.162.0] — 2027-01-01 — Los cazadores furtivos (#371)
+## [0.162.0] — 2027-01-01 — Los cazadores furtivos (#376)
 
 - **Una facción enemiga nueva,** con las veinte caras del autor y siete maneras de pelear: uno silba para que vengan los demás, otro pone cepos, otro te sigue las pisadas… Todo avisa y todo se puede evitar. [Quién es quién](docs/DISENO-FURTIVOS.md).
 - **Salen** en bosques, taigas, sabanas y selvas, desde que tienes la licencia. También acampan, y a veces se quedan con el puente.

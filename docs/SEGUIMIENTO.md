@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| **Recién hecho** | [La ventaja de cada raza](DISENO-RAZAS.md#la-ventaja-de-cada-raza), con sus atributos mejores y peores: los vampiros siguen a quien hieren, la gente del agua anda por encima de ella y viaja entre charcos, a los hombres lobo les manda la luna y a los caníbales les presta algo lo que comen (#NUEVO). Antes, [Las Maus](DISENO-MAU.md), rehechas: veinticuatro, cuatro por tipo, que se llevan todas y se eligen con la rueda (#NUEVO). Antes, [Alguien errante](HATSUS-NUEVOS.md#quién-la-lleva), que no puede soltar el Arma con voluntad; quiénes preguntan por Kurapika; la silla de Yango y de Sergon; y 35 caras más para quien salía repetido (#NUEVO). Antes, [Abrir y parar guardias](DISENO-MAESTRIA.md), la maestría de las técnicas de aura, los instructores que pelean de verdad y un Coliseo que se puede subir entero (#NUEVO). Antes, [el tercer lote de skins](blockbench/SKINS.md#el-tercer-lote): nadie que se vea comparte ya cara sin querer, y veinticuatro de las tramas llevan la del autor (#NUEVO). Antes, [Furnadoom](DISENO-LA-CALDERA.md#furnadoom), la máquina que vigila la Caldera apagada: pelea y, vencida, se queda de aliada (#NUEVO). Antes, cosas pequeñas que faltaban: el Zetsu que esconde de verdad, los Guardianes explicados, el Bestiario en inglés y los recuadros que se tapaban (#NUEVO). Antes, [Los carteles de «Se busca», con los del autor](archivados/DISENO-PROFESIONES.md#1-el-cartel): cada uno con su cara, que es la de los cuatro del fuego, y quince colgados en el Puesto y en la Sede (#NUEVO). Antes, [los doce instructores nuevos](GUION-INSTRUCTORES.md#cómo-han-quedado-los-doce), cada uno en su sitio y con su encargo, [los mensajes y los ocho asuntos](GUION-INSTRUCTORES.md#cómo-han-quedado-los-mensajes-y-los-asuntos) (#NUEVO). Antes, [cada uno con su cara](blockbench/SKINS.md#el-segundo-lote): las setenta skins nuevas y las quince de La Caldera, repartidas (#371). Antes, [las otras caras de las tramas](blockbench/GENTE.md#la-misma-persona-en-otra-versión): Vispen, Mateo, Estrada, Luna Fall y Lance, de jóvenes o de ahora, sacadas de las nuevas (#371). Antes, [Los cazadores furtivos](DISENO-FURTIVOS.md), una facción enemiga con siete maneras de pelear y las veinte skins del Cártel Ámbar (#371). Antes, [Saber pelear](DISENO-RIVALES.md#saber-pelear): cualquier enemigo con Nen se cubre, castiga, guarda distancia y se queda sin aura (#371). Antes, [Golpes que tumban de una vez](DISENO-GOLPES-LETALES.md): las Calamidades, la flor, el pilar y los siete jefes fuertes, y los finales pegan un tercio más (#371). Antes, [Las 102 skins del autor](blockbench/SKINS.md), miradas y guardadas: los mercaderes y dos caníbales ya salen con la suya (#371). Antes, [Catorce personas más con su cuerpo](blockbench/GENTE.md#los-veintinueve-nuevos): los cinco enemigos, los ocho de las tramas y el Primero (#371). Antes, [las Letras de Nen](DISENO-LETRAS.md): se trazan con el ratón y van en un arma, en el suelo o en un pergamino, y los encargos de [Biscuit, Shizuku, Kortopi, Morel y Ging](GUION-INSTRUCTORES.md#cómo-han-quedado-los-cinco-últimos) (#371). Antes, [Cuatro armas y cinco venenos](DISENO-BLOQUE-GRANDE.md#cómo-han-quedado-las-armas-y-los-venenos) (#371). Antes, [Las seis formas de raza](blockbench/FORMAS.md) salen con su cuerpo, y el puño del Armazón vuela suelto (#371). Antes, [Clones](DISENO-BLOQUE-GRANDE.md#4--los-clones) que no se distinguen de ti (#371). Antes, [los instructores](GUION-INSTRUCTORES.md), a los que se conoce en persona y con misión (#371). Antes, [Los siete jefes](blockbench/JEFES.md) pelean con su cuerpo, con un gesto por ataque (#371). Antes, [El Corazón Carmesí](blockbench/CARMESI.md#cómo-están-enganchados), [los seis Guardianes](blockbench/GENTE.md#los-guardianes-de-pórpora) y la [raíz de Kolumflower](blockbench/RENACER.md#la-raíz-que-sale-debajo-de-ti) salen con su cuerpo (#371). Antes, [Veintiséis Hatsus nuevos](HATSUS-NUEVOS.md), a falta de quien los enseñe, y [renacer de otra manera](DISENO-RENACER.md): recordar un Hatsu o abrirse a un tipo vecino (#366). Antes, [lo que dicen los caníbales](GUION-ORIGEN.md#lo-que-dicen-los-caníbales-): quince frases del autor y los dos primeros con cara (#366). Antes, [Rivales que piensan](DISENO-RIVALES.md): se fijan en lo que haces, también los jefes, y a los jefes se llega progresando (#366). Antes, [Kolumflower delante del trono, PilarDeath y la voz del Palacio](GUION-HISTORIA.md#arco-4--el-palacio): los dos primeros renaceres (#366). Antes, [los doce de la serie](blockbench/GENTE.md#los-doce-de-la-serie) salen en el juego con su cuerpo (#367). Antes, el Corazón Carmesí, los Guardianes y la máquina de la Caldera tienen cuerpo, sin enganchar (#363). Antes, [¿De dónde vengo?](GUION-ORIGEN.md#en-el-juego), la misión que lleva a la aldea de Cruelo, y [la forma de tu raza](DISENO-FORMAS.md) (#364). Antes, [las seis alfas](blockbench/ALFAS.md#cómo-están-enganchadas) pelean con su cuerpo en la caza (#362). Antes, la [colección de bestias y su vínculo](DISENO-FORMA-HIBRIDA.md) (#341). Antes, [Los instructores](archivados/DISENO-INSTRUCTORES.md): qué enseña cada uno, cuánto te falta y una cuarta técnica para ocho, después de quitar los tropiezos del primer día (#361). Antes, [La misma cuenta](archivados/GUION-LA-MISMA-CUENTA.md), la trama de Médico, y una consulta al día (#360). Con ella están las seis. Antes, [Siempre llega antes](archivados/GUION-SIEMPRE-LLEGA-ANTES.md), la trama de Cazador de Tesoros, y una tumba al día (#359). Antes, [El nombre](archivados/GUION-EL-NOMBRE.md), la trama de Forajido, y un golpe al día (#358). Antes, [La voz](archivados/GUION-LA-VOZ.md), la trama de Buscador, y las llamadas de la gente que se pierde (#356). Antes, [La fase que quitaron](archivados/GUION-LA-FASE-QUE-QUITARON.md), la trama de Cazador, con sus siete expedientes, y «¿Qué me falta?» en la Tarjeta (#353). Antes, **[los cuerpos de Kolumflower y PilarDeath](blockbench/RENACER.md), acabados** (#352): su combate ya sale con ellos, y sus gestos nuevos esperan a la escena de la historia. Y [las piernas en el aire y los golpes con Shu](blockbench/LEEME.md#las-piernas-en-el-aire-nen_air) (#351), que el código todavía no usa. Antes, [El cartel en blanco](archivados/GUION-CARTEL-EN-BLANCO.md), la trama de Cazarrecompensas, entera (#350). Antes, [Kolumflower y PilarDeath](DISENO-GIGANTES.md) ya pelean, aún fuera de la historia (#350). Antes, [Las profesiones, y a quien se busca](archivados/DISENO-PROFESIONES.md): cinco grados cada una y los carteles de Cazarrecompensas (#350). Antes, **[Las ocho Calamidades](blockbench/CALAMIDADES.md) salen en su combate** (#347): Hellbell, Brion, Zobae, Pap y Ai, como en la serie; Tizne, Nana y Caribdis, nuestras. Antes, [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](archivados/DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](archivados/DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](archivados/DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](archivados/DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](archivados/DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](archivados/DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](archivados/DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](archivados/DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](archivados/DISENO-ACOMPANANTE.md) y [un mundo que se mueve](archivados/DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](archivados/DISENO-GRUPO.md) y los [elementos que se combinan](archivados/DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](archivados/DISENO-CHOQUE.md) (#323) |
+| **Recién hecho** | [La ventaja de cada raza](DISENO-RAZAS.md#la-ventaja-de-cada-raza), con sus atributos mejores y peores: los vampiros siguen a quien hieren, la gente del agua anda por encima de ella y viaja entre charcos, a los hombres lobo les manda la luna y a los caníbales les presta algo lo que comen (#376). Antes, [Las Maus](DISENO-MAU.md), rehechas: veinticuatro, cuatro por tipo, que se llevan todas y se eligen con la rueda (#376). Antes, [Alguien errante](HATSUS-NUEVOS.md#quién-la-lleva), que no puede soltar el Arma con voluntad; quiénes preguntan por Kurapika; la silla de Yango y de Sergon; y 35 caras más para quien salía repetido (#376). Antes, [Abrir y parar guardias](DISENO-MAESTRIA.md), la maestría de las técnicas de aura, los instructores que pelean de verdad y un Coliseo que se puede subir entero (#376). Antes, [el tercer lote de skins](blockbench/SKINS.md#el-tercer-lote): nadie que se vea comparte ya cara sin querer, y veinticuatro de las tramas llevan la del autor (#376). Antes, [Furnadoom](DISENO-LA-CALDERA.md#furnadoom), la máquina que vigila la Caldera apagada: pelea y, vencida, se queda de aliada (#376). Antes, cosas pequeñas que faltaban: el Zetsu que esconde de verdad, los Guardianes explicados, el Bestiario en inglés y los recuadros que se tapaban (#376). Antes, [Los carteles de «Se busca», con los del autor](archivados/DISENO-PROFESIONES.md#1-el-cartel): cada uno con su cara, que es la de los cuatro del fuego, y quince colgados en el Puesto y en la Sede (#376). Antes, [los doce instructores nuevos](GUION-INSTRUCTORES.md#cómo-han-quedado-los-doce), cada uno en su sitio y con su encargo, [los mensajes y los ocho asuntos](GUION-INSTRUCTORES.md#cómo-han-quedado-los-mensajes-y-los-asuntos) (#376). Antes, [cada uno con su cara](blockbench/SKINS.md#el-segundo-lote): las setenta skins nuevas y las quince de La Caldera, repartidas (#371). Antes, [las otras caras de las tramas](blockbench/GENTE.md#la-misma-persona-en-otra-versión): Vispen, Mateo, Estrada, Luna Fall y Lance, de jóvenes o de ahora, sacadas de las nuevas (#371). Antes, [Los cazadores furtivos](DISENO-FURTIVOS.md), una facción enemiga con siete maneras de pelear y las veinte skins del Cártel Ámbar (#371). Antes, [Saber pelear](DISENO-RIVALES.md#saber-pelear): cualquier enemigo con Nen se cubre, castiga, guarda distancia y se queda sin aura (#371). Antes, [Golpes que tumban de una vez](DISENO-GOLPES-LETALES.md): las Calamidades, la flor, el pilar y los siete jefes fuertes, y los finales pegan un tercio más (#371). Antes, [Las 102 skins del autor](blockbench/SKINS.md), miradas y guardadas: los mercaderes y dos caníbales ya salen con la suya (#371). Antes, [Catorce personas más con su cuerpo](blockbench/GENTE.md#los-veintinueve-nuevos): los cinco enemigos, los ocho de las tramas y el Primero (#371). Antes, [las Letras de Nen](DISENO-LETRAS.md): se trazan con el ratón y van en un arma, en el suelo o en un pergamino, y los encargos de [Biscuit, Shizuku, Kortopi, Morel y Ging](GUION-INSTRUCTORES.md#cómo-han-quedado-los-cinco-últimos) (#371). Antes, [Cuatro armas y cinco venenos](DISENO-BLOQUE-GRANDE.md#cómo-han-quedado-las-armas-y-los-venenos) (#371). Antes, [Las seis formas de raza](blockbench/FORMAS.md) salen con su cuerpo, y el puño del Armazón vuela suelto (#371). Antes, [Clones](DISENO-BLOQUE-GRANDE.md#4--los-clones) que no se distinguen de ti (#371). Antes, [los instructores](GUION-INSTRUCTORES.md), a los que se conoce en persona y con misión (#371). Antes, [Los siete jefes](blockbench/JEFES.md) pelean con su cuerpo, con un gesto por ataque (#371). Antes, [El Corazón Carmesí](blockbench/CARMESI.md#cómo-están-enganchados), [los seis Guardianes](blockbench/GENTE.md#los-guardianes-de-pórpora) y la [raíz de Kolumflower](blockbench/RENACER.md#la-raíz-que-sale-debajo-de-ti) salen con su cuerpo (#371). Antes, [Veintiséis Hatsus nuevos](HATSUS-NUEVOS.md), a falta de quien los enseñe, y [renacer de otra manera](DISENO-RENACER.md): recordar un Hatsu o abrirse a un tipo vecino (#366). Antes, [lo que dicen los caníbales](GUION-ORIGEN.md#lo-que-dicen-los-caníbales-): quince frases del autor y los dos primeros con cara (#366). Antes, [Rivales que piensan](DISENO-RIVALES.md): se fijan en lo que haces, también los jefes, y a los jefes se llega progresando (#366). Antes, [Kolumflower delante del trono, PilarDeath y la voz del Palacio](GUION-HISTORIA.md#arco-4--el-palacio): los dos primeros renaceres (#366). Antes, [los doce de la serie](blockbench/GENTE.md#los-doce-de-la-serie) salen en el juego con su cuerpo (#367). Antes, el Corazón Carmesí, los Guardianes y la máquina de la Caldera tienen cuerpo, sin enganchar (#363). Antes, [¿De dónde vengo?](GUION-ORIGEN.md#en-el-juego), la misión que lleva a la aldea de Cruelo, y [la forma de tu raza](DISENO-FORMAS.md) (#364). Antes, [las seis alfas](blockbench/ALFAS.md#cómo-están-enganchadas) pelean con su cuerpo en la caza (#362). Antes, la [colección de bestias y su vínculo](DISENO-FORMA-HIBRIDA.md) (#341). Antes, [Los instructores](archivados/DISENO-INSTRUCTORES.md): qué enseña cada uno, cuánto te falta y una cuarta técnica para ocho, después de quitar los tropiezos del primer día (#361). Antes, [La misma cuenta](archivados/GUION-LA-MISMA-CUENTA.md), la trama de Médico, y una consulta al día (#360). Con ella están las seis. Antes, [Siempre llega antes](archivados/GUION-SIEMPRE-LLEGA-ANTES.md), la trama de Cazador de Tesoros, y una tumba al día (#359). Antes, [El nombre](archivados/GUION-EL-NOMBRE.md), la trama de Forajido, y un golpe al día (#358). Antes, [La voz](archivados/GUION-LA-VOZ.md), la trama de Buscador, y las llamadas de la gente que se pierde (#356). Antes, [La fase que quitaron](archivados/GUION-LA-FASE-QUE-QUITARON.md), la trama de Cazador, con sus siete expedientes, y «¿Qué me falta?» en la Tarjeta (#353). Antes, **[los cuerpos de Kolumflower y PilarDeath](blockbench/RENACER.md), acabados** (#352): su combate ya sale con ellos, y sus gestos nuevos esperan a la escena de la historia. Y [las piernas en el aire y los golpes con Shu](blockbench/LEEME.md#las-piernas-en-el-aire-nen_air) (#351), que el código todavía no usa. Antes, [El cartel en blanco](archivados/GUION-CARTEL-EN-BLANCO.md), la trama de Cazarrecompensas, entera (#350). Antes, [Kolumflower y PilarDeath](DISENO-GIGANTES.md) ya pelean, aún fuera de la historia (#350). Antes, [Las profesiones, y a quien se busca](archivados/DISENO-PROFESIONES.md): cinco grados cada una y los carteles de Cazarrecompensas (#350). Antes, **[Las ocho Calamidades](blockbench/CALAMIDADES.md) salen en su combate** (#347): Hellbell, Brion, Zobae, Pap y Ai, como en la serie; Tizne, Nana y Caribdis, nuestras. Antes, [Todas las misiones en un solo sitio](#2026-12-31--todas-las-misiones-en-un-solo-sitio-346) del Teléfono, y elegir cuál se ve en pantalla (#346). Antes, [La Caldera](DISENO-LA-CALDERA.md), pasos 2 y 3: la tomada se libera, la apagada se vuelve a encender, y el clan puede tener su Prensa (#346). Antes, las primeras misiones se ven en pantalla, con la Solicitud del Examen y consejos de equipo (#346). Antes, arreglado: la brújula hacia el Examinador se perdía al salir de la partida (#346). Antes, las otras ocho bestias, del Grifo al Bloop, en Blockbench (#344). Antes, los 48 iconos de los primeros meses, dibujados de nuevo (#332). Antes, [la túnica](archivados/DISENO-TUNICA.md) no se lleva puesta hasta que la guardas para siempre, y se mueve con el cuerpo (#332). Antes, [La Caldera](DISENO-LA-CALDERA.md), paso 1: la montaña, el pueblo, la fábrica encendida y la Prensa (#332). Antes, [los seis Hatsus del sexto lote](blockbench/RECETA-HATSUS.md), los de nacimiento (#343): los 68 tienen ya su aspecto. Antes, los quince del quinto, las agujas, la mirada y las copias (#342). Antes, los once del cuarto, el cuerpo, el hielo y el rayo (#340). Antes, los catorce del tercero, lo que se lanza (#339). Antes, los once del segundo, lo que se conjura (#338). Antes, [los dieciséis objetos en la mano](blockbench/RECETA-OBJETOS.md), en 3D (#337). Antes, [los once Hatsus del primer lote](blockbench/RECETA-HATSUS.md), cada uno con su aspecto: la Roca (#335) y los otros diez (#336). Antes, [el aura de llamas](archivados/DISENO-AURA.md) alrededor de jugadores, enemigos y jefes (#334). Antes, [el Pegaso](DISENO-FORMA-HIBRIDA.md#cómo-se-ve-el-cuerpo), la primera bestia de Blockbench, suelto y fundido contigo, y [la receta](blockbench/RECETA.md) para las demás (#333). Antes, el paso 3 de la fase 6: [los seis Hatsus de nacimiento](DISENO-RAZAS.md#los-tres-hatsus), y con él la fase entera (#331). Antes, el paso 2: [las seis mesas y las sesenta piezas](DISENO-RAZAS.md#las-piezas), con su nota y su pega (#331). Antes, el paso 1: [las seis razas](DISENO-RAZAS.md), con lo que se le da mejor y peor a cada una, su aspecto y su carnet (#330). Antes, la fase 5 del bloque de razas y mundo: [el puente, la fortaleza, el cuartel y el bosque de bestias](archivados/DISENO-LUGARES.md) (#329). Antes, la fase 4: [campamentos, aura de un grupo y botín](archivados/DISENO-ESCUADRONES.md) (#329). Antes, la fase 3 del bloque de razas y mundo: [los edificios y los bloques de antes](archivados/DISENO-ESTRUCTURAS.md), rehechos (#328). Antes, la fase 2: [las llamadas](archivados/DISENO-LLAMADAS.md), la historia en 3D y fuera del chat. Antes, la fase 1: [interruptores, gestos, corazones y estandarte del clan](archivados/DISENO-AJUSTES.md) (las dos, #327). Antes, la [marca de caza](archivados/DISENO-CAZA-Y-PRESTIGIO.md#la-marca-de-caza): eliges a qué presa vas (#326). Antes, [alguien de tu clan va contigo](archivados/DISENO-ACOMPANANTE.md) y [un mundo que se mueve](archivados/DISENO-MUNDO-VIVO.md) (#325). Antes, [jugar con amigos](archivados/DISENO-GRUPO.md) y los [elementos que se combinan](archivados/DISENO-ELEMENTOS.md) (#324). Antes, el [choque de Hatsus](archivados/DISENO-CHOQUE.md) (#323) |
 | **Siguiente** | Por orden del autor (2027-01-01): **[el bloque grande](DISENO-BLOQUE-GRANDE.md)**, con la ficha única, los rivales que piensan, los 24 Hatsus y [el nuevo renacer](DISENO-RENACER.md) ya hechos: también [los instructores](GUION-INSTRUCTORES.md), viejos y nuevos, y [el Coliseo y cómo pelean](DISENO-MAESTRIA.md). **[Las Maus](DISENO-MAU.md) ya están en el código**, a falta de su dibujo. **Ahora, [las nueve familias](DISENO-LINAJES.md)** · en Blockbench, por orden del autor (2026-12-31), [los siete jefes](blockbench/JEFES.md): Uvogin, Meruem, Neferpitou, Pouf, Razor, Hisoka e Illumi ya tienen cuerpo (#354) y pelean con él (#371). En [los encargos](blockbench/ENCARGOS.md) esperan los seis Hatsus de la aldea. [Las seis alfas](blockbench/ALFAS.md) ya tienen cuerpo (#357) y pelean con él en su caza (#362) |
 | **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · [los tres últimos renaceres](GUION-LOS-TRES-ULTIMOS.md), con [las tres familias](PROPUESTA-FAMILIAS.md) dentro: es la siguiente fase del mod · las fases 8 a 11, después de tu origen. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · conectar la transformación al vínculo cuando se retome |
 | **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** No queda ninguna que frene el trabajo. Cuando quiera, **[la tabla de nombres](NOMBRES-POR-REPASAR.md)** (SK7): 78 propuestas para cambiar o dejar · **[los personajes que esperan nombre o skin](PERSONAJES-PENDIENTES.md)**, que va rellenando él · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar la colección y el vínculo** (TB1–TB3) · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296, T300–T494, T500–T558, T570–T606, T611–T652, T654–T678, T690–T742, T746–T772 y T780–T809 |
@@ -403,7 +403,7 @@ La propuesta 10 de la [comparativa](archivados/COMPARATIVA-NAMHS.md). Diseño: [
 | MV2 | Los cuatro: presa enorme, caravana, «Se busca» y roca del cielo | 🔀 | #325 |
 | MV3 | Lo que se dice de ti: precios, tablón y saludos | 🔀 | #325 |
 | MV4 | La gente que no pelea huye, y ningún Hatsu le apunta | 🔀 | #325 |
-| MV5 | [Alguien errante](HATSUS-NUEVOS.md#quién-la-lleva), desde el nivel 40, y el Arma con voluntad: una por persona | 🔀 Sin pasar por la CI | #NUEVO |
+| MV5 | [Alguien errante](HATSUS-NUEVOS.md#quién-la-lleva), desde el nivel 40, y el Arma con voluntad: una por persona | 🔀 Sin pasar por la CI | #376 |
 
 ### Bloque 29 — Alguien de tu clan va contigo
 
@@ -505,13 +505,13 @@ Fase 6 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 | RA10 | [Razas e injertos en Blockbench](DISENO-RAZAS.md#relieves-y-altura-de-los-ojos) y altura de ojos en el creador y en el carnet | 🔀 | #345 |
 | RA11 | [Las otras 50 piezas](DISENO-RAZAS.md#las-piezas) en relieve sobre el personaje | 🔀 | #345 |
 | RA12 | [Personalización](DISENO-RAZAS.md#personalización) en la Tarjeta del Cazador. Un solo modo visible y compartido | 🔀 | #345 |
-| RA13 | [La ventaja de cada raza](DISENO-RAZAS.md#la-ventaja-de-cada-raza): deuda de sangre, charcos y andar sobre el agua, las lunas, lo que presta la carne y los nueve Hatsus de los autómatas | 🔀 Sin pasar por la CI | #NUEVO |
-| RA14 | Dos atributos mejores y uno peor en cada raza, sin que nadie pegue más fuerte | 🔀 Sin pasar por la CI | #NUEVO |
+| RA13 | [La ventaja de cada raza](DISENO-RAZAS.md#la-ventaja-de-cada-raza): deuda de sangre, charcos y andar sobre el agua, las lunas, lo que presta la carne y los nueve Hatsus de los autómatas | 🔀 Sin pasar por la CI | #376 |
+| RA14 | Dos atributos mejores y uno peor en cada raza, sin que nadie pegue más fuerte | 🔀 Sin pasar por la CI | #376 |
 | CA1 | La Caldera: la montaña, el sendero, la cueva, el túnel y el valle | 🔀 | #332 |
 | CA2 | El pueblo, la fábrica encendida, su gente y sus dos tiendas | 🔀 | #332 |
 | CA3 | La Prensa | 🔀 | #332 |
 | CA4 | La tomada: liberarla, el cofre y el plano de la Prensa para el clan | 🔀 | #346 |
-| CA5 | La apagada: agua, carbón y vapor, minerales y el cuaderno. Con [Furnadoom](DISENO-LA-CALDERA.md#furnadoom), la máquina que la vigila, desde #NUEVO | 🔀 | #346 |
+| CA5 | La apagada: agua, carbón y vapor, minerales y el cuaderno. Con [Furnadoom](DISENO-LA-CALDERA.md#furnadoom), la máquina que la vigila, desde #376 | 🔀 | #346 |
 
 ### Bloque 37 — El aspecto de los Hatsus
 
@@ -593,9 +593,9 @@ Lo que pidió el autor el 2027-01-01, pasado al Nen: [`DISENO-BLOQUE-GRANDE.md`]
 | BG-0 | La ficha única de cada técnica | 🔀 | #366 |
 | BG-1 | [Rivales que piensan](DISENO-RIVALES.md), también los jefes de mafia, los instructores y los siete grandes | 🔀 | #366 |
 | BG-1b | [Saber pelear](DISENO-RIVALES.md#saber-pelear): posturas, distancia y aura para cualquier enemigo corriente, según su nivel | 🔀 | #371 |
-| BG-2 | [Veinticuatro Hatsus](HATSUS-NUEVOS.md) y sus tutores, también en las Calderas | 🔀 Los Hatsus, y quien enseña veinte de ellos. Los otros seis esperan: cinco a su aldea y Señor del elemento a los linajes | #366 y #NUEVO |
+| BG-2 | [Veinticuatro Hatsus](HATSUS-NUEVOS.md) y sus tutores, también en las Calderas | 🔀 Los Hatsus, y quien enseña veinte de ellos. Los otros seis esperan: cinco a su aldea y Señor del elemento a los linajes | #366 y #376 |
 | BG-3 | [Clones](DISENO-BLOQUE-GRANDE.md#4--los-clones), [armas y venenos](DISENO-BLOQUE-GRANDE.md#cómo-han-quedado-las-armas-y-los-venenos) y [Letras de Nen](DISENO-LETRAS.md) | 🔀 | #371 |
-| BG-4 | Emperor Time, los linajes y [las otras cinco razas](DISENO-RAZAS.md#la-ventaja-de-cada-raza) | 🔨 Las razas 🔀. De lo demás faltan la BG3, la BG4 y los guiones | #NUEVO |
+| BG-4 | Emperor Time, los linajes y [las otras cinco razas](DISENO-RAZAS.md#la-ventaja-de-cada-raza) | 🔨 Las razas 🔀. De lo demás faltan la BG3, la BG4 y los guiones | #376 |
 | BG-5 | Tu vida de Cazador | 🎨 | |
 | BG-6 | Las tres familias, con los tres últimos renaceres | 🎨 | |
 | BG-7 | Bestias injertadas y cíborg | 🎨 Lo último | |
@@ -607,9 +607,9 @@ El autor la dejó a mi criterio (2027-01-01): un mod medio difícil, donde saber
 | Código | Qué | Estado | PR |
 |---|---|---|---|
 | DF-1 | A los jefes se llega progresando: la carta pide ★3 o la isla ganada, y cada jefe tiene un nivel del que no baja | 🔀 | #366 |
-| DF-2 | Los enemigos que salen sueltos, más duros (la curva D), y cinco nuevos, con su nombre y su frase | 🔀 | #366 y #NUEVO |
+| DF-2 | Los enemigos que salen sueltos, más duros (la curva D), y cinco nuevos, con su nombre y su frase | 🔀 | #366 y #376 |
 | DF-3 | Los jefes finales cuestan de verdad: un golpe letal cada uno, y un tercio más de daño en las guaridas y los gigantes. [Cuáles](DISENO-GOLPES-LETALES.md) | 🔀 | #371 |
-| DF-5 | [Los cazadores furtivos](DISENO-FURTIVOS.md): siete papeles, sus campamentos, el puente y la presa enjaulada. Al vencer a la jefa se descubre que son el Cártel Ámbar (FU1 a FU3) | 🔀 | #371 |
+| DF-5 | [Los cazadores furtivos](DISENO-FURTIVOS.md): siete papeles, sus campamentos, el puente y la presa enjaulada. Al vencer a la jefa se descubre que son el Cártel Ámbar (FU1 a FU3) | 🔀 | #376 |
 
 ### Bloque 44 — Renacer de otra manera
 
@@ -619,7 +619,7 @@ Pedido por el autor (2027-01-01): las habilidades natas no convencen. Diseño: [
 |---|---|---|---|
 | RE-1 | Recordar un Hatsu o abrirse a un tipo vecino, en cada renacer | 🔀 | #366 |
 | RE-2 | Señor del elemento, Pulso perfecto e Hilo de vida, [como Hatsus que se aprenden](HATSUS-NUEVOS.md) | 🔀 Hilo de vida, con Sosta; Pulso perfecto, con Ínfernal. Señor del elemento espera a los linajes | #366 |
-| RE-3 | [La historia de los instructores](GUION-INSTRUCTORES.md): quién es cada cual, cómo se cruzan y cómo se les conoce. Confirmada | 🔀 Los encargos de veintitrés, los mensajes y los ocho asuntos. Siete conservan su prueba de antes, como dice el guion | #NUEVO |
+| RE-3 | [La historia de los instructores](GUION-INSTRUCTORES.md): quién es cada cual, cómo se cruzan y cómo se les conoce. Confirmada | 🔀 Los encargos de veintitrés, los mensajes y los ocho asuntos. Siete conservan su prueba de antes, como dice el guion | #376 |
 | RE-4 | Siempre hay una misión: al acabar el Examen se sabe a quién ver y cómo, y todo lo que se pueda hacer sale en la lista | 🔀 | #371 |
 
 ### Bloque 45 — Lo que pesa cada cosa
@@ -628,9 +628,9 @@ Pedido por el autor (2027-01-01): primero los Hatsus, después las posturas a pu
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
-| PE-1 | La escala, el aura que devuelve cada golpe y los puños con aura | 🔀 | #371 |
-| PE-2 | El consejo, el Libro y la comparación de la Tarjeta | 🔀 | #371 |
-| PE-3 | Las pruebas de combate se juegan con Hatsus y a puño (`gametest/Hand`), y `WeightTests` mide la escala | 🔀 Sin pasar por la CI | #371 |
+| PE-1 | La escala, el aura que devuelve cada golpe y los puños con aura | 🔀 | #376 |
+| PE-2 | El consejo, el Libro y la comparación de la Tarjeta | 🔀 | #376 |
+| PE-3 | Las pruebas de combate se juegan con Hatsus y a puño (`gametest/Hand`), y `WeightTests` mide la escala | 🔀 Sin pasar por la CI | #376 |
 
 ### Bloque 46 — Las Maus
 
@@ -638,10 +638,10 @@ Las 26 de antes se quedan en 24, cuatro por tipo, y se cambian peleando con la r
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
-| MA-1 | La novena ranura: la rueda elige, la 9 lanza, y una recarga para todas | 🔀 Sin pasar por la CI | #NUEVO |
-| MA-2 | Las once que siguen, arregladas: a quién le dan, los jefes y los bloques que dejaban | 🔀 Sin pasar por la CI | #NUEVO |
-| MA-3 | Las trece nuevas | 🔀 Sin pasar por la CI | #NUEVO |
-| MA-4 | De dónde sale cada una, y que nadie pierda las que tenía | 🔀 Sin pasar por la CI | #NUEVO |
+| MA-1 | La novena ranura: la rueda elige, la 9 lanza, y una recarga para todas | 🔀 Sin pasar por la CI | #376 |
+| MA-2 | Las once que siguen, arregladas: a quién le dan, los jefes y los bloques que dejaban | 🔀 Sin pasar por la CI | #376 |
+| MA-3 | Las trece nuevas | 🔀 Sin pasar por la CI | #376 |
+| MA-4 | De dónde sale cada una, y que nadie pierda las que tenía | 🔀 Sin pasar por la CI | #376 |
 | MA-5 | Su aspecto, con un material por tipo: [el encargo](blockbench/ENCARGOS.md#las-veinticuatro-maus) | ⬜ Espera a Blockbench, después del lote 11 | |
 
 ### Bloque 47 — Abrir y parar guardias, y el Coliseo
@@ -650,10 +650,10 @@ Decidido con el autor (ME1 a ME10, SP2): [`DISENO-MAESTRIA.md`](DISENO-MAESTRIA.
 
 | Código | Qué | Estado | PR |
 |---|---|---|---|
-| MA-G1 | Parar, abrir, el Ko que parte un Ken y las reglas entre personas | 🔀 Sin pasar por la CI | #NUEVO |
-| MA-G2 | La maestría de las nueve técnicas: Tarjeta, misión y orden | 🔀 Sin pasar por la CI | #NUEVO |
-| MA-G3 | Cómo pelea cada uno de los treinta instructores, en un duelo o enfadado | 🔀 Sin pasar por la CI | #NUEVO |
-| MA-G4 | El Coliseo: lo que sabe cada rival y que se pueda subir hasta el 251 | 🔀 Sin pasar por la CI | #NUEVO |
+| MA-G1 | Parar, abrir, el Ko que parte un Ken y las reglas entre personas | 🔀 Sin pasar por la CI | #376 |
+| MA-G2 | La maestría de las nueve técnicas: Tarjeta, misión y orden | 🔀 Sin pasar por la CI | #376 |
+| MA-G3 | Cómo pelea cada uno de los treinta instructores, en un duelo o enfadado | 🔀 Sin pasar por la CI | #376 |
+| MA-G4 | El Coliseo: lo que sabe cada rival y que se pueda subir hasta el 251 | 🔀 Sin pasar por la CI | #376 |
 
 ### En paralelo
 
@@ -666,7 +666,7 @@ Decidido con el autor (ME1 a ME10, SP2): [`DISENO-MAESTRIA.md`](DISENO-MAESTRIA.
 | E4 | Modelos de los [Guardianes](blockbench/GENTE.md): hechos los seis cuerpos (#363) y enganchados (#371), con el visto bueno del autor. Sin jugar | 🔀 |
 | E5 | Modelos de los [7 jefes](blockbench/JEFES.md): hechos los cuerpos (#354) y enganchados a sus combates (#371), con el visto bueno del autor. Sin jugar | 🔀 |
 | E6 | [Los doce de la serie](blockbench/GENTE.md#los-doce-de-la-serie): hechos los cuerpos (#363) y enganchados (#367), con el visto bueno del autor. Sin jugar | 🔀 |
-| E9 | [Furnadoom](blockbench/CALDERA.md), la máquina que vigila la Caldera apagada: hecho el cuerpo y enganchado (#NUEVO). Sin jugar | 🔀 |
+| E9 | [Furnadoom](blockbench/CALDERA.md), la máquina que vigila la Caldera apagada: hecho el cuerpo y enganchado (#376). Sin jugar | 🔀 |
 | E7 | Los 16 objetos que abren una interfaz o se empuñan, en 3D en la mano ([receta](blockbench/RECETA-OBJETOS.md)) | 🔀 #337, en `main` |
 | U1 | Estilo común de pantallas (`NenScreen`, `PickScreen`) | 🔀 #302 |
 | U2 | Pantallas de personaje | 🔀 #302 |
@@ -686,8 +686,8 @@ Decidido con el autor (ME1 a ME10, SP2): [`DISENO-MAESTRIA.md`](DISENO-MAESTRIA.
 | MO2 | Un golpe por tipo de arma con Shu, en tercera persona ([lámina](img/gestos-shu.jpg)) | ⏳ Los cinco, hechos (#351). Falta que el código los use, y la primera persona |
 | MO-1 | Guía para ampliar el mod, plantillas y una orden que dice qué falta ([doc](AMPLIAR-EL-MOD.md)) | 🔨 #350. La ficha única por técnica, ⬜ |
 | CI1 | La CI prueba solo lo que hace falta: nada si son documentos, poco en borrador y sin repetir al mergear ([doc](CI.md)) | 🔀 #332, #349 |
-| FL1 | Los flecos: Zetsu, Guardianes, recuadros que se tapan, Bestiario en inglés, tres skins y los avisos de dos Hatsus de nacimiento | 🔀 Sin pasar por la CI, #NUEVO |
-| FL2 | [El tercer lote de skins](blockbench/SKINS.md#el-tercer-lote): ocho que compartían cara, 24 de las tramas y [35 más](blockbench/SKINS.md#más-caras-para-quien-sale-varias-veces) para quien sale varias veces. No sobra ninguna | 🔀 Sin pasar por la CI, #NUEVO |
+| FL1 | Los flecos: Zetsu, Guardianes, recuadros que se tapan, Bestiario en inglés, tres skins y los avisos de dos Hatsus de nacimiento | 🔀 Sin pasar por la CI, #376 |
+| FL2 | [El tercer lote de skins](blockbench/SKINS.md#el-tercer-lote): ocho que compartían cara, 24 de las tramas y [35 más](blockbench/SKINS.md#más-caras-para-quien-sale-varias-veces) para quien sale varias veces. No sobra ninguna | 🔀 Sin pasar por la CI, #376 |
 | DOC1 | Los 46 documentos de lo acabado, en [`docs/archivados/`](archivados/README.md), y una orden para meterlos y sacarlos (`art_templates/documentos/`) | 🔀 #366 |
 
 ---
@@ -1297,7 +1297,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T606 | Con `visuals_3d` apagado | #371 | 🔀 | Un combate entero: tiene que verse como antes |
 | T611 | El Corazón Escarlata con su cuerpo | #371 | 🔀 | El capítulo 10. ¿Se ve de lejos si tiene los nodos abiertos o cerrados? ¿Se entiende cuándo pegarle? |
 | T612 | La Arteria y el apagón | #371 | 🔀 | El capítulo 8. ¿Se la ve chasquear los dedos, o lo tapa la oscuridad? |
-| T613 | La Vena | #371 | 🔀 | El capítulo 6. Ahora se para mientras avisa. ¿Se nota que va a salir? ¿Da tiempo a pegarle? |
+| T613 | La Vena | #376 | 🔀 | El capítulo 6. Ahora se para mientras avisa. ¿Se nota que va a salir? ¿Da tiempo a pegarle? |
 | T614 | Polo el Carmesí y el Forzado | #371 | 🔀 | Los capítulos 7 y 3. ¿Se nota que le duele cada máquina? ¿Y que al Forzado le revienta el brazo? |
 | T615 | Caer de rodillas | #371 | 🔀 | Vence a cualquiera de los cinco. ¿Da tiempo a su última frase? ¿Se queda demasiado? |
 | T616 | Los Guardianes y los rasos | #371 | 🔀 | La avenida del Palacio, `/hxh isla palacio`, y cualquier Púrpura. ¿Impresionan? ¿El disparo sale de la mano? |
@@ -1351,138 +1351,138 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T664 | Quedarse sin aura | #371 | 🔀 | Haz que se cubra varias veces. ¿Ves cómo se le encoge? ¿Aprovechas cuando se tambalea? |
 | T665 | Varios a la vez | #371 | 🔀 | Cuatro o cinco sueltos. ¿Se entiende que esperan su turno, o parecen parados? |
 | T666 | Los primeros niveles | #371 | 🔀 | Del 1 al 15, con hierro. **¿Alguno te da ganas de dejarlo?** |
-| T667 | Los cazadores furtivos, sueltos | #371 | 🔀 | Un bosque, una taiga, una sabana o una selva, o `/summon myhunterxh:furtivo_trampero` y los demás. ¿Se entiende lo que hace cada uno sin leerlo? ¿Da tiempo a apartarse? |
-| T668 | Sus campamentos y la jaula | #371 | 🔀 | `/hxh furtivos escuadron`. ¿Se sabe de lejos que son ellos? Suelta al animal sin que te vean. ¿Se escapa bien? |
-| T669 | La jefa | #371 | 🔀 | `/hxh furtivos jefa`, a nivel 70 o más. ¿Es difícil sin ser injusta? ¿Se sale de la segunda red? |
-| T670 | El puente, con ellos | #371 | 🔀 | `/hxh lugar puente poachers`. ¿Se nota que no son los salteadores de siempre? |
-| T671 | Un arma contra quien domina el Nen | #371 | 🔀 | A nivel 40, contra un Guardia Real: primero solo con la espada, luego a puño en Ren, y luego con toda la barra. ¿Se nota el orden? ¿Sale el consejo? |
-| T672 | Pegar para cargarse | #371 | 🔀 | Un jefe a tu nivel. ¿Te da el aura para ir lanzando toda la pelea, o te quedas seco? |
-| T673 | Al salir del Examen | #371 | 🔀 | Del nivel 5 al 20, con una espada de hierro. **¿Algo se vuelve un muro?** |
-| T674 | Entre personas | #371 | 🔀 | Dos con Nen: uno con netherita y Filo V, otro a puño y con Hatsus |
-| T675 | Las Calamidades, dormidas | #371 | 🔀 | `/hxh expedicion dunas_hueso guarida` y las demás. ¿Impresionan al llegar? ¿Se entiende dónde hay que tocar? ¿Queda raro atravesarlas? |
-| T676 | Cada uno con su cara | #371 | 🔀 | Una aldea, `/hxh coliseo` y `/hxh caldera`. ¿Se repite alguien al lado de otro? ¿Alguno no pega donde está? Mira también a tu clan, en una partida de antes: **habrá cambiado de cara** |
-| T677 | Lo que sabe cada enemigo | #371 | 🔀 | La Tarjeta, pestaña Comparar, con un Mercenario; y el mismo, con Gyo. ¿Se entiende? ¿Sirve para ganarle? |
-| T678 | Lo que brilla en la mano | #371 | 🔀 | De noche, con la llave, la Copa y el Teléfono. ¿Alguno se queda corto? |
-| T681 | La barra de un autómata | #NUEVO | 🔀 | `/hxh raza automata` y `/hxh raza ventaja`: te la llena. Lanza el 9 en mitad de una pelea, y la Mau con el gesto sin cerrar la barra. **¿Se entiende el dibujo del gesto? ¿Echas de menos la Mau con algo en la mano?** |
-| T690 | Machi cose | #NUEVO | 🔀 | `/hxh instructor machi`, o en una sastrería de verdad. ¿Se ve bien el punto rojo? ¿Da tiempo a seguirlo cuando tira? |
-| T691 | Un día con un muñeco de papel | #NUEVO | 🔀 | `/hxh instructor kalluto`, y sigue a lo tuyo. ¿Te acuerdas de la lluvia, o se olvida que lo llevas? |
-| T692 | El círculo de Nobunaga | #NUEVO | 🔀 | `/hxh instructor nobunaga`. ¿Da tiempo a apartarse del tercero? Después, su lección con un arma |
-| T693 | La canción de Melody | #NUEVO | 🔀 | `/hxh instructor melody`, con sonido. **¿Te mueves alguna vez?** ¿56 segundos se hacen largos? |
-| T694 | Tres personas cansadas | #NUEVO | 🔀 | `/hxh instructor komonrra`. ¿Se nota a quién se le doblan las rodillas? |
-| T695 | Alcanzar a Kuin Lila | #NUEVO | 🔀 | `/hxh instructor kuin_lila`, y después en su molino. ¿Se entiende que es sin ruido? |
-| T696 | El dibujo que se escapa | #NUEVO | 🔀 | `/hxh instructor porporoncho_sharp`. ¿Se ven las gotas? |
-| T697 | La deuda de Quilate | #NUEVO | 🔀 | `/hxh instructor quilate`. Prueba las tres respuestas. ¿Apetece más una que otra? |
-| T698 | La casa de Virsical y el hierro de Ronoban | #NUEVO | 🔀 | En la Caldera encendida. ¿Se encuentra la casa solo escuchando? ¿Se ven las virutas? |
-| T699 | Sosta en su celda | #NUEVO | 🔀 | En la Caldera tomada, **antes de liberarla**. ¿Se le puede hablar por la reja? ¿Y después de liberarla? |
-| T700 | Ínfernal en el horno | #NUEVO | 🔀 | En la Caldera apagada. ¿Se encuentra? Al encenderla, ¿sale? |
-| T701 | Las siete casas nuevas | #NUEVO | 🔀 | En terreno sin explorar, sin la orden. ¿Te encuentras alguna? ¿Lleva bien la brújula? |
-| T702 | Te escriben | #NUEVO | 🔀 | `/hxh instructor mensaje`, y míralo en su ficha del Teléfono. ¿Uno al día está bien? |
-| T703 | Un asunto entero | #NUEVO | 🔀 | `/hxh instructor asunto hermanos`, cuatro veces. ¿Se entiende a quién hay que ir? ¿Cabe la escena en la sastrería? |
-| T704 | Los otros siete asuntos | #NUEVO | 🔀 | `/hxh instructor asunto <cuál>`. **¿Cuál cambiarías?** ¿Las frases de relleno suenan a ellos? |
-| T705 | Los carteles nuevos | #NUEVO | 🔀 | Botón Carteles en el Tablón. ¿Se lee bien la cifra? ¿Se entiende que hay que tocar uno? |
-| T706 | La misma cara | #NUEVO | 🔀 | `/hxh buscado 3`, hasta el fuego. ¿Se reconoce a los cuatro por el cartel? ¿Hay alguno que se distinga sin las pistas? |
-| T707 | El papel en blanco | #NUEVO | 🔀 | `/hxh trama 2` y Carteles. ¿Se nota que a ese le falta alguien? |
-| T708 | Colgados | #NUEVO | 🔀 | Un Puesto de Cazadores y una Sede en terreno sin explorar. ¿Siguen en la pared al rato? ¿Se ven bien de cerca? |
-| T709 | Parar un golpe | #NUEVO | 🔀 | Con cualquier enemigo corriente que te pegue. Ponte en Ken (K) justo antes de su golpe. ¿Se nota que lo has parado? ¿Se oye? |
-| T710 | Parar con Ten | #NUEVO | 🔀 | A nivel 5, recién salido del Examen. ¿Sale alguna vez sin buscarlo? ¿Se entiende el consejo? |
-| T711 | Que te paren | #NUEVO | 🔀 | `/hxh instructor nobunaga` y un duelo. Pégale siempre al mismo ritmo. **¿Se entiende por qué te ha abierto?** ¿Y cómo se evita? |
-| T712 | Cambiar de compás | #NUEVO | 🔀 | El mismo duelo, esperando un momento cada tres golpes. ¿Se queda vendido? ¿Da tiempo a aprovecharlo? |
-| T713 | Un Ko que parte | #NUEVO | 🔀 | Contra Leorio o Biscuit en un duelo: espera a que se cubran y suelta el Ko después del destello. ¿Se ve el destello? |
-| T714 | Entre dos personas | #NUEVO | 🔀 | Con alguien de tu nivel. ¿Gana quien mejor se cubre, o sigue ganando quien suelta antes el Hatsu? |
-| T715 | El Ko cargado | #NUEVO | 🔀 | También entre dos: que te peguen mientras lo llevas. ¿Se ve venir que ahí duele? |
-| T716 | Lo escondido, entre dos | #NUEVO | 🔀 | In contra alguien en Ken, y que el otro use el Gyo a tiempo. ¿Nota la punzada? ¿Se queda abierto quien engañaba? |
-| T717 | Las nueve, en la Tarjeta | #NUEVO | 🔀 | Hazañas. ¿Se entiende qué es usar bien cada una? `/hxh maestria ken 2` para verla a medias |
-| T718 | Su misión | #NUEVO | 🔀 | Pelea un rato y mira las misiones. ¿«Soltura con el aura» te dice algo útil? |
-| T719 | El Coliseo, los primeros veinte | #NUEVO | 🔀 | Del 1 al 20, sin órdenes. ¿Sigue siendo lo que era? Los rivales ya saltan y castigan un fallo |
-| T720 | Del 30 al 199 | #NUEVO | 🔀 | `/hxh coliseo 60` y `/hxh coliseo 150`. ¿Se hacen iguales unos a otros? ¿Se nota cuando empiezan a cubrirse, y a dar el Ko? |
-| T721 | Los pisos de Nen | #NUEVO | 🔀 | `/hxh coliseo 200`, varias veces, hasta ver a los cuatro. **¿Se puede? ¿Cuál es el más difícil?** ¿Se distinguen? |
-| T722 | Un duelo con un instructor | #NUEVO | 🔀 | Con Gon, Kurapika y Biscuit, a tu nivel. ¿Dura lo justo? ¿Se nota que cada uno pelea a su manera? |
-| T723 | Enfadar a un Maestro | #NUEVO | 🔀 | Uvogin o Meruem, a nivel 60. Tiene que costar mucho. **¿Te mata algo que no hayas visto venir?** |
-| T724 | El duelo de Ging | #NUEVO | 🔀 | `/hxh instructor ging`. Ahora pelea en serio. ¿Vale como prueba, o se hace largo? |
-| T725 | Furnadoom, sin mirar nada | #NUEVO | 🔀 | `/hxh caldera vigia` y entra en la fábrica. ¿Se la ve a oscuras? ¿Se entiende que hay que tocarla? |
-| T726 | Su regla | #NUEVO | 🔀 | Pelea con ella. ¿Cuánto tardas en darte cuenta de lo del horno? ¿Se hace largo sin saberlo? ¿Y corto sabiéndolo? |
-| T727 | Perder contra ella | #NUEVO | 🔀 | Déjate tumbar. ¿Vuelve a su sitio y se sienta sin dar un salto? ¿Duele mucho o poco cada golpe? |
-| T728 | Ganarle | #NUEVO | 🔀 | ¿Vale la frase? Sal de la partida y vuelve: ¿sigue ahí, de pie? Háblale otra vez |
-| T729 | Su misión | #NUEVO | 🔀 | Pisa la Caldera apagada y mira las misiones. ¿El botón te lleva al sendero? ¿Se quita al ganarle? |
-| T730 | Esconderse con el Zetsu | #NUEVO | 🔀 | Un enemigo con Nen suelto te persigue: aléjate o ponte detrás de algo y enciéndelo. ¿Te pierde? ¿Es demasiado fácil librarse así de todo? |
-| T731 | Pasar sin que te vean | #NUEVO | 🔀 | En Zetsu desde antes, cruza cerca de uno. ¿Cuatro bloques se notan pocos o muchos? |
-| T732 | Un Guardián por primera vez | #NUEVO | 🔀 | En Pórpora, acércate a uno. ¿Se entiende qué es y para qué sirve ganarle? Mira después su ficha en el Teléfono |
-| T733 | El Gyo con Gon hablando | #NUEVO | 🔀 | En su tutorial, mira a alguien con Gyo mientras habla. El panel pasa a la izquierda de la mira. ¿Se lee? |
-| T734 | La orden de una Calamidad | #NUEVO | 🔀 | Con alguien hablando. ¿Se lee entero «Póntelo antes de que acabe»? |
-| T735 | Tu forma, con un consejo abierto | #NUEVO | 🔀 | `/hxh raza forma` recién hablado con alguien. ¿Se leen las dos cosas? |
-| T736 | El Bestiario en inglés | #NUEVO | 🔀 | Pon el juego en inglés y abre el Teléfono. ¿Queda algo en español? |
-| T737 | La Burbuja, con arqueros | #NUEVO | 🔀 | Que te disparen dentro. ¿Tiembla donde da la flecha? |
-| T738 | El Cañón del núcleo | #NUEVO | 🔀 | Mata a alguien con él. ¿Sigue echando vapor los seis segundos? |
-| T739 | Las tres skins | #NUEVO | 🔀 | Un Matón Callejero, un Delincuente con Nen y un Cazador de Élite, por detrás y de lado. ¿Queda algún trozo sin pintar? |
-| T740 | La jefa de los furtivos | #NUEVO | 🔀 | `/hxh furtivos jefa` y gánale. ¿Se entiende que son el Cártel Ámbar? ¿Cambia el nombre de la misión? ¿Te gusta la frase de la lista de encargos? |
-| T741 | Komonrra y Porporoncho Sharp | #NUEVO | 🔀 | `/hxh instructor komonrra` y `/hxh instructor porporoncho_sharp`. Ahora cada skin va con su nombre: ¿pegan con su casa y con lo que dicen? |
-| T742 | Hilo de vida y Pulso perfecto | #NUEVO | 🔀 | Con Sosta y con Ínfernal, su segunda técnica. ¿Pega que la enseñe cada cual? |
-| T743 | Cazar con un arma de caza | #NUEVO | 🔀 | Una alfa, solo con tu arma de caza, y luego otra con la barra de Hatsus. ¿Sirve el arma sin dejar de lado los Hatsus? |
-| T744 | Golpear rápido, a puño | #NUEVO | 🔀 | Con el linaje Netero o la reliquia de Illumi, pelea a puño. ¿Se nota que recuperas más aura? |
-| T746 | Los ocho con cara nueva | #NUEVO | 🔀 | Con sus huevos, en creativo. ¿Se distinguen de lejos? ¿Se ve a la primera quién es enemigo? |
-| T747 | El carretero y el subastador | #NUEVO | 🔀 | `/hxh capitulo 5` y `/hxh capitulo 8`. ¿Se nota que no son un mercader más? En una casa de subastas que ya hubieras visto, ¿cambia? |
-| T748 | Los de las tramas | #NUEVO | 🔀 | Con la [lámina](blockbench/SKINS.md#el-tercer-lote) delante, ¿le va a cada uno la que le he puesto? ¿Alguno pierde algo que te gustaba? |
-| T749 | Los hermanos Blue | #NUEVO | 🔀 | Su expediente. ¿Parecen hermanos? ¿Se sabe quién es quién en mitad de la pelea? |
-| T750 | La novena ranura | #NUEVO | 🔀 | `/hxh mau` y abre la barra de Nen. Rueda y 9, peleando. ¿Se entiende sola? ¿Echas de menos cambiar de objeto con la rueda? |
-| T751 | El gesto | #NUEVO | 🔀 | Con la barra cerrada, agachado y clic derecho. ¿Sale la de explorar? Con la barra abierta, ¿la elegida? |
-| T752 | La pantalla de tus Maus | #NUEVO | 🔀 | Con alguna que te falte. ¿Se sabe cuál es y de dónde sale? |
-| T753 | Una partida de antes | #NUEVO | 🔀 | Entra en una con Maus de las viejas. ¿Tienes una nueva por cada una? |
-| T754 | La recarga | #NUEVO | 🔀 | 12, 8 y 6 segundos, una para todas. ¿Larga? ¿Lanzas alguna casi siempre y otra nunca? |
-| T755 | Puño certero y Salto sísmico | #NUEVO | 🔀 | `/hxh mau potenciador`. ¿Se nota el puño? ¿El salto corta a quien está cargando? |
-| T756 | Encajar | #NUEVO | 🔀 | Con un segundo y medio, ¿da tiempo a usarla a propósito? |
-| T757 | Gran salto | #NUEVO | 🔀 | Al frente, hacia arriba y desde un precipicio. ¿Llegas adonde miras? |
-| T758 | Tu elemento, los siete | #NUEVO | 🔀 | `/hxh mau fuego`, `agua`, `hielo`, `rayo`, `tierra`, `viento` y `veneno`. ¿Se distinguen? |
-| T759 | Manto y Terreno elemental | #NUEVO | 🔀 | Con dos o tres elementos. ¿Sirven para abrir hueco? |
-| T760 | Paso elemental | #NUEVO | 🔀 | El hielo sobre el agua, el viento desde alto, el veneno por una pared. ¿Alguno se queda corto? |
-| T761 | Rayo y Granada | #NUEVO | 🔀 | `/hxh mau emisor`. ¿El rayo cansa de sostener? ¿La granada cae donde querías? |
-| T762 | Disparo de corte | #NUEVO | 🔀 | A un instructor mientras carga. ¿Se ve que lo has cortado? |
-| T763 | Baliza | #NUEVO | 🔀 | En una cueva. ¿Te fías de ella? ¿Un minuto es poco? |
-| T764 | Pistola y Campana | #NUEVO | 🔀 | `/hxh mau conjurador`. ¿La pistola estorba en la mano? ¿Se entiende que dentro de la campana no le entra nada? |
-| T765 | Cepo y Peldaños | #NUEVO | 🔀 | ¿Aciertas a caer en el escalón, también corriendo? |
-| T766 | Marioneta y Aguja | #NUEVO | 🔀 | `/hxh mau manipulador`. La aguja, con dos enemigos juntos. ¿Ves a quién le da? |
-| T767 | Hilos y Mano larga | #NUEVO | 🔀 | Con un esqueleto. Y cambia un bloque de sitio: ¿se entienden los dos toques? |
-| T768 | Mano ajena y Dominio | #NUEVO | 🔀 | `/hxh mau especialista`. Que te pegue alguien con Nen y lánzala. ¿Sale la suya? |
-| T769 | Ojo suelto y Marca de vuelta | #NUEVO | 🔀 | ¿Marea el ojo? ¿Seis segundos bastan? La marca, a cincuenta bloques y detrás de una pared |
-| T770 | Lo que dicen los cuatro enemigos nuevos | #NUEVO | 🔀 | Pelea con Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto. ¿Dicen su frase una sola vez? ¿Te gustan, o cambias alguna? |
-| T771 | La silla de los Sergon | #NUEVO | 🔀 | Cruza a Yango dos veces, y a Lía en «La fase que quitaron». ¿Se pilla que son familia sin que nadie lo diga? |
-| T772 | Las Maus al renacer | #NUEVO | 🔀 | Consigue una de la Mesa y renace. ¿Siguen todas, con la elegida y la del gesto? |
-| T780 | Alguien errante, sin leer nada | #NUEVO | 🔀 | `/hxh suceso wanderer`, con nivel 40 o más y sin haber leído cómo se le gana. ¿Se nota que pelea la espada y no la persona? ¿Lo descubres solo? |
-| T781 | La misma, sabiéndolo | #NUEVO | 🔀 | Otra vez: sepárate, deja que se lance y pégale mientras está clavada. ¿Se nota que cuesta mucho menos? ¿Da tiempo a apartarse y a llegar? |
-| T782 | La espada te elige | #NUEVO | 🔀 | Al ganar, mira la mochila. ¿Da gusto ganársela? ¿Te quedan claras las dos cosas: que muerde y que no se puede dejar tirada? |
-| T783 | En grupo | #NUEVO | 🔀 | Con alguien más. Le toca a uno solo. ¿Os parece justo que sea a quien da el último golpe? |
-| T784 | Perderla | #NUEVO | 🔀 | Pon `wanderer_lost_days` a 0 en la configuración, guarda la tuya en un cofre y gana otra. La de antes, al cogerla, tiene que quedarse en una espada corriente. ¿Son muchos o pocos diez días? |
-| T785 | Lo que dice | #NUEVO | 🔀 | Habla con esa persona al acabar |
-| T786 | Quién pregunta por Kurapika | #NUEVO | 🔀 | `/hxh instructor kurapika`. ¿Se intuye qué compran antes de que él lo diga? |
-| T787 | La silla | #NUEVO | 🔀 | `/summon myhunterxh:despierta_contigo`, y que encienda su Nen. La otra mitad la dice Sergon con la tercera cara del Mar Colgante. ¿Las juntas tú solo? |
-| T788 | Ya no van iguales | #NUEVO | 🔀 | `/hxh trama 2 nombre`, `/hxh trama 4 nombre` y la pista de un expediente. ¿Queda alguien repetido al lado de otro? |
-| T789 | En un campamento | #NUEVO | 🔀 | `/hxh escuadron compania`. ¿Se sabe a la primera quién es de la mafia, aunque lleven caras distintas? |
+| T667 | Los cazadores furtivos, sueltos | #376 | 🔀 | Un bosque, una taiga, una sabana o una selva, o `/summon myhunterxh:furtivo_trampero` y los demás. ¿Se entiende lo que hace cada uno sin leerlo? ¿Da tiempo a apartarse? |
+| T668 | Sus campamentos y la jaula | #376 | 🔀 | `/hxh furtivos escuadron`. ¿Se sabe de lejos que son ellos? Suelta al animal sin que te vean. ¿Se escapa bien? |
+| T669 | La jefa | #376 | 🔀 | `/hxh furtivos jefa`, a nivel 70 o más. ¿Es difícil sin ser injusta? ¿Se sale de la segunda red? |
+| T670 | El puente, con ellos | #376 | 🔀 | `/hxh lugar puente poachers`. ¿Se nota que no son los salteadores de siempre? |
+| T671 | Un arma contra quien domina el Nen | #376 | 🔀 | A nivel 40, contra un Guardia Real: primero solo con la espada, luego a puño en Ren, y luego con toda la barra. ¿Se nota el orden? ¿Sale el consejo? |
+| T672 | Pegar para cargarse | #376 | 🔀 | Un jefe a tu nivel. ¿Te da el aura para ir lanzando toda la pelea, o te quedas seco? |
+| T673 | Al salir del Examen | #376 | 🔀 | Del nivel 5 al 20, con una espada de hierro. **¿Algo se vuelve un muro?** |
+| T674 | Entre personas | #376 | 🔀 | Dos con Nen: uno con netherita y Filo V, otro a puño y con Hatsus |
+| T675 | Las Calamidades, dormidas | #376 | 🔀 | `/hxh expedicion dunas_hueso guarida` y las demás. ¿Impresionan al llegar? ¿Se entiende dónde hay que tocar? ¿Queda raro atravesarlas? |
+| T676 | Cada uno con su cara | #376 | 🔀 | Una aldea, `/hxh coliseo` y `/hxh caldera`. ¿Se repite alguien al lado de otro? ¿Alguno no pega donde está? Mira también a tu clan, en una partida de antes: **habrá cambiado de cara** |
+| T677 | Lo que sabe cada enemigo | #376 | 🔀 | La Tarjeta, pestaña Comparar, con un Mercenario; y el mismo, con Gyo. ¿Se entiende? ¿Sirve para ganarle? |
+| T678 | Lo que brilla en la mano | #376 | 🔀 | De noche, con la llave, la Copa y el Teléfono. ¿Alguno se queda corto? |
+| T681 | La barra de un autómata | #376 | 🔀 | `/hxh raza automata` y `/hxh raza ventaja`: te la llena. Lanza el 9 en mitad de una pelea, y la Mau con el gesto sin cerrar la barra. **¿Se entiende el dibujo del gesto? ¿Echas de menos la Mau con algo en la mano?** |
+| T690 | Machi cose | #376 | 🔀 | `/hxh instructor machi`, o en una sastrería de verdad. ¿Se ve bien el punto rojo? ¿Da tiempo a seguirlo cuando tira? |
+| T691 | Un día con un muñeco de papel | #376 | 🔀 | `/hxh instructor kalluto`, y sigue a lo tuyo. ¿Te acuerdas de la lluvia, o se olvida que lo llevas? |
+| T692 | El círculo de Nobunaga | #376 | 🔀 | `/hxh instructor nobunaga`. ¿Da tiempo a apartarse del tercero? Después, su lección con un arma |
+| T693 | La canción de Melody | #376 | 🔀 | `/hxh instructor melody`, con sonido. **¿Te mueves alguna vez?** ¿56 segundos se hacen largos? |
+| T694 | Tres personas cansadas | #376 | 🔀 | `/hxh instructor komonrra`. ¿Se nota a quién se le doblan las rodillas? |
+| T695 | Alcanzar a Kuin Lila | #376 | 🔀 | `/hxh instructor kuin_lila`, y después en su molino. ¿Se entiende que es sin ruido? |
+| T696 | El dibujo que se escapa | #376 | 🔀 | `/hxh instructor porporoncho_sharp`. ¿Se ven las gotas? |
+| T697 | La deuda de Quilate | #376 | 🔀 | `/hxh instructor quilate`. Prueba las tres respuestas. ¿Apetece más una que otra? |
+| T698 | La casa de Virsical y el hierro de Ronoban | #376 | 🔀 | En la Caldera encendida. ¿Se encuentra la casa solo escuchando? ¿Se ven las virutas? |
+| T699 | Sosta en su celda | #376 | 🔀 | En la Caldera tomada, **antes de liberarla**. ¿Se le puede hablar por la reja? ¿Y después de liberarla? |
+| T700 | Ínfernal en el horno | #376 | 🔀 | En la Caldera apagada. ¿Se encuentra? Al encenderla, ¿sale? |
+| T701 | Las siete casas nuevas | #376 | 🔀 | En terreno sin explorar, sin la orden. ¿Te encuentras alguna? ¿Lleva bien la brújula? |
+| T702 | Te escriben | #376 | 🔀 | `/hxh instructor mensaje`, y míralo en su ficha del Teléfono. ¿Uno al día está bien? |
+| T703 | Un asunto entero | #376 | 🔀 | `/hxh instructor asunto hermanos`, cuatro veces. ¿Se entiende a quién hay que ir? ¿Cabe la escena en la sastrería? |
+| T704 | Los otros siete asuntos | #376 | 🔀 | `/hxh instructor asunto <cuál>`. **¿Cuál cambiarías?** ¿Las frases de relleno suenan a ellos? |
+| T705 | Los carteles nuevos | #376 | 🔀 | Botón Carteles en el Tablón. ¿Se lee bien la cifra? ¿Se entiende que hay que tocar uno? |
+| T706 | La misma cara | #376 | 🔀 | `/hxh buscado 3`, hasta el fuego. ¿Se reconoce a los cuatro por el cartel? ¿Hay alguno que se distinga sin las pistas? |
+| T707 | El papel en blanco | #376 | 🔀 | `/hxh trama 2` y Carteles. ¿Se nota que a ese le falta alguien? |
+| T708 | Colgados | #376 | 🔀 | Un Puesto de Cazadores y una Sede en terreno sin explorar. ¿Siguen en la pared al rato? ¿Se ven bien de cerca? |
+| T709 | Parar un golpe | #376 | 🔀 | Con cualquier enemigo corriente que te pegue. Ponte en Ken (K) justo antes de su golpe. ¿Se nota que lo has parado? ¿Se oye? |
+| T710 | Parar con Ten | #376 | 🔀 | A nivel 5, recién salido del Examen. ¿Sale alguna vez sin buscarlo? ¿Se entiende el consejo? |
+| T711 | Que te paren | #376 | 🔀 | `/hxh instructor nobunaga` y un duelo. Pégale siempre al mismo ritmo. **¿Se entiende por qué te ha abierto?** ¿Y cómo se evita? |
+| T712 | Cambiar de compás | #376 | 🔀 | El mismo duelo, esperando un momento cada tres golpes. ¿Se queda vendido? ¿Da tiempo a aprovecharlo? |
+| T713 | Un Ko que parte | #376 | 🔀 | Contra Leorio o Biscuit en un duelo: espera a que se cubran y suelta el Ko después del destello. ¿Se ve el destello? |
+| T714 | Entre dos personas | #376 | 🔀 | Con alguien de tu nivel. ¿Gana quien mejor se cubre, o sigue ganando quien suelta antes el Hatsu? |
+| T715 | El Ko cargado | #376 | 🔀 | También entre dos: que te peguen mientras lo llevas. ¿Se ve venir que ahí duele? |
+| T716 | Lo escondido, entre dos | #376 | 🔀 | In contra alguien en Ken, y que el otro use el Gyo a tiempo. ¿Nota la punzada? ¿Se queda abierto quien engañaba? |
+| T717 | Las nueve, en la Tarjeta | #376 | 🔀 | Hazañas. ¿Se entiende qué es usar bien cada una? `/hxh maestria ken 2` para verla a medias |
+| T718 | Su misión | #376 | 🔀 | Pelea un rato y mira las misiones. ¿«Soltura con el aura» te dice algo útil? |
+| T719 | El Coliseo, los primeros veinte | #376 | 🔀 | Del 1 al 20, sin órdenes. ¿Sigue siendo lo que era? Los rivales ya saltan y castigan un fallo |
+| T720 | Del 30 al 199 | #376 | 🔀 | `/hxh coliseo 60` y `/hxh coliseo 150`. ¿Se hacen iguales unos a otros? ¿Se nota cuando empiezan a cubrirse, y a dar el Ko? |
+| T721 | Los pisos de Nen | #376 | 🔀 | `/hxh coliseo 200`, varias veces, hasta ver a los cuatro. **¿Se puede? ¿Cuál es el más difícil?** ¿Se distinguen? |
+| T722 | Un duelo con un instructor | #376 | 🔀 | Con Gon, Kurapika y Biscuit, a tu nivel. ¿Dura lo justo? ¿Se nota que cada uno pelea a su manera? |
+| T723 | Enfadar a un Maestro | #376 | 🔀 | Uvogin o Meruem, a nivel 60. Tiene que costar mucho. **¿Te mata algo que no hayas visto venir?** |
+| T724 | El duelo de Ging | #376 | 🔀 | `/hxh instructor ging`. Ahora pelea en serio. ¿Vale como prueba, o se hace largo? |
+| T725 | Furnadoom, sin mirar nada | #376 | 🔀 | `/hxh caldera vigia` y entra en la fábrica. ¿Se la ve a oscuras? ¿Se entiende que hay que tocarla? |
+| T726 | Su regla | #376 | 🔀 | Pelea con ella. ¿Cuánto tardas en darte cuenta de lo del horno? ¿Se hace largo sin saberlo? ¿Y corto sabiéndolo? |
+| T727 | Perder contra ella | #376 | 🔀 | Déjate tumbar. ¿Vuelve a su sitio y se sienta sin dar un salto? ¿Duele mucho o poco cada golpe? |
+| T728 | Ganarle | #376 | 🔀 | ¿Vale la frase? Sal de la partida y vuelve: ¿sigue ahí, de pie? Háblale otra vez |
+| T729 | Su misión | #376 | 🔀 | Pisa la Caldera apagada y mira las misiones. ¿El botón te lleva al sendero? ¿Se quita al ganarle? |
+| T730 | Esconderse con el Zetsu | #376 | 🔀 | Un enemigo con Nen suelto te persigue: aléjate o ponte detrás de algo y enciéndelo. ¿Te pierde? ¿Es demasiado fácil librarse así de todo? |
+| T731 | Pasar sin que te vean | #376 | 🔀 | En Zetsu desde antes, cruza cerca de uno. ¿Cuatro bloques se notan pocos o muchos? |
+| T732 | Un Guardián por primera vez | #376 | 🔀 | En Pórpora, acércate a uno. ¿Se entiende qué es y para qué sirve ganarle? Mira después su ficha en el Teléfono |
+| T733 | El Gyo con Gon hablando | #376 | 🔀 | En su tutorial, mira a alguien con Gyo mientras habla. El panel pasa a la izquierda de la mira. ¿Se lee? |
+| T734 | La orden de una Calamidad | #376 | 🔀 | Con alguien hablando. ¿Se lee entero «Póntelo antes de que acabe»? |
+| T735 | Tu forma, con un consejo abierto | #376 | 🔀 | `/hxh raza forma` recién hablado con alguien. ¿Se leen las dos cosas? |
+| T736 | El Bestiario en inglés | #376 | 🔀 | Pon el juego en inglés y abre el Teléfono. ¿Queda algo en español? |
+| T737 | La Burbuja, con arqueros | #376 | 🔀 | Que te disparen dentro. ¿Tiembla donde da la flecha? |
+| T738 | El Cañón del núcleo | #376 | 🔀 | Mata a alguien con él. ¿Sigue echando vapor los seis segundos? |
+| T739 | Las tres skins | #376 | 🔀 | Un Matón Callejero, un Delincuente con Nen y un Cazador de Élite, por detrás y de lado. ¿Queda algún trozo sin pintar? |
+| T740 | La jefa de los furtivos | #376 | 🔀 | `/hxh furtivos jefa` y gánale. ¿Se entiende que son el Cártel Ámbar? ¿Cambia el nombre de la misión? ¿Te gusta la frase de la lista de encargos? |
+| T741 | Komonrra y Porporoncho Sharp | #376 | 🔀 | `/hxh instructor komonrra` y `/hxh instructor porporoncho_sharp`. Ahora cada skin va con su nombre: ¿pegan con su casa y con lo que dicen? |
+| T742 | Hilo de vida y Pulso perfecto | #376 | 🔀 | Con Sosta y con Ínfernal, su segunda técnica. ¿Pega que la enseñe cada cual? |
+| T743 | Cazar con un arma de caza | #376 | 🔀 | Una alfa, solo con tu arma de caza, y luego otra con la barra de Hatsus. ¿Sirve el arma sin dejar de lado los Hatsus? |
+| T744 | Golpear rápido, a puño | #376 | 🔀 | Con el linaje Netero o la reliquia de Illumi, pelea a puño. ¿Se nota que recuperas más aura? |
+| T746 | Los ocho con cara nueva | #376 | 🔀 | Con sus huevos, en creativo. ¿Se distinguen de lejos? ¿Se ve a la primera quién es enemigo? |
+| T747 | El carretero y el subastador | #376 | 🔀 | `/hxh capitulo 5` y `/hxh capitulo 8`. ¿Se nota que no son un mercader más? En una casa de subastas que ya hubieras visto, ¿cambia? |
+| T748 | Los de las tramas | #376 | 🔀 | Con la [lámina](blockbench/SKINS.md#el-tercer-lote) delante, ¿le va a cada uno la que le he puesto? ¿Alguno pierde algo que te gustaba? |
+| T749 | Los hermanos Blue | #376 | 🔀 | Su expediente. ¿Parecen hermanos? ¿Se sabe quién es quién en mitad de la pelea? |
+| T750 | La novena ranura | #376 | 🔀 | `/hxh mau` y abre la barra de Nen. Rueda y 9, peleando. ¿Se entiende sola? ¿Echas de menos cambiar de objeto con la rueda? |
+| T751 | El gesto | #376 | 🔀 | Con la barra cerrada, agachado y clic derecho. ¿Sale la de explorar? Con la barra abierta, ¿la elegida? |
+| T752 | La pantalla de tus Maus | #376 | 🔀 | Con alguna que te falte. ¿Se sabe cuál es y de dónde sale? |
+| T753 | Una partida de antes | #376 | 🔀 | Entra en una con Maus de las viejas. ¿Tienes una nueva por cada una? |
+| T754 | La recarga | #376 | 🔀 | 12, 8 y 6 segundos, una para todas. ¿Larga? ¿Lanzas alguna casi siempre y otra nunca? |
+| T755 | Puño certero y Salto sísmico | #376 | 🔀 | `/hxh mau potenciador`. ¿Se nota el puño? ¿El salto corta a quien está cargando? |
+| T756 | Encajar | #376 | 🔀 | Con un segundo y medio, ¿da tiempo a usarla a propósito? |
+| T757 | Gran salto | #376 | 🔀 | Al frente, hacia arriba y desde un precipicio. ¿Llegas adonde miras? |
+| T758 | Tu elemento, los siete | #376 | 🔀 | `/hxh mau fuego`, `agua`, `hielo`, `rayo`, `tierra`, `viento` y `veneno`. ¿Se distinguen? |
+| T759 | Manto y Terreno elemental | #376 | 🔀 | Con dos o tres elementos. ¿Sirven para abrir hueco? |
+| T760 | Paso elemental | #376 | 🔀 | El hielo sobre el agua, el viento desde alto, el veneno por una pared. ¿Alguno se queda corto? |
+| T761 | Rayo y Granada | #376 | 🔀 | `/hxh mau emisor`. ¿El rayo cansa de sostener? ¿La granada cae donde querías? |
+| T762 | Disparo de corte | #376 | 🔀 | A un instructor mientras carga. ¿Se ve que lo has cortado? |
+| T763 | Baliza | #376 | 🔀 | En una cueva. ¿Te fías de ella? ¿Un minuto es poco? |
+| T764 | Pistola y Campana | #376 | 🔀 | `/hxh mau conjurador`. ¿La pistola estorba en la mano? ¿Se entiende que dentro de la campana no le entra nada? |
+| T765 | Cepo y Peldaños | #376 | 🔀 | ¿Aciertas a caer en el escalón, también corriendo? |
+| T766 | Marioneta y Aguja | #376 | 🔀 | `/hxh mau manipulador`. La aguja, con dos enemigos juntos. ¿Ves a quién le da? |
+| T767 | Hilos y Mano larga | #376 | 🔀 | Con un esqueleto. Y cambia un bloque de sitio: ¿se entienden los dos toques? |
+| T768 | Mano ajena y Dominio | #376 | 🔀 | `/hxh mau especialista`. Que te pegue alguien con Nen y lánzala. ¿Sale la suya? |
+| T769 | Ojo suelto y Marca de vuelta | #376 | 🔀 | ¿Marea el ojo? ¿Seis segundos bastan? La marca, a cincuenta bloques y detrás de una pared |
+| T770 | Lo que dicen los cuatro enemigos nuevos | #376 | 🔀 | Pelea con Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto. ¿Dicen su frase una sola vez? ¿Te gustan, o cambias alguna? |
+| T771 | La silla de los Sergon | #376 | 🔀 | Cruza a Yango dos veces, y a Lía en «La fase que quitaron». ¿Se pilla que son familia sin que nadie lo diga? |
+| T772 | Las Maus al renacer | #376 | 🔀 | Consigue una de la Mesa y renace. ¿Siguen todas, con la elegida y la del gesto? |
+| T780 | Alguien errante, sin leer nada | #376 | 🔀 | `/hxh suceso wanderer`, con nivel 40 o más y sin haber leído cómo se le gana. ¿Se nota que pelea la espada y no la persona? ¿Lo descubres solo? |
+| T781 | La misma, sabiéndolo | #376 | 🔀 | Otra vez: sepárate, deja que se lance y pégale mientras está clavada. ¿Se nota que cuesta mucho menos? ¿Da tiempo a apartarse y a llegar? |
+| T782 | La espada te elige | #376 | 🔀 | Al ganar, mira la mochila. ¿Da gusto ganársela? ¿Te quedan claras las dos cosas: que muerde y que no se puede dejar tirada? |
+| T783 | En grupo | #376 | 🔀 | Con alguien más. Le toca a uno solo. ¿Os parece justo que sea a quien da el último golpe? |
+| T784 | Perderla | #376 | 🔀 | Pon `wanderer_lost_days` a 0 en la configuración, guarda la tuya en un cofre y gana otra. La de antes, al cogerla, tiene que quedarse en una espada corriente. ¿Son muchos o pocos diez días? |
+| T785 | Lo que dice | #376 | 🔀 | Habla con esa persona al acabar |
+| T786 | Quién pregunta por Kurapika | #376 | 🔀 | `/hxh instructor kurapika`. ¿Se intuye qué compran antes de que él lo diga? |
+| T787 | La silla | #376 | 🔀 | `/summon myhunterxh:despierta_contigo`, y que encienda su Nen. La otra mitad la dice Sergon con la tercera cara del Mar Colgante. ¿Las juntas tú solo? |
+| T788 | Ya no van iguales | #376 | 🔀 | `/hxh trama 2 nombre`, `/hxh trama 4 nombre` y la pista de un expediente. ¿Queda alguien repetido al lado de otro? |
+| T789 | En un campamento | #376 | 🔀 | `/hxh escuadron compania`. ¿Se sabe a la primera quién es de la mafia, aunque lleven caras distintas? |
 | T745 | Nombre e icono de Nen Reborn | #374 | 🔀 | Abrir Mods y comprobar el icono NR. Revisar la configuración, los controles y las dos pestañas del creativo en español e inglés. |
-| T790 | Un vampiro y su deuda | #NUEVO | 🔀 | Hiere a un enemigo, aléjate y agáchate. ¿El hilo te lleva? ¿Molesta tenerlo cada vez que te agachas? |
-| T791 | Que se esconda | #NUEVO | 🔀 | Con alguien en Zetsu o invisible, detrás de una pared. ¿Se ve la gota? ¿Es demasiado fácil encontrarlo? |
-| T792 | Deuda entre personas | #NUEVO | 🔀 | Dos jugadores, uno vampiro. ¿Al otro se le avisa? ¿Es justo que le sepan el sitio un día? Id después en grupo: se tiene que acabar |
-| T793 | Cinco deudas a la vez | #NUEVO | 🔀 | Hiere a seis. ¿Se entiende el carnet? ¿Hay demasiados hilos? |
-| T794 | Andar sobre el agua | #NUEVO | 🔀 | Con la gente del agua, un río, un lago y el mar. ¿Se anda como en tierra, sin tirones? ¿Se nota raro al salir nadando? |
-| T795 | Hundirse | #NUEVO | 🔀 | Agáchate encima del agua y vuelve a subir saltando. ¿Sale a la primera? |
-| T796 | Caer al agua | #NUEVO | 🔀 | Tírate de una torre. No tiene que doler |
-| T797 | Marcar dos charcos | #NUEVO | 🔀 | Sigue solo lo que dice la misión. ¿Se entiende? ¿Te ha salido alguna vez la Mau cuando querías marcar? |
-| T798 | De charco en charco | #NUEVO | 🔀 | Viaja varias veces. ¿Un segundo agachado es poco o mucho? ¿Y 20 de espera y el 10 % del aura? |
-| T799 | Escapar por un charco | #NUEVO | 🔀 | En mitad de una pelea. ¿Un golpe lo corta siempre? ¿Es demasiado bueno para huir? |
-| T800 | El interruptor de los charcos | #NUEVO | 🔀 | Apágalo en el carnet. ¿El clic vuelve a ser solo de la Mau? |
-| T801 | Las cuatro lunas | #NUEVO | 🔀 | `/hxh raza ventaja` varias veces con un hombre lobo. ¿Notas cada una? ¿Cuál no sirve para nada? |
-| T802 | Luna de aguante | #NUEVO | 🔀 | Pelea con luna llena. ¿Compensa no poder usar el Zetsu ni el In? |
-| T803 | Luna de olfato y de sigilo | #NUEVO | 🔀 | Caza con la media luna y pasa cerca de alguien con la nueva. ¿Cambia cómo juegas ese día? |
-| T804 | Comer para no arder | #NUEVO | 🔀 | Con un caníbal, `/hxh raza ventaja` te da un trozo de cada cosa. Come el de piglin zombificado y métete en lava. ¿Se entiende qué da cada trozo antes de comerlo? |
-| T805 | Comer lo que toca | #NUEVO | 🔀 | Araña para trepar, ahogado para bucear, creeper contra explosiones. ¿Duran lo justo? ¿Da rabia que solo quepa una? |
-| T806 | Los atributos en la Tarjeta | #NUEVO | 🔀 | Con cada raza, la pestaña Atributos. ¿Se entienden las flechas? ¿Se nota jugando la diferencia de diez puntos? |
-| T807 | El creador de personaje | #NUEVO | 🔀 | Las seis razas en el paso Raza. ¿Cabe todo? ¿Se entiende en qué es mejor y peor cada una? |
-| T808 | Su misión | #NUEVO | 🔀 | Con una raza recién elegida, al acabar las primeras misiones. ¿Te dice lo que hay que hacer? ¿Se quita al conocerla entera? |
-| T809 | Cambiar de raza | #NUEVO | 🔀 | `/hxh raza <otra>` con deudas, charcos o algo prestado. No tiene que quedar nada |
+| T790 | Un vampiro y su deuda | #376 | 🔀 | Hiere a un enemigo, aléjate y agáchate. ¿El hilo te lleva? ¿Molesta tenerlo cada vez que te agachas? |
+| T791 | Que se esconda | #376 | 🔀 | Con alguien en Zetsu o invisible, detrás de una pared. ¿Se ve la gota? ¿Es demasiado fácil encontrarlo? |
+| T792 | Deuda entre personas | #376 | 🔀 | Dos jugadores, uno vampiro. ¿Al otro se le avisa? ¿Es justo que le sepan el sitio un día? Id después en grupo: se tiene que acabar |
+| T793 | Cinco deudas a la vez | #376 | 🔀 | Hiere a seis. ¿Se entiende el carnet? ¿Hay demasiados hilos? |
+| T794 | Andar sobre el agua | #376 | 🔀 | Con la gente del agua, un río, un lago y el mar. ¿Se anda como en tierra, sin tirones? ¿Se nota raro al salir nadando? |
+| T795 | Hundirse | #376 | 🔀 | Agáchate encima del agua y vuelve a subir saltando. ¿Sale a la primera? |
+| T796 | Caer al agua | #376 | 🔀 | Tírate de una torre. No tiene que doler |
+| T797 | Marcar dos charcos | #376 | 🔀 | Sigue solo lo que dice la misión. ¿Se entiende? ¿Te ha salido alguna vez la Mau cuando querías marcar? |
+| T798 | De charco en charco | #376 | 🔀 | Viaja varias veces. ¿Un segundo agachado es poco o mucho? ¿Y 20 de espera y el 10 % del aura? |
+| T799 | Escapar por un charco | #376 | 🔀 | En mitad de una pelea. ¿Un golpe lo corta siempre? ¿Es demasiado bueno para huir? |
+| T800 | El interruptor de los charcos | #376 | 🔀 | Apágalo en el carnet. ¿El clic vuelve a ser solo de la Mau? |
+| T801 | Las cuatro lunas | #376 | 🔀 | `/hxh raza ventaja` varias veces con un hombre lobo. ¿Notas cada una? ¿Cuál no sirve para nada? |
+| T802 | Luna de aguante | #376 | 🔀 | Pelea con luna llena. ¿Compensa no poder usar el Zetsu ni el In? |
+| T803 | Luna de olfato y de sigilo | #376 | 🔀 | Caza con la media luna y pasa cerca de alguien con la nueva. ¿Cambia cómo juegas ese día? |
+| T804 | Comer para no arder | #376 | 🔀 | Con un caníbal, `/hxh raza ventaja` te da un trozo de cada cosa. Come el de piglin zombificado y métete en lava. ¿Se entiende qué da cada trozo antes de comerlo? |
+| T805 | Comer lo que toca | #376 | 🔀 | Araña para trepar, ahogado para bucear, creeper contra explosiones. ¿Duran lo justo? ¿Da rabia que solo quepa una? |
+| T806 | Los atributos en la Tarjeta | #376 | 🔀 | Con cada raza, la pestaña Atributos. ¿Se entienden las flechas? ¿Se nota jugando la diferencia de diez puntos? |
+| T807 | El creador de personaje | #376 | 🔀 | Las seis razas en el paso Raza. ¿Cabe todo? ¿Se entiende en qué es mejor y peor cada una? |
+| T808 | Su misión | #376 | 🔀 | Con una raza recién elegida, al acabar las primeras misiones. ¿Te dice lo que hay que hacer? ¿Se quita al conocerla entera? |
+| T809 | Cambiar de raza | #376 | 🔀 | `/hxh raza <otra>` con deudas, charcos o algo prestado. No tiene que quedar nada |
 
 ---
 
 ## Diario
 
-### 2027-01-02 — Las dudas, contestadas (#NUEVO)
+### 2027-01-02 — Las dudas, contestadas (#376)
 
 - **El autor contesta todo lo que quedaba abierto:** [qué dijo de cada cosa](DECISIONES.md#cerradas-hace-poco). No queda ninguna pregunta que frene el trabajo.
 - **Hecho:** las Maus se quedan al renacer · Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto dicen su frase, una vez a cada cual · Yango tiene una segunda, y Lía Sergon, una tercera: las tres van de la misma silla · «Mercadera Temática» · la rama de Kurapika se llama «Kurta», y la de Biscuit, «Krueger» · la [licencia](../LICENSE), en español y en inglés.
@@ -1490,7 +1490,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Decidido por mí, 🟨:** las seis frases, y que la de cada enemigo salga al empezar a pelear, a menos de dieciséis bloques y viéndote.
 - **Para la próxima:** un enemigo que diga algo la primera vez es una línea en `foe/Words` y su texto.
 
-### 2027-01-02 — La ventaja de cada raza (#NUEVO)
+### 2027-01-02 — La ventaja de cada raza (#376)
 
 - **Hecho:** el punto 8 del [bloque grande](DISENO-BLOQUE-GRANDE.md#8--las-otras-cinco-razas). Cuatro ventajas nuevas y los atributos de las cinco razas. [Cómo han quedado](DISENO-RAZAS.md#la-ventaja-de-cada-raza).
 - **Los autómatas, con tu respuesta a la AU1:** nueve Hatsus, la 9 para el noveno y la Mau con el gesto. Quién lleva cuántos lo dice solo `hatsu/Loadout.slots`. [Cómo ha quedado](DISENO-RAZAS.md#nueve-hatsus).
@@ -1501,7 +1501,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **La primera vez en la CI (#376):** compila, y las líneas `RAZA` del agua y de los autómatas están [medidas](../BALANCE.md), §52. Fallaron tres pruebas, y las tres medían mal. En la de la luna y la de las carnes, uno llevaba ya la armadura que da el Nen y el otro no. En la del agua, la sala tenía techo y se quedaba de pie en él. En el juego no ha cambiado nada.
 - **Falta:** que esas tres pasen, mirar las fotos ([cuáles](CAPTURAS-PENDIENTES.md#la-ventaja-de-cada-raza)), y jugarlo (T681 y T790 a T809).
 
-### 2027-01-02 — Las Maus, en el código (#NUEVO)
+### 2027-01-02 — Las Maus, en el código (#376)
 
 - **Hecho:** las veinticuatro, la novena ranura, una recarga para todas, la pantalla con las cuatro de tu tipo, sus iconos y de dónde sale cada una. [Cómo han quedado](DISENO-MAU.md#cómo-han-quedado).
 - **Arreglado de paso:** pegaban a la gente de los pueblos y a los tuyos, levantaban a un jefe como a cualquiera y dejaban bloques para siempre.
@@ -1510,7 +1510,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Para la próxima:** `/hxh mau [tipo o elemento]` da las cuatro sin recarga, `que-falta.py mau <id>` dice qué le falta a una, y `art_templates/maus/iconos.py` hace sus iconos.
 - **Nada de esto ha pasado por la CI,** ni se ha compilado con Minecraft. **Falta:** mirar las líneas `MAU` y las fotos `mau-*` ([cuáles](CAPTURAS-PENDIENTES.md#las-maus)), y jugarlas (T750 a T769). Su dibujo, MA-5, sigue esperando a Blockbench.
 
-### 2027-01-02 — Alguien errante, y tres cosas pequeñas (#NUEVO)
+### 2027-01-02 — Alguien errante, y tres cosas pequeñas (#376)
 
 - **Hecho:** las cuatro respuestas del autor de ese día. El Arma con voluntad ya sale: [quién la lleva y cómo se le gana](HATSUS-NUEVOS.md#quién-la-lleva). Quienes preguntan por Kurapika [compran ojos](GUION-INSTRUCTORES.md#quién-pregunta-por-kurapika). Yango y Sergon hablan de [la misma silla](GUION-HISTORIA.md#arco-10--las-caras-mar-colgante). Y las 35 skins que sobraban [dan variedad](blockbench/SKINS.md#más-caras-para-quien-sale-varias-veces).
 - **Decidido por mí, 🟨:** que sea un suceso, y no un expediente ni un cartel; la regla de la pelea y sus números; que la espada sea una por persona y se pueda volver a ganar si se pierde; y el reparto de las caras.
@@ -1518,18 +1518,18 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Para la próxima:** de quién es cada espada lo dice solo `happening/Blades`. Un objeto que tenga que ser uno por persona puede hacerse igual.
 - **Nada de esto ha pasado por la CI,** ni se ha compilado con Minecraft. **Falta:** mirar las líneas `SUCESO wanderer`, las fotos `suceso-wanderer*` y `gente-variedad-*` ([cuáles](CAPTURAS-PENDIENTES.md)), y jugarlo (T780 a T789).
 
-### 2027-01-02 — Las nueve familias, en marcha (#NUEVO)
+### 2027-01-02 — Las nueve familias, en marcha (#376)
 
 - **El autor se fía:** las otras ocho tramas de linaje se escriben y se construyen sin esperar un visto bueno de cada una. Con las reglas de siempre: textos para quien viene de fuera y más difíciles.
 - **Escrito:** [la idea de cada una](DISENO-LINAJES.md), lo que vale para todas y «la noche de la sopa», que las ata sin que ninguna lo cuente entero. Solo documentos.
 - **Decidido por mí, 🟨:** la tuya empieza sola con ★2 y las demás se escogen desde ★3, de una en una; tres escalones de dificultad; y una sola herencia despierta a la vez.
 
-### 2027-01-02 — El guion de los Kurta (#NUEVO)
+### 2027-01-02 — El guion de los Kurta (#376)
 
 - **Escrito y con el argumento decidido:** [«Un queso en la puerta»](GUION-LOS-KURTA.md), la primera trama de un linaje (BG5). Solo documentos: antes hace falta Emperor Time, y que una trama pueda ser de un linaje.
 - **Regla del autor para las nueve:** quien no sea de esa rama la juega con sus textos y más difícil. [Cómo](DISENO-BLOQUE-GRANDE.md#si-la-trama-no-es-de-tu-linaje).
 
-### 2027-01-02 — Abrir y parar guardias, los instructores y el Coliseo (#NUEVO)
+### 2027-01-02 — Abrir y parar guardias, los instructores y el Coliseo (#376)
 
 - **Hecho:** parar cambiando de postura a tiempo, abrir la guardia, el Ko que parte un Ken, las dos reglas entre personas, la maestría de las nueve técnicas de aura, cómo pelea cada instructor y lo que sabe cada rival del Coliseo. [Todo, en su documento](DISENO-MAESTRIA.md), que era una propuesta.
 - **Las cuentas, rehechas** después de la escala (§46), con [`maestria.py`](../art_templates/balance/maestria.py). La idea se sostiene entre iguales y con unos quince niveles de diferencia. De 30 contra 100, no: la propuesta prometía más (ME11).
@@ -1539,7 +1539,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Para la próxima:** `gametest/Eyes` es alguien que mira y reacciona como una persona. Sirve para cualquier pelea que haya que ganar leyendo al otro.
 - **Nada de esto ha pasado por la CI,** ni se ha compilado con Minecraft. **Falta:** mirar las líneas `MAESTRIA`, `COLISEO` y `LECCION`, que `JEFE`, `EXAMEN`, `CHOQUE`, `ALIENTO`, `MURALLA`, `TRAMA` y `HATSU` no se hayan movido, y las fotos ([cuáles](CAPTURAS-PENDIENTES.md#la-guardia-y-la-maestría)). Después, jugarlo (T709 a T724).
 
-### 2027-01-02 — El tercer lote de skins (#NUEVO)
+### 2027-01-02 — El tercer lote de skins (#376)
 
 - **Qué:** 67 skins del autor. Ocho para quienes compartían cara y 59 para las caras que hacía un programa.
 - **Hecho:** las ocho, cada una en su sitio. De las 59, 24 repartidas por lo que cuenta de cada cual su guion. Ningún nombre ni ninguna frase ha cambiado.
@@ -1548,7 +1548,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Herramientas:** `art_templates/personajes/eco.py` rehace el eco de quien cambia de skin, `lamina.py` enseña el antes, y los generadores ya no pisan una skin del autor que tenga otro nombre de archivo.
 - **Falta:** pasar la CI, mirar las fotos `gente-con-la-suya-*` y `gente-secundarios-*`, y las pruebas T746 a T749.
 
-### 2027-01-01 — Los flecos (#NUEVO)
+### 2027-01-01 — Los flecos (#376)
 
 - **Hecho:** el Zetsu esconde también de los enemigos del mod que andan sueltos (`nen/technique/Hiding`), el juego cuenta quiénes son los seis Guardianes, el Bestiario está en los dos idiomas, y quien habla ya no tapa el panel del Gyo, los carteles ni la ayuda de la forma.
 - **Los avisos que les faltaban a dos Hatsus de nacimiento:** dónde le da cada flecha a la Burbuja y cuánto dura el vapor del Cañón. El dibujo ya sabía hacerlo.
@@ -1559,7 +1559,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Ya no era verdad:** el orden de los Hatsus de Illumi. `ModEntities` no guarda ninguno desde que hay una sola ficha; lo dice solo `HatsuSheets`.
 - **Falta:** pasar la CI, mirar las líneas `ZETSU`, `ENEMIGO` y `HATSU` y las fotos nuevas ([cuáles](CAPTURAS-PENDIENTES.md#quien-habla-sin-tapar-nada)), y jugarlo (T730 a T739). Lo que se pide a los Guardianes en la prueba es ancho a propósito: se ajusta con la primera medida.
 
-### 2027-01-01 — Furnadoom, en el juego (#NUEVO)
+### 2027-01-01 — Furnadoom, en el juego (#376)
 
 - **Hecho:** duerme en la nave de la Caldera apagada, se levanta al tocarla, pelea y, vencida, se queda de aliada, guardada con el mundo (`Fates`). Es la misma criatura de principio a fin: no se cambia por otra al despertar ni al caer.
 - **Su única regla es el horno.** Cada golpe sale de un gesto que su modelo ya tenía, y cae cuando él lo da.
@@ -1568,14 +1568,14 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Fuera de sitio, y se queda así:** la nave está a oscuras y, de noche, pueden salir monstruos mientras peleas, como en cualquier sitio vacío.
 - **Falta:** pasar la CI, mirar las líneas `FURNADOOM` y las fotos `furnadoom-*` ([cuáles](CAPTURAS-PENDIENTES.md#furnadoom)) y jugarla (T725 a T729). Lo que dura es una cuenta hasta que se mida ([`BALANCE.md`](../BALANCE.md), §49).
 
-### 2027-01-01 — Las Maus, decididas (#NUEVO)
+### 2027-01-01 — Las Maus, decididas (#376)
 
 - **Qué:** el autor ha visto las 26 una por una. Quedan 24, cuatro por tipo: una ofensiva, las de abrir hueco y una de explorar. Trece son nuevas.
 - **Cómo se llevan:** todas a la vez, en una novena ranura de la barra de Nen. La rueda del ratón elige y la 9 lanza. Con la barra cerrada, el gesto saca la de explorar.
 - **Se quitan** Paso de Vacío y Nova, que podía llevar cualquiera.
 - **Código:** ninguno todavía. Están el documento, un boceto de la barra (`art_templates/maus/boceto_barra.py`), `art_templates/hatsus/maus.json` y el encargo para Blockbench.
 
-### 2027-01-01 — Los carteles de «Se busca», con cara (#NUEVO)
+### 2027-01-01 — Los carteles de «Se busca», con cara (#376)
 
 - **Pedido por el autor,** que ha hecho los quince carteles con nuestras caras: que se usen donde tocaba.
 - **Hecho:** la pantalla con los carteles en grande, quince caras para la gente que se busca, el cartel en blanco con el mismo papel, y los quince colgados entre el Puesto de Cazadores y la Sede. [Cómo se ven](archivados/DISENO-PROFESIONES.md#1-el-cartel).
@@ -1585,7 +1585,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Para la próxima:** `art_templates/bounty/` tiene todo: `carteles.py` prepara el papel, los retratos y los cuadros desde las imágenes del autor; `generar.py`, las skins; `lamina.py`, las dos láminas. Y un plano puede llevar cuadros, con `painting(…)`: `SiteTests` mira que tengan pared.
 - **Falta:** mirar las líneas `BUSCADO` y las fotos `cartel*`, `gui-cartel*` y `gui-carteles*` de la CI, y jugarlo (T705 a T708).
 
-### 2027-01-01 — Los doce instructores, los mensajes y los ocho asuntos (#NUEVO)
+### 2027-01-01 — Los doce instructores, los mensajes y los ocho asuntos (#376)
 
 - **Los doce del [guion](GUION-INSTRUCTORES.md#cómo-han-quedado-los-doce):** siete con casa nueva, cuatro en las Calderas y Quilate, de pueblo en pueblo. Con ellos se aprenden dieciocho de los veintiséis Hatsus nuevos.
 - **Te escriben,** y cuando se fían te piden un recado para otra persona. Son [ocho asuntos](GUION-INSTRUCTORES.md#cómo-han-quedado-los-mensajes-y-los-asuntos), cada uno con su misión, su escena y su pegatina.
@@ -1595,7 +1595,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Para el autor:** quién enseña tres Hatsus (IN9) y las frases de relleno (IN8).
 - **Falta:** mirar esas líneas y las fotos `encargo-*`, `asunto-*`, `agenda-*`, `gente-instructores-*` y las de las siete casas, `edificio-*`. Después, probarlos (T690 a T704).
 
-### 2027-01-01 — Cada uno con su cara (#371)
+### 2027-01-01 — Cada uno con su cara (#376)
 
 - **Pedido por el autor:** repartir las setenta skins nuevas y las quince de La Caldera, y decirle cuáles faltan todavía.
 - **En el juego, 76 de las 85.** Los seis que compartían cara, los quince del Coliseo, los vecinos, la guardia, la mala vida, La Caldera y quien llama del Cartel Yevia. [Quién es cada cual](blockbench/SKINS.md#el-segundo-lote).
@@ -1607,7 +1607,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Para la próxima:** `poner.py` guarda un lote y lo lleva al juego. [Cómo](blockbench/SKINS.md#cómo-se-ponen).
 - **Falta:** [lo que aún no tiene su skin](blockbench/SKINS.md#qué-falta), las fotos `gente-ciudadanos-*`, `gente-coliseo-*` y `caldera-gente` de la CI, y verlo jugando (T676).
 
-### 2027-01-01 — Lo que ha decidido el autor (#371)
+### 2027-01-01 — Lo que ha decidido el autor (#376)
 
 - **Contestadas quince preguntas** de [`DECISIONES.md`](DECISIONES.md#cerradas-hace-poco): SP1 a SP4, V1, GL1, LE1 a LE3, la campana, las Calamidades dormidas, el brillo de los objetos, las frases de los caníbales, Porporoncho y Komonrra, y las otras caras de las tramas.
 - **Hecho lo que pedía código:** las Calamidades [duermen en su guarida](blockbench/CALAMIDADES.md#cómo-están-en-el-juego-) y despiertan donde estaban; la Tarjeta y el Gyo dicen lo que sabe de pelear cada enemigo; La Vena se para; y los objetos brillan lo que dice `objetos.py`, con `hacer.py brillo`.
@@ -1617,7 +1617,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Preguntas nuevas:** si Komonrra va de rosa, quién es `yevia_libro` y la pista de Luna Fall. Están en [`DECISIONES.md`](DECISIONES.md#5-sueltas).
 - **Falta:** repetir las líneas `TACTICA`, mirar las fotos `calamidad-*`, `objetos-*` y `gui-comparar*` de la CI, y jugarlo (T613, T675, T677 y T678).
 
-### 2027-01-01 — La misma persona, de joven y ahora (#371)
+### 2027-01-01 — La misma persona, de joven y ahora (#376)
 
 - **Lo confirma el autor:** las caras de Vispen, Mateo, Estrada, Luna Fall y Lance que mandó son las definitivas. Así que las otras seis, que seguían con la skin de antes, salen de ellas.
 - **Hecho:** tres de jóvenes, Luna Fall con la cara al aire y Lance de ahora, sin gafas y con ellas. Cada una es el cuerpo del autor con lo que cambia en esa versión, y las cinco suyas no se han tocado: vuelven a salir con los mismos píxeles. [La lámina](blockbench/GENTE.md#la-misma-persona-en-otra-versión), que es dibujo de Blockbench.
@@ -1626,7 +1626,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Las frases que describían la ropa de antes,** catorce, dicen ya lo que se ve, aquí y en los guiones. Importa en las fichas de la foto del Examen: la de Lance, «lleva bufanda», señalaba a Estrada. Solo cambia la ropa. 🟨 Una espera al autor: [`DECISIONES.md`](DECISIONES.md#5-sueltas), «Nadie le vio la cara».
 - **Falta:** las fotos `gente-trama-versiones-*`, `trama-*` y `gui-tumba*` de la CI, y verlos jugando (T655).
 
-### 2027-01-01 — Los cazadores furtivos (#371)
+### 2027-01-01 — Los cazadores furtivos (#376)
 
 - **Pedido por el autor:** otra facción enemiga para subir la dificultad, con las veinte skins del Cártel Ámbar que ya había mandado.
 - **Siete papeles, no veinte enemigos:** la cara va por rango y el papel dice cómo pelea. Cada uno hace una sola cosa, avisa antes y tiene su manera de ganarle. Ninguno pega más que el de siempre de su nivel. [Quién es quién](DISENO-FURTIVOS.md#quién-es-quién).
@@ -1658,7 +1658,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Además,** las guaridas y los gigantes quitan un tercio más, y Razor ataca más a menudo.
 - **Falta:** que lo compile y lo juegue la CI, las fotos, volver a medir las tablas de las guaridas y de los gigantes, y un gesto propio para cada Calamidad en Blockbench. Sin probar en juego: T658 a T660.
 
-### 2027-01-01 — Hatsus, puños y armas, por ese orden (#371)
+### 2027-01-01 — Hatsus, puños y armas, por ese orden (#376)
 
 - **Pedido por el autor:** que las espadas hagan mucho menos y que los Hatsus sean la parte principal. La escala es suya: Hatsus, posturas a puño y armas.
 - **Cómo queda, en cuentas:** a nivel 40, en un minuto y contra quien domina el Nen, los Hatsus hacen dos tercios del daño. Solo a puño se hace un 67 % más que solo con la espada, y la espada hace el 28 % de lo que hacía.
@@ -1753,7 +1753,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Hecho:** los seis Guardianes, los dos rasos y los cinco con nombre llevan su cuerpo en todos los sitios donde salen. Los cinco hacen en su capítulo los gestos que pedía [su documento](blockbench/CARMESI.md#cómo-están-enganchados), y vencidos se arrodillan mientras dicen su última frase. La raíz de Kolumflower sale del suelo con cada golpe suyo.
 - **No cambia ningún número ni ninguna frase.** El capítulo se gana en el mismo tic que antes.
 - **Para reutilizar:** un gesto que solo sabe un cuerpo es una línea en `entity/NpcFeat`. `BodyTests` mide ahora también el paso de quien tiene rodillas.
-- **Sin enganchar todavía:** Furnadoom. Lo está desde #NUEVO.
+- **Sin enganchar todavía:** Furnadoom. Lo está desde #376.
 - **Contestado el 2027-01-01:** La Vena se para mientras avisa (V1).
 - **Sin probar en juego:** T611 a T617.
 
@@ -1763,7 +1763,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Los seis, aprobados por el autor y enganchados.** Probados fuera del juego también sin nadie delante.
 - **Cómo se sigue** (autor): cada lote entero del tirón, y parar al acabarlo para enseñar el vídeo.
 - **Para reutilizar:** agua y chorros que se repiten, esconder a quien lanza, golpes que se quedan donde salieron, y `dibujar.py varias`, que enseña varios a la vez. Los cinco fallos nuevos, en la receta.
-- **Falta un aviso del servidor para dos:** en la Burbuja, dónde le da cada golpe; y en el Cañón, cuánto dura el vapor. Mientras, el golpe se ve donde está quien pega, y el vapor dura seis segundos. *(Ya están los dos: [los flecos](#2027-01-01--los-flecos-nuevo).)*
+- **Falta un aviso del servidor para dos:** en la Burbuja, dónde le da cada golpe; y en el Cañón, cuánto dura el vapor. Mientras, el golpe se ve donde está quien pega, y el vapor dura seis segundos. *(Ya están los dos: [los flecos](#2027-01-01--los-flecos-376).)*
 - **En `main`:** la gente del mundo con su cuerpo (#368), con la prueba completa en verde.
 - **Arreglado de paso:** el taller de Blockbench no cargaba. Al juntar ramas en la #368 se quedaron dentro las marcas de un conflicto, y así entró en `main`. Las dos partes valían y se han quedado las dos.
 - **Sin probar en juego** 🔀: las fotos de los seis, en [lo pendiente de ver](CAPTURAS-PENDIENTES.md#los-del-lote-7).
