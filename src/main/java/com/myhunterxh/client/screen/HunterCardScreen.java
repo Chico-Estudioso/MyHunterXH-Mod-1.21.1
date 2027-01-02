@@ -631,7 +631,7 @@ public class HunterCardScreen extends NenScreen {
             if (hover) g.fill(cx - 2, cy - 2, cx + 52, cy + 10, CELL_SEL);
             s(g, m.title().getString(), cx, cy, known ? TEXT : 0xFF62626E);
             for (int i = 0; i < Mastery.DOMINADA; i++) NenUI.disc(g, cx + 35 + i * 6, cy + 4, 2, i < grade ? 0xFFFFD65A : 0xFF3C384A);
-            if (hover) told = about(cap, m, grade, known);
+            if (hover || reads && m == Mastery.KEN) told = about(cap, m, grade, known);
         }
     }
 
