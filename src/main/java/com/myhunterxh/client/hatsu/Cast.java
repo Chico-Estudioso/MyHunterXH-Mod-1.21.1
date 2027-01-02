@@ -70,6 +70,8 @@ public final class Cast implements Cloneable {
 
     /** Por dónde ha pisado desde que lo soltó, de ahora hacia atrás: x, y, z y cuántos segundos hace. Vacío si no lo pide ({@link HatsuFx#treads}). */
     public double[][] trod = {};
+    /** Por dónde han pasado las criaturas que ha sacado: x, y, z de sus pies, cuántos segundos hace y cuál es, por el orden en que salieron. De ahora hacia atrás, un punto por tic. Vacío si no se pide ({@link HatsuFx#tracks}). */
+    public double[][] tracks = {};
     /** Lo que corre quien lo lanza, en bloques por segundo: lo que lleva suelto se le queda atrás. */
     public double[] run = {0, 0, 0};
     /** De los que dan varios golpes, desde dónde ha salido cada uno y hacia dónde: x, y, z, giro e inclinación. El que aún no ha salido va con quien lo lanza. */

@@ -531,6 +531,13 @@ public final class Pieces {
         }
     }
 
+    /** Dónde estaba hace un rato una de las criaturas que ha sacado: {@code when}, en segundos desde que se suelta. El sitio más cercano que se recuerde, o null. */
+    public static double[] was(Cast c, int which, double when) {
+        double[] best = null;
+        for (double[] p : c.tracks) if ((int) p[4] == which && (best == null || Math.abs(c.t - p[3] - when) < Math.abs(c.t - best[3] - when))) best = p;
+        return best;
+    }
+
     /** El principio de un camino, hasta {@code go} de 0 a 1. */
     public static double[][] upto(double[][] path, double go) {
         double far = clamp(go) * (path.length - 1);

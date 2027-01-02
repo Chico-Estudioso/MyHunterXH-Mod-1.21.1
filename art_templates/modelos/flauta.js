@@ -97,4 +97,4 @@ const moves = m => {
     return { R, sample, ease, out, since, shake, fling, clean };
 };
 
-module.exports = { paint, hole, tune, rest, kit, beam, moves, DIM };
+module.exports = { r3, paint, hole, tune, rest, kit, beam, moves, DIM };

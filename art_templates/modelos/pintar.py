@@ -15,6 +15,7 @@ import numpy as np
 from PIL import Image
 
 import mariposa
+import pincel
 
 SCALE = 2  # píxeles por unidad: 32 por bloque
 RAMP = [46, 62, 80, 98, 116, 132, 147, 161, 174, 186, 197, 207, 217, 226, 234, 241, 247, 252, 255]
@@ -742,6 +743,15 @@ def main():
                         owner[y, x] = zigzag(cube, face, p)
                     if cube["opt"].get("zones"):
                         owner[y, x] = zone(cube, face, p) or owner[y, x]
+                    if cube["mat"] in ("ink", "paper"):  # un brochazo que se seca, o papel recortado y escrito
+                        v, gone, *written = getattr(pincel, cube["mat"])(cube, face, p, LIGHT[face], noise)
+                        k = quantize(v)
+                        art[y, x] = 0 if gone else (k, k, k, 255)
+                        if written and written[0] and not gone:
+                            owner[y, x] = cube["opt"].get("writing", "writing")
+                        if cube["opt"].get("glow") and not gone and (written and written[0] or not cube["opt"].get("text")):  # lo escrito o, si no lleva letra, todo
+                            glow[y, x] = (k, k, k, 255)
+                        continue
                     split = torn_flesh(cube, face, p)[3] if cube["mat"] == "gash" else 0
                     if split:
                         owner[y, x] = cube["opt"]["seam"]

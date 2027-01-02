@@ -62,6 +62,9 @@ public abstract class HatsuFx {
     /** Cuántos segundos se recuerda por dónde ha pisado quien lo lanza. Llega en {@link Cast#trod}. */
     public double treads() { return 0; }
 
+    /** Cuántos segundos se recuerda por dónde han pasado las criaturas que saca. Llega en {@link Cast#tracks}. */
+    public double tracks() { return 0; }
+
     /** De los que lanzan varios que cuentan como un solo golpe: a cuántos bloques del primero puede dar el segundo sin que se dibuje otra vez. */
     public double merges() { return 0; }
 

@@ -1,0 +1,21 @@
+// El avión de Papel doblado: un dardo. Va recto y de punta; lo único que se mueve es lo que se mueve en uno de verdad, el borde de atrás de las alas.
+'use strict';
+const { Model } = require('./taller'), { wave } = require('./taller'), { keys, both } = require('./gestos'), P = require('./papel');
+const m = new Model('paper_plane', [128, 64]);
+m.detail = 1; m.paint = P.PAINT;
+const { fold } = P.of(m);
+m.bone('root', null, [0, 0, 0]); m.bone('body', 'root', [0, 6, 2]);
+fold('body', 'right_keel', [0, 1, -11], [1, 6, 23], { r: [0, 0, -7], o: [0, 1, 0], cut: [[1, 0], [0, 0.34], [0, 1], [1, 1]], creases: [[0, 0.34, 1, 0.1], [0.5, 0.3, 0.5, 1]] });
+fold('body', 'nose', [-1, 6.2, -12], [2, 1, 9], { cut: [[0.5, 0], [1, 1], [0, 1]], i: 0.1, paint: 'back' });
+m.bone('right_wing', 'body', [0.6, 6.6, 0], [0, 0, 9]);
+fold('right_wing', 'right_wing', [0.5, 6.2, -11], [12, 1, 23], { cut: [[0, 0], [0.04, 0], [1, 0.84], [1, 1], [0, 1]], creases: [[0.02, 0.05, 0.5, 1], [0, 0.6, 0.7, 0.62]], text: [0.1, 0.66, 0.44, 0.94] });
+fold('right_wing', 'right_wing_fold', [0.5, 6.7, -10.4], [6, 1, 17], { cut: [[0, 0], [1, 0.9], [0.9, 1], [0, 1]], paint: 'back', i: -0.2 });
+m.bone('right_flap', 'right_wing', [11.6, 6.7, 6]);
+fold('right_flap', 'right_flap', [11, 6.4, 1.6], [1, 4, 11], { r: [0, 0, -14], o: [11.6, 6.6, 6], cut: [[0, 0.1], [1, 0.62], [1, 1], [0, 1]] });
+m.mirror(); m.pack([/./]);
+const add = (name, length, loop, bones) => { m.animations[name] = { length, loop, bones }; };
+add('go', 0.6, true, { body: { rotation: wave(0.6, [0.8, 0, 5], { turns: 1 }), position: wave(0.6, [0, 0.4, 0], { turns: 1, phase: 0.25 }) }, ...both({ right_wing: { rotation: wave(0.6, [0, 0, 2.6], { turns: 4, base: [0, 0, 3] }) }, right_flap: { rotation: wave(0.6, [0, 0, 7], { turns: 4, phase: 0.2 }) } }) });
+add('idle', 2.4, true, { body: { rotation: wave(2.4, [2, 0, 3], { turns: 1 }) }, ...both({ right_wing: { rotation: wave(2.4, [0, 0, 5], { turns: 2, base: [0, 0, 4] }) }, right_flap: { rotation: wave(2.4, [0, 0, 8], { turns: 2, phase: 0.2 }) } }) });
+add('born', 0.5, false, { root: { scale: keys([0, 0.9, 0.9, 0.9], [0.5, 1, 1, 1]) }, body: { rotation: keys([0, 0, 0, 0], [0.16, 0, 0, -30, 'easeOutQuad'], [0.36, 0, 0, 12, 'easeInOutSine'], [0.5, 0, 0, 0, 'easeInOutSine']) }, ...both({ right_wing: { rotation: keys([0, 0, 0, -84], [0.08, 0, 0, -84], [0.18, 0, 0, 12, 'easeOutBack'], [0.5, 0, 0, 3]) }, right_flap: { rotation: keys([0, 0, 0, -76], [0.16, 0, 0, -76], [0.24, 0, 0, 0, 'easeOutBack'], [0.5, 0, 0, 0]) } }) });
+add('gone', 0.35, false, { root: { scale: keys([0, 1, 1, 1], [0.26, 1.02, 1.02, 1.02], [0.35, 0.02, 0.02, 0.02, 'easeInQuad']) }, ...both({ right_flap: { rotation: keys([0, 0, 0, 0], [0.1, 0, 0, -76, 'easeOutQuad'], [0.35, 0, 0, -76]) }, right_wing: { rotation: keys([0, 0, 0, 0], [0.06, 0, 0, 0], [0.18, 0, 0, -84, 'easeOutQuad'], [0.35, 0, 0, -84]) } }) });
+m.save(process.argv[2]);

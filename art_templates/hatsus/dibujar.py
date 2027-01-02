@@ -287,8 +287,10 @@ def iguales(*save):
     if save:
         file.write_text(json.dumps(now, indent=2) + "\n", encoding="utf-8")
         return print("Guardados:", *names)
-    changed = [k for k in names if known.get(k) != now[k]]
-    print("Se ven distintos:" if changed else "Todos iguales:", *(changed or names))
+    changed, fresh = [k for k in names if k in known and known[k] != now[k]], [k for k in names if k not in known]
+    print("Se ven distintos:" if changed else "Todos iguales:", *(changed or [k for k in names if k in known]))
+    if fresh:
+        print("Sin huella todavía (se guarda con el visto bueno):", *fresh)
     raise SystemExit(bool(changed))
 
 

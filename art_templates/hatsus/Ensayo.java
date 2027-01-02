@@ -93,6 +93,8 @@ public final class Ensayo {
         double[] pega = {};
         /** El punto al que ha dado, si no es alguien ni un bloque de delante; y las paredes que hay, de ladrillo (x, y, z del centro, y ancho, alto y fondo). */
         double[] punto;
+        /** Con {@code segundo}: dónde llega lo que ha soltado, si no es a los pies de quien lo recibe. */
+        double[] llega;
         double[][] paredes = {};
         /** De qué son los bloques que pone el juego: bambú, oro o tronco. */
         String material = "bambu";
@@ -109,6 +111,8 @@ public final class Ensayo {
         String modelo;
         double[][] va = {{0, 0, 0, 0}};
         double mira, pecho = 0.8, tam = 1, brillo = 0.8;
+        /** Cuándo deja de estar entre los suyos: se ha roto, ha llegado o se le ha acabado el tiempo. Su último gesto se sigue viendo hasta {@code hasta}. */
+        double cae = 1e9;
         String[] hace = {"0 idle"};
         /** Su color, si va teñida, y hasta cuándo está. */
         String tinte = "FFFFFF";
@@ -212,7 +216,11 @@ public final class Ensayo {
             c.others = Arrays.stream(c.others).filter(x -> !Arrays.equals(x, at)).toArray(double[][]::new);
             c.bites = java.util.stream.Stream.concat(Arrays.stream(c.bites), java.util.stream.Stream.of(new double[] {o[0], 0, o[1], p[0]})).toArray(double[][]::new);
         }
-        if (!empty && papel.criaturas.length > 0) c.others = java.util.stream.Stream.concat(Arrays.stream(c.others), Arrays.stream(papel.criaturas).filter(b -> t <= b.hasta).map(b -> add(along(b.va, t), new double[] {0, b.pecho, 0}, 1))).toArray(double[][]::new);
+        if (!empty && papel.criaturas.length > 0) c.others = java.util.stream.Stream.concat(Arrays.stream(c.others), Arrays.stream(papel.criaturas).filter(b -> t <= Math.min(b.hasta, b.cae)).map(b -> add(along(b.va, t), new double[] {0, b.pecho, 0}, 1))).toArray(double[][]::new);
+        if (!empty && fx.loses()) for (Criatura b : papel.criaturas) if (t >= b.cae) { double[] at = along(b.va, b.cae); c.bites = java.util.stream.Stream.concat(Arrays.stream(c.bites), java.util.stream.Stream.of(new double[] {at[0], at[1], at[2], b.cae})).toArray(double[][]::new); }
+        if (!empty && fx.tracks() > 0) c.tracks = IntStream.range(0, papel.criaturas.length).boxed().flatMap(i -> IntStream.range(0, (int) Math.ceil(20 * Math.max(0, Math.min(t, fx.tracks())))).filter(k -> t - k / 20.0 <= papel.criaturas[i].cae)
+                .mapToObj(k -> { double[] at = along(papel.criaturas[i].va, t - k / 20.0); return new double[] {at[0], at[1], at[2], k / 20.0, i}; })).toArray(double[][]::new);
+        if (!empty && papel.llega != null && c.again >= 0) c.struck = papel.llega;
         double middle = papel.propio ? 0 : (int) papel.distancia;
         c.spot = empty ? null : new double[] {0.5, 0, Math.floor(middle) + 0.5};
         for (double hit : papel.pega) if (t >= hit && t < hit + 0.5) c.hurt = t - hit;
