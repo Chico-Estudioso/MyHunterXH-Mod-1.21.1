@@ -108,15 +108,16 @@ public final class GingErrand extends Errand {
         if (!last) p.sendSystemMessage(tr("way", HappeningKind.tr("wind." + Happenings.wind(at, to)), Math.round(Math.sqrt(at.atY(0).distSqr(to.atY(0))))));
     }
 
-    /** Dónde está la siguiente: en tierra, y siempre en el mismo sitio. */
+    /** Dónde está la siguiente: en tierra, siempre en el mismo sitio y nunca de vuelta en la primera, que con la torre ahí acabaría encima de ella. */
     private BlockPos next(ServerPlayer p, MeetState s) {
         boolean near = s.isClose() || Bounties.isPinned(p.getUUID());
         double far = near ? CLOSE : NenConfig.COMMON.meetNotes.get();
         int first = (int) Math.floorMod(s.seed() >>> stage * 8, (long) WAYS);
-        BlockPos out = null;
+        BlockPos out = null, home = s.home();
         for (int i = 0; i < WAYS; i++) {
             double a = (first + i) * Math.PI * 2 / WAYS;
             BlockPos to = at.offset((int) Math.round(Math.cos(a) * far), 0, (int) Math.round(Math.sin(a) * far));
+            if (home != null && Math.hypot(to.getX() - home.getX(), to.getZ() - home.getZ()) < far / 2) continue;
             if (out == null) out = to;
             if (near || Happenings.isFree(level, to)) return to;
         }

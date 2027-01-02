@@ -182,6 +182,7 @@ Quién es cada cual, y qué falta todavía: [`SKINS.md`](docs/blockbench/SKINS.m
 - **Retoques:** los rivales del Coliseo aguantan más, las formas Armazón y Rampage pegan algo más, y a la Estatua ya no la saca de su sitio un Hatsu ni un puñetazo a pie: hay que correr.
 - **La Segunda** recupera lo que le quitó cada golpe que te encuentra, también si fue un Hatsu, y ya no se la aparta a empujones.
 - **Las seis alfas ya no caen en dos segundos:** entre todos tus Hatsus les quitan, como mucho, un 10 % de su vida por segundo. Los puños, el Ko y las armas de caza entran como siempre.
+- **Ging:** su tercera nota ya no puede salir de vuelta en su torre, encima del tejado. Le pasaba a una de cada dieciséis personas.
 - **Dorian Pell** tarda cuatro segundos en olvidar un golpe, no dos: pegarle siempre con lo mismo se nota más.
 - **Los Blue** cuentan como juntos hasta los seis bloques y medio, no cinco: encerrarlos en un cuarto pequeño sirve siempre. Y tienen algo menos de vida.
 

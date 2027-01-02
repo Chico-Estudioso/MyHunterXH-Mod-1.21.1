@@ -1672,6 +1672,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
   a la vez que la barra entera. Otras dos le volvían a hablar a un instructor sin parar, y la de «Saber pelear» era un cara o cruz ([`BALANCE.md`](../BALANCE.md)). Las pruebas del servidor tienen ahora 20 minutos en vez de 12: con una máquina lenta se cortaban a medias.
 - En la tercera se jugaron ya las 651 y fallaron tres, las tres de la prueba: dos le preguntaban a Sosta y a Ínfernal por un encargo ya acabado, y en el salto del Potenciador quien saltaba volvía a despegar.
 - En la cuarta, una: a **Dorian Pell**, saber su regla le servía por los pelos. Tarda el doble en olvidar un golpe.
+- En la quinta, otra, y era un fallo del juego: las notas de **Ging** van cada una a 80 bloques de la anterior, y si la tercera tiraba justo al revés que la segunda acababa encima de la torre, donde no se llega. Ahora nunca vuelve a donde estaba la primera.
 
 ### 2027-01-01 — Las skins del autor, repasadas (#371)
 
