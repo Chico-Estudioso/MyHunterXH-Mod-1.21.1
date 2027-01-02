@@ -1,4 +1,4 @@
-# AGENTS.md — MyHunterXH
+# AGENTS.md — Hunter x Hunter – Nen Reborn
 
 Guía mínima para que cualquier agente entienda el proyecto al instante.
 
@@ -562,7 +562,7 @@ mergear, y el seguimiento al día (ver «Cómo se trabaja aquí», arriba).
 
 ## Identidad
 
-- **Mod**: MyHunterXH — mod de Hunter x Hunter (sistema de Nen completo).
+- **Mod**: Hunter x Hunter – Nen Reborn. En los menús se abrevia a Nen Reborn. El identificador técnico sigue siendo `myhunterxh`.
 - **Mod ID**: `myhunterxh` · **Paquete raíz**: `com.myhunterxh`
 - **Plataforma**: NeoForge 1.21.1 · **Java**: 21 · **Build**: Gradle (ModDevGradle).
 - **Dependencias**: GeckoLib 4 (animación de entidades). Patchouli **no** se

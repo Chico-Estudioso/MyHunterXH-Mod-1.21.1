@@ -935,7 +935,7 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue strikeEightDays;
 
     private NenConfig(ModConfigSpec.Builder b) {
-        b.comment("MyHunterXH - configuracion del sistema de Nen").push("regen");
+        b.comment("Nen Reborn - configuracion del sistema de Nen").push("regen");
         regenRefillSeconds = b.comment("Segundos que tarda el aura en llenarse desde cero, en Ten y peleando")
                 .defineInRange("refill_seconds", 240, 1, 100000);
         regenOutOfCombat = b.comment("Cuanto mas rapido vuelve el aura fuera de combate (10 s sin dar ni recibir)")
@@ -1844,7 +1844,7 @@ public final class NenConfig {
                 .defineInRange("loser_health", 0.5, 0.0, 1.0);
         b.pop();
 
-        b.comment("A que ritmo se juega (tambien: Mods > MyHunterXH > Configuracion, o /hxh ritmo)").push("pace");
+        b.comment("A que ritmo se juega (tambien: Mods > Hunter x Hunter – Nen Reborn > Configuracion, o /hxh ritmo)").push("pace");
         pace = b.comment("LENTO: 0,7 de experiencia y pruebas mas largas. NORMAL. RAPIDO: 1,6 de experiencia y pruebas a la mitad")
                 .defineEnum("speed", Pace.NORMAL);
         b.pop();

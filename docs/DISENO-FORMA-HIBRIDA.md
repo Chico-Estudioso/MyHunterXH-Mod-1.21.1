@@ -212,7 +212,7 @@ La tecla es la J, que desde que no hay habilidades natas es solo suya. Lo que ha
 [Roundabout](https://github.com/Hydraheads/RoundaboutMod), de Hydraheads, es el mod de JoJo que dijo el autor (**D28**). Mirado el 2026-12-25.
 
 **La licencia lo permite.** Es propia, no una estándar: deja usar, modificar y compartir cualquier cosa del mod. A cambio pide no atribuírselo, **citar a quien lo
-hizo** y respetar lo que pida sobre la distribución. El autor de MyHunterXH le ha escrito para darle las gracias.
+hizo** y respetar lo que pida sobre la distribución. El autor de Nen Reborn le ha escrito para darle las gracias.
 
 **Cómo se cita.** Una mención general, el día que entre lo primero: en «Atribuciones» del `README` y en los créditos del mod. El texto:
 

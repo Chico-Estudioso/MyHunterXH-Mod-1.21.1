@@ -17,7 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 
 /**
- * Clase principal del mod MyHunterXH.
+ * Clase principal de Hunter x Hunter – Nen Reborn.
  * Punto de entrada para NeoForge 1.21.1. Registra los DeferredRegister en el
  * bus del mod y engancha los eventos de ciclo de vida y red.
  */
@@ -28,7 +28,7 @@ public class MyHunterXH {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public MyHunterXH(IEventBus modBus, ModContainer modContainer) {
-        LOGGER.info("[MyHunterXH] Inicializando sistema de Nen...");
+        LOGGER.info("[Nen Reborn] Inicializando sistema de Nen...");
 
         // Configuracion: todos los valores numericos del Nen.
         modContainer.registerConfig(ModConfig.Type.COMMON, NenConfig.SPEC);
@@ -56,7 +56,7 @@ public class MyHunterXH {
     private void commonSetup(final FMLCommonSetupEvent event) {
         com.myhunterxh.hatsu.Hatsus.init();
         com.myhunterxh.nen.mau.Maus.init();
-        LOGGER.info("[MyHunterXH] Setup comun completado. Nen listo.");
+        LOGGER.info("[Nen Reborn] Setup comun completado. Nen listo.");
     }
 
     public static ResourceLocation id(String path) {

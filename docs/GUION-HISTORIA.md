@@ -1,4 +1,4 @@
-# Guion de la historia — MyHunterXH
+# Guion de la historia — Nen Reborn
 
 Historia propia del mod (no la del canon). Este documento manda sobre cualquier otro en temas de historia.
 
