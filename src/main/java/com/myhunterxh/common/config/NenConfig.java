@@ -215,7 +215,7 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue calderaDrain, calderaBurst;
     public final ModConfigSpec.IntValue calderaCoal;
     // Furnadoom
-    public final ModConfigSpec.DoubleValue furnadoomHealth, furnadoomHealthLevel, furnadoomShut, furnadoomWide, furnadoomShovel, furnadoomBlaze;
+    public final ModConfigSpec.DoubleValue furnadoomHealth, furnadoomHealthLevel, furnadoomShut, furnadoomWide, furnadoomMost, furnadoomShovel, furnadoomBlaze;
     public final ModConfigSpec.IntValue furnadoomOpen, furnadoomLevel;
     public final ModConfigSpec.IntValue groundSee, groundLeash, groundFriend, groundFoe, groundGrace, groundAnger, groundFame;
     public final ModConfigSpec.DoubleValue groundToll, groundGift, groundBeastLevel, groundBeastPart;
@@ -1392,10 +1392,11 @@ public final class NenConfig {
         calderaDrain = b.comment("La tomada: parte del aura maxima que quita por segundo cada maquina del sotano que siga en marcha").defineInRange("machine_drain", 0.0125, 0.0, 1.0);
         calderaCoal = b.comment("La apagada: carbon que pide cada uno de los cuatro hornos").defineInRange("furnace_coal", 16, 1, 512);
         calderaBurst = b.comment("La apagada: parte de la vida maxima que quita el vapor si se abre la llave de la Prensa antes de tiempo").defineInRange("steam_burst", 0.25, 0.0, 0.9);
-        furnadoomHealth = b.comment("Furnadoom, la maquina de la apagada: vida, antes de contar tu nivel").defineInRange("watch_health", 450.0, 1.0, 1000000.0);
-        furnadoomHealthLevel = b.comment("Furnadoom: vida de mas por cada nivel tuyo").defineInRange("watch_health_per_level", 14.0, 0.0, 100000.0);
+        furnadoomHealth = b.comment("Furnadoom, la maquina de la apagada: vida, antes de contar tu nivel").defineInRange("watch_health", 600.0, 1.0, 1000000.0);
+        furnadoomHealthLevel = b.comment("Furnadoom: vida de mas por cada nivel tuyo").defineInRange("watch_health_per_level", 18.0, 0.0, 100000.0);
         furnadoomShut = b.comment("Furnadoom: parte que le entra de cada golpe con el horno cerrado, o por detras").defineInRange("watch_shut", 0.45, 0.01, 10.0);
         furnadoomWide = b.comment("Furnadoom: lo mismo, por delante y con el horno abierto").defineInRange("watch_open", 1.5, 0.01, 10.0);
+        furnadoomMost = b.comment("Furnadoom: parte de su vida que como mucho pierde cada vez que lo abre. Al llegar, lo cierra de golpe").defineInRange("watch_open_most", 0.22, 0.01, 1.0);
         furnadoomOpen = b.comment("Furnadoom: ticks que se queda con el horno abierto tras cada llamarada").defineInRange("watch_open_ticks", 60, 10, 400);
         furnadoomShovel = b.comment("Furnadoom: parte de la vida maxima que quita su pala, antes de tu defensa").defineInRange("watch_shovel", 0.22, 0.0, 1.0);
         furnadoomBlaze = b.comment("Furnadoom: lo mismo, su llamarada").defineInRange("watch_blaze", 0.34, 0.0, 1.0);

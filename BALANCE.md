@@ -1490,6 +1490,30 @@ Con la barra entera ya costaba lo mismo antes de esto. **Quien siga solo con la 
 **Medidas de este documento que son de antes**, jugadas con la espada o a puño y sin Hatsus: §6, §13, §14, §20, §25, §31, §37, §39 y §40. Las líneas `JEFE`, `GIGANTE`, `COLISEO`, `TORNEO`, `EXPEDIENTE`, `SUELTO`, `ESCUADRON`, `FUSION`, `PAREJA`, `FORMA` y
 `ORIGEN` se juegan ahora con `gametest/Hand`, que lanza los Hatsus que esa persona podría tener y pega entre medias. Las líneas `ENEMIGO`, `ALFA` y `EQUIPO` siguen contando **espadazos enteros**: dicen la vida que tienen, no lo que se tarda.
 
+## 49. Furnadoom (`caldera/FurnadoomFight`, `watch_*` en la sección `caldera` de `NenConfig`)
+
+Para el **nivel 40**, que es lo que dice la Tarjeta (`watch_level`). Es una elección mía 🟨: nada dice a qué nivel se llega a una Caldera. Crece contigo, así que también se le puede ganar antes y después.
+
+| Qué | Cuánto |
+|---|---|
+| Lo que aguanta | 600 y 18 más por cada nivel tuyo: 1320 al 40. Un 60 % más por cada persona que acompañe (`story_toughness`) |
+| Lo que le entra con el horno cerrado, o por detrás | El 45 % de cada golpe |
+| Con el horno abierto y por delante, a 60 grados a cada lado como mucho | El 150 % |
+| Lo que pierde como mucho cada vez que lo abre | El 22 % de su vida. Al llegar, lo cierra de golpe |
+| Lo que lo tiene abierto | 60 tics, después de cada llamarada |
+| El palazo | El 22 % de tu vida entera, antes de tu defensa. Alcanza 3,4 bloques, a 80 grados a cada lado. Avisa 18 tics, y 16 desde la media vida |
+| La llamarada | El 34 %. Alcanza 8 bloques, a 25 grados a cada lado. Avisa 26 tics, y 22 desde la media vida |
+| Lo que descansa | 14 tics entre golpe y golpe, y 8 desde la media vida |
+
+**El tope de cada vez que abre** está para que una barra entera de Hatsus guardada para ese momento no acabe la pelea en la primera llamarada. Obliga a verla abrirse unas cuatro veces.
+
+**Cuánto dura** 🔀 **son cuentas mías, sin medir.** A nivel 40 y en un minuto, «con todo» son 17,8 por segundo (§46). Por Ten y por el nivel quedan unos 38, y solo entra el 45 %: unos 17. Quitando lo que se pierde apartándose, cerca de **minuto y medio sin saber la regla**. Sabiéndola
+manda el tope: cuatro o cinco llamaradas, **de 45 a 60 segundos**. Lo dirán las líneas `FURNADOOM` de la CI, que juegan el mismo combate tres veces: quieto, pegando siempre por detrás y por delante con el horno abierto.
+
+Lo que pide la prueba: que quieto se pierda; que por detrás se gane, tarde lo que tarde hasta cinco minutos; y que por delante se gane en 20 a 150 segundos, con dos golpes como mucho. Y que por detrás cueste al menos 1,25 veces más.
+
+**No lleva golpe letal:** no es un jefe final (§44). **No da nada que pegue más fuerte:** ni objetos ni experiencia.
+
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).
 - Afinar vida de Meruem: con su perfil ronda 1160 a nivel 39 (la nota anterior de ~245 no contaba el perfil).

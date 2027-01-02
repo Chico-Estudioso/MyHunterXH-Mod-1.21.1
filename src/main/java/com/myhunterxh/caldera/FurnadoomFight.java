@@ -32,7 +32,7 @@ import java.util.List;
 
 /**
  * El combate contra Furnadoom. Anda hacia quien tenga más cerca, da dos palazos y suelta una llamarada, y el horno se le queda abierto un rato. Esa es su única regla: es hierro
- * macizo y apenas le entra nada, menos por delante mientras tiene el horno abierto. Se le puede ganar sin darse cuenta, tardando más.
+ * macizo y apenas le entra nada, menos por delante mientras tiene el horno abierto. Si le duele demasiado, lo cierra de golpe. Se le puede ganar sin darse cuenta, tardando más.
  *
  * <p>Cada golpe sale de un gesto de su modelo y cae cuando él lo da; lo que se pinta en el suelo es lo que hace daño, y una pared lo para. Nadie muere aquí: si caes, te deja. Y
  * ella tampoco: al vencerla se queda de aliada ({@link Fates}).</p>
@@ -84,6 +84,8 @@ public final class FurnadoomFight extends StoryEncounter {
     private List<ServerPlayer> team = List.of();
     private int until = FIRST, turn, patience, openUntil, opened, curtain;
     private boolean late, won, fallen, told;
+    /** La vida a la que, si llega con el horno abierto, lo cierra de golpe. */
+    private float enough;
     private Dent dent = Dent.NONE;
 
     private FurnadoomFight(ServerPlayer p, FurnadoomEntity it) {
@@ -181,7 +183,12 @@ public final class FurnadoomFight extends StoryEncounter {
         }
         for (CueField.Strike s : field.tick()) land(s);
         hear();
-        if (isOpen() && ticks() >= openUntil) shut();
+        if (isOpen() && it.getHealth() <= enough + 0.01F) {
+            it.slam();
+            until = Math.min(until, ticks() + Act.BLAZE.length - Act.BLAZE.hit + (late ? PAUSE_LATE : PAUSE));
+            shut();
+            embers(30);
+        } else if (isOpen() && ticks() >= openUntil) shut();
         else if (isOpen() && ticks() % 4 == 0) embers(3);
         if (!late && it.getHealth() <= it.getMaxHealth() / 2) {
             late = true;
@@ -259,6 +266,7 @@ public final class FurnadoomFight extends StoryEncounter {
 
     private void open() {
         openUntil = ticks() + cfg().furnadoomOpen.get();
+        enough = (float) Math.max(BEATEN, it.getHealth() - cfg().furnadoomMost.get() * FurnadoomEntity.HEALTH);
         opened++;
         color(BossBarColor.YELLOW);
         sound("block.iron_door.open", 1.6F, 0.6F);
@@ -291,7 +299,7 @@ public final class FurnadoomFight extends StoryEncounter {
             default -> 0;
         };
         double all = tough * (1 + (team.size() - 1) * cfg().partyStoryTough.get());
-        return (float) Math.clamp(amount * share * FurnadoomEntity.HEALTH / all, 0, Math.max(0, it.getHealth() - BEATEN));
+        return (float) Math.clamp(amount * share * FurnadoomEntity.HEALTH / all, 0, Math.max(0, it.getHealth() - (how == Dent.OPEN ? enough : BEATEN)));
     }
 
     private boolean isAhead(Vec3 at) { return Math.abs(Mth.wrapDegrees(FurnadoomEntity.yawTo(it.position(), at) - it.getYRot())) <= FRONT; }

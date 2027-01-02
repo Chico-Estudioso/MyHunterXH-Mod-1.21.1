@@ -50,6 +50,15 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **El Cazador de Élite, el Delincuente con Nen y el Matón Callejero** ya no tienen trozos del cuerpo sin pintar. [Antes y después](docs/blockbench/SKINS.md#si-no-está-hecha-para-este-cuerpo).
 - **La Burbuja tiembla donde le da cada flecha,** y el vapor del Cañón del núcleo dura lo que dura el calor.
 
+## [0.170.0] — 2027-01-01 — Furnadoom, la máquina de la Caldera apagada (#NUEVO)
+
+- **Ahora hay alguien en la Caldera apagada.** Una máquina enorme sentada a oscuras en mitad de la fábrica, delante de la Prensa. Tócala y se levantará. [Cómo es](docs/DISENO-LA-CALDERA.md#furnadoom).
+- **Es hierro macizo,** y casi nada le entra. Pero tiene una costumbre: fíjate en su horno.
+- **Todo lo que hace avisa antes** en el suelo. Si te tumba, no mueres: vuelve a su sitio, se sienta y te deja intentarlo otra vez.
+- **Al ganarle no muere.** Hinca la rodilla, te habla y se queda allí de aliada, para siempre y para todo el mundo.
+- **Con su misión,** que te lleva hasta la montaña, su ficha en el Bestiario y su comparación en la Tarjeta.
+- Para probar: `/hxh caldera vigia`, y `/hxh caldera vigia aliada`.
+
 ## [0.168.0] — 2027-01-01 — Los carteles de «Se busca», con cara (#NUEVO)
 
 - **Los quince carteles del autor** son ya los del juego. La pantalla los cuelga en fila: se toca uno y debajo sale quién es, qué ha hecho y lo que pagan. [Cómo se ven](docs/archivados/DISENO-PROFESIONES.md#1-el-cartel).

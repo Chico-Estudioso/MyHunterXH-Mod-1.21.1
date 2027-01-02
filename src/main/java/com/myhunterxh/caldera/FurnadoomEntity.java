@@ -158,6 +158,9 @@ public final class FurnadoomEntity extends PathfinderMob implements GeoEntity, B
         entityData.set(SINCE, level().getGameTime());
     }
 
+    /** Cierra el horno antes de tiempo. */
+    void slam() { entityData.set(OPEN, (int) Math.max(0, level().getGameTime() - entityData.get(SINCE) - entityData.get(LEAD))); }
+
     void chase(Entity who, boolean hurry) { getNavigation().moveTo(who, hurry ? HASTE : 1); }
 
     /** Se gira hacia ahí sin moverse del sitio. True cuando ya lo tiene delante. */
