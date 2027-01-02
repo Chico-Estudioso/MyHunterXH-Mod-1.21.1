@@ -58,7 +58,7 @@ final class AuctionEncounter extends UnderworldEncounter {
                 "No te pillarán a oscuras cuando apaguen las luces."));
         options.add(new StoryChoices.Option("adelantarse", "Apagar tú las luces",
                 "Empiezan aturdidos, pero vienen con uno más."));
-        StoryChoices.ask(p, "mercado_negro", "Subastador", Retold.text(p, "subasta_pregunta", "Se abre la puja por el Ojo de Aura. ¿Alguien da la primera cifra?"),
+        StoryChoices.ask(p, "mercado_negro#subastador", "Subastador", Retold.text(p, "subasta_pregunta", "Se abre la puja por el Ojo de Aura. ¿Alguien da la primera cifra?"),
                 options, this::lightsOut, () -> lightsOut(p, ""));
     }
 

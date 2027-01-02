@@ -53,8 +53,8 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         person("Polo el Carmesí", "carmesi_sangrador", false);
         person("Arteria Carmesí", "carmesi_arteria", false);
         person("Corazón Escarlata", "carmesi_corazon", false);
-        person("Carretero", "comerciante_ambulante", false);
-        person("Subastador", "", false);
+        person("Carretero", "comerciante_ambulante#carretero", false);
+        person("Subastador", "mercado_negro#subastador", false);
         // Los de las tramas de las profesiones (plot/Cast)
         person("Vispen", Cast.VESNA.actor(), true);
         person("Rusa", Cast.ALDANA.actor(), true);

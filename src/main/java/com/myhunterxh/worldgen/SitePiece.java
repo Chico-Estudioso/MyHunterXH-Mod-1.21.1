@@ -5,6 +5,7 @@ import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.common.registry.ModStructures;
 import com.myhunterxh.entity.ExaminerEntity;
+import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.worldgen.island.IslandSitePiece;
 import com.myhunterxh.worldgen.site.BridgePlan;
 import com.myhunterxh.worldgen.site.Site;
@@ -162,8 +163,11 @@ public class SitePiece extends StructurePiece implements PieceBeardifierModifier
         if (!site.isManned() && !site.isTown() && !site.isVillage()) for (SiteDrawing.Person p : plan.people) {
             BlockPos here = at(p.x(), p.y(), p.z());
             if (!box.isInside(here)) continue;
-            String[] any = p.who().split("\\|");
-            StructureNpcs.resident(level, here, any[random.nextInt(any.length)], npc -> settle(npc, p.name(), p.yaw()));
+            String[] any = p.who().split("\\|"), who = any[random.nextInt(any.length)].split("#");
+            StructureNpcs.resident(level, here, who[0], npc -> {
+                if (who.length > 1 && npc instanceof WorldNpcEntity one) one.dress(who[1]);
+                settle(npc, p.name(), p.yaw());
+            });
         }
         for (BlockPos b : soil) if (!soil.contains(b.below())) foundation(level, b, soil);
     }

@@ -30,7 +30,9 @@ public enum Citizen {
     NAIPE(Walk.NAMED),
     /** La gente de La Caldera: solo sale allí. */
     ADMINISTRADOR(Walk.STEAM), APRENDIZ(Walk.STEAM), CALDERERO(Walk.STEAM), CAPATAZ(Walk.STEAM), CAPITAN(Walk.STEAM), FOGONERO(Walk.STEAM), FONTANERO(Walk.STEAM), INGENIERA_JEFA(Walk.STEAM),
-    JEFE_ESTACION(Walk.STEAM), MEDICO(Walk.STEAM), MENSAJERA(Walk.STEAM), MINERA(Walk.STEAM), PILOTO(Walk.STEAM), RELOJERA(Walk.STEAM), TERRATENIENTE(Walk.STEAM);
+    JEFE_ESTACION(Walk.STEAM), MEDICO(Walk.STEAM), MENSAJERA(Walk.STEAM), MINERA(Walk.STEAM), PILOTO(Walk.STEAM), RELOJERA(Walk.STEAM), TERRATENIENTE(Walk.STEAM),
+    /** El de la caravana y el de la casa de subastas: salen en la historia, con la criatura de un mercader. */
+    CARRETERO(Walk.NAMED), SUBASTADOR(Walk.NAMED);
 
     /** De dónde es cada uno, y en qué carpeta de {@code textures/entity} está su skin. */
     private enum Walk {
@@ -96,6 +98,9 @@ public enum Citizen {
         if (role != null && IslandFolk.face(role) instanceof Integer own) return own;
         return isVillager(kind) ? TOWN.get(Math.floorMod(id.hashCode(), TOWN.size())).face() : 0;
     }
+
+    /** La de quien se guardó con la cara de su tipo cuando aún no tenía la suya: se le conoce por cómo se llama. */
+    static int known(String kind, @Nullable Component name) { return kind.equals("mercado_negro") && name != null && name.getString().endsWith("Subastador") ? SUBASTADOR.face() : 0; }
 
     /** Cómo se le llama si no tiene nombre, o null si como a todos los de su tipo. */
     static @Nullable Component name(String kind, int face) { return isVillager(kind) && byFace(face) instanceof Citizen c ? c.label() : null; }

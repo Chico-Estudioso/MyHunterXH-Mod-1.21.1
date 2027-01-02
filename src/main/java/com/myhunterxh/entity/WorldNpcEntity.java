@@ -129,7 +129,8 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        setFace(tag.contains("Face") ? tag.getByte("Face") : Citizen.before(kind(), getUUID(), tag));
+        int saved = tag.contains("Face") ? tag.getByte("Face") : Citizen.before(kind(), getUUID(), tag);
+        setFace(saved == 0 ? Citizen.known(kind(), getCustomName()) : saved);
     }
 
     @Override

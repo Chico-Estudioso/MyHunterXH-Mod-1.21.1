@@ -160,6 +160,14 @@ public final class SkinTests {
             again.load(saved);
             if (again.face() != own) wrong.add(role + ", de una partida de antes, vuelve con la cara " + again.face());
         }
+        // El de la casa de subastas lleva la suya también donde ya estaba; el mercader que le prestaba la cara, no.
+        for (String name : new String[] {"§6Subastador", ""}) {
+            WorldNpcEntity one = appear(helper, ModWorldNpcs.MERCADO_NEGRO.get());
+            if (!name.isEmpty()) one.setCustomName(Component.literal(name));
+            WorldNpcEntity again = Objects.requireNonNull(ModWorldNpcs.MERCADO_NEGRO.get().create(helper.getLevel()));
+            again.load(one.saveWithoutId(new CompoundTag()));
+            if (again.face() != (name.isEmpty() ? 0 : Citizen.SUBASTADOR.face())) wrong.add("El del mercado negro" + (name.isEmpty() ? "" : " que subasta") + " vuelve con la cara " + again.face());
+        }
         finish(helper, wrong);
     }
 

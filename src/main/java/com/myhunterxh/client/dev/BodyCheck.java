@@ -7,6 +7,7 @@ import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.Citizen;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.nen.system.HeavensArena;
+import com.myhunterxh.plot.Cast;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -17,8 +18,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.stream.Stream;
 
-/** Los doce de la serie, los enemigos nuevos, los instructores que llegaron después y la gente de las tramas, también en sus otras versiones, con su cuerpo: de frente, de espaldas, andando, pegando y lanzando; en una pantalla; y, con los efectos en 3D apagados, con el de siempre. Y quien solo tiene skin, quieto: también las veinte caras de los cazadores furtivos, la gente corriente y los quince del Coliseo. */
+/** Los doce de la serie, los enemigos nuevos, los instructores que llegaron después y la gente de las tramas, también en sus otras versiones, con su cuerpo: de frente, de espaldas, andando, pegando y lanzando; en una pantalla; y, con los efectos en 3D apagados, con el de siempre. Y quien solo tiene skin, quieto: también las veinte caras de los cazadores furtivos, la gente corriente, los quince del Coliseo y las que trajo el tercer lote. */
 final class BodyCheck {
 
     private static final String[] WHO = {"gon", "killua", "kurapika", "leorio", "netero", "biscuit", "silva", "ging", "morel", "shizuku", "kortopi", "pairo"};
@@ -33,13 +35,19 @@ final class BodyCheck {
             "personaje#dalia", "personaje#dalia_cara", "personaje#osvaldo", "personaje#osvaldo_hoy", "personaje#osvaldo_gafas"};
     /** Con la skin del autor y el cuerpo de un jugador: los tres mercaderes y los dos caníbales. */
     private static final String[] SKINS = {"comerciante_ambulante", "mercader_tematico", "mercado_negro", "personaje#boca_vecino", "personaje#boca_vecina"};
+    /** Las del tercer lote: quienes compartían cara… */
+    private static final String[] OWN = {"cazador_renegado", "delincuente_nen", "cazador_elite", "cazador_novel", "guardia_mafia", "examiner", "comerciante_ambulante#carretero", "mercado_negro#subastador"};
+    /** …y la gente de las tramas que ya no la lleva hecha por un programa. */
+    private static final String[] SECONDARY = Stream.of(Cast.ALDANA, Cast.IMPRESOR, Cast.PELL, Cast.OSCOS, Cast.HAZE, Cast.BRUNO, Cast.BLAS, Cast.BENITO, Cast.ROEN, Cast.MERK, Cast.TESTIGO,
+            Cast.MATON, Cast.SEGUNDA, Cast.NORA, Cast.ELVIRA, Cast.FERMIN, Cast.CLARA, Cast.JULIO, Cast.BALTASAR, Cast.OVIDIO, Cast.GUARDIA, Cast.FUNCIONARIO, Cast.LADRON, Cast.DUENO)
+            .map(Cast::actor).toArray(String[]::new);
     /** Las veinte de los cazadores furtivos, en dos tandas: novatos y veteranos, y élite y mandos. */
     private static final String[] POACHERS = {"furtivo_novato#0", "furtivo_novato#1", "furtivo_novato#2", "furtivo_novato#3", "furtivo_novato#4",
             "furtivo_trampero#0", "furtivo_trampero#1", "furtivo_trampero#2", "furtivo_rastreador#0", "furtivo_rastreador#1"};
     private static final String[] POACHER_CHIEFS = {"furtivo_tirador#0", "furtivo_medico#0", "furtivo_duelista#0", "furtivo_duelista#1",
             "furtivo_mando#0", "furtivo_mando#1", "furtivo_mando#2", "furtivo_mando#3", "furtivo_mando#4", "furtivo_mando#5"};
-    /** La gente corriente, cada oficio con su skin: los vecinos, quien vigila, los de mala vida y el naipe. Los de La Caldera salen en su foto, {@code caldera-gente}. */
-    private static final String[] CITIZENS = Arrays.stream(Citizen.values()).filter(c -> !c.isSteam()).map(c -> "aldeano_cazador#" + c.id()).toArray(String[]::new);
+    /** La gente corriente, cada oficio con su skin: los vecinos, quien vigila, los de mala vida y el naipe. Los de La Caldera salen en su foto, {@code caldera-gente}, y el carretero y el subastador, en la suya. */
+    private static final String[] CITIZENS = Arrays.stream(Citizen.values()).filter(c -> !c.isSteam() && c != Citizen.CARRETERO && c != Citizen.SUBASTADOR).map(c -> "aldeano_cazador#" + c.id()).toArray(String[]::new);
     /** Los quince luchadores del Coliseo, con el cuerpo de un jugador. */
     private static final String[] FIGHTERS = HeavensArena.fighters().stream().map(HeavensArena.Rival::face).toArray(String[]::new);
     /** Por fila: en el mundo y en una pantalla con pocos. Con muchos, en una pantalla caben diez. */
@@ -58,13 +66,19 @@ final class BodyCheck {
         skins(mc, POACHERS, "gente-furtivos");
         skins(mc, POACHER_CHIEFS, "gente-furtivos-mandos");
         skins(mc, FIGHTERS, "gente-coliseo");
-        // Son treinta y nueve: en el mundo, de doce en doce y de frente; en una pantalla, todos juntos.
-        for (int i = 0; i < CITIZENS.length; i += ROW * 2) {
-            put(mc, Arrays.copyOfRange(CITIZENS, i, Math.min(CITIZENS.length, i + ROW * 2)), 180, it -> it.setNoAi(true));
-            still(mc, "gente-ciudadanos-" + (i / ROW / 2 + 1));
+        skins(mc, OWN, "gente-con-la-suya");
+        crowd(mc, CITIZENS, "gente-ciudadanos");
+        crowd(mc, SECONDARY, "gente-secundarios");
+    }
+
+    /** Cuando son muchos: en el mundo, de doce en doce y de frente; en una pantalla, todos juntos. */
+    private static void crowd(Minecraft mc, String[] who, String name) {
+        for (int i = 0; i < who.length; i += ROW * 2) {
+            put(mc, Arrays.copyOfRange(who, i, Math.min(who.length, i + ROW * 2)), 180, it -> it.setNoAi(true));
+            still(mc, name + "-" + (i / ROW / 2 + 1));
         }
         ClientCheck.then(1, () -> ClientCheck.server(p -> clear()));
-        ClientCheck.screen(mc, "gente-ciudadanos", () -> new Wall(CITIZENS, false));
+        ClientCheck.screen(mc, name, () -> new Wall(who, false));
     }
 
     private static void skins(Minecraft mc, String[] who, String name) {

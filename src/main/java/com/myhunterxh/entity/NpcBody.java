@@ -27,7 +27,8 @@ public record NpcBody(String id, float size, float step, float tall) {
      */
     public static final Set<String> SIDED = Set.of("textures/entity/comerciante_ambulante.png", "textures/entity/mercader_tematico.png", "textures/entity/mercado_negro.png",
             "textures/entity/candidate.png", "textures/entity/cazador_experimentado.png", "textures/entity/estudiante_medicina.png", "textures/entity/jefe_mafioso.png",
-            "textures/entity/periodista.png", "textures/entity/naipe.png", "textures/entity/komonrra.png",
+            "textures/entity/periodista.png", "textures/entity/naipe.png", "textures/entity/komonrra.png", "textures/entity/cazador_renegado.png", "textures/entity/echo/cazador_renegado.png",
+            "textures/entity/carretero.png", "textures/entity/subastador.png",
             // Los cazadores furtivos (squad/Poachers).
             "textures/entity/cartel_novata_correo.png", "textures/entity/cartel_novato_muelle.png", "textures/entity/cartel_novato_ojeador.png", "textures/entity/cartel_novata_guia.png",
             "textures/entity/cartel_novato_pugil.png", "textures/entity/cartel_veterano_rastreador.png", "textures/entity/cartel_veterana_vigia.png", "textures/entity/cartel_veterano_sabueso.png",
