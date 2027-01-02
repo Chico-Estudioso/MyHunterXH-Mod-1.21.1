@@ -316,7 +316,7 @@ public final class PoacherTests {
                     locked = aimed = 0;
                 }
                 pin(foe, 0, 0);
-                level.getEntitiesOfClass(Projectile.class, foe.getBoundingBox().inflate(20)).forEach(a -> a.discard()); // las corrientes no cuentan
+                level.getEntitiesOfClass(Projectile.class, foe.getBoundingBox().inflate(20), a -> a.getOwner() == foe).forEach(a -> a.discard()); // las corrientes no cuentan
                 LongShot shot = (LongShot) foe.knack();
                 if (shot.isAiming()) aimed++;
                 if (shot.isLocked()) locked++;

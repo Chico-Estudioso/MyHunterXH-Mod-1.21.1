@@ -999,16 +999,10 @@ public final class MauTests {
     public static void footholds(GameTestHelper helper) {
         Room r = new Room(helper, NenType.CONJURER);
         r.goes("footholds");
-        double[] up = {0};
         int[] jumps = {0}, steps = {0}, rested = {0};
-        helper.onEachTick(() -> {
+        helper.onEachTick(() -> { // cae como cualquiera: de moverlo ya se encarga Minecraft
             if (jumps[0] > cfg().mauStepsMost.get() + 1) return;
-            if (!r.p.onGround()) { // como cae cualquiera, chocando con lo que haya debajo
-                Vec3 want = new Vec3(0, up[0], 0), real = Entity.collideBoundingBox(r.p, want, r.p.getBoundingBox(), r.level, List.of());
-                r.p.setPos(r.p.position().add(real));
-                boolean lands = up[0] < 0 && real.y > want.y;
-                up[0] = lands ? 0 : (up[0] - 0.08) * 0.98;
-                r.p.setOnGround(lands);
+            if (!r.p.onGround()) {
                 rested[0] = 0;
                 return;
             }
@@ -1022,7 +1016,7 @@ public final class MauTests {
             }
             r.check(r.lent() == 0, "Deja atrás " + r.lent() + " escalones");
             if (++jumps[0] > cfg().mauStepsMost.get() + 1) return;
-            up[0] = 0.42;
+            r.p.setDeltaMovement(0, 0.42, 0); // un salto corriente
             r.p.setOnGround(false);
         });
         r.later(250, () -> {
@@ -1226,7 +1220,8 @@ public final class MauTests {
         r.later(5, () -> {
             r.check(foe.hasEffect(MobEffects.GLOWING) && !r.p.hasLineOfSight(foe), "No enseña lo que ve el ojo");
             r.struckBy(foe, 8);
-            r.check(!LooseEye.isOut(r.p) && MissionTests.sent(r.p, LooseEyePacket.class).getLast().equals(LooseEyePacket.BACK), "Le pegan y sigue fuera");
+            r.check(!LooseEye.isOut(r.p), "Le pegan y sigue fuera");
+            r.check(MissionTests.sent(r.p, LooseEyePacket.class).getLast().equals(LooseEyePacket.BACK), "Le pegan y su pantalla sigue mirando desde el ojo");
             r.goes("loose_eye");
             r.check(r.cast("loose_eye") == Result.HALF && !LooseEye.isOut(r.p), "Repetir no lo trae de vuelta");
             r.goes("loose_eye");

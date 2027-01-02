@@ -40,7 +40,7 @@ final class TeacherPlans {
             p.box(3, 2, -7, 6, 3, -7, "spruce_trapdoor[open=true,facing=north]");
             p.box(3, 1, -7, 6, 1, -7, top("dark_oak_slab"));
             p.set(2, 1, -7, "potted_red_tulip");
-            p.set(2, 3, -7, "lantern[hanging=true]");
+            p.set(2, 4, -7, "lantern[hanging=true]"); // del vuelo de la planta de arriba
         });
         p.door(0, 1, -6, "dark_oak_door", "south", "left");
         // El carrete del letrero, con su aguja.
@@ -203,7 +203,7 @@ final class TeacherPlans {
         p.both(() -> {
             p.box(10, 1, -7, 10, 2, -4, (x, y, z) -> (y + z & 1) == 0 ? "barrel[facing=" + (x > 0 ? "west" : "east") + "]" : "spruce_planks");
             p.box(5, 1, -5, 7, 1, -5, top("spruce_slab"));
-            p.hang(6, 7, -5, 0, "lantern");
+            p.hang(5, 7, -5, 0, "lantern"); // las vigas van de cinco en cinco
         });
         // La sala: baldosa clara y la alberca.
         p.box(-10, 0, -2, 10, 0, 9, (x, y, z) -> (x + z & 1) == 0 ? "smooth_quartz" : "prismarine_bricks");

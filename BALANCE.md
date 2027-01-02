@@ -1590,7 +1590,7 @@ Qué hace cada una: [`DISENO-MAU.md`](docs/DISENO-MAU.md). La regla es del autor
 | Manto, por cada golpe que te den | 0,5 | 7 | Lo que te peguen |
 | Terreno | 0,25 cada segundo, seis segundos | 21 | 2,6 |
 
-**Puño certero** no tiene base: multiplica por 1,5 tus puñetazos durante 3 segundos. Lo que suma se mide en la CI.
+**Puño certero** no tiene base: multiplica por 1,3 tus puñetazos durante 3 segundos. Con ×1,5 sumaba 8,8 por segundo, y el Hatsu de Principiante más flojo hace 6,7.
 
 **El tope.** El Hatsu de Principiante que menos pega de los que están para hacer daño es el Cristal (`aura_sense`): 7,1 por segundo sin cargar, medido en la CI. `MauTests.noneReplacesAHatsu` lanza el Cristal y todas las Maus que hacen daño en la misma sala, a nivel 40 y en Ten, y falla si alguna lo iguala. Las líneas `MAU` dicen cuánto.
 La Cadena (`nen_chain`) se queda en 3,7 y no es la referencia: está para clavar a alguien, no para pegar.

@@ -1768,7 +1768,7 @@ public final class NenConfig {
         mauRestGap = b.comment("Recarga que deja una de las que abren hueco").defineInRange("rest_gap_ticks", 160, 0, 72000);
         mauRestExplore = b.comment("Recarga que deja la de explorar").defineInRange("rest_explore_ticks", 120, 0, 72000);
         mauFistTicks = b.comment("Puno certero: ticks que dura").defineInRange("fist_ticks", 60, 0, 72000);
-        mauFistCrit = b.comment("Puno certero: por cuanto se multiplica cada punetazo").defineInRange("fist_crit", 1.5, 1.0, 5.0);
+        mauFistCrit = b.comment("Puno certero: por cuanto se multiplica cada punetazo").defineInRange("fist_crit", 1.3, 1.0, 5.0);
         mauFistPush = b.comment("Puno certero: lo que empuja de mas").defineInRange("fist_push", 0.6, 0.0, 5.0);
         mauLeapReach = b.comment("Salto sismico: radio al caer").defineInRange("leap_reach", 5.0, 0.0, 32.0);
         mauLeapUp = b.comment("Salto sismico: impulso hacia arriba").defineInRange("leap_up", 0.85, 0.0, 3.0);

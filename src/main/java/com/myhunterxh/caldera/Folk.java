@@ -76,7 +76,7 @@ public enum Folk {
         return switch (this) {
             case STATION -> List.of(Citizen.JEFE_ESTACION);
             case WORKER -> List.of(Citizen.FONTANERO, Citizen.CAPATAZ, Citizen.MINERA);
-            case SMITH -> List.of(Citizen.CALDERERO, Citizen.HERRERO);
+            case SMITH -> List.of(Citizen.CALDERERO, Citizen.HERRERO, Citizen.CARPINTERA, Citizen.CANTERO); // quien va en el último taller, con el cortapiedras
             case STOKER -> List.of(Citizen.FOGONERO, Citizen.MOZO_CUADRAS);
             case WALKER -> List.of(Citizen.TERRATENIENTE, Citizen.MENSAJERA, Citizen.PILOTO, Citizen.RELOJERA);
             case MAKER -> List.of(Citizen.INGENIERA_JEFA);

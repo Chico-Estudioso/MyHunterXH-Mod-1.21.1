@@ -817,6 +817,9 @@ public final class HatsuTests {
     @GameTest(template = FLOOR, batch = "hatsus_bloques")
     public static void techniquesRespectWhatIsValuable(GameTestHelper helper) {
         Stage s = new Stage(helper, player(helper));
+        // Otra prueba que haya fallado a medias puede haberse dejado apagado lo de romper bloques, y aquí se mira justo eso.
+        boolean breaks = NenConfig.COMMON.impactBlockDamage.get();
+        NenConfig.COMMON.impactBlockDamage.set(true);
         s.p.teleportTo(s.spot.x, s.spot.y, s.spot.z);
         BlockPos wall = helper.absolutePos(new BlockPos(3, 3, 5));
         s.look(Vec3.atCenterOf(wall));
@@ -861,6 +864,7 @@ public final class HatsuTests {
         if (s.count(Items.IRON_SWORD) != 1) helper.fail("Se copia una copia");
         helper.onEachTick(s.p::doTick);
         helper.runAfterDelay(30, () -> {
+            NenConfig.COMMON.impactBlockDamage.set(breaks);
             if (s.count(Items.IRON_SWORD) != 0) helper.fail("La copia no se deshace");
             s.clear();
             s.p.server.getPlayerList().remove(s.p);

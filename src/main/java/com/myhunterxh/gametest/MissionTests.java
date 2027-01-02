@@ -97,6 +97,7 @@ public final class MissionTests {
     /** Lo que se le ha mandado a su pantalla de una clase. */
     static <T extends CustomPacketPayload> List<T> sent(ServerPlayer p, Class<T> kind) {
         List<T> out = new ArrayList<>();
+        p.connection.getConnection().flushChannel(); // en mitad de un tick, Minecraft lo guarda y lo manda todo junto al final
         for (Object o : ((EmbeddedChannel) p.connection.getConnection().channel()).outboundMessages()) {
             if (o instanceof ClientboundCustomPayloadPacket packet && kind.isInstance(packet.payload())) out.add(kind.cast(packet.payload()));
         }

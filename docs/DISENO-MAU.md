@@ -170,7 +170,7 @@ Lo 🟦 está como lo decidió el autor. Todo lo de aquí es 🟨: lo que hubo q
 
 | | Qué se ha concretado |
 |---|---|
-| **Puño certero** | El crítico es ×1,5, el de Minecraft. No sube el Ko |
+| **Puño certero** | El crítico es ×1,3, no el ×1,5 de Minecraft: con ×1,5 sumaba más que el Hatsu de Principiante más flojo. No sube el Ko |
 | **Encajar** | Solo el primer golpe que llegue con alguien detrás. No para una caída ni el fuego |
 | **Gran salto** | Mirando arriba sube más y llega menos lejos. La caída se perdona hasta tocar suelo, diez segundos como mucho |
 | **Tu elemento** | El fuego, el agua, el hielo y el veneno dejan lo suyo, y se combinan como los de un Hatsu. El rayo para segundo y medio, la tierra levanta un muro tres segundos y el viento aparta |
