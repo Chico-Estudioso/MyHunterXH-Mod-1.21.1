@@ -156,7 +156,7 @@ Comer carne presta algo de quien era, **de dos minutos con una D a cinco con una
 - **El juego lo dice** donde a los demás les habla de la 9: el Libro de Nen, la pantalla de tus Maus, los consejos y las misiones.
 - **Si dejas de ser un autómata,** el noveno sale de la barra, pero lo sigues sabiendo.
 - La Memoria de combate guarda los nueve en cada barra.
-- **Ningún Hatsu pega más.** En una pelea larga da para poco más: lo que se acaba es el aura. De media, un 1 % más por minuto, y como mucho un 6 %. Las cuentas, en [`BALANCE.md`](../BALANCE.md), §52. Falta que las confirme la CI.
+- **Ningún Hatsu pega más.** En una pelea larga da para poco más: lo que se acaba es el aura. Medido en la CI: de media, un 2 o un 3 % más por minuto, y el tipo que más, un 10 %. Las cuentas, en [`BALANCE.md`](../BALANCE.md), §52.
 
 ### Cómo se aprende
 
