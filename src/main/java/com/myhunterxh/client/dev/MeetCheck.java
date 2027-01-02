@@ -13,6 +13,7 @@ import com.myhunterxh.phone.Compass;
 import com.myhunterxh.story.StoryChoices;
 import com.myhunterxh.story.StoryDialogue;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.GameType;
@@ -23,7 +24,8 @@ import java.util.function.Consumer;
 /** Los instructores que piden algo, cada uno en su sitio. Uno nuevo es una línea en {@link #plan}. */
 final class MeetCheck {
 
-    private static final int AHEAD = 9, WAIT = 600;
+    /** {@code APART}: cada uno en suelo limpio, lejos de lo que haya dejado el de antes. */
+    private static final int AHEAD = 9, WAIT = 600, APART = 96;
 
     private static GameType before;
     private static Vec3 spot;
@@ -110,6 +112,8 @@ final class MeetCheck {
                 StoryDialogue.clear(p);
                 StoryChoices.clear(p);
                 p.serverLevel().setDayTime(hour);
+                spot = spot.add(APART, 0, 0);
+                Bounties.pin(p, BlockPos.containing(spot));
                 p.connection.teleport(spot.x, spot.y, spot.z - AHEAD, 0, 8);
                 Meetings.jump(p, who);
                 first.accept(NenCapabilityProvider.get(p).meet());
@@ -119,7 +123,7 @@ final class MeetCheck {
             mc.gui.getChat().clearMessages(false);
             ClientCheck.view(mc, there.add(eye), there.add(to));
         }, wait);
-        ClientCheck.then(20, () -> ClientCheck.photo(mc, "encargo-" + who.id + tail));
+        ClientCheck.then(40, () -> ClientCheck.photo(mc, "encargo-" + who.id + tail));
         ClientCheck.then(1, () -> ClientCheck.inside(mc));
     }
 

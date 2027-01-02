@@ -67,13 +67,15 @@ public final class Doom {
 
     // ── Avisar ────────────────────────────────────────────────────────────────
 
-    /** Dice cuál viene y cómo librarse de él. El primero de todos lleva además su consejo. */
+    /** Dice cuál viene y cómo librarse de él. */
     public static void warn(ServerPlayer p, String id) {
         String key = "doom.myhunterxh." + id;
         Expedition.title(p, Component.translatable(key).withColor(RED), Component.translatable(key + ".how"));
-        Tutorial.once(p, "doom", "tutorial.myhunterxh.doom");
         p.serverLevel().playSound(null, p.blockPosition(), ModSounds.DOOM.get(), SoundSource.HOSTILE, 1.4F, 1.0F);
     }
+
+    /** El consejo del primero de todos, cuando ya ha caído: antes taparía la línea que dice cómo librarse. */
+    static void tip(ServerPlayer p) { Tutorial.once(p, "doom", "tutorial.myhunterxh.doom"); }
 
     /** Dentro de {@code lead} ticks, quien esté ahí cae. {@code then}: lo que viene justo después. */
     public void kill(ServerPlayer p, CueArea area, int lead, @Nullable Runnable then) {
@@ -133,6 +135,7 @@ public final class Doom {
         sound(p, "entity.warden.sonic_boom", 1.6F, 0.55F);
         if (s.kills(p.position())) strike(p, level.damageSources().magic());
         else sound(p, "block.amethyst_block.resonate", 1.2F, 1.5F);
+        tip(p);
         if (s.then != null) s.then.run();
     }
 
