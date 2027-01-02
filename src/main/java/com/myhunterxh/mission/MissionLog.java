@@ -21,6 +21,7 @@ import com.myhunterxh.dossier.Dossiers;
 import com.myhunterxh.dossier.Rogue;
 import com.myhunterxh.expedition.Districts;
 import com.myhunterxh.happening.HappeningKind;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.hunt.PreyBook;
 import com.myhunterxh.heist.HeistState;
@@ -494,7 +495,7 @@ public final class MissionLog {
         if (mine == all || !over && mine < 2) return;
         List<Component> left = new ArrayList<>();
         for (MauUnlocks.Source from : MauUnlocks.Source.values()) for (MauTechnique m : MauUnlocks.missing(cap, from)) left.add(tr("maus.from." + from.id, m.title()));
-        out.add(line(Kind.MAUS, tr("maus"), tr("maus.text", ComponentUtils.formatList(left, c -> c)), mine, all, 0xFF000000 | cap.getNenType().getColor(), () -> new ItemStack(ModItems.AURA_CORE.get())));
+        out.add(line(Kind.MAUS, tr("maus"), tr(Loadout.mauKey(cap, "maus.text"), ComponentUtils.formatList(left, c -> c)), mine, all, 0xFF000000 | cap.getNenType().getColor(), () -> new ItemStack(ModItems.AURA_CORE.get())));
     }
 
     /** Las cuatro armas y, cuando ya sabe usar una, los venenos. Dice cuáles faltan. */

@@ -6,6 +6,7 @@ import com.myhunterxh.fusion.Fusions;
 import com.myhunterxh.fusion.Stillness;
 import com.myhunterxh.hatsu.CastAnim;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.clash.Clashes;
 import com.myhunterxh.hatsu.trick.Vessel;
 import com.myhunterxh.nen.NenType;
@@ -86,7 +87,7 @@ public record ActivateMauPacket(String mau, boolean gesture) implements CustomPa
             cap.consumeAura(mau.role().aura(), false);
             cap.setHatsuCooldown(MAU_COOLDOWN_KEY, mau.role().rest());
             cap.incrementAbilityUsage("mau");
-            Tutorial.once(player, "mau", "tutorial.myhunterxh.mau");
+            Tutorial.once(player, "mau", Loadout.mauKey(cap, "tutorial.myhunterxh.mau"));
         }
         NenCapabilityProvider.sync(player);
         return out[0];

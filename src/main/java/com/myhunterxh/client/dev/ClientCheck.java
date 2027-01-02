@@ -257,6 +257,7 @@ import com.myhunterxh.mentor.meet.Meetings;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.NenType;
+import com.myhunterxh.nen.QuickUse;
 import com.myhunterxh.client.screen.RecallScreen;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -4342,6 +4343,7 @@ public final class ClientCheck {
             then(1, () -> NenCombatBar.setActive(false));
             screen(mc, "mau-" + name, MauSelectScreen::new);
         }
+        nine(mc);
         then(1, () -> server(p -> {
             INenCapability cap = NenCapabilityProvider.get(p);
             cap.setNenType(NenType.SPECIALIST);
@@ -4370,6 +4372,65 @@ public final class ClientCheck {
             inside(mc);
             mc.player.setXRot(0);
         });
+    }
+
+    /** La barra de un autómata: nueve Hatsus y la Mau más pequeña, con su gesto, que es lo único que la lanza. Y cómo se ve con el gesto apagado. */
+    private static void nine(Minecraft mc) {
+        List<String> nine = List.of("jajanken_rock", "aura_burst", "big_bang_impact", "lightning_palm", "nen_ball", "star_rain", "frost_nova", "chain_lightning", "blink_step");
+        MauTechnique first = MauRegistry.first(NenType.ENHANCER), other = MauRegistry.of(NenType.ENHANCER).get(1);
+        then(1, () -> server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            cap.setNenType(NenType.ENHANCER);
+            MauRegistry.of(NenType.ENHANCER).forEach(m -> cap.unlockMau(m.id()));
+            MauUnlocks.choose(cap, first);
+            QuickUse.MAU.set(cap, false);
+            Races.become(p, Race.AUTOMATA, HunterClan.NONE);
+            cap.setEquippedHatsus(nine);
+            cap.getHatsuCooldowns().clear();
+            NenProgression.recalculate(cap);
+            cap.setCurrentAura(cap.getMaxAura());
+            NenCapabilityProvider.sync(p);
+        }));
+        then(12, () -> {
+            INenCapability cap = NenCapabilityProvider.get(mc.player);
+            if (!cap.getEquippedHatsus().equals(nine)) error("En la pantalla de un autómata no hay nueve Hatsus: " + cap.getEquippedHatsus());
+            mc.getToasts().clear();
+            ClientSpeech.clear();
+            mc.player.setYRot(0);
+            mc.player.setXRot(6);
+            mc.player.getInventory().selected = 8;
+            NenCombatBar.setActive(true);
+            MauWheel.choose(cap, other); // como girar la rueda: sale su nombre
+        });
+        then(8, () -> {
+            photo(mc, "raza-automata-barra");
+            MauWheel.choose(NenCapabilityProvider.get(mc.player), first);
+            mc.options.keyShift.setDown(true);
+        });
+        then(6, () -> mc.options.keyUse.setDown(true));
+        then(2, () -> mc.options.keyUse.setDown(false));
+        then(20, () -> {
+            mc.options.keyShift.setDown(false);
+            if (MauInput.isReady()) error("A un autómata no le sale la Mau con el gesto y la barra abierta");
+            photo(mc, "raza-automata-gesto");
+            server(p -> {
+                INenCapability cap = NenCapabilityProvider.get(p);
+                cap.getHatsuCooldowns().clear();
+                QuickUse.MAU.set(cap, true);
+                NenCapabilityProvider.sync(p);
+            });
+        });
+        then(25, () -> photo(mc, "raza-automata-gesto-apagado"));
+        then(1, () -> server(p -> {
+            QuickUse.MAU.set(NenCapabilityProvider.get(p), false);
+            NenCapabilityProvider.sync(p);
+        }));
+        then(12, () -> NenCombatBar.setActive(false));
+        screen(mc, "hatsus-automata", HatsuLoadoutScreen::new);
+        screen(mc, "mau-automata", MauSelectScreen::new);
+        screen(mc, "guia-automata", () -> new NenGuideScreen(NenType.ENHANCER).page("mau_shu"));
+        then(1, () -> server(p -> Races.become(p, Race.HUMANA, HunterClan.NONE)));
+        then(12, () -> { if (NenCapabilityProvider.get(mc.player).getEquippedHatsus().size() != Loadout.USUAL) error("Quien deja de ser un autómata sigue viendo nueve ranuras"); });
     }
 
     /** Los dos caníbales de cerca, y la más larga de sus frases, a medias y entera: tiene que caber en el cuadro. */

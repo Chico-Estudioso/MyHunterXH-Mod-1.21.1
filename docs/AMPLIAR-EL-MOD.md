@@ -309,6 +309,7 @@ Antes de tocar un número de los enemigos corrientes, mira qué le pasa a la cur
 python3 art_templates/balance/curva.py                         cuánta vida cuesta un encuentro a cada nivel: lo que hay (D) y las otras tres
 python3 art_templates/balance/curva.py hatsus                  lo mismo según lo que lleves: la barra entera, dos, uno, solo puños o solo espada
 python3 art_templates/balance/curva.py enemigo <id>            uno solo, de nivel 1 a 100
+python3 art_templates/balance/curva.py ranuras                 nueve Hatsus en la barra contra ocho: cuánto más quita un autómata
 python3 art_templates/balance/curva.py calibrar <registro>     lo compara con lo que midió la CI
 python3 art_templates/balance/curva.py dibujar                 rehace las gráficas
 ```

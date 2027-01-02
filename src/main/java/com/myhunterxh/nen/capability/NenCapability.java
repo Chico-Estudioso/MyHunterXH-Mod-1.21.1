@@ -74,10 +74,9 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     private final Set<String> mentorContacts = new HashSet<>();
     private final Map<String, Integer> mentorLoyalty = new HashMap<>();
     private final Set<String> bestiaryDiscovered = new HashSet<>();
-    /** Numero de ranuras de la barra de combate de Hatsu. */
-    public static final int EQUIP_SLOTS = 8;
+    /** La barra de Hatsus, con sitio para quien mas ranuras tiene. Cuantas son suyas lo dice {@code Loadout.slots}. */
     private final java.util.List<String> equippedHatsus =
-            new java.util.ArrayList<>(java.util.Collections.nCopies(EQUIP_SLOTS, ""));
+            new java.util.ArrayList<>(java.util.Collections.nCopies(com.myhunterxh.hatsu.Loadout.MOST, ""));
     private final Map<String, Integer> hatsuCooldowns = new HashMap<>();
     private boolean defeatedMeruem = false;
     private int reputationAssociation = 0;
@@ -322,9 +321,10 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         return true;
     }
 
-    @Override public java.util.List<String> getEquippedHatsus() { return equippedHatsus; }
+    @Override public java.util.List<String> getEquippedHatsus() { return equippedHatsus.subList(0, com.myhunterxh.hatsu.Loadout.slots(this)); }
+    // Entran todas: a su pantalla le puede llegar la barra antes que la raza. Las que no son suyas no salen de aqui.
     @Override public void setEquippedHatsus(java.util.List<String> ids) {
-        for (int i = 0; i < EQUIP_SLOTS; i++) {
+        for (int i = 0; i < equippedHatsus.size(); i++) {
             String id = (ids != null && i < ids.size() && ids.get(i) != null) ? ids.get(i) : "";
             equippedHatsus.set(i, id);
         }
@@ -811,7 +811,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         tag.put("bestiaryDiscovered", bestiary);
 
         ListTag equipped = new ListTag();
-        for (String id : equippedHatsus) {
+        for (String id : getEquippedHatsus()) {
             equipped.add(StringTag.valueOf(id));
         }
         tag.put("equippedHatsus", equipped);
@@ -1019,7 +1019,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         }
 
         ListTag equipped = tag.getList("equippedHatsus", Tag.TAG_STRING);
-        for (int i = 0; i < EQUIP_SLOTS; i++) {
+        for (int i = 0; i < equippedHatsus.size(); i++) {
             equippedHatsus.set(i, i < equipped.size() ? equipped.getString(i) : "");
         }
 

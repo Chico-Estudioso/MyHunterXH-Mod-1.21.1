@@ -28,7 +28,7 @@ public record QuickUsePacket(QuickUse what, boolean off) implements CustomPacket
             INenCapability cap = NenCapabilityProvider.get(p);
             payload.what.set(cap, payload.off);
             NenCapabilityProvider.sync(p);
-            p.displayClientMessage(payload.what.told(payload.off), true);
+            p.displayClientMessage(payload.what.told(cap, payload.off), true);
         });
     }
 

@@ -1,8 +1,10 @@
 package com.myhunterxh.nen;
 
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.nen.capability.INenCapability;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Lo que hace el Nen al agacharse y hacer clic derecho. Es un gesto que usan muchos mods: cada uno se puede apagar. Apagado no se
@@ -28,5 +30,14 @@ public enum QuickUse {
     }
 
     /** Lo que se dice al cambiarlo. */
-    public MutableComponent told(boolean off) { return Component.translatable("quick.myhunterxh." + id + (off ? ".off" : ".on")); }
+    public MutableComponent told(INenCapability cap, boolean off) { return Component.translatable(off ? key(cap, ".off") : "quick.myhunterxh." + id + ".on"); }
+
+    /** Para qué sirve apagarlo. */
+    public MutableComponent about(@Nullable INenCapability cap) { return Component.translatable(key(cap, ".what")); }
+
+    /** Apagar el de la Mau no le cuesta lo mismo a quien no tiene tecla para ella. */
+    private String key(@Nullable INenCapability cap, String end) {
+        String key = "quick.myhunterxh." + id + end;
+        return this == MAU ? Loadout.mauKey(cap, key) : key;
+    }
 }

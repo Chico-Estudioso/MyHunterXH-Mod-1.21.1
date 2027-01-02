@@ -302,8 +302,7 @@ Su dueño no la pierde. 🟦 Te quedas con esa para siempre, y **solo se cambia 
 
 🟦 Una ventaja nueva, dos atributos mejores y uno peor. Ninguna pega más, como hasta ahora.
 
-🔀 **En el juego, sin jugar** (#NUEVO): las de los vampiros, la gente del agua, los hombres lobo y los caníbales, y los atributos de las cinco. [Cómo han quedado](DISENO-RAZAS.md#la-ventaja-de-cada-raza). **La de los autómatas no:** la novena ranura es ahora de
-[las Maus](DISENO-MAU.md#cómo-se-llevan), y hace falta que elijas ([AU1](DECISIONES.md#los-autómatas-y-la-novena-ranura-au1)).
+🔀 **En el juego, sin jugar** (#NUEVO): las cinco ventajas y los atributos. [Cómo han quedado](DISENO-RAZAS.md#la-ventaja-de-cada-raza). En los autómatas, la 9 es de su noveno Hatsu y [la Mau](DISENO-MAU.md#cómo-se-llevan) sale con el gesto.
 
 | Raza | Ventaja nueva | Sube | Baja |
 |---|---|---|---|

@@ -74,13 +74,14 @@ Desde #NUEVO, cada una lleva además [una ventaja que no tiene nadie más y tres
 | **Gente del agua** | [De charco en charco, y sobre el agua](#de-charco-en-charco-y-sobre-el-agua) | Aura, Control | Fuerza |
 | **Hombres lobo** | [La luna manda](#la-luna-manda) | Agilidad, Percepción | Control |
 | **Caníbales** | [Eres lo que comes](#eres-lo-que-comes) | Resistencia, Agilidad | Control |
-| **Autómatas** | ⏳ Espera a la [AU1](DECISIONES.md#los-autómatas-y-la-novena-ranura-au1) | Resistencia, Control | Agilidad |
+| **Autómatas** | [Nueve Hatsus](#nueve-hatsus) | Resistencia, Control | Agilidad |
 | **Humana** | Su linaje | — | — |
 
 ### Los atributos
 
 - Lo que sube, sube **10 puntos**. Lo que baja, baja 10. El tope sigue en 100, así que al final del todo lo que sube ya no se nota y lo que baja sí.
 - **Lo que sube no hace pegar más fuerte**, y lo que baja sí quita. La Agilidad hace correr más, no golpear antes. El Aura y el Control dan para lanzar más veces, no para que cada Hatsu haga más daño.
+- **Dos premios se ganan solo con tus puntos:** el crítico tras esquivar (Agilidad 90) y uno de cada cinco Hatsus a mitad de precio (Control 60). Los de la raza no los adelantan, y la Tarjeta lo dice al lado. 🟨 El resto de premios sí se abren antes.
 - La Resistencia toca un poco la vida: un punto más o uno menos, medio corazón. El resto de las cuentas, en [`BALANCE.md`](../BALANCE.md), §52.
 - Se ve en el creador, en el carnet y en la Tarjeta, con una flecha al lado de cada atributo.
 
@@ -142,14 +143,29 @@ Comer carne presta algo de quien era, **de dos minutos con una D a cinco con una
 | Gente corriente | Corres un 10 % más |
 | Zombis, y los monstruos de otros mods | Pasas la mitad de hambre |
 
+### Nueve Hatsus
+
+🟦 Un autómata lleva **nueve Hatsus en la barra**, uno más que nadie. La tecla **9 lanza el noveno**. 🔀
+
+![La barra de un autómata](img/automata-barra.png)
+
+*Dibujo con las medidas del juego. No es una foto.*
+
+- **Su Mau sale solo con el gesto:** agachado y clic derecho, con las manos vacías. Con la barra abierta, la que elijas con la rueda; con la barra cerrada, la de explorar. No hay ninguna tecla nueva.
+- **La Mau elegida se sigue viendo,** más pequeña y sin número, con su recarga y el gesto al lado. Si tienes el gesto apagado, sale tachado.
+- **El juego lo dice** donde a los demás les habla de la 9: el Libro de Nen, la pantalla de tus Maus, los consejos y las misiones.
+- **Si dejas de ser un autómata,** el noveno sale de la barra, pero lo sigues sabiendo.
+- La Memoria de combate guarda los nueve en cada barra.
+- **Ningún Hatsu pega más.** En una pelea larga da para poco más: lo que se acaba es el aura. De media, un 1 % más por minuto, y como mucho un 6 %. Las cuentas, en [`BALANCE.md`](../BALANCE.md), §52. Falta que las confirme la CI.
+
 ### Cómo se aprende
 
-La lista de misiones lleva **«La ventaja de tu raza»**, con lo que hay que hacer y cuánto falta, hasta que lo hayas probado todo: una deuda, un viaje, las cuatro lunas o las once carnes. No da premio.
+La lista de misiones lleva **«La ventaja de tu raza»**, con lo que hay que hacer y cuánto falta, hasta que lo hayas probado todo: una deuda, un viaje, las cuatro lunas, las once carnes o lanzar el noveno Hatsu. No da premio.
 
 🟨 **Lo que he decidido yo:** los diez puntos y que no cuenten para pegar · que sean cinco deudas, que haya que agacharse para verlas y que a la otra persona se le avise · los 160 bloques, el segundo, la espera y el aura de un viaje, y que lo corte un golpe · qué da
-cada luna y que cambie al amanecer · la lista de lo que presta cada criatura, lo que dura y que sea una cosa cada vez · la misión. Todo está en `NenConfig`, sección `race`, menos la lista, que está en `race/gift/Taste`.
+cada luna y que cambie al amanecer · la lista de lo que presta cada criatura, lo que dura y que sea una cosa cada vez · la misión · cómo se ve la Mau de un autómata, y los dos premios que no adelanta la raza. Todo está en `NenConfig`, sección `race`, menos la lista, que está en `race/gift/Taste`.
 
-**Para probar:** `/hxh raza ventaja` prepara la tuya. Al hombre lobo le pone la luna siguiente, al caníbal le da un trozo de cada cosa y a la gente del agua le quita la espera.
+**Para probar:** `/hxh raza ventaja` prepara la tuya. Al hombre lobo le pone la luna siguiente, al caníbal le da un trozo de cada cosa, a la gente del agua le quita la espera y al autómata le llena la barra con nueve Hatsus.
 
 ### El linaje, para que quede claro
 

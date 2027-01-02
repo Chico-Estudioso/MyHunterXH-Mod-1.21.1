@@ -505,7 +505,7 @@ Fase 6 del bloque de [razas y mundo](PROPUESTA-RAZAS-Y-MUNDO.md). Diseño: [`DIS
 | RA10 | [Razas e injertos en Blockbench](DISENO-RAZAS.md#relieves-y-altura-de-los-ojos) y altura de ojos en el creador y en el carnet | 🔀 | #345 |
 | RA11 | [Las otras 50 piezas](DISENO-RAZAS.md#las-piezas) en relieve sobre el personaje | 🔀 | #345 |
 | RA12 | [Personalización](DISENO-RAZAS.md#personalización) en la Tarjeta del Cazador. Un solo modo visible y compartido | 🔀 | #345 |
-| RA13 | [La ventaja de cada raza](DISENO-RAZAS.md#la-ventaja-de-cada-raza): deuda de sangre, charcos y andar sobre el agua, las lunas, y lo que presta la carne | 🔀 Sin pasar por la CI. La de los autómatas espera a la [AU1](DECISIONES.md#los-autómatas-y-la-novena-ranura-au1) | #NUEVO |
+| RA13 | [La ventaja de cada raza](DISENO-RAZAS.md#la-ventaja-de-cada-raza): deuda de sangre, charcos y andar sobre el agua, las lunas, lo que presta la carne y los nueve Hatsus de los autómatas | 🔀 Sin pasar por la CI | #NUEVO |
 | RA14 | Dos atributos mejores y uno peor en cada raza, sin que nadie pegue más fuerte | 🔀 Sin pasar por la CI | #NUEVO |
 | CA1 | La Caldera: la montaña, el sendero, la cueva, el túnel y el valle | 🔀 | #332 |
 | CA2 | El pueblo, la fábrica encendida, su gente y sus dos tiendas | 🔀 | #332 |
@@ -595,7 +595,7 @@ Lo que pidió el autor el 2027-01-01, pasado al Nen: [`DISENO-BLOQUE-GRANDE.md`]
 | BG-1b | [Saber pelear](DISENO-RIVALES.md#saber-pelear): posturas, distancia y aura para cualquier enemigo corriente, según su nivel | 🔀 | #371 |
 | BG-2 | [Veinticuatro Hatsus](HATSUS-NUEVOS.md) y sus tutores, también en las Calderas | 🔀 Los Hatsus, y quien enseña veinte de ellos. Los otros seis esperan: cinco a su aldea y Señor del elemento a los linajes | #366 y #NUEVO |
 | BG-3 | [Clones](DISENO-BLOQUE-GRANDE.md#4--los-clones), [armas y venenos](DISENO-BLOQUE-GRANDE.md#cómo-han-quedado-las-armas-y-los-venenos) y [Letras de Nen](DISENO-LETRAS.md) | 🔀 | #371 |
-| BG-4 | Emperor Time, los linajes y [las otras cinco razas](DISENO-RAZAS.md#la-ventaja-de-cada-raza) | 🔨 Las razas 🔀, menos la ventaja de los autómatas (AU1). De lo demás faltan la BG3, la BG4 y los guiones | #NUEVO |
+| BG-4 | Emperor Time, los linajes y [las otras cinco razas](DISENO-RAZAS.md#la-ventaja-de-cada-raza) | 🔨 Las razas 🔀. De lo demás faltan la BG3, la BG4 y los guiones | #NUEVO |
 | BG-5 | Tu vida de Cazador | 🎨 | |
 | BG-6 | Las tres familias, con los tres últimos renaceres | 🎨 | |
 | BG-7 | Bestias injertadas y cíborg | 🎨 Lo último | |
@@ -1363,6 +1363,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T676 | Cada uno con su cara | #371 | 🔀 | Una aldea, `/hxh coliseo` y `/hxh caldera`. ¿Se repite alguien al lado de otro? ¿Alguno no pega donde está? Mira también a tu clan, en una partida de antes: **habrá cambiado de cara** |
 | T677 | Lo que sabe cada enemigo | #371 | 🔀 | La Tarjeta, pestaña Comparar, con un Mercenario; y el mismo, con Gyo. ¿Se entiende? ¿Sirve para ganarle? |
 | T678 | Lo que brilla en la mano | #371 | 🔀 | De noche, con la llave, la Copa y el Teléfono. ¿Alguno se queda corto? |
+| T681 | La barra de un autómata | #NUEVO | 🔀 | `/hxh raza automata` y `/hxh raza ventaja`: te la llena. Lanza el 9 en mitad de una pelea, y la Mau con el gesto sin cerrar la barra. **¿Se entiende el dibujo del gesto? ¿Echas de menos la Mau con algo en la mano?** |
 | T690 | Machi cose | #NUEVO | 🔀 | `/hxh instructor machi`, o en una sastrería de verdad. ¿Se ve bien el punto rojo? ¿Da tiempo a seguirlo cuando tira? |
 | T691 | Un día con un muñeco de papel | #NUEVO | 🔀 | `/hxh instructor kalluto`, y sigue a lo tuyo. ¿Te acuerdas de la lluvia, o se olvida que lo llevas? |
 | T692 | El círculo de Nobunaga | #NUEVO | 🔀 | `/hxh instructor nobunaga`. ¿Da tiempo a apartarse del tercero? Después, su lección con un arma |
@@ -1492,11 +1493,12 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 ### 2027-01-02 — La ventaja de cada raza (#NUEVO)
 
 - **Hecho:** el punto 8 del [bloque grande](DISENO-BLOQUE-GRANDE.md#8--las-otras-cinco-razas). Cuatro ventajas nuevas y los atributos de las cinco razas. [Cómo han quedado](DISENO-RAZAS.md#la-ventaja-de-cada-raza).
-- **Lo que no:** el noveno hueco de los autómatas. Choca con el de las Maus, y es la pregunta [AU1](DECISIONES.md#los-autómatas-y-la-novena-ranura-au1).
+- **Los autómatas, con tu respuesta a la AU1:** nueve Hatsus, la 9 para el noveno y la Mau con el gesto. Quién lleva cuántos lo dice solo `hatsu/Loadout.slots`. [Cómo ha quedado](DISENO-RAZAS.md#nueve-hatsus).
+- **Nueve contra ocho, en cuentas:** de media, un 1 % más por minuto, y como mucho un 6 %. Salía hasta un 17 % entre 50 y 59 de Control, por el premio de 60 (uno de cada cinco Hatsus a mitad de precio), que la raza adelantaba. **Ahora ese premio se gana con lo propio**, y de paso la gente del agua baja igual.
 - **Nadie pega más fuerte.** Lo que da la raza no cuenta para el daño, y lo que quita sí (`HunterAttributes.blow`). Lo que sí cambia es que a la gente del agua le caben más Hatsus en una pelea larga: [las cuentas](../BALANCE.md), §52.
-- **Decidido por mí, 🟨:** todos los números, qué da cada luna, qué presta cada carne, que a otra persona se le avise de la deuda y que un golpe corte el viaje. La lista entera, [al final de su apartado](DISENO-RAZAS.md#cómo-se-aprende).
+- **Decidido por mí, 🟨:** todos los números, qué da cada luna, qué presta cada carne, que a otra persona se le avise de la deuda, que un golpe corte el viaje, y los dos premios que la raza no adelanta. La lista entera, [al final de su apartado](DISENO-RAZAS.md#cómo-se-aprende).
 - **Un cuidado:** andar sobre el agua es lo único que ocurre a la vez en la pantalla y en el servidor. Si se nota algún tirón, es ahí (`race/gift/WaterWalk`).
-- **Nada de esto ha pasado por la CI,** ni se ha compilado con Minecraft. **Falta:** mirar las líneas `RAZA` y las fotos ([cuáles](CAPTURAS-PENDIENTES.md#la-ventaja-de-cada-raza)), y jugarlo (T790 a T809).
+- **Nada de esto ha pasado por la CI,** ni se ha compilado con Minecraft. **Falta:** mirar las líneas `RAZA` y las fotos ([cuáles](CAPTURAS-PENDIENTES.md#la-ventaja-de-cada-raza)), y jugarlo (T681 y T790 a T809).
 
 ### 2027-01-02 — Las Maus, en el código (#NUEVO)
 

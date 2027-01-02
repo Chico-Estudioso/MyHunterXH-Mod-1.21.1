@@ -553,7 +553,7 @@ public final class HatsuTests {
     }
 
     /** El paquete, como si llegara de ese jugador. */
-    private static IPayloadContext from(ServerPlayer p) {
+    static IPayloadContext from(ServerPlayer p) {
         return (IPayloadContext) Proxy.newProxyInstance(IPayloadContext.class.getClassLoader(), new Class<?>[] {IPayloadContext.class},
                 (self, method, args) -> switch (method.getName()) {
                     case "player" -> p;

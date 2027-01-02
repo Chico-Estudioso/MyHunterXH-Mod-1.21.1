@@ -5,10 +5,12 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.hatsu.Dust;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hunt.Grade;
 import com.myhunterxh.nen.HunterAttribute;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.NenTechnique;
+import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.QuickUse;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapability;
@@ -17,12 +19,14 @@ import com.myhunterxh.nen.innate.Rebirth;
 import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.system.NenRegeneration;
+import com.myhunterxh.network.SetLoadoutPacket;
 import com.myhunterxh.party.Parties;
 import com.myhunterxh.race.Flesh;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.race.RaceState;
 import com.myhunterxh.race.Races;
 import com.myhunterxh.race.Scent;
+import com.myhunterxh.race.birth.BirthHatsu;
 import com.myhunterxh.race.gift.BloodDebt;
 import com.myhunterxh.race.gift.Debt;
 import com.myhunterxh.race.gift.Gifts;
@@ -36,6 +40,7 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.locale.Language;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -229,7 +234,7 @@ public final class GiftTests {
                             two(one.blow), two(one.hatsu), two(one.speed), two(one.health), two(one.aura / human.aura));
                     if (one.blow > human.blow + 0.01 || one.hatsu > human.hatsu + 0.01 || one.speed > human.speed + 0.001) wrong.add(race.id + " con " + value + " pega más: " + one + " y una persona " + human);
                     if (Math.abs(one.health - human.health) > 1.01) wrong.add(race.id + " con " + value + " tiene " + one.health + " de vida");
-                    if (one.aura > human.aura * 1.20) wrong.add(race.id + " con " + value + " tiene aura para x" + two(one.aura / human.aura) + " Hatsus");
+                    if (one.aura > human.aura * 1.10) wrong.add(race.id + " con " + value + " tiene aura para x" + two(one.aura / human.aura) + " Hatsus");
                     if (race == Race.AGUA && one.blow >= human.blow) wrong.add("a la gente del agua la Fuerza de menos no se le nota");
                 }
             }
@@ -237,6 +242,129 @@ public final class GiftTests {
         if (!wrong.isEmpty()) helper.fail(String.join(" | ", wrong));
         helper.succeed();
     }
+
+    /** El crítico tras esquivar y el Hatsu a mitad de precio se abren con lo suyo: la raza no los adelanta. Los demás tramos, sí. */
+    @GameTest(template = FLOOR)
+    public static void someBonusesAreEarned(GameTestHelper helper) {
+        ServerPlayer p = player(helper, Race.HUMANA, new Vec3(2, 30, 2));
+        INenCapability cap = cap(p);
+        for (Race race : Race.values()) {
+            Races.become(p, race, HunterClan.NONE);
+            for (HunterAttribute a : HunterAttribute.values()) for (int tier = 1; tier <= 3; tier++) {
+                int need = HunterAttributes.tierValue(tier);
+                boolean earned = a == HunterAttribute.AGILIDAD && tier == 3 || a == HunterAttribute.CONTROL && tier == 2;
+                train(cap, need - 1);
+                if (HunterAttributes.has(cap, a, tier) != (race.better.contains(a) && !earned)) helper.fail(race.id + " con " + (need - 1) + " de " + a + (earned ? " ya tiene" : " no cuenta bien") + " el tramo " + tier);
+                train(cap, need);
+                if (HunterAttributes.has(cap, a, tier) == (a == race.worse)) helper.fail(race.id + " con " + need + " de " + a + " no cuenta bien el tramo " + tier);
+            }
+        }
+        bye(p);
+        helper.succeed();
+    }
+
+    // ── Nueve Hatsus ──────────────────────────────────────────────────────────
+
+    /** Un autómata lleva uno más: se pone, se guarda, llega a su pantalla y se lanza desde ahí. Si deja de serlo sale de la barra, y lo sigue sabiendo. */
+    @GameTest(template = FLOOR)
+    public static void automatonsCarryNine(GameTestHelper helper) {
+        ServerPlayer p = player(helper, Race.HUMANA, new Vec3(2, 30, 2));
+        INenCapability cap = cap(p);
+        HatsuTechnique rock = Objects.requireNonNull(HatsuRegistry.get("jajanken_rock"));
+        List<String> nine = new ArrayList<>(HatsuRegistry.all().stream().filter(t -> !(t instanceof BirthHatsu) && t != rock && !cap.hasLearnedHatsu(t.id())).map(HatsuTechnique::id).limit(Loadout.USUAL).toList());
+        cap.setEquippedHatsus(List.of());
+        nine.forEach(id -> Loadout.learn(cap, id));
+        List<String> eight = List.copyOf(nine);
+        Loadout.learn(cap, rock.id());
+        nine.add(rock.id());
+        if (!cap.getEquippedHatsus().equals(eight) || !cap.hasLearnedHatsu(rock.id())) helper.fail("A una persona no le caben ocho: " + cap.getEquippedHatsus());
+        SetLoadoutPacket.handleServer(new SetLoadoutPacket(nine), HatsuTests.from(p));
+        if (!cap.getEquippedHatsus().equals(eight)) helper.fail("Una persona se pone nueve: " + cap.getEquippedHatsus());
+        if (Gifts.need(cap) != 0 || !Loadout.mauKey(cap, "x").equals("x")) helper.fail("Una persona lanza la Mau con la 9");
+
+        Races.become(p, Race.AUTOMATA, HunterClan.NONE);
+        if (cap.getEquippedHatsus().size() != Loadout.MOST || !cap.getEquippedHatsus().getLast().isEmpty()) helper.fail("La novena de un autómata no empieza vacía: " + cap.getEquippedHatsus());
+        SetLoadoutPacket.handleServer(new SetLoadoutPacket(nine), HatsuTests.from(p));
+        if (!cap.getEquippedHatsus().equals(nine) || Loadout.slot(cap, rock.id()) != Loadout.USUAL) helper.fail("A un autómata no le caben nueve: " + cap.getEquippedHatsus());
+
+        // Guardado, copiado al morir y en su pantalla, a donde la barra puede llegar antes que la raza.
+        var registries = helper.getLevel().registryAccess();
+        NenCapability loaded = new NenCapability(), copied = new NenCapability(), screen = new NenCapability();
+        loaded.deserializeNBT(registries, ((NenCapability) cap).serializeNBT(registries));
+        copied.copyFrom(cap);
+        screen.setEquippedHatsus(new ArrayList<>(cap.getEquippedHatsus()));
+        if (!screen.getEquippedHatsus().equals(eight)) helper.fail("Sin saber la raza enseña nueve: " + screen.getEquippedHatsus());
+        screen.race().setRace(Race.AUTOMATA);
+        for (NenCapability after : List.of(loaded, copied, screen)) if (!after.getEquippedHatsus().equals(nine)) helper.fail("Se pierde el noveno: " + after.getEquippedHatsus());
+
+        // La Memoria de combate guarda los nueve.
+        cap.setEquippedHatsus(cap.prestige().swap(cap.getEquippedHatsus(), 1));
+        if (cap.getEquippedHatsus().size() != Loadout.MOST || cap.getEquippedHatsus().contains(rock.id())) helper.fail("La otra barra no está vacía: " + cap.getEquippedHatsus());
+        cap.setEquippedHatsus(cap.prestige().swap(cap.getEquippedHatsus(), 0));
+        if (!cap.getEquippedHatsus().equals(nine)) helper.fail("La Memoria de combate pierde el noveno: " + cap.getEquippedHatsus());
+
+        // Su misión: lanzar el de la novena. Con otro no vale.
+        if (Gifts.need(cap) != 1 || Gifts.have(cap) != 0) helper.fail("Su ventaja no se puede probar");
+        Gifts.cast(cap, nine.getFirst());
+        if (Gifts.have(cap) != 0) helper.fail("Cualquier Hatsu vale por el noveno");
+        p.setNoGravity(true);
+        cap.setCurrentAura(cap.getMaxAura());
+        Mob foe = dummy(helper.getLevel(), EntityType.HUSK, p.position().add(0, 0, 1.6));
+        p.lookAt(EntityAnchorArgument.Anchor.EYES, foe.getEyePosition());
+        HatsuTests.press(p, rock, false);
+        foe.discard();
+        if (Gifts.have(cap) != 1) helper.fail("Lanzado el noveno, la misión no se entera");
+
+        // Su Mau sale solo con el gesto, y todo lo que lo explica lo dice.
+        for (String key : List.of("guide.myhunterxh.you.text", "guide.myhunterxh.mau_shu.how", "mission.myhunterxh.maus.text", "tutorial.myhunterxh.mau", "quick.myhunterxh.mau.off", "quick.myhunterxh.mau.what",
+                "screen.myhunterxh.mau_select.use", "screen.myhunterxh.mau_select.use_both", "screen.myhunterxh.mau_select.with_key", "screen.myhunterxh.mau_select.with_gesture", "screen.myhunterxh.mau_select.chosen", "screen.myhunterxh.mau_select.choose")) {
+            String hand = Loadout.mauKey(cap, key);
+            if (hand.equals(key) || !Language.getInstance().has(hand)) helper.fail("A un autómata no se le explica " + key);
+        }
+
+        Races.become(p, Race.LOBO, HunterClan.NONE);
+        if (!cap.getEquippedHatsus().equals(eight) || !cap.hasLearnedHatsu(rock.id())) helper.fail("Al dejar de ser un autómata: " + cap.getEquippedHatsus() + ", y el noveno " + (cap.hasLearnedHatsu(rock.id()) ? "lo sabe" : "se olvida"));
+        Races.become(p, Race.AUTOMATA, HunterClan.NONE);
+        if (!cap.getEquippedHatsus().getLast().isEmpty()) helper.fail("El noveno vuelve solo: " + cap.getEquippedHatsus());
+        bye(p);
+        helper.succeed();
+    }
+
+    /**
+     * Un minuto de pelea de cada tipo, con ocho y siendo una persona, y con nueve y siendo un autómata. Se lanza más a menudo, no más fuerte: lo que se acaba es el
+     * aura, así que de media no pasa de un diez por ciento. De uno en uno se deja un poco más, porque hay Hatsus que no quitan siempre lo mismo.
+     */
+    private static void nineAgainstEight(GameTestHelper helper, int level) {
+        List<WeightTests.Run> runs = new ArrayList<>();
+        for (NenType type : NenType.hexagon()) for (Race race : new Race[] {Race.HUMANA, Race.AUTOMATA}) runs.add(new WeightTests.Run(Hand.Plan.ALL, NenTechnique.TEN, type, true, race));
+        WeightTests.Bench bench = new WeightTests.Bench(helper, level, runs);
+        boolean[] told = {false};
+        helper.onEachTick(() -> {
+            if (told[0] || !bench.tick()) return;
+            told[0] = true;
+            List<String> wrong = new ArrayList<>();
+            double all = 0;
+            for (int i = 0; i < runs.size(); i += 2) {
+                WeightTests.Out eight = bench.out.get(runs.get(i).key()), nine = bench.out.get(runs.get(i + 1).key());
+                double more = nine.whole(true) / eight.whole(true);
+                all += more / (runs.size() / 2.0);
+                MyHunterXH.LOGGER.info("RAZA automata a nivel {}, {}: en un minuto quita {} por segundo con nueve Hatsus, y una persona {} con ocho: x{} | en 15 s, x{} | lanza {} y {} | le quedan {} y {} de aura | {}", level, runs.get(i).type().getSerialName(),
+                        two(nine.whole(true)), two(eight.whole(true)), two(more), two(nine.whole(false) / eight.whole(false)), nine.casts(), eight.casts(), Math.round(nine.aura()), Math.round(eight.aura()), nine.bar());
+                if (more > 1.15) wrong.add(runs.get(i).type().getSerialName() + " x" + two(more));
+            }
+            MyHunterXH.LOGGER.info("RAZA automata a nivel {}, de media: x{} en un minuto", level, two(all));
+            if (all > 1.10) wrong.add("de media x" + two(all));
+            if (wrong.isEmpty()) helper.succeed();
+            else helper.fail("A nivel " + level + ", nueve Hatsus dan para más de la cuenta: " + String.join("; ", wrong));
+        });
+    }
+
+    /** Con 55 de Control, los diez de la raza pasarían del 60: es donde más se notaría. */
+    @GameTest(template = FLOOR, batch = "peso", skyAccess = true, timeoutTicks = 40_000)
+    public static void nineAgainstEightHalfway(GameTestHelper helper) { nineAgainstEight(helper, 55); }
+
+    @GameTest(template = FLOOR, batch = "peso", skyAccess = true, timeoutTicks = 40_000)
+    public static void nineAgainstEightAtTheTop(GameTestHelper helper) { nineAgainstEight(helper, 100); }
 
     // ── Deuda de sangre ───────────────────────────────────────────────────────
 

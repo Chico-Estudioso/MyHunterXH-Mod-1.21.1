@@ -22,7 +22,10 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/** Las Maus con la barra de Nen abierta: la rueda pasa de una a otra y la 9 lanza la elegida. */
+/**
+ * Las Maus con la barra de Nen abierta: la rueda pasa de una a otra y la 9 lanza la elegida. A un autómata, que lleva un Hatsu en la 9, le sale con el gesto
+ * ({@link MauInput}).
+ */
 @EventBusSubscriber(modid = MyHunterXH.MOD_ID, value = Dist.CLIENT)
 public final class MauWheel {
 
